@@ -1,5 +1,5 @@
 import type { Journey } from "../content/journeys";
-import { SAVE_KEY, type StorageLike } from "./index";
+import { SAVE_KEY, type StorageLike } from "./keys";
 import { journeyPhysicalKey, storagePhysicalKey } from "./journey-storage";
 
 /** The other-tab protection of a journey's save slot (AGENTS.md 「別タブ競合の保護」, docs/07 acceptance 10). */

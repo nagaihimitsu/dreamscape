@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { holdJourneyLock, journeyLockName, type JourneyLockStatus } from "./journey-lock";
-import type { StorageLike } from "./index";
+import type { StorageLike } from "./keys";
 
 /** Hold the journey's exclusive Web Lock for the lifetime of its editing view (journey-lock.ts).
  * `enabled` is false for views that never write the slot (Debug, read-only preparation). */
