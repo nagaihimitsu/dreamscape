@@ -9,6 +9,7 @@ import { getTravelHomeRoutes, sleepAtHotel } from "../domain/travel-game";
 import { getRentalOffers, getUsableRoutes, rentTransport } from "../domain/transport";
 import { PlaceMap } from "../features/journey/PlaceMap";
 import { transportLabel } from "../content/transport";
+import { wayMinutes } from "../features/journey/travel-time";
 import { loadGame, saveGame } from "../persistence";
 import { prototypePreviewState } from "./prototype-preview-state";
 
@@ -51,7 +52,7 @@ export function PrototypePreview({ cityId, onClose }: { cityId: string; onClose:
     if (!result.ok) { setMessage("この時間・予算では移動できません。"); return; }
     const returnReserve = minimumHomeFare(getUsableRoutes(game), route.toPlaceId, game.travel.hotelPlaceId, result.arrivalMinute);
     if (returnReserve === undefined || returnReserve > result.remainingBudget) {
-      setMessage("滞在先への帰路と費用を確保できません。"); return;
+      setMessage("ホテルへの帰り道と費用を確保できません。"); return;
     }
     const next = validateGameState({ ...game, revision: game.revision + 1, travelBudget: result.remainingBudget,
       travel: { ...game.travel, currentPlaceId: route.toPlaceId, minute: result.arrivalMinute, returnReserve } });
@@ -78,7 +79,7 @@ export function PrototypePreview({ cityId, onClose }: { cityId: string; onClose:
       const via = route.viaPlaceId ? travel.places.find((place) => place.id === route.viaPlaceId)?.nameJa : undefined;
       return <button type="button" className="secondary" key={JSON.stringify([route.mode, route.viaPlaceId ?? null])} onClick={() =>
         commit(sleepAtHotel(game, route.mode, game.revision, route.viaPlaceId ?? null), "一時データで翌日になりました。") }>
-        滞在先で休む（{transportLabel(cityId, route.mode)}{route.transferNote ? `・${route.transferNote}` : ""}{via ? `・${via}から徒歩` : ""} {route.minutes}分 · {formatMoneyForCity(cityId, route.cost)}）
+        休む（{wayMinutes(`${transportLabel(cityId, route.mode)}${route.transferNote ? `・${route.transferNote}` : ""}${via ? `・${via}から徒歩` : ""}`, route.minutes)} · {formatMoneyForCity(cityId, route.cost)}）
       </button>;
     })}</div>
     <button type="button" onClick={() => {

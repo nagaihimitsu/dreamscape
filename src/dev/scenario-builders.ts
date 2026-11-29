@@ -428,7 +428,7 @@ export function bookTour(state: GameState, tourId: string, offerId?: string): Ga
 /** Rest at the hotel by the first way home that can be taken (the night; a booked tour starts the next morning). */
 function restAtHotel(state: GameState, options: PlayOptions = {}): GameState {
   const sleep = getTravelSleepOptions(state).find((option) => option.plan.ok);
-  if (!sleep) throw new Error("宿へ帰って休めません。");
+  if (!sleep) throw new Error("ホテルへ帰って休めません。");
   return act(state, (current) => sleepAtHotel(current, sleep.route.mode, current.revision, sleep.route.viaPlaceId ?? null, () => rollTickets.positive), "休む", options);
 }
 
@@ -530,7 +530,7 @@ export function atPlace(state: GameState, placeId: string): GameState {
   if (isTourOnlyPlace(place)) throw new Error("ツアー専用の地点です。ツアーの場面（scene=tour）から開けます。");
   const returnReserve = minimumHomeFare(getUsableRoutes(state), placeId, state.travel.hotelPlaceId, state.travel.minute);
   if (returnReserve === undefined || returnReserve > state.travelBudget)
-    throw new Error("この地点から滞在先への帰路を確認できません。");
+    throw new Error("この地点からホテルへの帰り道を確認できません。");
   return { ...state, travel: { ...state.travel, currentPlaceId: placeId, returnReserve } };
 }
 
@@ -869,7 +869,7 @@ export function startHotelInsertScene(state: GameState, sceneId: string, ticket:
   if (unmet.length) throw new Error(`宿の時点の場面 ${sceneId} の条件をDebugでは満たせません：${unmet.join("、")}`);
   current = validateGameState(current);
   const sleep = getTravelSleepOptions(current).find((option) => option.plan.ok);
-  if (!sleep) throw new Error("宿へ帰って休めません。");
+  if (!sleep) throw new Error("ホテルへ帰って休めません。");
   current = act(current, (now) => sleepAtHotel(now, sleep.route.mode, now.revision, sleep.route.viaPlaceId ?? null, () => ticket), "休む");
   for (let step = 0; current.activeEncounter?.encounterId !== sceneId; step++) {
     if (!isSceneOpen(current) || step > MAX_STEPS)
