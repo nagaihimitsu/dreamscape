@@ -223,7 +223,7 @@ export default function DebugMode() {
     <div className="debug-session" data-testid="debug-session" data-shot={shot.on || undefined}>
       {!shot.on && <header className="debug-session-bar">
         <div><strong>Debug · 通常セーブとは別</strong><span data-testid="debug-place">開始地点: {session.info.location}</span></div>
-        <button type="button" aria-expanded={panelsOpen} aria-controls={DEBUG_PANEL_SLOT} onClick={() => setPanelsOpen(!panelsOpen)}><span className="debug-bar-keep">候補・</span><wbr /><span className="debug-bar-keep">SNS</span></button>
+        <button type="button" aria-expanded={panelsOpen} aria-controls={DEBUG_PANEL_SLOT} onClick={() => setPanelsOpen(!panelsOpen)}><span className="debug-bar-keep">候補</span></button>
         <button type="button" data-testid="debug-edit-open" onClick={() => setEditing(true)}><span className="debug-bar-keep">フラグ・時刻・</span><wbr /><span className="debug-bar-keep">段階・人</span></button>
         <button type="button" onClick={backToSettings}><span className="debug-bar-keep">場面の選択へ</span><wbr /><span className="debug-bar-keep">戻る</span></button>
       </header>}
