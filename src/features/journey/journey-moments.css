@@ -255,17 +255,15 @@
   transform: rotate(-8deg);
   animation: chapter-stamp-drop var(--present-short) both;
 }
+/* The title is the writer's name, never cut short (docs/14 「見出しの字の収め方」, 2026-11-29): FitText fits it from the
+   note's size down to the smallest (12px) in up to three lines. */
 .chapter-stamp-title {
-  display: -webkit-box;
-  overflow: hidden;
-  max-width: 100%;
-  font-size: var(--ds-text-small);
+  display: block;
+  width: 100%;
+  font-size: var(--ds-text-note);
   font-weight: var(--ds-weight-bold);
   line-height: var(--ds-leading-body);
   overflow-wrap: anywhere;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
 }
 .chapter-stamp-mark { font-family: var(--ds-font-sans); font-size: var(--chapter-stamp-size); font-weight: var(--ds-weight-bold); line-height: var(--ds-leading-tight); }
 @keyframes chapter-stamp-drop {

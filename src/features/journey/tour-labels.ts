@@ -1,4 +1,4 @@
-import { formatTravelTime } from "./travel-time";
+import { aboutMinutes, formatTravelTime } from "./travel-time";
 import { getCityContent, type Tour, type TourOffer } from "../../content";
 import { tourSchedule } from "../../domain/tour";
 
@@ -7,7 +7,7 @@ export const tourClock = formatTravelTime;
 
 /** How long a step takes, as the itinerary says it: minutes up to 2 hours, then hours (「約60分」「約3時間」「約2時間30分」). */
 export function tourDuration(minutes: number): string {
-  if (minutes < 120) return `約${minutes}分`;
+  if (minutes < 120) return aboutMinutes(minutes);
   const hours = Math.floor(minutes / 60);
   return minutes % 60 ? `約${hours}時間${minutes % 60}分` : `約${hours}時間`;
 }

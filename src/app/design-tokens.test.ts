@@ -392,7 +392,7 @@ describe("the design's rules", () => {
   it("names each thing on the screen one way", () => {
     const wrong = CODE.filter((path) => !/place-marks\.ts$/.test(path)).flatMap((path) => {
       const text = readFileSync(new URL(`../../${path}`, import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
-      return [...text.matchAll(/滞在先|ホテルに戻る」|ホテルで休む|時間を進める|[`（(]AP (?:\$\{|\d)|✓ 正解|[◇♡◆♥]/g)].map(([words]) => `${path}: ${words}`);
+      return [...text.matchAll(/滞在先|ホテルに戻る」|ホテルで休む|時間を進める|[`（(]AP (?:\$\{|\d)|✓ 正解|[◇♡◆♥]|[^\s`(（]約\$\{|\$\{[^}]*\.minutes\}分 ·/g)].map(([words]) => `${path}: ${words}`);
     });
     expect(wrong).toEqual([]);
   });

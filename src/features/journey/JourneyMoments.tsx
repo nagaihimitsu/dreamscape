@@ -96,7 +96,7 @@ export function ChapterStamp({ stamp, reduceMotion, onStart, onEnd }: {
   }, []);
   return <div className={`chapter-stamp${reduced ? " is-reduced" : ""}`} data-testid="chapter-stamp" aria-hidden="true">
     <div className="chapter-stamp-seal">
-      <span className="chapter-stamp-title">{stamp.titleJa}</span>
+      <span className="chapter-stamp-title"><FitText text={stamp.titleJa} minScale={12 / 14} maxLines={3} /></span>
       <span className="chapter-stamp-mark">完</span>
     </div>
   </div>;
