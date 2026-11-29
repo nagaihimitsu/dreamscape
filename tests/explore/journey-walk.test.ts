@@ -157,6 +157,7 @@ function pick(state: GameState, actions: PlayerAction[], next: () => number): Pl
 /** The content the progression check reads, from the runtime catalogs (the same check as content:build's). */
 const progressionContent: ProgressionContent = {
   journeys, episodes, storyBattles: journeyConfig.storyBattles, battles, landmarks, encounters: encounters.encounters, items: encounters.items, dates,
+  roundTrips: Object.values(cityContents).flatMap(({ city }) => city.roundTripCityId ? [{ cityId: city.id, roundTripCityId: city.roundTripCityId }] : []),
   sceneItems: sceneItemsOf(scenes), clues: tourismClues,
   momentQuizIds: scenes.flatMap((scene) => momentQuizBattle(scene) ?? []),
   // Registered cities only (a journey may list cities not built yet).

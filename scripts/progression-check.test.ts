@@ -57,6 +57,15 @@ describe("check 9: a way to clear every city", () => {
     expect(progressionErrors(town({ when: { item: { id: "key", is: "held" } } }, { encounters: [] }))).toHaveLength(1);
   });
 
+  it("reads a round trip's other city as visited before (行き来できる都市, 2026-11-29): its clear may come first", () => {
+    // town is the first city; "side" comes after it in the journey's order. A finale of town that waits for side's clear never shows,
+    // unless town's round trip goes to side (the party may come back from side at any time).
+    const journey = { id: "trip", cities: [{ id: "town" }, { id: "side" }], initialBudget: 120 };
+    const waits = town({ when: { cityCompleted: "side" } }, { journeys: [journey] });
+    expect(progressionErrors(waits)[0]).toMatch(/^No way to clear city town/);
+    expect(progressionErrors({ ...waits, roundTrips: [{ cityId: "town", roundTripCityId: "side" }] })).toEqual([]);
+  });
+
   it("reads the romance parts without not as some day true and with not as true at the start", () => {
     expect(progressionErrors(town({ when: { couple: true } }))).toEqual([]);
     expect(progressionErrors(town({ when: { romanceStage: { atLeast: 4 } } }))).toEqual([]);

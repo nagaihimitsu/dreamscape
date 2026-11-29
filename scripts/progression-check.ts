@@ -23,6 +23,11 @@ export type ProgressionContent = {
   /** Journeys in catalog order, their cities in travel order. */
   journeys: readonly { id: string; cities: readonly { id: string }[]; initialBudget?: number | null;
     cityTransition?: "manual" | "after_epilogue" }[];
+  /**
+   * The round trips (行き来できる都市, a city's `roundTripCityId`; 2026-11-29): the party may come to either city from the other at
+   * any time, so each counts as a city before the other (its records may be either, its clues and carried items may come).
+   */
+  roundTrips?: readonly { cityId: string; roundTripCityId: string }[];
   episodes: readonly { id: string; kind: "episode" | "city_finale"; cityId: string; landmarkId: string | null; battleId: string;
     requiredEpisodeIds: readonly string[]; when?: Condition }[];
   storyBattles: readonly { battleId: string; requiredEpisodeIds: readonly string[]; when?: Condition }[];
@@ -221,6 +226,12 @@ function sceneSources(content: ProgressionContent, scene: SceneItems): ItemSourc
 
 const journeyOf = (content: ProgressionContent, cityId: string) => content.journeys.find((journey) => journey.cities.some((city) => city.id === cityId));
 const orderOf = (content: ProgressionContent, cityId: string) => journeyOf(content, cityId)?.cities.findIndex((city) => city.id === cityId) ?? -1;
+/** The other city of the city's round trip, if any. */
+const roundTripPartner = (content: ProgressionContent, cityId: string) =>
+  content.roundTrips?.find((trip) => trip.cityId === cityId)?.roundTripCityId ?? content.roundTrips?.find((trip) => trip.roundTripCityId === cityId)?.cityId;
+/** Whether the party may have been in `cityId` before `city`: earlier in the journey's order, or the other city of its round trip. */
+const cameBefore = (content: ProgressionContent, cityId: string, city: { id: string; journeyId?: string; order: number }) =>
+  (journeyOf(content, cityId)?.id === city.journeyId && orderOf(content, cityId) < city.order) || roundTripPartner(content, city.id) === cityId;
 const battleCityOf = (content: ProgressionContent, battleId: string) => {
   const battle = content.battles.find((item) => item.id === battleId);
   return battle?.cityId ?? content.landmarks.find((item) => item.id === battle?.landmarkId)?.cityId;
@@ -370,8 +381,7 @@ function judgeLeaf(content: ProgressionContent, city: City, now: ProgressionSnap
 function fact(content: ProgressionContent, city: City, now: ProgressionSnapshot, factCity: string | undefined, isNow: boolean, reachable: boolean): Truth {
   if (factCity === city.id || factCity === undefined) return { canTrue: isNow || reachable, canFalse: !isNow };
   if (now.exact) return { canTrue: isNow, canFalse: !isNow };
-  const earlier = journeyOf(content, factCity)?.id === city.journeyId && orderOf(content, factCity) < city.order;
-  return { canTrue: earlier || isNow, canFalse: !isNow };
+  return { canTrue: cameBefore(content, factCity, city) || isNow, canFalse: !isNow };
 }
 
 /** Whether a source comes in the reach: it needs no main part, or its battle, guide, visit or the finale is reached (a date: some day). */
@@ -395,7 +405,7 @@ function clueMayCome(content: ProgressionContent, city: City, now: ProgressionSn
 
 /** The earlier cities of the city's journey whose scenes or observations give some clue, in travel order. */
 const earlierClueSources = (content: ProgressionContent, city: City) =>
-  (journeyOf(content, city.id)?.cities.slice(0, city.order) ?? []).map(({ id }) => ({ cityId: id, sources: cityModel(content, id).clueSources }));
+  (journeyOf(content, city.id)?.cities.filter(({ id }) => cameBefore(content, id, city)) ?? []).map(({ id }) => ({ cityId: id, sources: cityModel(content, id).clueSources }));
 
 /** Whether a source of the clue in an earlier city comes there, played from its start (in a later-city start: on its main path only). */
 function earlierClueReachable(content: ProgressionContent, cityId: string, clueId: string, mode: Mode): boolean {
@@ -414,7 +424,7 @@ const onMainPath = (content: ProgressionContent, cityId: string, itemId: string)
 /** An item carried through the journey (`"carry": "journey"`) from a city before `city` in the same journey. */
 function carriedFromEarlier(content: ProgressionContent, city: City, itemId: string) {
   const item = content.items.find((entry) => entry.id === itemId);
-  return !!item && item.carry === "journey" && journeyOf(content, item.cityId)?.id === city.journeyId && orderOf(content, item.cityId) < city.order ? item : undefined;
+  return !!item && item.carry === "journey" && cameBefore(content, item.cityId, city) ? item : undefined;
 }
 
 /**
@@ -424,7 +434,8 @@ function carriedFromEarlier(content: ProgressionContent, city: City, itemId: str
 function spentOnTheWay(content: ProgressionContent, city: City, itemId: string): boolean {
   if (city.itemSpends.has(itemId)) return true;
   const carried = carriedFromEarlier(content, city, itemId);
-  return !!carried && journeyOf(content, carried.cityId)!.cities.slice(orderOf(content, carried.cityId), city.order)
+  return !!carried && journeyOf(content, carried.cityId)!.cities
+    .filter(({ id }) => id === carried.cityId || (cameBefore(content, id, city) && orderOf(content, id) > orderOf(content, carried.cityId)))
     .some(({ id }) => cityModel(content, id).itemSpends.has(itemId));
 }
 

@@ -118,6 +118,9 @@
       "when": {
         "all": [
           {
+            "cityCompleted": "luxor"
+          },
+          {
             "episodeCompleted": "eg_cairo_main_great_sphinx"
           },
           {
