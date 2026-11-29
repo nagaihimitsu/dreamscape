@@ -511,7 +511,6 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 | 単体テスト | `npm run test:quick`、`tests/journeys/<旅行編ID>/` のテスト | 予算のテストなど |
 | 画面 | Debug 起動URL | 320・360・390px |
 | 通常の保存と再開 | 通常の操作で遊ぶ（Debug は代わりにならない） | 都市の途中でのセーブ・ロード、前の都市からの移り |
-| 公開前の全体 | `npm run verify`、`npm run test:e2e`、`npm run test:e2e:prod` | [開発時の確認](../docs/10_DEVELOPMENT_CHECKS.md)の「大きな変更・公開前」 |
 
 - Debug の使い方：開発サーバーでは `?debug` で場面の確認が開く。公開版では、Debug モードをオンにした端末だけ（入り方は [Debugで確かめる手引き](DEBUG_CHECK_GUIDE.md#12-公開版本番ビルドで)）。Debug の遊びは通常のセーブに触れない。関係の値の変化は Debug モードの間だけ画面に出る。
 - 止まるものと注意の分かれ目（第一原則）：止まるのは、進めなくなる・参照先がない・二重に払う／受け取る・保存が食い違うものと、告白を乱数で変えない・出典の印の決まりを破るもの。そのほか（恋愛でしかクリアできない都市、お金で詰むおそれ、決して満たされない条件など）は注意で知らせ、作者が決める（[生成時の検査と報告](../docs/02_TECH_ARCHITECTURE.md#生成時の検査と報告)）。
@@ -525,8 +524,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
   1. `npm run journey:readiness -- --journey <旅行編ID>` で、準備中であること以外の問題がない。
   2. `npm run journey:release -- --check --journey <旅行編ID> --through <都市ID>`（制作ツールの道では `--narrative`・`--translations` も）。
   3. 通ったら同じコマンドを `--apply` で実行する。都市が `complete`、旅行編が `available` になる。`complete` の都市には都市フィナーレが要る。
-  4. `npm run verify` と E2E 一式。
-  5. コミットして PR を出す（PR の CI は本番ビルド）。`main` へ入ると `pages.yml` が GitHub Pages へ公開する。
+  4. コミットして PR を出す（PR の CI は本番ビルド）。`main` へ入ると `pages.yml` が GitHub Pages へ公開する。
 - 守る決まり：`status` を手で書き換えない。公開後はIDを変えない。料金の出典に有効期限があるものは、公開の前に確かめ直す。
 - 確かめ方と終わりの目安：公開版で、新しい旅（場合B）か前の都市からの移り（場合A）を通常の操作で遊べる。
 - インド編では：[完成確認と公開](journeys/golden_triangle/drafts/RELEASE_GATE.md)の手順で、デリー → アーグラ → ジャイプールの順に反映した。
@@ -693,7 +691,6 @@ Git の履歴（`git log origin/main`）から、ゴールデントライアン�
 - [ ] `npm run content:build` が通り、注意を読んだ
 - [ ] 公開の状態にした後、`npm run test:walk` で新しい都市をクリアし、エピローグを読み、都市を出られる
 - [ ] 320・360・390px の画面で見た。通常の操作でセーブ・ロードした
-- [ ] `npm run verify` と E2E 一式が通る
 
 ### 公開
 
