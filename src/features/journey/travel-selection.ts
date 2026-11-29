@@ -3,11 +3,12 @@
 // press on the same name or 休む travels when there is exactly one way, after the arming
 // time; otherwise the choices show inline and one of them travels. The hook
 // useTravelSelection runs these, calls the game's handlers and performs the scrolls.
+import { TOUCH } from "../../components/touch";
 import type { DestinationChoices, TravelSleepChoices } from "../../domain/travel-destinations";
 import type { TravelMode } from "../../domain/travel-game";
 
 /** A second press (or a choice) counts only this long after the press that selected or revealed it. */
-export const ARMING_MS = 300;
+export const ARMING_MS = TOUCH.guardMs;
 /** The map's flyTo after a selection (0 with reduced motion). */
 export const FOCUS_MS = 400;
 
@@ -190,7 +191,7 @@ export function stripText(choices: DestinationChoices): string {
 /** What the live region says for the selected target (`name` = the place's display name). */
 export function announcement(target: TargetChoices, name: string, openEventId: string | null = null): string {
   if (target.kind === "sleep")
-    return target.choices.onlyWay ? "滞在先のホテルを選びました。もう一度『休む』を押すと休みます。" : "滞在先のホテルを選びました。帰り方を選んでください。";
+    return target.choices.onlyWay ? "ホテルを選びました。もう一度「休む」を押すと休みます。" : "ホテルを選びました。帰り方を選んでください。";
   const choices = target.choices;
   if (!choices) return `${name}（現在地）を選びました。ここで始められる予定はありません。`;
   if (!choices.available) return `${name}を選びました。今は行けません。${choices.reason ?? ""}`;

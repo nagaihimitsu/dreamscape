@@ -1,3 +1,4 @@
+import { PLACE_MARK } from "../journey/place-marks";
 import { useState } from "react";
 import { DERIVED_PHOTO_NOTE_JA } from "../../content/credits";
 import { derivedImagePath } from "../../content/derived-images";
@@ -23,7 +24,7 @@ export function WordBook({ answered }: { answered: readonly AnsweredWordSource[]
         <span className="word-book-place-photo" aria-hidden="true">
           {group.photo
             ? <img src={`${import.meta.env.BASE_URL}${derivedImagePath(group.photo, "card")}`} alt="" width={480} height={320} loading="lazy" decoding="async" />
-            : <span className="word-book-place-plain" style={group.tileColor ? { backgroundColor: group.tileColor } : undefined}>◇</span>}
+            : <span className="word-book-place-plain">{PLACE_MARK.main}</span>}
         </span>
         <h3 id={`word-book-${group.key}`}>{group.cityNameJa} ／ {group.placeNameJa}</h3>
       </div>

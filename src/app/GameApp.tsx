@@ -467,7 +467,7 @@ export function GameApp({
   // The day's end (docs/02 「一日の終わり」): free time at 21:00 or later is not shown. When control comes back to it (after a move,
   // a wait, a scene, a date or a tour, a load, the page's start), getDayEnd says what comes instead: with night actions open or
   // something new on the SNS tonight, the night screen (below); with neither, the game rests by itself through the same action as 「休む」 (its cheapest way home) with
-  // its one night visual. Once the night screen has shown tonight (this tab's memory), it stays for its 「ホテルで休む」 when its
+  // its one night visual. Once the night screen has shown tonight (this tab's memory), it stays for its 「休む」 when its
   // last action is done, so a night never has two night visuals.
   const dayEnd = game ? getDayEnd(game) : null;
   const nightShown = useRef<{ cityId: string; day: number } | null>(null);
@@ -1020,7 +1020,7 @@ export function GameApp({
   const encounterPlate = game && activeEncounter ? speakerPlate(activeEncounter.frame,
     { heroine: game.heroineName, player: game.playerName, enemy: encounterPerson?.nameJa }, storyState.people) : undefined;
   const encounterLandmark = landmarks.find((landmark) => landmark.id === currentEncounter?.landmarkId);
-  // The place the party is at, as the screens name it (the hotel is 「滞在先のホテル」, never its data name).
+  // The place the party is at, as the screens name it (the hotel is 「ホテル」, never its data name).
   const encounterHere = currentEncounter && getCityContent(currentEncounter.cityId).travel.places.find((place) => place.id === game?.travel.currentPlaceId);
   const encounterHereJa = game && encounterHere ? placeDisplayName(game, encounterHere) : undefined;
   const encounterImage = tourismAssets.find((asset) => asset.id === encounterLandmark?.imageAssetId);
@@ -1570,7 +1570,7 @@ export function GameApp({
         </div>
         {confirmAgain.status === "invalid" && confirmAgain.raw === null && <p role="alert">このブラウザの保存領域を読み取れないため、始められません。保存の設定を確認してください。</p>}
         <ModalAnswers
-          cancel={<button type="button" className="secondary" autoFocus onClick={() => setConfirmAgain(null)}>戻る</button>}
+          cancel={<button type="button" className="secondary" autoFocus onClick={() => setConfirmAgain(null)}>やめる</button>}
           action={<button type="button" className="primary" data-testid="again-confirm"
             disabled={confirmAgain.status === "invalid" && confirmAgain.raw === null}
             onClick={() => beginAgain(confirmAgain.status === "empty" ? null : confirmAgain.raw, againDifficulty)}>最初から始める</button>} />

@@ -1,8 +1,10 @@
+import { PLACE_MARK } from "./place-marks";
 import { useEffect, useRef, useState } from "react";
 import type * as L from "leaflet";
 import { useLeaflet, type Leaflet } from "./leaflet";
 import type { TravelPlace } from "../../content/travel-schemas";
-import { escapeHtml, markGlyphs, OSM_TILES, reducedMotion } from "./PlaceMap";
+import { escapeHtml, markGlyphs, OSM_TILES } from "./PlaceMap";
+import { motionReduced } from "../../components/reduced-motion";
 import { whenLaidOut } from "./when-laid-out";
 import "./place-map.css";
 import "./travel-menu.css";
@@ -89,11 +91,11 @@ function LeafletInsetMap({ L, here, there, name, glyph, visited = [] }: InsetPro
     const from = here && here.id !== there.id ? here : null;
     const stamp = (place: TravelPlace) => (visitedKey.split(" ").includes(place.id) ? " is-visited" : "");
     if (from) mark(L, from,`<span class="travel-map-marker is-here${stamp(from)}" aria-hidden="true">${markGlyphs(false, false)}</span><span class="travel-map-marker-label is-below" aria-hidden="true">現在地</span>`, 32).addTo(group);
-    mark(L, there,`<span class="travel-map-marker is-selected${here && !from ? " is-here" : ""}${stamp(there)}" aria-hidden="true">${markGlyphs(glyph === "◆", glyph === "♥")}</span><span class="travel-map-marker-label" aria-hidden="true">${escapeHtml(name)}</span>`, 40).addTo(group);
+    mark(L, there,`<span class="travel-map-marker is-selected${here && !from ? " is-here" : ""}${stamp(there)}" aria-hidden="true">${markGlyphs(glyph === PLACE_MARK.main, glyph === PLACE_MARK.date)}</span><span class="travel-map-marker-label" aria-hidden="true">${escapeHtml(name)}</span>`, 44).addTo(group);
     // The view needs the frame's size (in a dialog, a frame or so later).
     return whenLaidOut(frame, () => {
       map.invalidateSize();
-      const animate = viewed.current && !reducedMotion();
+      const animate = viewed.current && !motionReduced();
       viewed.current = true;
       if (!from) {
         map.setView([there.latitude, there.longitude], INSET_MAX_ZOOM, { animate });

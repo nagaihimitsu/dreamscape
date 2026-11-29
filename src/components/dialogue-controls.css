@@ -4,7 +4,7 @@
    name as without one, halfway between where they once started under each). */
 :root {
   /* The head's height, with or without a band: the band's padding (4 + 5), its one line and its margin below (6). */
-  --vn-head-height: calc(9px + var(--ds-text-body) * var(--ds-leading-tight) + 6px);
+  --vn-head-height: calc(9px + var(--ds-text-body) * var(--ds-leading-tight) + var(--ds-space-2));
 }
 .vn-window-head {
   position: relative;
@@ -49,7 +49,7 @@
   line-height: var(--ds-leading-tight);
   letter-spacing: var(--ds-tracking-2);
   overflow-wrap: anywhere;
-  transition: translate var(--motion-medium) var(--ease-out);
+  transition: translate var(--motion-short) var(--ease-out);
 }
 .reduce-motion .vn-window-head > .speaker { transition: none; }
 @media (prefers-reduced-motion: reduce) { .vn-window-head > .speaker { transition: none; } }
@@ -59,8 +59,8 @@
    the band reads on). It never breaks inside; a long name wraps before it. */
 .vn-window-head > .speaker :is(.speaker-remembered, .speaker-tag) {
   display: inline-block;
-  margin-left: 0.5em;
-  padding: 0 0.4em;
+  margin-left: var(--ds-space-2);
+  padding: 0 var(--ds-space-1);
   border: var(--ds-edge-thin) solid currentColor;
   border-radius: var(--ds-radius-control);
   font-size: var(--ds-text-small);
@@ -79,8 +79,8 @@
 .dialogue-controls {
   position: absolute;
   z-index: 2;
-  left: 4px;
-  bottom: 4px;
+  left: var(--ds-space-1);
+  bottom: var(--ds-space-1);
   display: flex;
   align-items: center;
   gap: var(--ds-space-2);
@@ -91,9 +91,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  min-width: 44px;
-  min-height: 44px;
+  width: var(--ds-press-small);
+  min-width: var(--ds-press-small);
+  min-height: var(--ds-press-small);
   margin: 0;
   padding: 0;
   border: 0;
@@ -106,15 +106,7 @@
   transition: background-color var(--motion-fast) var(--ease-out);
 }
 .dialogue-controls button.text-button:hover:enabled { background: var(--ds-glass-mark-hover); }
-.dialogue-controls .icon { display: block; width: 20px; height: 20px; color: currentColor; }
-.dialogue-controls .dialogue-tool-word {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
+.dialogue-controls .icon { display: block; width: var(--ds-icon); height: var(--ds-icon); color: currentColor; }
 @container vn-window (width < 24em) {
   .vn-window-head { padding: 0 var(--ds-space-2); }
   .vn-window-head > .speaker { padding: var(--ds-space-1) var(--ds-space-4) var(--ds-space-1); }
@@ -124,7 +116,6 @@
   background: var(--ds-glass-mark-on);
   color: var(--ds-glass-mark-full);
 }
-.dialogue-controls .text-button:disabled { opacity: var(--ds-opacity-faint); cursor: default; }
 .dialogue-controls .text-button:focus-visible {
   outline: var(--ds-edge-thick) solid var(--ds-focus);
   outline-offset: 0;

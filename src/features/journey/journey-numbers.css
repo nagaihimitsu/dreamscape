@@ -2,7 +2,7 @@
    one to a row on the narrowest phones; the numbers large enough to read at a glance. */
 /* The colours of this stylesheet's own things, named once (docs/14 「デザインの決まり」). */
 :root {
-  --journey-numbers-journey-numbers-edge: rgba(36, 38, 43, 0.14);
+  --journey-numbers-journey-numbers-edge: color-mix(in srgb, var(--ds-gray-1) 16%, transparent);
 }
 .journey-numbers {
   margin: var(--ds-space-3) 0;
@@ -42,7 +42,7 @@
 /* In the end roll: no card, the numbers set on the night between two white lines, labels small and spaced. */
 .end-roll .journey-numbers {
   margin: var(--ds-space-8) auto 0;
-  max-width: 32rem;
+  max-width: var(--ds-card);
   padding: var(--ds-space-6) var(--ds-space-1);
   border: 0;
   border-block: var(--ds-edge-thin) solid var(--journey-numbers-journey-numbers-edge);

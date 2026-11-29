@@ -25,16 +25,16 @@
   flex: none;
   display: inline-grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: var(--ds-size-4);
+  height: var(--ds-size-4);
   border-radius: 50%;
   background: var(--ds-surface);
   box-shadow: 0 0 0 var(--ds-edge) var(--ds-light);
   overflow: hidden;
 }
-.sns-face.is-xs { width: 20px; height: 20px; }
-.sns-face.is-sm { width: 24px; height: 24px; }
-.sns-face.is-lg { width: 64px; height: 64px; box-shadow: 0 0 0 var(--ds-edge) var(--ds-light), 0 0 0 var(--ds-edge-thick) var(--ds-hairline); }
+.sns-face.is-xs { width: var(--ds-size-3); height: var(--ds-size-3); }
+.sns-face.is-sm { width: var(--ds-size-3); height: var(--ds-size-3); }
+.sns-face.is-lg { width: var(--ds-size-5); height: var(--ds-size-5); box-shadow: 0 0 0 var(--ds-edge) var(--ds-light), 0 0 0 var(--ds-edge-thick) var(--ds-hairline); }
 .sns-face .character-face { width: 100%; height: 100%; border: 0; }
 .sns-face-initial { color: var(--ds-ink-muted); font-size: var(--ds-text-small); font-weight: var(--ds-weight-bold); line-height: 1; }
 .sns-face.is-lg .sns-face-initial { font-size: var(--ds-text-heading); }
@@ -49,7 +49,7 @@
   align-items: center;
   gap: var(--ds-space-2);
   width: 100%;
-  min-height: 48px;
+  min-height: var(--ds-press);
   padding: var(--ds-space-2) var(--ds-space-2) var(--ds-space-2) var(--ds-space-4);
   border: var(--ds-edge-thin) solid var(--ds-line);
   border-radius: var(--ds-radius-control);
@@ -60,11 +60,11 @@
   text-align: left;
 }
 .sns .sns-met-all > .sns-faces { margin-left: auto; }
-.sns-met-all > .icon, .sns-day-met > .icon, .sns-person-row > .icon { flex: none; width: 18px; height: 18px; color: var(--ds-ink-muted); }
+.sns-met-all > .icon, .sns-day-met > .icon, .sns-person-row > .icon { flex: none; width: var(--ds-icon); height: var(--ds-icon); color: var(--ds-ink-muted); }
 
 /* A night's heading 「デリー · 2日目」, a hairline to the faces of the people met that day. */
 .sns-day { margin-top: var(--ds-space-4); }
-.sns-day-head { display: flex; align-items: center; gap: var(--ds-space-2); min-height: 44px; }
+.sns-day-head { display: flex; align-items: center; gap: var(--ds-space-2); min-height: var(--ds-press-small); }
 .sns-day-head h3,
 .sns-section-title {
   flex: none;
@@ -77,14 +77,14 @@
   overflow-wrap: anywhere;
 }
 .sns-rule { flex: 1 1 auto; min-width: 12px; height: 1px; background: var(--ds-line); }
-.sns .sns-day-met { display: inline-flex; flex: none; align-items: center; gap: var(--ds-space-1); min-width: 44px; min-height: 44px; padding: 0 var(--ds-space-1) 0 var(--ds-space-2); }
+.sns .sns-day-met { display: inline-flex; flex: none; align-items: center; gap: var(--ds-space-1); min-width: var(--ds-press-small); min-height: var(--ds-press-small); padding: 0 var(--ds-space-1) 0 var(--ds-space-2); }
 
 /* A card: the photo band (its slides side by side, the one on show in the middle, its neighbours peeking at the sides),
    the dots, and the part under the band. It reaches the dialog's sides, so the neighbours peek from its edges. */
 .sns-card { margin: var(--ds-space-1) 0 var(--ds-space-4); scroll-margin-top: 72px; }
 .sns-strip {
   position: relative;
-  margin: 0 calc(-1 * var(--modal-pad-inline, 16px));
+  margin: 0 calc(-1 * var(--modal-pad-inline, var(--ds-space-4)));
   padding: var(--ds-space-2) 0 var(--ds-space-2);
   overflow: hidden;
   /* Sideways moves of a finger on the band turn the photos (useSwipe: far enough, or a quick flick); upright ones scroll, a
@@ -98,7 +98,7 @@
   align-items: flex-start;
   gap: var(--sns-gap);
   transform: translateX(calc(var(--sns-at, 0) * -1 * (var(--sns-slide) + var(--sns-gap)) + var(--swipe-dx, 0px)));
-  transition: transform 280ms var(--ease-out);
+  transition: transform var(--motion-short) var(--ease-out);
 }
 .sns-strip[data-swiping] .sns-track { transition: none; }
 .sns-slide { flex: 0 0 var(--sns-slide); min-width: 0; }
@@ -115,8 +115,8 @@
   z-index: 1;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: var(--ds-press-small);
+  height: var(--ds-press-small);
 }
 .sns-turn.is-prev { left: 0; }
 .sns-turn.is-next { right: 0; }
@@ -126,7 +126,7 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--ds-light) 94%, transparent);
+  background: color-mix(in srgb, var(--ds-light) 100%, transparent);
   color: var(--ds-ink);
   font-size: var(--ds-text-heading);
   line-height: 1;
@@ -145,18 +145,18 @@
 .sns-photo { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--ds-radius-control); background: var(--ds-photo-mat); }
 .sns .sns-photo-open { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .sns-photo-open img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.sns-photo-open:focus-visible { outline-offset: -3px; }
+.sns-photo-open:focus-visible { outline-offset: var(--ds-focus-offset-in); }
 /* The writer at the photo's top left: their face, their name small under it (white with the scene's shadow). */
 .sns .sns-author {
   position: absolute;
-  top: 4px;
-  left: 4px;
+  top: var(--ds-space-1);
+  left: var(--ds-space-1);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0;
-  min-width: 44px;
-  min-height: 44px;
+  min-width: var(--ds-press-small);
+  min-height: var(--ds-press-small);
   padding: var(--ds-space-1) var(--ds-space-1);
   color: var(--ds-light);
 }
@@ -189,13 +189,13 @@
   pointer-events: none;
 }
 /* The card's margin: the post's line, its translation under it, the heart at its right. */
-.sns-margin { display: flex; align-items: center; gap: var(--ds-space-1); min-height: 44px; padding: var(--ds-space-1) 0 var(--ds-space-1) var(--ds-space-1); color: var(--ds-ink); }
+.sns-margin { display: flex; align-items: center; gap: var(--ds-space-1); min-height: var(--ds-press-small); padding: var(--ds-space-1) 0 var(--ds-space-1) var(--ds-space-1); color: var(--ds-ink); }
 .sns-line { display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0; padding: var(--ds-space-1) 0; }
 .sns-line-text { font-family: var(--ds-font-sans); font-size: var(--ds-text-note); font-weight: var(--ds-weight-bold); line-height: var(--ds-leading-body); overflow-wrap: anywhere; }
 .sns-line-translation { color: var(--ds-ink-muted); font-size: var(--ds-text-small); line-height: var(--ds-leading-body); overflow-wrap: anywhere; }
 /* The heart: a line, red and filled once pressed. */
-.sns .sns-like { display: grid; flex: none; place-items: center; width: 44px; height: 44px; color: var(--ds-ink-muted); }
-.sns-like .icon { width: 22px; height: 22px; }
+.sns .sns-like { display: grid; flex: none; place-items: center; width: var(--ds-press-small); height: var(--ds-press-small); color: var(--ds-ink-muted); }
+.sns-like .icon { width: var(--ds-icon-large); height: var(--ds-icon-large); }
 .sns-like.is-liked { color: var(--sns-like); }
 .sns-like.is-liked .icon path { fill: currentColor; }
 .sns-like.is-still { width: 32px; }
@@ -206,36 +206,36 @@
 /* The dots: one per photo, bunched by post with room between posts; a post with a new comment has a red dot beside. */
 .sns-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ds-space-1) var(--ds-space-3); margin: -2px 0 var(--ds-space-2); }
 .sns-dot-group { display: inline-flex; align-items: center; gap: var(--ds-space-1); }
-.sns-dot { width: 6px; height: 6px; border-radius: 50%; background: color-mix(in srgb, var(--ds-ink-muted) 35%, transparent); }
+.sns-dot { width: var(--ds-size-1); height: var(--ds-size-1); border-radius: 50%; background: color-mix(in srgb, var(--ds-ink-muted) 32%, transparent); }
 .sns-dot.is-on { background: var(--ds-ink); }
-.sns-new-dot { flex: none; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--sns-like); }
+.sns-new-dot { flex: none; display: inline-block; width: var(--ds-size-1); height: var(--ds-size-1); border-radius: 50%; background: var(--sns-like); }
 
 /* Under the band: every post's part in one cell (the card as tall as the tallest), the one on show seen. */
 .sns-unders { display: grid; }
 .sns-under { grid-area: 1 / 1; visibility: hidden; }
 .sns-under[data-current] { visibility: visible; }
 .sns-under-paper { padding: var(--ds-space-1) var(--ds-space-2); border-radius: var(--ds-radius-control); background: var(--ds-surface-chosen); color: var(--ds-ink); }
-.sns-likers { display: flex; align-items: center; gap: var(--ds-space-2); min-height: 32px; color: var(--sns-like); }
-.sns-likers .icon { width: 16px; height: 16px; }
+.sns-likers { display: flex; align-items: center; gap: var(--ds-space-2); min-height: var(--ds-press-small); color: var(--sns-like); }
+.sns-likers .icon { width: var(--ds-icon-small); height: var(--ds-icon-small); }
 .sns-likers .icon path { fill: currentColor; }
 .sns-likers + .sns-comments { border-top: var(--ds-edge-thin) solid var(--ds-line); }
 /* A comment a line: face, name (bold), words; the replies set in with a smaller face (no side line). */
 .sns-comments { margin: 0; padding: 0; list-style: none; }
-.sns-comment-line { display: flex; align-items: center; gap: var(--ds-space-2); min-height: 44px; font-size: var(--ds-text-note); line-height: var(--ds-leading-body); }
-.sns-comment-line.is-reply { padding-left: var(--ds-space-6); min-height: 40px; }
+.sns-comment-line { display: flex; align-items: center; gap: var(--ds-space-2); min-height: var(--ds-press-small); font-size: var(--ds-text-note); line-height: var(--ds-leading-body); }
+.sns-comment-line.is-reply { padding-left: var(--ds-space-6); min-height: var(--ds-press-small); }
 .sns-comment-line > .sns-new-dot { margin-right: -2px; }
-.sns .sns-who { display: inline-flex; flex: none; align-items: center; gap: var(--ds-space-2); min-height: 44px; font-weight: var(--ds-weight-bold); }
-.sns-comment-line.is-reply .sns-who { min-height: 40px; }
+.sns .sns-who { display: inline-flex; flex: none; align-items: center; gap: var(--ds-space-2); min-height: var(--ds-press-small); font-weight: var(--ds-weight-bold); }
+.sns-comment-line.is-reply .sns-who { min-height: var(--ds-press-small); }
 .sns-who-name { overflow-wrap: anywhere; }
 .sns-comment-text { display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
 .sns-comment-translation { color: var(--ds-ink-muted); font-size: var(--ds-text-small); }
 
 /* A page over the timeline: 「‹ SNS」 at its top left, then its title. */
-.sns .sns-back { display: inline-flex; align-items: center; gap: var(--ds-space-1); min-height: 44px; padding: 0 var(--ds-space-2) 0 var(--ds-space-1); color: var(--ds-ink-muted); font-size: var(--ds-text-note); }
+.sns .sns-back { display: inline-flex; align-items: center; gap: var(--ds-space-1); min-height: var(--ds-press-small); padding: 0 var(--ds-space-2) 0 var(--ds-space-1); color: var(--ds-ink-muted); font-size: var(--ds-text-note); }
 .sns-back > span[aria-hidden] { font-size: var(--ds-text-large); line-height: 1; }
 .sns-page-title { margin: var(--ds-space-1) 0 var(--ds-space-2); font-family: var(--ds-font-sans); font-size: var(--ds-text-large); line-height: var(--ds-leading-tight); overflow-wrap: anywhere; }
 .sns-page-title:focus { outline: none; }
-.sns-page-title:focus-visible { outline: var(--ds-edge-thick) solid var(--ds-focus); outline-offset: 2px; box-shadow: var(--ds-focus-halo); }
+.sns-page-title:focus-visible { outline: var(--ds-edge-thick) solid var(--ds-focus); outline-offset: var(--ds-focus-offset); box-shadow: var(--ds-focus-halo); }
 .sns-post-title { color: var(--ds-ink-muted); font-family: inherit; font-size: var(--ds-text-note); }
 .sns-section-title { display: flex; align-items: center; gap: var(--ds-space-2); max-width: none; margin: var(--ds-space-4) 0 var(--ds-space-2); }
 .sns-section-title > span:first-child { flex: none; max-width: 70%; }
@@ -247,7 +247,7 @@
   align-items: center;
   gap: var(--ds-space-2);
   width: 100%;
-  min-height: 56px;
+  min-height: var(--ds-press-large);
   padding: var(--ds-space-2) var(--ds-space-1);
   border-bottom: var(--ds-edge-thin) solid var(--ds-line);
   text-align: left;
@@ -272,7 +272,7 @@
 .sns-grid.is-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .sns .sns-grid button { display: block; width: 100%; aspect-ratio: 1; overflow: hidden; background: var(--ds-photo-mat); }
 .sns-grid img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.sns-grid button:focus-visible { outline: var(--ds-edge-thick) solid var(--ds-dark-2); outline-offset: -3px; box-shadow: none; }
+.sns-grid button:focus-visible { outline: var(--ds-edge-thick) solid var(--ds-dark-2); outline-offset: var(--ds-focus-offset-in); box-shadow: none; }
 /* Their comments on her posts: the post's photo small, the comment beside it. */
 .sns-their-comments { margin: 0; padding: 0; list-style: none; }
 .sns .sns-their-comments button {
@@ -280,14 +280,14 @@
   align-items: center;
   gap: var(--ds-space-2);
   width: 100%;
-  min-height: 56px;
+  min-height: var(--ds-press-large);
   padding: var(--ds-space-1) 0;
   font-size: var(--ds-text-body);
   line-height: var(--ds-leading-body);
   text-align: left;
   overflow-wrap: anywhere;
 }
-.sns-their-comments img { flex: none; width: 48px; height: 48px; border-radius: var(--ds-radius-control); object-fit: cover; }
+.sns-their-comments img { flex: none; width: var(--ds-press); height: var(--ds-press); border-radius: var(--ds-radius-control); object-fit: cover; }
 /* 旅の数字 on the heroine's page: small, the numbers at a subhead's size. */
 .sns-numbers .journey-numbers { margin: var(--ds-space-4) 0 var(--ds-space-1); padding: var(--ds-space-2) var(--ds-space-3); }
 .sns-numbers .journey-numbers h3 { margin-bottom: var(--ds-space-1); font-size: var(--ds-text-small); color: var(--ds-ink-muted); }

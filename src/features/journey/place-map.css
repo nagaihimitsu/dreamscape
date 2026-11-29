@@ -8,15 +8,15 @@
 .travel-map-expand {
   position: absolute;
   z-index: var(--ds-layer-map-control);
-  top: 10px;
-  right: 10px;
+  top: var(--ds-space-2);
+  right: var(--ds-space-2);
   display: inline-flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: var(--ds-space-1);
-  min-width: 44px;
-  min-height: 44px;
+  min-width: var(--ds-press-small);
+  min-height: var(--ds-press-small);
   margin: 0;
   padding: var(--ds-space-1) var(--ds-space-1);
   border: var(--ds-edge) solid transparent;
@@ -31,19 +31,19 @@
   white-space: nowrap;
   cursor: pointer;
 }
-.travel-map-expand .icon { width: 18px; height: 18px; color: var(--ds-ink); }
+.travel-map-expand .icon { width: var(--ds-icon); height: var(--ds-icon); color: var(--ds-ink); }
 /* The legend names each mark by its shape (§3.5); each item stays whole. */
 .travel-map-legend { display: flex; flex-wrap: wrap; gap: 0 var(--ds-space-3); margin: 0; font-size: var(--ds-text-small); font-weight: var(--ds-weight-medium); line-height: var(--ds-leading-body); }
 .travel-map-legend > span { white-space: nowrap; }
 /* The stamp of 「行った場所」 as the marks carry it (travel-menu.css .is-visited). */
-.travel-map-legend-visited { display: inline-grid; place-items: center; width: 14px; height: 14px; margin: 0 var(--ds-space-1); border-radius: 50%; background: var(--ds-ink); color: var(--ds-surface); font-size: var(--ds-text-small); font-weight: var(--ds-weight-bold); line-height: 1; vertical-align: -1px; }
+.travel-map-legend-visited { display: inline-grid; place-items: center; width: var(--ds-size-2); height: var(--ds-size-2); margin: 0 var(--ds-space-1); border-radius: 50%; background: var(--ds-ink); color: var(--ds-surface); font-size: var(--ds-text-small); font-weight: var(--ds-weight-bold); line-height: 1; vertical-align: -1px; }
 /* The trail (PlaceMap, visited-places.ts trailPlaceIds): a place been to that has no mark of its own keeps the stamp
    alone, smaller and under the marks; it is not a control (no taps, no focus). */
 .travel-map-trail-wrap { background: transparent; border: 0; pointer-events: none; }
-.travel-map-trail { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--ds-ink); color: var(--ds-surface); font-size: var(--ds-text-small); font-weight: var(--ds-weight-bold); line-height: 1; box-shadow: 0 0 0 var(--ds-edge) var(--ds-light), var(--ds-shadow-small); }
+.travel-map-trail { display: grid; place-items: center; width: var(--ds-size-2); height: var(--ds-size-2); border-radius: 50%; background: var(--ds-ink); color: var(--ds-surface); font-size: var(--ds-text-small); font-weight: var(--ds-weight-bold); line-height: 1; box-shadow: 0 0 0 var(--ds-edge) var(--ds-light), var(--ds-shadow-small); }
 .free-time-hub .travel-map-notes > :last-child:not(.travel-map-error) { padding-bottom: var(--ds-space-2); }
 .travel-map-error { margin: var(--ds-space-1) 0 0; font-size: var(--ds-text-note); line-height: var(--ds-leading-body); }
-.travel-map-legend-disc { display: inline-block; width: 12px; height: 12px; margin: 0 var(--ds-space-1) 0 var(--ds-space-1); border-radius: 50%; background: var(--ds-dark); box-shadow: 0 0 0 var(--ds-edge) var(--ds-light), 0 0 0 var(--ds-edge-thick) var(--ds-dark); vertical-align: -1px; }
+.travel-map-legend-disc { display: inline-block; width: var(--ds-size-2); height: var(--ds-size-2); margin: 0 var(--ds-space-1) 0 var(--ds-space-1); border-radius: 50%; background: var(--ds-dark); box-shadow: 0 0 0 var(--ds-edge) var(--ds-light), 0 0 0 var(--ds-edge-thick) var(--ds-dark); vertical-align: -1px; }
 /* The map's zoom: the light pane to press (styles.css --ds-press-shadow; 2026-11-27 user request: one UI), its two
    presses on the light ground with the glass's hairline between them. */
 .leaflet-container .leaflet-control-zoom { border: var(--ds-edge) solid transparent; border-radius: var(--ds-radius-pane); overflow: hidden; box-shadow: var(--ds-press-shadow); }
@@ -85,8 +85,8 @@
 dialog.modal.travel-map-modal {
   --modal-pad-top: var(--ds-space-3);
   --modal-pad-inline: var(--ds-space-3);
-  width: min(760px, calc(100% - 24px));
-  max-height: calc(100dvh - 24px);
+  width: min(var(--ds-width), calc(100% - var(--ds-space-6)));
+  max-height: calc(100dvh - var(--ds-space-6));
   padding: var(--ds-space-3);
   overflow: hidden;
 }
@@ -104,7 +104,7 @@ dialog.modal.travel-map-modal[open] { display: flex; flex-direction: column; }
 /* The map leaves room for the title band and, in free time, the bar. */
 dialog.modal.travel-map-modal .travel-map-frame { height: clamp(180px, calc(100svh - 420px), 520px); }
 .travel-map-modal-place { display: flex; align-items: center; gap: var(--ds-space-2); margin-top: var(--ds-space-2); font-size: var(--ds-text-note); }
-.travel-map-modal-place select { flex: 1; min-width: 0; min-height: 44px; font: inherit; }
+.travel-map-modal-place select { flex: 1; min-width: 0; min-height: var(--ds-press-small); font: inherit; }
 /* 「地点を名前で探す」's select (2026-11-27 user request: one UI): the light pane of the presses in the dialog, its field's
    edge (3:1) drawn fine inside it, the talk's choice's corner and a soft shadow; the system's own box and arrow give way
    to a drawn chevron in the ink. */
@@ -128,7 +128,7 @@ dialog.modal.travel-map-modal .travel-map-frame { height: clamp(180px, calc(100s
 .travel-map-bar {
   flex: none;
   margin: 0 -12px -12px;
-  padding: var(--ds-space-2) var(--ds-space-3) calc(8px + env(safe-area-inset-bottom, 0px));
+  padding: var(--ds-space-2) var(--ds-space-3) calc(8px + var(--ds-safe-bottom));
   border-top: var(--ds-edge-thin) solid var(--ds-line);
   background: var(--ds-surface-chosen);
   touch-action: manipulation;
@@ -144,7 +144,7 @@ dialog.modal.travel-map-modal .travel-map-frame { height: clamp(180px, calc(100s
   justify-content: center;
   width: auto;
   min-width: 96px;
-  min-height: 48px;
+  min-height: var(--ds-press);
   margin: 0;
   padding: var(--ds-space-2) var(--ds-space-4);
   font-size: var(--ds-text-body);

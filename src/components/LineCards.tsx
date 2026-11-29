@@ -49,11 +49,11 @@ export function cardReadingMs(card: LineCard | undefined): number {
 
 /**
  * Screens too low for a large card under the window (on a phone held upright, the room the window keeps under it is
- * less than a card below about 656 px): every card is a tab there (line-cards.css uses the same height).
+ * less than a card at 620 px or less): every card is a tab there (styles.css uses the same height).
  */
-export const LINE_CARDS_COMPACT_QUERY = "(max-height: 655px)";
+export const LINE_CARDS_COMPACT_QUERY = "(max-height: 620px)";
 /** Screens too narrow for two tabs beside the talk's controls (a 320-px phone): one tab at a time there. */
-const ONE_TAB_QUERY = "(max-width: 359px)";
+const ONE_TAB_QUERY = "(max-width: 360px)";
 function useMedia(query: string): boolean {
   return useSyncExternalStore((listener) => {
     const list = window.matchMedia(query);

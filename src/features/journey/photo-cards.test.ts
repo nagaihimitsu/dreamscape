@@ -93,12 +93,15 @@ describe("the row of cards", () => {
     expect(rowCards(photoCardEntries(places, map), { tour: false, locked: [], debug: true }).map((item) => item.kind)).toEqual(["wait", "place", "place", "place", "place", "stay"]);
   });
 
-  it("puts the city's shop at the right end, after 「ホテルに戻る」 (2026-11-20); it neither departs nor stands for a selection", () => {
-    const cards = rowCards(photoCardEntries(places, map), { tour: true, shop: "布地の店" });
+  it("puts the city's shop at the right end, after 「ホテル」 (2026-11-20); it stands for no selection, and a swipe up goes in only while it can be gone into", () => {
+    const cards = rowCards(photoCardEntries(places, map), { tour: true, shop: { nameJa: "布地の店", enters: false } });
     expect(cards.map((card) => card.id)).toEqual([WAIT_CARD_ID, "b", "c", "d", "a", TOUR_CARD_ID, STAY_CARD_ID, SHOP_CARD_ID]);
     const shop = cards.at(-1)!;
-    expect(shop).toEqual({ kind: "shop", id: SHOP_CARD_ID, nameJa: "布地の店" });
+    expect(shop).toEqual({ kind: "shop", id: SHOP_CARD_ID, nameJa: "布地の店", enters: false });
     expect([takesSwipe(shop), cardTarget(shop), cardKinds(shop)]).toEqual([false, null, "none"]);
+    // A talking shop whose scenes can run now: its swipe up goes in, as the other destinations go (2026-11-28).
+    const talking = rowCards([], { tour: false, shop: { nameJa: "布の問屋", enters: true } }).at(-1)!;
+    expect([talking.kind, takesSwipe(talking), cardTarget(talking)]).toEqual(["shop", true, null]);
     expect(defaultCardIndex(cards)).toBe(1);
     // A city without a shop: the row as before.
     expect(rowCards(photoCardEntries(places, map), { tour: false, shop: null }).at(-1)?.id).toBe(STAY_CARD_ID);
@@ -117,7 +120,7 @@ describe("the row of cards", () => {
     }
   });
 
-  it("starts with 「待機」 and ends with the tour, while there is one, and 「ホテルに戻る」", () => {
+  it("starts with 「待機」 and ends with the tour, while there is one, and 「ホテル」", () => {
     const entries = photoCardEntries(places, map);
     expect(rowCards(entries, { tour: true }).map((card) => card.id)).toEqual([WAIT_CARD_ID, "b", "c", "d", "a", TOUR_CARD_ID, STAY_CARD_ID]);
     expect(rowCards(entries, { tour: false }).map((card) => card.id)).toEqual([WAIT_CARD_ID, "b", "c", "d", "a", STAY_CARD_ID]);
@@ -151,14 +154,14 @@ describe("the row of cards", () => {
     expect(syncRow(cards, tour, { kind: "sleep" }, { fromMap: true })).toEqual({ turn: STAY_CARD_ID });
     // The map chose a place without a card (the current place): the chosen card is selected again.
     expect(syncRow(cards, tour, { kind: "place", placeId: "here" }, { fromMap: true })).toEqual({ select: null });
-    // Any other selection follows the row: the new day's first place over yesterday's 「ホテルに戻る」 (UI audit 2026-11-14:
+    // Any other selection follows the row: the new day's first place over yesterday's 「ホテル」 (UI audit 2026-11-14:
     // a habitual swipe up must not rest again), a card that joined over the one chosen before it.
     expect(syncRow(cards, b, { kind: "sleep" })).toEqual({ select: { kind: "place", placeId: "b" } });
     expect(syncRow(cards, c, { kind: "place", placeId: "b" })).toEqual({ select: { kind: "place", placeId: "c" } });
     expect(cardOfTarget(cards, { kind: "place", placeId: "here" })).toBeNull();
   });
 
-  it("fills a card for the story, a date or both, and leaves 「待機」, the tour and 「ホテルに戻る」 plain", () => {
+  it("fills a card for the story, a date or both, and leaves 「待機」, the tour and 「ホテル」 plain", () => {
     const cards = rowCards(photoCardEntries(places, map), { tour: true });
     expect(cards.map((card) => [card.id, cardKinds(card)])).toEqual([
       [WAIT_CARD_ID, "none"], ["b", "date"], ["c", "story"], ["d", "both"], ["a", "both"], [TOUR_CARD_ID, "none"], [STAY_CARD_ID, "none"],
@@ -188,8 +191,8 @@ describe("the row of cards", () => {
   });
 });
 
-describe("「待機」 and 「ホテルに戻る」 go by a swipe up too (user decision 2026-11-11)", () => {
-  it("takes a swipe up on a place's card, 「待機」 and 「ホテルに戻る」, never on the tour's", () => {
+describe("「待機」 and 「ホテル」 go by a swipe up too (user decision 2026-11-11)", () => {
+  it("takes a swipe up on a place's card, 「待機」 and 「ホテル」, never on the tour's", () => {
     const entry = { place: { id: "p" }, events: [], available: true } as unknown as PhotoCardEntry;
     expect(rowCards([entry], { tour: true }).map((card) => [card.kind, takesSwipe(card)]))
       .toEqual([["wait", true], ["place", true], ["tour", false], ["stay", true]]);
@@ -266,8 +269,8 @@ describe("「待機」 and 「ホテルに戻る」 go by a swipe up too (user d
     expect(waitChosenJa(null)).toBe("「待機」を選びました。今は待てません。");
     const sleep = { kind: "sleep" as const, choices: { options: [walk], onlyWay: walk.route } };
     expect(photoCardAnnouncement(sleep, "滞在先", null, "ホテルに戻って休む"))
-      .toBe("「ホテルに戻る」を選びました。帰り方を出しています（「ホテルに戻って休む」を選んでいます）。");
-    expect(photoCardAnnouncement(sleep, "滞在先")).toBe("「ホテルに戻る」を選びました。今は休めません。");
+      .toBe("「ホテル」を選びました。帰り方を出しています（「ホテルに戻って休む」を選んでいます）。");
+    expect(photoCardAnnouncement(sleep, "滞在先")).toBe("「ホテル」を選びました。今は休めません。");
   });
 });
 
@@ -322,7 +325,7 @@ describe("reading and moving through the cards", () => {
 
 describe("drags anywhere on the screen (the row arrangement)", () => {
   it("takes the way of a drag from its first movement past the slop, a tie sideways", () => {
-    expect(dragDirection(6, -6)).toBeNull();
+    expect(dragDirection(5, -5)).toBeNull();
     expect(dragDirection(-12, 4)).toBe("sideways");
     expect(dragDirection(10, -10)).toBe("sideways");
     expect(dragDirection(3, -14)).toBe("up");
@@ -331,7 +334,7 @@ describe("drags anywhere on the screen (the row arrangement)", () => {
 
   it("brings a lifted card back once its drag turns sideways", () => {
     expect(liftTurnedSideways(20, -10)).toBe(false);
-    expect(liftTurnedSideways(-40, -20)).toBe(true);
+    expect(liftTurnedSideways(-50, -20)).toBe(true);
     expect(liftTurnedSideways(40, -60)).toBe(false);
   });
 
@@ -412,7 +415,7 @@ describe("the cards new to the row", () => {
     expect(newCardIds(new Set([...row, "e"]), [...row.slice(0, 2), "e", ...row.slice(2)])).toEqual([]);
   });
 
-  it("never count 「待機」 or 「ホテルに戻る」", () => {
+  it("never count 「待機」 or 「ホテル」", () => {
     expect(newCardIds(new Set(["b"]), [WAIT_CARD_ID, "b", STAY_CARD_ID])).toEqual([]);
   });
 

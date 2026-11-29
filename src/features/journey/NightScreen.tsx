@@ -16,7 +16,7 @@ import "./night-rest.css";
 /** A button of the night screen: a night action, or the rest. */
 export type NightButton = { kind: NightAction | "rest"; label: string };
 
-/** The night screen's buttons now: the night actions open (getDayEnd), in their order, then 「ホテルで休む」. */
+/** The night screen's buttons now: the night actions open (getDayEnd), in their order, then 「休む」. */
 export function nightButtons(game: GameState, actions: readonly NightAction[], nextCityNameJa?: string): NightButton[] {
   return [...actions.map((kind) => ({ kind, label: nightActionLabelJa(kind, { nextCityNameJa }) })),
     { kind: "rest", label: NIGHT_REST_BUTTON_JA }];
@@ -79,7 +79,7 @@ export function NightScreen({ game, buttons, sns = null, reduceMotion, onAction,
 }
 
 /**
- * The night screen after its 「ホテルで休む」 has slept (useTravelEffects): the same screen, its line changed in place to
+ * The night screen after its 「休む」 has slept (useTravelEffects): the same screen, its line changed in place to
  * 「ホテルで休みました。」 and its buttons gone from sight (their room kept, so nothing moves; its route and line are the night's,
  * given by useTravelEffects), over the next morning, until it has
  * faded to it (2 s; a tap or Enter, Space or Esc ends it at once). With reduced motion it does not fade: the line shows plainly

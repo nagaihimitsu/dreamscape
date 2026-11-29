@@ -54,7 +54,7 @@ export function DialogueWindowHide({
         onHide?.();
       }}
     >
-      <Icon name="eye-off" /><span className="dialogue-tool-word">隠す</span>
+      <Icon name="eye-off" /><span className="dialogue-tool-word sr-only">隠す</span>
     </button>
   );
 }

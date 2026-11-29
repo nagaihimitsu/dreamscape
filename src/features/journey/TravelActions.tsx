@@ -58,12 +58,12 @@ export function TravelActions({ game, api, onTravelWait }: {
     <div className="travel-band-row">
       {/* One panel at a time: opening 待機 clears a selected 休む (its ways home would lie under the menu). */}
       <details className="travel-wait" ref={wait} onToggle={(toggle) => { if (toggle.currentTarget.open && selected) api.clear(); }}>
-        <summary aria-label="時間を進める"><Icon name="hourglass" /><span className="travel-band-word">待機</span></summary>
+        <summary aria-label="待機"><Icon name="hourglass" /><span className="travel-band-word">待機</span></summary>
         <div className="travel-wait-actions">
           {waitOptions.map((option) => <button key={option.until ?? "minutes"} type="button" className="secondary" disabled={!option.available} onClick={() => onTravelWait(option.minutes)}>{waitLabelJa(option)}</button>)}
         </div>
       </details>
-      <button type="button" className={`travel-sleep-toggle${selected ? " is-selected" : ""}`} aria-label="滞在先で休む" aria-expanded={selected}
+      <button type="button" className={`travel-sleep-toggle${selected ? " is-selected" : ""}`} aria-label="休む" aria-expanded={selected}
         aria-controls={selected ? `${id}-sleep` : undefined} aria-describedby={selected ? `${id}-selected ${id}-hint` : undefined}
         onKeyDown={(key) => { if (key.repeat && (key.key === "Enter" || key.key === " ")) key.preventDefault(); }}
         onClick={(click) => {

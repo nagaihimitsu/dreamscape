@@ -1,10 +1,11 @@
 // B案「写真札で旅先を選ぶ」 (docs/02 「街歩きの画面」), its rules as pure functions: the row of cards (「待機」, each place
-// with all its events, then the tour and 「ホテルに戻る」) and the card chosen first, the selection each card stands for,
-// the event and way a swipe up takes (and 「待機」's wait, 「ホテルに戻る」's way home), the fill and the tag that say what a
+// with all its events, then the tour and 「ホテル」) and the card chosen first, the selection each card stands for,
+// the event and way a swipe up takes (and 「待機」's wait, 「ホテル」's way home), the fill and the tag that say what a
 // place holds, how a card is read out, how the arrow keys and a flick move the choice, how big each card of the row is,
 // where a drag of the screen starts and which way it goes, when a swipe up departs, and when the cards stand in a
 // vertical list. The game's rules stay where they are: these only arrange what getTravelDestinations,
 // destinationChoicesOf, getTravelWaitOptions and getTravelSleepChoices say.
+import { TOUCH } from "../../components/touch";
 import { DAY_END, NIGHT_START } from "../../domain/travel";
 import type {
   DestinationChoices, EventChoice, RouteChoice, SleepOption, TravelDestinationEvent, TravelDestinationPlace, TravelWaitOption,
@@ -13,6 +14,7 @@ import type { TravelMode } from "../../domain/travel-game";
 import { compareRouteTime } from "../../domain/travel-routes";
 import { announcement, sameTarget, type SelectionTarget, type TargetChoices } from "./travel-selection";
 import { formatTravelTime } from "./travel-time";
+import { MOTION } from "../../components/motion";
 
 /** A place's card: the destination with every event there (sightseeing and dates alike). */
 export type PhotoCardEntry = {
@@ -42,7 +44,7 @@ export function photoCardEntries(places: readonly TravelDestinationPlace[], choi
   return [...entries.filter((entry) => entry.available), ...entries.filter((entry) => !entry.available)];
 }
 
-/** The ids of 「待機」's card, the tour's and 「ホテルに戻る」's (no place id starts with a colon). */
+/** The ids of 「待機」's card, the tour's and 「ホテル」's (no place id starts with a colon). */
 export const WAIT_CARD_ID = ":wait";
 export const TOUR_CARD_ID = ":tour";
 export const STAY_CARD_ID = ":stay";
@@ -55,8 +57,9 @@ export const lockedCardId = (dateId: string): string => `${LOCKED_PREFIX}${dateI
 
 /**
  * A card of the row: 「待機」 (the waits), a place, a date not open yet whose writer gave it a hint (`# hint:`, 2026-11-13;
- * date-rules.ts hintedLockedDates; only while Debug mode is on), the city's tour (booking, cancelling), 「ホテルに戻る」 (休む)
- * or the city's shop (its outfits; 2026-11-20, shop/catalog.json: `nameJa` is its name).
+ * date-rules.ts hintedLockedDates; only while Debug mode is on), the city's tour (booking, cancelling), 「ホテル」 (休む)
+ * or the city's shop (its outfits; 2026-11-20, shop/catalog.json: `nameJa` is its name; `enters`: a talking shop's scenes can
+ * run now, so a swipe up goes in, occasion.ts shopScenesNow; 2026-11-28).
  */
 export type RowCard =
   | { kind: "wait"; id: typeof WAIT_CARD_ID }
@@ -64,11 +67,12 @@ export type RowCard =
   | { kind: "locked"; id: string; dateId: string; hintJa: string }
   | { kind: "tour"; id: typeof TOUR_CARD_ID }
   | { kind: "stay"; id: typeof STAY_CARD_ID }
-  | { kind: "shop"; id: typeof SHOP_CARD_ID; nameJa: string };
+  | { kind: "shop"; id: typeof SHOP_CARD_ID; nameJa: string; enters: boolean };
 
 /**
  * The row: 「待機」 at the left end (always), the places' cards, then the tour while one is offered or booked here, then
- * 「ホテルに戻る」 (always), then the city's shop at the right end when it has one (`shop`, its name; 2026-11-20 user decision).
+ * 「ホテル」 (always), then the city's shop at the right end when it has one (`shop`, its name and whether it can be gone
+ * into now; 2026-11-20 user decision).
  * A destination not open yet is not in the row (2026-11-13 user decision: it joins as a new card once it opens,
  * newCardIds); a place open but not usable now (its hours, AP, the way back by 21:00) is, with its reasons. Only while
  * Debug mode is on (`debug`, the writer's check) do the dates not open yet whose writer gave a hint (`locked`, in their
@@ -76,14 +80,14 @@ export type RowCard =
  */
 export function rowCards(entries: readonly PhotoCardEntry[], { tour, shop = null, locked = [], debug = false }: {
   tour: boolean;
-  shop?: string | null;
+  shop?: { nameJa: string; enters: boolean } | null;
   locked?: readonly { dateId: string; hintJa: string }[];
   debug?: boolean;
 }): RowCard[] {
   const places = entries.map((entry): RowCard => ({ kind: "place", id: entry.place.id, entry }));
   const lockedCards = debug ? locked.map((date): RowCard => ({ kind: "locked", id: lockedCardId(date.dateId), dateId: date.dateId, hintJa: date.hintJa })) : [];
   return [{ kind: "wait", id: WAIT_CARD_ID }, ...places, ...lockedCards, ...(tour ? [{ kind: "tour", id: TOUR_CARD_ID } as const] : []),
-    { kind: "stay", id: STAY_CARD_ID }, ...(shop !== null ? [{ kind: "shop", id: SHOP_CARD_ID, nameJa: shop } as const] : [])];
+    { kind: "stay", id: STAY_CARD_ID }, ...(shop !== null ? [{ kind: "shop", id: SHOP_CARD_ID, ...shop } as const] : [])];
 }
 
 /** What a locked date's card says (its face's words for readers, and the live regions' when it is chosen): the writer's hint only. */
@@ -92,7 +96,7 @@ export const lockedCardJa = (hintJa: string): string => `まだ行けません�
 /**
  * The cards new to the row (2026-11-13): those of `ids` (the row as it shows now, in its order) that `seen` (every card
  * the row has shown in this city during this play) does not hold. None the first time the row shows (`seen` null: what
- * a load, a new game or an arrival brings is not new), and never 「待機」, 「ホテルに戻る」 (always in the row) or a locked
+ * a load, a new game or an arrival brings is not new), and never 「待機」, 「ホテル」 (always in the row) or a locked
  * date's card. A destination opened by the story (a date whose `when:` became true, a night's encounter...) is a new
  * place card, or the tour's card once a tour is offered.
  */
@@ -114,14 +118,15 @@ export function defaultCardIndex(cards: readonly RowCard[]): number {
 
 /**
  * Whether a card takes a swipe up (and, in the row, Enter on it): a place's departs (or starts there), 「待機」's waits
- * and 「ホテルに戻る」's rests (user decision 2026-11-11), each by what its card under the row has chosen; the tour's, the
- * shop's and a locked date's never.
+ * and 「ホテル」's rests (user decision 2026-11-11), each by what its card under the row has chosen; a talking shop's
+ * goes in while its scenes can run (`enters`, user decision 2026-11-28: as the other destinations go, not by a button);
+ * the tour's, a shop's that cannot be gone into now and a locked date's never.
  */
 export function takesSwipe(card: RowCard): boolean {
-  return card.kind !== "tour" && card.kind !== "locked" && card.kind !== "shop";
+  return card.kind === "shop" ? card.enters : card.kind !== "tour" && card.kind !== "locked";
 }
 
-/** The selection a card stands for: its place, the hotel's 休む (「ホテルに戻る」), or none (「待機」, a locked date, the tour). */
+/** The selection a card stands for: its place, the hotel's 休む (「ホテル」), or none (「待機」, a locked date, the tour). */
 export function cardTarget(card: RowCard): SelectionTarget | null {
   return card.kind === "place" ? { kind: "place", placeId: card.id } : card.kind === "stay" ? { kind: "sleep" } : null;
 }
@@ -217,13 +222,13 @@ export const WAIT_BLOCKED_JA = `${formatTravelTime(DAY_END)}までにホテル�
 export const WAIT_REFUSAL_REASON_JA = `${formatTravelTime(DAY_END)}までにホテルへ帰れなくなります。`;
 export const WAIT_REFUSAL_JA = `待てません。${WAIT_REFUSAL_REASON_JA}`;
 
-/** A way home of 「ホテルに戻る」's card, as a key: its mode and the place where it changes to walking (none: direct). */
+/** A way home of 「ホテル」's card, as a key: its mode and the place where it changes to walking (none: direct). */
 export function sleepWayKey(route: { mode: string; viaPlaceId?: string }): string {
   return JSON.stringify([route.mode, route.viaPlaceId ?? null]);
 }
 
 /**
- * The way home a swipe up on 「ホテルに戻る」 (or its 「休む」) takes: the one the player picked while it can be taken, else
+ * The way home a swipe up on 「ホテル」 (or its 「休む」) takes: the one the player picked while it can be taken, else
  * the first that can (the ways come fastest first: the card chosen afresh starts there), null when none can.
  */
 export function chooseSleepWay<T extends Pick<SleepOption, "route" | "plan">>(options: readonly T[], picked: string | null): T | null {
@@ -240,7 +245,7 @@ export function sleepWayLabelJa({ atHotel, mode, via }: { atHotel: boolean; mode
 }
 
 /**
- * A way home as 「ホテルに戻る」's card and the expanded map's bar show it: the mode alone, as a place's ways show theirs
+ * A way home as 「ホテル」's card and the expanded map's bar show it: the mode alone, as a place's ways show theirs
  * (2026-11-28 user decision: 「休む」 above already says it goes back), with 「・{place}から徒歩」 when it changes to walking
  * at a place; at the hotel 「ホテルに戻って休む」.
  */
@@ -265,13 +270,13 @@ export function blockedSleepWays<T extends Pick<SleepOption, "route" | "plan">>(
   return [...lines].map(([reason, held]) => ({ options: held, reason }));
 }
 
-/** Why a swipe up on 「ホテルに戻る」 cannot rest: the reasons, each once (none: no way home). */
+/** Why a swipe up on 「ホテル」 cannot rest: the reasons, each once (none: no way home). */
 export function sleepRefusalReasonsJa(options: readonly Pick<SleepOption, "route" | "plan">[]): string {
   const reasons = blockedSleepWays(options).map((line) => line.reason);
   return reasons.length ? reasons.join("") : "ホテルへの経路は確認されていません。";
 }
 
-/** The live regions' words when a swipe up on 「ホテルに戻る」 cannot rest. */
+/** The live regions' words when a swipe up on 「ホテル」 cannot rest. */
 export function sleepRefusalJa(options: readonly Pick<SleepOption, "route" | "plan">[]): string {
   return `休めません。${sleepRefusalReasonsJa(options)}`;
 }
@@ -305,7 +310,7 @@ export function blockedWays(routes: readonly RouteChoice[]): { modes: TravelMode
 /** What a card's fill says at a glance (no words: the selected place's card under the row keeps its tags). */
 export type CardKinds = "story" | "date" | "both" | "none";
 
-/** The kinds of events a card stands for: a place's own (a date, else the story), none for 「待機」, the tour, 「ホテルに戻る」 and the shop. */
+/** The kinds of events a card stands for: a place's own (a date, else the story), none for 「待機」, the tour, 「ホテル」 and the shop. */
 export function cardKinds(card: RowCard): CardKinds {
   if (card.kind !== "place") return "none";
   const date = card.entry.events.some((choice) => choice.event.category === "date");
@@ -340,12 +345,12 @@ export function waitChosenJa(wait: string | null): string {
 
 /**
  * The live regions' words for a selection: a place says where its way is (its card's button, never a second press),
- * 「ホテルに戻る」 where its ways home are and the one its swipe up (and 「休む」) takes (`sleepWay`, in words; null: none
+ * 「ホテル」 where its ways home are and the one its swipe up (and 「休む」) takes (`sleepWay`, in words; null: none
  * can be taken); the current place and a place that cannot be visited now read as before (travel-selection.ts).
  */
 export function photoCardAnnouncement(target: TargetChoices, name: string, openEventId: string | null = null, sleepWay: string | null = null): string {
   if (target.kind === "sleep")
-    return sleepWay ? `「ホテルに戻る」を選びました。帰り方を出しています（「${sleepWay}」を選んでいます）。` : "「ホテルに戻る」を選びました。今は休めません。";
+    return sleepWay ? `「ホテル」を選びました。帰り方を出しています（「${sleepWay}」を選んでいます）。` : "「ホテル」を選びました。今は休めません。";
   if (!target.choices || !target.choices.available) return announcement(target, name, openEventId);
   return `${name}を選びました。紹介と行き方を出しています。`;
 }
@@ -384,9 +389,9 @@ export function cardScales(centres: readonly number[], centre: number, step: num
 }
 
 /** How far a finger moves before a press counts as a drag (px): a press that moves less is a tap on what it started on. */
-export const DRAG_SLOP_PX = 10;
+export const DRAG_SLOP_PX = TOUCH.slopPx;
 /** A lifted card's drag this far sideways, and more sideways than up, is no swipe up any more: the card comes back. */
-export const SIDEWAYS_PX = 32;
+export const SIDEWAYS_PX = TOUCH.swipePx;
 
 /** The way a drag goes, decided by its first movement past DRAG_SLOP_PX. */
 export type DragDirection = "sideways" | "up" | "down";
@@ -440,7 +445,7 @@ export function halfShown({ top, bottom, viewport }: { top: number; bottom: numb
 export const SWIPE_DEPART_SHARE = 1 / 3;
 /** … or on a flick up: at least this fast (px per ms) over its last moment (FLICK_WINDOW_MS), and this far. */
 export const FLICK_SPEED = 0.5;
-export const FLICK_MIN_PX = 24;
+export const FLICK_MIN_PX = TOUCH.flickPx;
 export const FLICK_WINDOW_MS = 80;
 
 /** A pointer's place on the screen (px) at a moment (ms). */
@@ -458,7 +463,7 @@ export function flickSpeed(samples: readonly SwipeSample[], axis: "x" | "y"): nu
 }
 
 /** How far a sideways drag of the screen glides on once let go: its release speed for this long (ms). */
-export const GLIDE_MS = 200;
+export const GLIDE_MS = MOTION.fast;
 
 /**
  * The card a sideways drag of the screen leaves in the row's centre (`centres` and `centre` as nearestIndex; `speed` the

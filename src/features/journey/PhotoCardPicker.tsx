@@ -1,3 +1,5 @@
+import { motionReduced } from "../../components/reduced-motion";
+import { PLACE_MARK } from "./place-marks";
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import { getCityContent, presentation } from "../../content";
 import { derivedImagePath } from "../../content/derived-images";
@@ -12,9 +14,10 @@ import {
   type PhotoCardEntry, type RowCard,
 } from "./photo-cards";
 import { placeDisplayName } from "./travel-labels";
-import { centreOf, INSTANT, reducedMotion, rowItems, useCardGestures, type CardSwipe } from "./useCardGestures";
+import { centreOf, INSTANT, rowItems, useCardGestures, type CardSwipe } from "./useCardGestures";
 import { whenLaidOut } from "./when-laid-out";
 import "./travel-menu.css";
+import { EASE, MOTION } from "../../components/motion";
 
 /** No card joining the row. */
 const NONE_JOINING: readonly string[] = [];
@@ -35,13 +38,13 @@ function placeVisited(game: GameState, placeId: string): boolean {
 }
 
 /**
- * B案's photo cards (docs/02 「街歩きの画面」): 「待機」, the places, the tour, 「ホテルに戻る」 and the shop. As a row: three show whole, the
+ * B案's photo cards (docs/02 「街歩きの画面」): 「待機」, the places, the tour, 「ホテル」 and the shop. As a row: three show whole, the
  * chosen one in the middle and a smaller one on each side (each card's size follows its distance from the centre), the
  * one that settles in the centre after a flick is chosen (CSS scroll snap; a sideways drag anywhere on the screen moves
  * the row too), a press on a side card brings it to the centre and chooses it, and the chosen card's card (`card`) follows the row
  * (no 「m / n」 count under it: 2026-11-20 user decision). The chosen place's card departs on a swipe
  * up (`swipe`; useCardGestures: from the row, or from anywhere on the screen once the page has nothing left below) or
- * Enter, never on a press; 「待機」's waits and 「ホテルに戻る」's rests the same way (photo-cards.ts takesSwipe). As a list
+ * Enter, never on a press; 「待機」's waits and 「ホテル」's rests the same way (photo-cards.ts takesSwipe). As a list
  * (short screens, large text, sideways): a press chooses its row, the card opens
  * under it (with its 「行く」), and the pressed row stays where it was. The chosen card is the list's one Tab stop; ←→ (in
  * the list also ↑↓), Home and End move the choice.
@@ -57,9 +60,9 @@ export function PhotoCardPicker({ game, cards, chosenId, onChoose, arrangement, 
   recommendedId?: string | null;
   /** The nearest place (「最寄り」, after 「おすすめ」). */
   nearestId?: string | null;
-  /** The chosen card's card (a place's introduction, 「ホテルに戻る」's or the tour's). */
+  /** The chosen card's card (a place's introduction, 「ホテル」's or the tour's). */
   card: ReactNode;
-  /** The chosen card's swipe up (a place's, 「待機」's or 「ホテルに戻る」's), or null. */
+  /** The chosen card's swipe up (a place's, 「待機」's or 「ホテル」's), or null. */
   swipe: CardSwipe | null;
   /** The cards joining the row now (photo-cards.ts newCardIds; PhotoCardFreeTime), in the row's order: dealt in. */
   joining?: readonly string[];
@@ -98,7 +101,7 @@ export function PhotoCardPicker({ game, cards, chosenId, onChoose, arrangement, 
       if (Math.abs(moved) >= 1) window.scrollBy({ top: moved, behavior: INSTANT });
       return;
     }
-    const behavior = placedIn.current === arrangement && !reducedMotion() ? "smooth" : INSTANT;
+    const behavior = placedIn.current === arrangement && !motionReduced() ? "smooth" : INSTANT;
     placedIn.current = arrangement;
     return whenLaidOut(scroller, () => centreItem(scroller, item, behavior));
   // itemOf reads the list as rendered; the ids stand for the cards.
@@ -115,7 +118,7 @@ export function PhotoCardPicker({ game, cards, chosenId, onChoose, arrangement, 
     const update = () => {
       frame = 0;
       const items = rowItems(scroller);
-      const scales = cardScales(items.map(centreOf), scroller.scrollLeft + scroller.clientWidth / 2, items[0]?.offsetWidth ?? 0, small, reducedMotion());
+      const scales = cardScales(items.map(centreOf), scroller.scrollLeft + scroller.clientWidth / 2, items[0]?.offsetWidth ?? 0, small, motionReduced());
       items.forEach((item, index) => item.style.setProperty("--card-scale", String(scales[index])));
     };
     const later = () => {
@@ -138,7 +141,7 @@ export function PhotoCardPicker({ game, cards, chosenId, onChoose, arrangement, 
   const joiningKey = joining.join(" ");
   useEffect(() => {
     if (row || !joining.length) return;
-    itemOf(joining[0])?.scrollIntoView({ block: "nearest", behavior: reducedMotion() ? INSTANT : "smooth" });
+    itemOf(joining[0])?.scrollIntoView({ block: "nearest", behavior: motionReduced() ? INSTANT : "smooth" });
   // The key stands for the joining cards; itemOf reads the list as rendered.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [joiningKey, row]);
@@ -180,7 +183,7 @@ export function PhotoCardPicker({ game, cards, chosenId, onChoose, arrangement, 
     if (!row && item && cardId !== chosenId) anchor.current = { cardId, top: item.getBoundingClientRect().top };
     // A press on the chosen card while the row has moved off it (a flick not settled yet) brings it back to the centre,
     // so the row's settle keeps it chosen instead of choosing the card the row was moving to.
-    if (row && item && list.current && cardId === chosenId) centreItem(list.current, item, reducedMotion() ? INSTANT : "smooth");
+    if (row && item && list.current && cardId === chosenId) centreItem(list.current, item, motionReduced() ? INSTANT : "smooth");
     onChoose(cardId);
   }
 
@@ -247,7 +250,7 @@ const CLOUD_IN: Keyframe[] = [
   { opacity: 0.9, offset: 0.5 },
   { opacity: 1, transform: "none" },
 ];
-const CLOUD_MS = 620;
+const CLOUD_MS = MOTION.slow;
 
 /**
  * The chosen card's sheet under the row (or under its row in the list): each card chosen comes in like a cloud. The
@@ -259,8 +262,8 @@ function CardSheet({ cardId, children }: { cardId: string; children: ReactNode }
   const sheet = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const card = sheet.current?.firstElementChild;
-    if (!card || reducedMotion() || typeof card.animate !== "function") return;
-    const animation = card.animate(CLOUD_IN, { duration: CLOUD_MS, easing: "cubic-bezier(0.16, 1, 0.3, 1)" });
+    if (!card || motionReduced() || typeof card.animate !== "function") return;
+    const animation = card.animate(CLOUD_IN, { duration: CLOUD_MS, easing: EASE.out });
     return () => animation.cancel();
   }, [cardId]);
   return <div ref={sheet} className="photo-card-sheet">
@@ -272,7 +275,7 @@ function CardSheet({ cardId, children }: { cardId: string; children: ReactNode }
 /**
  * What a card shows: its name, its photo or plain tile, its marks over the photo (top and bottom), what the place holds
  * (a book for the story, a heart for a date, at the photo's corner; 2026-11-25), whether a swipe up takes it (takesSwipe: a place's departing, or at the current place starting there;
- * 「待機」's waiting; 「ホテルに戻る」's resting; shown by the swipe cue's motion, no words) and its testid.
+ * 「待機」's waiting; 「ホテル」's resting; shown by the swipe cue's motion, no words) and its testid.
  */
 function cardFace(game: GameState, card: RowCard, recommendedId: string | null | undefined, nearestId?: string | null): {
   testId: string;
@@ -295,10 +298,10 @@ function cardFace(game: GameState, card: RowCard, recommendedId: string | null |
     const hotel = getCityContent(game.currentCityId).travel.places.find((place) => place.id === game.travel.hotelPlaceId);
     // The inn's own photo (a travel place's photoAssetId) when it has one, else the bed on its background colour.
     const hotelPhoto = getPlacePhoto(game.currentCityId, game.travel.hotelPlaceId);
-    return { testId: "travel-stay", name: "ホテルに戻る", available: true, top: null, bottom: null, kinds, swipeable,
+    return { testId: "travel-stay", name: "ホテル", available: true, top: null, bottom: null, kinds, swipeable,
       photo: hotelPhoto
         ? <CardPhoto asset={hotelPhoto} />
-        : <PlainTile color={hotel && presentation.backgrounds[hotel.backgroundId]?.color}><Icon name="bed" /></PlainTile> };
+        : <PlainTile><Icon name="bed" /></PlainTile> };
   }
   // The city's shop (2026-11-20): its name over an awning, at the right end of the row.
   if (card.kind === "shop")
@@ -329,7 +332,7 @@ function cardFace(game: GameState, card: RowCard, recommendedId: string | null |
 /** A card's name (its face, and what the live region says when it joins the row). */
 export function rowCardName(game: GameState, card: RowCard): string {
   if (card.kind === "wait") return "待機";
-  if (card.kind === "stay") return "ホテルに戻る";
+  if (card.kind === "stay") return "ホテル";
   if (card.kind === "tour") return "ツアー";
   if (card.kind === "shop") return card.nameJa;
   if (card.kind === "locked") return lockedCardJa(card.hintJa);
@@ -338,12 +341,12 @@ export function rowCardName(game: GameState, card: RowCard): string {
 
 /** A card's photo: the reduced `card` copy of a registered photo (its credit is in ≡メニュー's 「画面の出典」). */
 function CardPhoto({ asset }: { asset: TourismAsset }) {
-  return <img src={`${import.meta.env.BASE_URL}${derivedImagePath(asset, "card")}`} alt="" width={480} height={320} loading="lazy" decoding="async" draggable={false} />;
+  return <img src={`${import.meta.env.BASE_URL}${derivedImagePath(asset, "card")}`} alt="" width={480} height={320} loading="lazy" decoding="async" />;
 }
 
 /** A tile in place of a photo: the place's background colour (else the slate) with a mark. */
-function PlainTile({ color, children }: { color?: string; children: ReactNode }) {
-  return <span className="photo-card-plain" style={color ? { backgroundColor: color } : undefined}>{children}</span>;
+function PlainTile({ children }: { children: ReactNode }) {
+  return <span className="photo-card-plain">{children}</span>;
 }
 
 /**
@@ -355,5 +358,5 @@ function PlacePhoto({ game, entry }: { game: GameState; entry: PhotoCardEntry })
   const photo = getPlacePhoto(game.currentCityId, place.id);
   if (photo) return <CardPhoto asset={photo} />;
   const date = entry.events.every((choice) => choice.event.category === "date");
-  return <PlainTile color={presentation.backgrounds[place.backgroundId]?.color}>{date ? "♡" : "◇"}</PlainTile>;
+  return <PlainTile>{date ? PLACE_MARK.date : PLACE_MARK.main}</PlainTile>;
 }

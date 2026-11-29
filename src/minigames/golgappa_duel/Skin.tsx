@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { SE_VOLUME } from "../../audio/se-rules";
 import { useMiniGameKit } from "../host/kit";
 import type { RhythmTapFieldProps, RhythmTapSkin } from "../engines/rhythm_tap/EnginePlay";
 import { rhythmTapPerfect } from "../engines/rhythm_tap/engine";
@@ -57,7 +58,7 @@ const SOUNDS = { land: "cork_pop", bite: "puri_crunch", her: "stamp", windup: "s
 const nextIndex = (times: readonly number[], ms: number) => times.findIndex((time) => time >= ms);
 
 /** A golgappa (the use's picture, or the drawn one). */
-const Puri = ({ art }: { art?: string }) => (art ? <img src={art} alt="" draggable={false} /> : <span className="mg-golgappa-duel-puri-drawn" />);
+const Puri = ({ art }: { art?: string }) => (art ? <img src={art} alt="" /> : <span className="mg-golgappa-duel-puri-drawn" />);
 
 /** An open palm, raised (her 「バス！」, like the stop button's). */
 const Palm = () => (
@@ -241,7 +242,7 @@ export function golgappaSkinFor(game: GolgappaGame): RhythmTapSkin<GolgappaParam
         const feint = next?.feint && next.at - ms <= numbers.feintTellMs ? move : -1;
         if (feint >= 0 && feint !== woundUp) {
           woundUp = feint;
-          live.current.sound(SOUNDS.windup, { volume: 0.5 });
+          live.current.sound(SOUNDS.windup, { volume: SE_VOLUME.soft });
         }
         const lastFeint = feints.filter((at) => at <= ms).pop();
         const grin = !over && lastFeint !== undefined && ms - lastFeint < FEINT_WORD_MS;
@@ -256,7 +257,7 @@ export function golgappaSkinFor(game: GolgappaGame): RhythmTapSkin<GolgappaParam
 
     return (
       <div className="mg-golgappa-duel" data-art-stall={art.stall ? true : undefined}>
-        {art.stall ? <img className="mg-golgappa-duel-backdrop mg-photo" src={art.stall} alt="" draggable={false} /> : (
+        {art.stall ? <img className="mg-golgappa-duel-backdrop mg-photo" src={art.stall} alt="" /> : (
           <>
             <span className="mg-golgappa-duel-pot" />
             <span className="mg-golgappa-duel-heap"><span /><span /><span /><span /><span /></span>
@@ -264,18 +265,18 @@ export function golgappaSkinFor(game: GolgappaGame): RhythmTapSkin<GolgappaParam
           </>
         )}
         <span className="mg-golgappa-duel-her" data-art={art.heroine ? true : undefined} data-eating={herBowl || undefined} data-thump={bluff === 2 || undefined}>
-          {art.heroine ? <img src={art.heroine} alt="" draggable={false} /> : cast.heroine}
+          {art.heroine ? <img src={art.heroine} alt="" /> : cast.heroine}
         </span>
         <span className="mg-golgappa-duel-hand mg-play-object" ref={hand}>
           <span className="mg-golgappa-duel-held"><Puri art={art.puri} /></span>
         </span>
         <span className="mg-golgappa-duel-bowl mg-golgappa-duel-bowl-her mg-play-object" style={{ left: `${HER.x}%`, top: `${HER.y}%` }}>
-          {art.bowl ? <img src={art.bowl} alt="" draggable={false} /> : <span className="mg-golgappa-duel-bowl-drawn" />}
+          {art.bowl ? <img src={art.bowl} alt="" /> : <span className="mg-golgappa-duel-bowl-drawn" />}
           {herBowl && <span className="mg-golgappa-duel-in-bowl"><Puri art={art.puri} /></span>}
         </span>
         <span ref={yourBowl} className="mg-golgappa-duel-bowl mg-golgappa-duel-bowl-you mg-play-object" data-choked={choked || cough || undefined}
           style={{ left: `${YOU.x}%`, top: `${YOU.y}%` }}>
-          {art.bowl ? <img src={art.bowl} alt="" draggable={false} /> : <span className="mg-golgappa-duel-bowl-drawn" />}
+          {art.bowl ? <img src={art.bowl} alt="" /> : <span className="mg-golgappa-duel-bowl-drawn" />}
           {Array.from({ length: inBowl }, (_, index) => <span key={index} className="mg-golgappa-duel-in-bowl" data-place={index}><Puri art={art.puri} /></span>)}
         </span>
         {gaugeSize > 0 && (

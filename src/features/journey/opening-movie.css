@@ -3,7 +3,7 @@
    start it. */
 /* The colours of this stylesheet's own things, named once (docs/14 「デザインの決まり」). */
 :root {
-  --opening-movie-button-ground: rgba(18, 19, 22, 0.6);
+  --opening-movie-button-ground: color-mix(in srgb, var(--ds-gray-1) 70%, transparent);
 }
 .opening-movie {
   position: fixed;
@@ -25,16 +25,16 @@
 }
 .opening-movie-controls {
   position: absolute;
-  top: max(12px, env(safe-area-inset-top, 0px));
-  right: max(12px, env(safe-area-inset-right, 0px));
+  top: max(var(--ds-space-3), var(--ds-safe-top));
+  right: max(var(--ds-space-3), var(--ds-safe-right));
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--ds-space-2);
 }
 .opening-movie-button {
-  min-width: 44px;
-  min-height: 44px;
+  min-width: var(--ds-press-small);
+  min-height: var(--ds-press-small);
   padding: 0 var(--ds-space-4);
   border: var(--ds-edge-thin) solid color-mix(in srgb, var(--ds-light) 70%, transparent);
   border-radius: var(--ds-radius-pill);
@@ -45,18 +45,18 @@
   cursor: pointer;
 }
 .opening-movie-button[aria-disabled="true"] {
-  opacity: var(--ds-opacity-soft);
+  opacity: var(--ds-opacity-faint);
   cursor: default;
 }
 .opening-movie-button:focus-visible {
   outline: var(--ds-edge-thick) solid var(--ds-light);
-  outline-offset: 2px;
+  outline-offset: var(--ds-focus-offset);
 }
 .opening-movie-play {
   position: absolute;
   top: 50%;
   left: 50%;
-  min-height: 56px;
+  min-height: var(--ds-press-large);
   padding: 0 var(--ds-space-8);
   transform: translate(-50%, -50%);
   font-size: var(--ds-text-large);

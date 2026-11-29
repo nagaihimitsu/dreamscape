@@ -2,7 +2,7 @@ import { devModules, expect, ops, readSave, test, tier, type Locator, type Page 
 
 // Free time's row of photo cards and its expanded map (B案, docs/02 「街歩きの画面」), after the phone UI audit of
 // 2026-11-14: a new day starts at the first place (a habitual swipe up must never wait or rest again by yesterday's
-// choice), 「待機」's waits and 「ホテルに戻る」's ways home are chips that only choose (one is a line), and the expanded
+// choice), 「待機」's waits and 「ホテル」's ways home are chips that only choose (one is a line), and the expanded
 // map opens on the selection with its 「行く」 pinned at its foot and the shared 「× 閉じる」 at its top.
 
 /** The row's first place card (photo-cards.ts defaultCardIndex: the card after 「待機」). */
@@ -53,13 +53,13 @@ test("the morning after a rest starts at the first place, with the first wait an
   await expect(page.getByTestId("free-time-hub")).toBeVisible();
   expect((await readSave(page)).travel.minute, "a press on a chip never waits").toBe(540);
 
-  // 「ホテルに戻る」 at the hotel: its one way home is a line, not a button.
+  // 「ホテル」 at the hotel: its one way home is a line, not a button.
   await menu.getByTestId("travel-stay").getByRole("button").first().click();
   const stay = menu.getByTestId("stay-card");
   await expect(stay.getByTestId("travel-sleep-route-walk")).toHaveText("ホテルに戻って休む");
   expect(await stay.getByTestId("travel-sleep-route-walk").evaluate((element) => element.tagName)).toBe("P");
 
-  // Rest; the next morning the row is back on the first place (not on 「ホテルに戻る」, whose swipe would rest again), and
+  // Rest; the next morning the row is back on the first place (not on 「ホテル」, whose swipe would rest again), and
   // 「待機」 offers 「30分待つ」 first again.
   const before = await readSave(page);
   await ops.sleep(page);
@@ -103,7 +103,7 @@ test("at 320×568 the expanded map opens on the selected place, keeps 「行く�
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
-// The night screen's 「ホテルで休む」 (docs/02 「一日の終わり」, 2026-11-15): 「ホテルで休みました。」 waits for a tap, and the header keeps
+// The night screen's 「休む」 (docs/02 「一日の終わり」, 2026-11-15): 「ホテルで休みました。」 waits for a tap, and the header keeps
 // the night's clock (its day and moon) until then; the tap brings the morning's.
 test("after the night screen's rest the header keeps the night's clock until the tap", { tag: tier.gate }, async ({ page }) => {
   test.setTimeout(90_000);

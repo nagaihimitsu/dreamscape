@@ -31,7 +31,7 @@ export type DayEnd = { way: HomeRoute; actions: NightAction[] };
 
 /**
  * What the day's end offers now, or null when it is not the day's end (dayEndRest: before 21:00, something open, no rest that
- * can be taken). With night actions the night screen shows them and 「ホテルで休む」; without any the game rests by itself.
+ * can be taken). With night actions the night screen shows them and 「休む」; without any the game rests by itself.
  * Derived from the game alone (no saved mark), so a save loaded at night comes back to the same choice.
  */
 export function getDayEnd(state: GameState): DayEnd | null {

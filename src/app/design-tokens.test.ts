@@ -1,5 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { GRAY } from "../components/greys";
+import { EASE, MOTION, MOTION_STAGGER, NOTICE } from "../components/motion";
 
 /**
  * The design's rules (2026-11-25 user decision, remade 2026-11-28; styles.css :root, docs/14 「デザインの決まり」): every
@@ -50,12 +52,12 @@ const KEYFRAMES = /@keyframes[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g;
 /** A light the layer is made of (a glow, a gleam, a ring of a colour): not a shadow. */
 const LIGHT_LAYER = /--ds-(?:light|game-mark|glass-mark|focus|here|on-dark|action-edge|surface|field|right|wrong)|--[\w-]*-(?:fill|mark|glow|edge|line|ground|ring)\b/;
 
-const typeErrors = (css: string) => {
+const typeErrors = (css: string, drawing = false) => {
   const wrong: string[] = [];
   // A typeface of a thing's own: one this stylesheet loads itself (@font-face), as a mini-game's handwriting.
   const ownFaces = [...css.matchAll(/@font-face\s*\{[^}]*font-family\s*:\s*([^;}]+)/g)].map(([, face]) => face.trim());
   for (const { property, value } of declarations(css.replace(/@font-face\s*\{[^}]*\}/g, ""))) {
-    if (property === "font-size" && !/^(?:var\(--[\w-]+\)|[\d.]+em|inherit|calc\(.*(?:var\(|em\b).*\))$/.test(value)) {
+    if (property === "font-size" && !/^(?:var\(--[\w-]+\)|inherit|calc\(.*var\(.*\))$/.test(value)) {
       wrong.push(`font-size: ${value} (not a step of the type scale)`);
     }
     if (property === "line-height" && !/^(?:var\(--[\w-]+\)|1|0|normal|inherit|calc\(.*var\(.*\))$/.test(value)) {
@@ -84,13 +86,49 @@ const typeErrors = (css: string) => {
     if (/^(?:border|outline)(?:-(?:top|right|bottom|left|block|inline)(?:-(?:start|end))?)?(?:-width)?$/.test(property) && barePixels(value).some((px) => px <= 8)) {
       wrong.push(`${property}: ${value} (not one of the rules' edges: --ds-edge-*)`);
     }
+    // A position's offset: a step of the room (a negative pull and a far place are geometry).
+    if (/^(?:top|left|right|bottom|inset(?:-[a-z-]+)?)$/.test(property) && barePixels(value).some((px) => px >= 2 && px <= 32)) {
+      wrong.push(`${property}: ${value} (an offset not a step of the room: --ds-space-*)`);
+    }
+    // Room added in a calc(): a step of the room too.
+    if (/^(?:margin|padding)(?:-[a-z-]+)?$|^(?:row-|column-)?gap$|^(?:top|left|right|bottom|inset(?:-[a-z-]+)?)$|^(?:max-|min-)?(?:width|height)$/.test(property)
+      && [...value.matchAll(/calc\([^;]*?[+-]\s*(\d*\.?\d+)px/g)].some(([, px]) => Number(px) >= 2 && Number(px) <= 32)) {
+      wrong.push(`${property}: ${value} (room in a calc() not a step of the room: --ds-space-*)`);
+    }
+    // Room in em follows the text, not the rules: the steps of the room.
+    if (/^(?:margin|padding)(?:-[a-z-]+)?$|^(?:row-|column-)?gap$/.test(property) && /(?<![\w.-])\d*\.?\d+em\b/.test(bareOf(value))) {
+      wrong.push(`${property}: ${value} (room in em, not a step of the room: --ds-space-*)`);
+    }
+    // A card's width in rem: one of two.
+    if (/^(?:max-)?width$/.test(property) && /\d*\.?\d+rem\b/.test(value)) wrong.push(`${property}: ${value} (a card's width not one of the rules': --ds-card*)`);
+    // The focus ring's distance from its control: one of two.
+    if (property === "outline-offset" && !/^(?:0|var\(--ds-focus-offset(?:-in)?\))$/.test(value)) wrong.push(`outline-offset: ${value} (not one of the rules': --ds-focus-offset*)`);
+    // A picture's shape: one of four (a mini-game's drawing keeps its own).
+    if (!drawing && property === "aspect-ratio" && !/^(?:1|3 \/ 2|2 \/ 3|4 \/ 3|auto|var\(.*\))$/.test(value)) wrong.push(`aspect-ratio: ${value} (not one of the rules' shapes: 1, 3 / 2, 2 / 3, 4 / 3)`);
+    // The height of a press or a row: one of three.
+    if (property === "min-height" && barePixels(value).some((px) => px >= 30 && px <= 70)) {
+      wrong.push(`min-height: ${value} (not one of the rules' press heights: --ds-press-*)`);
+    }
+    // The width of a panel, a dialog, the page: one of three (inside min() and calc() too).
+    if (/^(?:max-)?width$/.test(property) && [...value.matchAll(/(?<![\w.-])(\d+)px\b/g)].some(([, px]) => Number(px) >= 500 && Number(px) <= 900)) {
+      wrong.push(`${property}: ${value} (not one of the rules' widths: --ds-width-*)`);
+    }
     if (property === "z-index" && /^\d{2,}$/.test(value)) wrong.push(`z-index: ${value} (a layer not named: --ds-layer-*)`);
     if (property === "font" && value !== "inherit") wrong.push(`font: ${value} (write font-family, font-size and line-height from the rules)`);
     if (property === "font-family" && !/^(?:var\(--[\w-]+\)|inherit)$/.test(value) && !ownFaces.some((face) => value.startsWith(face))) {
       wrong.push(`font-family: ${value} (not one of the rules' typefaces)`);
     }
   }
+  // An icon's size: one of four.
+  for (const [, selector, body] of css.replace(KEYFRAMES, "").matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    if (!selector.includes(".icon")) continue;
+    for (const { property, value } of declarations(body + ";")) {
+      if (/^(?:width|height)$/.test(property) && /^\d+px$/.test(value)) wrong.push(`${property}: ${value} (an icon's size not one of the rules': --ds-icon-*)`);
+    }
+  }
   for (const { property, value } of declarations(css.replace(KEYFRAMES, ""))) {
+    // A blur: one of three.
+    if (!property.startsWith("--") && /blur\(\s*\d*\.?\d+px/.test(value)) wrong.push(`${property}: ${value} (a blur not one of the rules': --ds-blur-*)`);
     // An opacity between 0 and 1: one of four (a keyframe's steps are its motion's own).
     if (property === "opacity" && !/^(?:0|1|var\(--[\w-]+\))$/.test(value)) {
       wrong.push(`opacity: ${value} (not one of the rules' opacities: --ds-opacity-*)`);
@@ -107,6 +145,79 @@ const typeErrors = (css: string) => {
   return wrong;
 };
 
+/** A value without its gradients (their stops are a curve, not a colour's alpha). */
+const withoutGradients = (value: string) => {
+  let bare = value;
+  for (let before = ""; before !== bare; ) [before, bare] = [bare, bare.replace(/(?:repeating-)?(?:linear|radial|conic)-gradient\((?:[^()]|\([^()]*\)|\((?:[^()]|\([^()]*\))*\))*\)/g, "")];
+  return bare;
+};
+const ALPHAS = new Set([0, 8, 16, 32, 50, 70, 88, 100]);
+/** A colour's transparency (color-mix's share): one of six, with 0 and 100 (a gradient's stops and a motion's steps are theirs). */
+const alphaErrors = (css: string) =>
+  declarations(css.replace(KEYFRAMES, ""))
+    .filter(({ property, value }) => !(property.startsWith("--") && /transparent\)\s*(?:calc\(|\d+%)/.test(value)))
+    .flatMap(({ property, value }) => [...withoutGradients(value).matchAll(/color-mix\(in srgb, [^,]*? (\d+(?:\.\d+)?)%/g)]
+      .filter(([, share]) => !ALPHAS.has(Number(share)))
+      .map(([, share]) => `${property}: ${share}% (not one of the rules' transparencies: 8, 16, 32, 50, 70, 88)`));
+/** A grey a stylesheet names for a thing of its own (not a mini-game's drawing): one of the six (--ds-gray-*), white or black. */
+const greyErrors = (css: string) =>
+  declarations(css)
+    .filter(({ property }) => property.startsWith("--") && !property.startsWith("--ds-"))
+    .flatMap(({ property, value }) => [...value.matchAll(/#([0-9a-fA-F]{6})(?:[0-9a-fA-F]{2})?\b|rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/g)]
+      .filter(([, hex, r, g, b]) => {
+        const channels = hex ? [0, 2, 4].map((at) => parseInt(hex.slice(at, at + 2), 16)) : [r, g, b].map(Number);
+        return Math.max(...channels) - Math.min(...channels) <= 16;
+      })
+      .map(([literal]) => `${property}: ${literal} (a grey not one of the rules': --ds-gray-*, --ds-light, --ds-shade)`));
+
+/**
+ * A motion's length and way (not a mini-game's: its timing is its play): up to 1.4 s, one of the six (--motion-*), and one
+ * of the three ways (--ease-*), or linear or steps(). A longer one is a presentation's own length; under 10 ms, an instant
+ * reset; inside calc(), an offset.
+ */
+const motionErrors = (css: string) =>
+  declarations(css.replace(KEYFRAMES, ""))
+    .filter(({ property }) => /^(?:transition|animation)(?:-(?:duration|delay|timing-function))?$/.test(property))
+    .flatMap(({ property, value }) => {
+      const bare = bareOf(value.replace(/var\([^()]*\)/g, ""));
+      const wrong: string[] = [];
+      for (const [, number, unit] of bare.matchAll(/(?<![\w.-])(\d*\.?\d+)(ms|s)\b/g)) {
+        const ms = Number(number) * (unit === "s" ? 1000 : 1);
+        if (ms >= 10 && ms <= 1400) wrong.push(`${property}: ${value} (a length not one of the rules': --motion-*)`);
+      }
+      if (/\b(?:ease|ease-in|ease-out|ease-in-out)\b|cubic-bezier\(/.test(bareOf(value))) wrong.push(`${property}: ${value} (a way not one of the rules': --ease-*)`);
+      return wrong;
+    });
+
+/**
+ * The screen sizes a layout changes at (2026-11-28 user decision): widths 360, 480, 600 and 700 px, heights 500, 620 and
+ * 700 px; a query's upper bound is the size, its lower bound the size and 1 px (a pair never overlaps nor leaves a gap).
+ */
+const BREAKPOINTS = {
+  "max-width": [360, 480, 600, 700], "min-width": [361, 481, 601, 701],
+  "max-height": [500, 620, 700], "min-height": [501, 621, 701],
+} as const;
+const breakpointErrors = (text: string) =>
+  [...text.matchAll(/\b((?:max|min)-(?:width|height)):\s*(\d+)px/g)]
+    .filter(([, feature, px]) => !(BREAKPOINTS[feature as keyof typeof BREAKPOINTS] as readonly number[]).includes(Number(px)))
+    .map(([query]) => `${query} (not one of the rules' screen sizes)`);
+const mediaErrors = (css: string) => [...css.matchAll(/@media([^{]+)\{/g)].flatMap(([, query]) => breakpointErrors(query));
+
+/** A face, an item's picture, a thumbnail, a dot or a map's mark: its size one of the rules' (not a drawn shape's ::before). */
+const THING = /face|\bimg\b|picture|thumb|(?:^|[-.])dot\b|-dot|avatar|marker|token|legend|trail|-photo\b/;
+const sizeErrors = (css: string) =>
+  [...css.replace(KEYFRAMES, "").matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+    .filter(([, selector]) => THING.test(selector) && !/::(?:before|after)|\.icon/.test(selector))
+    .flatMap(([, , body]) => declarations(body + ";"))
+    .filter(({ property, value }) => /^(?:min-|max-)?(?:width|height)$/.test(property) && /^(\d+)px$/.test(value) && Number.parseInt(value, 10) >= 6 && Number.parseInt(value, 10) <= 112)
+    .map(({ property, value }) => `${property}: ${value} (a thing's size not one of the rules': --ds-size-*, --ds-press-*)`);
+/** A plain way of coming in (fading, rising, dropping, growing) is one of the four shared ones (styles.css's ds-*-in). */
+const entranceErrors = (css: string) =>
+  [...css.matchAll(/@keyframes\s+([\w-]+)\s*\{\s*(?:from|0%)\s*\{([^{}]*)\}\s*\}/g)]
+    .filter(([, name, body]) => !name.startsWith("ds-") && declarations(body.trim().replace(/;?$/, ";")).every(({ property, value }) =>
+      (property === "opacity" && value === "0") || (property === "transform" && /^(?:translateY\([^()]*\)|scale\([\d.]+\)|\s)+$/.test(value))))
+    .map(([, name]) => `@keyframes ${name} (a plain way of coming in: use ds-fade-in, ds-rise-in, ds-drop-in or ds-pop-in)`);
+
 /** The shadows a thing casts: one of the rules' (a mini-game's drawing keeps its own, and a glow of light is not a shadow). */
 const shadowErrors = (css: string) =>
   declarations(css.replace(KEYFRAMES, ""))
@@ -118,6 +229,49 @@ const shadowErrors = (css: string) =>
       return lengths !== null && Number(lengths[2]) > 0;
     })
     .map((layer) => `${layer} (a shadow not one of the rules': --ds-shadow-*, --ds-scene-text-shadow, --ds-action-text-shadow)`);
+
+/**
+ * A press that cannot be pressed now, one of two forms (2026-11-28): a pane to press goes flat (opacity 1, the disabled
+ * ground and ink, no edge, no shadow), and a bare mark or word fades (--ds-opacity-faint, styles.css's button:disabled).
+ * The pointer is the plain one. Under the pointer, a press without a lighter ground of its own lifts by --ds-hover-filter.
+ */
+const stateErrors = (css: string) =>
+  [...css.replace(KEYFRAMES, "").matchAll(/([^{}]+)\{([^{}]*)\}/g)].flatMap(([, selector, body]) => {
+    const said = Object.fromEntries(declarations(body + ";").map(({ property, value }) => [property, value]));
+    const wrong: string[] = [];
+    const name = selector.trim().replace(/\s+/g, " ");
+    if (said.cursor === "not-allowed") wrong.push(`${name} { cursor: not-allowed } (a press that cannot be pressed keeps the plain pointer)`);
+    if (/:disabled|\[aria-disabled|\[data-settling\]/.test(selector)) {
+      if (said.opacity !== undefined && !["1", "var(--ds-opacity-faint)"].includes(said.opacity)) wrong.push(`${name} { opacity: ${said.opacity} } (disabled: 1, flat, or --ds-opacity-faint)`);
+      if (said.background === "var(--ds-disabled-bg)") {
+        const flat = { opacity: "1", color: "var(--ds-disabled-ink)", "box-shadow": "none" };
+        for (const [property, value] of Object.entries(flat)) if (said[property] !== value) wrong.push(`${name} { ${property}: ${said[property] ?? "(unset)"} } (the flat disabled form: ${property}: ${value})`);
+      }
+    }
+    if (/:hover/.test(selector) && said.filter !== undefined && said.filter !== "var(--ds-hover-filter)") wrong.push(`${name} { filter: ${said.filter} } (under the pointer: --ds-hover-filter)`);
+    return wrong;
+  });
+
+/**
+ * The parts written one way (2026-11-29): a press's square in --ds-press-* (not 44, 48 or 56px written bare), the
+ * phone's edges in --ds-safe-* (env() is named once in styles.css), a pane's blur with its -webkit- twin, and words
+ * for screen readers hidden by styles.css's one rule (.sr-only), never a recipe of a part's own.
+ */
+const partErrors = (css: string, path: string) => {
+  const wrong: string[] = [];
+  for (const { property, value } of declarations(css.replace(KEYFRAMES, ""))) {
+    if (/^(?:min-|max-)?(?:width|height)$/.test(property) && /^(?:44|48|56)px$/.test(value)) wrong.push(`${property}: ${value} (a press's size: --ds-press-*)`);
+    if (path !== "src/app/styles.css" && /env\(safe-area-inset-/.test(value)) wrong.push(`${property}: ${value} (the phone's edges: --ds-safe-*)`);
+    if (path !== "src/app/styles.css" && property === "clip-path" && value === "inset(50%)") wrong.push(`${property}: ${value} (words for screen readers: .sr-only)`);
+    if (property === "clip" && /rect\(/.test(value)) wrong.push(`${property}: ${value} (words for screen readers: .sr-only)`);
+  }
+  for (const [, body] of css.matchAll(/\{([^{}]*)\}/g)) {
+    const plain = body.match(/(?<![-\w])backdrop-filter\s*:\s*([^;]+);/)?.[1].trim();
+    const webkit = body.match(/-webkit-backdrop-filter\s*:\s*([^;]+);/)?.[1].trim();
+    if (plain !== webkit) wrong.push(`backdrop-filter: ${plain ?? "(unset)"} / -webkit-backdrop-filter: ${webkit ?? "(unset)"} (the same, both)`);
+  }
+  return wrong;
+};
 
 /** The steps of a scale defined in styles.css: its custom properties with this prefix. */
 const stepsOf = (root: string, prefix: string) => [...new Set([...root.matchAll(new RegExp(`(${prefix}[\\w-]*)\\s*:`, "g"))].map(([, name]) => name))];
@@ -136,6 +290,12 @@ describe("the design's rules", () => {
     expect(stepsOf(root, "--ds-opacity-")).toHaveLength(4);
     expect(stepsOf(root, "--ds-gray-")).toHaveLength(6);
     expect(stepsOf(root, "--ds-shadow")).toHaveLength(4);
+    expect(stepsOf(root, "--ds-press").filter((name) => !name.endsWith("-shadow"))).toHaveLength(3);
+    expect(stepsOf(root, "--ds-icon")).toHaveLength(4);
+    expect(stepsOf(root, "--ds-width")).toHaveLength(3);
+    expect(stepsOf(root, "--ds-blur")).toHaveLength(3);
+    expect(stepsOf(root, "--ds-size-")).toHaveLength(6);
+    expect(stepsOf(root, "--ds-card")).toHaveLength(2);
   });
 
   it("loads one web font for the words, Noto Sans JP (2026-11-28 user decision: one typeface)", () => {
@@ -143,6 +303,26 @@ describe("the design's rules", () => {
     const families = [...html.matchAll(/fonts\.googleapis\.com\/css2\?([^"']+)/g)].flatMap(([, query]) =>
       [...query.matchAll(/family=([^:&]+)/g)].map(([, family]) => decodeURIComponent(family.replaceAll("+", " "))));
     expect(families).toEqual(["Noto Sans JP"]);
+  });
+
+  it("keeps the motion's six lengths and three ways, the same in the stylesheet and the code (src/components/motion.ts)", () => {
+    const root = read("src/app/styles.css");
+    const lengths = Object.fromEntries([...root.matchAll(/--motion-([a-z]+):\s*(\d+)ms;/g)].map(([, name, ms]) => [name, Number(ms)]));
+    const { stagger, ...steps } = lengths;
+    expect(steps).toEqual({ ...MOTION });
+    expect(stagger).toBe(MOTION_STAGGER);
+    const ways = Object.fromEntries([...root.matchAll(/--ease-([a-z-]+):\s*([^;]+);/g)].map(([, name, value]) =>
+      [name.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase()), value.trim()]));
+    expect(ways).toEqual({ ...EASE });
+    const notices = Object.fromEntries([...root.matchAll(/--notice-([a-z]+):\s*(\d+)ms;/g)].map(([, name, ms]) => [name, Number(ms)]));
+    expect(notices).toEqual({ ...NOTICE });
+  });
+
+  it("changes a layout in the code at the stylesheets' screen sizes", () => {
+    const queries = ["src/features/tourism/TourismScreen.tsx", "src/features/journey/free-time-layout.ts"]
+      .flatMap((path) => [...readFileSync(new URL(`../../${path}`, import.meta.url), "utf8").matchAll(/"(\([^"]*(?:max|min)-(?:width|height)[^"]*)"/g)].map(([, query]) => query));
+    expect(queries.length).toBeGreaterThan(0);
+    expect(queries.flatMap(breakpointErrors)).toEqual([]);
   });
 
   it("never defines a rule by itself", () => {
@@ -163,6 +343,67 @@ describe("the design's rules", () => {
     expect(greys.map(([, name]) => name).filter((name) => !meaning.test(name) && !/^--ds-(?:gray-[1-6]|light|shade)$/.test(name))).toEqual([]);
   });
 
+  it("gives the code the six greys of the stylesheet (src/components/greys.ts)", () => {
+    const root = read("src/app/styles.css");
+    const greys = Object.fromEntries([...root.matchAll(/--ds-gray-([1-6]):\s*(#[0-9a-f]{6});/g)].map(([, step, hex]) => [step, hex]));
+    expect(greys).toEqual(Object.fromEntries(Object.entries(GRAY)));
+  });
+
+  // What the code draws or plays outside a mini-game takes its greys from GRAY and its ways of motion from EASE (a drawn
+  // scene or portrait keeps the colours of what it draws).
+  const DRAWINGS = /CanalScene|transport-art|EnemyPortrait|greys\.ts$/;
+  const CODE = (readdirSync(new URL("../", import.meta.url), { recursive: true }) as string[])
+    .map((path) => `src/${path.replaceAll("\\", "/")}`)
+    .filter((path) => /\.tsx?$/.test(path) && !/\.test\.tsx?$|^src\/(?:minigames|dev)\//.test(path));
+  it("draws the code's greys with the rules' greys and plays its motions in the rules' ways", () => {
+    const wrong = CODE.flatMap((path) => {
+      const text = readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
+      const found = [...text.matchAll(/easing:\s*["'`]([^"'`]+)/g)].map(([, way]) => `${path}: easing "${way}" (EASE)`);
+      if (!DRAWINGS.test(path)) {
+        for (const [hex] of text.matchAll(/#[0-9a-fA-F]{6}\b/g)) {
+          const [r, g, b] = [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16));
+          if (Math.max(r, g, b) - Math.min(r, g, b) < 24 && !/^#(?:ffffff|000000)$/i.test(hex)) found.push(`${path}: ${hex} (GRAY)`);
+        }
+      }
+      return found;
+    });
+    expect(CODE.length).toBeGreaterThan(100);
+    expect(wrong).toEqual([]);
+  });
+
+  // The screen's words, one way (2026-11-28; docs/14 「言葉の書き方」): a button or a name quoted in 「」 (『』 is the
+  // narration's, for words remembered), and a wait said 「読み込み中…」.
+  it("writes the screen's words one way", () => {
+    const wrong = CODE.filter((path) => !/content\/tags\.ts$|components\/item-out\.ts$/.test(path)).flatMap((path) => {
+      const text = readFileSync(new URL(`../../${path}`, import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
+      return [...text.matchAll(/『[^』]*』|読み込んでいます…/g)].map(([words]) => `${path}: ${words}`);
+    });
+    expect(wrong).toEqual([]);
+  });
+
+  // One word, one mark, one way for each (2026-11-29; docs/14 「言葉の書き方」): the hotel and its 「休む」 and 「待機」, AP after
+  // its number, a right answer's ○ (✓ is done, found or chosen), a place's kinds in PLACE_MARK (◆ ♥ ●).
+  it("names each thing on the screen one way", () => {
+    const wrong = CODE.filter((path) => !/place-marks\.ts$/.test(path)).flatMap((path) => {
+      const text = readFileSync(new URL(`../../${path}`, import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
+      return [...text.matchAll(/滞在先|ホテルに戻る」|ホテルで休む|時間を進める|[`（(]AP (?:\$\{|\d)|✓ 正解|[◇♡◆♥]/g)].map(([words]) => `${path}: ${words}`);
+    });
+    expect(wrong).toEqual([]);
+  });
+
+  // The code asks whether motion is reduced through src/components/reduced-motion.ts (a part that follows the system's
+  // setting as it changes listens to its own query), and no picture says draggable (main.tsx keeps every picture still).
+  it("asks one way whether motion is reduced, and keeps every picture from being dragged in one place", () => {
+    const wrong = CODE.filter((path) => !/components\/reduced-motion\.ts$/.test(path)).flatMap((path) => {
+      const text = readFileSync(new URL(`../../${path}`, import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
+      const found: string[] = [];
+      if (text.includes("prefers-reduced-motion") && !/addEventListener\??\.?\("change"/.test(text)) found.push(`${path}: prefers-reduced-motion (motionReduced)`);
+      if (text.includes("draggable={false}")) found.push(`${path}: draggable={false} (main.tsx)`);
+      return found;
+    });
+    expect(wrong).toEqual([]);
+  });
+
   const defined = new Set([...read("src/app/styles.css").matchAll(/(--ds-[\w-]+)\s*:/g)].map(([, name]) => name));
 
   it("finds the stylesheets", () => expect(STYLESHEETS.length).toBeGreaterThan(50));
@@ -170,9 +411,10 @@ describe("the design's rules", () => {
   for (const path of STYLESHEETS) {
     it(`${path} takes its type, room, edges, corners, shadows and layers from the rules`, () => {
       const css = read(path);
-      const wrong = typeErrors(css);
+      const wrong = typeErrors(css, path.startsWith("src/minigames/"));
       for (const [, name] of css.matchAll(/var\((--ds-[\w-]+)/g)) if (!defined.has(name)) wrong.push(`${name} (not defined in styles.css)`);
-      if (!path.startsWith("src/minigames/")) wrong.push(...shadowErrors(css));
+      wrong.push(...alphaErrors(css), ...mediaErrors(css));
+      if (!path.startsWith("src/minigames/")) wrong.push(...shadowErrors(css), ...greyErrors(css), ...motionErrors(css), ...sizeErrors(css), ...entranceErrors(css), ...stateErrors(css), ...partErrors(css, path));
       expect(wrong).toEqual([]);
     });
   }

@@ -270,7 +270,7 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 320, height: 460 }
       await ops.startJourney(page);
       const before = await readSave(page);
       const band = page.getByTestId("travel-actions");
-      await band.getByRole("button", { name: "滞在先で休む" }).click();
+      await band.getByRole("button", { name: "休む", exact: true }).click();
       await expect(band.getByTestId("travel-sleep-choices")).toBeVisible();
       await expect(page.getByTestId(`map-marker-${before.travel.hotelPlaceId}`)).toHaveAttribute("data-selected", "true");
       await noWindow(page);
@@ -282,13 +282,13 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 320, height: 460 }
       const at = centre(await boxOf(attribution));
       expect(await page.evaluate(({ x, y }) => !!document.elementFromPoint(x, y)?.closest(".leaflet-control-attribution"), at)).toBe(true);
       // One panel at a time: opening 待機 clears 休む; 休む again selects it and closes 待機.
-      await band.getByLabel("時間を進める").click();
+      await band.getByLabel("待機", { exact: true }).click();
       await expect(band).not.toHaveAttribute("data-selected");
       await expect(band.getByTestId("travel-sleep-choices")).toHaveCount(0);
-      await band.getByRole("button", { name: "滞在先で休む" }).click();
+      await band.getByRole("button", { name: "休む", exact: true }).click();
       await expect(band.locator("details.travel-wait")).not.toHaveAttribute("open");
       await expect(band).toHaveAttribute("data-armed", "true");
-      await band.getByRole("button", { name: "滞在先で休む" }).click();
+      await band.getByRole("button", { name: "休む", exact: true }).click();
       await expect(page.getByTestId("time-passage")).toBeVisible();
       await expect.poll(async () => (await readSave(page)).travel).toMatchObject({ day: before.travel.day + 1, minute: 540 });
     });

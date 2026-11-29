@@ -5,15 +5,15 @@
 
 /* The colours of this stylesheet's own things, named once (docs/14 「デザインの決まり」). */
 :root {
-  --photo-free-time-photo-backdrop-ground: rgba(90, 92, 97, 0.12);
-  --photo-free-time-photo-backdrop-ground-2: rgba(120, 122, 128, 0.14);
-  --photo-free-time-photo-card-ground: #ffffff;
-  --photo-free-time-photo-card-silhouette-ground: #c9cbcf;
+  --photo-free-time-photo-backdrop-ground: color-mix(in srgb, var(--ds-gray-3) 16%, transparent);
+  --photo-free-time-photo-backdrop-ground-2: color-mix(in srgb, var(--ds-gray-3) 16%, transparent);
+  --photo-free-time-photo-card-ground: var(--ds-light);
+  --photo-free-time-photo-card-silhouette-ground: var(--ds-gray-5);
 }
 /* The height of the marks over a card's photo, named once: the kind mark and the chips beside it stand in one line. */
 :root { --photo-card-mark: 22px; }
 
-.free-time-hub.photo-free-time { max-width: 680px; }
+.free-time-hub.photo-free-time { max-width: var(--ds-width); }
 
 /* The background of a city without a backdrop: a map-like pattern (faint streets, an avenue, a river and a park), not a
    real map; decoration only, in the same fixed layer as the backdrop (free-time-hub.css). */
@@ -53,7 +53,7 @@
   right: 0;
   height: 100lvh;
   pointer-events: none;
-  transition: background-color calc(2 * var(--motion-scene)) ease;
+  transition: background-color calc(2 * var(--motion-scene)) var(--ease-out);
 }
 .reduce-motion .free-time-tint { transition: none; }
 @media (prefers-reduced-motion: reduce) {
@@ -207,7 +207,7 @@
 }
 .photo-cards:not(.is-list) .photo-card-photo,
 .photo-card-ghost .photo-card-photo {
-  aspect-ratio: 5 / 4;
+  aspect-ratio: 4 / 3;
   border-radius: inherit;
   background: none;
 }
@@ -253,16 +253,16 @@
   border: var(--ds-edge-thin) dashed var(--ds-ink-muted);
   box-shadow: none;
 }
-.photo-cards:not(.is-list) .photo-card-plain:not([style]),
-.photo-card-ghost .photo-card-plain:not([style]) { background: none; color: var(--ds-ink); }
+.photo-cards:not(.is-list) .photo-card-plain,
+.photo-card-ghost .photo-card-plain { background: none; color: var(--ds-ink); }
 .photo-cards:not(.is-list) .photo-card-plain { padding-bottom: var(--ds-space-6); }
 .photo-cards:not(.is-list) .photo-card.is-locked .photo-card-name { color: var(--ds-ink-muted); }
 /* The marks over the photo are smoked glass: what the place holds and 訪問済み at the top left (clear of the name), the
    current place, 「おすすめ」 or 「最寄り」 at the top right. */
 .photo-card-kind {
   position: absolute;
-  top: 6px;
-  left: 6px;
+  top: var(--ds-space-2);
+  left: var(--ds-space-2);
   display: inline-flex;
   align-items: center;
   gap: var(--ds-space-1);
@@ -271,7 +271,7 @@
   border-radius: var(--ds-radius-pill);
   color: var(--ds-on-dark);
 }
-.photo-card-kind .icon { width: 12px; height: 12px; }
+.photo-card-kind .icon { width: var(--ds-icon-small); height: var(--ds-icon-small); }
 .photo-cards:not(.is-list) > li > .photo-card .photo-card-kind { opacity: var(--card-text); }
 .photo-cards:not(.is-list) :is(.photo-card-chip, .photo-card-kind),
 .photo-card-ghost :is(.photo-card-chip, .photo-card-kind),
@@ -282,9 +282,9 @@
   box-shadow: var(--ds-smoke-edge);
 }
 .photo-cards:not(.is-list) .photo-card-chip.is-top,
-.photo-card-ghost .photo-card-chip.is-top { top: 6px; right: 6px; }
+.photo-card-ghost .photo-card-chip.is-top { top: var(--ds-space-2); right: var(--ds-space-2); }
 .photo-cards:not(.is-list) .photo-card-chip.is-bottom,
-.photo-card-ghost .photo-card-chip.is-bottom { top: 6px; bottom: auto; left: 6px; line-height: var(--photo-card-mark); }
+.photo-card-ghost .photo-card-chip.is-bottom { top: var(--ds-space-2); bottom: auto; left: var(--ds-space-2); line-height: var(--photo-card-mark); }
 .photo-cards:not(.is-list) .photo-card-kind ~ .photo-card-chip.is-bottom,
 .photo-card-ghost .photo-card-kind ~ .photo-card-chip.is-bottom { left: 34px; }
 .photo-cards:not(.is-list) .photo-card-kind.is-both ~ .photo-card-chip.is-bottom,
@@ -304,7 +304,7 @@
   box-shadow: inset 0 0 0 var(--ds-edge) var(--ds-ink), var(--ds-shadow);
 }
 .photo-cards.is-list .photo-card.is-unavailable .photo-card-name { color: var(--ds-ink-muted); }
-.photo-cards.is-list .photo-card-plain:not([style]) {
+.photo-cards.is-list .photo-card-plain {
   background: var(--ds-smoke);
   -webkit-backdrop-filter: var(--ds-smoke-blur);
   backdrop-filter: var(--ds-smoke-blur);
@@ -332,10 +332,10 @@
   width: 100%;
   height: 100%;
   background: var(--ds-dark-2);
-  color: color-mix(in srgb, var(--ds-light) 92%, transparent);
+  color: color-mix(in srgb, var(--ds-light) 88%, transparent);
   font-size: var(--ds-text-heading);
 }
-.photo-card-plain .icon { width: 32px; height: 32px; }
+.photo-card-plain .icon { width: var(--ds-icon-xl); height: var(--ds-icon-xl); }
 /* No filter on photos (their pixels stay as credited): a cannot-go card only fades its photo. */
 .photo-card.is-unavailable .photo-card-photo > img,
 .photo-card.is-unavailable .photo-card-plain { opacity: var(--ds-opacity-soft); }
@@ -365,7 +365,7 @@
 /* Status over the photo: display-only pills on a solid ground. */
 .photo-card-chip {
   position: absolute;
-  max-width: calc(100% - 8px);
+  max-width: calc(100% - var(--ds-space-2));
   padding: 0 var(--ds-space-2);
   border-radius: var(--ds-radius-pill);
   background: var(--ds-smoke);
@@ -377,8 +377,8 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.photo-card-chip.is-top { top: 4px; right: 4px; }
-.photo-card-chip.is-bottom { bottom: 4px; left: 4px; }
+.photo-card-chip.is-top { top: var(--ds-space-1); right: var(--ds-space-1); }
+.photo-card-chip.is-bottom { bottom: var(--ds-space-1); left: var(--ds-space-1); }
 .photo-card-text { display: flex; flex-direction: column; min-width: 0; padding: var(--ds-space-2) var(--ds-space-1) 0; }
 .photo-card-name {
   font-family: var(--ds-font-sans);
@@ -402,7 +402,7 @@
 .photo-card-cue::after {
   content: "";
   position: absolute;
-  top: 7px;
+  top: var(--ds-space-2);
   left: 50%;
   width: 7px;
   height: 7px;
@@ -411,9 +411,9 @@
   border-left: var(--ds-edge) solid currentColor;
   transform: rotate(45deg);
   opacity: 0;
-  animation: photo-card-cue-rise 1.6s ease-out infinite;
+  animation: photo-card-cue-rise 1.6s var(--ease-out) infinite;
 }
-.photo-card-cue::after { animation-delay: 0.3s; }
+.photo-card-cue::after { animation-delay: var(--motion-short); }
 /* inherit, not visible: while its floating copy flies (useCardGestures hides the card), the cue goes with the card. */
 .photo-card[data-cue] .photo-card-cue { visibility: inherit; }
 @keyframes photo-card-cue-rise {
@@ -422,7 +422,7 @@
   75%, 100% { opacity: 0; translate: 0 -7px; }
 }
 .photo-cards:not(.is-list) .photo-card[data-cue]:not(.photo-card-ghost) {
-  animation: photo-card-lift 900ms var(--ease-out) 600ms both;
+  animation: photo-card-lift var(--motion-slow) var(--ease-out) var(--motion-slow) both;
 }
 @keyframes photo-card-lift {
   0%, 100% { translate: 0 0; }
@@ -446,10 +446,10 @@
    reduced motion the chevrons only blink twice where they stand. The card's own lift stays first in the list, so it does
    not run again when the nudge ends. */
 .photo-cards:not(.is-list) .photo-card[data-cue][data-nudge]:not(.photo-card-ghost) {
-  animation: photo-card-lift 900ms var(--ease-out) 600ms both, photo-card-nudge 700ms var(--ease-out);
+  animation: photo-card-lift var(--motion-slow) var(--ease-out) var(--motion-slow) both, photo-card-nudge var(--motion-slow) var(--ease-out);
 }
 .photo-card[data-cue][data-nudge] .photo-card-cue::before,
-.photo-card[data-cue][data-nudge] .photo-card-cue::after { animation: photo-card-cue-nudge 350ms ease-out 2; }
+.photo-card[data-cue][data-nudge] .photo-card-cue::after { animation: photo-card-cue-nudge var(--motion-short) var(--ease-out) 2; }
 @keyframes photo-card-nudge {
   0%, 50%, 100% { translate: 0 0; }
   22% { translate: 0 -14px; }
@@ -467,11 +467,11 @@
 @media (prefers-reduced-motion: reduce) {
   .photo-cards:not(.is-list) .photo-card[data-cue][data-nudge]:not(.photo-card-ghost) { animation: none; }
   .photo-card[data-cue][data-nudge] .photo-card-cue::before,
-  .photo-card[data-cue][data-nudge] .photo-card-cue::after { animation: photo-card-cue-blink 350ms steps(1) 2; }
+  .photo-card[data-cue][data-nudge] .photo-card-cue::after { animation: photo-card-cue-blink var(--motion-short) steps(1) 2; }
 }
 .reduce-motion .photo-cards:not(.is-list) .photo-card[data-cue][data-nudge]:not(.photo-card-ghost) { animation: none; }
 .reduce-motion .photo-card[data-cue][data-nudge] .photo-card-cue::before,
-.reduce-motion .photo-card[data-cue][data-nudge] .photo-card-cue::after { animation: photo-card-cue-blink 350ms steps(1) 2; }
+.reduce-motion .photo-card[data-cue][data-nudge] .photo-card-cue::after { animation: photo-card-cue-blink var(--motion-short) steps(1) 2; }
 
 /* The row's drags (useCardGestures, user decision 2026-11-11). On the row a sideways drag stays the row's own scroll
    and a drag up lifts the chosen card, so the row leaves the browser its sideways panning only. Elsewhere on the screen
@@ -500,7 +500,7 @@
   z-index: var(--ds-layer-drag-note);
   translate: -50% -50%;
   width: max-content;
-  max-width: min(calc(100vw - 32px), 320px);
+  max-width: min(calc(100vw - var(--ds-space-8)), 320px);
   padding: var(--ds-space-2) var(--ds-space-4);
   border: var(--ds-edge-thin) solid var(--ds-action-edge);
   border-radius: var(--ds-radius-pane);
@@ -543,7 +543,7 @@
    After JOIN_DELAY_MS (the screen has appeared; card_new sounds then) it springs up from small with a white gleam that
    fades as it settles. Its slot keeps its place throughout (only the card moves), and the motion stays inside the row's
    padding, which clips. In the list it slides in from the side. Reduced motion: it fades in with the gleam, unmoving. */
-.photo-cards > li[data-joining] { animation: photo-card-join 760ms var(--ease-out) 220ms both; }
+.photo-cards > li[data-joining] { animation: photo-card-join var(--motion-slow) var(--ease-out) var(--motion-fast) both; }
 .photo-cards.is-list > li[data-joining] { animation-name: photo-card-join-list; }
 @keyframes photo-card-join {
   0% { opacity: 0; scale: 0.4; translate: 0 -8px; filter: drop-shadow(0 0 0 transparent); }
@@ -575,7 +575,7 @@
 .photo-cards.is-list::after { content: none; }
 .photo-cards.is-list > li { display: block; flex: none; pointer-events: auto; }
 .photo-cards.is-list .photo-card { flex-direction: row; align-items: flex-start; gap: var(--ds-space-2); width: 100%; padding: var(--ds-space-2); transform: none; }
-.photo-cards.is-list .photo-card-photo { flex: 0 0 112px; width: 112px; aspect-ratio: 3 / 2; }
+.photo-cards.is-list .photo-card-photo { flex: 0 0 112px; width: var(--ds-size-6); aspect-ratio: 3 / 2; }
 .photo-cards.is-list .photo-card-text { flex: 1 1 auto; padding: var(--ds-space-1) 0 0; }
 .photo-cards.is-list .place-card { margin-top: var(--ds-space-2); }
 
@@ -622,7 +622,7 @@
   align-items: center;
   gap: var(--ds-space-2);
   width: 100%;
-  min-height: 44px;
+  min-height: var(--ds-press-small);
   margin: 0;
   padding: var(--ds-space-2) var(--ds-space-2);
   border: var(--ds-edge-thin) solid var(--ds-field-edge);
@@ -663,9 +663,9 @@
    it is simply there. */
 /* Smaller than the quiz's note (2026-11-20 user decision): a small face and the bubble's text at 12 px. */
 .place-card .place-card-heroine { gap: var(--ds-space-2); }
-.place-card .place-card-heroine .character-face { width: 36px; height: 36px; }
+.place-card .place-card-heroine .character-face { width: var(--ds-size-4); height: var(--ds-size-4); }
 .place-card .place-card-heroine .heroine-note-bubble { padding: var(--ds-space-2) var(--ds-space-3) var(--ds-space-2); font-size: var(--ds-text-small); line-height: var(--ds-leading-body); }
-.place-card .place-card-heroine .heroine-note-bubble::before { top: 12px; height: 10px; }
+.place-card .place-card-heroine .heroine-note-bubble::before { top: var(--ds-space-3); height: 10px; }
 /* The chosen card's sheet (PhotoCardPicker's CardSheet): each card chosen comes in like a cloud (2026-11-27 user
    decision): the card swells softly into place as a white mist over it drifts apart and thins away. The mist takes no
    press; under reduced motion there is none. */
@@ -673,16 +673,16 @@
 .photo-card-mist {
   position: absolute;
   z-index: 1;
-  inset: -14px 4px;
+  inset: -14px var(--ds-space-1);
   border-radius: 50%;
   background:
     radial-gradient(closest-side at 30% 45%, color-mix(in srgb, var(--ds-light) 85%, transparent), transparent),
     radial-gradient(closest-side at 70% 55%, color-mix(in srgb, var(--ds-light) 80%, transparent), transparent),
     radial-gradient(closest-side at 50% 50%, color-mix(in srgb, var(--ds-light) 70%, transparent), transparent);
-  filter: blur(14px);
+  filter: blur(var(--ds-blur));
   visibility: hidden; /* gone once it has drifted apart */
   pointer-events: none;
-  animation: photo-card-mist 900ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: photo-card-mist var(--motion-slow) var(--ease-out);
 }
 @keyframes photo-card-mist {
   from { visibility: visible; opacity: 0.9; transform: scale(0.8); }
@@ -692,10 +692,7 @@
 @media (prefers-reduced-motion: reduce) {
   .photo-card-mist { display: none; }
 }
-.place-card .place-card-heroine { margin: 0; animation: place-card-heroine-in var(--motion-fast) var(--ease-out); }
-@keyframes place-card-heroine-in {
-  from { opacity: 0; transform: translateY(4px) scale(0.98); }
-}
+.place-card .place-card-heroine { margin: 0; animation: ds-rise-in var(--motion-fast) var(--ease-out); }
 .reduce-motion .place-card .place-card-heroine { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   .place-card .place-card-heroine { animation: none; }
@@ -714,7 +711,7 @@
 .place-card-mode {
   flex: 1 1 0;
   min-width: 0;
-  min-height: 44px;
+  min-height: var(--ds-press-small);
   margin: 0;
   padding: var(--ds-space-1) var(--ds-space-2);
   border: var(--ds-edge-thin) solid transparent;
@@ -750,7 +747,7 @@
   align-items: center;
   justify-content: center;
   min-width: 0;
-  min-height: 44px;
+  min-height: var(--ds-press-small);
   margin: 0;
   padding: var(--ds-space-1) var(--ds-space-4);
   border: var(--ds-edge-thin) solid transparent;
@@ -781,7 +778,7 @@
 .place-card .place-card-go {
   flex-wrap: wrap;
   gap: var(--ds-space-1) var(--ds-space-2);
-  min-height: 48px;
+  min-height: var(--ds-press);
   margin: 0;
   padding: var(--ds-space-2) var(--ds-space-4);
   font-size: var(--ds-text-body);
@@ -790,19 +787,9 @@
 }
 .place-card-go > span { min-width: 0; overflow-wrap: anywhere; }
 .place-card-go-cost { margin-left: auto; font-size: var(--ds-text-note); font-weight: var(--ds-weight-medium); }
-/* In the row: kept for screen readers and the keyboard (visually hidden until it has the focus). */
-.place-card .place-card-go.is-quiet:not(:focus) {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  min-height: 0;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
-}
+/* In the row: kept for screen readers and the keyboard (visually hidden until it has the focus): 「行く」「待つ」「休む」, and a
+   talking shop's 「店に入る」 (2026-11-28: a swipe up on the shop's photo card goes in). */
+.place-card .place-card-go.is-quiet:not(:focus),
 
 /* The small map: display only (a swipe over it scrolls the page), its credit's link the one thing to press. Leaflet's
    own layers (z-index 400–1000) stay inside it. */
@@ -818,14 +805,14 @@
 }
 .place-inset-map .leaflet-control-attribution { pointer-events: auto; font-size: var(--ds-text-small); }
 .place-inset-map .travel-map-marker-label { --map-label-max: 150px; }
-.place-inset-map .travel-map-marker-label.is-below { top: calc(100% + 4px); bottom: auto; }
+.place-inset-map .travel-map-marker-label.is-below { top: calc(100% + var(--ds-space-1)); bottom: auto; }
 .place-inset-error { font-size: var(--ds-text-small); line-height: var(--ds-leading-body); }
 /* The direction: a display-only pill over the small map's top-left corner (above Leaflet's layers). */
 .place-card-direction {
   position: absolute;
   z-index: var(--ds-layer-map-note);
-  top: 6px;
-  left: 6px;
+  top: var(--ds-space-2);
+  left: var(--ds-space-2);
   margin: 0;
   padding: 0 var(--ds-space-2);
   border-radius: var(--ds-radius-pill);

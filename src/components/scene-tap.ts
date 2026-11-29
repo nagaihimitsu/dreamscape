@@ -1,3 +1,4 @@
+import { TOUCH } from "./touch";
 import { isSecondTap } from "./double-tap";
 
 /**
@@ -131,7 +132,7 @@ export function windowToolAt(target: TapNode | null, scene: TapNode | null): Tap
 }
 
 /** How far a finger's second tap of a double tap may land from its first (CSS px). */
-export const DOUBLE_TAP_SLOP_PX = 24;
+export const DOUBLE_TAP_SLOP_PX = TOUCH.flickPx;
 
 /**
  * Whether a tap on a tool of the window (windowToolAt) presses nothing: it lands where a press on

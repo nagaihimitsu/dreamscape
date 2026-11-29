@@ -67,7 +67,7 @@ export function MusicRoom({ game, isRead, playing, onPlay, bgmOn, voiceOn, onClo
     // A visited place by its name; a city's hotel as 「…の宿」, as the voices' groups say it.
     const placeName = (placeId: string) => {
       const cityId = cityIds.find((id) => cityContents[id]?.travel.places.some((place) => place.id === placeId)) ?? game.currentCityId;
-      return cityContents[cityId]?.travelSettings.hotelPlaceId === placeId ? `${SCENE_NAMES.city(cityId)}の宿` : SCENE_NAMES.place(cityId, placeId);
+      return cityContents[cityId]?.travelSettings.hotelPlaceId === placeId ? `${SCENE_NAMES.city(cityId)}のホテル` : SCENE_NAMES.place(cityId, placeId);
     };
     return {
       tracks: heardTracks({ play: journey ? journeyMusicPlay(journey.id) : null, visitedPlaceIds: cityIds.flatMap((cityId) => visitedPlaceIdsIn(game, cityId)),

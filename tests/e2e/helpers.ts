@@ -660,7 +660,7 @@ export const ops = {
     await chooseInCard(dialog.getByTestId("map-selection-detail").getByTestId("place-card"), placeId, choice, dialog.getByTestId("map-selection"));
   },
   /**
-   * 「ホテルに戻る」, the last card of free time's row: returns its card (休む's ways home, one always chosen, and its 「休む」)
+   * 「ホテル」, the last card of free time's row: returns its card (休む's ways home, one always chosen, and its 「休む」)
    * once 「休む」 takes presses (armed). 待機's waits are on 「待機」, the first card, chosen the same way (then its 「待つ」).
    */
   async stay(page: Page): Promise<Locator> {
@@ -671,7 +671,7 @@ export const ops = {
     return card;
   },
   /**
-   * 休む: 「ホテルに戻る」, its way home `mode` chosen (via `viaPlaceId`; at the hotel 「ホテルに戻って休む」, walking), then
+   * 休む: 「ホテル」, its way home `mode` chosen (via `viaPlaceId`; at the hotel 「ホテルに戻って休む」, walking), then
    * its 「休む」 (ops.pressGo: in the row it is for screen readers and keys only, pressed by Enter; a finger swipes the
    * photo card up instead).
    */

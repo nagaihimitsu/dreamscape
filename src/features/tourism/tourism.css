@@ -1,6 +1,6 @@
 .tourism-screen {
   width: 100%;
-  max-width: 760px;
+  max-width: var(--ds-width);
   margin: auto;
 }
 /* 手がかり帳 on the page: a secondary pressable (§2.3). */
@@ -12,7 +12,7 @@
   border-radius: var(--ds-radius-pane);
   padding: var(--ds-space-2) var(--ds-space-4);
   font-size: var(--ds-text-note);
-  min-height: 48px;
+  min-height: var(--ds-press);
 }
 .battle-notebook {
   position: sticky;
@@ -40,7 +40,7 @@
   display: flex;
   align-items: center;
   gap: var(--ds-space-3);
-  min-height: 56px;
+  min-height: var(--ds-press-large);
   padding: var(--ds-space-2) var(--ds-space-4);
   text-align: left;
   border: var(--ds-edge) solid transparent;
@@ -79,10 +79,7 @@
 }
 /* A found clue's explanation fades in as it opens (no movement: its 「説明を閉じる」 takes
    a press at once); choosing another clue changes it in place. */
-.observation-detail { animation: observation-detail-in var(--motion-fast) var(--ease-out); }
-@keyframes observation-detail-in {
-  from { opacity: 0; }
-}
+.observation-detail { animation: ds-fade-in var(--motion-fast) var(--ease-out); }
 .reduce-motion .observation-detail { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   .observation-detail { animation: none; }
@@ -102,7 +99,7 @@
 }
 .observation-detail .clue-heading button {
   flex: none;
-  min-height: 44px;
+  min-height: var(--ds-press-small);
 }
 .clue-kind {
   color: var(--ds-ink-muted);
@@ -139,7 +136,7 @@
 .clue-sources summary {
   padding: var(--ds-space-2) 0;
   cursor: pointer;
-  min-height: 44px;
+  min-height: var(--ds-press-small);
 }
 .clue-sources > div {
   margin-top: var(--ds-space-2);
@@ -184,7 +181,7 @@
   overflow-wrap: anywhere;
 }
 .tourism-credits summary {
-  min-height: 44px;
+  min-height: var(--ds-press-small);
   cursor: pointer;
   padding: var(--ds-space-2) 0;
 }
@@ -197,7 +194,7 @@
 .tourism-actions > .fine-print {
   margin-bottom: var(--ds-space-3);
 }
-.tourism-encounter { display: block; margin-top: var(--ds-space-2); min-height: 44px; }
+.tourism-encounter { display: block; margin-top: var(--ds-space-2); min-height: var(--ds-press-small); }
 .image-placeholder-note {
   margin: 0 var(--ds-space-6) var(--ds-space-4);
   padding: var(--ds-space-3);
@@ -207,8 +204,8 @@
 .modal:has(.cluebook-header) {
   --modal-pad-top: 0;
   --modal-pad-inline: 0;
-  width: min(620px, calc(100vw - 24px));
-  max-width: 620px;
+  width: min(var(--ds-width), calc(100vw - var(--ds-space-6)));
+  max-width: var(--ds-width);
 }
 .cluebook-body {
   padding: var(--ds-space-4) var(--ds-space-6) var(--ds-space-6);
@@ -273,7 +270,7 @@
   .tourism-screen:not(.guide-active) > .tourism-actions .tourism-encounter { grid-column: 1 / -1; margin: 0; text-align: left; }
   .tourism-screen:not(.guide-active) > .tourism-actions .primary,
   .tourism-screen:not(.guide-active) > .tourism-actions .secondary {
-    min-height: 48px;
+    min-height: var(--ds-press);
     margin: 0;
     padding: var(--ds-space-2) var(--ds-space-2);
     font-size: var(--ds-text-note);
@@ -298,7 +295,7 @@
 }
 
 /* Observation is an interactive game screen, not a long article on phones. */
-@media (max-width: 600px) and (min-height: 500px) {
+@media (max-width: 600px) and (min-height: 501px) {
   .mobile-observation-active .tourism-screen:not(.guide-active) {
     position: relative;
     width: 100%;
@@ -354,12 +351,12 @@
     left: 0;
     right: 0;
     bottom: 0;
-    max-height: max(60%, calc(100% - clamp(250px, 43dvh, 440px) - 16px));
+    max-height: max(60%, calc(100% - clamp(250px, 43dvh, 440px) - var(--ds-space-4)));
     min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
     margin: 0;
-    padding: 0 var(--ds-space-4) calc(12px + env(safe-area-inset-bottom, 0px));
+    padding: 0 var(--ds-space-4) calc(12px + var(--ds-safe-bottom));
     /* The light glass over the picture (2026-11-25 user decision, as the quiz's panels): the place shows on, softened,
        behind the clue's words, its colours the glass's. It scrolls, so the sheet is the glass itself; its heading held at
        the top keeps the glass over the words scrolled behind it. */
@@ -401,7 +398,7 @@
   .mobile-observation-active .observation-notes-open {
     display: block;
     flex: none;
-    min-height: 44px;
+    min-height: var(--ds-press-small);
     margin: 0;
     padding: var(--ds-space-1) var(--ds-space-2);
     font-size: var(--ds-text-note);
@@ -410,7 +407,7 @@
     display: none;
     position: absolute;
     z-index: var(--ds-layer-observation-notes);
-    inset: 6px;
+    inset: var(--ds-space-2);
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: 0 var(--ds-space-4) var(--ds-space-4);
@@ -437,7 +434,7 @@
     margin-top: var(--ds-space-1);
   }
   .mobile-observation-active .discovery-list button {
-    min-height: 44px;
+    min-height: var(--ds-press-small);
     padding: var(--ds-space-2) var(--ds-space-2);
   }
   .mobile-observation-active .document-cards {
@@ -456,7 +453,7 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--ds-space-2);
-    min-height: 44px;
+    min-height: var(--ds-press-small);
     margin-top: var(--ds-space-2);
     padding: var(--ds-space-2) var(--ds-space-2);
   }
@@ -466,7 +463,7 @@
   .mobile-observation-active .observation-notes .tourism-credits { margin: var(--ds-space-1) 0 0; }
 }
 
-@media (max-width: 600px) and (min-height: 500px) {
+@media (max-width: 600px) and (min-height: 501px) {
   .app-shell.mobile-observation-active {
     height: 100dvh;
     min-height: 0;
@@ -496,7 +493,7 @@
 }
 
 /* Keep the picture's viewport stable when a discovery description opens. */
-@media (max-width: 600px) and (min-height: 500px) {
+@media (max-width: 600px) and (min-height: 501px) {
   .mobile-observation-active .tourism-observation {
     overflow-y: auto;
     overscroll-behavior: contain;

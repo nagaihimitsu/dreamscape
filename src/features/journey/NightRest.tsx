@@ -1,3 +1,4 @@
+import { motionReduced } from "../../components/reduced-motion";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { holdTaps } from "../../components/tap-hold";
@@ -7,11 +8,12 @@ import { DAY_END_REST_JA } from "./night-rest-text";
 import { hasNightRecap, routeSentenceJa, type NightRecap } from "./night-recap";
 import { NightRecapView } from "./NightRecap";
 import "./night-rest.css";
+import { MOTION } from "../../components/motion";
 
 /** Under a card that waits for the player (NightRest, the night screen's NightLeaving): how it ends. */
 export const NIGHT_TAP_HINT_JA = "タップして次へ";
 /** The plain fade to the morning after the hotel's scenes of a night screen's rest (ms; none with reduced motion). */
-const NIGHT_FADE_MS = 700;
+const NIGHT_FADE_MS = MOTION.slow;
 /** The live region is in the page a moment before its line, so a screen reader hears the line as an announcement. */
 const ANNOUNCE_AFTER_MS = 100;
 /** The keys that end a card at once (a held key's repeats do not). */
@@ -24,7 +26,7 @@ const STARS: readonly (readonly [number, number, number])[] = [[26, 24, 1.2], [1
 
 /** The game's 「演出を短縮する」 or the system's reduced motion, read once when a night visual starts. */
 export function reducedMotionNow(reduceMotion: boolean): boolean {
-  return reduceMotion || (typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+  return motionReduced(reduceMotion);
 }
 
 /**

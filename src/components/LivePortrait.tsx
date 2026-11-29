@@ -1,3 +1,4 @@
+import { motionReduced } from "./reduced-motion";
 import { useEffect, useRef } from "react";
 import type { MeshAvatar, Rig } from "mesh-avatar";
 import { sharedFaceAssets } from "./live-portrait-assets";
@@ -41,7 +42,7 @@ async function loadAvatar(node: HTMLCanvasElement, folder: string, face: string 
 
 /** Whether a portrait at `node` may move: not under reduced motion. */
 function mayMove(node: Element): boolean {
-  return !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches && !node.closest(".reduce-motion");
+  return !motionReduced(false, node);
 }
 
 /** The whole-face drawing of an expression; neutral (and none) is the base face. */

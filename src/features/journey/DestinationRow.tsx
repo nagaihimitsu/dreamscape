@@ -1,3 +1,4 @@
+import { PLACE_MARK } from "./place-marks";
 import { useId, type KeyboardEvent } from "react";
 import { dates, episodes, getCityContent, journeyConfig, presentation } from "../../content";
 import { formatMoneyForCity } from "../../content/currency";
@@ -75,10 +76,10 @@ export function DestinationRow({ game, place, choices, current, recommended, nea
       aria-describedby={selected ? `${id}-selected ${hintId}` : undefined}
       aria-expanded={expands ? selected : undefined} aria-controls={expands && selected ? `${id}-choices` : undefined}
       onClick={(click) => api.pressName(place.id, pressKindOf(click), scope)}>
-      <PlaceThumbnail game={game} place={event.place} glyph={categories.has("main") ? "◇" : "♡"} />
+      <PlaceThumbnail game={game} place={event.place} glyph={categories.has("main") ? PLACE_MARK.main : PLACE_MARK.date} />
       <span className="travel-destination-text">
         <span className="travel-destination-head">
-          <span className="travel-category">{categories.has("main") && "◇ 観光"}{categories.size > 1 && " · "}{categories.has("date") && "♡ デート"}</span>
+          <span className="travel-category">{categories.has("main") && `${PLACE_MARK.main} 観光`}{categories.size > 1 && " · "}{categories.has("date") && `${PLACE_MARK.date} デート`}</span>
           {recommended ? <small className="travel-recommended">おすすめ</small> : nearest && <small className="travel-recommended">最寄り</small>}
         </span>
         <span className="travel-destination-title">
@@ -146,7 +147,7 @@ function TravelEventChoice({ game, placeId, choice, isCurrent, api, scope }: {
     <button type="button" className="travel-event-button" data-testid={`travel-event-${event.id}`} disabled={!choice.available}
       aria-expanded={modes ? open : undefined} onKeyDown={ignoreRepeat}
       onClick={(click) => api.pressEvent(placeId, event.id, pressKindOf(click), scope)}>
-      <span className="travel-event-title">{event.category === "main" ? "◇ 観光" : "♡ デート"} · {withNames(event.titleJa, game)}</span>
+      <span className="travel-event-title">{event.category === "main" ? `${PLACE_MARK.main} 観光` : `${PLACE_MARK.date} デート`} · {withNames(event.titleJa, game)}</span>
       <small>{definition.apCost ? `${definition.apCost} AP` : "AP不要"} · {definition.activityMinutes}分{definition.admissionCost ? ` · 入場料 ${formatMoneyForCity(game.currentCityId, definition.admissionCost)}（2人分・ゲーム設定）` : ""}</small>
       <span className="travel-event-go">{modes ? "選ぶ" : isCurrent ? "始める" : "行く"}<Icon name={modes ? "chevron-down" : "chevron-right"} /></span>
     </button>
@@ -192,7 +193,7 @@ export function SleepChoice({ game, sleep, api, scope = "page", hintId }: {
   const cityId = game.currentCityId;
   return <div className="travel-sleep-choices" data-testid="travel-sleep-choices">
     <div className="travel-choices-head">
-      <p id={hintId}>滞在先へ戻り、翌日9:00に出発します。{game.tour?.status === "booked" && "明日の朝、予約したツアーが始まります。"}宿泊費は{formatMoneyForCity(cityId, travelSettings.lodgingCost)}、APは使いません。予算の不足分は補助されます。{getJourneyForCity(cityId)?.farePartySize === 2 && "移動料金は2人分です。"}{sleep.onlyWay ? (scope === "page" ? "もう一度『休む』を押すと休みます。" : "") : "帰り方を選んでください。"}</p>
+      <p id={hintId}>ホテルへ戻り、翌日9:00に出発します。{game.tour?.status === "booked" && "明日の朝、予約したツアーが始まります。"}宿泊費は{formatMoneyForCity(cityId, travelSettings.lodgingCost)}、APは使いません。予算の不足分は補助されます。{getJourneyForCity(cityId)?.farePartySize === 2 && "移動料金は2人分です。"}{sleep.onlyWay ? (scope === "page" ? "もう一度「休む」を押すと休みます。" : "") : "帰り方を選んでください。"}</p>
       <ClearButton api={api} />
     </div>
     <div className="travel-routes">{sleep.options.map(({ route, plan }) => {
@@ -207,7 +208,7 @@ export function SleepChoice({ game, sleep, api, scope = "page", hintId }: {
         {!plan.ok && <p className="fine-print">{plan.reason === "budget" ? "この移動手段の予算が足りません。" : "この経路では帰れません。"}</p>}
       </div>;
     })}</div>
-    {sleep.options.length === 0 && <p>滞在先への経路は確認されていません。</p>}
+    {sleep.options.length === 0 && <p>ホテルへの経路は確認されていません。</p>}
   </div>;
 }
 
@@ -219,5 +220,5 @@ export function SleepChoice({ game, sleep, api, scope = "page", hintId }: {
 function PlaceThumbnail({ game, place, glyph }: { game: GameState; place: TravelPlace; glyph: string }) {
   const photo = getPlacePhoto(game.currentCityId, place.id);
   if (photo) return <img className="travel-thumb" src={`${import.meta.env.BASE_URL}${derivedImagePath(photo, "card")}`} alt="" width={64} height={43} loading="lazy" decoding="async" />;
-  return <span className="travel-thumb is-plain" style={{ backgroundColor: presentation.backgrounds[place.backgroundId]?.color }} aria-hidden="true">{glyph}</span>;
+  return <span className="travel-thumb is-plain" aria-hidden="true">{glyph}</span>;
 }
