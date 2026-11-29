@@ -7,7 +7,8 @@ import { loadPlayScreens, playScreens, playScreensLoaded, usePlayScreensReady, t
  * (play-screens.tsx) and, for a slot with a save, the journey's content too (src/content/index.ts loadJourneyContent; a
  * production build loads each journey's part when it opens, the development server has them all; loaded alongside): a
  * save is checked against its journey's content. A slot without one shows its title before the content (2026-11-29: a
- * first visit waited for its journey's part, 2.8 MB for インドの黄金の三角形), with `journeyReady` false until it is in. Meanwhile the journey selector and a status line, as while PlayableJourney checks a save. A part that cannot
+ * first visit waited for its journey's part, 2.8 MB for インド・ゴールデントライアングル編), with `journeyReady` false until it is in.
+ * Meanwhile the journey selector and a status line, as while App checks the journey's lock (JourneyLockScreen). A part that cannot
  * be loaded (offline, or a newer version replaced it on the server) is said so, with a reload of the page.
  * App keys it by the journey, so a switch starts it again.
  */
