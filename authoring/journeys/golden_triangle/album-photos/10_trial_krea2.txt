@@ -1,0 +1,41 @@
+アルバムの写真・画風の確かめの試作（3件）の Krea 2 用プロンプト
+作成: 2026-11-29 ／ ジャイプール1・アーグラ2
+書き方: authoring/KREA2_PHOTO_GUIDE.md（2026-11-29）の10章のとおり。プロンプトは手引きの10章と同じ。
+生成の設定: 手引きの3章のとおり（1344×896、batch_size 2。★の項目は 4）。filename_prefix は各項目のファイル名。
+送るもの: 全部（試作なので、良い・悪いをこちらで見比べる）。zip は25MBくらいまで。
+
+ねらい: 大きな依頼（アルバムの作り直し91枚・クオッカの写る66件・SNS 244枚）の前に、手引きの書き方で画風が 02・05 の絵に戻るかを確かめる。
+見るもの:
+- 試作1・2：今の絵（09）と見本の絵（手引き9章：gt_album_d054・j056・d123・a091）を並べ、9章の「画風」の7つ（髪・服の襟・バッグ・目・線と塗り・クオッカ・ほかの人物）がそろっているか。
+- 試作1・3：クオッカが参考画像（authoring/characters/quokka/reference.jpg）の姿に見えるか。背の高さが彼女の腰くらい（約95cm）か。
+- 試作3：彼女が眠っているように見えるか（手引き6.3の、出にくい表情を別の瞬間に替える書き方が効くか）。
+良い絵は、そのまま今の絵（前の絵の行のファイル）と差し替える。
+
+################################################################
+
+[T1] J-063「いじわる！」
+  ファイル名: T1_J-063
+  場面: ジャル・マハルを背にした湖のほとりで、焼きとうもろこしを背中に隠してにやりとするクオッカと、メヘンディの手を胸の前で広げてむくれる彼女。
+  写る人: クオッカ（左）、ヒロイン（右）
+  服: いつもの服（全身）。手にメヘンディ
+  画角: 全身
+  前の絵: gt_album_j063（09。髪・襟が変わった絵）
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. Two full figures by a lake, head to toe at eye level. On the left, the quokka stands facing right with a teasing grin, holding a charred roasted corn cob behind his back at arm's length. On the right, the young woman pouts at him: cheeks puffed out, lips pushed into a pout, eyebrows drawn together, both hands held up stiffly at her chest with fingers spread, her palms and the backs of her hands covered in fresh dark-brown henna patterns. The quokka is a small anthropomorphic quokka traveler about 95 centimetres tall, the top of his head reaching her waist, with cute chibi proportions and an oversized round head, large round ears with darker brown insides and small fur tufts, smooth warm caramel-brown fur, big round glossy dark-brown eyes with small white star-shaped highlights, a small dark-brown button nose, small paws and a long slender tapering tail, wearing a loose light grey pullover hoodie with the hood bunched around his neck, white drawstrings and a front pouch pocket, dark charcoal-grey trousers with rolled-up cuffs, and black shoes. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. Behind them, the honey-colored Jal Mahal palace floats in the middle of Man Sagar Lake in Jaipur, with low hills beyond. Golden late-afternoon light glitters on the water.
+
+[T2] A-082 ヴィムラー先生、ふたたび
+  ファイル名: T2_A-082
+  場面: マリアム廟のアーチの入口で、署名の紙を挟んだ板を父親に差し出すヴィムラー先生と、弁当の容器を抱えてのけぞる父親。先生に気づいて固まる彼女。
+  写る人: ヒロイン（左）、ヴィムラー先生（gt_vimla。中）、父親（gt_agra_mariam_father。右）
+  服: いつもの服（全身）
+  画角: 全身（3人、やや引き）
+  前の絵: gt_album_a082（09。バッグ・髪が変わった絵）
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. Three full figures at an arched entrance, a medium-wide shot at eye level. On the left, the young woman has just spotted the teacher: frozen mid-step, eyes wide open, eyebrows shot up, mouth open in a round O, one hand pointing at her. In the center, the elderly teacher holds out a clipboard of signature sheets to the father with a brisk, determined look. On the right, the father hugs a round stainless steel lidded food container against his belly and leans back with a stiff, awkward grin. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. The elderly teacher is a thin elderly Indian woman around seventy with white hair in a low bun, thin wire-rimmed glasses, deep wrinkles, tiny gold stud earrings and a thin gold chain, wearing a dusty lavender-purple saree with a block-printed leaf pattern and border, a thin gold bangle on each wrist and black flip-flops. The father is a heavyset Indian man around fifty, with a round face, short thick black hair and a thick black moustache, wearing an untucked short-sleeved grey and white gingham check shirt with a chest pocket, grey trousers and brown leather sandals, a black wristwatch. Behind them, the red sandstone Tomb of Mariam-uz-Zamani in Agra, with a tall arched entrance and carved stone panels, on a sunny lawn. Warm afternoon light.
+
+[T3] ★A-062 帰りの車、こつんと落ちる頭
+  ファイル名: T3_A-062
+  場面: 帰りの車の後ろの席で、眠った彼女の頭がクオッカの肩に落ち、帽子が目の上までずり落ちる。クオッカは背筋を伸ばして固まる。
+  写る人: ヒロイン（左）、クオッカ（右）
+  服: いつもの服（腰から上）
+  画角: 腰から上、横から
+  前の絵: gt_album_a062（前からある絵 a27。眠っていない）
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. Two figures from the waist up on the back seat of a moving car, seen from the side at seat level. On the left, the young woman has dozed off: her head has dropped onto the quokka's shoulder, her cap has slid down over her eyes, her mouth hangs slightly open, and her hands lie limp in her lap as her whole body leans slack against him. On the right, the quokka sits bolt upright and frozen stiff, cheeks flushed pink, eyes round, holding his breath. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip. The quokka is a small anthropomorphic quokka traveler about 95 centimetres tall, the top of his head reaching her waist, with cute chibi proportions and an oversized round head, large round ears with darker brown insides and small fur tufts, smooth warm caramel-brown fur, big round glossy dark-brown eyes with small white star-shaped highlights, a small dark-brown button nose, small paws and a long slender tapering tail, wearing a loose light grey pullover hoodie with the hood bunched around his neck, white drawstrings and a front pouch pocket, dark charcoal-grey trousers with rolled-up cuffs, and black shoes. Through the car window, flat dusty North Indian fields and flat-roofed village houses slide past. Soft late-afternoon light.
