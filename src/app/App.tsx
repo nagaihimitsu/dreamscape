@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { defaultJourneyId, firstJourneyId, getJourney, journeys } from "../content/journeys";
 import { journeyStorage, type SaveSlot } from "../persistence/journey-storage";
+import { SAVE_KEY } from "../persistence/keys";
 import { readLastSlot, rememberSlot } from "./last-slot";
 import { readLastJourney, readRecentJourneys, rememberJourney, titleJourneyId } from "./last-journey";
 import { readKeptJourneys } from "../offline/kept-journeys";
@@ -72,10 +73,20 @@ export default function App(props: AppProps = {}) {
   if (journey?.status === "preparing") return <UnavailableJourney journey={journey} onSwitchJourney={switchJourney} selectorFocus={selectorFocus} />;
   // 「古い保存データの整理」 reads the browser's own storage; a page given another storage has none.
   const oldDataStorage = props.storage ? undefined : browserKeyedStorage;
-  return <JourneyContentGate key={journeyId} journeyId={journeyId} onSwitchJourney={switchJourney} selectorFocus={selectorFocus}>
-    {({ GameApp }) => <GameApp key={saveSlot} {...props} storage={scopedStorage} journeyId={journeyId} onSwitchJourney={switchJourney}
+  return <JourneyContentGate key={journeyId} journeyId={journeyId} hasSave={hasSave(scopedStorage)} onSwitchJourney={switchJourney}
+    selectorFocus={selectorFocus}>
+    {({ GameApp }, journeyReady) => <GameApp key={saveSlot} {...props} storage={scopedStorage} journeyId={journeyId} journeyReady={journeyReady} onSwitchJourney={switchJourney}
       selectorFocus={selectorFocus} oldDataStorage={oldDataStorage} saves={{ journeyId, slot: saveSlot, base: baseStorage, onSwitch: switchSlot }} />}
   </JourneyContentGate>;
+}
+
+/** Whether the slot holds anything to open (a save to check against its journey's content); unreadable storage counts. */
+function hasSave(storage: Pick<Storage, "getItem">): boolean {
+  try {
+    return storage.getItem(SAVE_KEY) !== null;
+  } catch {
+    return true;
+  }
 }
 
 /**
