@@ -302,6 +302,9 @@ export function createLoopPlayer({ part, pathOf, volumes, duckLevels, labelJa }:
       console.warn(`${labelJa}を再生できませんでした: ${deck.track}`, deck.element.error);
     }
     positions.delete(deck.track);
+    // The track asked for is asked for afresh by the next request of it (2026-11-30: the same track asked for again was
+    // taken as already playing, and stayed silent until another track came).
+    if (deck.track === wanted) wanted = null;
     deck.track = null;
     if (deck === active) active = null;
   }

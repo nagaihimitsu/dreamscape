@@ -122,7 +122,7 @@ describe("the reason of a destination that no way home lets the party take", () 
 
   it("names both when the walk home is too late and the taxi, in time, too dear", () => withWaysHome(() => {
     expect(getTravelEventAvailability(at(lastTaxi, 9), "milano_duomo_episode", "walk")).toEqual({ available: false,
-      reason: "今日はホテルへの帰路を含めると時間が足りません（速い乗り物で帰るには予算が足りません）。" });
+      reason: "今日はホテルへの帰路を含めると時間が足りません（速い乗り物で帰るには旅行予算が足りません）。" });
     expect(getTravelEventAvailability(at(lastTaxi, 10), "milano_duomo_episode", "walk").plan?.returnReserve).toBe(10);
   }));
 
