@@ -1,0 +1,421 @@
+{
+  "schemaVersion": 1,
+  "id": "eg_cairo_main_islamic_cairo_quiz",
+  "landmarkId": "cairo_islamic_cairo",
+  "englishLevel": "B1",
+  "questions": [
+    {
+      "id": "eg_cairo_islamic_barbers_gate",
+      "questionEn": "'This gate of Al-Azhar is called the Barbers' Gate,' the student says, holding her phone. Why does a mosque gate have that name?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "Only barbers were allowed to pray near it."
+        },
+        {
+          "id": "B",
+          "textEn": "The man who built it had worked as a barber."
+        },
+        {
+          "id": "C",
+          "textEn": "Students got their heads shaved outside it."
+        }
+      ],
+      "correctOptionId": "C",
+      "vocabularyJa": [
+        {
+          "word": "Al-Azhar",
+          "meaning": "アズハル（モスクと大学）"
+        },
+        {
+          "word": "barbers",
+          "meaning": "床屋"
+        },
+        {
+          "word": "allowed",
+          "meaning": "許された"
+        },
+        {
+          "word": "pray",
+          "meaning": "祈る"
+        },
+        {
+          "word": "shaved",
+          "meaning": "剃られた"
+        }
+      ],
+      "hintJa": "千年近く、たくさんの学生がここで暮らしてきた。門の外に、どんな店が並んだ？",
+      "correctExplanationJa": "学生たちが、この門の外で頭を剃ってもらったからです。アズハルには、学生に米のスープを配った「スープの門」もありました。学生は出身の国や地方ごとの寄宿の組（リワーク）に分かれて住み、1735年には目の見えない学生の組もできました。学びの場の暮らしの匂いがする名前です。",
+      "incorrectExplanationJa": "門の名は、建てた人の仕事や、礼拝の決まりから来たのではありません。学生たちがこの門の外で頭を剃ってもらったからです。米のスープを配った「スープの門」もあります。",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Al-Azhar Mosque",
+          "url": "https://en.wikipedia.org/wiki/Al-Azhar_Mosque",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "1749年以後にアブドゥッラフマーン・カトフダーが造った Bab al-Muzayinin（Gate of the Barbers。学生が門の外で頭を剃った）、Bab al-Shurba（Soup Gate。米のスープを配った）。学生は国ごとのリワークに分かれた。1735年に盲目の学生のリワーク。"
+        }
+      ],
+      "difficulty": "easy",
+      "levels": {
+        "A2": {
+          "questionEn": "'This door of Al-Azhar is called the Barbers' Gate,' the student says. Why?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "Only barbers could pray near it."
+            },
+            {
+              "id": "B",
+              "textEn": "The man who built it was a barber before."
+            },
+            {
+              "id": "C",
+              "textEn": "Students had their heads shaved outside it."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "Al-Azhar",
+              "meaning": "アズハル（モスクと大学）"
+            },
+            {
+              "word": "barbers",
+              "meaning": "床屋"
+            },
+            {
+              "word": "pray",
+              "meaning": "祈る"
+            },
+            {
+              "word": "shaved",
+              "meaning": "剃られた"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "Phone in hand, the student explains that this entrance to Al-Azhar is known as the Barbers' Gate. Why would a mosque gate bear such a name?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "Prayer beside it was reserved for barbers alone."
+            },
+            {
+              "id": "B",
+              "textEn": "Its builder had once earned his living as a barber."
+            },
+            {
+              "id": "C",
+              "textEn": "Students once had their heads shaved just outside it."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "Al-Azhar",
+              "meaning": "アズハル（モスクと大学）"
+            },
+            {
+              "word": "barbers",
+              "meaning": "床屋"
+            },
+            {
+              "word": "bear",
+              "meaning": "（名を）持つ"
+            },
+            {
+              "word": "reserved for",
+              "meaning": "〜のためだけのものとされた"
+            },
+            {
+              "word": "earned his living",
+              "meaning": "生計を立てた"
+            },
+            {
+              "word": "shaved",
+              "meaning": "剃られた"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eg_cairo_islamic_empty_tomb",
+      "questionEn": "A coffin lies under the great dome of Sultan Hasan's mosque. 'Is the sultan himself sleeping here?' the grandmother asks on the phone. What is the answer?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "No. His body was never found. His two young sons lie here."
+        },
+        {
+          "id": "B",
+          "textEn": "Yes. He was buried here on the day the mosque was finished."
+        },
+        {
+          "id": "C",
+          "textEn": "No. He asked to be buried in Mecca, so the coffin is empty."
+        }
+      ],
+      "correctOptionId": "A",
+      "vocabularyJa": [
+        {
+          "word": "coffin",
+          "meaning": "棺"
+        },
+        {
+          "word": "dome",
+          "meaning": "ドーム、丸屋根"
+        },
+        {
+          "word": "Sultan Hasan",
+          "meaning": "スルタン・ハサン"
+        },
+        {
+          "word": "sultan",
+          "meaning": "スルタン（君主）"
+        },
+        {
+          "word": "buried",
+          "meaning": "葬られた"
+        },
+        {
+          "word": "Mecca",
+          "meaning": "メッカ"
+        }
+      ],
+      "hintJa": "スルタン・ハサンは、モスクが出来上がる前に、思いがけない最期を迎えた。",
+      "correctExplanationJa": "スルタン・ハサンは、モスクの完成前に自分の軍の司令官に殺され、遺体は見つかりませんでした。霊廟に眠るのは、彼の幼い二人の息子です。自分のために造らせた墓は、主を待ったままです。",
+      "incorrectExplanationJa": "棺の主はスルタン本人ではありません。スルタン・ハサンは殺されて遺体が見つからず、ここに葬られませんでした。霊廟に眠るのは、幼い二人の息子です。",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Mosque-Madrasa of Sultan Hasan",
+          "url": "https://en.wikipedia.org/wiki/Mosque-Madrasa_of_Sultan_Hasan",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ハサンは司令官ヤルブガー・アル＝ウマリーに殺された。「Sultan Hasan's body was never found after he was killed and as such he was never buried here. Instead, the tomb is occupied by his two young sons.」"
+        }
+      ],
+      "difficulty": "medium",
+      "levels": {
+        "A2": {
+          "questionEn": "There is a coffin under the big dome. On the phone, the grandmother asks, 'Is the sultan here?' What is the answer?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "No. No one found his body. His two little sons are here."
+            },
+            {
+              "id": "B",
+              "textEn": "Yes. People put him here when the mosque was finished."
+            },
+            {
+              "id": "C",
+              "textEn": "No. He wanted to be in Mecca, so the coffin is empty."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "coffin",
+              "meaning": "棺"
+            },
+            {
+              "word": "dome",
+              "meaning": "ドーム、丸屋根"
+            },
+            {
+              "word": "sultan",
+              "meaning": "スルタン（君主）"
+            },
+            {
+              "word": "Mecca",
+              "meaning": "メッカ"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "A coffin rests beneath the great dome. Over the phone, the grandmother asks whether the sultan himself lies here. What is the answer?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "No. His body was never recovered; his two young sons lie here."
+            },
+            {
+              "id": "B",
+              "textEn": "Yes. He was laid to rest here once the mosque was completed."
+            },
+            {
+              "id": "C",
+              "textEn": "No. He wished to be buried in Mecca, so the coffin stands empty."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "coffin",
+              "meaning": "棺"
+            },
+            {
+              "word": "beneath",
+              "meaning": "〜の下に"
+            },
+            {
+              "word": "dome",
+              "meaning": "ドーム、丸屋根"
+            },
+            {
+              "word": "sultan",
+              "meaning": "スルタン（君主）"
+            },
+            {
+              "word": "recovered",
+              "meaning": "回収された"
+            },
+            {
+              "word": "laid to rest",
+              "meaning": "葬られた"
+            },
+            {
+              "word": "Mecca",
+              "meaning": "メッカ"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eg_cairo_islamic_two_minarets",
+      "questionEn": "'The first plan had four minarets,' the student says, 'but there are only two.' Why did the builders stop?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "The sultan decided that two looked more beautiful against the sky."
+        },
+        {
+          "id": "B",
+          "textEn": "One fell in 1361, killing about 300 people, children among them."
+        },
+        {
+          "id": "C",
+          "textEn": "A new law said that no mosque in Cairo could have more than two."
+        }
+      ],
+      "correctOptionId": "B",
+      "vocabularyJa": [
+        {
+          "word": "minarets",
+          "meaning": "ミナレット（モスクの塔）"
+        },
+        {
+          "word": "builders",
+          "meaning": "建てる人たち"
+        },
+        {
+          "word": "sultan",
+          "meaning": "スルタン（君主）"
+        },
+        {
+          "word": "among",
+          "meaning": "〜の中に"
+        },
+        {
+          "word": "law",
+          "meaning": "法、決まり"
+        }
+      ],
+      "hintJa": "工事の途中で、取り返しのつかない出来事があった。",
+      "correctExplanationJa": "1361年、工事中のミナレットの1本が倒れ、下にあった子どもの学校の子らを含む約300人が亡くなりました。その後、残りのミナレットは造られませんでした。いま残る2本のうち南の1本は、マムルーク朝の建築でいちばん高いミナレットです。",
+      "incorrectExplanationJa": "好みや決まりで2本にしたのではありません。1361年にミナレットの1本が倒れ、子どもを含む約300人が亡くなり、残りは造られませんでした。",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Mosque-Madrasa of Sultan Hasan",
+          "url": "https://en.wikipedia.org/wiki/Mosque-Madrasa_of_Sultan_Hasan",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "4本の計画だったが1361年に1本が倒れ、下の初等学校の子どもを含む約300人が死亡。その後は造らなかった。南のミナレットはマムルーク建築で最も高い（当時の地面から84m）。"
+        }
+      ],
+      "difficulty": "medium",
+      "levels": {
+        "A2": {
+          "questionEn": "'The first plan had four towers, but there are only two,' the student says. Why did they stop?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "The sultan thought two looked more beautiful in the sky."
+            },
+            {
+              "id": "B",
+              "textEn": "One fell in 1361. About 300 people died, children too."
+            },
+            {
+              "id": "C",
+              "textEn": "A new law said a mosque in Cairo could have only two."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "towers",
+              "meaning": "塔"
+            },
+            {
+              "word": "sultan",
+              "meaning": "スルタン（君主）"
+            },
+            {
+              "word": "law",
+              "meaning": "法、決まり"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "'Four minarets were originally planned,' the student says, 'yet only two stand.' Why was the plan abandoned?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "The sultan judged that two would look more graceful against the sky."
+            },
+            {
+              "id": "B",
+              "textEn": "One collapsed in 1361, killing some 300 people, including children."
+            },
+            {
+              "id": "C",
+              "textEn": "A new decree limited every mosque in the city to two minarets."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "minarets",
+              "meaning": "ミナレット（モスクの塔）"
+            },
+            {
+              "word": "originally",
+              "meaning": "もともと"
+            },
+            {
+              "word": "abandoned",
+              "meaning": "断念された"
+            },
+            {
+              "word": "sultan",
+              "meaning": "スルタン（君主）"
+            },
+            {
+              "word": "graceful",
+              "meaning": "優美な"
+            },
+            {
+              "word": "collapsed",
+              "meaning": "崩れ落ちた"
+            },
+            {
+              "word": "decree",
+              "meaning": "布告"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

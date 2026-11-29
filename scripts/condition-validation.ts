@@ -14,7 +14,8 @@ import { WALK_MODE_ID } from "../src/content/transport-schemas";
 export type ConditionContent = {
   /** Journeys in catalog order; each one's cities in travel order. */
   journeys: readonly { id: string; cities: readonly { id: string }[]; transportModes: readonly { id: string }[]; startWeekday?: number }[];
-  cities: readonly { id: string }[];
+  /** `roundTripCityId`: the city of its round trip (行き来できる都市; 2026-11-29), whose records it may read as an earlier city's. */
+  cities: readonly { id: string; roundTripCityId?: string }[];
   episodes: readonly { id: string; cityId: string; landmarkId: string | null; battleId?: string }[];
   battles: readonly { id: string; cityId?: string; landmarkId: string | null }[];
   /** `observation: false`: the landmark has no observation (its clues are found only where a scene gives them). */
@@ -157,6 +158,13 @@ export const journeyOfCity = (content: Pick<ConditionContent, "journeys">, cityI
 /** A city's place in its journey's travel order (-1 when it is in no journey). */
 export const cityOrder = (content: Pick<ConditionContent, "journeys">, cityId: string) =>
   journeyOfCity(content, cityId)?.cities.findIndex((city) => city.id === cityId) ?? -1;
+/** The two cities are a round trip's (either names the other in roundTripCityId): each may have been visited before the other. */
+const roundTripPair = (content: Pick<ConditionContent, "cities">, a: string, b: string) =>
+  content.cities.some((city) => (city.id === a && city.roundTripCityId === b) || (city.id === b && city.roundTripCityId === a));
+/** Whether the party may have been in `cityId` before `ownerCityId`: earlier in the same journey, or the other city of its round trip. */
+const cameBefore = (content: Pick<ConditionContent, "journeys" | "cities">, cityId: string, ownerCityId: string) =>
+  (journeyOfCity(content, cityId) === journeyOfCity(content, ownerCityId) && cityOrder(content, cityId) < cityOrder(content, ownerCityId)) ||
+  roundTripPair(content, cityId, ownerCityId);
 
 /** The errors of one leaf read in `owner`'s city. */
 function leafErrors(content: ConditionContent, owner: ConditionOwner, field: string, leaf: Leaf): string[] {
@@ -179,7 +187,7 @@ function leafErrors(content: ConditionContent, owner: ConditionOwner, field: str
     const itemCity = referenceCity(content, reference)!;
     // An item carried through the journey is held in the journey's later cities too; never left behind (the item design §2.5).
     const carried = content.items.find((item) => item.id === leaf.item.id)?.carry === "journey";
-    const laterCity = journeyOfCity(content, itemCity) === journey && cityOrder(content, itemCity) < cityOrder(content, owner.cityId);
+    const laterCity = cameBefore(content, itemCity, owner.cityId);
     if (leaf.item.is === "held" && itemCity !== owner.cityId && !(carried && laterCity))
       return [`An item of another city is never held in ${where}: ${leaf.item.id} belongs to ${itemCity}, the condition is read in ${owner.cityId}` +
         `${carried ? " (a carried item is held in its city and the journey's later cities)" : ""}`];
@@ -309,7 +317,7 @@ function laterCityWarnings(content: ConditionContent, owners: readonly Condition
     return requiredLeaves(condition).flatMap((leaf): ConditionWarning[] => {
       const reference = leafReference(leaf);
       const city = reference && referenceCity(content, reference);
-      if (!city || !journey || journeyOfCity(content, city) !== journey || cityOrder(content, city) <= order) return [];
+      if (!city || !journey || journeyOfCity(content, city) !== journey || cityOrder(content, city) <= order || roundTripPair(content, city, owner.cityId)) return [];
       return [{ kind: "never-offered", message: `Condition never met where it is checked: ${owner.label} (${field}) is read in ${owner.cityId} but needs ` +
         `${KIND_LABELS[reference.kind]} ${reference.id} of the later city ${city}` }];
     });

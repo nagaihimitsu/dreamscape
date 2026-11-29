@@ -35,7 +35,7 @@ function addTalk(id: string, cityId: string, at: SceneAt[], priority: SceneEntry
   const list = scenes as SceneEntry[];
   list.push(entry);
   encounters.encounters.push({ id, cityId, titleJa: "テスト", descriptionJa: "テスト", storyId: `${STORY.storyId}.${STORY.knot}`, options: [], sources: [] });
-  encounterEntryRuleList.push({ encounterId: id, priority });
+  encounterEntryRuleList.push({ encounterId: id, priority, ...(extra.when ? { when: extra.when } : {}) });
   undo.push(() => {
     list.splice(list.indexOf(entry), 1);
     encounters.encounters.splice(encounters.encounters.findIndex((item) => item.id === id), 1);
@@ -146,6 +146,28 @@ describe("a date's moment with the 「交際開始」 screen (3.9 (c))", () => {
 });
 
 describe("the departure and the arrival (2.3, 4.2)", () => {
+  it("back in a city a round trip left (行き来できる都市), runs the arrival's scenes without its logo and conversation", () => {
+    // Delhi made the city of a round trip to Agra (no next city), in memory for this test.
+    const delhi = getCityContent("delhi").city;
+    const next = delhi.nextCityId;
+    delete delhi.nextCityId;
+    delhi.roundTripCityId = "agra";
+    undo.push(() => { delete delhi.roundTripCityId; delhi.nextCityId = next; });
+    // Its # when: keeps it from the journey's first arrival in Delhi (the stay's days count on across the round trip).
+    addTalk("zz_test_back", "delhi", [{ arrive: "delhi" }], 1, 0, { when: { cityDay: { atLeast: 2 } } });
+    const start = cityStart("delhi");
+    const there = playUntil(restore(openOccasion(start, { kind: "depart" }, start.revision, () => 0)),
+      (state) => state.currentCityId === "agra" && !state.occasion && !state.activeEpilogue);
+    expect(there.leftCityIds).toEqual(["delhi"]);
+    const back = restore(openOccasion(there, { kind: "depart" }, there.revision, () => 0));
+    const met = playUntil(back, (state) => state.activeEncounter?.encounterId === "zz_test_back");
+    expect(met.currentCityId).toBe("delhi");
+    expect(met.occasion).toMatchObject({ kind: "arrive", cityId: "delhi", parts: ["logo", "arrival"] });
+    const free = playUntil(met, (state) => !state.occasion && !state.activeEncounter);
+    expect(free.activeEpilogue).toBeNull();
+    expect(screenFor(free)).toBe("free_time");
+  });
+
   it("runs the departure's scenes before the items are left behind, then the arrival's before the logo, after it and after the conversation", () => {
     addTalk("zz_test_depart", "delhi", [{ depart: "delhi" }], -1);
     addTalk("zz_test_opening", "agra", [{ arrive: "agra" }], -1);

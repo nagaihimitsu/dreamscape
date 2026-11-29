@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "shops": [
+    {
+      "id": "eg_cairo_cloth_shop",
+      "cityId": "cairo",
+      "nameJa": "布の店",
+      "descriptionJa": "ムイッズ通りから一本入った脇道の店。色とりどりの長い服、ガラベーヤが、間口いっぱいに吊るしてある。",
+      "heroineLineJa": "長い服ばっかり。……全部、すそが床に届きそう",
+      "outfitIds": [
+        "eg_galabeya_embroidered",
+        "eg_galabeya_loose"
+      ],
+      "photoAssetId": "eg_img_cairo_muizz_street"
+    },
+    {
+      "id": "eg_luxor_cloth_shop",
+      "cityId": "luxor",
+      "nameJa": "市場の布屋",
+      "descriptionJa": "ルクソールの市場の奥の、布の棚でできた細い店。主人は値段より先に、布の重さを言う。",
+      "heroineLineJa": "わたしの背より高い棚に、布がぎっしり。……奥まで、ずっと布だね",
+      "outfitIds": [
+        "eg_galabeya_white"
+      ]
+    }
+  ],
+  "outfits": [
+    {
+      "id": "eg_galabeya_embroidered",
+      "costume": "anarkali_01",
+      "nameJa": "刺繍のガラベーヤ",
+      "descriptionJa": "エジプトの長い服、ガラベーヤ。腰のところで絞る型で、首回りと袖に、手で刺した小さな花の刺繍がある。",
+      "price": 1800,
+      "boughtLineJa": "すそが長いから、階段で踏みそう。……踏んだら笑わないでね？",
+      "termIds": [
+        "eg_term_galabeya"
+      ]
+    },
+    {
+      "id": "eg_galabeya_loose",
+      "costume": "kurta_01",
+      "nameJa": "ゆったりしたガラベーヤ",
+      "descriptionJa": "肩から下がまっすぐ落ちる、ゆったりした型のガラベーヤ。どこも締めつけない。袖口にだけ、細い刺繍の線がある。",
+      "price": 1500,
+      "boughtLineJa": "これ、すごく楽。……夜行列車で着てたら、寝ちゃいそう",
+      "termIds": [
+        "eg_term_galabeya"
+      ]
+    },
+    {
+      "id": "eg_galabeya_white",
+      "costume": "salwar_kameez_01",
+      "nameJa": "白い綿のガラベーヤ",
+      "descriptionJa": "エジプトの国民服とされる、ゆったりした長い服。白い綿の一着で、首回りに同じ白い糸の細かな刺繍が入っている。",
+      "price": 900,
+      "boughtLineJa": "白って、汚したらどうしようって思っちゃう。……でも、今日は汚してもいい日にする"
+    }
+  ]
+}

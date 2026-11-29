@@ -90,6 +90,8 @@ export function validateTours(content: TourCheckContent): ContentWarning[] {
   const warnings: ContentWarning[] = [];
   const warn = (message: string) => warnings.push({ kind: "tour-note", message });
   const toursOfEvent = new Map<string, string[]>();
+  /** The places a tour's leg goes to (a tour-only place may be a stop on the way, told by its legs' scenes; 2026-11-29). */
+  const legPlaces = new Set(content.tours.flatMap(({ tour }) => tour.steps.flatMap((step) => (step.kind === "leg" ? [`${tour.cityId}/${step.toPlaceId}`] : []))));
   for (const { file, layer, tour } of content.tours) {
     const shown = displayPath(content.root, file);
     const fail = (message: string) => errors.push(`${message}: ${shown}`);
@@ -182,11 +184,11 @@ export function validateTours(content: TourCheckContent): ContentWarning[] {
   }
   if (errors.length) throw new Error(errors.join("\n"));
 
-  // Tour-only places (check 6): each is used by a tour, each event there is in exactly one.
+  // Tour-only places (check 6): each is used by a tour (an event there, or a leg going there), each event there is in exactly one.
   for (const city of content.cities)
     for (const place of city.travel.places.filter((item) => isTourOnlyPlace(item))) {
       const events = city.travel.events.filter((event) => event.placeId === place.id);
-      if (!events.some((event) => toursOfEvent.has(event.id)))
+      if (!events.some((event) => toursOfEvent.has(event.id)) && !legPlaces.has(`${city.id}/${place.id}`))
         warn(`Tour-only place without a tour: ${city.id}/${place.id} has "access": "tour" but no tour of the city opens an event there (not stopped)`);
       for (const event of events) {
         const holding = toursOfEvent.get(event.id) ?? [];

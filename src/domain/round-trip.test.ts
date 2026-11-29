@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { cityContents } from "../content";
-import { clearCity, withEpilogueRead } from "../dev/scenario-builders";
+import { cityStart, clearCity, withEpilogueRead } from "../dev/scenario-builders";
 import { installTestCity } from "../dev/test-cities";
 import { departToNextCity, getPlayerDeparture, isJourneyComplete } from "./city-travel";
 import { canBeginArrival } from "./epilogue";
@@ -83,6 +83,13 @@ describe("a round trip between two cities", () => {
     const ended = withEpilogueRead(clearCity(freeTime(createGame())));
     expect(isJourneyComplete(ended)).toBe(true);
     expect(getPlayerDeparture(ended)).toBeUndefined();
+  });
+
+  it("starts the city a round trip goes to as the game reaches it: from its hub's start, by the round trip (Debug, the walk)", () => {
+    const start = cityStart("test_city");
+    expect(start.currentCityId).toBe("test_city");
+    expect(start.leftCityIds).toEqual(["milano"]);
+    expect(start.completedCityIds).toEqual([]);
   });
 
   it("refuses a save whose round-trip record names a city of no round trip of the current city", () => {

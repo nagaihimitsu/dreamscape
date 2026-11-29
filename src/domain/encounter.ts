@@ -560,8 +560,11 @@ function validateItemUses(state: GameState): void {
       const battleId = tagged.kind === "battle" && tagged.main && "battle" in tagged.main ? tagged.main.battle : undefined;
       const byBattle = !!battleId && (state.battleRecords.some((record) => record.battleId === battleId) ||
         (state.activeBattle?.battleId === battleId && !!option && state.activeBattle.appliedOptionIds.includes(option.id)));
+      // A city epilogue's choice (2026-11-29: エジプト編 leaves the boat model at the inn): while it is read, or once it was read.
+      const byEpilogue = tagged.kind === "epilogue" && (state.viewedEpilogueCityIds.includes(tagged.cityId) ||
+        (tagged.cityId === state.currentCityId && !!state.activeEpilogue && state.activeEpilogue.kind === undefined));
       return !!option && (status === "gifted" ? option.give?.item : option.use) === id && (battleId ? byBattle :
-        !placeSceneById(tagged.id) || tagged.kind === "date" || tagged.kind === "guide" || state.completedEncounterIds.includes(tagged.id) ||
+        !placeSceneById(tagged.id) || tagged.kind === "date" || tagged.kind === "guide" || byEpilogue || state.completedEncounterIds.includes(tagged.id) ||
           state.seenEncounterIds.includes(tagged.id) || running);
     }
     if (!use?.optionId) return false;

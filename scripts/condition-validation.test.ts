@@ -240,3 +240,20 @@ describe("condition build warnings", () => {
     expect(CONTENT_WARNING_LABELS["date-condition-trip"]).toBe("date condition(s) reading the time, rides or money, which the trip to the date changes");
   });
 });
+
+describe("a round trip's two cities (roundTripCityId, 2026-11-29)", () => {
+  // alpha → beta made a round trip (alpha names beta): each city may have been visited before the other.
+  const roundTrip: ConditionContent = { ...content, cities: [{ id: "alpha", roundTripCityId: "beta" }, { id: "beta" }, { id: "gamma" }],
+    items: [...content.items, { id: "beta_charm", cityId: "beta", carry: "journey" }] };
+  const read = (cityId: string, condition: Condition) => ({ label: "the scene encounters/probe", cityId, conditions: [{ field: "when", condition }] });
+
+  it("reads the other city's records and carried items as an earlier city's, in both directions", () => {
+    const later = read("alpha", { cityCompleted: "beta" });
+    expect(conditionWarnings(content, [], [later]).map((warning) => warning.message)).toEqual([expect.stringContaining("of the later city beta")]);
+    expect(conditionWarnings(roundTrip, [], [later])).toEqual([]);
+    // A carried item of beta is held in alpha once beta is done (not without the round trip: beta comes after alpha).
+    const held = read("alpha", { item: { id: "beta_charm", is: "held" } });
+    expect(conditionErrors(roundTrip, [held])).toEqual([]);
+    expect(conditionErrors({ ...roundTrip, cities: content.cities }, [held])).toHaveLength(1);
+  });
+});

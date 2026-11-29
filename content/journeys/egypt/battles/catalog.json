@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "battles": [
+    {
+      "id": "eg_cairo_main_great_sphinx_battle",
+      "titleJa": "砂を払え",
+      "descriptionJa": "団体への三分の説明に、彼女が台本にない質問をする。",
+      "landmarkId": "cairo_great_sphinx",
+      "enemyNameJa": "ダリア",
+      "enemyTitleJa": "ギザの台地のガイド",
+      "enemyDescriptionJa": "早口で正確。案内書どおりの三分の説明を、一度でいいから自分の言葉でしてみたい。",
+      "storyId": "places/eg_cairo_great_sphinx.eg_cairo_main_great_sphinx_battle",
+      "quizId": "eg_cairo_main_great_sphinx_quiz",
+      "backgroundId": "eg_bg_cairo_great_sphinx",
+      "portrait": "abstract"
+    },
+    {
+      "id": "eg_cairo_main_gem_battle",
+      "titleJa": "消す手、残す手",
+      "descriptionJa": "大エジプト博物館の大階段で、手の絵ばかりの手帳を拾う。落とし主の修復家ヤヒヤは、昔の修理の跡を消すか残すか、今日中に決めなければならない。",
+      "landmarkId": "cairo_gem",
+      "enemyNameJa": "ヤヒヤ",
+      "enemyTitleJa": "跡を消せない修復家",
+      "enemyDescriptionJa": "大エジプト博物館で古い物の修理をしている。手帳に描くのは、人の手だけ。消そうとしている跡が誰の手なのか、知っている。",
+      "storyId": "places/eg_cairo_gem.eg_cairo_main_gem_battle",
+      "quizId": "eg_cairo_main_gem_quiz",
+      "backgroundId": "eg_bg_cairo_gem",
+      "portrait": "abstract",
+      "enemyQuoteJa": "「これは、わたしの手ではありません」"
+    },
+    {
+      "id": "eg_cairo_main_saqqara_battle",
+      "titleJa": "呪いの文は、誰に宛てたか",
+      "descriptionJa": "サッカラの周壁の前で、写真を撮ろうとして止められる。光が変わる前に、彫られた扉を写したい大学院生だった。",
+      "landmarkId": "cairo_saqqara",
+      "enemyNameJa": "ハーテム",
+      "enemyTitleJa": "碑文を写す大学院生",
+      "enemyDescriptionJa": "サッカラで、壁の彫りや碑文を鉛筆で写している大学院生。説明を始めると止まらない。映画の悪役の墓を聞きに来る観光客に、今日もうんざりしている。",
+      "storyId": "places/eg_cairo_saqqara.eg_cairo_main_saqqara_battle",
+      "quizId": "eg_cairo_main_saqqara_quiz",
+      "backgroundId": "eg_bg_cairo_saqqara",
+      "portrait": "abstract"
+    },
+    {
+      "id": "eg_cairo_main_citadel_battle",
+      "titleJa": "一日に二度だけ正しい時計",
+      "descriptionJa": "シタデルの中庭の時計塔の下で、懐中時計を持った老人に時刻を聞かれる。老人は、動かない大きな針に自分の時計を合わせた。",
+      "landmarkId": "cairo_citadel",
+      "enemyNameJa": "サイード",
+      "enemyTitleJa": "店を閉める時計屋",
+      "enemyDescriptionJa": "城の坂の下で時計屋をしてきた老人。最後の置き時計を、毎日ねじを巻く人に譲りたいと言う。店の歴史を、少しばかり長く語ってきた。",
+      "storyId": "places/eg_cairo_citadel.eg_cairo_main_citadel_battle",
+      "quizId": "eg_cairo_main_citadel_quiz",
+      "backgroundId": "eg_bg_cairo_citadel",
+      "portrait": "abstract",
+      "enemyQuoteJa": "「止まった時計は、一日に二度だけ正しい」"
+    },
+    {
+      "id": "eg_cairo_main_islamic_cairo_battle",
+      "titleJa": "スープの門",
+      "descriptionJa": "アズハル・モスクの門の前で、村の祖母と電話で話す学生に頼まれる。外国の人に、この門がどう見えるか聞いてほしい、と。",
+      "landmarkId": "cairo_islamic_cairo",
+      "enemyNameJa": "アマル",
+      "enemyTitleJa": "毎晩、祖母に電話する学生",
+      "enemyDescriptionJa": "地方の村からアズハル大学に来た学生。外の人には硬い丁寧語で、電話の祖母にはやわらかい声で話す。毎晩、カイロの話を一つずつ祖母に聞かせている。",
+      "storyId": "places/eg_cairo_islamic_cairo.eg_cairo_main_islamic_cairo_battle",
+      "quizId": "eg_cairo_main_islamic_cairo_quiz",
+      "backgroundId": "eg_bg_cairo_islamic_cairo",
+      "portrait": "abstract"
+    },
+    {
+      "id": "eg_cairo_main_khan_el_khalili_battle",
+      "titleJa": "値切らない客は、話をしない客だ",
+      "descriptionJa": "ハーン・ハリーリの路地で、香油の店の主人に、頼んでもいないのに手首へ香油を付けられる。言い値で買おうとすると、つまらないと言われる。",
+      "landmarkId": "cairo_khan_el_khalili",
+      "enemyNameJa": "マフムード",
+      "enemyTitleJa": "値切られたい香油の店の主人",
+      "enemyDescriptionJa": "四十年、市場で香油の店をしている。値切ってくる客とだけ話す、と言う。頼まれなくても、通りがかりの手首に香りを付ける。",
+      "storyId": "places/eg_cairo_khan_el_khalili.eg_cairo_main_khan_el_khalili_battle",
+      "quizId": "eg_cairo_main_khan_el_khalili_quiz",
+      "backgroundId": "eg_bg_cairo_khan_el_khalili",
+      "portrait": "abstract",
+      "enemyQuoteJa": "「値切らない客は、話をしない客だ」"
+    },
+    {
+      "id": "eg_cairo_main_coptic_cairo_battle",
+      "titleJa": "捨てられない紙",
+      "descriptionJa": "吊り下げ教会の階段の上で、聖画に金を貼るデミアナに、譲ってほしいと頼んで断られる。",
+      "landmarkId": "cairo_coptic_cairo",
+      "enemyNameJa": "デミアナ",
+      "enemyTitleJa": "聖画の店の娘",
+      "enemyDescriptionJa": "父の描いた聖画に、金を貼っている。祖母から聞いた言い伝えを、『おとぎ話ね』で終わらせない人に話したい。",
+      "storyId": "places/eg_cairo_coptic_cairo.eg_cairo_main_coptic_cairo_battle",
+      "quizId": "eg_cairo_main_coptic_cairo_quiz",
+      "backgroundId": "eg_bg_cairo_coptic_cairo",
+      "portrait": "abstract"
+    },
+    {
+      "id": "eg_cairo_main_dahshur_battle",
+      "titleJa": "途中で角度を変えた王",
+      "descriptionJa": "ダハシュールの屈折ピラミッドの前で、運転手兼ガイドのターレクが、カードの束を扇のように広げる。読む声になると、問題が始まる。",
+      "landmarkId": "cairo_dahshur",
+      "enemyNameJa": "ターレク",
+      "enemyTitleJa": "運転手兼ガイド",
+      "enemyDescriptionJa": "叔父の会社で、初めて一人で客を案内する運転手兼ガイド。番号を振った説明のカードを四十二枚持ち、カードを読む声と素の声がはっきり違う。",
+      "storyId": "places/eg_cairo_dahshur.eg_cairo_main_dahshur_battle",
+      "quizId": "eg_cairo_main_dahshur_quiz",
+      "backgroundId": "eg_bg_cairo_dahshur",
+      "portrait": "abstract"
+    },
+    {
+      "id": "eg_cairo_special_c_ibn_tulun",
+      "titleJa": "井戸に映らなかった顔",
+      "descriptionJa": "らせんの塔の下で、婚約したばかりのラナに頼まれる。隣の家の井戸に、婚約者の顔が映らなかったという。",
+      "landmarkId": "cairo_ibn_tulun",
+      "enemyNameJa": "ラナ",
+      "enemyTitleJa": "婚約したばかりの人",
+      "enemyDescriptionJa": "結論を急ぐ早口。大事なことほど、しるしに決めてもらいたがる。",
+      "storyId": "places/eg_cairo_ibn_tulun.eg_cairo_special_c_ibn_tulun",
+      "quizId": "eg_cairo_special_c_ibn_tulun_quiz",
+      "format": "C",
+      "backgroundId": "eg_bg_cairo_ibn_tulun",
+      "portrait": "abstract",
+      "reasoning": {
+        "kind": "connection",
+        "roundIndex": 2,
+        "caseClueIds": [
+          "eg_clue_cairo_ibn_tulun_ark_hill",
+          "eg_clue_cairo_ibn_tulun_flood_well",
+          "eg_obs_cairo_ibn_tulun_spiral",
+          "eg_clue_cairo_ibn_tulun_samarra",
+          "eg_clue_cairo_ibn_tulun_cretan_house"
+        ],
+        "correctClueIds": [
+          "eg_clue_cairo_ibn_tulun_ark_hill",
+          "eg_clue_cairo_ibn_tulun_flood_well"
+        ]
+      }
+    },
+    {
+      "id": "eg_luxor_main_karnak_battle",
+      "titleJa": "新しい習わし、古いスカラベ",
+      "descriptionJa": "聖なる池のスカラベのまわりを、番人が七回歩いている。あなたも七回、願いごとは口に出さずに、と言われる。",
+      "landmarkId": "luxor_karnak",
+      "enemyNameJa": "アブドゥ",
+      "enemyTitleJa": "カルナック神殿の番人",
+      "enemyDescriptionJa": "毎朝、聖なる池のスカラベのまわりを七回歩く番人。客に彫り物を見せて、心づけをもらう。話を少し盛る。",
+      "storyId": "places/eg_luxor_karnak.eg_luxor_main_karnak_battle",
+      "quizId": "eg_luxor_main_karnak_quiz",
+      "backgroundId": "eg_bg_luxor_karnak",
+      "portrait": "abstract"
+    },
+    {
+      "id": "eg_luxor_main_valley_of_kings_battle",
+      "titleJa": "言った言葉、書いた言葉",
+      "descriptionJa": "呪いの本を書く作家に付きまとわれて、墓の番の男は黙っている。話すなら、作家ではなく二人に、と言う。",
+      "landmarkId": "luxor_valley_of_kings",
+      "enemyNameJa": "ハサン",
+      "enemyTitleJa": "王家の谷の墓の番",
+      "enemyDescriptionJa": "西岸の村の人。毎日、同じ墓の同じ数字を帳面に写す。呪いの話はしない。",
+      "storyId": "places/eg_luxor_valley_of_kings.eg_luxor_main_valley_of_kings_battle",
+      "quizId": "eg_luxor_main_valley_of_kings_quiz",
+      "backgroundId": "eg_bg_luxor_valley_of_kings",
+      "portrait": "abstract"
+    },
+    {
+      "id": "eg_cairo_finale_battle",
+      "titleJa": "案内書にないこと",
+      "descriptionJa": "上司の前で、ダリアが三分ではない案内をする。",
+      "landmarkId": null,
+      "scope": "city_finale",
+      "cityId": "cairo",
+      "enemyNameJa": "ダリア",
+      "enemyTitleJa": "ギザの台地のガイド",
+      "enemyDescriptionJa": "会社の三分版ではなく、自分の言葉で最後まで案内したい。今日は、上司が見に来ている。",
+      "storyId": "places/eg_cairo_giza_pyramids.eg_cairo_finale_battle",
+      "quizId": "eg_cairo_finale_quiz",
+      "backgroundId": "eg_bg_cairo_giza_pyramids",
+      "portrait": "abstract"
+    },
+    {
+      "id": "eg_luxor_finale_battle",
+      "titleJa": "神さまに姿を貸した王",
+      "descriptionJa": "ルクソール神殿の前で、御者のユースフに一時間だけ祖母を頼まれる。祖母は、神殿を知らない人に孫の代わりは任せないと言う。",
+      "landmarkId": null,
+      "scope": "city_finale",
+      "cityId": "luxor",
+      "enemyNameJa": "ザイナブ",
+      "enemyTitleJa": "ユースフの祖母",
+      "enemyDescriptionJa": "西の岸に住む七十六歳。口が悪く、人を試す。神殿のことは、全部知っている。",
+      "storyId": "places/eg_luxor_temple.eg_luxor_finale_battle",
+      "quizId": "eg_luxor_finale_quiz",
+      "backgroundId": "eg_bg_luxor_temple",
+      "portrait": "abstract"
+    },
+    {
+      "id": "eg_cairo_special_b_egyptian_museum",
+      "titleJa": "呪いの最終章",
+      "descriptionJa": "タハリールの博物館の前庭で、作家のエドマンドが呪いの本の最終章を広げている。証拠を確かめてくれ、と言う。",
+      "landmarkId": "cairo_egyptian_museum",
+      "enemyNameJa": "エドマンド",
+      "enemyTitleJa": "呪いの本の作家",
+      "enemyDescriptionJa": "イギリスの作家。『ツタンカーメンの呪い』の新しい本の、最終章だけが書けずにいる。事実を聞くと、うれしそうに手帳に書き留める。",
+      "enemyQuoteJa": "「さて。ここからが、呪いの話だ」",
+      "storyId": "places/eg_cairo_egyptian_museum.eg_cairo_special_b_egyptian_museum",
+      "quizId": "eg_cairo_special_b_egyptian_museum_quiz",
+      "format": "B",
+      "backgroundId": "eg_bg_cairo_egyptian_museum",
+      "portrait": "abstract",
+      "reasoning": {
+        "kind": "contradiction",
+        "roundIndex": 1,
+        "caseClueIds": [
+          "eg_clue_cairo_museum_no_curse_text",
+          "eg_clue_cairo_museum_corelli_letter",
+          "eg_clue_cairo_museum_canary",
+          "eg_clue_cairo_museum_saqqara_curse",
+          "eg_clue_cairo_museum_mariette_grave"
+        ],
+        "correctClueIds": [
+          "eg_clue_cairo_museum_no_curse_text"
+        ]
+      }
+    }
+  ]
+}

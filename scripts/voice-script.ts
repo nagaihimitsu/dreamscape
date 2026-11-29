@@ -16,8 +16,8 @@ import { PLAYER_SET_NAMES, voiceFilesOf } from "./voice-files";
 // narrator and the player. Each line says who voices it (`voice`): `heroine`, else a character: a person's
 // `characterId` (progression/story.json people; several person IDs of one character share it), else the person ID;
 // `enemy` is who the game puts opposite (speaker-plate.ts): in a battle its opponent (presentation/characters.json
-// battleCharacters by the battle's ID, else the battle's ID), elsewhere the scene's `# person:` (scene-person.ts: the
-// first with a characterId, else the first).
+// battleCharacters by the battle's ID, else the declared person of the battle's city with its opponent's name, else the
+// battle's ID), elsewhere the scene's `# person:` (scene-person.ts: the first with a characterId, else the first).
 // The IDs are stable (2026-11-13): a line with a `# voice:` keeps that ID (a recording is never renumbered); a line
 // whose text is as it was last sent for the same voice keeps the ID it was sent with (the scripts kept in authoring/,
 // newest first, matched as voice:changes does: matchSameLines); any other line gets the next number of its knot and
@@ -74,7 +74,8 @@ export type VoiceScriptInput = {
   people: ReadonlyMap<string, { nameJa: string; characterId?: string }>;
   /**
    * Battle story address (`places/<file>.<knot>`, or a one-scene file's story ID) → its ID, title and opponent, and the
-   * opponent's character (presentation/characters.json battleCharacters, by the battle's ID).
+   * opponent's character (presentation/characters.json battleCharacters, by the battle's ID; else the declared person of
+   * the battle's city with the opponent's name).
    */
   battles: ReadonlyMap<string, { id: string; titleJa?: string; enemyNameJa?: string; characterId?: string }>;
   /** The scripts sent, newest first (voice-records.ts). */
@@ -559,11 +560,28 @@ export function formatVoiceScript(script: VoiceScript, date: string): string {
 }
 
 // What the script reads of the loaded content: loosely, so a field another tool checks does not stop it.
-const peopleSchema = z.object({ people: z.array(z.object({ id: z.string(), nameJa: z.string(), characterId: z.string().optional() })).default([]) });
+const peopleSchema = z.object({ people: z.array(z.object({ id: z.string(), nameJa: z.string(), characterId: z.string().optional(),
+  cityId: z.string().optional() })).default([]) });
 const battlesSchema = z.object({ battles: z.array(z.object({ id: z.string(), storyId: z.string(), titleJa: z.string().optional(),
-  enemyNameJa: z.string().optional() })) });
+  enemyNameJa: z.string().optional(), cityId: z.string().optional() })) });
 const charactersSchema = z.object({ battleCharacters: z.record(z.string(), z.string()).optional() });
 const manifestSchema = z.object({ nameJa: z.string(), cities: z.array(z.object({ id: z.string(), nameJa: z.string() })) });
+
+/**
+ * Who voices a quiz's partner: the character its portrait assignment names (presentation/characters.json
+ * battleCharacters), else the one declared person of the quiz's city (its `cityId`, else its story file's city) with the
+ * partner's name, as the game's 旅の記録 counts them (met-people.ts, 2026-11-25 user decision: one person, one voice);
+ * undefined when neither says (the battle's own ID voices them).
+ */
+export function battlePartner(battle: { id: string; storyId: string; enemyNameJa?: string; cityId?: string },
+  battleCharacters: Readonly<Record<string, string>>,
+  people: readonly { id: string; nameJa: string; characterId?: string; cityId?: string }[], cityIds: readonly string[]): string | undefined {
+  if (Object.hasOwn(battleCharacters, battle.id)) return battleCharacters[battle.id];
+  if (battle.enemyNameJa === undefined) return undefined;
+  const cityId = battle.cityId ?? cityOfFile(battle.storyId.split(".")[0], cityIds);
+  const named = people.filter((person) => person.cityId === cityId && person.nameJa === battle.enemyNameJa);
+  return named.length === 1 ? named[0].characterId ?? named[0].id : undefined;
+}
 
 /**
  * What voiceScript reads of a journey of the loaded sources, with the scripts sent and the recorded IDs
@@ -581,12 +599,17 @@ export function voiceScriptInput(sources: ContentSources, journeyId: string,
   const battles = sources.catalogs["battles/catalog.json"] ? parseCatalog(sources, battlesSchema, "battles/catalog.json").battles : [];
   const battleCharacters = sources.catalogs["presentation/characters.json"]
     ? parseCatalog(sources, charactersSchema, "presentation/characters.json").battleCharacters ?? {} : {};
+  const cityIds = cities.map((city) => city.id);
   return {
     journeyId, nameJa, cities, stories,
     storiesPath: `${displayPath(sources.root, path.join(layer.directory, "stories"))}/`,
     people: new Map(people.map(({ id, nameJa: name, characterId }) => [id, { nameJa: name, ...(characterId ? { characterId } : {}) }])),
-    battles: new Map(battles.map(({ id, storyId, titleJa, enemyNameJa }) => [storyId, { id, ...(titleJa !== undefined ? { titleJa } : {}),
-      ...(enemyNameJa !== undefined ? { enemyNameJa } : {}), ...(Object.hasOwn(battleCharacters, id) ? { characterId: battleCharacters[id] } : {}) }])),
+    battles: new Map(battles.map((battle) => {
+      const { id, storyId, titleJa, enemyNameJa } = battle;
+      const characterId = battlePartner(battle, battleCharacters, people, cityIds);
+      return [storyId, { id, ...(titleJa !== undefined ? { titleJa } : {}), ...(enemyNameJa !== undefined ? { enemyNameJa } : {}),
+        ...(characterId !== undefined ? { characterId } : {}) }];
+    })),
     scripts: history.scripts,
     recorded: new Set(history.recorded.keys()),
     voiceFiles: new Set(voiceFilesOf(sources).filter((voice) => voice.journeyId === journeyId).map((voice) => voice.id)),

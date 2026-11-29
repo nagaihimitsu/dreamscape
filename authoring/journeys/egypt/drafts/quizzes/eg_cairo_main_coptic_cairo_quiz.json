@@ -1,0 +1,537 @@
+{
+  "schemaVersion": 1,
+  "id": "eg_cairo_main_coptic_cairo_quiz",
+  "landmarkId": "cairo_coptic_cairo",
+  "englishLevel": "B1",
+  "questions": [
+    {
+      "id": "eg_cairo_coptic_hanging_on",
+      "questionEn": "'You just climbed twenty-nine steps,' the young woman says. What is the Hanging Church actually built on top of?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "Wooden poles set deep into the old riverbed."
+        },
+        {
+          "id": "B",
+          "textEn": "A gate tower of a Roman fortress called Babylon."
+        },
+        {
+          "id": "C",
+          "textEn": "The roof of an older church that was buried by sand."
+        }
+      ],
+      "correctOptionId": "B",
+      "vocabularyJa": [
+        {
+          "word": "climbed",
+          "meaning": "上った"
+        },
+        {
+          "word": "Hanging Church",
+          "meaning": "吊り下げ教会"
+        },
+        {
+          "word": "actually",
+          "meaning": "実は"
+        },
+        {
+          "word": "poles",
+          "meaning": "杭、柱"
+        },
+        {
+          "word": "riverbed",
+          "meaning": "川床"
+        },
+        {
+          "word": "gate tower",
+          "meaning": "門の塔"
+        },
+        {
+          "word": "fortress",
+          "meaning": "要塞"
+        },
+        {
+          "word": "Babylon",
+          "meaning": "バビロン"
+        },
+        {
+          "word": "buried",
+          "meaning": "埋もれた"
+        }
+      ],
+      "hintJa": "この辺りは、ずっと昔、ナイルのそばの要塞だった。その要塞の名は、遠い国の都と同じ。",
+      "correctExplanationJa": "吊り下げ教会は、ローマ時代の要塞「バビロン」の門の塔の上に建ち、身廊が通路の上に架かっています。29段の階段から、昔の旅人は「階段の教会」とも呼びました。ローマ時代から地面が高くなったので、塔の多くは土に埋まり、今は「吊り下がって」いるようには見えにくくなっています。エジプトの「バビロン」の名は、前6世紀にペルシア人が築いた砦の集落がそう呼ばれたことに始まります。",
+      "incorrectExplanationJa": "教会が乗っているのは杭や古い教会ではなく、ローマ時代の要塞「バビロン」の門の塔です。身廊が通路の上に架かっているので「吊り下げ」と呼ばれます。",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Hanging Church",
+          "url": "https://en.wikipedia.org/wiki/Hanging_Church",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "バビロン要塞の門の上に建ち、身廊が通路の上に架かる。29段で「the Staircase Church」。地面が上がった（この部分に要出典の印）。"
+        },
+        {
+          "publisher": "Ministry of Tourism and Antiquities (egymonuments.gov.eg)",
+          "title": "The Hanging Church",
+          "url": "https://egymonuments.gov.eg/en/monuments/the-hanging-church",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "「Hanging Church」と呼ばれるのは、オールド・カイロのローマの砦の跡の上に建つから。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Coptic Cairo",
+          "url": "https://en.wikipedia.org/wiki/Coptic_Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "前6世紀にペルシア人がナイルに砦を築き、その集落が「Babylon」と呼ばれた。ローマが後に要塞を移して築いた。"
+        }
+      ],
+      "difficulty": "easy",
+      "levels": {
+        "A2": {
+          "questionEn": "'You went up twenty-nine steps,' she says. What is the Hanging Church on top of?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "Wooden poles set in the old bed of the river."
+            },
+            {
+              "id": "B",
+              "textEn": "A gate tower of an old Roman fort called Babylon."
+            },
+            {
+              "id": "C",
+              "textEn": "The roof of an older church, now under the sand."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "Hanging Church",
+              "meaning": "吊り下げ教会"
+            },
+            {
+              "word": "poles",
+              "meaning": "杭、柱"
+            },
+            {
+              "word": "bed of the river",
+              "meaning": "川床"
+            },
+            {
+              "word": "gate tower",
+              "meaning": "門の塔"
+            },
+            {
+              "word": "fort",
+              "meaning": "砦"
+            },
+            {
+              "word": "Babylon",
+              "meaning": "バビロン"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "'You've just climbed twenty-nine steps,' she remarks. What does the Hanging Church actually rest upon?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "Timber piles driven deep into the ancient riverbed."
+            },
+            {
+              "id": "B",
+              "textEn": "A gatehouse tower of the Roman fortress of Babylon."
+            },
+            {
+              "id": "C",
+              "textEn": "The roof of an earlier church long buried by sand."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "remarks",
+              "meaning": "言う"
+            },
+            {
+              "word": "Hanging Church",
+              "meaning": "吊り下げ教会"
+            },
+            {
+              "word": "rest upon",
+              "meaning": "〜の上に載る"
+            },
+            {
+              "word": "timber piles",
+              "meaning": "木の杭"
+            },
+            {
+              "word": "driven into",
+              "meaning": "〜に打ち込まれた"
+            },
+            {
+              "word": "riverbed",
+              "meaning": "川床"
+            },
+            {
+              "word": "gatehouse",
+              "meaning": "門楼"
+            },
+            {
+              "word": "fortress",
+              "meaning": "要塞"
+            },
+            {
+              "word": "Babylon",
+              "meaning": "バビロン"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eg_cairo_coptic_geniza",
+      "questionEn": "'Let me tell you about papers nobody could throw away,' she says. In the storeroom of the nearby synagogue, why were old writings kept for centuries?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "The rabbis were paid by the city to keep every tax paper."
+        },
+        {
+          "id": "B",
+          "textEn": "The dry room was used to hide money and gold during wars."
+        },
+        {
+          "id": "C",
+          "textEn": "Papers that might show God's name could not be thrown away."
+        }
+      ],
+      "correctOptionId": "C",
+      "vocabularyJa": [
+        {
+          "word": "throw away",
+          "meaning": "捨てる"
+        },
+        {
+          "word": "storeroom",
+          "meaning": "物置"
+        },
+        {
+          "word": "synagogue",
+          "meaning": "シナゴーグ（ユダヤ教の会堂）"
+        },
+        {
+          "word": "centuries",
+          "meaning": "何世紀も"
+        },
+        {
+          "word": "rabbis",
+          "meaning": "ラビ（ユダヤ教の先生）"
+        },
+        {
+          "word": "tax",
+          "meaning": "税"
+        }
+      ],
+      "hintJa": "そこには、祈りの本だけでなく、帳簿も、子どもの練習帳もあった。紙そのものより、紙に書かれているかもしれない言葉が大事だった。",
+      "correctExplanationJa": "近くのベン・エズラ・シナゴーグの物置（ゲニザ）は、神の名が書かれているかもしれない古い書き物をしまう場所でした。捨てることができなかったので、祈りの本も、商人の帳簿も、手紙も、子どもの練習帳も、850年分積み重なりました。いまは約40万点がケンブリッジ大学にあり、中にはイタリアより早い複式簿記の帳簿もありました。",
+      "incorrectExplanationJa": "税の書類を守る決まりや、お金の隠し場所だったからではありません。神の名が書かれているかもしれない紙は、捨てることができなかったのです。だから850年分の書き物が積み重なりました。",
+      "sources": [
+        {
+          "publisher": "Ministry of Tourism and Antiquities (egymonuments.gov.eg)",
+          "title": "Ben 'Ezra Synagogue",
+          "url": "https://egymonuments.gov.eg/en/monuments/ben-ezra-synagogue",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ゲニザは「a repository for old documents mentioning the name of God, which could not be simply discarded」。850年分。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Cairo Geniza",
+          "url": "https://en.wikipedia.org/wiki/Cairo_Geniza",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "法律文書・私信・学校の練習・商人の帳簿。11世紀の複式簿記はイタリアより早い。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Ben Ezra Synagogue",
+          "url": "https://en.wikipedia.org/wiki/Ben_Ezra_Synagogue",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "約40万点がシェクターの働きでケンブリッジ大学へ。"
+        }
+      ],
+      "difficulty": "medium",
+      "levels": {
+        "A2": {
+          "questionEn": "'I will tell you about papers no one could throw away,' she says. Why did the old synagogue keep its old papers?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "The city paid the rabbis to keep every tax paper."
+            },
+            {
+              "id": "B",
+              "textEn": "People hid money in that dry room during wars."
+            },
+            {
+              "id": "C",
+              "textEn": "Papers that might have God's name had to be kept."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "throw away",
+              "meaning": "捨てる"
+            },
+            {
+              "word": "synagogue",
+              "meaning": "シナゴーグ（ユダヤ教の会堂）"
+            },
+            {
+              "word": "rabbis",
+              "meaning": "ラビ（ユダヤ教の先生）"
+            },
+            {
+              "word": "tax",
+              "meaning": "税"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "'Let me tell you about papers no one dared discard,' she says. Why did writings accumulate for centuries in the nearby synagogue's storeroom?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "The city paid the rabbis to preserve every single tax record."
+            },
+            {
+              "id": "B",
+              "textEn": "The dry chamber served as a hiding place for money in wartime."
+            },
+            {
+              "id": "C",
+              "textEn": "Anything that might bear God's name could not simply be discarded."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "dared",
+              "meaning": "あえて〜した"
+            },
+            {
+              "word": "discard",
+              "meaning": "捨てる"
+            },
+            {
+              "word": "accumulate",
+              "meaning": "たまる"
+            },
+            {
+              "word": "synagogue",
+              "meaning": "シナゴーグ（ユダヤ教の会堂）"
+            },
+            {
+              "word": "storeroom",
+              "meaning": "物置"
+            },
+            {
+              "word": "rabbis",
+              "meaning": "ラビ（ユダヤ教の先生）"
+            },
+            {
+              "word": "preserve",
+              "meaning": "保存する"
+            },
+            {
+              "word": "chamber",
+              "meaning": "部屋"
+            },
+            {
+              "word": "wartime",
+              "meaning": "戦時"
+            },
+            {
+              "word": "bear",
+              "meaning": "（文字を）記している"
+            },
+            {
+              "word": "discarded",
+              "meaning": "捨てられた"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eg_cairo_coptic_moses_well",
+      "questionEn": "'Behind the synagogue there is a well with a fence around it,' she says. What does local tradition say about this well?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "Baby Moses was found here, and Mary drew water here for Jesus."
+        },
+        {
+          "id": "B",
+          "textEn": "A sultan drank from it here before a great battle."
+        },
+        {
+          "id": "C",
+          "textEn": "A Roman soldier hid a treasure in it that was never found."
+        }
+      ],
+      "correctOptionId": "A",
+      "vocabularyJa": [
+        {
+          "word": "synagogue",
+          "meaning": "シナゴーグ（ユダヤ教の会堂）"
+        },
+        {
+          "word": "well",
+          "meaning": "井戸"
+        },
+        {
+          "word": "fence",
+          "meaning": "柵"
+        },
+        {
+          "word": "local tradition",
+          "meaning": "土地の言い伝え"
+        },
+        {
+          "word": "Moses",
+          "meaning": "モーセ"
+        },
+        {
+          "word": "drew water",
+          "meaning": "水を汲んだ"
+        },
+        {
+          "word": "sultan",
+          "meaning": "スルタン（君主）"
+        },
+        {
+          "word": "treasure",
+          "meaning": "宝"
+        }
+      ],
+      "hintJa": "ここはシナゴーグの裏。そして、ここは聖家族の逃避の言い伝えが残る地区。二つの信仰の物語が重なる。",
+      "correctExplanationJa": "土地の言い伝えでは、ここは赤ん坊のモーセが母に隠され、姉ミリアムに見守られて、ファラオの娘に拾われた場所。そして、マリアが幼いイエスを洗う水を汲んだ場所でもあります。一つの井戸に、ユダヤ教とキリスト教の二つの物語が重なっています。",
+      "incorrectExplanationJa": "この井戸に重なるのは、スルタンや宝の話ではありません。土地の言い伝えでは、赤ん坊のモーセが拾われた場所であり、マリアが幼いイエスを洗う水を汲んだ場所でもあります。",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Ben Ezra Synagogue",
+          "url": "https://en.wikipedia.org/wiki/Ben_Ezra_Synagogue",
+          "checkedAt": "2026-11-29",
+          "claimType": "legend",
+          "claimJa": "裏の中庭の「Well of Moses」。土地の言い伝えで、モーセが隠されファラオの娘に拾われた場所、マリアがイエスを洗う水を汲んだ場所。"
+        }
+      ],
+      "difficulty": "medium",
+      "levels": {
+        "A2": {
+          "questionEn": "'There is an old well behind the synagogue,' she says. What do people here say about it?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "Baby Moses was found here, and Mary got water here for Jesus."
+            },
+            {
+              "id": "B",
+              "textEn": "A great sultan drank water from it before a big battle."
+            },
+            {
+              "id": "C",
+              "textEn": "A Roman soldier hid his gold in it, and no one ever found it."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "well",
+              "meaning": "井戸"
+            },
+            {
+              "word": "synagogue",
+              "meaning": "シナゴーグ（ユダヤ教の会堂）"
+            },
+            {
+              "word": "Moses",
+              "meaning": "モーセ"
+            },
+            {
+              "word": "sultan",
+              "meaning": "スルタン（君主）"
+            },
+            {
+              "word": "battle",
+              "meaning": "戦い"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "'Behind the synagogue lies a fenced well,' she says. What does local tradition tell of it?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "Here the infant Moses was found, and here Mary drew water to bathe Jesus."
+            },
+            {
+              "id": "B",
+              "textEn": "A sultan drank from it on the eve of a great battle."
+            },
+            {
+              "id": "C",
+              "textEn": "A Roman soldier concealed treasure in it that has never been recovered."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "synagogue",
+              "meaning": "シナゴーグ（ユダヤ教の会堂）"
+            },
+            {
+              "word": "fenced",
+              "meaning": "柵で囲まれた"
+            },
+            {
+              "word": "well",
+              "meaning": "井戸"
+            },
+            {
+              "word": "local tradition",
+              "meaning": "土地の言い伝え"
+            },
+            {
+              "word": "infant",
+              "meaning": "赤ん坊"
+            },
+            {
+              "word": "Moses",
+              "meaning": "モーセ"
+            },
+            {
+              "word": "bathe",
+              "meaning": "洗う、入浴させる"
+            },
+            {
+              "word": "on the eve of",
+              "meaning": "〜の前夜に"
+            },
+            {
+              "word": "concealed",
+              "meaning": "隠した"
+            },
+            {
+              "word": "recovered",
+              "meaning": "取り戻された"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

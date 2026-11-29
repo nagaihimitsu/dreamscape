@@ -11,7 +11,8 @@ import { canDepart, departToNextCity, leaveForNextCity, registerMomentOpeners } 
 import { startDate, type Availability } from "./game";
 import { eventCity, eventPlace, momentHasScenes, momentSchedule, narrationAt, tourMoment, tripMoment, type Moment, type MomentSchedule } from "./moments";
 import { DAY_START, getGameWeekday, moveToPlace, planTravelEvent } from "./travel";
-import type { GameState } from "./game-state-schema";
+import { isSceneOpen, type GameState } from "./game-state-schema";
+import { leftCityIds } from "./round-trip";
 import type { Occasion, OccasionPart, OccasionThen, OccasionTour, OccasionTrip } from "./occasion-state";
 import { mainPartPayments, mainScene, runningMainPayment, tourKeepBack, type Payment } from "./reservations";
 import { beginLandmarkGuide, beginLandmarkObservation } from "./tourism";
@@ -626,10 +627,18 @@ export function openEpilogue(state: GameState, authored: boolean, nextRoll: () =
   return advanceOccasion({ ...opening, revision: opening.revision + 1, occasion: momentOccasion("epilogue", cityId, ["epilogue"]) }, nextRoll);
 }
 
-/** The next city's arrival (a new journey's first city: its opening): through its moment when scenes run there or the arrival has a then:. */
+/**
+ * The next city's arrival (a new journey's first city: its opening): through its moment when scenes run there or the arrival has a then:.
+ * Back in a city a round trip left before (行き来できる都市), no arrival conversation begins: its moment opens only for its scenes
+ * (their # when: say which arrival they belong to), its logo and conversation passed over.
+ */
 export function openArrival(state: GameState, nextRoll: () => number = secureRomanceRoll): GameState {
   const cityId = state.currentCityId;
-  if (!canBeginArrival(state) || state.occasion) return state;
+  if (state.occasion) return state;
+  if (leftCityIds(state).includes(cityId) && !isSceneOpen(state) && !state.travel.activeEvent)
+    return momentHasScenes({ kind: "arrive", cityId })
+      ? advanceOccasion({ ...state, revision: state.revision + 1, occasion: momentOccasion("arrive", cityId, ["logo", "arrival"]) }, nextRoll) : state;
+  if (!canBeginArrival(state)) return state;
   if (!momentHasScenes({ kind: "arrive", cityId }) && !hasThen(mainScene({ arrival: cityId }))) return beginArrival(state);
   return advanceOccasion({ ...state, revision: state.revision + 1, occasion: momentOccasion("arrive", cityId, ["logo", "arrival"]) }, nextRoll);
 }

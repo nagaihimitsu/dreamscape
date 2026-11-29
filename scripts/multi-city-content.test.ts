@@ -143,7 +143,7 @@ describe("multi-city content build", () => {
     const result = await buildContent(root, false);
     expect(result.journey.episodes.some((episode) => episode.cityId === "test_city")).toBe(true);
     expect(result.tourism.landmarks.some((landmark) => landmark.cityId === "test_city")).toBe(true);
-  }, 60000);
+  }, 120000);
 
   it("rejects an unregistered or cyclic next city", async () => {
     const city = await read(`${mi}/cities/milano.json`);

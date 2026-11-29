@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "luxor",
+  "countryCode": "EG",
+  "nameJa": "ルクソール",
+  "themeJa": "生きる人の東岸と、死者の西岸",
+  "landmarkIdsPlanned": [
+    "luxor_karnak",
+    "luxor_valley_of_kings"
+  ],
+  "productionStatus": "complete",
+  "arrivalStoryId": "places/eg_luxor_hotel.eg_luxor_arrival"
+}

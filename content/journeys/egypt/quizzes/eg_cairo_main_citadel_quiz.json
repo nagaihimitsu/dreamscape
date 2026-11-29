@@ -1,0 +1,477 @@
+{
+  "schemaVersion": 1,
+  "id": "eg_cairo_main_citadel_quiz",
+  "landmarkId": "cairo_citadel",
+  "englishLevel": "B1",
+  "questions": [
+    {
+      "id": "eg_cairo_citadel_clock_exchange",
+      "questionEn": "The old man looks up at the iron clock tower. 'This clock was a gift from the King of France,' he says. What is Egypt said to have given France in return?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "Two hundred Arabian horses for the French army."
+        },
+        {
+          "id": "B",
+          "textEn": "A golden throne from the citadel, now in a Paris museum."
+        },
+        {
+          "id": "C",
+          "textEn": "An obelisk from Luxor Temple, which now stands in Paris."
+        }
+      ],
+      "correctOptionId": "C",
+      "vocabularyJa": [
+        {
+          "word": "iron",
+          "meaning": "鉄の"
+        },
+        {
+          "word": "clock tower",
+          "meaning": "時計塔"
+        },
+        {
+          "word": "in return",
+          "meaning": "お返しに"
+        },
+        {
+          "word": "Arabian horses",
+          "meaning": "アラブ馬"
+        },
+        {
+          "word": "throne",
+          "meaning": "玉座"
+        },
+        {
+          "word": "citadel",
+          "meaning": "城塞"
+        },
+        {
+          "word": "obelisk",
+          "meaning": "オベリスク（方尖柱）"
+        },
+        {
+          "word": "Luxor Temple",
+          "meaning": "ルクソール神殿"
+        }
+      ],
+      "hintJa": "その品は、いまパリの広場に立っている。もとはルクソールにあった、とても古い石。",
+      "correctExplanationJa": "時計は1846年ごろ、フランス王ルイ・フィリップから贈られました。その代わりにエジプトが渡したのが、ルクソール神殿のオベリスク。いまパリのコンコルド広場に立っています。時計は長く動かず、後にファルーク王が修理させました。三千年の石の柱と、止まった時計の取り替えっこです。",
+      "incorrectExplanationJa": "エジプトが渡したのは馬でも玉座でもなく、ルクソール神殿のオベリスクでした。いまパリのコンコルド広場に立っています。時計は長く動かず、後にファルーク王が直させました。",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Muhammad Ali Mosque",
+          "url": "https://en.wikipedia.org/wiki/Muhammad_Ali_Mosque",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "時計塔は1846年ごろルイ・フィリップが、コンコルド広場のルクソールのオベリスクと交換に贈った。ファルーク王が「the long-defunct clock」を修理させた。"
+        }
+      ],
+      "difficulty": "easy",
+      "levels": {
+        "A2": {
+          "questionEn": "The old man looks up at the iron clock. 'The King of France gave us this clock,' he says. What did Egypt give France, people say?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "Two hundred horses for the French army."
+            },
+            {
+              "id": "B",
+              "textEn": "A gold chair from this castle, now in a Paris museum."
+            },
+            {
+              "id": "C",
+              "textEn": "A tall stone from Luxor Temple. It now stands in Paris."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "iron",
+              "meaning": "鉄の"
+            },
+            {
+              "word": "gold chair",
+              "meaning": "金の椅子（玉座）"
+            },
+            {
+              "word": "castle",
+              "meaning": "城"
+            },
+            {
+              "word": "Luxor Temple",
+              "meaning": "ルクソール神殿"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "Gazing up at the iron clock tower, the old man explains that it was a present from the French king. What is Egypt said to have offered France in exchange?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "Two hundred Arabian horses for the French cavalry."
+            },
+            {
+              "id": "B",
+              "textEn": "A golden throne from the citadel, now displayed in a Paris museum."
+            },
+            {
+              "id": "C",
+              "textEn": "An obelisk from Luxor Temple, which now towers over a Paris square."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "gazing up at",
+              "meaning": "〜を見上げて"
+            },
+            {
+              "word": "in exchange",
+              "meaning": "引き換えに"
+            },
+            {
+              "word": "cavalry",
+              "meaning": "騎兵隊"
+            },
+            {
+              "word": "throne",
+              "meaning": "玉座"
+            },
+            {
+              "word": "citadel",
+              "meaning": "城塞"
+            },
+            {
+              "word": "displayed",
+              "meaning": "展示された"
+            },
+            {
+              "word": "obelisk",
+              "meaning": "オベリスク（方尖柱）"
+            },
+            {
+              "word": "towers over",
+              "meaning": "〜の上にそびえる"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eg_cairo_citadel_closed_gate",
+      "questionEn": "'In 1811, the Mamluk leaders were invited here for a ceremony,' he says quietly. 'They drank coffee and went down the narrow road.' What happened at the gate?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "The gate was closed, and soldiers fired at them from the walls."
+        },
+        {
+          "id": "B",
+          "textEn": "They were given new titles and sent home with gifts."
+        },
+        {
+          "id": "C",
+          "textEn": "They refused to leave and took over the citadel for a week."
+        }
+      ],
+      "correctOptionId": "A",
+      "vocabularyJa": [
+        {
+          "word": "Mamluk",
+          "meaning": "マムルーク（当時エジプトで力を持っていた軍人たち）"
+        },
+        {
+          "word": "invited",
+          "meaning": "招かれた"
+        },
+        {
+          "word": "ceremony",
+          "meaning": "式典"
+        },
+        {
+          "word": "narrow",
+          "meaning": "細い"
+        },
+        {
+          "word": "fired at",
+          "meaning": "〜に向けて撃った"
+        },
+        {
+          "word": "titles",
+          "meaning": "称号"
+        },
+        {
+          "word": "refused",
+          "meaning": "拒んだ"
+        },
+        {
+          "word": "took over",
+          "meaning": "乗っ取った"
+        }
+      ],
+      "hintJa": "招かれた長たちは、もてなされてから、細い坂道を下っていった。その先の門で。",
+      "correctExplanationJa": "1811年3月1日、ムハンマド・アリーは、息子の出陣を祝う式にマムルークの長たちを城塞へ招きました。長たちはコーヒーでもてなされ、列を作って細い坂道を下りました。門に着いたとき門が閉められ、両側の壁と屋根の上から兵が撃ちました。逃れた者は、ほとんどいなかったと伝えられます。",
+      "incorrectExplanationJa": "長たちは、称号や贈り物を受け取って帰ったのでも、城塞に立てこもったのでもありません。坂を下りて門に着いたとき、門が閉められ、壁と屋根の上から撃たれました。逃れた者は、ほとんどいなかったと伝えられます。",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Muhammad Ali's rise to power",
+          "url": "https://en.wikipedia.org/wiki/Muhammad_Ali%27s_rise_to_power",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "1811-03-01、トゥースーンの叙任式に招かれたマムルークの長たちは、コーヒーを飲み、坂を下りて門で閉じ込められ撃たれた。470人が入り、逃れた者はほとんどいない（この段落の一部に要出典の印がある）。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Cairo Citadel",
+          "url": "https://en.wikipedia.org/wiki/Cairo_Citadel",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "上の城塞から Bab al-Azab へ下る道で撃たれた。"
+        }
+      ],
+      "difficulty": "medium",
+      "levels": {
+        "A2": {
+          "questionEn": "'In 1811, the Mamluk leaders came here for a big event,' he says quietly. 'They drank coffee and went down the narrow road.' What happened at the gate?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "The gate closed, and soldiers shot at them from the walls."
+            },
+            {
+              "id": "B",
+              "textEn": "They got new jobs and went home with presents."
+            },
+            {
+              "id": "C",
+              "textEn": "They did not leave, and they took the castle for a week."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "Mamluk",
+              "meaning": "マムルーク（当時エジプトで力を持っていた軍人たち）"
+            },
+            {
+              "word": "event",
+              "meaning": "行事"
+            },
+            {
+              "word": "narrow",
+              "meaning": "細い"
+            },
+            {
+              "word": "shot at",
+              "meaning": "〜を撃った"
+            },
+            {
+              "word": "castle",
+              "meaning": "城"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "'In 1811 the Mamluk chiefs were summoned here for a ceremony,' he says softly. 'They took coffee, then filed down the narrow lane.' What awaited them at the gate?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "The gates were sealed, and troops opened fire from the walls."
+            },
+            {
+              "id": "B",
+              "textEn": "They received fresh titles and were sent home laden with gifts."
+            },
+            {
+              "id": "C",
+              "textEn": "They refused to depart and held the citadel themselves for a week."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "Mamluk",
+              "meaning": "マムルーク（当時エジプトで力を持っていた軍人たち）"
+            },
+            {
+              "word": "chiefs",
+              "meaning": "長たち"
+            },
+            {
+              "word": "summoned",
+              "meaning": "呼び出された"
+            },
+            {
+              "word": "filed down",
+              "meaning": "列をなして下った"
+            },
+            {
+              "word": "awaited",
+              "meaning": "待ち受けていた"
+            },
+            {
+              "word": "sealed",
+              "meaning": "閉ざされた"
+            },
+            {
+              "word": "opened fire",
+              "meaning": "発砲した"
+            },
+            {
+              "word": "laden with",
+              "meaning": "〜をどっさり持って"
+            },
+            {
+              "word": "depart",
+              "meaning": "立ち去る"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eg_cairo_citadel_one_survivor",
+      "questionEn": "'They say one man got away,' he says. How does the famous story describe his escape?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "He hid inside a mosque until it was dark."
+        },
+        {
+          "id": "B",
+          "textEn": "He jumped down from the walls on his horse."
+        },
+        {
+          "id": "C",
+          "textEn": "He paid the guards with the gold he carried."
+        }
+      ],
+      "correctOptionId": "B",
+      "vocabularyJa": [
+        {
+          "word": "got away",
+          "meaning": "逃げ延びた"
+        },
+        {
+          "word": "describe",
+          "meaning": "描く、語る"
+        },
+        {
+          "word": "escape",
+          "meaning": "脱出"
+        },
+        {
+          "word": "mosque",
+          "meaning": "モスク"
+        },
+        {
+          "word": "guards",
+          "meaning": "見張りの兵"
+        }
+      ],
+      "hintJa": "よく語られるのは、いちばん劇的な話。城壁の高さを思い出して。",
+      "correctExplanationJa": "言い伝えでは、一人のマムルークが馬ごと城壁から跳び下り、馬は死んだが本人は助かった、と語られます。けれど別の話では、彼は遅れて門の外で待っていて、裏切りに気づいて逃げ、シリアへ渡りました。劇的な方が覚えられ、地味な方が本当かもしれません。",
+      "incorrectExplanationJa": "よく語られる言い伝えでは、彼は馬ごと城壁から跳び下りて助かりました。ただ別の話では、門の外で待っていて、異変に気づいて逃げた、とも伝わります。",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Muhammad Ali's rise to power",
+          "url": "https://en.wikipedia.org/wiki/Muhammad_Ali%27s_rise_to_power",
+          "checkedAt": "2026-11-29",
+          "claimType": "legend",
+          "claimJa": "「folklore has it that one of the Mamluk beys succeeded in escaping by leaping with his horse from the ramparts」。別の話では門で待っていて逃げ、シリアへ。"
+        }
+      ],
+      "difficulty": "medium",
+      "levels": {
+        "A2": {
+          "questionEn": "'People say one man got away,' he says. In the famous story, how did he get away?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "He hid in a mosque until it was night."
+            },
+            {
+              "id": "B",
+              "textEn": "He jumped from the wall on his horse."
+            },
+            {
+              "id": "C",
+              "textEn": "He gave all of his gold to the guards."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "got away",
+              "meaning": "逃げた"
+            },
+            {
+              "word": "mosque",
+              "meaning": "モスク"
+            },
+            {
+              "word": "guards",
+              "meaning": "見張りの兵"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "'Legend has it that a single man escaped,' he says. How does the popular tale describe his flight?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "He concealed himself in a mosque until nightfall."
+            },
+            {
+              "id": "B",
+              "textEn": "He leapt from the ramparts on horseback."
+            },
+            {
+              "id": "C",
+              "textEn": "He bribed the guards with all the gold he had on him."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "legend has it",
+              "meaning": "言い伝えによれば"
+            },
+            {
+              "word": "tale",
+              "meaning": "話"
+            },
+            {
+              "word": "flight",
+              "meaning": "逃走"
+            },
+            {
+              "word": "concealed",
+              "meaning": "隠した"
+            },
+            {
+              "word": "nightfall",
+              "meaning": "日暮れ"
+            },
+            {
+              "word": "leapt",
+              "meaning": "跳んだ"
+            },
+            {
+              "word": "ramparts",
+              "meaning": "城壁"
+            },
+            {
+              "word": "on horseback",
+              "meaning": "馬に乗って"
+            },
+            {
+              "word": "bribed",
+              "meaning": "買収した"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

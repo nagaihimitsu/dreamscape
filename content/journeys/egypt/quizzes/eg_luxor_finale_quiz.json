@@ -1,0 +1,733 @@
+{
+  "schemaVersion": 1,
+  "id": "eg_luxor_finale_quiz",
+  "landmarkId": null,
+  "scope": "city_finale",
+  "cityId": "luxor",
+  "englishLevel": "B1",
+  "questions": [
+    {
+      "id": "eg_luxor_temple_mosque_door",
+      "questionEn": "'Look up,' says Zaynab. She points to a door of the mosque, high above the temple floor. Why is the old door so high?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "The builders put it high up on purpose, so that the yearly Nile floods could never reach the mosque."
+        },
+        {
+          "id": "B",
+          "textEn": "The mosque was built on earth and ruins that covered the temple. The temple was dug out in the 1800s."
+        },
+        {
+          "id": "C",
+          "textEn": "It was made as a lookout, so that guards could stand there and watch the boats on the river."
+        }
+      ],
+      "correctOptionId": "B",
+      "vocabularyJa": [
+        {
+          "word": "points to",
+          "meaning": "〜を指さす"
+        },
+        {
+          "word": "mosque",
+          "meaning": "モスク"
+        },
+        {
+          "word": "floods",
+          "meaning": "洪水、増水"
+        },
+        {
+          "word": "ruins",
+          "meaning": "遺跡、瓦礫"
+        },
+        {
+          "word": "dug out",
+          "meaning": "掘り出された"
+        },
+        {
+          "word": "lookout",
+          "meaning": "見張り場"
+        }
+      ],
+      "hintJa": "動いたのは扉のほうではなく、まわりのほうかもしれない。",
+      "correctExplanationJa": "神殿が瓦礫と土に埋もれていたころ、その上にモスクが建てられました。19世紀にマスペロが神殿を掘り出すと、モスクだけが高い所に残ったのです。今の入口の反対側にある古い木の扉は、神殿を掘り出すのにどれほど深く掘ったかを物語っている、と記事は書きます。",
+      "incorrectExplanationJa": "扉が高いのは、モスクが神殿を埋めていた土と瓦礫の上に建ったからです。19世紀に神殿が掘り出され、モスクだけが元の高さに残りました。",
+      "sources": [
+        {
+          "publisher": "Egyptian Streets",
+          "title": "Islam Meets Ancient Egypt: The Mosque Located Inside Luxor's Iconic Temple",
+          "url": "https://egyptianstreets.com/2020/01/27/islam-meets-ancient-egypt-the-mosque-located-inside-luxors-iconic-temple/",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "モスクの元の木の扉は今の入口の反対側にあり、モスクの高さを物語る。神殿が瓦礫の山から掘り出される前に、どれほど深く掘る必要があったか。マスペロが19世紀に発掘を始めた。"
+        }
+      ],
+      "difficulty": "easy",
+      "levels": {
+        "A2": {
+          "questionEn": "Zaynab says, 'Look up.' She points to a door of the mosque. It is high above the temple floor. Why is the old door so high?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "The builders put it high on purpose, so the Nile floods could not get to the mosque."
+            },
+            {
+              "id": "B",
+              "textEn": "People built the mosque on earth and broken stones over the temple. The temple was dug out in the 1800s."
+            },
+            {
+              "id": "C",
+              "textEn": "It was a place for guards. From up there, they watched the boats on the river."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "points to",
+              "meaning": "〜を指さす"
+            },
+            {
+              "word": "mosque",
+              "meaning": "モスク"
+            },
+            {
+              "word": "floods",
+              "meaning": "洪水、増水"
+            },
+            {
+              "word": "dug out",
+              "meaning": "掘り出された"
+            },
+            {
+              "word": "guards",
+              "meaning": "番人"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "'Look up,' Zaynab says, indicating a mosque door set far above the temple floor. Why is the old doorway perched so high?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "Its builders deliberately raised it so that even the highest Nile floods could never reach the mosque."
+            },
+            {
+              "id": "B",
+              "textEn": "The mosque was built on the rubble and earth that buried the temple, which was only excavated in the nineteenth century."
+            },
+            {
+              "id": "C",
+              "textEn": "It served as a raised lookout from which guards kept watch over the traffic on the river."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "indicating",
+              "meaning": "〜を指し示して"
+            },
+            {
+              "word": "perched",
+              "meaning": "高い所にある"
+            },
+            {
+              "word": "rubble",
+              "meaning": "瓦礫"
+            },
+            {
+              "word": "excavated",
+              "meaning": "発掘された"
+            },
+            {
+              "word": "kept watch over",
+              "meaning": "〜を見張った"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eg_luxor_temple_obelisk_owner",
+      "questionEn": "'There were two,' says Zaynab. 'The other one has stood in Paris since 1836.' Until 1981, who was the official owner of this one, the obelisk that is still here?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "Britain, which bought it from the city in the 1880s."
+        },
+        {
+          "id": "B",
+          "textEn": "The mosque, which got it as a gift from a ruler of Egypt long ago."
+        },
+        {
+          "id": "C",
+          "textEn": "France. In 1981 a French president finally gave up the claim to it."
+        }
+      ],
+      "correctOptionId": "C",
+      "vocabularyJa": [
+        {
+          "word": "official",
+          "meaning": "公式の、正式な"
+        },
+        {
+          "word": "owner",
+          "meaning": "持ち主"
+        },
+        {
+          "word": "ruler",
+          "meaning": "支配者"
+        },
+        {
+          "word": "gave up",
+          "meaning": "手放した、あきらめた"
+        },
+        {
+          "word": "claim",
+          "meaning": "権利の主張"
+        }
+      ],
+      "hintJa": "ここに残った1本も、長いあいだ「旅の途中」だったのかもしれない。",
+      "correctExplanationJa": "ラムセス2世が塔門の前に立てた2本のオベリスクのうち、1本は1836年からパリのコンコルド広場に立っています。1830年にムハンマド・アリーがフランスへ贈ったものです。ここに残った1本についても、1981年にミッテラン大統領が、フランスの所有を最終的に放棄しました。目の前の1本も、長いあいだ、よその国の物とされていたのです。お返しにフランスは時計を贈ったと伝えられ、その時計は今、カイロのシタデルにあります（この「お返し」の位置づけには異論もあります）。",
+      "incorrectExplanationJa": "この1本の所有を正式に手放したのはフランスでした。1981年、ミッテラン大統領が最終的に放棄しています。もう1本は1836年からパリのコンコルド広場に立っています。",
+      "sources": [
+        {
+          "publisher": "Ministry of Tourism and Antiquities",
+          "title": "Luxor Temple - Discover Egypt's Monuments",
+          "url": "https://egymonuments.gov.eg/monuments/luxor-temple/",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ラムセス2世は塔門の前に高さ25mのオベリスクを2本立てたが、その場に残るのは1本で、もう1本は1836年からパリのコンコルド広場にある。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Luxor Obelisks",
+          "url": "https://en.wikipedia.org/wiki/Luxor_Obelisks",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ムハンマド・アリーが1830年11月にフランスへ正式に贈った。1833年にパリに着き、1836年に立てられた。1981年、ミッテランが2本目（ルクソールに残る方）の所有を最終的に放棄した。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Luxor Obelisks",
+          "url": "https://en.wikipedia.org/wiki/Luxor_Obelisks",
+          "checkedAt": "2026-11-29",
+          "claimType": "interpretation",
+          "claimJa": "お返しは1840年代の時計で、今はカイロのシタデルの時計（ムハンマド・アリー・モスクの外）。時計の贈り物の位置づけには異論がある。"
+        }
+      ],
+      "difficulty": "hard",
+      "levels": {
+        "A2": {
+          "questionEn": "Zaynab says, 'There were two. The other one has stood in Paris since 1836.' This one is still here. Until 1981, who was its official owner?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "Britain. It bought the obelisk from the city in the 1880s."
+            },
+            {
+              "id": "B",
+              "textEn": "The mosque. A ruler of Egypt gave it to the mosque long ago."
+            },
+            {
+              "id": "C",
+              "textEn": "France. In 1981, a French president finally said that France gave it up."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "official",
+              "meaning": "正式な"
+            },
+            {
+              "word": "owner",
+              "meaning": "持ち主"
+            },
+            {
+              "word": "ruler",
+              "meaning": "支配者"
+            },
+            {
+              "word": "finally",
+              "meaning": "ついに"
+            },
+            {
+              "word": "gave it up",
+              "meaning": "それを手放した"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "'There used to be a pair,' Zaynab says. 'The other has stood in Paris since 1836.' Until 1981, who was the official owner of the obelisk that remained?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "Britain, having purchased it from the city in the 1880s."
+            },
+            {
+              "id": "B",
+              "textEn": "The mosque, having received it as a gift from a ruler of Egypt long ago."
+            },
+            {
+              "id": "C",
+              "textEn": "France, until a French president formally renounced the claim to it in 1981."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "a pair",
+              "meaning": "一対"
+            },
+            {
+              "word": "remained",
+              "meaning": "残った"
+            },
+            {
+              "word": "purchased",
+              "meaning": "購入した"
+            },
+            {
+              "word": "formally",
+              "meaning": "正式に"
+            },
+            {
+              "word": "renounced",
+              "meaning": "放棄した"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eg_luxor_temple_roman_emperors",
+      "questionEn": "In a room deep inside, Zaynab shows you a faded painting of men in Roman clothes. Why are Roman emperors on the wall of an Egyptian temple?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "Late in the third century, the Romans built a fort around the temple and made this room their own holy place."
+        },
+        {
+          "id": "B",
+          "textEn": "An Italian artist painted them in the 1800s to make the room more interesting for visitors."
+        },
+        {
+          "id": "C",
+          "textEn": "The pharaohs invited Roman kings to Luxor and painted them on the wall as their guests."
+        }
+      ],
+      "correctOptionId": "A",
+      "vocabularyJa": [
+        {
+          "word": "faded",
+          "meaning": "色あせた"
+        },
+        {
+          "word": "emperors",
+          "meaning": "皇帝"
+        },
+        {
+          "word": "century",
+          "meaning": "世紀"
+        },
+        {
+          "word": "fort",
+          "meaning": "砦"
+        },
+        {
+          "word": "holy place",
+          "meaning": "聖所、祈りの場"
+        }
+      ],
+      "hintJa": "絵の下には、もっと古いエジプトの浮彫が隠れている。上から描いたのは、いつの、誰だろう。",
+      "correctExplanationJa": "3世紀の終わり、ローマ人は神殿のまわりに砦を築き、アメンヘテプ3世の多柱室の先の部屋を自分たちの聖所にしました。元の浮彫を漆喰で覆い、ディオクレティアヌス帝（在位284〜305年）と3人の共同統治者を、ギリシア・ローマ風に描いたのです。大部分は消えていましたが、今、修復が進んでいます。この神殿は、何度も別の人たちの祈りの場になってきました。",
+      "incorrectExplanationJa": "ローマの皇帝の絵は、3世紀の終わりにローマ人自身が描かせたものです。神殿のまわりに砦を築き、この部屋を自分たちの聖所にしました。",
+      "sources": [
+        {
+          "publisher": "Ministry of Tourism and Antiquities",
+          "title": "Luxor Temple - Discover Egypt's Monuments",
+          "url": "https://egymonuments.gov.eg/monuments/luxor-temple/",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "3世紀後半、ローマ人が神殿のまわりに砦を作り、アメンヘテプ3世の多柱室の先の最初の部屋を聖所にした。元の浮彫を漆喰で覆い、ディオクレティアヌス帝（284〜305年）と3人の共同統治者をギリシア・ローマ風に描いた。大部分は消えていたが、修復が進んでいる。"
+        }
+      ],
+      "difficulty": "medium",
+      "levels": {
+        "A2": {
+          "questionEn": "Zaynab takes you into a room deep inside. On the wall, there is an old, faded painting of men in Roman clothes. Why are Roman emperors in an Egyptian temple?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "About 1,700 years ago, the Romans built a fort around the temple. They used this room as their own holy place."
+            },
+            {
+              "id": "B",
+              "textEn": "An Italian painter made them in the 1800s. He wanted the room to be more interesting for visitors."
+            },
+            {
+              "id": "C",
+              "textEn": "The pharaohs asked Roman kings to visit Luxor. They painted the kings on the wall as their guests."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "faded",
+              "meaning": "色あせた"
+            },
+            {
+              "word": "emperors",
+              "meaning": "皇帝"
+            },
+            {
+              "word": "fort",
+              "meaning": "砦"
+            },
+            {
+              "word": "holy place",
+              "meaning": "聖所、祈りの場"
+            },
+            {
+              "word": "guests",
+              "meaning": "客"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "Deep inside the temple, Zaynab shows you a faded painting of figures in Roman dress. What are Roman emperors doing on the wall of an Egyptian temple?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "In the late third century, the Romans built a fortress around the temple and converted this room into their own shrine."
+            },
+            {
+              "id": "B",
+              "textEn": "An Italian artist added them in the nineteenth century to make the room livelier for tourists."
+            },
+            {
+              "id": "C",
+              "textEn": "The pharaohs invited Roman rulers to Luxor and had them portrayed as honoured guests."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "figures",
+              "meaning": "人物（の姿）"
+            },
+            {
+              "word": "fortress",
+              "meaning": "要塞、砦"
+            },
+            {
+              "word": "converted ... into",
+              "meaning": "〜を…に変えた"
+            },
+            {
+              "word": "shrine",
+              "meaning": "聖所"
+            },
+            {
+              "word": "portrayed",
+              "meaning": "描かれた"
+            },
+            {
+              "word": "honoured",
+              "meaning": "名誉ある"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eg_luxor_temple_divine_birth",
+      "questionEn": "'This is the story of a king's birth,' says Zaynab, in front of the pictures of Amenhotep III. Who do the pictures say was his real father?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "The Great Sphinx of Giza, which chose him in a dream."
+        },
+        {
+          "id": "B",
+          "textEn": "The god Amun-Ra, who took the form of his father, Thutmose IV."
+        },
+        {
+          "id": "C",
+          "textEn": "Thutmose IV alone, shown as an ordinary man and not as a god."
+        }
+      ],
+      "correctOptionId": "B",
+      "vocabularyJa": [
+        {
+          "word": "birth",
+          "meaning": "誕生"
+        },
+        {
+          "word": "real",
+          "meaning": "本当の"
+        },
+        {
+          "word": "took the form of",
+          "meaning": "〜の姿をとった"
+        },
+        {
+          "word": "ordinary",
+          "meaning": "ふつうの"
+        },
+        {
+          "word": "alone",
+          "meaning": "〜だけ"
+        }
+      ],
+      "hintJa": "王が「自分こそ正しい王だ」と示したいとき、いちばん強い父親は誰だろう。",
+      "correctExplanationJa": "奥の部屋の「神の誕生」と呼ばれる場面は、アメンヘテプ3世の本当の父は、父トトメス4世の姿に化けたアメン・ラー神だった、という話を語っています。王は、神の子であることで自分の正しさを示しました。トトメス4世は、スフィンクスの陰で眠ると神が王国を与えると語りかけた、という夢の碑文を立てた王です。その王が、息子の物語では、神さまに姿を貸しているのです。",
+      "incorrectExplanationJa": "浮彫が語る本当の父は、トトメス4世の姿に化けたアメン・ラー神です。王は神の子として生まれた、という物語で、自分の正しさを示しました。",
+      "sources": [
+        {
+          "publisher": "Ministry of Tourism and Antiquities",
+          "title": "Luxor Temple - Discover Egypt's Monuments",
+          "url": "https://egymonuments.gov.eg/monuments/luxor-temple/",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "奥の部屋の一つに「神の誕生」と呼ばれる場面があり、王の本当の父はトトメス4世に化けたアメン・ラー神だという話を語る。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Dream Stele",
+          "url": "https://en.wikipedia.org/wiki/Dream_Stele",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "トトメス4世が治世1年に大スフィンクスの前足の間に立てた花崗岩の碑。王子がスフィンクスの影で眠ると、神が王国を与えると語りかけた夢を記す。神に選ばれて生まれる王という主題は第18王朝によくある。"
+        }
+      ],
+      "difficulty": "medium",
+      "levels": {
+        "A2": {
+          "questionEn": "Zaynab stands in front of some pictures. 'This is the story of the birth of Amenhotep III,' she says. Who do the pictures say was his real father?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "The Great Sphinx of Giza. It chose him in a dream."
+            },
+            {
+              "id": "B",
+              "textEn": "The god Amun-Ra. The god took the form of his father, Thutmose IV."
+            },
+            {
+              "id": "C",
+              "textEn": "Only Thutmose IV. The pictures show him as a normal man, not a god."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "birth",
+              "meaning": "誕生"
+            },
+            {
+              "word": "real",
+              "meaning": "本当の"
+            },
+            {
+              "word": "took the form of",
+              "meaning": "〜の姿をとった"
+            },
+            {
+              "word": "normal",
+              "meaning": "ふつうの"
+            },
+            {
+              "word": "dream",
+              "meaning": "夢"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "Standing before the reliefs, Zaynab says, 'This is how a king was born.' According to these scenes, who was Amenhotep III's true father?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "The Great Sphinx of Giza, which singled him out in a dream."
+            },
+            {
+              "id": "B",
+              "textEn": "The god Amun-Ra, who assumed the form of his father, Thutmose IV."
+            },
+            {
+              "id": "C",
+              "textEn": "Thutmose IV alone, depicted as a mortal man rather than a god."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "reliefs",
+              "meaning": "浮彫"
+            },
+            {
+              "word": "according to",
+              "meaning": "〜によれば"
+            },
+            {
+              "word": "singled ... out",
+              "meaning": "〜を選び出した"
+            },
+            {
+              "word": "assumed the form of",
+              "meaning": "〜の姿をとった"
+            },
+            {
+              "word": "depicted",
+              "meaning": "描かれた"
+            },
+            {
+              "word": "mortal",
+              "meaning": "死すべき運命の、人間の"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eg_luxor_temple_opet_axis",
+      "questionEn": "'This temple was joined to the great temple in the north,' says Zaynab. Karnak's great temple faces east and west, but it also has a north–south line. Why?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "To face this temple. Each year, at the Opet Festival, the gods' statues were carried here from Karnak."
+        },
+        {
+          "id": "B",
+          "textEn": "To follow the line of the Nile, so that boats could bring heavy stone straight to the building site."
+        },
+        {
+          "id": "C",
+          "textEn": "To point at a bright star that the priests watched every night for their calendar."
+        }
+      ],
+      "correctOptionId": "A",
+      "vocabularyJa": [
+        {
+          "word": "joined to",
+          "meaning": "〜とつながった"
+        },
+        {
+          "word": "faces",
+          "meaning": "〜の方を向く"
+        },
+        {
+          "word": "festival",
+          "meaning": "祭り"
+        },
+        {
+          "word": "statues",
+          "meaning": "像"
+        },
+        {
+          "word": "calendar",
+          "meaning": "暦"
+        }
+      ],
+      "hintJa": "二つの神殿を「つないでいた」のは、石の道だけだっただろうか。",
+      "correctExplanationJa": "観光・文化省は、カルナックのアメン大神殿は東西の軸に建つが、例外的に南北の軸も持ち、ルクソール神殿の方を向く、と書いています。年に一度のオペト祭では、アメン・ムト・コンスの神像がカルナックから行列で運ばれ、この神殿に住む別の姿のアメン（アメンエムオペト）を訪ねました。約3km離れた二つの神殿は、スフィンクスの並ぶ参道で結ばれていたのです。神さまも、行き来していました。",
+      "incorrectExplanationJa": "南北の軸は、南のルクソール神殿の方を向いています。オペト祭のたびに、神像がカルナックから運ばれ、この神殿のアメンを訪ねたからです。",
+      "sources": [
+        {
+          "publisher": "Ministry of Tourism and Antiquities",
+          "title": "Karnak - Discover Egypt's Monuments",
+          "url": "https://egymonuments.gov.eg/archaeological-sites/karnak/",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "アメン大神殿は東西の軸に建つが、例外的に南北の軸も持ち、ルクソール神殿の方を向く。二つの神殿はスフィンクスの並ぶ参道で結ばれ、オペト祭に使われた。"
+        },
+        {
+          "publisher": "Ministry of Tourism and Antiquities",
+          "title": "Luxor Temple - Discover Egypt's Monuments",
+          "url": "https://egymonuments.gov.eg/monuments/luxor-temple/",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソール神殿はカルナックの南約3km。オペト祭では、アメン・ムト・コンスの神像がカルナックから行列で運ばれ、ルクソール神殿のアメンエムオペトを訪ねた。"
+        }
+      ],
+      "difficulty": "hard",
+      "levels": {
+        "A2": {
+          "questionEn": "Zaynab says, 'This temple was joined to the big temple in the north.' Karnak's big temple faces east and west. But it also has a line from north to south. Why?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "To face this temple. Every year, at the Opet Festival, people carried the gods' statues here from Karnak."
+            },
+            {
+              "id": "B",
+              "textEn": "To follow the Nile. Then boats could bring heavy stone right to the building."
+            },
+            {
+              "id": "C",
+              "textEn": "To point at a bright star. The priests watched it every night for their calendar."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "joined to",
+              "meaning": "〜とつながった"
+            },
+            {
+              "word": "faces",
+              "meaning": "〜の方を向く"
+            },
+            {
+              "word": "festival",
+              "meaning": "祭り"
+            },
+            {
+              "word": "carried",
+              "meaning": "運んだ"
+            },
+            {
+              "word": "calendar",
+              "meaning": "暦"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "'This temple was once linked to the great temple to the north,' Zaynab explains. Karnak's great temple is aligned east–west, yet it also has a north–south axis. What accounts for this?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "It faces this temple: each year, at the Opet Festival, the gods' statues were carried here in procession from Karnak."
+            },
+            {
+              "id": "B",
+              "textEn": "It follows the course of the Nile, allowing boats to deliver heavy stone directly to the site."
+            },
+            {
+              "id": "C",
+              "textEn": "It points towards a bright star that the priests observed nightly to keep their calendar."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "linked to",
+              "meaning": "〜と結ばれた"
+            },
+            {
+              "word": "aligned",
+              "meaning": "（向きが）そろえられた"
+            },
+            {
+              "word": "axis",
+              "meaning": "軸"
+            },
+            {
+              "word": "accounts for",
+              "meaning": "〜の理由となる"
+            },
+            {
+              "word": "in procession",
+              "meaning": "行列で"
+            },
+            {
+              "word": "deliver",
+              "meaning": "届ける"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

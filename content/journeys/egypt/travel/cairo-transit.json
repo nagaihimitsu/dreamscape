@@ -1,0 +1,6860 @@
+{
+  "schemaVersion": 2,
+  "cityId": "cairo",
+  "sourceRefs": {
+    "eg_cairo_fact": {
+      "publisher": "Wikivoyage",
+      "title": "Cairo",
+      "url": "https://en.wikivoyage.org/wiki/Cairo",
+      "checkedAt": "2026-11-29",
+      "claimType": "documented_fact",
+      "claimJa": "カイロでは Uber が使え、白いタクシーはメーター付きだが使わないことも多い。Uber の運転手を時間で借りると1時間 EGP 600〜800 ほど（2026年）。2026年の配車アプリの料金表は見つからなかった（要約で読んだ）。"
+    },
+    "eg_cairo_car": {
+      "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+      "title": "車の経路計算 routed-car（table/v1）",
+      "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+      "checkedAt": "2026-11-29",
+      "claimType": "hypothesis",
+      "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+    },
+    "eg_cairo_model": {
+      "publisher": "Dreamscape ゲーム編集",
+      "title": "タクシーの所要時間と料金の推定（カイロ）",
+      "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+      "checkedAt": "2026-11-29",
+      "claimType": "hypothesis",
+      "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分（ルクソールの短い乗車の相場に合わせた式。カイロの料金表は見つからなかった）。時間は探して値段を決める5分＋最初の10kmを時速20km、その先を時速40kmとして5分単位で切り上げ。実際の運賃・時間ではない。"
+    },
+    "eg_cairo_fare": {
+      "publisher": "Egyptian Streets",
+      "title": "Egypt Raises Train and Metro Ticket Prices Starting Today（2026-03-27）",
+      "url": "https://egyptianstreets.com/2026/03/27/egypt-raises-train-and-metro-ticket-prices-starting-today/",
+      "checkedAt": "2026-11-29",
+      "claimType": "documented_fact",
+      "claimJa": "2026-03-27 から、カイロの地下鉄は9駅まで EGP 10、16駅まで EGP 12、23駅まで EGP 15、39駅まで EGP 20（1人1回）（要約で読んだ）。"
+    },
+    "eg_cairo_list": {
+      "publisher": "Wikipedia",
+      "title": "List of Cairo Metro stations",
+      "url": "https://en.wikipedia.org/wiki/List_of_Cairo_Metro_stations",
+      "checkedAt": "2026-11-29",
+      "claimType": "documented_fact",
+      "claimJa": "1〜3号線の駅の並び。サダト・ナセル・アタバなどが乗換駅。ギザのピラミッドと大エジプト博物館に駅を置く4号線は工事中で、第1期は2028年前半の予定（要約で読んだ）。"
+    },
+    "eg_cairo_stations": {
+      "publisher": "OpenStreetMap contributors / Wikipedia",
+      "title": "地下鉄の駅の点（マール・ギルギス node 5218109287、サイイダ・ゼイナブ way 228605181、バーブ・エッ＝シャアリーヤは Wikipedia の座標、サダトはタハリール広場の点）",
+      "url": "https://www.openstreetmap.org/node/5218109287",
+      "checkedAt": "2026-11-29",
+      "claimType": "hypothesis",
+      "claimJa": "駅の点は地上の代表点で、出入口の位置は確かめていない。"
+    },
+    "eg_cairo_metromodel": {
+      "publisher": "Dreamscape ゲーム編集",
+      "title": "地下鉄の所要時間と運賃の推定（カイロ）",
+      "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+      "checkedAt": "2026-11-29",
+      "claimType": "hypothesis",
+      "claimJa": "運賃は9駅までの EGP 10 の2人分。時間は駅まで歩く時間（分速75m）＋入場と待ち10分＋1駅2分＋乗り換え1回5分＋駅から歩く時間を5分単位で切り上げた。乗り換えの数え方と駅の出入口は確かめていない。実際の時間ではない。"
+    }
+  },
+  "decisions": [
+    {
+      "fromPlaceId": "cairo_hotel",
+      "toPlaceId": "cairo_great_sphinx",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約14.9km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_hotel",
+      "toPlaceId": "cairo_great_sphinx",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大スフィンクスの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_hotel",
+      "toPlaceId": "cairo_gem",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約16.6km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_hotel",
+      "toPlaceId": "cairo_gem",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大エジプト博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_hotel",
+      "toPlaceId": "cairo_saqqara",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約28.4km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_hotel",
+      "toPlaceId": "cairo_saqqara",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "サッカラの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_hotel",
+      "toPlaceId": "cairo_citadel",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約5.4km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_hotel",
+      "toPlaceId": "cairo_citadel",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "シタデルとムハンマド・アリー・モスクの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_hotel",
+      "toPlaceId": "cairo_islamic_cairo",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約4.6km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_hotel",
+      "toPlaceId": "cairo_islamic_cairo",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "イスラーム地区の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_hotel",
+      "toPlaceId": "cairo_khan_el_khalili",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約4.7km。徒歩は47分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_hotel",
+      "toPlaceId": "cairo_khan_el_khalili",
+      "mode": "metro",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "駅まで歩いて6分、3駅（乗り換え1回）、駅から21分。9駅までの運賃で乗れる（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fare",
+        "eg_cairo_list",
+        "eg_cairo_stations",
+        "eg_cairo_metromodel"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_hotel",
+      "toPlaceId": "cairo_coptic_cairo",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約5.4km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_hotel",
+      "toPlaceId": "cairo_coptic_cairo",
+      "mode": "metro",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "駅まで歩いて6分、4駅（乗り換え0回）、駅から10分。9駅までの運賃で乗れる（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fare",
+        "eg_cairo_list",
+        "eg_cairo_stations",
+        "eg_cairo_metromodel"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_hotel",
+      "toPlaceId": "cairo_giza_pyramids",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約15.5km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_hotel",
+      "toPlaceId": "cairo_giza_pyramids",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ギザの三大ピラミッドの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_hotel",
+      "toPlaceId": "cairo_nile_felucca",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約1.2km。徒歩は25分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_hotel",
+      "toPlaceId": "cairo_nile_felucca",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ナイルのファルーカの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_hotel",
+      "toPlaceId": "cairo_azhar_park",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約5.6km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_hotel",
+      "toPlaceId": "cairo_azhar_park",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "アズハル公園の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_hotel",
+      "toPlaceId": "cairo_tower",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約1.4km。徒歩は16分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_hotel",
+      "toPlaceId": "cairo_tower",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "カイロタワーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_hotel",
+      "toPlaceId": "cairo_muizz_street",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約6.2km。徒歩は43分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_hotel",
+      "toPlaceId": "cairo_muizz_street",
+      "mode": "metro",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "駅まで歩いて6分、3駅（乗り換え1回）、駅から20分。9駅までの運賃で乗れる（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fare",
+        "eg_cairo_list",
+        "eg_cairo_stations",
+        "eg_cairo_metromodel"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_hotel",
+      "toPlaceId": "cairo_nmec",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約7.3km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_hotel",
+      "toPlaceId": "cairo_nmec",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "国立エジプト文明博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_hotel",
+      "toPlaceId": "cairo_sound_and_light",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約14.8km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_hotel",
+      "toPlaceId": "cairo_sound_and_light",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ピラミッドの音と光のショーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_hotel",
+      "toPlaceId": "cairo_ibn_tulun",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約4.3km。徒歩は41分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_hotel",
+      "toPlaceId": "cairo_ibn_tulun",
+      "mode": "metro",
+      "status": "not_suitable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "どちらも地下鉄の駅から歩ける所だが、近いか、駅までの歩きと乗り換えで歩くかタクシーの方が早いので、ゲームでは地下鉄を置かない。",
+      "sourceRefs": [
+        "eg_cairo_list"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_hotel",
+      "toPlaceId": "cairo_egyptian_museum",
+      "mode": "taxi",
+      "status": "not_suitable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "徒歩12分（15分以内）で着くので、ゲームではタクシーを置かない。タクシー自体は走っている。",
+      "sourceRefs": [
+        "eg_cairo_fact"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_hotel",
+      "toPlaceId": "cairo_egyptian_museum",
+      "mode": "metro",
+      "status": "not_suitable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "どちらも地下鉄の駅から歩ける所だが、近いか、駅までの歩きと乗り換えで歩くかタクシーの方が早いので、ゲームでは地下鉄を置かない。",
+      "sourceRefs": [
+        "eg_cairo_list"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_great_sphinx",
+      "toPlaceId": "cairo_hotel",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約19.4km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_great_sphinx",
+      "toPlaceId": "cairo_hotel",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大スフィンクスの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_great_sphinx",
+      "toPlaceId": "cairo_gem",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約6.8km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_great_sphinx",
+      "toPlaceId": "cairo_gem",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大エジプト博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_great_sphinx",
+      "toPlaceId": "cairo_saqqara",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約18.3km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_great_sphinx",
+      "toPlaceId": "cairo_saqqara",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "サッカラの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_great_sphinx",
+      "toPlaceId": "cairo_citadel",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約22.8km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_great_sphinx",
+      "toPlaceId": "cairo_citadel",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "シタデルとムハンマド・アリー・モスクの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_great_sphinx",
+      "toPlaceId": "cairo_islamic_cairo",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約22.0km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_great_sphinx",
+      "toPlaceId": "cairo_islamic_cairo",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "イスラーム地区の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_great_sphinx",
+      "toPlaceId": "cairo_khan_el_khalili",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約21.7km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_great_sphinx",
+      "toPlaceId": "cairo_khan_el_khalili",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大スフィンクスの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_great_sphinx",
+      "toPlaceId": "cairo_coptic_cairo",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約16.9km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_great_sphinx",
+      "toPlaceId": "cairo_coptic_cairo",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大スフィンクスの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_great_sphinx",
+      "toPlaceId": "cairo_giza_pyramids",
+      "mode": "taxi",
+      "status": "not_suitable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "徒歩11分（15分以内）で着くので、ゲームではタクシーを置かない。タクシー自体は走っている。",
+      "sourceRefs": [
+        "eg_cairo_fact"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_great_sphinx",
+      "toPlaceId": "cairo_giza_pyramids",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ギザの三大ピラミッドの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_great_sphinx",
+      "toPlaceId": "cairo_nile_felucca",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約20.0km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_great_sphinx",
+      "toPlaceId": "cairo_nile_felucca",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ナイルのファルーカの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_great_sphinx",
+      "toPlaceId": "cairo_azhar_park",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約23.4km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_great_sphinx",
+      "toPlaceId": "cairo_azhar_park",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "アズハル公園の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_great_sphinx",
+      "toPlaceId": "cairo_tower",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約19.3km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_great_sphinx",
+      "toPlaceId": "cairo_tower",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "カイロタワーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_great_sphinx",
+      "toPlaceId": "cairo_muizz_street",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約22.1km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_great_sphinx",
+      "toPlaceId": "cairo_muizz_street",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大スフィンクスの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_great_sphinx",
+      "toPlaceId": "cairo_nmec",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約18.6km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_great_sphinx",
+      "toPlaceId": "cairo_nmec",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "国立エジプト文明博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_great_sphinx",
+      "toPlaceId": "cairo_sound_and_light",
+      "mode": "taxi",
+      "status": "not_suitable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "徒歩5分（15分以内）で着くので、ゲームではタクシーを置かない。タクシー自体は走っている。",
+      "sourceRefs": [
+        "eg_cairo_fact"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_great_sphinx",
+      "toPlaceId": "cairo_sound_and_light",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ピラミッドの音と光のショーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_great_sphinx",
+      "toPlaceId": "cairo_ibn_tulun",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約19.3km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_great_sphinx",
+      "toPlaceId": "cairo_ibn_tulun",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大スフィンクスの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_great_sphinx",
+      "toPlaceId": "cairo_egyptian_museum",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約20.4km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_great_sphinx",
+      "toPlaceId": "cairo_egyptian_museum",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大スフィンクスの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_gem",
+      "toPlaceId": "cairo_hotel",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約16.6km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_gem",
+      "toPlaceId": "cairo_hotel",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大エジプト博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_gem",
+      "toPlaceId": "cairo_great_sphinx",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約6.0km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_gem",
+      "toPlaceId": "cairo_great_sphinx",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大スフィンクスの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_gem",
+      "toPlaceId": "cairo_saqqara",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約22.9km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_gem",
+      "toPlaceId": "cairo_saqqara",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "サッカラの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_gem",
+      "toPlaceId": "cairo_citadel",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約19.8km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_gem",
+      "toPlaceId": "cairo_citadel",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "シタデルとムハンマド・アリー・モスクの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_gem",
+      "toPlaceId": "cairo_islamic_cairo",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約19.0km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_gem",
+      "toPlaceId": "cairo_islamic_cairo",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "イスラーム地区の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_gem",
+      "toPlaceId": "cairo_khan_el_khalili",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約20.4km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_gem",
+      "toPlaceId": "cairo_khan_el_khalili",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大エジプト博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_gem",
+      "toPlaceId": "cairo_coptic_cairo",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約18.8km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_gem",
+      "toPlaceId": "cairo_coptic_cairo",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大エジプト博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_gem",
+      "toPlaceId": "cairo_giza_pyramids",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約5.2km。徒歩は42分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_gem",
+      "toPlaceId": "cairo_giza_pyramids",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ギザの三大ピラミッドの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_gem",
+      "toPlaceId": "cairo_nile_felucca",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約17.2km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_gem",
+      "toPlaceId": "cairo_nile_felucca",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ナイルのファルーカの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_gem",
+      "toPlaceId": "cairo_azhar_park",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約21.6km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_gem",
+      "toPlaceId": "cairo_azhar_park",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "アズハル公園の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_gem",
+      "toPlaceId": "cairo_tower",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約16.5km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_gem",
+      "toPlaceId": "cairo_tower",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "カイロタワーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_gem",
+      "toPlaceId": "cairo_muizz_street",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約22.1km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_gem",
+      "toPlaceId": "cairo_muizz_street",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大エジプト博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_gem",
+      "toPlaceId": "cairo_nmec",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約20.4km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_gem",
+      "toPlaceId": "cairo_nmec",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "国立エジプト文明博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_gem",
+      "toPlaceId": "cairo_sound_and_light",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約5.8km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_gem",
+      "toPlaceId": "cairo_sound_and_light",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ピラミッドの音と光のショーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_gem",
+      "toPlaceId": "cairo_ibn_tulun",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約18.0km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_gem",
+      "toPlaceId": "cairo_ibn_tulun",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大エジプト博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_gem",
+      "toPlaceId": "cairo_egyptian_museum",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約17.4km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_gem",
+      "toPlaceId": "cairo_egyptian_museum",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大エジプト博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_saqqara",
+      "toPlaceId": "cairo_hotel",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約28.6km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_saqqara",
+      "toPlaceId": "cairo_hotel",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "サッカラの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_saqqara",
+      "toPlaceId": "cairo_great_sphinx",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約18.4km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_saqqara",
+      "toPlaceId": "cairo_great_sphinx",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大スフィンクスの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_saqqara",
+      "toPlaceId": "cairo_gem",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約22.9km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_saqqara",
+      "toPlaceId": "cairo_gem",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大エジプト博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_saqqara",
+      "toPlaceId": "cairo_citadel",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約32.0km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_saqqara",
+      "toPlaceId": "cairo_citadel",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "シタデルとムハンマド・アリー・モスクの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_saqqara",
+      "toPlaceId": "cairo_islamic_cairo",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約31.1km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_saqqara",
+      "toPlaceId": "cairo_islamic_cairo",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "イスラーム地区の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_saqqara",
+      "toPlaceId": "cairo_khan_el_khalili",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約30.8km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_saqqara",
+      "toPlaceId": "cairo_khan_el_khalili",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "サッカラの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_saqqara",
+      "toPlaceId": "cairo_coptic_cairo",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約26.1km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_saqqara",
+      "toPlaceId": "cairo_coptic_cairo",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "サッカラの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_saqqara",
+      "toPlaceId": "cairo_giza_pyramids",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約18.9km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_saqqara",
+      "toPlaceId": "cairo_giza_pyramids",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ギザの三大ピラミッドの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_saqqara",
+      "toPlaceId": "cairo_nile_felucca",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約29.2km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_saqqara",
+      "toPlaceId": "cairo_nile_felucca",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ナイルのファルーカの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_saqqara",
+      "toPlaceId": "cairo_azhar_park",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約32.5km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_saqqara",
+      "toPlaceId": "cairo_azhar_park",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "アズハル公園の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_saqqara",
+      "toPlaceId": "cairo_tower",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約28.6km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_saqqara",
+      "toPlaceId": "cairo_tower",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "カイロタワーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_saqqara",
+      "toPlaceId": "cairo_muizz_street",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約31.3km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_saqqara",
+      "toPlaceId": "cairo_muizz_street",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "サッカラの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_saqqara",
+      "toPlaceId": "cairo_nmec",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約27.7km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_saqqara",
+      "toPlaceId": "cairo_nmec",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "国立エジプト文明博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_saqqara",
+      "toPlaceId": "cairo_sound_and_light",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約18.0km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_saqqara",
+      "toPlaceId": "cairo_sound_and_light",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ピラミッドの音と光のショーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_saqqara",
+      "toPlaceId": "cairo_ibn_tulun",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約28.5km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_saqqara",
+      "toPlaceId": "cairo_ibn_tulun",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "サッカラの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_saqqara",
+      "toPlaceId": "cairo_egyptian_museum",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約29.6km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_saqqara",
+      "toPlaceId": "cairo_egyptian_museum",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "サッカラの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_citadel",
+      "toPlaceId": "cairo_hotel",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約4.8km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_citadel",
+      "toPlaceId": "cairo_hotel",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "シタデルとムハンマド・アリー・モスクの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_citadel",
+      "toPlaceId": "cairo_great_sphinx",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約21.8km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_citadel",
+      "toPlaceId": "cairo_great_sphinx",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大スフィンクスの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_citadel",
+      "toPlaceId": "cairo_gem",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約20.0km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_citadel",
+      "toPlaceId": "cairo_gem",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大エジプト博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_citadel",
+      "toPlaceId": "cairo_saqqara",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約31.5km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_citadel",
+      "toPlaceId": "cairo_saqqara",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "サッカラの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_citadel",
+      "toPlaceId": "cairo_islamic_cairo",
+      "mode": "taxi",
+      "status": "not_suitable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "徒歩12分（15分以内）で着くので、ゲームではタクシーを置かない。タクシー自体は走っている。",
+      "sourceRefs": [
+        "eg_cairo_fact"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_citadel",
+      "toPlaceId": "cairo_islamic_cairo",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "イスラーム地区の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_citadel",
+      "toPlaceId": "cairo_khan_el_khalili",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約3.9km。徒歩は38分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_citadel",
+      "toPlaceId": "cairo_khan_el_khalili",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "シタデルとムハンマド・アリー・モスクの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_citadel",
+      "toPlaceId": "cairo_coptic_cairo",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約5.3km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_citadel",
+      "toPlaceId": "cairo_coptic_cairo",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "シタデルとムハンマド・アリー・モスクの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_citadel",
+      "toPlaceId": "cairo_giza_pyramids",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約22.4km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_citadel",
+      "toPlaceId": "cairo_giza_pyramids",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ギザの三大ピラミッドの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_citadel",
+      "toPlaceId": "cairo_nile_felucca",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約5.5km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_citadel",
+      "toPlaceId": "cairo_nile_felucca",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ナイルのファルーカの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_citadel",
+      "toPlaceId": "cairo_azhar_park",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約5.6km。徒歩は46分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_citadel",
+      "toPlaceId": "cairo_azhar_park",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "アズハル公園の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_citadel",
+      "toPlaceId": "cairo_tower",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約5.9km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_citadel",
+      "toPlaceId": "cairo_tower",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "カイロタワーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_citadel",
+      "toPlaceId": "cairo_muizz_street",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約4.3km。徒歩は36分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_citadel",
+      "toPlaceId": "cairo_muizz_street",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "シタデルとムハンマド・アリー・モスクの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_citadel",
+      "toPlaceId": "cairo_nmec",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約5.2km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_citadel",
+      "toPlaceId": "cairo_nmec",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "国立エジプト文明博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_citadel",
+      "toPlaceId": "cairo_sound_and_light",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約21.5km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_citadel",
+      "toPlaceId": "cairo_sound_and_light",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ピラミッドの音と光のショーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_citadel",
+      "toPlaceId": "cairo_ibn_tulun",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約1.9km。徒歩は23分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_citadel",
+      "toPlaceId": "cairo_ibn_tulun",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "シタデルとムハンマド・アリー・モスクの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_citadel",
+      "toPlaceId": "cairo_egyptian_museum",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約5.5km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_citadel",
+      "toPlaceId": "cairo_egyptian_museum",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "シタデルとムハンマド・アリー・モスクの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_islamic_cairo",
+      "toPlaceId": "cairo_hotel",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約3.9km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_islamic_cairo",
+      "toPlaceId": "cairo_hotel",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "イスラーム地区の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_islamic_cairo",
+      "toPlaceId": "cairo_great_sphinx",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約21.4km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_islamic_cairo",
+      "toPlaceId": "cairo_great_sphinx",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大スフィンクスの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_islamic_cairo",
+      "toPlaceId": "cairo_gem",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約19.1km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_islamic_cairo",
+      "toPlaceId": "cairo_gem",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大エジプト博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_islamic_cairo",
+      "toPlaceId": "cairo_saqqara",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約31.2km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_islamic_cairo",
+      "toPlaceId": "cairo_saqqara",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "サッカラの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_islamic_cairo",
+      "toPlaceId": "cairo_citadel",
+      "mode": "taxi",
+      "status": "not_suitable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "徒歩12分（15分以内）で着くので、ゲームではタクシーを置かない。タクシー自体は走っている。",
+      "sourceRefs": [
+        "eg_cairo_fact"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_islamic_cairo",
+      "toPlaceId": "cairo_citadel",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "シタデルとムハンマド・アリー・モスクの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_islamic_cairo",
+      "toPlaceId": "cairo_khan_el_khalili",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約3.2km。徒歩は32分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_islamic_cairo",
+      "toPlaceId": "cairo_khan_el_khalili",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "イスラーム地区の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_islamic_cairo",
+      "toPlaceId": "cairo_coptic_cairo",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約5.3km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_islamic_cairo",
+      "toPlaceId": "cairo_coptic_cairo",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "イスラーム地区の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_islamic_cairo",
+      "toPlaceId": "cairo_giza_pyramids",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約22.0km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_islamic_cairo",
+      "toPlaceId": "cairo_giza_pyramids",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ギザの三大ピラミッドの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_islamic_cairo",
+      "toPlaceId": "cairo_nile_felucca",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約4.5km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_islamic_cairo",
+      "toPlaceId": "cairo_nile_felucca",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ナイルのファルーカの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_islamic_cairo",
+      "toPlaceId": "cairo_azhar_park",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約4.9km。徒歩は40分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_islamic_cairo",
+      "toPlaceId": "cairo_azhar_park",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "アズハル公園の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_islamic_cairo",
+      "toPlaceId": "cairo_tower",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約5.2km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_islamic_cairo",
+      "toPlaceId": "cairo_tower",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "カイロタワーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_islamic_cairo",
+      "toPlaceId": "cairo_muizz_street",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約3.6km。徒歩は30分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_islamic_cairo",
+      "toPlaceId": "cairo_muizz_street",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "イスラーム地区の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_islamic_cairo",
+      "toPlaceId": "cairo_nmec",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約4.9km。徒歩は47分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_islamic_cairo",
+      "toPlaceId": "cairo_nmec",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "国立エジプト文明博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_islamic_cairo",
+      "toPlaceId": "cairo_sound_and_light",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約21.1km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_islamic_cairo",
+      "toPlaceId": "cairo_sound_and_light",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ピラミッドの音と光のショーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_islamic_cairo",
+      "toPlaceId": "cairo_ibn_tulun",
+      "mode": "taxi",
+      "status": "not_suitable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "徒歩13分（15分以内）で着くので、ゲームではタクシーを置かない。タクシー自体は走っている。",
+      "sourceRefs": [
+        "eg_cairo_fact"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_islamic_cairo",
+      "toPlaceId": "cairo_ibn_tulun",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "イスラーム地区の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_islamic_cairo",
+      "toPlaceId": "cairo_egyptian_museum",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約4.6km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_islamic_cairo",
+      "toPlaceId": "cairo_egyptian_museum",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "イスラーム地区の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_khan_el_khalili",
+      "toPlaceId": "cairo_hotel",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約4.2km。徒歩は47分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_khan_el_khalili",
+      "toPlaceId": "cairo_hotel",
+      "mode": "metro",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "駅まで歩いて21分、3駅（乗り換え1回）、駅から6分。9駅までの運賃で乗れる（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fare",
+        "eg_cairo_list",
+        "eg_cairo_stations",
+        "eg_cairo_metromodel"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_khan_el_khalili",
+      "toPlaceId": "cairo_great_sphinx",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約18.5km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_khan_el_khalili",
+      "toPlaceId": "cairo_great_sphinx",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大スフィンクスの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_khan_el_khalili",
+      "toPlaceId": "cairo_gem",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約20.2km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_khan_el_khalili",
+      "toPlaceId": "cairo_gem",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大エジプト博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_khan_el_khalili",
+      "toPlaceId": "cairo_saqqara",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約32.0km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_khan_el_khalili",
+      "toPlaceId": "cairo_saqqara",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "サッカラの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_khan_el_khalili",
+      "toPlaceId": "cairo_citadel",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約4.4km。徒歩は38分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_khan_el_khalili",
+      "toPlaceId": "cairo_citadel",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "シタデルとムハンマド・アリー・モスクの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_khan_el_khalili",
+      "toPlaceId": "cairo_islamic_cairo",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約3.6km。徒歩は32分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_khan_el_khalili",
+      "toPlaceId": "cairo_islamic_cairo",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "イスラーム地区の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_khan_el_khalili",
+      "toPlaceId": "cairo_coptic_cairo",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約7.4km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_khan_el_khalili",
+      "toPlaceId": "cairo_coptic_cairo",
+      "mode": "metro",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "駅まで歩いて21分、7駅（乗り換え1回）、駅から10分。9駅までの運賃で乗れる（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fare",
+        "eg_cairo_list",
+        "eg_cairo_stations",
+        "eg_cairo_metromodel"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_khan_el_khalili",
+      "toPlaceId": "cairo_giza_pyramids",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約19.1km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_khan_el_khalili",
+      "toPlaceId": "cairo_giza_pyramids",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ギザの三大ピラミッドの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_khan_el_khalili",
+      "toPlaceId": "cairo_nile_felucca",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約4.8km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_khan_el_khalili",
+      "toPlaceId": "cairo_nile_felucca",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ナイルのファルーカの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_khan_el_khalili",
+      "toPlaceId": "cairo_azhar_park",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約2.3km。徒歩は21分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_khan_el_khalili",
+      "toPlaceId": "cairo_azhar_park",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "アズハル公園の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_khan_el_khalili",
+      "toPlaceId": "cairo_tower",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約5.0km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_khan_el_khalili",
+      "toPlaceId": "cairo_tower",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "カイロタワーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_khan_el_khalili",
+      "toPlaceId": "cairo_muizz_street",
+      "mode": "taxi",
+      "status": "not_suitable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "徒歩5分（15分以内）で着くので、ゲームではタクシーを置かない。タクシー自体は走っている。",
+      "sourceRefs": [
+        "eg_cairo_fact"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_khan_el_khalili",
+      "toPlaceId": "cairo_muizz_street",
+      "mode": "metro",
+      "status": "not_suitable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "どちらも地下鉄の駅から歩ける所だが、近いか、駅までの歩きと乗り換えで歩くかタクシーの方が早いので、ゲームでは地下鉄を置かない。",
+      "sourceRefs": [
+        "eg_cairo_list"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_khan_el_khalili",
+      "toPlaceId": "cairo_nmec",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約8.1km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_khan_el_khalili",
+      "toPlaceId": "cairo_nmec",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "国立エジプト文明博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_khan_el_khalili",
+      "toPlaceId": "cairo_sound_and_light",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約18.4km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_khan_el_khalili",
+      "toPlaceId": "cairo_sound_and_light",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ピラミッドの音と光のショーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_khan_el_khalili",
+      "toPlaceId": "cairo_ibn_tulun",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約3.5km。徒歩は37分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_khan_el_khalili",
+      "toPlaceId": "cairo_ibn_tulun",
+      "mode": "metro",
+      "status": "not_suitable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "どちらも地下鉄の駅から歩ける所だが、近いか、駅までの歩きと乗り換えで歩くかタクシーの方が早いので、ゲームでは地下鉄を置かない。",
+      "sourceRefs": [
+        "eg_cairo_list"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_khan_el_khalili",
+      "toPlaceId": "cairo_egyptian_museum",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約4.8km。徒歩は47分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_khan_el_khalili",
+      "toPlaceId": "cairo_egyptian_museum",
+      "mode": "metro",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "駅まで歩いて21分、3駅（乗り換え1回）、駅から9分。9駅までの運賃で乗れる（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fare",
+        "eg_cairo_list",
+        "eg_cairo_stations",
+        "eg_cairo_metromodel"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_coptic_cairo",
+      "toPlaceId": "cairo_hotel",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約6.4km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_coptic_cairo",
+      "toPlaceId": "cairo_hotel",
+      "mode": "metro",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "駅まで歩いて10分、4駅（乗り換え0回）、駅から6分。9駅までの運賃で乗れる（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fare",
+        "eg_cairo_list",
+        "eg_cairo_stations",
+        "eg_cairo_metromodel"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_coptic_cairo",
+      "toPlaceId": "cairo_great_sphinx",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約15.0km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_coptic_cairo",
+      "toPlaceId": "cairo_great_sphinx",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大スフィンクスの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_coptic_cairo",
+      "toPlaceId": "cairo_gem",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約16.8km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_coptic_cairo",
+      "toPlaceId": "cairo_gem",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大エジプト博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_coptic_cairo",
+      "toPlaceId": "cairo_saqqara",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約24.7km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_coptic_cairo",
+      "toPlaceId": "cairo_saqqara",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "サッカラの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_coptic_cairo",
+      "toPlaceId": "cairo_citadel",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約7.4km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_coptic_cairo",
+      "toPlaceId": "cairo_citadel",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "シタデルとムハンマド・アリー・モスクの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_coptic_cairo",
+      "toPlaceId": "cairo_islamic_cairo",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約6.8km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_coptic_cairo",
+      "toPlaceId": "cairo_islamic_cairo",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "イスラーム地区の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_coptic_cairo",
+      "toPlaceId": "cairo_khan_el_khalili",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約6.9km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_coptic_cairo",
+      "toPlaceId": "cairo_khan_el_khalili",
+      "mode": "metro",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "駅まで歩いて10分、7駅（乗り換え1回）、駅から21分。9駅までの運賃で乗れる（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fare",
+        "eg_cairo_list",
+        "eg_cairo_stations",
+        "eg_cairo_metromodel"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_coptic_cairo",
+      "toPlaceId": "cairo_giza_pyramids",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約15.5km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_coptic_cairo",
+      "toPlaceId": "cairo_giza_pyramids",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ギザの三大ピラミッドの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_coptic_cairo",
+      "toPlaceId": "cairo_nile_felucca",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約5.7km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_coptic_cairo",
+      "toPlaceId": "cairo_nile_felucca",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ナイルのファルーカの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_coptic_cairo",
+      "toPlaceId": "cairo_azhar_park",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約8.6km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_coptic_cairo",
+      "toPlaceId": "cairo_azhar_park",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "アズハル公園の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_coptic_cairo",
+      "toPlaceId": "cairo_tower",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約7.8km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_coptic_cairo",
+      "toPlaceId": "cairo_tower",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "カイロタワーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_coptic_cairo",
+      "toPlaceId": "cairo_muizz_street",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約7.3km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_coptic_cairo",
+      "toPlaceId": "cairo_muizz_street",
+      "mode": "metro",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "駅まで歩いて10分、7駅（乗り換え1回）、駅から20分。9駅までの運賃で乗れる（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fare",
+        "eg_cairo_list",
+        "eg_cairo_stations",
+        "eg_cairo_metromodel"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_coptic_cairo",
+      "toPlaceId": "cairo_nmec",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約5.1km。徒歩は42分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_coptic_cairo",
+      "toPlaceId": "cairo_nmec",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "国立エジプト文明博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_coptic_cairo",
+      "toPlaceId": "cairo_sound_and_light",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約14.6km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_coptic_cairo",
+      "toPlaceId": "cairo_sound_and_light",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ピラミッドの音と光のショーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_coptic_cairo",
+      "toPlaceId": "cairo_ibn_tulun",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約4.5km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_coptic_cairo",
+      "toPlaceId": "cairo_ibn_tulun",
+      "mode": "metro",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "駅まで歩いて10分、2駅（乗り換え0回）、駅から22分。9駅までの運賃で乗れる（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fare",
+        "eg_cairo_list",
+        "eg_cairo_stations",
+        "eg_cairo_metromodel"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_coptic_cairo",
+      "toPlaceId": "cairo_egyptian_museum",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約7.1km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_coptic_cairo",
+      "toPlaceId": "cairo_egyptian_museum",
+      "mode": "metro",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "駅まで歩いて10分、4駅（乗り換え0回）、駅から9分。9駅までの運賃で乗れる（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fare",
+        "eg_cairo_list",
+        "eg_cairo_stations",
+        "eg_cairo_metromodel"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_giza_pyramids",
+      "toPlaceId": "cairo_hotel",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約15.1km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_giza_pyramids",
+      "toPlaceId": "cairo_hotel",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ギザの三大ピラミッドの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_giza_pyramids",
+      "toPlaceId": "cairo_great_sphinx",
+      "mode": "taxi",
+      "status": "not_suitable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "徒歩11分（15分以内）で着くので、ゲームではタクシーを置かない。タクシー自体は走っている。",
+      "sourceRefs": [
+        "eg_cairo_fact"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_giza_pyramids",
+      "toPlaceId": "cairo_great_sphinx",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大スフィンクスの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_giza_pyramids",
+      "toPlaceId": "cairo_gem",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約6.0km。徒歩は42分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_giza_pyramids",
+      "toPlaceId": "cairo_gem",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大エジプト博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_giza_pyramids",
+      "toPlaceId": "cairo_saqqara",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約18.9km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_giza_pyramids",
+      "toPlaceId": "cairo_saqqara",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "サッカラの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_giza_pyramids",
+      "toPlaceId": "cairo_citadel",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約22.2km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_giza_pyramids",
+      "toPlaceId": "cairo_citadel",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "シタデルとムハンマド・アリー・モスクの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_giza_pyramids",
+      "toPlaceId": "cairo_islamic_cairo",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約17.0km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_giza_pyramids",
+      "toPlaceId": "cairo_islamic_cairo",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "イスラーム地区の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_giza_pyramids",
+      "toPlaceId": "cairo_khan_el_khalili",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約18.3km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_giza_pyramids",
+      "toPlaceId": "cairo_khan_el_khalili",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ギザの三大ピラミッドの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_giza_pyramids",
+      "toPlaceId": "cairo_coptic_cairo",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約16.4km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_giza_pyramids",
+      "toPlaceId": "cairo_coptic_cairo",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ギザの三大ピラミッドの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_giza_pyramids",
+      "toPlaceId": "cairo_nile_felucca",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約15.6km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_giza_pyramids",
+      "toPlaceId": "cairo_nile_felucca",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ナイルのファルーカの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_giza_pyramids",
+      "toPlaceId": "cairo_azhar_park",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約20.0km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_giza_pyramids",
+      "toPlaceId": "cairo_azhar_park",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "アズハル公園の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_giza_pyramids",
+      "toPlaceId": "cairo_tower",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約15.0km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_giza_pyramids",
+      "toPlaceId": "cairo_tower",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "カイロタワーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_giza_pyramids",
+      "toPlaceId": "cairo_muizz_street",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約18.8km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_giza_pyramids",
+      "toPlaceId": "cairo_muizz_street",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ギザの三大ピラミッドの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_giza_pyramids",
+      "toPlaceId": "cairo_nmec",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約18.0km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_giza_pyramids",
+      "toPlaceId": "cairo_nmec",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "国立エジプト文明博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_giza_pyramids",
+      "toPlaceId": "cairo_sound_and_light",
+      "mode": "taxi",
+      "status": "not_suitable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "徒歩12分（15分以内）で着くので、ゲームではタクシーを置かない。タクシー自体は走っている。",
+      "sourceRefs": [
+        "eg_cairo_fact"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_giza_pyramids",
+      "toPlaceId": "cairo_sound_and_light",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ピラミッドの音と光のショーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_giza_pyramids",
+      "toPlaceId": "cairo_ibn_tulun",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約16.0km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_giza_pyramids",
+      "toPlaceId": "cairo_ibn_tulun",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ギザの三大ピラミッドの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_giza_pyramids",
+      "toPlaceId": "cairo_egyptian_museum",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約16.1km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_giza_pyramids",
+      "toPlaceId": "cairo_egyptian_museum",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ギザの三大ピラミッドの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nile_felucca",
+      "toPlaceId": "cairo_hotel",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約1.8km。徒歩は25分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nile_felucca",
+      "toPlaceId": "cairo_hotel",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ナイルのファルーカの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nile_felucca",
+      "toPlaceId": "cairo_great_sphinx",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約14.0km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nile_felucca",
+      "toPlaceId": "cairo_great_sphinx",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大スフィンクスの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nile_felucca",
+      "toPlaceId": "cairo_gem",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約15.9km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nile_felucca",
+      "toPlaceId": "cairo_gem",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大エジプト博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nile_felucca",
+      "toPlaceId": "cairo_saqqara",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約27.5km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nile_felucca",
+      "toPlaceId": "cairo_saqqara",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "サッカラの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nile_felucca",
+      "toPlaceId": "cairo_citadel",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約5.0km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nile_felucca",
+      "toPlaceId": "cairo_citadel",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "シタデルとムハンマド・アリー・モスクの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nile_felucca",
+      "toPlaceId": "cairo_islamic_cairo",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約4.2km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nile_felucca",
+      "toPlaceId": "cairo_islamic_cairo",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "イスラーム地区の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nile_felucca",
+      "toPlaceId": "cairo_khan_el_khalili",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約4.7km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nile_felucca",
+      "toPlaceId": "cairo_khan_el_khalili",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ナイルのファルーカの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nile_felucca",
+      "toPlaceId": "cairo_coptic_cairo",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約4.2km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nile_felucca",
+      "toPlaceId": "cairo_coptic_cairo",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ナイルのファルーカの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nile_felucca",
+      "toPlaceId": "cairo_giza_pyramids",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約14.6km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nile_felucca",
+      "toPlaceId": "cairo_giza_pyramids",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ギザの三大ピラミッドの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nile_felucca",
+      "toPlaceId": "cairo_azhar_park",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約6.4km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nile_felucca",
+      "toPlaceId": "cairo_azhar_park",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "アズハル公園の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nile_felucca",
+      "toPlaceId": "cairo_tower",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約3.2km。徒歩は38分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nile_felucca",
+      "toPlaceId": "cairo_tower",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "カイロタワーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nile_felucca",
+      "toPlaceId": "cairo_muizz_street",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約5.2km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nile_felucca",
+      "toPlaceId": "cairo_muizz_street",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ナイルのファルーカの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nile_felucca",
+      "toPlaceId": "cairo_nmec",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約6.1km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nile_felucca",
+      "toPlaceId": "cairo_nmec",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "国立エジプト文明博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nile_felucca",
+      "toPlaceId": "cairo_sound_and_light",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約13.9km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nile_felucca",
+      "toPlaceId": "cairo_sound_and_light",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ピラミッドの音と光のショーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nile_felucca",
+      "toPlaceId": "cairo_ibn_tulun",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約3.2km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nile_felucca",
+      "toPlaceId": "cairo_ibn_tulun",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ナイルのファルーカの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nile_felucca",
+      "toPlaceId": "cairo_egyptian_museum",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約2.5km。徒歩は30分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nile_felucca",
+      "toPlaceId": "cairo_egyptian_museum",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ナイルのファルーカの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_azhar_park",
+      "toPlaceId": "cairo_hotel",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約5.9km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_azhar_park",
+      "toPlaceId": "cairo_hotel",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "アズハル公園の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_azhar_park",
+      "toPlaceId": "cairo_great_sphinx",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約23.5km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_azhar_park",
+      "toPlaceId": "cairo_great_sphinx",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大スフィンクスの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_azhar_park",
+      "toPlaceId": "cairo_gem",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約21.9km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_azhar_park",
+      "toPlaceId": "cairo_gem",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大エジプト博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_azhar_park",
+      "toPlaceId": "cairo_saqqara",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約33.2km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_azhar_park",
+      "toPlaceId": "cairo_saqqara",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "サッカラの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_azhar_park",
+      "toPlaceId": "cairo_citadel",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約2.5km。徒歩は46分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_azhar_park",
+      "toPlaceId": "cairo_citadel",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "シタデルとムハンマド・アリー・モスクの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_azhar_park",
+      "toPlaceId": "cairo_islamic_cairo",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約2.1km。徒歩は40分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_azhar_park",
+      "toPlaceId": "cairo_islamic_cairo",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "イスラーム地区の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_azhar_park",
+      "toPlaceId": "cairo_khan_el_khalili",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約4.9km。徒歩は21分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_azhar_park",
+      "toPlaceId": "cairo_khan_el_khalili",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "アズハル公園の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_azhar_park",
+      "toPlaceId": "cairo_coptic_cairo",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約7.0km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_azhar_park",
+      "toPlaceId": "cairo_coptic_cairo",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "アズハル公園の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_azhar_park",
+      "toPlaceId": "cairo_giza_pyramids",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約24.0km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_azhar_park",
+      "toPlaceId": "cairo_giza_pyramids",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ギザの三大ピラミッドの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_azhar_park",
+      "toPlaceId": "cairo_nile_felucca",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約6.5km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_azhar_park",
+      "toPlaceId": "cairo_nile_felucca",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ナイルのファルーカの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_azhar_park",
+      "toPlaceId": "cairo_tower",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約6.9km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_azhar_park",
+      "toPlaceId": "cairo_tower",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "カイロタワーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_azhar_park",
+      "toPlaceId": "cairo_muizz_street",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約5.4km。徒歩は25分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_azhar_park",
+      "toPlaceId": "cairo_muizz_street",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "アズハル公園の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_azhar_park",
+      "toPlaceId": "cairo_nmec",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約6.9km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_azhar_park",
+      "toPlaceId": "cairo_nmec",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "国立エジプト文明博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_azhar_park",
+      "toPlaceId": "cairo_sound_and_light",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約23.1km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_azhar_park",
+      "toPlaceId": "cairo_sound_and_light",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ピラミッドの音と光のショーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_azhar_park",
+      "toPlaceId": "cairo_ibn_tulun",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約2.9km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_azhar_park",
+      "toPlaceId": "cairo_ibn_tulun",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "アズハル公園の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_azhar_park",
+      "toPlaceId": "cairo_egyptian_museum",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約6.5km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_azhar_park",
+      "toPlaceId": "cairo_egyptian_museum",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "アズハル公園の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_tower",
+      "toPlaceId": "cairo_hotel",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約2.2km。徒歩は16分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_tower",
+      "toPlaceId": "cairo_hotel",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "カイロタワーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_tower",
+      "toPlaceId": "cairo_great_sphinx",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約15.5km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_tower",
+      "toPlaceId": "cairo_great_sphinx",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大スフィンクスの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_tower",
+      "toPlaceId": "cairo_gem",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約17.2km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_tower",
+      "toPlaceId": "cairo_gem",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大エジプト博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_tower",
+      "toPlaceId": "cairo_saqqara",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約29.0km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_tower",
+      "toPlaceId": "cairo_saqqara",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "サッカラの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_tower",
+      "toPlaceId": "cairo_citadel",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約6.5km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_tower",
+      "toPlaceId": "cairo_citadel",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "シタデルとムハンマド・アリー・モスクの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_tower",
+      "toPlaceId": "cairo_islamic_cairo",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約5.7km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_tower",
+      "toPlaceId": "cairo_islamic_cairo",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "イスラーム地区の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_tower",
+      "toPlaceId": "cairo_khan_el_khalili",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約6.0km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_tower",
+      "toPlaceId": "cairo_khan_el_khalili",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "カイロタワーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_tower",
+      "toPlaceId": "cairo_coptic_cairo",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約7.0km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_tower",
+      "toPlaceId": "cairo_coptic_cairo",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "カイロタワーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_tower",
+      "toPlaceId": "cairo_giza_pyramids",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約16.1km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_tower",
+      "toPlaceId": "cairo_giza_pyramids",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ギザの三大ピラミッドの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_tower",
+      "toPlaceId": "cairo_nile_felucca",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約2.8km。徒歩は38分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_tower",
+      "toPlaceId": "cairo_nile_felucca",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ナイルのファルーカの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_tower",
+      "toPlaceId": "cairo_azhar_park",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約6.8km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_tower",
+      "toPlaceId": "cairo_azhar_park",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "アズハル公園の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_tower",
+      "toPlaceId": "cairo_muizz_street",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約7.4km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_tower",
+      "toPlaceId": "cairo_muizz_street",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "カイロタワーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_tower",
+      "toPlaceId": "cairo_nmec",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約8.9km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_tower",
+      "toPlaceId": "cairo_nmec",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "国立エジプト文明博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_tower",
+      "toPlaceId": "cairo_sound_and_light",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約15.3km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_tower",
+      "toPlaceId": "cairo_sound_and_light",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ピラミッドの音と光のショーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_tower",
+      "toPlaceId": "cairo_ibn_tulun",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約5.5km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_tower",
+      "toPlaceId": "cairo_ibn_tulun",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "カイロタワーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_tower",
+      "toPlaceId": "cairo_egyptian_museum",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約2.0km。徒歩は27分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_tower",
+      "toPlaceId": "cairo_egyptian_museum",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "カイロタワーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_muizz_street",
+      "toPlaceId": "cairo_hotel",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約3.7km。徒歩は43分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_muizz_street",
+      "toPlaceId": "cairo_hotel",
+      "mode": "metro",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "駅まで歩いて20分、3駅（乗り換え1回）、駅から6分。9駅までの運賃で乗れる（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fare",
+        "eg_cairo_list",
+        "eg_cairo_stations",
+        "eg_cairo_metromodel"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_muizz_street",
+      "toPlaceId": "cairo_great_sphinx",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約18.0km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_muizz_street",
+      "toPlaceId": "cairo_great_sphinx",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大スフィンクスの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_muizz_street",
+      "toPlaceId": "cairo_gem",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約19.7km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_muizz_street",
+      "toPlaceId": "cairo_gem",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大エジプト博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_muizz_street",
+      "toPlaceId": "cairo_saqqara",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約31.5km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_muizz_street",
+      "toPlaceId": "cairo_saqqara",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "サッカラの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_muizz_street",
+      "toPlaceId": "cairo_citadel",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約3.8km。徒歩は36分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_muizz_street",
+      "toPlaceId": "cairo_citadel",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "シタデルとムハンマド・アリー・モスクの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_muizz_street",
+      "toPlaceId": "cairo_islamic_cairo",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約3.1km。徒歩は30分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_muizz_street",
+      "toPlaceId": "cairo_islamic_cairo",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "イスラーム地区の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_muizz_street",
+      "toPlaceId": "cairo_khan_el_khalili",
+      "mode": "taxi",
+      "status": "not_suitable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "徒歩5分（15分以内）で着くので、ゲームではタクシーを置かない。タクシー自体は走っている。",
+      "sourceRefs": [
+        "eg_cairo_fact"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_muizz_street",
+      "toPlaceId": "cairo_khan_el_khalili",
+      "mode": "metro",
+      "status": "not_suitable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "どちらも地下鉄の駅から歩ける所だが、近いか、駅までの歩きと乗り換えで歩くかタクシーの方が早いので、ゲームでは地下鉄を置かない。",
+      "sourceRefs": [
+        "eg_cairo_list"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_muizz_street",
+      "toPlaceId": "cairo_coptic_cairo",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約6.9km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_muizz_street",
+      "toPlaceId": "cairo_coptic_cairo",
+      "mode": "metro",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "駅まで歩いて20分、7駅（乗り換え1回）、駅から10分。9駅までの運賃で乗れる（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fare",
+        "eg_cairo_list",
+        "eg_cairo_stations",
+        "eg_cairo_metromodel"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_muizz_street",
+      "toPlaceId": "cairo_giza_pyramids",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約18.6km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_muizz_street",
+      "toPlaceId": "cairo_giza_pyramids",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ギザの三大ピラミッドの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_muizz_street",
+      "toPlaceId": "cairo_nile_felucca",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約4.3km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_muizz_street",
+      "toPlaceId": "cairo_nile_felucca",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ナイルのファルーカの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_muizz_street",
+      "toPlaceId": "cairo_azhar_park",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約3.8km。徒歩は25分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_muizz_street",
+      "toPlaceId": "cairo_azhar_park",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "アズハル公園の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_muizz_street",
+      "toPlaceId": "cairo_tower",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約4.5km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_muizz_street",
+      "toPlaceId": "cairo_tower",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "カイロタワーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_muizz_street",
+      "toPlaceId": "cairo_nmec",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約7.6km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_muizz_street",
+      "toPlaceId": "cairo_nmec",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "国立エジプト文明博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_muizz_street",
+      "toPlaceId": "cairo_sound_and_light",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約17.9km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_muizz_street",
+      "toPlaceId": "cairo_sound_and_light",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ピラミッドの音と光のショーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_muizz_street",
+      "toPlaceId": "cairo_ibn_tulun",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約3.0km。徒歩は34分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_muizz_street",
+      "toPlaceId": "cairo_ibn_tulun",
+      "mode": "metro",
+      "status": "not_suitable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "どちらも地下鉄の駅から歩ける所だが、近いか、駅までの歩きと乗り換えで歩くかタクシーの方が早いので、ゲームでは地下鉄を置かない。",
+      "sourceRefs": [
+        "eg_cairo_list"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_muizz_street",
+      "toPlaceId": "cairo_egyptian_museum",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約4.3km。徒歩は44分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_muizz_street",
+      "toPlaceId": "cairo_egyptian_museum",
+      "mode": "metro",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "駅まで歩いて20分、3駅（乗り換え1回）、駅から9分。9駅までの運賃で乗れる（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fare",
+        "eg_cairo_list",
+        "eg_cairo_stations",
+        "eg_cairo_metromodel"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nmec",
+      "toPlaceId": "cairo_hotel",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約7.6km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nmec",
+      "toPlaceId": "cairo_hotel",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "国立エジプト文明博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nmec",
+      "toPlaceId": "cairo_great_sphinx",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約16.1km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nmec",
+      "toPlaceId": "cairo_great_sphinx",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大スフィンクスの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nmec",
+      "toPlaceId": "cairo_gem",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約17.9km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nmec",
+      "toPlaceId": "cairo_gem",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大エジプト博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nmec",
+      "toPlaceId": "cairo_saqqara",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約25.9km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nmec",
+      "toPlaceId": "cairo_saqqara",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "サッカラの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nmec",
+      "toPlaceId": "cairo_citadel",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約7.5km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nmec",
+      "toPlaceId": "cairo_citadel",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "シタデルとムハンマド・アリー・モスクの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nmec",
+      "toPlaceId": "cairo_islamic_cairo",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約6.7km。徒歩は47分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nmec",
+      "toPlaceId": "cairo_islamic_cairo",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "イスラーム地区の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nmec",
+      "toPlaceId": "cairo_khan_el_khalili",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約9.6km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nmec",
+      "toPlaceId": "cairo_khan_el_khalili",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "国立エジプト文明博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nmec",
+      "toPlaceId": "cairo_coptic_cairo",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約2.3km。徒歩は42分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nmec",
+      "toPlaceId": "cairo_coptic_cairo",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "国立エジプト文明博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nmec",
+      "toPlaceId": "cairo_giza_pyramids",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約16.7km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nmec",
+      "toPlaceId": "cairo_giza_pyramids",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ギザの三大ピラミッドの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nmec",
+      "toPlaceId": "cairo_nile_felucca",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約6.9km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nmec",
+      "toPlaceId": "cairo_nile_felucca",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ナイルのファルーカの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nmec",
+      "toPlaceId": "cairo_azhar_park",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約11.3km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nmec",
+      "toPlaceId": "cairo_azhar_park",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "アズハル公園の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nmec",
+      "toPlaceId": "cairo_tower",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約8.9km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nmec",
+      "toPlaceId": "cairo_tower",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "カイロタワーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nmec",
+      "toPlaceId": "cairo_muizz_street",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約10.1km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nmec",
+      "toPlaceId": "cairo_muizz_street",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "国立エジプト文明博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nmec",
+      "toPlaceId": "cairo_sound_and_light",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約15.8km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nmec",
+      "toPlaceId": "cairo_sound_and_light",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ピラミッドの音と光のショーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nmec",
+      "toPlaceId": "cairo_ibn_tulun",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約6.3km。徒歩は44分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nmec",
+      "toPlaceId": "cairo_ibn_tulun",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "国立エジプト文明博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nmec",
+      "toPlaceId": "cairo_egyptian_museum",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約8.3km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nmec",
+      "toPlaceId": "cairo_egyptian_museum",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "国立エジプト文明博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_sound_and_light",
+      "toPlaceId": "cairo_hotel",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約18.9km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_sound_and_light",
+      "toPlaceId": "cairo_hotel",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ピラミッドの音と光のショーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_sound_and_light",
+      "toPlaceId": "cairo_great_sphinx",
+      "mode": "taxi",
+      "status": "not_suitable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "徒歩5分（15分以内）で着くので、ゲームではタクシーを置かない。タクシー自体は走っている。",
+      "sourceRefs": [
+        "eg_cairo_fact"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_sound_and_light",
+      "toPlaceId": "cairo_great_sphinx",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大スフィンクスの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_sound_and_light",
+      "toPlaceId": "cairo_gem",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約6.6km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_sound_and_light",
+      "toPlaceId": "cairo_gem",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大エジプト博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_sound_and_light",
+      "toPlaceId": "cairo_saqqara",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約17.8km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_sound_and_light",
+      "toPlaceId": "cairo_saqqara",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "サッカラの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_sound_and_light",
+      "toPlaceId": "cairo_citadel",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約22.3km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_sound_and_light",
+      "toPlaceId": "cairo_citadel",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "シタデルとムハンマド・アリー・モスクの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_sound_and_light",
+      "toPlaceId": "cairo_islamic_cairo",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約21.5km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_sound_and_light",
+      "toPlaceId": "cairo_islamic_cairo",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "イスラーム地区の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_sound_and_light",
+      "toPlaceId": "cairo_khan_el_khalili",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約21.2km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_sound_and_light",
+      "toPlaceId": "cairo_khan_el_khalili",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ピラミッドの音と光のショーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_sound_and_light",
+      "toPlaceId": "cairo_coptic_cairo",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約16.4km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_sound_and_light",
+      "toPlaceId": "cairo_coptic_cairo",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ピラミッドの音と光のショーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_sound_and_light",
+      "toPlaceId": "cairo_giza_pyramids",
+      "mode": "taxi",
+      "status": "not_suitable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "徒歩12分（15分以内）で着くので、ゲームではタクシーを置かない。タクシー自体は走っている。",
+      "sourceRefs": [
+        "eg_cairo_fact"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_sound_and_light",
+      "toPlaceId": "cairo_giza_pyramids",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ギザの三大ピラミッドの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_sound_and_light",
+      "toPlaceId": "cairo_nile_felucca",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約19.5km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_sound_and_light",
+      "toPlaceId": "cairo_nile_felucca",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ナイルのファルーカの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_sound_and_light",
+      "toPlaceId": "cairo_azhar_park",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約22.9km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_sound_and_light",
+      "toPlaceId": "cairo_azhar_park",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "アズハル公園の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_sound_and_light",
+      "toPlaceId": "cairo_tower",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約18.8km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_sound_and_light",
+      "toPlaceId": "cairo_tower",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "カイロタワーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_sound_and_light",
+      "toPlaceId": "cairo_muizz_street",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約21.6km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_sound_and_light",
+      "toPlaceId": "cairo_muizz_street",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ピラミッドの音と光のショーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_sound_and_light",
+      "toPlaceId": "cairo_nmec",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約18.1km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_sound_and_light",
+      "toPlaceId": "cairo_nmec",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "国立エジプト文明博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_sound_and_light",
+      "toPlaceId": "cairo_ibn_tulun",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約18.8km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_sound_and_light",
+      "toPlaceId": "cairo_ibn_tulun",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ピラミッドの音と光のショーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_sound_and_light",
+      "toPlaceId": "cairo_egyptian_museum",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約19.9km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_sound_and_light",
+      "toPlaceId": "cairo_egyptian_museum",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ピラミッドの音と光のショーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_ibn_tulun",
+      "toPlaceId": "cairo_hotel",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約3.1km。徒歩は41分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_ibn_tulun",
+      "toPlaceId": "cairo_hotel",
+      "mode": "metro",
+      "status": "not_suitable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "どちらも地下鉄の駅から歩ける所だが、近いか、駅までの歩きと乗り換えで歩くかタクシーの方が早いので、ゲームでは地下鉄を置かない。",
+      "sourceRefs": [
+        "eg_cairo_list"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_ibn_tulun",
+      "toPlaceId": "cairo_great_sphinx",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約16.4km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_ibn_tulun",
+      "toPlaceId": "cairo_great_sphinx",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大スフィンクスの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_ibn_tulun",
+      "toPlaceId": "cairo_gem",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約18.3km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_ibn_tulun",
+      "toPlaceId": "cairo_gem",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大エジプト博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_ibn_tulun",
+      "toPlaceId": "cairo_saqqara",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約29.9km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_ibn_tulun",
+      "toPlaceId": "cairo_saqqara",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "サッカラの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_ibn_tulun",
+      "toPlaceId": "cairo_citadel",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約1.9km。徒歩は23分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_ibn_tulun",
+      "toPlaceId": "cairo_citadel",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "シタデルとムハンマド・アリー・モスクの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_ibn_tulun",
+      "toPlaceId": "cairo_islamic_cairo",
+      "mode": "taxi",
+      "status": "not_suitable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "徒歩13分（15分以内）で着くので、ゲームではタクシーを置かない。タクシー自体は走っている。",
+      "sourceRefs": [
+        "eg_cairo_fact"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_ibn_tulun",
+      "toPlaceId": "cairo_islamic_cairo",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "イスラーム地区の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_ibn_tulun",
+      "toPlaceId": "cairo_khan_el_khalili",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約3.4km。徒歩は37分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_ibn_tulun",
+      "toPlaceId": "cairo_khan_el_khalili",
+      "mode": "metro",
+      "status": "not_suitable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "どちらも地下鉄の駅から歩ける所だが、近いか、駅までの歩きと乗り換えで歩くかタクシーの方が早いので、ゲームでは地下鉄を置かない。",
+      "sourceRefs": [
+        "eg_cairo_list"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_ibn_tulun",
+      "toPlaceId": "cairo_coptic_cairo",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約5.1km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_ibn_tulun",
+      "toPlaceId": "cairo_coptic_cairo",
+      "mode": "metro",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "駅まで歩いて22分、2駅（乗り換え0回）、駅から10分。9駅までの運賃で乗れる（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fare",
+        "eg_cairo_list",
+        "eg_cairo_stations",
+        "eg_cairo_metromodel"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_ibn_tulun",
+      "toPlaceId": "cairo_giza_pyramids",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約17.0km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_ibn_tulun",
+      "toPlaceId": "cairo_giza_pyramids",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ギザの三大ピラミッドの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_ibn_tulun",
+      "toPlaceId": "cairo_nile_felucca",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約3.7km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_ibn_tulun",
+      "toPlaceId": "cairo_nile_felucca",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ナイルのファルーカの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_ibn_tulun",
+      "toPlaceId": "cairo_azhar_park",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約5.1km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_ibn_tulun",
+      "toPlaceId": "cairo_azhar_park",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "アズハル公園の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_ibn_tulun",
+      "toPlaceId": "cairo_tower",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約4.5km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_ibn_tulun",
+      "toPlaceId": "cairo_tower",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "カイロタワーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_ibn_tulun",
+      "toPlaceId": "cairo_muizz_street",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約3.8km。徒歩は34分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_ibn_tulun",
+      "toPlaceId": "cairo_muizz_street",
+      "mode": "metro",
+      "status": "not_suitable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "どちらも地下鉄の駅から歩ける所だが、近いか、駅までの歩きと乗り換えで歩くかタクシーの方が早いので、ゲームでは地下鉄を置かない。",
+      "sourceRefs": [
+        "eg_cairo_list"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_ibn_tulun",
+      "toPlaceId": "cairo_nmec",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約4.7km。徒歩は44分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_ibn_tulun",
+      "toPlaceId": "cairo_nmec",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "国立エジプト文明博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_ibn_tulun",
+      "toPlaceId": "cairo_sound_and_light",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約16.3km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_ibn_tulun",
+      "toPlaceId": "cairo_sound_and_light",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ピラミッドの音と光のショーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_ibn_tulun",
+      "toPlaceId": "cairo_egyptian_museum",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約3.8km。徒歩は44分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_ibn_tulun",
+      "toPlaceId": "cairo_egyptian_museum",
+      "mode": "metro",
+      "status": "not_suitable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "どちらも地下鉄の駅から歩ける所だが、近いか、駅までの歩きと乗り換えで歩くかタクシーの方が早いので、ゲームでは地下鉄を置かない。",
+      "sourceRefs": [
+        "eg_cairo_list"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_egyptian_museum",
+      "toPlaceId": "cairo_hotel",
+      "mode": "taxi",
+      "status": "not_suitable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "徒歩12分（15分以内）で着くので、ゲームではタクシーを置かない。タクシー自体は走っている。",
+      "sourceRefs": [
+        "eg_cairo_fact"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_egyptian_museum",
+      "toPlaceId": "cairo_hotel",
+      "mode": "metro",
+      "status": "not_suitable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "どちらも地下鉄の駅から歩ける所だが、近いか、駅までの歩きと乗り換えで歩くかタクシーの方が早いので、ゲームでは地下鉄を置かない。",
+      "sourceRefs": [
+        "eg_cairo_list"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_egyptian_museum",
+      "toPlaceId": "cairo_great_sphinx",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約15.5km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_egyptian_museum",
+      "toPlaceId": "cairo_great_sphinx",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大スフィンクスの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_egyptian_museum",
+      "toPlaceId": "cairo_gem",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約17.2km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_egyptian_museum",
+      "toPlaceId": "cairo_gem",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "大エジプト博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_egyptian_museum",
+      "toPlaceId": "cairo_saqqara",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約29.0km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_egyptian_museum",
+      "toPlaceId": "cairo_saqqara",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "サッカラの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_egyptian_museum",
+      "toPlaceId": "cairo_citadel",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約4.9km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_egyptian_museum",
+      "toPlaceId": "cairo_citadel",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "シタデルとムハンマド・アリー・モスクの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_egyptian_museum",
+      "toPlaceId": "cairo_islamic_cairo",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約4.1km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_egyptian_museum",
+      "toPlaceId": "cairo_islamic_cairo",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "イスラーム地区の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_egyptian_museum",
+      "toPlaceId": "cairo_khan_el_khalili",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約4.5km。徒歩は47分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_egyptian_museum",
+      "toPlaceId": "cairo_khan_el_khalili",
+      "mode": "metro",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "駅まで歩いて9分、3駅（乗り換え1回）、駅から21分。9駅までの運賃で乗れる（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fare",
+        "eg_cairo_list",
+        "eg_cairo_stations",
+        "eg_cairo_metromodel"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_egyptian_museum",
+      "toPlaceId": "cairo_coptic_cairo",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約6.0km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_egyptian_museum",
+      "toPlaceId": "cairo_coptic_cairo",
+      "mode": "metro",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "駅まで歩いて9分、4駅（乗り換え0回）、駅から10分。9駅までの運賃で乗れる（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fare",
+        "eg_cairo_list",
+        "eg_cairo_stations",
+        "eg_cairo_metromodel"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_egyptian_museum",
+      "toPlaceId": "cairo_giza_pyramids",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約16.1km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_egyptian_museum",
+      "toPlaceId": "cairo_giza_pyramids",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ギザの三大ピラミッドの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_egyptian_museum",
+      "toPlaceId": "cairo_nile_felucca",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約1.8km。徒歩は30分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_egyptian_museum",
+      "toPlaceId": "cairo_nile_felucca",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ナイルのファルーカの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_egyptian_museum",
+      "toPlaceId": "cairo_azhar_park",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約5.5km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_egyptian_museum",
+      "toPlaceId": "cairo_azhar_park",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "アズハル公園の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_egyptian_museum",
+      "toPlaceId": "cairo_tower",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約2.0km。徒歩は27分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_egyptian_museum",
+      "toPlaceId": "cairo_tower",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "カイロタワーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_egyptian_museum",
+      "toPlaceId": "cairo_muizz_street",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約6.1km。徒歩は44分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_egyptian_museum",
+      "toPlaceId": "cairo_muizz_street",
+      "mode": "metro",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "駅まで歩いて9分、3駅（乗り換え1回）、駅から20分。9駅までの運賃で乗れる（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fare",
+        "eg_cairo_list",
+        "eg_cairo_stations",
+        "eg_cairo_metromodel"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_egyptian_museum",
+      "toPlaceId": "cairo_nmec",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約7.9km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_egyptian_museum",
+      "toPlaceId": "cairo_nmec",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "国立エジプト文明博物館の近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_egyptian_museum",
+      "toPlaceId": "cairo_sound_and_light",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約15.4km。徒歩の経路はない（遠い）なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_egyptian_museum",
+      "toPlaceId": "cairo_sound_and_light",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "ピラミッドの音と光のショーの近くに地下鉄の駅がない（ギザ・大エジプト博物館に駅を置く4号線は工事中）。",
+      "sourceRefs": [
+        "eg_cairo_list",
+        "eg_cairo_stations"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_egyptian_museum",
+      "toPlaceId": "cairo_ibn_tulun",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "車の道で約3.8km。徒歩は44分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_cairo_fact",
+        "eg_cairo_car",
+        "eg_cairo_model"
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_egyptian_museum",
+      "toPlaceId": "cairo_ibn_tulun",
+      "mode": "metro",
+      "status": "not_suitable",
+      "checkedAt": "2026-11-29",
+      "reasonJa": "どちらも地下鉄の駅から歩ける所だが、近いか、駅までの歩きと乗り換えで歩くかタクシーの方が早いので、ゲームでは地下鉄を置かない。",
+      "sourceRefs": [
+        "eg_cairo_list"
+      ]
+    }
+  ]
+}

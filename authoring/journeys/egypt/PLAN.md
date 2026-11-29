@@ -42,3 +42,56 @@
 ## まだ確かめていないこと
 
 - 入場料・営業時間・休みの日、大エジプト博物館の展示の今の様子、夢の碑文の話の出典。どれも記憶からの案で、観光地を選ぶ段階（手引きの手順2）で調べ直す。
+
+## 骨組みの決定（2026-11-29、調査の後）
+
+調査：`research/egypt-cairo-20261129/`・`research/egypt-luxor-transport-20261129/`・`research/egypt-culture-story-20261129/`・`research/egypt-photos-20261129/`。
+
+- 旅行編ID `egypt`、IDの接頭辞 `eg`。都市 `cairo`（カイロ・ギザ、旅の始まりと終わり。`roundTripCityId: "luxor"`）と `luxor`（ルクソール）。
+- 物語：案2「夢の碑文と、砂の下の階段」（`research/egypt-culture-story-20261129/README.md` の B）。暮らしの材料（時計とオベリスク、香水屋・カフェ・船頭など）はデートと道中交流に入れて補う。
+- 乗り物：タクシー（`taxi`、`kind: car`）と地下鉄（`metro`、`kind: rail`）。地下鉄はカイロだけ。ルクソールは徒歩とタクシー（ナイルの渡しは徒歩の経路に含める）。
+- 通貨：エジプト・ポンド（`EGP`）。
+- 宿：カイロはダウンタウンのナイル近くの架空の宿 `cairo_hotel`、ルクソールは東岸のナイル河岸の架空の宿 `luxor_hotel`。
+- 都市の間：寝台列車（カイロの上エジプト駅かギザ⇄ルクソール）。夜に出て朝に着く。運賃と場面は出発の時点（`# at: depart <都市>`）で書く。
+
+### 地点と役目
+
+ID は地点＝観光地。出来事は `eg_<都市>_main_<地点の後ろ>`・`eg_<都市>_date_<…>`・`eg_<都市>_finale`。バトルは出来事のIDに `_battle`、クイズは `_quiz`、場所のファイルは `stories/places/eg_<地点>.ink`（例 `eg_cairo_citadel.ink`）。
+
+| 都市 | 役目 | 地点ID |
+| --- | --- | --- |
+| カイロ | 本筋（通常のクイズ3問）7 | `cairo_great_sphinx`・`cairo_gem`・`cairo_saqqara`・`cairo_citadel`・`cairo_islamic_cairo`・`cairo_khan_el_khalili`・`cairo_coptic_cairo` |
+| カイロ | フィナーレ（5問） | `cairo_giza_pyramids`（`eg_cairo_finale`。地図に出る条件にルクソールのクリアを入れる） |
+| カイロ | デート6 | `cairo_nile_felucca`・`cairo_azhar_park`・`cairo_tower`・`cairo_muizz_street`・`cairo_nmec`・`cairo_sound_and_light` |
+| カイロ | 推理クイズ・道中交流の場所 | `cairo_ibn_tulun`・`cairo_egyptian_museum` |
+| カイロ | 日帰りツアー（`access: tour`） | `cairo_dahshur`・`cairo_memphis` |
+| ルクソール | 本筋2 | `luxor_karnak`・`luxor_valley_of_kings` |
+| ルクソール | フィナーレ（5問） | `luxor_temple`（`eg_luxor_finale`） |
+| ルクソール | デート3 | `luxor_hatshepsut`・`luxor_memnon`・`luxor_balloon` |
+
+- 件数：カイロ 本筋7・デート6、ルクソール 本筋2・デート3（`manifest.json` の `cities` の行に書く）。告白などの特別なデートは数えない。
+- 推理クイズB（王家の谷の呪いの作家）など、上の表にない場面の置き場所は物語の設計で決める。
+
+## 今の状態（2026-11-29 の作業の終わり）
+
+台本・クイズ・都市データ・周り（旅の図鑑・旅のことば・地点のひと言）まで本番の場所にある。2026-11-29 に公開した（`status: "available"`、都市は `complete`）。
+
+- 台本：場所のファイル32本ほど（`content/journeys/egypt/stories/places/`）。書いた担当の記録は `drafts/writers/`、編集の記録は `drafts/editors/`。
+- クイズ：14本（カイロの本筋8・フィナーレ・推理クイズB・C、ルクソールの本筋2・フィナーレ）。下書きと記録は `drafts/quizzes/`・`drafts/quizzes-luxor/`。
+- 件数：カイロ 本筋8（ダハシュールはツアーの見学）・デート6、ルクソール 本筋2・デート3。告白と彼女の返事のデートはカイロ。
+- 決めたこと：
+  - 寝台列車の運賃は出発の場面で選んで払う。どの運賃も払えないときだけ、払わずに乗れる選択肢が出る。
+  - 熱気球のデートは前の夜に宿で始まり、夜明けは地の文で書く（上の帯の時計とずれるのは認めた）。
+  - 推理クイズBはタハリールのエジプト考古学博物館、Cはイブン・トゥールーン。
+  - ツアーの見学はクイズのあるエピソードでないと開けないので、ダハシュールを本筋にし、メンフィスは車の区間で語る。
+  - 寝台車の乗務員のノックは「二回。三回は急ぎの用」。
+  - 宿の絵はがきの英文がスフィンクスの1問目の答えに触れるのは、物語の芯の品物なので残した。
+- 確かめたこと：`content:build`（注意3件。毎回流れる出発の場面と、絵のない人物を舞台から下ろす札2件）、予算のテスト（`tests/journeys/egypt/budget.test.ts`）、探索テスト（一時的に公開にした写しで。エジプト編の道で保存の食い違い・進めなくなる所はなかった。カイロのフィナーレまでの通し遊びは、手順を決めた確かめでクリアまで届いた）。
+
+## 公開の前に残っていること
+
+- 絵：人物の立ち絵、エジプトの服（今の服のお店はインド編の衣装を仮に借りている）、アルバムの絵（`# photo:` はまだ付けていない）、SNS の絵。依頼書は `art-requests/`。
+- SNS の投稿は下書き（`drafts/posts/`）。絵が届いてから `stories/posts/` に置く。
+- 声：依頼書は `voice/`。届いたら `voice:tag`。
+- 出典：Wikipedia だけの所、記事の住所でなくサイトの入口の住所にした所（`drafts/DATA_REPORT.md`）、要出典の言い伝え（ガイヤー・アンダーソンの家など）を、公開の前に確かめ直す。開始資金 EGP 75,000（公開のときに 60,000 から上げた。寝台列車の往復が1回で EGP 16,000〜32,000 かかるため）と運賃・入場料は、バランス調整（手順21）で決め直す。
+- 2026-11-29 に公開した（`journey:release -- --apply`）。探索テストの手数を2,400にし、行き来の出発の重みを変えた（docs/10）。

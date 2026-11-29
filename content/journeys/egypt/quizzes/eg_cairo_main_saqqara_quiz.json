@@ -1,0 +1,513 @@
+{
+  "schemaVersion": 1,
+  "id": "eg_cairo_main_saqqara_quiz",
+  "landmarkId": "cairo_saqqara",
+  "englishLevel": "B1",
+  "questions": [
+    {
+      "id": "eg_cairo_saqqara_real_imhotep",
+      "questionEn": "'Tourists keep asking me where the movie villain Imhotep is buried,' the student sighs. Who was the real Imhotep?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "Djoser's minister, who most scholars think designed this pyramid."
+        },
+        {
+          "id": "B",
+          "textEn": "A doctor who wrote the first book of medicine and was later made king."
+        },
+        {
+          "id": "C",
+          "textEn": "A priest who cursed the tomb robbers and was buried alive as punishment."
+        }
+      ],
+      "correctOptionId": "A",
+      "vocabularyJa": [
+        {
+          "word": "villain",
+          "meaning": "悪役"
+        },
+        {
+          "word": "Imhotep",
+          "meaning": "イムホテプ"
+        },
+        {
+          "word": "sighs",
+          "meaning": "ため息をつく"
+        },
+        {
+          "word": "minister",
+          "meaning": "大臣"
+        },
+        {
+          "word": "scholars",
+          "meaning": "学者たち"
+        },
+        {
+          "word": "cursed",
+          "meaning": "呪った"
+        },
+        {
+          "word": "Djoser's",
+          "meaning": "ジェセル王の"
+        },
+        {
+          "word": "punishment",
+          "meaning": "罰"
+        }
+      ],
+      "hintJa": "後の時代、彼は医の神としてまつられた。でも、本人が医者だった証拠は？ この階段ピラミッドの前で考えてみて。",
+      "correctExplanationJa": "イムホテプはジェセル王の大臣（宰相）で、多くの学者がこの階段ピラミッドの設計者と考えています（像の台座の称号と、「石で建てることを発明した」という後の伝えが根拠）。死後に少しずつ神としてまつられ、医の神アスクレピオスと同じだと見なされましたが、本人が医者だった証拠はありません。映画の悪役の名は、石で建てることを始めた人の名でした。",
+      "incorrectExplanationJa": "本物のイムホテプは、ジェセル王の大臣で、この階段ピラミッドを設計したと多くの学者が考える人です。のちに医の神としてまつられましたが、医者だった証拠はなく、呪いをかけた神官でもありません。",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Imhotep",
+          "url": "https://en.wikipedia.org/wiki/Imhotep",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ジェセル王の宰相。死後に神格化され、医の神としてアスクレピオスと同一視された。1932年の映画『The Mummy』と1999年のリメイクなどの悪役が同じ名。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Imhotep",
+          "url": "https://en.wikipedia.org/wiki/Imhotep",
+          "checkedAt": "2026-11-29",
+          "claimType": "interpretation",
+          "claimJa": "イムホテプ自身が医者だった証拠はない、とするジェームズ・P・アレンの見方（原文「ironically, there is no evidence that Imhotep himself was a physician」）。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Pyramid of Djoser",
+          "url": "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+          "checkedAt": "2026-11-29",
+          "claimType": "interpretation",
+          "claimJa": "多くの学者がイムホテプを設計者とする根拠は、像の台座の称号と、マネトの「石で建てることを発明した」という言葉。"
+        }
+      ],
+      "difficulty": "medium",
+      "levels": {
+        "A2": {
+          "questionEn": "'People always ask me where the movie bad guy Imhotep is,' the student says. Who was the real Imhotep?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "King Djoser's officer. Many think he planned this pyramid."
+            },
+            {
+              "id": "B",
+              "textEn": "A doctor who wrote the first medicine book and then became king."
+            },
+            {
+              "id": "C",
+              "textEn": "A priest who cursed thieves and then was buried alive for it."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "bad guy",
+              "meaning": "悪役"
+            },
+            {
+              "word": "Imhotep",
+              "meaning": "イムホテプ"
+            },
+            {
+              "word": "officer",
+              "meaning": "役人"
+            },
+            {
+              "word": "planned",
+              "meaning": "設計した"
+            },
+            {
+              "word": "cursed",
+              "meaning": "呪った"
+            },
+            {
+              "word": "thieves",
+              "meaning": "泥棒たち"
+            },
+            {
+              "word": "Djoser's",
+              "meaning": "ジェセル王の"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "'Visitors constantly ask where the film villain Imhotep lies,' the student sighs. Who was the historical Imhotep?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "Djoser's vizier, widely credited with designing this step pyramid."
+            },
+            {
+              "id": "B",
+              "textEn": "A physician who authored the first medical text and was later crowned."
+            },
+            {
+              "id": "C",
+              "textEn": "A priest entombed alive as punishment for cursing the tomb robbers."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "constantly",
+              "meaning": "絶えず"
+            },
+            {
+              "word": "villain",
+              "meaning": "悪役"
+            },
+            {
+              "word": "Imhotep",
+              "meaning": "イムホテプ"
+            },
+            {
+              "word": "historical",
+              "meaning": "歴史上の"
+            },
+            {
+              "word": "credited with",
+              "meaning": "〜の功績があるとされる"
+            },
+            {
+              "word": "physician",
+              "meaning": "医者"
+            },
+            {
+              "word": "crowned",
+              "meaning": "王位に就いた"
+            },
+            {
+              "word": "entombed",
+              "meaning": "葬られた、閉じ込められた"
+            },
+            {
+              "word": "Djoser's",
+              "meaning": "ジェセル王の"
+            },
+            {
+              "word": "vizier",
+              "meaning": "宰相"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eg_cairo_saqqara_dummy_chapels",
+      "questionEn": "'There are doors carved on these chapels, but you can't go inside,' he says. Why were they built?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "As shops where visiting families bought gifts for the king."
+        },
+        {
+          "id": "B",
+          "textEn": "As a stage for the dead king's festival of renewal, forever."
+        },
+        {
+          "id": "C",
+          "textEn": "As homes for the workers' families while the pyramid was built."
+        }
+      ],
+      "correctOptionId": "B",
+      "vocabularyJa": [
+        {
+          "word": "carved",
+          "meaning": "彫られた"
+        },
+        {
+          "word": "chapels",
+          "meaning": "礼拝堂"
+        },
+        {
+          "word": "stage",
+          "meaning": "舞台"
+        },
+        {
+          "word": "festival",
+          "meaning": "祭り"
+        },
+        {
+          "word": "renewal",
+          "meaning": "再生、若返り"
+        }
+      ],
+      "hintJa": "扉は彫ってあるのに、中には何もない。生きている人のための建物ではないとしたら？",
+      "correctExplanationJa": "中庭の礼拝堂の多くは、中身のない見せかけの建物です。王が長く治めたときに行う若返りの祭り（ヘブ・セド）を、死んだ後もあの世で行うための舞台だったと考えられています。南の墓では、いちばん腕のよい青いタイルの装飾が、いちばん暗くて誰も入らない場所にありました。生きている人に見せるためではなかったのです。",
+      "incorrectExplanationJa": "店でも、働き手の家でもありません。多くは中身のない見せかけの建物で、死んだ王があの世で若返りの祭り（ヘブ・セド）を行うための舞台だったと考えられています。",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Pyramid of Djoser",
+          "url": "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+          "checkedAt": "2026-11-29",
+          "claimType": "interpretation",
+          "claimJa": "ヘブ・セドの中庭の礼拝堂の多くは「dummy buildings」で、王があの世で祭りを行うための場。南の墓のファイアンスの装飾は、最も暗く入れない場所に置かれ、生者のためではなかった。"
+        }
+      ],
+      "difficulty": "medium",
+      "levels": {
+        "A2": {
+          "questionEn": "'These little buildings have doors, but you can't go in,' he says. Why did people build them?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "As shops for people who brought gifts to the king."
+            },
+            {
+              "id": "B",
+              "textEn": "So the dead king could have his festival there forever."
+            },
+            {
+              "id": "C",
+              "textEn": "As houses for the workers' families during the work."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "festival",
+              "meaning": "祭り"
+            },
+            {
+              "word": "forever",
+              "meaning": "永遠に"
+            },
+            {
+              "word": "workers",
+              "meaning": "働き手"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "'These chapels bear carved doors, yet none can be entered,' he observes. What was their purpose?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "Shops where pilgrims purchased offerings for the king."
+            },
+            {
+              "id": "B",
+              "textEn": "A stage for the dead king's renewal festival, for eternity."
+            },
+            {
+              "id": "C",
+              "textEn": "Lodgings for the builders' families during construction."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "bear",
+              "meaning": "（印・模様を）持つ"
+            },
+            {
+              "word": "observes",
+              "meaning": "述べる"
+            },
+            {
+              "word": "purpose",
+              "meaning": "目的"
+            },
+            {
+              "word": "pilgrims",
+              "meaning": "巡礼者"
+            },
+            {
+              "word": "offerings",
+              "meaning": "供え物"
+            },
+            {
+              "word": "eternity",
+              "meaning": "永遠"
+            },
+            {
+              "word": "lodgings",
+              "meaning": "宿、住まい"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eg_cairo_saqqara_curse_for_priests",
+      "questionEn": "'Real curse texts are here at Saqqara, not in Tutankhamun's tomb,' he says. Who do experts think these old curses were mainly for?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "Tomb robbers, warning them that they would die very soon."
+        },
+        {
+          "id": "B",
+          "textEn": "The king's enemies, so that they could never rest in peace."
+        },
+        {
+          "id": "C",
+          "textEn": "The tomb's priests, telling them to keep it clean and pure."
+        }
+      ],
+      "correctOptionId": "C",
+      "vocabularyJa": [
+        {
+          "word": "curse",
+          "meaning": "呪い"
+        },
+        {
+          "word": "texts",
+          "meaning": "文"
+        },
+        {
+          "word": "Saqqara",
+          "meaning": "サッカラ"
+        },
+        {
+          "word": "Tutankhamun",
+          "meaning": "ツタンカーメン"
+        },
+        {
+          "word": "experts",
+          "meaning": "専門家"
+        },
+        {
+          "word": "mainly",
+          "meaning": "主に"
+        },
+        {
+          "word": "rest in peace",
+          "meaning": "安らかに眠る"
+        },
+        {
+          "word": "pure",
+          "meaning": "清らかな"
+        }
+      ],
+      "hintJa": "泥棒への脅しなら、もっと目立つ所に書きそう。墓をいちばんよく出入りしたのは、誰？",
+      "correctExplanationJa": "本物の墓の呪いの文はごくまれで、多くは古王国時代の私人の墓にあります。サッカラのケンティカ・イケヒの墓の文もその一つ。泥棒への警告というより、墓を世話する神官（カーの神官）に向けて、墓を大切に守り、清らかに保てと求めたものらしい、と考えられています。ツタンカーメンの墓には、呪いの文は彫られていませんでした。",
+      "incorrectExplanationJa": "古い墓の呪いの文は、泥棒や王の敵より、墓を世話する神官に向けて、墓を守り清らかに保てと求めたものらしい、と考えられています。サッカラのケンティカ・イケヒの墓の文がその例です。",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Curse of the pharaohs",
+          "url": "https://en.wikipedia.org/wiki/Curse_of_the_pharaohs",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "本物の墓の呪いの文はごくまれで、古王国時代の私人の墓に多い。サッカラのケンティカ・イケヒのマスタバの例。ツタンカーメンの墓に呪いの文は彫られていなかった。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Curse of the pharaohs",
+          "url": "https://en.wikipedia.org/wiki/Curse_of_the_pharaohs",
+          "checkedAt": "2026-11-29",
+          "claimType": "interpretation",
+          "claimJa": "それらの呪いは、泥棒への警告というより、墓を大切に守り儀礼の清らかさを保つよう、カーの神官に向けたものらしい（「These appear to be directed towards the ka priests」）。"
+        }
+      ],
+      "difficulty": "hard",
+      "levels": {
+        "A2": {
+          "questionEn": "'The real curse words are here, not in Tutankhamun's tomb,' he says. Who do experts think they were for?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "Thieves. The words said thieves would die soon."
+            },
+            {
+              "id": "B",
+              "textEn": "The king's enemies, so they could never rest."
+            },
+            {
+              "id": "C",
+              "textEn": "The tomb's priests. They had to keep it pure."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "curse",
+              "meaning": "呪い"
+            },
+            {
+              "word": "Tutankhamun",
+              "meaning": "ツタンカーメン"
+            },
+            {
+              "word": "experts",
+              "meaning": "専門家"
+            },
+            {
+              "word": "thieves",
+              "meaning": "泥棒たち"
+            },
+            {
+              "word": "pure",
+              "meaning": "清らかな"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "'Genuine tomb curses are found here at Saqqara, not in Tutankhamun's tomb,' he notes. To whom do scholars believe they were chiefly addressed?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "Tomb robbers, warning them of a swift and certain death."
+            },
+            {
+              "id": "B",
+              "textEn": "The king's foes, denying them peace in the afterlife."
+            },
+            {
+              "id": "C",
+              "textEn": "The tomb's priests, charged with keeping it ritually pure."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "genuine",
+              "meaning": "本物の"
+            },
+            {
+              "word": "curses",
+              "meaning": "呪い"
+            },
+            {
+              "word": "Saqqara",
+              "meaning": "サッカラ"
+            },
+            {
+              "word": "Tutankhamun",
+              "meaning": "ツタンカーメン"
+            },
+            {
+              "word": "chiefly",
+              "meaning": "主に"
+            },
+            {
+              "word": "addressed",
+              "meaning": "宛てられた"
+            },
+            {
+              "word": "swift",
+              "meaning": "すみやかな"
+            },
+            {
+              "word": "foes",
+              "meaning": "敵"
+            },
+            {
+              "word": "afterlife",
+              "meaning": "あの世"
+            },
+            {
+              "word": "charged with",
+              "meaning": "〜を任された"
+            },
+            {
+              "word": "ritually",
+              "meaning": "儀礼のうえで"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

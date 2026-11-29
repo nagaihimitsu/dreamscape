@@ -1,0 +1,453 @@
+{
+  "schemaVersion": 1,
+  "id": "eg_luxor_main_karnak_quiz",
+  "landmarkId": "luxor_karnak",
+  "englishLevel": "B1",
+  "questions": [
+    {
+      "id": "eg_luxor_karnak_scarab_walk",
+      "questionEn": "'Now walk around the scarab seven times, and do not say your wish,' says Abdu. Is this custom as old as the stone scarab?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "Yes. Priests in the time of the pharaohs walked around it seven times before every festival."
+        },
+        {
+          "id": "B",
+          "textEn": "No. The custom is modern, but the statue is a real one from the time of Amenhotep III."
+        },
+        {
+          "id": "C",
+          "textEn": "No. Both the custom and the statue were made for visitors in the twentieth century."
+        }
+      ],
+      "correctOptionId": "B",
+      "vocabularyJa": [
+        {
+          "word": "walk around",
+          "meaning": "〜のまわりを歩く"
+        },
+        {
+          "word": "scarab",
+          "meaning": "スカラベ（フンコロガシ。その形の像）"
+        },
+        {
+          "word": "custom",
+          "meaning": "習わし"
+        },
+        {
+          "word": "pharaohs",
+          "meaning": "ファラオ（古代エジプトの王）"
+        },
+        {
+          "word": "modern",
+          "meaning": "新しい、近代の"
+        }
+      ],
+      "hintJa": "「古い物」と「古い習わし」は、いつも同じ年齢とは限らない。",
+      "correctExplanationJa": "7回まわって願う習わしは新しいものだと、ルクソールの観光案内のサイトは書いています。一方、像は本物の古代の物で、台座にはケプリ神に捧げ物をする、ひざまずいたアメンヘテプ3世が彫られています。もとは西岸の王の葬祭殿にあり、のちに（おそらくタハルカ王の時代に）聖なる池のそばへ移されました。三千年前の像のまわりで、今の人が自分の願いを重ねています。",
+      "incorrectExplanationJa": "観光案内のサイトは、この習わしを新しいものだと書いています。ただし像のほうは本物で、アメンヘテプ3世の時代に作られ、西岸の葬祭殿から運ばれてきた物です。",
+      "sources": [
+        {
+          "publisher": "exploreluxor.org",
+          "title": "The Sacred Lake of Karnak",
+          "url": "https://exploreluxor.org/the-sacred-lake-of-karnak",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "像のまわりを願いごとをしながら7回歩く習わしは新しい（\"The tradition of walking around it seven times while making a wish is modern.\"）。今もよく見られる。観光案内のサイトで、公的な資料ではない。"
+        },
+        {
+          "publisher": "UC Santa Cruz, Digital Karnak",
+          "title": "Scarab of Amenhotep III",
+          "url": "https://digitalkarnak.ucsc.edu/Scarab-of-Amenhotep-III",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "台座の浮彫は、ひざまずいたアメンヘテプ3世が、低い玉座に座るケプリ神に捧げ物をする場面。もとは西岸のアメンヘテプ3世の葬祭殿にあり、のちに（おそらくタハルカ、前690〜664年）聖なる池の北西の角の近くへ移された。"
+        }
+      ],
+      "difficulty": "easy",
+      "levels": {
+        "A2": {
+          "questionEn": "Abdu says, 'Walk around the scarab seven times. Do not say your wish.' Is this custom as old as the stone scarab?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "Yes. Long ago, priests walked around it seven times before every festival."
+            },
+            {
+              "id": "B",
+              "textEn": "No. The custom is new, but the statue is really old. It is from the time of Amenhotep III."
+            },
+            {
+              "id": "C",
+              "textEn": "No. People made the custom and the statue for visitors about a hundred years ago."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "walk around",
+              "meaning": "〜のまわりを歩く"
+            },
+            {
+              "word": "wish",
+              "meaning": "願いごと"
+            },
+            {
+              "word": "custom",
+              "meaning": "習わし"
+            },
+            {
+              "word": "priests",
+              "meaning": "神官"
+            },
+            {
+              "word": "visitors",
+              "meaning": "訪れる人"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "'Circle the scarab seven times, and keep your wish to yourself,' Abdu instructs. Does this custom date back as far as the stone scarab itself?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "Yes. Priests in the age of the pharaohs circled it seven times ahead of every festival."
+            },
+            {
+              "id": "B",
+              "textEn": "No. The custom is a modern one, though the statue is a genuine relic from the reign of Amenhotep III."
+            },
+            {
+              "id": "C",
+              "textEn": "No. Both the custom and the statue were created for visitors in the twentieth century."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "circle",
+              "meaning": "〜のまわりを回る"
+            },
+            {
+              "word": "keep ... to yourself",
+              "meaning": "〜を胸にしまっておく"
+            },
+            {
+              "word": "date back",
+              "meaning": "（起源が）さかのぼる"
+            },
+            {
+              "word": "genuine",
+              "meaning": "本物の"
+            },
+            {
+              "word": "relic",
+              "meaning": "遺物"
+            },
+            {
+              "word": "reign",
+              "meaning": "治世"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eg_luxor_karnak_hatshepsut_obelisk",
+      "questionEn": "Abdu lowers his voice. 'They say the next king tried to wipe out the queen's memory.' Then why is Queen Hatshepsut's tall obelisk still standing?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "It was never pulled down. Its lower part ended up inside the stone of a later gate, and Thutmose III added his own words to it."
+        },
+        {
+          "id": "B",
+          "textEn": "The queen's priests buried it deep in the sand, and it was dug out again only after the king died."
+        },
+        {
+          "id": "C",
+          "textEn": "It fell down long ago, and archaeologists stood it up again in the twentieth century."
+        }
+      ],
+      "correctOptionId": "A",
+      "vocabularyJa": [
+        {
+          "word": "lowers his voice",
+          "meaning": "声をひそめる"
+        },
+        {
+          "word": "wipe out",
+          "meaning": "消し去る"
+        },
+        {
+          "word": "memory",
+          "meaning": "記憶、名残"
+        },
+        {
+          "word": "obelisk",
+          "meaning": "オベリスク（石の記念柱）"
+        },
+        {
+          "word": "pulled down",
+          "meaning": "引き倒された"
+        },
+        {
+          "word": "gate",
+          "meaning": "門"
+        }
+      ],
+      "hintJa": "「消す」には、倒す以外のやり方もある。オベリスクの足もとは、どうなっている？",
+      "correctExplanationJa": "トトメス3世はオベリスクを倒さず、新しい門を建てて、その石の柱の中に足もとを包み込みました。見えている上の部分には、女王の文の横に自分の文を書き足しています。なぜそうしたのかは分かっていません。新しい研究には、囲ったのは女王自身だったかもしれない、という仮説もあります。消すつもりが、守ることになったのかもしれません。",
+      "incorrectExplanationJa": "このオベリスクは倒されていません。足もとが後の門の石の柱に包まれ、上の部分にトトメス3世の文が足されました。倒れたのは対になるもう1本で、その先の部分は聖なる池の近くに置かれています。",
+      "sources": [
+        {
+          "publisher": "UC Santa Cruz, Digital Karnak",
+          "title": "Obelisks of Wadjet Hall",
+          "url": "https://digitalkarnak.ucsc.edu/?p=3882",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "トトメス3世が広間の中に新しい門を立て、オベリスクの足もとを門の石の柱の中に包んだ。見えている部分に、女王の文の横へ新しい文を足した。南のオベリスクは倒れ、その上の部分は聖なる池の近くに展示されている。"
+        },
+        {
+          "publisher": "UC Santa Cruz, Digital Karnak",
+          "title": "Obelisks of Wadjet Hall",
+          "url": "https://digitalkarnak.ucsc.edu/?p=3882",
+          "checkedAt": "2026-11-29",
+          "claimType": "interpretation",
+          "claimJa": "ワジェトの広間の年代の新しい分析は、女王自身がオベリスクを囲ったかもしれないという仮説を出している（誰が・なぜ囲ったかは説が分かれる）。"
+        }
+      ],
+      "difficulty": "medium",
+      "levels": {
+        "A2": {
+          "questionEn": "Abdu speaks quietly. 'People say the next king tried to wipe out the queen's name.' So why is Queen Hatshepsut's tall obelisk still standing?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "Nobody pulled it down. Its lower part ended up inside the stone of a newer gate, and Thutmose III added his own words to it."
+            },
+            {
+              "id": "B",
+              "textEn": "The queen's priests hid it under the sand. People dug it out after the king died."
+            },
+            {
+              "id": "C",
+              "textEn": "It fell down long ago. People stood it up again about a hundred years ago."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "quietly",
+              "meaning": "小声で"
+            },
+            {
+              "word": "wipe out",
+              "meaning": "消し去る"
+            },
+            {
+              "word": "obelisk",
+              "meaning": "オベリスク（石の記念柱）"
+            },
+            {
+              "word": "pulled down",
+              "meaning": "引き倒した"
+            },
+            {
+              "word": "gate",
+              "meaning": "門"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "Abdu drops his voice. 'They say the king who came after her set out to erase the queen's memory.' Why, then, does Queen Hatshepsut's towering obelisk still stand?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "It was never toppled. Its base ended up encased in the masonry of a later gateway, and Thutmose III had his own inscription added to it."
+            },
+            {
+              "id": "B",
+              "textEn": "The queen's priests concealed it beneath the sand, and it was only uncovered after the king's death."
+            },
+            {
+              "id": "C",
+              "textEn": "It collapsed long ago and was re-erected during the twentieth century."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "set out to",
+              "meaning": "〜しようとした"
+            },
+            {
+              "word": "erase",
+              "meaning": "消す"
+            },
+            {
+              "word": "towering",
+              "meaning": "そびえ立つ"
+            },
+            {
+              "word": "toppled",
+              "meaning": "倒された"
+            },
+            {
+              "word": "encased",
+              "meaning": "包み込まれた"
+            },
+            {
+              "word": "masonry",
+              "meaning": "石組み"
+            },
+            {
+              "word": "inscription",
+              "meaning": "碑文"
+            },
+            {
+              "word": "re-erected",
+              "meaning": "立て直された"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eg_luxor_karnak_cachette",
+      "questionEn": "Abdu points to a wide, empty courtyard. 'Here you see nothing,' he says. What was found under this ground in 1903?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "A secret room filled with gold for the king's life after death."
+        },
+        {
+          "id": "B",
+          "textEn": "The tomb of a high priest, still closed, with his whole family."
+        },
+        {
+          "id": "C",
+          "textEn": "More than 700 stone statues and about 17,000 objects made of bronze."
+        }
+      ],
+      "correctOptionId": "C",
+      "vocabularyJa": [
+        {
+          "word": "courtyard",
+          "meaning": "中庭"
+        },
+        {
+          "word": "secret",
+          "meaning": "秘密の"
+        },
+        {
+          "word": "high priest",
+          "meaning": "大神官"
+        },
+        {
+          "word": "statues",
+          "meaning": "像"
+        },
+        {
+          "word": "bronze",
+          "meaning": "青銅"
+        }
+      ],
+      "hintJa": "この中庭の発掘は、1903年から1907年まで続いた。一つの部屋や一つの墓なら、そんなにかかるだろうか。",
+      "correctExplanationJa": "1903年、フランスのルグランが第7塔門の前の中庭で、石の像を700体あまり、青銅の物を1万7千ほど掘り出しました。新王国からプトレマイオス朝の終わりまでの、神官たちを表す像です。作業は1907年まで続き、像の多くはカイロの博物館へ運ばれました。出土品の一覧を書いた発掘日誌は、今も見つかっていません。何もないように見える広場の下に、いちばんたくさんの物が眠っていたのです。",
+      "incorrectExplanationJa": "中庭の下から出たのは、石の像700体あまりと青銅の物1万7千ほどでした。神官たちを表す像で、のちに「カルナックの隠し場所」と呼ばれます。",
+      "sources": [
+        {
+          "publisher": "Institut français d'archéologie orientale (IFAO)",
+          "title": "Cachette de Karnak — introduction",
+          "url": "https://www.ifao.egnet.net/bases/cachette/about",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルグランが1903年に第7塔門の前の中庭の北西の部分で見つけた。石の像700体超、青銅1万7千などが出た。作業は1907年まで。像の多くはカイロの博物館へ。像は新王国からプトレマイオス朝の終わりまでのもので神官を表す。出土品の一覧を含む発掘日誌は見つかっていない。"
+        }
+      ],
+      "difficulty": "medium",
+      "levels": {
+        "A2": {
+          "questionEn": "Abdu points to a big, empty courtyard. 'You see nothing here,' he says. What did people find under this ground in 1903?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "A secret room full of gold for the king's life after death."
+            },
+            {
+              "id": "B",
+              "textEn": "The closed tomb of a high priest and his whole family."
+            },
+            {
+              "id": "C",
+              "textEn": "More than 700 stone statues and about 17,000 bronze things."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "courtyard",
+              "meaning": "中庭"
+            },
+            {
+              "word": "secret",
+              "meaning": "秘密の"
+            },
+            {
+              "word": "tomb",
+              "meaning": "墓"
+            },
+            {
+              "word": "statues",
+              "meaning": "像"
+            },
+            {
+              "word": "bronze",
+              "meaning": "青銅"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "Gesturing at a broad, empty courtyard, Abdu remarks, 'There is nothing to see here.' What lay beneath this ground when it was dug in 1903?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "A concealed chamber packed with gold for the king's afterlife."
+            },
+            {
+              "id": "B",
+              "textEn": "A high priest's sealed tomb, together with his entire family."
+            },
+            {
+              "id": "C",
+              "textEn": "Over 700 stone statues and roughly 17,000 bronze objects."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "gesturing at",
+              "meaning": "〜を身ぶりで示して"
+            },
+            {
+              "word": "remarks",
+              "meaning": "言う、述べる"
+            },
+            {
+              "word": "beneath",
+              "meaning": "〜の下に"
+            },
+            {
+              "word": "concealed chamber",
+              "meaning": "隠された部屋"
+            },
+            {
+              "word": "afterlife",
+              "meaning": "死後の世界"
+            },
+            {
+              "word": "sealed",
+              "meaning": "封印された"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

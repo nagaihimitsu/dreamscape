@@ -1,0 +1,1613 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "id": "eg_img_cairo_great_sphinx",
+      "path": "assets/tourism/egypt/cairo_great_sphinx.webp",
+      "width": 1920,
+      "height": 1453,
+      "altJa": "大スフィンクスの顔を正面から見る。鼻が欠けている。後ろにカフラー王のピラミッドがそびえる。",
+      "isPlaceholder": false,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Sphinx_and_Pyramid_of_Khafre.jpg",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "creditJa": "写真：kallerna／Wikimedia Commons／CC BY-SA 4.0",
+      "modificationJa": "Wikimedia Commons配信の1920×1453px縮小版を使用。元画像は2900×2195px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 4.0で提供します。さらに同じ寸法のままWebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "id": "eg_img_cairo_gem",
+      "path": "assets/tourism/egypt/cairo_gem.webp",
+      "width": 1920,
+      "height": 1440,
+      "altJa": "大エジプト博物館の正面。三角の模様の大きな壁と、入口の長い屋根。手前を来館者が歩いている。",
+      "isPlaceholder": false,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grand_Egyptian_Museum_Facade.jpg",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "creditJa": "写真：Slyronit／Wikimedia Commons／CC BY-SA 4.0",
+      "modificationJa": "Wikimedia Commons配信の1920×1440px縮小版を使用。元画像は5712×4284px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 4.0で提供します。さらに同じ寸法のままWebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "id": "eg_img_cairo_saqqara",
+      "path": "assets/tourism/egypt/cairo_saqqara.webp",
+      "width": 1920,
+      "height": 1280,
+      "altJa": "サッカラのジェセル王の階段ピラミッド。下の段に修復の足場が組まれている（2010年の写真）。",
+      "isPlaceholder": false,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pyramid_of_Djoser_2010.jpg",
+      "licenseName": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "creditJa": "写真：Wknight94 talk／Wikimedia Commons／CC BY-SA 3.0",
+      "modificationJa": "Wikimedia Commons配信の1920×1280px縮小版を使用。元画像は4272×2848px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 3.0で提供します。さらに同じ寸法のままWebP形式（品質80）に変換。変換版もCC BY-SA 3.0で提供。",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "id": "eg_img_cairo_citadel",
+      "path": "assets/tourism/egypt/cairo_citadel.webp",
+      "width": 1920,
+      "height": 1440,
+      "altJa": "シタデルの中のムハンマド・アリー・モスクの壁と2本の細いミナレット、足場に囲まれた時計塔。手前に人の後ろ姿。",
+      "isPlaceholder": false,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Muhammad_Ali_Pasha_Mosque_and_Mauseloum_-_Cairo_Citadel_20190604_124942.jpg",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "creditJa": "写真：Ashashyou／Wikimedia Commons／CC BY-SA 4.0",
+      "modificationJa": "Wikimedia Commons配信の1920×1440px縮小版を使用。元画像は3968×2976px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 4.0で提供します。さらに同じ寸法のままWebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "id": "eg_img_cairo_islamic_cairo",
+      "path": "assets/tourism/egypt/cairo_islamic_cairo.webp",
+      "width": 1920,
+      "height": 1309,
+      "altJa": "夕方の光を受けるスルタン・ハサン・モスク。大きなドームと、高さの違う2本のミナレット。",
+      "isPlaceholder": false,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Madrassa_of_Sultan_Hassan.jpg",
+      "licenseName": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "creditJa": "写真：Mohammed Moussa／Wikimedia Commons／CC BY-SA 3.0",
+      "modificationJa": "Wikimedia Commons配信の1920×1309px縮小版を使用。元画像は3672×2504px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 3.0で提供します。さらに同じ寸法のままWebP形式（品質80）に変換。変換版もCC BY-SA 3.0で提供。",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "id": "eg_img_cairo_khan_el_khalili",
+      "path": "assets/tourism/egypt/cairo_khan_el_khalili.webp",
+      "width": 1920,
+      "height": 1280,
+      "altJa": "ハーン・ハリーリの屋根のある市場の路地。両側の店に服や飾りが並び、奥へ灯りが続く。",
+      "isPlaceholder": false,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mercado_de_Khan_el-Khalili,_El_Cairo,_Egipto3.jpg",
+      "licenseName": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "creditJa": "写真：Diego Delso／Wikimedia Commons／CC BY-SA 3.0",
+      "modificationJa": "Wikimedia Commons配信の1920×1280px縮小版を使用。元画像は3888×2592px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 3.0で提供します。さらに同じ寸法のままWebP形式（品質80）に変換。変換版もCC BY-SA 3.0で提供。",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "id": "eg_img_cairo_coptic_cairo",
+      "path": "assets/tourism/egypt/cairo_coptic_cairo.webp",
+      "width": 1920,
+      "height": 1080,
+      "altJa": "吊り下げ教会の二つの鐘楼のある正面と、入口へ上る階段。手前の路地に人の姿。",
+      "isPlaceholder": false,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:By_ovedc_-_Hanging_Church_(Cairo)_-_01.jpg",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "creditJa": "写真：Ovedc／Wikimedia Commons／CC BY-SA 4.0",
+      "modificationJa": "Wikimedia Commons配信の1920×1080px縮小版を使用。元画像は5312×2988px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 4.0で提供します。さらに同じ寸法のままWebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "id": "eg_img_cairo_giza_pyramids",
+      "path": "assets/tourism/egypt/cairo_giza_pyramids.webp",
+      "width": 1600,
+      "height": 1063,
+      "altJa": "ギザの台地に並ぶ三大ピラミッドと、手前の小さな王妃のピラミッド。",
+      "isPlaceholder": false,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg",
+      "licenseName": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "creditJa": "写真：Ricardo Liberato／Wikimedia Commons／CC BY-SA 2.0",
+      "modificationJa": "Wikimedia Commons配信の1920×1276px縮小版を使用。元画像は4372×2906px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 2.0で提供します。さらに縦横比を保って1600×1063pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 2.0で提供。",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "id": "eg_img_cairo_nile_felucca",
+      "path": "assets/tourism/egypt/cairo_nile_felucca.webp",
+      "width": 1600,
+      "height": 1067,
+      "altJa": "ナイル川を走る三隻のファルーカ。白い三角の帆の向こうに川岸の町並み。",
+      "isPlaceholder": false,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:FELUCCA_NILE_TRIP_(2).jpg",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "creditJa": "写真：Myousry6666／Wikimedia Commons／CC BY-SA 4.0",
+      "modificationJa": "Wikimedia Commons配信の1920×1280px縮小版を使用。元画像は5315×3543px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 4.0で提供します。さらに縦横比を保って1600×1067pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "id": "eg_img_cairo_azhar_park",
+      "path": "assets/tourism/egypt/cairo_azhar_park.webp",
+      "width": 1600,
+      "height": 1200,
+      "altJa": "夕暮れのアズハル公園の丘。遠くに城塞のモスクとミナレットの影が並ぶ。",
+      "isPlaceholder": false,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Al-Azhar_Sunset.jpg",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "creditJa": "写真：Waynemowery／Wikimedia Commons／CC BY-SA 4.0",
+      "modificationJa": "Wikimedia Commons配信の1920×1440px縮小版を使用。元画像は5310×3983px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 4.0で提供します。さらに縦横比を保って1600×1200pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "id": "eg_img_cairo_tower",
+      "path": "assets/tourism/egypt/cairo_tower.webp",
+      "width": 1600,
+      "height": 1200,
+      "altJa": "カイロタワーの上から見たナイルと街。中州の緑の向こうに高い建物が並ぶ。",
+      "isPlaceholder": false,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gezira_Tower_-_Cairo,_Egypt.jpg",
+      "licenseName": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "creditJa": "写真：David Berkowitz／Wikimedia Commons／CC BY 2.0",
+      "modificationJa": "Wikimedia Commons配信の1920×1440px縮小版を使用。元画像は4000×3000px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。さらに縦横比を保って1600×1200pxに縮小し、WebP形式（品質80）に変換。",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "id": "eg_img_cairo_muizz_street",
+      "path": "assets/tourism/egypt/cairo_muizz_street.webp",
+      "width": 1600,
+      "height": 1200,
+      "altJa": "ムイッズ通り。木の格子窓の張り出した古い建物のあいだを人が歩き、奥に門の塔が見える。",
+      "isPlaceholder": false,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Islamic-cairo-street.jpg",
+      "licenseName": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "creditJa": "写真：Joonas Plaan from Tallinn, Estonia／Wikimedia Commons／CC BY 2.0",
+      "modificationJa": "Wikimedia Commons配信の1920×1440px縮小版を使用。元画像は3648×2736px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。さらに縦横比を保って1600×1200pxに縮小し、WebP形式（品質80）に変換。",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "id": "eg_img_cairo_nmec",
+      "path": "assets/tourism/egypt/cairo_nmec.webp",
+      "width": 1600,
+      "height": 1200,
+      "altJa": "国立エジプト文明博物館の展示室。ガラスケースに古代の副葬品が並ぶ。",
+      "isPlaceholder": false,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:National_Museum_of_Egyptian_Civilization_(NMEC)_31.jpg",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "creditJa": "写真：Rowyda elshaer／Wikimedia Commons／CC BY-SA 4.0",
+      "modificationJa": "Wikimedia Commons配信の1920×1440px縮小版を使用。元画像は4000×3000px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 4.0で提供します。さらに縦横比を保って1600×1200pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "id": "eg_img_cairo_sound_and_light",
+      "path": "assets/tourism/egypt/cairo_sound_and_light.webp",
+      "width": 1600,
+      "height": 1067,
+      "altJa": "夜の音と光のショー。青い光で照らされた大スフィンクスの顔。",
+      "isPlaceholder": false,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Son_et_lumi%C3%A8re_sound_and_light_show_at_Giza_4.JPG",
+      "licenseName": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "creditJa": "写真：MusikAnimal／Wikimedia Commons／CC BY-SA 3.0",
+      "modificationJa": "Wikimedia Commons配信の1920×1280px縮小版を使用。元画像は6000×4000px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 3.0で提供します。さらに縦横比を保って1600×1067pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 3.0で提供。",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "id": "eg_img_cairo_ibn_tulun",
+      "path": "assets/tourism/egypt/cairo_ibn_tulun.webp",
+      "width": 1600,
+      "height": 1045,
+      "altJa": "イブン・トゥールーン・モスクの中庭。中央のドームの泉亭と、奥の螺旋の階段の付いたミナレット。",
+      "isPlaceholder": false,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kairo_Ibn_Tulun_Moschee_BW_5.jpg",
+      "licenseName": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "creditJa": "写真：Berthold Werner／Wikimedia Commons／CC BY 3.0",
+      "modificationJa": "Wikimedia Commons配信の1920×1254px縮小版を使用。元画像は3641×2378px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。さらに縦横比を保って1600×1045pxに縮小し、WebP形式（品質80）に変換。",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "id": "eg_img_cairo_egyptian_museum",
+      "path": "assets/tourism/egypt/cairo_egyptian_museum.webp",
+      "width": 1600,
+      "height": 1102,
+      "altJa": "タハリールのエジプト考古学博物館の赤い正面と、アーチの入口。",
+      "isPlaceholder": false,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Facade_of_the_Egyptian_Museum,_Tahrir_Square,_Cairo,_Egypt1.jpg",
+      "licenseName": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "creditJa": "写真：Diego Delso／Wikimedia Commons／CC BY-SA 3.0",
+      "modificationJa": "Wikimedia Commons配信の1920×1322px縮小版を使用。元画像は3426×2359px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 3.0で提供します。さらに縦横比を保って1600×1102pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 3.0で提供。",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "id": "eg_img_cairo_dahshur",
+      "path": "assets/tourism/egypt/cairo_dahshur.webp",
+      "width": 1600,
+      "height": 1067,
+      "altJa": "砂漠の中に立つダハシュールの屈折ピラミッド。途中で斜面の角度が変わっている。",
+      "isPlaceholder": false,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bent_Pyramid_of_Snofru.jpg",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "creditJa": "写真：Darer101／Wikimedia Commons／CC BY-SA 4.0",
+      "modificationJa": "Wikimedia Commons配信の1920×1280px縮小版を使用。元画像は4608×3072px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 4.0で提供します。さらに縦横比を保って1600×1067pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "id": "eg_img_cairo_memphis",
+      "path": "assets/tourism/egypt/cairo_memphis.webp",
+      "width": 1600,
+      "height": 1067,
+      "altJa": "メンフィスの博物館の中に横たわる、ラムセス2世の大きな石像。",
+      "isPlaceholder": false,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Memphis,_Pharaoh_Rameses_II,_Ancient_Egypt.jpg",
+      "licenseName": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "creditJa": "写真：Vyacheslav Argenberg／Wikimedia Commons／CC BY 4.0",
+      "modificationJa": "Wikimedia Commons配信の1920×1280px縮小版を使用。元画像は3072×2048px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。さらに縦横比を保って1600×1067pxに縮小し、WebP形式（品質80）に変換。",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "id": "eg_img_luxor_karnak",
+      "path": "assets/tourism/egypt/luxor_karnak.webp",
+      "width": 1920,
+      "height": 1282,
+      "altJa": "カルナック神殿の入口。羊の頭のスフィンクスが両側に並び、奥に大きな塔門が立つ。",
+      "isPlaceholder": false,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Karnak_temple_complex_12.jpg",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "creditJa": "写真：Hamerani／Wikimedia Commons／CC BY-SA 4.0",
+      "modificationJa": "Wikimedia Commons配信の1920×1282px縮小版を使用。元画像は5861×3913px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 4.0で提供します。さらに同じ寸法のままWebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "id": "eg_img_luxor_valley_of_kings",
+      "path": "assets/tourism/egypt/luxor_valley_of_kings.webp",
+      "width": 1920,
+      "height": 1280,
+      "altJa": "上から見下ろした王家の谷。乾いた谷の底に道と墓の入口の屋根が並び、人が歩いている。",
+      "isPlaceholder": false,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thebes,_Luxor,_Egypt,_Valley_of_the_Kings_from_above.jpg",
+      "licenseName": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "creditJa": "写真：Vyacheslav Argenberg／Wikimedia Commons／CC BY 4.0",
+      "modificationJa": "Wikimedia Commons配信の1920×1280px縮小版を使用。元画像は3072×2048px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。さらに同じ寸法のままWebP形式（品質80）に変換。",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "id": "eg_img_luxor_temple",
+      "path": "assets/tourism/egypt/luxor_temple.webp",
+      "width": 1600,
+      "height": 991,
+      "altJa": "ルクソール神殿の塔門と、前に1本だけ残るオベリスク、ラムセス2世の像。",
+      "isPlaceholder": false,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Templo_de_Luxor,_Luxor,_Egipto,_2022-04-01,_DD_02.jpg",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "creditJa": "写真：Diego Delso／Wikimedia Commons／CC BY-SA 4.0",
+      "modificationJa": "Wikimedia Commons配信の1920×1189px縮小版を使用。元画像は6528×4043px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 4.0で提供します。さらに縦横比を保って1600×991pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "id": "eg_img_luxor_hatshepsut",
+      "path": "assets/tourism/egypt/luxor_hatshepsut.webp",
+      "width": 1600,
+      "height": 1067,
+      "altJa": "崖の前に段々に建つハトシェプスト女王葬祭殿と、中央の長い坂道。",
+      "isPlaceholder": false,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Temple_of_Hatshepsut_2,_Deir_el-Bahari,_Luxor,_Egypt.jpg",
+      "licenseName": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "creditJa": "写真：Vyacheslav Argenberg／Wikimedia Commons／CC BY 4.0",
+      "modificationJa": "Wikimedia Commons配信の1920×1280px縮小版を使用。元画像は3072×2048px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。さらに縦横比を保って1600×1067pxに縮小し、WebP形式（品質80）に変換。",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "id": "eg_img_luxor_memnon",
+      "path": "assets/tourism/egypt/luxor_memnon.webp",
+      "width": 1600,
+      "height": 1067,
+      "altJa": "西岸の野に座る、メムノンの2体の巨像。",
+      "isPlaceholder": false,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Colosos_de_Memn%C3%B3n,_Luxor,_Egipto,_2022-04-03,_DD_135.jpg",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "creditJa": "写真：Diego Delso／Wikimedia Commons／CC BY-SA 4.0",
+      "modificationJa": "Wikimedia Commons配信の1920×1280px縮小版を使用。元画像は6870×4580px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 4.0で提供します。さらに縦横比を保って1600×1067pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "id": "eg_img_luxor_balloon",
+      "path": "assets/tourism/egypt/luxor_balloon.webp",
+      "width": 1600,
+      "height": 1063,
+      "altJa": "夜明けの空に浮かぶ熱気球の影と、低い太陽。",
+      "isPlaceholder": false,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Balloon_over_Luxor_-_Egypt.jpg",
+      "licenseName": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "creditJa": "写真：Marcosleal／Wikimedia Commons／CC BY-SA 3.0",
+      "modificationJa": "Wikimedia Commons配信の1920×1275px縮小版を使用。元画像は4288×2848px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 3.0で提供します。さらに縦横比を保って1600×1063pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 3.0で提供。",
+      "checkedAt": "2026-11-29"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "cairo_great_sphinx",
+      "cityId": "cairo",
+      "nameJa": "大スフィンクス",
+      "nameEn": "Great Sphinx of Giza",
+      "descriptionJa": "（仮）大スフィンクスを訪ねる。",
+      "imageAssetId": "eg_img_cairo_great_sphinx",
+      "guideStoryId": "places/eg_cairo_great_sphinx.eg_cairo_great_sphinx_guide",
+      "battleId": "eg_cairo_main_great_sphinx_battle",
+      "clueIds": [
+        "eg_obs_cairo_great_sphinx_nose",
+        "eg_obs_cairo_great_sphinx_erosion",
+        "eg_obs_cairo_great_sphinx_khafre_casing",
+        "eg_clue_cairo_stele_broken"
+      ]
+    },
+    {
+      "id": "cairo_gem",
+      "cityId": "cairo",
+      "nameJa": "大エジプト博物館",
+      "nameEn": "Grand Egyptian Museum",
+      "descriptionJa": "ギザのピラミッドの近くの大きな博物館。大階段で、手の絵ばかりの手帳を落とした修復家に会う。",
+      "imageAssetId": "eg_img_cairo_gem",
+      "guideStoryId": "places/eg_cairo_gem.eg_cairo_gem_guide",
+      "battleId": "eg_cairo_main_gem_battle",
+      "clueIds": [
+        "eg_obs_cairo_gem_triangle",
+        "eg_obs_cairo_gem_alabaster",
+        "eg_obs_cairo_gem_entrance"
+      ]
+    },
+    {
+      "id": "cairo_saqqara",
+      "cityId": "cairo",
+      "nameJa": "サッカラ",
+      "nameEn": "Saqqara",
+      "descriptionJa": "階段ピラミッドの周壁の前で、斜めの光が変わる前に、彫られた扉を鉛筆で写している大学院生に止められる。",
+      "imageAssetId": "eg_img_cairo_saqqara",
+      "guideStoryId": "places/eg_cairo_saqqara.eg_cairo_saqqara_guide",
+      "battleId": "eg_cairo_main_saqqara_battle",
+      "clueIds": [
+        "eg_obs_cairo_saqqara_six_steps",
+        "eg_obs_cairo_saqqara_limestone",
+        "eg_obs_cairo_saqqara_scaffold",
+        "eg_clue_cairo_saqqara_curse",
+        "eg_clue_cairo_horemheb"
+      ],
+      "order": [
+        "guide",
+        "battle",
+        "observe"
+      ]
+    },
+    {
+      "id": "cairo_citadel",
+      "cityId": "cairo",
+      "nameJa": "シタデルとムハンマド・アリー・モスク",
+      "nameEn": "Cairo Citadel and Mosque of Muhammad Ali",
+      "descriptionJa": "丘の上の城塞と、オスマン朝風のモスク。中庭の時計塔の下で、時計屋の老人に時刻を聞かれる。",
+      "imageAssetId": "eg_img_cairo_citadel",
+      "guideStoryId": "places/eg_cairo_citadel.eg_cairo_citadel_guide",
+      "battleId": "eg_cairo_main_citadel_battle",
+      "clueIds": [
+        "eg_obs_cairo_citadel_clock",
+        "eg_obs_cairo_citadel_minarets",
+        "eg_obs_cairo_citadel_dome"
+      ]
+    },
+    {
+      "id": "cairo_islamic_cairo",
+      "cityId": "cairo",
+      "nameJa": "イスラーム地区",
+      "nameEn": "Islamic Cairo (Sultan Hasan and Al-Azhar)",
+      "descriptionJa": "城塞の真下のスルタン・ハサン・モスクと、千年の学びの場アズハル・モスク。門の前で、学生の電話の祖母と話す。",
+      "imageAssetId": "eg_img_cairo_islamic_cairo",
+      "guideStoryId": "places/eg_cairo_islamic_cairo.eg_cairo_islamic_cairo_guide",
+      "battleId": "eg_cairo_main_islamic_cairo_battle",
+      "clueIds": [
+        "eg_obs_cairo_islamic_cairo_minaret",
+        "eg_obs_cairo_islamic_cairo_dome",
+        "eg_obs_cairo_islamic_cairo_roofline"
+      ]
+    },
+    {
+      "id": "cairo_khan_el_khalili",
+      "cityId": "cairo",
+      "nameJa": "ハーン・ハリーリ",
+      "nameEn": "Khan el-Khalili",
+      "descriptionJa": "屋根のある路地に店が続く古い市場。香油の店の主人に、値切れと言われる。",
+      "imageAssetId": "eg_img_cairo_khan_el_khalili",
+      "guideStoryId": "places/eg_cairo_khan_el_khalili.eg_cairo_khan_el_khalili_guide",
+      "battleId": "eg_cairo_main_khan_el_khalili_battle",
+      "clueIds": [
+        "eg_obs_cairo_khan_el_khalili_shops",
+        "eg_obs_cairo_khan_el_khalili_roof",
+        "eg_obs_cairo_khan_el_khalili_alley"
+      ]
+    },
+    {
+      "id": "cairo_coptic_cairo",
+      "cityId": "cairo",
+      "nameJa": "オールド・カイロのコプト地区",
+      "nameEn": "Coptic Cairo",
+      "descriptionJa": "吊り下げ教会の階段の上で、若い女性が聖画に金を貼っている。",
+      "imageAssetId": "eg_img_cairo_coptic_cairo",
+      "guideStoryId": "places/eg_cairo_coptic_cairo.eg_cairo_coptic_cairo_guide",
+      "battleId": "eg_cairo_main_coptic_cairo_battle",
+      "clueIds": [
+        "eg_obs_cairo_coptic_cairo_bell_towers",
+        "eg_obs_cairo_coptic_cairo_stairs",
+        "eg_obs_cairo_coptic_cairo_raised_church"
+      ]
+    },
+    {
+      "id": "cairo_ibn_tulun",
+      "cityId": "cairo",
+      "nameJa": "イブン・トゥールーン・モスク",
+      "nameEn": "Mosque of Ibn Tulun",
+      "descriptionJa": "らせんの塔の下で、婚約したばかりの女性が、隣の家の井戸の言い伝えにこだわっている。",
+      "imageAssetId": "eg_img_cairo_ibn_tulun",
+      "guideStoryId": "places/eg_cairo_ibn_tulun.eg_cairo_ibn_tulun_guide",
+      "battleId": "eg_cairo_special_c_ibn_tulun",
+      "clueIds": [
+        "eg_obs_cairo_ibn_tulun_spiral",
+        "eg_clue_cairo_ibn_tulun_ark_hill",
+        "eg_clue_cairo_ibn_tulun_flood_well",
+        "eg_clue_cairo_ibn_tulun_samarra",
+        "eg_clue_cairo_ibn_tulun_cretan_house"
+      ]
+    },
+    {
+      "id": "luxor_karnak",
+      "cityId": "luxor",
+      "nameJa": "カルナック神殿",
+      "nameEn": "Karnak Temple Complex",
+      "descriptionJa": "ナイルの東岸の、アメン神の大神殿。古代の名はイペト・スウト（いちばん選ばれた場所）。奥に聖なる池がある。",
+      "imageAssetId": "eg_img_luxor_karnak",
+      "guideStoryId": "places/eg_luxor_karnak.eg_luxor_karnak_guide",
+      "battleId": "eg_luxor_main_karnak_battle",
+      "clueIds": [
+        "eg_obs_luxor_karnak_rams",
+        "eg_obs_luxor_karnak_pylon",
+        "eg_obs_luxor_karnak_axis"
+      ]
+    },
+    {
+      "id": "luxor_valley_of_kings",
+      "cityId": "luxor",
+      "nameJa": "王家の谷",
+      "nameEn": "Valley of the Kings",
+      "descriptionJa": "ナイルの西岸の乾いた谷。新王国の王たちが、ピラミッドではなく、岩を掘った地下の墓に葬られた。",
+      "imageAssetId": "eg_img_luxor_valley_of_kings",
+      "guideStoryId": "places/eg_luxor_valley_of_kings.eg_luxor_valley_of_kings_guide",
+      "battleId": "eg_luxor_main_valley_of_kings_battle",
+      "clueIds": [
+        "eg_obs_luxor_valley_of_kings_tombs",
+        "eg_obs_luxor_valley_of_kings_cliffs",
+        "eg_obs_luxor_valley_of_kings_entrance",
+        "eg_clue_luxor_carter_diary"
+      ]
+    },
+    {
+      "id": "cairo_egyptian_museum",
+      "cityId": "cairo",
+      "nameJa": "エジプト考古学博物館",
+      "nameEn": "Egyptian Museum (Tahrir)",
+      "descriptionJa": "タハリール広場の赤い博物館。前庭のマリエットの墓の前で、呪いの本を書く作家が最終章を広げている。",
+      "imageAssetId": "eg_img_cairo_egyptian_museum",
+      "guideStoryId": "places/eg_cairo_egyptian_museum.eg_cairo_egyptian_museum_guide",
+      "battleId": "eg_cairo_special_b_egyptian_museum",
+      "observation": false,
+      "clueIds": [
+        "eg_clue_cairo_museum_no_curse_text",
+        "eg_clue_cairo_museum_corelli_letter",
+        "eg_clue_cairo_museum_canary",
+        "eg_clue_cairo_museum_saqqara_curse",
+        "eg_clue_cairo_museum_mariette_grave"
+      ]
+    },
+    {
+      "id": "cairo_dahshur",
+      "cityId": "cairo",
+      "nameJa": "ダハシュールの屈折ピラミッド",
+      "nameEn": "Bent Pyramid, Dahshur",
+      "descriptionJa": "砂の台地に立つ、途中で角度の変わったピラミッド。日帰りツアーの運転手兼ガイドが、番号を振ったカードの束を広げる。",
+      "imageAssetId": "eg_img_cairo_dahshur",
+      "guideStoryId": "places/eg_cairo_dahshur.eg_cairo_dahshur_guide",
+      "battleId": "eg_cairo_main_dahshur_battle",
+      "clueIds": [
+        "eg_obs_cairo_dahshur_bend",
+        "eg_obs_cairo_dahshur_casing"
+      ],
+      "order": [
+        "guide",
+        "battle",
+        "observe"
+      ]
+    }
+  ],
+  "clues": [
+    {
+      "id": "eg_obs_cairo_great_sphinx_nose",
+      "landmarkId": "cairo_great_sphinx",
+      "kind": "hotspot",
+      "titleJa": "欠けた鼻",
+      "descriptionJa": "スフィンクスの顔には鼻がない。鼻の付け根と鼻の下に、棒かのみを打ち込んだ跡があり、わざと壊されたと分かる。ナポレオンの砲弾で欠けたという話は俗説で、1737年のノルデンの絵で、もう鼻はない。",
+      "factId": "eg_fact_cairo_great_sphinx_nose",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.23,
+        "y": 0.38,
+        "width": 0.14,
+        "height": 0.16
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Great Sphinx of Giza",
+          "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "顔には鼻の付け根と鼻の下に、長い棒かのみを打ち込んだ跡がある。1737年のノルデンの絵で鼻はすでにない。ナポレオンの砲撃説は俗説（「Contrary to a popular myth」）。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_great_sphinx_erosion",
+      "landmarkId": "cairo_great_sphinx",
+      "kind": "hotspot",
+      "titleJa": "削れた首と胴",
+      "descriptionJa": "頭は固い石の層から彫られて形が残ったが、胴の中ほどはまわりより柔らかい石なので、風と砂で大きく削れた。同じ一つの岩でも、層ごとに傷み方が違う。",
+      "factId": "eg_fact_cairo_great_sphinx_erosion",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.18,
+        "y": 0.56,
+        "width": 0.24,
+        "height": 0.2
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Great Sphinx of Giza",
+          "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "胴の中ほどは周りより柔らかい石灰岩でできていて大きく崩れた。頭を彫った層は固い石灰岩なので浸食に強い。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_great_sphinx_khafre_casing",
+      "landmarkId": "cairo_great_sphinx",
+      "kind": "hotspot",
+      "titleJa": "頂上の白い化粧石",
+      "descriptionJa": "後ろのカフラー王のピラミッドは、上の三分の一ほどに、表面を覆っていた化粧石が残る。下の化粧石がいつ剥がされたかは分かっていない。",
+      "factId": "eg_fact_cairo_great_sphinx_khafre_casing",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.45,
+        "y": 0.17,
+        "width": 0.18,
+        "height": 0.14
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Pyramid of Khafre",
+          "url": "https://en.wikipedia.org/wiki/Pyramid_of_Khafre",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "化粧石が上の三分の一を覆って残る（頂上の石と先端の一部はない）。残りの化粧石がいつ盗まれたかは分かっていない。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_gem_triangle",
+      "landmarkId": "cairo_gem",
+      "kind": "hotspot",
+      "titleJa": "大きな三角の屋根",
+      "descriptionJa": "建物の形は角を落とした三角形。国際設計競技で選ばれたアイルランドの建築家ヘネガン・ペンの設計で、賞金は25万ドルだった。",
+      "factId": "eg_fact_cairo_gem_design",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.15,
+        "y": 0.35,
+        "width": 0.52,
+        "height": 0.12
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Grand Egyptian Museum",
+          "url": "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "設計競技はアイルランドのヘネガン・ペン・アーキテクツ（Róisín Heneghan と Shi-Fu Peng）が勝ち、賞金は25万米ドル。建物の形は角を落とした三角形。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_gem_alabaster",
+      "landmarkId": "cairo_gem",
+      "kind": "hotspot",
+      "titleJa": "透ける石の壁",
+      "descriptionJa": "正面の壁は、光を通すアラバスターの石でできている。博物館の前の広場には、ナツメヤシが植えられている。",
+      "factId": "eg_fact_cairo_gem_facade",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.33,
+        "y": 0.44,
+        "width": 0.34,
+        "height": 0.16
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Grand Egyptian Museum",
+          "url": "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "博物館の前にはナツメヤシの並ぶ広場があり、正面は光を通すアラバスターの石の壁。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_gem_entrance",
+      "landmarkId": "cairo_gem",
+      "kind": "hotspot",
+      "titleJa": "入口の屋根",
+      "descriptionJa": "大エジプト博物館は2025年11月1日に全面開館し、11月4日から通常の公開を始めた。11月4日は、ツタンカーメン王の墓が見つかった日。",
+      "factId": "eg_fact_cairo_gem_opening",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.45,
+        "y": 0.6,
+        "width": 0.45,
+        "height": 0.1
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Grand Egyptian Museum",
+          "url": "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "2025-11-01 に全面開館し、11月4日（ツタンカーメンの墓の発見から103年の日）から通常の公開。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_saqqara_six_steps",
+      "landmarkId": "cairo_saqqara",
+      "kind": "hotspot",
+      "titleJa": "六つの段",
+      "descriptionJa": "階段ピラミッドは台地から6段で立ち上がる。エジプトで最も古い巨大な石の建物とされる。",
+      "factId": "eg_fact_cairo_saqqara_steps",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.38,
+        "y": 0.35,
+        "width": 0.3,
+        "height": 0.22
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Pyramid of Djoser",
+          "url": "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "階段ピラミッドはサッカラの台地から6段で立ち上がる。6段・四面の建物は、エジプトで最も古い巨大な石の建物。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_saqqara_limestone",
+      "landmarkId": "cairo_saqqara",
+      "kind": "hotspot",
+      "titleJa": "むき出しの石積み",
+      "descriptionJa": "それまでの墓は日干しれんがで造られていた。ジェセル王の墓は、石灰岩をたくさん使った最初の建物で、かつては磨いた白い石灰岩で覆われていた。",
+      "factId": "eg_fact_cairo_saqqara_limestone",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.27,
+        "y": 0.52,
+        "width": 0.5,
+        "height": 0.15
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Pyramid of Djoser",
+          "url": "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "石灰岩を大量に使った最初の建物で、それまでの日干しれんがに代わった。ピラミッドはかつて磨いた白い石灰岩で覆われていた。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_saqqara_scaffold",
+      "landmarkId": "cairo_saqqara",
+      "kind": "hotspot",
+      "titleJa": "下の段の足場",
+      "descriptionJa": "この写真の足場は修復のためのもの。修復は2006年に始まり、14年かけて、2020年3月に見学が再開された。",
+      "factId": "eg_fact_cairo_saqqara_restoration",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.24,
+        "y": 0.66,
+        "width": 0.2,
+        "height": 0.24
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Pyramid of Djoser",
+          "url": "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "2006年に始まった14年の修復の後、2020年3月に見学が再開された。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_citadel_clock",
+      "landmarkId": "cairo_citadel",
+      "kind": "hotspot",
+      "titleJa": "足場の中の時計塔",
+      "descriptionJa": "中庭の時計塔の時計は、1846年ごろフランス王ルイ・フィリップが贈ったもの。お返しにエジプトが渡したのは、ルクソール神殿のオベリスクだった。のちにファルーク王が、長く動かなかった時計を直させた。",
+      "factId": "eg_fact_cairo_citadel_clock",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.61,
+        "y": 0.4,
+        "width": 0.09,
+        "height": 0.19
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Muhammad Ali Mosque",
+          "url": "https://en.wikipedia.org/wiki/Muhammad_Ali_Mosque",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "時計塔は1846年ごろ、パリのコンコルド広場に立つルクソールのオベリスクと交換に、ルイ・フィリップが贈った。ファルーク王が長く動かなかった時計を修理させた。2014年に時計塔の修復の計画が始まった。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_citadel_minarets",
+      "landmarkId": "cairo_citadel",
+      "kind": "hotspot",
+      "titleJa": "細い鉛筆のようなミナレット",
+      "descriptionJa": "モスクはすべてオスマン朝の形で、イスタンブールのシェフザーデ・モスクやスルタン・アフメト・モスクと同じ配置に倣った。それまでのカイロのマムルーク風とは違う。",
+      "factId": "eg_fact_cairo_citadel_ottoman",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.19,
+        "y": 0,
+        "width": 0.23,
+        "height": 0.4
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Muhammad Ali Mosque",
+          "url": "https://en.wikipedia.org/wiki/Muhammad_Ali_Mosque",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ムハンマド・アリーのモスクはすべてオスマン朝の形で、イスタンブールのシェフザーデ・モスクとスルタン・アフメト・モスクと同じ配置をとる。それまでのカイロの建築とは違う。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_citadel_dome",
+      "landmarkId": "cairo_citadel",
+      "kind": "hotspot",
+      "titleJa": "壁の向こうのドーム",
+      "descriptionJa": "大きな中央のドームは、重さを支える石が傷んだため、1935年2月に取り壊しが始まり、建て直された。",
+      "factId": "eg_fact_cairo_citadel_dome_rebuilt",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.44,
+        "y": 0.36,
+        "width": 0.1,
+        "height": 0.1
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Muhammad Ali Mosque",
+          "url": "https://en.wikipedia.org/wiki/Muhammad_Ali_Mosque",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "中央の大ドームを支える石が傷み、1935年2月11日に大ドームとまわりの取り壊しが始まり、元の形に合わせて建て直された。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_islamic_cairo_minaret",
+      "landmarkId": "cairo_islamic_cairo",
+      "kind": "hotspot",
+      "titleJa": "高い方のミナレット",
+      "descriptionJa": "ミナレットは4本の計画だった。1361年、工事中の1本が倒れ、下の学校の子どもを含む約300人が亡くなり、残りは建てられなかった。今ある高い方は、マムルーク建築でいちばん高い。",
+      "factId": "eg_fact_cairo_islamic_cairo_minaret_collapse",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.19,
+        "y": 0.03,
+        "width": 0.11,
+        "height": 0.5
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Mosque-Madrasa of Sultan Hasan",
+          "url": "https://en.wikipedia.org/wiki/Mosque-Madrasa_of_Sultan_Hasan",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "4本の計画だったが1361年に1本が倒れ、下の初等学校の子どもを含む約300人が死亡し、その後は造らなかった。南のミナレットはマムルーク建築で最も高い。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_islamic_cairo_dome",
+      "landmarkId": "cairo_islamic_cairo",
+      "kind": "hotspot",
+      "titleJa": "霊廟のドーム",
+      "descriptionJa": "ドームの下は霊廟。スルタン・ハサンはモスクの完成前に殺され、遺体は見つからなかった。ここに眠るのは、幼い二人の息子。",
+      "factId": "eg_fact_cairo_islamic_cairo_empty_tomb",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.39,
+        "y": 0.36,
+        "width": 0.17,
+        "height": 0.15
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Mosque-Madrasa of Sultan Hasan",
+          "url": "https://en.wikipedia.org/wiki/Mosque-Madrasa_of_Sultan_Hasan",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ハサンは殺された後、遺体が見つからず、ここには葬られなかった。霊廟に眠るのは二人の幼い息子。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_islamic_cairo_roofline",
+      "landmarkId": "cairo_islamic_cairo",
+      "kind": "hotspot",
+      "titleJa": "屋上の縁",
+      "descriptionJa": "モスクは城塞の真下にある。争いが起きるたび、反乱者は屋上に上がって城塞へ撃ちかけた。1391年には入口の階段が壊され、扉がふさがれた。",
+      "factId": "eg_fact_cairo_islamic_cairo_citadel_fire",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.29,
+        "y": 0.49,
+        "width": 0.36,
+        "height": 0.08
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Mosque-Madrasa of Sultan Hasan",
+          "url": "https://en.wikipedia.org/wiki/Mosque-Madrasa_of_Sultan_Hasan",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "マクリーズィーによれば、反乱の将たちはモスクの屋上に上がって城塞を砲撃した。1391年にスルタンが入口の階段を壊させ、扉をふさがせた。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_khan_el_khalili_shops",
+      "landmarkId": "cairo_khan_el_khalili",
+      "kind": "hotspot",
+      "titleJa": "店先の飾り",
+      "descriptionJa": "市場の地区には、伝統工芸や土産物を作る職人と工房が多い。",
+      "factId": "eg_fact_cairo_khan_el_khalili_crafts",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.78,
+        "y": 0.4,
+        "width": 0.21,
+        "height": 0.45
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Khan el-Khalili",
+          "url": "https://en.wikipedia.org/wiki/Khan_el-Khalili",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "市場の地区は、伝統工芸と土産物を作る多くのエジプトの職人と工房の場所でもある。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_khan_el_khalili_roof",
+      "landmarkId": "cairo_khan_el_khalili",
+      "kind": "hotspot",
+      "titleJa": "屋根のある路地",
+      "descriptionJa": "16世紀のはじめ、スルタン・ガウリーは最初の隊商宿を壊して1511年に建て直し、そばに石の門を持つ市場を造った。今もその市場と二つの門が残る。",
+      "factId": "eg_fact_cairo_khan_el_khalili_ghuri",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.42,
+        "y": 0.02,
+        "width": 0.3,
+        "height": 0.25
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Khan el-Khalili",
+          "url": "https://en.wikipedia.org/wiki/Khan_el-Khalili",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "スルタン・ガウリーはハリーリの元の隊商宿を壊して1511年に建て直し、隣を石の門のある市場（スーク・アン＝ナーブルスィー）にした。その市場と二つの石の門が今も残る。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_khan_el_khalili_alley",
+      "landmarkId": "cairo_khan_el_khalili",
+      "kind": "hotspot",
+      "titleJa": "路地の奥",
+      "descriptionJa": "市場の名は、1380年代にここに隊商宿を建てたマムルークの厩舎長、ジャハルカス・アル＝ハリーリから。彼はファーティマ朝のカリフたちの墓所を壊して建てた。",
+      "factId": "eg_fact_cairo_khan_el_khalili_name",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.46,
+        "y": 0.5,
+        "width": 0.13,
+        "height": 0.22
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Khan el-Khalili",
+          "url": "https://en.wikipedia.org/wiki/Khan_el-Khalili",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "バルクークの最初の治世（1382〜1389年）に、厩舎長ジャハルカス・アル＝ハリーリがファーティマ朝の霊廟を壊して隊商宿を建て、市場の名になった。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_coptic_cairo_bell_towers",
+      "landmarkId": "cairo_coptic_cairo",
+      "kind": "hotspot",
+      "titleJa": "二つの鐘楼",
+      "descriptionJa": "鐘楼が二つ並ぶ正面は19世紀のもの。通りの鉄の門をくぐり、狭い中庭の先に見える。",
+      "factId": "eg_fact_cairo_coptic_cairo_facade",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.12,
+        "y": 0.05,
+        "width": 0.23,
+        "height": 0.36
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Hanging Church",
+          "url": "https://en.wikipedia.org/wiki/Hanging_Church",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "通りからは尖った石のアーチの下の鉄の門を入る。二つの鐘楼のある19世紀の正面が、狭い中庭の先に見える。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_coptic_cairo_stairs",
+      "landmarkId": "cairo_coptic_cairo",
+      "kind": "hotspot",
+      "titleJa": "入口へ上る階段",
+      "descriptionJa": "教会へは29段の階段を上る。昔の旅人は「階段の教会」と呼んだ。",
+      "factId": "eg_fact_cairo_coptic_cairo_staircase",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.15,
+        "y": 0.8,
+        "width": 0.11,
+        "height": 0.2
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Hanging Church",
+          "url": "https://en.wikipedia.org/wiki/Hanging_Church",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "教会へは29段の階段で上る。カイロを訪れた昔の旅人は「the Staircase Church」と呼んだ。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_coptic_cairo_raised_church",
+      "landmarkId": "cairo_coptic_cairo",
+      "kind": "hotspot",
+      "titleJa": "高い所の教会",
+      "descriptionJa": "吊り下げ教会の名は、ローマの要塞バビロンの門の上に建ち、身廊が通路の上に架かっていることから。",
+      "factId": "eg_fact_cairo_coptic_cairo_hanging",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.1,
+        "y": 0.45,
+        "width": 0.24,
+        "height": 0.2
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Hanging Church",
+          "url": "https://en.wikipedia.org/wiki/Hanging_Church",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ローマの要塞バビロンの門の上に建ち、身廊が通路の上に架かることから「吊り下げ教会」と呼ばれる。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_ibn_tulun_spiral",
+      "landmarkId": "cairo_ibn_tulun",
+      "kind": "hotspot",
+      "titleJa": "外の螺旋の階段",
+      "descriptionJa": "ミナレットの外側を、階段が螺旋に巻いて上っていく。",
+      "factId": "eg_fact_cairo_ibn_tulun_spiral",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.19,
+        "y": 0.2,
+        "width": 0.15,
+        "height": 0.4
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Mosque of Ibn Tulun",
+          "url": "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ミナレットには外に階段があり、螺旋に巻いて上る。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_ibn_tulun_ark_hill",
+      "landmarkId": "cairo_ibn_tulun",
+      "kind": "document",
+      "titleJa": "感謝の丘の言い伝え",
+      "descriptionJa": "モスクは「感謝の丘（ゲベル・ヤシュクル）」に建つ。ノアの方舟が流れ着いたのはアララト山ではなく、この丘だと言い伝えられる。",
+      "factId": "eg_fact_cairo_ibn_tulun_ark_hill",
+      "relatedQuestionIds": [
+        "eg_cairo_ibn_tulun_well_legend"
+      ],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Mosque of Ibn Tulun",
+          "url": "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun",
+          "checkedAt": "2026-11-29",
+          "claimType": "legend",
+          "claimJa": "ゲベル・ヤシュクル「The Hill of Thanksgiving」に建つ。ノアの方舟がアララトでなくここに着いたという土地の言い伝え。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_ibn_tulun_flood_well",
+      "landmarkId": "cairo_ibn_tulun",
+      "kind": "document",
+      "titleJa": "中庭の井戸の言い伝え",
+      "descriptionJa": "隣の家の伝説では、洪水の最後の水は、この家の中庭の井戸から引いていったとされる。",
+      "factId": "eg_fact_cairo_ibn_tulun_flood_well",
+      "relatedQuestionIds": [
+        "eg_cairo_ibn_tulun_well_legend"
+      ],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Gayer-Anderson Museum",
+          "url": "https://en.wikipedia.org/wiki/Gayer-Anderson_Museum",
+          "checkedAt": "2026-11-29",
+          "claimType": "legend",
+          "claimJa": "家の伝説：「the last of the floodwater was drained through the well in the courtyard of the house」（この節に要出典の印。元の本『Legends of the House of the Cretan Woman』は開いていない）。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_ibn_tulun_samarra",
+      "landmarkId": "cairo_ibn_tulun",
+      "kind": "document",
+      "titleJa": "サーマッラーの塔",
+      "descriptionJa": "元のミナレットの外の階段は、イラクのサーマッラーの螺旋のミナレットに倣ったと学者は見る。今の石の塔は、のちの時代の建て直しと考えられている。",
+      "factId": "eg_fact_cairo_ibn_tulun_samarra",
+      "relatedQuestionIds": [
+        "eg_cairo_ibn_tulun_samarra"
+      ],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Mosque of Ibn Tulun",
+          "url": "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun",
+          "checkedAt": "2026-11-29",
+          "claimType": "interpretation",
+          "claimJa": "元のミナレットの外階段はサーマッラーの螺旋のミナレット（マルウィーヤ）に倣った。今の塔は石造り、上部はマムルーク初期の様式などから、のちの建て直しと考えられる。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_ibn_tulun_cretan_house",
+      "landmarkId": "cairo_ibn_tulun",
+      "kind": "document",
+      "titleJa": "クレタの女の家",
+      "descriptionJa": "隣の家は1545年と1631年の二つの家からなり、クレタ出身の女性の持ち物になって「クレタの女の家」と呼ばれた。イギリス人の収集家ガイヤー・アンダーソンが1935年から住んだ。",
+      "factId": "eg_fact_cairo_ibn_tulun_cretan_house",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Ministry of Tourism and Antiquities (egymonuments.gov.eg)",
+          "title": "Gayer Anderson Museum",
+          "url": "https://egymonuments.gov.eg/en/museums/gayer-anderson-museum",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "二つの家（1545年と1631年）からなり、クレタ出身の女性の持ち物になって「Bayt al-Kritlyya」と呼ばれた。ガイヤー・アンダーソンは1935年から住み、収集品はエジプトのものとなった。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_luxor_karnak_rams",
+      "landmarkId": "luxor_karnak",
+      "kind": "hotspot",
+      "titleJa": "羊の頭のスフィンクス",
+      "descriptionJa": "入口の両側に並ぶ羊の頭のスフィンクスは、もとは船着き場から第2塔門へ続く道に並んでいた。今の第1塔門を建てたときに、脇へ移された。",
+      "factId": "eg_fact_luxor_karnak_sphinx_corridor",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0,
+        "y": 0.41,
+        "width": 0.28,
+        "height": 0.18
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Precinct of Amun-Re",
+          "url": "https://en.wikipedia.org/wiki/Precinct_of_Amun-Re",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "もとは船着き場からスフィンクスの並ぶ道が第2塔門の入口へ続いていたが、第1塔門を建てたときに脇へ移された。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_luxor_karnak_pylon",
+      "landmarkId": "luxor_karnak",
+      "kind": "hotspot",
+      "titleJa": "未完成の塔門",
+      "descriptionJa": "今の第1塔門は第30王朝に建て始めたが、最後まで完成しなかった。幅113m、厚さ15m。内側に積まれた日干しれんがが、どう建てたかの手がかりになっている。",
+      "factId": "eg_fact_luxor_karnak_unfinished_pylon",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.55,
+        "y": 0.15,
+        "width": 0.43,
+        "height": 0.38
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Precinct of Amun-Re",
+          "url": "https://en.wikipedia.org/wiki/Precinct_of_Amun-Re",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "今の第1塔門は第30王朝に建て始め、完全には完成しなかった。幅113m、厚さ15m。内側に積まれた日干しれんがが建て方の手がかりになる。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_luxor_karnak_axis",
+      "landmarkId": "luxor_karnak",
+      "kind": "hotspot",
+      "titleJa": "門の奥へ続く道",
+      "descriptionJa": "アメン大神殿は東西の軸に建つ。例外的に南北の軸も持ち、南のルクソール神殿の方を向いていた。",
+      "factId": "eg_fact_luxor_karnak_axis",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.43,
+        "y": 0.37,
+        "width": 0.12,
+        "height": 0.25
+      },
+      "sources": [
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "Karnak",
+          "url": "https://egymonuments.gov.eg/archaeological-sites/karnak/",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "アメン大神殿は東西の軸に建つが、例外的に南北の軸も持ち、ルクソール神殿の方を向く。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_luxor_valley_of_kings_tombs",
+      "landmarkId": "luxor_valley_of_kings",
+      "kind": "hotspot",
+      "titleJa": "谷の底の墓の入口",
+      "descriptionJa": "新王国の第18〜20王朝の王たちが、この乾いた谷の地下の墓に葬られた。墓は60を超え、ほかに未完成のものもある。",
+      "factId": "eg_fact_luxor_valley_of_kings_tombs",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.5,
+        "y": 0.43,
+        "width": 0.26,
+        "height": 0.16
+      },
+      "sources": [
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "Valley of the Kings",
+          "url": "https://egymonuments.gov.eg/archaeological-sites/valley-of-the-kings/",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "新王国の第18〜20王朝の王たちが、テーベの川向こうの乾いた谷に葬られた。墓は60を超え、ほかに未完成のものが20ほどある。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_luxor_valley_of_kings_cliffs",
+      "landmarkId": "luxor_valley_of_kings",
+      "kind": "hotspot",
+      "titleJa": "人里離れた崖",
+      "descriptionJa": "まわりを崖に囲まれた、人里離れた谷。トトメス1世の墓を掘らせた高官イネニは、その仕事を「誰にも見られず、誰にも聞かれず」と記した。",
+      "factId": "eg_fact_luxor_valley_of_kings_hidden",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.07,
+        "y": 0.15,
+        "width": 0.25,
+        "height": 0.36
+      },
+      "sources": [
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "Valley of the Kings",
+          "url": "https://egymonuments.gov.eg/archaeological-sites/valley-of-the-kings/",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "イネニ：「I oversaw the excavation of the cliff-tomb of his Person in privacy; none seeing, none hearing.」古王国・中王国のピラミッドの盗掘を知っていたので、人里離れた谷の地下の墓を選んだ（省の解説）。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_luxor_valley_of_kings_entrance",
+      "landmarkId": "luxor_valley_of_kings",
+      "kind": "hotspot",
+      "titleJa": "谷の入口",
+      "descriptionJa": "谷の入口の券売所には、その日に開いている墓の掲示がある。ふつうの券でいくつかの墓に入れ、特別な墓は別の券が要る。",
+      "factId": "eg_fact_luxor_valley_of_kings_open_tombs",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.57,
+        "y": 0,
+        "width": 0.25,
+        "height": 0.1
+      },
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "王家の谷の入口の券売所には、その日に開いている墓と閉じている墓の掲示がある。普通の券でいくつかの墓に入れ、特別な墓は別の券が要る（要約で読んだ。誰でも書けるウィキ）。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_museum_no_curse_text",
+      "landmarkId": "cairo_egyptian_museum",
+      "kind": "document",
+      "titleJa": "墓を掘った人の言葉",
+      "descriptionJa": "ツタンカーメンの墓の中に、呪いの文は彫られていなかった。墓を掘ったカーターは、呪いの話を「たわごと（tommy-rot）」と呼び、エジプト学者の気持ちは恐れではなく、敬意と畏れだと言った。",
+      "factId": "eg_fact_cairo_museum_no_curse_text",
+      "relatedQuestionIds": [
+        "eg_cairo_egyptian_museum_tommy_rot"
+      ],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Curse of the pharaohs",
+          "url": "https://en.wikipedia.org/wiki/Curse_of_the_pharaohs",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "よく誤解されるが、ファラオの墓に彫られた呪いの文は見つかっていない（「Despite popular misconceptions, no curse was found inscribed in the Pharaoh's tomb.」）。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Howard Carter",
+          "url": "https://en.wikipedia.org/wiki/Howard_Carter",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カーターは呪いの話を「tommy-rot」として退け、「the sentiment of the Egyptologist ... is not one of fear, but of respect and awe」と述べた。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_museum_corelli_letter",
+      "landmarkId": "cairo_egyptian_museum",
+      "kind": "document",
+      "titleJa": "雑誌の切り抜き",
+      "descriptionJa": "卿が亡くなる2週間前、作家マリー・コレッリが、封じられた墓に入る者には「恐ろしい罰」があるとする古い本を引いた手紙を、ニューヨークの雑誌に載せた。",
+      "factId": "eg_fact_cairo_museum_corelli_letter",
+      "relatedQuestionIds": [
+        "eg_cairo_egyptian_museum_corelli_letter"
+      ],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Curse of the pharaohs",
+          "url": "https://en.wikipedia.org/wiki/Curse_of_the_pharaohs",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カーナーヴォン卿が亡くなる2週間前、マリー・コレッリが『New York World』に手紙を載せ、封じた墓に入る者に「dire punishment」があるとする本を引いた。騒ぎが広がり、王の墓で呪いが見つかったという報道が出たが、事実ではなかった。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_museum_canary",
+      "landmarkId": "cairo_egyptian_museum",
+      "kind": "document",
+      "titleJa": "カナリアの噂",
+      "descriptionJa": "カーターの家の鳥かごで、カナリアがコブラにやられた。王の額の飾りと同じコブラだと噂になった（1922年12月22日のニューヨーク・タイムズが伝えた話）。",
+      "factId": "eg_fact_cairo_museum_canary",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Curse of the pharaohs",
+          "url": "https://en.wikipedia.org/wiki/Curse_of_the_pharaohs",
+          "checkedAt": "2026-11-29",
+          "claimType": "legend",
+          "claimJa": "カーターの家の鳥かごのカナリアが、王の額の飾りと同じコブラに食べられたという話が地元の噂を呼んだ（ブレステッドの話。1922年12月22日のニューヨーク・タイムズに載った）。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_museum_saqqara_curse",
+      "landmarkId": "cairo_egyptian_museum",
+      "kind": "document",
+      "titleJa": "古い墓の呪いの文",
+      "descriptionJa": "本物の墓の呪いの文は、ごくまれにある。古王国時代の私人の墓（サッカラのケンティカ・イケヒの墓など）にあり、墓を守る神官に向けたものらしい。",
+      "factId": "eg_fact_cairo_museum_saqqara_curse",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Curse of the pharaohs",
+          "url": "https://en.wikipedia.org/wiki/Curse_of_the_pharaohs",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "墓の呪いの文は古王国時代の私人の墓（サッカラのケンティカ・イケヒの墓など）にまれに見られる。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Curse of the pharaohs",
+          "url": "https://en.wikipedia.org/wiki/Curse_of_the_pharaohs",
+          "checkedAt": "2026-11-29",
+          "claimType": "interpretation",
+          "claimJa": "その呪いの文は、墓を守る神官に向けたものと考えられている。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_museum_mariette_grave",
+      "landmarkId": "cairo_egyptian_museum",
+      "kind": "document",
+      "titleJa": "前庭の墓",
+      "descriptionJa": "博物館の前庭に、博物館のもとを作ったフランス人マリエットの墓がある。生涯をかけて集めた品々のそばに葬られることを望み、1902年に博物館が今の場所へ移ったとき、墓も庭へ移された。",
+      "factId": "eg_fact_cairo_museum_mariette_grave",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Egyptian Museum",
+          "url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "1902年に移転が終わり、マリエットの墓は「in accordance with his wish to be buried among the artifacts he had spent much of his life collecting」博物館の庭へ移された。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_stele_broken",
+      "landmarkId": "cairo_great_sphinx",
+      "kind": "document",
+      "titleJa": "割れた後半",
+      "descriptionJa": "スフィンクスの前脚の間に立つ夢の碑文は、後半が割れて失われている。読めるのは、王子の夢に現れた神の言葉の途中まで。――見物の台で、ガイドのダリアに聞いた。",
+      "factId": "eg_fact_cairo_stele_broken",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Dream Stele",
+          "url": "https://en.wikipedia.org/wiki/Dream_Stele",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "トトメス4世が前脚の間に立てた夢の碑文の石板。碑文の後半は割れて失われている（記事の本文による。文化の調査 S01）。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_luxor_carter_diary",
+      "landmarkId": "luxor_valley_of_kings",
+      "kind": "document",
+      "titleJa": "その日の日誌の言葉",
+      "descriptionJa": "1922年11月26日、扉の穴をのぞいたカーターは「何か見えるか」と聞かれた。その日の日誌に書いた答えは「ええ、素晴らしい」だけ。よく知られた「ええ、素晴らしいものが」は、後に出した本の文。",
+      "factId": "eg_fact_luxor_carter_diary",
+      "relatedQuestionIds": [
+        "eg_luxor_valley_of_kings_carter_diary"
+      ],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Griffith Institute, University of Oxford",
+          "title": "TAA i.2.1 Carter Season 1 transcription（Howard Carter の発掘日誌 1922–1923 の翻字）",
+          "url": "https://tutankhamun.griffith.ox.ac.uk/sites/default/files/2026-07/TAA%20i.2.1.001%2C%20025-055%20Carter%20Season%201%20transcription.pdf",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "11月26日の日誌：カーナーヴォン卿が「Can you see anything」と聞き、カーターは「Yes, it is wonderful」と答えた。"
+        },
+        {
+          "publisher": "Griffith Institute, University of Oxford（PDF の掲載元）",
+          "title": "Carter, The Tomb of Tut.ankh.Amen, Volume I",
+          "url": "https://tutankhamun.griffith.ox.ac.uk/sites/default/files/2026-03/Carter_The%20Tomb%20of%20Tut.ankh_.Amen_Volume%20I.pdf",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "後に出した本では、同じ場面の答えは「Yes, wonderful things」と書かれている。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_saqqara_curse",
+      "landmarkId": "cairo_saqqara",
+      "kind": "document",
+      "titleJa": "本物の呪いの文",
+      "descriptionJa": "サッカラの古い役人の墓には、本物の墓の呪いの文が、まれに残っている。墓を荒らす泥棒より、墓を世話する神官に宛てて、墓を大切に、清らかに保てと求めたものらしい。ツタンカーメンの墓には、呪いの文は彫られていなかった。――サッカラで、碑文を写す大学院生のハーテムに聞いた。",
+      "factId": "eg_fact_cairo_saqqara_curse_priests",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Curse of the pharaohs",
+          "url": "https://en.wikipedia.org/wiki/Curse_of_the_pharaohs",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "本物の墓の呪いの文はごくまれで、古王国時代の私人の墓に多い。サッカラのケンティカ・イケヒのマスタバの例。ツタンカーメンの墓に呪いの文は彫られていなかった。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Curse of the pharaohs",
+          "url": "https://en.wikipedia.org/wiki/Curse_of_the_pharaohs",
+          "checkedAt": "2026-11-29",
+          "claimType": "interpretation",
+          "claimJa": "それらの呪いは、泥棒への警告というより、墓を大切に守り儀礼の清らかさを保つよう、カーの神官に向けたものらしい（「These appear to be directed towards the ka priests」）。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_horemheb",
+      "landmarkId": "cairo_saqqara",
+      "kind": "document",
+      "titleJa": "使われなかった将軍の墓",
+      "descriptionJa": "将軍ホルエムヘブは、サッカラに自分の墓を造った。けれど本当に王になると、王家の谷に王の格にふさわしい新しい墓を造り、サッカラの墓には葬られなかった。――サッカラで、ハーテムに聞いた。",
+      "factId": "eg_fact_cairo_horemheb_tomb",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "Saqqara",
+          "url": "https://egymonuments.gov.eg/en/archaeological-sites/saqqara",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "サッカラには、王になった将軍ホルエムヘブの墓がある。彼はここに葬られなかった。王位に就くと、王家の谷に王の格にふさわしい新しい墓を造ったため（「He was never buried here however, for, upon ascending the throne, he built a new tomb in the Valley of the Kings worthy of his royal rank.」）。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_dahshur_bend",
+      "landmarkId": "cairo_dahshur",
+      "kind": "hotspot",
+      "titleJa": "折れ目",
+      "descriptionJa": "斜面の途中で、角度がゆるくなる。下は急な角度で積み始め、上は43度。石の重さで不安定になったため、と観光・考古省は書く。王の死が近く急いだ、などのほかの説もある。サッカラの階段ピラミッドと競おうとした王の、ダハシュールでの試み。",
+      "factId": "eg_fact_cairo_dahshur_bend",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.3,
+        "y": 0.35,
+        "width": 0.4,
+        "height": 0.09
+      },
+      "sources": [
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "The Bent Pyramid",
+          "url": "https://egymonuments.gov.eg/en/monuments/the-bent-pyramid",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "屈折ピラミッドはスネフェル王のピラミッド。55度で積み始めたが、石の重さによる不安定のため43度に変えなければならなかった。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Bent Pyramid",
+          "url": "https://en.wikipedia.org/wiki/Bent_Pyramid",
+          "checkedAt": "2026-11-29",
+          "claimType": "interpretation",
+          "claimJa": "下は約54度、上（47mより上）は43度。角度を変えた理由は、不安定になったためとする説のほか、王の死が近く急いだとする説、メイドゥムのピラミッドの崩落への備えとする説などがある。"
+        },
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "Dahshur",
+          "url": "https://egymonuments.gov.eg/en/archaeological-sites/dahshur",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "スネフェル王は、サッカラのジェセル王のピラミッドと競うため、ダハシュールの岩の台地にピラミッドを造ろうとした（「to compete with the pyramid of King Djoser in Saqqara」）。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_dahshur_casing",
+      "landmarkId": "cairo_dahshur",
+      "kind": "hotspot",
+      "titleJa": "残った化粧石",
+      "descriptionJa": "下の方の面は、磨いた石灰岩の化粧石が多く残って、なめらかに見える。ほかのピラミッドではほとんど剥がされた石。いちばん急な古典的なピラミッドなので、石を盗みに登るのが危なすぎた、と考えられている。",
+      "factId": "eg_fact_cairo_dahshur_casing",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.26,
+        "y": 0.44,
+        "width": 0.2,
+        "height": 0.14
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Bent Pyramid",
+          "url": "https://en.wikipedia.org/wiki/Bent_Pyramid",
+          "checkedAt": "2026-11-29",
+          "claimType": "interpretation",
+          "claimJa": "もとの磨いた石灰岩の化粧石が大部分残るのは、エジプトの約118のピラミッドの中で珍しい。古典的なピラミッドでいちばん急なので、石を盗むのが危なすぎたためとされる（「made stone robbery too dangerous」）。"
+        }
+      ]
+    }
+  ]
+}

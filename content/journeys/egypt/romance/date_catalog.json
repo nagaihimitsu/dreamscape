@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "dates": [
+    {
+      "id": "eg_cairo_date_nile_felucca",
+      "kind": "normal",
+      "chapterId": "cairo",
+      "titleJa": "行きは風、帰りは川",
+      "descriptionJa": "ナイルの帆船ファルーカで、風を受けて川を上り、帆を下ろして流れで戻る。船頭は、川の上でだけよく話す。",
+      "storyId": "places/eg_cairo_nile_felucca.eg_cairo_date_nile_felucca",
+      "destinationId": "cairo_nile_felucca",
+      "backgroundId": "eg_bg_cairo_nile_felucca",
+      "choiceCount": 2,
+      "effectCount": 2,
+      "clearTitleJa": "川の上だけの話",
+      "clearDescriptionJa": "風で川を上り、流れに乗って戻ってきた。船頭のアッバースは、陸では言えない話を一つだけして、陸に上がると黙った。"
+    },
+    {
+      "id": "eg_cairo_date_azhar_park",
+      "kind": "normal",
+      "chapterId": "cairo",
+      "titleJa": "がれきの丘の公園",
+      "descriptionJa": "何百年もがれきを捨ててきた丘の公園で、城塞とミナレットの並びを見下ろす。",
+      "storyId": "places/eg_cairo_azhar_park.eg_cairo_date_azhar_park",
+      "destinationId": "cairo_azhar_park",
+      "backgroundId": "eg_bg_cairo_azhar_park",
+      "choiceCount": 2,
+      "effectCount": 2,
+      "clearTitleJa": "がれきの下の壁",
+      "clearDescriptionJa": "ごみの山の下から、昔の城壁が出てきた丘。{heroine_name}は、自分にも埋めてきたものがある、と言った。"
+    },
+    {
+      "id": "eg_cairo_date_tower",
+      "kind": "normal",
+      "chapterId": "cairo",
+      "titleJa": "突き返された塔",
+      "descriptionJa": "夜のカイロタワーに上る。突き返されたお金で建てた、と伝えられる塔だった。",
+      "storyId": "places/eg_cairo_tower.eg_cairo_date_tower",
+      "destinationId": "cairo_tower",
+      "backgroundId": "eg_bg_cairo_tower",
+      "choiceCount": 2,
+      "effectCount": 2,
+      "clearTitleJa": "一年だけのいちばん",
+      "clearDescriptionJa": "夜のカイロタワーの上で、川と街の灯りを見た。アフリカでいちばん高かったのは、一年だけ。それでも塔は、ずっと立っている。"
+    },
+    {
+      "id": "eg_cairo_date_muizz_street",
+      "kind": "normal",
+      "chapterId": "cairo",
+      "titleJa": "二つの誓いの通り",
+      "descriptionJa": "夜のムイッズ通りを歩く。誓いから建った病院と、誓いから建ったモスクの通り。",
+      "storyId": "places/eg_cairo_muizz_street.eg_cairo_date_muizz_street",
+      "destinationId": "cairo_muizz_street",
+      "backgroundId": "eg_bg_cairo_muizz_street",
+      "choiceCount": 2,
+      "effectCount": 2,
+      "clearTitleJa": "明日の小さな誓い",
+      "clearDescriptionJa": "七百年前の誓いと、六百年前の誓いの通りで、{heroine_name}も小さな誓いを一つ立てた。「明日は、わたしが道を選ぶ」。"
+    },
+    {
+      "id": "eg_cairo_date_nmec",
+      "kind": "normal",
+      "chapterId": "cairo",
+      "titleJa": "パスポートのないミイラ",
+      "descriptionJa": "フスタートの国立エジプト文明博物館で、王のミイラの部屋を訪ねる。大広間で見上げた像の、本人に会いに。",
+      "storyId": "places/eg_cairo_nmec.eg_cairo_date_nmec",
+      "destinationId": "cairo_nmec",
+      "backgroundId": "eg_bg_cairo_nmec",
+      "choiceCount": 2,
+      "effectCount": 2
+    },
+    {
+      "id": "eg_cairo_date_sound_and_light",
+      "kind": "normal",
+      "chapterId": "cairo",
+      "titleJa": "スフィンクスが語る夜",
+      "descriptionJa": "夜の台地のふもとで、光がスフィンクスの顔を照らす。このショーの語り手は、スフィンクスだという。",
+      "storyId": "places/eg_cairo_sound_and_light.eg_cairo_date_sound_and_light",
+      "destinationId": "cairo_sound_and_light",
+      "backgroundId": "eg_bg_cairo_sound_and_light",
+      "choiceCount": 2,
+      "effectCount": 2
+    },
+    {
+      "id": "eg_luxor_date_hatshepsut",
+      "kind": "normal",
+      "chapterId": "luxor",
+      "titleJa": "女王の付けひげ",
+      "descriptionJa": "崖の前の段々の葬祭殿。香りの国への船旅の壁と、付けひげを着けた女王の像。",
+      "clearTitleJa": "付けひげの女王",
+      "clearDescriptionJa": "女王の像の付けひげを見上げて、{heroine_name}は、すぐ悪者を決めてしまう自分の癖を、少しだけ疑ってみた。",
+      "storyId": "places/eg_luxor_hatshepsut.eg_luxor_date_hatshepsut",
+      "destinationId": "luxor_hatshepsut",
+      "backgroundId": "eg_bg_luxor_hatshepsut",
+      "choiceCount": 2,
+      "effectCount": 2
+    },
+    {
+      "id": "eg_luxor_date_memnon",
+      "kind": "normal",
+      "chapterId": "luxor",
+      "titleJa": "直したら黙った石",
+      "descriptionJa": "道ばたに座る二体の巨像。ローマの時代、朝に声を出すと評判になった石。",
+      "clearTitleJa": "風の音しかしない",
+      "clearDescriptionJa": "疑いながら聞いた人と、詩を刻んだ人。直されてから黙った石の前で、二人は少しのあいだ耳をすました。",
+      "storyId": "places/eg_luxor_memnon.eg_luxor_date_memnon",
+      "destinationId": "luxor_memnon",
+      "backgroundId": "eg_bg_luxor_memnon",
+      "choiceCount": 2,
+      "effectCount": 2
+    },
+    {
+      "id": "eg_luxor_date_balloon",
+      "kind": "normal",
+      "chapterId": "luxor",
+      "titleJa": "死者の岸の上の朝",
+      "descriptionJa": "まだ暗いうちに西岸へ渡り、夜明けの気球に乗る。操縦士は、確認を声に出して数える人。",
+      "clearTitleJa": "五、全員、無事",
+      "clearDescriptionJa": "死者の岸の上から、東に日が生まれるのを見た。下に見えた神殿も谷も、指でつまめそうなほど小さかった。",
+      "storyId": "places/eg_luxor_balloon.eg_luxor_date_balloon",
+      "destinationId": "luxor_balloon",
+      "backgroundId": "eg_bg_luxor_balloon",
+      "choiceCount": 2,
+      "effectCount": 2
+    },
+    {
+      "id": "eg_cairo_date_confession",
+      "kind": "confession",
+      "chapterId": "cairo",
+      "titleJa": "割れた石の続き",
+      "descriptionJa": "「帰る前に、もう一度だけ、ここに来たい」。彼女に誘われて、スフィンクスの見物の台へ。鞄から、あの絵はがきとペンが出てきた。",
+      "minRomanceStage": 1,
+      "minAffection": 0,
+      "storyId": "places/eg_cairo_giza_pyramids.eg_cairo_date_confession",
+      "rewardOnlyOnce": true,
+      "backgroundId": "eg_bg_cairo_great_sphinx",
+      "repeatable": false,
+      "needsDeferred": false,
+      "choiceCount": 2,
+      "effectCount": 1,
+      "validationContexts": [
+        {
+          "romanceStage": 1,
+          "confessionReady": false,
+          "confessionResult": "rejected"
+        },
+        {
+          "romanceStage": 2,
+          "confessionReady": false,
+          "confessionResult": "rejected"
+        },
+        {
+          "romanceStage": 2,
+          "confessionReady": false,
+          "confessionResult": "deferred"
+        },
+        {
+          "romanceStage": 3,
+          "confessionReady": true,
+          "confessionResult": "accepted"
+        },
+        {
+          "romanceStage": 3,
+          "confessionReady": false,
+          "confessionResult": "deferred"
+        },
+        {
+          "romanceStage": 3,
+          "confessionReady": false,
+          "confessionResult": "rejected"
+        },
+        {
+          "romanceStage": 4,
+          "confessionReady": false,
+          "confessionResult": "deferred"
+        },
+        {
+          "romanceStage": 4,
+          "confessionReady": true,
+          "confessionResult": "accepted"
+        }
+      ]
+    },
+    {
+      "id": "eg_cairo_date_answer",
+      "kind": "answer",
+      "chapterId": "cairo",
+      "titleJa": "光の朝を",
+      "descriptionJa": "「待って」と言った次の朝。宿の屋上で、彼女が先に待っている。",
+      "minRomanceStage": 2,
+      "minAffection": 0,
+      "storyId": "places/eg_cairo_hotel.eg_cairo_date_answer",
+      "rewardOnlyOnce": true,
+      "backgroundId": "eg_bg_cairo_islamic_cairo",
+      "repeatable": false,
+      "needsDeferred": true,
+      "choiceCount": 1,
+      "effectCount": 1,
+      "validationContexts": [
+        {
+          "romanceStage": 2,
+          "confessionReady": false,
+          "confessionResult": "rejected",
+          "endingReached": false
+        },
+        {
+          "romanceStage": 3,
+          "confessionReady": true,
+          "confessionResult": "accepted",
+          "endingReached": false
+        },
+        {
+          "romanceStage": 3,
+          "confessionReady": false,
+          "confessionResult": "rejected",
+          "endingReached": false
+        },
+        {
+          "romanceStage": 4,
+          "confessionReady": true,
+          "confessionResult": "accepted",
+          "endingReached": false
+        },
+        {
+          "romanceStage": 4,
+          "confessionReady": false,
+          "confessionResult": "rejected",
+          "endingReached": false
+        }
+      ]
+    }
+  ]
+}

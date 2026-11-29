@@ -1,0 +1,322 @@
+{
+  "schemaVersion": 1,
+  "flags": [
+    {
+      "id": "eg_cairo_rana_called",
+      "noteJa": "イブン・トゥールーンの推理クイズCで、ラナが婚約者に自分で電話し「会って話したい」と言った（推理クイズの終わりの選択肢で、どれを選んでも立つ）"
+    },
+    {
+      "id": "eg_luxor_tut_tomb_entered",
+      "noteJa": "王家の谷で、ツタンカーメン王墓の別の券を買って入った（王家の谷の本筋と、推理クイズBで読む）"
+    },
+    {
+      "id": "eg_luxor_let_edmund_write",
+      "noteJa": "北行きの寝台列車で、主人公が「いい話になるなら」と作家に書かせようとした（ルクソールの担当が立てる。タハリールの推理クイズ・カイロへ戻った朝の仲直りが読む）"
+    },
+    {
+      "id": "eg_luxor_yusuf_returned",
+      "noteJa": "ルクソールのフィナーレで、ユースフが一時間たたずに祖母のところへ走って戻った（いつも立つ。エピローグで読む）"
+    },
+    {
+      "id": "eg_luxor_train_quarrel",
+      "noteJa": "北行きの寝台列車で、作家に二人の話を書かせるかで言い合いになった（ルクソールの担当の eg_luxor_depart.ink が立てる。カイロへ戻った朝の仲直り eg_cairo_return_makeup が読む）"
+    },
+    {
+      "id": "eg_cairo_scarf_self",
+      "noteJa": "イスラーム地区で、スカーフを彼女が自分で巻くと決めた（単位4が立てる。告白のデートとエピローグで一言）"
+    },
+    {
+      "id": "eg_cairo_haggled",
+      "noteJa": "ハーン・ハリーリの香油の店で、彼女が自分で値段を言って値切った（360で買った）。路地のアフワ・カイロの布の店・SNS・告白のデートで読む"
+    },
+    {
+      "id": "eg_cairo_declined_perfume",
+      "noteJa": "ハーン・ハリーリで、香油の小瓶を彼女が「いまはいいです」と断った（単位4が立てる。告白のデートが、香油を持っているかの代わりに読む）"
+    },
+    {
+      "id": "eg_cairo_her_invitation",
+      "noteJa": "カイロのフィナーレの結果の後、彼女が「帰る前に、もう一度だけ、ここに来たい。わたしから誘ってもいい？」と言った（いつも立つ。告白のデートの冒頭の言い方を変えるだけで、地図に出る条件には書かない）"
+    },
+    {
+      "id": "eg_cairo_wrote_stele",
+      "noteJa": "絵はがきの余白に、彼女が続きを書いた。ギザの告白のデートで立つ（返事にかかわらず。ギザの担当）。告白のデートをしなかったときは、カイロのエピローグで受付の台で書いて立つ。エピローグ・絵はがきの持ち物の行が読む"
+    },
+    {
+      "id": "eg_luxor_scarab_walked",
+      "noteJa": "カルナック神殿で、彼女が聖なる池のスカラベのまわりを自分で七回歩いた（ギザの告白のデートで読む）"
+    },
+    {
+      "id": "eg_cairo_train_class_elite",
+      "noteJa": "カイロの出発で、南行きの寝台列車の新しく直した車両（Elite）の二人で一部屋を選んで払った（行き来するたびに立つ。北行きの列車の場面・SNS が読む）"
+    },
+    {
+      "id": "eg_cairo_train_class_standard",
+      "noteJa": "カイロの出発で、南行きの寝台列車の車両（standard）の二人で一部屋を選んで払った"
+    },
+    {
+      "id": "eg_cairo_train_class_single",
+      "noteJa": "カイロの出発で、南行きの寝台列車の一人ずつ一部屋を選んで払った"
+    },
+    {
+      "id": "eg_cairo_train_class_seat",
+      "noteJa": "カイロの出発で、南行きの夜行の座席の列車を選んだ（払った席か、ナビールが押さえておいた席）"
+    },
+    {
+      "id": "eg_cairo_nabil_seats",
+      "noteJa": "カイロの出発で、どの運賃も払えず、ナビールが宿の名前で押さえておいた夜行の座席に払わずに乗った（「いつか、どなたかの忘れ物を届けて」）"
+    },
+    {
+      "id": "eg_cairo_slept_after_deferral",
+      "noteJa": "ギザの告白のデートで「待って」と言われた後、カイロの宿で一度眠った朝（彼女の返事のデート eg_cairo_date_answer が読む）"
+    },
+    {
+      "id": "eg_cairo_wrote_at_desk",
+      "noteJa": "告白のデートで書かなかったので、カイロのエピローグで、受付の台で絵はがきの余白に書いた（告白ではない。エピローグの終わり方と、保留の後の朝の場面が読む）"
+    },
+    {
+      "id": "eg_cairo_tarek_told_player",
+      "noteJa": "ダハシュールで、ターレクがメンフィスで言い間違えたことを、主人公がそっと本人に伝えた"
+    },
+    {
+      "id": "eg_cairo_tarek_told_her",
+      "noteJa": "ダハシュールで、ターレクがメンフィスで言い間違えたことを、彼女が自分で、そっと本人に伝えた"
+    }
+  ],
+  "people": [
+    {
+      "id": "eg_demiana",
+      "cityId": "cairo",
+      "nameJa": "デミアナ",
+      "titleJa": "聖画の店の娘",
+      "descriptionJa": "吊り下げ教会の階段の上で、父の描いた聖画に金を貼っていた。祖母の言い伝えの続きを、自分の言葉で話してくれた。"
+    },
+    {
+      "id": "eg_rana",
+      "cityId": "cairo",
+      "nameJa": "ラナ",
+      "titleJa": "婚約したばかりの人",
+      "descriptionJa": "イブン・トゥールーン・モスクの隣の家の井戸に、婚約者の顔が映らなかったと言っていた。しるしより先に、電話をかけた。"
+    },
+    {
+      "id": "eg_yahya",
+      "cityId": "cairo",
+      "nameJa": "ヤヒヤ",
+      "titleJa": "跡を消せない修復家",
+      "descriptionJa": "大エジプト博物館で古い物の修理をしている。手帳に描くのは、人の手だけ。"
+    },
+    {
+      "id": "eg_edmund",
+      "cityId": "cairo",
+      "nameJa": "エドマンド",
+      "titleJa": "イギリスの作家",
+      "descriptionJa": "カイロの宿のバーで、『ツタンカーメンの呪い』の新しい本の、最後の章を書きあぐねていた作家。書いた行より、消した線のほうが多い。",
+      "callJa": "白髪まじりの男"
+    },
+    {
+      "id": "eg_yusuf",
+      "cityId": "luxor",
+      "nameJa": "ユースフ",
+      "callJa": "御者",
+      "titleJa": "馬車の御者",
+      "descriptionJa": "ルクソール駅前の馬車の御者。馬の名前はカーター。約束を重ねてしまう。"
+    },
+    {
+      "id": "eg_zaynab",
+      "cityId": "luxor",
+      "nameJa": "ザイナブ",
+      "titleJa": "ユースフの祖母",
+      "descriptionJa": "西の岸に住む、口の悪い祖母。神殿のことは、全部知っている。"
+    },
+    {
+      "id": "eg_samir",
+      "cityId": "cairo",
+      "nameJa": "サミール",
+      "titleJa": "寝台車の乗務員",
+      "descriptionJa": "カイロとルクソールを行き来する寝台車の乗務員。ノックは二回。三回のときは、急ぎの用。"
+    },
+    {
+      "id": "eg_said",
+      "cityId": "cairo",
+      "nameJa": "サイード",
+      "callJa": "老人",
+      "titleJa": "店を閉める時計屋",
+      "descriptionJa": "シタデルの時計塔の下で、止まった針に懐中時計を合わせていた老人。城の坂の下の時計屋を、五十二年やってきた。"
+    },
+    {
+      "id": "eg_amal",
+      "cityId": "cairo",
+      "nameJa": "アマル",
+      "callJa": "学生",
+      "titleJa": "毎晩、祖母に電話する学生",
+      "descriptionJa": "アズハル大学で学ぶ、地方の村から来た学生。毎晩、村の祖母にカイロの話を一つずつ聞かせている。"
+    },
+    {
+      "id": "eg_amal_grandmother",
+      "cityId": "cairo",
+      "nameJa": "アマルの祖母",
+      "titleJa": "電話の向こうの声",
+      "descriptionJa": "アマルの電話の向こうの、ゆっくりした声。父が若いころ、アズハルで学んだという。"
+    },
+    {
+      "id": "eg_mahmoud",
+      "cityId": "cairo",
+      "nameJa": "マフムード",
+      "callJa": "香油の店の主人",
+      "titleJa": "値切られたい香油の店の主人",
+      "descriptionJa": "ハーン・ハリーリで四十年、香油の店をしている。値切ってくる客とだけ話す、と言う。"
+    },
+    {
+      "id": "eg_karim",
+      "cityId": "cairo",
+      "nameJa": "カリーム",
+      "callJa": "給仕",
+      "titleJa": "路地のアフワの給仕",
+      "descriptionJa": "ハーン・ハリーリの路地の、小さなアフワの給仕。客の話を全部覚えていて、短くまとめて返す。"
+    },
+    {
+      "id": "eg_hanan",
+      "cityId": "cairo",
+      "nameJa": "ハナーン",
+      "callJa": "布の店の女主人",
+      "titleJa": "ムイッズ通りの布の店の主人",
+      "descriptionJa": "ムイッズ通りの脇道で、ガラベーヤを売っている。客に、自分の顔ではなく鏡を見なさいと言う。"
+    },
+    {
+      "id": "eg_cairo_karkade_seller",
+      "cityId": "cairo",
+      "nameJa": "カルカデ売り"
+    },
+    {
+      "id": "eg_cairo_fanous_seller",
+      "cityId": "cairo",
+      "nameJa": "ランタン屋"
+    },
+    {
+      "id": "eg_dalia",
+      "cityId": "cairo",
+      "nameJa": "ダリア",
+      "callJa": "ガイド",
+      "titleJa": "ギザの台地のガイド",
+      "descriptionJa": "大スフィンクスの見物の台で、団体に三分の説明をしていたガイド。台本にない質問に、一文だけ自分の言葉を足した。"
+    },
+    {
+      "id": "eg_fathi",
+      "cityId": "cairo",
+      "nameJa": "ファトヒ",
+      "callJa": "無線の声",
+      "titleJa": "ダリアの会社の上司",
+      "descriptionJa": "ダリアの会社の上司。団体を時間どおりに回すことと、案内の長さを気にしている。"
+    },
+    {
+      "id": "eg_shaimaa",
+      "cityId": "cairo",
+      "nameJa": "シャイマー",
+      "callJa": "店の女性",
+      "titleJa": "パピルスの店の職人",
+      "descriptionJa": "台地の下の町のパピルスの店で、茎を切って紙を作っていた職人。店主には「古代と同じ紙」と言えと言われている。"
+    },
+    {
+      "id": "eg_cairo_tour_guest",
+      "cityId": "cairo",
+      "nameJa": "団体の客"
+    },
+    {
+      "id": "eg_cairo_papyrus_owner",
+      "cityId": "cairo",
+      "nameJa": "店主"
+    },
+    {
+      "id": "eg_abdu",
+      "cityId": "luxor",
+      "nameJa": "アブドゥ",
+      "titleJa": "カルナック神殿の番人",
+      "descriptionJa": "毎朝、聖なる池のスカラベのまわりを七回歩く番人。娘はカイロの病院の看護師。"
+    },
+    {
+      "id": "eg_hasan",
+      "cityId": "luxor",
+      "nameJa": "ハサン",
+      "titleJa": "王家の谷の墓の番",
+      "descriptionJa": "西岸の村の人。毎日、同じ墓の同じ数字を帳面に写す。呪いの話はしない。"
+    },
+    {
+      "id": "eg_manar",
+      "cityId": "luxor",
+      "nameJa": "マナール",
+      "titleJa": "熱気球の操縦士",
+      "descriptionJa": "確認を声に出して数える操縦士。娘に「空は大丈夫」と言えるように。"
+    },
+    {
+      "id": "eg_luxor_scarab_seller",
+      "cityId": "luxor",
+      "nameJa": "屋台の女",
+      "titleJa": "スカラベのお守りの屋台",
+      "descriptionJa": "カルナック神殿の出口の道ばたで、小さな石のスカラベを売っている。客の指がどれに戻るかを見ている。"
+    },
+    {
+      "id": "eg_luxor_cloth_seller",
+      "cityId": "luxor",
+      "nameJa": "布屋の主人",
+      "titleJa": "市場の布屋",
+      "descriptionJa": "ルクソールの市場の布屋。値段より先に、布の重さを言う。"
+    },
+    {
+      "id": "eg_nabil",
+      "cityId": "cairo",
+      "nameJa": "ナビール",
+      "titleJa": "カイロの宿の受付係",
+      "descriptionJa": "カイロの宿の受付に四十年立つ人。紙の台帳と、忘れ物の引き出しを守っている。もうすぐ、この台を降りる。"
+    },
+    {
+      "id": "eg_mustafa",
+      "cityId": "cairo",
+      "nameJa": "ムスタファ",
+      "callJa": "制服の老人",
+      "titleJa": "元ラムセス駅の駅員",
+      "descriptionJa": "ラムセス駅に四十二年勤めた元駅員。南行きの夜行列車を、新しい上エジプト駅のホームから見送っている。"
+    },
+    {
+      "id": "eg_hatem",
+      "cityId": "cairo",
+      "nameJa": "ハーテム",
+      "callJa": "青年",
+      "titleJa": "碑文を写す大学院生",
+      "descriptionJa": "サッカラの周壁の前で、光が変わる前に、彫られた扉を鉛筆で写していた大学院生。"
+    },
+    {
+      "id": "eg_ashraf",
+      "cityId": "cairo",
+      "nameJa": "アシュラフ",
+      "callJa": "運転手",
+      "titleJa": "タクシーの運転手",
+      "descriptionJa": "サッカラまで乗せてくれたタクシーの運転手。運転して二十年。昼ごはんのターメイヤを分けてくれる。"
+    },
+    {
+      "id": "eg_tarek",
+      "cityId": "cairo",
+      "nameJa": "ターレク",
+      "titleJa": "運転手兼ガイド",
+      "descriptionJa": "ダハシュールとメンフィスへの日帰りツアーの運転手兼ガイド。番号を振った説明のカードを、四十二枚持っている。"
+    },
+    {
+      "id": "eg_abbas",
+      "cityId": "cairo",
+      "nameJa": "アッバース",
+      "callJa": "船頭",
+      "titleJa": "ファルーカの船頭",
+      "descriptionJa": "父の代からのファルーカを操る、ナイルの船頭。陸では口数が少なく、川の上でだけよく話す。"
+    }
+  ],
+  "conditions": {
+    "eg_cairo_cloth_all_owned": {
+      "all": [
+        {
+          "outfit": "eg_galabeya_embroidered"
+        },
+        {
+          "outfit": "eg_galabeya_loose"
+        }
+      ]
+    }
+  }
+}

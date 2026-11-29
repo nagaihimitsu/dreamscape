@@ -121,6 +121,13 @@ describe("tour checks of content:build (tour stage 2a)", () => {
     expect(validateTours(input).every((warning) => warning.kind === "tour-note")).toBe(true);
   });
 
+  it("does not warn about a tour-only place a leg of a tour goes to (a stop on the way, 2026-11-29)", () => {
+    const input = content([tour({ steps: [leg("out", "tst_well"), leg("on", "tst_fort"), visit, leg("back", "tst_hotel")] })]);
+    const withWell = { ...input, cities: input.cities.map((item) => ({ ...item,
+      travel: travel({ places: [...travel().places, place("tst_well", { access: "tour" })] }) })) };
+    expect(notes(withWell).filter((note) => note.includes("Tour-only place without a tour"))).toEqual([]);
+  });
+
   it("does not warn about a hotel scene before the night or a then: of a city without a tour", () => {
     const scenes = [{ id: "tst_evening", cityId: "tst_city", at: [{ hotel: "any" }], priority: -1, then: { move: "tst_square" }, options: [] },
       { id: "tst_other", cityId: "other_city", at: [{ hotel: "any" }], priority: 1, then: { epilogue: true as const }, options: [] }];

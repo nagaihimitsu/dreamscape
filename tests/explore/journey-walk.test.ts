@@ -29,7 +29,7 @@
 // `npm test`, `npm run verify` and `npm run test:walk`: the fixed run. DREAMSCAPE_WALK_SEEDS (comma-separated) and
 // DREAMSCAPE_WALK_STEPS (steps per seed) widen it.
 import { screenFor } from "../../src/domain/screen";
-import { itemUsableIn } from "../../src/domain/item-cities";
+import { itemHeldIn } from "../../src/domain/item-cities";
 import { usableMoney } from "../../src/domain/reservations";
 import { momentQuizBattle } from "../../src/content/scene-schemas";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -46,15 +46,15 @@ import { journeys } from "../../src/content/journeys";
 import { cityStart } from "../../src/dev/scenario-builders";
 import { getActiveBattleContent } from "../../src/domain/battle";
 import { storyBattlesForCity } from "../../src/domain/chapter";
-import { isJourneyComplete } from "../../src/domain/city-travel";
+import { getRoundTripCity, isJourneyComplete } from "../../src/domain/city-travel";
 import { startCityArrival } from "../../src/domain/epilogue";
 import { createGame, validateGameState, type GameState } from "../../src/domain/game";
 import { applyPlayerAction, listPlayerActions, playerActionChange, type PlayerAction } from "../../src/domain/player-action";
 import { loadGame, saveGame } from "../../src/persistence";
 import { journeyStorage } from "../../src/persistence/journey-storage";
 
-const FIXED_STEPS = 1200;
-const RESTART_STEPS = 1200;
+const FIXED_STEPS = 2400;
+const RESTART_STEPS = 2400;
 const TRACE_LENGTH = 25;
 
 function envList(name: string): number[] | undefined {
@@ -123,7 +123,14 @@ function weight(state: GameState, action: PlayerAction): number {
     case "guide_again": return 0.2;
     case "battle_press": case "discover": return 0.4;
     case "battle_observe": return 0.1;
-    case "guide_next": case "observation_next": case "read_epilogue": case "battle_epilogue": case "depart": return 3;
+    case "guide_next": case "observation_next": case "read_epilogue": case "battle_epilogue": return 3;
+    // A round trip (行き来できる都市, 2026-11-29) may be taken at any time: a player goes mostly once the city is done (to the
+    // other city, or back to the city the journey ends in), now and then before (rarely back to a city already done); the departure to a next city stays as it was.
+    case "depart": {
+      const other = getRoundTripCity(state);
+      if (!other || state.completedCityIds.includes(state.currentCityId)) return 3;
+      return state.completedCityIds.includes(other.city.id) ? 0.02 : 0.2;
+    }
     case "wait": return 0.5;
     case "rest": return 0.3;
     // A tour (stage 2a): booked readily when it holds a main part the city's finale needs, rarely cancelled.
@@ -157,6 +164,7 @@ function pick(state: GameState, actions: PlayerAction[], next: () => number): Pl
 /** The content the progression check reads, from the runtime catalogs (the same check as content:build's). */
 const progressionContent: ProgressionContent = {
   journeys, episodes, storyBattles: journeyConfig.storyBattles, battles, landmarks, encounters: encounters.encounters, items: encounters.items, dates,
+  roundTrips: Object.values(cityContents).flatMap(({ city }) => city.roundTripCityId ? [{ cityId: city.id, roundTripCityId: city.roundTripCityId }] : []),
   sceneItems: sceneItemsOf(scenes), clues: tourismClues,
   momentQuizIds: scenes.flatMap((scene) => momentQuizBattle(scene) ?? []),
   // Registered cities only (a journey may list cities not built yet).
@@ -297,7 +305,7 @@ function walk(seed: number, total: number) {
       fail(step, `a scene run once started again: ${met.encounterId}`);
     // A held item is this city's or carried through the journey from a city it has done (the item design §2.8).
     for (const [itemId, status] of Object.entries(changed.inventory))
-      if (status === "held" && !itemUsableIn(changed, itemId, changed.currentCityId)) fail(step, `an item of another city is held: ${itemId}`);
+      if (status === "held" && !itemHeldIn(changed, itemId, changed.currentCityId)) fail(step, `an item of another city is held: ${itemId}`);
     const storage = run(step, "opening the journey's storage", () => journeyStorage(base, journeyId));
     // saveGame validates the state (validateGameState) and refuses a revision that did not increase.
     // (No expected previous snapshot: one tab, so the other-tab check would only repeat a validation.)

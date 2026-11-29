@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "cairo",
+  "roundTripCityId": "luxor",
+  "countryCode": "EG",
+  "nameJa": "カイロ・ギザ",
+  "themeJa": "砂の下の王たちと、千のミナレットの街",
+  "landmarkIdsPlanned": [
+    "cairo_great_sphinx",
+    "cairo_gem",
+    "cairo_saqqara",
+    "cairo_citadel",
+    "cairo_islamic_cairo",
+    "cairo_khan_el_khalili",
+    "cairo_coptic_cairo",
+    "cairo_ibn_tulun",
+    "cairo_egyptian_museum",
+    "cairo_memphis",
+    "cairo_dahshur"
+  ],
+  "productionStatus": "complete",
+  "arrivalStoryId": "places/eg_cairo_hotel.eg_cairo_arrival"
+}
