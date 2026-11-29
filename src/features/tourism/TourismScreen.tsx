@@ -41,7 +41,7 @@ import { useEstablishingShot } from "../../components/useEstablishingShot";
 import { nameBandAt, speakerSpot } from "../../components/name-band";
 import { dialogueObstructed } from "../../components/dialogueObstructed";
 import { DialogueWindowHide, DialogueWindowRestore, useDialogueWindow } from "../../components/DialogueWindowVisibility";
-import { SceneHeading, SceneNotebookTool } from "../../components/SceneHeading";
+import { SceneHeading } from "../../components/SceneHeading";
 import { useSceneTap } from "../../components/useSceneTap";
 import { ObservationViewer } from "./ObservationViewer";
 import { ClueDetails } from "./ClueDetails";
@@ -207,10 +207,7 @@ export function TourismScreen({
       data-testid="tourism-screen"
       {...sceneTap.props}
     >
-      {active.phase === "guide" && <>
-        <SceneHeading label={landmark.nameJa} badge={tourSceneBadge(game)} />
-        <SceneNotebookTool onClick={onNotebook} />
-      </>}
+      {active.phase === "guide" && <SceneHeading label={landmark.nameJa} badge={tourSceneBadge(game)} />}
       {asset.isPlaceholder && (
         <p className="image-placeholder-note">
           仮画像です。実物の細部を再現した資料ではありません。

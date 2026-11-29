@@ -4,6 +4,7 @@ import { NewDot, Sparkle, SPARKLE_MS, useCuePlaying } from "./fx";
 import { Icon } from "./icons";
 import "./held-items.css";
 import "./hud-outfits.css";
+import { focusQuietly } from "./scene-focus";
 
 /** One choice of 「服」: 普段の服 (`id` null) or an outfit bought, with the heroine's small standing picture in it. */
 export type OutfitOption = { id: string | null; name: string; picture: string | null };
@@ -43,7 +44,7 @@ export function HudOutfits({ options, worn, canChange, onWear, onOpen, gained, f
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape" || document.querySelector("dialog[open]")) return;
       setOpen(false);
-      buttonRef.current?.focus();
+      buttonRef.current && focusQuietly(buttonRef.current);
     };
     // A press on another of the header's buttons (above the layer) closes the panel too, and works as usual.
     const onPointerDown = (event: PointerEvent) => {
@@ -111,7 +112,7 @@ export function HudOutfits({ options, worn, canChange, onWear, onOpen, gained, f
       {shown && <>
         <DismissLayer owner={groupRef.current} onClose={(focusWasInside) => {
           setOpen(false);
-          if (focusWasInside) buttonRef.current?.focus({ preventScroll: true });
+          if (focusWasInside) buttonRef.current && focusQuietly(buttonRef.current);
         }} />
         <div ref={detailRef} id={`${id}-detail`} className="held-item-detail hud-outfits-detail" role="dialog" aria-labelledby={`${id}-name`}
           data-testid="hud-outfits-panel">
@@ -119,7 +120,7 @@ export function HudOutfits({ options, worn, canChange, onWear, onOpen, gained, f
             <strong id={`${id}-name`}>服を選ぶ</strong>
             <button type="button" className="modal-close held-item-close" aria-label="服を閉じる" onClick={() => {
               setOpen(false);
-              buttonRef.current?.focus();
+              buttonRef.current && focusQuietly(buttonRef.current);
             }}><Icon name="close" />閉じる</button>
           </div>
           <ul className="hud-outfits-list">

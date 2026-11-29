@@ -31,3 +31,9 @@ dialog.modal.words-note {
 .words-note > .fine-print { margin: 0 0 var(--ds-space-2); }
 /* Cannot be pressed now: the disabled press (styles.css; 2026-11-27 user request: one UI). */
 .note-tabs button:disabled { opacity: 1; border-color: transparent; background: var(--ds-disabled-bg); color: var(--ds-disabled-ink); box-shadow: none; text-shadow: none; }
+/* 手がかり帳's page (2026-11-29): the clue book's own frame (notebook.css) has no padding of its own; the tabs keep its
+   rows' sides and stay above the clue that scrolls. */
+.clue-notebook > .note-tabs { flex: none; margin: 0; padding: 0 var(--ds-space-6) var(--ds-space-2); }
+@media (max-width: 480px) {
+  .clue-notebook > .note-tabs { padding-left: var(--ds-space-4); padding-right: var(--ds-space-4); }
+}

@@ -108,16 +108,8 @@
   .hud-flight { display: none; }
 }
 
-/* ≡メニュー's items' dots (fx.css; on the panel's light ground the muted ink, 5.9:1, at the item's end), and a manual
-   save's ribbon bookmark that drops onto the top right corner of the header's 「セーブ・ロード」 and fades (a brief
-   highlight of the button under reduced motion). */
-.hud-menu-panel .fx-dot {
-  position: static;
-  flex: none;
-  margin-left: auto;
-  background: var(--ds-ink-muted);
-  box-shadow: 0 0 0 var(--ds-edge) var(--ds-surface);
-}
+/* A manual save's ribbon bookmark that drops onto the top right corner of the header's 「セーブ・ロード」 and fades (a
+   brief highlight of the button under reduced motion). */
 .hud-save-mark {
   position: absolute;
   inset: 0;

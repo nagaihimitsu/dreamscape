@@ -10,7 +10,7 @@ export type NotebookCue = { gleam: number; unseen: boolean };
 export const NotebookCueContext = createContext<NotebookCue>({ gleam: 0, unseen: false });
 
 /**
- * Inside a 手がかり帳 button (an `fx-host`, wherever it shows: the header's tool, the observation's own): its キラリ as a
+ * Inside the observation's 手がかり帳 button (an `fx-host`; the header's 「ノート」 has its own, JourneyHud): its キラリ as a
  * clue is recorded while it is on screen, and its dot until the notebook opens (read with its name: 「新しい手がかりあり」).
  */
 export function NotebookCueMarks() {

@@ -349,10 +349,9 @@ export const ops = {
     await page.getByLabel("ヒロインの名前").fill(names[1]);
   },
   /**
-   * The header's ≡メニュー (named 「設定」 until 2026-11-14): a button whose small panel holds セーブ・ロード, 旅の記録,
-   * ノート (旅のことば and 旅の図鑑, for a journey with either; named after its page for a note of one page), 画面の出典 (the
-   * screen's photos and the way into 出典・権利の一覧) and ゲームの設定 (openMenu). While 旅のことば or 旅の図鑑 has something new, its name and 「ノート」's go on with
-   * 「、…に新しい項目あり」 (its dot; the browser may put a space before it, as the words are a separate visually hidden span).
+   * The header's ≡メニュー (named 「設定」 until 2026-11-14): a button whose small panel holds 画面の出典 (the screen's photos
+   * and the way into 出典・権利の一覧) and ゲームの設定 (openMenu). セーブ・ロード, 旅の記録 and ノート are the header's own
+   * marks (2026-11-29: not in the menu; menuItem presses them).
    */
   settingsButton(page: Page): Locator {
     return page.getByRole("navigation", { name: "旅の操作" }).getByRole("button", { name: /^メニュー\s*(?:、|$)/u });
@@ -365,8 +364,13 @@ export const ops = {
     await expect(panel).toBeVisible();
     return panel;
   },
-  /** One of ≡メニュー's items, pressed from its panel (inside the header's 「旅の操作」). */
+  /**
+   * One of ≡メニュー's items, pressed from its panel (inside the header's 「旅の操作」), or the header's own mark of
+   * セーブ・ロード, 旅の記録 or ノート (2026-11-29: out of the menu).
+   */
   async menuItem(page: Page, name: "セーブ・ロード" | "旅の記録" | "ノート" | "画面の出典" | "ゲームの設定") {
+    const mark = { "セーブ・ロード": "hud-save-load", "旅の記録": "hud-records", "ノート": "hud-note" }[name as string];
+    if (mark) return page.getByTestId(mark).click();
     await ops.openMenu(page);
     await page.getByRole("navigation", { name: "旅の操作" }).getByRole("button", { name: new RegExp(`^${name}\\s*(?:、|$)`, "u") }).click();
   },
@@ -595,12 +599,11 @@ export const ops = {
     return detail;
   },
   /**
-   * ≡メニュー → 「ノート」 (2026-11-20: 旅のことば and 旅の図鑑; named after its page for a note of one page): returns the note
+   * The header's 「ノート」 (2026-11-20: 旅のことば and 旅の図鑑; named after its page for a note of one page): returns the note
    * once it takes presses (it opens under the finger and waits a moment).
    */
   async openNote(page: Page): Promise<Locator> {
-    await ops.openMenu(page);
-    await page.getByRole("navigation", { name: "旅の操作" }).getByRole("button", { name: /^(?:ノート|旅のことば|旅の図鑑)\s*(?:、|$)/u }).click();
+    await page.getByTestId("hud-note").click();
     const note = page.getByRole("dialog", { name: /^(?:ノート|旅のことば|旅の図鑑)$/u });
     await expect(note).toBeVisible();
     await expect(note).not.toHaveAttribute("data-settling");
