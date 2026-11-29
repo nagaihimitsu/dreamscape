@@ -12,7 +12,7 @@ import { HeroineNote } from "../battle/HeroineNote";
 import { withNames } from "../romance/names";
 import "./shop-card.css";
 import { FitText } from "../../components/FitText";
-import { ignoreRepeat } from "./PlaceCard";
+import { ignoreRepeat } from "../../components/press-keys";
 
 /** The served path of the heroine in a costume (its neutral picture), or null when it has none. */
 function outfitPicture(costume: string): string | null {

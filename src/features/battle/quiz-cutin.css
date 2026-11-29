@@ -33,7 +33,6 @@
   color: var(--ds-on-dark);
   font-family: var(--ds-font-sans);
   font-size: var(--quiz-cutin-word-size);
-  font-style: italic;
   font-weight: var(--ds-weight-bold);
   line-height: var(--ds-leading-tight);
   letter-spacing: var(--ds-tracking-2);

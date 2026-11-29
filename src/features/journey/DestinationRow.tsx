@@ -1,3 +1,4 @@
+import { ignoreRepeat } from "../../components/press-keys";
 import { aboutMinutes, wayMinutes } from "./travel-time";
 import { PLACE_MARK } from "./place-marks";
 import { useId, type KeyboardEvent } from "react";
@@ -18,10 +19,6 @@ import { withNames } from "../romance/names";
 import { stripText, targetShape } from "./travel-selection";
 import { pressKindOf, type PressScope, type TravelSelectionApi } from "./useTravelSelection";
 
-/** A held key repeats its keydown: only its first press counts (§3.5 guards). */
-function ignoreRepeat(event: KeyboardEvent) {
-  if (event.repeat && (event.key === "Enter" || event.key === " ")) event.preventDefault();
-}
 
 /** Today's row line: the route (or the fastest mode), time, fare, direction, AP and admission. */
 export function formatDestinationMeta(game: GameState, current: TravelPlace, place: TravelDestinationPlace): string {

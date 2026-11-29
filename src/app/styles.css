@@ -1096,7 +1096,7 @@ input[type="checkbox"] { accent-color: var(--ds-dark-2); }
 /* 「声の大きさ」 and 「効果音の大きさ」: the slider fills its 44 px row between its label and its value (the row's input rule sizes checkboxes). */
 .modal .volume-setting { align-items: center; }
 .modal .volume-setting input[type="range"] { flex: 1 1 auto; width: auto; min-width: 0; height: var(--ds-press-small); margin: -10px 0; accent-color: var(--ds-dark-2); }
-.volume-value { flex: none; min-width: 3em; text-align: end; font-variant-numeric: tabular-nums; }
+.volume-value { flex: none; min-width: 3em; text-align: end; }
 @media (max-width: 600px) {
   dialog.modal[aria-labelledby="settings-title"] {
     --modal-pad-top: var(--ds-space-4);
@@ -1195,7 +1195,6 @@ dialog.modal .offline-summary {
 }
 .offline-summary-live {
   margin-left: var(--ds-space-2);
-  font-variant-numeric: tabular-nums;
 }
 /* The title's line under the journey choice while offline: the chosen journey is not on the device. */
 .intro > .offline-hint {

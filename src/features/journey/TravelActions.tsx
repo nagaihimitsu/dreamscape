@@ -1,3 +1,4 @@
+import { ignoreRepeat } from "../../components/press-keys";
 import { useId, useLayoutEffect, useRef } from "react";
 import { Icon } from "../../components/icons";
 import { useMeasuredHeight } from "../../components/useMeasuredHeight";
@@ -65,7 +66,7 @@ export function TravelActions({ game, api, onTravelWait }: {
       </details>
       <button type="button" className={`travel-sleep-toggle${selected ? " is-selected" : ""}`} aria-label="休む" aria-expanded={selected}
         aria-controls={selected ? `${id}-sleep` : undefined} aria-describedby={selected ? `${id}-selected ${id}-hint` : undefined}
-        onKeyDown={(key) => { if (key.repeat && (key.key === "Enter" || key.key === " ")) key.preventDefault(); }}
+        onKeyDown={ignoreRepeat}
         onClick={(click) => {
           wait.current?.removeAttribute("open");
           api.pressSleep(pressKindOf(click));

@@ -9,7 +9,7 @@ import { journeyStorage } from "../persistence/journey-storage";
 import { titleSaveActions, writeExplicitSave, writeNewGame } from "./save-recovery";
 
 const SLOT = "dreamscape.journey.milano.save.v1";
-const staleTab = "別の画面でセーブが更新されています。再読み込みしてからやり直してください。";
+const staleTab = "別の画面でセーブが更新されています。ページを読み込み直してからやり直してください。";
 
 /** One browser's localStorage, shared by every tab, seen through Milan's journey slot. */
 function browser(entries: Record<string, string> = {}) {

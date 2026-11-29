@@ -154,7 +154,7 @@ export function usePresentationSettings(storage: StorageLike = window.localStora
     try {
       if (storage.getItem(key) !== raw.current) {
         setError(
-          "別の画面で表示設定が変更されました。再読み込みしてください。",
+          "別の画面で表示設定が変更されました。ページを読み込み直してください。",
         );
         return false;
       }

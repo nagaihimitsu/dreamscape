@@ -872,7 +872,7 @@ export const ops = {
    * The game takes taps again: right after an answer the battle ignores the second tap of
    * a double tap (`data-answer-settling`), right after a press on a control (or a tap over
    * something on a story scene) the scene takes no reading tap (`data-tap-settling`), and
-   * right after a story scene starts or ends, a load, a journey switch or 再試行 no tap reaches the page
+   * right after a story scene starts or ends, a load, a journey switch or 「もう一度試す」 no tap reaches the page
    * (`data-tap-hold` on the root). Each lasts DOUBLE_TAP_WINDOW_MS. A scene that a move
    * has just started takes no reading tap on the travel transition's card, so this also
    * waits for the transition to go, for the day's end visuals (night-rest, night-leaving, night-fade: a tap ends each) and for

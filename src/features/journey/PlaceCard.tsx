@@ -1,3 +1,4 @@
+import { ignoreRepeat } from "../../components/press-keys";
 import { PLACE_MARK } from "./place-marks";
 import { useId, type KeyboardEvent } from "react";
 import { getCityContent } from "../../content";
@@ -24,10 +25,6 @@ import { visitedPlaceIds } from "./visited-places";
 import "../battle/battle.css";
 import { FitText } from "../../components/FitText";
 
-/** A held key repeats its keydown: only its first press counts (the travel guards). */
-export function ignoreRepeat(event: KeyboardEvent) {
-  if (event.repeat && (event.key === "Enter" || event.key === " ")) event.preventDefault();
-}
 
 /**
  * The name of a card under the row (visible, or for readers only where the chosen row right above names it). No

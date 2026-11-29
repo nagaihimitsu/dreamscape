@@ -735,7 +735,7 @@
 }
 .place-card-mode:disabled,
 .place-card-option:disabled { opacity: 1; border-color: transparent; background: var(--ds-disabled-bg); color: var(--ds-disabled-ink); box-shadow: none; text-shadow: none; cursor: default; }
-.place-card-mode-cost { display: block; font-size: var(--ds-text-small); font-weight: var(--ds-weight-medium); font-variant-numeric: tabular-nums; }
+.place-card-mode-cost { display: block; font-size: var(--ds-text-small); font-weight: var(--ds-weight-medium); }
 /* 「待機」's waits and 「ホテルに戻る」's ways home (PlaceCard CardOptions, 2026-11-14 the UI audit): a press only chooses,
    so they are chips, not the filled look of a button that acts: pills with the modes' thin edge, the chosen one on the
    modes' smoked glass with no mark (2026-11-28 user decision: the modes have none). Their longer words wrap the row,

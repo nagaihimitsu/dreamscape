@@ -30,10 +30,10 @@ export function checkDeleteRequest(storage: StorageLike, session: DeleteSession)
           ? current.status !== "empty"
           : current.status !== "invalid" || current.raw !== protectedOriginal
         : current.status !== "loaded" || !sameGameState(current.state, savedGame)) {
-        return { notice: "別の画面でセーブが更新されています。再読み込みしてからやり直してください。" };
+        return { notice: "別の画面でセーブが更新されています。ページを読み込み直してからやり直してください。" };
       }
     } else if (loaded.status !== "invalid" || current.status !== "invalid" || current.raw === null || current.raw !== loaded.raw) {
-      return { notice: "保存データを確認できません。再読み込みしてからやり直してください。" };
+      return { notice: "保存データを確認できません。ページを読み込み直してからやり直してください。" };
     }
     return { snapshot: { game: storage.getItem(SAVE_KEY), learning: storage.getItem(LEARNING_KEY), sharedKept: storage.otherSlotsInUse?.() ?? false } };
   } catch {

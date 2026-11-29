@@ -14,7 +14,7 @@ export interface LockManagerLike {
 export type JourneyLockHold = {
   /** The page is being hidden (reload, navigation, back-forward cache): give the lock up now. */
   pageHidden(): void;
-  /** The view is gone (unmount, journey switch, 再試行): stop asking and release the lock. */
+  /** The view is gone (unmount, journey switch, 「もう一度試す」): stop asking and release the lock. */
   cancel(): void;
 };
 
@@ -150,7 +150,7 @@ export async function runWithSlotLocks<T>(
 export type JourneyLockNotice = { role: "status" | "alert"; message: string; retry: boolean };
 
 /** null once the lock is held (the journey opens). Without Web Locks the journey stays closed and
- * 再試行 is not offered: nothing would change until the player uses another browser. */
+ * 「もう一度試す」 is not offered: nothing would change until the player uses another browser. */
 export function journeyLockNotice(status: JourneyLockStatus): JourneyLockNotice | null {
   switch (status) {
     case "ready":
@@ -158,7 +158,7 @@ export function journeyLockNotice(status: JourneyLockStatus): JourneyLockNotice 
     case "loading":
       return { role: "status", message: "保存データを確認しています。", retry: false };
     case "busy":
-      return { role: "alert", message: "この旅行編は別のタブで開いています。そちらを閉じてから再試行してください。", retry: true };
+      return { role: "alert", message: "この旅行編は別のタブで開いています。そちらを閉じてから「もう一度試す」を押してください。", retry: true };
     case "unsupported":
       return { role: "alert", retry: false,
         message: "このブラウザでは別タブとの保存競合を防げないため、この旅行編を開けません。対応ブラウザをご利用ください。" };

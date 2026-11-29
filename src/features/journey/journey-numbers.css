@@ -36,7 +36,6 @@
   font-size: var(--ds-text-heading);
   font-weight: var(--ds-weight-bold);
   line-height: var(--ds-leading-tight);
-  font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
 /* In the end roll: no card, the numbers set on the night between two white lines, labels small and spaced. */

@@ -102,7 +102,7 @@ export function ClueNotebook({
               setCurrentId(clues[currentIndex - 1].id);
             }}
           >
-            前へ
+            <span aria-hidden="true">‹</span>
           </button>
           <label className="clue-picker">
             <span className="sr-only">表示する手がかり</span>
@@ -128,7 +128,7 @@ export function ClueNotebook({
               setCurrentId(clues[currentIndex + 1].id);
             }}
           >
-            次へ
+            <span aria-hidden="true">›</span>
           </button>
         </div>
       )}

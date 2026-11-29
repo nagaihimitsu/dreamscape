@@ -75,16 +75,19 @@ dialog.modal.clue-notebook {
   color: var(--ds-ink);
   font-size: var(--ds-text-body);
 }
+/* 「‹」「›」 (2026-11-29: one form of turning a page, as the album's and SNS's; its name is for screen readers). */
 .clue-page-button {
   flex: none;
+  min-width: var(--ds-press-small);
   min-height: var(--ds-press-small);
-  padding: var(--ds-space-2) var(--ds-space-2);
+  padding: 0;
   border: var(--ds-edge) solid transparent;
   box-shadow: var(--ds-press-shadow);
   border-radius: var(--ds-radius-pane);
   background: var(--ds-surface);
   color: var(--ds-ink);
-  font-size: var(--ds-text-note);
+  font-size: var(--ds-text-heading);
+  line-height: 1;
 }
 .clue-page-button:disabled {
   opacity: 1;

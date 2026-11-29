@@ -1,3 +1,4 @@
+import { isPressKey } from "../../components/press-keys";
 import { systemMotionReduced } from "../../components/reduced-motion";
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type SyntheticEvent } from "react";
 import { createPortal } from "react-dom";
@@ -53,7 +54,6 @@ type Ended = {
 type Reaction = { key: number; kind: MiniGameReaction; lineJa?: string };
 
 const prefersLessMotion = systemMotionReduced;
-const isPressKey = (event: KeyboardEvent) => event.key === " " || event.key === "Enter";
 
 /** The games played in this session (the page's life, never saved): their instruction card is one line from then on. */
 const playedThisSession = new Set<string>();
