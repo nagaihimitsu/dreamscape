@@ -574,6 +574,8 @@ export const ops = {
   async selectDestination(page: Page, placeId: string): Promise<Locator> {
     const menu = page.getByTestId("travel-menu");
     const card = menu.getByTestId(`travel-place-${placeId}`);
+    // Free time just shown (after a scene or a load) takes no tap for a moment (tap-hold.ts): a press then is dropped.
+    await expect(page.locator("html[data-tap-hold]")).toHaveCount(0);
     await card.getByRole("button").first().click();
     await expect(card).toHaveAttribute("data-selected", "true");
     const intro = menu.getByTestId("place-card");

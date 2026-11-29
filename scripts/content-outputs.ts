@@ -9,6 +9,8 @@ import { JOURNEY_FILES_FILE, type JourneyFiles } from "./journey-files";
 import { WITHHELD_FILES_FILE, type WithheldFiles } from "./withheld-files";
 import { derivedImageDirectory } from "../src/content/code-images";
 import { generatedScenesSchema } from "../src/content/scene-schemas";
+import { dateCatalogSchema } from "../src/content/schemas";
+import { tourismCatalogSchema } from "../src/content/tourism-schemas";
 import { journeyFilesShip, type Journey } from "../src/content/journey-catalog";
 
 // The outputs of content:build, written after the content was validated:
@@ -21,6 +23,8 @@ export const GENERATED_DIRECTORY = "src/content/generated";
 /** How the outputs were built: `{ extraJourneyFolders: { <journeyId>: <folder> } }`, empty without extra journey folders. */
 export const BUILD_INFO_FILE = `${GENERATED_DIRECTORY}/build-info.json`;
 /** Which journey provides each tourism image, for the credits list (image-rights.ts imageJourneyIndex). */
+/** Catalogs the mirror holds as their schema gives them, which the game reads without checking them again. */
+const GAME_CHECKED_CATALOGS = { "romance/date_catalog.json": dateCatalogSchema, "tourism/catalog.json": tourismCatalogSchema } as const;
 export const IMAGE_JOURNEYS_FILE = `${GENERATED_DIRECTORY}/image-journeys.json`;
 /** Every journey's album images (album-images.ts albumImagesOf; the game reads each journey's from its journey part). */
 export const ALBUM_IMAGES_FILE = `${GENERATED_DIRECTORY}/album-images.json`;
@@ -105,7 +109,11 @@ export function writeContentOutputs(
   // What each scene lets the player hear (the music room imports the file, so it is written even with nothing).
   writeFileSync(path.join(root, SCENE_AUDIO_FILE), `${JSON.stringify(validated.sceneAudio ?? { schemaVersion: 1, stories: {} }, null, 2)}\n`);
   // The game imports the validated, merged catalogs only from this mirror.
-  writeContentMirror(sources, mirrorDirectory(root), validated.catalogOverrides);
+  // The date and tourism catalogs as the game reads them (their schemas' defaults filled in; parsing them again changes
+  // nothing), so src/content/index.ts does not check them again: the largest checks of the title's start on a slow phone.
+  const checked = Object.fromEntries(Object.entries(GAME_CHECKED_CATALOGS).map(([kind, schema]) =>
+    [kind, schema.parse(validated.catalogOverrides?.[kind as CatalogKind] ?? sources.catalogs[kind as CatalogKind]?.value)]));
+  writeContentMirror(sources, mirrorDirectory(root), { ...validated.catalogOverrides, ...checked });
   // Vite serves and builds the game's images from this folder (publicDir in vite.config.ts).
   assemblePublicDirectory(new Map([...sources.publicFiles, ...derivedFiles]), generatedPublicDirectory(root));
   // Which journey each served file belongs to (the production build sorts its files by it for 「オフラインで遊ぶ」), and
