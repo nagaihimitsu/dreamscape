@@ -127,7 +127,7 @@ test("the production build serves no photo or other file of a journey players ca
 });
 
 // 2026-11-29: a slot without a save shows its title before its journey's content (its part) is in; a journey started
-// meanwhile says 「読み込み中…」 and begins as the content comes (JourneyContentGate, GameApp journeyReady). The game's
+// meanwhile says 「読み込み中…」 on its button and begins as the content comes (JourneyContentGate, GameApp journeyReady). The game's
 // service worker would serve the part past the page's route, so this page has none.
 test.describe(() => {
 test.use({ serviceWorkers: "block" });
@@ -139,7 +139,7 @@ test("a first visit sees the title before its journey's content is in, and a jou
   await ops.chooseJourney(page, "milano");
   await ops.fillNames(page);
   await ops.startButton(page).click();
-  await expect(page.getByRole("status").filter({ hasText: "読み込み中…" })).toBeVisible();
+  await expect(ops.startButton(page)).toHaveText("読み込み中…");
   await expect(ops.startButton(page)).toBeDisabled();
   release();
   await expect(ops.startButton(page)).toHaveCount(0);
