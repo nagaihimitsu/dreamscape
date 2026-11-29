@@ -376,7 +376,9 @@ test("the golden triangle kept from セーブ・ロード plays its voices and i
   await ops.waitKept(page, MILANO);
   expect(downloads(server).map((request) => request.path).filter((path) => !own.some(([file]) => file === path))).toEqual([]);
   expect(downloads(server).length).toBeGreaterThan(0);
-  expect((await readOfflineStore(page))?.state?.installed?.journeys).toEqual([MILANO, INDIA]);
+  // Listed in the catalog's order (the Indian journey first since #367).
+  const catalogOrder = journeyCatalog().journeys.map((journey) => journey.id).filter((id) => id === MILANO || id === INDIA);
+  expect((await readOfflineStore(page))?.state?.installed?.journeys).toEqual(catalogOrder);
 
   // The golden triangle is removed: what the journeys share stays for Milano, and its own files go.
   await ops.pressOffline(ops.offlineRow(page, INDIA).getByRole("button", { name: "端末から消す", exact: true }));
@@ -612,6 +614,9 @@ test("two tabs never load at once: while one tab keeps a journey the other says 
   const list = builtList();
   server.slow(300);
   await openTitle(page);
+  // The first tab opens Milano (the title opens the Indian journey first since #367), so the second can open the other.
+  await ops.chooseJourney(page, MILANO);
+  await expect(ops.startButton(page)).toBeVisible();
   await ops.openOfflinePlay(page, "title");
   await ops.keepJourney(page, MILANO);
   await expect(ops.offlineRow(page, MILANO)).toHaveAttribute("data-kind", "running");

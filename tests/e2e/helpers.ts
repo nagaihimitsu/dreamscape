@@ -1,5 +1,6 @@
 import { test as base, expect, type Locator, type Page, type TestInfo } from "@playwright/test";
 import { readFileSync } from "node:fs";
+import { LAST_JOURNEY_KEY } from "../../src/app/last-journey";
 import type { JourneyCatalog } from "../../src/content/journey-catalog";
 import type { QuizDefinition } from "../../src/content/schemas";
 import type { GameState } from "../../src/domain/game";
@@ -340,8 +341,9 @@ export const ops = {
    * Title screen: choose the journey. A page load opens the playable journey last opened in this browser
    * (in a new browser context, the first available one); its save, if any, opens with it.
    * Choosing the journey already chosen changes nothing on the title, so a save placed after the page loaded
-   * (placeSave) would not open: then the page is loaded again, which opens that journey with its save. A page
-   * that opened on the remembered journey's save shows no title at all: then that game is left as it is.
+   * (placeSave) would not open, and the journey would not be remembered: then it is remembered (as a choice does) and
+   * the page is loaded again, which opens that journey with its save. A page that opened on the remembered journey's
+   * save shows no title at all: then that game is left as it is.
    */
   async chooseJourney(page: Page, journeyId: string) {
     const select = page.getByLabel("旅行編");
@@ -349,8 +351,10 @@ export const ops = {
     // The title may show a moment before the saved game opens over it: a select gone meanwhile is that game.
     const chosen = await select.inputValue({ timeout: 2000 }).catch(() => null);
     if (chosen === null) return;
-    if (chosen === journeyId) await page.reload();
-    else await select.selectOption(journeyId);
+    if (chosen === journeyId) {
+      await page.evaluate(([key, id]) => localStorage.setItem(key, id), [LAST_JOURNEY_KEY, journeyId]);
+      await page.reload();
+    } else await select.selectOption(journeyId);
   },
   /**
    * 前回までのあらすじ over a game opened on its save (2026-11-29 user decision: it covers the screen until a tap):

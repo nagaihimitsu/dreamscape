@@ -94,7 +94,10 @@ test("Debug mode: the password in ゲームの設定 turns it on for this device
     /^\/assets\/DebugVoiceRate-[\w-]+\.(?:js|css)$/u];
   const isDebugModePart = (path: string) => debugModeParts.some((part) => part.test(path));
   expect(requestedWhileOff).toBeGreaterThan(0);
-  expect(await expectNoDebugCode(page, requested.slice(0, requestedWhileOff))).toEqual(["milano"]);
+  // The title opens the first playable journey and starts loading its part (the Indian one since #367); Milan's is
+  // then chosen and loaded.
+  const titleJourney = journeyCatalog().journeys.find((journey) => journey.status === "available")!.id;
+  expect(await expectNoDebugCode(page, requested.slice(0, requestedWhileOff))).toEqual([...new Set([titleJourney, "milano"])]);
   expect(requested.slice(requestedWhileOff).some(isDebugModePart)).toBe(true);
   await expectNoDebugCode(page, requested.slice(requestedWhileOff), isDebugModePart);
 
