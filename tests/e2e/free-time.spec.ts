@@ -121,6 +121,7 @@ test("after the night screen's rest the header keeps the night's clock until the
   await page.reload();
   await ops.chooseJourney(page, "golden_triangle");
   await expect(page.getByTestId("night-screen")).toBeVisible();
+  await ops.endRecap(page);
   const clock = page.getByTestId("journey-context");
   await expect(clock).toContainText(/1日目.*21:00/u);
   await expect(page.locator("html[data-tap-hold]")).toHaveCount(0);

@@ -347,6 +347,19 @@ export const ops = {
     if (await select.inputValue() === journeyId) await page.reload();
     else await select.selectOption(journeyId);
   },
+  /**
+   * 前回までのあらすじ over a game opened on its save (2026-11-29 user decision: it covers the screen until a tap):
+   * waits out the hold on taps that came with it, taps it away, and waits out the hold that follows, so the next
+   * press lands on the screen under it.
+   */
+  async endRecap(page: Page) {
+    const recap = page.getByTestId("resume-recap");
+    await expect(recap).toBeVisible();
+    await expect(page.locator("html[data-tap-hold]")).toHaveCount(0);
+    await recap.click();
+    await expect(recap).toHaveCount(0);
+    await expect(page.locator("html[data-tap-hold]")).toHaveCount(0);
+  },
   /** Title screen: the player's and the heroine's names (an empty name leaves its field empty: the journey starts with the default name shown as its placeholder). */
   async fillNames(page: Page, names: readonly [string, string] = ["航", "澪"]) {
     await page.getByLabel("主人公の名前").fill(names[0]);
