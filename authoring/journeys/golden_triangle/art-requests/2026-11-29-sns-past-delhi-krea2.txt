@@ -46,7 +46,7 @@
   写る人: なし
   画角: しゃがんで、上からのぞきこむ
   注意: 本とノートは表紙の色だけを書いた。
-  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. A cardboard box under the front desk of a small Delhi guesthouse, seen from a crouch, looking down into it. In the center of the frame, the open box holds a jumble of forgotten belongings: a black folding umbrella, a white phone charger with its cable coiled, a single blue rubber flip-flop, a grey cotton cap, a thick old book with a faded dark red cloth cover, and a small carved wooden elephant figurine. A notebook with a navy blue cover leans against the rim of the box. Around it are the dark wooden underside of the desk and a worn tiled floor. At night, a desk lamp above casts a warm yellow pool of light down into the box.
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. A cardboard box under the front desk of a small Delhi guesthouse, seen from a crouch, looking down into it. In the center of the frame, the open box holds a jumble of forgotten belongings: a black folding umbrella, a white wall charger with its cable coiled, a single blue rubber flip-flop, a grey cotton cap, a thick old book with a faded dark red cloth cover, and a small carved wooden elephant figurine. A notebook with a navy blue cover leans against the rim of the box. Around it are the dark wooden underside of the desk and a worn tiled floor. At night, a desk lamp above casts a warm yellow pool of light down into the box.
 
 [SNS-P005] ★兄のクリケット
   ファイル名: gt_sns_roohi_cricket
