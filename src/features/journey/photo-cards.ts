@@ -256,7 +256,7 @@ export function sleepWayShortJa({ atHotel, mode, via }: { atHotel: boolean; mode
 /** Why a way home cannot be taken ("" when it can). */
 export function sleepReasonJa(plan: SleepOption["plan"]): string {
   if (plan.ok) return "";
-  return plan.reason === "budget" ? "この移動手段の予算が足りません。" : "この経路では帰れません。";
+  return plan.reason === "budget" ? "この移動手段の旅行予算が足りません。" : "この経路では帰れません。";
 }
 
 /** The ways home that cannot be taken, one line per reason with the ways it holds back (in their order). */

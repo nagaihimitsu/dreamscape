@@ -348,7 +348,7 @@ export function StayCard({ game, api, picked, onPick, onAgain, scope = "page", h
     <CardName id={`${id}-name`} name="ホテル" heading={heading} />
     <div className="place-card-event">
       <h3 className="place-card-event-title">休む</h3>
-      <p className="place-card-hook">ホテルに戻って休み、翌日9:00に出発します。{game.tour?.status === "booked" && "明日の朝、予約したツアーが始まります。"}宿泊費は{formatMoneyForCity(cityId, travelSettings.lodgingCost)}です。予算の不足分は補助されます。</p>
+      <p className="place-card-hook">{atHotel ? "ホテルで休み" : "ホテルに戻って休み"}、翌日9:00に出発します。{game.tour?.status === "booked" && "明日の朝、予約したツアーが始まります。"}宿泊費は{formatMoneyForCity(cityId, travelSettings.lodgingCost)}です。旅行予算の不足分は補助されます。</p>
       {options.length > 0 && <div className="place-card-ways">
         {!atHotel && <CardOptions label="帰り方" chosenKey={chosenKey} onPick={onPick} onAgain={onAgain} options={options.map(({ route, plan }) => ({
           key: sleepWayKey(route), testId: `travel-sleep-route-${route.mode}${route.viaPlaceId ? `-${route.viaPlaceId}` : ""}`,

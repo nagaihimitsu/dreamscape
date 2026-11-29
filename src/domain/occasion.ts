@@ -415,7 +415,7 @@ function moveTiming(state: Readonly<GameState>, to: string, route: { mode: strin
   const start = state.travel.activeEvent?.endMinute ?? state.travel.minute;
   const arrival = start + route.minutes;
   const homes = getTravelHomeRoutes(state as GameState, to).sort(compareRouteCost);
-  if (!homes.length) return { reason: "移動・入場や帰りのための予算が足りません。" };
+  if (!homes.length) return { reason: "移動・入場や帰りのための旅行予算が足りません。" };
   const event = eventId === null ? undefined : getTravelEventDefinition(state as GameState, eventId);
   const place = getCityContent(state.currentCityId).travel.places.find((item) => item.id === to);
   if (event && place) {
@@ -470,7 +470,7 @@ export function planThen(state: Readonly<GameState>, then: SceneThen, sceneId: s
     if (reserve === "none") return { ok: false, reason: "ここからホテルへ帰る経路がありません。" };
     if (reserve === "late") return { ok: false, reason: "今日はホテルへの帰路を含めると時間が足りません。" };
     // (Until it runs, the fare home of today stays kept back too: every save in between keeps it.)
-    if (state.travelBudget - paying < Math.max(state.travel.returnReserve, reserve + money)) return { ok: false, reason: "エピローグでの支払いや帰りのための予算が足りません。" };
+    if (state.travelBudget - paying < Math.max(state.travel.returnReserve, reserve + money)) return { ok: false, reason: "エピローグでの支払いや帰りのための旅行予算が足りません。" };
     return { ok: true, plan: { epilogue: true, sceneId }, cost: 0 };
   }
   const from = state.travel.currentPlaceId;
@@ -486,7 +486,7 @@ export function planThen(state: Readonly<GameState>, then: SceneThen, sceneId: s
   const payments = event ? mainPartPayments(state, event.id) : { money: 0 };
   const cost = route.cost + admission;
   if (state.travelBudget - paying - cost < Math.max(state.travel.returnReserve, timing.fare + payments.money))
-    return { ok: false, reason: "移動・入場や帰りのための予算が足りません。" };
+    return { ok: false, reason: "移動・入場や帰りのための旅行予算が足りません。" };
   return { ok: true, plan: { move: then.move, modeId: route.mode, minutes: route.minutes, eventId: event?.id ?? null, sceneId }, cost };
 }
 
