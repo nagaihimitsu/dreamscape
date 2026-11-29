@@ -223,7 +223,7 @@ export default function DebugMode() {
       {!shot.on && <header className="debug-session-bar">
         <div><strong>Debug · 通常セーブとは別</strong><span data-testid="debug-place">開始地点: {session.info.location}</span></div>
         <button type="button" data-testid="debug-edit-open" onClick={() => setEditing(true)}><span className="debug-bar-keep">フラグ・時刻・</span><wbr /><span className="debug-bar-keep">段階・人</span></button>
-        <button type="button" onClick={backToSettings}>場面の選択へ<wbr />戻る</button>
+        <button type="button" onClick={backToSettings}><span className="debug-bar-keep">場面の選択へ</span><wbr /><span className="debug-bar-keep">戻る</span></button>
       </header>}
       <App key={session.key} storage={session.storage} nextRomanceRoll={session.roll} debug debugAccess={gameAccess} debugShot={shot}
         debugPanel={(state) => <><OccasionCandidatesView state={state} /><SnsDebugView state={state} /></>} />

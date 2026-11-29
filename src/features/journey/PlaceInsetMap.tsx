@@ -37,6 +37,8 @@ type InsetProps = {
   glyph: string;
   /** The places the party has been to (visited-places.ts): their marks carry the stamp of 「行った場所」. */
   visited?: readonly string[];
+  /** Each time the view has settled on the marks (after a move, or its animation): what lies over the map can step aside. */
+  onView?: () => void;
 };
 
 /** Until Leaflet is loaded (leaflet.ts), the empty frame. */
@@ -46,12 +48,14 @@ export function PlaceInsetMap(props: InsetProps) {
   return <div className="place-inset"><div className="place-inset-map" data-testid="place-inset-map" /></div>;
 }
 
-function LeafletInsetMap({ L, here, there, name, glyph, visited = [] }: InsetProps & { L: Leaflet }) {
+function LeafletInsetMap({ L, here, there, name, glyph, visited = [], onView }: InsetProps & { L: Leaflet }) {
   const [tilesFailed, setTilesFailed] = useState(false);
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const marks = useRef<L.LayerGroup | null>(null);
   const viewed = useRef(false);
+  const onViewRef = useRef(onView);
+  onViewRef.current = onView;
   // A list made anew each render would redraw the marks (and move the view again): its ids stand for it.
   const visitedKey = visited.join(" ");
 
@@ -67,10 +71,18 @@ function LeafletInsetMap({ L, here, there, name, glyph, visited = [] }: InsetPro
       if (++errors === 2) setTilesFailed(true);
     }).addTo(map);
     marks.current = L.layerGroup().addTo(map);
+    // Leaflet ends every view change with moveend, an animated one at its end. On the first view the marks are put
+    // on the map only after it (the map's whenReady), so they are read a frame later, where they will stay.
+    let frameId = 0;
+    map.on("moveend", () => {
+      cancelAnimationFrame(frameId);
+      frameId = requestAnimationFrame(() => onViewRef.current?.());
+    });
     mapRef.current = map;
     const resized = new ResizeObserver(() => map.invalidateSize());
     resized.observe(frame);
     return () => {
+      cancelAnimationFrame(frameId);
       resized.disconnect();
       map.remove();
       // As PlaceMap: a zoom animation's timer that remove() leaves running would move the removed panes.

@@ -1,12 +1,12 @@
 import { ignoreRepeat } from "../../components/press-keys";
 import { PLACE_MARK } from "./place-marks";
-import { useId, type KeyboardEvent } from "react";
+import { forwardRef, useId, useImperativeHandle, useRef, useState, type KeyboardEvent } from "react";
 import { getCityContent } from "../../content";
 import { formatMoneyForCity } from "../../content/currency";
 import { transportLabel } from "../../content/transport";
 import type { GameState } from "../../domain/game";
 import type { TravelPlace } from "../../content/travel-schemas";
-import { getDirection, type Direction } from "../../domain/travel";
+import { getDirection } from "../../domain/travel";
 import type { EventChoice, RouteChoice, SleepOption, TravelWaitOption } from "../../domain/travel-destinations";
 import { getTravelEventDefinition, type TravelMode } from "../../domain/travel-game";
 import { compareRouteTime } from "../../domain/travel-routes";
@@ -17,6 +17,7 @@ import {
   sleepWayLabelJa, sleepWayShortJa, WAIT_BLOCKED_JA, waitKey, waitLabelJa, waitLineJa, type DeparturePlan, type PhotoCardEntry,
 } from "./photo-cards";
 import { placeHeroineLine } from "./place-heroine-line";
+import { pillPlace, type PillPlace } from "./direction-pill";
 import { PlaceInsetMap } from "./PlaceInsetMap";
 import { placeDisplayName } from "./travel-labels";
 import { aboutMinutes, formatTravelTime, wayMinutes } from "./travel-time";
@@ -65,6 +66,7 @@ export function PlaceCard({ game, entry, api, plan, onPlan, scope = "page", map 
   go?: boolean;
 }) {
   const id = useId();
+  const pill = useRef<{ place: () => void }>(null);
   const cityId = game.currentCityId;
   const place = entry.place.events[0].place;
   const here = getCityContent(cityId).travel.places.find((item) => item.id === game.travel.currentPlaceId) ?? null;
@@ -89,26 +91,40 @@ export function PlaceCard({ game, entry, api, plan, onPlan, scope = "page", map 
     {several ? <div className="place-card-event-list" role="group" aria-label="することを選ぶ">{events}</div> : events}
     {reserve > 0 && <p className="place-card-note">帰路用に{formatMoneyForCity(cityId, reserve)}を確保（所持金に含む）</p>}
     {map && <div className="place-card-map">
-      <PlaceInsetMap here={here} there={place} name={name} glyph={dateOnly ? PLACE_MARK.date : PLACE_MARK.main} visited={visitedPlaceIds(game)} />
+      <PlaceInsetMap here={here} there={place} name={name} glyph={dateOnly ? PLACE_MARK.date : PLACE_MARK.main} visited={visitedPlaceIds(game)}
+        onView={() => pill.current?.place()} />
       {/* The direction as a small pill over the map's corner (2026-11-20 user decision: the header already names the current place). */}
-      {here && <DirectionPill here={here} place={place} isCurrent={isCurrent} />}
+      {here && <DirectionPill ref={pill} here={here} place={place} isCurrent={isCurrent} />}
     </div>}
   </section>;
 }
 
 /**
- * The inset map frames both marks with north up, so a mark in the top-left corner is the place to the north-west
- * of the other: the destination to the north-west or the west (its name above its disc), or the current place
- * when the destination is to the south-east. Then the pill takes the top-right corner instead of covering it.
+ * The direction over the small map's top-left corner, or wherever over it it covers no mark, label or credit
+ * (pillPlace; 2026-11-29: 「現在地から西」 covered 「最後の晩餐」 at 320 px). Placed each time the map's view settles
+ * (PlaceInsetMap's onView).
  */
-const PILL_RIGHT: ReadonlySet<Direction> = new Set<Direction>(["北西", "西", "南東"]);
-
-function DirectionPill({ here, place, isCurrent }: { here: TravelPlace; place: TravelPlace; isCurrent: boolean }) {
-  const direction = isCurrent ? null : getDirection(here, place);
-  return <p className={`place-card-direction${direction && PILL_RIGHT.has(direction) ? " is-right" : ""}`}>
-    {direction ? `現在地から${direction}` : "現在地"}
-  </p>;
-}
+const DirectionPill = forwardRef<{ place: () => void }, { here: TravelPlace; place: TravelPlace; isCurrent: boolean }>(
+  function DirectionPill({ here, place, isCurrent }, ref) {
+    const [at, setAt] = useState<PillPlace | null>(null);
+    const element = useRef<HTMLParagraphElement>(null);
+    useImperativeHandle(ref, () => ({
+      place() {
+        const pill = element.current;
+        const frame = pill?.parentElement?.querySelector(".place-inset-map");
+        if (!pill || !frame) return;
+        const marks = [...frame.querySelectorAll(".travel-map-marker, .travel-map-marker-label, .leaflet-control-attribution")]
+          .map((mark) => mark.getBoundingClientRect());
+        const next = pillPlace(frame.getBoundingClientRect(), pill.getBoundingClientRect(), marks, at?.side === "right");
+        setAt((was) => was?.side === next.side && was.top === next.top ? was : next);
+      },
+    }), [at]);
+    const direction = isCurrent ? null : getDirection(here, place);
+    // Its top is measured geometry (as the map's own marks), not a step of the room.
+    return <p ref={element} className={`place-card-direction${at?.side === "right" ? " is-right" : ""}`} style={at ? { top: at.top } : undefined}>
+      {direction ? `現在地から${direction}` : "現在地"}
+    </p>;
+  });
 
 /** What the ways of an event need from its card. */
 type WayContext = {
