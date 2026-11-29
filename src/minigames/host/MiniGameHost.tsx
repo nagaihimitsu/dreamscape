@@ -520,7 +520,7 @@ export function MiniGameHost({ tag, ready, cast, environment, slot }: {
             disabled={!armed || load.status !== "loaded" || !!run} onClick={(event) => start(true, false, event.currentTarget)}>練習する</button>}
           <button ref={startButton} type="button" className="primary minigame-start" data-testid="minigame-start"
             disabled={!armed || load.status !== "loaded" || !!run} onClick={(event) => start(false, false, event.currentTarget)}>
-            {load.status === "loading" ? "準備中…" : definition.startJa} <span aria-hidden="true">→</span>
+            {load.status === "loading" ? "読み込み中…" : definition.startJa} <span aria-hidden="true">→</span>
           </button>
         </div>
       )}

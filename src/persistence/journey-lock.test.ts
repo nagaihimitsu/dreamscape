@@ -151,7 +151,7 @@ describe("journey lock", () => {
     const notice = journeyLockNotice("unsupported");
     expect(notice).toEqual({ role: "alert", retry: false,
       message: "このブラウザでは別タブとの保存競合を防げないため、この旅行編を開けません。対応ブラウザをご利用ください。" });
-    expect(journeyLockNotice("loading")).toEqual({ role: "status", message: "保存データを確認しています。", retry: false });
+    expect(journeyLockNotice("loading")).toEqual({ role: "status", message: "読み込み中…", retry: false });
   });
 
   it("keeps the journey closed when a request throws instead of returning a promise, on the first request or a retry", async () => {
