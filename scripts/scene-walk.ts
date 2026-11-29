@@ -1,4 +1,4 @@
-import { Story } from "inkjs";
+import { storyFrom } from "./ink-story";
 import type { Choice } from "inkjs/engine/Choice";
 import { requiredLeaves, type Condition, type Leaf } from "../src/content/condition-schemas";
 import { parseConditionText } from "../src/content/condition-text";
@@ -247,7 +247,7 @@ export function walkScene(walked: SceneWalkInput): number {
     const graph = new Map<string, { next: Set<string>; where: string }>();
     const edge = (from: string, to: string) => graph.get(from)?.next.add(to);
     const make = (overrides: Record<string, boolean>, trueTexts: string[]) => {
-      const story = new Story(input.compiled);
+      const story = storyFrom(input.compiled);
       story.onError = (message) => { throw new Error(message); };
       bindMemoryReader(story, [], input.memoryIds);
       bindItemReader(story, {}, input.itemIds);

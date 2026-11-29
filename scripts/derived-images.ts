@@ -38,7 +38,11 @@ export const DERIVED_IMAGE_SETTINGS = {
 
 /** Bump when the way a copy is encoded changes outside the settings. */
 const cacheFormat = 1;
-/** Cached copies kept (about 30 KiB a card, up to 80 KiB a recap, up to 200 KiB a backdrop); beyond this the least recently used are removed. */
+/**
+ * Cached copies kept beside the ones a build uses (about 30 KiB a card, up to 80 KiB a recap, up to 200 KiB a backdrop):
+ * those of other branches or of the sample journey; beyond them the least recently used are removed. (2026-11-30: a flat
+ * 600 was below the 834 copies of a build, which then encoded the same 234 again every time.)
+ */
 const keptEntries = 600;
 const repositoryRoot = path.resolve(import.meta.dirname, "..");
 export const DERIVED_IMAGE_CACHE_DIRECTORY = path.join(repositoryRoot, "node_modules", ".cache", "dreamscape", "derived-images");
@@ -116,7 +120,7 @@ export async function prepareDerivedImages(
   cacheDirectory = DERIVED_IMAGE_CACHE_DIRECTORY,
 ): Promise<{ files: Map<string, string>; made: number; reused: number }> {
   mkdirSync(cacheDirectory, { recursive: true });
-  removeLeastRecentlyUsed(cacheDirectory, keptEntries);
+  removeLeastRecentlyUsed(cacheDirectory, images.length + keptEntries);
   const sources = new Map<string, Promise<{ bytes: Buffer; hash: string }>>();
   const readSource = (file: string) => {
     if (!sources.has(file)) sources.set(file, readFile(file).then((bytes) => ({ bytes, hash: sha256(bytes) })));

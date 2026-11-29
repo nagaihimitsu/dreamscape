@@ -1,4 +1,4 @@
-import { Story } from "inkjs";
+import { storyFrom } from "./ink-story";
 import type { GeneratedScenes, SceneEntry } from "../src/content/scene-schemas";
 import { knotAddress } from "../src/content/story-address";
 import { landmarkParts, type VisitPart } from "../src/content/tourism-schemas";
@@ -53,7 +53,7 @@ export function scenePaths(scene: SceneEntry, compiled: string, context: TagCont
   const taken = new Set<string>();
   for (const latin of latinNameValues(compiled, "（主人公の名前のローマ字）")) for (const value of scene.conds.length ? [false, true] : [false]) {
     const make = () => {
-      const story = new Story(compiled);
+      const story = storyFrom(compiled);
       story.onError = (message) => { throw new Error(message); };
       story.BindExternalFunction("cond", () => value, true);
       bindItemReader(story, {}, []);

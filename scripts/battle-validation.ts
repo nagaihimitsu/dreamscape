@@ -1,4 +1,4 @@
-import { Story } from "inkjs";
+import { storyFrom } from "./ink-story";
 import type { BattleDefinition, QuizDefinition } from "../src/content/schemas";
 import type { TourismCatalog, TourismClue } from "../src/content/tourism-schemas";
 import { checkLinesWithoutChoice, latinNameValues } from "./ink-validation";
@@ -20,7 +20,7 @@ export function checkHelperKnot(compiled: string, knot: string, conds: readonly 
   const { assignments } = condWalk(conds);
   for (const memories of memorySets) {
     // One story per memory set (its reader is bound once); reset for each read.
-    const story = new Story(compiled);
+    const story = storyFrom(compiled);
     let assignment: Record<string, boolean> = {};
     let ended = false;
     story.onError = (message) => {
