@@ -3,6 +3,7 @@
 export { baraatDance } from "./baraat_dance/definition";
 export { clothFlap } from "./cloth_flap/definition";
 export { cricketBatting } from "./cricket_batting/definition";
+export { feluccaWind } from "./felucca_wind/definition";
 export { golgappaDuel } from "./golgappa_duel/definition";
 export { mehndiHiddenName } from "./mehndi_hidden_name/definition";
 export { monkeyCatch } from "./monkey_catch/definition";

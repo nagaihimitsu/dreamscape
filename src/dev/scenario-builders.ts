@@ -198,6 +198,16 @@ export function playCityToFinaleResult(initial: GameState, options: CityPlayOpti
     if (count > 50) throw new Error(`${cityId} のフィナーレまで進められませんでした。`);
     const special = getNextStoryBattle(state);
     const episode = special ? null : getNextEpisode(state);
+    // A round trip's hub whose finale waits for its other city (Egypt's Cairo, after Luxor): the round trip there, that
+    // city cleared, and the way back, as a player goes.
+    const away = getCities().find((item) => item.id === cityId)?.roundTripCityId;
+    if (!special && !episode && away && !state.completedCityIds.includes(away)) {
+      const there = settleArrival(settleScenes(advanceOccasion(departToNextCity(state, state.revision), () => 0), 0));
+      if (there.currentCityId !== away) throw new Error(`${cityId} から行き来の都市 ${away} へ出発できませんでした。`);
+      state = departFromClearedCity(clearCity(there, options));
+      if (state.currentCityId !== cityId) throw new Error(`${away} から ${cityId} へ戻れませんでした。`);
+      continue;
+    }
     if (!special && !episode) throw new Error(`${cityId} に次のクイズがありません。`);
     // A battle at a tour-only place is played on its tour, as in play (tour stage 2a): booked, the night, the visit, the way back.
     const tour = tourOf(state, special?.battleId ?? episode!.id);
