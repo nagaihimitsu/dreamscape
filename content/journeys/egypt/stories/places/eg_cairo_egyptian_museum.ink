@@ -250,7 +250,7 @@ INCLUDE modules.ink
     # speaker: enemy
     あれは、いちばんいい頁だ。列車で、君の連れはいいと言った
     # speaker: heroine
-    {player_address}は、いいって言いました。わたしは、まだ言っていません
+    この人は、いいって言いました。わたしは、まだ言っていません
     # speaker: heroine
     あの続きは、わたしが書きたいんです。誰かの本の中じゃなくて
     # speaker: narrator
