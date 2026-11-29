@@ -71,7 +71,7 @@ describe("balance:report", () => {
     expect(confession.expectedBestIn).toBeUndefined();
     const text = formatJourneyBalance(input, journeyBalance(input)).join("\n");
     expect(text).toContain("| 見本の街 | ¤460〜¤550 | ¤200 | ¤20 | ¤30〜¤50 | ¤0〜¤500 | ¤0 | ¤710〜¤1,320 |");
-    expect(text).toContain("# on_done: | −¤200 |  | 茶碗 |");
+    expect(text).toContain("# on_done: | −¤200 | 茶碗 |");
   });
 
   it("finds the option IDs of every path through an Ink knot", () => {
