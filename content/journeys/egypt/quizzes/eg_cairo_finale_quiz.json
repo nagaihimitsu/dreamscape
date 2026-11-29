@@ -8,211 +8,195 @@
   "questions": [
     {
       "id": "eg_cairo_finale_q1",
-      "questionEn": "Why didn't the town fix the clock long ago?",
+      "questionEn": "Which country are we in now?",
       "options": [
         {
           "id": "A",
-          "textEn": "Nobody could climb the tower."
+          "textEn": "Egypt."
         },
         {
           "id": "B",
-          "textEn": "Three o'clock became a promise."
+          "textEn": "India."
         },
         {
           "id": "C",
-          "textEn": "The parts were too old."
+          "textEn": "Italy."
         }
       ],
-      "correctOptionId": "B",
+      "correctOptionId": "A",
       "vocabularyJa": [
         {
-          "word": "promise",
-          "meaning": "約束"
-        },
-        {
-          "word": "parts",
-          "meaning": "部品"
+          "word": "country",
+          "meaning": "国"
         }
       ],
-      "hintJa": "「三時に会おう」の意味を思い出す。",
-      "correctExplanationJa": "止まった三時が「来られるときに来て」という約束になった。",
-      "incorrectExplanationJa": "止まった三時が、街の人の約束の言葉になったから。",
+      "hintJa": "（仮）クイズの担当が書き直す仮の問い。",
+      "correctExplanationJa": "（仮）正解は「エジプト。」。",
+      "incorrectExplanationJa": "（仮）正解は「エジプト。」。",
       "sources": [
         {
-          "publisher": "Dreamscape 見本の旅（架空）",
-          "title": "見本の街の設定（架空）",
-          "url": "https://example.com/dreamscape-sample",
-          "checkedAt": "2026-11-06",
-          "claimType": "legend",
-          "claimJa": "見本用の架空の言い伝え：止まった三時は、街の人の約束になった。"
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "Discover Egypt's Monuments",
+          "url": "https://egymonuments.gov.eg",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "エジプト観光・考古省の遺跡案内。ギザ・サッカラ・カイロ・ルクソールの遺跡を、エジプトの遺跡として載せる。"
         }
       ],
       "difficulty": "easy"
     },
     {
       "id": "eg_cairo_finale_q2",
-      "questionEn": "What do visitors often think when they see the clock?",
+      "questionEn": "Which river runs through this city?",
       "options": [
         {
           "id": "A",
-          "textEn": "That it is new."
+          "textEn": "The Nile."
         },
         {
           "id": "B",
-          "textEn": "That it runs too fast."
+          "textEn": "The Thames."
         },
         {
           "id": "C",
-          "textEn": "That it is broken."
+          "textEn": "The Seine."
         }
       ],
-      "correctOptionId": "C",
+      "correctOptionId": "A",
       "vocabularyJa": [
         {
-          "word": "visitors",
-          "meaning": "訪問者"
+          "word": "river",
+          "meaning": "川"
         }
       ],
-      "hintJa": "針はいつ見ても三時を指している。",
-      "correctExplanationJa": "旅人は、針が動かないので壊れていると思う。",
-      "incorrectExplanationJa": "針が動かないので、旅人はまず壊れていると思う。",
+      "hintJa": "（仮）クイズの担当が書き直す仮の問い。",
+      "correctExplanationJa": "（仮）正解は「ナイル川。」。",
+      "incorrectExplanationJa": "（仮）正解は「ナイル川。」。",
       "sources": [
         {
-          "publisher": "Dreamscape 見本の旅（架空）",
-          "title": "見本の街の設定（架空）",
-          "url": "https://example.com/dreamscape-sample",
-          "checkedAt": "2026-11-06",
-          "claimType": "legend",
-          "claimJa": "見本用の架空の言い伝え：旅人は、止まった時計を壊れていると思うことが多い。"
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロではナイル川の帆船（ファルーカ）に、ガーデン・シティの川岸などから乗れる（要約で読んだ）。"
         }
       ],
       "difficulty": "easy"
     },
     {
       "id": "eg_cairo_finale_q3",
-      "questionEn": "Why do the benches in the square face the tower?",
+      "questionEn": "What money do people use here?",
       "options": [
         {
           "id": "A",
-          "textEn": "So people waiting can see the clock."
+          "textEn": "The Egyptian pound."
         },
         {
           "id": "B",
-          "textEn": "To keep the sun out of their eyes."
+          "textEn": "The euro."
         },
         {
           "id": "C",
-          "textEn": "To make room for the market."
+          "textEn": "The yen."
         }
       ],
       "correctOptionId": "A",
       "vocabularyJa": [
         {
-          "word": "benches",
-          "meaning": "ベンチ"
-        },
-        {
-          "word": "face",
-          "meaning": "向く"
-        },
-        {
-          "word": "waiting",
-          "meaning": "待っている"
+          "word": "pound",
+          "meaning": "ポンド（お金の単位）"
         }
       ],
-      "hintJa": "広場は待ち合わせの場所。",
-      "correctExplanationJa": "待つ人が文字盤の三時を見られるように、ベンチは塔を向いている。",
-      "incorrectExplanationJa": "ベンチは、待っている人が文字盤を見られるように塔を向いている。",
+      "hintJa": "（仮）クイズの担当が書き直す仮の問い。",
+      "correctExplanationJa": "（仮）正解は「エジプト・ポンド。」。",
+      "incorrectExplanationJa": "（仮）正解は「エジプト・ポンド。」。",
       "sources": [
         {
-          "publisher": "Dreamscape 見本の旅（架空）",
-          "title": "見本の街の設定（架空）",
-          "url": "https://example.com/dreamscape-sample",
-          "checkedAt": "2026-11-06",
-          "claimType": "legend",
-          "claimJa": "見本用の架空の言い伝え：広場のベンチは、待つ人が文字盤を見られるように塔を向いている。"
+          "publisher": "Egyptian Streets",
+          "title": "Egypt Raises Train and Metro Ticket Prices Starting Today（2026-03-27）",
+          "url": "https://egyptianstreets.com/2026/03/27/egypt-raises-train-and-metro-ticket-prices-starting-today/",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "2026-03-27 から、カイロの地下鉄は9駅まで EGP 10、16駅まで EGP 12、23駅まで EGP 15、39駅まで EGP 20（1人1回）（要約で読んだ）。"
         }
       ],
       "difficulty": "easy"
     },
     {
       "id": "eg_cairo_finale_q4",
-      "questionEn": "When does the keeper ring the bell by hand?",
+      "questionEn": "What language do most people here speak?",
       "options": [
         {
           "id": "A",
-          "textEn": "Every morning at six."
+          "textEn": "Arabic."
         },
         {
           "id": "B",
-          "textEn": "When the mayor asks."
+          "textEn": "French."
         },
         {
           "id": "C",
-          "textEn": "When someone comes back to the town."
+          "textEn": "Japanese."
         }
       ],
-      "correctOptionId": "C",
+      "correctOptionId": "A",
       "vocabularyJa": [
         {
-          "word": "keeper",
-          "meaning": "番人"
+          "word": "language",
+          "meaning": "言葉・言語"
         }
       ],
-      "hintJa": "鐘は時刻の合図ではない。",
-      "correctExplanationJa": "街に戻ってきた人がいるときに鳴らす。",
-      "incorrectExplanationJa": "鐘は、街に戻ってきた人がいるときに手で鳴らす。",
+      "hintJa": "（仮）クイズの担当が書き直す仮の問い。",
+      "correctExplanationJa": "（仮）正解は「アラビア語。」。",
+      "incorrectExplanationJa": "（仮）正解は「アラビア語。」。",
       "sources": [
         {
-          "publisher": "Dreamscape 見本の旅（架空）",
-          "title": "見本の街の設定（架空）",
-          "url": "https://example.com/dreamscape-sample",
-          "checkedAt": "2026-11-06",
-          "claimType": "legend",
-          "claimJa": "見本用の架空の言い伝え：時計番は、街に戻ってきた人がいるときに鐘を手で鳴らす。"
+          "publisher": "Wikipedia",
+          "title": "Egypt",
+          "url": "https://en.wikipedia.org/wiki/Egypt",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "エジプトの公用語はアラビア語（正則アラビア語）で、話し言葉はエジプトのアラビア語など。"
         }
       ],
       "difficulty": "easy"
     },
     {
       "id": "eg_cairo_finale_q5",
-      "questionEn": "How can you invite a friend here, the local way?",
+      "questionEn": "Which way does the Nile flow?",
       "options": [
         {
           "id": "A",
-          "textEn": "Say \"See you at noon.\""
+          "textEn": "To the north."
         },
         {
           "id": "B",
-          "textEn": "Say \"Meet me at three.\""
+          "textEn": "To the south."
         },
         {
           "id": "C",
-          "textEn": "Say \"Come at five sharp.\""
+          "textEn": "To the west."
         }
       ],
-      "correctOptionId": "B",
+      "correctOptionId": "A",
       "vocabularyJa": [
         {
-          "word": "invite",
-          "meaning": "誘う"
-        },
-        {
-          "word": "local",
-          "meaning": "地元の"
+          "word": "flow",
+          "meaning": "流れる"
         }
       ],
-      "hintJa": "この街の誘いの言葉は、時計と関係がある。",
-      "correctExplanationJa": "「三時に会おう」が、この街の誘いの言葉。",
-      "incorrectExplanationJa": "この街では「三時に会おう」と誘う。来られるときに来て、という意味。",
+      "hintJa": "（仮）クイズの担当が書き直す仮の問い。",
+      "correctExplanationJa": "（仮）正解は「北へ。」。",
+      "incorrectExplanationJa": "（仮）正解は「北へ。」。",
       "sources": [
         {
-          "publisher": "Dreamscape 見本の旅（架空）",
-          "title": "見本の街の設定（架空）",
-          "url": "https://example.com/dreamscape-sample",
-          "checkedAt": "2026-11-06",
-          "claimType": "legend",
-          "claimJa": "見本用の架空の言い伝え：この街では「三時に会おう」と言って人を誘う。"
+          "publisher": "The Fitzwilliam Museum, Education Department",
+          "title": "Fact Sheet: The Ancient Egyptians（Boats）",
+          "url": "https://schools.fitzmuseum.cam.ac.uk/wp-content/uploads/2022/03/fs_boats.pdf",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ナイルの流れは南から北へ、いつもの風は北から南へ吹く。墓に納めた舟の模型はふつう二つ一組で、一つは帆を上げて上流へ行く舟、もう一つは漕いで下流へ下る舟。"
         }
       ],
       "difficulty": "easy"

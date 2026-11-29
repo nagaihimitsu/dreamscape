@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "id": "eg_cairo_main_saqqara_quiz",
+  "landmarkId": "cairo_saqqara",
+  "englishLevel": "A2",
+  "questions": [
+    {
+      "id": "eg_cairo_saqqara_q1",
+      "questionEn": "Which country are we in now?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "Egypt."
+        },
+        {
+          "id": "B",
+          "textEn": "India."
+        },
+        {
+          "id": "C",
+          "textEn": "Italy."
+        }
+      ],
+      "correctOptionId": "A",
+      "vocabularyJa": [
+        {
+          "word": "country",
+          "meaning": "国"
+        }
+      ],
+      "hintJa": "（仮）クイズの担当が書き直す仮の問い。",
+      "correctExplanationJa": "（仮）正解は「エジプト。」。",
+      "incorrectExplanationJa": "（仮）正解は「エジプト。」。",
+      "sources": [
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "Discover Egypt's Monuments",
+          "url": "https://egymonuments.gov.eg",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "エジプト観光・考古省の遺跡案内。ギザ・サッカラ・カイロ・ルクソールの遺跡を、エジプトの遺跡として載せる。"
+        }
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "eg_cairo_saqqara_q2",
+      "questionEn": "Which river runs through this city?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "The Nile."
+        },
+        {
+          "id": "B",
+          "textEn": "The Thames."
+        },
+        {
+          "id": "C",
+          "textEn": "The Seine."
+        }
+      ],
+      "correctOptionId": "A",
+      "vocabularyJa": [
+        {
+          "word": "river",
+          "meaning": "川"
+        }
+      ],
+      "hintJa": "（仮）クイズの担当が書き直す仮の問い。",
+      "correctExplanationJa": "（仮）正解は「ナイル川。」。",
+      "incorrectExplanationJa": "（仮）正解は「ナイル川。」。",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロではナイル川の帆船（ファルーカ）に、ガーデン・シティの川岸などから乗れる（要約で読んだ）。"
+        }
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "eg_cairo_saqqara_q3",
+      "questionEn": "What money do people use here?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "The Egyptian pound."
+        },
+        {
+          "id": "B",
+          "textEn": "The euro."
+        },
+        {
+          "id": "C",
+          "textEn": "The yen."
+        }
+      ],
+      "correctOptionId": "A",
+      "vocabularyJa": [
+        {
+          "word": "pound",
+          "meaning": "ポンド（お金の単位）"
+        }
+      ],
+      "hintJa": "（仮）クイズの担当が書き直す仮の問い。",
+      "correctExplanationJa": "（仮）正解は「エジプト・ポンド。」。",
+      "incorrectExplanationJa": "（仮）正解は「エジプト・ポンド。」。",
+      "sources": [
+        {
+          "publisher": "Egyptian Streets",
+          "title": "Egypt Raises Train and Metro Ticket Prices Starting Today（2026-03-27）",
+          "url": "https://egyptianstreets.com/2026/03/27/egypt-raises-train-and-metro-ticket-prices-starting-today/",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "2026-03-27 から、カイロの地下鉄は9駅まで EGP 10、16駅まで EGP 12、23駅まで EGP 15、39駅まで EGP 20（1人1回）（要約で読んだ）。"
+        }
+      ],
+      "difficulty": "easy"
+    }
+  ]
+}

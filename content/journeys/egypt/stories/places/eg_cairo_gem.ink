@@ -1,0 +1,25 @@
+// （仮）大エジプト博物館の場所のファイル。データの担当が content:build を通すために置いた仮の knot だけがある。シナリオの担当が書き直す。
+INCLUDE modules.ink
+-> DONE
+
+=== eg_cairo_gem_guide ===
+# scene: guide
+# background: eg_bg_cairo_gem
+# speaker: narrator
+（仮）大エジプト博物館の観光案内。
+-> END
+
+=== eg_cairo_main_gem_battle ===
+# scene: battle
+# background: eg_bg_cairo_gem
+# speaker: narrator
+（仮）大エジプト博物館のクイズの会話。
+-> quiz(1) ->
+# background: eg_bg_cairo_gem
+-> quiz(2) ->
+# background: eg_bg_cairo_gem
+-> quiz(3) ->
+# background: eg_bg_cairo_gem
+# speaker: narrator
+（仮）クイズの会話の終わり。
+-> END

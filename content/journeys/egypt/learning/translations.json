@@ -1,472 +1,966 @@
 {
   "schemaVersion": 1,
   "questions": {
-    "eg_cairo_clock_tower_q1": {
+    "eg_cairo_great_sphinx_q1": {
       "source": {
-        "questionEn": "The clock broke long ago. What did the town do?",
+        "questionEn": "Which country are we in now?",
         "options": [
           {
             "id": "A",
-            "textEn": "They built a new tower."
+            "textEn": "Egypt."
           },
           {
             "id": "B",
-            "textEn": "They moved the clock to the market."
+            "textEn": "India."
           },
           {
             "id": "C",
-            "textEn": "They kept it at three."
-          }
-        ],
-        "correctOptionId": "C"
-      },
-      "questionJa": "時計はずっと前に壊れた。街はどうした？",
-      "optionsJa": {
-        "A": "新しい塔を建てた。",
-        "B": "時計を市場へ移した。",
-        "C": "三時のままにしておいた。"
-      }
-    },
-    "eg_cairo_clock_tower_q1@B2": {
-      "source": {
-        "questionEn": "Long after the clock stopped working, how did the town choose to deal with it?",
-        "options": [
-          {
-            "id": "A",
-            "textEn": "They replaced the tower with a taller one."
-          },
-          {
-            "id": "B",
-            "textEn": "They had the clock carried off to the market."
-          },
-          {
-            "id": "C",
-            "textEn": "They left its hands pointing at three on purpose."
-          }
-        ],
-        "correctOptionId": "C"
-      },
-      "questionJa": "時計が動かなくなってからずっと後、街はそれをどう扱うことにした？",
-      "optionsJa": {
-        "A": "塔をもっと高い塔に建て替えた。",
-        "B": "時計を市場へ運び出させた。",
-        "C": "針をわざと三時に向けたままにした。"
-      }
-    },
-    "eg_cairo_clock_tower_q2": {
-      "source": {
-        "questionEn": "In this town, what does \"Meet me at three\" mean?",
-        "options": [
-          {
-            "id": "A",
-            "textEn": "Come exactly at three o'clock."
-          },
-          {
-            "id": "B",
-            "textEn": "Come when you are free."
-          },
-          {
-            "id": "C",
-            "textEn": "Do not come today."
-          }
-        ],
-        "correctOptionId": "B"
-      },
-      "questionJa": "この街で「三時に会おう」はどういう意味？",
-      "optionsJa": {
-        "A": "ちょうど三時に来て。",
-        "B": "来られるときに来て。",
-        "C": "今日は来ないで。"
-      }
-    },
-    "eg_cairo_clock_tower_q3": {
-      "source": {
-        "questionEn": "The keeper still rings the bell by hand. When?",
-        "options": [
-          {
-            "id": "A",
-            "textEn": "When someone comes back to the town."
-          },
-          {
-            "id": "B",
-            "textEn": "Every hour."
-          },
-          {
-            "id": "C",
-            "textEn": "Only at night."
+            "textEn": "Italy."
           }
         ],
         "correctOptionId": "A"
       },
-      "questionJa": "時計番は今も手で鐘を鳴らす。いつ？",
+      "questionJa": "今、わたしたちはどの国にいる？",
       "optionsJa": {
-        "A": "誰かが街に戻ってきたとき。",
-        "B": "一時間ごと。",
-        "C": "夜だけ。"
+        "A": "エジプト。",
+        "B": "インド。",
+        "C": "イタリア。"
       }
     },
-    "eg_cairo_market_b_q1": {
+    "eg_cairo_great_sphinx_q2": {
       "source": {
-        "questionEn": "How does the morning market start?",
+        "questionEn": "Which river runs through this city?",
         "options": [
           {
             "id": "A",
-            "textEn": "The tower bell rings."
+            "textEn": "The Nile."
           },
           {
             "id": "B",
-            "textEn": "The sellers clap their hands."
+            "textEn": "The Thames."
           },
           {
             "id": "C",
-            "textEn": "A radio calls the time."
-          }
-        ],
-        "correctOptionId": "B"
-      },
-      "questionJa": "朝市はどうやって始まる？",
-      "optionsJa": {
-        "A": "塔の鐘が鳴る。",
-        "B": "店主たちが手をたたく。",
-        "C": "ラジオが時刻を知らせる。"
-      }
-    },
-    "eg_cairo_market_b_q2": {
-      "source": {
-        "questionEn": "How does the baker time her bread?",
-        "options": [
-          {
-            "id": "A",
-            "textEn": "With the tower clock."
-          },
-          {
-            "id": "B",
-            "textEn": "By asking her neighbor."
-          },
-          {
-            "id": "C",
-            "textEn": "With a sand timer."
-          }
-        ],
-        "correctOptionId": "C"
-      },
-      "questionJa": "パン屋はパンの焼き時間をどう計る？",
-      "optionsJa": {
-        "A": "塔の時計で。",
-        "B": "隣の人に聞いて。",
-        "C": "砂時計で。"
-      }
-    },
-    "eg_cairo_market_b_q3": {
-      "source": {
-        "questionEn": "So, do people here keep time?",
-        "options": [
-          {
-            "id": "A",
-            "textEn": "Yes, each in their own way."
-          },
-          {
-            "id": "B",
-            "textEn": "No, nobody does."
-          },
-          {
-            "id": "C",
-            "textEn": "Only the mayor does."
+            "textEn": "The Seine."
           }
         ],
         "correctOptionId": "A"
       },
-      "questionJa": "では、この街の人は時間を守る？",
+      "questionJa": "この町を流れる川は？",
       "optionsJa": {
-        "A": "守る。それぞれのやり方で。",
-        "B": "守らない。誰も。",
-        "C": "町長だけが守る。"
+        "A": "ナイル川。",
+        "B": "テムズ川。",
+        "C": "セーヌ川。"
       }
     },
-    "eg_cairo_library_c_q1": {
+    "eg_cairo_great_sphinx_q3": {
       "source": {
-        "questionEn": "What does the town diary record many times?",
+        "questionEn": "What money do people use here?",
         "options": [
           {
             "id": "A",
-            "textEn": "Repairs of the clock."
+            "textEn": "The Egyptian pound."
           },
           {
             "id": "B",
-            "textEn": "Visits from the mayor."
+            "textEn": "The euro."
           },
           {
             "id": "C",
-            "textEn": "Repairs of the bell."
-          }
-        ],
-        "correctOptionId": "C"
-      },
-      "questionJa": "町の日誌に何度も書かれているのは？",
-      "optionsJa": {
-        "A": "時計の修理。",
-        "B": "町長の訪問。",
-        "C": "鐘の修理。"
-      }
-    },
-    "eg_cairo_library_c_q2": {
-      "source": {
-        "questionEn": "What do the old invitations say?",
-        "options": [
-          {
-            "id": "A",
-            "textEn": "At three, in the square."
-          },
-          {
-            "id": "B",
-            "textEn": "At noon, at the station."
-          },
-          {
-            "id": "C",
-            "textEn": "Any time, at home."
+            "textEn": "The yen."
           }
         ],
         "correctOptionId": "A"
       },
-      "questionJa": "古い招待状には何と書いてある？",
+      "questionJa": "ここで人々が使うお金は？",
       "optionsJa": {
-        "A": "三時に、広場で。",
-        "B": "正午に、駅で。",
-        "C": "いつでも、家で。"
+        "A": "エジプト・ポンド。",
+        "B": "ユーロ。",
+        "C": "円。"
       }
     },
-    "eg_cairo_library_c_q3": {
+    "eg_cairo_gem_q1": {
       "source": {
-        "questionEn": "What do the diary and the invitations show together?",
+        "questionEn": "Which country are we in now?",
         "options": [
           {
             "id": "A",
-            "textEn": "The clock was too expensive to fix."
+            "textEn": "Egypt."
           },
           {
             "id": "B",
-            "textEn": "The town kept the clock at three on purpose."
+            "textEn": "India."
           },
           {
             "id": "C",
-            "textEn": "Nobody noticed the clock."
+            "textEn": "Italy."
           }
         ],
-        "correctOptionId": "B"
+        "correctOptionId": "A"
       },
-      "questionJa": "日誌と招待状を合わせると、何が分かる？",
+      "questionJa": "今、わたしたちはどの国にいる？",
       "optionsJa": {
-        "A": "時計は直すには高すぎた。",
-        "B": "街はわざと時計を三時のままにしておいた。",
-        "C": "誰も時計に気づかなかった。"
+        "A": "エジプト。",
+        "B": "インド。",
+        "C": "イタリア。"
+      }
+    },
+    "eg_cairo_gem_q2": {
+      "source": {
+        "questionEn": "Which river runs through this city?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The Nile."
+          },
+          {
+            "id": "B",
+            "textEn": "The Thames."
+          },
+          {
+            "id": "C",
+            "textEn": "The Seine."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "この町を流れる川は？",
+      "optionsJa": {
+        "A": "ナイル川。",
+        "B": "テムズ川。",
+        "C": "セーヌ川。"
+      }
+    },
+    "eg_cairo_gem_q3": {
+      "source": {
+        "questionEn": "What money do people use here?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The Egyptian pound."
+          },
+          {
+            "id": "B",
+            "textEn": "The euro."
+          },
+          {
+            "id": "C",
+            "textEn": "The yen."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "ここで人々が使うお金は？",
+      "optionsJa": {
+        "A": "エジプト・ポンド。",
+        "B": "ユーロ。",
+        "C": "円。"
+      }
+    },
+    "eg_cairo_saqqara_q1": {
+      "source": {
+        "questionEn": "Which country are we in now?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Egypt."
+          },
+          {
+            "id": "B",
+            "textEn": "India."
+          },
+          {
+            "id": "C",
+            "textEn": "Italy."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "今、わたしたちはどの国にいる？",
+      "optionsJa": {
+        "A": "エジプト。",
+        "B": "インド。",
+        "C": "イタリア。"
+      }
+    },
+    "eg_cairo_saqqara_q2": {
+      "source": {
+        "questionEn": "Which river runs through this city?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The Nile."
+          },
+          {
+            "id": "B",
+            "textEn": "The Thames."
+          },
+          {
+            "id": "C",
+            "textEn": "The Seine."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "この町を流れる川は？",
+      "optionsJa": {
+        "A": "ナイル川。",
+        "B": "テムズ川。",
+        "C": "セーヌ川。"
+      }
+    },
+    "eg_cairo_saqqara_q3": {
+      "source": {
+        "questionEn": "What money do people use here?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The Egyptian pound."
+          },
+          {
+            "id": "B",
+            "textEn": "The euro."
+          },
+          {
+            "id": "C",
+            "textEn": "The yen."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "ここで人々が使うお金は？",
+      "optionsJa": {
+        "A": "エジプト・ポンド。",
+        "B": "ユーロ。",
+        "C": "円。"
+      }
+    },
+    "eg_cairo_citadel_q1": {
+      "source": {
+        "questionEn": "Which country are we in now?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Egypt."
+          },
+          {
+            "id": "B",
+            "textEn": "India."
+          },
+          {
+            "id": "C",
+            "textEn": "Italy."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "今、わたしたちはどの国にいる？",
+      "optionsJa": {
+        "A": "エジプト。",
+        "B": "インド。",
+        "C": "イタリア。"
+      }
+    },
+    "eg_cairo_citadel_q2": {
+      "source": {
+        "questionEn": "Which river runs through this city?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The Nile."
+          },
+          {
+            "id": "B",
+            "textEn": "The Thames."
+          },
+          {
+            "id": "C",
+            "textEn": "The Seine."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "この町を流れる川は？",
+      "optionsJa": {
+        "A": "ナイル川。",
+        "B": "テムズ川。",
+        "C": "セーヌ川。"
+      }
+    },
+    "eg_cairo_citadel_q3": {
+      "source": {
+        "questionEn": "What money do people use here?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The Egyptian pound."
+          },
+          {
+            "id": "B",
+            "textEn": "The euro."
+          },
+          {
+            "id": "C",
+            "textEn": "The yen."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "ここで人々が使うお金は？",
+      "optionsJa": {
+        "A": "エジプト・ポンド。",
+        "B": "ユーロ。",
+        "C": "円。"
+      }
+    },
+    "eg_cairo_islamic_cairo_q1": {
+      "source": {
+        "questionEn": "Which country are we in now?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Egypt."
+          },
+          {
+            "id": "B",
+            "textEn": "India."
+          },
+          {
+            "id": "C",
+            "textEn": "Italy."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "今、わたしたちはどの国にいる？",
+      "optionsJa": {
+        "A": "エジプト。",
+        "B": "インド。",
+        "C": "イタリア。"
+      }
+    },
+    "eg_cairo_islamic_cairo_q2": {
+      "source": {
+        "questionEn": "Which river runs through this city?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The Nile."
+          },
+          {
+            "id": "B",
+            "textEn": "The Thames."
+          },
+          {
+            "id": "C",
+            "textEn": "The Seine."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "この町を流れる川は？",
+      "optionsJa": {
+        "A": "ナイル川。",
+        "B": "テムズ川。",
+        "C": "セーヌ川。"
+      }
+    },
+    "eg_cairo_islamic_cairo_q3": {
+      "source": {
+        "questionEn": "What money do people use here?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The Egyptian pound."
+          },
+          {
+            "id": "B",
+            "textEn": "The euro."
+          },
+          {
+            "id": "C",
+            "textEn": "The yen."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "ここで人々が使うお金は？",
+      "optionsJa": {
+        "A": "エジプト・ポンド。",
+        "B": "ユーロ。",
+        "C": "円。"
+      }
+    },
+    "eg_cairo_khan_el_khalili_q1": {
+      "source": {
+        "questionEn": "Which country are we in now?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Egypt."
+          },
+          {
+            "id": "B",
+            "textEn": "India."
+          },
+          {
+            "id": "C",
+            "textEn": "Italy."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "今、わたしたちはどの国にいる？",
+      "optionsJa": {
+        "A": "エジプト。",
+        "B": "インド。",
+        "C": "イタリア。"
+      }
+    },
+    "eg_cairo_khan_el_khalili_q2": {
+      "source": {
+        "questionEn": "Which river runs through this city?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The Nile."
+          },
+          {
+            "id": "B",
+            "textEn": "The Thames."
+          },
+          {
+            "id": "C",
+            "textEn": "The Seine."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "この町を流れる川は？",
+      "optionsJa": {
+        "A": "ナイル川。",
+        "B": "テムズ川。",
+        "C": "セーヌ川。"
+      }
+    },
+    "eg_cairo_khan_el_khalili_q3": {
+      "source": {
+        "questionEn": "What money do people use here?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The Egyptian pound."
+          },
+          {
+            "id": "B",
+            "textEn": "The euro."
+          },
+          {
+            "id": "C",
+            "textEn": "The yen."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "ここで人々が使うお金は？",
+      "optionsJa": {
+        "A": "エジプト・ポンド。",
+        "B": "ユーロ。",
+        "C": "円。"
+      }
+    },
+    "eg_cairo_coptic_cairo_q1": {
+      "source": {
+        "questionEn": "Which country are we in now?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Egypt."
+          },
+          {
+            "id": "B",
+            "textEn": "India."
+          },
+          {
+            "id": "C",
+            "textEn": "Italy."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "今、わたしたちはどの国にいる？",
+      "optionsJa": {
+        "A": "エジプト。",
+        "B": "インド。",
+        "C": "イタリア。"
+      }
+    },
+    "eg_cairo_coptic_cairo_q2": {
+      "source": {
+        "questionEn": "Which river runs through this city?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The Nile."
+          },
+          {
+            "id": "B",
+            "textEn": "The Thames."
+          },
+          {
+            "id": "C",
+            "textEn": "The Seine."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "この町を流れる川は？",
+      "optionsJa": {
+        "A": "ナイル川。",
+        "B": "テムズ川。",
+        "C": "セーヌ川。"
+      }
+    },
+    "eg_cairo_coptic_cairo_q3": {
+      "source": {
+        "questionEn": "What money do people use here?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The Egyptian pound."
+          },
+          {
+            "id": "B",
+            "textEn": "The euro."
+          },
+          {
+            "id": "C",
+            "textEn": "The yen."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "ここで人々が使うお金は？",
+      "optionsJa": {
+        "A": "エジプト・ポンド。",
+        "B": "ユーロ。",
+        "C": "円。"
+      }
+    },
+    "eg_luxor_karnak_q1": {
+      "source": {
+        "questionEn": "Which country are we in now?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Egypt."
+          },
+          {
+            "id": "B",
+            "textEn": "India."
+          },
+          {
+            "id": "C",
+            "textEn": "Italy."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "今、わたしたちはどの国にいる？",
+      "optionsJa": {
+        "A": "エジプト。",
+        "B": "インド。",
+        "C": "イタリア。"
+      }
+    },
+    "eg_luxor_karnak_q2": {
+      "source": {
+        "questionEn": "Which river runs through this city?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The Nile."
+          },
+          {
+            "id": "B",
+            "textEn": "The Thames."
+          },
+          {
+            "id": "C",
+            "textEn": "The Seine."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "この町を流れる川は？",
+      "optionsJa": {
+        "A": "ナイル川。",
+        "B": "テムズ川。",
+        "C": "セーヌ川。"
+      }
+    },
+    "eg_luxor_karnak_q3": {
+      "source": {
+        "questionEn": "What money do people use here?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The Egyptian pound."
+          },
+          {
+            "id": "B",
+            "textEn": "The euro."
+          },
+          {
+            "id": "C",
+            "textEn": "The yen."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "ここで人々が使うお金は？",
+      "optionsJa": {
+        "A": "エジプト・ポンド。",
+        "B": "ユーロ。",
+        "C": "円。"
+      }
+    },
+    "eg_luxor_valley_of_kings_q1": {
+      "source": {
+        "questionEn": "Which country are we in now?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Egypt."
+          },
+          {
+            "id": "B",
+            "textEn": "India."
+          },
+          {
+            "id": "C",
+            "textEn": "Italy."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "今、わたしたちはどの国にいる？",
+      "optionsJa": {
+        "A": "エジプト。",
+        "B": "インド。",
+        "C": "イタリア。"
+      }
+    },
+    "eg_luxor_valley_of_kings_q2": {
+      "source": {
+        "questionEn": "Which river runs through this city?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The Nile."
+          },
+          {
+            "id": "B",
+            "textEn": "The Thames."
+          },
+          {
+            "id": "C",
+            "textEn": "The Seine."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "この町を流れる川は？",
+      "optionsJa": {
+        "A": "ナイル川。",
+        "B": "テムズ川。",
+        "C": "セーヌ川。"
+      }
+    },
+    "eg_luxor_valley_of_kings_q3": {
+      "source": {
+        "questionEn": "What money do people use here?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The Egyptian pound."
+          },
+          {
+            "id": "B",
+            "textEn": "The euro."
+          },
+          {
+            "id": "C",
+            "textEn": "The yen."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "ここで人々が使うお金は？",
+      "optionsJa": {
+        "A": "エジプト・ポンド。",
+        "B": "ユーロ。",
+        "C": "円。"
       }
     },
     "eg_cairo_finale_q1": {
       "source": {
-        "questionEn": "Why didn't the town fix the clock long ago?",
+        "questionEn": "Which country are we in now?",
         "options": [
           {
             "id": "A",
-            "textEn": "Nobody could climb the tower."
+            "textEn": "Egypt."
           },
           {
             "id": "B",
-            "textEn": "Three o'clock became a promise."
+            "textEn": "India."
           },
           {
             "id": "C",
-            "textEn": "The parts were too old."
+            "textEn": "Italy."
           }
         ],
-        "correctOptionId": "B"
+        "correctOptionId": "A"
       },
-      "questionJa": "なぜ街は昔、時計を直さなかった？",
+      "questionJa": "今、わたしたちはどの国にいる？",
       "optionsJa": {
-        "A": "誰も塔に登れなかったから。",
-        "B": "三時という時刻が約束になったから。",
-        "C": "部品が古すぎたから。"
+        "A": "エジプト。",
+        "B": "インド。",
+        "C": "イタリア。"
       }
     },
     "eg_cairo_finale_q2": {
       "source": {
-        "questionEn": "What do visitors often think when they see the clock?",
+        "questionEn": "Which river runs through this city?",
         "options": [
           {
             "id": "A",
-            "textEn": "That it is new."
+            "textEn": "The Nile."
           },
           {
             "id": "B",
-            "textEn": "That it runs too fast."
+            "textEn": "The Thames."
           },
           {
             "id": "C",
-            "textEn": "That it is broken."
+            "textEn": "The Seine."
           }
         ],
-        "correctOptionId": "C"
+        "correctOptionId": "A"
       },
-      "questionJa": "旅人は時計を見て、よく何と思う？",
+      "questionJa": "この町を流れる川は？",
       "optionsJa": {
-        "A": "新しい。",
-        "B": "進みすぎている。",
-        "C": "壊れている。"
+        "A": "ナイル川。",
+        "B": "テムズ川。",
+        "C": "セーヌ川。"
       }
     },
     "eg_cairo_finale_q3": {
       "source": {
-        "questionEn": "Why do the benches in the square face the tower?",
+        "questionEn": "What money do people use here?",
         "options": [
           {
             "id": "A",
-            "textEn": "So people waiting can see the clock."
+            "textEn": "The Egyptian pound."
           },
           {
             "id": "B",
-            "textEn": "To keep the sun out of their eyes."
+            "textEn": "The euro."
           },
           {
             "id": "C",
-            "textEn": "To make room for the market."
+            "textEn": "The yen."
           }
         ],
         "correctOptionId": "A"
       },
-      "questionJa": "広場のベンチが塔を向いているのはなぜ？",
+      "questionJa": "ここで人々が使うお金は？",
       "optionsJa": {
-        "A": "待つ人が時計を見られるように。",
-        "B": "日差しがまぶしくないように。",
-        "C": "市場の場所を空けるために。"
+        "A": "エジプト・ポンド。",
+        "B": "ユーロ。",
+        "C": "円。"
       }
     },
     "eg_cairo_finale_q4": {
       "source": {
-        "questionEn": "When does the keeper ring the bell by hand?",
+        "questionEn": "What language do most people here speak?",
         "options": [
           {
             "id": "A",
-            "textEn": "Every morning at six."
+            "textEn": "Arabic."
           },
           {
             "id": "B",
-            "textEn": "When the mayor asks."
+            "textEn": "French."
           },
           {
             "id": "C",
-            "textEn": "When someone comes back to the town."
-          }
-        ],
-        "correctOptionId": "C"
-      },
-      "questionJa": "時計番はいつ鐘を手で鳴らす？",
-      "optionsJa": {
-        "A": "毎朝六時。",
-        "B": "町長に頼まれたとき。",
-        "C": "誰かが街に戻ってきたとき。"
-      }
-    },
-    "eg_cairo_finale_q5": {
-      "source": {
-        "questionEn": "How can you invite a friend here, the local way?",
-        "options": [
-          {
-            "id": "A",
-            "textEn": "Say \"See you at noon.\""
-          },
-          {
-            "id": "B",
-            "textEn": "Say \"Meet me at three.\""
-          },
-          {
-            "id": "C",
-            "textEn": "Say \"Come at five sharp.\""
-          }
-        ],
-        "correctOptionId": "B"
-      },
-      "questionJa": "この街らしく友達を誘うには？",
-      "optionsJa": {
-        "A": "「正午に会おう」と言う。",
-        "B": "「三時に会おう」と言う。",
-        "C": "「五時ちょうどに来て」と言う。"
-      }
-    },
-    "eg_cairo_coach_b_q1": {
-      "source": {
-        "questionEn": "Where do the carriages stop in this town?",
-        "options": [
-          {
-            "id": "A",
-            "textEn": "Under the clock tower."
-          },
-          {
-            "id": "B",
-            "textEn": "At the morning market."
-          },
-          {
-            "id": "C",
-            "textEn": "In front of the library."
+            "textEn": "Japanese."
           }
         ],
         "correctOptionId": "A"
       },
-      "questionJa": "この街の乗合馬車は、どこに止まる？",
+      "questionJa": "ここで多くの人が話す言葉は？",
       "optionsJa": {
-        "A": "時計塔の下。",
-        "B": "朝市。",
-        "C": "図書室の前。"
+        "A": "アラビア語。",
+        "B": "フランス語。",
+        "C": "日本語。"
       }
     },
-    "eg_cairo_coach_b_q2": {
+    "eg_cairo_finale_q5": {
       "source": {
-        "questionEn": "What tells the driver to leave?",
+        "questionEn": "Which way does the Nile flow?",
         "options": [
           {
             "id": "A",
-            "textEn": "The hands of the clock."
+            "textEn": "To the north."
           },
           {
             "id": "B",
-            "textEn": "The evening bell."
+            "textEn": "To the south."
           },
           {
             "id": "C",
-            "textEn": "A whistle from the mayor."
+            "textEn": "To the west."
           }
         ],
-        "correctOptionId": "B"
+        "correctOptionId": "A"
       },
-      "questionJa": "御者に出発を知らせるのは何？",
+      "questionJa": "ナイル川はどちらへ流れる？",
       "optionsJa": {
-        "A": "時計の針。",
-        "B": "夕方の鐘。",
-        "C": "町長の笛。"
+        "A": "北へ。",
+        "B": "南へ。",
+        "C": "西へ。"
       }
     },
-    "eg_cairo_coach_b_q3": {
+    "eg_luxor_finale_q1": {
       "source": {
-        "questionEn": "Why did the seller say the carriage had left?",
+        "questionEn": "Which country are we in now?",
         "options": [
           {
             "id": "A",
-            "textEn": "He lost the timetable."
+            "textEn": "Egypt."
           },
           {
             "id": "B",
-            "textEn": "The horses were tired."
+            "textEn": "India."
           },
           {
             "id": "C",
-            "textEn": "He wanted us to stay one more night."
+            "textEn": "Italy."
           }
         ],
-        "correctOptionId": "C"
+        "correctOptionId": "A"
       },
-      "questionJa": "切符売りは、なぜ馬車がもう出たと言った？",
+      "questionJa": "今、わたしたちはどの国にいる？",
       "optionsJa": {
-        "A": "時刻表をなくした。",
-        "B": "馬が疲れていた。",
-        "C": "わたしたちにもう一晩泊まってほしかった。"
+        "A": "エジプト。",
+        "B": "インド。",
+        "C": "イタリア。"
+      }
+    },
+    "eg_luxor_finale_q2": {
+      "source": {
+        "questionEn": "Which river runs through this city?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The Nile."
+          },
+          {
+            "id": "B",
+            "textEn": "The Thames."
+          },
+          {
+            "id": "C",
+            "textEn": "The Seine."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "この町を流れる川は？",
+      "optionsJa": {
+        "A": "ナイル川。",
+        "B": "テムズ川。",
+        "C": "セーヌ川。"
+      }
+    },
+    "eg_luxor_finale_q3": {
+      "source": {
+        "questionEn": "What money do people use here?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The Egyptian pound."
+          },
+          {
+            "id": "B",
+            "textEn": "The euro."
+          },
+          {
+            "id": "C",
+            "textEn": "The yen."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "ここで人々が使うお金は？",
+      "optionsJa": {
+        "A": "エジプト・ポンド。",
+        "B": "ユーロ。",
+        "C": "円。"
+      }
+    },
+    "eg_luxor_finale_q4": {
+      "source": {
+        "questionEn": "What language do most people here speak?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Arabic."
+          },
+          {
+            "id": "B",
+            "textEn": "French."
+          },
+          {
+            "id": "C",
+            "textEn": "Japanese."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "ここで多くの人が話す言葉は？",
+      "optionsJa": {
+        "A": "アラビア語。",
+        "B": "フランス語。",
+        "C": "日本語。"
+      }
+    },
+    "eg_luxor_finale_q5": {
+      "source": {
+        "questionEn": "Which way does the Nile flow?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "To the north."
+          },
+          {
+            "id": "B",
+            "textEn": "To the south."
+          },
+          {
+            "id": "C",
+            "textEn": "To the west."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "ナイル川はどちらへ流れる？",
+      "optionsJa": {
+        "A": "北へ。",
+        "B": "南へ。",
+        "C": "西へ。"
       }
     }
   }

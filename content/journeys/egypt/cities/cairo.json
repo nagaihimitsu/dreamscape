@@ -1,15 +1,20 @@
 {
   "schemaVersion": 1,
   "id": "cairo",
-  "countryCode": "XX",
+  "roundTripCityId": "luxor",
+  "countryCode": "EG",
   "nameJa": "カイロ・ギザ",
-  "themeJa": "針の止まった時計塔がある、見本用の架空の街",
+  "themeJa": "砂の下の王たちと、千のミナレットの街",
   "landmarkIdsPlanned": [
-    "cairo_clock_tower",
-    "cairo_market",
-    "cairo_library",
-    "cairo_coach_stop"
+    "cairo_great_sphinx",
+    "cairo_gem",
+    "cairo_saqqara",
+    "cairo_citadel",
+    "cairo_islamic_cairo",
+    "cairo_khan_el_khalili",
+    "cairo_coptic_cairo",
+    "cairo_ibn_tulun",
+    "cairo_egyptian_museum"
   ],
-  "productionStatus": "prototype",
-  "backdropAssetId": "eg_img_cairo_clock_tower"
+  "productionStatus": "prototype"
 }

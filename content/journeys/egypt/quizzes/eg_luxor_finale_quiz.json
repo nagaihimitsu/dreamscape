@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "id": "eg_luxor_finale_quiz",
+  "landmarkId": null,
+  "scope": "city_finale",
+  "cityId": "luxor",
+  "englishLevel": "A2",
+  "questions": [
+    {
+      "id": "eg_luxor_finale_q1",
+      "questionEn": "Which country are we in now?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "Egypt."
+        },
+        {
+          "id": "B",
+          "textEn": "India."
+        },
+        {
+          "id": "C",
+          "textEn": "Italy."
+        }
+      ],
+      "correctOptionId": "A",
+      "vocabularyJa": [
+        {
+          "word": "country",
+          "meaning": "国"
+        }
+      ],
+      "hintJa": "（仮）クイズの担当が書き直す仮の問い。",
+      "correctExplanationJa": "（仮）正解は「エジプト。」。",
+      "incorrectExplanationJa": "（仮）正解は「エジプト。」。",
+      "sources": [
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "Discover Egypt's Monuments",
+          "url": "https://egymonuments.gov.eg",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "エジプト観光・考古省の遺跡案内。ギザ・サッカラ・カイロ・ルクソールの遺跡を、エジプトの遺跡として載せる。"
+        }
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "eg_luxor_finale_q2",
+      "questionEn": "Which river runs through this city?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "The Nile."
+        },
+        {
+          "id": "B",
+          "textEn": "The Thames."
+        },
+        {
+          "id": "C",
+          "textEn": "The Seine."
+        }
+      ],
+      "correctOptionId": "A",
+      "vocabularyJa": [
+        {
+          "word": "river",
+          "meaning": "川"
+        }
+      ],
+      "hintJa": "（仮）クイズの担当が書き直す仮の問い。",
+      "correctExplanationJa": "（仮）正解は「ナイル川。」。",
+      "incorrectExplanationJa": "（仮）正解は「ナイル川。」。",
+      "sources": [
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "Valley of the Kings",
+          "url": "https://egymonuments.gov.eg/archaeological-sites/valley-of-the-kings/",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールはナイル川の東岸と西岸に分かれ、墓地はふつう西岸に置かれた。"
+        }
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "eg_luxor_finale_q3",
+      "questionEn": "What money do people use here?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "The Egyptian pound."
+        },
+        {
+          "id": "B",
+          "textEn": "The euro."
+        },
+        {
+          "id": "C",
+          "textEn": "The yen."
+        }
+      ],
+      "correctOptionId": "A",
+      "vocabularyJa": [
+        {
+          "word": "pound",
+          "meaning": "ポンド（お金の単位）"
+        }
+      ],
+      "hintJa": "（仮）クイズの担当が書き直す仮の問い。",
+      "correctExplanationJa": "（仮）正解は「エジプト・ポンド。」。",
+      "incorrectExplanationJa": "（仮）正解は「エジプト・ポンド。」。",
+      "sources": [
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "Karnak",
+          "url": "https://egymonuments.gov.eg/archaeological-sites/karnak/",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カルナック神殿の券は、外国人大人 EGP 600（エジプト・ポンド）。"
+        }
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "eg_luxor_finale_q4",
+      "questionEn": "What language do most people here speak?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "Arabic."
+        },
+        {
+          "id": "B",
+          "textEn": "French."
+        },
+        {
+          "id": "C",
+          "textEn": "Japanese."
+        }
+      ],
+      "correctOptionId": "A",
+      "vocabularyJa": [
+        {
+          "word": "language",
+          "meaning": "言葉・言語"
+        }
+      ],
+      "hintJa": "（仮）クイズの担当が書き直す仮の問い。",
+      "correctExplanationJa": "（仮）正解は「アラビア語。」。",
+      "incorrectExplanationJa": "（仮）正解は「アラビア語。」。",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Egypt",
+          "url": "https://en.wikipedia.org/wiki/Egypt",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "エジプトの公用語はアラビア語（正則アラビア語）で、話し言葉はエジプトのアラビア語など。"
+        }
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "eg_luxor_finale_q5",
+      "questionEn": "Which way does the Nile flow?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "To the north."
+        },
+        {
+          "id": "B",
+          "textEn": "To the south."
+        },
+        {
+          "id": "C",
+          "textEn": "To the west."
+        }
+      ],
+      "correctOptionId": "A",
+      "vocabularyJa": [
+        {
+          "word": "flow",
+          "meaning": "流れる"
+        }
+      ],
+      "hintJa": "（仮）クイズの担当が書き直す仮の問い。",
+      "correctExplanationJa": "（仮）正解は「北へ。」。",
+      "incorrectExplanationJa": "（仮）正解は「北へ。」。",
+      "sources": [
+        {
+          "publisher": "The Fitzwilliam Museum, Education Department",
+          "title": "Fact Sheet: The Ancient Egyptians（Boats）",
+          "url": "https://schools.fitzmuseum.cam.ac.uk/wp-content/uploads/2022/03/fs_boats.pdf",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ナイルの流れは南から北へ、いつもの風は北から南へ吹く。墓に納めた舟の模型はふつう二つ一組で、一つは帆を上げて上流へ行く舟、もう一つは漕いで下流へ下る舟。"
+        }
+      ],
+      "difficulty": "easy"
+    }
+  ]
+}

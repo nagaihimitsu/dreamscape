@@ -2,20 +2,268 @@
   "schemaVersion": 1,
   "destinations": [
     {
-      "id": "cairo_tower_square",
+      "id": "cairo_nile_felucca",
       "cityId": "cairo",
-      "nameJa": "時計塔の広場",
-      "nameEn": "Clock Tower Square",
-      "descriptionJa": "ベンチがどれも時計塔を向いている、見本の街の架空の広場。",
-      "backgroundId": "eg_bg_cairo_clock_tower",
+      "nameJa": "ナイルのファルーカ",
+      "nameEn": "Felucca on the Nile",
+      "descriptionJa": "一枚か二枚の大きな三角の帆で走る、ナイルの木の帆船。ガーデン・シティの川岸などから乗れる。",
+      "backgroundId": "eg_bg_cairo_nile_felucca",
       "facts": [
         {
-          "publisher": "Dreamscape 見本の旅（架空）",
-          "title": "見本の街の設定（架空）",
-          "url": "https://example.com/dreamscape-sample",
-          "checkedAt": "2026-11-06",
+          "publisher": "The Fitzwilliam Museum, Education Department",
+          "title": "Fact Sheet: The Ancient Egyptians（Boats）",
+          "url": "https://schools.fitzmuseum.cam.ac.uk/wp-content/uploads/2022/03/fs_boats.pdf",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ナイルの流れは南から北へ、いつもの風は北から南へ吹く。墓に納めた舟の模型はふつう二つ一組で、一つは帆を上げて上流へ行く舟、もう一つは漕いで下流へ下る舟。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Felucca",
+          "url": "https://en.wikipedia.org/wiki/Felucca",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ファルーカは地中海などで使われる帆の木の舟。エジプトなどでは大きな三角の帆を二枚張ることもある。客は10人ほど、乗組員は2〜3人。"
+        }
+      ]
+    },
+    {
+      "id": "cairo_azhar_park",
+      "cityId": "cairo",
+      "nameJa": "アズハル公園",
+      "nameEn": "Al-Azhar Park",
+      "descriptionJa": "何百年もがれきを捨てた丘を公園にし、2005年に開いた。丘の上から城塞やモスクのミナレットの並びが見える。",
+      "backgroundId": "eg_bg_cairo_azhar_park",
+      "facts": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Al-Azhar Park",
+          "url": "https://en.wikipedia.org/wiki/Al-Azhar_Park",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "何百年もがれきを捨てた丘（ダラーサ）を、アーガー・ハーン文化財団が公園にし、2005年に開園した。工事の途中で、ごみの山の下からアイユーブ朝の城壁が現れた。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Al-Azhar Park",
+          "url": "https://en.wikipedia.org/wiki/Al-Azhar_Park",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "公園の費用3千万ドル超はアーガー・ハーン4世の寄付。アーガー・ハーンは、カイロを都にしたファーティマ朝のカリフの子孫にあたるとされる。"
+        }
+      ]
+    },
+    {
+      "id": "cairo_tower",
+      "cityId": "cairo",
+      "nameJa": "カイロタワー",
+      "nameEn": "Cairo Tower",
+      "descriptionJa": "ナイルの中州ゲジーラ島に立つ高さ187mの塔。格子の外壁はハスの花を思わせ、上に展望台と回転レストランがある。",
+      "backgroundId": "eg_bg_cairo_tower",
+      "facts": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Cairo Tower",
+          "url": "https://en.wikipedia.org/wiki/Cairo_Tower",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "1956〜1961年に建てた高さ187mの塔。格子の外壁はハスの花を思わせる。エジプトで37年、アフリカで1年いちばん高かった。上に回転レストランがある。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Cairo Tower",
+          "url": "https://en.wikipedia.org/wiki/Cairo_Tower",
+          "checkedAt": "2026-11-29",
           "claimType": "legend",
-          "claimJa": "見本用の架空の言い伝え：広場のベンチは、待つ人が文字盤を見られるように塔の方を向けて置かれた。"
+          "claimJa": "アーデル・シャヒーン少将が出した文書によれば、アメリカの情報機関がナセル個人に渡した金を、ナセルが塔の建設に回したと伝えられる。"
+        }
+      ]
+    },
+    {
+      "id": "cairo_muizz_street",
+      "cityId": "cairo",
+      "nameJa": "ムイッズ通り",
+      "nameEn": "Al-Muizz Street",
+      "descriptionJa": "ファーティマ朝のカイロを南北に貫いた古い大通り。マムルーク朝の病院やモスク、学院が通りに並ぶ。",
+      "backgroundId": "eg_bg_cairo_muizz_street",
+      "facts": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Qalawun complex",
+          "url": "https://en.wikipedia.org/wiki/Qalawun_complex",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "1284〜1285年に、ムイッズ通りのバイン・アル・カスラインに、病院・学院・霊廟・モスクをまとめたカラーウーンの複合体が建てられた。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Cairo Trilogy",
+          "url": "https://en.wikipedia.org/wiki/Cairo_Trilogy",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ナギーブ・マフフーズの『カイロ三部作』の三冊の題は、カイロの実在の通りの名。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Bab Zuwayla",
+          "url": "https://en.wikipedia.org/wiki/Bab_Zuwayla",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "スルタン・ムアイヤドは牢にいたとき、王になれば牢を宗教と学びの場にすると誓い、即位後に牢を壊してモスクを建てた（1415〜1422年）。ズウェイラ門の二つの塔はそのミナレット。"
+        }
+      ]
+    },
+    {
+      "id": "cairo_nmec",
+      "cityId": "cairo",
+      "nameJa": "国立エジプト文明博物館",
+      "nameEn": "National Museum of Egyptian Civilization",
+      "descriptionJa": "フスタートにある博物館。2021年に、王と女王のミイラ22体がタハリールの博物館からここへ移された。",
+      "backgroundId": "eg_bg_cairo_nmec",
+      "facts": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Egyptian Museum",
+          "url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "2021-04-03、王18体・女王4体の22体のミイラが、エジプト考古学博物館からフスタートの国立エジプト文明博物館へ移された。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Ramesses II",
+          "url": "https://en.wikipedia.org/wiki/Ramesses_II",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "1976年、ラムセス2世のミイラは修復のためパリへ運ばれた。ミイラに旅券が出されたという話は誤りで、必要な書類をフランス語で passeport と呼んだことから生まれたのかもしれない。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Pharaohs' Golden Parade",
+          "url": "https://en.wikipedia.org/wiki/Pharaohs%27_Golden_Parade",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "2021年の「ファラオの黄金のパレード」で、ミイラは窒素を入れた容器に入れられ、統治の順に約5kmを運ばれた。"
+        }
+      ]
+    },
+    {
+      "id": "cairo_sound_and_light",
+      "cityId": "cairo",
+      "nameJa": "ピラミッドの音と光のショー",
+      "nameEn": "Pyramids Sound and Light Show",
+      "descriptionJa": "夜のギザで、ピラミッドとスフィンクスを光で照らすショー。スフィンクスが語り手になり、言葉は10の言語から選べる。",
+      "backgroundId": "eg_bg_cairo_sound_and_light",
+      "facts": [
+        {
+          "publisher": "Misr Company for Sound, Light and Tourism Development",
+          "title": "Pyramids Sound and Light Show",
+          "url": "https://www.soundandlight.show/en/show/pyramids-show",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ギザの音と光のショーは、スフィンクスが語り手になって王たちの歴史を語る。10の言語から選べる。大人 $20、子ども $11、VIP $26。会場の住所は Abu Alhol Square, Nazlet El-Semman。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Great Sphinx of Giza",
+          "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
+          "checkedAt": "2026-11-29",
+          "claimType": "legend",
+          "claimJa": "16世紀の旅人ヘルフリッヒは、神官が頭の中に入って話すと、スフィンクスがしゃべるようだったと書いた（旅行記の記述で、真偽は分からない）。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Great Sphinx of Giza",
+          "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "スフィンクスの頭の上の穴は、1926年に金属のふたで閉じられた。"
+        }
+      ]
+    },
+    {
+      "id": "luxor_hatshepsut",
+      "cityId": "luxor",
+      "nameJa": "ハトシェプスト女王葬祭殿",
+      "nameEn": "Temple of Hatshepsut",
+      "descriptionJa": "西岸の崖の前に、三段のテラスで建てられた女王の葬祭殿。中段の柱廊に、香りの国プントへの船旅が描かれる。",
+      "backgroundId": "eg_bg_luxor_hatshepsut",
+      "facts": [
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "Hatshepsut Temple",
+          "url": "https://egymonuments.gov.eg/monuments/hatshepsut-temple/",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ハトシェプスト女王葬祭殿は外国人大人 EGP 440、営業は毎日 6:00〜17:00。中段の柱廊に、香りの国プントへの遠征の場面が描かれる。"
+        },
+        {
+          "publisher": "Antiquity",
+          "title": "Reconstructing the shattered visage of Queen Hatshepsut（2025-06-24）",
+          "url": "https://antiquity.ac.uk/news/2025/reconstructing-shattered-visage-queen-hatshepsut",
+          "checkedAt": "2026-11-29",
+          "claimType": "interpretation",
+          "claimJa": "葬祭殿から出た女王の像が壊されていたのは、憎しみだけでなく、儀式として力を抜く扱いや、後の石の再利用でも説明できる、とする2025年の研究がある。"
+        }
+      ]
+    },
+    {
+      "id": "luxor_memnon",
+      "cityId": "luxor",
+      "nameJa": "メムノンの巨像",
+      "nameEn": "Colossi of Memnon",
+      "descriptionJa": "西岸の道ばたに座る、アメンヘテプ3世の2体の巨像。ローマ時代には、夜明けに像が音を出すと言われ、旅人が足に詩を刻んだ。",
+      "backgroundId": "eg_bg_luxor_memnon",
+      "facts": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Colossi of Memnon",
+          "url": "https://en.wikipedia.org/wiki/Colossi_of_Memnon",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "アメンヘテプ3世の2体の巨像。音は日の出から1〜2時間のうちに出たと伝えられ、ローマ時代の碑文が107ある（要約で読んだ）。"
+        },
+        {
+          "publisher": "LacusCurtius（Bill Thayer）",
+          "title": "Strabo, Geography, Book 17.1（Loeb 版の英訳）",
+          "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/17A3*.html",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ストラボンは、巨像の一体の座から朝ごとに音がすると聞き、自分もその場で音を聞いたが、どこから出たのかは疑わしいと書いた。"
+        },
+        {
+          "publisher": "Sententiae Antiquae",
+          "title": "Memnon's Speaking Stone: Two Poems by Julia Balbilla（2020-03-19）",
+          "url": "https://sententiaeantiquae.com/2020/03/19/memnons-speaking-stone-two-poems-by-julia-balbilla/",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "130年、皇帝ハドリアヌスの妻サビナに同行したユリア・バルビッラは、石が語るのを聞いたという詩をメムノンの左足に刻んだ。"
+        }
+      ]
+    },
+    {
+      "id": "luxor_balloon",
+      "cityId": "luxor",
+      "nameJa": "熱気球の発着場",
+      "nameEn": "Hot Air Balloon Launch Site",
+      "descriptionJa": "西岸の発着場から、日の出のころ熱気球が飛び立つ。空から、神殿や王家の谷のある西岸の山並みを見渡せる。",
+      "backgroundId": "eg_bg_luxor_balloon",
+      "facts": [
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "Valley of the Kings",
+          "url": "https://egymonuments.gov.eg/archaeological-sites/valley-of-the-kings/",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "太陽は西の地平に沈み（死に）、東の地平に生まれ直すので、西は葬送と結びつき、墓地はふつうナイルの西岸に置かれた。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Hot air ballooning in Luxor",
+          "url": "https://en.wikipedia.org/wiki/Hot_air_ballooning_in_Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "観光会社は日の出の気球の遊覧を出し、古代テーベ、カルナックとルクソールの神殿、王家の谷を空から見られる。2009年から気球は専用の発着場からだけ離陸する（要約で読んだ）。"
         }
       ]
     }

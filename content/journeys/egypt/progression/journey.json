@@ -2,16 +2,112 @@
   "schemaVersion": 1,
   "episodes": [
     {
-      "id": "eg_cairo_main_clock_tower",
+      "id": "eg_cairo_main_great_sphinx",
       "kind": "episode",
       "cityId": "cairo",
-      "landmarkId": "cairo_clock_tower",
+      "landmarkId": "cairo_great_sphinx",
       "requiredEpisodeIds": [],
-      "battleId": "eg_cairo_main_clock_tower_battle",
-      "titleJa": "止まった針の理由",
-      "descriptionJa": "時計塔で、時計を直したい時計番のトーマに会う。",
-      "clearTitleJa": "いつ来ても三時",
-      "clearDescriptionJa": "止まった針が、街の約束になっていたと分かった。"
+      "battleId": "eg_cairo_main_great_sphinx_battle",
+      "titleJa": "砂を払え",
+      "descriptionJa": "（仮）シナリオの担当が書き直す。",
+      "clearTitleJa": "砂を払え",
+      "clearDescriptionJa": "（仮）シナリオの担当が書き直す。"
+    },
+    {
+      "id": "eg_cairo_main_gem",
+      "kind": "episode",
+      "cityId": "cairo",
+      "landmarkId": "cairo_gem",
+      "requiredEpisodeIds": [],
+      "battleId": "eg_cairo_main_gem_battle",
+      "titleJa": "消す手、残す手",
+      "descriptionJa": "（仮）シナリオの担当が書き直す。",
+      "clearTitleJa": "消す手、残す手",
+      "clearDescriptionJa": "（仮）シナリオの担当が書き直す。"
+    },
+    {
+      "id": "eg_cairo_main_saqqara",
+      "kind": "episode",
+      "cityId": "cairo",
+      "landmarkId": "cairo_saqqara",
+      "requiredEpisodeIds": [],
+      "battleId": "eg_cairo_main_saqqara_battle",
+      "titleJa": "呪いの文は、誰に宛てたか",
+      "descriptionJa": "（仮）シナリオの担当が書き直す。",
+      "clearTitleJa": "呪いの文は、誰に宛てたか",
+      "clearDescriptionJa": "（仮）シナリオの担当が書き直す。"
+    },
+    {
+      "id": "eg_cairo_main_citadel",
+      "kind": "episode",
+      "cityId": "cairo",
+      "landmarkId": "cairo_citadel",
+      "requiredEpisodeIds": [],
+      "battleId": "eg_cairo_main_citadel_battle",
+      "titleJa": "一日に二度だけ正しい時計",
+      "descriptionJa": "（仮）シナリオの担当が書き直す。",
+      "clearTitleJa": "一日に二度だけ正しい時計",
+      "clearDescriptionJa": "（仮）シナリオの担当が書き直す。"
+    },
+    {
+      "id": "eg_cairo_main_islamic_cairo",
+      "kind": "episode",
+      "cityId": "cairo",
+      "landmarkId": "cairo_islamic_cairo",
+      "requiredEpisodeIds": [],
+      "battleId": "eg_cairo_main_islamic_cairo_battle",
+      "titleJa": "スープの門",
+      "descriptionJa": "（仮）シナリオの担当が書き直す。",
+      "clearTitleJa": "スープの門",
+      "clearDescriptionJa": "（仮）シナリオの担当が書き直す。"
+    },
+    {
+      "id": "eg_cairo_main_khan_el_khalili",
+      "kind": "episode",
+      "cityId": "cairo",
+      "landmarkId": "cairo_khan_el_khalili",
+      "requiredEpisodeIds": [],
+      "battleId": "eg_cairo_main_khan_el_khalili_battle",
+      "titleJa": "値切らない客は、話をしない客だ",
+      "descriptionJa": "（仮）シナリオの担当が書き直す。",
+      "clearTitleJa": "値切らない客は、話をしない客だ",
+      "clearDescriptionJa": "（仮）シナリオの担当が書き直す。"
+    },
+    {
+      "id": "eg_cairo_main_coptic_cairo",
+      "kind": "episode",
+      "cityId": "cairo",
+      "landmarkId": "cairo_coptic_cairo",
+      "requiredEpisodeIds": [],
+      "battleId": "eg_cairo_main_coptic_cairo_battle",
+      "titleJa": "捨てられない紙",
+      "descriptionJa": "（仮）シナリオの担当が書き直す。",
+      "clearTitleJa": "捨てられない紙",
+      "clearDescriptionJa": "（仮）シナリオの担当が書き直す。"
+    },
+    {
+      "id": "eg_luxor_main_karnak",
+      "kind": "episode",
+      "cityId": "luxor",
+      "landmarkId": "luxor_karnak",
+      "requiredEpisodeIds": [],
+      "battleId": "eg_luxor_main_karnak_battle",
+      "titleJa": "新しい習わし、古いスカラベ",
+      "descriptionJa": "（仮）シナリオの担当が書き直す。",
+      "clearTitleJa": "新しい習わし、古いスカラベ",
+      "clearDescriptionJa": "（仮）シナリオの担当が書き直す。"
+    },
+    {
+      "id": "eg_luxor_main_valley_of_kings",
+      "kind": "episode",
+      "cityId": "luxor",
+      "landmarkId": "luxor_valley_of_kings",
+      "requiredEpisodeIds": [],
+      "battleId": "eg_luxor_main_valley_of_kings_battle",
+      "titleJa": "言った言葉、書いた言葉",
+      "descriptionJa": "（仮）シナリオの担当が書き直す。",
+      "clearTitleJa": "言った言葉、書いた言葉",
+      "clearDescriptionJa": "（仮）シナリオの担当が書き直す。"
     },
     {
       "id": "eg_cairo_finale",
@@ -21,33 +117,40 @@
       "requiredEpisodeIds": [],
       "when": {
         "all": [
-          { "battlePlayed": "eg_cairo_main_clock_tower_battle" },
-          { "battlePlayed": "eg_cairo_special_b_market" },
-          { "battlePlayed": "eg_cairo_special_c_library" }
+          {
+            "episodeCompleted": "eg_cairo_main_great_sphinx"
+          },
+          {
+            "episodesCompleted": {
+              "city": "cairo",
+              "atLeast": 4
+            }
+          }
         ]
       },
       "epilogueStoryId": "places/eg_cairo_hotel.eg_cairo_epilogue",
       "battleId": "eg_cairo_finale_battle",
-      "titleJa": "時計を動かす日",
-      "descriptionJa": "町長のハンナが、時計を動かす図面を広げている。",
-      "clearTitleJa": "三時の約束",
-      "clearDescriptionJa": "町長のハンナも子どもの頃の『三時に会おう』を思い出し、時計を動かす図面をひとまず丸めた。"
-    }
-  ],
-  "storyBattles": [
-    {
-      "battleId": "eg_cairo_special_b_market",
-      "requiredEpisodeIds": [],
-      "titleJa": "誰も時間を守らない？",
-      "descriptionJa": "朝市で、パン屋のサラの大きすぎる断言に資料を一枚突きつける。",
-      "actionLabelJa": "朝市へ行く"
+      "titleJa": "案内書にないこと",
+      "descriptionJa": "（仮）シナリオの担当が書き直す。",
+      "clearTitleJa": "案内書にないこと",
+      "clearDescriptionJa": "（仮）シナリオの担当が書き直す。"
     },
     {
-      "battleId": "eg_cairo_special_c_library",
-      "requiredEpisodeIds": [],
-      "titleJa": "記録にない約束",
-      "descriptionJa": "図書室で、二枚の資料を結んで司書のイオに見せる。",
-      "actionLabelJa": "図書室へ行く"
+      "id": "eg_luxor_finale",
+      "kind": "city_finale",
+      "cityId": "luxor",
+      "landmarkId": null,
+      "requiredEpisodeIds": [
+        "eg_luxor_main_karnak",
+        "eg_luxor_main_valley_of_kings"
+      ],
+      "epilogueStoryId": "places/eg_luxor_hotel.eg_luxor_epilogue",
+      "battleId": "eg_luxor_finale_battle",
+      "titleJa": "神さまに姿を貸した王",
+      "descriptionJa": "（仮）シナリオの担当が書き直す。",
+      "clearTitleJa": "神さまに姿を貸した王",
+      "clearDescriptionJa": "（仮）シナリオの担当が書き直す。"
     }
-  ]
+  ],
+  "storyBattles": []
 }

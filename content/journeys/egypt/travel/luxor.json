@@ -1,0 +1,2674 @@
+{
+  "cityId": "luxor",
+  "places": [
+    {
+      "id": "luxor_hotel",
+      "cityId": "luxor",
+      "nameJa": "ルクソールの宿",
+      "nameEn": "Luxor Hotel",
+      "latitude": 25.7035,
+      "longitude": 32.64,
+      "backgroundId": "eg_bg_luxor_hotel",
+      "sources": [
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "ルクソールの宿（架空）の代表点",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "架空の宿。東岸のナイル沿いの道（コルニーシュ）の、ルクソール神殿の北に置いたゲーム用の代表点で、実在の宿を表さない。"
+        }
+      ]
+    },
+    {
+      "id": "luxor_karnak",
+      "cityId": "luxor",
+      "nameJa": "カルナック神殿",
+      "nameEn": "Karnak Temple Complex",
+      "descriptionJa": "ルクソールの東岸にあるアメン神の大神殿。羊の頭のスフィンクスが並ぶ入口から、塔門・列柱室・聖なる池が奥へ続く。",
+      "latitude": 25.71969,
+      "longitude": 32.65273,
+      "backgroundId": "eg_bg_luxor_karnak",
+      "landmarkIds": [
+        "luxor_karnak"
+      ],
+      "openingWindows": [
+        {
+          "start": 360,
+          "end": 960
+        }
+      ],
+      "sources": [
+        {
+          "publisher": "OpenStreetMap contributors（Nominatim の検索）",
+          "title": "OpenStreetMap node 5313984046",
+          "url": "https://www.openstreetmap.org/node/5313984046",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "カルナック神殿（券売所）の座標は、OpenStreetMap の地物（node 5313984046）の点をゲーム用の代表点にした。入口の位置は確かめていない。"
+        },
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "Karnak",
+          "url": "https://egymonuments.gov.eg/archaeological-sites/karnak/",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カルナック神殿と野外博物館の外国人大人の券は EGP 600、営業は毎日 6:00〜17:00。アメン大神殿は東西の軸に建つが、例外的に南北の軸も持ち、スフィンクスの参道でルクソール神殿と結ばれた。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "カルナック神殿の訪問枠と入場料（ゲーム用）",
+          "url": "https://egymonuments.gov.eg",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "訪問枠は 6:00〜16:00（閉まる1時間前を最後の到着とした）、2人分の入場料は EGP 1,200 とした（ゲーム用）。"
+        }
+      ]
+    },
+    {
+      "id": "luxor_valley_of_kings",
+      "cityId": "luxor",
+      "nameJa": "王家の谷",
+      "nameEn": "Valley of the Kings",
+      "descriptionJa": "ナイルの西岸の乾いた谷。新王国の王たちが地下の墓に葬られ、1922年にツタンカーメン王の墓が見つかった。",
+      "latitude": 25.74049,
+      "longitude": 32.60176,
+      "backgroundId": "eg_bg_luxor_valley_of_kings",
+      "landmarkIds": [
+        "luxor_valley_of_kings"
+      ],
+      "openingWindows": [
+        {
+          "start": 360,
+          "end": 960
+        }
+      ],
+      "sources": [
+        {
+          "publisher": "OpenStreetMap contributors（Nominatim の検索）",
+          "title": "OpenStreetMap way 115773400",
+          "url": "https://www.openstreetmap.org/way/115773400",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "王家の谷の座標は、谷の面（way 115773400）の中心をゲーム用の代表点にした。車の道まで約580m離れる。入口・券売所の点は取れなかった。"
+        },
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "Valley of the Kings",
+          "url": "https://egymonuments.gov.eg/archaeological-sites/valley-of-the-kings/",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "王家の谷は外国人大人 EGP 750、営業は毎日 6:00〜17:00。新王国の王が西岸の乾いた谷の地下に葬られた。墓は60を超える。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "王家の谷の訪問枠と入場料（ゲーム用）",
+          "url": "https://egymonuments.gov.eg",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "訪問枠は 6:00〜16:00（閉まる1時間前を最後の到着とした）、2人分の入場料は EGP 1,500 とした。ツタンカーメン王墓の別の券は含めない（ゲーム用）。"
+        }
+      ]
+    },
+    {
+      "id": "luxor_temple",
+      "cityId": "luxor",
+      "nameJa": "ルクソール神殿",
+      "nameEn": "Luxor Temple",
+      "descriptionJa": "ルクソールの町の真ん中、ナイル沿いに立つ神殿。塔門の前には、対になるはずのオベリスクが1本だけ残る。",
+      "latitude": 25.70049,
+      "longitude": 32.64058,
+      "backgroundId": "eg_bg_luxor_temple",
+      "openingWindows": [
+        {
+          "start": 420,
+          "end": 1140
+        }
+      ],
+      "sources": [
+        {
+          "publisher": "OpenStreetMap contributors（Nominatim の検索）",
+          "title": "OpenStreetMap node 10816046209",
+          "url": "https://www.openstreetmap.org/node/10816046209",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "ルクソール神殿（券売所）の座標は、OpenStreetMap の地物（node 10816046209）の点をゲーム用の代表点にした。入口の位置は確かめていない。"
+        },
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "Luxor Temple",
+          "url": "https://egymonuments.gov.eg/monuments/luxor-temple/",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソール神殿は外国人大人 EGP 500、営業は毎日 7:00〜20:00。カルナックの南約3km。ラムセス2世が塔門の前に立てたオベリスク2本のうち1本は1836年からパリのコンコルド広場にある。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "ルクソール神殿の訪問枠と入場料（ゲーム用）",
+          "url": "https://egymonuments.gov.eg",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "訪問枠は 7:00〜19:00（閉まる1時間前を最後の到着とした）、2人分の入場料は EGP 1,000 とした（ゲーム用）。"
+        }
+      ]
+    },
+    {
+      "id": "luxor_hatshepsut",
+      "cityId": "luxor",
+      "nameJa": "ハトシェプスト女王葬祭殿",
+      "nameEn": "Temple of Hatshepsut",
+      "descriptionJa": "西岸の崖の前に、三段のテラスで建てられた女王の葬祭殿。中段の柱廊に、香りの国プントへの船旅が描かれる。",
+      "latitude": 25.73761,
+      "longitude": 32.6074,
+      "backgroundId": "eg_bg_luxor_hatshepsut",
+      "destinationIds": [
+        "luxor_hatshepsut"
+      ],
+      "openingWindows": [
+        {
+          "start": 360,
+          "end": 960
+        }
+      ],
+      "sources": [
+        {
+          "publisher": "OpenStreetMap contributors（Nominatim の検索）",
+          "title": "OpenStreetMap way 479529031",
+          "url": "https://www.openstreetmap.org/way/479529031",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "ハトシェプスト女王葬祭殿の座標は、OpenStreetMap の地物（way 479529031）の点をゲーム用の代表点にした。入口の位置は確かめていない。"
+        },
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "Hatshepsut Temple",
+          "url": "https://egymonuments.gov.eg/monuments/hatshepsut-temple/",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ハトシェプスト女王葬祭殿は外国人大人 EGP 440、営業は毎日 6:00〜17:00。中段の柱廊に、香りの国プントへの遠征の場面が描かれる。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "ハトシェプスト女王葬祭殿の訪問枠と入場料（ゲーム用）",
+          "url": "https://egymonuments.gov.eg",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "訪問枠は 6:00〜16:00（閉まる1時間前を最後の到着とした）、2人分の入場料は EGP 880 とした（ゲーム用）。"
+        }
+      ]
+    },
+    {
+      "id": "luxor_memnon",
+      "cityId": "luxor",
+      "nameJa": "メムノンの巨像",
+      "nameEn": "Colossi of Memnon",
+      "descriptionJa": "西岸の道ばたに座る、アメンヘテプ3世の2体の巨像。ローマ時代には、夜明けに像が音を出すと言われ、旅人が足に詩を刻んだ。",
+      "latitude": 25.72049,
+      "longitude": 32.61044,
+      "backgroundId": "eg_bg_luxor_memnon",
+      "destinationIds": [
+        "luxor_memnon"
+      ],
+      "sources": [
+        {
+          "publisher": "OpenStreetMap contributors（Nominatim の検索）",
+          "title": "OpenStreetMap way 115780911",
+          "url": "https://www.openstreetmap.org/way/115780911",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "メムノンの巨像の座標は、OpenStreetMap の地物（way 115780911）の点をゲーム用の代表点にした。入口の位置は確かめていない。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Colossi of Memnon",
+          "url": "https://en.wikipedia.org/wiki/Colossi_of_Memnon",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "アメンヘテプ3世の2体の巨像。音は日の出から1〜2時間のうちに出たと伝えられ、ローマ時代の碑文が107ある（要約で読んだ）。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "メムノンの巨像の訪問枠・入場料（ゲーム用）",
+          "url": "https://en.wikipedia.org/wiki/Colossi_of_Memnon",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "公式のページが見つからず、入場料と時間は確かめていない。道ばたの像なので、ゲームでは時間の制限を置かず、入場料0の仮の値とした。"
+        }
+      ]
+    },
+    {
+      "id": "luxor_balloon",
+      "cityId": "luxor",
+      "nameJa": "熱気球の発着場",
+      "nameEn": "Hot Air Balloon Launch Site",
+      "descriptionJa": "西岸の発着場から、日の出のころ熱気球が飛び立つ。空から、神殿や王家の谷のある西岸の山並みを見渡せる。",
+      "latitude": 25.73156,
+      "longitude": 32.61889,
+      "backgroundId": "eg_bg_luxor_balloon",
+      "destinationIds": [
+        "luxor_balloon"
+      ],
+      "sources": [
+        {
+          "publisher": "OpenStreetMap contributors（Nominatim の検索）",
+          "title": "OpenStreetMap way 1239628816",
+          "url": "https://www.openstreetmap.org/way/1239628816",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "熱気球の発着場の座標は、OpenStreetMap の地物（way 1239628816）の点をゲーム用の代表点にした。入口の位置は確かめていない。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Hot air ballooning in Luxor",
+          "url": "https://en.wikipedia.org/wiki/Hot_air_ballooning_in_Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "観光会社は日の出の気球の遊覧を出し、古代テーベ、カルナックとルクソールの神殿、王家の谷を空から見られる。2009年から気球は専用の発着場からだけ離陸する（要約で読んだ）。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "熱気球は LE 950〜1,900、天気がよければ45分以上（要約で読んだ。1人分かは書いていない。誰でも書けるウィキ）。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "熱気球の発着場と料金（ゲーム用）",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "発着場は OpenStreetMap の「Balloons」の面（way 1239628816）をゲーム用の代表点にした（運営会社の資料では確かめていない）。料金は2人で EGP 3,000 の仮の値。夜明けの飛行は場面の中で描く。"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "fromPlaceId": "luxor_hotel",
+      "toPlaceId": "luxor_hotel",
+      "mode": "walk",
+      "minutes": 0,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "同じ地点の移動",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "同じ地点の中の移動は0分・0円とするゲームの決まり。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_karnak",
+      "toPlaceId": "luxor_karnak",
+      "mode": "walk",
+      "minutes": 0,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "同じ地点の移動",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "同じ地点の中の移動は0分・0円とするゲームの決まり。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_valley_of_kings",
+      "toPlaceId": "luxor_valley_of_kings",
+      "mode": "walk",
+      "minutes": 0,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "同じ地点の移動",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "同じ地点の中の移動は0分・0円とするゲームの決まり。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_temple",
+      "toPlaceId": "luxor_temple",
+      "mode": "walk",
+      "minutes": 0,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "同じ地点の移動",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "同じ地点の中の移動は0分・0円とするゲームの決まり。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_hatshepsut",
+      "toPlaceId": "luxor_hatshepsut",
+      "mode": "walk",
+      "minutes": 0,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "同じ地点の移動",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "同じ地点の中の移動は0分・0円とするゲームの決まり。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_memnon",
+      "toPlaceId": "luxor_memnon",
+      "mode": "walk",
+      "minutes": 0,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "同じ地点の移動",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "同じ地点の中の移動は0分・0円とするゲームの決まり。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_balloon",
+      "toPlaceId": "luxor_balloon",
+      "mode": "walk",
+      "minutes": 0,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "同じ地点の移動",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "同じ地点の中の移動は0分・0円とするゲームの決まり。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_hotel",
+      "toPlaceId": "luxor_karnak",
+      "mode": "walk",
+      "minutes": 30,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_hotel",
+      "toPlaceId": "luxor_karnak",
+      "mode": "taxi",
+      "minutes": 15,
+      "cost": 60,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_hotel",
+      "toPlaceId": "luxor_valley_of_kings",
+      "mode": "walk",
+      "minutes": 94,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールの東岸と西岸のあいだには国営の渡し船（外国人 LE20、2025年10月の時点）があり、満員になるか、もう1隻が着くと出る（要約で読んだ）。徒歩の経路の計算に、OpenStreetMap の渡しの区間（約470m）が入る。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_hotel",
+      "toPlaceId": "luxor_valley_of_kings",
+      "mode": "taxi",
+      "minutes": 40,
+      "cost": 200,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_hotel",
+      "toPlaceId": "luxor_temple",
+      "mode": "walk",
+      "minutes": 8,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_hotel",
+      "toPlaceId": "luxor_hatshepsut",
+      "mode": "walk",
+      "minutes": 96,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールの東岸と西岸のあいだには国営の渡し船（外国人 LE20、2025年10月の時点）があり、満員になるか、もう1隻が着くと出る（要約で読んだ）。徒歩の経路の計算に、OpenStreetMap の渡しの区間（約470m）が入る。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_hotel",
+      "toPlaceId": "luxor_hatshepsut",
+      "mode": "taxi",
+      "minutes": 35,
+      "cost": 180,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_hotel",
+      "toPlaceId": "luxor_memnon",
+      "mode": "walk",
+      "minutes": 54,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールの東岸と西岸のあいだには国営の渡し船（外国人 LE20、2025年10月の時点）があり、満員になるか、もう1隻が着くと出る（要約で読んだ）。徒歩の経路の計算に、OpenStreetMap の渡しの区間（約470m）が入る。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_hotel",
+      "toPlaceId": "luxor_memnon",
+      "mode": "taxi",
+      "minutes": 40,
+      "cost": 190,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_hotel",
+      "toPlaceId": "luxor_balloon",
+      "mode": "walk",
+      "minutes": 76,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールの東岸と西岸のあいだには国営の渡し船（外国人 LE20、2025年10月の時点）があり、満員になるか、もう1隻が着くと出る（要約で読んだ）。徒歩の経路の計算に、OpenStreetMap の渡しの区間（約470m）が入る。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_hotel",
+      "toPlaceId": "luxor_balloon",
+      "mode": "taxi",
+      "minutes": 35,
+      "cost": 170,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_karnak",
+      "toPlaceId": "luxor_hotel",
+      "mode": "walk",
+      "minutes": 30,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_karnak",
+      "toPlaceId": "luxor_hotel",
+      "mode": "taxi",
+      "minutes": 15,
+      "cost": 60,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_karnak",
+      "toPlaceId": "luxor_valley_of_kings",
+      "mode": "taxi",
+      "minutes": 35,
+      "cost": 180,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_karnak",
+      "toPlaceId": "luxor_temple",
+      "mode": "walk",
+      "minutes": 37,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_karnak",
+      "toPlaceId": "luxor_temple",
+      "mode": "taxi",
+      "minutes": 15,
+      "cost": 60,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_karnak",
+      "toPlaceId": "luxor_hatshepsut",
+      "mode": "taxi",
+      "minutes": 30,
+      "cost": 160,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_karnak",
+      "toPlaceId": "luxor_memnon",
+      "mode": "walk",
+      "minutes": 77,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールの東岸と西岸のあいだには国営の渡し船（外国人 LE20、2025年10月の時点）があり、満員になるか、もう1隻が着くと出る（要約で読んだ）。徒歩の経路の計算に、OpenStreetMap の渡しの区間（約470m）が入る。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_karnak",
+      "toPlaceId": "luxor_memnon",
+      "mode": "taxi",
+      "minutes": 35,
+      "cost": 160,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_karnak",
+      "toPlaceId": "luxor_balloon",
+      "mode": "walk",
+      "minutes": 99,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールの東岸と西岸のあいだには国営の渡し船（外国人 LE20、2025年10月の時点）があり、満員になるか、もう1隻が着くと出る（要約で読んだ）。徒歩の経路の計算に、OpenStreetMap の渡しの区間（約470m）が入る。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_karnak",
+      "toPlaceId": "luxor_balloon",
+      "mode": "taxi",
+      "minutes": 30,
+      "cost": 150,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_valley_of_kings",
+      "toPlaceId": "luxor_hotel",
+      "mode": "walk",
+      "minutes": 94,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールの東岸と西岸のあいだには国営の渡し船（外国人 LE20、2025年10月の時点）があり、満員になるか、もう1隻が着くと出る（要約で読んだ）。徒歩の経路の計算に、OpenStreetMap の渡しの区間（約470m）が入る。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_valley_of_kings",
+      "toPlaceId": "luxor_hotel",
+      "mode": "taxi",
+      "minutes": 40,
+      "cost": 190,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_valley_of_kings",
+      "toPlaceId": "luxor_karnak",
+      "mode": "taxi",
+      "minutes": 35,
+      "cost": 170,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_valley_of_kings",
+      "toPlaceId": "luxor_temple",
+      "mode": "walk",
+      "minutes": 95,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールの東岸と西岸のあいだには国営の渡し船（外国人 LE20、2025年10月の時点）があり、満員になるか、もう1隻が着くと出る（要約で読んだ）。徒歩の経路の計算に、OpenStreetMap の渡しの区間（約470m）が入る。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_valley_of_kings",
+      "toPlaceId": "luxor_temple",
+      "mode": "taxi",
+      "minutes": 40,
+      "cost": 190,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_valley_of_kings",
+      "toPlaceId": "luxor_hatshepsut",
+      "mode": "walk",
+      "minutes": 22,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_valley_of_kings",
+      "toPlaceId": "luxor_hatshepsut",
+      "mode": "taxi",
+      "minutes": 20,
+      "cost": 100,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_valley_of_kings",
+      "toPlaceId": "luxor_memnon",
+      "mode": "walk",
+      "minutes": 41,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_valley_of_kings",
+      "toPlaceId": "luxor_memnon",
+      "mode": "taxi",
+      "minutes": 25,
+      "cost": 110,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_valley_of_kings",
+      "toPlaceId": "luxor_balloon",
+      "mode": "walk",
+      "minutes": 39,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_valley_of_kings",
+      "toPlaceId": "luxor_balloon",
+      "mode": "taxi",
+      "minutes": 20,
+      "cost": 90,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_temple",
+      "toPlaceId": "luxor_hotel",
+      "mode": "walk",
+      "minutes": 8,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_temple",
+      "toPlaceId": "luxor_karnak",
+      "mode": "walk",
+      "minutes": 37,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_temple",
+      "toPlaceId": "luxor_karnak",
+      "mode": "taxi",
+      "minutes": 15,
+      "cost": 70,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_temple",
+      "toPlaceId": "luxor_valley_of_kings",
+      "mode": "walk",
+      "minutes": 95,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールの東岸と西岸のあいだには国営の渡し船（外国人 LE20、2025年10月の時点）があり、満員になるか、もう1隻が着くと出る（要約で読んだ）。徒歩の経路の計算に、OpenStreetMap の渡しの区間（約470m）が入る。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_temple",
+      "toPlaceId": "luxor_valley_of_kings",
+      "mode": "taxi",
+      "minutes": 40,
+      "cost": 210,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_temple",
+      "toPlaceId": "luxor_hatshepsut",
+      "mode": "walk",
+      "minutes": 96,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールの東岸と西岸のあいだには国営の渡し船（外国人 LE20、2025年10月の時点）があり、満員になるか、もう1隻が着くと出る（要約で読んだ）。徒歩の経路の計算に、OpenStreetMap の渡しの区間（約470m）が入る。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_temple",
+      "toPlaceId": "luxor_hatshepsut",
+      "mode": "taxi",
+      "minutes": 40,
+      "cost": 190,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_temple",
+      "toPlaceId": "luxor_memnon",
+      "mode": "walk",
+      "minutes": 54,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールの東岸と西岸のあいだには国営の渡し船（外国人 LE20、2025年10月の時点）があり、満員になるか、もう1隻が着くと出る（要約で読んだ）。徒歩の経路の計算に、OpenStreetMap の渡しの区間（約470m）が入る。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_temple",
+      "toPlaceId": "luxor_memnon",
+      "mode": "taxi",
+      "minutes": 40,
+      "cost": 190,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_temple",
+      "toPlaceId": "luxor_balloon",
+      "mode": "walk",
+      "minutes": 76,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールの東岸と西岸のあいだには国営の渡し船（外国人 LE20、2025年10月の時点）があり、満員になるか、もう1隻が着くと出る（要約で読んだ）。徒歩の経路の計算に、OpenStreetMap の渡しの区間（約470m）が入る。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_temple",
+      "toPlaceId": "luxor_balloon",
+      "mode": "taxi",
+      "minutes": 35,
+      "cost": 180,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_hatshepsut",
+      "toPlaceId": "luxor_hotel",
+      "mode": "walk",
+      "minutes": 96,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールの東岸と西岸のあいだには国営の渡し船（外国人 LE20、2025年10月の時点）があり、満員になるか、もう1隻が着くと出る（要約で読んだ）。徒歩の経路の計算に、OpenStreetMap の渡しの区間（約470m）が入る。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_hatshepsut",
+      "toPlaceId": "luxor_hotel",
+      "mode": "taxi",
+      "minutes": 35,
+      "cost": 170,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_hatshepsut",
+      "toPlaceId": "luxor_karnak",
+      "mode": "taxi",
+      "minutes": 30,
+      "cost": 150,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_hatshepsut",
+      "toPlaceId": "luxor_valley_of_kings",
+      "mode": "walk",
+      "minutes": 22,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_hatshepsut",
+      "toPlaceId": "luxor_valley_of_kings",
+      "mode": "taxi",
+      "minutes": 20,
+      "cost": 100,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_hatshepsut",
+      "toPlaceId": "luxor_temple",
+      "mode": "walk",
+      "minutes": 96,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールの東岸と西岸のあいだには国営の渡し船（外国人 LE20、2025年10月の時点）があり、満員になるか、もう1隻が着くと出る（要約で読んだ）。徒歩の経路の計算に、OpenStreetMap の渡しの区間（約470m）が入る。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_hatshepsut",
+      "toPlaceId": "luxor_temple",
+      "mode": "taxi",
+      "minutes": 35,
+      "cost": 170,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_hatshepsut",
+      "toPlaceId": "luxor_memnon",
+      "mode": "walk",
+      "minutes": 43,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_hatshepsut",
+      "toPlaceId": "luxor_memnon",
+      "mode": "taxi",
+      "minutes": 15,
+      "cost": 80,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_hatshepsut",
+      "toPlaceId": "luxor_balloon",
+      "mode": "walk",
+      "minutes": 22,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_hatshepsut",
+      "toPlaceId": "luxor_balloon",
+      "mode": "taxi",
+      "minutes": 10,
+      "cost": 50,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_memnon",
+      "toPlaceId": "luxor_hotel",
+      "mode": "walk",
+      "minutes": 54,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールの東岸と西岸のあいだには国営の渡し船（外国人 LE20、2025年10月の時点）があり、満員になるか、もう1隻が着くと出る（要約で読んだ）。徒歩の経路の計算に、OpenStreetMap の渡しの区間（約470m）が入る。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_memnon",
+      "toPlaceId": "luxor_hotel",
+      "mode": "taxi",
+      "minutes": 35,
+      "cost": 170,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_memnon",
+      "toPlaceId": "luxor_karnak",
+      "mode": "walk",
+      "minutes": 77,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールの東岸と西岸のあいだには国営の渡し船（外国人 LE20、2025年10月の時点）があり、満員になるか、もう1隻が着くと出る（要約で読んだ）。徒歩の経路の計算に、OpenStreetMap の渡しの区間（約470m）が入る。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_memnon",
+      "toPlaceId": "luxor_karnak",
+      "mode": "taxi",
+      "minutes": 30,
+      "cost": 150,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_memnon",
+      "toPlaceId": "luxor_valley_of_kings",
+      "mode": "walk",
+      "minutes": 41,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_memnon",
+      "toPlaceId": "luxor_valley_of_kings",
+      "mode": "taxi",
+      "minutes": 25,
+      "cost": 110,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_memnon",
+      "toPlaceId": "luxor_temple",
+      "mode": "walk",
+      "minutes": 54,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールの東岸と西岸のあいだには国営の渡し船（外国人 LE20、2025年10月の時点）があり、満員になるか、もう1隻が着くと出る（要約で読んだ）。徒歩の経路の計算に、OpenStreetMap の渡しの区間（約470m）が入る。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_memnon",
+      "toPlaceId": "luxor_temple",
+      "mode": "taxi",
+      "minutes": 35,
+      "cost": 180,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_memnon",
+      "toPlaceId": "luxor_hatshepsut",
+      "mode": "walk",
+      "minutes": 43,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_memnon",
+      "toPlaceId": "luxor_hatshepsut",
+      "mode": "taxi",
+      "minutes": 15,
+      "cost": 80,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_memnon",
+      "toPlaceId": "luxor_balloon",
+      "mode": "walk",
+      "minutes": 34,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_memnon",
+      "toPlaceId": "luxor_balloon",
+      "mode": "taxi",
+      "minutes": 10,
+      "cost": 60,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_balloon",
+      "toPlaceId": "luxor_hotel",
+      "mode": "walk",
+      "minutes": 76,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールの東岸と西岸のあいだには国営の渡し船（外国人 LE20、2025年10月の時点）があり、満員になるか、もう1隻が着くと出る（要約で読んだ）。徒歩の経路の計算に、OpenStreetMap の渡しの区間（約470m）が入る。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_balloon",
+      "toPlaceId": "luxor_hotel",
+      "mode": "taxi",
+      "minutes": 30,
+      "cost": 160,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_balloon",
+      "toPlaceId": "luxor_karnak",
+      "mode": "walk",
+      "minutes": 99,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールの東岸と西岸のあいだには国営の渡し船（外国人 LE20、2025年10月の時点）があり、満員になるか、もう1隻が着くと出る（要約で読んだ）。徒歩の経路の計算に、OpenStreetMap の渡しの区間（約470m）が入る。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_balloon",
+      "toPlaceId": "luxor_karnak",
+      "mode": "taxi",
+      "minutes": 30,
+      "cost": 140,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_balloon",
+      "toPlaceId": "luxor_valley_of_kings",
+      "mode": "walk",
+      "minutes": 39,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_balloon",
+      "toPlaceId": "luxor_valley_of_kings",
+      "mode": "taxi",
+      "minutes": 20,
+      "cost": 90,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_balloon",
+      "toPlaceId": "luxor_temple",
+      "mode": "walk",
+      "minutes": 76,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールの東岸と西岸のあいだには国営の渡し船（外国人 LE20、2025年10月の時点）があり、満員になるか、もう1隻が着くと出る（要約で読んだ）。徒歩の経路の計算に、OpenStreetMap の渡しの区間（約470m）が入る。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_balloon",
+      "toPlaceId": "luxor_temple",
+      "mode": "taxi",
+      "minutes": 30,
+      "cost": 160,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_balloon",
+      "toPlaceId": "luxor_hatshepsut",
+      "mode": "walk",
+      "minutes": 22,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_balloon",
+      "toPlaceId": "luxor_hatshepsut",
+      "mode": "taxi",
+      "minutes": 10,
+      "cost": 50,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_balloon",
+      "toPlaceId": "luxor_memnon",
+      "mode": "walk",
+      "minutes": 34,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_balloon",
+      "toPlaceId": "luxor_memnon",
+      "mode": "taxi",
+      "minutes": 10,
+      "cost": 60,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "eg_luxor_main_karnak",
+      "cityId": "luxor",
+      "placeId": "luxor_karnak",
+      "category": "main",
+      "titleJa": "新しい習わし、古いスカラベ",
+      "activityMinutes": 120,
+      "admissionCost": 1200
+    },
+    {
+      "id": "eg_luxor_main_valley_of_kings",
+      "cityId": "luxor",
+      "placeId": "luxor_valley_of_kings",
+      "category": "main",
+      "titleJa": "言った言葉、書いた言葉",
+      "activityMinutes": 120,
+      "admissionCost": 1500
+    },
+    {
+      "id": "eg_luxor_finale",
+      "cityId": "luxor",
+      "placeId": "luxor_temple",
+      "category": "main",
+      "titleJa": "神さまに姿を貸した王",
+      "activityMinutes": 105,
+      "admissionCost": 1000
+    },
+    {
+      "id": "eg_luxor_date_hatshepsut",
+      "cityId": "luxor",
+      "placeId": "luxor_hatshepsut",
+      "category": "date",
+      "titleJa": "女王の付けひげ",
+      "activityMinutes": 75,
+      "admissionCost": 880
+    },
+    {
+      "id": "eg_luxor_date_memnon",
+      "cityId": "luxor",
+      "placeId": "luxor_memnon",
+      "category": "date",
+      "titleJa": "直したら黙った石",
+      "activityMinutes": 45
+    },
+    {
+      "id": "eg_luxor_date_balloon",
+      "cityId": "luxor",
+      "placeId": "luxor_balloon",
+      "category": "date",
+      "titleJa": "死者の岸の上の朝",
+      "activityMinutes": 60,
+      "admissionCost": 3000
+    }
+  ]
+}

@@ -2,27 +2,158 @@
   "schemaVersion": 1,
   "backgrounds": {
     "eg_bg_cairo_hotel": {
-      "nameJa": "見本の宿",
-      "captionJa": "見本の街 ／ 宿",
+      "nameJa": "カイロの宿",
+      "captionJa": "カイロ・ギザ ／ カイロの宿",
       "fallback": "neutral"
     },
-    "eg_bg_cairo_clock_tower": {
-      "nameJa": "見本の時計塔",
-      "captionJa": "見本の街 ／ 時計塔の広場",
+    "eg_bg_cairo_great_sphinx": {
+      "nameJa": "大スフィンクス",
+      "captionJa": "カイロ・ギザ ／ 大スフィンクス",
       "fallback": "neutral",
-      "imageAssetId": "eg_img_cairo_clock_tower"
+      "imageAssetId": "eg_img_cairo_great_sphinx"
     },
-    "eg_bg_cairo_market": {
-      "nameJa": "見本の朝市",
-      "captionJa": "見本の街 ／ 朝市",
+    "eg_bg_cairo_gem": {
+      "nameJa": "大エジプト博物館",
+      "captionJa": "カイロ・ギザ ／ 大エジプト博物館",
       "fallback": "neutral",
-      "imageAssetId": "eg_img_cairo_market"
+      "imageAssetId": "eg_img_cairo_gem"
     },
-    "eg_bg_cairo_library": {
-      "nameJa": "見本の図書室",
-      "captionJa": "見本の街 ／ 図書室",
+    "eg_bg_cairo_saqqara": {
+      "nameJa": "サッカラ",
+      "captionJa": "カイロ・ギザ ／ サッカラ",
       "fallback": "neutral",
-      "imageAssetId": "eg_img_cairo_library"
+      "imageAssetId": "eg_img_cairo_saqqara"
+    },
+    "eg_bg_cairo_citadel": {
+      "nameJa": "シタデルとムハンマド・アリー・モスク",
+      "captionJa": "カイロ・ギザ ／ シタデルとムハンマド・アリー・モスク",
+      "fallback": "neutral",
+      "imageAssetId": "eg_img_cairo_citadel"
+    },
+    "eg_bg_cairo_islamic_cairo": {
+      "nameJa": "イスラーム地区",
+      "captionJa": "カイロ・ギザ ／ イスラーム地区",
+      "fallback": "neutral",
+      "imageAssetId": "eg_img_cairo_islamic_cairo"
+    },
+    "eg_bg_cairo_khan_el_khalili": {
+      "nameJa": "ハーン・ハリーリ",
+      "captionJa": "カイロ・ギザ ／ ハーン・ハリーリ",
+      "fallback": "neutral",
+      "imageAssetId": "eg_img_cairo_khan_el_khalili"
+    },
+    "eg_bg_cairo_coptic_cairo": {
+      "nameJa": "オールド・カイロのコプト地区",
+      "captionJa": "カイロ・ギザ ／ オールド・カイロのコプト地区",
+      "fallback": "neutral",
+      "imageAssetId": "eg_img_cairo_coptic_cairo"
+    },
+    "eg_bg_cairo_giza_pyramids": {
+      "nameJa": "ギザの三大ピラミッド",
+      "captionJa": "カイロ・ギザ ／ ギザの三大ピラミッド",
+      "fallback": "neutral",
+      "imageAssetId": "eg_img_cairo_giza_pyramids"
+    },
+    "eg_bg_cairo_nile_felucca": {
+      "nameJa": "ナイルのファルーカ",
+      "captionJa": "カイロ・ギザ ／ ナイルのファルーカ",
+      "fallback": "neutral",
+      "imageAssetId": "eg_img_cairo_nile_felucca"
+    },
+    "eg_bg_cairo_azhar_park": {
+      "nameJa": "アズハル公園",
+      "captionJa": "カイロ・ギザ ／ アズハル公園",
+      "fallback": "neutral",
+      "imageAssetId": "eg_img_cairo_azhar_park"
+    },
+    "eg_bg_cairo_tower": {
+      "nameJa": "カイロタワー",
+      "captionJa": "カイロ・ギザ ／ カイロタワー",
+      "fallback": "neutral",
+      "imageAssetId": "eg_img_cairo_tower"
+    },
+    "eg_bg_cairo_muizz_street": {
+      "nameJa": "ムイッズ通り",
+      "captionJa": "カイロ・ギザ ／ ムイッズ通り",
+      "fallback": "neutral",
+      "imageAssetId": "eg_img_cairo_muizz_street"
+    },
+    "eg_bg_cairo_nmec": {
+      "nameJa": "国立エジプト文明博物館",
+      "captionJa": "カイロ・ギザ ／ 国立エジプト文明博物館",
+      "fallback": "neutral",
+      "imageAssetId": "eg_img_cairo_nmec"
+    },
+    "eg_bg_cairo_sound_and_light": {
+      "nameJa": "ピラミッドの音と光のショー",
+      "captionJa": "カイロ・ギザ ／ ピラミッドの音と光のショー",
+      "fallback": "neutral",
+      "imageAssetId": "eg_img_cairo_sound_and_light"
+    },
+    "eg_bg_cairo_ibn_tulun": {
+      "nameJa": "イブン・トゥールーン・モスク",
+      "captionJa": "カイロ・ギザ ／ イブン・トゥールーン・モスク",
+      "fallback": "neutral",
+      "imageAssetId": "eg_img_cairo_ibn_tulun"
+    },
+    "eg_bg_cairo_egyptian_museum": {
+      "nameJa": "エジプト考古学博物館",
+      "captionJa": "カイロ・ギザ ／ エジプト考古学博物館",
+      "fallback": "neutral",
+      "imageAssetId": "eg_img_cairo_egyptian_museum"
+    },
+    "eg_bg_cairo_dahshur": {
+      "nameJa": "ダハシュールの屈折ピラミッド",
+      "captionJa": "カイロ・ギザ ／ ダハシュールの屈折ピラミッド",
+      "fallback": "neutral",
+      "imageAssetId": "eg_img_cairo_dahshur"
+    },
+    "eg_bg_cairo_memphis": {
+      "nameJa": "メンフィス",
+      "captionJa": "カイロ・ギザ ／ メンフィス",
+      "fallback": "neutral",
+      "imageAssetId": "eg_img_cairo_memphis"
+    },
+    "eg_bg_luxor_hotel": {
+      "nameJa": "ルクソールの宿",
+      "captionJa": "ルクソール ／ ルクソールの宿",
+      "fallback": "neutral"
+    },
+    "eg_bg_luxor_karnak": {
+      "nameJa": "カルナック神殿",
+      "captionJa": "ルクソール ／ カルナック神殿",
+      "fallback": "neutral",
+      "imageAssetId": "eg_img_luxor_karnak"
+    },
+    "eg_bg_luxor_valley_of_kings": {
+      "nameJa": "王家の谷",
+      "captionJa": "ルクソール ／ 王家の谷",
+      "fallback": "neutral",
+      "imageAssetId": "eg_img_luxor_valley_of_kings"
+    },
+    "eg_bg_luxor_temple": {
+      "nameJa": "ルクソール神殿",
+      "captionJa": "ルクソール ／ ルクソール神殿",
+      "fallback": "neutral",
+      "imageAssetId": "eg_img_luxor_temple"
+    },
+    "eg_bg_luxor_hatshepsut": {
+      "nameJa": "ハトシェプスト女王葬祭殿",
+      "captionJa": "ルクソール ／ ハトシェプスト女王葬祭殿",
+      "fallback": "neutral",
+      "imageAssetId": "eg_img_luxor_hatshepsut"
+    },
+    "eg_bg_luxor_memnon": {
+      "nameJa": "メムノンの巨像",
+      "captionJa": "ルクソール ／ メムノンの巨像",
+      "fallback": "neutral",
+      "imageAssetId": "eg_img_luxor_memnon"
+    },
+    "eg_bg_luxor_balloon": {
+      "nameJa": "熱気球の発着場",
+      "captionJa": "ルクソール ／ 熱気球の発着場",
+      "fallback": "neutral",
+      "imageAssetId": "eg_img_luxor_balloon"
     }
   }
 }

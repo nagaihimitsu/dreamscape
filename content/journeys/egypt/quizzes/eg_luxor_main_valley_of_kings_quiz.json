@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "id": "eg_luxor_main_valley_of_kings_quiz",
+  "landmarkId": "luxor_valley_of_kings",
+  "englishLevel": "A2",
+  "questions": [
+    {
+      "id": "eg_luxor_valley_of_kings_q1",
+      "questionEn": "Which country are we in now?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "Egypt."
+        },
+        {
+          "id": "B",
+          "textEn": "India."
+        },
+        {
+          "id": "C",
+          "textEn": "Italy."
+        }
+      ],
+      "correctOptionId": "A",
+      "vocabularyJa": [
+        {
+          "word": "country",
+          "meaning": "国"
+        }
+      ],
+      "hintJa": "（仮）クイズの担当が書き直す仮の問い。",
+      "correctExplanationJa": "（仮）正解は「エジプト。」。",
+      "incorrectExplanationJa": "（仮）正解は「エジプト。」。",
+      "sources": [
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "Discover Egypt's Monuments",
+          "url": "https://egymonuments.gov.eg",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "エジプト観光・考古省の遺跡案内。ギザ・サッカラ・カイロ・ルクソールの遺跡を、エジプトの遺跡として載せる。"
+        }
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "eg_luxor_valley_of_kings_q2",
+      "questionEn": "Which river runs through this city?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "The Nile."
+        },
+        {
+          "id": "B",
+          "textEn": "The Thames."
+        },
+        {
+          "id": "C",
+          "textEn": "The Seine."
+        }
+      ],
+      "correctOptionId": "A",
+      "vocabularyJa": [
+        {
+          "word": "river",
+          "meaning": "川"
+        }
+      ],
+      "hintJa": "（仮）クイズの担当が書き直す仮の問い。",
+      "correctExplanationJa": "（仮）正解は「ナイル川。」。",
+      "incorrectExplanationJa": "（仮）正解は「ナイル川。」。",
+      "sources": [
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "Valley of the Kings",
+          "url": "https://egymonuments.gov.eg/archaeological-sites/valley-of-the-kings/",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールはナイル川の東岸と西岸に分かれ、墓地はふつう西岸に置かれた。"
+        }
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "eg_luxor_valley_of_kings_q3",
+      "questionEn": "What money do people use here?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "The Egyptian pound."
+        },
+        {
+          "id": "B",
+          "textEn": "The euro."
+        },
+        {
+          "id": "C",
+          "textEn": "The yen."
+        }
+      ],
+      "correctOptionId": "A",
+      "vocabularyJa": [
+        {
+          "word": "pound",
+          "meaning": "ポンド（お金の単位）"
+        }
+      ],
+      "hintJa": "（仮）クイズの担当が書き直す仮の問い。",
+      "correctExplanationJa": "（仮）正解は「エジプト・ポンド。」。",
+      "incorrectExplanationJa": "（仮）正解は「エジプト・ポンド。」。",
+      "sources": [
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "Karnak",
+          "url": "https://egymonuments.gov.eg/archaeological-sites/karnak/",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カルナック神殿の券は、外国人大人 EGP 600（エジプト・ポンド）。"
+        }
+      ],
+      "difficulty": "easy"
+    }
+  ]
+}
