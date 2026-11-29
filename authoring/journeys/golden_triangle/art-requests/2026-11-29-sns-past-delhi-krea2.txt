@@ -470,3 +470,449 @@
   画角: 自分の手を見下ろす
   注意: メダルは「an embossed laurel-wreath pattern」と模様だけを書いた。
   prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. First-person view in a school auditorium, looking down at a chubby boy's open palm held out in the center of the frame. On the palm lies a round silver medal with an embossed laurel-wreath pattern, its navy and white striped ribbon draped across his fingers. A small black wristwatch sits on his wrist. Below the hand shows the chest of a navy V-neck sweater over a white collar. In the blurred background, rows of auditorium seats and a stage. The warm electric lights of the auditorium.
+
+[SNS-P051] 朗読大会の舞台
+  ファイル名: gt_sns_classmate_stage
+  投稿: gt_past_classmate_recital（隣の子。2枚のうち2枚目）
+  場面: 朗読大会の日、学校の講堂の舞台を客席の中ほどから撮った一枚。木の舞台の真ん中に、マイクが一本立っている。
+  写る人: 前の列の子どもたちの後頭部（紺のセーター）
+  服: 学校の制服（紺のセーター）
+  画角: 客席の中ほどに座った子どもの目の高さで、舞台まで10mほど
+  注意: 横断幕は書かない（字が出やすい）。メダルは色だけ。
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. A view from the middle rows of a small school auditorium in Delhi, at a seated child's eye level, looking toward the stage. In the center of the frame, a single black microphone stand rises from the middle of a low wooden stage, lit by a warm spotlight. At the right end of the stage, a small table covered with a white cloth holds three medals laid side by side, gold, silver and bronze, on navy and white ribbons. Heavy maroon velvet curtains hang gathered at both sides and across the back of the stage. In the foreground sits a row of children in navy V-neck sweaters over white collars, seen from behind, the backs of their heads with short black hair and braids. The stage glows under warm spotlights while the rows of seats stay in dim shadow.
+
+[SNS-P052] 犯人のヤモリ
+  ファイル名: gt_sns_jasmeet_gecko
+  投稿: gt_past_jasmeet_gecko（ジャスミート）
+  場面: 悲鳴の後、落ち着いてから撮った台所の壁。白いタイルに小さな薄茶色のヤモリが一匹、こちらを見ている。下のこんろの横に、ひっくり返った小鍋と、床に転がったお玉。
+  写る人: なし
+  画角: 2mほど離れて、立った目の高さから少し見上げる
+  注意: 撮った人の腰が引けているのを、写真の傾きで表した。香辛料の入れ物は、ラベルの出ない丸いふたの金属の缶にした。
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot, tilted slightly to the right. A small home kitchen in Delhi at night, seen from about two metres back, looking slightly up at the wall. In the center of the frame, a tiny pale tan-brown house gecko clings head-up to the white tiled wall, its round dark eyes turned toward the camera, its thin tail curled to one side. Below it, a two-burner steel gas stove stands on a grey stone counter, and a small stainless steel saucepan lies upside down beside the stove, as if knocked over in a hurry. A steel ladle has fallen onto the speckled floor tiles below the counter. A few round steel spice tins with lids sit along the back of the counter. A single white fluorescent tube on the wall lights the kitchen with a flat, cool glare.
+
+[SNS-P053] 怖い映画の暗がり
+  ファイル名: gt_sns_jasmeet_cinema
+  投稿: gt_past_jasmeet_movie（ジャスミート。2枚のうち1枚目）
+  場面: 怖い映画が始まる前、暗くなりかけた映画館の客席から撮った一枚。赤い座席の列の先で、スクリーンが白く光る。
+  写る人: 前の席の観客の後頭部がいくつか（暗い影）
+  画角: 客席の中ほどの座席に座った目の高さ
+  注意: スクリーンは光だけにした（映像は書かない）。
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. Inside a Delhi movie theatre at night as the lights go down, seen from a seat in the middle of the hall at a seated person's eye level. In the center of the frame, the wide cinema screen glows bright white at the far end of the hall, casting a pale silvery light. Rows of plush red velvet seats step down toward the screen, their curved backs catching the glow. In the rows ahead, the dark silhouettes of the backs of a few viewers' heads and shoulders sit scattered among the seats. Dim golden aisle lights line the steps along the side wall, and the ceiling fades into deep shadow. The hall is dark, lit by the cold white glow of the screen.
+
+[SNS-P054] 残ったポップコーン
+  ファイル名: gt_sns_jasmeet_popcorn
+  投稿: gt_past_jasmeet_movie（ジャスミート。2枚のうち2枚目）
+  場面: 映画の後、膝の上の大きなポップコーンの容器。半分で寝てしまって、まだ八分目まで残っている。
+  写る人: 撮った本人の膝だけ（ドゥパッタの端と青いジーンズ）
+  服: いつもの服（房飾りの白いドゥパッタの端、青いジーンズ）
+  画角: 座席に座って、自分の膝を見下ろす
+  注意: 容器は赤と白の縞だけ（字・ロゴを書かない）。
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. First-person view looking down at a person's own lap in a cinema seat after the film. In the center of the frame, a large paper popcorn bucket with red and white vertical stripes sits on the knees, still about eighty percent full, fluffy white popcorn heaped almost to the brim. The knees are in blue skinny jeans, and the tasselled end of a white cotton dupatta drapes across one thigh beside the bucket. The armrests of red velvet seats show at both sides, with a few spilled kernels on the seat cushion. The house lights have come back on after the film, and a warm, even indoor light falls over the lap.
+
+[SNS-P055] 笑う会の前の芝生
+  ファイル名: gt_sns_dubey_lawn
+  投稿: gt_past_dubey_lawn（ドゥベイ）
+  場面: 笑う会の人たちが来る前の、朝露のロディー・ガーデン。手前に白いスニーカーの爪先と水筒、芝生の奥にドームのある古い石の墓。
+  写る人: 撮った本人の白いスニーカーの爪先だけ。遠くの小道にジョギングの人が一人（小さく）
+  服: いつもの服（白いスニーカー）
+  画角: 立った目の高さで、足もとから奥へ
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. First-person view from a standing person's eye level on the lawn of Lodhi Garden in New Delhi, looking from the feet out across the grass. At the bottom of the frame, the toes of a pair of white sneakers rest on the dewy grass, and beside them a stainless steel water bottle stands upright. In the center of the frame, across the wide wet lawn, an old tomb of weathered grey and brown stone rises among tall trees, with a large rounded dome on an octagonal base ringed by arched openings. Far along a narrow path at the edge of the lawn, a single small jogger runs in the distance. Dew sparkles on every blade of grass. Early-morning golden sunlight streams through the trees in long slanting beams, with a thin mist hanging over the lawn.
+
+[SNS-P056] 放送室のマイク
+  ファイル名: gt_sns_dubey_microphone
+  投稿: gt_past_dubey_last_call（ドゥベイ。2枚のうち1枚目）
+  場面: 三年前、駅の放送係を退職する日、最後の放送を終えた放送室の机。首の曲がる銀のマイク、灰色の操作盤、外した丸眼鏡と水のコップ。
+  写る人: なし
+  画角: 机の前の椅子に座った目の高さ
+  注意: 操作盤はボタンの色と形だけ。掲示は書かない。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A small old announcement room at a Delhi railway station, seen at a seated person's eye level from the chair in front of the desk. In the center of the frame, a silver gooseneck microphone on a heavy base bends toward the chair over a worn wooden desk. Beside it sits a grey control console with rows of round black and red push buttons and small toggle switches. On the desk lie a pair of round thin metal-rimmed glasses, folded, and a clear drinking glass half full of water. Behind the desk, a large window looks out over the long sloping metal roofs of the station platforms. Warm orange evening sunlight pours in through the window, spreading long shadows across the desk.
+
+[SNS-P057] 最後に見たホーム
+  ファイル名: gt_sns_dubey_platform
+  投稿: gt_past_dubey_last_call（ドゥベイ。2枚のうち2枚目）
+  場面: 同じ日、放送室の高い窓から見下ろした夕方のホーム。青い客車が停まり、荷物を持った人たちが小さく行き交う。赤いシャツの荷運びが一人、頭に荷を載せて歩いている。
+  写る人: ホームの人たち（どれも小さく）。赤いシャツの荷運びが一人（真ん中、小さく）
+  画角: 高い窓から、斜めに見下ろす
+  注意: 行き先表示・掲示は書かない。荷運びは小さいので、外見の文は使わず赤いシャツと頭の荷だけを書いた。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A high-angle view looking down through a tall window onto a long platform of a Delhi railway station in the evening. A long train of blue passenger coaches stands along the platform, stretching into the distance. On the platform below, small travellers carrying bags and bundles walk in both directions, tiny in the distance. In the center of the frame, a porter in a bright red shirt and a white dhoti walks along the platform balancing a large suitcase on his head, one hand raised to steady it. The platform roof of corrugated metal on steel pillars casts long bands of shadow across the concrete. Slanting orange evening sunlight streams in under the roof edge, glowing on the blue coaches.
+
+[SNS-P058] ★四十年前の集合写真
+  ファイル名: gt_sns_meena_class_photo
+  投稿: gt_past_meena_reunion（ミーナ。2枚のうち1枚目）
+  場面: 同窓会の名簿を作るために机に出した、四十年前の大学の色あせた集合写真。笑う学生たちの中、前の列の端で一人だけ、太い眉と太い黒い口ひげの青年が腕を組み、笑わずにまっすぐ前を見ている。
+  写る人: 写真の中の学生三十人ほど（三列）。前の列の左端に、若い頃のスレーシュ（gt_suresh）
+  服: 写真の中の服（青年は白い半袖シャツと黒っぽいズボン）
+  画角: 机の真上から
+  注意: 青年はスレーシュの en を使い、年（around sixty→around twenty）と髪の色（grey→black）を替えた。服は wearing から後ろを白い半袖シャツと黒っぽいズボンに替え、胸ポケットの薔薇と手に持つ書類は書かない（スレーシュの投稿では薔薇・ミーナを書かない決まり）。青年を真ん中に置くため、前の列の「左」端にし、写真を机の右寄りに置いた。ほかの学生の笑顔は grinning と書いた。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view from directly above a wooden desk, where an old faded colour group photograph lies flat, shifted toward the right, so that the left end of its front row falls in the center of the frame. In the photo, about thirty college students around twenty years old stand in three rows in front of a pale brick college building, most of them grinning and laughing, a few leaning on each other's shoulders. There, at the left end of the front row, the young man stands apart in a stiff pose: arms folded tightly across his chest, lips pressed into a straight line, thick eyebrows drawn level, staring straight ahead into the lens. The young man is a heavy-set Indian man around twenty with a large round belly, black hair combed straight back, thick dark eyebrows, a bushy black mustache and jowly cheeks, wearing a white short-sleeved shirt and dark trousers. A round magnifying glass with a black handle lies on the upper right corner of the photo. The old print has yellowed, with soft faded colours and slightly worn corners. Soft daylight from a window falls evenly across the desk.
+
+[SNS-P059] 名簿の帳面
+  ファイル名: gt_sns_meena_address_book
+  投稿: gt_past_meena_reunion（ミーナ。2枚のうち2枚目）
+  場面: 同じ日、名簿づくりの机を少し引いて撮った一枚。開いた帳面とペン、古い葉書の束、伏せた携帯、チャイのコップ。机の端に、細い銀の腕輪をした左手と淡い水色のサリーの袖。
+  写る人: 撮った本人の左手と袖だけ（左の端から）
+  服: いつもの服（青い葉模様の淡い水色のサリーの袖、細い銀の腕輪）
+  画角: 机に座った目の高さから見下ろす
+  注意: 帳面は青いインクの細かい走り書きの線だけ。葉書は紐で束ねる。携帯は伏せる。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view from a seated person's eye level looking down at a wooden desk by a window. In the center of the frame, an open ruled notebook lies flat, its lines filled with small scribbled marks in blue ink, a blue ballpoint pen resting across the pages. Around the notebook sit a bundle of old yellowed postcards tied with twine, a smartphone lying screen-down and a small glass of milky chai. From the left edge of the frame, a slender left hand with thin silver bangles rests on the desk beside the notebook, the sleeve of a pale sky-blue cotton saree printed with blue leaves falling over the wrist. Soft daylight from the window falls across the desk and the open pages.
+
+[SNS-P060] 淡い色のサリー
+  ファイル名: gt_sns_meena_sarees
+  投稿: gt_past_meena_sarees（ミーナ）
+  場面: 白いベッドカバーの上に、たたんだ木綿のサリーが五枚並ぶ。右端の薄荷色の一枚が新しく、折り目がぴんとしている。
+  写る人: なし
+  画角: ベッドの横に立って見下ろす
+  注意: 依頼書の色の並び（水色・薄荷・薄紫・薄桃・生成り）と「右端が薄荷色」が合わないので、薄荷色を右端にして、残りを依頼書の順に並べた。値札は書かない。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view from a standing person looking down at a bed with a white cotton bedspread in a quiet bedroom. In the center of the frame, five folded cotton sarees lie side by side in a neat row, each folded into a flat rectangle, from left to right in pale sky blue, pale lavender, pale pink, cream and mint green. The mint green saree at the right end is brand new, its folds crisp and sharp, its cotton stiff and fresh, while the other four are soft and gently worn from many washes. A cream canvas tote bag leans against the pillow beside them. Morning sunlight filters through white lace curtains, casting delicate lace patterns over the sarees.
+
+[SNS-P061] 最初の一鍋
+  ファイル名: gt_sns_sweetshop_first_pot
+  投稿: gt_past_sweetshop_first_pot（揚げ菓子屋の店主。2枚のうち1枚目）
+  場面: 朝五時、その日最初のジャレビーを揚げる大きな黒い鉄鍋。油の中で渦巻きの生地が泡を立て、上から生地の布袋を持つ太い手が入る。
+  写る人: 撮った本人の太い手と手首だけ（上の端から）
+  服: いつもの服（茶色の腕時計）
+  画角: 鍋の横に立った目の高さから見下ろす
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. A view from beside a huge black iron wok in a Chandni Chowk sweet shop before dawn, at a standing person's eye level, looking down into it. In the center of the frame, spiral coils of jalebi batter sizzle and bubble in the wide pool of hot golden oil, some pale and fresh, some turning crisp orange. From the top edge of the frame, a thick, chubby hand squeezes a cloth piping bag, drawing a new spiral of batter into the oil, a brown wristwatch on the wrist. Under the wok, red-hot charcoal glows in a clay stove. The dark shop is lit by a single bare bulb hanging overhead and the red glow of the fire, with wisps of smoke rising from the oil.
+
+[SNS-P062] 山盛りの皿
+  ファイル名: gt_sns_sweetshop_tray
+  投稿: gt_past_sweetshop_first_pot（揚げ菓子屋の店主。2枚のうち2枚目）
+  場面: 同じ朝、店先のガラスケースの上の大きな金属の盆に、シロップに浸けたつやつやのオレンジ色のジャレビーが山盛り。奥に、まだ人の少ない朝の路地。
+  写る人: なし
+  画角: 店の中から、立った目の高さで路地の方へ
+  注意: 店名は書かない。向かいの店は灰色の閉じたシャッターにした。秤に敷く新聞は、たたんだ形だけ。
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. A view from inside a small sweet shop in Chandni Chowk, Old Delhi, at a standing person's eye level, looking out over the counter toward the lane in the early morning. In the center of the frame, a huge round steel tray sits on top of a glass display case, piled high with a glossy mound of bright orange jalebi spirals soaked in syrup and glistening. Beside the tray stands a brass weighing scale with a folded newspaper laid in its pan. Beyond the counter, the narrow lane is quiet, with closed grey metal shutters across the way and a tangle of electric wires against a pale blue dawn sky. A bare bulb inside the shop casts a warm glow over the sweets.
+
+[SNS-P063] 祭りの前の箱の山
+  ファイル名: gt_sns_sweetshop_diwali_boxes
+  投稿: gt_past_sweetshop_diwali（揚げ菓子屋の店主）
+  場面: 去年のディーワーリーの前、注文の赤と金の菓子箱が天井まで積み上がった店の奥。箱の山の間の床に、丸めたござと枕（店で寝泊まりしている）。
+  写る人: なし
+  画角: 入口に立った目の高さで、奥へ
+  注意: 箱は赤と金の色と模様だけ（字を書かない）。
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. A view from the doorway of the back room of a Chandni Chowk sweet shop at night, at a standing person's eye level, looking in. Towers of glossy red sweet boxes with gold patterns are stacked from floor to ceiling on both sides, leaving a narrow aisle between them. In the center of the frame, on the floor of the aisle, a rolled-up straw mat and a flattened pillow lie where someone has been sleeping in the shop. Strings of tiny fairy lights hang from the ceiling in loops, glowing red, green, blue and yellow, their colours reflecting on the glossy boxes. The room is warm and cramped, lit by the twinkling coloured fairy lights.
+
+[SNS-P064] 唐辛子の山
+  ファイル名: gt_sns_spice_chillies
+  投稿: gt_past_spice_sneezes（香辛料の問屋）
+  場面: 口を折り返した麻袋に、乾いた赤唐辛子が山盛り。隣の袋に黄色いウコンと茶色いクミン。宙に、赤い粉が光の中にうっすら舞っている。
+  写る人: なし
+  画角: 店の中に座った目の高さ
+  注意: 袋の印は書かない。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. Inside a spice wholesaler's shop in Old Delhi, at a seated person's eye level, looking along a narrow aisle between burlap sacks. In the center of the frame, a burlap sack with its mouth rolled down is heaped high with a mountain of dried red chillies, wrinkled and glossy crimson. Beside it, open sacks heaped with bright yellow turmeric powder and brown cumin seeds. More sacks line the narrow aisle into the dim back of the shop. Fine red chilli dust drifts in the air, glittering in the light. Narrow shafts of sunlight slant down from gaps in the ceiling, cutting bright beams through the dusty air.
+
+[SNS-P065] 父の代の写真
+  ファイル名: gt_sns_spice_old_print
+  投稿: gt_past_spice_same_corner（香辛料の問屋。2枚のうち1枚目）
+  場面: 帳場の木の台の上の、角の丸くなった父の代の白黒写真。店の角に麻袋を積み、その前に口ひげの年配の男（父）と、黒い髪の痩せた青年（若い頃の本人）が立つ。しわのある指が写真の端を押さえる。
+  写る人: 写真の中の父（左）と、若い頃の問屋（gt_delhi_spice_trader。右）。今の本人は指だけ（下の端から）
+  服: 写真の中の青年はいつもの服（生成りの麻のクルタ）
+  画角: 帳場の台の真上から
+  注意: 青年は問屋の en を使い、年（elderly→young、in his seventies→around twenty）と髪・口ひげの色（white→black）を替え、年の印の deep wrinkles を外した。終わりの beside a burlap sack … の句は外した（写真の中の麻袋は決め手の文に書いた）。父は 00_characters.txt にいないので、決め手の文に短く書いた。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. Framed like a casual everyday snapshot. A view from directly above a worn wooden shop counter, where an old black-and-white photograph with rounded, worn corners lies in the center of the frame. In the photo, two men stand side by side at the corner of a spice shop, in front of burlap sacks stacked high. On the left of the photo, a stout older man in his sixties with a thick moustache and a white kurta stands with his hands clasped behind his back. On the right of the photo, the young man stands stiffly beside him, arms straight at his sides. The young man is a thin young Indian man around twenty, with untidy black hair, a bushy black moustache and a mole on his cheek, wearing a cream linen kurta with subtle embroidery on the mandarin collar and rolled cuffs, white pyjama trousers, brown leather sandals and a brown leather-strap wristwatch. From the bottom edge of the frame, a wrinkled fingertip presses down one corner of the photo. A bare electric bulb overhead lights the counter, and the photo is in soft grey tones of black and white.
+
+[SNS-P066] 同じ角の今
+  ファイル名: gt_sns_spice_same_corner
+  投稿: gt_past_spice_same_corner（香辛料の問屋。2枚のうち2枚目）
+  場面: 同じ日、古い写真と同じ場所から撮った今の店の角。麻袋の積み方、柱と梁まで同じ。違うのは、電線の多さと、店先の蛍光灯。
+  写る人: なし
+  画角: 路地に立った目の高さ。1枚目（P065）の写真の中と同じ構図
+  注意: 袋の印は書かない。
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. A view from a narrow lane in Old Delhi at a standing person's eye level, looking straight at the corner of an old spice shop. In the center of the frame, burlap sacks of spices are stacked high in a neat pyramid at the shop corner, their mouths rolled down to show dried red chillies, turmeric and coriander seeds. Beside the sacks, a thick old wooden pillar holds up a dark wooden beam across the shopfront. A long white fluorescent tube is fixed to the beam, glowing over the sacks. Overhead, a dense black tangle of electric wires crisscrosses the strip of sky above the lane. Old plastered walls close in on both sides. The lane is dim and shadowed in the daytime, with soft grey light filtering down from above.
+
+[SNS-P067] 朝の台所
+  ファイル名: gt_sns_okami_tiffins
+  投稿: gt_past_okami_tiffins（宿のおかみ）
+  場面: 子どもたちの弁当と、泊まり客の朝食を同時に作る宿の朝の台所。ふたの開いた段重ねの弁当箱が二つ、大きな鍋の湯気、まな板の青唐辛子。端から、金の腕輪の手が玉じゃくしを持つ。
+  写る人: 撮った本人の手と腕だけ（右の端から）
+  服: いつもの服（房飾りの黄色いドゥパッタの端、金の腕輪）
+  画角: 調理台の前に立った目の高さで見下ろす
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A busy guesthouse kitchen in Delhi in the early morning, seen from a standing person's eye level looking down at the counter. In the center of the frame, two stainless steel stacked tiffin boxes stand side by side with their lids off, their round tiers ready to be filled. Behind them, a big steel pot on the gas stove sends up thick clouds of steam. On a wooden chopping board in front lies a heap of fresh green chillies, a few of them sliced. From the right edge of the frame, a plump hand with thin gold bangles holds a steel ladle over the pot, and the tasselled end of a yellow dupatta hangs over the edge of the counter. Soft early-morning sunlight streams through the kitchen window, glowing in the rising steam.
+
+[SNS-P068] 屋上のシーツ
+  ファイル名: gt_sns_okami_rooftop_sheets
+  投稿: gt_past_okami_sheets（宿のおかみ。2枚のうち1枚目）
+  場面: 宿の屋上いっぱいに張った紐に、白いシーツが二十枚、風で大きくふくらんでいる。間から、まわりの家々の屋根と給水タンク。
+  写る人: なし
+  画角: 屋上の入口に立った目の高さ
+  注意: 給水タンクは黒い丸いタンクとだけ書いた（字を出さない）。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. The flat rooftop of a small guesthouse in Delhi, seen from the rooftop doorway at a standing person's eye level. Rows of washing lines stretch across the whole roof, and in the center of the frame twenty white bedsheets hang from them, billowing out in the strong wind like sails. Between the swelling sheets appear glimpses of the neighbouring flat rooftops, round black water tanks and tangled electric wires. A bright deep blue sky spreads above. Strong midday sunlight makes the white sheets glow dazzlingly bright, casting soft moving shadows on the rooftop floor.
+
+[SNS-P069] 洗濯ばさみ
+  ファイル名: gt_sns_okami_clothespins
+  投稿: gt_past_okami_sheets（宿のおかみ。2枚のうち2枚目）
+  場面: 同じ日、風に飛ばされないよう、シーツの端を三つずつ留めた色違いのプラスチックの洗濯ばさみ。紐の上に、洗濯ばさみの入った金属のかご。
+  写る人: なし
+  画角: 紐の高さで、30cmほど。空を背に少し見上げる
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view at the height of a washing line on a Delhi rooftop, about thirty centimetres from it, looking slightly up against the sky. In the center of the frame, the edge of a white bedsheet is clipped to the taut line with three plastic clothespins in a row, one red, one blue and one yellow, and a little further along the line another set of three in green, pink and orange. A small wire basket full of colourful clothespins hangs hooked over the line. The sheet strains and ripples in the wind. Behind, a bright blue sky, with the midday sun shining through the thin white cotton, so the sheet glows with backlight and the clothespins shine like candy.
+
+[SNS-P070] 娘の選んだ芳香剤
+  ファイル名: gt_sns_owner_air_freshener
+  投稿: gt_past_owner_air_freshener（宿の主人）
+  場面: 客の送迎に使う車のダッシュボードの真ん中に、派手な桃色の花の形の芳香剤。横に小さな神様の像とマリーゴールドの小さな花輪。下の端に、ハンドルを持つ手。
+  写る人: 撮った本人の手だけ（下の端でハンドルを持つ）
+  服: いつもの服（黒い革ベルトの腕時計）
+  画角: 運転席に座った目の高さ
+  注意: 芳香剤の商品名・ナンバーは書かない。「小さな神様の像」は、形の分かる真鍮のガネーシャの像にした。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view from the driver's seat of a small car in Delhi in the morning, at a seated driver's eye level, looking across the dashboard. In the center of the frame, a gaudy hot-pink plastic air freshener shaped like a big blooming flower is clipped to the middle of the dashboard, glossy and loud. Beside it, a small brass Ganesha figurine stands on the dashboard with a tiny garland of orange marigolds draped around it. At the bottom edge of the frame, a man's hand grips the top of the steering wheel, a black leather-strap wristwatch on his wrist. Through the windshield, a busy morning street with auto rickshaws and roadside trees. Bright morning sunlight pours through the windshield, glinting on the dashboard.
+
+[SNS-P071] 塗る前の屋上の机
+  ファイル名: gt_sns_owner_rooftop_before
+  投稿: gt_past_owner_tables（宿の主人。2枚のうち1枚目）
+  場面: 去年、宿の屋上の古い机を塗り直す前に撮った一枚。塗装のはげた木の机が三つと、そろっていない椅子。机の上に、青いペンキの缶と刷毛と新聞紙。
+  写る人: なし
+  画角: 屋上に立った目の高さ。2枚目（P072）と同じ位置
+  注意: ペンキの缶は、ふたを開けて中の青を見せる（ラベルを書かない）。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. The flat rooftop terrace of a small guesthouse in Delhi in the morning, seen at a standing person's eye level. In the center of the frame, three old wooden tables stand in a row, their paint worn and peeling in faded patches of grey and brown, with bare weathered wood showing through. Around them stand mismatched chairs: a white plastic chair, a folding metal chair and a wooden chair with a wobbly leg. On the middle table sit an open tin of bright blue paint, a wide paintbrush and a folded newspaper. Behind the low parapet wall rise the flat rooftops of neighbouring houses with water tanks. Bright morning sunlight falls over the terrace.
+
+[SNS-P072] 塗った後の屋上の机
+  ファイル名: gt_sns_owner_rooftop_after
+  投稿: gt_past_owner_tables（宿の主人。2枚のうち2枚目）
+  場面: 同じ屋上、塗り終えた机を1枚目と同じ場所から撮った一枚。思っていたより、ずっと青い。机の上に渡した紐に白い布切れ、床に青いしずくの跡。
+  写る人: なし
+  画角: 1枚目（P071）と同じ位置
+  注意: 「乾いていない」は書かず、ぬれたつやと、紐と布切れを書いた。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. The flat rooftop terrace of a small guesthouse in Delhi in the evening, seen at a standing person's eye level. In the center of the frame, three wooden tables stand in a row, freshly painted a startlingly vivid, glossy bright blue, much bluer than anything around them, still wet and shining. A string is stretched across the three tables, with small strips of white cloth tied along it as a warning. On the rooftop floor beneath the table legs lie drips and small splashes of blue paint. Mismatched chairs are pushed back around them. Behind the low parapet wall rise the flat rooftops of neighbouring houses with water tanks. Low slanting evening sunlight makes the blue look even deeper and more intense.
+
+[SNS-P073] 調子の悪いメーター
+  ファイル名: gt_sns_auto_meter
+  投稿: gt_past_auto_meter（オートリキシャの運転手）
+  場面: 運転席から撮った、ハンドルの前の黒い小さなメーター。表示は暗く消えている。上にマリーゴールドの小さな花輪と、ぶら下げた唐辛子とレモン。
+  写る人: 撮った本人の手と袖だけ（下の端でハンドルを握る）
+  服: いつもの服（グレーのヘンリーシャツの袖）
+  画角: 運転席に座った目の高さ
+  注意: メーターの表示は暗くして数字を見せない。ナンバーは書かない。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view from the driver's seat of an auto rickshaw in Delhi in the morning, at the seated driver's eye level, looking forward over the handlebar. In the center of the frame, a small black box-shaped fare meter is mounted in front of the handlebar, its little display window dark and dead. Above the meter, a small garland of orange marigolds and a charm of one lemon and green chillies strung on a black thread hang and sway. At the bottom of the frame, a thin hand coming out of the grey short sleeve of a henley shirt grips the handlebar. Through the open front, a morning road with cars and scooters ahead. Bright morning sunlight shines in from the front, glinting on the chrome of the handlebar.
+
+[SNS-P074] 塗り直した相棒
+  ファイル名: gt_sns_auto_fresh_paint
+  投稿: gt_past_auto_fresh_paint（オートリキシャの運転手。2枚のうち1枚目）
+  場面: 去年、塗り直した日に、路地の修理屋の前で撮った塗りたての緑と黄色のオートリキシャ。車体がぴかぴかに光る。
+  写る人: なし
+  画角: 3mほど離れて、正面斜めから、立った目の高さ
+  注意: 修理屋の看板・ナンバーは書かない。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A narrow lane in Delhi at midday, seen from about three metres away at a standing person's eye level, at a slight angle to the front. In the center of the frame, a freshly painted three-wheeled auto rickshaw stands parked, its body glossy bright green below and sunny yellow on the canvas-topped roof, gleaming like new, with sharp white highlights on every curve. It stands in front of a small open-fronted repair workshop cluttered with tools, tyres and spare parts. By its wheels sit a few open tins of paint with drips down their sides and a heap of old rusty engine parts. Bright midday sunlight floods the lane.
+
+[SNS-P075] 後ろの絵
+  ファイル名: gt_sns_auto_back_art
+  投稿: gt_past_auto_fresh_paint（オートリキシャの運転手。2枚のうち2枚目）
+  場面: 同じ日、オートリキシャの後ろの板に新しく描いてもらった手描きの絵。二羽のおうむと花と目の模様、赤と黄色の線の縁取り。
+  写る人: なし
+  画角: しゃがんで正面から、50cmほど
+  注意: 絵の中にも言葉を書かない（絵柄だけを書いた）。ナンバーの付く所には触れない。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view from a crouching person about half a metre away, looking straight at the back panel of a freshly painted Delhi auto rickshaw, below its rear canvas hood. In the center of the frame, a bright hand-painted picture fills the panel: two green parrots with red beaks facing each other on a branch, surrounded by pink and orange flowers, with a pair of large stylised eyes with long lashes painted above them. The picture is framed with a border of red and yellow stripes. The glossy fresh paint shines, and the green and yellow body of the rickshaw curves around the panel. Bright daytime sunlight falls on the painting.
+
+[SNS-P076] 日没の門
+  ファイル名: gt_sns_fortguide_sunset_gate
+  投稿: gt_past_fortguide_sunset（レッド・フォートの係員）
+  場面: 日没で昼の見学が終わるとき、赤い城門のアーチの内側から、帰っていく観光客を撮った一枚。何人かは振り返って、名残惜しそうに城壁を撮っている。
+  写る人: 帰る観光客二十人ほど（後ろ姿か小さく）
+  画角: 門の内側に立った目の高さ
+  注意: 案内板は書かない。門はラーホーリー門にした（内側から外を見ると西の夕焼けになる）。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view from inside the deep arched passage of the Lahori Gate of the Red Fort in Delhi at sunset, at a standing person's eye level, looking out through the huge pointed arch of red sandstone. In the center of the frame, framed by the arch, a crowd of about twenty tourists walks away toward the exit, seen from behind as small figures. A few of them have turned back and hold up their phones to take one last picture of the red fort walls. Beyond the arch, the sky blazes orange and pink with the setting sun. The inner walls of the gateway lie in deep warm shadow, while the setting sun throws long orange light across the ground and through the arch.
+
+[SNS-P077] 城壁の日陰の昼休み
+  ファイル名: gt_sns_fortguide_lunch
+  投稿: gt_past_fortguide_lunch（レッド・フォートの係員。2枚のうち1枚目）
+  場面: 去年の夏、城壁の日陰の赤い砂岩の段に広げた昼の弁当（ローティーと豆の煮込み）と水のボトル。横に、たたんだ紺のストラップの身分証。
+  写る人: なし
+  画角: 段に座った目の高さで見下ろす
+  注意: 身分証は伏せて字を見せない。水のボトルは透明なボトルとだけ（ラベルを書かない）。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view from a person sitting on a red sandstone step in the shade of the Red Fort walls in Delhi on a summer midday, looking down at the step beside them. In the center of the frame, an open stainless steel tiffin box has its two round tiers laid out side by side, folded rotis in one and yellow dal in the other. Beside it stands a clear plastic bottle of water beaded with drops. Next to the tiffin, an ID card lies face down on a coiled navy lanyard. The step is split by a sharp line: the sunlit stone beyond glares almost white, while the shaded part where the lunch sits is a deep cool red. Strong summer midday sunlight and dense dark shadows.
+
+[SNS-P078] 日陰のリス
+  ファイル名: gt_sns_fortguide_squirrel
+  投稿: gt_past_fortguide_lunch（レッド・フォートの係員。2枚のうち2枚目）
+  場面: 同じ昼休み、日陰の同じ段にやってきたインドヤシリスが一匹、後ろ足で立ってこちらを見ている。手前に弁当箱のふちと、ちぎったローティーのかけら。
+  写る人: なし
+  画角: 段の高さまで低く、50cmほど
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A low view at the height of a red sandstone step in the shade of the Red Fort walls in Delhi, on a summer midday. In the center of the frame, a small Indian palm squirrel with three pale stripes down its grey-brown back stands up on its hind legs, tiny front paws held at its chest, bushy tail curled up behind, looking straight at the camera with bright black eyes. In the foreground, the blurred rim of a stainless steel tiffin box and a torn piece of roti lie on the stone. Behind the squirrel, the shaded red sandstone steps rise toward a sunlit wall. Soft, cool light in the shade, with bright summer sunshine glowing on the stone beyond.
+
+[SNS-P079] ★頭に四つの仲間
+  ファイル名: gt_sns_porter_four_cases
+  投稿: gt_past_porter_four_cases（荷運びの男）
+  場面: ホームで、頭の布の輪の上に大きさの違うスーツケースを四つ積み、片手で支えて歩く仲間の荷運び。得意そうな顔。後ろに青い客車。
+  写る人: 仲間の荷運び（真ん中。全身）
+  服: 荷運びの赤いシャツと白いドーティー
+  画角: 4mほど離れて正面から、立った目の高さ。全身
+  注意: 撮った本人（gt_delhi_porter）とは別の仲間なので、en を使わず決め手の文に年・体つき・髪・服を短く書いた（服は依頼書のとおり同じ赤いシャツ）。腕章の番号・行き先表示は書かない。得意そうな顔は、あご・胸・眉・口の形で書いた。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. One full figure walking toward the camera along a platform of New Delhi railway station, head to toe at a standing person's eye level, from about four metres away. In the center of the frame, a lean porter in his thirties with short black hair, a thin moustache and stubble walks with a tower of four suitcases of different sizes stacked on a coiled cloth pad on his head, the biggest at the bottom and the smallest on top, steadying the stack with one raised hand. His chin is lifted and his chest puffed out, eyebrows raised, the corners of his mouth curled up in a proud, cocky grin, his free arm swinging at his side. He wears a red short-sleeved shirt with gold embroidery along the placket, a brass armband badge on his left upper arm, a white dhoti and brown leather sandals. Behind him, a long train of blue passenger coaches stands at the platform, with a few passers-by in the background. Bright daylight under the platform roof, in clear soft shade.
+
+[SNS-P080] ホームの端のチャイ
+  ファイル名: gt_sns_porter_platform_chai
+  投稿: gt_past_porter_break（荷運びの男。2枚のうち1枚目）
+  場面: 昼休みに、ホームの端の鉄のベンチに置いた素焼きの小さなカップのチャイ。ベンチの向こうに、ホームの端と線路と遠くの信号。
+  写る人: なし
+  画角: ベンチに座った目の高さ
+  注意: 駅名・掲示は書かない。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view at the eye level of a person sitting on an iron bench at the far end of a platform at New Delhi railway station, in the early afternoon. In the center of the frame, a small rough terracotta kulhad cup of steaming milky chai sits on the slatted iron bench, painted dark green and chipped. Beyond the bench, the platform ends in a sloping ramp, and many railway tracks stretch away into the distance, with a tall signal post standing far down the line. A gap in the platform roof lets a bright shaft of afternoon sunlight fall across the bench and the little clay cup.
+
+[SNS-P081] 休む頭の布
+  ファイル名: gt_sns_porter_head_pad
+  投稿: gt_past_porter_break（荷運びの男。2枚のうち2枚目）
+  場面: 同じ昼休み、頭から下ろして膝に置いた、荷を載せるための布の輪。すり切れて、ところどころ茶色くなっている。
+  写る人: 撮った本人の膝だけ（白いドーティー、赤いシャツの裾、腕章の端）
+  服: いつもの服（白いドーティー、赤いシャツ、真鍮の腕章）
+  画角: 座って、自分の膝を見下ろす
+  注意: 腕章は端だけで、字を見せない。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. First-person view of a seated man looking down at his own lap during a lunch break on a railway platform. In the center of the frame, a coiled ring of cream cloth, wound tightly into a thick, firm head pad, rests on his knees, its fabric frayed and worn thin, stained brown in places from years of carrying loads. The knees are wrapped in a white cotton dhoti. At the edge of the lap shows the hem of a red shirt, and at the side of the frame the edge of a brass armband badge glints on his upper arm. Midday daylight under the platform roof falls softly over his lap.
+
+[SNS-P082] すり減った靴底
+  ファイル名: gt_sns_checker_loafers
+  投稿: gt_past_checker_loafers（検札係）
+  場面: 休憩室の床に、今年三足目になる黒い革のローファーが一足。片方は裏返しで、かかとがすり減って穴があきかけている。横に新しい靴の箱。
+  写る人: 撮った本人の黒いスラックスの裾だけ（上の端）
+  服: いつもの服（黒いスラックス）
+  画角: 椅子に座って見下ろす
+  注意: 靴の箱は灰色の箱に白いふたとだけ（字を書かない）。
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. A view from a person sitting on a chair in a railway staff rest room at night, looking down at the floor. In the center of the frame, a pair of black leather loafers sits on the grey floor tiles: one upright, and the other turned upside down to show its sole, the heel worn down so thin that a small hole is about to break through. Next to them sits a new shoebox, grey with a white lid, still closed. At the top of the frame, the hems of black slacks hang down to black-socked ankles. The small rest room is lit by a flat white fluorescent tube.
+
+[SNS-P083] 夜勤明けの線路
+  ファイル名: gt_sns_checker_dawn_tracks
+  投稿: gt_past_checker_night_shift（検札係。2枚のうち1枚目）
+  場面: 夜勤が終わった朝、ホームの端から撮った線路の向こう。何本もの線路が遠くで一つに集まり、その上の空が薄桃色に明るんでいる。
+  写る人: なし
+  画角: ホームの端に立った目の高さ
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. A view from the end of a platform at New Delhi railway station at dawn, at a standing person's eye level, looking down the tracks. Many railway tracks run side by side away from the camera and converge into one point far in the distance, in the center of the frame. A long row of overhead catenary masts lines the tracks, their wires drawn in fine lines against the sky. In the foreground runs the yellow safety line along the platform edge. The sky above the meeting point of the rails glows soft pink, fading to pale blue higher up, and the steel rails catch the first faint pink light of the morning.
+
+[SNS-P084] 夜勤明けの朝ごはん
+  ファイル名: gt_sns_checker_breakfast
+  投稿: gt_past_checker_night_shift（検札係。2枚のうち2枚目）
+  場面: 同じ朝、家に帰って着いた食卓。パラーター二枚とヨーグルト、湯気の立つチャイ。外した縁なしの眼鏡と銀の腕時計。椅子の背に黒いジップジャケット。
+  写る人: なし
+  画角: 食卓に座った目の高さから見下ろす
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view of a home dining table in Delhi in the morning, from a seated person's eye level looking down. In the center of the frame, a steel plate holds two golden, flaky parathas with a small bowl of white yogurt, and beside it stands a glass of steaming milky chai. Next to the plate lie a pair of thin rimless glasses, folded, and a silver wristwatch, taken off and set down. Across the table, a black zip jacket hangs over the back of a wooden chair. Soft morning sunlight comes in through a window and falls gently across the table.
+
+[SNS-P085] 二千個の皮
+  ファイル名: gt_sns_vendor_shells
+  投稿: gt_past_vendor_shells（ゴルガッパの屋台の男）
+  場面: 開店前、その日に売る分の、小さく丸くふくらんだ揚げた皮（何百個も）を大きな竹かごに山盛り。横に、緑の水の素焼きの壺と、葉の器の束。
+  写る人: なし
+  画角: 屋台の前に立って見下ろす
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. A view from in front of a golgappa street stall in Chandni Chowk, Old Delhi, in the late afternoon before opening, at a standing person's eye level looking down. In the center of the frame, a huge round bamboo basket is piled high with hundreds of small, round, puffed golden pani puri shells, crisp and hollow, heaped into a mountain. Beside the basket stand a round terracotta pot filled with bright green mint water and a stack of small bowls made of dried leaves pressed together. The narrow lane behind is dim and shadowy, and a bare bulb hanging over the stall casts a warm yellow glow on the golden shells.
+
+[SNS-P086] 雨の日の屋台
+  ファイル名: gt_sns_vendor_tarp_rain
+  投稿: gt_past_vendor_rain（ゴルガッパの屋台の男。2枚のうち1枚目）
+  場面: 去年の雨季、屋台に張った青いビニールシートから、雨がしずくになって落ちる。シートの下に皮のかごと壺。屋台の前に、傘をさした客の足もとが三人分。
+  写る人: 客三人の膝から下だけ
+  画角: 屋台の内側から路地の方へ、立った目の高さで少し見下ろす
+  注意: 客は膝から下だけを書いた（顔に触れない）。
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. A view from inside a golgappa street stall in Chandni Chowk, Old Delhi, on a rainy monsoon evening, looking out toward the lane. A blue plastic tarp stretched over the stall sags low across the top of the frame, and rain runs off its edge in a row of falling drops. Under the tarp, in the center of the frame, a bamboo basket of round puffed shells and a terracotta pot of green water sit on the stall counter. In front of the stall, on the wet lane, the legs and sandalled feet of three customers stand side by side, seen from the knees down, water dripping from their umbrellas around their feet. The stone paving of the lane is soaked and gleaming. Grey rainy light, with a bare bulb under the tarp glowing warm yellow.
+
+[SNS-P087] 緑の水の壺
+  ファイル名: gt_sns_vendor_green_water
+  投稿: gt_past_vendor_rain（ゴルガッパの屋台の男。2枚のうち2枚目）
+  場面: 同じ日、雨の中でも減っていく緑の水の壺を、のぞきこんで撮った一枚。水面に裸電球の光が丸く映り、刻んだ香草が浮く。ふちにくたびれた金属のひしゃく。
+  写る人: なし
+  画角: 真上から、30cmほど
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. A view looking straight down into a round terracotta pot at a street stall on a rainy evening in Old Delhi. In the center of the frame, the pot is filled with bright green mint water, its surface reflecting a round, glowing spot of light from a bare bulb above. Flecks of chopped coriander and mint leaves float on the water. A battered, dented steel ladle with a long handle rests against the rim of the pot. A few raindrops dot the clay rim. The scene is lit by the warm yellow light of the bare bulb, with the dim grey of the rainy evening around the edges.
+
+[SNS-P088] 昼休みの六個
+  ファイル名: gt_sns_customer_lunch
+  投稿: gt_past_customer_lunch（屋台の隣の客）
+  場面: 十五分の昼休み、六個目で手を止めた屋台の常連。食べ終えた葉の器を持つ手と、腕時計。後ろに、ぼけた屋台と次の客の手。
+  写る人: 撮った本人の手と袖だけ。後ろに次の客の手（ぼける）
+  服: いつもの服（袖をまくった白いワイシャツ、黒い革ベルトの腕時計）
+  画角: 自分の手を見下ろす
+  注意: 「空」は書かず、食べ終えて緑の水のしずくが残る器と書いた。時計は丸い文字盤と針だけ。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. First-person view of a man looking down at his own hand at a golgappa stall in Chandni Chowk, Old Delhi, at midday. In the center of the frame, his hand holds a small bowl made of dried leaves pressed together, licked clean, with a few drops of green water left at the bottom. On his wrist, a black leather-strap wristwatch with a round white dial and two thin hands sits below the rolled-up sleeve of a white dress shirt. Behind, out of focus, the street stall with its basket of puffed shells and the next customer's hand reaching out with another leaf bowl. Bright midday light in the shade of the lane.
+
+[SNS-P089] 休みの日のチョーレー・バトゥーレー
+  ファイル名: gt_sns_customer_bhature
+  投稿: gt_past_customer_holiday（屋台の隣の客。2枚のうち1枚目）
+  場面: 休みの日、遠慮なく頼んだ、大きくふくらんだ揚げパン二枚とひよこ豆の煮込み。向かいの席にも同じ一皿（誰かと来ている）。
+  写る人: なし（向かいの席の皿だけ）
+  画角: 食堂の席に座った目の高さから見下ろす
+  注意: 店名・メニューは書かない。向かいの人には触れず、皿だけを書いた。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view from a seated person's eye level looking down at an old table in a small Delhi eatery on a holiday afternoon. In the center of the frame, a stainless steel plate holds two huge, puffed-up golden bhature, round and blistered, beside a bowl of rich brown chickpea curry, with sliced raw onion rings and green chillies on the side. Across the table, a second plate with the very same meal waits at the opposite seat. The tabletop is old, scratched pale green laminate. A ceiling fan turns overhead, its slow shadow sweeping across the plates. Warm, bright daylight comes in from the open shopfront.
+
+[SNS-P090] 食後のクルフィー
+  ファイル名: gt_sns_customer_kulfi
+  投稿: gt_past_customer_holiday（屋台の隣の客。2枚のうち2枚目）
+  場面: 同じ日、食後にまだ食べた、木の棒に刺さった円すい形の淡い黄色のクルフィー。ピスタチオの粉がまぶしてあり、少し溶けて葉の皿にしずくが落ちている。
+  写る人: 撮った本人の手だけ（棒を持つ）。後ろに、ぼけた通りの人の流れ
+  画角: 手に持って、目の前30cmほど
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. First-person view of a hand holding up a kulfi on a stick about thirty centimetres from the eye, on a sunny street in Delhi in the early afternoon. In the center of the frame, a cone-shaped pale yellow kulfi on a wooden stick, dusted with bright green crushed pistachio, is starting to melt, a drop sliding down its side. The hand holds the stick over a small plate made of dried leaves, where a few creamy drips have already fallen. Behind, the busy street is a soft blur of passers-by in the background. Bright early-afternoon sunshine makes the kulfi glisten.
+
+[SNS-P091] 今日も同じ机
+  ファイル名: gt_sns_scam_youth_desk
+  投稿: gt_past_scam_youth_desk（駅前の「案内係」の青年）
+  場面: 出かける前の自分の机。きちんとたたんだ白い長袖ワイシャツ、青いストラップの身分証、櫛、水のボトル、机の端に黒い腕時計。毎朝同じ支度。
+  写る人: なし
+  画角: 机の前に立って見下ろす
+  注意: 身分証は伏せて字を見せない。水のボトルは透明なボトルとだけ。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view from a standing person looking down at a small wooden desk in a tiny room in Delhi, early in the morning. In the center of the frame, a crisp white long-sleeved dress shirt lies folded into a neat square, perfectly pressed. Lined up beside it with careful precision are a white ID card turned face down on a coiled blue lanyard, a black comb, a clear plastic bottle of water and, at the edge of the desk, a black wristwatch. Everything is set out in a straight, tidy row, ready for the day. Pale white morning sunlight comes in through the window and falls across the desk.
+
+[SNS-P092] 雨の日の角
+  ファイル名: gt_sns_scam_youth_umbrella
+  投稿: gt_past_scam_youth_rain（駅前の「案内係」の青年。2枚のうち1枚目）
+  場面: 雨の日、いつも立つ駅前の同じ角で、黒い傘の下から撮った一枚。傘のふちから落ちるしずくの向こうに、雨に煙る大きな駅の正面と、タクシーの列、行き交う傘。
+  写る人: 行き交う人たち（奥に小さく、傘の下）
+  画角: 傘の下の、立った目の高さ
+  注意: 駅名・看板は書かない。
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. A view from under a black umbrella on a street corner in front of New Delhi railway station on a rainy morning, at a standing person's eye level. Across the top of the frame curves the black edge of the umbrella, with raindrops dripping from its rim in a row. In the center of the frame, beyond the falling drops, the long facade of the station building rises blurred and hazy in the rain. In front of it, a line of taxis waits at the curb, and a few passers-by in the background hurry past under colourful umbrellas. The wet road shines with reflections. Grey, soft rainy light.
+
+[SNS-P093] 濡れた靴
+  ファイル名: gt_sns_scam_youth_wet_shoes
+  投稿: gt_past_scam_youth_rain（駅前の「案内係」の青年。2枚のうち2枚目）
+  場面: 同じ日、雨の中に立ち続けて、びしょ濡れになった黒い革靴と、濡れて色の濃くなった黒いスラックスの裾。水たまりに、駅の灯りがゆらゆら映っている。
+  写る人: 撮った本人の足もとだけ（黒い革靴、スラックスの裾）
+  服: いつもの服（黒いスラックス、黒い革靴）
+  画角: 立って、自分の足もとを見下ろす
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. First-person view of a person standing in a puddle on a rainy morning in front of a railway station in Delhi, looking straight down at their own feet. In the center of the frame, a pair of black leather shoes stands soaked in a shallow puddle, water beading on the leather, with the hems of slim black trousers above them, darkened and heavy with rain. In the rippling puddle around the shoes, the warm lights of the station shimmer and wobble in long reflections. Raindrops pock the surface of the water in rings. Grey, dim rainy-morning light.
+
+[SNS-P094] 無線の電池
+  ファイル名: gt_sns_scam_vest_radio
+  投稿: gt_past_scam_vest_radio（ベストの男）
+  場面: ベンチの上に、黒いトランシーバーと、外した古い電池、新しい電池の包み。横にたたんだ蛍光イエローのベスト。太い指が、トランシーバーのつまみを回している。
+  写る人: 撮った本人の指だけ（上の端から）
+  服: いつもの服（たたんだ蛍光イエローのベスト）
+  画角: ベンチに座って見下ろす
+  注意: 新しい電池は透明な包みとだけ（字を書かない）。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. First-person view of a person sitting on a bench outdoors in Delhi in the morning, looking down at the bench seat. In the center of the frame, a black walkie-talkie with a stubby antenna lies on the wooden slats, and the thick, heavy fingers of a big hand reach in from the top edge of the frame to turn its round knob. Beside it lie two old batteries just taken out and a few fresh batteries still in their clear plastic wrapping. Next to them, a neon yellow high-visibility vest with silver reflective stripes lies folded. The bench sits in bright open shade, with morning sunlight on the ground beyond.
+
+[SNS-P095] 干したベスト
+  ファイル名: gt_sns_scam_vest_laundry
+  投稿: gt_past_scam_vest_laundry（ベストの男。2枚のうち1枚目）
+  場面: 家の屋上の紐に、洗濯ばさみで留めた蛍光イエローの安全ベストと、グレーの半袖の作業シャツ。まわりに、ほかの家の洗濯物と給水タンク。
+  写る人: なし
+  画角: 屋上に立った目の高さ
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A rooftop in Delhi at midday, seen at a standing person's eye level. In the center of the frame, on a washing line strung across the roof, a neon yellow high-visibility vest with silver reflective stripes hangs pegged with clothespins, next to a grey short-sleeved work shirt. On the neighbouring rooftops all around, colourful laundry flaps in rows among round black water tanks and tangled electric wires. A bright blue sky spreads above. Strong midday sunlight makes the neon yellow vest blaze.
+
+[SNS-P096] 夜でも光る
+  ファイル名: gt_sns_scam_vest_glow
+  投稿: gt_past_scam_vest_laundry（ベストの男。2枚のうち2枚目）
+  場面: 同じベストを、夜、取りこむときに携帯のライトで照らして撮った一枚。暗い屋上で、銀の反射帯が白く強く光る。
+  写る人: なし
+  画角: 1mほど、正面から
+  注意: 携帯そのものが描かれないよう、携帯のライトは「カメラからの強い白い光」と書いた。
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. A rooftop in Delhi at night, seen from about one metre in front of a washing line. In the center of the frame, a neon yellow high-visibility vest hangs on the line, lit by a harsh white light from the camera: its silver reflective stripes blaze a dazzling white, shining brightly in the dark, while the rest of the vest is a dim yellow shape. Behind it lie the dark rooftop, the black outlines of water tanks and a dark night sky with a few distant city lights. Deep darkness surrounds the glowing stripes, lit by the harsh white camera light.
+
+[SNS-P097] 十二杯のチャイ
+  ファイル名: gt_sns_scam_suit_chai
+  投稿: gt_past_scam_suit_chai（背広の男）
+  場面: その日お客に出したチャイのガラスのコップ十二個を、飲み終えたまま机にきっちり並べた一枚。机の端に小さなインドの卓上旗と、ペイズリーのポケットチーフ。
+  写る人: なし
+  画角: 机の前に立って見下ろす
+  注意: 「空」は書かず、底にチャイの茶色い輪が残るコップと書いた。後ろの額は金の縁の端だけ（中を見せない）。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view from a standing person looking down at a wooden office desk in Delhi in the late afternoon. In the center of the frame, twelve small drained glass tumblers stand in three neat rows of four, lined up with precise spacing, each with a thin brown ring of chai left at the bottom. At the edge of the desk stand a small Indian tricolour desk flag of saffron, white and green on a little stand and a folded paisley silk pocket square. On the wall behind, the gilded edge of a hanging picture frame shows at the top. The shadow of a ceiling fan falls across the desk, and late-afternoon sunlight through window blinds lays stripes of warm light over the glasses.
+
+[SNS-P098] 増えた額
+  ファイル名: gt_sns_scam_suit_frames
+  投稿: gt_past_scam_suit_frames（背広の男。2枚のうち1枚目）
+  場面: 事務所の壁に、金の縁の額が十数枚、すきまなく並ぶ。中は丸い印と模様だけ。新しく掛けた三枚の縁が、特に光っている。
+  写る人: なし
+  画角: 壁の正面、立った目の高さ
+  注意: 額の中は「丸い金の印と縁の模様」だけを書いた（証書の語を書かない）。
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. A view straight at the wall of a small office in Delhi, at a standing person's eye level. In the center of the frame, about fifteen gold-framed sheets hang edge to edge, crowding the whole wall in a tight grid. Each frame holds a cream sheet decorated with a round gold seal and a swirling ornamental border. The three newest frames in the middle row are brand new, their gilded frames gleaming much brighter than the slightly dusty older ones around them. At the edge of the wall, an Indian tricolour flag of saffron, white and green hangs on a small pole. The office is lit by a flat white fluorescent tube light.
+
+[SNS-P099] 金づち
+  ファイル名: gt_sns_scam_suit_hammer
+  投稿: gt_past_scam_suit_frames（背広の男。2枚のうち2枚目）
+  場面: 同じ日、額を掛けるのに使った小さな金づちと釘五本、額を包んでいた紙を机に置いた一枚。横に外した銀の腕時計。画面の端に紺の背広の袖。
+  写る人: 撮った本人の紺の背広の袖だけ（左の端）
+  服: いつもの服（紺の背広）
+  画角: 机の上を斜め上から
+  注意: 包み紙は茶色の紙とだけ（字を書かない）。
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. A view from slightly above a wooden office desk in Delhi during the day. In the center of the frame, a small hammer with a wooden handle lies on the desk beside five steel nails lined up in a row. Next to them lie crumpled sheets of brown wrapping paper that had been around the picture frames. A silver wristwatch, taken off, lies beside the hammer with its strap open. At the left edge of the frame, the navy sleeve of a suit jacket rests on the desk, a white shirt cuff peeking out. The desk is lit by a flat white fluorescent ceiling light.
