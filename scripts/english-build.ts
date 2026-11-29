@@ -93,7 +93,7 @@ export function buildEnglish(sources: ContentSources, content: {
   const addText = (table: ReadonlyMap<string, string>, units: readonly string[]) => {
     for (const ja of units) {
       const en = table.get(ja);
-      if (!en) continue;
+      if (en === undefined) continue;
       const key = textKey(ja);
       const known = text.get(key);
       if (!known) text.set(key, { ja, en });
@@ -127,6 +127,9 @@ export function buildEnglish(sources: ContentSources, content: {
       const compiledFrom = content.storySources[storyId];
       const japanese = content.stories[storyId];
       if (compiledFrom === undefined || japanese === undefined) continue;
+      const broken = [...table].find(([, en]) => en.includes("\n"));
+      if (broken) throw new Error(`英語の訳に改行があります：${displayPath(sources.root, englishFiles.get(`${layer.id}:${unit.source}`)?.file ?? unit.file)} の` +
+        `「${broken[0].slice(0, 20)}」。物語の行の英語は1行に書いてください（English story line with a line break）。`);
       const { source, droppedEmphasis } = englishInkSource(compiledFrom, table);
       const file = unit.file;
       if (droppedEmphasis) warnings.push({ kind: "english", message: `英語の行にない強調（# em: / # em_shake:）を外しました：${file} の${droppedEmphasis}か所。` +

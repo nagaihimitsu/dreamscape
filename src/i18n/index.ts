@@ -17,9 +17,9 @@ export const language: Language = readLanguage(browserLanguageStorage());
 export const inEnglish = language === "en";
 
 type English = { ui: ReadonlyMap<string, string>; text: Readonly<Record<string, string>> };
-const uiFiles = import.meta.glob<Record<string, string>>("./en/*.json", { import: "default" });
-
 async function loadEnglish(): Promise<English> {
+  // Only in English play (the build's tools read this module under Node, where import.meta.glob does not exist).
+  const uiFiles = import.meta.glob<Record<string, string>>("./en/*.json", { import: "default" });
   const [text, ...ui] = await Promise.all([
     import("../content/generated/english-text.json").then((module) => (module.default as { text: Record<string, string> }).text),
     ...Object.values(uiFiles).map((load) => load()),

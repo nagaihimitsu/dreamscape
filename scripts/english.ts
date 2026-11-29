@@ -24,8 +24,10 @@ const englishLine = z.object({
   /** Who says it (the `# speaker:` before it; npm run english:sync writes it for a story line, content:build does not read it). */
   who: z.string().min(1).optional(),
   ja: z.string().min(1),
-  // Empty: not translated yet (the Japanese is shown). One line: a story line cannot hold a line break.
-  en: z.string().refine((value) => !value.includes("\n"), "English with a line break (write one line)"),
+  // Empty: not translated yet (the Japanese is shown). A story's line has no line break (content:build stops at one).
+  en: z.string(),
+  /** true: the English has no words for it (a Japanese honorific such as 「さん」); the screen shows nothing in its place. */
+  none: z.literal(true).optional(),
 }).strict();
 export const englishFileSchema = z.object({
   schemaVersion: z.literal(1),
@@ -74,7 +76,8 @@ export function lineParts(line: string): LineParts {
       const inside = withTags(rest.slice(1, close));
       const after = withTags(rest.slice(close));
       const { text, trailing } = words(inside.body);
-      if (hasJapanese(text)) return { prefix: `${marks}[`, text, inner: inside.tags, suffix: `${trailing}${after.body}`, tags: after.tags };
+      // The spaces before the bracket's tags go: the tags are written again after the words.
+      if (hasJapanese(text)) return { prefix: `${marks}[`, text, inner: inside.tags, suffix: `${inside.tags.length ? "" : trailing}${after.body}`, tags: after.tags };
       return { prefix: `${marks}[${inside.body}`, text: "", inner: inside.tags, suffix: after.body, tags: after.tags };
     }
   }
@@ -131,10 +134,10 @@ export function jsonUnits(value: unknown, skipped: ReadonlySet<string> = SKIPPED
   return found;
 }
 /**
- * The keys whose texts the English version never shows: the authors' own notes, and the Japanese meanings of a quiz's
- * English words (in English, the quiz shows no Japanese).
+ * The keys whose texts the English version never shows: the authors' own notes, the Japanese meanings of a quiz's
+ * English words (in English, the quiz shows no Japanese) and the credits of the voices (English play has none).
  */
-export const SKIPPED_KEYS: ReadonlySet<string> = new Set(["authoring", "vocabularyJa"]);
+export const SKIPPED_KEYS: ReadonlySet<string> = new Set(["authoring", "vocabularyJa", "voiceCredits"]);
 /**
  * The data files the English version does not translate: the Japanese of the quizzes' English (translations, word
  * meanings, the English notes' explanations, which English play does not show) and the transit ledgers (never shipped).
@@ -146,7 +149,7 @@ export function untranslatedDataFile(relative: string): boolean {
 
 /** The English of a file's texts: Japanese → English, the translated ones only. */
 export function englishTable(file: EnglishFile | undefined): Map<string, string> {
-  return new Map((file?.lines ?? []).filter((line) => line.en.trim()).map((line) => [line.ja, line.en]));
+  return new Map((file?.lines ?? []).filter((line) => line.none || line.en.trim()).map((line) => [line.ja, line.none ? "" : line.en]));
 }
 
 const formatTags = (tags: readonly { key: string; value: string }[]) =>
@@ -189,7 +192,7 @@ export function englishInkSource(source: string, table: ReadonlyMap<string, stri
     const innerTags = inner.length ? `${/[\s[]$/u.test(before) ? "" : " "}${formatTags(inner)}` : "";
     const body = `${before}${innerTags}${parts.suffix}`;
     if (!tags.length) return body;
-    return `${body}${body.trim() ? " " : ""}${formatTags(tags)}`;
+    return body.trim() ? `${body.trimEnd()} ${formatTags(tags)}` : `${body}${formatTags(tags)}`;
   });
   return { source: out.join("\n"), droppedEmphasis };
 }
@@ -245,10 +248,11 @@ export function countEnglish(file: string, units: readonly string[], english: En
  */
 export function syncedEnglishFile(units: readonly string[], english: EnglishFile | undefined, speakers?: ReadonlyMap<string, string>): EnglishFile {
   const unique = [...new Set(units)];
-  const known = new Map<string, string>();
-  for (const line of [...(english?.unused ?? []), ...(english?.lines ?? [])]) if (line.en.trim() || !known.has(line.ja)) known.set(line.ja, line.en);
+  const known = new Map<string, { en: string; none?: true }>();
+  for (const line of [...(english?.unused ?? []), ...(english?.lines ?? [])])
+    if (line.none || line.en.trim() || !known.has(line.ja)) known.set(line.ja, { en: line.en, ...(line.none ? { none: true as const } : {}) });
   const inSource = new Set(unique);
-  const unused = [...known].filter(([ja, en]) => !inSource.has(ja) && en.trim()).map(([ja, en]) => ({ ja, en }));
-  return { schemaVersion: 1, lines: unique.map((ja) => ({ ...(speakers?.get(ja) ? { who: speakers.get(ja) } : {}), ja, en: known.get(ja) ?? "" })),
+  const unused = [...known].filter(([ja, item]) => !inSource.has(ja) && (item.none || item.en.trim())).map(([ja, item]) => ({ ja, ...item }));
+  return { schemaVersion: 1, lines: unique.map((ja) => ({ ...(speakers?.get(ja) ? { who: speakers.get(ja) } : {}), ja, ...(known.get(ja) ?? { en: "" }) })),
     ...(unused.length ? { unused } : {}) };
 }
