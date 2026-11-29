@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dreamscape エジプト編 オープニング</title>
+<link rel="stylesheet" href="css/movie.css">
+</head>
+<body>
+<!-- The 720x1280 stage. window.renderAt(seconds) draws any moment of the 15 seconds from the time alone (js/movie.js). -->
+<div id="fit"><canvas id="stage" width="720" height="1280"></canvas><div id="guides"><i id="g_skip"></i><i id="g_buttons"></i></div></div>
+<div id="controls" hidden>
+  <button id="c_play" type="button">再生</button>
+  <input id="c_seek" type="range" min="0" max="449" step="1" value="0" aria-label="フレーム">
+  <output id="c_time">0.000 s / f0</output>
+</div>
+<script src="js/movie.js"></script>
+<script src="js/preview.js"></script>
+</body>
+</html>
