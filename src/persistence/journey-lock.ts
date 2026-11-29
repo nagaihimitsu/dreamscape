@@ -156,7 +156,7 @@ export function journeyLockNotice(status: JourneyLockStatus): JourneyLockNotice 
     case "ready":
       return null;
     case "loading":
-      return { role: "status", message: "保存データを確認しています。", retry: false };
+      return { role: "status", message: "読み込み中…", retry: false };
     case "busy":
       return { role: "alert", message: "この旅行編は別のタブで開いています。そちらを閉じてから「もう一度試す」を押してください。", retry: true };
     case "unsupported":
