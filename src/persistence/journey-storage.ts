@@ -1,4 +1,4 @@
-import { LEARNING_KEY, LOCAL_WORDS_KEY, MEMORY_KEY, READ_LINES_KEY, SAVE_KEY, type StorageLike } from "./keys";
+import { LEARNING_KEY, LOCAL_WORDS_KEY, MEMORY_KEY, READ_LINES_KEY, SAVE_KEY, type StorageLike } from "./keys.ts";
 
 export interface ScopedStorage extends StorageLike {
   removeItem(key: string): void;

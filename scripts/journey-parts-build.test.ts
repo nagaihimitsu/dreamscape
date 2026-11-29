@@ -2,7 +2,9 @@ import { runInNewContext } from "node:vm";
 import { describe, expect, it } from "vitest";
 import { LAST_JOURNEY_KEY, readLastJourney, readRecentJourneys, RECENT_JOURNEYS_KEY, titleJourneyId } from "../src/app/last-journey";
 import { KEPT_JOURNEYS_KEY, readKeptJourneys } from "../src/offline/kept-journeys";
-import { journeyPartPreloadScript } from "./journey-parts-build";
+import { journeyPartPreloadScript, journeySaveKeys } from "./journey-parts-build";
+import { SAVE_KEY } from "../src/persistence/keys";
+import { journeyPhysicalKey } from "../src/persistence/journey-storage";
 
 // The page script of index.html that starts loading the opening journey's part (scripts/journey-parts-build.ts):
 // run in a small page of its own, it must pick the journey the title opens (titleJourneyId), with a network and
@@ -36,6 +38,8 @@ function preloads(stored: Stored | "refusing", online: boolean): { rel: string; 
   });
   return added;
 }
+/** A save in slot `slot` of each journey. */
+const savesOf = (ids: readonly string[], slot: 1 | 2 | 3): Stored => Object.fromEntries(ids.map((id) => [journeyPhysicalKey(id, SAVE_KEY, slot), "{}"]));
 /** The journey the title opens for this storage and network (App.tsx reads it the same way). */
 function titleOpens(stored: Stored | "refusing", online: boolean): string {
   const storage = storageOf(stored);
@@ -53,7 +57,8 @@ describe("journey part preload", () => {
       for (const last of remembered) {
         for (const recent of recents) {
           for (const kept of kepts) {
-            const stored = { [LAST_JOURNEY_KEY]: last, [RECENT_JOURNEYS_KEY]: recent, [KEPT_JOURNEYS_KEY]: kept };
+            // A save of every journey (in slot 2): the part of the journey the title opens is fetched.
+            const stored = { [LAST_JOURNEY_KEY]: last, [RECENT_JOURNEYS_KEY]: recent, [KEPT_JOURNEYS_KEY]: kept, ...savesOf(Object.keys(parts), 2) };
             const opening = titleOpens(stored, online);
             if (!online && opening !== titleOpens(stored, true)) offlineOtherThanRemembered += 1;
             expect(preloads(stored, online), JSON.stringify({ online, ...stored })).toEqual([{ rel: "modulepreload", href: parts[opening as keyof typeof parts], crossOrigin: "" }]);
@@ -63,6 +68,16 @@ describe("journey part preload", () => {
     }
     // The grid reaches the offline rule (a kept journey other than the one a network would open), not only the fallback.
     expect(offlineOtherThanRemembered).toBeGreaterThan(50);
+  });
+
+  it("fetches no part for a journey this device has no save of (its title shows without it)", () => {
+    expect(preloads({}, true)).toEqual([]);
+    expect(preloads({ [LAST_JOURNEY_KEY]: "jaipur", ...savesOf(["milano"], 1) }, true)).toEqual([]);
+    expect(preloads({ [LAST_JOURNEY_KEY]: "jaipur", ...savesOf(["jaipur"], 3) }, true).map((link) => link.href)).toEqual(["./assets/jaipur-j1.js"]);
+  });
+
+  it("knows the save keys the game writes, for every slot", () => {
+    expect(journeySaveKeys(["milano"])).toEqual({ milano: [1, 2, 3].map((slot) => journeyPhysicalKey("milano", SAVE_KEY, slot as 1 | 2 | 3)) });
   });
 
   it("falls back to the default journey when the storage cannot be read", () => {
