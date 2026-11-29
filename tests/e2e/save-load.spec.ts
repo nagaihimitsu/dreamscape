@@ -43,7 +43,7 @@ test("autosaved progress, a battle question, the English note and the text speed
   await page.reload();
   await expect(page.getByTestId("travel-menu")).toBeVisible();
   expect(await readSave(page)).toEqual(progress);
-  await expect(page.getByText("現在地：ドゥオモ広場")).toBeVisible();
+  await expect(page.locator(".hud-place", { hasText: "ドゥオモ広場" })).toBeVisible();
   // 前回までのあらすじ shows the Duomo's photo with no credit on the card (2026-11-15 user decision): ≡メニュー's
   // 「画面の出典」 lists it first, with its credit, its licence and the note on its reduced, cropped copy.
   const recap = page.getByTestId("resume-recap");
@@ -85,7 +85,7 @@ test("autosaved progress, a battle question, the English note and the text speed
 // where the first answer is lands on the cut-in and ends it early, answers nothing, and leaves the focus on the battle's
 // heading, not on the page body. Presentation only: the question is already saved. A reload into that question shows
 // none (only the flow moving from the talk in the mounted screen does). Esc and the page going to the background end it
-// too, and a clue book opened over it takes the Esc: debug-scenes.spec.ts. Every other E2E that plays a battle lets it
+// too, and a clue book opened over it takes the Esc. Every other E2E that plays a battle lets it
 // end by itself (ops.settled waits for it).
 test("a quiz's first question comes with a short 「Quiz」 cut-in from its talk, a tap on it answers nothing, and a reload shows none", { tag: tier.gate }, async ({ page }) => {
   test.setTimeout(120_000);
@@ -285,7 +285,7 @@ test("a manual save keeps the saved position and settings when unsaved changes a
   await expect(slots.getByLabel("旅行編")).toHaveValue("milano");
   await ops.closeDialog(slots);
   await expect(page.getByTestId("tourism-guide")).toHaveCount(0);
-  await expect(page.getByText("現在地：ドゥオモ広場")).toBeVisible();
+  await expect(page.locator(".hud-place", { hasText: "ドゥオモ広場" })).toBeVisible();
 
   // Reloading asks through the browser's own prompt; leaving restores the manual save.
   const prompts: string[] = [];

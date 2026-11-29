@@ -9,7 +9,7 @@ import { allStorage, bothStorages, expect, expectNoDebugCode, generated, journey
 // Production tier only (docs/10): the gate expression (`import.meta.env.DEV || readDebugMode(…)`) and the
 // title page's files matter only in the production build, where Debug ships as lazily loaded files; the
 // development server always offers Debug. Its development-server check (nothing from src/dev/ before
-// Debug is opened) is debug-mode-dev.spec.ts in the debug tier. Real UI only: no Debug test hook, no
+// Debug is opened) is not covered here. Real UI only: no Debug test hook, no
 // dev-server modules; Debug is entered through the switch's link and a launch URL built in Node.
 // Not lane 1 (docs/10): it enters Debug, which the real-flow specs never do.
 

@@ -39,9 +39,8 @@ Dreamscapeを開発・制作する人の入口です。起動とコマンド、�
 | `npm run verify` | 見本の編を含めた生成・全単体テストの後、見本なしで生成し直して型検査・本番ビルド・`dist/` の検査を行う（公開前・大きな変更）。最初の生成は会話の全分岐検査のキャッシュを使わない |
 | `npm run dist:check` | ビルド済みの `dist/` にテスト用の読み取り口・仮データ・見本の旅行編がないか、Debug・プレビューがタイトル画面で読み込まない別のファイルだけにあるか、`package.json` の `dependencies` がすべてライブラリのライセンス一覧に載っているかを検査（`build`・`verify` が自動で実行） |
 | `npm run branch:after-squash -- <合流した PR の最後のコミットの SHA> [-m <段落>]...` | GitHub が作業ブランチの PR を squash で合流した後、手元のブランチを `origin/main` に合わせ、合流したコミットを `git merge -s ours` で履歴としてつなぐ（中身は `origin/main` のまま。次の push は PR のブランチへの fast-forward）。コミットしていない変更がある、HEAD が渡した SHA でない、ブランチで変えたファイルが `origin/main` で違う内容のときは、理由と次の手を出して止める。追跡先（upstream）は変えない。push はせず、push のコマンドを出す。`-m` の段落は既定の1行目（`Merge branch head <短いSHA> into <ブランチ> after the squash merge of #<番号>`）の後に足す（署名の行は1つの `-m` に改行でつなぐ） |
-| `npm run test:e2e` | E2E（Playwright）の開発サーバーの2つの段（合否判定 `gate` とDebug起動台 `debug`）。1つの段だけは `npx playwright test --project=gate`（[E2Eの段](10_DEVELOPMENT_CHECKS.md#e2eの段)） |
+| `npm run test:e2e` | E2E（Playwright）の開発サーバーの段（合否判定 `gate`）（[E2Eの段](10_DEVELOPMENT_CHECKS.md#e2eの段)） |
 | `npm run test:e2e:prod` | 本番ビルド（`npm run build` の後の `vite preview`）でのE2E。起動・全旅行編の開始画面・ミラノの最初の流れ・Debugモードがオフの間は `?debug` を無視しDebugのファイルを読み込まないこと、ゲームの設定のパスワードでDebugモードをオンにしてDebugを開けること、タイトル画面までの読み込み量の報告 |
-| `npm run test:e2e:sample` | 見本の編を含めて生成した専用の開発サーバー（4175番）でのE2E。見本の編を新しい旅から旅の終わりまで遊ぶ。終わると見本なしで生成し直す。ほかの段と同時に実行しない |
 | `npm run test:walk` | 見本の編を含めて生成してから、ゲーム関数の層のランダムウォーク（全旅行編を種付きで歩き、保存・詰みを毎手確かめ、固定の歩みではどの開始地点からも1回以上その都市を出て、全都市をクリアしてエピローグを読むことを確かめる）を実行し、到達した内容の要約を表示する。種と手数は `DREAMSCAPE_WALK_SEEDS`・`DREAMSCAPE_WALK_STEPS`（[探索テスト](10_DEVELOPMENT_CHECKS.md#探索テスト)） |
 | `npm run test:e2e:webkit` | `@smoke` のテストを iPhone 13 の WebKit で実行（WebKit を入れた環境だけ。CIでは手動の実行だけ） |
 | `npm run content:inspect -- <ファイル>` | 1ファイルの形式とInkコンパイルを確認（使い方は[制作ガイドの「確認と公開前レビュー」](../authoring/CONTENT_GUIDE.md#確認と公開前レビュー)） |
@@ -72,7 +71,7 @@ Dreamscapeを開発・制作する人の入口です。起動とコマンド、�
 - **次にすることを書く。** 直し方を一文で言います。
 - 思いがけない例外のほかは、stack（コードの呼び出しの跡）を出しません。
 
-例（`scripts/album-images.ts`。文は単体テスト `scripts/album-images.test.ts` から）：
+例（`scripts/album-images.ts`）：
 
 ```text
 同じIDのアルバムの絵が2つあります：content/journeys/trip_a/public/assets/album/a_tower.webp と content/journeys/trip_b/public/assets/album/a_tower.jpg。ID はファイル名（拡張子を除く）で、すべての旅行編で1つだけにします。どちらかの名前を変えてください（Duplicate album image ID: a_tower）。

@@ -96,7 +96,7 @@ test("books Agra's day tour at the inn, rests, rides, visits Fatehpur Sikri and 
   expect(back.travelBudget).toBe(booked.travelBudget);
 });
 
-test("opens Agra's tour booked from its Debug launch URL", { tag: tier.debug }, async ({ page }) => {
+test("opens Agra's tour booked from its Debug launch URL", { tag: tier.gate }, async ({ page }) => {
   await page.goto(`/?debug&city=agra&scene=tour&target=${tour.id}`);
   await ops.debugShown(page.getByTestId("debug-session"));
   await expect(page.getByTestId("travel-tour")).toContainText("予約済み");
