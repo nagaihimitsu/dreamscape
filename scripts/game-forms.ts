@@ -1,0 +1,78 @@
+import type { z } from "zod";
+import type { CatalogKind } from "./content-layout";
+import type { ContentSources } from "./content-sources";
+import { storyStateCatalogSchema } from "../src/content/scene-schemas";
+import {
+  balanceSchema, battleCatalogSchema, dateCatalogSchema, effectCatalogSchema, presentationSchema, progressionSchema,
+  responseProfileCatalogSchema,
+} from "../src/content/schemas";
+import { tourismCatalogSchema } from "../src/content/tourism-schemas";
+import { wordMeaningsSchema } from "../src/content/word-meanings";
+import { learningDetailsSchema } from "../src/content/learning-details";
+import { localWordsCatalogSchema } from "../src/content/local-words";
+import { journeySchema } from "../src/content/journey-schemas";
+import { shopCatalogSchema } from "../src/content/shop";
+import { dateDestinationsSchema } from "../src/content/date-destinations";
+import { dialogueReactionCatalogSchema } from "../src/content/dialogue-reactions";
+import { dialogueExpressionCatalogSchema } from "../src/content/dialogue-expressions";
+
+/**
+ * The catalogs the game reads at its start (src/content/index.ts), which the generated mirror holds as their schemas give
+ * them, so the game reads them without checking them again (2026-11-29: on a slow phone those checks were a large part of
+ * the title's start).
+ */
+export const GAME_CHECKED_CATALOGS = {
+  "learning/word-meanings.json": wordMeaningsSchema,
+  "learning/details.json": learningDetailsSchema,
+  "learning/local-words.json": localWordsCatalogSchema,
+  "battles/catalog.json": battleCatalogSchema,
+  "progression/journey.json": journeySchema,
+  "progression/story.json": storyStateCatalogSchema,
+  "tourism/catalog.json": tourismCatalogSchema,
+  "shop/catalog.json": shopCatalogSchema,
+  "romance/progression.json": progressionSchema,
+  "romance/date_catalog.json": dateCatalogSchema,
+  "romance/date_destinations.json": dateDestinationsSchema,
+  "romance/effect_catalog.json": effectCatalogSchema,
+  "romance/response_profiles.json": responseProfileCatalogSchema,
+  "romance/balance.json": balanceSchema,
+  "romance/presentation.json": presentationSchema,
+  "presentation/dialogue-expressions.json": dialogueExpressionCatalogSchema,
+  "presentation/dialogue-reactions.json": dialogueReactionCatalogSchema,
+} as const satisfies Partial<Record<CatalogKind, z.ZodType>>;
+
+/** JSON with each object's keys in order (the same value whatever order a schema gives its keys in). */
+function canonicalJson(value: unknown): string {
+  return JSON.stringify(value, (_key, item: unknown) => item && typeof item === "object" && !Array.isArray(item)
+    ? Object.fromEntries(Object.entries(item).sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0)))
+    : item);
+}
+
+/**
+ * `value` as `schema` gives it (its defaults filled in), for a file the game reads without checking it again
+ * (src/content/index.ts `trusted`): the build fails when checking that form again would change its content (a schema whose output
+ * it does not take back unchanged cannot be trusted this way).
+ */
+export function gameForm<S extends z.ZodType>(schema: S, value: unknown, name: string): z.output<S> {
+  const once = schema.parse(value);
+  const written = canonicalJson(once);
+  const again = canonicalJson(schema.parse(JSON.parse(JSON.stringify(once))));
+  if (again !== written) {
+    let at = 0;
+    while (at < written.length && written[at] === again[at]) at += 1;
+    throw new Error(`${name}: checking the written form again changes it (at …${written.slice(Math.max(0, at - 80), at + 40)}… → …${again.slice(Math.max(0, at - 80), at + 40)}…); the game cannot read it without checking it.`);
+  }
+  return once;
+}
+
+/**
+ * The mirror's overrides with each catalog of GAME_CHECKED_CATALOGS in its schema's form (gameForm), from the override
+ * when there is one, else the merged sources. A catalog the sources do not have is left out, as from the mirror.
+ */
+export function withGameForms(sources: ContentSources, overrides: Partial<Record<CatalogKind, unknown>>): Partial<Record<CatalogKind, unknown>> {
+  const forms = Object.entries(GAME_CHECKED_CATALOGS).flatMap(([kind, schema]) => {
+    const value = overrides[kind as CatalogKind] ?? sources.catalogs[kind as CatalogKind]?.value;
+    return value === undefined ? [] : [[kind, gameForm(schema, value, kind)] as const];
+  });
+  return { ...overrides, ...Object.fromEntries(forms) };
+}

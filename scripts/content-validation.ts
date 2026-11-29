@@ -6,6 +6,7 @@ import {
   validateLearningTopic,
 } from "./ink-validation";
 import { unique, withContext } from "./content-validation-utils";
+import { withGameForms } from "./game-forms";
 import { validateStoryCached, type StoryValidationCache } from "./story-validation-cache";
 import { requireServedFile, servedFile } from "./public-assets";
 import path from "node:path";
@@ -1879,7 +1880,7 @@ export function validateContent(sources: ContentSources,
       backgrounds: presentation.backgrounds,
     },
     /** The generated mirror's catalogs that differ from the merged sources (the encounters' head tags, the place scenes, the knots' map conditions). */
-    catalogOverrides: {
+    catalogOverrides: withGameForms(sources, {
       ...catalogOverrides,
       ...(insertedEncounters.length ? {
         "encounters/catalog.json": { ...((catalogOverrides["encounters/catalog.json"] ?? sources.catalogs["encounters/catalog.json"]?.value) as object),
@@ -1890,7 +1891,7 @@ export function validateContent(sources: ContentSources,
       ...knotWhenOverrides,
       // Checked again with the frames (each inside its canvas), as the game reads it.
       ...(facedCharacters ? { "presentation/characters.json": (characterCatalogSchema.parse(facedCharacters), facedCharacters) } : {}),
-    } as Partial<Record<CatalogKind, unknown>>,
+    } as Partial<Record<CatalogKind, unknown>>),
     /** The scene list (generated/scenes.json). */
     scenes: generatedScenes,
     /** Probable mistakes that do not stop the build (content-report.ts). */

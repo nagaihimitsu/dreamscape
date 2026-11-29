@@ -1,67 +1,73 @@
 import { z } from "zod";
 import wordData from "./generated/content/learning/word-meanings.json";
-import { wordMeaningsSchema } from "./word-meanings";
+import { type wordMeaningsSchema } from "./word-meanings";
 import detailsData from "./generated/content/learning/details.json";
-import { learningDetailsSchema } from "./learning-details";
+import { type learningDetailsSchema } from "./learning-details";
 import { translationSchema, type Translation } from "./learning-schema";
 import localWordData from "./generated/content/learning/local-words.json";
-import { localWordsCatalogSchema, type LocalWord } from "./local-words";
+import { type localWordsCatalogSchema, type LocalWord } from "./local-words";
 import battleData from "./generated/content/battles/catalog.json";
 import journeyData from "./generated/content/progression/journey.json";
-import { journeySchema } from "./journey-schemas";
+import { type journeySchema } from "./journey-schemas";
 import tourismData from "./generated/content/tourism/catalog.json";
 import type { TourismCatalog } from "./tourism-schemas";
 import { travelCatalogSchema, travelSettingsSchema } from "./travel-schemas";
 import sharedPartData from "./generated/shared-part.json";
 import { bundledParts, partLoaders } from "./journey-part-files";
 import generatedTours from "./generated/tours.json";
-import { tourCatalogSchema, type Tour } from "./tour-schemas";
+import { type tourCatalogSchema, type Tour } from "./tour-schemas";
 import shopData from "./generated/content/shop/catalog.json";
-import { shopCatalogSchema, type Outfit, type Shop } from "./shop";
+import { type shopCatalogSchema, type Outfit, type Shop } from "./shop";
 import progressionData from "./generated/content/romance/progression.json";
 import dateData from "./generated/content/romance/date_catalog.json";
 import destinationData from "./generated/content/romance/date_destinations.json";
-import { dateDestinationsSchema } from "./date-destinations";
+import { type dateDestinationsSchema } from "./date-destinations";
 import effectData from "./generated/content/romance/effect_catalog.json";
 import responseProfileData from "./generated/content/romance/response_profiles.json";
 import balanceData from "./generated/content/romance/balance.json";
 import presentationData from "./generated/content/romance/presentation.json";
 import dialogueExpressionData from "./generated/content/presentation/dialogue-expressions.json";
 import dialogueReactionData from "./generated/content/presentation/dialogue-reactions.json";
-import { dialogueReactionCatalogSchema } from "./dialogue-reactions";
-import { dialogueExpressionCatalogSchema } from "./dialogue-expressions";
+import { type dialogueReactionCatalogSchema } from "./dialogue-reactions";
+import { type dialogueExpressionCatalogSchema } from "./dialogue-expressions";
 import sceneConditionData from "./generated/scene-conditions.json";
 import sceneData from "./generated/scenes.json";
 import storyStateData from "./generated/content/progression/story.json";
-import { sceneGivenClues, storyStateCatalogSchema, type GeneratedScenes, type SceneEntry } from "./scene-schemas";
+import { sceneGivenClues, type storyStateCatalogSchema, type GeneratedScenes, type SceneEntry } from "./scene-schemas";
 import { snsDataSchema, type SnsData } from "./sns";
 import { albumImageSchema, type AlbumImage } from "./album-images";
 import miniGameArtData from "./generated/minigame-art.json";
 import glossaryData from "./generated/glossary.json";
-import { glossaryListSchema, type ListedTerm } from "./glossary";
-import { miniGameArtListSchema, type MiniGameArt } from "../minigames/art";
-import { sceneConditionsSchema } from "./condition-schemas";
+import { type glossaryListSchema, type ListedTerm } from "./glossary";
+import { type miniGameArtListSchema, type MiniGameArt } from "../minigames/art";
+import { type sceneConditionsSchema } from "./condition-schemas";
 import {
-  battleCatalogSchema,
+  type battleCatalogSchema,
   quizSchema,
   type QuizDefinition,
-  progressionSchema,
-  balanceSchema,
+  type progressionSchema,
+  type balanceSchema,
   citySchema,
   type dateCatalogSchema,
-  effectCatalogSchema,
-  responseProfileCatalogSchema,
-  presentationSchema,
+  type effectCatalogSchema,
+  type responseProfileCatalogSchema,
+  type presentationSchema,
 } from "./schemas";
 
-export const wordMeanings = wordMeaningsSchema.parse(wordData).words;
-export const learningDetails = learningDetailsSchema.parse(detailsData);
+/**
+ * A file content:build wrote as its schema gives it (scripts/content-outputs.ts gameForm, which also makes sure that
+ * checking it again would change nothing): the game reads it without checking it again (2026-11-29: on a slow phone those
+ * checks were a large part of the start). Only its type comes from the schema.
+ */
+const trusted = <S extends z.ZodType>(data: unknown) => data as z.output<S>;
+export const wordMeanings = trusted<typeof wordMeaningsSchema>(wordData).words;
+export const learningDetails = trusted<typeof learningDetailsSchema>(detailsData);
 /** The quizzes' Japanese translations, by question key: the core layer's, and each journey's once its content is loaded (loadJourneyContent). */
 export const learningTranslations: Record<string, Translation> = {};
 /** The words of the countries visited, of every journey (learning/local-words.json; `# local_word:` teaches one). */
-export const localWords: readonly LocalWord[] = localWordsCatalogSchema.parse(localWordData).words;
-export const battles = battleCatalogSchema.parse(battleData).battles;
-export const journeyConfig = journeySchema.parse(journeyData);
+export const localWords: readonly LocalWord[] = trusted<typeof localWordsCatalogSchema>(localWordData).words;
+export const battles = trusted<typeof battleCatalogSchema>(battleData).battles;
+export const journeyConfig = trusted<typeof journeySchema>(journeyData);
 export const episodes = journeyConfig.episodes;
 /**
  * The scenes content:build listed (place files, one-scene files' heads, today's encounter catalogs; scene-schemas.ts).
@@ -71,7 +77,7 @@ export const episodes = journeyConfig.episodes;
 const generatedScenes = sceneData as unknown as GeneratedScenes;
 export const scenes: readonly SceneEntry[] = generatedScenes.scenes;
 /** The declared story state: flags, people and named conditions (progression/story.json). */
-export const storyState = storyStateCatalogSchema.parse(storyStateData);
+export const storyState = trusted<typeof storyStateCatalogSchema>(storyStateData);
 // The date and tourism catalogs: content:build writes them as their schemas give them (scripts/content-outputs.ts
 // GAME_CHECKED_CATALOGS), so they are not checked again here.
 const tourism = tourismData as unknown as TourismCatalog;
@@ -134,7 +140,7 @@ export const battleQuizzes: Record<string, QuizDefinition> = Object.create(null)
  * Every journey's tours (`tours/<tourId>.json`; tour design stage 2a). Fixture tours of the unit tests
  * are added here and removed again (src/dev/test-tours.ts), like the fixture cities.
  */
-export const tours: Tour[] = tourCatalogSchema.parse(generatedTours);
+export const tours: Tour[] = trusted<typeof tourCatalogSchema>(generatedTours);
 /** The tours of a city, in file order. */
 export function getCityTours(cityId: string): Tour[] {
   return tours.filter((tour) => tour.cityId === cityId);
@@ -143,7 +149,7 @@ export function getTour(tourId: string): Tour | undefined {
   return tours.find((tour) => tour.id === tourId);
 }
 /** Free time's shops and the heroine's outfits they sell, of every journey (shop/catalog.json; src/content/shop.ts). */
-export const shopCatalog = shopCatalogSchema.parse(shopData);
+export const shopCatalog = trusted<typeof shopCatalogSchema>(shopData);
 /** The shop of a city (at most one), or undefined. */
 export function getCityShop(cityId: string): Shop | undefined {
   return shopCatalog.shops.find((shop) => shop.cityId === cityId);
@@ -151,15 +157,15 @@ export function getCityShop(cityId: string): Shop | undefined {
 export function getOutfit(outfitId: string): Outfit | undefined {
   return shopCatalog.outfits.find((outfit) => outfit.id === outfitId);
 }
-export const progression = progressionSchema.parse(progressionData);
+export const progression = trusted<typeof progressionSchema>(progressionData);
 export const dates = (dateData as unknown as z.output<typeof dateCatalogSchema>).dates;
-export const dateDestinations = dateDestinationsSchema.parse(destinationData).destinations;
-export const effects = effectCatalogSchema.parse(effectData).effects;
-export const responseProfiles = responseProfileCatalogSchema.parse(responseProfileData).profiles;
-export const balance = balanceSchema.parse(balanceData);
-export const presentation = presentationSchema.parse(presentationData);
-export const dialogueReactions = dialogueReactionCatalogSchema.parse(dialogueReactionData);
-export const dialogueExpressions = dialogueExpressionCatalogSchema.parse(dialogueExpressionData);
+export const dateDestinations = trusted<typeof dateDestinationsSchema>(destinationData).destinations;
+export const effects = trusted<typeof effectCatalogSchema>(effectData).effects;
+export const responseProfiles = trusted<typeof responseProfileCatalogSchema>(responseProfileData).profiles;
+export const balance = trusted<typeof balanceSchema>(balanceData);
+export const presentation = trusted<typeof presentationSchema>(presentationData);
+export const dialogueReactions = trusted<typeof dialogueReactionCatalogSchema>(dialogueReactionData);
+export const dialogueExpressions = trusted<typeof dialogueExpressionCatalogSchema>(dialogueExpressionData);
 /** The compiled stories of the journeys whose content is loaded, by story ID. */
 export const stories: Record<string, string> = Object.create(null);
 
@@ -249,15 +255,15 @@ export function getSnsImage(imageId: string): SnsData["images"][number] | undefi
   return snsData.images.find((image) => image.id === imageId);
 }
 /** 旅の図鑑's terms of every journey, each with its journey (content:build lists them; src/content/glossary.ts). */
-export const glossaryTerms: readonly ListedTerm[] = glossaryListSchema.parse(glossaryData);
+export const glossaryTerms: readonly ListedTerm[] = trusted<typeof glossaryListSchema>(glossaryData);
 /** The terms of a journey, in the order of its glossary/terms.json. */
 export function journeyTerms(journeyId: string): ListedTerm[] {
   return glossaryTerms.filter((term) => term.journeyId === journeyId);
 }
 /** The scenes' `cond("…")` texts (per story) and the condition each text stands for (content:build, scripts/scene-conditions.ts). */
-export const sceneConditions = sceneConditionsSchema.parse(sceneConditionData);
+export const sceneConditions = trusted<typeof sceneConditionsSchema>(sceneConditionData);
 /** The mini-games' pictures of every layer (content:build lists each public/assets/minigames/; src/minigames/art.ts). */
-export const miniGameArt: readonly MiniGameArt[] = miniGameArtListSchema.parse(miniGameArtData);
+export const miniGameArt: readonly MiniGameArt[] = trusted<typeof miniGameArtListSchema>(miniGameArtData);
 export const tagContext = {
   effectIds: effects.map((effect) => effect.id),
   backgroundIds: Object.keys(presentation.backgrounds),
