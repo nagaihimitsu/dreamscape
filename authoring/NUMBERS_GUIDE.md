@@ -78,7 +78,7 @@
 
 ミラノの路面電車の丸め方は、ユーザーが決めた M3 です。小数の分は切り上げます。
 
-**起きたこと**：最後の晩餐 → 宿の日曜の推定は、2 + 480 / 33 / 2 + 6.75 + 1 = 17.02分です。調査の表は小数1桁なので「17.0」と見え、17分と読めます。丸める前の値に M3 を当てると、18分です。後で「17分か18分か」と問われたとき、道具を流し直して答えられました。`tests/journeys/milano/transport.test.ts` が、この理由をコメントに書いて18分を守っています。
+**起きたこと**：最後の晩餐 → 宿の日曜の推定は、2 + 480 / 33 / 2 + 6.75 + 1 = 17.02分です。調査の表は小数1桁なので「17.0」と見え、17分と読めます。丸める前の値に M3 を当てると、18分です。後で「17分か18分か」と問われたとき、道具を流し直して答えられました。この理由で18分にしています。
 
 **防ぐ習慣**
 
@@ -240,7 +240,7 @@ Yandex Go の「スタート」料金（タシュケント。2026-11-07 に読�
 
 - どの旅行編も：`scripts/journey-budget.test.ts` が、公開中の全部の旅行編で「いちばん安く回れば本筋を最後まで遊べる」を確かめます（[AGENTS.md の第一原則](../AGENTS.md#目的と第一原則)）。
 - インド編：`tests/journeys/golden_triangle/budget.test.ts` の2つ目のテストが、決めた線の両側を見ます。いちばん安い回り方は予算以内、いちばん高い回り方は予算を超える。値段が変わってどちらかが崩れたら、線を考え直す合図です。
-- ウズベキスタン編：`tests/journeys/uzbekistan/foundation.test.ts` が、いちばん安い回り方と高い回り方の両方で、40件と各都市のフィナーレの入場の取り置きをまかなえるかを見ます。
+- ウズベキスタン編：公開するときに、インド編の `budget.test.ts` と同じく、いちばん安い回り方で最後まで遊べることを確かめるテストを足します（準備中の旅行編の細部のテストは、2026-11-29 に点検を減らしたときに外しました）。
 - テストは `balance:report` と同じ数え方（`scripts/journey-balance-input.ts` の `balanceInputs`）を使います。#124 でこの形にしたので、表の数とテストの数が食い違いません。
 - テストが本当に守っているかは、予算を少し下げて落ちるのを見て確かめます。ウズベキスタンでは、開始の額を119,000スム下げると、いちばん高い回り方のテストだけが落ちました（2026-11-08）。
 
@@ -320,7 +320,7 @@ grep -rn --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=generated -
 ## 9. 参考
 
 - データ：`content/journeys/<旅行編ID>/manifest.json`、`travel/`、`tours/`
-- テスト：`scripts/journey-budget.test.ts`、`tests/journeys/golden_triangle/budget.test.ts`、`tests/journeys/uzbekistan/foundation.test.ts`、`tests/journeys/milano/transport.test.ts`
+- テスト：`scripts/journey-budget.test.ts`、`tests/journeys/golden_triangle/budget.test.ts`
 - 道具：`scripts/inspect-journey-balance.ts`（`npm run balance:report`）、`scripts/journey-balance.ts`、`npm run journey:transit -- --journey <旅行編ID>`
 - 調査の記録：[インド編の都市内の交通](journeys/golden_triangle/research/golden-triangle-transport-20261107/README.md)、[ミラノの交通](journeys/milano/research/travel/README.md)、[ミラノの徒歩経路の計算](journeys/milano/research/travel/MILANO_ROUTE_METHOD.md)、[ルアンパパーンの確認メモ](journeys/luang_prabang/research/field-check-2026-07/README.md)、[ウズベキスタンの調査](journeys/uzbekistan/research/uzbekistan-20261104/README.md)
 - コミット：#15（1a2329a 乗り物の仕組み）、#17（30ee3c0 ウズベキスタンの予算）、#22（399d179 インド編の交通の切り替え）、#41（ツアーとファテープル・シークリー）、#123（392c74f `balance:report`）、#124（4ff9f96 ₹38,000）

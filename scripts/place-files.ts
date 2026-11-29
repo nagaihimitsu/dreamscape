@@ -525,7 +525,7 @@ export function readFileChoices(storyId: string, source: string): PlaceChoice[] 
 
 /**
  * The battles of a catalog whose knot head says `# at:` (moment quizzes, 時点のクイズ; 2026-11-18), read from the place files' sources
- * (`source`: a story file's Ink). For the tools that do not build the scene table (journey:readiness, content:unused); content:build
+ * (`source`: a story file's Ink). For the tools that do not build the scene table (journey:readiness); content:build
  * checks the rest of their head. A file that is not a place file has none.
  */
 export function momentQuizBattleIds(battles: readonly { id: string; storyId: string }[], source: (storyId: string) => string | undefined): string[] {

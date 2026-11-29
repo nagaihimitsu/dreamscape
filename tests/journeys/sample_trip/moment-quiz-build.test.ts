@@ -157,7 +157,7 @@ describe("the journey report", () => {
   });
 });
 
-describe("the tools that do not build the scene table (journey:readiness, content:unused)", () => {
+describe("the tools that do not build the scene table (journey:readiness)", () => {
   it("find the moment quiz from its knot's # at:, and only it", () => {
     const source = (storyId: string) => sample.storyFiles.find((story) => story.id === storyId)?.source;
     const input = journeyReadinessInput(sample, SAMPLE_JOURNEY_ID);

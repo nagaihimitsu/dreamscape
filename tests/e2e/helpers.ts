@@ -43,11 +43,10 @@ export async function expectNoDebugCode(page: Page, paths: readonly string[], al
  * - debug: Debug as a scene launchpad (development server only; never counted as a save/resume check).
  * - prod: also against the production build (`vite preview` of `npm run build`).
  * - sample: the sample journey's own development server, built with the sample (playwright.sample.config.ts).
- * - smoke: also in the WebKit (iPhone) run (playwright.webkit.config.ts); explore: the monkey
- *   (tests/e2e/explore/, playwright.explore.config.ts). Neither is a gate.
- * Every job runs by hand (e2e.yml, e2e-explore.yml); pull requests check only the build (ci.yml).
+ * - smoke: also in the WebKit (iPhone) run (playwright.webkit.config.ts). Not a gate.
+ * Every job runs by hand (e2e.yml, e2e-webkit.yml); pull requests check only the build (ci.yml).
  */
-export const tier = { gate: "@gate", debug: "@debug", prod: "@prod", sample: "@sample", smoke: "@smoke", explore: "@explore" } as const;
+export const tier = { gate: "@gate", debug: "@debug", prod: "@prod", sample: "@sample", smoke: "@smoke" } as const;
 
 /** Keys the game writes (saves, backups, English notes, presentation settings). */
 const gameKeyPrefix = "dreamscape.";
@@ -58,7 +57,7 @@ const gameKeyPrefix = "dreamscape.";
  *   depends on the network; the game must work without them.
  * - Every test fails on an uncaught page error, a console error or a missing image, media or
  *   font file of the game in any of its tabs. Blocked requests to other origins are ignored.
- *   A test that can be replayed (the monkey's seed) adds a `reproduce` annotation; the
+ *   A test that can be replayed adds a `reproduce` annotation; the
  *   guard's failure message repeats it. A test that makes requests fail on purpose (a
  *   connection lost while a journey is loaded) names the browser's message first (expectError).
  * - A failed test gets each tab's URL and the game's localStorage keys attached (storage.json).

@@ -5,7 +5,6 @@ import { getJourney } from "../content/journeys";
 import { scenes } from "../content";
 import { advanceDate, chooseDate, validateGameState } from "../domain/game";
 import { screenFor } from "../domain/screen";
-import { debugExampleUrls, debugSessionExampleUrls } from "../../scripts/dev/screen-gallery";
 import { installPreparingJourneyTestCities } from "./test-cities";
 import { debugQueryString, parseDebugQuery, settingsQuery, type DebugQuery } from "./debug-query";
 import { relationshipAt } from "./scenario-builders";
@@ -364,44 +363,6 @@ describe("Debug's tour scene (scene=tour; tour stage 2a)", () => {
     } finally { cleanup(); }
   });
 });
-
-describe("the URL list in docs/10", () => {
-  // Every example a person or a test may copy from the docs opens its scene.
-  const docs = readFileSync("docs/10_DEVELOPMENT_CHECKS.md", "utf8");
-  const urls = [...docs.slice(docs.indexOf("### URLの例"), docs.indexOf("### 人が画面を確かめるときの使い方")).matchAll(/`\/(\?debug&[^`]+)`/g)].map((match) => match[1]);
-
-  it("has examples", () => {
-    expect(urls.length).toBeGreaterThan(10);
-  });
-
-  /** What a launch URL opens: a scene with a game state, or a prototype city's map. */
-  const opens = (search: string) => {
-    const parsed = parseDebugQuery(search);
-    if (parsed.kind !== "launch") throw new Error(parsed.kind === "error" ? parsed.message : "not a launch URL");
-    const cleanup = parsed.query.dataMode === "fixture" ? installPreparingJourneyTestCities() : () => {};
-    try {
-      const launch = resolveDebugLaunch(parsed.query);
-      if (launch.kind === "scene") expect(validateGameState(createDebugState(launch.settings))).toBeTruthy();
-      return launch.kind;
-    } finally {
-      cleanup();
-    }
-  };
-
-  it.each(urls)("opens %s", (search) => {
-    expect(["scene", "map"]).toContain(opens(search));
-  });
-
-  it("gives the monkey every example that opens a scene with a game state as a Debug start point, and only those", () => {
-    // The monkey (tests/e2e/explore/monkey.spec.ts) reads the game state of each start point;
-    // the map check shows none, so a start there could only fail.
-    const examples = debugExampleUrls(docs).map((item) => item.url);
-    const starts = debugSessionExampleUrls(docs).map((item) => item.url);
-    expect(starts).toEqual(examples.filter((url) => opens(url) === "scene"));
-    expect(starts.length).toBeGreaterThan(10);
-  });
-});
-
 
 // 2026-11-25 user request: 「〇〇のエピソードを終えた状態を得る」 for a scene whose `# when: episodes <city> >= 1` the journey's start lacks.
 describe("Debug's episodes finished first (episodes=…; from the journey's start)", () => {

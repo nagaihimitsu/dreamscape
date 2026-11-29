@@ -110,8 +110,6 @@ describe("journey authoring commands", () => {
     ["inspect-journey-scaffold.ts", ["--journey", "no_such_journey"], "旅行編「no_such_journey」は登録されていないか、制作ツールの設定（manifest.json の authoring）がありません。制作ツールを使える旅行編: "],
     ["release-journey.ts", ["--journey", "no_such_journey"], "使い方: npm run journey:release -- --check|--apply"],
     ["release-journey.ts", ["--check", "--journey", "no_such_journey"], "旅行編「no_such_journey」は登録されていないか、制作ツールの設定（manifest.json の authoring）がありません。"],
-    ["check-journey-scenario.ts", ["--journey", "no_such_journey"], "使い方: npm run journey:scenario"],
-    ["check-journey-scenario.ts", ["--journey", "no_such_journey", "--directory", "nowhere"], "旅行編「no_such_journey」は登録されていないか、制作ツールの設定（manifest.json の authoring）がありません。"],
     ["inspect-journey-transit.ts", [], "使い方: npm run journey:transit -- --journey <旅行編ID> [--json]"],
     ["inspect-journey-transit.ts", ["--journey", "no_such_journey"], "旅行編「no_such_journey」は登録されていません"],
     ["city-bundle-cli.ts", ["check"], "使い方: npm run city:bundle -- export|new <都市ID> <編集ファイル> / check|apply <編集ファイル>"],

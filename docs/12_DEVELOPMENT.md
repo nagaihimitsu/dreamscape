@@ -28,7 +28,6 @@ Dreamscapeを開発・制作する人の入口です。起動とコマンド、�
 | `npm run dev` | コンテンツを生成してから開発サーバーを起動 |
 | `npm run dev:sample` | 見本の編（`authoring/templates/sample_trip/`）を含めて生成し、開発サーバーを起動。タイトル画面に「見本の旅」が並ぶ（`npm run dev` に戻すと消える。[見本の編](02_TECH_ARCHITECTURE.md#見本の編)） |
 | `npm run content:build`（`content:check`） | 共通データと全旅行編を検証・統合し、`src/content/generated/` に書き出す。成功すると旅行編ごとに提供内容の件数を1行ずつ表示し、警告は件数だけ出す（`-- --verbose` で一覧。[生成時の検査と報告](02_TECH_ARCHITECTURE.md#生成時の検査と報告)）。会話の全分岐検査は前回の成功結果を再利用する（`-- --no-cache` で再利用せずに全部検査。[キャッシュ](10_DEVELOPMENT_CHECKS.md#会話の全分岐検査のキャッシュ)）。`-- --with-sample` で見本の編も加える（単体テストの前の生成はこの形） |
-| `npm run content:warnings -- --save [ファイル]`・`-- --compare [ファイル]` | `content:build` が数える注意を、種類ごとの件数と文で取る（Inkを直した後に残った表情・反応の注記は `stale-dialogue` として）。`--save` は件数・文・見本の有無・Git の HEAD を JSON に保存し（既定は `artifacts/content-warnings.json`。Git管理外）、`--compare` は保存したものと比べて、種類ごとの前 → 今と、消えた注意・増えた注意を出す（見本の有無が保存したときと違えば知らせる）。`-- --with-sample` で見本の編も含めて数える。検証は `content:build` と同じで、生成物は書かない |
 | `npm run content:watch` | 生成を1回行い、その後は `content/`・`public/` のファイル（Ink・JSON・画像）を保存するたびに生成し直す（`-- --with-sample` で見本の編も含めて監視）。失敗しても監視を続け、生成物は前回のまま。Ctrl+C で終了 |
 | `npm run dev:watch` | `content:watch` と開発サーバーを一緒に起動し、保存した Ink・JSON・画像を開いている画面へ反映する。開発サーバーは最初に生成に成功してから起動する（`npm run dev` と同じ）。Ctrl+C で両方を終了（`-- --with-sample` で見本の編も） |
 | `npm run typecheck` | 型検査（`tsc --noEmit`）。生成物を読むので、空のチェックアウトでは先に `npm run content:check` |
@@ -44,25 +43,19 @@ Dreamscapeを開発・制作する人の入口です。起動とコマンド、�
 | `npm run test:e2e:prod` | 本番ビルド（`npm run build` の後の `vite preview`）でのE2E。起動・全旅行編の開始画面・ミラノの最初の流れ・Debugモードがオフの間は `?debug` を無視しDebugのファイルを読み込まないこと、ゲームの設定のパスワードでDebugモードをオンにしてDebugを開けること、タイトル画面までの読み込み量の報告 |
 | `npm run test:e2e:sample` | 見本の編を含めて生成した専用の開発サーバー（4175番）でのE2E。見本の編を新しい旅から旅の終わりまで遊ぶ。終わると見本なしで生成し直す。ほかの段と同時に実行しない |
 | `npm run test:walk` | 見本の編を含めて生成してから、ゲーム関数の層のランダムウォーク（全旅行編を種付きで歩き、保存・詰みを毎手確かめ、固定の歩みではどの開始地点からも1回以上その都市を出て、全都市をクリアしてエピローグを読むことを確かめる）を実行し、到達した内容の要約を表示する。種と手数は `DREAMSCAPE_WALK_SEEDS`・`DREAMSCAPE_WALK_STEPS`（[探索テスト](10_DEVELOPMENT_CHECKS.md#探索テスト)） |
-| `npm run test:e2e:explore` | モンキー（`@explore`）。押せる部品を種付きの乱数で押し続け、エラー・保存・詰みを確かめる。種は `MONKEY_SEED`、開始地点ごとの秒数は `MONKEY_SECONDS`（合否判定にしない。CIでは手動の実行だけ） |
 | `npm run test:e2e:webkit` | `@smoke` のテストを iPhone 13 の WebKit で実行（WebKit を入れた環境だけ。CIでは手動の実行だけ） |
-| `npm run screens` | 主要な画面を320px・390pxで撮り `artifacts/screens/index.html` にまとめる（人の確認用。`-- --previous <前の一覧>` で変わった画面に印。[人が画面を確かめる](10_DEVELOPMENT_CHECKS.md#人が画面を確かめる)） |
 | `npm run content:inspect -- <ファイル>` | 1ファイルの形式とInkコンパイルを確認（使い方は[制作ガイドの「確認と公開前レビュー」](../authoring/CONTENT_GUIDE.md#確認と公開前レビュー)） |
 | `npm run journey:new -- <旅行編ID> --name <日本語名> --city <都市ID> --city-name <日本語名>` | 見本の編を複製して新しい旅行編（準備中）を `content/journeys/<旅行編ID>/` に作る。`--prefix <接頭辞>`（省略時は旅行編ID）、`--with-optional`（見本の README の「任意の部分」も複製：特殊戦B・C、道中交流と品物、ほかの時点の場面、貸し自転車、その国の言葉、旅の図鑑）。置き換えるものは作った旅行編の `CHECKLIST.md`。見本の出典・画像・文章が残っているうちは `journey:readiness` が示し、`journey:release` は止まる（[新しい編を追加する手順](02_TECH_ARCHITECTURE.md#新しい編を追加する手順)） |
 | `npm run journey:scaffold`・`journey:readiness`・`journey:release` | 旅行編へシナリオとクイズを取り込む制作ツール（[手順](../authoring/JOURNEY_AUTHORING.md)） |
-| `npm run journey:scenario -- --journey <旅行編ID> --directory <下書きのフォルダ> [--city <都市ID>]` | 下書きの場所のファイル（`authoring/journeys/<旅行編ID>/drafts/scenario` など）を、`content:build` と同じく全部の道を歩いて確かめる（[手順](../authoring/JOURNEY_AUTHORING.md#クイズより先に脚本を制作する場合)） |
 | `npm run journey:readthrough -- --journey <旅行編ID>` | 観光地ごとの場面の並びと、各場面の行を道ごとに書き出す（点検の読み物。何も検査しない。先に `npm run content:build`） |
 | `npm run story:move-memos -- --journey <旅行編ID> --from <ストーリーID> --to <ストーリーID> [--write]` | 場面を場所のファイルへ移したときに、表情と無言の反応のメモ（`presentation/dialogue-expressions.json`・`dialogue-reactions.json`）のストーリーIDを書き換える（`--write` なしでは件数だけ） |
-| `npm run india:draft`・`india:check`・`india:scaffold`・`india:readiness`・`india:release` | インド編だけの制作ツールと、共通の `journey:*` をインド編で動かす短い名前（[旅行編の制作手順](../authoring/JOURNEY_AUTHORING.md)） |
+| `npm run india:draft`・`india:scaffold`・`india:readiness`・`india:release` | インド編だけの制作ツールと、共通の `journey:*` をインド編で動かす短い名前（[旅行編の制作手順](../authoring/JOURNEY_AUTHORING.md)） |
 | `npm run journey:transit -- --journey <旅行編ID>` | 都市ごと・乗り物ごとの交通判断（使う・使わない・走っていない・特定できず）の件数と、徒歩の経路がない向き（そのうち、どの経路もない・逆向きだけ徒歩がある向きは注意）・出典のない経路（注意）を表示（`--json` も可。「特定できず」が残ると終了コード1。[乗り物と交通判断台帳](02_TECH_ARCHITECTURE.md#乗り物と交通判断台帳)） |
 | `npm run balance:report -- [--journey <旅行編ID>] [--out <ファイル>]` | 旅行編のお金・関係値の出入りと合計を、都市ごとに Markdown の表にする（開発用。先に `npm run content:build`。[お金・関係値のまとめ](10_DEVELOPMENT_CHECKS.md#お金関係値のまとめ)） |
 | `npm run voice:script -- --journey <旅行編ID> [--out <フォルダ>]` | 台詞を、声を作る人に渡す台本（ヒロインの `heroine_lines.txt`。ほかの人物は配役 `cast.json` があるとき依頼先ごとの `Aibishub.txt`・`voicevox.txt`）と全員の台詞のデータ（`entries.json`）にして `artifacts/voice/<旅行編ID>/` に書く（1行＝1ファイル。ID は前に渡した台本・`# voice:` のまま変わらない。[台詞の声の台本](../authoring/CONTENT_GUIDE.md#台詞の声の台本と台詞が変わったときの確認2026-11-13)） |
 | `npm run voice:tag -- --journey <旅行編ID> --from <フォルダ>` | 届いた声（`<ID>.mp3`・`<ID>.wav`）の行の前に `# voice: <ID>` を書き、その声が言っている文を `authoring/journeys/<旅行編ID>/voice/recorded.json` に記録する（文が台本と違う声・MP3 がまだ `public/assets/voice/` にない声は付けずに理由を出す） |
 | `npm run voice:changes -- --journey <旅行編ID>` | 録音した行を `recorded.json` の文と、まだ録音していない行を渡した最新の台本（`authoring/journeys/<旅行編ID>/voice/<日付>/`）と比べ、録り直しが要る行（先に出す）・変わった・なくなった・台本にない台詞を出す（録音した行が変わると `content:build` も注意を出す） |
 | `npm run voice:pitch -- <音声ファイル> [...]` | 声の高さ（中央値・10%・90%の Hz と、その幅の半音）を1ファイル1行の JSON で出す（ffmpeg が要る。声の配役で、モデルの見本や届いた声を測る。[人物の声の作り方](../authoring/CHARACTER_VOICE_GUIDE.md#34-声の高さを測る)） |
-| `npm run content:unused -- [--journey <旅行編ID>]` | 必要なときに走らせる点検（ビルドに入れない。注意だけで、ファイルを変えない）。どこからも届かない knot と関数、場面に届かないデータ（デートのない行き先・地図に出ないクイズ・訪ねない観光地・名前の出ない人物）、画面が読まないかもしれないスキーマの欄（名前で探す推定）を、旅行編ごとの数と一覧で出す。`content:build` が止めるもの・注意に出すもの（never-offered・使われていない公開ファイルなど）は繰り返さない |
-| `npm run sources:check -- [--journey <旅行編ID>] [--fetch]` | 必要なときに走らせる出典の点検（ビルドに入れない。データを変えない）。同じ URL に違う題・同じ題に違う URL を、ファイルと行と ID つきで出す。`--fetch` でページの `<title>` と比べ（空白・大文字小文字・記号・サイト名・末尾の（…）の注記をそろえて）、読めないページは「確かめられなかった」と出す。publisher に Dreamscape とあるゲームの記録は題を比べない |
-| `npm run text:check -- [--journey <旅行編ID>]` | 必要なときに走らせる文の点検（台本の点検用。ビルドに入れない。ファイルを変えない）。遊ぶ人に見える文（Ink の行・選択肢・札の字、データの `…Ja` の欄）のうち、「旅の風景」の名札のまま人が話していそうな行、名札の出ない声、用語の台帳 `authoring/journeys/<旅行編ID>/terms.json` で避ける言い方を、種類ごとの数とファイル・行で出す（勝ち負けの言葉は見ない。2026-11-16 のユーザー判断） |
 | `npm run city:bundle` | 都市単位の作業用JSONで地点・交通・背景などを編集（[手順](../authoring/CITY_BUNDLES.md)） |
 | `npm run schemas:build` | エディタの入力補助（JSON Schema）を作り直す。`authoring/schemas/` に、旅行編の `manifest.json`・都市・経路・旅行設定・交通判断台帳・クイズ・各カタログのスキーマを書き、`.vscode/settings.json` でそれぞれのファイルに結び付ける（VS Code で項目の候補・型・書き間違いが出る）。データの書式を変えたときに実行し、作ったファイルもコミットする。入力の補助だけで、検査は `content:build` |
 | `npm run icons:build` | `authoring/brand/favicon-master.png` から `public/` のファビコン（16・32・48px、顔の切り抜き）、Apple touch icon（180px）、アプリアイコン（192・512px）を作り直す。元画像を差し替えたときだけ実行し、生成した画像もコミットする |

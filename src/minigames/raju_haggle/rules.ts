@@ -17,8 +17,7 @@ export type RajuHaggleOutcome = "buy_map" | "fair_map" | "haggle_map" | "decline
 export type RajuHaggleParams = object;
 
 /**
- * Each outcome's price in rupees as the field shows it (null: no deal). The scene's choices pay the same (`# money:`;
- * tests/journeys/golden_triangle/raju-haggle.test.ts keeps them together).
+ * Each outcome's price in rupees as the field shows it (null: no deal). The scene's choices pay the same (`# money:`).
  */
 export const RAJU_PRICES: Readonly<Record<RajuHaggleOutcome, number | null>> = { buy_map: 50, fair_map: 40, haggle_map: 30, decline_map: null };
 

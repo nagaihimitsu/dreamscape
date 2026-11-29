@@ -123,7 +123,7 @@ describe("authored Golden Triangle journey", () => {
       // Only Delhi's arrival gives something when it ends: Kamla's memo (its knot's head # on_done: item).
       expect(welcomedInventory).toEqual({ ...arrivalInventory, ...(cityId === "delhi" ? { gt_delhi_kamla_memo: "held" } : {}) });
       const main = episodes.filter((episode) => episode.cityId === cityId && episode.kind === "episode").reverse();
-      // The six dates at a destination; the rooftop confession and reassurance are played in rooftop-dates.test.ts.
+      // The six dates at a destination.
       const ownDates = dates.filter((date) => date.chapterId === cityId && date.kind === "normal");
       expect(main).toHaveLength(4);
       expect(ownDates).toHaveLength(6);

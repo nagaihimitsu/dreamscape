@@ -284,7 +284,7 @@ SNSを作る前に、別の作業として片付ける。
 - 投稿の頭に `# past: <いつ>` を書いた出会った人の投稿は、夜に届かず、タイムラインにも夜の札にも出ない。書いた人に会うと、人物ページの「〜の写真」で、旅の間に届いた投稿の後に、書いた順に並ぶ（1人分は新しいものから書く）。押すと、その投稿のページ（見出しは「モヌ · 去年の冬」）。
 - いつも同じ中身：`# when:`・`# until:`、コメントの `# when:`・`# until:`・`# timing:`・`# one_of:`、`# likes:` の条件は書けない。ヒロインはコメントできず（まだ会っていない）、ヒロインの過去の投稿もない。主人公のいいねのハートは出ない。いいねした人の顔は、コメントした人と `# likes:` の人。
 - セーブには何も残さない（届いた記録がない）。Debug の「Debug：SNS」は、都市ごとに過去の投稿の数だけ出す。
-- 仕組み：ビルドは `scripts/sns-posts.ts` の `checkPast`、届かないのは `src/domain/sns.ts` の `reachablePosts`、画面の読み口は `src/features/journey/sns.ts` の `snsPostView`（過去の投稿は `pastJa` があり `arrived` がない）・`snsPersonPage`・`snsPostPageTitle`。テストは `scripts/sns-posts.test.ts` と `src/features/journey/sns-past.test.ts`。
+- 仕組み：ビルドは `scripts/sns-posts.ts` の `checkPast`、届かないのは `src/domain/sns.ts` の `reachablePosts`、画面の読み口は `src/features/journey/sns.ts` の `snsPostView`（過去の投稿は `pastJa` があり `arrived` がない）・`snsPersonPage`・`snsPostPageTitle`。テストは `scripts/sns-posts.test.ts`。
 
 - 過去の投稿（2026-11-27）：デリー76投稿・写真99枚、アーグラ44・58枚、ジャイプール36・51枚。立ち絵のある67人全員が3枚以上。依頼は `art-requests/2026-11-27-sns-india-past.md`（208枚）。Krea 2 のプロンプトは `art-requests/2026-11-29-sns-past-<都市>-krea2.txt`（2026-11-29）。新しい写真は合わせて235枚（旅の間に届く27枚と、過去の投稿208枚）、どれも今は仮の写真。
 

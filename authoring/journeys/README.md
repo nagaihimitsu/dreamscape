@@ -4,7 +4,7 @@
 
 - `drafts/`：下書き・観察カードなどの作業資料
 - `research/`：調査記録
-- `terms.json`：用語と表記の台帳（使う言葉・避ける言い方・決めた資料）。`npm run text:check` が読む（ゲームは読まない）
+- `terms.json`：用語と表記の台帳（使う言葉・避ける言い方・決めた資料）。書く人が見る台帳（ゲームも道具も読まない）
 - `movies/`：動画の元のファイル。作り直す命令、使った写真・音楽、その出典の記録。例：[インド編のオープニングムービー](golden_triangle/movies/opening/README.md)
 - `voice/`：台詞の声の記録。声を作る人に渡した台本の控え（渡した日付のフォルダごと）と、届いた声が言っている文（`recorded.json`）。`npm run voice:script`・`voice:tag`・`voice:changes` と `content:build` が使う。例：[インド編](golden_triangle/voice/README.md)
 - 編集メモ：ミラノ編の観光クイズの編集上の棚卸しは [quiz-editorial-review.md](milano/quiz-editorial-review.md)、まだ使っていない小話の候補は [milano/drafts/](milano/drafts/) にある。候補はゲームに読み込まれず、史実の最終確認や公開の承認を示すものではない
