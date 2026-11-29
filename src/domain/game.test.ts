@@ -5,7 +5,7 @@ import { playBattleToResult } from "../dev/scenario-builders";
 import { zodIssues } from "../../tests/fixtures/zod-issues";
 import { balance, dates, episodes } from "../content";
 import { defaultJourneyId } from "../content/journeys";
-import { beginStory, continueStory } from "../story/runtime";
+import { beginStory} from "../story/runtime";
 import {
   advanceDate,
   chooseDate,

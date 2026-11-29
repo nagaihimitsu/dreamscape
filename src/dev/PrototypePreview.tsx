@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { balance, getCityContent } from "../content";
+import { getCityContent } from "../content";
 import { formatMoneyForCity } from "../content/currency";
 import { getJourneyForCity } from "../content/journeys";
 import { validateGameState } from "../domain/game";

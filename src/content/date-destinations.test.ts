@@ -4,8 +4,6 @@ import path from "node:path";
 import { tmpdir } from "node:os";
 import { buildContent } from "../../scripts/content-pipeline";
 import { changeCatalogEntry, prepareContentFixture } from "./test-fixtures";
-import { dateDestinationSchema } from "./date-destinations";
-import destinationData from "./generated/content/romance/date_destinations.json";
 
 type Destination = {
   id: string; cityId: string; backgroundId: string;

@@ -6,7 +6,7 @@ import { momentBattleAvailability, startVisitBattle } from "./battle";
 import { battlePlayed, meets } from "./conditions";
 import { deliverSns } from "./sns";
 import { beginMomentScene, momentSceneAvailability, nextObservationScene, sceneSchedule, visitedLandmarkOfEvent } from "./encounter";
-import { beginArrival, beginCityEpilogue, beginTourLegNarration, canBeginArrival, canStartAuthoredEpilogue, epilogueOpening, startCityEpilogue } from "./epilogue";
+import { beginArrival, beginCityEpilogue, beginTourLegNarration, canBeginArrival, canStartAuthoredEpilogue, epilogueOpening} from "./epilogue";
 import { canDepart, departToNextCity, leaveForNextCity, registerMomentOpeners } from "./city-travel";
 import { startDate, type Availability } from "./game";
 import { eventCity, eventPlace, momentHasScenes, momentSchedule, narrationAt, tourMoment, tripMoment, type Moment, type MomentSchedule } from "./moments";

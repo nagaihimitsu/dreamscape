@@ -1,6 +1,6 @@
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { reducedMotionNow } from "./NightRest";
-import { COUNT_UP_MS, countUpValue, type JourneyNumbers } from "./journey-numbers";
+import { countUpValue, type JourneyNumbers } from "./journey-numbers";
 import "./journey-numbers.css";
 
 /**

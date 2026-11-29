@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { battles, cityContents, dates, episodes, journeyConfig, landmarks, progression, scenes, tours } from "../src/content";
+import { battles, cityContents, dates, episodes, journeyConfig, landmarks, scenes, tours } from "../src/content";
 import { encounters } from "../src/content/encounters";
 import { journeys } from "../src/content/journeys";
 import { isTourOnlyPlace } from "../src/content/travel-schemas";
