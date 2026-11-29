@@ -37,7 +37,7 @@ export function testTourDefinition(variant: Variant = variants.library): Tour {
     schemaVersion: 1, id: testTour.tourId, cityId: testTour.cityId, titleJa: "見本の街の日帰りツアー", summaryJa: "試験用のツアーです。車で行き、昼過ぎに宿へ戻ります。",
     steps: [leg("out", variant.placeId, "車で見学地へ"), { id: "visit", kind: "event", eventId: variant.eventId }, leg("back", testTour.hotelPlaceId, "車で宿へ")],
     offers: [
-      { id: testTour.desk.id, channel: "desk", sellerJa: "宿のフロント", placeIds: [testTour.hotelPlaceId], price: testTour.desk.price, sources: offerSources },
+      { id: testTour.desk.id, channel: "desk", sellerJa: "ホテルのフロント", placeIds: [testTour.hotelPlaceId], price: testTour.desk.price, sources: offerSources },
       { id: testTour.web.id, channel: "web", sellerJa: "ツアー予約サイト", price: testTour.web.price, sources: offerSources },
     ],
   };
