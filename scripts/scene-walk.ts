@@ -410,6 +410,9 @@ export function walkScene(walked: SceneWalkInput): number {
         if (!option) return true;
         if (option.requires?.some((condition) => !requiredLeaves(condition).length || requiredLeaves(condition).some((leaf) => !guaranteed(leaf)))) return false;
         for (const item of [option.give?.item, option.use].filter((value): value is string => !!value)) if (!itemGuaranteed(item)) return false;
+        // An outfit is hidden once the party has it (choiceDisplay; a shop may sell it first): never sure (2026-11-30: a choice
+        // point of outfits alone counted as open, and with every outfit bought it showed no choice and could not go on).
+        if (option.outfit) return false;
         // The head's # when: and the path's true conds guarantee money (less what the path paid before); once a then: is decided
         // on the path (the head's or a choice's), or by this choice, what the then: keeps back may take it (2.3): only a choice
         // that spends nothing is sure then.
