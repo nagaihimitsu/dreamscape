@@ -51,6 +51,13 @@ describe("the scene walk", () => {
     expect(walk(talk("", `{ cond("item smp_x_card held"):\n${body}- else:\n    none\n    -> END\n}\n`))).toBe(3);
   });
 
+  // An outfit the party has is hidden (a shop may sell it first): a choice point of outfits alone may show nothing (2026-11-30).
+  it("does not count an outfit's choice as sure (A10)", () => {
+    const outfits = "* [A # option: a]\n    # outfit: smp_x_scarf\n    a\n    -> END\n* [B # option: b]\n    # outfit: smp_x_hat\n    b\n    -> END\n";
+    expect(() => walk(talk("", outfits))).toThrow("No choice can be chosen");
+    expect(walk(talk("", `${outfits}* [Later # option: later]\n    # later\n    later\n    -> END\n`))).toBe(3);
+  });
+
   it("does not credit the head's money or item floor after a then: is decided: what the then: keeps back may take it (2.3, A10)", () => {
     const spends = "* [A # option: a]\n    # money: -8\n    a\n    -> END\n* [B # option: b]\n    # money: -50\n    b\n    -> END\n";
     expect(walk(talk("# when: money >= 8\n", spends))).toBe(2);
