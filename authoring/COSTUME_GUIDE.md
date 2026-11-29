@@ -36,7 +36,7 @@
 
 基本の衣装の元の絵 [`default_01/standing_01/neutral.png`](characters/heroine/default_01/standing_01/neutral.png) を見本に渡し、次を頼みます。
 
-- **同じポーズ・同じ位置・同じ大きさで、服だけを変えた全身の絵**（1024×1536 が望ましい。数画素ずれても、顔に合わせて直せます）。
+- **同じポーズ・同じ位置・同じ大きさで、服だけを変えた全身の絵**（1024×1536 か 2048×3072。数画素ずれても、顔に合わせて直せます）。どちらで受け取っても、作るのは 1024×1536（動く立ち絵の骨組みの画素）で、できた絵を最後にAI超解像で 2048×3072 にします（[5.](#5-1つのコマンドで作る)）。
 - **顔（目・鼻・口・輪郭）の位置と大きさは変えない。** 表情・まばたき・口は基本の衣装の顔から作るので、顔は描き直されても基本の衣装の顔に置き換わります。
 - **背景は透明に。** 白い背景の絵だと、透ける布（サリーの肩から垂れる布など）を私たちの側ではきれいに抜けません。透明にした絵を作者に用意してもらいます。
 - 帽子・髪型・耳飾りは、変えても構いません。
@@ -80,6 +80,7 @@ uv run --with pillow --with numpy --with opencv-python-headless python \
 5. 動く立ち絵を `public/assets/characters/heroine/<衣装ID>/standing_01/avatar/` に作る。
    - 同じ頭：骨組みと層だけ。顔は全衣装で共通のフォルダ（`avatarFace`）を使う。
    - 髪を残す：骨組みと層に加えて、衣装の髪と耳飾りを切り抜いた顔の差分の写し（`built/sprites/`）。
+   - ここまでは 1024×1536（骨組みの画素）で作り、最後に12表情の元の絵と、動く立ち絵の描く層（`base.png`・目の層・顔の差分の写し）を、[`upscale-2x.py`](characters/heroine/default_01/mesh_avatar/upscale-2x.py) で 2048×3072 にする（アニメ絵向けのAI超解像 waifu2x。CPU で1枚約40秒、12表情と層で10分ほど。初めの1回はモデルを取ってくる。骨組みと層の位置は 1024×1536 のまま。[動く立ち絵の作り方の 1.](LIVE_PORTRAIT_GUIDE.md#1-仕組み)）。
 6. `characters.json` に衣装を登録し（12表情の WebP、`avatar`、同じ頭なら `avatarFace`）、`own-artwork.json` に絵を1枚ずつ書き、`npm run images:optimize -- --write` で配信用の WebP を作る。
 7. 12表情の顔を並べた画像 `<mesh-avatar-studio>/work/costume_<衣装ID>/check.png` を作る。
 

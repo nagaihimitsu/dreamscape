@@ -3,9 +3,10 @@
 import numpy as np, cv2, json
 from PIL import Image
 import sys
+from rig_pixels import at_rig  # the expression pictures are kept at twice the rig's pixels (rig_pixels.py)
 A=sys.argv[1]  # the pose's neutral.png (authoring/characters/<…>/neutral.png)
 SHEET=sys.argv[2] if len(sys.argv)>2 else 'sheet.png'
-src=np.asarray(Image.open(A).convert('RGBA')).astype(np.float32)
+src=np.asarray(at_rig(A).convert('RGBA')).astype(np.float32)
 white=(src[...,:3]*(src[...,3:]/255)+255*(1-src[...,3:]/255)).astype(np.uint8)
 sheet=np.asarray(Image.open(SHEET).convert('RGB'))
 X=[(0,437),(462,876),(900,1312)]; Y=[(70,582),(670,1199)]

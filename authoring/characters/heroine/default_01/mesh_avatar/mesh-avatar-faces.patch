@@ -1,8 +1,114 @@
 diff --git a/packages/runtime/src/engine/createMeshAvatar.js b/packages/runtime/src/engine/createMeshAvatar.js
-index 16eb10c..dbb37fd 100644
+index 16eb10c..c9fa505 100644
 --- a/packages/runtime/src/engine/createMeshAvatar.js
 +++ b/packages/runtime/src/engine/createMeshAvatar.js
-@@ -288,6 +288,9 @@ export async function createMeshAvatarImpl(canvas, options) {
+@@ -43,6 +43,18 @@ function channelOf(img, ch) {
+   return a;
+ }
+ const alphaOf = img => channelOf(img, 3);
++// Dreamscape (2026-11-29): a drawing may be finer than the rig's pixels (the same picture at 2x, for phones that show
++// more pixels than the rig has). The rig, the meshes and the masks stay in the rig's pixels: a layer is read at its
++// rect's size (its alpha for the mesh, its normals) and drawn from its own, finer picture.
++function atRect(img, w, h) {
++  if (img.width === w && img.height === h) return img;
++  const c = document.createElement('canvas');
++  c.width = w; c.height = h;
++  const g = c.getContext('2d');
++  g.imageSmoothingQuality = 'high';
++  g.drawImage(img, 0, 0, w, h);
++  return c;
++}
+ // Overlay layers only: a canvas holding the [x, y, w, h] part of an image (used as a texture).
+ function cropImage(img, [x, y, w, h]) {
+   const c = document.createElement('canvas');
+@@ -99,7 +111,7 @@ export async function createMeshAvatarImpl(canvas, options) {
+   const names = [baseName, ...(rig.hand ? ['hand'] : []), ...TASSELS.map(t => t.name), ...CLOTH.map(c => `cloth_${c.name}`), ...[0, 1].flatMap(i => EYE_PARTS.map(p => `eye${i}_${p}`)), 'hairmask'];
+   const imgs = Object.fromEntries(await Promise.all(names.map(async n => [n, await loadImage(asset(`${n}.png`, meta.build))])));
+   if (CLOTH.length) imgs.base = imgs.base_cloth;
+-  const hairMask = channelOf(imgs.hairmask, 0);
++  const hairMask = channelOf(atRect(imgs.hairmask, IMG.w, IMG.h), 0);
+   const hairAt = (x, y) => hairMask[Math.min(IMG.h - 1, Math.max(0, Math.round(y))) * IMG.w + Math.min(IMG.w - 1, Math.max(0, Math.round(x)))] / 255;
+ 
+   // The source image is cut flat at its top edge (crown and right bun). A negative top margin
+@@ -107,35 +119,42 @@ export async function createMeshAvatarImpl(canvas, options) {
+   // the cut stays off screen even at the deepest head tilt.
+   const R = new Renderer(canvas, { padTop: options.padTop ?? rig.view.padTop, padSide: options.padSide ?? rig.view.padSide, fit: options.fit });
+   const rects = { base: [0, 0, IMG.w, IMG.h], ...meta.layers };
++  // A layer's mesh from its picture read at its rect's size; `low` is that reading (Renderer.addLayer `analysis`).
++  const layerMesh = (img, rect, cell, fine) => {
++    const low = atRect(img, rect[2], rect[3]);
++    return { low, mesh: buildGrid(rect, cell, alphaOf(low), rect[2], fine) };
++  };
++  // How much finer than the rig the drawings are: the canvas may be drawn that much finer (Renderer.resize).
++  R.detail = Math.max(1, imgs.base.width / IMG.w);
+ 
+   // base layer, denser where hair strands bend and the face parts shift
+   // garments behind the body (drawn first) and in front of it, each skinned to its cloth grid
+   const cloth = new Cloth();
+   const addCloth = c => {
+     const n = `cloth_${c.name}`;
+-    const mesh = buildGrid(rects[n], rig.mesh.clothCell ?? 8, alphaOf(imgs[n]), imgs[n].width);
++    const { low, mesh } = layerMesh(imgs[n], rects[n], rig.mesh.clothCell ?? 8);
+     cloth.attach(c.name, mesh);
+-    R.addLayer(n, imgs[n], mesh);
++    R.addLayer(n, imgs[n], mesh, { analysis: low });
+   };
+   CLOTH.filter(c => c.behind).forEach(addCloth);
+ 
+-  const baseMesh = buildGrid(rects.base, rig.mesh.baseCell, alphaOf(imgs.base), imgs.base.width, rig.mesh.fine);
++  const { low: baseLow, mesh: baseMesh } = layerMesh(imgs.base, rects.base, rig.mesh.baseCell, rig.mesh.fine);
+   const baseW = [];
+   for (let i = 0; i < baseMesh.rest.length / 2; i++) {
+     const x = baseMesh.rest[i * 2], y = baseMesh.rest[i * 2 + 1];
+     baseW.push(baseWeights(x, y, hairAt(x, y)));
+   }
+-  R.addLayer('base', imgs.base, baseMesh, { face: true });
++  R.addLayer('base', imgs.base, baseMesh, { face: true, analysis: baseLow });
+ 
+   // eyes: white+iris clipped by the lids, then the line layers on top
+   const eyeParts = [];
+   EYES.forEach((e, i) => {
+     for (const part of EYE_PARTS) {
+       const n = `eye${i}_${part}`;
+-      const mesh = buildGrid(rects[n], part === 'ball' ? rig.mesh.eyeBallCell : rig.mesh.eyeCell, alphaOf(imgs[n]), imgs[n].width);
++      const { low, mesh } = layerMesh(imgs[n], rects[n], part === 'ball' ? rig.mesh.eyeBallCell : rig.mesh.eyeCell);
+       const W = [];
+       for (let k = 0; k < mesh.rest.length / 2; k++) W.push(baseWeights(mesh.rest[k * 2], mesh.rest[k * 2 + 1], 0));
+-      const layer = R.addLayer(n, imgs[n], mesh, { eyeBall: part === 'ball' ? i : undefined });
++      const layer = R.addLayer(n, imgs[n], mesh, { eyeBall: part === 'ball' ? i : undefined, analysis: low });
+       eyeParts.push({ e, eye: i, part, mesh, W, layer });
+     }
+   });
+@@ -147,7 +166,7 @@ export async function createMeshAvatarImpl(canvas, options) {
+       const sheet = await loadJson(asset('sprites/sprites.json'));
+       const simgs = Object.fromEntries(await Promise.all(Object.keys(sheet.layers).map(async n =>
+         [n, await loadImage(asset(`sprites/${n}.png`, sheet.build))])));
+-      sprites = createSprites(R, sheet, simgs, buildGrid, alphaOf);
++      sprites = createSprites(R, sheet, simgs, buildGrid, alphaOf, atRect);
+     }
+   } catch (err) {
+     console.warn('eye / mouth sprites not loaded:', err);
+@@ -168,14 +187,15 @@ export async function createMeshAvatarImpl(canvas, options) {
+   }
+ 
+   const tassels = TASSELS.map(t => {
+-    const mesh = buildGrid(rects[t.name], rig.mesh.tasselCell, alphaOf(imgs[t.name]), imgs[t.name].width);
+-    return R.addLayer(t.name, imgs[t.name], mesh);
++    const { low, mesh } = layerMesh(imgs[t.name], rects[t.name], rig.mesh.tasselCell);
++    return R.addLayer(t.name, imgs[t.name], mesh, { analysis: low });
+   });
+ 
+-  const handMesh = rig.hand ? buildGrid(rects.hand, rig.mesh.handCell, alphaOf(imgs.hand), imgs.hand.width) : { rest: [], pos: [] };
++  const hand = rig.hand ? layerMesh(imgs.hand, rects.hand, rig.mesh.handCell) : null;
++  const handMesh = hand ? hand.mesh : { rest: [], pos: [] };
+   const handW = [];
+   for (let i = 0; i < handMesh.rest.length / 2; i++) handW.push(handWeights(handMesh.rest[i * 2], handMesh.rest[i * 2 + 1]));
+-  if (rig.hand) R.addLayer('hand', imgs.hand, handMesh);
++  if (rig.hand) R.addLayer('hand', imgs.hand, handMesh, { analysis: hand.low });
+ 
+   const physics = new Physics();
+   const motion = new Motion(rig.view.gazeCenter ?? [rig.head.cx, rig.head.cy], !!rig.legs, rig.arms ? rig : null);
+@@ -288,6 +308,9 @@ export async function createMeshAvatarImpl(canvas, options) {
      setExpression(name, { parameters = true } = {}) { expression.set(name); expressionParameters = parameters; },
      /** Show the named overlay layers (built/overlays/overlays.json) and hide the others. */
      setOverlays(names) { overlays?.set(names); },
@@ -27,27 +133,48 @@ index 614400a..26501b6 100644
    setTalkGain(gain: number): void;
    play(id: string): void;
 diff --git a/packages/runtime/src/engine/renderer.js b/packages/runtime/src/engine/renderer.js
-index 7ae2fac..8a4eedf 100644
+index 7ae2fac..fbd8725 100644
 --- a/packages/runtime/src/engine/renderer.js
 +++ b/packages/runtime/src/engine/renderer.js
-@@ -379,7 +379,14 @@ export function createRenderer(engine, rig) {
+@@ -328,7 +328,8 @@ export function createRenderer(engine, rig) {
+       let faceMode = opts.face ? 1 : 0;
+       if (opts.eyeBall !== undefined) faceMode = 2 + opts.eyeBall;
+       if (opts.halfEye !== undefined) faceMode = 4 + opts.halfEye;
+-      const layer = { name, image: img, mesh, tex: this.texture(img), vao, posBuf, uvBuf, triBuf, lineBuf, visible: true, faceMode, color: opts.color || [1, 1, 1, 1] };
++      // `analysis`: the picture at its rect's size when the drawing is finer (Dreamscape), for its normals.
++      const layer = { name, image: img, analysis: opts.analysis || img, mesh, tex: this.texture(img), vao, posBuf, uvBuf, triBuf, lineBuf, visible: true, faceMode, color: opts.color || [1, 1, 1, 1] };
+       this.layers.push(layer);
+       return layer;
+     }
+@@ -356,7 +357,7 @@ export function createRenderer(engine, rig) {
+       if (!this.lit) this.lit = compile(gl, LIGHT_VS, LIGHT_FS);
+       for (const layer of this.layers) {
+         if (layer.normal || layer.overlay) continue;
+-        const data = layerNormals(layer.image, layer.mesh.rect, rig, !/^(eye|mouth)/.test(layer.name));
++        const data = layerNormals(layer.analysis, layer.mesh.rect, rig, !/^(eye|mouth)/.test(layer.name));
+         this.lightingStats.normalMs += data.ms;
+         this.lightingStats[data.computed ? 'computedLayers' : 'cachedLayers']++;
+         layer.normal = gl.createTexture();
+@@ -379,7 +380,16 @@ export function createRenderer(engine, rig) {
      }
  
      resize() {
 -      const c = this.canvas, dpr = Math.min(window.devicePixelRatio || 1, 2);
 +      // The device's own pixel density (up to 3), but never finer than the illustration's own pixels: a phone at 3x
 +      // drew a 2x canvas stretched by 1.5 and sampled the texture at about 0.67 (blending in its half-size mip), which
-+      // looked out of focus next to the still picture.
++      // looked out of focus next to the still picture. Drawings finer than the rig (`detail`, set by createMeshAvatar:
++      // 2 for pictures at twice the rig's pixels) allow that much finer a canvas.
 +      const c = this.canvas, fitAt = d => (this.fit === 'cover' ? Math.max : Math.min)(
 +        c.clientWidth * d / (IMG.w * (1 + 2 * this.pad.side)), c.clientHeight * d / (IMG.h * (1 + this.pad.top)));
 +      let dpr = Math.min(window.devicePixelRatio || 1, 3);
 +      const over = fitAt(dpr);
-+      if (over > 1) dpr = Math.max(1, dpr / over);
++      const detail = this.detail || 1;
++      if (over > detail) dpr = Math.max(1, dpr * detail / over);
        const w = Math.round(c.clientWidth * dpr), h = Math.round(c.clientHeight * dpr);
        if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
        // Contain anchors the cut-off body to the bottom; cover crops around the image center.
 diff --git a/packages/runtime/src/engine/sprites.js b/packages/runtime/src/engine/sprites.js
-index db42017..c3860a6 100644
+index db42017..1f90de2 100644
 --- a/packages/runtime/src/engine/sprites.js
 +++ b/packages/runtime/src/engine/sprites.js
 @@ -24,6 +24,14 @@ export function createSpriteModule(engine, rig) {
@@ -65,7 +192,16 @@ index db42017..c3860a6 100644
    // below this the drawn closed mouth of the original image is shown (a barely open mouth
    // drawing looked like a stuck, oddly shaped mouth)
    const MOUTH_OPEN_MIN = 0.16;
-@@ -90,7 +98,8 @@ export function createSpriteModule(engine, rig) {
+@@ -83,17 +91,20 @@ export function createSpriteModule(engine, rig) {
+    * @param sheet    parsed sprites.json ({ build, layers: { name: [x, y, w, h] } })
+    * @param imgs     { name: HTMLImageElement }
+    * @param buildGrid, alphaOf  helpers from the renderer / page
++   * @param atRect   a picture read at its rect's size (a drawing may be finer than the rig's pixels; Dreamscape)
+    */
+-  function createSprites(R, sheet, imgs, buildGrid, alphaOf) {
++  function createSprites(R, sheet, imgs, buildGrid, alphaOf, atRect = img => img) {
+     const items = {};
+     // draw order matters for the cross-fades: half-closed and expression eyes under closed / smiling,
      // expression closed mouths under open ones (the fade-in frame is drawn on top)
      const shut = n => n.startsWith('eyes_closed') || n.startsWith('eyes_smile');
      const moodMouth = n => MOUTH_MOODS.some(m => n === `mouth_${m}`);
@@ -74,8 +210,22 @@ index db42017..c3860a6 100644
 +    const order = n => (n.startsWith('face_') ? -1 : n.startsWith('mouthopen_') ? 4 : n.startsWith('mouthrest_') ? 2 : shut(n) ? 1 : n.startsWith('eyes_') ? 0 : moodMouth(n) ? 2 : 3);
      const entries = Object.entries(sheet.layers).sort((x, y) => order(x[0]) - order(y[0]));
      for (const [name, rect] of entries) {
-       const mesh = buildGrid(rect, rig.mesh.spriteCell, alphaOf(imgs[name]), imgs[name].width);
-@@ -109,7 +118,7 @@ export function createSpriteModule(engine, rig) {
+-      const mesh = buildGrid(rect, rig.mesh.spriteCell, alphaOf(imgs[name]), imgs[name].width);
++      const low = atRect(imgs[name], rect[2], rect[3]);
++      const mesh = buildGrid(rect, rig.mesh.spriteCell, alphaOf(low), rect[2]);
+       const W = [], inner = [];
+       for (let k = 0; k < mesh.rest.length / 2; k++) {
+         const x = mesh.rest[k * 2], y = mesh.rest[k * 2 + 1];
+@@ -101,7 +112,7 @@ export function createSpriteModule(engine, rig) {
+         inner.push(name.startsWith('mouth') ? mouthInner(x, y) : 0);
+       }
+       const halfEye = name === 'eyes_half_0' ? 0 : name === 'eyes_half_1' ? 1 : undefined;
+-      const layer = R.addLayer(name, imgs[name], mesh, { color: [0.4, 1, 0.8, 0.6], halfEye });
++      const layer = R.addLayer(name, imgs[name], mesh, { color: [0.4, 1, 0.8, 0.6], halfEye, analysis: low });
+       layer.visible = false;
+       items[name] = { mesh, W, inner, layer };
+     }
+@@ -109,7 +120,7 @@ export function createSpriteModule(engine, rig) {
      // layered eye and the shader mouth instead of hiding them under a drawing that is not there.
      // Only an eye with both the closed and the half-closed drawing is held open for the sprites.
      const eyesDrawn = [0, 1].map(i => Boolean(items[`eyes_closed_${i}`] && items[`eyes_half_${i}`]));
@@ -84,7 +234,7 @@ index db42017..c3860a6 100644
      const frameFor = (want, i) => {
        if (want === 'eyes_smile' && !items[`eyes_smile_${i}`]) want = 'eyes_closed';
        return want === 'open' || items[`${want}_${i}`] ? want : 'open';
-@@ -117,6 +126,9 @@ export function createSpriteModule(engine, rig) {
+@@ -117,6 +128,9 @@ export function createSpriteModule(engine, rig) {
      const tmp = [0, 0];
      let lastShape = null;
      const eyeState = [0, 1].map(() => ({ cur: 'open', prev: 'open', t: 1 }));
@@ -94,7 +244,7 @@ index db42017..c3860a6 100644
  
      function place(item, P, phys, squash, width = 1) {
        const r = item.mesh.rest, o = item.mesh.pos;
-@@ -144,6 +156,17 @@ export function createSpriteModule(engine, rig) {
+@@ -144,6 +158,17 @@ export function createSpriteModule(engine, rig) {
         */
        update(P, phys, dt = 1 / 60, mood = null) {
          for (const it of Object.values(items)) it.layer.visible = false;
@@ -112,7 +262,7 @@ index db42017..c3860a6 100644
          const covered = [false, false];
          const eyes = [
            [P.eyeROpen, P.eyeSmile],
-@@ -154,7 +177,10 @@ export function createSpriteModule(engine, rig) {
+@@ -154,7 +179,10 @@ export function createSpriteModule(engine, rig) {
          eyes.forEach(([open, smile], i) => {
            const st = eyeState[i];
            const drawn = EYE_MOODS_DRAWN.includes(mood) && items[`eyes_${mood}_${i}`] ? `eyes_${mood}` : null;
@@ -124,7 +274,7 @@ index db42017..c3860a6 100644
            if (want !== st.cur) { st.prev = st.cur; st.cur = want; st.t = 0; }
            // A redraw without elapsed time (a paused preview moving a slider) shows the target
            // frame at once; otherwise the fade would stay at its first frame.
-@@ -162,7 +188,9 @@ export function createSpriteModule(engine, rig) {
+@@ -162,7 +190,9 @@ export function createSpriteModule(engine, rig) {
            const k = sstep(0, 1, st.t);
            const show = (name, alpha) => {
              if (name === 'open' || alpha <= 0.001) return;
@@ -135,7 +285,7 @@ index db42017..c3860a6 100644
              if (!it) return;
              it.layer.visible = true;
              it.layer.alpha = alpha;
-@@ -178,12 +206,33 @@ export function createSpriteModule(engine, rig) {
+@@ -178,12 +208,33 @@ export function createSpriteModule(engine, rig) {
            else { show(st.cur, 1); show(st.prev, 1 - k); }
            covered[i] = st.cur !== 'open' && k >= 0.999;
          });
@@ -173,7 +323,7 @@ index db42017..c3860a6 100644
          if (closed && (!mt || P.mouthOpen < MOUTH_OPEN_MIN + 0.04)) {
            closed.layer.visible = true;
            closed.layer.alpha = 1;
-@@ -202,6 +251,14 @@ export function createSpriteModule(engine, rig) {
+@@ -202,6 +253,14 @@ export function createSpriteModule(engine, rig) {
        },
        /** Whether each eye has the closed and half-closed drawings, so the layered eye stays open. */
        eyesDrawn,

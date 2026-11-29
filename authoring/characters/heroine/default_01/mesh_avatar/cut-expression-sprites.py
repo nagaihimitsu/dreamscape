@@ -1,6 +1,7 @@
 import sys, shutil
 import numpy as np, cv2
 from PIL import Image
+from rig_pixels import at_rig  # the expression pictures are kept at twice the rig's pixels (rig_pixels.py)
 A=sys.argv[1]
 src=np.asarray(Image.open('source.png').convert('RGBA'))
 def mask(name):  # True = editable
@@ -26,6 +27,6 @@ for name,(art,brows) in plan.items():
     if brows:
         m=with_brows(m); save_mask(name,m)
         n,_=cv2.connectedComponents(m.astype(np.uint8)); assert n==3, (name,n)
-    e=np.asarray(Image.open(f'{A}/{art}.png').convert('RGBA'))
+    e=np.asarray(at_rig(f'{A}/{art}.png').convert('RGBA'))
     v=src.copy(); v[m]=e[m]
     Image.fromarray(v).save(f'variants/{name}.png'); print(name,'<-',art,'brows' if brows else '')

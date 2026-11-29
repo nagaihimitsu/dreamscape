@@ -4,6 +4,8 @@ From the outfit's neutral picture (the same pose as default_01, transparent back
 - authoring/characters/heroine/<id>/standing_01/: neutral.png and the 12 expressions (lossless originals), and
   authoring/characters/heroine/<id>/mesh_avatar/outfit.png (the picture as given);
 - public/assets/characters/heroine/<id>/standing_01/avatar/: its moving standing picture;
+- all made at the rig's pixels (1024 x 1536), then the stills and the moving picture's drawn layers brought to twice
+  them with upscale-2x.py (2026-11-29; it downloads its model once);
 - the outfit in content/presentation/characters.json (expressions as WebP, avatar, avatarFace when shared) and its
   pictures in content/presentation/own-artwork.json; then `npm run images:optimize -- --write` makes the WebPs;
 - <work>/check.png: the 12 expressions' faces side by side, to look at before anything else.
@@ -24,6 +26,7 @@ import argparse, json, re, shutil, subprocess, sys
 from pathlib import Path
 import numpy as np, cv2
 from PIL import Image, ImageDraw
+from rig_pixels import at_rig  # her drawings are kept at twice the rig's pixels (rig_pixels.py)
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
@@ -33,6 +36,7 @@ FACE_FOLDER = 'assets/characters/heroine/face/standing_01/'
 CHARACTERS = ROOT / 'content/presentation/characters.json'
 OWN_ARTWORK = ROOT / 'content/presentation/own-artwork.json'
 PY = ['uv', 'run', '--with', 'pillow', '--with', 'numpy', '--with', 'opencv-python-headless', 'python']
+UPSCALE = ['uv', 'run', '--with', 'pillow', '--with', 'numpy', '--with', 'onnxruntime', 'python', HERE / 'upscale-2x.py']
 
 ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
 ap.add_argument('outfit', help="the outfit's neutral picture (PNG, transparent background)")
@@ -91,7 +95,7 @@ if head == 'auto':
     H = rig['head']
     top = (((xx - H['cx']) / H['rx']) ** 2 + ((yy - H['cy']) / H['ry']) ** 2 <= 1) & (yy < 150)  # the cap and the top of the hair
     region = top | hair
-    a = np.asarray(Image.open(ROOT / 'authoring/characters/heroine/default_01/standing_01/neutral.png').convert('RGBA')).astype(np.float32)
+    a = np.asarray(at_rig(ROOT / 'authoring/characters/heroine/default_01/standing_01/neutral.png').convert('RGBA')).astype(np.float32)
     b = np.asarray(Image.open(aligned).convert('RGBA')).astype(np.float32)
     difference = np.abs(a - b).max(-1)[region].mean()
     head = 'same' if difference < 25 else 'keep-hair'
@@ -118,6 +122,9 @@ shutil.copy(DEFAULT_AVATAR / 'avatar.json', avatar / 'avatar.json')
 for file in (project / 'built').iterdir():
     if file.is_file(): shutil.copy(file, avatar / 'built' / file.name)
 if sprites: shutil.copytree(sprites, avatar / 'built/sprites')
+# Made at the rig's pixels; kept and served at twice them (upscale-2x.py: the stills, and the drawn layers of the moving
+# picture; its rig and rectangles stay).
+run(UPSCALE + ['--originals', originals, '--avatar', avatar])
 
 # 4. Registered: characters.json (the expressions as WebP; the files come from images:optimize) and own-artwork.json.
 expressions = {e: f'{served}/{e}.webp' for e in base_pose['expressions'] if (originals / f'{e}.png').exists()}
@@ -140,7 +147,7 @@ cell_w, cell_h = 240, 200
 sheet = Image.new('RGB', (cell_w * 4, (cell_h + 14) * ((len(names) + 3) // 4)), 'white')
 draw = ImageDraw.Draw(sheet)
 for i, expression in enumerate(names):
-    image = Image.open(originals / f'{expression}.png').convert('RGBA')
+    image = at_rig(originals / f'{expression}.png').convert('RGBA')
     ground = Image.new('RGBA', image.size, (255, 255, 255, 255))
     ground.alpha_composite(image)
     x, y = (i % 4) * cell_w, (i // 4) * (cell_h + 14)

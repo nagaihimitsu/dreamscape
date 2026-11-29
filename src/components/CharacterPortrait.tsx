@@ -88,6 +88,8 @@ export function CharacterPortrait({
       // Its box under the scene's camera (figure-zoom.ts): the placement as it is where the scene sets no --vn-zoom.
       ...zoomedPlacement(placement, pictureTop),
       transform: `translateX(-50%) scale(${placement.scale})`, transformOrigin: `${placement.originX}% ${placement.originY}%`,
+      // That scale, for the moving picture to be drawn at the size it is seen (character-portrait.css).
+      "--placement-scale": placement.scale,
       // Where its picture begins down its box, for the layouts that place the box themselves (encounter.css).
       "--picture-top": pictureTop,
       // The character's own size (characters.json figureScale): its picture, not its box (character-portrait.css).
