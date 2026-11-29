@@ -300,6 +300,8 @@ test("the sample journey plays from a new journey through its city finale and ep
   await page.reload();
   await expect(memories).toBeVisible();
   expect(await readSave(page, JOURNEY)).toEqual(ended);
+  // 前回までのあらすじ covers the screen of a game opened on its save (#371) until a tap.
+  await ops.endRecap(page);
 
   // 「もう一度この旅を」: the same names from the start; the finished journey is kept as 旅の思い出 and seen from 旅の記録.
   await memories.getByTestId("memories-again").click();
