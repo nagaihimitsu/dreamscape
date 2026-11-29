@@ -2,12 +2,11 @@ import { PRESENT } from "../../components/motion";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { DEFAULT_ITEM_ICON } from "../../content/code-images";
-import { Icon } from "../../components/icons";
 import { HeroineNote } from "../battle/HeroineNote";
 import { Modal } from "../../components/Modal";
-import { useMeasuredHeight } from "../../components/useMeasuredHeight";
+import { holdTaps } from "../../components/tap-hold";
 import { playSe } from "../../audio/sound-effects";
-import { reducedMotionNow, useNightCard } from "./NightRest";
+import { NIGHT_TAP_HINT_JA, NightBackdrop, reducedMotionNow, useNightCard } from "./NightRest";
 import type { ChapterStampCard, EndRoll, EpisodeTitleCard, PackedItem, Packing, RecapPicture, ResumeRecap } from "./journey-moments";
 import type { JourneyNumbers } from "./journey-numbers";
 import { JourneyNumbersCard } from "./JourneyNumbers";
@@ -122,37 +121,73 @@ export function DepartureLuggage({ carried, left }: { carried: readonly PackedIt
 }
 
 /**
- * 前回までのあらすじ: a card at the top of free time or the night screen when a resumed game opens there (the page's start
- * with a save, 「ロード」): the city, day and time, the last episode completed (its clear title and record) and that
- * episode's picture in a 3:2 frame (recapPicture, 2026-11-13): its own album photo (the author's illustration with its
- * caption, no credit), else its place's photo (the one free time's card shows, in its larger `recap` copy) captioned with
- * the place's name. The card shows no credit (2026-11-15 user decision): while it shows, ≡メニュー's 「画面の出典」 lists the
- * photo with its credit and the note that the copy is reduced and cropped (PhotoCredits.tsx recapPhotos). In the page's
- * flow; nothing waits for it, and it goes with 「閉じる」 or when the screen changes. Under it, her small face and a bubble
- * with her line looking back on the place finished last, when it has one (resumeRecap, 2026-11-19).
+ * 前回までのあらすじ: when a resumed game opens on free time or the night screen (the page's start with a save, 「ロード」),
+ * the whole screen under the header, as 「ホテルで休みました。」 is (2026-11-29 user decision: no longer a card at the top):
+ * the city at night behind it (NightBackdrop), the city, day and time, the last episode completed (its clear title and
+ * record) and that episode's picture in a 3:2 frame (recapPicture, 2026-11-13): its own album photo (the author's
+ * illustration with its caption, no credit), else its place's photo (the one free time's card shows, in its larger `recap`
+ * copy) captioned with the place's name. Under it, her small face and a bubble with her line looking back on the place
+ * finished last, when it has one (resumeRecap, 2026-11-19). It shows no credit (2026-11-15 user decision): the header stays
+ * above it, so ≡メニュー's 「画面の出典」 lists the photo with its credit and the note that the copy is reduced and cropped
+ * (PhotoCredits.tsx recapPhotos). It stays until a tap anywhere on it (once the double-tap moment of holdTaps has passed)
+ * or Enter, Space or Esc (not a key meant for the header or an open dialog), or until the screen changes; no words say to
+ * tap (2026-11-27). A long recap scrolls inside it on a short phone.
  */
-export function ResumeRecapCard({ recap, heroineName, onClose }: { recap: ResumeRecap; heroineName: string; onClose: () => void }) {
-  // Its height (--recap-h) is the night screen's room for it: that screen lies under it and starts below it.
-  const measured = useMeasuredHeight("--recap-h");
-  return <section ref={measured} className="resume-recap" aria-labelledby="resume-recap-title" data-testid="resume-recap">
-    <div className="resume-recap-head">
-      <div>
-        <h2 id="resume-recap-title" className="resume-recap-title">前回までのあらすじ</h2>
-        <p className="resume-recap-when">{recap.cityJa} · {recap.whenJa}</p>
-      </div>
-      <button type="button" className="modal-close resume-recap-close" onClick={onClose}><Icon name="close" />閉じる</button>
-    </div>
-    <div className="resume-recap-body">
+export function ResumeRecapCard({ recap, cityId, heroineName, reduceMotion, onClose }: {
+  recap: ResumeRecap;
+  /** The city now (its backdrop behind the recap). */
+  cityId: string;
+  heroineName: string;
+  reduceMotion: boolean;
+  onClose: () => void;
+}) {
+  const [reduced] = useState(() => reducedMotionNow(reduceMotion));
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+  const ended = useRef(false);
+  const end = useRef(() => {
+    if (ended.current) return;
+    ended.current = true;
+    // What lay under it is now under the finger: the second tap of a double tap presses nothing there.
+    holdTaps();
+    onCloseRef.current();
+  });
+  useEffect(() => {
+    // The tap that led here (the load's 「ロード」) must not end it at once.
+    holdTaps();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.repeat || !RECAP_ENDING_KEYS.has(event.key)) return;
+      // A key for the header's menu or an open dialog is theirs.
+      if (event.target instanceof Element && event.target.closest(".journey-hud, .hud-menu-panel, dialog")) return;
+      if (document.querySelector("dialog[open]")) return;
+      // The key ends the recap, not a control under it.
+      event.preventDefault();
+      event.stopPropagation();
+      end.current();
+    };
+    document.addEventListener("keydown", onKey, true);
+    return () => document.removeEventListener("keydown", onKey, true);
+  }, []);
+  return <section className={`resume-recap${reduced ? " is-reduced" : ""}`} aria-labelledby="resume-recap-title" data-testid="resume-recap"
+    onClick={() => end.current()}>
+    <NightBackdrop cityId={cityId} />
+    <div className="resume-recap-content">
+      <h2 id="resume-recap-title" className="resume-recap-title">前回までのあらすじ</h2>
+      <p className="resume-recap-when">{recap.cityJa} · {recap.whenJa}</p>
       {recap.photo && <RecapPhoto photo={recap.photo} />}
       <div className="resume-recap-chapter">
         {recap.chapter.cityJa && <p className="resume-recap-city">{recap.chapter.cityJa}で</p>}
         <h3><FitText text={recap.chapter.titleJa} /></h3>
         <p>{recap.chapter.descriptionJa}</p>
       </div>
+      {recap.heroine && <HeroineNote className="resume-recap-heroine" label={heroineName} hideLabel text={recap.heroine.textJa} cityId={recap.heroine.cityId} testId="recap-heroine-line" />}
+      <p className="sr-only">{NIGHT_TAP_HINT_JA}</p>
     </div>
-    {recap.heroine && <HeroineNote className="resume-recap-heroine" label={heroineName} hideLabel text={recap.heroine.textJa} cityId={recap.heroine.cityId} testId="recap-heroine-line" />}
   </section>;
 }
+
+/** The keys that end the recap at once (a held key's repeats do not). */
+const RECAP_ENDING_KEYS = new Set(["Enter", " ", "Escape"]);
 
 function RecapPhoto({ photo }: { photo: RecapPicture }) {
   return <figure className="resume-recap-photo">

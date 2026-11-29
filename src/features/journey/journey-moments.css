@@ -95,55 +95,70 @@
   .episode-title-card, .episode-title-photo, .episode-title-text { animation: none; }
 }
 
-/* ── 前回までのあらすじ ── a card of the glass (2026-11-25: every screen in the one immersive look) at the top of free time
-   or the night screen, over the place, in the page's flow as the notices are (its colours: styles.css, the glass surfaces). */
+/* ── 前回までのあらすじ ── the whole screen under the header, as 「ホテルで休みました。」 is (2026-11-29 user decision): the city
+   at night behind it (NightBackdrop, night-rest.css), the record in white words in the middle, the header above it (its
+   ≡メニュー lists the photo's credit). Over the night screen and a notice; under the header's panels. A tap ends it; a long
+   one scrolls inside it on a short phone. */
 .resume-recap {
-  width: calc(100% - var(--ds-space-4));
-  max-width: var(--ds-width);
-  margin: var(--ds-space-2) auto;
-  padding: var(--ds-space-2) var(--ds-space-3) var(--ds-space-3);
-  border: 0;
-  border-radius: var(--ds-radius-pane);
-  background: var(--ds-glass-bg);
-  -webkit-backdrop-filter: var(--ds-glass-blur);
-  backdrop-filter: var(--ds-glass-blur);
-  color: var(--ds-ink);
-  box-shadow: var(--ds-shadow);
-  animation: ds-drop-in var(--motion-fast) var(--ease-out);
+  position: fixed;
+  z-index: var(--ds-layer-night-over);
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: calc(var(--hud-h, 96px) + var(--ds-space-4)) var(--ds-space-4) calc(var(--ds-space-6) + var(--ds-safe-bottom));
+  background: var(--ds-night);
+  color: var(--ds-on-dark);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  animation: ds-fade-in var(--motion-slow) var(--ease-out) both;
 }
-.reduce-motion .resume-recap { animation: none; }
+/* The night's veil at once (no dusk: it is not the night falling). */
+.resume-recap .night-backdrop::after { animation: none; }
+/* Centred in the room under the header; from its top when it does not fit (auto margins). */
+.resume-recap-content {
+  margin: auto;
+  width: 100%;
+  max-width: var(--ds-card-narrow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: ds-rise-in var(--motion-long) var(--ease-out) both;
+}
+.resume-recap.is-reduced, .resume-recap.is-reduced .resume-recap-content { animation: none; }
 @media (prefers-reduced-motion: reduce) {
-  .resume-recap { animation: none; }
+  .resume-recap, .resume-recap-content { animation: none; }
 }
-.resume-recap-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--ds-space-2); }
-.resume-recap-head > div { min-width: 0; }
-.resume-recap-title { margin: 0; font-size: var(--ds-text-large); line-height: var(--ds-leading-body); overflow-wrap: anywhere; }
-.resume-recap-when { margin: 0; color: var(--ds-ink-muted); font-size: var(--ds-text-small); line-height: var(--ds-leading-body); }
-.resume-recap-body { display: flex; gap: var(--ds-space-3); align-items: flex-start; margin-top: var(--ds-space-2); }
-.resume-recap-photo { flex: 0 0 min(38%, 160px); margin: 0; }
+/* --ds-on-dark-muted on the night colour: about 13:1; --ds-on-dark about 16:1. */
+.resume-recap-title { margin: 0; color: var(--ds-on-dark-muted); font-size: var(--ds-text-small); font-weight: var(--ds-weight-bold); letter-spacing: var(--ds-tracking-2); }
+.resume-recap-when { margin: var(--ds-space-1) 0 0; color: var(--ds-on-dark-muted); font-size: var(--ds-text-small); line-height: var(--ds-leading-body); }
+.resume-recap-photo { width: 100%; margin: var(--ds-space-4) 0 0; }
 /* The album's illustration in the same 3:2 frame as the album (a picture of another shape keeps its middle); a place's
-   photo is its 3:2 card copy. */
+   photo is its 3:2 `recap` copy. */
 .resume-recap-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--ds-radius-control); background: var(--ds-photo-mat); }
-.resume-recap-photo figcaption { margin-top: var(--ds-space-1); font-size: var(--ds-text-small); line-height: var(--ds-leading-body); overflow-wrap: anywhere; }
-.resume-recap-chapter { min-width: 0; }
-.resume-recap-city { margin: 0; color: var(--ds-ink-muted); font-size: var(--ds-text-small); }
-.resume-recap-chapter h3 { margin: 0; font-family: var(--ds-font-sans); font-size: var(--ds-text-large); line-height: var(--ds-leading-body); overflow-wrap: anywhere; }
-.resume-recap-chapter p:last-child { margin: var(--ds-space-1) 0 0; font-size: var(--ds-text-note); line-height: var(--ds-leading-body); overflow-wrap: anywhere; }
-/* Her line looking back on the place finished last, under the record (resumeRecap). */
-.resume-recap .resume-recap-heroine { margin: var(--ds-space-2) 0 0; }
-/* A narrow phone: the photo above the record, so the record keeps the card's width. */
-@media (max-width: 360px) {
-  .resume-recap-body { flex-direction: column; }
-  .resume-recap-photo { flex: none; width: 100%; }
+.resume-recap-photo figcaption { margin-top: var(--ds-space-1); color: var(--ds-on-dark-muted); font-size: var(--ds-text-small); line-height: var(--ds-leading-body); overflow-wrap: anywhere; }
+.resume-recap-chapter { width: 100%; min-width: 0; margin-top: var(--ds-space-4); }
+.resume-recap-city { margin: 0; color: var(--ds-on-dark-muted); font-size: var(--ds-text-small); }
+.resume-recap-chapter h3 {
+  margin: 0;
+  color: var(--ds-on-dark);
+  font-family: var(--ds-font-sans);
+  font-size: var(--ds-text-large);
+  font-weight: var(--ds-weight-medium);
+  line-height: var(--ds-leading-reading);
+  letter-spacing: var(--ds-tracking-2);
+  overflow-wrap: anywhere;
 }
-/* Above the night screen (a fixed layer under the header), as a notice is. The screen's scrolling room starts below it: the
-   header's and the card's measured heights and the card's two 8-px margins are a transparent top border (the night's colour
-   shows through it, and a scroll container shows its content only inside its border), then the screen's own 12 px. So on a
-   short phone, where the screen scrolls, nothing of it (the moon, the line, a button, today's route) passes under the card. */
-.night-active > main > .resume-recap { position: relative; z-index: var(--ds-layer-night-over); }
-.night-active > main:has(> .resume-recap) .night-screen {
-  border-top: calc(var(--hud-h, 96px) + var(--recap-h, 0px) + 16px) solid transparent;
-  padding-top: var(--ds-space-3);
+.resume-recap-chapter p:last-child { margin: var(--ds-space-2) 0 0; font-size: var(--ds-text-note); line-height: var(--ds-leading-reading); overflow-wrap: anywhere; }
+/* Her line looking back on the place finished last, under the record (resumeRecap), as on the night's recap. */
+.resume-recap .resume-recap-heroine { width: 100%; margin: var(--ds-space-4) 0 0; text-align: left; }
+/* A short landscape phone: the photo smaller, so more of the record shows at once. */
+@media (max-height: 500px) {
+  .resume-recap-photo { width: min(100%, var(--ds-card-narrow)); max-width: 60%; }
 }
 
 /* ── 荷造りの場面 ── over the whole screen in the light ground of the arrival's title card; the suitcase (drawn: a rounded case
