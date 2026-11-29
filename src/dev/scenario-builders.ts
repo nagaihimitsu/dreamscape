@@ -344,6 +344,15 @@ function startOfCity(cityId: string, visited: Set<string>, names?: Names): GameS
     if (arrived.currentCityId !== cityId) throw new Error("前の街から出発できませんでした。");
     return arrived;
   }
+  // A round trip's city (行き来できる都市): its hub's start, then the round trip there (no clear needed), the arrival read.
+  const hub = getCities().find((item) => item.roundTripCityId === cityId && item.productionStatus === "complete");
+  if (hub) {
+    const start = startOfCity(hub.id, chain, names);
+    const departed = advanceOccasion(departToNextCity(start, start.revision), () => 0);
+    const arrived = settleArrival(settleScenes(departed, 0));
+    if (arrived.currentCityId !== cityId) throw new Error("行き来の都市へ出発できませんでした。");
+    return arrived;
+  }
   const journey = getJourneyForCity(cityId);
   if (journey?.status === "available" && journey.cities[0]?.id === cityId) return newJourney(journey.id, names);
   const base = names ? createGame(names[0], names[1]) : createGame();
