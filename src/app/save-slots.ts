@@ -5,6 +5,7 @@ import { loadGame, MEMORY_KEY, replaceWithNewJourney, type SaveResult, type Stor
 import type { GameState } from "../domain/game";
 import { SAVE_SLOTS, journeyStorage, type SaveSlot } from "../persistence/journey-storage";
 
+import { t } from "../i18n";
 // The slot played last (lastSlotKey, readLastSlot, rememberSlot) lives in last-slot.ts: the title reads it without the game.
 export { lastSlotKey, readLastSlot, rememberSlot } from "./last-slot";
 
@@ -43,7 +44,7 @@ export function summarizeSlot(storage: StorageLike, journeyId: string, slot: Sav
 export function saveToAnotherSlot(from: StorageLike & { removeItem(key: string): void }, target: StorageLike & { removeItem(key: string): void },
   state: GameState): SaveResult {
   const before = loadGame(target);
-  if (before.status === "invalid") return { ok: false, message: "読み込めないセーブを保護するため、上書きしませんでした。" };
+  if (before.status === "invalid") return { ok: false, message: t("読み込めないセーブを保護するため、上書きしませんでした。") };
   const written = replaceWithNewJourney(target, state, before.status === "loaded" ? before.state : null);
   if (!written.ok) return written;
   try {
@@ -53,7 +54,7 @@ export function saveToAnotherSlot(from: StorageLike & { removeItem(key: string):
   } catch {
     // The slot's former 旅の思い出 belonged to the journey just written over: it does not stay beside this play's save.
     try { target.removeItem(MEMORY_KEY); } catch { /* the notice says the copy failed */ }
-    return { ok: false, message: "セーブは保存しましたが、旅の思い出を写せませんでした。空き容量やブラウザの保存設定を確認してください。" };
+    return { ok: false, message: t("セーブは保存しましたが、旅の思い出を写せませんでした。空き容量やブラウザの保存設定を確認してください。") };
   }
   return { ok: true };
 }

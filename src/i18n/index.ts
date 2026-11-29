@@ -1,32 +1,36 @@
 import { fnvHash } from "../content/fingerprint";
-import { browserLanguageStorage, readLanguage, type Language } from "./language";
+import type { Language } from "./language";
 
 /**
  * The texts of the language the game is played in (the English version, 2026-11-29 user decision; docs/02 「英語版」).
- * The language is read once as the page opens (language.ts); in English the page waits here for the English (this
- * module's top-level await) before any module that shows a text runs:
+ * src/i18n/page-language.ts reads the language and, in English, the English as the page opens; the build joins it to
+ * this module (scripts/localized-content-plugin.ts calls startLanguage with it), so every module that imports this one
+ * waits for it and reads its texts in that language from the start:
  * - the screens' own words go through t(ja): the English of src/i18n/en/*.json, by the Japanese as written in the code;
  * - the content's texts are put in English as the game reads its generated files (localizeContent, which every
  *   src/content/generated JSON module calls: scripts/localized-content-plugin.ts), from the table content:build writes
  *   (src/content/generated/english-text.json, by the Japanese text's hash; scripts/english.ts). The stories come in
  *   English with their journey's content (src/content/index.ts).
- * A text without English stays Japanese. In Japanese nothing is loaded and both return their text as it is.
+ * A text without English stays Japanese. Nothing started (the unit tests, the build's tools): Japanese, and both return
+ * their text as it is. This module reads nothing itself (Ink's validation cache requires it of the modules it uses).
  */
-export { type Language } from "./language";
-export const language: Language = readLanguage(browserLanguageStorage());
-export const inEnglish = language === "en";
+export type { Language } from "./language";
+/** The language played (live: set once by startLanguage before the game's modules run). */
+export let language: Language = "ja";
+export let inEnglish = false;
+/** Whether the English still preparing may be played (the development server, or Debug mode on): src/content/journeys.ts. */
+export let englishPreview = false;
 
-type English = { ui: ReadonlyMap<string, string>; text: Readonly<Record<string, string>> };
-async function loadEnglish(): Promise<English> {
-  // Only in English play (the build's tools read this module under Node, where import.meta.glob does not exist).
-  const uiFiles = import.meta.glob<Record<string, string>>("./en/*.json", { import: "default" });
-  const [text, ...ui] = await Promise.all([
-    import("../content/generated/english-text.json").then((module) => (module.default as { text: Record<string, string> }).text),
-    ...Object.values(uiFiles).map((load) => load()),
-  ]);
-  return { text, ui: new Map(ui.flatMap((file) => Object.entries(file).filter(([, en]) => en.trim()))) };
+export type English = { ui: ReadonlyMap<string, string>; text: Readonly<Record<string, string>> };
+let english: English | null = null;
+
+/** Set the language played, its English and whether the English still preparing may be played (src/i18n/page-language.ts). */
+export function startLanguage(options: { language: Language; english: English | null; preview: boolean }): void {
+  language = options.language;
+  inEnglish = options.language === "en";
+  english = inEnglish ? options.english : null;
+  englishPreview = options.preview;
 }
-const english: English | null = inEnglish ? await loadEnglish() : null;
 
 /** Put `{name}` in `text` in place of each `values` key (a key without a value stays as written). */
 export function fillValues(text: string, values?: Readonly<Record<string, string | number>>): string {

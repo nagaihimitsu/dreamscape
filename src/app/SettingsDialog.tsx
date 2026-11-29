@@ -9,8 +9,9 @@ import type { GameState } from "../domain/game";
 import { EnglishLevelField } from "../features/journey/DifficultyFields";
 import type { Learning } from "../features/learning/useLearning";
 
+import { t } from "../i18n";
 /** Said once under the reading settings, below the first one turned on. */
-const NO_ENGLISH_VOICE_JA = "英語の声がない端末では、読まないか、ほかの言葉の声で読みます。";
+const NO_ENGLISH_VOICE_JA = t("英語の声がない端末では、読まないか、ほかの言葉の声で読みます。");
 
 /**
  * ゲームの設定's 「制作者向け」 (2026-11-14 user decision): Debug mode and its tools, folded away for players; open as
@@ -20,7 +21,7 @@ const NO_ENGLISH_VOICE_JA = "英語の声がない端末では、読まないか
 function CreatorSettings({ initiallyOpen, children }: { initiallyOpen: boolean; children: ReactNode }) {
   const [open, setOpen] = useState(initiallyOpen);
   return <details className="settings-creator" open={open} onToggle={(event) => setOpen(event.currentTarget.open)}>
-    <summary>制作者向け</summary>
+    <summary>{t("制作者向け")}</summary>
     {children}
   </details>;
 }
@@ -63,77 +64,77 @@ export function SettingsDialog({ game, display, learning, readAloudAvailable, vi
   const autoReadAloud = readAloudAvailable && value.autoReadAloud;
   const readAloud = readAloudAvailable && value.readAloud;
   return <Modal labelledBy="settings-title" onClose={onClose} settlePresses>
-    <ModalTitle id="settings-title" onClose={onClose}>ゲームの設定</ModalTitle>
+    <ModalTitle id="settings-title" onClose={onClose}>{t("ゲームの設定")}</ModalTitle>
     {/* Why the display settings cannot change (another tab changed them, or the browser refuses): above every group they belong to. */}
     {error && <p role="status">{error}</p>}
-    <h3>文字と演出</h3>
+    <h3>{t("文字と演出")}</h3>
     <label className="translation-setting">
-      文字送り {" "}
-      <select aria-label="文字送り" value={value.dialogueSpeed} disabled={locked}
+      {t("文字送り")} {" "}
+      <select aria-label={t("文字送り")} value={value.dialogueSpeed} disabled={locked}
         onChange={(event) => update({ dialogueSpeed: Number(event.target.value) })}>
-        <option value={45}>ゆっくり</option>
-        <option value={25}>ふつう</option>
-        <option value={0}>一括表示</option>
+        <option value={45}>{t("ゆっくり")}</option>
+        <option value={25}>{t("ふつう")}</option>
+        <option value={0}>{t("一括表示")}</option>
       </select>
     </label>
-    <SettingCheck checked={value.autoAdvance} disabled={locked} onChange={(on) => update({ autoAdvance: on })}>自動送りする</SettingCheck>
+    <SettingCheck checked={value.autoAdvance} disabled={locked} onChange={(on) => update({ autoAdvance: on })}>{t("自動送りする")}</SettingCheck>
     <SettingCheck checked={value.skipUnread} disabled={locked} onChange={(on) => update({ skipUnread: on })}
-      note={value.skipUnread ? undefined : "オフの間、高速送りはまだ読んでいない台詞で止まります。"}>未読の台詞も高速送りする</SettingCheck>
-    <SettingCheck checked={value.reduceMotion} disabled={locked} onChange={(on) => update({ reduceMotion: on })}>演出を短縮する</SettingCheck>
+      note={value.skipUnread ? undefined : t("オフの間、高速送りはまだ読んでいない台詞で止まります。")}>{t("未読の台詞も高速送りする")}</SettingCheck>
+    <SettingCheck checked={value.reduceMotion} disabled={locked} onChange={(on) => update({ reduceMotion: on })}>{t("演出を短縮する")}</SettingCheck>
     {/* 英語 (2026-11-19): the quiz's English level (from the next quiz; one already started keeps its own), and while the
         quiz shows English, the reading aloud and the translation. */}
-    <h3>英語</h3>
+    <h3>{t("英語")}</h3>
     <div className="name-form difficulty-settings">
       <EnglishLevelField value={difficultyOf(game).english}
-        note={game.activeBattle ? "解いている途中のクイズは、始めたときの英語のまま進みます。" : "次のクイズから変わります。"}
+        note={game.activeBattle ? t("解いている途中のクイズは、始めたときの英語のまま進みます。") : t("次のクイズから変わります。")}
         onChange={onEnglishLevel} />
     </div>
     {japaneseOnly ? null : <>
       {readAloudAvailable && <SettingCheck checked={value.autoReadAloud} disabled={locked} onChange={(on) => update({ autoReadAloud: on })}
-        note={autoReadAloud && `クイズの問題文を、出たときに一度読みます。答えると止まります。${NO_ENGLISH_VOICE_JA}`}>問題が出たら英語を自動で読み上げる</SettingCheck>}
+        note={autoReadAloud && t("クイズの問題文を、出たときに一度読みます。答えると止まります。{note}", { note: NO_ENGLISH_VOICE_JA })}>{t("問題が出たら英語を自動で読み上げる")}</SettingCheck>}
       {readAloudAvailable && <SettingCheck checked={value.readAloud} disabled={locked} onChange={(on) => update({ readAloud: on })}
-        note={readAloud && `クイズの英文の横に出ます。${autoReadAloud ? "" : NO_ENGLISH_VOICE_JA}`}>英語を読み上げるボタンを出す</SettingCheck>}
+        note={readAloud && t("クイズの英文の横に出ます。{note}", { note: autoReadAloud ? "" : NO_ENGLISH_VOICE_JA })}>{t("英語を読み上げるボタンを出す")}</SettingCheck>}
       {/* English play shows no Japanese translation (2026-11-29). */}
       {!inEnglish && <SettingCheck checked={learning.data.alwaysTranslate} disabled={!!learning.error}
-        onChange={(on) => learning.update((state) => ({ ...state, alwaysTranslate: on, revealed: {} }))}>常に日本語訳を表示する</SettingCheck>}
+        onChange={(on) => learning.update((state) => ({ ...state, alwaysTranslate: on, revealed: {} }))}>{t("常に日本語訳を表示する")}</SettingCheck>}
     </>}
     {learning.error && <p role="status">{learning.error}</p>}
     {/* The voices, the sound effects and the music together, each with its own volume (shown while it is on), and the
         vibration where the browser can vibrate. */}
-    <h3>{vibrationAvailable ? "音と振動" : "音"}</h3>
+    <h3>{vibrationAvailable ? t("音と振動") : t("音")}</h3>
     {/* English play has no voices (2026-11-29 user decision: its stories leave out `# voice:`). */}
-    {!inEnglish && <SettingCheck checked={value.voice} disabled={locked} onChange={(on) => update({ voice: on })}>台詞の声を出す</SettingCheck>}
-    {!inEnglish && value.voice && <VolumeSetting label="声の大きさ" value={value.voiceVolume} disabled={locked} onChange={(volume) => update({ voiceVolume: volume })} />}
-    <SettingCheck checked={value.se} disabled={locked} onChange={(on) => update({ se: on })}>効果音を出す</SettingCheck>
-    {value.se && <VolumeSetting label="効果音の大きさ" value={value.seVolume} disabled={locked} onChange={(volume) => update({ seVolume: volume })} />}
-    <SettingCheck checked={value.bgm} disabled={locked} onChange={(on) => update({ bgm: on })}>BGMを流す</SettingCheck>
-    {value.bgm && <VolumeSetting label="BGMの大きさ" value={value.bgmVolume} disabled={locked} onChange={(volume) => update({ bgmVolume: volume })} />}
+    {!inEnglish && <SettingCheck checked={value.voice} disabled={locked} onChange={(on) => update({ voice: on })}>{t("台詞の声を出す")}</SettingCheck>}
+    {!inEnglish && value.voice && <VolumeSetting label={t("声の大きさ")} value={value.voiceVolume} disabled={locked} onChange={(volume) => update({ voiceVolume: volume })} />}
+    <SettingCheck checked={value.se} disabled={locked} onChange={(on) => update({ se: on })}>{t("効果音を出す")}</SettingCheck>
+    {value.se && <VolumeSetting label={t("効果音の大きさ")} value={value.seVolume} disabled={locked} onChange={(volume) => update({ seVolume: volume })} />}
+    <SettingCheck checked={value.bgm} disabled={locked} onChange={(on) => update({ bgm: on })}>{t("BGMを流す")}</SettingCheck>
+    {value.bgm && <VolumeSetting label={t("BGMの大きさ")} value={value.bgmVolume} disabled={locked} onChange={(volume) => update({ bgmVolume: volume })} />}
     <SettingCheck checked={value.ambience} disabled={locked} onChange={(on) => update({ ambience: on })}
-      note={value.ambience && "場所の音（雨・市場・鳥の声など）を、BGMの半分の大きさで流します。"}>環境音を流す</SettingCheck>
+      note={value.ambience && t("場所の音（雨・市場・鳥の声など）を、BGMの半分の大きさで流します。")}>{t("環境音を流す")}</SettingCheck>
     {vibrationAvailable && <SettingCheck checked={value.vibration} disabled={locked} onChange={(on) => update({ vibration: on })}
-      note={value.vibration && "品物や手がかりを手に入れたときに、端末が短く震えます。"}>振動する</SettingCheck>}
+      note={value.vibration && t("品物や手がかりを手に入れたときに、端末が短く震えます。")}>{t("振動する")}</SettingCheck>}
     {/* 旅: the names, and how the journey plays — how tight money is (chosen at the title, kept for the journey)
         and the mini-games played for the player (2026-11-20: from 文字と演出). */}
-    <h3>旅</h3>
+    <h3>{t("旅")}</h3>
     {names ? <form className="name-form" onSubmit={(event) => {
       event.preventDefault();
       if (names.player.trim() && names.heroine.trim()) names.onSave();
     }}>
       <label>
-        主人公の名前
+        {t("主人公の名前")}
         <input ref={names.playerRef} name="playerName" value={names.player} maxLength={balance.maxNameLength} required
           onChange={(event) => names.onPlayer(event.target.value)} autoComplete="off" />
       </label>
       <label>
-        ヒロインの名前
+        {t("ヒロインの名前")}
         <input name="heroineName" value={names.heroine} maxLength={balance.maxNameLength} required
           onChange={(event) => names.onHeroine(event.target.value)} autoComplete="off" />
       </label>
-      <button className="secondary" disabled={!names.player.trim() || !names.heroine.trim()}>名前を保存</button>
-    </form> : <p>進行中の会話やクイズ・観光を閉じると、名前を変更できます。</p>}
-    <p className="fine-print">お金のきびしさ：{economyLevelLabel(difficultyOf(game).economy).labelJa}（旅の始めに決めたもので、変えられません）</p>
+      <button className="secondary" disabled={!names.player.trim() || !names.heroine.trim()}>{t("名前を保存")}</button>
+    </form> : <p>{t("進行中の会話やクイズ・観光を閉じると、名前を変更できます。")}</p>}
+    <p className="fine-print">{t("お金のきびしさ：{level}（旅の始めに決めたもので、変えられません）", { level: economyLevelLabel(difficultyOf(game).economy).labelJa })}</p>
     <SettingCheck checked={value.miniGameAuto} disabled={locked} onChange={(on) => update({ miniGameAuto: on })}
-      note={value.miniGameAuto && "ミニゲームは押さずに自動で進み、場面ごとに決まった結果になります。"}>ミニゲームをおまかせにする</SettingCheck>
+      note={value.miniGameAuto && t("ミニゲームは押さずに自動で進み、場面ごとに決まった結果になります。")}>{t("ミニゲームをおまかせにする")}</SettingCheck>
     {creator && <CreatorSettings initiallyOpen={creator.open}>{creator.children}</CreatorSettings>}
   </Modal>;
 }

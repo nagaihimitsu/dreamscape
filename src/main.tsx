@@ -5,7 +5,7 @@ import { browserStorage } from "./app/app-storage";
 import { readDebugMode } from "./app/debug-mode";
 import { registerServiceWorker } from "./app/service-worker";
 import "./app/styles.css";
-import { language } from "./i18n";
+import { language, t } from "./i18n";
 
 // Debug's 「場面の確認」 (?debug, launch URLs) and the asset preview (?character-preview)
 // run on their own page and never mount beside a normal game. They are loaded only
@@ -35,11 +35,11 @@ if (import.meta.env.PROD) registerServiceWorker({ offline: !showDebug && !showCh
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     {showDebug ? (
-      <React.Suspense fallback={<p>読み込み中…</p>}>
+      <React.Suspense fallback={<p>{t("読み込み中…")}</p>}>
         <DebugMode />
       </React.Suspense>
     ) : showCharacterPreview ? (
-      <React.Suspense fallback={<p>読み込み中…</p>}>
+      <React.Suspense fallback={<p>{t("読み込み中…")}</p>}>
         <CharacterPreview />
       </React.Suspense>
     ) : (

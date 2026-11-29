@@ -27,12 +27,3 @@ export function writeLanguage(storage: { setItem(key: string, value: string): vo
     return false;
   }
 }
-
-/** The browser's storage, or undefined where there is none (the unit tests, a storage that cannot be opened). */
-export function browserLanguageStorage(): Storage | undefined {
-  try {
-    return typeof window === "undefined" ? undefined : window.localStorage;
-  } catch {
-    return undefined;
-  }
-}

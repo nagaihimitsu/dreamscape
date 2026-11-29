@@ -10,6 +10,7 @@ import type { GameState } from "../domain/game";
 import type { Learning } from "../features/learning/useLearning";
 import "./note-dialog.css";
 
+import { t } from "../i18n";
 // 旅の図鑑's page, from a file of its own (the title page does not load it).
 const GlossaryPage = lazy(() => import("../features/journey/GlossaryPage").then((module) => ({ default: module.GlossaryPage })));
 
@@ -23,10 +24,10 @@ export const ENGLISH_NOTE_SHOWN: boolean = false;
 export type NoteTab = "english" | "words" | "glossary" | "clues";
 
 /** Each page's name, in the order the note shows them. */
-export const NOTE_PAGE_NAMES: Readonly<Record<NoteTab, string>> = { english: "英語ノート", words: "旅のことば", glossary: "旅の図鑑", clues: "手がかり帳" };
+export const NOTE_PAGE_NAMES: Readonly<Record<NoteTab, string>> = { english: t("英語ノート"), words: t("旅のことば"), glossary: t("旅の図鑑"), clues: t("手がかり帳") };
 
 /** The menu item's and the dialog's name: the page's own for a note of one page, 「ノート」 for more. */
-export const noteName = (pages: readonly NoteTab[]): string => (pages.length === 1 ? NOTE_PAGE_NAMES[pages[0]] : "ノート");
+export const noteName = (pages: readonly NoteTab[]): string => (pages.length === 1 ? NOTE_PAGE_NAMES[pages[0]] : t("ノート"));
 
 /**
  * 「ノート」 (≡メニュー; 2026-11-20 user decisions): what the journey taught, on the pages the journey has (`pages`), chosen
@@ -62,15 +63,15 @@ export function NoteDialog({ pages, tab, onTab, game, learning, learnedWords = [
     <ModalTitle id="note-title" className={shown === "english" ? "english-review-header" : clues ? "cluebook-header" : undefined}
       eyebrow={clues && clueBookPlace(clues)} onClose={onClose}
       closeTestId={clues ? "cluebook-close" : "note-close"}>{noteName(pages)}</ModalTitle>
-    {pages.length > 1 && <div className="note-tabs" role="group" aria-label="ノートのページ">
+    {pages.length > 1 && <div className="note-tabs" role="group" aria-label={t("ノートのページ")}>
       {pages.map((page) => <button key={page} type="button" className="fx-host" aria-pressed={shown === page}
         data-testid={`note-tab-${page}`} onClick={() => onTab(page)}>
-        {NOTE_PAGE_NAMES[page]}{newPages.includes(page) && shown !== page && <NewDot label="新しい項目あり" />}
+        {NOTE_PAGE_NAMES[page]}{newPages.includes(page) && shown !== page && <NewDot label={t("新しい項目あり")} />}
       </button>)}
     </div>}
     {shown === "english" ? <EnglishReview game={game} learning={learning} readAloud={readAloud} />
       : shown === "words" ? <>
-        <p className="fine-print">物語で覚えたその国の言葉です（この端末に残ります）。</p>
+        <p className="fine-print">{t("物語で覚えたその国の言葉です（この端末に残ります）。")}</p>
         <LocalWords groups={localWordGroups(learnedWords)} />
       </>
       : shown === "clues" ? clues && <ClueBookPage {...clues} onClose={onClose} />

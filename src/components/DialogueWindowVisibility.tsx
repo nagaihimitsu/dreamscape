@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react
 import { Icon } from "./icons";
 import "./dialogue-window-visibility.css";
 
+import { t } from "../i18n";
 /** Presentation only: hiding the window never changes the saved Ink state. */
 export function useDialogueWindow() {
   const [hidden, setHidden] = useState(false);
@@ -48,13 +49,13 @@ export function DialogueWindowHide({
     <button
       className="text-button vn-window-hide"
       type="button"
-      aria-label="会話ウィンドウを隠す"
+      aria-label={t("会話ウィンドウを隠す")}
       onClick={(event) => {
         state.hide(event);
         onHide?.();
       }}
     >
-      <Icon name="eye-off" /><span className="dialogue-tool-word sr-only">隠す</span>
+      <Icon name="eye-off" /><span className="dialogue-tool-word sr-only">{t("隠す")}</span>
     </button>
   );
 }
@@ -73,7 +74,7 @@ export function DialogueWindowRestore({ state }: { state: DialogueWindow }) {
       ref={state.restoreButton}
       className="vn-window-restore"
       type="button"
-      aria-label="会話を表示"
+      aria-label={t("会話を表示")}
       onClick={(event) => {
         event.stopPropagation();
         state.show();

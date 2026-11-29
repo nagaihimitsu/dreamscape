@@ -4,6 +4,7 @@ import { Icon } from "./icons";
 import { holdTaps } from "./tap-hold";
 import { focusQuietly } from "./scene-focus";
 
+import { t } from "../i18n";
 /**
  * The one 「× 閉じる」 of a dialog's title bar and of the top bar's panels (所持品, 服): at the top right, over the top
  * bar's ≡メニュー, so the second tap of a quick double tap is held (holdTaps) rather than opening that panel again.
@@ -15,7 +16,7 @@ export function CloseButton({ onClose, label, className = "", testId }: { onClos
       holdTaps();
       onClose();
     }}>
-      <Icon name="close" />閉じる
+      <Icon name="close" />{t("閉じる")}
     </button>
   );
 }

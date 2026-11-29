@@ -40,6 +40,7 @@ import "./hud-effects.css";
 import { MOTION } from "../components/motion";
 import { focusQuietly } from "../components/scene-focus";
 
+import { t } from "../i18n";
 /** Every loaded city's map (place IDs are unique across them), for a background that names its place by placeId. */
 const mapCities = (): MapCity[] => getCities().map((city) => {
   const { travel, travelSettings } = getCityContent(city.id);
@@ -167,7 +168,7 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, scenePlaceJa,
   // 「服」 (2026-11-20): 普段の服 (the outfit this city gives her) and each outfit bought, her small picture in each.
   const bought = ownedOutfits(game);
   const outfitOptions: OutfitOption[] = [
-    { id: null, name: "普段の服", picture: characterPicture("heroine", "neutral", { cityId: game.currentCityId }) },
+    { id: null, name: t("普段の服"), picture: characterPicture("heroine", "neutral", { cityId: game.currentCityId }) },
     ...bought.map((outfit) => ({ id: outfit.id, name: outfit.nameJa, picture: characterPicture("heroine", "neutral", { costume: outfit.costume }) })),
   ];
   const outfitsCue = useSeenChange(bought.map((outfit) => outfit.id).join("\n"), keysShown, itemsChange, replaced);
@@ -213,20 +214,20 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, scenePlaceJa,
     backdrop?.placeId ? mapCities() : []);
   return (
     // A landmark of its own (2026-11-29, an axe check: the place and the held items lay outside every landmark).
-    <section className="journey-hud" aria-label="旅の状況" data-testid="journey-bar" data-view={view} ref={measured} onMouseDown={keepFocusOffControls}>
+    <section className="journey-hud" aria-label={t("旅の状況")} data-testid="journey-bar" data-view={view} ref={measured} onMouseDown={keepFocusOffControls}>
       <div className="hud-status">
         {/* A new place shows its plate again in a talk, where it fades after a while (journey-hud.css). Words only, no
             marks before them (2026-11-25 user decision: the header as blended as it can be). */}
         <p key={placeJa} className="hud-plate" data-testid="journey-context">
-          <span className="hud-place"><span className="sr-only">現在地：</span>{placeJa}</span>
+          <span className="hud-place"><span className="sr-only">{t("現在地：")}</span>{placeJa}</span>
           <span className="hud-time">
-            {shownClock.day}日目{weekday === undefined ? null : <span aria-label={weekdayLabel(weekday).spoken}>{weekdayLabel(weekday).short}</span>} {formatTravelTime(shownClock.minute)}
+            {t("{day}日目", { day: shownClock.day })}{weekday === undefined ? null : <span aria-label={weekdayLabel(weekday).spoken}>{weekdayLabel(weekday).short}</span>} {formatTravelTime(shownClock.minute)}
           </span>
         </p>
         <p className="hud-wallet">
           {/* A new key per change the player sees plays its cue once (journey-hud.css). */}
           <span key={`budget-${budgetCue?.count ?? 0}`} ref={budgetRef} className="travel-budget" data-cue={budgetCue?.change.direction} data-fly={coins ? "" : undefined}
-            data-length={moneyLength(money)} aria-label={`旅行予算 ${game.travelBudget}${currencyForCity(game.currentCityId).unitJa}`}>{money}</span>
+            data-length={moneyLength(money)} aria-label={t("旅行予算 {amount}", { amount: `${game.travelBudget}${currencyForCity(game.currentCityId).unitJa}` })}>{money}</span>
         </p>
       </div>
       <div className="hud-actions">
@@ -238,7 +239,7 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, scenePlaceJa,
         <HeldItems items={items} gained={itemsCue?.count}
           spent={spentCue ? { count: spentCue.count, iconPath: spentIcon } : undefined}
           newIds={newItemIds} onSeen={() => onItemsSeen?.(items.map((item) => item.id))} />
-        <nav className="hud-tools" aria-label="旅の操作">
+        <nav className="hud-tools" aria-label={t("旅の操作")}>
           <span id={HUD_SCREEN_TOOL_ID} className="hud-screen-tool" />
           <HudMenu onScreenCredits={actions.onScreenCredits} onSettings={actions.onSettings} onReturnToFreeTime={actions.onReturnToFreeTime} />
         </nav>
@@ -314,7 +315,7 @@ const playMoney = () => playSe("money");
  * (settlePresses), so the second tap of a double tap presses nothing in them. `photoMark`: a photo's print lands on
  * 「旅の記録」 (it bounces); `noteGleam`: a clue recorded while 手がかり帳 is a page of the note gleams on 「ノート」; `saveMark`: a save that succeeded drops a small ribbon onto 「セーブ・ロード」, which fades.
  */
-function HudRecordTools({ onNote, noteLabel = "ノート", noteNew, noteGleam, noteClues, onRecords, recordsNew = false, photoMark, onSaveLoad, saveMark = 0 }: {
+function HudRecordTools({ onNote, noteLabel = t("ノート"), noteNew, noteGleam, noteClues, onRecords, recordsNew = false, photoMark, onSaveLoad, saveMark = 0 }: {
   onNote?: () => void; noteLabel?: string; noteNew: readonly string[]; noteGleam?: number; noteClues: boolean; onRecords: () => void; recordsNew?: boolean;
   photoMark?: number; onSaveLoad: () => void; saveMark?: number;
 }) {
@@ -325,21 +326,21 @@ function HudRecordTools({ onNote, noteLabel = "ノート", noteNew, noteGleam, n
     focusQuietly(event.currentTarget);
     action();
   };
-  const newIn = noteNew.join("と");
+  const newIn = noteNew.join(t("と"));
   return (
     <div className="hud-records">
       {onNote && <button type="button" className="hud-tool fx-host" data-testid="hud-note" onClick={press(onNote)}>
         <Icon name="note" /><span className="hud-tool-word">{noteLabel}</span>
         <Sparkle playing={gleaming} cue={noteGleam} />
-        {newIn && <NewDot label={`${newIn}に新しい項目あり`} />}
+        {newIn && <NewDot label={t("{pages}に新しい項目あり", { pages: newIn })} />}
       </button>}
       <button type="button" className="hud-tool fx-host" data-testid="hud-records" data-photo-landing={photoLanding || undefined}
         onClick={press(onRecords)}>
-        <Icon name="phone" /><span className="hud-tool-word">旅の記録</span>
-        {recordsNew && <NewDot label="新しい写真・投稿あり" />}
+        <Icon name="phone" /><span className="hud-tool-word">{t("旅の記録")}</span>
+        {recordsNew && <NewDot label={t("新しい写真・投稿あり")} />}
       </button>
       <button type="button" className="hud-tool fx-host" data-testid="hud-save-load" onClick={press(onSaveLoad)}>
-        <Icon name="save" /><span className="hud-tool-word">セーブ・ロード</span>
+        <Icon name="save" /><span className="hud-tool-word">{t("セーブ・ロード")}</span>
         {savePlaying && <span key={saveMark} className="hud-save-mark" aria-hidden="true"><span className="hud-save-ribbon" /></span>}
       </button>
     </div>
@@ -442,11 +443,11 @@ function HudMenu({ onScreenCredits, onSettings, onReturnToFreeTime }: Pick<MenuA
           setOpen(!open);
         }}
       >
-        <Icon name="menu" /><span className="hud-tool-word">メニュー</span>
+        <Icon name="menu" /><span className="hud-tool-word">{t("メニュー")}</span>
       </button>
       <div id="hud-menu-panel" className="hud-menu-panel" data-testid="hud-menu-panel" ref={panel} hidden={!open} onKeyDown={moveWithArrows}>
-        {onScreenCredits && <button type="button" onClick={choose(onScreenCredits)}><Icon name="credit" />画面の出典</button>}
-        <button type="button" onClick={choose(onSettings)}><Icon name="sliders" />ゲームの設定</button>
+        {onScreenCredits && <button type="button" onClick={choose(onScreenCredits)}><Icon name="credit" />{t("画面の出典")}</button>}
+        <button type="button" onClick={choose(onSettings)}><Icon name="sliders" />{t("ゲームの設定")}</button>
         {/* Last, apart from the items of normal play; it opens a confirmation that settles presses. */}
         {onReturnToFreeTime && <button type="button" onClick={choose(onReturnToFreeTime)}><Icon name="map" />移動画面に戻る（Debug）</button>}
       </div>

@@ -3,6 +3,7 @@ import { contentId as id } from "./content-id";
 import { japaneseText as japanese } from "./text-language";
 import { SOUND_ID } from "./sounds";
 
+import { t } from "../i18n";
 /**
  * In-city transport. Walking is built in; a journey declares up to two more
  * modes in its manifest (`transportModes`). Routes, the transit ledger and
@@ -41,4 +42,4 @@ export const transportModeSchema = z.object({
 export type DeclaredTransportMode = z.infer<typeof transportModeSchema>;
 export type TransportMode = Omit<DeclaredTransportMode, "kind"> & { kind: TransportArtKind };
 
-export const WALK_MODE: TransportMode = { id: WALK_MODE_ID, nameJa: "徒歩", movingJa: "歩いて移動中", kind: "walk" };
+export const WALK_MODE: TransportMode = { id: WALK_MODE_ID, nameJa: t("徒歩"), movingJa: t("歩いて移動中"), kind: "walk" };

@@ -1,7 +1,6 @@
 import data from "./generated/content/journeys/catalog.json";
 import type { JourneyCatalog } from "./journey-catalog";
-import { inEnglish } from "../i18n";
-import { DEBUG_MODE_KEY } from "../app/debug-mode-key";
+import { englishPreview, inEnglish } from "../i18n";
 
 /**
  * The journeys (each journey's manifest.json, in manifest order). content:build checks the catalog against
@@ -14,14 +13,7 @@ const catalog = (data as unknown as JourneyCatalog).journeys;
  * the development server and while Debug mode is on (2026-11-29 user decision; docs/02 「英語版」).
  */
 export function englishOpen(journey: Pick<JourneyCatalog["journeys"][number], "english">): boolean {
-  if (journey.english === "available") return true;
-  if (journey.english !== "preparing") return false;
-  if (import.meta.env?.DEV) return true;
-  try {
-    return typeof window !== "undefined" && window.localStorage.getItem(DEBUG_MODE_KEY) === "on";
-  } catch {
-    return false;
-  }
+  return journey.english === "available" || (journey.english === "preparing" && englishPreview);
 }
 /** Whether any journey can be played in English (the title and the settings then offer the language). */
 export const englishOffered = catalog.some(englishOpen);

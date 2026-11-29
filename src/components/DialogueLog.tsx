@@ -5,6 +5,7 @@ import { Icon } from "./icons";
 import { Modal, ModalTitle } from "./Modal";
 import "./dialogue-log.css";
 
+import { t } from "../i18n";
 export interface DialogueLogEntry {
   revision: number;
   speaker: string;
@@ -75,7 +76,7 @@ function LoggedText({ entry }: { entry: DialogueLogEntry }) {
 
 export function DialogueLog({
   entries,
-  label = "会話ログ",
+  label = t("会話ログ"),
 }: {
   entries: readonly DialogueLogEntry[];
   label?: string;
@@ -90,13 +91,13 @@ export function DialogueLog({
   }, [open]);
   return (
     <>
-      <button className="text-button" aria-label="会話ログ" onClick={() => setOpen(true)}>
+      <button className="text-button" aria-label={t("会話ログ")} onClick={() => setOpen(true)}>
         <Icon name="log" /><span className="dialogue-tool-word sr-only">{label}</span>
       </button>
       {/* A dialog for viewing (2026-11-14): 「× 閉じる」 in its title bar, a tap on the dimmed page around it, or Esc. */}
       {open && (
         <Modal labelledBy={titleId} onClose={() => setOpen(false)} closeOnBackdrop>
-          <ModalTitle id={titleId} onClose={() => setOpen(false)}>会話ログ</ModalTitle>
+          <ModalTitle id={titleId} onClose={() => setOpen(false)}>{t("会話ログ")}</ModalTitle>
           {entries.length ? (
             <ol className="vn-log" ref={list}>
               {entries.map((entry) => (
@@ -108,7 +109,7 @@ export function DialogueLog({
               ))}
             </ol>
           ) : (
-            <p>まだ読み終えた台詞はありません。</p>
+            <p>{t("まだ読み終えた台詞はありません。")}</p>
           )}
         </Modal>
       )}

@@ -5,6 +5,7 @@ import { stopsFastForward, type ReadSkip } from "./read-skip";
 import type { LineVoiceState, VoiceLink } from "./useVoice";
 import { setSceneFastForward } from "../audio/sound-effects";
 
+import { t } from "../i18n";
 /** How long auto mode waits after a line's voice has ended before it reads on (milliseconds). */
 const AFTER_VOICE_MS = 700;
 /** Auto mode's shortest reading time for a line. */
@@ -130,10 +131,10 @@ export function AutoAdvanceButton({
         disabled={!state.canStart}
         onClick={state.toggle}
       >
-        <Icon name="fast" /><span className="dialogue-tool-word sr-only">{state.active ? "高速送り中" : "高速送り"}</span>
+        <Icon name="fast" /><span className="dialogue-tool-word sr-only">{state.active ? t("高速送り中") : t("高速送り")}</span>
       </button>
       {/* Seen as the button's release; heard from here (read-skip). Out of the row's flow (sr-only). */}
-      <span className="sr-only" role="status">{state.stoppedAtUnread ? "まだ読んでいない台詞で、高速送りを止めました。" : ""}</span>
+      <span className="sr-only" role="status">{state.stoppedAtUnread ? t("まだ読んでいない台詞で、高速送りを止めました。") : ""}</span>
     </>
   );
 }

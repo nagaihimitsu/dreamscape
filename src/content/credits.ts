@@ -11,6 +11,7 @@ import { soundCatalogSchema, type SoundEntry, type SoundSource } from "./sounds"
 import { musicDataSchema } from "./music";
 import { ambienceDataSchema } from "./ambience";
 
+import { t } from "../i18n";
 // The data of the credits list (「出典とライセンス」): the photos grouped by
 // journey and kind, the sound effects', the music's and the ambience's sources, the voices' and the opening movies'
 // works by journey, the map and font lines, and the
@@ -21,7 +22,7 @@ import { ambienceDataSchema } from "./ambience";
 /** How a photo is used: by a landmark (観光地), only as a scene background (背景), or not at all (その他, still served). */
 export type PhotoKind = "landmark" | "background" | "other";
 
-export const PHOTO_KIND_LABELS: Readonly<Record<PhotoKind, string>> = { landmark: "観光地", background: "背景", other: "その他" };
+export const PHOTO_KIND_LABELS: Readonly<Record<PhotoKind, string>> = { landmark: t("観光地"), background: t("背景"), other: t("その他") };
 
 export type PhotoCredit = {
   asset: TourismAsset;
@@ -108,7 +109,7 @@ export function groupPhotoCredits(input: {
     return {
       asset,
       labelJa: landmarkName.get(asset.id) ?? backgroundName.get(asset.id) ?? asset.altJa,
-      sourceLinkJa: title ? `元の画像：${title}` : "元の画像",
+      sourceLinkJa: title ? t("元の画像：{title}", { title }) : t("元の画像"),
     };
   };
 
@@ -121,7 +122,7 @@ export function groupPhotoCredits(input: {
       .filter((group) => group.credits.length > 0);
     return [{
       journeyId: journey.id, nameJa: journey.nameJa, preparing, count: own.length,
-      headingJa: `${journey.nameJa}（${preparing ? "準備中・" : ""}${own.length}枚）`, kinds,
+      headingJa: preparing ? t("{name}（準備中・{count}枚）", { name: journey.nameJa, count: own.length }) : t("{name}（{count}枚）", { name: journey.nameJa, count: own.length }), kinds,
     }];
   });
 }
@@ -153,7 +154,7 @@ export const SOUND_LICENSE_TEXT: Readonly<Record<SoundSource["license"], { label
   "CC BY 4.0": { labelJa: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/" },
   "CC BY-SA 3.0": { labelJa: "CC BY-SA 3.0", url: "https://creativecommons.org/licenses/by-sa/3.0/" },
   "CC BY-SA 4.0": { labelJa: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
-  own: { labelJa: "自作" },
+  own: { labelJa: t("自作") },
 };
 
 /** One source of the sound effects (or the music) in the credits list: the work, and what the sounds made from it are for (`usesJa`). */
@@ -218,7 +219,7 @@ export type JourneyMovieCredits = {
 export function groupMovieCredits(catalog: readonly Pick<Journey, "id" | "nameJa" | "openingMovie">[]): JourneyMovieCredits[] {
   return catalog.flatMap((journey): JourneyMovieCredits[] => {
     const credits = journey.openingMovie?.credits ?? [];
-    return credits.length ? [{ journeyId: journey.id, nameJa: journey.nameJa, headingJa: `${journey.nameJa}（${credits.length}件）`, credits }] : [];
+    return credits.length ? [{ journeyId: journey.id, nameJa: journey.nameJa, headingJa: t("{name}（{count}件）", { name: journey.nameJa, count: credits.length }), credits }] : [];
   });
 }
 
@@ -259,9 +260,9 @@ export function parseThirdPartyLicenses(value: unknown): ThirdPartyLicense[] | n
  * Licence checked on https://www.openstreetmap.org/copyright (2026-11-08).
  */
 export const MAP_CREDIT = {
-  textJa: "地図データ © OpenStreetMap contributors（ODbL：オープンデータベースライセンス）",
+  textJa: t("地図データ © OpenStreetMap contributors（ODbL：オープンデータベースライセンス）"),
   url: "https://www.openstreetmap.org/copyright",
-  noteJa: "地図の表示には Leaflet を使っています。",
+  noteJa: t("地図の表示には Leaflet を使っています。"),
 } as const;
 
 /**
@@ -275,14 +276,14 @@ export const MAP_CREDIT = {
  * the scene away, as the spelling field did, the user's word of 2026-11-17).
  */
 export const FONT_CREDIT = {
-  textJa: "Noto Sans JP（Google Fonts から読み込んでいます）・Noto Serif JP（オープニングムービーの字）（SIL Open Font License 1.1）。" +
-    "Fasol SP Demo（Sasha Pavljenko。デモ版の利用許諾：商用を含めて無料、フォントの再販売は禁止、作者へのリンクを添えて共有できる）。" +
-    "ゲームの中の飾り文字に使い、ゲームと一緒に配っています。",
+  textJa: t("Noto Sans JP（Google Fonts から読み込んでいます）・Noto Serif JP（オープニングムービーの字）（SIL Open Font License 1.1）。") +
+    t("Fasol SP Demo（Sasha Pavljenko。デモ版の利用許諾：商用を含めて無料、フォントの再販売は禁止、作者へのリンクを添えて共有できる）。") +
+    t("ゲームの中の飾り文字に使い、ゲームと一緒に配っています。"),
   links: [
     { labelJa: "Noto Sans JP", url: "https://fonts.google.com/noto/specimen/Noto+Sans+JP" },
     { labelJa: "Noto Serif JP", url: "https://fonts.google.com/noto/specimen/Noto+Serif+JP" },
     { labelJa: "SIL Open Font License", url: "https://openfontlicense.org/" },
-    { labelJa: "Sasha Pavljenko（Fasol SP の作者）", url: "https://pavljenko.ru/" },
+    { labelJa: t("Sasha Pavljenko（Fasol SP の作者）"), url: "https://pavljenko.ru/" },
     { labelJa: "Fasol SP（JustFreeFonts.com）", url: "https://justfreefonts.com/fonts/fasol-sp/" },
   ],
 } as const;
@@ -293,19 +294,19 @@ export const FONT_CREDIT = {
  * PhotoCredits.tsx; no date screen shows fact sources, only its background's image credit).
  */
 export const OWN_ARTWORK_NOTE_JA =
-  "Dreamscape のために作った絵（キャラクターの立ち絵・アイコンなど）は、この一覧に載せていません。" +
-  "情報の出典は、手がかり帳と、クイズの解説を表示している間の「画面の出典」に表示しています。";
+  t("Dreamscape のために作った絵（キャラクターの立ち絵・アイコンなど）は、この一覧に載せていません。") +
+  t("情報の出典は、手がかり帳と、クイズの解説を表示している間の「画面の出典」に表示しています。");
 
 /**
  * The note of 「画面の出典」 over the free-time screen (「写真の出典」 until 2026-11-20) (UI step 1.5): its list rows and its backdrop show the
  * copies that content:build reduced (the rows also cropped) from the credited photo (derived-images.ts).
  * The copies keep the photo's own credit and licence; this note adds the change to `modificationJa`.
  */
-export const DERIVED_PHOTO_NOTE_JA = "この画面では、写真を縮小して表示しています（一覧の写真は切り抜きもしています）。";
+export const DERIVED_PHOTO_NOTE_JA = t("この画面では、写真を縮小して表示しています（一覧の写真は切り抜きもしています）。");
 
 /**
  * The same note on the one photo of the resume recap (2026-11-13; journey-moments.ts recapPicture): a place's photo in
  * its `recap` copy, reduced and cropped to the card's 3:2 frame (derived-images.ts), with its credit in ≡メニュー's
  * 「画面の出典」 while the card shows (2026-11-15; PhotoCredits.tsx recapPhotos).
  */
-export const RECAP_PHOTO_NOTE_JA = "写真を縮小して表示しています（枠に合わせて切り抜きもしています）。";
+export const RECAP_PHOTO_NOTE_JA = t("写真を縮小して表示しています（枠に合わせて切り抜きもしています）。");

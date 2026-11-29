@@ -9,6 +9,7 @@ import { lineFrameOnScreen } from "../features/learning/local-words";
 import type { useLocalWords } from "../features/learning/useLocalWords";
 import type { useSeenMarks } from "./useSeenMarks";
 
+import { t } from "../i18n";
 /** What a line's text may name (its tabs, src/content/mentions.ts): every term, then every word. */
 const MENTION_ENTRIES: readonly MentionEntry[] = [
   ...glossaryTerms.map((term) => ({ kind: "term" as const, id: term.id, names: termMentionNames(term) })),
@@ -113,7 +114,7 @@ export function useLineCards({ game, lineFrame, covered, learnedWords, see, show
     if (addedTerms && !addedTerms.line && ids.length) {
       const names = ids.flatMap((id) => glossaryTerms.find((term) => term.id === id)?.nameJa ?? []).map((name) => `「${name}」`);
       if (names.length) {
-        showToast(`旅の図鑑に${names.join("、")}が入りました。`);
+        showToast(t("旅の図鑑に{names}が入りました。", { names: names.join(t("、")) }));
         playCue("card_new");
       }
     }

@@ -57,7 +57,7 @@
   "金": "Fri",
   "土": "Sat",
   "日": "Sun",
-  "（{day}）": "({day})",
+  "（{day}）": " ({day})",
   "ゲーム内の{day}曜日": "{day} in the game",
   "自動保存：オン": "Autosave: on",
   "自動保存：たった今": "Autosave: just now",

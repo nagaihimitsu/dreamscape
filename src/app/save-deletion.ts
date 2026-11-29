@@ -1,6 +1,7 @@
 import { LEARNING_KEY, SAVE_KEY, isKeptForOther, loadGame, sameGameState, type LoadResult, type StorageLike } from "../persistence";
 import type { SaveBaseline } from "./save-recovery";
 
+import { t } from "../i18n";
 /** `sharedKept`: another save slot holds a save, so only this slot's save is deleted (the notes and records stay). */
 export type DeleteSnapshot = { game: string | null; learning: string | null; sharedKept: boolean };
 export type DeleteRequest = { snapshot?: DeleteSnapshot; notice?: string };
@@ -30,13 +31,13 @@ export function checkDeleteRequest(storage: StorageLike, session: DeleteSession)
           ? current.status !== "empty"
           : current.status !== "invalid" || current.raw !== protectedOriginal
         : current.status !== "loaded" || !sameGameState(current.state, savedGame)) {
-        return { notice: "別のタブでセーブが更新されています。ページを読み込み直してからやり直してください。" };
+        return { notice: t("別のタブでセーブが更新されています。ページを読み込み直してからやり直してください。") };
       }
     } else if (loaded.status !== "invalid" || current.status !== "invalid" || current.raw === null || current.raw !== loaded.raw) {
-      return { notice: "保存データを確認できません。ページを読み込み直してからやり直してください。" };
+      return { notice: t("保存データを確認できません。ページを読み込み直してからやり直してください。") };
     }
     return { snapshot: { game: storage.getItem(SAVE_KEY), learning: storage.getItem(LEARNING_KEY), sharedKept: storage.otherSlotsInUse?.() ?? false } };
   } catch {
-    return { notice: "保存データを読み取れませんでした。ブラウザの保存設定を確認してください。" };
+    return { notice: t("保存データを読み取れませんでした。ブラウザの保存設定を確認してください。") };
   }
 }

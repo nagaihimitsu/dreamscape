@@ -12,6 +12,7 @@ import { showsMissedPhotos } from "../features/journey/album-pages";
 import { loadJourneyMemory, type MemoryLoad, type StorageLike } from "../persistence";
 import type { useSeenMarks } from "./useSeenMarks";
 
+import { t } from "../i18n";
 // Dialogs opened from a button, each its own file, loaded when first opened (the title page and the scenes do not need
 // them; LazyDialog shows nothing while one loads and says so if it cannot be loaded).
 const TravelLogDialog = lazy(() => import("../features/journey/TravelLog").then((module) => ({ default: module.TravelLogDialog })));
@@ -87,19 +88,19 @@ export function RecordsDialogs({ records, game, learnedWords, reduceMotion, seen
         extras={<>
           {isJourneyComplete(game) && <div className="records-extras">
             <button type="button" className="secondary" data-testid="music-room-open"
-              onClick={() => records.setMusicRoom(true)}>旅の音楽室</button>
+              onClick={() => records.setMusicRoom(true)}>{t("旅の音楽室")}</button>
             <button type="button" className="secondary" data-testid="minigame-collection-open"
-              onClick={() => records.setMiniGamesOpen(true)}>ミニゲーム集</button>
+              onClick={() => records.setMiniGamesOpen(true)}>{t("ミニゲーム集")}</button>
             <button type="button" className="secondary" onClick={() => onEndRoll()}>
-              エンドロールを見る</button>
+              {t("エンドロールを見る")}</button>
           </div>}
           {keptMemory?.status === "loaded" && <button type="button" className="secondary records-kept" data-testid="kept-memory-open"
-            onClick={() => records.setKeptOpen(true)}>前の旅の思い出</button>}
+            onClick={() => records.setKeptOpen(true)}>{t("前の旅の思い出")}</button>}
         </>}
         />
     </LazyDialog>}
     {records.keptOpen && keptGame && <Modal labelledBy="kept-memory-title" onClose={closeKept} closeOnBackdrop>
-      <ModalTitle id="kept-memory-title" onClose={closeKept}>前の旅の思い出</ModalTitle>
+      <ModalTitle id="kept-memory-title" onClose={closeKept}>{t("前の旅の思い出")}</ModalTitle>
       <KeptMemoryContents playerName={keptGame.playerName} heroineName={keptGame.heroineName}
         numbers={journeyNumbers(keptGame, learnedWords)} reduceMotion={reduceMotion}
         views={{ onEndRoll: () => records.setKeptEndRoll(true), onMusicRoom: () => records.setMusicRoom(true), onMiniGames: () => records.setMiniGamesOpen(true),

@@ -15,6 +15,7 @@ import type { Difficulty } from "../domain/difficulty";
 import { saveToAnotherSlot } from "./save-slots";
 import { NOTICE } from "../components/motion";
 
+import { t } from "../i18n";
 export type GameChange = (state: GameState) => GameState;
 export type GameStorage = StorageLike & { removeItem(key: string): void };
 
@@ -172,7 +173,7 @@ export function useGameSession(storage: GameStorage, autoSave: boolean, onCommit
   function save(): boolean {
     if (!gameRef.current || !persistCurrent()) return false;
     setNotice("");
-    showToast("現在の場面を保存しました。");
+    showToast(t("現在の場面を保存しました。"));
     return true;
   }
   /** 「セーブ・ロード」's セーブ into another slot (`target`, named `label`); play goes on in this one. Whether it was saved. */
@@ -183,13 +184,13 @@ export function useGameSession(storage: GameStorage, autoSave: boolean, onCommit
     if (!result.ok) { setNotice(result.message); return false; }
     copiedGameRef.current = current;
     setNotice("");
-    showToast(`${label}に保存しました。`);
+    showToast(t("{label}に保存しました。", { label }));
     return true;
   }
   function restore() {
     const restored = loadGame(storage);
     if (restored.status !== "loaded") {
-      setNotice(restored.status === "invalid" ? restored.message : "保存データがありません。");
+      setNotice(restored.status === "invalid" ? restored.message : t("保存データがありません。"));
       return false;
     }
     savedGameRef.current = restored.state;
@@ -197,7 +198,7 @@ export function useGameSession(storage: GameStorage, autoSave: boolean, onCommit
     copiedGameRef.current = null;
     adopt(restored.state);
     setNotice("");
-    showToast("保存した場面から再開しました。");
+    showToast(t("保存した場面から再開しました。"));
     return true;
   }
   /** Before 保存データの消去's confirmation: what it would delete, or why it cannot (said where it was asked: `report`). */

@@ -7,6 +7,7 @@ import { TOUCH } from "./touch";
 import "./line-cards.css";
 import { served } from "./served";
 
+import { t } from "../i18n";
 /** A card a line brings: a term it has just put in 旅の図鑑 (`# term:`), or a word of the country it has just taught (`# local_word:`). */
 export type LineCard = { kind: "term" | "word"; id: string };
 
@@ -36,12 +37,12 @@ function cardContent(card: LineCard): CardContent | null {
     const term = glossaryTerms.find((item) => item.id === card.id);
     if (!term) return null;
     const asset = tourismAssets.find((item) => item.id === term.imageId);
-    return { mark: "旅の図鑑", icon: "lens", name: term.nameJa, subtitle: termSubtitle(term), line: term.lineJa,
+    return { mark: t("旅の図鑑"), icon: "lens", name: term.nameJa, subtitle: termSubtitle(term), line: term.lineJa,
       photo: asset ? { path: asset.path, alt: asset.altJa } : null };
   }
   const word = localWords.find((item) => item.id === card.id);
   if (!word) return null;
-  return { mark: "旅のことば", icon: "book", name: word.word, subtitle: word.reading, line: word.meaningJa, photo: null };
+  return { mark: t("旅のことば"), icon: "book", name: word.word, subtitle: word.reading, line: word.meaningJa, photo: null };
 }
 
 const shownOf = (cards: readonly LineCard[]) => cards.flatMap((card) => {
