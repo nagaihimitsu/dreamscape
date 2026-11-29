@@ -253,7 +253,7 @@ INCLUDE modules.ink
 # speaker: heroine
 掃除当番への張り紙みたい
 # speaker: narrator
-ハーテムは、こらえようとして、こらえきれなかった。笑うと、急に年下に見えた。
+ハーテムは、こらえようとして、こらえきれなかった。笑うと、急に子どもっぽい顔になった。
 # speaker: enemy
 # reaction: enemy,smile
 論文に、その一文を書きたい。……書けませんけど
@@ -293,7 +293,7 @@ INCLUDE modules.ink
 * [包みを、ハーテムに差し出す # option: give_taameya]
     # give: eg_cairo_taameya eg_hatem
     # speaker: narrator
-    包みを開けると、揚げた豆の匂いがした。ハーテムの手が止まる。
+    ハーテムが包みを開けると、揚げた豆の匂いがした。彼の手が止まる。
     # speaker: enemy
     # reaction: enemy,surprised
     ……ターメイヤ。いいんですか

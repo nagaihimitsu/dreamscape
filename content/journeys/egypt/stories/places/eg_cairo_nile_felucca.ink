@@ -1,47 +1,227 @@
-// （仮）ナイルのファルーカの場所のファイル。データの担当が content:build を通すために置いた仮の knot だけがある。シナリオの担当が書き直す。
 INCLUDE modules.ink
 -> DONE
 
+// ナイルのファルーカの場所のファイル。設計：authoring/journeys/egypt/drafts/STORY_DESIGN.md の5章（カイロのデート）。
+// 船頭アッバース（63）。陸では口数が少なく、川の上でだけよく話す。「ヤッラ」の言い方が三通りある。
+// 息子は遠くの国へ働きに出て、船を売るかを迷っている。まだ誰にも言っていない（この場面でも決めない）。
+// 体験：帆を上げて風で上流（南）へ、帆を下ろして流れで下流（北）へ戻る。小話は行き先の facts（romance/date_destinations.json の cairo_nile_felucca）。
+// 噛み合いは2回。1回目：風が止み、彼女が自分から「舵を持ってみたい」と言う。2回目：流れに任せて戻る間の「任せるのって、楽で、ちょっと怖い」。
+// 昼でも夜でも遊べる（岸の景色だけ cond("time night") で書き分ける）。
+
 === eg_cairo_date_nile_felucca ===
 # scene: date
+# title: 行きは風、帰りは川
 # when: episodes cairo >= 1
+# hint: カイロの観光を一つ終えてから
+# person: eg_abbas
 # background: eg_bg_cairo_nile_felucca
 # speaker: narrator
-（仮）ナイルのファルーカのデート。
-* [「（仮）firstの1」 # option: first_attentive]
-    # profile: attentive
-    # speaker: heroine
-    （仮）
-    -> second
-* [「（仮）firstの2」 # option: first_playful]
-    # profile: playful
-    # speaker: heroine
-    （仮）
-    -> second
-* [「（仮）firstの3」 # option: first_honest]
-    # profile: honest
-    # speaker: heroine
-    （仮）
-    -> second
-= second
-# speaker: heroine
-（仮）
-* [「（仮）secondの1」 # option: second_bold]
-    # profile: bold
-    # speaker: heroine
-    （仮）
-    -> ending
-* [「（仮）secondの2」 # option: second_honest]
-    # profile: honest
-    # speaker: heroine
-    （仮）
-    -> ending
-* [「（仮）secondの3」 # option: second_playful]
-    # profile: playful
-    # speaker: heroine
-    （仮）
-    -> ending
-= ending
+川岸の石段の下で、木の帆船が一艘、波に揺れていた。大きな三角の帆は、まだ畳んだまま。
 # speaker: narrator
-（仮）デートの終わり。
+舳先に座っていた年配の船頭が、二人を見て、黙って手を差し出した。乗れ、ということらしい。
+{
+- relationship_tone == "reserved" || relationship_tone == "strained":
+    # speaker: heroine
+    # emotion: worried
+    ……けっこう、揺れるんですね。よろしくお願いします
+- else:
+    # speaker: heroine
+    # emotion: teasing
+    先に乗って。落ちたら、ちゃんと笑ってあげるから
+}
+# speaker: narrator
+船頭は返事をしなかった。竿で岸をひと突きし、船が川へ出たところで、ようやく口を開いた。
+# speaker: eg_abbas
+# cutin: name
+アッバース。この船は、父の船だった。……陸では、話すことがない。川の上なら、ある
+# speaker: narrator
+帆が上がった。風を受けた布が、ばん、と鳴る。
+# speaker: eg_abbas
+ヤッラ
+# speaker: narrator
+帆に言ったのか、風に言ったのか、分からない言い方だった。
+# speaker: eg_abbas
+風は北から来る。たいていはね。だから帆を張れば、南へ、川を上れる
+# speaker: heroine
+# reaction: heroine,surprised,question
+流れに逆らって、進むんですか？
+# speaker: eg_abbas
+流れは南から北へ。風は北から南へ。ナイルは、行きと帰りを、両方くれる
+# speaker: eg_abbas
+昔の人は、墓に舟の模型を二つ入れた。帆を張った舟と、帆をたたんで漕ぐ舟。上る舟と、下る舟だ
+# speaker: heroine
+# emotion: surprised
+あの世でも、行って、帰ってくるんだ
+# speaker: narrator
+川の真ん中あたりで、風が止んだ。帆がしぼみ、船はゆっくりと回りはじめる。
+# speaker: eg_abbas
+ヤッラ……
+# speaker: narrator
+今度は、頼むような声だった。アッバースは舵の柄から手を放し、帆の綱をたぐる。
+# speaker: narrator
+{heroine_name}が、舵の柄をじっと見ていた。
+# speaker: heroine
+……あの。わたし、舵を持ってみてもいいですか
+# speaker: eg_abbas
+いいよ。まっすぐ持つだけだ。風が来たら、教える
+* [「やってみて。ここで見てる」 # option: first_watch]
+    # profile: attentive
+    # memory: eg_cairo_date_nile_felucca_memory
+    { romance_result == "negative":
+        # speaker: narrator
+        彼女が柄を握ると、船首がぐらりと横を向いた。
+        # speaker: heroine
+        # reaction: heroine,surprised,sweat
+        わっ、重い……。見てるだけ？　ちょっとくらい、手伝ってくれてもいいのに
+        # speaker: narrator
+        アッバースが、後ろから柄の端に指を一本だけ添えた。船首が、すっと戻る。
+    - else:
+        # speaker: narrator
+        彼女は両手で柄を握り、川上をにらんだ。船首が、少しずつまっすぐになっていく。
+        # speaker: heroine
+        # emotion: happy
+        見てて。……ほら、まっすぐ。わたし、今、船を動かしてる
+    }
+* [「一緒に持とう」と手を添える # option: first_together]
+    # profile: bold
+    # memory: eg_cairo_date_nile_felucca_memory
+    { romance_result == "negative":
+        # speaker: heroine
+        # emotion: serious
+        ……あ、待って。一回、ひとりでやってみたかったの
+        # speaker: narrator
+        こちらが手を引くと、彼女は小さくうなずいて、柄を握り直した。ぎこちないが、船首は川上を向いた。
+        # speaker: heroine
+        ありがとう。……今の、言えてよかった
+    - else:
+        # speaker: narrator
+        柄の上で、手が重なった。彼女は一瞬だけこちらを見て、すぐ前を向いた。
+        # speaker: heroine
+        # emotion: shy
+        ……二人で持つと、軽いね。軽すぎて、どっちが動かしてるのか分からない
+    }
+* [「アッバースさんに、持ち方を教わろう」 # option: first_learn]
+    # profile: honest
+    # memory: eg_cairo_date_nile_felucca_memory
+    { romance_result == "negative":
+        # speaker: narrator
+        アッバースの説明は、短かった。握る場所。力を抜く場所。彼女は聞きながら、何度も柄を見た。
+        # speaker: heroine
+        # emotion: worried
+        そうだね。いきなり持って、ぐるっと回ったら困るもんね。……早く、持ちたいんだけどな
+    - else:
+        # speaker: eg_abbas
+        握るのは端。力は入れない。船は、押すと逆へ行く
+        # speaker: narrator
+        彼女は言われたとおりに柄の端を持ち、そっと押した。船首が、反対へ向く。
+        # speaker: heroine
+        # reaction: heroine,surprised_big,exclamation
+        ほんとに逆に行った……！　面白い。もう一回
+    }
+-
+# speaker: narrator
+風が戻ってきた。帆がふくらみ、船はまた南へ傾いて走りだす。
+# speaker: eg_abbas
+ヤッラ！
+# speaker: narrator
+三度目の「ヤッラ」は、短くて、明るかった。
+{ cond("stage >= 3"):
+    # speaker: heroine
+    # reaction: heroine,teasing_big,music
+    ヤッラ。……ヤッラ？　ヤッラ！
+    # speaker: narrator
+    彼女は三通りを、順にまねてみせた。最後の一つで、こちらの肩をつつく。
+    # speaker: heroine
+    ほら、急いで。綱、そっちも持って
+    # speaker: eg_abbas
+    うまい。三つ目は、息子の言い方にそっくりだ
+- else:
+    # speaker: heroine
+    今の「ヤッラ」、さっきのと違いましたね
+    # speaker: eg_abbas
+    言い方は、三つある。さあ、と、頼むよ、と、急げ。……息子は、三つ目しか使わない
+}
+# speaker: heroine
+息子さんも、船に乗るんですか？
+# speaker: eg_abbas
+今は、遠くの国で働いてる。建物を建てる仕事だ。船には、もう乗らない
+# speaker: narrator
+アッバースは、船べりの木を手のひらでなでた。何度も塗り直した跡が、色の層になっている。
+# speaker: eg_abbas
+この船を、売るかもしれない。……まだ、誰にも言ってない。女房にも
+# speaker: heroine
+# emotion: worried
+どうして、わたしたちに？
+# speaker: eg_abbas
+川の上だからだ。陸に上がったら、忘れてくれ
+# speaker: narrator
+しばらく上ったところで、アッバースは帆を下ろした。船の向きが変わり、今度は流れに乗って、北へ下りはじめる。
+# speaker: narrator
+帆の音も、風の音もしない。水が船の腹をなでる音だけが残った。
+{ cond("time night"):
+    # speaker: narrator
+    岸の灯りが、ゆっくり後ろへ流れていく。
+- else:
+    # speaker: narrator
+    岸の建物が、ゆっくり後ろへ流れていく。
+}
+# speaker: heroine
+帰りは、何もしなくても帰れるんだね
+# speaker: heroine
+# emotion: serious
+任せるのって、楽で……ちょっと、怖いね
+* [「任せていいと思う。川は、北にしか流れないから」 # option: second_trust]
+    # profile: attentive
+    { romance_result == "negative":
+        # speaker: heroine
+        北にしか……。うん、そういうことじゃ、なかったんだけどな
+        # speaker: heroine
+        川の話じゃなくて、わたしの話。……ううん、いいの。言い方が下手だった
+    - else:
+        # speaker: heroine
+        # reaction: heroine,smile
+        北にしか……。ふふ、迷子にならない道なんだ
+        # speaker: heroine
+        じゃあ、今日は任せる。川にも、あなたにも
+    }
+* [「怖いなら、漕ごうか」 # option: second_row]
+    # profile: bold
+    { romance_result == "negative":
+        # speaker: heroine
+        # emotion: worried
+        漕いだら、早く着いちゃう。……もう少し、このままがいい
+        # speaker: narrator
+        彼女は膝を抱えて、流れていく岸を見ていた。
+    - else:
+        # speaker: heroine
+        # reaction: heroine,teasing,music
+        櫂、どこにあるの。……でも、そう言ってくれるの、ちょっと安心する
+        # speaker: eg_abbas
+        漕がなくていい。川が漕ぐ
+    }
+* [「今日は、一緒に流されてみたい」 # option: second_drift]
+    # profile: playful
+    { romance_result == "negative":
+        # speaker: heroine
+        流されるのは、得意なんだよね、わたし
+        # speaker: heroine
+        # emotion: serious
+        ……だから、ちょっと怖いの。気づいたら、自分で決めてないことが多いから
+    - else:
+        # speaker: heroine
+        # emotion: shy
+        ……うん。たまには、流されるのもいいね。一緒なら
+        # speaker: narrator
+        彼女は船べりにもたれて、目を細めた。
+    }
+-
+# speaker: narrator
+船が岸の石段に寄ると、アッバースはまた黙った。綱を杭に掛け、二人が降りるのを、手を差し出して待っている。
+# speaker: heroine
+# emotion: smile
+シュクラン、アッバースさん。……さっきの話、陸では言いません
+# speaker: eg_abbas
+風の日に、また来な。……船があればな
+# speaker: narrator
+船を売るのかどうか、彼は言わなかった。畳んだ帆の下で、船は小さく揺れていた。
 -> END

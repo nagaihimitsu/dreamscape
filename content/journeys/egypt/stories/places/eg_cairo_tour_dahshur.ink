@@ -52,7 +52,7 @@ INCLUDE modules.ink
     昨日の夜、書き直しました。……あ、いえ。わたしは運転手ですから、話しません。どうぞ、読んでください
 - else:
     # speaker: narrator
-    帳場の向こうで、受付のナビールが手を振っていた。ターレクも、頭を下げて振り返す。
+    宿の入口で、受付のナビールが手を振っていた。ターレクは、深く頭を下げて応える。
     # speaker: eg_tarek
     叔父の会社の車です。……正直に申し上げます。一人でお客さまを案内するのは、今日が初めてです
     # speaker: heroine
@@ -154,7 +154,9 @@ INCLUDE modules.ink
 # speaker: narrator
 庭の奥に、白っぽい石のスフィンクスがいた。顔はおだやかで、前足をそろえている。
 # speaker: eg_tarek
-カード十一番。アラバスターのスフィンクス。アメンヘテプ2世か、トトメス4世の時代に彫られたものだろう、と言われています
+カード十一番。アラバスターのスフィンクスです
+# speaker: eg_tarek
+アメンヘテプ2世か、トトメス4世の時代に彫られたものだろう、と言われています
 { cond("episode eg_cairo_main_great_sphinx"):
     # speaker: heroine
     # reaction: heroine,surprised_big,exclamation
@@ -228,7 +230,9 @@ INCLUDE modules.ink
 # reaction: heroine,surprised,question
 ……途中で、折れてる？
 # speaker: eg_tarek
-屈折ピラミッド。スネフェル王のピラミッドです。急な角度で積み始めて、石の重さで危うくなった。それで途中から、角度をゆるめた
+屈折ピラミッド。スネフェル王のピラミッドです
+# speaker: eg_tarek
+急な角度で積み始めて、石の重さで危うくなった。それで途中から、角度をゆるめた
 # speaker: eg_tarek
 ほかの説もあります。カードには、いちばん多い説を書きました
 # speaker: heroine
