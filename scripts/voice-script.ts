@@ -568,6 +568,22 @@ const charactersSchema = z.object({ battleCharacters: z.record(z.string(), z.str
 const manifestSchema = z.object({ nameJa: z.string(), cities: z.array(z.object({ id: z.string(), nameJa: z.string() })) });
 
 /**
+ * Who voices a quiz's partner: the character its portrait assignment names (presentation/characters.json
+ * battleCharacters), else the one declared person of the quiz's city (its `cityId`, else its story file's city) with the
+ * partner's name, as the game's 旅の記録 counts them (met-people.ts, 2026-11-25 user decision: one person, one voice);
+ * undefined when neither says (the battle's own ID voices them).
+ */
+export function battlePartner(battle: { id: string; storyId: string; enemyNameJa?: string; cityId?: string },
+  battleCharacters: Readonly<Record<string, string>>,
+  people: readonly { id: string; nameJa: string; characterId?: string; cityId?: string }[], cityIds: readonly string[]): string | undefined {
+  if (Object.hasOwn(battleCharacters, battle.id)) return battleCharacters[battle.id];
+  if (battle.enemyNameJa === undefined) return undefined;
+  const cityId = battle.cityId ?? cityOfFile(battle.storyId.split(".")[0], cityIds);
+  const named = people.filter((person) => person.cityId === cityId && person.nameJa === battle.enemyNameJa);
+  return named.length === 1 ? named[0].characterId ?? named[0].id : undefined;
+}
+
+/**
  * What voiceScript reads of a journey of the loaded sources, with the scripts sent and the recorded IDs
  * (voice-records.ts readVoiceHistory). Throws for a journey that is not one.
  */
@@ -583,22 +599,14 @@ export function voiceScriptInput(sources: ContentSources, journeyId: string,
   const battles = sources.catalogs["battles/catalog.json"] ? parseCatalog(sources, battlesSchema, "battles/catalog.json").battles : [];
   const battleCharacters = sources.catalogs["presentation/characters.json"]
     ? parseCatalog(sources, charactersSchema, "presentation/characters.json").battleCharacters ?? {} : {};
-  // A quiz's partner with no portrait assigned is the declared person of the quiz's city with that name, as the game's
-  // 旅の記録 counts them (met-people.ts, 2026-11-25 user decision): one person, one voice.
   const cityIds = cities.map((city) => city.id);
-  const partnerOf = (battle: (typeof battles)[number]): string | undefined => {
-    if (Object.hasOwn(battleCharacters, battle.id)) return battleCharacters[battle.id];
-    const cityId = battle.cityId ?? cityOfFile(battle.storyId.split(".")[0], cityIds);
-    const named = people.filter((person) => person.cityId === cityId && person.nameJa === battle.enemyNameJa);
-    return named.length === 1 ? named[0].characterId ?? named[0].id : undefined;
-  };
   return {
     journeyId, nameJa, cities, stories,
     storiesPath: `${displayPath(sources.root, path.join(layer.directory, "stories"))}/`,
     people: new Map(people.map(({ id, nameJa: name, characterId }) => [id, { nameJa: name, ...(characterId ? { characterId } : {}) }])),
     battles: new Map(battles.map((battle) => {
       const { id, storyId, titleJa, enemyNameJa } = battle;
-      const characterId = partnerOf(battle);
+      const characterId = battlePartner(battle, battleCharacters, people, cityIds);
       return [storyId, { id, ...(titleJa !== undefined ? { titleJa } : {}), ...(enemyNameJa !== undefined ? { enemyNameJa } : {}),
         ...(characterId !== undefined ? { characterId } : {}) }];
     })),

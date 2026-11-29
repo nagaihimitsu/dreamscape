@@ -150,33 +150,33 @@ INCLUDE modules.ink
 見送りに、ユースフと、杖をついたザイナブが岸まで出てきている。
 # speaker: eg_yusuf
 今日のお茶、祖母がいちばんいいグラスを出したんだ。僕には、ふだんのしか出さないのに
-# speaker: enemy
+# speaker: eg_zaynab
 余計なことを言う口だね
-# speaker: enemy
+# speaker: eg_zaynab
 ……次は、祭りの日においで。ラマダンの半月ほど前。来年の話だよ
 # speaker: eg_yusuf
 その日、町はお客さんでいっぱいになるんだ。馬車は、一年でいちばん稼げる
-# speaker: enemy
+# speaker: eg_zaynab
 稼ぐか、わたしの手を引いて祭りに行くか。自分で決めな。わたしは、どっちでもいい
 # speaker: eg_yusuf
 ……来年のことは、来年決める
 # speaker: heroine
 ザイナブさんの「どっちでもいい」は、わたしのと、全然ちがうね
-# speaker: enemy
+# speaker: eg_zaynab
 あんたのは、どんなだい
 # speaker: heroine
 # emotion: exasperated
 ……自分で決めたくないときの、どっちでもいい
-# speaker: enemy
+# speaker: eg_zaynab
 なら、やめな
 # speaker: narrator
 ザイナブが、杖の先で{heroine_name}の鞄を指した。
-# speaker: enemy
+# speaker: eg_zaynab
 あんた、神殿で何か考えてたね。あの絵はがきに、書く気かい
 # speaker: heroine
 # emotion: serious
 はい。……何を書くかは、まだ決めてないけど
-# speaker: enemy
+# speaker: eg_zaynab
 決めてないのに、書くって言える人は、書くよ
 # speaker: narrator
 最後の一人が乗りこむと、船はゆっくり岸を離れた。
