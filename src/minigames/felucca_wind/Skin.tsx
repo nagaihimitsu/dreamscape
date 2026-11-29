@@ -25,10 +25,9 @@ import "./skin.css";
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 
 // In percent of the field: where a patch comes into view (off the right edge), where it reaches the boat (the dashed
-// line by the hull), and the height of the water it crosses.
+// line on the water by the hull).
 const FROM_X = 114;
 const ARRIVE_X = 44;
-const PATCH_Y = 63;
 /** The line by the hull brightens over this long before something reaches it. */
 const LINE_GLOW_MS = 400;
 /** The motor boat crosses far out over this long; its wake's lines start rolling in this long after it shows. */
@@ -271,13 +270,13 @@ export function feluccaWindSkinFor(tuning: FeluccaTuning): CueTapSkin<FeluccaPar
           if (b) {
             const crossing = (ms - fake.boat.start) / BOAT_CROSS_MS;
             b.style.opacity = crossing >= 0 && crossing <= 1 ? "1" : "0";
-            b.style.left = `${92 - 70 * clamp01(crossing)}%`;
+            b.style.left = `${96 - 36 * clamp01(crossing)}%`;
           }
           const w = wake.current;
           if (w) {
             const rolling = (ms - (fake.boat.start + WAKE_FROM_MS)) / (fake.boat.wake - fake.boat.start - WAKE_FROM_MS);
             w.style.opacity = rolling >= 0 && rolling < 1.25 ? `${1 - clamp01((rolling - 1) * 4)}` : "0";
-            w.style.transform = `translateY(${clamp01(rolling) * 480}%)`;
+            w.style.transform = `translateY(${clamp01(rolling) * 220}%)`;
           }
           if (!rocked && ms >= fake.boat.wake) {
             rocked = true;
