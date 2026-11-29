@@ -313,8 +313,6 @@ const balloonFieldFor = (tuning: BalloonTuning) => function BalloonField({ param
         {leavingRound !== null && scene(leavingRound, true)}
         {scene(round, false)}
       </div>
-      <span className="mg-balloon-spotting-rope mg-balloon-spotting-rope-left" aria-hidden="true" />
-      <span className="mg-balloon-spotting-rope mg-balloon-spotting-rope-right" aria-hidden="true" />
       <span className="mg-balloon-spotting-basket" aria-hidden="true" />
     </div>
   );

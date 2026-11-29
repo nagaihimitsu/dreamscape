@@ -49,7 +49,6 @@
   --balloon-spotting-wicker-ground: #7a5a3c;
   --balloon-spotting-wicker-ground-2: #5b4129;
   --balloon-spotting-wicker-line: rgba(30, 20, 12, 0.5);
-  --balloon-spotting-rope-line: #8c8478;
 }
 .mg-balloon-spotting { position: absolute; inset: 0; overflow: hidden; container-type: size; background: var(--balloon-spotting-soil-ground); }
 /* The view down past the rim: the ground of the round on show (and the one before it, drifting away). */
@@ -68,11 +67,11 @@
 .mg-balloon-spotting-crop-0 { fill: var(--balloon-spotting-crop-ground); }
 .mg-balloon-spotting-crop-1 { fill: var(--balloon-spotting-crop-ground-2); }
 .mg-balloon-spotting-crop-2 { fill: var(--balloon-spotting-crop-ground-3); }
-.mg-balloon-spotting-canal { fill: none; stroke: var(--balloon-spotting-canal-line); stroke-width: 1.6; }
-.mg-balloon-spotting-track { fill: none; stroke: var(--balloon-spotting-track-line); stroke-width: 1.4; }
+.mg-balloon-spotting-canal { fill: none; stroke: var(--balloon-spotting-canal-line); stroke-width: 7; vector-effect: non-scaling-stroke; }
+.mg-balloon-spotting-track { fill: none; stroke: var(--balloon-spotting-track-line); stroke-width: 5; vector-effect: non-scaling-stroke; }
 .mg-balloon-spotting-sand { fill: var(--balloon-spotting-sand-ground); }
 .mg-balloon-spotting-cliff { fill: var(--balloon-spotting-cliff-ground); }
-.mg-balloon-spotting-strata { fill: none; stroke: var(--balloon-spotting-strata-line); stroke-width: 0.6; }
+.mg-balloon-spotting-strata { fill: none; stroke: var(--balloon-spotting-strata-line); stroke-width: 2; vector-effect: non-scaling-stroke; }
 /* The practice: the morning haze below, four balloons in it. */
 .mg-balloon-spotting-haze { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, var(--balloon-spotting-haze-ground), var(--balloon-spotting-haze-ground-2)); }
 /* A thing below: a button the size of a thumb or more (17% of the view's width, 44px at the least). */
@@ -144,7 +143,7 @@
 .mg-balloon-spotting-spot[data-ring="wrong"] .mg-balloon-spotting-figure { opacity: var(--ds-opacity-soft); }
 .mg-balloon-spotting-spot[data-ring="found"] .mg-balloon-spotting-ring { border: var(--ds-edge-heavy) solid var(--ds-game-mark); box-shadow: 0 0 0 var(--ds-edge-thin) var(--ds-shade), 0 0 12px var(--ds-game-mark); }
 .mg-balloon-spotting-spot[data-ring="pointed"] .mg-balloon-spotting-ring { border: var(--ds-edge-heavy) dotted var(--ds-game-mark); box-shadow: 0 0 0 var(--ds-edge-thin) var(--ds-shade); }
-/* The basket's rim across the bottom (wicker), and two of its ropes going up out of the view. */
+/* The basket's rim across the bottom (wicker). */
 .mg-balloon-spotting-basket {
   position: absolute;
   inset: auto 0 0;
@@ -156,6 +155,3 @@
     linear-gradient(to bottom, var(--balloon-spotting-wicker-ground), var(--balloon-spotting-wicker-ground-2));
   box-shadow: 0 -2px 6px var(--balloon-spotting-shadow-ground);
 }
-.mg-balloon-spotting-rope { position: absolute; bottom: 12%; width: 0; height: 100%; border-left: var(--ds-edge-thick) solid var(--balloon-spotting-rope-line); pointer-events: none; }
-.mg-balloon-spotting-rope-left { left: 3%; rotate: 6deg; transform-origin: 0 100%; }
-.mg-balloon-spotting-rope-right { right: 3%; rotate: -6deg; transform-origin: 0 100%; }
