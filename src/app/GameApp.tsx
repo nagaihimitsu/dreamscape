@@ -427,12 +427,15 @@ export function GameApp({
   })();
   // Which of the line's cards is large under the window (2026-11-28 user decision): the first, then, after its reading
   // time, the second, the first folding into a tab at the lower right (LineCards.tsx).
-  const [cardTurn, setCardTurn] = useState<{ key: string; current: number }>({ key: "", current: 0 });
+  // A flick on the large card turns to the other one (2026-11-29 user decision); from then on the line's cards wait for
+  // the player (`byHand`), and the reading time turns them no more.
+  const [cardTurn, setCardTurn] = useState<{ key: string; current: number; byHand?: boolean }>({ key: "", current: 0 });
   const currentCard = cardTurn.key === lineCardsKey ? cardTurn.current : 0;
   useEffect(() => {
     if (lineCards.length < 2) return;
     const key = lineCardsKey;
-    const timer = window.setTimeout(() => setCardTurn({ key, current: 1 }), cardReadingMs(lineCards[0]));
+    const timer = window.setTimeout(() => setCardTurn((turn) => (turn.key === key && turn.byHand ? turn : { key, current: 1 })),
+      cardReadingMs(lineCards[0]));
     return () => window.clearTimeout(timer);
   }, [lineCards, lineCardsKey]);
   // The entry a card or a tab opened larger (LineEntryDialog), over the line, which waits under it.
@@ -440,6 +443,7 @@ export function GameApp({
   const lineCardsCue = useMemo<LineCardsCue>(() => ({
     cards: lineCards,
     current: currentCard,
+    onTurn: (next) => setCardTurn({ key: lineCardsKey, current: next, byHand: true }),
     mentions: mentionsKey ? mentionsKey.split(" ").map((key) => {
       const [kind, id] = key.split(":");
       return { kind: kind as LineCard["kind"], id };
@@ -449,7 +453,7 @@ export function GameApp({
       // A term opened here is seen: 旅の図鑑's 「NEW」 and its dot are for what has not been looked at.
       if (card.kind === "term") setSeenMarks((marks) => marks && markSeen(marks, "glossary", [card.id]));
     },
-  }), [lineCards, currentCard, mentionsKey]);
+  }), [lineCards, lineCardsKey, currentCard, mentionsKey]);
   // Each line's cards ring once as they show (card_new with a term, else local_word; not on a quiet line, nor during
   // 高速送り: playCue).
   const cardsRungFor = useRef<object | null>(null);
