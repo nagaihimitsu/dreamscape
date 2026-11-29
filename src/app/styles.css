@@ -1524,11 +1524,12 @@ dialog.modal[open]::backdrop {
 img { -webkit-user-drag: none; }
 /* Words for screen readers only (2026-11-29: one way to hide them): .sr-only, and the words a part hides in one place
    of its own (the header's keys' words (2026-11-29 user decision: the marks alone), a case's clue kinds, the shop's quiet
-   way in until it has the focus). */
+   way in and a card's quiet 「行く」「待つ」「休む」 in the row until they have the focus). */
 .sr-only,
 .hud-tool-word,
 .journey-hud .held-items-word,
 .case-notebook .notebook-clue .clue-kind,
+.place-card .place-card-go.is-quiet:not(:focus),
 .shop-card .shop-enter.is-quiet:not(:focus) {
   position: absolute;
   width: 1px;
