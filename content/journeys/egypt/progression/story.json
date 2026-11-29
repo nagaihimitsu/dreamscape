@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "flags": [
+    {
+      "id": "eg_luxor_yusuf_returned",
+      "noteJa": "ルクソールのフィナーレで、ユースフが一時間たたずに祖母のところへ走って戻った（いつも立つ。エピローグで読む）"
+    },
+    {
+      "id": "eg_luxor_let_edmund_write",
+      "noteJa": "北行きの列車を待つホームで、主人公が「いい話になるなら」と、エドマンドに二人の絵はがきの話を書かせた（彼女は嫌だと言った）。タハリールの推理クイズで、彼女が自分から消してと頼む"
+    },
+    {
+      "id": "eg_luxor_train_quarrel",
+      "noteJa": "北行きの列車を待つホームで、エドマンドへの答え方で二人がぶつかった（書かせた・主人公が代わりに断った）。カイロへ戻った朝の仲直りで読む"
+    }
+  ],
+  "people": [
+    {
+      "id": "eg_yusuf",
+      "cityId": "luxor",
+      "nameJa": "ユースフ",
+      "callJa": "御者",
+      "titleJa": "馬車の御者",
+      "descriptionJa": "ルクソール駅前の馬車の御者。馬の名前はカーター。約束を重ねてしまう。"
+    },
+    {
+      "id": "eg_zaynab",
+      "cityId": "luxor",
+      "nameJa": "ザイナブ",
+      "titleJa": "ユースフの祖母",
+      "descriptionJa": "西の岸に住む、口の悪い祖母。神殿のことは、全部知っている。"
+    },
+    {
+      "id": "eg_samir",
+      "cityId": "cairo",
+      "nameJa": "サミール",
+      "titleJa": "寝台車の乗務員",
+      "descriptionJa": "カイロとルクソールを結ぶ寝台車の乗務員。遅れの言い訳がうまい。"
+    },
+    {
+      "id": "eg_edmund",
+      "cityId": "cairo",
+      "nameJa": "エドマンド",
+      "titleJa": "イギリスの作家",
+      "descriptionJa": "『ツタンカーメンの呪い』の新しい本を書いている作家。最後の章が書けない。"
+    }
+  ]
+}

@@ -119,6 +119,18 @@
       "captionJa": "ルクソール ／ ルクソールの宿",
       "fallback": "neutral"
     },
+    "eg_bg_luxor_station": {
+      "nameJa": "ルクソール駅",
+      "captionJa": "ルクソール ／ ルクソール駅",
+      "fallback": "neutral",
+      "placeJa": "ルクソール駅"
+    },
+    "eg_bg_luxor_ferry": {
+      "nameJa": "ナイルの渡し船",
+      "captionJa": "ルクソール ／ ナイルの渡し船",
+      "fallback": "neutral",
+      "placeJa": "ナイルの渡し船"
+    },
     "eg_bg_luxor_karnak": {
       "nameJa": "カルナック神殿",
       "captionJa": "ルクソール ／ カルナック神殿",
