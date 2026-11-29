@@ -29,7 +29,7 @@
 // `npm test`, `npm run verify` and `npm run test:walk`: the fixed run. DREAMSCAPE_WALK_SEEDS (comma-separated) and
 // DREAMSCAPE_WALK_STEPS (steps per seed) widen it.
 import { screenFor } from "../../src/domain/screen";
-import { itemUsableIn } from "../../src/domain/item-cities";
+import { itemHeldIn } from "../../src/domain/item-cities";
 import { usableMoney } from "../../src/domain/reservations";
 import { momentQuizBattle } from "../../src/content/scene-schemas";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -298,7 +298,7 @@ function walk(seed: number, total: number) {
       fail(step, `a scene run once started again: ${met.encounterId}`);
     // A held item is this city's or carried through the journey from a city it has done (the item design §2.8).
     for (const [itemId, status] of Object.entries(changed.inventory))
-      if (status === "held" && !itemUsableIn(changed, itemId, changed.currentCityId)) fail(step, `an item of another city is held: ${itemId}`);
+      if (status === "held" && !itemHeldIn(changed, itemId, changed.currentCityId)) fail(step, `an item of another city is held: ${itemId}`);
     const storage = run(step, "opening the journey's storage", () => journeyStorage(base, journeyId));
     // saveGame validates the state (validateGameState) and refuses a revision that did not increase.
     // (No expected previous snapshot: one tab, so the other-tab check would only repeat a validation.)

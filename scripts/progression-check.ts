@@ -380,7 +380,8 @@ function judgeLeaf(content: ProgressionContent, city: City, now: ProgressionSnap
 /** A fact of the city (reachable here) or of another city (fixed in an exact snapshot; earlier: unknown, later: false otherwise). */
 function fact(content: ProgressionContent, city: City, now: ProgressionSnapshot, factCity: string | undefined, isNow: boolean, reachable: boolean): Truth {
   if (factCity === city.id || factCity === undefined) return { canTrue: isNow || reachable, canFalse: !isNow };
-  if (now.exact) return { canTrue: isNow, canFalse: !isNow };
+  // The other city of a round trip is not over in an exact snapshot: the party may still go there (its records may come).
+  if (now.exact) return { canTrue: isNow || roundTripPartner(content, city.id) === factCity, canFalse: !isNow };
   return { canTrue: cameBefore(content, factCity, city) || isNow, canFalse: !isNow };
 }
 
