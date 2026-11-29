@@ -24,9 +24,9 @@ const STAMP_WAITS_ON = /^battle:/u;
  *   ride's or night's art, packing or title card covers it; it takes nothing, and one covered after it began is not replayed;
  * - the packing of a departure, which GameApp shows in place of the screen (the next city's arrival waits for it);
  * - the credit roll when the journey ended (and again from 旅の記録: `openEndRoll`);
- * - the recap card, armed when the game opens on a save (`resumed`: not a new game, not Debug) or by `restart(true)` after
- *   「ロード」, shown when that screen is free time or the night screen (`screen`, GameApp's screen key) until 「閉じる」 or
- *   another screen.
+ * - the recap, armed when the game opens on a save (`resumed`: not a new game, not Debug) or by `restart(true)` after
+ *   「ロード」, shown over the whole screen under the header when that screen is free time or the night screen (`screen`,
+ *   GameApp's screen key) until a tap on it or another screen.
  */
 export function useJourneyMoments({ game, screen, resumed, reduceMotion, effectPlaying, learnedWords = NO_WORDS }: {
   game: GameState | null;
@@ -111,8 +111,9 @@ export function useJourneyMoments({ game, screen, resumed, reduceMotion, effectP
     titleHolding: !!titleCard,
     /** The packing, shown in place of the screen (null when none). */
     packingScene: packing && <PackingScene packing={packing} reduceMotion={reduceMotion} onEnd={() => setPacking(null)} />,
-    /** The recap card, at the top of <main> (null when none). */
-    recapCard: recap && game && <ResumeRecapCard recap={recap} heroineName={game.heroineName} onClose={() => setRecapScreen(null)} />,
+    /** The recap, over the screen under the header (null when none). */
+    recapCard: recap && game && <ResumeRecapCard recap={recap} cityId={game.currentCityId} heroineName={game.heroineName} reduceMotion={reduceMotion}
+      onClose={() => setRecapScreen(null)} />,
     /** The recap card's picture while it shows (≡メニュー's 「画面の出典」 lists a credited one: GameApp's creditPhotos). */
     recapPicture: recap?.photo ?? null,
     /** The title card (or its waiting mark), the stamp and the credit roll, after the screens. */
