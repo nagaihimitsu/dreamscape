@@ -32,10 +32,13 @@ INCLUDE modules.ink
 電話を切ると、二人を上から下まで眺め、ぱっと顔を明るくした。
 # speaker: gt_jagdeep
 # unnamed
+# voice: gt_agra_date_chini_rauza_jagdeep_009
 お願いがある。カップルが橋の渋滞で遅れてる
 # speaker: gt_jagdeep # unnamed
+# voice: gt_agra_date_chini_rauza_jagdeep_010
 光を決めたいのに、立つ人がいない
 # speaker: gt_jagdeep # unnamed
+# voice: gt_agra_date_chini_rauza_jagdeep_011
 ……二人とも、身長がちょうどいい。代役をやってくれないか
 # speaker: gt_jagdeep
 # cutin: name

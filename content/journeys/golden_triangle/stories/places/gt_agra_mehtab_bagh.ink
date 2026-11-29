@@ -39,8 +39,10 @@ INCLUDE modules.ink
 一人足りない。入って。どっちでもいい。……ううん、やっぱり、投げられる方
 # speaker: gt_sonia
 # cutin: name
+# voice: gt_agra_date_mehtab_bagh_sonia_010
 ソニア、十二歳。この空き地のキャプテン。ルールは三つ
 # speaker: gt_sonia
+# voice: gt_agra_date_mehtab_bagh_sonia_011
 川まで飛ばしたら六点。ただし、自分で拾いに行くこと。庭の塀を越えたら、アウト
 # speaker: narrator
 # photo: gt_album_a112 # photo_caption: 空き地のキャプテン、ソニア # photo_with: gt_sonia

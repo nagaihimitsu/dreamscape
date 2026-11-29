@@ -118,8 +118,10 @@ INCLUDE modules.ink
 カムラはペンのふたを閉め、二人を順に見た。それから、デリーの路地で初めて会ったときと同じ言い方をした。
 # speaker: enemy
 # photo: gt_album_j135 # photo_caption: 「あんたは黙らないこと」 # photo_with: gt_kamla
+# voice: gt_jaipur_epilogue_kamla_011
 あんたの連れ、相変わらず黙ってるね。いい男は黙ってるもんだ
 # speaker: enemy
+# voice: gt_jaipur_epilogue_kamla_012
 ……でも、あんたは黙らないこと。わたしみたいに、六十年も待たないこと
 {
 - ending_reached:

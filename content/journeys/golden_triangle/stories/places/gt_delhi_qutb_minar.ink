@@ -152,8 +152,10 @@ INCLUDE modules.ink
 # speaker: narrator
 ラームキシャンはしばらく黙り、ボールペンを胸ポケットに戻した。
 # speaker: enemy
+# voice: gt_delhi_main_qutb_minar_battle_ramkishan_022
 娘には、魔法じゃないと教えました。九歳のときに
 # speaker: enemy
+# voice: gt_delhi_main_qutb_minar_battle_ramkishan_023
 そしたら先月、あの子が泣きながら電話してきたんです。『パパ、抱いてきて』って
 # speaker: enemy
 # voice: gt_delhi_main_qutb_minar_battle_ramkishan_013
