@@ -1523,8 +1523,10 @@ dialog.modal[open]::backdrop {
 /* No picture is dragged out of the game (main.tsx's dragstart does it in the other browsers; 2026-11-29). */
 img { -webkit-user-drag: none; }
 /* Words for screen readers only (2026-11-29: one way to hide them): .sr-only, and the words a part hides in one place
-   of its own (the header's 「服」 and bag words, a case's clue kinds, the shop's quiet way in until it has the focus). */
+   of its own (the header's keys' words (2026-11-29 user decision: the marks alone), a case's clue kinds, the shop's quiet
+   way in until it has the focus). */
 .sr-only,
+.hud-tool-word,
 .journey-hud .held-items-word,
 .case-notebook .notebook-clue .clue-kind,
 .shop-card .shop-enter.is-quiet:not(:focus) {

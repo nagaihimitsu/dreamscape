@@ -157,7 +157,6 @@
   filter: var(--ds-glass-mark-shadow);
 }
 .hud-actions :is(.hud-tool, .held-item-button, .hud-outfits-button):hover { background: var(--ds-glass-mark-hover); }
-.hud-tool-word,
 .journey-hud .held-item-button[aria-expanded="true"],
 .journey-hud .hud-outfits-button[aria-expanded="true"],
 .hud-tool[aria-expanded="true"] { background: var(--ds-glass-mark-on); }
