@@ -11,6 +11,7 @@ import { UnavailableJourney } from "../features/journey/UnavailableJourney";
 import { JourneySelection, type SelectorFocus } from "../features/journey/JourneySelection";
 import { holdTaps } from "../components/tap-hold";
 import { GameApp } from "./GameApp";
+import { loadPlayScreens, PlayScreensGate } from "./play-screens";
 import { JourneyContentGate } from "./JourneyContentGate";
 import { loadJourneyContent } from "../content";
 import { browserKeyedStorage, browserStorage, type AppProps} from "./app-storage";
@@ -62,10 +63,13 @@ export default function App(props: AppProps = {}) {
   // A playable journey's content starts loading at once, while the lock is checked (JourneyContentGate waits for it).
   const playable = !props.debug && journey?.status === "available";
   useEffect(() => {
-    if (playable) loadJourneyContent(journeyId).catch(() => undefined);
+    if (playable) {
+      loadJourneyContent(journeyId).catch(() => undefined);
+      loadPlayScreens().catch(() => undefined);
+    }
   }, [playable, journeyId]);
   // Debug supplies an isolated, pre-populated game; do not alter its storage.
-  if (props.debug) return <GameApp {...props} />;
+  if (props.debug) return <PlayScreensGate><GameApp {...props} /></PlayScreensGate>;
   const lockNotice = journeyLockNotice(lockStatus);
   if (lockNotice) return <JourneyLockScreen journeyName={journey?.nameJa ?? "旅行編"} notice={lockNotice} onRetry={retryLock}
     selector={<JourneySelection value={journeyId} onChange={switchJourney} restoreFocus={restoreSelectorFocus}

@@ -42,15 +42,11 @@ import { journeyAmbiencePlay, useSceneAmbience } from "../audio/ambience";
 import { sceneAmbience } from "../audio/scene-ambience";
 import { useReadLines } from "../components/useReadLines";
 import { useMeasuredHeight } from "../components/useMeasuredHeight";
-import { RomanceScene } from "../features/romance/RomanceScene";
 import { MiniGameProvider } from "../minigames/host/MiniGameProvider";
-import { BattleScreen } from "../features/battle/BattleScreen";
-import { TourismScreen } from "../features/tourism/TourismScreen";
 import { useLearning } from "../features/learning/useLearning";
 import { ENGLISH_NOTE_SHOWN, NOTE_PAGE_NAMES, NoteDialog, noteName } from "./NoteDialog";
 import { useLocalWords } from "../features/learning/useLocalWords";
 import { lineFrameOnScreen } from "../features/learning/local-words";
-import { FreeTimeHub } from "../features/journey/FreeTimeHub";
 import type { SeenCards } from "../features/journey/photo-cards";
 import { nightButtons, NightScreen } from "../features/journey/NightScreen";
 import { PhotoShowContext } from "../components/PhotoShow";
@@ -71,13 +67,11 @@ import { useJourneyMoments } from "./useJourneyMoments";
 import { useItemShowLeave } from "./useItemShowLeave";
 import { JourneyHud } from "./JourneyHud";
 import { hudView } from "./hud-view";
-import { EncounterScreen } from "../features/journey/EncounterScreen";
 import { advanceEncounter, chooseEncounter, answerEncounterQuiz, finishEncounter, proceedFromTourism, continueTourismEncounters, leaveBattleToFreeTime } from "../domain/encounter";
 import { chooseCityEpilogue, epilogueChoiceDisplay } from "../domain/epilogue";
 import { dateChoiceDisplay, type GameState } from "../domain/game";
 import { chooseTourismGuide, guideChoiceDisplay } from "../domain/tourism";
 import { shownSceneChoices } from "./scene-choices";
-import { EpilogueScreen } from "../features/journey/EpilogueScreen";
 import { advanceCityEpilogue, completeArrivalLogo } from "../domain/epilogue";
 import {
   getBattleResultExits,
@@ -107,6 +101,7 @@ import { TitleScreen } from "./TitleScreen";
 import { screenOnShow, storySceneChanged, storySceneOnScreen } from "./story-scene-change";
 import { focusSceneHeading } from "../components/scene-focus";
 import { holdTaps } from "../components/tap-hold";
+import { playScreens } from "./play-screens";
 import { DEBUG_PANEL_SLOT, useDebugMode, useDebugShot, useDebugVoiceRate } from "./debug-mode";
 import { DebugModeSetting } from "./DebugModeSetting";
 import { canReturnToFreeTime, freeTimeReturnState, nextFreeTimeReturn, type FreeTimeReturn } from "./free-time-return";
@@ -189,7 +184,9 @@ export function GameApp({
   const showChangesRef = useRef(showChanges);
   showChangesRef.current = showChanges;
   const [shownChange, setShownChange] = useState<{ scene: string; change: RelationshipChange } | null>(null);
+  const { RomanceScene, BattleScreen, TourismScreen, FreeTimeHub, EncounterScreen, EpilogueScreen } = playScreens();
   useEffect(() => { if (!showChanges) setShownChange(null); }, [showChanges]);
+
   // The travel art of a then: move (set once useTravelEffects is ready below).
   const playMoveRef = useRef<((previous: GameState, next: GameState) => void) | null>(null);
   // The journey's moments a saved change starts (useJourneyMoments, set once it is ready below).
