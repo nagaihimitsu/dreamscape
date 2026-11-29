@@ -33,14 +33,18 @@
   font: inherit;
   text-align: left;
   cursor: pointer;
-  /* A flick sideways turns the card (LineCards.tsx); the page may still scroll up and down under the finger. */
+  /* A flick up, down or sideways turns the card (LineCards.tsx): the finger on it moves no page (the talk never scrolls
+     where a card stands large). */
   position: relative;
-  touch-action: pan-y;
+  touch-action: none;
   animation: ds-drop-in var(--motion-scene) var(--ease-out) both;
 }
-/* Turned by a flick: the other card comes in from the side the finger went to. */
+/* Turned by a flick: the other card comes in from the side the finger went to (from below after a flick up, from above
+   after a flick down). */
 .line-card[data-from="right"] { animation: line-card-from-right var(--motion-scene) var(--ease-out) both; }
 .line-card[data-from="left"] { animation: line-card-from-left var(--motion-scene) var(--ease-out) both; }
+.line-card[data-from="bottom"] { animation: ds-rise-in var(--motion-scene) var(--ease-out) both; }
+.line-card[data-from="top"] { animation: ds-drop-in var(--motion-scene) var(--ease-out) both; }
 @keyframes line-card-from-right {
   from { opacity: 0; transform: translateX(var(--ds-space-8)); }
 }
