@@ -125,7 +125,7 @@ const shown = (played: Played, text: string) => played.lines.some((line) => line
 const delhiStart = () => finishEpisode(newJourney("golden_triangle"), "gt_delhi_main_red_fort");
 
 describe("Golden Triangle inserted scenes (GT-4)", () => {
-  it("places the 18 scenes at their moments, with their sources, flags, items and backgrounds", () => {
+  it("places the 19 scenes at their moments, with their sources, flags, items and backgrounds", () => {
     const own = scenes.filter((scene) => /^places\/gt_(delhi|agra|jaipur)_inserts$/u.test(scene.story.storyId));
     const table = Object.fromEntries(own.map((scene) => [scene.id, [scene.kind, scene.at, scene.priority, scene.sources ?? "listed"]]));
     expect(table).toEqual({
@@ -140,6 +140,7 @@ describe("Golden Triangle inserted scenes (GT-4)", () => {
       gt_delhi_depart_scam_quiz: ["battle", [{ depart: "delhi" }], -2, "listed"],
       gt_delhi_depart_station: ["talk", [{ depart: "delhi" }], -1, "listed"],
       gt_agra_arrive_reel: ["talk", [{ arrive: "agra" }], 1, "none"],
+      gt_agra_depart_last_night: ["talk", [{ depart: "agra" }], -1, "none"],
       gt_jaipur_hotel_mehndi_night: ["talk", [{ hotel: "jaipur_hotel_hub" }], -1, "listed"],
       gt_jaipur_hotel_mehndi_morning: ["talk", [{ hotel: "jaipur_hotel_hub" }], 1, "listed"],
       gt_jaipur_hotel_radish_night: ["talk", [{ hotel: "jaipur_hotel_hub" }], -2, "none"],
