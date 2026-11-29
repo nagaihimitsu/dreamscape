@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "scenes": [
+    {
+      "id": "eg_cairo_hotel_bar",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Dream Stele",
+          "url": "https://en.wikipedia.org/wiki/Dream_Stele",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "トトメス4世が大スフィンクスの前足の間に立てた碑。王子トトメスが真昼にスフィンクスの影で眠ると、神が父のように語りかけ、王国を与えると言い、聖所の砂が迫っているので望むことをしにこちらを向け、と頼んだ。碑の文は割れていて、およそ半分が失われている。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Curse of the pharaohs",
+          "url": "https://en.wikipedia.org/wiki/Curse_of_the_pharaohs",
+          "checkedAt": "2026-11-29",
+          "claimType": "legend",
+          "claimJa": "ツタンカーメンの墓を開けた人々に死が続いた、という「呪い」の話は、言い伝え・新聞が広めた話として語られる（作家の本の売り文句として言わせ、事実としては言わない）。"
+        }
+      ]
+    },
+    {
+      "id": "eg_cairo_hotel_morning_greeting",
+      "sources": [
+        {
+          "publisher": "Wiktionary",
+          "title": "صباح الخير",
+          "url": "https://en.wiktionary.org/wiki/%D8%B5%D8%A8%D8%A7%D8%AD_%D8%A7%D9%84%D8%AE%D9%8A%D8%B1",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ṣabāḥ al-ḵayr は「おはよう」。その返事は ṣabāḥ an-nūr（字義は「光の朝」）。カタカナの読み（サバーフ・イル＝ヘール／サバーフ・インヌール）はエジプトの発音として広く書かれる形で、方言の辞書では確かめていない。"
+        }
+      ]
+    },
+    {
+      "id": "eg_cairo_depart_first",
+      "sources": [
+        {
+          "publisher": "The Man in Seat 61",
+          "title": "Cairo to Luxor & Aswan by sleeper train",
+          "url": "https://www.seat61.com/cairo-to-luxor-and-aswan-by-sleeper-train.htm",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "2023年から Abela Trains が寝台列車を運営する。南行きの寝台はカイロの上エジプト駅（バシュティール）とギザから乗り、ラムセス駅からはもう出ない。2段の寝台の個室で、夕食と朝食がつく。外国人の片道は Elite の2人で1室 $125・1人で1室 $170、standard の2人で1室 $110・1人で1室 $150。電子の切符をメールで受け取る。遅れることがある。"
+        },
+        {
+          "publisher": "The Man in Seat 61",
+          "title": "Train travel in Egypt",
+          "url": "https://www.seat61.com/Egypt.htm",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "Talgo はカイロ〜ルクソール〜アスワンの夜行の座席の列車（2030列車はカイロ・ラムセスを出て、上エジプト駅・ギザに停まる）。カイロ→ルクソールの外国人の片道は Talgo の2等 $75。Abela の寝台列車は新しい上エジプト駅を使い、ラムセス駅からはもう出ない。"
+        }
+      ]
+    },
+    {
+      "id": "eg_cairo_depart_again",
+      "sources": [
+        {
+          "publisher": "The Man in Seat 61",
+          "title": "Cairo to Luxor & Aswan by sleeper train",
+          "url": "https://www.seat61.com/cairo-to-luxor-and-aswan-by-sleeper-train.htm",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "2023年から Abela Trains が寝台列車を運営する。南行きの寝台はカイロの上エジプト駅（バシュティール）とギザから乗り、ラムセス駅からはもう出ない。2段の寝台の個室で、夕食と朝食がつく。外国人の片道は Elite の2人で1室 $125・1人で1室 $170、standard の2人で1室 $110・1人で1室 $150。電子の切符をメールで受け取る。遅れることがある。"
+        },
+        {
+          "publisher": "The Man in Seat 61",
+          "title": "Train travel in Egypt",
+          "url": "https://www.seat61.com/Egypt.htm",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "Talgo はカイロ〜ルクソール〜アスワンの夜行の座席の列車（2030列車はカイロ・ラムセスを出て、上エジプト駅・ギザに停まる）。カイロ→ルクソールの外国人の片道は Talgo の2等 $75。Abela の寝台列車は新しい上エジプト駅を使い、ラムセス駅からはもう出ない。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "eg_cairo_postcard_dream_stele",
+      "cityId": "cairo",
+      "nameJa": "夢の碑文の絵はがき",
+      "descriptionJa": "カイロの宿の忘れ物の引き出しにあった、古い絵はがき。表は、砂から顔を出したスフィンクス。",
+      "linesJa": [
+        "裏に、誰かの鉛筆の英語：The sands of the Sanctuary, upon which I am, have reached me; turn to me in order to do what I desire.",
+        "（わたしのいる聖所の砂が、わたしに迫っている。わたしの望むことをしに、こちらを向け）",
+        "その下は、余白。",
+        {
+          "textJa": "余白に、彼女の字で、続きが書いてある。",
+          "when": {
+            "flag": "eg_cairo_wrote_stele"
+          }
+        }
+      ],
+      "carry": "journey"
+    },
+    {
+      "id": "eg_cairo_ticket_stub",
+      "cityId": "cairo",
+      "nameJa": "厚紙の古い切符",
+      "descriptionJa": "上エジプト駅のホームで、元駅員のムスタファが記念にくれた、昔の厚紙の切符。鋏の穴がひとつ。もう、どの改札も通れない。",
+      "linesJa": [
+        "ルクソール行き。",
+        "鋏の穴が、ひとつ。"
+      ],
+      "carry": "journey"
+    }
+  ],
+  "encounters": []
+}

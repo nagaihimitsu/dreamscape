@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "flags": [
+    {
+      "id": "eg_cairo_train_class_elite",
+      "noteJa": "カイロの出発で、南行きの寝台列車の新しく直した車両（Elite）の二人で一部屋を選んで払った（行き来するたびに立つ。北行きの列車の場面・SNS が読む）"
+    },
+    {
+      "id": "eg_cairo_train_class_standard",
+      "noteJa": "カイロの出発で、南行きの寝台列車の車両（standard）の二人で一部屋を選んで払った"
+    },
+    {
+      "id": "eg_cairo_train_class_single",
+      "noteJa": "カイロの出発で、南行きの寝台列車の一人ずつ一部屋を選んで払った"
+    },
+    {
+      "id": "eg_cairo_train_class_seat",
+      "noteJa": "カイロの出発で、南行きの夜行の座席の列車を選んだ（払った席か、ナビールが押さえておいた席）"
+    },
+    {
+      "id": "eg_cairo_nabil_seats",
+      "noteJa": "カイロの出発で、どの運賃も払えず、ナビールが宿の名前で押さえておいた夜行の座席に払わずに乗った（「いつか、どなたかの忘れ物を届けて」）"
+    },
+    {
+      "id": "eg_cairo_slept_after_deferral",
+      "noteJa": "ギザの告白のデートで「待って」と言われた後、カイロの宿で一度眠った朝（彼女の返事のデート eg_cairo_date_answer が読む）"
+    },
+    {
+      "id": "eg_cairo_wrote_stele",
+      "noteJa": "絵はがきの余白に、彼女が続きを書いた。ギザの告白のデートで立つ（返事にかかわらず。ギザの担当）。告白のデートをしなかったときは、カイロのエピローグで受付の台で書いて立つ。エピローグ・絵はがきの持ち物の行が読む"
+    },
+    {
+      "id": "eg_cairo_wrote_at_desk",
+      "noteJa": "告白のデートで書かなかったので、カイロのエピローグで、受付の台で絵はがきの余白に書いた（告白ではない。エピローグの終わり方と、保留の後の朝の場面が読む）"
+    },
+    {
+      "id": "eg_luxor_train_quarrel",
+      "noteJa": "北行きの寝台列車で、作家に二人の話を書かせるかで言い合いになった（ルクソールの担当の eg_luxor_depart.ink が立てる。カイロへ戻った朝の仲直り eg_cairo_return_makeup が読む）"
+    },
+    {
+      "id": "eg_luxor_let_edmund_write",
+      "noteJa": "北行きの寝台列車で、主人公が「いい話になるなら」と作家に書かせようとした（ルクソールの担当が立てる。タハリールの推理クイズ・カイロへ戻った朝の仲直りが読む）"
+    }
+  ],
+  "people": [
+    {
+      "id": "eg_nabil",
+      "cityId": "cairo",
+      "nameJa": "ナビール",
+      "titleJa": "カイロの宿の受付係",
+      "descriptionJa": "カイロの宿の受付に四十年立つ人。紙の台帳と、忘れ物の引き出しを守っている。もうすぐ、この台を降りる。"
+    },
+    {
+      "id": "eg_edmund",
+      "cityId": "cairo",
+      "nameJa": "エドマンド",
+      "callJa": "白髪まじりの男",
+      "titleJa": "イギリスの作家",
+      "descriptionJa": "カイロの宿のバーで、『ツタンカーメンの呪い』の新しい本の、最後の章を書きあぐねていた作家。書いた行より、消した線のほうが多い。"
+    },
+    {
+      "id": "eg_mustafa",
+      "cityId": "cairo",
+      "nameJa": "ムスタファ",
+      "callJa": "制服の老人",
+      "titleJa": "元ラムセス駅の駅員",
+      "descriptionJa": "ラムセス駅に四十二年勤めた元駅員。南行きの夜行列車を、新しい上エジプト駅のホームから見送っている。"
+    },
+    {
+      "id": "eg_samir",
+      "cityId": "cairo",
+      "nameJa": "サミール",
+      "titleJa": "寝台車の乗務員",
+      "descriptionJa": "カイロとルクソールを行き来する寝台車の乗務員。ノックは二回。三回のときは、急ぎの用。"
+    }
+  ]
+}
