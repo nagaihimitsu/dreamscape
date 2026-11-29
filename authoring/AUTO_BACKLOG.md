@@ -120,6 +120,8 @@ Claude Code に、確認を挟まずに改善を続けさせるときの一覧�
 
 ## ユーザーに見てもらう
 
+- 隠したままの英語ノート（`ENGLISH_NOTE_SHOWN=false`、`EnglishReview.tsx` 約400行と `word-book.ts` など）を消すか。docs/02 に「英語ノートを戻さないと決めたときに外せるもの」とあり、戻すかはユーザーが決める。
+- 制作中の旅行編の「旅の準備を保存する」（`PreparingJourney.tsx`。遊べない旅行編で名前だけ先に保存できる）をやめ、「公開をお待ちください」だけの画面（`UnavailableJourney.tsx`）にまとめるか。おすすめはまとめる。
 - E2E は手で動かすだけ（`.github/workflows/e2e.yml`）。gate・debug・prod は直した（「済み」）。webkit の段は、この作業環境に WebKit がないので流していない（ほかの段は直した）。
 
 ## 記録
