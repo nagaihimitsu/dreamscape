@@ -1,7 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { journeyContentLoaded, loadJourneyContent } from "../content";
 import { JourneySelection, type SelectorFocus } from "../features/journey/JourneySelection";
-import { loadPlayScreens, playScreensLoaded } from "./play-screens";
+import { loadPlayScreens, playScreens, playScreensLoaded, type PlayScreens } from "./play-screens";
 
 /**
  * Shows `children` (the journey's game: its title, or its save as it was) once the journey's content is loaded
@@ -12,16 +11,16 @@ import { loadPlayScreens, playScreensLoaded } from "./play-screens";
  * App keys it by the journey, so a switch starts it again.
  */
 export function JourneyContentGate({ journeyId, onSwitchJourney, selectorFocus, children }: {
-  journeyId: string; onSwitchJourney: (id: string) => void; selectorFocus: SelectorFocus; children: ReactNode;
+  journeyId: string; onSwitchJourney: (id: string) => void; selectorFocus: SelectorFocus; children: (screens: PlayScreens) => ReactNode;
 }) {
-  const [status, setStatus] = useState<"loading" | "ready" | "failed">(() => journeyContentLoaded(journeyId) && playScreensLoaded() ? "ready" : "loading");
+  const [status, setStatus] = useState<"loading" | "ready" | "failed">(() => playScreensLoaded() && playScreens().content.journeyContentLoaded(journeyId) ? "ready" : "loading");
   useEffect(() => {
     if (status !== "loading") return;
     let current = true;
-    Promise.all([loadJourneyContent(journeyId), loadPlayScreens()]).then(() => { if (current) setStatus("ready"); }, () => { if (current) setStatus("failed"); });
+    loadPlayScreens().then((screens) => screens.content.loadJourneyContent(journeyId)).then(() => { if (current) setStatus("ready"); }, () => { if (current) setStatus("failed"); });
     return () => { current = false; };
   }, [journeyId, status]);
-  if (status === "ready") return children;
+  if (status === "ready") return children(playScreens());
   return <div className="app-shell"><main id="main"><section className="paper intro">
     <JourneySelection value={journeyId} onChange={onSwitchJourney} restoreFocus={selectorFocus.restoreFocus}
       onFocusRestored={status === "loading" ? undefined : selectorFocus.onFocusRestored} />

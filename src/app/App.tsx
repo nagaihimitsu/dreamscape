@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { defaultJourneyId, firstJourneyId, getJourney, journeys } from "../content/journeys";
 import { journeyStorage, type SaveSlot } from "../persistence/journey-storage";
-import { readLastSlot, rememberSlot } from "./save-slots";
+import { readLastSlot, rememberSlot } from "./last-slot";
 import { readLastJourney, readRecentJourneys, rememberJourney, titleJourneyId } from "./last-journey";
 import { readKeptJourneys } from "../offline/kept-journeys";
 import { useJourneyLock } from "../persistence/useJourneyLock";
@@ -10,10 +10,8 @@ import { focusIsLost, focusQuietly } from "../components/scene-focus";
 import { UnavailableJourney } from "../features/journey/UnavailableJourney";
 import { JourneySelection, type SelectorFocus } from "../features/journey/JourneySelection";
 import { holdTaps } from "../components/tap-hold";
-import { GameApp } from "./GameApp";
 import { loadPlayScreens, PlayScreensGate } from "./play-screens";
 import { JourneyContentGate } from "./JourneyContentGate";
-import { loadJourneyContent } from "../content";
 import { browserKeyedStorage, browserStorage, type AppProps} from "./app-storage";
 
 export default function App(props: AppProps = {}) {
@@ -63,13 +61,10 @@ export default function App(props: AppProps = {}) {
   // A playable journey's content starts loading at once, while the lock is checked (JourneyContentGate waits for it).
   const playable = !props.debug && journey?.status === "available";
   useEffect(() => {
-    if (playable) {
-      loadJourneyContent(journeyId).catch(() => undefined);
-      loadPlayScreens().catch(() => undefined);
-    }
+    if (playable) loadPlayScreens().then((screens) => screens.content.loadJourneyContent(journeyId)).catch(() => undefined);
   }, [playable, journeyId]);
   // Debug supplies an isolated, pre-populated game; do not alter its storage.
-  if (props.debug) return <PlayScreensGate><GameApp {...props} /></PlayScreensGate>;
+  if (props.debug) return <PlayScreensGate>{({ GameApp }) => <GameApp {...props} />}</PlayScreensGate>;
   const lockNotice = journeyLockNotice(lockStatus);
   if (lockNotice) return <JourneyLockScreen journeyName={journey?.nameJa ?? "旅行編"} notice={lockNotice} onRetry={retryLock}
     selector={<JourneySelection value={journeyId} onChange={switchJourney} restoreFocus={restoreSelectorFocus}
@@ -78,8 +73,8 @@ export default function App(props: AppProps = {}) {
   // 「古い保存データの整理」 reads the browser's own storage; a page given another storage has none.
   const oldDataStorage = props.storage ? undefined : browserKeyedStorage;
   return <JourneyContentGate key={journeyId} journeyId={journeyId} onSwitchJourney={switchJourney} selectorFocus={selectorFocus}>
-    <GameApp key={saveSlot} {...props} storage={scopedStorage} journeyId={journeyId} onSwitchJourney={switchJourney} selectorFocus={selectorFocus}
-      oldDataStorage={oldDataStorage} saves={{ journeyId, slot: saveSlot, base: baseStorage, onSwitch: switchSlot }} />
+    {({ GameApp }) => <GameApp key={saveSlot} {...props} storage={scopedStorage} journeyId={journeyId} onSwitchJourney={switchJourney}
+      selectorFocus={selectorFocus} oldDataStorage={oldDataStorage} saves={{ journeyId, slot: saveSlot, base: baseStorage, onSwitch: switchSlot }} />}
   </JourneyContentGate>;
 }
 

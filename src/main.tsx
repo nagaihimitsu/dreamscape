@@ -3,7 +3,6 @@ import ReactDOM from "react-dom/client";
 import App from "./app/App";
 import { browserStorage } from "./app/app-storage";
 import { readDebugMode } from "./app/debug-mode";
-import { loadAllJourneyContent } from "./content";
 import { registerServiceWorker } from "./app/service-worker";
 import "./app/styles.css";
 
@@ -12,6 +11,7 @@ import "./app/styles.css";
 // when opened: lazy chunks the title page does not load (scripts/check-dist.ts). They open any
 // journey's scenes, so every journey's content is loaded first (a production build loads a journey's
 // part only when it opens; src/content/index.ts).
+const loadAllJourneyContent = () => import("./content").then((content) => content.loadAllJourneyContent());
 const CharacterPreview = React.lazy(() => loadAllJourneyContent().then(() => import("./dev/CharacterPreview")));
 const DebugMode = React.lazy(() => loadAllJourneyContent().then(() => import("./dev/DebugMode")));
 // The development server always offers Debug; a production build only on a device whose
