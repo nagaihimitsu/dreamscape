@@ -51,6 +51,8 @@ export function saveToAnotherSlot(from: StorageLike & { removeItem(key: string):
     if (memory === null) target.removeItem(MEMORY_KEY);
     else target.setItem(MEMORY_KEY, memory);
   } catch {
+    // The slot's former 旅の思い出 belonged to the journey just written over: it does not stay beside this play's save.
+    try { target.removeItem(MEMORY_KEY); } catch { /* the notice says the copy failed */ }
     return { ok: false, message: "セーブは保存しましたが、旅の思い出を写せませんでした。空き容量やブラウザの保存設定を確認してください。" };
   }
   return { ok: true };
