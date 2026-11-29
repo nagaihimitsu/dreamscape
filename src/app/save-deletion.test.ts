@@ -5,7 +5,7 @@ import { deleteSaveData, LEARNING_KEY, loadGame, SAVE_KEY, saveGame } from "../p
 import { journeyStorage } from "../persistence/journey-storage";
 import { checkDeleteRequest } from "./save-deletion";
 
-const staleTab = "別の画面でセーブが更新されています。ページを読み込み直してからやり直してください。";
+const staleTab = "別のタブでセーブが更新されています。ページを読み込み直してからやり直してください。";
 const unconfirmed = "保存データを確認できません。ページを読み込み直してからやり直してください。";
 
 /** One browser's localStorage, shared by every tab, seen through Milan's journey slot. */

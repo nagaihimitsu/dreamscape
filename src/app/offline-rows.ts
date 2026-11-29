@@ -242,7 +242,7 @@ export function keepConfirm(snapshot: OfflineSnapshot, catalog: readonly Offline
 
 /** Before a journey is removed ("all": everything, for a store this version cannot read): what goes, what stays, how to get it back. */
 export function removeConfirm(snapshot: OfflineSnapshot, catalog: readonly OfflineJourney[], target: string | "all"): OfflineConfirm {
-  const answers = { fine: `${SAVES_STAY_JA}消えません。`, cancel: "消さずに戻る", action: "端末から消す", danger: true };
+  const answers = { fine: `${SAVES_STAY_JA}消えません。`, cancel: "消去せず戻る", action: "端末から消す", danger: true };
   if (target === "all") {
     return {
       title: "端末に入れたオフライン用のファイルを、すべて消しますか？",

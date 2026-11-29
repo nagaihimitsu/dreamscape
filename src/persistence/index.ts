@@ -144,7 +144,7 @@ export function saveGame(
       return {
         ok: false,
         message:
-          "別の画面でセーブが更新されています。上書きせずに保護しました。ロードして最新の場面から再開してください。",
+          "別のタブでセーブが更新されています。上書きせずに保護しました。ロードして最新の場面から再開してください。",
       };
     }
     storage.setItem(SAVE_KEY, raw);
@@ -170,7 +170,7 @@ export function replaceWithNewJourney(storage: StorageLike, next: GameState, exp
     if (saved.status === "invalid") return { ok: false, message: "読み込めないセーブを保護するため、上書きしませんでした。" };
     const current = saved.status === "loaded" ? serialize(saved.state) : null;
     if (current !== (expectedPrevious === null ? null : serialize(expectedPrevious)))
-      return { ok: false, message: "別の画面でセーブが更新されています。上書きせずに保護しました。ロードして最新の場面から再開してください。" };
+      return { ok: false, message: "別のタブでセーブが更新されています。上書きせずに保護しました。ロードして最新の場面から再開してください。" };
     storage.setItem(SAVE_KEY, serialize(next));
     return { ok: true };
   } catch {
@@ -204,7 +204,7 @@ export function keepJourneyMemory(storage: StorageLike, finished: GameState, exp
   try {
     if (!belongsToSlot(storage, finished.currentCityId)) return { ok: false, message: wrongJourneyMessage };
     if (!writeIfUnchanged(storage, MEMORY_KEY, expectedRaw, serialize(finished)))
-      return { ok: false, message: "別の画面で旅の思い出が更新されています。ページを読み込み直してからやり直してください。" };
+      return { ok: false, message: "別のタブで旅の思い出が更新されています。ページを読み込み直してからやり直してください。" };
     return { ok: true };
   } catch {
     return { ok: false, message: "旅の思い出を保存できませんでした。空き容量やブラウザの保存設定を確認して、もう一度お試しください。" };
@@ -245,7 +245,7 @@ export function backupAndCreate(
     const current = loadGame(storage);
     if (current.status === "invalid" && current.kind === "journey") return { ok: false, message: wrongJourneyMessage };
     if (expectedOriginal !== undefined && original !== expectedOriginal)
-      return { ok: false, message: "別の画面でセーブが更新されています。ページを読み込み直してからやり直してください。" };
+      return { ok: false, message: "別のタブでセーブが更新されています。ページを読み込み直してからやり直してください。" };
     if (original !== null) {
       const prefix = `${BACKUP_PREFIX}${Date.now()}`;
       let key = prefix;
@@ -254,7 +254,7 @@ export function backupAndCreate(
       storage.setItem(key, original);
     }
     if (!writeIfUnchanged(storage, SAVE_KEY, original, replacement))
-      return { ok: false, message: "別の画面でセーブが更新されています。上書きせずに保護しました。" };
+      return { ok: false, message: "別のタブでセーブが更新されています。上書きせずに保護しました。" };
     return { ok: true };
   } catch {
     return {
@@ -285,7 +285,7 @@ export function deleteSaveData(
       return {
         ok: false,
         message:
-          "別の画面で保存データが更新されました。ページを読み込み直してからやり直してください。",
+          "別のタブで保存データが更新されました。ページを読み込み直してからやり直してください。",
       };
     const current = loadGame(storage);
     if (current.status === "invalid" && current.kind === "journey") return { ok: false, message: wrongJourneyMessage };

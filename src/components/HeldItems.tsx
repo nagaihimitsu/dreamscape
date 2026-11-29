@@ -3,6 +3,7 @@ import { DEFAULT_ITEM_ICON } from "../content/code-images";
 import { DismissLayer } from "./DismissLayer";
 import { NewDot, Sparkle, SPARKLE_MS, useCuePlaying } from "./fx";
 import { Icon } from "./icons";
+import { CloseButton } from "./Modal";
 import "./held-items.css";
 import { MOTION } from "./motion";
 import { focusQuietly } from "./scene-focus";
@@ -148,10 +149,10 @@ export function HeldItems({ items, gained, spent, newIds = [], onOpen, onSeen }:
           <div className="held-item-detail-heading">
             <strong id={`${id}-name`}>{single ? single.name : `所持品（${items.length}個）`}</strong>
             {single && isNew(single) && <NewTag />}
-            <button type="button" className="modal-close held-item-close" aria-label={single ? "アイテムの詳細を閉じる" : "所持品を閉じる"} onClick={() => {
+            <CloseButton className="held-item-close" label={single ? "アイテムの詳細を閉じる" : "所持品を閉じる"} onClose={() => {
               setOpen(false);
               buttonRef.current && focusQuietly(buttonRef.current);
-            }}><Icon name="close" />閉じる</button>
+            }} />
           </div>
           {single
             ? <><p>{single.description}</p><ItemLines item={single} /></>

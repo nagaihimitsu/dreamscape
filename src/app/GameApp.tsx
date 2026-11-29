@@ -667,7 +667,7 @@ export function GameApp({
             onAdvance={() =>
               commit((state) => advanceCityEpilogue(state, game.revision))
             }
-            choices={shownSceneChoices(game.activeEpilogue.frame.choices, (index) => epilogueChoiceDisplay(game, index))}
+            choices={shownSceneChoices(game.activeEpilogue.frame.choices, (index) => epilogueChoiceDisplay(game, index), learning.data.alwaysTranslate)}
             onChoose={(index) => commit((state) => chooseCityEpilogue(state, index, game.revision, nextRomanceRoll))}
           />
         ) : game.activeTourism ? (
@@ -685,7 +685,7 @@ export function GameApp({
             onReplayGuide={() =>
               commit((state) => replayTourismGuide(state, game.revision))
             }
-            guideChoices={shownSceneChoices(game.activeTourism.frame?.choices ?? [], (index) => guideChoiceDisplay(game, index))}
+            guideChoices={shownSceneChoices(game.activeTourism.frame?.choices ?? [], (index) => guideChoiceDisplay(game, index), learning.data.alwaysTranslate)}
             onChooseGuide={(index) => commit((state) => chooseTourismGuide(state, index, game.revision, nextRomanceRoll))}
             onDiscover={(id) =>
               game.discoveredClueIds.includes(id) ||
@@ -718,7 +718,7 @@ export function GameApp({
               commit((state) => advanceBattle(state, game.revision))
             }
             choices={shownSceneChoices(game.activeBattle.phase === "dialogue" ? game.activeBattle.frame?.choices.filter((choice) => !choice.call) ?? [] : [],
-              (index) => battleChoiceDisplay(game, index))}
+              (index) => battleChoiceDisplay(game, index), learning.data.alwaysTranslate)}
             onChoose={(index) => commit((state) => chooseBattle(state, index, game.revision, nextRomanceRoll))}
             onAnswer={(id) =>
               commit((state) => answerBattle(state, id, game.revision))

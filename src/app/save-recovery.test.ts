@@ -9,7 +9,7 @@ import { journeyStorage } from "../persistence/journey-storage";
 import { titleSaveActions, writeExplicitSave, writeNewGame } from "./save-recovery";
 
 const SLOT = "dreamscape.journey.milano.save.v1";
-const staleTab = "別の画面でセーブが更新されています。ページを読み込み直してからやり直してください。";
+const staleTab = "別のタブでセーブが更新されています。ページを読み込み直してからやり直してください。";
 
 /** One browser's localStorage, shared by every tab, seen through Milan's journey slot. */
 function browser(entries: Record<string, string> = {}) {
@@ -162,7 +162,7 @@ describe("starting and saving over a readable slot", () => {
     // This tab played further (a higher revision) but last saw `mine`.
     const further = { ...mine, revision: mine.revision + 2 };
     const result = writeExplicitSave(slot, further, { savedGame: mine, protectedOriginal: null });
-    expect(result).toEqual({ ok: false, message: "別の画面でセーブが更新されています。上書きせずに保護しました。ロードして最新の場面から再開してください。" });
+    expect(result).toEqual({ ok: false, message: "別のタブでセーブが更新されています。上書きせずに保護しました。ロードして最新の場面から再開してください。" });
     expect(loadGame(slot)).toEqual({ status: "loaded", state: theirs });
   });
 

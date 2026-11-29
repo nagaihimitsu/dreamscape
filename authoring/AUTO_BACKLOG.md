@@ -51,6 +51,9 @@ Claude Code に、確認を挟まずに改善を続けさせるときの一覧�
 
 ## 済み
 
+- 言葉をそろえた：別のタブのことを「別の画面で」と「別のタブで」の2通りで書いていたのを「別のタブで」に（保存・表示設定・英語ノートの知らせ）、オフラインの取りやめ「消さずに戻る」を docs/14 の例と同じ「消去せず戻る」に。「ホテルに戻って休む」は 2026-11-11 のユーザー判断の言葉なので残した。
+- 閉じるボタンを1つの部品 `CloseButton`（`Modal.tsx`）にまとめ、ダイアログ・所持品・服の3か所で使う。所持品と服の「閉じる」は二度押しの2回目を止めていなかった（すぐ下の ≡メニューが開きうる）。
+- クイズの会話・観光案内・エピローグの選択肢の訳が「常に日本語訳を表示する」を無視していた（`SceneChoices` が自分で開閉を持っていた）。設定がオンなら開いた形で出す（`shownSceneChoices` の `alwaysTranslate`）。
 - 使われていない関数・値・型を消した（約100個、約300行）。消したテストだけが読んでいたミニゲームの値（`*_FIELD_POINTS`・時刻の定数）、`json-schemas`・`relationship-change`・`scenario-builders`・`map-focus` の関数など。あわせて、使われなくなった import と内部の値、`scripts/city-bundle-test-helpers.ts` を消した。
 - コメントと資料に残っていた昔の色の言い方を今に合わせた（羊皮紙・紺・金・セピア → ガラス・灰色・白。`Modal.tsx`・`name-band.ts`・`ItemShow.tsx`・`fx.tsx`・`QuizChoices.tsx`・`answer-beat.ts`・`line-stage.css`・`FreeTimeBackdrop.tsx`、docs/02 の旅の跡、docs/14 の Web フォント〈Klee One〉）。
 - インド編の「旅の風景」の名札のまま人が話しているかもしれない行（前に8件）を探し直した。今は1件だけで、名刺に書かれた文を地の文で引く所（`gt_agra_hotel_hub.ink:44`）なので、直すものはなかった。
