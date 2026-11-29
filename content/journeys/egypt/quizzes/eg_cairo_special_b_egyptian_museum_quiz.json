@@ -277,7 +277,7 @@
           "url": "https://en.wikipedia.org/wiki/Curse_of_the_pharaohs",
           "checkedAt": "2026-11-29",
           "claimType": "documented_fact",
-          "claimJa": "「Despite popular misconceptions, no curse was found inscribed in the Pharaoh's tomb.」"
+          "claimJa": "ファラオの墓に呪いの文が刻まれていたというのは誤解だとする記述（原文「Despite popular misconceptions, no curse was found inscribed in the Pharaoh's tomb.」）。"
         }
       ],
       "difficulty": "easy",
@@ -531,7 +531,7 @@
             },
             {
               "word": "dozen",
-              "meaning": "12"
+              "meaning": "1ダース（12個）"
             },
             {
               "word": "remaining",
