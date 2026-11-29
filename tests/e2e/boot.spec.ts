@@ -25,16 +25,10 @@ test("the title screen opens every registered journey without writing a save, an
     const entry = catalog.journeys.find((item) => item.id === journey.id)!;
     expect(journey.name).toBe(`${entry.nameJa}${entry.status === "preparing" ? "（準備中）" : ""}`);
     if (entry.status === "preparing") {
-      // An unfinished journey cannot be played yet. With an initial state
-      // (manifest initialState) it can store names for later; without one,
-      // as a journey fresh from `npm run journey:new`, it is read-only.
-      await expect(page.getByText("この旅行編は制作中です。", { exact: false })).toBeVisible();
+      // An unfinished journey cannot be played yet: it only says so (2026-11-29: no names stored for later).
+      await expect(page.getByRole("status")).toHaveText("この旅行編は制作中です。公開をお待ちください。");
       await expect(ops.startButton(page)).toHaveCount(0);
-      if (entry.initialState) await expect(page.getByRole("button", { name: "旅の準備を保存する" })).toBeVisible();
-      else {
-        await expect(page.getByRole("status")).toHaveText("この旅行編は制作中です。公開をお待ちください。");
-        await expect(page.getByRole("button")).toHaveCount(0);
-      }
+      await expect(page.getByRole("button")).toHaveCount(0);
     } else {
       await expect(ops.startButton(page)).toBeVisible();
       // A title without a save offers the normal start (not a start that backs up a save).

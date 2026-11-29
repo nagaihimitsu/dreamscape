@@ -7,16 +7,13 @@ import { readKeptJourneys } from "../offline/kept-journeys";
 import { useJourneyLock } from "../persistence/useJourneyLock";
 import { journeyLockNotice, needsJourneyLock, type JourneyLockNotice } from "../persistence/journey-lock";
 import { focusIsLost, focusQuietly } from "../components/scene-focus";
-import { loadJourneyDraft, promoteJourneyDraft } from "../persistence/journey-preparation";
-import { PreparingJourney } from "../features/journey/PreparingJourney";
 import { UnavailableJourney } from "../features/journey/UnavailableJourney";
 import { JourneySelection, type SelectorFocus } from "../features/journey/JourneySelection";
 import { holdTaps } from "../components/tap-hold";
 import { GameApp } from "./GameApp";
 import { JourneyContentGate } from "./JourneyContentGate";
 import { loadJourneyContent } from "../content";
-import type { KeyedStorage } from "../persistence/old-data";
-import { browserKeyedStorage, browserStorage, type AppProps, type SaveSlots } from "./app-storage";
+import { browserKeyedStorage, browserStorage, type AppProps} from "./app-storage";
 
 export default function App(props: AppProps = {}) {
   const baseStorage = props.storage ?? browserStorage;
@@ -73,19 +70,12 @@ export default function App(props: AppProps = {}) {
   if (lockNotice) return <JourneyLockScreen journeyName={journey?.nameJa ?? "旅行編"} notice={lockNotice} onRetry={retryLock}
     selector={<JourneySelection value={journeyId} onChange={switchJourney} restoreFocus={restoreSelectorFocus}
       onFocusRestored={lockStatus === "loading" ? undefined : selectorFocusRestored} />} />;
-  if (journey?.status === "preparing") {
-    return journey.initialState
-      ? <PreparingJourney key={journeyId} journey={journey} storage={scopedStorage} onSwitchJourney={switchJourney} selectorFocus={selectorFocus} />
-      : <UnavailableJourney journey={journey} onSwitchJourney={switchJourney} selectorFocus={selectorFocus} />;
-  }
+  if (journey?.status === "preparing") return <UnavailableJourney journey={journey} onSwitchJourney={switchJourney} selectorFocus={selectorFocus} />;
   // 「古い保存データの整理」 reads the browser's own storage; a page given another storage has none.
   const oldDataStorage = props.storage ? undefined : browserKeyedStorage;
   return <JourneyContentGate key={journeyId} journeyId={journeyId} onSwitchJourney={switchJourney} selectorFocus={selectorFocus}>
-    {journey?.initialState
-      ? <PlayableJourney key={saveSlot} {...props} storage={scopedStorage} journeyId={journeyId} onSwitchJourney={switchJourney} selectorFocus={selectorFocus}
-        oldDataStorage={oldDataStorage} saves={{ journeyId, slot: saveSlot, base: baseStorage, onSwitch: switchSlot }} />
-      : <GameApp key={saveSlot} {...props} storage={scopedStorage} journeyId={journeyId} onSwitchJourney={switchJourney} selectorFocus={selectorFocus}
-        oldDataStorage={oldDataStorage} saves={{ journeyId, slot: saveSlot, base: baseStorage, onSwitch: switchSlot }} />}
+    <GameApp key={saveSlot} {...props} storage={scopedStorage} journeyId={journeyId} onSwitchJourney={switchJourney} selectorFocus={selectorFocus}
+      oldDataStorage={oldDataStorage} saves={{ journeyId, slot: saveSlot, base: baseStorage, onSwitch: switchSlot }} />
   </JourneyContentGate>;
 }
 
@@ -108,24 +98,5 @@ function JourneyLockScreen({ journeyName, notice, selector, onRetry }: {
     <h1 ref={heading} tabIndex={-1}>{journeyName}</h1>
     <p role={notice.role}>{notice.message}</p>
     {notice.retry && <button type="button" className="secondary" onClick={onRetry}>もう一度試す</button>}
-  </section></main></div>;
-}
-
-function PlayableJourney(props: AppProps & { storage: typeof browserStorage; journeyId: string; onSwitchJourney: (id: string) => void; selectorFocus: SelectorFocus;
-  oldDataStorage?: KeyedStorage; saves: SaveSlots }) {
-  const [status, setStatus] = useState<"loading" | "ready" | string>("loading");
-  useEffect(() => {
-    // A preparing journey kept one save, so a draft of its preparation can only be in slot 1.
-    if (props.saves.slot !== 1) { setStatus("ready"); return; }
-    const draft = loadJourneyDraft(props.storage);
-    if (draft.status !== "loaded") { setStatus("ready"); return; }
-    const result = promoteJourneyDraft(props.storage, draft.raw);
-    setStatus(result.ok ? "ready" : result.message);
-  }, [props.storage, props.saves.slot]);
-  if (status === "ready") return <GameApp {...props} />;
-  return <div className="app-shell"><main id="main"><section className="paper intro">
-    <JourneySelection value={props.journeyId} onChange={props.onSwitchJourney} restoreFocus={props.selectorFocus.restoreFocus}
-      onFocusRestored={status === "loading" ? undefined : props.selectorFocus.onFocusRestored} />
-    <p role={status === "loading" ? "status" : "alert"}>{status === "loading" ? "保存データを確認しています。" : status}</p>
   </section></main></div>;
 }
