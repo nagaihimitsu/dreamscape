@@ -43,7 +43,8 @@ export function ClueImage({ clue }: { clue: TourismClue }) {
       data-testid={`clue-image-${clue.id}`}
     >
       <title id={`clue-image-title-${clue.id}`}>
-        {asset.altJa}{region ? ` 注目する範囲：${clue.titleJa}` : ""}
+        {/* One string: React leaves a <title> of several children empty. */}
+        {`${asset.altJa}${region ? ` 注目する範囲：${clue.titleJa}` : ""}`}
       </title>
       <image
         href={served(asset.path)}
