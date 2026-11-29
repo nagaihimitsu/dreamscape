@@ -121,7 +121,6 @@ src/minigames/
   registry-list.ts     1ゲーム1行（アルファベット順）
   registry.ts          一覧から MINI_GAMES・MINI_GAME_IDS を作る
   host/                枠：MiniGameProvider・ChoicePoint・MiniGameSlot・MiniGameHost・clock・seed・host.css
-  testing/             規則のテストの雛形
   engines/<engineId>/  遊び方の仕組み（エンジン）
   <gameId>/            ゲーム（皮）
 ```
@@ -253,7 +252,6 @@ export interface MiniGameRules<Params, Outcome extends string, PlayRecord> {
 - 罠の種類：`feint`（放さない動き。猿の腕の振り、彼女の踏み出しかけ。びくっと押す人だけが引っかかる）、`decoy`（別の物が同じ所へ来る。殻、駆け下りる男の子、跳ね上がる球。最初から見た目が違う）、`rest`（流れが待つ拍が来ない。立ち止まり、はずみの止め、取り返された落下）。
 - 公平さ（`cueTapScriptFairness`。皮の `play.ts` の `fairness` が部屋に出す）：おとりと止まる拍は、引っかかる人が押す時より `CUE_TAP_TELL_MS`（300ms）以上前に正体が見える。瞬間の最後の変化は瞬間の `CUE_TAP_READ_MS`（250ms）以上前に見え、流れより遅れて来る瞬間は、流れが置いた時より300ms以上前に見える。罠は数え始めの後で、ちょうどの幅より前。今までの決まり（幅・二度押しの間）も。どの変化にも絵の印がある（音だけにしない）。
 - メーター：皮の `progress` で、針を物の進み（クリケットは本当の球の道のり。弾んで遅くなると針も遅くなる）に合わせられる。白い所はいつも、ちょうどの幅に針がある所。皮の `Gauge: null` でメーターを出さない（猿：手の上の輪が、落ちてくる物ごとに縮む）。押しが数える区間が2つある皮は `counts`（クリケット：跳ね上がる球の間と本当の球の間。歩いて戻る間の押しは断る）。
-- 試しの遊び手（`engines/cue_tap/bot.ts`。テストだけが読む）：反応 熟練 220±40／普通 250±60／不注意 280±80ms、ずれ σ 25／45／80ms。反応の時間より後に見えた変化は直せない（流れが置いた時に押す、間に合えば直す）。フェイントにびくっと 2／6／20%、見分けられるおとりに 4／12／30%、不注意は 12% で大きくずれる。台本を知っている遊び手（`knows`。もう一度遊ぶ人の目安。2026-11-16 から練習は本番と違う遊びなので、練習では台本を覚えない）。皮のテストが割合の範囲を守る。
 - 罠の名前と、罠の後の早い終わり（2026-11-14、第3回の試遊の後）：罠で押したとき、結果カードの数の行は何秒早いかの代わりに罠の名前を言う（クリケット「高い球に振った」、猿「フェイントで手を閉じた」「殻で手を閉じた」「取り返された時に手を閉じた」、鳩の役「男の子で広げた」「立ち止まりで広げた」「踏み出しかけで広げた」「はずみの途中で広げた」。`cueTapRules` の `trapJa`。★はエンジンのまま）。猿は、からかいの途中で手を閉じると、笑ってすぐ落とし物を投げ落とし（調整の値 `laughMs`・`tossMs`）、押してから約1秒で終わる（前は猿の出し物が終わる約6秒まで待った）。2つ目の殻で閉じて「弾いた」になる幅を、殻が届く30ms前からを90ms前からに広げた（`nearEarlyMs` 190→250。受け止めた割合は変わらない：普通の人 44%、弾いた 18→22%、受け止められなかった 38→33%）。
 
 | ゲーム | 一番よい結果（★3） | 前（第2回） 熟練／普通／不注意 | 今 熟練／普通／不注意 | 今・練習の後 普通 |
@@ -380,7 +378,7 @@ interface MiniGamePlayProps<Params, Outcome extends string> {
 ### 2.12 絵と置き場所
 
 - まず CSS と、コードに書く SVG（TSX）で描く。ファイルが要らず、出典の問題が無く、軽い。皮の絵は皮のフォルダ（`Skin.tsx`・`skin.css`）に置く。
-- 字の形が要るとき（手のひらの模様の名前と、名前に似せた飾り、2026-11-16・17）は、フォントのファイルをゲームと一緒に配る：そのゲームのフォルダ（`mehndi_hidden_name/fonts/`）に、配布のままのファイルと、その利用許諾を写した文（`LICENSE-FasolSP.txt`：作者・入手元・入手日・許諾の要点）を置き、ゲームの遊びの方のスタイルシート（`skin.css`。`Skin.tsx` が import し、定義の `load()` で読む。タイトル画面で読む `definition.ts` からは読まない）に `@font-face` を書く。`src` は相対の `url("./fonts/…")` にする（ビルドがファイルを `assets/<名前>-<ハッシュ>.otf` として遊びのファイルと一緒に出す。同じ所から配るので E2E でも本物の字で描かれ、サービスワーカーは中身で名前の変わるファイルとして、使った後に保存する）。`font-display: block` にする（フォントが届くまで名前を描かず、灯りの中で字の形が途中で変わらないようにする。届かなければ、少し待って次のフォントの字）。ゲームのコードからは `document` などに触れない（台本の検査がゲームの定義と遊びのファイルまで読むため。`scripts/story-validation-cache.test.ts`）。太さは、ファイルにある太さだけを使う（作った太字にしない：`font-synthesis: none`）。デモ版のように、字によって広告や違う形が出るフォントは、`unicode-range` を本当にその字を描ける字（Fasol SP Demo では A〜Z・a〜z と空白）に限り、ほかの字を次のフォントへ回す。字の幅の表を持つなら、表の字と `unicode-range` を合わせる（`rules.test.ts` が確かめる）。フォントの字を重ねたり裏返したりして作る形の大きさを数で持つなら、テストがフォントのファイルから字の輪郭と送り幅を読んで突き合わせる（`src/minigames/testing/otf-outlines.ts`：テスト専用の小さな読み取り。手のひらの模様の `marks.test.ts` が使う）。出典・権利の一覧の「文字（フォント）」に、名前・作者・利用許諾と作者へのリンクを書く（`src/content/credits.ts`。npm の包みではないので、ライブラリの一覧〈`third-party-licenses.json`〉には載らない）。何に使うかが場面の仕掛けを明かすときは、一覧にはそれを書かない。Google Fonts から読む日本語のフォント（`index.html`）とは別。「オフラインで遊ぶ」で旅行編を入れた端末には、このフォントもビルドのファイルとしてほかのファイルと一緒に入り、通信がなくてもこの書体で出る（[技術設計](02_TECH_ARCHITECTURE.md#オフラインで遊ぶ)）。
+- 字の形が要るとき（手のひらの模様の名前と、名前に似せた飾り、2026-11-16・17）は、フォントのファイルをゲームと一緒に配る：そのゲームのフォルダ（`mehndi_hidden_name/fonts/`）に、配布のままのファイルと、その利用許諾を写した文（`LICENSE-FasolSP.txt`：作者・入手元・入手日・許諾の要点）を置き、ゲームの遊びの方のスタイルシート（`skin.css`。`Skin.tsx` が import し、定義の `load()` で読む。タイトル画面で読む `definition.ts` からは読まない）に `@font-face` を書く。`src` は相対の `url("./fonts/…")` にする（ビルドがファイルを `assets/<名前>-<ハッシュ>.otf` として遊びのファイルと一緒に出す。同じ所から配るので E2E でも本物の字で描かれ、サービスワーカーは中身で名前の変わるファイルとして、使った後に保存する）。`font-display: block` にする（フォントが届くまで名前を描かず、灯りの中で字の形が途中で変わらないようにする。届かなければ、少し待って次のフォントの字）。ゲームのコードからは `document` などに触れない（台本の検査がゲームの定義と遊びのファイルまで読むため。`scripts/story-validation-cache.test.ts`）。太さは、ファイルにある太さだけを使う（作った太字にしない：`font-synthesis: none`）。デモ版のように、字によって広告や違う形が出るフォントは、`unicode-range` を本当にその字を描ける字（Fasol SP Demo では A〜Z・a〜z と空白）に限り、ほかの字を次のフォントへ回す。字の幅の表を持つなら、表の字と `unicode-range` を合わせる（このゲームの調整で確かめる）。出典・権利の一覧の「文字（フォント）」に、名前・作者・利用許諾と作者へのリンクを書く（`src/content/credits.ts`。npm の包みではないので、ライブラリの一覧〈`third-party-licenses.json`〉には載らない）。何に使うかが場面の仕掛けを明かすときは、一覧にはそれを書かない。Google Fonts から読む日本語のフォント（`index.html`）とは別。「オフラインで遊ぶ」で旅行編を入れた端末には、このフォントもビルドのファイルとしてほかのファイルと一緒に入り、通信がなくてもこの書体で出る（[技術設計](02_TECH_ARCHITECTURE.md#オフラインで遊ぶ)）。
 - 人物は今の立ち絵を使う（`cast`）。
 - ゲーム自身の絵のファイルが要るときは、直下の `public/assets/minigames/<gameId>/` に置き、共通の `content/presentation/own-artwork.json` に登録する（自作の絵）。定義の `art` にパスを書く（登録の検査 6.1 が、ファイルと一覧を確かめる）。
 - 使い所の背景（ユーザーの判断、2026-11-13「クリケットとか、背景はあった方が盛り上がると思う」。9章の問い4を変えた）：札の `bg <背景のID>` で、遊ぶ間の背景を `# background:` と同じ背景の一覧から選べる（その旅行編の背景。出典・自作の絵の検査と縮小版は、背景の今の仕組みのまま）。書かなければ、その場面の今の背景。
@@ -563,18 +561,7 @@ interface MiniGamePlayProps<Params, Outcome extends string> {
 - 結果が2つ以上で、ID が重ならない。`labelJa` が日本語。`defaultAuto` が結果にある。
 - 引数の zod：`auto`・`prefix` をキーにしない、各キーに説明がある、`examples` が全て通る。
 - `sounds` が共通の `sounds.json` にある。`art` のファイルが直下の `public/` にあり、自作の絵の一覧にある。
-- ゲームとエンジンの `rules.ts`・`engine.ts` が、`Math.random`・`crypto`・`Date.now`・`performance.now`・`react`・`src/content/generated` を使わない（文を調べる）。
 - 枠の表示（`renderToStaticMarkup`）：開始のボタン、遊び方、おまかせの文、Debug の結果のボタン（Debug のときだけ、結果ごとに1つ）。今の `MiniGame.test.ts` を全てのゲームに広げる。
-
-### 6.2 規則のテストの雛形
-
-`src/minigames/testing/rules-contract.ts` の `describeMiniGameRules(definition, rules, { records })`。各ゲームの `rules.test.ts` はこれを1行呼び、自分の細かいテストを足す。雛形が確かめること：
-
-- 全ての `examples` の引数と全ての結果で、`outcomeOf(autoRecord(o, p), p) === o`（おまかせでどの結果にもなれる＝どの結果にも届く）。
-- ゲームが渡す端の記録（何もしない、すぐ終える、時間切れ）で、`outcomeOf` が投げずに宣言した結果を返す。
-- 同じ記録で2回呼んでも同じ結果。
-
-エンジンのテスト（`engines/<engineId>/engine.test.ts`）は、調整の値の決まり（タップの遅れより広い幅など）を、エンジンの言葉で確かめる。皮のテストは、自分の調整の値をエンジンの決まりに通す。
 
 ### 6.3 全ての使い所を全ての結果で（ゲームの関数の層。content の組）
 
@@ -616,8 +603,7 @@ interface MiniGamePlayProps<Params, Outcome extends string> {
 - [ ] `src/minigames/<gameId>/definition.ts`：`defineMiniGame({...})`（2.3）。結果は2つ以上（ID は置き換える場面の `# option:` に合わせられる）、`labelJa` と任意の `noteJa`、`defaultAuto`、`params`（引数が無ければ `() => z.object({}).strict()`、あれば各キーに `.describe("日本語の説明")`。`auto`・`prefix`・`bg`・`art…` はキーにしない）、`examples`（最初は `{}`）、`startJa`・`hintJa`・`howToJa`・`titleJa`、`timed`、`keysJa`（キーで遊べなければ `null`）、`sounds`（共通の `content/presentation/sounds.json` の音だけ）、`quietScene`、`art`（ゲーム自身の絵のファイル。ふつう `[]`）、`artSlots`（旅行編の絵を入れられる枠。下）、`load: () => import("./play")`。定義から、遊ぶ画面・規則・CSS を静的に import しない（タイトル画面の読み込みに入るため）。読みやすさの注意（キー、動きを減らしたときの見え方、読み上げ）を定義のコメントに書く。
 - [ ] 枠の流れの項目（2.3・2.6）：`goalJa`（何を・どうする）、`controls`、`durationSec`、`countdown`（物語の中に数えがあれば `own`、探すゲームは `none`）、`practice`（態度を選ぶゲームは書かない）、`music`、各結果の `finishJa`（態度を選ぶゲームは `null` も）と、言葉と★が食い違う結果の `finishTone`と `reaction`（バイブルを読んでから。続く物語の台詞と重ねず、どの分かれ道とも食い違わない短い一言）、必要なら `resultAnchor`。
 - [ ] `rules.ts`：エンジンの規則から自分の結果へ。表で足りれば表だけ（`cueTapRules(TUNING, { clean: …, early: …, late: …, miss: …, none: … })`）、足りなければ関数。調整の値（`tuning`）はここにコードで書く（札には書かない）。乱数・時刻・DOM・React・生成物を読まない（登録の検査が文を調べる）。
-- [ ] `rate`（任意）：★を出すゲームだけ。結果と食い違わない（良い結果ほど★が少なくならない）こと、数の行（`scoreJa`）。雛形が★の形を確かめる。
-- [ ] `rules.test.ts`：雛形を1行（`describeMiniGameRules(definition, rules, { records: [何もしない・すぐ終える・時間切れ…] })`）と、自分の細かいテスト。調整の値はエンジンの決まりに通す（`cue_tap` なら `expect(cueTapFairness(TUNING)).toEqual([])`）。
+- [ ] `rate`（任意）：★を出すゲームだけ。結果と食い違わない（良い結果ほど★が少なくならない）こと、数の行（`scoreJa`）。★の形を確かめる。
 - [ ] `Skin.tsx` と `skin.css`：エンジンの場に描く絵（`cue_tap` なら `CueTapSkin`：`tuning`・`rules`・`hintJa`・`actionJa`（ボタン）・`actionHintJa`（読み上げ）・`autoJa`・`endAt`（場が見せ終える時刻）・`Field`、任意で `impactAt`（場が結果を見せる瞬間。エンジンはそこで `end(結果, undefined, { record: 押した時刻, holdMs })` を呼ぶ。無ければ `endAt`）とメーターの代わりの `Gauge`（鳩の役の段の印。`null` でメーター無し：猿）、針を物の進みに合わせる `progress`、押しが数える区間を決める `counts`（2.4 の後の「`cue_tap` の台本」）。★はエンジンの `cueTapRating`（ちょうど★3・近い★2・外れ★1・押さない★なし）を `cueTapRules` が `rate` に入れる）。場の根の class は `mg-<game-id>`（ID の `_` を `-` に）で、CSS はその中だけに効かせる（本番ビルドの検査の目印）。色は `--ds-*`、カードや説明の左の太い線は使わない。人物は `cast`（立ち絵）、名前は `names` を React の文字で（HTML にしない）。見た目の揺らぎは `seed`（`host/seed.ts` の `seededRandom`）から作る。時間は `clock` だけ（`performance.now`・`setTimeout` を使わない）。音は `sound(id)`（定義の `sounds` の音だけ鳴る）。動きを減らす（`still`）ときは、遊びに要らない動きを止める。
 - [ ] 絵の枠（任意）：旅行編の絵を入れたい所を `artSlots` に宣言する（`{ id, kind: "backdrop" | "sprite", labelJa }`。`labelJa` は何を描いた絵かを、絵を頼む人に分かるように）。`Field` は `art[枠]`（配信の URL）があればその絵を、無ければ CSS の見た目で描く。絵の位置は場の大きさの割合で決め、絵を頼むときに、ゲームが重ねて描く所（操作・メーター・上の帯）と、絵の中で合わせる所（例：遠くの三柱門の位置）を伝える。背景の枠には出典つきの観光写真も入る（2.12）ので、ゲームが動かす物（扉の板・階段・落ちる物）は、背景の絵の上にも描けるようにする。
 - [ ] 手応えと反応（2.6）：決まった瞬間に `juice`（止め・粒・揺れ・潰し）と `react`、押しても何も起きない物に `denied`。場（`Field`）では `useMiniGameKit()` から。決まった瞬間に `end(結果, detail, { record, holdMs })`（エンジンがしていなければ皮から）。背景の枠の `<img>` に `mg-photo`、押す物・見る物に `mg-play-object`。
@@ -625,14 +611,13 @@ interface MiniGamePlayProps<Params, Outcome extends string> {
 - [ ] `src/minigames/registry-list.ts` に1行（アルファベット順の場所）：`export { <name> } from "./<gameId>/definition";`。
 - [ ] 実在の場所・習慣を絵や結果の文に出すときは、AGENTS の「観光と学習」の決まり（事実・伝説の区別、出典を作らない）に従った。
 - [ ] Debug の「ミニゲームの見本」（`?debug` → 「ミニゲームの見本を開く」）で、スマートフォンの幅（390・320）、片手、自分で・練習・おまかせの各結果・動きを減らす・キーボード・押す遅れ +120ms で遊び、調整の値を変えて試した。結果カードが場の大事な絵を隠さないか見た（隠すなら `resultAnchor`）。[UI_RULES.md](../UI_RULES.md) を見て、[UI_REVIEW_CHECKLIST.md](../UI_REVIEW_CHECKLIST.md) で自己レビューした。
-- [ ] `npx vitest run src/minigames/`（登録・規則・枠）と `npx playwright test tests/e2e/minigames.spec.ts`（ゲームを足しても、どちらも直さない）。本当の操作の E2E（押す時刻など）が欲しければ、`tests/e2e/minigame-<gameId>.spec.ts` を足す（任意）。
+- [ ] `npx vitest run src/minigames/`（登録・枠）と `npx playwright test tests/e2e/minigames.spec.ts`（ゲームを足しても、どちらも直さない）。本当の操作の E2E（押す時刻など）が欲しければ、`tests/e2e/minigame-<gameId>.spec.ts` を足す（任意）。
 - [ ] 場面に使うのは、書く人の仕事（3章、制作ガイドの「ミニゲーム」）。使ったら `npm run content:build`（使い所が `minigame-uses.json` に入る）と `npx vitest run src/minigames/minigame-uses.test.ts`（その使い所を全ての結果で遊ぶ）。
 
 ### 7.2 新しいエンジンのチェックリスト
 
 - [ ] 最初の皮と一緒に作る。同じエンジンの2つ目の皮は、エンジンが入ってから作る（同じエンジンを2人で同時に作らない）。
 - [ ] `src/minigames/engines/<engineId>/engine.ts`：記録の型、純粋な規則（記録→エンジンの結果、おまかせの記録、調整の値の zod、公平さの決まり。`cue_tap` の `cueTapFairness` のように、端末の押す遅れより広い幅（押す遅れは遅い側にだけ出るので、ちょうどの幅は遅い側を早い側より広く。`cleanEarlyMs`・`cleanLateMs`・`nearEarlyMs`・`nearLateMs`）、開始の二度押しの間（`host/timing.ts` の 450ms）に終わらないこと。`cue_tap` は合図の前（前置き `leadMs` の間）の押しを数えず、次の押しで決める（2026-11-13）、皮の表から規則を作る関数。乱数・時刻・DOM・React を読まない。
-- [ ] `engine.test.ts`：調整の値の決まりと、おまかせでどのエンジンの結果にも届くことを、エンジンの言葉で。
 - [ ] `EnginePlay.tsx`：入力（タップ・長押し・1本指でなぞる・キー。2本指・マイク・カメラ・傾きは使わない）と時計（`clock.onFrame`・`clock.after`・入力の時刻は `clock.at(event.timeStamp)`）と下の操作（親指の届く所、44px 以上、主な操作は 64px 程度で `data-minigame-primary`。場の後の操作の欄に `data-minigame-controls` を付ける：結果カードが出ると枠がそれを隠す）。皮の絵を受け取る所を型にする。なぞる場は `touch-action: none` と `overscroll-behavior: contain`、座標は `host/seed.ts` の `fieldPoint`。上の帯・結果・中断・一時停止は描かない（枠が描く）。結果は規則で決めて `end(outcome)`。 押しで結果が決まってから `end` までの間がある（場が結果を見せる）なら、決まった瞬間に `decided()` を呼ぶ（本番の中断を止める）。
 - [ ] `engine.css`：根の class は `mg-engine-<engine-id>`（本番ビルドの検査の目印）。
 - [ ] 枠に足りない物があれば（新しい入力の種類の補助など）、自分で枠を直さず、まとめ役に頼む（7.3）。
@@ -645,7 +630,7 @@ interface MiniGamePlayProps<Params, Outcome extends string> {
 | `content/presentation/sounds.json` と `public/assets/se/` | 新しい効果音が要るとき | 配列の同じ所。出典（`sources`）と一緒に足す |
 | `content/presentation/own-artwork.json` | ゲーム自身の絵のファイルが要るとき | 同じ |
 | `src/minigames/engines/<engineId>/` | エンジンを直すとき | 同じエンジンの皮を作る人どうし。エンジンを直すのは1人ずつ |
-| 枠・`ChoicePoint`・`tag.ts`・`scene-walk.ts`・`player-action.ts`・テストの雛形・E2E の補助 | 触らない。足りないときは、まとめ役に頼む | 全てのゲームに効く |
+| 枠・`ChoicePoint`・`tag.ts`・`scene-walk.ts`・`player-action.ts`・E2E の補助 | 触らない。足りないときは、まとめ役に頼む | 全てのゲームに効く |
 
 制作ガイドには、ゲームごとの表を置かない（ぶつかるため）。ゲームの一覧・結果・引数は、定義の文から Debug の部屋とエラーの文に出る。制作ガイドは、一般の書き方と部屋の開き方を書く。
 

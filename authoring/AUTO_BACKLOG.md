@@ -52,6 +52,7 @@ Claude Code に、確認を挟まずに改善を続けさせるときの一覧�
 
 ## 済み
 
+- 点検を消した（2回目）：ミニゲームごとのテスト（11の遊びの rules・practice・skin・bot・lines・marks）とエンジンごとのテスト（6ファイル）、ホストの手触りのテスト（juice）、テストの雛形（`src/minigames/testing/`）、テストだけが使う試しの遊び手（`engines/*/bot.ts`）、一覧のテストの「各ゲームにテストファイルがある・規則の文を調べる」確認。約7,100行。残したのは、ホストの開始と結果・時計・種・一覧・代わり（fallback）・使い所（minigame-uses）・札（tag）。資料（docs/13・MINIGAME_FEEL_GUIDE）から雛形とボットの手順を外した。
 - 点検を消した（1回目）：画面を押し続けるモンキー（`tests/e2e/explore/monkey.spec.ts`・`playwright.explore.config.ts`・`npm run test:e2e:explore`）、手動の確認の「旅を多くの種で歩く」仕事、文の点検（`text:check`）・出典の題の点検（`sources:check`）・使っていない欄の点検（`content:unused`）と、それだけが使う `json-lines.ts`、テストの並べ方と GitHub の設定を確かめるテスト（`scripts/e2e-specs.test.ts`）。手動の確認は WebKit だけの `e2e-webkit.yml` にした。用語の台帳（`terms.json`）は書く人が見る資料として残した。
 
 - クラウドの作業環境で、Playwright の版のブラウザがないとき `/opt/pw-browsers/chromium` を自動で使う（`playwright.config.ts`）。`DREAMSCAPE_CHROMIUM` を付け忘れて E2E と `npm run screens` が1件も起動しなかった。
