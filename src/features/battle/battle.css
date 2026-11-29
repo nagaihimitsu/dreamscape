@@ -740,7 +740,6 @@
   color: var(--battle-answer-effect-perfect-title-ink);
   font-family: var(--ds-font-sans);
   font-size: var(--answer-perfect-title-size);
-  font-style: italic;
   line-height: 1;
 }
 .battle-screen .answer-effect-perfect .answer-effect-stamp strong {

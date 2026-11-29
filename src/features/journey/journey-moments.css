@@ -476,7 +476,6 @@ dialog.modal.end-roll[open] { display: flex; flex-direction: column; }
   color: var(--roll-light);
   font-family: var(--ds-font-sans);
   font-size: var(--end-roll-fin-size);
-  font-style: italic;
   letter-spacing: var(--ds-tracking-3);
 }
 .end-roll-last-title { margin: 0; color: var(--roll-muted); font-size: var(--ds-text-small); letter-spacing: var(--ds-tracking-4); overflow-wrap: anywhere; }

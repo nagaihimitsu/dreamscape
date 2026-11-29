@@ -77,17 +77,19 @@ dialog.modal.travel-log {
 .travel-log-grid .is-missed img { filter: grayscale(1); opacity: var(--ds-opacity-dim); }
 .photo-viewer-frame img.is-missed { filter: grayscale(1); }
 .album-meta { font-size: var(--ds-text-small); line-height: var(--ds-leading-body); color: var(--ds-ink-muted); overflow-wrap: anywhere; }
+/* 「‹」「›」 (2026-11-29: one form of turning a page; its name is for screen readers). */
 .album-page-button {
   flex: none;
-  min-width: 88px;
+  min-width: var(--ds-press-small);
   min-height: var(--ds-press-small);
-  padding: var(--ds-space-2) var(--ds-space-4);
+  padding: 0;
   border: var(--ds-edge) solid transparent;
   box-shadow: var(--ds-press-shadow);
   border-radius: var(--ds-radius-pane);
   background: var(--ds-surface);
   color: var(--ds-ink);
-  font-size: var(--ds-text-body);
+  font-size: var(--ds-text-heading);
+  line-height: 1;
 }
 .album-page-button:hover:enabled { background: var(--ds-surface-chosen); }
 .album-page-button:disabled {

@@ -31,7 +31,6 @@
 }
 .debug-voice-rate-value {
   text-align: end;
-  font-variant-numeric: tabular-nums;
 }
 .debug-voice-rate .secondary {
   min-height: var(--ds-press);

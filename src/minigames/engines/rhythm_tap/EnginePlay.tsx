@@ -1,3 +1,4 @@
+import { isPressKey } from "../../../components/press-keys";
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type ComponentType, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
 import type { MiniGamePlayProps, MiniGameRules } from "../../contract";
 import { rhythmTapJudge, rhythmTapOpens, rhythmTapPerfect, type RhythmTapRecord, type RhythmTapSummary, type RhythmTapTuning } from "./engine";
@@ -80,7 +81,7 @@ const LANE_FLASH_MS = 160;
 /** How long the stop button lights when the partner stops. */
 const PARTNER_LIGHT_MS = 1200;
 
-const isTapKey = (event: KeyboardEvent) => event.key === " " || event.key === "Enter";
+const isTapKey = isPressKey;
 const isStopKey = (event: KeyboardEvent) => event.key === "s" || event.key === "S";
 
 /** An open palm (「もう十分」), on the stop button. */

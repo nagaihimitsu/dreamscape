@@ -1,3 +1,4 @@
+import { isPressKey } from "./press-keys";
 import { motionReduced, systemMotionReduced } from "./reduced-motion";
 import { useEffect, useImperativeHandle, useMemo, useRef, useState, type CSSProperties, type Ref } from "react";
 import type { LineDelivery, SceneShakeSize } from "../content/tags";
@@ -232,7 +233,7 @@ export function DialogueText({
         onKeyDown={
           onAdvance
             ? (event) => {
-                if (event.key === "Enter" || event.key === " ") {
+                if (isPressKey(event)) {
                   event.preventDefault();
                   activate();
                 }

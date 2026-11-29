@@ -204,7 +204,7 @@ export function keepJourneyMemory(storage: StorageLike, finished: GameState, exp
   try {
     if (!belongsToSlot(storage, finished.currentCityId)) return { ok: false, message: wrongJourneyMessage };
     if (!writeIfUnchanged(storage, MEMORY_KEY, expectedRaw, serialize(finished)))
-      return { ok: false, message: "別の画面で旅の思い出が更新されています。再読み込みしてからやり直してください。" };
+      return { ok: false, message: "別の画面で旅の思い出が更新されています。ページを読み込み直してからやり直してください。" };
     return { ok: true };
   } catch {
     return { ok: false, message: "旅の思い出を保存できませんでした。空き容量やブラウザの保存設定を確認して、もう一度お試しください。" };
@@ -245,7 +245,7 @@ export function backupAndCreate(
     const current = loadGame(storage);
     if (current.status === "invalid" && current.kind === "journey") return { ok: false, message: wrongJourneyMessage };
     if (expectedOriginal !== undefined && original !== expectedOriginal)
-      return { ok: false, message: "別の画面でセーブが更新されています。再読み込みしてからやり直してください。" };
+      return { ok: false, message: "別の画面でセーブが更新されています。ページを読み込み直してからやり直してください。" };
     if (original !== null) {
       const prefix = `${BACKUP_PREFIX}${Date.now()}`;
       let key = prefix;
@@ -285,7 +285,7 @@ export function deleteSaveData(
       return {
         ok: false,
         message:
-          "別の画面で保存データが更新されました。再読み込みしてからやり直してください。",
+          "別の画面で保存データが更新されました。ページを読み込み直してからやり直してください。",
       };
     const current = loadGame(storage);
     if (current.status === "invalid" && current.kind === "journey") return { ok: false, message: wrongJourneyMessage };

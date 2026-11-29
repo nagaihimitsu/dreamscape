@@ -82,7 +82,6 @@
   color: var(--ds-on-dark);
   font-size: var(--ds-text-small);
   font-weight: var(--ds-weight-medium);
-  font-variant-numeric: tabular-nums;
 }
 /* Enlarged text on a phone held upright: when the header holds fewer than
    about 25 of its characters across (at normal text even a 320-px phone holds
@@ -101,9 +100,8 @@
   align-items: flex-end;
   justify-content: center;
   padding: var(--ds-space-1) var(--ds-space-4);
-  /* The game's one face, a web font every phone loads (2026-11-28); tabular-nums keeps the figures of one width. */
+  /* The game's one face, a web font every phone loads (2026-11-28); its figures are all of one width already (2026-11-29: measured, 555 each). */
   font-family: var(--ds-font-sans);
-  font-variant-numeric: tabular-nums;
   line-height: var(--ds-leading-tight);
   white-space: nowrap;
 }

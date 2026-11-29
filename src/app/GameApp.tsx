@@ -537,7 +537,7 @@ export function GameApp({
   const offlineLine = offlineSummary(offline, journeys);
   const offlineMark = offlineEntryMark(offline);
   const [switchJourneyTo, setSwitchJourneyTo] = useState<string | null>(null);
-  // This journey's screen is the end of a switch (or of the lock's 再試行):
+  // This journey's screen is the end of a switch (or of the lock's 「もう一度試す」):
   // the title's selector has taken the focus back (child effects run first).
   // A resumed game has no selector, so its main area takes the focus instead
   // of leaving it on the page body, unless a scene has already taken it.

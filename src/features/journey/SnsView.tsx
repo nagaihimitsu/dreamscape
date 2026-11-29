@@ -1,3 +1,4 @@
+import { playSe } from "../../audio/sound-effects";
 import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { CharacterFace } from "../../components/CharacterPortrait";
 import { Icon } from "../../components/icons";
@@ -182,6 +183,7 @@ function SnsCard({ posts, startPostId, actions }: { posts: readonly SnsPostView[
     // The button pressed goes from sight at the end: the focus moves to the other one.
     if (next === 0 && document.activeElement === prevButton.current) nextButton.current?.focus({ preventScroll: true });
     if (next === last && document.activeElement === nextButton.current) prevButton.current?.focus({ preventScroll: true });
+    if (next !== at) playSe("ui_page");
     setIndex(next);
   };
   const swipe = useSwipe(go, { canStep: (step) => step === 1 ? at < last : at > 0 });

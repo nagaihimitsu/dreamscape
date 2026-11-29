@@ -1,3 +1,4 @@
+import { playSe } from "../../audio/sound-effects";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Modal, ModalTitle } from "../../components/Modal";
 import { NewDot } from "../../components/fx";
@@ -143,6 +144,7 @@ function PhotoViewer({ viewing, onClose }: { viewing: Viewing; onClose: () => vo
   const go = (step: -1 | 1) => {
     const next = Math.max(0, Math.min(last, at + step));
     if (next === at) return;
+    playSe("ui_page");
     setTurn(step);
     setIndex(next);
   };
@@ -176,9 +178,11 @@ function PhotoViewer({ viewing, onClose }: { viewing: Viewing; onClose: () => vo
     </div>
     <p className="album-meta">{photo.metaJa}</p>
     {photos.length > 1 && <nav className="photo-viewer-pager" aria-label="写真">
-      <button type="button" className="album-page-button" disabled={at === 0} onClick={() => go(-1)}>前の写真</button>
+      <button type="button" className="album-page-button" disabled={at === 0} onClick={() => go(-1)}>
+        <span aria-hidden="true">‹</span><span className="sr-only">前の写真</span></button>
       <p className="album-page-count" aria-live="polite">{at + 1} / {photos.length}</p>
-      <button type="button" className="album-page-button" disabled={at === last} onClick={() => go(1)}>次の写真</button>
+      <button type="button" className="album-page-button" disabled={at === last} onClick={() => go(1)}>
+        <span aria-hidden="true">›</span><span className="sr-only">次の写真</span></button>
     </nav>}
   </Modal>;
 }

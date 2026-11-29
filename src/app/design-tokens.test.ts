@@ -265,6 +265,8 @@ const partErrors = (css: string, path: string) => {
     if (path !== "src/app/styles.css" && /env\(safe-area-inset-/.test(value)) wrong.push(`${property}: ${value} (the phone's edges: --ds-safe-*)`);
     if (path !== "src/app/styles.css" && property === "clip-path" && value === "inset(50%)") wrong.push(`${property}: ${value} (words for screen readers: .sr-only)`);
     if (property === "clip" && /rect\(/.test(value)) wrong.push(`${property}: ${value} (words for screen readers: .sr-only)`);
+    // The face has no tabular figures (its figures are one width already) and no italic (font-synthesis: none): neither is written.
+    if ((property === "font-variant-numeric" && /tabular-nums/.test(value)) || (property === "font-style" && value === "italic")) wrong.push(`${property}: ${value} (the face has none)`);
     // A pane's, a dialog's or a card's width (300–500 px) is a card's (--ds-card-narrow, --ds-card); a drawn presentation keeps its own.
     if (/^(?:min-|max-)?width$|^grid-template-columns$/.test(property) && !/travel-transition|reasoning-cutin|time-passage|city-arrival/.test(path)
       && [...value.matchAll(/(?<![\w.-])(\d+)px\b/g)].some(([, px]) => Number(px) >= 300 && Number(px) <= 500)) wrong.push(`${property}: ${value} (a card's width: --ds-card-narrow, --ds-card)`);
@@ -392,7 +394,7 @@ describe("the design's rules", () => {
   it("names each thing on the screen one way", () => {
     const wrong = CODE.filter((path) => !/place-marks\.ts$/.test(path)).flatMap((path) => {
       const text = readFileSync(new URL(`../../${path}`, import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
-      return [...text.matchAll(/滞在先|ホテルに戻る」|ホテルで休む|時間を進める|[`（(]AP (?:\$\{|\d)|✓ 正解|[◇♡◆♥]|[^\s`(（]約\$\{|\$\{[^}]*\.minutes\}分 ·/g)].map(([words]) => `${path}: ${words}`);
+      return [...text.matchAll(/滞在先|ホテルに戻る」|ホテルで休む|時間を進める|[`（(]AP (?:\$\{|\d)|✓ 正解|[◇♡◆♥]|[^\s`(（]約\$\{|\$\{[^}]*\.minutes\}分 ·|再試行|再読み込み|>前の写真<\/button>|>次の写真<\/button>/g)].map(([words]) => `${path}: ${words}`);
     });
     expect(wrong).toEqual([]);
   });
@@ -405,6 +407,7 @@ describe("the design's rules", () => {
       const found: string[] = [];
       if (text.includes("prefers-reduced-motion") && !/addEventListener\??\.?\("change"/.test(text)) found.push(`${path}: prefers-reduced-motion (motionReduced)`);
       if (text.includes("draggable={false}")) found.push(`${path}: draggable={false} (main.tsx)`);
+      if (!/press-keys\.ts$/.test(path) && /key === "Enter" \|\| \w+\.key === " "|key === " " \|\| \w+\.key === "Enter"/.test(text)) found.push(`${path}: Enter or Space (press-keys.ts isPressKey)`);
       return found;
     });
     expect(wrong).toEqual([]);

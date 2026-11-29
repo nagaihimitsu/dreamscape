@@ -52,7 +52,7 @@ export default function App(props: AppProps = {}) {
   const selectorFocus: SelectorFocus = { restoreFocus: restoreSelectorFocus, onFocusRestored: selectorFocusRestored };
   const scopedStorage = useMemo(() => journeyStorage(baseStorage, journeyId, saveSlot), [baseStorage, journeyId, saveSlot]);
   const [lockAttempt, setLockAttempt] = useState(0);
-  // 再試行 rebuilds the screen like a switch: the selector keeps the focus
+  // 「もう一度試す」 rebuilds the screen like a switch: the selector keeps the focus
   // while the lock is checked again, and the new screen takes it at the end;
   // taps are held as for a switch.
   const retryLock = useCallback(() => {
@@ -93,7 +93,7 @@ export default function App(props: AppProps = {}) {
  * The journey cannot open here (journey-lock.ts): it is being checked, another tab has it, or
  * the browser cannot protect its save. Once the answer stays (not while checking), the heading
  * takes a lost focus (UI redesign §3.7 K; a page opened on this screen leaves it on the body):
- * one Tab then reaches 「再試行」. A switch or 再試行 keeps it on the journey selector.
+ * one Tab then reaches 「もう一度試す」. A switch or 「もう一度試す」 keeps it on the journey selector.
  */
 function JourneyLockScreen({ journeyName, notice, selector, onRetry }: {
   journeyName: string; notice: JourneyLockNotice; selector: ReactNode; onRetry: () => void;
@@ -107,7 +107,7 @@ function JourneyLockScreen({ journeyName, notice, selector, onRetry }: {
     {selector}
     <h1 ref={heading} tabIndex={-1}>{journeyName}</h1>
     <p role={notice.role}>{notice.message}</p>
-    {notice.retry && <button type="button" className="secondary" onClick={onRetry}>再試行</button>}
+    {notice.retry && <button type="button" className="secondary" onClick={onRetry}>もう一度試す</button>}
   </section></main></div>;
 }
 

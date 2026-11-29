@@ -89,7 +89,7 @@ describe("journey lock", () => {
     expect(journeyLockName(journeyStorage(base, "golden_triangle"))).toBe("dreamscape:dreamscape.journey.golden_triangle.save.v1");
   });
 
-  it("shows the waiting screen with 再試行 while another tab keeps the journey open", async () => {
+  it("shows the waiting screen with 「もう一度試す」 while another tab keeps the journey open", async () => {
     const locks = new FakeLocks();
     const name = newName();
     await locks.otherTab(name);
@@ -102,7 +102,7 @@ describe("journey lock", () => {
     expect(locks.requests.slice(1)).toHaveLength(LOCK_RETRIES + 1);
     expect(locks.requests.slice(1).every((request) => !request.granted)).toBe(true);
     expect(journeyLockNotice("busy")).toEqual({ role: "alert", retry: true,
-      message: "この旅行編は別のタブで開いています。そちらを閉じてから再試行してください。" });
+      message: "この旅行編は別のタブで開いています。そちらを閉じてから「もう一度試す」を押してください。" });
     // It stops asking once busy.
     await vi.advanceTimersByTimeAsync(10 * LOCK_RETRY_MS);
     expect(locks.requests.slice(1)).toHaveLength(LOCK_RETRIES + 1);
@@ -120,7 +120,7 @@ describe("journey lock", () => {
     expect(locks.held.has(name)).toBe(true);
   });
 
-  it("opens the journey on 再試行 after the other tab is closed", async () => {
+  it("opens the journey on 「もう一度試す」 after the other tab is closed", async () => {
     const locks = new FakeLocks();
     const name = newName();
     const other = await locks.otherTab(name);
@@ -128,7 +128,7 @@ describe("journey lock", () => {
     await vi.advanceTimersByTimeAsync(LOCK_RETRIES * LOCK_RETRY_MS);
     expect(first.last()).toBe("busy");
     await other.close();
-    // 再試行 rebuilds the view: the old request is cancelled and a new one asks.
+    // 「もう一度試す」 rebuilds the view: the old request is cancelled and a new one asks.
     first.hold.cancel();
     const retried = openView(locks, name);
     await settle();

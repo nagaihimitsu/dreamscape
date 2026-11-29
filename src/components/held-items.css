@@ -44,7 +44,6 @@
   font-family: var(--ds-font-sans);
   font-size: var(--ds-text-small);
   font-weight: var(--ds-weight-bold);
-  font-variant-numeric: tabular-nums;
   line-height: var(--ds-leading-body);
   text-align: center;
   box-shadow: var(--ds-shadow-small);
