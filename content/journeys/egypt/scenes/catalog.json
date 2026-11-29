@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "scenes": [
+    {
+      "id": "eg_cairo_trip_metro",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロの地下鉄は、中ほどの2両が女性用（1両は21時まで、1両は終日）。"
+        }
+      ]
+    }
+  ]
+}

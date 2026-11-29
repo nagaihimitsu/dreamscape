@@ -434,7 +434,7 @@
       "cityId": "cairo",
       "nameJa": "オールド・カイロのコプト地区",
       "nameEn": "Coptic Cairo",
-      "descriptionJa": "（仮）オールド・カイロのコプト地区を訪ねる。",
+      "descriptionJa": "吊り下げ教会の階段の上で、若い女性が聖画に金を貼っている。",
       "imageAssetId": "eg_img_cairo_coptic_cairo",
       "guideStoryId": "places/eg_cairo_coptic_cairo.eg_cairo_coptic_cairo_guide",
       "battleId": "eg_cairo_main_coptic_cairo_battle",
@@ -442,6 +442,23 @@
         "eg_obs_cairo_coptic_cairo_bell_towers",
         "eg_obs_cairo_coptic_cairo_stairs",
         "eg_obs_cairo_coptic_cairo_raised_church"
+      ]
+    },
+    {
+      "id": "cairo_ibn_tulun",
+      "cityId": "cairo",
+      "nameJa": "イブン・トゥールーン・モスク",
+      "nameEn": "Mosque of Ibn Tulun",
+      "descriptionJa": "らせんの塔の下で、婚約したばかりの女性が、隣の家の井戸の言い伝えにこだわっている。",
+      "imageAssetId": "eg_img_cairo_ibn_tulun",
+      "guideStoryId": "places/eg_cairo_ibn_tulun.eg_cairo_ibn_tulun_guide",
+      "battleId": "eg_cairo_special_c_ibn_tulun",
+      "clueIds": [
+        "eg_obs_cairo_ibn_tulun_spiral",
+        "eg_clue_cairo_ibn_tulun_ark_hill",
+        "eg_clue_cairo_ibn_tulun_flood_well",
+        "eg_clue_cairo_ibn_tulun_samarra",
+        "eg_clue_cairo_ibn_tulun_cretan_house"
       ]
     },
     {
@@ -998,6 +1015,117 @@
           "checkedAt": "2026-11-29",
           "claimType": "documented_fact",
           "claimJa": "ローマの要塞バビロンの門の上に建ち、身廊が通路の上に架かることから「吊り下げ教会」と呼ばれる。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_ibn_tulun_spiral",
+      "landmarkId": "cairo_ibn_tulun",
+      "kind": "hotspot",
+      "titleJa": "外の螺旋の階段",
+      "descriptionJa": "ミナレットの外側を、階段が螺旋に巻いて上っていく。",
+      "factId": "eg_fact_cairo_ibn_tulun_spiral",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.19,
+        "y": 0.2,
+        "width": 0.15,
+        "height": 0.4
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Mosque of Ibn Tulun",
+          "url": "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ミナレットには外に階段があり、螺旋に巻いて上る。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_ibn_tulun_ark_hill",
+      "landmarkId": "cairo_ibn_tulun",
+      "kind": "document",
+      "titleJa": "感謝の丘の言い伝え",
+      "descriptionJa": "モスクは「感謝の丘（ゲベル・ヤシュクル）」に建つ。ノアの方舟が流れ着いたのはアララト山ではなく、この丘だと言い伝えられる。",
+      "factId": "eg_fact_cairo_ibn_tulun_ark_hill",
+      "relatedQuestionIds": [
+        "eg_cairo_ibn_tulun_well_legend"
+      ],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Mosque of Ibn Tulun",
+          "url": "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun",
+          "checkedAt": "2026-11-29",
+          "claimType": "legend",
+          "claimJa": "ゲベル・ヤシュクル「The Hill of Thanksgiving」に建つ。ノアの方舟がアララトでなくここに着いたという土地の言い伝え。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_ibn_tulun_flood_well",
+      "landmarkId": "cairo_ibn_tulun",
+      "kind": "document",
+      "titleJa": "中庭の井戸の言い伝え",
+      "descriptionJa": "隣の家の伝説では、洪水の最後の水は、この家の中庭の井戸から引いていったとされる。",
+      "factId": "eg_fact_cairo_ibn_tulun_flood_well",
+      "relatedQuestionIds": [
+        "eg_cairo_ibn_tulun_well_legend"
+      ],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Gayer-Anderson Museum",
+          "url": "https://en.wikipedia.org/wiki/Gayer-Anderson_Museum",
+          "checkedAt": "2026-11-29",
+          "claimType": "legend",
+          "claimJa": "家の伝説：「the last of the floodwater was drained through the well in the courtyard of the house」（この節に要出典の印。元の本『Legends of the House of the Cretan Woman』は開いていない）。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_ibn_tulun_samarra",
+      "landmarkId": "cairo_ibn_tulun",
+      "kind": "document",
+      "titleJa": "サーマッラーの塔",
+      "descriptionJa": "元のミナレットの外の階段は、イラクのサーマッラーの螺旋のミナレットに倣ったと学者は見る。今の石の塔は、のちの時代の建て直しと考えられている。",
+      "factId": "eg_fact_cairo_ibn_tulun_samarra",
+      "relatedQuestionIds": [
+        "eg_cairo_ibn_tulun_samarra"
+      ],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Mosque of Ibn Tulun",
+          "url": "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun",
+          "checkedAt": "2026-11-29",
+          "claimType": "interpretation",
+          "claimJa": "元のミナレットの外階段はサーマッラーの螺旋のミナレット（マルウィーヤ）に倣った。今の塔は石造り、上部はマムルーク初期の様式などから、のちの建て直しと考えられる。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_ibn_tulun_cretan_house",
+      "landmarkId": "cairo_ibn_tulun",
+      "kind": "document",
+      "titleJa": "クレタの女の家",
+      "descriptionJa": "隣の家は1545年と1631年の二つの家からなり、クレタ出身の女性の持ち物になって「クレタの女の家」と呼ばれた。イギリス人の収集家ガイヤー・アンダーソンが1935年から住んだ。",
+      "factId": "eg_fact_cairo_ibn_tulun_cretan_house",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Ministry of Tourism and Antiquities (egymonuments.gov.eg)",
+          "title": "Gayer Anderson Museum",
+          "url": "https://egymonuments.gov.eg/en/museums/gayer-anderson-museum",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "二つの家（1545年と1631年）からなり、クレタ出身の女性の持ち物になって「Bayt al-Kritlyya」と呼ばれた。ガイヤー・アンダーソンは1935年から住み、収集品はエジプトのものとなった。"
         }
       ]
     },

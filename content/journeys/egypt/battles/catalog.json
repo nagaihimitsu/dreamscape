@@ -82,15 +82,44 @@
     {
       "id": "eg_cairo_main_coptic_cairo_battle",
       "titleJa": "捨てられない紙",
-      "descriptionJa": "（仮）シナリオの担当が書き直す。",
+      "descriptionJa": "吊り下げ教会の階段の上で、聖画に金を貼るデミアナに、譲ってほしいと頼んで断られる。",
       "landmarkId": "cairo_coptic_cairo",
       "enemyNameJa": "デミアナ",
-      "enemyTitleJa": "（仮）クイズの相手",
-      "enemyDescriptionJa": "（仮）シナリオの担当が書き直す。",
+      "enemyTitleJa": "聖画の店の娘",
+      "enemyDescriptionJa": "父の描いた聖画に、金を貼っている。祖母から聞いた言い伝えを、『おとぎ話ね』で終わらせない人に話したい。",
       "storyId": "places/eg_cairo_coptic_cairo.eg_cairo_main_coptic_cairo_battle",
       "quizId": "eg_cairo_main_coptic_cairo_quiz",
       "backgroundId": "eg_bg_cairo_coptic_cairo",
       "portrait": "abstract"
+    },
+    {
+      "id": "eg_cairo_special_c_ibn_tulun",
+      "titleJa": "井戸に映らなかった顔",
+      "descriptionJa": "隣の家の井戸に婚約者の顔が映らなかったというラナに、井戸の言い伝えを二枚の資料でつないで見せる。全3問のうち第3問は証拠連結。",
+      "landmarkId": "cairo_ibn_tulun",
+      "enemyNameJa": "ラナ",
+      "enemyTitleJa": "婚約したばかりの人",
+      "enemyDescriptionJa": "結論を急ぐ早口。大事なことほど、しるしに決めてもらいたがる。婚約者の街へ移るかを、まだ自分で決められずにいる。",
+      "storyId": "places/eg_cairo_ibn_tulun.eg_cairo_special_c_ibn_tulun",
+      "quizId": "eg_cairo_special_c_ibn_tulun_quiz",
+      "format": "C",
+      "backgroundId": "eg_bg_cairo_ibn_tulun",
+      "portrait": "abstract",
+      "reasoning": {
+        "kind": "connection",
+        "roundIndex": 2,
+        "caseClueIds": [
+          "eg_clue_cairo_ibn_tulun_ark_hill",
+          "eg_clue_cairo_ibn_tulun_flood_well",
+          "eg_obs_cairo_ibn_tulun_spiral",
+          "eg_clue_cairo_ibn_tulun_samarra",
+          "eg_clue_cairo_ibn_tulun_cretan_house"
+        ],
+        "correctClueIds": [
+          "eg_clue_cairo_ibn_tulun_ark_hill",
+          "eg_clue_cairo_ibn_tulun_flood_well"
+        ]
+      }
     },
     {
       "id": "eg_luxor_main_karnak_battle",
