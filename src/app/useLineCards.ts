@@ -66,18 +66,24 @@ export function useLineCards({ game, lineFrame, covered, learnedWords, see, show
   })();
   // Which of the line's cards is large under the window (2026-11-28 user decision): the first, then, after its reading
   // time, the second, the first folding into a tab at the lower right (LineCards.tsx).
-  const [cardTurn, setCardTurn] = useState<{ key: string; current: number }>({ key: "", current: 0 });
-  const currentCard = cardTurn.key === lineCardsKey ? cardTurn.current : 0;
+  // A flick on the large card turns to the other one (2026-11-29 user decision); from then on the line's cards wait for
+  // the player (`byHand`), and the reading time turns them no more.
+  const [cardTurn, setCardTurn] = useState<{ key: string; current: number; byHand?: boolean }>({ key: "", current: 0 });
+  // The line's turn list changes with its cards and its names met before (LineCards.tsx turnItems).
+  const turnKey = `${lineCardsKey}#${mentionsKey}`;
+  const currentCard = cardTurn.key === turnKey ? cardTurn.current : 0;
   useEffect(() => {
     if (lineCards.length < 2) return;
-    const key = lineCardsKey;
-    const timer = window.setTimeout(() => setCardTurn({ key, current: 1 }), cardReadingMs(lineCards[0]));
+    const key = turnKey;
+    const timer = window.setTimeout(() => setCardTurn((turn) => (turn.key === key && turn.byHand ? turn : { key, current: 1 })),
+      cardReadingMs(lineCards[0]));
     return () => window.clearTimeout(timer);
-  }, [lineCards, lineCardsKey]);
+  }, [lineCards, turnKey]);
   const [opened, setOpened] = useState<LineCard | null>(null);
   const cue = useMemo<LineCardsCue>(() => ({
     cards: lineCards,
     current: currentCard,
+    onTurn: (next) => setCardTurn({ key: turnKey, current: next, byHand: true }),
     mentions: mentionsKey ? mentionsKey.split(" ").map((key) => {
       const [kind, id] = key.split(":");
       return { kind: kind as LineCard["kind"], id };
@@ -87,7 +93,7 @@ export function useLineCards({ game, lineFrame, covered, learnedWords, see, show
       // A term opened here is seen: 旅の図鑑's 「NEW」 and its dot are for what has not been looked at.
       if (card.kind === "term") see("glossary", [card.id]);
     },
-  }), [lineCards, currentCard, mentionsKey, see]);
+  }), [lineCards, turnKey, currentCard, mentionsKey, see]);
   // Each line's cards ring once as they show (card_new with a term, else local_word; not on a quiet line, nor during
   // 高速送り: playCue).
   const cardsRungFor = useRef<object | null>(null);
