@@ -32,7 +32,6 @@
     "verify": "npm run content:build -- --no-cache --with-sample && npm run test --ignore-scripts && npm run build",
     "test:e2e": "playwright test",
     "test:e2e:prod": "playwright test -c playwright.prod.config.ts",
-    "test:e2e:sample": "playwright test -c playwright.sample.config.ts",
     "test:e2e:webkit": "playwright test -c playwright.webkit.config.ts",
     "pretest:walk": "npm run content:build -- --with-sample",
     "test:walk": "vitest run --silent=false tests/explore/journey-walk.test.ts",

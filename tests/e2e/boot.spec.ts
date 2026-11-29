@@ -7,7 +7,7 @@ import { journeyFilesShip } from "../../src/content/journey-catalog";
 // its start screen, and opening the title writes no save. In the sample tier the list
 // also has the sample journey, and in CI a journey just made by `npm run journey:new`
 // (e2e.yml), which must open as a preparing journey.
-test("the title screen opens every registered journey without writing a save, and a reload reopens the last playable one", { tag: [tier.gate, tier.prod, tier.sample, tier.smoke] }, async ({ page }) => {
+test("the title screen opens every registered journey without writing a save, and a reload reopens the last playable one", { tag: [tier.gate, tier.prod, tier.smoke] }, async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle(/Dreamscape/);
   const catalog = journeyCatalog();
