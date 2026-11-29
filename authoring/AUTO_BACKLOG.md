@@ -40,10 +40,12 @@ Claude Code に、確認を挟まずに改善を続けさせるときの一覧�
 - クラウドの作業環境で、Playwright の版のブラウザがないとき `/opt/pw-browsers/chromium` を自動で使う（`playwright.config.ts`）。`DREAMSCAPE_CHROMIUM` を付け忘れて E2E と `npm run screens` が1件も起動しなかった。
 - E2E の `ops.chooseJourney` を、もう選ばれている旅行編のときは読み込み直すようにした。#367 でインド編が先頭（最初から選ばれる）になり、`placeSave` の後に選んでも保存が開かず、`tour.spec.ts`・`inter-city.spec.ts`（gate）と `npm run screens` のツアー3枚が落ちていた。
 - 行き先の札の小さな地図で、「現在地から西」の札が行き先の名前（例「最後の晩餐」）に重なっていた（320px）。北西・西・南東のときは札を右上に出す（`PlaceCard.tsx` の `DirectionPill`）。真北で名前が長いときは、まだ重なりうる。
+- ≡メニューの「セーブ・ロード」が320pxで「セーブ・ロー／ド」と折り返していた。幅を180px固定から、いちばん長い項目に合わせる（最小180px、画面の端まで）に変えた（`journey-hud.css`）。
 
 ## ユーザーに見てもらう
 
 - E2E は手で動かすだけ（`.github/workflows/e2e.yml`）なので、#367 以降に他の段（prod・sample・explore）も同じ形で落ちているかもしれない。全段を流すのは費用がかかるので、流すかはユーザーが決める。
+- デートの画面（320px）で、背景写真の注記の「作品を公式サイトで見る（外部）」の押す物が4行に細く折り返す。言葉を短くするか置き方を変えるかは見た目の判断なので、ユーザーに見てもらう。
 - `npm run content:warnings` の (a)「旅の風景」の名札のまま人が話しているかもしれない行（golden_triangle 8件）。台詞の扱いなので自動では直さない。
 
 ## 記録
