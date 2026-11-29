@@ -110,7 +110,7 @@ export function HeldItems({ items, gained, spent, newIds = [], onOpen, onSeen }:
       className="held-items"
       ref={groupRef}
       role="group"
-      aria-label="所持アイテム"
+      aria-label="所持品"
       onBlur={(event) => {
         const next = event.relatedTarget;
         if (shown && next instanceof Node && !groupRef.current?.contains(next)) setOpen(false);
@@ -149,7 +149,7 @@ export function HeldItems({ items, gained, spent, newIds = [], onOpen, onSeen }:
           <div className="held-item-detail-heading">
             <strong id={`${id}-name`}>{single ? single.name : `所持品（${items.length}個）`}</strong>
             {single && isNew(single) && <NewTag />}
-            <CloseButton className="held-item-close" label={single ? "アイテムの詳細を閉じる" : "所持品を閉じる"} onClose={() => {
+            <CloseButton className="held-item-close" label={single ? "品物の詳細を閉じる" : "所持品を閉じる"} onClose={() => {
               setOpen(false);
               buttonRef.current && focusQuietly(buttonRef.current);
             }} />

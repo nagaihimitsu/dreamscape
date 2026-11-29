@@ -137,7 +137,7 @@ export function ClueBookPage({
         </p>
         {clues.length === 0 ? (
           <p className="empty-clues">
-            まだ手がかりはありません。観光画面の気になる場所や資料カードを調べたり、人から話を聞いたりすると、ここに記録されます。
+            まだ手がかりはありません。
           </p>
         ) : (
           current && (

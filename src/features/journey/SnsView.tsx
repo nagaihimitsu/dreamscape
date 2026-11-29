@@ -129,7 +129,7 @@ function SnsTop({ game, openPostId, actions, onOpen }: { game: GameState; openPo
       <Faces faces={met.slice(-4).reverse()} size="sm" />
       <Icon name="chevron-right" />
     </button>}
-    {days.length === 0 && <p className="sns-empty" data-testid="sns-empty">まだ投稿はありません。夜になると、旅の写真や出会った人の便りがここに届きます。</p>}
+    {days.length === 0 && <p className="sns-empty" data-testid="sns-empty">まだ投稿はありません。</p>}
     {days.map((day) => <section key={`${day.cityId}:${day.day}`} className="sns-day" aria-labelledby={`sns-day-${day.cityId}-${day.day}`}>
       <DayHead day={day} onMet={() => onOpen({ kind: "people", day })} />
       {day.heroine.length > 0 && <SnsCard posts={day.heroine} startPostId={openPostId} actions={actions} />}

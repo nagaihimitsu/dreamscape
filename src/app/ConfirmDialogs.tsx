@@ -83,7 +83,7 @@ export function DepartureDialog({ game, cityJa, onStay, onDepart }: {
 }) {
   return <Modal labelledBy="departure-title" onClose={onStay}>
     <ModalTitle id="departure-title">{cityJa}へ出発</ModalTitle>
-    <p>次の街へ進みます。この街でしか使えない未使用アイテムは、持って行けません。{game.travel.rentedModeIds.length > 0 &&
+    <p>次の街へ進みます。この街でしか使えない未使用の品物は、持って行けません。{game.travel.rentedModeIds.length > 0 &&
       `借りている${game.travel.rentedModeIds.map((modeId) => getTransportMode(game.currentCityId, modeId)?.nameJa ?? modeId).join("・")}は返します。`}</p>
     <DepartureLuggage {...departureLuggage(game)} />
     <ModalAnswers
