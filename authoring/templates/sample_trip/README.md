@@ -55,7 +55,7 @@
 
 ### 特殊戦B（矛盾追及）
 
-朝市でパン屋のサラの「誰も時間を守らない」という断言に、資料を1枚突きつけます（全3問のうち第2問）。朝市の地点には、写真札を選んだときの彼女のひと言（`heroineLinesJa`）も書いています。
+朝市でパン屋のサラの「誰も時間を守らない」という断言に、資料を1枚示します（全3問のうち第2問）。朝市の地点には、写真札を選んだときの彼女のひと言（`heroineLinesJa`）も書いています。
 
 - ファイル：`quizzes/smp_mihon_special_b_market_quiz.json`、`stories/places/smp_mihon_market.ink`、`public/assets/tourism/sample_trip/mihon_market.png`、`public/assets/album/smp_album_market.webp`
 - 項目のID：`smp_mihon_special_b_market`、`mihon_market`、`smp_bg_mihon_market`、`smp_img_mihon_market`、`smp_obs_mihon_market_rain`、`smp_obs_mihon_market_timer`、`smp_obs_mihon_market_rows`、`smp_mihon_market_b_q1`、`smp_mihon_market_b_q2`、`smp_mihon_market_b_q3`

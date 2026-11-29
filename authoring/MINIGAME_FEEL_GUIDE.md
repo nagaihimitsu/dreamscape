@@ -340,5 +340,5 @@ A11 の「やさしくする道」は、まだありません（2回目の試遊
 
 - [13 ミニゲームの仕組み](../docs/13_MINIGAMES.md)：エンジンと皮（2.2）、`cue_tap` の台本と罠の公平さ（2.4 の後）、共通の枠（2.6）、音（2.11）、絵と写真（2.12）、テスト（6章）、作る手順（7章）、試遊の後の枠（11章）。
 - [コンテンツ制作ガイドの「ミニゲーム」](CONTENT_GUIDE.md#ミニゲーム任意2026-11-13)（札の書き方）、[新しい都市の手引きの手順19](NEW_CITY_GUIDE.md#手順19-ミニゲーム)、[Debugで確かめる手引きの8章](DEBUG_CHECK_GUIDE.md#8-声と音と演出を確かめる)（ミニゲームの見本の部屋）。
-- [無料の素材の探し方](FREE_ASSETS_GUIDE.md)、[調べものの落とし穴集](RESEARCH_PITFALLS.md)、[AIに仕事を分けて頼む手引き](AI_DELEGATION_GUIDE.md)、[キャラクターバイブル](../docs/09_HEROINE_CHARACTER_BIBLE.md)、[UI_RULES.md](../UI_RULES.md)、[UI_REVIEW_CHECKLIST.md](../UI_REVIEW_CHECKLIST.md)。
+- [無料の素材の探し方](FREE_ASSETS_GUIDE.md)、[調べものの落とし穴集](RESEARCH_PITFALLS.md)、[AIに仕事を分けて頼む手引き](AI_DELEGATION_GUIDE.md)、[キャラクターバイブル](../docs/09_HEROINE_CHARACTER_BIBLE.md)、[UI_RULES.md](../UI_RULES.md)。
 - 外の資料：[kociden/sakurai-skill](https://github.com/kociden/sakurai-skill)（非公式のファンメイド。桜井政博氏の発言そのものではない。正確な内容は元の動画で確かめる）。

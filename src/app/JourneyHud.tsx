@@ -237,7 +237,7 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, scenePlaceJa,
         <p className="hud-wallet">
           {/* A new key per change the player sees plays its cue once (journey-hud.css). */}
           <span key={`budget-${budgetCue?.count ?? 0}`} ref={budgetRef} className="travel-budget" data-cue={budgetCue?.change.direction} data-fly={coins ? "" : undefined}
-            data-length={moneyLength(money)} aria-label={`旅の予算 ${game.travelBudget}${currencyForCity(game.currentCityId).unitJa}`}>{money}</span>
+            data-length={moneyLength(money)} aria-label={`旅行予算 ${game.travelBudget}${currencyForCity(game.currentCityId).unitJa}`}>{money}</span>
         </p>
       </div>
       <div className="hud-actions">

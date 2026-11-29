@@ -114,7 +114,7 @@ export function ReasoningPanel({
         onClick={onSubmit}
       >
         {rule.kind === "contradiction"
-          ? "証拠を突きつける"
+          ? "この証拠を示す"
           : "2つの証拠を組み合わせる"}
       </button>
       <p className="fine-print">

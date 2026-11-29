@@ -237,20 +237,20 @@ export function chooseSleepWay<T extends Pick<SleepOption, "route" | "plan">>(op
 }
 
 /**
- * A way home in words, for the live regions: at the hotel 「ホテルに戻って休む」 (user decision 2026-11-11), else
+ * A way home in words, for the live regions: at the hotel just 「休む」 (2026-11-29: the one name of the act), else
  * 「{mode}で帰る」 and, when it changes to walking at a place, 「・{place}から徒歩」 (`mode` and `via` already in words).
  */
 export function sleepWayLabelJa({ atHotel, mode, via }: { atHotel: boolean; mode: string; via?: string }): string {
-  return atHotel ? "ホテルに戻って休む" : `${mode}で帰る${via ? `・${via}から徒歩` : ""}`;
+  return atHotel ? "休む" : `${mode}で帰る${via ? `・${via}から徒歩` : ""}`;
 }
 
 /**
  * A way home as 「ホテル」's card and the expanded map's bar show it: the mode alone, as a place's ways show theirs
  * (2026-11-28 user decision: 「休む」 above already says it goes back), with 「・{place}から徒歩」 when it changes to walking
- * at a place; at the hotel 「ホテルに戻って休む」.
+ * at a place; at the hotel nothing (「休む」 already says it all: 2026-11-29, no words a scene makes obvious).
  */
 export function sleepWayShortJa({ atHotel, mode, via }: { atHotel: boolean; mode: string; via?: string }): string {
-  return atHotel ? "ホテルに戻って休む" : `${mode}${via ? `・${via}から徒歩` : ""}`;
+  return atHotel ? "" : `${mode}${via ? `・${via}から徒歩` : ""}`;
 }
 
 /** Why a way home cannot be taken ("" when it can). */

@@ -542,12 +542,12 @@ export const ops = {
    * 「、新しい品物あり」 follows while one has not been looked at (its dot).
    */
   heldItemsButton(page: Page): Locator {
-    return page.getByRole("group", { name: "所持アイテム" }).getByRole("button", { name: /(?:の詳細|^所持品（\d+個）)(?:、新しい品物あり)?$/u });
+    return page.getByRole("group", { name: "所持品" }).getByRole("button", { name: /(?:の詳細|^所持品（\d+個）)(?:、新しい品物あり)?$/u });
   },
   /** Opens the held items' detail (the item, or every held item) under the header and returns it. */
   async openHeldItems(page: Page): Promise<Locator> {
     await ops.heldItemsButton(page).click();
-    const detail = page.getByRole("group", { name: "所持アイテム" }).getByRole("dialog");
+    const detail = page.getByRole("group", { name: "所持品" }).getByRole("dialog");
     await expect(detail).toBeVisible();
     return detail;
   },
@@ -627,16 +627,18 @@ export const ops = {
     return card;
   },
   /**
-   * 休む: 「ホテル」, its way home `mode` chosen (via `viaPlaceId`; at the hotel 「ホテルに戻って休む」, walking), then
+   * 休む: 「ホテル」, its way home `mode` chosen (via `viaPlaceId`; at the hotel there is no way to choose), then
    * its 「休む」 (ops.pressGo: in the row it is for screen readers and keys only, pressed by Enter; a finger swipes the
    * photo card up instead).
    */
   async sleep(page: Page, { mode = "walk", viaPlaceId }: { mode?: string; viaPlaceId?: string } = {}) {
     const card = await ops.stay(page);
     const way = card.getByTestId(`travel-sleep-route-${mode}${viaPlaceId ? `-${viaPlaceId}` : ""}`);
-    expect(await way.count(), `a way home by ${mode}${viaPlaceId ? ` via ${viaPlaceId}` : ""}`).toBe(1);
+    // At the hotel the card shows no way home (「休む」 says it); elsewhere exactly the one asked for.
+    const ways = await card.locator('[data-testid^="travel-sleep-route-"]').count();
+    if (ways > 0) expect(await way.count(), `a way home by ${mode}${viaPlaceId ? ` via ${viaPlaceId}` : ""}`).toBe(1);
     // Several ways home are chips (a press chooses one); the only one is a line (nothing to choose: UI audit 2026-11-14).
-    if (await way.evaluate((element) => element.tagName === "BUTTON")) {
+    if (ways > 0 && await way.evaluate((element) => element.tagName === "BUTTON")) {
       await way.click();
       await expect(way).toHaveAttribute("aria-pressed", "true");
     }
