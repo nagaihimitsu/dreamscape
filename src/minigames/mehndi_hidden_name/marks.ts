@@ -117,7 +117,7 @@ export type MehndiMarkId = "hh" | "kk" | "ky" | "km" | "hz" | "tk" | "mk" | "mh"
  * The fifteen marks, reviewed (2026-11-17): each was drawn large and at the game's size from the font's own glyphs, and
  * reads as no vowel, no digit or punctuation mark, and no letter of another script (Cyrillic Ж Ф Ш Я З Д Л Б И Н к, Greek
  * θ α, and ø þ œ ə were looked for). `readsAs` lists the consonants a glance might take a mark for (no
- * run spell a word with them). Forms tried and left out: s over x (a dollar sign), a turned r over f (L), d over q (d, o),
+ * run may spell a word with them). Forms tried and left out: s over x (a dollar sign), a turned r over f (L), d over q (d, o),
  * e over k (an e), any bowl (o, a, ø), a stem through x (Ж), n over w and w over r (w).
  */
 export const MEHNDI_DECOY_MARKS: Readonly<Record<MehndiMarkId, MehndiDecoyMark>> = {
