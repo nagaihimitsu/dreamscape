@@ -20,6 +20,18 @@
     {
       "id": "eg_luxor_train_quarrel",
       "noteJa": "北行きの列車を待つホームで、エドマンドへの答え方で二人がぶつかった（書かせた・主人公が代わりに断った）。カイロへ戻った朝の仲直りで読む"
+    },
+    {
+      "id": "eg_cairo_scarf_self",
+      "noteJa": "イスラーム地区の入口で、彼女がスカーフを借りずに、自分の持ってきた布を巻くと決めた（クイズの会話・カイロの布の店・ギザで読む）"
+    },
+    {
+      "id": "eg_cairo_haggled",
+      "noteJa": "ハーン・ハリーリの香油の店で、彼女が自分で値段を言って値切った（360で買った）。路地のアフワ・カイロの布の店・SNS・告白のデートで読む"
+    },
+    {
+      "id": "eg_cairo_declined_perfume",
+      "noteJa": "ハーン・ハリーリの香油の店で、彼女が自分で「いまはいいです」と断った。路地のアフワ・SNSで読む"
     }
   ],
   "people": [
@@ -72,6 +84,75 @@
       "nameJa": "サミール",
       "titleJa": "寝台車の乗務員",
       "descriptionJa": "カイロとルクソールを結ぶ寝台車の乗務員。遅れの言い訳がうまい。"
+    },
+    {
+      "id": "eg_said",
+      "cityId": "cairo",
+      "nameJa": "サイード",
+      "callJa": "老人",
+      "titleJa": "店を閉める時計屋",
+      "descriptionJa": "シタデルの時計塔の下で、止まった針に懐中時計を合わせていた老人。城の坂の下の時計屋を、五十二年やってきた。"
+    },
+    {
+      "id": "eg_amal",
+      "cityId": "cairo",
+      "nameJa": "アマル",
+      "callJa": "学生",
+      "titleJa": "毎晩、祖母に電話する学生",
+      "descriptionJa": "アズハル大学で学ぶ、地方の村から来た学生。毎晩、村の祖母にカイロの話を一つずつ聞かせている。"
+    },
+    {
+      "id": "eg_amal_grandmother",
+      "cityId": "cairo",
+      "nameJa": "アマルの祖母",
+      "titleJa": "電話の向こうの声",
+      "descriptionJa": "アマルの電話の向こうの、ゆっくりした声。父が若いころ、アズハルで学んだという。"
+    },
+    {
+      "id": "eg_mahmoud",
+      "cityId": "cairo",
+      "nameJa": "マフムード",
+      "callJa": "香油の店の主人",
+      "titleJa": "値切られたい香油の店の主人",
+      "descriptionJa": "ハーン・ハリーリで四十年、香油の店をしている。値切ってくる客とだけ話す、と言う。"
+    },
+    {
+      "id": "eg_karim",
+      "cityId": "cairo",
+      "nameJa": "カリーム",
+      "callJa": "給仕",
+      "titleJa": "路地のアフワの給仕",
+      "descriptionJa": "ハーン・ハリーリの路地の、小さなアフワの給仕。客の話を全部覚えていて、短くまとめて返す。"
+    },
+    {
+      "id": "eg_hanan",
+      "cityId": "cairo",
+      "nameJa": "ハナーン",
+      "callJa": "布の店の女主人",
+      "titleJa": "ムイッズ通りの布の店の主人",
+      "descriptionJa": "ムイッズ通りの脇道で、ガラベーヤを売っている。客に、自分の顔ではなく鏡を見なさいと言う。"
+    },
+    {
+      "id": "eg_cairo_karkade_seller",
+      "cityId": "cairo",
+      "nameJa": "カルカデ売り"
+    },
+    {
+      "id": "eg_cairo_fanous_seller",
+      "cityId": "cairo",
+      "nameJa": "ランタン屋"
     }
-  ]
+  ],
+  "conditions": {
+    "eg_cairo_cloth_all_owned": {
+      "all": [
+        {
+          "outfit": "eg_galabeya_embroidered"
+        },
+        {
+          "outfit": "eg_galabeya_loose"
+        }
+      ]
+    }
+  }
 }

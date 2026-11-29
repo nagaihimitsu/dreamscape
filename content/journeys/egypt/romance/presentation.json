@@ -172,6 +172,14 @@
     "eg_cairo_date_nmec_memory": {
       "titleJa": "パスポールの王",
       "descriptionJa": "王のミイラの部屋で、声を落とした。三千年たっても、引っ越しは書類だった。"
+    },
+    "eg_cairo_date_muizz_street_memory": {
+      "titleJa": "二つの誓いの通り",
+      "descriptionJa": "夜のムイッズ通り。誓いを果たすために人を無理に働かせた話を聞いて、彼女は「約束って、守ればいいってものでもないね」と言った。"
+    },
+    "eg_cairo_date_azhar_park_memory": {
+      "titleJa": "がれきの丘",
+      "descriptionJa": "何百年もがれきを捨ててきた丘の公園。掘っていたら、ごみの山の下から、昔の城壁が出てきたという。"
     }
   }
 }

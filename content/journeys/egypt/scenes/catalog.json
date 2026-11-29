@@ -110,6 +110,119 @@
           "claimJa": "1922年11月26日、カーターは扉に穴を開けてろうそくで中をのぞき、カーナヴォン卿の「Can you see anything」に「Yes, it is wonderful」と答えた（元の文で確かめた。調査 ルクソール A3-1）。"
         }
       ]
+    },
+    {
+      "id": "eg_cairo_citadel_karkade",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Hibiscus tea",
+          "url": "https://en.wikipedia.org/wiki/Hibiscus_tea",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ハイビスカスの飲み物（カルカデ）は、温かくても、氷で冷やしても飲む。エジプトとスーダンでは、結婚の祝いにハイビスカスの飲み物で乾杯するのが伝統。カイロの通りには、これを売る人や外のカフェが多い。"
+        }
+      ]
+    },
+    {
+      "id": "eg_cairo_islamic_scarf",
+      "sources": [
+        {
+          "publisher": "Rough Guides",
+          "title": "Egypt: culture and etiquette",
+          "url": "https://www.roughguides.com/destinations/africa/egypt/culture-etiquette",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "モスクでは慎み深い服が求められ（女性は手首から足首まで覆う）、靴を脱ぐか上履きをはくのは必ず。公共の場での親密なふるまいはよく思われない。"
+        }
+      ]
+    },
+    {
+      "id": "eg_cairo_khan_fanous",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Fanous Ramadan",
+          "url": "https://en.wikipedia.org/wiki/Fanous_Ramadan",
+          "checkedAt": "2026-11-29",
+          "claimType": "legend",
+          "claimJa": "ファーティマ朝のカリフ、アル＝ムイッズがラマダンの間にカイロへ着いたとき、人々がランタンを持って迎えた、と言われている。"
+        },
+        {
+          "publisher": "Wiktionary",
+          "title": "فانوس",
+          "url": "https://en.wiktionary.org/wiki/فانوس",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "فانوس（fānūs）は「ランタン」。古代ギリシア語の φανός（ランタン）からの借用。"
+        },
+        {
+          "publisher": "Visit Egypt（visitegypt.com、筆者 Mayar Tarek）",
+          "title": "Khan el-Khalili Bazaar: What to Buy",
+          "url": "https://visitegypt.com/khan-el-khalili-bazaar-what-to-buy",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ラマダンの間、ハーン・ハリーリの古い建物の間にファヌースが灯る。ランタンを灯すと壁に模様が出る。ガラベーヤの首回りの刺繍は、手仕事と分かる細かさ。"
+        }
+      ]
+    },
+    {
+      "id": "eg_cairo_khan_ahwa",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Coffeehouse",
+          "url": "https://en.wikipedia.org/wiki/Coffeehouse",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "エジプトのカフェは「アフワ」（コーヒーの語から）と呼ばれ、お茶やハイビスカスの飲み物も出す。"
+        },
+        {
+          "publisher": "Wiktionary",
+          "title": "قهوة",
+          "url": "https://en.wiktionary.org/wiki/قهوة",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "エジプト方言の قهوة（ʔahwa）は「コーヒー」と「昔ながらのカフェ」の両方の意味。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Umm Kulthum",
+          "url": "https://en.wikipedia.org/wiki/Umm_Kulthum",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ウンム・クルスームは1934年から毎月第一木曜日に演奏会を開き、一回の公演は何時間にも及んだ（5時間の公演）。"
+        }
+      ]
+    },
+    {
+      "id": "eg_cairo_cloth_shop_intro",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Galabeya",
+          "url": "https://en.wikipedia.org/wiki/Galabeya",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ガラベーヤはエジプトの国民服のゆったりした伝統の衣服。男性のものは無地・縞・格子、女性のものは柄や明るい色。女性用には、腰で絞る型（ベニー・スウェーフからアシュートで多い）と、肩から下がゆったりした型（デルタで多い）がある。"
+        },
+        {
+          "publisher": "Visit Egypt（visitegypt.com、筆者 Mayar Tarek）",
+          "title": "Khan el-Khalili Bazaar: What to Buy",
+          "url": "https://visitegypt.com/khan-el-khalili-bazaar-what-to-buy",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ラマダンの間、ハーン・ハリーリの古い建物の間にファヌースが灯る。ランタンを灯すと壁に模様が出る。ガラベーヤの首回りの刺繍は、手仕事と分かる細かさ。"
+        },
+        {
+          "publisher": "Rough Guides",
+          "title": "Egypt: culture and etiquette",
+          "url": "https://www.roughguides.com/destinations/africa/egypt/culture-etiquette",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "モスクでは慎み深い服が求められ（女性は手首から足首まで覆う）、靴を脱ぐか上履きをはくのは必ず。公共の場での親密なふるまいはよく思われない。"
+        }
+      ]
     }
   ]
 }

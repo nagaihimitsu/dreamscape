@@ -14,6 +14,18 @@
       "nameJa": "北行きの切符の控え",
       "descriptionJa": "ルクソールから北へ乗った夜の列車の、切符の控え。手帳のあいだに挟んである。",
       "carry": "journey"
+    },
+    {
+      "id": "eg_cairo_perfume_vial",
+      "cityId": "cairo",
+      "nameJa": "香油の小瓶",
+      "descriptionJa": "ハーン・ハリーリの香油の店で、名前を知らないまま、自分の鼻で選んだ一つの香り。"
+    },
+    {
+      "id": "eg_cairo_fanous",
+      "cityId": "cairo",
+      "nameJa": "小さなファヌース",
+      "descriptionJa": "ハーン・ハリーリの屋台で買った、電池で灯る小さなランタン。灯すと、色ガラスの模様が壁に広がる。"
     }
   ],
   "encounters": []

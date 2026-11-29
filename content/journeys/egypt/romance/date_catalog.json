@@ -18,12 +18,14 @@
       "kind": "normal",
       "chapterId": "cairo",
       "titleJa": "がれきの丘の夕暮れ",
-      "descriptionJa": "（仮）シナリオの担当が書き直す。",
+      "descriptionJa": "何百年もがれきを捨ててきた丘の公園で、城塞とミナレットの並びを見下ろす。",
       "storyId": "places/eg_cairo_azhar_park.eg_cairo_date_azhar_park",
       "destinationId": "cairo_azhar_park",
       "backgroundId": "eg_bg_cairo_azhar_park",
       "choiceCount": 2,
-      "effectCount": 2
+      "effectCount": 2,
+      "clearTitleJa": "がれきの下の壁",
+      "clearDescriptionJa": "ごみの山の下から、昔の城壁が出てきた丘。{heroine_name}は、自分にも埋めてきたものがある、と言った。"
     },
     {
       "id": "eg_cairo_date_tower",
@@ -42,12 +44,14 @@
       "kind": "normal",
       "chapterId": "cairo",
       "titleJa": "二つの誓いの通り",
-      "descriptionJa": "（仮）シナリオの担当が書き直す。",
+      "descriptionJa": "夜のムイッズ通りを歩く。誓いから建った病院と、誓いから建ったモスクの通り。",
       "storyId": "places/eg_cairo_muizz_street.eg_cairo_date_muizz_street",
       "destinationId": "cairo_muizz_street",
       "backgroundId": "eg_bg_cairo_muizz_street",
       "choiceCount": 2,
-      "effectCount": 2
+      "effectCount": 2,
+      "clearTitleJa": "明日の小さな誓い",
+      "clearDescriptionJa": "七百年前の誓いと、六百年前の誓いの通りで、{heroine_name}も小さな誓いを一つ立てた。明日は、わたしが道を選ぶ。"
     },
     {
       "id": "eg_cairo_date_nmec",
