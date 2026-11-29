@@ -107,7 +107,7 @@
     {
       "id": "hotel_desk",
       "channel": "desk",
-      "sellerJa": "宿のフロント",
+      "sellerJa": "ホテルのフロント",
       "summaryJa": "ガイドつき。シークリーで、政府の許可を受けたガイドと合流します。車は二人だけです。",
       "placeIds": [
         "agra_hotel_hub"

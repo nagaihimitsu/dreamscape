@@ -47,7 +47,7 @@ export const tourStepSchema = z.discriminatedUnion("kind", [tourLegSchema, tourE
 export const tourOfferSchema = z.object({
   id,
   channel: z.enum(["web", "desk", "introduced"]),
-  /** Who sells it, as the card shows it (「宿のフロント」「ツアー予約サイト」). */
+  /** Who sells it, as the card shows it (「ホテルのフロント」「ツアー予約サイト」). */
   sellerJa: japanese,
   /**
    * What this offer adds or changes, as the card shows it under its button (optional, one short sentence; 2026-11-26: e.g. a guide,

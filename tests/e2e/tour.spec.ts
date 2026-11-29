@@ -36,7 +36,7 @@ test("books Agra's day tour at the inn, rests, rides, visits Fatehpur Sikri and 
   await card.getByTestId("travel-tour-book-hotel_desk").click();
   await expect(page.getByTestId("travel-tour-confirm")).toBeVisible();
   await page.getByTestId("travel-tour-confirm").click();
-  await expect(page.getByTestId("travel-tour-booked")).toHaveText(`明日の予定：${tour.titleJa}（宿のフロントで予約）`);
+  await expect(page.getByTestId("travel-tour-booked")).toHaveText(`明日の予定：${tour.titleJa}（ホテルのフロントで予約）`);
   const booked = await readSave(page, journeyId);
   expect(booked.tour).toMatchObject({ status: "booked", tourId: tour.id, offerId: "hotel_desk", pricePaid: price("hotel_desk") });
   expect(booked.travelBudget).toBe(start.travelBudget - price("hotel_desk"));
@@ -101,6 +101,6 @@ test("opens Agra's tour booked from its Debug launch URL", { tag: tier.gate }, a
   await ops.debugShown(page.getByTestId("debug-session"));
   await expect(page.getByTestId("travel-tour")).toContainText("予約済み");
   const card = await ops.tourCard(page);
-  await expect(card.getByTestId("travel-tour-booked")).toHaveText(`明日の予定：${tour.titleJa}（宿のフロントで予約）`);
+  await expect(card.getByTestId("travel-tour-booked")).toHaveText(`明日の予定：${tour.titleJa}（ホテルのフロントで予約）`);
   await expect(card.getByTestId("travel-tour-cancel")).toBeVisible();
 });
