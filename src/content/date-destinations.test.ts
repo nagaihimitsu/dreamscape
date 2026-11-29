@@ -30,17 +30,6 @@ const editScalaDate = (change: (date: DateEntry) => void) =>
   changeCatalogEntry<DateEntry>(fixture, "romance/date_catalog.json", "dates", "milano_la_scala_date_01", change);
 
 describe("date destination content references", () => {
-  it("validates optional, clearly labelled HTTPS references for destination photos", () => {
-    const novecento = destinationData.destinations.find((item) => item.id === "milano_novecento")!;
-    expect(dateDestinationSchema.safeParse(novecento).success).toBe(true);
-    const reference = novecento.referenceImage!;
-    expect(reference).toBeDefined();
-    expect(dateDestinationSchema.safeParse({ ...novecento, referenceImage: { ...reference, url: "javascript:alert(1)" } }).success).toBe(false);
-    expect(dateDestinationSchema.safeParse({ ...novecento, referenceImage: { ...reference, url: "http://example.org" } }).success).toBe(false);
-    expect(dateDestinationSchema.safeParse({ ...novecento, referenceImage: { ...reference, backgroundNoteJa: "" } }).success).toBe(false);
-    expect(dateDestinationSchema.safeParse({ ...novecento, referenceImage: undefined }).success).toBe(true);
-  });
-
   it("accepts the three places without making them tourism/battle landmarks", async () => {
     const result = await buildContent(fixture, false);
     for (const id of ["milano_la_scala", "milano_brera", "milano_navigli"])

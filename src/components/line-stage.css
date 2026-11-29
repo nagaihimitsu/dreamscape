@@ -91,9 +91,6 @@
   pointer-events: none;
   animation: ds-fade-in var(--motion-scene) var(--ease-out);
 }
-[data-quiet] > .date-reference {
-  visibility: hidden;
-}
 
 /* # remembered (2026-11-16 user decision): words said before, heard again in someone's head. The window (the element
    of data-dialogue-window: a story scene's .vn-dialogue, the battle's talk shell) takes a memory's tone through its

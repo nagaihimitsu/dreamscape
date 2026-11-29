@@ -205,14 +205,6 @@ export function RomanceScene({
       <ItemOutLayer card={itemOutCard(game, frame.itemOut)} quiet={!!frame.quiet} />
       {/* The date's heading (D4): its destination, or 「デート」 when it has none. */}
       <SceneHeading label={destination ? `${getCityContent(destination.cityId).city.nameJa} ／ ${destination.nameJa}` : "デート"} />
-      {destination?.referenceImage && (
-        <aside className="date-reference" aria-label="訪問先の写真" data-no-advance>
-          <span data-testid="destination-reference-note">{destination.referenceImage.backgroundNoteJa}</span>
-          <a data-testid="destination-reference-link" href={destination.referenceImage.url} target="_blank" rel="noreferrer">
-            {destination.referenceImage.labelJa} <span aria-hidden="true">↗</span>
-          </a>
-        </aside>
-      )}
       {/* With a person on stage the two stand side by side (the encounter's slots), the person alone in the middle while
           she is off stage; her portrait keeps its place in the tree, so it is not drawn again when they come in. Two or
           three people opposite her (# together:) stand beside each other (stageCast; each keeps its portrait as another goes). */}

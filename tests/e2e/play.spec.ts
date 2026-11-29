@@ -248,11 +248,7 @@ test("a new Milan journey walks to the Duomo, plays its guide, quiz battle and a
   const opened = await readSave(page);
   expect(opened.revision).toBe(started.revision);
   expect(opened.activeDate?.runId).toBe(started.activeDate!.runId);
-  // The note beside the visited place's reference photo is not the picture: a tap on it does nothing.
   const dateLine = await line.textContent();
-  await ops.tapAt(page, await ops.centerOf(page.getByTestId("destination-reference-note")));
-  await expect(line).toHaveText(dateLine!);
-  expect((await readSave(page)).revision).toBe(opened.revision);
   // The date's heading names its destination (for screen readers; the header shows the place).
   await expect(ops.sceneHeading(page)).toHaveText(/／/u);
   // 「セーブ」's word (2026-11-14: a moment under the header, no longer a notice above the scene that pushed the date

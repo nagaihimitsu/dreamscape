@@ -66,7 +66,7 @@ export function DeleteSaveDialog({ debug, journeyJa, slot, sharedKept, offlineNo
         </p>
       </>}
     <ModalAnswers
-      cancel={<button type="button" className="secondary" autoFocus onClick={onCancel}>消去せず<wbr />戻る</button>}
+      cancel={<button type="button" className="secondary" autoFocus onClick={onCancel}>消去せず戻る</button>}
       action={<ConfirmActionButton className="danger-button" onClick={onConfirm}>
         {debug ? "Debug用の一時データを消去する" : "保存データを消去する"}
       </ConfirmActionButton>} />
