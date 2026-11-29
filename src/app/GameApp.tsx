@@ -1,4 +1,5 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { createPortal } from "react-dom";
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
   albumImages,
   balance,
@@ -106,7 +107,7 @@ import { TitleScreen } from "./TitleScreen";
 import { screenOnShow, storySceneChanged, storySceneOnScreen } from "./story-scene-change";
 import { focusSceneHeading } from "../components/scene-focus";
 import { holdTaps } from "../components/tap-hold";
-import { useDebugMode, useDebugShot, useDebugVoiceRate } from "./debug-mode";
+import { DEBUG_PANEL_SLOT, useDebugMode, useDebugShot, useDebugVoiceRate } from "./debug-mode";
 import { DebugModeSetting } from "./DebugModeSetting";
 import { canReturnToFreeTime, freeTimeReturnState, nextFreeTimeReturn, type FreeTimeReturn } from "./free-time-return";
 import { endIntroMovie, introChange, recordIntro, startIntroTiming, type IntroTiming } from "./intro-timing";
@@ -595,7 +596,7 @@ export function GameApp({
       <main id="main" ref={main} tabIndex={-1} {...{ [PAGE_MARGIN_ATTRIBUTE]: "" }}>
         {debugMarks && <RelationshipChangeNote change={game && shownChange && shownChange.scene === changeScreenKey(game) ? shownChange.change : null}
           conditions={storyScene && game ? sceneConditionTruths(game) : []} />}
-        {debugPanel && game && debugMarks && debugPanel(game)}
+        {debugPanel && game && debugMarks && <DebugPanelSheet>{debugPanel(game)}</DebugPanelSheet>}
         {learning.error && (
           <div className="notice" role="status">
             {learning.error}
@@ -895,4 +896,10 @@ export function GameApp({
     </PhotoShowContext.Provider>
     </WornCostumeContext.Provider>
   );
+}
+
+/** A Debug session's panels in the sheet under its bar (DEBUG_PANEL_SLOT), over the scene; where there is no sheet, in place. */
+function DebugPanelSheet({ children }: { children: ReactNode }) {
+  const slot = document.getElementById(DEBUG_PANEL_SLOT);
+  return slot ? createPortal(children, slot) : <>{children}</>;
 }
