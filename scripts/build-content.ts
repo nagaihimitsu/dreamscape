@@ -3,7 +3,6 @@ import { codeError, errorText } from "./cli-error";
 import { SAMPLE_JOURNEY_DIRECTORY } from "./content-layout";
 import { buildContent } from "./content-pipeline";
 import { CONTENT_WARNING_LABELS, formatJourneyContents, type ContentWarningKind } from "./content-report";
-import { STALE_DIALOGUE_LINE } from "./content-warnings";
 import { inkCacheDisabledByEnv, openStoryValidationCache } from "./story-validation-cache";
 
 // Warnings (stale dialogue annotations after Ink edits, and the content
@@ -11,6 +10,8 @@ import { inkCacheDisabledByEnv, openStoryValidationCache } from "./story-validat
 // details on demand, without burying errors under the same list on every
 // successful build.
 const verbose = process.argv.includes("--verbose");
+/** The line the content pipeline logs for a stale dialogue annotation (counted, its details on --verbose). */
+const STALE_DIALOGUE_LINE = /^Stale dialogue (expression|reaction) \(/u;
 // --no-cache (or DREAMSCAPE_INK_CACHE=off) validates every Ink branch without
 // reading or writing the validation cache.
 const noCache = process.argv.includes("--no-cache");

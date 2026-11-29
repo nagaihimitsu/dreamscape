@@ -27,7 +27,6 @@ Claude Code に、確認を挟まずに改善を続けさせるときの一覧�
 ## 画面を直すときの注意（2026-11-29 に分かったこと）
 
 - UI を直す前に [デザインの決まり](../docs/14_DESIGN_RULES.md) を読む（AGENTS.md のとおり）。特に「見出しの字の収め方」：語や文節で切らない設定（`word-break: keep-all`・`auto-phrase`・言葉ごとの `nowrap`）は見出しにも本文にも使わない。見出し以外に `text-wrap: pretty` を使わない。作り手が書く名前は `FitText`。
-- 折り返しや重なりは、本物の字（Google Fonts）で撮った画面で見つける。代わりの字は広いので、実際には起きない折り返しが出る。
 
 ## 自動では扱わないもの
 
@@ -52,6 +51,7 @@ Claude Code に、確認を挟まずに改善を続けさせるときの一覧�
 
 ## 済み
 
+- 点検を消した（3回目）：画面の撮影と一覧（`npm run screens`・`scripts/dev/screens.ts`・`screen-gallery.ts`・`tests/screens/`・`playwright.screens.config.ts`・手動の確認の「Screens for review」）、資料の URL の例がどれも開くかを確かめるテスト、注意を保存して比べる道具（`content:warnings`・`content-warnings.ts` とそのテスト。組み立てが使う定数1つは `build-content.ts` に移した）。資料からも外した。
 - 点検を消した（2回目）：ミニゲームごとのテスト（11の遊びの rules・practice・skin・bot・lines・marks）とエンジンごとのテスト（6ファイル）、ホストの手触りのテスト（juice）、テストの雛形（`src/minigames/testing/`）、テストだけが使う試しの遊び手（`engines/*/bot.ts`）、一覧のテストの「各ゲームにテストファイルがある・規則の文を調べる」確認。約7,100行。残したのは、ホストの開始と結果・時計・種・一覧・代わり（fallback）・使い所（minigame-uses）・札（tag）。資料（docs/13・MINIGAME_FEEL_GUIDE）から雛形とボットの手順を外した。
 - 点検を消した（1回目）：画面を押し続けるモンキー（`tests/e2e/explore/monkey.spec.ts`・`playwright.explore.config.ts`・`npm run test:e2e:explore`）、手動の確認の「旅を多くの種で歩く」仕事、文の点検（`text:check`）・出典の題の点検（`sources:check`）・使っていない欄の点検（`content:unused`）と、それだけが使う `json-lines.ts`、テストの並べ方と GitHub の設定を確かめるテスト（`scripts/e2e-specs.test.ts`）。手動の確認は WebKit だけの `e2e-webkit.yml` にした。用語の台帳（`terms.json`）は書く人が見る資料として残した。
 

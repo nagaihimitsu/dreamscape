@@ -56,7 +56,6 @@ scripts/                      # Inkコンパイル・コンテンツ検証・生
   journeys/<journeyId>/       # その旅行編だけの制作ツール（共通コード・ツールからは読み込まない）
 tests/e2e/                    # E2E（Playwright）。段ごとのタグ（gate・debug・prod・sample・smoke）で実行を分ける（docs/10「E2Eの段」）
 tests/explore/                # 全旅行編を種付きで歩くゲーム関数の層の探索（単体テストの content の組。npm test に含まれる。docs/10「探索テスト」）
-tests/screens/                # 人が見る画面一覧の撮影（npm run screens。合否にしない）
 tests/fixtures/               # 単体テスト用の保存データと状態（ゲームには含めない）
 tests/journeys/<journeyId>/   # その旅行編だけの内容・経路・制作ツールの単体テストと補助（フォルダに置けば npm test に加わる。共通のコード・テストからは読み込まない。docs/10「旅行編ごとのテスト」）
 .github/workflows/            # CI（ci.yml。PRは本番ビルドだけ）、手動のE2E（e2e.yml・e2e-webkit.yml）と GitHub Pages への公開（pages.yml）

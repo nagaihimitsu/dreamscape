@@ -6,7 +6,6 @@
   "scripts": {
     "content:build": "tsx scripts/build-content.ts",
     "content:check": "npm run content:build",
-    "content:warnings": "tsx scripts/content-warnings-cli.ts",
     "content:watch": "tsx scripts/content-watch.ts",
     "india:draft": "tsx scripts/journeys/golden_triangle/prepare-india-draft.ts --write",
     "india:check": "tsx scripts/journeys/golden_triangle/prepare-india-draft.ts --check && tsx scripts/journeys/golden_triangle/check-india-followup.ts && tsx scripts/journeys/golden_triangle/prepare-india-observations.ts --check && tsx scripts/inspect-journey-transit.ts --journey golden_triangle",
@@ -38,7 +37,6 @@
     "test:e2e:webkit": "playwright test -c playwright.webkit.config.ts",
     "pretest:walk": "npm run content:build -- --with-sample",
     "test:walk": "vitest run --silent=false tests/explore/journey-walk.test.ts",
-    "screens": "tsx scripts/dev/screens.ts",
     "content:inspect": "tsx scripts/inspect-content.ts",
     "journey:new": "tsx scripts/journey-new-cli.ts",
     "journey:scaffold": "tsx scripts/inspect-journey-scaffold.ts",
