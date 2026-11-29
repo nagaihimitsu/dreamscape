@@ -41,6 +41,7 @@ INCLUDE modules.ink
 # speaker: narrator
 近づくと、下の方の表面は、思ったよりなめらかだった。白っぽい石が、まだ多く残っている。
 # speaker: eg_tarek
+# term: eg_term_casing_stone
 外を覆っていた化粧石です。ギザのピラミッドでは、ほとんど剥がされてしまった石
 # speaker: eg_tarek
 ここは角度が急すぎて、石を盗みに登るのが危なかった。……そう考えられています

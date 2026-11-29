@@ -124,6 +124,7 @@ INCLUDE modules.ink
 # speaker: narrator
 屋根の下に、石の王が一人、仰向けに横たわっていた。足の先から頭まで、歩いて何歩もかかる。
 # speaker: eg_tarek
+# term: eg_term_ramesses_ii
 ラムセス2世です。もとは二体で一組の像でした。こちらは、見つかった所の近くで、ずっと横になっている
 { cond("episode eg_cairo_main_gem"):
     # speaker: heroine
@@ -152,19 +153,23 @@ INCLUDE modules.ink
 # speaker: narrator
 庭の奥に、白っぽい石のスフィンクスがいた。顔はおだやかで、前足をそろえている。
 # speaker: eg_tarek
+# term: eg_term_alabaster
 カード十一番。アラバスターのスフィンクスです
 # speaker: eg_tarek
+# term: eg_term_thutmose_iv
 アメンヘテプ2世か、トトメス4世の時代に彫られたものだろう、と言われています
 { cond("episode eg_cairo_main_great_sphinx"):
     # speaker: heroine
     # reaction: heroine,surprised_big,exclamation
     トトメス4世って……夢の碑文の王子？
     # speaker: eg_tarek
+    # term: eg_term_dream_stele
     はい。ギザの大きなスフィンクスの足もとに、夢の石を建てた王です
 - else:
     # speaker: heroine
     トトメス4世？
     # speaker: eg_tarek
+    # term: eg_term_dream_stele
     ギザの大きなスフィンクスの足もとに、夢の石を建てた王です。夢を見て、王になったと書かせた
     # speaker: heroine
     # reaction: heroine,surprised,exclamation
@@ -177,6 +182,7 @@ INCLUDE modules.ink
 # speaker: narrator
 ターレクは次のカードをめくり、少し背筋を伸ばした。読む声になる。
 # speaker: eg_tarek
+# term: eg_term_ptah
 カード十二番。メンフィスという名前は、この町の大神殿、プタハの神殿の名前から生まれました
 { cond("tour eg_cairo_tour_dahshur by web"):
     # speaker: narrator
