@@ -308,11 +308,13 @@ describe("the design's rules", () => {
     expect(stepsOf(root, "--ds-card")).toHaveLength(2);
   });
 
-  it("loads one web font for the words, Noto Sans JP (2026-11-28 user decision: one typeface)", () => {
+  // One typeface for the words, Noto Sans JP (2026-11-28 user decision), and the hand a photo's print is written in,
+  // Klee One (2026-11-29 user decision: the print came back; --ds-font-hand).
+  it("loads the web fonts of the rules: Noto Sans JP for the words, Klee One for a photo's hand", () => {
     const html = readFileSync(new URL("../../index.html", import.meta.url), "utf8");
     const families = [...html.matchAll(/fonts\.googleapis\.com\/css2\?([^"']+)/g)].flatMap(([, query]) =>
       [...query.matchAll(/family=([^:&]+)/g)].map(([, family]) => decodeURIComponent(family.replaceAll("+", " "))));
-    expect(families).toEqual(["Noto Sans JP"]);
+    expect(families).toEqual(["Noto Sans JP", "Klee One"]);
   });
 
   it("keeps the motion's six lengths and three ways, the same in the stylesheet and the code (src/components/motion.ts)", () => {

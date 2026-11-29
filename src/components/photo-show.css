@@ -1,12 +1,18 @@
 /* A line's photo on the scene (PhotoShow.tsx; 2026-11-12, the default since 2026-11-25; 2026-11-28 user decision: smaller,
-   right above the dialogue window, with the line, as a part of its words): the album picture on a pane of the light
-   glass with a margin under it, where its caption and its stamp (the place and 「n日目 hh:mm」) are set in the game's one
-   face. It lies over the portraits and under the window (z-index 2), its foot just above the window's top, its choices
+   right above the dialogue window, with the line, as a part of its words): the album picture as a print, a white border
+   with square corners and a wider margin under it, a little tilted, where its caption is written by hand and its stamp
+   (the place and 「n日目 hh:mm」) is pressed in a date stamp's orange (2026-11-29 user decision: the print came back from
+   the glass of 2026-11-28, 「前の正方形・手書きのほうがよかった」). It lies over the portraits and under the window (z-index 2), its foot just above the window's top, its choices
    included (--photo-bottom, measured), and no higher than the area under the header and the notices there
    (--notices-h). Nothing dims the scene round it: the people and the place stay as they are, and a tap anywhere (the
    print too) reads on. The picture keeps its own ratio, at most about a quarter of the screen's height, and less where
    the room above the window is shorter (--photo-room, measured). The album's pictures are the author's own art (never
    credited), so a print just taken may develop through a filter. */
+
+/* The print's own colour, named once (docs/14 「物の書き物と写真」): a date stamp's orange ink. */
+:root {
+  --photo-print-stamp: #b4532a;
+}
 
 .photo-show-layer {
   position: absolute;
@@ -32,12 +38,14 @@
   max-width: min(100%, var(--ds-card));
   margin: 0;
   padding: var(--ds-space-2) var(--ds-space-2) 0;
-  border-radius: var(--ds-radius-pane);
-  background: var(--ds-glass-bg);
-  -webkit-backdrop-filter: var(--ds-glass-blur);
-  backdrop-filter: var(--ds-glass-blur);
+  border-radius: 0;
+  background: var(--ds-light);
   box-shadow: var(--ds-shadow-large);
-  animation: ds-pop-in var(--motion-scene) var(--ease-out);
+  transform: rotate(-1.5deg);
+  animation: photo-show-in var(--motion-scene) var(--ease-out);
+}
+@keyframes photo-show-in {
+  from { opacity: 0; transform: rotate(-1.5deg) scale(0.94); }
 }
 .photo-print img {
   display: block;
@@ -47,7 +55,7 @@
   /* About a quarter of the screen at most, and within the room above the window, less the margin under it (its caption
      on a line); never smaller than a small picture. */
   max-height: max(64px, min(24dvh, calc(var(--photo-room, 100dvh) - var(--ds-space-8) - var(--ds-space-6))));
-  border-radius: var(--ds-radius-control);
+  border-radius: 0;
 }
 .photo-print-margin {
   display: flex;
@@ -62,7 +70,7 @@
   color: var(--ds-ink);
 }
 .photo-print-caption {
-  font-family: var(--ds-font-sans);
+  font-family: var(--ds-font-hand);
   font-size: var(--ds-text-note);
   font-weight: var(--ds-weight-bold);
   line-height: var(--ds-leading-body);
@@ -73,13 +81,13 @@
   font-size: var(--ds-text-small);
   line-height: var(--ds-leading-tight);
   letter-spacing: var(--ds-tracking-2);
-  color: var(--ds-ink-muted);
+  color: var(--photo-print-stamp);
   text-align: right;
   overflow-wrap: anywhere;
 }
 /* A print with nothing in its margin keeps as much room under its picture as round it. */
 .photo-print:not(:has(.photo-print-margin)) { padding-bottom: var(--ds-space-2); }
-/* A photo just taken (data-taken): a short flash over the scene, then the print comes up and its picture
+/* A photo just taken (data-taken): a short flash over the scene, then the print comes up a little turned and its picture
    develops, from a pale wash into its colours. */
 .photo-show-flash {
   position: absolute;
@@ -93,7 +101,10 @@
   100% { opacity: 0; }
 }
 [data-taken] > .photo-print {
-  animation: ds-rise-in var(--motion-slow) var(--motion-instant) var(--ease-out) both;
+  animation: photo-show-taken var(--motion-slow) var(--motion-instant) var(--ease-out) both;
+}
+@keyframes photo-show-taken {
+  from { opacity: 0; transform: translateY(14px) rotate(-5deg) scale(0.9); }
 }
 [data-taken] > .photo-print img {
   animation: photo-show-develop var(--motion-long) var(--motion-fast) var(--ease-out) both;
@@ -124,10 +135,10 @@
   object-fit: cover;
 }
 @keyframes photo-print-fly {
-  0% { opacity: 1; transform: none; }
-  18% { transform: scale(1.03); }
+  0% { opacity: 1; transform: rotate(-1.5deg); }
+  18% { transform: rotate(-1.5deg) scale(1.03); }
   85% { opacity: 1; }
-  100% { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, 0px)) scale(var(--to-scale, 0.2)); }
+  100% { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(8deg) scale(var(--to-scale, 0.2)); }
 }
 
 /* A short landscape screen: the print may begin right under the header. */
