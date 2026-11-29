@@ -1,0 +1,94 @@
+import { storyState, getCityContent } from "../content";
+import { tourLegUnderway, tourSceneBadge } from "../domain/tour";
+import {
+  encounterChoiceDisplay,
+  getEncounterQuizFeedback,
+  encounterChoiceOption,
+  encounterCanFinish,
+  encounterLeadsOnward,
+} from "../domain/encounter";
+import type { GameState } from "../domain/game";
+import { itemOutCard } from "../components/ItemOut";
+import { sceneStageOf, stageLine } from "../components/scene-stage";
+import { nameCutIn, speakerPlate } from "../components/speaker-plate";
+import type { EncounterScreenView } from "../features/journey/EncounterScreen";
+import type { EncounterOnScreen } from "./scene-on-screen";
+
+/** What EncounterScreen shows of the encounter on screen (pure: GameApp reads it from the game at each render). */
+export function encounterScreenView(game: GameState, encounter: EncounterOnScreen): EncounterScreenView {
+  const { active: activeEncounter, definition: currentEncounter, person: encounterPerson, landmark: encounterLandmark,
+    hereJa: encounterHereJa, image: encounterImage, backdrop: encounterBackdrop } = encounter;
+  const encounterPlate = speakerPlate(activeEncounter.frame,
+    { heroine: game.heroineName, player: game.playerName, enemy: encounterPerson?.nameJa }, storyState.people);
+  const encounterFeedback = getEncounterQuizFeedback(game);
+  return {
+    id: `${currentEncounter.id}_${activeEncounter.phase}`,
+    revision: game.revision,
+    sceneId: currentEncounter.id,
+    cityId: currentEncounter.cityId,
+    // Who may stand on the scene's stage (scene-stage.ts): the scene's person with a figure (# person:) for
+    // `# speaker: enemy`, else the generic stranger at the enemy's lines that show a feeling; the heroine from her
+    // first line, her reaction or an emotion on the narration. How each of the two looks on this line.
+    stage: (() => {
+      const frame = activeEncounter.frame;
+      const heroine = frame.reactions?.heroine;
+      const enemy = frame.reactions?.enemy;
+      const hasEmotion = frame.emotion !== "neutral" || !!frame.emotionExplicit;
+      return {
+        line: stageLine(frame, storyState.people, {
+          heroine: !!heroine || (hasEmotion && frame.speaker === "narrator"),
+          enemy: !!enemy || (hasEmotion && frame.speaker === "enemy"),
+        }),
+        scene: sceneStageOf("encounter", encounterPerson?.characterId),
+        heroine: { emotion: heroine?.expression ?? (frame.speaker === "heroine" || frame.speaker === "narrator" ? frame.emotion : "neutral"), mark: heroine?.mark },
+        enemy: { emotion: enemy?.expression ?? (frame.speaker === "enemy" ? frame.emotion : "neutral"), mark: enemy?.mark },
+      };
+    })(),
+    // A scene at no landmark (a date's, the hotel's, a trip's…; stage 4): in a tour's car (its leg's narration
+    // begun, the move not yet: tour stage 3) the leg, even over a road photo; else its background photo's name,
+    // else the place the party is at.
+    placeJa: encounterLandmark?.nameJa ?? tourLegUnderway(game)?.labelJa ?? encounterBackdrop?.nameJa ??
+      encounterHereJa ??
+      getCityContent(currentEncounter.cityId).city.nameJa,
+    background: activeEncounter.frame.background,
+    backgroundAsset: encounterImage,
+    speaker: encounterPlate.name,
+    narration: encounterPlate.narration,
+    remembered: !!encounterPlate.remembered,
+    cutIn: nameCutIn(activeEncounter.frame,
+      encounterPerson && { nameJa: encounterPerson.nameJa, ...(encounterPerson.titleJa ? { titleJa: encounterPerson.titleJa } : {}) },
+      storyState.people),
+    text: activeEncounter.frame.text,
+    delivery: activeEncounter.frame.delivery,
+    voiceId: activeEncounter.frame.voiceId,
+    seId: activeEncounter.frame.seId,
+    staging: activeEncounter.frame,
+    itemOut: itemOutCard(game, activeEncounter.frame.itemOut),
+    minute: game.travel.minute,
+    phoneNames: { heroine: game.heroineName, player: game.playerName, enemy: encounterPerson?.nameJa },
+    // Hidden choices (decision 43) are left out; the letters follow the shown ones.
+    choices: activeEncounter.frame.choices.flatMap((choice) => {
+      const option = encounterChoiceOption(currentEncounter, choice);
+      const shown = encounterChoiceDisplay(game, choice.index);
+      if (shown.show === "hidden") return [];
+      return [{ index: choice.index, textEn: choice.text, translationJa: choice.translationJa ?? option?.translationJa ?? "", cost: shown.cost,
+        unavailableReason: shown.show === "grey" ? shown.reason : undefined }];
+    }),
+    ...(activeEncounter.frame.minigame ? { minigame: activeEncounter.frame.minigame } : {}),
+    ended: encounterCanFinish(game),
+    // On a running tour (stage 2a) the visit's last scene leads on to the tour's next step; a leg's scenes (stage 3) lead on with
+    // the tour. On a booked tour's morning (the hotel's scenes after waking) the last scene leads to the tour's start.
+    finishLabel: (game.occasion?.kind === "tour" ? "ツアーを続ける" : undefined) ??
+      ({ observe: "観光に戻る", onward: "先へ進む" } as const)[encounterLeadsOnward(game) || "none" as never] ??
+      (game.tour?.status === "running" ? "ツアーを続ける"
+        : game.tour?.status === "booked" && game.occasion?.kind === "hotel" && game.occasion.ran.includes("sleep") ? "ツアーに出発する" : undefined),
+    badgeJa: tourSceneBadge(game),
+    quiz: (activeEncounter.phase === "quiz" || activeEncounter.phase === "feedback") && currentEncounter.quiz ? {
+      id: currentEncounter.quiz.question.id,
+      questionEn: currentEncounter.quiz.question.questionEn,
+      questionJa: currentEncounter.quiz.translations.questionJa,
+      options: currentEncounter.quiz.question.options.map((option, index) => ({ index, textEn: option.textEn, translationJa: currentEncounter.quiz!.translations.options[option.id] })),
+      result: encounterFeedback ? `${encounterFeedback.correct ? "正解" : "不正解"}。${encounterFeedback.explanationJa}` : undefined,
+    } : undefined,
+  };
+}
