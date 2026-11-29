@@ -98,7 +98,7 @@ import { loadJourneyMemory, type MemoryLoad } from "../persistence";
 import { titleArtTint } from "../features/journey/time-of-day";
 import { photoTaken } from "../domain/album";
 import { metTerms, termsAdded, termsToShow } from "../domain/glossary";
-import { LineCardsContext, type LineCard, type LineCardsCue } from "../components/LineCards";
+import { cardReadingMs, LineCardsContext, type LineCard, type LineCardsCue } from "../components/LineCards";
 import { lineMentions, termMentionNames, wordMentionNames, type MentionEntry } from "../content/mentions";
 import { DifficultyFields } from "../features/journey/DifficultyFields";
 import { DEFAULT_DIFFICULTY, difficultyOf, isJapaneseOnly, type Difficulty } from "../domain/difficulty";
@@ -425,10 +425,21 @@ export function GameApp({
     const known = MENTION_ENTRIES.filter((entry) => !shownIds.has(entry.id) && (entry.kind === "term" ? met.has(entry.id) : learnedIds.has(entry.id)));
     return lineMentions(text, known).map((entry) => `${entry.kind}:${entry.id}`).join(" ");
   })();
+  // Which of the line's cards is large under the window (2026-11-28 user decision): the first, then, after its reading
+  // time, the second, the first folding into a tab at the lower right (LineCards.tsx).
+  const [cardTurn, setCardTurn] = useState<{ key: string; current: number }>({ key: "", current: 0 });
+  const currentCard = cardTurn.key === lineCardsKey ? cardTurn.current : 0;
+  useEffect(() => {
+    if (lineCards.length < 2) return;
+    const key = lineCardsKey;
+    const timer = window.setTimeout(() => setCardTurn({ key, current: 1 }), cardReadingMs(lineCards[0]));
+    return () => window.clearTimeout(timer);
+  }, [lineCards, lineCardsKey]);
   // The entry a card or a tab opened larger (LineEntryDialog), over the line, which waits under it.
   const [openedEntry, setOpenedEntry] = useState<LineCard | null>(null);
   const lineCardsCue = useMemo<LineCardsCue>(() => ({
     cards: lineCards,
+    current: currentCard,
     mentions: mentionsKey ? mentionsKey.split(" ").map((key) => {
       const [kind, id] = key.split(":");
       return { kind: kind as LineCard["kind"], id };
@@ -438,7 +449,7 @@ export function GameApp({
       // A term opened here is seen: 旅の図鑑's 「NEW」 and its dot are for what has not been looked at.
       if (card.kind === "term") setSeenMarks((marks) => marks && markSeen(marks, "glossary", [card.id]));
     },
-  }), [lineCards, mentionsKey]);
+  }), [lineCards, currentCard, mentionsKey]);
   // Each line's cards ring once as they show (card_new with a term, else local_word; not on a quiet line, nor during
   // 高速送り: playCue).
   const cardsRungFor = useRef<object | null>(null);

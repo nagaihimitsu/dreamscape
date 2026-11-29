@@ -1,7 +1,9 @@
 .vn-scene[data-dialogue-hidden="true"] > .vn-dialogue,
 .vn-scene[data-dialogue-hidden="true"] > .dialogue-controls,
+.vn-scene[data-dialogue-hidden="true"] > .line-tabs,
 .battle-screen[data-dialogue-hidden="true"] > .battle-paper-shell,
-.battle-screen[data-dialogue-hidden="true"] > .dialogue-controls {
+.battle-screen[data-dialogue-hidden="true"] > .dialogue-controls,
+.battle-screen[data-dialogue-hidden="true"] > .line-tabs {
   visibility: hidden;
   pointer-events: none;
 }

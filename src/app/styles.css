@@ -251,12 +251,27 @@ body {
 /* The talk's place (romance-scene.css, battle.css; 2026-11-27): the row of its controls at the scene's foot (a 44-px
    press and 4 px under it), which the window keeps above; on a phone held upright, its window's top this far above the
    scene's foot, and the room between for the window to grow down into. */
-:root { --vn-controls-row: 48px; }
+:root {
+  --vn-controls-row: 48px;
+  /* The room the window keeps under it for a line's card of 旅の図鑑 or 旅のことば (line-cards.css; 2026-11-28 user
+     decision: the window never moves for them): the card's padding, its name's line, two lines of its words, and the gap
+     over it. None on a screen too low for a card (its cards are tabs beside the controls: max-height 655px). */
+  --line-card-room: calc(2 * var(--ds-space-2) + var(--ds-text-body) * var(--ds-leading-body)
+    + 2 * var(--ds-text-note) * var(--ds-leading-body) + var(--ds-space-3));
+}
+@media (max-height: 655px) {
+  :root { --line-card-room: 0px; }
+}
 @media (max-width: 700px) and (min-height: 500px) and (orientation: portrait) {
   :root {
     --vn-window-top: calc(25dvh + 118px);
     --vn-window-room: calc(var(--vn-window-top) - var(--vn-controls-row));
   }
+}
+/* Tall enough for a card under the window (2026-11-28 user decision, G1): the window's top stands 30 px higher on every
+   line, so the room under it holds the card. */
+@media (max-width: 700px) and (min-height: 656px) and (orientation: portrait) {
+  :root { --vn-window-top: calc(25dvh + 148px); }
 }
 
 /* This stylesheet's things, named once (docs/14 「デザインの決まり」): an effect word's size larger than the steps, and
