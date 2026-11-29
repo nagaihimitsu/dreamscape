@@ -90,10 +90,10 @@ const useCompact = () => useMedia(LINE_CARDS_COMPACT_QUERY);
  * most; its whole entry opens on a press); a word's script, its reading and its meaning. A mark tells which (a lens for
  * 旅の図鑑, a book for 旅のことば; their names for readers). A button: a press opens the entry larger (`onOpen`), the line
  * waiting under it; a press elsewhere reads on. Put in the window (its last child, `.vn-window` or the battle's
- * `.battle-window`), it hangs under it. A flick sideways on the card (TOUCH.flickPx, more sideways than up or down;
- * 2026-11-29 user decisions) turns to the next of the line's items (turnItems: its cards, then the names met before that
- * wait at the lower right; to the left the next, to the right the one before), which comes in from the side the finger
- * went to, and the turn by the reading time stops for that line (GameApp); the flick opens nothing. Small dots in its
+ * `.battle-window`), it hangs under it. A flick on the card (TOUCH.flickPx; 2026-11-29 user decisions: sideways, then
+ * up and down too, up being the way to bring up what waits at the lower right) turns to the next of the line's items
+ * (turnItems: its cards, then the names met before that wait at the lower right; up or to the left the next, down or to
+ * the right the one before), which comes in from the side the finger went to, and the turn by the reading time stops for that line (GameApp); the flick opens nothing. Small dots in its
  * upper right corner, one an item, say which shows. A status region, always there, so readers hear each card as it comes; on a screen too low for a card
  * (LINE_CARDS_COMPACT_QUERY) they hear its name there, and the cards are tabs.
  */
@@ -108,7 +108,7 @@ export function LineCards() {
   // Where the finger went down on the card, and when a flick last turned it (its click opens nothing).
   const press = useRef<{ x: number; y: number } | null>(null);
   const flickedAt = useRef(0);
-  const [from, setFrom] = useState<"left" | "right" | null>(null);
+  const [from, setFrom] = useState<"left" | "right" | "top" | "bottom" | null>(null);
   const down = (event: PointerEvent) => {
     press.current = { x: event.clientX, y: event.clientY };
   };
@@ -118,10 +118,13 @@ export function LineCards() {
     if (!start || items.length < 2) return;
     const dx = event.clientX - start.x;
     const dy = event.clientY - start.y;
-    if (Math.abs(dx) < TOUCH.flickPx || Math.abs(dx) <= Math.abs(dy)) return;
+    // Up or to the left: the next item (it comes up from below, or in from the right); down or to the right: the one before.
+    const sideways = Math.abs(dx) > Math.abs(dy);
+    const way = sideways ? dx : dy;
+    if (Math.abs(way) < TOUCH.flickPx) return;
     flickedAt.current = performance.now();
-    setFrom(dx < 0 ? "right" : "left");
-    onTurn?.((at + (dx < 0 ? 1 : items.length - 1)) % items.length);
+    setFrom(sideways ? (dx < 0 ? "right" : "left") : (dy < 0 ? "bottom" : "top"));
+    onTurn?.((at + (way < 0 ? 1 : items.length - 1)) % items.length);
   };
   const open = () => {
     if (performance.now() - flickedAt.current < TOUCH.guardMs || !large) return;
