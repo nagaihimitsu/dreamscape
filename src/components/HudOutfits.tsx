@@ -2,6 +2,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { DismissLayer } from "./DismissLayer";
 import { NewDot, Sparkle, SPARKLE_MS, useCuePlaying } from "./fx";
 import { Icon } from "./icons";
+import { CloseButton } from "./Modal";
 import "./held-items.css";
 import "./hud-outfits.css";
 import { focusQuietly } from "./scene-focus";
@@ -118,10 +119,10 @@ export function HudOutfits({ options, worn, canChange, onWear, onOpen, gained, f
           data-testid="hud-outfits-panel">
           <div className="held-item-detail-heading">
             <strong id={`${id}-name`}>服を選ぶ</strong>
-            <button type="button" className="modal-close held-item-close" aria-label="服を閉じる" onClick={() => {
+            <CloseButton className="held-item-close" label="服を閉じる" onClose={() => {
               setOpen(false);
               buttonRef.current && focusQuietly(buttonRef.current);
-            }}><Icon name="close" />閉じる</button>
+            }} />
           </div>
           <ul className="hud-outfits-list">
             {options.map((option) => {

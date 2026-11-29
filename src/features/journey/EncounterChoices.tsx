@@ -2,6 +2,7 @@ import { InteractiveEnglish } from "../learning/InteractiveEnglish";
 import { choiceMark, revealTranslation, toggleTranslation, visible, TranslationAll } from "../learning/Translations";
 import type { Learning } from "../learning/useLearning";
 import "./encounter.css";
+import { TranslationToggle } from "../../components/TranslationToggle";
 
 /** Display-only information; eligibility and payment are decided by the domain. */
 export type EncounterChoiceView = {
@@ -71,15 +72,8 @@ export function EncounterChoices({
                 <span>{choice.cost ? formatMoney(choice.cost) : "無料"}</span>
               </div>}
             </div>
-            {choice.translationJa && !jaOnly && <button
-              type="button"
-              className="text-button encounter-choice-translate"
-              aria-expanded={isOpen}
-              aria-label={`選択肢${part}の訳を${isOpen ? "閉じる" : "見る"}`}
-              onClick={() => toggleTranslation(learning, id, part)}
-            >
-              {isOpen ? "訳を閉じる" : "訳を見る"}
-            </button>}
+            {choice.translationJa && !jaOnly && <TranslationToggle className="encounter-choice-translate" open={isOpen}
+              label={`選択肢${part}`} onToggle={() => toggleTranslation(learning, id, part)} />}
             {isOpen && choice.translationJa && !jaOnly && <p className="encounter-choice-translation" lang="ja">{choice.translationJa}</p>}
             {choice.unavailableReason && <p id={`${id}-${part}-reason`} className="encounter-choice-reason">{choice.unavailableReason}</p>}
           </div>

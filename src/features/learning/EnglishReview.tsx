@@ -16,6 +16,7 @@ import { toggleTranslation, type Part } from "./Translations";
 import { WordBook } from "./WordBook";
 import { pastBattleIds } from "../../domain/carry-over";
 import "./learning.css";
+import { TranslationToggle } from "../../components/TranslationToggle";
 
 /** A battle's answers as the notes keep them (learning-storage.ts) and as a battle on screen has them (its run). */
 type AnswerRecord = Pick<LearningState["records"][string], "contentHash" | "answers" | "englishLevel">;
@@ -293,15 +294,8 @@ export function EnglishReview({
                     </span>
                     <br />
                     <ReadAloudButton reader={reader} part={o.id} text={o.textEn} />
-                    <button
-                      className="text-button review-translation-toggle"
-                      type="button"
-                      aria-expanded={showTranslation(o.id)}
-                      aria-label={`選択肢${o.id}の訳を${showTranslation(o.id) ? "閉じる" : "見る"}`}
-                      onClick={() => toggle(o.id)}
-                    >
-                      {showTranslation(o.id) ? "訳を閉じる" : "訳を見る"}
-                    </button>
+                    <TranslationToggle className="review-translation-toggle" open={showTranslation(o.id)} label={`選択肢${o.id}`}
+                      onToggle={() => toggle(o.id)} />
                     {showTranslation(o.id) && <span>{tr.optionsJa[o.id]}</span>}{" "}
                     {answer.optionId === o.id && (
                       <strong>（選んだ答え）</strong>

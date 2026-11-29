@@ -41,6 +41,7 @@ import type { Learning } from "../learning/useLearning";
 import { EncounterChoices, type EncounterChoiceView } from "./EncounterChoices";
 import "../romance/romance-scene.css";
 import "./encounter.css";
+import { TranslationToggle } from "../../components/TranslationToggle";
 
 export type EncounterScreenView = {
   id: string;
@@ -217,9 +218,7 @@ export function EncounterScreen({ view, learning, englishOff = false, speed, red
                 <p className="encounter-quiz-prompt" data-no-advance>
                   <InteractiveEnglish text={quiz.questionEn} vocabulary={[]} label="問題文" onDoubleTap={() => revealTranslation(learning, quiz.id, "question")} />
                 </p>
-                <button type="button" className="text-button" aria-expanded={visible(learning, quiz.id, "question")} onClick={() => toggleTranslation(learning, quiz.id, "question")}>
-                  {visible(learning, quiz.id, "question") ? "訳を閉じる" : "訳を見る"}
-                </button>
+                <TranslationToggle open={visible(learning, quiz.id, "question")} label="問題文" onToggle={() => toggleTranslation(learning, quiz.id, "question")} />
                 {visible(learning, quiz.id, "question") && <p>{quiz.questionJa}</p>}
                 </>}
                 {quiz.result && <><p role="status">{quiz.result}</p><button type="button" className="next" data-testid="encounter-advance" aria-label="続きを読む" onClick={continueFromResult}><span aria-hidden="true">→</span></button></>}

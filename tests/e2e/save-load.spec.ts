@@ -514,7 +514,7 @@ test("an unreadable save that another tab replaces before the start is kept, and
 
   await ops.fillNames(page);
   await page.getByRole("button", { name: "元のデータを退避して新しく始める" }).click();
-  await expect(page.getByText("別の画面でセーブが更新されています。ページを読み込み直してからやり直してください。")).toBeVisible();
+  await expect(page.getByText("別のタブでセーブが更新されています。ページを読み込み直してからやり直してください。")).toBeVisible();
   await expect(page.getByLabel("主人公の名前")).toBeVisible();
   await expect(page.getByTestId("travel-menu")).toHaveCount(0);
   const storage = await allStorage(page);
@@ -551,7 +551,7 @@ test("the title offers no start or deletion over another journey's save, and dis
     };
   });
   await page.reload();
-  await expect(page.getByRole("alert")).toContainText("このブラウザの保存領域を読み取れません。保存の設定を確認してください。");
+  await expect(page.getByRole("alert")).toContainText("このブラウザの保存領域を読み取れません。ブラウザの保存設定を確認してください。");
   await ops.fillNames(page);
   await expect(ops.startButton(page)).toBeDisabled();
   await expect(page.getByRole("button", { name: "保存データを消去する" })).toBeDisabled();

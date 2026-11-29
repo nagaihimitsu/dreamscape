@@ -115,7 +115,7 @@ export function AgainDialog({ game, journeyId, memory, difficulty, onDifficulty,
     <div className="name-form">
       <DifficultyFields value={difficulty} onChange={onDifficulty} journeyId={journeyId} />
     </div>
-    {memory.status === "invalid" && memory.raw === null && <p role="alert">このブラウザの保存領域を読み取れないため、始められません。保存の設定を確認してください。</p>}
+    {memory.status === "invalid" && memory.raw === null && <p role="alert">このブラウザの保存領域を読み取れないため、始められません。ブラウザの保存設定を確認してください。</p>}
     <ModalAnswers
       cancel={<button type="button" className="secondary" autoFocus onClick={onCancel}>やめる</button>}
       action={<button type="button" className="primary" data-testid="again-confirm"
