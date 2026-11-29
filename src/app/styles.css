@@ -755,10 +755,6 @@ dialog.modal[aria-labelledby="settings-title"] .name-form.difficulty-settings {
   color: var(--ds-ink-muted);
   opacity: 1;
 }
-.name-form .name-defaults {
-  grid-column: 1 / -1;
-  margin: -8px 0 0;
-}
 .fine-print {
   font-size: var(--ds-text-small);
   color: var(--ds-ink-muted);
@@ -1142,7 +1138,7 @@ dialog.modal[aria-labelledby="settings-title"] .setting-sub {
 }
 /* 英語's quiz level: a little room before the checkboxes, or the line under 「日本語のみ」, under it. */
 dialog.modal[aria-labelledby="settings-title"] .name-form.difficulty-settings + .translation-setting { margin-top: var(--ds-space-1); }
-dialog.modal[aria-labelledby="settings-title"] .name-form.difficulty-settings + .setting-english-off { margin: var(--ds-space-2) 0 var(--ds-space-1); }
+
 /* 旅's line about money, under the names (or the line that they cannot change now). */
 dialog.modal[aria-labelledby="settings-title"] .name-form + .fine-print { margin: var(--ds-space-2) 0 0; }
 /* 「解説の出典」: the quiz explanation's sources, first under the title bar, each a link on its own 44-px row. */
@@ -1813,10 +1809,6 @@ img { -webkit-user-drag: none; }
   .intro .name-form .primary {
     grid-column: 1 / -1;
     margin-top: 0;
-  }
-  /* The difficulty's folded line (2026-11-19) takes the room the closer rows give back. */
-  .intro .name-form .name-defaults {
-    margin-top: -4px;
   }
 }
 

@@ -15,7 +15,7 @@ import { defineMiniGame } from "../contract";
  * round goes on), or presses 「どこ？」, or does nothing until she points it out (8 s; 4 s in the rounds after one the
  * player left to her), and the next round comes either way. Outcomes: all three found by the player with at most one
  * wrong look in all (`found`), with more (`found_slow`), or any of them pointed out by her (`pointed`). ★3 asks for no
- * wrong look and the whole look within 5.1 s (the search bot, bot.test.ts: about 3 in 10 average players, 7 in 10
+ * wrong look and the whole look within 5.1 s (the search bot, when tuned: about 3 in 10 average players, 7 in 10
  * skilled ones, under 1 in 10 careless ones). Nothing is random (the seed only shuffles which other stall stands where
  * and who does what); the street claims nothing about the place (an ordinary street from above).
  *

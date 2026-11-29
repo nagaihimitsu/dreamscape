@@ -126,7 +126,7 @@ export function unknownJourneyFiles(sources: ContentSources): ContentWarning[] {
  * game's code (CODE_IMAGE_FILES) refers to: every file of a
  * journey's public/ folder and of the root public/assets/. The rest of the
  * root public/ (browser icons, the web app manifest) is linked from
- * index.html and checked by app-icons.test.ts.
+ * index.html.
  */
 export function unusedPublicFiles(sources: ContentSources): ContentWarning[] {
   const used = new Set([...imageReferences(sources).map((image) => path.posix.normalize(image.path)), ...CODE_IMAGE_FILES]);

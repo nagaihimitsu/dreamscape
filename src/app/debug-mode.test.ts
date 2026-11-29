@@ -88,7 +88,7 @@ describe("Debug mode password", () => {
   });
 });
 
-// Debug's speed of the voices (2026-11-13 user request; the rule: src/audio/voice-rate.test.ts).
+// Debug's speed of the voices (2026-11-13 user request; the rule: src/audio/voice-rate.ts).
 describe("Debug's speed of the voices", () => {
   it("is a device preference under its own versioned key, beside the switch", () => {
     expect(DEBUG_VOICE_RATE_KEY).toBe("dreamscape.debug-voice-rate.v1");

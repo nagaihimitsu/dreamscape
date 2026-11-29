@@ -26,7 +26,7 @@ export function TitleNameFields({ player, heroine, onPlayer, onHeroine, playerRe
       <input name="heroineName" value={heroine} placeholder={balance.defaultHeroineName} maxLength={balance.maxNameLength}
         autoComplete="off" aria-describedby="title-name-defaults" onChange={(event) => onHeroine(event.target.value)} />
     </label>
-    <p className="fine-print name-defaults" id="title-name-defaults">
+    <p className="sr-only" id="title-name-defaults">
       空欄のままなら「{balance.defaultPlayerName}」「{balance.defaultHeroineName}」になります。
     </p>
   </>;

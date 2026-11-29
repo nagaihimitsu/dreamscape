@@ -5,7 +5,7 @@ import type { MehndiSpot } from "./rules";
 // FARHANA's, she knows that something is hidden but not what or where: she says 「ちゃんと、隠したものがあるんだから」 in
 // every branch, and is surprised by what the player finds). None says 名前 (in two branches it is not his name), and none
 // says what hides where. The words are kept here, out of the .tsx, with which of them she says when (mehndiAnswer) and for
-// how long (mehndiSaidMs): pure, so that the tests can read them (lines.test.ts). No React and no browser (the story checks
+// how long (mehndiSaidMs): pure. No React and no browser (the story checks
 // read this file through the definition's load()).
 
 /** Her word at a wrong place (the look goes on), by the place, then before the hints; and her hint of the area. */
