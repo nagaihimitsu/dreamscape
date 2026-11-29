@@ -131,7 +131,7 @@ export function DepartureLuggage({ carried, left }: { carried: readonly PackedIt
  * above it, so ≡メニュー's 「画面の出典」 lists the photo with its credit and the note that the copy is reduced and cropped
  * (PhotoCredits.tsx recapPhotos). It stays until a tap anywhere on it (once the double-tap moment of holdTaps has passed)
  * or Enter, Space or Esc (not a key meant for the header or an open dialog), or until the screen changes; no words say to
- * tap (2026-11-27). A long recap scrolls inside it on a short phone.
+ * tap (2026-11-27). In document.body, outside the app shell, and no swipe scrolls under it, as the night's card (2026-11-29).
  */
 export function ResumeRecapCard({ recap, cityId, heroineName, reduceMotion, onClose }: {
   recap: ResumeRecap;
@@ -168,7 +168,9 @@ export function ResumeRecapCard({ recap, cityId, heroineName, reduceMotion, onCl
     document.addEventListener("keydown", onKey, true);
     return () => document.removeEventListener("keydown", onKey, true);
   }, []);
-  return <section className={`resume-recap${reduced ? " is-reduced" : ""}`} aria-labelledby="resume-recap-title" data-testid="resume-recap"
+  // Outside the app shell, as the night's card is: free time's card gestures (useCardGestures, on the shell) never see its
+  // taps, so a finger that moves a little still ends it, and a drag on it never lifts a card under it.
+  return createPortal(<section className={`resume-recap${reduced ? " is-reduced" : ""}`} aria-labelledby="resume-recap-title" data-testid="resume-recap"
     onClick={() => end.current()}>
     <NightBackdrop cityId={cityId} />
     <div className="resume-recap-content">
@@ -183,7 +185,7 @@ export function ResumeRecapCard({ recap, cityId, heroineName, reduceMotion, onCl
       {recap.heroine && <HeroineNote className="resume-recap-heroine" label={heroineName} hideLabel text={recap.heroine.textJa} cityId={recap.heroine.cityId} testId="recap-heroine-line" />}
       <p className="sr-only">{NIGHT_TAP_HINT_JA}</p>
     </div>
-  </section>;
+  </section>, document.body);
 }
 
 /** The keys that end the recap at once (a held key's repeats do not). */

@@ -97,19 +97,21 @@
 
 /* ── 前回までのあらすじ ── the whole screen under the header, as 「ホテルで休みました。」 is (2026-11-29 user decision): the city
    at night behind it (NightBackdrop, night-rest.css), the record in white words in the middle, the header above it (its
-   ≡メニュー lists the photo's credit). Over the night screen and a notice; under the header's panels. A tap ends it; a long
-   one scrolls inside it on a short phone. */
+   ≡メニュー lists the photo's credit). In document.body, over the night screen and a notice, under the header's panels. Like
+   the night's card it takes every tap and no swipe scrolls under it (touch-action: none: a finger that moves a little while
+   tapping still ends it, never a scroll that would cancel the tap); it does not scroll, its photo shrinks to fit instead. */
 .resume-recap {
   position: fixed;
   z-index: var(--ds-layer-night-over);
   inset: 0;
   display: flex;
   flex-direction: column;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  overflow: hidden;
   padding: calc(var(--hud-h, 96px) + var(--ds-space-4)) var(--ds-space-4) calc(var(--ds-space-6) + var(--ds-safe-bottom));
   background: var(--ds-night);
   color: var(--ds-on-dark);
+  pointer-events: auto;
+  touch-action: none;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   -webkit-user-select: none;
@@ -136,7 +138,8 @@
 /* --ds-on-dark-muted on the night colour: about 13:1; --ds-on-dark about 16:1. */
 .resume-recap-title { margin: 0; color: var(--ds-on-dark-muted); font-size: var(--ds-text-small); font-weight: var(--ds-weight-bold); letter-spacing: var(--ds-tracking-2); }
 .resume-recap-when { margin: var(--ds-space-1) 0 0; color: var(--ds-on-dark-muted); font-size: var(--ds-text-small); line-height: var(--ds-leading-body); }
-.resume-recap-photo { width: 100%; margin: var(--ds-space-4) 0 0; }
+/* At most about a third of the screen's height, so the record and her line fit under it on a small phone. */
+.resume-recap-photo { width: min(100%, 54vh); margin: var(--ds-space-4) 0 0; }
 /* The album's illustration in the same 3:2 frame as the album (a picture of another shape keeps its middle); a place's
    photo is its 3:2 `recap` copy. */
 .resume-recap-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--ds-radius-control); background: var(--ds-photo-mat); }
@@ -156,9 +159,9 @@
 .resume-recap-chapter p:last-child { margin: var(--ds-space-2) 0 0; font-size: var(--ds-text-note); line-height: var(--ds-leading-reading); overflow-wrap: anywhere; }
 /* Her line looking back on the place finished last, under the record (resumeRecap), as on the night's recap. */
 .resume-recap .resume-recap-heroine { width: 100%; margin: var(--ds-space-4) 0 0; text-align: left; }
-/* A short landscape phone: the photo smaller, so more of the record shows at once. */
+/* A short landscape phone: the photo stays out (as the night's card leaves its moon out) to keep the record whole. */
 @media (max-height: 500px) {
-  .resume-recap-photo { width: min(100%, var(--ds-card-narrow)); max-width: 60%; }
+  .resume-recap-photo { display: none; }
 }
 
 /* ── 荷造りの場面 ── over the whole screen in the light ground of the arrival's title card; the suitcase (drawn: a rounded case
