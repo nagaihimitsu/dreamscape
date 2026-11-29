@@ -7,6 +7,14 @@ Claude Code に、確認を挟まずに改善を続けさせるときの一覧�
 - **2026-11-29 23:59（日本時間）まで**の試し。期限を過ぎたら、新しい作業を始めずに、ループを止め、結果を「記録」に書いて終える。
 - 期限を延ばすか、やめるかはユーザーが決める。
 
+## いまの目標：点検を必要最小限にする（2026-11-29 のユーザーの指示）
+
+「点検が多すぎるのが問題なので、必要最小限になるようにいらない点検を消し続けろ」。テスト・確認の道具・確認の段を、次のどちらかに当たるものだけ残し、ほかは消す。
+
+- 残す：ゲームや保存が壊れるのを止めるもの（進めなくなる・参照先がない・二重に払う／受け取る・保存が食い違う。`content:build` の検査、`test:walk` の探索テスト、保存・支払いのテスト）と、AGENTS.md に残す決まり（告白を乱数で変えない・出典の印。`design-tokens.test.ts` は AGENTS.md が名指しするので残す）。
+- 消す：注意を出すだけの道具、テストのためのテスト、同じことを別の形で二度確かめるもの、文言や見た目の細部を固定するだけのもの。
+- 消したら、その点検を書いた資料（docs・authoring）からも外す。
+
 ## 回し方（1回分）
 
 1. このファイルを読み、「未着手」のいちばん上の1件を選ぶ。なければ「候補を探す」をする。
@@ -43,6 +51,8 @@ Claude Code に、確認を挟まずに改善を続けさせるときの一覧�
 
 
 ## 済み
+
+- 点検を消した（1回目）：画面を押し続けるモンキー（`tests/e2e/explore/monkey.spec.ts`・`playwright.explore.config.ts`・`npm run test:e2e:explore`）、手動の確認の「旅を多くの種で歩く」仕事、文の点検（`text:check`）・出典の題の点検（`sources:check`）・使っていない欄の点検（`content:unused`）と、それだけが使う `json-lines.ts`、テストの並べ方と GitHub の設定を確かめるテスト（`scripts/e2e-specs.test.ts`）。手動の確認は WebKit だけの `e2e-webkit.yml` にした。用語の台帳（`terms.json`）は書く人が見る資料として残した。
 
 - クラウドの作業環境で、Playwright の版のブラウザがないとき `/opt/pw-browsers/chromium` を自動で使う（`playwright.config.ts`）。`DREAMSCAPE_CHROMIUM` を付け忘れて E2E と `npm run screens` が1件も起動しなかった。
 - E2E の `ops.chooseJourney` を、もう選ばれている旅行編のときは読み込み直すようにした。#367 でインド編が先頭（最初から選ばれる）になり、`placeSave` の後に選んでも保存が開かず、`tour.spec.ts`・`inter-city.spec.ts`（gate）と `npm run screens` のツアー3枚が落ちていた。

@@ -599,7 +599,6 @@ interface MiniGamePlayProps<Params, Outcome extends string> {
 ### 6.5 ランダムウォーク
 
 - `listPlayerActions` がミニゲームの所で `{ kind: "minigame", outcome }` を出すので、`tests/explore/journey-walk.test.ts` は変えずに、全ての場面のミニゲームを、結果を種付きで選んで通る。毎手の保存・詰みの検査もそのまま。
-- モンキー（E2E の探索）は、開始のボタンと層の操作を押す。「中断する」もあるので、押せる物は無くならない。
 
 ### 6.6 Debug の結果のボタンと見本の部屋
 

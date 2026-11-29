@@ -5,7 +5,7 @@ import { getJourney } from "../content/journeys";
 import { scenes } from "../content";
 import { advanceDate, chooseDate, validateGameState } from "../domain/game";
 import { screenFor } from "../domain/screen";
-import { debugExampleUrls, debugSessionExampleUrls } from "../../scripts/dev/screen-gallery";
+import { debugExampleUrls } from "../../scripts/dev/screen-gallery";
 import { installPreparingJourneyTestCities } from "./test-cities";
 import { debugQueryString, parseDebugQuery, settingsQuery, type DebugQuery } from "./debug-query";
 import { relationshipAt } from "./scenario-builders";
@@ -390,15 +390,6 @@ describe("the URL list in docs/10", () => {
 
   it.each(urls)("opens %s", (search) => {
     expect(["scene", "map"]).toContain(opens(search));
-  });
-
-  it("gives the monkey every example that opens a scene with a game state as a Debug start point, and only those", () => {
-    // The monkey (tests/e2e/explore/monkey.spec.ts) reads the game state of each start point;
-    // the map check shows none, so a start there could only fail.
-    const examples = debugExampleUrls(docs).map((item) => item.url);
-    const starts = debugSessionExampleUrls(docs).map((item) => item.url);
-    expect(starts).toEqual(examples.filter((url) => opens(url) === "scene"));
-    expect(starts.length).toBeGreaterThan(10);
   });
 });
 

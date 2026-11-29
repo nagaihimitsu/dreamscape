@@ -35,7 +35,6 @@
     "test:e2e": "playwright test",
     "test:e2e:prod": "playwright test -c playwright.prod.config.ts",
     "test:e2e:sample": "playwright test -c playwright.sample.config.ts",
-    "test:e2e:explore": "playwright test -c playwright.explore.config.ts",
     "test:e2e:webkit": "playwright test -c playwright.webkit.config.ts",
     "pretest:walk": "npm run content:build -- --with-sample",
     "test:walk": "vitest run --silent=false tests/explore/journey-walk.test.ts",
@@ -54,10 +53,7 @@
     "voice:tag": "tsx scripts/voice-tag-cli.ts",
     "voice:pitch": "tsx scripts/voice-pitch-cli.ts",
     "story:move-memos": "tsx scripts/move-story-memos.ts",
-    "branch:after-squash": "tsx scripts/branch-after-squash-cli.ts",
-    "sources:check": "tsx scripts/sources-check-cli.ts",
-    "content:unused": "tsx scripts/content-unused-cli.ts",
-    "text:check": "tsx scripts/text-check-cli.ts"
+    "branch:after-squash": "tsx scripts/branch-after-squash-cli.ts"
   },
   "dependencies": {
     "inkjs": "^2.4.0",
