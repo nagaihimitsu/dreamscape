@@ -14,7 +14,7 @@ import {
   withDebugClock, withDebugFlags, withDebugStage,
 } from "./debug-edits";
 import { createDebugState, defaultDebugSettings, resolveDebugLaunch, type DebugSettings } from "./debug-state";
-import { atPlace, cityStart, finishEpisode } from "./scenario-builders";
+import { atPlace, cityStart, finishEpisode, relationshipAt } from "./scenario-builders";
 
 // Debug's flags and free time's clock (2026-11-15 user request 「〜〜のフラグを得たことにする」「自由時間を指定する」).
 const free = (cityId: string, input: Partial<DebugSettings> = {}): DebugSettings =>
@@ -109,7 +109,7 @@ describe("Debug's 恋の段階 (2026-11-16)", () => {
   });
 
   it("leaves play's rule as it is: a stage below what the relationship values and completed dates reach rises where play evaluates it", () => {
-    const reached = { ...createDebugState(free("delhi", { id: "delhi_hotel_hub" })), affection: 2, trust: 1, playedDateIds: ["gt_delhi_date_india_gate"] };
+    const reached = { ...createDebugState(free("delhi", { id: "delhi_hotel_hub" })), ...relationshipAt.stage2, playedDateIds: ["gt_delhi_date_india_gate"] };
     const lowered = withDebugStage({ ...reached, romanceStage: 2 }, 1);
     expect(lowered.romanceStage).toBe(1);
     expect(evaluateProgression(lowered).romanceStage).toBe(2);

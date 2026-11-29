@@ -8,7 +8,7 @@ import { secureRomanceRoll } from "../random/romance-source";
 import { canAccessFreeTime, leaveBattleResult } from "./chapter";
 import { evaluateProgression, getPlayerAddress, type Availability, type GameState } from "./game";
 import { createRomanceRollPlan, resolveRomanceChoice } from "./romance-random";
-import { deriveRelationshipTone } from "./romance-tone";
+import { relationshipTone } from "./romance-tone-scale";
 import { scoreQuizAnswer } from "./quiz-answer";
 import type { ActiveEncounter } from "./encounter-state";
 import placeRuleData from "../content/generated/content/encounters/entry-rules.json";
@@ -233,7 +233,7 @@ export function getEncounterOptionAvailability(state: GameState, index: number):
 }
 
 function variables(state: GameState) {
-  return { player_address: getPlayerAddress(state), romance_stage: state.romanceStage, ending_reached: state.endingReached, relationship_tone: deriveRelationshipTone(state) };
+  return { player_address: getPlayerAddress(state), romance_stage: state.romanceStage, ending_reached: state.endingReached, relationship_tone: relationshipTone(state) };
 }
 function checkedStep(step: StoryStep): StoryStep {
   if (step.effects.length) throw new Error("道中交流に未対応の効果があります。");

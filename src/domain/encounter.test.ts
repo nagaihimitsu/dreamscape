@@ -5,7 +5,7 @@ import { encounters } from "../content/encounters";
 import type { EncounterDefinition } from "../content/encounter-schemas";
 import { responseProfiles, sceneConditions, stories } from "../content";
 import { sceneConditionTruths } from "./scene-conditions";
-import { finishEpisode } from "../dev/scenario-builders";
+import { finishEpisode, relationshipAt } from "../dev/scenario-builders";
 import { loadGame, saveGame, type StorageLike } from "../persistence";
 import { startTourismEncounter, chooseEncounter, advanceEncounter, answerEncounterQuiz, finishEncounter, getEncounterOptionAvailability, validateEncounterState } from "./encounter";
 import { encounterOffered, meetEncounter, observeLandmark } from "../../tests/fixtures/encounter-moment";
@@ -497,12 +497,13 @@ EXTERNAL cond(text)
     expect(savedLottery.travelBudget).toBe(quiz.travelBudget);
   });
   it("evaluates existing stage thresholds after a gift without counting it as a date", () => {
-    const start = { ...ready(), playedDateIds: ["milano_cafe_01"], affection: 1, trust: 0, spark: 1 };
+    // One affection and one trust short of stage 2: the café and the gift raise both (and lower spark by one).
+    const start = { ...ready(), playedDateIds: ["milano_cafe_01"], affection: relationshipAt.stage2.affection - 1, trust: relationshipAt.stage2.trust - 1, spark: relationshipAt.stage2.spark + 1 };
     let state = finish(choose(meetEncounter(start, CAFE, () => 0), 2));
     state = choose(meetEncounter(state, GIFT, () => 0), 0);
     expect(state.romanceStage).toBe(1);
     state = finish(state);
-    expect(state.romanceStage).toBe(2);
+    expect(state.romanceStage, JSON.stringify({ affection: state.affection, trust: state.trust, spark: state.spark })).toBe(2);
     expect(completedDateCount(state)).toBe(1);
     expect(state.playedDateIds).toEqual(["milano_cafe_01"]);
 
