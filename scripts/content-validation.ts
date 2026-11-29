@@ -182,6 +182,24 @@ function checkPublishedSources(sources: ContentSources): void {
 }
 
 /**
+ * No source is checked on a day still to come (AGENTS.md 「出典や確認日を捏造しない」; 2026-11-30: any valid date passed,
+ * 2099-12-31 too). A day ahead of the build's own (UTC) is allowed, as a writer east of it may already be on the next
+ * day. Every `checkedAt` of every JSON file (sources, images, sounds, ledgers), the sample's included. `today` is the
+ * build's day (YYYY-MM-DD) by default.
+ */
+export function checkSourceDates(files: ReadonlyMap<string, Buffer | null>, today = new Date().toISOString().slice(0, 10)): void {
+  const latest = new Date(`${today}T00:00:00Z`);
+  latest.setUTCDate(latest.getUTCDate() + 1);
+  const limit = latest.toISOString().slice(0, 10);
+  for (const [file, bytes] of files) {
+    if (!bytes || !file.endsWith(".json")) continue;
+    for (const match of bytes.toString("utf8").matchAll(/"checkedAt"\s*:\s*"(\d{4}-\d{2}-\d{2})"/gu))
+      if (match[1] > limit)
+        throw new Error(`出典の確認日 ${match[1]} がまだ来ていない日です: ${file}（Source checked in the future）。実際に確かめた日を書いてください。`);
+  }
+}
+
+/**
  * A quiz file is named after its quiz ID: `quizzes/<id>.json`, an example
  * quiz `quizzes/<id>.example.json` (docs/02 「IDの付け方」). Checked on the
  * loaded data, before the schemas, so the message names the file even when
@@ -257,6 +275,7 @@ export function validateContent(sources: ContentSources,
     throw new Error(`Missing default background: content/romance/presentation.json must define backgrounds.${DEFAULT_BACKGROUND_ID} (the shared default of every journey)`);
   checkJourneyCities(sources);
   checkPublishedSources(sources);
+  checkSourceDates(sources.tree.files);
   checkQuizFileNames(sources);
   // The game's static files (root public/ plus every journey's public/), listed by the loader.
   const { publicFiles } = sources;
