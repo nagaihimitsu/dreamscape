@@ -9,10 +9,15 @@ import { whenLaidOut } from "./when-laid-out";
 import "./place-map.css";
 import "./travel-menu.css";
 
-/** The closest the small map comes (both marks still show with their labels). */
-const INSET_MAX_ZOOM = 16;
-/** Room around the marks: the selected place's name above its disc, 「現在地」 under its ring and clear of the map's credit. */
-const INSET_PADDING = { paddingTopLeft: [36, 38] as L.PointTuple, paddingBottomRight: [36, 48] as L.PointTuple, maxZoom: INSET_MAX_ZOOM };
+/** The closest the small map comes (both marks still show with their labels; 2026-11-29: from 16, where two places a
+ * street apart drew their marks over each other). */
+const INSET_MAX_ZOOM = 18;
+/** Room around the marks: the selected place's name above its disc (its 22-px radius, a gap and the name's line),
+ * 「現在地」 under its ring and clear of the map's credit. */
+const INSET_PADDING = { paddingTopLeft: [36, 48] as L.PointTuple, paddingBottomRight: [36, 48] as L.PointTuple, maxZoom: INSET_MAX_ZOOM };
+/** With the selected place to the south, the names change sides: 「現在地」 above its ring, the place's name under
+ * its larger disc and clear of the credit. */
+const INSET_PADDING_SOUTH = { paddingTopLeft: [36, 40] as L.PointTuple, paddingBottomRight: [36, 60] as L.PointTuple, maxZoom: INSET_MAX_ZOOM };
 const INSET_FLY_S = 0.4;
 
 const mark = (L: Leaflet, place: TravelPlace, html: string, size: number) => L.marker([place.latitude, place.longitude], {
@@ -62,7 +67,9 @@ function LeafletInsetMap({ L, here, there, name, glyph, visited = [], onView }: 
   useEffect(() => {
     const frame = container.current;
     if (!frame) return;
-    const map = L.map(frame, { zoomControl: false, dragging: false, touchZoom: false, doubleClickZoom: false, scrollWheelZoom: false, boxZoom: false, keyboard: false });
+    // zoomSnap 0: the view fits the two marks exactly. On whole zoom steps it could come out up to twice as far,
+    // and two places far apart drew their marks over each other in the 136-px frame (2026-11-29, Delhi at 320 px).
+    const map = L.map(frame, { zoomSnap: 0, zoomControl: false, dragging: false, touchZoom: false, doubleClickZoom: false, scrollWheelZoom: false, boxZoom: false, keyboard: false });
     map.attributionControl.setPrefix(false);
     // Tiles and marks are pictures only: the credit's link stays the one thing a reader can reach.
     map.getPane("mapPane")?.setAttribute("aria-hidden", "true");
@@ -102,8 +109,12 @@ function LeafletInsetMap({ L, here, there, name, glyph, visited = [], onView }: 
     // At the current place one mark only: the selected disc with the current place's ring.
     const from = here && here.id !== there.id ? here : null;
     const stamp = (place: TravelPlace) => (visitedKey.split(" ").includes(place.id) ? " is-visited" : "");
-    if (from) mark(L, from,`<span class="travel-map-marker is-here${stamp(from)}" aria-hidden="true">${markGlyphs(false, false)}</span><span class="travel-map-marker-label is-below" aria-hidden="true">現在地</span>`, 32).addTo(group);
-    mark(L, there,`<span class="travel-map-marker is-selected${here && !from ? " is-here" : ""}${stamp(there)}" aria-hidden="true">${markGlyphs(glyph === PLACE_MARK.main, glyph === PLACE_MARK.date)}</span><span class="travel-map-marker-label" aria-hidden="true">${escapeHtml(name)}</span>`, 44).addTo(group);
+    // Each name on the outer side of its mark: the selected place's above its disc and 「現在地」 under its ring, or the
+    // other way round when the selected place lies to the south (2026-11-29: two places a street apart north and south
+    // put both names between the marks, over the ring).
+    const south = !!from && there.latitude < from.latitude;
+    if (from) mark(L, from,`<span class="travel-map-marker is-here${stamp(from)}" aria-hidden="true">${markGlyphs(false, false)}</span><span class="travel-map-marker-label${south ? "" : " is-below"}" aria-hidden="true">現在地</span>`, 32).addTo(group);
+    mark(L, there,`<span class="travel-map-marker is-selected${here && !from ? " is-here" : ""}${stamp(there)}" aria-hidden="true">${markGlyphs(glyph === PLACE_MARK.main, glyph === PLACE_MARK.date)}</span><span class="travel-map-marker-label${south ? " is-below" : ""}" aria-hidden="true">${escapeHtml(name)}</span>`, 44).addTo(group);
     // The view needs the frame's size (in a dialog, a frame or so later).
     return whenLaidOut(frame, () => {
       map.invalidateSize();
@@ -114,8 +125,9 @@ function LeafletInsetMap({ L, here, there, name, glyph, visited = [], onView }: 
         return;
       }
       const bounds = L.latLngBounds([[from.latitude, from.longitude], [there.latitude, there.longitude]]);
-      if (animate) map.flyToBounds(bounds, { ...INSET_PADDING, duration: INSET_FLY_S });
-      else map.fitBounds(bounds, { ...INSET_PADDING, animate: false });
+      const padding = south ? INSET_PADDING_SOUTH : INSET_PADDING;
+      if (animate) map.flyToBounds(bounds, { ...padding, duration: INSET_FLY_S });
+      else map.fitBounds(bounds, { ...padding, animate: false });
     });
   }, [L, here, there, name, glyph, visitedKey]);
 
