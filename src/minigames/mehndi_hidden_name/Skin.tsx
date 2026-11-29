@@ -75,7 +75,7 @@ const LAMP_SHOW_MS = 120;
 const AIM_JA = "離すと、ここ";
 const SOUNDS = { found: "clue_new", wrong: "ui_tap" } as const;
 
-// The hand's shapes, as data the drawing reads (skin.test.ts measures where the writing and the decorations lie from them).
+// The hand's shapes, as data the drawing reads (where the writing and the decorations lie is measured from them).
 /** The four fingers and the thumb: a rounded bar each, turned about a point at its base; `tip`: how far the fingertip is dyed. */
 export const MEHNDI_FINGERS = [
   { x: 66, y: 118, width: 34, height: 140, rx: 17, rotate: -7, cx: 83, cy: 248, tip: 30 },

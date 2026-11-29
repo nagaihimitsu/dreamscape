@@ -415,7 +415,7 @@ describe("save format v25 (docs/07: one format per version, no migration)", () =
   });
 
   it("writes 旅の図鑑, an optional field of v23: empty in a new game, kept through save and load, absent in an older save", () => {
-    // The terms the lines' # term: named: the sample's fictional 三時パン (src/domain/glossary.test.ts holds the recording rule).
+    // The terms the lines' # term: named: the sample's fictional 三時パン (src/domain/glossary.ts holds the recording rule).
     const fresh = createGame();
     expect(fresh.glossary).toEqual([]);
     const state: GameState = { ...cityStart("mihon"), glossary: ["smp_term_mihon_sanji_pan"] };
@@ -461,7 +461,7 @@ describe("save format v25 (docs/07: one format per version, no migration)", () =
   });
 
   it("writes the album of v22: empty in a new game, kept through save and load, and required", () => {
-    // The photos the lines' # photo: took: the sample's album illustrations (src/domain/album.test.ts holds the recording
+    // The photos the lines' # photo: took: the sample's album illustrations (src/domain/album.ts holds the recording
     // rule and what an album may name).
     const fresh = createGame();
     expect(fresh.album).toEqual([]);

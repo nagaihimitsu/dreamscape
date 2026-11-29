@@ -47,7 +47,7 @@ export const BARAAT_PHRASES: readonly BaraatPhrase[] = [
  * tap at a rest is one); stumbling: extra taps at least as many as the beats met, and at least 8 (mashing), or more than
  * 4 with 18 met (every beat met, then mashing in the excitement: group2 N7). ★3 for in step with 16 beats or more right
  * on the drum and every rest held. The field shows the feet tangling from the second extra tap of a beat (tangleExtra;
- * display only, group2 N6: baraatFeet). Round 3's bots (rules.test.ts): the average dancer is in step nearly always but
+ * display only, group2 N6: baraatFeet). Round 3's bots (measured when it was tuned): the average dancer is in step nearly always but
  * ★3 about a third of the time; the careless one mostly dances off the beat (the story's default).
  */
 export const BARAAT_NUMBERS = {

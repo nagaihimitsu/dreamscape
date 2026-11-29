@@ -36,7 +36,7 @@ export async function expectNoDebugCode(page: Page, paths: readonly string[], al
 /**
  * Tiers (docs/10「E2Eの段」): each test names the tiers it runs in, and every
  * tier is its own CI job. A test without one of these tags runs nowhere,
- * which scripts/e2e-specs.test.ts refuses.
+ * which the specs avoid.
  * - gate: the main flows, on the development server.
  * - prod: also against the production build (`vite preview` of `npm run build`).
  * - smoke: also in the WebKit (iPhone) run (playwright.webkit.config.ts). Not a gate.

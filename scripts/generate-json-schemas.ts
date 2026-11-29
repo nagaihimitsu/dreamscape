@@ -4,7 +4,7 @@ import { EDITOR_SETTINGS_FILE, SCHEMA_DIRECTORY, generatedSchemaFiles, readEdito
 
 // npm run schemas:build: write the editor's JSON Schema files (authoring/schemas/) and their mapping in
 // .vscode/settings.json (`json.schemas`; the file's other settings stay). Unchanged files are not rewritten,
-// and a schema file no longer generated is removed. scripts/json-schemas.test.ts checks they are current.
+// and a schema file no longer generated is removed.
 try {
   const root = process.cwd();
   const settingsFile = path.join(root, EDITOR_SETTINGS_FILE);
