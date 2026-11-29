@@ -19,25 +19,28 @@ export function standsAlone(text: string, at: number, name: string): boolean {
   return !(before && kanji(before) && kanji(name[0]));
 }
 
-/** Where `name` first stands alone in `text`, or -1. */
-function firstAt(text: string, name: string): number {
+/** Every place where `name` stands alone in `text`. */
+function placesOf(text: string, name: string): number[] {
+  const places: number[] = [];
   for (let at = text.indexOf(name); at >= 0; at = text.indexOf(name, at + 1))
-    if (standsAlone(text, at, name)) return at;
-  return -1;
+    if (standsAlone(text, at, name)) places.push(at);
+  return places;
 }
 
 /**
- * The entries `text` names, in the order they first come in it, each once; of two entries found by the same name (a
- * food that is both a term and a word) only the first listed.
+ * The entries `text` names, in the order they first come in it, each once. A name inside a longer name of another entry
+ * at the same place does not count (バーオリー, the stepwell, in カーリー・バーオリー, the market named after one: only the
+ * market). Of two entries found by the same name (a food that is both a term and a word) only the first listed.
  */
 export function lineMentions(text: string, entries: readonly MentionEntry[]): MentionEntry[] {
-  const found: { entry: MentionEntry; at: number; name: string }[] = [];
+  const hits = entries.flatMap((entry) => entry.names.flatMap((name) => placesOf(text, name).map((at) => ({ entry, name, at, end: at + name.length }))));
+  const covered = (hit: (typeof hits)[number]) => hits.some((other) => other.entry !== hit.entry && other.at <= hit.at && other.end >= hit.end
+    && other.end - other.at > hit.end - hit.at);
+  const found: (typeof hits)[number][] = [];
   for (const entry of entries) {
-    const hits = entry.names.map((name) => ({ name, at: firstAt(text, name) })).filter((hit) => hit.at >= 0);
-    if (!hits.length) continue;
-    const first = hits.reduce((earliest, hit) => (hit.at < earliest.at ? hit : earliest));
-    if (found.some((other) => other.name === first.name)) continue;
-    found.push({ entry, ...first });
+    const first = hits.filter((hit) => hit.entry === entry && !covered(hit)).sort((left, right) => left.at - right.at)[0];
+    if (!first || found.some((other) => other.name === first.name)) continue;
+    found.push(first);
   }
   return found.sort((left, right) => left.at - right.at).map((hit) => hit.entry);
 }
