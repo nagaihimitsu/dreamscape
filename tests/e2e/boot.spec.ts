@@ -90,10 +90,12 @@ test("with Debug mode off, the production build ignores ?debug and ?character-pr
     await expect(page.getByText("場面の確認")).toHaveCount(0);
   }
   expect(await page.evaluate(() => "__dreamscapeDebug" in window)).toBe(false);
-  // The files index.html loads at once (eagerFiles) and the opening journey's part: no Debug code in any (Debug's lazy
+  // The files index.html loads at once (eagerFiles), the game's and the opening journey's part: no Debug code in any (Debug's lazy
   // chunks, whatever their names, are never requested), and no other journey's part.
   expect(requested.length).toBeGreaterThan(0);
   const opening = journeyCatalog().journeys.find((journey) => journey.status === "available")!.id;
+  // The part comes once the title is on screen (a title without a save does not wait for it: JourneyContentGate).
+  await expect.poll(() => requested.some((path) => path.includes(`/${opening}-`))).toBe(true);
   expect(await expectNoDebugCode(page, requested)).toEqual([opening]);
   // The icons are real images here (the dev server would answer a missing file with its page).
   const icons = await page.locator('link[rel="icon"], link[rel="apple-touch-icon"]').evaluateAll((links) =>
