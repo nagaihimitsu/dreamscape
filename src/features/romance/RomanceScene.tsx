@@ -10,15 +10,14 @@ import { CanalScene } from "../../components/CanalScene";
 import { CharacterFigure, CharacterPortrait } from "../../components/CharacterPortrait";
 import { oppositeFigures, sceneStageOf, stageCast, stageLine } from "../../components/scene-stage";
 import { loggedSpeaker, nameCutIn, speakerPlate } from "../../components/speaker-plate";
-import { NameCutInPlate, useNameCutIn } from "../../components/NameCutIn";
+import { useNameCutIn } from "../../components/NameCutIn";
 import { ComicEffect } from "../../components/ComicEffect";
 import { DIALOGUE_WINDOW_ATTRIBUTE, DialogueText } from "../../components/DialogueText";
-import { LineStage, PhotoShowLayer, RecallLayer } from "../../components/LineStage";
+import { LineStage} from "../../components/LineStage";
 import { LineCards } from "../../components/LineCards";
-import { SceneTint, WeatherLayer } from "../../components/SceneAtmosphere";
+import { SceneTint} from "../../components/SceneAtmosphere";
 import { keepsAboveHeads } from "../../components/figures-top";
-import { ItemShowLayer } from "../../components/ItemShow";
-import { ItemOutLayer, itemOutCard } from "../../components/ItemOut";
+import { itemOutCard } from "../../components/ItemOut";
 import { sceneTimeTint } from "../journey/time-of-day";
 import { lineCues, lineSpeed, showsSpeakerPlate } from "../../components/line-staging";
 import { playSe } from "../../audio/sound-effects";
@@ -40,6 +39,7 @@ import { stageLayout, useSceneStage } from "../../components/useSceneStage";
 import { useStageGlide } from "../../components/useStageGlide";
 import "./romance-scene.css";
 import "../journey/encounter.css";
+import { SceneOverlays } from "../../components/SceneOverlays";
 
 /** A date's stage: she stands from the start; no one stands for `# speaker: enemy`. */
 const DATE_STAGE = sceneStageOf("date");
@@ -197,12 +197,8 @@ export function RomanceScene({
         <CanalScene backgroundId={frame.background} />
         <SceneTint color={sceneTimeTint(game.travel.minute, frame.tint === "off")} />
       </div>
-      <WeatherLayer weather={frame.weather} />
-      <RecallLayer imageId={frame.recall} />
-      <PhotoShowLayer photo={frame.photo} />
-      <NameCutInPlate cutIn={nameCut} />
-      <ItemShowLayer itemId={frame.itemShow} aboveHeads={keepsAboveHeads(frame.speaker)} quiet={!!frame.quiet} />
-      <ItemOutLayer card={itemOutCard(game, frame.itemOut)} quiet={!!frame.quiet} />
+      <SceneOverlays weather={frame.weather} recall={frame.recall} photo={frame.photo} nameCut={nameCut} itemShow={frame.itemShow}
+        aboveHeads={keepsAboveHeads(frame.speaker)} quiet={!!frame.quiet} itemOut={itemOutCard(game, frame.itemOut)} />
       {/* The date's heading (D4): its destination, or 「デート」 when it has none. */}
       <SceneHeading label={destination ? `${getCityContent(destination.cityId).city.nameJa} ／ ${destination.nameJa}` : "デート"} />
       {/* With a person on stage the two stand side by side (the encounter's slots), the person alone in the middle while
