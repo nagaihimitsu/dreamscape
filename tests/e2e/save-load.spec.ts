@@ -67,6 +67,9 @@ test("autosaved progress, a battle question, the English note and the text speed
   await ops.closeDialog(settings);
   const afterReload = await allStorage(page);
   expect(afterReload[presentationKey]).toBe(kept[presentationKey]);
+  // The recap covers the screen under the header (2026-11-29 user decision): a tap on it ends it.
+  await recap.click();
+  await expect(recap).toHaveCount(0);
 
   // Reloading in the middle of a date returns to the same line (docs/07 acceptance 5, 6).
   await ops.goTo(page, "p_novecento");

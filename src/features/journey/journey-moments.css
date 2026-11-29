@@ -153,7 +153,7 @@
   letter-spacing: var(--ds-tracking-2);
   overflow-wrap: anywhere;
 }
-.resume-recap-chapter p:last-child { margin: var(--ds-space-2) 0 0; font-size: var(--ds-text-note); line-height: var(--ds-leading-reading); text-align: left; overflow-wrap: anywhere; }
+.resume-recap-chapter p:last-child { margin: var(--ds-space-2) 0 0; font-size: var(--ds-text-note); line-height: var(--ds-leading-reading); overflow-wrap: anywhere; }
 /* Her line looking back on the place finished last, under the record (resumeRecap), as on the night's recap. */
 .resume-recap .resume-recap-heroine { width: 100%; margin: var(--ds-space-4) 0 0; text-align: left; }
 /* A short landscape phone: the photo smaller, so more of the record shows at once. */
