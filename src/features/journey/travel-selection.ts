@@ -183,11 +183,6 @@ export function withFocusEnd(selection: TravelSelection | null, until: number): 
   return selection ? { ...selection, focusUntil: Math.max(selection.focusUntil, until) } : selection;
 }
 
-/** The hint strip of a selected one-way row (U26). */
-export function stripText(choices: DestinationChoices): string {
-  return choices.isCurrent ? "もう一度押すと、ここで始める" : "もう一度押すと出発";
-}
-
 /** What the live region says for the selected target (`name` = the place's display name). */
 export function announcement(target: TargetChoices, name: string, openEventId: string | null = null): string {
   if (target.kind === "sleep")

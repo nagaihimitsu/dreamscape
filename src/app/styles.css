@@ -531,7 +531,7 @@ h3 {
 .records-extras > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 .records-extras > .secondary { min-height: var(--ds-press-small); margin: 0; padding: var(--ds-space-2) var(--ds-space-2); }
 .records-kept { width: 100%; min-height: var(--ds-press-small); margin: 0 0 var(--ds-space-4); }
-.records-progress { margin: 0 0 var(--ds-space-2); font-size: var(--ds-text-body); font-weight: var(--ds-weight-bold); }
+
 /* 「と」 between the names in 旅の記録 (on --ds-surface). */
 .amp {
   color: var(--ds-ink-muted);
@@ -777,12 +777,7 @@ dialog.modal[aria-labelledby="settings-title"] .name-form.difficulty-settings {
   padding: var(--ds-space-1) var(--ds-space-2);
   border-radius: var(--ds-radius-pill);
 }
-.section-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ds-space-2);
-}
+
 footer {
   text-align: center;
   font-family: var(--ds-font-sans);
@@ -1305,10 +1300,7 @@ dialog.modal .offline-summary {
   .story-paper {
     padding-top: var(--ds-space-6);
   }
-  .section-meta .eyebrow {
-    font-size: var(--ds-text-small);
-    letter-spacing: var(--ds-tracking-3);
-  }
+
   .modal {
     --modal-pad-top: var(--ds-space-6);
     --modal-pad-inline: var(--ds-space-6);
@@ -1417,22 +1409,7 @@ dialog.modal .offline-summary {
     line-height: var(--ds-leading-body);
   }
   /* Keep the direct battle route available without a large action panel. */
-  .mobile-play-active .guide-active > .tourism-actions {
-    display: flex;
-    gap: var(--ds-space-2);
-    padding: var(--ds-space-1) var(--ds-space-2);
-  }
-  .mobile-play-active .guide-active > .tourism-actions .fine-print {
-    display: none;
-  }
-  .mobile-play-active .guide-active > .tourism-actions button {
-    flex: 1;
-    min-width: 0;
-    min-height: var(--ds-press-small);
-    margin: 0;
-    padding: var(--ds-space-2) var(--ds-space-2);
-    font-size: var(--ds-text-small);
-  }
+
   .mobile-play-active .guide-active .tourism-guide-scene {
     flex: 1 1 0;
     min-height: 0;
@@ -1522,7 +1499,6 @@ dialog.modal[open]::backdrop {
   dialog.modal[open]::backdrop,
   dialog.modal[open] > * { animation: none; }
 }
-
 
 /* No picture is dragged out of the game (main.tsx's dragstart does it in the other browsers; 2026-11-29). */
 img { -webkit-user-drag: none; }

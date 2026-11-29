@@ -28,49 +28,9 @@
 .tourism-observation {
   padding: 0 var(--ds-space-6);
 }
-.observation-notes {
-  padding-top: var(--ds-space-4);
-}
-.discovery-list {
-  display: grid;
-  gap: var(--ds-space-2);
-  margin-top: var(--ds-space-4);
-}
-.discovery-list button {
-  display: flex;
-  align-items: center;
-  gap: var(--ds-space-3);
-  min-height: var(--ds-press-large);
-  padding: var(--ds-space-2) var(--ds-space-4);
-  text-align: left;
-  border: var(--ds-edge) solid transparent;
-  box-shadow: var(--ds-press-shadow);
-  background: var(--ds-surface);
-  color: var(--ds-ink);
-  border-radius: var(--ds-radius-pane);
-  font-size: var(--ds-text-note);
-}
+
 /* The open point: the selected-row look (the chosen ground, --ds-ink's edge inside). */
-.discovery-list button[aria-pressed="true"] {
-  box-shadow: inset 0 0 0 var(--ds-edge) var(--ds-ink), var(--ds-shadow);
-  background: var(--ds-surface-chosen);
-}
-.discovery-number {
-  width: 25px;
-  height: 25px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: var(--ds-surface-chosen);
-  font-family: var(--ds-font-sans);
-}
-.discovered-mark {
-  margin-left: auto;
-  flex-shrink: 0;
-  font-size: var(--ds-text-small);
-  color: var(--ds-ink-muted);
-}
+
 .discovery-detail {
   margin-top: var(--ds-space-4);
   padding: var(--ds-space-6);
@@ -84,13 +44,7 @@
 @media (prefers-reduced-motion: reduce) {
   .observation-detail { animation: none; }
 }
-.recorded-label {
-  font-size: var(--ds-text-small);
-  color: var(--ds-here);
-  padding-bottom: var(--ds-space-3);
-  margin-bottom: var(--ds-space-3);
-  border-bottom: var(--ds-edge-thin) solid var(--ds-line);
-}
+
 .observation-detail .clue-heading {
   display: flex;
   align-items: center;
@@ -188,13 +142,7 @@
 .tourism-credits p {
   margin-top: var(--ds-space-2);
 }
-.tourism-actions {
-  padding: var(--ds-space-4) var(--ds-space-8) var(--ds-space-8);
-}
-.tourism-actions > .fine-print {
-  margin-bottom: var(--ds-space-3);
-}
-.tourism-encounter { display: block; margin-top: var(--ds-space-2); min-height: var(--ds-press-small); }
+
 .image-placeholder-note {
   margin: 0 var(--ds-space-6) var(--ds-space-4);
   padding: var(--ds-space-3);
@@ -225,24 +173,16 @@
   .tourism-observation {
     padding: 0 var(--ds-space-3);
   }
-  .observation-notes {
-    padding: var(--ds-space-4) var(--ds-space-3) 0;
-  }
+
   .discovery-detail {
     padding: var(--ds-space-4);
   }
-  .discovery-list button {
-    gap: var(--ds-space-2);
-    padding: var(--ds-space-2);
-  }
+
   .tourism-credits {
     margin-left: var(--ds-space-6);
     margin-right: var(--ds-space-6);
   }
-  .tourism-actions {
-    padding-left: var(--ds-space-6);
-    padding-right: var(--ds-space-6);
-  }
+
   .cluebook-body {
     padding-left: var(--ds-space-4);
     padding-right: var(--ds-space-4);
@@ -256,42 +196,15 @@
     display: flex;
     flex-direction: column;
   }
-  .tourism-screen:not(.guide-active) > .tourism-actions {
-    order: 1;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--ds-space-2);
-    padding: var(--ds-space-1) var(--ds-space-4);
-  }
-  .tourism-screen:not(.guide-active) > .tourism-actions .fine-print {
-    grid-column: 1 / -1;
-    margin: 0;
-  }
-  .tourism-screen:not(.guide-active) > .tourism-actions .tourism-encounter { grid-column: 1 / -1; margin: 0; text-align: left; }
-  .tourism-screen:not(.guide-active) > .tourism-actions .primary,
-  .tourism-screen:not(.guide-active) > .tourism-actions .secondary {
-    min-height: var(--ds-press);
-    margin: 0;
-    padding: var(--ds-space-2) var(--ds-space-2);
-    font-size: var(--ds-text-note);
-    line-height: var(--ds-leading-body);
-  }
-  .tourism-screen:not(.guide-active) > .tourism-actions .primary:last-child {
-    grid-column: 1 / -1;
-  }
+
   .tourism-screen:not(.guide-active) > .image-placeholder-note {
     order: 2;
     margin: var(--ds-space-1) var(--ds-space-4);
     padding: var(--ds-space-2) var(--ds-space-2);
   }
   .tourism-screen > .tourism-observation { order: 3; }
-  .tourism-screen:not(.guide-active) > .replay-guide { order: 4; }
-  .tourism-screen:not(.guide-active) > .tourism-credits { order: 5; }
-}
 
-.observation-notes-open,
-.observation-notes-header {
-  display: none;
+  .tourism-screen:not(.guide-active) > .tourism-credits { order: 5; }
 }
 
 /* Observation is an interactive game screen, not a long article on phones. */
@@ -302,13 +215,7 @@
     min-height: 0;
     overflow: hidden;
   }
-  .mobile-observation-active .tourism-screen:not(.guide-active) > .tourism-actions .fine-print {
-    display: none;
-  }
-  .mobile-observation-active .tourism-screen:not(.guide-active) > .tourism-actions {
-    flex: none;
-    padding: var(--ds-space-1) var(--ds-space-3);
-  }
+
   .mobile-observation-active .tourism-screen:not(.guide-active) > .image-placeholder-note {
     flex: none;
     margin: var(--ds-space-1) var(--ds-space-3);
@@ -395,48 +302,7 @@
     font-size: var(--ds-text-note);
     line-height: var(--ds-leading-body);
   }
-  .mobile-observation-active .observation-notes-open {
-    display: block;
-    flex: none;
-    min-height: var(--ds-press-small);
-    margin: 0;
-    padding: var(--ds-space-1) var(--ds-space-2);
-    font-size: var(--ds-text-note);
-  }
-  .mobile-observation-active .observation-notes {
-    display: none;
-    position: absolute;
-    z-index: var(--ds-layer-observation-notes);
-    inset: var(--ds-space-2);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    padding: 0 var(--ds-space-4) var(--ds-space-4);
-    border: var(--ds-edge-thin) solid var(--ds-line);
-    border-radius: var(--ds-radius-pane);
-    background: var(--ds-surface);
-    box-shadow: var(--ds-shadow);
-  }
-  .mobile-observation-active .observation-notes[data-open="true"] { display: block; }
-  .mobile-observation-active .observation-notes-header {
-    position: sticky;
-    z-index: 1;
-    top: 0;
-    display: flex;
-    justify-content: flex-end;
-    gap: var(--ds-space-2);
-    background: var(--ds-surface);
-  }
-  .mobile-observation-active .observation-list-help {
-    display: none;
-  }
-  .mobile-observation-active .discovery-list {
-    gap: var(--ds-space-1);
-    margin-top: var(--ds-space-1);
-  }
-  .mobile-observation-active .discovery-list button {
-    min-height: var(--ds-press-small);
-    padding: var(--ds-space-2) var(--ds-space-2);
-  }
+
   .mobile-observation-active .document-cards {
     margin-top: var(--ds-space-3);
   }
@@ -457,10 +323,6 @@
     margin-top: var(--ds-space-2);
     padding: var(--ds-space-2) var(--ds-space-2);
   }
-  .mobile-observation-active .replay-guide {
-    margin: var(--ds-space-2) 0 0;
-  }
-  .mobile-observation-active .observation-notes .tourism-credits { margin: var(--ds-space-1) 0 0; }
 }
 
 @media (max-width: 600px) and (min-height: 501px) {
@@ -506,4 +368,4 @@
 }
 /* Cannot be pressed now: the disabled press (styles.css; 2026-11-27 user request: one UI). */
 .notebook-button:disabled { opacity: 1; border-color: transparent; background: var(--ds-disabled-bg); color: var(--ds-disabled-ink); box-shadow: none; text-shadow: none; }
-.discovery-list button:disabled { opacity: 1; border-color: transparent; background: var(--ds-disabled-bg); color: var(--ds-disabled-ink); box-shadow: none; text-shadow: none; }
+

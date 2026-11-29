@@ -21,13 +21,12 @@ export const OUTFIT_LOCKED_JA = "着替えは、街歩きの間にできます�
  * (`canChange`: in a scene the choices are greyed and say why). `gained`: how many times an outfit has been bought in
  * play; each new count sends キラリ across the button. `fresh`: an outfit not seen in the panel yet (a dot on the button).
  */
-export function HudOutfits({ options, worn, canChange, onWear, onOpen, gained, fresh = false, onSeen }: {
+export function HudOutfits({ options, worn, canChange, onWear, gained, fresh = false, onSeen }: {
   options: readonly OutfitOption[];
   /** The outfit she wears (null: 普段の服). */
   worn: string | null;
   canChange: boolean;
   onWear: (id: string | null) => void;
-  onOpen?: () => void;
   gained?: number;
   fresh?: boolean;
   onSeen?: () => void;
@@ -97,7 +96,6 @@ export function HudOutfits({ options, worn, canChange, onWear, onOpen, gained, f
         aria-controls={shown ? `${id}-detail` : undefined}
         onClick={() => {
           if (!shown) {
-            onOpen?.();
             if (fresh) onSeen?.();
           }
           setOpen(!shown);

@@ -74,17 +74,6 @@
 }
 /* The submit, brought into view on the return from the clue book (ReasoningPanel), stops a little inside the edge. */
 .reasoning-panel > .primary { scroll-margin-block: 16px; }
-.special-entry-heading {
-  margin: var(--ds-space-8) 0 var(--ds-space-2);
-  font-size: var(--ds-text-heading);
-}
-.special-result-note {
-  line-height: var(--ds-leading-reading);
-  font-size: var(--ds-text-note);
-  padding: var(--ds-space-4);
-  border-radius: var(--ds-radius-control);
-  background: var(--ds-surface-chosen);
-}
 
 /* Keep the claim and reasoning actions together on a phone. Long claims or
    enlarged text remain readable in the existing battle reading area. */
