@@ -1,0 +1,86 @@
+{
+  "movie": "エジプト編のオープニングムービー（試作1。4枚の写真がまだ灰色の仮の札）",
+  "checkedAt": "2026-11-29",
+  "photos": [
+    {
+      "name": "iss_nile_night",
+      "useJa": "写真：宇宙から見た夜のナイル",
+      "titleJa": "ISS025-E-9858 (Nile River Valley and Delta at night)",
+      "author": "NASA（国際宇宙ステーション第25次長期滞在の乗組員）",
+      "license": "パブリックドメイン",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-NASA",
+      "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=ISS025&roll=E&frame=9858",
+      "downloadUrl": "https://eol.jsc.nasa.gov/DatabaseImages/ESC/large/ISS025/ISS025-E-9858.JPG",
+      "creditJa": "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center (ISS025-E-9858)",
+      "basisJa": "2026-11-29 に NASA ジョンソン宇宙センターの写真のページ（撮影 2010-10-28 23:38:48 GMT、焦点距離 16mm、4256×2913px）と、同じサイトの FAQ「Conditions of use of astronaut photographs」を開いた。FAQ は使うときに上の creditJa の文を書くよう求めている。NASA の職員が職務で撮った写真は米国の著作権の対象外（PD-USGov-NASA）。ページには別の権利の注記はなかった。",
+      "changesJa": "4256×2913px の元の写真を切り抜き（横1362〜2547px・縦681〜2788px。宇宙ステーションの窓の枠と、下の写真番号の帯を外した縦長の範囲）。縮小・色の調整はしていない（色の形式は元から sRGB）。動画では、カイロの光へゆっくり寄り、地図のカイロの印へ溶けて替わる。",
+      "crop": [1362, 681, 2547, 2788],
+      "sha256Original": "c7523ab8eef0f8f93d8e28fe47dd286b2e9fac3df6c1776a0f3ec41d3a62b6c8",
+      "sha256": "5a93c6c21b79f23b06c3bd8842d98c0ae414177e240d8fdbbde704d59cc9f78a"
+    },
+    {
+      "name": "cairo_nile",
+      "useJa": "写真：カイロタワーから見たナイル",
+      "titleJa": "Gezira Tower - Cairo, Egypt.jpg",
+      "author": "David Berkowitz",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Gezira_Tower_-_Cairo,_Egypt.jpg",
+      "basisJa": "ゲームの観光写真（content/journeys/egypt/public/assets/tourism/egypt/cairo_tower.webp、#483）と同じもの。作者とライセンスは #483 が 2026-11-29 に Commons の API で確かめた値（authoring/journeys/egypt/research/egypt-photos-20261129/）。このムービーの作業では、Commons が混み合いで応答しなかったため、ページを開き直していない。Flickr から来た写真なので、Flickr 側の確認（FlickreviewR）もページで見ること。",
+      "changesJa": "ゲームの 1600×1200px の WebP を 1000×750px に縮小。動画では、白い縁の紙焼きにして傾け、下の余白に手書き風の名前を添え、動かしている。",
+      "sha256Original": "242227d63e1304f05f1ea2bacb502b9d3acd6ab5969ed24ff0d4d403cf259e62",
+      "sha256": "2e945b431c14926dd60ec4dc91782ce48f44871f75ad12931de7611aa2f4b953"
+    },
+    {
+      "name": "cairo_ibn_tulun",
+      "useJa": "写真：イブン・トゥールーン・モスク",
+      "titleJa": "Kairo Ibn Tulun Moschee BW 5.jpg",
+      "author": "Berthold Werner",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Kairo_Ibn_Tulun_Moschee_BW_5.jpg",
+      "basisJa": "ゲームの観光写真（cairo_ibn_tulun.webp、#483）と同じもの。作者とライセンスは #483 が 2026-11-29 に Commons の API で確かめた値。このムービーの作業ではページを開き直していない。",
+      "changesJa": "ゲームの 1600×1045px の WebP を 1000×653px に縮小。動画では、白い縁の紙焼きにして傾け、下の余白に手書き風の名前を添え、動かしている。",
+      "sha256Original": "e9e80a37565f3d20bb47fceb60b24f96fd8f950694f484d32a60f891e1015cea",
+      "sha256": "7be32f5aa1aa014d867f794247087a86cbd3120355f976980ff2218a23ccc6b8"
+    },
+    {
+      "name": "luxor_hatshepsut",
+      "useJa": "写真：ハトシェプスト女王葬祭殿",
+      "titleJa": "Temple of Hatshepsut 2, Deir el-Bahari, Luxor, Egypt.jpg",
+      "author": "Vyacheslav Argenberg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Temple_of_Hatshepsut_2,_Deir_el-Bahari,_Luxor,_Egypt.jpg",
+      "creditJa": "© Vyacheslav Argenberg",
+      "basisJa": "ゲームの観光写真（luxor_hatshepsut.webp、#483）と同じもの。作者とライセンスは #483 が 2026-11-29 に Commons の API で確かめた値。この作者のインド編の写真は、ページのライセンスの欄に「Attribution: © Vyacheslav Argenberg」とあったので、同じ書き方の creditJa を入れた。このページの欄はまだ開いて確かめていない。",
+      "changesJa": "ゲームの 1600×1067px の WebP を 1000×667px に縮小。動画では、白い縁の紙焼きにして傾け、下の余白に手書き風の名前を添え、動かしている。",
+      "sha256Original": "d831c0df6f4d7396373871bb48a9ca548d23434a6ce837b0302baa21f6aa4233",
+      "sha256": "7bd999ed025fb86a6321871ed9a096d35f8062e239ef7674cdff93e1ac034351"
+    }
+  ],
+  "photosStillToFind": [
+    { "name": "giza_pyramids", "useJa": "写真：ギザの三大ピラミッド（朝か昼）", "noteJa": "#483 の候補は昼の写真がどれも CC BY-SA。夜の「Pyramid of Giza at night - panoramio (2).jpg」（David Broad、CC BY 3.0）はあるが、場面は朝。CC BY・CC0・パブリックドメインの朝か昼の写真を探す。" },
+    { "name": "giza_sphinx", "useJa": "写真：大スフィンクス（できれば足もとの夢の碑文が見えるもの）", "noteJa": "#483 の候補はどれも CC BY-SA（夢の碑文の「Gizeh-Stele du reve.jpg」も CC BY-SA 3.0）。" },
+    { "name": "luxor_west_bank_sunset", "useJa": "写真：ナイル西岸の夕日", "file": "File:Sunset over the West Bank of the Nile - panoramio.jpg", "license": "CC BY 3.0", "noteJa": "#483 の一覧にある（CC BY 3.0）。Commons から取れなかっただけ。" },
+    { "name": "luxor_temple_night", "useJa": "写真：夜のルクソール神殿", "file": "File:Luxor Temple at night, lights, Luxor, Egypt.jpg", "license": "CC BY 4.0", "author": "Vyacheslav Argenberg", "noteJa": "#483 の一覧にある（CC BY 4.0）。Commons から取れなかっただけ。" }
+  ],
+  "music": {
+    "useJa": "音楽",
+    "titleJa": "\"Desert City\"",
+    "author": "Kevin MacLeod（incompetech.com）",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100564",
+    "downloadUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Desert%20City.mp3",
+    "creditJa": "\"Desert City\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+    "basisJa": "2026-11-29 に曲のページの「Attribution Code」を開いて写した（3行を1行につないだ）。曲の一覧（pieces.json）では 86 BPM、1分29秒、Percussion と Dulcimer、「Middle Eastern atmospheric, sort of chill」。",
+    "changesJa": "頭から 15.0 秒を切り出し、48 kHz・16 bit に変換、頭の 0.02 秒と終わりの 1.2 秒を小さくして消した（FLAC。music/segment.flac）。動画にするとき、ゲームの音楽と同じ大きさ（約 -20 LUFS）に下げ（-7.0 dB）、AAC にした。",
+    "sha256Original": "aeefb582c77059aaf5b10d1e9125d7b19adca07cd841f3654e74aed7da9a3a71",
+    "sha256": "23db80cc81da26f505f1149294ac044b89986ca929e60a5074a56eca4e2b38a6"
+  },
+  "fonts": [
+    { "family": "Noto Sans JP", "weights": [500, 700], "package": "@fontsource/noto-sans-jp@5.3.1", "license": "SIL Open Font License 1.1", "files": ["src/fonts/noto-sans-jp-500-subset.woff2", "src/fonts/noto-sans-jp-700-subset.woff2"], "sha256": ["d2ce93aab06fea011165ab3158a222624663f255cb4df6eb4808cd8683de6279", "78ab565131d2dc5c32be26a843051424e53f03fbc8a82a6c3ee4f15aafed2f26"], "changesJa": "ムービーが描く字だけを残した（src/tools/make_fonts.py）。OFL のまま。" },
+    { "family": "Klee One", "weights": [600], "package": "@fontsource/klee-one@5.3.1", "license": "SIL Open Font License 1.1", "files": ["src/fonts/klee-one-600-subset.woff2"], "sha256": ["44900c5e285a5a65ef96dde397ad50a7bde21e72f27757a9a47fddd4a54a0127"], "changesJa": "ムービーが描く字だけを残した（src/tools/make_fonts.py）。OFL のまま。" }
+  ]
+}
