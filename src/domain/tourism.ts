@@ -149,11 +149,14 @@ export function chooseTourismGuide(state: GameState, index: number, expectedRevi
   const option = sceneOption(scene, choice.optionId);
   const revision = state.revision + 1;
   const applied = option && scene && !active.replay ? applyChoiceEffects(state, scene.id, option, nextRoll) : { state };
-  const next = applied.state;
-  const result: Record<string, string> = "profile" in applied && applied.profile ? { romance_result: applied.profile.result } : {};
+  // The romance progress is read again before Ink goes on, as in an epilogue: the lines after the choice, and the saved
+  // guide (which keeps the address it was given, as a reload checks it), read the new stage (2026-11-30: a stage reached
+  // by a guide's choice kept the old address, and the saves until the guide's end read as unreadable).
+  const next = option?.rel || option?.profile ? evaluateProgression(applied.state) : applied.state;
+  const result: Record<string, string> = { player_address: playerAddress(next),
+    ...("profile" in applied && applied.profile ? { romance_result: applied.profile.result } : {}) };
   const step = selectStoryChoice(storyId, active.storyState, active.frame, index, next.memories, {}, result, next.inventory, sceneConditionReader(next));
-  const changed = { ...next, revision, activeTourism: fromGuide({ ...active, chosenCount: (active.chosenCount ?? 0) + 1 }, step) };
-  return option?.rel || option?.profile ? evaluateProgression(changed) : changed;
+  return { ...next, revision, activeTourism: fromGuide({ ...active, chosenCount: (active.chosenCount ?? 0) + 1 }, step) };
 }
 
 /**
