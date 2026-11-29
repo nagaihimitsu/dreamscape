@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { dates, dateDestinations, getCityContent, progression, type DateDefinition } from "../content";
 import type { GameState, ActiveDate } from "./game-state-schema";
 import { storyFingerprint } from "../story/runtime";
@@ -146,12 +147,12 @@ export function getDateAvailability(
   dateId: string,
 ): Availability {
   const date = dates.find((item) => item.id === dateId);
-  if (!date) return { available: false, reason: "デートが見つかりません。" };
-  if (!dateBelongsToCity(state, date)) return { available: false, reason: "この街では出かけられません。" };
+  if (!date) return { available: false, reason: t("デートが見つかりません。") };
+  if (!dateBelongsToCity(state, date)) return { available: false, reason: t("この街では出かけられません。") };
   if (state.endingReached && date.kind !== "normal" && !date.allowAfterEnding)
     return {
       available: false,
-      reason: "ふたりの物語は、交際エンディングを迎えました。",
+      reason: t("ふたりの物語は、交際エンディングを迎えました。"),
     };
   if (
     state.activeDate ||
@@ -162,12 +163,12 @@ export function getDateAvailability(
   )
     return {
       available: false,
-      reason: "途中の会話・クイズを再開してください。",
+      reason: t("途中の会話・クイズを再開してください。"),
     };
   if ((date.kind === "normal" || !date.repeatable) && state.playedDateIds.includes(dateId))
     return {
       available: false,
-      reason: "このひとときは、もう思い出になりました。",
+      reason: t("このひとときは、もう思い出になりました。"),
     };
   // The reasons keep their order: an unmet city clear, an unmet episode (the
   // top-level parts of `when`), a reached `until`, then an unmet wait after a
@@ -180,18 +181,18 @@ export function getDateAvailability(
   if (parts.some((part) => "cityCompleted" in part && !meets(state, part)))
     return {
       available: false,
-      reason: "都市の旅を終えると、このデートに誘えます。",
+      reason: t("都市の旅を終えると、このデートに誘えます。"),
     };
   if (parts.some((part) => "episodeCompleted" in part && !meets(state, part)))
-    return { available: false, reason: "旅を進めると、この場所に誘えます。" };
+    return { available: false, reason: t("旅を進めると、この場所に誘えます。") };
   if (untilReached(state, date))
-    return { available: false, reason: "この機会は過ぎました。" };
+    return { available: false, reason: t("この機会は過ぎました。") };
   if (parts.some((part) => "dateSinceRejection" in part && !meets(state, part)))
-    return { available: false, reason: "新しいひとときを過ごしてから、もう一度話せます。" };
+    return { available: false, reason: t("新しいひとときを過ごしてから、もう一度話せます。") };
   if (top.some((part) => "not" in part && isLeaf(part.not) && "normalDateAvailable" in part.not && !meets(state, part)))
-    return { available: false, reason: "今は別のひとときを選べます。" };
+    return { available: false, reason: t("今は別のひとときを選べます。") };
   if (!meetsDateConditions(state, date))
-    return { available: false, reason: "もう少し、一緒の時間を過ごしてから。" };
+    return { available: false, reason: t("もう少し、一緒の時間を過ごしてから。") };
   return { available: true, reason: "" };
 }
 

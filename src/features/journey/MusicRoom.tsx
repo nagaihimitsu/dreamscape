@@ -1,4 +1,4 @@
-import { inEnglish } from "../../i18n";
+import { inEnglish, t } from "../../i18n";
 import { useId, useMemo, useRef, useState } from "react";
 import { cityContents, scenes } from "../../content";
 import sceneAudioJson from "../../content/generated/scene-audio.json";
@@ -67,7 +67,7 @@ export function MusicRoom({ game, isRead, playing, onPlay, bgmOn, voiceOn, onClo
     // A visited place by its name; a city's hotel as 「…の宿」, as the voices' groups say it.
     const placeName = (placeId: string) => {
       const cityId = cityIds.find((id) => cityContents[id]?.travel.places.some((place) => place.id === placeId)) ?? game.currentCityId;
-      return cityContents[cityId]?.travelSettings.hotelPlaceId === placeId ? `${SCENE_NAMES.city(cityId)}のホテル` : SCENE_NAMES.place(cityId, placeId);
+      return cityContents[cityId]?.travelSettings.hotelPlaceId === placeId ? t("{city}のホテル", { city: SCENE_NAMES.city(cityId) }) : SCENE_NAMES.place(cityId, placeId);
     };
     return {
       tracks: heardTracks({ play: journey ? journeyMusicPlay(journey.id) : null, visitedPlaceIds: cityIds.flatMap((cityId) => visitedPlaceIdsIn(game, cityId)),
@@ -92,15 +92,15 @@ export function MusicRoom({ game, isRead, playing, onPlay, bgmOn, voiceOn, onClo
   const nowPlaying = bgmOn && tracks.length > 0 && <p className="music-room-now">
     {playingLabel ? <>
       <Icon name="music" /><span className="music-room-now-label">{playingLabel}</span>
-      <button type="button" className="secondary music-room-stop" aria-label="曲を止める" onClick={() => onPlay(null)}>止める</button>
-    </> : <span className="music-room-now-idle">曲を選ぶと、ここに出ます。</span>}
+      <button type="button" className="secondary music-room-stop" aria-label={t("曲を止める")} onClick={() => onPlay(null)}>{t("止める")}</button>
+    </> : <span className="music-room-now-idle">{t("曲を選ぶと、ここに出ます。")}</span>}
   </p>;
   return <Modal labelledBy={titleId} onClose={onClose} className="music-room" settlePresses closeOnBackdrop>
-    <ModalTitle id={titleId} onClose={onClose} subline={nowPlaying}>旅の音楽室</ModalTitle>
-    <p className="fine-print">旅で聞いた曲と、この端末で読んだ台詞の{game.heroineName}の声を、もう一度聞けます。閉じると、元の曲に戻ります。</p>
+    <ModalTitle id={titleId} onClose={onClose} subline={nowPlaying}>{t("旅の音楽室")}</ModalTitle>
+    <p className="fine-print">{t("旅で聞いた曲と、この端末で読んだ台詞の{name}の声を、もう一度聞けます。閉じると、元の曲に戻ります。", { name: game.heroineName })}</p>
     <section className="music-room-part" aria-labelledby={`${titleId}-tracks`}>
-      <h3 id={`${titleId}-tracks`}>曲（{tracks.length}）</h3>
-      {!bgmOn && <p className="fine-print">設定の「BGMを流す」がオフなので、曲は流れません。</p>}
+      <h3 id={`${titleId}-tracks`}>{t("曲（{count}）", { count: tracks.length })}</h3>
+      {!bgmOn && <p className="fine-print">{t("設定の「BGMを流す」がオフなので、曲は流れません。")}</p>}
       {tracks.length ? <ul className="music-room-list">
         {tracks.map((track) => <li key={track.id}>
           <button type="button" className="music-room-item" aria-pressed={playing === track.id} disabled={!bgmOn}
@@ -108,13 +108,13 @@ export function MusicRoom({ game, isRead, playing, onPlay, bgmOn, voiceOn, onClo
             <Icon name="music" /><span>{track.labelJa}</span>
           </button>
         </li>)}
-      </ul> : <p>まだ聞いた曲はありません。</p>}
+      </ul> : <p>{t("まだ聞いた曲はありません。")}</p>}
     </section>
     <section className="music-room-part" aria-labelledby={`${titleId}-voices`}>
-      <h3 id={`${titleId}-voices`}>{game.heroineName}の声（{voiceCountTotal}）</h3>
-      {!voiceOn && <p className="fine-print">設定の「台詞の声を出す」がオフなので、声は出ません。</p>}
+      <h3 id={`${titleId}-voices`}>{t("{name}の声（{count}）", { name: game.heroineName, count: voiceCountTotal })}</h3>
+      {!voiceOn && <p className="fine-print">{t("設定の「台詞の声を出す」がオフなので、声は出ません。")}</p>}
       {voices.length ? voices.map((group) => <details key={group.key} className="music-room-group">
-        <summary>{group.labelJa}（{group.voices.length}）</summary>
+        <summary>{t("{label}（{count}）", { label: group.labelJa, count: group.voices.length })}</summary>
         <ul className="music-room-list">
           {group.voices.map((line) => <li key={line.id}>
             <button type="button" className="music-room-item is-voice" disabled={!voiceOn}
@@ -123,10 +123,10 @@ export function MusicRoom({ game, isRead, playing, onPlay, bgmOn, voiceOn, onClo
             </button>
           </li>)}
         </ul>
-      </details>) : <p>まだ聞いた声はありません。</p>}
+      </details>) : <p>{t("まだ聞いた声はありません。")}</p>}
     </section>
     {/* What plays now, for readers (the line under the title and the pressed buttons show it). */}
-    <p className="sr-only" role="status">{playingLabel ? `曲：${playingLabel}を流しています。` : ""}</p>
+    <p className="sr-only" role="status">{playingLabel ? t("曲：{label}を流しています。", { label: playingLabel }) : ""}</p>
     {voice && <VoicePlayback key={voice.count} voiceId={voice.id} onState={voiceState} />}
   </Modal>;
 }

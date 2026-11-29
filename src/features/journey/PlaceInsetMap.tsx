@@ -8,6 +8,7 @@ import { motionReduced } from "../../components/reduced-motion";
 import { whenLaidOut } from "./when-laid-out";
 import "./place-map.css";
 import "./travel-menu.css";
+import { t } from "../../i18n";
 
 /** The closest the small map comes (both marks still show with their labels; 2026-11-29: from 16, where two places a
  * street apart drew their marks over each other). */
@@ -118,7 +119,7 @@ function LeafletInsetMap({ L, here, there, name, glyph, visited = [], onView }: 
     // other way round when the selected place lies to the south (2026-11-29: two places a street apart north and south
     // put both names between the marks, over the ring).
     const south = !!from && there.latitude < from.latitude;
-    if (from) mark(L, from,`<span class="travel-map-marker is-here${stamp(from)}" aria-hidden="true">${markGlyphs(false, false)}</span><span class="travel-map-marker-label${south ? "" : " is-below"}" aria-hidden="true">現在地</span>`, 32).addTo(group);
+    if (from) mark(L, from,`<span class="travel-map-marker is-here${stamp(from)}" aria-hidden="true">${markGlyphs(false, false)}</span><span class="travel-map-marker-label${south ? "" : " is-below"}" aria-hidden="true">${t("現在地")}</span>`, 32).addTo(group);
     mark(L, there,`<span class="travel-map-marker is-selected${here && !from ? " is-here" : ""}${stamp(there)}" aria-hidden="true">${markGlyphs(glyph === PLACE_MARK.main, glyph === PLACE_MARK.date)}</span><span class="travel-map-marker-label${south ? " is-below" : ""}" aria-hidden="true">${escapeHtml(name)}</span>`, 44).addTo(group);
     // The view needs the frame's size (in a dialog, a frame or so later).
     return whenLaidOut(frame, () => {
@@ -144,6 +145,6 @@ function LeafletInsetMap({ L, here, there, name, glyph, visited = [], onView }: 
 
   return <div className="place-inset">
     <div ref={container} className="place-inset-map" data-testid="place-inset-map" />
-    {tilesFailed && <p role="status" className="place-inset-error">地図を読み込めません。通信を確認してください。写真札からは引き続き選べます。</p>}
+    {tilesFailed && <p role="status" className="place-inset-error">{t("地図を読み込めません。通信を確認してください。写真札からは引き続き選べます。")}</p>}
   </div>;
 }

@@ -3,6 +3,7 @@ import type { GameState } from "../../domain/game";
 import { canReadCityEpilogue } from "../../domain/epilogue";
 import { playSe } from "../../audio/sound-effects";
 import "./city.css";
+import { t } from "../../i18n";
 
 /**
  * 「エピローグを読む」 once the city's epilogue can be read (free time's primary action then); nothing before.
@@ -14,7 +15,7 @@ export function CityProgress({ game, onEpilogue }: { game: GameState; onEpilogue
   return (
     <section
       className="city-progress paper"
-      aria-label={`${city.nameJa}の旅の記録`}
+      aria-label={t("{city}の旅の記録", { city: city.nameJa })}
     >
       <div className="city-complete">
         <button
@@ -25,7 +26,7 @@ export function CityProgress({ game, onEpilogue }: { game: GameState; onEpilogue
             onEpilogue(city.id);
           }}
         >
-          エピローグを読む
+          {t("エピローグを読む")}
         </button>
       </div>
     </section>

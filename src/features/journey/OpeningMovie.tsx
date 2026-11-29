@@ -2,6 +2,7 @@ import { TOUCH } from "../../components/touch";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import "./opening-movie.css";
+import { t } from "../../i18n";
 
 /**
  * A journey's opening movie (2026-11-13; manifest `openingMovie`), played full screen once when a new journey starts,
@@ -79,7 +80,7 @@ export function OpeningMovie({ src, muted: startMuted, onEnd }: {
     element.play().catch(() => finish());
   };
 
-  return createPortal(<div className="opening-movie" role="dialog" aria-modal="true" aria-label="オープニングムービー"
+  return createPortal(<div className="opening-movie" role="dialog" aria-modal="true" aria-label={t("オープニングムービー")}
     data-testid="opening-movie" onKeyDown={(event) => {
       if (event.key === "Escape") finish();
       // The keyboard stays on the movie's buttons (the title under it is not reachable meanwhile).
@@ -95,17 +96,17 @@ export function OpeningMovie({ src, muted: startMuted, onEnd }: {
       onEnded={finish} onError={finish} aria-hidden="true" />
     <div className="opening-movie-controls">
       {!blocked && <button type="button" className="opening-movie-button" aria-pressed={!muted} onClick={toggleSound}>
-        {muted ? "音を出す" : "音を消す"}
+        {muted ? t("音を出す") : t("音を消す")}
       </button>}
       <button ref={skip} type="button" className="opening-movie-button" data-testid="opening-movie-skip"
         aria-disabled={!ready} onClick={() => {
           if (ready) finish();
         }}>
-        スキップ
+        {t("スキップ")}
       </button>
     </div>
     {blocked && <button type="button" className="opening-movie-button opening-movie-play" onClick={playBlocked}>
-      ▶ 再生する
+      ▶ {t("再生する")}
     </button>}
   </div>, document.body);
 }

@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import { motionReduced } from "../../components/reduced-motion";
 import { useLayoutEffect, useRef, useState } from "react";
 import { MOTION } from "../../components/motion";
@@ -16,9 +17,9 @@ export const QUIZ_CHOICE_LEAVE_MS = MOTION.scene;
 const LEAVE_EASING = "cubic-bezier(0.45, 0, 0.3, 1)";
 
 const MARK_WORDS: Record<QuizChoiceMark, { symbol: string; word: string }> = {
-  right: { symbol: "○", word: "正解！" },
-  missed: { symbol: "×", word: "不正解" },
-  answer: { symbol: "○", word: "正解" },
+  right: { symbol: "○", word: t("正解！") },
+  missed: { symbol: "×", word: t("不正解") },
+  answer: { symbol: "○", word: t("正解") },
 };
 
 /**
@@ -92,7 +93,7 @@ export function QuizChoices({ question, optionsJa, learning, reader, japaneseOnl
     };
   }, [answerKey, animateLeaving]);
   return (
-    <div className="encounter-choices quiz-choices" aria-label={japaneseOnly ? "3択" : "英語の3択"}>
+    <div className="encounter-choices quiz-choices" aria-label={japaneseOnly ? t("3択") : t("英語の3択")}>
       {question.options.map((option) => {
         const leaving = leavingIds.includes(option.id);
         if (leaving && !moving) return null;
@@ -124,7 +125,7 @@ export function QuizChoices({ question, optionsJa, learning, reader, japaneseOnl
               type="button"
               className="encounter-choice-select"
               data-testid={`answer-${option.id}`}
-              aria-label={`「${jaOnly ? ja : option.textEn}」を答える`}
+              aria-label={t("「{text}」を答える", { text: jaOnly ? ja : option.textEn })}
               disabled={disabled}
               onClick={() => onAnswer(option.id)}
             />
@@ -136,7 +137,7 @@ export function QuizChoices({ question, optionsJa, learning, reader, japaneseOnl
                   text={option.textEn}
                   vocabulary={question.vocabularyJa}
                   metWords={metWords}
-                  label={`選択肢${option.id}`}
+                  label={t("選択肢{mark}", { mark: option.id })}
                   onDoubleTap={() => revealTranslation(learning, question.textKey, option.id)}
                 />
               </>}
@@ -146,7 +147,7 @@ export function QuizChoices({ question, optionsJa, learning, reader, japaneseOnl
             </div>
             {toggle && (() => {
               const isOpen = visible(learning, question.textKey, option.id);
-              return <TranslationToggle className="encounter-choice-translate" open={isOpen} label={`選択肢${option.id}`}
+              return <TranslationToggle className="encounter-choice-translate" open={isOpen} label={t("選択肢{mark}", { mark: option.id })}
                 onToggle={() => toggleTranslation(learning, question.textKey, option.id)} />;
             })()}
             {open && ja && <p className="encounter-choice-translation" lang="ja">{ja}</p>}

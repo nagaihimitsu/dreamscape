@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { GameState } from "../../domain/game";
 import { learningTranslations } from "../../content";
@@ -18,14 +19,14 @@ export function useLearning(game: GameState | null, storage: StorageLike = windo
       const result = commitLearning(storage, rawRef.current, dataRef.current, change);
       if (result.status === "stale") {
         setError(
-          "別のタブでクイズと旅のことばの記録が更新されました。ページを読み込み直してください。",
+          t(t("別のタブでクイズと旅のことばの記録が更新されました。ページを読み込み直してください。")),
         );
         blocked.current = true;
         return false;
       }
       if (result.status === "failed") {
         setError(
-          "クイズと旅のことばの記録を保存できませんでした。保存データは変更していません。",
+          t(t("クイズと旅のことばの記録を保存できませんでした。保存データは変更していません。")),
         );
         return false;
       }
@@ -71,7 +72,7 @@ export function useLearning(game: GameState | null, storage: StorageLike = windo
         (e.key === storagePhysicalKey(storage, SAVE_KEY) && e.newValue === null)
       ) {
         setError(
-          "別のタブでクイズと旅のことばの記録が更新されました。ページを読み込み直してください。",
+          t(t("別のタブでクイズと旅のことばの記録が更新されました。ページを読み込み直してください。")),
         );
         blocked.current = true;
       }

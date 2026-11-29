@@ -3,6 +3,7 @@ import { choiceMark, revealTranslation, toggleTranslation, visible, TranslationA
 import type { Learning } from "../learning/useLearning";
 import "./encounter.css";
 import { TranslationToggle } from "../../components/TranslationToggle";
+import { t } from "../../i18n";
 
 /** Display-only information; eligibility and payment are decided by the domain. */
 export type EncounterChoiceView = {
@@ -41,7 +42,7 @@ export function EncounterChoices({
 }) {
   const hasPrices = choices.some((choice) => (choice.cost ?? 0) > 0);
   return (
-    <div className="encounter-choices" aria-label="返答を選ぶ">
+    <div className="encounter-choices" aria-label={t("返答を選ぶ")}>
       {!japaneseOnly && choices.some((choice) => choice.translationJa) && <div className="encounter-translation-tools">
         <TranslationAll learning={learning} id={id} parts={["question", ...choices.map((_, ordinal) => choiceMark(ordinal))]} />
       </div>}
@@ -65,15 +66,15 @@ export function EncounterChoices({
               {jaOnly ? <span lang="ja">{choice.translationJa}</span> : <InteractiveEnglish
                 text={choice.textEn}
                 vocabulary={[]}
-                label={`選択肢${part}`}
+                label={t("選択肢{part}", { part })}
                 onDoubleTap={() => { if (choice.translationJa) revealTranslation(learning, id, part); }}
               />}
               {hasPrices && <div className="encounter-choice-meta">
-                <span>{choice.cost ? formatMoney(choice.cost) : "無料"}</span>
+                <span>{choice.cost ? formatMoney(choice.cost) : t("無料")}</span>
               </div>}
             </div>
             {choice.translationJa && !jaOnly && <TranslationToggle className="encounter-choice-translate" open={isOpen}
-              label={`選択肢${part}`} onToggle={() => toggleTranslation(learning, id, part)} />}
+              label={t("選択肢{part}", { part })} onToggle={() => toggleTranslation(learning, id, part)} />}
             {isOpen && choice.translationJa && !jaOnly && <p className="encounter-choice-translation" lang="ja">{choice.translationJa}</p>}
             {choice.unavailableReason && <p id={`${id}-${part}-reason`} className="encounter-choice-reason">{choice.unavailableReason}</p>}
           </div>

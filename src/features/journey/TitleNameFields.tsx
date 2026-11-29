@@ -1,5 +1,6 @@
 import type { Ref } from "react";
 import { balance } from "../../content/balance";
+import { t } from "../../i18n";
 
 /**
  * The name fields of a journey's title (and of a preparing journey's form): the
@@ -17,17 +18,17 @@ export function TitleNameFields({ player, heroine, onPlayer, onHeroine, playerRe
 }) {
   return <>
     <label>
-      主人公の名前
+      {t("主人公の名前")}
       <input ref={playerRef} name="playerName" value={player} placeholder={balance.defaultPlayerName} maxLength={balance.maxNameLength}
         autoComplete="off" aria-describedby="title-name-defaults" onChange={(event) => onPlayer(event.target.value)} />
     </label>
     <label>
-      ヒロインの名前
+      {t("ヒロインの名前")}
       <input name="heroineName" value={heroine} placeholder={balance.defaultHeroineName} maxLength={balance.maxNameLength}
         autoComplete="off" aria-describedby="title-name-defaults" onChange={(event) => onHeroine(event.target.value)} />
     </label>
     <p className="sr-only" id="title-name-defaults">
-      空欄のままなら「{balance.defaultPlayerName}」「{balance.defaultHeroineName}」になります。
+      {t("空欄のままなら「{player}」「{heroine}」になります。", { player: balance.defaultPlayerName, heroine: balance.defaultHeroineName })}
     </p>
   </>;
 }

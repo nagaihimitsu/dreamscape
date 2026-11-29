@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import type { ReactNode } from "react";
 import { learningTranslations } from "../../content";
 import type { Learning } from "./useLearning";
@@ -63,7 +64,7 @@ export function Translation({
   const item = learningTranslations[id];
   if (!item) return null;
   const isOpen = visible(learning, id, part);
-  const label = part === "question" ? "問題文" : `選択肢${part}`;
+  const label = part === "question" ? t("問題文") : t("選択肢{mark}", { mark: part });
   return (
     <div className="translation">
       <div className="translation-actions">
@@ -109,7 +110,7 @@ export function TranslationAll({
         }))
       }
     >
-      {all ? "すべての訳を閉じる" : "すべての訳を見る"}
+      {all ? t("すべての訳を閉じる") : t("すべての訳を見る")}
     </button>
   );
 }

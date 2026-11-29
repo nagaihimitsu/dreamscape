@@ -5,6 +5,7 @@ import type { GameState } from "../../domain/game";
 import { FLICK_MIN_PX, FLICK_SPEED } from "./photo-cards";
 import { placeDisplayName } from "./travel-labels";
 import { formatTravelTime } from "./travel-time";
+import { t } from "../../i18n";
 
 // The album's pages (≡メニュー → 「旅の記録」 → 「写真」; 2026-11-11, made one with 旅の記録 2026-11-19) as pure rules, apart from the dialog
 // (TravelLog.tsx): one page per city in the journey's order, the page it opens on, and the swipe that turns one.
@@ -23,7 +24,7 @@ export type AlbumContent = { cities: readonly AlbumCity[]; imagePathOf: (imageId
 export type AlbumPhotoView = { imageId: string; path: string; altJa: string; caption?: string; whenJa: string; placeJa: string };
 export type AlbumPage = { cityId: string; cityJa: string; photos: AlbumPhotoView[] };
 /** The alternative text of an album illustration without a caption. */
-export const ALBUM_IMAGE_ALT_JA = "思い出の絵";
+export const ALBUM_IMAGE_ALT_JA = t("思い出の絵");
 
 /**
  * One page per city in the journey's order, each with its photos in the order they were taken; a city without a
@@ -40,7 +41,7 @@ export function albumPages(album: readonly AlbumPhoto[], content: AlbumContent):
         path: imagePath,
         altJa: photo.caption ?? ALBUM_IMAGE_ALT_JA,
         ...(photo.caption === undefined ? {} : { caption: photo.caption }),
-        whenJa: `${photo.day}日目 ${formatTravelTime(photo.minute)}`,
+        whenJa: t("{day}日目 {time}", { day: photo.day, time: formatTravelTime(photo.minute) }),
         placeJa: placeDisplayName({ travel: { hotelPlaceId: city.hotelPlaceId } }, city.places.find((place) => place.id === photo.placeId)),
       }];
     });

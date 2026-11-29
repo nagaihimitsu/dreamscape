@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import { useState } from "react";
 import { landmarks, tourismAssets, type TourismClue } from "../../content";
 import { served } from "../../components/served";
@@ -18,7 +19,7 @@ export function ClueImage({ clue }: { clue: TourismClue }) {
   const [failed, setFailed] = useState(false);
   const asset = clueAsset(clue);
   if (!asset || failed) {
-    return <p className="clue-image-unavailable" role="status">画像を表示できません。説明と出典を確認してください。</p>;
+    return <p className="clue-image-unavailable" role="status">{t("画像を表示できません。説明と出典を確認してください。")}</p>;
   }
   const region = clue.region;
   const x = region ? region.x * asset.width : 0;
@@ -41,7 +42,7 @@ export function ClueImage({ clue }: { clue: TourismClue }) {
       data-testid={`clue-image-${clue.id}`}
     >
       <title id={`clue-image-title-${clue.id}`}>
-        {asset.altJa}{region ? ` 注目する範囲：${clue.titleJa}` : ""}
+        {asset.altJa}{region ? ` ${t("注目する範囲：{title}", { title: clue.titleJa })}` : ""}
       </title>
       <image
         href={served(asset.path)}
@@ -58,22 +59,22 @@ export function ClueImage({ clue }: { clue: TourismClue }) {
   );
   return (
     <figure className="case-image">
-      {asset.isPlaceholder && <figcaption className="case-image-placeholder">仮画像</figcaption>}
+      {asset.isPlaceholder && <figcaption className="case-image-placeholder">{t("仮画像")}</figcaption>}
       {region ? (
         <button
           type="button"
           className="case-image-toggle"
           onClick={() => setZoomed((value) => !value)}
-          aria-label={zoomed ? "画像の全体を見る" : "囲んだ部分を拡大する"}
+          aria-label={zoomed ? t("画像の全体を見る") : t("囲んだ部分を拡大する")}
           aria-pressed={zoomed}
         >
           {picture}
-          <span aria-hidden="true">{zoomed ? "全体" : "拡大"}</span>
+          <span aria-hidden="true">{zoomed ? t("全体") : t("拡大")}</span>
         </button>
       ) : (
         <>
           {picture}
-          <p className="fine-print">画像だけでは確認できない資料です。説明と出典をご覧ください。</p>
+          <p className="fine-print">{t("画像だけでは確認できない資料です。説明と出典をご覧ください。")}</p>
         </>
       )}
     </figure>

@@ -4,6 +4,7 @@ import { pictureThumbPath } from "../../content/derived-images";
 import type { GameState } from "../../domain/game";
 import { ALBUM_IMAGE_ALT_JA, albumPages } from "./album-pages";
 import { journeyAlbumContent } from "./journey-moments";
+import { t } from "../../i18n";
 
 // 旅の記録 (2026-11-19 user decisions: 旅の記録 and アルバム made one; reshaped 2026-11-20; 2026-11-27: 「体験」 made the
 // SNS, SnsView.tsx): its 「写真」, every photo the lines took on the journey, the newest first, and once the journey is over
@@ -18,7 +19,7 @@ import { journeyAlbumContent } from "./journey-moments";
  */
 export type LogPhoto = { imageId: string; path: string; thumbPath: string; altJa: string; titleJa: string; metaJa: string; missed: boolean };
 /** The line under a photo not taken yet, after its city. */
-export const MISSED_PHOTO_JA = "まだ残していない写真";
+export const MISSED_PHOTO_JA = t("まだ残していない写真");
 
 const byId = new Intl.Collator("en", { numeric: true }).compare;
 

@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import { landmarkParts, type VisitPart } from "../../content/tourism-schemas";
 
 type GuidedLandmark = { guideStoryId?: string; observation?: boolean; order?: readonly VisitPart[] };
@@ -20,5 +21,5 @@ function partAfterGuide(landmark: GuidedLandmark, replay: boolean): VisitPart | 
  */
 export function guideEndLabel(landmark: GuidedLandmark, replay: boolean): string {
   const next = partAfterGuide(landmark, replay);
-  return next === "observe" ? "観察を始める" : next === "battle" ? "クイズへ進む" : "次へ";
+  return next === "observe" ? t("観察を始める") : next === "battle" ? t("クイズへ進む") : t("次へ");
 }

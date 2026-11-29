@@ -41,6 +41,7 @@ import { useEstablishingShot } from "../../components/useEstablishingShot";
 import { nameBandAt, speakerSpot } from "../../components/name-band";
 import { SceneOverlays } from "../../components/SceneOverlays";
 import { SceneLine } from "../../components/SceneLine";
+import { t } from "../../i18n";
 
 export function EpilogueScreen({
   game,
@@ -105,10 +106,10 @@ export function EpilogueScreen({
     : finaleOpponent && { nameJa: finaleOpponent.enemyNameJa, titleJa: finaleOpponent.enemyTitleJa };
   const nameCut = useNameCutIn(nameCutIn(frame, enemyCut, storyState.people), active.storyState, showLogo);
   const label = active.kind === "tour_leg"
-    ? { eyebrow: "ツアー", heading: leg?.labelJa ?? "ツアーの移動", region: "ツアーの移動の語り", next: "ツアーを続ける", testId: "tour-leg-screen" }
-    : arrival ? { eyebrow: "旅のはじまり", heading: `${city.nameJa}に到着`, region: "到着の会話", next: "街を見に行く", testId: "city-arrival-screen" }
-      : { eyebrow: "都市エピローグ", heading: episode?.clearTitleJa ?? "", region: "都市エピローグ",
-        next: nextCity ? `${nextCity.city.nameJa}へ進む` : "ふたりの街歩きへ", testId: "city-epilogue-screen" };
+    ? { eyebrow: t("ツアー"), heading: leg?.labelJa ?? t("ツアーの移動"), region: t("ツアーの移動の語り"), next: t("ツアーを続ける"), testId: "tour-leg-screen" }
+    : arrival ? { eyebrow: t("旅のはじまり"), heading: t("{city}に到着", { city: city.nameJa }), region: t("到着の会話"), next: t("街を見に行く"), testId: "city-arrival-screen" }
+      : { eyebrow: t("都市エピローグ"), heading: episode?.clearTitleJa ?? "", region: t("都市エピローグ"),
+        next: nextCity ? t("{city}へ進む", { city: nextCity.city.nameJa }) : t("ふたりの街歩きへ"), testId: "city-epilogue-screen" };
   const { ready, onReady, entries } = useDialogueLog(
     active.episodeId,
     game.revision,

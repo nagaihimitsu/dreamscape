@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { getCityShop, getOutfit, shopCatalog, type Outfit, type Shop } from "../content";
 import { formatMoneyForCity } from "../content/currency";
 import { getJourneyForCity } from "../content/journeys";
@@ -63,9 +64,9 @@ export function shopOutfits(state: GameState): ShopOutfitChoice[] {
     if (owned.includes(id)) return [{ outfit, owned: true, available: false, reason: "" }];
     // A talking shop's outfit is bought in its scenes (the price agreed there), not here.
     if (talks) return [{ outfit, owned: false, available: false, reason: "" }];
-    const reason = scene ? "今は買えません。"
-      : state.travelBudget < outfit.price ? "旅行予算が足りません。"
-      : usableMoney(state) < outfit.price ? `帰りの交通費（${formatMoneyForCity(state.currentCityId, state.travel.returnReserve)}）を確保しているため、今は買えません。`
+    const reason = scene ? t("今は買えません。")
+      : state.travelBudget < outfit.price ? t("旅行予算が足りません。")
+      : usableMoney(state) < outfit.price ? t("帰りの交通費（{money}）を確保しているため、今は買えません。", { money: formatMoneyForCity(state.currentCityId, state.travel.returnReserve) })
       : "";
     return [{ outfit, owned: false, available: !reason, reason }];
   });

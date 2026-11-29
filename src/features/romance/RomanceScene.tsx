@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import { systemMotionReduced } from "../../components/reduced-motion";
 import type { ChoiceDisplay } from "../../domain/scene-effects";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -201,7 +202,7 @@ export function RomanceScene({
       <SceneOverlays weather={frame.weather} recall={frame.recall} photo={frame.photo} nameCut={nameCut} itemShow={frame.itemShow}
         aboveHeads={keepsAboveHeads(frame.speaker)} quiet={!!frame.quiet} itemOut={itemOutCard(game, frame.itemOut)} />
       {/* The date's heading (D4): its destination, or 「デート」 when it has none. */}
-      <SceneHeading label={destination ? `${getCityContent(destination.cityId).city.nameJa} ／ ${destination.nameJa}` : "デート"} />
+      <SceneHeading label={destination ? `${getCityContent(destination.cityId).city.nameJa} ／ ${destination.nameJa}` : t("デート")} />
       {/* With a person on stage the two stand side by side (the encounter's slots), the person alone in the middle while
           she is off stage; her portrait keeps its place in the tree, so it is not drawn again when they come in. Two or
           three people opposite her (# together:) stand beside each other (stageCast; each keeps its portrait as another goes). */}
@@ -229,7 +230,7 @@ export function RomanceScene({
       <section
         className="vn-dialogue paper story-paper"
         {...{ [DIALOGUE_WINDOW_ATTRIBUTE]: "" }}
-        aria-label="デートの会話"
+        aria-label={t("デートの会話")}
         data-has-choices={frame.choices.length > 0}
         data-remembered={remembered}
         inert={windowVisibility.hidden}
@@ -259,7 +260,7 @@ export function RomanceScene({
             {!frame.choices.length && frame.ended ? (
               // The scene's last step: only the right-aligned 「→」, its name for screen readers alone (2026-11-27 user decision: no words).
               <button disabled={!ready} className="next" data-testid="date-finish" onClick={advance}
-                aria-label={date?.kind === "normal" ? "デートを終える" : "この時間を終える"}>
+                aria-label={date?.kind === "normal" ? t("デートを終える") : t("この時間を終える")}>
                 <span aria-hidden="true">→</span>
               </button>
             ) : null}

@@ -11,6 +11,7 @@ import {
 } from "../../domain/sns";
 import { withNames } from "../romance/names";
 import { placeDisplayName } from "./travel-labels";
+import { t } from "../../i18n";
 
 // What the SNS's screens read (2026-11-26 user decisions; authoring/SNS_PLAN.md 「画面」): pure readers of the save's SNS
 // record (src/domain/sns.ts) and the content, the names set filled in. The timeline (snsTimeline), the people met
@@ -118,7 +119,7 @@ export function snsPostView(game: Readonly<GameState>, postId: string): SnsPostV
 
 /** A post's own page's heading: its night (「デリー · 2日目」), or for a past post its writer and when (「モヌ · 去年の冬」). */
 export function snsPostPageTitle(view: Pick<SnsPostView, "arrived" | "pastJa" | "author">): string {
-  if (view.arrived) return `${cityName(view.arrived.cityId)} · ${view.arrived.day}日目`;
+  if (view.arrived) return t("{city} · {day}日目", { city: cityName(view.arrived.cityId), day: view.arrived.day });
   return view.pastJa ? `${view.author.nameJa} · ${view.pastJa}` : view.author.nameJa;
 }
 
@@ -255,10 +256,10 @@ export function snsNightCard(game: Readonly<GameState>, night: Pick<SnsNight, "c
   const others = arrivals.faces.filter((face) => face.id !== SNS_HEROINE);
   const faces = others.length ? others : arrivals.faces;
   const [comment] = comments;
-  if (comment) return { faces, titleJa: "SNS にコメントが届きました", postId: comment.postId,
+  if (comment) return { faces, titleJa: t("SNS にコメントが届きました"), postId: comment.postId,
     first: { nameJa: comment.comment.writer.nameJa, textJa: comment.comment.lines[0].textJa } };
   const [post] = posts;
-  return post ? { faces, titleJa: "SNS に新しい投稿があります", postId: post.id, first: { nameJa: post.author.nameJa, textJa: post.line.textJa } } : null;
+  return post ? { faces, titleJa: t("SNS に新しい投稿があります"), postId: post.id, first: { nameJa: post.author.nameJa, textJa: post.line.textJa } } : null;
 }
 
 /** The IDs of everything arrived (posts, then comments `<post>.<comment>`): GameApp's marks of what is new on the SNS. */

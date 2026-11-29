@@ -10,9 +10,10 @@ import { NightRecapView } from "./NightRecap";
 import "./night-rest.css";
 import { MOTION } from "../../components/motion";
 import { served } from "../../components/served";
+import { inEnglish, t } from "../../i18n";
 
 /** Under a card that waits for the player (NightRest, the night screen's NightLeaving): how it ends. */
-export const NIGHT_TAP_HINT_JA = "タップして次へ";
+export const NIGHT_TAP_HINT_JA = t("タップして次へ");
 /** The plain fade to the morning after the hotel's scenes of a night screen's rest (ms; none with reduced motion). */
 const NIGHT_FADE_MS = MOTION.slow;
 /** The live region is in the page a moment before its line, so a screen reader hears the line as an announcement. */
@@ -167,7 +168,7 @@ export function NightRest({ cityId, recap, line = DAY_END_REST_JA, reduceMotion,
   useEffect(() => playSe("night_rest"), []);
   const shown = hasNightRecap(recap) ? recap : undefined;
   const { reduced, announced, end } = useNightCard({ reduceMotion, ms: null, reducedMs: null, onEnd });
-  const heard = shown ? [line, shown.line === null ? "" : `${shown.heroineName}：${shown.line}`, routeSentenceJa(shown.route)].join("") : line;
+  const heard = shown ? [line, shown.line === null ? "" : t("{name}：{line}", { name: shown.heroineName, line: shown.line }), routeSentenceJa(shown.route)].join(inEnglish ? " " : "") : line;
   // `data-obstructs-dialogue`: a scene under the card (the hotel's after waking, a tour's morning) waits for it as for an open
   // dialog (dialogueObstructed: no typing, auto-advance or reading on), and the tap that ends it does not read on either.
   return createPortal(<div className={`night-rest${reduced ? " is-reduced" : ""}${shown ? " has-recap" : ""}`} data-testid="night-rest" data-obstructs-dialogue=""
@@ -179,7 +180,7 @@ export function NightRest({ cityId, recap, line = DAY_END_REST_JA, reduceMotion,
       <p className="night-rest-text" aria-hidden="true">{line}</p>
       {shown && <div aria-hidden="true"><NightRecapView recap={shown} /></div>}
     </div>
-    <p className="sr-only" role="status">{announced ? `${heard}${NIGHT_TAP_HINT_JA}。` : ""}</p>
+    <p className="sr-only" role="status">{announced ? t("{line}{hint}。", { line: heard, hint: NIGHT_TAP_HINT_JA }) : ""}</p>
   </div>, document.body);
 }
 
