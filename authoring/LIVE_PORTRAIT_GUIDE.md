@@ -83,7 +83,7 @@
 4. **層を作る**：`neutral.png` の骨組みの画素の写し（[1.](#1-仕組み)の `rig_pixels.py`）を作り、Mesh Avatar Studio で `uv run tools/new-project.py <その写し> <衣装>`、`rig.draft.json` を基本の衣装の [`rig.draft.json`](characters/heroine/default_01/mesh_avatar/rig.draft.json) で置き換え、`tools/build-layers.py projects/<衣装> --rig rig.draft.json` を実行します。頭が同じなら、骨組みは基本の衣装と同じになります。
    - 裾の位置やスカートの長さが大きく違うときだけ、`body`（`hip.band`・`breathBand`・`rollBand`）を直してから作ります。
 5. **ゲームに入れる**：`projects/<衣装>/` の `avatar.json`・`rig.json`・`built/`（`sprites/` はない）を `public/assets/characters/heroine/<衣装>/standing_01/avatar/` に写し、PNG を `own-artwork.json` に書き、`characters.json` の衣装・ポーズに `"avatar": "assets/characters/heroine/<衣装>/standing_01/avatar/"` と `"avatarFace": "assets/characters/heroine/face/standing_01/"` を足します。写したら `upscale-2x.py --avatar public/assets/characters/heroine/<衣装>/standing_01/avatar` で、描く層を2倍にします。
-6. [7. 確かめること](#7-確かめること) をします。
+6. [7. 確かめること](#7-確かめること) をします。動く立ち絵の大きさは衣装1つで約2.7MB（主に `base.png` 約2.6MB。2倍の絵、2026-11-29）です。
 
 吹き出しの横の小さな丸い顔（クイズの耳打ち・街歩きや「前回までのあらすじ」の一言）のために、顔だけの絵を作る必要はありません。着ている衣装の静止画を丸く切り抜いて出し、切り抜く位置は `content:build` が動く立ち絵の目の位置（`built/layers.json` の `eyes`）から衣装・ポーズごとに求めます（`characters.json` の生成物のポーズの `face`。`scripts/face-frames.ts`）。頭の位置や大きさが基本の衣装と違っても、顔に合わせて切り抜かれます。動く立ち絵のない衣装は、基本の衣装と同じ位置で切り抜きます（ずれるときは、ポーズに `"face": { "x": 中心のx, "y": 中心のy, "size": 一辺 }` を絵の画素で書けます）。
 
@@ -109,7 +109,7 @@
    - 目のまわりの金色（瞳）は耳飾りと見なさない（2026-11-20、喜びの閉じ目から瞳がのぞいた）。
 5. **層を作り直す**：作業フォルダの `source.png` を `neutral.png`（骨組みの画素のもの。2倍にする前）で置き換えて `tools/build-layers.py` をもう一度実行し、`built/sprites/` を `<作業用>/sprites/` で置き換えます。骨組みは基本の衣装と同じになります。
 6. **ゲームに入れる**：[3.](#3-衣装を足すとき顔は共通) の3.・5.と同じ（`upscale-2x.py --avatar` が `built/sprites/` も2倍にする）。ただし `built/sprites/` も写し、`avatarFace` は書きません。元の衣装の絵は `authoring/characters/heroine/<衣装>/mesh_avatar/outfit.png` に残します。
-7. [7. 確かめること](#7-確かめること)。とくに前髪・眉・耳飾りのまわりに継ぎ目がないか、12表情とまばたきを並べて見ます。
+7. [7. 確かめること](#7-確かめること)。とくに前髪・眉・耳飾りのまわりに継ぎ目がないか、12表情とまばたきを並べて見ます。大きさは衣装の絵しだいで、サリーは動く立ち絵が約6.7MB（顔の差分の写しを含む）、静止画が12枚で約4.1MB（2倍の絵、2026-11-29）。
 
 ## 4. 新しい人物・顔の違う衣装に作るとき
 
