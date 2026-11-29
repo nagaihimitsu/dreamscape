@@ -120,6 +120,8 @@ describe("journey folders", () => {
     const clone = journeyDirectory(root, "gt_clone");
     const manifestFile = path.join(source, "manifest.json");
     const original = readFileSync(manifestFile, "utf8");
+    const originalStory = readFileSync(path.join(source, "progression/story.json"), "utf8");
+    const storyFile = path.join(clone, "progression/story.json");
     // The folder name and the manifest ID are the journey's identity; its authoring files move with it.
     renameSync(source, clone);
     renameSync(path.join(root, "authoring/journeys/golden_triangle"), path.join(root, "authoring/journeys/gt_clone"));
@@ -128,6 +130,12 @@ describe("journey folders", () => {
       writeFileSync(path.join(clone, "manifest.json"), renamed);
       await expect(buildContent(root)).rejects.toThrow("Keep the authoring files of gt_clone below authoring/journeys/gt_clone/");
       writeFileSync(path.join(clone, "manifest.json"), renamed.replaceAll("authoring/journeys/golden_triangle/", "authoring/journeys/gt_clone/"));
+      // The heroine's SNS (progression/story.json heroineSns) is written under its journey's ID too.
+      const story = JSON.parse(originalStory);
+      if (story.heroineSns?.golden_triangle) {
+        story.heroineSns = { gt_clone: story.heroineSns.golden_triangle };
+        writeFileSync(storyFile, JSON.stringify(story, null, 2));
+      }
       await expect(buildContent(root)).resolves.toBeDefined();
 
       const repositoryJourneys = readJourneyManifests(repository).map((item) => item.id);
@@ -149,6 +157,7 @@ describe("journey folders", () => {
       expectAssembledImages(clone);
     } finally {
       writeFileSync(path.join(clone, "manifest.json"), original);
+      writeFileSync(storyFile, originalStory);
       renameSync(clone, source);
       renameSync(path.join(root, "authoring/journeys/gt_clone"), path.join(root, "authoring/journeys/golden_triangle"));
     }

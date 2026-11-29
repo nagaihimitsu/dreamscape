@@ -74,6 +74,8 @@ function prepareUnpublishedFixture(root: string) {
   // India's scenes (the scaffold's addresses, and its arrivals) are knots of its place files: unpublished with them, and with
   // the items and flags those scenes give and set.
   rmSync(path.join(root, layer, "stories/places"), { recursive: true, force: true });
+  // The heroine's SNS posts (stories/posts) read those cities' battles and scenes in their conditions: they go with them.
+  rmSync(path.join(root, layer, "stories/posts"), { recursive: true, force: true });
   edit(`${layer}/encounters/catalog.json`, (data) => { data.items = data.items.filter((item: any) => !cityIds.has(item.cityId)); });
   // The named conditions read those flags (Jaipur's confession from her, 2026-11-20).
   edit(`${layer}/progression/story.json`, (data) => { data.flags = []; data.conditions = {}; });
