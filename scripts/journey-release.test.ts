@@ -22,7 +22,7 @@ function temporaryRoot() {
     [otherManifest]: JSON.stringify({ schemaVersion: 1, order: 10, id: "other_trip", status: "available", cities: [{ id: "other_city" }] }),
     [ownManifest]: JSON.stringify({ schemaVersion: 1, order: 20, id: journeyId, status: "preparing", cities: cityIds.map((id) => ({ id })),
       authoring: { eventPrefix: "tt", observationFile: `authoring/journeys/${journeyId}/observations.json`, imageDirectory: `assets/tourism/${journeyId}` } }),
-    "content/progression/journey.json": JSON.stringify({ episodes: [{ id: "other_episode" }], rewards: [] }),
+    "content/progression/journey.json": JSON.stringify({ episodes: [{ id: "other_episode" }] }),
     "content/battles/catalog.json": JSON.stringify({ battles: [{ id: "other_battle" }] }),
     "content/romance/date_catalog.json": JSON.stringify({ dates: [{ id: "other_date" }] }),
     "content/tourism/catalog.json": JSON.stringify({ assets: [{ id: "other_photo" }], landmarks: [], clues: [] }),
@@ -91,7 +91,7 @@ describe("journey release rules", () => {
   it("merges one city's fragments without duplicates or overwriting other content", () => {
     const { root, original } = temporaryRoot();
     try {
-      const fragments = { episodes: [{ id: "alpha_episode", cityId: "alpha" }], rewards: [{ id: "alpha_reward" }],
+      const fragments = { episodes: [{ id: "alpha_episode", cityId: "alpha" }],
         battles: [{ id: "alpha_battle", quizId: quiz.id }], dates: [{ id: "alpha_date" }], landmarks: [{ id: "alpha_place", cityId: "alpha" }],
         clues: [{ id: "alpha_clue" }], finaleEvents: [{ id: "alpha_finale", cityId: "alpha", contentStatus: "pending_content" }],
         effects: [{ id: "alpha_effect" }], memories: { alpha_memory: { titleJa: "アルファ" } } } as unknown as Parameters<typeof mergeJourneyReleaseFragments>[2];

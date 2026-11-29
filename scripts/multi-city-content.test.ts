@@ -51,8 +51,6 @@ async function addSecondCity() {
   journey.episodes.push(...chosenEpisodes.map((episode: any) => ({ ...episode, id: prefix(episode.id),
     cityId: second.id, landmarkId: episode.landmarkId && prefix(episode.landmarkId),
     battleId: prefix(episode.battleId), requiredEpisodeIds: episode.kind === "city_finale" ? [prefix("milano_duomo_episode")] : [] })));
-  journey.rewards.push(...journey.rewards.filter((reward: any) => chosenEpisodes.some((episode: any) => episode.id === reward.episodeId))
-    .map((reward: any) => ({ ...reward, id: prefix(reward.id), episodeId: prefix(reward.episodeId) })));
   await write(`${mi}/progression/journey.json`, journey);
 
   const battles = await read(`${mi}/battles/catalog.json`);
