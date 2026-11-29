@@ -815,28 +815,10 @@
             }
           },
           {
-            "datesCompleted": {
-              "atLeast": 1
-            }
+            "rejected": true
           },
           {
-            "any": [
-              {
-                "not": {
-                  "confessionReady": true
-                }
-              },
-              {
-                "not": {
-                  "dateSinceRejection": true
-                }
-              }
-            ]
-          },
-          {
-            "not": {
-              "normalDateAvailable": true
-            }
+            "dateSinceRejection": true
           }
         ]
       },

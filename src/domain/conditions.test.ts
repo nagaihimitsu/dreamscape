@@ -69,6 +69,8 @@ const TRUTH: Record<(typeof LEAF_KINDS)[number], [Leaf, GameState, GameState]> =
   couple: [{ couple: true }, { ...base, confessionStatus: "accepted" }, { ...base, confessionStatus: "deferred" }],
   // 2026-11-15: no rejection waits (none at all here); a rejection with no date since it.
   dateSinceRejection: [{ dateSinceRejection: true }, base, { ...base, confessionStatus: "rejected", lastRejectedDateCount: 0 }],
+  // 2026-11-29: the last confession's answer was a rejection.
+  rejected: [{ rejected: true }, { ...base, confessionStatus: "rejected", lastRejectedDateCount: 0 }, base],
   // 2026-11-15: the completed dates (an ordinary date counts, a confession does not), a confession that would succeed, an
   // ordinary date of the city that can be started (none once they are all played).
   datesCompleted: [{ datesCompleted: { atLeast: 1 } }, { ...base, playedDateIds: ordinaryHere.slice(0, 1) },

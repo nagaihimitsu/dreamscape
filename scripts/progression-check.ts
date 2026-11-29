@@ -140,7 +140,7 @@ type City = {
 };
 
 /** Leaves of the romance (decision: お答え1). */
-const ROMANCE: readonly LeafKind[] = ["relationship", "romanceStage", "couple", "datePlayed", "datesCompleted", "confessionReady"];
+const ROMANCE: readonly LeafKind[] = ["relationship", "romanceStage", "couple", "datePlayed", "datesCompleted", "confessionReady", "rejected"];
 /** Leaves whose record never turns back once true. */
 const MONOTONE: readonly LeafKind[] = ["battlePlayed", "episodeCompleted", "episodesCompleted", "cityCompleted", "landmarkVisited", "guideRead",
   "encounterCompleted", "encounterSeen", "datePlayed", "epilogueViewed", "epilogueStarted", "battlesPlayed", "couple", "rented", "clue"];
@@ -507,7 +507,7 @@ function rawLeaf(content: ProgressionContent, city: City, now: ProgressionSnapsh
     canFalse: leaf.romanceStage.atLeast === undefined || now.romanceStage < leaf.romanceStage.atLeast };
   if ("couple" in leaf) return { canTrue: true, canFalse: !now.couple };
   if ("rented" in leaf) return both;
-  // time, weekday, rides, relationship, the wait after a rejection (dateSinceRejection), the completed dates (datesCompleted;
+  // time, weekday, rides, relationship, a rejection (rejected) and the wait after it (dateSinceRejection), the completed dates (datesCompleted;
   // the snapshot keeps no count), a confession that would succeed (confessionReady), an ordinary date that can be started
   // (normalDateAvailable): they come round, or either way (3.3 check 9).
   return both;
