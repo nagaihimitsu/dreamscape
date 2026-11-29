@@ -25,15 +25,15 @@
 }
 .opening-movie-controls {
   position: absolute;
-  top: max(var(--ds-space-3), env(safe-area-inset-top, 0px));
-  right: max(var(--ds-space-3), env(safe-area-inset-right, 0px));
+  top: max(var(--ds-space-3), var(--ds-safe-top));
+  right: max(var(--ds-space-3), var(--ds-safe-right));
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--ds-space-2);
 }
 .opening-movie-button {
-  min-width: 44px;
+  min-width: var(--ds-press-small);
   min-height: var(--ds-press-small);
   padding: 0 var(--ds-space-4);
   border: var(--ds-edge-thin) solid color-mix(in srgb, var(--ds-light) 70%, transparent);

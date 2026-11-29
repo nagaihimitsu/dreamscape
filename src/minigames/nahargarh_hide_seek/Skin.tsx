@@ -345,10 +345,10 @@ const hideSeekFieldFor = (tuning: HideSeekTuning) => function HideSeekField({ se
                   // An open door has nothing more behind it: a small refusal, never a dead tap.
                   else if (live) kit.juice.denied(click.currentTarget);
                 }}>
-                {art.bay && <span className="mg-nahargarh-hide-seek-bay-photo" aria-hidden="true"><img className="mg-photo" src={art.bay} alt="" draggable={false} /></span>}
+                {art.bay && <span className="mg-nahargarh-hide-seek-bay-photo" aria-hidden="true"><img className="mg-photo" src={art.bay} alt="" /></span>}
                 <span className="mg-nahargarh-hide-seek-door mg-play-object" aria-hidden="true">
                   <span className="mg-nahargarh-hide-seek-room">
-                    {art.room && <img className="mg-nahargarh-hide-seek-room-photo mg-photo" src={art.room} alt="" draggable={false} />}
+                    {art.room && <img className="mg-nahargarh-hide-seek-room-photo mg-photo" src={art.room} alt="" />}
                     {open && hers && <span className="mg-nahargarh-hide-seek-her">{cast.heroine}<span className="mg-nahargarh-hide-seek-face" ref={face} /></span>}
                     {open && !hers && event && <RoomEvent kind={event} toward={lean.toward} />}
                   </span>
@@ -395,7 +395,7 @@ const hideSeekFieldFor = (tuning: HideSeekTuning) => function HideSeekField({ se
       </span>
       {peeking && (
         <span className="mg-nahargarh-hide-seek-peek" aria-hidden="true">
-          <span className="mg-nahargarh-hide-seek-peek-her">{art.peek ? <img src={art.peek} alt="" draggable={false} /> : cast.heroine}</span>
+          <span className="mg-nahargarh-hide-seek-peek-her">{art.peek ? <img src={art.peek} alt="" /> : cast.heroine}</span>
           <span className="mg-nahargarh-hide-seek-peek-corner" />
         </span>
       )}

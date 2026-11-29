@@ -863,7 +863,7 @@ const parasolFieldFor = (tuning: ParasolTuning) => function ParasolField({ param
         <rect width="100%" height="100%" fill={`url(#${jali})`} />
       </svg>
       <div className="mg-parasol-search-window">
-        {art.street ? <img className="mg-parasol-search-street mg-photo" src={art.street} alt="" draggable={false} /> : (
+        {art.street ? <img className="mg-parasol-search-street mg-photo" src={art.street} alt="" /> : (
           <>
             <Street />
             {VEHICLES.map((vehicle, index) => (

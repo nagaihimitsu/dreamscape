@@ -1,3 +1,4 @@
+import { systemMotionReduced } from "../../components/reduced-motion";
 import type { ChoiceDisplay } from "../../domain/scene-effects";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { getCityContent, dateDestinations, dialogueExpressions, dialogueReactions, storyState } from "../../content";
@@ -126,7 +127,7 @@ export function RomanceScene({
       active.choiceCount !== choice.choiceCount + 1 ||
       reduceMotion ||
       document.hidden ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      systemMotionReduced()
     ) {
       setExitingChoice(null);
       return;

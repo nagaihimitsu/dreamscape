@@ -337,7 +337,7 @@ export function cricketSkinFor(tuning: CricketTuning): CueTapSkin<CricketParams,
     return (
       <div className="mg-cricket-batting" data-art-pitch={art.pitch ? true : undefined} data-still={still || undefined}
         style={warmup ? warmupPace : pace}>
-        {art.pitch && <img className="mg-cricket-batting-backdrop mg-photo" src={art.pitch} alt="" draggable={false} />}
+        {art.pitch && <img className="mg-cricket-batting-backdrop mg-photo" src={art.pitch} alt="" />}
         <span className="mg-cricket-batting-pitch" />
         {(["batter", "bowler"] as const).map((side) => (
           <span key={side} className="mg-cricket-batting-kids" data-side={side} data-cheer={cheer === side || undefined}>
@@ -348,7 +348,7 @@ export function cricketSkinFor(tuning: CricketTuning): CueTapSkin<CricketParams,
         <span className="mg-cricket-batting-crease mg-cricket-batting-crease-far" />
         {/* Keyed by her run-up: each one plays its run from the start. */}
         <span key={phase} className="mg-cricket-batting-bowler mg-play-object" data-phase={phase}>
-          {art.bowler ? <img src={art.bowler} alt="" draggable={false} /> : cast.heroine}
+          {art.bowler ? <img src={art.bowler} alt="" /> : cast.heroine}
         </span>
         <span className="mg-cricket-batting-bricks mg-cricket-batting-bricks-far"><span /><span /><span /></span>
         <span className="mg-cricket-batting-shadow" ref={shadow} />

@@ -64,7 +64,7 @@ export function choiceDisplay(state: Readonly<GameState>, option: SceneOption | 
   // (today's fare home and the moment's other parts are not kept back then). Greyed when that cannot be paid.
   if (option.then && state.occasion && !state.occasion.then) {
     if (money > 0 && state.travelBudget < money) return { show: "grey", reason: "旅行予算が足りません。" };
-    if (ap > 0 && state.ap < ap) return { show: "grey", reason: `APが足りません（AP ${ap}）。` };
+    if (ap > 0 && state.ap < ap) return { show: "grey", reason: `APが足りません（${ap} AP）。` };
     const after = applyChoiceTags(state as GameState, option, (current, gain) => ({ ...current, ap: current.ap + gain }));
     const plan = thenPlanOf(after, option.then, option.later ? undefined : reserve);
     if (plan.ok === false) return { show: "grey", reason: plan.reason };
@@ -73,7 +73,7 @@ export function choiceDisplay(state: Readonly<GameState>, option: SceneOption | 
   }
   if (money > 0 && usableMoney(state) - reserve.money < money)
     return { show: "grey", reason: state.travelBudget - reserve.money >= money ? "帰りの交通費を確保しているため、今は使えません。" : "旅行予算が足りません。" };
-  if (ap > 0 && usableAp(state) - reserve.ap < ap) return { show: "grey", reason: `APが足りません（AP ${ap}）。` };
+  if (ap > 0 && usableAp(state) - reserve.ap < ap) return { show: "grey", reason: `APが足りません（${ap} AP）。` };
   return { show: "open" };
 }
 

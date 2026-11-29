@@ -1,3 +1,5 @@
+import { motionReduced } from "../../components/reduced-motion";
+import { TOUCH } from "../../components/touch";
 import { useEffect, useRef, type RefObject } from "react";
 import {
   dragDirection, flickSpeed, glideIndex, halfShown, liftsCard, liftTurnedSideways, pageAtEnd, swipeArea, swipeDeparts,
@@ -25,7 +27,6 @@ export type CardSwipe = {
 };
 
 export const INSTANT = "instant" as ScrollBehavior;
-export const reducedMotion = () => !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches || !!document.querySelector(".app-shell.reduce-motion");
 /** The row's cards (its items, in order), and an item's centre in the row's scroll coordinates. */
 export const rowItems = (scroller: HTMLElement) => [...scroller.querySelectorAll<HTMLElement>(":scope > li[data-card-id]")];
 export const centreOf = (item: HTMLElement) => item.offsetLeft + item.offsetWidth / 2;
@@ -49,7 +50,7 @@ const DRAGGING_MARK = "data-card-dragging";
 /** The page counts as pinch-zoomed in past this scale. */
 const ZOOMED_SCALE = 1.01;
 /** How long after a drag the click it may leave behind is still taken away (ms). */
-const CLICK_AFTER_DRAG_MS = 300;
+const CLICK_AFTER_DRAG_MS = TOUCH.guardMs;
 
 /** A drag of the free-time screen in progress (from its press). */
 type Gesture = {
@@ -93,7 +94,7 @@ type Gesture = {
  *
  * The swipe up: the card follows the finger upwards only; released past a third of its height or on a flick up
  * (photo-cards.ts swipeDeparts) it flies off the top of the screen, then `go` runs, once, when the selection's press
- * counts (a place departs, 「ホテルに戻る」 rests, 「待機」 waits and its card is back in the row at once); otherwise it
+ * counts (a place departs, 「ホテル」 rests, 「待機」 waits and its card is back in the row at once); otherwise it
  * springs back. A drag that turns sideways, a second finger and pointercancel bring the card back. While the card
  * cannot depart (wait, rest) it follows less, comes back, and `refuse` says why while the reason under the row
  * comes into view and the reason in a few words (`note`, 「APが足りません」) floats up over the card and fades (user
@@ -227,7 +228,7 @@ export function useCardGestures({ row, chosen, swipe, list, driving, settle }: {
     later(finish, ms + 80);
   };
   const springBack = (ghost: HTMLElement) => {
-    if (reducedMotion()) drop(ghost);
+    if (motionReduced()) drop(ghost);
     else animate(ghost, SPRING_MS, "translateY(0px)", () => drop(ghost));
   };
   /**
@@ -241,7 +242,7 @@ export function useCardGestures({ row, chosen, swipe, list, driving, settle }: {
     const card = list.current?.querySelector<HTMLElement>(`:scope > li[data-card-id="${CSS.escape(chosen.current)}"] > .photo-card`);
     const box = card?.getBoundingClientRect();
     const element = document.createElement("div");
-    element.className = reducedMotion() ? "photo-card-refusal is-still" : "photo-card-refusal";
+    element.className = motionReduced() ? "photo-card-refusal is-still" : "photo-card-refusal";
     element.setAttribute("aria-hidden", "true");
     element.textContent = text;
     const top = box ? box.top + box.height * 0.35 : window.innerHeight / 2;
@@ -260,7 +261,7 @@ export function useCardGestures({ row, chosen, swipe, list, driving, settle }: {
     current.refuse();
     float(current.note);
     list.current?.parentElement?.querySelector<HTMLElement>(".place-card-reason")
-      ?.scrollIntoView({ block: "nearest", behavior: reducedMotion() ? INSTANT : "smooth" });
+      ?.scrollIntoView({ block: "nearest", behavior: motionReduced() ? INSTANT : "smooth" });
   };
   /**
    * The confirmed departure: the copy flies off, then `go` runs once the press counts, for the card still chosen. After a
@@ -283,7 +284,7 @@ export function useCardGestures({ row, chosen, swipe, list, driving, settle }: {
         }
       }, Math.max(0, readyAt - performance.now()));
     };
-    if (reducedMotion()) {
+    if (motionReduced()) {
       ghost.style.visibility = "hidden";
       launch();
     } else animate(ghost, FLY_MS, `translateY(${-(g.bottom + 24)}px)`, launch, "0");
@@ -337,7 +338,7 @@ export function useCardGestures({ row, chosen, swipe, list, driving, settle }: {
     const centres = rowItems(scroller).map(centreOf);
     // The row scrolls against the finger.
     const index = glideIndex(centres, scroller.scrollLeft + half, -speed);
-    if (index !== null) scroller.scrollTo({ left: centres[index] - half, behavior: reducedMotion() ? INSTANT : "smooth" });
+    if (index !== null) scroller.scrollTo({ left: centres[index] - half, behavior: motionReduced() ? INSTANT : "smooth" });
     settleRef.current();
   }
 

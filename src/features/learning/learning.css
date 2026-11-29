@@ -188,9 +188,9 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  min-width: 44px;
-  height: 44px;
+  width: var(--ds-press-small);
+  min-width: var(--ds-press-small);
+  height: var(--ds-press-small);
   min-height: var(--ds-press-small);
   margin: 0;
   padding: 0;
@@ -232,7 +232,7 @@
   display: inline-grid;
   vertical-align: middle;
   place-items: center;
-  min-width: 44px;
+  min-width: var(--ds-press-small);
   min-height: var(--ds-press-small);
   margin: -10px -10px -10px var(--ds-space-1);
   padding: 0;

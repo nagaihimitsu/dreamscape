@@ -50,7 +50,7 @@
 .effects-room-jump a {
   display: inline-flex;
   align-items: center;
-  min-width: 44px;
+  min-width: var(--ds-press-small);
   min-height: var(--ds-press-small);
   padding: 0 var(--ds-space-4);
   border-radius: var(--ds-radius-pill);
@@ -62,7 +62,7 @@
 /* Rows of pressables, and the lists of sounds (two columns from 320 px). */
 .effects-room-chips { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); }
 .effects-room button.effects-room-chip {
-  min-width: 44px;
+  min-width: var(--ds-press-small);
   min-height: var(--ds-press-small);
   padding: var(--ds-space-2) var(--ds-space-3);
   border: var(--ds-edge) solid var(--ds-dark-2);
@@ -97,7 +97,7 @@
 .effects-room button:disabled .effects-room-use { color: inherit; }
 .effects-room-voice-group { margin: var(--ds-space-2) 0 var(--ds-space-3); }
 .effects-room-voice-group > p.effects-room-id { margin: 0 0 var(--ds-space-1); }
-.effects-room-voice-group button.effects-room-chip { min-width: 56px; }
+.effects-room-voice-group button.effects-room-chip { min-width: var(--ds-press-large); }
 
 /* Settings and fields. */
 .effects-room-toggle { display: flex; align-items: center; gap: var(--ds-space-2); min-height: var(--ds-press-small); font-size: var(--ds-text-body); line-height: var(--ds-leading-body); }
@@ -151,7 +151,7 @@
   display: grid;
   gap: var(--ds-space-1);
   margin: var(--ds-space-6) -16px 0;
-  padding: var(--ds-space-2) var(--ds-space-4) calc(6px + env(safe-area-inset-bottom));
+  padding: var(--ds-space-2) var(--ds-space-4) calc(6px + var(--ds-safe-bottom));
   background: var(--ds-dark);
   color: var(--ds-on-dark);
 }

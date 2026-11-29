@@ -194,7 +194,7 @@
   right: var(--ds-space-3);
   top: calc(var(--scene-top, 0px) + var(--ds-space-2));
   max-width: min(65%, 260px);
-  max-height: 48px;
+  max-height: var(--ds-press);
   overflow: hidden;
   padding: var(--ds-space-2) var(--ds-space-4);
   border-radius: var(--ds-radius-pane);

@@ -91,8 +91,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  min-width: 44px;
+  width: var(--ds-press-small);
+  min-width: var(--ds-press-small);
   min-height: var(--ds-press-small);
   margin: 0;
   padding: 0;
@@ -107,14 +107,6 @@
 }
 .dialogue-controls button.text-button:hover:enabled { background: var(--ds-glass-mark-hover); }
 .dialogue-controls .icon { display: block; width: var(--ds-icon); height: var(--ds-icon); color: currentColor; }
-.dialogue-controls .dialogue-tool-word {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
 @container vn-window (width < 24em) {
   .vn-window-head { padding: 0 var(--ds-space-2); }
   .vn-window-head > .speaker { padding: var(--ds-space-1) var(--ds-space-4) var(--ds-space-1); }

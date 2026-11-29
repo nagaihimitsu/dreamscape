@@ -73,7 +73,7 @@
   animation: episode-title-text 2.4s var(--ease-out) both;
 }
 .episode-title-place { font-size: var(--ds-text-note); font-weight: var(--ds-weight-bold); letter-spacing: var(--ds-tracking-3); overflow-wrap: anywhere; }
-.episode-title-rule { width: 56px; height: 1px; background: var(--ds-hairline); }
+.episode-title-rule { width: var(--ds-size-5); height: var(--ds-edge-thin); background: var(--ds-hairline); }
 .episode-title-name {
   font-family: var(--ds-font-sans);
   font-size: var(--episode-title-size);
@@ -154,7 +154,7 @@
   inset: 0;
   display: flex;
   flex-direction: column;
-  padding: calc(24px + env(safe-area-inset-top)) var(--ds-space-4) calc(24px + env(safe-area-inset-bottom));
+  padding: calc(24px + var(--ds-safe-top)) var(--ds-space-4) calc(24px + var(--ds-safe-bottom));
   /* A long list scrolls inside (a short phone held sideways); the page under it does not. A tap ends it. */
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -335,7 +335,7 @@ dialog.modal.end-roll[open] { display: flex; flex-direction: column; }
 /* While held: a small mark at the top right, over the roll (the roll's own pace shows it too). */
 .end-roll-fast {
   position: absolute;
-  top: calc(14px + env(safe-area-inset-top));
+  top: calc(14px + var(--ds-safe-top));
   right: var(--ds-space-4);
   display: flex;
   align-items: center;
@@ -362,7 +362,7 @@ dialog.modal.end-roll[open] { display: flex; flex-direction: column; }
 .end-roll-scroller:focus-visible { outline: var(--ds-edge-thick) solid var(--ds-focus); outline-offset: var(--ds-focus-offset-in); }
 /* Rolling: the first lines start half way down, the last lines end mid-screen. */
 .end-roll-content { width: min(480px, 100%); margin: 0 auto; padding: 50dvh var(--ds-space-6) 50dvh; text-align: center; }
-.end-roll.is-still .end-roll-content { padding: calc(40px + env(safe-area-inset-top)) var(--ds-space-6) var(--ds-space-8); }
+.end-roll.is-still .end-roll-content { padding: calc(40px + var(--ds-safe-top)) var(--ds-space-6) var(--ds-space-8); }
 .end-roll-opening { display: grid; justify-items: center; gap: var(--ds-space-4); }
 /* 「旅の終わり」 between two short white lines. */
 .end-roll-eyebrow {
@@ -487,7 +487,7 @@ dialog.modal.end-roll[open] { display: flex; flex-direction: column; }
   flex: none;
   display: flex;
   gap: var(--ds-space-2);
-  padding: var(--ds-space-2) var(--ds-space-4) calc(10px + env(safe-area-inset-bottom));
+  padding: var(--ds-space-2) var(--ds-space-4) calc(10px + var(--ds-safe-bottom));
   background: var(--journey-moments-end-roll-bar-ground);
   border-top: var(--ds-edge-thin) solid var(--journey-moments-end-roll-bar-edge);
 }

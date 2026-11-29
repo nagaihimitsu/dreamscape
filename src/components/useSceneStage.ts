@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { OPPOSITE_PLACES, stageAfter, stageFocus, type Stage, type StageFocus, type StageLine, type StageScene } from "./scene-stage";
-import { motionReduced } from "./useStageGlide";
+import { motionReduced } from "./reduced-motion";
 import { MOTION } from "./motion";
 
 /** How long someone who goes off stage takes to step back and fade (character-portrait.css, --motion-slow). */

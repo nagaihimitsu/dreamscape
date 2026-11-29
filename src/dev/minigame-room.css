@@ -36,7 +36,7 @@
 .minigame-room-example select { min-height: var(--ds-press-small); min-width: 0; max-width: 100%; }
 /* A name to try (the games that draw it): a field the line's width, its Latin form under it. */
 .minigame-room-controls .minigame-room-name { flex-wrap: wrap; }
-.minigame-room-controls .minigame-room-name input { flex: 1 1 10em; width: auto; min-width: 0; height: 44px; padding: 0 var(--ds-space-2); font-size: var(--ds-text-body); }
+.minigame-room-controls .minigame-room-name input { flex: 1 1 10em; width: auto; min-width: 0; height: var(--ds-press-small); padding: 0 var(--ds-space-2); font-size: var(--ds-text-body); }
 .minigame-room-latin { flex-basis: 100%; font-size: var(--ds-text-note); }
 /* A use's pictures (bg, art.<slot>): long IDs, so the choice takes the line's width and its text is cut, not the page widened. */
 .minigame-room-pictures select { width: 100%; text-overflow: ellipsis; }
@@ -50,7 +50,7 @@
 /* The tuning numbers (E1, E2): a name and its field per line; the original value beside an edited one. */
 .minigame-room-tuning p { margin: var(--ds-space-1) 0; }
 .minigame-room-controls .minigame-room-number { flex-wrap: wrap; justify-content: space-between; font-family: var(--ds-font-mono); font-size: var(--ds-text-note); }
-.minigame-room-number input[type="number"] { width: 7em; height: 44px; padding: 0 var(--ds-space-2); font-size: var(--ds-text-body); }
+.minigame-room-number input[type="number"] { width: 7em; height: var(--ds-press-small); padding: 0 var(--ds-space-2); font-size: var(--ds-text-body); }
 .minigame-room-was { flex-basis: 100%; font-family: inherit; font-size: var(--ds-text-small); text-align: right; }
 .minigame-room-tuning .secondary { min-height: var(--ds-press-small); margin-top: var(--ds-space-1); }
 /* Numbers the engine finds unfair: said in words under them (not colour alone), on a warm ground, no edge on one side. */

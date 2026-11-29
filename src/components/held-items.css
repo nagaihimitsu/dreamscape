@@ -3,7 +3,7 @@
 .held-items { flex: none; }
 /* At least 44×44; the bag grows with its word when the text is enlarged. */
 .held-item-button {
-  min-width: 44px;
+  min-width: var(--ds-press-small);
   min-height: var(--ds-press-small);
   padding: 0;
   display: inline-flex;
@@ -89,7 +89,7 @@
   top: 0;
   left: var(--ds-space-2);
   right: var(--ds-space-2);
-  height: 1px;
+  height: var(--ds-edge-thin);
   background: linear-gradient(to right, transparent, color-mix(in srgb, currentColor 16%, transparent) 20%, color-mix(in srgb, currentColor 16%, transparent) 80%, transparent);
 }
 .held-item-list strong { overflow-wrap: anywhere; }
@@ -133,8 +133,8 @@
 .held-items-gone {
   position: relative;
   flex: none;
-  width: 44px;
-  height: 44px;
+  width: var(--ds-press-small);
+  height: var(--ds-press-small);
   pointer-events: none;
 }
 .held-item-ghost {

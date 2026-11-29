@@ -77,7 +77,7 @@
   overflow-wrap: anywhere;
 }
 .sns-rule { flex: 1 1 auto; min-width: 12px; height: 1px; background: var(--ds-line); }
-.sns .sns-day-met { display: inline-flex; flex: none; align-items: center; gap: var(--ds-space-1); min-width: 44px; min-height: var(--ds-press-small); padding: 0 var(--ds-space-1) 0 var(--ds-space-2); }
+.sns .sns-day-met { display: inline-flex; flex: none; align-items: center; gap: var(--ds-space-1); min-width: var(--ds-press-small); min-height: var(--ds-press-small); padding: 0 var(--ds-space-1) 0 var(--ds-space-2); }
 
 /* A card: the photo band (its slides side by side, the one on show in the middle, its neighbours peeking at the sides),
    the dots, and the part under the band. It reaches the dialog's sides, so the neighbours peek from its edges. */
@@ -115,8 +115,8 @@
   z-index: 1;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: var(--ds-press-small);
+  height: var(--ds-press-small);
 }
 .sns-turn.is-prev { left: 0; }
 .sns-turn.is-next { right: 0; }
@@ -155,7 +155,7 @@
   flex-direction: column;
   align-items: center;
   gap: 0;
-  min-width: 44px;
+  min-width: var(--ds-press-small);
   min-height: var(--ds-press-small);
   padding: var(--ds-space-1) var(--ds-space-1);
   color: var(--ds-light);
@@ -194,7 +194,7 @@
 .sns-line-text { font-family: var(--ds-font-sans); font-size: var(--ds-text-note); font-weight: var(--ds-weight-bold); line-height: var(--ds-leading-body); overflow-wrap: anywhere; }
 .sns-line-translation { color: var(--ds-ink-muted); font-size: var(--ds-text-small); line-height: var(--ds-leading-body); overflow-wrap: anywhere; }
 /* The heart: a line, red and filled once pressed. */
-.sns .sns-like { display: grid; flex: none; place-items: center; width: 44px; height: 44px; color: var(--ds-ink-muted); }
+.sns .sns-like { display: grid; flex: none; place-items: center; width: var(--ds-press-small); height: var(--ds-press-small); color: var(--ds-ink-muted); }
 .sns-like .icon { width: var(--ds-icon-large); height: var(--ds-icon-large); }
 .sns-like.is-liked { color: var(--sns-like); }
 .sns-like.is-liked .icon path { fill: currentColor; }

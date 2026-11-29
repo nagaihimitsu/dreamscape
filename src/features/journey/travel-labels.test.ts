@@ -4,9 +4,9 @@ import { hudPlaceName, placeDisplayName, sceneBackdropPhoto } from "./travel-lab
 describe("placeDisplayName", () => {
   const game = { travel: { hotelPlaceId: "p_hotel" } };
 
-  it("calls the hotel 「滞在先のホテル」, without the data name's mark of a fictional one", () => {
-    expect(placeDisplayName(game, { id: "p_hotel", nameJa: "駅前のホテル（架空）" })).toBe("滞在先のホテル");
-    expect(placeDisplayName(game, { id: "p_hotel", nameJa: "駅前のホテル" })).toBe("滞在先のホテル");
+  it("calls the hotel 「ホテル」, without the data name's mark of a fictional one", () => {
+    expect(placeDisplayName(game, { id: "p_hotel", nameJa: "駅前のホテル（架空）" })).toBe("ホテル");
+    expect(placeDisplayName(game, { id: "p_hotel", nameJa: "駅前のホテル" })).toBe("ホテル");
   });
 
   it("uses the data name for every other place and 「不明」 for a missing one", () => {
@@ -48,19 +48,19 @@ describe("hudPlaceName", () => {
   });
 
   it("names where the shown background is: a place off the map by its name, a map place as the screens name it", () => {
-    expect(hudPlaceName("滞在先のホテル", { backdrop: { placeJa: "中央駅" } }, cities)).toBe("中央駅");
+    expect(hudPlaceName("ホテル", { backdrop: { placeJa: "中央駅" } }, cities)).toBe("中央駅");
     expect(hudPlaceName(here, { backdrop: { placeId: "d_market" } }, cities)).toBe("月の市場");
-    // The hotel is 「滞在先のホテル」, also another city's (its own city's hotel), never its data name.
-    expect(hudPlaceName(here, { backdrop: { placeId: "d_hotel" } }, cities)).toBe("滞在先のホテル");
-    expect(hudPlaceName(here, { backdrop: { placeId: "a_hotel" } }, cities)).toBe("滞在先のホテル");
+    // The hotel is 「ホテル」, also another city's (its own city's hotel), never its data name.
+    expect(hudPlaceName(here, { backdrop: { placeId: "d_hotel" } }, cities)).toBe("ホテル");
+    expect(hudPlaceName(here, { backdrop: { placeId: "a_hotel" } }, cities)).toBe("ホテル");
     expect(hudPlaceName(here, { backdrop: { placeId: "a_garden" } }, cities)).toBe("川向こうの庭");
   });
 
   it("names the scene's own place (a moment quiz's landmark) when its background names none, after the background's", () => {
-    expect(hudPlaceName("滞在先のホテル", { sceneJa: "見本の停留所" }, cities)).toBe("見本の停留所");
-    expect(hudPlaceName("滞在先のホテル", { backdrop: {}, sceneJa: "見本の停留所" }, cities)).toBe("見本の停留所");
-    expect(hudPlaceName("滞在先のホテル", { backdrop: { placeJa: "ニューデリー駅" }, sceneJa: "駅の観光地" }, cities)).toBe("ニューデリー駅");
-    expect(hudPlaceName("滞在先のホテル", { legJa: "車で移動中", sceneJa: "見本の停留所" }, cities)).toBe("車で移動中");
+    expect(hudPlaceName("ホテル", { sceneJa: "見本の停留所" }, cities)).toBe("見本の停留所");
+    expect(hudPlaceName("ホテル", { backdrop: {}, sceneJa: "見本の停留所" }, cities)).toBe("見本の停留所");
+    expect(hudPlaceName("ホテル", { backdrop: { placeJa: "ニューデリー駅" }, sceneJa: "駅の観光地" }, cities)).toBe("ニューデリー駅");
+    expect(hudPlaceName("ホテル", { legJa: "車で移動中", sceneJa: "見本の停留所" }, cities)).toBe("車で移動中");
   });
 
   it("keeps the party's place for a placeId no map has", () => {

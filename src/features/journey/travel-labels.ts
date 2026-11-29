@@ -2,7 +2,7 @@ import type { TravelPlace } from "../../content/travel-schemas";
 import type { GameState } from "../../domain/game";
 
 /**
- * How the screens name a travel place. The hotel is the couple's own 「滞在先のホテル」 rather than its data name (a
+ * How the screens name a travel place. The hotel is the couple's own 「ホテル」 rather than its data name (a
  * data name's 「架空」 mark is not shown: it spoils the trip, 2026-11-11 user decision); a place that cannot be found
  * is 「不明」.
  */
@@ -12,7 +12,7 @@ export function placeDisplayName(
 ): string {
   if (!place) return "不明";
   if (place.id !== game.travel.hotelPlaceId) return place.nameJa;
-  return "滞在先のホテル";
+  return "ホテル";
 }
 
 /** A city's map as the screens name its places: its places and its own hotel. */
@@ -24,7 +24,7 @@ export type BackdropPlace = { placeId?: string; placeJa?: string };
 /**
  * The header's place plate (2026-11-13 user decision): in a tour's car (its leg's narration begun, the move not yet)
  * the leg's label (`legJa`); else, while a story scene shows a background that says where it is, that place (its
- * `placeJa`, or the map place `placeId` as the screens name it: the hotel of any city is 「滞在先のホテル」); else the
+ * `placeJa`, or the map place `placeId` as the screens name it: the hotel of any city is 「ホテル」); else the
  * place the scene itself is at when the party did not go there on the map (`sceneJa`: a moment quiz's landmark,
  * 2026-11-18); else the place the party is at (`here`, as placeDisplayName names it). A `placeId` no map has leaves the
  * plate to the next of them.

@@ -1,3 +1,4 @@
+import { motionReduced } from "./reduced-motion";
 import "./ignored-tap.css";
 import { MOTION } from "./motion";
 
@@ -24,7 +25,7 @@ export function showIgnoredTap(x: number, y: number): void {
   const now = performance.now();
   if (ringRepeats(lastRing, now)) return;
   lastRing = now;
-  const still = !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches || !!document.querySelector(".app-shell.reduce-motion");
+  const still = motionReduced();
   const ring = document.createElement("span");
   ring.className = still ? "ignored-tap is-still" : "ignored-tap";
   ring.setAttribute("aria-hidden", "true");

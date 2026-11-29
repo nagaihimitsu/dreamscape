@@ -95,7 +95,7 @@ export function ScreenCredits({ scenePhoto, photos, factSources = [], answer, cl
     {factSources.length > 0 && <section className="fact-sources" aria-labelledby="fact-sources-title" data-testid="fact-sources">
       <h3 id="fact-sources-title">解説の出典</h3>
       {answer && <p className="screen-credits-choice" data-testid="screen-credits-answer">
-        選んだ答え <b>{answer.optionId}</b>{right ? " ✓ 正解" : <>　✓ 正解 <b>{answer.correctOptionId}</b></>}
+        選んだ答え <b>{answer.optionId}</b>{right ? " ○ 正解" : <>　○ 正解 <b>{answer.correctOptionId}</b></>}
       </p>}
       <ul>
         {factSources.map((source, index) => <li key={`${source.url}:${index}`}>

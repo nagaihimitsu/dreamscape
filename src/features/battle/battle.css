@@ -393,7 +393,7 @@
 .battle-result-heading .eyebrow::after {
   content: "";
   width: 32px;
-  height: 1px;
+  height: var(--ds-edge-thin);
   background: var(--ds-hairline);
   box-shadow: none;
 }

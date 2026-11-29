@@ -241,13 +241,13 @@ export function sayTogetherSkinFor(game: SayGame, script: SayScript = STORY): Rh
     const anyYours = view.yours.some((word) => word !== null);
     return (
       <div className="mg-say-together" data-art-lawn={art.lawn ? true : undefined} data-still={still || undefined}>
-        {art.lawn ? <img className="mg-say-together-backdrop mg-photo" src={art.lawn} alt="" draggable={false} /> : <>
+        {art.lawn ? <img className="mg-say-together-backdrop mg-photo" src={art.lawn} alt="" /> : <>
           <span className="mg-say-together-lawn" />
           <span className="mg-say-together-tomb"><FarTomb /></span>
         </>}
         <span className="mg-say-together-her" data-nod={view.nod || undefined} data-breath={view.breath || undefined} data-art={art.heroine ? true : undefined}>
           <span className="mg-say-together-her-body mg-play-object">
-            {art.heroine ? <img src={art.heroine} alt="" draggable={false} /> : cast.heroine}
+            {art.heroine ? <img src={art.heroine} alt="" /> : cast.heroine}
           </span>
           <span ref={herBubble} className="mg-say-together-bubble mg-say-together-bubble-her" data-words={view.her > 0 || undefined}
             data-together={view.glow || undefined} data-peak={view.peak || undefined}>

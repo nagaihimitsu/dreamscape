@@ -456,13 +456,13 @@ describe("a then: at a trip's moment (2.3, 3.6, 4.1)", () => {
     // (a) The scene's # on_done: ap -1, then the epilogue's ap -1: one AP is not enough.
     patch(ride, { done: { ap: -1 } });
     const started = (ap: number) => untilChoice(depart(withAp(cityStart("mihon"), ap), EPISODE));
-    expect(shownChoice(started(1), "as_is")).toEqual({ show: "grey", reason: "APが足りません（AP 1）。" });
+    expect(shownChoice(started(1), "as_is")).toEqual({ show: "grey", reason: "APが足りません（1 AP）。" });
     const read = playUntil(started(2), (state) => !state.activeEpilogue && state.viewedEpilogueCityIds.includes("mihon"), ["as_is"]);
     expect(read.ap).toBe(0);
     expect(restore(read)).toEqual(read);
     // (b) The choice's own # ap: -1 with its then: epilogue.
     patch(ride, { done: {}, options: ride.options.map((option) => option.id === "as_is" ? { ...option, ap: -1 } : option) });
-    expect(shownChoice(started(1), "as_is")).toEqual({ show: "grey", reason: "APが足りません（AP 1）。", ap: 1 });
+    expect(shownChoice(started(1), "as_is")).toEqual({ show: "grey", reason: "APが足りません（1 AP）。", ap: 1 });
     // A head then: epilogue decided: the epilogue's AP is kept back from the scene's choices.
     patch(ride, { then: { epilogue: true }, options: ride.options.map(({ then: _then, ...option }) => option) });
     const decided = started(1);
@@ -487,7 +487,7 @@ describe("a then: at a trip's moment (2.3, 3.6, 4.1)", () => {
     expect(reading.occasion).toBeNull();
     expect(usableAp(reading)).toBe(0);
     const wave = reading.activeEpilogue!.frame.choices.find((choice) => choice.optionId === "wave_back")!;
-    expect(epilogueChoiceDisplay(reading, wave.index)).toEqual({ show: "grey", reason: "APが足りません（AP 1）。" });
+    expect(epilogueChoiceDisplay(reading, wave.index)).toEqual({ show: "grey", reason: "APが足りません（1 AP）。" });
     const read = playUntil(reading, (state) => !state.activeEpilogue, ["listen"]);
     expect(read.ap).toBe(0);
     expect(restore(read)).toEqual(read);
