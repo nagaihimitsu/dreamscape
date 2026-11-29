@@ -609,7 +609,7 @@ interface MiniGamePlayProps<Params, Outcome extends string> {
 - [ ] `src/minigames/registry-list.ts` に1行（アルファベット順の場所）：`export { <name> } from "./<gameId>/definition";`。
 - [ ] 実在の場所・習慣を絵や結果の文に出すときは、AGENTS の「観光と学習」の決まり（事実・伝説の区別、出典を作らない）に従った。
 - [ ] Debug の「ミニゲームの見本」（`?debug` → 「ミニゲームの見本を開く」）で、スマートフォンの幅（390・320）、片手、自分で・練習・おまかせの各結果・動きを減らす・キーボード・押す遅れ +120ms で遊び、調整の値を変えて試した。結果カードが場の大事な絵を隠さないか見た（隠すなら `resultAnchor`）。[UI_RULES.md](../UI_RULES.md) を見た。
-- [ ] `npx vitest run src/minigames/`（登録・枠）と `npx playwright test tests/e2e/minigames.spec.ts`（ゲームを足しても、どちらも直さない）。本当の操作の E2E（押す時刻など）が欲しければ、`tests/e2e/minigame-<gameId>.spec.ts` を足す（任意）。
+- [ ] `npx vitest run src/minigames/`（登録。ゲームを足しても直さない）。
 - [ ] 場面に使うのは、書く人の仕事（3章、制作ガイドの「ミニゲーム」）。使ったら `npm run content:build`（使い所が `minigame-uses.json` に入る）と `npx vitest run src/minigames/minigame-uses.test.ts`（その使い所を全ての結果で遊ぶ）。
 
 ### 7.2 新しいエンジンのチェックリスト

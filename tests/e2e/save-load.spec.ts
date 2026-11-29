@@ -85,7 +85,7 @@ test("autosaved progress, a battle question, the English note and the text speed
 // where the first answer is lands on the cut-in and ends it early, answers nothing, and leaves the focus on the battle's
 // heading, not on the page body. Presentation only: the question is already saved. A reload into that question shows
 // none (only the flow moving from the talk in the mounted screen does). Esc and the page going to the background end it
-// too, and a clue book opened over it takes the Esc: debug-scenes.spec.ts. Every other E2E that plays a battle lets it
+// too, and a clue book opened over it takes the Esc. Every other E2E that plays a battle lets it
 // end by itself (ops.settled waits for it).
 test("a quiz's first question comes with a short 「Quiz」 cut-in from its talk, a tap on it answers nothing, and a reload shows none", { tag: tier.gate }, async ({ page }) => {
   test.setTimeout(120_000);
