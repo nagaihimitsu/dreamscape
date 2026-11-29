@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { learningTranslations } from "../../content";
 import type { Learning } from "./useLearning";
+import { TranslationToggle } from "../../components/TranslationToggle";
 
 /** A quiz's translated parts: the question and its three options. */
 export type QuizPart = "question" | "A" | "B" | "C";
@@ -67,15 +68,7 @@ export function Translation({
     <div className="translation">
       <div className="translation-actions">
         {children}
-        <button
-          type="button"
-          className="text-button translation-toggle"
-          aria-expanded={isOpen}
-          aria-label={`${label}の訳を${isOpen ? "閉じる" : "見る"}`}
-          onClick={() => toggleTranslation(learning, id, part)}
-        >
-          {isOpen ? "訳を閉じる" : "訳を見る"}
-        </button>
+        <TranslationToggle className="translation-toggle" open={isOpen} label={label} onToggle={() => toggleTranslation(learning, id, part)} />
       </div>
       {isOpen && (
         <p lang="ja">

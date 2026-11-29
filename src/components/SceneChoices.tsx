@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { playSe } from "../audio/sound-effects";
+import { TranslationToggle } from "./TranslationToggle";
 
 /** A choice of a scene's choice point, as the domain shows it (decision 43: hidden choices are not passed here). */
 export type SceneChoiceView = { index: number; text: string; translationJa?: string; translationOpen?: true; reason?: string; costLabel?: string };
@@ -30,8 +31,8 @@ export function SceneChoices({ choices, disabled, onChoose, testId = "scene-choi
             <span className="choice-number">{String(ordinal + 1).padStart(2, "0")}</span>
             <span>{choice.text}{choice.costLabel ? `（${choice.costLabel}）` : ""}</span>
           </button>
-          {choice.translationJa && <button type="button" className="text-button" aria-expanded={isOpen}
-            onClick={() => setToggled(toggled === choice.index ? null : choice.index)}>{isOpen ? "訳を閉じる" : "訳を見る"}</button>}
+          {choice.translationJa && <TranslationToggle open={isOpen} label={`選択肢${ordinal + 1}`}
+            onToggle={() => setToggled(toggled === choice.index ? null : choice.index)} />}
           {isOpen && choice.translationJa && <p lang="ja">{choice.translationJa}</p>}
           {choice.reason && <p id={`scene-choice-reason-${choice.index}`} className="encounter-choice-reason">{choice.reason}</p>}
         </div>;

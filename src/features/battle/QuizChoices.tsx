@@ -8,6 +8,7 @@ import { revealTranslation, toggleTranslation, visible } from "../learning/Trans
 import type { Learning } from "../learning/useLearning";
 import { quizChoiceMark, quizChoiceStays, type QuizChoiceMark } from "./quiz-choice-mark";
 import "../journey/encounter.css";
+import { TranslationToggle } from "../../components/TranslationToggle";
 
 /** How long a leaving option takes (MOTION, docs/14): it fades out, then the rows close up over its place. */
 export const QUIZ_CHOICE_LEAVE_MS = MOTION.scene;
@@ -145,15 +146,8 @@ export function QuizChoices({ question, optionsJa, learning, reader, japaneseOnl
             </div>
             {toggle && (() => {
               const isOpen = visible(learning, question.textKey, option.id);
-              return <button
-                type="button"
-                className="text-button encounter-choice-translate"
-                aria-expanded={isOpen}
-                aria-label={`選択肢${option.id}の訳を${isOpen ? "閉じる" : "見る"}`}
-                onClick={() => toggleTranslation(learning, question.textKey, option.id)}
-              >
-                {isOpen ? "訳を閉じる" : "訳を見る"}
-              </button>;
+              return <TranslationToggle className="encounter-choice-translate" open={isOpen} label={`選択肢${option.id}`}
+                onToggle={() => toggleTranslation(learning, question.textKey, option.id)} />;
             })()}
             {open && ja && <p className="encounter-choice-translation" lang="ja">{ja}</p>}
           </div>
