@@ -13,7 +13,7 @@ import type { GameState } from "../../domain/game";
 import { ClueBookPage } from "./ClueNotebook";
 import { shownNotebookClues } from "./notebook-clues";
 
-const landmark = landmarks.find((item) => tourismClues.some((clue) => clue.landmarkId === item.id && clue.kind === "document"))!;
+const landmark = landmarks.find((item) => item.cityId === "milano" && tourismClues.some((clue) => clue.landmarkId === item.id && clue.kind === "document"))!;
 const isDocument = (id: string) => tourismClues.find((clue) => clue.id === id)?.kind === "document";
 /** The documents the action list offers to read. */
 const offeredDocuments = (state: GameState) =>

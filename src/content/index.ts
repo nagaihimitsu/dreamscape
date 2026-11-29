@@ -3,8 +3,7 @@ import wordData from "./generated/content/learning/word-meanings.json";
 import { wordMeaningsSchema } from "./word-meanings";
 import detailsData from "./generated/content/learning/details.json";
 import { learningDetailsSchema } from "./learning-details";
-import learningData from "./generated/content/learning/translations.json";
-import { learningCatalogSchema } from "./learning-schema";
+import { translationSchema, type Translation } from "./learning-schema";
 import localWordData from "./generated/content/learning/local-words.json";
 import { localWordsCatalogSchema, type LocalWord } from "./local-words";
 import battleData from "./generated/content/battles/catalog.json";
@@ -35,10 +34,8 @@ import sceneConditionData from "./generated/scene-conditions.json";
 import sceneData from "./generated/scenes.json";
 import storyStateData from "./generated/content/progression/story.json";
 import { generatedScenesSchema, sceneGivenClues, storyStateCatalogSchema, type SceneEntry } from "./scene-schemas";
-import albumImageData from "./generated/album-images.json";
-import snsJson from "./generated/sns.json";
 import { snsDataSchema, type SnsData } from "./sns";
-import { albumImageListSchema, type AlbumImage } from "./album-images";
+import { albumImageSchema, type AlbumImage } from "./album-images";
 import miniGameArtData from "./generated/minigame-art.json";
 import glossaryData from "./generated/glossary.json";
 import { glossaryListSchema, type ListedTerm } from "./glossary";
@@ -59,8 +56,8 @@ import {
 
 export const wordMeanings = wordMeaningsSchema.parse(wordData).words;
 export const learningDetails = learningDetailsSchema.parse(detailsData);
-export const learningTranslations =
-  learningCatalogSchema.parse(learningData).questions;
+/** The quizzes' Japanese translations, by question key: the core layer's, and each journey's once its content is loaded (loadJourneyContent). */
+export const learningTranslations: Record<string, Translation> = {};
 /** The words of the countries visited, of every journey (learning/local-words.json; `# local_word:` teaches one). */
 export const localWords: readonly LocalWord[] = localWordsCatalogSchema.parse(localWordData).words;
 export const battles = battleCatalogSchema.parse(battleData).battles;
@@ -166,12 +163,23 @@ export const stories: Record<string, string> = Object.create(null);
  * page loads when the journey opens (loadJourneyContent; src/app/JourneyContentGate.tsx), so the title and a journey
  * download no other journey's part. The core layer's part (normally empty) comes with the game.
  */
+/**
+ * The album images and the SNS of the journeys loaded (each journey's part brings its own: loadJourneyContent), filled
+ * before the journey's game opens (JourneyContentGate), as the stories are.
+ */
+export const albumImages: AlbumImage[] = [];
+/** The IDs of albumImages, kept with it (tagContext's photoIds reads them). */
+const albumPhotoIds: string[] = [];
+export const snsData: SnsData = { schemaVersion: 1, posts: [], images: [], photoWith: {} };
 const journeyPartSchema = z.object({
   marker: z.string(),
   journeyId: z.string(),
   stories: z.record(z.string(), z.string()),
   quizzes: z.record(z.string(), z.unknown()),
   travel: z.record(z.string(), z.unknown()),
+  translations: z.record(z.string(), translationSchema),
+  albumImages: z.array(albumImageSchema),
+  sns: snsDataSchema.omit({ schemaVersion: true }),
 }).strict();
 const loadedParts = new Set<string>();
 function addJourneyPart(data: unknown, journeyId?: string): void {
@@ -181,6 +189,14 @@ function addJourneyPart(data: unknown, journeyId?: string): void {
   for (const [id, quiz] of Object.entries(part.quizzes)) battleQuizzes[id] = quizSchema.parse(quiz);
   for (const [cityId, travel] of Object.entries(part.travel)) registerCity(cityId, travel);
   Object.assign(stories, part.stories);
+  Object.assign(learningTranslations, part.translations);
+  // Each ID once across the journeys (content:build lists them so; a second load of a part returns above).
+  const newImages = part.albumImages.filter((image) => !albumImages.some((known) => known.id === image.id));
+  albumImages.push(...newImages);
+  albumPhotoIds.push(...newImages.map((image) => image.id));
+  snsData.posts.push(...part.sns.posts);
+  snsData.images.push(...part.sns.images);
+  Object.assign(snsData.photoWith, part.sns.photoWith);
   loadedParts.add(part.journeyId);
 }
 addJourneyPart(sharedPartData);
@@ -213,17 +229,15 @@ export async function loadAllJourneyContent(): Promise<void> {
   await Promise.all(Object.keys(partLoaders).map((file) => loadJourneyContent(file.slice(file.lastIndexOf("/") + 1, -".json".length))));
 }
 
-/** The album's illustrations of every journey (content:build lists each journey's public/assets/album/; album-images.ts). */
-export const albumImages: readonly AlbumImage[] = albumImageListSchema.parse(albumImageData);
+/** The album's illustrations (content:build lists each journey's public/assets/album/; album-images.ts) of the journeys loaded. */
 /** The album image a line's `# photo:` or `# recall:` names, by its ID. */
 export function getAlbumImage(imageId: string): AlbumImage | undefined {
   return albumImages.find((image) => image.id === imageId);
 }
 /**
- * The SNS of every journey (content:build reads each journey's stories/posts/<city>.ink; src/content/sns.ts): the posts in
- * file order, the SNS pictures and the people the album's photos show (`# photo_with:`).
+ * The SNS (content:build reads each journey's stories/posts/<city>.ink; src/content/sns.ts) of the journeys loaded: the
+ * posts in file order, the SNS pictures and the people the album's photos show (`# photo_with:`).
  */
-export const snsData: SnsData = snsDataSchema.parse(snsJson);
 /** The SNS's own picture (a journey's public/assets/sns/), by its ID. */
 export function getSnsImage(imageId: string): SnsData["images"][number] | undefined {
   return snsData.images.find((image) => image.id === imageId);
@@ -242,8 +256,8 @@ export const tagContext = {
   effectIds: effects.map((effect) => effect.id),
   backgroundIds: Object.keys(presentation.backgrounds),
   emotionIds: Object.keys(presentation.emotions),
-  /** The images a line's `# photo:` and `# recall:` may name: the album images of every journey. */
-  photoIds: albumImages.map((image) => image.id),
+  /** The images a line's `# photo:` and `# recall:` may name: the album images of the journeys loaded (filled as each loads). */
+  photoIds: albumPhotoIds as readonly string[],
   localWordIds: localWords.map((word) => word.id),
   /** The terms a line's `# term:` may name (旅の図鑑, every journey's). */
   termIds: glossaryTerms.map((term) => term.id),

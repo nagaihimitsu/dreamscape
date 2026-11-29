@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { defaultJourneyId, getJourney, journeys } from "../content/journeys";
+import { defaultJourneyId, firstJourneyId, getJourney, journeys } from "../content/journeys";
 import { journeyStorage, type SaveSlot } from "../persistence/journey-storage";
 import { readLastSlot, rememberSlot } from "./save-slots";
 import { readLastJourney, readRecentJourneys, rememberJourney, titleJourneyId } from "./last-journey";
@@ -26,7 +26,7 @@ export default function App(props: AppProps = {}) {
   const [journeyId, setJourneyId] = useState(() => props.debug ? defaultJourneyId : titleJourneyId({
     remembered: readLastJourney(baseStorage), recent: readRecentJourneys(baseStorage), kept: readKeptJourneys(baseStorage),
     online: typeof navigator === "undefined" || navigator.onLine !== false,
-  }, journeys, defaultJourneyId));
+  }, journeys, firstJourneyId));
   // A switch rebuilds the screen (key={journeyId}); the new screen's journey
   // selector takes the keyboard focus back (see JourneySelection). The other
   // journey's screen, perhaps its saved story scene, appears under the finger:

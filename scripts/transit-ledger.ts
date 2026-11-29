@@ -70,6 +70,12 @@ export type CityTransitReview = {
    * (travel-validation.ts, `Missing usable directed route`).
    */
   missingWalks: string[];
+  /**
+   * The directions of missingWalks that look like a gap (content:build warns about these): no route of
+   * any mode goes that way, or only the way back has a walk. A far pair that a vehicle serves both ways
+   * and nobody walks is left out (e.g. Delhi's Red Fort → Qutb Minar, by auto rickshaw only).
+   */
+  walkGaps: string[];
 };
 
 const pairKey = (from: string, to: string, mode: string) => `${from} → ${to}（${mode}）`;
@@ -120,16 +126,21 @@ export function inspectCityTransit(travel: TravelCatalog, raw: unknown, modes: r
     counts[decision.mode][decision.status]++;
   }
   const missingWalks: string[] = [];
+  const walkGaps: string[] = [];
+  const routed = new Set(travel.routes.map((route) => `${route.fromPlaceId} → ${route.toPlaceId}`));
   for (const from of places) for (const to of places) {
     if (from === to) continue;
-    if (!walks.has(`${from} → ${to}`)) missingWalks.push(`${from} → ${to}`);
+    if (!walks.has(`${from} → ${to}`)) {
+      missingWalks.push(`${from} → ${to}`);
+      if (!routed.has(`${from} → ${to}`) || walks.has(`${to} → ${from}`)) walkGaps.push(`${from} → ${to}`);
+    }
     for (const mode of modes) {
       const key = pairKey(from, to, mode);
       if (!decided.has(key)) throw fail(`判断のない方向があります: ${key}`, `Undecided transit direction: ${key}`);
     }
   }
   const inconclusive = modes.reduce((sum, mode) => sum + counts[mode].inconclusive, 0);
-  return { cityId: travel.cityId, directions: places.size * (places.size - 1), decisions: decided.size, counts, ready: inconclusive === 0, missingWalks };
+  return { cityId: travel.cityId, directions: places.size * (places.size - 1), decisions: decided.size, counts, ready: inconclusive === 0, missingWalks, walkGaps };
 }
 
 /**

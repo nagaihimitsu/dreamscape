@@ -37,6 +37,14 @@ describe("journey:readthrough's tables", () => {
     expect(table("x  finale x")).toEqual(["-2 x_sweets", "-1 x_stall", "0 〔フィナーレのバトル〕"]);
     expect(lines.some((line) => line.startsWith("x  place"))).toBe(false);
   });
+
+  it("lists only the parts a landmark has, in its order (no observation with observation: false)", () => {
+    const lines = journeyReadthrough({ scenes: [], stories: {}, cityIds: ["x"], events, context: { effectIds: [], backgroundIds: [], emotionIds: [] },
+      landmarks: [{ id: "x_tower", cityId: "x", nameJa: "塔", battleId: "x_battle", guideStoryId: "places/x_tower", observation: false, order: ["battle", "guide"] }] });
+    const start = lines.indexOf("塔  visit x_tower");
+    expect(lines.slice(start + 1, start + 3).map((line) => line.trim().split(/\s+/u).slice(0, 2).join(" "))).toEqual(["0 〔バトル〕x_battle", "0 〔案内〕places/x_tower"]);
+    expect(lines.some((line) => line.includes("〔観察〕"))).toBe(false);
+  });
 });
 
 describe("journey:readthrough's paths", () => {

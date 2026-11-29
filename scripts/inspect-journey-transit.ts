@@ -27,7 +27,9 @@ try {
       console.log(`${name}: ${city.directions}方向、判断 ${city.decisions}件${city.ready ? "" : "、特定できずの判断が残っています"}（${city.file}）`);
       for (const line of formatTransitCounts(city.counts, (mode) => transportLabel(firstCity, mode))) console.log(`  ${line}`);
       if (city.missingWalks.length)
-        console.log(`  徒歩の経路がない方向 ${city.missingWalks.length}: ${city.missingWalks.slice(0, 3).join("、")}${city.missingWalks.length > 3 ? " ほか" : ""}（注意）`);
+        console.log(`  徒歩の経路がない方向 ${city.missingWalks.length}: ${city.missingWalks.slice(0, 3).join("、")}${city.missingWalks.length > 3 ? " ほか" : ""}`);
+      if (city.walkGaps.length)
+        console.log(`  そのうち、どの経路もない・逆向きだけ徒歩がある方向 ${city.walkGaps.length}: ${city.walkGaps.slice(0, 3).join("、")}${city.walkGaps.length > 3 ? " ほか" : ""}（注意）`);
       if (city.unsupportedRoutes.length)
         console.log(`  事実の出典かゲーム用の推定の印（estimation: "game_model"）がない経路 ${city.unsupportedRoutes.length}本: ${city.unsupportedRoutes.slice(0, 3).join("、")}${city.unsupportedRoutes.length > 3 ? " ほか" : ""}（注意）`);
     }

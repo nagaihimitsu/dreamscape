@@ -101,7 +101,7 @@ describe("content authoring workflow", () => {
     const originalScreen = await readFile(screenFile, "utf8");
     const quiz = quizSchema.parse(JSON.parse(original));
     const editedQuestion =
-      "Which stone gives Milan Cathedral much of its pale, pink-veined surface?";
+      "Which stone gives Milan Cathedral much of its marble surface?";
     expect(quiz.questions[0].questionEn).not.toBe(editedQuestion);
     quiz.questions[0].questionEn = editedQuestion;
     await writeFile(

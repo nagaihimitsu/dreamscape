@@ -24,7 +24,9 @@ export type ConditionContent = {
     options?: readonly { id: string; deferCompletion?: boolean }[] }[];
   items: readonly { id: string; cityId: string; carry?: "journey" }[];
   /** `kind` (normal when absent) tells the ordinary dates, whose conditions cannot read normalDateAvailable. */
-  dates: readonly { id: string; chapterId: string; kind?: string; when?: Condition; until?: Condition }[];
+  dates: readonly { id: string; chapterId: string; kind?: string; when?: Condition; until?: Condition;
+    /** Its map event ends by 18:00 (endWindows): it starts in the day, whatever the trip (a `time: day` is kept). */
+    endsByDayEnd?: boolean }[];
   /** The declared story state (progression/story.json, stage 3a): flags are read in any city; a person belongs to a city. */
   flags?: readonly string[];
   people?: readonly { id: string; cityId: string }[];
@@ -352,12 +354,41 @@ function cyclicDateWarnings(content: ConditionContent): ConditionWarning[] {
  * it sets out for starts on arrival without reading it again (its occasion decides it; game.ts startDate `decided`).
  * Checked 2026-11-23: a day-only date left for just before 18:00 started in the evening.
  */
+/**
+ * Whether the trip to a date can turn the leaf true (`toTrue`) or false. The trip only moves the clock on
+ * within the day (night, from 18:00, lasts until the night's sleep), adds rides and spends money.
+ */
+function tripCanTurn(leaf: Leaf, toTrue: boolean, endsByDayEnd: boolean): boolean {
+  if ("time" in leaf) return toTrue ? leaf.time === "night" && !endsByDayEnd : leaf.time === "day" && !endsByDayEnd;
+  if ("rides" in leaf) return toTrue;
+  if ("money" in leaf) return toTrue ? leaf.money.atMost !== undefined : leaf.money.atLeast !== undefined;
+  return false;
+}
+
+/** The leaves the trip can turn so that the condition changes: true to false (`fromTrue`), or false to true. */
+function tripTurnedLeaves(condition: Condition, fromTrue: boolean, endsByDayEnd: boolean): Leaf[] {
+  const turned = (child: Condition) => tripTurnedLeaves(child, fromTrue, endsByDayEnd);
+  if ("not" in condition) return tripTurnedLeaves(condition.not, !fromTrue, endsByDayEnd);
+  if ("all" in condition) return condition.all.flatMap(turned);
+  if ("any" in condition) return condition.any.flatMap(turned);
+  if ("atLeast" in condition) return condition.atLeast.of.flatMap(turned);
+  return tripCanTurn(condition, !fromTrue, endsByDayEnd) ? [condition] : [];
+}
+
+/**
+ * Dates whose condition the trip to them can break: the map reads `when` (true) and `until` (false) before
+ * leaving, and the date starts on arrival without reading them again. A `when` that only gets truer on the
+ * way (night, rides at least, money at most) or an `until` that only gets falser (day, money at least) is not warned,
+ * nor the time of a date whose map event ends by 18:00 (its endWindows).
+ */
 function dateTripWarnings(content: ConditionContent): ConditionWarning[] {
+  const endsByDayEnd = new Set(content.dates.filter((date) => date.endsByDayEnd).map((date) => `date ${date.id}`));
   return dateConditionOwners(content).flatMap((owner) => owner.conditions.flatMap(({ field, condition }): ConditionWarning[] =>
-    conditionLeaves(condition).some((leaf) => "time" in leaf || "rides" in leaf || "money" in leaf)
+    tripTurnedLeaves(condition, field !== "until", endsByDayEnd.has(owner.label)).length
       ? [{ kind: "date-condition-trip", message: `Date condition read before the trip only: ${owner.label} (${field}) reads time, rides or money, ` +
-        `which the trip to the date changes; the map reads it before leaving and the date starts on arrival without reading it again, so it may ` +
-        `start when it no longer holds (limit the time with the event's startWindows/endWindows or the place's opening windows)` }]
+        `which the trip to the date can turn (${field === "until" ? "night, rides, money at most" : "day, money at least"}); the map reads it before leaving and ` +
+        `the date starts on arrival without reading it again, so it may start when it no longer holds (limit the time with the event's ` +
+        `startWindows/endWindows or the place's opening windows)` }]
       : []));
 }
 
@@ -367,7 +398,7 @@ function dateTripWarnings(content: ConditionContent): ConditionWarning[] {
  *   deferCompletion), but the map leads to its landmark only once (one sightseeing episode or special
  *   battle there), so it is never met again;
  * - two story files share a priority at one landmark's visit: they run in file-name order;
- * - an encounter repeated always (repeatable) without `# until:`: it is met at every visit.
+ * - an encounter repeated always (repeatable) without `# until:` at a landmark the map visits more than once: it is met at every visit.
  */
 function visitWarnings(content: ConditionContent, rules: readonly EntryRule[]): ConditionWarning[] {
   const shown = (priority: number | string) => (typeof priority === "number" && priority > 0 ? `+${priority}` : String(priority));
@@ -400,7 +431,8 @@ function visitWarnings(content: ConditionContent, rules: readonly EntryRule[]): 
   // `# until:` becomes a `not` in the rule's when (encounter-head.ts), like a `# when: not …`: either closes the repetition.
   const closes = (condition: Condition | undefined): boolean => !!condition &&
     ("not" in condition || ("all" in condition && condition.all.some(closes)));
-  const repeated = placed.flatMap(({ rule, encounter }): ConditionWarning[] => encounter.repeatable && !closes(rule.when)
+  // A landmark the map visits once meets it again only within that visit (its observation reopened): the repeat the author asked for.
+  const repeated = placed.flatMap(({ rule, encounter }): ConditionWarning[] => encounter.repeatable && !closes(rule.when) && visitsOf(encounter.landmarkId) > 1
     ? [{ kind: "repeat-without-until", message: `Repeated encounter without until: ${encounter.id} (# repeat: always) has no # until:, so it is met at every visit of ${encounter.landmarkId}` }]
     : []);
   return [...later, ...same, ...repeated];

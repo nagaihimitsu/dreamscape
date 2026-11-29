@@ -8,7 +8,8 @@
  * The optional roles (special battles B and C, an encounter that gives an item,
  * a normal date) are copied when the city has them and are listed as missing
  * otherwise. Candidates: the sample journey when it is loaded (npm run
- * dev:sample, unit tests), then the available journeys in manifest order.
+ * dev:sample, unit tests), then the available city missing the fewest optional
+ * roles (the first in manifest order on a tie).
  */
 import { placeSceneById } from "../domain/scene-effects";
 import type {
@@ -80,11 +81,20 @@ export function findDebugTemplate(content: DebugTemplateContent, cityId?: string
   const sampleId = import.meta.env.DEV ? sampleJourneyId : undefined;
   const sample = content.journeys.filter((journey) => journey.id === sampleId);
   const available = content.journeys.filter((journey) => journey.status === "available" && journey.id !== sampleId);
-  for (const journey of [...sample, ...available])
+  // The sample journey first when it is loaded; else, among the available journeys in manifest order, the
+  // city missing the fewest optional roles (the title's order of journeys does not choose what Debug copies).
+  for (const journey of sample)
     for (const city of journey.cities) {
       const template = templateOf(content, journey, city.id);
       if (template) return template;
     }
+  let best: DebugTemplate | undefined;
+  for (const journey of available)
+    for (const city of journey.cities) {
+      const template = templateOf(content, journey, city.id);
+      if (template && (!best || template.missing.length < best.missing.length)) best = template;
+    }
+  if (best) return best;
   throw new Error(noTemplateMessage);
 }
 

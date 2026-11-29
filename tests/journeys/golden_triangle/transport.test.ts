@@ -63,8 +63,9 @@ describe("Golden Triangle in-city transport: walk, auto-rickshaw, metro", () => 
     expect(byCity.delhi.counts).toEqual({ auto_rickshaw: statuses(108, 2), metro: statuses(44, 66) });
     expect(byCity.agra.counts).toEqual({ auto_rickshaw: statuses(88, 2), metro: statuses(4, 2, 84) });
     expect(byCity.jaipur.counts).toEqual({ auto_rickshaw: statuses(90, 20), metro: statuses(0, 42, 68) });
-    // Warnings, not errors: directions without a walking route. Every vehicle route has its sources.
+    // The far pairs nobody walks (an auto rickshaw serves them both ways): listed, but no gap to warn about. Every vehicle route has its sources.
     expect([byCity.delhi.missingWalks.length, byCity.agra.missingWalks.length, byCity.jaipur.missingWalks.length]).toEqual([68, 72, 66]);
+    expect([...byCity.delhi.walkGaps, ...byCity.agra.walkGaps, ...byCity.jaipur.walkGaps]).toEqual([]);
     expect(byCity.delhi.unsupportedRoutes).toEqual([]);
     expect(byCity.jaipur.unsupportedRoutes).toEqual([]);
     expect(byCity.agra.unsupportedRoutes).toEqual([]);

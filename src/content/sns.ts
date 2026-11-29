@@ -4,9 +4,9 @@ import { contentId as id } from "./content-id";
 import { japaneseText } from "./text-language";
 
 // SNS (旅の記録's 「SNS」, 2026-11-26 user decisions; authoring/SNS_PLAN.md): the posts content:build reads from each journey's
-// `stories/posts/<city>.ink` (scripts/sns-posts.ts) into src/content/generated/sns.json. A knot is one post, a stitch one
+// `stories/posts/<city>.ink` (scripts/sns-posts.ts) into src/content/generated/sns.json and each journey's part. A knot is one post, a stitch one
 // comment; they are never played as scenes. What has arrived, and the player's likes, are the save's (src/domain/sns.ts).
-// Light module (zod only): the runtime parses the generated file with it.
+// Light module (zod only): the runtime parses each journey part's SNS with it.
 
 /** The folder below a journey's `public/` that holds the SNS's own pictures (people's everyday photos), apart from the album. */
 export const SNS_IMAGE_FOLDER = "assets/sns";

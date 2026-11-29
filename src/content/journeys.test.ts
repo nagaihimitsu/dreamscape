@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import data from "./generated/content/journeys/catalog.json";
 import { journeyCatalogSchema } from "./journey-catalog";
-import { defaultJourneyId, getJourney, getJourneyForCity, journeys } from "./journeys";
+import { defaultJourneyId, firstJourneyId, getJourney, getJourneyForCity, journeys } from "./journeys";
 
 describe("journey catalog", () => {
   it("keeps the playable Indian cities ordered and separate from Milan", () => {
@@ -20,7 +20,9 @@ describe("journey catalog", () => {
   });
 
   it("starts with the first available journey in manifest order", () => {
-    expect(defaultJourneyId).toBe(journeys.find((journey) => journey.status === "available")!.id);
+    expect(firstJourneyId).toBe(journeys.find((journey) => journey.status === "available")!.id);
+    expect(firstJourneyId).toBe("golden_triangle");
+    // The code's defaults (createGame, Debug, the tests) keep ミラノ編 whatever the title's order.
     expect(defaultJourneyId).toBe("milano");
   });
 
@@ -29,10 +31,10 @@ describe("journey catalog", () => {
     copy.journeys[1].id = copy.journeys[0].id;
     expect(journeyCatalogSchema.safeParse(copy).success).toBe(false);
     const duplicateCity = structuredClone(data);
-    duplicateCity.journeys[1].cities[0].id = "milano";
+    duplicateCity.journeys[1].cities[0].id = duplicateCity.journeys[0].cities[0].id;
     expect(journeyCatalogSchema.safeParse(duplicateCity).success).toBe(false);
     const invalidInitial = structuredClone(data);
-    invalidInitial.journeys[1].initialState!.confessionStatus = "accepted";
+    invalidInitial.journeys.find((journey) => journey.initialState)!.initialState!.confessionStatus = "accepted";
     expect(journeyCatalogSchema.safeParse(invalidInitial).success).toBe(false);
   });
 
@@ -44,8 +46,8 @@ describe("journey catalog", () => {
     };
     // India has its Taj Mahal photo (#54), Milan its Duomo (2026-11-25: the title over a photograph, as every screen).
     expect(journeys.filter((journey) => journey.titleArt).map((journey) => [journey.id, journey.titleArt])).toEqual([
-      ["milano", { imagePath: "assets/tourism/duomo-milano.webp", captionJa: "ミラノ ／ ドゥオモ" }],
       ["golden_triangle", { imagePath: "assets/tourism/india/agra_taj_mahal.webp", captionJa: "アーグラ ／ タージ・マハル" }],
+      ["milano", { imagePath: "assets/tourism/duomo-milano.webp", captionJa: "ミラノ ／ ドゥオモ" }],
     ]);
     expect(withArt({ imagePath: "assets/title/milano.webp", captionJa: "ミラノ ／ 運河の午後" }).success).toBe(true);
     expect(withArt({ imagePath: "assets/title/milano.jpg", captionJa: "ミラノ", imagePosition: { x: 70, y: 40 } }).success).toBe(true);
