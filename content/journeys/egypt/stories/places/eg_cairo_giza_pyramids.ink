@@ -190,9 +190,11 @@ INCLUDE modules.ink
 わたしには、ただの砂に見えます。払う人がいるから、ここが見える。……わたしの仕事も、たぶん、それです
 { battle_score >= 4:
     # speaker: narrator
+    # se: applause
     団体は、しばらく黙っていた。それから、前の列から順に、拍手が広がっていった。
 - else:
     # speaker: narrator
+    # se: applause
     団体は、しばらく黙っていた。それから、誰からともなく、拍手が起きた。
 }
 # speaker: heroine
@@ -279,6 +281,7 @@ INCLUDE modules.ink
 # when: not couple
 # on_done: set eg_cairo_wrote_stele
 # background: eg_bg_cairo_great_sphinx
+# bgm: immersed
 # speaker: narrator
 団体のバスが一台ずつ台地を下りていき、見物の台に、人が少なくなっていた。
 { cond("flag eg_cairo_her_invitation"):

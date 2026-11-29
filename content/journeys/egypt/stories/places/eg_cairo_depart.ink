@@ -162,6 +162,7 @@ INCLUDE modules.ink
 # se: whistle
 笛が鳴った。ムスタファは、列車が見えなくなるまで、帽子のつばに手を当てていた。
 # background: eg_bg_cairo_night_train
+# ambience: eg_amb_night_train
 # speaker: narrator
 窓の外を、カイロの灯りが流れていく。
 { cond("flag eg_cairo_train_class_seat"):
@@ -350,6 +351,7 @@ INCLUDE modules.ink
     ホームの端に、古い上着の背中が見えた気がした。振り返ったときには、もう柱の陰だった。
 }
 # background: eg_bg_cairo_night_train
+# ambience: eg_amb_night_train
 # speaker: narrator
 # se: door_knock
 個室の扉を、二度たたく音。
@@ -370,6 +372,7 @@ INCLUDE modules.ink
     ホームの端に、古い上着の背中が見えた気がした。振り返ったときには、もう柱の陰だった。
 }
 # background: eg_bg_cairo_night_train
+# ambience: eg_amb_night_train
 # speaker: narrator
 夜が更けたころ、隣の部屋との壁から、軽い音が二つ聞こえた。
 # speaker: heroine
@@ -385,6 +388,7 @@ INCLUDE modules.ink
     ホームの端に、古い上着の背中が見えた気がした。振り返ったときには、もう柱の陰だった。
 }
 # background: eg_bg_cairo_night_train
+# ambience: eg_amb_night_train
 # speaker: narrator
 座席に落ち着くと、{heroine_name}は上着を膝にかけて、窓に頭をあずけた。
 # speaker: heroine
