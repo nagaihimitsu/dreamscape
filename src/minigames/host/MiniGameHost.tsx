@@ -333,8 +333,22 @@ export function MiniGameHost({ tag, ready, cast, environment, slot }: {
       if (stars === 3 && !definition?.fieldCheers)
         timersHere.push(window.setTimeout(() => playSound("applause"), still ? 0 : 3 * MINI_GAME_STAR_STEP_MS));
     }
-    if (buttons.autoAdvance) timersHere.push(window.setTimeout(() => choose(ended.outcome), MINI_GAME_RESULT_MS));
-    return () => { for (const timer of timersHere) window.clearTimeout(timer); };
+    // 「次へ」 by itself only while the page is seen: a hidden page waits, and the card's time starts again as it comes back
+    // (2026-11-30: it went on unseen, and the card's ★ and word were never seen), as practice's cut-in waits.
+    let advance: number | undefined;
+    const waitToAdvance = () => {
+      window.clearTimeout(advance);
+      if (!document.hidden) advance = window.setTimeout(() => choose(ended.outcome), MINI_GAME_RESULT_MS);
+    };
+    if (buttons.autoAdvance) {
+      waitToAdvance();
+      document.addEventListener("visibilitychange", waitToAdvance);
+    }
+    return () => {
+      for (const timer of timersHere) window.clearTimeout(timer);
+      window.clearTimeout(advance);
+      document.removeEventListener("visibilitychange", waitToAdvance);
+    };
     // The card's moment: its own effects once.
   }, [ended?.cardAt]); // eslint-disable-line react-hooks/exhaustive-deps
 
