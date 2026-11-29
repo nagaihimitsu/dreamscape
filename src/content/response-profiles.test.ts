@@ -36,6 +36,12 @@ describe("Ink randomness in romance", () => {
     expect(() => validateNoInkRandom(compileInk(`${source}会話。\n-> END\n`))).toThrow(name);
   });
 
+  // A shuffle picks by Ink's own roll (2026-11-30); the sequences that follow the visits stay.
+  it("rejects a shuffle, and allows the other sequences", () => {
+    expect(() => validateNoInkRandom(compileInk("{~はい|いいえ}。\n-> END\n"))).toThrow("{~…} (a shuffle)");
+    expect(() => validateNoInkRandom(compileInk("{はい|いいえ}。{&朝|夜}。{!一度だけ}。\n-> END\n"))).not.toThrow();
+  });
+
   it("allows names in comments, strings and dialogue", () => {
     const source = `// RANDOM(1, 2) はコメント
 /* SEED_RANDOM(1)

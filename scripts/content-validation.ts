@@ -1231,11 +1231,13 @@ export function validateContent(sources: ContentSources,
     const dateFile = storyFileOf(date.storyId);
     if (!Object.hasOwn(stories, dateFile) || (dateFile !== date.storyId && !placeEntries.some((scene) => scene.main && "date" in scene.main && scene.main.date === date.id)))
       throw new Error(`Unknown storyId: ${date.storyId}`);
-    if (date.kind !== "confession" && date.choiceCount > 0)
-      withContext(`${storyLabel(dateFile)} (date ${date.id})`, () => {
-        validateNoInkRandom(stories[dateFile]);
-        validateRelationshipToneSource(storySources[dateFile]);
-      });
+    // Ink's own rolls in no date's file: a confession's (and her answer's) result comes from the relationship state alone,
+    // never by chance (AGENTS.md 「恋愛」; 2026-11-30: a confession's file was not checked, and its # effect: could follow
+    // a roll); the other dates' reactions roll by the saved game.
+    withContext(`${storyLabel(dateFile)} (date ${date.id})`, () => {
+      validateNoInkRandom(stories[dateFile]);
+      if (date.kind !== "confession" && date.choiceCount > 0) validateRelationshipToneSource(storySources[dateFile]);
+    });
     if (date.destinationId) {
       const destination = destinations.find((item) => item.id === date.destinationId);
       if (!destination)
