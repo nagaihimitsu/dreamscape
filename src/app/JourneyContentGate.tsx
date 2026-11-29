@@ -28,7 +28,7 @@ export function JourneyContentGate({ journeyId, onSwitchJourney, selectorFocus, 
       ? <p role="status">旅の準備をしています。</p>
       : <>
         <p role="alert">旅行編のデータを読み込めませんでした。通信を確かめて、ページを読み込み直してください。</p>
-        <button type="button" className="secondary" onClick={() => window.location.reload()}>読み込み直す</button>
+        <button type="button" className="secondary" onClick={() => window.location.reload()}>ページを読み込み直す</button>
       </>}
   </section></main></div>;
 }

@@ -1,3 +1,4 @@
+import { motionReduced } from "../../components/reduced-motion";
 import { useCallback, useEffect, useRef } from "react";
 import { isSecondTap } from "../../components/double-tap";
 import { showIgnoredTap } from "../../components/ignored-tap";
@@ -22,7 +23,7 @@ export function QuizCutIn({ reduceMotion, onComplete }: { reduceMotion: boolean;
   }, []);
 
   useEffect(() => {
-    const still = reduceMotion || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const still = motionReduced(reduceMotion);
     const timer = window.setTimeout(finish, quizCutInDuration(still));
     const onVisibility = () => { if (document.hidden) finish(); };
     // The battle under it is inert and the talk's focused line has gone, so Esc is read on the document. A layer over

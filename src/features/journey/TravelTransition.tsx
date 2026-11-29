@@ -1,3 +1,4 @@
+import { systemMotionReduced } from "../../components/reduced-motion";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import type * as L from "leaflet";
@@ -11,10 +12,10 @@ import { whenLaidOut } from "./when-laid-out";
 import { playSe, playSound } from "../../audio/sound-effects";
 import { useNightCard } from "./NightRest";
 import "./travel-transition.css";
-import { MOTION } from "../../components/motion";
+import { MOTION, PRESENT } from "../../components/motion";
 
 /** How long a ride's visual shows (ms; travel-transition.css's timeline matches); reduced motion: still, shorter. */
-const RIDE_MS = 1800;
+const RIDE_MS = PRESENT.short;
 const RIDE_REDUCED_MS = MOTION.scene;
 
 /**
@@ -43,9 +44,7 @@ export function TravelTransition({ mode, route, held = false, reduceMotion = fal
 }) {
   const onEndRef = useRef(onEnd);
   onEndRef.current = onEnd;
-  const [systemReduced, setSystemReduced] = useState(() =>
-    typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
-  );
+  const [systemReduced, setSystemReduced] = useState(systemMotionReduced);
   useEffect(() => {
     const query = window.matchMedia?.("(prefers-reduced-motion: reduce)");
     if (!query) return;

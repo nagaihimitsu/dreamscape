@@ -4,6 +4,7 @@ import type { NameBand } from "./name-band";
 import { REMEMBERED_MARK } from "./speaker-plate";
 import { DIALOGUE_TOOLS_ATTRIBUTE } from "./scene-tap";
 import { AutoAdvanceButton, type useAutoAdvance } from "./useAutoAdvance";
+import { LineTabs } from "./LineCards";
 import "./dialogue-controls.css";
 
 /**
@@ -51,7 +52,7 @@ export function DialogueWindowHead({ speaker, band, narration = false, remembere
  * their words stay as their names for screen readers and voice control
  * (dialogue-controls.css). A tap in the gaps between them is a near miss, not a
  * tap on the scene. They come after the talk in the reading order. `hidden` while
- * the window is (隠す) or covered: they go with it.
+ * the window is (隠す) or covered: they go with it. The line's tabs (LineTabs) stand at the lower right beside them.
  */
 export function DialogueControls({ close, entries, auto, hidden }: {
   close: ReactNode;
@@ -59,10 +60,14 @@ export function DialogueControls({ close, entries, auto, hidden }: {
   auto: ReturnType<typeof useAutoAdvance>;
   hidden?: boolean;
 }) {
-  return <div className="dialogue-controls" role="group" aria-label="会話の操作" data-no-advance {...{ [DIALOGUE_TOOLS_ATTRIBUTE]: "" }}
-    inert={hidden || undefined} aria-hidden={hidden || undefined}>
-    {close}
-    <DialogueLog entries={entries} label="ログ" />
-    <AutoAdvanceButton state={auto} />
-  </div>;
+  return <>
+    <div className="dialogue-controls" role="group" aria-label="会話の操作" data-no-advance {...{ [DIALOGUE_TOOLS_ATTRIBUTE]: "" }}
+      inert={hidden || undefined} aria-hidden={hidden || undefined}>
+      {close}
+      <DialogueLog entries={entries} label="ログ" />
+      <AutoAdvanceButton state={auto} />
+    </div>
+    {/* The line's tabs of 旅の図鑑 and 旅のことば, at the lower right beside the controls (LineCards.tsx). */}
+    <LineTabs hidden={hidden} />
+  </>;
 }

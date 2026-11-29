@@ -11,7 +11,7 @@ describe("the places of a ride", () => {
   it("takes both places of the party's city with their map positions and their names as the screens write them", () => {
     const state = cityStart("mihon");
     expect(rideRoute(state, "mihon_hotel", "mihon_clock_tower")).toEqual({
-      from: { latitude: 0, longitude: 0, nameJa: "滞在先のホテル" },
+      from: { latitude: 0, longitude: 0, nameJa: "ホテル" },
       to: { latitude: 0.001, longitude: 0.001, nameJa: "見本の時計塔" },
     });
   });
@@ -67,7 +67,7 @@ describe("the card's drawing", () => {
     expect(layout.scale).toBe(RIDE_MAX_SCALE);
     expect(layout.from).toEqual({ x: 113.4, y: 146.6 });
     expect(layout.to).toEqual({ x: 206.6, y: 53.4 });
-    expect(layout.labels.from).toMatchObject({ y: 166.6, anchor: "middle", lines: ["滞在先のホテル"] });
+    expect(layout.labels.from).toMatchObject({ y: 166.6, anchor: "middle", lines: ["ホテル"] });
     expect(layout.labels.to).toMatchObject({ y: 42.4, anchor: "middle", lines: ["見本の時計塔"] });
   });
 
@@ -82,7 +82,7 @@ describe("the card's drawing", () => {
   });
 
   it("writes a name whole, on one line when it fits, else broken where it reads well (after 「・」 and the like)", () => {
-    expect(wrapPlaceName("滞在先のホテル", 8)).toEqual(["滞在先のホテル"]);
+    expect(wrapPlaceName("ホテル", 8)).toEqual(["ホテル"]);
     expect(wrapPlaceName("ジャーマー・マスジド", 8)).toEqual(["ジャーマー・", "マスジド"]);
     expect(wrapPlaceName("ファテープル・シークリー", 11)).toEqual(["ファテープル・", "シークリー"]);
     expect(wrapPlaceName("ムハンマド・アミン・ハン・マドラサ外観", 11)).toEqual(["ムハンマド・アミン・", "ハン・マドラサ外観"]);

@@ -25,13 +25,12 @@
 .debug-voice-rate-row input[type="range"] {
   width: 100%;
   min-width: 0;
-  height: 44px;
+  height: var(--ds-press-small);
   margin: 0;
   accent-color: var(--ds-dark-2);
 }
 .debug-voice-rate-value {
   text-align: end;
-  font-variant-numeric: tabular-nums;
 }
 .debug-voice-rate .secondary {
   min-height: var(--ds-press);

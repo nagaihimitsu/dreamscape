@@ -1,3 +1,4 @@
+import { TOUCH } from "./touch";
 import { useEffect, useState, type ButtonHTMLAttributes } from "react";
 
 /**
@@ -9,7 +10,7 @@ import { useEffect, useState, type ButtonHTMLAttributes } from "react";
  * cleanup the point holds 「消去せず戻る」 (OldDataCleanup). Nobody reads a confirmation this fast, so
  * a press made after reading always counts.
  */
-export const CONFIRM_SETTLE_MS = 500;
+export const CONFIRM_SETTLE_MS = TOUCH.settleMs;
 
 /**
  * Whether a step that has just appeared still waits: true from the very render in which `step` takes

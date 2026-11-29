@@ -29,7 +29,7 @@ describe("the album's pages", () => {
     // The alternative text is the caption, else 「思い出の絵」.
     expect(pages[0].photos).toEqual([
       { imageId: "tower_png", path: "assets/album/tower_png.png", altJa: "思い出の絵", whenJa: "1日目 10:00", placeJa: "北の塔" },
-      { imageId: "room", path: served("room"), altJa: "思い出の絵", whenJa: "1日目 09:05", placeJa: "滞在先のホテル" },
+      { imageId: "room", path: served("room"), altJa: "思い出の絵", whenJa: "1日目 9:05", placeJa: "ホテル" },
     ]);
     expect(pages[1].photos).toEqual([
       { imageId: "port", path: served("port"), altJa: "港の夕方", caption: "港の夕方", whenJa: "2日目 21:05", placeJa: "南の港" },
@@ -37,7 +37,7 @@ describe("the album's pages", () => {
   });
 
   it("name the hotel as the header does and leave out a photo whose picture or city the content lacks", () => {
-    expect(albumPages([photo("inn", "middle", "middle_inn")], content)[0].photos[0].placeJa).toBe("滞在先のホテル");
+    expect(albumPages([photo("inn", "middle", "middle_inn")], content)[0].photos[0].placeJa).toBe("ホテル");
     expect(albumPages([photo("missing_photo", "north", "north_tower"), photo("lost", "elsewhere", "x")], content)).toEqual([]);
     expect(albumPages([], content)).toEqual([]);
   });

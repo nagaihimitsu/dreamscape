@@ -98,14 +98,14 @@ export function promoteJourneyDraft(storage: StorageLike, expectedRaw: string): 
   try {
     const loaded = loadJourneyDraft(storage);
     if (loaded.status !== "loaded" || loaded.raw !== expectedRaw)
-      return { ok: false, message: "セーブが更新されています。再読み込みしてください。" };
+      return { ok: false, message: "セーブが更新されています。ページを読み込み直してください。" };
     const params = journeyDraftStartParameters(loaded.draft);
     const state = validateGameState(createGame(params.playerName, params.heroineName,
       { journeyId: params.journeyId, initialState: params.initialState }));
     if (state.currentCityId !== params.cityId)
       return { ok: false, message: "旅行編の開始都市が変更されているため、セーブを保護しました。" };
     if (!writeIfUnchanged(storage, SAVE_KEY, expectedRaw, JSON.stringify(state)))
-      return { ok: false, message: "セーブが更新されています。再読み込みしてください。" };
+      return { ok: false, message: "セーブが更新されています。ページを読み込み直してください。" };
     return { ok: true };
   } catch {
     return { ok: false, message: "旅行編の準備がまだ完了していません。準備中のセーブは残っています。" };

@@ -39,7 +39,7 @@
   filter: drop-shadow(0 0 10px var(--night-rest-sky-shade));
 }
 .night-rest-moon { fill: var(--night-rest-moon-fill); }
-.night-rest-star { fill: var(--night-rest-star-fill); animation: night-rest-twinkle 1.6s var(--ease-in-out) infinite alternate; }
+.night-rest-star { fill: var(--night-rest-star-fill); animation: night-rest-twinkle var(--present-short) var(--ease-in-out) infinite alternate; }
 .night-rest-star:nth-of-type(2n) { animation-delay: -0.8s; }
 .night-rest-star:nth-of-type(3n) { animation-delay: -0.4s; }
 /* --ds-on-dark on the night colour: about 16:1. On a narrow phone the line breaks after 「、」 only. */
@@ -104,7 +104,7 @@
   flex-direction: column;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: calc(var(--hud-h, 96px) + var(--ds-space-3)) var(--ds-space-4) calc(24px + env(safe-area-inset-bottom));
+  padding: calc(var(--hud-h, 96px) + var(--ds-space-3)) var(--ds-space-4) calc(var(--ds-space-6) + var(--ds-safe-bottom));
   background: var(--ds-night);
   color: var(--ds-on-dark);
   animation: night-screen-in var(--motion-slow) var(--ease-out) both;
@@ -113,7 +113,7 @@
 .night-screen-content {
   margin: auto;
   width: 100%;
-  max-width: 360px;
+  max-width: var(--ds-card-narrow);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -208,7 +208,7 @@
    the night screen's buttons or the card's line. The moon gives them room. */
 .night-screen-content.has-recap .night-rest-sky,
 .night-rest.has-recap .night-rest-sky { width: min(120px, 34vw); }
-.night-rest.has-recap .night-rest-content { width: 100%; max-width: 360px; }
+.night-rest.has-recap .night-rest-content { width: 100%; max-width: var(--ds-card-narrow); }
 .night-recap { display: flex; flex-direction: column; gap: var(--ds-space-2); width: 100%; margin-top: var(--ds-space-3); }
 .night-screen-actions + .night-recap { margin-top: var(--ds-space-8); }
 .today-route { margin: 0; }

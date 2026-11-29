@@ -53,8 +53,8 @@ export function ReasoningPanel({
         <h2>{rule.kind === "contradiction" ? "矛盾追及" : "証拠連結"}</h2>
         <p className="reasoning-help">
           {rule.kind === "contradiction"
-            ? "相手の主張と食い違う証拠を1枚探そう。"
-            : "関連する2つの証拠を選ぼう。"}
+            ? "相手の主張と食い違う証拠を1枚探しましょう。"
+            : "関連する2つの証拠を選びましょう。"}
         </p>
         <div className="reasoning-claim">
           <p className="fine-print">{definition.enemyNameJa}の主張</p>

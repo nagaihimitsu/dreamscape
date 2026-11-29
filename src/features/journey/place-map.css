@@ -15,7 +15,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--ds-space-1);
-  min-width: 44px;
+  min-width: var(--ds-press-small);
   min-height: var(--ds-press-small);
   margin: 0;
   padding: var(--ds-space-1) var(--ds-space-1);
@@ -128,7 +128,7 @@ dialog.modal.travel-map-modal .travel-map-frame { height: clamp(180px, calc(100s
 .travel-map-bar {
   flex: none;
   margin: 0 -12px -12px;
-  padding: var(--ds-space-2) var(--ds-space-3) calc(8px + env(safe-area-inset-bottom, 0px));
+  padding: var(--ds-space-2) var(--ds-space-3) calc(var(--ds-space-2) + var(--ds-safe-bottom));
   border-top: var(--ds-edge-thin) solid var(--ds-line);
   background: var(--ds-surface-chosen);
   touch-action: manipulation;
@@ -136,7 +136,7 @@ dialog.modal.travel-map-modal .travel-map-frame { height: clamp(180px, calc(100s
 .map-go-bar { display: flex; align-items: center; gap: var(--ds-space-2); }
 .map-go-bar-text { display: grid; flex: 1 1 auto; gap: var(--ds-space-1); min-width: 0; margin: 0; }
 .map-go-bar-name { font-family: var(--ds-font-sans); font-size: var(--ds-text-body); font-weight: var(--ds-weight-bold); line-height: var(--ds-leading-tight); overflow-wrap: anywhere; }
-.map-go-bar-detail { color: var(--ds-ink); font-size: var(--ds-text-small); font-weight: var(--ds-weight-bold); line-height: var(--ds-leading-body); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.map-go-bar-detail { color: var(--ds-ink); font-size: var(--ds-text-small); font-weight: var(--ds-weight-bold); line-height: var(--ds-leading-body); overflow-wrap: anywhere; }
 .map-go-bar-detail .place-card-tag { margin-right: var(--ds-space-2); }
 .map-go-bar-detail.is-unavailable { color: var(--ds-ink-muted); font-weight: var(--ds-weight-medium); }
 .travel-map-bar .map-go-bar-go {

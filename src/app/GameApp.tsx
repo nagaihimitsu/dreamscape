@@ -6,6 +6,7 @@ import {
   presentation,
   landmarks,
   glossaryTerms,
+  localWords,
   journeyTerms,
   scenes,
   storyState,
@@ -97,7 +98,8 @@ import { loadJourneyMemory, type MemoryLoad } from "../persistence";
 import { titleArtTint } from "../features/journey/time-of-day";
 import { photoTaken } from "../domain/album";
 import { metTerms, termsAdded, termsToShow } from "../domain/glossary";
-import { LineCardsContext, type LineCard } from "../components/LineCards";
+import { cardReadingMs, LineCardsContext, type LineCard, type LineCardsCue } from "../components/LineCards";
+import { lineMentions, termMentionNames, wordMentionNames, type MentionEntry } from "../content/mentions";
 import { DifficultyFields } from "../features/journey/DifficultyFields";
 import { DEFAULT_DIFFICULTY, difficultyOf, isJapaneseOnly, type Difficulty } from "../domain/difficulty";
 import { useNameReading } from "../features/journey/useNameReading";
@@ -195,6 +197,12 @@ const OldDataCleanup = lazy(() => import("./OldDataCleanup").then((module) => ({
 const OfflinePlayDialog = lazy(() => import("./OfflinePlayDialog").then((module) => ({ default: module.OfflinePlayDialog })));
 const MusicRoom = lazy(() => import("../features/journey/MusicRoom").then((module) => ({ default: module.MusicRoom })));
 const MiniGameCollection = lazy(() => import("../features/journey/MiniGameCollection").then((module) => ({ default: module.MiniGameCollection })));
+/** What a line's text may name (its tabs, src/content/mentions.ts): every term, then every word. */
+const MENTION_ENTRIES: readonly MentionEntry[] = [
+  ...glossaryTerms.map((term) => ({ kind: "term" as const, id: term.id, names: termMentionNames(term) })),
+  ...localWords.map((word) => ({ kind: "word" as const, id: word.id, names: wordMentionNames(word) })),
+];
+const LineEntryDialog = lazy(() => import("../features/journey/LineEntryDialog").then((module) => ({ default: module.LineEntryDialog })));
 const TravelLogDialog = lazy(() => import("../features/journey/TravelLog").then((module) => ({ default: module.TravelLogDialog })));
 
 /** Where a Debug relationship change shows (decision 23): the story scene on screen, else the map or free time until the next action. */
@@ -406,6 +414,42 @@ export function GameApp({
   // The cards as their ids say.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   ], [lineCardsKey]);
+  // The line's tabs (2026-11-28 user decision: a term met or a word learned before, looked up again the moment the line
+  // names it; src/content/mentions.ts): not for a line marked # mention: off, nor for what its cards already show.
+  const mentionsKey = (() => {
+    const text = lineFrame?.text;
+    if (momentCovers || !game || !text || lineFrame.mentionOff) return "";
+    const met = new Set(metTerms(game));
+    const learnedIds = new Set(learnedWords.learned);
+    const shownIds = new Set([...termIdsShown, ...wordIdsShown]);
+    const known = MENTION_ENTRIES.filter((entry) => !shownIds.has(entry.id) && (entry.kind === "term" ? met.has(entry.id) : learnedIds.has(entry.id)));
+    return lineMentions(text, known).map((entry) => `${entry.kind}:${entry.id}`).join(" ");
+  })();
+  // Which of the line's cards is large under the window (2026-11-28 user decision): the first, then, after its reading
+  // time, the second, the first folding into a tab at the lower right (LineCards.tsx).
+  const [cardTurn, setCardTurn] = useState<{ key: string; current: number }>({ key: "", current: 0 });
+  const currentCard = cardTurn.key === lineCardsKey ? cardTurn.current : 0;
+  useEffect(() => {
+    if (lineCards.length < 2) return;
+    const key = lineCardsKey;
+    const timer = window.setTimeout(() => setCardTurn({ key, current: 1 }), cardReadingMs(lineCards[0]));
+    return () => window.clearTimeout(timer);
+  }, [lineCards, lineCardsKey]);
+  // The entry a card or a tab opened larger (LineEntryDialog), over the line, which waits under it.
+  const [openedEntry, setOpenedEntry] = useState<LineCard | null>(null);
+  const lineCardsCue = useMemo<LineCardsCue>(() => ({
+    cards: lineCards,
+    current: currentCard,
+    mentions: mentionsKey ? mentionsKey.split(" ").map((key) => {
+      const [kind, id] = key.split(":");
+      return { kind: kind as LineCard["kind"], id };
+    }) : [],
+    onOpen: (card) => {
+      setOpenedEntry(card);
+      // A term opened here is seen: 旅の図鑑's 「NEW」 and its dot are for what has not been looked at.
+      if (card.kind === "term") setSeenMarks((marks) => marks && markSeen(marks, "glossary", [card.id]));
+    },
+  }), [lineCards, currentCard, mentionsKey]);
   // Each line's cards ring once as they show (card_new with a term, else local_word; not on a quiet line, nor during
   // 高速送り: playCue).
   const cardsRungFor = useRef<object | null>(null);
@@ -423,7 +467,7 @@ export function GameApp({
   // The day's end (docs/02 「一日の終わり」): free time at 21:00 or later is not shown. When control comes back to it (after a move,
   // a wait, a scene, a date or a tour, a load, the page's start), getDayEnd says what comes instead: with night actions open or
   // something new on the SNS tonight, the night screen (below); with neither, the game rests by itself through the same action as 「休む」 (its cheapest way home) with
-  // its one night visual. Once the night screen has shown tonight (this tab's memory), it stays for its 「ホテルで休む」 when its
+  // its one night visual. Once the night screen has shown tonight (this tab's memory), it stays for its 「休む」 when its
   // last action is done, so a night never has two night visuals.
   const dayEnd = game ? getDayEnd(game) : null;
   const nightShown = useRef<{ cityId: string; day: number } | null>(null);
@@ -493,7 +537,7 @@ export function GameApp({
   const offlineLine = offlineSummary(offline, journeys);
   const offlineMark = offlineEntryMark(offline);
   const [switchJourneyTo, setSwitchJourneyTo] = useState<string | null>(null);
-  // This journey's screen is the end of a switch (or of the lock's 再試行):
+  // This journey's screen is the end of a switch (or of the lock's 「もう一度試す」):
   // the title's selector has taken the focus back (child effects run first).
   // A resumed game has no selector, so its main area takes the focus instead
   // of leaving it on the page body, unless a scene has already taken it.
@@ -976,7 +1020,7 @@ export function GameApp({
   const encounterPlate = game && activeEncounter ? speakerPlate(activeEncounter.frame,
     { heroine: game.heroineName, player: game.playerName, enemy: encounterPerson?.nameJa }, storyState.people) : undefined;
   const encounterLandmark = landmarks.find((landmark) => landmark.id === currentEncounter?.landmarkId);
-  // The place the party is at, as the screens name it (the hotel is 「滞在先のホテル」, never its data name).
+  // The place the party is at, as the screens name it (the hotel is 「ホテル」, never its data name).
   const encounterHere = currentEncounter && getCityContent(currentEncounter.cityId).travel.places.find((place) => place.id === game?.travel.currentPlaceId);
   const encounterHereJa = game && encounterHere ? placeDisplayName(game, encounterHere) : undefined;
   const encounterImage = tourismAssets.find((asset) => asset.id === encounterLandmark?.imageAssetId);
@@ -1054,7 +1098,7 @@ export function GameApp({
   return (
     <WornCostumeContext.Provider value={game ? wornCostume(game) : undefined}>
     <PhotoShowContext.Provider value={photoShowCue}>
-    <LineCardsContext.Provider value={lineCards}>
+    <LineCardsContext.Provider value={lineCardsCue}>
     <div
       className={`app-shell${displaySettings.value.reduceMotion ? " reduce-motion" : ""}${conversationActive ? " conversation-active" : ""}${mobilePlayActive ? " mobile-play-active" : ""}${mobileObservationActive ? " mobile-observation-active" : ""}${freeTimeShown ? " free-time-active" : ""}${nightScreen || nightLeaving ? " night-active" : ""}`}
     >
@@ -1510,6 +1554,9 @@ export function GameApp({
           views={{ onEndRoll: () => setKeptEndRoll(true), onMusicRoom: () => setMusicRoom(true), onMiniGames: () => setMiniGamesOpen(true),
             onRecords: () => setKeptLogOpen(true) }} />
       </Modal>}
+      {openedEntry && game && <LazyDialog onClose={() => setOpenedEntry(null)}>
+        <LineEntryDialog entry={openedEntry} onClose={() => setOpenedEntry(null)} />
+      </LazyDialog>}
       {keptEndRoll && keptGame && <EndRollDialog roll={endRollOf(keptGame)} numbers={journeyNumbers(keptGame, learnedWords.learned)}
         reduceMotion={displaySettings.value.reduceMotion} onClose={() => setKeptEndRoll(false)} />}
       {confirmAgain && game && <Modal labelledBy="again-title" onClose={() => setConfirmAgain(null)}>

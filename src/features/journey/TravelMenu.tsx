@@ -39,7 +39,7 @@ export function TravelMenu({ game, api, onRent, onBookTour, onCancelTour }: {
     <TravelTours game={game} onBook={onBookTour} onCancel={onCancelTour} />
     <PlaceMap game={game} events={candidates} selection={{ api, slot }}><div className="travel-list-card">
       <h2>近くの行き先</h2>
-      {nearby.length === 0 && <p>今すぐ行ける場所はありません。時間を待つか、滞在先で休めます。</p>}
+      {nearby.length === 0 && <p>今すぐ行ける場所はありません。「待機」で時間を待つか、ホテルで休めます。</p>}
       <div className="travel-list">{nearby.map((place) => row(place, place.id === recommendedMainId))}</div>
       {other.length > 0 && <details className="travel-other" open={api.showOther} onToggle={(event) => api.setShowOther(event.currentTarget.open)}>
         <summary>ほかの行き先を見る<Icon name="chevron-down" /></summary>

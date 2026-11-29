@@ -1,3 +1,4 @@
+import { systemMotionReduced } from "../../components/reduced-motion";
 import type { ChoiceDisplay } from "../../domain/scene-effects";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { getCityContent, dateDestinations, dialogueExpressions, dialogueReactions, storyState } from "../../content";
@@ -30,7 +31,7 @@ import { dialogueObstructed } from "../../components/dialogueObstructed";
 import { DialogueWindowHide, DialogueWindowRestore, useDialogueWindow } from "../../components/DialogueWindowVisibility";
 import { useSceneTap } from "../../components/useSceneTap";
 import { useEstablishingShot } from "../../components/useEstablishingShot";
-import { speakerSpot, useNameBand } from "../../components/name-band";
+import { nameBandAt, speakerSpot } from "../../components/name-band";
 import { resolveRomancePresentation } from "./romance-presentation";
 import { SceneHeading } from "../../components/SceneHeading";
 import { ChoicePoint } from "../../minigames/host/ChoicePoint";
@@ -126,7 +127,7 @@ export function RomanceScene({
       active.choiceCount !== choice.choiceCount + 1 ||
       reduceMotion ||
       document.hidden ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      systemMotionReduced()
     ) {
       setExitingChoice(null);
       return;
@@ -189,7 +190,7 @@ export function RomanceScene({
   });
   const sceneTap = useSceneTap({ active: true, lineShown: ready, choicesShown: frame.choices.length > 0, windowHidden: windowVisibility.hidden });
   const establishing = useEstablishingShot(active.dateId, game.revision);
-  const band = useNameBand(speakerSpot(stage, focus), frame.speaker === "heroine", { sceneId: active.dateId, cityId: game.currentCityId });
+  const band = nameBandAt(speakerSpot(stage, focus));
   return (
     <div className="vn-scene romance-scene" data-testid="romance-scene" data-dialogue-hidden={windowVisibility.hidden || undefined} data-has-choices={frame.choices.length > 0} data-quiet={frame.quiet} data-establishing={establishing || undefined} {...sceneTap.props}>
       <div className="vn-background" data-testid="scene-picture">

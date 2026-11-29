@@ -136,10 +136,10 @@
   flex: 0 1 auto;
   width: 90%;
   max-width: 1100px;
-  max-height: calc(100% - var(--ds-space-2) - clamp(8px, 1.8dvh, var(--ds-space-4)) - var(--vn-controls-row));
+  max-height: calc(100% - var(--ds-space-2) - clamp(8px, 1.8dvh, var(--ds-space-4)) - var(--vn-controls-row) - var(--line-card-room));
   min-height: 0;
-  /* Above the row of its controls (dialogue-controls.css). */
-  margin: 0 auto calc(clamp(8px, 1.8dvh, var(--ds-space-4)) + var(--vn-controls-row));
+  /* Above the row of its controls (dialogue-controls.css), and the room for a line's card (line-cards.css). */
+  margin: 0 auto calc(clamp(8px, 1.8dvh, var(--ds-space-4)) + var(--vn-controls-row) + var(--line-card-room));
   padding: 0;
   color: var(--vn-text);
   background: none;
@@ -194,7 +194,7 @@
   right: var(--ds-space-3);
   top: calc(var(--scene-top, 0px) + var(--ds-space-2));
   max-width: min(65%, 260px);
-  max-height: 48px;
+  max-height: var(--ds-press);
   overflow: hidden;
   padding: var(--ds-space-2) var(--ds-space-4);
   border-radius: var(--ds-radius-pane);
@@ -304,7 +304,7 @@
   line-height: 1;
 }
 .vn-choices .choice-number { color: var(--ds-glass-mark); }
-.vn-choices .choice:hover:enabled, .vn-choices .choice:focus-visible { filter: brightness(1.08); }
+.vn-choices .choice:hover:enabled, .vn-choices .choice:focus-visible { filter: var(--ds-hover-filter); }
 .vn-choices .choice:active:enabled { translate: 0 1px; box-shadow: var(--ds-action-pressed-shadow); }
 .vn-choices .choice:focus-visible { outline: var(--ds-edge-thick) solid var(--ds-focus); outline-offset: 0; box-shadow: var(--ds-focus-halo); }
 /* One that cannot be chosen yet or at all: the glass, its words muted (its reason under it). */
@@ -346,8 +346,8 @@
 @media (max-width: 700px) and (orientation: portrait) {
   .vn-scene .vn-dialogue {
     width: calc(100% - var(--ds-space-4));
-    margin-bottom: calc(8px + var(--vn-controls-row));
-    max-height: calc(100% - var(--ds-space-4) - var(--vn-controls-row));
+    margin-bottom: calc(8px + var(--vn-controls-row) + var(--line-card-room));
+    max-height: calc(100% - var(--ds-space-4) - var(--vn-controls-row) - var(--line-card-room));
   }
   .vn-scene .vn-window-body { padding: 0 var(--ds-glass-padding) calc(var(--vn-head-height) - var(--vn-head-overhang)); }
   .vn-scene .vn-window-body > .next { right: var(--ds-space-4); }

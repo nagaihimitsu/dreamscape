@@ -1,7 +1,10 @@
+import { isPressKey } from "./press-keys";
+import { motionReduced, systemMotionReduced } from "./reduced-motion";
 import { useEffect, useImperativeHandle, useMemo, useRef, useState, type CSSProperties, type Ref } from "react";
 import type { LineDelivery, SceneShakeSize } from "../content/tags";
 import { vibrate } from "../audio/vibration";
 import { SCENE_SHAKES, sceneShakeFrames } from "./scene-atmosphere";
+import { EASE, MOTION } from "./motion";
 import { dialogueObstructed } from "./dialogueObstructed";
 import { DIALOGUE_LINE_ATTRIBUTE } from "./scene-tap";
 import { useLineVoice, type VoiceLink } from "./useVoice";
@@ -24,11 +27,11 @@ export const DIALOGUE_WINDOW_ATTRIBUTE = "data-dialogue-window";
  * Debug's 音と演出の見本 (src/dev/EffectsRoom.tsx) shakes its sample window with it.
  */
 export function shakeWindow(line: HTMLElement) {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || line.closest(".reduce-motion")) return;
+  if (motionReduced(false, line)) return;
   const target = line.closest<HTMLElement>(`[${DIALOGUE_WINDOW_ATTRIBUTE}]`) ?? line;
   target.animate?.(
     [{ translate: "0 0" }, { translate: "-6px 0" }, { translate: "5px 0" }, { translate: "-3px 0" }, { translate: "2px 0" }, { translate: "0 0" }],
-    { duration: 320, easing: "ease-out" },
+    { duration: MOTION.short, easing: EASE.out },
   );
 }
 
@@ -46,8 +49,8 @@ const SHAKEN_PEOPLE = ":scope > .vn-character-layer, :scope > .battle-stage";
  */
 export function shakeScene(line: HTMLElement | null, size: SceneShakeSize) {
   const root = line?.closest<HTMLElement>(SCENE_ROOT);
-  if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches || root.closest(".reduce-motion")) return;
-  const options = { duration: SCENE_SHAKES[size].ms, easing: "ease-out" };
+  if (!root || motionReduced(false, root)) return;
+  const options = { duration: SCENE_SHAKES[size].ms, easing: EASE.out };
   for (const layer of root.querySelectorAll<HTMLElement>(SHAKEN_PICTURE)) layer.animate?.(sceneShakeFrames(size, true), options);
   for (const layer of root.querySelectorAll<HTMLElement>(SHAKEN_PEOPLE)) layer.animate?.(sceneShakeFrames(size, false), options);
 }
@@ -123,9 +126,7 @@ export function DialogueText({
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const stillWords = useMemo(() => sceneCuesQuiet(), [text]);
   useEffect(() => {
-    const reduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const reduced = systemMotionReduced();
     if (progressRef.current.text !== text) progressRef.current = { text, count: 0, paused: false, shaken: false };
     const progress = progressRef.current;
     const length = Array.from(text).length;
@@ -232,7 +233,7 @@ export function DialogueText({
         onKeyDown={
           onAdvance
             ? (event) => {
-                if (event.key === "Enter" || event.key === " ") {
+                if (isPressKey(event)) {
                   event.preventDefault();
                   activate();
                 }

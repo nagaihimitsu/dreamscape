@@ -1,3 +1,4 @@
+import { TOUCH } from "../../components/touch";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import "./opening-movie.css";
@@ -11,7 +12,7 @@ import "./opening-movie.css";
  */
 
 /** How long after it appears 「スキップ」 takes a press (the start tap's second touch must not skip it). */
-const SKIP_READY_MS = 600;
+const SKIP_READY_MS = TOUCH.settleMs;
 
 export function OpeningMovie({ src, muted: startMuted, onEnd }: {
   /** The served URL of the MP4. */

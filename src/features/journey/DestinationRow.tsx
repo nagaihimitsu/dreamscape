@@ -1,3 +1,6 @@
+import { ignoreRepeat } from "../../components/press-keys";
+import { aboutMinutes, wayMinutes } from "./travel-time";
+import { PLACE_MARK } from "./place-marks";
 import { useId, type KeyboardEvent } from "react";
 import { dates, episodes, getCityContent, journeyConfig, presentation } from "../../content";
 import { formatMoneyForCity } from "../../content/currency";
@@ -16,10 +19,6 @@ import { withNames } from "../romance/names";
 import { stripText, targetShape } from "./travel-selection";
 import { pressKindOf, type PressScope, type TravelSelectionApi } from "./useTravelSelection";
 
-/** A held key repeats its keydown: only its first press counts (§3.5 guards). */
-function ignoreRepeat(event: KeyboardEvent) {
-  if (event.repeat && (event.key === "Enter" || event.key === " ")) event.preventDefault();
-}
 
 /** Today's row line: the route (or the fastest mode), time, fare, direction and admission. */
 export function formatDestinationMeta(game: GameState, current: TravelPlace, place: TravelDestinationPlace): string {
@@ -31,12 +30,12 @@ export function formatDestinationMeta(game: GameState, current: TravelPlace, pla
   const onlyRoute = routes.length === 1 ? routes[0] : undefined;
   const fastestRoute = event.walkMinutes === null ? [...routes].sort(compareRouteTime)[0] : undefined;
   const shownRoute = onlyRoute ?? fastestRoute ?? routes.find((route) => route.mode === "walk");
-  return `${onlyRoute ? `${transportLabel(cityId, onlyRoute.mode)}約${onlyRoute.minutes}分 · ${formatMoneyForCity(cityId, onlyRoute.cost)}` : fastestRoute ? `${transportLabel(cityId, fastestRoute.mode)}約${fastestRoute.minutes}分` : `徒歩約${event.walkMinutes}分`}${shownRoute?.transferNote ? `（${shownRoute.transferNote}）` : ""}${shownRoute?.estimation === "game_model" ? "（ゲーム内の推定）" : ""}${event.walkMinutes === null ? " · 徒歩の所要時間不明" : ""}（${direction}）${place.events.length === 1 && event.admissionCost ? ` · 入場料 ${formatMoneyForCity(cityId, event.admissionCost)}（2人分・ゲーム設定）` : ""}`;
+  return `${onlyRoute ? `${wayMinutes(transportLabel(cityId, onlyRoute.mode), onlyRoute.minutes)} · ${formatMoneyForCity(cityId, onlyRoute.cost)}` : fastestRoute ? wayMinutes(transportLabel(cityId, fastestRoute.mode), fastestRoute.minutes) : wayMinutes("徒歩", event.walkMinutes ?? 0)}${shownRoute?.transferNote ? `（${shownRoute.transferNote}）` : ""}${shownRoute?.estimation === "game_model" ? "（ゲーム内の推定）" : ""}${event.walkMinutes === null ? " · 徒歩の所要時間不明" : ""}（${direction}）${place.events.length === 1 && event.admissionCost ? ` · 入場料 ${formatMoneyForCity(cityId, event.admissionCost)}（2人分・ゲーム設定）` : ""}`;
 }
 
-/** A route's time and fare: 「12分 · €0（ゲーム内の推定）」. */
+/** A route's time and fare: 「約12分 · €0（ゲーム内の推定）」. */
 function routeTimeAndFare(cityId: string, route: TravelRoute): string {
-  return `${route.minutes}分 · ${formatMoneyForCity(cityId, route.cost)}${route.estimation === "game_model" ? "（ゲーム内の推定）" : ""}`;
+  return `${aboutMinutes(route.minutes)} · ${formatMoneyForCity(cityId, route.cost)}${route.estimation === "game_model" ? "（ゲーム内の推定）" : ""}`;
 }
 
 /** The description of a travel event (its date, episode or story battle). */
@@ -74,10 +73,10 @@ export function DestinationRow({ game, place, choices, current, recommended, nea
       aria-describedby={selected ? `${id}-selected ${hintId}` : undefined}
       aria-expanded={expands ? selected : undefined} aria-controls={expands && selected ? `${id}-choices` : undefined}
       onClick={(click) => api.pressName(place.id, pressKindOf(click), scope)}>
-      <PlaceThumbnail game={game} place={event.place} glyph={categories.has("main") ? "◇" : "♡"} />
+      <PlaceThumbnail game={game} place={event.place} glyph={categories.has("main") ? PLACE_MARK.main : PLACE_MARK.date} />
       <span className="travel-destination-text">
         <span className="travel-destination-head">
-          <span className="travel-category">{categories.has("main") && "◇ 観光"}{categories.size > 1 && " · "}{categories.has("date") && "♡ デート"}</span>
+          <span className="travel-category">{categories.has("main") && `${PLACE_MARK.main} 観光`}{categories.size > 1 && " · "}{categories.has("date") && `${PLACE_MARK.date} デート`}</span>
           {recommended ? <small className="travel-recommended">おすすめ</small> : nearest && <small className="travel-recommended">最寄り</small>}
         </span>
         <span className="travel-destination-title">
@@ -145,7 +144,7 @@ function TravelEventChoice({ game, placeId, choice, isCurrent, api, scope }: {
     <button type="button" className="travel-event-button" data-testid={`travel-event-${event.id}`} disabled={!choice.available}
       aria-expanded={modes ? open : undefined} onKeyDown={ignoreRepeat}
       onClick={(click) => api.pressEvent(placeId, event.id, pressKindOf(click), scope)}>
-      <span className="travel-event-title">{event.category === "main" ? "◇ 観光" : "♡ デート"} · {withNames(event.titleJa, game)}</span>
+      <span className="travel-event-title">{event.category === "main" ? `${PLACE_MARK.main} 観光` : `${PLACE_MARK.date} デート`} · {withNames(event.titleJa, game)}</span>
       <small>{definition.activityMinutes}分{definition.admissionCost ? ` · 入場料 ${formatMoneyForCity(game.currentCityId, definition.admissionCost)}（2人分・ゲーム設定）` : ""}</small>
       <span className="travel-event-go">{modes ? "選ぶ" : isCurrent ? "始める" : "行く"}<Icon name={modes ? "chevron-down" : "chevron-right"} /></span>
     </button>
@@ -191,7 +190,7 @@ export function SleepChoice({ game, sleep, api, scope = "page", hintId }: {
   const cityId = game.currentCityId;
   return <div className="travel-sleep-choices" data-testid="travel-sleep-choices">
     <div className="travel-choices-head">
-      <p id={hintId}>滞在先へ戻り、翌日9:00に出発します。{game.tour?.status === "booked" && "明日の朝、予約したツアーが始まります。"}宿泊費は{formatMoneyForCity(cityId, travelSettings.lodgingCost)}です。予算の不足分は補助されます。{getJourneyForCity(cityId)?.farePartySize === 2 && "移動料金は2人分です。"}{sleep.onlyWay ? (scope === "page" ? "もう一度『休む』を押すと休みます。" : "") : "帰り方を選んでください。"}</p>
+      <p id={hintId}>ホテルへ戻り、翌日9:00に出発します。{game.tour?.status === "booked" && "明日の朝、予約したツアーが始まります。"}宿泊費は{formatMoneyForCity(cityId, travelSettings.lodgingCost)}です。予算の不足分は補助されます。{getJourneyForCity(cityId)?.farePartySize === 2 && "移動料金は2人分です。"}{sleep.onlyWay ? (scope === "page" ? "もう一度「休む」を押すと休みます。" : "") : "帰り方を選んでください。"}</p>
       <ClearButton api={api} />
     </div>
     <div className="travel-routes">{sleep.options.map(({ route, plan }) => {
@@ -206,7 +205,7 @@ export function SleepChoice({ game, sleep, api, scope = "page", hintId }: {
         {!plan.ok && <p className="fine-print">{plan.reason === "budget" ? "この移動手段の予算が足りません。" : "この経路では帰れません。"}</p>}
       </div>;
     })}</div>
-    {sleep.options.length === 0 && <p>滞在先への経路は確認されていません。</p>}
+    {sleep.options.length === 0 && <p>ホテルへの経路は確認されていません。</p>}
   </div>;
 }
 

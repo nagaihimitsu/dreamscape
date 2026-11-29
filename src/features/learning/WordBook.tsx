@@ -1,3 +1,4 @@
+import { PLACE_MARK } from "../journey/place-marks";
 import { useState } from "react";
 import { DERIVED_PHOTO_NOTE_JA } from "../../content/credits";
 import { derivedImagePath } from "../../content/derived-images";
@@ -16,14 +17,14 @@ export function WordBook({ answered }: { answered: readonly AnsweredWordSource[]
   const groups = wordBookGroups(answered);
   const photos = wordBookPhotos(groups);
   const [said, setSaid] = useState("");
-  if (!groups.length) return <p>答えた問題には、まだ単語がありません。</p>;
+  if (!groups.length) return <p>まだ単語はありません。</p>;
   return <div className="word-book" data-testid="word-book">
     {groups.map((group) => <section key={group.key} className="word-book-place" aria-labelledby={`word-book-${group.key}`}>
       <div className="word-book-place-head">
         <span className="word-book-place-photo" aria-hidden="true">
           {group.photo
             ? <img src={`${import.meta.env.BASE_URL}${derivedImagePath(group.photo, "card")}`} alt="" width={480} height={320} loading="lazy" decoding="async" />
-            : <span className="word-book-place-plain">◇</span>}
+            : <span className="word-book-place-plain">{PLACE_MARK.main}</span>}
         </span>
         <h3 id={`word-book-${group.key}`}>{group.cityNameJa} ／ {group.placeNameJa}</h3>
       </div>

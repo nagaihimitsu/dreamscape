@@ -1,3 +1,4 @@
+import { TOUCH } from "../../components/touch";
 import type { AlbumPhoto } from "../../domain/album-state";
 import { isJourneyComplete } from "../../domain/city-travel";
 import type { GameState } from "../../domain/game";
@@ -27,7 +28,7 @@ export const ALBUM_IMAGE_ALT_JA = "思い出の絵";
 /**
  * One page per city in the journey's order, each with its photos in the order they were taken; a city without a
  * photo has no page. The day is the city's day as the header shows it, the place is named as the header names it
- * (the hotel is 「滞在先のホテル」). A photo whose city or picture the content lacks is left out (a loaded save has none).
+ * (the hotel is 「ホテル」). A photo whose city or picture the content lacks is left out (a loaded save has none).
  */
 export function albumPages(album: readonly AlbumPhoto[], content: AlbumContent): AlbumPage[] {
   return content.cities.flatMap((city): AlbumPage[] => {
@@ -55,7 +56,7 @@ export function albumPages(album: readonly AlbumPhoto[], content: AlbumContent):
 export const showsMissedPhotos = (game: GameState, kept: boolean): boolean => kept || isJourneyComplete(game);
 
 /** How far a finger goes sideways (px) for a swipe to turn the page. */
-export const ALBUM_SWIPE_PX = 48;
+export const ALBUM_SWIPE_PX = TOUCH.swipePx;
 
 /**
  * The page a released swipe turns to, from where the finger went (`dx`, `dy` in px) and its sideways speed as it let go
@@ -72,7 +73,7 @@ export function albumSwipeStep(dx: number, dy: number, speed = 0): -1 | 0 | 1 {
 }
 
 /** A finger that went this far (px) sideways, and more sideways than upright, takes the page along (swipeOffset). */
-export const SWIPE_FOLLOW_PX = 8;
+export const SWIPE_FOLLOW_PX = TOUCH.slopPx;
 /** Towards a side with nothing to turn to, the page goes only this share of the finger's way (and comes back). */
 export const SWIPE_EDGE_GIVE = 0.3;
 

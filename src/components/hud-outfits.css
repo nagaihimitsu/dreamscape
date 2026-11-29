@@ -5,7 +5,7 @@
 .hud-outfits { flex: none; }
 /* At least 44×44, its word under the hanger as the held items' 「所持品」. */
 .hud-outfits-button {
-  min-width: 44px;
+  min-width: var(--ds-press-small);
   min-height: var(--ds-press-small);
   padding: 0;
   display: inline-flex;

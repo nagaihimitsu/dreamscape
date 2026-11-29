@@ -65,5 +65,5 @@ test("the coach stop's quiz at the epilogue names its place on the header's plat
   expect(state.occasion).toMatchObject({ kind: "epilogue", at: "smp_mihon_special_b_coach" });
   // The map left the party at the hotel; the quiz is at the coach stop (its background names no place: the landmark's name).
   await expect(page.getByTestId("journey-context")).toContainText("見本の停留所");
-  await expect(page.getByTestId("journey-context")).not.toContainText("滞在先のホテル");
+  await expect(page.getByTestId("journey-context")).not.toContainText("ホテル");
 });

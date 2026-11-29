@@ -166,7 +166,7 @@ export function EnglishReview({
         </label>
       )}
       {markedOnly && entries.length === 0 && (
-        <p>復習に登録した問題はありません。</p>
+        <p>まだ復習に登録した問題はありません。</p>
       )}
       {entries.length > 0 && (
         <div className="review-list">

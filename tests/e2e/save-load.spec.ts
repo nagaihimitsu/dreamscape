@@ -389,25 +389,25 @@ test("a second tab cannot open a journey that is already open", { tag: tier.gate
   const second = await context.newPage();
   await second.goto("/");
   await expect(second.getByRole("alert")).toContainText("別のタブで開いています");
-  // UI redesign §3.7 K: the lock screen's heading takes the focus (one Tab then reaches 「再試行」).
+  // UI redesign §3.7 K: the lock screen's heading takes the focus (one Tab then reaches 「もう一度試す」).
   await expect(second.getByRole("heading", { level: 1 })).toBeFocused();
   await expect(ops.startButton(second)).toHaveCount(0);
   expect(await allStorage(second)).toEqual(saved);
 
   // Once the first tab is closed, the second can continue the same journey.
   await page.close();
-  await second.getByRole("button", { name: "再試行" }).click();
+  await second.getByRole("button", { name: "もう一度試す" }).click();
   await expect(second.getByTestId("travel-menu")).toBeVisible();
-  // AGENTS.md 「アクセシビリティを考慮する」: 再試行 disappears with the lock message, so the
+  // AGENTS.md 「アクセシビリティを考慮する」: 「もう一度試す」 disappears with the lock message, so the
   // resumed game's main area takes the focus instead of leaving it on the page body.
   await expect(second.getByRole("main")).toBeFocused();
   expect(await ops.readTravelers(second)).toContain("先の名前");
   expect(await allStorage(second)).toEqual(saved);
 });
 
-// AGENTS.md 選択肢の誤タップ防止: 再試行 rebuilds the screen like a switch, with the journey's saved
+// AGENTS.md 選択肢の誤タップ防止: 「もう一度試す」 rebuilds the screen like a switch, with the journey's saved
 // scene under the finger; the second tap of a quick double tap does not read its first line on.
-test("a quick double tap on 「再試行」 does not read on the saved story scene that opens", { tag: tier.gate }, async ({ page, context }) => {
+test("a quick double tap on 「もう一度試す」 does not read on the saved story scene that opens", { tag: tier.gate }, async ({ page, context }) => {
   await page.goto("/");
   // State shortcut (lane 2 in docs/10): Milan's save holds its first sightseeing guide at the first line.
   const placed = await placeGuideSave(page, "milano");
@@ -416,7 +416,7 @@ test("a quick double tap on 「再試行」 does not read on the saved story sce
   const second = await context.newPage();
   await second.clock.install();
   await second.goto("/");
-  const retry = second.getByRole("button", { name: "再試行" });
+  const retry = second.getByRole("button", { name: "もう一度試す" });
   await expect(retry).toBeVisible();
   await page.close();
   // The closed tab's lock is gone, so the next check opens the journey without waiting.
@@ -509,7 +509,7 @@ test("an unreadable save that another tab replaces before the start is kept, and
 
   await ops.fillNames(page);
   await page.getByRole("button", { name: "元のデータを退避して新しく始める" }).click();
-  await expect(page.getByText("別の画面でセーブが更新されています。再読み込みしてからやり直してください。")).toBeVisible();
+  await expect(page.getByText("別の画面でセーブが更新されています。ページを読み込み直してからやり直してください。")).toBeVisible();
   await expect(page.getByLabel("主人公の名前")).toBeVisible();
   await expect(page.getByTestId("travel-menu")).toHaveCount(0);
   const storage = await allStorage(page);

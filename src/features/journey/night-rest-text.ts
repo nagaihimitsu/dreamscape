@@ -4,10 +4,10 @@ import type { NightAction } from "../../domain/day-end";
 export const DAY_END_REST_JA = "夜も更けたので、ホテルで休みました。";
 /** The night screen's line (NightScreen): free time at 21:00 or later with night actions open. */
 export const NIGHT_SCREEN_JA = "夜も更けました。";
-/** The night screen's line once its 「ホテルで休む」 has slept (it fades to the morning). */
+/** The night screen's line once its 「休む」 has slept (it fades to the morning). */
 export const NIGHT_RESTED_JA = "ホテルで休みました。";
 /** The night screen's rest. */
-export const NIGHT_REST_BUTTON_JA = "ホテルで休む";
+export const NIGHT_REST_BUTTON_JA = "休む";
 
 /** A night action's button on the night screen (the same flow as its control in free time). */
 export function nightActionLabelJa(action: NightAction, about: { nextCityNameJa?: string }): string {

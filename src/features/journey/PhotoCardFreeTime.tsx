@@ -28,6 +28,7 @@ import { armedAt, type PressKind } from "./travel-selection";
 import { TravelRentals } from "./TravelRentals";
 import { ShopCard } from "./ShopCard";
 import { currentShop } from "../../domain/outfits";
+import { shopScenesNow } from "../../domain/occasion";
 import type { CardSwipe } from "./useCardGestures";
 import { useTravelSelection, type PressScope } from "./useTravelSelection";
 import { playSe } from "../../audio/sound-effects";
@@ -38,7 +39,7 @@ import { MOTION } from "../../components/motion";
 
 /**
  * Free time as B案「写真札で旅先を選ぶ」 (docs/02 「街歩きの画面」): the epilogue's button, one row of photo cards (「待機」,
- * the places, sightseeing and dates alike, then the tour when the city has one, then 「ホテルに戻る」, then the city's shop when
+ * the places, sightseeing and dates alike, then the tour when the city has one, then 「ホテル」, then the city's shop when
  * it has one (2026-11-20); the first place's
  * card is chosen first; the chosen card is the selection, and its card under the row has the waits, the event and the
  * way to choose and a small map, the booking, or the ways home; a swipe up departs with that event and way, waits the
@@ -55,13 +56,13 @@ export function PhotoCardFreeTime({
 }: FreeTimeHubProps) {
   const { city } = getCityContent(game.currentCityId);
   const backdrop = getCityBackdropPath(game.currentCityId) !== null;
-  // 「待機」's wait and 「ホテルに戻る」's way home picked on their cards (a swipe up, 「待つ」 and 「休む」 take them; null: the
+  // 「待機」's wait and 「ホテル」's way home picked on their cards (a swipe up, 「待つ」 and 「休む」 take them; null: the
   // first that can, 「30分待つ」 and the fastest way home), picked afresh each time their card becomes the chosen one.
   const [waitPick, setWaitPick] = useState<string | null>(null);
   const [sleepPick, setSleepPick] = useState<string | null>(null);
   const [pickedOn, setPickedOn] = useState<string | null>(null);
   const api = useTravelSelection(game, { onTravelEvent, onTravelSleep }, {
-    // 「ホテルに戻る」 says the way home its swipe up takes.
+    // 「ホテル」 says the way home its swipe up takes.
     announce: (target, name, openEventId) => {
       const way = target.kind === "sleep" ? chooseSleepWay(target.choices.options, sleepPick) : null;
       return photoCardAnnouncement(target, name, openEventId, way && sleepWayJa(game, way.route));
@@ -99,14 +100,17 @@ export function PhotoCardFreeTime({
   const { current, nearby, other, candidates, recommendedMainId, nearestId } = api.destinations;
   const places = useMemo(() => [...nearby, ...other], [nearby, other]);
   const tour = getTourOffers(game).length > 0 || game.tour?.status === "booked";
-  // The city's shop (2026-11-20): its card at the right end of the row.
-  const shop = currentShop(game)?.nameJa ?? null;
+  // The city's shop (2026-11-20): its card at the right end of the row; a talking shop's swipe up goes in while one of its
+  // scenes can run (2026-11-28).
+  const shopName = currentShop(game)?.nameJa ?? null;
+  const shopEnters = shopScenesNow(game).length > 0;
   // The dates not open yet whose writer gave a hint (# hint:, 2026-11-13): with Debug mode on only, locked cards after the
   // places', never chosen to go (players never see them: a date joins the row as a new card once it opens).
   const locked = useMemo(() => (debug ? hintedLockedDates(game) : []), [game, debug]);
   const lockedKey = locked.map((date) => `${date.dateId}:${date.hintJa}`).join("\n");
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const cards = useMemo(() => rowCards(photoCardEntries(places, api.choices), { tour, shop, locked, debug }), [places, api.choices, tour, shop, lockedKey, debug]);
+  const cards = useMemo(() => rowCards(photoCardEntries(places, api.choices),
+    { tour, shop: shopName === null ? null : { nameJa: shopName, enters: shopEnters }, locked, debug }), [places, api.choices, tour, shopName, shopEnters, lockedKey, debug]);
   const joining = useJoiningCards(game, cards, seenCards, (fresh) => {
     // The row turns to the first new card (quietly, as the screen's own choice), and the live region names them all.
     setPick(fresh[0].id);
@@ -114,7 +118,7 @@ export function PhotoCardFreeTime({
   });
   // The card remembered while it is still in the row, else the first place's (photo-cards.ts defaultCardIndex).
   const chosen = cards.find((card) => card.id === pick) ?? cards[defaultCardIndex(cards)];
-  // Another card chosen: 「待機」 and 「ホテルに戻る」 start again from their first choice (adjusted while rendering).
+  // Another card chosen: 「待機」 and 「ホテル」 start again from their first choice (adjusted while rendering).
   if (pickedOn !== chosen.id) {
     setPickedOn(chosen.id);
     setWaitPick(null);
@@ -193,7 +197,7 @@ export function PhotoCardFreeTime({
     if (card.kind === "stay")
       return <StayCard game={game} api={api} picked={sleepPick} onPick={setSleepPick} onAgain={onAgain} scope={scope} heading={heading} quietGo={quietGo} go={go} />;
     if (card.kind === "tour") return <TourCard game={game} onBook={onBookTour} onCancel={onCancelTour} heading={heading} />;
-    if (card.kind === "shop") return <ShopCard game={game} onBuy={onBuyOutfit} onWear={onWearOutfit} onEnter={onEnterShop} heading={heading} />;
+    if (card.kind === "shop") return <ShopCard game={game} onBuy={onBuyOutfit} onWear={onWearOutfit} onEnter={onEnterShop} heading={heading} quietGo={quietGo} />;
     if (card.kind === "locked") return <LockedCard hintJa={card.hintJa} heading={heading} />;
     return <PlaceCard game={game} entry={card.entry} api={api} scope={scope} map={scope === "page"} heading={heading}
       plan={planOf(card.id)} onPlan={(change) => changePlan(card.id, change)} quietGo={quietGo} go={go} />;
@@ -209,11 +213,13 @@ export function PhotoCardFreeTime({
   };
   /**
    * The chosen card's swipe up (photo-cards.ts takesSwipe): a place's (swipeOf); 「待機」's waits the chosen wait (this
-   * screen stays: its card comes back); 「ホテルに戻る」's rests by the chosen way home while it is the selection; or none.
+   * screen stays: its card comes back); a talking shop's goes in (its scenes open; it takes a swipe only while one can run);
+   * 「ホテル」's rests by the chosen way home while it is the selection; or none.
    */
   const swipeFor = (card: RowCard): CardSwipe | null => {
     if (!takesSwipe(card)) return null;
     if (card.kind === "place") return swipeOf(card.entry);
+    if (card.kind === "shop") return { go: () => { onEnterShop(); }, readyAt: 0, refuse: () => undefined, note: "" };
     if (card.kind === "wait")
       return { go: wait ? () => onTravelWait(wait.minutes) : null, readyAt: 0, stays: true, refuse: () => api.announce(WAIT_REFUSAL_JA),
         note: refusalNoteJa(WAIT_REFUSAL_REASON_JA) };
@@ -226,7 +232,7 @@ export function PhotoCardFreeTime({
   const slot = selectedCard ? cardOf(selectedCard, "dialog")
     : target?.kind === "place" ? <p>{current.nameJa}（現在地）には、ここで始められる予定はありません。</p>
     : <p>地図の印か「地点を名前で探す」で選ぶと、ここに行き先が出ます。</p>;
-  // Its bar at the dialog's foot: the selected place's or 「ホテルに戻る」's way and 「行く」 or 「休む」 (none otherwise).
+  // Its bar at the dialog's foot: the selected place's or 「ホテル」's way and 「行く」 or 「休む」 (none otherwise).
   const mapBar = selectedCard?.kind === "place" ? <PlaceGoBar game={game} entry={selectedCard.entry} api={api} plan={planOf(selectedCard.id)} />
     : selectedCard?.kind === "stay" ? <StayGoBar game={game} api={api} picked={sleepPick} /> : null;
 
@@ -248,7 +254,7 @@ export function PhotoCardFreeTime({
           city, the line says so and points to ロード instead (B1, 2026-11-13: running short is part of play, and nothing ends the trip). */}
       {noPlace && <p className="photo-menu-note">{outOfMoney
         ? <>旅行予算が足りず、この街で今できることがありません。<span className="photo-menu-note-word">メニュー</span>の「セーブ・ロード」で前のセーブに戻れます。</>
-        : wait ? "今すぐ行ける場所はありません。「ホテルに戻る」で休むか、「待機」で時間を待てます。" : "今すぐ行ける場所はありません。「ホテルに戻る」で休めます。"}</p>}
+        : wait ? "今すぐ行ける場所はありません。「ホテル」で休むか、「待機」で時間を待てます。" : "今すぐ行ける場所はありません。「ホテル」で休めます。"}</p>}
       <div className="photo-stage">
         <CardProbe />
         {/* The chosen card's sheets and confirmations are held here: the row and the list draw the card in different

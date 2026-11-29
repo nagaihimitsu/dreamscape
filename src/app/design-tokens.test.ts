@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { MOTION, MOTION_STAGGER, NOTICE } from "../components/motion";
+import { GRAY } from "../components/greys";
+import { EASE, MOTION, MOTION_STAGGER, NOTICE, PRESENT } from "../components/motion";
 
 /**
  * The design's rules (2026-11-25 user decision, remade 2026-11-28; styles.css :root, docs/14 「デザインの決まり」): every
@@ -174,7 +175,7 @@ const greyErrors = (css: string) =>
  * of the three ways (--ease-*), or linear or steps(). A longer one is a presentation's own length; under 10 ms, an instant
  * reset; inside calc(), an offset.
  */
-const motionErrors = (css: string) =>
+const motionErrors = (css: string, ambient = false) =>
   declarations(css.replace(KEYFRAMES, ""))
     .filter(({ property }) => /^(?:transition|animation)(?:-(?:duration|delay|timing-function))?$/.test(property))
     .flatMap(({ property, value }) => {
@@ -183,6 +184,7 @@ const motionErrors = (css: string) =>
       for (const [, number, unit] of bare.matchAll(/(?<![\w.-])(\d*\.?\d+)(ms|s)\b/g)) {
         const ms = Number(number) * (unit === "s" ? 1000 : 1);
         if (ms >= 10 && ms <= 1400) wrong.push(`${property}: ${value} (a length not one of the rules': --motion-*)`);
+        if (ms > 1400 && !ambient) wrong.push(`${property}: ${value} (a presentation's length not one of the rules': --present-*)`);
       }
       if (/\b(?:ease|ease-in|ease-out|ease-in-out)\b|cubic-bezier\(/.test(bareOf(value))) wrong.push(`${property}: ${value} (a way not one of the rules': --ease-*)`);
       return wrong;
@@ -229,6 +231,58 @@ const shadowErrors = (css: string) =>
     })
     .map((layer) => `${layer} (a shadow not one of the rules': --ds-shadow-*, --ds-scene-text-shadow, --ds-action-text-shadow)`);
 
+/**
+ * A press that cannot be pressed now, one of two forms (2026-11-28): a pane to press goes flat (opacity 1, the disabled
+ * ground and ink, no edge, no shadow), and a bare mark or word fades (--ds-opacity-faint, styles.css's button:disabled).
+ * The pointer is the plain one. Under the pointer, a press without a lighter ground of its own lifts by --ds-hover-filter.
+ */
+const stateErrors = (css: string) =>
+  [...css.replace(KEYFRAMES, "").matchAll(/([^{}]+)\{([^{}]*)\}/g)].flatMap(([, selector, body]) => {
+    const said = Object.fromEntries(declarations(body + ";").map(({ property, value }) => [property, value]));
+    const wrong: string[] = [];
+    const name = selector.trim().replace(/\s+/g, " ");
+    if (said.cursor === "not-allowed") wrong.push(`${name} { cursor: not-allowed } (a press that cannot be pressed keeps the plain pointer)`);
+    if (/:disabled|\[aria-disabled|\[data-settling\]/.test(selector)) {
+      if (said.opacity !== undefined && !["1", "var(--ds-opacity-faint)"].includes(said.opacity)) wrong.push(`${name} { opacity: ${said.opacity} } (disabled: 1, flat, or --ds-opacity-faint)`);
+      if (said.background === "var(--ds-disabled-bg)") {
+        const flat = { opacity: "1", color: "var(--ds-disabled-ink)", "box-shadow": "none" };
+        for (const [property, value] of Object.entries(flat)) if (said[property] !== value) wrong.push(`${name} { ${property}: ${said[property] ?? "(unset)"} } (the flat disabled form: ${property}: ${value})`);
+      }
+    }
+    // A focus ring is the two-tone one (2026-11-29): white (--ds-focus) with the dark halo, outside a control or inside a picture.
+    if (/:focus-visible/.test(selector) && said.outline !== undefined && said.outline !== "none"
+      && !/^var\(--ds-edge-thick\) solid var\(--ds-focus\)$/.test(said.outline)) wrong.push(`${name} { outline: ${said.outline} } (the focus ring: --ds-focus with --ds-focus-halo)`);
+    if (/:hover/.test(selector) && said.filter !== undefined && said.filter !== "var(--ds-hover-filter)") wrong.push(`${name} { filter: ${said.filter} } (under the pointer: --ds-hover-filter)`);
+    return wrong;
+  });
+
+/**
+ * The parts written one way (2026-11-29): a press's square in --ds-press-* (not 44, 48 or 56px written bare), the
+ * phone's edges in --ds-safe-* (env() is named once in styles.css), a pane's blur with its -webkit- twin, and words
+ * for screen readers hidden by styles.css's one rule (.sr-only), never a recipe of a part's own.
+ */
+const partErrors = (css: string, path: string) => {
+  const wrong: string[] = [];
+  for (const { property, value } of declarations(css.replace(KEYFRAMES, ""))) {
+    if (/^(?:min-|max-)?(?:width|height)$/.test(property) && /^(?:44|48|56)px$/.test(value)) wrong.push(`${property}: ${value} (a press's size: --ds-press-*)`);
+    if (path !== "src/app/styles.css" && /env\(safe-area-inset-/.test(value)) wrong.push(`${property}: ${value} (the phone's edges: --ds-safe-*)`);
+    if (/^(?:margin|padding)(?:-[a-z-]+)?$/.test(property) && /\d+px \+ var\(--ds-safe-/.test(value)) wrong.push(`${property}: ${value} (the room beside the phone's edges: --ds-space-*)`);
+    if (path !== "src/app/styles.css" && property === "clip-path" && value === "inset(50%)") wrong.push(`${property}: ${value} (words for screen readers: .sr-only)`);
+    if (property === "clip" && /rect\(/.test(value)) wrong.push(`${property}: ${value} (words for screen readers: .sr-only)`);
+    // The face has no tabular figures (its figures are one width already) and no italic (font-synthesis: none): neither is written.
+    if ((property === "font-variant-numeric" && /tabular-nums/.test(value)) || (property === "font-style" && value === "italic")) wrong.push(`${property}: ${value} (the face has none)`);
+    // A pane's, a dialog's or a card's width (300–500 px) is a card's (--ds-card-narrow, --ds-card); a drawn presentation keeps its own.
+    if (/^(?:min-|max-)?width$|^grid-template-columns$/.test(property) && !/travel-transition|reasoning-cutin|time-passage|city-arrival/.test(path)
+      && [...value.matchAll(/(?<![\w.-])(\d+)px\b/g)].some(([, px]) => Number(px) >= 300 && Number(px) <= 500)) wrong.push(`${property}: ${value} (a card's width: --ds-card-narrow, --ds-card)`);
+  }
+  for (const [, body] of css.matchAll(/\{([^{}]*)\}/g)) {
+    const plain = body.match(/(?<![-\w])backdrop-filter\s*:\s*([^;]+);/)?.[1].trim();
+    const webkit = body.match(/-webkit-backdrop-filter\s*:\s*([^;]+);/)?.[1].trim();
+    if (plain !== webkit) wrong.push(`backdrop-filter: ${plain ?? "(unset)"} / -webkit-backdrop-filter: ${webkit ?? "(unset)"} (the same, both)`);
+  }
+  return wrong;
+};
+
 /** The steps of a scale defined in styles.css: its custom properties with this prefix. */
 const stepsOf = (root: string, prefix: string) => [...new Set([...root.matchAll(new RegExp(`(${prefix}[\\w-]*)\\s*:`, "g"))].map(([, name]) => name))];
 
@@ -267,7 +321,11 @@ describe("the design's rules", () => {
     const { stagger, ...steps } = lengths;
     expect(steps).toEqual({ ...MOTION });
     expect(stagger).toBe(MOTION_STAGGER);
-    expect(stepsOf(root, "--ease-")).toHaveLength(3);
+    const ways = Object.fromEntries([...root.matchAll(/--ease-([a-z-]+):\s*([^;]+);/g)].map(([, name, value]) =>
+      [name.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase()), value.trim()]));
+    expect(ways).toEqual({ ...EASE });
+    const presents = Object.fromEntries([...root.matchAll(/--present-([a-z]+):\s*(\d+)ms;/g)].map(([, name, ms]) => [name, Number(ms)]));
+    expect(presents).toEqual({ ...PRESENT });
     const notices = Object.fromEntries([...root.matchAll(/--notice-([a-z]+):\s*(\d+)ms;/g)].map(([, name, ms]) => [name, Number(ms)]));
     expect(notices).toEqual({ ...NOTICE });
   });
@@ -297,6 +355,68 @@ describe("the design's rules", () => {
     expect(greys.map(([, name]) => name).filter((name) => !meaning.test(name) && !/^--ds-(?:gray-[1-6]|light|shade)$/.test(name))).toEqual([]);
   });
 
+  it("gives the code the six greys of the stylesheet (src/components/greys.ts)", () => {
+    const root = read("src/app/styles.css");
+    const greys = Object.fromEntries([...root.matchAll(/--ds-gray-([1-6]):\s*(#[0-9a-f]{6});/g)].map(([, step, hex]) => [step, hex]));
+    expect(greys).toEqual(Object.fromEntries(Object.entries(GRAY)));
+  });
+
+  // What the code draws or plays outside a mini-game takes its greys from GRAY and its ways of motion from EASE (a drawn
+  // scene or portrait keeps the colours of what it draws).
+  const DRAWINGS = /CanalScene|transport-art|EnemyPortrait|greys\.ts$/;
+  const CODE = (readdirSync(new URL("../", import.meta.url), { recursive: true }) as string[])
+    .map((path) => `src/${path.replaceAll("\\", "/")}`)
+    .filter((path) => /\.tsx?$/.test(path) && !/\.test\.tsx?$|^src\/(?:minigames|dev)\//.test(path));
+  it("draws the code's greys with the rules' greys and plays its motions in the rules' ways", () => {
+    const wrong = CODE.flatMap((path) => {
+      const text = readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
+      const found = [...text.matchAll(/easing:\s*["'`]([^"'`]+)/g)].map(([, way]) => `${path}: easing "${way}" (EASE)`);
+      if (!DRAWINGS.test(path)) {
+        for (const [hex] of text.matchAll(/#[0-9a-fA-F]{6}\b/g)) {
+          const [r, g, b] = [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16));
+          if (Math.max(r, g, b) - Math.min(r, g, b) < 24 && !/^#(?:ffffff|000000)$/i.test(hex)) found.push(`${path}: ${hex} (GRAY)`);
+        }
+      }
+      return found;
+    });
+    expect(CODE.length).toBeGreaterThan(100);
+    expect(wrong).toEqual([]);
+  });
+
+  // The screen's words, one way (2026-11-28; docs/14 「言葉の書き方」): a button or a name quoted in 「」 (『』 is the
+  // narration's, for words remembered), and a wait said 「読み込み中…」.
+  it("writes the screen's words one way", () => {
+    const wrong = CODE.filter((path) => !/content\/tags\.ts$|components\/item-out\.ts$/.test(path)).flatMap((path) => {
+      const text = readFileSync(new URL(`../../${path}`, import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
+      return [...text.matchAll(/『[^』]*』|読み込んでいます…/g)].map(([words]) => `${path}: ${words}`);
+    });
+    expect(wrong).toEqual([]);
+  });
+
+  // One word, one mark, one way for each (2026-11-29; docs/14 「言葉の書き方」): the hotel and its 「休む」 and 「待機」, AP after
+  // its number, a right answer's ○ (✓ is done, found or chosen), a place's kinds in PLACE_MARK (◆ ♥ ●).
+  it("names each thing on the screen one way", () => {
+    const wrong = CODE.filter((path) => !/place-marks\.ts$/.test(path)).flatMap((path) => {
+      const text = readFileSync(new URL(`../../${path}`, import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
+      return [...text.matchAll(/滞在先|ホテルに戻る」|ホテルで休む|時間を進める|[`（(]AP (?:\$\{|\d)|✓ 正解|[◇♡◆♥]|[^\s`(（]約\$\{|\$\{[^}]*\.minutes\}分 ·|再試行|再読み込み|>前の写真<\/button>|>次の写真<\/button>/g)].map(([words]) => `${path}: ${words}`);
+    });
+    expect(wrong).toEqual([]);
+  });
+
+  // The code asks whether motion is reduced through src/components/reduced-motion.ts (a part that follows the system's
+  // setting as it changes listens to its own query), and no picture says draggable (main.tsx keeps every picture still).
+  it("asks one way whether motion is reduced, and keeps every picture from being dragged in one place", () => {
+    const wrong = CODE.filter((path) => !/components\/reduced-motion\.ts$/.test(path)).flatMap((path) => {
+      const text = readFileSync(new URL(`../../${path}`, import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
+      const found: string[] = [];
+      if (text.includes("prefers-reduced-motion") && !/addEventListener\??\.?\("change"/.test(text)) found.push(`${path}: prefers-reduced-motion (motionReduced)`);
+      if (text.includes("draggable={false}")) found.push(`${path}: draggable={false} (main.tsx)`);
+      if (!/press-keys\.ts$/.test(path) && /key === "Enter" \|\| \w+\.key === " "|key === " " \|\| \w+\.key === "Enter"/.test(text)) found.push(`${path}: Enter or Space (press-keys.ts isPressKey)`);
+      return found;
+    });
+    expect(wrong).toEqual([]);
+  });
+
   const defined = new Set([...read("src/app/styles.css").matchAll(/(--ds-[\w-]+)\s*:/g)].map(([, name]) => name));
 
   it("finds the stylesheets", () => expect(STYLESHEETS.length).toBeGreaterThan(50));
@@ -307,7 +427,7 @@ describe("the design's rules", () => {
       const wrong = typeErrors(css, path.startsWith("src/minigames/"));
       for (const [, name] of css.matchAll(/var\((--ds-[\w-]+)/g)) if (!defined.has(name)) wrong.push(`${name} (not defined in styles.css)`);
       wrong.push(...alphaErrors(css), ...mediaErrors(css));
-      if (!path.startsWith("src/minigames/")) wrong.push(...shadowErrors(css), ...greyErrors(css), ...motionErrors(css), ...sizeErrors(css), ...entranceErrors(css));
+      if (!path.startsWith("src/minigames/")) wrong.push(...shadowErrors(css), ...greyErrors(css), ...motionErrors(css, /scene-atmosphere\.css$|character-portrait\.css$/.test(path)), ...sizeErrors(css), ...entranceErrors(css), ...stateErrors(css), ...partErrors(css, path));
       expect(wrong).toEqual([]);
     });
   }

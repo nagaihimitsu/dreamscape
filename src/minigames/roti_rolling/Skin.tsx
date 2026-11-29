@@ -157,7 +157,7 @@ type Art = Readonly<Record<string, string>>;
 export function RotiTable({ art, person, still, hot, said }: { art: Art; person: ReactNode; still: boolean; hot: boolean; said: { key: string; word: string } | null }) {
   return (
     <div className="mg-roti-rolling-table" data-art-kitchen={art.kitchen ? true : undefined}>
-      {art.kitchen && <img className="mg-roti-rolling-kitchen mg-photo" src={art.kitchen} alt="" draggable={false} />}
+      {art.kitchen && <img className="mg-roti-rolling-kitchen mg-photo" src={art.kitchen} alt="" />}
       {/* The tava, waiting in the corner: it glows in the hot windows at the end. */}
       <span className="mg-roti-rolling-tava" data-hot={hot || undefined} data-still={still || undefined} data-testid="roti-tava" />
       {/* Harbans (the scene's speaker), looking on from the table's far corner; a word now and then, from his corner

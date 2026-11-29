@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { SE_VOLUME, type SeVolume } from "../../audio/se-rules";
 import type { CueTapFieldProps, CueTapGaugeProps, CueTapSkin } from "../engines/cue_tap/EnginePlay";
 import { useMiniGameKit } from "../host/kit";
 import {
@@ -167,9 +168,9 @@ const SOUNDS = { step: "footstep", cloth: "cloth_flap", pigeon: "pigeon_flutter"
  * A footstep as her foot lands on step k: the player counts, and the gold step rings a little higher and louder; the
  * steps on down past the niche fade as she walks away. None once she stops. The boy's steps are lighter and higher.
  */
-const footstepLevel = (k: number): { volume: number; rate?: number } =>
-  k === CLOTH_STEPS.gold ? { volume: 1, rate: 1.15 } : k < CLOTH_STEPS.gold ? { volume: 0.75 } : { volume: 0.55 };
-const BOY_STEP = { volume: 0.32, rate: 1.4 } as const;
+const footstepLevel = (k: number): { volume: SeVolume; rate?: number } =>
+  k === CLOTH_STEPS.gold ? { volume: SE_VOLUME.full, rate: 1.15 } : k < CLOTH_STEPS.gold ? { volume: SE_VOLUME.normal } : { volume: SE_VOLUME.soft };
+const BOY_STEP = { volume: SE_VOLUME.faint, rate: 1.4 } as const;
 
 /** Her reaction pose once the play is decided (over the walk's tells). */
 type Pose = "scream" | "laugh" | "peek";
@@ -349,7 +350,7 @@ export function clothFlapSkinFor(tuning: ClothTuning): CueTapSkin<ClothFlapParam
         const at = Math.min(ms, walk.stopsAt(outcome, tapMs));
         const now = walk.walkerAt(at);
         if (now.step !== step && !now.moving) {
-          live.current.sound(SOUNDS.step, now.step < step ? { volume: 0.5 } : footstepLevel(now.step));
+          live.current.sound(SOUNDS.step, now.step < step ? { volume: SE_VOLUME.soft } : footstepLevel(now.step));
           step = now.step;
           setOn(now.step);
         }
@@ -435,15 +436,15 @@ export function clothFlapSkinFor(tuning: ClothTuning): CueTapSkin<ClothFlapParam
       <div className="mg-cloth-flap" data-art-stairs={art.stairs ? true : undefined} data-art-wall={art.wall && !art.stairs ? true : undefined}
         data-still={still || undefined}>
         <span className="mg-cloth-flap-stage">
-          {art.stairs ? <img className="mg-cloth-flap-backdrop mg-photo" src={art.stairs} alt="" draggable={false} />
-            : art.wall && <img className="mg-cloth-flap-backdrop mg-photo" src={art.wall} alt="" draggable={false} />}
+          {art.stairs ? <img className="mg-cloth-flap-backdrop mg-photo" src={art.stairs} alt="" />
+            : art.wall && <img className="mg-cloth-flap-backdrop mg-photo" src={art.wall} alt="" />}
           <span className="mg-cloth-flap-far-wall"><span /><span /><span /></span>
           {!art.stairs && <DrawnStairs />}
           <StepMarks on={on} />
           <span className="mg-cloth-flap-walker" ref={walker} data-react={react ?? undefined} data-pose={react ? undefined : pose}
             style={{ left: `${first.foot.x}%`, top: `${first.foot.y}%` }}>
             <span className="mg-cloth-flap-walker-body mg-play-object" ref={body} data-turned={turned || undefined}>
-              {art.walker ? <img src={art.walker} alt="" draggable={false} /> : <WalkerFigure pose={shownPose} reach={reach && !react} />}
+              {art.walker ? <img src={art.walker} alt="" /> : <WalkerFigure pose={shownPose} reach={reach && !react} />}
             </span>
             {mark && <span className="mg-cloth-flap-bubble" data-tell={react ? undefined : pose}>{mark}</span>}
             {react === "scream" && <span className="mg-cloth-flap-shriek" data-turned={turned || undefined}>きゃっ！</span>}

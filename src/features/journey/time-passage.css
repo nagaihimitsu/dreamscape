@@ -16,7 +16,7 @@
   place-items: center;
   /* Takes stray taps while it shows (a double tap on a destination never reaches the next scene, §3.3 H22). */
   pointer-events: auto;
-  animation: time-passage-overlay 2.8s var(--ease-out) both;
+  animation: time-passage-overlay var(--present-long) var(--ease-out) both;
 }
 .time-passage-sky {
   position: relative;
@@ -26,7 +26,7 @@
   border: var(--ds-edge-thick) solid var(--ds-surface);
   border-radius: var(--ds-radius-pane);
   box-shadow: 0 0 0 var(--ds-edge-thin) var(--ds-line), var(--ds-shadow-large);
-  animation: time-passage-sky 2.8s var(--ease-out) both;
+  animation: time-passage-sky var(--present-long) var(--ease-out) both;
 }
 .time-passage-label {
   position: absolute;
@@ -55,8 +55,8 @@
   height: 30px;
   border-radius: 50%;
 }
-.time-passage-sun { background: var(--time-passage-sun-ground); box-shadow: var(--ds-shadow); animation: time-passage-sun 2.8s linear both; }
-.time-passage-moon { background: var(--time-passage-moon-ground); box-shadow: var(--ds-shadow); animation: time-passage-moon 2.8s linear both; }
+.time-passage-sun { background: var(--time-passage-sun-ground); box-shadow: var(--ds-shadow); animation: time-passage-sun var(--present-long) linear both; }
+.time-passage-moon { background: var(--time-passage-moon-ground); box-shadow: var(--ds-shadow); animation: time-passage-moon var(--present-long) linear both; }
 .time-passage-moon::after { content: ""; position: absolute; top: -4px; left: var(--ds-space-2); width: 28px; height: 28px; border-radius: 50%; background: var(--time-passage-moon-ground-2); }
 .time-passage-horizon { position: absolute; inset: auto 0 0; height: 22px; background: var(--time-passage-horizon-ground); }
 @keyframes time-passage-overlay { 0%, 100% { opacity: 0; } 8%, 92% { opacity: 1; } }

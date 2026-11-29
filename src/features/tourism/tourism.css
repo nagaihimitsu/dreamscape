@@ -356,7 +356,7 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     margin: 0;
-    padding: 0 var(--ds-space-4) calc(12px + env(safe-area-inset-bottom, 0px));
+    padding: 0 var(--ds-space-4) calc(var(--ds-space-3) + var(--ds-safe-bottom));
     /* The light glass over the picture (2026-11-25 user decision, as the quiz's panels): the place shows on, softened,
        behind the clue's words, its colours the glass's. It scrolls, so the sheet is the glass itself; its heading held at
        the top keeps the glass over the words scrolled behind it. */

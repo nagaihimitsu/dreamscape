@@ -1,7 +1,9 @@
 .vn-scene[data-dialogue-hidden="true"] > .vn-dialogue,
 .vn-scene[data-dialogue-hidden="true"] > .dialogue-controls,
+.vn-scene[data-dialogue-hidden="true"] > .line-tabs,
 .battle-screen[data-dialogue-hidden="true"] > .battle-paper-shell,
-.battle-screen[data-dialogue-hidden="true"] > .dialogue-controls {
+.battle-screen[data-dialogue-hidden="true"] > .dialogue-controls,
+.battle-screen[data-dialogue-hidden="true"] > .line-tabs {
   visibility: hidden;
   pointer-events: none;
 }
@@ -29,15 +31,15 @@
    twice, then it rests. The whole scene is the control (the first tap only
    shows the window); its focus ring is drawn on the cue. Under reduced motion
    there is no ring: the eye stands still. */
-.vn-window-restore { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+.vn-window-restore { padding-bottom: calc(var(--ds-space-6) + var(--ds-safe-bottom)); }
 .vn-window-restore:focus-visible { outline: none; }
 .vn-window-restore-hint {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: var(--ds-press-small);
+  height: var(--ds-press-small);
   border-radius: 50%;
   background: var(--ds-smoke);
   -webkit-backdrop-filter: var(--ds-smoke-blur);

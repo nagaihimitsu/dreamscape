@@ -505,7 +505,7 @@ const mehndiFieldFor = (tuning: MehndiTuning) => function MehndiField({ params, 
   };
 
   const drawn = (shown: boolean): ReactNode => art.palm
-    ? <img className="mg-mehndi-hidden-name-picture" src={art.palm} alt="" draggable={false} />
+    ? <img className="mg-mehndi-hidden-name-picture" src={art.palm} alt="" />
     : (
       <svg viewBox={`0 0 ${W} ${H}`} className="mg-mehndi-hidden-name-picture" aria-hidden="true" focusable="false">
         <Hand />
@@ -537,7 +537,7 @@ const mehndiFieldFor = (tuning: MehndiTuning) => function MehndiField({ params, 
         </div>
         <span className="mg-mehndi-hidden-name-glow" aria-hidden="true" />
         <span className="mg-mehndi-hidden-name-lamp mg-play-object" aria-hidden="true">
-          {art.lamp ? <img src={art.lamp} alt="" draggable={false} /> : (
+          {art.lamp ? <img src={art.lamp} alt="" /> : (
             <svg viewBox="0 0 24 32" focusable="false">
               <path d="M8 4 h8 M12 0 v4" className="mg-mehndi-hidden-name-brass-line" />
               <path d="M6 6 h12 l-1 4 h-10 z M7 26 h10 l2 4 h-14 z" className="mg-mehndi-hidden-name-brass" />

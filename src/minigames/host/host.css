@@ -342,7 +342,7 @@
   z-index: 9;
   left: var(--ds-space-3);
   right: var(--ds-space-3);
-  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(12px + var(--ds-safe-bottom));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -364,7 +364,7 @@
 }
 /* Never under the band (its 44 px and a gap): a card taller than the room left scrolls inside. */
 .minigame-result {
-  max-height: calc(100% - var(--scene-top, 0px) - 64px - env(safe-area-inset-bottom, 0px));
+  max-height: calc(100% - var(--scene-top, 0px) - 64px - var(--ds-safe-bottom));
   overflow-y: auto;
   overscroll-behavior: contain;
 }

@@ -5,7 +5,7 @@ import type { StorageLike } from "./index";
 /** Hold the journey's exclusive Web Lock for the lifetime of its editing view (journey-lock.ts).
  * `enabled` is false for views that never write the slot (Debug, read-only preparation). */
 export function useJourneyLock(journeyId: string, storage: StorageLike, attempt: number, enabled: boolean): JourneyLockStatus {
-  // A status answers one journey's request of one attempt: after 再試行 the
+  // A status answers one journey's request of one attempt: after 「もう一度試す」 the
   // previous answer no longer holds, so the view reports loading until the
   // new request answers.
   const [answer, setAnswer] = useState<{ journeyId: string; attempt: number; status: JourneyLockStatus }>({

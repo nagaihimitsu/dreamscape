@@ -378,7 +378,7 @@ test("a new Milan journey rides tram 16 to the Last Supper, named in the introdu
   await expect(go).toContainText("19分");
   await tram.click();
   await expect(go).toHaveAttribute("data-mode", "tram");
-  await expect(go).toContainText("18分 · €5");
+  await expect(go).toContainText("約18分 · €5");
   expect((await readSave(page)).revision).toBe(before.revision);
   await expect(card).toHaveAttribute("data-armed", "true");
   // Hold the page's clock so the short transition (0.45 s with reduced motion) stays while it is checked.

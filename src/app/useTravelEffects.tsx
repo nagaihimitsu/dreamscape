@@ -26,7 +26,7 @@ const legArt = (leg: TourLeg): TransportMode => ({ id: leg.id, nameJa: leg.label
  * One decorative effect after a saved change: a ride (its art), the night of 「休む」 (「次の日」, or 「ホテルで休みました。」 with the
  * night's recap when it has one: restNightCard), or the one night visual of a rest at the day's end (docs/02 「一日の終わり」): the
  * card 「夜も更けたので、ホテルで休みました。」 of the rest the game took by itself, the night screen's own line changed to
- * 「ホテルで休みました。」 as it fades (its 「ホテルで休む」 slept at once), or a plain fade (its 「ホテルで休む」 led to the hotel's
+ * 「ホテルで休みました。」 as it fades (its 「休む」 slept at once), or a plain fade (its 「休む」 led to the hotel's
  * scenes before the night).
  */
 type Effect = { kind: "move"; mode: TransportMode; route?: RideRoute } | { kind: "night" } | { kind: "day_end"; cityId: string; recap?: NightRecap; line: string }
@@ -38,7 +38,7 @@ const clockOf = (state: GameState): NightClock => ({ day: state.travel.day, minu
 const night: Effect = { kind: "night" };
 const nightFade: Effect = { kind: "night_fade" };
 
-/** How a rest at the day's end began: by the game itself (no night action open), or by the night screen's 「ホテルで休む」. */
+/** How a rest at the day's end began: by the game itself (no night action open), or by the night screen's 「休む」. */
 export type DayEndRest = { by: "game" } | { by: "night_screen"; buttons: readonly NightButton[] };
 
 /** Plays decorative effects only after a successful, already-saved movement, one after another. */

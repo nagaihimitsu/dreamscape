@@ -221,16 +221,16 @@
   width: min(90%, 1100px);
   max-height: max(calc(100% - clamp(110px, 22vh, 190px) - var(--vn-controls-row) + var(--vn-head-overhang, var(--ds-space-6))),
     min(calc(100% - var(--ds-space-4) - var(--vn-controls-row)), 9em));
-  /* Above the row of its controls, at the screen's foot (dialogue-controls.css). */
-  margin: auto auto calc(16px + var(--vn-controls-row));
+  /* Above the row of its controls, at the screen's foot (dialogue-controls.css), and the room for a line's card
+     (line-cards.css). */
+  margin: auto auto calc(16px + var(--vn-controls-row) + var(--line-card-room));
 }
 .battle-screen[data-talk] { padding-bottom: 0; }
-/* With choices, or a line's cards under the window (line-cards.css), it may take the whole stage. */
-.battle-screen[data-talk] .battle-paper-shell:is(:has(> .vn-choices), :has(.line-cards:not(:empty))) { max-height: calc(100% - var(--ds-space-4) - var(--vn-controls-row)); }
+.battle-screen[data-talk] .battle-paper-shell:has(> .vn-choices) { max-height: calc(100% - var(--ds-space-4) - var(--vn-controls-row) - var(--line-card-room)); }
 /* A question and its explanation (2026-11-28): no talk's tools under the window, so it keeps to the scene's foot. The
    options keep their whole height first (they scroll in their own place only past what leaves the window its least
-   room, about its head and four lines), and the window, as tall as what it holds, takes the rest and scrolls: a long
-   explanation never pushes the marked options out of sight. */
+   room, about its head and two lines, or a third of the column), and the window, as tall as what it holds, takes the
+   rest and scrolls: a long explanation never pushes the marked options out of sight. */
 .battle-screen[data-talk]:is([data-phase="question"], [data-phase="feedback"]) .battle-paper-shell {
   display: flex;
   flex-direction: column;
@@ -241,7 +241,7 @@
 }
 .battle-screen[data-talk]:is([data-phase="question"], [data-phase="feedback"]) .battle-paper-shell > .vn-choices {
   flex: 0 0 auto;
-  max-height: calc(100% - min(9em, 50%));
+  max-height: calc(100% - min(7.5em, 35%));
 }
 .battle-screen[data-talk]:is([data-phase="question"], [data-phase="feedback"]) .battle-paper-shell > .battle-window { flex: 0 1 auto; }
 .battle-screen[data-talk] .battle-window {
@@ -299,7 +299,7 @@
     /* Just above its controls' row: its window's top at the story scenes' height (--vn-window-top, romance-scene.css). */
     margin: auto var(--ds-space-2) var(--vn-controls-row);
   }
-  .battle-screen[data-talk] .battle-paper-shell:is(:has(> .vn-choices), :has(.line-cards:not(:empty))) { max-height: calc(100% - var(--ds-space-2) - var(--vn-controls-row)); }
+  .battle-screen[data-talk] .battle-paper-shell:has(> .vn-choices) { max-height: calc(100% - var(--ds-space-2) - var(--vn-controls-row)); }
   /* The story scenes' grid (romance-scene.css): the choices, the window's room with the window at its top. */
   .battle-screen[data-talk] .battle-paper-shell {
     display: grid;
@@ -393,7 +393,7 @@
 .battle-result-heading .eyebrow::after {
   content: "";
   width: 32px;
-  height: 1px;
+  height: var(--ds-edge-thin);
   background: var(--ds-hairline);
   box-shadow: none;
 }
@@ -596,9 +596,10 @@
   float: right;
   margin: 0 0 var(--ds-space-1) var(--ds-space-2);
 }
-/* Once the answer shows, the options stay where they were with their marks (QuizChoices): the one chosen when right
-   on a right answer's ground with 「○ 正解！」, the one chosen when wrong with 「× 不正解」 in a missed answer's ink, and
-   the right one after it on the right answer's ground with 「○ 正解」. The others step back. */
+/* Once the answer shows, only the right option stays, and the one chosen when it was wrong (QuizChoices), with their
+   marks: the one chosen when right on a right answer's ground with 「○ 正解！」, the one chosen when wrong with
+   「× 不正解」 in a missed answer's ink, and the right one after it on the right answer's ground with 「○ 正解」. The other
+   wrong ones fade and the rows close up over them (QuizChoices, QUIZ_CHOICE_LEAVE_MS). */
 .vn-choices .quiz-choice-row[data-mark="right"],
 .vn-choices .quiz-choice-row[data-mark="answer"] {
   background: var(--ds-right-ground);
@@ -606,8 +607,9 @@
   color: var(--ds-right-ink);
 }
 .vn-choices .quiz-choice-row[data-mark="missed"] { box-shadow: inset 0 0 0 var(--ds-edge) var(--ds-wrong-ground), var(--ds-shadow); }
-.vn-choices .quiz-choice-row[data-faded] { color: var(--vn-muted); }
-.vn-choices .quiz-choice-row .encounter-choice-select:disabled { cursor: default; }
+/* The wrong options that do not stay (QuizChoices) leave in a column, so the gap after one closes with it. */
+.vn-choices .quiz-choices { display: flex; flex-direction: column; }
+.vn-choices .quiz-choice-row[data-leaving] { overflow: hidden; pointer-events: none; }
 .quiz-choice-mark {
   display: inline-flex;
   align-items: center;
@@ -730,7 +732,6 @@
   color: var(--battle-answer-effect-perfect-title-ink);
   font-family: var(--ds-font-sans);
   font-size: var(--answer-perfect-title-size);
-  font-style: italic;
   line-height: 1;
 }
 .battle-screen .answer-effect-perfect .answer-effect-stamp strong {
@@ -1030,7 +1031,7 @@
   position: absolute;
   inset: 0;
   transform-origin: var(--reveal-origin);
-  animation: battle-reveal-zoom 2.4s var(--ease-out) var(--motion-scene) both;
+  animation: battle-reveal-zoom var(--present-medium) var(--ease-out) var(--motion-scene) both;
 }
 .battle-reveal-zoom img {
   display: block;
@@ -1043,7 +1044,7 @@
   border: calc(2px / var(--reveal-scale)) solid var(--battle-reveal-region-edge);
   border-radius: calc(4px / var(--reveal-scale));
   box-shadow: 0 0 0 calc(1px / var(--reveal-scale)) color-mix(in srgb, var(--ds-shade) 70%, transparent), inset 0 0 0 calc(1px / var(--reveal-scale)) color-mix(in srgb, var(--ds-shade) 70%, transparent);
-  animation: ds-fade-in var(--motion-short) var(--ease-out) 1.6s both;
+  animation: ds-fade-in var(--motion-short) var(--ease-out) var(--present-short) both;
 }
 @keyframes battle-reveal-zoom { to { transform: scale(var(--reveal-scale)); } }
 .battle-reveal figcaption {

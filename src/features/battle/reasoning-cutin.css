@@ -18,6 +18,8 @@
   --reasoning-cutin-line-shade: var(--ds-gray-5);
   --reasoning-cutin-skip-edge: var(--ds-gray-6);
   --reasoning-cutin-skip-ground: color-mix(in srgb, var(--ds-gray-1) 88%, transparent);
+  /* A clue card of the cut-in, drawn small on a low screen (the presentation's own size). */
+  --reasoning-cutin-card-small-width: 48px;
 }
 /* The sizes of this stylesheet's effect words, named once (larger than the design's steps or following the screen:
    docs/14 「デザインの決まり」). */
@@ -37,7 +39,7 @@
   align-items: center;
   gap: clamp(8px, 2dvh, var(--ds-space-6));
   /* Below the header where it lies over the battle (--scene-top, styles.css). */
-  padding: max(var(--ds-space-4), env(safe-area-inset-top), calc(var(--scene-top, 0px) + var(--ds-space-2))) var(--ds-space-6) max(var(--ds-space-4), env(safe-area-inset-bottom));
+  padding: max(var(--ds-space-4), var(--ds-safe-top), calc(var(--scene-top, 0px) + var(--ds-space-2))) var(--ds-space-6) max(var(--ds-space-4), var(--ds-safe-bottom));
   overflow: auto;
   overscroll-behavior: contain;
   color: var(--reasoning-cutin-reasoning-cutin-ink);
@@ -136,7 +138,7 @@
   color: var(--ds-light);
   background: var(--reasoning-cutin-skip-ground);
 }
-.reasoning-cutin-skip:focus-visible { outline: var(--ds-edge-thick) solid var(--ds-light); outline-offset: var(--ds-focus-offset); }
+.reasoning-cutin-skip:focus-visible { outline: var(--ds-edge-thick) solid var(--ds-focus); outline-offset: var(--ds-focus-offset); box-shadow: var(--ds-focus-halo); }
 @keyframes reasoning-impact-in {
   from { opacity: 0; transform: rotate(45deg) scale(.72); }
   to { opacity: 1; transform: rotate(45deg) scale(1); }
@@ -159,7 +161,7 @@
 @media (orientation: landscape) and (max-height: 500px) {
   .reasoning-cutin { gap: var(--ds-space-1); padding: var(--ds-space-2) var(--ds-space-4); }
   .reasoning-cutin-visual { height: 70px; }
-  .reasoning-cutin-card { height: 58px; width: 48px; }
+  .reasoning-cutin-card { height: 58px; width: var(--reasoning-cutin-card-small-width); }
   .reasoning-cutin-impact { width: 60px; }
   .reasoning-cutin-impact span { font-size: var(--reasoning-impact-size-landscape); }
   .reasoning-cutin-copy strong { font-size: var(--reasoning-copy-size-landscape); }
