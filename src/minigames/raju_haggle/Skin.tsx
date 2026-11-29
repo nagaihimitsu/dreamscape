@@ -242,7 +242,7 @@ function RajuHaggleField({ available, still, seed, cast, art, sound, vibrate, vi
       <span className="mg-raju-haggle-raju mg-play-object" data-figure={picture ? "art" : cast.person ? "cast" : "drawn"}>
         {/* Each stare: he flinches (it landed) or glares back (it bounced); the key starts it again. */}
         <span className="mg-raju-haggle-flinch" key={view.pushes} data-stared={view.lastPush ?? undefined}>
-          {picture ? <img src={picture} alt="" draggable={false} /> : cast.person ?? <DrawnMap />}
+          {picture ? <img src={picture} alt="" /> : cast.person ?? <DrawnMap />}
         </span>
       </span>
       {showBubble && (

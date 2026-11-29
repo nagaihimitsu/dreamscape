@@ -1,3 +1,4 @@
+import { PLACE_MARK } from "./place-marks";
 import { useId, type KeyboardEvent } from "react";
 import { getCityContent } from "../../content";
 import { formatMoneyForCity } from "../../content/currency";
@@ -90,7 +91,7 @@ export function PlaceCard({ game, entry, api, plan, onPlan, scope = "page", map 
     {several ? <div className="place-card-event-list" role="group" aria-label="することを選ぶ">{events}</div> : events}
     {reserve > 0 && <p className="place-card-note">帰路用に{formatMoneyForCity(cityId, reserve)}を確保（所持金に含む）</p>}
     {map && <div className="place-card-map">
-      <PlaceInsetMap here={here} there={place} name={name} glyph={dateOnly ? "♥" : "◆"} visited={visitedPlaceIds(game)} />
+      <PlaceInsetMap here={here} there={place} name={name} glyph={dateOnly ? PLACE_MARK.date : PLACE_MARK.main} visited={visitedPlaceIds(game)} />
       {/* The direction as a small pill over the map's corner (2026-11-20 user decision: the header already names the current place). */}
       {here && <p className="place-card-direction">{isCurrent ? "現在地" : `現在地から${getDirection(here, place)}`}</p>}
     </div>}
@@ -126,7 +127,7 @@ function PlaceEvent({ game, placeId, choice, several, chosen, onChoose, way }: {
   const definition = getTravelEventDefinition(game, event.id) ?? event;
   const tag = <span className={`place-card-tag${event.category === "date" ? " is-date" : ""}`}>{eventKindJa(event.category)}</span>;
   const meta = [
-    definition.apCost ? `AP ${definition.apCost}` : null,
+    definition.apCost ? `${definition.apCost} AP` : null,
     `${definition.activityMinutes}分`,
     definition.admissionCost ? `入場料 ${formatMoneyForCity(game.currentCityId, definition.admissionCost)}` : null,
   ].filter((part) => part !== null).join(" · ");
@@ -184,11 +185,11 @@ function WayPicker({ cityId, placeId, eventId, routes, isCurrent, selected, api,
   </div>;
 }
 
-/** One of 「待機」's waits or 「ホテルに戻る」's ways home (CardOptions). */
+/** One of 「待機」's waits or 「ホテル」's ways home (CardOptions). */
 type CardOption = { key: string; testId: string; label: string; cost: string | null; available: boolean };
 
 /**
- * 「待機」's waits and 「ホテルに戻る」's ways home (2026-11-14, the UI audit): pressing one only chooses it (the swipe up
+ * 「待機」's waits and 「ホテル」's ways home (2026-11-14, the UI audit): pressing one only chooses it (the swipe up
  * waits or rests), so they are chips, not buttons that look like actions; the chosen one is the smoked glass, with no
  * mark (2026-11-28 user decision: a place's ways have none). Pressing the chosen one again calls `onAgain` (the row
  * nudges the photo card's swipe cue: what waits or rests is the swipe). One choice is a line of plain text (nothing to
@@ -248,7 +249,7 @@ export function PlaceGoBar({ game, entry, api, plan }: { game: GameState; entry:
   </div>;
 }
 
-/** The expanded map's bar for 「ホテルに戻る」 (as PlaceGoBar): the chosen way home with its time and fare, and 「休む」. */
+/** The expanded map's bar for 「ホテル」 (as PlaceGoBar): the chosen way home with its time and fare, and 「休む」. */
 export function StayGoBar({ game, api, picked }: { game: GameState; api: TravelSelectionApi; picked: string | null }) {
   const cityId = game.currentCityId;
   const { options } = api.sleep;
@@ -259,7 +260,7 @@ export function StayGoBar({ game, api, picked }: { game: GameState; api: TravelS
     : atHotel ? sleepWayJa(game, way.route, true) : `${sleepWayJa(game, way.route, true)} 約${way.route.minutes}分 · ${formatMoneyForCity(cityId, way.route.cost)}`;
   return <div className="map-go-bar" data-armed={selected && api.armed ? "true" : undefined}>
     <p className="map-go-bar-text">
-      <span className="map-go-bar-name">ホテルに戻る</span>
+      <span className="map-go-bar-name">ホテル</span>
       <span className={`map-go-bar-detail${way ? "" : " is-unavailable"}`}>{detail}</span>
     </p>
     <button type="button" className="primary map-go-bar-go" data-testid="travel-sleep-go" data-mode={way?.route.mode}
@@ -284,13 +285,13 @@ export function sleepWayJa(game: GameState, route: SleepOption["route"], short =
 const usesAssistance = (plan: SleepOption["plan"]) => plan.ok && plan.usedAssistance;
 
 /**
- * 「ホテルに戻る」's card: 休む, today's ways home as chips with their time and fare, one always chosen (`picked`, else the
+ * 「ホテル」's card: 休む, today's ways home as chips with their time and fare, one always chosen (`picked`, else the
  * first that can be taken, the fastest: the card chosen afresh and each new day start there; CardOptions: one way is a
  * line, at the hotel 「ホテルに戻って休む」). A way that cannot be taken is greyed and cannot be chosen, each reason said once
  * under them. Going back is resting (the game has no going back without resting): a swipe up on its photo card rests by
  * the chosen way (user decision 2026-11-11), as does its 「休む」 (`quietGo`: in the row, for screen readers and keys only;
  * in the expanded map the bar at its foot: StayGoBar), through the shared selection's pressSleepRoute (its arming waits
- * out a double tap), and only while 「ホテルに戻る」 is the selection.
+ * out a double tap), and only while 「ホテル」 is the selection.
  */
 export function StayCard({ game, api, picked, onPick, onAgain, scope = "page", heading = true, quietGo = false, go = true }: {
   game: GameState;
@@ -317,7 +318,7 @@ export function StayCard({ game, api, picked, onPick, onAgain, scope = "page", h
   const chosenKey = way && sleepWayKey(way.route);
   const cost = (route: SleepOption["route"]) => `約${route.minutes}分 · ${formatMoneyForCity(cityId, route.cost)}`;
   return <section className="place-card" data-testid="stay-card" data-armed={selected && api.armed ? "true" : undefined} aria-labelledby={`${id}-name`}>
-    <CardName id={`${id}-name`} name="ホテルに戻る" heading={heading} />
+    <CardName id={`${id}-name`} name="ホテル" heading={heading} />
     <div className="place-card-event">
       <h3 className="place-card-event-title">休む</h3>
       <p className="place-card-hook">ホテルに戻って休み、翌日9:00に出発します。{game.tour?.status === "booked" && "明日の朝、予約したツアーが始まります。"}宿泊費は{formatMoneyForCity(cityId, travelSettings.lodgingCost)}、APは使いません。予算の不足分は補助されます。</p>
@@ -405,7 +406,7 @@ export function TourCard({ game, onBook, onCancel, heading = true }: {
   const id = useId();
   return <section className="place-card" data-testid="tour-card" aria-labelledby={`${id}-name`}>
     <CardName id={`${id}-name`} name="ツアー" heading={heading} />
-    <p className="place-card-hook">明日の朝9:00に宿を出る日帰りのツアーです。</p>
+    <p className="place-card-hook">明日の朝9:00にホテルを出る日帰りのツアーです。</p>
     <TravelTours game={game} onBook={onBook} onCancel={onCancel} />
   </section>;
 }

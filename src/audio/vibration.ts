@@ -12,9 +12,16 @@ import { useEffect } from "react";
  */
 export type VibrationKind = "item" | "clue" | "shake" | "tap" | "hit" | "success" | "fail";
 
-/** Each kind's pattern (milliseconds, or on-off-on): a short tap, never a long buzz. */
+/**
+ * The three strengths of a vibration (milliseconds; 2026-11-29: few patterns, as the design's numbers): light (a press,
+ * something received), medium (a contact), strong (a shake, a finish that went wrong). Never a long buzz.
+ */
+export const BUZZ = { light: 10, medium: 25, strong: 40 } as const;
+
+/** Each kind's pattern: one strength, or on-off-on (a good finish: a little double tap). */
 const PATTERNS: Readonly<Record<VibrationKind, number | readonly number[]>> = {
-  item: 15, clue: 10, shake: 40, tap: 10, hit: 25, success: [15, 40, 15], fail: 40,
+  item: BUZZ.light, clue: BUZZ.light, shake: BUZZ.strong, tap: BUZZ.light, hit: BUZZ.medium,
+  success: [BUZZ.light, BUZZ.strong, BUZZ.light], fail: BUZZ.strong,
 };
 
 export const vibrationPattern = (kind: VibrationKind): number | readonly number[] => PATTERNS[kind];

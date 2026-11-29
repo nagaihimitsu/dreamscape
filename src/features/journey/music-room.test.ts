@@ -124,7 +124,7 @@ describe("the music room", () => {
     expect(label({ kind: "battle", main: { battle: "ta_battle" } })).toBe("塔の問い");
     expect(label({ kind: "date", main: { date: "ta_date" } })).toBe("塔の上で");
     expect(label({ title: "鐘の話" })).toBe("鐘の話");
-    expect(label({ at: [{ hotel: "any" }] })).toBe("試験の街の宿で");
+    expect(label({ at: [{ hotel: "any" }] })).toBe("試験の街のホテルで");
     expect(label({ at: [{ depart: "ta_city" }] })).toBe("試験の街を発つ日");
     expect(label({ at: [{ arrive: "ta_city" }] })).toBe("試験の街に着いた日");
     expect(label({ at: [{ visit: "ta_tower" }] })).toBe("試験の塔で");
@@ -150,7 +150,7 @@ describe("the music room", () => {
       names, group: (item) => sceneGroup(item, sceneNames), isRead: (id) => isRead(id) || id === readLineId("ta_title", "鐘"),
     });
     expect(groups).toEqual([
-      { key: "at:試験の街の宿で", labelJa: "試験の街の宿で",
+      { key: "at:試験の街のホテルで", labelJa: "試験の街のホテルで",
         voices: [{ id: "ta_v1", textJa: "さくらの声" }, { id: "ta_v2", textJa: "二つめ" }, { id: "ta_v3", textJa: "三つめ" }] },
       { key: "ta_title", labelJa: "鐘の話", voices: [{ id: "ta_v9", textJa: "鐘" }] },
     ]);

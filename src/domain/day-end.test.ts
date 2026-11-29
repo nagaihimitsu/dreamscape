@@ -1,5 +1,5 @@
 // The day's end (21:00; docs/02 「一日の終わり」): dayEndRest picks the way home 「休む」 would take, getDayEnd the night actions
-// open (with none the game rests by itself; with some the night screen shows them and 「ホテルで休む」), and listPlayerActions
+// open (with none the game rests by itself; with some the night screen shows them and 「休む」), and listPlayerActions
 // offers the same. The rest is sleepAtHotel (the same action as 「休む」), and the same night never rests twice.
 import { afterEach, describe, expect, it, onTestFinished } from "vitest";
 import { getCityContent } from "../content";

@@ -492,12 +492,12 @@ export function monkeyCatchSkinFor(tuning: MonkeyTuning): CueTapSkin<MonkeyCatch
     }, [frames, still, params.thing, course]);
     return (
       <div className="mg-monkey-catch" data-art-wall={art.wall ? true : undefined} data-still={still || undefined}>
-        {art.wall && <img className="mg-monkey-catch-backdrop mg-photo" src={art.wall} alt="" draggable={false} />}
+        {art.wall && <img className="mg-monkey-catch-backdrop mg-photo" src={art.wall} alt="" />}
         <span className="mg-monkey-catch-wall"><span className="mg-monkey-catch-coping" /><span className="mg-monkey-catch-inlay" /></span>
         {course.ledge && <span className="mg-monkey-catch-ledge" ref={ledge} style={{ top: `${course.ledge.at.y + 2.4}%` }} />}
         <span className="mg-monkey-catch-monkey mg-play-object" data-grip={grip} data-react={react ?? undefined}>
           <span className="mg-monkey-catch-monkey-lean">
-            {art.monkey ? <img src={art.monkey} alt="" draggable={false} /> : <MonkeyFigure open={grip === "open"} />}
+            {art.monkey ? <img src={art.monkey} alt="" /> : <MonkeyFigure open={grip === "open"} />}
           </span>
         </span>
         <span className="mg-monkey-catch-ring" ref={ring} data-done={closed || undefined} />

@@ -268,7 +268,6 @@ export function ObservationViewer({
           className="observation-image"
           src={`${import.meta.env.BASE_URL}${asset.path}`}
           alt={asset.altJa}
-          draggable={false}
           style={{
             width: fitted.width * view.scale,
             height: fitted.height * view.scale,

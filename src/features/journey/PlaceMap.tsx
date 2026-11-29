@@ -1,3 +1,5 @@
+import { motionReduced } from "../../components/reduced-motion";
+import { PLACE_MARK } from "./place-marks";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type * as L from "leaflet";
 import { useLeaflet, type Leaflet } from "./leaflet";
@@ -25,12 +27,11 @@ type MarkerPress = (placeId: string, kind: PressKind) => void;
  * in the ink, ♥ a date in the markers' rose, ● anything else (the inn and such) muted. The legend shows the same.
  */
 export function markGlyphs(main: boolean, date: boolean): string {
-  if (!main && !date) return `<span class="travel-map-glyph is-other">●</span>`;
-  return `${main ? `<span class="travel-map-glyph is-main">◆</span>` : ""}${date ? `<span class="travel-map-glyph is-date">♥</span>` : ""}`;
+  if (!main && !date) return `<span class="travel-map-glyph is-other">${PLACE_MARK.other}</span>`;
+  return `${main ? `<span class="travel-map-glyph is-main">${PLACE_MARK.main}</span>` : ""}${date ? `<span class="travel-map-glyph is-date">${PLACE_MARK.date}</span>` : ""}`;
 }
 
 export const escapeHtml = (text: string) => text.replace(/[&<>"']/gu, (char) => `&#${char.charCodeAt(0)};`);
-export const reducedMotion = () => !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 /** The public OSM tiles every map uses, with their credit (shown on each map). */
 export const OSM_TILES = {
   url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
@@ -214,7 +215,7 @@ function LeafletMapCanvas({ L, game, events, places, selectedId, onMarker, onFoc
     const map = mapRef.current;
     const view = map && placed.current ? focusView(map, selectedId) : null;
     if (!map || !view) return;
-    const reduced = reducedMotion();
+    const reduced = motionReduced();
     if (reduced) map.setView(view.center, view.zoom, { animate: false });
     else map.flyTo(view.center, view.zoom, { duration: FOCUS_MS / 1000 });
     onFocusEndRef.current?.(performance.now() + (reduced ? 0 : FOCUS_MS));
@@ -231,9 +232,9 @@ function LeafletMapCanvas({ L, game, events, places, selectedId, onMarker, onFoc
 /** The map's legend: each mark named by its shape, never by its colour alone (UI redesign §3.5). */
 function MapLegend() {
   return <p className="travel-map-legend">
-    <span><span className="travel-map-glyph is-main" aria-hidden="true">◆</span> 観光</span>
-    <span><span className="travel-map-glyph is-date" aria-hidden="true">♥</span> デート</span>
-    <span><span className="travel-map-glyph is-other" aria-hidden="true">●</span> 滞在先など</span>
+    <span><span className="travel-map-glyph is-main" aria-hidden="true">{PLACE_MARK.main}</span> 観光</span>
+    <span><span className="travel-map-glyph is-date" aria-hidden="true">{PLACE_MARK.date}</span> デート</span>
+    <span><span className="travel-map-glyph is-other" aria-hidden="true">{PLACE_MARK.other}</span> ホテルなど</span>
     <span>輪つき 現在地</span>
     <span><span className="travel-map-legend-visited" aria-hidden="true">✓</span> 行った場所</span>
     <span><span className="travel-map-legend-disc" aria-hidden="true" /> 大きな丸 選んだ場所</span>

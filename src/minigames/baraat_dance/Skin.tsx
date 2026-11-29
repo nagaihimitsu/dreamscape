@@ -218,21 +218,21 @@ export function baraatSkinFor(game: BaraatGame, words: { hintJa: string; actionH
     return (
       <div className="mg-baraat-dance" data-art-street={art.street ? true : undefined} data-beat={beat || undefined} data-step={step}
         data-big={bigBeat || undefined} data-freeze={freeze || undefined} data-tangle={tangle ?? undefined} data-outcome={outcome ?? undefined}>
-        {art.street && <img className="mg-baraat-dance-backdrop mg-photo" src={art.street} alt="" draggable={false} />}
+        {art.street && <img className="mg-baraat-dance-backdrop mg-photo" src={art.street} alt="" />}
         <span className="mg-baraat-dance-lights" aria-hidden="true">
           {lights.map((light, index) => (
             <span key={index} style={{ left: `${light.x}%`, top: `${light.y}%`, width: light.size, height: light.size, "--mg-baraat-dance-twinkle": `${light.delay}ms` } as CSSProperties} />
           ))}
         </span>
         <span className="mg-baraat-dance-dancer mg-baraat-dance-kamla mg-play-object">
-          <span>{art.kamla ? <img src={art.kamla} alt="" draggable={false} /> : cast.person}</span>
+          <span>{art.kamla ? <img src={art.kamla} alt="" /> : cast.person}</span>
         </span>
         <span className="mg-baraat-dance-dancer mg-baraat-dance-heroine mg-play-object">
-          <span>{art.heroine ? <img src={art.heroine} alt="" draggable={false} /> : cast.heroine}</span>
+          <span>{art.heroine ? <img src={art.heroine} alt="" /> : cast.heroine}</span>
         </span>
         <span className="mg-baraat-dance-hands" data-hands={hands}><span><Hand /></span><span><Hand /></span></span>
         <span className="mg-baraat-dance-drummer mg-play-object" ref={drumFace}>
-          {art.drummer ? <img src={art.drummer} alt="" draggable={false} /> : <span className="mg-baraat-dance-drum"><span /></span>}
+          {art.drummer ? <img src={art.drummer} alt="" /> : <span className="mg-baraat-dance-drum"><span /></span>}
           {count !== null && <span className="mg-baraat-dance-count" key={count}>{count}</span>}
         </span>
         {grade && (

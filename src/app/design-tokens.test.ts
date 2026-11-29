@@ -252,6 +252,27 @@ const stateErrors = (css: string) =>
     return wrong;
   });
 
+/**
+ * The parts written one way (2026-11-29): a press's square in --ds-press-* (not 44, 48 or 56px written bare), the
+ * phone's edges in --ds-safe-* (env() is named once in styles.css), a pane's blur with its -webkit- twin, and words
+ * for screen readers hidden by styles.css's one rule (.sr-only), never a recipe of a part's own.
+ */
+const partErrors = (css: string, path: string) => {
+  const wrong: string[] = [];
+  for (const { property, value } of declarations(css.replace(KEYFRAMES, ""))) {
+    if (/^(?:min-|max-)?(?:width|height)$/.test(property) && /^(?:44|48|56)px$/.test(value)) wrong.push(`${property}: ${value} (a press's size: --ds-press-*)`);
+    if (path !== "src/app/styles.css" && /env\(safe-area-inset-/.test(value)) wrong.push(`${property}: ${value} (the phone's edges: --ds-safe-*)`);
+    if (path !== "src/app/styles.css" && property === "clip-path" && value === "inset(50%)") wrong.push(`${property}: ${value} (words for screen readers: .sr-only)`);
+    if (property === "clip" && /rect\(/.test(value)) wrong.push(`${property}: ${value} (words for screen readers: .sr-only)`);
+  }
+  for (const [, body] of css.matchAll(/\{([^{}]*)\}/g)) {
+    const plain = body.match(/(?<![-\w])backdrop-filter\s*:\s*([^;]+);/)?.[1].trim();
+    const webkit = body.match(/-webkit-backdrop-filter\s*:\s*([^;]+);/)?.[1].trim();
+    if (plain !== webkit) wrong.push(`backdrop-filter: ${plain ?? "(unset)"} / -webkit-backdrop-filter: ${webkit ?? "(unset)"} (the same, both)`);
+  }
+  return wrong;
+};
+
 /** The steps of a scale defined in styles.css: its custom properties with this prefix. */
 const stepsOf = (root: string, prefix: string) => [...new Set([...root.matchAll(new RegExp(`(${prefix}[\\w-]*)\\s*:`, "g"))].map(([, name]) => name))];
 
@@ -360,6 +381,29 @@ describe("the design's rules", () => {
     expect(wrong).toEqual([]);
   });
 
+  // One word, one mark, one way for each (2026-11-29; docs/14 「言葉の書き方」): the hotel and its 「休む」 and 「待機」, AP after
+  // its number, a right answer's ○ (✓ is done, found or chosen), a place's kinds in PLACE_MARK (◆ ♥ ●).
+  it("names each thing on the screen one way", () => {
+    const wrong = CODE.filter((path) => !/place-marks\.ts$/.test(path)).flatMap((path) => {
+      const text = readFileSync(new URL(`../../${path}`, import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
+      return [...text.matchAll(/滞在先|ホテルに戻る」|ホテルで休む|時間を進める|[`（(]AP (?:\$\{|\d)|✓ 正解|[◇♡◆♥]/g)].map(([words]) => `${path}: ${words}`);
+    });
+    expect(wrong).toEqual([]);
+  });
+
+  // The code asks whether motion is reduced through src/components/reduced-motion.ts (a part that follows the system's
+  // setting as it changes listens to its own query), and no picture says draggable (main.tsx keeps every picture still).
+  it("asks one way whether motion is reduced, and keeps every picture from being dragged in one place", () => {
+    const wrong = CODE.filter((path) => !/components\/reduced-motion\.ts$/.test(path)).flatMap((path) => {
+      const text = readFileSync(new URL(`../../${path}`, import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
+      const found: string[] = [];
+      if (text.includes("prefers-reduced-motion") && !/addEventListener\??\.?\("change"/.test(text)) found.push(`${path}: prefers-reduced-motion (motionReduced)`);
+      if (text.includes("draggable={false}")) found.push(`${path}: draggable={false} (main.tsx)`);
+      return found;
+    });
+    expect(wrong).toEqual([]);
+  });
+
   const defined = new Set([...read("src/app/styles.css").matchAll(/(--ds-[\w-]+)\s*:/g)].map(([, name]) => name));
 
   it("finds the stylesheets", () => expect(STYLESHEETS.length).toBeGreaterThan(50));
@@ -370,7 +414,7 @@ describe("the design's rules", () => {
       const wrong = typeErrors(css, path.startsWith("src/minigames/"));
       for (const [, name] of css.matchAll(/var\((--ds-[\w-]+)/g)) if (!defined.has(name)) wrong.push(`${name} (not defined in styles.css)`);
       wrong.push(...alphaErrors(css), ...mediaErrors(css));
-      if (!path.startsWith("src/minigames/")) wrong.push(...shadowErrors(css), ...greyErrors(css), ...motionErrors(css), ...sizeErrors(css), ...entranceErrors(css), ...stateErrors(css));
+      if (!path.startsWith("src/minigames/")) wrong.push(...shadowErrors(css), ...greyErrors(css), ...motionErrors(css), ...sizeErrors(css), ...entranceErrors(css), ...stateErrors(css), ...partErrors(css, path));
       expect(wrong).toEqual([]);
     });
   }

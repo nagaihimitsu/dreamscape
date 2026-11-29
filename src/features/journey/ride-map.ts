@@ -7,7 +7,7 @@ import type { GameState } from "../../domain/game";
 import { project, type LatLng } from "./map-focus";
 import { placeDisplayName } from "./travel-labels";
 
-/** A place of the ride: its map position and its name as the screens write it (the hotel is 「滞在先のホテル」). */
+/** A place of the ride: its map position and its name as the screens write it (the hotel is 「ホテル」). */
 export type RideStop = LatLng & { nameJa: string };
 export type RideRoute = { from: RideStop; to: RideStop };
 

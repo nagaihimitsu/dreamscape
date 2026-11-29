@@ -1,3 +1,4 @@
+import { systemMotionReduced } from "../../components/reduced-motion";
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type SyntheticEvent } from "react";
 import { createPortal } from "react-dom";
 import { playSe, playSound, preloadSound } from "../../audio/sound-effects";
@@ -51,7 +52,7 @@ type Ended = {
 };
 type Reaction = { key: number; kind: MiniGameReaction; lineJa?: string };
 
-const prefersLessMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+const prefersLessMotion = systemMotionReduced;
 const isPressKey = (event: KeyboardEvent) => event.key === " " || event.key === "Enter";
 
 /** The games played in this session (the page's life, never saved): their instruction card is one line from then on. */

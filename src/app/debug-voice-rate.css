@@ -25,7 +25,7 @@
 .debug-voice-rate-row input[type="range"] {
   width: 100%;
   min-width: 0;
-  height: 44px;
+  height: var(--ds-press-small);
   margin: 0;
   accent-color: var(--ds-dark-2);
 }

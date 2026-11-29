@@ -1,3 +1,4 @@
+import { TOUCH } from "./touch";
 /**
  * The second tap of a quick double tap is ignored (user decision for answers;
  * AGENTS.md 選択肢の誤タップ防止). The first tap changes the screen under the
@@ -12,7 +13,7 @@
  */
 
 /** The second tap of a double tap arrives within this time after the first. */
-export const DOUBLE_TAP_WINDOW_MS = 350;
+export const DOUBLE_TAP_WINDOW_MS = TOUCH.doubleTapMs;
 
 /** Whether a tap `elapsedMs` after a tap that changed the screen is that tap's second tap. */
 export function isSecondTap(elapsedMs: number): boolean {

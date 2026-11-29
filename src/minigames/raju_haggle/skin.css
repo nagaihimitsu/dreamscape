@@ -55,9 +55,9 @@
    over the hint above the buttons (on his legs), so his bubble, his face and the paper stay readable at the climax. The
    offset is the engine's controls (engine.css: padding, two lines of hint, the 64px or 56px buttons). On a field too
    short for his picture the skin does not call it. */
-.minigame-layer[data-game="raju_haggle"] > .minigame-react { top: auto; bottom: calc(140px + env(safe-area-inset-bottom, 0px)); }
+.minigame-layer[data-game="raju_haggle"] > .minigame-react { top: auto; bottom: calc(140px + var(--ds-safe-bottom)); }
 @media (max-height: 620px) {
-  .minigame-layer[data-game="raju_haggle"] > .minigame-react { bottom: calc(128px + env(safe-area-inset-bottom, 0px)); }
+  .minigame-layer[data-game="raju_haggle"] > .minigame-react { bottom: calc(128px + var(--ds-safe-bottom)); }
 }
 
 /* His words: a speech bubble over him, its tail down to his head; his face in it. */

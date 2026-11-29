@@ -14,7 +14,6 @@ export function ComicEffect({ effect, cueKey, reduceMotion = false }: {
         key={`${cueKey ?? ""}:${effect}`}
         src={`${import.meta.env.BASE_URL}${reactionMarkImage(effect)}`}
         alt=""
-        draggable={false}
         onError={(event) => { event.currentTarget.style.visibility = "hidden"; }}
       />
     </span>

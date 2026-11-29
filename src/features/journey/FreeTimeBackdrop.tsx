@@ -1,6 +1,6 @@
 import { getCityBackdropPath, getCityBackdropVideoPath } from "../../content/city-backdrop";
 import type { ConnectionHint } from "../../media/preload-queue";
-import { reducedMotion } from "./useCardGestures";
+import { motionReduced } from "../../components/reduced-motion";
 
 /**
  * The picture behind free time (UI redesign §3.4, §4; docs/02 「街歩きの画面」): the city's own artwork
@@ -16,7 +16,7 @@ import { reducedMotion } from "./useCardGestures";
 export function FreeTimeBackdrop({ cityId }: { cityId: string }) {
   const path = getCityBackdropPath(cityId);
   const video = path ? getCityBackdropVideoPath(cityId) : null;
-  const moving = video !== null && !reducedMotion() && !savesData();
+  const moving = video !== null && !motionReduced() && !savesData();
   const base = import.meta.env.BASE_URL;
   return <div className={`free-time-backdrop${path ? "" : " is-plain"}`} aria-hidden="true" data-testid="free-time-backdrop">
     {path && <img src={`${base}${path}`} alt="" decoding="async" fetchPriority="low" />}

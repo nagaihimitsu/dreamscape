@@ -1,3 +1,4 @@
+import { motionReduced } from "../../components/reduced-motion";
 import { useLayoutEffect, useRef, useState } from "react";
 import { MOTION } from "../../components/motion";
 import type { AskedQuestion } from "../../content/english-levels";
@@ -62,7 +63,7 @@ export function QuizChoices({ question, optionsJa, learning, reader, japaneseOnl
   useLayoutEffect(() => {
     if (!answerKey || !animateLeaving || gone === answerKey) return;
     const elements = leavingIds.flatMap((id) => rows.current.get(id) ?? []);
-    if (!elements.length || document.hidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    if (!elements.length || document.hidden || motionReduced() ||
       !elements.every((element) => typeof element.animate === "function")) {
       setGone(answerKey);
       return;

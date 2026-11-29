@@ -49,7 +49,7 @@
 dialog.modal.minigame-collection-stage {
   --modal-pad-top: 0;
   --modal-pad-inline: 0;
-  --scene-top: calc(56px + env(safe-area-inset-top, 0px));
+  --scene-top: calc(56px + var(--ds-safe-top));
   width: 100vw;
   max-width: 100vw;
   height: 100dvh;
@@ -68,21 +68,21 @@ dialog.modal.minigame-collection-stage {
   min-height: 0;
   margin: 0 auto;
 }
-.minigame-collection-scene:has(> .minigame-slot > .minigame-layer) { --scene-top: env(safe-area-inset-top, 0px); }
+.minigame-collection-scene:has(> .minigame-slot > .minigame-layer) { --scene-top: var(--ds-safe-top); }
 .minigame-collection-stage .minigame-collection-band {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   margin: 0;
-  padding-top: calc(6px + env(safe-area-inset-top, 0px));
+  padding-top: calc(6px + var(--ds-safe-top));
 }
 .minigame-collection-window {
   position: relative;
   z-index: 2;
   max-width: var(--ds-width-narrow);
   width: calc(100% - var(--ds-space-4));
-  margin: 0 auto calc(8px + env(safe-area-inset-bottom, 0px));
+  margin: 0 auto calc(8px + var(--ds-safe-bottom));
   padding: var(--ds-space-3);
   border: var(--ds-edge-thin) solid var(--ds-line);
   border-radius: var(--ds-radius-control);

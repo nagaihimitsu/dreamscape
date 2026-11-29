@@ -49,7 +49,7 @@ function momentLabelJa(at: SceneAt, cityId: string, names: SceneNames): string {
   if ("epilogue" in at) return `${names.city(at.epilogue)}のエピローグで`;
   if ("depart" in at) return `${names.city(at.depart)}を発つ日`;
   if ("arrive" in at) return `${names.city(at.arrive)}に着いた日`;
-  if ("hotel" in at) return `${names.city(cityId)}の宿で`;
+  if ("hotel" in at) return `${names.city(cityId)}のホテルで`;
   if ("trip" in at) return `${names.city(cityId)}の移動中に`;
   if ("ticket" in at) return `${names.place(cityId, at.ticket)}の窓口で`;
   if ("shop" in at) return `${names.city(cityId)}の店で`;

@@ -16,7 +16,7 @@
   -webkit-user-select: none;
   cursor: pointer;
 }
-.mg-engine-rhythm-tap .mg-rhythm-tap-controls { flex: none; padding: var(--ds-space-2) var(--ds-space-4) calc(16px + env(safe-area-inset-bottom, 0px)); }
+.mg-engine-rhythm-tap .mg-rhythm-tap-controls { flex: none; padding: var(--ds-space-2) var(--ds-space-4) calc(16px + var(--ds-safe-bottom)); }
 .mg-engine-rhythm-tap .mg-rhythm-tap-top { display: flex; align-items: center; justify-content: flex-end; gap: var(--ds-space-3); margin: 0 0 var(--ds-space-2); }
 .mg-engine-rhythm-tap .mg-rhythm-tap-top[data-stop] { min-height: var(--ds-press-small); }
 .mg-engine-rhythm-tap .mg-rhythm-tap-hint {

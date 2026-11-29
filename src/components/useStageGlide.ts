@@ -1,13 +1,10 @@
+import { motionReduced } from "./reduced-motion";
 import { useLayoutEffect, useRef, type RefObject } from "react";
 import { EASE, MOTION } from "./motion";
 
 /** How long someone takes to walk to a new place on the stage. */
 export const STAGE_GLIDE_MS = MOTION.slow;
 
-/** The game's 「演出を短縮する」 (the screen's `reduceMotion`) or the system's reduced motion. */
-export function motionReduced(reduceMotion: boolean): boolean {
-  return reduceMotion || (typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
-}
 
 type Box = { x: number; bottom: number; height: number };
 

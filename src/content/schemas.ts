@@ -21,7 +21,7 @@ export const dateSchema = z
     kind: z.enum(["normal", "special", "confession", "reassurance", "answer"]).default("normal"),
     chapterId: id,
     titleJa: text,
-    descriptionJa: text.default("ふたりで旅先を訪ねる。"),
+    descriptionJa: text.default("ふたりで旅先を訪ねます。"),
     /**
      * After the date (2026-11-19 user decision), like an episode's clear title and record: 前回までのあらすじ shows them
      * when this date was the thing finished last (save `recapDateId`). `{player_name}`・`{heroine_name}` take the names
@@ -242,7 +242,7 @@ export const presentationSchema = z
           }).strict().optional(),
           /**
            * Where the background is (optional, 2026-11-13): a place on a city map of the same journey (`placeId`; named as
-           * the screens name it, the hotel 「滞在先のホテル」) or a place not on the map (`placeJa`). While a story scene
+           * the screens name it, the hotel 「ホテル」) or a place not on the map (`placeJa`). While a story scene
            * shows the background, the header's place plate names it (src/features/journey/travel-labels.ts hudPlaceName).
            */
           placeId: id.optional(),

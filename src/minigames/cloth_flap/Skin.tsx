@@ -436,15 +436,15 @@ export function clothFlapSkinFor(tuning: ClothTuning): CueTapSkin<ClothFlapParam
       <div className="mg-cloth-flap" data-art-stairs={art.stairs ? true : undefined} data-art-wall={art.wall && !art.stairs ? true : undefined}
         data-still={still || undefined}>
         <span className="mg-cloth-flap-stage">
-          {art.stairs ? <img className="mg-cloth-flap-backdrop mg-photo" src={art.stairs} alt="" draggable={false} />
-            : art.wall && <img className="mg-cloth-flap-backdrop mg-photo" src={art.wall} alt="" draggable={false} />}
+          {art.stairs ? <img className="mg-cloth-flap-backdrop mg-photo" src={art.stairs} alt="" />
+            : art.wall && <img className="mg-cloth-flap-backdrop mg-photo" src={art.wall} alt="" />}
           <span className="mg-cloth-flap-far-wall"><span /><span /><span /></span>
           {!art.stairs && <DrawnStairs />}
           <StepMarks on={on} />
           <span className="mg-cloth-flap-walker" ref={walker} data-react={react ?? undefined} data-pose={react ? undefined : pose}
             style={{ left: `${first.foot.x}%`, top: `${first.foot.y}%` }}>
             <span className="mg-cloth-flap-walker-body mg-play-object" ref={body} data-turned={turned || undefined}>
-              {art.walker ? <img src={art.walker} alt="" draggable={false} /> : <WalkerFigure pose={shownPose} reach={reach && !react} />}
+              {art.walker ? <img src={art.walker} alt="" /> : <WalkerFigure pose={shownPose} reach={reach && !react} />}
             </span>
             {mark && <span className="mg-cloth-flap-bubble" data-tell={react ? undefined : pose}>{mark}</span>}
             {react === "scream" && <span className="mg-cloth-flap-shriek" data-turned={turned || undefined}>きゃっ！</span>}

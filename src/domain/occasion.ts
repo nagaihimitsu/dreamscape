@@ -473,7 +473,7 @@ export function planThen(state: Readonly<GameState>, then: SceneThen, sceneId: s
     if (reserve === "late") return { ok: false, reason: "今日はホテルへの帰路を含めると時間が足りません。" };
     // (Until it runs, the fare home of today stays kept back too: every save in between keeps it.)
     if (state.travelBudget - paying < Math.max(state.travel.returnReserve, reserve + money)) return { ok: false, reason: "エピローグでの支払いや帰りのための予算が足りません。" };
-    if (state.ap - payingAp < ap) return { ok: false, reason: `APが足りません（AP ${ap}）。` };
+    if (state.ap - payingAp < ap) return { ok: false, reason: `APが足りません（${ap} AP）。` };
     return { ok: true, plan: { epilogue: true, sceneId }, cost: 0 };
   }
   const from = state.travel.currentPlaceId;

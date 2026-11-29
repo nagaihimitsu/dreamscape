@@ -1,3 +1,4 @@
+import { motionReduced } from "../../components/reduced-motion";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { holdTaps } from "../../components/tap-hold";
@@ -25,7 +26,7 @@ const STARS: readonly (readonly [number, number, number])[] = [[26, 24, 1.2], [1
 
 /** The game's 「演出を短縮する」 or the system's reduced motion, read once when a night visual starts. */
 export function reducedMotionNow(reduceMotion: boolean): boolean {
-  return reduceMotion || (typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+  return motionReduced(reduceMotion);
 }
 
 /**
