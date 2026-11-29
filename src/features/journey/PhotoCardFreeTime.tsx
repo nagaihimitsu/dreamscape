@@ -152,7 +152,12 @@ export function PhotoCardFreeTime({
     const fromMap = mapWasOpen.current;
     mapWasOpen.current = false;
     const step = syncRow(cards, chosen, target, { fromMap });
-    if (step && "turn" in step) setPick(step.turn);
+    if (step && "turn" in step) {
+      // Turned to the card the map chose: what was picked there (the hotel's way home) stays, so the row departs as the
+      // map's bar showed (2026-11-30: it went back to the fastest way).
+      if (fromMap) setPickedOn(step.turn);
+      setPick(step.turn);
+    }
     else if (step) api.choose(step.select, { quiet: true });
   });
   // A travel or a rest chosen in the expanded map closes it first.
