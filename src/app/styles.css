@@ -1076,6 +1076,9 @@ footer span {
   justify-content: center;
   text-align: center;
   line-height: var(--ds-leading-body);
+  /* Two lines only at a <wbr> or a space (「消去せず／戻る」, not 「消去せず戻／る」 at 320 px); a word too long for the
+     button still breaks anywhere. */
+  word-break: keep-all;
   overflow-wrap: anywhere;
 }
 .modal .translation-setting {

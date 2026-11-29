@@ -136,7 +136,7 @@ export function OldDataCleanup({ storage, context, onClose }: { storage: KeyedSt
     </div>
     {confirming ? <div className="old-data-actions">
       <ModalAnswers
-        cancel={<button type="button" className="secondary" onClick={back}>消去せず戻る</button>}
+        cancel={<button type="button" className="secondary" onClick={back}>消去せず<wbr />戻る</button>}
         action={<ConfirmActionButton className="danger-button" disabled={working} onClick={() => void remove()}>消去する</ConfirmActionButton>} />
     </div> : items.length > 0 && <div className="old-data-actions">
       <div className="modal-answers">
