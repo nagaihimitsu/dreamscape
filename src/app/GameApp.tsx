@@ -673,7 +673,9 @@ export function GameApp({
               {offlineEntries && offline.entryShown && <p role="status" className="sr-only" data-testid="offline-title-status">{offlineTitleStatus(offline.offline, journeys)?.text}</p>}
               {offlineEntries && offlineTitleHint(offline.offline, offline.online, journeyId) && <p className="fine-print offline-hint">{offlineTitleHint(offline.offline, offline.online, journeyId)}</p>}
             </>}
-            saveSlots={saves && <SaveSlotList saves={saves} onChoose={saveLoad.requestSlotSwitch} />}
+            // The other slots' saves are read against the journey's content: on a slot without a save the list waits for it
+            // (before, a valid save read as unreadable, and the list reads them once).
+            saveSlots={saves && journeyReady && <SaveSlotList saves={saves} onChoose={saveLoad.requestSlotSwitch} />}
             start={{ action: waitingStart ? "disabled" : titleActions.start, waiting: !!waitingStart, player, heroine, onPlayer: setPlayer, onHeroine: setHeroine, playerRef: titleReading.ref,
               difficulty, onDifficulty: setDifficulty, journeyId, onBegin: begin, difficultyOpen: initialTitle?.difficultyOpen }}
             autoSave={displaySettings.value.autoSave} onCredits={() => setCreditsOpen(true)} />
