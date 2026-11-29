@@ -9,13 +9,13 @@ import { battleBackgroundId, battleChrome, getActiveBattleContent, getBattleOutc
 import { SceneChoices, type SceneChoiceView } from "../../components/SceneChoices";
 import { useEstablishingShot } from "../../components/useEstablishingShot";
 import { nameBandAt, speakerSpot } from "../../components/name-band";
-import { DIALOGUE_WINDOW_ATTRIBUTE, DialogueText } from "../../components/DialogueText";
+import { DIALOGUE_WINDOW_ATTRIBUTE} from "../../components/DialogueText";
 import { LineStage} from "../../components/LineStage";
 import { LineCards } from "../../components/LineCards";
 import { SceneTint} from "../../components/SceneAtmosphere";
 import { itemOutCard } from "../../components/ItemOut";
 import { sceneTimeTint } from "../journey/time-of-day";
-import { lineCues, lineSpeed, showsSpeakerPlate } from "../../components/line-staging";
+import { showsSpeakerPlate } from "../../components/line-staging";
 import { playSe } from "../../audio/sound-effects";
 import { DialogueWindowHide, DialogueWindowRestore, useDialogueWindow } from "../../components/DialogueWindowVisibility";
 import { useAutoAdvance } from "../../components/useAutoAdvance";
@@ -62,6 +62,7 @@ import { metWordKeys } from "../learning/met-words";
 import type { Learning } from "../learning/useLearning";
 import "./battle.css";
 import { SceneOverlays } from "../../components/SceneOverlays";
+import { SceneLine } from "../../components/SceneLine";
 
 interface Props {
   learning: Learning;
@@ -557,19 +558,8 @@ export function BattleScreen({
         ) : isDialogue && frame ? (
           <>
             <LineStage frame={frame} names={{ heroine: game.heroineName, player: game.playerName, enemy: battle.enemyNameJa }} compact={choosing}>
-              <DialogueText
-                key={game.revision}
-                ref={sceneTap.line}
-                text={frame.text}
-                delivery={frame.delivery}
-                voiceId={frame.voiceId}
-                seId={frame.seId}
-                cues={lineCues(frame, !!nameCut)}
-                voice={auto.voice}
-                speed={auto.fast ? 0 : lineSpeed(speed, frame)}
-                onReady={onReady}
-                onAdvance={advanceSafely}
-              />
+              <SceneLine revision={game.revision} frame={frame} lineRef={sceneTap.line} nameCut={!!nameCut} auto={auto} speed={speed}
+                onReady={onReady} onAdvance={advanceSafely} />
             </LineStage>
             {chrome.advance && <button
               className="next"
