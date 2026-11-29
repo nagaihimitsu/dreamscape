@@ -66,7 +66,7 @@
       "kind": "normal",
       "chapterId": "cairo",
       "titleJa": "スフィンクスが語る夜",
-      "descriptionJa": "（仮）シナリオの担当が書き直す。",
+      "descriptionJa": "夜の台地のふもとで、光がスフィンクスの顔を照らす。このショーの語り手は、スフィンクスだという。",
       "storyId": "places/eg_cairo_sound_and_light.eg_cairo_date_sound_and_light",
       "destinationId": "cairo_sound_and_light",
       "backgroundId": "eg_bg_cairo_sound_and_light",
@@ -108,6 +108,64 @@
       "backgroundId": "eg_bg_luxor_balloon",
       "choiceCount": 2,
       "effectCount": 2
+    },
+    {
+      "id": "eg_cairo_date_confession",
+      "kind": "confession",
+      "chapterId": "cairo",
+      "titleJa": "割れた石の続き",
+      "descriptionJa": "「帰る前に、もう一度だけ、ここに来たい」。彼女に誘われて、スフィンクスの見物の台へ。鞄から、あの絵はがきとペンが出てきた。",
+      "minRomanceStage": 1,
+      "minAffection": 0,
+      "storyId": "places/eg_cairo_giza_pyramids.eg_cairo_date_confession",
+      "rewardOnlyOnce": true,
+      "backgroundId": "eg_bg_cairo_great_sphinx",
+      "repeatable": false,
+      "needsDeferred": false,
+      "choiceCount": 2,
+      "effectCount": 1,
+      "validationContexts": [
+        {
+          "romanceStage": 1,
+          "confessionReady": false,
+          "confessionResult": "rejected"
+        },
+        {
+          "romanceStage": 2,
+          "confessionReady": false,
+          "confessionResult": "rejected"
+        },
+        {
+          "romanceStage": 2,
+          "confessionReady": false,
+          "confessionResult": "deferred"
+        },
+        {
+          "romanceStage": 3,
+          "confessionReady": true,
+          "confessionResult": "accepted"
+        },
+        {
+          "romanceStage": 3,
+          "confessionReady": false,
+          "confessionResult": "deferred"
+        },
+        {
+          "romanceStage": 3,
+          "confessionReady": false,
+          "confessionResult": "rejected"
+        },
+        {
+          "romanceStage": 4,
+          "confessionReady": false,
+          "confessionResult": "deferred"
+        },
+        {
+          "romanceStage": 4,
+          "confessionReady": true,
+          "confessionResult": "accepted"
+        }
+      ]
     }
   ]
 }

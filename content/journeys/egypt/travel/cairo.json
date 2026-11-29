@@ -12293,6 +12293,21 @@
       "titleJa": "スフィンクスが語る夜",
       "activityMinutes": 60,
       "admissionCost": 2240
+    },
+    {
+      "id": "eg_cairo_date_confession",
+      "cityId": "cairo",
+      "placeId": "cairo_great_sphinx",
+      "category": "date",
+      "titleJa": "割れた石の続き",
+      "activityMinutes": 45,
+      "admissionCost": 1400,
+      "startWindows": [
+        {
+          "start": 840,
+          "end": 960
+        }
+      ]
     }
   ]
 }

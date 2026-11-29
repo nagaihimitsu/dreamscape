@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "eg_cairo_cartouche",
+      "cityId": "cairo",
+      "nameJa": "名前のカルトゥーシュ",
+      "descriptionJa": "台地の下の町のパピルスの店で、シャイマーが二人の名前を一つずつ、輪の中に絵の字で描いてくれた。輪は、王の名を悪いものから守る印だったという。"
+    }
+  ],
+  "encounters": []
+}

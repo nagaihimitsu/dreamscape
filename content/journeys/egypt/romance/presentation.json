@@ -155,5 +155,11 @@
       "fallback": "neutral",
       "imageAssetId": "eg_img_luxor_balloon"
     }
+  },
+  "memories": {
+    "eg_cairo_date_sound_and_light_memory": {
+      "titleJa": "語らされるスフィンクス",
+      "descriptionJa": "夜の台地で、光に照らされたスフィンクスが三人の王の話を語った。誰かに語らせるより、自分の言葉で、と彼女は言った。"
+    }
   }
 }

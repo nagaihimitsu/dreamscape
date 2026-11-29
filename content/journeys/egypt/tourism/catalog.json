@@ -351,7 +351,8 @@
       "clueIds": [
         "eg_obs_cairo_great_sphinx_nose",
         "eg_obs_cairo_great_sphinx_erosion",
-        "eg_obs_cairo_great_sphinx_khafre_casing"
+        "eg_obs_cairo_great_sphinx_khafre_casing",
+        "eg_clue_cairo_stele_broken"
       ]
     },
     {
@@ -1148,6 +1149,26 @@
           "checkedAt": "2026-11-29",
           "claimType": "documented_fact",
           "claimJa": "王家の谷の入口の券売所には、その日に開いている墓と閉じている墓の掲示がある。普通の券でいくつかの墓に入れ、特別な墓は別の券が要る（要約で読んだ。誰でも書けるウィキ）。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_stele_broken",
+      "landmarkId": "cairo_great_sphinx",
+      "kind": "document",
+      "titleJa": "割れた後半",
+      "descriptionJa": "スフィンクスの前脚の間に立つ夢の碑文は、後半が割れて失われている。読めるのは、王子の夢に現れた神の言葉の途中まで。――見物の台で、ガイドのダリアに聞いた。",
+      "factId": "eg_fact_cairo_stele_broken",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Dream Stele",
+          "url": "https://en.wikipedia.org/wiki/Dream_Stele",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "トトメス4世が前脚の間に立てた夢の碑文の石板。碑文の後半は割れて失われている（記事の本文による。文化の調査 S01）。"
         }
       ]
     }

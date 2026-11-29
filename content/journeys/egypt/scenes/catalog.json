@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "scenes": [
+    {
+      "id": "eg_cairo_sphinx_papyrus",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Papyrus",
+          "url": "https://en.wikipedia.org/wiki/Papyrus",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "パピルスは安い紙に替わって使われなくなり、1700年代の終わりにはエジプトで作られなくなっていた。観光の店で売る今の作り方は、1962年にエジプトの技師ハッサン・ラガブが、1872年にフランスから持ち帰られた株で作り直したもの。作り方は、茎の芯を細く切って並べ、直角にもう一層並べ、湿っているうちに叩いて一枚にし、押して乾かし、磨く（文化の調査 S52。WebFetch の要約で読んだ）。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Cartouche",
+          "url": "https://en.wikipedia.org/wiki/Cartouche",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カルトゥーシュは王の名を囲む輪で、悪いものから守る意味があった。フランス兵が、鉄砲の紙の薬莢（カルトゥーシュ）に形が似ていると名付けた（文化の調査 S55。WebFetch の要約で読んだ）。"
+        }
+      ]
+    }
+  ]
+}

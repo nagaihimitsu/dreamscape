@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "flags": [
+    {
+      "id": "eg_cairo_her_invitation",
+      "noteJa": "カイロのフィナーレの結果の後、彼女が「帰る前に、もう一度だけ、ここに来たい。わたしから誘ってもいい？」と言った（いつも立つ。告白のデートの冒頭の言い方を変えるだけで、地図に出る条件には書かない）"
+    },
+    {
+      "id": "eg_cairo_wrote_stele",
+      "noteJa": "告白のデートで、彼女が夢の碑文の絵はがきの割れた後半に、自分の言葉を書いた（返事にかかわらず立つ。エピローグと絵はがきの持ち物の行が読む）"
+    },
+    {
+      "id": "eg_cairo_declined_perfume",
+      "noteJa": "ハーン・ハリーリで、香油の小瓶を彼女が「いまはいいです」と断った（単位4が立てる。告白のデートが、香油を持っているかの代わりに読む）"
+    },
+    {
+      "id": "eg_cairo_scarf_self",
+      "noteJa": "イスラーム地区で、スカーフを彼女が自分で巻くと決めた（単位4が立てる。告白のデートとエピローグで一言）"
+    },
+    {
+      "id": "eg_luxor_scarab_walked",
+      "noteJa": "カルナックで、彼女が自分で決めてスカラベの像のまわりを七回歩いた（単位7が立てる。告白のデートで一言）"
+    }
+  ],
+  "people": [
+    {
+      "id": "eg_dalia",
+      "cityId": "cairo",
+      "nameJa": "ダリア",
+      "callJa": "ガイド",
+      "titleJa": "ギザの台地のガイド",
+      "descriptionJa": "大スフィンクスの見物の台で、団体に三分の説明をしていたガイド。台本にない質問に、一文だけ自分の言葉を足した。"
+    },
+    {
+      "id": "eg_fathi",
+      "cityId": "cairo",
+      "nameJa": "ファトヒ",
+      "callJa": "無線の声",
+      "titleJa": "ダリアの会社の上司",
+      "descriptionJa": "ダリアの会社の上司。団体を時間どおりに回すことと、案内の長さを気にしている。"
+    },
+    {
+      "id": "eg_shaimaa",
+      "cityId": "cairo",
+      "nameJa": "シャイマー",
+      "callJa": "店の女性",
+      "titleJa": "パピルスの店の職人",
+      "descriptionJa": "台地の下の町のパピルスの店で、茎を切って紙を作っていた職人。店主には「古代と同じ紙」と言えと言われている。"
+    },
+    {
+      "id": "eg_cairo_tour_guest",
+      "cityId": "cairo",
+      "nameJa": "団体の客"
+    },
+    {
+      "id": "eg_cairo_papyrus_owner",
+      "cityId": "cairo",
+      "nameJa": "店主"
+    }
+  ]
+}
