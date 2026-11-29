@@ -24,7 +24,6 @@ import destinationData from "./generated/content/romance/date_destinations.json"
 import { type dateDestinationsSchema } from "./date-destinations";
 import effectData from "./generated/content/romance/effect_catalog.json";
 import responseProfileData from "./generated/content/romance/response_profiles.json";
-import balanceData from "./generated/content/romance/balance.json";
 import presentationData from "./generated/content/romance/presentation.json";
 import dialogueExpressionData from "./generated/content/presentation/dialogue-expressions.json";
 import dialogueReactionData from "./generated/content/presentation/dialogue-reactions.json";
@@ -45,7 +44,6 @@ import {
   type battleCatalogSchema,
   type QuizDefinition,
   type progressionSchema,
-  type balanceSchema,
   type citySchema,
   type dateCatalogSchema,
   type effectCatalogSchema,
@@ -162,7 +160,7 @@ export const dates = (dateData as unknown as z.output<typeof dateCatalogSchema>)
 export const dateDestinations = trusted<typeof dateDestinationsSchema>(destinationData).destinations;
 export const effects = trusted<typeof effectCatalogSchema>(effectData).effects;
 export const responseProfiles = trusted<typeof responseProfileCatalogSchema>(responseProfileData).profiles;
-export const balance = trusted<typeof balanceSchema>(balanceData);
+export { balance } from "./balance";
 export const presentation = trusted<typeof presentationSchema>(presentationData);
 export const dialogueReactions = trusted<typeof dialogueReactionCatalogSchema>(dialogueReactionData);
 export const dialogueExpressions = trusted<typeof dialogueExpressionCatalogSchema>(dialogueExpressionData);

@@ -1,7 +1,7 @@
 import {
   ECONOMY_LEVELS, ENGLISH_CHOICES, economyLevelLabel, englishLevelLabel,
   type Difficulty, type EconomyLevel, type EnglishChoice,
-} from "../../domain/difficulty";
+} from "../../domain/difficulty-levels";
 
 /**
  * The difficulty of a new journey at its title (2026-11-19 user decision): the English of the quizzes and how tight money
@@ -9,8 +9,12 @@ import {
  * says under it what its level does (romance/balance.json `difficulty`; a journey's own words for a level of money, its
  * manifest `economyLevels`).
  */
-export function DifficultyFields({ value, onChange, journeyId }: { value: Difficulty; onChange: (value: Difficulty) => void; journeyId: string }) {
-  return <details className="difficulty-fields">
+export function DifficultyFields({ value, onChange, journeyId, initialOpen }: {
+  value: Difficulty; onChange: (value: Difficulty) => void; journeyId: string;
+  /** Opened at first (the title shown before the game, EarlyTitle.tsx, left it open). */
+  initialOpen?: boolean;
+}) {
+  return <details className="difficulty-fields" open={initialOpen || undefined}>
     <summary>
       難易度：英語 {englishLevelLabel(value.english).labelJa}・お金 {economyLevelLabel(value.economy).labelJa}
     </summary>

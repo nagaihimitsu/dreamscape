@@ -1,5 +1,5 @@
 import type { Ref } from "react";
-import { balance } from "../../content";
+import { balance } from "../../content/balance";
 
 /**
  * The name fields of a journey's title (and of a preparing journey's form): the
