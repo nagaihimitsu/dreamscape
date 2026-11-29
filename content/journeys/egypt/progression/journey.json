@@ -21,9 +21,9 @@
       "requiredEpisodeIds": [],
       "battleId": "eg_cairo_main_gem_battle",
       "titleJa": "消す手、残す手",
-      "descriptionJa": "（仮）シナリオの担当が書き直す。",
+      "descriptionJa": "大エジプト博物館の大階段で、手の絵ばかりの手帳を拾う。落とし主は、昔の修理の跡を消すか決められない修復家だった。",
       "clearTitleJa": "消す手、残す手",
-      "clearDescriptionJa": "（仮）シナリオの担当が書き直す。"
+      "clearDescriptionJa": "修復家のヤヒヤは、跡を消す前に、誰の手だったかを書き残すと決めた。怖いまま、やるという。"
     },
     {
       "id": "eg_cairo_main_saqqara",
@@ -162,6 +162,13 @@
       "titleJa": "井戸に映らなかった顔",
       "descriptionJa": "らせんの塔の下で、婚約したばかりの女性が、隣の家の井戸の言い伝えにこだわっている。",
       "actionLabelJa": "イブン・トゥールーンへ行く"
+    },
+    {
+      "battleId": "eg_cairo_special_b_egyptian_museum",
+      "requiredEpisodeIds": [],
+      "titleJa": "呪いの最終章",
+      "descriptionJa": "タハリールの博物館の前庭で、作家のエドマンドが、呪いの本の最終章の証拠を確かめてくれと言う。",
+      "actionLabelJa": "エジプト考古学博物館へ行く"
     }
   ]
 }

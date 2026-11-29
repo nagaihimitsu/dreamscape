@@ -359,7 +359,7 @@
       "cityId": "cairo",
       "nameJa": "大エジプト博物館",
       "nameEn": "Grand Egyptian Museum",
-      "descriptionJa": "（仮）大エジプト博物館を訪ねる。",
+      "descriptionJa": "ギザのピラミッドの近くの大きな博物館。大階段で、手の絵ばかりの手帳を落とした修復家に会う。",
       "imageAssetId": "eg_img_cairo_gem",
       "guideStoryId": "places/eg_cairo_gem.eg_cairo_gem_guide",
       "battleId": "eg_cairo_main_gem_battle",
@@ -489,6 +489,24 @@
         "eg_obs_luxor_valley_of_kings_tombs",
         "eg_obs_luxor_valley_of_kings_cliffs",
         "eg_obs_luxor_valley_of_kings_entrance"
+      ]
+    },
+    {
+      "id": "cairo_egyptian_museum",
+      "cityId": "cairo",
+      "nameJa": "エジプト考古学博物館",
+      "nameEn": "Egyptian Museum (Tahrir)",
+      "descriptionJa": "タハリール広場の赤い博物館。前庭のマリエットの墓の前で、呪いの本を書く作家が最終章を広げている。",
+      "imageAssetId": "eg_img_cairo_egyptian_museum",
+      "guideStoryId": "places/eg_cairo_egyptian_museum.eg_cairo_egyptian_museum_guide",
+      "battleId": "eg_cairo_special_b_egyptian_museum",
+      "observation": false,
+      "clueIds": [
+        "eg_clue_cairo_museum_no_curse_text",
+        "eg_clue_cairo_museum_corelli_letter",
+        "eg_clue_cairo_museum_canary",
+        "eg_clue_cairo_museum_saqqara_curse",
+        "eg_clue_cairo_museum_mariette_grave"
       ]
     }
   ],
@@ -1276,6 +1294,126 @@
           "checkedAt": "2026-11-29",
           "claimType": "documented_fact",
           "claimJa": "王家の谷の入口の券売所には、その日に開いている墓と閉じている墓の掲示がある。普通の券でいくつかの墓に入れ、特別な墓は別の券が要る（要約で読んだ。誰でも書けるウィキ）。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_museum_no_curse_text",
+      "landmarkId": "cairo_egyptian_museum",
+      "kind": "document",
+      "titleJa": "墓を掘った人の言葉",
+      "descriptionJa": "ツタンカーメンの墓の中に、呪いの文は彫られていなかった。墓を掘ったカーターは、呪いの話を「たわごと（tommy-rot）」と呼び、エジプト学者の気持ちは恐れではなく、敬意と畏れだと言った。",
+      "factId": "eg_fact_cairo_museum_no_curse_text",
+      "relatedQuestionIds": [
+        "eg_cairo_egyptian_museum_tommy_rot"
+      ],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Curse of the pharaohs",
+          "url": "https://en.wikipedia.org/wiki/Curse_of_the_pharaohs",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "よく誤解されるが、ファラオの墓に彫られた呪いの文は見つかっていない（「Despite popular misconceptions, no curse was found inscribed in the Pharaoh's tomb.」）。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Howard Carter",
+          "url": "https://en.wikipedia.org/wiki/Howard_Carter",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カーターは呪いの話を「tommy-rot」として退け、「the sentiment of the Egyptologist ... is not one of fear, but of respect and awe」と述べた。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_museum_corelli_letter",
+      "landmarkId": "cairo_egyptian_museum",
+      "kind": "document",
+      "titleJa": "雑誌の切り抜き",
+      "descriptionJa": "卿が亡くなる2週間前、作家マリー・コレッリが、封じられた墓に入る者には「恐ろしい罰」があるとする古い本を引いた手紙を、ニューヨークの雑誌に載せた。",
+      "factId": "eg_fact_cairo_museum_corelli_letter",
+      "relatedQuestionIds": [
+        "eg_cairo_egyptian_museum_corelli_letter"
+      ],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Curse of the pharaohs",
+          "url": "https://en.wikipedia.org/wiki/Curse_of_the_pharaohs",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カーナーヴォン卿が亡くなる2週間前、マリー・コレッリが『New York World』に手紙を載せ、封じた墓に入る者に「dire punishment」があるとする本を引いた。騒ぎが広がり、王の墓で呪いが見つかったという報道が出たが、事実ではなかった。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_museum_canary",
+      "landmarkId": "cairo_egyptian_museum",
+      "kind": "document",
+      "titleJa": "カナリアの噂",
+      "descriptionJa": "カーターの家の鳥かごで、カナリアがコブラにやられた。王の額の飾りと同じコブラだと噂になった（1922年12月22日のニューヨーク・タイムズが伝えた話）。",
+      "factId": "eg_fact_cairo_museum_canary",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Curse of the pharaohs",
+          "url": "https://en.wikipedia.org/wiki/Curse_of_the_pharaohs",
+          "checkedAt": "2026-11-29",
+          "claimType": "legend",
+          "claimJa": "カーターの家の鳥かごのカナリアが、王の額の飾りと同じコブラに食べられたという話が地元の噂を呼んだ（ブレステッドの話。1922年12月22日のニューヨーク・タイムズに載った）。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_museum_saqqara_curse",
+      "landmarkId": "cairo_egyptian_museum",
+      "kind": "document",
+      "titleJa": "古い墓の呪いの文",
+      "descriptionJa": "本物の墓の呪いの文は、ごくまれにある。古王国時代の私人の墓（サッカラのケンティカ・イケヒの墓など）にあり、墓を守る神官に向けたものらしい。",
+      "factId": "eg_fact_cairo_museum_saqqara_curse",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Curse of the pharaohs",
+          "url": "https://en.wikipedia.org/wiki/Curse_of_the_pharaohs",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "墓の呪いの文は古王国時代の私人の墓（サッカラのケンティカ・イケヒの墓など）にまれに見られる。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Curse of the pharaohs",
+          "url": "https://en.wikipedia.org/wiki/Curse_of_the_pharaohs",
+          "checkedAt": "2026-11-29",
+          "claimType": "interpretation",
+          "claimJa": "その呪いの文は、墓を守る神官に向けたものと考えられている。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_museum_mariette_grave",
+      "landmarkId": "cairo_egyptian_museum",
+      "kind": "document",
+      "titleJa": "前庭の墓",
+      "descriptionJa": "博物館の前庭に、博物館のもとを作ったフランス人マリエットの墓がある。生涯をかけて集めた品々のそばに葬られることを望み、1902年に博物館が今の場所へ移ったとき、墓も庭へ移された。",
+      "factId": "eg_fact_cairo_museum_mariette_grave",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Egyptian Museum",
+          "url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "1902年に移転が終わり、マリエットの墓は「in accordance with his wish to be buried among the artifacts he had spent much of his life collecting」博物館の庭へ移された。"
         }
       ]
     }

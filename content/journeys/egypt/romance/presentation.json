@@ -155,5 +155,11 @@
       "fallback": "neutral",
       "imageAssetId": "eg_img_luxor_balloon"
     }
+  },
+  "memories": {
+    "eg_cairo_date_nmec_memory": {
+      "titleJa": "パスポールの王",
+      "descriptionJa": "王のミイラの部屋で、声を落とした。三千年たっても、引っ越しは書類だった。"
+    }
   }
 }
