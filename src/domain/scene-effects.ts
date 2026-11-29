@@ -1,4 +1,3 @@
-import { encounters } from "../content/encounters";
 import { getOutfit, responseProfiles, scenes } from "../content";
 import { INSERTED_KINDS, type SceneDone, type SceneEntry, type SceneOption } from "../content/scene-schemas";
 import { responseProfileSchema } from "../content/schemas";

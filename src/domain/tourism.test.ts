@@ -1,9 +1,7 @@
 import { seedCurrentFreeTime } from "../../tests/fixtures/current-game";
 import { describe, expect, it } from "vitest";
 import { finalizeBattleProgress } from "./chapter";
-import {
-  battles,
-  landmarks,
+import { landmarks,
   tourismClues,
 } from "../content";
 import {

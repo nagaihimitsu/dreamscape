@@ -11,7 +11,6 @@
 import { describe, expect, it } from "vitest";
 import { battles, dates, episodes, getCityContent, journeyConfig } from "../../../src/content";
 import { newJourney, relationshipAt, withRelationship } from "../../../src/dev/scenario-builders";
-import { readGuide } from "../../fixtures/read-guide";
 import { advanceBattle, answerBattle, getActiveBattleContent, getReasoningContext, selectReasoningClue, submitBattleEvidence } from "../../../src/domain/battle";
 import { leaveBattleResult } from "../../../src/domain/chapter";
 import {

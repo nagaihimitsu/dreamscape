@@ -12,7 +12,7 @@ import { battleCatalogSchema, battleSchema, quizSchema } from "./schemas";
 import { journeySchema } from "./journey-schemas";
 import { splitStoryAddress } from "./story-address";
 import { tourismCatalogSchema } from "./tourism-schemas";
-import { balance, getCities } from ".";
+import { getCities } from ".";
 // Read-only data comes from the generated mirror; fixture edits use changeCatalogEntry.
 import journeyData from "./generated/content/progression/journey.json";
 import battleData from "./generated/content/battles/catalog.json";

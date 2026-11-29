@@ -1,6 +1,6 @@
 import { ignoreRepeat } from "../../components/press-keys";
 import { PLACE_MARK } from "./place-marks";
-import { forwardRef, useId, useImperativeHandle, useRef, useState, type KeyboardEvent } from "react";
+import { forwardRef, useId, useImperativeHandle, useRef, useState} from "react";
 import { getCityContent } from "../../content";
 import { formatMoneyForCity } from "../../content/currency";
 import { transportLabel } from "../../content/transport";

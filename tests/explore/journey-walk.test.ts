@@ -34,7 +34,7 @@ import { usableMoney } from "../../src/domain/reservations";
 import { momentQuizBattle } from "../../src/content/scene-schemas";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { afterAll, describe, expect, it } from "vitest";
-import { balance, battles, cityContents, dates, episodes, getCityContent, getTour, journeyConfig, landmarks, scenes, tourismClues, tours } from "../../src/content";
+import { battles, cityContents, dates, episodes, getCityContent, getTour, journeyConfig, landmarks, scenes, tourismClues, tours } from "../../src/content";
 import { isTourOnlyPlace } from "../../src/content/travel-schemas";
 import { bookTour, cancelTourBooking } from "../../src/domain/tour";
 import { spendableMoney } from "../../src/domain/conditions";
