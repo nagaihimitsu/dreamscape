@@ -85,7 +85,7 @@
 - 画面：`src/components/LivePortrait.tsx`。`CharacterPortrait` が衣装・ポーズの `avatar` を見て、静止画の上にキャンバスを重ね、動き始めたら静止画を隠します。表情は `setFace`、口は話している人（`focus` が `speaking`）だけが台詞の声の大きさ（`src/components/useVoice.ts` の `lineVoiceLevel`。声は聞こえない分かれ道で解析器にも流す）に合わせて動きます。
 - 動かさないとき：「演出を短縮する」・端末の動きを減らす設定・WebGL がない・読み込めない。表情の静止画が出ます。顔の丸枠（`CharacterFace`）とミニゲームの全身（`CharacterFigure`）は静止画のまま。
 - 声のない台詞では口は動きません（声に合わせる形のため）。
-- 確かめたこと：`content:build`、型の確認、`src/content/character-assets.test.ts`、本番ビルド（`dist:check`：ライセンスの一覧に mesh-avatar、タイトル画面で読まない）、開発サーバーの `?character-preview` で動く立ち絵が静止画と同じ位置・大きさに出ること。実機のスマホでの滑らかさ・電池と、声に合わせた口は未確認。
+- 確かめたこと：`content:build`、型の確認、本番ビルド（`dist:check`：ライセンスの一覧に mesh-avatar、タイトル画面で読まない）、開発サーバーの `?character-preview` で動く立ち絵が静止画と同じ位置・大きさに出ること。実機のスマホでの滑らかさ・電池と、声に合わせた口は未確認。
 
 ### 口を閉じた絵の表情の口（2026-11-19、ユーザーの報告）
 
