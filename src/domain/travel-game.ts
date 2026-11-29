@@ -106,7 +106,7 @@ export function getTravelSleepOptions(state: GameState) {
 export const reasonJa: Record<string, string> = {
   invalid: "旅行の状態を確認できません。", closed: "到着する時間には、この出来事を始められません。",
   closed_day: "今日は休館日です。",
-  time: "今日はホテルへの帰路を含めると時間が足りません。", budget: "移動や帰りのための予算が足りません。",
+  time: "今日はホテルへの帰路を含めると時間が足りません。", budget: "移動や帰りのための旅行予算が足りません。",
   route: "この移動経路はまだ利用できません。",
 };
 /**
@@ -147,7 +147,7 @@ export function getTravelEventAvailability(state: GameState, eventId: string, mo
     if (plan.ok && plan.remainingBudget - returnRoute.cost < payments.money) { blocked.push({ returnRoute, key: "budget", text: reasonJa.budget }); continue; }
     if (plan.ok) return { available: true, reason: "", plan: { ...plan, returnReserve: returnRoute.cost } };
     blocked.push({ returnRoute, key: plan.reason, text: plan.reason === "budget" && (event.admissionCost ?? 0) > 0
-      ? "移動・入場や帰りのための予算が足りません。"
+      ? "移動・入場や帰りのための旅行予算が足りません。"
       : reasonText(plan.reason) });
   }
   // When the ways fail for different reasons, money stays a way's reason only where money alone keeps it back: a way
@@ -170,7 +170,7 @@ type BlockedWay = { returnRoute: HomeRoute; key: string; text: string };
 function blockedWaysReasonJa(blocked: readonly BlockedWay[]): string {
   const kinds = new Set(blocked.map((way) => way.key));
   if (kinds.size === 2 && kinds.has("time") && kinds.has("budget"))
-    return "今日はホテルへの帰路を含めると時間が足りません（速い乗り物で帰るには予算が足りません）。";
+    return "今日はホテルへの帰路を含めると時間が足りません（速い乗り物で帰るには旅行予算が足りません）。";
   // Each kind once, in the order the ways were tried, in the words of its last way.
   return [...new Map(blocked.map((way) => [way.key, way.text])).values()].join("") || reasonJa.route;
 }
