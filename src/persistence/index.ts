@@ -186,6 +186,20 @@ export function keepJourneyMemory(storage: StorageLike, finished: GameState, exp
   }
 }
 
+/**
+ * Put back the 旅の思い出 that keepJourneyMemory replaced (`expectedRaw`: the one it replaced, null for none) while it is
+ * still the one kept (`finished`): 「もう一度この旅を」 whose new journey could not be written leaves the slot as it was
+ * (2026-11-30: the memory was the finished journey already, the save still the finished one). Failures are ignored (the
+ * notice says the start failed).
+ */
+export function restoreJourneyMemory(storage: StorageLike & { removeItem(key: string): void }, finished: GameState, expectedRaw: string | null): void {
+  try {
+    if (storage.getItem(MEMORY_KEY) !== serialize(finished)) return;
+    if (expectedRaw === null) storage.removeItem(MEMORY_KEY);
+    else storage.setItem(MEMORY_KEY, expectedRaw);
+  } catch { /* the start's notice stands */ }
+}
+
 /** Write only while the observed slot still contains the expected snapshot. */
 export function writeIfUnchanged(storage: StorageLike, key: string, expected: string | null, next: string): boolean {
   if (storage.getItem(key) !== expected) return false;

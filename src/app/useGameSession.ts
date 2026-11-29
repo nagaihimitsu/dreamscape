@@ -5,7 +5,7 @@ import { openOccasion } from "../domain/occasion";
 import { recordAlbumPhoto } from "../domain/album";
 import { recordGlossaryTerms } from "../domain/glossary";
 import { applyPlayerAction } from "../domain/player-action";
-import { deleteSaveData, keepJourneyMemory, loadGame, replaceWithNewJourney, saveGame, type StorageLike } from "../persistence";
+import { deleteSaveData, keepJourneyMemory, loadGame, replaceWithNewJourney, restoreJourneyMemory, saveGame, type StorageLike } from "../persistence";
 import { isJourneyComplete } from "../domain/city-travel";
 import { carryOver } from "../domain/carry-over";
 import { checkDeleteRequest, type DeleteSnapshot } from "./save-deletion";
@@ -147,7 +147,12 @@ export function useGameSession(storage: GameStorage, autoSave: boolean, onCommit
     const kept = keepJourneyMemory(storage, finished, expectedMemory);
     if (!kept.ok) { setNotice(kept.message); return false; }
     const written = replaceWithNewJourney(storage, next, savedGameRef.current);
-    if (!written.ok) { setNotice(written.message); return false; }
+    if (!written.ok) {
+      // The memory goes back as it was: the finished journey is still the save, and may be kept again (2026-11-30).
+      restoreJourneyMemory(storage, finished, expectedMemory);
+      setNotice(written.message);
+      return false;
+    }
     savedGameRef.current = next;
     protectedOriginalRef.current = null;
     copiedGameRef.current = null;
