@@ -98,6 +98,7 @@ import { SaveSlotList } from "../features/journey/SaveSlots";
 import { SettingsDialog } from "./SettingsDialog";
 import { AgainDialog, ConfirmDialog, DepartureDialog } from "./ConfirmDialogs";
 import { TitleScreen } from "./TitleScreen";
+import type { TitleDraft } from "./EarlyTitle";
 import { screenOnShow, storySceneChanged, storySceneOnScreen } from "./story-scene-change";
 import { focusSceneHeading } from "../components/scene-focus";
 import { holdTaps } from "../components/tap-hold";
@@ -160,6 +161,7 @@ export function GameApp({
   oldDataStorage,
   saves,
   journeyReady = true,
+  initialTitle,
 }: AppProps & { journeyId?: string; onSwitchJourney?: (id: string) => void; selectorFocus?: SelectorFocus; oldDataStorage?: KeyedStorage;
   /** The journey's save slots (save-slots.ts); absent in Debug, which plays isolated storage. */
   saves?: SaveSlots;
@@ -167,7 +169,9 @@ export function GameApp({
    * Whether the journey's content (its part, src/content/index.ts) is in. A slot without a save shows its title before it
    * (JourneyContentGate): a journey started meanwhile begins once it is in.
    */
-  journeyReady?: boolean }) {
+  journeyReady?: boolean;
+  /** What the title shown before the game (EarlyTitle.tsx) had: its fields, and a press it leaves to the game. */
+  initialTitle?: TitleDraft }) {
   // Only Debug (src/dev/DebugMode.tsx) passes `debug`, on the dev server and, with Debug mode on, in production.
   const isDebug = debug;
   const displaySettings = usePresentationSettings(storage);
@@ -327,19 +331,19 @@ export function GameApp({
   const speed = displaySettings.value.dialogueSpeed;
   const setSpeed = (next: number) => displaySettings.update({ dialogueSpeed: next });
   // The title starts with empty fields (the default names are their placeholders); 設定 fills in the current names.
-  const [player, setPlayer] = useState(game?.playerName ?? "");
-  const [heroine, setHeroine] = useState(game?.heroineName ?? "");
+  const [player, setPlayer] = useState(initialTitle?.player ?? game?.playerName ?? "");
+  const [heroine, setHeroine] = useState(initialTitle?.heroine ?? game?.heroineName ?? "");
   // The title's difficulty for a new journey (2026-11-19).
-  const [difficulty, setDifficulty] = useState<Difficulty>(DEFAULT_DIFFICULTY);
+  const [difficulty, setDifficulty] = useState<Difficulty>(initialTitle?.difficulty ?? DEFAULT_DIFFICULTY);
   // The reading of the player's name, captured as it is typed in the title's and the settings' forms (nothing shows it).
-  const titleReading = useNameReading();
+  const titleReading = useNameReading(initialTitle?.reading);
   const settingsReading = useNameReading(game?.playerNameReading);
   const notebookCue = { gleam: clues.gleam, unseen: seen.cluesNew };
   // The title art's colour of the device's time of day (2026-11-13), read once as the title opens (static, never animated).
   const [titleTint] = useState(() => titleArtTint(new Date().getHours()));
 
-  function begin(event: FormEvent) {
-    event.preventDefault();
+  function begin(event?: FormEvent) {
+    event?.preventDefault();
     playSe("ui_confirm");
     const playerName = nameOrDefault(player, balance.defaultPlayerName);
     const heroineName = nameOrDefault(heroine, balance.defaultHeroineName);
@@ -375,6 +379,29 @@ export function GameApp({
     if (!journeyReady || !waitingStart) return;
     setWaitingStart(null);
     startJourney(waitingStart.playerName, waitingStart.heroineName, waitingStart.reading, waitingStart.chosen);
+  });
+  // The press the title before the game left to it (EarlyTitle.tsx), done once as the game opens.
+  const titleRequest = useRef(initialTitle?.request);
+  const titleFocus = useRef(initialTitle?.focus);
+  useEffect(() => {
+    const pressed = titleRequest.current;
+    titleRequest.current = undefined;
+    // The control that had the keyboard in the title before the game takes it again here (its caret where it was).
+    const focus = titleFocus.current;
+    titleFocus.current = undefined;
+    const target = focus && !pressed ? main.current?.querySelector<HTMLElement>(focus.selector) : null;
+    if (target) {
+      target.focus({ preventScroll: true });
+      if (target instanceof HTMLInputElement && typeof focus?.start === "number" && typeof focus.end === "number")
+        target.setSelectionRange(focus.start, focus.end);
+    }
+    if (pressed === "begin") begin();
+    else if (pressed === "credits") {
+      // The pressed button went with the title before the game: the list opens from this title's own, which takes the
+      // focus first, so closing the list gives it back there.
+      main.current?.querySelector<HTMLButtonElement>("button.credits-entry")?.focus({ preventScroll: true });
+      setCreditsOpen(true);
+    }
   });
   /** 「もう一度この旅を」's 「最初から始める」 at the difficulty chosen there: the journey's opening movie first, as from the title (not in Debug). */
   function beginAgain(memory: string | null, chosen: Difficulty) {
@@ -648,7 +675,7 @@ export function GameApp({
             </>}
             saveSlots={saves && <SaveSlotList saves={saves} onChoose={saveLoad.requestSlotSwitch} />}
             start={{ action: waitingStart ? "disabled" : titleActions.start, waiting: !!waitingStart, player, heroine, onPlayer: setPlayer, onHeroine: setHeroine, playerRef: titleReading.ref,
-              difficulty, onDifficulty: setDifficulty, journeyId, onBegin: begin }}
+              difficulty, onDifficulty: setDifficulty, journeyId, onBegin: begin, difficultyOpen: initialTitle?.difficultyOpen }}
             autoSave={displaySettings.value.autoSave} onCredits={() => setCreditsOpen(true)} />
         ) : moments.packingScene ? moments.packingScene : encounter ? (
           <EncounterScreen

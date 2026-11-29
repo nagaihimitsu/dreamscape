@@ -1,7 +1,8 @@
 import type { FormEvent, ReactNode, Ref } from "react";
-import { CanalScene } from "../components/CanalScene";
+import { SceneView } from "../components/SceneView";
+import { titleBackdrop } from "../content/title-backdrop";
 import type { TitleArt } from "../content/journey-catalog";
-import type { Difficulty } from "../domain/difficulty";
+import type { Difficulty } from "../domain/difficulty-levels";
 import { DifficultyFields } from "../features/journey/DifficultyFields";
 import { TitleNameFields } from "../features/journey/TitleNameFields";
 import type { LoadResult } from "../persistence";
@@ -29,6 +30,8 @@ export function TitleScreen({ art, problem, journeyChoice, saveSlots, start, aut
     action: TitleAction;
     /** Started before the journey's content was in: the button says 「読み込み中…」 until it begins (GameApp). */
     waiting?: boolean;
+    /** The difficulty's fold open at first (EarlyTitle left it open). */
+    difficultyOpen?: boolean;
     player: string; heroine: string; onPlayer: (name: string) => void; onHeroine: (name: string) => void;
     playerRef?: Ref<HTMLInputElement>;
     difficulty: Difficulty; onDifficulty: (difficulty: Difficulty) => void; journeyId: string;
@@ -41,7 +44,9 @@ export function TitleScreen({ art, problem, journeyChoice, saveSlots, start, aut
   const loaded = problem?.loaded;
   return <>
     <div className="intro-art" data-testid="title-art" data-time-of-day={art.tint.period}>
-      <CanalScene compact artwork={art.artwork} tint={art.tint.color ?? undefined} />
+      <SceneView compact fallback={titleBackdrop.fallback} image={art.artwork?.imagePath ?? titleBackdrop.imagePath ?? undefined}
+        imagePosition={art.artwork ? art.artwork.imagePosition : titleBackdrop.imagePosition}
+        caption={art.artwork?.captionJa ?? titleBackdrop.captionJa} tint={art.tint.color ?? undefined} />
     </div>
     <section className="paper intro">
       <p className="eyebrow">旅のはじまり</p>
@@ -85,7 +90,7 @@ export function TitleScreen({ art, problem, journeyChoice, saveSlots, start, aut
       {start.action !== "hidden" && <form onSubmit={start.onBegin} className="name-form">
         <TitleNameFields player={start.player} heroine={start.heroine} onPlayer={start.onPlayer} onHeroine={start.onHeroine}
           playerRef={start.playerRef} />
-        <DifficultyFields value={start.difficulty} onChange={start.onDifficulty} journeyId={start.journeyId} />
+        <DifficultyFields value={start.difficulty} onChange={start.onDifficulty} journeyId={start.journeyId} initialOpen={start.difficultyOpen} />
         <button
           className="primary"
           data-testid="title-start"

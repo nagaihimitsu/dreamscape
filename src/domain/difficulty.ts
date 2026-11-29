@@ -1,24 +1,16 @@
 import { z } from "zod";
 import { balance, progression } from "../content";
 import type { ConfessionThresholds } from "../content/journey-catalog";
-import { getJourney, getJourneyForCity } from "../content/journeys";
-import {
-  ECONOMY_LEVELS, ENGLISH_CHOICES, ENGLISH_LEVELS,
-  type EconomyLevel, type EnglishChoice, type EnglishLevel,
-} from "../content/schemas";
+import { getJourneyForCity } from "../content/journeys";
+import { DEFAULT_DIFFICULTY, ECONOMY_LEVELS, ENGLISH_CHOICES, type Difficulty, type EconomyLevel, type EnglishLevel } from "./difficulty-levels";
 
-/**
- * The difficulty (2026-11-19 user decision; docs/01_GAME_DESIGN.md): the English of the quizzes and how tight money is,
- * chosen apart when a journey starts (romance/balance.json `difficulty` names each level and sets its numbers).
- * How tight money is stays for the journey; the English can be changed in ゲームの設定 (from the next quiz).
- * The English is 「日本語のみ」 (`japanese`, the default) or a level (A2・B1・B2).
- */
+export * from "./difficulty-levels";
+
+/** The save's difficulty (persistence checks a save against it; the levels and names: difficulty-levels.ts). */
 export const difficultySchema = z.object({
   english: z.enum(ENGLISH_CHOICES),
   economy: z.enum(ECONOMY_LEVELS),
-}).strict();
-export type Difficulty = z.infer<typeof difficultySchema>;
-export const DEFAULT_DIFFICULTY: Difficulty = { english: "japanese", economy: "standard" };
+}).strict() satisfies z.ZodType<Difficulty>;
 
 /** The save's difficulty (a save without one: the default). */
 export function difficultyOf(state: { difficulty?: Difficulty }): Difficulty {
@@ -50,10 +42,3 @@ export function confessionThresholds(state: { difficulty?: Difficulty; currentCi
   return journey?.economyLevels?.[difficultyOf(state).economy]?.confession ?? progression.confession;
 }
 
-export const englishLevelLabel = (level: EnglishChoice) => balance.difficulty.english[level];
-/** A level's name and words, with the journey's own words when it has them (manifest `economyLevels`). */
-export const economyLevelLabel = (level: EconomyLevel, journeyId?: string) => {
-  const own = journeyId === undefined ? undefined : getJourney(journeyId)?.economyLevels?.[level]?.descriptionJa;
-  return own ? { ...balance.difficulty.economy[level], descriptionJa: own } : balance.difficulty.economy[level];
-};
-export { ECONOMY_LEVELS, ENGLISH_CHOICES, ENGLISH_LEVELS, type EconomyLevel, type EnglishChoice, type EnglishLevel };

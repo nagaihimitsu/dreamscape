@@ -147,6 +147,24 @@ test("a first visit sees the title before its journey's content is in, and a jou
   await expect(ops.startButton(page)).toHaveCount(0);
   await expect(page.getByTestId("journey-context")).toBeVisible();
 });
+
+// 2026-11-30: before the game's own files, a first visit sees its title already (EarlyTitle): the names and the difficulty
+// entered there and a press of 「旅をはじめる」 go on in the game's title, which begins the journey once the game is in.
+test("a first visit's title shows before the game's files, and what is entered there starts the journey once they come", { tag: tier.prod }, async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>((resolve) => { release = resolve; });
+  await page.route("**/assets/GameApp-*.js", async (route) => { await held; await route.continue(); });
+  await page.goto("/");
+  await expect(ops.startButton(page)).toBeVisible();
+  await expect(page.getByTestId("offline-entry")).toHaveCount(0);
+  await page.getByLabel("旅行編").selectOption("milano");
+  await ops.fillNames(page, ["航", "澪"]);
+  await ops.startButton(page).click();
+  await expect(ops.startButton(page)).toHaveText("読み込み中…");
+  release();
+  await expect(page.getByTestId("journey-context")).toBeVisible();
+  expect(await ops.readTravelers(page)).toBe("航 と 澪");
+});
 });
 
 // Report only (user decision: load size is measured and reported, not a gate). Counts

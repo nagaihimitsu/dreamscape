@@ -1,3 +1,4 @@
+import { ECONOMY_LEVELS, ENGLISH_CHOICES, ENGLISH_LEVELS, type EconomyLevel, type EnglishChoice, type EnglishLevel } from "./difficulty-names";
 import { z } from "zod";
 import { contentId as id } from "./content-id";
 import { confessionThresholdsSchema } from "./journey-catalog";
@@ -181,17 +182,13 @@ export const citySchema = z
       .optional(),
   })
   .strict();
-/** The levels of the difficulty (2026-11-19): the English of the quizzes by CEFR, and how tight money is. */
-export const ENGLISH_LEVELS = ["A2", "B1", "B2"] as const;
-export type EnglishLevel = (typeof ENGLISH_LEVELS)[number];
 /**
- * What the player chooses for the quizzes' English (2026-11-19 user decision): 「日本語のみ」 (`japanese`, the default: a quiz
- * shows its question and options in their Japanese translation only, with no English) or a level of the English.
+ * The levels of the difficulty (2026-11-19): the English of the quizzes by CEFR, and how tight money is. What the player
+ * chooses for the quizzes' English (2026-11-19 user decision): 「日本語のみ」 (`japanese`, the default: a quiz shows its
+ * question and options in their Japanese translation only, with no English) or a level of the English. In their own file
+ * (difficulty-names.ts), which the title reads before the game's files.
  */
-export const ENGLISH_CHOICES = ["japanese", ...ENGLISH_LEVELS] as const;
-export type EnglishChoice = (typeof ENGLISH_CHOICES)[number];
-export const ECONOMY_LEVELS = ["relaxed", "standard", "tight"] as const;
-export type EconomyLevel = (typeof ECONOMY_LEVELS)[number];
+export { ECONOMY_LEVELS, ENGLISH_CHOICES, ENGLISH_LEVELS, type EconomyLevel, type EnglishChoice, type EnglishLevel };
 const difficultyLabel = z.object({ labelJa: text, descriptionJa: text }).strict();
 const economyLevel = difficultyLabel.extend({
   /** The share of the journey's starting budget (rounded down); the tightest level still covers the main story at its cheapest. */

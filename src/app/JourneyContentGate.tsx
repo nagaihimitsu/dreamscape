@@ -1,6 +1,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { JourneySelection, type SelectorFocus } from "../features/journey/JourneySelection";
-import { gameFiles, loadGame, loadPlayScreens, playScreens, playScreensLoaded, useGameReady, type PlayScreens } from "./play-screens";
+import type { StorageLike } from "../persistence/keys";
+import { EarlyTitle, type TitleDraft } from "./EarlyTitle";
+import { gameFiles, gameLoaded, loadGame, loadPlayScreens, playScreens, playScreensLoaded, useGameReady, type PlayScreens } from "./play-screens";
 
 /**
  * Shows `children` (the journey's game: its title, or its save as it was) once the play screens' files are in
@@ -13,9 +15,11 @@ import { gameFiles, loadGame, loadPlayScreens, playScreens, playScreensLoaded, u
  * be loaded (offline, or a newer version replaced it on the server) is said so, with a reload of the page.
  * App keys it by the journey, so a switch starts it again.
  */
-export function JourneyContentGate({ journeyId, hasSave, onSwitchJourney, selectorFocus, children }: {
+export function JourneyContentGate({ journeyId, hasSave, earlyTitle, storage, onSwitchJourney, selectorFocus, children }: {
   journeyId: string; hasSave: boolean; onSwitchJourney: (id: string) => void; selectorFocus: SelectorFocus;
-  children: (game: Pick<PlayScreens, "GameApp">, journeyReady: boolean) => ReactNode;
+  /** No slot of the journey holds a save: its title may show before the game's files (EarlyTitle). */
+  earlyTitle: boolean; storage: StorageLike;
+  children: (game: Pick<PlayScreens, "GameApp">, journeyReady: boolean, initialTitle: TitleDraft | undefined) => ReactNode;
 }) {
   // "ready": the game, its screens and the journey's part are in.
   const [status, setStatus] = useState<"loading" | "ready" | "failed">(() => playScreensLoaded() && playScreens().content.journeyContentLoaded(journeyId) ? "ready" : "loading");
@@ -31,7 +35,14 @@ export function JourneyContentGate({ journeyId, hasSave, onSwitchJourney, select
     else loadGame().catch(failed);
     return () => { current = false; };
   }, [journeyId, status, fetchAll]);
-  if (status === "ready" || (status === "loading" && gameReady && !hasSave)) return children(gameFiles(), status === "ready");
+  // Before the game's files, the title of a journey without a save shows already (EarlyTitle), as the page opens on it
+  // (a switch finds the files in: the game's title at once); what is entered there goes on in the game's title.
+  const [early] = useState(() => !gameLoaded());
+  const [draft, setDraft] = useState<TitleDraft>();
+  if (early && earlyTitle && !hasSave && !draft && status !== "failed")
+    return <EarlyTitle journeyId={journeyId} storage={storage} ready={gameReady} selectorFocus={selectorFocus}
+      onSwitchJourney={onSwitchJourney} onHandOver={setDraft} />;
+  if (status === "ready" || (status === "loading" && gameReady && !hasSave)) return children(gameFiles(), status === "ready", draft);
   return <div className="app-shell"><main id="main"><section className="paper intro">
     <JourneySelection value={journeyId} onChange={onSwitchJourney} restoreFocus={selectorFocus.restoreFocus}
       onFocusRestored={status === "loading" ? undefined : selectorFocus.onFocusRestored} />
