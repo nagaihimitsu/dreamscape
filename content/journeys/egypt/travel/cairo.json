@@ -12331,6 +12331,20 @@
           "end": 960
         }
       ]
+    },
+    {
+      "id": "eg_cairo_date_answer",
+      "cityId": "cairo",
+      "placeId": "cairo_hotel",
+      "category": "date",
+      "titleJa": "光の朝を",
+      "activityMinutes": 30,
+      "endWindows": [
+        {
+          "start": 0,
+          "end": 1080
+        }
+      ]
     }
   ]
 }

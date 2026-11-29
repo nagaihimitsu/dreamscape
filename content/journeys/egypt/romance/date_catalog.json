@@ -176,6 +176,54 @@
           "confessionResult": "accepted"
         }
       ]
+    },
+    {
+      "id": "eg_cairo_date_answer",
+      "kind": "answer",
+      "chapterId": "cairo",
+      "titleJa": "光の朝を",
+      "descriptionJa": "「待って」と言った次の朝。宿の屋上で、彼女が先に待っている。",
+      "minRomanceStage": 2,
+      "minAffection": 0,
+      "storyId": "places/eg_cairo_hotel.eg_cairo_date_answer",
+      "rewardOnlyOnce": true,
+      "backgroundId": "eg_bg_cairo_hotel_rooftop",
+      "repeatable": false,
+      "needsDeferred": true,
+      "choiceCount": 1,
+      "effectCount": 1,
+      "validationContexts": [
+        {
+          "romanceStage": 2,
+          "confessionReady": false,
+          "confessionResult": "rejected",
+          "endingReached": false
+        },
+        {
+          "romanceStage": 3,
+          "confessionReady": true,
+          "confessionResult": "accepted",
+          "endingReached": false
+        },
+        {
+          "romanceStage": 3,
+          "confessionReady": false,
+          "confessionResult": "rejected",
+          "endingReached": false
+        },
+        {
+          "romanceStage": 4,
+          "confessionReady": true,
+          "confessionResult": "accepted",
+          "endingReached": false
+        },
+        {
+          "romanceStage": 4,
+          "confessionReady": false,
+          "confessionResult": "rejected",
+          "endingReached": false
+        }
+      ]
     }
   ]
 }

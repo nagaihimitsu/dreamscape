@@ -1,0 +1,491 @@
+INCLUDE modules.ink
+-> DONE
+
+// カイロの出発（ルクソールへ。南行きの夜行列車）と、ルクソールからカイロへ戻った朝。どれも時点の差し込み（# at: depart cairo・arrive cairo）。
+// 設計：authoring/journeys/egypt/drafts/STORY_DESIGN.md の3章「カイロの出発」「カイロへ戻った朝」。インド編の gt_delhi_inserts.ink と同じく、
+// 宿のファイルとは別の差し込みのファイルにした（宿の場面ではなく、駅と列車の場面なので）。
+//
+// 運賃（2人分、EGP）：調査 research/egypt-luxor-transport-20261129/README.md の B3（Seat61 の外国人の片道運賃を、2026-11-15 の
+// 銀行の売りの値 53.84 で換えた値）。寝台 Elite 2人で1室 $250 ≈ 13,460／standard 2人で1室 $220 ≈ 11,845／
+// standard 1人で1室ずつ $150×2 ≈ 16,150／夜行の座席（Talgo の2等）$75×2 ≈ 8,080。最後のバランス調整で決め直す。
+// どの運賃も払えないとき（cond("money >= 8080") が偽）だけ、ナビールが宿の名前で押さえておいた座席で、払わずに乗れる（2026-11-29 に決めた）。
+// 前振り：到着の場面で、ナビールが「夜の寝台列車で、一晩。行って、また戻ってこられますよ」と言っている。
+// 払える額が足りない選択肢は、ゲームが灰色にして選べなくする（いちばん安い座席は、cond で分けた道では必ず選べる）。
+// 選んだ席は eg_cairo_train_class_<elite|standard|single|seat> のフラグに残す（北行きの列車の場面・SNS が読む。ルクソールの担当）。
+// 行き来するたびに立つので、2回目からはフラグが前の回の席を表すこともある。この場面の中の分かれ道は、フラグではなく選んだ選択肢の行き先で分ける
+// （1回目の knot だけは、その回に初めて立つので、駅の後でフラグを読んでよい）。
+
+// 【出発・初めて】題：もう放送しない駅員。宿の受付 → 上エジプト駅（バシュティール）のホーム → 列車の夜。
+// 寝台列車はもうラムセス駅からは出ず、上エジプト駅から出る（Seat61）。夜行の座席の列車（Talgo）はラムセス駅を出て、上エジプト駅にも停まる（Seat61）。
+// ムスタファは架空の元駅員。実在の駅員とつながない。厚紙の切符は、彼が記念に持っていた昔の物（今の寝台列車の切符は電子の切符をメールで受け取る：Seat61）。
+// 切符の買い方（電話・窓口・メール）は台詞で言わない（寝台と座席で違い、座席は前もって買う決まりがあるため：調査 B3）。
+// 列車の夜：寝台なら、乗務員サミール（架空）のノックと夕食（寝台は夕食・朝食つき：Seat61）。2人で1室なら、上の段を彼女が自分で決める。
+// 境界は彼女が示す（バイブル 08「誘ってくれてうれしい。でも、今日はここまで」の型）。触れ合いを急がせる選択肢は置かない。
+// ファヌースを持っていれば、個室（座席なら膝の上）で灯す（ハーン・ハリーリの担当の品物。見せるだけで、使う札は付けていない）。
+// 1回目の knot は 2回目からの knot より後の番（-1）。2回目からの knot（-2）は「1回目を見た」が条件なので、初めての出発では先に番が来ても流れない。
+=== eg_cairo_depart_first ===
+# scene: talk
+# person: eg_mustafa
+# at: depart cairo
+# priority: -1
+# on_done: item eg_cairo_ticket_stub
+# background: eg_bg_cairo_hotel
+# speaker: narrator
+出かける前、受付の台で、ナビールが台帳の新しい行に「ルクソール」と書いた。
+# speaker: eg_nabil
+お部屋は、このままにしておきます。お戻りの朝まで
+# speaker: heroine
+# emotion: smile
+夜行列車の切符の取り方、ナビールさんに教わったの。……席の種類が、いくつかあるみたい
+# speaker: heroine
+どれにする？
+{ cond("money >= 8080"):
+    -> tickets
+- else:
+    -> reserved_seats
+}
+= tickets
+* [寝台、新しく直した車両。二人で一部屋 # option: elite_twin]
+    # money: -13460
+    # set: eg_cairo_train_class_elite
+    # speaker: heroine
+    # reaction: heroine,surprised,sparkle
+    新しい車両！　……いいの？　なんだか、もう、わくわくしてきた
+    -> station
+* [寝台の車両。二人で一部屋 # option: standard_twin]
+    # money: -11845
+    # set: eg_cairo_train_class_standard
+    # speaker: heroine
+    # emotion: smile
+    二人で一部屋。……うん。寝台車って、一度乗ってみたかったんだ
+    -> station
+* [寝台の車両。一人ずつ一部屋 # option: standard_single]
+    # money: -16150
+    # set: eg_cairo_train_class_single
+    # speaker: heroine
+    # reaction: heroine,surprised,question
+    一人ずつ？　……気を遣ってくれた？
+    # speaker: heroine
+    # emotion: smile
+    ありがとう。でも、ちょっと、もったいなかったかも
+    -> station
+* [夜行の座席の列車 # option: night_seat]
+    # money: -8080
+    # set: eg_cairo_train_class_seat
+    # speaker: heroine
+    # emotion: smile
+    座ったまま一晩。……うん、いいと思う。浮いた分で、ルクソールで何かおいしいもの食べよう
+    -> station
+= reserved_seats
+# speaker: heroine
+# reaction: heroine,worried,sweat
+あれ……どの席も、今の旅行予算じゃ足りない
+# speaker: narrator
+彼女が手帳の数字とにらめっこしていると、受付の台の向こうで、ナビールが小さく咳ばらいをした。
+# speaker: eg_nabil
+失礼。聞こえてしまいました
+# speaker: eg_nabil
+夜行の座席を二つ、毎晩、宿の名前で押さえてございます
+# speaker: eg_nabil
+昔、財布をすられたお客さまがいらしてから、わたくしが続けている決まりです。お代は、宿の積み立てから
+* [「ありがとうございます。使わせてください」 # option: nabil_seats]
+    # set: eg_cairo_train_class_seat
+    # set: eg_cairo_nabil_seats
+    # speaker: eg_nabil
+    お返しは、わたくしにではなく。いつか、どなたかの忘れ物を、届けてくだされば
+    # speaker: heroine
+    # reaction: heroine,shy,sweat
+    ……借りができちゃった。返す相手がナビールさんじゃないの、ちょっと不思議
+    -> station
+= station
+# background: eg_bg_cairo_station
+# speaker: narrator
+夜の上エジプト駅。真新しいホームに、南へ向かう長い列車が入ってくる。
+# speaker: narrator
+柱のそばに、古い型の駅員の上着を着た老人が立っていた。袖口はすり切れているのに、胸の徽章だけが光っている。
+# speaker: eg_mustafa
+# unnamed
+ルクソール行き、まもなく……
+# speaker: narrator
+老人はそこで口をつぐみ、帽子のつばに手をやった。
+# speaker: eg_mustafa
+# cutin: name
+失礼。もう、放送する係ではないのです。ムスタファと申します。ラムセス駅に、四十二年
+# speaker: heroine
+# reaction: heroine,surprised,question
+ラムセス駅……カイロの、大きな駅ですよね
+# speaker: eg_mustafa
+ええ。わたくしの駅です。南へ行く寝台は、昔は毎晩、あそこから出ていた
+# speaker: eg_mustafa
+今は、この新しい駅から出る。……まあ、今だけの話だと、わたくしは思っておりますがね
+# speaker: heroine
+# emotion: worried
+今だけ、なんですか
+# speaker: eg_mustafa
+駅は変わった。列車は同じだ。だから、見送りだけは、続けているのです
+* [「新しい駅は、どうですか」 # option: ask_new_station]
+    # speaker: eg_mustafa
+    床が光りすぎる。時計が静かすぎる。……それから、ベンチが座りやすい
+    # speaker: heroine
+    # reaction: heroine,teasing,music
+    最後のは、褒めてますよね
+    # speaker: eg_mustafa
+    聞かなかったことに
+* [「見送りは、毎晩ですか」 # option: ask_every_night]
+    # speaker: eg_mustafa
+    雨の日のほかは、毎晩。……カイロに雨は、ほとんど降りませんが
+    # speaker: heroine
+    # emotion: smile
+    じゃあ、ほとんど毎晩だ
+* [彼女のほうを見る # option: look_at_her]
+    # rel: trust +1
+    # speaker: heroine
+    あの……放送、してもらえませんか。わたしたちの列車の
+    # speaker: eg_mustafa
+    放送を？　マイクも、もうありませんよ
+    # speaker: heroine
+    声だけで、いいです
+    # speaker: narrator
+    ムスタファは背筋を伸ばし、ホームの端まで届く声で言った。
+    # speaker: eg_mustafa
+    ルクソール行き、まもなく発車いたします。お忘れ物の、ございませんよう
+    # speaker: heroine
+    # reaction: heroine,happy,sparkle
+    ……ありがとうございます。今の、すごく駅でした
+-
+# speaker: narrator
+# item_show: eg_cairo_ticket_stub
+ムスタファは上着の内ポケットから、黄ばんだ厚紙の切符を一枚出し、古い鋏で穴をひとつ開けた。
+# speaker: eg_mustafa
+記念に。昔の切符です。もう、どの改札も通れませんが
+# speaker: narrator
+# se: whistle
+笛が鳴った。ムスタファは、列車が見えなくなるまで、帽子のつばに手を当てていた。
+# background: eg_bg_cairo_night_train
+# speaker: narrator
+窓の外を、カイロの灯りが流れていく。
+{ cond("flag eg_cairo_train_class_seat"):
+    -> seat_night
+- else:
+    -> sleeper_dinner
+}
+= sleeper_dinner
+# speaker: narrator
+# se: door_knock
+個室の扉を、二度、軽くたたく音。
+# speaker: eg_samir
+# cutin: name
+乗務員のサミールです。夕食をお持ちしました。ノックは二回。三回のときは、急ぎの用です
+# speaker: narrator
+盆の上に、温かい皿とパン。窓の外は、もう真っ暗だ。
+# speaker: heroine
+# reaction: heroine,happy,music
+寝台車で晩ごはん。……すごく、旅っぽい
+# speaker: eg_samir
+朝食もお持ちします。着くのが少し遅れても、ご心配なく。遅れるのも予定のうちです
+# speaker: heroine
+# reaction: heroine,exasperated,sweat
+今の、安心していいところですか
+# speaker: eg_samir
+……はい。たぶん
+{ cond("item eg_cairo_fanous held"):
+    # speaker: narrator
+    食事の後、{heroine_name}が鞄から小さなランタンを出した。ハーン・ハリーリで買った、電池のファヌースだ。
+    # speaker: narrator
+    スイッチを入れると、色ガラスの模様が、個室の天井に散らばった。
+    # speaker: heroine
+    # reaction: heroine,happy,sparkle
+    ほら。部屋が、ちょっとだけ市場になった
+}
+{ cond("flag eg_cairo_train_class_single"):
+    -> single_rooms
+- else:
+    -> twin_room
+}
+= twin_room
+# speaker: narrator
+サミールが寝台を整えて出ていくと、壁に、上と下の二段が残った。
+# speaker: heroine
+上と下、どっちがいい？　……って、聞こうと思ったんだけど
+# speaker: heroine
+# reaction: heroine,teasing,music
+上、わたしね。はしごって、一回登ってみたかったの
+# speaker: narrator
+彼女は上の段に上がって、顔だけ出した。
+{ cond("stage >= 3"):
+    # speaker: heroine
+    # reaction: heroine,shy,blush
+    下の段まで、もう少し話しに行こうかなって思った。……でも、今日はここまで
+    # speaker: heroine
+    # emotion: smile
+    カーテン、閉めるね。おやすみ
+- else:
+    # speaker: heroine
+    # emotion: smile
+    カーテン、閉めるね。……おやすみなさい。いびき、かかないでね
+}
+# speaker: narrator
+線路の継ぎ目の音が、規則正しく続いた。
+-> END
+= single_rooms
+# speaker: narrator
+二つの個室は、壁一枚で隣り合っていた。食事の後、彼女は自分の扉の前で立ち止まった。
+{ cond("stage >= 3"):
+    # speaker: heroine
+    # reaction: heroine,shy,blush
+    壁、薄いね。……寝る前に、ノックしてもいい？　二回なら、おやすみの合図
+- else:
+    # speaker: heroine
+    # emotion: smile
+    隣の部屋、静かすぎたら、壁をたたくね。……冗談。おやすみなさい
+}
+# speaker: narrator
+しばらくして、壁の向こうから、軽い音が二つ聞こえた。
+-> END
+= seat_night
+# speaker: narrator
+座席の車両は、もう明かりが落とされていた。前の席から、誰かの寝息が聞こえる。
+# speaker: heroine
+# emotion: smile
+座ったまま一晩。……夜行バスの修学旅行、思い出しちゃう
+{ cond("item eg_cairo_fanous held"):
+    # speaker: narrator
+    彼女は膝の上で、ハーン・ハリーリで買った小さなファヌースを一度だけ灯して、すぐに消した。
+    # speaker: heroine
+    # reaction: heroine,teasing,music
+    膝の上だけ、市場。……まわりの人、寝てるもんね
+}
+{ cond("stage >= 3"):
+    # speaker: heroine
+    # reaction: heroine,shy,blush
+    肩、借りたいけど……ここでは、やめとく。着いたら、起こしてね
+- else:
+    # speaker: heroine
+    寝顔、見ないでね。……おやすみなさい
+}
+# speaker: narrator
+彼女は上着を膝にかけて、窓に頭をあずけた。暗い窓に、ときどき、小さな駅の灯りが流れていった。
+-> END
+
+// 【出発・2回目から】短い場面。切符の払い方は1回目と同じ（毎回払う。払えないときは、ナビールの座席）。ムスタファは出ない。
+// 2回目の出発だけ、ホームの端に彼らしい背中が見える一行（cond("not seen eg_cairo_depart_again")：この場面を初めて見る回）。
+// 列車の夜は、選んだ選択肢の行き先で分ける（フラグは前の回の席も残っているので読まない）。
+=== eg_cairo_depart_again ===
+# scene: talk
+# at: depart cairo
+# priority: -2
+# when: seen eg_cairo_depart_first
+# repeat: always
+# until: epilogue_started cairo
+# background: eg_bg_cairo_hotel
+# speaker: narrator
+受付の台で、ナビールが台帳に、また「ルクソール」と書いた。
+# speaker: eg_nabil
+お部屋は、このままに。南の空気を、どうぞよろしく
+# speaker: heroine
+# emotion: smile
+切符、また頼んでくるね。今度は、どれにする？
+{ cond("money >= 8080"):
+    -> tickets
+- else:
+    -> reserved_seats
+}
+= tickets
+* [寝台、新しく直した車両。二人で一部屋 # option: elite_twin]
+    # money: -13460
+    # set: eg_cairo_train_class_elite
+    # speaker: heroine
+    # reaction: heroine,teasing,music
+    また、いちばん新しいの？　……ふふ、ぜいたくな往復だね
+    -> twin_night
+* [寝台の車両。二人で一部屋 # option: standard_twin]
+    # money: -11845
+    # set: eg_cairo_train_class_standard
+    # speaker: heroine
+    # emotion: smile
+    うん。上の段は、今回もわたしね
+    -> twin_night
+* [寝台の車両。一人ずつ一部屋 # option: standard_single]
+    # money: -16150
+    # set: eg_cairo_train_class_single
+    # speaker: heroine
+    # emotion: smile
+    一人ずつ、ね。……壁のノック、まだ覚えてる？
+    -> single_night
+* [夜行の座席の列車 # option: night_seat]
+    # money: -8080
+    # set: eg_cairo_train_class_seat
+    # speaker: heroine
+    # emotion: smile
+    座席で一晩。もう慣れたよ。……たぶん
+    -> seat_night
+= reserved_seats
+# speaker: heroine
+# reaction: heroine,worried,sweat
+……今度も、どの席も足りないや
+# speaker: eg_nabil
+いつもの二つが、空いております。お代は、いつか、どなたかに
+* [「お借りします」 # option: nabil_seats]
+    # set: eg_cairo_train_class_seat
+    # set: eg_cairo_nabil_seats
+    # speaker: heroine
+    # reaction: heroine,shy,sweat
+    届ける忘れ物、どんどん増えていく気がする
+    -> seat_night
+= twin_night
+# background: eg_bg_cairo_station
+# speaker: narrator
+夜の上エジプト駅。南へ向かう列車が、もうホームに入っていた。
+{ cond("not seen eg_cairo_depart_again"):
+    # speaker: narrator
+    ホームの端に、古い上着の背中が見えた気がした。振り返ったときには、もう柱の陰だった。
+}
+# background: eg_bg_cairo_night_train
+# speaker: narrator
+# se: door_knock
+個室の扉を、二度たたく音。
+# speaker: eg_samir
+またのご乗車を。ノックは二回、覚えておいでですか
+# speaker: heroine
+# reaction: heroine,teasing,music
+三回は、急ぎの用。……遅れるのも、予定のうち
+# speaker: eg_samir
+……お客さまに言われると、少し恥ずかしいものですね
+-> END
+= single_night
+# background: eg_bg_cairo_station
+# speaker: narrator
+夜の上エジプト駅。南へ向かう列車が、もうホームに入っていた。
+{ cond("not seen eg_cairo_depart_again"):
+    # speaker: narrator
+    ホームの端に、古い上着の背中が見えた気がした。振り返ったときには、もう柱の陰だった。
+}
+# background: eg_bg_cairo_night_train
+# speaker: narrator
+夜が更けたころ、隣の部屋との壁から、軽い音が二つ聞こえた。
+# speaker: heroine
+# phone: received
+おやすみ。今のノック、聞こえた？
+-> END
+= seat_night
+# background: eg_bg_cairo_station
+# speaker: narrator
+夜の上エジプト駅。南へ向かう列車が、もうホームに入っていた。
+{ cond("not seen eg_cairo_depart_again"):
+    # speaker: narrator
+    ホームの端に、古い上着の背中が見えた気がした。振り返ったときには、もう柱の陰だった。
+}
+# background: eg_bg_cairo_night_train
+# speaker: narrator
+座席に落ち着くと、{heroine_name}は上着を膝にかけて、窓に頭をあずけた。
+# speaker: heroine
+南に着いたら、起こしてね。……今度は、わたしが先に起きるかもしれないけど
+-> END
+
+// 【カイロへ戻った朝・仲直り】北行きの列車で言い合いになったとき（ルクソールの担当の eg_luxor_depart.ink が eg_luxor_train_quarrel を立てる）。
+// 設計では eg_luxor_depart.ink に書く場面だが、カイロの単位で書くことになった（2026-11-29）ので、カイロの差し込みのこのファイルに置いた。
+// 時点：到着（arrive cairo）の負の数。行き来で戻ったときも流れる（初めての到着の会話は流れない）。一度だけ。
+// 仲直りは彼女から（バイブル 10「仲直り」：何が起きたかを互いに理解し、次の行動を変える。謝る側にも許す側にも、彼女の意思がある）。
+// 言い合いの中身は2通り：主人公が「いい話になるなら」と作家に書かせようとした（eg_luxor_let_edmund_write）か、
+// 主人公が彼女の代わりに断った（フラグなし。バイブル 06「本人に確認せず善意で進められること」）。どちらも「言ったことは取り消さない」。
+// 北行きの寝台はギザ駅か上エジプト駅に朝早く着く（Seat61 の時刻表。台詞では時刻を言わない）。シャイは駅の売店の物（架空の描写）。
+=== eg_cairo_return_makeup ===
+# scene: talk
+# at: arrive cairo
+# priority: -2
+# when: flag eg_luxor_train_quarrel
+# sources: none
+# background: eg_bg_cairo_station
+# speaker: narrator
+北行きの列車がカイロに着いたのは、まだ薄暗いうちだった。
+# speaker: narrator
+改札を出たところで、{heroine_name}が先に立ち止まった。昨日の夜から、ほとんど口をきいていない。
+# speaker: narrator
+彼女は駅の売店へ歩いていって、湯気の立つグラスを二つ持って戻ってきた。
+# speaker: heroine
+シャイ。……一つ、あげる
+# speaker: heroine
+# emotion: serious
+昨日は、わたしも言い方が強かった。それは、ごめん
+# speaker: heroine
+でも、言ったことは取り消さない
+{ cond("flag eg_luxor_let_edmund_write"):
+    # speaker: heroine
+    まだ書いてもいない続きを、先に誰かに渡されるのは、嫌だった
+    # speaker: heroine
+    いい話になるかどうかは、わたしが書いてから、わたしが決めたい
+- else:
+    # speaker: heroine
+    断ってくれたのは、うれしかった。本当に。……でも、あれは、わたしが言いたかった
+    # speaker: heroine
+    わたしの話なんだから。わたしの口で、断りたかった
+}
+* [「先に、聞けばよかった」 # option: should_have_asked]
+    # rel: trust +1
+    # speaker: heroine
+    # emotion: smile
+    うん。次は、聞いて。わたしも、聞かれる前に言うようにするから
+* [「言ってくれて、よかった」 # option: glad_you_said]
+    # rel: affection +1
+    # speaker: heroine
+    # reaction: heroine,surprised,question
+    ……怒られると思ってた
+    # speaker: heroine
+    # emotion: smile
+    そっか。言って、よかったんだ
+* [黙って、シャイを受け取る # option: take_the_shai]
+    # rel: spark +1
+    # speaker: narrator
+    グラスは熱くて、持つ指の先が少し痛かった。
+    # speaker: heroine
+    # reaction: heroine,teasing,music
+    熱いでしょ。仲直りのお茶なんだから、冷めるまで、ちゃんと待ってて
+-
+# speaker: heroine
+# emotion: smile
+ねえ。今日の行き先、わたしが決めてもいい？　……もう、決めてあるの
+-> END
+
+// 【カイロへ戻った朝・ふつう】ルクソールから初めて戻った朝（言い合いがなかったとき）。一度だけ。
+// 「谷に続きはあったか」を、ルクソールで何を終えたかで書き分ける（どれも偽でも成り立つ）。
+// 王家の谷の場面（ルクソールの担当）では、谷に続きはなかった、と彼女が気づく。ルクソール神殿のフィナーレでは、続きは自分が書くものかもしれない、と考えはじめる。
+// その気づきを先回りして言わないよう、言い方をぼかした。
+=== eg_cairo_return_morning ===
+# scene: talk
+# person: eg_nabil
+# at: arrive cairo
+# priority: -1
+# when: seen eg_cairo_depart_first
+# when: not flag eg_luxor_train_quarrel
+# sources: none
+# background: eg_bg_cairo_hotel
+# speaker: narrator
+北行きの列車を降りて宿に戻ると、受付の台の明かりは、もうついていた。
+# speaker: eg_nabil
+お帰りなさいませ。お部屋は、そのままにしてございます
+# speaker: heroine
+# reaction: heroine,shy,sweat
+ただいま、って言いそうになっちゃった
+# speaker: eg_nabil
+どうぞ、おっしゃってください。台帳にも、そう書きますので
+{
+- cond("episode eg_luxor_finale"):
+    # speaker: eg_nabil
+    谷に、続きはございましたか
+    # speaker: heroine
+    # emotion: serious
+    なかった。……でも、どこにあるのかは、分かった気がする
+- cond("episode eg_luxor_main_valley_of_kings"):
+    # speaker: eg_nabil
+    谷に、続きはございましたか
+    # speaker: heroine
+    # emotion: worried
+    なかった。少なくとも、谷には
+- else:
+    # speaker: eg_nabil
+    谷へは、行かれましたか
+    # speaker: heroine
+    # emotion: smile
+    まだなんです。次は、ちゃんと行く。続きを探しに
+}
+-> END

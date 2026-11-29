@@ -16,5 +16,6 @@
     "cairo_ibn_tulun",
     "cairo_egyptian_museum"
   ],
-  "productionStatus": "prototype"
+  "productionStatus": "prototype",
+  "arrivalStoryId": "places/eg_cairo_hotel.eg_cairo_arrival"
 }

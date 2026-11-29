@@ -166,6 +166,28 @@
       "captionJa": "ルクソール ／ 熱気球の発着場",
       "fallback": "neutral",
       "imageAssetId": "eg_img_luxor_balloon"
+    },
+    "eg_bg_cairo_hotel_bar": {
+      "nameJa": "カイロの宿のバー",
+      "captionJa": "カイロ・ギザ ／ カイロの宿のバー",
+      "fallback": "neutral",
+      "placeId": "cairo_hotel"
+    },
+    "eg_bg_cairo_hotel_rooftop": {
+      "nameJa": "カイロの宿の屋上",
+      "captionJa": "カイロ・ギザ ／ カイロの宿の屋上",
+      "fallback": "neutral",
+      "placeId": "cairo_hotel"
+    },
+    "eg_bg_cairo_station": {
+      "nameJa": "上エジプト駅",
+      "captionJa": "カイロ・ギザ ／ 上エジプト駅（バシュティール）のホーム",
+      "fallback": "neutral"
+    },
+    "eg_bg_cairo_night_train": {
+      "nameJa": "南行きの夜行列車",
+      "captionJa": "カイロ・ギザ ／ ルクソールへ向かう夜行列車",
+      "fallback": "neutral"
     }
   },
   "memories": {
@@ -196,6 +218,10 @@
     "eg_luxor_date_balloon_memory": {
       "titleJa": "死者の岸の上の朝",
       "descriptionJa": "まだ暗い原っぱで鳴った火と、数える声。西の岸の上から、東に日が生まれた。"
+    },
+    "eg_cairo_date_answer_memory": {
+      "titleJa": "光の朝を",
+      "descriptionJa": "カイロの宿の屋上で、朝。絵はがきに足した一行を読んでから、彼女が声で言った返事。"
     }
   }
 }
