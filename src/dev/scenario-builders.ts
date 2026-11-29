@@ -790,6 +790,10 @@ export function isHotelInsert(sceneId: string): boolean {
  * to the morning's 9:00, when it is not day). Any other leaf, and a `not`, is left as it is (the caller names what stays
  * unmet). `any` and `atLeast` take their children in order.
  */
+/** The time-of-day parts of a condition that must all hold (`time day|night`, alone or inside `all`). */
+const timeParts = (condition: Condition): Condition[] =>
+  "all" in condition ? condition.all.flatMap(timeParts) : "time" in condition ? [condition] : [];
+
 function withCondition(state: GameState, condition: Condition): GameState {
   if ("all" in condition) return condition.all.reduce(withCondition, state);
   if ("any" in condition) {
@@ -906,7 +910,9 @@ export function startHotelInsertScene(state: GameState, sceneId: string, ticket:
 export function startDateScene(state: GameState, dateId: string, ticket: number): GameState {
   const definition = dates.find((item) => item.id === dateId);
   const ready = definition?.needsDeferred ? withDeferral(state, definition)
-    : definition?.kind === "confession" ? withConfession(state, definition) : state;
+    : definition?.kind === "confession" ? withConfession(state, definition)
+    // An ordinary date whose when asks for a time of day (Luxor's dawn balloon, set off the night before): the clock there.
+    : definition?.when ? timeParts(definition.when).reduce(withCondition, state) : state;
   const placed = atPlace(ready, scenePlaceId(state.currentCityId, dateId, undefined));
   const next = startDate(placed, dateId, () => ticket);
   if (!next.activeDate) {

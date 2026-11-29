@@ -100,7 +100,7 @@
   width: 0;
   border-left: var(--ds-edge-thick) dashed var(--ds-game-mark);
   filter: drop-shadow(0 0 1px var(--ds-shade));
-  opacity: 0.45;
+  opacity: var(--ds-opacity-faint);
 }
 /* The felucca's hull across the bottom: its rail, the planks below it. */
 .mg-felucca-wind-hull {
@@ -121,7 +121,7 @@
   height: 80%;
   border-radius: var(--ds-radius-pill);
   background: linear-gradient(to right, var(--felucca-wind-rail-ground), var(--felucca-wind-wood-ground-2));
-  box-shadow: 0 0 0 1px var(--felucca-wind-wood-edge);
+  box-shadow: 0 0 0 var(--ds-edge-thin) var(--felucca-wind-wood-edge);
 }
 /* The pennant at the mast head: it hangs in the calm, lifts in the puff, streams (fluttering) in the wind. */
 .mg-felucca-wind-pennant {
@@ -166,7 +166,7 @@
   height: 1.8%;
   border-radius: var(--ds-radius-pill);
   background: linear-gradient(to bottom, var(--felucca-wind-rail-ground), var(--felucca-wind-wood-ground-2));
-  box-shadow: 0 0 0 1px var(--felucca-wind-wood-edge);
+  box-shadow: 0 0 0 var(--ds-edge-thin) var(--felucca-wind-wood-edge);
   rotate: -14deg;
 }
 /* The player's hands on the rope, at the bottom (they pull down when hauling). */

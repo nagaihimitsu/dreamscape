@@ -127,6 +127,7 @@ INCLUDE modules.ink
 彼女は少し考えてから、マナールの横顔を見た。
 # speaker: heroine
 数えるのって、怖がってるからじゃなくて、大事にしてるからなんだ
+-> eg_luxor_balloon_spotting ->
 # speaker: narrator
 下では、神殿も、谷も、畑のあいだの道も、指でつまめそうなほど小さくなっていた。
 # speaker: heroine
@@ -180,3 +181,37 @@ INCLUDE modules.ink
 # speaker: narrator
 宿に戻ると、二人とも、もう一度だけ少し眠った。
 -> END
+
+// ───── 気球の上の見つけっこ（2026-11-30）。ミニゲーム「気球から見つけっこ」（# minigame: balloon_spotting）。
+// 彼女が自分から言い出す遊び。彼女が言う物（メムノンの巨像・ハトシェプスト女王葬祭殿・気球に手を振る子）を、先に見つけたほうが見つけたことになる。
+// 噛み合いの選択ではない（手伝いの knot の、場面の中の遊び）。結果の選択肢に関係値は付けない（docs/13 4.4）。
+// どの結果でも、下の子どもに手を振り返して、2回目の噛み合いの前の地の文へ戻る。おまかせは together。
+=== eg_luxor_balloon_spotting ===
+# speaker: heroine
+# emotion: teasing
+ねえ、見つけっこしよう。わたしが言うものを、先に見つけたほうが、えらい
+# speaker: eg_manar
+どうぞ。数えるのは、わたしの仕事。見つけるのは、あなたたちの仕事
+# speaker: narrator
+# minigame: balloon_spotting auto together
+かごの縁から身を乗り出すと、朝の光の中に、西岸の畑と崖が広がっていた。
+* [見つけっこ：三つとも、こちらが先に見つけた # option: all_you]
+    # speaker: heroine
+    # reaction: heroine,surprised,sweat
+    巨像も、神殿も、手を振ってた子も。……ずるい、全部先に言われた
+    # speaker: narrator
+    下の子に手を振り返すと、子どもは跳びはねて、もっと大きく手を振った。
+* [見つけっこ：彼女と分けあって見つけた # option: together]
+    # speaker: heroine
+    # emotion: happy
+    半分こだね。……手を振ってた子、まだ振ってる
+    # speaker: narrator
+    二人で手を振り返すと、子どもは跳びはねて、もっと大きく手を振った。
+* [見つけっこ：三つとも、彼女が先に見つけた # option: all_her]
+    # speaker: heroine
+    # emotion: teasing
+    わたし、こういうのだけは目がいいの。……数えるのは、マナールさんに任せるね
+    # speaker: narrator
+    彼女が下の子に手を振ると、子どもは跳びはねて、もっと大きく手を振った。
+-
+->->
