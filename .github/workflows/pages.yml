@@ -46,6 +46,15 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+      # Run by hand only: the built game as one zip (the contents of dist), to place on another site
+      # (docs/12_DEVELOPMENT.md「別のサイトに置く」). It carries this run's DREAMSCAPE_RELEASE.
+      - name: Keep the built game as a zip to place on another site
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: dreamscape-site
+          path: dist
+          retention-days: 14
 
   deploy:
     needs: build
