@@ -274,7 +274,12 @@ startPoints.forEach((start, index) => {
         const control = page.locator("[data-monkey-target]");
         try {
           if (chosen.tag === "select") await control.selectOption(pickFrom(chosen.options, next), { timeout: 2_000 });
-          else if (chosen.keys) await control.press("Enter", { timeout: 2_000 });
+          else if (chosen.keys) {
+            // A card's 「行く」 takes a press only once its card is armed, a moment after it was chosen (the second tap of a
+            // double tap never departs): pressed sooner it did nothing, and the monkey never moved (2026-11-29, 0 moves).
+            await page.locator(".place-card[data-armed]").first().waitFor({ timeout: 1_500 }).catch(() => undefined);
+            await control.press("Enter", { timeout: 2_000 });
+          }
           else await control.click({ timeout: 2_000 });
         } catch (error) {
           log(/intercepts pointer events/u.test((error as Error).message)
