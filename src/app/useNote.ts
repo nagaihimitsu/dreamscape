@@ -105,12 +105,12 @@ export function useNote({ game, journeyId, learning, learnedWords, seen, clues }
     else openGlossary();
   }
   /**
-   * The header's 「ノート」: on 手がかり帳 where the scene offers it, else on the first page with something new, else on the
-   * page shown last, else on the first.
+   * The header's 「ノート」: on the page with something new (手がかり帳's first), else on 手がかり帳 where the scene offers it,
+   * else on the page shown last, else on the first.
    */
   function open() {
     const last = lastNoteTab.current;
-    openPage(clues ? "clues" : newPages[0] ?? (last && pages.includes(last) ? last : pages[0]));
+    openPage(newPages.includes("clues") ? "clues" : newPages[0] ?? (clues ? "clues" : last && pages.includes(last) ? last : pages[0]));
   }
   /** After a load or Debug's return: the clue book of the scene left closes; another page of the note stays. */
   function closeClues() {
