@@ -234,7 +234,11 @@ export function walkScene(walked: SceneWalkInput): number {
   // Each cond assignment, both reactions of a profiled choice, and each value of the name in Latin letters the story reads.
   const latinValues = latinNameValues(input.compiled);
   for (const assignment of assignments) for (const result of profiled ? ["positive", "negative"] : [undefined]) for (const latin of latinValues) {
-    type Path = { saved: string; overrides: Record<string, boolean>; trueTexts: string[]; spent: string[]; thens: number; romance: number; speaker: Speaker;
+    type Path = { saved: string;
+      /** The choice to take once `saved` is loaded, after setting `variables` (the step from a choice point's checkpoint is
+       * taken by the path's own story: building a story for the step alone doubled a walk's stories, 2026-11-30). */
+      choose?: { index: number; variables?: Record<string, string | number | boolean> };
+      overrides: Record<string, boolean>; trueTexts: string[]; spent: string[]; thens: number; romance: number; speaker: Speaker;
       /** A battle's quizzes called so far, its score and whether it reached its reasoning stop. */
       quizzes: number; score: number; reasoned: boolean;
       /** What the choices before on the path paid (negative) or gave (positive): money. */
@@ -270,6 +274,10 @@ export function walkScene(walked: SceneWalkInput): number {
       const trueTexts = [...path.trueTexts];
       const story = make(path.overrides, trueTexts);
       story.state.LoadJson(path.saved);
+      if (path.choose) {
+        for (const [name, value] of Object.entries(path.choose.variables ?? {})) story.variablesState.$(name, value);
+        story.ChooseChoiceIndex(path.choose.index);
+      }
       const metadata = parseStoryTags(choiceTags, input.context);
       let speaker = metadata.speaker ?? path.speaker;
       let personId = metadata.speaker ? metadata.speakerPersonId : path.personId;
@@ -357,12 +365,8 @@ export function walkScene(walked: SceneWalkInput): number {
       if (call && battle) {
         const checkpoint = story.state.ToJson();
         const answer = (variables: Record<string, string | number | boolean>, next: Partial<Path>) => {
-          const branch = make(path.overrides, [...trueTexts]);
-          branch.state.LoadJson(checkpoint);
-          for (const [name, value] of Object.entries(variables)) branch.variablesState.$(name, value);
-          branch.ChooseChoiceIndex(0);
           // The game starts a fresh frame after a call; the opponent asks the quiz on the stage (a cue).
-          visit({ ...path, ...next, saved: branch.state.ToJson(), speaker: "narrator", personId: undefined,
+          visit({ ...path, ...next, saved: checkpoint, choose: { index: 0, variables }, speaker: "narrator", personId: undefined,
             ...(stageScene ? { stage: stageAfter(stage, { enemyCue: true }, stageScene) } : {}) }, [], key);
         };
         if (call === "quiz") {
@@ -445,10 +449,7 @@ export function walkScene(walked: SceneWalkInput): number {
         for (const flag of option?.set ?? []) overrides[`flag ${flag}`] = true;
         // A clue the choice records (# clue:; 2026-11-18): a later cond("clue …") of the scene reads it as true.
         for (const id of option?.clues ?? []) overrides[`clue ${id}`] = true;
-        const branch = make(overrides, [...trueTexts]);
-        branch.state.LoadJson(checkpoint);
-        branch.ChooseChoiceIndex(choice.index);
-        visit({ ...path, saved: branch.state.ToJson(), overrides, trueTexts, spent, thens: path.thens + (option?.then ? 1 : 0),
+        visit({ ...path, saved: checkpoint, choose: { index: choice.index }, overrides, trueTexts, spent, thens: path.thens + (option?.then ? 1 : 0),
           autoChain: game && option && autoOptions.includes(option.id) ? [...path.autoChain, gameAt] : [],
           money: path.money + (option?.money ?? 0),
           romance: path.romance + (romanceHere ? 1 : 0), speaker, personId, stage }, choice.tags ?? [], key);

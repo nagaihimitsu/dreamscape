@@ -52,7 +52,7 @@ Claude Code に、確認を挟まずに改善を続けさせるときの一覧�
 
 ## 済み
 
-- `npm run content:build` を約43秒→約18秒にした（4コア）。キャラクターの画像60枚の中身の検査を同時に（約28秒→約7秒、`scripts/content-images.ts`）、全分岐の歩みなどで物語の JSON を1回だけ読む（`scripts/ink-story.ts`）、写真の縮小版の置き場の上限（600）がビルドで使う834枚より小さく毎回234枚作り直していたのを、使う数＋600にした（`scripts/derived-images.ts`）。組み立てを呼ぶ単体テストもその分速くなる（#464）。続けて、中身を確かめ終えたキャラクターの画像を中身の印ごとに覚え、2回目からは約10秒（`scripts/character-image-validation.ts`）。
+- `npm run content:build` を約43秒→約18秒にした（4コア）。キャラクターの画像60枚の中身の検査を同時に（約28秒→約7秒、`scripts/content-images.ts`）、全分岐の歩みなどで物語の JSON を1回だけ読む（`scripts/ink-story.ts`）、写真の縮小版の置き場の上限（600）がビルドで使う834枚より小さく毎回234枚作り直していたのを、使う数＋600にした（`scripts/derived-images.ts`）。組み立てを呼ぶ単体テストもその分速くなる（#464）。続けて、中身を確かめ終えたキャラクターの画像を中身の印ごとに覚え、2回目からは約10秒（`scripts/character-image-validation.ts`、#465）。全分岐の歩みが選択肢ごとに物語を2つ作っていたのを1つにして約8.5秒（`scripts/scene-walk.ts`。会話の道の数 15414 は同じ）。
 - `src/content/content.test.ts` の「warns about a tourism photo…」が、この作業の機械（4コア）で120秒の枠を超えて落ちていた（前からのもの）。確かめる中身はそのままで、3つの写真を1回の組み立てで読むようにし、`buildContent` を4回→2回にした（約86秒で通る）。
 - 2026-11-30 に、昨夜から変えた所に関わる単体テストを流した（`content:build --with-sample` の後に `src/domain`・`src/story`・`src/app`・`src/features`・`src/components`・`src/persistence`・`src/media`・`src/content`、90ファイル・約1230件）。見つけた2つを #461 で直した：#438 の物語の読んだ結果の覚え方が、テストが物語の文を差し替えると古い結果を返していた。`design-tokens.test.ts` の絵のファイル名が #454 の `SceneView` に合っていなかった。残る1件は時間切れで、前からのもの（「ユーザーに見てもらう」）。
 - 試して見送った（2026-11-30、`scripts/dev/measure-start.ts`）：`index.html` でゲーム本体のファイル（`GameApp`・共通のデータ・Ink など6つ）を先に読む形。すぐ始めたときの最初の場面は約8.6秒→約7.7秒になるが、タイトルが約2.1秒→約3.6秒に遅れる（最初のファイルと回線を取り合う）。先に出すタイトルの目的に反するので入れない。先に出すタイトルからゲームのタイトルへの入れ替わりの画面のずれ（CLS）は約0.009で、目に見えるずれはない。
