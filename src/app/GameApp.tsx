@@ -386,7 +386,12 @@ export function GameApp({
     const pressed = titleRequest.current;
     titleRequest.current = undefined;
     if (pressed === "begin") begin();
-    else if (pressed === "credits") setCreditsOpen(true);
+    else if (pressed === "credits") {
+      // The pressed button went with the title before the game: the list opens from this title's own, which takes the
+      // focus first, so closing the list gives it back there.
+      main.current?.querySelector<HTMLButtonElement>("button.credits-entry")?.focus({ preventScroll: true });
+      setCreditsOpen(true);
+    }
   });
   /** 「もう一度この旅を」's 「最初から始める」 at the difficulty chosen there: the journey's opening movie first, as from the title (not in Debug). */
   function beginAgain(memory: string | null, chosen: Difficulty) {
