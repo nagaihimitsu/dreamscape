@@ -1,0 +1,478 @@
+インド編 アルバムの写真の作り直し・ジャイプール（46枚）の Krea 2 用プロンプト
+作成: 2026-11-29 ／ ジャイプール46（09 で頼んだ91件と、クオッカの写る66件を合わせた123件のうちのジャイプールの分。クオッカの写る件は18）
+書き方: authoring/KREA2_PHOTO_GUIDE.md（2026-11-27、クオッカの文は 2026-11-29）のとおり。
+生成の設定: 手引きの3章のとおり（1344×896、batch_size 2。★の項目は 4。★は29件）。filename_prefix は各項目のファイル名。
+送るもの: 良いほうだけ（決めかねたものは両方）。zip は25MBくらいまで。
+
+「替えた所」の行がある件は、前に何度も出なかった表情を、手引き6.3のとおり体の向きや手で分かる別の瞬間に替えた。
+試作（10・11）を待たずに一度に頼む（2026-11-29 のユーザー判断「試作じゃなくて全部出せ！一気に出した方がいい！」）。
+
+################################################################
+
+[J-002] ★「お、踊らせる……！？」
+  ファイル名: J-002
+  場面: 宿の部屋のベッドの端で、アマンからの「踊らせる」の連絡を見た携帯を両手に、肩をすくめて固まる彼女。
+  写る人: ヒロイン（中）
+  服: いつもの服（全身）
+  画角: 全身（1人、部屋を引きで）
+  直す所: 09 で場面は直ったが、画風（髪・襟・バッグ・目と塗り）が変わった。02・05 の画風に戻す。
+  前の絵: gt_album_j002
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman, full figure, head to toe at eye level, in a small Jaipur guesthouse room. In the middle of the room, the young woman sits on the edge of a bed, frozen in shock over the phone held in both hands: eyes wide open with small pupils, eyebrows shot up, mouth dropped open, shoulders jerked up toward her ears, knees pressed together. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. The phone's glowing screen lights her face. The room has pink plaster walls, a carved arched window with a wooden lattice, and a bed with a block-printed cotton cover in red and indigo. Warm late-afternoon light pours through the window.
+
+[J-004] ★「踊りは要相談」に二本線
+  ファイル名: J-004
+  場面: 帳場の前の長椅子で、膝のノートの「踊りは要相談」にペンで二本線を引いた彼女が、肩を落として額に手を当てる。
+  替えた所: 苦笑いの顔は出ないので、二本線を引いた直後に肩を落とし、片手を額に当てる形にした。
+  写る人: ヒロイン（中）
+  服: いつもの服（全身）
+  画角: 全身（1人、座る）
+  直す所: 苦笑いしない（ノートに書いて穏やかに笑うだけ。二本線・汗もない）。
+  前の絵: gt_album_j004
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. A young woman, full figure, head to toe at eye level, in the lobby of a Jaipur haveli guesthouse. In the center, the young woman sits on a cushioned bench with an open notebook on her knee, and her pen has just drawn two thick black lines across the bottom row of the page; her shoulders have dropped, her head tilts down, and her other hand is pressed flat against her forehead, the corners of her mouth pulled tight. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. Behind her are pink plaster walls, a scalloped arch, a wooden reception counter and hanging brass lamps. Warm early-evening lamplight.
+
+[J-011] 二枚を並べて
+  ファイル名: J-011
+  場面: アンベール城の中庭で、手描きと印刷の2枚を胸の高さに並べ、門の上の姿（ガネーシャと孔雀）を見比べる彼女。露店のサリームが冷ややかに見る。
+  写る人: ヒロイン（中）、サリーム（gt_saleem。右）
+  服: いつもの服（全身）
+  画角: 全身（2人、中庭を引きで）
+  直す所: 彼女は2枚の絵を持つが、見比べない。画風（髪・襟・バッグ・目と塗り）も 02・05 に戻す。
+  前の絵: gt_album_j011
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. Two full figures in a wide view of a sandstone courtyard, head to toe at eye level. In the center, the young woman stands holding a small picture in each hand side by side at chest height, her head tilted, her eyes moving from one picture to the other, eyebrows knitted, lips pursed. On the right, the painter sits cross-legged on a mat at his stall, a fine paintbrush in his hand, and watches her coolly with half-lidded eyes. The picture in her left hand is a hand-painted miniature of a fort gate with a small elephant-headed deity painted above the arch; the picture in her right hand is a glossy printed copy of the same gate with a peacock above the arch. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. The painter is a lean Indian man around thirty with chin-length, slightly wavy black hair and a short stubbly beard and mustache, wearing a long beige cotton kurta with a mandarin collar and rolled sleeves, flecked with colorful paint, white churidar trousers and brown leather toe-loop sandals, with paint spots on his forearms. The courtyard of Amber Fort in Jaipur, with honey-yellow sandstone walls, cusped arches and a frescoed gateway behind. Bright midday light.
+
+[J-012] 鏡の間に、四日座った
+  ファイル名: J-012
+  場面: サリームが筆の尻で絵の隅の鏡の間の天井（細かな点）を指し、印刷（金の星）との違いを示す。「鏡の間に、四日座った」に、彼女が恐れ入って見上げる。
+  写る人: サリーム（gt_saleem。左）、ヒロイン（右）
+  服: いつもの服（全身）
+  画角: 全身（2人）
+  直す所: 09 で場面は直ったが、画風（髪・襟・バッグ・目と塗り）が変わった。02・05 の画風に戻す。
+  前の絵: gt_album_j012
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. Two full figures standing side by side in a sandstone courtyard, head to toe at eye level. On the left, the painter points the back end of his paintbrush at one corner of the small painting she holds, answering dryly with half-lidded eyes and a flat mouth. On the right, the young woman holds the small painting in both hands and looks up at him with lifted, knitted eyebrows, parted lips and drawn-in shoulders, awed and guilty, a glossy print tucked under her arm. In that corner of the painting, the ceiling of the Mirror Palace is painted as thousands of tiny glinting dots; on the glossy print the same ceiling is a scatter of gold stars. The painter is a lean Indian man around thirty with chin-length, slightly wavy black hair and a short stubbly beard and mustache, wearing a long beige cotton kurta with a mandarin collar and rolled sleeves, flecked with colorful paint, white churidar trousers and brown leather toe-loop sandals, with paint spots on his forearms. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. Behind them rise the honey-yellow sandstone arches of Amber Fort in Jaipur. Bright daylight.
+
+[J-013] 深く頭を下げる
+  ファイル名: J-013
+  場面: 露店の店主が消えた後、周りの店主たちが黙って見る中、彼女がサリームに深く頭を下げる。
+  写る人: ヒロイン（左）、サリーム（gt_saleem。右）、露店の店主たち（奥）
+  服: いつもの服（全身）
+  画角: 全身（2人、横から）
+  直す所: 09 で場面は直ったが、画風（髪・襟・バッグ・目と塗り）が変わった。02・05 の画風に戻す。
+  前の絵: gt_album_j013
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. Two full figures in a side view, head to toe at eye level, in a large sandstone courtyard. On the left, the young woman bows deeply from the waist: her upper body bent level with the ground, head lowered below her shoulders, eyes shut tight, eyebrows drawn together, lips pressed firmly, hands pressed together before her knees. On the right, the painter sits on a mat at his stall and regards her quietly, eyes level, mouth set. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. The painter is a lean Indian man around thirty with chin-length, slightly wavy black hair and a short stubbly beard and mustache, wearing a long beige cotton kurta with a mandarin collar and rolled sleeves, flecked with colorful paint, white churidar trousers and brown leather toe-loop sandals, with paint spots on his forearms. A few stall keepers stand watching in silence far in the background. The courtyard of Amber Fort in Jaipur, honey-yellow sandstone with a frescoed gateway in the distance. Bright afternoon light.
+
+[J-015] 裏に書かれた名前
+  ファイル名: J-015
+  場面: サリームが裏に細い筆で名前を書き入れた絵を両手で差し出し、彼女が両手で受け取る。
+  写る人: サリーム（gt_saleem。左）、ヒロイン（右）
+  服: いつもの服（全身）
+  画角: 全身（2人）
+  直す所: 09 で場面は直ったが、画風（髪・襟・バッグ・目と塗り）が変わった。02・05 の画風に戻す。
+  前の絵: gt_album_j015
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. Two full figures facing each other under sandstone arches, head to toe at eye level. On the left, the painter holds out a small painting with both hands, its back turned up with a tiny fresh brushstroke mark in one corner, and the corners of his mouth lift faintly as his face softens. On the right, the young woman reaches out with both hands to take it, her eyes soft and glistening, her lips trembling. Their hands meet on the painting between them. The painter is a lean Indian man around thirty with chin-length, slightly wavy black hair and a short stubbly beard and mustache, wearing a long beige cotton kurta with a mandarin collar and rolled sleeves, flecked with colorful paint, white churidar trousers and brown leather toe-loop sandals, with paint spots on his forearms. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. Behind them stand the honey-yellow sandstone arches and carved pillars of Amber Fort in Jaipur. Warm late-afternoon light.
+
+[J-020] ★十二時ちょうど、届かない影
+  ファイル名: J-020
+  場面: ジャンタル・マンタルの大日時計の下、正午。ディヴィヤが携帯を掲げて固まり、彼女が見下ろす目盛りの上で、影の先が正午の線の手前で止まっている。
+  写る人: ディヴィヤ（gt_divya。左）、ヒロイン（中）、シャーストリー（gt_shastri。右）
+  服: いつもの服（全身）。ディヴィヤの携帯は光る画面だけ
+  画角: 全身（3人、やや引き）
+  直す所: 大日時計が黄色い円錐になった（09）。今の絵（05）は影と正午の線・驚きがない。大日時計の形（三角の壁と両側の弧）をはっきり書く。
+  前の絵: gt_album_j020
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. Three full figures, a medium-wide shot at eye level, at the foot of a giant sundial. On the left, the scientist holds her phone up at arm's length, its screen glowing, frozen in disbelief: eyes wide behind her glasses, eyebrows shot up, mouth dropped open. In the center, the young woman bends forward with her hands on her knees, staring down at the curved marble scale at their feet, where the sharp edge of the sundial's shadow stops a hand's width short of a bold engraved noon line. On the right, the astrologer stands leaning forward and looks down at the same spot with calm, half-closed eyes. The scientist is a slim Indian woman in her late twenties, with black hair in a high messy ponytail, black rectangular glasses, a small red bindi, small hoop earrings and a cartilage piercing, wearing a white crew-neck t-shirt under a long open navy kurta-style jacket with tonal embroidered borders, dark blue skinny jeans and white sneakers with navy stripes, a black band watch. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. The astrologer is a thin elderly Indian man in his seventies, balding on top with wispy white hair at the sides, three horizontal white ash lines on his forehead and a deeply wrinkled face, wearing a white short-sleeved round-neck kurta, a white dhoti and a frayed beige shawl over one shoulder, barefoot, with a knotted wooden walking staff. Behind them rises the Samrat Yantra at Jantar Mantar in Jaipur: a giant right-triangle wall of rust-red plastered stone, its long straight sloping top edge lined with a steep staircase climbing toward the sky, flanked on both sides by huge curved quarter-circle bands of white marble marked with fine engraved hour lines. Blazing noon sun, short sharp shadows.
+
+[J-025] ★「うちの大根に影が落ちてるよ」
+  ファイル名: J-025
+  場面: ハワー・マハルを見上げて立ち止まった彼女の影が、野菜売りの大根に落ちる。「うちの大根に影が落ちてるよ」に、あわてて一歩下がって謝る。
+  写る人: ヒロイン（左）、ガウラ（gt_gaura。右下）
+  服: いつもの服（全身）。ガウラの日傘は竿にくくりつけて開いている
+  画角: 全身（2人）
+  直す所: 申し訳なさそうな顔は出たが、慌てる勢いが弱い。画風（髪・襟・バッグ・目と塗り）も 02・05 に戻す。
+  前の絵: gt_album_j025
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. Two full figures on a sidewalk, head to toe at eye level. On the left, the young woman hops back a step in a flustered apology: both palms raised in front of her chest, eyebrows shot up and tilted with worry, eyes wide, mouth open mid-word, a big sweat drop on her temple. Her shadow falls across the radishes, carrots and okra laid out on a cloth at her feet. At the lower right, the vegetable seller sits on the cloth under an old beige parasol lashed open to a wooden pole, scowling up at her and jabbing a finger at the shadow. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. The vegetable seller is a thin elderly Indian woman in her seventies, with grey hair pulled back under the end of her saree draped over her head, a small red bindi, deep wrinkles, small gold earrings and a thin gold necklace, wearing a faded rose-red cotton saree with block-printed floral borders and tassels, gold bangles on both wrists, barefoot. Behind them rises the pink and red sandstone facade of Hawa Mahal in Jaipur, a tall honeycomb of small latticed windows and tiny domed balconies. Bright morning light.
+
+[J-029] ★「施しはいらないよ」
+  ファイル名: J-029
+  場面: 入場券をおごると言いかけて「施しはいらないよ」と手のひらで断られ、聞きもしなかったことに気づいて固まる彼女。
+  写る人: ヒロイン（左）、ガウラ（gt_gaura。右）
+  服: いつもの服（腰から上）。ガウラの日傘は竿にくくりつけて開いている
+  画角: 腰から上（2人）
+  直す所: 09 で場面は直ったが、画風（髪・襟・バッグ・目と塗り）が変わった。02・05 の画風に戻す。
+  前の絵: gt_album_j029
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. Two figures from the waist up at eye level, on a sidewalk. On the left, the young woman, half-bent toward the seller, freezes as her mistake sinks in: lips pressed together, eyes glancing aside, eyebrows tilted up, a sweat drop on her temple, rubbing the back of her neck with one hand. On the right, the vegetable seller sits under an old beige parasol lashed open to a wooden pole, chin raised, stern and proud, one flat palm pushed out toward her in refusal. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip. The vegetable seller is a thin elderly Indian woman in her seventies, with grey hair pulled back under the end of her saree draped over her head, a small red bindi, deep wrinkles, small gold earrings and a thin gold necklace, wearing a faded rose-red cotton saree with block-printed floral borders and tassels, gold bangles on both wrists, barefoot. Radishes and okra lie on her cloth, and behind them rises the pink sandstone facade of Hawa Mahal with its rows of small latticed windows. Early-afternoon light.
+
+[J-035] ★審判、吹き出す
+  ファイル名: J-035
+  場面: 「王様には、重量制限がなかったんだよ」に、審判の彼女が吹き出して両手で口を押さえる。母は息子をにらみ、息子は漬物の袋を吊るした秤を掲げる。
+  写る人: ヒロイン（左）、スシュマ（gt_sushma。中）、ヴィシャール（gt_vishal。右）
+  服: いつもの服（全身）。スシュマの麻袋は肩に掛けず、息子の秤に吊るす（袋は1つ）
+  画角: 全身（3人、やや引き）
+  直す所: 09 で場面は直ったが、画風（髪・襟・バッグ・目と塗り）が変わった。02・05 の画風に戻す。
+  前の絵: gt_album_j035
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. Three full figures, a medium-wide shot at eye level, in a pink palace pavilion. On the left, the young woman bursts out laughing and claps both hands over her own mouth, cheeks puffed, eyes squeezed into crescents, shoulders shaking. In the center, the mother glares at her son with her hands on her hips. On the right, the son smirks and holds up a hanging dial luggage scale, a large jute bag crammed with glass pickle bottles dangling from its hook. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. The mother is a plump Indian woman in her fifties with grey-streaked black hair in a low bun, a round red bindi, gold drop earrings and a thin gold chain, wearing a bright orange saree with gold paisley print and a tasseled pallu, gold bangles on both wrists and brown flip-flop sandals. The son is a slim Indian man in his mid-twenties with short, messy black hair and light stubble, wearing an open light blue chambray shirt with rolled sleeves over a plain white T-shirt, beige chinos with a brown belt, white sneakers and a black-strap wristwatch. Beside them stand two giant silver urns taller than a person, in a pink and cream pavilion of the City Palace in Jaipur with scalloped arches. Bright daylight.
+
+[J-038] ★二キロと、毎週の電話
+  ファイル名: J-038
+  場面: ヴィシャールが母の肩に手を置き、彼女が秤を指さして「なくなるたびに、電話する理由ができます」。
+  写る人: ヒロイン（左）、ヴィシャール（gt_vishal。右）、スシュマ（gt_sushma。右）
+  服: いつもの服（全身）。スシュマの麻袋は足もとに置く（袋は1つ）
+  画角: 全身（3人、やや引き）
+  直す所: 09 で場面は直ったが、画風（髪・襟・バッグ・目と塗り）が変わった。02・05 の画風に戻す。
+  前の絵: gt_album_j038
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. Three full figures, a medium-wide shot at eye level, in a palace courtyard. On the right, the son and his mother stand side by side: he holds a hanging dial luggage scale in one hand and rests the other on her shoulder with a rueful grin; she purses her lips in mock firmness, her eyes wet, a large jute bag crammed with glass pickle bottles at her feet. On the left, the young woman points at the scale, eyes bright and earnest, leaning toward them. The son is a slim Indian man in his mid-twenties with short, messy black hair and light stubble, wearing an open light blue chambray shirt with rolled sleeves over a plain white T-shirt, beige chinos with a brown belt, white sneakers and a black-strap wristwatch. The mother is a plump Indian woman in her fifties with grey-streaked black hair in a low bun, a round red bindi, gold drop earrings and a thin gold chain, wearing a bright orange saree with gold paisley print and a tasseled pallu, gold bangles on both wrists and brown flip-flop sandals. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. The pink courtyard of the City Palace in Jaipur, with cream-trimmed scalloped arches and carved balconies. Warm afternoon light.
+
+[J-041] 鳩の王さま
+  ファイル名: J-041
+  場面: アルバート・ホールの前の広場で穀物を撒いた瞬間、クオッカの頭と肩に鳩が乗り、彼女が「鳩の王さま」と笑い出す。
+  写る人: クオッカ（中）、ヒロイン（左）
+  服: いつもの服（全身）
+  画角: 全身（2人）
+  直す所: 09 で場面は直ったが、画風（髪・襟・バッグ・目と塗り）が変わった。02・05 の画風に戻す。クオッカを新しい姿にする。
+  前の絵: gt_album_j041
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. Two full figures on a sunny plaza, head to toe at eye level. In the center, the quokka holds out both paws full of grain, a grey pigeon perched on his head and another on his shoulder, his ears flicked back. On the left, a few steps away, the young woman stands with her head thrown back laughing, eyes crinkled shut, mouth wide open, one finger pointing at him. The quokka is a small anthropomorphic quokka traveler about 95 centimetres tall, the top of his head reaching her waist, with cute chibi proportions and an oversized round head, large round ears with darker brown insides and small fur tufts, smooth warm caramel-brown fur, big round glossy dark-brown eyes with small white star-shaped highlights, a small dark-brown button nose, a tiny cat-like smile, small paws and a long slender tapering tail, wearing a loose light grey pullover hoodie with the hood bunched around his neck, white drawstrings and a front pouch pocket, dark charcoal-grey trousers with rolled-up cuffs, and black shoes. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. Behind them rises the Albert Hall Museum in Jaipur, a long building of pale cream and buff sandstone with small white domed pavilions, carved arched balconies and a central tower. Hundreds of grey pigeons cover the plaza. Bright morning sun, drifting feathers.
+
+[J-043] 鳩よけの背中に、一羽
+  ファイル名: J-043
+  場面: 彼女の前に立ち、両腕を広げて鳩よけになるクオッカ。その背中に鳩が一羽乗っていて、彼女が「背中に一羽、乗ってるよ」と笑って指さす。
+  写る人: クオッカ（中。横向き）、ヒロイン（右）
+  服: いつもの服（全身）
+  画角: 全身（2人、横から）
+  直す所: 09 で場面は直ったが、画風（髪・襟・バッグ・目と塗り）が変わった。02・05 の画風に戻す。クオッカを新しい姿にする。
+  前の絵: gt_album_j043
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. Two full figures on a plaza, head to toe at eye level, in a side view. In the middle, the quokka faces left toward a flock of pigeons on the ground, seen in profile with his head and body turned the same way, arms spread wide like a shield, and a single grey pigeon perches on his back between his shoulders. On the right, the young woman stands a step behind him, facing the viewer, giggling with her shoulders shaking and pointing at the pigeon on his back. The quokka is a small anthropomorphic quokka traveler about 95 centimetres tall, the top of his head reaching her waist, with cute chibi proportions and an oversized round head, large round ears with darker brown insides and small fur tufts, smooth warm caramel-brown fur, big round glossy dark-brown eyes with small white star-shaped highlights, a small dark-brown button nose, a tiny cat-like smile, small paws and a long slender tapering tail, wearing a loose light grey pullover hoodie with the hood bunched around his neck, white drawstrings and a front pouch pocket, dark charcoal-grey trousers with rolled-up cuffs, and black shoes. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. The plaza of the Albert Hall Museum in Jaipur, pale cream and buff sandstone with small white domed pavilions and carved arched balconies. Bright daylight.
+
+[J-044] ★柱の陰の女の子
+  ファイル名: J-044
+  場面: 遠足の列から取り残され、柱の陰で三つ編みの先を握る女の子の前に、彼女がしゃがんで目の高さを合わせる。
+  替えた所: おびえの顔は出ないので、女の子が柱の陰に半身を隠し、三つ編みの先を両手で握って片目だけのぞかせる形にした。
+  写る人: カヴィヤ（gt_kavya。右）、ヒロイン（左）、先生と生徒たち（奥）
+  服: いつもの服（全身）
+  画角: 全身（2人、やや引き）
+  直す所: 女の子が落ち着いた笑顔で、おびえていない（三つ編みの先も握らない）。
+  前の絵: gt_album_j044
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. Two full figures in a museum gallery, a medium-wide shot at eye level. On the right, the girl hides behind a carved stone pillar with half of her body tucked out of sight, clutching the tip of one braid in both fists under her chin and peeking around the edge of the pillar with one eye, her shoulders hunched high. On the left, the young woman crouches down to the girl's eye level a step from the pillar and holds out one open hand, her head tilted, her eyes soft. The girl is an 8-year-old Indian girl with black hair parted in the middle and worn in two long braids, a tiny red bindi and large dark eyes, wearing a school uniform of a light blue short-sleeved collared blouse under a navy blue pinafore dress with a front pocket, white socks and black Mary Jane shoes. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. Pale stone arches, carved pillars and glass display cases of the Albert Hall Museum in Jaipur; far in the background, a teacher and a group of schoolchildren wait at the top of a staircase. Soft daylight from tall windows.
+
+[J-047] 「先生！　わたし、見た！」
+  ファイル名: J-047
+  場面: 女の子が振り向いて「先生！　わたし、見た！」と、奥の先生と生徒たちのほうへ走っていく。彼女はそれを見送る。
+  写る人: カヴィヤ（gt_kavya。中）、ヒロイン（左）、先生と生徒たち（右の奥）
+  服: いつもの服（全身）
+  画角: 全身（2人、横から引きで）
+  直す所: 09 で場面は直ったが、画風（髪・襟・バッグ・目と塗り）が変わった。02・05 の画風に戻す。
+  前の絵: gt_album_j047
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A wide side view down a long museum gallery at eye level, two full figures. In the middle, the girl runs to the right toward her class, braids flying, one arm raised high, mouth open in a proud shout. On the left, the young woman stands watching her go, one hand at her chest, her eyes soft and proud. The girl is an 8-year-old Indian girl with black hair parted in the middle and worn in two long braids, a tiny red bindi and large dark eyes, wearing a school uniform of a light blue short-sleeved collared blouse under a navy blue pinafore dress with a front pocket, white socks and black Mary Jane shoes. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. At the far right end, a teacher and a few schoolchildren wait by a doorway in the distance. Pale stone arches and glass display cases of the Albert Hall Museum in Jaipur. Soft indoor daylight.
+
+[J-050] ★じっと見ると、負けちゃう
+  ファイル名: J-050
+  場面: ジャイガル城の門の前で、地図の値段をめぐるクオッカと男の子のにらめっこ。胸を張って目が泳ぐ男の子を、後ろの彼女が面白がって見る。
+  写る人: クオッカ（左。横顔）、ラージュー（gt_raju。右。横顔）、ヒロイン（中の後ろ）
+  服: いつもの服（全身）
+  画角: 全身（3人、やや引き）
+  直す所: にらめっこは出たが、男の子のシャツに字のような文字。画風（髪・襟・バッグ・目と塗り）も 02・05 に戻す。クオッカを新しい姿にする。
+  前の絵: gt_album_j050
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. Three full figures, a medium-wide shot at eye level, at a fort gate. On the left, the quokka and, on the right, the boy lean toward each other nose to nose in profile in a staring contest: the quokka glares with narrowed, unblinking eyes and his mouth pressed into a tight line; the boy puffs out his chest, his eyes darting sideways, a sweat drop on his brow. In the middle behind them, the young woman bends forward with her hands on her knees, watching with a delighted grin. The quokka is a small anthropomorphic quokka traveler about 95 centimetres tall, the top of his head reaching her waist, with cute chibi proportions and an oversized round head, large round ears with darker brown insides and small fur tufts, smooth warm caramel-brown fur, big round glossy dark-brown eyes with small white star-shaped highlights, a small dark-brown button nose, small paws and a long slender tapering tail, wearing a loose light grey pullover hoodie with the hood bunched around his neck, white drawstrings and a front pouch pocket, dark charcoal-grey trousers with rolled-up cuffs, and black shoes. The boy is a small 10-year-old Indian boy with messy, curly black hair, freckles across his cheeks and nose and a yellow pencil tucked behind his ear, wearing a baggy, smudged dark green T-shirt, olive-brown drawstring shorts and worn brown sandals. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. Behind them stands the massive reddish-ochre sandstone gate of Jaigarh Fort with its arched passage and battlements on the hilltop. Morning light.
+
+[J-051] 値段で地図が変わった
+  ファイル名: J-051
+  場面: 値切った分、男の子がむくれてポケットから別の、バツ印の少し小さい地図を出す。「値段で地図が変わった！」と彼女が笑う。
+  写る人: ラージュー（gt_raju。右）、ヒロイン（左）
+  服: いつもの服（全身）
+  画角: 全身（2人）
+  直す所: 09 で場面は直ったが、画風（髪・襟・バッグ・目と塗り）が変わった。02・05 の画風に戻す。
+  前の絵: gt_album_j051
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. Two full figures on a fort rampart, head to toe at eye level. On the right, the boy pouts with puffed cheeks, a hand-drawn map in one hand, and pulls a second, smaller folded map out of his shorts pocket with the other; the second map, on lined notebook paper, has a smaller red X. On the left, the young woman bursts out laughing, hands pressed together, eyes crinkled, mouth wide open. The boy is a small 10-year-old Indian boy with messy, curly black hair, freckles across his cheeks and nose and a yellow pencil tucked behind his ear, wearing a baggy, smudged dark green T-shirt, olive-brown drawstring shorts and worn brown sandals. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. Behind them stand the reddish-ochre battlements of Jaigarh Fort, with the hills beyond. Bright daylight.
+
+[J-052] 世界最大の、車輪のついた大砲
+  ファイル名: J-052
+  場面: 屋根の下の車輪つきの巨大な大砲ジャイヴァーナの前で、男の子が両腕を広げて「三十五キロ先まで飛んだ」と語る。
+  写る人: ラージュー（gt_raju。左）、ヒロイン（右）
+  服: いつもの服（全身）
+  画角: 全身（2人、引きで）
+  直す所: 09 で場面は直ったが、画風（髪・襟・バッグ・目と塗り）が変わった。02・05 の画風に戻す。
+  前の絵: gt_album_j052
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. Two full figures in a wide view, head to toe at eye level. On the left, the boy flings both arms wide, telling a tall tale with his mouth open and eyebrows raised, a crumpled hand-drawn map with a big red X in one fist. On the right, the young woman listens with one eyebrow raised and her head tilted, half believing him. The boy is a small 10-year-old Indian boy with messy, curly black hair, freckles across his cheeks and nose and a yellow pencil tucked behind his ear, wearing a baggy, smudged dark green T-shirt, olive-brown drawstring shorts and worn brown sandals. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. Behind them stands the Jaivana cannon at Jaigarh Fort: an enormous long dark iron barrel resting on a carriage with two giant spoked wheels, under an open-sided shelter roof on slim pillars. Bright late-morning sun.
+
+[J-059] ★耳まで赤くして、手を差し出す
+  ファイル名: J-059
+  場面: ジャル・マハルの遊歩道で「花嫁さんのやつ……」と照れながらも、ファルハーナに手を差し出す彼女。
+  替えた所: 照れ・赤面は出ないので、顔をそむけて帽子のつばを引き下げながら、もう片方の腕はまっすぐ差し出す形にした。
+  写る人: ヒロイン（左）、ファルハーナ（gt_farhana。右）
+  服: いつもの服（全身）
+  画角: 全身（2人、座る）
+  直す所: 落ち着いた笑顔で手を出すだけで、照れていない。
+  前の絵: gt_album_j059
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. Two full figures seated by a lake, head to toe at eye level. On the left, the young woman sits on a low stool with her face turned hard away from the henna artist, pulling the brim of her cap down over her eyes with her free hand, her shoulders hunched up to her ears; yet her other arm is stretched straight out toward the artist, palm open and offered. On the right, the henna artist sits facing her with one eyebrow raised in amusement, a henna cone poised in her fingers. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. The henna artist is a slim young Indian woman in her twenties, with center-parted black hair in a long single braid over one shoulder, a tiny dark dot on her forehead and several small ear studs, wearing a dark green knee-length kurta with gold paisley and floral embroidery, white salwar trousers, a tasselled pale pink dupatta, thin gold bangles and brown sandals, her hands stained with henna. Behind them, the honey-colored Jal Mahal palace floats in the middle of Man Sagar Lake in Jaipur, with low hills beyond. Golden late-afternoon light glitters on the water.
+
+[J-063] ★「いじわる！」
+  ファイル名: J-063
+  場面: ジャル・マハルを背にした湖のほとりで、焼きとうもろこしを背中の後ろへ遠ざけてにやりとするクオッカと、メヘンディの手で取れずにむくれる彼女。
+  写る人: クオッカ（左）、ヒロイン（右）
+  服: いつもの服（全身）。両手に描きたてのメヘンディ
+  画角: 全身（2人）
+  直す所: むくれ顔は出たが、とうもろこしを遠ざける形が弱い。10 の試作でも髪が暗く波が強く、クオッカが本物の動物寄りだった。画風（髪・襟・バッグ・目と塗り）も 02・05 に戻す。クオッカを新しい姿にする。
+  前の絵: gt_album_j063
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. Two full figures by a lake, head to toe at eye level. On the left, the quokka stands facing right with a teasing grin and raised eyebrows, holding a charred roasted corn cob far out behind his back at arm's length, away from her. On the right, the young woman pouts at him: cheeks puffed out, lips pushed into a pout, eyebrows drawn together, both hands held up stiffly at her chest with fingers spread, her palms and the backs of her hands covered in fresh dark-brown henna patterns. The quokka is a small anthropomorphic quokka traveler about 95 centimetres tall, the top of his head reaching her waist, with cute chibi proportions and an oversized round head, large round ears with darker brown insides and small fur tufts, smooth warm caramel-brown fur, big round glossy dark-brown eyes with small white star-shaped highlights, a small dark-brown button nose, small paws and a long slender tapering tail, wearing a loose light grey pullover hoodie with the hood bunched around his neck, white drawstrings and a front pouch pocket, dark charcoal-grey trousers with rolled-up cuffs, and black shoes. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. Behind them, the honey-colored Jal Mahal palace floats in the middle of Man Sagar Lake in Jaipur, with low hills beyond. Golden late-afternoon light glitters on the water.
+
+[J-067] ★「花嫁さん？」「違います！」
+  ファイル名: J-067
+  場面: 腕輪の店で「あなた、花嫁さん？」と聞かれ、「違います！　ただの招待客です！」と両手を振って打ち消す彼女。
+  替えた所: 赤面は書かず、両手を振ってのけぞる打ち消しの形だけにした。
+  写る人: ヒロイン（左）、ナスリーン（gt_nasreen。右）
+  服: いつもの服（全身）
+  画角: 全身（2人）
+  直す所: 今の絵（05）は同じ彼女が2人（左の大写し）で、笑顔で手を振るだけ。09 の B は打ち消す顔が出たが、貼り紙に英字のような字。壁は腕輪の棚だけにする。
+  前の絵: gt_album_j067
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. Two full figures in a tiny bangle shop, head to toe at eye level. On the left, the young woman stands at the counter in flustered denial: both hands waving fast in front of her chest, eyes wide, mouth open mid-shout, a sweat drop on her temple, leaning back. On the right, the bangle seller leans over the counter toward her with curious, gleaming eyes and a sly grin. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. The bangle seller is a plump, round-faced Indian woman around fifty with center-parted black hair in a low bun, a small red bindi and gold jhumka earrings, wearing a deep purple kurta with gold paisley print, loose black salwar trousers, a mustard-yellow paisley dupatta over one shoulder, stacks of red, green and gold glass bangles on both wrists, black sandals. Every wall of the tiny shop in Johari Bazaar, Jaipur, is stacked from floor to ceiling with rows of red, green, gold and pink lac bangles. Warm bulb light.
+
+[J-068] ★手首で、からんって鳴った
+  ファイル名: J-068
+  場面: ナスリーンに指の付け根をぎゅっと寄せられて腕輪を通され、「いたた……！」と体を引く彼女。
+  替えた所: 痛がる顔は2回出なかったので、手を握られたまま肩と頭を大きく後ろへ引き、もう片方の手で机のはしをつかむ形にした。
+  写る人: ナスリーン（gt_nasreen。右。机の向こう）、ヒロイン（左）
+  服: いつもの服（全身）
+  画角: 全身（2人）
+  直す所: 1人ずつで鞄も彼女にあるが、腕輪を通す・痛がる形がない。画風（髪・襟・バッグ・目と塗り）も 02・05 に戻す。
+  前の絵: gt_album_j068
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. Two full figures at the counter of a tiny bangle shop, head to toe at eye level. On the right, behind the counter, the bangle seller grips the young woman's hand in both of hers, squeezing the fingers together into a narrow point, and pushes a red lac bangle studded with small glass stones over her knuckles. On the left, the young woman leans her shoulders and head far back away from the counter, her free hand clutching the counter edge, teeth clenched, one eye squeezed shut. The bangle seller is a plump, round-faced Indian woman around fifty with center-parted black hair in a low bun, a small red bindi and gold jhumka earrings, wearing a deep purple kurta with gold paisley print, loose black salwar trousers, a mustard-yellow paisley dupatta over one shoulder, stacks of red, green and gold glass bangles on both wrists, black sandals. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. Every wall of the tiny shop in Johari Bazaar, Jaipur, glows with rows of colorful lac bangles. Warm bulb light.
+
+[J-070] ★欲しい、を先に言ったら
+  ファイル名: J-070
+  場面: 「欲しいです。……でも、もう少しだけ安く」に「欲しい、を先に言ったら、値切れないのよ」と笑われ、しょんぼりする彼女。
+  写る人: ヒロイン（左）、ナスリーン（gt_nasreen。右）
+  服: いつもの服（腰から上）
+  画角: 腰から上（2人）
+  直す所: 09 で場面は直ったが、画風（髪・襟・バッグ・目と塗り）が変わった。02・05 の画風に戻す。
+  前の絵: gt_album_j070
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. Two figures from the waist up, both at the same distance from the viewer, in a tiny bangle shop. On the left, the young woman stands in front of the counter, deflated: shoulders slumped, head drooping forward, eyes cast down, eyebrows tilted up in dismay, lips pushed into a small wobbly pout. On the right, the bangle seller sits behind the counter and throws her head back laughing, one hand slapping the counter. A pair of marbled pink-and-orange lac bangles lies on the counter between them. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip. The bangle seller is a plump, round-faced Indian woman around fifty with center-parted black hair in a low bun, a small red bindi and gold jhumka earrings, wearing a deep purple kurta with gold paisley print, loose black salwar trousers, a mustard-yellow paisley dupatta over one shoulder, stacks of red, green and gold glass bangles on both wrists, black sandals. Walls of colorful lac bangles fill the tiny shop in Johari Bazaar, Jaipur. Warm bulb light.
+
+[J-071] ★旦那さんの分
+  ファイル名: J-071
+  場面: ナスリーンが笑って細い腕輪を一本おまけに足し、「旦那さんの分よ」とクオッカの手首にはめる。彼女は両手で口を覆う。
+  写る人: ナスリーン（gt_nasreen。右）、クオッカ（中）、ヒロイン（左）
+  服: いつもの服（全身）
+  画角: 全身（3人、やや引き）
+  直す所: クオッカを新しい姿にする。
+  前の絵: gt_album_j071
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. Three full figures, a medium-wide shot at eye level, in a tiny bangle shop. On the right, behind the counter, the bangle seller laughs and slips a thin gold bangle onto the quokka's wrist. In the center, the quokka holds out one paw across the counter and stares at the bangle with round eyes. On the left, the young woman covers her mouth with both hands, eyes wide, shoulders drawn up. The bangle seller is a plump, round-faced Indian woman around fifty with center-parted black hair in a low bun, a small red bindi and gold jhumka earrings, wearing a deep purple kurta with gold paisley print, loose black salwar trousers, a mustard-yellow paisley dupatta over one shoulder, stacks of red, green and gold glass bangles on both wrists, black sandals. The quokka is a small anthropomorphic quokka traveler about 95 centimetres tall, the top of his head reaching her waist, with cute chibi proportions and an oversized round head, large round ears with darker brown insides and small fur tufts, smooth warm caramel-brown fur, big round glossy dark-brown eyes with small white star-shaped highlights, a small dark-brown button nose, a tiny cat-like smile, small paws and a long slender tapering tail, wearing a loose light grey pullover hoodie with the hood bunched around his neck, white drawstrings and a front pouch pocket, dark charcoal-grey trousers with rolled-up cuffs, and black shoes. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. Every wall of the tiny shop in Johari Bazaar, Jaipur, is stacked with rows of red, green, gold and pink lac bangles. Warm bulb light.
+
+[J-080] 正面から来てほしい
+  ファイル名: J-080
+  場面: ナハルガル城の王妃たちの部屋の前を並んで歩きながら、彼女が真剣な顔で「正面から来てほしい」と言う。
+  写る人: ヒロイン（左）、クオッカ（右。後ろ寄りの横顔）
+  服: いつもの服（全身）
+  画角: 全身（2人、斜め後ろから）
+  直す所: クオッカを新しい姿にする。
+  前の絵: gt_album_j080
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. Two full figures walking side by side down a long corridor, head to toe, seen from slightly behind and to the side. On the left, the young woman turns her face toward him as she walks, eyebrows level, eyes steady, lips parted mid-sentence, her expression serious. On the right, the quokka walks beside her and looks up at her, seen from behind in three-quarter view. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. The quokka is a small anthropomorphic quokka traveler about 95 centimetres tall, the top of his head reaching her waist, with cute chibi proportions and an oversized round head, large round ears with darker brown insides and small fur tufts, smooth warm caramel-brown fur, big round glossy dark-brown eyes with small white star-shaped highlights, a small dark-brown button nose, a tiny cat-like smile, small paws and a long slender tapering tail, wearing a loose light grey pullover hoodie with the hood bunched around his neck, white drawstrings and a front pouch pocket, dark charcoal-grey trousers with rolled-up cuffs, and black shoes. A long corridor of Madhavendra Bhawan at Nahargarh Fort in Jaipur: cream plaster walls, identical arched doorways repeating into the distance, faded floral frescoes, and a sunlit courtyard glimpsed through one arch. Soft afternoon light falls in stripes across the floor.
+
+[J-089] ジャイプールでもらったものだけの朝ごはん
+  ファイル名: J-089
+  場面: 宿の中庭の朝食。大根のパラーターの横で、鞄から出したライムの漬物の小瓶を開けて「ジャイプールでもらったものだけで出来てる」と喜ぶ彼女。
+  写る人: ヒロイン（中）
+  服: いつもの服（全身）
+  画角: 全身（1人、中庭を引きで）
+  直す所: 09 で場面は直ったが、画風（髪・襟・バッグ・目と塗り）が変わった。02・05 の画風に戻す。
+  前の絵: gt_album_j089
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman, full figure, head to toe at eye level, in a guesthouse courtyard. In the middle of the courtyard, the young woman sits at a small round breakfast table, lifting the lid off a small glass jar of oily yellow-green lime pickle and grinning down at it, eyes bright, cheeks lifted. A golden stuffed flatbread with shredded white radish peeking out and a small bowl of yogurt sit side by side on the table in front of her. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. A pink-walled haveli courtyard in Jaipur with arches, potted plants, a tiled floor and carved balconies above. Fresh morning sunlight falls across the courtyard.
+
+[J-091] ★親指の付け根の、自分の名前
+  ファイル名: J-091
+  場面: 夜の中庭のベンチで、親指の付け根の、蔓が三回巻いた所に模様のふりをした自分の名前を見つけ、照れて顔をそむける彼女。
+  替えた所: 照れ・赤面は出ないので、メヘンディの手のひらを肩の横に掲げたまま、顔をそむけて帽子のつばを引き下げる形にした。
+  写る人: ヒロイン（中）
+  服: いつもの服（全身）。手のひらにメヘンディ（名前の字は描かず、蔓の中の小さな飾り）
+  画角: 全身（1人、座る。少し引き）
+  直す所: 今の絵は同じ彼女が2人（2こま）で、照れでなく満面の笑み。09 は手前に余分な手のひら／彼女が2人。
+  前の絵: gt_album_j091
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. A young woman, full figure, head to toe at eye level, seen from a few metres away, sitting on a wooden bench in a guesthouse courtyard at night. In the middle, the young woman sits under a hanging lantern and holds her left hand up beside her shoulder, palm facing the viewer, while she turns her face away to the side and pulls the brim of her cap down with her right hand, her shoulders drawn up. Her palm carries fine orange-brown henna line art of vines, petals and a peacock-feather outline, and at the base of her thumb a vine coils three times around tiny curls. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. Pink walls and arches of a Jaipur haveli courtyard, potted plants beside the bench. Warm lantern light and deep blue shadows.
+
+[J-092] ★隠してあったのは、FARHANA
+  ファイル名: J-092
+  場面: 蔓の中から模様のふりをした英字と数字の列が出てきて、「ファルハーナさん自身の宣伝だった！」と笑い転げる彼女。
+  写る人: ヒロイン（中）
+  服: いつもの服（全身）。手のひらにメヘンディ（字は描かず、読めない飾りの列）
+  画角: 全身（1人、座る。少し引き）
+  直す所: 09 で場面は直ったが、画風（髪・襟・バッグ・目と塗り）が変わった。02・05 の画風に戻す。
+  前の絵: gt_album_j092
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. A young woman, full figure, head to toe at eye level, seen from a few metres away, sitting on a wooden bench in a guesthouse courtyard at night. In the middle, the young woman sits under a warm lantern, doubled over laughing: bent forward, eyes crinkled shut with tears at the corners, mouth wide open, one arm wrapped around her stomach, her other hand holding up her hennaed palm. The palm carries orange henna vines and petals with a tiny hidden row of curly marks along one vine. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. Pink walls and arches of a Jaipur haveli courtyard. Warm lantern light and deep blue shadows.
+
+[J-095] ★一晩で濃くなった色
+  ファイル名: J-095
+  場面: 朝の帳場で、一晩で赤茶色に濃くなった模様を見たフロントの女性が「濃く染まるほど、愛される」。「だ、旦那さまはいないです！」と顔をそむける彼女。
+  替えた所: 照れて打ち消す顔は出ないので、手首を持たれたまま顔をそむけ、もう片方の手のひらで顔の下半分を隠す形にした。
+  写る人: フロントの女性（gt_jaipur_hotel_front。右。帳場の向こう）、ヒロイン（左）
+  服: いつもの服（全身）。手に赤茶色に濃くなったメヘンディ
+  画角: 全身（2人）
+  直す所: 今の絵（05）は手を振る笑顔で、照れて打ち消す顔でない。手のメヘンディも見えない。
+  前の絵: gt_album_j095
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. Two full figures at a guesthouse front desk, head to toe at eye level. On the right, behind the front desk, the receptionist holds the young woman's right hand by the wrist and admires the henna on it with raised eyebrows and a knowing look. On the left, the young woman leans away with her face turned aside, her free hand covering the lower half of her face, her shoulders drawn up; her right hand, stained deep reddish-brown with henna vines, is held up in the receptionist's grip. The receptionist is an Indian woman in her forties of medium build with black hair in a neat low bun, a small red bindi and small gold earrings, wearing a pink cotton saree with a pale floral border and a short-sleeved pink blouse, a pen tucked at her neckline, a silver wristwatch and black flat shoes. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. Pink plaster walls, a carved wooden arch and a wooden front desk with a small brass bell in a Jaipur haveli guesthouse. Soft morning light.
+
+[J-097] ★わたしが選んだ名前だから
+  ファイル名: J-097
+  場面: 朝の帳場の前で、「聞いた」に、閉じた手のひらを胸もとに当てて「わたしが選んだ名前だから」とまっすぐ見る彼女。
+  写る人: ヒロイン（中）
+  服: いつもの服（全身）。手の甲に赤茶色のメヘンディ
+  画角: 全身（1人、少し引き）
+  直す所: 今の絵は同じ彼女が2人（右の大写し）。09 も彼女が2人。
+  前の絵: gt_album_j097
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman, full figure, head to toe at eye level, seen from a few metres away in a guesthouse lobby. In the middle, by the front desk, the young woman stands with her closed hand pressed against her chest and looks straight at the viewer, chin lifted slightly, eyes steady and warm, lips pressed into a small firm line. Reddish-brown henna vines cover the back of her closed hand. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. Pink plaster walls, a carved wooden arch and a wooden front desk of a Jaipur haveli guesthouse. Soft morning light.
+
+[J-099] ★よその花婿の行列が、角を曲がるまで
+  ファイル名: J-099
+  場面: 宿の屋上の告白の後、眼下の旧市街をよその花婿の行列が横切り、彼女は息を止めたまま、それが角を曲がるまで動かない。
+  写る人: ヒロイン（左。横顔）、クオッカ（右。後ろ寄り）、行列（遠くに小さく）
+  服: いつもの服（全身）
+  画角: 全身（2人、斜め後ろから）
+  直す所: 05 で直った（二人きり、床に立つ、息を止めた顔）。クオッカを新しい姿にする。
+  前の絵: gt_album_j099
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. Two full figures on a guesthouse rooftop at night, seen from behind and to the side. On the left, the young woman stands on the rooftop floor at a low parapet wall, both hands resting on it, perfectly still, her lips pressed tight and her eyes fixed on the street far below, her face in tense profile. On the right, the quokka stands beside her at the parapet, peering over it, and waits. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. The quokka is a small anthropomorphic quokka traveler about 95 centimetres tall, the top of his head reaching her waist, with cute chibi proportions and an oversized round head, large round ears with darker brown insides and small fur tufts, smooth warm caramel-brown fur, big round glossy dark-brown eyes with small white star-shaped highlights, a small dark-brown button nose, a tiny cat-like smile, small paws and a long slender tapering tail, wearing a loose light grey pullover hoodie with the hood bunched around his neck, white drawstrings and a front pouch pocket, dark charcoal-grey trousers with rolled-up cuffs, and black shoes. Below them spreads Jaipur's old city at night, flat rooftops glowing orange under streetlights; far down in the street, a tiny wedding procession with a white horse and strings of lights turns a corner. Orange city glow and an indigo sky.
+
+[J-101] 袖のはしを、小さく
+  ファイル名: J-101
+  場面: 「少しだけ、待ってくれる？」と言い終えた彼女が、橙色の町を見下ろしたまま、指先でクオッカの袖のはしを小さくつまむ。
+  写る人: ヒロイン（左）、クオッカ（右。後ろ寄り）
+  服: いつもの服（全身）
+  画角: 全身（2人、斜め後ろから）
+  直す所: クオッカを新しい姿にする。
+  前の絵: gt_album_j101
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. Two full figures at a rooftop parapet at night, seen from behind and to the side. On the left, the young woman still looks down at the orange-lit town with a quiet, troubled, tender face, and reaches down beside her to pinch the edge of his sleeve between two fingertips. On the right, the quokka stands close beside her and turns his face up toward her. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. The quokka is a small anthropomorphic quokka traveler about 95 centimetres tall, the top of his head reaching her waist, with cute chibi proportions and an oversized round head, large round ears with darker brown insides and small fur tufts, smooth warm caramel-brown fur, big round glossy dark-brown eyes with small white star-shaped highlights, a small dark-brown button nose, a tiny cat-like smile, small paws and a long slender tapering tail, wearing a loose light grey pullover hoodie with the hood bunched around his neck, white drawstrings and a front pouch pocket, dark charcoal-grey trousers with rolled-up cuffs, and black shoes. A guesthouse rooftop in Jaipur's old city with a low parapet wall, the town orange under streetlights below. Warm orange glow and an indigo sky.
+
+[J-105] チャイが冷めるまで
+  ファイル名: J-105
+  場面: 屋上でチャイが冷めるまでどうでもいい話だけをして、空の素焼きの杯を手に「待っててくれて、ありがとう」。
+  写る人: ヒロイン（左）、クオッカ（右。横顔）
+  服: いつもの服（全身）
+  画角: 全身（2人、座る）
+  直す所: クオッカを新しい姿にする。
+  前の絵: gt_album_j105
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. Two full figures sitting side by side on a low wooden bench by a rooftop parapet at night, head to toe at eye level. On the left, the young woman holds an empty clay cup in both hands in her lap and turns to him with a soft, relieved, grateful smile, her shoulders relaxed. On the right, the quokka sits beside her in profile, his feet dangling above the floor, an empty clay cup in his paws. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. The quokka is a small anthropomorphic quokka traveler about 95 centimetres tall, the top of his head reaching her waist, with cute chibi proportions and an oversized round head, large round ears with darker brown insides and small fur tufts, smooth warm caramel-brown fur, big round glossy dark-brown eyes with small white star-shaped highlights, a small dark-brown button nose, a tiny cat-like smile, small paws and a long slender tapering tail, wearing a loose light grey pullover hoodie with the hood bunched around his neck, white drawstrings and a front pouch pocket, dark charcoal-grey trousers with rolled-up cuffs, and black shoes. A Jaipur guesthouse rooftop, the orange-lit old city spreading below. Warm orange glow and an indigo sky.
+
+[J-106] 「屋上、来て」
+  ファイル名: J-106
+  場面: 夕食のあと、部屋へ戻る階段の前で袖を引かれて振り向くと、彼女が真剣な顔で上を指さす。「屋上、来て」。
+  写る人: クオッカ（左。振り向く）、ヒロイン（右）
+  服: いつもの服（全身）
+  画角: 全身（2人、横から）
+  直す所: クオッカは1匹になったが、彼女の服にフードが付く。画風（髪・襟・バッグ・目と塗り）も 02・05 に戻す。クオッカを新しい姿にする。
+  前の絵: gt_album_j106
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. Two full figures in a side view at the foot of a narrow stone staircase, head to toe at eye level. On the left, the quokka has just turned toward her, looking up with round eyes and raised eyebrows, his mouth a small open O. On the right, the young woman holds his sleeve with one hand and raises her other arm high, her index finger pointing straight up the stairs, her eyes looking upward, her face serious and determined. The quokka is a small anthropomorphic quokka traveler about 95 centimetres tall, the top of his head reaching her waist, with cute chibi proportions and an oversized round head, large round ears with darker brown insides and small fur tufts, smooth warm caramel-brown fur, big round glossy dark-brown eyes with small white star-shaped highlights, a small dark-brown button nose, small paws and a long slender tapering tail, wearing a loose light grey pullover hoodie with the hood bunched around his neck, white drawstrings and a front pouch pocket, dark charcoal-grey trousers with rolled-up cuffs, and black shoes. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. Pink plaster walls, a carved arch and brass lamps in a Jaipur haveli guesthouse at night, the narrow stairs climbing toward the rooftop. Warm dim lamplight.
+
+[J-112] 窓がこんなにあるのに
+  ファイル名: J-112
+  場面: 昼のハワー・マハルの前で、差し出された手に、彼女が少し迷ってから手を重ねる。「窓がこんなにあるのに。まあ、いいか」。
+  替えた所: 照れの顔は書かず、たくさんの窓を見上げながら、もう片方の手で帽子のつばを引き下げる形にした。
+  写る人: クオッカ（左。後ろ寄りの横顔）、ヒロイン（右）
+  服: いつもの服（全身）
+  画角: 全身（2人）
+  直す所: クオッカを新しい姿にする。
+  前の絵: gt_album_j112
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. Two full figures on a street, head to toe at eye level. On the left, the quokka stands in three-quarter back view and holds out one open paw toward her. On the right, the young woman faces him and lays her hand on his paw after a moment's hesitation, glancing up at the many windows above, her other hand tugging the brim of her cap down. The quokka is a small anthropomorphic quokka traveler about 95 centimetres tall, the top of his head reaching her waist, with cute chibi proportions and an oversized round head, large round ears with darker brown insides and small fur tufts, smooth warm caramel-brown fur, big round glossy dark-brown eyes with small white star-shaped highlights, a small dark-brown button nose, a tiny cat-like smile, small paws and a long slender tapering tail, wearing a loose light grey pullover hoodie with the hood bunched around his neck, white drawstrings and a front pouch pocket, dark charcoal-grey trousers with rolled-up cuffs, and black shoes. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. The street before Hawa Mahal in Jaipur: a towering pink and red sandstone facade of countless small latticed windows and tiny domed balconies; a cow ambles in the background. Clear midday light.
+
+[J-113] ★たくさんの小さな窓の下で
+  ファイル名: J-113
+  場面: 昼のハワー・マハルの前で「恋人としては、今は、一緒にいられない」。目をそらさない彼女を、たくさんの小さな窓が見下ろす。
+  写る人: クオッカ（左手前。後ろ姿）、ヒロイン（中）
+  服: いつもの服（全身）
+  画角: 全身（2人）
+  直す所: クオッカを新しい姿にする。
+  前の絵: gt_album_j113
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. Two full figures on a street, head to toe at eye level. In the left foreground, the quokka stands seen from behind, facing her. In the center, the young woman faces him and looks straight at him with a quiet, serious face: eyebrows slightly tilted up, lips pressed together, eyes steady, hands clasped in front of her. The quokka is a small anthropomorphic quokka traveler about 95 centimetres tall, the top of his head reaching her waist, with cute chibi proportions and an oversized round head, large round ears with darker brown insides and small fur tufts, smooth warm caramel-brown fur, big round glossy dark-brown eyes with small white star-shaped highlights, a small dark-brown button nose, a tiny cat-like smile, small paws and a long slender tapering tail, wearing a loose light grey pullover hoodie with the hood bunched around his neck, white drawstrings and a front pouch pocket, dark charcoal-grey trousers with rolled-up cuffs, and black shoes. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. The street before Hawa Mahal in Jaipur, its pink and red sandstone facade of countless small latticed windows looking down on them; across the street, a shop's metal shutter is half raised. Bright midday light.
+
+[J-116] ★照明に浮かぶハワー・マハルと、花婿の行列
+  ファイル名: J-116
+  場面: 照明に浮かぶハワー・マハルの前を、白い馬の花婿の行列が進む。二人は踊りの輪から半歩離れて、行列の端を歩く。
+  写る人: アマン（gt_aman。中の奥。花婿）、ヒロイン（右手前）、クオッカ（右手前）、楽隊・親戚たち（奥）
+  服: いつもの服（全身）。アマンは花婿の装い（クリーム色のシェルワーニー・赤と金のターバン・花の房）
+  画角: 全身（3人、引き）
+  直す所: クオッカを新しい姿にする。
+  前の絵: gt_album_j116
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. Three full figures in a wide shot at eye level on a festive night street. In the center middle ground, the groom rides a white horse at the heart of the procession. In the right foreground, the young woman walks half a step outside the ring of dancers at the procession's edge, looking around in wonder with her lips parted and her eyes wide. Beside her, the quokka walks along at her side, looking up at the horse. The groom is a slim young Indian man in his mid-twenties, with tousled wavy black hair and thick dark eyebrows, wearing a cream sherwani and a red-and-gold turban, his face hidden behind a sehra, a curtain of hanging white and red flower strings falling from the turban. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. The quokka is a small anthropomorphic quokka traveler about 95 centimetres tall, the top of his head reaching her waist, with cute chibi proportions and an oversized round head, large round ears with darker brown insides and small fur tufts, smooth warm caramel-brown fur, big round glossy dark-brown eyes with small white star-shaped highlights, a small dark-brown button nose, a tiny cat-like smile, small paws and a long slender tapering tail, wearing a loose light grey pullover hoodie with the hood bunched around his neck, white drawstrings and a front pouch pocket, dark charcoal-grey trousers with rolled-up cuffs, and black shoes. A red-uniformed brass band, men carrying lamps on their heads and dancing relatives fill the road in the background. Jaipur's old city at night, the pink latticed facade of Hawa Mahal floodlit above. Warm festive lights and a deep blue night.
+
+[J-117] ★桃色のサリーが跳ねた
+  ファイル名: J-117
+  場面: 踊りの輪の真ん中で桃色のサリーのカムラが跳ね、「そこの二人！」と手招く。彼女が「踊ってる……！」と固まって驚く。
+  写る人: ヒロイン（右端）、カムラ（gt_kamla。中）、踊る親戚たち（奥）
+  服: いつもの服（全身）。カムラは鮮やかな桃色のサリー
+  画角: 全身（2人、やや引き）
+  直す所: 09 で場面は直ったが、画風（髪・襟・バッグ・目と塗り）が変わった。02・05 の画風に戻す。
+  前の絵: gt_album_j117
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. Two full figures in a medium-wide view of a festive night street, head to toe at eye level. At the right edge, the young woman freezes in total surprise: eyes wide open with small pupils, eyebrows shot up, mouth dropped open, both hands stopped in the air. In the center, in the middle of a ring of dancing relatives, the old woman leaps with both arms raised and beckons sharply toward her. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. The old woman is an elderly Indian woman in her late seventies, small and slightly stooped, with grey hair in a small low bun, a small red bindi, deep wrinkles and small gold hoop earrings, wearing a vivid bright pink saree, a stack of thin gold bangles on her wrist and black flip-flops. The dancing relatives in the background wear blue, green and cream clothes. Before the floodlit pink latticed facade of Hawa Mahal, a red-uniformed band plays under strings of lights. Warm festive lights and a deep blue night.
+
+[J-121] ★格子窓の奥の、白い髪
+  ファイル名: J-121
+  場面: 屋敷の二階の格子窓がかたりと鳴り、奥に白い髪の老婦人の影。プージャーが「行列は、窓から見ることになってる」とささやく。
+  写る人: ヒロイン（左下）、プージャー（gt_pooja。左下）、花嫁の祖母（gt_jaipur_bride_grandmother。上の格子窓の奥）
+  服: いつもの服（全身）
+  画角: 全身（下の2人）と、窓の祖母（胸から上）。やや引き、見上げ
+  直す所: 09 で場面は直ったが、画風（髪・襟・バッグ・目と塗り）が変わった。02・05 の画風に戻す。
+  前の絵: gt_album_j121
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. Three figures, a medium-wide shot looking up from a night street. At the lower left, the young woman and the bride's cousin stand side by side as full figures; the young woman looks up with a hushed, curious face, eyes wide, lips parted, and the cousin leans in to explain quietly, one hand beside her mouth. Two floors above the street, behind the carved stone lattice of an old haveli window, the bride's grandmother peers out, seen from the chest up and dimly lit. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. The bride's cousin is a slim Indian young woman around twenty with a long single black braid over her shoulder woven with orange marigolds and white jasmine, a small red bindi, sharp eyebrows and small gold hoop earrings, wearing a dark green choli and odhni with gold paisley embroidery over a bright yellow lehenga skirt with gold motifs and a dark green hem, stacks of multicolored glass bangles, gold anklets and gold juttis. The bride's grandmother is an elderly Indian woman in her mid-seventies, small and slightly stooped, with white hair in a low bun, a small red bindi, deep wrinkles and tiny gold stud earrings, wearing a deep red saree with gold paisley borders and small gold leaf motifs, its end draped over her head, thin gold bangles on both wrists, red embroidered juttis and a gnarled wooden walking stick. Festive lights glow in the street below, and dim lamplight glows in the window.
+
+[J-122] ★窓の内と外の、二人の祖母
+  ファイル名: J-122
+  場面: カムラが窓を見上げ「わたしも、六十年黙ってたのよ」。二人の祖母が窓の内と外で見つめ合い、彼女が胸に手を当てて見守る。
+  写る人: カムラ（gt_kamla。中）、花嫁の祖母（gt_jaipur_bride_grandmother。右上の格子窓の奥）、ヒロイン（左）
+  服: いつもの服（全身）。カムラは鮮やかな桃色のサリー（杖は持たない）
+  画角: 全身（通りの2人）と、窓の祖母（胸から上）。やや引き
+  直す所: 09 で場面は直ったが、画風（髪・襟・バッグ・目と塗り）が変わった。02・05 の画風に戻す。
+  前の絵: gt_album_j122
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. Three figures on a night street, a medium-wide shot from street level. In the center of the street, the old woman stands as a full figure and tilts her face up toward a window, hands folded at her chest, eyes glistening, chin trembling. At the upper right, behind the carved stone lattice of an upper-floor window, the bride's grandmother looks down at her with wet eyes, seen from the chest up. On the left, the young woman stands as a full figure watching them, both hands pressed to her chest. The old woman is an elderly Indian woman in her late seventies, small and slightly stooped, with grey hair in a small low bun, a small red bindi, deep wrinkles and small gold hoop earrings, wearing a vivid bright pink saree, a stack of thin gold bangles on her wrist and black flip-flops. The bride's grandmother is an elderly Indian woman in her mid-seventies, small and slightly stooped, with white hair in a low bun, a small red bindi, deep wrinkles and tiny gold stud earrings, wearing a deep red saree with gold paisley borders and small gold leaf motifs, its end draped over her head, thin gold bangles on both wrists, red embroidered juttis and a gnarled wooden walking stick. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. Across the street rises the floodlit Hawa Mahal; a few onlookers stand far down the quiet street in the distance. Warm festive glow.
+
+[J-127] ★下手なの、わたしだけだった
+  ファイル名: J-127
+  場面: 太鼓の拍にクオッカの足が勝手に乗り、カムラが踊りながら目を丸くする。拍に遅れた彼女は「下手なの、わたしだけだった……！」と慌てる。
+  写る人: クオッカ（中）、カムラ（gt_kamla。右）、ヒロイン（左）
+  服: いつもの服（全身）。カムラは鮮やかな桃色のサリー
+  画角: 全身（3人、やや引き）
+  直す所: 今の絵（05）はカムラが目を丸くせず、彼女も拍に遅れて慌てない。後ろの人に顔がない。09 の B は驚き顔が出たが、クオッカが彼女とほぼ同じ背。クオッカを新しい姿にする。
+  前の絵: gt_album_j127
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. Three full figures, a medium-wide shot at eye level, on a festive night street. In the center, the quokka dances right on the beat with both arms up and one foot lifted, chin raised, grinning proudly. On the right, the old woman stops mid-dance and stares at him, her eyes perfectly round, eyebrows high, jaw dropped. On the left, the young woman stumbles a beat behind, arms tangled, eyes wide, laughing in a fluster, a sweat drop on her temple. The quokka is a small anthropomorphic quokka traveler about 95 centimetres tall, the top of his head reaching her waist, with cute chibi proportions and an oversized round head, large round ears with darker brown insides and small fur tufts, smooth warm caramel-brown fur, big round glossy dark-brown eyes with small white star-shaped highlights, a small dark-brown button nose, small paws and a long slender tapering tail, wearing a loose light grey pullover hoodie with the hood bunched around his neck, white drawstrings and a front pouch pocket, dark charcoal-grey trousers with rolled-up cuffs, and black shoes. The old woman is an elderly Indian woman in her late seventies, small and slightly stooped, with grey hair in a small low bun, a small red bindi, deep wrinkles and small gold hoop earrings, wearing a vivid bright pink saree, a stack of thin gold bangles on her wrist and black flip-flops. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. Wedding guests with cheerful faces clap in a ring in the background, before the floodlit pink latticed facade of Hawa Mahal. Warm festive lights.
+
+[J-128] 輪の真ん中へ、引っぱり込まれる
+  ファイル名: J-128
+  場面: 太鼓とは合わないまま、腕を上げるのも下ろすのも二人そろって同じだけずれて踊る（「ずれたまま、二人で踊った」）。
+  写る人: ヒロイン（左）、クオッカ（右）、踊る人たち（奥）
+  服: いつもの服（全身）
+  画角: 全身（2人）
+  直す所: クオッカを新しい姿にする。
+  前の絵: gt_album_j128
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. Two full figures dancing face to face in a night street, head to toe at eye level. On the left, the young woman and, on the right, the quokka both raise their arms in exactly the same clumsy, off-beat pose, each with one knee bent; she laughs with a teasing, happy face, eyes crinkled. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. The quokka is a small anthropomorphic quokka traveler about 95 centimetres tall, the top of his head reaching her waist, with cute chibi proportions and an oversized round head, large round ears with darker brown insides and small fur tufts, smooth warm caramel-brown fur, big round glossy dark-brown eyes with small white star-shaped highlights, a small dark-brown button nose, a tiny cat-like smile, small paws and a long slender tapering tail, wearing a loose light grey pullover hoodie with the hood bunched around his neck, white drawstrings and a front pouch pocket, dark charcoal-grey trousers with rolled-up cuffs, and black shoes. A ring of dancing guests and a red-uniformed band fill the background, petals are scattered on the road, and the floodlit pink latticed facade of Hawa Mahal in Jaipur rises behind. Warm festive lights and a deep blue night.
+
+[J-129] ★「一緒に！　下手なのは、二人とも同じだから！」
+  ファイル名: J-129
+  場面: 杖の老婦人とカムラが肩を組んで揺れ、二人も手をつないで踊る。奥の馬の上でアマンが笑い、頭上で九百を超える窓が通りを見下ろす。
+  写る人: カムラ（gt_kamla。右の中ほど）、花嫁の祖母（gt_jaipur_bride_grandmother。右の中ほど）、ヒロイン（左手前）、クオッカ（左手前）、アマン（gt_aman。奥に小さく、馬の上）
+  服: いつもの服（全身）。カムラは鮮やかな桃色のサリー
+  画角: 全身（4人、引き）
+  直す所: クオッカを新しい姿にする。
+  前の絵: gt_album_j129
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. Four full figures in a wide shot at eye level on a festive night street. In the right middle ground, the old woman and the bride's grandmother sway arm in arm, shoulder to shoulder, laughing with their heads thrown back. In the left foreground, the young woman and the quokka dance hand in hand, her face bright with laughter, mouth wide open. The old woman is an elderly Indian woman in her late seventies, small and slightly stooped, with grey hair in a small low bun, a small red bindi, deep wrinkles and small gold hoop earrings, wearing a vivid bright pink saree, a stack of thin gold bangles on her wrist and black flip-flops. The bride's grandmother is an elderly Indian woman in her mid-seventies, small and slightly stooped, with white hair in a low bun, a small red bindi, deep wrinkles and tiny gold stud earrings, wearing a deep red saree with gold paisley borders and small gold leaf motifs, its end draped over her head, thin gold bangles on both wrists, red embroidered juttis and a gnarled wooden walking stick. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. The quokka is a small anthropomorphic quokka traveler about 95 centimetres tall, the top of his head reaching her waist, with cute chibi proportions and an oversized round head, large round ears with darker brown insides and small fur tufts, smooth warm caramel-brown fur, big round glossy dark-brown eyes with small white star-shaped highlights, a small dark-brown button nose, a tiny cat-like smile, small paws and a long slender tapering tail, wearing a loose light grey pullover hoodie with the hood bunched around his neck, white drawstrings and a front pouch pocket, dark charcoal-grey trousers with rolled-up cuffs, and black shoes. Far in the background, small in the distance, the groom laughs on a white horse amid the crowd. Above them, the hundreds of small latticed windows of the floodlit Hawa Mahal look down on the street, and petals fill the road. Festive lights and a deep blue night sky.
+
+[J-130] アマンさんに
+  ファイル名: J-130
+  場面: 踊りの輪がひと息ついたころ、カムラに「アマンさんに」と封筒を渡す。カムラは光にかざして一ルピー玉を確かめる。
+  写る人: カムラ（gt_kamla。右）、ヒロイン（左）
+  服: いつもの服（全身）。カムラは鮮やかな桃色のサリー（鞄は持たない）。封筒は裏のふたの側を見せる
+  画角: 全身（2人）
+  直す所: 09 で場面は直ったが、画風（髪・襟・バッグ・目と塗り）が変わった。02・05 の画風に戻す。
+  前の絵: gt_album_j130
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. Two full figures on a night street, head to toe at eye level. On the right, the old woman holds a white envelope high above her head toward a string of lights, its back flap facing the viewer, feeling the coin inside with her thumb, one eyebrow raised, lips pursed, the corners of her mouth twitching up. On the left, the young woman watches nervously, hands clasped at her chest, biting her lower lip. The old woman is an elderly Indian woman in her late seventies, small and slightly stooped, with grey hair in a small low bun, a small red bindi, deep wrinkles and small gold hoop earrings, wearing a vivid bright pink saree, a stack of thin gold bangles on her wrist and black flip-flops. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. Petals lie on the road, and the floodlit pink facade of Hawa Mahal rises behind them during a lull in the dancing. Warm festive lights.
+
+[J-133] ★オートリキシャで、カムラが来た
+  ファイル名: J-133
+  場面: 翌朝、荷物をまとめた二人の前にオートリキシャが止まり、桃色のサリーのカムラがさっさと降りる。運転手は値切られて文句を言い、彼女は「もう値切ってる……」と目を丸くする。
+  写る人: 運転手（立ち絵なし。右）、カムラ（gt_kamla。中）、ヒロイン（左）、クオッカ（左）
+  服: いつもの服（全身）。カムラは鮮やかな桃色のサリー
+  画角: 全身（4人、引き）
+  直す所: 彼女が驚かず穏やかな顔（07）。クオッカを新しい姿にする。
+  前の絵: gt_album_j133
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. Four full figures in a wide shot at eye level, at the entrance of a guesthouse courtyard. On the right, a green-and-yellow three-wheeled auto rickshaw with a black canopy has just stopped, and the driver, a middle-aged Indian man in a khaki shirt, leans out of it and throws up one hand in loud complaint. In the center, the old woman steps briskly out of the rickshaw toward them, chin up, unbothered. On the left, the young woman stands beside their packed luggage with her eyes wide and mouth open, one hand pressed to her cheek, eyebrows raised. Beside her, the quokka stands by the luggage and looks up at the old woman with round eyes. The old woman is an elderly Indian woman in her late seventies, small and slightly stooped, with grey hair in a small low bun, a small red bindi, deep wrinkles and small gold hoop earrings, wearing a vivid bright pink saree, a stack of thin gold bangles on her wrist and black flip-flops. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. The quokka is a small anthropomorphic quokka traveler about 95 centimetres tall, the top of his head reaching her waist, with cute chibi proportions and an oversized round head, large round ears with darker brown insides and small fur tufts, smooth warm caramel-brown fur, big round glossy dark-brown eyes with small white star-shaped highlights, a small dark-brown button nose, a tiny cat-like smile, small paws and a long slender tapering tail, wearing a loose light grey pullover hoodie with the hood bunched around his neck, white drawstrings and a front pouch pocket, dark charcoal-grey trousers with rolled-up cuffs, and black shoes. The entrance of a Jaipur haveli guesthouse courtyard with pink plaster walls and a carved arched gateway. Fresh morning light.
+
+[J-135] ★「あんたは黙らないこと」
+  ファイル名: J-135
+  場面: カムラがペンのふたを閉め、そのペンで彼女を指して「あんたは黙らないこと。六十年も待たないこと」。二人は並んで聞く。
+  写る人: カムラ（gt_kamla。右。椅子）、ヒロイン（左）、クオッカ（左）
+  服: いつもの服（全身）。カムラは鮮やかな桃色のサリー
+  画角: 全身（3人、やや引き）
+  直す所: 05 で直った（カムラがふたをしたペンで彼女を指す）。クオッカを新しい姿にする。
+  前の絵: gt_album_j135
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. Three full figures, a medium-wide shot at eye level, in a guesthouse courtyard. On the right, the old woman sits on a wooden chair and points a capped black marker pen at the young woman, her eyes narrowed, stern yet warm. On the left, the young woman stands straight with her empty hands at her sides, listening seriously, lips pressed together. Beside her, the quokka stands and listens too, looking up at the old woman. The old woman is an elderly Indian woman in her late seventies, small and slightly stooped, with grey hair in a small low bun, a small red bindi, deep wrinkles and small gold hoop earrings, wearing a vivid bright pink saree, a stack of thin gold bangles on her wrist and black flip-flops. The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. The quokka is a small anthropomorphic quokka traveler about 95 centimetres tall, the top of his head reaching her waist, with cute chibi proportions and an oversized round head, large round ears with darker brown insides and small fur tufts, smooth warm caramel-brown fur, big round glossy dark-brown eyes with small white star-shaped highlights, a small dark-brown button nose, a tiny cat-like smile, small paws and a long slender tapering tail, wearing a loose light grey pullover hoodie with the hood bunched around his neck, white drawstrings and a front pouch pocket, dark charcoal-grey trousers with rolled-up cuffs, and black shoes. A Jaipur haveli guesthouse courtyard in the morning with pink plaster walls and arches, packed luggage on the tiled floor nearby. Soft morning sunlight.
