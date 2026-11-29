@@ -1,12 +1,12 @@
 import type { Journey } from "../../content/journey-catalog";
 import { JourneySelection, type SelectorFocus } from "./JourneySelection";
 
-/** Unfinished journeys without a preparation save remain read-only. */
+/** A journey not out yet (status preparing): it only says so (2026-11-29: no names stored ahead). */
 export function UnavailableJourney({ journey, onSwitchJourney, selectorFocus }: { journey: Journey; onSwitchJourney: (id: string) => void; selectorFocus?: SelectorFocus }) {
   return <div className="app-shell">
     <header className="masthead">
       <a href="#main" className="brand">Dreamscape<span>旅の余白</span></a>
-      <span className="edition">旅の準備</span>
+      <span className="edition">準備中</span>
     </header>
     <main id="main">
       <section className="paper intro journey-preparation">
