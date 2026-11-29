@@ -7,6 +7,7 @@ import { CloseButton } from "./Modal";
 import "./held-items.css";
 import { MOTION } from "./motion";
 import { focusQuietly } from "./scene-focus";
+import { served } from "./served";
 
 /** `iconPath`: the item's own icon from its catalog entry; a generic icon otherwise. */
 /** `lines`: what is written on the item (a note's lines, the catalog's `linesJa`), shown in order under the description. */
@@ -15,7 +16,7 @@ export type HeldItem = { id: string; name: string; description: string; lines?: 
 /** How long an item given away or used plays (milliseconds; held-items.css): the picture's shrink and its icon's float. */
 const SPENT_MS = MOTION.slow;
 
-const iconPath = (path: string | undefined) => `${import.meta.env.BASE_URL}${path ?? DEFAULT_ITEM_ICON}`;
+const iconPath = (path: string | undefined) => served(path ?? DEFAULT_ITEM_ICON);
 const iconSource = (item: HeldItem) => iconPath(item.iconPath);
 const ItemLines = ({ item }: { item: HeldItem }) => item.lines
   ? <ol className="held-item-lines" aria-label={`${item.name}に書かれていること`}>{item.lines.map((line, index) => <li key={index}>{line}</li>)}</ol>

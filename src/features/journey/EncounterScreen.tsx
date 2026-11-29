@@ -42,6 +42,7 @@ import { EncounterChoices, type EncounterChoiceView } from "./EncounterChoices";
 import "../romance/romance-scene.css";
 import "./encounter.css";
 import { TranslationToggle } from "../../components/TranslationToggle";
+import { served } from "../../components/served";
 
 export type EncounterScreenView = {
   id: string;
@@ -171,7 +172,7 @@ export function EncounterScreen({ view, learning, englishOff = false, speed, red
   return (
     <div className="vn-scene encounter-scene" data-testid="encounter-screen" data-has-choices={!!quiz || view.choices.length > 0} data-dialogue-hidden={windowVisibility.hidden || undefined} data-quiet={staging?.quiet}
       data-establishing={establishing || undefined} {...sceneTap.props}>
-      <div className="vn-background" data-testid="scene-picture">{view.backgroundAsset ? <img className="encounter-background" src={`${import.meta.env.BASE_URL}${view.backgroundAsset.path}`} alt="" decoding="async" fetchPriority="high" /> : <CanalScene backgroundId={view.background} />}
+      <div className="vn-background" data-testid="scene-picture">{view.backgroundAsset ? <img className="encounter-background" src={served(view.backgroundAsset.path)} alt="" decoding="async" fetchPriority="high" /> : <CanalScene backgroundId={view.background} />}
         <SceneTint color={sceneTimeTint(view.minute, view.staging?.tint === "off")} />
       </div>
       {/* The scene's weather stays over its quiz too. */}

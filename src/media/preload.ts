@@ -3,6 +3,7 @@ import { preloadSound } from "../audio/sound-effects";
 import {
   allowedPriorities, createPreloadQueue, screenFirst, type ConnectionHint, type PreloadPriority, type PreloadRequest,
 } from "./preload-queue";
+import { served } from "../components/served";
 
 // The page's background loading (2026-11-13; its rules: preload-queue.ts). A picture is fetched with the URL its screen
 // uses, so the browser's cache hands it over, and decoded before it is needed ("next"); a voice or a sound effect goes into
@@ -20,7 +21,6 @@ const KEPT_PICTURES = 8;
 /** The loaded pictures by served path (the most recently loaded last). */
 const pictures = new Map<string, HTMLImageElement>();
 
-const servedUrl = (path: string) => `${import.meta.env.BASE_URL}${path}`;
 
 function keepPicture(path: string, image: HTMLImageElement) {
   pictures.delete(path);
@@ -46,7 +46,7 @@ export function loadPicture(path: string, priority: PreloadPriority = "next"): P
   const image = new Image();
   image.decoding = "async";
   image.fetchPriority = priority === "next" ? "high" : "low";
-  image.src = servedUrl(path);
+  image.src = served(path);
   const loaded = priority !== "idle"
     ? image.decode().catch((error: unknown) => {
       if (!image.complete || image.naturalWidth === 0) throw error;

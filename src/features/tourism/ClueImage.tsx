@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { landmarks, tourismAssets, type TourismClue } from "../../content";
+import { served } from "../../components/served";
 
 function clueAsset(clue: TourismClue) {
   const landmark = landmarks.find((item) => item.id === clue.landmarkId);
@@ -43,7 +44,7 @@ export function ClueImage({ clue }: { clue: TourismClue }) {
         {asset.altJa}{region ? ` 注目する範囲：${clue.titleJa}` : ""}
       </title>
       <image
-        href={`${import.meta.env.BASE_URL}${asset.path}`}
+        href={served(asset.path)}
         width={asset.width}
         height={asset.height}
         onError={() => setFailed(true)}

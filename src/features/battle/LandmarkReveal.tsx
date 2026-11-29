@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from "react";
 import type { ObservationRegion, TourismAsset } from "../../content/tourism-schemas";
 import { revealZoom } from "./reveal-zoom";
+import { served } from "../../components/served";
 
 const percent = (fraction: number) => `${fraction * 100}%`;
 
@@ -25,7 +26,7 @@ export function LandmarkReveal({ asset, region, captionJa }: { asset: TourismAss
   return <figure className="battle-reveal" data-testid="battle-reveal">
     <div className="battle-reveal-frame" style={frame}>
       <div className="battle-reveal-zoom">
-        <img src={`${import.meta.env.BASE_URL}${asset.path}`} alt={asset.altJa} decoding="async" onError={() => setFailed(true)} />
+        <img src={served(asset.path)} alt={asset.altJa} decoding="async" onError={() => setFailed(true)} />
         <span className="battle-reveal-region" aria-hidden="true"
           style={{ left: percent(region.x), top: percent(region.y), width: percent(region.width), height: percent(region.height) }} />
       </div>

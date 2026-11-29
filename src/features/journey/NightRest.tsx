@@ -9,6 +9,7 @@ import { hasNightRecap, routeSentenceJa, type NightRecap } from "./night-recap";
 import { NightRecapView } from "./NightRecap";
 import "./night-rest.css";
 import { MOTION } from "../../components/motion";
+import { served } from "../../components/served";
 
 /** Under a card that waits for the player (NightRest, the night screen's NightLeaving): how it ends. */
 export const NIGHT_TAP_HINT_JA = "タップして次へ";
@@ -38,7 +39,7 @@ export function NightBackdrop({ cityId }: { cityId?: string }) {
   const path = cityId ? getCityBackdropPath(cityId) : null;
   if (!path) return null;
   return <div className="night-backdrop" aria-hidden="true">
-    <img src={`${import.meta.env.BASE_URL}${path}`} alt="" decoding="async" />
+    <img src={served(path)} alt="" decoding="async" />
   </div>;
 }
 

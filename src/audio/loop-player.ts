@@ -1,6 +1,7 @@
 import { AUDIO_GESTURES, audioContext, onAudioStateChange, onPageHidden, runningAudioContext, wantAudio } from "./audio-context";
 import type { MusicDuck, SceneMusic } from "./scene-music";
 import { voiceDucked } from "./speech-audio";
+import { served } from "../components/served";
 
 // A looping player of long tracks (2026-11-12, shared since 2026-11-13 by the background music, bgm.ts, and the ambience,
 // ambience.ts): the track the screen asks for streamed from its served path by one of two audio elements (decks; looped,
@@ -240,7 +241,7 @@ export function createLoopPlayer({ part, pathOf, volumes, duckLevels, labelJa }:
     deck.track = id;
     const loading = ++deck.loads;
     const { element } = deck;
-    element.src = `${import.meta.env.BASE_URL}${pathOf(id)}`;
+    element.src = served(pathOf(id));
     const position = positions.get(id);
     if (position === undefined) return;
     element.addEventListener("loadedmetadata", () => {

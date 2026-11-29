@@ -1,6 +1,7 @@
 import type { ReactionMark } from "../content/dialogue-reactions";
 import { reactionMarkImage } from "../content/code-images";
 import "./comic-effect.css";
+import { served } from "./served";
 
 /** Decorative cue inside the character layer; a stable cueKey survives rerenders. */
 export function ComicEffect({ effect, cueKey, reduceMotion = false }: {
@@ -12,7 +13,7 @@ export function ComicEffect({ effect, cueKey, reduceMotion = false }: {
     <span className={`comic-effect${reduceMotion ? " is-reduced" : ""}`} aria-hidden="true" data-effect={effect}>
       <img
         key={`${cueKey ?? ""}:${effect}`}
-        src={`${import.meta.env.BASE_URL}${reactionMarkImage(effect)}`}
+        src={served(reactionMarkImage(effect))}
         alt=""
         onError={(event) => { event.currentTarget.style.visibility = "hidden"; }}
       />
