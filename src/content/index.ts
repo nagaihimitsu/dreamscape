@@ -1,9 +1,9 @@
-import { z } from "zod";
+import type { z } from "zod";
 import wordData from "./generated/content/learning/word-meanings.json";
 import { type wordMeaningsSchema } from "./word-meanings";
 import detailsData from "./generated/content/learning/details.json";
 import { type learningDetailsSchema } from "./learning-details";
-import { translationSchema, type Translation } from "./learning-schema";
+import type { Translation } from "./learning-schema";
 import localWordData from "./generated/content/learning/local-words.json";
 import { type localWordsCatalogSchema, type LocalWord } from "./local-words";
 import battleData from "./generated/content/battles/catalog.json";
@@ -11,7 +11,7 @@ import journeyData from "./generated/content/progression/journey.json";
 import { type journeySchema } from "./journey-schemas";
 import tourismData from "./generated/content/tourism/catalog.json";
 import type { TourismCatalog } from "./tourism-schemas";
-import { travelCatalogSchema, travelSettingsSchema } from "./travel-schemas";
+import type { travelCatalogSchema, travelSettingsSchema } from "./travel-schemas";
 import sharedPartData from "./generated/shared-part.json";
 import { bundledParts, partLoaders } from "./journey-part-files";
 import generatedTours from "./generated/tours.json";
@@ -34,8 +34,8 @@ import sceneConditionData from "./generated/scene-conditions.json";
 import sceneData from "./generated/scenes.json";
 import storyStateData from "./generated/content/progression/story.json";
 import { sceneGivenClues, type storyStateCatalogSchema, type GeneratedScenes, type SceneEntry } from "./scene-schemas";
-import { snsDataSchema, type SnsData } from "./sns";
-import { albumImageSchema, type AlbumImage } from "./album-images";
+import type { SnsData } from "./sns";
+import type { AlbumImage } from "./album-images";
 import miniGameArtData from "./generated/minigame-art.json";
 import glossaryData from "./generated/glossary.json";
 import { type glossaryListSchema, type ListedTerm } from "./glossary";
@@ -43,11 +43,10 @@ import { type miniGameArtListSchema, type MiniGameArt } from "../minigames/art";
 import { type sceneConditionsSchema } from "./condition-schemas";
 import {
   type battleCatalogSchema,
-  quizSchema,
   type QuizDefinition,
   type progressionSchema,
   type balanceSchema,
-  citySchema,
+  type citySchema,
   type dateCatalogSchema,
   type effectCatalogSchema,
   type responseProfileCatalogSchema,
@@ -107,11 +106,12 @@ export type CityContent = {
 /** The cities of the journeys whose content is loaded (loadJourneyContent below), by city ID. */
 export const cityContents: Record<string, CityContent> = Object.create(null);
 function registerCity(cityId: string, travelData: unknown): void {
-  const city = citySchema.parse(cityFiles[`./generated/content/cities/${cityId}.json`]);
-  if (city.id !== cityId || cityContents[city.id])
+  // The city's files in their schemas' form (scripts/game-forms.ts journeyPartForms): not checked again.
+  const city = cityFiles[`./generated/content/cities/${cityId}.json`] as CityContent["city"];
+  if (city?.id !== cityId || cityContents[city.id])
     throw new Error(`Invalid or duplicate city registration: ${cityId}`);
-  const travel = travelCatalogSchema.parse(travelData);
-  const travelSettings = travelSettingsSchema.parse(settingsFiles[`./generated/content/travel/${city.id}-settings.json`]);
+  const travel = travelData as CityContent["travel"];
+  const travelSettings = settingsFiles[`./generated/content/travel/${city.id}-settings.json`] as CityContent["travelSettings"];
   if (travel.cityId !== city.id || !travel.places.some((place) => place.id === travelSettings.hotelPlaceId))
     throw new Error(`Invalid city travel registration: ${city.id}`);
   cityContents[city.id] = { city, travel, travelSettings };
@@ -183,22 +183,23 @@ export const albumImages: AlbumImage[] = [];
 /** The IDs of albumImages, kept with it (tagContext's photoIds reads them). */
 const albumPhotoIds: string[] = [];
 export const snsData: SnsData = { schemaVersion: 1, posts: [], images: [], photoWith: {} };
-const journeyPartSchema = z.object({
-  marker: z.string(),
-  journeyId: z.string(),
-  stories: z.record(z.string(), z.string()),
-  quizzes: z.record(z.string(), z.unknown()),
-  travel: z.record(z.string(), z.unknown()),
-  translations: z.record(z.string(), translationSchema),
-  albumImages: z.array(albumImageSchema),
-  sns: snsDataSchema.omit({ schemaVersion: true }),
-}).strict();
+/**
+ * A journey's part as content:build writes it (scripts/content-outputs.ts journeyParts): its quizzes, its cities' travel,
+ * its translations, album images and SNS in their schemas' form (scripts/game-forms.ts), read without checking them again
+ * (2026-11-29: on a slow phone, checking インド・ゴールデントライアングル編's part took about 0.2 s as it arrived).
+ */
+type JourneyPart = {
+  marker: string; journeyId: string; stories: Record<string, string>; quizzes: Record<string, QuizDefinition>;
+  travel: Record<string, unknown>; translations: Record<string, Translation>; albumImages: AlbumImage[];
+  sns: Omit<SnsData, "schemaVersion">;
+};
 const loadedParts = new Set<string>();
 function addJourneyPart(data: unknown, journeyId?: string): void {
-  const part = journeyPartSchema.parse(data);
+  const part = data as JourneyPart;
+  if (typeof part?.journeyId !== "string" || typeof part.quizzes !== "object") throw new Error(`Invalid journey content: ${journeyId ?? "shared"}`);
   if (journeyId !== undefined && part.journeyId !== journeyId) throw new Error(`Journey content mismatch: ${journeyId}`);
   if (loadedParts.has(part.journeyId)) return;
-  for (const [id, quiz] of Object.entries(part.quizzes)) battleQuizzes[id] = quizSchema.parse(quiz);
+  for (const [id, quiz] of Object.entries(part.quizzes)) battleQuizzes[id] = quiz;
   for (const [cityId, travel] of Object.entries(part.travel)) registerCity(cityId, travel);
   Object.assign(stories, part.stories);
   Object.assign(learningTranslations, part.translations);

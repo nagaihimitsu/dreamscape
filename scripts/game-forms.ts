@@ -3,9 +3,13 @@ import type { CatalogKind } from "./content-layout";
 import type { ContentSources } from "./content-sources";
 import { storyStateCatalogSchema } from "../src/content/scene-schemas";
 import {
-  balanceSchema, battleCatalogSchema, dateCatalogSchema, effectCatalogSchema, presentationSchema, progressionSchema,
-  responseProfileCatalogSchema,
+  balanceSchema, battleCatalogSchema, citySchema, dateCatalogSchema, effectCatalogSchema, presentationSchema, progressionSchema,
+  quizSchema, responseProfileCatalogSchema,
 } from "../src/content/schemas";
+import { travelCatalogSchema, travelSettingsSchema } from "../src/content/travel-schemas";
+import { learningCatalogSchema } from "../src/content/learning-schema";
+import { albumImageSchema } from "../src/content/album-images";
+import { snsDataSchema } from "../src/content/sns";
 import { tourismCatalogSchema } from "../src/content/tourism-schemas";
 import { wordMeaningsSchema } from "../src/content/word-meanings";
 import { learningDetailsSchema } from "../src/content/learning-details";
@@ -25,6 +29,8 @@ export const GAME_CHECKED_CATALOGS = {
   "learning/word-meanings.json": wordMeaningsSchema,
   "learning/details.json": learningDetailsSchema,
   "learning/local-words.json": localWordsCatalogSchema,
+  // In the journeys' parts (journeyParts), each question's translation with its journey.
+  "learning/translations.json": learningCatalogSchema,
   "battles/catalog.json": battleCatalogSchema,
   "progression/journey.json": journeySchema,
   "progression/story.json": storyStateCatalogSchema,
@@ -75,4 +81,28 @@ export function withGameForms(sources: ContentSources, overrides: Partial<Record
     return value === undefined ? [] : [[kind, gameForm(schema, value, kind)] as const];
   });
   return { ...overrides, ...Object.fromEntries(forms) };
+}
+
+/** A city's files as the game reads them: the city (generated/content/cities), its travel (its journey's part) and its settings. */
+export type CityForm = { city: unknown; travel: unknown; settings: unknown };
+
+/**
+ * What the journeys' parts and the cities' files hold, as their schemas give them (gameForm), so the game reads a journey's
+ * part without checking it again when it arrives (src/content/index.ts addJourneyPart, registerCity): the quizzes, the
+ * album images, the SNS and each city's three files.
+ */
+export function journeyPartForms(input: {
+  quizzes: Readonly<Record<string, unknown>>; albumImages: readonly unknown[]; sns: unknown;
+  cities: readonly { city: { id: string }; travel: unknown; settings: unknown }[];
+}) {
+  return {
+    quizzes: Object.fromEntries(Object.entries(input.quizzes).map(([id, quiz]) => [id, gameForm(quizSchema, quiz, `quiz ${id}`)])),
+    albumImages: gameForm(albumImageSchema.array(), input.albumImages, "album images"),
+    sns: gameForm(snsDataSchema, input.sns, "sns"),
+    cities: Object.fromEntries(input.cities.map(({ city, travel, settings }): [string, CityForm] => [city.id, {
+      city: gameForm(citySchema, city, `city ${city.id}`),
+      travel: gameForm(travelCatalogSchema, travel, `travel ${city.id}`),
+      settings: gameForm(travelSettingsSchema, settings, `travel settings ${city.id}`),
+    }])),
+  };
 }
