@@ -269,7 +269,6 @@ INCLUDE modules.ink
 //   成立：書いた二行を見せて、声でも言う。保留：書いたけれど、まだ読ませない（決めたら自分で言う）。断り：書いた二行は恋の言葉ではない。
 // 前の場面の拾い方：ハーン・ハリーリで香油を断っていなければ香りの一言、イスラーム地区で自分でスカーフを巻いていれば一言、
 // カルナックで自分で七回歩いていれば（成立の道で）「願いは言わない」の一言。
-// 【合わせたら有効にする】ほかの単位の品物・交流を読む行は、今はコメントにした（この作業木では、その品物・交流がまだないため）。
 // 台地は人が多いので、触れ合いは控えめ（文化 S59・設計 0章の5）。手を取ろうとすると、彼女が「ここでは、ね」と選ぶ。
 === eg_cairo_date_confession ===
 # scene: date
@@ -297,19 +296,19 @@ INCLUDE modules.ink
     # emotion: shy
     今日は、あれをつけてきたの。……自分で選んだものを、一つ、持っていたくて
 }
-// 【合わせたら有効にする】スカラベのお守り（単位7の eg_luxor_scarab_amulet、旅の間持ち歩く品物）を持っていれば、彼女が主人公に預ける。
+// スカラベのお守り（単位7の eg_luxor_scarab_amulet、旅の間持ち歩く品物）を持っていれば、彼女が主人公に預ける。
 // 心臓のスカラベは、心臓が本人に不利な証言をしないように黙らせるお守り（文化 S56）。
-// { cond("item eg_luxor_scarab_amulet held"):
-//     # speaker: narrator
-//     彼女は首から小さなスカラベのお守りを外して、こちらの手のひらにのせた。
-//     # speaker: heroine
-//     心臓が、本人に都合の悪いことを言わないように黙らせるお守り、だったよね
-//     # speaker: heroine
-//     # emotion: serious
-//     ……今日は、黙らせたくないから。持ってて
-// }
-// 【合わせたら有効にする】次の行に、絵はがき（単位1の eg_cairo_postcard_dream_stele）を取り出す札 # item_out: eg_cairo_postcard_dream_stele を足す。
+{ cond("item eg_luxor_scarab_amulet held"):
+    # speaker: narrator
+    彼女は首から小さなスカラベのお守りを外して、こちらの手のひらにのせた。
+    # speaker: heroine
+    心臓が、本人に都合の悪いことを言わないように黙らせるお守り、だったよね
+    # speaker: heroine
+    # emotion: serious
+    ……今日は、黙らせたくないから。持ってて
+}
 # speaker: narrator
+# item_out: eg_cairo_postcard_dream_stele
 {heroine_name}は鞄から、あの絵はがきとペンを出した。
 # speaker: heroine
 # emotion: serious
@@ -400,12 +399,12 @@ INCLUDE modules.ink
     # emotion: shy_deep
     ……でも、うれしい。書いた言葉を、覚えててくれる人がいるの
 -
-// 【合わせたら有効にする】シタデルの坂の下でカルカデの意味を聞いていれば（単位4の交流 eg_cairo_citadel_karkade）、乾杯の色の一言。結婚の祝いはカルカデで乾杯（文化 S44）。
-// { cond("seen eg_cairo_citadel_karkade"):
-//     # speaker: heroine
-//     # emotion: teasing
-//     帰りに、カルカデ飲もう。……あの赤い色、乾杯の色なんでしょ
-// }
+// シタデルの坂の下でカルカデの意味を聞いていれば（単位4の交流 eg_cairo_citadel_karkade）、乾杯の色の一言。結婚の祝いはカルカデで乾杯（文化 S44）。
+{ cond("seen eg_cairo_citadel_karkade"):
+    # speaker: heroine
+    # emotion: teasing
+    帰りに、カルカデ飲もう。……あの赤い色、乾杯の色なんでしょ
+}
 # speaker: narrator
 スフィンクスは、前と同じ顔でこちらを見ていた。石板の後半は、今も割れたままだ。
 # speaker: narrator
