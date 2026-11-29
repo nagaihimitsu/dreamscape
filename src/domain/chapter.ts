@@ -1,4 +1,4 @@
-import { applyDoneEffects } from "./scene-effects";
+import { applyDoneEffects, changesRelationship } from "./scene-effects";
 import { mainScene } from "./reservations";
 import {
   battles,
@@ -14,7 +14,7 @@ import { advanceRunningOccasion } from "./occasion-hooks";
 import { getActiveBattleContent, leaveBattle, startBattle, startVisitBattle } from "./battle";
 import { canReadCityEpilogue } from "./epilogue";
 import { battlePlayed, meets } from "./conditions";
-import type { GameState, Availability } from "./game";
+import { evaluateProgression, type GameState, type Availability } from "./game";
 import { withLivedTimes } from "./lived-times";
 
 /**
@@ -256,7 +256,9 @@ export function recordGuideRead(
   // The guide's main # on_done: (its knot head or its file's head): the first time it is read to its end (decision 37).
   const doneScene = first ? mainScene({ guide: landmarkId }) : undefined;
   if (doneScene) next = applyDoneEffects(next, doneScene.id, doneScene.done);
-  return next;
+  // Its # on_done: rel moves the romance as every other change does (2026-11-30: the stage stayed, and a date it opens
+  // did not show until another change).
+  return doneScene && changesRelationship(doneScene.done) ? evaluateProgression(next) : next;
 }
 export function validateJourneyState(state: GameState): void {
   for (const id of state.completedEpisodeIds) {
