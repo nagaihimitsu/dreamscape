@@ -1,7 +1,12 @@
 import data from "./generated/content/journeys/catalog.json";
-import { journeyCatalogSchema } from "./journey-catalog";
+import type { JourneyCatalog } from "./journey-catalog";
 
-export const journeys = journeyCatalogSchema.parse(data).journeys;
+/**
+ * The journeys (each journey's manifest.json, in manifest order). content:build checks the catalog against
+ * journeyCatalogSchema as it writes it (scripts/content-outputs.ts journeyCatalogOf), and the schema fills nothing in: the
+ * game does not check it again (2026-11-29: the title's first file then does without the schemas' code before it shows).
+ */
+export const journeys = (data as unknown as JourneyCatalog).journeys;
 /**
  * The journey the title screen opens on a device that remembers none: the first available journey in manifest
  * order (content:build requires one). The title lists the journeys in that order (2026-11-29: インド編 first).
