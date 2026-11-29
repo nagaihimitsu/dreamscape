@@ -170,12 +170,11 @@ describe("check 9: the author-started epilogue (then: epilogue; 3.9 (d))", () =>
     expect(progressionErrors(town({}, { epilogueStarters: [{ sceneId: "talk_none", cityId: "town" }] }))).toHaveLength(1);
   });
 
-  it("warns, without stopping, for a city the player may leave without it, and where some plays lose it", () => {
+  it("stops a city the player leaves by choice too (a city is left only after its epilogue), and warns where some plays lose it", () => {
     const twoCities = (starter: NonNullable<ProgressionContent["epilogueStarters"]>[number]) => town({}, {
       journeys: [{ id: "trip", cities: [{ id: "town" }, { id: "later" }], initialBudget: 120, cityTransition: "manual" }], epilogueStarters: [starter] });
     const never = twoCities({ sceneId: "talk_x", cityId: "town", landmarkIds: ["lm_nowhere"] });
-    expect(progressionErrors(never)).toEqual([]);
-    expect(kinds(never)).toContain("epilogue-unreachable");
+    expect(progressionErrors(never)[0]).toMatch(/^No way to start the epilogue of city town: .*the city is left only after its epilogue \(A19\)$/);
     // Reached only while an item is still held (it can be given away for good).
     const fragile = town({}, { epilogueStarters: [{ sceneId: "talk_a", cityId: "town", landmarkIds: ["lm_a"], when: { item: { id: "key", is: "held" } } }] });
     expect(progressionErrors(fragile)).toEqual([]);
@@ -264,7 +263,7 @@ describe("check 9 and items carried through the journey (the item design §2.5 7
     expect(progressionErrors(oldGuide([scene("old_guide", "old", ["memo"], { main: { guide: "lm_old" } })]))).toEqual([]);
     expect(kinds(oldGuide([scene("old_guide", "old", ["memo"], { main: { guide: "lm_old" } })]))).toContain("earlier-item-start");
     expect(kinds(oldGuide([scene("old_battle", "old", ["memo"], { main: { battle: "bt_old" } })]))).not.toContain("earlier-item-start");
-    // An epilogue's item: a start at town reads old's epilogue only when the journey moves on after it (departFromClearedCity).
+    // An epilogue's item: a start at town reads old's epilogue in either way of moving on (departFromClearedCity).
     const oldEpilogue = (cityTransition: "manual" | "after_epilogue") => carried(held, {
       journeys: [{ id: "trip", cities: [{ id: "old" }, { id: "town" }], initialBudget: 120, cityTransition }],
       sceneItems: [scene("old_epilogue", "old", ["memo"], { main: { epilogue: "old" } })],
@@ -272,9 +271,7 @@ describe("check 9 and items carried through the journey (the item design §2.5 7
       battles: [...base.battles, { id: "bt_fin_old", cityId: "old", landmarkId: null, scope: "city_finale" }],
     });
     for (const cityTransition of ["manual", "after_epilogue"] as const) expect(progressionErrors(oldEpilogue(cityTransition)), cityTransition).toEqual([]);
-    expect(kinds(oldEpilogue("after_epilogue"))).not.toContain("earlier-item-start");
-    expect(progressionWarnings(oldEpilogue("manual")).find((item) => item.kind === "earlier-item-start")?.message)
-      .toMatch(/guide, epilogue or encounter there gives: .*\(arrival, battles, finale; guides and epilogues skipped\)/);
+    for (const cityTransition of ["manual", "after_epilogue"] as const) expect(kinds(oldEpilogue(cityTransition)), cityTransition).not.toContain("earlier-item-start");
     // The history of an earlier city's ordinary item that no main scene gives.
     expect(kinds(carried({ item: { id: "letter", is: "gifted" } }))).toContain("earlier-item-start");
     expect(kinds(carried({ any: [held, { battlesPlayed: { city: "town", atLeast: 2 } }] }, { sceneItems: [scene("old_photo", "old", ["memo"], { at: [{ date: "old_dt" }] })] })))
@@ -442,7 +439,7 @@ describe("the condition clue <ID> (2026-11-18): a clue a scene gives or an obser
     expect(progressionErrors(fromDate)).toEqual([]);
     expect(kinds(fromDate)).toEqual(expect.arrayContaining(["romance-only-city", "earlier-item-start"]));
     expect(progressionWarnings(fromDate).find((item) => item.kind === "earlier-item-start")?.message)
-      .toMatch(/^City town needs a clue from an earlier city that only an optional date, inserted scene, guide, epilogue or encounter there gives: .*only with clue_c; .*may lack the clue/);
+      .toMatch(/^City town needs a clue from an earlier city that only an optional date, inserted scene, guide or encounter there gives: .*only with clue_c; .*may lack the clue/);
     // The earlier city's battle gives it: on every way, and on a later-city start's main path.
     const fromBattle = earlier(scene({ id: "bt_old", cityId: "old", main: { battle: "bt_old" }, at: [], options: [{ clues: ["clue_c"] }] }));
     expect(progressionErrors(fromBattle)).toEqual([]);

@@ -4,7 +4,7 @@ import { encounters } from "../content/encounters";
 import { getJourney } from "../content/journeys";
 import type { SceneAt, SceneEntry, SceneThen } from "../content/scene-schemas";
 import { createDebugState } from "../dev/debug-state";
-import { cityStart, completedCity } from "../dev/scenario-builders";
+import { cityStart, completedCity, withEpilogueRead } from "../dev/scenario-builders";
 import { advanceDate, chooseDate, finishDate, startDate } from "./game";
 import { closeRomanceEnding } from "./occasion";
 import { loadGame, saveGame, type StorageLike } from "../persistence";
@@ -18,8 +18,8 @@ import { beginTravelEvent, sleepAtHotel } from "./travel-game";
 
 // The stage-4 moments (the unified event design 2.3, 4.2): a city's departure (its scenes before the items are left
 // behind), an arrival (before its logo, after the logo, after the conversation; its # then:), the ticket counter and a
-// trip narrowed by from/to. Small fictional scenes added in memory to the Golden Triangle's Delhi → Agra (the journey
-// moves on after the epilogue), each a one-line talk that reuses a compiled knot of the sample journey as its story;
+// trip narrowed by from/to. Small fictional scenes added in memory to the Golden Triangle's Delhi → Agra (left with
+// 「…へ出発」 after the epilogue), each a one-line talk that reuses a compiled knot of the sample journey as its story;
 // removed after each test. Delhi's departure and Agra's arrival also have Golden Triangle's own scenes (GT-4: the
 // station at -2 and -1, the reel at +1 when a date was played); the fictional ones run among them.
 
@@ -151,10 +151,10 @@ describe("the departure and the arrival (2.3, 4.2)", () => {
     addTalk("zz_test_opening", "agra", [{ arrive: "agra" }], -1);
     addTalk("zz_test_logo", "agra", [{ arrive: "agra" }], "after logo");
     addTalk("zz_test_arrived", "agra", [{ arrive: "agra" }], 1);
-    const cleared = completedCity("delhi");
-    // The epilogue (the journey moves on after it), then the departure's moment, still in Delhi.
-    const epilogue = restore(openOccasion(cleared, { kind: "epilogue" }, cleared.revision, () => 0));
-    const leaving = playUntil(epilogue, (state) => state.activeEncounter?.encounterId === "zz_test_depart");
+    // The epilogue read (a city is left only after it), then the departure 「…へ出発」 opens its moment, still in Delhi.
+    const read = withEpilogueRead(completedCity("delhi"));
+    const departing = restore(openOccasion(read, { kind: "depart" }, read.revision, () => 0));
+    const leaving = playUntil(departing, (state) => state.activeEncounter?.encounterId === "zz_test_depart");
     expect(leaving.currentCityId).toBe("delhi");
     expect(leaving.occasion).toMatchObject({ kind: "depart", cityId: "delhi", parts: ["depart"] });
     // Then Agra: its scene before the logo (the opening of a city), the logo, the scene after it, the conversation, +1.
@@ -191,7 +191,8 @@ describe("the departure and the arrival (2.3, 4.2)", () => {
       (scenes as SceneEntry[]).push(entry);
       undo.push(() => (scenes as SceneEntry[]).splice((scenes as SceneEntry[]).indexOf(entry), 1));
     }
-    const arrived = playUntil(restore(openOccasion(completedCity("delhi"), { kind: "epilogue" }, completedCity("delhi").revision, () => 0)),
+    const read = withEpilogueRead(completedCity("delhi"));
+    const arrived = playUntil(restore(openOccasion(read, { kind: "depart" }, read.revision, () => 0)),
       (state) => state.currentCityId === "agra" && state.activeEpilogue?.kind === "arrival" && !!state.activeEpilogue.logoComplete);
     expect(arrived.occasion).toMatchObject({ kind: "arrive", then: { move: place } });
     const moved = playUntil(arrived, (state) => !state.activeEpilogue);

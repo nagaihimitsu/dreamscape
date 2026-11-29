@@ -331,8 +331,6 @@ export type ThenLoopContext = {
   rental?: (cityId: string, modeId: string) => boolean;
   /** Whether the city's departure opens (it has a next city). */
   departs?: (cityId: string) => boolean;
-  /** Whether the player cannot leave the city without its epilogue (a journey that moves on after it, or its last city). */
-  epilogueRequired?: (cityId: string) => boolean;
   /** The city's hotel (「休む」 is a trip there). */
   hotel?: (cityId: string) => string | undefined;
   /** The city whose finale is at the place, and whether it charges admission (its ticket counter opens then). */
@@ -468,22 +466,22 @@ function thenLoopOf(scenes: readonly SceneEntry[], scene: SceneEntry, placeLandm
 /** A scene before a main step the game needs that always moves elsewhere drops that step each time its moment comes (stage 4). */
 function droppedStep(scenes: readonly SceneEntry[], scene: SceneEntry, then: { move: string }, before: boolean, context: ThenLoopContext): Loop | undefined {
   const hotel = context.hotel?.(scene.cityId);
-  const blocked = scene.at.flatMap((moment): { text: string; required: boolean; sure: boolean }[] => {
-    if ("hotel" in moment) return before ? [{ text: "the night", required: true, sure: true }] : [];
-    if ("depart" in moment) return context.departs?.(moment.depart) ?? true ? [{ text: `the departure from ${moment.depart}`, required: true, sure: true }] : [];
-    if ("epilogue" in moment) return before ? [{ text: `the epilogue of ${moment.epilogue}`, required: context.epilogueRequired?.(moment.epilogue) ?? true, sure: true }] : [];
+  const blocked = scene.at.flatMap((moment): { text: string; sure: boolean }[] => {
+    if ("hotel" in moment) return before ? [{ text: "the night", sure: true }] : [];
+    if ("depart" in moment) return context.departs?.(moment.depart) ?? true ? [{ text: `the departure from ${moment.depart}`, sure: true }] : [];
+    if ("epilogue" in moment) return before ? [{ text: `the epilogue of ${moment.epilogue}`, sure: true }] : [];
     const finale = "finale" in moment ? (before ? moment.finale : undefined) : "place" in moment ? (before ? context.finaleAt?.(moment.place)?.cityId : undefined)
       : "ticket" in moment && context.finaleAt?.(moment.ticket)?.admission ? context.finaleAt(moment.ticket)!.cityId : undefined;
-    if (finale) return [{ text: `the finale of ${finale}`, required: true, sure: true }];
+    if (finale) return [{ text: `the finale of ${finale}`, sure: true }];
     // The trip home of 「休む」 (to the hotel, or anywhere); a move to the hotel itself gets there (the night comes next time).
     if ("trip" in moment && then.move !== hotel && (!moment.to || moment.to === hotel)) {
       const rest = restChain(scenes, context, scene, then);
-      return rest === "no" ? [] : [{ text: "the night (on the way home of 「休む」)", required: true, sure: rest === "yes" }];
+      return rest === "no" ? [] : [{ text: "the night (on the way home of 「休む」)", sure: rest === "yes" }];
     }
     return [];
   });
-  // Stopped when a step the game needs surely never comes; else a warning (the player may avoid it, or leave without it).
-  const stopping = blocked.filter((item) => item.sure && item.required);
+  // Stopped when a step the game needs surely never comes; else a warning (the player may avoid it).
+  const stopping = blocked.filter((item) => item.sure);
   const named = stopping.length ? stopping : blocked;
   return blocked.length ? { sure: stopping.length > 0, stops: stopping.length > 0, text: `${scene.id} runs at ` +
     `${scene.at.map(momentText).join(", ")} before ${named.map((item) => item.text).join(", ")} and moves to ${then.move} by its head's then: each time, ` +
@@ -503,8 +501,7 @@ export function thenLoopErrors(scenes: readonly SceneEntry[], placeLandmarks: (p
 
 /**
  * A `then:` loop that may not end (3.3 warning; not stopped): the loops of thenLoopErrors with a `# when:`/`# until:` (the loop ends
- * only when it turns false), a loop that depends on the mode of the move, and an epilogue that never comes in a city the player may
- * leave without it.
+ * only when it turns false) and a loop that depends on the mode of the move.
  */
 export function thenLoopWarnings(scenes: readonly SceneEntry[], placeLandmarks: (placeId: string) => readonly string[], context: ThenLoopContext = {}): string[] {
   return scenes.flatMap((scene) => {

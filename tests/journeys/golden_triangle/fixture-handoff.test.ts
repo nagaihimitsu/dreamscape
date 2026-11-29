@@ -3,7 +3,7 @@ import { effects, getCityContent, scenes } from "../../../src/content";
 import { loadGame, saveGame, type StorageLike } from "../../../src/persistence";
 import { journeyStorage } from "../../../src/persistence/journey-storage";
 import { createDebugState } from "../../../src/dev/debug-state";
-import { clearCity } from "../../../src/dev/scenario-builders";
+import { clearCity, withEpilogueRead } from "../../../src/dev/scenario-builders";
 import { departToNextCity, getNextCity } from "../../../src/domain/city-travel";
 import { createGame, validateGameState, type GameState } from "../../../src/domain/game";
 import { installTestGoldenTriangle } from "./test-journey";
@@ -42,6 +42,8 @@ describe("three-city journey using development-only fixtures", () => {
     test_delhi = validateGameState({ ...test_delhi, playerName: "主人公", heroineName: "ヒロイン", affection: 3, trust: 2, spark: 1,
       memories: [memory], completedEncounterIds: [...test_delhi.completedEncounterIds, "test_delhi_encounter"],
       seenEncounterIds: [...test_delhi.seenEncounterIds, "test_delhi_encounter"], inventory: { test_delhi_item: "held" } });
+    expect(departToNextCity(test_delhi, test_delhi.revision), "a city is left only after its epilogue").toBe(test_delhi);
+    test_delhi = withEpilogueRead(test_delhi);
     expect(getNextCity(test_delhi)?.city.id).toBe("test_agra");
     const storage = journeyStorage(new MemoryStorage(), "test_golden_triangle");
     expect(saveGame(storage, test_delhi).ok).toBe(true);
@@ -56,7 +58,7 @@ describe("three-city journey using development-only fixtures", () => {
     expect(departToNextCity(test_agra, test_delhi.revision)).toBe(test_agra);
     expect(saveGame(storage, test_agra, test_delhi).ok).toBe(true);
     expect(loadGame(storage)).toEqual({ status: "loaded", state: test_agra });
-    const test_agraComplete = clearCity(test_agra);
+    const test_agraComplete = withEpilogueRead(clearCity(test_agra));
     expect(getNextCity(test_agraComplete)?.city.id).toBe("test_jaipur");
     expect(saveGame(storage, test_agraComplete, test_agra).ok).toBe(true);
     expect(loadGame(storage)).toEqual({ status: "loaded", state: test_agraComplete });
@@ -78,7 +80,7 @@ describe("three-city journey using development-only fixtures", () => {
 
   // The next city starts the next morning (2026-11-13 user decision): the journey day and its weekday move on by one.
   it("moves the journey day and weekday on by one when the local day resets on departure", () => {
-    let test_delhi = clearCity(initialDelhi());
+    let test_delhi = withEpilogueRead(clearCity(initialDelhi()));
     test_delhi = validateGameState({ ...test_delhi, travel: { ...test_delhi.travel, day: 4,
       calendar: { journeyDay: 4, cityStartJourneyDay: 1, startWeekday: 0 } } });
     const test_agra = departToNextCity(test_delhi, test_delhi.revision);

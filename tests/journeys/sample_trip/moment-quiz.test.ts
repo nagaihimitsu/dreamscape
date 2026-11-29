@@ -212,9 +212,10 @@ function addDepartureQuiz() {
 describe("a reasoning quiz placed at a departure (Delhi → Agra, the sample's quiz added there in memory)", () => {
   it("runs before the departure's own scenes, resumes from a save, and its 「先へ進む」 goes on to them and to the next city", () => {
     const id = addDepartureQuiz();
-    const cleared = completedCity("delhi");
-    const epilogue = restore(openOccasion(cleared, { kind: "epilogue" }, cleared.revision, () => 0));
-    const leaving = playUntil(epilogue, (state) => !!state.activeBattle);
+    // The epilogue read (a city is left only after it), then 「…へ出発」 opens the departure's moment.
+    const read = readEpilogue(openEpilogueScene(completedCity("delhi")));
+    const departing = restore(openOccasion(read, { kind: "depart" }, read.revision, () => 0));
+    const leaving = playUntil(departing, (state) => !!state.activeBattle);
     expect(leaving.currentCityId).toBe("delhi");
     expect(leaving.occasion).toMatchObject({ kind: "depart", cityId: "delhi", parts: ["depart"], at: id, started: [id] });
     const result = playBattleToResult(reload(leaving), { after: (next) => reload(next) });

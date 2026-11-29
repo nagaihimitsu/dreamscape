@@ -58,7 +58,7 @@
       }
     }
   },
-  "cityTransition": "after_epilogue",
+  "cityTransition": "manual",
   "farePartySize": 2,
   "intercityModes": [],
   "transportModes": [

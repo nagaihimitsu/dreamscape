@@ -152,18 +152,16 @@ describe("the moments of stage 4 in the scene table (2.3)", () => {
 
   it("stops a scene before the night, the departure or the epilogue that always moves elsewhere: that step never comes (A12)", () => {
     const away = (at: string, priority = "-1") => ({ ...scenesAt(at, priority)[0], repeat: "always" as const, then: { move: "x_tower" } });
-    const context = { departs: (city: string) => city === "x", epilogueRequired: () => true };
+    const context = { departs: (city: string) => city === "x" };
     expect(thenLoopErrors([away("hotel x_hotel")], () => [], context)[0]).toMatch(/An endless then: loop: .*before the night/u);
     expect(thenLoopErrors([away("depart x")], () => [], context)[0]).toMatch(/before the departure from x/u);
     expect(thenLoopErrors([away("epilogue x")], () => [], context)[0]).toMatch(/before the epilogue of x/u);
     // After the night or the epilogue, a departure that never opens, a once-only scene: no loop.
     expect(thenLoopErrors([away("hotel x_hotel", "+1"), away("epilogue x", "+1"), { ...away("hotel x_hotel"), repeat: "once" as const }], () => [], context)).toEqual([]);
     expect(thenLoopErrors([away("depart x")], () => [], { departs: () => false })).toEqual([]);
-    // With a condition, a warning; an epilogue the player may leave the city without: a warning too.
+    // With a condition, a warning.
     expect(thenLoopErrors([{ ...away("hotel x_hotel"), when: { flag: "f" } }], () => [], context)).toEqual([]);
     expect(thenLoopWarnings([{ ...away("hotel x_hotel"), when: { flag: "f" } }], () => [], context)[0]).toContain("A then: loop left only conditionally");
-    expect(thenLoopErrors([away("epilogue x")], () => [], { epilogueRequired: () => false })).toEqual([]);
-    expect(thenLoopWarnings([away("epilogue x")], () => [], { epilogueRequired: () => false })[0]).toContain("A then: loop that may not end");
     // A then: epilogue there opens the epilogue once (read, it does nothing): no loop.
     expect(thenLoopErrors([{ ...away("hotel x_hotel"), then: { epilogue: true as const } }], () => [], context)).toEqual([]);
   });
