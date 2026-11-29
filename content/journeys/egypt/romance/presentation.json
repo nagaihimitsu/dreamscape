@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "backgrounds": {
+    "eg_bg_cairo_hotel": {
+      "nameJa": "見本の宿",
+      "captionJa": "見本の街 ／ 宿",
+      "fallback": "neutral"
+    },
+    "eg_bg_cairo_clock_tower": {
+      "nameJa": "見本の時計塔",
+      "captionJa": "見本の街 ／ 時計塔の広場",
+      "fallback": "neutral",
+      "imageAssetId": "eg_img_cairo_clock_tower"
+    },
+    "eg_bg_cairo_market": {
+      "nameJa": "見本の朝市",
+      "captionJa": "見本の街 ／ 朝市",
+      "fallback": "neutral",
+      "imageAssetId": "eg_img_cairo_market"
+    },
+    "eg_bg_cairo_library": {
+      "nameJa": "見本の図書室",
+      "captionJa": "見本の街 ／ 図書室",
+      "fallback": "neutral",
+      "imageAssetId": "eg_img_cairo_library"
+    }
+  }
+}

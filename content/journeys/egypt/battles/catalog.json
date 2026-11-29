@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "battles": [
+    {
+      "id": "eg_cairo_main_clock_tower_battle",
+      "titleJa": "止まった針の理由",
+      "descriptionJa": "時計塔で、時計を直したい時計番のトーマに会う。",
+      "landmarkId": "cairo_clock_tower",
+      "enemyNameJa": "トーマ",
+      "enemyTitleJa": "時計を直したい時計番",
+      "enemyDescriptionJa": "祖母から塔の番を継いだ青年。動かない歯車に毎朝油を差し、止まった時計の番人では仕事にならないと思っている。",
+      "enemyQuoteJa": "「動かない歯車にも、毎朝、油は差します」",
+      "storyId": "places/eg_cairo_clock_tower.eg_cairo_main_clock_tower",
+      "quizId": "eg_cairo_main_clock_tower_quiz",
+      "backgroundId": "eg_bg_cairo_clock_tower",
+      "portrait": "abstract"
+    },
+    {
+      "id": "eg_cairo_special_b_market",
+      "titleJa": "誰も時間を守らない？",
+      "descriptionJa": "朝市で、パン屋のサラの大きすぎる断言に資料を一枚突きつける。全3問のうち第2問は矛盾追及。",
+      "landmarkId": "cairo_market",
+      "enemyNameJa": "サラ",
+      "enemyTitleJa": "焼き時間にうるさいパン屋",
+      "enemyDescriptionJa": "焼きたてを食べてほしいのに、客は好きな時間にしか来ない。待たせるのも待つのも苦手。",
+      "storyId": "places/eg_cairo_market.eg_cairo_special_b_market",
+      "quizId": "eg_cairo_special_b_market_quiz",
+      "format": "B",
+      "backgroundId": "eg_bg_cairo_market",
+      "portrait": "abstract",
+      "reasoning": {
+        "kind": "contradiction",
+        "roundIndex": 1,
+        "caseClueIds": [
+          "eg_obs_cairo_market_rain",
+          "eg_obs_cairo_market_timer",
+          "eg_obs_cairo_market_rows"
+        ],
+        "correctClueIds": [
+          "eg_obs_cairo_market_timer"
+        ]
+      }
+    },
+    {
+      "id": "eg_cairo_special_c_library",
+      "titleJa": "記録にない約束",
+      "descriptionJa": "図書室で、二枚の資料を結んで司書のイオに見せる。全3問のうち第3問は証拠連結。",
+      "landmarkId": "cairo_library",
+      "enemyNameJa": "イオ",
+      "enemyTitleJa": "記録しか信じない司書",
+      "enemyDescriptionJa": "書かれていないことは起きていない、が口癖。本当は、言い伝えを信じて恥をかいた昔の自分が苦手。",
+      "storyId": "places/eg_cairo_library.eg_cairo_special_c_library",
+      "quizId": "eg_cairo_special_c_library_quiz",
+      "format": "C",
+      "backgroundId": "eg_bg_cairo_library",
+      "portrait": "abstract",
+      "reasoning": {
+        "kind": "connection",
+        "roundIndex": 2,
+        "caseClueIds": [
+          "eg_obs_cairo_library_diary",
+          "eg_obs_cairo_library_letters",
+          "eg_obs_cairo_library_weather",
+          "eg_obs_cairo_library_hours"
+        ],
+        "correctClueIds": [
+          "eg_obs_cairo_library_diary",
+          "eg_obs_cairo_library_letters"
+        ]
+      }
+    },
+    {
+      "id": "eg_cairo_special_b_coach",
+      "titleJa": "三時に出た馬車",
+      "descriptionJa": "街を出る前、時計塔の下の停留所で、切符売りのヨナが『馬車はもう出た』と言う。全3問のうち第2問は矛盾追及。地図には出ない時点のクイズ。",
+      "landmarkId": "cairo_coach_stop",
+      "enemyNameJa": "ヨナ",
+      "enemyTitleJa": "停留所の切符売り",
+      "enemyDescriptionJa": "停留所で馬車の札を出し入れして三十年。三時のまま止まった街を見ないで出ていく旅人を見送るのが、少しさみしい。",
+      "storyId": "places/eg_cairo_coach_stop.eg_cairo_special_b_coach",
+      "quizId": "eg_cairo_special_b_coach_quiz",
+      "format": "B",
+      "backgroundId": "eg_bg_cairo_clock_tower",
+      "portrait": "abstract",
+      "reasoning": {
+        "kind": "contradiction",
+        "roundIndex": 1,
+        "caseClueIds": [
+          "eg_obs_cairo_coach_bell",
+          "eg_obs_cairo_coach_timetable",
+          "eg_obs_cairo_coach_trough"
+        ],
+        "correctClueIds": [
+          "eg_obs_cairo_coach_bell"
+        ]
+      }
+    },
+    {
+      "id": "eg_cairo_finale_battle",
+      "titleJa": "時計を動かす日",
+      "descriptionJa": "町長のハンナが、時計を動かす図面を広げている。",
+      "landmarkId": null,
+      "scope": "city_finale",
+      "cityId": "cairo",
+      "enemyNameJa": "ハンナ",
+      "enemyTitleJa": "時計を動かしたい町長",
+      "enemyDescriptionJa": "旅人に『時間にいいかげんな街』と言われるのが悔しい。子どもの頃の約束の言葉は、忘れたふりをしている。",
+      "storyId": "places/eg_cairo_clock_tower.eg_cairo_finale_battle",
+      "quizId": "eg_cairo_finale_quiz",
+      "backgroundId": "eg_bg_cairo_clock_tower",
+      "portrait": "abstract"
+    }
+  ]
+}

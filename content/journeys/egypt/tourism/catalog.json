@@ -1,0 +1,359 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "id": "eg_img_cairo_clock_tower",
+      "path": "assets/tourism/egypt/cairo_clock_tower.png",
+      "width": 240,
+      "height": 160,
+      "altJa": "見本の時計塔を描いた簡単な絵。文字盤の針は三時を指している。",
+      "isPlaceholder": true,
+      "sourceUrl": "https://example.com/dreamscape-sample",
+      "licenseName": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "creditJa": "Dreamscape 見本の旅のための自作画像（架空の街）",
+      "modificationJa": "見本用に図形だけで描いたPNG。写真や実在の建物はもとにしていない。",
+      "checkedAt": "2026-11-06"
+    },
+    {
+      "id": "eg_img_cairo_market",
+      "path": "assets/tourism/egypt/cairo_market.png",
+      "width": 240,
+      "height": 160,
+      "altJa": "見本の朝市を描いた簡単な絵。色違いの屋根の店が三軒並ぶ。",
+      "isPlaceholder": true,
+      "sourceUrl": "https://example.com/dreamscape-sample",
+      "licenseName": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "creditJa": "Dreamscape 見本の旅のための自作画像（架空の街）",
+      "modificationJa": "見本用に図形だけで描いたPNG。写真や実在の建物はもとにしていない。",
+      "checkedAt": "2026-11-06"
+    },
+    {
+      "id": "eg_img_cairo_library",
+      "path": "assets/tourism/egypt/cairo_library.png",
+      "width": 240,
+      "height": 160,
+      "altJa": "見本の図書室を描いた簡単な絵。色とりどりの本が棚に並ぶ。",
+      "isPlaceholder": true,
+      "sourceUrl": "https://example.com/dreamscape-sample",
+      "licenseName": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "creditJa": "Dreamscape 見本の旅のための自作画像（架空の街）",
+      "modificationJa": "見本用に図形だけで描いたPNG。写真や実在の建物はもとにしていない。",
+      "checkedAt": "2026-11-06"
+    },
+    {
+      "id": "eg_img_cairo_sanji_pan",
+      "path": "assets/tourism/egypt/cairo_sanji_pan.png",
+      "width": 240,
+      "height": 160,
+      "altJa": "見本の街の架空のパン「三時パン」を描いた簡単な絵。丸いパンの表に、三時を指す時計の針が焼きつけてある。",
+      "isPlaceholder": true,
+      "sourceUrl": "https://example.com/dreamscape-sample",
+      "licenseName": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "creditJa": "Dreamscape 見本の旅のための自作画像（架空の街）",
+      "modificationJa": "旅の図鑑の見本用に図形だけで描いたPNG。写真や実在の食べ物はもとにしていない。",
+      "checkedAt": "2026-11-13"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "cairo_clock_tower",
+      "cityId": "cairo",
+      "nameJa": "見本の時計塔",
+      "nameEn": "Mihon Clock Tower",
+      "descriptionJa": "針が三時で止まったままの、見本用の架空の時計塔。",
+      "imageAssetId": "eg_img_cairo_clock_tower",
+      "guideStoryId": "places/eg_cairo_clock_tower.eg_cairo_clock_tower_guide",
+      "battleId": "eg_cairo_main_clock_tower_battle",
+      "clueIds": [
+        "eg_obs_cairo_clock_tower_hands"
+      ]
+    },
+    {
+      "id": "cairo_market",
+      "cityId": "cairo",
+      "nameJa": "見本の朝市",
+      "nameEn": "Mihon Morning Market",
+      "descriptionJa": "パン屋のサラが、街の人は時間を守らないと怒っている。",
+      "imageAssetId": "eg_img_cairo_market",
+      "guideStoryId": "places/eg_cairo_market.eg_cairo_market_guide",
+      "battleId": "eg_cairo_special_b_market",
+      "clueIds": [
+        "eg_obs_cairo_market_rain",
+        "eg_obs_cairo_market_timer",
+        "eg_obs_cairo_market_rows"
+      ]
+    },
+    {
+      "id": "cairo_library",
+      "cityId": "cairo",
+      "nameJa": "見本の図書室",
+      "nameEn": "Mihon Library",
+      "descriptionJa": "司書のイオが、記録にない言い伝えは信じないと言う。",
+      "imageAssetId": "eg_img_cairo_library",
+      "guideStoryId": "places/eg_cairo_library.eg_cairo_library_guide",
+      "battleId": "eg_cairo_special_c_library",
+      "clueIds": [
+        "eg_obs_cairo_library_diary",
+        "eg_obs_cairo_library_letters",
+        "eg_obs_cairo_library_weather",
+        "eg_obs_cairo_library_hours"
+      ]
+    },
+    {
+      "id": "cairo_coach_stop",
+      "cityId": "cairo",
+      "nameJa": "見本の停留所",
+      "nameEn": "Mihon Coach Stop",
+      "descriptionJa": "時計塔の下にある、乗合馬車の架空の停留所。地図の出来事はなく、街を出る前の推理クイズ（時点のクイズ）だけに使う。",
+      "imageAssetId": "eg_img_cairo_clock_tower",
+      "battleId": "eg_cairo_special_b_coach",
+      "observation": false,
+      "clueIds": [
+        "eg_obs_cairo_coach_bell",
+        "eg_obs_cairo_coach_timetable",
+        "eg_obs_cairo_coach_trough"
+      ]
+    }
+  ],
+  "clues": [
+    {
+      "id": "eg_obs_cairo_clock_tower_hands",
+      "landmarkId": "cairo_clock_tower",
+      "kind": "hotspot",
+      "titleJa": "三時で止まった針",
+      "descriptionJa": "文字盤の針は三時を指したまま動かない。",
+      "factId": "eg_fact_cairo_clock_tower_hands",
+      "relatedQuestionIds": [
+        "eg_cairo_clock_tower_q1"
+      ],
+      "region": {
+        "x": 0.41,
+        "y": 0.23,
+        "width": 0.18,
+        "height": 0.26
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape 見本の旅（架空）",
+          "title": "見本の街の設定（架空）",
+          "url": "https://example.com/dreamscape-sample",
+          "checkedAt": "2026-11-06",
+          "claimType": "legend",
+          "claimJa": "見本用の架空の言い伝え：時計塔の針は昔から三時で止まっている。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_market_rain",
+      "landmarkId": "cairo_market",
+      "kind": "document",
+      "titleJa": "雨の日の休み",
+      "descriptionJa": "朝市は雨の日だけ休む。",
+      "factId": "eg_fact_cairo_market_rain",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Dreamscape 見本の旅（架空）",
+          "title": "見本の街の設定（架空）",
+          "url": "https://example.com/dreamscape-sample",
+          "checkedAt": "2026-11-06",
+          "claimType": "legend",
+          "claimJa": "見本用の架空の資料：朝市は雨の日だけ休む。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_market_timer",
+      "landmarkId": "cairo_market",
+      "kind": "document",
+      "titleJa": "パン屋の砂時計",
+      "descriptionJa": "パン屋は焼き時間を砂時計で計り、パンを一度も焦がしたことがないと言われる。",
+      "factId": "eg_fact_cairo_market_timer",
+      "relatedQuestionIds": [
+        "eg_cairo_market_b_q2"
+      ],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Dreamscape 見本の旅（架空）",
+          "title": "見本の街の設定（架空）",
+          "url": "https://example.com/dreamscape-sample",
+          "checkedAt": "2026-11-06",
+          "claimType": "legend",
+          "claimJa": "見本用の架空の資料：パン屋は焼き時間を砂時計で計り、パンを一度も焦がしたことがないと言われる。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_market_rows",
+      "landmarkId": "cairo_market",
+      "kind": "document",
+      "titleJa": "店の並び",
+      "descriptionJa": "朝市の店の並びは、何代も同じ順番のまま。",
+      "factId": "eg_fact_cairo_market_rows",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Dreamscape 見本の旅（架空）",
+          "title": "見本の街の設定（架空）",
+          "url": "https://example.com/dreamscape-sample",
+          "checkedAt": "2026-11-06",
+          "claimType": "legend",
+          "claimJa": "見本用の架空の資料：朝市の店の並びは、何代も同じ順番のまま。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_library_diary",
+      "landmarkId": "cairo_library",
+      "kind": "document",
+      "titleJa": "町の日誌",
+      "descriptionJa": "日誌には鐘の修理が何度も書かれているが、時計を直した記録はない。",
+      "factId": "eg_fact_cairo_library_diary",
+      "relatedQuestionIds": [
+        "eg_cairo_library_c_q1"
+      ],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Dreamscape 見本の旅（架空）",
+          "title": "見本の街の設定（架空）",
+          "url": "https://example.com/dreamscape-sample",
+          "checkedAt": "2026-11-06",
+          "claimType": "legend",
+          "claimJa": "見本用の架空の資料：日誌には鐘の修理が何度も書かれているが、時計を直した記録はない。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_library_letters",
+      "landmarkId": "cairo_library",
+      "kind": "document",
+      "titleJa": "三時の招待状",
+      "descriptionJa": "『三時に広場で』と書いた古い招待状が、何通も残っている。",
+      "factId": "eg_fact_cairo_library_letters",
+      "relatedQuestionIds": [
+        "eg_cairo_library_c_q2"
+      ],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Dreamscape 見本の旅（架空）",
+          "title": "見本の街の設定（架空）",
+          "url": "https://example.com/dreamscape-sample",
+          "checkedAt": "2026-11-06",
+          "claimType": "legend",
+          "claimJa": "見本用の架空の資料：『三時に広場で』と書いた古い招待状が、何通も残っている。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_library_weather",
+      "landmarkId": "cairo_library",
+      "kind": "document",
+      "titleJa": "天気の記録",
+      "descriptionJa": "時計が止まった年は、雨の多い年だった。",
+      "factId": "eg_fact_cairo_library_weather",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Dreamscape 見本の旅（架空）",
+          "title": "見本の街の設定（架空）",
+          "url": "https://example.com/dreamscape-sample",
+          "checkedAt": "2026-11-06",
+          "claimType": "legend",
+          "claimJa": "見本用の架空の資料：時計が止まった年は、雨の多い年だった。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_library_hours",
+      "landmarkId": "cairo_library",
+      "kind": "document",
+      "titleJa": "閉館の合図",
+      "descriptionJa": "図書室は今も、司書が手を三度たたいて閉館を知らせる。",
+      "factId": "eg_fact_cairo_library_hours",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Dreamscape 見本の旅（架空）",
+          "title": "見本の街の設定（架空）",
+          "url": "https://example.com/dreamscape-sample",
+          "checkedAt": "2026-11-06",
+          "claimType": "legend",
+          "claimJa": "見本用の架空の資料：図書室は今も、司書が手を三度たたいて閉館を知らせる。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_coach_bell",
+      "landmarkId": "cairo_coach_stop",
+      "kind": "document",
+      "titleJa": "夕方の鐘の合図",
+      "descriptionJa": "乗合馬車は塔の時計ではなく、夕方の鐘を合図に出る。（時計塔の鐘の下で、トーマに聞いた）",
+      "factId": "eg_fact_cairo_coach_bell",
+      "relatedQuestionIds": [
+        "eg_cairo_coach_b_q2"
+      ],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Dreamscape 見本の旅（架空）",
+          "title": "見本の街の設定（架空）",
+          "url": "https://example.com/dreamscape-sample",
+          "checkedAt": "2026-11-18",
+          "claimType": "legend",
+          "claimJa": "見本用の架空の言い伝え：見本の街の乗合馬車は、塔の時計ではなく夕方の鐘を合図に出る。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_coach_timetable",
+      "landmarkId": "cairo_coach_stop",
+      "kind": "document",
+      "titleJa": "色あせた時刻表",
+      "descriptionJa": "停留所の時刻表は色あせて、行き先の街の名前しか読めない。",
+      "factId": "eg_fact_cairo_coach_timetable",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Dreamscape 見本の旅（架空）",
+          "title": "見本の街の設定（架空）",
+          "url": "https://example.com/dreamscape-sample",
+          "checkedAt": "2026-11-18",
+          "claimType": "legend",
+          "claimJa": "見本用の架空の資料：停留所の時刻表は色あせて、行き先の街の名前しか読めない。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_coach_trough",
+      "landmarkId": "cairo_coach_stop",
+      "kind": "document",
+      "titleJa": "馬の水桶",
+      "descriptionJa": "停留所の水桶は、毎朝いっぱいに満たされる。",
+      "factId": "eg_fact_cairo_coach_trough",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Dreamscape 見本の旅（架空）",
+          "title": "見本の街の設定（架空）",
+          "url": "https://example.com/dreamscape-sample",
+          "checkedAt": "2026-11-18",
+          "claimType": "legend",
+          "claimJa": "見本用の架空の資料：停留所の水桶は、毎朝いっぱいに満たされる。"
+        }
+      ]
+    }
+  ]
+}

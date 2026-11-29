@@ -1,0 +1,55 @@
+// 【場所のファイル】見本の宿（stories/places/<接頭辞>_<都市ID>_<場所>.ink）。宿の場所のファイルには、その都市の到着とエピローグの knot を書く
+// （見本の街には到着の会話がない）。見本の街と人物は架空。
+// - 1行目は INCLUDE modules.ink（ゲームが用意する呼び口と変数。VAR はここに書かない）、次の行は -> DONE。knot の名前＝場面のID。
+// - エピローグは、progression/journey.json のフィナーレの epilogueStoryId が「places/eg_cairo_hotel.<knot>」の住所で指す。
+INCLUDE modules.ink
+-> DONE
+
+// ───── 都市エピローグ（本筋）：都市フィナーレのあとに読む短い締めくくり。頭の札は # scene: epilogue。
+// - 日本語の選択肢と、選択肢のすぐ次の行の効果の札（# rel: など）を書ける（段階3a）。# effect は置かない。
+//   効果のある選択肢には # option: を付ける。お金を減らす札（ゲームが自分で始めるエピローグの # on_done:）は書かない。
+// - romance_stage（1〜4）と ending_reached で少しだけ分岐してよい。全組合せで台詞が出るようにする。
+// - # speaker: enemy はフィナーレの対戦相手の名前で表示される。ほかの人は progression/story.json の people に宣言すれば、# speaker: <人物ID> で話せる。
+// - 行の札の例：「思い出しそう」の行の # recall:（その行だけ、アルバムの時計塔の絵 eg_album_clock_tower が背景に
+//   うっすら出る。アルバムには入らない）と # quiet: line（その行だけ静かに：上の帯が隠れ、字が少しゆっくり、背景が落ち着く）。
+//   ハンナの行の # remembered（値なし。対決のときのハンナの言葉が、頭の中でもう一度聞こえる行。名札に「回想」が付き、
+//   窓が思い出の色になり、その人の立ち絵は出ない。同じ行の # speaker: に人物ID・enemy・heroine を書く）。
+=== eg_cairo_epilogue ===
+# scene: epilogue
+# background: eg_bg_cairo_hotel
+# speaker: narrator
+出発の朝、宿の窓から時計塔が見えた。針は、やっぱり三時を指している。
+# speaker: heroine
+# recall: eg_album_clock_tower
+# quiet: line
+短い滞在だったね。でも、あの針を見るたびに思い出しそう
+# speaker: narrator
+塔の下で、ハンナが街の人たちに囲まれていた。止まった三時をどうするか、みんなで話しているらしい。
+# speaker: enemy
+# remembered
+旅の人に『時間にいいかげんな街』と言われるのは、もう嫌なの
+# speaker: narrator
+宿を出ると、塔の上からトーマが手を振った。鐘が二度、少し不揃いに鳴る。
+# speaker: heroine
+# reaction: heroine,surprised,question
+あれ？　戻ってきた人のための鐘だよね。わたしたち、今から出るところなのに
+# speaker: narrator
+トーマが大きく口を動かした。たぶん、「また三時に」。
+* [手を振り返す # option: wave_back]
+    # rel: affection +1
+    # speaker: narrator
+    {heroine_name}と二人で、塔に向かって大きく手を振った。
+* [鐘の音が消えるまで、黙って聞いている # option: listen]
+    # speaker: narrator
+    二人は立ち止まって、鐘の余韻が石畳に消えていくのを聞いていた。
+-
+{ romance_stage >= 3:
+    # speaker: heroine
+    # emotion: shy
+    ……ね、{player_address}。次の三時も、一緒に来られたらいいな
+- else:
+    # speaker: heroine
+    # emotion: smile
+    来られるときに、また来よう。今度は、わたしが鐘を鳴らしてもらう番かも
+}
+-> END

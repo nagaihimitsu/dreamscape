@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "order": 50,
+  "id": "egypt",
+  "nameJa": "エジプト編",
+  "status": "preparing",
+  "cities": [
+    {
+      "id": "cairo",
+      "nameJa": "カイロ・ギザ"
+    }
+  ],
+  "currency": {
+    "code": "EUR",
+    "symbol": "€",
+    "unitJa": "ユーロ",
+    "unit": "whole"
+  },
+  "initialBudget": 100,
+  "cityPlan": {
+    "lodgingCost": 0,
+    "mainTourismCount": 1,
+    "dateCount": 1
+  },
+  "intercityModes": [],
+  "transportModes": [
+    {
+      "id": "rental_bicycle",
+      "nameJa": "貸し自転車",
+      "movingJa": "貸し自転車で移動中",
+      "kind": "bicycle",
+      "rental": true
+    }
+  ],
+  "authoring": {
+    "eventPrefix": "eg",
+    "observationFile": "authoring/journeys/egypt/drafts/observation-cards.json",
+    "imageDirectory": "assets/tourism/egypt"
+  }
+}

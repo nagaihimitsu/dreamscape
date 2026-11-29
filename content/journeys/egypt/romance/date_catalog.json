@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "dates": [
+    {
+      "id": "eg_cairo_date_tower_square",
+      "kind": "normal",
+      "chapterId": "cairo",
+      "titleJa": "三時までの席",
+      "descriptionJa": "時計塔の広場で、塔を向いたベンチに並んで座る。",
+      "storyId": "places/eg_cairo_clock_tower.eg_cairo_date_tower_square",
+      "destinationId": "cairo_tower_square",
+      "backgroundId": "eg_bg_cairo_clock_tower",
+      "choiceCount": 2,
+      "effectCount": 2
+    }
+  ]
+}

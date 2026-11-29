@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "episodes": [
+    {
+      "id": "eg_cairo_main_clock_tower",
+      "kind": "episode",
+      "cityId": "cairo",
+      "landmarkId": "cairo_clock_tower",
+      "requiredEpisodeIds": [],
+      "battleId": "eg_cairo_main_clock_tower_battle",
+      "titleJa": "止まった針の理由",
+      "descriptionJa": "時計塔で、時計を直したい時計番のトーマに会う。",
+      "clearTitleJa": "いつ来ても三時",
+      "clearDescriptionJa": "止まった針が、街の約束になっていたと分かった。"
+    },
+    {
+      "id": "eg_cairo_finale",
+      "kind": "city_finale",
+      "cityId": "cairo",
+      "landmarkId": null,
+      "requiredEpisodeIds": [],
+      "when": {
+        "all": [
+          { "battlePlayed": "eg_cairo_main_clock_tower_battle" },
+          { "battlePlayed": "eg_cairo_special_b_market" },
+          { "battlePlayed": "eg_cairo_special_c_library" }
+        ]
+      },
+      "epilogueStoryId": "places/eg_cairo_hotel.eg_cairo_epilogue",
+      "battleId": "eg_cairo_finale_battle",
+      "titleJa": "時計を動かす日",
+      "descriptionJa": "町長のハンナが、時計を動かす図面を広げている。",
+      "clearTitleJa": "三時の約束",
+      "clearDescriptionJa": "町長のハンナも子どもの頃の『三時に会おう』を思い出し、時計を動かす図面をひとまず丸めた。"
+    }
+  ],
+  "storyBattles": [
+    {
+      "battleId": "eg_cairo_special_b_market",
+      "requiredEpisodeIds": [],
+      "titleJa": "誰も時間を守らない？",
+      "descriptionJa": "朝市で、パン屋のサラの大きすぎる断言に資料を一枚突きつける。",
+      "actionLabelJa": "朝市へ行く"
+    },
+    {
+      "battleId": "eg_cairo_special_c_library",
+      "requiredEpisodeIds": [],
+      "titleJa": "記録にない約束",
+      "descriptionJa": "図書室で、二枚の資料を結んで司書のイオに見せる。",
+      "actionLabelJa": "図書室へ行く"
+    }
+  ]
+}

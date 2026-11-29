@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "cairo",
+  "countryCode": "XX",
+  "nameJa": "カイロ・ギザ",
+  "themeJa": "針の止まった時計塔がある、見本用の架空の街",
+  "landmarkIdsPlanned": [
+    "cairo_clock_tower",
+    "cairo_market",
+    "cairo_library",
+    "cairo_coach_stop"
+  ],
+  "productionStatus": "prototype",
+  "backdropAssetId": "eg_img_cairo_clock_tower"
+}
