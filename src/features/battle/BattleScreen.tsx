@@ -25,7 +25,7 @@ import { DialogueControls, DialogueWindowHead } from "../../components/DialogueC
 import { useSceneTap } from "../../components/useSceneTap";
 import { dialogueObstructed } from "../../components/dialogueObstructed";
 import { CanalScene } from "../../components/CanalScene";
-import { SceneHeading, SceneNotebookTool } from "../../components/SceneHeading";
+import { SceneHeading } from "../../components/SceneHeading";
 import { CharacterFigure, CharacterPortrait, characterForBattle } from "../../components/CharacterPortrait";
 import { ChoicePoint } from "../../minigames/host/ChoicePoint";
 import { MiniGameSlot } from "../../minigames/host/MiniGameProvider";
@@ -486,7 +486,6 @@ export function BattleScreen({
           finale; 手がかり帳 is in the header, shown at a choice: the talk's choices, a question, the
           reasoning stop (whose panel also has its own 「手がかり帳を開く」). */}
       <SceneHeading label={landmark?.nameJa ?? battle.titleJa} badge={tourSceneBadge(game)} />
-      {chrome.notebookTab && onNotebook && <SceneNotebookTool onClick={onNotebook} />}
       <div
         className={`battle-stage ${talk ? "" : "battle-stage-compact"} ${battle.scope === "city_finale" ? "finale-stage" : ""}`}
         data-testid={talk ? "scene-picture" : undefined}

@@ -67,7 +67,7 @@ import { Modal, ModalAnswers, ModalTitle } from "../components/Modal";
 import { withNames } from "../features/romance/names";
 import { BattleScreen } from "../features/battle/BattleScreen";
 import { TourismScreen } from "../features/tourism/TourismScreen";
-import { ClueNotebook } from "../features/tourism/ClueNotebook";
+import type { ClueBookProps } from "../features/tourism/ClueNotebook";
 import { clueRecordedNotice } from "../features/tourism/clue-source";
 import type { ClueNoticeWord } from "./ClueRecordedNotice";
 import { useLearning } from "../features/learning/useLearning";
@@ -159,6 +159,7 @@ import {
   battleChoiceDisplay,
   chooseBattle,
   battleBackgroundId,
+  battleChrome,
 } from "../domain/battle";
 
 import { browserStorage, type AppProps, type SaveSlots } from "./app-storage";
@@ -631,7 +632,6 @@ export function GameApp({
   // 「画面の出典」 (2026-11-20: one item for 写真の出典 and 画像の出典).
   const [screenCreditsOpen, setScreenCreditsOpen] = useState(false);
   const [sceneEpoch, setSceneEpoch] = useState(0);
-  const [notebook, setNotebook] = useState(false);
   const speed = displaySettings.value.dialogueSpeed;
   const setSpeed = (next: number) => displaySettings.update({ dialogueSpeed: next });
   const [confirmLoad, setConfirmLoad] = useState(false);
@@ -657,8 +657,8 @@ export function GameApp({
     if (game && !seenMarks) setSeenMarks(seenAll({ items: heldItemIds(game.inventory), clues: game.discoveredClueIds, english: englishIds, glossary: metTerms(game), album: albumIds, sns: snsIds }));
   });
   useEffect(() => {
-    if (notebook && game) setSeenMarks((marks) => marks && markSeen(marks, "clues", game.discoveredClueIds));
-  }, [notebook, game]);
+    if (noteTab === "clues" && game) setSeenMarks((marks) => marks && markSeen(marks, "clues", game.discoveredClueIds));
+  }, [noteTab, game]);
   // 英語ノート's entries are its questions; the words of the country (`word:` marks of the same memory) are 旅のことば's.
   const isWordMark = (id: string) => id.startsWith("word:");
   const questionMarks = englishIds.filter((id) => !isWordMark(id));
@@ -696,24 +696,37 @@ export function GameApp({
   }
   // 旅のことば (2026-11-20): for a journey with words of the country, or once this device has learned one in it.
   const hasWords = journeyHasLocalWords(glossaryJourneyId) || learnedWords.learned.length > 0;
-  // The note's pages, in their order (none: no 「ノート」 in ≡メニュー).
-  const notePages = ([ENGLISH_NOTE_SHOWN && "english", hasWords && "words", hasTerms && "glossary"] as const)
+  // The note's pages of the journey, in their order; 手がかり帳's page joins them in a scene that offers it (notePages, below).
+  const journeyNotePages = ([ENGLISH_NOTE_SHOWN && "english", hasWords && "words", hasTerms && "glossary"] as (NoteTab | false)[])
     .filter((page): page is NoteTab => !!page);
-  const newNotePages = notePages.filter((page) => page === "english" ? englishNew : page === "words" ? wordsNew : glossaryNew);
   function openWords() {
     if (noteTab === "english") leaveEnglish();
     lastNoteTab.current = "words";
     setNoteTab("words");
   }
+  /** 手がかり帳's page (a scene's 「手がかり帳」, the reasoning's 「手がかり帳を開く」, the note's own button). */
+  function openClues() {
+    if (noteTab === "english") leaveEnglish();
+    lastNoteTab.current = "clues";
+    setNoteTab("clues");
+  }
   function openNotePage(page: NoteTab) {
     if (page === "english") openEnglish();
     else if (page === "words") openWords();
+    else if (page === "clues") openClues();
     else openGlossary();
   }
-  /** ≡メニュー's 「ノート」: on the first page with something new, else on the page shown last, else on the first. */
+  /**
+   * The header's and ≡メニュー's 「ノート」: on 手がかり帳 where a scene offers it (2026-11-29), else on the first page with
+   * something new, else on the page shown last, else on the first.
+   */
   function openNote() {
     const last = lastNoteTab.current;
-    openNotePage(newNotePages[0] ?? (last && notePages.includes(last) ? last : notePages[0]));
+    openNotePage(clueBook ? "clues" : newNotePages[0] ?? (last && notePages.includes(last) ? last : notePages[0]));
+  }
+  /** After a load or Debug's return: the clue book of the scene left closes; another page of the note stays. */
+  function closeClues() {
+    setNoteTab((tab) => (tab === "clues" ? null : tab));
   }
   function closeNote() {
     if (noteTab === "english") leaveEnglish();
@@ -816,7 +829,7 @@ export function GameApp({
     // double tap on 「ロード」 or 「ロードする」 must not read the restored line on.
     holdTaps();
     setSceneEpoch((epoch) => epoch + 1);
-    setNotebook(false);
+    closeClues();
   }
   /** 「戻る」 of Debug's 「移動画面に戻りますか？」: the remembered free-time state replaces the game (saved as an action is). */
   function returnToFreeTime() {
@@ -834,7 +847,7 @@ export function GameApp({
     // As after a load: the undone scene's relationship change goes, the clue book closes, and the
     // free-time screen that appears under the finger takes no tap for a moment.
     setShownChange(null);
-    setNotebook(false);
+    closeClues();
     holdTaps();
   }
   /**
@@ -1094,6 +1107,34 @@ export function GameApp({
       discoveredIds: game.discoveredClueIds, readableDocumentIds: getReadableDocumentIds(game), caseClueIds,
       clues: caseClueIds ? activeBattleContent?.clues : undefined })
     : [];
+  // 手がかり帳 (2026-11-29 user decision: a page of 「ノート」, no mark of its own in the header): a sightseeing visit's (its
+  // guide and observation) and a battle's at a landmark or a city finale, except a rebuttal's lines (battleChrome). A
+  // reasoning quiz's case file with its choice of evidence; 「観光に戻って調べる」 opens the observation.
+  const clueBookOffered = !!game && !activeEncounter && !game.activeEpilogue && (canObserve || cityNotebook)
+    && (!!game.activeTourism || (!!game.activeBattle && !!currentBattle && battleChrome(game.activeBattle, currentBattle).notebookTab));
+  const clueBook: ClueBookProps | undefined = game && clueBookOffered ? {
+    landmarkId: currentLandmarkId ?? undefined,
+    cityId: cityNotebook ? currentBattle.cityId : undefined,
+    discoveredIds: game.discoveredClueIds,
+    readableDocumentIds: getReadableDocumentIds(game),
+    onDiscoverDocument: (id) => commit((state) => discoverClue(state, id, game.revision)),
+    reasoning: caseClueIds && reasoningRule && game.activeBattle && reasoningContext ? {
+      caseClueIds,
+      clues: activeBattleContent!.clues,
+      claimText: reasoningContext.claimText,
+      selectedIds: game.activeBattle.reasoning?.selectedClueIds ?? [],
+      maxSelections: reasoningEvidenceCount(reasoningRule) as 1 | 2,
+      selectionEnabled: game.activeBattle.phase === "reasoning",
+      canToggle: (id) => canToggleReasoningClue(game, id),
+      onSelect: (id) => commit((state) => selectReasoningClue(state, id, game.revision)),
+    } : undefined,
+    onObserve: observationLandmarkId ? () => {
+      if (commit((state) => openTourism(state, observationLandmarkId))) setNoteTab(null);
+    } : undefined,
+  } : undefined;
+  const notePages: NoteTab[] = clueBook ? [...journeyNotePages, "clues"] : journeyNotePages;
+  const newNotePages = notePages.filter((page) => page === "english" ? englishNew : page === "words" ? wordsNew
+    : page === "clues" ? notebookCue.unseen : glossaryNew);
   // The answer of the explanation on screen, said over its sources there (2026-11-20: a right one shows no mark of its own).
   const explainedQuestion = explanationSources && game?.activeBattle ? activeBattleContent?.quiz.questions[game.activeBattle.roundIndex] : undefined;
   const explainedAnswer = explainedQuestion && game?.activeBattle?.answers[game.activeBattle.roundIndex];
@@ -1137,6 +1178,8 @@ export function GameApp({
         seenItemIds={seenMarks?.items}
         onItemsSeen={(ids) => setSeenMarks((marks) => marks && markSeen(marks, "items", ids))}
         noteNew={newNotePages.map((page) => NOTE_PAGE_NAMES[page])}
+        noteGleam={clueGleam}
+        noteClues={!!clueBook}
         // 「…を手に入れました」 waits while the notices over a story scene show (one under the header at a time), and while a
         // line's item card (# item_show:, # item_out:) shows or flies into the bag, and under the title card or a ride's art.
         holdNotices={momentCovers || (!!shownPhotoNotice && !shownPhotoNotice.flown) || !!printFlight || !!lineItemId || !!itemLeave || !!lineItemOutId || !!itemOutLeave}
@@ -1364,7 +1407,7 @@ export function GameApp({
               game.discoveredClueIds.includes(id) ||
               commit((state) => discoverClue(state, id, game.revision))
             }
-            onNotebook={() => setNotebook(true)}
+            onNotebook={openClues}
             onBattle={() =>
               commit((state) => proceedFromTourism(state, game.revision, nextRomanceRoll))
             }
@@ -1385,7 +1428,7 @@ export function GameApp({
             speed={speed}
             onSpeed={setSpeed}
             onNotebook={
-              canObserve || cityNotebook ? () => setNotebook(true) : undefined
+              clueBook ? openClues : undefined
             }
             onAdvance={() =>
               commit((state) => advanceBattle(state, game.revision))
@@ -1595,49 +1638,10 @@ export function GameApp({
       {screenCreditsOpen && <ScreenCredits scenePhoto={scenePhoto} photos={creditPhotos} factSources={explanationSources} answer={screenAnswer}
         clues={screenClues} onAllCredits={() => setCreditsOpen(true)}
         onClose={() => setScreenCreditsOpen(false)} />}
-      {notebook && game && (canObserve || cityNotebook) && (
-        <ClueNotebook
-          landmarkId={currentLandmarkId ?? undefined}
-          cityId={cityNotebook ? currentBattle.cityId : undefined}
-          discoveredIds={game.discoveredClueIds}
-          readableDocumentIds={getReadableDocumentIds(game)}
-          onDiscoverDocument={(id) => commit((state) => discoverClue(state, id, game.revision))}
-          onClose={() => setNotebook(false)}
-          reasoning={
-            caseClueIds &&
-            reasoningRule &&
-            game.activeBattle &&
-            reasoningContext
-              ? {
-                  caseClueIds,
-                  clues: activeBattleContent!.clues,
-                  claimText: reasoningContext.claimText,
-                  selectedIds:
-                    game.activeBattle.reasoning?.selectedClueIds ?? [],
-                  maxSelections: reasoningEvidenceCount(reasoningRule) as 1 | 2,
-                  selectionEnabled: game.activeBattle.phase === "reasoning",
-                  canToggle: (id) => canToggleReasoningClue(game, id),
-                  onSelect: (id) =>
-                    commit((state) =>
-                      selectReasoningClue(state, id, game.revision),
-                    ),
-                }
-              : undefined
-          }
-          onObserve={
-            observationLandmarkId
-              ? () => {
-                  if (commit((state) => openTourism(state, observationLandmarkId)))
-                    setNotebook(false);
-                }
-              : undefined
-          }
-        />
-      )}
       {noteTab && game && notePages.length > 0 && <NoteDialog pages={notePages} tab={noteTab} onTab={openNotePage}
         game={game} learning={learning} learnedWords={learnedWords.learned} readAloud={readAloud}
         glossary={hasTerms ? { journeyId: glossaryJourneyId, met: metGlossary, newIds: glossaryNewIds, revealAll: debugMarks } : undefined}
-        newPages={newNotePages} onClose={closeNote} />}
+        clueBook={clueBook} newPages={newNotePages} onClose={closeNote} />}
       {confirmLoad && <ConfirmDialog id="load-title" title="保存した場面を読み込みますか？" action="ロードする" settlePresses
         onCancel={() => setConfirmLoad(false)} onAction={() => { setConfirmLoad(false); loadSavedGame(); }}>
         <p>まだ保存していない進行は失われます。</p>

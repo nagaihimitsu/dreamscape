@@ -13,7 +13,7 @@ import { characterPicture } from "../components/character-catalog";
 import { canChangeOutfit, ownedOutfits } from "../domain/outfits";
 import { HUD_SCREEN_TOOL_ID } from "../components/HudScreenTool";
 import { Icon } from "../components/icons";
-import { NewDot, useCuePlaying } from "../components/fx";
+import { NewDot, Sparkle, SPARKLE_MS, useCuePlaying } from "../components/fx";
 import { playSe } from "../audio/sound-effects";
 import { vibrate } from "../audio/vibration";
 import type { GameState } from "../domain/game";
@@ -118,7 +118,7 @@ const noop = () => undefined;
  * show in the same place for a moment, the clue's word (ClueRecordedNotice) and the item notices waiting behind them.
  * A photo's print flies into 「旅の記録」 (over a quiet line, which hides the header, it fades where it was).
  */
-export function JourneyHud({ game, place, view, sceneBackgroundId, scenePlaceJa, replaced = 0, seenItemIds, onItemsSeen, noteNew = [], holdNotices = false,
+export function JourneyHud({ game, place, view, sceneBackgroundId, scenePlaceJa, replaced = 0, seenItemIds, onItemsSeen, noteNew = [], noteGleam, noteClues = false, holdNotices = false,
   itemFlight = null, itemOutFlight = null, photoFlight = null, toast = null, clueNotice = null, onClueNoticeDone, clock, onWearOutfit, ...actions }: {
   game: GameState; place: TravelPlace | undefined; view: HudView;
   /** 「服」's choice (2026-11-20; outfits.ts wearOutfit): an outfit bought, or 普段の服 (null). */
@@ -141,8 +141,14 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, scenePlaceJa,
   seenItemIds?: ReadonlySet<string>;
   /** The detail opened on these held items: they are seen. */
   onItemsSeen?: (ids: readonly string[]) => void;
-  /** The pages of 「ノート」 with something the player has not opened them on (their names): a dot on ≡メニュー and on 「ノート」. */
+  /** The pages of 「ノート」 with something the player has not opened them on (their names): a dot on 「ノート」 and its item. */
   noteNew?: readonly string[];
+  /**
+   * Counts the clues recorded in play (GameApp): while a scene's 手がかり帳 is a page of 「ノート」 (`noteClues`; 2026-11-29)
+   * each new count gleams on 「ノート」, as on the clue book's own button before.
+   */
+  noteGleam?: number;
+  noteClues?: boolean;
   /** The session's word for a moment (useGameSession's SessionToast; it goes by itself). */
   toast?: SessionToast | null;
   /** Holds 「…を手に入れました」 and the clue's word while something else shows under the header (ItemGainNotice's `hold`). */
@@ -232,7 +238,7 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, scenePlaceJa,
       </div>
       <div className="hud-actions">
         <HudRecordTools onNote={actions.onNote} noteLabel={actions.noteLabel} noteNew={noteNew} onRecords={actions.onRecords}
-          recordsNew={actions.recordsNew} photoMark={printKey} onSaveLoad={actions.onSaveLoad} saveMark={actions.saveMark} />
+          recordsNew={actions.recordsNew} photoMark={printKey} noteGleam={noteGleam} noteClues={noteClues} onSaveLoad={actions.onSaveLoad} saveMark={actions.saveMark} />
         <HudOutfits options={outfitOptions} worn={game.outfit ?? null} canChange={canChangeOutfit(game)} onOpen={closeWaitMenu}
           onWear={(id) => onWearOutfit?.(id)} gained={outfitsCue?.count} fresh={(outfitsCue?.count ?? 0) > outfitsOpenedAt}
           onSeen={() => setOutfitsOpenedAt(outfitsCue?.count ?? 0)} />
@@ -315,12 +321,13 @@ const playMoney = () => playSe("money");
  * ≡メニュー. Pressing one closes the free-time band's open 待機 menu and puts the focus on the button, so the dialog gives
  * it back as it closes (Safari does not focus a pressed button); the dialogs take no press for a moment
  * (settlePresses), so the second tap of a double tap presses nothing in them. `photoMark`: a photo's print lands on
- * 「旅の記録」 (it bounces); `saveMark`: a save that succeeded drops a small ribbon onto 「セーブ・ロード」, which fades.
+ * 「旅の記録」 (it bounces); `noteGleam`: a clue recorded while 手がかり帳 is a page of the note gleams on 「ノート」; `saveMark`: a save that succeeded drops a small ribbon onto 「セーブ・ロード」, which fades.
  */
-function HudRecordTools({ onNote, noteLabel = "ノート", noteNew, onRecords, recordsNew = false, photoMark, onSaveLoad, saveMark = 0 }: {
-  onNote?: () => void; noteLabel?: string; noteNew: readonly string[]; onRecords: () => void; recordsNew?: boolean; photoMark?: number;
-  onSaveLoad: () => void; saveMark?: number;
+function HudRecordTools({ onNote, noteLabel = "ノート", noteNew, noteGleam, noteClues, onRecords, recordsNew = false, photoMark, onSaveLoad, saveMark = 0 }: {
+  onNote?: () => void; noteLabel?: string; noteNew: readonly string[]; noteGleam?: number; noteClues: boolean; onRecords: () => void; recordsNew?: boolean;
+  photoMark?: number; onSaveLoad: () => void; saveMark?: number;
 }) {
+  const gleaming = useCuePlaying(noteGleam, SPARKLE_MS) && noteClues;
   const photoLanding = useCuePlaying(photoMark, PHOTO_LANDING_MS);
   const savePlaying = useCuePlaying(saveMark, SAVE_MARK_MS);
   const press = (action: () => void) => (event: ReactMouseEvent<HTMLButtonElement>) => {
@@ -333,6 +340,7 @@ function HudRecordTools({ onNote, noteLabel = "ノート", noteNew, onRecords, r
     <div className="hud-records">
       {onNote && <button type="button" className="hud-tool fx-host" data-testid="hud-note" onClick={press(onNote)}>
         <Icon name="note" /><span className="hud-tool-word">{noteLabel}</span>
+        <Sparkle playing={gleaming} cue={noteGleam} />
         {newIn && <NewDot label={`${newIn}に新しい項目あり`} />}
       </button>}
       <button type="button" className="hud-tool fx-host" data-testid="hud-records" data-photo-landing={photoLanding || undefined}

@@ -346,9 +346,9 @@ test("special battle: the tap that ends the talk before the proof does not also 
 
 // 「Quiz」 over a battle's first question (2026-11-18 user decision; QuizCutIn.tsx) ends early by Esc and as the page
 // goes to the background, besides a tap (save-load.spec.ts), and changes nothing in the battle. A dialog opened from
-// the header while it shows (手がかり帳) takes the Esc: one Esc closes it, and the cut-in under it stays until it ends
+// the header while it shows (「ノート」 on its 手がかり帳 page) takes the Esc: one Esc closes it, and the cut-in under it stays until it ends
 // (here as the page is hidden). After Esc the focus, lost with the talk's button, goes to the battle's heading; one
-// placed meanwhile (back on 手がかり帳 from its dialog) stays.
+// placed meanwhile (back on 「ノート」 from its dialog) stays.
 test("battle: the 「Quiz」 cut-in ends by Esc or a hidden page, and one Esc closes the clue book opened over it", { tag: tier.debug }, async ({ page }) => {
   const target = (await tapTargets(page)).battle;
   expect(target, "a battle that Debug opens in its default city").toBeDefined();
@@ -377,10 +377,10 @@ test("battle: the 「Quiz」 cut-in ends by Esc or a hidden page, and one Esc cl
   expect(await debugGame(page)).toEqual(question);
 
   question = await toCutIn();
-  // After the moment the end of the talk holds every tap, the header's 手がかり帳 is pressed over the cut-in.
+  // After the moment the end of the talk holds every tap, the header's 「ノート」 (its 手がかり帳 page) is pressed over the cut-in.
   await page.clock.fastForward(DOUBLE_TAP_WINDOW_MS);
   await expect(cutIn).toBeVisible();
-  const notebook = page.locator("#hud-screen-tool").getByRole("button", { name: /^手がかり帳/u });
+  const notebook = page.getByTestId("hud-note");
   await notebook.click();
   const book = page.getByTestId("cluebook");
   await expect(book).toBeVisible();
