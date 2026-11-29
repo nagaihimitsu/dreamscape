@@ -9,6 +9,7 @@ import { DAY_START, getGameWeekday, moveToPlace } from "./travel";
 import { isCompletedTravelEvent, isTravelEventUnlocked, isTravelEventVisible } from "./travel-game";
 import { minimumHomeFare } from "./travel-routes";
 import { getUsableRoutes } from "./transport";
+import { cityReached } from "./round-trip";
 
 /**
  * Tours (tour design stage 2a): a fixed itinerary of the city, booked in free time (paid once) and
@@ -238,11 +239,9 @@ export function departureAfterTour(state: GameState, nextCityNameJa: string | un
 export function validateTourState(state: GameState): void {
   const fail = (): never => { throw new Error("ツアーの記録が一致しません。元のデータは保管されています。"); };
   const journey = getJourneyForCity(state.currentCityId);
-  const order = (cityId: string) => journey?.cities.findIndex((city) => city.id === cityId) ?? -1;
-  const here = order(state.currentCityId);
   for (const id of state.completedTourIds) {
     const tour = getTour(id);
-    if (!tour || order(tour.cityId) < 0 || order(tour.cityId) > here) fail();
+    if (!tour || !journey?.cities.some((city) => city.id === tour.cityId) || !cityReached(state, tour.cityId)) fail();
   }
   const record = state.tour;
   if (!record) return;

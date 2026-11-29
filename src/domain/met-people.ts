@@ -7,6 +7,7 @@ import { battleCityId } from "./chapter";
 import type { GameState } from "./game-state-schema";
 import type { MetTime } from "./met-times";
 import { sceneCompleted } from "./scene-completed";
+import { cityReached } from "./round-trip";
 
 // The people met on the journey (2026-11-11 user decision; widened 2026-11-13), from the records the game keeps, never a
 // relationship value; 旅の記録's 「出会った人」 (src/features/journey/met-people.ts) lists them. And the record of when and
@@ -43,9 +44,7 @@ export function journeyCityIds(game: Pick<GameState, "currentCityId">): string[]
  */
 export function metPeople(game: Readonly<GameState>): MetEntry[] {
   const cityIds = journeyCityIds(game);
-  const at = (cityId: string) => cityIds.indexOf(cityId);
-  const reached = (cityId: string) => cityId === game.currentCityId || game.completedCityIds.includes(cityId) ||
-    (at(cityId) >= 0 && at(cityId) < at(game.currentCityId));
+  const reached = (cityId: string) => cityReached(game, cityId);
   const met: MetEntry[] = [];
   const add = (entry: MetEntry) => {
     const same = met.find((item) => item.id === entry.id || (item.cityId === entry.cityId && item.nameJa === entry.nameJa));

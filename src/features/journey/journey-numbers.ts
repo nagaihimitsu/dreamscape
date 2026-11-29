@@ -5,6 +5,7 @@ import type { GameState } from "../../domain/game";
 import { declaresPeople, metPeopleGroups } from "./met-people";
 import { eventPlaceIdsIn } from "./visited-places";
 import { MOTION } from "../../components/motion";
+import { roundTripPartnerId } from "../../domain/round-trip";
 
 // 旅の数字 (2026-11-13 user decision): a short card of the journey in numbers, at the end roll and in 旅の記録, derived
 // from what the game and this device already keep (nothing new is saved). Never a relationship value, never an English
@@ -54,8 +55,8 @@ export function journeyNumbers(game: GameState, learnedWordIds: readonly string[
   const eventPlaces = cityIds.reduce((sum, cityId) => sum + eventPlaceIdsIn(game, cityId).length, 0);
   const start = startingBudget(game);
   const spent = start === null ? null : Math.max(0, start - game.travelBudget);
-  // No city left yet: this city's own day is the journey's.
-  const firstCity = cityIds[0] === game.currentCityId;
+  // No city left yet: this city's own day is the journey's (so too in a round trip's other city: the two count their days on).
+  const firstCity = cityIds[0] === game.currentCityId || roundTripPartnerId(game.currentCityId) === cityIds[0];
   return {
     days: game.travel.calendar?.journeyDay ?? (firstCity ? game.travel.day : null),
     eventPlaces,

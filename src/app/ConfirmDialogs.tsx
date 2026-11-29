@@ -9,6 +9,7 @@ import type { MemoryLoad } from "../persistence";
 import { DifficultyFields } from "../features/journey/DifficultyFields";
 import { DepartureLuggage } from "../features/journey/JourneyMoments";
 import { departureLuggage } from "../features/journey/journey-moments";
+import { getRoundTripCity } from "../domain/city-travel";
 
 /**
  * A confirmation (UI rules: no 「×」, its two answers at the foot): its question as the title, what it changes, 「戻る」 (or
@@ -81,11 +82,14 @@ export function DepartureDialog({ game, cityJa, onStay, onDepart }: {
   onStay: () => void;
   onDepart: () => void;
 }) {
+  // A round trip (行き来できる都市, 2026-11-29): the party may come back at any time, and every item goes along.
+  const roundTrip = !!getRoundTripCity(game);
   return <Modal labelledBy="departure-title" onClose={onStay}>
     <ModalTitle id="departure-title">{cityJa}へ出発</ModalTitle>
-    <p>次の街へ進みます。この街でしか使えない未使用の品物は、持って行けません。{game.travel.rentedModeIds.length > 0 &&
+    <p>{roundTrip ? "この街へは、いつでも戻って来られます。品物は、すべて持って行けます。" : "次の街へ進みます。この街でしか使えない未使用の品物は、持って行けません。"}
+      {game.travel.rentedModeIds.length > 0 &&
       `借りている${game.travel.rentedModeIds.map((modeId) => getTransportMode(game.currentCityId, modeId)?.nameJa ?? modeId).join("・")}は返します。`}</p>
-    <DepartureLuggage {...departureLuggage(game)} />
+    <DepartureLuggage {...departureLuggage(game, roundTrip)} />
     <ModalAnswers
       cancel={<button type="button" className="secondary" onClick={onStay}>この街に残る</button>}
       action={<button type="button" className="primary" onClick={onDepart}>出発する</button>} />

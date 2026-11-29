@@ -20,7 +20,8 @@ import { visitOrder, visitSlot, type MomentEntry, type VisitSlot } from "./encou
 import { battles, cityContents, episodes } from "../content";
 import { applyChoiceEffects, applyDoneEffects, changesRelationship, choiceDisplay, doneReserve, insertedDoneReserve, placeSceneById, sceneById, sceneOption, type ChoiceDisplay } from "./scene-effects";
 import type { SceneOption } from "../content/scene-schemas";
-import { itemUsableIn } from "./item-cities";
+import { itemHeldIn, itemUsableIn } from "./item-cities";
+import { leftCityIds } from "./round-trip";
 import { usableMoney } from "./reservations";
 
 const findEncounter = (id: string) => encounters.encounters.find((item) => item.id === id);
@@ -594,10 +595,10 @@ function validateEncounterMoment(state: GameState, active: ActiveEncounter, even
 /** Reject changed scripts, invalid snapshots, impossible item/reward combinations and stale quiz state. */
 export function validateEncounterState(state: GameState): void {
   const fail = (): never => { throw new Error("道中交流の保存状態が一致しません。"); };
-  // Seen encounters belong to this city or to a city the journey has completed; every completed one was seen.
+  // Seen encounters belong to this city or to a city the journey has completed or left on a round trip; every completed one was seen.
   if (state.seenEncounterIds.some((id) => {
     const event = findEncounter(id);
-    return !event || (event.cityId !== state.currentCityId && !state.completedCityIds.includes(event.cityId));
+    return !event || (event.cityId !== state.currentCityId && !state.completedCityIds.includes(event.cityId) && !leftCityIds(state).includes(event.cityId));
   }) || state.completedEncounterIds.some((id) => !state.seenEncounterIds.includes(id)))
     throw new Error("道中交流を見た記録が一致しません。");
   validateItemUses(state);
@@ -607,8 +608,9 @@ export function validateEncounterState(state: GameState): void {
   }
   for (const [id, status] of Object.entries(state.inventory)) {
     const definition = encounters.items.find((item) => item.id === id);
-    // Held: an item of this city, or one carried through the journey from a city it has done; a carried item is never left behind.
-    if (!definition || (status === "held" && !itemUsableIn(state, id, state.currentCityId)) ||
+    // Held: an item of this city, or one carried through the journey from a city it has done, or one of the other city of this
+    // city's round trip; a carried item is never left behind.
+    if (!definition || (status === "held" && !itemHeldIn(state, id, state.currentCityId)) ||
         (status === "left_behind" && (definition.carry === "journey" || definition.cityId === state.currentCityId || !state.completedCityIds.includes(definition.cityId)))) fail();
     const prizeEvent = encounters.encounters.find((item) => item.quiz?.rewardItemId === id);
     const completionEvent = encounters.encounters.find((item) => item.completionItemId === id);

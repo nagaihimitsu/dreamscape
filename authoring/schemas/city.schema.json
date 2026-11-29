@@ -16,6 +16,10 @@
       "type": "string",
       "pattern": "^[a-z][a-z0-9_]*$"
     },
+    "roundTripCityId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
     "countryCode": {
       "type": "string",
       "minLength": 2,
