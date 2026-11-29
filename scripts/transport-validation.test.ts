@@ -115,19 +115,26 @@ describe("the transport limits", () => {
     }
   });
 
-  it("warns once per city about the directions without a walking route", () => {
+  it("warns once per city about the directions without a walking route that look like a gap", () => {
     const taxi = mode("taxi");
     const fact = { ...source[0], claimType: "documented_fact" as const };
     const taxiRoute = (from: string, to: string) => ({ ...route(from, to, "taxi", 5, 3), estimation: "game_model" as const, sources: [...source, fact] });
     const decision = (from: string, to: string) => ({ fromPlaceId: from, toPlaceId: to, mode: "taxi", status: "available", checkedAt: "2026-11-07", reasonJa: "試験の判断です。", sourceRefs: ["fact"] });
-    const city = { travel: travel([route("a", "a", "walk", 0), route("b", "b", "walk", 0), taxiRoute("a", "b"), taxiRoute("b", "a")]),
+    const city = (routes: Parameters<typeof travel>[0]) => ({ travel: travel([route("a", "a", "walk", 0), route("b", "b", "walk", 0), ...routes]),
       transit: { schemaVersion: 2, cityId: "test_city", sourceRefs: { fact }, decisions: [decision("a", "b"), decision("b", "a")] },
-      transitFile: "content/journeys/test_trip/travel/test_city-transit.json", travelFile: "content/journeys/test_trip/travel/test_city.json" };
-    const check = checkCityTransit(city, journey([taxi]))!;
-    expect(check.missingWalks).toEqual(["a → b", "b → a"]);
-    expect(cityTransitWarnings(check, city)).toEqual([{ kind: "transit-walk-missing", message:
-      "Directions without a walking route: content/journeys/test_trip/travel/test_city.json has no walk route for 2 direction(s), first a → b " +
-      "(the city has a transit ledger, content/journeys/test_trip/travel/test_city-transit.json: a ledger reason that weighs a vehicle against walking needs that walk; " +
-      "every place must still be reachable by some route)" }]);
+      transitFile: "content/journeys/test_trip/travel/test_city-transit.json", travelFile: "content/journeys/test_trip/travel/test_city.json" });
+    // A far pair that the taxi serves both ways and nobody walks: listed, not warned.
+    const far = city([taxiRoute("a", "b"), taxiRoute("b", "a")]);
+    const farCheck = checkCityTransit(far, journey([taxi]))!;
+    expect(farCheck).toMatchObject({ missingWalks: ["a → b", "b → a"], walkGaps: [] });
+    expect(cityTransitWarnings(farCheck, far)).toEqual([]);
+    // Walked one way only: the other way is a gap.
+    const oneWay = city([taxiRoute("a", "b"), taxiRoute("b", "a"), route("a", "b", "walk", 9)]);
+    const check = checkCityTransit(oneWay, journey([taxi]))!;
+    expect(check).toMatchObject({ missingWalks: ["b → a"], walkGaps: ["b → a"] });
+    expect(cityTransitWarnings(check, oneWay)).toEqual([{ kind: "transit-walk-missing", message:
+      "Directions without a walking route: content/journeys/test_trip/travel/test_city.json has no walk route for 1 direction(s) that no route serves " +
+      "or whose way back is walked, first b → a (the city has a transit ledger, content/journeys/test_trip/travel/test_city-transit.json: a ledger reason " +
+      "that weighs a vehicle against walking needs that walk; every place must still be reachable by some route)" }]);
   });
 });

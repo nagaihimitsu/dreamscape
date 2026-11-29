@@ -4,7 +4,7 @@ import { z } from "zod";
 // journey's `public/assets/album/<ID>.<webp|png|jpg|jpeg>`, served at `assets/album/<file>`. The file name without its
 // extension is the ID a line's `# photo:` and `# recall:` name. Nothing registers them, and no source, licence or credit
 // is asked for or shown. content:build checks and lists them (scripts/album-images.ts) into
-// src/content/generated/album-images.json, which src/content/index.ts reads.
+// src/content/generated/album-images.json (for the tools and the tests) and into each journey's part, which src/content/index.ts reads.
 
 /** An album image's ID: its file name without the extension. */
 export const ALBUM_IMAGE_ID = /^[a-z0-9_]+$/u;

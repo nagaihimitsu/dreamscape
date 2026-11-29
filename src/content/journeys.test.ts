@@ -21,7 +21,7 @@ describe("journey catalog", () => {
 
   it("starts with the first available journey in manifest order", () => {
     expect(defaultJourneyId).toBe(journeys.find((journey) => journey.status === "available")!.id);
-    expect(defaultJourneyId).toBe("milano");
+    expect(defaultJourneyId).toBe("golden_triangle");
   });
 
   it("rejects duplicate journeys and cities owned by multiple journeys", () => {

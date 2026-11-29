@@ -74,16 +74,16 @@ export function checkCityTransit(city: CityTransitFiles, transport: JourneyTrans
 /**
  * content:build's warnings for a city with a ledger (they do not stop the
  * build; AGENTS.md first principle): one for its directions without a walking
- * route, and one per declared mode whose routes lack the game-model mark or a
+ * route that look like a gap (walkGaps: no route that way, or only the way back walked), and one per declared mode whose routes lack the game-model mark or a
  * documented fact, each with the count and the first one. That every place
  * stays reachable is an error elsewhere (`Missing usable directed route`).
  */
 export function cityTransitWarnings(check: CityTransitCheck, city: Pick<CityTransitFiles, "travel" | "transitFile" | "travelFile">): ContentWarning[] {
   const travelFile = city.travelFile ?? city.travel.cityId;
   const warnings: ContentWarning[] = [];
-  if (check.missingWalks.length)
+  if (check.walkGaps.length)
     warnings.push({ kind: "transit-walk-missing", message: `Directions without a walking route: ${travelFile} has no walk route for ` +
-      `${check.missingWalks.length} direction(s), first ${check.missingWalks[0]} (the city has a transit ledger, ${city.transitFile}: ` +
+      `${check.walkGaps.length} direction(s) that no route serves or whose way back is walked, first ${check.walkGaps[0]} (the city has a transit ledger, ${city.transitFile}: ` +
       "a ledger reason that weighs a vehicle against walking needs that walk; every place must still be reachable by some route)" });
   for (const mode of [...new Set(check.unsupportedRoutes.map((route) => route.mode))]) {
     const routes = check.unsupportedRoutes.filter((route) => route.mode === mode);

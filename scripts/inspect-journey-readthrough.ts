@@ -30,7 +30,7 @@ const events = journey.cities.flatMap((city) => (read(`content/travel/${city.id}
     ...(episode?.kind === "city_finale" ? { finaleCityId: episode.cityId } : {}) };
 }));
 const tourism = read("content/tourism/catalog.json") as {
-  landmarks: { id: string; cityId: string; nameJa: string; guideStoryId?: string; battleId: string }[];
+  landmarks: { id: string; cityId: string; nameJa: string; guideStoryId?: string; battleId: string; observation?: boolean; order?: ("guide" | "observe" | "battle")[] }[];
 };
 const lines = journeyReadthrough({
   scenes: generatedScenesSchema.parse(read("scenes.json")).scenes,

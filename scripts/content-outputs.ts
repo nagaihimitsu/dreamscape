@@ -21,9 +21,9 @@ export const GENERATED_DIRECTORY = "src/content/generated";
 export const BUILD_INFO_FILE = `${GENERATED_DIRECTORY}/build-info.json`;
 /** Which journey provides each tourism image, for the credits list (image-rights.ts imageJourneyIndex). */
 export const IMAGE_JOURNEYS_FILE = `${GENERATED_DIRECTORY}/image-journeys.json`;
-/** Every journey's album images (album-images.ts albumImagesOf; read by src/content/index.ts). */
+/** Every journey's album images (album-images.ts albumImagesOf; the game reads each journey's from its journey part). */
 export const ALBUM_IMAGES_FILE = `${GENERATED_DIRECTORY}/album-images.json`;
-/** The SNS of every journey (sns-posts.ts validateSns; read by src/content/index.ts). */
+/** The SNS of every journey (sns-posts.ts validateSns; the game reads each journey's from its journey part). */
 export const SNS_FILE = `${GENERATED_DIRECTORY}/sns.json`;
 /** The SNS file of a build without posts. */
 const NO_SNS = { schemaVersion: 1, posts: [], images: [], photoWith: {} };
@@ -72,18 +72,18 @@ export function writeContentOutputs(
   // Every journey's tours (src/content/index.ts imports the file, so it is written even with no tour: `[]`).
   writeFileSync(path.join(directory, "tours.json"), `${JSON.stringify(validated.tours ?? [], null, 2)}\n`);
   writeFileSync(path.join(directory, "stories.json"), `${JSON.stringify(validated.stories, null, 2)}\n`);
-  // The game reads the stories, quizzes and city travel per journey (src/content/index.ts, loadJourneyContent): the other files keep
-  // every journey together for the tools and the tests.
-  writeJourneyParts(root, journeyParts(sources, validated.stories, validated.quizzes));
+  // The game reads the stories, quizzes, city travel, quiz translations, album images and SNS per journey (src/content/index.ts,
+  // loadJourneyContent): the other files keep every journey together for the tools and the tests.
+  writeJourneyParts(root, journeyParts(sources, validated.stories, validated.quizzes, { albumImages: validated.albumImages, sns: validated.sns }));
   // The scenes' cond("…") texts and their conditions (scripts/scene-conditions.ts; read by src/domain/scene-conditions.ts).
   writeFileSync(path.join(directory, "scene-conditions.json"),
     `${JSON.stringify(validated.sceneConditions ?? { conditions: {}, stories: {} }, null, 2)}\n`);
   // The scene list (scripts/scene-table.ts; read by src/content/index.ts).
   writeFileSync(path.join(directory, "scenes.json"), `${JSON.stringify(validated.scenes ?? { scenes: [] }, null, 2)}\n`);
   writeFileSync(path.join(root, IMAGE_JOURNEYS_FILE), `${JSON.stringify(imageJourneyIndex(sources), null, 2)}\n`);
-  // The album's illustrations (src/content/index.ts imports the file, so it is written even with none: `[]`).
+  // The album's illustrations of every journey, for the tools and the tests (the game reads each journey's from its part).
   writeFileSync(path.join(root, ALBUM_IMAGES_FILE), `${JSON.stringify(validated.albumImages ?? [], null, 2)}\n`);
-  // The SNS (src/content/index.ts imports the file, so it is written even with no post).
+  // The SNS of every journey, for the tools and the tests (the game reads each journey's from its part).
   writeFileSync(path.join(root, SNS_FILE), `${JSON.stringify(validated.sns ?? NO_SNS, null, 2)}\n`);
   // 旅の図鑑's terms (src/content/index.ts imports the file, so it is written even with none: `[]`).
   writeFileSync(path.join(root, GLOSSARY_FILE), `${JSON.stringify(validated.glossaryTerms ?? [], null, 2)}\n`);
@@ -165,6 +165,12 @@ export type JourneyPart = {
   quizzes: Record<string, unknown>;
   /** The travel file (places, routes, events) of each city of the journey's folder, by city ID. */
   travel: Record<string, unknown>;
+  /** The quizzes' Japanese translations the journey's folder gives (learning/translations.json), by question key. */
+  translations: Record<string, unknown>;
+  /** The journey's album images (generated/album-images.json's of this journey). */
+  albumImages: unknown[];
+  /** The journey's SNS: its posts and pictures, and who the album's photos of this journey show (generated/sns.json's). */
+  sns: { posts: unknown[]; images: unknown[]; photoWith: Record<string, unknown> };
 };
 /** Where the game's journey parts are: `<journeyId>.json` each (production builds load each when its journey opens). */
 export const JOURNEY_PARTS_DIRECTORY = `${GENERATED_DIRECTORY}/journey-parts`;
@@ -177,10 +183,12 @@ export const SHARED_PART_FILE = `${GENERATED_DIRECTORY}/shared-part.json`;
  * journey's: it comes with the game).
  */
 export function journeyParts(
-  sources: Pick<ContentSources, "layers" | "storyFiles" | "quizFiles" | "cities">,
+  sources: Pick<ContentSources, "layers" | "storyFiles" | "quizFiles" | "cities"> & Partial<Pick<ContentSources, "catalogs">>,
   stories: Readonly<Record<string, string>>, quizzes: Readonly<Record<string, unknown>>,
+  extras: { albumImages?: readonly unknown[]; sns?: unknown } = {},
 ): { shared: JourneyPart; journeys: JourneyPart[] } {
-  const part = (journeyId: string, marker = `${JOURNEY_PART_MARKER}${journeyId}`): JourneyPart => ({ marker, journeyId, stories: {}, quizzes: {}, travel: {} });
+  const part = (journeyId: string, marker = `${JOURNEY_PART_MARKER}${journeyId}`): JourneyPart =>
+    ({ marker, journeyId, stories: {}, quizzes: {}, travel: {}, translations: {}, albumImages: [], sns: { posts: [], images: [], photoWith: {} } });
   const shared = part("core", "dreamscape-core-part");
   const journeys = new Map(sources.layers.filter((layer) => layer.type === "journey").map((layer) => [layer.id, part(layer.id)]));
   const of = (layer: string) => journeys.get(layer) ?? shared;
@@ -190,6 +198,24 @@ export function journeyParts(
     .map((quiz) => [(quiz.data as { id?: unknown } | null)?.id, quiz.layer] as const));
   for (const [id, quiz] of Object.entries(quizzes)) of(quizLayer.get(id) ?? "core").quizzes[id] = quiz;
   for (const city of sources.cities) of(city.layer).travel[city.id] = city.travel;
+  // A translation goes with the layer of the file that gives it (the merged catalog's provenance).
+  const translations = sources.catalogs?.["learning/translations.json"];
+  const translationFiles = translations?.provenance.keys.questions ?? {};
+  const layerOfFile = (file: string) => sources.layers.find((layer) => layer.type === "journey" &&
+    path.resolve(file).startsWith(`${path.resolve(layer.directory)}${path.sep}`))?.id ?? "core";
+  for (const [key, entry] of Object.entries((translations?.value as { questions?: Record<string, unknown> } | undefined)?.questions ?? {}))
+    of(translationFiles[key] ? layerOfFile(translationFiles[key]) : "core").translations[key] = entry;
+  // The album images and the SNS carry their journey.
+  const journeyOf = (item: unknown) => of(String((item as { journeyId?: unknown }).journeyId ?? "core"));
+  for (const image of extras.albumImages ?? []) journeyOf(image).albumImages.push(image);
+  const sns = extras.sns as { posts?: unknown[]; images?: unknown[]; photoWith?: Record<string, unknown> } | undefined;
+  for (const post of sns?.posts ?? []) journeyOf(post).sns.posts.push(post);
+  for (const image of sns?.images ?? []) journeyOf(image).sns.images.push(image);
+  const albumJourney = new Map((extras.albumImages ?? []).map((image) => [(image as { id: string }).id, image]));
+  for (const [imageId, people] of Object.entries(sns?.photoWith ?? {})) {
+    const image = albumJourney.get(imageId);
+    (image ? journeyOf(image) : shared).sns.photoWith[imageId] = people;
+  }
   return { shared, journeys: [...journeys.values()] };
 }
 

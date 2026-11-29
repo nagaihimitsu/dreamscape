@@ -1,6 +1,7 @@
 import { Story } from "inkjs";
 import type { GeneratedScenes, SceneEntry } from "../src/content/scene-schemas";
 import { knotAddress } from "../src/content/story-address";
+import { landmarkParts, type VisitPart } from "../src/content/tourism-schemas";
 import { parseStoryTags, type TagContext } from "../src/content/tags";
 import { bindItemReader } from "../src/story/items";
 import { bindMemoryReader } from "../src/story/memory";
@@ -17,7 +18,7 @@ import { latinNameValues } from "./ink-validation";
 export type ReadthroughInput = {
   scenes: GeneratedScenes["scenes"];
   stories: Readonly<Record<string, string>>;
-  landmarks: readonly { id: string; cityId: string; nameJa: string; guideStoryId?: string; battleId: string }[];
+  landmarks: readonly { id: string; cityId: string; nameJa: string; guideStoryId?: string; battleId: string; observation?: boolean; order?: readonly VisitPart[] }[];
   cityIds: readonly string[];
   /** The map events by place (stage 4: `place <place>` runs at the visits, the dates and the finale there). */
   events?: readonly MapEvent[];
@@ -106,10 +107,15 @@ export function journeyReadthrough(input: ReadthroughInput): string[] {
     const show = (scene: SceneEntry) => out.push(`  ${position(scene).padStart(13)}  ${scene.id}  ${scene.kind}` +
       `${scene.when ? `  when: ${JSON.stringify(scene.when)}` : ""}${scene.repeat === "always" ? "  repeat: always" : ""}`);
     for (const scene of order.filter((item) => typeof item.priority === "number" && item.priority < 0)) show(scene);
-    if (landmark.guideStoryId) out.push(`              0  〔案内〕${landmark.guideStoryId}  初めての訪問だけ`);
-    out.push("              0  〔観察〕「進む」まで止まる");
-    for (const scene of order.filter((item) => item.priority === "after observe")) show(scene);
-    out.push(`              0  〔バトル〕${landmark.battleId}`);
+    // The main parts the landmark has, in its order (tourism catalog `order`, `observation: false`).
+    for (const part of landmarkParts(landmark)) {
+      if (part === "guide") out.push(`              0  〔案内〕${landmark.guideStoryId}  初めての訪問だけ`);
+      if (part === "observe") {
+        out.push("              0  〔観察〕「進む」まで止まる");
+        for (const scene of order.filter((item) => item.priority === "after observe")) show(scene);
+      }
+      if (part === "battle") out.push(`              0  〔バトル〕${landmark.battleId}`);
+    }
     for (const scene of order.filter((item) => typeof item.priority === "number" && item.priority > 0)) show(scene);
     out.push(`  本筋の前に流れうる差し込みの場面：${order.filter((item) => typeof item.priority === "number" && item.priority < 0).length}`, "");
     for (const scene of order) {
