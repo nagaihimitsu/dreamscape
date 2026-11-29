@@ -6,7 +6,7 @@
 
 元: 12_heroine_redo_list.md（作り直す理由）と 02_heroine_only_krea2.txt（場面）。
 優先: A は作り直す、B はできれば（姿勢のせいでバッグが下がる絵など）。B の多くは、バッグが下がらないように姿勢を少し変えた（各項目の「注意」）。
-回す前に: 11_control_krea2.txt（対照の試作）の結果で、プロンプトで画風が戻るかを確かめる。戻らないときは、ユーザーが作るヒロインの LoRA（authoring/characters/heroine/lora/2026-11-29-album-lora.txt の50枚）を使って回す。LoRA のトリガーの語があるときは、各 prompt の頭（画風の文の前）に足す。
+回す前に: 試作（11）を待たずに、作り直しの全部（14_redo_all_krea2_<都市>.txt）と SNS の写真と一緒に回す（2026-11-29 のユーザー判断「試作じゃなくて全部出せ！一気に出した方がいい！」）。ユーザーが作るヒロインの LoRA（authoring/characters/heroine/lora/2026-11-29-album-lora.txt の50枚）を使うときは、トリガーの語を各 prompt の頭（画風の文の前）に足す。
 届いたら: WebP（品質80）にして content/journeys/golden_triangle/public/assets/album/<ファイル名>.webp と差し替える（札は変えない）。点検は手引きの9章。
 
 ################################################################
