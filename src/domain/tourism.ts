@@ -284,10 +284,12 @@ export function advanceTourismGuide(
     return state;
   if (active.frame.ended) {
     // Read to its end: counted as read first, so what follows in the occasion reads the record (`guide <landmark>`).
-    return advanceOccasion(recordGuideRead(
-      closeGuide(state, active),
-      active.landmarkId,
-    ));
+    const read = recordGuideRead(closeGuide(state, active), active.landmarkId);
+    // Its # on_done: rel moves the romance as every other change does (2026-11-30: the stage stayed, and a date it opens
+    // did not show until another change). Here, not in chapter.ts: that module reads no value of game.ts (a cycle there
+    // left the game's state schema unread as the journey's content loaded).
+    const moved = read.affection !== state.affection || read.trust !== state.trust || read.spark !== state.spark;
+    return advanceOccasion(moved ? evaluateProgression(read) : read);
   }
   if (active.frame.choices.length) return state;
   const storyId = activeGuideStoryId(active);
