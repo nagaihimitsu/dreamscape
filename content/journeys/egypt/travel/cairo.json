@@ -812,6 +812,9 @@
       "latitude": 30.04778,
       "longitude": 31.23333,
       "backgroundId": "eg_bg_cairo_egyptian_museum",
+      "landmarkIds": [
+        "cairo_egyptian_museum"
+      ],
       "openingWindows": [
         {
           "start": 540,
@@ -12293,6 +12296,15 @@
       "titleJa": "スフィンクスが語る夜",
       "activityMinutes": 60,
       "admissionCost": 2240
+    },
+    {
+      "id": "eg_cairo_special_b_egyptian_museum",
+      "cityId": "cairo",
+      "placeId": "cairo_egyptian_museum",
+      "category": "main",
+      "titleJa": "呪いの最終章",
+      "activityMinutes": 90,
+      "admissionCost": 1100
     }
   ]
 }

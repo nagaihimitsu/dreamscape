@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "flags": [
+    {
+      "id": "eg_luxor_tut_tomb_entered",
+      "noteJa": "王家の谷で、ツタンカーメン王墓（別の券）に入った。タハリールの推理クイズBで、エドマンドが墓の中の様子を聞く。"
+    },
+    {
+      "id": "eg_luxor_let_edmund_write",
+      "noteJa": "北行きの寝台列車で、エドマンドに絵はがきの話を本に書かせてよいと答えた（「いい話になるなら」）。タハリールの推理クイズBで、彼女が自分から消してほしいと頼む。"
+    }
+  ],
+  "people": [
+    {
+      "id": "eg_yahya",
+      "cityId": "cairo",
+      "nameJa": "ヤヒヤ",
+      "titleJa": "跡を消せない修復家",
+      "descriptionJa": "大エジプト博物館で古い物の修理をしている。手帳に描くのは、人の手だけ。"
+    },
+    {
+      "id": "eg_edmund",
+      "cityId": "cairo",
+      "nameJa": "エドマンド",
+      "titleJa": "呪いの本の作家",
+      "descriptionJa": "イギリスの作家。『ツタンカーメンの呪い』の新しい本を書いている。事実を聞くと、うれしそうに手帳に書き留める。"
+    }
+  ]
+}

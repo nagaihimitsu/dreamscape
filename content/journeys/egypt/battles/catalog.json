@@ -17,15 +17,16 @@
     {
       "id": "eg_cairo_main_gem_battle",
       "titleJa": "消す手、残す手",
-      "descriptionJa": "（仮）シナリオの担当が書き直す。",
+      "descriptionJa": "大エジプト博物館の大階段で、手の絵ばかりの手帳を拾う。落とし主の修復家ヤヒヤは、昔の修理の跡を消すか残すか、今日中に決めなければならない。",
       "landmarkId": "cairo_gem",
       "enemyNameJa": "ヤヒヤ",
-      "enemyTitleJa": "（仮）クイズの相手",
-      "enemyDescriptionJa": "（仮）シナリオの担当が書き直す。",
+      "enemyTitleJa": "跡を消せない修復家",
+      "enemyDescriptionJa": "大エジプト博物館で古い物の修理をしている。手帳に描くのは、人の手だけ。消そうとしている跡が誰の手なのか、知っている。",
       "storyId": "places/eg_cairo_gem.eg_cairo_main_gem_battle",
       "quizId": "eg_cairo_main_gem_quiz",
       "backgroundId": "eg_bg_cairo_gem",
-      "portrait": "abstract"
+      "portrait": "abstract",
+      "enemyQuoteJa": "「これは、わたしの手ではありません」"
     },
     {
       "id": "eg_cairo_main_saqqara_battle",
@@ -147,6 +148,35 @@
       "quizId": "eg_luxor_finale_quiz",
       "backgroundId": "eg_bg_luxor_temple",
       "portrait": "abstract"
+    },
+    {
+      "id": "eg_cairo_special_b_egyptian_museum",
+      "titleJa": "呪いの最終章",
+      "descriptionJa": "タハリールの博物館の前庭で、作家のエドマンドが呪いの本の最終章を広げている。扉に刻まれていたという呪いの言葉に、資料を一枚示す。全3問のうち第2問は矛盾追及。",
+      "landmarkId": "cairo_egyptian_museum",
+      "enemyNameJa": "エドマンド",
+      "enemyTitleJa": "呪いの本の作家",
+      "enemyDescriptionJa": "イギリスの作家。『ツタンカーメンの呪い』の新しい本の、最終章だけが書けずにいる。事実を聞くと、うれしそうに手帳に書き留める。",
+      "enemyQuoteJa": "「さて。ここからが、呪いの話だ」",
+      "storyId": "places/eg_cairo_egyptian_museum.eg_cairo_special_b_egyptian_museum",
+      "quizId": "eg_cairo_special_b_egyptian_museum_quiz",
+      "format": "B",
+      "backgroundId": "eg_bg_cairo_egyptian_museum",
+      "portrait": "abstract",
+      "reasoning": {
+        "kind": "contradiction",
+        "roundIndex": 1,
+        "caseClueIds": [
+          "eg_clue_cairo_museum_no_curse_text",
+          "eg_clue_cairo_museum_corelli_letter",
+          "eg_clue_cairo_museum_canary",
+          "eg_clue_cairo_museum_saqqara_curse",
+          "eg_clue_cairo_museum_mariette_grave"
+        ],
+        "correctClueIds": [
+          "eg_clue_cairo_museum_no_curse_text"
+        ]
+      }
     }
   ]
 }

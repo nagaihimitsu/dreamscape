@@ -54,7 +54,7 @@
       "kind": "normal",
       "chapterId": "cairo",
       "titleJa": "パスポートのないミイラ",
-      "descriptionJa": "（仮）シナリオの担当が書き直す。",
+      "descriptionJa": "フスタートの国立エジプト文明博物館で、王のミイラの部屋を訪ねる。大広間で見上げた像の、本人に会いに。",
       "storyId": "places/eg_cairo_nmec.eg_cairo_date_nmec",
       "destinationId": "cairo_nmec",
       "backgroundId": "eg_bg_cairo_nmec",
