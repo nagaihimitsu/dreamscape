@@ -14,7 +14,9 @@
     "cairo_khan_el_khalili",
     "cairo_coptic_cairo",
     "cairo_ibn_tulun",
-    "cairo_egyptian_museum"
+    "cairo_egyptian_museum",
+    "cairo_memphis",
+    "cairo_dahshur"
   ],
   "productionStatus": "prototype"
 }
