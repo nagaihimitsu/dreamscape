@@ -79,10 +79,13 @@ INCLUDE modules.ink
 か、確保？
 # speaker: enemy
 # cutin: name
+# voice: gt_agra_main_taj_mahal_battle_nikhil_013
 ニキルです。ラクナウで銀行員をしています
 # speaker: enemy
+# voice: gt_agra_main_taj_mahal_battle_nikhil_014
 恋人のタンヴィが、今トイレの列に並んでいて
 # speaker: enemy
+# voice: gt_agra_main_taj_mahal_battle_nikhil_015
 戻ってきたら、あのベンチで指輪を出すんです。三か月前から決めてたんです
 # speaker: enemy
 # voice: gt_agra_main_taj_mahal_battle_nikhil_003
@@ -346,8 +349,10 @@ INCLUDE modules.ink
 # speaker: narrator
 夕方、一行は川を渡った。メヘターブ・バーグの岸辺。夕日に染まるタージが、川向こうに正面から見えた。
 # speaker: enemy
+# voice: gt_agra_finale_battle_anwar_026
 皇帝は、この岸に、自分のための黒いタージを建てるつもりだった
 # speaker: enemy
+# voice: gt_agra_finale_battle_anwar_027
 白い妃と、黒い皇帝。川を挟んで、永遠に見つめ合うはずだったのです
 # speaker: narrator
 観客がまた息をのむ。アンワルは横目で、{heroine_name}を見た。今度は何と言う、という目で。
@@ -357,10 +362,13 @@ INCLUDE modules.ink
 その黒いタージの話、最初に書いたのは誰なんですか
 # speaker: enemy
 # term: gt_term_tavernier
+# voice: gt_agra_finale_battle_anwar_028
 フランスの宝石商、タヴェルニエだよ
 # speaker: enemy
+# voice: gt_agra_finale_battle_anwar_029
 三百六十年前、タージが建っていくのをその目で見た男だ
 # speaker: enemy
+# voice: gt_agra_finale_battle_anwar_030
 手を切る話の二万という数も、あの男の旅行記にある
 # speaker: narrator
 アンワルは杖の先で、足もとの土を軽く突いた。
@@ -373,8 +381,10 @@ INCLUDE modules.ink
 -> reasoning ->
 { evidence_result == "failure":
     # speaker: enemy
+    # voice: gt_agra_finale_battle_anwar_031
     それは黒い墓の話ではないね。昔の人が向こう岸について何と書いたか
     # speaker: enemy
+    # voice: gt_agra_finale_battle_anwar_032
     この岸の土から何が出たか。わしが聞きたいのは、その二つだ
     -> stop
 }
@@ -394,19 +404,23 @@ INCLUDE modules.ink
     # voice: gt_agra_finale_004
     調べた人たちが見つけたのは、黒い墓の土台じゃなくて、庭でした。タージと、水に映るタージを眺めるための
     # speaker: enemy
+    # voice: gt_agra_finale_battle_anwar_024
     ……黒、は誰が足したのだろうね。わしの前の、誰かのガイドか。わしの前の前か
 - else:
     # speaker: narrator
     岸辺の案内板に、調査の結果が書いてあった。見つかったのは墓の土台ではなく、水に映るタージを眺めるための庭だった。
     # speaker: enemy
+    # voice: gt_agra_finale_battle_anwar_025
     黒いとは書いていない、か。……古い本は、わしの話を半分しか手伝ってくれなかったらしい
 }
 # speaker: narrator
 # term: gt_term_black_taj
 アンワルは杖をついたまま、しばらく黙った。それから、観客に向かって両手を広げた。
 # speaker: enemy
+# voice: gt_agra_finale_battle_anwar_033
 皆さん、この若いお嬢さんは、わしの話を二つも壊した。では、お願いしよう
 # speaker: enemy
+# voice: gt_agra_finale_battle_anwar_034
 あなたの本当の話で、この人たちを泣かせてみなさい
 # speaker: narrator
 # photo: gt_album_a136 # photo_caption: 五十人の目の前へ # photo_with: gt_anwar
@@ -495,8 +509,10 @@ INCLUDE modules.ink
 # speaker: narrator
 アンワルは杖の先で地面を叩き、苦笑いした。
 # speaker: enemy
+# voice: gt_agra_finale_battle_anwar_035
 参った。……では、わしの番だ。わしの家がどこか、お嬢さんは知っているかね
 # speaker: enemy
+# voice: gt_agra_finale_battle_anwar_036
 タージの南門の外、タージ・ガンジだ。七代、あそこに住んでいる
 -> quiz(5) ->
 # background: gt_bg_agra_mehtab_bagh_sunset
@@ -573,9 +589,12 @@ INCLUDE modules.ink
 === gt_agra_finale_battle_claim ===
 # background: gt_bg_agra_mehtab_bagh_sunset
 # speaker: enemy
+# voice: gt_agra_finale_battle_claim_anwar_002
 黒い墓は、この岸に建つはずだった
 # speaker: enemy
+# voice: gt_agra_finale_battle_claim_anwar_003
 違うと言うなら、昔の記録から一つ、この岸の土から一つ
 # speaker: enemy
+# voice: gt_agra_finale_battle_claim_anwar_004
 二つ並べて、わしの話のどこが嘘か見せてみなさい
 ->->

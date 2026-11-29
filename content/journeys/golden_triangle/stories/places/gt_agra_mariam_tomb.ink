@@ -113,8 +113,10 @@ INCLUDE modules.ink
 # photo: gt_album_a082 # photo_caption: ヴィムラー先生、ふたたび # photo_with: gt_vimla gt_agra_mariam_father
 ヴィムラー先生！
 # speaker: gt_vimla
+# voice: gt_agra_date_mariam_tomb_vimla_007
 あら。署名の前に読む人ね。……今度の請願書は、これ
 # speaker: gt_vimla
+# voice: gt_agra_date_mariam_tomb_vimla_008
 案内やガイドの説明で、この方を正しい名前で呼んでほしい、という内容
 # speaker: narrator
 紙には、小さな字で、三行だけ書いてあった。確かめられることだけを、確かめられる言葉で。大きな字は、どこにもない。
@@ -158,8 +160,10 @@ INCLUDE modules.ink
 # speaker: narrator
 言い合う父と娘の横で、それまで黙っていた祖母が、ゆっくり口を開いた。娘が英語に訳してくれる。
 # speaker: gt_agra_mariam_daughter
+# voice: gt_agra_date_mariam_tomb_agra_mariam_daughter_006
 おばあちゃんが言ってる
 # speaker: gt_agra_mariam_daughter
+# voice: gt_agra_date_mariam_tomb_agra_mariam_daughter_007
 名前なんてどうでもいい、って男の人は言うけど、それは、ずっと自分の名前で呼ばれてきた人の言い方だって
 # speaker: gt_agra_mariam_daughter
 # voice: gt_agra_date_mariam_tomb_agra_mariam_daughter_005

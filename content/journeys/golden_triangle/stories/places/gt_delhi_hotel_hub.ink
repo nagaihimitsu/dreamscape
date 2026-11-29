@@ -135,8 +135,10 @@ INCLUDE modules.ink
 # voice: gt_delhi_epilogue_aman_004
 僕の結婚は、親が紹介してくれた相手です。不満はない。でも、どう話せばいいか、まだ分からない
 # speaker: enemy
+# voice: gt_delhi_epilogue_aman_008
 祖母に言われました。どう出会ったかより、毎日ちゃんと言葉にしなさい、と
 # speaker: enemy
+# voice: gt_delhi_epilogue_aman_009
 ……六十年言わなかった人が、言うんですよ
 # speaker: heroine
 # reaction: heroine,smile,music

@@ -314,10 +314,12 @@ INCLUDE modules.ink
 # speaker: narrator
 ドゥベイが、二人の前に立った。会の最後に、新入りには、いつも一つ頼むことがあるという。
 # speaker: gt_dubey
+# voice: gt_delhi_date_lodhi_garden_dubey_016
 わたしの決まり文句を、大きな声で。『乗客の皆さま、ご注意ください』
 # speaker: gt_dubey
 # local_word: gt_delhi_word_yatrigan
 # local_word: gt_delhi_word_kripya
+# voice: gt_delhi_date_lodhi_garden_dubey_017
 ヒンディー語でね。ヤートリーガン、クリプヤー、ディヤーン、デーン
 # speaker: heroine
 # local_word: gt_delhi_word_dhyan
@@ -432,8 +434,10 @@ INCLUDE modules.ink
     お知らせいたします。列車が一本、運休となりました
 -
 # speaker: gt_dubey
+# voice: gt_delhi_date_lodhi_garden_dubey_018
 合格。退職してから、毎日、誰にも話しかけることがなくなりましてね
 # speaker: gt_dubey
+# voice: gt_delhi_date_lodhi_garden_dubey_019
 それで、この会を始めたんです。声には、行き先が要る
 # speaker: narrator
 # leave: gt_dubey

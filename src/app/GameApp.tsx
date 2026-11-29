@@ -159,9 +159,15 @@ export function GameApp({
   selectorFocus,
   oldDataStorage,
   saves,
+  journeyReady = true,
 }: AppProps & { journeyId?: string; onSwitchJourney?: (id: string) => void; selectorFocus?: SelectorFocus; oldDataStorage?: KeyedStorage;
   /** The journey's save slots (save-slots.ts); absent in Debug, which plays isolated storage. */
-  saves?: SaveSlots }) {
+  saves?: SaveSlots;
+  /**
+   * Whether the journey's content (its part, src/content/index.ts) is in. A slot without a save shows its title before it
+   * (JourneyContentGate): a journey started meanwhile begins once it is in.
+   */
+  journeyReady?: boolean }) {
   // Only Debug (src/dev/DebugMode.tsx) passes `debug`, on the dev server and, with Debug mode on, in production.
   const isDebug = debug;
   const displaySettings = usePresentationSettings(storage);
@@ -222,7 +228,7 @@ export function GameApp({
   const englishOff = !!game && isJapaneseOnly(game);
   // The background loading (src/media/preload-ahead.ts): after each saved change, the pictures and voices of the lines
   // ahead; on the title, the new journey's arrival; nothing while the opening movie streams.
-  usePreloadAhead(game, journeyId, !!opening);
+  usePreloadAhead(game, journeyId, !!opening || !journeyReady);
   // 「オフラインで遊ぶ」 (useOfflineEntries.ts): not in Debug, nor on a page given another storage (a test's).
   const offlineEntries = !isDebug && !!oldDataStorage;
   const offline = useOfflineEntries({ entries: offlineEntries, opening, inGame: !!game, showToast: session.showToast });
@@ -347,6 +353,10 @@ export function GameApp({
     else startJourney(playerName, heroineName, reading, difficulty);
   }
   function startJourney(playerName: string, heroineName: string, reading: string | undefined, chosen: Difficulty, again?: { memory: string | null }) {
+    if (!journeyReady) {
+      setWaitingStart({ playerName, heroineName, reading, chosen });
+      return;
+    }
     freeTimeReturn.current = null;
     seenCards.current = new Map();
     seen.forget();
@@ -359,6 +369,13 @@ export function GameApp({
       setSceneEpoch((epoch) => epoch + 1);
     }
   }
+  // A journey started on the title before its content was in (startJourney): it begins as the content comes.
+  const [waitingStart, setWaitingStart] = useState<{ playerName: string; heroineName: string; reading?: string; chosen: Difficulty } | null>(null);
+  useEffect(() => {
+    if (!journeyReady || !waitingStart) return;
+    setWaitingStart(null);
+    startJourney(waitingStart.playerName, waitingStart.heroineName, waitingStart.reading, waitingStart.chosen);
+  });
   /** 「もう一度この旅を」's 「最初から始める」 at the difficulty chosen there: the journey's opening movie first, as from the title (not in Debug). */
   function beginAgain(memory: string | null, chosen: Difficulty) {
     if (!game) return;
@@ -630,7 +647,7 @@ export function GameApp({
               {offlineEntries && offlineTitleHint(offline.offline, offline.online, journeyId) && <p className="fine-print offline-hint">{offlineTitleHint(offline.offline, offline.online, journeyId)}</p>}
             </>}
             saveSlots={saves && <SaveSlotList saves={saves} onChoose={saveLoad.requestSlotSwitch} />}
-            start={{ action: titleActions.start, player, heroine, onPlayer: setPlayer, onHeroine: setHeroine, playerRef: titleReading.ref,
+            start={{ action: waitingStart ? "disabled" : titleActions.start, waiting: !!waitingStart, player, heroine, onPlayer: setPlayer, onHeroine: setHeroine, playerRef: titleReading.ref,
               difficulty, onDifficulty: setDifficulty, journeyId, onBegin: begin }}
             autoSave={displaySettings.value.autoSave} onCredits={() => setCreditsOpen(true)} />
         ) : moments.packingScene ? moments.packingScene : encounter ? (

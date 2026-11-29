@@ -121,6 +121,7 @@ INCLUDE modules.ink
     # speaker: narrator
     男は紙を胸に掲げたまま、軽く頭を下げた。宿の前で、駅の客を待っていたヴィノードだった。
     # speaker: gt_vinod
+    # voice: gt_agra_tour_morning_vinod_003
     おはようございます。顔は知っているから、紙は要らない、と言ったんですが
 - else:
     # speaker: heroine
@@ -263,15 +264,19 @@ HORN OK PLEASE。
 # speaker: narrator
 しばらく黙って走ってから、ヴィノードがバックミラー越しにこちらを見た。
 # speaker: gt_vinod
+# voice: gt_agra_tour_out_mother_vinod_007
 一つ、聞いてもいいですか。母は、わたしが乗せたお客さんの話を、必ず聞きたがります
 # speaker: gt_vinod
+# voice: gt_agra_tour_out_mother_vinod_008
 どこから来て、何を見て、どういう二人か
 # speaker: gt_vinod
 # voice: gt_agra_tour_out_mother_vinod_002
 母は、シークリーからほとんど出ません。だから、お客さんの話が、母の旅行です
 # speaker: gt_vinod
+# voice: gt_agra_tour_out_mother_vinod_009
 サミールさんは、新婚さんだと言っていました
 # speaker: gt_vinod
+# voice: gt_agra_tour_out_mother_vinod_010
 でも、お二人は、新婚さんの顔には見えない。……母に、何と言えばいいですか
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
@@ -452,6 +457,7 @@ HORN OK PLEASE。
 }
 { cond("tour gt_agra_tour_fatehpur_sikri by hotel_desk"):
     # speaker: gt_vinod
+    # voice: gt_agra_tour_arrive_vinod_003
     ガイドさんは、もうすぐ来ます。ルクサーナさんなら、心配いりません。この町で、いちばん口の休まない人です
     # speaker: heroine
     # reaction: heroine,teasing,music
@@ -806,6 +812,7 @@ HORN OK PLEASE。
 木陰に戻ると、ヴィノードはもう車の横にいた。ボンネットの上に、新聞紙の包みが一つ。
 { cond("tour gt_agra_tour_fatehpur_sikri by web"):
     # speaker: gt_vinod
+    # voice: gt_agra_tour_mathri_vinod_007
     母からです。皆さんに、と
 - else:
     # speaker: gt_vinod
@@ -840,10 +847,13 @@ HORN OK PLEASE。
 - cond("flag gt_agra_tour_she_answered"):
     # speaker: gt_vinod
     # photo: gt_album_a060 # photo_caption: お母さんの返事 # photo_with: gt_vinod
+    # voice: gt_agra_tour_mathri_vinod_008
     母に、伝えました。同じ町を、同じ日に見たかった二人
     # speaker: gt_vinod
+    # voice: gt_agra_tour_mathri_vinod_009
     母はしばらく黙って、それから言いました
     # speaker: gt_vinod
+    # voice: gt_agra_tour_mathri_vinod_010
     それはもう、旅の話じゃなくて、二人の話だね、と
     # speaker: heroine
     # reaction: heroine,shy,blush
@@ -889,8 +899,10 @@ HORN OK PLEASE。
 # bgm: gt_relics_of_past
 # ambience: gt_amb_bazaar
 # speaker: gt_vinod
+# voice: gt_agra_tour_mother_door_vinod_001
 言えますよ。今日は、会社の時間表がありません。お二人が、わたしに直接頼んだので
 # speaker: gt_vinod
+# voice: gt_agra_tour_mother_door_vinod_002
 母の家は、この道の先です。ただし、上がったら、夕方まで出てこられません。戸口までにしてください
 # speaker: narrator
 下の町の細い路地を、二つ曲がった。
@@ -1051,8 +1063,10 @@ HORN OK PLEASE。
 # voice: gt_agra_tour_back_awake_vinod_001
 眠りましたか。……一つ、いいですか。お客さんは、たいてい皇帝のことを聞きます。何年住んだか、妃は何人いたか
 # speaker: gt_vinod
+# voice: gt_agra_tour_back_awake_vinod_004
 でも、この人は、わたしの母のことを聞きました
 # speaker: gt_vinod
+# voice: gt_agra_tour_back_awake_vinod_005
 レモンのことも、娘の字のことも、トラックの OK のことも。いつも、こうですか
 * [Always. She notices what I miss. # option: notices_more # translation: いつもです。自分が見落とすものに、気づく人です。]
     # rel: affection +1

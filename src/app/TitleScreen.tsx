@@ -27,6 +27,8 @@ export function TitleScreen({ art, problem, journeyChoice, saveSlots, start, aut
   saveSlots?: ReactNode;
   start: {
     action: TitleAction;
+    /** Started before the journey's content was in: the button says 「読み込み中…」 until it begins (GameApp). */
+    waiting?: boolean;
     player: string; heroine: string; onPlayer: (name: string) => void; onHeroine: (name: string) => void;
     playerRef?: Ref<HTMLInputElement>;
     difficulty: Difficulty; onDifficulty: (difficulty: Difficulty) => void; journeyId: string;
@@ -89,10 +91,12 @@ export function TitleScreen({ art, problem, journeyChoice, saveSlots, start, aut
           data-testid="title-start"
           disabled={start.action === "disabled"}
         >
-          {problem
-            ? autoSave ? "元のデータを退避して新しく始める" : "元のデータを残して新しく始める"
-            : "旅をはじめる"}
-          <span aria-hidden="true"> →</span>
+          {start.waiting ? "読み込み中…" : <>
+            {problem
+              ? autoSave ? "元のデータを退避して新しく始める" : "元のデータを残して新しく始める"
+              : "旅をはじめる"}
+            <span aria-hidden="true"> →</span>
+          </>}
         </button>
       </form>}
       <p className="fine-print">

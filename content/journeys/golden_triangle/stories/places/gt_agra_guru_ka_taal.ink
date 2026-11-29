@@ -148,15 +148,19 @@ INCLUDE modules.ink
     # speaker: narrator
     ハルバンスは、しばらく豆の皿を見ていた。それから、息子の方を見ないまま、口を開いた。
     # speaker: gt_harbans
+    # voice: gt_agra_date_guru_ka_taal_harbans_012
     ……向こうへ行ったら、わしは、何も運ばない人になる
     # speaker: gt_harbans
+    # voice: gt_agra_date_guru_ka_taal_harbans_013
     四十年、何かを運んできた。運ばないわしを、息子に見せるのが嫌なんだ
     # speaker: narrator
     グルミートが、初めて父親の方を向いた。そんな話は、一度も聞いたことがなかったらしい。
 - else:
     # speaker: gt_harbans
+    # voice: gt_agra_date_guru_ka_taal_harbans_014
     ……向こうへ行ったら、わしは、何も運ばない人になる
     # speaker: gt_harbans
+    # voice: gt_agra_date_guru_ka_taal_harbans_015
     四十年、何かを運んできた。運ばないわしを、息子に見せるのが嫌なんだ
     # speaker: narrator
     グルミートが、初めて父親の方を向いた。

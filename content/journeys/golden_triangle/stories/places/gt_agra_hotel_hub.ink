@@ -109,29 +109,36 @@ INCLUDE modules.ink
 ラ……ラ、ジ……？　あっ、ごめんなさい。じっと読んじゃって
 # speaker: gt_vinod
 # cutin: name
+# voice: gt_agra_hotel_vinod_vinod_001
 ラジーヴさんです。駅から来るお客さん。列車が遅れています。……ヴィノードです。運転をしています
 # speaker: gt_vinod
+# voice: gt_agra_hotel_vinod_vinod_002
 その字は、わたしが書きました。読めなくて、当然です
 # speaker: heroine
 # reaction: heroine,teasing,music
 # voice: gt_agra_hotel_vinod_002
 読めなかったの、わたしだけじゃなくて、よかった
 # speaker: gt_vinod
+# voice: gt_agra_hotel_vinod_vinod_003
 明日の朝、このお客さんを、シークリーへ乗せていきます。ファテープル・シークリー。……お二人は、もう？
 # speaker: heroine
 # voice: gt_agra_hotel_vinod_003
 まだです。宿の帳場で、ツアーの紙は見ました
 # speaker: gt_vinod
+# voice: gt_agra_hotel_vinod_vinod_004
 宿で買うと、ガイドがつきます。予約のサイトで買うと、ほかのお客さんと乗り合い。運転は、どちらも、わたしです
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
 # voice: gt_agra_hotel_vinod_004
 え、どっちも？
 # speaker: gt_vinod
+# voice: gt_agra_hotel_vinod_vinod_005
 車は、わたしのものです。会社が、あちこちで売ってくれる
 # speaker: gt_vinod
+# voice: gt_agra_hotel_vinod_vinod_006
 ……わたしに直接頼めば、間に入る分が要りません。ガイドはいない
 # speaker: gt_vinod
+# voice: gt_agra_hotel_vinod_vinod_007
 乗り合いでもない。わたしと、お二人だけ
 # speaker: narrator
 彼女が、半歩だけ下がった。
@@ -140,8 +147,10 @@ INCLUDE modules.ink
 # voice: gt_agra_hotel_vinod_005
 ごめんなさい。デリーの駅で、道の上で親切な話をされたことがあって
 # speaker: gt_vinod
+# voice: gt_agra_hotel_vinod_vinod_008
 それは、正しい。道の上の話は、疑ってください
 # speaker: gt_vinod
+# voice: gt_agra_hotel_vinod_vinod_009
 宿の帳場で、ヴィノードの白い車か、と聞いてください。サミールさんが、知っています
 # speaker: narrator
 ちょうどそのとき、路地の奥から、サミールが顔を出した。
@@ -155,12 +164,14 @@ INCLUDE modules.ink
 # leave: gt_samir
 サミールは手を振って、帳場へ戻っていった。確かめるまでもなく、確かめられてしまった。
 # speaker: gt_vinod
+# voice: gt_agra_hotel_vinod_vinod_010
 ……ハネムーン
 # speaker: heroine
 # reaction: heroine,exasperated,sigh
 # voice: gt_agra_hotel_vinod_007
 違うんです。サミールさんの帳面の中だけ、です
 # speaker: gt_vinod
+# voice: gt_agra_hotel_vinod_vinod_011
 分かりました。帳面の中だけ
 # speaker: narrator
 ヴィノードは、ダッシュボードから通行料の受け取りを一枚取り、裏に数字を並べた。名前の字よりは、ずっと読めた。
@@ -169,8 +180,10 @@ INCLUDE modules.ink
 # voice: gt_agra_hotel_vinod_008
 数字は、読めます
 # speaker: gt_vinod
+# voice: gt_agra_hotel_vinod_vinod_012
 数字だけは、ちゃんと書けます。運転手なので
 # speaker: gt_vinod
+# voice: gt_agra_hotel_vinod_vinod_013
 どれで行くかは、お二人が決めることです。帳場でも、サイトでも、わたしでも
 # speaker: heroine
 # emotion: smile
