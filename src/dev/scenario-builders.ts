@@ -12,7 +12,7 @@
  * relationship and the clues found (only those the save check keeps).
  * Never imported by production code (scripts/dist-guard.ts checks the build).
  */
-import { balance, battles, dates, episodes, getCities, getCityContent, getCityTours, getTour, landmarks, sceneConditions, scenes, type DateDefinition, type QuizQuestion, type Tour } from "../content";
+import { balance, battles, dates, episodes, getCities, getCityContent, getCityTours, getTour, landmarks, progression, sceneConditions, scenes, type DateDefinition, type QuizQuestion, type Tour } from "../content";
 import { isTourOnlyPlace } from "../content/travel-schemas";
 import { bookTour as bookTourOffer, continueTour, getTourOffers } from "../domain/tour";
 import { encounters } from "../content/encounters";
@@ -499,6 +499,23 @@ export function tourScene(state: GameState, tourId: string, stepId?: string): Ga
   if (current.tour?.status !== "running" || current.tour.step !== step) throw new Error(`ツアー ${tourId} の行程 ${stepId} まで進められませんでした。`);
   return validateGameState(current);
 }
+
+type Values = Pick<GameState, "affection" | "trust" | "spark">;
+const stageValues = (number: number): Values => {
+  const stage = progression.stages.find((item) => item.stage === number)!;
+  return { affection: stage.minAffection, trust: stage.minTrust, spark: stage.minSpark };
+};
+/**
+ * Relationship values at the thresholds of romance/progression.json (the common confession, ふつう): stage 2's, a
+ * confession's deferral (stage 3's affection and trust: date-rules.ts confessionResult), its acceptance, and none.
+ * For Debug's presets and the tests, so that they follow the data when its scale is tuned.
+ */
+export const relationshipAt = {
+  stage2: stageValues(2),
+  deferred: { affection: stageValues(3).affection, trust: stageValues(3).trust, spark: 0 },
+  accepted: { affection: progression.confession.minAffection, trust: progression.confession.minTrust, spark: progression.confession.minSpark },
+  rejected: { affection: 0, trust: 0, spark: 0 },
+} as const satisfies Record<string, Values>;
 
 /** Debug's relationship values, set directly. */
 export function withRelationship(state: GameState, values: Pick<GameState, "affection" | "trust" | "spark">): GameState {

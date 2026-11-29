@@ -1,6 +1,7 @@
 import { describe, expect, it, onTestFinished } from "vitest";
 import { installRepeatableDate } from "../../tests/fixtures/repeatable-date";
 import { dates } from "../content";
+import { relationshipAt } from "../dev/scenario-builders";
 import type { Condition } from "../content/condition-schemas";
 import { createDebugState } from "../dev/debug-state";
 import { dateSinceRejection } from "./conditions";
@@ -126,7 +127,7 @@ describe("Milan's relationship recovery after a refused confession (2026-11-29)"
     expect(isEventVisible(free, recoveryId)).toBe(true);
     expect(getDateAvailability(free, recoveryId)).toEqual({ available: true, reason: "" });
     // A relationship that is settled, too.
-    const settled = { ...free, affection: 10, trust: 10, spark: 10, playedDateIds: ["milano_cafe_01", "milano_walk_01", "milano_night_01"] };
+    const settled = { ...free, ...relationshipAt.accepted, playedDateIds: ["milano_cafe_01", "milano_walk_01", "milano_night_01"] };
     expect(canConfessSuccessfully(settled)).toBe(true);
     expect(isEventVisible(settled, recoveryId)).toBe(true);
     // What every special date keeps: after the ending it closes.

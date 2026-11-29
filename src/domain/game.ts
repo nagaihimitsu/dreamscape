@@ -1,7 +1,7 @@
 import { defaultJourneyId, getJourney, type Journey } from "../content/journeys";
 import { sceneConditionReader } from "./scene-conditions";
 import { createRomanceRollPlan, resolveRomanceChoice } from "./romance-random";
-import { deriveRelationshipTone } from "./romance-tone";
+import { relationshipTone } from "./romance-tone-scale";
 import { secureRomanceRoll } from "../random/romance-source";
 import { DAY_END } from "./travel";
 import { validateEncounterState } from "./encounter";
@@ -255,9 +255,9 @@ export function startDate(state: GameState, dateId: string, nextRoll: () => numb
   const deciding = decidesConfession(date);
   const outcome = deciding ? decidingOutcome(state, date) : confessionResult(state);
   const result = beginStory(date.storyId, state, {
-    relationship_tone: deriveRelationshipTone(state),
-    relationship_tone_before: deriveRelationshipTone(state),
-    relationship_tone_after: deriveRelationshipTone(state),
+    relationship_tone: relationshipTone(state),
+    relationship_tone_before: relationshipTone(state),
+    relationship_tone_after: relationshipTone(state),
     player_address: getPlayerAddress(state),
     romance_stage: state.romanceStage,
     memory_callback: getMemoryCallback(state),
@@ -315,9 +315,9 @@ export function advanceDate(
     { ...state, revision: state.revision + 1 },
     { ...active, step: active.step + 1 },
     continueStory(activeDateStoryId(date, active), active.storyState, active.frame, state.memories, {
-      relationship_tone: deriveRelationshipTone(state),
-      relationship_tone_before: deriveRelationshipTone(active.resolvedChoices.at(-1)?.before ?? state),
-      relationship_tone_after: deriveRelationshipTone(state),
+      relationship_tone: relationshipTone(state),
+      relationship_tone_before: relationshipTone(active.resolvedChoices.at(-1)?.before ?? state),
+      relationship_tone_after: relationshipTone(state),
     }, undefined, sceneConditionReader(state)),
   );
 }
@@ -338,7 +338,7 @@ export function chooseDate(
     return state;
   const date = dates.find((item) => item.id === active.dateId)!;
   const storyId = activeDateStoryId(date, active);
-  const toneBefore = deriveRelationshipTone(state);
+  const toneBefore = relationshipTone(state);
   const tagged = taggedDateScene(date.id);
   if (tagged) return chooseTaggedDate(state, active, tagged, index);
   // A one-scene date's choice tags apply first (not on a replay), then the choice goes on as before (4.4).
@@ -380,7 +380,7 @@ export function chooseDate(
     trust: before.trust + resolution.deltas.trust,
     spark: before.spark + resolution.deltas.spark,
   };
-  const toneAfter = deriveRelationshipTone(after);
+  const toneAfter = relationshipTone(after);
   const step = selectStoryChoice(storyId, active.storyState, active.frame, index, state.memories, {
     romance_result: resolution.result,
     affection_delta: resolution.deltas.affection,
@@ -442,14 +442,14 @@ function chooseTaggedDate(state: GameState, active: ActiveDate, scene: NonNullab
   const option = sceneOption(scene, choice.optionId);
   if (!option) throw new Error("選択肢の効果を確認できません。");
   const revision = state.revision + 1;
-  const toneBefore = deriveRelationshipTone(state);
+  const toneBefore = relationshipTone(state);
   const own = option.knot === scene.story.knot;
   // A confession's or her answer's own choices are its direct choices (counted by choiceCount, DA-1): no ticket, no
   // reaction, only their tags.
   const direct = own && decidesConfession(date);
   if (!own || direct) {
     const next = active.replay ? state : applyChoiceEffects(state, scene.id, option).state;
-    const tone = deriveRelationshipTone(next);
+    const tone = relationshipTone(next);
     const step = selectStoryChoice(storyId, active.storyState, active.frame, index, next.memories, {}, {
       relationship_tone: tone, relationship_tone_before: toneBefore, relationship_tone_after: tone,
     }, next.inventory, sceneConditionReader(next));
@@ -468,7 +468,7 @@ function chooseTaggedDate(state: GameState, active: ActiveDate, scene: NonNullab
     next = { ...state, affection: before.affection + resolution.deltas.affection, trust: before.trust + resolution.deltas.trust, spark: before.spark + resolution.deltas.spark };
     next = applyChoiceEffects(next, scene.id, { ...option, profile: undefined }).state;
   }
-  const toneAfter = deriveRelationshipTone(next);
+  const toneAfter = relationshipTone(next);
   const step = selectStoryChoice(storyId, active.storyState, active.frame, index, next.memories, {
     romance_result: resolution.result, affection_delta: resolution.deltas.affection, trust_delta: resolution.deltas.trust, spark_delta: resolution.deltas.spark,
   }, { relationship_tone: toneAfter, relationship_tone_before: toneBefore, relationship_tone_after: toneAfter }, next.inventory, sceneConditionReader(next));

@@ -3,6 +3,7 @@ import { dates, progression } from "../content";
 import { decidesConfession } from "../content/schemas";
 import { canConfessSuccessfully, confessionResult, createGame, deferralAnswer, validateGameState, type GameState } from "./game";
 import { decidingOutcome } from "./date-rules";
+import { relationshipAt } from "../dev/scenario-builders";
 
 /**
  * Her answer to a deferred confession (a date of kind `answer`; 2026-11-13): a pure rule of the relationship state.
@@ -28,7 +29,7 @@ describe("her answer to a deferral (deferralAnswer)", () => {
   });
 
   it("is never another deferral: where a confession would defer, she says not now", () => {
-    const deferring = relationship({ affection: 4, trust: 2, spark: 0 });
+    const deferring = relationship(relationshipAt.deferred);
     expect(confessionResult(deferring)).toBe("deferred");
     expect(deferralAnswer(deferring)).toBe("rejected");
   });
@@ -45,7 +46,7 @@ describe("her answer to a deferral (deferralAnswer)", () => {
   });
 
   it("is the outcome her answer fixes when it starts; a confession fixes its own (decidingOutcome)", () => {
-    const deferring = relationship({ affection: 4, trust: 2, spark: 0 });
+    const deferring = relationship(relationshipAt.deferred);
     expect(decidingOutcome(deferring, { kind: "answer" })).toBe("rejected");
     expect(decidingOutcome(deferring, { kind: "confession" })).toBe("deferred");
     expect(decidingOutcome(relationship(enough), { kind: "answer" })).toBe("accepted");

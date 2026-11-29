@@ -5,7 +5,7 @@ import {
   balance,
   episodes,
 } from "../content";
-import { firstCorrect, playBattleToResult, readGuide as readWholeGuide } from "../dev/scenario-builders";
+import { firstCorrect, playBattleToResult, readGuide as readWholeGuide, relationshipAt, withRelationship } from "../dev/scenario-builders";
 import {
   advanceBattle,
   answerBattle,
@@ -17,6 +17,7 @@ import {
   advanceDate,
   chooseDate,
   finishDate,
+  evaluateProgression,
   type GameState,
 } from "./index";
 import {
@@ -116,7 +117,9 @@ describe("integrated tourism, battle, and free time", () => {
     state = finishBattle(startTourismBattle(state, state.revision), 0);
     state = enterFreeTime(state, state.revision);
     // One date opens the conversation, not a guaranteed success.
+    // The values stand for each step's relationship (2026-11-29: they grow over more dates than these).
     state = playDate(state, "milano_cafe_01", [0, 2], lowAffectionRolls());
+    state = evaluateProgression(withRelationship(state, relationshipAt.stage2));
     state = playDate(state, "milano_confession_01", [0]);
     expect(state.confessionStatus).toBe("rejected");
     expect(state.endingReached).toBe(false);
@@ -126,10 +129,12 @@ describe("integrated tourism, battle, and free time", () => {
     // Another independently chosen date permits a retry. A stronger bond can
     // still require more time: the second attempt is deferred, not accepted.
     state = playDate(state, "milano_brera_date_01", [0, 0], lowAffectionRolls());
+    state = evaluateProgression(withRelationship(state, relationshipAt.deferred));
     state = playDate(state, "milano_confession_01", [0]);
     expect(state.confessionStatus).toBe("deferred");
 
     state = playDate(state, "milano_walk_01", [0, 0]);
+    state = evaluateProgression(withRelationship(state, relationshipAt.accepted));
     state = playDate(state, "milano_confession_01", [0]);
     expect(state.confessionStatus).toBe("accepted");
     expect(state.endingReached).toBe(true);

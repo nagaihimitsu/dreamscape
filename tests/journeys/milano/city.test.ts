@@ -41,7 +41,7 @@ import {
 } from "../../../src/domain/tourism";
 import { startCityEpilogue, advanceCityEpilogue } from "../../../src/domain/epilogue";
 import { meetEncounter } from "../../fixtures/encounter-moment";
-import { playInsertedScenes } from "../../../src/dev/scenario-builders";
+import { playInsertedScenes, relationshipAt, withRelationship } from "../../../src/dev/scenario-builders";
 import { readGuide } from "../../fixtures/read-guide";
 import { loadGame, saveGame, type StorageLike } from "../../../src/persistence";
 const episodes = allEpisodes.filter((episode) => episode.cityId === "milano");
@@ -345,6 +345,8 @@ describe("Milan's four episodes and distinct city finale", () => {
     state = playDate(state, "milano_cafe_01", [0, 0]);
     state = playDate(state, "milano_walk_01", [0, 1]);
     state = playDate(state, "milano_invitation_01", [0]);
+    // At a deferral's values (2026-11-29: the values grow over more dates than these).
+    state = withRelationship(state, relationshipAt.deferred);
     state = playDate(state, "milano_confession_01", [0]);
     expect(state.confessionStatus).toBe("deferred");
     // Respecting her request for time; the confession, played once like every date (2026-11-13), stays a memory.

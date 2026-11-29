@@ -4,7 +4,7 @@ import { encounters } from "../content/encounters";
 import { getJourney } from "../content/journeys";
 import type { SceneAt, SceneEntry, SceneThen } from "../content/scene-schemas";
 import { createDebugState } from "../dev/debug-state";
-import { cityStart, completedCity, withEpilogueRead } from "../dev/scenario-builders";
+import { cityStart, completedCity, relationshipAt, withEpilogueRead } from "../dev/scenario-builders";
 import { advanceDate, chooseDate, finishDate, startDate } from "./game";
 import { closeRomanceEnding } from "./occasion";
 import { loadGame, saveGame, type StorageLike } from "../persistence";
@@ -101,7 +101,7 @@ describe("a date's moment with the 「交際開始」 screen (3.9 (c))", () => {
     const before = existing.then;
     existing.then = then;
     undo.push(() => { existing.then = before; });
-    const debug = createDebugState({ scene: "tourism", id: "duomo_milano", progress: "completed", affection: 10, trust: 10, spark: 10, roll: "positive" });
+    const debug = createDebugState({ scene: "tourism", id: "duomo_milano", progress: "completed", ...relationshipAt.accepted, roll: "positive" });
     let state = restore({ ...debug, activeTourism: null });
     // The confession needs three dates done (romance/progression.json).
     for (const dateId of ["milano_cafe_01", "milano_brera_date_01", "milano_la_scala_date_01"]) {

@@ -2,6 +2,7 @@ import { seedCurrentFreeTime } from "../../tests/fixtures/current-game";
 import { describe, expect, it, onTestFinished } from "vitest";
 import { installRepeatableDate } from "../../tests/fixtures/repeatable-date";
 import { progression } from "../content";
+import { relationshipAt, withRelationship } from "../dev/scenario-builders";
 import { beginStory, continueStory } from "../story/runtime";
 import {
   advanceDate,
@@ -67,6 +68,12 @@ function lowPath() {
   return play(toNight(), night, [0, 1]);
 }
 
+/** The relationship values at a stage's thresholds (romance/progression.json). */
+const stageValues = (number: number) => {
+  const stage = progression.stages.find((item) => item.stage === number)!;
+  return { affection: stage.minAffection, trust: stage.minTrust, spark: stage.minSpark };
+};
+
 describe("relationship progression", () => {
   it("requires affection and completed history together, uses configured address suffixes", () => {
     const initial = createGame("晴", "灯");
@@ -78,7 +85,8 @@ describe("relationship progression", () => {
     ).toBe(1);
     const afterCafe = play(seedCurrentFreeTime(initial), cafe, [0, 0]);
     expect(afterCafe.romanceStage).toBe(2);
-    const afterWalk = toInvitation();
+    // The values grow over more dates than these (2026-11-29: the stages on the journey's scale): at stage 3's values.
+    const afterWalk = evaluateProgression({ ...toInvitation(), ...stageValues(3) });
     expect(afterWalk.romanceStage).toBe(3);
     expect(getPlayerAddress(afterWalk)).toBe(
       "晴" + progression.stages[2].playerSuffix,
@@ -86,7 +94,7 @@ describe("relationship progression", () => {
     expect(getPlayerAddress(setNames(afterWalk, "海", "雪"))).toBe(
       "海" + progression.stages[2].playerSuffix,
     );
-    expect(lowPath().romanceStage).toBe(4);
+    expect(evaluateProgression({ ...lowPath(), ...stageValues(4) }).romanceStage).toBe(4);
   });
   it("refuses an already completed date", () => {
     let state = toWalk();
@@ -95,7 +103,7 @@ describe("relationship progression", () => {
     state = play(state, walk, [0, 0]);
     state = play(state, invitation, [0]);
     state = play(state, night, [0, 1]);
-    expect(state.romanceStage).toBe(4);
+    expect(evaluateProgression({ ...state, ...stageValues(4) }).romanceStage).toBe(4);
   });
   it("unlocks a single heroine invitation for free and recalls earlier choices", () => {
     const initial = toWalk();
@@ -173,7 +181,8 @@ describe("confession and relationship ending", () => {
   it("lets a deferred relationship grow and earn the ending exactly once", () => {
     // A second confession after a deferral, on Milan's confession made repeatable for the test (the journey's own is played once).
     onTestFinished(installRepeatableDate(confession));
-    let state = toInvitation();
+    // At a deferral's values (2026-11-29: the values grow over more dates than these).
+    let state = withRelationship(toInvitation(), relationshipAt.deferred);
     expect(canConfessSuccessfully(state)).toBe(false);
     state = play(state, confession, [0]);
     expect(state.confessionStatus).toBe("deferred");
@@ -188,7 +197,8 @@ describe("confession and relationship ending", () => {
     expect(state.affection).toBe(before + reassuranceResolutions[0].deltas.affection);
     expect(startDate(state, reassurance)).toBe(state);
     expect(canConfessSuccessfully(state)).toBe(false);
-    state = play(state, night, [0, 1]);
+    // Another date, and the values a confession accepts.
+    state = withRelationship(play(state, night, [0, 1]), relationshipAt.accepted);
     expect(canConfessSuccessfully(state)).toBe(true);
     state = play(state, confession, [0]);
     expect(state.confessionStatus).toBe("accepted");
@@ -215,7 +225,8 @@ describe("confession and relationship ending", () => {
     expect(startDate(state, confession)).toBe(state);
     state = play(state, walk, [0, 0]);
     expect(getDateAvailability(state, confession).available).toBe(true);
-    state = play(state, night, [0, 1]);
+    // Another date, and the values a confession accepts (2026-11-29: they grow over more dates than these).
+    state = withRelationship(play(state, night, [0, 1]), relationshipAt.accepted);
     expect(canConfessSuccessfully(state)).toBe(true);
     state = play(state, confession, [2]);
     expect(state.endingReached).toBe(true);
@@ -224,7 +235,7 @@ describe("confession and relationship ending", () => {
     ).toHaveLength(1);
   });
   it("records the confession's memory with the choice, and commits the ending only after its final line", () => {
-    let state = lowPath();
+    let state = withRelationship(lowPath(), relationshipAt.accepted);
     expect(canConfessSuccessfully(state)).toBe(true);
     state = startDate(state, confession);
     while (!state.activeDate!.frame.choices.length)
