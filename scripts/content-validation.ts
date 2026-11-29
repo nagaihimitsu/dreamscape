@@ -6,7 +6,7 @@ import {
   validateLearningTopic,
 } from "./ink-validation";
 import { unique, withContext } from "./content-validation-utils";
-import { withGameForms } from "./game-forms";
+import { journeyPartForms, withGameForms } from "./game-forms";
 import { validateStoryCached, type StoryValidationCache } from "./story-validation-cache";
 import { requireServedFile, servedFile } from "./public-assets";
 import path from "node:path";
@@ -1823,6 +1823,13 @@ export function validateContent(sources: ContentSources,
   }
   expressionValidator.finish();
   reactionValidator.finish();
+  // The journeys' parts and the cities' files as the game reads them (game-forms.ts journeyPartForms).
+  const partForms = journeyPartForms({
+    quizzes,
+    albumImages: withPhotoSpots(albumImages, sources.storyFiles.map(({ id, source }) => ({ id, source })), generatedScenes.scenes),
+    sns: { schemaVersion: 1 as const, posts: sns.posts, images: sns.images, photoWith: sns.photoWith },
+    cities: travels,
+  });
   return {
     stories,
     /** Every scene's cond("…") texts and their JSON conditions (src/domain/scene-conditions.ts reads them). */
@@ -1834,7 +1841,9 @@ export function validateContent(sources: ContentSources,
     destinations,
     effects,
     battles,
-    quizzes,
+    quizzes: partForms.quizzes,
+    /** Each city's files as the game reads them (generated/content/cities, travel settings and its journey's part). */
+    cityForms: partForms.cities,
     /** Every journey's tours (generated/tours.json; tour design stage 2a). */
     tours: tourFiles.map((item) => item.tour),
     battleScenarios,
@@ -1847,11 +1856,11 @@ export function validateContent(sources: ContentSources,
      * The album's illustrations of every journey (generated/album-images.json; src/content/album-images.ts), with the city and
      * caption of the line that takes each (旅の記録's 「写真」 after the journey, 2026-11-20).
      */
-    albumImages: withPhotoSpots(albumImages, sources.storyFiles.map(({ id, source }) => ({ id, source })), generatedScenes.scenes),
+    albumImages: partForms.albumImages,
     /** 旅の図鑑's terms of every journey with their journeys (generated/glossary.json; src/content/glossary.ts). */
     glossaryTerms,
     /** The SNS of every journey (generated/sns.json; src/content/sns.ts). */
-    sns: { schemaVersion: 1 as const, posts: sns.posts, images: sns.images, photoWith: sns.photoWith },
+    sns: partForms.sns,
     /** The mini-games' pictures of every layer (generated/minigame-art.json; src/minigames/art.ts). */
     miniGameArt,
     /** Where the stories use the mini-games (generated/minigame-uses.json; src/minigames/uses.ts): the tests and Debug's room read it. */

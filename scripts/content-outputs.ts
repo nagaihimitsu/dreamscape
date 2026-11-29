@@ -13,7 +13,7 @@ import { tourCatalogSchema } from "../src/content/tour-schemas";
 import { glossaryListSchema } from "../src/content/glossary";
 import { miniGameArtListSchema } from "../src/minigames/art";
 import { sceneConditionsSchema } from "../src/content/condition-schemas";
-import { gameForm } from "./game-forms";
+import { gameForm, type CityForm } from "./game-forms";
 import { journeyFilesShip, type Journey } from "../src/content/journey-catalog";
 
 // The outputs of content:build, written after the content was validated:
@@ -66,7 +66,9 @@ export function writeContentOutputs(
     catalogOverrides?: Partial<Record<CatalogKind, unknown>>;
     sceneConditions?: { conditions: Record<string, unknown>; stories: Record<string, string[]> };
     scenes?: { scenes: unknown[] }; albumImages?: readonly unknown[]; sns?: unknown; glossaryTerms?: readonly unknown[]; miniGameArt?: readonly unknown[]; miniGameUses?: readonly unknown[]; soundVolumes?: Readonly<Record<string, number>>;
-    music?: unknown; ambience?: unknown; audioLayers?: unknown; sceneAudio?: unknown },
+    music?: unknown; ambience?: unknown; audioLayers?: unknown; sceneAudio?: unknown;
+    /** Each city's files as the game reads them (game-forms.ts journeyPartForms; absent: as the sources give them). */
+    cityForms?: Readonly<Record<string, CityForm>> },
   derivedFiles: ReadonlyMap<string, string> = new Map(),
 ): void {
   const directory = path.join(root, GENERATED_DIRECTORY);
@@ -80,7 +82,8 @@ export function writeContentOutputs(
   writeFileSync(path.join(directory, "stories.json"), `${JSON.stringify(validated.stories, null, 2)}\n`);
   // The game reads the stories, quizzes, city travel, quiz translations, album images and SNS per journey (src/content/index.ts,
   // loadJourneyContent): the other files keep every journey together for the tools and the tests.
-  writeJourneyParts(root, journeyParts(sources, validated.stories, validated.quizzes, { albumImages: validated.albumImages, sns: validated.sns }));
+  writeJourneyParts(root, journeyParts(sources, validated.stories, validated.quizzes, { albumImages: validated.albumImages, sns: validated.sns,
+    cityForms: validated.cityForms, translations: validated.catalogOverrides?.["learning/translations.json"] }));
   // The scenes' cond("…") texts and their conditions (scripts/scene-conditions.ts; read by src/domain/scene-conditions.ts).
   writeFileSync(path.join(directory, "scene-conditions.json"),
     `${JSON.stringify(gameForm(sceneConditionsSchema, validated.sceneConditions ?? { conditions: {}, stories: {} }, "scene-conditions.json"), null, 2)}\n`);
@@ -111,7 +114,7 @@ export function writeContentOutputs(
   writeFileSync(path.join(root, SCENE_AUDIO_FILE), `${JSON.stringify(validated.sceneAudio ?? { schemaVersion: 1, stories: {} }, null, 2)}\n`);
   // The game imports the validated, merged catalogs only from this mirror.
   // The catalogs the game reads at its start come in their schemas' form (content-validation.ts, game-forms.ts).
-  writeContentMirror(sources, mirrorDirectory(root), validated.catalogOverrides);
+  writeContentMirror(sources, mirrorDirectory(root), validated.catalogOverrides, validated.cityForms);
   // Vite serves and builds the game's images from this folder (publicDir in vite.config.ts).
   assemblePublicDirectory(new Map([...sources.publicFiles, ...derivedFiles]), generatedPublicDirectory(root));
   // Which journey each served file belongs to (the production build sorts its files by it for 「オフラインで遊ぶ」), and
@@ -194,7 +197,7 @@ export const SHARED_PART_FILE = `${GENERATED_DIRECTORY}/shared-part.json`;
 export function journeyParts(
   sources: Pick<ContentSources, "layers" | "storyFiles" | "quizFiles" | "cities"> & Partial<Pick<ContentSources, "catalogs">>,
   stories: Readonly<Record<string, string>>, quizzes: Readonly<Record<string, unknown>>,
-  extras: { albumImages?: readonly unknown[]; sns?: unknown } = {},
+  extras: { albumImages?: readonly unknown[]; sns?: unknown; cityForms?: Readonly<Record<string, CityForm>>; translations?: unknown } = {},
 ): { shared: JourneyPart; journeys: JourneyPart[] } {
   const part = (journeyId: string, marker = `${JOURNEY_PART_MARKER}${journeyId}`): JourneyPart =>
     ({ marker, journeyId, stories: {}, quizzes: {}, travel: {}, translations: {}, albumImages: [], sns: { posts: [], images: [], photoWith: {} } });
@@ -206,13 +209,13 @@ export function journeyParts(
   const quizLayer = new Map(sources.quizFiles.filter((quiz) => !quiz.example)
     .map((quiz) => [(quiz.data as { id?: unknown } | null)?.id, quiz.layer] as const));
   for (const [id, quiz] of Object.entries(quizzes)) of(quizLayer.get(id) ?? "core").quizzes[id] = quiz;
-  for (const city of sources.cities) of(city.layer).travel[city.id] = city.travel;
+  for (const city of sources.cities) of(city.layer).travel[city.id] = extras.cityForms?.[city.id]?.travel ?? city.travel;
   // A translation goes with the layer of the file that gives it (the merged catalog's provenance).
   const translations = sources.catalogs?.["learning/translations.json"];
   const translationFiles = translations?.provenance.keys.questions ?? {};
   const layerOfFile = (file: string) => sources.layers.find((layer) => layer.type === "journey" &&
     path.resolve(file).startsWith(`${path.resolve(layer.directory)}${path.sep}`))?.id ?? "core";
-  for (const [key, entry] of Object.entries((translations?.value as { questions?: Record<string, unknown> } | undefined)?.questions ?? {}))
+  for (const [key, entry] of Object.entries(((extras.translations ?? translations?.value) as { questions?: Record<string, unknown> } | undefined)?.questions ?? {}))
     of(translationFiles[key] ? layerOfFile(translationFiles[key]) : "core").translations[key] = entry;
   // The album images and the SNS carry their journey.
   const journeyOf = (item: unknown) => of(String((item as { journeyId?: unknown }).journeyId ?? "core"));
@@ -245,16 +248,18 @@ function writeJourneyParts(root: string, parts: ReturnType<typeof journeyParts>)
  * the validation derived (the encounters' head tags). Files are written in
  * place, unchanged files are left untouched and files no longer produced are removed.
  */
-export function writeContentMirror(sources: ContentSources, directory: string, overrides: Partial<Record<CatalogKind, unknown>> = {}): void {
+export function writeContentMirror(sources: ContentSources, directory: string, overrides: Partial<Record<CatalogKind, unknown>> = {},
+  cityForms: Readonly<Record<string, CityForm>> = {}): void {
   const outputs = new Map<string, Buffer>();
   for (const [kind, merged] of Object.entries(sources.catalogs) as [CatalogKind, MergedCatalog][])
     outputs.set(kind, Buffer.from(`${JSON.stringify(merged.value, null, 2)}\n`));
   for (const [kind, value] of Object.entries(overrides))
     outputs.set(kind, Buffer.from(`${JSON.stringify(value, null, 2)}\n`));
   for (const city of sources.cities) {
-    outputs.set(`cities/${city.id}.json`, city.bytes.city);
+    const form = cityForms[city.id];
+    outputs.set(`cities/${city.id}.json`, form ? Buffer.from(`${JSON.stringify(form.city, null, 2)}\n`) : city.bytes.city);
     outputs.set(`travel/${city.id}.json`, city.bytes.travel);
-    outputs.set(`travel/${city.id}-settings.json`, city.bytes.settings);
+    outputs.set(`travel/${city.id}-settings.json`, form ? Buffer.from(`${JSON.stringify(form.settings, null, 2)}\n`) : city.bytes.settings);
   }
   const existing = existsSync(directory) ? listFiles(directory) : [];
   for (const relative of existing)
