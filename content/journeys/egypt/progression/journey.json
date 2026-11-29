@@ -45,9 +45,9 @@
       "requiredEpisodeIds": [],
       "battleId": "eg_cairo_main_citadel_battle",
       "titleJa": "一日に二度だけ正しい時計",
-      "descriptionJa": "（仮）シナリオの担当が書き直す。",
-      "clearTitleJa": "一日に二度だけ正しい時計",
-      "clearDescriptionJa": "（仮）シナリオの担当が書き直す。"
+      "descriptionJa": "シタデルの時計塔の下で、時計屋の老人に時刻を聞かれる。",
+      "clearTitleJa": "目覚まし時計から始まった店",
+      "clearDescriptionJa": "百年続いた店は、五十二年の店だった。サイードは置き時計を孫娘に譲ると決めた。本当の話を孫娘にするかどうかは、まだ時計に聞いている。"
     },
     {
       "id": "eg_cairo_main_islamic_cairo",
@@ -57,9 +57,9 @@
       "requiredEpisodeIds": [],
       "battleId": "eg_cairo_main_islamic_cairo_battle",
       "titleJa": "スープの門",
-      "descriptionJa": "（仮）シナリオの担当が書き直す。",
-      "clearTitleJa": "スープの門",
-      "clearDescriptionJa": "（仮）シナリオの担当が書き直す。"
+      "descriptionJa": "アズハル・モスクの門の前で、学生の電話の向こうの祖母に、門の名前を話す。",
+      "clearTitleJa": "教わっていた電話",
+      "clearDescriptionJa": "孫に教わるはずの祖母は、門の話を孫よりよく知っていた。「今日はよく話したね」。電話は、それだけで切れた。"
     },
     {
       "id": "eg_cairo_main_khan_el_khalili",
@@ -69,9 +69,9 @@
       "requiredEpisodeIds": [],
       "battleId": "eg_cairo_main_khan_el_khalili_battle",
       "titleJa": "値切らない客は、話をしない客だ",
-      "descriptionJa": "（仮）シナリオの担当が書き直す。",
-      "clearTitleJa": "値切らない客は、話をしない客だ",
-      "clearDescriptionJa": "（仮）シナリオの担当が書き直す。"
+      "descriptionJa": "ハーン・ハリーリの香油の店で、主人に値切れと言われる。",
+      "clearTitleJa": "名前を言わない香り",
+      "clearDescriptionJa": "手首に三つの香りを付けられて、{heroine_name}は名前を知らない一つを、自分の鼻で選んだ。マフムードは、買っても断っても、それは会話だと言った。"
     },
     {
       "id": "eg_cairo_main_coptic_cairo",

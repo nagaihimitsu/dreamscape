@@ -43,24 +43,25 @@
     {
       "id": "eg_cairo_main_citadel_battle",
       "titleJa": "一日に二度だけ正しい時計",
-      "descriptionJa": "（仮）シナリオの担当が書き直す。",
+      "descriptionJa": "シタデルの中庭の時計塔の下で、懐中時計を持った老人に時刻を聞かれる。老人は、動かない大きな針に自分の時計を合わせた。",
       "landmarkId": "cairo_citadel",
       "enemyNameJa": "サイード",
-      "enemyTitleJa": "（仮）クイズの相手",
-      "enemyDescriptionJa": "（仮）シナリオの担当が書き直す。",
+      "enemyTitleJa": "店を閉める時計屋",
+      "enemyDescriptionJa": "城の坂の下で時計屋をしてきた老人。最後の置き時計を、毎日ねじを巻く人に譲りたいと言う。店の歴史を、少しばかり長く語ってきた。",
       "storyId": "places/eg_cairo_citadel.eg_cairo_main_citadel_battle",
       "quizId": "eg_cairo_main_citadel_quiz",
       "backgroundId": "eg_bg_cairo_citadel",
-      "portrait": "abstract"
+      "portrait": "abstract",
+      "enemyQuoteJa": "「止まった時計は、一日に二度だけ正しい」"
     },
     {
       "id": "eg_cairo_main_islamic_cairo_battle",
       "titleJa": "スープの門",
-      "descriptionJa": "（仮）シナリオの担当が書き直す。",
+      "descriptionJa": "アズハル・モスクの門の前で、村の祖母と電話で話す学生に頼まれる。外国の人に、この門がどう見えるか聞いてほしい、と。",
       "landmarkId": "cairo_islamic_cairo",
       "enemyNameJa": "アマル",
-      "enemyTitleJa": "（仮）クイズの相手",
-      "enemyDescriptionJa": "（仮）シナリオの担当が書き直す。",
+      "enemyTitleJa": "毎晩、祖母に電話する学生",
+      "enemyDescriptionJa": "地方の村からアズハル大学に来た学生。外の人には硬い丁寧語で、電話の祖母にはやわらかい声で話す。毎晩、カイロの話を一つずつ祖母に聞かせている。",
       "storyId": "places/eg_cairo_islamic_cairo.eg_cairo_main_islamic_cairo_battle",
       "quizId": "eg_cairo_main_islamic_cairo_quiz",
       "backgroundId": "eg_bg_cairo_islamic_cairo",
@@ -69,15 +70,16 @@
     {
       "id": "eg_cairo_main_khan_el_khalili_battle",
       "titleJa": "値切らない客は、話をしない客だ",
-      "descriptionJa": "（仮）シナリオの担当が書き直す。",
+      "descriptionJa": "ハーン・ハリーリの路地で、香油の店の主人に、頼んでもいないのに手首へ香油を付けられる。言い値で買おうとすると、つまらないと言われる。",
       "landmarkId": "cairo_khan_el_khalili",
       "enemyNameJa": "マフムード",
-      "enemyTitleJa": "（仮）クイズの相手",
-      "enemyDescriptionJa": "（仮）シナリオの担当が書き直す。",
+      "enemyTitleJa": "値切られたい香油の店の主人",
+      "enemyDescriptionJa": "四十年、市場で香油の店をしている。値切ってくる客とだけ話す、と言う。頼まれなくても、通りがかりの手首に香りを付ける。",
       "storyId": "places/eg_cairo_khan_el_khalili.eg_cairo_main_khan_el_khalili_battle",
       "quizId": "eg_cairo_main_khan_el_khalili_quiz",
       "backgroundId": "eg_bg_cairo_khan_el_khalili",
-      "portrait": "abstract"
+      "portrait": "abstract",
+      "enemyQuoteJa": "「値切らない客は、話をしない客だ」"
     },
     {
       "id": "eg_cairo_main_coptic_cairo_battle",
