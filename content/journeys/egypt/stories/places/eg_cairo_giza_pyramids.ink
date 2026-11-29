@@ -43,9 +43,9 @@ INCLUDE modules.ink
 # emotion: surprised
 ……あ。あの無線の声
 # speaker: enemy
-上司のファトヒです。わたしの案内が会社で使えるか、今日は見に来ています
+……来てくれたんですね。上司のファトヒです。わたしの案内が会社で使えるか、今日は見に来ています
 # speaker: enemy
-……来てくれたんですね。何分かは、分かりません。今日は、案内書にないことを言うので
+何分かは、分かりません。今日は、案内書にないことを言うので
 # speaker: eg_fathi
 使えなければ、三分版に戻すだけだ
 # speaker: narrator
@@ -73,10 +73,12 @@ INCLUDE modules.ink
     # speaker: enemy
     南側の穴から。1954年に。……王の船も、石も、ここへは川を来ました
 }
-# speaker: narrator
-{heroine_name}はピラミッドの肌を見上げた。白い石で覆われていたという表面は、今は段々に、でこぼこしている。
 # speaker: enemy
-外側の白い石は、後の時代に剥がされました。カイロの建物に使うために運ばれた、と伝えられています
+このピラミッドも、もとは外側を白い石で覆われていました
+# speaker: enemy
+後の時代に剥がされて、カイロの建物に使うために運ばれた、と伝えられています
+# speaker: narrator
+{heroine_name}はピラミッドの肌を見上げた。今は、石の段が、でこぼこと積み重なって見える。
 { cond("episode eg_cairo_main_islamic_cairo"):
     # speaker: heroine
     スルタン・ハサンのモスク、見てきました。あれも、ここの石……？
@@ -154,7 +156,7 @@ INCLUDE modules.ink
     ナポレオンが来る六十年ほど前の絵で、もう鼻はありません。顔には、のみを打ち込んだ跡がある
 - else:
     # speaker: enemy
-    大砲でも地震でもないんです。ナポレオンより前の絵で、もう鼻はない。のみの跡が、顔に残っています
+    地震でも、パリへの持ち出しでもないんです。ナポレオンより前の絵で、もう鼻はない。のみの跡が、顔に残っています
 }
 # speaker: eg_fathi
 ……その話、三分版に入れたら、何秒だ
@@ -313,7 +315,7 @@ INCLUDE modules.ink
 # emotion: serious
 続き、書いてもいい？
 # speaker: narrator
-彼女は石板と同じ向きに絵はがきを持ち、余白にペンを当てた。一行書いて、止まって、また書く。
+うなずくと、彼女は石板と同じ向きに絵はがきを持ち、余白にペンを当てた。一行書いて、止まって、また書く。
 * [「何を書いてるの？」と聞く # option: ask_what]
     # rel: spark +1
     # speaker: heroine
@@ -451,7 +453,7 @@ INCLUDE modules.ink
 # letter: card
 砂は、自分で払う。
 # speaker: heroine
-これが、わたしの続き。……恋の言葉じゃなくて、ごめんね
+これが、わたしの続き。……恋の言葉じゃ、ないけど
 # speaker: heroine
 # emotion: serious
 あなたといる旅が好き。でも、恋人かどうかは、今のわたしには、まだ分からない

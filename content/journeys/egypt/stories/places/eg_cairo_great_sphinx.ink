@@ -75,7 +75,7 @@ INCLUDE modules.ink
 以上が、この場所の三分です。では、次はバスで——
 # speaker: heroine
 # emotion: surprised
-あの、すみません。後半には、何て書いてあったんですか
+あの、すみません。割れた後半には、何て書いてあったか、分かってるんですか
 # speaker: narrator
 団体の何人かが振り返った。ガイドの女性の口が、次の言葉の形のまま止まる。
 # speaker: eg_dalia
@@ -205,7 +205,9 @@ INCLUDE modules.ink
 # speaker: enemy
 ……また台地に来ることがあったら、宿に伝言を残してもいいですか。今度は、三分じゃない案内をしてみたいので
 # speaker: narrator
-ダリアは宿の名前を手の甲に書きとめて、団体の後を走っていった。腰の無線機が、また鳴っていた。
+{heroine_name}が宿の名前を言うと、ダリアはそれを手の甲に書きとめた。
+# speaker: narrator
+それから団体の後を走っていった。腰の無線機が、また鳴っていた。
 -> END
 
 // ───── 寄り道（本筋の後、+1）。台地の下の町のパピルスの店。設計 6章 eg_cairo_sphinx_papyrus。出典は scenes/catalog.json（文化 S52・S55）。
@@ -315,9 +317,9 @@ INCLUDE modules.ink
     # rel: trust +1
     # speaker: heroine
     # emotion: shy
-    わたし？ ……書いてもらいたい。わたしの分は、わたしが頼むね
+    わたし？ ……書いてもらいたい。頼むのは、わたしからね
     # speaker: heroine
-    シャイマーさん、二人分、お願いします
+    シャイマーさん。二人の名前、一つずつ、お願いします
     -> written
 * [「今日は、見せてもらうだけにしよう」 # option: no_cartouche]
     # speaker: heroine
