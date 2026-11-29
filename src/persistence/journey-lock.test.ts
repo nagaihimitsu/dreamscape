@@ -183,12 +183,10 @@ describe("journey lock", () => {
     expect(view.statuses).toEqual(["unsupported"]);
   });
 
-  it("asks only for views that edit the slot: not Debug, not a read-only preparation page", () => {
-    const initialState = {} as NonNullable<Parameters<typeof needsJourneyLock>[0]>["initialState"];
-    expect(needsJourneyLock({ status: "available", initialState: undefined }, false)).toBe(true);
-    expect(needsJourneyLock({ status: "preparing", initialState }, false)).toBe(true);
-    expect(needsJourneyLock({ status: "preparing", initialState: undefined }, false)).toBe(false);
-    expect(needsJourneyLock({ status: "available", initialState: undefined }, true)).toBe(false);
+  it("asks only for views that edit the slot: not Debug, not a preparing journey's page", () => {
+    expect(needsJourneyLock({ status: "available" }, false)).toBe(true);
+    expect(needsJourneyLock({ status: "preparing" }, false)).toBe(false);
+    expect(needsJourneyLock({ status: "available" }, true)).toBe(false);
     // An unknown journey still edits a slot.
     expect(needsJourneyLock(undefined, false)).toBe(true);
   });

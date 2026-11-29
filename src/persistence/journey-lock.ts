@@ -42,9 +42,9 @@ export function slotLockName(physicalSaveKey: string): string {
 }
 
 /** Views that edit the journey's slot hold its lock. Debug storage is isolated and a
- * read-only preparation page has no save to edit, so neither needs it. */
-export function needsJourneyLock(journey: Pick<Journey, "status" | "initialState"> | undefined, debug: boolean): boolean {
-  return !debug && !(journey?.status === "preparing" && !journey.initialState);
+ * preparing journey only says it is not out yet (nothing to save), so neither needs it. */
+export function needsJourneyLock(journey: Pick<Journey, "status"> | undefined, debug: boolean): boolean {
+  return !debug && journey?.status !== "preparing";
 }
 
 /**
