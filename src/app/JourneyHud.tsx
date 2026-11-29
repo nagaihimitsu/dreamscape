@@ -223,7 +223,8 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, scenePlaceJa,
   const placeJa = hudPlaceName(placeDisplayName(game, place), { legJa: tourLegUnderway(game)?.labelJa, backdrop, sceneJa: scenePlaceJa },
     backdrop?.placeId ? mapCities() : []);
   return (
-    <div className="journey-hud" data-testid="journey-bar" data-view={view} ref={measured} onMouseDown={keepFocusOffControls}>
+    // A landmark of its own (2026-11-29, an axe check: the place and the held items lay outside every landmark).
+    <section className="journey-hud" aria-label="旅の状況" data-testid="journey-bar" data-view={view} ref={measured} onMouseDown={keepFocusOffControls}>
       <div className="hud-status">
         {/* A new place shows its plate again in a talk, where it fades after a while (journey-hud.css). Words only, no
             marks before them (2026-11-25 user decision: the header as blended as it can be). */}
@@ -265,7 +266,7 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, scenePlaceJa,
       {itemFlight && <ItemShowFlight key={itemFlight.key} itemId={itemFlight.itemId} toBag={itemFlight.held && keysShown} />}
       {photoFlight && <PhotoShowFlight key={`photo-${photoFlight.key}`} flight={photoFlight} toRecords={view !== "quiet"} />}
       {itemOutFlight && <ItemOutFlight key={`out-${itemOutFlight.key}`} itemId={itemOutFlight.itemId} toBag={itemOutFlight.held && keysShown} />}
-    </div>
+    </section>
   );
 }
 
