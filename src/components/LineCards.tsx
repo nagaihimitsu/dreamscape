@@ -48,6 +48,17 @@ const shownOf = (cards: readonly LineCard[]) => cards.flatMap((card) => {
   return content ? [{ card, content }] : [];
 }).slice(0, LINE_CARDS_SHOWN);
 
+/**
+ * What may stand large under the window, in turn (2026-11-29 user decision: a flick brings up what waits at the lower
+ * right, a name met before too): the line's cards, then the terms and words it names again (`mention`; not while 高速送り
+ * runs). Without a card, nothing stands large: the names met before stay tabs, so the line reads on undisturbed.
+ */
+function turnItems(cards: readonly LineCard[], mentions: readonly LineCard[], fast: boolean) {
+  const shown = shownOf(cards).map((item) => ({ ...item, mention: false }));
+  if (!shown.length) return [];
+  return [...shown, ...(fast ? [] : shownOf(mentions)).map((item) => ({ ...item, mention: true }))];
+}
+
 /** How long a line's first card stays large before the second takes its place (its words read at about 11 a second). */
 export function cardReadingMs(card: LineCard | undefined): number {
   const content = card && cardContent(card);
@@ -79,18 +90,21 @@ const useCompact = () => useMedia(LINE_CARDS_COMPACT_QUERY);
  * most; its whole entry opens on a press); a word's script, its reading and its meaning. A mark tells which (a lens for
  * 旅の図鑑, a book for 旅のことば; their names for readers). A button: a press opens the entry larger (`onOpen`), the line
  * waiting under it; a press elsewhere reads on. Put in the window (its last child, `.vn-window` or the battle's
- * `.battle-window`), it hangs under it. With two, a flick sideways on the card (TOUCH.flickPx, more sideways than up or
- * down; 2026-11-29 user decision) turns to the other one, which comes in from the side the finger went to, and the turn by
- * the reading time stops for that line (GameApp); the flick opens nothing. Two small dots in its upper right corner say
- * which of the two shows. A status region, always there, so readers hear each card as it comes; on a screen too low for a card
+ * `.battle-window`), it hangs under it. A flick sideways on the card (TOUCH.flickPx, more sideways than up or down;
+ * 2026-11-29 user decisions) turns to the next of the line's items (turnItems: its cards, then the names met before that
+ * wait at the lower right; to the left the next, to the right the one before), which comes in from the side the finger
+ * went to, and the turn by the reading time stops for that line (GameApp); the flick opens nothing. Small dots in its
+ * upper right corner, one an item, say which shows. A status region, always there, so readers hear each card as it comes; on a screen too low for a card
  * (LINE_CARDS_COMPACT_QUERY) they hear its name there, and the cards are tabs.
  */
 export function LineCards() {
-  const { cards, current, onOpen, onTurn } = useContext(LineCardsContext);
+  const { cards, mentions, current, onOpen, onTurn } = useContext(LineCardsContext);
   const compact = useCompact();
+  const fast = useSceneFastForward();
   const shown = shownOf(cards);
-  const at = Math.min(current, shown.length - 1);
-  const large = compact ? undefined : shown[at];
+  const items = turnItems(cards, mentions, fast);
+  const at = Math.min(current, items.length - 1);
+  const large = compact ? undefined : items[at];
   // Where the finger went down on the card, and when a flick last turned it (its click opens nothing).
   const press = useRef<{ x: number; y: number } | null>(null);
   const flickedAt = useRef(0);
@@ -101,13 +115,13 @@ export function LineCards() {
   const up = (event: PointerEvent) => {
     const start = press.current;
     press.current = null;
-    if (!start || shown.length < 2) return;
+    if (!start || items.length < 2) return;
     const dx = event.clientX - start.x;
     const dy = event.clientY - start.y;
     if (Math.abs(dx) < TOUCH.flickPx || Math.abs(dx) <= Math.abs(dy)) return;
     flickedAt.current = performance.now();
     setFrom(dx < 0 ? "right" : "left");
-    onTurn?.(at === 0 ? 1 : 0);
+    onTurn?.((at + (dx < 0 ? 1 : items.length - 1)) % items.length);
   };
   const open = () => {
     if (performance.now() - flickedAt.current < TOUCH.guardMs || !large) return;
@@ -130,8 +144,8 @@ export function LineCards() {
           </span>
           <span className="line-card-line">{large.content.line}</span>
         </span>
-        {shown.length > 1 && <span className="line-card-dots" aria-hidden="true">
-          {shown.map((item, index) => <span key={`${item.card.kind}-${item.card.id}`} data-on={index === at || undefined} />)}
+        {items.length > 1 && <span className="line-card-dots" aria-hidden="true">
+          {items.map((item, index) => <span key={`${item.card.kind}-${item.card.id}`} data-on={index === at || undefined} />)}
         </span>}
       </button>}
     </div>
@@ -140,9 +154,10 @@ export function LineCards() {
 
 /**
  * The line's tabs at the scene's lower right, beside the talk's controls (2026-11-28 user decision): one line each, the
- * mark and the name, at most two (one on a 320-px phone). First a card not shown large (the second waiting its turn,
- * then the first folded away; every card on a screen too low for one, the one in its turn first), then the terms met and words learned before that the line names again
- * (not while 高速送り runs). Each is a button that opens the entry larger. Rendered with the talk's controls
+ * mark and the name, at most two (one on a 320-px phone): the line's items not shown large (turnItems; the second card
+ * waiting its turn, the first folded away, the names met before), in their turn's order from the one shown; on a screen
+ * too low for a card, every card (the one in its turn first) and then the names met before; without a card, the names
+ * met before (not while 高速送り runs). Each is a button that opens the entry larger. Rendered with the talk's controls
  * (DialogueControls), and hidden with them.
  */
 export function LineTabs({ hidden = false }: { hidden?: boolean }) {
@@ -151,18 +166,23 @@ export function LineTabs({ hidden = false }: { hidden?: boolean }) {
   const oneTab = useMedia(ONE_TAB_QUERY);
   const fast = useSceneFastForward();
   const shown = shownOf(cards);
-  const at = Math.min(current, shown.length - 1);
-  // Shown large, the card in its turn has no tab; on a screen too low for cards, the card in its turn comes first.
-  const cardTabs = compact ? [...shown.slice(at), ...shown.slice(0, at)] : shown.filter((_, index) => index !== at);
-  const tabs = [
-    ...cardTabs.map((tab) => ({ ...tab, folded: !compact })),
-    ...(fast ? [] : shownOf(mentions)).map((tab) => ({ ...tab, folded: false })),
-  ].slice(0, oneTab ? 1 : LINE_CARDS_SHOWN);
+  const named = fast ? [] : shownOf(mentions);
+  const items = turnItems(cards, mentions, fast);
+  const at = Math.min(current, items.length - 1);
+  // Shown large, the item in its turn has no tab; the others follow it in their turn's order. On a screen too low for
+  // cards, the card in its turn comes first.
+  const turned = [...items.slice(at + 1), ...items.slice(0, at)];
+  const tabs = (compact
+    ? [...[...shown.slice(Math.min(current, shown.length - 1)), ...shown.slice(0, Math.min(current, shown.length - 1))]
+      .map((tab) => ({ ...tab, folded: false })), ...named.map((tab) => ({ ...tab, folded: false }))]
+    : items.length ? turned.map((tab) => ({ ...tab, folded: !tab.mention })) : named.map((tab) => ({ ...tab, folded: false })))
+    .slice(0, oneTab ? 1 : LINE_CARDS_SHOWN);
   if (!tabs.length) return null;
+  const mentionIds = new Set(named.map((item) => `${item.card.kind}-${item.card.id}`));
   return <div className="line-tabs" data-testid="line-tabs" inert={hidden || undefined} aria-hidden={hidden || undefined}>
     {tabs.map(({ card, content, folded }) => (
       <button key={`${card.kind}-${card.id}`} type="button" className="line-tab" data-kind={card.kind} data-folded={folded || undefined}
-        data-testid={folded ? "line-card-tab" : "line-mention"} aria-label={`${content.mark}：${content.name}`} onClick={() => onOpen?.(card)}>
+        data-testid={folded ? "line-card-tab" : mentionIds.has(`${card.kind}-${card.id}`) ? "line-mention" : "line-card-tab"} aria-label={`${content.mark}：${content.name}`} onClick={() => onOpen?.(card)}>
         <Icon name={content.icon} />
         <span className="line-tab-name">{content.name}</span>
       </button>
