@@ -46,12 +46,11 @@ function play(state: GameState, selections = [0, 0]): GameState {
   return finishDate(state, state.revision);
 }
 
-describe("AP and date rules", () => {
+describe("date rules", () => {
   it("creates configured defaults, trims names and rejects blank/long names", () => {
     expect(createGame()).toMatchObject({
       playerName: balance.defaultPlayerName,
       heroineName: balance.defaultHeroineName,
-      ap: 0,
     });
     expect(createGame("  旅人  ", "しずく")).toMatchObject({
       playerName: "旅人",
@@ -93,34 +92,24 @@ describe("AP and date rules", () => {
     expect(setNames(read, "大地", "あゆみ", "Daichi")).toBe(read);
     expect(validateGameState(JSON.parse(JSON.stringify(read)))).toEqual(read);
   });
-  it("refuses an episode completion without battle evidence and never repeats its rewards", () => {
+  it("refuses an episode completion without battle evidence and never repeats it", () => {
     const initial = createGame();
     const episode = episodes.find((item) => item.id === "milano_duomo_episode")!;
     expect(() => validateGameState({ ...initial, completedEpisodeIds: [episode.id] }))
       .toThrow("観光エピソードのクリア記録が一致しません。");
     const state = seedCurrentFreeTime(initial);
-    expect(state.ap).toBe(4);
     expect(state.completedEpisodeIds).toEqual([episode.id]);
-    // Loading pays nothing, and playing the finished battle again records nothing new.
+    // Loading changes nothing, and playing the finished battle again records nothing new.
     expect(validateGameState(JSON.parse(JSON.stringify(state)))).toEqual(state);
     const replay = playBattleToResult(startBattle(state, episode.battleId));
-    expect(replay.ap).toBe(state.ap);
-    expect(replay.claimedRewardIds).toEqual(state.claimedRewardIds);
     expect(replay.completedEpisodeIds).toEqual(state.completedEpisodeIds);
   });
-  it("carries unused AP after a date", () => {
-    expect(play(freshDate()).ap).toBe(4 - dates[0].apCost);
-  });
-  it("blocks locked, unknown, insufficient AP and repeated starts without mutations", () => {
+  it("blocks locked, unknown and repeated starts without mutations", () => {
     const locked = createGame();
     expect(startDate(locked, dateId)).toBe(locked);
     expect(startDate(locked, "unknown")).toBe(locked);
-    const poor = { ...seedCurrentFreeTime(locked), ap: dates[0].apCost - 1 };
-    expect(getDateAvailability(poor, dateId).available).toBe(false);
-    expect(startDate(poor, dateId)).toBe(poor);
     const started = freshDate();
     expect(startDate(started, dateId)).toBe(started);
-    expect(started.ap).toBe(2);
     expect(started.affection).toBe(0);
     expect(setNames(started, "変更", "変更")).toBe(started);
   });
@@ -135,9 +124,8 @@ describe("AP and date rules", () => {
     const finished = play(initial);
     expect(finishDate(finished, finished.revision)).toBe(finished);
   });
-  it("hides and refuses a completed normal date without consuming AP", () => {
+  it("hides and refuses a completed normal date", () => {
     const first = play(freshDate(), [0, 0]);
-    expect(first.ap).toBe(2);
     expect(isEventVisible(first, dateId)).toBe(false);
     expect(getDateAvailability(first, dateId).available).toBe(false);
     expect(startDate(first, dateId)).toBe(first);
@@ -181,7 +169,6 @@ describe("Ink choices and reload boundaries", () => {
             resolutions.push(state.activeDate!.resolvedChoices.at(-1)!);
           } else state = advanceDate(state, state.revision);
         }
-        expect(state.ap).toBe(2);
         expect(state.playedDateIds).toEqual([dateId]);
         expect(state.memories).toEqual(["sound_memory_cafe_01"]);
         expect(resolutions.map((entry) => entry.optionId)).toEqual([
@@ -230,7 +217,7 @@ describe("Ink choices and reload boundaries", () => {
     expect(() =>
       validateGameState({ ...state, completedEpisodeIds: [], travel: { ...state.travel, todayEpisodeIds: [] } }),
     ).toThrow("完了したクイズと観光エピソードの記録が一致しません。");
-    expect(() => validateGameState({ ...state, ap: -1 })).toThrow(zodIssues({ code: "too_small", path: ["ap"] }));
+    expect(() => validateGameState({ ...state, travelBudget: -1 })).toThrow(zodIssues({ code: "too_small", path: ["travelBudget"] }));
   });
 });
 

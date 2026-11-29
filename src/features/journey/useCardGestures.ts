@@ -20,7 +20,7 @@ export type CardSwipe = {
   readyAt: number;
   /** Says why it cannot depart (the live regions). */
   refuse: () => void;
-  /** The same reason in a few words, floated up over the card (「APが足りません」; photo-cards.ts refusalNoteJa). */
+  /** The same reason in a few words, floated up over the card (「今日は休館日です」; photo-cards.ts refusalNoteJa). */
   note: string;
   /** This screen stays after `go` (a wait): the card comes back at once. */
   stays?: boolean;
@@ -97,7 +97,7 @@ type Gesture = {
  * counts (a place departs, 「ホテル」 rests, 「待機」 waits and its card is back in the row at once); otherwise it
  * springs back. A drag that turns sideways, a second finger and pointercancel bring the card back. While the card
  * cannot depart (wait, rest) it follows less, comes back, and `refuse` says why while the reason under the row
- * comes into view and the reason in a few words (`note`, 「APが足りません」) floats up over the card and fades (user
+ * comes into view and the reason in a few words (`note`, 「今日は休館日です」) floats up over the card and fades (user
  * decision 2026-11-11; with reduced motion it shows still, then fades). The card never leaves its slot: a copy of it
  * floats over the screen (`.photo-card-ghost`), so neither the row's box nor the header cuts it, and nothing else moves. From a confirmed departure until this screen
  * goes (or, the move not done, the card comes back) no drag starts. Reduced motion: the card still follows the finger,

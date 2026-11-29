@@ -38,8 +38,7 @@ async function copyTransitLedger(cityId: string, rename: (placeId: string) => st
 async function addSecondCity() {
   const milan = await read(`${mi}/cities/milano.json`);
   const second = { ...milan, id: "test_city", nameJa: "試験都市", nextCityId: undefined,
-    landmarkIdsPlanned: [prefix("duomo_milano")],
-    firstClearReward: { rewardSourceId: prefix("episode_duomo_first"), ap: 1 } };
+    landmarkIdsPlanned: [prefix("duomo_milano")] };
   milan.nextCityId = second.id;
   await write(`${mi}/cities/milano.json`, milan);
   await write(`${mi}/cities/test_city.json`, second);
@@ -52,8 +51,6 @@ async function addSecondCity() {
   journey.episodes.push(...chosenEpisodes.map((episode: any) => ({ ...episode, id: prefix(episode.id),
     cityId: second.id, landmarkId: episode.landmarkId && prefix(episode.landmarkId),
     battleId: prefix(episode.battleId), requiredEpisodeIds: episode.kind === "city_finale" ? [prefix("milano_duomo_episode")] : [] })));
-  journey.rewards.push(...journey.rewards.filter((reward: any) => chosenEpisodes.some((episode: any) => episode.id === reward.episodeId))
-    .map((reward: any) => ({ ...reward, id: prefix(reward.id), episodeId: prefix(reward.episodeId) })));
   await write(`${mi}/progression/journey.json`, journey);
 
   const battles = await read(`${mi}/battles/catalog.json`);
@@ -118,8 +115,7 @@ afterEach(async () => { await rm(root, { recursive: true, force: true }); });
 describe("multi-city content build", () => {
   it("accepts a published city with an unfinished registered successor", async () => {
     const milano = await read(`${mi}/cities/milano.json`);
-    const successor = { ...milano, id: "future_city", nameJa: "準備中の都市", productionStatus: "prototype",
-      firstClearReward: { rewardSourceId: "future_placeholder", ap: 0 }, landmarkIdsPlanned: [] };
+    const successor = { ...milano, id: "future_city", nameJa: "準備中の都市", productionStatus: "prototype", landmarkIdsPlanned: [] };
     milano.nextCityId = successor.id;
     await write(`${mi}/cities/milano.json`, milano);
     await write(`${mi}/cities/future_city.json`, successor);
@@ -191,20 +187,10 @@ describe("multi-city content build", () => {
       'No available journey: at least one content/journeys/<journeyId>/manifest.json needs "status": "available"');
   }, 60000);
 
-  it("checks the city's actual finale reward against the journey plan", async () => {
-    const milanJourney = await read(manifest("milano"));
-    milanJourney.cityPlan = {
-      cityClearAp: 4, lodgingCost: 10, mainTourismCount: 4, dateCount: 6,
-    };
-    await write(manifest("milano"), milanJourney);
-    // Milan's Last Supper episode pays 4 AP on its first clear (chapter_milano_first_clear); its city clear pays 3 AP.
-    await expect(buildContent(root, false)).rejects.toThrow(/City clear reward does not match journey plan: milano/);
-  }, 60000);
-
   it("checks the city's lodging setting against the journey plan", async () => {
     const milanJourney = await read(manifest("milano"));
     milanJourney.cityPlan = {
-      cityClearAp: 3, lodgingCost: 0, mainTourismCount: 4, dateCount: 6,
+      lodgingCost: 0, mainTourismCount: 4, dateCount: 6,
     };
     await write(manifest("milano"), milanJourney);
     await expect(buildContent(root, false)).rejects.toThrow(/City lodging cost does not match journey plan: milano/);

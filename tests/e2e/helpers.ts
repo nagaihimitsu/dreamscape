@@ -272,7 +272,7 @@ export async function placeGuideSave(page: Page, journeyId: string): Promise<Gam
 }
 
 /**
- * placeSave with a date on screen: Milan cleared (scenario-builders' completedCity, 12 AP) and the first
+ * placeSave with a date on screen: Milan cleared (scenario-builders' completedCity) and the first
  * date that Debug lists for the journey's first city started there with the saved reaction ticket 0
  * (every reply positive), at its first line. Returns the saved state. Development server only.
  */
@@ -284,7 +284,7 @@ export async function placeDateSave(page: Page, journeyId = "milano"): Promise<G
     const { journeyStorage } = await import(/* @vite-ignore */ modules.journeyStorage);
     const cityId = builders.newJourney(journeyId, ["航", "澪"]).currentCityId;
     const date = debugTargets(cityId).date.find((target: { unavailable?: string }) => !target.unavailable);
-    const cleared = builders.withAp(builders.completedCity(cityId, { names: ["航", "澪"] }), 12);
+    const cleared = builders.completedCity(cityId, { names: ["航", "澪"] });
     return saveGame(journeyStorage(localStorage, journeyId), builders.startDateScene(cleared, date.id, builders.rollTickets.positive));
   }, { journeyId, modules: devModules });
   expect(result, `placing a date as the ${journeyId} save`).toEqual({ ok: true });

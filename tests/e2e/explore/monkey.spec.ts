@@ -10,7 +10,7 @@ import { bothStorages, devModules, expect, journeyCatalog, ops, placeSave, saveK
 // links or leaving Debug — and checks after every press:
 // - the shared error guard of helpers.ts (console errors, uncaught exceptions, missing files);
 // - the game state (the journey's save, or Debug's read-only hook) passes validateGameState
-//   with AP within 0..cap, and its revision never goes back;
+//   and its revision never goes back;
 // - something can be pressed within 5 s, unless the journey has ended (otherwise: stuck).
 // Every 40 presses the page reloads (a normal save must come back unchanged); every 200 it
 // starts again (a new journey, or another Debug scene). The Debug start points are the docs/10
@@ -63,7 +63,7 @@ function check(page: Page, source: Source): Promise<Check> {
     const { isJourneyComplete } = await import(/* @vite-ignore */ modules.cityTravel);
     try {
       const valid = validateGameState(state);
-      const error = valid.ap < 0 ? `AP out of range: ${valid.ap}` : null;
+      const error: string | null = null;
       // Where the party is (city, place, day): the coverage line counts its changes.
       const place = `${valid.currentCityId} ${valid.travel.currentPlaceId} ${valid.travel.day}`;
       return { revision: valid.revision as number, error, ended: isJourneyComplete(valid) as boolean, place };

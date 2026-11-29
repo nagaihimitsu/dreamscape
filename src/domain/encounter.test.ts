@@ -254,8 +254,6 @@ describe("travel encounters", () => {
       state = finish(untilPhase(restored(state), "outcome"));
       expect(state.activeTourism).toEqual(visitBefore);
       expect(state.occasion?.started).toEqual([WISH]);
-      expect(state.ap).toBe(finished.ap);
-      expect(state.claimedRewardIds).toEqual(finished.claimedRewardIds);
       expect(state.travelBudget).toBe(finished.travelBudget);
       expect(state.inventory).toEqual(finished.inventory);
       expect(state.encounterRewards).toEqual(finished.encounterRewards);
@@ -304,7 +302,6 @@ describe("travel encounters", () => {
   it("draws only on the first perfect quiz even after a failed attempt, and never re-awards a ticket", () => {
     let state = fortune(ready(), "A", 0);
     expect(state.encounterRewards[WISH]).toBeUndefined();
-    expect(state.claimedRewardIds).toContain("victory_galleria_first");
     state = fortune(state, "B", 0);
     expect(state.encounterRewards[WISH]).toEqual({ roll: 0, chancePercent: 25, won: true });
     expect(state.inventory[WISH_TICKET]).toBe("held");
@@ -515,7 +512,7 @@ EXTERNAL cond(text)
     expect(other.romanceStage).toBe(1);
     expect(completedDateCount(other)).toBe(0);
   });
-  it("prevents using and gifting an item from a different city without touching money or AP", () => {
+  it("prevents using and gifting an item from a different city without touching money", () => {
     let state = finish(choose(meetEncounter(ready(), CAFE, () => 0), 2));
     state = untilChoice(meetEncounter(state, GIFT, () => 0));
     const souvenir = encounters.items.find((item) => item.id === SOUVENIR)!;
@@ -530,7 +527,6 @@ EXTERNAL cond(text)
     const next = finish(chooseEncounter(state, 0, state.revision));
     expect(next.inventory[SOUVENIR]).toBe("gifted");
     expect(next.travelBudget).toBe(state.travelBudget);
-    expect(next.ap).toBe(state.ap);
   });
   it("rejects both prize and completion awards from a different city before state changes", () => {
     let cafe = choose(meetEncounter(ready(), CAFE, () => 0), 2);
@@ -555,7 +551,6 @@ EXTERNAL cond(text)
     } finally { ticket.cityId = originalTicketCity; }
     const winner = answerEncounterQuiz(quiz, "B", quiz.revision);
     expect(winner.inventory[WISH_TICKET]).toBe("held");
-    expect(winner.ap).toBe(quiz.ap);
     expect(winner.travelBudget).toBe(quiz.travelBudget);
   });
   it("does not consume an entry ticket from another city", () => {
@@ -573,7 +568,6 @@ EXTERNAL cond(text)
     const used = finish(chooseEncounter(outing, 0, outing.revision));
     expect(used.inventory[WISH_TICKET]).toBe("used");
     expect(used.travelBudget).toBe(outing.travelBudget);
-    expect(used.ap).toBe(outing.ap);
   });
   it("keeps foreign-city item history while allowing local items after city completion", () => {
     const foreign = { id: "test_roma_item", cityId: "roma", nameJa: "旅の品", descriptionJa: "別の街の品。" };
@@ -587,7 +581,6 @@ EXTERNAL cond(text)
       const gifted = finish(choose(meetEncounter(bought, GIFT, () => 0), 0));
       expect(gifted.inventory.test_roma_item).toBe("left_behind");
       expect(gifted.inventory[SOUVENIR]).toBe("gifted");
-      expect(gifted.ap).toBe(initial.ap);
       expect(gifted.travelBudget).toBe(initial.travelBudget + 2);
     } finally { encounters.items.pop(); }
   });
@@ -597,7 +590,6 @@ EXTERNAL cond(text)
     const reloaded = validateGameState(JSON.parse(JSON.stringify(started)));
     expect(reloaded.activeEncounter).toEqual(started.activeEncounter);
     expect(reloaded.inventory).toEqual(initial.inventory);
-    expect(reloaded.ap).toBe(initial.ap);
     expect(reloaded.travelBudget).toBe(initial.travelBudget);
     expect(advanceEncounter(reloaded, reloaded.revision)).not.toBe(reloaded);
 

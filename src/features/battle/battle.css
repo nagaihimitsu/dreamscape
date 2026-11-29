@@ -333,7 +333,7 @@
 }
 
 /* A result (2026-11-25 user decision: part of the place, not a sheet laid over it). The stage gives its room to the
-   place's picture; the outcome and the score stand over it in light words; the rest (the AP, the trip's milestone,
+   place's picture; the outcome and the score stand over it in light words; the rest (the trip's milestone,
    what to do next) is a glass card at the foot (styles.css's glass surfaces). Its choices sit at the card's bottom in
    thumb reach (2026-11-14, the phone UI audit: they floated mid-card) under the part that scrolls when the result is
    long (an open breakdown, enlarged text); if even that leaves too little, the whole result scrolls. */
@@ -435,8 +435,8 @@
   display: grid;
   flex: none;
   gap: var(--ds-space-2);
-  padding-top: var(--ds-space-4);
 }
+.battle-result-body + .battle-result-foot { padding-top: var(--ds-space-4); }
 .battle-result-actions {
   display: grid;
   gap: var(--ds-space-2);
@@ -447,27 +447,19 @@
   line-height: var(--ds-leading-body);
 }
 .battle-result-actions .secondary { margin-top: 0; }
-/* The result comes in: the outcome and the score rise into place, the card follows, then the AP earned pops (nothing
-   pressable moves; its buttons show at once). */
+/* The result comes in: the outcome and the score rise into place, the card follows (nothing pressable moves; its
+   buttons show at once). */
 .battle-result-heading { animation: ds-rise-in var(--motion-short) var(--ease-out); }
 .battle-result .outcome { animation: battle-result-word var(--motion-slow) var(--ease-out) backwards; }
 /* The card only rises (its opacity stays whole, so its glass blurs the place from the first frame). */
 .battle-result-card { animation: ds-rise-in var(--motion-short) var(--ease-out); }
-.battle-result .reward-total dd {
-  transform-origin: 0 50%;
-  animation: battle-reward-pop var(--motion-short) var(--ease-out) var(--motion-short) backwards;
-}
 /* The word opens out from close letters, as a title card does. */
 @keyframes battle-result-word {
   from { opacity: 0; letter-spacing: -0.02em; }
 }
-@keyframes battle-reward-pop {
-  from { opacity: 0; transform: scale(0.7); }
-  60% { opacity: 1; transform: scale(1.08); }
-}
-.battle-screen[data-reduce-motion="true"] :is(.battle-result-heading, .battle-result .outcome, .battle-result-card, .reward-total dd) { animation: none; }
+.battle-screen[data-reduce-motion="true"] :is(.battle-result-heading, .battle-result .outcome, .battle-result-card) { animation: none; }
 @media (prefers-reduced-motion: reduce) {
-  .battle-screen :is(.battle-result-heading, .battle-result .outcome, .battle-result-card, .reward-total dd) { animation: none; }
+  .battle-screen :is(.battle-result-heading, .battle-result .outcome, .battle-result-card) { animation: none; }
 }
 
 @media (max-width: 700px) and (min-height: 501px) and (orientation: portrait) {

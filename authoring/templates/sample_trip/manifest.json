@@ -18,7 +18,6 @@
   },
   "initialBudget": 100,
   "cityPlan": {
-    "cityClearAp": 2,
     "lodgingCost": 0,
     "mainTourismCount": 1,
     "dateCount": 1

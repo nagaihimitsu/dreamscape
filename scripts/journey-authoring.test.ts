@@ -18,7 +18,7 @@ function scaffoldFixture(): JourneyScaffoldInput {
   const city = source.cities.find((item) => item.cityId === "delhi")!;
   const planned = source.plannedLandmarks.delhi;
   return {
-    eventPrefix: "uz", cityClearAp: source.cityClearAp,
+    eventPrefix: "uz",
     cities: ids.map((id) => renamed(city, id)),
     plannedLandmarks: Object.fromEntries(ids.map((id) => [id, renamed(planned, id)])),
     observations: ids.flatMap((id) => renamed(source.observations.filter((clue) => planned.includes(clue.landmarkId)), id)),
@@ -75,13 +75,8 @@ describe("journey authoring with four cities", () => {
     for (const city of requirements) {
       expect(fragments.episodes.find((episode) => episode.id === city.finale.eventId)?.requiredEpisodeIds)
         .toEqual(city.main.map((event) => event.eventId));
-      for (const main of city.main) {
-        expect(fragments.rewards.filter((reward) => reward.episodeId === main.eventId).map((reward) => [reward.trigger, reward.ap]))
-          .toEqual([["guide_read", 1], ["battle_complete", 1], ["battle_score", 1], ["episode_clear", 1]]);
-      }
     }
     expect(fragments.episodes.filter((episode) => episode.kind === "episode").every((episode) => episode.requiredEpisodeIds.length === 0)).toBe(true);
-    expect(new Set(fragments.rewards.map((reward) => reward.id)).size).toBe(fragments.rewards.length);
     // Every scene is a knot of a place file: the finale in its venue's (Delhi's registered finale place, renamed), the epilogue in the hotel's.
     expect(requirements.at(-1)?.finale).toMatchObject({ battleStoryId: "places/uz_khiva_red_fort.uz_khiva_finale_battle",
       epilogueStoryId: "places/uz_khiva_hotel_hub.uz_khiva_epilogue" });
@@ -231,7 +226,7 @@ describe("journey authoring with four cities", () => {
         return JSON.stringify(value);
       };
       // Core catalogs the release must leave alone, and one existing catalog of the journey folder.
-      const coreJourney = { schemaVersion: 1, episodes: [{ id: "milano_episode", cityId: "milano" }], storyBattles: [], rewards: [] };
+      const coreJourney = { schemaVersion: 1, episodes: [{ id: "milano_episode", cityId: "milano" }], storyBattles: [] };
       const corePresentation = { schemaVersion: 1, backgrounds: {}, memories: { shared_memory: { titleJa: "共有の思い出" } } };
       const coreTranslations = JSON.parse(readFileSync(path.join(process.cwd(), "src/content/generated/content/learning/translations.json"), "utf8"));
       const core = { "content/progression/journey.json": write("content/progression/journey.json", coreJourney),
@@ -245,7 +240,7 @@ describe("journey authoring with four cities", () => {
       const merged = { "progression/journey.json": coreJourney, "learning/translations.json": coreTranslations,
         "romance/presentation.json": { ...corePresentation, backgrounds: ownPresentation.backgrounds } };
       const quiz = loadJourneyReadiness(process.cwd(), "golden_triangle").quizzes.find((item) => item.id === "milano_main_duomo_quiz")!;
-      const fragments = { episodes: [{ id: "uz_tashkent_episode", cityId: "tashkent" }], rewards: [],
+      const fragments = { episodes: [{ id: "uz_tashkent_episode", cityId: "tashkent" }],
         battles: [{ id: "uz_tashkent_battle", quizId: quiz.id }], dates: [], landmarks: [], clues: [], finaleEvents: [],
         effects: [{ id: "uz_tashkent_effect" }], memories: { shared_memory: { titleJa: "共有の思い出" }, uz_memory: { titleJa: "タシケント" } },
       } as unknown as Parameters<typeof mergeJourneyReleaseFragments>[2];
@@ -254,7 +249,7 @@ describe("journey authoring with four cities", () => {
       // Catalogs without new entries are not created; definitions of other layers are not repeated.
       expect(Object.keys(next)).toEqual([uzbekManifest, `${layer}/cities/tashkent.json`, `${layer}/travel/tashkent.json`,
         `${layer}/progression/journey.json`, `${layer}/battles/catalog.json`, `${layer}/romance/effect_catalog.json`, `${layer}/romance/presentation.json`]);
-      expect(JSON.parse(next[`${layer}/progression/journey.json`])).toEqual({ schemaVersion: 1, episodes: fragments.episodes, storyBattles: [], rewards: [] });
+      expect(JSON.parse(next[`${layer}/progression/journey.json`])).toEqual({ schemaVersion: 1, episodes: fragments.episodes, storyBattles: [] });
       expect(JSON.parse(next[`${layer}/romance/presentation.json`])).toEqual({ ...ownPresentation, memories: { uz_memory: { titleJa: "タシケント" } } });
       const collision = { ...fragments, episodes: [{ id: "milano_episode", cityId: "tashkent" }] } as typeof fragments;
       expect(() => mergeJourneyReleaseFragments(releaseOriginal, release, collision, [quiz], undefined, { layer, merged }))
@@ -310,7 +305,7 @@ describe("journey authoring with four cities", () => {
       const merged = { "learning/translations.json": coreTranslations,
         "romance/presentation.json": { ...corePresentation, backgrounds: partial["romance/presentation.json"].backgrounds } };
       const quiz = loadJourneyReadiness(process.cwd(), "golden_triangle").quizzes.find((item) => item.id === "milano_main_duomo_quiz")!;
-      const fragments = { episodes: [{ id: "uz_tashkent_episode", cityId: "tashkent" }], rewards: [],
+      const fragments = { episodes: [{ id: "uz_tashkent_episode", cityId: "tashkent" }],
         battles: [{ id: "uz_tashkent_battle", quizId: quiz.id }], dates: [], landmarks: [], clues: [], finaleEvents: [],
         effects: [], memories: { shared_memory: { titleJa: "共有の思い出" }, uz_memory: { titleJa: "タシケント" } },
       } as unknown as Parameters<typeof mergeJourneyReleaseFragments>[2];

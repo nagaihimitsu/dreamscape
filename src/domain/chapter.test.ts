@@ -4,7 +4,6 @@ import { meets } from "./conditions";
 import {
   balance,
   episodes,
-  rewardRules,
 } from "../content";
 import { firstCorrect, playBattleToResult, readGuide as readWholeGuide } from "../dev/scenario-builders";
 import {
@@ -13,7 +12,6 @@ import {
   startBattle,
   createGame,
   startTourismBattle,
-  replayTourismGuide,
   validateGameState,
   startDate,
   advanceDate,
@@ -31,10 +29,6 @@ import {
 import { loadGame, SAVE_KEY, saveGame, type StorageLike } from "../persistence";
 
 const episode = episodes[0];
-const rule = (trigger: (typeof rewardRules)[number]["trigger"]) =>
-  rewardRules.find(
-    (item) => item.trigger === trigger && item.episodeId === episode.id,
-  )!;
 function reload(state: GameState): GameState {
   const next = validateGameState(JSON.parse(JSON.stringify(state)));
   expect(next).toEqual(state);
@@ -77,28 +71,16 @@ describe("integrated tourism, battle, and free time", () => {
       expect(getCurrentEpisode(state)).toEqual(episode);
       expect(canAccessFreeTime(state)).toBe(true);
       state = readGuide(startEpisode(state));
-      expect(state.ap).toBe(rule("guide_read").ap);
       expect(state.completedGuideIds).toEqual([episode.landmarkId]);
       expect(state.discoveredClueIds).toEqual([]);
       state = startTourismBattle(state, state.revision);
       const beforeAffection = state.affection;
       expect(meets(state, { episodesCompleted: { city: episode.cityId, atLeast: 1 } })).toBe(false);
       state = finishBattle(state, score);
-      const battleAP =
-        rule("battle_complete").ap +
-        rule("episode_clear").ap +
-        (score >= rule("battle_score").minScore! ? rule("battle_score").ap : 0);
-      expect(state.ap).toBe(rule("guide_read").ap + battleAP);
       expect(state.affection).toBe(beforeAffection);
       expect(state.completedEpisodeIds).toEqual([episode.id]);
       expect(meets(state, { episodesCompleted: { city: episode.cityId, atLeast: 1 } })).toBe(true);
       expect(state.completedCityIds).toEqual([]);
-      expect(
-        state.battleRewardReceipt?.entries.reduce(
-          (sum, item) => sum + item.earnedAp,
-          0,
-        ),
-      ).toBe(battleAP);
       expect(canAccessFreeTime(state)).toBe(true);
       const result = state;
       expect(advanceBattle(state, state.revision)).toBe(state);
@@ -107,71 +89,22 @@ describe("integrated tourism, battle, and free time", () => {
       expect(enterFreeTime(state, result.revision)).toBe(state);
       state = startDate(state, "milano_cafe_01");
       expect(state.activeDate?.dateId).toBe("milano_cafe_01");
-      expect(state.ap).toBe(result.ap - 2);
       reload(state);
     },
   );
 
-  it("gives the guide's reward on its first read only, not again when it is read again", () => {
-    let state = startEpisode(createGame());
-    state = readGuide(state);
-    expect(state.ap).toBe(1);
-    state = readGuide(replayTourismGuide(state, state.revision));
-    expect(state.ap).toBe(1);
-    expect(
-      state.claimedRewardIds.filter((id) => id === rule("guide_read").id),
-    ).toHaveLength(1);
-  });
-
-  it("grants a later first high score once and cannot re-earn initial battle or chapter AP", () => {
+  it("records later replays of the episode's battle after a first zero score", () => {
     let state = startEpisode(createGame());
     state = finishBattle(startTourismBattle(state, state.revision), 0);
-    expect(state.ap).toBe(
-      rule("battle_complete").ap + rule("episode_clear").ap,
-    );
     expect(state.completedGuideIds).toEqual([]);
-    const firstReceipt = structuredClone(state.battleRewardReceipt);
-    expect(reload(state).battleRewardReceipt).toEqual(firstReceipt);
     state = finishBattle(startBattle(state, episode.battleId), 2);
-    expect(state.ap).toBe(
-      rule("battle_complete").ap +
-        rule("episode_clear").ap +
-        rule("battle_score").ap,
-    );
-    expect(
-      state.battleRewardReceipt?.entries.map((entry) => entry.rewardId),
-    ).toEqual([rule("battle_score").id]);
     state = finishBattle(startBattle(state, episode.battleId), 3);
-    expect(state.ap).toBe(
-      rule("battle_complete").ap +
-        rule("episode_clear").ap +
-        rule("battle_score").ap,
-    );
-    expect(state.battleRewardReceipt?.entries).toEqual([]);
     expect(state.battleRecords[0]).toMatchObject({
       attempts: 3,
       firstScore: 0,
       bestScore: 3,
       lastScore: 3,
     });
-  });
-
-  it("adds every AP earned to the wallet, with no cap, and a date spends it once", () => {
-    let state = startEpisode({ ...createGame(), ap: 11 });
-    state = finishBattle(startTourismBattle(state, state.revision), 2);
-    const earned = rule("battle_complete").ap + rule("episode_clear").ap + rule("battle_score").ap;
-    expect(state.ap).toBe(11 + earned);
-    expect(
-      state.battleRewardReceipt?.entries.reduce(
-        (sum, item) => sum + item.earnedAp,
-        0,
-      ),
-    ).toBe(earned);
-    const before = state.ap;
-    state = enterFreeTime(state, state.revision);
-    state = startDate(state, "milano_cafe_01");
-    expect(state.ap).toBe(before - 2);
-    reload(state);
   });
 
   it("continues a zero-score journey after rejection, deferral and eventual acceptance", () => {
@@ -195,8 +128,6 @@ describe("integrated tourism, battle, and free time", () => {
     state = playDate(state, "milano_confession_01", [0]);
     expect(state.confessionStatus).toBe("deferred");
 
-    // Stand-in for AP earned elsewhere on the journey (sightseeing rewards).
-    state = validateGameState({ ...state, ap: state.ap + 4 });
     state = playDate(state, "milano_walk_01", [0, 0]);
     state = playDate(state, "milano_confession_01", [0]);
     expect(state.confessionStatus).toBe("accepted");
@@ -226,7 +157,7 @@ class MemoryStorage implements StorageLike {
   }
 }
 
-it("retries a failed final save without dropping or duplicating the first rewards", () => {
+it("retries a failed final save without dropping or duplicating the first record", () => {
   let state = startBattle(createGame(), episode.battleId);
   for (let n = 0; n < 100; n++) {
     const active = state.activeBattle!;
@@ -255,7 +186,6 @@ it("retries a failed final save without dropping or duplicating the first reward
   expect(JSON.parse(storage.getItem(SAVE_KEY)!).battleRecords[0].attempts).toBe(
     1,
   );
-  expect(retry.claimedRewardIds).toEqual([...new Set(retry.claimedRewardIds)]);
 });
 
 /** Reproducible positive outcomes with varied delta tickets for these progression tests. */

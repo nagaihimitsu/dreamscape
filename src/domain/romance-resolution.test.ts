@@ -10,7 +10,7 @@ class Storage implements StorageLike {
   setItem(key: string, value: string) { if (key === SAVE_KEY) this.value = value; }
 }
 function currentFreeTime(): GameState {
-  const state = createDebugState({ scene: "tourism", id: "duomo_milano", progress: "completed", ap: 9, affection: 0, trust: 0, spark: 0, roll: "positive" });
+  const state = createDebugState({ scene: "tourism", id: "duomo_milano", progress: "completed", affection: 0, trust: 0, spark: 0, roll: "positive" });
   return validateGameState({ ...state, activeTourism: null });
 }
 function choice(state: GameState): GameState {
@@ -39,7 +39,6 @@ describe("persisted romance choice resolutions", () => {
     const initial = currentFreeTime();
     const begun = startDate(initial, "milano_cafe_01", roll);
     expect(calls).toBe(8);
-    expect(begun.ap).toBe(initial.ap - 2);
     expect(begun.activeDate?.resolutionMode).toBe("random_v1");
     const ready = choice(begun);
     const storage = new Storage();

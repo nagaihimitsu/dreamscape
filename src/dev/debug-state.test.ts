@@ -12,7 +12,7 @@ import { debugEpisodes } from "./debug-edits";
 import { createDebugState, debugSceneLocation, debugTargets, defaultDebugSettings, firstDebugTarget, resolveDebugLaunch, type DebugSettings, type DebugTarget } from "./debug-state";
 import { installTourTestCity, testTour } from "./test-tours";
 
-const base: DebugSettings = { scene: "tourism", id: "duomo_milano", progress: "completed", ap: 9, affection: 3, trust: 2, spark: 1, roll: "positive" };
+const base: DebugSettings = { scene: "tourism", id: "duomo_milano", progress: "completed", affection: 3, trust: 2, spark: 1, roll: "positive" };
 
 describe("debug scene preparation", () => {
   it.each([
@@ -28,7 +28,6 @@ describe("debug scene preparation", () => {
     expect(game.spark).toBe(1);
     expect(game.travel.currentPlaceId).toBe(placeId);
     expect(scene === "tourism" ? game.activeTourism?.landmarkId : scene === "battle" ? game.activeBattle?.battleId : scene === "encounter" ? game.activeEncounter?.encounterId : game.activeDate?.dateId).toBe(id);
-    expect(game.ap).toBe(scene === "date" ? 7 : 9);
   });
   it("uses saved deterministic tickets with the ordinary date choice resolver", () => {
     for (const [roll, expected] of [["positive", "positive"], ["negative", "negative"]] as const) {
@@ -53,14 +52,11 @@ describe("debug scene preparation", () => {
       }
     }
   }, 120_000);
-  it("does not open a locked scene and keeps the AP limit", () => {
-    expect(() => createDebugState({ ...base, scene: "date", id: "milano_brera_date_01", progress: "initial" })).toThrow("この進行状態ではデートを始められません。APや解放条件を確認してください。");
-    // Debug names the unmet part of the date's condition; AP alone gives no condition text.
+  it("does not open a locked scene", () => {
+    expect(() => createDebugState({ ...base, scene: "date", id: "milano_brera_date_01", progress: "initial" })).toThrow("この進行状態ではデートを始められません。解放条件を確認してください。");
+    // Debug names the unmet part of the date's condition.
     expect(() => createDebugState({ ...base, scene: "date", id: "milano_brera_date_01", progress: "initial" }))
       .toThrow("デートの条件を満たしていません：エピソード「五本の指で話す人」を終えた");
-    expect(() => createDebugState({ ...base, scene: "date", id: "milano_brera_date_01", ap: 0 })).toThrow(/^この進行状態ではデートを始められません。APや解放条件を確認してください。$/u);
-    expect(() => createDebugState({ ...base, scene: "date", id: "milano_brera_date_01", ap: 0 })).toThrow("この進行状態ではデートを始められません。APや解放条件を確認してください。");
-    expect(createDebugState({ ...base, ap: 99 }).ap).toBe(12);
   });
   it("names the unmet part of an encounter's entry rule before its milestone", () => {
     // Since Milan's rewrite (2026-11-13) Debug plays every Milan encounter's moment to the point its condition holds; a
@@ -101,8 +97,8 @@ describe("Debug launch URLs against the content", () => {
     expect(launch("?debug&scene=tourism")).toEqual({ kind: "scene", settings: defaultDebugSettings() });
     const delhi = launch("?debug&city=delhi&scene=battle");
     expect(delhi).toEqual({ kind: "scene", settings: { ...defaultDebugSettings("delhi"), scene: "battle", id: debugTargets("delhi").battle[0].id } });
-    expect(launch("?debug&city=milano&scene=date&target=milano_brera_date_01&ap=3&roll=negative")).toEqual({ kind: "scene",
-      settings: { ...defaultDebugSettings("milano"), scene: "date", id: "milano_brera_date_01", ap: 3, roll: "negative" } });
+    expect(launch("?debug&city=milano&scene=date&target=milano_brera_date_01&roll=negative")).toEqual({ kind: "scene",
+      settings: { ...defaultDebugSettings("milano"), scene: "date", id: "milano_brera_date_01", roll: "negative" } });
     expect(launch("?debug&city=samarkand&scene=map")).toEqual({ kind: "map", cityId: "samarkand" });
   });
 
@@ -419,15 +415,13 @@ describe("Debug's episodes finished first (episodes=…; from the journey's star
     expect(debugEpisodes("delhi").map((episode) => episode.id))
       .toEqual(["gt_delhi_main_red_fort", "gt_delhi_main_qutb_minar", "gt_delhi_main_humayun_tomb", "gt_delhi_main_jama_masjid"]);
     expect(() => createDebugState(launch(indiaGate))).toThrow("デートの条件を満たしていません：デリーのエピソードを1つ以上終えた");
-    const settings = launch(`${indiaGate}&episodes=gt_delhi_main_red_fort&ap=5&flags=gt_delhi_golgappa_sick`);
+    const settings = launch(`${indiaGate}&episodes=gt_delhi_main_red_fort&flags=gt_delhi_golgappa_sick`);
     expect(settings.episodes).toEqual(["gt_delhi_main_red_fort"]);
     const state = createDebugState(settings);
     expect(validateGameState(state)).toEqual(state);
     expect(state.completedEpisodeIds).toEqual(["gt_delhi_main_red_fort"]);
     expect(state.activeDate?.dateId).toBe("gt_delhi_date_india_gate");
     expect(state.storyProgress.flags).toContain("gt_delhi_golgappa_sick");
-    // The date's own cost is taken from Debug's AP, set after the episode's rewards.
-    expect(state.ap).toBeLessThan(5);
     // The URL keeps the episodes.
     expect(debugQueryString(settingsQuery("real", settings))).toContain("&episodes=gt_delhi_main_red_fort&");
   }, 120_000);

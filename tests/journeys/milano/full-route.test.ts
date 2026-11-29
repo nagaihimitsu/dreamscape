@@ -7,10 +7,9 @@
 // is only a fallback for a route that cannot start its next event: today every start fits on day 1.
 // Two routes: skipped guides and wrong answers; read guides and correct answers, then the epilogue,
 // every standard date and the three confession outcomes (the dates start directly with startDate).
-// The special battles B and C open their guide on the first visit, so the read route also earns their
-// guide rewards.
+// The special battles B and C open their guide on the first visit, so the read route also reads their guides.
 import { describe, expect, it } from "vitest";
-import { battles, dates, episodes, getCityContent, journeyConfig, rewardRules } from "../../../src/content";
+import { battles, dates, episodes, getCityContent, journeyConfig } from "../../../src/content";
 import { newJourney } from "../../../src/dev/scenario-builders";
 import { readGuide } from "../../fixtures/read-guide";
 import { advanceBattle, answerBattle, getActiveBattleContent, getReasoningContext, selectReasoningClue, submitBattleEvidence } from "../../../src/domain/battle";
@@ -34,7 +33,6 @@ const mainEvents = getCityContent(CITY).travel.events.filter((event) => event.ca
 const specialBattles = mainEvents.filter((id) => journeyConfig.storyBattles.some((battle) => battle.battleId === id));
 // The special battles B and C first (they are open from the start), then the stops and the finale.
 const route = [...specialBattles, ...episodes.filter((episode) => episode.cityId === CITY).map((episode) => episode.id)];
-const guideRewards = (battleId: string) => rewardRules.filter((rule) => rule.trigger === "guide_read" && rule.battleId === battleId).map((rule) => rule.id);
 
 /** Apply one player action as GameApp's commit does (applyPlayerAction), then save and restore. */
 function act(state: GameState, change: (current: GameState) => GameState): GameState {
@@ -100,16 +98,12 @@ function playMilano(allCorrect: boolean): GameState {
   let s = newJourney("milano", ["ユウ", "ミオ"]);
   const battlesSeen: string[] = [];
   const guidesOpened: string[] = [];
-  /** Rewards credited by the step that ended each guide. */
-  const guideEndRewards = new Map<string, string[]>();
   for (let step = 0; !s.completedCityIds.includes(CITY); step++) {
     expect(step, "route stuck").toBeLessThan(4000);
     if (s.activeTourism?.phase === "guide") {
       const { landmarkId } = s.activeTourism;
       if (!guidesOpened.includes(landmarkId)) guidesOpened.push(landmarkId);
-      const before = s;
       s = act(s, (current) => advanceTourismGuide(current, current.revision));
-      if (s.activeTourism?.phase !== "guide") guideEndRewards.set(landmarkId, s.claimedRewardIds.filter((id) => !before.claimedRewardIds.includes(id)));
     } else if (s.activeEncounter) s = encounterStep(s, allCorrect);
     else if (s.activeTourism) s = act(s, (current) => proceedFromTourism(current, current.revision, roll));
     else if (s.activeBattle?.phase === "result") {
@@ -125,23 +119,12 @@ function playMilano(allCorrect: boolean): GameState {
   expect(battlesSeen.slice(0, specialBattles.length)).toEqual(specialBattles);
   for (const battleId of specialBattles) {
     const landmarkId = battles.find((battle) => battle.id === battleId)!.landmarkId!;
-    // The first visit opens the special battle's guide like any sightseeing stop; reading it to the end
-    // credits its reward at once, and the reward is kept through the city.
+    // The first visit opens the special battle's guide like any sightseeing stop; reading it to the end completes it.
     expect(guidesOpened).toContain(landmarkId);
-    expect(guideRewards(battleId)).toHaveLength(1);
-    expect(guideEndRewards.get(landmarkId)).toEqual(guideRewards(battleId));
-    for (const rewardId of guideRewards(battleId))
-      expect(s.claimedRewardIds.includes(rewardId), rewardId).toBe(true);
     expect(s.completedGuideIds).toContain(landmarkId);
   }
-  // The Galleria's observation runs its fortune-teller encounter before the battle; finishing it earns
-  // the Galleria's first-win reward even after wrong answers (one shared reward ID, never twice).
+  // The Galleria's observation runs its fortune-teller encounter before the battle, even after wrong answers.
   expect(s.completedEncounterIds).toContain("galleria_fortune");
-  expect(s.claimedRewardIds.filter((id) => id === "victory_galleria_first")).toHaveLength(1);
-  expect(new Set(s.claimedRewardIds).size).toBe(s.claimedRewardIds.length);
-  // Every battle pays its first completion and first clear (Last Supper +4 chapter, finale +3 city clear);
-  // read guides (the four stops and the special battles B and C) and first wins add 1 each.
-  expect(s.ap).toBe(allCorrect ? 32 : 26);
   s = act(s, (current) => startCityEpilogue(current, CITY, current.revision));
   while (s.activeEpilogue) s = act(s, (current) => advanceCityEpilogue(current, current.revision));
   expect(s.viewedEpilogueCityIds).toContain(CITY);
@@ -183,11 +166,9 @@ describe("full Milan route", () => {
 
     const normal = dates.filter((date) => date.kind === "normal" && date.chapterId === "milano");
     expect(normal).toHaveLength(12);
-    expect(normal.reduce((sum, date) => sum + date.apCost, 0)).toBe(24);
     for (const date of [...normal].reverse()) {
       s = playDate(s, date.id);
     }
-    expect(s.ap).toBe(32 - 24);
     expect(confessionResult(s)).toBe("accepted");
     s = playDate(s, "milano_confession_01");
     expect(s.endingReached).toBe(true);

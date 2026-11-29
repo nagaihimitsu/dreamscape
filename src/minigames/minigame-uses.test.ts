@@ -43,7 +43,7 @@ function placeOf(state: GameState): string {
   const frame = active && "frame" in active ? active.frame : null;
   const phase = active && "phase" in active ? active.phase : "";
   const score = active && "score" in active ? active.score : "";
-  return `${sceneOn(state)}|${phase}|${score}|${active && "storyState" in active ? active.storyState : ""}|${frame?.text ?? ""}|${state.travelBudget}|${state.ap}`;
+  return `${sceneOn(state)}|${phase}|${score}|${active && "storyState" in active ? active.storyState : ""}|${frame?.text ?? ""}|${state.travelBudget}`;
 }
 const frameOf = (state: GameState) => JSON.stringify((state.activeEncounter ?? state.activeEpilogue ?? state.activeTourism ?? state.activeBattle ?? state.activeDate)?.frame ?? null);
 

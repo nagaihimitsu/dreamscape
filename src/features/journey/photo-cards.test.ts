@@ -181,11 +181,11 @@ describe("the row of cards", () => {
   });
 
   it("floats the reasons without the last 「。」 over the card (user decision 2026-11-11)", () => {
-    const short: EventChoice = { event: { id: "date" } as TravelDestinationEvent, available: false, reason: "APが足りません。",
-      routes: [way("walk", 20, 0, "APが足りません。"), way("auto_rickshaw", 15, 40, "APが足りません。")] };
-    expect(refusalReasonsJa(short)).toBe("APが足りません。");
-    expect(refusalJa(short)).toBe("出発できません。APが足りません。");
-    expect(refusalNoteJa(refusalReasonsJa(short))).toBe("APが足りません");
+    const short: EventChoice = { event: { id: "date" } as TravelDestinationEvent, available: false, reason: "旅行予算が足りません。",
+      routes: [way("walk", 20, 0, "旅行予算が足りません。"), way("auto_rickshaw", 15, 40, "旅行予算が足りません。")] };
+    expect(refusalReasonsJa(short)).toBe("旅行予算が足りません。");
+    expect(refusalJa(short)).toBe("出発できません。旅行予算が足りません。");
+    expect(refusalNoteJa(refusalReasonsJa(short))).toBe("旅行予算が足りません");
     expect(refusalNoteJa("予算が足りません。閉まっています。")).toBe("予算が足りません。閉まっています");
     expect(refusalNoteJa(WAIT_REFUSAL_REASON_JA)).toBe("21:00までにホテルへ帰れなくなります");
   });
@@ -223,7 +223,7 @@ describe("「待機」 and 「ホテル」 go by a swipe up too (user decision 2
     expect(WAIT_REFUSAL_JA).toBe("待てません。21:00までにホテルへ帰れなくなります。");
   });
 
-  const ok = { ok: true, arrivalMinute: 900, nextDay: 2, nextMinute: 540, remainingBudget: 100, remainingAp: 3, usedAssistance: false } as const;
+  const ok = { ok: true, arrivalMinute: 900, nextDay: 2, nextMinute: 540, remainingBudget: 100, usedAssistance: false } as const;
   const home = (mode: string, plan: SleepOption["plan"], viaPlaceId?: string): SleepOption =>
     ({ route: { fromPlaceId: "x", toPlaceId: "h", mode, minutes: 10, cost: 40, ...(viaPlaceId ? { viaPlaceId } : {}) }, plan }) as SleepOption;
   const auto = home("auto_rickshaw", ok);

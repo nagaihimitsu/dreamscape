@@ -19,9 +19,9 @@ export function registerOccasionHooks(next: OccasionHooks): void { hooks = next;
 export const advanceRunningOccasion = (state: GameState, nextRoll?: () => number): GameState => hooks?.advance(state, nextRoll) ?? state;
 /** Whether a then: would be decided now (true), does nothing now ("still"), or cannot be paid (false, with the reason). */
 export type ThenVerdict = { ok: true } | { ok: "still" } | { ok: false; reason: string };
-/** Whether a then: would be decided now. `spend`: the money and AP its scene still pays before the then: runs (its # on_done:). */
+/** Whether a then: would be decided now. `spend`: the money its scene still pays before the then: runs (its # on_done:). */
 export const thenPlanOf = (state: Readonly<GameState>, then: SceneThen, spend?: Payment): ThenVerdict => hooks?.thenPlan(state, then, spend) ?? { ok: "still" };
-/** Decide a then: with its choice or scene start. `spend`: the money and AP its scene still pays before the then: runs (its # on_done:). */
+/** Decide a then: with its choice or scene start. `spend`: the money its scene still pays before the then: runs (its # on_done:). */
 export const decideThen = (state: GameState, then: SceneThen, sceneId: string, spend?: Payment): GameState => hooks?.commitThen(state, then, sceneId, spend) ?? state;
 /** What a decided `# then:` keeps back until it runs (none before occasion.ts has loaded, or without one). */
 export const keptByThen = (state: Readonly<GameState>): Payment | undefined => hooks?.keepBack(state);

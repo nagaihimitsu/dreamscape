@@ -74,7 +74,7 @@ export type RowCard =
  * 「ホテル」 (always), then the city's shop at the right end when it has one (`shop`, its name and whether it can be gone
  * into now; 2026-11-20 user decision).
  * A destination not open yet is not in the row (2026-11-13 user decision: it joins as a new card once it opens,
- * newCardIds); a place open but not usable now (its hours, AP, the way back by 21:00) is, with its reasons. Only while
+ * newCardIds); a place open but not usable now (its hours, the way back by 21:00) is, with its reasons. Only while
  * Debug mode is on (`debug`, the writer's check) do the dates not open yet whose writer gave a hint (`locked`, in their
  * order) stand as locked cards after the places'.
  */
@@ -294,7 +294,7 @@ export function refusalJa(event: EventChoice): string {
 
 /**
  * The words that float up over the card when a swipe up cannot go (user decision 2026-11-11): its reasons without
- * the last 「。」 (「APが足りません」).
+ * the last 「。」 (「今日は休館日です」).
  */
 export function refusalNoteJa(reasons: string): string {
   return reasons.replace(/。$/, "");

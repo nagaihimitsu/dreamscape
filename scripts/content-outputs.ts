@@ -59,7 +59,7 @@ export function writeContentOutputs(
   validated: { stories: Record<string, string>; quizzes: Record<string, unknown>; tours?: readonly unknown[];
     catalogOverrides?: Partial<Record<CatalogKind, unknown>>;
     sceneConditions?: { conditions: Record<string, unknown>; stories: Record<string, string[]> };
-    scenes?: { scenes: unknown[]; rewards: unknown[] }; albumImages?: readonly unknown[]; sns?: unknown; glossaryTerms?: readonly unknown[]; miniGameArt?: readonly unknown[]; miniGameUses?: readonly unknown[]; soundVolumes?: Readonly<Record<string, number>>;
+    scenes?: { scenes: unknown[] }; albumImages?: readonly unknown[]; sns?: unknown; glossaryTerms?: readonly unknown[]; miniGameArt?: readonly unknown[]; miniGameUses?: readonly unknown[]; soundVolumes?: Readonly<Record<string, number>>;
     music?: unknown; ambience?: unknown; audioLayers?: unknown; sceneAudio?: unknown },
   derivedFiles: ReadonlyMap<string, string> = new Map(),
 ): void {
@@ -78,8 +78,8 @@ export function writeContentOutputs(
   // The scenes' cond("…") texts and their conditions (scripts/scene-conditions.ts; read by src/domain/scene-conditions.ts).
   writeFileSync(path.join(directory, "scene-conditions.json"),
     `${JSON.stringify(validated.sceneConditions ?? { conditions: {}, stories: {} }, null, 2)}\n`);
-  // The scene list and the tags' AP rules (scripts/scene-table.ts; read by src/content/index.ts).
-  writeFileSync(path.join(directory, "scenes.json"), `${JSON.stringify(validated.scenes ?? { scenes: [], rewards: [] }, null, 2)}\n`);
+  // The scene list (scripts/scene-table.ts; read by src/content/index.ts).
+  writeFileSync(path.join(directory, "scenes.json"), `${JSON.stringify(validated.scenes ?? { scenes: [] }, null, 2)}\n`);
   writeFileSync(path.join(root, IMAGE_JOURNEYS_FILE), `${JSON.stringify(imageJourneyIndex(sources), null, 2)}\n`);
   // The album's illustrations (src/content/index.ts imports the file, so it is written even with none: `[]`).
   writeFileSync(path.join(root, ALBUM_IMAGES_FILE), `${JSON.stringify(validated.albumImages ?? [], null, 2)}\n`);

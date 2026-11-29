@@ -2,7 +2,7 @@ import { DOUBLE_TAP_WINDOW_MS } from "../../src/components/double-tap";
 import { allStorage, expect, expectNoActiveScene, generated, journeyCatalog, learningKey, ops, playUntil, readSave, savedGame, test, tier, type Locator } from "./helpers";
 
 // Lane 1 (docs/10): the real flow from the title screen, no Debug, no state shortcut.
-// docs/07 acceptance 1–4 (names, AP from the first battle, a date spending AP once and finishing).
+// docs/07 acceptance 1–4 (names, a date starting once and finishing).
 test("a new Milan journey walks to the Duomo, plays its guide, quiz battle and a date, and returns to free time", { tag: [tier.gate, tier.prod, tier.smoke] }, async ({ page }) => {
   test.setTimeout(120_000);
   // Time runs normally; it is paused only for the typewriter check below.
@@ -12,7 +12,6 @@ test("a new Milan journey walks to the Duomo, plays its guide, quiz battle and a
   const menu = page.getByTestId("travel-menu");
   // The name is kept as written (ゲームの設定's field).
   expect(await ops.readTravelers(page)).toBe("<b>航</b> と 澪");
-  await expect(page.getByLabel("残り0AP")).toBeVisible();
 
   // Walking to the Duomo opens its sightseeing guide on arrival.
   // The default typewriter (文字送り「ふつう」, motion not reduced), which every
@@ -24,9 +23,8 @@ test("a new Milan journey walks to the Duomo, plays its guide, quiz battle and a
   await expect(page.getByTestId("tourism-guide")).toBeVisible();
   // The window's head holds the harmless 「隠す」 as in every scene. The guide has no way to skip it (2026-11-25 user decision).
   await expect(page.getByTestId("tourism-guide").getByRole("button", { name: "会話ウィンドウを隠す", exact: true })).toBeVisible();
-  // Over the guide the header shows the place and time and ≡メニュー; the budget and AP wait for a choice (user decision 2026-11-11).
+  // Over the guide the header shows the place and time and ≡メニュー.
   await expect(page.getByText("現在地：ドゥオモ広場")).toBeVisible();
-  await expect(page.getByLabel("残り0AP")).toBeHidden();
   await expect(page.getByTestId("travel-transition")).toHaveCount(0);
   const line = page.getByTestId("dialogue-text");
   await expect(line).toHaveAttribute("data-ready", "true");
@@ -195,27 +193,24 @@ test("a new Milan journey walks to the Duomo, plays its guide, quiz battle and a
   await expect(page.getByTestId("battle-result")).toBeVisible();
   // The result heading shows English but is named in Japanese (OutcomeHeading; its unit test pins each word).
   await expect(page.getByTestId("battle-result").getByRole("heading", { level: 2, name: /^(全問正解|クリア|ナイストライ)$/u })).toBeVisible();
-  await expect(page.getByTestId("battle-rewards")).toBeVisible();
   // What to do next sits at the card's bottom in thumb reach (2026-11-14, the phone UI audit: it floated mid-card).
   const resultCard = (await page.locator("#battle-content").boundingBox())!;
   const review = (await page.locator("#battle-content").getByRole("button").last().boundingBox())!;
   expect(resultCard.y + resultCard.height - (review.y + review.height), "the result's buttons at its bottom").toBeLessThan(32);
   expect(result.activeBattle!.answers.length).toBeGreaterThan(0);
   expect(result.completedEpisodeIds).toEqual(["milano_duomo_episode"]);
-  expect(result.ap).toBeGreaterThan(0);
 
   // Nora's scene after the Duomo's battle (「切れた三本目」) comes before free time: its first choice gives her blue pick.
   const free = await ops.toFreeTimeThroughScenes(page);
   expect(free.completedEncounterIds).toEqual(["duomo_string"]);
   expect(free.inventory.blue_pick).toBe("held");
-  await expect(page.getByLabel(`残り${result.ap}AP`)).toBeVisible();
   const cleared = await ops.openRecords(page);
   // 旅の記録 of a journey without posts is its 「写真」 alone (2026-11-27: 「体験」 made the SNS).
   await expect(cleared.getByRole("heading", { name: /^写真/u })).toBeVisible();
   await expect(cleared.getByTestId("travel-log-sns")).toHaveCount(0);
   await ops.closeDialog(cleared);
 
-  // A date costs AP when it starts and returns to the travel menu when it ends (docs/07 acceptance 3, 4).
+  // A date returns to the travel menu when it ends (docs/07 acceptance 3, 4).
   // Its photo card (in the row, B案) only selects it, and a quick double tap on the chosen card still
   // only keeps it chosen (a card departs on a swipe up, never on a tap). Its 「行く」 (for keys and screen
   // readers in the row) then starts it once; a tap landing on the travel transition that opens does not
@@ -232,7 +227,6 @@ test("a new Milan journey walks to the Duomo, plays its guide, quiz battle and a
   await expect.poll(async () => (await readSave(page)).activeDate?.dateId).toBe("milano_novecento_date_01");
   const started = await readSave(page);
   expect(started.revision).toBe(beforeDate.revision + 1);
-  expect(started.ap).toBeLessThan(result.ap);
   await page.clock.fastForward(DOUBLE_TAP_WINDOW_MS);
   // The travel transition outlasts that hold (0.45 s with reduced motion). Its overlay takes every tap
   // while it shows (UI redesign H22): a tap on it ends it at once (2026-11-13) and never reaches the
@@ -354,10 +348,8 @@ test("a new Milan journey walks to the Duomo, plays its guide, quiz battle and a
   expect(await readSave(page)).toEqual(finished);
   expect(finished.playedDateIds).toEqual(["milano_novecento_date_01"]);
   expect(finished.memories.length).toBeGreaterThan(0);
-  expect(finished.ap).toBe(started.ap);
   expectNoActiveScene(finished);
   await expect(page.getByText("現在地：ノヴェチェント美術館")).toBeVisible();
-  await expect(page.getByLabel(`残り${finished.ap}AP`)).toBeVisible();
 });
 
 // The journey's own transport modes (manifest transportModes): the destination's introduction

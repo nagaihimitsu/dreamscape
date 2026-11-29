@@ -3637,7 +3637,6 @@
       "category": "main",
       "titleJa": "クフナ・アルクを巡る",
       "activityMinutes": 60,
-      "apCost": 0,
       "contentStatus": "pending_content",
       "admissionCost": 125000
     },
@@ -3648,7 +3647,6 @@
       "category": "main",
       "titleJa": "ジュマ・モスクを巡る",
       "activityMinutes": 60,
-      "apCost": 0,
       "contentStatus": "pending_content",
       "admissionCost": 125000
     },
@@ -3659,7 +3657,6 @@
       "category": "main",
       "titleJa": "タシュ・ハウリ宮殿を巡る",
       "activityMinutes": 75,
-      "apCost": 0,
       "contentStatus": "pending_content",
       "admissionCost": 125000
     },
@@ -3670,7 +3667,6 @@
       "category": "main",
       "titleJa": "イスラム・ホジャ複合体を巡る",
       "activityMinutes": 45,
-      "apCost": 0,
       "contentStatus": "pending_content",
       "admissionCost": 125000
     },
@@ -3681,7 +3677,6 @@
       "category": "date",
       "titleJa": "カルタ・ミノル外観を訪ねる",
       "activityMinutes": 45,
-      "apCost": 2,
       "contentStatus": "pending_content",
       "admissionCost": 0
     },
@@ -3692,7 +3687,6 @@
       "category": "date",
       "titleJa": "パフラヴァン・マフムド廟前を訪ねる",
       "activityMinutes": 40,
-      "apCost": 2,
       "contentStatus": "pending_content",
       "admissionCost": 0
     },
@@ -3703,7 +3697,6 @@
       "category": "date",
       "titleJa": "ムハンマド・アミン・ハン・マドラサ外観を訪ねる",
       "activityMinutes": 30,
-      "apCost": 2,
       "contentStatus": "pending_content",
       "admissionCost": 0
     },
@@ -3714,7 +3707,6 @@
       "category": "date",
       "titleJa": "オタ門を訪ねる",
       "activityMinutes": 30,
-      "apCost": 2,
       "contentStatus": "pending_content",
       "admissionCost": 0
     },
@@ -3725,7 +3717,6 @@
       "category": "date",
       "titleJa": "パルヴァン門を訪ねる",
       "activityMinutes": 30,
-      "apCost": 2,
       "contentStatus": "pending_content",
       "admissionCost": 0
     },
@@ -3736,7 +3727,6 @@
       "category": "date",
       "titleJa": "バグチャ門・北側城壁を訪ねる",
       "activityMinutes": 30,
-      "apCost": 2,
       "contentStatus": "pending_content",
       "admissionCost": 0
     }

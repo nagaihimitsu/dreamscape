@@ -10,7 +10,7 @@ import {
 
 /** Generate a valid history via the current game rules. */
 function currentFreeTime(): GameState {
-  const state = createDebugState({ scene: "tourism", id: "duomo_milano", progress: "completed", ap: 12, affection: 0, trust: 0, spark: 0, roll: "positive" });
+  const state = createDebugState({ scene: "tourism", id: "duomo_milano", progress: "completed", affection: 0, trust: 0, spark: 0, roll: "positive" });
   return validateGameState({ ...state, activeTourism: null });
 }
 

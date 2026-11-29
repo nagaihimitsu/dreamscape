@@ -30,7 +30,6 @@ import { conditionIssues, ITEM_STATUSES, RELATIONSHIP_AXES, type Condition } fro
  * | `dates >= 1` / `dates <= 3` (the completed dates the stages count; 2026-11-15) | `datesCompleted` |
  * | `confession_ready` (a confession would be accepted now; 2026-11-15) | `confessionReady` |
  * | `normal_date_available` (an ordinary date of the city can be started now; 2026-11-15) | `normalDateAvailable` |
- * | `ap >= 2` / `ap <= 0` (3a) | `ap` |
  * | `flag <flag>` (3a) | `flag` |
  * | `met <person>` (3a) | `met` |
  * | `condition <name>` (3a) | `condition` |
@@ -104,7 +103,6 @@ function leafOf(words: string[]): Condition {
     case "dates": return { datesCompleted: compared("dates >= N (or <= N)", 0, integer) };
     case "confession_ready": return rest.length ? fail("confession_ready") : { confessionReady: true };
     case "normal_date_available": return rest.length ? fail("normal_date_available") : { normalDateAvailable: true };
-    case "ap": return { ap: compared("ap >= N (or <= N)", 0, integer) };
     case "flag": return { flag: one("flag <flag>") };
     case "met": return { met: one("met <person>") };
     case "condition": return { condition: one("condition <name>") };

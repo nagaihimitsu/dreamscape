@@ -3,7 +3,7 @@
 // This pins each inserted scene's moment, order, condition, money, items, people and 「また今度」 as the rewrite wrote
 // them (the table below), and that the main parts do nothing of their own.
 import { describe, expect, it } from "vitest";
-import { scenes, sceneRewardRules } from "../../../src/content";
+import { scenes } from "../../../src/content";
 import type { Condition } from "../../../src/content/condition-schemas";
 import type { SceneAt, SceneDone, SceneEntry } from "../../../src/content/scene-schemas";
 import { encounters } from "../../../src/content/encounters";
@@ -24,7 +24,7 @@ const inserted: Inserted[] = [
   { id: "supper_pantomime", title: "広場の無声映画", landmark: "last_supper", file: "places/milano_last_supper", priority: 1,
     people: ["milano_ida", "milano_last_supper_brother"], options: [{ id: "act" }, { id: "ask" }, { id: "leave" }] },
   { id: "galleria_fortune", title: "回らない願掛け", landmark: "galleria_vittorio_emanuele_ii", file: "places/milano_galleria",
-    done: { reward: "victory_galleria_first" }, repeat: "always", people: ["milano_galleria_boy", "milano_galleria_mother"],
+    repeat: "always", people: ["milano_galleria_boy", "milano_galleria_mother"],
     options: [{ id: "believe" }, { id: "doubt" }, { id: "leave" }] },
   { id: "milano_galleria_ticket_gift", kind: "talk", landmark: "galleria_vittorio_emanuele_ii", file: "places/milano_galleria",
     when: { encounterCompleted: "galleria_fortune" }, done: { items: ["galleria_ticket"] }, people: ["milano_galleria_mother"], options: [] },
@@ -61,7 +61,6 @@ describe("Milan's scene list", () => {
     for (const scene of mains) {
       expect([scene.origin, scene.at, scene.options, scene.done, scene.then, scene.when], scene.id).toEqual(["place", [], [], {}, undefined, undefined]);
     }
-    expect(sceneRewardRules.filter((rule) => listed.some((scene) => scene.id === rule.sceneId))).toEqual([]);
   });
 
   it.each(inserted.map((item) => [item.id, item] as const))("%s: its moment, condition, money, items, people and repetition", (_, item) => {
@@ -79,7 +78,7 @@ describe("Milan's scene list", () => {
       ...(option.give ? { give: option.give.item, to: option.give.to } : {}), ...(option.use ? { use: option.use } : {}),
       ...(option.later ? { later: option.later } : {}), ...(option.requires ? { requires: option.requires } : {}),
       ...(option.set ? { set: option.set } : {}) }))).toEqual(item.options);
-    expect(scene.options.every((option) => !option.profile && !option.rel && !option.ap && !option.then)).toBe(true);
+    expect(scene.options.every((option) => !option.profile && !option.rel && !option.then)).toBe(true);
   });
 
   it("orders each landmark's visit the same from the list as the game does from the encounters", () => {

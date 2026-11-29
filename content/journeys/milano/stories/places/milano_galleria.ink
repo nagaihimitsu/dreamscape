@@ -113,8 +113,7 @@ INCLUDE modules.ink
 
 // 道中交流「回らない願掛け」（knot の名前 galleria_fortune が交流のID。2026-11-13 に 1場面1ファイル・encounters/catalog.json から移した）。
 // ガッレリアの観察で「進む」を押した後（# priority: after observe）に始まり、終わると観察に戻る。どの選択肢でも完了する（「また今度」はない）。
-// 観察を開き直すと、また会える（# repeat: always。前のカタログと同じ）。報酬は一度だけ。
-// 完了すると、バトルの2問正解と同じ報酬（victory_galleria_first、AP+1）を一度だけ受け取る（# on_done: reward。docs/01 の文化交流の代わりの達成）。
+// 観察を開き直すと、また会える（# repeat: always。前のカタログと同じ）。
 // 雄牛がどこの紋章かは言わない（観察の資料と、バトルの第3問の答え）。言い伝えは言い伝えとして言う（出典は scenes/catalog.json）。
 === galleria_fortune ===
 # scene: encounter
@@ -124,7 +123,6 @@ INCLUDE modules.ink
 # repeat: always
 # person: milano_galleria_boy
 # person: milano_galleria_mother
-# on_done: reward victory_galleria_first
 # background: milano_galleria
 # speaker: narrator
 ガッレリアの真ん中の床、雄牛のモザイクの前で、少年が靴を脱いでいる。母親が、片足立ちの彼の肩を支えた。

@@ -6,7 +6,7 @@ import { MOTION, MOTION_STAGGER } from "../components/motion";
 
 export type Direction = "up" | "down";
 
-/** A budget or AP that rose or fell. */
+/** A budget that rose or fell. */
 export const numberChange = (seen: number, now: number): Direction | null => now > seen ? "up" : now < seen ? "down" : null;
 
 /**
@@ -18,17 +18,13 @@ export const itemsChange = (seen: string, now: string): Direction | null => {
   return now.split("\n").some((id) => id !== "" && !before.includes(id)) ? "up" : null;
 };
 
-/** What flies into a header value as it rises (2026-11-13 user decision): coins into the budget, stars into the AP. */
-export type FlightKind = "coin" | "star";
-
 /**
- * How many tokens fly, 3 to 5 (0 when the value did not rise): coins by the receipt's share of the budget it makes (the
- * currencies differ by city, so not by the amount), stars by the AP gained.
+ * How many coins fly into the budget as it rises (2026-11-13 user decision), 3 to 5 (0 when it did not rise): by the
+ * receipt's share of the budget it makes (the currencies differ by city, so not by the amount).
  */
-export function flightTokens(kind: FlightKind, before: number, now: number): number {
+export function flightTokens(before: number, now: number): number {
   const rise = now - before;
   if (!(rise > 0)) return 0;
-  if (kind === "star") return Math.min(5, Math.max(3, rise + 2));
   const share = rise / Math.max(now, 1);
   return share >= 0.5 ? 5 : share >= 0.2 ? 4 : 3;
 }

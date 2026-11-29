@@ -22,7 +22,7 @@ export type ProgressionContent = {
   budgetPercent?: number;
   /** Journeys in catalog order, their cities in travel order. */
   journeys: readonly { id: string; cities: readonly { id: string }[]; initialBudget?: number | null;
-    cityTransition?: "manual" | "after_epilogue"; initialState?: { ap: number } }[];
+    cityTransition?: "manual" | "after_epilogue" }[];
   episodes: readonly { id: string; kind: "episode" | "city_finale"; cityId: string; landmarkId: string | null; battleId: string;
     requiredEpisodeIds: readonly string[]; when?: Condition }[];
   storyBattles: readonly { battleId: string; requiredEpisodeIds: readonly string[]; when?: Condition }[];
@@ -51,7 +51,7 @@ export type ProgressionContent = {
    * `repeatable` and `rewardOnlyOnce` (romance/date_catalog.json): a date that can be played again (a special date, repeatable)
    * and is not a replay then (not reward-only-once) applies its choices' tags again (game.ts), its clues among them.
    */
-  dates: readonly { id: string; chapterId: string; kind: string; apCost: number; when?: Condition; repeatable?: boolean; rewardOnlyOnce?: boolean }[];
+  dates: readonly { id: string; chapterId: string; kind: string; when?: Condition; repeatable?: boolean; rewardOnlyOnce?: boolean }[];
   /**
    * Each city's travel: the hotel, the map events' places and admissions, the routes' fares, the starting budget, and the
    * tour-only places (`access: "tour"`, tour stage 2a), whose events only a tour reaches.
@@ -67,9 +67,6 @@ export type ProgressionContent = {
   tours?: readonly { id: string; cityId: string; when?: Condition; offers: readonly { when?: Condition; price: number }[]; eventIds: readonly string[] }[];
   /** What each map event's main parts pay when first finished (their `# on_done: money -X`), by event ID (the money warning, 3.3). */
   mainPayments?: Readonly<Record<string, number>>;
-  rewards: readonly { id?: string; episodeId?: string; battleId?: string; ap: number; trigger: string }[];
-  /** The romance thresholds (romance/progression.json): the dates a stage and the confession need. */
-  romance: { stages: readonly { stage: number; minCompletedDates: number }[]; confession: { minCompletedDates: number } };
   /**
    * The scenes whose `then: epilogue` (head or choice) starts their city's epilogue (stage 3b; 3.9 (d)): an inserted
    * scene at the visits of `landmarkIds` with its `when`, or a battle's head (`battleId`).
@@ -80,8 +77,6 @@ export type ProgressionContent = {
      * at a moment that comes again whenever the player rests, travels or enters (`anytime`), or the arrival's own then: (`always`).
      */
     atFinale?: boolean; atArrival?: boolean; anytime?: boolean; always?: boolean }[];
-  /** The AP of the scenes' tags (stage 3): gained once by a scene's `# ap: +N` / `# on_done: ap +N` (its scene_tag rules), spent by the main parts' `# on_done: ap -N`. */
-  sceneAp?: readonly { cityId: string; gained: number; spent: number }[];
 };
 
 /**
@@ -609,7 +604,7 @@ export function progressionErrors(content: ProgressionContent): string[] {
 }
 
 export type ProgressionWarning = {
-  kind: "never-met-again" | "romance-only-city" | "unfindable-clue" | "battle-after-epilogue" | "never-offered" | "money-shortfall" | "ap-shortfall"
+  kind: "never-met-again" | "romance-only-city" | "unfindable-clue" | "battle-after-epilogue" | "never-offered" | "money-shortfall"
     | "epilogue-unreachable" | "earlier-item-start";
   message: string;
 };
@@ -650,15 +645,6 @@ function tripCost(travel: ProgressionContent["travel"][number] | undefined, even
   const back = event.placeId === travel.hotelPlaceId ? 0 : Math.min(fare(event.placeId, travel.hotelPlaceId), fare(event.placeId, undefined));
   return (Number.isFinite(out) ? out : 0) + (Number.isFinite(back) ? back : 0) + (event.admissionCost ?? 0);
 }
-
-/** Whether a leaf needs the romance (a date, the couple, a stage, a relationship value at least, dates done, a confession ready). */
-const romanceNeed = (leaf: Leaf) => "datePlayed" in leaf || "couple" in leaf || ("romanceStage" in leaf && leaf.romanceStage.atLeast !== undefined) ||
-  ("relationship" in leaf && leaf.relationship.atLeast !== undefined) || ("datesCompleted" in leaf && leaf.datesCompleted.atLeast !== undefined) ||
-  "confessionReady" in leaf;
-/** The completed dates a romance leaf needs (the couple and a ready confession: the confession's; a stage: the stage's). */
-const datesNeeded = (content: ProgressionContent, leaf: Leaf) => "couple" in leaf || "confessionReady" in leaf ? content.romance.confession.minCompletedDates
-  : "romanceStage" in leaf ? content.romance.stages.find((stage) => stage.stage === leaf.romanceStage.atLeast)?.minCompletedDates ?? 0
-  : "datesCompleted" in leaf ? leaf.datesCompleted.atLeast ?? 0 : 0;
 
 /**
  * What a main event costs at the least (3.3): the cheapest round trip with its admission (tripCost), or, at a tour-only place, the
@@ -718,48 +704,6 @@ function moneyWarnings(content: ProgressionContent): ProgressionWarning[] {
       money = left;
     }
     return [];
-  });
-}
-
-/** The AP a city's finale needs for its dates, against the AP the city gives (3.3 「AP で詰むおそれ」; scene tags' AP from stage 3). */
-function apWarnings(content: ProgressionContent): ProgressionWarning[] {
-  return finaleCities(content).flatMap((cityId): ProgressionWarning[] => {
-    const city = cityModel(content, cityId);
-    const required = requiredEvents(content, city, () => 0);
-    const requiredParts = required.flatMap((event) => (event.condition ? requiredLeaves(event.condition) : []));
-    const dates = content.dates.filter((date) => date.chapterId === cityId);
-    const apOf = (dateId: string) => dates.find((date) => date.id === dateId)?.apCost ?? 0;
-    // An item the finale needs that only this city's dates give: the cheapest of those dates is needed too.
-    const itemNeeds = requiredParts.flatMap((leaf): { leaf: Leaf; dateId: string }[] => {
-      if (!("item" in leaf) || (leaf.item.is !== "held" && leaf.item.is !== "obtained")) return [];
-      const sources = city.itemSources.get(leaf.item.id) ?? [];
-      if (!sources.length || sources.some((source) => !source.dateId)) return [];
-      return [{ leaf, dateId: sources.map((source) => source.dateId!).sort((a, b) => apOf(a) - apOf(b))[0] }];
-    });
-    const itemDates = itemNeeds.map((need) => need.dateId);
-    const leaves = [...requiredParts.filter(romanceNeed), ...itemNeeds.map((need) => need.leaf)];
-    if (!leaves.length) return [];
-    const cheapest = Math.min(...dates.filter((date) => date.kind === "normal").map((date) => date.apCost), Infinity);
-    const perDate = Number.isFinite(cheapest) ? cheapest : 0;
-    const named = new Set([...leaves.flatMap((leaf) => ("datePlayed" in leaf ? [leaf.datePlayed] : [])), ...itemDates]);
-    const count = Math.max(0, ...leaves.map((leaf) => datesNeeded(content, leaf)));
-    const needed = [...named].reduce((sum, id) => sum + apOf(id), 0) + Math.max(0, count - named.size) * perDate;
-    const eventIds = new Set(city.events.filter((event) => event.kind !== "finale").map((event) => event.id));
-    const battleIds = new Set(city.events.filter((event) => event.kind === "special").map((event) => event.battleId));
-    const journey = journeyOf(content, cityId);
-    const gained = (journey?.cities[0]?.id === cityId ? journey.initialState?.ap ?? 0 : 0) + content.rewards
-      .filter((rule) => (rule.episodeId !== undefined && eventIds.has(rule.episodeId)) || (rule.battleId !== undefined && battleIds.has(rule.battleId)))
-      .reduce((sum, rule) => sum + rule.ap, 0);
-    const tags = (content.sceneAp ?? []).filter((item) => item.cityId === cityId);
-    const gainedWithTags = gained + tags.reduce((sum, item) => sum + item.gained, 0);
-    const others = dates.filter((date) => !named.has(date.id)).reduce((sum, date) => sum + date.apCost, 0) + tags.reduce((sum, item) => sum + item.spent, 0);
-    const left = Math.max(0, gainedWithTags - others);
-    return left < needed
-      ? [{ kind: "ap-shortfall", message: `AP may run short in city ${cityId}: its finale needs dates (${leaves.map((leaf) => JSON.stringify(leaf)).join(", ")}` +
-        `${itemDates.length ? `; an item only the date${itemDates.length > 1 ? "s" : ""} ${itemDates.join(", ")} give${itemDates.length > 1 ? "" : "s"}` : ""}, ` +
-        `${needed} AP), the city gives ${gainedWithTags} AP (with its scenes' tags), and the other dates may use ${others} AP first, leaving ${left} (${needed - left} short; ` +
-        `not stopped: AP is set when balancing)` }]
-      : [];
   });
 }
 
@@ -844,7 +788,7 @@ export function progressionWarnings(content: ProgressionContent, clueUses: reado
       warnings.push({ kind: "epilogue-unreachable", message: `The epilogue of city ${cityId} may become impossible to start in some plays: its then: epilogue ` +
         `scenes come only while a part holds that can turn false for good (money spent, an item given or used, a battle played, a day limit)` });
   }
-  return [...warnings, ...moneyWarnings(content), ...apWarnings(content)];
+  return [...warnings, ...moneyWarnings(content)];
 }
 
 /**
@@ -861,30 +805,4 @@ export function moneyShortNow(content: ProgressionContent, cityId: string, now: 
   const needed = requiredEvents(content, city, cost).filter((event) => !now.battles.has(event.battleId)).reduce((sum, event) => sum + cost(event), 0);
   const gains = encounters.filter((item) => !now.encounters.has(item.id)).reduce((sum, item) => sum + (item.completionMoney ?? 0), 0);
   return now.money + gains < needed ? needed - now.money - gains : undefined;
-}
-
-/**
- * The walk's AP summary (3.3 探索テスト): in a city whose finale needs dates, the AP those dates
- * still need beyond the AP held now (`ap`) and the AP the city's rewards not yet `claimed` give.
- * Undefined when it is enough, or the finale needs no date.
- */
-export function apShortNow(content: ProgressionContent, cityId: string, now: ProgressionSnapshot, ap: number, claimed: ReadonlySet<string> = new Set()): number | undefined {
-  if (now.cities.has(cityId)) return undefined;
-  const city = cityModel(content, cityId);
-  const leaves = requiredEvents(content, city, () => 0).flatMap((event) => (event.condition ? requiredLeaves(event.condition) : [])).filter(romanceNeed);
-  if (!leaves.length) return undefined;
-  const dates = content.dates.filter((date) => date.chapterId === cityId);
-  const cheapest = Math.min(...dates.filter((date) => date.kind === "normal").map((date) => date.apCost), Infinity);
-  const named = [...new Set(leaves.flatMap((leaf) => ("datePlayed" in leaf ? [leaf.datePlayed] : [])))].filter((id) => !now.dates.has(id));
-  const count = Math.max(0, ...leaves.map((leaf) => ("couple" in leaf && now.couple) ||
-    ("romanceStage" in leaf && now.romanceStage >= (leaf.romanceStage.atLeast ?? 0)) ? 0 : datesNeeded(content, leaf)));
-  const played = dates.filter((date) => now.dates.has(date.id)).length;
-  const needed = named.reduce((sum, id) => sum + (dates.find((date) => date.id === id)?.apCost ?? 0), 0) +
-    Math.max(0, count - played - named.length) * (Number.isFinite(cheapest) ? cheapest : 0);
-  const eventIds = new Set(city.events.filter((event) => event.kind !== "finale").map((event) => event.id));
-  const battleIds = new Set(city.events.filter((event) => event.kind === "special").map((event) => event.battleId));
-  const coming = content.rewards.filter((rule) => !claimed.has(rule.id ?? "") &&
-    ((rule.episodeId !== undefined && eventIds.has(rule.episodeId)) || (rule.battleId !== undefined && battleIds.has(rule.battleId))))
-    .reduce((sum, rule) => sum + rule.ap, 0);
-  return ap + coming < needed ? needed - ap - coming : undefined;
 }

@@ -9,8 +9,6 @@ export type EncounterChoiceView = {
   textEn: string;
   translationJa: string;
   cost?: number;
-  /** The AP the choice spends (`# ap: -N`; stage 3a), shown like its price. */
-  apCost?: number;
   unavailableReason?: string;
 };
 
@@ -69,9 +67,8 @@ export function EncounterChoices({
                 label={`選択肢${part}`}
                 onDoubleTap={() => { if (choice.translationJa) revealTranslation(learning, id, part); }}
               />}
-              {(hasPrices || !!choice.apCost) && <div className="encounter-choice-meta">
-                {hasPrices && <span>{choice.cost ? formatMoney(choice.cost) : "無料"}</span>}
-                {choice.apCost ? <span>AP {choice.apCost}</span> : null}
+              {hasPrices && <div className="encounter-choice-meta">
+                <span>{choice.cost ? formatMoney(choice.cost) : "無料"}</span>
               </div>}
             </div>
             {choice.translationJa && !jaOnly && <button

@@ -4,7 +4,7 @@ import { errorText } from "./cli-error";
 import { formatJourneyBalance, journeyBalance } from "./journey-balance";
 import { balanceInputs } from "./journey-balance-input";
 
-// npm run balance:report -- [--journey <journeyId>] [--out <file>]: every source and sink of money, AP and the
+// npm run balance:report -- [--journey <journeyId>] [--out <file>]: every source and sink of money and the
 // relationship values of a journey (all journeys without --journey), city by city, from the last content:build
 // (src/content/generated/; the sample: content:build -- --with-sample). A developer tool for the balance pass
 // (journey-balance.ts); it checks nothing. Markdown on the standard output, or into the --out file.

@@ -5,10 +5,6 @@
   "countryCode": "UZ",
   "nameJa": "タシュケント",
   "themeJa": "市場と緑の道がつなぐ都市",
-  "firstClearReward": {
-    "rewardSourceId": "uz_tashkent_first_clear",
-    "ap": 0
-  },
   "landmarkIdsPlanned": [
     "tashkent_khast_imam",
     "tashkent_chorsu_bazaar",

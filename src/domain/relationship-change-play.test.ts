@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { completedCity, rollTickets, startDateScene, withAp } from "../dev/scenario-builders";
+import { completedCity, rollTickets, startDateScene } from "../dev/scenario-builders";
 import { advanceDate, chooseDate, finishDate, type GameState } from "./game";
 import { describeRelationshipChange, relationshipChange } from "./relationship-change";
 
@@ -35,7 +35,7 @@ function playDate(start: GameState) {
 describe("relationship changes of a real date", () => {
   for (const [roll, ticket] of Object.entries(rollTickets)) {
     it(`equal the deltas, reaction and chance the date saved for each reply (${roll} ticket)`, () => {
-      const start = startDateScene(withAp(completedCity("milano"), 12), dateId, ticket);
+      const start = startDateScene(completedCity("milano"), dateId, ticket);
       const { changes, last, finished } = playDate(start);
       expect(changes.length).toBe(start.activeDate!.randomPlan.length);
       changes.forEach(({ after, change }, index) => {

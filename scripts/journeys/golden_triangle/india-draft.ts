@@ -24,7 +24,14 @@ function withCurrentPlaceFields(catalog: unknown): unknown {
   const places = (catalog as { places: unknown[] }).places.map((place) => place && typeof place === "object"
     ? Object.fromEntries(Object.entries(place).map(([key, value]) => [key === "backgroundAssetId" ? "backgroundId" : key, value]))
     : place);
-  return { ...catalog, places };
+  // The research's events still carry the AP cost the game no longer has (AP removed, 2026-11-29 user decision).
+  const events = (catalog as { events?: unknown }).events;
+  return { ...catalog, places, ...(Array.isArray(events) ? { events: events.map((event) => event && typeof event === "object"
+    ? Object.fromEntries(Object.entries(event).filter(([key]) => key !== "apCost")) : event) } : {}) };
+}
+/** The research's city without the first-clear AP field the game no longer has (2026-11-29). */
+function withCurrentCityFields(city: unknown): unknown {
+  return city && typeof city === "object" ? Object.fromEntries(Object.entries(city).filter(([key]) => key !== "firstClearReward")) : city;
 }
 const followupSchema = z.object({
   records: z.array(z.object({ placeId: z.string().regex(/^[a-z][a-z0-9_]*$/), cityId: z.string().optional(),
@@ -66,10 +73,7 @@ export function buildIndiaDraft(): Record<string, unknown> {
   const usedPlaceIds = new Set<string>();
   const usedEventIds = new Set<string>();
   for (const [index, id] of sequence.entries()) {
-    const sourceCity = citySchema.parse(readJson(`${research}/cities/${id}.json`));
-    // The first-clear reward is NOT the city-clear reward. Until it is decided,
-    // use the placeholder <prefix>_<city>_first_clear with 0 AP (gt = manifest authoring.eventPrefix).
-    const city = citySchema.parse({ ...sourceCity, firstClearReward: { rewardSourceId: `gt_${id}_first_clear`, ap: 0 } });
+    const city = citySchema.parse(withCurrentCityFields(readJson(`${research}/cities/${id}.json`)));
     const original = travelCatalogSchema.parse(withCurrentPlaceFields(readJson(`${research}/travel/${id}.json`)));
     const originalSettings = travelSettingsSchema.parse(readJson(`${research}/travel/${id}-settings.json`));
     const settings = travelSettingsSchema.parse({ ...originalSettings, initialBudget: index === 0 ? journey.initialBudget : 0,
@@ -82,7 +86,6 @@ export function buildIndiaDraft(): Record<string, unknown> {
     const main = original.events.filter((event) => event.category === "main");
     const dates = original.events.filter((event) => event.category === "date");
     if (main.length !== journey.cityPlan.mainTourismCount || dates.length !== journey.cityPlan.dateCount) return fail(`${id} candidate counts`);
-    if (main.some((event) => event.apCost !== 0) || dates.some((event) => event.apCost !== 2)) return fail(`${id} candidate AP`);
     if (new Set(main.map((event) => event.placeId)).size !== main.length || main.some((event) => !city.landmarkIdsPlanned.includes(event.placeId))) return fail(`${id} candidate place`);
     for (const place of original.places) {
       if (usedPlaceIds.has(place.id)) return fail(`duplicate place ${place.id}`);
@@ -154,7 +157,6 @@ export function buildIndiaDraft(): Record<string, unknown> {
     followupResearch: ["venues", "access", "transit", "images"].map((name) => `authoring/journeys/golden_triangle/research/golden-triangle-followup-20261103/${name}.json`),
     warnings: [
       "候補イベント・背景IDは実コンテンツ未接続。クリア条件として使わない。",
-      "firstClearRewardは初回クリア報酬の0 AP仮欄（gt_<都市>_first_clear）で、本来の初回報酬は未決定。都市クリア4APは別のcity_clear報酬。",
       "座標は入口の実測ではない。営業時間はゲーム試作で現地開館時刻ではない。",
       "タクシーは2人分のゲーム推定。異地点の徒歩は未検証のため出力しない。",
       "この制作ドラフトには画像を含みません。登録済み画像の出典と利用条件は content/journeys/golden_triangle/tourism/catalog.json を確認してください。"

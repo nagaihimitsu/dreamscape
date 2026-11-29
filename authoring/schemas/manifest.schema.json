@@ -98,11 +98,6 @@
     "initialState": {
       "type": "object",
       "properties": {
-        "ap": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 9007199254740991
-        },
         "affection": {
           "type": "integer",
           "minimum": -9007199254740991,
@@ -144,7 +139,6 @@
         }
       },
       "required": [
-        "ap",
         "affection",
         "trust",
         "spark",
@@ -156,11 +150,6 @@
     "cityPlan": {
       "type": "object",
       "properties": {
-        "cityClearAp": {
-          "type": "integer",
-          "exclusiveMinimum": 0,
-          "maximum": 9007199254740991
-        },
         "lodgingCost": {
           "type": "integer",
           "minimum": 0,
@@ -178,7 +167,6 @@
         }
       },
       "required": [
-        "cityClearAp",
         "lodgingCost",
         "mainTourismCount",
         "dateCount"

@@ -4550,7 +4550,6 @@
       "titleJa": "ワット・シェントーンを訪ねる",
       "contentStatus": "pending_content",
       "activityMinutes": 60,
-      "apCost": 0,
       "admissionCost": 40000
     },
     {
@@ -4561,7 +4560,6 @@
       "titleJa": "旧王宮・国立博物館を訪ねる",
       "contentStatus": "pending_content",
       "activityMinutes": 60,
-      "apCost": 0,
       "admissionCost": 40000
     },
     {
@@ -4572,7 +4570,6 @@
       "titleJa": "プーシーの丘を訪ねる",
       "contentStatus": "pending_content",
       "activityMinutes": 60,
-      "apCost": 0,
       "admissionCost": 40000
     },
     {
@@ -4583,7 +4580,6 @@
       "titleJa": "ワット・マイを訪ねる",
       "contentStatus": "pending_content",
       "activityMinutes": 60,
-      "apCost": 0,
       "admissionCost": 40000
     },
     {
@@ -4594,7 +4590,6 @@
       "titleJa": "民族学センターを訪ねる",
       "contentStatus": "pending_content",
       "activityMinutes": 45,
-      "apCost": 2,
       "admissionCost": 0
     },
     {
@@ -4605,7 +4600,6 @@
       "titleJa": "ヘウアン・チャン文化遺産の家を訪ねる",
       "contentStatus": "pending_content",
       "activityMinutes": 45,
-      "apCost": 2,
       "admissionCost": 0
     },
     {
@@ -4616,7 +4610,6 @@
       "titleJa": "ワット・セーンを訪ねる",
       "contentStatus": "pending_content",
       "activityMinutes": 45,
-      "apCost": 2,
       "admissionCost": 0
     },
     {
@@ -4627,7 +4620,6 @@
       "titleJa": "ワット・ポンパオを訪ねる",
       "contentStatus": "pending_content",
       "activityMinutes": 45,
-      "apCost": 2,
       "admissionCost": 0
     },
     {
@@ -4638,7 +4630,6 @@
       "titleJa": "ホー・パバーンを訪ねる",
       "contentStatus": "pending_content",
       "activityMinutes": 45,
-      "apCost": 2,
       "admissionCost": 0
     },
     {
@@ -4649,7 +4640,6 @@
       "titleJa": "ルアンパパーン夜市を訪ねる",
       "contentStatus": "pending_content",
       "activityMinutes": 45,
-      "apCost": 2,
       "admissionCost": 0
     }
   ]

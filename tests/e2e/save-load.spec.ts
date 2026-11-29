@@ -15,10 +15,9 @@ test("autosaved progress, a battle question, the English note and the text speed
   expect(await readSave(page)).toMatchObject({ playerName: balance.defaultPlayerName, heroineName: balance.defaultHeroineName });
   await ops.goTo(page, "p_duomo");
   await ops.readGuideToBattle(page);
-  const beforeBattle = await readSave(page);
 
   // docs/07 acceptance 5 and 「将来のテスト」 (battle save): reloading on a question
-  // resumes that same question; docs/07 acceptance 2: its rewards and AP are granted once.
+  // resumes that same question, and a reload on its result keeps the result.
   const question = await playUntil(page, (state) => state.activeBattle?.phase === "question" && state.activeBattle.roundIndex === 1);
   const questionText = await page.getByTestId("battle-question").getByRole("heading", { level: 2 }).textContent();
   await page.reload();
@@ -26,18 +25,13 @@ test("autosaved progress, a battle question, the English note and the text speed
   expect(await readSave(page)).toEqual(question);
   await expect(page.getByTestId("battle-question").getByRole("heading", { level: 2 })).toHaveText(questionText!);
   const result = await playUntil(page, (state) => state.activeBattle?.phase === "result");
-  const receipt = result.battleRewardReceipt!.entries;
-  expect(receipt.length).toBeGreaterThan(0);
-  expect(result.ap).toBe(beforeBattle.ap + receipt.reduce((sum, entry) => sum + entry.earnedAp, 0));
-  expect(result.claimedRewardIds).toEqual([...beforeBattle.claimedRewardIds, ...receipt.map((entry) => entry.rewardId)]);
   await page.reload();
-  await expect(page.getByTestId("battle-rewards")).toBeVisible();
+  await expect(page.getByTestId("battle-result")).toBeVisible();
   expect(await readSave(page)).toEqual(result);
   // Through Nora's scene after the Duomo's battle, to free time.
   await ops.toFreeTimeThroughScenes(page);
   const progress = await readSave(page);
   expect(progress.completedEpisodeIds).toEqual(["milano_duomo_episode"]);
-  expect(progress.ap).toBe(result.ap);
 
   // The English records (their own save; 英語ノート is not shown for now, 2026-11-20) are kept, and the text speed (the
   // presentation settings) is kept as chosen. 英語ノート has no place in ≡メニュー (Milan has no other page of 「ノート」).
@@ -51,7 +45,6 @@ test("autosaved progress, a battle question, the English note and the text speed
   await page.reload();
   await expect(page.getByTestId("travel-menu")).toBeVisible();
   expect(await readSave(page)).toEqual(progress);
-  await expect(page.getByLabel(`残り${progress.ap}AP`)).toBeVisible();
   await expect(page.getByText("現在地：ドゥオモ広場")).toBeVisible();
   // 前回までのあらすじ shows the Duomo's photo with no credit on the card (2026-11-15 user decision): ≡メニュー's
   // 「画面の出典」 lists it first, with its credit, its licence and the note on its reduced, cropped copy.
@@ -75,16 +68,14 @@ test("autosaved progress, a battle question, the English note and the text speed
   const afterReload = await allStorage(page);
   expect(afterReload[presentationKey]).toBe(kept[presentationKey]);
 
-  // Reloading in the middle of a date returns to the same line without charging AP again (docs/07 acceptance 5, 6).
+  // Reloading in the middle of a date returns to the same line (docs/07 acceptance 5, 6).
   await ops.goTo(page, "p_novecento");
   const date = await playUntil(page, (state) => state.activeDate?.frame.choices.length === 3);
-  expect(date.ap).toBeLessThan(progress.ap);
   await page.reload();
   await expect(page.getByTestId("date-choice")).toHaveCount(3);
   expect(await readSave(page)).toEqual(date);
   await expect(page.getByTestId("date-choice").first()).toContainText(date.activeDate!.frame.choices[0].text);
   const finished = await playUntil(page, (state) => !state.activeDate);
-  expect(finished.ap).toBe(date.ap);
   expect(finished.playedDateIds).toEqual(["milano_novecento_date_01"]);
 });
 

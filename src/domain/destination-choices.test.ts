@@ -3,7 +3,7 @@
 // travel and rest actions the exploration tests walk (listPlayerActions).
 import { describe, expect, it } from "vitest";
 import { journeys } from "../content/journeys";
-import { cityMidway, completedCity, newJourney, withAp } from "../dev/scenario-builders";
+import { cityMidway, completedCity, newJourney } from "../dev/scenario-builders";
 import type { GameState } from "./game";
 import { listPlayerActions } from "./player-action";
 import { getDestinationChoices, getTravelDestinations, getTravelSleepChoices } from "./travel-destinations";
@@ -54,8 +54,8 @@ describe("destination choices", () => {
   });
 
   // The Debug-free states the E2E travel-select spec uses (they must keep existing).
-  it("Milan cleared with 12 AP has a place with two one-route events and one where an unavailable event sits beside a two-mode event", () => {
-    const state = withAp(completedCity("milano"), 12);
+  it("Milan cleared has a place with two one-route events and one where an unavailable event sits beside a two-mode event", () => {
+    const state = completedCity("milano");
     checkState(state);
     const roastery = getDestinationChoices(state, "p_roastery")!;
     expect(roastery.events.length).toBe(2);

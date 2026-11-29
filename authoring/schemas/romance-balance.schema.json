@@ -126,44 +126,12 @@
                   "type": "integer",
                   "minimum": 1,
                   "maximum": 1000
-                },
-                "rewardApBonus": {
-                  "type": "object",
-                  "properties": {
-                    "guide_read": {
-                      "type": "integer",
-                      "minimum": 0,
-                      "maximum": 10
-                    },
-                    "battle_complete": {
-                      "type": "integer",
-                      "minimum": 0,
-                      "maximum": 10
-                    },
-                    "battle_score": {
-                      "type": "integer",
-                      "minimum": 0,
-                      "maximum": 10
-                    },
-                    "episode_clear": {
-                      "type": "integer",
-                      "minimum": 0,
-                      "maximum": 10
-                    },
-                    "city_clear": {
-                      "type": "integer",
-                      "minimum": 0,
-                      "maximum": 10
-                    }
-                  },
-                  "additionalProperties": false
                 }
               },
               "required": [
                 "labelJa",
                 "descriptionJa",
-                "budgetPercent",
-                "rewardApBonus"
+                "budgetPercent"
               ],
               "additionalProperties": false
             },
@@ -182,44 +150,12 @@
                   "type": "integer",
                   "minimum": 1,
                   "maximum": 1000
-                },
-                "rewardApBonus": {
-                  "type": "object",
-                  "properties": {
-                    "guide_read": {
-                      "type": "integer",
-                      "minimum": 0,
-                      "maximum": 10
-                    },
-                    "battle_complete": {
-                      "type": "integer",
-                      "minimum": 0,
-                      "maximum": 10
-                    },
-                    "battle_score": {
-                      "type": "integer",
-                      "minimum": 0,
-                      "maximum": 10
-                    },
-                    "episode_clear": {
-                      "type": "integer",
-                      "minimum": 0,
-                      "maximum": 10
-                    },
-                    "city_clear": {
-                      "type": "integer",
-                      "minimum": 0,
-                      "maximum": 10
-                    }
-                  },
-                  "additionalProperties": false
                 }
               },
               "required": [
                 "labelJa",
                 "descriptionJa",
-                "budgetPercent",
-                "rewardApBonus"
+                "budgetPercent"
               ],
               "additionalProperties": false
             },
@@ -238,44 +174,12 @@
                   "type": "integer",
                   "minimum": 1,
                   "maximum": 1000
-                },
-                "rewardApBonus": {
-                  "type": "object",
-                  "properties": {
-                    "guide_read": {
-                      "type": "integer",
-                      "minimum": 0,
-                      "maximum": 10
-                    },
-                    "battle_complete": {
-                      "type": "integer",
-                      "minimum": 0,
-                      "maximum": 10
-                    },
-                    "battle_score": {
-                      "type": "integer",
-                      "minimum": 0,
-                      "maximum": 10
-                    },
-                    "episode_clear": {
-                      "type": "integer",
-                      "minimum": 0,
-                      "maximum": 10
-                    },
-                    "city_clear": {
-                      "type": "integer",
-                      "minimum": 0,
-                      "maximum": 10
-                    }
-                  },
-                  "additionalProperties": false
                 }
               },
               "required": [
                 "labelJa",
                 "descriptionJa",
-                "budgetPercent",
-                "rewardApBonus"
+                "budgetPercent"
               ],
               "additionalProperties": false
             }

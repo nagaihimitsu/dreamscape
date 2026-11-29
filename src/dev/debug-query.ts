@@ -14,13 +14,12 @@ export const debugSceneLabels: Record<DebugScene, string> = {
 };
 export type DebugDataMode = "real" | "fixture";
 
-/** What Debug opens: a scene of a city, its progress, AP, relationship and the saved reaction ticket. */
+/** What Debug opens: a scene of a city, its progress, relationship and the saved reaction ticket. */
 export type DebugSettings = {
   cityId?: string;
   scene: DebugScene;
   id: string;
   progress: "initial" | "completed";
-  ap: number;
   affection: number;
   trust: number;
   spark: number;
@@ -97,10 +96,10 @@ export function parseClockText(text: string): number | null {
   return Number(match[1]) * 60 + Number(match[2]);
 }
 
-/** The value range the scene picker (場面の確認) offers (AP is also capped by the game's AP limit). */
+/** The value range the scene picker (場面の確認) offers. */
 export const debugValueRanges = {
-  ap: [0, 12], affection: [-20, 20], trust: [-20, 20], spark: [-20, 20],
-} as const satisfies Record<"ap" | "affection" | "trust" | "spark", readonly [number, number]>;
+  affection: [-20, 20], trust: [-20, 20], spark: [-20, 20],
+} as const satisfies Record<"affection" | "trust" | "spark", readonly [number, number]>;
 
 /** A launch URL's values; omitted ones take the scene picker's defaults. `map` shows a prototype city's map. */
 export interface DebugQuery {
@@ -109,7 +108,6 @@ export interface DebugQuery {
   scene: DebugScene | "map";
   target?: string;
   progress?: DebugSettings["progress"];
-  ap?: number;
   affection?: number;
   trust?: number;
   spark?: number;
@@ -147,7 +145,7 @@ const choices = {
   roll: ["positive", "negative"],
 } as const;
 /** URL items in the order a copied URL lists them. */
-export const debugQueryKeys = ["data", "city", "scene", "target", "progress", "ap", "affection", "trust", "spark", "stage", "roll", "from", "prep", "step", "without",
+export const debugQueryKeys = ["data", "city", "scene", "target", "progress", "affection", "trust", "spark", "stage", "roll", "from", "prep", "step", "without",
   "before", "day", "time", "episodes", "flags", "clues", "met", "shot"] as const;
 type QueryKey = (typeof debugQueryKeys)[number];
 const idPattern = /^[a-z][a-z0-9_]*$/;
@@ -253,7 +251,7 @@ export function parseDebugQuery(search: string): ParsedDebugQuery {
 export function debugQueryString(query: DebugQuery): string {
   const values: Record<QueryKey, string | number | undefined> = {
     data: query.dataMode === "fixture" ? "fixture" : undefined, city: query.cityId, scene: query.scene,
-    target: query.target, progress: query.progress, ap: query.ap, affection: query.affection,
+    target: query.target, progress: query.progress, affection: query.affection,
     trust: query.trust, spark: query.spark, stage: query.stage, roll: query.roll, from: query.from, prep: query.prep?.join(","), step: query.step,
     without: query.without?.join(","), before: query.before, day: query.day,
     time: query.time === undefined ? undefined : clockText(query.time), episodes: query.episodes?.join(","), flags: query.flags?.join(","), clues: query.clues?.join(","),
@@ -267,7 +265,7 @@ export function debugQueryString(query: DebugQuery): string {
 /** Every item of the settings, so the URL opens the same scene even if a default changes later. */
 export function settingsQuery(dataMode: DebugDataMode, settings: DebugSettings): DebugQuery {
   return { dataMode, cityId: settings.cityId, scene: settings.scene, target: settings.id || undefined, progress: settings.progress,
-    ap: settings.ap, affection: settings.affection, trust: settings.trust, spark: settings.spark, roll: settings.roll,
+    affection: settings.affection, trust: settings.trust, spark: settings.spark, roll: settings.roll,
     ...(settings.from ? { from: settings.from } : {}), ...(settings.prep?.length ? { prep: settings.prep } : {}), ...(settings.step ? { step: settings.step } : {}),
     ...(settings.without?.length ? { without: settings.without } : {}), ...(settings.before ? { before: settings.before } : {}),
     ...(settings.day !== undefined ? { day: settings.day } : {}), ...(settings.time !== undefined ? { time: settings.time } : {}),

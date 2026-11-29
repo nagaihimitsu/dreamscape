@@ -86,14 +86,12 @@ export type LeafValues = {
    */
   confessionReady: true;
   /**
-   * An ordinary date (kind normal) of the current city can be started now: open by its conditions, not played, AP enough
+   * An ordinary date (kind normal) of the current city can be started now: open by its conditions, not played
    * (the trip and the opening hours are not counted; false while another scene is running). A normal date's own
    * conditions cannot read it (content:build stops: it would read itself). 2026-11-15: e.g. a relationship repair shown
    * only when no ordinary date is left.
    */
   normalDateAvailable: true;
-  /** The AP that can be spent: the AP less the AP kept back for a main part. Stage 3a. */
-  ap: { atLeast?: number; atMost?: number };
   /** A story flag (progression/story.json) was set by a scene's `# set:`; flags never clear. Stage 3a. */
   flag: string;
   /** A scene with the person in its `# person:` was seen (any ending, 「また今度」 included; decision 42). Stage 3a. */
@@ -156,7 +154,6 @@ const LEAF_VALUE_SCHEMAS: { [K in LeafKind]: z.ZodType<LeafValues[K]> } = {
   datesCompleted: ordered(z.object({ atLeast: z.number().int().min(0).optional(), atMost: z.number().int().min(0).optional() }).strict()),
   confessionReady: z.literal(true),
   normalDateAvailable: z.literal(true),
-  ap: ordered(z.object({ atLeast: z.number().int().min(0).optional(), atMost: z.number().int().min(0).optional() }).strict()),
   flag: id,
   met: id,
   condition: id,

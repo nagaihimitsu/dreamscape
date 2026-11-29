@@ -5,10 +5,6 @@
   "countryCode": "IN",
   "nameJa": "デリー",
   "themeJa": "歴史と日常が重なる街",
-  "firstClearReward": {
-    "rewardSourceId": "gt_delhi_first_clear",
-    "ap": 0
-  },
   "landmarkIdsPlanned": [
     "delhi_red_fort",
     "delhi_qutb_minar",

@@ -37,7 +37,7 @@ import { NameCutInPlate, useNameCutIn } from "../../components/NameCutIn";
 import { ComicEffect } from "../../components/ComicEffect";
 import { useDialogueLog } from "../../components/DialogueLog";
 import { EnemyPortrait } from "./EnemyPortrait";
-import { BattleRewards } from "../journey/BattleRewards";
+import { clearedEpisodeOf, EpisodeClear } from "../journey/EpisodeClear";
 import { ReasoningPanel } from "./ReasoningPanel";
 import { ReasoningCutIn } from "./ReasoningCutIn";
 import { QuizCutIn } from "./QuizCutIn";
@@ -132,6 +132,7 @@ export function BattleScreen({
   const question = quiz.questions[active.roundIndex];
   const answer = active.answers[active.roundIndex];
   const outcome = getBattleOutcome(active.score, quiz.questions.length);
+  const clearedEpisode = active.phase === "result" ? clearedEpisodeOf(game) : undefined;
   // The same translation as the option's 「訳を見る」 (shown after a wrong answer whatever the translation settings).
   const correctTranslation = question && learningTranslations[question.textKey]?.optionsJa[question.correctOptionId];
   // 「英語オフ」: the translation shown in the English's place, where the question has one (else its English stays).
@@ -206,7 +207,7 @@ export function BattleScreen({
     playSe(perfectAnswer ? "quiz_perfect" : answer.correct ? "quiz_correct" : "quiz_incorrect");
   }, [active.phase, answer, animatedAnswer, answerKey, perfectAnswer, holding]);
   // The result's sound as the result comes in this mounted screen (a restored result is silent), the same whatever the
-  // score; the result of a city finale that shows 「都市クリア」 (BattleRewards) rings city_clear instead.
+  // score; the result of a city finale that completes its city (EpisodeClear) rings city_clear instead.
   const shownPhase = useRef(active.phase);
   useEffect(() => {
     const before = shownPhase.current;
@@ -559,9 +560,11 @@ export function BattleScreen({
               </p>
             </div>
             <div className="battle-result-card">
-              <div className="battle-result-body">
-                <BattleRewards game={game} />
-              </div>
+              {clearedEpisode && (
+                <div className="battle-result-body">
+                  <EpisodeClear episode={clearedEpisode} />
+                </div>
+              )}
               {/* What to do next, at the card's bottom in thumb reach (2026-11-14, the phone UI audit: it floated
                   mid-card), held there while a long result scrolls above it (battle.css). */}
               <div className="battle-result-foot">

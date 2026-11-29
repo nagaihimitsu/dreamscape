@@ -92,7 +92,7 @@ describe("condition texts", () => {
   it.each([
     ["", "Empty condition"], ["not", "Empty condition after not"], ["item smp_x sold", "Write the condition part \"item\""],
     ["time noon", "time day|night"], ["day > 2", "day >= N"], ["weekday 7", "weekday 5,6"], ["visited", "visited <landmark>"],
-    ["ap >= -1", "Invalid condition"], ["met", "met <person>"], ["flag a b", "flag <flag>"], ["condition", "condition <name>"],
+    ["met", "met <person>"], ["flag a b", "flag <flag>"], ["condition", "condition <name>"],
     ["rel charm >= 3", "rel affection|trust|spark"], ["rel affection > 3", "rel affection >= N"], ["rel affection >= 1.5", "rel affection >= N"],
     ["money >= -1", "Invalid condition"], ["stage >= 5", "Invalid condition"], ["couple yes", 'Write the condition part "couple" as: couple'],
     ["date_since_rejection agra", 'Write the condition part "date_since_rejection" as: date_since_rejection'],

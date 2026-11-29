@@ -615,8 +615,7 @@
       "placeId": "mihon_clock_tower",
       "category": "main",
       "titleJa": "止まった針の理由",
-      "activityMinutes": 60,
-      "apCost": 0
+      "activityMinutes": 60
     },
     {
       "id": "smp_mihon_special_b_market",
@@ -624,8 +623,7 @@
       "placeId": "mihon_market",
       "category": "main",
       "titleJa": "誰も時間を守らない？",
-      "activityMinutes": 40,
-      "apCost": 0
+      "activityMinutes": 40
     },
     {
       "id": "smp_mihon_special_c_library",
@@ -633,8 +631,7 @@
       "placeId": "mihon_library",
       "category": "main",
       "titleJa": "記録にない約束",
-      "activityMinutes": 40,
-      "apCost": 0
+      "activityMinutes": 40
     },
     {
       "id": "smp_mihon_date_tower_square",
@@ -642,8 +639,7 @@
       "placeId": "mihon_clock_tower",
       "category": "date",
       "titleJa": "三時までの席",
-      "activityMinutes": 45,
-      "apCost": 2
+      "activityMinutes": 45
     },
     {
       "id": "smp_mihon_finale",
@@ -651,8 +647,7 @@
       "placeId": "mihon_clock_tower",
       "category": "main",
       "titleJa": "時計を動かす日",
-      "activityMinutes": 45,
-      "apCost": 0
+      "activityMinutes": 45
     }
   ],
   "nightLinesJa": [

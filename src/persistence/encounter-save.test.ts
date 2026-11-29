@@ -13,7 +13,7 @@ class MemoryStorage implements StorageLike {
 }
 // An encounter Debug opens in its landmark's observation (the Galleria's wish; Nora and Tino come after their battles).
 const initial: DebugSettings = {
-  scene: "encounter", id: "galleria_fortune", progress: "completed", ap: 9,
+  scene: "encounter", id: "galleria_fortune", progress: "completed",
   affection: 0, trust: 0, spark: 0, roll: "positive",
 };
 

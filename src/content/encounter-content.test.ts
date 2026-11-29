@@ -73,7 +73,6 @@ describe("encounter build integration", () => {
     const city = JSON.parse(await readFile(cityFile, "utf8"));
     await writeFile(path.join(fixture, "content/journeys/milano/cities/fixture_city.json"), JSON.stringify({
       ...city, id: "fixture_city", nameJa: "試験都市", landmarkIdsPlanned: [], productionStatus: "prototype",
-      firstClearReward: { rewardSourceId: "fixture_first_clear", ap: 1 },
     }));
     const journeyFile = path.join(fixture, "content/journeys/milano/manifest.json");
     const journeyManifest = JSON.parse(await readFile(journeyFile, "utf8"));

@@ -8,7 +8,7 @@ import type { SceneEntry } from "../src/content/scene-schemas";
 // A tour's steps in the scene table (tour stages 2b, 3; `# at: tour <tour> <step>`): a leg's narration (`# scene: tour_leg`), its
 // in-car encounter (`# priority: after leg`) and the scenes before and after a step, and what content:build refuses: an unknown
 // tour or step, `after leg` off a leg, a narration elsewhere than at one leg or with choices or effects, two narrations or two
-// in-car encounters on one leg (unless each has a # when:, 2026-11-26), and money, an AP reward, 「また今度」 or a repetition in an in-car encounter.
+// in-car encounters on one leg (unless each has a # when:, 2026-11-26), and money, 「また今度」 or a repetition in an in-car encounter.
 
 const top = "INCLUDE modules.ink\n-> DONE\n";
 /** The fictional tour smp_x_tour_fort: out (a leg), visit (an event step), back (a leg), in the city x. */
@@ -41,10 +41,9 @@ describe("a tour's steps in the scene table (tour stages 2b, 3)", () => {
       { id: "smp_x_home", kind: "talk", cityId: "x", at: [{ tour: "smp_x_tour_fort", step: "back" }], priority: 1 },
     ]);
     expect(scenes[2].options).toEqual([{ id: "yes", knot: "smp_x_out_car", translated: true, rel: { trust: 1 }, set: ["smp_x_flag"] }]);
-    // A narration may read cond("…") (the walk sets each both ways) and spend nothing; an in-car encounter may spend AP.
+    // A narration may read cond("…") (the walk sets each both ways) and spend nothing.
     expect(scenesOf(["smp_x_out_leg", narration("out"), '{ cond("couple"): a | b }\n-> END\n'])[0].conds).toEqual(["couple"]);
     expect(tourMomentErrors(scenes)).toEqual([]);
-    expect(tourMomentErrors(scenesOf(["smp_x_out_car", encounter("out"), choice("yes", "    # ap: -1\n")]))).toEqual([]);
   });
 
   const refusals: [what: string, knots: [string, string, string?][], message: string][] = [
@@ -63,7 +62,7 @@ describe("a tour's steps in the scene table (tour stages 2b, 3)", () => {
     expect(() => scenesOf(...knots)).toThrow(message);
   });
 
-  it("refuses two narrations or two in-car encounters on one leg, and money, an AP reward, 「また今度」 or a repetition in the car", () => {
+  it("refuses two narrations or two in-car encounters on one leg, and money, 「また今度」 or a repetition in the car", () => {
     expect(tourMomentErrors(scenesOf(["smp_x_a", narration("out")], ["smp_x_b", narration("out")])))
       .toEqual(["A tour leg has one narration: smp_x_a, smp_x_b are all # scene: tour_leg at # at: tour smp_x_tour_fort step out"]);
     expect(tourMomentErrors(scenesOf(["smp_x_a", encounter("back")], ["smp_x_b", encounter("back", "# when: couple\n")])))
@@ -78,7 +77,6 @@ describe("a tour's steps in the scene table (tour stages 2b, 3)", () => {
     for (const [extra, body, named] of [
       ["", choice("pay", "    # money: -100\n"), "the choice pay's # money:"],
       ["# on_done: money +50\n", undefined, "# on_done: money"],
-      ["", choice("gain", "    # ap: +1\n"), "the choice gain's # ap: +1"],
       ["", choice("wait", "    # later\n"), "the choice wait's # later (「また今度」)"],
       ["# repeat: always\n", undefined, "# repeat: always"],
     ] as const) {

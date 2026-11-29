@@ -5,10 +5,6 @@
   "countryCode": "UZ",
   "nameJa": "ブハラ",
   "themeJa": "池と交易ドームを歩く街",
-  "firstClearReward": {
-    "rewardSourceId": "uz_bukhara_first_clear",
-    "ap": 0
-  },
   "landmarkIdsPlanned": [
     "bukhara_ark",
     "bukhara_poi_kalyan",

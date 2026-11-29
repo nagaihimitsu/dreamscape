@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import path from "node:path";
 import { z } from "zod";
 import { battleSchema, citySchema, dateSchema, effectSchema, presentationSchema } from "../src/content/schemas";
-import { episodeSchema, rewardRuleSchema } from "../src/content/journey-schemas";
+import { episodeSchema } from "../src/content/journey-schemas";
 import { landmarkSchema, tourismClueSchema, tourismCatalogSchema } from "../src/content/tourism-schemas";
 import { travelCatalogSchema, travelEventSchema, travelSettingsSchema } from "../src/content/travel-schemas";
 import { dateDestinationsSchema } from "../src/content/date-destinations";
@@ -33,7 +33,6 @@ export type JourneyScaffoldInput = {
   plannedLandmarks: Record<string, string[]>;
   observations: z.infer<typeof tourismClueSchema>[];
   destinations: z.infer<typeof dateDestinationsSchema>["destinations"];
-  cityClearAp: number;
 };
 
 /**
@@ -93,7 +92,6 @@ export function journeyRequirements(input: JourneyScaffoldInput, selectedCityIds
 export function buildJourneyFragments(input: JourneyScaffoldInput, rawNarrative: unknown, selectedCityIds?: string[]) {
   const narrative = journeyNarrativeSchema.parse(rawNarrative);
   const episodes: z.infer<typeof episodeSchema>[] = [];
-  const rewards: z.infer<typeof rewardRuleSchema>[] = [];
   const battles: z.infer<typeof battleSchema>[] = [];
   const dates: z.output<typeof dateSchema>[] = [];
   const landmarks: z.infer<typeof landmarkSchema>[] = [];
@@ -118,14 +116,6 @@ export function buildJourneyFragments(input: JourneyScaffoldInput, rawNarrative:
   exactKeys(narrative.main, expectedMain, "main");
   exactKeys(narrative.dates, expectedDates, "dates");
   exactKeys(narrative.finales, requirements.map((item) => item.cityId), "finales");
-  const addRewards = (episodeId: string, finale: boolean) => {
-    const rules = finale ? [["battle_complete", 1, null], ["battle_score", 1, 3], ["city_clear", input.cityClearAp, null]] as const
-      : [["guide_read", 1, null], ["battle_complete", 1, null], ["battle_score", 1, 2], ["episode_clear", 1, null]] as const;
-    for (const [trigger, ap, minScore] of rules) rewards.push(rewardRuleSchema.parse({
-      id: `${episodeId}_${trigger}`, episodeId, trigger, ap, minScore,
-      titleJa: trigger === "city_clear" ? "都市を初めてクリア" : trigger === "guide_read" ? "観光案内を初めて読了" : trigger === "battle_score" ? "初めて規定数に正解" : trigger === "episode_clear" ? "観光を初めてクリア" : "クイズを初めて完了",
-    }));
-  };
   for (const plan of requirements) {
     const travel = input.cities.find((city) => city.cityId === plan.cityId)!;
     for (const item of plan.main) {
@@ -147,7 +137,6 @@ export function buildJourneyFragments(input: JourneyScaffoldInput, rawNarrative:
         enemyDescriptionJa: script.enemyDescriptionJa, storyId: item.battleStoryId, quizId: item.quizId,
         // The battle's Ink calls -> quiz(1) -> … -> quiz(3) -> itself (stage 5).
         backgroundId: place.backgroundId, portrait: "abstract" }));
-      addRewards(event.id, false);
     }
     for (const item of plan.dates) {
       const event = travel.events.find((entry) => entry.id === item.eventId)!;
@@ -162,7 +151,7 @@ export function buildJourneyFragments(input: JourneyScaffoldInput, rawNarrative:
           responseProfileId: profile, memoryId: item.memoryId }));
       }
       dates.push(dateSchema.parse({ id: item.eventId, kind: "normal", chapterId: plan.cityId,
-        titleJa: script.titleJa, descriptionJa: script.descriptionJa, apCost: event.apCost, storyId: item.storyId,
+        titleJa: script.titleJa, descriptionJa: script.descriptionJa, storyId: item.storyId,
         when: { episodesCompleted: { city: plan.cityId, atLeast: 1 } }, destinationId: destination.id, backgroundId: place.backgroundId,
         choiceCount: 2, effectCount: 2 }));
     }
@@ -183,11 +172,10 @@ export function buildJourneyFragments(input: JourneyScaffoldInput, rawNarrative:
     if (costs.size !== 1) throw new Error(`journey:scaffold: 地点 ${place.id} の出来事の入場料（admissionCost）がそろっていません。`);
     const admissionCost = [...costs][0];
     finaleEvents.push(travelEventSchema.parse({ id: plan.finale.eventId, cityId: plan.cityId, placeId: place.id,
-      category: "main", titleJa: script.titleJa, activityMinutes: script.activityMinutes, apCost: 0,
+      category: "main", titleJa: script.titleJa, activityMinutes: script.activityMinutes,
       ...(admissionCost ? { admissionCost } : {}), contentStatus: "pending_content" }));
-    addRewards(plan.finale.eventId, true);
   }
-  return { episodes, rewards, battles, dates, landmarks, clues, finaleEvents, effects, memories };
+  return { episodes, battles, dates, landmarks, clues, finaleEvents, effects, memories };
 }
 
 /** `sources`: the loaded content, when the caller already has it. */
@@ -232,5 +220,5 @@ export function loadJourneyScaffold(root: string, journeyId: string, sources = l
   }
   // The hotel of each city (valid settings): its place file holds the city's epilogue. It is never a finale's place.
   const hotelPlaceIds = Object.fromEntries(cities.map((city) => [city.cityId, travelSettingsSchema.parse(requireCity(sources, city.cityId).settings).hotelPlaceId]));
-  return { cities, plannedLandmarks, observations, destinations, cityClearAp: journey.cityPlan.cityClearAp, eventPrefix: profile.eventPrefix, imageAssetIds, hotelPlaceIds };
+  return { cities, plannedLandmarks, observations, destinations, eventPrefix: profile.eventPrefix, imageAssetIds, hotelPlaceIds };
 }

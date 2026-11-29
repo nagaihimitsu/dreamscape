@@ -119,14 +119,14 @@ function templateOf(content: DebugTemplateContent, journey: Journey, cityId: str
       content.tourismClues.some((clue) => clue.id === id && clue.landmarkId === landmark.id));
     return battle && landmark && battle.reasoning && ownClues(battle.reasoning.caseClueIds) ? [{ storyBattle, battle, landmark }] : [];
   })[0];
-  // A plain encounter that gives an item of this city: no quiz, no AP alternative, no item needed to choose.
+  // A plain encounter that gives an item of this city: no quiz, no item needed to choose.
   // A place file's encounter (stage 3a) gives its item by # on_done: item and needs nothing by # give:/# use:/# requires:.
   const encounter = content.encounters.encounters.flatMap((event) => {
     const place = placeSceneById(event.id);
     const plain = place ? place.kind === "encounter" && place.options.every((option) => !option.give && !option.use && !option.requires)
       : event.options.every((option) => !option.requiresItemId && !option.consumeItemId && !option.giftItemId);
     const itemId = place ? place.done.items?.[0] : event.completionItemId;
-    const item = event.cityId === cityId && !event.quiz && !event.alternativeApRewardId && plain
+    const item = event.cityId === cityId && !event.quiz && plain
       ? content.encounters.items.find((entry) => entry.id === itemId && entry.cityId === cityId) : undefined;
     return item ? [{ encounter: event, item }] : [];
   })[0];

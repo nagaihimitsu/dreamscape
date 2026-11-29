@@ -189,7 +189,7 @@ export function epilogueOpening(input: GameState, cityId: string, authored = fal
       (state.activeBattle && state.activeBattle.phase !== "result") || !finale?.epilogueStoryId || state.occasion ||
       (authored ? !canStartAuthoredEpilogue(state, cityId) : !state.completedCityIds.includes(cityId) || isAuthoredEpilogueCity(cityId)))
     return null;
-  return { ...state, activeBattle: null, battleRewardReceipt: null };
+  return { ...state, activeBattle: null };
 }
 
 export function startCityEpilogue(
@@ -212,7 +212,6 @@ export function beginCityEpilogue(state: GameState, cityId: string): GameState {
     ...state,
     revision: state.revision + 1,
     activeBattle: null,
-    battleRewardReceipt: null,
     activeEpilogue: {
       episodeId: finale.id,
       contentHash: storyFingerprint(storyId),

@@ -100,7 +100,7 @@ export function deliverSns(state: GameState, night: SnsNight = nightNow(state)):
 
 /**
  * The player's like of an arrived post, pressed (2026-11-26): liked, or taken back when it was. It changes no relationship
- * value, item, money or AP; a writer's `liked <post>` reads it. Unchanged for a post that has not arrived or a stale revision.
+ * value, item or money; a writer's `liked <post>` reads it. Unchanged for a post that has not arrived or a stale revision.
  */
 export function toggleSnsLike(state: GameState, postId: string, expectedRevision: number): GameState {
   if (state.revision !== expectedRevision || !arrivedPost(state, postId)) return state;

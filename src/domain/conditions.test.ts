@@ -9,9 +9,9 @@ const base = createGame();
 const at = (minute: number): GameState => ({ ...base, travel: { ...base.travel, minute } });
 const record = (battleId: string, attempts = 1): GameState["battleRecords"][number] =>
   ({ battleId, attempts, firstScore: 0, bestScore: 0, lastScore: 0 });
-/** The new game's city: its ordinary dates, and a state where its episodes are done and AP is plenty (an ordinary date opens). */
+/** The new game's city: its ordinary dates, and a state where its episodes are done (an ordinary date opens). */
 const ordinaryHere = dates.filter((date) => date.kind === "normal" && date.chapterId === base.currentCityId).map((date) => date.id);
-const datesOpen: GameState = { ...base, ap: 12,
+const datesOpen: GameState = { ...base,
   completedEpisodeIds: episodes.filter((episode) => episode.cityId === base.currentCityId).map((episode) => episode.id) };
 /** The confession's thresholds met (romance/progression.json): the relationship values and the ordinary dates it counts. */
 const ready: GameState = { ...base, affection: progression.confession.minAffection, trust: progression.confession.minTrust,
@@ -75,8 +75,7 @@ const TRUTH: Record<(typeof LEAF_KINDS)[number], [Leaf, GameState, GameState]> =
     { ...base, playedDateIds: [dates.find((date) => date.kind === "confession")!.id] }],
   confessionReady: [{ confessionReady: true }, ready, { ...ready, spark: ready.spark - 1 }],
   normalDateAvailable: [{ normalDateAvailable: true }, datesOpen, { ...datesOpen, playedDateIds: ordinaryHere }],
-  // Stage 3a: the AP that can be spent, a flag, a person met (a seen scene naming them), a named condition.
-  ap: [{ ap: { atLeast: 2 } }, { ...base, ap: 2 }, { ...base, ap: 1 }],
+  // Stage 3a: a flag, a person met (a seen scene naming them), a named condition.
   flag: [{ flag: "smp_mihon_lili_told_why" }, { ...base, storyProgress: { lines: {}, flags: ["smp_mihon_lili_told_why"] } }, base],
   met: [{ met: "smp_mihon_lili" }, { ...base, seenEncounterIds: ["smp_mihon_bookmark_stall"] }, { ...base, seenEncounterIds: ["smp_mihon_bookmark_gift"] }],
   condition: [{ condition: "smp_mihon_lili_heard" },
@@ -169,20 +168,16 @@ describe("meets", () => {
     expect(meets({ ...ready, affection: 99, trust: 99, spark: 99 }, { confessionReady: true })).toBe(true);
   });
 
-  it("reads an ordinary date that can be started now: open, not played, AP enough, no other scene running", () => {
+  it("reads an ordinary date that can be started now: open, not played, no other scene running", () => {
     const part: Condition = { normalDateAvailable: true };
     const available = (state: GameState) => dates.some((date) => date.kind === "normal" && getDateAvailability(state, date.id).available);
     expect(meets(datesOpen, part)).toBe(true);
     expect(meets(base, part)).toBe(available(base));
-    // Without AP no ordinary date starts; one costing no more than the AP left does.
-    const cheapest = Math.min(...dates.filter((date) => ordinaryHere.includes(date.id)).map((date) => date.apCost));
-    expect(meets({ ...datesOpen, ap: cheapest - 1 }, part)).toBe(false);
-    expect(meets({ ...datesOpen, ap: cheapest }, part)).toBe(true);
     // All played, or a scene running (the availability's own rule): none can be started.
     expect(meets({ ...datesOpen, playedDateIds: ordinaryHere }, part)).toBe(false);
     expect(meets({ ...datesOpen, activeEncounter: {} as GameState["activeEncounter"] }, part)).toBe(false);
-    expect(meets({ ...datesOpen, ap: 0 }, { not: part })).toBe(true);
-    for (const state of [base, datesOpen, { ...datesOpen, ap: 1 }, { ...datesOpen, playedDateIds: ordinaryHere.slice(1) }])
+    expect(meets({ ...datesOpen, playedDateIds: ordinaryHere }, { not: part })).toBe(true);
+    for (const state of [base, datesOpen, { ...datesOpen, playedDateIds: ordinaryHere.slice(1) }])
       expect(meets(state, part)).toBe(available(state));
   });
 

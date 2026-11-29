@@ -5,7 +5,6 @@ import { finalizeBattleProgress } from "./chapter";
 import {
   battles,
   battleQuizzes,
-  rewardRules as allRewardRules,
 } from "../content";
 import {
   createGame,
@@ -24,9 +23,6 @@ import {
 } from "./battle";
 import { loadGame, saveGame, SAVE_KEY, type StorageLike } from "../persistence";
 
-const rewardRules = allRewardRules.filter(
-  (rule) => rule.episodeId === "milano_last_supper_episode",
-);
 const battleId = () => battles[0].id;
 const quiz = () => battleQuizzes[battles[0].quizId];
 function romance(state: GameState) {
@@ -115,15 +111,6 @@ describe("three-round quiz battle", () => {
         expected === 3 ? "perfect" : expected === 2 ? "victory" : "defeat",
       );
       expect(romance(state)).toEqual(romance(before));
-      // The first battle also clears its episode, whatever the score.
-      const battleAP = rewardRules
-        .filter(
-          (rule) =>
-            rule.trigger === "battle_complete" || rule.trigger === "episode_clear" ||
-            (rule.trigger === "battle_score" && expected >= rule.minScore!),
-        )
-        .reduce((total, rule) => total + rule.ap, 0);
-      expect(state.ap).toBe(before.ap + battleAP);
       expect(advanceBattle(state, state.revision)).toBe(state);
     },
   );
@@ -179,13 +166,6 @@ describe("three-round quiz battle", () => {
       bestScore: 3,
       lastScore: 0,
     });
-    const allBattleAP = rewardRules
-      .filter(
-        (rule) =>
-          rule.trigger === "battle_complete" || rule.trigger === "battle_score" || rule.trigger === "episode_clear",
-      )
-      .reduce((total, rule) => total + rule.ap, 0);
-    expect(state.ap).toBe(before.ap + allBattleAP);
     expect(advanceBattle(state, state.revision)).toBe(state);
     const revision = state.revision;
     state = leaveBattle(state, revision);
@@ -193,7 +173,7 @@ describe("three-round quiz battle", () => {
     expect(leaveBattle(state, revision)).toBe(state);
     expect(romance(state)).toEqual(romance(before));
   });
-  it("blocks overlapping romance, rewards, names, and battle runs", () => {
+  it("blocks overlapping romance, names, and battle runs", () => {
     const before = seedCurrentFreeTime(createGame());
     const dating = startDate(before, "milano_cafe_01");
     expect(getBattleAvailability(dating, battleId()).available).toBe(false);
@@ -203,7 +183,7 @@ describe("three-round quiz battle", () => {
     expect(startDate(state, "milano_cafe_01")).toBe(state);
     expect(setNames(state, "変更", "変更")).toBe(state);
     expect(leaveBattle(state, state.revision)).toBe(state);
-    // Rewards are recorded only from a battle's result, never while it is still running.
+    // Progress is recorded only from a battle's result, never while it is still running.
     const running = startBattle(createGame(), battleId());
     expect(finalizeBattleProgress(running)).toBe(running);
   });

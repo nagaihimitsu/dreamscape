@@ -56,7 +56,7 @@ describe("the Milan pick and location encounters", () => {
   it("hands the wish's ticket on to Rina's crest room after the battle, where a print uses it once", () => {
     let state = createDebugState({
       scene: "encounter", id: "galleria_fortune", progress: "completed",
-      ap: 9, affection: 0, trust: 0, spark: 0, roll: "positive",
+      affection: 0, trust: 0, spark: 0, roll: "positive",
     });
     for (let step = 0; state.activeEncounter && step < 100; step++) {
       const active = state.activeEncounter;

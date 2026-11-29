@@ -35,7 +35,6 @@ describe("optional Milan moments", () => {
     const finished = playToEnd(during, id).state;
     expect(finished.playedDateIds).toContain(id);
     expect(finished.memories).toContain("sound_memory_rain_pause_01");
-    expect(finished.ap).toBe(during.ap);
     expect(getDateAvailability(finished, id).available).toBe(false);
     expect(startDate(finished, id)).toBe(finished);
   });
@@ -45,7 +44,6 @@ describe("optional Milan moments", () => {
       ...createGame(),
       completedEpisodeIds: ["milano_duomo_episode", "milano_galleria_episode", "milano_last_supper_episode", "milano_castello_episode"],
       memories: ["sound_memory_san_satiro_date_01"],
-      ap: 3,
     };
     const { text } = playToEnd(state, "milano_navigli_date_01");
     expect(text).not.toContain("前にも運河の近くで話しましたね");

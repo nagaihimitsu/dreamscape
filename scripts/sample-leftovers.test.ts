@@ -76,13 +76,12 @@ describe("sample leftovers", () => {
     expect(sampleLeftovers(files({ "stories/encounters/kyoto.ink": code.join("\n") }), codeMarks)).toEqual([]);
   });
 
-  it("leaves shared phrasing alone: word meanings, reward titles and the currency", () => {
+  it("leaves shared phrasing alone: word meanings and the currency", () => {
     const words = sample.files.get("learning/word-meanings.json")!;
-    const rewards = JSON.parse(sample.files.get("progression/journey.json")!.toString("utf8")).rewards;
     const manifest = JSON.parse(sample.files.get("manifest.json")!.toString("utf8"));
     expect(sampleLeftovers(files({
       "learning/word-meanings.json": words,
-      "progression/journey.json": json({ episodes: [], rewards }),
+      "progression/journey.json": json({ episodes: [] }),
       "manifest.json": json({ id: "kyoto_trip", nameJa: "京都の旅", currency: manifest.currency }),
     }))).toEqual([]);
   });

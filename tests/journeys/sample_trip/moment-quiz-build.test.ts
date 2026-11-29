@@ -71,17 +71,14 @@ describe("a moment quiz, as content:build reads it", () => {
     // The coach stop's quiz listed as a special battle of the map.
     const special = { "progression/journey.json": json((value) => {
       const battles = value.storyBattles as Record<string, unknown>[];
-      const { completionReward: _reward, ...copy } = battles[0];
-      battles.push({ ...copy, battleId: "smp_mihon_special_b_coach" });
+      battles.push({ ...battles[0], battleId: "smp_mihon_special_b_coach" });
     }) };
     expect(() => validateContent(sampleWith(special))).toThrow("時点のクイズは地図に置けません：smp_mihon_special_b_coach");
   });
 
-  it("stops a head # on_done: that spends money or AP, and lets one that gives", () => {
+  it("stops a head # on_done: that spends money, and lets one that gives", () => {
     expect(() => validateContent(sampleWith(head("# priority: -3\n", "# priority: -3\n# on_done: money -5\n"))))
-      .toThrow("時点のクイズの頭の # on_done: は、お金・APを減らせません");
-    expect(() => validateContent(sampleWith(head("# priority: -3\n", "# priority: -3\n# on_done: ap -1\n"))))
-      .toThrow("時点のクイズの頭の # on_done: は、お金・APを減らせません");
+      .toThrow("時点のクイズの頭の # on_done: は、お金を減らせません");
     expect(() => validateContent(sampleWith(head("# priority: -3\n", "# priority: -3\n# on_done: money +5\n")))).not.toThrow();
   });
 

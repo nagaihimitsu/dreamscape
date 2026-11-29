@@ -24,7 +24,7 @@ function journey(id: string, order: number, cityId: string, prefix?: string, nam
   return {
     [`${folder(id)}/manifest.json`]: json({ schemaVersion: 1, order, id, ...(nameJa ? { nameJa } : {}), status: "preparing", cities: [{ id: cityId, nameJa: "テスト市" }],
       ...(prefix ? { authoring: { eventPrefix: prefix } } : {}) }),
-    [`${folder(id)}/cities/${cityId}.json`]: json({ id: cityId, firstClearReward: { rewardSourceId: `${prefix ?? id}_${cityId}_clear` } }),
+    [`${folder(id)}/cities/${cityId}.json`]: json({ id: cityId }),
     [`${folder(id)}/travel/${cityId}.json`]: json({ cityId, places: [], events: [] }),
     [`${folder(id)}/travel/${cityId}-settings.json`]: json({}),
   };
@@ -141,7 +141,7 @@ describe("journey ID prefixes", () => {
     ...journey("trip_a", 10, "a_city", "ta"),
     // trip_b comes first in the merged catalogs; positions are those inside trip_a's files.
     ...journey("trip_b", 5, "b_city"),
-    [`${folder("trip_a")}/cities/a_city.json`]: json({ id: "a_city", firstClearReward: { rewardSourceId: "a_city_clear" } }),
+    [`${folder("trip_a")}/cities/a_city.json`]: json({ id: "a_city" }),
     [`${folder("trip_a")}/progression/journey.json`]: json({ schemaVersion: 1, episodes: [{ id: "ta_episode" }, { id: "episode_two" }] }),
     [`${folder("trip_a")}/romance/date_destinations.json`]: json({ schemaVersion: 1,
       destinations: [{ id: "a_city_garden" }, { id: "ta_garden" }] }),
@@ -164,7 +164,6 @@ describe("journey ID prefixes", () => {
       'ID without the journey prefix: content/journeys/trip_a/stories/dates/garden.ink "dates/garden" ' +
       '(story file names of trip_a start with "ta_" or are a city ID)',
       `ID without the journey prefix: content/journeys/trip_a/quizzes/ta_quiz.json questions[1] "q2" (${convention})`,
-      `ID without the journey prefix: content/journeys/trip_a/cities/a_city.json firstClearReward.rewardSourceId "a_city_clear" (${convention})`,
     ]);
   });
 

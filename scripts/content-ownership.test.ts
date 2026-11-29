@@ -65,8 +65,7 @@ beforeEach(() => {
     when: { all: [{ episodesCompleted: { city: "delhi", atLeast: 1 } }, { episodeCompleted: "gt_delhi_episode" }] },
   }] });
   write(`${gt}/progression/journey.json`, { schemaVersion: 1,
-    episodes: [{ id: "gt_delhi_episode", cityId: "delhi", landmarkId: "delhi_red_fort", battleId: "gt_battle" }],
-    rewards: [{ id: "gt_reward", episodeId: "gt_delhi_episode" }] });
+    episodes: [{ id: "gt_delhi_episode", cityId: "delhi", landmarkId: "delhi_red_fort", battleId: "gt_battle" }] });
   write(`${gt}/battles/catalog.json`, { schemaVersion: 1, battles: [{
     id: "gt_battle", landmarkId: "delhi_red_fort", storyId: "battles/gt_battle", quizId: "gt_quiz", backgroundId: "gt_bg_red_fort",
   }] });

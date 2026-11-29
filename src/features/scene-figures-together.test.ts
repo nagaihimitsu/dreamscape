@@ -9,7 +9,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterAll, describe, expect, it, vi } from "vitest";
 import { dates } from "../content";
 import {
-  cityStart, completedCity, openBattleScene, openEpilogueScene, openTourismScene, rollTickets, startDateScene, withAp,
+  cityStart, completedCity, openBattleScene, openEpilogueScene, openTourismScene, rollTickets, startDateScene,
 } from "../dev/scenario-builders";
 import type { GameState } from "../domain/game";
 import type { StoryFrame } from "../story/frame-reader";
@@ -46,7 +46,7 @@ function atLine<K extends "activeDate" | "activeBattle" | "activeEpilogue" | "ac
 
 describe("a date with two people opposite her (RomanceScene): Guru ka Taal, the father and the son", () => {
   const DATE = "gt_agra_date_guru_ka_taal";
-  const start = startDateScene(withAp(completedCity("agra"), 12), DATE, rollTickets.positive);
+  const start = startDateScene(completedCity("agra"), DATE, rollTickets.positive);
   const render = (game: GameState) => drawn(renderToStaticMarkup(createElement(RomanceScene, {
     game, date: dates.find((date) => date.id === DATE), speed: 0, onSpeed: nothing, reduceMotion: true, onSelect: () => true, onAdvance: nothing,
     onFinish: nothing })));

@@ -26,7 +26,7 @@ import type { DialogueObserver } from "./dialogue-expression-validation";
 // - a path meets two `then:` (the head's counts; A8);
 // - a choice point can be reached in a state where no choice can be chosen (A10): a choice counts
 //   when it needs nothing, or when what it needs is guaranteed (the head's `# when:` and the cond texts
-//   read true on the path; minus the items given or used before on the path, and, for money and AP, the
+//   read true on the path; minus the items given or used before on the path, and, for money, the
 //   payments and gains of the choices before it on the path: docs/13 4.2, one rule for every need);
 // - a choice without `# option:` has effects (readPlaceFile already stops it) or an option ID the
 //   table does not know.
@@ -62,7 +62,7 @@ export type SceneWalkInput = {
   when?: Condition;
   /** The head's own `then:` (counted on every path). */
   headThen?: boolean;
-  /** What the scene keeps back to pay when done (an inserted scene's `# on_done: money -X`, `ap -N`). */
+  /** What the scene keeps back to pay when done (an inserted scene's `# on_done: money -X`). */
   done?: SceneDone;
   itemIds: readonly string[];
   memoryIds: readonly string[];
@@ -220,11 +220,9 @@ export function walkScene(walked: SceneWalkInput): number {
   const optionById = new Map(input.options.map((option) => [option.id, option]));
   const headLeaves = input.when ? requiredLeaves(input.when) : [];
   const reserveMoney = Math.max(0, -(input.done?.money ?? 0));
-  const reserveAp = Math.max(0, -(input.done?.ap ?? 0));
-  /** The least money (AP) the leaves guarantee: their largest `money >= N` (`ap >= N`). */
-  const floorOf = (leaves: readonly Leaf[], kind: "money" | "ap") => Math.max(0, ...leaves.flatMap((leaf) =>
-    kind === "money" ? ("money" in leaf && leaf.money.atLeast !== undefined ? [leaf.money.atLeast] : [])
-      : ("ap" in leaf && leaf.ap.atLeast !== undefined ? [leaf.ap.atLeast] : [])));
+  /** The least money the leaves guarantee: their largest `money >= N`. */
+  const moneyFloorOf = (leaves: readonly Leaf[]) => Math.max(0, ...leaves.flatMap((leaf) =>
+    "money" in leaf && leaf.money.atLeast !== undefined ? [leaf.money.atLeast] : []));
   const parsedConds = new Map(input.conds.map((text) => [text, parseConditionText(text)]));
   const profiled = input.options.some((option) => option.profile);
   const { assignments } = condWalk(input.conds);
@@ -239,8 +237,8 @@ export function walkScene(walked: SceneWalkInput): number {
     type Path = { saved: string; overrides: Record<string, boolean>; trueTexts: string[]; spent: string[]; thens: number; romance: number; speaker: Speaker;
       /** A battle's quizzes called so far, its score and whether it reached its reasoning stop. */
       quizzes: number; score: number; reasoned: boolean;
-      /** What the choices before on the path paid (negative) or gave (positive): money and AP. */
-      money: number; ap: number;
+      /** What the choices before on the path paid (negative) or gave (positive): money. */
+      money: number;
       /** The mini-games passed since the last other choice set, each left by its 「おまかせ」 outcome (their choice points). */
       autoChain: string[];
       /** The person of the speaker's `# speaker: <person ID>`, kept as the frame keeps it; who stands on the stage (input.stage). */
@@ -346,9 +344,9 @@ export function walkScene(walked: SceneWalkInput): number {
       const call = calls[0];
       if (call && !battle) throw new Error(`-> ${call === "quiz" ? "quiz(n)" : "reasoning"} -> is a battle's call (stage 5): ${input.label} is not a battle`);
       const key = battle
-        ? `${stopKey(choices)}|${JSON.stringify(path.overrides)}|${path.thens}|${path.quizzes}|${path.score}|${path.reasoned}|${path.money}|${path.ap}|` +
+        ? `${stopKey(choices)}|${JSON.stringify(path.overrides)}|${path.thens}|${path.quizzes}|${path.score}|${path.reasoned}|${path.money}|` +
           `${["reasoning_action", "evidence_result", "romance_result"].map((name) => String(story.variablesState.$(name))).join(",")}`
-        : `${story.state.currentPathString}|${JSON.stringify(path.overrides)}|${path.thens}|${path.romance}|${path.money}|${path.ap}|${choices.map((choice) => choice.text).join("/")}`;
+        : `${story.state.currentPathString}|${JSON.stringify(path.overrides)}|${path.thens}|${path.romance}|${path.money}|${choices.map((choice) => choice.text).join("/")}`;
       if (battle) {
         edge(from, key);
         if (!graph.has(key)) graph.set(key, { next: new Set(), where: call === "quiz" ? `quiz(${path.quizzes + 1})` : call === "reasoning" ? `the reasoning stop` :
@@ -396,8 +394,7 @@ export function walkScene(walked: SceneWalkInput): number {
       })];
       const guaranteed = (leaf: Leaf) => guaranteedLeaves.some((other) => sameLeaf(other, leaf));
       // What the scene's start and the path's true conds guarantee, after the path's own payments and gains.
-      const moneyFloor = floorOf(guaranteedLeaves, "money") + path.money;
-      const apFloor = floorOf(guaranteedLeaves, "ap") + path.ap;
+      const moneyFloor = moneyFloorOf(guaranteedLeaves) + path.money;
       const itemGuaranteed = (item: string) => !path.spent.includes(item) && guaranteed({ item: { id: item, is: "held" } });
       const options = choices.map((choice) => {
         const id = parseStoryTags(choice.tags ?? [], input.context).optionId;
@@ -409,12 +406,11 @@ export function walkScene(walked: SceneWalkInput): number {
         if (!option) return true;
         if (option.requires?.some((condition) => !requiredLeaves(condition).length || requiredLeaves(condition).some((leaf) => !guaranteed(leaf)))) return false;
         for (const item of [option.give?.item, option.use].filter((value): value is string => !!value)) if (!itemGuaranteed(item)) return false;
-        // The head's # when: and the path's true conds guarantee money/ap (less what the path paid before); once a then: is decided
+        // The head's # when: and the path's true conds guarantee money (less what the path paid before); once a then: is decided
         // on the path (the head's or a choice's), or by this choice, what the then: keeps back may take it (2.3): only a choice
         // that spends nothing is sure then.
         const thenKeeps = path.thens > 0 || !!option.then;
         if ((option.money ?? 0) < 0 && -(option.money ?? 0) > (thenKeeps ? 0 : moneyFloor) - reserveMoney) return false;
-        if ((option.ap ?? 0) < 0 && -(option.ap ?? 0) > (thenKeeps ? 0 : apFloor) - reserveAp) return false;
         // A then: move is never sure (2.3, 4.2): even walking it greys when no way home gets back in time from there (before 21:00, home
         // by 21:00), or when the main part there opens and its admission or payments cannot be paid.
         if (option.then && "move" in option.then) return false;
@@ -428,7 +424,7 @@ export function walkScene(walked: SceneWalkInput): number {
       if (!open.length)
         throw new Error(`No choice can be chosen at a choice point of ${input.label} (line of "${choices[0].text.trim()}"): every choice needs ` +
           `something not guaranteed there (A10); ${path.thens > 0 || options.some((option) => option?.then)
-            ? "after a then: is decided, what it keeps back (the fare home from where it goes, the payments there) may take the money or AP a # when: in the head guarantees, so add a choice that needs nothing"
+            ? "after a then: is decided, what it keeps back (the fare home from where it goes, the payments there) may take the money a # when: in the head guarantees, so add a choice that needs nothing"
             : "add a choice that needs nothing, or a # when: in the head that guarantees it"}`);
       const needsItem = (option: SceneOption | undefined) => !!(option?.give || option?.use);
       if (options.every((option) => option?.later || needsItem(option)) && options.some(needsItem) && !open.some(needsItem))
@@ -454,12 +450,12 @@ export function walkScene(walked: SceneWalkInput): number {
         branch.ChooseChoiceIndex(choice.index);
         visit({ ...path, saved: branch.state.ToJson(), overrides, trueTexts, spent, thens: path.thens + (option?.then ? 1 : 0),
           autoChain: game && option && autoOptions.includes(option.id) ? [...path.autoChain, gameAt] : [],
-          money: path.money + (option?.money ?? 0), ap: path.ap + (option?.ap ?? 0),
+          money: path.money + (option?.money ?? 0),
           romance: path.romance + (romanceHere ? 1 : 0), speaker, personId, stage }, choice.tags ?? [], key);
       });
     };
     if (battle) graph.set("", { next: new Set(), where: "the start" });
-    visit({ saved: first.state.ToJson(), overrides: {}, trueTexts: [], spent: [], thens: input.headThen ? 1 : 0, romance: 0, speaker: "narrator", autoChain: [], money: 0, ap: 0,
+    visit({ saved: first.state.ToJson(), overrides: {}, trueTexts: [], spent: [], thens: input.headThen ? 1 : 0, romance: 0, speaker: "narrator", autoChain: [], money: 0,
       quizzes: 0, score: 0, reasoned: false }, []);
     if (battle) {
       // Every state the battle reaches must still reach its end (a stop point that only comes back to itself would hold the player).

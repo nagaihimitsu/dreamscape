@@ -68,7 +68,7 @@ describe("automatic India city transition with development-only content", () => 
     expect(test_agra.inventory.test_delhi_item).toBe("left_behind");
     // The departure keeps the journey as the epilogue left it: the epilogue's own choice may change it (the sample's
     // first choice, which advanceCityEpilogue takes, gives affection +1).
-    for (const field of ["playerName", "heroineName", "ap", "travelBudget", "affection", "trust", "spark", "romanceStage", "confessionStatus", "memories", "claimedRewardIds", "completedEpisodeIds", "completedCityIds", "battleRecords", "playedDateIds", "completedEncounterIds", "seenEncounterIds", "itemUses"] as const)
+    for (const field of ["playerName", "heroineName", "travelBudget", "affection", "trust", "spark", "romanceStage", "confessionStatus", "memories", "completedEpisodeIds", "completedCityIds", "battleRecords", "playedDateIds", "completedEncounterIds", "seenEncounterIds", "itemUses"] as const)
       expect(test_agra[field], field).toEqual(epilogue[field]);
     expect(validateGameState(test_agra)).toEqual(test_agra);
     expect(advanceCompletedJourneyCity(test_agra, lastStep.revision)).toBe(test_agra);
@@ -132,6 +132,5 @@ describe("automatic India city transition with development-only content", () => 
     const ending = advanceCompletedJourneyCity(completed, completed.revision);
     expect(ending.activeEpilogue).not.toBeNull();
     expect(ending.completedCityIds).toContain("test_jaipur");
-    expect(ending.claimedRewardIds).toEqual(completed.claimedRewardIds);
   }, 120_000);
 });

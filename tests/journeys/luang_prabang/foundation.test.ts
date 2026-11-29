@@ -16,7 +16,7 @@ describe("Luang Prabang city foundation", () => {
   it("keeps the single-city journey separate and unfinished", () => {
     const journey = getJourney(cityId)!;
     expect(journey).toMatchObject({ status: "preparing", currency: { code: "LAK" }, initialBudget: 2_000_000,
-      cityPlan: { mainTourismCount: 4, dateCount: 6, lodgingCost: 0, cityClearAp: 4 } });
+      cityPlan: { mainTourismCount: 4, dateCount: 6, lodgingCost: 0 } });
     expect(journey.cities.map((city) => city.id)).toEqual([cityId]);
     expect(() => createGame("旅人", "相手", { journeyId: cityId })).toThrow(/not ready/);
     expect(createGame().currentCityId).toBe("milano");
@@ -48,7 +48,7 @@ describe("Luang Prabang city foundation", () => {
         expect(route.estimation).toBe("game_model");
         expect(route.sources.some((source) => source.claimType === "hypothesis")).toBe(true);
         const result = planTravel({ ...preview.travel, currentPlaceId: a.id, hotelPlaceId: travelSettings.hotelPlaceId,
-          ap: preview.ap, travelBudget: preview.travelBudget }, route);
+          travelBudget: preview.travelBudget }, route);
         expect(result.ok, `${a.id} to ${b.id} ${route.mode}`).toBe(true);
       }
     }

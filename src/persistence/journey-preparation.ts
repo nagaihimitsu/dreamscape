@@ -10,12 +10,12 @@ import { storagePhysicalKey } from "./journey-storage";
 // content are unfinished and the configured budget is issued only on start.
 const draftSchema = z.object({
   kind: z.literal("journey_preparation"),
-  schemaVersion: z.literal(1),
+  // 2 since AP was removed (2026-11-29): a draft written before still holds AP and is not read.
+  schemaVersion: z.literal(2),
   journeyId: stableContentId,
   currentCityId: stableContentId,
   playerName: z.string().trim().min(1).max(balance.maxNameLength),
   heroineName: z.string().trim().min(1).max(balance.maxNameLength),
-  ap: z.number().int().min(0),
   travelBudget: z.null(),
   affection: z.number().int(),
   trust: z.number().int(),
@@ -23,7 +23,6 @@ const draftSchema = z.object({
   romanceStage: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]),
   confessionStatus: z.literal("none"),
   memories: z.tuple([]),
-  claimedRewardIds: z.tuple([]),
   completedCityIds: z.tuple([]),
   completedEpisodeIds: z.tuple([]),
   visitedLandmarkIds: z.tuple([]),
@@ -67,7 +66,7 @@ export function loadJourneyDraft(storage: StorageLike): JourneyDraftLoadResult {
 export function journeyDraftStartParameters(draft: JourneyDraft) {
   const valid = draftSchema.parse(draft);
   return { journeyId: valid.journeyId, cityId: valid.currentCityId, playerName: valid.playerName, heroineName: valid.heroineName,
-    initialState: { ap: valid.ap, affection: valid.affection, trust: valid.trust,
+    initialState: { affection: valid.affection, trust: valid.trust,
       spark: valid.spark, romanceStage: valid.romanceStage, confessionStatus: valid.confessionStatus } };
 }
 
@@ -79,10 +78,10 @@ export function saveJourneyDraft(storage: StorageLike, playerName: string, heroi
     const initial = journey.initialState;
     if (!initial) return { ok: false, message: "旅行編の初期設定を確認できません。" };
     const draft = draftSchema.parse({
-      kind: "journey_preparation", schemaVersion: 1, journeyId: journey.id, currentCityId: journey.cities[0].id,
-      playerName, heroineName, ap: initial.ap, affection: initial.affection, trust: initial.trust, spark: initial.spark,
+      kind: "journey_preparation", schemaVersion: 2, journeyId: journey.id, currentCityId: journey.cities[0].id,
+      playerName, heroineName, affection: initial.affection, trust: initial.trust, spark: initial.spark,
       romanceStage: initial.romanceStage, confessionStatus: initial.confessionStatus, travelBudget: null,
-      memories: [], claimedRewardIds: [], completedCityIds: [], completedEpisodeIds: [],
+      memories: [], completedCityIds: [], completedEpisodeIds: [],
       visitedLandmarkIds: [], completedEncounterIds: [], playedDateIds: [], battleRecords: [], inventory: {},
       travel: { day: 1, minute: 540, currentPlaceId: null, hotelPlaceId: null },
     });

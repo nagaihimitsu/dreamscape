@@ -7,7 +7,6 @@ import { beginStory, continueStory, selectStoryChoice, storyFingerprint, validat
 import { secureRomanceRoll } from "../random/romance-source";
 import { canAccessFreeTime, leaveBattleResult } from "./chapter";
 import { evaluateProgression, getPlayerAddress, type Availability, type GameState } from "./game";
-import { earnRewards } from "./rewards";
 import { createRomanceRollPlan, resolveRomanceChoice } from "./romance-random";
 import { deriveRelationshipTone } from "./romance-tone";
 import { scoreQuizAnswer } from "./quiz-answer";
@@ -22,7 +21,7 @@ import { battles, cityContents, episodes } from "../content";
 import { applyChoiceEffects, applyDoneEffects, changesRelationship, choiceDisplay, doneReserve, insertedDoneReserve, placeSceneById, sceneById, sceneOption, type ChoiceDisplay } from "./scene-effects";
 import type { SceneOption } from "../content/scene-schemas";
 import { itemUsableIn } from "./item-cities";
-import { usableAp, usableMoney } from "./reservations";
+import { usableMoney } from "./reservations";
 
 const findEncounter = (id: string) => encounters.encounters.find((item) => item.id === id);
 const placeRules = encounterEntryRulesSchema.parse(placeRuleData);
@@ -73,7 +72,7 @@ const available: Availability = { available: true, reason: "" };
 
 /**
  * The choice tags of a one-scene catalog encounter (stage 3b: a one-scene file takes the tags too), joined to its
- * catalog option by content:build: the part the catalog fields do not apply (requires, rel, money beyond the cost, AP, flags, memories, then:).
+ * catalog option by content:build: the part the catalog fields do not apply (requires, rel, money beyond the cost, flags, memories, then:).
  */
 function catalogTagOption(event: EncounterDefinition, option: EncounterDefinition["options"][number]): SceneOption | undefined {
   const scene = sceneById(event.id);
@@ -149,7 +148,7 @@ function getEncounterEntryAvailability(state: GameState, event: EncounterDefinit
   if (place) {
     if (plan && plan.ok === true && state.occasion) return available;
     const reserve = doneReserve(place.done);
-    return usableMoney(state) < reserve.money || usableAp(state) < reserve.ap ? unavailable("この場面の支払いができません。") : available;
+    return usableMoney(state) < reserve.money ? unavailable("この場面の支払いができません。") : available;
   }
   const actionable = event.options.filter((option) => !option.deferCompletion);
   if (actionable.length && actionable.every((option) => !optionItemsBelongToEncounter(state, event, option) || (option.requiresItemId && state.inventory[option.requiresItemId] !== "held")))
@@ -188,7 +187,7 @@ export function encounterCanFinish(state: GameState): boolean {
  * (`# requires:`, the item of `# give:`/`# use:`, today's requiresItemId), greyed out with the reason
  * when it cannot be paid, open otherwise. The screen and listPlayerActions read this one function.
  */
-export function encounterChoiceDisplay(state: GameState, index: number): ChoiceDisplay & { cost?: number; ap?: number } {
+export function encounterChoiceDisplay(state: GameState, index: number): ChoiceDisplay & { cost?: number } {
   const active = state.activeEncounter;
   const choice = active?.frame.choices.find((item) => item.index === index);
   const place = active && placeSceneById(active.encounterId);
@@ -198,7 +197,7 @@ export function encounterChoiceDisplay(state: GameState, index: number): ChoiceD
     if (choice.optionId !== undefined && !option) return { show: "hidden" };
     const shown = choiceDisplay(state, option, doneReserve(place.done));
     // (A Debug test city's copy of a place encounter runs as a catalog encounter: no scene of its own, nothing hidden.)
-    return { ...shown, ...((option?.money ?? 0) < 0 ? { cost: -option!.money! } : {}), ...((option?.ap ?? 0) < 0 ? { ap: -option!.ap! } : {}) };
+    return { ...shown, ...((option?.money ?? 0) < 0 ? { cost: -option!.money! } : {}) };
   }
   const event = active && getActiveEncounterDefinition(active);
   const option = event && choice ? encounterChoiceOption(event, choice) : undefined;
@@ -209,8 +208,7 @@ export function encounterChoiceDisplay(state: GameState, index: number): ChoiceD
   // Its choice tags (a one-scene file's): hidden or greyed out the same way as a place file's.
   const tags = event && option ? catalogTagOption(event, option) : undefined;
   const shown = tags ? choiceDisplay(state, tags) : { show: "open" as const };
-  const ap = (tags?.ap ?? 0) < 0 ? { ap: -tags!.ap! } : {};
-  return shown.show === "open" ? { show: "open", cost: option?.cost, ...ap } : shown.show === "hidden" ? shown : { ...shown, cost: option?.cost, ...ap };
+  return shown.show === "open" ? { show: "open", cost: option?.cost } : shown.show === "hidden" ? shown : { ...shown, cost: option?.cost };
 }
 
 export function getEncounterOptionAvailability(state: GameState, index: number): Availability {
@@ -538,7 +536,6 @@ function finishEncounterScene(state: GameState, expectedRevision: number): GameS
     if (!Number.isSafeInteger(total)) throw new Error("旅行予算の上限を超えました。");
     next = { ...next, travelBudget: total, completedEncounterIds: [...next.completedEncounterIds, event.id],
       inventory: event.completionItemId ? { ...next.inventory, [event.completionItemId]: "held" } : next.inventory };
-    if (event.alternativeApRewardId) next = earnRewards(next, [event.alternativeApRewardId]).state;
   }
   // A gift changes relationship values, but remains distinct from a completed
   // date. Apply the existing thresholds only after its scene finishes.

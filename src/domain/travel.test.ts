@@ -125,10 +125,10 @@ describe("travel direction and time", () => {
 
 
 describe("travel planning", () => {
-  const snapshot = { currentPlaceId: "hotel", hotelPlaceId: "hotel", minute: 9 * 60, day: 1, ap: 4, travelBudget: 10 };
+  const snapshot = { currentPlaceId: "hotel", hotelPlaceId: "hotel", minute: 9 * 60, day: 1, travelBudget: 10 };
   const walk = { fromPlaceId: "hotel", toPlaceId: "gallery", mode: "walk" as const, minutes: 15, cost: 0 };
   const walkHome = { fromPlaceId: "gallery", toPlaceId: "hotel", mode: "walk" as const, minutes: 15, cost: 0 };
-  const date = { id: "gallery-date", placeId: "gallery", activityMinutes: 60, apCost: 2 };
+  const date = { id: "gallery-date", placeId: "gallery", activityMinutes: 60 };
   const place = { id: "gallery" };
 
   it("plans free walking with a zero budget without mutating the input", () => {
@@ -160,17 +160,15 @@ describe("travel planning", () => {
     const nightOnly = { ...date, startWindows: [{ start: 18 * 60, end: 22 * 60 }] };
     expect(planTravelEvent(late, nightOnly, walk, walkHome, place)).toEqual({
       ok: true, arrivalMinute: 18 * 60 + 5, endMinute: 19 * 60 + 5,
-      returnMinute: 19 * 60 + 20, remainingBudget: 10, remainingAp: 2,
+      returnMinute: 19 * 60 + 20, remainingBudget: 10,
     });
     expect(planTravelEvent(snapshot, nightOnly, walk, walkHome, place).ok).toBe(false);
     expect(late.minute).toBe(17 * 60 + 50);
-    expect(late.ap).toBe(4);
   });
 
-  it("refuses an activity when activity and return would exceed 21:00 or AP is insufficient", () => {
+  it("refuses an activity when activity and return would exceed 21:00", () => {
     expect(planTravelEvent({ ...snapshot, minute: 19 * 60 + 31 }, date, walk, walkHome, place).ok).toBe(false);
     expect(planTravelEvent({ ...snapshot, minute: 19 * 60 + 30 }, date, walk, walkHome, place).ok).toBe(true);
-    expect(planTravelEvent({ ...snapshot, ap: 1 }, date, walk, walkHome, place).ok).toBe(false);
   });
 
   it("accepts a paid return if it fits the budget after outward travel without charging it yet", () => {
@@ -180,7 +178,7 @@ describe("travel planning", () => {
     expect(planTravelEvent(late, date, outbound, walkHome, place)).toEqual({ ok: false, reason: "time" });
     expect(planTravelEvent(late, date, outbound, railHome, place)).toEqual({
       ok: true, arrivalMinute: 19 * 60 + 55, endMinute: 20 * 60 + 55,
-      returnMinute: 21 * 60, remainingBudget: 7, remainingAp: 2,
+      returnMinute: 21 * 60, remainingBudget: 7,
     });
     expect(planTravelEvent({ ...late, travelBudget: 6 }, date, outbound, railHome, place))
       .toEqual({ ok: false, reason: "budget" });
@@ -192,19 +190,19 @@ describe("travel planning", () => {
     const home = { ...walkHome, mode: "taxi" as const, cost: 4 };
     const ticketed = { ...date, admissionCost: 5 };
     expect(planTravelEvent({ ...snapshot, travelBudget: 11 }, ticketed, outward, home, place)).toEqual({ ok: false, reason: "budget" });
-    expect(planTravelEvent({ ...snapshot, travelBudget: 12 }, ticketed, outward, home, place)).toMatchObject({ ok: true, remainingBudget: 4, remainingAp: 2 });
+    expect(planTravelEvent({ ...snapshot, travelBudget: 12 }, ticketed, outward, home, place)).toMatchObject({ ok: true, remainingBudget: 4 });
     expect(planTravelEvent(snapshot, { ...date, admissionCost: -1 }, walk, walkHome, place)).toEqual({ ok: false, reason: "invalid" });
     expect(planTravelEvent(snapshot, { ...date, admissionCost: Number.MAX_SAFE_INTEGER + 1 }, walk, walkHome, place)).toEqual({ ok: false, reason: "invalid" });
     expect(snapshot.travelBudget).toBe(10);
   });
 
-  it("allows a basic overnight stay with no budget or AP loss", () => {
+  it("allows a basic overnight stay with no budget loss", () => {
     const zero = { ...snapshot, currentPlaceId: "gallery", travelBudget: 0 };
     const before = structuredClone(zero);
     const result = planOvernight(zero, walkHome, 5);
     expect(result).toEqual({
       ok: true, arrivalMinute: 9 * 60 + 15, nextDay: 2, nextMinute: 9 * 60,
-      remainingBudget: 0, remainingAp: 4, usedAssistance: true,
+      remainingBudget: 0, usedAssistance: true,
     });
     expect(zero).toEqual(before);
   });
@@ -214,7 +212,7 @@ describe("travel planning", () => {
     const noMove = { fromPlaceId: "gallery", toPlaceId: "gallery", mode: "walk" as const, minutes: 0, cost: 0 };
     const result = planTravelEvent(atGallery, date, noMove, walkHome, place);
     expect(result).toEqual({ ok: true, arrivalMinute: 9 * 60, endMinute: 10 * 60,
-      returnMinute: 10 * 60 + 15, remainingBudget: 10, remainingAp: 2 });
+      returnMinute: 10 * 60 + 15, remainingBudget: 10 });
     expect(planTravel(atGallery, { ...noMove, minutes: 1 }).ok).toBe(false);
     expect(planTravel(atGallery, { ...noMove, mode: "taxi", cost: 1 }).ok).toBe(false);
   });
@@ -256,11 +254,11 @@ describe("travel planning", () => {
       { ...place, openingWindows: [{ start: 540.5, end: 600 }] }).ok).toBe(false);
   });
 
-  it("permits returning after an unexpectedly late event without charging AP or creating money", () => {
+  it("permits returning after an unexpectedly late event without creating money", () => {
     const late = { ...snapshot, currentPlaceId: "gallery", minute: 22 * 60 + 30, travelBudget: 3 };
     expect(planOvernight(late, walkHome, 5)).toEqual({
       ok: true, arrivalMinute: 22 * 60 + 45, nextDay: 2, nextMinute: 9 * 60,
-      remainingBudget: 0, remainingAp: 4, usedAssistance: true,
+      remainingBudget: 0, usedAssistance: true,
     });
   });
 

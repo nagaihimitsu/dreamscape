@@ -4,7 +4,7 @@ import { getJourneyForCity } from "../content/journeys";
 import { meets } from "./conditions";
 import { hasActiveScene, type GameState } from "./game-state-schema";
 import { openEventOccasion, openTourLeg } from "./occasion";
-import { mainPartPayments, usableAp, usableMoney, type Payment } from "./reservations";
+import { mainPartPayments, usableMoney, type Payment } from "./reservations";
 import { DAY_START, getGameWeekday, moveToPlace } from "./travel";
 import { isCompletedTravelEvent, isTravelEventUnlocked, isTravelEventVisible } from "./travel-game";
 import { minimumHomeFare } from "./travel-routes";
@@ -66,10 +66,8 @@ const isLeg = (step: TourStep): step is TourLeg => step.kind === "leg";
 
 /** What the tour's event steps from `from` on pay when their main parts are first finished (their `# on_done:`; kept back while booked). */
 export function tourPayments(state: Readonly<GameState>, tour: Tour, from = 0): Payment {
-  return eventSteps({ ...tour, steps: tour.steps.slice(from) }).reduce((sum, step) => {
-    const payment = mainPartPayments(state, step.eventId);
-    return { money: sum.money + payment.money, ap: sum.ap + payment.ap };
-  }, { money: 0, ap: 0 });
+  return { money: eventSteps({ ...tour, steps: tour.steps.slice(from) })
+    .reduce((sum, step) => sum + mainPartPayments(state, step.eventId).money, 0) };
 }
 
 /**
@@ -90,7 +88,7 @@ function tourListed(state: GameState, tour: Tour): boolean {
 /**
  * The tours of the city the party can book here now (free time, no tour booked or running): each offer whose condition holds, a
  * desk's at its places (a website's anywhere), greyed with its reason when tomorrow a step's place is closed, the budget is short,
- * the money kept back (the fare home, the steps' payments) does not leave the price, or the steps' AP is not there.
+ * or the money kept back (the fare home, the steps' payments) does not leave the price.
  */
 export function getTourOffers(state: GameState): TourOfferChoice[] {
   if (state.tour !== null || hasActiveScene(state)) return [];
@@ -107,8 +105,7 @@ export function getTourOffers(state: GameState): TourOfferChoice[] {
       .map((offer) => {
         const short = state.travelBudget < offer.price ? "旅行予算が足りません。"
           : usableMoney(state) - offer.price - lodging < payments.money ? "帰りの交通費を確保しているため、今は予約できません。" : "";
-        const reason = closed ? `明日は${closed.nameJa}が休みのため、このツアーは催行されません。`
-          : short || (usableAp(state) < payments.ap ? "APが足りません。" : "");
+        const reason = closed ? `明日は${closed.nameJa}が休みのため、このツアーは催行されません。` : short;
         return { tour, offer, available: !reason, reason, shortOfMoney: short !== "" };
       });
   });

@@ -38,7 +38,7 @@ describe("Uzbekistan scenario-ready foundation", () => {
     expect(journey.cities.map((city) => city.id)).toEqual(cities);
     expect(journey.initialBudget).toBe(3_000_000);
     expect(journey.currency.code).toBe("UZS");
-    expect(journey.cityPlan).toEqual({ cityClearAp: 4, lodgingCost: 0, mainTourismCount: 4, dateCount: 6 });
+    expect(journey.cityPlan).toEqual({ lodgingCost: 0, mainTourismCount: 4, dateCount: 6 });
     expect(journey.intercityModes).toEqual([]);
     expect(() => createGame("旅人", "相手", { journeyId: journey.id })).toThrow(/not ready/);
     expect(createGame().currentCityId).toBe("milano");
@@ -83,8 +83,8 @@ describe("Uzbekistan scenario-ready foundation", () => {
     const loaded = loadJourneyDraft(uzbekistan);
     expect(loaded.status).toBe("loaded");
     if (loaded.status !== "loaded") throw new Error("Expected Uzbekistan preparation");
-    expect(loaded.draft).toMatchObject({ journeyId: "uzbekistan", currentCityId: "tashkent", ap: 0,
-      affection: 0, trust: 0, spark: 0, memories: [], claimedRewardIds: [], completedCityIds: [],
+    expect(loaded.draft).toMatchObject({ journeyId: "uzbekistan", currentCityId: "tashkent",
+      affection: 0, trust: 0, spark: 0, memories: [], completedCityIds: [],
       inventory: {}, travelBudget: null });
     expect(promoteJourneyDraft(uzbekistan, loaded.raw).ok).toBe(false);
     expect(saveJourneyDraft(uzbekistan, "上書き", "禁止").ok).toBe(false);
@@ -143,7 +143,7 @@ describe("Uzbekistan scenario-ready foundation", () => {
       const routes = travel.routes.filter((route) => route.fromPlaceId === origin.id && route.toPlaceId === destination.id);
       const home = findTravelHomeRoutes(travel.routes, destination.id, travelSettings.hotelPlaceId);
       const snapshot = { currentPlaceId: origin.id, hotelPlaceId: travelSettings.hotelPlaceId,
-        day: 1, minute: DAY_START, ap: 12, travelBudget: budget };
+        day: 1, minute: DAY_START, travelBudget: budget };
       expect(routes.some((route) => {
         const arrival = planTravel(snapshot, route);
         return arrival.ok && home.some((back) => planOvernight({ ...snapshot, currentPlaceId: destination.id,
@@ -158,7 +158,7 @@ describe("Uzbekistan scenario-ready foundation", () => {
       for (let weekday = 0; weekday < 7 && !feasible; weekday++) {
         for (let minute = DAY_START; minute < DAY_END && !feasible; minute += 30) {
           const snapshot = { currentPlaceId: origin.id, hotelPlaceId: travelSettings.hotelPlaceId,
-            day: 1, minute, weekday, ap: 12, travelBudget: budget };
+            day: 1, minute, weekday, travelBudget: budget };
           feasible = routes.some((route) => home.some((back) => planTravelEvent(snapshot, event, route, back, place).ok));
         }
       }
@@ -179,13 +179,12 @@ describe("Uzbekistan scenario-ready foundation", () => {
         const outbound = travel.routes.filter((route) => route.fromPlaceId === travelSettings.hotelPlaceId && route.toPlaceId === place.id);
         const home = findTravelHomeRoutes(travel.routes, place.id, travelSettings.hotelPlaceId);
         let visitCost: number = none;
-        // This verifies the travel budget only. AP comes from future authored
-        // scenarios; each visit may take a separate day with free lodging.
+        // This verifies the travel budget only; each visit may take a separate day with free lodging.
         // Plans are made with an unlimited budget, so the dearest way is never
         // replaced by a cheaper one that happens to fit; affordability is checked below.
         for (let weekday = 0; weekday < 7; weekday++) for (let minute = DAY_START; minute < DAY_END; minute += 30) {
           const snapshot = { currentPlaceId: travelSettings.hotelPlaceId, hotelPlaceId: travelSettings.hotelPlaceId,
-            day: 1, minute, weekday, ap: 12, travelBudget: UNLIMITED };
+            day: 1, minute, weekday, travelBudget: UNLIMITED };
           for (const route of outbound) for (const back of home) {
             const plan = planTravelEvent(snapshot, event, route, back, place);
             if (plan.ok) visitCost = pick(visitCost, UNLIMITED - plan.remainingBudget + back.cost + travelSettings.lodgingCost);

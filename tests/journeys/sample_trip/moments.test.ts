@@ -13,10 +13,9 @@ import { screenFor } from "../../../src/domain/screen";
 import { DAY_END, DAY_START } from "../../../src/domain/travel";
 import { beginTravelEvent, sleepAtHotel } from "../../../src/domain/travel-game";
 import { occasionCandidates } from "../../../src/dev/occasion-candidates";
-import { cityStart, playBattleToResult, withAp } from "../../../src/dev/scenario-builders";
+import { cityStart, playBattleToResult } from "../../../src/dev/scenario-builders";
 import { rentTransport } from "../../../src/domain/transport";
-import { mainScene, runningMainPayment, usableAp, usableMoney } from "../../../src/domain/reservations";
-import { epilogueChoiceDisplay } from "../../../src/domain/epilogue";
+import { mainScene, runningMainPayment, usableMoney } from "../../../src/domain/reservations";
 import { loadGame, saveGame, type StorageLike } from "../../../src/persistence";
 
 // Stage 4 of the unified event design (2.3, 3.4 H/I, 3.5, 3.6, 3.9 (c)(d), 4.2–4.8) on the sample journey (fictional):
@@ -97,19 +96,16 @@ describe("the order of a stage-4 moment (4.3)", () => {
 });
 
 describe("the date's moment (3.5, 4.2)", () => {
-  it("runs the bench painter before the date by day: the date's AP is kept back, spent once when it starts; a reload in between spends nothing", () => {
+  it("runs the bench painter before the date by day, and a reload in between changes nothing", () => {
     const ready = afterTower();
-    const ap = ready.ap;
     const trip = depart(ready, DATE);
     expect(trip.activeEncounter?.encounterId).toBe(PAINTER);
-    expect(trip.ap).toBe(ap);
     expect(restore(trip)).toEqual(trip);
     const storage = new MemoryStorage();
     expect(saveGame(storage, trip).ok).toBe(true);
     const loaded = loadGame(storage);
     expect(loaded).toEqual({ status: "loaded", state: trip });
     const dated = playUntil(trip, (state) => !!state.activeDate, ["help"]);
-    expect(dated.ap).toBe(ap - 2);
     expect(dated.travelBudget).toBe(trip.travelBudget + 20);
     // Not by night: the painter does not come, the date starts at once.
     const night = depart(at(ready, "mihon_hotel", 18 * 60), DATE);
@@ -126,18 +122,17 @@ describe("the date's moment (3.5, 4.2)", () => {
     expect(dated.activeDate?.dateId).toBe(DATE);
   });
 
-  it("a then: move of the scene before the date leaves the date unstarted and its AP unspent; departing again spends it once", () => {
+  it("a then: move of the scene before the date leaves the date unstarted; departing again starts it", () => {
     const ready = afterTower();
     const painter = scene(PAINTER);
     patch(painter, { options: painter.options.map((option) => option.id === "dry" ? { ...option, then: { move: "mihon_market" } } : option) });
     const moved = playUntil(depart(ready, DATE), (state) => !state.activeEncounter, ["dry"]);
     expect(moved.activeDate).toBeNull();
     expect(moved.playedDateIds).not.toContain(DATE);
-    expect(moved.ap).toBe(ready.ap);
     expect(moved.travel.currentPlaceId).toBe("mihon_market");
     const home = playUntil(moved, free);
     const again = playUntil(depart(at(home, "mihon_hotel", home.travel.minute), DATE), (state) => !!state.activeDate);
-    expect(again.ap).toBe(home.ap - 2);
+    expect(again.activeDate?.dateId).toBe(DATE);
   });
 });
 
@@ -387,10 +382,10 @@ describe("a then: at a trip's moment (2.3, 3.6, 4.1)", () => {
     patch(guide, { done: { ...guide.done, money: -5 } });
     const reading = playUntil(depart(cityStart("mihon"), EPISODE), (state) => !!state.activeTourism, ["ask"]);
     expect(reading.occasion?.at).toBe("main:guide");
-    expect(runningMainPayment(reading)).toEqual({ money: 5, ap: 0 });
+    expect(runningMainPayment(reading)).toEqual({ money: 5 });
     const read = playUntil(reading, (state) => !state.activeTourism || state.activeTourism.phase !== "guide");
     expect(read.completedGuideIds).toContain(TOWER);
-    expect(runningMainPayment({ ...read, occasion: read.occasion && { ...read.occasion, at: "main:guide" } })).toEqual({ money: 0, ap: 0 });
+    expect(runningMainPayment({ ...read, occasion: read.occasion && { ...read.occasion, at: "main:guide" } })).toEqual({ money: 0 });
   });
 
   /** How a choice of the open encounter (by its option ID) shows. */
@@ -448,49 +443,14 @@ describe("a then: at a trip's moment (2.3, 3.6, 4.1)", () => {
     for (const choice of second.activeDate!.frame.choices) expect(dateChoiceDisplay(second, choice.index)).toMatchObject({ show: "grey" });
   });
 
-  it("counts the AP the scene still spends before its then: epilogue, and keeps back the epilogue's AP once it is decided", () => {
-    firstRide([{ trip: "walk", from: "mihon_hotel" }], { epilogue: true });
-    const ride = scene("smp_mihon_first_bicycle");
+  it("keeps back an authored epilogue's first payment while it is to be read, through its moment", () => {
     const epilogue = mainScene({ epilogue: "mihon" })!;
-    patch(epilogue, { done: { ...epilogue.done, ap: -1 } });
-    // (a) The scene's # on_done: ap -1, then the epilogue's ap -1: one AP is not enough.
-    patch(ride, { done: { ap: -1 } });
-    const started = (ap: number) => untilChoice(depart(withAp(cityStart("mihon"), ap), EPISODE));
-    expect(shownChoice(started(1), "as_is")).toEqual({ show: "grey", reason: "APが足りません（1 AP）。" });
-    const read = playUntil(started(2), (state) => !state.activeEpilogue && state.viewedEpilogueCityIds.includes("mihon"), ["as_is"]);
-    expect(read.ap).toBe(0);
-    expect(restore(read)).toEqual(read);
-    // (b) The choice's own # ap: -1 with its then: epilogue.
-    patch(ride, { done: {}, options: ride.options.map((option) => option.id === "as_is" ? { ...option, ap: -1 } : option) });
-    expect(shownChoice(started(1), "as_is")).toEqual({ show: "grey", reason: "APが足りません（1 AP）。", ap: 1 });
-    // A head then: epilogue decided: the epilogue's AP is kept back from the scene's choices.
-    patch(ride, { then: { epilogue: true }, options: ride.options.map(({ then: _then, ...option }) => option) });
-    const decided = started(1);
-    expect(decided.occasion?.then).toMatchObject({ epilogue: true });
-    expect(shownChoice(decided, "as_is")).toMatchObject({ show: "grey" });
-  });
-
-  it("keeps back an authored epilogue's first payment while it is to be read: through its moment, and open by itself", () => {
-    const epilogue = mainScene({ epilogue: "mihon" })!;
-    patch(epilogue, { done: { ...epilogue.done, money: -5, ap: -1 }, options: epilogue.options.map((option) => option.id === "wave_back" ? { ...option, ap: -1 } : option) });
+    patch(epilogue, { done: { ...epilogue.done, money: -5 } });
     patch(scene("smp_mihon_bookmark_stall"), { then: { epilogue: true } });
-    // Through its moment: Lili's farewell (-1) runs before it.
-    const seeoff = playUntil(depart(withAp(cityStart("mihon"), 2), EPISODE), (state) => state.activeEncounter?.encounterId === "smp_mihon_lili_seeoff");
+    // Through its moment: Lili's farewell runs before it.
+    const seeoff = playUntil(depart(cityStart("mihon"), EPISODE), (state) => state.activeEncounter?.encounterId === "smp_mihon_lili_seeoff");
     expect(seeoff.occasion?.kind).toBe("epilogue");
-    expect(usableAp(seeoff)).toBe(seeoff.ap - 1);
     expect(usableMoney(seeoff)).toBe(seeoff.travelBudget - seeoff.travel.returnReserve - 5);
-    // Open by itself (no scene before or after it): its own choice that spends AP leaves the epilogue's AP.
-    patch(scene("smp_mihon_lili_seeoff"), { at: [] });
-    patch(scene("smp_mihon_bookmark_before_leaving"), { at: [] });
-    patch(scene("smp_mihon_special_b_coach"), { at: [] });
-    const reading = playUntil(depart(withAp(cityStart("mihon"), 1), EPISODE), (state) => !!state.activeEpilogue?.frame.choices.length);
-    expect(reading.occasion).toBeNull();
-    expect(usableAp(reading)).toBe(0);
-    const wave = reading.activeEpilogue!.frame.choices.find((choice) => choice.optionId === "wave_back")!;
-    expect(epilogueChoiceDisplay(reading, wave.index)).toEqual({ show: "grey", reason: "APが足りません（1 AP）。" });
-    const read = playUntil(reading, (state) => !state.activeEpilogue, ["listen"]);
-    expect(read.ap).toBe(0);
-    expect(restore(read)).toEqual(read);
   });
 
   it("reads a choice that decides a then: move without the moment's parts it drops; today's fare home stays kept until it runs", () => {

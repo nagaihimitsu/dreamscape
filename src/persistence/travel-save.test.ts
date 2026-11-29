@@ -94,7 +94,7 @@ describe("travel save and concurrency", () => {
     },
   );
 
-  it("charges the date AP once and preserves the same active date after reload", () => {
+  it("starts the date once and preserves the same active date after reload", () => {
     const storage = new MemoryStorage();
     const initial = createGame();
     const tourist = beginTravelEvent(initial, "milano_duomo_episode", "walk", initial.revision);
@@ -103,7 +103,6 @@ describe("travel save and concurrency", () => {
     expect(getTravelEventAvailability(menu, "milano_san_satiro_date_01", "walk").available).toBe(true);
     const date = beginTravelEvent(menu, "milano_san_satiro_date_01", "walk", menu.revision, () => 1);
     expect(date.activeDate?.dateId).toBe("milano_san_satiro_date_01");
-    expect(date.ap).toBe(menu.ap - 2);
     expect(saveGame(storage, menu).ok).toBe(true);
     expect(saveGame(storage, date, menu).ok).toBe(true);
     const loaded = loadGame(storage);
@@ -111,16 +110,14 @@ describe("travel save and concurrency", () => {
     if (loaded.status !== "loaded") throw new Error("date save did not load");
     expect(loaded.state).toEqual(date);
     expect(beginTravelEvent(loaded.state, "milano_san_satiro_date_01", "walk", menu.revision)).toBe(loaded.state);
-    expect(loaded.state.ap).toBe(date.ap);
   });
 
-  it("allows a free walk and basic lodging with zero budget without taking AP", () => {
+  it("allows a free walk and basic lodging with zero budget", () => {
     const initial = createGame();
-    const state = { ...initial, ap: 3, travelBudget: 0, travel: { ...initial.travel, currentPlaceId: "p_duomo", minute: 21 * 60 } };
+    const state = { ...initial, travelBudget: 0, travel: { ...initial.travel, currentPlaceId: "p_duomo", minute: 21 * 60 } };
     const slept = sleepAtHotel(state, "walk", state.revision);
     expect(slept.travel).toMatchObject({ currentPlaceId: state.travel.hotelPlaceId, day: 2, minute: 9 * 60 });
     expect(slept.travelBudget).toBe(0);
-    expect(slept.ap).toBe(3);
   });
 
   it("permits waiting up to 21:00 at the hotel, a later wait ending at 21:00, and none from 21:00", () => {
@@ -147,7 +144,7 @@ describe("travel save and concurrency", () => {
 
     const initial = createGame();
     // 20:25 after waiting: walking and the tram arrive after 21:00, the direct taxi costs more than the budget.
-    const atPrada = { ...initial, ap: 3, travelBudget: viaTaxi.cost, travel: { ...initial.travel, currentPlaceId: "p_prada", minute: 19 * 60 + 55 } };
+    const atPrada = { ...initial, travelBudget: viaTaxi.cost, travel: { ...initial.travel, currentPlaceId: "p_prada", minute: 19 * 60 + 55 } };
     const reserved = waitForTravel(atPrada, 30, atPrada.revision);
     expect(reserved).not.toBe(atPrada);
     expect(reserved.travel.minute + walk.minutes).toBeGreaterThan(21 * 60);
@@ -169,7 +166,6 @@ describe("travel save and concurrency", () => {
     const slept = sleepAtHotel(loaded.state, "taxi", loaded.state.revision);
     expect(slept.travelBudget).toBe(0);
     expect(slept.travel).toMatchObject({ currentPlaceId: "p_hotel", day: 2, minute: 540, returnReserve: 0 });
-    expect(slept.ap).toBe(atPrada.ap);
     expect(sleepAtHotel(slept, "taxi", loaded.state.revision)).toBe(slept);
     expect(saveGame(storage, slept, loaded.state).ok).toBe(true);
     expect(loadGame(storage)).toEqual({ status: "loaded", state: slept });
@@ -177,7 +173,7 @@ describe("travel save and concurrency", () => {
 
   it("protects a save whose fare reserve was reduced below the required return fare", () => {
     const initial = createGame();
-    const atPrada = { ...initial, ap: 3, travelBudget: 5,
+    const atPrada = { ...initial, travelBudget: 5,
       travel: { ...initial.travel, currentPlaceId: "p_prada", minute: 19 * 60 + 50 } };
     const reserved = waitForTravel(atPrada, 30, atPrada.revision);
     expect(reserved.travel.returnReserve).toBeGreaterThan(0);
@@ -191,7 +187,7 @@ describe("travel save and concurrency", () => {
 
   it("disallows a late return when an affordable on-time route exists", () => {
     const initial = createGame();
-    const state = { ...initial, ap: 3, travelBudget: 5,
+    const state = { ...initial, travelBudget: 5,
       travel: { ...initial.travel, currentPlaceId: "p_prada", minute: 20 * 60 + 20, returnReserve: 5 } };
     expect(sleepAtHotel(state, "walk", state.revision)).toBe(state);
     expect(sleepAtHotel(state, "tram", state.revision).travel.day).toBe(2);

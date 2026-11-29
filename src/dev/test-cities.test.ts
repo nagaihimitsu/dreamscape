@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  allRewardRules, battleQuizzes, battles, cityContents, dateDestinations, dates, episodes, journeyConfig, landmarks,
-  rewardRules, stories, tourismClues,
+  battleQuizzes, battles, cityContents, dateDestinations, dates, episodes, journeyConfig, landmarks,
+  stories, tourismClues,
 } from "../content";
 import { encounters } from "../content/encounters";
 import { getJourney, journeys } from "../content/journeys";
@@ -14,13 +14,13 @@ import { clearCity, cityStart } from "./scenario-builders";
 import { debugTemplate, debugTemplateDescription, installTestCity } from "./test-cities";
 
 const settings = (scene: DebugSettings["scene"], id: string): DebugSettings =>
-  ({ cityId: "test_city", scene, id, progress: "completed", ap: 12, affection: 0, trust: 0, spark: 0, roll: "positive" });
+  ({ cityId: "test_city", scene, id, progress: "completed", affection: 0, trust: 0, spark: 0, roll: "positive" });
 /** Everything installTestCity may change, as values (and the catalogs' array identities). */
 const snapshot = () => ({
-  arrays: [episodes, battles, landmarks, tourismClues, dates, dateDestinations, journeyConfig.storyBattles, rewardRules,
-    allRewardRules, encounters.items, encounters.encounters],
+  arrays: [episodes, battles, landmarks, tourismClues, dates, dateDestinations, journeyConfig.storyBattles,
+    encounters.items, encounters.encounters],
   values: structuredClone({ episodes, battles, landmarks, tourismClues, dates, dateDestinations, storyBattles: journeyConfig.storyBattles,
-    rewardRules, allRewardRules, items: encounters.items, encounters: encounters.encounters, journeys,
+    items: encounters.items, encounters: encounters.encounters, journeys,
     stories: Object.keys(stories), quizzes: Object.keys(battleQuizzes), cities: Object.keys(cityContents) }),
   cities: { ...cityContents },
 });
@@ -68,8 +68,6 @@ describe("the fictional test cities", () => {
         expect(battle.reasoning!.correctClueIds).toEqual(source.correctClueIds.map((id) => `test_${id}`));
         for (const id of battle.reasoning!.caseClueIds)
           expect(tourismClues.find((clue) => clue.id === id)?.landmarkId).toBe(`test_special_${kind}_landmark`);
-        expect(rewardRules.filter((rule) => rule.battleId === battle.id).map((rule) => rule.id))
-          .toEqual(rewardRules.filter((rule) => rule.battleId === template[`special_${kind}`]!.battle.id).map((rule) => `test_${rule.id}`));
       }
       // The sample's stall and Milan's broken string are place files' knots (stage 3a): the copy shares its address (its scene fingerprint).
       expect(encounters.encounters.find((item) => item.id === "test_encounter")).toMatchObject({ cityId: "test_city",

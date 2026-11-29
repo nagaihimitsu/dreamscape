@@ -5,7 +5,7 @@ import { openMiniGame } from "../domain/minigame";
 import { applyPlayerAction, listPlayerActions, playerActionChange } from "../domain/player-action";
 import { debugQueryString, settingsQuery } from "./debug-query";
 import { createDebugState, debugCityState, debugTargets, defaultDebugSettings, type DebugScene, type DebugSettings } from "./debug-state";
-import { isHotelInsert, rollTickets, startHotelInsertScene, withAp, withRelationship } from "./scenario-builders";
+import { isHotelInsert, rollTickets, startHotelInsertScene, withRelationship } from "./scenario-builders";
 import { usableMoney } from "../domain/reservations";
 import { miniGameOptionId, miniGameOutcomeIds, miniGameTagText } from "../minigames/tag";
 import { miniGameUseKey, miniGameUseListSchema, miniGameUseTag, type MiniGameUse } from "../minigames/uses";
@@ -87,9 +87,9 @@ function firstReaching(starts: readonly GameState[], tagText: string): number {
     const state = walk.waiting.pop();
     const scene = state && active(state);
     if (!state || !scene || sceneOf(state) !== walk.scene) continue;
-    // Where the story is (its Ink state, line and phase; the budget and AP its choices change), to walk each place once.
+    // Where the story is (its Ink state, line and phase; the budget its choices change), to walk each place once.
     const place = JSON.stringify(["storyState" in scene ? scene.storyState : "", "phase" in scene ? scene.phase : "",
-      scene.frame?.text ?? "", state.travelBudget, state.ap]);
+      scene.frame?.text ?? "", state.travelBudget]);
     if (walk.seen.has(place)) continue;
     walk.seen.add(place);
     const game = openMiniGame(state);
@@ -105,7 +105,7 @@ function firstReaching(starts: readonly GameState[], tagText: string): number {
 /**
  * How the content test opens a use's scene: through 場面の確認 (Debug's settings), or, for a scene of the hotel's moment
  * (`# at: hotel …`, which 場面の確認 does not list), through 「休む」 after its city is cleared (startHotelInsertScene, with
- * 場面の確認's defaults for the AP and the relationship); or why it cannot (a message).
+ * 場面の確認's defaults for the relationship); or why it cannot (a message).
  */
 export type MiniGameUseOpening = { kind: "debug"; settings: DebugSettings } | { kind: "hotel"; settings: DebugSettings; sceneId: string };
 
@@ -185,7 +185,7 @@ export function miniGameShortPurseStates(state: GameState, sceneId: string): Gam
 export function miniGameUseStates(opening: MiniGameUseOpening, roll: DebugSettings["roll"]): GameState[] {
   const settings = { ...opening.settings, roll };
   if (opening.kind === "debug") return [createDebugState(settings), ...dateBranches(settings).map((branch) => branch.state)];
-  const base = withRelationship(withAp(debugCityState(settings.cityId ?? "", "completed"), settings.ap), settings);
+  const base = withRelationship(debugCityState(settings.cityId ?? "", "completed"), settings);
   return hotelInsertBranches(opening.sceneId).flatMap((conds, index) => {
     try {
       return [startHotelInsertScene(base, opening.sceneId, rollTickets[roll], conds)];

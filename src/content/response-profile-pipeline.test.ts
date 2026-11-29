@@ -58,7 +58,7 @@ describe("response profile cross-file validation", () => {
   }, 30_000);
 
   // 2026-11-15: a relationship repair's kind, repetition, choices and effects are its writer's; a repair that cannot
-  // repeat is a warning (as its AP is, decision 32), and only an ordinary date marked as one stops (counted twice).
+  // repeat is a warning, and only an ordinary date marked as one stops (counted twice).
   it("only warns about a recovery event that cannot repeat, whatever its choices and effects", async () => {
     await changeCatalogEntry(fixture, "romance/date_catalog.json", "dates", "milano_invitation_01", (date: any) => {
       expect(date.kind).toBe("special");

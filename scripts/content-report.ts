@@ -22,8 +22,8 @@ import { isObservationOnlyClue } from "../src/content/tourism-schemas";
 export type ContentWarningKind = "sns-reading" | "sns-night" | "unknown-file" | "unused-public-file" | "id-prefix" | "unused-transport-mode" | "tourism-photo" | "portrait"
   | "transit-walk-missing" | "transit-route-unsourced" | "never-offered" | "date-condition-trip"
   | "later-never-again" | "same-priority" | "repeat-without-until" | "data-language"
-  | "never-met-again" | "romance-only-city" | "unfindable-clue" | "battle-after-epilogue" | "money-shortfall" | "ap-shortfall"
-  | "scene-tag" | "special-date-ap" | "recovery-date" | "epilogue-unreachable" | "then-loop" | "earlier-item-start" | "tour-note" | "sound" | "music"
+  | "never-met-again" | "romance-only-city" | "unfindable-clue" | "battle-after-epilogue" | "money-shortfall"
+  | "scene-tag" | "recovery-date" | "epilogue-unreachable" | "then-loop" | "earlier-item-start" | "tour-note" | "sound" | "music"
   | "ambience" | "voice-changed" | "glossary" | "opening-movie" | "moment-quiz-landmark" | "moment-quiz-repeat-tags";
 export type ContentWarning = { kind: ContentWarningKind; message: string };
 /** How content:build counts each kind of warning. */
@@ -32,7 +32,6 @@ export const CONTENT_WARNING_LABELS: Record<ContentWarningKind, string> = {
   "sns-night": "SNS post(s), comment(s) or like(s) whose condition never holds at night, when the SNS arrives (time day)",
   "tour-note": "tour note(s) (schedule windows, offer places, sources, then: on a tour day)",
   "scene-tag": "scene tag note(s) (place files and choice tags)",
-  "special-date-ap": "special date(s) that cost AP",
   "recovery-date": "relationship repair date(s) whose repeats cannot rebuild the relationship (not repeatable, or rewardOnlyOnce)",
   "epilogue-unreachable": "city(ies) whose author-started epilogue may never start (then: epilogue out of reach in some or all plays)",
   "then-loop": "then: loop(s) left only when a condition turns false",
@@ -56,7 +55,6 @@ export const CONTENT_WARNING_LABELS: Record<ContentWarningKind, string> = {
   "unfindable-clue": "clue(s) that no observation, no scene's # clue: / # on_done: clue and no reasoning quiz's case evidence brings (or a scene's condition reading one)",
   "battle-after-epilogue": "battle(s) that may be left unplayable after the epilogue (the journey moves on after it)",
   "money-shortfall": "journey(s) whose budget may run short for a city's required main parts after the other events (not stopped)",
-  "ap-shortfall": "city(ies) whose finale needs dates that the city's AP may not cover after the other dates (not stopped)",
   "sound": "sound effect note(s) (a journey's sound nothing plays, system sounds missing from the shared list)",
   "music": "music note(s) (a track that no play value or # bgm: plays)",
   "ambience": "ambience note(s) (a journey's ambience track that no play.places value or # ambience: plays)",
@@ -180,7 +178,6 @@ const ENTRY_IDS: [MergedKind, string, Definition["rule"]][] = [
   ["presentation/ambience.json", "tracks", "id"],
   ["presentation/sounds.json", "sounds", "id"],
   ["progression/journey.json", "episodes", "id"],
-  ["progression/journey.json", "rewards", "id"],
   ["romance/date_catalog.json", "dates", "id"],
   ["romance/date_destinations.json", "destinations", "place"],
   ["romance/effect_catalog.json", "effects", "id"],
@@ -205,9 +202,6 @@ function definitions(sources: ContentSources): Definition[] {
     });
   };
   for (const [kind, key, rule] of ENTRY_IDS) entriesOf(kind, key, (entry, file, position) => add(entry.id, file, position, rule));
-  entriesOf("progression/journey.json", "storyBattles", (battle, file, position) => {
-    if (isObject(battle.completionReward)) add(battle.completionReward.id, file, `${position}.completionReward`);
-  });
   entriesOf("encounters/catalog.json", "encounters", (encounter, file, position) => {
     if (isObject(encounter.quiz) && isObject(encounter.quiz.question)) add(encounter.quiz.question.id, file, `${position}.quiz.question`);
   });
@@ -226,8 +220,6 @@ function definitions(sources: ContentSources): Definition[] {
   }
   for (const tour of sources.tourFiles) if (isObject(tour.data)) add(tour.data.id, tour.file, "id");
   for (const city of sources.cities) {
-    if (isObject(city.data) && isObject(city.data.firstClearReward))
-      add(city.data.firstClearReward.rewardSourceId, city.file, "firstClearReward.rewardSourceId");
     if (!isObject(city.travel)) continue;
     list(city.travel.places).forEach((place, index) => add(place.id, city.travelFile, `places[${index}]`, "place"));
     list(city.travel.events).forEach((event, index) => add(event.id, city.travelFile, `events[${index}]`));

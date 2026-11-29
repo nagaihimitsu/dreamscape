@@ -12,7 +12,7 @@ import { battleCatalogSchema, battleSchema, quizSchema } from "./schemas";
 import { journeySchema } from "./journey-schemas";
 import { splitStoryAddress } from "./story-address";
 import { tourismCatalogSchema } from "./tourism-schemas";
-import { balance, battleQuizzes, getCities } from ".";
+import { balance, getCities } from ".";
 // Read-only data comes from the generated mirror; fixture edits use changeCatalogEntry.
 import journeyData from "./generated/content/progression/journey.json";
 import battleData from "./generated/content/battles/catalog.json";
@@ -22,15 +22,11 @@ import tourismData from "./generated/content/tourism/catalog.json";
 function milanJourney() {
   const journey = journeySchema.parse(journeyData);
   journey.episodes = journey.episodes.filter((episode) => episode.cityId === cityData.id);
-  const episodeIds = new Set(journey.episodes.map((episode) => episode.id));
   const landmarkIds = new Set(cityData.landmarkIdsPlanned);
   journey.storyBattles = journey.storyBattles.filter((entry) => {
     const battle = battleData.battles.find((battle) => battle.id === entry.battleId);
     return !!battle?.landmarkId && landmarkIds.has(battle.landmarkId);
   });
-  const battleIds = new Set(journey.storyBattles.map((entry) => entry.battleId));
-  journey.rewards = journey.rewards.filter((rule) => rule.episodeId !== undefined
-    ? episodeIds.has(rule.episodeId) : battleIds.has(rule.battleId!));
   return journey;
 }
 
@@ -128,7 +124,6 @@ describe("Milan city content", () => {
       cityData,
       tourismCatalogSchema.parse(tourismData).landmarks,
       battleCatalogSchema.parse(battleData).battles,
-      battleQuizzes,
     );
     const journey = milanJourney();
     const stops = journey.episodes.filter((episode) => episode.kind !== "city_finale");
@@ -142,19 +137,12 @@ describe("Milan city content", () => {
     );
   });
 
-  it("rejects a circular route and a city reward attached to a sightseeing stop", async () => {
+  it("rejects a circular route", async () => {
     await changeCatalogEntry(fixture, "progression/journey.json", "episodes", "milano_galleria_episode", (episode: { requiredEpisodeIds: string[] }) => {
       episode.requiredEpisodeIds = ["milano_last_supper_episode"];
     });
     await expect(buildContent(fixture, false)).rejects.toThrow(
       "unordered episode prerequisite",
-    );
-    await changeCatalogEntry(fixture, "progression/journey.json", "rewards", "city_milano_first_clear", (rule: { trigger: string; episodeId?: string }) => {
-      expect(rule.trigger).toBe("city_clear");
-      rule.episodeId = "milano_duomo_episode";
-    });
-    await expect(buildContent(fixture, false)).rejects.toThrow(
-      "does not fit the episode",
     );
   });
 

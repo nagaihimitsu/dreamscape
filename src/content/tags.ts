@@ -313,7 +313,7 @@ export type StoryCall = (typeof STORY_CALLS)[number];
  * source into the scene table, and the game applies them from the table before passing the choice to
  * Ink; on screen they are skipped like comments.
  */
-export const EFFECT_TAG_KEYS: readonly string[] = ["requires", "give", "use", "rel", "profile", "memory", "set", "clue", "outfit", "item", "money", "ap", "then"];
+export const EFFECT_TAG_KEYS: readonly string[] = ["requires", "give", "use", "rel", "profile", "memory", "set", "clue", "outfit", "item", "money", "then"];
 
 /** Throws for a `# remembered` that cannot show whose words they are (REMEMBERED_TAG); Japanese first. */
 function checkRemembered(tags: StoryTags): void {
@@ -560,6 +560,9 @@ export function parseStoryTags(
           "not in a catalog encounter, a one-scene date, a scene without choices or a quiz's or reasoning's call (docs/13 1.3)");
       if (result.minigame) throw new Error("Duplicate minigame tag");
       result.minigame = parseMiniGameTag(value, context);
+    } else if (key === "ap") {
+      // AP was removed from the game (2026-11-29 user decision).
+      throw new Error("# ap: は使えません。APはゲームからなくなりました（2026-11-29）。選択に払いが要るときは # money: を書いてください（# ap: was removed with AP）。");
     } else {
       throw new Error(`Unknown story tag: ${key}`);
     }

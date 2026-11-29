@@ -10,9 +10,6 @@ import { validateEpilogueState } from "./epilogue";
 import {
   validateJourneyState,
 } from "./chapter";
-import {
-  validateRewardState,
-} from "./rewards";
 import { validateTourismState } from "./tourism";
 import {
   validateBattleState,
@@ -110,7 +107,6 @@ export function createGame(
     playerName: nameSchema.parse(playerName),
     heroineName: nameSchema.parse(heroineName),
     ...(options.playerNameReading === undefined ? {} : { playerNameReading: nameReadingSchema.parse(options.playerNameReading) }),
-    ap: initial?.ap ?? 0,
     affection: initial?.affection ?? 0,
     trust: initial?.trust ?? 0,
     spark: initial?.spark ?? 0,
@@ -118,7 +114,6 @@ export function createGame(
     recoveryAfterRejection: false,
     completedRecoveryCount: 0,
     romanceStage: initial?.romanceStage ?? 1,
-    claimedRewardIds: [],
     playedDateIds: [],
     memories: [],
     album: [],
@@ -137,7 +132,6 @@ export function createGame(
     completedEpisodeIds: [],
     completedCityIds: [],
     completedGuideIds: [],
-    battleRewardReceipt: null,
     activeEpilogue: null,
     viewedEpilogueCityIds: [],
   };
@@ -246,15 +240,15 @@ function applyStep(
 }
 
 /**
- * Start a date. `decided`: its occasion decided it when it opened from the map (4.2, decision 21; the AP was
- * kept back): the scenes before it may have changed items, flags or money, so its map conditions are not read
- * again; only what makes it impossible still refuses (another city, a scene open, played already, the AP).
+ * Start a date. `decided`: its occasion decided it when it opened from the map (4.2, decision 21): the scenes
+ * before it may have changed items, flags or money, so its map conditions are not read again; only what makes
+ * it impossible still refuses (another city, a scene open, played already).
  */
 export function startDate(state: GameState, dateId: string, nextRoll: () => number = secureRomanceRoll, decided = false): GameState {
   const date = dates.find((item) => item.id === dateId);
   if (!date) return state;
   const impossible = !dateBelongsToCity(state, date) || !!(state.activeDate || state.activeBattle || state.activeTourism || state.activeEpilogue || state.activeEncounter) ||
-    ((date.kind === "normal" || !date.repeatable) && state.playedDateIds.includes(dateId)) || state.ap < date.apCost;
+    ((date.kind === "normal" || !date.repeatable) && state.playedDateIds.includes(dateId));
   if (decided ? impossible : !getDateAvailability(state, dateId).available) return state;
   const placeId = getCityContent(state.currentCityId).travel.events.find((item) => item.id === dateId)?.placeId ?? state.travel.currentPlaceId;
   // A date that decides the confession (a confession, her answer) passes the outcome it fixes now; other dates read a confession's.
@@ -271,11 +265,7 @@ export function startDate(state: GameState, dateId: string, nextRoll: () => numb
     confession_ready: canConfessSuccessfully(state),
     confession_result: outcome,
   }, state.memories, {}, getCityStoryBackground(state.currentCityId, placeId), sceneConditionReader(state));
-  const next = {
-    ...state,
-    revision: state.revision + 1,
-    ap: state.ap - date.apCost,
-  };
+  const next = { ...state, revision: state.revision + 1 };
   return applyStep(
     next,
     {
@@ -557,7 +547,6 @@ export function validateGameState(input: unknown): GameState {
   validateEncounterState(state);
   validateTourismState(state);
   validateJourneyState(state);
-  validateRewardState(state);
   validateEpilogueState(state);
   validateTourState(state);
   validateGameHistory(state);

@@ -109,7 +109,7 @@ export function SettingsDialog({ game, display, learning, readAloudAvailable, vi
       note={value.ambience && "場所の音（雨・市場・鳥の声など）を、BGMの半分の大きさで流します。"}>環境音を流す</SettingCheck>
     {vibrationAvailable && <SettingCheck checked={value.vibration} disabled={locked} onChange={(on) => update({ vibration: on })}
       note={value.vibration && "品物や手がかりを手に入れたときに、端末が短く震えます。"}>振動する</SettingCheck>}
-    {/* 旅: the names, and how the journey plays — how tight money and AP are (chosen at the title, kept for the journey)
+    {/* 旅: the names, and how the journey plays — how tight money is (chosen at the title, kept for the journey)
         and the mini-games played for the player (2026-11-20: from 文字と演出). */}
     <h3>旅</h3>
     {names ? <form className="name-form" onSubmit={(event) => {
@@ -128,7 +128,7 @@ export function SettingsDialog({ game, display, learning, readAloudAvailable, vi
       </label>
       <button className="secondary" disabled={!names.player.trim() || !names.heroine.trim()}>名前を保存</button>
     </form> : <p>進行中の会話やクイズ・観光を閉じると、名前を変更できます。</p>}
-    <p className="fine-print">お金とAPのきびしさ：{economyLevelLabel(difficultyOf(game).economy).labelJa}（旅の始めに決めたもので、変えられません）</p>
+    <p className="fine-print">お金のきびしさ：{economyLevelLabel(difficultyOf(game).economy).labelJa}（旅の始めに決めたもので、変えられません）</p>
     <SettingCheck checked={value.miniGameAuto} disabled={locked} onChange={(on) => update({ miniGameAuto: on })}
       note={value.miniGameAuto && "ミニゲームは押さずに自動で進み、場面ごとに決まった結果になります。"}>ミニゲームをおまかせにする</SettingCheck>
     {creator && <CreatorSettings initiallyOpen={creator.open}>{creator.children}</CreatorSettings>}

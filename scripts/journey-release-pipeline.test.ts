@@ -23,7 +23,6 @@ const milano = "content/journeys/milano";
 function prepareUnpublishedFixture(root: string) {
   const plans = journeyRequirements(loadJourneyScaffold(root, "golden_triangle"));
   const cityIds = new Set(plans.map((city) => city.cityId));
-  const eventIds = new Set(plans.flatMap((city) => [...city.main.map((event) => event.eventId), city.finale.eventId]));
   const dateIds = new Set(plans.flatMap((city) => city.dates.map((event) => event.eventId)));
   const landmarkIds = new Set(plans.flatMap((city) => city.main.map((event) => event.landmarkId)));
   const battleIds = new Set(plans.flatMap((city) => [...city.main.map((event) => event.battleId), city.finale.battleId]));
@@ -52,7 +51,6 @@ function prepareUnpublishedFixture(root: string) {
   }
   edit(`${layer}/progression/journey.json`, (data) => {
     data.episodes = data.episodes.filter((entry: any) => !cityIds.has(entry.cityId));
-    data.rewards = data.rewards.filter((entry: any) => !eventIds.has(entry.episodeId));
   });
   // The battles at India's landmarks outside the scaffold (the moment quiz at New Delhi station, #156) go with them, and their quizzes.
   const cityLandmarks = new Set(JSON.parse(readFileSync(path.join(root, layer, "tourism/catalog.json"), "utf8")).landmarks

@@ -14,7 +14,7 @@ import {
 import {
   cityFinaleResult, cityMidway, cityStart, completedCity, correctAnswer, finishEpisode, firstCorrect, newJourney,
   openBattleScene, openEpilogueScene, openTourismScene, playBattleToResult, playEpisodeToResult, readEpilogue,
-  readGuide, rollTickets, startDateScene, startEncounterScene, withAp, wrongAnswer, bookTour, playTour, tourScene,
+  readGuide, rollTickets, startDateScene, startEncounterScene, wrongAnswer, bookTour, playTour, tourScene,
 } from "./scenario-builders";
 import { installTourTestCity, testTour } from "./test-tours";
 
@@ -163,10 +163,7 @@ describe("scenario builders", () => {
   });
 
   it("opens Debug's scenes at their places with the saved reaction ticket", () => {
-    const cleared = withAp(completedCity("mihon"), 9);
-    expect(cleared).toMatchObject({ ap: 9 });
-    expect(withAp(cleared, 99).ap).toBe(99);
-    expect(withAp(cleared, -1).ap).toBe(0);
+    const cleared = completedCity("mihon");
 
     const tower = openTourismScene(cleared, "mihon_clock_tower");
     expect(tower.activeTourism).toMatchObject({ landmarkId: "mihon_clock_tower", phase: "guide" });
@@ -204,7 +201,6 @@ describe("scenario builders", () => {
     for (const [roll, ticket] of Object.entries(rollTickets)) {
       let date = startDateScene(cleared, "smp_mihon_date_tower_square", ticket);
       expect(date.activeDate?.dateId).toBe("smp_mihon_date_tower_square");
-      expect(date.ap).toBeLessThan(9);
       for (let step = 0; !date.activeDate!.frame.choices.length; step++) {
         expect(step).toBeLessThan(50);
         date = advanceDate(date, date.revision);
@@ -212,7 +208,6 @@ describe("scenario builders", () => {
       date = chooseDate(date, date.activeDate!.frame.choices[0].index, date.revision);
       expect(date.activeDate!.resolvedChoices[0].result, roll).toBe(roll);
     }
-    expect(() => startDateScene(withAp(cleared, 0), "smp_mihon_date_tower_square", 0)).toThrow("デートを始められません");
     expect(() => openEpilogueScene(cityStart("mihon"))).toThrow("エピローグは都市クリア後に開けます");
   });
 

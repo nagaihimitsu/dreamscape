@@ -201,8 +201,6 @@ export function inspectJourneyReadiness(input: JourneyReadinessInput): JourneyRe
       if (!travel.events.some((event) => event.id === final.id && event.category === "main"))
         problem(cityIssues, "finale_event_missing", `フィナーレの地点が未登録: ${cityId}`);
       if (!final.epilogueStoryId || !input.storyExists(final.epilogueStoryId)) problem(cityIssues, "epilogue_missing", `エピローグが未登録: ${cityId}`);
-      const reward = input.journey.rewards.filter((item) => item.episodeId === final.id && item.trigger === "city_clear");
-      if (reward.length !== 1 || reward[0].ap !== trip.cityPlan!.cityClearAp) problem(cityIssues, "city_reward_mismatch", `都市クリア報酬が不一致: ${cityId}`);
       checkBattle(final.battleId, null, cityId, cityIssues);
     }
     // The moment quizzes of the city's landmarks (no map event: 4.3): the battle's script, quiz and translations, the landmark's photo

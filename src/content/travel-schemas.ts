@@ -95,7 +95,6 @@ export const travelEventSchema = z.object({
   /** A registered prototype event has no story/quiz implementation yet. */
   contentStatus: z.literal("pending_content").optional(),
   activityMinutes: z.number().int().positive(),
-  apCost: z.number().int().nonnegative(),
   /** Optional game admission charge for the whole party, in the journey currency. */
   admissionCost: z.number().int().nonnegative().safe().optional(),
   startWindows: z.array(timeWindowSchema).optional(),

@@ -361,14 +361,6 @@
       "fromJa": "handleSmallLeather2 に minimize_003 を小さく重ねた"
     },
     {
-      "id": "ap_gain",
-      "useJa": "APが増えたとき",
-      "sources": [
-        "kenney_interface"
-      ],
-      "fromJa": "glass_003"
-    },
-    {
       "id": "clue_new",
       "useJa": "手がかり帳に手がかりが増えたとき",
       "sources": [

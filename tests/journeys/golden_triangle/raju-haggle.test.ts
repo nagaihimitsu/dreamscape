@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { dates, scenes } from "../../../src/content";
-import { cityStart, finishEpisode, startDateScene, withAp } from "../../../src/dev/scenario-builders";
+import { scenes } from "../../../src/content";
+import { cityStart, finishEpisode, startDateScene } from "../../../src/dev/scenario-builders";
 import { usableMoney } from "../../../src/domain/reservations";
 import { openMiniGame } from "../../../src/domain/minigame";
 import { chooseMiniGameOutcome, listPlayerActions, miniGameAvailableOutcomes } from "../../../src/domain/player-action";
@@ -26,8 +26,7 @@ function memoryStorage(): StorageLike {
 
 /** The date opened, read up to the haggle (the line before it is Raju's price). */
 function atHaggle(): GameState {
-  const apCost = dates.find((date) => date.id === DATE_ID)!.apCost;
-  let state = startDateScene(withAp(finishEpisode(cityStart("jaipur"), "gt_jaipur_main_amber_fort"), apCost), DATE_ID, 4500);
+  let state = startDateScene(finishEpisode(cityStart("jaipur"), "gt_jaipur_main_amber_fort"), DATE_ID, 4500);
   for (let step = 0; !openMiniGame(state); step++) {
     expect(step).toBeLessThan(40);
     state = validateGameState(advanceDate(state, state.revision));

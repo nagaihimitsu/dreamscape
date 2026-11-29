@@ -4,20 +4,20 @@ import { compileInk } from "./ink-validation";
 import { MODULES_FILE, MODULES_INK } from "./modules-ink";
 
 // The place files of the unified event design, stage 3a (3.1): the file's top, the knots' heads,
-// the choices' effect tags read statically, and what stops the build (A1, A2, A6, A7, the # ap: numbers).
+// the choices' effect tags read statically, and what stops the build (A1, A2, A6, A7).
 
 const top = "INCLUDE modules.ink\n-> DONE\n";
 const talk = (head: string, body = "「こんにちは」\n-> END\n") => `${top}\n=== smp_x_talk ===\n# scene: talk\n${head}${body}`;
 
 describe("place files", () => {
   it("reads a knot's head, blanks it (line numbers kept) and compiles with the game's modules.ink", () => {
-    const source = talk("# at: visit x_tower\n# priority: +2\n# when: flag smp_x_flag\n# person: smp_x_lili\n# on_done: ap +1\n# on_done: item smp_x_card\n# sources: none\n");
+    const source = talk("# at: visit x_tower\n# priority: +2\n# when: flag smp_x_flag\n# person: smp_x_lili\n# on_done: money -1\n# on_done: item smp_x_card\n# sources: none\n");
     const file = readPlaceFile("places/smp_x_tower", source);
     expect(file.source.split("\n")).toHaveLength(source.split("\n").length);
     expect(file.source).not.toContain("# at:");
     const head = readHead(file.knots[0])!;
     expect(head).toMatchObject({ kind: "talk", at: [{ visit: "x_tower" }], priority: 2, when: { flag: "smp_x_flag" }, people: ["smp_x_lili"],
-      done: { ap: 1, items: ["smp_x_card"] }, sources: "none" });
+      done: { money: -1, items: ["smp_x_card"] }, sources: "none" });
     expect(() => compileInk(file.source, "places/smp_x_tower.ink", { [MODULES_FILE]: MODULES_INK })).not.toThrow();
   });
 
@@ -35,11 +35,11 @@ describe("place files", () => {
   it("reads the effect tags on the lines right after a choice, keyed by # option:", () => {
     const file = readPlaceFile("places/smp_x_tower", talk("# at: visit x\n# priority: +1\n",
       "* [Here. # option: give # translation: どうぞ]\n    # give: smp_x_card heroine\n    # rel: affection +1, trust -1\n    # rel: affection +1\n" +
-      "    # money: -300\n    # money: +100\n    # ap: -1\n    # set: smp_x_flag\n    # speaker: heroine\n    「ありがとう」\n    -> END\n" +
+      "    # money: -300\n    # money: +100\n    # set: smp_x_flag\n    # speaker: heroine\n    「ありがとう」\n    -> END\n" +
       "* [Later. # option: later]\n    # later\n    -> END\n* [Just look.]\n    -> END\n"));
     const [give, later, plain] = file.knots[0].choices.map((choice) => choiceOption(choice));
     expect(give).toEqual({ id: "give", knot: "smp_x_talk", translated: true, give: { item: "smp_x_card", to: "heroine" },
-      rel: { affection: 2, trust: -1 }, money: -200, ap: -1, set: ["smp_x_flag"] });
+      rel: { affection: 2, trust: -1 }, money: -200, set: ["smp_x_flag"] });
     expect(later).toEqual({ id: "later", knot: "smp_x_talk", later: true });
     expect(plain).toBeUndefined();
   });
@@ -67,7 +67,7 @@ describe("place files", () => {
     expect(() => parseDone(["clue"])).toThrow("# on_done: clue takes one ID");
     expect(() => parseDone(["clue a b"])).toThrow("# on_done: clue takes one ID");
     expect(() => parseDone(["clue Bad-Id"])).toThrow("# on_done: clue takes an ID");
-    expect(() => parseDone(["hint x"])).toThrow("(item, use, set, clue, rel, money, ap or reward)");
+    expect(() => parseDone(["hint x"])).toThrow("(item, use, set, clue, rel or money)");
     // An effect tag on an ordinary line stops (A7); a clue on a choice needs its # option: (A6); the value is one ID.
     expect(() => readPlaceFile("places/smp_x_tower", talk("# at: visit x\n# priority: +1\n", "「駅の話」\n# clue: smp_x_clue_heard\n-> END\n")))
       .toThrow("An effect tag follows a choice");
@@ -81,8 +81,6 @@ describe("place files", () => {
   });
 
   it.each([
-    ["    # ap: +0\n", "# ap: 0 does nothing"],
-    ["    # ap: 1\n", "with its sign"],
     ["    # money: 1.5\n", "with its sign"],
     ["    # rel: charm +1\n", "# rel: takes"],
   ])("refuses a choice tag's malformed number: %j", (tag, message) => {
@@ -90,11 +88,7 @@ describe("place files", () => {
     expect(() => choiceOption(file.knots[0].choices[0])).toThrow(message);
   });
 
-  it("reads any amount of AP a choice gives or spends (no cap); needs # option: on a choice with effects (A6)", () => {
-    const spend = readPlaceFile("places/smp_x_tower", talk("# at: visit x\n# priority: +1\n", "* [A # option: a]\n    # ap: -13\n    x\n    -> END\n"));
-    expect(choiceOption(spend.knots[0].choices[0])?.ap).toBe(-13);
-    const give = readPlaceFile("places/smp_x_tower", talk("# at: visit x\n# priority: +1\n", "* [A # option: a]\n    # ap: +13\n    x\n    -> END\n"));
-    expect(choiceOption(give.knots[0].choices[0])?.ap).toBe(13);
+  it("needs # option: on a choice with effects (A6)", () => {
     const noId = readPlaceFile("places/smp_x_tower", talk("# at: visit x\n# priority: +1\n", "* [A]\n    # rel: spark +1\n    x\n    -> END\n"));
     expect(() => choiceOption(noId.knots[0].choices[0])).toThrow("needs # option:");
   });
@@ -128,7 +122,8 @@ describe("place files", () => {
     expect(() => head("# at: somewhere x\n# priority: -1\n")).toThrow("# at: takes");
     expect(parseDone(["money -300", "rel affection +1", "use smp_x_card", "set smp_x_flag"]))
       .toEqual({ money: -300, rel: { affection: 1 }, use: ["smp_x_card"], set: ["smp_x_flag"] });
-    expect(parseDone(["ap +13"])).toEqual({ ap: 13 });
+    expect(() => parseDone(["ap +13"])).toThrow("# on_done: ap は使えません");
+    expect(() => parseDone(["reward x"])).toThrow("# on_done: reward は使えません");
   });
 
   it("reads the # on_done: and # then: at the top of a one-scene main file and blanks them", () => {

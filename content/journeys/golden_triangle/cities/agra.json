@@ -5,10 +5,6 @@
   "countryCode": "IN",
   "nameJa": "アーグラ",
   "themeJa": "建築に刻まれた記憶の街",
-  "firstClearReward": {
-    "rewardSourceId": "gt_agra_first_clear",
-    "ap": 0
-  },
   "landmarkIdsPlanned": [
     "agra_taj_mahal",
     "agra_agra_fort",

@@ -5,9 +5,7 @@ import {
   landmarks,
   episodes,
   journeyConfig,
-  allRewardRules,
   type EpisodeDefinition,
-  type RewardRule,
   type StoryBattle,
 } from "../content";
 import { getJourneyForCity } from "../content/journeys";
@@ -15,9 +13,6 @@ import { openLandmarkVisit } from "./tourism";
 import { advanceRunningOccasion } from "./occasion-hooks";
 import { getActiveBattleContent, leaveBattle, startBattle, startVisitBattle } from "./battle";
 import { canReadCityEpilogue } from "./epilogue";
-import { earnRewards } from "./rewards";
-import { rewardBattleId, rewardLandmarkId } from "./reward-rules";
-import { encounters } from "../content/encounters";
 import { battlePlayed, meets } from "./conditions";
 import type { GameState, Availability } from "./game";
 import { withLivedTimes } from "./lived-times";
@@ -152,9 +147,7 @@ export function startEpisode(
   const episode = episodes.find((item) => item.id === episodeId);
   if (!episode || (mapChecked ? sceneOpen(state) || episode.cityId !== state.currentCityId : !getEpisodeAvailability(state, episodeId).available))
     return state;
-  const next = state.activeBattle
-    ? { ...state, activeBattle: null, battleRewardReceipt: null }
-    : state;
+  const next = state.activeBattle ? { ...state, activeBattle: null } : state;
   const started = episode.kind === "city_finale"
     ? (mapChecked ? startVisitBattle(next, episode.battleId, true) : startBattle(next, episode.battleId))
     : openLandmarkVisit(next, episode.landmarkId!, mapChecked);
@@ -178,7 +171,6 @@ export function enterFreeTime(
     ...state,
     revision: state.revision + 1,
     activeBattle: null,
-    battleRewardReceipt: null,
   };
 }
 /**
@@ -212,31 +204,6 @@ export function leaveBattleResult(state: GameState, expectedRevision: number, ne
   return left === state ? state : advanceRunningOccasion(left, nextRoll);
 }
 
-export function isRewardEarned(state: GameState, rule: RewardRule): boolean {
-  const episode = episodes.find((item) => item.id === rule.episodeId);
-  // An optional cultural encounter may earn the very same entitlement as a
-  // score threshold. The shared ID keeps existing claims and overflow intact.
-  if (encounters.encounters.some((encounter) =>
-    encounter.alternativeApRewardId === rule.id &&
-    state.completedEncounterIds.includes(encounter.id)
-  )) return true;
-  if (rule.trigger === "guide_read") {
-    const landmarkId = rewardLandmarkId(rule);
-    return !!landmarkId && state.completedGuideIds.includes(landmarkId);
-  }
-  if (rule.trigger === "episode_clear")
-    return episode ? state.completedEpisodeIds.includes(episode.id)
-      : !!rule.battleId && battlePlayed(state, rule.battleId);
-  if (rule.trigger === "city_clear")
-    return !!episode && state.completedCityIds.includes(episode.cityId);
-  const record = state.battleRecords.find(
-    (item) => item.battleId === rewardBattleId(rule),
-  );
-  return (
-    !!record &&
-    (rule.trigger === "battle_complete" || record.bestScore >= rule.minScore!)
-  );
-}
 /**
  * Records the episodes whose battle is finished; only a finale marks the whole city. completedEpisodeIds only grows at its
  * end, so it is the order the episodes were completed in; the current city's episodes completed now also go after today's
@@ -274,33 +241,11 @@ function recordEpisodes(state: GameState): GameState {
     travel: today.length ? { ...state.travel, todayEpisodeIds: [...state.travel.todayEpisodeIds, ...today] } : state.travel },
   completedEpisodeIds.slice(state.completedEpisodeIds.length));
 }
+/** A battle's result: the episodes (and the city) its play completes. */
 export function finalizeBattleProgress(state: GameState): GameState {
   const active = state.activeBattle;
-  if (
-    !active ||
-    active.phase !== "result" ||
-    (!allRewardRules.some((rule) => rewardBattleId(rule) === active.battleId) &&
-      !episodes.some((episode) => episode.battleId === active.battleId))
-  )
-    return state;
-  const next = recordEpisodes(state);
-  const ids = allRewardRules
-    .filter((rule) => {
-      return (
-        rewardBattleId(rule) === active.battleId &&
-        rule.trigger !== "guide_read" &&
-        isRewardEarned(next, rule)
-      );
-    })
-    .map((rule) => rule.id);
-  const awarded = earnRewards(next, ids);
-  return {
-    ...awarded.state,
-    battleRewardReceipt: {
-      battleRunId: active.runId,
-      entries: awarded.entries,
-    },
-  };
+  if (!active || active.phase !== "result" || !episodes.some((episode) => episode.battleId === active.battleId)) return state;
+  return recordEpisodes(state);
 }
 export function recordGuideRead(
   state: GameState,
@@ -311,14 +256,7 @@ export function recordGuideRead(
   // The guide's main # on_done: (its knot head or its file's head): the first time it is read to its end (decision 37).
   const doneScene = first ? mainScene({ guide: landmarkId }) : undefined;
   if (doneScene) next = applyDoneEffects(next, doneScene.id, doneScene.done);
-  const ids = allRewardRules
-    .filter(
-      (rule) =>
-        rule.trigger === "guide_read" &&
-        rewardLandmarkId(rule) === landmarkId,
-    )
-    .map((rule) => rule.id);
-  return earnRewards(next, ids).state;
+  return next;
 }
 export function validateJourneyState(state: GameState): void {
   for (const id of state.completedEpisodeIds) {
@@ -364,12 +302,4 @@ export function validateJourneyState(state: GameState): void {
       !state.visitedLandmarkIds.includes(id)
     )
       throw new Error("案内の読了記録が一致しません。");
-  for (const rule of allRewardRules) {
-    const earned = isRewardEarned(state, rule);
-    const claimed = state.claimedRewardIds.includes(rule.id);
-    // Episode rewards are claimed when earned; every recorded claim must
-    // still satisfy its conditions.
-    if ((rule.episodeId !== undefined && earned && !claimed) || (claimed && !earned))
-      throw new Error("進行条件と報酬記録が一致しません。");
-  }
 }

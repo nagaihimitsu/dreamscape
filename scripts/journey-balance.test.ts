@@ -3,7 +3,7 @@ import type { SceneEntry, SceneOption } from "../src/content/scene-schemas";
 import { compileInk } from "./ink-validation";
 import { formatJourneyBalance, hotelRoundTrip, journeyBalance, sceneBalance, walkOptionPaths, type BalanceInput } from "./journey-balance";
 
-// balance:report (the numeric balance pass): the money, AP and relationship sums of a tiny one-city journey, the range of
+// balance:report (the numeric balance pass): the money and relationship sums of a tiny one-city journey, the range of
 // one path through a scene, and the choice points the Ink walk finds.
 
 const scene = (id: string, kind: SceneEntry["kind"], options: SceneOption[], done: SceneEntry["done"] = {}, main?: SceneEntry["main"]): SceneEntry => ({
@@ -16,7 +16,7 @@ const date = scene("x_date_park", "date", [option("joke", { profile: "warm" }), 
   { money: -30 }, { date: "x_date_park" });
 const input: BalanceInput = {
   journey: { id: "x_trip", nameJa: "見本の旅", cities: [{ id: "x", nameJa: "見本の街" }], initialBudget: 1000, currency: { code: "XXX", symbol: "¤" },
-    initialState: { ap: 1, affection: 0, trust: 0, spark: 0 } },
+    initialState: { affection: 0, trust: 0, spark: 0 } },
   cities: [{ cityId: "x", initialBudget: 0, hotelPlaceId: "x_hotel", lodgingCost: 0,
     places: [{ id: "x_hotel", nameJa: "宿" }, { id: "x_tower", nameJa: "塔" }, { id: "x_park", nameJa: "公園" }, { id: "x_ruin", nameJa: "遺跡", access: "tour" }],
     events: [{ id: "x_main_tower", placeId: "x_tower", category: "main", titleJa: "塔", admissionCost: 100 },
@@ -30,9 +30,7 @@ const input: BalanceInput = {
   scenes: [date, scene("x_main_tower_battle", "battle", [], { money: -200, items: ["x_cup"] }, { battle: "x_main_tower_battle" }),
     scene("x_hotel_talk", "talk", [option("pay", { money: -500 }), option("refuse", { rel: { trust: -1 } })])],
   episodes: [{ id: "x_main_tower", cityId: "x" }],
-  rewards: [{ id: "x_main_tower_clear", episodeId: "x_main_tower", trigger: "episode_clear", ap: 2, titleJa: "クリア" },
-    { id: "x_main_tower_score", episodeId: "x_main_tower", trigger: "battle_score", ap: 1, titleJa: "得点" }],
-  dates: [{ id: "x_date_park", chapterId: "x", kind: "normal", apCost: 2, titleJa: "公園" }],
+  dates: [{ id: "x_date_park", chapterId: "x", kind: "normal", titleJa: "公園" }],
   romance: { stages: [{ stage: 1, minAffection: 0, minTrust: 0, minSpark: 0, minCompletedDates: 0 }, { stage: 2, minAffection: 1, minTrust: 0, minSpark: 0, minCompletedDates: 1 }],
     confession: { minAffection: 4, minTrust: 1, minSpark: 1, minCompletedDates: 1 } },
   profiles: [profile], items: [{ id: "x_cup", nameJa: "茶碗" }],
@@ -63,9 +61,6 @@ describe("balance:report", () => {
       dateScenes: { min: 30, max: 50 }, inserted: { min: 0, max: 500 } });
     expect(report.spend).toEqual({ min: 710, max: 1320 });
     expect(report.budget).toBe(1000);
-    // AP: the starting AP and the sure rewards at the least, the score reward too at the most, less the date.
-    expect(city.ap.gained).toEqual({ min: 3, max: 4 });
-    expect(city.ap.left).toEqual({ min: 1, max: 2 });
   });
 
   it("tells where a romance threshold can be met, by the expected change and never for sure", () => {
@@ -76,7 +71,7 @@ describe("balance:report", () => {
     expect(confession.expectedBestIn).toBeUndefined();
     const text = formatJourneyBalance(input, journeyBalance(input)).join("\n");
     expect(text).toContain("| 見本の街 | ¤460〜¤550 | ¤200 | ¤20 | ¤30〜¤50 | ¤0〜¤500 | ¤0 | ¤710〜¤1,320 |");
-    expect(text).toContain("# on_done: | −¤200 |  | 茶碗 |");
+    expect(text).toContain("# on_done: | −¤200 | 茶碗 |");
   });
 
   it("finds the option IDs of every path through an Ink knot", () => {

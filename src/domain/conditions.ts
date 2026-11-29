@@ -1,5 +1,5 @@
 import { battles, dates, episodes, landmarks, scenes, storyState } from "../content";
-import { usableAp, usableMoney } from "./reservations";
+import { usableMoney } from "./reservations";
 import { confessionThresholds } from "./difficulty";
 import { leafKind, type Condition, type Leaf, type LeafKind, type LeafValues } from "../content/condition-schemas";
 import { isMomentQuiz } from "./moments";
@@ -40,7 +40,7 @@ export function dateSinceRejection(state: Readonly<GameState>): boolean {
 
 /**
  * A confession would be accepted now (the leaf confessionReady; confessionResult in date-rules.ts reads it too): the
- * hidden relationship values and the completed dates meet the confession's thresholds at the save's level of money and AP
+ * hidden relationship values and the completed dates meet the confession's thresholds at the save's level of money
  * (difficulty.ts confessionThresholds: the journey's own there, else romance/progression.json's).
  */
 export function canConfessSuccessfully(state: Readonly<GameState>): boolean {
@@ -98,7 +98,6 @@ const LEAVES: { [K in LeafKind]: (state: Readonly<GameState>, value: LeafValues[
   datesCompleted: (state, range) => inRange(completedDateCount(state), range),
   confessionReady: canConfessSuccessfully,
   normalDateAvailable: (state) => normalDateAvailable(state),
-  ap: (state, range) => inRange(usableAp(state), range),
   flag: (state, id) => state.storyProgress.flags.includes(id),
   // Met: a scene naming the person in # person: was seen (decision 42; seen covers every ending), or Debug records them as met.
   met: (state, id) => scenes.some((scene) => scene.people.includes(id) && state.seenEncounterIds.includes(scene.id)) ||

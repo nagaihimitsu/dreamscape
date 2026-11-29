@@ -5,7 +5,7 @@ import { screenFor } from "../domain/screen";
  * Debug's 「移動画面に戻る（Debug）」 (user decision 2026-11-11): while Debug mode is on, ≡メニュー on a
  * screen other than free time (a conversation, a quiz or battle, an encounter, a date, a tour's leg…)
  * offers to go back to the free-time screen as it last was, undoing everything since: fares and
- * admission, AP, the time, items spent or gained, flags, relationship values, memories, the records
+ * admission, the time, items spent or gained, flags, relationship values, memories, the records
  * of events, battles and encounters, the place (so the move that opened the event is undone too),
  * and any open scene. The last free-time state lives in GameApp's memory only: it is never saved
  * and is not part of the save format. It is forgotten while Debug mode is off, before the journey

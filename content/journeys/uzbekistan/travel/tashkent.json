@@ -12460,7 +12460,6 @@
       "titleJa": "ハスト・イマーム複合体",
       "contentStatus": "pending_content",
       "activityMinutes": 60,
-      "apCost": 0,
       "admissionCost": 0
     },
     {
@@ -12471,7 +12470,6 @@
       "titleJa": "チョルスー・バザール",
       "contentStatus": "pending_content",
       "activityMinutes": 60,
-      "apCost": 0,
       "admissionCost": 0
     },
     {
@@ -12482,7 +12480,6 @@
       "titleJa": "クカルダシュ・マドラサ",
       "contentStatus": "pending_content",
       "activityMinutes": 50,
-      "apCost": 0,
       "admissionCost": 40000
     },
     {
@@ -12493,7 +12490,6 @@
       "titleJa": "アミール・ティムール広場",
       "contentStatus": "pending_content",
       "activityMinutes": 45,
-      "apCost": 0,
       "admissionCost": 0
     },
     {
@@ -12504,7 +12500,6 @@
       "titleJa": "ミノール周辺のアンホール運河",
       "contentStatus": "pending_content",
       "activityMinutes": 45,
-      "apCost": 2,
       "admissionCost": 0
     },
     {
@@ -12515,7 +12510,6 @@
       "titleJa": "日本庭園",
       "contentStatus": "pending_content",
       "activityMinutes": 60,
-      "apCost": 2,
       "admissionCost": 60000
     },
     {
@@ -12526,7 +12520,6 @@
       "titleJa": "ナヴォイ劇場（外観）",
       "contentStatus": "pending_content",
       "activityMinutes": 45,
-      "apCost": 2,
       "admissionCost": 0
     },
     {
@@ -12537,7 +12530,6 @@
       "titleJa": "独立広場の庭園",
       "contentStatus": "pending_content",
       "activityMinutes": 45,
-      "apCost": 2,
       "admissionCost": 0
     },
     {
@@ -12548,7 +12540,6 @@
       "titleJa": "アブルカシム・マドラサ",
       "contentStatus": "pending_content",
       "activityMinutes": 45,
-      "apCost": 2,
       "admissionCost": 0
     },
     {
@@ -12559,7 +12550,6 @@
       "titleJa": "アリシェル・ナヴォイ公園",
       "contentStatus": "pending_content",
       "activityMinutes": 60,
-      "apCost": 2,
       "admissionCost": 0
     }
   ]

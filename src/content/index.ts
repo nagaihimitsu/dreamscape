@@ -9,7 +9,7 @@ import localWordData from "./generated/content/learning/local-words.json";
 import { localWordsCatalogSchema, type LocalWord } from "./local-words";
 import battleData from "./generated/content/battles/catalog.json";
 import journeyData from "./generated/content/progression/journey.json";
-import { getAllRewardRules, journeySchema } from "./journey-schemas";
+import { journeySchema } from "./journey-schemas";
 import tourismData from "./generated/content/tourism/catalog.json";
 import { tourismCatalogSchema } from "./tourism-schemas";
 import { travelCatalogSchema, travelSettingsSchema } from "./travel-schemas";
@@ -66,13 +66,9 @@ export const localWords: readonly LocalWord[] = localWordsCatalogSchema.parse(lo
 export const battles = battleCatalogSchema.parse(battleData).battles;
 export const journeyConfig = journeySchema.parse(journeyData);
 export const episodes = journeyConfig.episodes;
-export const rewardRules = journeyConfig.rewards;
 /** The scenes content:build listed (place files, one-scene files' heads, today's encounter catalogs; scene-schemas.ts). */
 const generatedScenes = generatedScenesSchema.parse(sceneData);
 export const scenes: readonly SceneEntry[] = generatedScenes.scenes;
-/** The AP rules content:build made for the tags that give AP (`scene_tag`). */
-export const sceneRewardRules = generatedScenes.rewards;
-export const allRewardRules = getAllRewardRules(journeyConfig, sceneRewardRules);
 /** The declared story state: flags, people and named conditions (progression/story.json). */
 export const storyState = storyStateCatalogSchema.parse(storyStateData);
 const tourism = tourismCatalogSchema.parse(tourismData);
@@ -283,7 +279,6 @@ export type { Outfit, Shop } from "./shop";
 export type {
   EpisodeDefinition,
   StoryBattle,
-  RewardRule,
   JourneyConfig,
 } from "./journey-schemas";
 

@@ -3,7 +3,6 @@ import { conditionLeaves } from "../src/content/condition-schemas";
 import type { EncounterDefinition } from "../src/content/encounter-schemas";
 import type { EncounterEntryRule } from "../src/content/encounter-entry-rules";
 import { fnvHash } from "../src/content/fingerprint";
-import type { RewardRule } from "../src/content/journey-schemas";
 import { INSERTED_KINDS, MOMENT_QUIZ_MOMENTS, momentQuizBattle, runsAtMoment, type SceneAt, type SceneDone, type SceneEntry, type SceneKind, type SceneMain, type SceneOption } from "../src/content/scene-schemas";
 import { knotAddress } from "../src/content/story-address";
 import { choiceOption, moduleCalls, readHead, reachableKnots, type PlaceFile, type PlaceHead } from "./place-files";
@@ -11,10 +10,7 @@ import { choiceOption, moduleCalls, readHead, reachableKnots, type PlaceFile, ty
 // The scene table of content:build (the unified event design, stage 3a, 3.3): the scenes of the
 // place files with their option tables, the head `# on_done:` of one-scene main files, and
 // the encounter catalogs read as the same table (the same scenes at the same moments with the
-// same money; no journey has one since Milan moved to place files on 2026-11-13). Also the AP
-// rules of the tags that give AP (`scene_tag`, made
-// statically from the Ink text, so a tag in a branch the walk does not take still has its rule),
-// with the check that their IDs do not collide with the authors' reward IDs.
+// same money; no journey has one since Milan moved to place files on 2026-11-13).
 // Pure: the caller passes the read place files and the parsed catalogs.
 
 /** Where the catalogs point at a main part: the address (story file or knot) of each guide, battle, date, arrival and epilogue. */
@@ -62,7 +58,7 @@ export function placeScenes(input: PlaceTableInput): { entry: SceneEntry; head: 
       const option = choiceOption(choice);
       if (!option) continue;
       if (options.some((other) => other.id === option.id))
-        throw new Error(`The option ID ${option.id} is written twice in the scene ${label} (with the knots it calls): one ID per choice (the save and the AP rules name it)`);
+        throw new Error(`The option ID ${option.id} is written twice in the scene ${label} (with the knots it calls): one ID per choice (the save names it)`);
       options.push(option);
     }
     const inserted = INSERTED_KINDS.includes(head.kind);
@@ -194,8 +190,6 @@ export function insertedSceneEncounter(entry: SceneEntry, landmarkName: (landmar
           ...(option.give ? { giftItemId: option.give.item } : {}), ...(option.use ? { consumeItemId: option.use } : {}) };
       }),
       ...(entry.done.items?.length === 1 ? { completionItemId: entry.done.items[0] } : {}),
-      // `# on_done: reward`: the save check (isRewardEarned) reads a completed encounter's alternativeApRewardId as the reward's cause.
-      ...(entry.done.reward ? { alternativeApRewardId: entry.done.reward } : {}),
       ...(entry.repeat === "always" ? { repeatable: true } : {}),
     } as EncounterDefinition,
     rule: { encounterId: entry.id, priority: entry.priority, ...(entry.when ? { when: entry.when } : {}) },
@@ -230,7 +224,7 @@ export function catalogScenes(encounters: readonly EncounterDefinition[], rules:
 }
 
 /**
- * A one-scene catalog encounter's choice tags (`# requires:`, `# rel:`, `# money:`, `# ap:`, `# set:`, `# clue:`, `# memory:`,
+ * A one-scene catalog encounter's choice tags (`# requires:`, `# rel:`, `# money:`, `# set:`, `# clue:`, `# memory:`,
  * `# then:`) joined to its catalog options by `# option:` (the catalog keeps the gift, the use, 「また今度」 and the reaction).
  */
 export function mergeCatalogChoiceTags(scene: SceneEntry, tagged: readonly SceneOption[]): SceneEntry {
@@ -240,7 +234,7 @@ export function mergeCatalogChoiceTags(scene: SceneEntry, tagged: readonly Scene
     if (!tags) return option;
     const money = (option.money ?? 0) + (tags.money ?? 0);
     return { ...option, ...(tags.requires ? { requires: [...(option.requires ?? []), ...tags.requires] } : {}),
-      ...(tags.rel ? { rel: tags.rel } : {}), ...(money ? { money } : {}), ...(tags.ap ? { ap: tags.ap } : {}),
+      ...(tags.rel ? { rel: tags.rel } : {}), ...(money ? { money } : {}),
       ...(tags.set ? { set: tags.set } : {}), ...(tags.clues ? { clues: tags.clues } : {}), ...(tags.memory ? { memory: tags.memory } : {}),
       ...(tags.then ? { then: tags.then } : {}),
       ...(tags.translated ? { translated: true as const } : {}) };
@@ -257,67 +251,6 @@ export function mainFileSceneId(main: SceneMain): string {
   if ("guide" in main) return `${main.guide}_guide`;
   if ("arrival" in main) return `${main.arrival}_arrival`;
   return `${main.epilogue}_epilogue`;
-}
-
-/** An authored reward of progression/journey.json as `# on_done: reward` reads it: its AP, trigger and city (its episode's or story battle's). */
-export type RewardOfCity = { id: string; ap: number; trigger: string; cityId: string | undefined };
-
-/**
- * `# on_done: reward <reward ID>` (an inserted scene's other way to earn a one-off reward, docs/01): stops it on a main part (its
- * first finish is its own trigger), an unknown reward, one that gives no AP, one of another city, and a reward that two scenes (or
- * a scene and a catalog encounter's alternativeApRewardId) name, since the save check reads one scene as its cause. Returns the errors.
- */
-export function sceneRewardErrors(scenes: readonly SceneEntry[], rewards: readonly RewardOfCity[],
-  catalogAlternatives: readonly { encounterId: string; rewardId: string }[] = []): string[] {
-  const errors: string[] = [];
-  const named = new Map(catalogAlternatives.map((item) => [item.rewardId, `the encounter ${item.encounterId} of encounters/catalog.json`]));
-  for (const scene of scenes) {
-    const id = scene.done.reward;
-    if (!id) continue;
-    const where = `${scene.story.storyId}${scene.story.knot ? ` (${scene.story.knot})` : ""}`;
-    if (!INSERTED_KINDS.includes(scene.kind)) {
-      errors.push(`A main part takes no # on_done: reward (${where}): its reward is its own (a guide_read, battle or episode reward of progression/journey.json)`);
-      continue;
-    }
-    const rule = rewards.find((item) => item.id === id);
-    if (!rule || rule.trigger === "scene_tag") errors.push(`# on_done: reward ${id} names no reward of progression/journey.json (${where})`);
-    else if (rule.ap <= 0) errors.push(`# on_done: reward ${id} gives no AP (${where}); write # on_done: ap +N for a scene's own AP`);
-    else if (rule.cityId !== scene.cityId) errors.push(`# on_done: reward ${id} is a reward of ${rule.cityId ?? "no city"}, the scene ${where} is in ${scene.cityId}`);
-    const other = named.get(id);
-    if (other) errors.push(`The reward ${id} is named by two ways to earn it: ${other} and # on_done: reward of ${where} (one scene per reward)`);
-    named.set(id, `# on_done: reward of ${where}`);
-  }
-  return errors;
-}
-
-/** Where a rule ID comes from, for the collision message. */
-type RuleOrigin = { id: string; origin: string };
-
-/**
- * The AP rules of the tags that give AP: one per `# ap: +N` choice (scene ID __ option ID) and per
- * `# on_done: ap +N` (scene ID __on_done). A helper knot's tag has a rule for each scene that calls it.
- */
-export function sceneTagRules(scenes: readonly SceneEntry[], titleOf: (scene: SceneEntry) => string): (RewardRule & { origin: string })[] {
-  return scenes.flatMap((scene) => [
-    ...scene.options.filter((option) => (option.ap ?? 0) > 0).map((option) => ({
-      id: `${scene.id}__${option.id}`, sceneId: scene.id, trigger: "scene_tag" as const, ap: option.ap!, minScore: null, titleJa: titleOf(scene),
-      origin: `the choice ${option.id} of ${scene.id} (# ap: +${option.ap})`,
-    })),
-    ...((scene.done.ap ?? 0) > 0 ? [{
-      id: `${scene.id}__on_done`, sceneId: scene.id, trigger: "scene_tag" as const, ap: scene.done.ap!, minScore: null, titleJa: titleOf(scene),
-      origin: `the # on_done: ap +${scene.done.ap} of ${scene.id}`,
-    }] : []),
-  ]);
-}
-
-/** Stop when the generated rules' IDs collide with each other or with the authors' rewards (3.3; rename an option or a knot). */
-export function checkRuleIds(generated: readonly (RewardRule & { origin: string })[], authored: readonly RuleOrigin[]): void {
-  const all: RuleOrigin[] = [...authored, ...generated.map((rule) => ({ id: rule.id, origin: rule.origin }))];
-  for (const [index, rule] of all.entries()) {
-    const other = all.findIndex((item, at) => at < index && item.id === rule.id);
-    if (other >= 0)
-      throw new Error(`Two AP rules have the ID ${rule.id}: ${all[other].origin} and ${rule.origin} (rename the option ID or the knot)`);
-  }
 }
 
 /** The references a scene's options and done effects make, checked against the declared content. */
@@ -659,7 +592,7 @@ export type MomentQuizContext = {
   landmark: (landmarkId: string) => { guide: boolean; observation: boolean; mapVisit: boolean } | undefined;
 };
 /** The choice's effect tags (what a moment quiz's conversation applies only on its first play). */
-const EFFECT_FIELDS = ["give", "use", "rel", "money", "ap", "set", "clues", "memory", "profile"] as const;
+const EFFECT_FIELDS = ["give", "use", "rel", "money", "set", "clues", "memory", "profile"] as const;
 const sceneWhere = (scene: SceneEntry) => `${scene.story.storyId}${scene.story.knot ? ` (${scene.story.knot})` : ""}`;
 
 /**
@@ -682,10 +615,9 @@ export function momentQuizErrors(scenes: readonly SceneEntry[], context: MomentQ
     if (onMap)
       errors.push(`時点のクイズは地図に置けません：${battleId}（${where} の # at: ${scene.at.map(momentText).join(", ")}）を ${onMap} も指しています。` +
         "地図から始めると時点の外で開き、保存を読み込めなくなります。どちらか一方にしてください（a moment quiz is on no map: no episode, special battle or map event）。");
-    if ((scene.done.money ?? 0) < 0 || (scene.done.ap ?? 0) < 0)
-      errors.push(`時点のクイズの頭の # on_done: は、お金・APを減らせません：${where}（${[
-        ...((scene.done.money ?? 0) < 0 ? [`money ${scene.done.money}`] : []), ...((scene.done.ap ?? 0) < 0 ? [`ap ${scene.done.ap}`] : [])].join(", ")}）。` +
-        "取り置きがないので、結果のときに払えないと止まります。払いは会話の選択肢の # money:・# ap: に書いてください（a moment quiz's # on_done: only gives）。");
+    if ((scene.done.money ?? 0) < 0)
+      errors.push(`時点のクイズの頭の # on_done: は、お金を減らせません：${where}（money ${scene.done.money}）。` +
+        "取り置きがないので、結果のときに払えないと止まります。払いは会話の選択肢の # money: に書いてください（a moment quiz's # on_done: only gives）。");
     return errors;
   });
 }
@@ -721,7 +653,7 @@ export function momentQuizWarnings(scenes: readonly SceneEntry[], context: Momen
 /**
  * The rules of a tour's steps across the place files (tour stages 2b, 3; `# at: tour <tour> <step>`): a leg has at most one narration
  * (`# scene: tour_leg`) and at most one scene after it (`# priority: after leg`: the in-car encounter, before the leg moves the
- * party; 2026-11-26: more than one when each has a `# when:`, e.g. one for each offer the tour is bought through). That scene runs once on the one day of the tour, whose price covers it: it neither spends nor gives money, gives no AP,
+ * party; 2026-11-26: more than one when each has a `# when:`, e.g. one for each offer the tour is bought through). That scene runs once on the one day of the tour, whose price covers it: it neither spends nor gives money,
  * offers no 「また今度」 and does not repeat. Returns the errors (content:build stops on them).
  */
 export function tourMomentErrors(scenes: readonly SceneEntry[]): string[] {
@@ -737,14 +669,11 @@ export function tourMomentErrors(scenes: readonly SceneEntry[]): string[] {
     leg.inCar.push(scene.id);
     const spends = [...scene.options.filter((option) => option.money !== undefined).map((option) => `the choice ${option.id}'s # money:`),
       ...(scene.done.money !== undefined ? ["# on_done: money"] : []),
-      ...scene.options.filter((option) => (option.ap ?? 0) > 0).map((option) => `the choice ${option.id}'s # ap: +${option.ap}`),
-      ...((scene.done.ap ?? 0) > 0 ? [`# on_done: ap +${scene.done.ap}`] : []),
-      ...(scene.done.reward ? [`# on_done: reward ${scene.done.reward}`] : []),
       ...scene.options.filter((option) => option.later).map((option) => `the choice ${option.id}'s # later (「また今度」)`),
       ...(scene.repeat === "always" ? ["# repeat: always"] : [])];
     if (spends.length)
       errors.push(`The in-car encounter ${scene.id} (# at: ${key}, # priority: after leg) takes no ${spends.join(", ")}: it runs once on the tour's day, ` +
-        "whose price covers it (no money, no AP reward, no 「また今度」, no repetition)");
+        "whose price covers it (no money, no 「また今度」, no repetition)");
   }
   for (const [key, leg] of legs) {
     if (leg.narrations.length > 1) errors.push(`A tour leg has one narration: ${leg.narrations.join(", ")} are all # scene: tour_leg at # at: ${key}`);

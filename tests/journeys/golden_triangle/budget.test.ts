@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { allRewardRules, battles, dates, episodes, getCityContent, journeyConfig, landmarks, progression, scenes, tours } from "../../../src/content";
+import { battles, dates, episodes, getCityContent, journeyConfig, landmarks, scenes, tours } from "../../../src/content";
 import { encounters } from "../../../src/content/encounters";
 import { getJourney, journeys } from "../../../src/content/journeys";
 import { isTourOnlyPlace } from "../../../src/content/travel-schemas";
@@ -14,7 +14,7 @@ import { balanceInputs } from "../../../scripts/journey-balance-input";
 const journey = getJourney("golden_triangle")!;
 const content: ProgressionContent = {
   journeys, episodes, storyBattles: journeyConfig.storyBattles, battles, landmarks, encounters: encounters.encounters, items: encounters.items, dates,
-  rewards: allRewardRules, romance: progression, sceneItems: sceneItemsOf(scenes),
+  sceneItems: sceneItemsOf(scenes),
   travel: journey.cities.map((city) => {
     const { travel, travelSettings } = getCityContent(city.id);
     return { cityId: city.id, hotelPlaceId: travelSettings.hotelPlaceId, initialBudget: travelSettings.initialBudget, events: travel.events, routes: travel.routes,
@@ -52,18 +52,5 @@ describe("Golden Triangle budget", () => {
     expect(report.spend.min).toBeLessThanOrEqual(journey.initialBudget!);
     expect(report.spend.max).toBeGreaterThan(journey.initialBudget!);
     console.log(`Golden Triangle full play: ₹${report.spend.min}–₹${report.spend.max}; budget ₹${journey.initialBudget}`);
-  });
-
-  // The dates' AP (user decision 2026-11-13, choose lightly): in each city the nearest two dates cost 2 AP, the next two 4 and the
-  // farthest two 6. Each date, and the dates a confession needs, fit the least AP a city gives (no score reward taken).
-  // Whether all the AP a city gives leaves a date out of reach is not a rule (user decision 2026-11-20): it is left to balancing.
-  it("leaves no date out of reach of every play", () => {
-    const [input] = balanceInputs(process.cwd(), "golden_triangle");
-    for (const city of journeyBalance(input).cities) {
-      const costs = input.dates.filter((date) => date.chapterId === city.cityId && date.kind === "normal").map((date) => date.apCost).sort((a, b) => a - b);
-      expect(costs.at(-1)!, city.cityId).toBeLessThanOrEqual(city.ap.gained.min);
-      expect(costs.slice(0, progression.confession.minCompletedDates).reduce((sum, cost) => sum + cost, 0), city.cityId).toBeLessThanOrEqual(city.ap.gained.min);
-      console.log(`Golden Triangle ${city.cityId}: dates ${costs.join("+")} = ${city.ap.dates} AP; the city gives ${city.ap.gained.min}–${city.ap.gained.max}`);
-    }
   });
 });

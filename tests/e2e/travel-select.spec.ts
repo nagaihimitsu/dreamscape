@@ -123,13 +123,13 @@ test("several modes show inside the row; a second press keeps them, a mode goes"
 
 test("several events show inside the row: an event with one route goes, one with several opens its modes", { tag: tier.gate }, async ({ page }) => {
   await page.goto("/");
-  // Milan cleared with 12 AP (lane 2, docs/10): the roastery has two dates, Navigli a closed date beside a date
+  // Milan cleared (lane 2, docs/10): the roastery has two dates, Navigli a closed date beside a date
   // reached by walking or taxi (destination-choices.test.ts keeps this state true).
   const placed = await page.evaluate(async (modules) => {
     const builders = await import(/* @vite-ignore */ modules.builders);
     const { saveGame } = await import(/* @vite-ignore */ modules.persistence);
     const { journeyStorage } = await import(/* @vite-ignore */ modules.journeyStorage);
-    return saveGame(journeyStorage(localStorage, "milano"), builders.withAp(builders.completedCity("milano"), 12));
+    return saveGame(journeyStorage(localStorage, "milano"), builders.completedCity("milano"));
   }, devModules);
   expect(placed).toEqual({ ok: true });
   await page.reload();

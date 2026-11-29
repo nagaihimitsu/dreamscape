@@ -1,7 +1,6 @@
 import { z } from "zod";
 import { contentId as id } from "./content-id";
 import { conditionSchema, RELATIONSHIP_AXES } from "./condition-schemas";
-import { rewardRuleSchema } from "./journey-schemas";
 import { quizQuestionSchema } from "./schemas";
 import { STORY_FILE_PATTERN } from "./story-address";
 import { japaneseText } from "./text-language";
@@ -14,7 +13,7 @@ import { japaneseText } from "./text-language";
  * same scenes run where and when they ran; no journey has one since Milan moved to place files
  * on 2026-11-13, and tests/fixtures/catalog-encounters keeps the form covered). Each scene keeps its choices' effects by
  * option ID (the game applies them before passing the choice to Ink) and what it does when it
- * is done. The AP rules of the tags (`scene_tag`) are written next to the scenes.
+ * is done.
  * Light module (zod only): the runtime parses the generated file with it.
  */
 
@@ -97,8 +96,6 @@ export const sceneOptionSchema = z.object({
   rel: relationshipDeltaSchema.optional(),
   /** `# money: -300` / `+500`: the sum of the choice's lines. */
   money: signed.optional(),
-  /** `# ap: -1` / `+2`: the sum (never 0). */
-  ap: signed.optional(),
   set: z.array(id).optional(),
   /** `# clue: <clue ID>` (2026-11-18): the clues of tourism/catalog.json the choice records in 手がかり帳 (heard in conversation). */
   clues: z.array(id).optional(),
@@ -134,13 +131,6 @@ export const sceneDoneSchema = z.object({
   clues: z.array(id).optional(),
   rel: relationshipDeltaSchema.optional(),
   money: signed.optional(),
-  ap: signed.optional(),
-  /**
-   * `# on_done: reward <reward ID>` (an inserted scene only): finishing the scene earns that one-off reward of
-   * progression/journey.json, the same claim as its own trigger (docs/01: a cultural encounter may earn a reward
-   * another way). It is claimed once (claimedRewardIds), whichever comes first; the save check reads the scene as its cause.
-   */
-  reward: id.optional(),
 }).strict();
 export type SceneDone = z.infer<typeof sceneDoneSchema>;
 
@@ -194,8 +184,6 @@ export type SceneEntry = z.infer<typeof sceneEntrySchema>;
 
 export const generatedScenesSchema = z.object({
   scenes: z.array(sceneEntrySchema),
-  /** The AP rules of the tags that give AP (`scene_tag`, 3.3 「札の AP の決まり」). */
-  rewards: z.array(rewardRuleSchema),
 }).strict();
 export type GeneratedScenes = z.infer<typeof generatedScenesSchema>;
 
@@ -256,8 +244,7 @@ export type StoryStateCatalog = z.infer<typeof storyStateCatalogSchema>;
 
 /**
  * The scene JSON (`scenes/catalog.json`, 3.7): what tags cannot say, by scene ID. Stage 3a
- * reads `sources` (B4); a place scene's alternative AP is its `# on_done: reward`, and an encounter's quiz stays a
- * catalog encounter's (encounters/catalog.json).
+ * reads `sources` (B4); an encounter's quiz stays a catalog encounter's (encounters/catalog.json).
  */
 export const sceneDataCatalogSchema = z.object({
   schemaVersion: z.literal(1),

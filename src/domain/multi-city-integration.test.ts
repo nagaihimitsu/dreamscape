@@ -84,7 +84,6 @@ describe("two registered cities through the real game runtime", () => {
       completedEncounterIds: [...reached.completedEncounterIds, "duomo_string"], seenEncounterIds: [...reached.seenEncounterIds, "duomo_string"],
       memories: [memory] });
     expect(getNextCity(before)?.city.id).toBe("test_city");
-    expect(before.claimedRewardIds.length).toBeGreaterThan(0);
     const activeMilanDate = startDate(before, "milano_cafe_01", () => 0);
     expect(activeMilanDate.activeDate).not.toBeNull();
     expect(departToNextCity(activeMilanDate, activeMilanDate.revision)).toBe(activeMilanDate);
@@ -111,7 +110,7 @@ describe("two registered cities through the real game runtime", () => {
     expect(after.inventory.blue_pick).toBe("left_behind");
     expect(after.completedEncounterIds).toContain("duomo_string");
     expect(after.seenEncounterIds).toEqual(before.seenEncounterIds);
-    for (const field of ["playerName", "heroineName", "ap", "travelBudget", "affection", "trust", "spark", "romanceStage", "confessionStatus", "memories", "claimedRewardIds", "completedEpisodeIds", "completedCityIds", "battleRecords", "playedDateIds", "tour", "completedTourIds"] as const)
+    for (const field of ["playerName", "heroineName", "travelBudget", "affection", "trust", "spark", "romanceStage", "confessionStatus", "memories", "completedEpisodeIds", "completedCityIds", "battleRecords", "playedDateIds", "tour", "completedTourIds"] as const)
       expect(after[field], field).toEqual(before[field]);
     expect(departToNextCity(after, before.revision)).toBe(after);
     expect(getNextCity(after)).toBeUndefined();
@@ -135,7 +134,6 @@ describe("two registered cities through the real game runtime", () => {
     expect(getEpisodeAvailability(after, "test_finale").available).toBe(false);
     const date = beginTravelEvent(after, "test_date", "walk", after.revision, () => 0);
     expect(date.activeDate?.dateId).toBe("test_date");
-    expect(date.ap).toBe(after.ap - 2);
     const dateStorage = new MemoryStorage();
     expect(saveGame(dateStorage, date).ok).toBe(true);
     expect(loadGame(dateStorage)).toEqual({ status: "loaded", state: date });
@@ -184,7 +182,6 @@ describe("two registered cities through the real game runtime", () => {
     expect(cityState.activeBattle?.battleId).toBe("test_final_battle");
     cityState = finishBattle(cityState);
     expect(cityState.completedCityIds).toEqual(["milano", "test_city"]);
-    expect(cityState.claimedRewardIds).toEqual(expect.arrayContaining(before.claimedRewardIds));
     expect(cityState.inventory.blue_pick).toBe("left_behind");
     expect(validateGameState(cityState)).toEqual(cityState);
   }, 120_000);

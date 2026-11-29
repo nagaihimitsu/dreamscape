@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { completedCity, rollTickets, startDateScene, withAp } from "../dev/scenario-builders";
+import { completedCity, rollTickets, startDateScene } from "../dev/scenario-builders";
 import { characterPicture } from "../components/character-catalog";
 import { getCityBackdropPath } from "../content/city-backdrop";
 import { advanceDate } from "../domain/game";
@@ -11,7 +11,7 @@ import { frameMedia } from "./scene-media";
 // What the game asks the background loading for (2026-11-13), on India's first city: a date with voices, free time,
 // the title. Each file named must be the one the screen shows (the same rules), at the moment it is about to.
 
-const delhiCleared = withAp(completedCity("delhi", { names: ["航", "澪"] }), 12);
+const delhiCleared = completedCity("delhi", { names: ["航", "澪"] });
 const date = startDateScene(delhiCleared, "gt_delhi_date_chandni_chowk", rollTickets.positive);
 const priorityOf = (requests: readonly PreloadRequest[], request: PreloadRequest) =>
   requests.filter((item) => requestId(item) === requestId(request)).map((item) => item.priority).sort()[0];

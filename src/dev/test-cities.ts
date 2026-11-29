@@ -1,13 +1,12 @@
 /** In-memory fixtures used only by tests and the development-only Debug entry. */
 import { splitStoryAddress } from "../content/story-address";
 import {
-  allRewardRules, battleQuizzes, battles, cityContents, dateDestinations, dates,
-  episodes, journeyConfig, landmarks, rewardRules, stories, tourismClues,
+  battleQuizzes, battles, cityContents, dateDestinations, dates,
+  episodes, journeyConfig, landmarks, stories, tourismClues,
   type BattleDefinition, type LandmarkDefinition,
 } from "../content";
 import { encounters } from "../content/encounters";
 import { getJourney, getJourneyForCity, journeys } from "../content/journeys";
-import { getAllRewardRules } from "../content/journey-schemas";
 import { findDebugTemplate, type DebugTemplate, type DebugTemplateContent } from "./fixture-template";
 
 /** The runtime catalogs, as findDebugTemplate reads them. */
@@ -66,7 +65,7 @@ export function installTestCity(options: {
   const sizes = {
     episodes: episodes.length, battles: battles.length, landmarks: landmarks.length,
     dates: dates.length, destinations: dateDestinations.length, clues: tourismClues.length,
-    specials: journeyConfig.storyBattles.length, rewards: rewardRules.length, allRewards: allRewardRules.length,
+    specials: journeyConfig.storyBattles.length,
     items: encounters.items.length, encounters: encounters.encounters.length,
   };
   const clone = <T>(value: T): T => structuredClone(value);
@@ -109,15 +108,6 @@ export function installTestCity(options: {
     landmarks.push(landmark);
     return { landmark, clueIds };
   };
-  /** Reward rules of a template episode or special battle, renamed for the copy. */
-  const copyRewards = (match: (rule: (typeof rewardRules)[number]) => boolean, target: { episodeId: string } | { battleId: string }) => {
-    for (const source of rewardRules.filter(match)) {
-      const rule = { ...clone(source), id: `${prefix}_${source.id}`, ...target };
-      rewardRules.push(rule);
-      allRewardRules.push(rule);
-    }
-  };
-
   // Required roles: a normal episode at its landmark and the city finale. A map condition (`when`)
   // names the template's own IDs, so the copies keep the current rule (requiredEpisodeIds) instead.
   const withoutWhen = <T extends { when?: unknown }>(value: T): Omit<T, "when"> => {
@@ -144,15 +134,10 @@ export function installTestCity(options: {
       battle.reasoning.correctClueIds = battle.reasoning.correctClueIds.map((clueId) => clueIds.get(clueId)!);
     }
     const special = { ...withoutWhen(clone(role.storyBattle)), battleId, requiredEpisodeIds: [] };
-    if (special.completionReward) special.completionReward.id = id(`special_${kind}_first`);
     journeyConfig.storyBattles.push(special);
-    allRewardRules.push(...getAllRewardRules({ ...journeyConfig, rewards: [], storyBattles: [special] }));
-    copyRewards((rule) => rule.battleId === role.battle.id, { battleId });
     return [{ special, landmark }];
   });
   copyBattle(template.finale.battle, finale.battleId, null);
-  copyRewards((rule) => rule.episodeId === template.normal.episode.id, { episodeId: normal.id });
-  copyRewards((rule) => rule.episodeId === template.finale.episode.id, { episodeId: finale.id });
 
   // Optional: an encounter at the normal landmark that gives its own item.
   if (template.encounter) {
@@ -179,13 +164,11 @@ export function installTestCity(options: {
   const routes = [[hotel.id, hotel.id, 0], [hotel.id, place.id, 5], [place.id, hotel.id, 5], [place.id, place.id, 0]].map(([fromPlaceId, toPlaceId, minutes]) => ({
     ...clone(template.walkRoute), fromPlaceId: String(fromPlaceId), toPlaceId: String(toPlaceId), minutes: Number(minutes), cost: 0,
   }));
-  const event = (eventId: string, category: "main" | "date", apCost = 0) => ({ ...clone(template.normal.event), id: eventId, cityId,
-    placeId: place.id, category, activityMinutes: 15, apCost });
+  const event = (eventId: string, category: "main" | "date") => ({ ...clone(template.normal.event), id: eventId, cityId,
+    placeId: place.id, category, activityMinutes: 15 });
   const events = [event(normal.id, "main"), ...specials.map((item) => event(item.special.battleId, "main")), event(finale.id, "main"),
-    ...(date ? [event(date.id, "date", date.apCost)] : [])];
-  const { firstClearReward } = template.city.city;
+    ...(date ? [event(date.id, "date")] : [])];
   const city = { ...clone(template.city.city), id: cityId, nextCityId: options.nextCityId, nameJa: options.nameJa ?? "試験都市",
-    firstClearReward: { ...firstClearReward, rewardSourceId: `${prefix}_${firstClearReward.rewardSourceId}` },
     landmarkIdsPlanned: place.landmarkIds };
   // Scenes of a test city start with its own place's background, not the template's story background.
   const travelSettings = { ...clone(template.city.travelSettings), hotelPlaceId: hotel.id };
@@ -203,7 +186,7 @@ export function installTestCity(options: {
     else delete cityContents[cityId];
     episodes.splice(sizes.episodes); battles.splice(sizes.battles); landmarks.splice(sizes.landmarks);
     dates.splice(sizes.dates); dateDestinations.splice(sizes.destinations); tourismClues.splice(sizes.clues);
-    journeyConfig.storyBattles.splice(sizes.specials); rewardRules.splice(sizes.rewards); allRewardRules.splice(sizes.allRewards);
+    journeyConfig.storyBattles.splice(sizes.specials);
     encounters.items.splice(sizes.items); encounters.encounters.splice(sizes.encounters);
     for (const id of addedStories) delete stories[id];
     for (const id of addedQuizzes) delete battleQuizzes[id];

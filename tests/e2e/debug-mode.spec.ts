@@ -108,7 +108,7 @@ test("Debug mode: the password in ゲームの設定 turns it on for this device
   // 「オフラインで遊ぶ」 belongs to the game's own page: 場面の確認 has no way into it.
   await expect(page.getByText("オフラインで遊ぶ")).toHaveCount(0);
   await page.goto(`/${debugQueryString({ dataMode: "real", cityId: "milano", scene: "date", target: "milano_brera_date_01",
-    progress: "completed", ap: 9, affection: 0, trust: 0, spark: 0, roll: "positive" })}`);
+    progress: "completed", affection: 0, trust: 0, spark: 0, roll: "positive" })}`);
   await expect(page.getByTestId("debug-session")).toBeVisible({ timeout: debugTimeout });
   await readUntilReplies(page);
   await page.getByTestId("date-choice").first().click();

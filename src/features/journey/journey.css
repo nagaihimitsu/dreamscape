@@ -19,50 +19,9 @@
   color: var(--ds-on-dark);
   font-weight: var(--ds-weight-bold);
 }
-/* A quiz's result (battle.css's glass card): the AP earned and the AP held, side by side in one type, and the trip's
-   milestone under them (2026-11-28 user decision: the two figures were set in very different sizes). */
-.battle-rewards {
-  margin: 0;
-  text-align: left;
-}
-.reward-figures {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--ds-space-4);
-  margin: 0;
-}
-.reward-figures > div {
-  display: grid;
-  gap: var(--ds-space-1);
-  min-width: 0;
-}
-.reward-figures dt {
-  font-size: var(--ds-text-small);
-  font-weight: var(--ds-weight-medium);
-  line-height: var(--ds-leading-tight);
-  letter-spacing: var(--ds-tracking-2);
-  color: var(--ds-ink-muted);
-}
-.reward-figures dd {
-  display: flex;
-  align-items: baseline;
-  gap: var(--ds-space-1);
-  margin: 0;
-  font-size: var(--ds-text-heading);
-  font-weight: var(--ds-weight-medium);
-  line-height: var(--ds-leading-tight);
-  color: var(--ds-ink);
-  white-space: nowrap;
-}
-.reward-figures dd small {
-  font-size: var(--ds-text-small);
-  font-weight: var(--ds-weight-medium);
-  letter-spacing: var(--ds-tracking-2);
-  color: var(--ds-ink-muted);
-}
-/* A cleared episode: a soft ground on the glass; done is told by its heading's words (§2.1). */
+/* A cleared episode on a quiz's result (battle.css's glass card): a soft ground on the glass; done is told by its heading's words (§2.1). */
 .episode-clear {
-  margin: var(--ds-space-4) 0 0;
+  margin: 0;
   padding: var(--ds-space-4);
   border-radius: var(--ds-radius-pane);
   background: var(--ds-surface-chosen);

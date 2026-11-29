@@ -118,7 +118,7 @@ export function ReasoningPanel({
           : "2つの証拠を組み合わせる"}
       </button>
       <p className="fine-print">
-        間違えても選び直せます。時間制限・AP消費はありません。
+        間違えても選び直せます。時間制限はありません。
       </p>
     </section>
   );

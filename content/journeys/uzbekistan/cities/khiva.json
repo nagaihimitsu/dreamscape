@@ -4,10 +4,6 @@
   "countryCode": "UZ",
   "nameJa": "ヒヴァ",
   "themeJa": "城壁の内側に息づく街",
-  "firstClearReward": {
-    "rewardSourceId": "uz_khiva_first_clear",
-    "ap": 0
-  },
   "landmarkIdsPlanned": [
     "khiva_kunya_ark",
     "khiva_juma_mosque",

@@ -19,7 +19,7 @@ import { findTravelHomeRoutes } from "./travel-routes";
  *   counted as if rented); a tour at its price, the lodging and its steps' payments;
  * - nothing else is left to do: no scene open, no tour booked or running, no departure to the next city, no epilogue to read;
  * - no scene or encounter of the city that can still run would pay the party money.
- * Time, opening hours and AP are left out: they change by waiting or resting (or by a reward), money does not. Pure.
+ * Time and opening hours are left out: they change by waiting or resting, money does not. Pure.
  */
 export function isBudgetDeadEnd(state: GameState): boolean {
   if (hasActiveScene(state) || state.tour !== null || getPlayerDeparture(state) || canReadCityEpilogue(state) || moneyMayCome(state)) return false;

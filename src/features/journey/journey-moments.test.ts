@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
 import { DERIVED_PHOTO_NOTE_JA, RECAP_PHOTO_NOTE_JA } from "../../content/credits";
 import { dates, episodes, getAlbumImage, getCityContent, landmarks, tourismAssets } from "../../content";
 import {
-  cityStart, completedCity, finishEpisode, openEpilogueScene, playEpisodeToResult, readEpilogue, startDateScene, withAp,
+  cityStart, completedCity, finishEpisode, openEpilogueScene, playEpisodeToResult, readEpilogue, startDateScene,
 } from "../../dev/scenario-builders";
 import type { AlbumPhoto } from "../../domain/album-state";
 import { leaveForNextCity } from "../../domain/city-travel";
@@ -160,7 +160,7 @@ describe("the recap of a resumed game", () => {
     const delhi = finishEpisode(cityStart("delhi", ["航", "澪"]), JAMA_MASJID);
     expect(delhi.recapDateId).toBeUndefined();
     expect(resumeRecap(delhi)?.heroine).toEqual({ textJa: place("delhi_jama_masjid").recapLinesJa![0], cityId: "delhi" });
-    let state = startDateScene(withAp(delhi, 12), "gt_delhi_date_agrasen_baoli", 0);
+    let state = startDateScene(delhi, "gt_delhi_date_agrasen_baoli", 0);
     for (let step = 0; state.activeDate; step++) {
       expect(step, "the date did not end").toBeLessThan(300);
       state = applyPlayerAction(state, playerActionChange(listPlayerActions(state)[0], roll), roll);

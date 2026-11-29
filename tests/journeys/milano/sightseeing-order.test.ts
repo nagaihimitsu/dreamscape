@@ -116,7 +116,6 @@ describe("Milan real travel itineraries", () => {
       expect(state).not.toBe(beforeSleep);
       expect(state.travel.day).toBe(beforeSleep.travel.day + 1);
       expect(state.travel.minute).toBe(9 * 60);
-      expect(state.ap).toBe(beforeSleep.ap);
       for (const id of special) play(id);
       play("milano_finale");
       expect(state.completedCityIds).toContain("milano");
@@ -152,9 +151,7 @@ describe("Milan real travel itineraries", () => {
     };
 
     playBattle("milano_duomo_episode");
-    const beforeDate = state;
     depart("milano_san_satiro_date_01");
-    expect(state.ap).toBe(beforeDate.ap - 2);
     const endMinute = state.travel.activeEvent!.endMinute;
     for (let step = 0; state.activeDate; step++) {
       expect(step).toBeLessThan(100);
@@ -170,7 +167,6 @@ describe("Milan real travel itineraries", () => {
     const beforeSleep = state;
     state = sleepAtHotel(state, "walk", state.revision);
     expect(state).not.toBe(beforeSleep);
-    expect(state.ap).toBe(beforeSleep.ap);
     for (const id of ["milano_galleria_episode", "milano_last_supper_episode", "milano_castello_episode", ...specials, "milano_finale"]) playBattle(id);
     expect(state.completedCityIds).toContain("milano");
     expect(state.playedDateIds).toContain("milano_san_satiro_date_01");

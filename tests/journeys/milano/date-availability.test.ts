@@ -11,7 +11,7 @@ const restore = (state: GameState) => validateGameState(JSON.parse(JSON.stringif
 
 /** Generate a valid history via the current game rules. */
 function currentFreeTime(): GameState {
-  const state = createDebugState({ scene: "tourism", id: "duomo_milano", progress: "completed", ap: 12, affection: 0, trust: 0, spark: 0, roll: "positive" });
+  const state = createDebugState({ scene: "tourism", id: "duomo_milano", progress: "completed", affection: 0, trust: 0, spark: 0, roll: "positive" });
   return validateGameState({ ...state, activeTourism: null });
 }
 
@@ -27,7 +27,6 @@ describe("Milan date availability", () => {
     expect(getDateAvailability(state, novecentoId).available).toBe(true);
     const started = startDate(state, novecentoId, () => 0);
     expect(started.activeDate?.dateId).toBe(novecentoId);
-    expect(started.ap).toBe(state.ap - definition.apCost);
     expect(restore(started)).toEqual(started);
     let completed = started;
     for (let i = 0; i < 100 && completed.activeDate; i++) {
@@ -57,7 +56,7 @@ describe("Milan date availability", () => {
   });
 
   it("keeps the reasons' order: the city clear, an episode, until, then the general reason", () => {
-    const base = { ...createGame(), ap: 12 };
+    const base = createGame();
     const progress = (episodeIds: string[], cityIds: string[] = []): GameState =>
       ({ ...base, completedEpisodeIds: episodeIds, completedCityIds: cityIds });
     const reason = (state: GameState, id: string) => getDateAvailability(state, id).reason;

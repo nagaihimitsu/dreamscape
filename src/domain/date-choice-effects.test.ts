@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createDebugState, type DebugSettings } from "../dev/debug-state";
 import { advanceDate, chooseDate, taggedDateScene, validateGameState, type GameState } from "./game";
 
-const seed: DebugSettings = { scene: "date", id: "milano_novecento_date_01", progress: "completed", ap: 12, affection: 0, trust: 0, spark: 0, roll: "positive" };
+const seed: DebugSettings = { scene: "date", id: "milano_novecento_date_01", progress: "completed", affection: 0, trust: 0, spark: 0, roll: "positive" };
 
 function untilChoice(initial: GameState): GameState {
   let state = initial;

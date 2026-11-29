@@ -491,7 +491,7 @@
 }
 
 /*
- * Why a swipe up cannot go, in a few words (「APが足りません」): it floats up over the card and fades (useCardGestures,
+ * Why a swipe up cannot go, in a few words (「今日は休館日です」): it floats up over the card and fades (useCardGestures,
  * user decision 2026-11-11). On the body like the flying copy, above it; not read out (the live region says it).
  * `.is-still`: reduced motion, it shows without moving and then fades. NOTE_MS in useCardGestures is its length.
  */

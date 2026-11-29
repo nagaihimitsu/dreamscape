@@ -39,7 +39,7 @@
 .journey-hud p { margin: 0; }
 .journey-hud .icon { flex: none; color: var(--ds-hairline); }
 
-/* Row 1: where and when, then the budget above the AP at the right end. Nothing
+/* Row 1: where and when, then the budget at the right end. Nothing
    here is pressed. When the plate and the money do not fit side by side, the
    money goes below the plate: the row wraps (the header's height is measured). */
 .hud-status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-1); min-height: var(--ds-press-small); text-shadow: var(--ds-scene-text-shadow); }
@@ -110,8 +110,6 @@
 .hud-wallet .travel-budget { font-size: var(--ds-text-body); }
 .hud-wallet .travel-budget[data-length="long"] { font-size: var(--ds-text-note); }
 .hud-wallet .travel-budget[data-length="longer"] { font-size: var(--ds-text-small); }
-.hud-wallet .ap { font-size: var(--ds-text-note); }
-.hud-wallet .ap small { font-family: var(--ds-font-sans); font-size: var(--ds-text-small); letter-spacing: var(--ds-tracking-3); }
 
 /* Row 2: what is pressed, side by side at the row's right end (user decision
    2026-11-11): 「ノート」 and 「旅の記録」 (2026-11-28 user decision: 🗒️ and 📱 left of
@@ -166,8 +164,8 @@
 .hud-actions :is(.hud-tool, .held-item-button, .hud-outfits-button)[aria-expanded="true"] .icon { color: var(--ds-hairline); }
 
 /* Over a story scene that waits for no choice (hud-view.ts, user decision
-   2026-11-11) the header shows only the place and time and ≡メニュー. The budget
-   and AP, 「ノート」 and 「旅の記録」 (≡メニュー holds them too), the held items and the
+   2026-11-11) the header shows only the place and time and ≡メニュー. The budget,
+   「ノート」 and 「旅の記録」 (≡メニュー holds them too), the held items and the
    screen's tool (手がかり帳) keep their room,
    so neither the header nor the scene under it moves when they show at a
    choice; hidden, they are neither seen, pressed, focused nor read. */
@@ -266,7 +264,7 @@
 .journey-hud .held-item-detail { animation: hud-menu-in var(--motion-short) var(--ease-out); }
 
 /* A change the player sees (JourneyHud's useSeenChange; display only, the new value shows
-   and is read from the start): a budget or AP that rises grows for a moment in the
+   and is read from the start): a budget that rises grows for a moment in the
    selected marker's yellow, one that falls dips; a new held item pops the button's
    picture, not the button. Each plays once per change. */
 .hud-wallet [data-cue] {

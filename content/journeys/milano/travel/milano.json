@@ -4691,8 +4691,7 @@
       "placeId": "p_duomo",
       "category": "main",
       "titleJa": "無人の広場、一名追加",
-      "activityMinutes": 75,
-      "apCost": 0
+      "activityMinutes": 75
     },
     {
       "id": "milano_galleria_episode",
@@ -4700,8 +4699,7 @@
       "placeId": "p_galleria",
       "category": "main",
       "titleJa": "そこ、映っています",
-      "activityMinutes": 75,
-      "apCost": 0
+      "activityMinutes": 75
     },
     {
       "id": "milano_last_supper_episode",
@@ -4710,7 +4708,6 @@
       "category": "main",
       "titleJa": "五本の指で話す人",
       "activityMinutes": 75,
-      "apCost": 0,
       "startWindows": [
         {
           "start": 540,
@@ -4731,7 +4728,6 @@
       "category": "main",
       "titleJa": "鼻がなくなる前に",
       "activityMinutes": 75,
-      "apCost": 0,
       "startWindows": [
         {
           "start": 600,
@@ -4751,8 +4747,7 @@
       "placeId": "p_darsena",
       "category": "main",
       "titleJa": "この十秒を誰に渡す",
-      "activityMinutes": 45,
-      "apCost": 0
+      "activityMinutes": 45
     },
     {
       "id": "milano_la_scala_b01",
@@ -4760,8 +4755,7 @@
       "placeId": "p_scala",
       "category": "main",
       "titleJa": "椅子にも身元がある",
-      "activityMinutes": 40,
-      "apCost": 0
+      "activityMinutes": 40
     },
     {
       "id": "milano_brera_c01",
@@ -4770,7 +4764,6 @@
       "category": "main",
       "titleJa": "青い布をほどくまで",
       "activityMinutes": 40,
-      "apCost": 0,
       "startWindows": [
         {
           "start": 540,
@@ -4791,7 +4784,6 @@
       "category": "date",
       "titleJa": "冷めてからが本番",
       "activityMinutes": 60,
-      "apCost": 2,
       "startWindows": [
         {
           "start": 540,
@@ -4811,8 +4803,7 @@
       "placeId": "p_duomo",
       "category": "date",
       "titleJa": "わたしを探す一枚",
-      "activityMinutes": 60,
-      "apCost": 3
+      "activityMinutes": 60
     },
     {
       "id": "milano_invitation_01",
@@ -4820,8 +4811,7 @@
       "placeId": "p_galleria",
       "category": "date",
       "titleJa": "片道だけの先導",
-      "activityMinutes": 15,
-      "apCost": 0
+      "activityMinutes": 15
     },
     {
       "id": "milano_night_01",
@@ -4830,7 +4820,6 @@
       "category": "date",
       "titleJa": "拍を外して歩く",
       "activityMinutes": 60,
-      "apCost": 3,
       "startWindows": [
         {
           "start": 1080,
@@ -4844,8 +4833,7 @@
       "placeId": "p_darsena",
       "category": "date",
       "titleJa": "橋の途中で、こちらを向く",
-      "activityMinutes": 15,
-      "apCost": 0
+      "activityMinutes": 15
     },
     {
       "id": "milano_reassurance_01",
@@ -4853,8 +4841,7 @@
       "placeId": "p_galleria",
       "category": "date",
       "titleJa": "今日は返事をしない日",
-      "activityMinutes": 15,
-      "apCost": 0
+      "activityMinutes": 15
     },
     {
       "id": "milano_answer_01",
@@ -4862,8 +4849,7 @@
       "placeId": "p_darsena",
       "category": "date",
       "titleJa": "今日は返事をする日",
-      "activityMinutes": 15,
-      "apCost": 0
+      "activityMinutes": 15
     },
     {
       "id": "milano_city_date_01",
@@ -4871,8 +4857,7 @@
       "placeId": "p_galleria",
       "category": "date",
       "titleJa": "帰り道の予約",
-      "activityMinutes": 60,
-      "apCost": 2
+      "activityMinutes": 60
     },
     {
       "id": "milano_la_scala_date_01",
@@ -4880,8 +4865,7 @@
       "placeId": "p_scala",
       "category": "date",
       "titleJa": "故意のアンコール",
-      "activityMinutes": 60,
-      "apCost": 2
+      "activityMinutes": 60
     },
     {
       "id": "milano_brera_date_01",
@@ -4890,7 +4874,6 @@
       "category": "date",
       "titleJa": "振り返る前のひとこと",
       "activityMinutes": 60,
-      "apCost": 2,
       "startWindows": [
         {
           "start": 540,
@@ -4910,8 +4893,7 @@
       "placeId": "p_navigli",
       "category": "date",
       "titleJa": "片方だけの手袋",
-      "activityMinutes": 60,
-      "apCost": 1
+      "activityMinutes": 60
     },
     {
       "id": "milano_san_satiro_date_01",
@@ -4920,7 +4902,6 @@
       "category": "date",
       "titleJa": "一歩ぶんの秘密",
       "activityMinutes": 60,
-      "apCost": 2,
       "startWindows": [
         {
           "start": 600,
@@ -4941,7 +4922,6 @@
       "category": "date",
       "titleJa": "買わないおみやげ",
       "activityMinutes": 60,
-      "apCost": 2,
       "startWindows": [
         {
           "start": 540,
@@ -4962,7 +4942,6 @@
       "category": "date",
       "titleJa": "金色のせいにする",
       "activityMinutes": 60,
-      "apCost": 3,
       "startWindows": [
         {
           "start": 600,
@@ -4982,8 +4961,7 @@
       "placeId": "p_galleria",
       "category": "date",
       "titleJa": "雨が決めた相席",
-      "activityMinutes": 15,
-      "apCost": 0
+      "activityMinutes": 15
     },
     {
       "id": "milano_recovery_01",
@@ -4991,8 +4969,7 @@
       "placeId": "p_galleria",
       "category": "date",
       "titleJa": "一言ずつ先に言う",
-      "activityMinutes": 15,
-      "apCost": 0
+      "activityMinutes": 15
     },
     {
       "id": "milano_novecento_date_01",
@@ -5001,7 +4978,6 @@
       "category": "date",
       "titleJa": "空中に書いた名前",
       "activityMinutes": 60,
-      "apCost": 1,
       "startWindows": [
         {
           "start": 600,
@@ -5022,7 +4998,6 @@
       "category": "date",
       "titleJa": "別々に見て、ここで会う",
       "activityMinutes": 60,
-      "apCost": 1,
       "startWindows": [
         {
           "start": 600,

@@ -25,15 +25,12 @@ function town(finale: { when?: Condition; requiredEpisodeIds?: string[] } = {}, 
     ],
     encounters: [{ id: "en_gift", cityId: "town", completionItemId: "key", options: [{ giftItemId: "key" }, {}] }],
     items: [{ id: "key", cityId: "town" }],
-    dates: [{ id: "dt", chapterId: "town", kind: "normal", apCost: 2 }],
+    dates: [{ id: "dt", chapterId: "town", kind: "normal" }],
     travel: [{ cityId: "town", hotelPlaceId: "hotel", initialBudget: 120,
       events: [{ id: "ep_a", placeId: "pa", admissionCost: 10 }, { id: "bt_b", placeId: "pb" }, { id: "bt_c", placeId: "pc" },
         { id: "fin", placeId: "pf" }, { id: "dt", placeId: "pd" }],
       routes: [{ fromPlaceId: "hotel", toPlaceId: "pa", cost: 20 }, { fromPlaceId: "pa", toPlaceId: "hotel", cost: 20 },
         { fromPlaceId: "hotel", toPlaceId: "pd", cost: 30 }, { fromPlaceId: "pd", toPlaceId: "hotel", cost: 30 }] }],
-    rewards: [{ episodeId: "ep_a", ap: 1, trigger: "battle_complete" }],
-    romance: { stages: [{ stage: 1, minCompletedDates: 0 }, { stage: 2, minCompletedDates: 1 }, { stage: 3, minCompletedDates: 2 }, { stage: 4, minCompletedDates: 3 }],
-      confession: { minCompletedDates: 3 } },
     ...extra,
   };
 }
@@ -116,21 +113,16 @@ describe("check 9's warnings", () => {
   });
 
   it("warns of a date that never opens", () => {
-    const content = town({}, { dates: [{ id: "dt", chapterId: "town", kind: "normal", apCost: 2, when: { battlesPlayed: { city: "town", atLeast: 9 } } }] });
+    const content = town({}, { dates: [{ id: "dt", chapterId: "town", kind: "normal", when: { battlesPlayed: { city: "town", atLeast: 9 } } }] });
     expect(kinds(content)).toContain("never-offered");
   });
 
-  it("warns when the budget may not cover the required main parts after the other events, and when the AP may not cover the needed dates", () => {
+  it("warns when the budget may not cover the required main parts after the other events", () => {
     // The finale needs ep_a (20 + 10 + 20); the date costs 60 at its cheapest: 120 - 60 >= 50, 90 - 60 < 50.
     const content = town({ requiredEpisodeIds: ["ep_a"] });
     expect(kinds(content)).toEqual([]);
     const poor = { ...content, journeys: [{ ...content.journeys[0], initialBudget: 90 }] };
     expect(progressionWarnings(poor).find((warning) => warning.kind === "money-shortfall")?.message).toMatch(/city town: .*leaves 30.*cost at least 50: 20 short/);
-    // A finale that needs the date: 2 AP, the city gives 1.
-    expect(kinds(town({ when: { datePlayed: "dt" } }))).toContain("ap-shortfall");
-    // Dates done, or a ready confession, need that many dates at the cheapest (2026-11-15).
-    expect(kinds(town({ when: { datesCompleted: { atLeast: 1 } } }))).toContain("ap-shortfall");
-    expect(kinds(town({ when: { confessionReady: true } }))).toContain("ap-shortfall");
   });
 });
 
@@ -236,13 +228,11 @@ describe("check 9 and items carried through the journey (the item design §2.5 7
     expect(progressionErrors(insertedEncounter)).toHaveLength(1);
   });
 
-  it("9 (dates): an item only a date gives needs the romance, and its date's AP", () => {
+  it("9 (dates): an item only a date gives needs the romance", () => {
     for (const where of [{ main: { date: "dt" } }, { at: [{ date: "dt" }] }] as Pick<Scene, "main" | "at">[]) {
       const content = town({ when: keyHeld }, { encounters: [], sceneItems: [scene("dt_scene", "town", ["key"], where)] });
       expect(progressionErrors(content), JSON.stringify(where)).toEqual([]);
       expect(kinds(content), JSON.stringify(where)).toContain("romance-only-city");
-      // The city gives 1 AP (ep_a's reward); the date costs 2.
-      expect(progressionWarnings(content).find((warning) => warning.kind === "ap-shortfall")?.message).toMatch(/an item only the date dt gives/);
     }
     // A carried item an earlier city's date gives: the later city too.
     expect(kinds(carried(held, { sceneItems: [scene("old_date", "old", ["memo"], { main: { date: "old_dt" } })] }))).toContain("romance-only-city");
@@ -409,7 +399,7 @@ describe("the condition clue <ID> (2026-11-18): a clue a scene gives or an obser
   it("from the real records: a date played once gives no more, unless it is played again with its choices' tags (repeatable, not reward-only-once)", () => {
     const dated = (date: Partial<ProgressionContent["dates"][number]>, where: Partial<Scene>) => reading("clue_c", {
       ...heardBy(scene({ id: "dt_scene", main: { date: "dt_sp" }, at: [], ...where })),
-      dates: [{ id: "dt", chapterId: "town", kind: "normal", apCost: 2 }, { id: "dt_sp", chapterId: "town", kind: "special", apCost: 1, ...date }],
+      dates: [{ id: "dt", chapterId: "town", kind: "normal" }, { id: "dt_sp", chapterId: "town", kind: "special", ...date }],
     });
     const played = now({ dates: new Set(["dt_sp"]) });
     const byChoice = { options: [{ clues: ["clue_c"] }, {}] };
@@ -445,7 +435,7 @@ describe("the condition clue <ID> (2026-11-18): a clue a scene gives or an obser
       journeys: [{ id: "trip", cities: [{ id: "old" }, { id: "town" }], initialBudget: 120 }],
       episodes: [...base.episodes, { id: "ep_old", kind: "episode", cityId: "old", landmarkId: "lm_old", battleId: "bt_old", requiredEpisodeIds: [] }],
       battles: [...base.battles, { id: "bt_old", landmarkId: "lm_old" }], landmarks: [...base.landmarks, { id: "lm_old", cityId: "old" }],
-      dates: [...base.dates, { id: "old_dt", chapterId: "old", kind: "normal", apCost: 2 }],
+      dates: [...base.dates, { id: "old_dt", chapterId: "old", kind: "normal" }],
       ...heardBy(given),
     });
     const fromDate = earlier(scene({ id: "old_dt_scene", cityId: "old", main: { date: "old_dt" }, at: [], done: { clues: ["clue_c"] } }));

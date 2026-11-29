@@ -13,7 +13,7 @@ import { advanceDate, chooseDate, createGame, finishDate, startDate, validateGam
 import { openMiniGame } from "../../../src/domain/minigame";
 import { applyPlayerAction, chooseMiniGameOutcome, listPlayerActions, playerActionChange } from "../../../src/domain/player-action";
 import { advanceTourismGuide, startTourismBattle } from "../../../src/domain/tourism";
-import { correctAnswer, playBattleToResult, withAp, wrongAnswer } from "../../../src/dev/scenario-builders";
+import { correctAnswer, playBattleToResult, wrongAnswer } from "../../../src/dev/scenario-builders";
 
 /**
  * The result screen's way out, as the screen offers it: a sightseeing result offers only 「街歩きへ」;
@@ -30,7 +30,6 @@ function closeBattleResult(result: GameState): GameState {
 }
 
 type Save = (state: GameState) => GameState;
-/** The AP in hand and the AP stored for later (the cap holds the rest back). */
 const firstAction = (state: GameState) => applyPlayerAction(state, playerActionChange(listPlayerActions(state)[0], () => 0), () => 0);
 
 /** Play a moment's inserted scenes (GT-4: Agra's arrival reel) with the first action the screen offers, each step through `save`, while `going` holds. */
@@ -76,8 +75,8 @@ describe("authored Golden Triangle journey", () => {
     expect(journey.status).toBe("available");
     expect(journey.cities.map((city) => city.id)).toEqual(["delhi", "agra", "jaipur"]);
     let state = createGame("インドの旅人", "インドの同行者", { journeyId: journey.id });
-    expect(state).toMatchObject({ currentCityId: "delhi", travelBudget: journey.initialBudget, ap: 0, affection: 0, trust: 0, spark: 0,
-      confessionStatus: "none", completedCityIds: [], memories: [], playedDateIds: [], claimedRewardIds: [] });
+    expect(state).toMatchObject({ currentCityId: "delhi", travelBudget: journey.initialBudget, affection: 0, trust: 0, spark: 0,
+      confessionStatus: "none", completedCityIds: [], memories: [], playedDateIds: [] });
     let saved: GameState | null = null;
     const checkpoint = (next: GameState) => {
       expect(saveGame(indiaSlot, next, saved).ok).toBe(true);
@@ -145,17 +144,8 @@ describe("authored Golden Triangle journey", () => {
         }
       }
       for (const date of ownDates) {
-        // Dates cost 2, 4 or 6 AP by their distance from the inn (budget.test.ts), so the AP a city has given before its finale
-        // leaves some of its dates out of reach: such a date neither starts nor spends. The test then gives it the AP it lacks,
-        // as Debug does, so that every published date is played.
-        if (state.ap < date.apCost) {
-          expect(startDate(state, date.id, () => 4500)).toBe(state);
-          state = withAp(state, date.apCost);
-        }
-        const apBefore = state.ap;
         state = startDate(state, date.id, () => 4500);
         expect(state.activeDate?.dateId).toBe(date.id);
-        expect(state.ap).toBe(apBefore - date.apCost);
         for (let steps = 0; state.activeDate; steps++) {
           expect(steps).toBeLessThan(100);
           state = checkpoint(state);
@@ -190,18 +180,13 @@ describe("authored Golden Triangle journey", () => {
       // Only Delhi's departure has scenes (GT-4: at the station); played in Delhi, they may spend and change the relationship.
       const departureScenes = cityId === "delhi";
       expect(departed.leaving.occasion?.kind === "depart").toBe(departureScenes);
-      const fields = ["playerName", "heroineName", "ap", "travelBudget", "affection", "trust", "spark", "romanceStage", "confessionStatus", "memories", "claimedRewardIds", "completedEpisodeIds", "completedCityIds", "battleRecords", "playedDateIds"] as const;
+      const fields = ["playerName", "heroineName", "travelBudget", "affection", "trust", "spark", "romanceStage", "confessionStatus", "memories", "completedEpisodeIds", "completedCityIds", "battleRecords", "playedDateIds"] as const;
       // The move itself keeps all of them (the last city does not move: its state is the one it left with); since the clear,
       // only the departure's scenes may change the money and the relationship.
       const moved = cityIndex < journey.cities.length - 1;
       if (moved) for (const field of fields) expect(state[field], field).toEqual(departed.leaving[field]);
-      // (Its reasoning quiz, for a player who heard Dubey, also records its result and gives its # on_done: ap +2.)
-      const scenesChange = departureScenes ? ["ap", "travelBudget", "affection", "trust", "spark", "romanceStage", "battleRecords"] : [];
-      if (departureScenes) {
-        const stationQuiz = state.battleRecords.some((record) => record.battleId === "gt_delhi_special_station_battle")
-          && !completed.battleRecords.some((record) => record.battleId === "gt_delhi_special_station_battle");
-        expect(state.ap).toBe(completed.ap + (stationQuiz ? 2 : 0));
-      }
+      // (Its reasoning quiz, for a player who heard Dubey, also records its result.)
+      const scenesChange = departureScenes ? ["travelBudget", "affection", "trust", "spark", "romanceStage", "battleRecords"] : [];
       for (const field of fields.filter((item) => !scenesChange.includes(item))) expect(state[field], field).toEqual(completed[field]);
       // The station's deposit (# money: -500 with # set: gt_delhi_scam_paid) is the only money spent there.
       if (departureScenes)
@@ -213,8 +198,7 @@ describe("authored Golden Triangle journey", () => {
     expect(state.viewedEpilogueCityIds).toEqual(["delhi", "agra", "jaipur"]);
     expect(state.playedDateIds).toHaveLength(18);
     expect(state.memories).toHaveLength(18);
-    expect(new Set(state.claimedRewardIds).size).toBe(state.claimedRewardIds.length);
-    expect(getNextCity(state)).toBeUndefined();
+      expect(getNextCity(state)).toBeUndefined();
   }, 120_000);
 });
 
@@ -302,5 +286,4 @@ it("finishes the three-city story without any date or optional memory, in altern
   expect(state.viewedEpilogueCityIds).toEqual(["delhi", "agra", "jaipur"]);
   expect(state.playedDateIds).toEqual([]);
   expect(state.memories).toEqual([]);
-  expect(new Set(state.claimedRewardIds).size).toBe(state.claimedRewardIds.length);
 }, 120_000);

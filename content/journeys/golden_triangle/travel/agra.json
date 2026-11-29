@@ -6863,7 +6863,6 @@
       "category": "main",
       "titleJa": "タージ・マハルを巡る",
       "activityMinutes": 150,
-      "apCost": 0,
       "admissionCost": 2200
     },
     {
@@ -6873,7 +6872,6 @@
       "category": "main",
       "titleJa": "アーグラ城を巡る",
       "activityMinutes": 120,
-      "apCost": 0,
       "admissionCost": 1300
     },
     {
@@ -6883,7 +6881,6 @@
       "category": "main",
       "titleJa": "イティマード・ウッダウラ廟を巡る",
       "activityMinutes": 70,
-      "apCost": 0,
       "admissionCost": 620
     },
     {
@@ -6893,7 +6890,6 @@
       "category": "date",
       "titleJa": "メヘターブ・バーグで過ごす",
       "activityMinutes": 60,
-      "apCost": 2,
       "admissionCost": 600
     },
     {
@@ -6903,7 +6899,6 @@
       "category": "main",
       "titleJa": "ファテープル・シークリーを巡る",
       "activityMinutes": 180,
-      "apCost": 0,
       "admissionCost": 1220
     },
     {
@@ -6913,7 +6908,6 @@
       "category": "date",
       "titleJa": "アクバル廟で過ごす",
       "activityMinutes": 80,
-      "apCost": 6,
       "admissionCost": 620
     },
     {
@@ -6923,7 +6917,6 @@
       "category": "date",
       "titleJa": "ラーム・バーグで過ごす",
       "activityMinutes": 60,
-      "apCost": 4,
       "admissionCost": 600
     },
     {
@@ -6933,7 +6926,6 @@
       "category": "date",
       "titleJa": "チーニー・カ・ラウザーで過ごす",
       "activityMinutes": 45,
-      "apCost": 2,
       "admissionCost": 0
     },
     {
@@ -6943,7 +6935,6 @@
       "category": "date",
       "titleJa": "マリアム・ウッザマーニー廟で過ごす",
       "activityMinutes": 50,
-      "apCost": 6,
       "admissionCost": 600
     },
     {
@@ -6953,7 +6944,6 @@
       "category": "date",
       "titleJa": "グル・カ・タールで過ごす",
       "activityMinutes": 55,
-      "apCost": 4,
       "admissionCost": 0
     },
     {
@@ -6963,7 +6953,6 @@
       "category": "main",
       "titleJa": "一番いい話",
       "activityMinutes": 30,
-      "apCost": 0,
       "admissionCost": 2200
     },
     {
@@ -6973,7 +6962,6 @@
       "category": "date",
       "titleJa": "屋上の、言いたいこと",
       "activityMinutes": 15,
-      "apCost": 0,
       "admissionCost": 0
     },
     {
@@ -6983,7 +6971,6 @@
       "category": "date",
       "titleJa": "チャイが冷めるまで",
       "activityMinutes": 15,
-      "apCost": 0,
       "admissionCost": 0
     }
   ],
