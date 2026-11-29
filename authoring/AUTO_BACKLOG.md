@@ -39,6 +39,7 @@ Claude Code に、確認を挟まずに改善を続けさせるときの一覧�
 
 - クラウドの作業環境で、Playwright の版のブラウザがないとき `/opt/pw-browsers/chromium` を自動で使う（`playwright.config.ts`）。`DREAMSCAPE_CHROMIUM` を付け忘れて E2E と `npm run screens` が1件も起動しなかった。
 - E2E の `ops.chooseJourney` を、もう選ばれている旅行編のときは読み込み直すようにした。#367 でインド編が先頭（最初から選ばれる）になり、`placeSave` の後に選んでも保存が開かず、`tour.spec.ts`・`inter-city.spec.ts`（gate）と `npm run screens` のツアー3枚が落ちていた。
+- 行き先の札の小さな地図で、「現在地から西」の札が行き先の名前（例「最後の晩餐」）に重なっていた（320px）。北西・西・南東のときは札を右上に出す（`PlaceCard.tsx` の `DirectionPill`）。真北で名前が長いときは、まだ重なりうる。
 
 ## ユーザーに見てもらう
 

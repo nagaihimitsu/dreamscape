@@ -822,6 +822,8 @@
   line-height: var(--ds-leading-body);
   pointer-events: none;
 }
+/* The top-right corner when a mark is in the top-left one (PlaceCard's DirectionPill). */
+.place-card-direction.is-right { left: auto; right: var(--ds-space-2); }
 
 /* The tour's line inside its card: no pill of its own. */
 .free-time-hub .place-card .travel-tours { margin: 0; padding: 0; background: none; box-shadow: none; }
