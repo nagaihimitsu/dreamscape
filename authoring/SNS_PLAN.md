@@ -90,7 +90,7 @@
 
 Debugモードの間だけ、投稿ごとに「届いた投稿・コメント・いいね（届いた夜）」と「まだ届いていないものと、その条件」を見られるようにする（書いた人が時点を確かめるため。条件の説明は今のDebugの `src/dev/condition-explain.ts` を使う）。本番の画面とセーブには入れない（AGENTS.md の Debug の決まり）。
 
-作った（2026-11-27）：Debugのページの「Debug：この時点の候補」の下の、たたんだ欄「Debug：SNS」（`src/dev/SnsDebugView.tsx`、読み口は `src/dev/sns-debug.ts` の `snsDebugCities`、テストは `src/dev/sns-debug.test.ts`）。旅行編の都市ごと・投稿ごとに、届いたもの（届いた夜、いいねした人とその訳、主人公のいいね）と、まだのもの・もう届かないもの（理由と、条件の部品ごとの今の真偽）、ヒロインの投稿の写真ごとに撮ったか。投稿のない旅行編では出ない。撮影の形の間は、ほかの Debug の表示と同じく出ない。使い方は [Debugでの確認の手引き](DEBUG_CHECK_GUIDE.md) の 6.3.1。
+作った（2026-11-27）：Debugのページの「Debug：この時点の候補」の下の、たたんだ欄「Debug：SNS」（`src/dev/SnsDebugView.tsx`、読み口は `src/dev/sns-debug.ts` の `snsDebugCities`）。旅行編の都市ごと・投稿ごとに、届いたもの（届いた夜、いいねした人とその訳、主人公のいいね）と、まだのもの・もう届かないもの（理由と、条件の部品ごとの今の真偽）、ヒロインの投稿の写真ごとに撮ったか。投稿のない旅行編では出ない。撮影の形の間は、ほかの Debug の表示と同じく出ない。使い方は [Debugでの確認の手引き](DEBUG_CHECK_GUIDE.md) の 6.3.1。
 
 ## 札（書き方）
 
@@ -231,7 +231,7 @@ SNSを作る前に、別の作業として片付ける。
 ### 見本とテスト
 
 - 見本の編：`authoring/templates/sample_trip/stories/posts/mihon.ink`（デートの夜に届くヒロインの投稿1つと、リリのコメント・いいね。画面のテストのため、リリにだけ図形と「見本」の字で描いた仮の立ち絵を与えた。2026-11-27）。
-- テスト：`scripts/sns-posts.test.ts`（ビルドの読み取りと止めるもの・注意）、`src/domain/sns.test.ts`（届く規則・セーブ・条件・読み口。テストの中で見本の人物に立ち絵を与えた仮の投稿で）、`tests/journeys/sample_trip/sns.test.ts`（見本の投稿）。
+- テスト：`scripts/sns-posts.test.ts`（ビルドの読み取りと止めるもの・注意）、`src/domain/sns.test.ts`（届く規則・セーブ・条件・読み口。テストの中で見本の人物に立ち絵を与えた仮の投稿で）。
 
 ## 作った画面（2026-11-27）
 
