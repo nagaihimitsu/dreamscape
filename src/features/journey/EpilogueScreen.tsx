@@ -8,14 +8,14 @@ import { getNextCity } from "../../domain/city-travel";
 import { tourLegUnderway } from "../../domain/tour";
 import { getJourneyForCity } from "../../content/journeys";
 import type { GameState } from "../../domain/game";
-import { DIALOGUE_WINDOW_ATTRIBUTE, DialogueText } from "../../components/DialogueText";
+import { DIALOGUE_WINDOW_ATTRIBUTE} from "../../components/DialogueText";
 import { LineStage} from "../../components/LineStage";
 import { LineCards } from "../../components/LineCards";
 import { SceneTint} from "../../components/SceneAtmosphere";
 import { keepsAboveHeads } from "../../components/figures-top";
 import { itemOutCard } from "../../components/ItemOut";
 import { sceneTimeTint } from "./time-of-day";
-import { lineCues, lineSpeed, showsSpeakerPlate } from "../../components/line-staging";
+import { showsSpeakerPlate } from "../../components/line-staging";
 import { CanalScene } from "../../components/CanalScene";
 import { CharacterFigure, CharacterPortrait } from "../../components/CharacterPortrait";
 import { ChoicePoint } from "../../minigames/host/ChoicePoint";
@@ -40,6 +40,7 @@ import { SceneChoices, type SceneChoiceView } from "../../components/SceneChoice
 import { useEstablishingShot } from "../../components/useEstablishingShot";
 import { nameBandAt, speakerSpot } from "../../components/name-band";
 import { SceneOverlays } from "../../components/SceneOverlays";
+import { SceneLine } from "../../components/SceneLine";
 
 export function EpilogueScreen({
   game,
@@ -200,19 +201,8 @@ export function EpilogueScreen({
               {/* Takes a lost focus when the talk opens (scene-focus.ts); inert under an arrival's title card. */}
               <h1 className="sr-only" tabIndex={-1}>{label.heading}</h1>
               <LineStage frame={frame} names={{ heroine: game.heroineName, player: game.playerName, enemy: enemyName }} compact={frame.choices.length > 0}>
-                <DialogueText
-                  key={game.revision}
-                  ref={sceneTap.line}
-                  text={frame.text}
-                  delivery={frame.delivery}
-                  voiceId={frame.voiceId}
-                  seId={frame.seId}
-                  cues={lineCues(frame, !!nameCut)}
-                  voice={autoAdvance.voice}
-                  speed={autoAdvance.fast ? 0 : lineSpeed(speed, frame)}
-                  onReady={onReady}
-                  onAdvance={advanceSafely}
-                />
+                <SceneLine revision={game.revision} frame={frame} lineRef={sceneTap.line} nameCut={!!nameCut} auto={autoAdvance} speed={speed}
+                  onReady={onReady} onAdvance={advanceSafely} />
               </LineStage>
               {frame.ended && <button
                 className="next"
