@@ -41,7 +41,7 @@
 ## `content:build` と単体テスト
 
 - `content:build`：通る（最初は `presentation.json` の `memories` の鍵が2つで止まっていたが、fee6623 で直った）。注意は4件で、私の変えた所のものは1件：**「Tour-only place without a tour: cairo/cairo_memphis」**（下の「メインの会話へ」1）。ほかの3件（ルクソールの出発の `# until:`、エドマンド・ユースフの `# leave:`）は前からのもの。
-- `npx vitest run scripts/tour-validation.test.ts`：35件通る。`scripts/tour-pipeline.test.ts`・`src/content/tourism-content.test.ts` も流した（結果はコミットの前に確かめた）。
+- `npx vitest run scripts/tour-validation.test.ts`：35件通る。`scripts/tour-pipeline.test.ts`・`src/content/tourism-content.test.ts` も流し、2ファイル18件通る。
 
 ## メインの会話へ
 
