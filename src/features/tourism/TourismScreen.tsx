@@ -13,12 +13,11 @@ import { resolveDialogueReaction } from "../../content/dialogue-reactions";
 import { activeGuideStoryId, observationHotspots } from "../../domain/tourism";
 import type { GameState } from "../../domain/game";
 import { DIALOGUE_WINDOW_ATTRIBUTE, DialogueText } from "../../components/DialogueText";
-import { LineStage, PhotoShowLayer, RecallLayer } from "../../components/LineStage";
+import { LineStage} from "../../components/LineStage";
 import { LineCards } from "../../components/LineCards";
-import { SceneTint, WeatherLayer } from "../../components/SceneAtmosphere";
+import { SceneTint} from "../../components/SceneAtmosphere";
 import { keepsAboveHeads } from "../../components/figures-top";
-import { ItemShowLayer } from "../../components/ItemShow";
-import { ItemOutLayer, itemOutCard } from "../../components/ItemOut";
+import { itemOutCard } from "../../components/ItemOut";
 import { sceneTimeTint } from "../journey/time-of-day";
 import { lineCues, lineSpeed, showsSpeakerPlate } from "../../components/line-staging";
 import { CanalScene } from "../../components/CanalScene";
@@ -29,7 +28,7 @@ import { oppositeFigures, sceneStageOf, stageCast, stageLine } from "../../compo
 import { stageLayout, useSceneStage } from "../../components/useSceneStage";
 import { useStageGlide } from "../../components/useStageGlide";
 import { loggedSpeaker, nameCutIn, speakerPlate } from "../../components/speaker-plate";
-import { NameCutInPlate, useNameCutIn } from "../../components/NameCutIn";
+import { useNameCutIn } from "../../components/NameCutIn";
 import { ComicEffect } from "../../components/ComicEffect";
 import { useDialogueLog } from "../../components/DialogueLog";
 import { useDialogueScrollReset } from "../../components/useDialogueScrollReset";
@@ -48,6 +47,7 @@ import { ClueDetails } from "./ClueDetails";
 import { guideEndLabel } from "./guide-end";
 import "./tourism.css";
 import "../journey/encounter.css";
+import { SceneOverlays } from "../../components/SceneOverlays";
 
 /** A guide's stage: she stands from the start; no one stands for `# speaker: enemy`. */
 const GUIDE_STAGE = sceneStageOf("guide");
@@ -220,12 +220,8 @@ export function TourismScreen({
             <CanalScene backgroundId={frame.background} imageAssetId={landmark.imageAssetId} />
             <SceneTint color={sceneTimeTint(game.travel.minute, frame.tint === "off")} />
           </div>
-          <WeatherLayer weather={frame.weather} />
-          <RecallLayer imageId={frame.recall} />
-          <PhotoShowLayer photo={frame.photo} />
-          <NameCutInPlate cutIn={nameCut} />
-          <ItemShowLayer itemId={frame.itemShow} aboveHeads={keepsAboveHeads(frame.speaker)} quiet={!!frame.quiet} />
-          <ItemOutLayer card={itemOutCard(game, frame.itemOut)} quiet={!!frame.quiet} />
+          <SceneOverlays weather={frame.weather} recall={frame.recall} photo={frame.photo} nameCut={nameCut} itemShow={frame.itemShow}
+            aboveHeads={keepsAboveHeads(frame.speaker)} quiet={!!frame.quiet} itemOut={itemOutCard(game, frame.itemOut)} />
           <span className="sr-only">{asset.altJa}</span>
           {/* With a person on stage the two stand side by side (the encounter's slots), the person alone in the middle while
               she is off stage; her portrait keeps its place in the tree, so it is not drawn again when they come in. Two or
