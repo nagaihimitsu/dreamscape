@@ -155,6 +155,7 @@ INCLUDE modules.ink
 # speaker: narrator
 ちょうどそのとき、路地の奥から、サミールが顔を出した。
 # speaker: gt_samir
+# voice: gt_agra_hotel_vinod_samir_001
 あっ、ヴィノードさん！　今夜もお迎えですか。……そちらは、うちのハネムーンのお二人です
 # speaker: heroine
 # reaction: heroine,surprised_big,interrobang

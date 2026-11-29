@@ -174,8 +174,10 @@ INCLUDE modules.ink
 - else:
     # speaker: enemy
     # term: gt_term_man_singh
+    # voice: gt_jaipur_main_amber_fort_battle_saleem_017
     城を建てさせたのはマーン・シング一世だ。ジャイプールより百年以上前
     # speaker: enemy
+    # voice: gt_jaipur_main_amber_fort_battle_saleem_018
     向こうは王を取り違えている。……描いた奴は、ここに来たこともない
 }
 # speaker: narrator

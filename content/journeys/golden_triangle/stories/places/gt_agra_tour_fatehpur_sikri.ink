@@ -36,8 +36,10 @@ INCLUDE modules.ink
 朝の帳場で、サミールが待ちかまえていた。手には、見覚えのある名刺。
 { cond("tour gt_agra_tour_fatehpur_sikri by hotel_desk"):
     # speaker: gt_samir
+    # voice: gt_agra_tour_morning_samir_006
     おはようございます。今日はファテープル・シークリー。ガイドのつく、いちばんいいツアーです
     # speaker: gt_samir
+    # voice: gt_agra_tour_morning_samir_007
     ガイドは、叔父が仕込んだルクサーナです。シークリーに住んでいるので、向こうでお待ちしています
     # speaker: heroine
     # emotion: surprised
@@ -45,12 +47,14 @@ INCLUDE modules.ink
     叔父さんの、お弟子さん？
     # speaker: gt_samir
     # term: gt_term_akbar
+    # voice: gt_agra_tour_morning_samir_008
     はい。叔父の弟子で、女のガイドは、彼女だけです。皇帝アクバルと、お妃の恋の話なら、ルクサーナも、ちゃんと泣かせます
     { cond("date gt_agra_date_mariam_tomb"):
         # speaker: heroine
         # voice: gt_agra_tour_morning_008
         そのお妃、ジョーダーって呼ばれるのかな。マリアムさんのお墓で、あとから付いた名前かもしれないって、聞いたんです
         # speaker: gt_samir
+        # voice: gt_agra_tour_morning_samir_009
         恋の話は、名前より、涙です
         # speaker: heroine
         # emotion: serious
@@ -70,6 +74,7 @@ INCLUDE modules.ink
     おはようございます。今日はファテープル・シークリーですね。……ただ、このツアーには、ガイドがついておりません
     { cond("tour gt_agra_tour_fatehpur_sikri by vinod_direct"):
         # speaker: gt_samir
+        # voice: gt_agra_tour_morning_samir_010
         ヴィノードさんに、直接お頼みになったと聞きました。帳場を通さずに。……いえ、よろしいんです。いい運転手ですから
     }
     # speaker: gt_samir
@@ -1187,6 +1192,7 @@ HORN OK PLEASE。
 宿の帳場では、サミールが帳面を開いて待っていた。
 { cond("tour gt_agra_tour_fatehpur_sikri by hotel_desk"):
     # speaker: gt_samir
+    # voice: gt_agra_tour_home_samir_003
     おかえりなさい。いかがでした？　ルクサーナは、ちゃんと泣かせましたか
     # speaker: heroine
     # voice: gt_agra_tour_home_005

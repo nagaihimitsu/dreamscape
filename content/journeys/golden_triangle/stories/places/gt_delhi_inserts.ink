@@ -173,8 +173,10 @@ INCLUDE modules.ink
 # voice: gt_delhi_hotel_homework_001
 女性車両？　地下鉄の？
 # speaker: enemy
+# voice: gt_delhi_hotel_homework_roohi_012
 先頭の車両。女の人しか乗れないの。学校の行き帰りに、おばさんと乗るんだ
 # speaker: enemy
+# voice: gt_delhi_hotel_homework_roohi_013
 みんなしゃべって、笑って、お菓子を分けてくれる人もいて、床に座って宿題する子もいて
 # speaker: enemy
 # voice: gt_delhi_hotel_homework_roohi_005
@@ -778,8 +780,10 @@ Thank you. We'll check it ourselves.
 # voice: gt_delhi_depart_scam_delhi_scam_phone_voice_001
 運休です。運休です
 # speaker: gt_delhi_scam_suit_man
+# voice: gt_delhi_depart_scam_office_delhi_scam_suit_man_003
 ご安心を。車と運転手をご用意できます。アーグラとジャイプール、ホテル込み
 # speaker: gt_delhi_scam_suit_man
+# voice: gt_delhi_depart_scam_office_delhi_scam_suit_man_004
 特別価格です。手付金だけ先にいただければ、今すぐ車を押さえます
 # speaker: narrator
 示された額は、二人の旅の予算を全部足しても、まるで届かない数字だった。

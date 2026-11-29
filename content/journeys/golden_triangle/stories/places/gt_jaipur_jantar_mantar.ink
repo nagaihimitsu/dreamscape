@@ -71,8 +71,10 @@ INCLUDE modules.ink
 シャーストリー。毎朝ここで、影を眺めている。町の占星術師だよ
 # speaker: enemy
 # cutin: name
+# voice: gt_jaipur_main_jantar_mantar_battle_divya_021
 ディヴィヤです。ベンガルールの研究所で、星の研究をしています
 # speaker: enemy
+# voice: gt_jaipur_main_jantar_mantar_battle_divya_022
 母が、わたしに黙って、この人に時刻を決めさせたんです
 # speaker: heroine
 # reaction: heroine,surprised,question
@@ -88,8 +90,10 @@ INCLUDE modules.ink
 シャーストリーは何も言わず、日時計の斜面に落ちた影を、杖の先で示した。
 # speaker: enemy
 # photo: gt_album_j018 # photo_caption: 大日時計の日陰の言い争い # photo_with: gt_jaipur_jantar_woman gt_shastri
+# voice: gt_jaipur_main_jantar_mantar_battle_divya_023
 ちょうどいい。あなた、外国の人ですよね。証人になってください
 # speaker: enemy
+# voice: gt_jaipur_main_jantar_mantar_battle_divya_024
 十二時になったら、この日時計が、わたしの正しさを証明しますから
 # speaker: narrator
 {heroine_name}は、斜面の影と、女性の自信に満ちた顔を見比べた。ふと、素朴な疑問が浮かぶ。この影は、何の時刻を示しているのだろう。

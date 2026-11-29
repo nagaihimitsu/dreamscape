@@ -84,8 +84,10 @@ INCLUDE modules.ink
 # unnamed
 # term: gt_term_shah_jahan
 # term: gt_term_dharna
+# voice: gt_agra_main_agra_fort_battle_duggal_022
 タージを建てたシャー・ジャハーンは、この塔に八年座っていた
 # speaker: gt_agra_fort_old_man # unnamed
+# voice: gt_agra_main_agra_fort_battle_duggal_023
 わしは八十分でいい。これは座り込みだ。平和的な抗議である
 # speaker: narrator
 老人の視線が、近くにいた{heroine_name}たちを捉えた。背筋がさらに伸びる。
@@ -175,8 +177,10 @@ INCLUDE modules.ink
 # speaker: narrator
 怒鳴った声は、すぐにしぼんだ。大佐は欄干の向こうのタージを見たまま、小さく言った。
 # speaker: enemy
+# voice: gt_agra_main_agra_fort_battle_duggal_024
 ……後ろの席だと、十分でだめなんだ。今日の座席表では、わしは最後列だ
 # speaker: enemy
+# voice: gt_agra_main_agra_fort_battle_duggal_025
 言えるか、そんなこと。若い娘さんの前で、元大佐が
 # speaker: narrator
 リヤは電話中で、こちらの話には気づいていない。大佐は咳払いをして、声を大きくした。
