@@ -1,11 +1,10 @@
 INCLUDE modules.ink
 -> DONE
 
-// メンフィスとダハシュールの日帰りツアー（tours/eg_cairo_tour_dahshur.json）の場面。7場面。
+// メンフィスとダハシュールの日帰りツアー（tours/eg_cairo_tour_dahshur.json）の行程の場面。7場面。
 // 札の書き方は authoring/CONTENT_GUIDE.md の「ツアー」。手本はインド編の gt_agra_tour_fatehpur_sikri.ink。
-// ツアーにはクイズを置かない（2026-11-29、メインの会話の決定）。見学の中身は、区間の後の場面（+1）に書いた。
-//   見学の行程（memphis・dahshur）の地図の出来事は、制作中の印（pending_content）のまま。クイズのない見学を開ける仕組みができたら、
-//   中身を見学の行程へ移すかを決める（authoring/journeys/egypt/drafts/writers/unit6-saqqara-river.md の「メインの会話へ」）。
+// 見学の行程は dahshur の一つだけ（エピソード eg_cairo_main_dahshur。案内とクイズは eg_cairo_dahshur.ink）。
+// メンフィスは見学の行程にせず、行きの区間（out）の後と、次の区間（to_dahshur）の語りで語る（2026-11-29、メインの会話の決定）。
 // 運転手兼ガイドのターレク（31）。叔父の会社で、初めて一人で客を案内する。番号を振った説明のカードを四十二枚持ち、カードを読む声と素の声がはっきり違う。
 // 販売で中を分ける所は cond("tour eg_cairo_tour_dahshur by <販売>")：
 //   宿の受付（hotel_desk）：ターレクが行く先々で案内する。
@@ -13,15 +12,14 @@ INCLUDE modules.ink
 // 流れ：
 //   out の前（-1）eg_cairo_tour_dahshur_morning（宿の前。ターレクとカードの束）
 //   → out の語り eg_cairo_tour_dahshur_out_leg（南へ。カードの声と素の声。上エジプトと下エジプト）
-//   → out の後（+1）eg_cairo_tour_dahshur_memphis（横たわる巨像・アラバスターのスフィンクス・カード十二番の言い間違い）
-//   → memphis（見学の行程）
-//   → to_dahshur の語り eg_cairo_tour_dahshur_to_leg（軍の土地だったダハシュール。ターレクがカードを見返す）
-//   → to_dahshur の後（+1）eg_cairo_tour_dahshur_bent（屈折ピラミッドと赤いピラミッド。言い間違いを、本人にだけそっと伝えるか）
-//   → dahshur（見学の行程）
+//   → out の後（+1）eg_cairo_tour_dahshur_memphis（メンフィスの野外博物館。横たわる巨像・アラバスターのスフィンクス・カード十二番の言い間違い）
+//   → to_dahshur の語り eg_cairo_tour_dahshur_to_leg（石切り場になった都。軍の土地だったダハシュール。ターレクがカードを見返す）
+//   → dahshur（見学の行程：案内 → クイズ → 観察。eg_cairo_dahshur.ink）
+//   → dahshur の後（+1）eg_cairo_tour_dahshur_to_car（車へ戻る道。赤いピラミッド。言い間違いを、本人にだけ伝えるか）
 //   → back の語り eg_cairo_tour_dahshur_back_leg（ターレクが自分の口で言い直す。どの道でも直す）
 //   → back の車の中 eg_cairo_tour_dahshur_back_car（How was my tour?。評価の星は、分からないまま）
 // 伝えたかは、フラグ eg_cairo_tarek_told_player（主人公が伝えた）・eg_cairo_tarek_told_her（彼女が伝えた）で読む。
-// 文の中に時刻と金額は書かない。土地の事実を言う場面は scenes/catalog.json に出典を書く（out_leg・memphis・to_leg・bent・back_leg）。ほかは # sources: none。
+// 文の中に時刻と金額は書かない。土地の事実を言う場面は scenes/catalog.json に出典を書く（out_leg・memphis・to_leg・to_car・back_leg）。ほかは # sources: none。
 
 // 【ツアー】out の前（-1）：宿の前で待つターレク
 === eg_cairo_tour_dahshur_morning ===
@@ -199,7 +197,21 @@ INCLUDE modules.ink
 # at: tour eg_cairo_tour_dahshur to_dahshur
 # background: default_scene
 # speaker: narrator
-村を抜けると、道の片側から緑が消えた。西に、砂の台地が続いている。
+車がミト・ラヒーナの村を離れていく。振り返っても、昔の都らしいものは、何も見えなかった。
+# speaker: heroine
+# emotion: neutral
+都だったのに、残ってるもの、少なかったですね。神殿とか、王さまの宮殿とか
+# speaker: eg_tarek
+石が、引っ越したんです。都が寂れると、神殿も墓も、石切り場になった
+# speaker: eg_tarek
+その石で、近くにフスタートの町が建った。のちには、カイロの町も
+# speaker: heroine
+# reaction: heroine,surprised,exclamation
+じゃあ、カイロの街を歩いてたら、メンフィスを踏んでたかもしれないんだ
+# speaker: eg_tarek
+かもしれない、です
+# speaker: narrator
+やがて、道の片側から緑が消えた。西に、砂の台地が続いている。
 # speaker: eg_tarek
 カード二十番。ダハシュールは、長いあいだ軍の土地で、旅行者は入れませんでした。開いたのは、一九九六年です
 # speaker: eg_tarek
@@ -215,59 +227,26 @@ INCLUDE modules.ink
 ……気づいたのかな、ターレクさん
 -> END
 
-// 【ツアー】to_dahshur の後（+1）：屈折ピラミッドと赤いピラミッド。言い間違いを、本人にだけ伝えるか
-=== eg_cairo_tour_dahshur_bent ===
+// 【ツアー】dahshur の後（+1）：見学を終えて車へ戻る道。言い間違いを、本人にだけ伝えるか
+=== eg_cairo_tour_dahshur_to_car ===
 # scene: talk
-# at: tour eg_cairo_tour_dahshur to_dahshur
+# at: tour eg_cairo_tour_dahshur dahshur
 # priority: +1
 # person: eg_tarek
 # background: eg_bg_cairo_dahshur
 # speaker: narrator
-車を降りると、風の音しかしなかった。砂の上に、形の変わったピラミッドが一つ立っている。
-# speaker: narrator
-下の方は急な坂。途中から、角度がふっとゆるくなる。肩をすくめたような形だった。
+車へ戻る道で、{heroine_name}は何度も北を振り返った。赤いピラミッドが、砂の向こうで低く光っている。
 # speaker: heroine
-# reaction: heroine,surprised,question
-……途中で、折れてる？
+あっちも、近くで見たかったな
 # speaker: eg_tarek
-屈折ピラミッド。スネフェル王のピラミッドです
-# speaker: eg_tarek
-急な角度で積み始めて、石の重さで危うくなった。それで途中から、角度をゆるめた
-# speaker: eg_tarek
-ほかの説もあります。カードには、いちばん多い説を書きました
-# speaker: heroine
-失敗したところを、そのまま残したんだ
-# speaker: eg_tarek
-はい。そして王は、すぐ近くに、もう一つ造らせた。初めから、ゆるい角度で
-# speaker: narrator
-ターレクが北を指さした。砂の向こうに、赤みがかった、低く広いピラミッドが見える。
-# speaker: eg_tarek
-赤いピラミッドです。土地の人は、コウモリのピラミッド、とも呼びます
+あのピラミッドを、土地の人は、コウモリのピラミッド、とも呼びます
 # speaker: heroine
 # emotion: smile
 コウモリ……。中に住んでるのかな
 # speaker: eg_tarek
 ……それは、カードにありません
-{ cond("episode eg_cairo_main_saqqara"):
-    # speaker: eg_tarek
-    スネフェル王は、ここに、サッカラの階段ピラミッドに負けないものを、と考えたそうです
-    # speaker: heroine
-    サッカラの階段、見てきました。あの次が、これなんだ。階段から、まっすぐな坂へ
-- else:
-    # speaker: eg_tarek
-    北のサッカラに、もっと古い、階段のピラミッドがあります。スネフェル王は、あれに負けないものを、と考えたそうです
-}
 # speaker: narrator
-近づくと、下の方の表面は、思ったよりなめらかだった。白っぽい石が、まだ多く残っている。
-# speaker: eg_tarek
-外を覆っていた化粧石です。ギザでは、ほとんど剥がされてしまった石
-# speaker: eg_tarek
-ここは角度が急すぎて、盗みに登るのが危なかった。……そう考えられています
-# speaker: heroine
-# emotion: teasing
-困った角度のおかげで、きれいなまま残ったんだ
-# speaker: narrator
-車へ戻る前、ターレクは一人で、カードの束を見下ろしていた。輪ゴムを外して、また掛けて。
+車の横まで来ると、ターレクは一人で、カードの束を見下ろしていた。輪ゴムを外して、また掛けて。
 # speaker: heroine
 ……さっきの、メンフィスの名前のこと
 # speaker: heroine
@@ -300,7 +279,7 @@ INCLUDE modules.ink
     戻ってきた彼女は、少しだけ得意そうで、少しだけ照れていた。
 * [「言わないでおこう。たぶん、もう気づいてる」 # option: let_him]
     # speaker: heroine
-    ……うん。そうかもしれない。さっきから、何度もカードを見返してたし
+    ……うん。そうかもしれない。さっき、「それでも」って言いかけてたし
     # speaker: heroine
     自分で気づいたなら、自分で言いたいよね
 - -> END

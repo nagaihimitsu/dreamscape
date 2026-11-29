@@ -446,6 +446,14 @@
       "id": "eg_cairo_tour_dahshur_to_leg",
       "sources": [
         {
+          "publisher": "Wikipedia",
+          "title": "Memphis, Egypt",
+          "url": "https://en.wikipedia.org/wiki/Memphis,_Egypt",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "メンフィスはビザンツ・コプトの時代に寂れ、石切り場になった。その石は、フスタートなど近くの新しい町を建てるのに使われた（「a quarry from which its stones were used to build new settlements nearby, including Fustat」）。神殿や墓の石は、フスタートとのちのカイロの土台になった。"
+        },
+        {
           "publisher": "Wikivoyage",
           "title": "Dahshur",
           "url": "https://en.wikivoyage.org/wiki/Dahshur",
@@ -456,47 +464,15 @@
       ]
     },
     {
-      "id": "eg_cairo_tour_dahshur_bent",
+      "id": "eg_cairo_tour_dahshur_to_car",
       "sources": [
-        {
-          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
-          "title": "The Bent Pyramid",
-          "url": "https://egymonuments.gov.eg/en/monuments/the-bent-pyramid",
-          "checkedAt": "2026-11-29",
-          "claimType": "documented_fact",
-          "claimJa": "屈折ピラミッドはスネフェル王のピラミッド。55度で積み始めたが、石の重さによる不安定で43度に変えた。王の設計者はその後、すぐ近くに赤いピラミッドを造った。"
-        },
-        {
-          "publisher": "Wikipedia",
-          "title": "Bent Pyramid",
-          "url": "https://en.wikipedia.org/wiki/Bent_Pyramid",
-          "checkedAt": "2026-11-29",
-          "claimType": "interpretation",
-          "claimJa": "角度を変えた理由は、不安定になったためとする説のほか、王の死が近かった説、メイドゥムのピラミッドの崩落への備えとする説などがある。下は約54度、上は43度。"
-        },
         {
           "publisher": "Wikipedia",
           "title": "Red Pyramid",
           "url": "https://en.wikipedia.org/wiki/Red_Pyramid",
           "checkedAt": "2026-11-29",
           "claimType": "documented_fact",
-          "claimJa": "赤いピラミッドは屈折ピラミッドの約1km北にあり、屈折ピラミッドの上の部分と同じ43度のゆるい角度で造られた。土地の人は「el-heram el-watwaat（コウモリのピラミッド）」とも呼ぶ。"
-        },
-        {
-          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
-          "title": "Dahshur",
-          "url": "https://egymonuments.gov.eg/en/archaeological-sites/dahshur",
-          "checkedAt": "2026-11-29",
-          "claimType": "documented_fact",
-          "claimJa": "スネフェル王は、サッカラのジェセル王のピラミッドと競うため、ダハシュールの岩の台地に最初のピラミッドを造ろうとした（「to compete with the pyramid of King Djoser in Saqqara」）。"
-        },
-        {
-          "publisher": "Wikipedia",
-          "title": "Bent Pyramid",
-          "url": "https://en.wikipedia.org/wiki/Bent_Pyramid",
-          "checkedAt": "2026-11-29",
-          "claimType": "interpretation",
-          "claimJa": "もとの磨いた石灰岩の化粧石が大部分残るのは、エジプトの約118のピラミッドの中で珍しい。古典的なピラミッドでいちばん急なので、石を盗むのが危なすぎたためとされる。"
+          "claimJa": "赤いピラミッドは屈折ピラミッドの約1km北にある。土地の人は「el-heram el-watwaat（コウモリのピラミッド）」とも呼ぶ。"
         }
       ]
     },

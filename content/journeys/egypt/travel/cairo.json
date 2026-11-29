@@ -868,6 +868,9 @@
       "latitude": 29.79028,
       "longitude": 31.20917,
       "backgroundId": "eg_bg_cairo_dahshur",
+      "landmarkIds": [
+        "cairo_dahshur"
+      ],
       "openingWindows": [
         {
           "start": 480,
@@ -12347,22 +12350,13 @@
       ]
     },
     {
-      "id": "eg_cairo_tour_memphis_visit",
-      "cityId": "cairo",
-      "placeId": "cairo_memphis",
-      "category": "main",
-      "titleJa": "横たわる王",
-      "activityMinutes": 45,
-      "contentStatus": "pending_content"
-    },
-    {
-      "id": "eg_cairo_tour_dahshur_visit",
+      "id": "eg_cairo_main_dahshur",
       "cityId": "cairo",
       "placeId": "cairo_dahshur",
       "category": "main",
       "titleJa": "途中で角度を変えた王",
       "activityMinutes": 90,
-      "contentStatus": "pending_content"
+      "admissionCost": 400
     }
   ]
 }

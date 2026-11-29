@@ -517,6 +517,25 @@
         "eg_clue_cairo_museum_saqqara_curse",
         "eg_clue_cairo_museum_mariette_grave"
       ]
+    },
+    {
+      "id": "cairo_dahshur",
+      "cityId": "cairo",
+      "nameJa": "ダハシュールの屈折ピラミッド",
+      "nameEn": "Bent Pyramid, Dahshur",
+      "descriptionJa": "砂の台地に立つ、途中で角度の変わったピラミッド。日帰りツアーの運転手兼ガイドが、番号を振ったカードの束を広げる。",
+      "imageAssetId": "eg_img_cairo_dahshur",
+      "guideStoryId": "places/eg_cairo_dahshur.eg_cairo_dahshur_guide",
+      "battleId": "eg_cairo_main_dahshur_battle",
+      "clueIds": [
+        "eg_obs_cairo_dahshur_bend",
+        "eg_obs_cairo_dahshur_casing"
+      ],
+      "order": [
+        "guide",
+        "battle",
+        "observe"
+      ]
     }
   ],
   "clues": [
@@ -1521,6 +1540,72 @@
           "checkedAt": "2026-11-29",
           "claimType": "documented_fact",
           "claimJa": "サッカラには、王になった将軍ホルエムヘブの墓がある。彼はここに葬られなかった。王位に就くと、王家の谷に王の格にふさわしい新しい墓を造ったため（「He was never buried here however, for, upon ascending the throne, he built a new tomb in the Valley of the Kings worthy of his royal rank.」）。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_dahshur_bend",
+      "landmarkId": "cairo_dahshur",
+      "kind": "hotspot",
+      "titleJa": "折れ目",
+      "descriptionJa": "斜面の途中で、角度がゆるくなる。下は急な角度で積み始め、上は43度。石の重さで不安定になったため、と観光・考古省は書く。王の死が近く急いだ、などのほかの説もある。サッカラの階段ピラミッドと競おうとした王の、ダハシュールでの試み。",
+      "factId": "eg_fact_cairo_dahshur_bend",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.3,
+        "y": 0.35,
+        "width": 0.4,
+        "height": 0.09
+      },
+      "sources": [
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "The Bent Pyramid",
+          "url": "https://egymonuments.gov.eg/en/monuments/the-bent-pyramid",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "屈折ピラミッドはスネフェル王のピラミッド。55度で積み始めたが、石の重さによる不安定のため43度に変えなければならなかった。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Bent Pyramid",
+          "url": "https://en.wikipedia.org/wiki/Bent_Pyramid",
+          "checkedAt": "2026-11-29",
+          "claimType": "interpretation",
+          "claimJa": "下は約54度、上（47mより上）は43度。角度を変えた理由は、不安定になったためとする説のほか、王の死が近く急いだとする説、メイドゥムのピラミッドの崩落への備えとする説などがある。"
+        },
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "Dahshur",
+          "url": "https://egymonuments.gov.eg/en/archaeological-sites/dahshur",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "スネフェル王は、サッカラのジェセル王のピラミッドと競うため、ダハシュールの岩の台地にピラミッドを造ろうとした（「to compete with the pyramid of King Djoser in Saqqara」）。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_dahshur_casing",
+      "landmarkId": "cairo_dahshur",
+      "kind": "hotspot",
+      "titleJa": "残った化粧石",
+      "descriptionJa": "下の方の面は、磨いた石灰岩の化粧石が多く残って、なめらかに見える。ほかのピラミッドではほとんど剥がされた石。いちばん急な古典的なピラミッドなので、石を盗みに登るのが危なすぎた、と考えられている。",
+      "factId": "eg_fact_cairo_dahshur_casing",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.26,
+        "y": 0.44,
+        "width": 0.2,
+        "height": 0.14
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Bent Pyramid",
+          "url": "https://en.wikipedia.org/wiki/Bent_Pyramid",
+          "checkedAt": "2026-11-29",
+          "claimType": "interpretation",
+          "claimJa": "もとの磨いた石灰岩の化粧石が大部分残るのは、エジプトの約118のピラミッドの中で珍しい。古典的なピラミッドでいちばん急なので、石を盗むのが危なすぎたためとされる（「made stone robbery too dangerous」）。"
         }
       ]
     }

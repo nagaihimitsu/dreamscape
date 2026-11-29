@@ -96,6 +96,19 @@
       "portrait": "abstract"
     },
     {
+      "id": "eg_cairo_main_dahshur_battle",
+      "titleJa": "途中で角度を変えた王",
+      "descriptionJa": "ダハシュールの屈折ピラミッドの前で、運転手兼ガイドのターレクが、カードの束を扇のように広げる。読む声になると、問題が始まる。",
+      "landmarkId": "cairo_dahshur",
+      "enemyNameJa": "ターレク",
+      "enemyTitleJa": "運転手兼ガイド",
+      "enemyDescriptionJa": "叔父の会社で、初めて一人で客を案内する運転手兼ガイド。番号を振った説明のカードを四十二枚持ち、カードを読む声と素の声がはっきり違う。",
+      "storyId": "places/eg_cairo_dahshur.eg_cairo_main_dahshur_battle",
+      "quizId": "eg_cairo_main_dahshur_quiz",
+      "backgroundId": "eg_bg_cairo_dahshur",
+      "portrait": "abstract"
+    },
+    {
       "id": "eg_cairo_special_c_ibn_tulun",
       "titleJa": "井戸に映らなかった顔",
       "descriptionJa": "隣の家の井戸に婚約者の顔が映らなかったというラナに、井戸の言い伝えを二枚の資料でつないで見せる。全3問のうち第3問は証拠連結。",

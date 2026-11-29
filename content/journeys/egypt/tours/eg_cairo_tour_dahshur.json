@@ -44,12 +44,6 @@
       ]
     },
     {
-      "id": "memphis",
-      "kind": "event",
-      "eventId": "eg_cairo_tour_memphis_visit",
-      "labelJa": "メンフィスの野外博物館"
-    },
-    {
       "id": "to_dahshur",
       "kind": "leg",
       "labelJa": "車でダハシュールへ",
@@ -82,7 +76,7 @@
     {
       "id": "dahshur",
       "kind": "event",
-      "eventId": "eg_cairo_tour_dahshur_visit",
+      "eventId": "eg_cairo_main_dahshur",
       "labelJa": "屈折ピラミッドと赤いピラミッド"
     },
     {
@@ -198,7 +192,7 @@
           "url": "https://en.wikivoyage.org/wiki/Cairo",
           "checkedAt": "2026-11-29",
           "claimType": "hypothesis",
-          "claimJa": "2人分 EGP 3,600 はゲームの値。運転手を時間で借りる目安（1時間 EGP 600〜800）の安い方で、行程の約5時間分が EGP 3,000。それに2人分の入場料 EGP 800 を足した EGP 3,800 から、予約サイトの割引を見込んで少し安くし、案内のつく宿の受付（EGP 4,000）より安くした。"
+          "claimJa": "2人分 EGP 3,600 はゲームの値。運転手を時間で借りる目安（1時間 EGP 600〜800）の安い方で、メンフィスに寄る時間を含めた行程の約5時間分が EGP 3,000。それに2人分の入場料 EGP 800 を足した EGP 3,800 から、予約サイトの割引を見込んで少し安くし、案内のつく宿の受付（EGP 4,000）より安くした。"
         }
       ]
     }

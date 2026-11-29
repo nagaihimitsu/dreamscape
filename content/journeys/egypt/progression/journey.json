@@ -86,6 +86,18 @@
       "clearDescriptionJa": "デミアナは聖画を譲らなかった。代わりに、祖母の言い伝えの続きを自分の言葉で話し、金を一枚貼るところを見せてくれた。"
     },
     {
+      "id": "eg_cairo_main_dahshur",
+      "kind": "episode",
+      "cityId": "cairo",
+      "landmarkId": "cairo_dahshur",
+      "requiredEpisodeIds": [],
+      "battleId": "eg_cairo_main_dahshur_battle",
+      "titleJa": "途中で角度を変えた王",
+      "descriptionJa": "日帰りツアーの車で、ダハシュールの屈折ピラミッドへ。運転手兼ガイドのターレクが、番号を振ったカードで問題を出す。",
+      "clearTitleJa": "下書きのピラミッド",
+      "clearDescriptionJa": "折れたピラミッドは、壊されずに残った。王はすぐ近くで造り直し、その先に、息子のギザの大ピラミッドがある。ターレクは、カードの十二番のところで、何度も指を止めていた。"
+    },
+    {
       "id": "eg_luxor_main_karnak",
       "kind": "episode",
       "cityId": "luxor",
