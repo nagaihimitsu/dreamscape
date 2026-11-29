@@ -1,8 +1,9 @@
-import { createContext, useContext, useSyncExternalStore } from "react";
+import { createContext, useContext, useRef, useState, useSyncExternalStore, type PointerEvent } from "react";
 import { glossaryTerms, localWords, tourismAssets } from "../content";
 import { LINE_CARDS_SHOWN, termSubtitle } from "../content/glossary";
 import { useSceneFastForward } from "../audio/sound-effects";
 import { Icon, type IconName } from "./icons";
+import { TOUCH } from "./touch";
 import "./line-cards.css";
 
 /** A card a line brings: a term it has just put in 旅の図鑑 (`# term:`), or a word of the country it has just taught (`# local_word:`). */
@@ -15,7 +16,14 @@ export type LineCard = { kind: "term" | "word"; id: string };
  * src/content/mentions.ts), and what a press on one does (`onOpen`: the entry opens larger, LineEntryDialog). Empty on
  * every other line.
  */
-export type LineCardsCue = { cards: readonly LineCard[]; current: number; mentions: readonly LineCard[]; onOpen?: (card: LineCard) => void };
+export type LineCardsCue = {
+  cards: readonly LineCard[];
+  current: number;
+  mentions: readonly LineCard[];
+  onOpen?: (card: LineCard) => void;
+  /** A flick on the large card turns to the card at `next` (2026-11-29 user decision). */
+  onTurn?: (next: number) => void;
+};
 export const LineCardsContext = createContext<LineCardsCue>({ cards: [], current: 0, mentions: [] });
 
 type CardContent = { mark: string; icon: IconName; name: string; subtitle: string | null; line: string;
@@ -71,19 +79,46 @@ const useCompact = () => useMedia(LINE_CARDS_COMPACT_QUERY);
  * most; its whole entry opens on a press); a word's script, its reading and its meaning. A mark tells which (a lens for
  * 旅の図鑑, a book for 旅のことば; their names for readers). A button: a press opens the entry larger (`onOpen`), the line
  * waiting under it; a press elsewhere reads on. Put in the window (its last child, `.vn-window` or the battle's
- * `.battle-window`), it hangs under it. A status region, always there, so readers hear each card as it comes; on a screen
- * too low for a card (LINE_CARDS_COMPACT_QUERY) they hear its name there, and the cards are tabs.
+ * `.battle-window`), it hangs under it. With two, a flick sideways on the card (TOUCH.flickPx, more sideways than up or
+ * down; 2026-11-29 user decision) turns to the other one, which comes in from the side the finger went to, and the turn by
+ * the reading time stops for that line (GameApp); the flick opens nothing. Two small dots in its upper right corner say
+ * which of the two shows. A status region, always there, so readers hear each card as it comes; on a screen too low for a card
+ * (LINE_CARDS_COMPACT_QUERY) they hear its name there, and the cards are tabs.
  */
 export function LineCards() {
-  const { cards, current, onOpen } = useContext(LineCardsContext);
+  const { cards, current, onOpen, onTurn } = useContext(LineCardsContext);
   const compact = useCompact();
   const shown = shownOf(cards);
-  const large = compact ? undefined : shown[Math.min(current, shown.length - 1)];
+  const at = Math.min(current, shown.length - 1);
+  const large = compact ? undefined : shown[at];
+  // Where the finger went down on the card, and when a flick last turned it (its click opens nothing).
+  const press = useRef<{ x: number; y: number } | null>(null);
+  const flickedAt = useRef(0);
+  const [from, setFrom] = useState<"left" | "right" | null>(null);
+  const down = (event: PointerEvent) => {
+    press.current = { x: event.clientX, y: event.clientY };
+  };
+  const up = (event: PointerEvent) => {
+    const start = press.current;
+    press.current = null;
+    if (!start || shown.length < 2) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    if (Math.abs(dx) < TOUCH.flickPx || Math.abs(dx) <= Math.abs(dy)) return;
+    flickedAt.current = performance.now();
+    setFrom(dx < 0 ? "right" : "left");
+    onTurn?.(at === 0 ? 1 : 0);
+  };
+  const open = () => {
+    if (performance.now() - flickedAt.current < TOUCH.guardMs || !large) return;
+    onOpen?.(large.card);
+  };
   return (
     <div className="line-cards" role="status" data-testid="line-cards">
       {compact && shown.map(({ card, content }) => <span key={`${card.kind}-${card.id}`} className="sr-only">{content.mark}：{content.name}。{content.line}</span>)}
       {large && <button key={`${large.card.kind}-${large.card.id}`} type="button" className="line-card" data-kind={large.card.kind}
-        data-testid="line-card" onClick={() => onOpen?.(large.card)}>
+        data-testid="line-card" data-from={from ?? undefined} onClick={open} onPointerDown={down} onPointerUp={up}
+        onPointerCancel={() => { press.current = null; }}>
         {large.content.photo && <img className="line-card-photo" src={`${import.meta.env.BASE_URL}${large.content.photo.path}`}
           alt={large.content.photo.alt} decoding="async" />}
         <span className="line-card-words">
@@ -95,6 +130,9 @@ export function LineCards() {
           </span>
           <span className="line-card-line">{large.content.line}</span>
         </span>
+        {shown.length > 1 && <span className="line-card-dots" aria-hidden="true">
+          {shown.map((item, index) => <span key={`${item.card.kind}-${item.card.id}`} data-on={index === at || undefined} />)}
+        </span>}
       </button>}
     </div>
   );

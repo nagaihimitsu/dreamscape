@@ -33,8 +33,36 @@
   font: inherit;
   text-align: left;
   cursor: pointer;
+  /* A flick sideways turns the card (LineCards.tsx); the page may still scroll up and down under the finger. */
+  position: relative;
+  touch-action: pan-y;
   animation: ds-drop-in var(--motion-scene) var(--ease-out) both;
 }
+/* Turned by a flick: the other card comes in from the side the finger went to. */
+.line-card[data-from="right"] { animation: line-card-from-right var(--motion-scene) var(--ease-out) both; }
+.line-card[data-from="left"] { animation: line-card-from-left var(--motion-scene) var(--ease-out) both; }
+@keyframes line-card-from-right {
+  from { opacity: 0; transform: translateX(var(--ds-space-8)); }
+}
+@keyframes line-card-from-left {
+  from { opacity: 0; transform: translateX(calc(-1 * var(--ds-space-8))); }
+}
+/* Which of the line's two cards shows: two small dots in the card's upper right corner (clear of its words below), the
+   one shown filled. */
+.line-card-dots {
+  position: absolute;
+  top: var(--ds-space-3);
+  right: var(--ds-space-3);
+  display: flex;
+  gap: var(--ds-space-1);
+}
+.line-card-dots > span {
+  width: var(--ds-size-1);
+  height: var(--ds-size-1);
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-glass-line);
+}
+.line-card-dots > span[data-on] { background: var(--ds-ink-muted); }
 /* The term's photo, small: a crop of it as wide as two lines are tall and a half more. */
 .line-card-photo {
   flex: none;
@@ -163,7 +191,7 @@
 }
 
 /* Reduced motion and 「演出を短縮する」: the cards and tabs come at once. */
-.reduce-motion :is(.line-card, .line-tab) { animation: none; }
+.reduce-motion :is(.line-card, .line-card[data-from], .line-tab) { animation: none; }
 @media (prefers-reduced-motion: reduce) {
-  .line-card, .line-tab { animation: none; }
+  .line-card, .line-card[data-from], .line-tab { animation: none; }
 }
