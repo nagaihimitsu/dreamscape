@@ -88,6 +88,21 @@ describe("validateContent on sources in memory", () => {
     );
   });
 
+  it("rejects an observation photo or a clue's photo that is another journey's (2026-11-30)", () => {
+    const trip = (catalog: object) => ({
+      ...files(),
+      [`${journeyFolder("trip_a")}/tourism/catalog.json`]: json({ schemaVersion: 1, assets: [{ id: "trip_a_photo" }], landmarks: [], clues: [] }),
+      [`${journeyFolder("trip_b")}/tourism/catalog.json`]: json({ schemaVersion: 1, assets: [{ id: "trip_b_photo" }], landmarks: [], clues: [], ...catalog }),
+    });
+    expect(() => validateContent(load(trip({ landmarks: [{ id: "trip_b_landmark", cityId: "b_city", imageAssetId: "trip_b_photo",
+      observationImageAssetIds: ["trip_a_photo"] }] })))).toThrow(
+      'Reference to another layer: content/journeys/trip_b/tourism/catalog.json landmarks["trip_b_landmark"] observationImageAssetIds "trip_a_photo" is the asset defined in content/journeys/trip_a/tourism/catalog.json',
+    );
+    expect(() => validateContent(load(trip({ clues: [{ id: "trip_b_clue", imageAssetId: "trip_a_photo" }] })))).toThrow(
+      'Reference to another layer: content/journeys/trip_b/tourism/catalog.json clues["trip_b_clue"] imageAssetId "trip_a_photo" is the asset defined in content/journeys/trip_a/tourism/catalog.json',
+    );
+  });
+
   it("requires the shared default background from the core layer", () => {
     const missing = "Missing default background: content/romance/presentation.json must define backgrounds.default_scene";
     const withoutDefault = { ...files(), "content/romance/presentation.json": json({ schemaVersion: 1, backgrounds: {}, memories: {} }) };

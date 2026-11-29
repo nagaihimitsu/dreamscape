@@ -13,7 +13,11 @@ import { getTravelDestinations } from "../../domain/travel-destinations";
 import type { RecapPicture } from "./journey-moments";
 import { served } from "../../components/served";
 
-export type ShownPhoto = { key: string; labelJa: string; asset: TourismAsset; kind: "backdrop" | "card" | "recap" };
+/**
+ * A photo the screen shows, listed in 「画面の出典」: in its reduced copy (`backdrop`, `card`, `recap`), or the photo itself
+ * (`photo`: a landmark's further observation photo an answer's reveal or the clue book shows; 2026-11-30).
+ */
+export type ShownPhoto = { key: string; labelJa: string; asset: TourismAsset; kind: "backdrop" | "card" | "recap" | "photo" };
 
 /**
  * Every photo free time shows now (≡メニュー's 「画面の出典」 lists them): the city's backdrop photo and each place's photo.
@@ -42,10 +46,11 @@ export function recapPhotos(picture: RecapPicture | null | undefined): ShownPhot
 
 function PhotoCreditList({ photos }: { photos: ShownPhoto[] }) {
   return <>
-    {photos.some((photo) => photo.kind !== "recap") && <p className="fine-print">{DERIVED_PHOTO_NOTE_JA}</p>}
+    {photos.some((photo) => photo.kind === "backdrop" || photo.kind === "card") && <p className="fine-print">{DERIVED_PHOTO_NOTE_JA}</p>}
     <ul className="photo-credits-list" data-testid="photo-credits">
       {photos.map((photo) => <li key={photo.key}>
-        <img src={served(derivedImagePath(photo.asset, photo.kind))} alt="" width={96} height={64} loading="lazy" decoding="async" />
+        <img src={served(photo.kind === "photo" ? photo.asset.path : derivedImagePath(photo.asset, photo.kind))} alt="" width={96} height={64}
+          loading="lazy" decoding="async" />
         <div>
           <h3>{photo.labelJa}</h3>
           <ImageCredit asset={photo.asset} />

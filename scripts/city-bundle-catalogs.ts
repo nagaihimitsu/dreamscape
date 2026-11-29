@@ -5,7 +5,7 @@ import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
 import { dateCatalogSchema, presentationSchema } from "../src/content/schemas";
 import { travelCatalogSchema } from "../src/content/travel-schemas";
-import { tourismCatalogSchema } from "../src/content/tourism-schemas";
+import { observationPhotoIds, tourismCatalogSchema } from "../src/content/tourism-schemas";
 import { dateDestinationSchema, dateDestinationsSchema } from "../src/content/date-destinations";
 import { cityLayer, journeyCatalogOf, parseCatalog, requireCity, type ContentSources } from "./content-sources";
 import { completeFragment, emptyCatalog, trimFragment, type MergedKind } from "./content-layout";
@@ -118,13 +118,14 @@ export function mergeCityCatalogs(sources: ContentSources, bundle: CityBundle, b
     if (!baseline!.clues.some((clue) => clue.landmarkId === previous.id && clue.kind === "hotspot")) continue;
     const updated = bundle.landmarks.find((landmark) => landmark.id === previous.id);
     if (!updated) continue;
-    const oldAsset = baseline!.assets.find((asset) => asset.id === previous.imageAssetId);
-    const newAsset = bundle.assets.find((asset) => asset.id === updated.imageAssetId);
-    if (updated.imageAssetId !== previous.imageAssetId || oldAsset?.path !== newAsset?.path)
+    // Every photo of its observation (observationPhotoIds): the same IDs in the same order, each at the same file.
+    const oldPhotos = observationPhotoIds(previous).map((id) => baseline!.assets.find((asset) => asset.id === id)?.path);
+    const newPhotos = observationPhotoIds(updated).map((id) => bundle.assets.find((asset) => asset.id === id)?.path);
+    if (!isDeepStrictEqual(observationPhotoIds(updated), observationPhotoIds(previous)) || !isDeepStrictEqual(newPhotos, oldPhotos))
       throw new Error(`観察資料のある ${previous.id} の画像が変わっています。先に観察資料を見直してください。`);
   }
   const assetRefs = new Set(Object.values(bundle.backgrounds).map((bg) => bg.imageAssetId).filter((id): id is string => !!id));
-  for (const landmark of bundle.landmarks) assetRefs.add(landmark.imageAssetId);
+  for (const landmark of bundle.landmarks) for (const id of observationPhotoIds(landmark)) assetRefs.add(id);
   if (bundle.assets.some((asset) => !assetRefs.has(asset.id)) || bundle.assets.length !== assetRefs.size) throw new Error("assets は、この都市の背景と観光地が使う画像とちょうど同じにします（足りないか余分な画像があります）。");
   const destinationCatalog = parseCatalog(sources, dateDestinationsSchema, destinationsKind);
   const destinationItems = sources.catalogs[destinationsKind]?.provenance.items.destinations ?? [];
@@ -162,7 +163,7 @@ export function mergeCityCatalogs(sources: ContentSources, bundle: CityBundle, b
   Object.assign(presentation.backgrounds, bundle.backgrounds);
   for (const [id, value] of Object.entries(bundle.backgrounds)) if (!foreignBackgrounds.has(id)) own.presentation.data.backgrounds[id] = value;
   const otherAssetIds = new Set(Object.entries(presentation.backgrounds).filter(([id]) => !refs.has(id) || otherBackgrounds.has(id)).map(([, bg]) => bg.imageAssetId).filter((id): id is string => !!id));
-  for (const landmark of tourism.landmarks) if (landmark.cityId !== cityId) otherAssetIds.add(landmark.imageAssetId);
+  for (const landmark of tourism.landmarks) if (landmark.cityId !== cityId) for (const id of observationPhotoIds(landmark)) otherAssetIds.add(id);
   const foreignAssets = tourism.assets.filter((_, index) => fromOtherLayer(own.tourism, tourismItems.assets?.[index]));
   for (const asset of foreignAssets) otherAssetIds.add(asset.id);
   for (const asset of bundle.assets) {

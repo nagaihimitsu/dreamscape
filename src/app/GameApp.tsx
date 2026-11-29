@@ -885,7 +885,7 @@ export function GameApp({
       {confirmAgain && game && <AgainDialog game={game} journeyId={journeyId} memory={confirmAgain}
         difficulty={againDifficulty} onDifficulty={setAgainDifficulty} onCancel={() => setConfirmAgain(null)} onBegin={beginAgain} />}
 
-      {screenCreditsOpen && <ScreenCredits scenePhoto={scene.scenePhoto} photos={creditPhotos} factSources={scene.explanationSources} answer={scene.screenAnswer}
+      {screenCreditsOpen && <ScreenCredits scenePhoto={scene.scenePhoto} photos={[...creditPhotos, ...scene.screenPhotos]} factSources={scene.explanationSources} answer={scene.screenAnswer}
         clues={scene.screenClues} onAllCredits={() => setCreditsOpen(true)}
         onClose={() => setScreenCreditsOpen(false)} />}
       {note.tab && game && note.pages.length > 0 && <NoteDialog pages={note.pages} tab={note.tab} onTab={note.openPage}

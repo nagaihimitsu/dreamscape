@@ -16,6 +16,20 @@
       "checkedAt": "2026-11-06"
     },
     {
+      "id": "smp_img_mihon_clock_tower_face",
+      "path": "assets/tourism/sample_trip/mihon_clock_tower_face.png",
+      "width": 240,
+      "height": 160,
+      "altJa": "見本の時計塔の文字盤と、その横の小窓から見える歯車を近くで描いた簡単な絵。歯車の歯が一つ欠けている。",
+      "isPlaceholder": false,
+      "sourceUrl": "https://example.com/dreamscape-sample",
+      "licenseName": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "creditJa": "Dreamscape 見本の旅のための自作画像（架空の街）",
+      "modificationJa": "見本用に図形だけで描いたPNG。写真や実在の建物はもとにしていない。",
+      "checkedAt": "2026-11-06"
+    },
+    {
       "id": "smp_img_mihon_market",
       "path": "assets/tourism/sample_trip/mihon_market.png",
       "width": 240,
@@ -66,10 +80,14 @@
       "nameEn": "Mihon Clock Tower",
       "descriptionJa": "針が三時で止まったままの、見本用の架空の時計塔。",
       "imageAssetId": "smp_img_mihon_clock_tower",
+      "observationImageAssetIds": [
+        "smp_img_mihon_clock_tower_face"
+      ],
       "guideStoryId": "places/smp_mihon_clock_tower.smp_mihon_clock_tower_guide",
       "battleId": "smp_mihon_main_clock_tower_battle",
       "clueIds": [
-        "smp_obs_mihon_clock_tower_hands"
+        "smp_obs_mihon_clock_tower_hands",
+        "smp_obs_mihon_clock_tower_gear"
       ]
     },
     {
@@ -144,6 +162,32 @@
           "checkedAt": "2026-11-06",
           "claimType": "legend",
           "claimJa": "見本用の架空の言い伝え：時計塔の針は昔から三時で止まっている。"
+        }
+      ]
+    },
+    {
+      "id": "smp_obs_mihon_clock_tower_gear",
+      "landmarkId": "mihon_clock_tower",
+      "kind": "hotspot",
+      "imageAssetId": "smp_img_mihon_clock_tower_face",
+      "titleJa": "歯の欠けた歯車",
+      "descriptionJa": "文字盤の横の小窓から見える歯車は、歯が一つ欠けている。針が三時で止まったのは、この歯のせいだという人もいる。",
+      "factId": "smp_fact_mihon_clock_tower_gear",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.62,
+        "y": 0.25,
+        "width": 0.18,
+        "height": 0.38
+      },
+      "sources": [
+        {
+          "publisher": "Dreamscape 見本の旅（架空）",
+          "title": "見本の街の設定（架空）",
+          "url": "https://example.com/dreamscape-sample",
+          "checkedAt": "2026-11-06",
+          "claimType": "legend",
+          "claimJa": "見本用の架空の言い伝え：時計塔の歯車は歯が一つ欠けていて、針が三時で止まったのはそのためだという人もいる。"
         }
       ]
     },
