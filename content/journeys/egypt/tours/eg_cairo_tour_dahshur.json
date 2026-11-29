@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "id": "eg_cairo_tour_dahshur",
+  "cityId": "cairo",
+  "titleJa": "メンフィスとダハシュールの日帰りツアー",
+  "summaryJa": "車で南へ、古い都メンフィスの跡と、ダハシュールの屈折ピラミッドへ。入場券つきで、昼過ぎに宿へ戻ります。案内がつくかは、買い方で変わります。",
+  "steps": [
+    {
+      "id": "out",
+      "kind": "leg",
+      "labelJa": "車でメンフィスへ",
+      "toPlaceId": "cairo_memphis",
+      "minutes": 60,
+      "vehicle": {
+        "kind": "car",
+        "movingJa": "ツアーの車で移動中"
+      },
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Memphis, Egypt",
+          "url": "https://en.wikipedia.org/wiki/Memphis,_Egypt",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "メンフィスはカイロの南約20km、ナイルの西の岸にある。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Memphis (Egypt)",
+          "url": "https://en.wikivoyage.org/wiki/Memphis_(Egypt)",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "旅行案内（誰でも書けるウィキ）では、メンフィスの野外博物館はミト・ラヒーナの村にあり、今のカイロの南約24km。いちばん楽な行き方は車を一日借りることで、サッカラと組み合わせるとよい。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "ツアーの区間の時間（ゲーム用の推定）",
+          "url": "https://routing.openstreetmap.de/routed-car/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "片道60分はゲーム用の推定。宿の仮の点からメンフィスまでの道路の距離は約28.0km（FOSSGIS の OSRM、車の計算、2026-11-29）。カイロのタクシーの時間の決まり（最初の10kmは時速20km、その先は時速40km。交通の調査 B5）で約57分になり、車を探す時間は要らないので、5分単位に切り上げた。"
+        }
+      ]
+    },
+    {
+      "id": "memphis",
+      "kind": "event",
+      "eventId": "eg_cairo_tour_memphis_visit",
+      "labelJa": "メンフィスの野外博物館"
+    },
+    {
+      "id": "to_dahshur",
+      "kind": "leg",
+      "labelJa": "車でダハシュールへ",
+      "toPlaceId": "cairo_dahshur",
+      "minutes": 30,
+      "vehicle": {
+        "kind": "car",
+        "movingJa": "ツアーの車で移動中"
+      },
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Dahshur",
+          "url": "https://en.wikivoyage.org/wiki/Dahshur",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "旅行案内（誰でも書けるウィキ）では、ダハシュールはサッカラの南約10km、カイロの南約35km。カイロからは、サッカラやメンフィスと一緒に車を借りて回るのがいちばんよい。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "ツアーの区間の時間（ゲーム用の推定）",
+          "url": "https://routing.openstreetmap.de/routed-car/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "30分はゲーム用の推定。メンフィスから屈折ピラミッドまでの道路の距離は約11.6km、渋滞のない計算の時間は約24分（FOSSGIS の OSRM、車の計算、2026-11-29）。村の中の道と入口の検問を見込んで、5分単位に切り上げた。"
+        }
+      ]
+    },
+    {
+      "id": "dahshur",
+      "kind": "event",
+      "eventId": "eg_cairo_tour_dahshur_visit",
+      "labelJa": "屈折ピラミッドと赤いピラミッド"
+    },
+    {
+      "id": "back",
+      "kind": "leg",
+      "labelJa": "車で宿へ",
+      "toPlaceId": "cairo_hotel",
+      "minutes": 80,
+      "vehicle": {
+        "kind": "car",
+        "movingJa": "ツアーの車で移動中"
+      },
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Dahshur",
+          "url": "https://en.wikivoyage.org/wiki/Dahshur",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "旅行案内（誰でも書けるウィキ）では、ダハシュールはカイロの南約35km。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "ツアーの区間の時間（ゲーム用の推定）",
+          "url": "https://routing.openstreetmap.de/routed-car/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "80分はゲーム用の推定。屈折ピラミッドから宿の仮の点までの道路の距離は約42.7km（FOSSGIS の OSRM、車の計算、2026-11-29）。カイロのタクシーの時間の決まり（最初の10kmは時速20km、その先は時速40km。交通の調査 B5）で約79分になり、5分単位に切り上げた。"
+        }
+      ]
+    }
+  ],
+  "offers": [
+    {
+      "id": "hotel_desk",
+      "channel": "desk",
+      "sellerJa": "宿の受付",
+      "summaryJa": "受付の紹介。運転手兼ガイドのターレクが、行く先々で案内します。車は二人だけです。",
+      "placeIds": [
+        "cairo_hotel"
+      ],
+      "price": 4000,
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Dahshur",
+          "url": "https://en.wikivoyage.org/wiki/Dahshur",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "旅行案内（誰でも書けるウィキ。2026年の値）では、カイロから車を借りてサッカラ・メンフィスと回るダハシュールの貸し切りの半日ツアーは、入場料と昼の食事込みで約 LE4000。カイロやギザの宿や旅行会社が、ガイドつきのツアーを売っている。"
+        },
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "Dahshur",
+          "url": "https://egymonuments.gov.eg/en/archaeological-sites/dahshur",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ダハシュールの外国人大人の券は EGP 200。毎日 08:00〜17:00。"
+        },
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.com）",
+          "title": "Mit Rahina（e-Ticketing）",
+          "url": "https://egymonuments.com",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ミト・ラヒーナ（メンフィス）の外国人大人の券は EGP 200（都市データの担当が確かめた値。travel/cairo.json の cairo_memphis と同じ出典）。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "宿の受付で頼む案内つきの日帰りツアーの料金（ゲーム用の値）",
+          "url": "https://en.wikivoyage.org/wiki/Dahshur",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "2人分 EGP 4,000 はゲームの値。上の貸し切りの半日ツアーの目安（入場料と食事込みで約 LE4000）に合わせた。2人分の入場料はメンフィス 400・ダハシュール 400 の EGP 800。食事はつかないが、運転手が案内もする分と、宿の取り分を見込んだ。"
+        }
+      ]
+    },
+    {
+      "id": "web",
+      "channel": "web",
+      "sellerJa": "ツアー予約サイト",
+      "summaryJa": "車と運転手だけ。案内はつかず、英語の説明カードが渡されます。",
+      "price": 3600,
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "旅行案内（誰でも書けるウィキ。その欄の更新は2026-04-24）では、Uber の運転手を時間で借りると「Not much more than EGP 600–800 per hour as of 2026」。"
+        },
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "Dahshur",
+          "url": "https://egymonuments.gov.eg/en/archaeological-sites/dahshur",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ダハシュールの外国人大人の券は EGP 200。毎日 08:00〜17:00。"
+        },
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.com）",
+          "title": "Mit Rahina（e-Ticketing）",
+          "url": "https://egymonuments.com",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ミト・ラヒーナ（メンフィス）の外国人大人の券は EGP 200（都市データの担当が確かめた値。travel/cairo.json の cairo_memphis と同じ出典）。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "予約サイトで買う車と運転手だけの日帰りツアーの料金（ゲーム用の値）",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "2人分 EGP 3,600 はゲームの値。運転手を時間で借りる目安（1時間 EGP 600〜800）の安い方で、行程の約5時間分が EGP 3,000。それに2人分の入場料 EGP 800 を足した EGP 3,800 から、予約サイトの割引を見込んで少し安くし、案内のつく宿の受付（EGP 4,000）より安くした。"
+        }
+      ]
+    }
+  ]
+}
