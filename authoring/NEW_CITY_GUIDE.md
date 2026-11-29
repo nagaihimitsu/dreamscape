@@ -40,7 +40,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 - 前の都市の `cities/<前の都市ID>.json` の `nextCityId` に新しい都市を書きます。書けるのは `manifest.json` で次の順にある都市だけです。新しい都市が制作中（`productionStatus: "prototype"`）でも書けます。次の都市が公開されるまで、遊ぶ人は前の都市にとどまります（[FUTURE_CITIES](FUTURE_CITIES.md)）。
 - 旅行編の設定は全都市に効きます。次の点に気をつけます。
   - 乗り物：`transportModes` は旅行編ごとに徒歩のほかに2つまでです。新しい都市はその中から使います。インド編ならオートリキシャ（`auto_rickshaw`）と地下鉄（`metro`）です。3つ目を足すと止まります。都市ごとに乗り物を変える仕組みはまだありません。
-  - 件数：`cityPlan` の `mainTourismCount`（本筋の観光の数）と `dateCount`（行き先のある通常デートの数）は、どの都市にも同じ数を求めます。違うと `journey:readiness` が `event_count_mismatch` を出し、`journey:release` が止まります。インド編は本筋4件・デート6件です。`lodgingCost` も全都市で同じです（違うと止まる）。
+  - 件数：`cityPlan` の `mainTourismCount`（本筋の観光の数。フィナーレと観光地の推理クイズは数えない）と `dateCount`（行き先のある通常デートの数）は、都市ごとの数を書かない都市の数です。都市ごとに変えるときは、`manifest.json` の `cities` のその都市の行に `mainTourismCount`・`dateCount` を書きます（片方だけでもよい。2026-11-29のユーザー判断。例：`{ "id": "luxor", "nameJa": "ルクソール", "mainTourismCount": 2, "dateCount": 2 }`）。地図の出来事の数がその都市の数と違うと、`journey:readiness` が `event_count_mismatch` を出し、`journey:release` が止まります。インド編はどの都市も本筋4件・デート6件です。`lodgingCost` は全都市で同じです（違うと止まる）。
   - 予算：`initialBudget` は旅全体の残高です。都市が増えると、いちばん安く回るのに要る額も増えます。インド編は `tests/journeys/golden_triangle/budget.test.ts` が全都市の合計を確かめるので、予算を見直します（手順21）。
   - 都市の移り方：インド編は `cityTransition: "manual"` です（2026-11-29のユーザー判断）。都市をクリアしてエピローグを読み終えると、街歩きに「…へ出発」が出て、遊ぶ人が押したときに次の都市へ移ります。エピローグを読んだ後も、その都市で残りのデートや観光を続けられます。
   - オープニングムービーとタイトルの絵は旅行編に1つだけです。新しい都市には作りません。代わりに都市の到着（ロゴと到着の会話）を作ります。
@@ -83,7 +83,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 | 和訳・単語の意味 | `<旅行編>/learning/translations.json`・`word-meanings.json` | 最小 |
 | 名前で話す人 | `<旅行編>/progression/story.json` の `people` | 名前で話す人がいれば最小 |
 | 会話（Ink） | `<旅行編>/stories/places/<頭>_<場所>.ink` | 対決とエピローグは最小。案内・到着・差し込みは仕上げ |
-| デート・行き先・思い出 | `romance/date_catalog.json`・`date_destinations.json`、`presentation.json` の `memories` | 数は `cityPlan.dateCount` |
+| デート・行き先・思い出 | `romance/date_catalog.json`・`date_destinations.json`、`presentation.json` の `memories` | 数は都市の `dateCount`（なければ `cityPlan.dateCount`） |
 | 推理クイズB・C | `battles/catalog.json`、`progression/journey.json` の `storyBattles` | 仕上げ（物語に合うときだけ） |
 | 道中交流・差し込みの場面の出典 | 場所のファイルの knot、`<旅行編>/scenes/catalog.json` | 仕上げ |
 | 品物 | `<旅行編>/encounters/catalog.json` の `items` | 仕上げ |
@@ -153,10 +153,10 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 
 | 役目 | 数の目安 | 決まり |
 | --- | --- | --- |
-| 本筋の観光（通常のクイズ3問） | `cityPlan.mainTourismCount`（インド編4） | 実在する著名な観光地を主舞台にする |
+| 本筋の観光（通常のクイズ3問） | 都市の `mainTourismCount`、なければ `cityPlan.mainTourismCount`（インド編4） | 実在する著名な観光地を主舞台にする |
 | 推理クイズB（矛盾追及）・C（証拠連結） | 物語に合うときだけ（稀） | 置き場所は制作者が決める（実在の観光地の訪問のほか、駅など場面の時点 `# at:` の中でもよい）。BとCは互いに主舞台を重ねない（『最後の晩餐』とも重ねない）。その場所・事件固有の資料で推理する |
 | 都市フィナーレ（5問） | 1 | 実在する著名な観光地を主舞台にする。複数の観光地の知識や出会いを回収する |
-| デートの行き先 | `cityPlan.dateCount`（インド編6）＋告白などの特別なデート | 名所を明示し、その場所ならではの体験にする。本筋の観光地と同じ場所でもよい（データは別） |
+| デートの行き先 | 都市の `dateCount`、なければ `cityPlan.dateCount`（インド編6）＋告白などの特別なデート | 名所を明示し、その場所ならではの体験にする。本筋の観光地と同じ場所でもよい（データは別） |
 | 道中交流・差し込みの場面 | 自由 | 名所を明示し、その場所ならではの体験にする |
 | 宿 | 1 | 架空の宿でよい（画面では「滞在先のホテル」と出る） |
 
@@ -633,7 +633,6 @@ Git の履歴（`git log origin/main`）から、ゴールデントライアン�
 作業の途中で困りやすい所です。今は手作業で補います。
 
 - 都市ごとに乗り物を変える仕組み：乗り物は旅行編で徒歩のほかに2つまで。今の2つと違う乗り物が名物の都市は、同じ旅行編に足せない。演出の絵（`kind`）に船などはない。
-- 都市ごとに件数を変える仕組み：`cityPlan` の本筋とデートの数は全都市で同じ。
 - 観察のない都市の `journey:scaffold`：本筋の観光地ごとに観察ポイントが要る。観察を入れない都市は、見本の編から手で写す。
 - 推理クイズB・Cの雛形を作るツール：`journey:scaffold` は作らない。見本の編（朝市・図書室）やミラノ編から手で写す。
 - 予算のテストの共通版：いちばん安く回れば本筋を最後まで遊べることを確かめるテストは、旅行編ごとに書く（インド編の `budget.test.ts`）。共通のテストはない。
@@ -647,7 +646,7 @@ Git の履歴（`git log origin/main`）から、ゴールデントライアン�
 ### 企画
 
 - [ ] 都市ID・日本語名・旅の順・テーマ・接頭辞を決めた（見本の名前を使っていない）
-- [ ] 場合A：乗り物は旅行編の宣言の中から選んだ。`cityPlan` の件数を守れる
+- [ ] 場合A：乗り物は旅行編の宣言の中から選んだ。その都市の件数（`cities` の行か `cityPlan`）を決め、守れる
 - [ ] 本筋・フィナーレは実在する著名な観光地。推理クイズの置き場所は物語に合い、BとCは主舞台が重ならない
 - [ ] デート・道中交流は名所を明示し、その場所ならではの体験にした
 - [ ] 宿・営業時間・休みの曜日・入場料（2人分）を調べた

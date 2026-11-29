@@ -3,6 +3,7 @@ import { contentId as id } from "./content-id";
 import { transportModeSchema } from "./transport-schemas";
 
 const text = z.string().trim().min(1);
+const plannedCount = z.number().int().nonnegative();
 /**
  * Kept as written, not trimmed: a symbol of letters ends with the one space that keeps
  * its number apart (「soʻm 」 → 「soʻm 4,000,000」, formatMoney); a sign has none (「₹」).
@@ -30,7 +31,9 @@ export const journeyCatalogSchema = z.object({
     id,
     nameJa: text,
     status: z.enum(["available", "preparing"]),
-    cities: z.array(z.object({ id, nameJa: text }).strict()).min(1),
+    // A city may set its own planned counts (2026-11-29 user decision): they replace cityPlan's for that city.
+    cities: z.array(z.object({ id, nameJa: text, mainTourismCount: plannedCount.optional(),
+      dateCount: plannedCount.optional() }).strict()).min(1),
     currency: z.object({ code: z.string().regex(/^[A-Z]{3}$/), symbol: currencySymbol,
       unitJa: text, unit: z.literal("whole") }).strict(),
     // An omitted value uses the starting city's existing setting. Null means
@@ -49,8 +52,8 @@ export const journeyCatalogSchema = z.object({
     // Editorial game targets, not completed events or real-world prices.
     cityPlan: z.object({
       lodgingCost: z.number().int().nonnegative(),
-      mainTourismCount: z.number().int().nonnegative(),
-      dateCount: z.number().int().nonnegative(),
+      mainTourismCount: plannedCount,
+      dateCount: plannedCount,
     }).strict().optional(),
     // The levels of money as this journey sets them (the level names are ECONOMY_LEVELS in schemas.ts).
     economyLevels: z.object({ relaxed: economyLevelSetting.optional(), standard: economyLevelSetting.optional(),
@@ -151,4 +154,15 @@ export type OpeningMovieCredit = NonNullable<OpeningMovie["credits"]>[number];
  */
 export function journeyFilesShip(journey: Pick<Journey, "status">): boolean {
   return journey.status === "available";
+}
+
+/**
+ * A city's planned main tourism and normal dates: its own counts in the manifest's `cities`,
+ * else the journey's cityPlan (null: the journey has no plan).
+ */
+export function plannedCityCounts(journey: Pick<Journey, "cityPlan" | "cities">, cityId: string): { mainTourismCount: number; dateCount: number } | null {
+  if (!journey.cityPlan) return null;
+  const city = journey.cities.find((entry) => entry.id === cityId);
+  return { mainTourismCount: city?.mainTourismCount ?? journey.cityPlan.mainTourismCount,
+    dateCount: city?.dateCount ?? journey.cityPlan.dateCount };
 }

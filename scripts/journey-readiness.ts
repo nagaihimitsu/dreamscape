@@ -4,7 +4,7 @@ import { z } from "zod";
 import { citySchema, battleCatalogSchema, dateCatalogSchema, presentationSchema, quizSchema } from "../src/content/schemas";
 import { dateDestinationsSchema } from "../src/content/date-destinations";
 import { journeySchema } from "../src/content/journey-schemas";
-import type { Journey } from "../src/content/journey-catalog";
+import { plannedCityCounts, type Journey } from "../src/content/journey-catalog";
 import { hasObservation, tourismCatalogSchema } from "../src/content/tourism-schemas";
 import { travelCatalogSchema, travelSettingsSchema } from "../src/content/travel-schemas";
 import { learningCatalogSchema, questionSource } from "../src/content/learning-schema";
@@ -129,11 +129,12 @@ export function inspectJourneyReadiness(input: JourneyReadinessInput): JourneyRe
       return !!date && date.kind !== "normal" && !date.destinationId;
     };
     for (const category of ["main", "date"] as const) {
-      const expected = category === "main" ? trip.cityPlan!.mainTourismCount : trip.cityPlan!.dateCount;
+      const planned = plannedCityCounts(trip, cityId)!;
+      const expected = category === "main" ? planned.mainTourismCount : planned.dateCount;
       const actual = category === "main" ? mainEvents.length
         : travel.events.filter((event) => event.category === "date" && !specialDate(event.id)).length;
       if (actual !== expected)
-        problem(cityIssues, "event_count_mismatch", `${cityId} の ${category} は${expected}件必要です。`);
+        problem(cityIssues, "event_count_mismatch", `${cityId} の ${category} は${expected}件必要です（今は${actual}件。数は manifest.json の cityPlan か、cities のその都市の行の mainTourismCount・dateCount で決めます）。`);
     }
     const events = travel.events.map((event): JourneyEventReadiness => {
       const eventIssues: JourneyReadinessIssue[] = [];

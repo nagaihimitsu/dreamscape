@@ -41,6 +41,16 @@
           "nameJa": {
             "type": "string",
             "minLength": 1
+          },
+          "mainTourismCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "dateCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
           }
         },
         "required": [
