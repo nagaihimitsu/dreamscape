@@ -28,9 +28,17 @@ export function FitText({ text, className, minScale = 0.8, maxLines = 2 }: { tex
       const range = document.createRange();
       range.selectNodeContents(words);
       if (typeof range.getClientRects !== "function") return;
+      // Each scale is laid out once (a layout of the page each time); the heading's own size (1) is the words without a
+      // scale of their own, as they are after the removal above, so it needs no change of style before it is measured.
+      const measured = new Map<number, number>();
       const linesAt = (scale: number) => {
-        words.style.setProperty("--fit-scale", String(scale));
-        return countLines(Array.from(range.getClientRects()));
+        const known = measured.get(scale);
+        if (known !== undefined) return known;
+        if (scale === 1) words.style.removeProperty("--fit-scale");
+        else words.style.setProperty("--fit-scale", String(scale));
+        const count = countLines(Array.from(range.getClientRects()));
+        measured.set(scale, count);
+        return count;
       };
       if (linesAt(1) === 0) {
         words.style.removeProperty("--fit-scale");

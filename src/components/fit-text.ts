@@ -23,6 +23,9 @@ export function fitScale(basePx: number, linesAt: (scale: number) => number, { m
     measured.set(index, counted);
     return counted;
   };
+  // Whole on one line at the heading's own size: that is the answer (2026-11-29: measured first, so a name that fits,
+  // most of them, is laid out once rather than at the smallest size and along a search back to its own).
+  if (lines(0) <= 1) return 1;
   const last = scales.length - 1;
   for (let allowed = 1; allowed <= maxLines; allowed += 1) {
     if (lines(last) > allowed) continue;
