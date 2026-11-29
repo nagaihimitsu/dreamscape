@@ -2,124 +2,492 @@
   "schemaVersion": 1,
   "id": "eg_cairo_main_khan_el_khalili_quiz",
   "landmarkId": "cairo_khan_el_khalili",
-  "englishLevel": "A2",
+  "englishLevel": "B1",
   "questions": [
     {
-      "id": "eg_cairo_khan_el_khalili_q1",
-      "questionEn": "Which country are we in now?",
+      "id": "eg_cairo_khan_tombs_below",
+      "questionEn": "The perfume seller grins. 'Do you know what is under this market?' Before the market was built, what was here?",
       "options": [
         {
           "id": "A",
-          "textEn": "Egypt."
+          "textEn": "The tombs of the Fatimid caliphs, the old rulers of Cairo."
         },
         {
           "id": "B",
-          "textEn": "India."
+          "textEn": "A Roman fort, built long ago to guard the river crossing."
         },
         {
           "id": "C",
-          "textEn": "Italy."
+          "textEn": "A large lake where the sultans kept their royal boats."
         }
       ],
       "correctOptionId": "A",
       "vocabularyJa": [
         {
-          "word": "country",
-          "meaning": "国"
+          "word": "perfume seller",
+          "meaning": "香油売り"
+        },
+        {
+          "word": "grins",
+          "meaning": "にやりと笑う"
+        },
+        {
+          "word": "tombs",
+          "meaning": "墓"
+        },
+        {
+          "word": "Fatimid",
+          "meaning": "ファーティマ朝の"
+        },
+        {
+          "word": "caliphs",
+          "meaning": "カリフたち"
+        },
+        {
+          "word": "rulers",
+          "meaning": "支配者"
+        },
+        {
+          "word": "fort",
+          "meaning": "砦"
+        },
+        {
+          "word": "river crossing",
+          "meaning": "川の渡り場"
+        },
+        {
+          "word": "sultans",
+          "meaning": "スルタンたち（君主）"
         }
       ],
-      "hintJa": "（仮）クイズの担当が書き直す仮の問い。",
-      "correctExplanationJa": "（仮）正解は「エジプト。」。",
-      "incorrectExplanationJa": "（仮）正解は「エジプト。」。",
+      "hintJa": "市場の名は、ここに隊商宿を建てた人の名から来ている。その人は、建てる前に何を壊した？",
+      "correctExplanationJa": "1380年代、マムルークの厩舎長ジャハルカス・アル＝ハリーリが、ファーティマ朝のカリフたちの霊廟を壊して隊商宿を建てました。市場の名はこの人から来ています。カリフ一族の骨は町の東のごみの丘へ捨てられた、とも伝えられます。いま値切り合う市場の下は、王たちの墓の跡です。",
+      "incorrectExplanationJa": "ここにあったのは砦や湖ではなく、ファーティマ朝のカリフたちの墓所でした。ハリーリはそれを壊して隊商宿を建て、骨を町の東のごみの丘へ捨てた、とも伝えられます。",
       "sources": [
         {
-          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
-          "title": "Discover Egypt's Monuments",
-          "url": "https://egymonuments.gov.eg",
+          "publisher": "Wikipedia",
+          "title": "Khan el-Khalili",
+          "url": "https://en.wikipedia.org/wiki/Khan_el-Khalili",
           "checkedAt": "2026-11-29",
           "claimType": "documented_fact",
-          "claimJa": "エジプト観光・考古省の遺跡案内。ギザ・サッカラ・カイロ・ルクソールの遺跡を、エジプトの遺跡として載せる。"
+          "claimJa": "バルクークの最初の治世（1382–1389）に、厩舎長ジャハルカス・アル＝ハリーリがファーティマ朝の霊廟（Turbat az-Za'faraan）を壊して隊商宿を建てた。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Khan el-Khalili",
+          "url": "https://en.wikipedia.org/wiki/Khan_el-Khalili",
+          "checkedAt": "2026-11-29",
+          "claimType": "legend",
+          "claimJa": "「Al-Khalili reportedly disposed of the bones of the Fatimid royal family by throwing them into the rubbish hills east of the city.」（reportedly とある伝え）"
         }
       ],
-      "difficulty": "easy"
+      "difficulty": "medium",
+      "levels": {
+        "A2": {
+          "questionEn": "The perfume seller smiles. 'What is under this market?' What was here before the market?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "The tombs of Cairo's old Fatimid rulers."
+            },
+            {
+              "id": "B",
+              "textEn": "An old Roman fort that watched the river."
+            },
+            {
+              "id": "C",
+              "textEn": "A big lake for the sultans' own boats."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "perfume seller",
+              "meaning": "香油売り"
+            },
+            {
+              "word": "tombs",
+              "meaning": "墓"
+            },
+            {
+              "word": "Fatimid",
+              "meaning": "ファーティマ朝の"
+            },
+            {
+              "word": "rulers",
+              "meaning": "支配者"
+            },
+            {
+              "word": "fort",
+              "meaning": "砦"
+            },
+            {
+              "word": "sultans",
+              "meaning": "スルタンたち（君主）"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "The perfume merchant grins: 'Any idea what lies beneath this market?' What occupied the site before the market was built?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "The burial place of the Fatimid caliphs."
+            },
+            {
+              "id": "B",
+              "textEn": "A Roman fortress guarding a river crossing."
+            },
+            {
+              "id": "C",
+              "textEn": "A lake where the sultans moored their boats."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "merchant",
+              "meaning": "商人"
+            },
+            {
+              "word": "grins",
+              "meaning": "にやりと笑う"
+            },
+            {
+              "word": "beneath",
+              "meaning": "〜の下に"
+            },
+            {
+              "word": "occupied",
+              "meaning": "占めていた"
+            },
+            {
+              "word": "burial place",
+              "meaning": "墓所"
+            },
+            {
+              "word": "Fatimid",
+              "meaning": "ファーティマ朝の"
+            },
+            {
+              "word": "caliphs",
+              "meaning": "カリフたち"
+            },
+            {
+              "word": "fortress",
+              "meaning": "要塞"
+            },
+            {
+              "word": "moored",
+              "meaning": "係留した"
+            }
+          ]
+        }
+      }
     },
     {
-      "id": "eg_cairo_khan_el_khalili_q2",
-      "questionEn": "Which river runs through this city?",
+      "id": "eg_cairo_khan_closed_city",
+      "questionEn": "'A thousand years ago, could you have bargained here?' he asks. In Fatimid times, could ordinary people walk these streets?",
       "options": [
         {
           "id": "A",
-          "textEn": "The Nile."
+          "textEn": "Yes. It was already the busiest market in the city."
         },
         {
           "id": "B",
-          "textEn": "The Thames."
+          "textEn": "Yes, as long as they paid a small fee at the gate."
         },
         {
           "id": "C",
-          "textEn": "The Seine."
+          "textEn": "No. It was a palace city, closed to ordinary people."
         }
       ],
-      "correctOptionId": "A",
+      "correctOptionId": "C",
       "vocabularyJa": [
         {
-          "word": "river",
-          "meaning": "川"
+          "word": "bargained",
+          "meaning": "値切った"
+        },
+        {
+          "word": "Fatimid",
+          "meaning": "ファーティマ朝の"
+        },
+        {
+          "word": "ordinary",
+          "meaning": "ふつうの"
+        },
+        {
+          "word": "busiest",
+          "meaning": "いちばんにぎやかな"
+        },
+        {
+          "word": "as long as",
+          "meaning": "〜さえすれば"
+        },
+        {
+          "word": "fee",
+          "meaning": "料金"
+        },
+        {
+          "word": "palace",
+          "meaning": "宮殿"
         }
       ],
-      "hintJa": "（仮）クイズの担当が書き直す仮の問い。",
-      "correctExplanationJa": "（仮）正解は「ナイル川。」。",
-      "incorrectExplanationJa": "（仮）正解は「ナイル川。」。",
+      "hintJa": "そのころのカイロは、カリフのための町だった。町が皆に開かれたのは、サラディンの後。",
+      "correctExplanationJa": "ファーティマ朝のカイロ（969年に都として造られた）は、庶民には閉じた「宮殿の町」でした。町が皆に開かれたのは、サラディンがファーティマ朝を終わらせた後のこと。宮殿の跡に店と隊商宿が建ち、商いの中心になりました。",
+      "incorrectExplanationJa": "ファーティマ朝のころのカイロは、庶民には閉じた「宮殿の町」で、ふつうの人は歩けませんでした。皆に開かれ、市場の町になったのは、サラディンの後です。",
       "sources": [
         {
-          "publisher": "Wikivoyage",
-          "title": "Cairo",
-          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "publisher": "Wikipedia",
+          "title": "Khan el-Khalili",
+          "url": "https://en.wikipedia.org/wiki/Khan_el-Khalili",
           "checkedAt": "2026-11-29",
           "claimType": "documented_fact",
-          "claimJa": "カイロではナイル川の帆船（ファルーカ）に、ガーデン・シティの川岸などから乗れる（要約で読んだ）。"
+          "claimJa": "ファーティマ朝のカイロは「a palace-city which was closed to the common people」。サラディンの時代に町が全ての人に開かれ、宮殿の跡が再開発された。"
         }
       ],
-      "difficulty": "easy"
+      "difficulty": "medium",
+      "levels": {
+        "A2": {
+          "questionEn": "'A thousand years ago, could you buy things here?' he asks. Could normal people walk here in Fatimid times?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "Yes. It was already the biggest market in town."
+            },
+            {
+              "id": "B",
+              "textEn": "Yes, if they paid a little money at the gate."
+            },
+            {
+              "id": "C",
+              "textEn": "No. It was a palace city, closed to normal people."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "Fatimid",
+              "meaning": "ファーティマ朝の"
+            },
+            {
+              "word": "normal",
+              "meaning": "ふつうの"
+            },
+            {
+              "word": "palace",
+              "meaning": "宮殿"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "'Could you have haggled here a millennium ago?' he asks. In the Fatimid era, were ordinary people free to walk these streets?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "Yes; it was already the city's busiest marketplace."
+            },
+            {
+              "id": "B",
+              "textEn": "Yes, provided they paid a modest fee at the gate."
+            },
+            {
+              "id": "C",
+              "textEn": "No; it was a palace city barred to the common people."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "haggled",
+              "meaning": "値切った"
+            },
+            {
+              "word": "millennium",
+              "meaning": "千年"
+            },
+            {
+              "word": "Fatimid",
+              "meaning": "ファーティマ朝の"
+            },
+            {
+              "word": "era",
+              "meaning": "時代"
+            },
+            {
+              "word": "provided",
+              "meaning": "〜という条件で"
+            },
+            {
+              "word": "modest",
+              "meaning": "わずかな"
+            },
+            {
+              "word": "fee",
+              "meaning": "料金"
+            },
+            {
+              "word": "barred",
+              "meaning": "締め出された"
+            }
+          ]
+        }
+      }
     },
     {
-      "id": "eg_cairo_khan_el_khalili_q3",
-      "questionEn": "What money do people use here?",
+      "id": "eg_cairo_khan_fishawy_guests",
+      "questionEn": "'Tired? Go to that old café,' he says. 'It has been open since 1797.' Who has sat at its tables over the years?",
       "options": [
         {
           "id": "A",
-          "textEn": "The Egyptian pound."
+          "textEn": "Only kings and their guests, until it opened to all in 1990."
         },
         {
           "id": "B",
-          "textEn": "The euro."
+          "textEn": "Writers and thinkers, such as Nobel winner Naguib Mahfouz."
         },
         {
           "id": "C",
-          "textEn": "The yen."
+          "textEn": "Mostly sailors, because it once stood on the bank of the Nile."
         }
       ],
-      "correctOptionId": "A",
+      "correctOptionId": "B",
       "vocabularyJa": [
         {
-          "word": "pound",
-          "meaning": "ポンド（お金の単位）"
+          "word": "café",
+          "meaning": "カフェ"
+        },
+        {
+          "word": "guests",
+          "meaning": "客"
+        },
+        {
+          "word": "thinkers",
+          "meaning": "思想家、知識人"
+        },
+        {
+          "word": "Naguib Mahfouz",
+          "meaning": "ナギーブ・マフフーズ（エジプトの作家）"
+        },
+        {
+          "word": "sailors",
+          "meaning": "船乗り"
+        },
+        {
+          "word": "bank",
+          "meaning": "岸"
+        },
+        {
+          "word": "Nobel winner",
+          "meaning": "ノーベル賞の受賞者"
         }
       ],
-      "hintJa": "（仮）クイズの担当が書き直す仮の問い。",
-      "correctExplanationJa": "（仮）正解は「エジプト・ポンド。」。",
-      "incorrectExplanationJa": "（仮）正解は「エジプト・ポンド。」。",
+      "hintJa": "同じ一家が七代続けてきた店。20世紀には、ノーベル賞を取る人たちも座った。",
+      "correctExplanationJa": "エル・フィシャウィ・カフェは1797年に開き、少なくとも七代、同じ一家が営んできました。20世紀には作家や学者が集まり、ノーベル文学賞のナギーブ・マフフーズや、ノーベル化学賞のアフメド・ズウェイルも客でした。いまも24時間、毎日開いているそうです。",
+      "incorrectExplanationJa": "このカフェに集まったのは、王族や船乗りではなく、作家や学者たちでした。ノーベル文学賞のナギーブ・マフフーズや、ノーベル化学賞のアフメド・ズウェイルも客だったと伝えられます。",
       "sources": [
         {
-          "publisher": "Egyptian Streets",
-          "title": "Egypt Raises Train and Metro Ticket Prices Starting Today（2026-03-27）",
-          "url": "https://egyptianstreets.com/2026/03/27/egypt-raises-train-and-metro-ticket-prices-starting-today/",
+          "publisher": "Wikipedia",
+          "title": "El-Fishawy Café",
+          "url": "https://en.wikipedia.org/wiki/El-Fishawy_Caf%C3%A9",
           "checkedAt": "2026-11-29",
           "claimType": "documented_fact",
-          "claimJa": "2026-03-27 から、カイロの地下鉄は9駅まで EGP 10、16駅まで EGP 12、23駅まで EGP 15、39駅まで EGP 20（1人1回）（要約で読んだ）。"
+          "claimJa": "1797年開店。初代の名。少なくとも七代同じ一家。マフフーズとズウェイルら作家・知識人が集った。24時間・毎日営業。"
         }
       ],
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "levels": {
+        "A2": {
+          "questionEn": "'Tired? Go to that old café,' he says. 'It opened in 1797.' Who sat there over the years?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "Only kings and their friends, until the year 1990."
+            },
+            {
+              "id": "B",
+              "textEn": "Writers and thinkers, like the writer Naguib Mahfouz."
+            },
+            {
+              "id": "C",
+              "textEn": "Mostly sailors, because it was by the river Nile."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "café",
+              "meaning": "カフェ"
+            },
+            {
+              "word": "thinkers",
+              "meaning": "思想家、知識人"
+            },
+            {
+              "word": "Naguib Mahfouz",
+              "meaning": "ナギーブ・マフフーズ（エジプトの作家）"
+            },
+            {
+              "word": "sailors",
+              "meaning": "船乗り"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "'Weary? Try that old café,' he says. 'It has served customers since 1797.' Who has frequented it over the years?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "Royalty and their guests alone, until it admitted the public in 1990."
+            },
+            {
+              "id": "B",
+              "textEn": "Writers and intellectuals, Nobel laureate Naguib Mahfouz among them."
+            },
+            {
+              "id": "C",
+              "textEn": "Chiefly boatmen, since it once stood on the Nile bank."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "weary",
+              "meaning": "疲れた"
+            },
+            {
+              "word": "café",
+              "meaning": "カフェ"
+            },
+            {
+              "word": "frequented",
+              "meaning": "よく通った"
+            },
+            {
+              "word": "royalty",
+              "meaning": "王族"
+            },
+            {
+              "word": "admitted",
+              "meaning": "入れた"
+            },
+            {
+              "word": "intellectuals",
+              "meaning": "知識人"
+            },
+            {
+              "word": "laureate",
+              "meaning": "受賞者"
+            },
+            {
+              "word": "Naguib Mahfouz",
+              "meaning": "ナギーブ・マフフーズ（エジプトの作家）"
+            },
+            {
+              "word": "chiefly",
+              "meaning": "主に"
+            },
+            {
+              "word": "boatmen",
+              "meaning": "船頭"
+            }
+          ]
+        }
+      }
     }
   ]
 }

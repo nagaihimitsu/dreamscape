@@ -4,202 +4,890 @@
   "landmarkId": null,
   "scope": "city_finale",
   "cityId": "cairo",
-  "englishLevel": "A2",
+  "englishLevel": "B1",
   "questions": [
     {
-      "id": "eg_cairo_finale_q1",
-      "questionEn": "Which country are we in now?",
+      "id": "eg_cairo_finale_merer_diary",
+      "questionEn": "'Let's start with the oldest writing about the pyramids,' the guide says. A papyrus diary kept by an official named Merer was found in 2013. What does it record?",
       "options": [
         {
           "id": "A",
-          "textEn": "Egypt."
+          "textEn": "His team shipping white limestone from Tura to Giza by boat."
         },
         {
           "id": "B",
-          "textEn": "India."
+          "textEn": "A list of the slaves who died while building the pyramid."
         },
         {
           "id": "C",
-          "textEn": "Italy."
+          "textEn": "The king's secret plan for a hidden room inside."
         }
       ],
       "correctOptionId": "A",
       "vocabularyJa": [
         {
-          "word": "country",
-          "meaning": "国"
-        }
-      ],
-      "hintJa": "（仮）クイズの担当が書き直す仮の問い。",
-      "correctExplanationJa": "（仮）正解は「エジプト。」。",
-      "incorrectExplanationJa": "（仮）正解は「エジプト。」。",
-      "sources": [
-        {
-          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
-          "title": "Discover Egypt's Monuments",
-          "url": "https://egymonuments.gov.eg",
-          "checkedAt": "2026-11-29",
-          "claimType": "documented_fact",
-          "claimJa": "エジプト観光・考古省の遺跡案内。ギザ・サッカラ・カイロ・ルクソールの遺跡を、エジプトの遺跡として載せる。"
-        }
-      ],
-      "difficulty": "easy"
-    },
-    {
-      "id": "eg_cairo_finale_q2",
-      "questionEn": "Which river runs through this city?",
-      "options": [
-        {
-          "id": "A",
-          "textEn": "The Nile."
+          "word": "papyrus",
+          "meaning": "パピルス"
         },
         {
-          "id": "B",
-          "textEn": "The Thames."
+          "word": "diary",
+          "meaning": "日誌"
         },
         {
-          "id": "C",
-          "textEn": "The Seine."
-        }
-      ],
-      "correctOptionId": "A",
-      "vocabularyJa": [
-        {
-          "word": "river",
-          "meaning": "川"
-        }
-      ],
-      "hintJa": "（仮）クイズの担当が書き直す仮の問い。",
-      "correctExplanationJa": "（仮）正解は「ナイル川。」。",
-      "incorrectExplanationJa": "（仮）正解は「ナイル川。」。",
-      "sources": [
-        {
-          "publisher": "Wikivoyage",
-          "title": "Cairo",
-          "url": "https://en.wikivoyage.org/wiki/Cairo",
-          "checkedAt": "2026-11-29",
-          "claimType": "documented_fact",
-          "claimJa": "カイロではナイル川の帆船（ファルーカ）に、ガーデン・シティの川岸などから乗れる（要約で読んだ）。"
-        }
-      ],
-      "difficulty": "easy"
-    },
-    {
-      "id": "eg_cairo_finale_q3",
-      "questionEn": "What money do people use here?",
-      "options": [
-        {
-          "id": "A",
-          "textEn": "The Egyptian pound."
+          "word": "official",
+          "meaning": "役人"
         },
         {
-          "id": "B",
-          "textEn": "The euro."
+          "word": "Merer",
+          "meaning": "メレル"
         },
         {
-          "id": "C",
-          "textEn": "The yen."
-        }
-      ],
-      "correctOptionId": "A",
-      "vocabularyJa": [
-        {
-          "word": "pound",
-          "meaning": "ポンド（お金の単位）"
-        }
-      ],
-      "hintJa": "（仮）クイズの担当が書き直す仮の問い。",
-      "correctExplanationJa": "（仮）正解は「エジプト・ポンド。」。",
-      "incorrectExplanationJa": "（仮）正解は「エジプト・ポンド。」。",
-      "sources": [
-        {
-          "publisher": "Egyptian Streets",
-          "title": "Egypt Raises Train and Metro Ticket Prices Starting Today（2026-03-27）",
-          "url": "https://egyptianstreets.com/2026/03/27/egypt-raises-train-and-metro-ticket-prices-starting-today/",
-          "checkedAt": "2026-11-29",
-          "claimType": "documented_fact",
-          "claimJa": "2026-03-27 から、カイロの地下鉄は9駅まで EGP 10、16駅まで EGP 12、23駅まで EGP 15、39駅まで EGP 20（1人1回）（要約で読んだ）。"
-        }
-      ],
-      "difficulty": "easy"
-    },
-    {
-      "id": "eg_cairo_finale_q4",
-      "questionEn": "What language do most people here speak?",
-      "options": [
-        {
-          "id": "A",
-          "textEn": "Arabic."
+          "word": "record",
+          "meaning": "記録する"
         },
         {
-          "id": "B",
-          "textEn": "French."
+          "word": "shipping",
+          "meaning": "船で運ぶこと"
         },
         {
-          "id": "C",
-          "textEn": "Japanese."
-        }
-      ],
-      "correctOptionId": "A",
-      "vocabularyJa": [
+          "word": "limestone",
+          "meaning": "石灰岩"
+        },
         {
-          "word": "language",
-          "meaning": "言葉・言語"
+          "word": "Tura",
+          "meaning": "トゥーラ（石切り場の地名）"
+        },
+        {
+          "word": "slaves",
+          "meaning": "奴隷"
         }
       ],
-      "hintJa": "（仮）クイズの担当が書き直す仮の問い。",
-      "correctExplanationJa": "（仮）正解は「アラビア語。」。",
-      "incorrectExplanationJa": "（仮）正解は「アラビア語。」。",
+      "hintJa": "メレルは、王でも神官でもない、中くらいの役人。石の外側の白さは、どこから来た？",
+      "correctExplanationJa": "2013年に紅海の岸（ワディ・アル・ジャルフ）で見つかった「メレルの日誌」は、文字のある最古のパピルスです。メレルの一隊はトゥーラの石切り場から白い石灰岩を船に積み、ギザへ運んでいました。日誌はその仕事を淡々と書き、大ピラミッドの元の名「アケト・クフ（クフの地平線）」も出てきます。ピラミッドの外側の白い化粧石は、こうして川を来ました。",
+      "incorrectExplanationJa": "日誌に書かれていたのは、奴隷の名簿や隠し部屋の計画ではなく、トゥーラの石切り場から白い石灰岩を船でギザへ運んだ仕事の記録でした。大ピラミッドの元の名「アケト・クフ」も出てきます。",
       "sources": [
         {
           "publisher": "Wikipedia",
-          "title": "Egypt",
-          "url": "https://en.wikipedia.org/wiki/Egypt",
+          "title": "Diary of Merer",
+          "url": "https://en.wikipedia.org/wiki/Diary_of_Merer",
           "checkedAt": "2026-11-29",
           "claimType": "documented_fact",
-          "claimJa": "エジプトの公用語はアラビア語（正則アラビア語）で、話し言葉はエジプトのアラビア語など。"
+          "claimJa": "2013年にワディ・アル・ジャルフで見つかった、文字のある最古のパピルス。トゥーラからギザへ石灰岩を船で運んだ記録。大ピラミッドの元の名「Akhet-Khufu」。"
+        },
+        {
+          "publisher": "Ministry of Tourism and Antiquities (egymonuments.gov.eg)",
+          "title": "The Great Pyramid",
+          "url": "https://egymonuments.gov.eg/en/monuments/the-great-pyramid",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "外側はかつて上質の石灰岩で覆われ、その化粧石は Turah から船で運ばれた。"
         }
       ],
-      "difficulty": "easy"
+      "difficulty": "medium",
+      "levels": {
+        "A2": {
+          "questionEn": "'First, the oldest writing about the pyramids,' the guide says. A man named Merer kept a diary on papyrus. What is in it?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "His team took white stone from Tura to Giza by boat."
+            },
+            {
+              "id": "B",
+              "textEn": "A list of slaves who died while building the pyramid."
+            },
+            {
+              "id": "C",
+              "textEn": "The king's secret plan for a hidden room."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "diary",
+              "meaning": "日誌"
+            },
+            {
+              "word": "papyrus",
+              "meaning": "パピルス"
+            },
+            {
+              "word": "Merer",
+              "meaning": "メレル"
+            },
+            {
+              "word": "Tura",
+              "meaning": "トゥーラ（石切り場の地名）"
+            },
+            {
+              "word": "slaves",
+              "meaning": "奴隷"
+            },
+            {
+              "word": "hidden",
+              "meaning": "隠された"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "'We begin with the earliest written record of the pyramids,' the guide announces. The papyrus logbook of an official called Merer surfaced in 2013. What does it document?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "His crew ferrying fine white limestone from Tura to Giza."
+            },
+            {
+              "id": "B",
+              "textEn": "A roll of the slaves who perished building the pyramid."
+            },
+            {
+              "id": "C",
+              "textEn": "The king's covert design for a concealed chamber."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "earliest",
+              "meaning": "最古の"
+            },
+            {
+              "word": "announces",
+              "meaning": "告げる"
+            },
+            {
+              "word": "papyrus",
+              "meaning": "パピルス"
+            },
+            {
+              "word": "logbook",
+              "meaning": "業務日誌"
+            },
+            {
+              "word": "Merer",
+              "meaning": "メレル"
+            },
+            {
+              "word": "surfaced",
+              "meaning": "出てきた、見つかった"
+            },
+            {
+              "word": "document",
+              "meaning": "記録する"
+            },
+            {
+              "word": "ferrying",
+              "meaning": "船で運ぶこと"
+            },
+            {
+              "word": "limestone",
+              "meaning": "石灰岩"
+            },
+            {
+              "word": "Tura",
+              "meaning": "トゥーラ（石切り場の地名）"
+            },
+            {
+              "word": "roll",
+              "meaning": "名簿"
+            },
+            {
+              "word": "perished",
+              "meaning": "死んだ"
+            },
+            {
+              "word": "covert",
+              "meaning": "ひそかな"
+            },
+            {
+              "word": "concealed",
+              "meaning": "隠された"
+            },
+            {
+              "word": "chamber",
+              "meaning": "部屋"
+            }
+          ]
+        }
+      }
     },
     {
-      "id": "eg_cairo_finale_q5",
-      "questionEn": "Which way does the Nile flow?",
+      "id": "eg_cairo_finale_builders_tombs",
+      "questionEn": "'In 1990, a tourist's horse tripped over a wall hidden in the sand,' she says. What was the wall, and what did it suggest about the builders?",
       "options": [
         {
           "id": "A",
-          "textEn": "To the north."
+          "textEn": "A prison for slaves, showing the pyramids were built by force."
         },
         {
           "id": "B",
-          "textEn": "To the south."
+          "textEn": "A wall of Napoleon's camp, built to watch the desert."
         },
         {
           "id": "C",
-          "textEn": "To the west."
+          "textEn": "Tombs of the builders, some with bread and beer for the next life."
+        }
+      ],
+      "correctOptionId": "C",
+      "vocabularyJa": [
+        {
+          "word": "tripped over",
+          "meaning": "〜につまずいた"
+        },
+        {
+          "word": "suggest",
+          "meaning": "示唆する"
+        },
+        {
+          "word": "builders",
+          "meaning": "造った人たち"
+        },
+        {
+          "word": "prison",
+          "meaning": "牢屋"
+        },
+        {
+          "word": "slaves",
+          "meaning": "奴隷"
+        },
+        {
+          "word": "by force",
+          "meaning": "力ずくで"
+        },
+        {
+          "word": "Napoleon",
+          "meaning": "ナポレオン"
+        },
+        {
+          "word": "camp",
+          "meaning": "陣地"
+        },
+        {
+          "word": "tombs",
+          "meaning": "墓"
+        },
+        {
+          "word": "next life",
+          "meaning": "来世、あの世"
+        }
+      ],
+      "hintJa": "壁の向こうには、あの世で食べるものが添えられていた。そんなふうに葬られたのは、どんな人たち？",
+      "correctExplanationJa": "壁は、ピラミッドを造った人々の墓でした。2010年に見つかった墓には、あの世で食べるパンとビールの壺が添えられていました。発掘を率いたハワースは「奴隷だったら、こんなに丁重に葬られるはずがない」と言っています。ただ、発掘に関わった人は、重い仕事だったとも述べています。ベルリンのエジプト博物館の元館長は、奴隷説を「タブロイドとハリウッドのもの」と言っています。",
+      "incorrectExplanationJa": "壁は牢屋やナポレオンの陣地ではなく、ピラミッドを造った人々の墓でした。パンとビールの壺が添えられ、発掘を率いたハワースは「奴隷なら、こんなに丁重に葬られない」と言いました。ただ、重い仕事だったことも確かなようです。",
+      "sources": [
+        {
+          "publisher": "Associated Press（HeraldNet の転載）",
+          "title": "New find shows slaves didn't build pyramids, Egypt says",
+          "url": "https://www.heraldnet.com/news/new-find-shows-slaves-didnt-build-pyramids-egypt-says",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "1990年に馬に乗った観光客が壁につまずき、それが墓と分かった。2010年の墓にはビールとパンの壺。監督のオカーシャは重労働だったと述べた。"
+        },
+        {
+          "publisher": "Associated Press（HeraldNet の転載）",
+          "title": "New find shows slaves didn't build pyramids, Egypt says",
+          "url": "https://www.heraldnet.com/news/new-find-shows-slaves-didnt-build-pyramids-egypt-says",
+          "checkedAt": "2026-11-29",
+          "claimType": "interpretation",
+          "claimJa": "ハワースの「No way would they have been buried so honorably if they were slaves」。ベルリンのエジプト博物館の元館長ヴィルドゥングは「奴隷説はタブロイドとハリウッドのもの」と述べた。"
+        }
+      ],
+      "difficulty": "medium",
+      "levels": {
+        "A2": {
+          "questionEn": "'In 1990, a horse fell over a wall under the sand,' she says. What was the wall?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "A prison for the slaves who were made to build them."
+            },
+            {
+              "id": "B",
+              "textEn": "A wall of Napoleon's army camp in the desert."
+            },
+            {
+              "id": "C",
+              "textEn": "Tombs of the builders, with food for the next life."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "prison",
+              "meaning": "牢屋"
+            },
+            {
+              "word": "slaves",
+              "meaning": "奴隷"
+            },
+            {
+              "word": "Napoleon",
+              "meaning": "ナポレオン"
+            },
+            {
+              "word": "camp",
+              "meaning": "陣地"
+            },
+            {
+              "word": "tombs",
+              "meaning": "墓"
+            },
+            {
+              "word": "builders",
+              "meaning": "造った人たち"
+            },
+            {
+              "word": "next life",
+              "meaning": "来世、あの世"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "'In 1990, a tourist's horse stumbled on a wall concealed beneath the sand,' she says. What was it, and what did it imply about the builders?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "A slave prison, confirming that the pyramids were raised by force."
+            },
+            {
+              "id": "B",
+              "textEn": "A rampart from Napoleon's camp, built to survey the open desert."
+            },
+            {
+              "id": "C",
+              "textEn": "The builders' own tombs, some with bread and beer for the afterlife."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "stumbled on",
+              "meaning": "〜につまずいた"
+            },
+            {
+              "word": "concealed",
+              "meaning": "隠れた"
+            },
+            {
+              "word": "beneath",
+              "meaning": "〜の下に"
+            },
+            {
+              "word": "imply",
+              "meaning": "示唆する"
+            },
+            {
+              "word": "confirming",
+              "meaning": "裏付けて"
+            },
+            {
+              "word": "raised",
+              "meaning": "建てられた"
+            },
+            {
+              "word": "rampart",
+              "meaning": "防壁"
+            },
+            {
+              "word": "Napoleon",
+              "meaning": "ナポレオン"
+            },
+            {
+              "word": "survey",
+              "meaning": "見渡す"
+            },
+            {
+              "word": "afterlife",
+              "meaning": "あの世"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eg_cairo_finale_battle_place",
+      "questionEn": "'In 1798, Napoleon is said to have told his soldiers that forty centuries were watching them from these pyramids,' she says. Where was the 'Battle of the Pyramids' actually fought?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "Right here, at the foot of the Great Pyramid itself."
+        },
+        {
+          "id": "B",
+          "textEn": "By the Nile near the village of Embaba, far away."
+        },
+        {
+          "id": "C",
+          "textEn": "Up on the plateau, right between the three pyramids."
+        }
+      ],
+      "correctOptionId": "B",
+      "vocabularyJa": [
+        {
+          "word": "Napoleon",
+          "meaning": "ナポレオン"
+        },
+        {
+          "word": "is said to",
+          "meaning": "〜したと言われる"
+        },
+        {
+          "word": "centuries",
+          "meaning": "世紀"
+        },
+        {
+          "word": "actually",
+          "meaning": "実際には"
+        },
+        {
+          "word": "at the foot of",
+          "meaning": "〜のふもとで"
+        },
+        {
+          "word": "Embaba",
+          "meaning": "エンババ（村の名）"
+        },
+        {
+          "word": "plateau",
+          "meaning": "台地"
+        }
+      ],
+      "hintJa": "戦いに名前を付けたのは、勝った本人。名前のとおりの場所だったとは限らない。",
+      "correctExplanationJa": "1798年の戦場は、ナイルの岸のエンババ村の近くで、ピラミッドは遠くに見えていただけでした。「ピラミッドの戦い」と名付けたのはナポレオン自身です。「四十世紀が見つめている」という言葉も、兵への「日々の命令」として伝わるものです。言った言葉と、本当の場所は違っていました。",
+      "incorrectExplanationJa": "戦いはピラミッドの足もとや台地の上ではなく、ナイルの岸のエンババ村の近くで戦われました。ピラミッドは遠くに見えていただけで、名付けたのはナポレオン自身です。",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Battle of the Pyramids",
+          "url": "https://en.wikipedia.org/wiki/Battle_of_the_Pyramids",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "1798年7月21日、エンババ村の近くで戦われ、ナポレオンが遠くの大ピラミッドから名付けた。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Battle of the Pyramids",
+          "url": "https://en.wikipedia.org/wiki/Battle_of_the_Pyramids",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "「From the top of those pyramids, forty centuries are contemplating you.」を、記事は General Bonaparte の Order of the Day（日々の命令）として引く（Roberts 2015 を引用。原典は開いていない）。"
+        }
+      ],
+      "difficulty": "medium",
+      "levels": {
+        "A2": {
+          "questionEn": "'People say that in 1798, Napoleon told his soldiers that four thousand years were watching them from these pyramids,' she says. Where was the 'Battle of the Pyramids'?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "Right here, just next to the Great Pyramid itself."
+            },
+            {
+              "id": "B",
+              "textEn": "By the Nile, near a village called Embaba, far away."
+            },
+            {
+              "id": "C",
+              "textEn": "On the high ground between the three pyramids."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "Napoleon",
+              "meaning": "ナポレオン"
+            },
+            {
+              "word": "thousand",
+              "meaning": "千"
+            },
+            {
+              "word": "battle",
+              "meaning": "戦い"
+            },
+            {
+              "word": "Embaba",
+              "meaning": "エンババ（村の名）"
+            },
+            {
+              "word": "high ground",
+              "meaning": "高台"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "'In 1798 Napoleon reportedly told his troops that forty centuries gazed down on them from these pyramids,' she says. Where did the 'Battle of the Pyramids' actually take place?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "On this very spot, at the foot of the Great Pyramid."
+            },
+            {
+              "id": "B",
+              "textEn": "Near Embaba on the Nile, with the pyramids on the horizon."
+            },
+            {
+              "id": "C",
+              "textEn": "Up on the plateau, in the space among the three pyramids."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "Napoleon",
+              "meaning": "ナポレオン"
+            },
+            {
+              "word": "reportedly",
+              "meaning": "伝えられるところでは"
+            },
+            {
+              "word": "troops",
+              "meaning": "部隊"
+            },
+            {
+              "word": "centuries",
+              "meaning": "世紀"
+            },
+            {
+              "word": "gazed down on",
+              "meaning": "〜を見下ろした"
+            },
+            {
+              "word": "take place",
+              "meaning": "起こる"
+            },
+            {
+              "word": "Embaba",
+              "meaning": "エンババ（村の名）"
+            },
+            {
+              "word": "horizon",
+              "meaning": "地平線"
+            },
+            {
+              "word": "plateau",
+              "meaning": "台地"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eg_cairo_finale_sphinx_nose",
+      "questionEn": "'People say Napoleon's soldiers shot off the Sphinx's nose,' she says. What does the evidence show?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "The nose fell off in an earthquake just after the French arrived."
+        },
+        {
+          "id": "B",
+          "textEn": "The French removed the nose and took it to Paris to study."
+        },
+        {
+          "id": "C",
+          "textEn": "A drawing from 1737, before Napoleon came, already shows no nose."
+        }
+      ],
+      "correctOptionId": "C",
+      "vocabularyJa": [
+        {
+          "word": "Napoleon",
+          "meaning": "ナポレオン"
+        },
+        {
+          "word": "shot off",
+          "meaning": "撃ち落とした"
+        },
+        {
+          "word": "Sphinx",
+          "meaning": "スフィンクス"
+        },
+        {
+          "word": "evidence",
+          "meaning": "証拠"
+        },
+        {
+          "word": "earthquake",
+          "meaning": "地震"
+        },
+        {
+          "word": "removed",
+          "meaning": "取り外した"
+        },
+        {
+          "word": "drawing",
+          "meaning": "絵、素描"
+        }
+      ],
+      "hintJa": "ナポレオンがエジプトに来たのは1798年。それより前に描かれた絵がある。",
+      "correctExplanationJa": "ナポレオンが来る60年ほど前、1737年のノルデンの絵で、もう鼻はありません。顔には、鼻の付け根と鼻の下に棒かのみを打ち込んだ跡があり、わざとこじり取られたと考えられています。15世紀の歴史家マクリーズィーは、1378年にスーフィーのサーイム・アッ＝ダフルが偶像として顔を壊したと書きました（ほかの時代とする書き手もいます）。",
+      "incorrectExplanationJa": "地震でも、フランスが持ち去ったのでもありません。ナポレオンが来る前、1737年のノルデンの絵で、もう鼻はありませんでした。顔には、のみを打ち込んだような跡が残っています。",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Great Sphinx of Giza",
+          "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ナポレオンの砲撃説は俗説（「Contrary to a popular myth」）。1737年のノルデンの絵で鼻がない。顔に棒かのみの跡が2か所。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Great Sphinx of Giza",
+          "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
+          "checkedAt": "2026-11-29",
+          "claimType": "interpretation",
+          "claimJa": "マクリーズィーは1378年のサーイム・アッ＝ダフルの偶像破壊とする。10世紀から壊れていたとする記述や、14世紀のマムルークのせいとする書き手もいる（原典は開いていない）。"
+        }
+      ],
+      "difficulty": "hard",
+      "levels": {
+        "A2": {
+          "questionEn": "'People say Napoleon's men shot the Sphinx's nose off,' she says. What is true?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "An earthquake broke the nose just after the French came."
+            },
+            {
+              "id": "B",
+              "textEn": "The French took the nose to Paris to study it."
+            },
+            {
+              "id": "C",
+              "textEn": "A picture from 1737, before Napoleon, shows no nose."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "Napoleon",
+              "meaning": "ナポレオン"
+            },
+            {
+              "word": "Sphinx",
+              "meaning": "スフィンクス"
+            },
+            {
+              "word": "earthquake",
+              "meaning": "地震"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "'Popular belief holds that Napoleon's troops blasted off the Sphinx's nose,' she says. What does the evidence indicate?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "An earthquake dislodged it shortly after the French had landed."
+            },
+            {
+              "id": "B",
+              "textEn": "The French detached it and shipped it off to Paris for study."
+            },
+            {
+              "id": "C",
+              "textEn": "A 1737 drawing, decades before Napoleon, already shows it noseless."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "popular belief",
+              "meaning": "通説"
+            },
+            {
+              "word": "holds",
+              "meaning": "〜とする"
+            },
+            {
+              "word": "Napoleon",
+              "meaning": "ナポレオン"
+            },
+            {
+              "word": "troops",
+              "meaning": "部隊"
+            },
+            {
+              "word": "blasted off",
+              "meaning": "吹き飛ばした"
+            },
+            {
+              "word": "Sphinx",
+              "meaning": "スフィンクス"
+            },
+            {
+              "word": "indicate",
+              "meaning": "示す"
+            },
+            {
+              "word": "dislodged",
+              "meaning": "外れさせた"
+            },
+            {
+              "word": "detached",
+              "meaning": "取り外した"
+            },
+            {
+              "word": "decades",
+              "meaning": "数十年"
+            },
+            {
+              "word": "noseless",
+              "meaning": "鼻のない"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eg_cairo_finale_sand_punishment",
+      "questionEn": "'My last question is about sand,' the guide says. After the face was damaged, what did people living near the plateau believe about the sand covering it?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "That it was a punishment for damaging the Sphinx."
+        },
+        {
+          "id": "B",
+          "textEn": "That it was a gift from the river to protect the farms."
+        },
+        {
+          "id": "C",
+          "textEn": "That it hid a treasure the king had buried there."
         }
       ],
       "correctOptionId": "A",
       "vocabularyJa": [
         {
-          "word": "flow",
-          "meaning": "流れる"
+          "word": "damaged",
+          "meaning": "傷つけられた"
+        },
+        {
+          "word": "plateau",
+          "meaning": "台地"
+        },
+        {
+          "word": "covering",
+          "meaning": "覆っている"
+        },
+        {
+          "word": "punishment",
+          "meaning": "罰"
+        },
+        {
+          "word": "protect",
+          "meaning": "守る"
+        },
+        {
+          "word": "treasure",
+          "meaning": "宝"
+        },
+        {
+          "word": "buried",
+          "meaning": "埋めた"
         }
       ],
-      "hintJa": "（仮）クイズの担当が書き直す仮の問い。",
-      "correctExplanationJa": "（仮）正解は「北へ。」。",
-      "incorrectExplanationJa": "（仮）正解は「北へ。」。",
+      "hintJa": "夢の碑文の神は、砂に困っていた。その顔を壊したあとの砂を、人々はどう受け取った？",
+      "correctExplanationJa": "マクリーズィーによれば、そのあたりの人々は、台地を覆っていく砂を、顔を壊した行いへの報いだと信じました。別の書き手は、1365年の十字軍のアレクサンドリア襲撃までも「スフィンクスの鼻を折ったことへの天罰」と書いています。夢の碑文では、神が「聖域の砂がわたしに迫っている」と言っていました。同じ台地の同じ砂を、神は払ってほしいと頼み、人々は罰だと語ったのです。",
+      "incorrectExplanationJa": "人々は砂を、川の贈り物や宝の覆いだとは語りませんでした。マクリーズィーによれば、台地を覆う砂は、スフィンクスの顔を壊した行いへの報いだと信じられていました。",
       "sources": [
         {
-          "publisher": "The Fitzwilliam Museum, Education Department",
-          "title": "Fact Sheet: The Ancient Egyptians（Boats）",
-          "url": "https://schools.fitzmuseum.cam.ac.uk/wp-content/uploads/2022/03/fs_boats.pdf",
+          "publisher": "Wikipedia",
+          "title": "Great Sphinx of Giza",
+          "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
           "checkedAt": "2026-11-29",
-          "claimType": "documented_fact",
-          "claimJa": "ナイルの流れは南から北へ、いつもの風は北から南へ吹く。墓に納めた舟の模型はふつう二つ一組で、一つは帆を上げて上流へ行く舟、もう一つは漕いで下流へ下る舟。"
+          "claimType": "legend",
+          "claimJa": "マクリーズィーによれば、住民は台地を覆う砂を破壊への報いと信じた。アル＝ミヌーフィーは1365年のアレクサンドリア十字軍を「divine retribution for Muhammad Sa'im al-Dahr's breaking off the nose of a sphinx」と書いた。"
         }
       ],
-      "difficulty": "easy"
+      "difficulty": "medium",
+      "levels": {
+        "A2": {
+          "questionEn": "'My last question is about sand,' she says. After the face was broken, what did local people say about the sand?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "It was a punishment for breaking the Sphinx."
+            },
+            {
+              "id": "B",
+              "textEn": "It was a present from the river for the farms."
+            },
+            {
+              "id": "C",
+              "textEn": "It covered a treasure from the king."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "local",
+              "meaning": "地元の"
+            },
+            {
+              "word": "punishment",
+              "meaning": "罰"
+            },
+            {
+              "word": "Sphinx",
+              "meaning": "スフィンクス"
+            },
+            {
+              "word": "present",
+              "meaning": "贈り物"
+            },
+            {
+              "word": "treasure",
+              "meaning": "宝"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "'My final question concerns sand,' the guide says. Once the face had been damaged, how did locals explain the sand engulfing the plateau?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "As retribution for the attack on the Sphinx."
+            },
+            {
+              "id": "B",
+              "textEn": "As a gift from the river to shield their fields."
+            },
+            {
+              "id": "C",
+              "textEn": "As a cover for treasure the king had hidden."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "concerns",
+              "meaning": "〜に関わる"
+            },
+            {
+              "word": "locals",
+              "meaning": "地元の人々"
+            },
+            {
+              "word": "engulfing",
+              "meaning": "のみ込んでいく"
+            },
+            {
+              "word": "plateau",
+              "meaning": "台地"
+            },
+            {
+              "word": "retribution",
+              "meaning": "報い"
+            },
+            {
+              "word": "Sphinx",
+              "meaning": "スフィンクス"
+            },
+            {
+              "word": "shield",
+              "meaning": "守る"
+            },
+            {
+              "word": "treasure",
+              "meaning": "宝"
+            }
+          ]
+        }
+      }
     }
   ]
 }

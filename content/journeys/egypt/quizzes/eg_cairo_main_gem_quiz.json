@@ -2,124 +2,460 @@
   "schemaVersion": 1,
   "id": "eg_cairo_main_gem_quiz",
   "landmarkId": "cairo_gem",
-  "englishLevel": "A2",
+  "englishLevel": "B1",
   "questions": [
     {
-      "id": "eg_cairo_gem_q1",
-      "questionEn": "Which country are we in now?",
+      "id": "eg_cairo_gem_ramesses_moves",
+      "questionEn": "'This king has moved house three times,' the restorer says, looking up at Ramesses II. Where was the statue found in the first place?",
       "options": [
         {
           "id": "A",
-          "textEn": "Egypt."
+          "textEn": "Inside a tomb in the Valley of the Kings, standing in the dark."
         },
         {
           "id": "B",
-          "textEn": "India."
+          "textEn": "In six pieces at Memphis, the old capital south of here."
         },
         {
           "id": "C",
-          "textEn": "Italy."
+          "textEn": "On an island in the Nile, half under the water."
         }
       ],
-      "correctOptionId": "A",
+      "correctOptionId": "B",
       "vocabularyJa": [
         {
-          "word": "country",
-          "meaning": "国"
+          "word": "moved house",
+          "meaning": "引っ越した"
+        },
+        {
+          "word": "restorer",
+          "meaning": "修復家"
+        },
+        {
+          "word": "Ramesses II",
+          "meaning": "ラムセス2世"
+        },
+        {
+          "word": "in the first place",
+          "meaning": "最初に"
+        },
+        {
+          "word": "Valley of the Kings",
+          "meaning": "王家の谷"
+        },
+        {
+          "word": "Memphis",
+          "meaning": "メンフィス（古代の都）"
+        },
+        {
+          "word": "capital",
+          "meaning": "都"
         }
       ],
-      "hintJa": "（仮）クイズの担当が書き直す仮の問い。",
-      "correctExplanationJa": "（仮）正解は「エジプト。」。",
-      "incorrectExplanationJa": "（仮）正解は「エジプト。」。",
+      "hintJa": "この王の像は、古い都で見つかったとき、ひとつの形をしていなかった。",
+      "correctExplanationJa": "1820年、古都メンフィス（いまのミト・ラヒーナ）で6つに割れて見つかりました。1955年にカイロの中央駅の前の広場へ立てられ、排気と振動を避けて2006年にギザへ、2018年に大エジプト博物館の大広間へ。三千年の王は、この70年ほどで三度引っ越しました。",
+      "incorrectExplanationJa": "像は王家の谷でもナイルの島でもなく、古都メンフィス（いまのミト・ラヒーナ）で6つに割れて見つかりました。その後、カイロの駅前広場、ギザの仮置き場、いまの大広間と、三度引っ越しています。",
       "sources": [
         {
-          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
-          "title": "Discover Egypt's Monuments",
-          "url": "https://egymonuments.gov.eg",
+          "publisher": "Wikipedia",
+          "title": "Statue of Ramesses II",
+          "url": "https://en.wikipedia.org/wiki/Statue_of_Ramesses_II",
           "checkedAt": "2026-11-29",
           "claimType": "documented_fact",
-          "claimJa": "エジプト観光・考古省の遺跡案内。ギザ・サッカラ・カイロ・ルクソールの遺跡を、エジプトの遺跡として載せる。"
+          "claimJa": "1820年にミト・ラヒーナで6つに割れて発見。1955年にナセルがカイロの広場へ。2006年に汚染と振動を避けてギザの仮置き場へ。2018年に GEM の玄関の広間へ。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Grand Egyptian Museum",
+          "url": "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "大広間の像は11m・83t。2025-11-01 に全面開館した。"
         }
       ],
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "levels": {
+        "A2": {
+          "questionEn": "'This king moved three times,' the man says. Where did people first find the statue?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "In a tomb in the Valley of the Kings."
+            },
+            {
+              "id": "B",
+              "textEn": "In six pieces at Memphis, the old capital."
+            },
+            {
+              "id": "C",
+              "textEn": "On an island in the Nile, half in the water."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "statue",
+              "meaning": "像"
+            },
+            {
+              "word": "Valley of the Kings",
+              "meaning": "王家の谷"
+            },
+            {
+              "word": "Memphis",
+              "meaning": "メンフィス（古代の都）"
+            },
+            {
+              "word": "capital",
+              "meaning": "都"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "'This king has relocated three times,' the restorer remarks, gazing up at Ramesses II. Where was the statue originally discovered?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "Deep inside a royal tomb in the Valley of the Kings."
+            },
+            {
+              "id": "B",
+              "textEn": "Broken into six pieces at Memphis, the ancient capital."
+            },
+            {
+              "id": "C",
+              "textEn": "On an island in the Nile, partly submerged by the river."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "relocated",
+              "meaning": "移転した"
+            },
+            {
+              "word": "remarks",
+              "meaning": "述べる"
+            },
+            {
+              "word": "gazing up at",
+              "meaning": "〜を見上げて"
+            },
+            {
+              "word": "originally",
+              "meaning": "もともと"
+            },
+            {
+              "word": "Memphis",
+              "meaning": "メンフィス（古代の都）"
+            },
+            {
+              "word": "submerged",
+              "meaning": "水没した"
+            }
+          ]
+        }
+      }
     },
     {
-      "id": "eg_cairo_gem_q2",
-      "questionEn": "Which river runs through this city?",
+      "id": "eg_cairo_gem_meteorite_dagger",
+      "questionEn": "He points to a small dagger from Tutankhamun's tomb. 'Iron was rare in his time,' he says. Where did this iron come from?",
       "options": [
         {
           "id": "A",
-          "textEn": "The Nile."
+          "textEn": "From a meteorite: iron that fell from the sky."
         },
         {
           "id": "B",
-          "textEn": "The Thames."
+          "textEn": "From a secret mine in the desert that only priests knew."
         },
         {
           "id": "C",
-          "textEn": "The Seine."
+          "textEn": "From the iron tools of the workers who built the pyramids."
         }
       ],
       "correctOptionId": "A",
       "vocabularyJa": [
         {
-          "word": "river",
-          "meaning": "川"
+          "word": "dagger",
+          "meaning": "短剣"
+        },
+        {
+          "word": "Tutankhamun",
+          "meaning": "ツタンカーメン"
+        },
+        {
+          "word": "iron",
+          "meaning": "鉄"
+        },
+        {
+          "word": "rare",
+          "meaning": "珍しい"
+        },
+        {
+          "word": "meteorite",
+          "meaning": "隕石"
+        },
+        {
+          "word": "mine",
+          "meaning": "鉱山"
+        },
+        {
+          "word": "priests",
+          "meaning": "神官たち"
         }
       ],
-      "hintJa": "（仮）クイズの担当が書き直す仮の問い。",
-      "correctExplanationJa": "（仮）正解は「ナイル川。」。",
-      "incorrectExplanationJa": "（仮）正解は「ナイル川。」。",
+      "hintJa": "刃の鉄には、ニッケルがたくさん混じっていた。地上の鉄より、ずっと遠くから来た鉄。",
+      "correctExplanationJa": "2016年の分析で、刃は鉄にニッケルが約11%、コバルトが0.6%混じり、隕石の鉄と同じ成分だと分かりました。空から落ちた鉄を、人が鍛えた刃です。短剣は大エジプト博物館に展示されています。",
+      "incorrectExplanationJa": "鉄は砂漠の鉱山や道具から来たのではありません。刃にはニッケル約11%・コバルト0.6%が混じり、隕石の鉄と同じ成分でした。空から落ちた鉄を鍛えた刃です。",
       "sources": [
         {
-          "publisher": "Wikivoyage",
-          "title": "Cairo",
-          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "publisher": "Wikipedia",
+          "title": "Tutankhamun's meteoric iron dagger",
+          "url": "https://en.wikipedia.org/wiki/Tutankhamun%27s_meteoric_iron_dagger",
           "checkedAt": "2026-11-29",
           "claimType": "documented_fact",
-          "claimJa": "カイロではナイル川の帆船（ファルーカ）に、ガーデン・シティの川岸などから乗れる（要約で読んだ）。"
+          "claimJa": "2016年の分析で鉄・ニッケル11%・コバルト0.6%。隕鉄と考えられる。「The dagger is currently displayed at the Grand Egyptian Museum」。"
         }
       ],
-      "difficulty": "easy"
+      "difficulty": "easy",
+      "levels": {
+        "A2": {
+          "questionEn": "He shows a small knife from Tutankhamun's tomb. 'Iron was hard to find then,' he says. Where did the iron come from?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "From a meteorite. It fell from the sky."
+            },
+            {
+              "id": "B",
+              "textEn": "From a secret mine in the desert."
+            },
+            {
+              "id": "C",
+              "textEn": "From the iron tools of the pyramid workers."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "knife",
+              "meaning": "ナイフ、短剣"
+            },
+            {
+              "word": "Tutankhamun",
+              "meaning": "ツタンカーメン"
+            },
+            {
+              "word": "iron",
+              "meaning": "鉄"
+            },
+            {
+              "word": "meteorite",
+              "meaning": "隕石"
+            },
+            {
+              "word": "mine",
+              "meaning": "鉱山"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "Indicating a slender dagger from Tutankhamun's tomb, he notes that iron was scarce in that era. What was the source of its iron?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "A meteorite: metal that had fallen from the heavens."
+            },
+            {
+              "id": "B",
+              "textEn": "A desert mine whose location only the priests knew."
+            },
+            {
+              "id": "C",
+              "textEn": "Iron tools once used by the pyramid builders."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "indicating",
+              "meaning": "指し示して"
+            },
+            {
+              "word": "slender",
+              "meaning": "細身の"
+            },
+            {
+              "word": "Tutankhamun",
+              "meaning": "ツタンカーメン"
+            },
+            {
+              "word": "scarce",
+              "meaning": "乏しい"
+            },
+            {
+              "word": "era",
+              "meaning": "時代"
+            },
+            {
+              "word": "meteorite",
+              "meaning": "隕石"
+            },
+            {
+              "word": "heavens",
+              "meaning": "天、空"
+            }
+          ]
+        }
+      }
     },
     {
-      "id": "eg_cairo_gem_q3",
-      "questionEn": "What money do people use here?",
+      "id": "eg_cairo_gem_boat_rebuilt",
+      "questionEn": "'This boat was found in 1,224 pieces,' he says. How did the chief restorer manage to put it back together?",
       "options": [
         {
           "id": "A",
-          "textEn": "The Egyptian pound."
+          "textEn": "He found the original builders' own instructions on a papyrus."
         },
         {
           "id": "B",
-          "textEn": "The euro."
+          "textEn": "He let a computer test every possible way of joining the parts."
         },
         {
           "id": "C",
-          "textEn": "The yen."
+          "textEn": "He learned old shipbuilding from wall pictures and model boats."
         }
       ],
-      "correctOptionId": "A",
+      "correctOptionId": "C",
       "vocabularyJa": [
         {
-          "word": "pound",
-          "meaning": "ポンド（お金の単位）"
+          "word": "chief restorer",
+          "meaning": "修復長"
+        },
+        {
+          "word": "manage to",
+          "meaning": "なんとか〜する"
+        },
+        {
+          "word": "put back together",
+          "meaning": "元どおりに組み立てる"
+        },
+        {
+          "word": "instructions",
+          "meaning": "指示書"
+        },
+        {
+          "word": "papyrus",
+          "meaning": "パピルス"
+        },
+        {
+          "word": "shipbuilding",
+          "meaning": "造船"
         }
       ],
-      "hintJa": "（仮）クイズの担当が書き直す仮の問い。",
-      "correctExplanationJa": "（仮）正解は「エジプト・ポンド。」。",
-      "incorrectExplanationJa": "（仮）正解は「エジプト・ポンド。」。",
+      "hintJa": "設計図は残っていなかった。手をつける前に、修復長はまず何を読んだ？",
+      "correctExplanationJa": "1954年に大ピラミッドの南の穴から見つかった船は、1,224の部品にばらされていました。組み直したのは考古局の修復長アフメド・ユーセフ・ムスタファ。壁画や木の船の模型を調べ、古代の船の造り方を一から学んでから手をつけました。船は2021年に大エジプト博物館へ移されています。",
+      "incorrectExplanationJa": "組み立ての指示書が見つかったわけでも、計算機に試させたわけでもありません。修復長は、壁画や木の船の模型から古代の造船を学び、そのうえで1,224の部品を組み直しました。",
       "sources": [
         {
-          "publisher": "Egyptian Streets",
-          "title": "Egypt Raises Train and Metro Ticket Prices Starting Today（2026-03-27）",
-          "url": "https://egyptianstreets.com/2026/03/27/egypt-raises-train-and-metro-ticket-prices-starting-today/",
+          "publisher": "Wikipedia",
+          "title": "Khufu ship",
+          "url": "https://en.wikipedia.org/wiki/Khufu_ship",
           "checkedAt": "2026-11-29",
           "claimType": "documented_fact",
-          "claimJa": "2026-03-27 から、カイロの地下鉄は9駅まで EGP 10、16駅まで EGP 12、23駅まで EGP 15、39駅まで EGP 20（1人1回）（要約で読んだ）。"
+          "claimJa": "1954年にカマール・エル・マッラーフが発見。1,224の部品から再建。主に修復長 Ahmed Youssef Moustafa が、壁画や模型で古代の造船を学んで組み直した。レバノン杉。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Grand Egyptian Museum",
+          "url": "https://en.wikipedia.org/wiki/Grand_Egyptian_Museum",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "クフ王の船の館は2021年8月に旧ギザの太陽の船博物館から移った。"
         }
       ],
-      "difficulty": "easy"
+      "difficulty": "medium",
+      "levels": {
+        "A2": {
+          "questionEn": "'This boat was in 1,224 pieces,' he says. How did the restorer put it together again?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "He found the old builders' notes written on a papyrus."
+            },
+            {
+              "id": "B",
+              "textEn": "He used a computer to try every way of joining them."
+            },
+            {
+              "id": "C",
+              "textEn": "He studied old wall pictures and model boats first."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "restorer",
+              "meaning": "修復家"
+            },
+            {
+              "word": "put together",
+              "meaning": "組み立てる"
+            },
+            {
+              "word": "papyrus",
+              "meaning": "パピルス"
+            },
+            {
+              "word": "model boats",
+              "meaning": "模型の船"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "'This vessel was recovered in 1,224 pieces,' he says. How did the chief restorer succeed in reassembling it?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "He uncovered the original builders' instructions on a papyrus."
+            },
+            {
+              "id": "B",
+              "textEn": "He had a computer test every conceivable way of joining the parts."
+            },
+            {
+              "id": "C",
+              "textEn": "He taught himself ancient shipbuilding from carvings and models."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "vessel",
+              "meaning": "船"
+            },
+            {
+              "word": "recovered",
+              "meaning": "回収された"
+            },
+            {
+              "word": "reassembling",
+              "meaning": "組み立て直すこと"
+            },
+            {
+              "word": "uncovered",
+              "meaning": "見つけ出した"
+            },
+            {
+              "word": "conceivable",
+              "meaning": "考えうる"
+            },
+            {
+              "word": "carvings",
+              "meaning": "浮彫"
+            },
+            {
+              "word": "models",
+              "meaning": "模型"
+            }
+          ]
+        }
+      }
     }
   ]
 }

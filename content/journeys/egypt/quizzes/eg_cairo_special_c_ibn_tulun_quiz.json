@@ -1,0 +1,601 @@
+{
+  "schemaVersion": 1,
+  "id": "eg_cairo_special_c_ibn_tulun_quiz",
+  "landmarkId": "cairo_ibn_tulun",
+  "englishLevel": "B1",
+  "questions": [
+    {
+      "id": "eg_cairo_ibn_tulun_parchment",
+      "questionEn": "'They say this tower was born from a moment of absent-mindedness,' the young woman says, looking up at the spiral minaret. What does the legend say?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "The builder read the plan wrong and put the stairs on the outside."
+        },
+        {
+          "id": "B",
+          "textEn": "An earthquake twisted a straight tower into the shape of a spiral."
+        },
+        {
+          "id": "C",
+          "textEn": "The ruler wound parchment around his finger and called it a plan."
+        }
+      ],
+      "correctOptionId": "C",
+      "vocabularyJa": [
+        {
+          "word": "absent-mindedness",
+          "meaning": "うっかり、上の空"
+        },
+        {
+          "word": "spiral",
+          "meaning": "螺旋の"
+        },
+        {
+          "word": "minaret",
+          "meaning": "ミナレット（モスクの塔）"
+        },
+        {
+          "word": "legend",
+          "meaning": "言い伝え"
+        },
+        {
+          "word": "earthquake",
+          "meaning": "地震"
+        },
+        {
+          "word": "twisted",
+          "meaning": "ねじった"
+        },
+        {
+          "word": "ruler",
+          "meaning": "支配者"
+        },
+        {
+          "word": "parchment",
+          "meaning": "羊皮紙"
+        },
+        {
+          "word": "wound",
+          "meaning": "巻きつけた"
+        }
+      ],
+      "hintJa": "塔の外を、階段がくるくると巻いている。手もとで、何かを巻いていたとしたら？",
+      "correctExplanationJa": "言い伝えでは、イブン・トゥールーンが役人たちと座っているとき、うっかり羊皮紙を指に巻きつけていました。何をしているのかと聞かれ、照れて「ミナレットの設計だ」と答えた。それがこの螺旋の形になった、と語られます。",
+      "incorrectExplanationJa": "言い伝えで語られるのは、設計の読み違いや地震ではありません。羊皮紙を指に巻いていたイブン・トゥールーンが、照れて「ミナレットの設計だ」と答えた、という話です。",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Mosque of Ibn Tulun",
+          "url": "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun",
+          "checkedAt": "2026-11-29",
+          "claimType": "legend",
+          "claimJa": "「he absentmindedly wound a piece of parchment around his finger ... he responded, embarrassed, that he was designing his minaret」（Behrens-Abouseif 1989 を引用。原典は開いていない）。"
+        }
+      ],
+      "difficulty": "easy",
+      "levels": {
+        "A2": {
+          "questionEn": "'People say this tower came from a small mistake,' the young woman says. What does the old story say?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "The builder read the plan wrong and put the stairs on the outside."
+            },
+            {
+              "id": "B",
+              "textEn": "An earthquake turned a straight tower into the shape of a spiral."
+            },
+            {
+              "id": "C",
+              "textEn": "The ruler rolled parchment around his finger and called it his plan."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "mistake",
+              "meaning": "うっかり、間違い"
+            },
+            {
+              "word": "earthquake",
+              "meaning": "地震"
+            },
+            {
+              "word": "spiral",
+              "meaning": "螺旋"
+            },
+            {
+              "word": "ruler",
+              "meaning": "支配者"
+            },
+            {
+              "word": "parchment",
+              "meaning": "羊皮紙"
+            },
+            {
+              "word": "rolled",
+              "meaning": "巻いた"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "'Legend says this tower was born of an absent-minded moment,' the young woman remarks, eyeing the spiral minaret. What is the tale?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "The builder misread the plans and placed the entire staircase outside."
+            },
+            {
+              "id": "B",
+              "textEn": "An earthquake wrenched a once-straight tower into its present spiral form."
+            },
+            {
+              "id": "C",
+              "textEn": "The ruler, caught winding parchment round his finger, called it his design."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "absent-minded",
+              "meaning": "上の空の"
+            },
+            {
+              "word": "remarks",
+              "meaning": "言う"
+            },
+            {
+              "word": "eyeing",
+              "meaning": "見つめながら"
+            },
+            {
+              "word": "spiral",
+              "meaning": "螺旋の"
+            },
+            {
+              "word": "minaret",
+              "meaning": "ミナレット（モスクの塔）"
+            },
+            {
+              "word": "tale",
+              "meaning": "話"
+            },
+            {
+              "word": "misread",
+              "meaning": "読み違えた"
+            },
+            {
+              "word": "staircase",
+              "meaning": "階段"
+            },
+            {
+              "word": "wrenched",
+              "meaning": "ねじ曲げた"
+            },
+            {
+              "word": "ruler",
+              "meaning": "支配者"
+            },
+            {
+              "word": "winding",
+              "meaning": "巻きつけていた"
+            },
+            {
+              "word": "parchment",
+              "meaning": "羊皮紙"
+            },
+            {
+              "word": "once-straight",
+              "meaning": "かつてまっすぐだった"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eg_cairo_ibn_tulun_samarra",
+      "questionEn": "'But nobody builds a tower by accident,' she admits. What do scholars think about the shape of this minaret?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "It followed a spiral minaret in Samarra, Iraq, and was later rebuilt."
+        },
+        {
+          "id": "B",
+          "textEn": "It was shaped like a snail shell, the old sign of Ibn Tulun's family."
+        },
+        {
+          "id": "C",
+          "textEn": "It was made to hold a great clock that the whole city could see."
+        }
+      ],
+      "correctOptionId": "A",
+      "vocabularyJa": [
+        {
+          "word": "by accident",
+          "meaning": "偶然に"
+        },
+        {
+          "word": "admits",
+          "meaning": "認める"
+        },
+        {
+          "word": "scholars",
+          "meaning": "学者たち"
+        },
+        {
+          "word": "minaret",
+          "meaning": "ミナレット（モスクの塔）"
+        },
+        {
+          "word": "followed",
+          "meaning": "倣った"
+        },
+        {
+          "word": "spiral",
+          "meaning": "螺旋の"
+        },
+        {
+          "word": "Samarra",
+          "meaning": "サーマッラー（イラクの町）"
+        },
+        {
+          "word": "Iraq",
+          "meaning": "イラク"
+        },
+        {
+          "word": "rebuilt",
+          "meaning": "建て直された"
+        },
+        {
+          "word": "snail",
+          "meaning": "カタツムリ"
+        },
+        {
+          "word": "Ibn Tulun",
+          "meaning": "イブン・トゥールーン"
+        }
+      ],
+      "hintJa": "このモスクは、当時のアッバース朝の都の建物によく似ている。その都は、エジプトの外にあった。",
+      "correctExplanationJa": "学者は、9世紀の元のミナレットの外の階段が、イラクのサーマッラーにある螺旋のミナレット（マルウィーヤ）に倣ったものだと見ています。今の石の塔は、上の部分の様式などから、のちの時代に建て直されたものと考えられています。",
+      "incorrectExplanationJa": "カタツムリや時計のための形ではありません。学者は、元のミナレットの外の階段がイラクのサーマッラーの螺旋のミナレットに倣ったもので、今の石の塔はのちに建て直されたと見ています。",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Mosque of Ibn Tulun",
+          "url": "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun",
+          "checkedAt": "2026-11-29",
+          "claimType": "interpretation",
+          "claimJa": "元のミナレットの外階段はサーマッラーの螺旋のミナレット（マルウィーヤ）に倣った。今の塔は石造り、上部はマムルーク初期の様式などから、のちの建て直しと考えられる。"
+        }
+      ],
+      "difficulty": "medium",
+      "levels": {
+        "A2": {
+          "questionEn": "'But no one makes a tower by mistake,' she says. What do experts think?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "It copied a spiral tower in Samarra, Iraq, and was rebuilt later."
+            },
+            {
+              "id": "B",
+              "textEn": "It looks like a snail shell, the old sign of Ibn Tulun's family."
+            },
+            {
+              "id": "C",
+              "textEn": "It was made to hold a big clock for the whole city to see."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "by mistake",
+              "meaning": "間違って"
+            },
+            {
+              "word": "experts",
+              "meaning": "専門家"
+            },
+            {
+              "word": "copied",
+              "meaning": "まねた"
+            },
+            {
+              "word": "spiral",
+              "meaning": "螺旋の"
+            },
+            {
+              "word": "Samarra",
+              "meaning": "サーマッラー（イラクの町）"
+            },
+            {
+              "word": "Iraq",
+              "meaning": "イラク"
+            },
+            {
+              "word": "rebuilt",
+              "meaning": "建て直した"
+            },
+            {
+              "word": "snail",
+              "meaning": "カタツムリ"
+            },
+            {
+              "word": "Ibn Tulun",
+              "meaning": "イブン・トゥールーン"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "'Then again, no one raises a tower by accident,' she concedes. What is the scholarly view of this minaret's form?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "It echoed Samarra's spiral minaret; today's stone tower came later."
+            },
+            {
+              "id": "B",
+              "textEn": "It was modeled on a snail shell, the emblem of Ibn Tulun's dynasty."
+            },
+            {
+              "id": "C",
+              "textEn": "It was designed to house a great clock visible across the city."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "then again",
+              "meaning": "とはいえ"
+            },
+            {
+              "word": "raises",
+              "meaning": "建てる"
+            },
+            {
+              "word": "concedes",
+              "meaning": "認める"
+            },
+            {
+              "word": "scholarly",
+              "meaning": "学術的な"
+            },
+            {
+              "word": "minaret",
+              "meaning": "ミナレット（モスクの塔）"
+            },
+            {
+              "word": "echoed",
+              "meaning": "倣った、なぞった"
+            },
+            {
+              "word": "spiral",
+              "meaning": "螺旋の"
+            },
+            {
+              "word": "modeled on",
+              "meaning": "〜を手本にした"
+            },
+            {
+              "word": "snail",
+              "meaning": "カタツムリ"
+            },
+            {
+              "word": "emblem",
+              "meaning": "紋章"
+            },
+            {
+              "word": "Ibn Tulun",
+              "meaning": "イブン・トゥールーン"
+            },
+            {
+              "word": "dynasty",
+              "meaning": "王朝"
+            },
+            {
+              "word": "house",
+              "meaning": "収める"
+            },
+            {
+              "word": "Samarra's",
+              "meaning": "サーマッラー（イラクの町）の"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eg_cairo_ibn_tulun_well_legend",
+      "questionEn": "'So this well was made for lovers to see each other's faces, right?' she insists. Put the two stories together. What do they show about the well?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "It was dug only so that young lovers could see their future in it."
+        },
+        {
+          "id": "B",
+          "textEn": "The love story is one of the house's legends, like the flood story."
+        },
+        {
+          "id": "C",
+          "textEn": "Noah's ark really did land here, so the well must have real powers."
+        }
+      ],
+      "correctOptionId": "B",
+      "vocabularyJa": [
+        {
+          "word": "well",
+          "meaning": "井戸"
+        },
+        {
+          "word": "lovers",
+          "meaning": "恋人たち"
+        },
+        {
+          "word": "insists",
+          "meaning": "言い張る"
+        },
+        {
+          "word": "dug",
+          "meaning": "掘られた"
+        },
+        {
+          "word": "legends",
+          "meaning": "言い伝え"
+        },
+        {
+          "word": "flood",
+          "meaning": "洪水"
+        },
+        {
+          "word": "Noah's ark",
+          "meaning": "ノアの方舟"
+        },
+        {
+          "word": "powers",
+          "meaning": "力"
+        }
+      ],
+      "hintJa": "二枚の資料は、どちらも「言い伝え」。同じ井戸に、どんな話が重ねて語られてきた？",
+      "correctExplanationJa": "二つの資料を合わせると、この井戸がどんな話の中で語られてきたかが見えます。モスクの建つ丘には「ノアの方舟が流れ着いたのはここ」という言い伝えがあり、隣の家の伝説では、最後の洪水の水は中庭の井戸から引いたとされます。「恋人の顔が映る」も、同じ井戸の不思議を語る家の伝説の一つです。これらの伝説は、1935年からこの家に住んだイギリス人の収集家ガイヤー・アンダーソンが集めて本にしました。家はクレタ出身の女性の持ち物になって「クレタの女の家」と呼ばれた家です。どれも言い伝えで、井戸が恋占いのために作られたというしるしではありません。",
+      "incorrectExplanationJa": "二つの資料はどちらも言い伝えで、方舟が本当に着いた証拠にも、井戸が恋占いのために掘られた証拠にもなりません。恋人の顔が映る話は、洪水の水が引いた井戸、という話と同じく、この家に伝わる伝説の一つです。",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Mosque of Ibn Tulun",
+          "url": "https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun",
+          "checkedAt": "2026-11-29",
+          "claimType": "legend",
+          "claimJa": "ゲベル・ヤシュクル「The Hill of Thanksgiving」。ノアの方舟がアララトでなくここに着いたという土地の言い伝え。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Gayer-Anderson Museum",
+          "url": "https://en.wikipedia.org/wiki/Gayer-Anderson_Museum",
+          "checkedAt": "2026-11-29",
+          "claimType": "legend",
+          "claimJa": "『Legends of the House of the Cretan Woman』の伝説：最後の洪水の水が中庭の井戸から引いた（「the last of the floodwater was drained through the well in the courtyard of the house」）。井戸をのぞく恋人には「the face of his or her sweetheart」が映る（この節に要出典の印。本は開いていない）。"
+        },
+        {
+          "publisher": "Ministry of Tourism and Antiquities (egymonuments.gov.eg)",
+          "title": "Gayer Anderson Museum",
+          "url": "https://egymonuments.gov.eg/en/museums/gayer-anderson-museum",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "二つの家（1545年と1631年）からなり、クレタ出身の女性の持ち物になって「Bayt al-Kritlyya」と呼ばれた。ガイヤー・アンダーソンは1935年から住み、収集品はエジプトのものとなった。"
+        }
+      ],
+      "difficulty": "hard",
+      "levels": {
+        "A2": {
+          "questionEn": "'So this well was made to show lovers' faces, right?' she says. Think about the two stories together. What do they show?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "People made it only so that lovers could see their future in it."
+            },
+            {
+              "id": "B",
+              "textEn": "The love story is one of the house's old stories, like the flood."
+            },
+            {
+              "id": "C",
+              "textEn": "Noah's ark really stopped here, so the well has a real power."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "well",
+              "meaning": "井戸"
+            },
+            {
+              "word": "lovers",
+              "meaning": "恋人たち"
+            },
+            {
+              "word": "flood",
+              "meaning": "洪水"
+            },
+            {
+              "word": "Noah's ark",
+              "meaning": "ノアの方舟"
+            },
+            {
+              "word": "power",
+              "meaning": "力"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "'So the well was made for lovers to glimpse their beloved, wasn't it?' she presses. Taking both stories together, what do they reveal about the well?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "That it was dug solely so that lovers could foresee their future in it."
+            },
+            {
+              "id": "B",
+              "textEn": "That the love tale is one of the house's legends, like the flood story."
+            },
+            {
+              "id": "C",
+              "textEn": "That Noah's ark truly came to rest here, granting the well real powers."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "well",
+              "meaning": "井戸"
+            },
+            {
+              "word": "glimpse",
+              "meaning": "ちらりと見る"
+            },
+            {
+              "word": "beloved",
+              "meaning": "愛する人"
+            },
+            {
+              "word": "presses",
+              "meaning": "詰め寄る"
+            },
+            {
+              "word": "reveal",
+              "meaning": "明らかにする"
+            },
+            {
+              "word": "solely",
+              "meaning": "〜だけのために"
+            },
+            {
+              "word": "foresee",
+              "meaning": "予見する"
+            },
+            {
+              "word": "tale",
+              "meaning": "話"
+            },
+            {
+              "word": "legends",
+              "meaning": "言い伝え"
+            },
+            {
+              "word": "flood",
+              "meaning": "洪水"
+            },
+            {
+              "word": "Noah's ark",
+              "meaning": "ノアの方舟"
+            },
+            {
+              "word": "came to rest",
+              "meaning": "止まった"
+            },
+            {
+              "word": "granting",
+              "meaning": "与えて"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

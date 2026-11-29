@@ -1,966 +1,3358 @@
 {
   "schemaVersion": 1,
   "questions": {
-    "eg_cairo_great_sphinx_q1": {
+    "eg_cairo_great_sphinx_dream_request": {
       "source": {
-        "questionEn": "Which country are we in now?",
+        "questionEn": "The guide says the god spoke to the sleeping prince and promised him the kingdom. What did the god ask for in return?",
         "options": [
           {
             "id": "A",
-            "textEn": "Egypt."
+            "textEn": "A golden statue of the prince, placed in front of the god."
           },
           {
             "id": "B",
-            "textEn": "India."
+            "textEn": "Help, because the sand of his holy place was pressing in on him."
           },
           {
             "id": "C",
-            "textEn": "Italy."
+            "textEn": "A new temple on the far side of the Nile, built in one year."
           }
         ],
-        "correctOptionId": "A"
+        "correctOptionId": "B"
       },
-      "questionJa": "今、わたしたちはどの国にいる？",
+      "questionJa": "ガイドによると、神は眠っている王子に語りかけ、王国を与えると約束しました。神は見返りに何を求めましたか？",
       "optionsJa": {
-        "A": "エジプト。",
-        "B": "インド。",
-        "C": "イタリア。"
+        "A": "王子の金の像を、神の前に置くこと。",
+        "B": "聖域の砂が神に迫っているので、助けること。",
+        "C": "ナイルの向こう岸に、1年で新しい神殿を建てること。"
       }
     },
-    "eg_cairo_great_sphinx_q2": {
+    "eg_cairo_great_sphinx_dream_request@A2": {
       "source": {
-        "questionEn": "Which river runs through this city?",
+        "questionEn": "The guide says a god came to the prince in a dream. The god said, 'You will be king.' What did the god want from him?",
         "options": [
           {
             "id": "A",
-            "textEn": "The Nile."
+            "textEn": "A gold statue of the prince in front of the god."
           },
           {
             "id": "B",
-            "textEn": "The Thames."
+            "textEn": "Help, because sand was coming over his holy place."
           },
           {
             "id": "C",
-            "textEn": "The Seine."
+            "textEn": "A new temple across the Nile, built in one year."
           }
         ],
-        "correctOptionId": "A"
+        "correctOptionId": "B"
       },
-      "questionJa": "この町を流れる川は？",
+      "questionJa": "ガイドによると、夢の中で神が王子のところに来ました。神は「おまえは王になる」と言いました。神は王子に何をしてほしかったのですか？",
       "optionsJa": {
-        "A": "ナイル川。",
-        "B": "テムズ川。",
-        "C": "セーヌ川。"
+        "A": "神の前に、王子の金の像を置くこと。",
+        "B": "聖域に砂がかぶさってきているので、助けること。",
+        "C": "ナイルの向こうに、1年で新しい神殿を建てること。"
       }
     },
-    "eg_cairo_great_sphinx_q3": {
+    "eg_cairo_great_sphinx_dream_request@B2": {
       "source": {
-        "questionEn": "What money do people use here?",
+        "questionEn": "According to the guide, the god addressed the sleeping prince and pledged him the throne. What did the god request in exchange?",
         "options": [
           {
             "id": "A",
-            "textEn": "The Egyptian pound."
+            "textEn": "A golden likeness of the prince, set up before the god."
           },
           {
             "id": "B",
-            "textEn": "The euro."
+            "textEn": "Relief, since the sands of his sanctuary were closing in on him."
           },
           {
             "id": "C",
-            "textEn": "The yen."
+            "textEn": "A fresh temple on the opposite bank of the Nile, completed within a year."
           }
         ],
-        "correctOptionId": "A"
+        "correctOptionId": "B"
       },
-      "questionJa": "ここで人々が使うお金は？",
+      "questionJa": "ガイドによると、神は眠っている王子に語りかけ、王位を約束しました。神は引き換えに何を求めましたか？",
       "optionsJa": {
-        "A": "エジプト・ポンド。",
-        "B": "ユーロ。",
-        "C": "円。"
+        "A": "王子の金の像を、神の前に立てること。",
+        "B": "聖域の砂が迫っているので、それから救うこと。",
+        "C": "ナイルの対岸に、1年以内に新しい神殿を完成させること。"
       }
     },
-    "eg_cairo_gem_q1": {
+    "eg_cairo_great_sphinx_stele_reused": {
       "source": {
-        "questionEn": "Which country are we in now?",
+        "questionEn": "The guide checks her notes: the stone is 3.6 meters tall and made of granite. Where did the king get this stone?",
         "options": [
           {
             "id": "A",
-            "textEn": "Egypt."
+            "textEn": "It was cut fresh from a quarry, just for the dream."
           },
           {
             "id": "B",
-            "textEn": "India."
+            "textEn": "It was a gift from a foreign king who heard the story."
           },
           {
             "id": "C",
-            "textEn": "Italy."
+            "textEn": "It was an old door stone from King Khafre's temple nearby."
           }
         ],
-        "correctOptionId": "A"
+        "correctOptionId": "C"
       },
-      "questionJa": "今、わたしたちはどの国にいる？",
+      "questionJa": "ガイドがメモを確かめます。石の高さは3.6メートルで、花崗岩でできています。王はこの石をどこから手に入れたのでしょう？",
       "optionsJa": {
-        "A": "エジプト。",
-        "B": "インド。",
-        "C": "イタリア。"
+        "A": "夢のためだけに、石切り場から新しく切り出した。",
+        "B": "この話を聞いた外国の王からの贈り物だった。",
+        "C": "近くのカフラー王の神殿の、古い扉の石だった。"
       }
     },
-    "eg_cairo_gem_q2": {
+    "eg_cairo_great_sphinx_stele_reused@A2": {
       "source": {
-        "questionEn": "Which river runs through this city?",
+        "questionEn": "The guide reads her notes: the stone is 3.6 meters tall. Where did the king get it?",
         "options": [
           {
             "id": "A",
-            "textEn": "The Nile."
+            "textEn": "Workers cut a new stone from a quarry for the dream."
           },
           {
             "id": "B",
-            "textEn": "The Thames."
+            "textEn": "A king from another country sent it to him as a present."
           },
           {
             "id": "C",
-            "textEn": "The Seine."
+            "textEn": "It was an old door stone from King Khafre's temple."
           }
         ],
-        "correctOptionId": "A"
+        "correctOptionId": "C"
       },
-      "questionJa": "この町を流れる川は？",
+      "questionJa": "ガイドがメモを読みます。石の高さは3.6メートルです。王はこれをどこから手に入れたのでしょう？",
       "optionsJa": {
-        "A": "ナイル川。",
-        "B": "テムズ川。",
-        "C": "セーヌ川。"
+        "A": "夢のために、働く人たちが石切り場から新しい石を切り出した。",
+        "B": "ほかの国の王が、贈り物として彼に送った。",
+        "C": "カフラー王の神殿の、古い扉の石だった。"
       }
     },
-    "eg_cairo_gem_q3": {
+    "eg_cairo_great_sphinx_stele_reused@B2": {
       "source": {
-        "questionEn": "What money do people use here?",
+        "questionEn": "Consulting her notes, the guide explains that the slab is 3.6 meters of granite. Where did the king obtain it?",
         "options": [
           {
             "id": "A",
-            "textEn": "The Egyptian pound."
+            "textEn": "It was freshly quarried, solely in order to record the dream."
           },
           {
             "id": "B",
-            "textEn": "The euro."
+            "textEn": "A foreign ruler sent it as a gift after hearing the tale."
           },
           {
             "id": "C",
-            "textEn": "The yen."
+            "textEn": "It was recycled from a doorway of King Khafre's temple."
           }
         ],
-        "correctOptionId": "A"
+        "correctOptionId": "C"
       },
-      "questionJa": "ここで人々が使うお金は？",
+      "questionJa": "ガイドはメモを見ながら、その石板が3.6メートルの花崗岩だと説明します。王はそれをどこから手に入れたのでしょう？",
       "optionsJa": {
-        "A": "エジプト・ポンド。",
-        "B": "ユーロ。",
-        "C": "円。"
+        "A": "夢を記録するためだけに、新しく切り出された。",
+        "B": "この話を聞いた外国の支配者が、贈り物として送った。",
+        "C": "カフラー王の神殿の出入口から、再利用された。"
       }
     },
-    "eg_cairo_saqqara_q1": {
+    "eg_cairo_great_sphinx_true_heir": {
       "source": {
-        "questionEn": "Which country are we in now?",
+        "questionEn": "'If he was going to be king anyway, why carve a dream about it?' the guide asks. So, was the prince the true heir?",
         "options": [
           {
             "id": "A",
-            "textEn": "Egypt."
+            "textEn": "No one knows. There is a clue against him, but it is not proof."
           },
           {
             "id": "B",
-            "textEn": "India."
+            "textEn": "Yes. The dream proves that the gods chose him, so he must be the heir."
           },
           {
             "id": "C",
-            "textEn": "Italy."
+            "textEn": "No. The stone itself says that he pushed his older brothers aside."
           }
         ],
         "correctOptionId": "A"
       },
-      "questionJa": "今、わたしたちはどの国にいる？",
+      "questionJa": "「どのみち王になるはずだったなら、なぜその夢を彫ったのでしょう？」とガイドが問いかけます。では、王子は本当の跡継ぎだったのでしょうか？",
       "optionsJa": {
-        "A": "エジプト。",
-        "B": "インド。",
-        "C": "イタリア。"
+        "A": "誰にも分からない。彼に不利な手がかりはあるが、証拠ではない。",
+        "B": "そうだ。夢が、神々が彼を選んだことを証明しているので、彼は跡継ぎに違いない。",
+        "C": "違う。石板そのものに、彼が兄たちを押しのけたと書いてある。"
       }
     },
-    "eg_cairo_saqqara_q2": {
+    "eg_cairo_great_sphinx_true_heir@A2": {
       "source": {
-        "questionEn": "Which river runs through this city?",
+        "questionEn": "'He was going to be king anyway. So why did he write about a dream?' the guide asks. Was the prince the right person to be the next king?",
         "options": [
           {
             "id": "A",
-            "textEn": "The Nile."
+            "textEn": "No one knows. One thing looks bad for him, but it is not proof."
           },
           {
             "id": "B",
-            "textEn": "The Thames."
+            "textEn": "Yes. The dream shows the gods chose him, so it must be true."
           },
           {
             "id": "C",
-            "textEn": "The Seine."
+            "textEn": "No. The stone says he pushed his brothers away."
           }
         ],
         "correctOptionId": "A"
       },
-      "questionJa": "この町を流れる川は？",
+      "questionJa": "「どのみち王になるはずだった。それなら、なぜ夢のことを書いたのでしょう？」とガイドが問いかけます。王子は、次の王になるべき人だったのでしょうか？",
       "optionsJa": {
-        "A": "ナイル川。",
-        "B": "テムズ川。",
-        "C": "セーヌ川。"
+        "A": "誰にも分からない。彼に不利に見えることが一つあるが、証拠ではない。",
+        "B": "そうだ。夢が神々が彼を選んだことを示しているので、本当に違いない。",
+        "C": "違う。石板に、彼が兄たちを押しのけたと書いてある。"
       }
     },
-    "eg_cairo_saqqara_q3": {
+    "eg_cairo_great_sphinx_true_heir@B2": {
       "source": {
-        "questionEn": "What money do people use here?",
+        "questionEn": "'Had he been destined for the throne regardless, why inscribe a dream about it?' the guide wonders. Was the prince, then, the rightful heir?",
         "options": [
           {
             "id": "A",
-            "textEn": "The Egyptian pound."
+            "textEn": "It cannot be settled: one clue weighs against him, yet falls short of proof."
           },
           {
             "id": "B",
-            "textEn": "The euro."
+            "textEn": "Certainly; the dream demonstrates divine selection, so he must have been."
           },
           {
             "id": "C",
-            "textEn": "The yen."
+            "textEn": "No; the stele itself plainly records that he thrust his elder brothers aside."
           }
         ],
         "correctOptionId": "A"
       },
-      "questionJa": "ここで人々が使うお金は？",
+      "questionJa": "「いずれにせよ王位に就く運命だったのなら、なぜその夢を刻んだのでしょう？」とガイドは首をかしげます。では、王子は正統な跡継ぎだったのでしょうか？",
       "optionsJa": {
-        "A": "エジプト・ポンド。",
-        "B": "ユーロ。",
-        "C": "円。"
+        "A": "決着はつけられない。彼に不利な手がかりが一つあるが、証明には届かない。",
+        "B": "もちろんそうだ。夢が神の選びを示しているので、そうだったに違いない。",
+        "C": "違う。石板そのものに、彼が兄たちを押しのけたとはっきり記されている。"
       }
     },
-    "eg_cairo_citadel_q1": {
+    "eg_cairo_gem_ramesses_moves": {
       "source": {
-        "questionEn": "Which country are we in now?",
+        "questionEn": "'This king has moved house three times,' the restorer says, looking up at Ramesses II. Where was the statue found in the first place?",
         "options": [
           {
             "id": "A",
-            "textEn": "Egypt."
+            "textEn": "Inside a tomb in the Valley of the Kings, standing in the dark."
           },
           {
             "id": "B",
-            "textEn": "India."
+            "textEn": "In six pieces at Memphis, the old capital south of here."
           },
           {
             "id": "C",
-            "textEn": "Italy."
+            "textEn": "On an island in the Nile, half under the water."
           }
         ],
-        "correctOptionId": "A"
+        "correctOptionId": "B"
       },
-      "questionJa": "今、わたしたちはどの国にいる？",
+      "questionJa": "「この王は、三度引っ越しました」と、修復家がラムセス2世を見上げて言います。この像は、最初はどこで見つかったのでしょう？",
       "optionsJa": {
-        "A": "エジプト。",
-        "B": "インド。",
-        "C": "イタリア。"
+        "A": "王家の谷の墓の中で、暗がりに立っていた。",
+        "B": "ここより南の古い都メンフィスで、6つに割れていた。",
+        "C": "ナイルの島の上で、半分水に沈んでいた。"
       }
     },
-    "eg_cairo_citadel_q2": {
+    "eg_cairo_gem_ramesses_moves@A2": {
       "source": {
-        "questionEn": "Which river runs through this city?",
+        "questionEn": "'This king moved three times,' the man says. Where did people first find the statue?",
         "options": [
           {
             "id": "A",
-            "textEn": "The Nile."
+            "textEn": "In a tomb in the Valley of the Kings."
           },
           {
             "id": "B",
-            "textEn": "The Thames."
+            "textEn": "In six pieces at Memphis, the old capital."
           },
           {
             "id": "C",
-            "textEn": "The Seine."
+            "textEn": "On an island in the Nile, half in the water."
           }
         ],
-        "correctOptionId": "A"
+        "correctOptionId": "B"
       },
-      "questionJa": "この町を流れる川は？",
+      "questionJa": "「この王は三回引っ越しました」とその男性は言います。人々は最初、この像をどこで見つけたのでしょう？",
       "optionsJa": {
-        "A": "ナイル川。",
-        "B": "テムズ川。",
-        "C": "セーヌ川。"
+        "A": "王家の谷の墓の中。",
+        "B": "古い都メンフィスで、6つに割れていた。",
+        "C": "ナイルの島の上で、半分水の中にあった。"
       }
     },
-    "eg_cairo_citadel_q3": {
+    "eg_cairo_gem_ramesses_moves@B2": {
       "source": {
-        "questionEn": "What money do people use here?",
+        "questionEn": "'This king has relocated three times,' the restorer remarks, gazing up at Ramesses II. Where was the statue originally discovered?",
         "options": [
           {
             "id": "A",
-            "textEn": "The Egyptian pound."
+            "textEn": "Deep inside a royal tomb in the Valley of the Kings."
           },
           {
             "id": "B",
-            "textEn": "The euro."
+            "textEn": "Broken into six pieces at Memphis, the ancient capital."
           },
           {
             "id": "C",
-            "textEn": "The yen."
+            "textEn": "On an island in the Nile, partly submerged by the river."
           }
         ],
-        "correctOptionId": "A"
+        "correctOptionId": "B"
       },
-      "questionJa": "ここで人々が使うお金は？",
+      "questionJa": "「この王は三度移転しています」と、修復家はラムセス2世を見上げながら言います。この像は、もともとどこで発見されたのでしょう？",
       "optionsJa": {
-        "A": "エジプト・ポンド。",
-        "B": "ユーロ。",
-        "C": "円。"
+        "A": "王家の谷の王墓の奥深く。",
+        "B": "古代の都メンフィスで、6つに割れていた。",
+        "C": "ナイルの島の上で、一部が川に沈んでいた。"
       }
     },
-    "eg_cairo_islamic_cairo_q1": {
+    "eg_cairo_gem_meteorite_dagger": {
       "source": {
-        "questionEn": "Which country are we in now?",
+        "questionEn": "He points to a small dagger from Tutankhamun's tomb. 'Iron was rare in his time,' he says. Where did this iron come from?",
         "options": [
           {
             "id": "A",
-            "textEn": "Egypt."
+            "textEn": "From a meteorite: iron that fell from the sky."
           },
           {
             "id": "B",
-            "textEn": "India."
+            "textEn": "From a secret mine in the desert that only priests knew."
           },
           {
             "id": "C",
-            "textEn": "Italy."
+            "textEn": "From the iron tools of the workers who built the pyramids."
           }
         ],
         "correctOptionId": "A"
       },
-      "questionJa": "今、わたしたちはどの国にいる？",
+      "questionJa": "彼はツタンカーメンの墓から出た小さな短剣を指さします。「彼の時代には、鉄は珍しかった」と言います。この鉄は、どこから来たのでしょう？",
       "optionsJa": {
-        "A": "エジプト。",
-        "B": "インド。",
-        "C": "イタリア。"
+        "A": "隕石から。空から落ちてきた鉄。",
+        "B": "神官だけが知っていた、砂漠の秘密の鉱山から。",
+        "C": "ピラミッドを造った働き手たちの、鉄の道具から。"
       }
     },
-    "eg_cairo_islamic_cairo_q2": {
+    "eg_cairo_gem_meteorite_dagger@A2": {
       "source": {
-        "questionEn": "Which river runs through this city?",
+        "questionEn": "He shows a small knife from Tutankhamun's tomb. 'Iron was hard to find then,' he says. Where did the iron come from?",
         "options": [
           {
             "id": "A",
-            "textEn": "The Nile."
+            "textEn": "From a meteorite. It fell from the sky."
           },
           {
             "id": "B",
-            "textEn": "The Thames."
+            "textEn": "From a secret mine in the desert."
           },
           {
             "id": "C",
-            "textEn": "The Seine."
+            "textEn": "From the iron tools of the pyramid workers."
           }
         ],
         "correctOptionId": "A"
       },
-      "questionJa": "この町を流れる川は？",
+      "questionJa": "彼はツタンカーメンの墓から出た小さなナイフを見せます。「当時、鉄は見つけにくかった」と言います。その鉄は、どこから来たのでしょう？",
       "optionsJa": {
-        "A": "ナイル川。",
-        "B": "テムズ川。",
-        "C": "セーヌ川。"
+        "A": "隕石から。空から落ちてきた。",
+        "B": "砂漠の秘密の鉱山から。",
+        "C": "ピラミッドの働き手の鉄の道具から。"
       }
     },
-    "eg_cairo_islamic_cairo_q3": {
+    "eg_cairo_gem_meteorite_dagger@B2": {
       "source": {
-        "questionEn": "What money do people use here?",
+        "questionEn": "Indicating a slender dagger from Tutankhamun's tomb, he notes that iron was scarce in that era. What was the source of its iron?",
         "options": [
           {
             "id": "A",
-            "textEn": "The Egyptian pound."
+            "textEn": "A meteorite: metal that had fallen from the heavens."
           },
           {
             "id": "B",
-            "textEn": "The euro."
+            "textEn": "A desert mine whose location only the priests knew."
           },
           {
             "id": "C",
-            "textEn": "The yen."
+            "textEn": "Iron tools once used by the pyramid builders."
           }
         ],
         "correctOptionId": "A"
       },
-      "questionJa": "ここで人々が使うお金は？",
+      "questionJa": "ツタンカーメンの墓から出た細身の短剣を示しながら、彼は、その時代には鉄が乏しかったと言います。その鉄は、どこから来たのでしょう？",
       "optionsJa": {
-        "A": "エジプト・ポンド。",
-        "B": "ユーロ。",
-        "C": "円。"
+        "A": "隕石。天から落ちてきた金属。",
+        "B": "神官だけが場所を知っていた、砂漠の鉱山。",
+        "C": "かつてピラミッドを造った人々が使った鉄の道具。"
       }
     },
-    "eg_cairo_khan_el_khalili_q1": {
+    "eg_cairo_gem_boat_rebuilt": {
       "source": {
-        "questionEn": "Which country are we in now?",
+        "questionEn": "'This boat was found in 1,224 pieces,' he says. How did the chief restorer manage to put it back together?",
         "options": [
           {
             "id": "A",
-            "textEn": "Egypt."
+            "textEn": "He found the original builders' own instructions on a papyrus."
           },
           {
             "id": "B",
-            "textEn": "India."
+            "textEn": "He let a computer test every possible way of joining the parts."
           },
           {
             "id": "C",
-            "textEn": "Italy."
+            "textEn": "He learned old shipbuilding from wall pictures and model boats."
           }
         ],
-        "correctOptionId": "A"
+        "correctOptionId": "C"
       },
-      "questionJa": "今、わたしたちはどの国にいる？",
+      "questionJa": "「この船は、1,224の部品の状態で見つかりました」と彼は言います。修復長は、どうやってこれを元どおりに組み立てたのでしょう？",
       "optionsJa": {
-        "A": "エジプト。",
-        "B": "インド。",
-        "C": "イタリア。"
+        "A": "もともとの造り手たち自身の指示書を、パピルスの上に見つけた。",
+        "B": "部品のつなぎ方として考えられるすべてを、計算機に試させた。",
+        "C": "壁の絵と模型の船から、昔の造船を学んだ。"
       }
     },
-    "eg_cairo_khan_el_khalili_q2": {
+    "eg_cairo_gem_boat_rebuilt@A2": {
       "source": {
-        "questionEn": "Which river runs through this city?",
+        "questionEn": "'This boat was in 1,224 pieces,' he says. How did the restorer put it together again?",
         "options": [
           {
             "id": "A",
-            "textEn": "The Nile."
+            "textEn": "He found the old builders' notes written on a papyrus."
           },
           {
             "id": "B",
-            "textEn": "The Thames."
+            "textEn": "He used a computer to try every way of joining them."
           },
           {
             "id": "C",
-            "textEn": "The Seine."
+            "textEn": "He studied old wall pictures and model boats first."
           }
         ],
-        "correctOptionId": "A"
+        "correctOptionId": "C"
       },
-      "questionJa": "この町を流れる川は？",
+      "questionJa": "「この船は1,224の部品になっていました」と彼は言います。修復家は、どうやってもう一度組み立てたのでしょう？",
       "optionsJa": {
-        "A": "ナイル川。",
-        "B": "テムズ川。",
-        "C": "セーヌ川。"
+        "A": "昔の造り手たちのメモが書かれたパピルスを見つけた。",
+        "B": "計算機を使って、それらをつなぐすべてのやり方を試した。",
+        "C": "まず、昔の壁の絵と模型の船を調べた。"
       }
     },
-    "eg_cairo_khan_el_khalili_q3": {
+    "eg_cairo_gem_boat_rebuilt@B2": {
       "source": {
-        "questionEn": "What money do people use here?",
+        "questionEn": "'This vessel was recovered in 1,224 pieces,' he says. How did the chief restorer succeed in reassembling it?",
         "options": [
           {
             "id": "A",
-            "textEn": "The Egyptian pound."
+            "textEn": "He uncovered the original builders' instructions on a papyrus."
           },
           {
             "id": "B",
-            "textEn": "The euro."
+            "textEn": "He had a computer test every conceivable way of joining the parts."
           },
           {
             "id": "C",
-            "textEn": "The yen."
+            "textEn": "He taught himself ancient shipbuilding from carvings and models."
           }
         ],
-        "correctOptionId": "A"
+        "correctOptionId": "C"
       },
-      "questionJa": "ここで人々が使うお金は？",
+      "questionJa": "「この船は1,224の部品の状態で回収されました」と彼は言います。修復長は、どうやって組み立て直すことに成功したのでしょう？",
       "optionsJa": {
-        "A": "エジプト・ポンド。",
-        "B": "ユーロ。",
-        "C": "円。"
+        "A": "もともとの造り手たちの指示書を、パピルスの上に見つけ出した。",
+        "B": "部品をつなぐ考えうるすべての方法を、計算機に試させた。",
+        "C": "浮彫と模型から、古代の造船を独学した。"
       }
     },
-    "eg_cairo_coptic_cairo_q1": {
+    "eg_cairo_saqqara_real_imhotep": {
       "source": {
-        "questionEn": "Which country are we in now?",
+        "questionEn": "'Tourists keep asking me where the movie villain Imhotep is buried,' the student sighs. Who was the real Imhotep?",
         "options": [
           {
             "id": "A",
-            "textEn": "Egypt."
+            "textEn": "Djoser's minister, who most scholars think designed this pyramid."
           },
           {
             "id": "B",
-            "textEn": "India."
+            "textEn": "A doctor who wrote the first book of medicine and was later made king."
           },
           {
             "id": "C",
-            "textEn": "Italy."
+            "textEn": "A priest who cursed the tomb robbers and was buried alive as punishment."
           }
         ],
         "correctOptionId": "A"
       },
-      "questionJa": "今、わたしたちはどの国にいる？",
+      "questionJa": "「観光客は、映画の悪役イムホテプがどこに葬られているか、ずっと聞いてくるんです」と学生はため息をつきます。本物のイムホテプは、どんな人だったのでしょう？",
       "optionsJa": {
-        "A": "エジプト。",
-        "B": "インド。",
-        "C": "イタリア。"
+        "A": "ジェセル王の大臣で、多くの学者がこのピラミッドを設計したと考える人。",
+        "B": "最初の医学の本を書き、のちに王にされた医者。",
+        "C": "墓泥棒たちを呪い、その罰として生き埋めにされた神官。"
       }
     },
-    "eg_cairo_coptic_cairo_q2": {
+    "eg_cairo_saqqara_real_imhotep@A2": {
       "source": {
-        "questionEn": "Which river runs through this city?",
+        "questionEn": "'People always ask me where the movie bad guy Imhotep is,' the student says. Who was the real Imhotep?",
         "options": [
           {
             "id": "A",
-            "textEn": "The Nile."
+            "textEn": "King Djoser's officer. Many think he planned this pyramid."
           },
           {
             "id": "B",
-            "textEn": "The Thames."
+            "textEn": "A doctor who wrote the first medicine book and then became king."
           },
           {
             "id": "C",
-            "textEn": "The Seine."
+            "textEn": "A priest who cursed thieves and then was buried alive for it."
           }
         ],
         "correctOptionId": "A"
       },
-      "questionJa": "この町を流れる川は？",
+      "questionJa": "「みんな、映画の悪役イムホテプはどこにいるのかって、いつも聞くんです」と学生は言います。本物のイムホテプは、誰だったのでしょう？",
       "optionsJa": {
-        "A": "ナイル川。",
-        "B": "テムズ川。",
-        "C": "セーヌ川。"
+        "A": "ジェセル王の役人。多くの人が、彼がこのピラミッドを設計したと考えている。",
+        "B": "最初の医学の本を書き、そのあと王になった医者。",
+        "C": "泥棒たちを呪い、そのために生き埋めにされた神官。"
       }
     },
-    "eg_cairo_coptic_cairo_q3": {
+    "eg_cairo_saqqara_real_imhotep@B2": {
       "source": {
-        "questionEn": "What money do people use here?",
+        "questionEn": "'Visitors constantly ask where the film villain Imhotep lies,' the student sighs. Who was the historical Imhotep?",
         "options": [
           {
             "id": "A",
-            "textEn": "The Egyptian pound."
+            "textEn": "Djoser's vizier, widely credited with designing this step pyramid."
           },
           {
             "id": "B",
-            "textEn": "The euro."
+            "textEn": "A physician who authored the first medical text and was later crowned."
           },
           {
             "id": "C",
-            "textEn": "The yen."
+            "textEn": "A priest entombed alive as punishment for cursing the tomb robbers."
           }
         ],
         "correctOptionId": "A"
       },
-      "questionJa": "ここで人々が使うお金は？",
+      "questionJa": "「訪れる人は、映画の悪役イムホテプがどこに眠っているか、絶えず聞いてくるんです」と学生はため息をつきます。歴史上のイムホテプは、誰だったのでしょう？",
       "optionsJa": {
-        "A": "エジプト・ポンド。",
-        "B": "ユーロ。",
-        "C": "円。"
+        "A": "ジェセル王の宰相で、この階段ピラミッドを設計したと広く考えられている人。",
+        "B": "最初の医学書を著し、のちに王位に就いた医者。",
+        "C": "墓泥棒を呪った罰として、生きたまま墓に閉じ込められた神官。"
       }
     },
-    "eg_luxor_karnak_q1": {
+    "eg_cairo_saqqara_dummy_chapels": {
       "source": {
-        "questionEn": "Which country are we in now?",
+        "questionEn": "'There are doors carved on these chapels, but you can't go inside,' he says. Why were they built?",
         "options": [
           {
             "id": "A",
-            "textEn": "Egypt."
+            "textEn": "As shops where visiting families bought gifts for the king."
           },
           {
             "id": "B",
-            "textEn": "India."
+            "textEn": "As a stage for the dead king's festival of renewal, forever."
           },
           {
             "id": "C",
-            "textEn": "Italy."
+            "textEn": "As homes for the workers' families while the pyramid was built."
           }
         ],
-        "correctOptionId": "A"
+        "correctOptionId": "B"
       },
-      "questionJa": "今、わたしたちはどの国にいる？",
+      "questionJa": "「この礼拝堂には扉が彫ってあるのに、中には入れません」と彼は言います。これらは、なぜ建てられたのでしょう？",
       "optionsJa": {
-        "A": "エジプト。",
-        "B": "インド。",
-        "C": "イタリア。"
+        "A": "訪れた家族が王への贈り物を買う店として。",
+        "B": "死んだ王の若返りの祭りの舞台として、永遠に。",
+        "C": "ピラミッドが建てられる間の、働き手の家族の家として。"
       }
     },
-    "eg_luxor_karnak_q2": {
+    "eg_cairo_saqqara_dummy_chapels@A2": {
       "source": {
-        "questionEn": "Which river runs through this city?",
+        "questionEn": "'These little buildings have doors, but you can't go in,' he says. Why did people build them?",
         "options": [
           {
             "id": "A",
-            "textEn": "The Nile."
+            "textEn": "As shops for people who brought gifts to the king."
           },
           {
             "id": "B",
-            "textEn": "The Thames."
+            "textEn": "So the dead king could have his festival there forever."
           },
           {
             "id": "C",
-            "textEn": "The Seine."
+            "textEn": "As houses for the workers' families during the work."
           }
         ],
-        "correctOptionId": "A"
+        "correctOptionId": "B"
       },
-      "questionJa": "この町を流れる川は？",
+      "questionJa": "「この小さな建物には扉があるのに、中には入れません」と彼は言います。人々は、なぜこれを建てたのでしょう？",
       "optionsJa": {
-        "A": "ナイル川。",
-        "B": "テムズ川。",
-        "C": "セーヌ川。"
+        "A": "王に贈り物を持ってきた人のための店として。",
+        "B": "死んだ王が、そこで祭りを永遠に行えるように。",
+        "C": "工事の間の、働き手の家族の家として。"
       }
     },
-    "eg_luxor_karnak_q3": {
+    "eg_cairo_saqqara_dummy_chapels@B2": {
       "source": {
-        "questionEn": "What money do people use here?",
+        "questionEn": "'These chapels bear carved doors, yet none can be entered,' he observes. What was their purpose?",
         "options": [
           {
             "id": "A",
-            "textEn": "The Egyptian pound."
+            "textEn": "Shops where pilgrims purchased offerings for the king."
           },
           {
             "id": "B",
-            "textEn": "The euro."
+            "textEn": "A stage for the dead king's renewal festival, for eternity."
           },
           {
             "id": "C",
-            "textEn": "The yen."
+            "textEn": "Lodgings for the builders' families during construction."
           }
         ],
-        "correctOptionId": "A"
+        "correctOptionId": "B"
       },
-      "questionJa": "ここで人々が使うお金は？",
+      "questionJa": "「この礼拝堂には扉が彫られていますが、どれにも入れません」と彼は言います。これらの目的は何だったのでしょう？",
       "optionsJa": {
-        "A": "エジプト・ポンド。",
-        "B": "ユーロ。",
-        "C": "円。"
+        "A": "巡礼者が王への供え物を買う店。",
+        "B": "死んだ王の若返りの祭りのための、永遠の舞台。",
+        "C": "工事の間の、造り手の家族の住まい。"
       }
     },
-    "eg_luxor_valley_of_kings_q1": {
+    "eg_cairo_saqqara_curse_for_priests": {
       "source": {
-        "questionEn": "Which country are we in now?",
+        "questionEn": "'Real curse texts are here at Saqqara, not in Tutankhamun's tomb,' he says. Who do experts think these old curses were mainly for?",
         "options": [
           {
             "id": "A",
-            "textEn": "Egypt."
+            "textEn": "Tomb robbers, warning them that they would die very soon."
           },
           {
             "id": "B",
-            "textEn": "India."
+            "textEn": "The king's enemies, so that they could never rest in peace."
           },
           {
             "id": "C",
-            "textEn": "Italy."
+            "textEn": "The tomb's priests, telling them to keep it clean and pure."
           }
         ],
-        "correctOptionId": "A"
+        "correctOptionId": "C"
       },
-      "questionJa": "今、わたしたちはどの国にいる？",
+      "questionJa": "「本物の呪いの文は、ツタンカーメンの墓ではなく、ここサッカラにあります」と彼は言います。専門家は、こうした古い呪いが主に誰に向けたものだと考えているのでしょう？",
       "optionsJa": {
-        "A": "エジプト。",
-        "B": "インド。",
-        "C": "イタリア。"
+        "A": "墓泥棒。すぐにも死ぬぞと警告した。",
+        "B": "王の敵。決して安らかに眠れないように。",
+        "C": "墓の神官。墓を清潔で清らかに保てと告げた。"
       }
     },
-    "eg_luxor_valley_of_kings_q2": {
+    "eg_cairo_saqqara_curse_for_priests@A2": {
       "source": {
-        "questionEn": "Which river runs through this city?",
+        "questionEn": "'The real curse words are here, not in Tutankhamun's tomb,' he says. Who do experts think they were for?",
         "options": [
           {
             "id": "A",
-            "textEn": "The Nile."
+            "textEn": "Thieves. The words said thieves would die soon."
           },
           {
             "id": "B",
-            "textEn": "The Thames."
+            "textEn": "The king's enemies, so they could never rest."
           },
           {
             "id": "C",
-            "textEn": "The Seine."
+            "textEn": "The tomb's priests. They had to keep it pure."
           }
         ],
-        "correctOptionId": "A"
+        "correctOptionId": "C"
       },
-      "questionJa": "この町を流れる川は？",
+      "questionJa": "「本物の呪いの言葉は、ツタンカーメンの墓ではなく、ここにあります」と彼は言います。専門家は、それが誰に向けたものだと考えているのでしょう？",
       "optionsJa": {
-        "A": "ナイル川。",
-        "B": "テムズ川。",
-        "C": "セーヌ川。"
+        "A": "泥棒。泥棒はもうすぐ死ぬ、と書いてあった。",
+        "B": "王の敵。決して休めないように。",
+        "C": "墓の神官。彼らは墓を清らかに保たなければならなかった。"
       }
     },
-    "eg_luxor_valley_of_kings_q3": {
+    "eg_cairo_saqqara_curse_for_priests@B2": {
       "source": {
-        "questionEn": "What money do people use here?",
+        "questionEn": "'Genuine tomb curses are found here at Saqqara, not in Tutankhamun's tomb,' he notes. To whom do scholars believe they were chiefly addressed?",
         "options": [
           {
             "id": "A",
-            "textEn": "The Egyptian pound."
+            "textEn": "Tomb robbers, warning them of a swift and certain death."
           },
           {
             "id": "B",
-            "textEn": "The euro."
+            "textEn": "The king's foes, denying them peace in the afterlife."
           },
           {
             "id": "C",
-            "textEn": "The yen."
+            "textEn": "The tomb's priests, charged with keeping it ritually pure."
           }
         ],
-        "correctOptionId": "A"
+        "correctOptionId": "C"
       },
-      "questionJa": "ここで人々が使うお金は？",
+      "questionJa": "「本物の墓の呪いは、ツタンカーメンの墓ではなく、ここサッカラで見つかります」と彼は言います。学者は、それが主に誰に宛てられたものだと考えているのでしょう？",
       "optionsJa": {
-        "A": "エジプト・ポンド。",
-        "B": "ユーロ。",
-        "C": "円。"
+        "A": "墓泥棒。すみやかで確実な死を警告した。",
+        "B": "王の敵。あの世での安らぎを奪った。",
+        "C": "墓の神官。墓を儀礼のうえで清らかに保つことを任されていた。"
       }
     },
-    "eg_cairo_finale_q1": {
+    "eg_cairo_citadel_clock_exchange": {
       "source": {
-        "questionEn": "Which country are we in now?",
+        "questionEn": "The old man looks up at the iron clock tower. 'This clock was a gift from the King of France,' he says. What is Egypt said to have given France in return?",
         "options": [
           {
             "id": "A",
-            "textEn": "Egypt."
+            "textEn": "Two hundred Arabian horses for the French army."
           },
           {
             "id": "B",
-            "textEn": "India."
+            "textEn": "A golden throne from the citadel, now in a Paris museum."
           },
           {
             "id": "C",
-            "textEn": "Italy."
+            "textEn": "An obelisk from Luxor Temple, which now stands in Paris."
           }
         ],
-        "correctOptionId": "A"
+        "correctOptionId": "C"
       },
-      "questionJa": "今、わたしたちはどの国にいる？",
+      "questionJa": "老人は鉄の時計塔を見上げます。「この時計は、フランス王からの贈り物だ」と言います。エジプトは、お返しにフランスへ何を贈ったと言われているでしょう？",
       "optionsJa": {
-        "A": "エジプト。",
-        "B": "インド。",
-        "C": "イタリア。"
+        "A": "フランス軍のための、200頭のアラブ馬。",
+        "B": "城塞の金の玉座。いまはパリの博物館にある。",
+        "C": "ルクソール神殿のオベリスク。いまはパリに立っている。"
       }
     },
-    "eg_cairo_finale_q2": {
+    "eg_cairo_citadel_clock_exchange@A2": {
       "source": {
-        "questionEn": "Which river runs through this city?",
+        "questionEn": "The old man looks up at the iron clock. 'The King of France gave us this clock,' he says. What did Egypt give France, people say?",
         "options": [
           {
             "id": "A",
-            "textEn": "The Nile."
+            "textEn": "Two hundred horses for the French army."
           },
           {
             "id": "B",
-            "textEn": "The Thames."
+            "textEn": "A gold chair from this castle, now in a Paris museum."
           },
           {
             "id": "C",
-            "textEn": "The Seine."
+            "textEn": "A tall stone from Luxor Temple. It now stands in Paris."
           }
         ],
-        "correctOptionId": "A"
+        "correctOptionId": "C"
       },
-      "questionJa": "この町を流れる川は？",
+      "questionJa": "老人は鉄の時計を見上げます。「フランス王が、わしらにこの時計をくれたんだ」と言います。人々の話では、エジプトはフランスに何をあげたのでしょう？",
       "optionsJa": {
-        "A": "ナイル川。",
-        "B": "テムズ川。",
-        "C": "セーヌ川。"
+        "A": "フランス軍のための200頭の馬。",
+        "B": "この城の金の椅子。いまはパリの博物館にある。",
+        "C": "ルクソール神殿の背の高い石。いまはパリに立っている。"
       }
     },
-    "eg_cairo_finale_q3": {
+    "eg_cairo_citadel_clock_exchange@B2": {
       "source": {
-        "questionEn": "What money do people use here?",
+        "questionEn": "Gazing up at the iron clock tower, the old man explains that it was a present from the French king. What is Egypt said to have offered France in exchange?",
         "options": [
           {
             "id": "A",
-            "textEn": "The Egyptian pound."
+            "textEn": "Two hundred Arabian horses for the French cavalry."
           },
           {
             "id": "B",
-            "textEn": "The euro."
+            "textEn": "A golden throne from the citadel, now displayed in a Paris museum."
           },
           {
             "id": "C",
-            "textEn": "The yen."
+            "textEn": "An obelisk from Luxor Temple, which now towers over a Paris square."
           }
         ],
-        "correctOptionId": "A"
+        "correctOptionId": "C"
       },
-      "questionJa": "ここで人々が使うお金は？",
+      "questionJa": "鉄の時計塔を見上げながら、老人は、それがフランス王からの贈り物だったと説明します。エジプトは、引き換えにフランスへ何を差し出したと言われているでしょう？",
       "optionsJa": {
-        "A": "エジプト・ポンド。",
-        "B": "ユーロ。",
-        "C": "円。"
+        "A": "フランスの騎兵隊のための、200頭のアラブ馬。",
+        "B": "城塞の金の玉座。いまはパリの博物館に展示されている。",
+        "C": "ルクソール神殿のオベリスク。いまはパリの広場にそびえている。"
       }
     },
-    "eg_cairo_finale_q4": {
+    "eg_cairo_citadel_closed_gate": {
       "source": {
-        "questionEn": "What language do most people here speak?",
+        "questionEn": "'In 1811, the Mamluk leaders were invited here for a ceremony,' he says quietly. 'They drank coffee and went down the narrow road.' What happened at the gate?",
         "options": [
           {
             "id": "A",
-            "textEn": "Arabic."
+            "textEn": "The gate was closed, and soldiers fired at them from the walls."
           },
           {
             "id": "B",
-            "textEn": "French."
+            "textEn": "They were given new titles and sent home with gifts."
           },
           {
             "id": "C",
-            "textEn": "Japanese."
+            "textEn": "They refused to leave and took over the citadel for a week."
           }
         ],
         "correctOptionId": "A"
       },
-      "questionJa": "ここで多くの人が話す言葉は？",
+      "questionJa": "「1811年、マムルークの長たちが、式に招かれてここへ来た」と彼は静かに言います。「彼らはコーヒーを飲み、細い道を下りていった」。門で、何が起きたのでしょう？",
       "optionsJa": {
-        "A": "アラビア語。",
-        "B": "フランス語。",
-        "C": "日本語。"
+        "A": "門が閉められ、兵が壁の上から彼らを撃った。",
+        "B": "新しい称号を与えられ、贈り物を持たされて家に帰された。",
+        "C": "立ち去るのを拒み、1週間、城塞を乗っ取った。"
       }
     },
-    "eg_cairo_finale_q5": {
+    "eg_cairo_citadel_closed_gate@A2": {
       "source": {
-        "questionEn": "Which way does the Nile flow?",
+        "questionEn": "'In 1811, the Mamluk leaders came here for a big event,' he says quietly. 'They drank coffee and went down the narrow road.' What happened at the gate?",
         "options": [
           {
             "id": "A",
-            "textEn": "To the north."
+            "textEn": "The gate closed, and soldiers shot at them from the walls."
           },
           {
             "id": "B",
-            "textEn": "To the south."
+            "textEn": "They got new jobs and went home with presents."
           },
           {
             "id": "C",
-            "textEn": "To the west."
+            "textEn": "They did not leave, and they took the castle for a week."
           }
         ],
         "correctOptionId": "A"
       },
-      "questionJa": "ナイル川はどちらへ流れる？",
+      "questionJa": "「1811年、マムルークの長たちが、大きな行事のためにここへ来た」と彼は静かに言います。「彼らはコーヒーを飲み、細い道を下りていった」。門で、何が起きたのでしょう？",
       "optionsJa": {
-        "A": "北へ。",
-        "B": "南へ。",
-        "C": "西へ。"
+        "A": "門が閉まり、兵たちが壁の上から彼らを撃った。",
+        "B": "新しい役目をもらい、贈り物を持って家に帰った。",
+        "C": "帰らずに、1週間、城を取った。"
       }
     },
-    "eg_luxor_finale_q1": {
+    "eg_cairo_citadel_closed_gate@B2": {
       "source": {
-        "questionEn": "Which country are we in now?",
+        "questionEn": "'In 1811 the Mamluk chiefs were summoned here for a ceremony,' he says softly. 'They took coffee, then filed down the narrow lane.' What awaited them at the gate?",
         "options": [
           {
             "id": "A",
-            "textEn": "Egypt."
+            "textEn": "The gates were sealed, and troops opened fire from the walls."
           },
           {
             "id": "B",
-            "textEn": "India."
+            "textEn": "They received fresh titles and were sent home laden with gifts."
           },
           {
             "id": "C",
-            "textEn": "Italy."
+            "textEn": "They refused to depart and held the citadel themselves for a week."
           }
         ],
         "correctOptionId": "A"
       },
-      "questionJa": "今、わたしたちはどの国にいる？",
+      "questionJa": "「1811年、マムルークの長たちが式のためにここへ呼び出された」と彼は静かに言います。「彼らはコーヒーを飲み、列をなして細い道を下った」。門で、彼らを何が待ち受けていたのでしょう？",
       "optionsJa": {
-        "A": "エジプト。",
-        "B": "インド。",
-        "C": "イタリア。"
+        "A": "門が閉ざされ、兵が壁の上から発砲した。",
+        "B": "新しい称号を受け、贈り物をどっさり持たされて家に帰された。",
+        "C": "立ち去るのを拒み、1週間、自分たちで城塞を押さえた。"
       }
     },
-    "eg_luxor_finale_q2": {
+    "eg_cairo_citadel_one_survivor": {
       "source": {
-        "questionEn": "Which river runs through this city?",
+        "questionEn": "'They say one man got away,' he says. How does the famous story describe his escape?",
         "options": [
           {
             "id": "A",
-            "textEn": "The Nile."
+            "textEn": "He hid inside a mosque until it was dark."
           },
           {
             "id": "B",
-            "textEn": "The Thames."
+            "textEn": "He jumped down from the walls on his horse."
           },
           {
             "id": "C",
-            "textEn": "The Seine."
+            "textEn": "He paid the guards with the gold he carried."
           }
         ],
-        "correctOptionId": "A"
+        "correctOptionId": "B"
       },
-      "questionJa": "この町を流れる川は？",
+      "questionJa": "「一人だけ逃げ延びた男がいるそうだ」と彼は言います。有名な話では、彼の脱出はどう語られているでしょう？",
       "optionsJa": {
-        "A": "ナイル川。",
-        "B": "テムズ川。",
-        "C": "セーヌ川。"
+        "A": "暗くなるまで、モスクの中に隠れていた。",
+        "B": "馬に乗ったまま、城壁から跳び下りた。",
+        "C": "持っていた金で、見張りの兵を買収した。"
       }
     },
-    "eg_luxor_finale_q3": {
+    "eg_cairo_citadel_one_survivor@A2": {
       "source": {
-        "questionEn": "What money do people use here?",
+        "questionEn": "'People say one man got away,' he says. In the famous story, how did he get away?",
         "options": [
           {
             "id": "A",
-            "textEn": "The Egyptian pound."
+            "textEn": "He hid in a mosque until it was night."
           },
           {
             "id": "B",
-            "textEn": "The euro."
+            "textEn": "He jumped from the wall on his horse."
           },
           {
             "id": "C",
-            "textEn": "The yen."
+            "textEn": "He gave all of his gold to the guards."
           }
         ],
-        "correctOptionId": "A"
+        "correctOptionId": "B"
       },
-      "questionJa": "ここで人々が使うお金は？",
+      "questionJa": "「一人だけ逃げた男がいると言われている」と彼は言います。有名な話では、彼はどうやって逃げたのでしょう？",
       "optionsJa": {
-        "A": "エジプト・ポンド。",
-        "B": "ユーロ。",
-        "C": "円。"
+        "A": "夜になるまで、モスクに隠れた。",
+        "B": "馬に乗ったまま、壁から跳んだ。",
+        "C": "自分の金をすべて見張りの兵に渡した。"
       }
     },
-    "eg_luxor_finale_q4": {
+    "eg_cairo_citadel_one_survivor@B2": {
       "source": {
-        "questionEn": "What language do most people here speak?",
+        "questionEn": "'Legend has it that a single man escaped,' he says. How does the popular tale describe his flight?",
         "options": [
           {
             "id": "A",
-            "textEn": "Arabic."
+            "textEn": "He concealed himself in a mosque until nightfall."
           },
           {
             "id": "B",
-            "textEn": "French."
+            "textEn": "He leapt from the ramparts on horseback."
           },
           {
             "id": "C",
-            "textEn": "Japanese."
+            "textEn": "He bribed the guards with all the gold he had on him."
           }
         ],
-        "correctOptionId": "A"
+        "correctOptionId": "B"
       },
-      "questionJa": "ここで多くの人が話す言葉は？",
+      "questionJa": "「言い伝えでは、たった一人が逃げたという」と彼は言います。よく知られた話では、彼の逃走はどう語られているでしょう？",
       "optionsJa": {
-        "A": "アラビア語。",
-        "B": "フランス語。",
-        "C": "日本語。"
+        "A": "日暮れまで、モスクに身を隠した。",
+        "B": "馬に乗ったまま、城壁から跳んだ。",
+        "C": "持っていた金をすべて使って、見張りの兵を買収した。"
       }
     },
-    "eg_luxor_finale_q5": {
+    "eg_cairo_islamic_barbers_gate": {
       "source": {
-        "questionEn": "Which way does the Nile flow?",
+        "questionEn": "'This gate of Al-Azhar is called the Barbers' Gate,' the student says, holding her phone. Why does a mosque gate have that name?",
         "options": [
           {
             "id": "A",
-            "textEn": "To the north."
+            "textEn": "Only barbers were allowed to pray near it."
           },
           {
             "id": "B",
-            "textEn": "To the south."
+            "textEn": "The man who built it had worked as a barber."
           },
           {
             "id": "C",
-            "textEn": "To the west."
+            "textEn": "Students got their heads shaved outside it."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "「アズハルのこの門は、床屋の門と呼ばれています」と、学生が電話を手に言います。モスクの門に、なぜそんな名前が付いているのでしょう？",
+      "optionsJa": {
+        "A": "床屋だけが、その近くで祈ることを許されていた。",
+        "B": "それを建てた人が、床屋として働いていた。",
+        "C": "学生たちが、その外で頭を剃ってもらった。"
+      }
+    },
+    "eg_cairo_islamic_barbers_gate@A2": {
+      "source": {
+        "questionEn": "'This door of Al-Azhar is called the Barbers' Gate,' the student says. Why?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Only barbers could pray near it."
+          },
+          {
+            "id": "B",
+            "textEn": "The man who built it was a barber before."
+          },
+          {
+            "id": "C",
+            "textEn": "Students had their heads shaved outside it."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "「アズハルのこの扉は、床屋の門と呼ばれています」と学生は言います。なぜでしょう？",
+      "optionsJa": {
+        "A": "床屋だけが、その近くで祈ることができた。",
+        "B": "それを建てた人は、前は床屋だった。",
+        "C": "学生たちが、その外で頭を剃ってもらった。"
+      }
+    },
+    "eg_cairo_islamic_barbers_gate@B2": {
+      "source": {
+        "questionEn": "Phone in hand, the student explains that this entrance to Al-Azhar is known as the Barbers' Gate. Why would a mosque gate bear such a name?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Prayer beside it was reserved for barbers alone."
+          },
+          {
+            "id": "B",
+            "textEn": "Its builder had once earned his living as a barber."
+          },
+          {
+            "id": "C",
+            "textEn": "Students once had their heads shaved just outside it."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "電話を手に、学生は、アズハルのこの入口が床屋の門と呼ばれていると説明します。モスクの門が、なぜそんな名前を持つのでしょう？",
+      "optionsJa": {
+        "A": "その横で祈ることは、床屋だけに許されていた。",
+        "B": "それを建てた人は、かつて床屋で生計を立てていた。",
+        "C": "学生たちが、かつてそのすぐ外で頭を剃ってもらっていた。"
+      }
+    },
+    "eg_cairo_islamic_empty_tomb": {
+      "source": {
+        "questionEn": "A coffin lies under the great dome of Sultan Hasan's mosque. 'Is the sultan himself sleeping here?' the grandmother asks on the phone. What is the answer?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "No. His body was never found. His two young sons lie here."
+          },
+          {
+            "id": "B",
+            "textEn": "Yes. He was buried here on the day the mosque was finished."
+          },
+          {
+            "id": "C",
+            "textEn": "No. He asked to be buried in Mecca, so the coffin is empty."
           }
         ],
         "correctOptionId": "A"
       },
-      "questionJa": "ナイル川はどちらへ流れる？",
+      "questionJa": "スルタン・ハサンのモスクの大きなドームの下に、棺があります。「スルタンご本人が、ここで眠っているのかい？」と、祖母が電話で尋ねます。答えはどれでしょう？",
       "optionsJa": {
-        "A": "北へ。",
-        "B": "南へ。",
-        "C": "西へ。"
+        "A": "いいえ。遺体は見つからなかった。ここに眠るのは、幼い二人の息子。",
+        "B": "はい。モスクが完成したその日に、ここに葬られた。",
+        "C": "いいえ。メッカに葬られることを望んだので、棺は空っぽだ。"
+      }
+    },
+    "eg_cairo_islamic_empty_tomb@A2": {
+      "source": {
+        "questionEn": "There is a coffin under the big dome. On the phone, the grandmother asks, 'Is the sultan here?' What is the answer?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "No. No one found his body. His two little sons are here."
+          },
+          {
+            "id": "B",
+            "textEn": "Yes. People put him here when the mosque was finished."
+          },
+          {
+            "id": "C",
+            "textEn": "No. He wanted to be in Mecca, so the coffin is empty."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "大きなドームの下に、棺があります。電話で祖母が「スルタンはここにいるのかい？」と聞きます。答えはどれでしょう？",
+      "optionsJa": {
+        "A": "いいえ。誰も彼の遺体を見つけなかった。ここにいるのは、幼い二人の息子。",
+        "B": "はい。モスクが完成したとき、人々が彼をここに納めた。",
+        "C": "いいえ。彼はメッカにいたかったので、棺は空っぽだ。"
+      }
+    },
+    "eg_cairo_islamic_empty_tomb@B2": {
+      "source": {
+        "questionEn": "A coffin rests beneath the great dome. Over the phone, the grandmother asks whether the sultan himself lies here. What is the answer?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "No. His body was never recovered; his two young sons lie here."
+          },
+          {
+            "id": "B",
+            "textEn": "Yes. He was laid to rest here once the mosque was completed."
+          },
+          {
+            "id": "C",
+            "textEn": "No. He wished to be buried in Mecca, so the coffin stands empty."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "大きなドームの下に、棺が置かれています。電話越しに、祖母は、スルタン本人がここに眠っているのかと尋ねます。答えはどれでしょう？",
+      "optionsJa": {
+        "A": "いいえ。遺体は見つからなかった。幼い二人の息子がここに眠る。",
+        "B": "はい。モスクが完成すると、ここに葬られた。",
+        "C": "いいえ。メッカに葬られることを望んだので、棺は空のままだ。"
+      }
+    },
+    "eg_cairo_islamic_two_minarets": {
+      "source": {
+        "questionEn": "'The first plan had four minarets,' the student says, 'but there are only two.' Why did the builders stop?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The sultan decided that two looked more beautiful against the sky."
+          },
+          {
+            "id": "B",
+            "textEn": "One fell in 1361, killing about 300 people, children among them."
+          },
+          {
+            "id": "C",
+            "textEn": "A new law said that no mosque in Cairo could have more than two."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「最初の計画では、ミナレットは4本でした」と学生は言います。「でも、2本しかありません」。建てる人たちは、なぜやめたのでしょう？",
+      "optionsJa": {
+        "A": "スルタンが、空を背に2本の方が美しく見えると決めた。",
+        "B": "1361年に1本が倒れ、子どもを含む約300人が亡くなった。",
+        "C": "新しい法で、カイロのどのモスクも2本より多くは持てなくなった。"
+      }
+    },
+    "eg_cairo_islamic_two_minarets@A2": {
+      "source": {
+        "questionEn": "'The first plan had four towers, but there are only two,' the student says. Why did they stop?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The sultan thought two looked more beautiful in the sky."
+          },
+          {
+            "id": "B",
+            "textEn": "One fell in 1361. About 300 people died, children too."
+          },
+          {
+            "id": "C",
+            "textEn": "A new law said a mosque in Cairo could have only two."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「最初の計画では塔が4本でしたが、2本しかありません」と学生は言います。なぜ、やめたのでしょう？",
+      "optionsJa": {
+        "A": "スルタンが、空に2本の方が美しく見えると思った。",
+        "B": "1361年に1本が倒れた。約300人が亡くなり、子どももいた。",
+        "C": "新しい法で、カイロのモスクは2本しか持てなくなった。"
+      }
+    },
+    "eg_cairo_islamic_two_minarets@B2": {
+      "source": {
+        "questionEn": "'Four minarets were originally planned,' the student says, 'yet only two stand.' Why was the plan abandoned?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The sultan judged that two would look more graceful against the sky."
+          },
+          {
+            "id": "B",
+            "textEn": "One collapsed in 1361, killing some 300 people, including children."
+          },
+          {
+            "id": "C",
+            "textEn": "A new decree limited every mosque in the city to two minarets."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「もともとはミナレットが4本計画されていました」と学生は言います。「けれど、立っているのは2本だけ」。計画は、なぜ断念されたのでしょう？",
+      "optionsJa": {
+        "A": "スルタンが、空を背に2本の方が優美に見えると判断した。",
+        "B": "1361年に1本が崩れ落ち、子どもを含む約300人が亡くなった。",
+        "C": "新しい布告で、町のどのモスクもミナレットは2本までとされた。"
+      }
+    },
+    "eg_cairo_khan_tombs_below": {
+      "source": {
+        "questionEn": "The perfume seller grins. 'Do you know what is under this market?' Before the market was built, what was here?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The tombs of the Fatimid caliphs, the old rulers of Cairo."
+          },
+          {
+            "id": "B",
+            "textEn": "A Roman fort, built long ago to guard the river crossing."
+          },
+          {
+            "id": "C",
+            "textEn": "A large lake where the sultans kept their royal boats."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "香油売りがにやりと笑います。「この市場の下に何があるか、知ってるかい？」。市場が建てられる前、ここには何があったのでしょう？",
+      "optionsJa": {
+        "A": "カイロの昔の支配者、ファーティマ朝のカリフたちの墓。",
+        "B": "昔、川の渡り場を守るために築かれた、ローマの砦。",
+        "C": "スルタンたちが王の船を置いていた、大きな湖。"
+      }
+    },
+    "eg_cairo_khan_tombs_below@A2": {
+      "source": {
+        "questionEn": "The perfume seller smiles. 'What is under this market?' What was here before the market?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The tombs of Cairo's old Fatimid rulers."
+          },
+          {
+            "id": "B",
+            "textEn": "An old Roman fort that watched the river."
+          },
+          {
+            "id": "C",
+            "textEn": "A big lake for the sultans' own boats."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "香油売りがほほえみます。「この市場の下には何がある？」。市場の前、ここには何があったのでしょう？",
+      "optionsJa": {
+        "A": "カイロの昔のファーティマ朝の支配者たちの墓。",
+        "B": "川を見張っていた、古いローマの砦。",
+        "C": "スルタンたち自身の船のための、大きな湖。"
+      }
+    },
+    "eg_cairo_khan_tombs_below@B2": {
+      "source": {
+        "questionEn": "The perfume merchant grins: 'Any idea what lies beneath this market?' What occupied the site before the market was built?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The burial place of the Fatimid caliphs."
+          },
+          {
+            "id": "B",
+            "textEn": "A Roman fortress guarding a river crossing."
+          },
+          {
+            "id": "C",
+            "textEn": "A lake where the sultans moored their boats."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "香油の商人がにやりと笑います。「この市場の下に何が眠っているか、分かるかい？」。市場が建つ前、この場所には何があったのでしょう？",
+      "optionsJa": {
+        "A": "ファーティマ朝のカリフたちの墓所。",
+        "B": "川の渡り場を守るローマの要塞。",
+        "C": "スルタンたちが船をつないでいた湖。"
+      }
+    },
+    "eg_cairo_khan_closed_city": {
+      "source": {
+        "questionEn": "'A thousand years ago, could you have bargained here?' he asks. In Fatimid times, could ordinary people walk these streets?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Yes. It was already the busiest market in the city."
+          },
+          {
+            "id": "B",
+            "textEn": "Yes, as long as they paid a small fee at the gate."
+          },
+          {
+            "id": "C",
+            "textEn": "No. It was a palace city, closed to ordinary people."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "「千年前、ここで値切ることができたと思うかい？」と彼は尋ねます。ファーティマ朝のころ、ふつうの人はこの通りを歩けたのでしょうか？",
+      "optionsJa": {
+        "A": "はい。すでに町でいちばんにぎやかな市場だった。",
+        "B": "はい。門で少しの料金を払いさえすれば。",
+        "C": "いいえ。ふつうの人には閉じた、宮殿の町だった。"
+      }
+    },
+    "eg_cairo_khan_closed_city@A2": {
+      "source": {
+        "questionEn": "'A thousand years ago, could you buy things here?' he asks. Could normal people walk here in Fatimid times?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Yes. It was already the biggest market in town."
+          },
+          {
+            "id": "B",
+            "textEn": "Yes, if they paid a little money at the gate."
+          },
+          {
+            "id": "C",
+            "textEn": "No. It was a palace city, closed to normal people."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "「千年前、ここで物が買えたと思うかい？」と彼は尋ねます。ファーティマ朝のころ、ふつうの人はここを歩けたのでしょうか？",
+      "optionsJa": {
+        "A": "はい。すでに町でいちばん大きな市場だった。",
+        "B": "はい。門で少しお金を払えば。",
+        "C": "いいえ。ふつうの人には閉じた、宮殿の町だった。"
+      }
+    },
+    "eg_cairo_khan_closed_city@B2": {
+      "source": {
+        "questionEn": "'Could you have haggled here a millennium ago?' he asks. In the Fatimid era, were ordinary people free to walk these streets?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Yes; it was already the city's busiest marketplace."
+          },
+          {
+            "id": "B",
+            "textEn": "Yes, provided they paid a modest fee at the gate."
+          },
+          {
+            "id": "C",
+            "textEn": "No; it was a palace city barred to the common people."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "「千年前、ここで値切れたと思うかい？」と彼は尋ねます。ファーティマ朝の時代、ふつうの人はこの通りを自由に歩けたのでしょうか？",
+      "optionsJa": {
+        "A": "はい。すでに町でいちばんにぎやかな市場だった。",
+        "B": "はい。門でわずかな料金を払うという条件で。",
+        "C": "いいえ。庶民が締め出された、宮殿の町だった。"
+      }
+    },
+    "eg_cairo_khan_fishawy_guests": {
+      "source": {
+        "questionEn": "'Tired? Go to that old café,' he says. 'It has been open since 1797.' Who has sat at its tables over the years?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Only kings and their guests, until it opened to all in 1990."
+          },
+          {
+            "id": "B",
+            "textEn": "Writers and thinkers, such as Nobel winner Naguib Mahfouz."
+          },
+          {
+            "id": "C",
+            "textEn": "Mostly sailors, because it once stood on the bank of the Nile."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「疲れたかい？ あの古いカフェへ行くといい」と彼は言います。「1797年から開いているんだ」。長い年月、そのテーブルには誰が座ってきたのでしょう？",
+      "optionsJa": {
+        "A": "王とその客だけ。1990年に誰でも入れるようになるまで。",
+        "B": "作家や知識人。たとえばノーベル賞を受けたナギーブ・マフフーズ。",
+        "C": "主に船乗り。かつてナイルの岸にあったから。"
+      }
+    },
+    "eg_cairo_khan_fishawy_guests@A2": {
+      "source": {
+        "questionEn": "'Tired? Go to that old café,' he says. 'It opened in 1797.' Who sat there over the years?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Only kings and their friends, until the year 1990."
+          },
+          {
+            "id": "B",
+            "textEn": "Writers and thinkers, like the writer Naguib Mahfouz."
+          },
+          {
+            "id": "C",
+            "textEn": "Mostly sailors, because it was by the river Nile."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「疲れたかい？ あの古いカフェへ行くといい」と彼は言います。「1797年に開いたんだ」。長い年月、そこには誰が座ったのでしょう？",
+      "optionsJa": {
+        "A": "王とその友だちだけ。1990年まで。",
+        "B": "作家や知識人。たとえば作家ナギーブ・マフフーズ。",
+        "C": "主に船乗り。ナイル川のそばにあったから。"
+      }
+    },
+    "eg_cairo_khan_fishawy_guests@B2": {
+      "source": {
+        "questionEn": "'Weary? Try that old café,' he says. 'It has served customers since 1797.' Who has frequented it over the years?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Royalty and their guests alone, until it admitted the public in 1990."
+          },
+          {
+            "id": "B",
+            "textEn": "Writers and intellectuals, Nobel laureate Naguib Mahfouz among them."
+          },
+          {
+            "id": "C",
+            "textEn": "Chiefly boatmen, since it once stood on the Nile bank."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「疲れたかい？ あの古いカフェに行ってごらん」と彼は言います。「1797年から客をもてなしてきたんだ」。長い年月、そこによく通ってきたのは誰でしょう？",
+      "optionsJa": {
+        "A": "王族とその客だけ。1990年に一般の人を入れるまで。",
+        "B": "作家や知識人。ノーベル賞受賞者のナギーブ・マフフーズもその一人。",
+        "C": "主に船頭。かつてナイルの岸にあったから。"
+      }
+    },
+    "eg_cairo_coptic_hanging_on": {
+      "source": {
+        "questionEn": "'You just climbed twenty-nine steps,' the young woman says. What is the Hanging Church actually built on top of?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Wooden poles set deep into the old riverbed."
+          },
+          {
+            "id": "B",
+            "textEn": "A gate tower of a Roman fortress called Babylon."
+          },
+          {
+            "id": "C",
+            "textEn": "The roof of an older church that was buried by sand."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「いま、29段を上ってきましたね」と若い女性が言います。吊り下げ教会は、実は何の上に建っているのでしょう？",
+      "optionsJa": {
+        "A": "昔の川床に深く打ち込まれた木の杭。",
+        "B": "バビロンと呼ばれるローマの要塞の、門の塔。",
+        "C": "砂に埋もれた、もっと古い教会の屋根。"
+      }
+    },
+    "eg_cairo_coptic_hanging_on@A2": {
+      "source": {
+        "questionEn": "'You went up twenty-nine steps,' she says. What is the Hanging Church on top of?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Wooden poles set in the old bed of the river."
+          },
+          {
+            "id": "B",
+            "textEn": "A gate tower of an old Roman fort called Babylon."
+          },
+          {
+            "id": "C",
+            "textEn": "The roof of an older church, now under the sand."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「29段、上ってきましたね」と彼女は言います。吊り下げ教会は、何の上にあるのでしょう？",
+      "optionsJa": {
+        "A": "昔の川床に立てた木の杭。",
+        "B": "バビロンと呼ばれる古いローマの砦の、門の塔。",
+        "C": "もっと古い教会の屋根。いまは砂の下にある。"
+      }
+    },
+    "eg_cairo_coptic_hanging_on@B2": {
+      "source": {
+        "questionEn": "'You've just climbed twenty-nine steps,' she remarks. What does the Hanging Church actually rest upon?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Timber piles driven deep into the ancient riverbed."
+          },
+          {
+            "id": "B",
+            "textEn": "A gatehouse tower of the Roman fortress of Babylon."
+          },
+          {
+            "id": "C",
+            "textEn": "The roof of an earlier church long buried by sand."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「たったいま、29段を上ってきましたね」と彼女は言います。吊り下げ教会は、実は何の上に載っているのでしょう？",
+      "optionsJa": {
+        "A": "古代の川床に深く打ち込まれた木の杭。",
+        "B": "ローマのバビロン要塞の、門楼の塔。",
+        "C": "長く砂に埋もれていた、以前の教会の屋根。"
+      }
+    },
+    "eg_cairo_coptic_geniza": {
+      "source": {
+        "questionEn": "'Let me tell you about papers nobody could throw away,' she says. In the storeroom of the nearby synagogue, why were old writings kept for centuries?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The rabbis were paid by the city to keep every tax paper."
+          },
+          {
+            "id": "B",
+            "textEn": "The dry room was used to hide money and gold during wars."
+          },
+          {
+            "id": "C",
+            "textEn": "Papers that might show God's name could not be thrown away."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "「誰も捨てられなかった紙の話をさせて」と彼女は言います。近くのシナゴーグの物置に、古い書き物が何世紀も残されたのはなぜでしょう？",
+      "optionsJa": {
+        "A": "ラビたちが町からお金をもらって、税の書類をすべて保管していた。",
+        "B": "その乾いた部屋は、戦争の間、お金や金を隠すのに使われた。",
+        "C": "神の名が書かれているかもしれない紙は、捨てられなかった。"
+      }
+    },
+    "eg_cairo_coptic_geniza@A2": {
+      "source": {
+        "questionEn": "'I will tell you about papers no one could throw away,' she says. Why did the old synagogue keep its old papers?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The city paid the rabbis to keep every tax paper."
+          },
+          {
+            "id": "B",
+            "textEn": "People hid money in that dry room during wars."
+          },
+          {
+            "id": "C",
+            "textEn": "Papers that might have God's name had to be kept."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "「誰も捨てられなかった紙の話をするね」と彼女は言います。古いシナゴーグは、なぜ古い紙を取っておいたのでしょう？",
+      "optionsJa": {
+        "A": "町がラビたちにお金を払って、税の書類をすべて取っておかせた。",
+        "B": "戦争の間、人々がその乾いた部屋にお金を隠した。",
+        "C": "神の名があるかもしれない紙は、取っておかなければならなかった。"
+      }
+    },
+    "eg_cairo_coptic_geniza@B2": {
+      "source": {
+        "questionEn": "'Let me tell you about papers no one dared discard,' she says. Why did writings accumulate for centuries in the nearby synagogue's storeroom?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The city paid the rabbis to preserve every single tax record."
+          },
+          {
+            "id": "B",
+            "textEn": "The dry chamber served as a hiding place for money in wartime."
+          },
+          {
+            "id": "C",
+            "textEn": "Anything that might bear God's name could not simply be discarded."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "「誰もあえて捨てなかった紙の話をさせて」と彼女は言います。近くのシナゴーグの物置に、書き物が何世紀もたまっていったのはなぜでしょう？",
+      "optionsJa": {
+        "A": "町がラビたちにお金を払い、税の記録を一つ残らず保存させた。",
+        "B": "その乾いた部屋は、戦時にお金の隠し場所になった。",
+        "C": "神の名が記されているかもしれない物は、簡単には捨てられなかった。"
+      }
+    },
+    "eg_cairo_coptic_moses_well": {
+      "source": {
+        "questionEn": "'Behind the synagogue there is a well with a fence around it,' she says. What does local tradition say about this well?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Baby Moses was found here, and Mary drew water here for Jesus."
+          },
+          {
+            "id": "B",
+            "textEn": "A sultan drank from it here before a great battle."
+          },
+          {
+            "id": "C",
+            "textEn": "A Roman soldier hid a treasure in it that was never found."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「シナゴーグの裏に、柵で囲まれた井戸があるの」と彼女は言います。土地の言い伝えは、この井戸について何と言っているでしょう？",
+      "optionsJa": {
+        "A": "赤ん坊のモーセがここで見つかり、マリアがここでイエスのために水を汲んだ。",
+        "B": "スルタンが大きな戦いの前に、ここでこの水を飲んだ。",
+        "C": "ローマの兵士がこの中に宝を隠し、それは見つからなかった。"
+      }
+    },
+    "eg_cairo_coptic_moses_well@A2": {
+      "source": {
+        "questionEn": "'There is an old well behind the synagogue,' she says. What do people here say about it?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Baby Moses was found here, and Mary got water here for Jesus."
+          },
+          {
+            "id": "B",
+            "textEn": "A great sultan drank water from it before a big battle."
+          },
+          {
+            "id": "C",
+            "textEn": "A Roman soldier hid his gold in it, and no one ever found it."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「シナゴーグの裏に古い井戸があるの」と彼女は言います。ここの人たちは、それについて何と言っているでしょう？",
+      "optionsJa": {
+        "A": "赤ん坊のモーセがここで見つかり、マリアがここでイエスのために水を汲んだ。",
+        "B": "偉大なスルタンが、大きな戦いの前に、その水を飲んだ。",
+        "C": "ローマの兵士がその中に自分の金を隠し、誰も見つけなかった。"
+      }
+    },
+    "eg_cairo_coptic_moses_well@B2": {
+      "source": {
+        "questionEn": "'Behind the synagogue lies a fenced well,' she says. What does local tradition tell of it?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Here the infant Moses was found, and here Mary drew water to bathe Jesus."
+          },
+          {
+            "id": "B",
+            "textEn": "A sultan drank from it on the eve of a great battle."
+          },
+          {
+            "id": "C",
+            "textEn": "A Roman soldier concealed treasure in it that has never been recovered."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「シナゴーグの裏に、柵で囲まれた井戸があるの」と彼女は言います。土地の言い伝えは、それについて何を語っているでしょう？",
+      "optionsJa": {
+        "A": "ここで赤ん坊のモーセが見つかり、ここでマリアがイエスを洗う水を汲んだ。",
+        "B": "スルタンが大きな戦いの前夜に、その水を飲んだ。",
+        "C": "ローマの兵士がその中に宝を隠し、いまだに取り戻されていない。"
+      }
+    },
+    "eg_cairo_finale_merer_diary": {
+      "source": {
+        "questionEn": "'Let's start with the oldest writing about the pyramids,' the guide says. A papyrus diary kept by an official named Merer was found in 2013. What does it record?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "His team shipping white limestone from Tura to Giza by boat."
+          },
+          {
+            "id": "B",
+            "textEn": "A list of the slaves who died while building the pyramid."
+          },
+          {
+            "id": "C",
+            "textEn": "The king's secret plan for a hidden room inside."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「ピラミッドについて、いちばん古い書き物から始めましょう」とガイドが言います。メレルという役人がつけたパピルスの日誌が、2013年に見つかりました。それには何が記録されているでしょう？",
+      "optionsJa": {
+        "A": "彼の一隊が、トゥーラからギザへ、白い石灰岩を船で運んだこと。",
+        "B": "ピラミッドを造る間に死んだ奴隷たちの名簿。",
+        "C": "内部の隠し部屋についての、王の秘密の計画。"
+      }
+    },
+    "eg_cairo_finale_merer_diary@A2": {
+      "source": {
+        "questionEn": "'First, the oldest writing about the pyramids,' the guide says. A man named Merer kept a diary on papyrus. What is in it?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "His team took white stone from Tura to Giza by boat."
+          },
+          {
+            "id": "B",
+            "textEn": "A list of slaves who died while building the pyramid."
+          },
+          {
+            "id": "C",
+            "textEn": "The king's secret plan for a hidden room."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「まず、ピラミッドについていちばん古い書き物です」とガイドが言います。メレルという男性が、パピルスに日誌をつけていました。そこには何が書かれているでしょう？",
+      "optionsJa": {
+        "A": "彼の一隊が、トゥーラからギザへ白い石を船で運んだ。",
+        "B": "ピラミッドを造る間に死んだ奴隷たちの名簿。",
+        "C": "隠し部屋についての、王の秘密の計画。"
+      }
+    },
+    "eg_cairo_finale_merer_diary@B2": {
+      "source": {
+        "questionEn": "'We begin with the earliest written record of the pyramids,' the guide announces. The papyrus logbook of an official called Merer surfaced in 2013. What does it document?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "His crew ferrying fine white limestone from Tura to Giza."
+          },
+          {
+            "id": "B",
+            "textEn": "A roll of the slaves who perished building the pyramid."
+          },
+          {
+            "id": "C",
+            "textEn": "The king's covert design for a concealed chamber."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「ピラミッドについて、最古の書かれた記録から始めます」とガイドが告げます。メレルという役人のパピルスの業務日誌が、2013年に見つかりました。それは何を記録しているでしょう？",
+      "optionsJa": {
+        "A": "彼の一隊が、トゥーラからギザへ上質の白い石灰岩を船で運んだこと。",
+        "B": "ピラミッドを造る中で死んだ奴隷たちの名簿。",
+        "C": "隠し部屋についての、王のひそかな設計。"
+      }
+    },
+    "eg_cairo_finale_builders_tombs": {
+      "source": {
+        "questionEn": "'In 1990, a tourist's horse tripped over a wall hidden in the sand,' she says. What was the wall, and what did it suggest about the builders?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "A prison for slaves, showing the pyramids were built by force."
+          },
+          {
+            "id": "B",
+            "textEn": "A wall of Napoleon's camp, built to watch the desert."
+          },
+          {
+            "id": "C",
+            "textEn": "Tombs of the builders, some with bread and beer for the next life."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "「1990年、観光客を乗せた馬が、砂に隠れた壁につまずきました」と彼女は言います。その壁は何で、造った人々について何を示したのでしょう？",
+      "optionsJa": {
+        "A": "奴隷の牢屋。ピラミッドが力ずくで造られたことを示した。",
+        "B": "砂漠を見張るために築かれた、ナポレオンの陣地の壁。",
+        "C": "造った人々の墓。あの世のためのパンとビールが添えられたものもあった。"
+      }
+    },
+    "eg_cairo_finale_builders_tombs@A2": {
+      "source": {
+        "questionEn": "'In 1990, a horse fell over a wall under the sand,' she says. What was the wall?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "A prison for the slaves who were made to build them."
+          },
+          {
+            "id": "B",
+            "textEn": "A wall of Napoleon's army camp in the desert."
+          },
+          {
+            "id": "C",
+            "textEn": "Tombs of the builders, with food for the next life."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "「1990年、馬が砂の下の壁につまずいて倒れました」と彼女は言います。その壁は何だったのでしょう？",
+      "optionsJa": {
+        "A": "それらを無理やり建てさせられた奴隷たちの牢屋。",
+        "B": "砂漠にあった、ナポレオンの軍の陣地の壁。",
+        "C": "造った人々の墓。あの世のための食べ物が添えられていた。"
+      }
+    },
+    "eg_cairo_finale_builders_tombs@B2": {
+      "source": {
+        "questionEn": "'In 1990, a tourist's horse stumbled on a wall concealed beneath the sand,' she says. What was it, and what did it imply about the builders?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "A slave prison, confirming that the pyramids were raised by force."
+          },
+          {
+            "id": "B",
+            "textEn": "A rampart from Napoleon's camp, built to survey the open desert."
+          },
+          {
+            "id": "C",
+            "textEn": "The builders' own tombs, some with bread and beer for the afterlife."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "「1990年、観光客の馬が、砂の下に隠れた壁につまずきました」と彼女は言います。それは何で、造った人々について何を示唆したのでしょう？",
+      "optionsJa": {
+        "A": "奴隷の牢屋。ピラミッドが力ずくで建てられたことを裏付けた。",
+        "B": "開けた砂漠を見渡すために築かれた、ナポレオンの陣地の防壁。",
+        "C": "造った人々自身の墓。あの世のためのパンとビールが添えられたものもあった。"
+      }
+    },
+    "eg_cairo_finale_battle_place": {
+      "source": {
+        "questionEn": "'In 1798, Napoleon is said to have told his soldiers that forty centuries were watching them from these pyramids,' she says. Where was the 'Battle of the Pyramids' actually fought?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Right here, at the foot of the Great Pyramid itself."
+          },
+          {
+            "id": "B",
+            "textEn": "By the Nile near the village of Embaba, far away."
+          },
+          {
+            "id": "C",
+            "textEn": "Up on the plateau, right between the three pyramids."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「1798年、ナポレオンは兵たちに、このピラミッドから四十世紀が君たちを見つめている、と言ったとされます」と彼女は言います。「ピラミッドの戦い」は、実際にはどこで戦われたのでしょう？",
+      "optionsJa": {
+        "A": "まさにここ、大ピラミッドそのもののふもと。",
+        "B": "ナイルのそばのエンババ村の近く。遠く離れた所。",
+        "C": "台地の上の、三つのピラミッドのちょうど間。"
+      }
+    },
+    "eg_cairo_finale_battle_place@A2": {
+      "source": {
+        "questionEn": "'People say that in 1798, Napoleon told his soldiers that four thousand years were watching them from these pyramids,' she says. Where was the 'Battle of the Pyramids'?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Right here, just next to the Great Pyramid itself."
+          },
+          {
+            "id": "B",
+            "textEn": "By the Nile, near a village called Embaba, far away."
+          },
+          {
+            "id": "C",
+            "textEn": "On the high ground between the three pyramids."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「1798年、ナポレオンは兵たちに、このピラミッドから四千年が君たちを見ている、と言ったそうです」と彼女は言います。「ピラミッドの戦い」は、どこであったのでしょう？",
+      "optionsJa": {
+        "A": "まさにここ、大ピラミッドそのもののすぐ隣。",
+        "B": "ナイルのそばの、エンババという村の近く。遠い所。",
+        "C": "三つのピラミッドの間の高台。"
+      }
+    },
+    "eg_cairo_finale_battle_place@B2": {
+      "source": {
+        "questionEn": "'In 1798 Napoleon reportedly told his troops that forty centuries gazed down on them from these pyramids,' she says. Where did the 'Battle of the Pyramids' actually take place?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "On this very spot, at the foot of the Great Pyramid."
+          },
+          {
+            "id": "B",
+            "textEn": "Near Embaba on the Nile, with the pyramids on the horizon."
+          },
+          {
+            "id": "C",
+            "textEn": "Up on the plateau, in the space among the three pyramids."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「1798年、ナポレオンは部隊に、このピラミッドから四十世紀が君たちを見下ろしている、と言ったと伝えられます」と彼女は言います。「ピラミッドの戦い」は、実際にはどこで起きたのでしょう？",
+      "optionsJa": {
+        "A": "まさにこの場所、大ピラミッドのふもと。",
+        "B": "ナイルのほとりのエンババの近く。ピラミッドは地平線に見えるだけ。",
+        "C": "台地の上の、三つのピラミッドの間の場所。"
+      }
+    },
+    "eg_cairo_finale_sphinx_nose": {
+      "source": {
+        "questionEn": "'People say Napoleon's soldiers shot off the Sphinx's nose,' she says. What does the evidence show?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The nose fell off in an earthquake just after the French arrived."
+          },
+          {
+            "id": "B",
+            "textEn": "The French removed the nose and took it to Paris to study."
+          },
+          {
+            "id": "C",
+            "textEn": "A drawing from 1737, before Napoleon came, already shows no nose."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "「ナポレオンの兵がスフィンクスの鼻を撃ち落とした、と言われます」と彼女は言います。証拠は何を示しているでしょう？",
+      "optionsJa": {
+        "A": "フランス人が来た直後の地震で、鼻が落ちた。",
+        "B": "フランス人が鼻を取り外し、調べるためにパリへ持っていった。",
+        "C": "ナポレオンが来る前の1737年の絵に、すでに鼻がない。"
+      }
+    },
+    "eg_cairo_finale_sphinx_nose@A2": {
+      "source": {
+        "questionEn": "'People say Napoleon's men shot the Sphinx's nose off,' she says. What is true?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "An earthquake broke the nose just after the French came."
+          },
+          {
+            "id": "B",
+            "textEn": "The French took the nose to Paris to study it."
+          },
+          {
+            "id": "C",
+            "textEn": "A picture from 1737, before Napoleon, shows no nose."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "「ナポレオンの兵がスフィンクスの鼻を撃ち落とした、と言われます」と彼女は言います。本当はどうなのでしょう？",
+      "optionsJa": {
+        "A": "フランス人が来た直後に、地震で鼻が壊れた。",
+        "B": "フランス人が調べるために、鼻をパリへ持っていった。",
+        "C": "ナポレオンより前の1737年の絵に、鼻がない。"
+      }
+    },
+    "eg_cairo_finale_sphinx_nose@B2": {
+      "source": {
+        "questionEn": "'Popular belief holds that Napoleon's troops blasted off the Sphinx's nose,' she says. What does the evidence indicate?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "An earthquake dislodged it shortly after the French had landed."
+          },
+          {
+            "id": "B",
+            "textEn": "The French detached it and shipped it off to Paris for study."
+          },
+          {
+            "id": "C",
+            "textEn": "A 1737 drawing, decades before Napoleon, already shows it noseless."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "「通説では、ナポレオンの部隊がスフィンクスの鼻を吹き飛ばしたとされます」と彼女は言います。証拠は何を示しているでしょう？",
+      "optionsJa": {
+        "A": "フランス人が上陸してまもなく、地震で外れた。",
+        "B": "フランス人が取り外し、調べるためにパリへ船で送り出した。",
+        "C": "ナポレオンの数十年前、1737年の絵が、すでに鼻のない姿を示している。"
+      }
+    },
+    "eg_cairo_finale_sand_punishment": {
+      "source": {
+        "questionEn": "'My last question is about sand,' the guide says. After the face was damaged, what did people living near the plateau believe about the sand covering it?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "That it was a punishment for damaging the Sphinx."
+          },
+          {
+            "id": "B",
+            "textEn": "That it was a gift from the river to protect the farms."
+          },
+          {
+            "id": "C",
+            "textEn": "That it hid a treasure the king had buried there."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「最後の問いは、砂についてです」とガイドが言います。顔が傷つけられた後、台地の近くに住む人々は、そこを覆う砂について何を信じたのでしょう？",
+      "optionsJa": {
+        "A": "スフィンクスを傷つけたことへの罰だ。",
+        "B": "畑を守るための、川からの贈り物だ。",
+        "C": "王がそこに埋めた宝を隠している。"
+      }
+    },
+    "eg_cairo_finale_sand_punishment@A2": {
+      "source": {
+        "questionEn": "'My last question is about sand,' she says. After the face was broken, what did local people say about the sand?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "It was a punishment for breaking the Sphinx."
+          },
+          {
+            "id": "B",
+            "textEn": "It was a present from the river for the farms."
+          },
+          {
+            "id": "C",
+            "textEn": "It covered a treasure from the king."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「最後の問いは、砂についてです」と彼女は言います。顔が壊された後、地元の人々は砂について何と言ったのでしょう？",
+      "optionsJa": {
+        "A": "スフィンクスを壊したことへの罰だ。",
+        "B": "畑のための、川からの贈り物だ。",
+        "C": "王の宝を覆っている。"
+      }
+    },
+    "eg_cairo_finale_sand_punishment@B2": {
+      "source": {
+        "questionEn": "'My final question concerns sand,' the guide says. Once the face had been damaged, how did locals explain the sand engulfing the plateau?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "As retribution for the attack on the Sphinx."
+          },
+          {
+            "id": "B",
+            "textEn": "As a gift from the river to shield their fields."
+          },
+          {
+            "id": "C",
+            "textEn": "As a cover for treasure the king had hidden."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「最後の問いは、砂に関わるものです」とガイドが言います。顔が傷つけられた後、地元の人々は、台地をのみ込んでいく砂をどう説明したのでしょう？",
+      "optionsJa": {
+        "A": "スフィンクスへの攻撃に対する報いとして。",
+        "B": "畑を守るための、川からの贈り物として。",
+        "C": "王が隠した宝の覆いとして。"
+      }
+    },
+    "eg_cairo_egyptian_museum_corelli_letter": {
+      "source": {
+        "questionEn": "'My first chapter begins with a letter,' the writer says. Two weeks before Lord Carnarvon died in 1923, what was published in New York?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "A letter from Carter asking all readers to stay away from the royal tomb."
+          },
+          {
+            "id": "B",
+            "textEn": "A photo of the king's golden mask with a curse written just under it."
+          },
+          {
+            "id": "C",
+            "textEn": "A novelist's letter warning of 'dire punishment' for entering a sealed tomb."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "「わたしの本の第一章は、手紙から始まる」と作家は言います。1923年にカーナーヴォン卿が亡くなる2週間前、ニューヨークで何が掲載されたのでしょう？",
+      "optionsJa": {
+        "A": "読者みんなに、王の墓へ近づかないよう求めるカーターの手紙。",
+        "B": "すぐ下に呪いの言葉が書かれた、王の金の仮面の写真。",
+        "C": "封じられた墓に入ると「恐ろしい罰」がある、と警告する小説家の手紙。"
+      }
+    },
+    "eg_cairo_egyptian_museum_corelli_letter@A2": {
+      "source": {
+        "questionEn": "'My book starts with a letter,' the writer says. Two weeks before Lord Carnarvon died, what was printed in New York?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "A letter from Carter asking all people not to visit the royal tomb."
+          },
+          {
+            "id": "B",
+            "textEn": "A photo of the king's gold mask with a curse written just under it."
+          },
+          {
+            "id": "C",
+            "textEn": "A writer's letter about terrible punishment for entering closed tombs."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "「わたしの本は、手紙から始まる」と作家は言います。カーナーヴォン卿が亡くなる2週間前、ニューヨークで何が掲載されたのでしょう？",
+      "optionsJa": {
+        "A": "すべての人に、王の墓を訪れないよう求めるカーターの手紙。",
+        "B": "すぐ下に呪いの言葉が書かれた、王の金の仮面の写真。",
+        "C": "閉じた墓に入ることへの恐ろしい罰についての、ある作家の手紙。"
+      }
+    },
+    "eg_cairo_egyptian_museum_corelli_letter@B2": {
+      "source": {
+        "questionEn": "'My opening chapter starts with a letter,' the author says. A fortnight before Lord Carnarvon's death, what appeared in print in New York?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "An appeal from Carter urging the public to keep well away from the tomb."
+          },
+          {
+            "id": "B",
+            "textEn": "A photograph of the king's golden mask with a curse inscribed beneath it."
+          },
+          {
+            "id": "C",
+            "textEn": "A novelist's letter predicting 'dire punishment' for entering a sealed tomb."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "「わたしの第一章は、手紙から始まる」と作家は言います。カーナーヴォン卿が亡くなる2週間前、ニューヨークで何が活字になったのでしょう？",
+      "optionsJa": {
+        "A": "人々に、墓からよく離れているよう強く求めるカーターの呼びかけ。",
+        "B": "下に呪いの言葉が刻まれた、王の金の仮面の写真。",
+        "C": "封じられた墓に入ると「恐ろしい罰」がある、と予言する小説家の手紙。"
+      }
+    },
+    "eg_cairo_egyptian_museum_tommy_rot": {
+      "source": {
+        "questionEn": "The writer frowns at the paper you showed him. 'Surely the man who opened the tomb feared the curse?' What did Howard Carter call the curse?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "'A real warning.' He never went back into the tomb."
+          },
+          {
+            "id": "B",
+            "textEn": "'Tommy-rot', or nonsense. He felt respect, not fear."
+          },
+          {
+            "id": "C",
+            "textEn": "'A private matter.' He refused to speak about it."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "作家は、あなたが見せた紙を見て顔をしかめます。「墓を開けた男は、さすがに呪いを恐れたはずだろう？」。ハワード・カーターは、呪いを何と呼んだのでしょう？",
+      "optionsJa": {
+        "A": "「本物の警告」。彼は二度と墓に戻らなかった。",
+        "B": "「たわごと」、つまりばかげたこと。彼が感じたのは恐れではなく敬意だった。",
+        "C": "「個人的なこと」。彼はそれについて話すのを拒んだ。"
+      }
+    },
+    "eg_cairo_egyptian_museum_tommy_rot@A2": {
+      "source": {
+        "questionEn": "The writer looks at your paper. 'The man who opened the tomb was afraid of the curse, right?' What did Howard Carter call the curse?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "'A real warning.' He never went into the tomb again."
+          },
+          {
+            "id": "B",
+            "textEn": "'Tommy-rot', or nonsense. He felt respect, not fear."
+          },
+          {
+            "id": "C",
+            "textEn": "'A secret.' He did not want to talk about it at all."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "作家はあなたの紙を見ます。「墓を開けた男は、呪いを怖がっていたんだろう？」。ハワード・カーターは、呪いを何と呼んだのでしょう？",
+      "optionsJa": {
+        "A": "「本物の警告」。彼は二度と墓に入らなかった。",
+        "B": "「たわごと」、つまりばかげたこと。彼が感じたのは恐れではなく敬意だった。",
+        "C": "「秘密」。彼はそれについてまったく話したがらなかった。"
+      }
+    },
+    "eg_cairo_egyptian_museum_tommy_rot@B2": {
+      "source": {
+        "questionEn": "The writer scowls at the document you produced. 'Surely the man who opened the tomb dreaded the curse?' How did Howard Carter describe it?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "As 'a genuine warning'; he never once set foot in the tomb again."
+          },
+          {
+            "id": "B",
+            "textEn": "As 'tommy-rot', mere nonsense; he felt respect and awe, not fear."
+          },
+          {
+            "id": "C",
+            "textEn": "As 'a private matter' that he always declined to discuss."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "作家は、あなたが出して見せた資料をにらみます。「墓を開けた男は、さすがに呪いをひどく恐れたはずだろう？」。ハワード・カーターは、呪いをどう言い表したのでしょう？",
+      "optionsJa": {
+        "A": "「本物の警告」として。彼はその後、一度も墓に足を踏み入れなかった。",
+        "B": "「たわごと」、ただのばかげたこととして。彼が感じたのは恐れではなく、敬意と畏れだった。",
+        "C": "いつも話すのを断った「個人的なこと」として。"
+      }
+    },
+    "eg_cairo_egyptian_museum_eight_of_58": {
+      "source": {
+        "questionEn": "'Very well,' the writer sighs. 'But they died one after another, didn't they?' Of the 58 people there when the tomb and the stone coffin were opened, how many died within twelve years?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Eight. The other fifty were still alive."
+          },
+          {
+            "id": "B",
+            "textEn": "Forty. Many of them died in strange accidents."
+          },
+          {
+            "id": "C",
+            "textEn": "Twenty-nine. That is exactly half of them."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「いいだろう」と作家はため息をつきます。「だが、彼らは次々に死んだ。そうだろう？」。墓と石棺が開けられたときにいた58人のうち、12年以内に亡くなったのは何人でしょう？",
+      "optionsJa": {
+        "A": "8人。ほかの50人は、まだ生きていた。",
+        "B": "40人。その多くが奇妙な事故で死んだ。",
+        "C": "29人。ちょうど半分。"
+      }
+    },
+    "eg_cairo_egyptian_museum_eight_of_58@A2": {
+      "source": {
+        "questionEn": "'OK,' the writer says. 'But they died one by one, right?' 58 people were there when the tomb and the stone coffin were opened. How many died in the next twelve years?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Eight. The other fifty were still alive."
+          },
+          {
+            "id": "B",
+            "textEn": "Forty. Many died in strange accidents."
+          },
+          {
+            "id": "C",
+            "textEn": "Twenty-nine. That is half of them."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「分かった」と作家は言います。「でも、彼らは一人ずつ死んだんだろう？」。墓と石棺が開けられたとき、58人がそこにいました。その後12年の間に、何人が亡くなったのでしょう？",
+      "optionsJa": {
+        "A": "8人。ほかの50人は、まだ生きていた。",
+        "B": "40人。多くが奇妙な事故で死んだ。",
+        "C": "29人。それは半分にあたる。"
+      }
+    },
+    "eg_cairo_egyptian_museum_eight_of_58@B2": {
+      "source": {
+        "questionEn": "'Very well,' the writer concedes, 'but surely they perished one after another?' Of the 58 people present at the opening of the tomb and sarcophagus, how many died within a dozen years?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Eight; the remaining fifty were still living."
+          },
+          {
+            "id": "B",
+            "textEn": "Forty, many of them in bizarre accidents."
+          },
+          {
+            "id": "C",
+            "textEn": "Twenty-nine, precisely half."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「いいだろう」と作家はしぶしぶ認めます。「だが、彼らはさすがに次々と死んだだろう？」。墓と石棺が開けられた場に居合わせた58人のうち、12年以内に亡くなったのは何人でしょう？",
+      "optionsJa": {
+        "A": "8人。残りの50人はまだ生きていた。",
+        "B": "40人。その多くが奇妙な事故で。",
+        "C": "29人。ちょうど半分。"
+      }
+    },
+    "eg_cairo_ibn_tulun_parchment": {
+      "source": {
+        "questionEn": "'They say this tower was born from a moment of absent-mindedness,' the young woman says, looking up at the spiral minaret. What does the legend say?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The builder read the plan wrong and put the stairs on the outside."
+          },
+          {
+            "id": "B",
+            "textEn": "An earthquake twisted a straight tower into the shape of a spiral."
+          },
+          {
+            "id": "C",
+            "textEn": "The ruler wound parchment around his finger and called it a plan."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "「この塔は、うっかりから生まれたんだって」と、若い女性が螺旋のミナレットを見上げて言います。言い伝えでは、どんな話でしょう？",
+      "optionsJa": {
+        "A": "建てた人が図面を読み違えて、階段を外側に付けた。",
+        "B": "地震が、まっすぐな塔をねじって螺旋の形にした。",
+        "C": "支配者が羊皮紙を指に巻きつけ、それを設計図だと言った。"
+      }
+    },
+    "eg_cairo_ibn_tulun_parchment@A2": {
+      "source": {
+        "questionEn": "'People say this tower came from a small mistake,' the young woman says. What does the old story say?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The builder read the plan wrong and put the stairs on the outside."
+          },
+          {
+            "id": "B",
+            "textEn": "An earthquake turned a straight tower into the shape of a spiral."
+          },
+          {
+            "id": "C",
+            "textEn": "The ruler rolled parchment around his finger and called it his plan."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "「この塔は、小さなうっかりから生まれたんだって」と若い女性は言います。昔の話では、どうだったのでしょう？",
+      "optionsJa": {
+        "A": "建てた人が図面を読み違えて、階段を外側に付けた。",
+        "B": "地震が、まっすぐな塔を螺旋の形に変えた。",
+        "C": "支配者が羊皮紙を指に巻いて、それを自分の設計図だと言った。"
+      }
+    },
+    "eg_cairo_ibn_tulun_parchment@B2": {
+      "source": {
+        "questionEn": "'Legend says this tower was born of an absent-minded moment,' the young woman remarks, eyeing the spiral minaret. What is the tale?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The builder misread the plans and placed the entire staircase outside."
+          },
+          {
+            "id": "B",
+            "textEn": "An earthquake wrenched a once-straight tower into its present spiral form."
+          },
+          {
+            "id": "C",
+            "textEn": "The ruler, caught winding parchment round his finger, called it his design."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "「言い伝えでは、この塔は上の空の一瞬から生まれたの」と、若い女性は螺旋のミナレットを見つめながら言います。それは、どんな話でしょう？",
+      "optionsJa": {
+        "A": "建てた人が図面を読み違え、階段をそっくり外側に置いた。",
+        "B": "地震が、かつてまっすぐだった塔を今の螺旋の形にねじ曲げた。",
+        "C": "羊皮紙を指に巻いているところを見られた支配者が、それを自分の設計だと言った。"
+      }
+    },
+    "eg_cairo_ibn_tulun_samarra": {
+      "source": {
+        "questionEn": "'But nobody builds a tower by accident,' she admits. What do scholars think about the shape of this minaret?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "It followed a spiral minaret in Samarra, Iraq, and was later rebuilt."
+          },
+          {
+            "id": "B",
+            "textEn": "It was shaped like a snail shell, the old sign of Ibn Tulun's family."
+          },
+          {
+            "id": "C",
+            "textEn": "It was made to hold a great clock that the whole city could see."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「でも、偶然で塔を建てる人はいないよね」と彼女は認めます。学者は、このミナレットの形をどう考えているでしょう？",
+      "optionsJa": {
+        "A": "イラクのサーマッラーの螺旋のミナレットに倣い、のちに建て直された。",
+        "B": "イブン・トゥールーンの一族の古い印である、カタツムリの殻の形にされた。",
+        "C": "町じゅうから見える大時計を載せるために造られた。"
+      }
+    },
+    "eg_cairo_ibn_tulun_samarra@A2": {
+      "source": {
+        "questionEn": "'But no one makes a tower by mistake,' she says. What do experts think?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "It copied a spiral tower in Samarra, Iraq, and was rebuilt later."
+          },
+          {
+            "id": "B",
+            "textEn": "It looks like a snail shell, the old sign of Ibn Tulun's family."
+          },
+          {
+            "id": "C",
+            "textEn": "It was made to hold a big clock for the whole city to see."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「でも、間違って塔を造る人はいないよね」と彼女は言います。専門家は、どう考えているでしょう？",
+      "optionsJa": {
+        "A": "イラクのサーマッラーの螺旋の塔をまね、のちに建て直された。",
+        "B": "イブン・トゥールーンの一族の古い印である、カタツムリの殻に似ている。",
+        "C": "町じゅうの人が見られる大きな時計を載せるために造られた。"
+      }
+    },
+    "eg_cairo_ibn_tulun_samarra@B2": {
+      "source": {
+        "questionEn": "'Then again, no one raises a tower by accident,' she concedes. What is the scholarly view of this minaret's form?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "It echoed Samarra's spiral minaret; today's stone tower came later."
+          },
+          {
+            "id": "B",
+            "textEn": "It was modeled on a snail shell, the emblem of Ibn Tulun's dynasty."
+          },
+          {
+            "id": "C",
+            "textEn": "It was designed to house a great clock visible across the city."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「とはいえ、偶然で塔を建てる人はいないよね」と彼女は認めます。このミナレットの形について、学者の見方はどうでしょう？",
+      "optionsJa": {
+        "A": "サーマッラーの螺旋のミナレットに倣った。今の石の塔は、のちの時代のもの。",
+        "B": "イブン・トゥールーンの王朝の紋章である、カタツムリの殻を手本にした。",
+        "C": "町じゅうから見える大時計を収めるように設計された。"
+      }
+    },
+    "eg_cairo_ibn_tulun_well_legend": {
+      "source": {
+        "questionEn": "'So this well was made for lovers to see each other's faces, right?' she insists. Put the two stories together. What do they show about the well?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "It was dug only so that young lovers could see their future in it."
+          },
+          {
+            "id": "B",
+            "textEn": "The love story is one of the house's legends, like the flood story."
+          },
+          {
+            "id": "C",
+            "textEn": "Noah's ark really did land here, so the well must have real powers."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「じゃあ、この井戸は、恋人たちがお互いの顔を見るために作られたんでしょ？」と彼女は言い張ります。二つの話を合わせてみましょう。それは井戸について何を示しているでしょう？",
+      "optionsJa": {
+        "A": "若い恋人たちがその中に未来を見られるようにするためだけに掘られた。",
+        "B": "恋の話は、洪水の話のように、この家の言い伝えの一つ。",
+        "C": "ノアの方舟が本当にここに着いたので、井戸には本物の力があるに違いない。"
+      }
+    },
+    "eg_cairo_ibn_tulun_well_legend@A2": {
+      "source": {
+        "questionEn": "'So this well was made to show lovers' faces, right?' she says. Think about the two stories together. What do they show?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "People made it only so that lovers could see their future in it."
+          },
+          {
+            "id": "B",
+            "textEn": "The love story is one of the house's old stories, like the flood."
+          },
+          {
+            "id": "C",
+            "textEn": "Noah's ark really stopped here, so the well has a real power."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「じゃあ、この井戸は恋人の顔を見せるために作られたんでしょ？」と彼女は言います。二つの話をいっしょに考えてみましょう。それは何を示しているでしょう？",
+      "optionsJa": {
+        "A": "恋人たちがその中に未来を見られるようにするためだけに、人々が作った。",
+        "B": "恋の話は、洪水の話のように、この家の昔話の一つ。",
+        "C": "ノアの方舟が本当にここに止まったので、井戸には本物の力がある。"
+      }
+    },
+    "eg_cairo_ibn_tulun_well_legend@B2": {
+      "source": {
+        "questionEn": "'So the well was made for lovers to glimpse their beloved, wasn't it?' she presses. Taking both stories together, what do they reveal about the well?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "That it was dug solely so that lovers could foresee their future in it."
+          },
+          {
+            "id": "B",
+            "textEn": "That the love tale is one of the house's legends, like the flood story."
+          },
+          {
+            "id": "C",
+            "textEn": "That Noah's ark truly came to rest here, granting the well real powers."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「じゃあ、この井戸は、恋人が愛する人の顔をちらりと見るために作られたんでしょ？」と彼女は詰め寄ります。二つの話を合わせると、井戸について何が明らかになるでしょう？",
+      "optionsJa": {
+        "A": "恋人たちがその中に未来を予見できるようにするためだけに掘られたこと。",
+        "B": "恋の話は、洪水の話のように、この家の言い伝えの一つだということ。",
+        "C": "ノアの方舟が本当にここに止まり、井戸に本物の力を与えたこと。"
+      }
+    },
+    "eg_luxor_karnak_scarab_walk": {
+      "source": {
+        "questionEn": "'Now walk around the scarab seven times, and do not say your wish,' says Abdu. Is this custom as old as the stone scarab?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Yes. Priests in the time of the pharaohs walked around it seven times before every festival."
+          },
+          {
+            "id": "B",
+            "textEn": "No. The custom is modern, but the statue is a real one from the time of Amenhotep III."
+          },
+          {
+            "id": "C",
+            "textEn": "No. Both the custom and the statue were made for visitors in the twentieth century."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「さあ、スカラベのまわりを7回歩きなさい。願いごとは口に出さずに」とアブドゥが言います。この習わしは、石のスカラベと同じくらい古いのでしょうか？",
+      "optionsJa": {
+        "A": "はい。ファラオの時代の神官たちは、祭りのたびにその前で、まわりを7回歩いた。",
+        "B": "いいえ。習わしは新しいが、像はアメンヘテプ3世の時代の本物である。",
+        "C": "いいえ。習わしも像も、20世紀に訪れる人のために作られた。"
+      }
+    },
+    "eg_luxor_karnak_scarab_walk@A2": {
+      "source": {
+        "questionEn": "Abdu says, 'Walk around the scarab seven times. Do not say your wish.' Is this custom as old as the stone scarab?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Yes. Long ago, priests walked around it seven times before every festival."
+          },
+          {
+            "id": "B",
+            "textEn": "No. The custom is new, but the statue is really old. It is from the time of Amenhotep III."
+          },
+          {
+            "id": "C",
+            "textEn": "No. People made the custom and the statue for visitors about a hundred years ago."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "アブドゥが言います。「スカラベのまわりを7回歩きなさい。願いごとは言わないで」。この習わしは、石のスカラベと同じくらい古いのでしょうか？",
+      "optionsJa": {
+        "A": "はい。昔、神官たちは祭りのたびにその前で、まわりを7回歩いた。",
+        "B": "いいえ。習わしは新しいが、像は本当に古い。アメンヘテプ3世の時代のものだ。",
+        "C": "いいえ。百年ほど前に、人々が訪れる人のために習わしと像を作った。"
+      }
+    },
+    "eg_luxor_karnak_scarab_walk@B2": {
+      "source": {
+        "questionEn": "'Circle the scarab seven times, and keep your wish to yourself,' Abdu instructs. Does this custom date back as far as the stone scarab itself?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Yes. Priests in the age of the pharaohs circled it seven times ahead of every festival."
+          },
+          {
+            "id": "B",
+            "textEn": "No. The custom is a modern one, though the statue is a genuine relic from the reign of Amenhotep III."
+          },
+          {
+            "id": "C",
+            "textEn": "No. Both the custom and the statue were created for visitors in the twentieth century."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「スカラベのまわりを7回まわりなさい。願いごとは胸にしまっておいて」とアブドゥは指示します。この習わしは、石のスカラベそのものと同じほど昔にさかのぼるのでしょうか？",
+      "optionsJa": {
+        "A": "はい。ファラオの時代の神官は、祭りのたびにその前に、まわりを7回まわった。",
+        "B": "いいえ。習わしは新しいものだが、像はアメンヘテプ3世の治世の本物の遺物である。",
+        "C": "いいえ。習わしも像も、20世紀に訪れる人のために作られた。"
+      }
+    },
+    "eg_luxor_karnak_hatshepsut_obelisk": {
+      "source": {
+        "questionEn": "Abdu lowers his voice. 'They say the next king tried to wipe out the queen's memory.' Then why is Queen Hatshepsut's tall obelisk still standing?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "It was never pulled down. Its lower part ended up inside the stone of a later gate, and Thutmose III added his own words to it."
+          },
+          {
+            "id": "B",
+            "textEn": "The queen's priests buried it deep in the sand, and it was dug out again only after the king died."
+          },
+          {
+            "id": "C",
+            "textEn": "It fell down long ago, and archaeologists stood it up again in the twentieth century."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "アブドゥが声をひそめます。「次の王は、女王の記憶を消し去ろうとしたと言われている」。では、なぜハトシェプスト女王の高いオベリスクは今も立っているのでしょうか？",
+      "optionsJa": {
+        "A": "一度も引き倒されなかった。下の部分は後の門の石の中に収まることになり、トトメス3世がそこに自分の言葉を書き足した。",
+        "B": "女王の神官たちが砂の奥深くに埋め、王の死後になってやっと再び掘り出された。",
+        "C": "昔に倒れ、20世紀に考古学者たちが立て直した。"
+      }
+    },
+    "eg_luxor_karnak_hatshepsut_obelisk@A2": {
+      "source": {
+        "questionEn": "Abdu speaks quietly. 'People say the next king tried to wipe out the queen's name.' So why is Queen Hatshepsut's tall obelisk still standing?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Nobody pulled it down. Its lower part ended up inside the stone of a newer gate, and Thutmose III added his own words to it."
+          },
+          {
+            "id": "B",
+            "textEn": "The queen's priests hid it under the sand. People dug it out after the king died."
+          },
+          {
+            "id": "C",
+            "textEn": "It fell down long ago. People stood it up again about a hundred years ago."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "アブドゥが小声で話します。「次の王は、女王の名前を消し去ろうとしたと言われている」。では、なぜハトシェプスト女王の高いオベリスクは今も立っているのでしょうか？",
+      "optionsJa": {
+        "A": "誰も引き倒さなかった。下の部分は新しい門の石の中に収まることになり、トトメス3世がそこに自分の言葉を書き足した。",
+        "B": "女王の神官たちが砂の下に隠した。王が死んだ後に、人々が掘り出した。",
+        "C": "昔に倒れた。百年ほど前に、人々がまた立てた。"
+      }
+    },
+    "eg_luxor_karnak_hatshepsut_obelisk@B2": {
+      "source": {
+        "questionEn": "Abdu drops his voice. 'They say the king who came after her set out to erase the queen's memory.' Why, then, does Queen Hatshepsut's towering obelisk still stand?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "It was never toppled. Its base ended up encased in the masonry of a later gateway, and Thutmose III had his own inscription added to it."
+          },
+          {
+            "id": "B",
+            "textEn": "The queen's priests concealed it beneath the sand, and it was only uncovered after the king's death."
+          },
+          {
+            "id": "C",
+            "textEn": "It collapsed long ago and was re-erected during the twentieth century."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "アブドゥが声を落とします。「女王の後に来た王は、女王の記憶を消そうとしたと言われている」。それなら、なぜハトシェプスト女王のそびえ立つオベリスクは今も立っているのでしょうか？",
+      "optionsJa": {
+        "A": "一度も倒されなかった。土台は後の門の石組みに包み込まれることになり、トトメス3世が自分の碑文を書き足させた。",
+        "B": "女王の神官たちが砂の下に隠し、王の死後になってようやく掘り出された。",
+        "C": "昔に崩れ落ち、20世紀に立て直された。"
+      }
+    },
+    "eg_luxor_karnak_cachette": {
+      "source": {
+        "questionEn": "Abdu points to a wide, empty courtyard. 'Here you see nothing,' he says. What was found under this ground in 1903?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "A secret room filled with gold for the king's life after death."
+          },
+          {
+            "id": "B",
+            "textEn": "The tomb of a high priest, still closed, with his whole family."
+          },
+          {
+            "id": "C",
+            "textEn": "More than 700 stone statues and about 17,000 objects made of bronze."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "アブドゥは広くて何もない中庭を指さします。「ここには何も見えないだろう」と彼は言います。1903年、この地面の下から何が見つかったのでしょうか？",
+      "optionsJa": {
+        "A": "王の死後の暮らしのための、金で満たされた秘密の部屋。",
+        "B": "閉じられたままの、大神官とその家族全員の墓。",
+        "C": "700体を超える石の像と、およそ1万7千の青銅の品。"
+      }
+    },
+    "eg_luxor_karnak_cachette@A2": {
+      "source": {
+        "questionEn": "Abdu points to a big, empty courtyard. 'You see nothing here,' he says. What did people find under this ground in 1903?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "A secret room full of gold for the king's life after death."
+          },
+          {
+            "id": "B",
+            "textEn": "The closed tomb of a high priest and his whole family."
+          },
+          {
+            "id": "C",
+            "textEn": "More than 700 stone statues and about 17,000 bronze things."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "アブドゥは大きくて何もない中庭を指さします。「ここには何も見えないだろう」と彼は言います。1903年、人々はこの地面の下で何を見つけたのでしょうか？",
+      "optionsJa": {
+        "A": "王の死後の暮らしのための、金でいっぱいの秘密の部屋。",
+        "B": "閉じられた、大神官とその家族全員の墓。",
+        "C": "700体を超える石の像と、およそ1万7千の青銅の物。"
+      }
+    },
+    "eg_luxor_karnak_cachette@B2": {
+      "source": {
+        "questionEn": "Gesturing at a broad, empty courtyard, Abdu remarks, 'There is nothing to see here.' What lay beneath this ground when it was dug in 1903?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "A concealed chamber packed with gold for the king's afterlife."
+          },
+          {
+            "id": "B",
+            "textEn": "A high priest's sealed tomb, together with his entire family."
+          },
+          {
+            "id": "C",
+            "textEn": "Over 700 stone statues and roughly 17,000 bronze objects."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "広くて何もない中庭を身ぶりで示して、アブドゥは「ここには見る物は何もない」と言います。1903年に掘られたとき、この地面の下には何があったのでしょうか？",
+      "optionsJa": {
+        "A": "王の死後の世界のための、金を詰め込んだ隠し部屋。",
+        "B": "家族全員とともにある、大神官の封印された墓。",
+        "C": "700体を超える石の像と、およそ1万7千の青銅の品。"
+      }
+    },
+    "eg_luxor_valley_of_kings_carter_diary": {
+      "source": {
+        "questionEn": "Hasan says, 'On 26 November 1922, Carter looked into the tomb by candlelight. Lord Carnarvon asked, \"Can you see anything?\"' What answer did Carter write in his diary that day?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Yes, wonderful things."
+          },
+          {
+            "id": "B",
+            "textEn": "Not yet. Only dust and broken stones."
+          },
+          {
+            "id": "C",
+            "textEn": "Yes, it is wonderful."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "ハサンが言います。「1922年11月26日、カーターはろうそくの明かりで墓の中をのぞいた。カーナヴォン卿が『何か見えるか』と聞いた」。その日、カーターは日誌にどんな答えを書いたでしょうか？",
+      "optionsJa": {
+        "A": "ええ、すばらしい物が。",
+        "B": "まだです。ほこりと割れた石だけです。",
+        "C": "ええ、すばらしい。"
+      }
+    },
+    "eg_luxor_valley_of_kings_carter_diary@A2": {
+      "source": {
+        "questionEn": "Hasan says, 'On 26 November 1922, Carter looked into the tomb with a candle. Lord Carnarvon asked, \"Can you see anything?\"' What did Carter write in his diary that day?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Yes, wonderful things."
+          },
+          {
+            "id": "B",
+            "textEn": "Not yet. Only dust and broken stones."
+          },
+          {
+            "id": "C",
+            "textEn": "Yes, it is wonderful."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "ハサンが言います。「1922年11月26日、カーターはろうそくを持って墓の中をのぞいた。カーナヴォン卿が『何か見えるか』と聞いた」。その日、カーターは日誌に何と書いたでしょうか？",
+      "optionsJa": {
+        "A": "ええ、すばらしい物が。",
+        "B": "まだです。ほこりと割れた石だけです。",
+        "C": "ええ、すばらしい。"
+      }
+    },
+    "eg_luxor_valley_of_kings_carter_diary@B2": {
+      "source": {
+        "questionEn": "'On 26 November 1922,' Hasan recounts, 'Carter peered into the tomb by candlelight, and Lord Carnarvon asked, \"Can you see anything?\"' What reply did Carter record in his diary that very day?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Yes, wonderful things."
+          },
+          {
+            "id": "B",
+            "textEn": "Not yet. Only dust and broken stones."
+          },
+          {
+            "id": "C",
+            "textEn": "Yes, it is wonderful."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "「1922年11月26日」とハサンは語ります。「カーターはろうそくの明かりで墓の中をのぞき込み、カーナヴォン卿が『何か見えるか』と聞いた」。まさにその日、カーターは日誌にどんな返事を記録したでしょうか？",
+      "optionsJa": {
+        "A": "ええ、すばらしい物が。",
+        "B": "まだです。ほこりと割れた石だけです。",
+        "C": "ええ、すばらしい。"
+      }
+    },
+    "eg_luxor_valley_of_kings_hidden_tombs": {
+      "source": {
+        "questionEn": "'You will find no pyramids in this valley,' says Hasan. Why were the kings of this time buried in a lonely valley, and not under pyramids?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The priests of Karnak did not allow any new pyramids near the river."
+          },
+          {
+            "id": "B",
+            "textEn": "They knew the old pyramids had been robbed, so they hid their tombs in the rock."
+          },
+          {
+            "id": "C",
+            "textEn": "The ground here was soft, so digging was quicker than building."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「この谷にピラミッドは一つもない」とハサンが言います。この時代の王たちは、なぜピラミッドの下ではなく、人けのない谷に葬られたのでしょうか？",
+      "optionsJa": {
+        "A": "カルナックの神官たちが、川の近くに新しいピラミッドを造ることを許さなかった。",
+        "B": "古いピラミッドが盗みに入られたのを知っていたので、墓を岩の中に隠した。",
+        "C": "ここは地面がやわらかく、造るより掘るほうが早かった。"
+      }
+    },
+    "eg_luxor_valley_of_kings_hidden_tombs@A2": {
+      "source": {
+        "questionEn": "Hasan says, 'There are no pyramids in this valley.' Why did the kings of this time choose tombs in a quiet valley, and not pyramids?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The priests of Karnak did not allow any new pyramids near the river."
+          },
+          {
+            "id": "B",
+            "textEn": "They knew robbers had entered the old pyramids, so they hid their tombs in the rock."
+          },
+          {
+            "id": "C",
+            "textEn": "The ground here was soft, so digging was faster than building."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "ハサンが言います。「この谷にはピラミッドがない」。この時代の王たちは、なぜピラミッドではなく、静かな谷の墓を選んだのでしょうか？",
+      "optionsJa": {
+        "A": "カルナックの神官たちが、川の近くに新しいピラミッドを造ることを許さなかった。",
+        "B": "古いピラミッドに泥棒が入ったのを知っていたので、墓を岩の中に隠した。",
+        "C": "ここは地面がやわらかく、造るより掘るほうが速かった。"
+      }
+    },
+    "eg_luxor_valley_of_kings_hidden_tombs@B2": {
+      "source": {
+        "questionEn": "'You won't find a single pyramid in this valley,' Hasan points out. Why were the kings of this era buried in a remote valley rather than beneath pyramids?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The priests of Karnak prohibited the construction of new pyramids near the river."
+          },
+          {
+            "id": "B",
+            "textEn": "Aware that the earlier pyramids had been plundered, they concealed their tombs deep in the rock."
+          },
+          {
+            "id": "C",
+            "textEn": "The soft ground made excavation quicker than construction."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「この谷にはピラミッドが一つもないだろう」とハサンは指摘します。この時代の王たちは、なぜピラミッドの下ではなく、人里離れた谷に葬られたのでしょうか？",
+      "optionsJa": {
+        "A": "カルナックの神官たちが、川の近くでの新しいピラミッドの建設を禁じた。",
+        "B": "以前のピラミッドが略奪されたことを知っていたので、墓を岩の奥深くに隠した。",
+        "C": "地面がやわらかく、建てるより掘るほうが早かった。"
+      }
+    },
+    "eg_luxor_valley_of_kings_scorpion_sting": {
+      "source": {
+        "questionEn": "'The men who cut these tombs lived in a village nearby,' says Hasan. A stone list of forty workers, more than 3,000 years old, shows their days off. What does it say about them?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "It gives reasons for the days off, everyday ones such as a scorpion sting or sick eyes."
+          },
+          {
+            "id": "B",
+            "textEn": "It gives the same single reason for every day off: fear of a curse on the tomb."
+          },
+          {
+            "id": "C",
+            "textEn": "It only shows who came to work. It never says why anyone stayed at home."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「この墓を掘った男たちは、近くの村に住んでいた」とハサンが言います。3000年以上前の、40人の職人の石の名簿には、彼らの休みの日が記されています。それについて何が書かれているでしょうか？",
+      "optionsJa": {
+        "A": "休みの理由が書かれている。サソリに刺された、目が悪い、といった日々の暮らしの理由だ。",
+        "B": "どの休みの日にも同じ一つの理由が書かれている。墓の呪いへの恐れだ。",
+        "C": "誰が仕事に来たかしか示していない。なぜ誰かが家にいたのかは、一度も書かれていない。"
+      }
+    },
+    "eg_luxor_valley_of_kings_scorpion_sting@A2": {
+      "source": {
+        "questionEn": "Hasan says, 'The men who made these tombs lived in a village near here.' A stone with a list of forty workers is more than 3,000 years old. It shows their days off. What does it say?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "It gives reasons for the days off. They are from everyday life, like a scorpion sting or bad eyes."
+          },
+          {
+            "id": "B",
+            "textEn": "It gives the same reason for every day off: they were afraid of a curse."
+          },
+          {
+            "id": "C",
+            "textEn": "It only shows who came to work. It never says why someone stayed at home."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "ハサンが言います。「この墓を作った男たちは、この近くの村に住んでいた」。40人の職人の名簿が書かれた石は、3000年以上前のものです。そこには彼らの休みの日が記されています。何と書かれているでしょうか？",
+      "optionsJa": {
+        "A": "休みの理由が書かれている。サソリに刺された、目が悪い、といった毎日の暮らしからの理由だ。",
+        "B": "どの休みの日にも同じ理由が書かれている。呪いを恐れていた、というものだ。",
+        "C": "誰が仕事に来たかしか示していない。なぜ誰かが家にいたのかは、一度も書かれていない。"
+      }
+    },
+    "eg_luxor_valley_of_kings_scorpion_sting@B2": {
+      "source": {
+        "questionEn": "'The men who carved out these tombs lived in a nearby village,' Hasan explains. A limestone register of forty workers, over 3,000 years old, records their absences. What does it reveal?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "It notes the reasons for their absences, ordinary ones such as a scorpion sting or an eye complaint."
+          },
+          {
+            "id": "B",
+            "textEn": "It attributes every absence to one and the same cause: fear of a curse on the tomb."
+          },
+          {
+            "id": "C",
+            "textEn": "It merely lists who turned up, without ever explaining why anyone stayed away."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「この墓を掘り抜いた男たちは、近くの村に住んでいた」とハサンは説明します。3000年以上前の、40人の職人の石灰岩の名簿には、彼らの欠勤が記録されています。そこから何が分かるでしょうか？",
+      "optionsJa": {
+        "A": "欠勤の理由が書き留められている。サソリに刺された、目の病気といった、ありふれた理由だ。",
+        "B": "どの欠勤も、ただ一つの同じ原因のせいにしている。墓の呪いへの恐れだ。",
+        "C": "誰が来たかを並べているだけで、なぜ誰かが休んだのかは一度も説明していない。"
+      }
+    },
+    "eg_luxor_temple_mosque_door": {
+      "source": {
+        "questionEn": "'Look up,' says Zaynab. She points to a door of the mosque, high above the temple floor. Why is the old door so high?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The builders put it high up on purpose, so that the yearly Nile floods could never reach the mosque."
+          },
+          {
+            "id": "B",
+            "textEn": "The mosque was built on earth and ruins that covered the temple. The temple was dug out in the 1800s."
+          },
+          {
+            "id": "C",
+            "textEn": "It was made as a lookout, so that guards could stand there and watch the boats on the river."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「見上げなさい」とザイナブが言います。彼女は、神殿の床よりずっと高い所にあるモスクの扉を指さします。なぜ、その古い扉はあんなに高いのでしょうか？",
+      "optionsJa": {
+        "A": "毎年のナイルの増水が決してモスクに届かないように、建てた人たちがわざと高い所に付けた。",
+        "B": "モスクは、神殿を覆っていた土と瓦礫の上に建てられた。神殿は1800年代に掘り出された。",
+        "C": "見張り場として作られ、番人がそこに立って川の船を見張れるようにした。"
+      }
+    },
+    "eg_luxor_temple_mosque_door@A2": {
+      "source": {
+        "questionEn": "Zaynab says, 'Look up.' She points to a door of the mosque. It is high above the temple floor. Why is the old door so high?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The builders put it high on purpose, so the Nile floods could not get to the mosque."
+          },
+          {
+            "id": "B",
+            "textEn": "People built the mosque on earth and broken stones over the temple. The temple was dug out in the 1800s."
+          },
+          {
+            "id": "C",
+            "textEn": "It was a place for guards. From up there, they watched the boats on the river."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "ザイナブが言います。「見上げなさい」。彼女はモスクの扉を指さします。それは神殿の床よりずっと高い所にあります。なぜ、その古い扉はあんなに高いのでしょうか？",
+      "optionsJa": {
+        "A": "ナイルの増水がモスクに届かないように、建てた人たちがわざと高くした。",
+        "B": "人々は、神殿の上の土と割れた石の上にモスクを建てた。神殿は1800年代に掘り出された。",
+        "C": "番人のための場所だった。その高い所から、彼らは川の船を見張った。"
+      }
+    },
+    "eg_luxor_temple_mosque_door@B2": {
+      "source": {
+        "questionEn": "'Look up,' Zaynab says, indicating a mosque door set far above the temple floor. Why is the old doorway perched so high?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Its builders deliberately raised it so that even the highest Nile floods could never reach the mosque."
+          },
+          {
+            "id": "B",
+            "textEn": "The mosque was built on the rubble and earth that buried the temple, which was only excavated in the nineteenth century."
+          },
+          {
+            "id": "C",
+            "textEn": "It served as a raised lookout from which guards kept watch over the traffic on the river."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「見上げなさい」とザイナブは言い、神殿の床よりはるか上にあるモスクの扉を指し示します。なぜ、その古い戸口はあんなに高い所にあるのでしょうか？",
+      "optionsJa": {
+        "A": "どれほど高いナイルの増水でも決してモスクに届かないように、建てた人たちがわざと高くした。",
+        "B": "モスクは神殿を埋めていた瓦礫と土の上に建てられ、神殿は19世紀になってようやく発掘された。",
+        "C": "高い見張り場として使われ、そこから番人が川を行き来する船を見張った。"
+      }
+    },
+    "eg_luxor_temple_obelisk_owner": {
+      "source": {
+        "questionEn": "'There were two,' says Zaynab. 'The other one has stood in Paris since 1836.' Until 1981, who was the official owner of this one, the obelisk that is still here?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Britain, which bought it from the city in the 1880s."
+          },
+          {
+            "id": "B",
+            "textEn": "The mosque, which got it as a gift from a ruler of Egypt long ago."
+          },
+          {
+            "id": "C",
+            "textEn": "France. In 1981 a French president finally gave up the claim to it."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "「2本あったんだよ」とザイナブが言います。「もう1本は1836年からパリに立っている」。今もここにあるこのオベリスクの、1981年までの正式な持ち主は誰だったでしょうか？",
+      "optionsJa": {
+        "A": "イギリス。1880年代に町から買い取った。",
+        "B": "モスク。昔、エジプトの支配者から贈り物として受け取った。",
+        "C": "フランス。1981年に、フランスの大統領がついにその権利の主張を手放した。"
+      }
+    },
+    "eg_luxor_temple_obelisk_owner@A2": {
+      "source": {
+        "questionEn": "Zaynab says, 'There were two. The other one has stood in Paris since 1836.' This one is still here. Until 1981, who was its official owner?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Britain. It bought the obelisk from the city in the 1880s."
+          },
+          {
+            "id": "B",
+            "textEn": "The mosque. A ruler of Egypt gave it to the mosque long ago."
+          },
+          {
+            "id": "C",
+            "textEn": "France. In 1981, a French president finally said that France gave it up."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "ザイナブが言います。「2本あった。もう1本は1836年からパリに立っている」。この1本はまだここにあります。1981年まで、その正式な持ち主は誰だったでしょうか？",
+      "optionsJa": {
+        "A": "イギリス。1880年代に町からそのオベリスクを買った。",
+        "B": "モスク。昔、エジプトの支配者がモスクに贈った。",
+        "C": "フランス。1981年に、フランスの大統領が、フランスはそれを手放すとついに言った。"
+      }
+    },
+    "eg_luxor_temple_obelisk_owner@B2": {
+      "source": {
+        "questionEn": "'There used to be a pair,' Zaynab says. 'The other has stood in Paris since 1836.' Until 1981, who was the official owner of the obelisk that remained?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Britain, having purchased it from the city in the 1880s."
+          },
+          {
+            "id": "B",
+            "textEn": "The mosque, having received it as a gift from a ruler of Egypt long ago."
+          },
+          {
+            "id": "C",
+            "textEn": "France, until a French president formally renounced the claim to it in 1981."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "「昔は一対だったんだよ」とザイナブは言います。「もう1本は1836年からパリに立っている」。残ったオベリスクの、1981年までの正式な持ち主は誰だったでしょうか？",
+      "optionsJa": {
+        "A": "イギリス。1880年代に町から購入していた。",
+        "B": "モスク。昔、エジプトの支配者から贈り物として受け取っていた。",
+        "C": "フランス。1981年にフランスの大統領がその権利の主張を正式に放棄するまで。"
+      }
+    },
+    "eg_luxor_temple_roman_emperors": {
+      "source": {
+        "questionEn": "In a room deep inside, Zaynab shows you a faded painting of men in Roman clothes. Why are Roman emperors on the wall of an Egyptian temple?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Late in the third century, the Romans built a fort around the temple and made this room their own holy place."
+          },
+          {
+            "id": "B",
+            "textEn": "An Italian artist painted them in the 1800s to make the room more interesting for visitors."
+          },
+          {
+            "id": "C",
+            "textEn": "The pharaohs invited Roman kings to Luxor and painted them on the wall as their guests."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "奥の部屋で、ザイナブはローマの服を着た男たちの色あせた絵を見せます。なぜ、エジプトの神殿の壁にローマの皇帝がいるのでしょうか？",
+      "optionsJa": {
+        "A": "3世紀の終わりに、ローマ人が神殿のまわりに砦を築き、この部屋を自分たちの聖所にした。",
+        "B": "1800年代に、イタリアの画家が訪れる人のために部屋を面白くしようと描いた。",
+        "C": "ファラオたちがローマの王をルクソールに招き、客として壁に描いた。"
+      }
+    },
+    "eg_luxor_temple_roman_emperors@A2": {
+      "source": {
+        "questionEn": "Zaynab takes you into a room deep inside. On the wall, there is an old, faded painting of men in Roman clothes. Why are Roman emperors in an Egyptian temple?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "About 1,700 years ago, the Romans built a fort around the temple. They used this room as their own holy place."
+          },
+          {
+            "id": "B",
+            "textEn": "An Italian painter made them in the 1800s. He wanted the room to be more interesting for visitors."
+          },
+          {
+            "id": "C",
+            "textEn": "The pharaohs asked Roman kings to visit Luxor. They painted the kings on the wall as their guests."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "ザイナブはあなたを奥の部屋に連れて行きます。壁には、ローマの服を着た男たちの、古く色あせた絵があります。なぜ、エジプトの神殿にローマの皇帝がいるのでしょうか？",
+      "optionsJa": {
+        "A": "およそ1700年前、ローマ人が神殿のまわりに砦を築いた。彼らはこの部屋を自分たちの聖所として使った。",
+        "B": "1800年代に、イタリアの画家が描いた。訪れる人のために部屋をもっと面白くしたかった。",
+        "C": "ファラオたちがローマの王にルクソールを訪ねるよう頼んだ。彼らは王たちを客として壁に描いた。"
+      }
+    },
+    "eg_luxor_temple_roman_emperors@B2": {
+      "source": {
+        "questionEn": "Deep inside the temple, Zaynab shows you a faded painting of figures in Roman dress. What are Roman emperors doing on the wall of an Egyptian temple?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "In the late third century, the Romans built a fortress around the temple and converted this room into their own shrine."
+          },
+          {
+            "id": "B",
+            "textEn": "An Italian artist added them in the nineteenth century to make the room livelier for tourists."
+          },
+          {
+            "id": "C",
+            "textEn": "The pharaohs invited Roman rulers to Luxor and had them portrayed as honoured guests."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "神殿の奥で、ザイナブはローマの服装をした人物たちの色あせた絵を見せます。ローマの皇帝たちは、なぜエジプトの神殿の壁にいるのでしょうか？",
+      "optionsJa": {
+        "A": "3世紀の終わりに、ローマ人が神殿のまわりに要塞を築き、この部屋を自分たちの聖所に変えた。",
+        "B": "19世紀に、イタリアの画家が観光客のために部屋をにぎやかにしようと描き加えた。",
+        "C": "ファラオたちがローマの支配者をルクソールに招き、名誉ある客として描かせた。"
+      }
+    },
+    "eg_luxor_temple_divine_birth": {
+      "source": {
+        "questionEn": "'This is the story of a king's birth,' says Zaynab, in front of the pictures of Amenhotep III. Who do the pictures say was his real father?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The Great Sphinx of Giza, which chose him in a dream."
+          },
+          {
+            "id": "B",
+            "textEn": "The god Amun-Ra, who took the form of his father, Thutmose IV."
+          },
+          {
+            "id": "C",
+            "textEn": "Thutmose IV alone, shown as an ordinary man and not as a god."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「これは、ある王の誕生の物語だよ」と、アメンヘテプ3世の絵の前でザイナブが言います。絵によれば、彼の本当の父は誰だったでしょうか？",
+      "optionsJa": {
+        "A": "夢の中で彼を選んだ、ギザの大スフィンクス。",
+        "B": "彼の父トトメス4世の姿をとった、アメン・ラー神。",
+        "C": "トトメス4世だけ。神ではなく、ふつうの人として描かれている。"
+      }
+    },
+    "eg_luxor_temple_divine_birth@A2": {
+      "source": {
+        "questionEn": "Zaynab stands in front of some pictures. 'This is the story of the birth of Amenhotep III,' she says. Who do the pictures say was his real father?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The Great Sphinx of Giza. It chose him in a dream."
+          },
+          {
+            "id": "B",
+            "textEn": "The god Amun-Ra. The god took the form of his father, Thutmose IV."
+          },
+          {
+            "id": "C",
+            "textEn": "Only Thutmose IV. The pictures show him as a normal man, not a god."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "ザイナブがいくつかの絵の前に立ちます。「これはアメンヘテプ3世の誕生の物語だよ」と彼女は言います。絵によれば、彼の本当の父は誰だったでしょうか？",
+      "optionsJa": {
+        "A": "ギザの大スフィンクス。夢の中で彼を選んだ。",
+        "B": "アメン・ラー神。神が、彼の父トトメス4世の姿をとった。",
+        "C": "トトメス4世だけ。絵は彼を、神ではなくふつうの人として描いている。"
+      }
+    },
+    "eg_luxor_temple_divine_birth@B2": {
+      "source": {
+        "questionEn": "Standing before the reliefs, Zaynab says, 'This is how a king was born.' According to these scenes, who was Amenhotep III's true father?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The Great Sphinx of Giza, which singled him out in a dream."
+          },
+          {
+            "id": "B",
+            "textEn": "The god Amun-Ra, who assumed the form of his father, Thutmose IV."
+          },
+          {
+            "id": "C",
+            "textEn": "Thutmose IV alone, depicted as a mortal man rather than a god."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "浮彫の前に立って、ザイナブが言います。「王はこうして生まれたんだよ」。これらの場面によれば、アメンヘテプ3世の本当の父は誰だったでしょうか？",
+      "optionsJa": {
+        "A": "夢の中で彼を選び出した、ギザの大スフィンクス。",
+        "B": "彼の父トトメス4世の姿をとった、アメン・ラー神。",
+        "C": "トトメス4世だけ。神ではなく、人間として描かれている。"
+      }
+    },
+    "eg_luxor_temple_opet_axis": {
+      "source": {
+        "questionEn": "'This temple was joined to the great temple in the north,' says Zaynab. Karnak's great temple faces east and west, but it also has a north–south line. Why?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "To face this temple. Each year, at the Opet Festival, the gods' statues were carried here from Karnak."
+          },
+          {
+            "id": "B",
+            "textEn": "To follow the line of the Nile, so that boats could bring heavy stone straight to the building site."
+          },
+          {
+            "id": "C",
+            "textEn": "To point at a bright star that the priests watched every night for their calendar."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「この神殿は、北の大きな神殿とつながっていた」とザイナブが言います。カルナックの大神殿は東と西を向いていますが、南北の線も持っています。なぜでしょうか？",
+      "optionsJa": {
+        "A": "この神殿の方を向くため。毎年、オペト祭のときに、神々の像がカルナックからここへ運ばれた。",
+        "B": "ナイルの流れに沿わせ、船が重い石を建設の現場までまっすぐ運べるようにするため。",
+        "C": "神官たちが暦のために毎晩見ていた明るい星を指すため。"
+      }
+    },
+    "eg_luxor_temple_opet_axis@A2": {
+      "source": {
+        "questionEn": "Zaynab says, 'This temple was joined to the big temple in the north.' Karnak's big temple faces east and west. But it also has a line from north to south. Why?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "To face this temple. Every year, at the Opet Festival, people carried the gods' statues here from Karnak."
+          },
+          {
+            "id": "B",
+            "textEn": "To follow the Nile. Then boats could bring heavy stone right to the building."
+          },
+          {
+            "id": "C",
+            "textEn": "To point at a bright star. The priests watched it every night for their calendar."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "ザイナブが言います。「この神殿は、北の大きな神殿とつながっていた」。カルナックの大きな神殿は東と西を向いています。でも、北から南への線も持っています。なぜでしょうか？",
+      "optionsJa": {
+        "A": "この神殿の方を向くため。毎年、オペト祭のときに、人々が神々の像をカルナックからここへ運んだ。",
+        "B": "ナイルに沿わせるため。そうすれば船が重い石を建物のすぐそばまで運べた。",
+        "C": "明るい星を指すため。神官たちは暦のために毎晩それを見ていた。"
+      }
+    },
+    "eg_luxor_temple_opet_axis@B2": {
+      "source": {
+        "questionEn": "'This temple was once linked to the great temple to the north,' Zaynab explains. Karnak's great temple is aligned east–west, yet it also has a north–south axis. What accounts for this?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "It faces this temple: each year, at the Opet Festival, the gods' statues were carried here in procession from Karnak."
+          },
+          {
+            "id": "B",
+            "textEn": "It follows the course of the Nile, allowing boats to deliver heavy stone directly to the site."
+          },
+          {
+            "id": "C",
+            "textEn": "It points towards a bright star that the priests observed nightly to keep their calendar."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「この神殿は、かつて北の大神殿と結ばれていた」とザイナブは説明します。カルナックの大神殿は東西の向きにそろえられていますが、南北の軸も持っています。その理由は何でしょうか？",
+      "optionsJa": {
+        "A": "この神殿の方を向いている。毎年オペト祭のときに、神々の像が行列でカルナックからここへ運ばれた。",
+        "B": "ナイルの流れに沿っていて、船が重い石を現場へ直接届けられるようにしている。",
+        "C": "神官たちが暦を守るために毎晩観測した明るい星の方を指している。"
       }
     }
   }
