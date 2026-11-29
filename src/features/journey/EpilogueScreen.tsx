@@ -39,7 +39,7 @@ import { useSceneTap } from "../../components/useSceneTap";
 import { CityArrivalLogo } from "./CityArrivalLogo";
 import { SceneChoices, type SceneChoiceView } from "../../components/SceneChoices";
 import { useEstablishingShot } from "../../components/useEstablishingShot";
-import { speakerSpot, useNameBand } from "../../components/name-band";
+import { nameBandAt, speakerSpot } from "../../components/name-band";
 
 export function EpilogueScreen({
   game,
@@ -130,7 +130,7 @@ export function EpilogueScreen({
   });
   const sceneTap = useSceneTap({ active: true, lineShown: ready, choicesShown: frame.choices.length > 0, windowHidden: windowVisibility.hidden });
   const establishing = useEstablishingShot(active.episodeId, game.revision);
-  const band = useNameBand(speakerSpot(stage, focus), frame.speaker === "heroine", { sceneId: active.episodeId, cityId: episode?.cityId ?? game.currentCityId });
+  const band = nameBandAt(speakerSpot(stage, focus));
   useEffect(() => {
     document
       .getElementById("city-epilogue-screen")

@@ -3,10 +3,10 @@ import { createPortal } from "react-dom";
 import { playSe } from "../../audio/sound-effects";
 import { useNightCard } from "./NightRest";
 import "./time-passage.css";
-import { MOTION } from "../../components/motion";
+import { MOTION, PRESENT } from "../../components/motion";
 
 /** How long 「次の日」 shows (ms; time-passage.css's timeline matches); reduced motion: still, shorter. */
-const PASSAGE_MS = 2800;
+const PASSAGE_MS = PRESENT.long;
 const PASSAGE_REDUCED_MS = MOTION.slow;
 
 /**

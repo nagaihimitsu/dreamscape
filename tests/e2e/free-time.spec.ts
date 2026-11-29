@@ -130,7 +130,7 @@ test("after the night screen's rest the header keeps the night's clock until the
   // The save already holds the morning; the header still shows the night.
   await expect.poll(async () => (await readSave(page, "golden_triangle")).travel.day).toBe(2);
   await expect(clock).toContainText(/1日目.*21:00/u);
-  await expect(clock).not.toContainText("09:00");
+  await expect(clock).not.toContainText(/(?<!\d)9:00/u);
   await expect(page.locator("html[data-tap-hold]")).toHaveCount(0);
   await leaving.click();
   await expect(leaving).toHaveCount(0);

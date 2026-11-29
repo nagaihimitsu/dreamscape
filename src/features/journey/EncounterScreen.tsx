@@ -19,7 +19,7 @@ import { DialogueWindowHide, DialogueWindowRestore, useDialogueWindow } from "..
 import { dialogueObstructed } from "../../components/dialogueObstructed";
 import { useSceneTap } from "../../components/useSceneTap";
 import { useEstablishingShot } from "../../components/useEstablishingShot";
-import { speakerSpot, useNameBand } from "../../components/name-band";
+import { nameBandAt, speakerSpot } from "../../components/name-band";
 import { CharacterFigure, CharacterPortrait } from "../../components/CharacterPortrait";
 import { ChoicePoint } from "../../minigames/host/ChoicePoint";
 import { MiniGameSlot } from "../../minigames/host/MiniGameProvider";
@@ -166,7 +166,7 @@ export function EncounterScreen({ view, learning, englishOff = false, speed, red
   const sceneTap = useSceneTap({ active: true, lineShown: ready, choicesShown: (!!quiz && !resultShown) || view.choices.length > 0, resultShown,
     windowHidden: windowVisibility.hidden, onResult: continueFromResult });
   const establishing = useEstablishingShot(view.id, view.revision);
-  const band = useNameBand(speakerSpot(stage, focus), staging?.speaker === "heroine", { sceneId: view.sceneId, cityId: view.cityId });
+  const band = nameBandAt(speakerSpot(stage, focus));
   return (
     <div className="vn-scene encounter-scene" data-testid="encounter-screen" data-has-choices={!!quiz || view.choices.length > 0} data-dialogue-hidden={windowVisibility.hidden || undefined} data-quiet={staging?.quiet}
       data-establishing={establishing || undefined} {...sceneTap.props}>

@@ -7,7 +7,7 @@ import {
 } from "./photo-cards";
 import type { PressKind } from "./travel-selection";
 import { playSe } from "../../audio/sound-effects";
-import { MOTION } from "../../components/motion";
+import { MOTION, PRESENT } from "../../components/motion";
 
 /** What a swipe up does (in the row; null: the chosen card does not take it: the tour, photo-cards.ts takesSwipe). */
 export type CardSwipe = {
@@ -38,7 +38,7 @@ const FLY_MS = MOTION.fast;
 /** A departure that left this screen on show (the move did not happen): the card comes back after this long. */
 const RESTORE_MS = 1200;
 /** How long a refusal's words float over the card (photo-free-time.css .photo-card-refusal runs as long). */
-const NOTE_MS = 1700;
+const NOTE_MS = PRESENT.short;
 /** The refusal's words stay this far (px) inside the top and bottom of the screen. */
 const NOTE_EDGE = 72;
 /** Where no drag starts: the header (its menus and panels), the site's header lines on wide screens, dialogs, menus, text fields. */

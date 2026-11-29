@@ -1,7 +1,7 @@
 import type { TravelEvent } from "../../content/travel-schemas";
 
-export const formatTravelTime = (minute: number) =>
-  `${String(Math.floor(minute / 60)).padStart(2, "0")}:${String(minute % 60).padStart(2, "0")}`;
+/** A clock time as every screen writes it (2026-11-29: one way): the hour without a leading zero, 「9:05」「21:00」. */
+export const formatTravelTime = (minute: number) => `${Math.floor(minute / 60)}:${String(minute % 60).padStart(2, "0")}`;
 
 export function formatEndingWindows(windows: NonNullable<TravelEvent["endWindows"]>): string {
   return windows.length === 1 && windows[0].start === 0

@@ -1040,7 +1040,7 @@
   position: absolute;
   inset: 0;
   transform-origin: var(--reveal-origin);
-  animation: battle-reveal-zoom 2.4s var(--ease-out) var(--motion-scene) both;
+  animation: battle-reveal-zoom var(--present-medium) var(--ease-out) var(--motion-scene) both;
 }
 .battle-reveal-zoom img {
   display: block;
@@ -1053,7 +1053,7 @@
   border: calc(2px / var(--reveal-scale)) solid var(--battle-reveal-region-edge);
   border-radius: calc(4px / var(--reveal-scale));
   box-shadow: 0 0 0 calc(1px / var(--reveal-scale)) color-mix(in srgb, var(--ds-shade) 70%, transparent), inset 0 0 0 calc(1px / var(--reveal-scale)) color-mix(in srgb, var(--ds-shade) 70%, transparent);
-  animation: ds-fade-in var(--motion-short) var(--ease-out) 1.6s both;
+  animation: ds-fade-in var(--motion-short) var(--ease-out) var(--present-short) both;
 }
 @keyframes battle-reveal-zoom { to { transform: scale(var(--reveal-scale)); } }
 .battle-reveal figcaption {

@@ -24,6 +24,20 @@ export const EASE: Readonly<Record<"out" | "inOut" | "in", string>> = {
   in: "cubic-bezier(0.5, 0, 0.75, 0.45)",
 };
 
+/**
+ * The lengths of a presentation longer than a motion (2026-11-29 user decision 「すべて進める」: few patterns, as the
+ * motion's): short (a ride, a city's arrival, a chapter's stamp, a refusal's words, a still title), medium (a title card,
+ * the name's cut-in, a reasoning's cut-in, a found place's reveal), long (time passing, still packing), longest (the
+ * packing). The same as styles.css's --present-*. A loop of the scene's own air (weather, a portrait's breath) keeps
+ * its own pace.
+ */
+export const PRESENT: Readonly<Record<"short" | "medium" | "long" | "longest", number>> = {
+  short: 1800,
+  medium: 2400,
+  long: 2800,
+  longest: 4200,
+};
+
 /** Between the items of a list coming in, one after another (--motion-stagger): an interval, not a length. */
 export const MOTION_STAGGER = 40;
 

@@ -1,3 +1,4 @@
+import { PRESENT, MOTION } from "../../components/motion";
 import { useCallback, useEffect, useRef } from "react";
 import { playSe } from "../../audio/sound-effects";
 import { isSecondTap } from "../../components/double-tap";
@@ -31,7 +32,7 @@ export function ReasoningCutIn({
     const previouslyFocused = document.activeElement;
     skip.current?.focus({ preventScroll: true });
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const duration = reduceMotion || motion.matches ? 900 : 2200;
+    const duration = reduceMotion || motion.matches ? MOTION.slow : PRESENT.medium;
     const timer = window.setTimeout(finish, duration);
     const onVisibility = () => { if (document.hidden) finish(); };
     const onMotionChange = () => { if (motion.matches) finish(); };

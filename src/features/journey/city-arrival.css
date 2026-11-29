@@ -15,7 +15,7 @@
   gap: var(--ds-space-6);
   background: var(--city-arrival-logo-ground);
   color: var(--city-arrival-logo-ink);
-  animation: city-arrival-fade 1.8s var(--ease-out) both;
+  animation: city-arrival-fade var(--present-short) var(--ease-out) both;
 }
 .city-arrival-mark { display: grid; justify-items: center; gap: var(--ds-space-3); width: min(260px, 78vw); }
 .city-arrival-mark svg { width: 180px; height: 64px; fill: none; stroke: currentColor; stroke-width: 1.5; }

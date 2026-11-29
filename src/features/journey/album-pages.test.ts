@@ -29,7 +29,7 @@ describe("the album's pages", () => {
     // The alternative text is the caption, else 「思い出の絵」.
     expect(pages[0].photos).toEqual([
       { imageId: "tower_png", path: "assets/album/tower_png.png", altJa: "思い出の絵", whenJa: "1日目 10:00", placeJa: "北の塔" },
-      { imageId: "room", path: served("room"), altJa: "思い出の絵", whenJa: "1日目 09:05", placeJa: "ホテル" },
+      { imageId: "room", path: served("room"), altJa: "思い出の絵", whenJa: "1日目 9:05", placeJa: "ホテル" },
     ]);
     expect(pages[1].photos).toEqual([
       { imageId: "port", path: served("port"), altJa: "港の夕方", caption: "港の夕方", whenJa: "2日目 21:05", placeJa: "南の港" },

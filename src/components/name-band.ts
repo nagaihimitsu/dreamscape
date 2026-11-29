@@ -1,15 +1,15 @@
-import { characterNameBand, resolveCharacterCostume, type CostumeContext, type NameBandColours } from "../content/character-assets";
-import { characterCatalog as catalog } from "./character-catalog";
 import { GRAY } from "./greys";
 import { OPPOSITE_PLACES, type OppositePlace, type Stage, type StageFocus } from "./scene-stage";
-import { useWornCostume } from "./worn-costume";
+
+/** A band's two colours: its ground (`fill`, behind the name) and its rim (`edge`). */
+export type NameBandColours = { fill: string; edge: string };
 
 /**
  * The speaker's name band over the talk's window (2026-11-25 user decision, after an iPhone screenshot where the one
- * speaking stood on the right and the name on the left): it stands over the speaker on the stage, in the colours of
- * their clothes (characters.json `nameBand`), so whose words they are is seen at once. `x`: where across the stage the
+ * speaking stood on the right and the name on the left): it stands over the speaker on the stage, so whose words
+ * they are is seen at once; its colours are one grey for every speaker (2026-11-29). `x`: where across the stage the
  * speaker stands (0 its left, 1 its right; dialogue-controls.css keeps the band inside the window), none when no one on
- * stage speaks (the band at the window's left); the colours, when the speaker has them.
+ * stage speaks (the band at the window's left).
  */
 export type NameBand = { x?: number; fill?: string; edge?: string; ink?: string };
 
@@ -87,18 +87,14 @@ export function bandColours({ fill, edge }: NameBandColours): Required<Omit<Name
   return { fill: shown, edge: edge.toLowerCase(), ink };
 }
 
-/** The band of a speaker without colours of their own: the grey of --ds-speaker (romance-scene.css --vn-name-bg), its rim --ds-speaker-edge. */
-const PLAIN_BAND: NameBandColours = { fill: GRAY[3], edge: GRAY[4] };
+/** Every speaker's band: the grey of --ds-speaker (romance-scene.css --vn-name-bg), its rim --ds-speaker-edge. */
+const SPEAKER_BAND = bandColours({ fill: GRAY[3], edge: GRAY[4] });
 
 /**
  * The name band of the line on screen: over the speaker's place on the stage (speakerSpot; else at the window's left),
- * in the colours of the figure speaking in the outfit the scene shows (the heroine's as her portrait: `context`, the
- * player's chosen outfit), or of the heroine when she speaks off the stage. Without colours, the window's blue (PLAIN_BAND).
+ * in the one grey of every speaker (2026-11-29 user decision 「すべて進める」: white and grey only, the name band too; who
+ * speaks is seen by where the band stands and the name it says).
  */
-export function useNameBand(spot: { figure: string; x: number } | undefined, heroineSpeaks: boolean, context: CostumeContext): NameBand {
-  const worn = useWornCostume();
-  const figure = spot?.figure ?? (heroineSpeaks ? "heroine" : undefined);
-  const character = figure ? catalog.characters.find((item) => item.id === figure) : undefined;
-  const colours = character && characterNameBand(character, resolveCharacterCostume(character, catalog.wardrobe, { ...context, worn }));
-  return { ...(spot ? { x: spot.x } : {}), ...bandColours(colours ?? PLAIN_BAND) };
+export function nameBandAt(spot: { figure: string; x: number } | undefined): NameBand {
+  return { ...(spot ? { x: spot.x } : {}), ...SPEAKER_BAND };
 }

@@ -54,7 +54,7 @@
   border: var(--ds-edge) solid var(--ds-here);
   border-radius: 50%;
   pointer-events: none;
-  animation: map-here-pulse 2.4s var(--ease-out) infinite;
+  animation: map-here-pulse var(--present-medium) var(--ease-out) infinite;
 }
 @keyframes map-here-pulse {
   from { opacity: 0.8; transform: scale(1); }
@@ -90,7 +90,7 @@
 .travel-choice-header { display: flex; justify-content: space-between; align-items: center; gap: var(--ds-space-2); }
 .travel-choice-header h3 { margin: 0; font-size: var(--ds-text-large); }
 .travel-choice-header button { min-height: var(--ds-press-small); }
-dialog.modal.travel-choice-modal { --modal-pad-top: var(--ds-space-4); --modal-pad-inline: var(--ds-space-4); width: min(400px, calc(100% - var(--ds-space-6))); max-height: calc(100dvh - var(--ds-space-6)); }
+dialog.modal.travel-choice-modal { --modal-pad-top: var(--ds-space-4); --modal-pad-inline: var(--ds-space-4); width: min(var(--ds-card), calc(100% - var(--ds-space-6))); max-height: calc(100dvh - var(--ds-space-6)); }
 .travel-choice-modal .modal-title-bar { margin-bottom: var(--ds-space-2); }
 .travel-choice-modal .travel-choice-header button { flex: 0 0 auto; width: auto; min-height: var(--ds-press-small); padding: var(--ds-space-2) var(--ds-space-3); white-space: nowrap; }
 .travel-choice-modal p { margin: var(--ds-space-2) 0; font-size: var(--ds-text-note); line-height: var(--ds-leading-body); }

@@ -56,7 +56,7 @@
   inset: -28%;
   border-radius: 50%;
   background: radial-gradient(circle, color-mix(in srgb, var(--ds-light) 42%, transparent), transparent 66%);
-  animation: item-show-glow 2.4s var(--ease-in-out) infinite alternate;
+  animation: item-show-glow var(--present-medium) var(--ease-in-out) infinite alternate;
 }
 @keyframes item-show-glow {
   from { opacity: 0.55; }

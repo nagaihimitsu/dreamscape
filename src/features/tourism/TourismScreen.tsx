@@ -38,7 +38,7 @@ import { readLineId, type ReadSkip } from "../../components/read-skip";
 import { DialogueControls, DialogueWindowHead } from "../../components/DialogueControls";
 import { SceneChoices, type SceneChoiceView } from "../../components/SceneChoices";
 import { useEstablishingShot } from "../../components/useEstablishingShot";
-import { speakerSpot, useNameBand } from "../../components/name-band";
+import { nameBandAt, speakerSpot } from "../../components/name-band";
 import { dialogueObstructed } from "../../components/dialogueObstructed";
 import { DialogueWindowHide, DialogueWindowRestore, useDialogueWindow } from "../../components/DialogueWindowVisibility";
 import { SceneHeading, SceneNotebookTool } from "../../components/SceneHeading";
@@ -152,7 +152,7 @@ export function TourismScreen({
   });
   const sceneTap = useSceneTap({ active: active.phase === "guide" && !!frame, lineShown: ready, choicesShown: !!frame?.choices.length, windowHidden: windowVisibility.hidden });
   const establishing = useEstablishingShot(active.landmarkId, game.revision);
-  const band = useNameBand(frame ? speakerSpot(stage, focus) : undefined, frame?.speaker === "heroine", { sceneId: landmark.id, cityId: landmark.cityId });
+  const band = nameBandAt(frame ? speakerSpot(stage, focus) : undefined);
   useEffect(() => {
     const media = window.matchMedia(COMPACT_OBSERVATION);
     const update = () => setCompactObservation(media.matches);

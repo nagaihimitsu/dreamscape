@@ -411,7 +411,7 @@
   border-left: var(--ds-edge) solid currentColor;
   transform: rotate(45deg);
   opacity: 0;
-  animation: photo-card-cue-rise 1.6s var(--ease-out) infinite;
+  animation: photo-card-cue-rise var(--present-short) var(--ease-out) infinite;
 }
 .photo-card-cue::after { animation-delay: var(--motion-short); }
 /* inherit, not visible: while its floating copy flies (useCardGestures hides the card), the cue goes with the card. */
@@ -500,7 +500,7 @@
   z-index: var(--ds-layer-drag-note);
   translate: -50% -50%;
   width: max-content;
-  max-width: min(calc(100vw - var(--ds-space-8)), 320px);
+  max-width: min(calc(100vw - var(--ds-space-8)), var(--ds-card-narrow));
   padding: var(--ds-space-2) var(--ds-space-4);
   border: var(--ds-edge-thin) solid var(--ds-action-edge);
   border-radius: var(--ds-radius-pane);
@@ -514,7 +514,7 @@
   text-align: center;
   overflow-wrap: anywhere;
   pointer-events: none;
-  animation: photo-card-refusal 1700ms var(--ease-out) both;
+  animation: photo-card-refusal var(--present-short) var(--ease-out) both;
 }
 .photo-card-refusal.is-still { animation-name: photo-card-refusal-still; }
 @keyframes photo-card-refusal {

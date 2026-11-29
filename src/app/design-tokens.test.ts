@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { GRAY } from "../components/greys";
-import { EASE, MOTION, MOTION_STAGGER, NOTICE } from "../components/motion";
+import { EASE, MOTION, MOTION_STAGGER, NOTICE, PRESENT } from "../components/motion";
 
 /**
  * The design's rules (2026-11-25 user decision, remade 2026-11-28; styles.css :root, docs/14 「デザインの決まり」): every
@@ -175,7 +175,7 @@ const greyErrors = (css: string) =>
  * of the three ways (--ease-*), or linear or steps(). A longer one is a presentation's own length; under 10 ms, an instant
  * reset; inside calc(), an offset.
  */
-const motionErrors = (css: string) =>
+const motionErrors = (css: string, ambient = false) =>
   declarations(css.replace(KEYFRAMES, ""))
     .filter(({ property }) => /^(?:transition|animation)(?:-(?:duration|delay|timing-function))?$/.test(property))
     .flatMap(({ property, value }) => {
@@ -184,6 +184,7 @@ const motionErrors = (css: string) =>
       for (const [, number, unit] of bare.matchAll(/(?<![\w.-])(\d*\.?\d+)(ms|s)\b/g)) {
         const ms = Number(number) * (unit === "s" ? 1000 : 1);
         if (ms >= 10 && ms <= 1400) wrong.push(`${property}: ${value} (a length not one of the rules': --motion-*)`);
+        if (ms > 1400 && !ambient) wrong.push(`${property}: ${value} (a presentation's length not one of the rules': --present-*)`);
       }
       if (/\b(?:ease|ease-in|ease-out|ease-in-out)\b|cubic-bezier\(/.test(bareOf(value))) wrong.push(`${property}: ${value} (a way not one of the rules': --ease-*)`);
       return wrong;
@@ -264,6 +265,9 @@ const partErrors = (css: string, path: string) => {
     if (path !== "src/app/styles.css" && /env\(safe-area-inset-/.test(value)) wrong.push(`${property}: ${value} (the phone's edges: --ds-safe-*)`);
     if (path !== "src/app/styles.css" && property === "clip-path" && value === "inset(50%)") wrong.push(`${property}: ${value} (words for screen readers: .sr-only)`);
     if (property === "clip" && /rect\(/.test(value)) wrong.push(`${property}: ${value} (words for screen readers: .sr-only)`);
+    // A pane's, a dialog's or a card's width (300–500 px) is a card's (--ds-card-narrow, --ds-card); a drawn presentation keeps its own.
+    if (/^(?:min-|max-)?width$|^grid-template-columns$/.test(property) && !/travel-transition|reasoning-cutin|time-passage|city-arrival/.test(path)
+      && [...value.matchAll(/(?<![\w.-])(\d+)px\b/g)].some(([, px]) => Number(px) >= 300 && Number(px) <= 500)) wrong.push(`${property}: ${value} (a card's width: --ds-card-narrow, --ds-card)`);
   }
   for (const [, body] of css.matchAll(/\{([^{}]*)\}/g)) {
     const plain = body.match(/(?<![-\w])backdrop-filter\s*:\s*([^;]+);/)?.[1].trim();
@@ -314,6 +318,8 @@ describe("the design's rules", () => {
     const ways = Object.fromEntries([...root.matchAll(/--ease-([a-z-]+):\s*([^;]+);/g)].map(([, name, value]) =>
       [name.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase()), value.trim()]));
     expect(ways).toEqual({ ...EASE });
+    const presents = Object.fromEntries([...root.matchAll(/--present-([a-z]+):\s*(\d+)ms;/g)].map(([, name, ms]) => [name, Number(ms)]));
+    expect(presents).toEqual({ ...PRESENT });
     const notices = Object.fromEntries([...root.matchAll(/--notice-([a-z]+):\s*(\d+)ms;/g)].map(([, name, ms]) => [name, Number(ms)]));
     expect(notices).toEqual({ ...NOTICE });
   });
@@ -414,7 +420,7 @@ describe("the design's rules", () => {
       const wrong = typeErrors(css, path.startsWith("src/minigames/"));
       for (const [, name] of css.matchAll(/var\((--ds-[\w-]+)/g)) if (!defined.has(name)) wrong.push(`${name} (not defined in styles.css)`);
       wrong.push(...alphaErrors(css), ...mediaErrors(css));
-      if (!path.startsWith("src/minigames/")) wrong.push(...shadowErrors(css), ...greyErrors(css), ...motionErrors(css), ...sizeErrors(css), ...entranceErrors(css), ...stateErrors(css), ...partErrors(css, path));
+      if (!path.startsWith("src/minigames/")) wrong.push(...shadowErrors(css), ...greyErrors(css), ...motionErrors(css, /scene-atmosphere\.css$|character-portrait\.css$/.test(path)), ...sizeErrors(css), ...entranceErrors(css), ...stateErrors(css), ...partErrors(css, path));
       expect(wrong).toEqual([]);
     });
   }
