@@ -37,12 +37,12 @@ import { NameCutInPlate, useNameCutIn } from "../../components/NameCutIn";
 import { ComicEffect } from "../../components/ComicEffect";
 import { useDialogueLog } from "../../components/DialogueLog";
 import { EnemyPortrait } from "./EnemyPortrait";
-import { clearedEpisodeOf, EpisodeClear } from "../journey/EpisodeClear";
+import { clearedEpisodeOf } from "../journey/EpisodeClear";
 import { ReasoningPanel } from "./ReasoningPanel";
 import { ReasoningCutIn } from "./ReasoningCutIn";
 import { QuizCutIn } from "./QuizCutIn";
 import { battleCutInView, shouldShowQuizCutIn } from "./quiz-cutin";
-import { OutcomeHeading } from "./OutcomeHeading";
+import { BattleResult, type ResultWay } from "./BattleResult";
 import { HeroineNote } from "./HeroineNote";
 import { QuizChoices } from "./QuizChoices";
 import { LandmarkReveal } from "./LandmarkReveal";
@@ -407,6 +407,15 @@ export function BattleScreen({
   // What the options show of the answer: nothing yet while a right answer is held (they stay as they were tapped).
   const shownAnswer = holding ? undefined : answer;
   const isSpecial = !!battle.reasoning;
+  // The result's ways on (BattleResult): one is taken by a tap anywhere, several are buttons.
+  const resultWays: ResultWay[] = isResult ? [
+    ...(nextStoryBattle && onNextStoryBattle ? [{ labelJa: nextStoryBattle.actionLabelJa, onPress: onNextStoryBattle,
+      testId: `next-story-battle-${nextStoryBattle.battleId}`, note: nextStoryBattle.descriptionJa }] : []),
+    ...(onEpilogue ? [{ labelJa: "エピローグへ進む", onPress: onEpilogue, testId: "city-epilogue-start" }] : []),
+    ...(onLeave ? [{ labelJa: leaveLabel ?? (isSpecial ? "街歩きへ戻る" : "街歩きへ進む"), onPress: onLeave }] : []),
+    ...(onNextEpisode ? [{ labelJa: nextIsFinale ? "都市ボスに挑む" : "次の観光地へ進む", onPress: onNextEpisode, testId: "next-tourism" }] : []),
+    ...(onEnglish ? [{ labelJa: "回答した問題を振り返る", onPress: () => onEnglish() }] : []),
+  ] : [];
   // The quiz's speaker buttons stop reading when it goes or the next question comes.
   const reader = useReadAloud(readAloud, quizCard ? `${active.roundIndex}:${question?.id}` : "", autoReadAloud);
   // 「問題が出たら英語を自動で読み上げる」 (2026-11-14): the question read once as it shows; the answer stops it (below).
@@ -547,79 +556,8 @@ export function BattleScreen({
         data-testid={chrome.rebuttal ? "reasoning-rebuttal" : undefined}
       >
         {isResult ? (
-          <div className="battle-result" data-testid="battle-result" data-outcome={outcome}>
-            {/* The outcome over the scene, the rest on a glass card at the foot (2026-11-25 user decision: the result
-                as part of the place, not a sheet over it; battle.css). */}
-            <div className="battle-result-heading">
-              <h2 className="sr-only">結果</h2>
-              <OutcomeHeading outcome={outcome} />
-              <p className="battle-score">
-                <strong>{active.score}</strong>
-                <span> / {quiz.questions.length} 問正解</span>
-              </p>
-            </div>
-            <div className="battle-result-card">
-              {clearedEpisode && (
-                <div className="battle-result-body">
-                  <EpisodeClear episode={clearedEpisode} />
-                </div>
-              )}
-              {/* What to do next, at the card's bottom in thumb reach (2026-11-14, the phone UI audit: it floated
-                  mid-card), held there while a long result scrolls above it (battle.css). */}
-              <div className="battle-result-foot">
-                {nextStoryBattle && onNextStoryBattle && (
-                  <p className="next-story-battle-note">{nextStoryBattle.descriptionJa}</p>
-                )}
-                <div className="battle-result-actions">
-                  {nextStoryBattle && onNextStoryBattle && (
-                    <button
-                      className="primary"
-                      data-testid={`next-story-battle-${nextStoryBattle.battleId}`}
-                      onClick={onNextStoryBattle}
-                    >
-                      {nextStoryBattle.actionLabelJa} <span aria-hidden="true">→</span>
-                    </button>
-                  )}
-                  {onEpilogue && (
-                    <button
-                      className="primary"
-                      data-testid="city-epilogue-start"
-                      onClick={onEpilogue}
-                    >
-                      エピローグへ進む <span aria-hidden="true">→</span>
-                    </button>
-                  )}
-                  {/* The way back alone is only 「→」, its name for screen readers (2026-11-27 user decision: no words a
-                      tap tells); beside other ways on, its words tell them apart. */}
-                  {onLeave && (() => {
-                    const name = leaveLabel ?? (isSpecial ? "街歩きへ戻る" : "街歩きへ進む");
-                    const alone = !onEpilogue && !onNextStoryBattle && !onNextEpisode;
-                    return <button
-                      className={`${onEpilogue || onNextStoryBattle ? "secondary" : "primary"}${alone ? " arrow-only" : ""}`}
-                      aria-label={alone ? name : undefined}
-                      onClick={onLeave}
-                    >
-                      {!alone && <>{name}{" "}</>}
-                      <span aria-hidden="true">→</span>
-                    </button>;
-                  })()}
-                  {onNextEpisode && (
-                    <button
-                      className="secondary"
-                      data-testid="next-tourism"
-                      onClick={onNextEpisode}
-                    >
-                      {nextIsFinale ? "都市ボスに挑む" : "次の観光地へ進む"}{" "}
-                      <span aria-hidden="true">→</span>
-                    </button>
-                  )}
-                  {onEnglish && <button className="secondary" onClick={() => onEnglish()}>
-                    回答した問題を振り返る
-                  </button>}
-                </div>
-              </div>
-            </div>
-          </div>
+          <BattleResult outcome={outcome} score={active.score} total={quiz.questions.length} clearedEpisode={clearedEpisode}
+            reduceMotion={reduceMotion} ways={resultWays} />
         ) : isDialogue && frame ? (
           <>
             <LineStage frame={frame} names={{ heroine: game.heroineName, player: game.playerName, enemy: battle.enemyNameJa }} compact={choosing}>

@@ -253,7 +253,9 @@
   /* On a wide screen they keep to a readable width in the middle, as the words of a reply do. */
   width: min(100% - var(--ds-space-1), var(--ds-width));
   min-height: 0;
-  margin: 0 0 var(--ds-space-2);
+  /* Right on the window's head, with only their shadows' room between (2026-11-29 user request: 8 px lower, so a line's
+     photo above them, which keeps to the room over them, PhotoShow.tsx, comes larger). */
+  margin: 0;
   /* Room for the presses' shadows inside the scrolling place. */
   padding: var(--ds-space-1) var(--ds-space-1) var(--ds-space-2);
   overflow-y: auto;

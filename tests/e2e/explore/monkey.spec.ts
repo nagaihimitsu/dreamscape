@@ -78,9 +78,16 @@ function choose(page: Page, roll: number) {
   return page.evaluate(({ roll, excludedLabels }) => {
     document.querySelectorAll("[data-monkey-target]").forEach((element) => element.removeAttribute("data-monkey-target"));
     const dialogs = [...document.querySelectorAll("dialog[open]")];
-    // Free time (its cards, 待機 and 休む included) is inside #main; the header (≡メニュー) stays out.
-    const roots = dialogs.length ? [dialogs[dialogs.length - 1]] : [document.getElementById("main")];
     const label = (element: Element) => (element.getAttribute("aria-label") ?? element.textContent ?? "").trim().replace(/\s+/gu, " ").slice(0, 60);
+    // A night card under the header (前回までのあらすじ, a quiz's result; in document.body): a tap on it is its one way on,
+    // or its own buttons when it has several.
+    const card = dialogs.length ? null : document.querySelector(".night-card");
+    if (card && !card.classList.contains("has-actions")) {
+      card.setAttribute("data-monkey-target", "");
+      return { tag: "section", label: label(card), options: [] as string[], index: 0, count: 1, keys: false };
+    }
+    // Free time (its cards, 待機 and 休む included) is inside #main; the header (≡メニュー) stays out.
+    const roots = dialogs.length ? [dialogs[dialogs.length - 1]] : [card ?? document.getElementById("main")];
     const shown = (element: Element) => {
       const box = element.getBoundingClientRect();
       const style = getComputedStyle(element);

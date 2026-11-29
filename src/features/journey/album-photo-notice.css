@@ -44,7 +44,7 @@
   aspect-ratio: 3 / 2;
   object-fit: cover;
   border: var(--ds-edge-thick) solid var(--ds-light);
-  border-radius: var(--ds-radius-control);
+  border-radius: 0;
   box-shadow: var(--ds-shadow-small);
   transform: rotate(-3deg);
   background: var(--ds-line);

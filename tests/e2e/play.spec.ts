@@ -194,10 +194,8 @@ test("a new Milan journey walks to the Duomo, plays its guide, quiz battle and a
   await expect(page.getByTestId("battle-result")).toBeVisible();
   // The result heading shows English but is named in Japanese (OutcomeHeading; its unit test pins each word).
   await expect(page.getByTestId("battle-result").getByRole("heading", { level: 2, name: /^(全問正解|クリア|ナイストライ)$/u })).toBeVisible();
-  // What to do next sits at the card's bottom in thumb reach (2026-11-14, the phone UI audit: it floated mid-card).
-  const resultCard = (await page.locator("#battle-content").boundingBox())!;
-  const review = (await page.locator("#battle-content").getByRole("button").last().boundingBox())!;
-  expect(resultCard.y + resultCard.height - (review.y + review.height), "the result's buttons at its bottom").toBeLessThan(32);
+  // One way on: no button, a tap anywhere on the result takes it (2026-11-29 user decision, as 「ホテルで休みました。」).
+  await expect(page.getByTestId("battle-result").getByRole("button")).toHaveCount(0);
   expect(result.activeBattle!.answers.length).toBeGreaterThan(0);
   expect(result.completedEpisodeIds).toEqual(["milano_duomo_episode"]);
 
