@@ -181,6 +181,9 @@ export const gameStateSchema = z.object({
   visitedLandmarkIds: uniqueStrings,
   completedEpisodeIds: uniqueStrings,
   completedCityIds: uniqueStrings,
+  // A round trip's record (行き来できる都市, 2026-11-29, an optional field; src/domain/round-trip.ts): the cities a round trip
+  // has left, each once, in the order first left. Absent in a journey without one (and in a save written before it).
+  leftCityIds: z.array(stableContentId).refine((items) => new Set(items).size === items.length, "同じ都市が2つあります。").optional(),
   completedGuideIds: uniqueStrings,
   activeEpilogue: activeEpilogueSchema.nullable(),
   viewedEpilogueCityIds: uniqueStrings,

@@ -3,6 +3,7 @@ import { getJourneyForCity } from "../content/journeys";
 import { SNS_HEROINE, snsCommentId, type SnsPost } from "../content/sns";
 import { meets } from "./conditions";
 import type { GameState } from "./game-state-schema";
+import { cityReached } from "./round-trip";
 import { EMPTY_SNS, type SnsArrivedComment, type SnsArrivedPost, type SnsState } from "./sns-state";
 
 // The SNS's rules (2026-11-26 user decisions; authoring/SNS_PLAN.md 「届き方と記録」). Pure functions on the game state: what
@@ -26,12 +27,12 @@ export const sameNight = (a: Pick<SnsNight, "cityId" | "day">, b: Pick<SnsNight,
 export const snsOf = (state: Pick<GameState, "sns">): SnsState => state.sns ?? EMPTY_SNS;
 
 /**
- * The posts that may arrive: of the current journey's cities reached so far (the current city and those before it), in
+ * The posts that may arrive: of the current journey's cities reached so far (the current city and those it has been in: round-trip.ts cityReached), in
  * file order. Never a past post (`# past:`, 2026-11-27): it is read on its writer's page once met, and never arrives.
  */
-export function reachablePosts(state: Pick<GameState, "currentCityId">): SnsPost[] {
+export function reachablePosts(state: Pick<GameState, "currentCityId" | "completedCityIds" | "leftCityIds">): SnsPost[] {
   const cities = getJourneyForCity(state.currentCityId)?.cities.map((city) => city.id) ?? [state.currentCityId];
-  const reached = cities.slice(0, cities.indexOf(state.currentCityId) + 1);
+  const reached = cities.filter((cityId) => cityReached(state, cityId));
   return snsData.posts.filter((post) => reached.includes(post.cityId) && !post.past);
 }
 

@@ -13,6 +13,7 @@ import { withNames } from "../romance/names";
 import { heardTracks, heardVoices, sceneCompleted, sceneGroup, type RoomVoice } from "./music-room";
 import { SCENE_NAMES } from "./scene-names";
 import { visitedPlaceIdsIn } from "./visited-places";
+import { cityReached } from "../../domain/round-trip";
 import "./music-room.css";
 
 /** content:build's index of the scenes' voices and tracks (scripts/scene-audio.ts); unreadable, the room is empty. */
@@ -56,9 +57,7 @@ export function MusicRoom({ game, isRead, playing, onPlay, bgmOn, voiceOn, onClo
   const { tracks, voices } = useMemo(() => {
     const journey = getJourneyForCity(game.currentCityId);
     const cityIds = journey?.cities.map((city) => city.id) ?? [game.currentCityId];
-    const at = (cityId: string) => cityIds.indexOf(cityId);
-    const reached = (cityId: string) => cityId === game.currentCityId || game.completedCityIds.includes(cityId) ||
-      (at(cityId) >= 0 && at(cityId) < at(game.currentCityId));
+    const reached = (cityId: string) => cityReached(game, cityId);
     const done = scenes.filter((scene) => sceneCompleted(scene, game, reached));
     const group = (scene: SceneEntry) => {
       const { key, labelJa } = sceneGroup(scene, SCENE_NAMES);

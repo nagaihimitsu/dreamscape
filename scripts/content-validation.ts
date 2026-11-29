@@ -443,6 +443,10 @@ export function validateContent(sources: ContentSources,
     return city;
   });
   unique(cities.map((city) => city.id), "city ID", cityFiles);
+  /** A round trip's two cities (roundTripCityId, either way round). */
+  const roundTripPair = (a: string, b: string) => cities.some((city) => (city.id === a && city.roundTripCityId === b) || (city.id === b && city.roundTripCityId === a));
+  /** Whether a city's departure ever opens: to its next city, or on its round trip (either city). */
+  const cityDeparts = (cityId: string) => cities.some((city) => city.id === cityId ? !!city.nextCityId || !!city.roundTripCityId : city.roundTripCityId === cityId);
   const journeyCatalog = parseCatalog(journeyCatalogSchema, "journeys/catalog.json");
   // The first available journey (manifest order) opens the title screen, a new
   // game and Debug; each available journey's starting city is checked below.
@@ -943,7 +947,8 @@ export function validateContent(sources: ContentSources,
     const item = encounterCatalog.items.find((entry) => entry.id === itemId);
     const from = item && journeyCityPosition(item.cityId);
     const to = journeyCityPosition(cityId);
-    return item?.carry === "journey" && !!from && !!to && from.journey === to.journey && from.index < to.index;
+    // A round trip's two cities (roundTripCityId) both come after each other: the party goes back and forth.
+    return item?.carry === "journey" && !!from && !!to && from.journey === to.journey && (from.index < to.index || roundTripPair(item.cityId, cityId));
   };
   const journeyOfCityId = (cityId: string) => journeyCatalog.journeys.find((item) => item.cities.some((city) => city.id === cityId))?.id;
   const landmarkCityOf = (landmarkId: string) => tourism.landmarks.find((item) => item.id === landmarkId)?.cityId;
@@ -1077,8 +1082,8 @@ export function validateContent(sources: ContentSources,
       throw new Error(`# at: trip ${moment.trip} names no mode of ${scene.cityId} (${scene.id}; walk, or a mode of its routes, A2)`);
     if ("ticket" in moment && !eventsAtPlace(moment.ticket).some((event) => (event.admissionCost ?? 0) > 0))
       sceneWarn(`${scene.id}: # at: ticket ${moment.ticket} never runs (no destination there charges admission; the ticket counter opens only with an admission)`);
-    if ("depart" in moment && !cities.find((city) => city.id === moment.depart)?.nextCityId)
-      sceneWarn(`${scene.id}: # at: depart ${moment.depart} never runs (the city has no next city, so its departure never opens)`);
+    if ("depart" in moment && !cityDeparts(moment.depart))
+      sceneWarn(`${scene.id}: # at: depart ${moment.depart} never runs (the city has no next city and no round trip, so its departure never opens)`);
     if ("arrive" in moment && !cities.find((city) => city.id === moment.arrive)?.arrivalStoryId)
       sceneWarn(`${scene.id}: # at: arrive ${moment.arrive} never runs (the city has no arrival, so its arrival's moment never opens)`);
     if ("trip" in moment && !cityTravel?.travel.routes.some((route) => route.mode === moment.trip && route.fromPlaceId !== route.toPlaceId &&
@@ -1187,7 +1192,7 @@ export function validateContent(sources: ContentSources,
       const cityId = event && journey.episodes.find((episode) => episode.id === event.id)?.cityId;
       return cityId ? { cityId, admission: (event.admissionCost ?? 0) > 0 } : undefined;
     },
-    departs: (cityId) => !!cities.find((item) => item.id === cityId)?.nextCityId,
+    departs: cityDeparts,
   };
   const loops = thenLoopErrors([...taggedScenes, ...catalogEntries], placeLandmarks, loopContext);
   if (loops.length) throw new Error(loops.join("\n"));

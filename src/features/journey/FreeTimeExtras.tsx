@@ -1,5 +1,5 @@
 import type { GameState } from "../../domain/game";
-import { getNextCity } from "../../domain/city-travel";
+import { getDepartureCity, getRoundTripCity } from "../../domain/city-travel";
 import { departureAfterTour } from "../../domain/tour";
 import "./free-time-hub.css";
 
@@ -10,7 +10,9 @@ export function FreeTimeExtras({ game, nextCityName, onDepart }: {
   onDepart: () => void;
 }) {
   // A booked tour holds the departure (tour stage 2a): the line says what happens once it is over.
-  const afterTour = departureAfterTour(game, getNextCity(game)?.city.nameJa);
+  const after = departureAfterTour(game, getDepartureCity(game)?.city.nameJa);
+  // A round trip never starts by itself (getPlayerDeparture).
+  const afterTour = after && { ...after, automatic: after.automatic && !getRoundTripCity(game) };
   if (!nextCityName && !afterTour) return null;
   return <div className="free-time-extras">
     {nextCityName && <button type="button" className="secondary" onClick={onDepart}>{nextCityName}へ出発</button>}

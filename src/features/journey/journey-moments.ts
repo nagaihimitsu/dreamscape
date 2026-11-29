@@ -263,12 +263,13 @@ const packedView = (item: (typeof encounters.items)[number]): PackedItem =>
 
 /**
  * What a departure would take and leave now (the departure's dialog 「{都市}へ出発」, 2026-11-13): the held items that go on
- * to the next city (registered to be carried through the journey: isCarriedItem, as leaveForNextCity keeps them) and those
- * that stay in this city, in the catalog's order. Both empty when nothing is held.
+ * to the next city (registered to be carried through the journey: isCarriedItem, as leaveForNextCity keeps them; on a round
+ * trip, `roundTrip`, every held item) and those that stay in this city, in the catalog's order. Both empty when nothing is held.
  */
-export function departureLuggage(state: Pick<GameState, "inventory">): { carried: PackedItem[]; left: PackedItem[] } {
+export function departureLuggage(state: Pick<GameState, "inventory">, roundTrip = false): { carried: PackedItem[]; left: PackedItem[] } {
   const held = encounters.items.filter((item) => state.inventory[item.id] === "held");
-  return { carried: held.filter((item) => isCarriedItem(item.id)).map(packedView), left: held.filter((item) => !isCarriedItem(item.id)).map(packedView) };
+  const goes = (itemId: string) => roundTrip || isCarriedItem(itemId);
+  return { carried: held.filter((item) => goes(item.id)).map(packedView), left: held.filter((item) => !goes(item.id)).map(packedView) };
 }
 
 /**

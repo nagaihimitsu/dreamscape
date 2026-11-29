@@ -17,6 +17,7 @@ import { sceneOfAddress } from "./reservations";
 import { evaluateProgression } from "./date-rules";
 import { advanceRunningOccasion } from "./occasion-hooks";
 import { narrationAt, tourMoment } from "./moments";
+import { leftCityIds } from "./round-trip";
 
 export const activeEpilogueSchema = z
   .object({
@@ -99,11 +100,15 @@ export function chooseCityEpilogue(state: GameState, index: number, expectedRevi
   return { ...next, revision, activeEpilogue: { ...active, chosenCount: (active.chosenCount ?? 0) + 1, ...checkedStep(step) } };
 }
 
-/** Whether the current city's arrival can begin (a new journey or a city just reached; no scene of another kind open). */
+/**
+ * Whether the current city's arrival can begin (a new journey or a city just reached for the first time: not one a round trip
+ * has left before; no scene of another kind open).
+ */
 export function canBeginArrival(state: GameState): boolean {
   const storyId = getCityContent(state.currentCityId).city.arrivalStoryId;
   const finale = episodes.find((episode) => episode.cityId === state.currentCityId && episode.kind === "city_finale");
-  return !!storyId && !!finale && !state.completedCityIds.includes(state.currentCityId) && !state.activeDate && !state.activeBattle &&
+  return !!storyId && !!finale && !state.completedCityIds.includes(state.currentCityId) && !leftCityIds(state).includes(state.currentCityId) &&
+    !state.activeDate && !state.activeBattle &&
     !state.activeTourism && !state.activeEncounter && !state.activeEpilogue && !state.travel.activeEvent;
 }
 
@@ -267,10 +272,10 @@ export function advanceCityEpilogue(
   };
 }
 export function validateEpilogueState(state: GameState): void {
-  // A city whose epilogue its author starts may read it before it is cleared (4.5): the current city or one already left.
+  // A city whose epilogue its author starts may read it before it is cleared (4.5): the current city or one a round trip has left.
   if (
     state.viewedEpilogueCityIds.some(
-      (id) => !state.completedCityIds.includes(id) && !(isAuthoredEpilogueCity(id) && id === state.currentCityId),
+      (id) => !state.completedCityIds.includes(id) && !(isAuthoredEpilogueCity(id) && (id === state.currentCityId || leftCityIds(state).includes(id))),
     )
   )
     throw new Error("都市エピローグの記録が一致しません。");

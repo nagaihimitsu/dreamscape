@@ -43,6 +43,7 @@ import { fileDateScene, mainScene, taggedDateScene } from "./reservations";
 import type { SceneOption } from "../content/scene-schemas";
 import { validateOccasionState } from "./occasion";
 import { validateTourState } from "./tour";
+import { validateRoundTripState } from "./round-trip";
 import { advanceRunningOccasion } from "./occasion-hooks";
 import { validateAlbum } from "./album";
 import { validateGlossary } from "./glossary";
@@ -549,6 +550,7 @@ export function validateGameState(input: unknown): GameState {
   validateJourneyState(state);
   validateEpilogueState(state);
   validateTourState(state);
+  validateRoundTripState(state);
   validateGameHistory(state);
   validateActiveDateState(state);
   validateStoryProgress(state);

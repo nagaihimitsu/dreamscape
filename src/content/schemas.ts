@@ -142,6 +142,12 @@ export const citySchema = z
     schemaVersion: version,
     id,
     nextCityId: id.optional(),
+    /**
+     * The city of the same journey the party may go to from here at any time and come back from at any time (行き来できる
+     * 都市, 2026-11-29 user decision: エジプト編's Luxor from Cairo). Written on the city they come back to; neither city has
+     * a nextCityId (scripts/city-links.ts). The items stay held both ways; the journey ends in this city.
+     */
+    roundTripCityId: id.optional(),
     countryCode: z.string().length(2),
     nameJa: text,
     themeJa: text,

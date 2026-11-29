@@ -425,7 +425,7 @@ export function checkContentOwnership(sources: ContentSources): void {
     const { data, settings, travel } = city;
     if (isObject(data))
       checkReferences(city.file, "", [
-        ref("city", "nextCityId", data.nextCityId), ref("story", "arrivalStoryId", data.arrivalStoryId),
+        ref("city", "nextCityId", data.nextCityId), ref("city", "roundTripCityId", data.roundTripCityId), ref("story", "arrivalStoryId", data.arrivalStoryId),
         ref("landmark", "landmarkIdsPlanned", data.landmarkIdsPlanned), ref("asset", "backdropAssetId", data.backdropAssetId),
       ]);
     if (isObject(settings))
