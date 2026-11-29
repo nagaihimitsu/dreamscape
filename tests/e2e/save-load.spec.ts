@@ -43,7 +43,7 @@ test("autosaved progress, a battle question, the English note and the text speed
   await page.reload();
   await expect(page.getByTestId("travel-menu")).toBeVisible();
   expect(await readSave(page)).toEqual(progress);
-  await expect(page.getByText("現在地：ドゥオモ広場")).toBeVisible();
+  await expect(page.locator(".hud-place", { hasText: "ドゥオモ広場" })).toBeVisible();
   // 前回までのあらすじ shows the Duomo's photo with no credit on the card (2026-11-15 user decision): ≡メニュー's
   // 「画面の出典」 lists it first, with its credit, its licence and the note on its reduced, cropped copy.
   const recap = page.getByTestId("resume-recap");
@@ -285,7 +285,7 @@ test("a manual save keeps the saved position and settings when unsaved changes a
   await expect(slots.getByLabel("旅行編")).toHaveValue("milano");
   await ops.closeDialog(slots);
   await expect(page.getByTestId("tourism-guide")).toHaveCount(0);
-  await expect(page.getByText("現在地：ドゥオモ広場")).toBeVisible();
+  await expect(page.locator(".hud-place", { hasText: "ドゥオモ広場" })).toBeVisible();
 
   // Reloading asks through the browser's own prompt; leaving restores the manual save.
   const prompts: string[] = [];
