@@ -5,14 +5,17 @@ import { EarlyTitle, type TitleDraft } from "./EarlyTitle";
 import { gameFiles, gameLoaded, loadGame, loadPlayScreens, playScreens, playScreensLoaded, useGameReady, type PlayScreens } from "./play-screens";
 
 /**
- * Shows `children` (the journey's game: its title, or its save as it was) once the play screens' files are in
- * (play-screens.tsx) and, for a slot with a save, the journey's content too (src/content/index.ts loadJourneyContent; a
- * production build loads each journey's part when it opens, the development server has them all; loaded alongside): a
- * save is checked against its journey's content. A slot without one shows its title before the content (2026-11-29: a
- * first visit waited for its journey's part, 2.8 MB for インド・ゴールデントライアングル編) and before the play screens' files
- * (2026-11-30), fetching both once it is on screen, with `journeyReady` false until they are in.
- * Meanwhile the journey selector and a status line, as while App checks the journey's lock (JourneyLockScreen). A part that cannot
- * be loaded (offline, or a newer version replaced it on the server) is said so, with a reload of the page.
+ * Shows `children` (the journey's game: its title, or its save as it was) when what it needs is in (play-screens.tsx;
+ * src/content/index.ts loadJourneyContent: a production build loads each journey's part when it opens, the development
+ * server has them all):
+ * - a slot with a save: the game's and the play screens' files and the journey's part, all fetched at once (a save is
+ *   checked against its journey's content);
+ * - a slot without one: the game's files only; the play screens' and the part are fetched once its title is on screen,
+ *   `journeyReady` false until they are in (2026-11-29/30: they shared a slow line with the files the title needs);
+ * - a journey with no save in any slot, as the page opens on it: nothing yet; the title shows at once (EarlyTitle) and
+ *   hands what was entered there to the game's title once the game's files are in.
+ * Otherwise the journey selector and a status line, as while App checks the journey's lock (JourneyLockScreen). Files
+ * that cannot be loaded (offline, or a newer version replaced them on the server) are said so, with a reload of the page.
  * App keys it by the journey, so a switch starts it again.
  */
 export function JourneyContentGate({ journeyId, hasSave, earlyTitle, storage, onSwitchJourney, selectorFocus, children }: {
