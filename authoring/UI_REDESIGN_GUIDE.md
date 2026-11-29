@@ -217,7 +217,6 @@ B案が入った後、ユーザーが iPhone で触り、画面の写しと直�
   - 本物のスマートフォン2台（iPhone と Android）で、主な流れを通す。
   - WebKit の段（[WebKit](../docs/10_DEVELOPMENT_CHECKS.md#webkit)）。Linux の WebKit は実機の Safari と同じではないので、実機は省かない。
   - 読み上げ（VoiceOver・TalkBack など）。
-  - 想定する遊び手になりきって、目標まで遊ぶ（[想定する遊び手での確認](../docs/10_DEVELOPMENT_CHECKS.md#想定する遊び手での確認)）。
 - 作る間の確かめは小さく、全体の確かめは最後に一度にします。2026-11-09 のユーザーの言葉「確認しすぎ」の後、この形にしました（[AIに仕事を分けて頼む手引き 1章](AI_DELEGATION_GUIDE.md#1-分ける理由と変えない決まり)）。
 - 実機を持っているのはユーザーです。見てほしい点を短く並べて頼みます。確かめられなかったものは、そう報告します。
 
@@ -245,11 +244,11 @@ iPhone で触ってもらった後：
 
 最後：
 
-- [ ] 実機2台・WebKit・読み上げ・想定する遊び手で、まとめて見た。見られなかったものを報告した（11章）
+- [ ] 実機2台・WebKit・読み上げで、まとめて見た。見られなかったものを報告した（11章）
 
 ## 13. 参考
 
-- この作品の資料：[UI_RULES.md](../UI_RULES.md)、[開発時の確認](../docs/10_DEVELOPMENT_CHECKS.md)（人が画面を確かめる・場面ごとの確認・タップ領域・想定する遊び手での確認・WebKit）、[技術設計の「UX/スマホ」](../docs/02_TECH_ARCHITECTURE.md#uxスマホ)。
+- この作品の資料：[UI_RULES.md](../UI_RULES.md)、[開発時の確認](../docs/10_DEVELOPMENT_CHECKS.md)（人が画面を確かめる・タップ領域・WebKit）、[技術設計の「UX/スマホ」](../docs/02_TECH_ARCHITECTURE.md#uxスマホ)。
 - ほかの手引き：[決め方の手引き](DECISION_GUIDE.md)（3章・8章・11章）、[調べてから作る手引き](RESEARCH_TO_BUILD_GUIDE.md)、[AIに仕事を分けて頼む手引き](AI_DELEGATION_GUIDE.md)、[計ってから速く・軽くする](MEASURE_FIRST_GUIDE.md)、[不具合を調べる手順](BUG_HUNT_GUIDE.md)。
 - コード：`src/features/journey/FreeTimeHub.tsx`（前の画面の残し方）、`src/components/scene-tap.ts`（押しても進まない物の一覧）。
 - Git の履歴：#15（1a2329a）、#16（a5e2639）、#17（30ee3c0）、#19（773eebc）、#21（6a2eb17）、#23（3f597c0）、#25（f23d910）、#26（443e126）、#29（7f719f0）、#30（3a345a1）、#32（64d1240）、#44（28703cd）、#47（2d9cb6b）、#48（9bf3da0）、#49（e25e0c9）、#51（271ed33）、67e5914（UI_RULES の例外）、4d8f23d（iPhone で暗い所をたたいて閉じる）。

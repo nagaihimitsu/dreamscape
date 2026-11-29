@@ -511,7 +511,6 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 | 単体テスト | `npm run test:quick`、`tests/journeys/<旅行編ID>/` のテスト | 予算のテストなど |
 | 画面 | Debug 起動URL | 320・360・390px |
 | 通常の保存と再開 | 通常の操作で遊ぶ（Debug は代わりにならない） | 都市の途中でのセーブ・ロード、前の都市からの移り |
-| 想定する遊び手 | [想定する遊び手での確認](../docs/10_DEVELOPMENT_CHECKS.md#想定する遊び手での確認) | 片手・キーボードと読み上げ・英語が苦手な人 |
 | 公開前の全体 | `npm run verify`、`npm run test:e2e`、`npm run test:e2e:prod` | [開発時の確認](../docs/10_DEVELOPMENT_CHECKS.md)の「大きな変更・公開前」 |
 
 - Debug の使い方：開発サーバーでは `?debug` で場面の確認が開く。公開版では、Debug モードをオンにした端末だけ（入り方は [Debugで確かめる手引き](DEBUG_CHECK_GUIDE.md#12-公開版本番ビルドで)）。Debug の遊びは通常のセーブに触れない。関係の値の変化は Debug モードの間だけ画面に出る。
