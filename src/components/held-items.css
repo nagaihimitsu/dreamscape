@@ -23,11 +23,11 @@
 }
 .held-item-button img {
   display: block;
-  width: var(--ds-size-4);
-  height: var(--ds-size-4);
-  padding: var(--ds-space-1);
-  border-radius: 50%;
-  background: var(--ds-glass-mark);
+  width: var(--ds-icon-large);
+  height: var(--ds-icon-large);
+  /* The item's own picture, as large as the header's other marks and with their soft shadow, no disc of its own
+     (2026-11-29 user decision: not the one white thing in the header). */
+  filter: var(--ds-glass-mark-shadow);
 }
 .held-items-bag-icon { position: relative; display: block; line-height: 0; }
 .held-items-bag-icon .icon { width: var(--ds-icon); height: var(--ds-icon); }
