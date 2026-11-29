@@ -104,7 +104,8 @@ type SaveContent = { kind: "current" } | { kind: "old" | "newer"; version: numbe
 /** Read a game save as the game would (`journeyId` = the slot it is in; omitted = any journey). */
 function describeSave(raw: string, journeyId?: string): SaveContent {
   const result = loadGame({ getItem: (key) => key === SAVE_KEY ? raw : null, setItem: () => { throw new Error("read only"); }, journeyId });
-  if (result.status === "loaded") return { kind: "current" };
+  // A save of the other language is a current save: it opens when the game is played in that language.
+  if (result.status === "loaded" || (result.status === "invalid" && result.kind === "language")) return { kind: "current" };
   if (result.status === "invalid" && (result.kind === "legacy" || result.kind === "newer")) {
     const version = (JSON.parse(raw) as { schemaVersion: number }).schemaVersion;
     return { kind: result.kind === "legacy" ? "old" : "newer", version };

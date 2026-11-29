@@ -1,3 +1,4 @@
+import { inEnglish } from "../i18n";
 import { defaultJourneyId, getJourney, type Journey } from "../content/journeys";
 import { sceneConditionReader } from "./scene-conditions";
 import { createRomanceRollPlan, resolveRomanceChoice } from "./romance-random";
@@ -94,6 +95,7 @@ export function createGame(
       ...(journey.startWeekday === undefined ? {} : { calendar: { journeyDay: 1, cityStartJourneyDay: 1, startWeekday: journey.startWeekday } }) },
     travelBudget: startingBudget(journey.initialBudget ?? travelSettings.initialBudget, difficulty.economy),
     difficulty,
+    ...(inEnglish ? { language: "en" as const } : {}),
     inventory: {},
     completedEncounterIds: [],
     seenEncounterIds: [],

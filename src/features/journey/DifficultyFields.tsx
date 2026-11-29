@@ -1,5 +1,5 @@
 import {
-  ECONOMY_LEVELS, ENGLISH_CHOICES, economyLevelLabel, englishLevelLabel,
+  ECONOMY_LEVELS, OFFERED_ENGLISH_CHOICES, economyLevelLabel, englishLevelLabel,
   type Difficulty, type EconomyLevel, type EnglishChoice,
 } from "../../domain/difficulty-levels";
 
@@ -48,7 +48,7 @@ export function EnglishLevelField({ value, onChange, note = "あとから「ゲ�
     英語クイズの難しさ
     <select name="englishLevel" value={value} disabled={disabled} aria-describedby="english-level-note"
       onChange={(event) => onChange(event.target.value as EnglishChoice)}>
-      {ENGLISH_CHOICES.map((level) => <option key={level} value={level}>{englishLevelLabel(level).labelJa}</option>)}
+      {OFFERED_ENGLISH_CHOICES.map((level) => <option key={level} value={level}>{englishLevelLabel(level).labelJa}</option>)}
     </select>
     <span className="fine-print difficulty-note" id="english-level-note">
       {englishLevelLabel(value).descriptionJa}{note}

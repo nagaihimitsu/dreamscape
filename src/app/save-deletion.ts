@@ -1,4 +1,4 @@
-import { LEARNING_KEY, SAVE_KEY, loadGame, sameGameState, type LoadResult, type StorageLike } from "../persistence";
+import { LEARNING_KEY, SAVE_KEY, isKeptForOther, loadGame, sameGameState, type LoadResult, type StorageLike } from "../persistence";
 import type { SaveBaseline } from "./save-recovery";
 
 /** `sharedKept`: another save slot holds a save, so only this slot's save is deleted (the notes and records stay). */
@@ -23,7 +23,7 @@ export function checkDeleteRequest(storage: StorageLike, session: DeleteSession)
     const current = loadGame(storage);
     // Another journey's save found in this slot stays protected: it is never deleted from this
     // journey's screens (the title does not offer it either, titleSaveActions).
-    if (current.status === "invalid" && current.kind === "journey") return { notice: current.message };
+    if (current.status === "invalid" && isKeptForOther(current)) return { notice: current.message };
     if (hasGame) {
       if (savedGame === null
         ? protectedOriginal === null

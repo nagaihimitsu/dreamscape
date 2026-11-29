@@ -1,5 +1,6 @@
 import { GAME_STATE_VERSION, validateGameState, type GameState } from "../domain";
 import { getJourneyForCity } from "../content/journeys";
+import { language, t } from "../i18n";
 import { LEARNING_KEY, LOCAL_WORDS_KEY, MEMORY_KEY, READ_LINES_KEY, SAVE_KEY, type StorageLike } from "./keys";
 
 // The keys and the storage's shape live in keys.ts (light: the title and the journey lock read them without the game).
@@ -12,7 +13,14 @@ export const SUPPORTED_SAVE_VERSION = GAME_STATE_VERSION;
 export type LoadResult =
   | { status: "empty" }
   | { status: "loaded"; state: GameState }
-  | { status: "invalid"; kind: "storage" | "newer" | "legacy" | "corrupt" | "journey"; message: string; raw: string | null };
+  | { status: "invalid"; kind: "storage" | "newer" | "legacy" | "corrupt" | "journey" | "language"; message: string; raw: string | null };
+
+/**
+ * A save kept for its owner, which this tab neither opens nor replaces: another journey's, or one made in the other
+ * language (it opens when the game is played in that language; src/i18n).
+ */
+export const isKeptForOther = (loaded: LoadResult): boolean =>
+  loaded.status === "invalid" && (loaded.kind === "journey" || loaded.kind === "language");
 
 export type SaveResult = { ok: true } | { ok: false; message: string };
 
@@ -20,6 +28,9 @@ export function parseGameState(raw: string): GameState {
   return validateGameState(JSON.parse(raw) as unknown);
 }
 
+const otherLanguageMessage = (saved: string) => saved === "en"
+  ? t("このセーブは英語で遊んだ旅です。言語を English にすると続きから遊べます。元のデータは変更せず保護しています。")
+  : t("このセーブは日本語で遊んだ旅です。言語を日本語にすると続きから遊べます。元のデータは変更せず保護しています。");
 const wrongJourneyMessage = "保存先の旅行編と現在地の旅行編が一致しないか、現在地を確認できません。元のデータは変更せず保護しています。";
 
 /** Check ownership without imposing a journey on isolated in-memory Debug storage. */
@@ -76,7 +87,9 @@ export function loadGame(storage: StorageLike): LoadResult {
   }
   if (foreignSnapshot(storage, value)) return { status: "invalid", kind: "journey", raw, message: wrongJourneyMessage };
   try {
-    return { status: "loaded", state: validateGameState(value) };
+    const state = validateGameState(value);
+    if ((state.language ?? "ja") !== language) return { status: "invalid", kind: "language", raw, message: otherLanguageMessage(state.language ?? "ja") };
+    return { status: "loaded", state };
   } catch {
     return { status: "invalid", kind: "corrupt", raw,
       message: "セーブを読み込めませんでした。データが壊れているか、このバージョンに対応していません。元のデータは残っています。" };
@@ -232,7 +245,7 @@ export function backupAndCreate(
     const replacement = serialize(state);
     const original = storage.getItem(SAVE_KEY);
     const current = loadGame(storage);
-    if (current.status === "invalid" && current.kind === "journey") return { ok: false, message: wrongJourneyMessage };
+    if (current.status === "invalid" && isKeptForOther(current)) return { ok: false, message: current.message };
     if (expectedOriginal !== undefined && original !== expectedOriginal)
       return { ok: false, message: "別のタブでセーブが更新されています。ページを読み込み直してからやり直してください。" };
     if (original !== null) {
@@ -277,7 +290,7 @@ export function deleteSaveData(
           "別のタブで保存データが更新されました。ページを読み込み直してからやり直してください。",
       };
     const current = loadGame(storage);
-    if (current.status === "invalid" && current.kind === "journey") return { ok: false, message: wrongJourneyMessage };
+    if (current.status === "invalid" && isKeptForOther(current)) return { ok: false, message: current.message };
     // Another slot still plays the journey: only this slot's save goes; the records the slots share stay.
     if (expected.sharedKept) {
       storage.removeItem(SAVE_KEY);

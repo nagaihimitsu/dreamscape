@@ -1,3 +1,4 @@
+import { inEnglish } from "../../i18n";
 import { useId, useMemo, useRef, useState } from "react";
 import { cityContents, scenes } from "../../content";
 import sceneAudioJson from "../../content/generated/scene-audio.json";
@@ -72,7 +73,8 @@ export function MusicRoom({ game, isRead, playing, onPlay, bgmOn, voiceOn, onClo
       tracks: heardTracks({ play: journey ? journeyMusicPlay(journey.id) : null, visitedPlaceIds: cityIds.flatMap((cityId) => visitedPlaceIdsIn(game, cityId)),
         scenes: done, audio: SCENE_AUDIO, labelOf: trackUseJa, placeName,
         sceneLabel: (scene) => group(scene).labelJa }),
-      voices: heardVoices({ scenes: done, audio: SCENE_AUDIO, names: (text) => withNames(text, game), isRead, group }),
+      // English play has no voices (2026-11-29 user decision).
+      voices: inEnglish ? [] : heardVoices({ scenes: done, audio: SCENE_AUDIO, names: (text) => withNames(text, game), isRead, group }),
     };
   }, [game, isRead]);
   const [voice, setVoice] = useState<VoicePlay | null>(null);

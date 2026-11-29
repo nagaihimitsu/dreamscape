@@ -5,6 +5,7 @@ import { browserStorage } from "./app/app-storage";
 import { readDebugMode } from "./app/debug-mode";
 import { registerServiceWorker } from "./app/service-worker";
 import "./app/styles.css";
+import { language } from "./i18n";
 
 // Debug's 「場面の確認」 (?debug, launch URLs) and the asset preview (?character-preview)
 // run on their own page and never mount beside a normal game. They are loaded only
@@ -25,6 +26,8 @@ const showCharacterPreview = debugAllowed && query.has("character-preview");
 // game's own page, a device that keeps a journey for 「オフラインで遊ぶ」 also looks for a newer build of it.
 // No picture is ever dragged out of the game (2026-11-29: one rule for every picture, instead of each one's
 // draggable={false}): a drag on a photo moves its card or turns the page; styles.css's img rule does the same in Safari.
+// The page's language is the one played (src/i18n): screen readers and the fonts' line breaking follow it.
+document.documentElement.lang = language;
 document.addEventListener("dragstart", (event) => {
   if (event.target instanceof HTMLImageElement) event.preventDefault();
 });

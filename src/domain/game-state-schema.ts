@@ -140,6 +140,10 @@ export const gameStateSchema = z.object({
   // The difficulty (2026-11-19, an optional field of save v23; src/domain/difficulty.ts): chosen when the journey starts.
   // A save written before it has none and plays at the default (ふつう and ふつう).
   difficulty: difficultySchema.optional(),
+  // The language the journey is played in (2026-11-29, an optional field of save v24; src/i18n): "en" for a journey begun in
+  // English. Absent: Japanese. The save opens only in its own language (src/persistence/index.ts loadGame): its scenes
+  // in progress are that language's stories.
+  language: z.literal("en").optional(),
   affection: z.number().int(),
   romanceStage: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]),
   playedDateIds: uniqueStrings,

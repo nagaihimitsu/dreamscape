@@ -1,5 +1,6 @@
 import { useState, type ReactNode, type RefCallback } from "react";
 import { balance } from "../content";
+import { inEnglish } from "../i18n";
 import { Modal, ModalTitle } from "../components/Modal";
 import { SettingCheck, VolumeSetting } from "../components/SettingCheck";
 import type { usePresentationSettings } from "../components/usePresentationSettings";
@@ -92,15 +93,17 @@ export function SettingsDialog({ game, display, learning, readAloudAvailable, vi
         note={autoReadAloud && `クイズの問題文を、出たときに一度読みます。答えると止まります。${NO_ENGLISH_VOICE_JA}`}>問題が出たら英語を自動で読み上げる</SettingCheck>}
       {readAloudAvailable && <SettingCheck checked={value.readAloud} disabled={locked} onChange={(on) => update({ readAloud: on })}
         note={readAloud && `クイズの英文の横に出ます。${autoReadAloud ? "" : NO_ENGLISH_VOICE_JA}`}>英語を読み上げるボタンを出す</SettingCheck>}
-      <SettingCheck checked={learning.data.alwaysTranslate} disabled={!!learning.error}
-        onChange={(on) => learning.update((state) => ({ ...state, alwaysTranslate: on, revealed: {} }))}>常に日本語訳を表示する</SettingCheck>
+      {/* English play shows no Japanese translation (2026-11-29). */}
+      {!inEnglish && <SettingCheck checked={learning.data.alwaysTranslate} disabled={!!learning.error}
+        onChange={(on) => learning.update((state) => ({ ...state, alwaysTranslate: on, revealed: {} }))}>常に日本語訳を表示する</SettingCheck>}
     </>}
     {learning.error && <p role="status">{learning.error}</p>}
     {/* The voices, the sound effects and the music together, each with its own volume (shown while it is on), and the
         vibration where the browser can vibrate. */}
     <h3>{vibrationAvailable ? "音と振動" : "音"}</h3>
-    <SettingCheck checked={value.voice} disabled={locked} onChange={(on) => update({ voice: on })}>台詞の声を出す</SettingCheck>
-    {value.voice && <VolumeSetting label="声の大きさ" value={value.voiceVolume} disabled={locked} onChange={(volume) => update({ voiceVolume: volume })} />}
+    {/* English play has no voices (2026-11-29 user decision: its stories leave out `# voice:`). */}
+    {!inEnglish && <SettingCheck checked={value.voice} disabled={locked} onChange={(on) => update({ voice: on })}>台詞の声を出す</SettingCheck>}
+    {!inEnglish && value.voice && <VolumeSetting label="声の大きさ" value={value.voiceVolume} disabled={locked} onChange={(volume) => update({ voiceVolume: volume })} />}
     <SettingCheck checked={value.se} disabled={locked} onChange={(on) => update({ se: on })}>効果音を出す</SettingCheck>
     {value.se && <VolumeSetting label="効果音の大きさ" value={value.seVolume} disabled={locked} onChange={(volume) => update({ seVolume: volume })} />}
     <SettingCheck checked={value.bgm} disabled={locked} onChange={(on) => update({ bgm: on })}>BGMを流す</SettingCheck>
