@@ -49,8 +49,9 @@
   cursor: default;
 }
 .opening-movie-button:focus-visible {
-  outline: var(--ds-edge-thick) solid var(--ds-light);
+  outline: var(--ds-edge-thick) solid var(--ds-focus);
   outline-offset: var(--ds-focus-offset);
+  box-shadow: var(--ds-focus-halo);
 }
 .opening-movie-play {
   position: absolute;

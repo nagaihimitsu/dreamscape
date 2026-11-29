@@ -249,6 +249,9 @@ const stateErrors = (css: string) =>
         for (const [property, value] of Object.entries(flat)) if (said[property] !== value) wrong.push(`${name} { ${property}: ${said[property] ?? "(unset)"} } (the flat disabled form: ${property}: ${value})`);
       }
     }
+    // A focus ring is the two-tone one (2026-11-29): white (--ds-focus) with the dark halo, outside a control or inside a picture.
+    if (/:focus-visible/.test(selector) && said.outline !== undefined && said.outline !== "none"
+      && !/^var\(--ds-edge-thick\) solid var\(--ds-focus\)$/.test(said.outline)) wrong.push(`${name} { outline: ${said.outline} } (the focus ring: --ds-focus with --ds-focus-halo)`);
     if (/:hover/.test(selector) && said.filter !== undefined && said.filter !== "var(--ds-hover-filter)") wrong.push(`${name} { filter: ${said.filter} } (under the pointer: --ds-hover-filter)`);
     return wrong;
   });
@@ -263,6 +266,7 @@ const partErrors = (css: string, path: string) => {
   for (const { property, value } of declarations(css.replace(KEYFRAMES, ""))) {
     if (/^(?:min-|max-)?(?:width|height)$/.test(property) && /^(?:44|48|56)px$/.test(value)) wrong.push(`${property}: ${value} (a press's size: --ds-press-*)`);
     if (path !== "src/app/styles.css" && /env\(safe-area-inset-/.test(value)) wrong.push(`${property}: ${value} (the phone's edges: --ds-safe-*)`);
+    if (/^(?:margin|padding)(?:-[a-z-]+)?$/.test(property) && /\d+px \+ var\(--ds-safe-/.test(value)) wrong.push(`${property}: ${value} (the room beside the phone's edges: --ds-space-*)`);
     if (path !== "src/app/styles.css" && property === "clip-path" && value === "inset(50%)") wrong.push(`${property}: ${value} (words for screen readers: .sr-only)`);
     if (property === "clip" && /rect\(/.test(value)) wrong.push(`${property}: ${value} (words for screen readers: .sr-only)`);
     // The face has no tabular figures (its figures are one width already) and no italic (font-synthesis: none): neither is written.

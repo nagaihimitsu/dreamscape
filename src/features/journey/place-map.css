@@ -128,7 +128,7 @@ dialog.modal.travel-map-modal .travel-map-frame { height: clamp(180px, calc(100s
 .travel-map-bar {
   flex: none;
   margin: 0 -12px -12px;
-  padding: var(--ds-space-2) var(--ds-space-3) calc(8px + var(--ds-safe-bottom));
+  padding: var(--ds-space-2) var(--ds-space-3) calc(var(--ds-space-2) + var(--ds-safe-bottom));
   border-top: var(--ds-edge-thin) solid var(--ds-line);
   background: var(--ds-surface-chosen);
   touch-action: manipulation;

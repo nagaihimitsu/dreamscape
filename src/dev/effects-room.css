@@ -151,7 +151,7 @@
   display: grid;
   gap: var(--ds-space-1);
   margin: var(--ds-space-6) -16px 0;
-  padding: var(--ds-space-2) var(--ds-space-4) calc(6px + var(--ds-safe-bottom));
+  padding: var(--ds-space-2) var(--ds-space-4) calc(var(--ds-space-2) + var(--ds-safe-bottom));
   background: var(--ds-dark);
   color: var(--ds-on-dark);
 }

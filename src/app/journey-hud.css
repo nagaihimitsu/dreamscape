@@ -18,7 +18,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--ds-space-1);
-  padding: calc(4px + var(--ds-safe-top)) var(--ds-space-2) var(--ds-space-1);
+  padding: calc(var(--ds-space-1) + var(--ds-safe-top)) var(--ds-space-2) var(--ds-space-1);
   color: var(--ds-on-dark);
   background: none;
   font-family: var(--ds-font-sans);

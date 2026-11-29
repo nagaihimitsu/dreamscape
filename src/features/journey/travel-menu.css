@@ -240,7 +240,7 @@ dialog.modal.travel-choice-modal { --modal-pad-top: var(--ds-space-4); --modal-p
   left: 0;
   right: 0;
   bottom: 0;
-  padding: var(--ds-space-2) var(--ds-space-4) calc(8px + var(--ds-safe-bottom));
+  padding: var(--ds-space-2) var(--ds-space-4) calc(var(--ds-space-2) + var(--ds-safe-bottom));
   border-top: var(--ds-edge-thin) solid var(--ds-line);
   background: var(--ds-surface);
   color: var(--ds-ink);

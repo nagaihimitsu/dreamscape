@@ -272,7 +272,7 @@
 .sns-grid.is-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .sns .sns-grid button { display: block; width: 100%; aspect-ratio: 1; overflow: hidden; background: var(--ds-photo-mat); }
 .sns-grid img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.sns-grid button:focus-visible { outline: var(--ds-edge-thick) solid var(--ds-dark-2); outline-offset: var(--ds-focus-offset-in); box-shadow: none; }
+.sns-grid button:focus-visible { outline: var(--ds-edge-thick) solid var(--ds-focus); outline-offset: var(--ds-focus-offset-in); box-shadow: var(--ds-focus-halo); }
 /* Their comments on her posts: the post's photo small, the comment beside it. */
 .sns-their-comments { margin: 0; padding: 0; list-style: none; }
 .sns .sns-their-comments button {
