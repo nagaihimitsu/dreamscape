@@ -50,3 +50,12 @@
 - 誤りの選択肢の中身（200頭のアラブ馬、カタツムリの紋章、計算機で組み直した、など）は作り話で、解説では事実として書いていない。
 - `word-meanings.json`：755語のうち 231語は、インド編（`golden_triangle`）・見本の編・今の `content/journeys/egypt/learning/word-meanings.json`（仮の中身）の辞書に同じ語があったので、意味を一字も変えずに写した（同じ語の意味が食い違うと `content:build` が止まるため）。残りは新しく書いた。インド編と同じ語は、共通の辞書へ移してもよい（その判断はメインの会話で）。`content/journeys/egypt/` に今ある仮のクイズ（`eg_cairo_main_clock_tower_quiz` など）とその訳・語は触っていない。
 - 単語の意味の検査（`Missing word meaning`）は、`content:build` と同じ切り方（`src/content/word-meanings.ts` の `wordPattern`・`normalizeWord`）で、共通の辞書とこの `word-meanings.json` に全語があることを確かめた。引用符の閉じ（`'dire punishment'` など）で語の後ろに `'` が付く語（`punishment'`・`warning'`・`tommy-rot'`・`matter'`・`pyramids'`）も、インド編と同じく登録した。
+
+## 追加：ダハシュールの見学のクイズ（2026-11-29、本番の場所に直接）
+
+- `content/journeys/egypt/quizzes/eg_cairo_main_dahshur_quiz.json`（`cairo_dahshur`、相手：ターレク。問いは「運転手」と呼ぶ）。3問・B1＋A2・B2。和訳9件を `learning/translations.json` に、語43件（ほかの旅行編の単語帳にない語は新しく書き、ある語は同じ文字列）を `learning/word-meanings.json` に足した。単体検証は通過、`content:build` は流していない。
+  1. `eg_cairo_dahshur_bent_angle`（B）：途中で角度を変えた理由＝急な下が不安定になり上を緩めた（観光・考古省の案内、Wikipedia「Bent Pyramid」。ほかの説もあると解説に書いた）。
+  2. `eg_cairo_dahshur_red_pyramid`（C）：王は1km北に、初めから43度の赤いピラミッドを造らせた。なめらかな面で初めて成功（観光・考古省、Wikipedia「Red Pyramid」）。
+  3. `eg_cairo_dahshur_son_khufu`（A）：父スネフェルの三つの試しの先で、大ピラミッドを造ったのは息子クフ（Wikipedia「Bent Pyramid」の解釈）。
+- **設計書から変えた所**：設計書の3問目「なぜ白い化粧石が多く残ったか（急すぎて盗みに登れなかった）」は、調査が Wikipedia から引いた一文（「made stone robbery too dangerous」）が、2026-11-29 に開いた今の記事に見つからなかった（化粧石の残りぐあいの記述もない）。確かめられない事実を正解にしないため、「父の失敗の先に息子の大ピラミッド」の問いに替えた。化粧石の話を使うなら、原典か別の資料で確かめてから。
+- 角度の数は、観光・考古省が55度、Wikipedia が54度と食い違うので、英文と選択肢には数を出さず、解説で「約54〜55度」とした。メンフィスはクイズにしていない。

@@ -1,0 +1,541 @@
+{
+  "schemaVersion": 1,
+  "id": "eg_cairo_main_dahshur_quiz",
+  "landmarkId": "cairo_dahshur",
+  "englishLevel": "B1",
+  "questions": [
+    {
+      "id": "eg_cairo_dahshur_bent_angle",
+      "questionEn": "'It looks as if it was bent halfway up,' the driver says, holding a little card. Why did the builders change the angle?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "The king wanted the very top to point at a star that he loved."
+        },
+        {
+          "id": "B",
+          "textEn": "The steep lower part looked unstable, so they made the top gentler."
+        },
+        {
+          "id": "C",
+          "textEn": "A new king took over and ordered a different style for the top."
+        }
+      ],
+      "correctOptionId": "B",
+      "vocabularyJa": [
+        {
+          "word": "bent",
+          "meaning": "折れ曲がった"
+        },
+        {
+          "word": "halfway up",
+          "meaning": "途中の高さで"
+        },
+        {
+          "word": "angle",
+          "meaning": "角度"
+        },
+        {
+          "word": "point at",
+          "meaning": "〜を指す"
+        },
+        {
+          "word": "steep",
+          "meaning": "急な"
+        },
+        {
+          "word": "unstable",
+          "meaning": "不安定な"
+        },
+        {
+          "word": "gentler",
+          "meaning": "よりなだらかな"
+        },
+        {
+          "word": "ordered",
+          "meaning": "命じた"
+        }
+      ],
+      "hintJa": "下の部分は急で、上の部分はなだらか。急なまま石を積み続けたら、どうなりそうだった？",
+      "correctExplanationJa": "屈折ピラミッドは、急な角度（約54〜55度）で積み始めましたが、途中で上を43度の緩い角度に変えました。エジプト観光・考古省の案内は、石の重さで不安定になったため、と書いています。急な角度のまま積むと崩れそうになったので、上を緩めた、という見方です（理由にはほかの説もあります）。",
+      "incorrectExplanationJa": "途中で折れたような形は、飾りでも、王の命令の変わり目でもありません。急な角度で積み始めたものの、石の重さで不安定になったため、上を緩い角度に変えたと考えられています。",
+      "sources": [
+        {
+          "publisher": "Ministry of Tourism and Antiquities (egymonuments.gov.eg)",
+          "title": "The Bent Pyramid",
+          "url": "https://egymonuments.gov.eg/en/monuments/the-bent-pyramid",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ピラミッドは55度で積み始めたが、石の積みすぎによる不安定のため43度に変えなければならなかった（「began at an angle of 55 degrees but had to be adjusted to 43 degrees due to an overload of blocks resulting in instability」）。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Bent Pyramid",
+          "url": "https://en.wikipedia.org/wiki/Bent_Pyramid",
+          "checkedAt": "2026-11-29",
+          "claimType": "interpretation",
+          "claimJa": "下は54度、上（47mより上）は43度。最初の角度が急なため工事中に不安定の兆しが出て、崩れるのを避けるために緩い角度にしたと考えられている（「It has been suggested that ...」）。"
+        }
+      ],
+      "difficulty": "easy",
+      "levels": {
+        "A2": {
+          "questionEn": "'It looks like it bends in the middle,' the driver says. Why did the builders change the angle?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "The king wanted the top to point at his very favorite star."
+            },
+            {
+              "id": "B",
+              "textEn": "The steep bottom was not safe, so they made the top less steep."
+            },
+            {
+              "id": "C",
+              "textEn": "A new king came and wanted a different shape for the top."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "bends",
+              "meaning": "折れ曲がる"
+            },
+            {
+              "word": "angle",
+              "meaning": "角度"
+            },
+            {
+              "word": "point at",
+              "meaning": "〜を指す"
+            },
+            {
+              "word": "favorite",
+              "meaning": "いちばん好きな"
+            },
+            {
+              "word": "steep",
+              "meaning": "急な"
+            },
+            {
+              "word": "safe",
+              "meaning": "安全な"
+            },
+            {
+              "word": "shape",
+              "meaning": "形"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "'It appears to bend partway up,' the driver remarks, glancing at his cue card. Why did the builders alter the angle?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "The king wished the apex to point toward a favored star in the sky."
+            },
+            {
+              "id": "B",
+              "textEn": "The steep lower courses grew unstable, so the top was made shallower."
+            },
+            {
+              "id": "C",
+              "textEn": "A new ruler came to the throne and abruptly demanded another style."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "partway up",
+              "meaning": "途中の高さで"
+            },
+            {
+              "word": "remarks",
+              "meaning": "言う"
+            },
+            {
+              "word": "glancing at",
+              "meaning": "〜にちらりと目をやって"
+            },
+            {
+              "word": "cue card",
+              "meaning": "台本のカード"
+            },
+            {
+              "word": "alter",
+              "meaning": "変える"
+            },
+            {
+              "word": "angle",
+              "meaning": "角度"
+            },
+            {
+              "word": "apex",
+              "meaning": "頂上"
+            },
+            {
+              "word": "favored",
+              "meaning": "好みの"
+            },
+            {
+              "word": "courses",
+              "meaning": "（石積みの）段"
+            },
+            {
+              "word": "unstable",
+              "meaning": "不安定な"
+            },
+            {
+              "word": "shallower",
+              "meaning": "より緩やかな"
+            },
+            {
+              "word": "abruptly",
+              "meaning": "唐突に"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eg_cairo_dahshur_red_pyramid",
+      "questionEn": "'Was the king happy with this bent pyramid?' the driver asks, reading his card. What did the king do next?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "He had it pulled down and used its stones for a new palace."
+        },
+        {
+          "id": "B",
+          "textEn": "He gave up building pyramids and built temples instead."
+        },
+        {
+          "id": "C",
+          "textEn": "He had another pyramid built nearby, gentle from the start."
+        }
+      ],
+      "correctOptionId": "C",
+      "vocabularyJa": [
+        {
+          "word": "bent",
+          "meaning": "折れ曲がった"
+        },
+        {
+          "word": "pulled down",
+          "meaning": "取り壊された"
+        },
+        {
+          "word": "palace",
+          "meaning": "宮殿"
+        },
+        {
+          "word": "gave up",
+          "meaning": "やめた、あきらめた"
+        },
+        {
+          "word": "temples",
+          "meaning": "神殿"
+        },
+        {
+          "word": "nearby",
+          "meaning": "近くに"
+        },
+        {
+          "word": "gentle",
+          "meaning": "なだらかな"
+        },
+        {
+          "word": "from the start",
+          "meaning": "最初から"
+        }
+      ],
+      "hintJa": "王は、折れたピラミッドを壊さなかった。でも、それで満足したわけでもない。北を見て。",
+      "correctExplanationJa": "王スネフェルは満足せず、1kmほど北に、もう一つのピラミッドを造らせました。それが「赤いピラミッド」で、屈折ピラミッドの上の部分と同じ43度の緩い角度で、初めから積まれています。なめらかな面のピラミッドが初めてうまくいったのは、ここでした。折れたピラミッドは壊されず、そのまま残りました。",
+      "incorrectExplanationJa": "王は折れたピラミッドを壊したのでも、そのまま満足したのでもありません。すぐ北に、初めから緩い角度の「赤いピラミッド」を造らせました。なめらかな面のピラミッドが初めてうまくいったのは、そちらです。",
+      "sources": [
+        {
+          "publisher": "Ministry of Tourism and Antiquities (egymonuments.gov.eg)",
+          "title": "The Bent Pyramid",
+          "url": "https://egymonuments.gov.eg/en/monuments/the-bent-pyramid",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "角度を直しても、王の設計者たちは少し離れた所に新しいピラミッドを造った（「Despite their adjustments, the king's designers made a new pyramid at a short distance」）。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Red Pyramid",
+          "url": "https://en.wikipedia.org/wiki/Red_Pyramid",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "赤いピラミッドはスネフェルの三つ目のピラミッドで、屈折ピラミッドの約1km北。屈折ピラミッドの上の部分と同じ43度で積まれ、なめらかな面のピラミッドとして初めて成功した。"
+        }
+      ],
+      "difficulty": "medium",
+      "levels": {
+        "A2": {
+          "questionEn": "'Did the king like this bent pyramid?' the driver asks. What did the king do next?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "He broke it down and used the stones for a palace."
+            },
+            {
+              "id": "B",
+              "textEn": "He stopped making pyramids and made temples instead."
+            },
+            {
+              "id": "C",
+              "textEn": "He made a new pyramid near it, not steep from the start."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "bent",
+              "meaning": "折れ曲がった"
+            },
+            {
+              "word": "broke down",
+              "meaning": "壊した"
+            },
+            {
+              "word": "palace",
+              "meaning": "宮殿"
+            },
+            {
+              "word": "temples",
+              "meaning": "神殿"
+            },
+            {
+              "word": "steep",
+              "meaning": "急な"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "'Was the king content with this bent pyramid?' the driver asks, consulting his card. What did the king do next?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "He had it dismantled and its stones reused for a royal palace."
+            },
+            {
+              "id": "B",
+              "textEn": "He abandoned pyramids altogether in favor of grand temples."
+            },
+            {
+              "id": "C",
+              "textEn": "He commissioned a new pyramid nearby, gentle from the outset."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "content",
+              "meaning": "満足した"
+            },
+            {
+              "word": "bent",
+              "meaning": "折れ曲がった"
+            },
+            {
+              "word": "consulting",
+              "meaning": "参照して"
+            },
+            {
+              "word": "dismantled",
+              "meaning": "解体された"
+            },
+            {
+              "word": "reused",
+              "meaning": "再利用された"
+            },
+            {
+              "word": "altogether",
+              "meaning": "すっかり"
+            },
+            {
+              "word": "in favor of",
+              "meaning": "〜を選んで"
+            },
+            {
+              "word": "commissioned",
+              "meaning": "造らせた、発注した"
+            },
+            {
+              "word": "gentle",
+              "meaning": "緩やかな"
+            },
+            {
+              "word": "outset",
+              "meaning": "最初"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eg_cairo_dahshur_son_khufu",
+      "questionEn": "'This king tried three times to build the perfect pyramid,' the driver says. Who finally built the Great Pyramid at Giza?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "His own son, Khufu, who learned from his father's tries."
+        },
+        {
+          "id": "B",
+          "textEn": "A foreign king who had seen these pyramids in a dream."
+        },
+        {
+          "id": "C",
+          "textEn": "The workers themselves, long after the royal family died out."
+        }
+      ],
+      "correctOptionId": "A",
+      "vocabularyJa": [
+        {
+          "word": "perfect",
+          "meaning": "完全な"
+        },
+        {
+          "word": "finally",
+          "meaning": "ついに"
+        },
+        {
+          "word": "Great Pyramid",
+          "meaning": "大ピラミッド"
+        },
+        {
+          "word": "Khufu",
+          "meaning": "クフ（王の名）"
+        },
+        {
+          "word": "tries",
+          "meaning": "試み"
+        },
+        {
+          "word": "foreign",
+          "meaning": "外国の"
+        },
+        {
+          "word": "died out",
+          "meaning": "絶えた"
+        }
+      ],
+      "hintJa": "この王は、形を変えながらピラミッドを三つ造った。その試しの先に、ギザのいちばん大きなピラミッドがある。",
+      "correctExplanationJa": "スネフェルは長い治世の間に三つのピラミッドを造り、どれも前の失敗から学んで形を変えました。その試しの先で、完成した形にたどり着いたのは、息子のクフ（ケオプス）。ギザの大ピラミッドを造らせた王です。折れたピラミッドは、ギザのなめらかなピラミッドへの道の途中に立っています。",
+      "incorrectExplanationJa": "ギザの大ピラミッドを造らせたのは、スネフェルの息子クフ（ケオプス）でした。父が形を変えながら三つのピラミッドで試したことの先に、息子の大ピラミッドがあります。",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Bent Pyramid",
+          "url": "https://en.wikipedia.org/wiki/Bent_Pyramid",
+          "checkedAt": "2026-11-29",
+          "claimType": "interpretation",
+          "claimJa": "スネフェルは長い治世に三つのピラミッドを造り、どれも前の建物から学んで形を変えた。完全な形を求める試しで、それを成し遂げたのは息子のケオプス（クフ）だった（「which only his son Cheops was determined to achieve」）。"
+        },
+        {
+          "publisher": "Ministry of Tourism and Antiquities (egymonuments.gov.eg)",
+          "title": "The Great Pyramid",
+          "url": "https://egymonuments.gov.eg/en/monuments/the-great-pyramid",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ギザの大ピラミッドはクフ王のピラミッド。"
+        }
+      ],
+      "difficulty": "medium",
+      "levels": {
+        "A2": {
+          "questionEn": "'This king tried three times to make the best pyramid,' the driver says. Who made the Great Pyramid at Giza in the end?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "His son, Khufu. He learned from his father's work."
+            },
+            {
+              "id": "B",
+              "textEn": "A king from another country who saw them in a dream."
+            },
+            {
+              "id": "C",
+              "textEn": "The workers, long after the king's family was gone."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "Great Pyramid",
+              "meaning": "大ピラミッド"
+            },
+            {
+              "word": "in the end",
+              "meaning": "最後に"
+            },
+            {
+              "word": "Khufu",
+              "meaning": "クフ（王の名）"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "'This king made three attempts at the perfect pyramid,' the driver says. Who ultimately built the Great Pyramid at Giza?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "His own son, Khufu, who built on his father's trials."
+            },
+            {
+              "id": "B",
+              "textEn": "A foreign monarch who had glimpsed these pyramids in a dream."
+            },
+            {
+              "id": "C",
+              "textEn": "The laborers themselves, long after the dynasty had died out."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "attempts",
+              "meaning": "試み"
+            },
+            {
+              "word": "ultimately",
+              "meaning": "最終的に"
+            },
+            {
+              "word": "Great Pyramid",
+              "meaning": "大ピラミッド"
+            },
+            {
+              "word": "Khufu",
+              "meaning": "クフ（王の名）"
+            },
+            {
+              "word": "built on",
+              "meaning": "〜を土台にした"
+            },
+            {
+              "word": "trials",
+              "meaning": "試み"
+            },
+            {
+              "word": "monarch",
+              "meaning": "君主"
+            },
+            {
+              "word": "glimpsed",
+              "meaning": "ちらりと見た"
+            },
+            {
+              "word": "laborers",
+              "meaning": "働き手"
+            },
+            {
+              "word": "dynasty",
+              "meaning": "王朝"
+            },
+            {
+              "word": "died out",
+              "meaning": "絶えた"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

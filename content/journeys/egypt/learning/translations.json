@@ -3354,6 +3354,240 @@
         "B": "ナイルの流れに沿っていて、船が重い石を現場へ直接届けられるようにしている。",
         "C": "神官たちが暦を守るために毎晩観測した明るい星の方を指している。"
       }
+    },
+    "eg_cairo_dahshur_bent_angle": {
+      "source": {
+        "questionEn": "'It looks as if it was bent halfway up,' the driver says, holding a little card. Why did the builders change the angle?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The king wanted the very top to point at a star that he loved."
+          },
+          {
+            "id": "B",
+            "textEn": "The steep lower part looked unstable, so they made the top gentler."
+          },
+          {
+            "id": "C",
+            "textEn": "A new king took over and ordered a different style for the top."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「途中の高さで折れたように見えるでしょう」と、運転手は小さなカードを手に言います。造った人たちは、なぜ角度を変えたのでしょう？",
+      "optionsJa": {
+        "A": "王が、てっぺんを自分の好きな星に向けたかった。",
+        "B": "急な下の部分が不安定に見えたので、上をなだらかにした。",
+        "C": "新しい王が位に就き、上の部分を別の形にするよう命じた。"
+      }
+    },
+    "eg_cairo_dahshur_bent_angle@A2": {
+      "source": {
+        "questionEn": "'It looks like it bends in the middle,' the driver says. Why did the builders change the angle?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The king wanted the top to point at his very favorite star."
+          },
+          {
+            "id": "B",
+            "textEn": "The steep bottom was not safe, so they made the top less steep."
+          },
+          {
+            "id": "C",
+            "textEn": "A new king came and wanted a different shape for the top."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「真ん中で折れ曲がっているように見えるでしょう」と運転手は言います。造った人たちは、なぜ角度を変えたのでしょう？",
+      "optionsJa": {
+        "A": "王が、頂上を自分のいちばん好きな星に向けたかった。",
+        "B": "急な下の部分が安全でなかったので、上をそれほど急でなくした。",
+        "C": "新しい王が来て、上の部分を別の形にしたがった。"
+      }
+    },
+    "eg_cairo_dahshur_bent_angle@B2": {
+      "source": {
+        "questionEn": "'It appears to bend partway up,' the driver remarks, glancing at his cue card. Why did the builders alter the angle?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The king wished the apex to point toward a favored star in the sky."
+          },
+          {
+            "id": "B",
+            "textEn": "The steep lower courses grew unstable, so the top was made shallower."
+          },
+          {
+            "id": "C",
+            "textEn": "A new ruler came to the throne and abruptly demanded another style."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「途中の高さで折れているように見えるでしょう」と、運転手は台本のカードにちらりと目をやって言います。造った人たちは、なぜ角度を変えたのでしょう？",
+      "optionsJa": {
+        "A": "王が、頂上を空の好みの星に向けたいと望んだ。",
+        "B": "急な下の段が不安定になったので、上をより緩やかにした。",
+        "C": "新しい支配者が王位に就き、唐突に別の形を求めた。"
+      }
+    },
+    "eg_cairo_dahshur_red_pyramid": {
+      "source": {
+        "questionEn": "'Was the king happy with this bent pyramid?' the driver asks, reading his card. What did the king do next?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "He had it pulled down and used its stones for a new palace."
+          },
+          {
+            "id": "B",
+            "textEn": "He gave up building pyramids and built temples instead."
+          },
+          {
+            "id": "C",
+            "textEn": "He had another pyramid built nearby, gentle from the start."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "「王は、この折れたピラミッドに満足したでしょうか？」と、運転手はカードを読みながら尋ねます。王は次に何をしたのでしょう？",
+      "optionsJa": {
+        "A": "それを取り壊させ、石を新しい宮殿に使った。",
+        "B": "ピラミッドを造るのをやめ、代わりに神殿を建てた。",
+        "C": "近くにもう一つのピラミッドを、最初からなだらかに造らせた。"
+      }
+    },
+    "eg_cairo_dahshur_red_pyramid@A2": {
+      "source": {
+        "questionEn": "'Did the king like this bent pyramid?' the driver asks. What did the king do next?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "He broke it down and used the stones for a palace."
+          },
+          {
+            "id": "B",
+            "textEn": "He stopped making pyramids and made temples instead."
+          },
+          {
+            "id": "C",
+            "textEn": "He made a new pyramid near it, not steep from the start."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "「王は、この折れたピラミッドを気に入ったでしょうか？」と運転手は尋ねます。王は次に何をしたのでしょう？",
+      "optionsJa": {
+        "A": "それを壊し、石を宮殿に使った。",
+        "B": "ピラミッドを造るのをやめて、代わりに神殿を造った。",
+        "C": "その近くに、最初から急でない新しいピラミッドを造った。"
+      }
+    },
+    "eg_cairo_dahshur_red_pyramid@B2": {
+      "source": {
+        "questionEn": "'Was the king content with this bent pyramid?' the driver asks, consulting his card. What did the king do next?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "He had it dismantled and its stones reused for a royal palace."
+          },
+          {
+            "id": "B",
+            "textEn": "He abandoned pyramids altogether in favor of grand temples."
+          },
+          {
+            "id": "C",
+            "textEn": "He commissioned a new pyramid nearby, gentle from the outset."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "「王は、この折れたピラミッドに満足したでしょうか？」と、運転手はカードを見ながら尋ねます。王は次に何をしたのでしょう？",
+      "optionsJa": {
+        "A": "それを解体させ、石を王の宮殿に再利用した。",
+        "B": "ピラミッドをすっかりやめ、壮大な神殿を選んだ。",
+        "C": "近くに新しいピラミッドを、最初から緩やかに造らせた。"
+      }
+    },
+    "eg_cairo_dahshur_son_khufu": {
+      "source": {
+        "questionEn": "'This king tried three times to build the perfect pyramid,' the driver says. Who finally built the Great Pyramid at Giza?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "His own son, Khufu, who learned from his father's tries."
+          },
+          {
+            "id": "B",
+            "textEn": "A foreign king who had seen these pyramids in a dream."
+          },
+          {
+            "id": "C",
+            "textEn": "The workers themselves, long after the royal family died out."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「この王は、完全なピラミッドを造ろうと三度試みました」と運転手は言います。ついにギザの大ピラミッドを造ったのは誰でしょう？",
+      "optionsJa": {
+        "A": "彼自身の息子クフ。父の試みから学んだ。",
+        "B": "これらのピラミッドを夢で見た、外国の王。",
+        "C": "王家が絶えてずっと後の、働き手たち自身。"
+      }
+    },
+    "eg_cairo_dahshur_son_khufu@A2": {
+      "source": {
+        "questionEn": "'This king tried three times to make the best pyramid,' the driver says. Who made the Great Pyramid at Giza in the end?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "His son, Khufu. He learned from his father's work."
+          },
+          {
+            "id": "B",
+            "textEn": "A king from another country who saw them in a dream."
+          },
+          {
+            "id": "C",
+            "textEn": "The workers, long after the king's family was gone."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「この王は、いちばんよいピラミッドを造ろうと三度試みました」と運転手は言います。最後にギザの大ピラミッドを造ったのは誰でしょう？",
+      "optionsJa": {
+        "A": "彼の息子クフ。父の仕事から学んだ。",
+        "B": "それらを夢で見た、ほかの国の王。",
+        "C": "王の一族がいなくなってずっと後の、働き手たち。"
+      }
+    },
+    "eg_cairo_dahshur_son_khufu@B2": {
+      "source": {
+        "questionEn": "'This king made three attempts at the perfect pyramid,' the driver says. Who ultimately built the Great Pyramid at Giza?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "His own son, Khufu, who built on his father's trials."
+          },
+          {
+            "id": "B",
+            "textEn": "A foreign monarch who had glimpsed these pyramids in a dream."
+          },
+          {
+            "id": "C",
+            "textEn": "The laborers themselves, long after the dynasty had died out."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「この王は、完全なピラミッドに三度挑みました」と運転手は言います。最終的にギザの大ピラミッドを造ったのは誰でしょう？",
+      "optionsJa": {
+        "A": "彼自身の息子クフ。父の試みを土台にした。",
+        "B": "これらのピラミッドを夢でちらりと見た、外国の君主。",
+        "C": "王朝が絶えてずっと後の、働き手たち自身。"
+      }
     }
   }
 }
