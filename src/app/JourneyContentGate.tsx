@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { JourneySelection, type SelectorFocus } from "../features/journey/JourneySelection";
-import { loadPlayScreens, playScreens, playScreensLoaded, type PlayScreens } from "./play-screens";
+import { loadPlayScreens, playScreens, playScreensLoaded, usePlayScreensReady, type PlayScreens } from "./play-screens";
 
 /**
  * Shows `children` (the journey's game: its title, or its save as it was) once the play screens' files are in
@@ -22,13 +22,7 @@ export function JourneyContentGate({ journeyId, hasSave, onSwitchJourney, select
     loadPlayScreens().then((screens) => screens.content.loadJourneyContent(journeyId)).then(() => { if (current) setStatus("ready"); }, () => { if (current) setStatus("failed"); });
     return () => { current = false; };
   }, [journeyId, status]);
-  const [screensReady, setScreensReady] = useState(playScreensLoaded);
-  useEffect(() => {
-    if (screensReady) return;
-    let current = true;
-    loadPlayScreens().then(() => { if (current) setScreensReady(true); }, () => undefined);
-    return () => { current = false; };
-  }, [screensReady]);
+  const screensReady = usePlayScreensReady();
   if (status === "ready" || (status === "loading" && screensReady && !hasSave)) return children(playScreens(), status === "ready");
   return <div className="app-shell"><main id="main"><section className="paper intro">
     <JourneySelection value={journeyId} onChange={onSwitchJourney} restoreFocus={selectorFocus.restoreFocus}

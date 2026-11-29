@@ -41,8 +41,8 @@ export function playScreens(): PlayScreens {
   return loaded;
 }
 
-/** For a game shown without JourneyContentGate (a Debug session): what `children` renders, once the files are loaded. */
-export function PlayScreensGate({ children }: { children: (screens: PlayScreens) => ReactNode }) {
+/** Whether the play screens' files are in: false until loadPlayScreens resolves (a failed load stays false). */
+export function usePlayScreensReady(): boolean {
   const [ready, setReady] = useState(playScreensLoaded);
   useEffect(() => {
     if (ready) return;
@@ -50,5 +50,10 @@ export function PlayScreensGate({ children }: { children: (screens: PlayScreens)
     loadPlayScreens().then(() => { if (current) setReady(true); }, () => undefined);
     return () => { current = false; };
   }, [ready]);
-  return ready ? children(playScreens()) : null;
+  return ready;
+}
+
+/** For a game shown without JourneyContentGate (a Debug session): what `children` renders, once the files are loaded. */
+export function PlayScreensGate({ children }: { children: (screens: PlayScreens) => ReactNode }) {
+  return usePlayScreensReady() ? children(playScreens()) : null;
 }
