@@ -1,0 +1,7841 @@
+[
+  {
+    "line": 13,
+    "id": "brera_case_guide_001",
+    "text": "道に迷ってるんだったら、ずいぶん小さい範囲ですね",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "ブレラ宮殿の中庭で、赤と青の布を肩にかけた男が歩幅を測っていた。四歩で立ち止まり、一歩だけ戻る。"
+    ],
+    "flags": [],
+    "file": "places/milano_brera.ink",
+    "knot": "brera_case_guide",
+    "title": "観光案内（brera_case_guide）",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 31,
+    "id": "milano_brera_c01_001",
+    "text": "弟さんは、どういう色にしたいんです？",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "弟は借り物の青い布を畳もうとしなかった。二人の前にはハイエツの《接吻》がある。"
+    ],
+    "flags": [],
+    "file": "places/milano_brera.ink",
+    "knot": "milano_brera_c01",
+    "title": "青い布をほどくまで",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 66,
+    "id": "milano_brera_c01_002",
+    "text": "絵の中にあるものと、その外で起きてたこと。両方持ってきます",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "ミーナ",
+      "昔のお客さんが、この二人を見て恋の話をした。そこまでは私にも見える。その先は？"
+    ],
+    "flags": [],
+    "file": "places/milano_brera.ink",
+    "knot": "milano_brera_c01",
+    "title": "青い布をほどくまで",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 70,
+    "id": "milano_brera_c01_003",
+    "text": "布だけ見て分かることと、当時の人だから分かったこと。分けてからつなげよう",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "ヒロイン",
+      "絵の中にあるものと、その外で起きてたこと。両方持ってきます"
+    ],
+    "flags": [],
+    "file": "places/milano_brera.ink",
+    "knot": "milano_brera_c01",
+    "title": "青い布をほどくまで",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 81,
+    "id": "milano_brera_c01_004",
+    "text": "二国の旗を思わせる衣装と、統一をめぐる闘いを祝った展覧会",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_brera.ink",
+    "knot": "milano_brera_c01",
+    "title": "青い布をほどくまで",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 83,
+    "id": "milano_brera_c01_005",
+    "text": "組み合わせれば、抱き合う二人を見ながら当時の国のことも考えられます",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "ヒロイン",
+      "二国の旗を思わせる衣装と、統一をめぐる闘いを祝った展覧会"
+    ],
+    "flags": [],
+    "file": "places/milano_brera.ink",
+    "knot": "milano_brera_c01",
+    "title": "青い布をほどくまで",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 128,
+    "id": "brera_sitter_001",
+    "text": "みんな、ここで描いてるんだね",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "学生",
+      "五秒だけモデル、お願いしていいですか。動き出す直前の膝が、どうしても描けなくて"
+    ],
+    "flags": [],
+    "file": "places/milano_brera.ink",
+    "knot": "brera_sitter",
+    "title": "モデルは五秒",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 134,
+    "id": "brera_sitter_002",
+    "text": "五秒なら。……あ、わたし、もう動くつもりで膝を固めちゃった",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "学生",
+      "だから僕ら、ここに来ると、ちょっとだけ自分の分もある気がして"
+    ],
+    "flags": [],
+    "file": "places/milano_brera.ink",
+    "knot": "brera_sitter",
+    "title": "モデルは五秒",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 151,
+    "id": "brera_sitter_003",
+    "text": "延長は一度だけですよ",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［I'll count to five.］のあと"
+    ],
+    "prev": [
+      "学生",
+      "その後の六秒目、いまの膝です"
+    ],
+    "flags": [],
+    "file": "places/milano_brera.ink",
+    "knot": "brera_sitter",
+    "title": "モデルは五秒",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 160,
+    "id": "brera_sitter_004",
+    "text": "断ったあとの足が、いちばん描きたい足だったんだ",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［I'd rather stay out of the sketch.］のあと"
+    ],
+    "prev": [
+      "学生",
+      "了解。今日いちばん早く立ち去れそうな膝だったから、惜しいけど"
+    ],
+    "flags": [],
+    "file": "places/milano_brera.ink",
+    "knot": "brera_sitter",
+    "title": "モデルは五秒",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 172,
+    "id": "milano_brera_date_01_001",
+    "text": "二人の足元、片方だけ階段にかかってる。先に行ってしまいそうで気になる",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "ブレラの《接吻》の前。彼女は抱き合う二人を見て、片手を自分の背中へ回した。"
+    ],
+    "flags": [],
+    "file": "places/milano_brera.ink",
+    "knot": "milano_brera_date_01",
+    "title": "振り返る前のひとこと",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 174,
+    "id": "milano_brera_date_01_002",
+    "text": "この後にひとことだけ言えるとして。「気をつけて」と「行かないで」、どっちがその人のためになるんだろ",
+    "emo": [
+      "真剣"
+    ],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "ヒロイン",
+      "二人の足元、片方だけ階段にかかってる。先に行ってしまいそうで気になる"
+    ],
+    "flags": [],
+    "file": "places/milano_brera.ink",
+    "knot": "milano_brera_date_01",
+    "title": "振り返る前のひとこと",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 178,
+    "id": "milano_brera_date_01_003",
+    "text": "わたし、たぶん長く話すと最後を「じゃあね」でごまかす",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "主人公",
+      "二つとも言うのは？"
+    ],
+    "flags": [],
+    "file": "places/milano_brera.ink",
+    "knot": "milano_brera_date_01",
+    "title": "振り返る前のひとこと",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 192,
+    "id": "milano_brera_date_01_004",
+    "text": "今日は言ってみるだけでも重いな。絵の二人に借りておく",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「行かないで、と言ってみて」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_brera.ink",
+    "knot": "milano_brera_date_01",
+    "title": "振り返る前のひとこと",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 195,
+    "id": "milano_brera_date_01_005",
+    "text": "行かないで。……あ、言ったほうが、ちゃんと送り出せそう",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「行かないで、と言ってみて」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_brera.ink",
+    "knot": "milano_brera_date_01",
+    "title": "振り返る前のひとこと",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 203,
+    "id": "milano_brera_date_01_006",
+    "text": "それを選べる人は強いね。わたしは、今日は何か言いたい",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「黙って見送るのもありかな」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_brera.ink",
+    "knot": "milano_brera_date_01",
+    "title": "振り返る前のひとこと",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 206,
+    "id": "milano_brera_date_01_007",
+    "text": "うん。でもわたしは、何も言わなかった日のことばかり覚えてる",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「黙って見送るのもありかな」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_brera.ink",
+    "knot": "milano_brera_date_01",
+    "title": "振り返る前のひとこと",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 214,
+    "id": "milano_brera_date_01_008",
+    "text": "本当は続いてほしいときほど、軽く聞こえちゃう気がする",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「じゃあね、にも続きがあるよ」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_brera.ink",
+    "knot": "milano_brera_date_01",
+    "title": "振り返る前のひとこと",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 217,
+    "id": "milano_brera_date_01_009",
+    "text": "次がある言い方だもんね。それなら、少し好きかも",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「じゃあね、にも続きがあるよ」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_brera.ink",
+    "knot": "milano_brera_date_01",
+    "title": "振り返る前のひとこと",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 225,
+    "id": "milano_brera_date_01_010",
+    "text": "理由をみんな知ったら、言える言葉が増えるかな。それとも減る？",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "衣装の色に国旗を読む人もいるという。絵の二人には街の事情もあったのかも、と彼女はつぶやいた。"
+    ],
+    "flags": [],
+    "file": "places/milano_brera.ink",
+    "knot": "milano_brera_date_01",
+    "title": "振り返る前のひとこと",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 232,
+    "id": "milano_brera_date_01_011",
+    "text": "答えるまで待たせるのも難しいよね。聞かれなくても言えるようになりたい",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「僕なら、聞いてから決めたい」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "ヒロイン",
+      "理由をみんな知ったら、言える言葉が増えるかな。それとも減る？"
+    ],
+    "flags": [],
+    "file": "places/milano_brera.ink",
+    "knot": "milano_brera_date_01",
+    "title": "振り返る前のひとこと",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 235,
+    "id": "milano_brera_date_01_012",
+    "text": "わたしもそうしてほしい。事情があるなら、遠回りでも聞いて",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「僕なら、聞いてから決めたい」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "理由をみんな知ったら、言える言葉が増えるかな。それとも減る？"
+    ],
+    "flags": [],
+    "file": "places/milano_brera.ink",
+    "knot": "milano_brera_date_01",
+    "title": "振り返る前のひとこと",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 244,
+    "id": "milano_brera_date_01_013",
+    "text": "「またね」って約束かな。わたしはたまに、軽く言われると迷う",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「一言なら「またね」にする」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "ヒロイン",
+      "理由をみんな知ったら、言える言葉が増えるかな。それとも減る？"
+    ],
+    "flags": [],
+    "file": "places/milano_brera.ink",
+    "knot": "milano_brera_date_01",
+    "title": "振り返る前のひとこと",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 247,
+    "id": "milano_brera_date_01_014",
+    "text": "いい。短いのに、もう一回分ある",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「一言なら「またね」にする」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "理由をみんな知ったら、言える言葉が増えるかな。それとも減る？"
+    ],
+    "flags": [],
+    "file": "places/milano_brera.ink",
+    "knot": "milano_brera_date_01",
+    "title": "振り返る前のひとこと",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 256,
+    "id": "milano_brera_date_01_015",
+    "text": "予約すると、違う言葉が出た日に困るよ。空けておきたい",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「次に会った時の一言も予約する」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "ヒロイン",
+      "理由をみんな知ったら、言える言葉が増えるかな。それとも減る？"
+    ],
+    "flags": [],
+    "file": "places/milano_brera.ink",
+    "knot": "milano_brera_date_01",
+    "title": "振り返る前のひとこと",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 259,
+    "id": "milano_brera_date_01_016",
+    "text": "じゃあわたしから。「遅い」。待ってたって伝わるでしょ",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「次に会った時の一言も予約する」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "理由をみんな知ったら、言える言葉が増えるかな。それとも減る？"
+    ],
+    "flags": [],
+    "file": "places/milano_brera.ink",
+    "knot": "milano_brera_date_01",
+    "title": "振り返る前のひとこと",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 13,
+    "id": "castello_sforzesco_guide_001",
+    "text": "絵のモデルかな",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "スフォルツェスコ城の中庭で、小さな女の子が父親の横顔をじっと見ている。父はくしゃみをこらえていた。"
+    ],
+    "flags": [],
+    "file": "places/milano_castello.ink",
+    "knot": "castello_sforzesco_guide",
+    "title": "観光案内（castello_sforzesco_guide）",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 20,
+    "id": "castello_sforzesco_guide_002",
+    "text": "わたしなら、くしゃみした顔のほうが欲しいです",
+    "emo": [
+      "うれしい"
+    ],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "主人公",
+      "今のはどっちが謝るんだろう"
+    ],
+    "flags": [],
+    "file": "places/milano_castello.ink",
+    "knot": "castello_sforzesco_guide",
+    "title": "観光案内（castello_sforzesco_guide）",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 37,
+    "id": "milano_castello_01_001",
+    "text": "それ、いくら貯まる？",
+    "emo": [
+      "うれしい"
+    ],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "娘",
+      "じゃあおじいちゃんの貯金箱"
+    ],
+    "flags": [],
+    "file": "places/milano_castello.ink",
+    "knot": "milano_castello_01",
+    "title": "鼻がなくなる前に",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 62,
+    "id": "milano_castello_01_002",
+    "text": "しみの形、聞いたことあります？",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "ダヴィデ",
+      "父さんが入院してたときも、天井のしみの話ばっかりでな。俺は毎回、外の天気を教えてた"
+    ],
+    "flags": [],
+    "file": "places/milano_castello.ink",
+    "knot": "milano_castello_01",
+    "title": "鼻がなくなる前に",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 77,
+    "id": "milano_castello_01_003",
+    "text": "わたしは、こっちの横顔が好き。そっちからはどうですか？",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "娘は一歩ずつ像のまわりを歩いた。父は動かない。こちら側の形が気に入ったらしい。"
+    ],
+    "flags": [],
+    "file": "places/milano_castello.ink",
+    "knot": "milano_castello_01",
+    "title": "鼻がなくなる前に",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 121,
+    "id": "castello_pick_001",
+    "text": "お城の中で練習していいの？",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "ティノ",
+      "ここ、音が壁に当たって返ってくるんだ。家だと、隣の人が壁を叩き返してくるけど"
+    ],
+    "flags": [],
+    "file": "places/milano_castello.ink",
+    "knot": "castello_pick",
+    "title": "弦を一本、余らせて",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 131,
+    "id": "castello_pick_002",
+    "text": "……ノラさんのピック、あの跡と同じ形だ",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "条件つき：品物「blue_pick held」"
+    ],
+    "prev": [
+      "地の文",
+      "開いたケースに、青い三角の跡だけが残っていた。"
+    ],
+    "flags": [],
+    "file": "places/milano_castello.ink",
+    "knot": "castello_pick",
+    "title": "弦を一本、余らせて",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 135,
+    "id": "castello_pick_003",
+    "text": "あの跡、何が入ってたんだろう。……聞きすぎかな",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "それ以外"
+    ],
+    "prev": [
+      "地の文",
+      "開いたケースに、青い三角の跡だけが残っていた。"
+    ],
+    "flags": [],
+    "file": "places/milano_castello.ink",
+    "knot": "castello_pick",
+    "title": "弦を一本、余らせて",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 150,
+    "id": "castello_pick_with_pick_001",
+    "text": "最初に鳴らしたのが一音なの、いいね",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［Would this pick fit your hand?］のあと"
+    ],
+    "prev": [
+      "地の文",
+      "中庭の壁から、細く音が返ってきた。"
+    ],
+    "flags": [],
+    "file": "places/milano_castello.ink",
+    "knot": "castello_pick_with_pick",
+    "title": "場面（castello_pick_with_pick）",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 160,
+    "id": "castello_pick_with_pick_002",
+    "text": "いまのでお願いします。二回目は、違う音になっちゃうから",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［Could you play one note with this?］のあと"
+    ],
+    "prev": [
+      "地の文",
+      "豪快に隣の弦をはじき、本人がいちばん驚いた。"
+    ],
+    "flags": [],
+    "file": "places/milano_castello.ink",
+    "knot": "castello_pick_with_pick",
+    "title": "場面（castello_pick_with_pick）",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 169,
+    "id": "castello_pick_with_pick_003",
+    "text": "渡すなら、あの子が欲しいって言ってからでもいいよね",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［I'll hold on to it for now.］のあと"
+    ],
+    "prev": [
+      "地の文",
+      "彼女はケースの青い跡に落ちた葉を払い、ティノに目で挨拶した。ピックは、まだ手元にある。"
+    ],
+    "flags": [],
+    "file": "places/milano_castello.ink",
+    "knot": "castello_pick_with_pick",
+    "title": "場面（castello_pick_with_pick）",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 181,
+    "id": "castello_pick_without_pick_001",
+    "text": "聞こえた。……壁が相棒なんだね",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［Can I listen for a while?］のあと"
+    ],
+    "prev": [
+      "ティノ",
+      "今の、聞こえた？　お城が一拍おくれて弾くんだ"
+    ],
+    "flags": [],
+    "file": "places/milano_castello.ink",
+    "knot": "castello_pick_without_pick",
+    "title": "場面（castello_pick_without_pick）",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 191,
+    "id": "castello_pick_without_pick_002",
+    "text": "……そっか。見かけたら、覚えておくね",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［Did something use to sit in that case?］のあと"
+    ],
+    "prev": [
+      "地の文",
+      "絆創膏の下の親指は、少し赤かった。"
+    ],
+    "flags": [],
+    "file": "places/milano_castello.ink",
+    "knot": "castello_pick_without_pick",
+    "title": "場面（castello_pick_without_pick）",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 29,
+    "id": "milano_darsena_tino_001",
+    "text": "ねえ、これ。あのケースの跡と、同じ形",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "ポケットの中で、青いピックの角が指に当たった。"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_darsena_tino",
+    "title": "ダルセナの一音",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 38,
+    "id": "milano_darsena_tino_002",
+    "text": "一音目、聴けてよかった",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［Here, this is yours.］のあと"
+    ],
+    "prev": [
+      "ティノ",
+      "……親指より、ちょっと遠くまで行く"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_darsena_tino",
+    "title": "ダルセナの一音",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 45,
+    "id": "milano_darsena_tino_003",
+    "text": "わたしは、渡してもいいと思ったけどな。……決めたなら、旅の終わりまでちゃんと持ってて",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［I'll keep it a little longer.］のあと"
+    ],
+    "prev": [
+      "地の文",
+      "ピックはポケットに戻った。ティノは気にしたふうもなく、また親指で弦をはじいた。"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_darsena_tino",
+    "title": "ダルセナの一音",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 59,
+    "id": "milano_city_boss_01_001",
+    "text": "先に聞きたいです。誰が、どこで聴いてるの？",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "リヴィオ",
+      "一枠だけ空いた。十秒。ミラノを知らない人に何を聴かせる？"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_city_boss_01",
+    "title": "この十秒を誰に渡す",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 70,
+    "id": "milano_city_boss_01_002",
+    "text": "昔は、水辺で荷を待つ人がいたんですね",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "クイズに正解したとき"
+    ],
+    "prev": [
+      "リヴィオ",
+      "あれは朝の番組に取っといた"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_city_boss_01",
+    "title": "この十秒を誰に渡す",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 73,
+    "id": "milano_city_boss_01_003",
+    "text": "あの散歩道、昔は港だったんだ。岸で待つ人にも、別の用事があった",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "それ以外"
+    ],
+    "prev": [
+      "リヴィオ",
+      "あれは朝の番組に取っといた"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_city_boss_01",
+    "title": "この十秒を誰に渡す",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 80,
+    "id": "milano_city_boss_01_004",
+    "text": "広場だって地下に人がいた。最初の十秒、上ばっかり向いてましたね",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "リヴィオ",
+      "水だけじゃ、ここが何に使われてきたかまでは録れんな"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_city_boss_01",
+    "title": "この十秒を誰に渡す",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 85,
+    "id": "milano_city_boss_01_005",
+    "text": "ここからあの広場まで、石も旅をした",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "クイズに正解したとき"
+    ],
+    "prev": [
+      "ヒロイン",
+      "広場だって地下に人がいた。最初の十秒、上ばっかり向いてましたね"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_city_boss_01",
+    "title": "この十秒を誰に渡す",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 88,
+    "id": "milano_city_boss_01_006",
+    "text": "運ばれたのは大聖堂の石。広場の重さを、ここの水が引き受けたんですね",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "広場だって地下に人がいた。最初の十秒、上ばっかり向いてましたね"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_city_boss_01",
+    "title": "この十秒を誰に渡す",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 91,
+    "id": "milano_city_boss_01_007",
+    "text": "荷物を下ろす人の声、録れてたら聴きたいな",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_city_boss_01",
+    "title": "この十秒を誰に渡す",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 100,
+    "id": "milano_city_boss_01_008",
+    "text": "見られる時間の短さにも、絵を守る理由があった",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "クイズに正解したとき"
+    ],
+    "prev": [
+      "地の文",
+      "差し出されたマイクを、彼女はまだ受け取らなかった。"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_city_boss_01",
+    "title": "この十秒を誰に渡す",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 103,
+    "id": "milano_city_boss_01_009",
+    "text": "短い時間ずつ案内するのは絵のため。あの三秒は、自分で持っていよう",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "それ以外"
+    ],
+    "prev": [
+      "地の文",
+      "差し出されたマイクを、彼女はまだ受け取らなかった。"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_city_boss_01",
+    "title": "この十秒を誰に渡す",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 108,
+    "id": "milano_city_boss_01_010",
+    "text": "残しておくのと、聴かせるのって、別ですね",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "旧食堂で止めた三秒を、彼女は自分だけで聴いた。消さず、人にも渡さず、鞄へ戻した。"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_city_boss_01",
+    "title": "この十秒を誰に渡す",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 115,
+    "id": "milano_city_boss_01_011",
+    "text": "床を空けると、聴く人が踊る人に変わる",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "クイズに正解したとき"
+    ],
+    "prev": [
+      "リヴィオ",
+      "放送屋としては残念だが、本人の持ち物だ"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_city_boss_01",
+    "title": "この十秒を誰に渡す",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 118,
+    "id": "milano_city_boss_01_012",
+    "text": "桟敷じゃなく、動かせる平土間の椅子。片づければ、その足で踊れる",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "それ以外"
+    ],
+    "prev": [
+      "リヴィオ",
+      "放送屋としては残念だが、本人の持ち物だ"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_city_boss_01",
+    "title": "この十秒を誰に渡す",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 124,
+    "id": "milano_city_boss_01_013",
+    "text": "これ、生放送でしゃべってもいいですか？",
+    "emo": [
+      "ほほえみ"
+    ],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "リヴィオは椅子から腰を上げ、彼女に席を譲った。ポケットからパン屑が落ちる。"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_city_boss_01",
+    "title": "この十秒を誰に渡す",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 134,
+    "id": "milano_city_boss_01_014",
+    "text": "水の音の中に、働いていた人の手が見える気がします",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "クイズに正解したとき"
+    ],
+    "prev": [
+      "地の文",
+      "彼女が吹き出した。まだスイッチは入っていない。"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_city_boss_01",
+    "title": "この十秒を誰に渡す",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 137,
+    "id": "milano_city_boss_01_015",
+    "text": "石だからって荷役の道具とは限らない。あの小路では衣服を洗うのが仕事だったんだ",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "それ以外"
+    ],
+    "prev": [
+      "地の文",
+      "彼女が吹き出した。まだスイッチは入っていない。"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_city_boss_01",
+    "title": "この十秒を誰に渡す",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 142,
+    "id": "milano_city_boss_01_016",
+    "text": "ミラノのダルセナにいます。隣に、一緒にここまで歩いた人がいます。……ちょっとだけ、聴いていってください",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "指が三、二、一と折れた。彼女は岸に向き直って、マイクを持った。"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_city_boss_01",
+    "title": "この十秒を誰に渡す",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 148,
+    "id": "milano_city_boss_01_017",
+    "text": "知ってます。だから今日は、わたしが持ってたんです",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "リヴィオ",
+      "俺だったら、あの隙間に曲を入れた"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_city_boss_01",
+    "title": "この十秒を誰に渡す",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 155,
+    "id": "milano_city_boss_01_018",
+    "text": "「十秒のミラノ」。次は、聴く側でもいいですか？",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "クイズの正解がそこまでに3問以上のとき"
+    ],
+    "prev": [
+      "リヴィオ",
+      "番組名、君がつけてよ"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_city_boss_01",
+    "title": "この十秒を誰に渡す",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 160,
+    "id": "milano_city_boss_01_019",
+    "text": "その時は、お便りを出します。匿名で",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "それ以外"
+    ],
+    "prev": [
+      "リヴィオ",
+      "俺の番組、また聴いてくれるか。たまに場所を取り違える"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_city_boss_01",
+    "title": "この十秒を誰に渡す",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 177,
+    "id": "milano_confession_01_001",
+    "text": "何か言いかけたよね。渡り切る前に聞きたい",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "ナヴィリオの橋に半分ほど上がったところで、彼女の方から立ち止まった。運河を見ないで、こちらを向いている。"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_confession_01",
+    "title": "橋の途中で、こちらを向く",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 180,
+    "id": "milano_confession_01_002",
+    "text": "あの教会で、別々に見て戻ったときも思った。待ち合わせるの、わたしけっこう好きです",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "条件つき：デート「milano_maurizio_date_sound」を遊んだあと"
+    ],
+    "prev": [
+      "ヒロイン",
+      "何か言いかけたよね。渡り切る前に聞きたい"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_confession_01",
+    "title": "橋の途中で、こちらを向く",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 199,
+    "id": "milano_confession_01_003",
+    "text": "うん。付き合いたい。わたし、明日何時に会うかまで、さっきから考えてた",
+    "emo": [
+      "照れ"
+    ],
+    "staging": [],
+    "context": [
+      "告白を受け入れるとき"
+    ],
+    "prev": [
+      "―",
+      "主人公が選んだあと（どの選択肢を選んだかで変わる）"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_confession_01",
+    "title": "橋の途中で、こちらを向く",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 204,
+    "id": "milano_confession_01_004",
+    "text": "それは恋人に相談します。……あなたなんだけど",
+    "emo": [
+      "からかう"
+    ],
+    "staging": [],
+    "context": [
+      "告白を受け入れるとき"
+    ],
+    "prev": [
+      "主人公",
+      "何時？"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_confession_01",
+    "title": "橋の途中で、こちらを向く",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 209,
+    "id": "milano_confession_01_005",
+    "text": "うれしい。だからこそ、その勢いで「うん」って言うのを待って。わたしはもう少し、自分の言葉で考えたい",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "条件つき：confession_result == \"deferred\""
+    ],
+    "prev": [
+      "―",
+      "主人公が選んだあと（どの選択肢を選んだかで変わる）"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_confession_01",
+    "title": "橋の途中で、こちらを向く",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 213,
+    "id": "milano_confession_01_006",
+    "text": "うん。普通に会いたいっていうのは、いま答えられる",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "条件つき：confession_result == \"deferred\""
+    ],
+    "prev": [
+      "主人公",
+      "分かった。明日は、普通に会える？"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_confession_01",
+    "title": "橋の途中で、こちらを向く",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 219,
+    "id": "milano_confession_01_007",
+    "text": "恋人としては、今は会えません。遠回しにすると、あなたに待たせてしまうから",
+    "emo": [
+      "真剣"
+    ],
+    "staging": [],
+    "context": [
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "主人公が選んだあと（どの選択肢を選んだかで変わる）"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_confession_01",
+    "title": "橋の途中で、こちらを向く",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 223,
+    "id": "milano_confession_01_008",
+    "text": "うん。先に橋の向こうにいるね",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "それ以外"
+    ],
+    "prev": [
+      "主人公",
+      "聞かせてくれてありがとう。……少しだけ、ここで休んでいく"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_confession_01",
+    "title": "橋の途中で、こちらを向く",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 249,
+    "id": "milano_answer_01_001",
+    "text": "『アルザイア・ナヴィリオ・グランデ』。この名前、あれから調べたの",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "彼女は運河沿いの通りの入口で立ち止まり、角の標識を指さした。"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_answer_01",
+    "title": "今日は返事をする日",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 251,
+    "id": "milano_answer_01_002",
+    "text": "アルザイアって、岸から舟を引っぱる綱のこと。昔は、流れに逆らって上る舟を、この道から綱で引いてたんだって",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "ヒロイン",
+      "『アルザイア・ナヴィリオ・グランデ』。この名前、あれから調べたの"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_answer_01",
+    "title": "今日は返事をする日",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 254,
+    "id": "milano_answer_01_003",
+    "text": "橋の上で「待って」って言ったのは、流れで「うん」って言いたくなかったから",
+    "emo": [
+      "真剣"
+    ],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "ヒロイン",
+      "アルザイアって、岸から舟を引っぱる綱のこと。昔は、流れに逆らって上る舟を、この道から綱で引いてたんだって"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_answer_01",
+    "title": "今日は返事をする日",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 256,
+    "id": "milano_answer_01_004",
+    "text": "勢いに運ばれるんじゃなくて、自分で引っぱって行きたかった",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "ヒロイン",
+      "橋の上で「待って」って言ったのは、流れで「うん」って言いたくなかったから"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_answer_01",
+    "title": "今日は返事をする日",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 259,
+    "id": "milano_answer_01_005",
+    "text": "……今の、ちょっと格好つけた。でも、本当にそう思ってたの",
+    "emo": [
+      "からかう"
+    ],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "ヒロイン",
+      "勢いに運ばれるんじゃなくて、自分で引っぱって行きたかった"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_answer_01",
+    "title": "今日は返事をする日",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 262,
+    "id": "milano_answer_01_006",
+    "text": "ラジオで十秒しゃべったとき、分かった気がする。自分の声って、出してみると、ちゃんと自分のなんだって",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "条件つき：「milano_finale」を終えたあと"
+    ],
+    "prev": [
+      "ヒロイン",
+      "……今の、ちょっと格好つけた。でも、本当にそう思ってたの"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_answer_01",
+    "title": "今日は返事をする日",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 265,
+    "id": "milano_answer_01_007",
+    "text": "ガッレリアで、今日は返事をしないって言った。だから、今日はする。わたしから",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_answer_01",
+    "title": "今日は返事をする日",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 275,
+    "id": "milano_answer_01_008",
+    "text": "付き合いたい。恋人として、帰ってからも会いたい",
+    "emo": [
+      "照れ"
+    ],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "ヒロイン",
+      "ガッレリアで、今日は返事をしないって言った。だから、今日はする。わたしから"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_answer_01",
+    "title": "今日は返事をする日",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 280,
+    "id": "milano_answer_01_009",
+    "text": "勢いだったら、こんなに時間かからないでしょ。ちゃんと、自分で引っぱってきた答え",
+    "emo": [
+      "からかう"
+    ],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "主人公",
+      "……今のは、勢いじゃない？"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_answer_01",
+    "title": "今日は返事をする日",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 285,
+    "id": "milano_answer_01_010",
+    "text": "待たせたわたしが言うのも変だけど、わたしも、待ってよかった。自分の言葉、ちゃんと見つかったから",
+    "emo": [
+      "ほほえみ"
+    ],
+    "staging": [],
+    "context": [
+      "選択肢［「待ってよかった」］のあと"
+    ],
+    "prev": [
+      "ヒロイン",
+      "勢いだったら、こんなに時間かからないでしょ。ちゃんと、自分で引っぱってきた答え"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_answer_01",
+    "title": "今日は返事をする日",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 290,
+    "id": "milano_answer_01_011",
+    "text": "うん。明日の朝ごはんは、わたしが選ぶ。その次は、あなた。順番にね",
+    "emo": [
+      "ほほえみ"
+    ],
+    "staging": [],
+    "context": [
+      "選択肢［「明日の予定、一緒に決めよう」］のあと"
+    ],
+    "prev": [
+      "ヒロイン",
+      "勢いだったら、こんなに時間かからないでしょ。ちゃんと、自分で引っぱってきた答え"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_answer_01",
+    "title": "今日は返事をする日",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 295,
+    "id": "milano_answer_01_012",
+    "text": "一回で覚えてほしかったな。……付き合いたい。はい。今の、録っておけばよかったね",
+    "emo": [
+      "からかう"
+    ],
+    "staging": [],
+    "context": [
+      "選択肢［「もう一回、言ってほしい」］のあと"
+    ],
+    "prev": [
+      "ヒロイン",
+      "勢いだったら、こんなに時間かからないでしょ。ちゃんと、自分で引っぱってきた答え"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_answer_01",
+    "title": "今日は返事をする日",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 304,
+    "id": "milano_answer_01_013",
+    "text": "恋人には、今はなれない。何度考えても、そこに戻ってきた",
+    "emo": [
+      "真剣"
+    ],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "差し出された手を取ると、彼女は標識の下を通って、運河沿いを歩き出した。綱を引くみたいに、ほんの少しだけ前を。"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_answer_01",
+    "title": "今日は返事をする日",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 306,
+    "id": "milano_answer_01_014",
+    "text": "待っててくれたのに、ごめんなさい。これが、わたしの答え。遠回しにはしない",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "ヒロイン",
+      "恋人には、今はなれない。何度考えても、そこに戻ってきた"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_answer_01",
+    "title": "今日は返事をする日",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 310,
+    "id": "milano_answer_01_015",
+    "text": "この旅で、あなたと歩いたのは、本当に楽しかった。それは答えとは別に、ちゃんと残しておきたい",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "主人公",
+      "……うん"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_answer_01",
+    "title": "今日は返事をする日",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 313,
+    "id": "milano_answer_01_016",
+    "text": "うん。借りてきた言葉で答えたら、あなたに失礼だと思ったから",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「自分の言葉で言ってくれて、ありがとう」］のあと"
+    ],
+    "prev": [
+      "ヒロイン",
+      "この旅で、あなたと歩いたのは、本当に楽しかった。それは答えとは別に、ちゃんと残しておきたい"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_answer_01",
+    "title": "今日は返事をする日",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 316,
+    "id": "milano_answer_01_017",
+    "text": "うん。わたしは、ここの段に座ってる。戻ってきたら、普通の話からしよう",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「少し、一人で運河を歩いてくる」］のあと"
+    ],
+    "prev": [
+      "ヒロイン",
+      "この旅で、あなたと歩いたのは、本当に楽しかった。それは答えとは別に、ちゃんと残しておきたい"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_answer_01",
+    "title": "今日は返事をする日",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 320,
+    "id": "milano_answer_01_018",
+    "text": "うん。それは、橋の上で答えたときから変わってない。普通に会いたい",
+    "emo": [
+      "ほほえみ"
+    ],
+    "staging": [],
+    "context": [
+      "選択肢［「明日も、普通に会える？」］のあと"
+    ],
+    "prev": [
+      "ヒロイン",
+      "この旅で、あなたと歩いたのは、本当に楽しかった。それは答えとは別に、ちゃんと残しておきたい"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_answer_01",
+    "title": "今日は返事をする日",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 335,
+    "id": "milano_epilogue_001",
+    "text": "あの人が椅子を空けてくれたとき。座ってみたら、水がよく聴こえたから",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "主人公",
+      "最後に自分で話すって、いつ決めた？"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_epilogue",
+    "title": "エピローグ（milano_epilogue）",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 340,
+    "id": "milano_epilogue_002",
+    "text": "帰ったら、うちで聴こう。恋人の声って、録ると他人みたいか、試したい",
+    "emo": [
+      "照れ"
+    ],
+    "staging": [],
+    "context": [
+      "恋人になっているとき"
+    ],
+    "prev": [
+      "ヒロイン",
+      "あの人が椅子を空けてくれたとき。座ってみたら、水がよく聴こえたから"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_epilogue",
+    "title": "エピローグ（milano_epilogue）",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 344,
+    "id": "milano_epilogue_003",
+    "text": "今の話も録りたかった？　もう一回聞いてくれたら、違う答えを言うかも",
+    "emo": [
+      "からかう"
+    ],
+    "staging": [],
+    "context": [
+      "関係の段階が3以上のとき"
+    ],
+    "prev": [
+      "ヒロイン",
+      "あの人が椅子を空けてくれたとき。座ってみたら、水がよく聴こえたから"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_epilogue",
+    "title": "エピローグ（milano_epilogue）",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 348,
+    "id": "milano_epilogue_004",
+    "text": "次はそっちの好きな音も教えて。十秒、わたしが黙ってるから",
+    "emo": [
+      "ほほえみ"
+    ],
+    "staging": [],
+    "context": [
+      "関係の段階が2のとき"
+    ],
+    "prev": [
+      "ヒロイン",
+      "あの人が椅子を空けてくれたとき。座ってみたら、水がよく聴こえたから"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_epilogue",
+    "title": "エピローグ（milano_epilogue）",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 351,
+    "id": "milano_epilogue_005",
+    "text": "いまは、マイクなしで少しだけ歩きたいです。一緒にどうですか",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "あの人が椅子を空けてくれたとき。座ってみたら、水がよく聴こえたから"
+    ],
+    "flags": [],
+    "file": "places/milano_darsena.ink",
+    "knot": "milano_epilogue",
+    "title": "エピローグ（milano_epilogue）",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 13,
+    "id": "duomo_milano_guide_001",
+    "text": "一枚目、何を撮ったと思います？",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "ドゥオモ広場に出ると、【ヒロインの名前】はスマホを縦にかまえた。画面には、大聖堂のてっぺんまできれいに入っている。"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "duomo_milano_guide",
+    "title": "観光案内（duomo_milano_guide）",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 18,
+    "id": "duomo_milano_guide_002",
+    "text": "はずれ。録音です。帰ってから十秒だけ、ここに戻れるように",
+    "emo": [
+      "からかう"
+    ],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "主人公",
+      "大聖堂。今のはさすがに当てられる"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "duomo_milano_guide",
+    "title": "観光案内（duomo_milano_guide）",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 22,
+    "id": "duomo_milano_guide_003",
+    "text": "……帰ってから、この上着が着られますね",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "再生すると、ごそっ、ごそっ、と布をこする音がした。彼女は自分の袖をにらんだ。"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "duomo_milano_guide",
+    "title": "観光案内（duomo_milano_guide）",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 38,
+    "id": "milano_duomo_01_001",
+    "text": "じゃあ、まずあなたが出ないと",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "リヴィオ",
+      "悪いが、あと十秒だけここを無人にしてくれ"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "milano_duomo_01",
+    "title": "無人の広場、一名追加",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 48,
+    "id": "milano_duomo_01_002",
+    "text": "わたし、あそこも見てきます。広場って、上だけじゃなさそう",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "リヴィオ",
+      "鳩しかいない朝から。あいつらの羽音を消したら、今度は俺の腹が鳴った"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "milano_duomo_01",
+    "title": "無人の広場、一名追加",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 53,
+    "id": "milano_duomo_01_003",
+    "text": "地下にも先客がいましたね",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "クイズに正解したとき"
+    ],
+    "prev": [
+      "ヒロイン",
+      "わたし、あそこも見てきます。広場って、上だけじゃなさそう"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "milano_duomo_01",
+    "title": "無人の広場、一名追加",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 56,
+    "id": "milano_duomo_01_004",
+    "text": "今の聖堂の下にも、その場所を空けてもらった歴史があるんですね",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "わたし、あそこも見てきます。広場って、上だけじゃなさそう"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "milano_duomo_01",
+    "title": "無人の広場、一名追加",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 59,
+    "id": "milano_duomo_01_005",
+    "text": "空っぽの場所が先にあったと思ってた。ここを空けるために、誰かの建物を片づけたんですね",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "milano_duomo_01",
+    "title": "無人の広場、一名追加",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 63,
+    "id": "milano_duomo_01_006",
+    "text": "わたしの分だけなら。後ろの人の分は、その人に聞いて",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "リヴィオ",
+      "わざわざ下まで行くのか。足音、録ってもいいか？"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "milano_duomo_01",
+    "title": "無人の広場、一名追加",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 68,
+    "id": "milano_duomo_01_007",
+    "text": "あの形で、水に入る人を迎えたんですね",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "クイズに正解したとき"
+    ],
+    "prev": [
+      "ヒロイン",
+      "わたしの分だけなら。後ろの人の分は、その人に聞いて"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "milano_duomo_01",
+    "title": "無人の広場、一名追加",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 71,
+    "id": "milano_duomo_01_008",
+    "text": "洗い場かと思ったら洗礼の水盤。誰かにとっては、忘れられない一日だったんだ",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "わたしの分だけなら。後ろの人の分は、その人に聞いて"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "milano_duomo_01",
+    "title": "無人の広場、一名追加",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 80,
+    "id": "milano_duomo_01_009",
+    "text": "誰の足音か分からなくなっても、誰かがここに来たことは残りますね",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "リヴィオ",
+      "両方上げる値段は、もらってない"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "milano_duomo_01",
+    "title": "無人の広場、一名追加",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 85,
+    "id": "milano_duomo_01_010",
+    "text": "名簿の名前は、石には見えない支えですね",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "クイズに正解したとき"
+    ],
+    "prev": [
+      "ヒロイン",
+      "誰の足音か分からなくなっても、誰かがここに来たことは残りますね"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "milano_duomo_01",
+    "title": "無人の広場、一名追加",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 88,
+    "id": "milano_duomo_01_011",
+    "text": "石に彫らなくても、名前を残す本があるんだ。今も続いてるのがいいな",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "誰の足音か分からなくなっても、誰かがここに来たことは残りますね"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "milano_duomo_01",
+    "title": "無人の広場、一名追加",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 93,
+    "id": "milano_duomo_01_012",
+    "text": "あ、こっちだよ！",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "十秒がそろいかけた時、広場の端で小さな子が手を振った。彼女が先に気づいた。"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "milano_duomo_01",
+    "title": "無人の広場、一名追加",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 101,
+    "id": "milano_duomo_01_013",
+    "text": "いまのは、あの子に言ったので",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "リヴィオ",
+      "注文主には人のいない夜を売る。いまのは俺の放送に取っておく。今の声、使っても？"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "milano_duomo_01",
+    "title": "無人の広場、一名追加",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 132,
+    "id": "duomo_string_001",
+    "text": "ほんとだ……。下から見ると、みんなで聴いてくれてるみたい",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "ノラ",
+      "ノラ。毎日あの人たちに向かって弾いてる。一度も帰らない客なんて、ほかにいないからね"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "duomo_string",
+    "title": "切れた三本目",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 138,
+    "id": "duomo_string_002",
+    "text": "わたし、ギターのほうを持ちます。……思ったより、軽くない",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "ノラ",
+      "拾うの、私が先だとギターも一緒に落ちる。悪いけど、片方だけ手、貸してくれる？"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "duomo_string",
+    "title": "切れた三本目",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 159,
+    "id": "duomo_string_003",
+    "text": "今度ここを通ったら、弦が戻ったか聴いてみよう",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［I'll give you some room.］のあと"
+    ],
+    "prev": [
+      "ノラ",
+      "場所も助かる。また弾いてるときにね"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "duomo_string",
+    "title": "切れた三本目",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 168,
+    "id": "duomo_string_pick_001",
+    "text": "あ……城の中庭で、親指で弾いてた子がいた。ケースに、これと同じ形の跡があったの",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "条件つき：出来事「milano_tino_needs_pick」があったとき"
+    ],
+    "prev": [
+      "ノラ",
+      "一枚どうぞ。予備が、誰かの本番になる日もあるから"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "duomo_string_pick",
+    "title": "場面（duomo_string_pick）",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 175,
+    "id": "duomo_string_pick_002",
+    "text": "渡すかどうかは、会ってから決めようか",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "それ以外"
+    ],
+    "prev": [
+      "ノラ",
+      "城の中庭で小さいギターを弾いてる子がいたら、その子に。いなけりゃ、あなたの"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "duomo_string_pick",
+    "title": "場面（duomo_string_pick）",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 190,
+    "id": "milano_walk_01_001",
+    "text": "大聖堂を撮って。あとでわたしを探せるくらい、小さく",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "ドゥオモ広場でカメラを渡された。彼女はポーズを取らず、広場の人の流れにすっと混じった。"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "milano_walk_01",
+    "title": "わたしを探す一枚",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 191,
+    "id": "milano_walk_01_002",
+    "text": "足元の地下には昔の礼拝施設の跡もあるんだって。そこまで写るかな",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "ヒロイン",
+      "大聖堂を撮って。あとでわたしを探せるくらい、小さく"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "milano_walk_01",
+    "title": "わたしを探す一枚",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 195,
+    "id": "milano_walk_01_003",
+    "text": "いつも撮る係なんです。一枚くらい、たしかにここにいたっていう証拠がほしい",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "主人公",
+      "人物が主役じゃなくていいの？"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "milano_walk_01",
+    "title": "わたしを探す一枚",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 210,
+    "id": "milano_walk_01_004",
+    "text": "わたしがここにいたって話だから、袖だけで済まさないで",
+    "emo": [
+      "困る・あきれる"
+    ],
+    "staging": [],
+    "context": [
+      "選択肢［「袖だけでも分かる」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "milano_walk_01",
+    "title": "わたしを探す一枚",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 214,
+    "id": "milano_walk_01_005",
+    "text": "じゃあ腕は振らない。難易度、ちょっと上げます",
+    "emo": [
+      "からかう"
+    ],
+    "staging": [],
+    "context": [
+      "選択肢［「袖だけでも分かる」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "milano_walk_01",
+    "title": "わたしを探す一枚",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 222,
+    "id": "milano_walk_01_006",
+    "text": "範囲を決めたら探すのが簡単すぎる。行き先は内緒",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「どの辺まで歩きたい？」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "milano_walk_01",
+    "title": "わたしを探す一枚",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 225,
+    "id": "milano_walk_01_007",
+    "text": "あの境目。地下に前の広場が残ってるって知ると、石の上を歩く足も撮ってほしいな",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「どの辺まで歩きたい？」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "milano_walk_01",
+    "title": "わたしを探す一枚",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 233,
+    "id": "milano_walk_01_008",
+    "text": "一枚だけって言われると緊張する。何枚かにしてくれる？",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「一枚だけ僕に任せて」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "milano_walk_01",
+    "title": "わたしを探す一枚",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 236,
+    "id": "milano_walk_01_009",
+    "text": "うん。一枚だけね。変でも、あとで二人で見る",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「一枚だけ僕に任せて」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "milano_walk_01",
+    "title": "わたしを探す一枚",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 244,
+    "id": "milano_walk_01_010",
+    "text": "しまった。カメラ見たら普通の記念写真だ",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "画面を拡大すると、人の肩と肩の間に彼女がいた。大聖堂を見上げず、こちらを向いて笑っている。"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "milano_walk_01",
+    "title": "わたしを探す一枚",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 251,
+    "id": "milano_walk_01_011",
+    "text": "そこまで理由がある顔してた？　たまたまかもよ",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「こっちを見た理由を聞く」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "ヒロイン",
+      "しまった。カメラ見たら普通の記念写真だ"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "milano_walk_01",
+    "title": "わたしを探す一枚",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 254,
+    "id": "milano_walk_01_012",
+    "text": "ちゃんと探してくれてるか、気になった。……探してたね",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「こっちを見た理由を聞く」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "しまった。カメラ見たら普通の記念写真だ"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "milano_walk_01",
+    "title": "わたしを探す一枚",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 263,
+    "id": "milano_walk_01_013",
+    "text": "今日は撮る係をお休みしたいの。もう少しだけ",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「次は交代して探して」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "ヒロイン",
+      "しまった。カメラ見たら普通の記念写真だ"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "milano_walk_01",
+    "title": "わたしを探す一枚",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 266,
+    "id": "milano_walk_01_014",
+    "text": "見つけるよ。立ち止まって人に道を譲る癖、もう知ってる",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「次は交代して探して」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "しまった。カメラ見たら普通の記念写真だ"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "milano_walk_01",
+    "title": "わたしを探す一枚",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 275,
+    "id": "milano_walk_01_015",
+    "text": "先に二人で見よう。送るかは、ちょっと考えさせて",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「この一枚を送っていい？」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "ヒロイン",
+      "しまった。カメラ見たら普通の記念写真だ"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "milano_walk_01",
+    "title": "わたしを探す一枚",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 278,
+    "id": "milano_walk_01_016",
+    "text": "うん。元の大きさで。探すところも家に持って帰りたい",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「この一枚を送っていい？」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "しまった。カメラ見たら普通の記念写真だ"
+    ],
+    "flags": [],
+    "file": "places/milano_duomo.ink",
+    "knot": "milano_walk_01",
+    "title": "わたしを探す一枚",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 15,
+    "id": "galleria_vittorio_emanuele_ii_guide_001",
+    "text": "そんなに頑張らなくても。息くらい、入っていいですよ",
+    "emo": [
+      "ほほえみ"
+    ],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "ガッレリアのガラス屋根に、靴の音がいくつも返る。【ヒロインの名前】が十秒録る間、主人公は息まで止めていた。"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "galleria_vittorio_emanuele_ii_guide",
+    "title": "観光案内（galleria_vittorio_emanuele_ii_guide）",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 21,
+    "id": "galleria_vittorio_emanuele_ii_guide_002",
+    "text": "今の、巻き戻したのわたしじゃないよね",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "目の前を通った赤い鞄が、引き返してもう一度同じ速さで通った。"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "galleria_vittorio_emanuele_ii_guide",
+    "title": "観光案内（galleria_vittorio_emanuele_ii_guide）",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 33,
+    "id": "milano_galleria_01_001",
+    "text": "初めて会ったんですけど",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "サンドロ",
+      "そのまま、そのまま。今度は初めて会った感じで、こっちに笑って"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_galleria_01",
+    "title": "そこ、映っています",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 46,
+    "id": "milano_galleria_01_002",
+    "text": "二つの出口の用事は違っても、途中まで同じ道なんだ",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "クイズに正解したとき"
+    ],
+    "prev": [
+      "サンドロ",
+      "ガッレリアを歩いてて、背景になるなって方が難しいよ"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_galleria_01",
+    "title": "そこ、映っています",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 49,
+    "id": "milano_galleria_01_003",
+    "text": "ここをまっすぐ行った人、買い物じゃなくてスカラ座に用があったのかも",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "それ以外"
+    ],
+    "prev": [
+      "サンドロ",
+      "ガッレリアを歩いてて、背景になるなって方が難しいよ"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_galleria_01",
+    "title": "そこ、映っています",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 52,
+    "id": "milano_galleria_01_004",
+    "text": "通り抜ける道で待っていれば、人はそりゃ映ります。でも、この人の顔はあなたの商品じゃないです",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_galleria_01",
+    "title": "そこ、映っています",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 60,
+    "id": "milano_galleria_01_005",
+    "text": "……ほんとだ。これはわたしが消します",
+    "emo": [
+      "真剣"
+    ],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "彼女の親指が止まった。再生すると、鞄の女が息を切らして値段を交渉する声まで入っていた。"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_galleria_01",
+    "title": "そこ、映っています",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 65,
+    "id": "milano_galleria_01_006",
+    "text": "座らなくても、ここが誰かの客間になるのか",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "クイズに正解したとき"
+    ],
+    "prev": [
+      "ヒロイン",
+      "……ほんとだ。これはわたしが消します"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_galleria_01",
+    "title": "そこ、映っています",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 68,
+    "id": "milano_galleria_01_007",
+    "text": "客間って呼ぶの、立ち話をしてるあの二人を見ると分かる気がする",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "……ほんとだ。これはわたしが消します"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_galleria_01",
+    "title": "そこ、映っています",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 75,
+    "id": "milano_galleria_01_008",
+    "text": "持ちません。今撮ってるぶんを見せてください",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "サンドロ",
+      "いい顔。そのまま香水持って"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_galleria_01",
+    "title": "そこ、映っています",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 86,
+    "id": "milano_galleria_01_009",
+    "text": "ミラノの真ん中で、みんなトリノの牛の上を回ってたんだ",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "クイズに正解したとき"
+    ],
+    "prev": [
+      "鞄の女",
+      "その牛、ほんとにミラノの牛？"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_galleria_01",
+    "title": "そこ、映っています",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 88,
+    "id": "milano_galleria_01_010",
+    "text": "よその街の印に、ここの人が願掛けしてる。わたし、そういうの好きです",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "クイズに正解したとき"
+    ],
+    "prev": [
+      "ヒロイン",
+      "ミラノの真ん中で、みんなトリノの牛の上を回ってたんだ"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_galleria_01",
+    "title": "そこ、映っています",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 91,
+    "id": "milano_galleria_01_011",
+    "text": "ミラノの床でも、雄牛はトリノの印。「この街の牛」じゃなかったんですね",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "それ以外"
+    ],
+    "prev": [
+      "鞄の女",
+      "その牛、ほんとにミラノの牛？"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_galleria_01",
+    "title": "そこ、映っています",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 106,
+    "id": "milano_galleria_01_012",
+    "text": "……わたし、記録してる側は景色に入ってないと思ってた",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "ケースにしまった瓶をもう一度出して、男は自分の顔の前に置いた。"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_galleria_01",
+    "title": "そこ、映っています",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 110,
+    "id": "milano_galleria_01_013",
+    "text": "うん。いい音だったから。そこが一番いやだった",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "主人公",
+      "消すとき、手が止まったね"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_galleria_01",
+    "title": "そこ、映っています",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 135,
+    "id": "galleria_fortune_001",
+    "text": "ちょっと回ってみたいな……。でも、靴下で回るの、怖くない？",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "母親",
+      "そういう言い伝えなの。雄牛の上で、かかとで一回転。効いたかどうかは、誰も確かめてないけどね"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "galleria_fortune",
+    "title": "回らない願掛け",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 143,
+    "id": "galleria_fortune_002",
+    "text": "いいね。使い切らない運",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［I'll keep count for you.］のあと"
+    ],
+    "prev": [
+      "少年",
+      "一回でやめとく。残りは明日の僕の分"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "galleria_fortune",
+    "title": "回らない願掛け",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 150,
+    "id": "galleria_fortune_003",
+    "text": "いまの一歩、けっこういいご利益ですね",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［I'd rather make my own luck.］のあと"
+    ],
+    "prev": [
+      "母親",
+      "なら、この子が転ばないように一歩あけて。いいこと一個、もうできた"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "galleria_fortune",
+    "title": "回らない願掛け",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 159,
+    "id": "galleria_fortune_004",
+    "text": "……ほんとは、わたしもちょっと回ってみたかった。次に来たときにしよう",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［I'll leave the bull in peace.］のあと"
+    ],
+    "prev": [
+      "地の文",
+      "少年は靴紐を結び直し、順番を後ろの人へ譲った。"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "galleria_fortune",
+    "title": "回らない願掛け",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 179,
+    "id": "milano_galleria_ticket_gift_001",
+    "text": "わたしたち、靴の話をしてただけですよ？",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "母親",
+      "これ、リナの紋章室の券。手回しの版画の出店でね、この子の相手をしてくれた人に渡してって、何枚か預かってるの"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_galleria_ticket_gift",
+    "title": "場面（milano_galleria_ticket_gift）",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 217,
+    "id": "galleria_print_001",
+    "text": "わたしなら屋根かな。床ばっかり見てたから、上のあの線に気づくの、遅くなっちゃった",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "条件つき：品物「galleria_ticket held」"
+    ],
+    "prev": [
+      "地の文",
+      "もう一枚の版には、細い線が格子に組まれていた。ガラスの面を、鉄の骨が区切っている。頭の上の屋根と同じ形だ。"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "galleria_print",
+    "title": "リナの紋章室",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 230,
+    "id": "galleria_print_002",
+    "text": "床では踏まれてる牛が、紙の上だと胸を張ってる。……うん、こっちも好き",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［The bull, please.］のあと"
+    ],
+    "prev": [
+      "地の文",
+      "ハンドルを半回転。紙をはがすと、雄牛の腹がいちばん濃く出ていた。"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "galleria_print",
+    "title": "リナの紋章室",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 239,
+    "id": "galleria_print_003",
+    "text": "わたしの言ったの、聞いてたんだ。……これなら、見上げなくても持って帰れるね",
+    "emo": [
+      "うれしい"
+    ],
+    "staging": [],
+    "context": [
+      "選択肢［The roof, please.］のあと"
+    ],
+    "prev": [
+      "地の文",
+      "刷り上がった紙の上で、細い線が交差していた。リナが光にかざすと、線の間だけが白く抜ける。"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "galleria_print",
+    "title": "リナの紋章室",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 249,
+    "id": "galleria_print_004",
+    "text": "わたしも一枚ほしかったけど……あの顔は、刷っても出ないもんね",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［Let the boy print his own.］のあと"
+    ],
+    "prev": [
+      "少年",
+      "これ、僕の。一回しか回してないから"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "galleria_print",
+    "title": "リナの紋章室",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 259,
+    "id": "galleria_print_005",
+    "text": "わたしも、その一頭から見ました",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［Can we look at the sample?］のあと"
+    ],
+    "prev": [
+      "リナ",
+      "それ、いちばん先に売れかけたの。私の指をどこに飾る気か、ちょっと聞きたかった"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "galleria_print",
+    "title": "リナの紋章室",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 272,
+    "id": "galleria_print_006",
+    "text": "二頭目を見ると、一頭目がかわいくなってきた",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［Show us a fresh print, please.］のあと"
+    ],
+    "prev": [
+      "地の文",
+      "二枚目の牛には、ちゃんと角があった。"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "galleria_print",
+    "title": "リナの紋章室",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 280,
+    "id": "galleria_print_007",
+    "text": "あれで握手してたら、立派なお土産ができてたね",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［We'll come back another time.］のあと"
+    ],
+    "prev": [
+      "地の文",
+      "リナは手の甲で挨拶した。掌は真っ青だった。"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "galleria_print",
+    "title": "リナの紋章室",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 292,
+    "id": "milano_invitation_01_001",
+    "text": "今日は片道だけ、わたしが先を歩きたい。振り返ったら、そこにいてくれる？",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "ガッレリアの中央で、彼女がこちらの前に回った。手を伸ばし、袖に触れる直前で止める。"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_invitation_01",
+    "title": "片道だけの先導",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 307,
+    "id": "milano_invitation_01_002",
+    "text": "あまり近いと引率みたいだね。見えるくらいにいてくれれば十分",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「一歩後ろにいる」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_invitation_01",
+    "title": "片道だけの先導",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 310,
+    "id": "milano_invitation_01_003",
+    "text": "うん。ついてきてるか、たまに反射で確かめるね",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「一歩後ろにいる」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_invitation_01",
+    "title": "片道だけの先導",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 319,
+    "id": "milano_invitation_01_004",
+    "text": "顔より行き先を見てほしい。わたしがどっちを選ぶか",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「横顔の見える位置なら」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_invitation_01",
+    "title": "片道だけの先導",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 323,
+    "id": "milano_invitation_01_005",
+    "text": "それ、わたしは道を見ていられるかな。試してみよう",
+    "emo": [
+      "照れ"
+    ],
+    "staging": [],
+    "context": [
+      "選択肢［「横顔の見える位置なら」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_invitation_01",
+    "title": "片道だけの先導",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 332,
+    "id": "milano_invitation_01_006",
+    "text": "質問は聞きたいよ。わたしが先頭でも、二人で歩いてるから",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「到着するまで質問は一つだけ」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_invitation_01",
+    "title": "片道だけの先導",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 335,
+    "id": "milano_invitation_01_007",
+    "text": "じゃあ先にわたしから。お腹すいてる？　……そこで行き先が変わります",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「到着するまで質問は一つだけ」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_invitation_01",
+    "title": "片道だけの先導",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 347,
+    "id": "milano_invitation_01_008",
+    "text": "ここで、今日はわたしが待ってたかったの",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "彼女が選んだのは店ではなく、広場が初めてのぞく柱の間だった。"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_invitation_01",
+    "title": "片道だけの先導",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 361,
+    "id": "milano_reassurance_01_001",
+    "text": "あの返事、今日はしないって先に言わせて。そうしたら、普通の話をしても逃げてるみたいにならないから",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "ガッレリアの混雑が切れ、二人の前に柱二本ぶんの空間ができた。彼女がその真ん中で止まる。"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_reassurance_01",
+    "title": "今日は返事をしない日",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 376,
+    "id": "milano_reassurance_01_002",
+    "text": "いきなり切り替えるの難しいね。もうちょっと並んで歩こう",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「じゃあ、夕飯の話がしたい」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_reassurance_01",
+    "title": "今日は返事をしない日",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 379,
+    "id": "milano_reassurance_01_003",
+    "text": "いいね。お腹がすいたって、ずっと言いにくかった",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「じゃあ、夕飯の話がしたい」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_reassurance_01",
+    "title": "今日は返事をしない日",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 388,
+    "id": "milano_reassurance_01_004",
+    "text": "今日はその言葉が、少しだけ急かす音に聞こえた。時間をください",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「待つのは得意じゃない、と伝える」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_reassurance_01",
+    "title": "今日は返事をしない日",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 391,
+    "id": "milano_reassurance_01_005",
+    "text": "言ってくれてありがとう。うまく待てなくてもいい。わたしが決めたら、わたしから話す",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「待つのは得意じゃない、と伝える」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_reassurance_01",
+    "title": "今日は返事をしない日",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 400,
+    "id": "milano_reassurance_01_006",
+    "text": "無理に面白くしなくていいよ。そばにいてくれるだけで",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「普通の話、僕から失敗していい？」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_reassurance_01",
+    "title": "今日は返事をしない日",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 403,
+    "id": "milano_reassurance_01_007",
+    "text": "どうぞ。一つ目の話題に天気を持ってきたら、わたしも盛大に失敗してあげる",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「普通の話、僕から失敗していい？」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_reassurance_01",
+    "title": "今日は返事をしない日",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 425,
+    "id": "milano_city_date_01_001",
+    "text": "帰り道って、行きたいところを言っても許される時間かな",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "二つの広場を結ぶガッレリア。その真ん中で、彼女は右でも左でもなく、来た方を向いた。"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_city_date_01",
+    "title": "帰り道の予約",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 429,
+    "id": "milano_city_date_01_002",
+    "text": "いま通ったところ。あの店の前で話しかけようと思って、通り過ぎちゃった",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "主人公",
+      "どこへ？"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_city_date_01",
+    "title": "帰り道の予約",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 430,
+    "id": "milano_city_date_01_003",
+    "text": "この通路、ドゥオモ広場とスカラ広場をつないでるんだよね。今日はその途中で戻りたくなっちゃった",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "ヒロイン",
+      "いま通ったところ。あの店の前で話しかけようと思って、通り過ぎちゃった"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_city_date_01",
+    "title": "帰り道の予約",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 444,
+    "id": "milano_city_date_01_004",
+    "text": "笑い話にするには、ちょっと勇気を使ったとこ。普通に戻ろう",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「じゃあ巻き戻そう」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_city_date_01",
+    "title": "帰り道の予約",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 447,
+    "id": "milano_city_date_01_005",
+    "text": "足で巻き戻すの初めて。台詞まで同じだとわたしまた言いそびれるから、そこは変えてね",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「じゃあ巻き戻そう」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_city_date_01",
+    "title": "帰り道の予約",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 455,
+    "id": "milano_city_date_01_006",
+    "text": "場所も一緒に覚えておきたい。もう少しだけ付き合って",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「ここで聞かせて」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_city_date_01",
+    "title": "帰り道の予約",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 458,
+    "id": "milano_city_date_01_007",
+    "text": "ありがとう。名所とか関係ない話でもいい？",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「ここで聞かせて」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_city_date_01",
+    "title": "帰り道の予約",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 466,
+    "id": "milano_city_date_01_008",
+    "text": "先にいい？　いま口を開けたところだから",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「僕にも言いたいことがある」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_city_date_01",
+    "title": "帰り道の予約",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 469,
+    "id": "milano_city_date_01_009",
+    "text": "それ、先に聞かせて……あっ、またわたしの番を譲っちゃった。今日はわたしから",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「僕にも言いたいことがある」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_city_date_01",
+    "title": "帰り道の予約",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 477,
+    "id": "milano_city_date_01_010",
+    "text": "旅が終わったら、用事がない日に会ってみたい。ここみたいに、会うためだけに通る場所がほしい",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "閉じた店のガラスに二人の像が並ぶ。彼女は自分の方を向いて、小さく一度うなずいた。"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_city_date_01",
+    "title": "帰り道の予約",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 484,
+    "id": "milano_city_date_01_011",
+    "text": "なくていいって言ったのに。埋めなくても、会いたいの",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「用事なら僕が作るよ」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "ヒロイン",
+      "旅が終わったら、用事がない日に会ってみたい。ここみたいに、会うためだけに通る場所がほしい"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_city_date_01",
+    "title": "帰り道の予約",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 487,
+    "id": "milano_city_date_01_012",
+    "text": "何にする？　あ、いま二人とも予定を作る気でいる",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「用事なら僕が作るよ」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "旅が終わったら、用事がない日に会ってみたい。ここみたいに、会うためだけに通る場所がほしい"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_city_date_01",
+    "title": "帰り道の予約",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 496,
+    "id": "milano_city_date_01_013",
+    "text": "もう決めるのは少し早いかな。でも、聞いてくれたのはうれしい",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「最寄りの駅で待ち合わせよう」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "ヒロイン",
+      "旅が終わったら、用事がない日に会ってみたい。ここみたいに、会うためだけに通る場所がほしい"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_city_date_01",
+    "title": "帰り道の予約",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 499,
+    "id": "milano_city_date_01_014",
+    "text": "いい。どっちが先に見つけるか、それだけ決めよう",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「最寄りの駅で待ち合わせよう」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "旅が終わったら、用事がない日に会ってみたい。ここみたいに、会うためだけに通る場所がほしい"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_city_date_01",
+    "title": "帰り道の予約",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 508,
+    "id": "milano_city_date_01_015",
+    "text": "毎回わたしからは寂しい。半分ずつがいい",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「会いたいって言ってくれたら行く」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "ヒロイン",
+      "旅が終わったら、用事がない日に会ってみたい。ここみたいに、会うためだけに通る場所がほしい"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_city_date_01",
+    "title": "帰り道の予約",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 511,
+    "id": "milano_city_date_01_016",
+    "text": "言うよ。その代わり、そっちからも言ってね",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「会いたいって言ってくれたら行く」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "旅が終わったら、用事がない日に会ってみたい。ここみたいに、会うためだけに通る場所がほしい"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_city_date_01",
+    "title": "帰り道の予約",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 533,
+    "id": "milano_rain_pause_01_001",
+    "text": "いま傘を開いたら、せっかくの雨宿りが一秒で終わるんですよね",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "ガッレリアの端で雨が道を切った。傘を出した彼女は、開く寸前で柄を握り直した。"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_rain_pause_01",
+    "title": "雨が決めた相席",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 548,
+    "id": "milano_rain_pause_01_002",
+    "text": "預けなくても開かないよ。わたしが決めたんだから",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「一分だけ傘を預かる」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_rain_pause_01",
+    "title": "雨が決めた相席",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 551,
+    "id": "milano_rain_pause_01_003",
+    "text": "はい。利息は一緒に雨音を聞く一分で",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「一分だけ傘を預かる」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_rain_pause_01",
+    "title": "雨が決めた相席",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 560,
+    "id": "milano_rain_pause_01_004",
+    "text": "雨が強くなる前には歩こうね。ずっと、ではないよ",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「僕はもう少しここにいたい」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_rain_pause_01",
+    "title": "雨が決めた相席",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 563,
+    "id": "milano_rain_pause_01_005",
+    "text": "わたしも。二人とも帰りそびれた顔で、ちゃんと残りたいんだね",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「僕はもう少しここにいたい」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_rain_pause_01",
+    "title": "雨が決めた相席",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 572,
+    "id": "milano_rain_pause_01_006",
+    "text": "今日は比べるより、ぼんやり聴きたいな",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「屋根のどの音が好き？」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_rain_pause_01",
+    "title": "雨が決めた相席",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 575,
+    "id": "milano_rain_pause_01_007",
+    "text": "端っこ。ガラスの上と路面で二回鳴るところ",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「屋根のどの音が好き？」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_rain_pause_01",
+    "title": "雨が決めた相席",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 598,
+    "id": "milano_recovery_01_001",
+    "text": "今日どうしたいか、片方だけが決めると、もう片方は「いいよ」しか言えなくなるね。ひとつずつ言ってみない？",
+    "emo": [
+      "真剣"
+    ],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "ガッレリアの端で彼女が人の流れをよけた。店の窓に、小さな隙間を空けた二人が映っている。"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_recovery_01",
+    "title": "一言ずつ先に言う",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 612,
+    "id": "milano_recovery_01_002",
+    "text": "またわたしだけが先？　小さいことでいいから、今日はそちらからも聞きたい",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「先に、君のを聞かせて」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_recovery_01",
+    "title": "一言ずつ先に言う",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 615,
+    "id": "milano_recovery_01_003",
+    "text": "今日は広場まで歩く。ここで終わり。さあ、そっちの番",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「先に、君のを聞かせて」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_recovery_01",
+    "title": "一言ずつ先に言う",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 623,
+    "id": "milano_recovery_01_004",
+    "text": "お腹がすいてるのは分かった。わたしはゆっくり話せる所がいいな",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「僕の希望は、おやつ」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_recovery_01",
+    "title": "一言ずつ先に言う",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 626,
+    "id": "milano_recovery_01_005",
+    "text": "いい。わたしの希望は、立ち食いしないこと。両方かなう場所を探そう",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「僕の希望は、おやつ」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_recovery_01",
+    "title": "一言ずつ先に言う",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 634,
+    "id": "milano_recovery_01_006",
+    "text": "わたしは今、おしゃべりしたい日みたい。半分ずつにしよう",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「さっきの沈黙を急いで埋めたくない」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_recovery_01",
+    "title": "一言ずつ先に言う",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 637,
+    "id": "milano_recovery_01_007",
+    "text": "わたしも。じゃあ少しだけ、次の柱まで黙ってみようか",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「さっきの沈黙を急いで埋めたくない」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_galleria.ink",
+    "knot": "milano_recovery_01",
+    "title": "一言ずつ先に言う",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 15,
+    "id": "la_scala_case_guide_001",
+    "text": "座らせてもらえない椅子。劇場の外にもあるんですね",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "女は一度「すみません」と言い、よく考えてもう一度、「私のです」と言った。"
+    ],
+    "flags": [],
+    "file": "places/milano_la_scala.ink",
+    "knot": "la_scala_case_guide",
+    "title": "観光案内（la_scala_case_guide）",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 27,
+    "id": "milano_la_scala_b01_001",
+    "text": "劇場の椅子だと分かったら、売れるんですか？",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "椅子を裏返すと、薄緑の塗料が桟に垂れている。祖母が台所を塗った年と同じ色だという。"
+    ],
+    "flags": [],
+    "file": "places/milano_la_scala.ink",
+    "knot": "milano_la_scala_b01",
+    "title": "椅子にも身元がある",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 49,
+    "id": "milano_la_scala_b01_002",
+    "text": "触って分かるのはこの椅子のことだけ。他の椅子も全部そうかは、記録を開きましょう",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "主人公",
+      "「絶対」のほうから調べてみよう"
+    ],
+    "flags": [],
+    "file": "places/milano_la_scala.ink",
+    "knot": "milano_la_scala_b01",
+    "title": "椅子にも身元がある",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 64,
+    "id": "milano_la_scala_b01_003",
+    "text": "平土間では椅子を借りて座った、しかも動かせた。買い手の理由は崩れます",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_la_scala.ink",
+    "knot": "milano_la_scala_b01",
+    "title": "椅子にも身元がある",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 66,
+    "id": "milano_la_scala_b01_004",
+    "text": "ただ、この一脚がそこから来た証明はまだありません",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "ヒロイン",
+      "平土間では椅子を借りて座った、しかも動かせた。買い手の理由は崩れます"
+    ],
+    "flags": [],
+    "file": "places/milano_la_scala.ink",
+    "knot": "milano_la_scala_b01",
+    "title": "椅子にも身元がある",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 80,
+    "id": "milano_la_scala_b01_005",
+    "text": "わたし、そこの証人にはなれません",
+    "emo": [
+      "真剣"
+    ],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "アダ",
+      "動かせた椅子が、うちまで動いてきた。そこをつないでくれる人がいればね"
+    ],
+    "flags": [],
+    "file": "places/milano_la_scala.ink",
+    "knot": "milano_la_scala_b01",
+    "title": "椅子にも身元がある",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 101,
+    "id": "milano_la_scala_b01_006",
+    "text": "値札、どうします？",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "アダ",
+      "子どもの頃ね、足が床につかないから、ばあちゃんがあの桟に板を渡した。いま見たら、傷が両方にある"
+    ],
+    "flags": [],
+    "file": "places/milano_la_scala.ink",
+    "knot": "milano_la_scala_b01",
+    "title": "椅子にも身元がある",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 115,
+    "id": "milano_la_scala_b01_press_001",
+    "text": "この椅子の来歴じゃなくて、「昔から全部」の部分ですね。どの客席のどんな記録なら確かめられるかな",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": null,
+    "flags": [],
+    "file": "places/milano_la_scala.ink",
+    "knot": "milano_la_scala_b01_press",
+    "title": "場面（milano_la_scala_b01_press）",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 141,
+    "id": "scala_mint_001",
+    "text": "桟敷の話なら……この劇場って、前の劇場が火事で焼けたあと、そこの桟敷の持ち主たちがお金を出して建てたんですよね",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "菓子売り",
+      "開演前の名物よ。この二人、毎回これで喉を使うの。だから飴が売れる。小袋なら二ユーロ"
+    ],
+    "flags": [],
+    "file": "places/milano_la_scala.ink",
+    "knot": "scala_mint",
+    "title": "喉飴を噛む人",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 150,
+    "id": "scala_mint_002",
+    "text": "あ。火に油、注いじゃった",
+    "emo": [
+      "からかう"
+    ],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "常連の女",
+      "建てたのは、うちの祖母の、そのまた祖母よ"
+    ],
+    "flags": [],
+    "file": "places/milano_la_scala.ink",
+    "knot": "scala_mint",
+    "title": "喉飴を噛む人",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 157,
+    "id": "scala_mint_003",
+    "text": "……三秒、もたなかったです",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［A small bag, please.］のあと"
+    ],
+    "prev": [
+      "地の文",
+      "受け取った彼女が一粒を口に入れた。かり、と音がして、二人の客が同時に振り向いた。"
+    ],
+    "flags": [],
+    "file": "places/milano_la_scala.ink",
+    "knot": "scala_mint",
+    "title": "喉飴を噛む人",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 166,
+    "id": "scala_mint_004",
+    "text": "今日は長くなりそう",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［Who usually gets the last word?］のあと"
+    ],
+    "prev": [
+      "地の文",
+      "客がそろって袋を握りしめた。"
+    ],
+    "flags": [],
+    "file": "places/milano_la_scala.ink",
+    "knot": "scala_mint",
+    "title": "喉飴を噛む人",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 187,
+    "id": "milano_la_scala_date_01_001",
+    "text": "まだ始まってません。お客さん、気が早すぎます",
+    "emo": [
+      "からかう"
+    ],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "スカラ座前の広場で彼女が一礼した。拍手をすると手で制される。"
+    ],
+    "flags": [],
+    "file": "places/milano_la_scala.ink",
+    "knot": "milano_la_scala_date_01",
+    "title": "故意のアンコール",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 191,
+    "id": "milano_la_scala_date_01_002",
+    "text": "学芸会。台詞ひとつだったのに、前の子と一緒に言っちゃった。その一言の、やり直し",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "主人公",
+      "何が始まるの？"
+    ],
+    "flags": [],
+    "file": "places/milano_la_scala.ink",
+    "knot": "milano_la_scala_date_01",
+    "title": "故意のアンコール",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 206,
+    "id": "milano_la_scala_date_01_003",
+    "text": "本当に黙られると、学芸会より緊張する。何か言って",
+    "emo": [
+      "心配・弱っている"
+    ],
+    "staging": [],
+    "context": [
+      "選択肢［「客席で黙って待つ」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_la_scala.ink",
+    "knot": "milano_la_scala_date_01",
+    "title": "故意のアンコール",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 210,
+    "id": "milano_la_scala_date_01_004",
+    "text": "いいお客さんですね。あ、こうやっておしゃべりしてるの、わたしのほうだ",
+    "emo": [
+      "ほほえみ"
+    ],
+    "staging": [],
+    "context": [
+      "選択肢［「客席で黙って待つ」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_la_scala.ink",
+    "knot": "milano_la_scala_date_01",
+    "title": "故意のアンコール",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 218,
+    "id": "milano_la_scala_date_01_005",
+    "text": "その役までいるとあの日そっくりで。今日は一人でやってみる",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「前の子の役、やろうか」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_la_scala.ink",
+    "knot": "milano_la_scala_date_01",
+    "title": "故意のアンコール",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 221,
+    "id": "milano_la_scala_date_01_006",
+    "text": "うん！　あなたの台詞は「誰かいるのか」。最後までちゃんと言ってね",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「前の子の役、やろうか」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_la_scala.ink",
+    "knot": "milano_la_scala_date_01",
+    "title": "故意のアンコール",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 229,
+    "id": "milano_la_scala_date_01_007",
+    "text": "笑われる前提はやっぱり怖い。ちょっと背中向けて",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「途中で笑っても最後まで見る」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_la_scala.ink",
+    "knot": "milano_la_scala_date_01",
+    "title": "故意のアンコール",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 232,
+    "id": "milano_la_scala_date_01_008",
+    "text": "そっちの方が安心する。笑わせたら二度目もやるかも",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「途中で笑っても最後まで見る」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_la_scala.ink",
+    "knot": "milano_la_scala_date_01",
+    "title": "故意のアンコール",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 240,
+    "id": "milano_la_scala_date_01_009",
+    "text": "ここにいるよ",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "彼女は劇場の入口を背に、深く息を吸った。"
+    ],
+    "flags": [],
+    "file": "places/milano_la_scala.ink",
+    "knot": "milano_la_scala_date_01",
+    "title": "故意のアンコール",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 244,
+    "id": "milano_la_scala_date_01_010",
+    "text": "昔のスカラ座では客が桟敷を好きに飾ったんだって。いまの客席、どこがいい？",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "向こうの信号が変わるまで、誰も続きをかぶせなかった。"
+    ],
+    "flags": [],
+    "file": "places/milano_la_scala.ink",
+    "knot": "milano_la_scala_date_01",
+    "title": "故意のアンコール",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 251,
+    "id": "milano_la_scala_date_01_011",
+    "text": "そこだと顔まで全部見える。今はこのくらいで",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「もう半歩、前の席」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "ヒロイン",
+      "昔のスカラ座では客が桟敷を好きに飾ったんだって。いまの客席、どこがいい？"
+    ],
+    "flags": [],
+    "file": "places/milano_la_scala.ink",
+    "knot": "milano_la_scala_date_01",
+    "title": "故意のアンコール",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 254,
+    "id": "milano_la_scala_date_01_012",
+    "text": "……近いね。でも今の一言なら、そこに届いたって分かる",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「もう半歩、前の席」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "昔のスカラ座では客が桟敷を好きに飾ったんだって。いまの客席、どこがいい？"
+    ],
+    "flags": [],
+    "file": "places/milano_la_scala.ink",
+    "knot": "milano_la_scala_date_01",
+    "title": "故意のアンコール",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 263,
+    "id": "milano_la_scala_date_01_013",
+    "text": "そんなに下がらなくていいよ。今度は普通の声で話したい",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「あなたが見える最後列」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "ヒロイン",
+      "昔のスカラ座では客が桟敷を好きに飾ったんだって。いまの客席、どこがいい？"
+    ],
+    "flags": [],
+    "file": "places/milano_la_scala.ink",
+    "knot": "milano_la_scala_date_01",
+    "title": "故意のアンコール",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 266,
+    "id": "milano_la_scala_date_01_014",
+    "text": "いいな。いちばん遠くにいた人も待っててくれたって、役者はうれしい",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「あなたが見える最後列」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "昔のスカラ座では客が桟敷を好きに飾ったんだって。いまの客席、どこがいい？"
+    ],
+    "flags": [],
+    "file": "places/milano_la_scala.ink",
+    "knot": "milano_la_scala_date_01",
+    "title": "故意のアンコール",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 275,
+    "id": "milano_la_scala_date_01_015",
+    "text": "もう一本だけ、わたしが役者でいたい。いい？",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「僕が舞台、そっちが客席」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "ヒロイン",
+      "昔のスカラ座では客が桟敷を好きに飾ったんだって。いまの客席、どこがいい？"
+    ],
+    "flags": [],
+    "file": "places/milano_la_scala.ink",
+    "knot": "milano_la_scala_date_01",
+    "title": "故意のアンコール",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 278,
+    "id": "milano_la_scala_date_01_016",
+    "text": "役者交代！　わたしは拍手しないよ、ちゃんと最後までは",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「僕が舞台、そっちが客席」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "昔のスカラ座では客が桟敷を好きに飾ったんだって。いまの客席、どこがいい？"
+    ],
+    "flags": [],
+    "file": "places/milano_la_scala.ink",
+    "knot": "milano_la_scala_date_01",
+    "title": "故意のアンコール",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 13,
+    "id": "last_supper_guide_001",
+    "text": "今日はあとで録ります。ここで、わたしが何を言いそうになったか",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "旧食堂に入った瞬間、絵の横幅を目で追うだけで首が動いた。【ヒロインの名前】はスマホを出しかけて、鞄の底にしまう。"
+    ],
+    "flags": [],
+    "file": "places/milano_last_supper.ink",
+    "knot": "last_supper_guide",
+    "title": "観光案内（last_supper_guide）",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 19,
+    "id": "last_supper_guide_002",
+    "text": "いいえ。でも、あの人に何か必要なら……",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "主人公",
+      "知ってる合図？"
+    ],
+    "flags": [],
+    "file": "places/milano_last_supper.ink",
+    "knot": "last_supper_guide",
+    "title": "観光案内（last_supper_guide）",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 29,
+    "id": "milano_last_supper_01_001",
+    "text": "お水、いりますか？",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": null,
+    "flags": [],
+    "file": "places/milano_last_supper.ink",
+    "knot": "milano_last_supper_01",
+    "title": "五本の指で話す人",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 39,
+    "id": "milano_last_supper_01_002",
+    "text": "あの手、助けてっていう意味かと……",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "兄は唇を結んだままうなずいた。"
+    ],
+    "flags": [],
+    "file": "places/milano_last_supper.ink",
+    "knot": "milano_last_supper_01",
+    "title": "五本の指で話す人",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 47,
+    "id": "milano_last_supper_01_003",
+    "text": "描いた光が、こちらの壁まで届いたみたい",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "クイズに正解したとき"
+    ],
+    "prev": [
+      "イーダ",
+      "それ、私に「あと五分」の手。子どもの頃、風呂から出ないときも同じ手だった"
+    ],
+    "flags": [],
+    "file": "places/milano_last_supper.ink",
+    "knot": "milano_last_supper_01",
+    "title": "五本の指で話す人",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 50,
+    "id": "milano_last_supper_01_004",
+    "text": "ランプを探してた。こっちの部屋の窓と、絵の光を合わせたんですね",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "それ以外"
+    ],
+    "prev": [
+      "イーダ",
+      "それ、私に「あと五分」の手。子どもの頃、風呂から出ないときも同じ手だった"
+    ],
+    "flags": [],
+    "file": "places/milano_last_supper.ink",
+    "knot": "milano_last_supper_01",
+    "title": "五本の指で話す人",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 55,
+    "id": "milano_last_supper_01_005",
+    "text": "あれじゃ、何時に出たらいいか分からないよね",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "妹は腕時計を外し、兄の手にのせた。兄は時刻を見ず、時計を持ったまま絵を見た。"
+    ],
+    "flags": [],
+    "file": "places/milano_last_supper.ink",
+    "knot": "milano_last_supper_01",
+    "title": "五本の指で話す人",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 64,
+    "id": "milano_last_supper_01_006",
+    "text": "顔が向く先と腕が指す先、両方いるんだ",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "クイズに正解したとき"
+    ],
+    "prev": [
+      "地の文",
+      "彼女は助け舟を出しかけて、絵の中の人の手を見た。"
+    ],
+    "flags": [],
+    "file": "places/milano_last_supper.ink",
+    "knot": "milano_last_supper_01",
+    "title": "五本の指で話す人",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 67,
+    "id": "milano_last_supper_01_007",
+    "text": "手だけ見たから読み違えた。マタイは隣の人にも、あの言葉に気づいてほしかったんだ",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "それ以外"
+    ],
+    "prev": [
+      "地の文",
+      "彼女は助け舟を出しかけて、絵の中の人の手を見た。"
+    ],
+    "flags": [],
+    "file": "places/milano_last_supper.ink",
+    "knot": "milano_last_supper_01",
+    "title": "五本の指で話す人",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 70,
+    "id": "milano_last_supper_01_008",
+    "text": "同じ手でも、誰に向けたかで違うんですね",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_last_supper.ink",
+    "knot": "milano_last_supper_01",
+    "title": "五本の指で話す人",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 79,
+    "id": "milano_last_supper_01_009",
+    "text": "描きながら変えられる時間を選んだんですね",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "クイズに正解したとき"
+    ],
+    "prev": [
+      "地の文",
+      "兄の肩が一度だけ上がった。声を出さずに笑って、時計を妹に返した。"
+    ],
+    "flags": [],
+    "file": "places/milano_last_supper.ink",
+    "knot": "milano_last_supper_01",
+    "title": "五本の指で話す人",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 82,
+    "id": "milano_last_supper_01_010",
+    "text": "乾いた壁を選んだのは、急がずに手を入れられるから。絵を前に立ち止まるのは、見る人だけじゃなかったんだ",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "それ以外"
+    ],
+    "prev": [
+      "地の文",
+      "兄の肩が一度だけ上がった。声を出さずに笑って、時計を妹に返した。"
+    ],
+    "flags": [],
+    "file": "places/milano_last_supper.ink",
+    "knot": "milano_last_supper_01",
+    "title": "五本の指で話す人",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 87,
+    "id": "milano_last_supper_01_011",
+    "text": "さっき、あの人の静かな時間を、わたしがいい話にして持って帰ろうとした。なんて言えばいいかな",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "外へ出ると、彼女は録音を始めた。三秒で止めた。"
+    ],
+    "flags": [],
+    "file": "places/milano_last_supper.ink",
+    "knot": "milano_last_supper_01",
+    "title": "五本の指で話す人",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 111,
+    "id": "supper_pantomime_001",
+    "text": "絵の中の人たちも、声じゃなくて、手と顔の向きで返事してましたね",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "イーダ",
+      "それだと「大きな魚」。……違うの？　今日の注文、この人が手でやるって言い出して"
+    ],
+    "flags": [],
+    "file": "places/milano_last_supper.ink",
+    "knot": "supper_pantomime",
+    "title": "広場の無声映画",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 121,
+    "id": "supper_pantomime_002",
+    "text": "通じた。食べたいものの話になると、みんな役者なんですね",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［May I try a gesture?］のあと"
+    ],
+    "prev": [
+      "地の文",
+      "指を一本立て、くるくる回した。兄はフォークを巻き取る真似で応じた。"
+    ],
+    "flags": [],
+    "file": "places/milano_last_supper.ink",
+    "knot": "supper_pantomime",
+    "title": "広場の無声映画",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 130,
+    "id": "supper_pantomime_003",
+    "text": "当てるより、聞いたほうが早かったね。……わたしも、さっきの手、聞けばよかったんだ",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［What do you actually want for dinner?］のあと"
+    ],
+    "prev": [
+      "イーダ",
+      "……ピザ？　四角って言うから、私が勝手にパスタにした"
+    ],
+    "flags": [],
+    "file": "places/milano_last_supper.ink",
+    "knot": "supper_pantomime",
+    "title": "広場の無声映画",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 139,
+    "id": "supper_pantomime_004",
+    "text": "あれ、わたしもいつか自然にやってみたい",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［Enjoy your dinner together.］のあと"
+    ],
+    "prev": [
+      "イーダ",
+      "それだけは通訳がいらないね"
+    ],
+    "flags": [],
+    "file": "places/milano_last_supper.ink",
+    "knot": "supper_pantomime",
+    "title": "広場の無声映画",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 17,
+    "id": "milano_maurizio_date_sound_001",
+    "text": "修道女たちがいた向こう側にも壁画が残ってるんだって。どんな色に見えていたんだろう",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "かつて一般の人と、修道院の内側で暮らす女性たちが、それぞれの側でミサにあずかった。"
+    ],
+    "flags": [],
+    "file": "places/milano_maurizio.ink",
+    "knot": "milano_maurizio_date_sound",
+    "title": "別々に見て、ここで会う",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 18,
+    "id": "milano_maurizio_date_sound_002",
+    "text": "別々に絵を見て、一色だけ覚えて、ここで会いませんか",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "ヒロイン",
+      "修道女たちがいた向こう側にも壁画が残ってるんだって。どんな色に見えていたんだろう"
+    ],
+    "flags": [],
+    "file": "places/milano_maurizio.ink",
+    "knot": "milano_maurizio_date_sound",
+    "title": "別々に見て、ここで会う",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 20,
+    "id": "milano_maurizio_date_sound_003",
+    "text": "わたし、好きな人と同じものを見るのがデートだと思ってたから、逆をしてみたい",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "ヒロイン",
+      "別々に絵を見て、一色だけ覚えて、ここで会いませんか"
+    ],
+    "flags": [],
+    "file": "places/milano_maurizio.ink",
+    "knot": "milano_maurizio_date_sound",
+    "title": "別々に見て、ここで会う",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 24,
+    "id": "milano_maurizio_date_sound_004",
+    "text": "わたしのほうが遅いと思います。いまから謝っておきます",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "主人公",
+      "待ち合わせに遅れたら？"
+    ],
+    "flags": [],
+    "file": "places/milano_maurizio.ink",
+    "knot": "milano_maurizio_date_sound",
+    "title": "別々に見て、ここで会う",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 38,
+    "id": "milano_maurizio_date_sound_005",
+    "text": "時間は少しだけ決めておこう。わたし、本気で見始めると長いよ",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「時間は決めずに待つ」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_maurizio.ink",
+    "knot": "milano_maurizio_date_sound",
+    "title": "別々に見て、ここで会う",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 41,
+    "id": "milano_maurizio_date_sound_006",
+    "text": "ありがとう。待たせないことより、ちゃんと見てくることをがんばる",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「時間は決めずに待つ」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_maurizio.ink",
+    "knot": "milano_maurizio_date_sound",
+    "title": "別々に見て、ここで会う",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 49,
+    "id": "milano_maurizio_date_sound_007",
+    "text": "先に当てようとすると、あなたのことしか考えなくなるよ。絵も見たい",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「僕の色も当ててみて」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_maurizio.ink",
+    "knot": "milano_maurizio_date_sound",
+    "title": "別々に見て、ここで会う",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 52,
+    "id": "milano_maurizio_date_sound_008",
+    "text": "ふたつ覚えていい？　わたしの好きな色と、あなたが好きそうな色。あ、もう反則だ",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「僕の色も当ててみて」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_maurizio.ink",
+    "knot": "milano_maurizio_date_sound",
+    "title": "別々に見て、ここで会う",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 60,
+    "id": "milano_maurizio_date_sound_009",
+    "text": "先に見つけた方、がいいな。待つ役まで決めたくない",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「会ったら先に声をかけて」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_maurizio.ink",
+    "knot": "milano_maurizio_date_sound",
+    "title": "別々に見て、ここで会う",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 63,
+    "id": "milano_maurizio_date_sound_010",
+    "text": "うん。見つけたらすぐに言う。教会の中だから、ちっちゃい声でね",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「会ったら先に声をかけて」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_maurizio.ink",
+    "knot": "milano_maurizio_date_sound",
+    "title": "別々に見て、ここで会う",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 71,
+    "id": "milano_maurizio_date_sound_011",
+    "text": "帰る途中に別の青があって、最初の青がわからなくなった。でも、戻るとき、早く話したかったのは覚えてる",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "戻ってきた彼女は「青」と言ってから、息を吸った。"
+    ],
+    "flags": [],
+    "file": "places/milano_maurizio.ink",
+    "knot": "milano_maurizio_date_sound",
+    "title": "別々に見て、ここで会う",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 78,
+    "id": "milano_maurizio_date_sound_012",
+    "text": "混ぜる前の色は戻せないな。今覚えてるほうだけでもいい？",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「じゃあ二色とも聞く」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "ヒロイン",
+      "帰る途中に別の青があって、最初の青がわからなくなった。でも、戻るとき、早く話したかったのは覚えてる"
+    ],
+    "flags": [],
+    "file": "places/milano_maurizio.ink",
+    "knot": "milano_maurizio_date_sound",
+    "title": "別々に見て、ここで会う",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 82,
+    "id": "milano_maurizio_date_sound_013",
+    "text": "最初のはひんやり。次のは、日なたの水。青を二つ持ってきたってことだね",
+    "emo": [
+      "ほほえみ",
+      "感激"
+    ],
+    "staging": [],
+    "context": [
+      "選択肢［「じゃあ二色とも聞く」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "帰る途中に別の青があって、最初の青がわからなくなった。でも、戻るとき、早く話したかったのは覚えてる"
+    ],
+    "flags": [],
+    "file": "places/milano_maurizio.ink",
+    "knot": "milano_maurizio_date_sound",
+    "title": "別々に見て、ここで会う",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 91,
+    "id": "milano_maurizio_date_sound_014",
+    "text": "それはずるい。あなたが絵を見て選んだのを聞きたかった",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「僕は待ってる間の色にする」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "ヒロイン",
+      "帰る途中に別の青があって、最初の青がわからなくなった。でも、戻るとき、早く話したかったのは覚えてる"
+    ],
+    "flags": [],
+    "file": "places/milano_maurizio.ink",
+    "knot": "milano_maurizio_date_sound",
+    "title": "別々に見て、ここで会う",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 94,
+    "id": "milano_maurizio_date_sound_015",
+    "text": "それだと待たせたわたしの色じゃない。……何色？　やっぱり聞きたい",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「僕は待ってる間の色にする」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "帰る途中に別の青があって、最初の青がわからなくなった。でも、戻るとき、早く話したかったのは覚えてる"
+    ],
+    "flags": [],
+    "file": "places/milano_maurizio.ink",
+    "knot": "milano_maurizio_date_sound",
+    "title": "別々に見て、ここで会う",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 103,
+    "id": "milano_maurizio_date_sound_016",
+    "text": "今日だけは違うまま帰ろうよ。わたしの青、もう少し貸さないでおく",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「次は二人で同じ青を探そう」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "ヒロイン",
+      "帰る途中に別の青があって、最初の青がわからなくなった。でも、戻るとき、早く話したかったのは覚えてる"
+    ],
+    "flags": [],
+    "file": "places/milano_maurizio.ink",
+    "knot": "milano_maurizio_date_sound",
+    "title": "別々に見て、ここで会う",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 106,
+    "id": "milano_maurizio_date_sound_017",
+    "text": "うん。別々に見たから、一緒に見たい所ができた",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「次は二人で同じ青を探そう」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "帰る途中に別の青があって、最初の青がわからなくなった。でも、戻るとき、早く話したかったのは覚えてる"
+    ],
+    "flags": [],
+    "file": "places/milano_maurizio.ink",
+    "knot": "milano_maurizio_date_sound",
+    "title": "別々に見て、ここで会う",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 118,
+    "id": "milano_maurizio_date_sound_018",
+    "text": "待ち合わせ、もう一回やりたい",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "教会の外で、彼女はようやくいつもの声に戻った。"
+    ],
+    "flags": [],
+    "file": "places/milano_maurizio.ink",
+    "knot": "milano_maurizio_date_sound",
+    "title": "別々に見て、ここで会う",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 15,
+    "id": "milano_night_01_001",
+    "text": "さっきから歩幅を合わせようとして、歩き方を忘れました",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "ナヴィリオの夜。向こう岸の声が水を越えてくる。隣の足音だけ、ときどき半拍遅れる。"
+    ],
+    "flags": [],
+    "file": "places/milano_navigli.ink",
+    "knot": "milano_night_01",
+    "title": "拍を外して歩く",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 21,
+    "id": "milano_night_01_002",
+    "text": "見てたの、それ。先に言ってよ",
+    "emo": [
+      "困る・あきれる"
+    ],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "主人公",
+      "どうりで右足だけ偉そうだった"
+    ],
+    "flags": [],
+    "file": "places/milano_navigli.ink",
+    "knot": "milano_night_01",
+    "title": "拍を外して歩く",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 22,
+    "id": "milano_night_01_003",
+    "text": "運河沿いには、家の入口をつなぐ共同の廊下がある建物もあるんだって。つい窓を見ちゃう",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "ヒロイン",
+      "見てたの、それ。先に言ってよ"
+    ],
+    "flags": [],
+    "file": "places/milano_navigli.ink",
+    "knot": "milano_night_01",
+    "title": "拍を外して歩く",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 36,
+    "id": "milano_night_01_004",
+    "text": "競争すると余計に頑張っちゃうよ。今日はゆっくりがいい",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「三歩だけ競争しよう」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_navigli.ink",
+    "knot": "milano_night_01",
+    "title": "拍を外して歩く",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 39,
+    "id": "milano_night_01_005",
+    "text": "三歩なら勝つ。よーい、って言った人がもう一歩出てるから",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「三歩だけ競争しよう」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_navigli.ink",
+    "knot": "milano_night_01",
+    "title": "拍を外して歩く",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 47,
+    "id": "milano_night_01_006",
+    "text": "先頭はちょっと恥ずかしい。一緒にいて、遅くなったらそのままで",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「先に歩いてみて」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_navigli.ink",
+    "knot": "milano_night_01",
+    "title": "拍を外して歩く",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 50,
+    "id": "milano_night_01_007",
+    "text": "じゃあ、この辺。わたし、運河側だといつも遅くなる",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「先に歩いてみて」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_navigli.ink",
+    "knot": "milano_night_01",
+    "title": "拍を外して歩く",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 58,
+    "id": "milano_night_01_008",
+    "text": "言うのは簡単なんだけど、つい見ちゃうんだよね、隣の足",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「別々の歩幅で並べるよ」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_navigli.ink",
+    "knot": "milano_night_01",
+    "title": "拍を外して歩く",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 61,
+    "id": "milano_night_01_009",
+    "text": "それ、やってみたかった。合わなくなったら橋で待とう",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「別々の歩幅で並べるよ」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_navigli.ink",
+    "knot": "milano_night_01",
+    "title": "拍を外して歩く",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 69,
+    "id": "milano_night_01_010",
+    "text": "わたしがゆっくりなの、疲れたからだと思った？",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "橋の手前で彼女が止まった。立ち飲みの輪を避けたのかと思ったら、手すりの向こうを見ていた。"
+    ],
+    "flags": [],
+    "file": "places/milano_navigli.ink",
+    "knot": "milano_night_01",
+    "title": "拍を外して歩く",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 76,
+    "id": "milano_night_01_011",
+    "text": "少し、か。……疲れてはいないよ。今は、橋から水を見たいだけ",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「少しそう思った」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "ヒロイン",
+      "わたしがゆっくりなの、疲れたからだと思った？"
+    ],
+    "flags": [],
+    "file": "places/milano_navigli.ink",
+    "knot": "milano_night_01",
+    "title": "拍を外して歩く",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 79,
+    "id": "milano_night_01_012",
+    "text": "正解は半分。疲れたのと、まだ帰りたくないのと",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「少しそう思った」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "わたしがゆっくりなの、疲れたからだと思った？"
+    ],
+    "flags": [],
+    "file": "places/milano_navigli.ink",
+    "knot": "milano_night_01",
+    "title": "拍を外して歩く",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 88,
+    "id": "milano_night_01_013",
+    "text": "気持ちまで先回りしないで。言いたくなったら自分で言うね",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「早く帰りたくなかった？」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "ヒロイン",
+      "わたしがゆっくりなの、疲れたからだと思った？"
+    ],
+    "flags": [],
+    "file": "places/milano_navigli.ink",
+    "knot": "milano_night_01",
+    "title": "拍を外して歩く",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 91,
+    "id": "milano_night_01_014",
+    "text": "……それをそっちが先に言うの、ずるい。うん、もう少し",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「早く帰りたくなかった？」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "わたしがゆっくりなの、疲れたからだと思った？"
+    ],
+    "flags": [],
+    "file": "places/milano_navigli.ink",
+    "knot": "milano_night_01",
+    "title": "拍を外して歩く",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 100,
+    "id": "milano_night_01_015",
+    "text": "座らずに、そばで立っててくれる？　今そこで灯りが切れそう",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「腰掛けて、答えを待つ」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "ヒロイン",
+      "わたしがゆっくりなの、疲れたからだと思った？"
+    ],
+    "flags": [],
+    "file": "places/milano_navigli.ink",
+    "knot": "milano_night_01",
+    "title": "拍を外して歩く",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 103,
+    "id": "milano_night_01_016",
+    "text": "ありがとう。座った途端、もう一周する元気が出てきた。困ったね",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「腰掛けて、答えを待つ」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "わたしがゆっくりなの、疲れたからだと思った？"
+    ],
+    "flags": [],
+    "file": "places/milano_navigli.ink",
+    "knot": "milano_night_01",
+    "title": "拍を外して歩く",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 125,
+    "id": "milano_navigli_date_01_001",
+    "text": "遠くから見える所に掛けたい。でも、子どもの目の高さって、ここなんだね",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "洗濯屋小路の石の洗い場の近くに、子どもの赤い手袋が落ちていた。拾った彼女が、しゃがんだまま止まる。"
+    ],
+    "flags": [],
+    "file": "places/milano_navigli.ink",
+    "knot": "milano_navigli_date_01",
+    "title": "片方だけの手袋",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 126,
+    "id": "milano_navigli_date_01_002",
+    "text": "この傾いた石、昔は洗濯する人たちが水を引いて使ってたんだって。手袋を置いたら濡れちゃうかな",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "ヒロイン",
+      "遠くから見える所に掛けたい。でも、子どもの目の高さって、ここなんだね"
+    ],
+    "flags": [],
+    "file": "places/milano_navigli.ink",
+    "knot": "milano_navigli_date_01",
+    "title": "片方だけの手袋",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 143,
+    "id": "milano_navigli_date_01_003",
+    "text": "一人で十分だよ。少し先で、片手が寒そうな人を見てて",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「低い所で手に持って待つ」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_navigli.ink",
+    "knot": "milano_navigli_date_01",
+    "title": "片方だけの手袋",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 146,
+    "id": "milano_navigli_date_01_004",
+    "text": "わたしも横にいよう。二人ともこの姿勢だと、何か隠してる人みたいだけど",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「低い所で手に持って待つ」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_navigli.ink",
+    "knot": "milano_navigli_date_01",
+    "title": "片方だけの手袋",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 154,
+    "id": "milano_navigli_date_01_005",
+    "text": "見ただけで当てるより、いま来た道にいるか見てみたい",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「片手だけ寒い人を探そう」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_navigli.ink",
+    "knot": "milano_navigli_date_01",
+    "title": "片方だけの手袋",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 157,
+    "id": "milano_navigli_date_01_006",
+    "text": "いい観察。……あの人、片方だけ手をポケットに。あ、大人だった",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「片手だけ寒い人を探そう」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_navigli.ink",
+    "knot": "milano_navigli_date_01",
+    "title": "片方だけの手袋",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 165,
+    "id": "milano_navigli_date_01_007",
+    "text": "わたしはここで手渡したい。少し待ってもいい？",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「見つけやすい場所を一緒に選ぶ」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_navigli.ink",
+    "knot": "milano_navigli_date_01",
+    "title": "片方だけの手袋",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 168,
+    "id": "milano_navigli_date_01_008",
+    "text": "うん。勝手に持って遠くへ行く前に、それがいい",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「見つけやすい場所を一緒に選ぶ」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_navigli.ink",
+    "knot": "milano_navigli_date_01",
+    "title": "片方だけの手袋",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 176,
+    "id": "milano_navigli_date_01_009",
+    "text": "持ち主、見つかった。なのに、立ちたくない。いまの高さだと、水の色がちょっと違う",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "洗い場の石には、人がそこで働いていた頃の傾きが残っている。彼女が同じ高さに手を置くと、さっきの親子が戻ってきた。"
+    ],
+    "flags": [],
+    "file": "places/milano_navigli.ink",
+    "knot": "milano_navigli_date_01",
+    "title": "片方だけの手袋",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 183,
+    "id": "milano_navigli_date_01_010",
+    "text": "真似して転ばないで。濡れてない場所で見よう",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「その目線、貸して」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "ヒロイン",
+      "持ち主、見つかった。なのに、立ちたくない。いまの高さだと、水の色がちょっと違う"
+    ],
+    "flags": [],
+    "file": "places/milano_navigli.ink",
+    "knot": "milano_navigli_date_01",
+    "title": "片方だけの手袋",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 186,
+    "id": "milano_navigli_date_01_011",
+    "text": "貸し出し無料。返すときは、膝に手をついてゆっくりね",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「その目線、貸して」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "持ち主、見つかった。なのに、立ちたくない。いまの高さだと、水の色がちょっと違う"
+    ],
+    "flags": [],
+    "file": "places/milano_navigli.ink",
+    "knot": "milano_navigli_date_01",
+    "title": "片方だけの手袋",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 195,
+    "id": "milano_navigli_date_01_012",
+    "text": "もう少し待ちたかったな。手袋じゃなくて、この景色に",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「待ててよかった」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "ヒロイン",
+      "持ち主、見つかった。なのに、立ちたくない。いまの高さだと、水の色がちょっと違う"
+    ],
+    "flags": [],
+    "file": "places/milano_navigli.ink",
+    "knot": "milano_navigli_date_01",
+    "title": "片方だけの手袋",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 198,
+    "id": "milano_navigli_date_01_013",
+    "text": "うん。何もしないで待つの、わたしは意外と苦手。付き合ってくれてありがとう",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「待ててよかった」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "持ち主、見つかった。なのに、立ちたくない。いまの高さだと、水の色がちょっと違う"
+    ],
+    "flags": [],
+    "file": "places/milano_navigli.ink",
+    "knot": "milano_navigli_date_01",
+    "title": "片方だけの手袋",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 207,
+    "id": "milano_navigli_date_01_014",
+    "text": "大丈夫、自分で立てる。隣が空いてたほうが立ちやすいよ",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「先に立って手を貸す」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "ヒロイン",
+      "持ち主、見つかった。なのに、立ちたくない。いまの高さだと、水の色がちょっと違う"
+    ],
+    "flags": [],
+    "file": "places/milano_navigli.ink",
+    "knot": "milano_navigli_date_01",
+    "title": "片方だけの手袋",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 210,
+    "id": "milano_navigli_date_01_015",
+    "text": "ありがとう。……思ったよりちゃんと握っちゃった",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「先に立って手を貸す」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "持ち主、見つかった。なのに、立ちたくない。いまの高さだと、水の色がちょっと違う"
+    ],
+    "flags": [],
+    "file": "places/milano_navigli.ink",
+    "knot": "milano_navigli_date_01",
+    "title": "片方だけの手袋",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 15,
+    "id": "milano_novecento_date_01_001",
+    "text": "空中に文字を書くと、その人の字に見えると思う？",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "ノヴェチェント美術館。フォンタナのネオンの線を目で追っていた彼女が、指で小さな曲線を描いた。"
+    ],
+    "flags": [],
+    "file": "places/milano_novecento.ink",
+    "knot": "milano_novecento_date_01",
+    "title": "空中に書いた名前",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 16,
+    "id": "milano_novecento_date_01_002",
+    "text": "あの線、ネオンの管を手で曲げて作ったんだって。作った人の癖、残ってるかな",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "ヒロイン",
+      "空中に文字を書くと、その人の字に見えると思う？"
+    ],
+    "flags": [],
+    "file": "places/milano_novecento.ink",
+    "knot": "milano_novecento_date_01",
+    "title": "空中に書いた名前",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 21,
+    "id": "milano_novecento_date_01_003",
+    "text": "まだ一画。そこで当てたら、ちょっと怖いです",
+    "emo": [
+      "驚き"
+    ],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "主人公",
+      "当ててみる。今のは何？"
+    ],
+    "flags": [],
+    "file": "places/milano_novecento.ink",
+    "knot": "milano_novecento_date_01",
+    "title": "空中に書いた名前",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 35,
+    "id": "milano_novecento_date_01_004",
+    "text": "最後まで書くと簡単すぎるよ。途中で一度だけ予想して",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「最後まで見てから読む」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_novecento.ink",
+    "knot": "milano_novecento_date_01",
+    "title": "空中に書いた名前",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 38,
+    "id": "milano_novecento_date_01_005",
+    "text": "最後まで、ね。じゃあ目をそらさないで。曲がるところに、いちばん癖が出るから",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「最後まで見てから読む」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_novecento.ink",
+    "knot": "milano_novecento_date_01",
+    "title": "空中に書いた名前",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 46,
+    "id": "milano_novecento_date_01_006",
+    "text": "ヒントを出すと答えまで言いそう。少し黙ってるね",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「もう一画だけください」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_novecento.ink",
+    "knot": "milano_novecento_date_01",
+    "title": "空中に書いた名前",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 49,
+    "id": "milano_novecento_date_01_007",
+    "text": "ヒントは一画三秒。……時間を守って書く字って、ものすごく下手になる",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「もう一画だけください」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_novecento.ink",
+    "knot": "milano_novecento_date_01",
+    "title": "空中に書いた名前",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 57,
+    "id": "milano_novecento_date_01_008",
+    "text": "どう似てるか言ってくれないと、褒められたのか困るな",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「字より、書く人に似てる」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_novecento.ink",
+    "knot": "milano_novecento_date_01",
+    "title": "空中に書いた名前",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 60,
+    "id": "milano_novecento_date_01_009",
+    "text": "何それ。……でも、途中で止めて考えるところは、たしかにわたしだ",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「字より、書く人に似てる」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_novecento.ink",
+    "knot": "milano_novecento_date_01",
+    "title": "空中に書いた名前",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 68,
+    "id": "milano_novecento_date_01_010",
+    "text": "ほんとは自分の名前。最後まで書くと、ここに落書きした気がして",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "線は光らず、次の一画を描くと前の一画が消える。彼女は最後のところで、人差し指を握った。"
+    ],
+    "flags": [],
+    "file": "places/milano_novecento.ink",
+    "knot": "milano_novecento_date_01",
+    "title": "空中に書いた名前",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 75,
+    "id": "milano_novecento_date_01_011",
+    "text": "それは近すぎるかな。もう少し広いところに書きたい",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「僕の手のひらなら空いてる」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "ヒロイン",
+      "ほんとは自分の名前。最後まで書くと、ここに落書きした気がして"
+    ],
+    "flags": [],
+    "file": "places/milano_novecento.ink",
+    "knot": "milano_novecento_date_01",
+    "title": "空中に書いた名前",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 79,
+    "id": "milano_novecento_date_01_012",
+    "text": "……じゃあ、空中で。手のひらのすぐ上に書くね",
+    "emo": [
+      "照れ"
+    ],
+    "staging": [],
+    "context": [
+      "選択肢［「僕の手のひらなら空いてる」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "ほんとは自分の名前。最後まで書くと、ここに落書きした気がして"
+    ],
+    "flags": [],
+    "file": "places/milano_novecento.ink",
+    "knot": "milano_novecento_date_01",
+    "title": "空中に書いた名前",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 88,
+    "id": "milano_novecento_date_01_013",
+    "text": "それだけだと他の人の名前にもなるよ。今日は声で名乗ろうかな",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「最後の一画だけ覚えるよ」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "ヒロイン",
+      "ほんとは自分の名前。最後まで書くと、ここに落書きした気がして"
+    ],
+    "flags": [],
+    "file": "places/milano_novecento.ink",
+    "knot": "milano_novecento_date_01",
+    "title": "空中に書いた名前",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 91,
+    "id": "milano_novecento_date_01_014",
+    "text": "読めない一画を覚えてくれるの？　ふふ、持ち帰り方として好き",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「最後の一画だけ覚えるよ」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "ほんとは自分の名前。最後まで書くと、ここに落書きした気がして"
+    ],
+    "flags": [],
+    "file": "places/milano_novecento.ink",
+    "knot": "milano_novecento_date_01",
+    "title": "空中に書いた名前",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 100,
+    "id": "milano_novecento_date_01_015",
+    "text": "すぐ「作品」って呼ばれると恥ずかしいよ。ただ遊んでいたい",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「消えるのも作品のうち」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "ヒロイン",
+      "ほんとは自分の名前。最後まで書くと、ここに落書きした気がして"
+    ],
+    "flags": [],
+    "file": "places/milano_novecento.ink",
+    "knot": "milano_novecento_date_01",
+    "title": "空中に書いた名前",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 103,
+    "id": "milano_novecento_date_01_016",
+    "text": "作者もう一人見つけた。じゃあ撤収は一瞬。手を下ろして、おしまい",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「消えるのも作品のうち」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "ほんとは自分の名前。最後まで書くと、ここに落書きした気がして"
+    ],
+    "flags": [],
+    "file": "places/milano_novecento.ink",
+    "knot": "milano_novecento_date_01",
+    "title": "空中に書いた名前",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 15,
+    "id": "milano_fondazione_prada_date_01_001",
+    "text": "昔、真っ黄色のコートを買ったんです。一度も外に着ていけなかった。ここの隣なら、だいぶ地味だったかも",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "元蒸留所を生かしたプラダ財団。金色の建物の前で、彼女は上着を一度脱いで、すぐに着直した。"
+    ],
+    "flags": [],
+    "file": "places/milano_prada.ink",
+    "knot": "milano_fondazione_prada_date_01",
+    "title": "金色のせいにする",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 20,
+    "id": "milano_fondazione_prada_date_01_002",
+    "text": "できませんでした。家の中で着すぎて",
+    "emo": [
+      "ほほえみ"
+    ],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "主人公",
+      "返品した？"
+    ],
+    "flags": [],
+    "file": "places/milano_prada.ink",
+    "knot": "milano_fondazione_prada_date_01",
+    "title": "金色のせいにする",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 34,
+    "id": "milano_fondazione_prada_date_01_003",
+    "text": "笑うところかな。外に着ていきたかったのは、ほんとだよ",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「家では一軍だったんだ」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_prada.ink",
+    "knot": "milano_fondazione_prada_date_01",
+    "title": "金色のせいにする",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 37,
+    "id": "milano_fondazione_prada_date_01_004",
+    "text": "そう！　ご飯のときはさすがに脱ぐ、特別待遇でした",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「家では一軍だったんだ」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_prada.ink",
+    "knot": "milano_fondazione_prada_date_01",
+    "title": "金色のせいにする",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 45,
+    "id": "milano_fondazione_prada_date_01_005",
+    "text": "理由が言えたら買っていい、とかじゃないよね。単に好きだったの",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「その色のどこが好き？」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_prada.ink",
+    "knot": "milano_fondazione_prada_date_01",
+    "title": "金色のせいにする",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 48,
+    "id": "milano_fondazione_prada_date_01_006",
+    "text": "朝の台所が明るくなるの。わたしが通るだけで",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「その色のどこが好き？」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_prada.ink",
+    "knot": "milano_fondazione_prada_date_01",
+    "title": "金色のせいにする",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 56,
+    "id": "milano_fondazione_prada_date_01_007",
+    "text": "見せるってなるとまた着られなくなりそう。自分から出てくるまで待って",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「着てるところ、見てみたい」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_prada.ink",
+    "knot": "milano_fondazione_prada_date_01",
+    "title": "金色のせいにする",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 59,
+    "id": "milano_fondazione_prada_date_01_008",
+    "text": "帰ったら一度だけ。見たあとに「よく目立つね」は禁止ね",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「着てるところ、見てみたい」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_prada.ink",
+    "knot": "milano_fondazione_prada_date_01",
+    "title": "金色のせいにする",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 67,
+    "id": "milano_fondazione_prada_date_01_009",
+    "text": "ここ、昔の建物と新しく作った建物が並んでるんだって。金色の方は昔からあった建物なんだね",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "金色の外側の下には元の建物の形が残っている。彼女は壁と並んで、肩幅を比べるように立った。"
+    ],
+    "flags": [],
+    "file": "places/milano_prada.ink",
+    "knot": "milano_fondazione_prada_date_01",
+    "title": "金色のせいにする",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 68,
+    "id": "milano_fondazione_prada_date_01_010",
+    "text": "目立ちたい日と、見られたくない日って、同じ日に来るんだね",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "ヒロイン",
+      "ここ、昔の建物と新しく作った建物が並んでるんだって。金色の方は昔からあった建物なんだね"
+    ],
+    "flags": [],
+    "file": "places/milano_prada.ink",
+    "knot": "milano_fondazione_prada_date_01",
+    "title": "金色のせいにする",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 75,
+    "id": "milano_fondazione_prada_date_01_011",
+    "text": "今日は一人で立ってみる。写真はまだ撮らないでね",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「横に立って一緒に目立つ」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "ヒロイン",
+      "目立ちたい日と、見られたくない日って、同じ日に来るんだね"
+    ],
+    "flags": [],
+    "file": "places/milano_prada.ink",
+    "knot": "milano_fondazione_prada_date_01",
+    "title": "金色のせいにする",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 78,
+    "id": "milano_fondazione_prada_date_01_012",
+    "text": "来て。これで目立つ仕事を半分ずつ……いや、二倍になったかも",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「横に立って一緒に目立つ」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "目立ちたい日と、見られたくない日って、同じ日に来るんだね"
+    ],
+    "flags": [],
+    "file": "places/milano_prada.ink",
+    "knot": "milano_fondazione_prada_date_01",
+    "title": "金色のせいにする",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 87,
+    "id": "milano_fondazione_prada_date_01_013",
+    "text": "わたしが見せたいところも聞いてくれたら、もっといいな",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「見たいところだけ見るよ」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "ヒロイン",
+      "目立ちたい日と、見られたくない日って、同じ日に来るんだね"
+    ],
+    "flags": [],
+    "file": "places/milano_prada.ink",
+    "knot": "milano_fondazione_prada_date_01",
+    "title": "金色のせいにする",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 90,
+    "id": "milano_fondazione_prada_date_01_014",
+    "text": "それなら、まず袖。あのコート、袖口だけ違う黄色だったの",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「見たいところだけ見るよ」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "目立ちたい日と、見られたくない日って、同じ日に来るんだね"
+    ],
+    "flags": [],
+    "file": "places/milano_prada.ink",
+    "knot": "milano_fondazione_prada_date_01",
+    "title": "金色のせいにする",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 99,
+    "id": "milano_fondazione_prada_date_01_015",
+    "text": "夜に隠して着るのも、ちょっと悔しい。着るなら晴れた日がいい",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「僕なら夕方から着る」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "ヒロイン",
+      "目立ちたい日と、見られたくない日って、同じ日に来るんだね"
+    ],
+    "flags": [],
+    "file": "places/milano_prada.ink",
+    "knot": "milano_fondazione_prada_date_01",
+    "title": "金色のせいにする",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 102,
+    "id": "milano_fondazione_prada_date_01_016",
+    "text": "少しずつ夜になるから？　いい考え。わたしは夕方の一駅から始めようかな",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「僕なら夕方から着る」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "目立ちたい日と、見られたくない日って、同じ日に来るんだね"
+    ],
+    "flags": [],
+    "file": "places/milano_prada.ink",
+    "knot": "milano_fondazione_prada_date_01",
+    "title": "金色のせいにする",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 16,
+    "id": "milano_cafe_01_001",
+    "text": "湯気はすごく好き。飲むほうは……まだ舌が信用できません",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "ロースタリーの焙煎を見ていたら、彼女の小さいカップだけ先に届いた。鼻を近づけて、ちょっと困った顔をする。"
+    ],
+    "flags": [],
+    "file": "places/milano_roastery.ink",
+    "knot": "milano_cafe_01",
+    "title": "冷めてからが本番",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 20,
+    "id": "milano_cafe_01_002",
+    "text": "猫舌なのに、いちばんいい匂いのときに飲みたいんです。かなり不利な趣味",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "主人公",
+      "熱いの苦手だった？"
+    ],
+    "flags": [],
+    "file": "places/milano_roastery.ink",
+    "knot": "milano_cafe_01",
+    "title": "冷めてからが本番",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 21,
+    "id": "milano_cafe_01_003",
+    "text": "あの透明な管、焙煎する前の豆が通ってるんだって。追いかけているうちに冷めるかな",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "ヒロイン",
+      "猫舌なのに、いちばんいい匂いのときに飲みたいんです。かなり不利な趣味"
+    ],
+    "flags": [],
+    "file": "places/milano_roastery.ink",
+    "knot": "milano_cafe_01",
+    "title": "冷めてからが本番",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 35,
+    "id": "milano_cafe_01_004",
+    "text": "実況されたら、勢いで飲んでしまいそう。ちょっと待って",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「その一口目、実況しようか」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_roastery.ink",
+    "knot": "milano_cafe_01",
+    "title": "冷めてからが本番",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 39,
+    "id": "milano_cafe_01_005",
+    "text": "まだ試合前です。選手の舌から冷静な判断を引き出しています",
+    "emo": [
+      "からかう"
+    ],
+    "staging": [],
+    "context": [
+      "選択肢［「その一口目、実況しようか」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_roastery.ink",
+    "knot": "milano_cafe_01",
+    "title": "冷めてからが本番",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 47,
+    "id": "milano_cafe_01_006",
+    "text": "今席を離れると、ちょうどいい瞬間も逃しそう。ここで待ちたい",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「冷めるまで焙煎を見よう」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_roastery.ink",
+    "knot": "milano_cafe_01",
+    "title": "冷めてからが本番",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 50,
+    "id": "milano_cafe_01_007",
+    "text": "いいね。あそこで豆が返るたび、香りの向きが変わる気がする",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「冷めるまで焙煎を見よう」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_roastery.ink",
+    "knot": "milano_cafe_01",
+    "title": "冷めてからが本番",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 58,
+    "id": "milano_cafe_01_008",
+    "text": "好きかどうか、わたしもまだ分かんない。もう少し待ってから決めて",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「同じのを頼めばよかった」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_roastery.ink",
+    "knot": "milano_cafe_01",
+    "title": "冷めてからが本番",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 61,
+    "id": "milano_cafe_01_009",
+    "text": "ひと口ずつ、あとで交換しようよ。比べたい",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「同じのを頼めばよかった」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_roastery.ink",
+    "knot": "milano_cafe_01",
+    "title": "冷めてからが本番",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 69,
+    "id": "milano_cafe_01_010",
+    "text": "思ってたより酸っぱい。でも、嫌いっていうのとも違う。こういうとき、何て言う？",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "やっと飲めた彼女は目を丸くした。隣に置いた水を飲み、もう一度味を確かめる。"
+    ],
+    "flags": [],
+    "file": "places/milano_roastery.ink",
+    "knot": "milano_cafe_01",
+    "title": "冷めてからが本番",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 76,
+    "id": "milano_cafe_01_011",
+    "text": "うーん。もうひと口はわたしが決める。まだお水の番",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「もうひと口ほしい味」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "ヒロイン",
+      "思ってたより酸っぱい。でも、嫌いっていうのとも違う。こういうとき、何て言う？"
+    ],
+    "flags": [],
+    "file": "places/milano_roastery.ink",
+    "knot": "milano_cafe_01",
+    "title": "冷めてからが本番",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 79,
+    "id": "milano_cafe_01_012",
+    "text": "それ。美味しいかは保留なのに、カップはもう持ち上がってる",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「もうひと口ほしい味」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "思ってたより酸っぱい。でも、嫌いっていうのとも違う。こういうとき、何て言う？"
+    ],
+    "flags": [],
+    "file": "places/milano_roastery.ink",
+    "knot": "milano_cafe_01",
+    "title": "冷めてからが本番",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 88,
+    "id": "milano_cafe_01_013",
+    "text": "あとでだと忘れちゃう。わたしは今、変な顔のうちに言いたい",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「感想をあとで交換しよう」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "ヒロイン",
+      "思ってたより酸っぱい。でも、嫌いっていうのとも違う。こういうとき、何て言う？"
+    ],
+    "flags": [],
+    "file": "places/milano_roastery.ink",
+    "knot": "milano_cafe_01",
+    "title": "冷めてからが本番",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 91,
+    "id": "milano_cafe_01_014",
+    "text": "いい。先に言われると、その味を探しちゃうから",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「感想をあとで交換しよう」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "思ってたより酸っぱい。でも、嫌いっていうのとも違う。こういうとき、何て言う？"
+    ],
+    "flags": [],
+    "file": "places/milano_roastery.ink",
+    "knot": "milano_cafe_01",
+    "title": "冷めてからが本番",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 100,
+    "id": "milano_cafe_01_015",
+    "text": "顔を見られると味に集中できないよ。カップの方を見てて",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「その顔がもう感想だよ」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "ヒロイン",
+      "思ってたより酸っぱい。でも、嫌いっていうのとも違う。こういうとき、何て言う？"
+    ],
+    "flags": [],
+    "file": "places/milano_roastery.ink",
+    "knot": "milano_cafe_01",
+    "title": "冷めてからが本番",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 103,
+    "id": "milano_cafe_01_016",
+    "text": "そんなに出てた？　じゃあそっちが飲むときは絶対見る",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「その顔がもう感想だよ」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "思ってたより酸っぱい。でも、嫌いっていうのとも違う。こういうとき、何て言う？"
+    ],
+    "flags": [],
+    "file": "places/milano_roastery.ink",
+    "knot": "milano_cafe_01",
+    "title": "冷めてからが本番",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 125,
+    "id": "milano_starbucks_roastery_date_01_001",
+    "text": "今日は豆を買いません。買わない日のほうが、値段を見ずに好きなのを選べるから",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "豆を選ぶ人の手元を眺めながら、彼女が自分のポケットを両方裏返した。糸くずが一つ落ちた。"
+    ],
+    "flags": [],
+    "file": "places/milano_roastery.ink",
+    "knot": "milano_starbucks_roastery_date_01",
+    "title": "買わないおみやげ",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 129,
+    "id": "milano_starbucks_roastery_date_01_002",
+    "text": "待って。そこ、当ててもらう側も参加する仕組みにしたい",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "主人公",
+      "じゃあ、どれを僕に選ぶ？"
+    ],
+    "flags": [],
+    "file": "places/milano_roastery.ink",
+    "knot": "milano_starbucks_roastery_date_01",
+    "title": "買わないおみやげ",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 143,
+    "id": "milano_starbucks_roastery_date_01_003",
+    "text": "朝寝坊だけじゃ味が分かんないよ。好きな朝ごはんから聞いていい？",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「僕のヒントは朝寝坊」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_roastery.ink",
+    "knot": "milano_starbucks_roastery_date_01",
+    "title": "買わないおみやげ",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 146,
+    "id": "milano_starbucks_roastery_date_01_004",
+    "text": "じゃあ香りで起こす係を探そう。コーヒーに任せて、わたしは二度寝",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「僕のヒントは朝寝坊」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_roastery.ink",
+    "knot": "milano_starbucks_roastery_date_01",
+    "title": "買わないおみやげ",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 154,
+    "id": "milano_starbucks_roastery_date_01_005",
+    "text": "当てられる前に、自分で決めたいな。わたしの番を少し待って",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「先に、君の好みを当てる」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_roastery.ink",
+    "knot": "milano_starbucks_roastery_date_01",
+    "title": "買わないおみやげ",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 157,
+    "id": "milano_starbucks_roastery_date_01_006",
+    "text": "どうぞ。わたしの顔を見て答え直すのは一回まで",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「先に、君の好みを当てる」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_roastery.ink",
+    "knot": "milano_starbucks_roastery_date_01",
+    "title": "買わないおみやげ",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 165,
+    "id": "milano_starbucks_roastery_date_01_007",
+    "text": "理由までうまく言えるかな。今日は匂いだけで決めてもいい？",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「選んだ理由を交換しよう」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_roastery.ink",
+    "knot": "milano_starbucks_roastery_date_01",
+    "title": "買わないおみやげ",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 168,
+    "id": "milano_starbucks_roastery_date_01_008",
+    "text": "賛成。値札の代わりに理由がついてるおみやげだ",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「選んだ理由を交換しよう」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_roastery.ink",
+    "knot": "milano_starbucks_roastery_date_01",
+    "title": "買わないおみやげ",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 176,
+    "id": "milano_starbucks_roastery_date_01_009",
+    "text": "ここ、昔は郵便局だったんだって。香りも届けられたらよかったのに",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "焙煎の様子の見える場所で、彼女は甘い香りのほうへ少し寄った。"
+    ],
+    "flags": [],
+    "file": "places/milano_roastery.ink",
+    "knot": "milano_starbucks_roastery_date_01",
+    "title": "買わないおみやげ",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 177,
+    "id": "milano_starbucks_roastery_date_01_010",
+    "text": "実は、わたしに選んでほしかったのは豆？　それとも、考えてる時間のほう？",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "ヒロイン",
+      "ここ、昔は郵便局だったんだって。香りも届けられたらよかったのに"
+    ],
+    "flags": [],
+    "file": "places/milano_roastery.ink",
+    "knot": "milano_starbucks_roastery_date_01",
+    "title": "買わないおみやげ",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 184,
+    "id": "milano_starbucks_roastery_date_01_011",
+    "text": "そっか。わたしは本当に、気に入る味を見つけたかったよ",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「ばれた。後のほう」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "ヒロイン",
+      "実は、わたしに選んでほしかったのは豆？　それとも、考えてる時間のほう？"
+    ],
+    "flags": [],
+    "file": "places/milano_roastery.ink",
+    "knot": "milano_starbucks_roastery_date_01",
+    "title": "買わないおみやげ",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 187,
+    "id": "milano_starbucks_roastery_date_01_012",
+    "text": "わたしも。ちゃんと考えたから、今日は空のポケットで大成功",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「ばれた。後のほう」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "実は、わたしに選んでほしかったのは豆？　それとも、考えてる時間のほう？"
+    ],
+    "flags": [],
+    "file": "places/milano_roastery.ink",
+    "knot": "milano_starbucks_roastery_date_01",
+    "title": "買わないおみやげ",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 196,
+    "id": "milano_starbucks_roastery_date_01_013",
+    "text": "それは洗濯で落とそう。今はちゃんと選んでるんだから",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「糸くずに似合う味」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "ヒロイン",
+      "実は、わたしに選んでほしかったのは豆？　それとも、考えてる時間のほう？"
+    ],
+    "flags": [],
+    "file": "places/milano_roastery.ink",
+    "knot": "milano_starbucks_roastery_date_01",
+    "title": "買わないおみやげ",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 199,
+    "id": "milano_starbucks_roastery_date_01_014",
+    "text": "いちばん長く旅してるやつだ。持ち主より先におみやげ決まったね",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「糸くずに似合う味」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "実は、わたしに選んでほしかったのは豆？　それとも、考えてる時間のほう？"
+    ],
+    "flags": [],
+    "file": "places/milano_roastery.ink",
+    "knot": "milano_starbucks_roastery_date_01",
+    "title": "買わないおみやげ",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 208,
+    "id": "milano_starbucks_roastery_date_01_015",
+    "text": "秘密ばっかりは寂しい。ひとことでも聞かせて",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「今日だけ答えは持ち帰る」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "ヒロイン",
+      "実は、わたしに選んでほしかったのは豆？　それとも、考えてる時間のほう？"
+    ],
+    "flags": [],
+    "file": "places/milano_roastery.ink",
+    "knot": "milano_starbucks_roastery_date_01",
+    "title": "買わないおみやげ",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 211,
+    "id": "milano_starbucks_roastery_date_01_016",
+    "text": "じゃあ宿題。次に聞いたとき、ちゃんと自分の言葉でね",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「今日だけ答えは持ち帰る」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "実は、わたしに選んでほしかったのは豆？　それとも、考えてる時間のほう？"
+    ],
+    "flags": [],
+    "file": "places/milano_roastery.ink",
+    "knot": "milano_starbucks_roastery_date_01",
+    "title": "買わないおみやげ",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 16,
+    "id": "milano_san_satiro_date_01_001",
+    "text": "わたし、先に気づいちゃったかも。答えを言うのと、びっくりする顔を見るの、いま迷ってます",
+    "emo": [
+      "からかう"
+    ],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "サン・サティロ教会。祭壇の奥を見た彼女が「あれ」と言い、すぐ自分の口を押さえた。"
+    ],
+    "flags": [],
+    "file": "places/milano_satiro.ink",
+    "knot": "milano_san_satiro_date_01",
+    "title": "一歩ぶんの秘密",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 30,
+    "id": "milano_san_satiro_date_01_002",
+    "text": "演技しなくていいよ。ほんとに驚くところが見たいんだから",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「顔なら見せてあげる」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_satiro.ink",
+    "knot": "milano_san_satiro_date_01",
+    "title": "一歩ぶんの秘密",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 33,
+    "id": "milano_san_satiro_date_01_003",
+    "text": "まだ何も見てないのにその顔は早い。こっち、一歩だけ来て",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「顔なら見せてあげる」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_satiro.ink",
+    "knot": "milano_san_satiro_date_01",
+    "title": "一歩ぶんの秘密",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 41,
+    "id": "milano_san_satiro_date_01_004",
+    "text": "言うと一瞬で終わっちゃう。わたしに五秒だけ我慢させて",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「気づいた人の声で聞きたい」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_satiro.ink",
+    "knot": "milano_san_satiro_date_01",
+    "title": "一歩ぶんの秘密",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 44,
+    "id": "milano_san_satiro_date_01_005",
+    "text": "えへへ。奥行きがあるように見えて、横に寄ると景色が薄くなるの",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「気づいた人の声で聞きたい」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_satiro.ink",
+    "knot": "milano_san_satiro_date_01",
+    "title": "一歩ぶんの秘密",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 52,
+    "id": "milano_san_satiro_date_01_006",
+    "text": "うーん、案内しすぎたらわたしが答えちゃう。好きに歩いてみて",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「どこに立てばいい？」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_satiro.ink",
+    "knot": "milano_san_satiro_date_01",
+    "title": "一歩ぶんの秘密",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 55,
+    "id": "milano_san_satiro_date_01_007",
+    "text": "ここ。靴一足ぶんだけ横へ。あっ、今の眉、ちゃんと見たよ",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「どこに立てばいい？」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "―",
+      "条件で変わる（この前の分かれ道のどれを通ったかによる）"
+    ],
+    "flags": [],
+    "file": "places/milano_satiro.ink",
+    "knot": "milano_san_satiro_date_01",
+    "title": "一歩ぶんの秘密",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 63,
+    "id": "milano_san_satiro_date_01_008",
+    "text": "奥に見える天井、漆喰で作られた見せかけなんだって。正面からだと気づかなかった",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "地の文",
+      "背後の道に限られた奥行きを、遠近法が補っている。二人は互いのいた場所を入れ替わった。"
+    ],
+    "flags": [],
+    "file": "places/milano_satiro.ink",
+    "knot": "milano_san_satiro_date_01",
+    "title": "一歩ぶんの秘密",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 64,
+    "id": "milano_san_satiro_date_01_009",
+    "text": "秘密を知る前に戻れたら、今度は何を見る？",
+    "emo": [],
+    "staging": [],
+    "context": [],
+    "prev": [
+      "ヒロイン",
+      "奥に見える天井、漆喰で作られた見せかけなんだって。正面からだと気づかなかった"
+    ],
+    "flags": [],
+    "file": "places/milano_satiro.ink",
+    "knot": "milano_san_satiro_date_01",
+    "title": "一歩ぶんの秘密",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 71,
+    "id": "milano_san_satiro_date_01_010",
+    "text": "今日はちゃんと建物も見て。わたし、一緒に見たくて誘ったの",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「最初に君が口を押さえたところ」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "ヒロイン",
+      "秘密を知る前に戻れたら、今度は何を見る？"
+    ],
+    "flags": [],
+    "file": "places/milano_satiro.ink",
+    "knot": "milano_san_satiro_date_01",
+    "title": "一歩ぶんの秘密",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 74,
+    "id": "milano_san_satiro_date_01_011",
+    "text": "そこ見てたの？　教会よりわたしが分かりやすかったの、ちょっと悔しい",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「最初に君が口を押さえたところ」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "秘密を知る前に戻れたら、今度は何を見る？"
+    ],
+    "flags": [],
+    "file": "places/milano_satiro.ink",
+    "knot": "milano_san_satiro_date_01",
+    "title": "一歩ぶんの秘密",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 83,
+    "id": "milano_san_satiro_date_01_012",
+    "text": "一度知った後の違和感も楽しいよ。そこは残しておきたい",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「正面から、もう一度だまされる」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "ヒロイン",
+      "秘密を知る前に戻れたら、今度は何を見る？"
+    ],
+    "flags": [],
+    "file": "places/milano_satiro.ink",
+    "knot": "milano_san_satiro_date_01",
+    "title": "一歩ぶんの秘密",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 86,
+    "id": "milano_san_satiro_date_01_013",
+    "text": "ついてく。二度目もだませたら、向こうの圧勝だね",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「正面から、もう一度だまされる」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "秘密を知る前に戻れたら、今度は何を見る？"
+    ],
+    "flags": [],
+    "file": "places/milano_satiro.ink",
+    "knot": "milano_san_satiro_date_01",
+    "title": "一歩ぶんの秘密",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 95,
+    "id": "milano_san_satiro_date_01_014",
+    "text": "次は隣にいてほしいな。今の顔、わたしももう一回見たい",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「別々に見てから話したい」］のあと",
+      "噛み合いが悪いとき（少し距離のある言い方）"
+    ],
+    "prev": [
+      "ヒロイン",
+      "秘密を知る前に戻れたら、今度は何を見る？"
+    ],
+    "flags": [],
+    "file": "places/milano_satiro.ink",
+    "knot": "milano_san_satiro_date_01",
+    "title": "一歩ぶんの秘密",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  },
+  {
+    "line": 98,
+    "id": "milano_san_satiro_date_01_015",
+    "text": "それ、やってみよう。わたしが先に答えそうになったら指一本ね",
+    "emo": [],
+    "staging": [],
+    "context": [
+      "選択肢［「別々に見てから話したい」］のあと",
+      "それ以外"
+    ],
+    "prev": [
+      "ヒロイン",
+      "秘密を知る前に戻れたら、今度は何を見る？"
+    ],
+    "flags": [],
+    "file": "places/milano_satiro.ink",
+    "knot": "milano_san_satiro_date_01",
+    "title": "一歩ぶんの秘密",
+    "speaker": "heroine",
+    "voice": "heroine",
+    "speakerJa": "ヒロイン"
+  }
+]
