@@ -8,7 +8,7 @@ import { validateContent } from "../../../scripts/content-validation";
 import { cityTransitPath, inspectJourneyTransit } from "../../../scripts/journey-transit";
 import { getCityContent } from "../../../src/content";
 import { getJourney } from "../../../src/content/journeys";
-import { completedCity } from "../../../src/dev/scenario-builders";
+import { completedCity, withEpilogueRead } from "../../../src/dev/scenario-builders";
 import { departToNextCity } from "../../../src/domain/city-travel";
 import { createGame, validateGameState, type GameState } from "../../../src/domain/game";
 import { applyPlayerAction, listPlayerActions, playerActionChange } from "../../../src/domain/player-action";
@@ -86,7 +86,8 @@ describe("Golden Triangle in-city transport: walk, auto-rickshaw, metro", () => 
     for (const rideCounts of [{ taxi: 1 }, { rail: 1 }, { bus: 1 }])
       expect(() => validateGameState({ ...cleared, travel: { ...cleared.travel, rideCounts } }), JSON.stringify(rideCounts))
         .toThrow("乗り物に乗った回数の記録が一致しません。");
-    const counted = validateGameState({ ...cleared, travel: { ...cleared.travel, rideCounts: { auto_rickshaw: 2, metro: 1 } } });
+    const read = withEpilogueRead(cleared);
+    const counted = validateGameState({ ...read, travel: { ...read.travel, rideCounts: { auto_rickshaw: 2, metro: 1 } } });
     const departing = departToNextCity(counted, counted.revision);
     expect(departing.occasion).toMatchObject({ kind: "depart", cityId: "delhi" });
     const agra = playToNextCity(departing);

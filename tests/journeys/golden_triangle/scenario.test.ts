@@ -17,12 +17,12 @@ import { correctAnswer, playBattleToResult, wrongAnswer } from "../../../src/dev
 
 /**
  * The result screen's way out, as the screen offers it: a sightseeing result offers only 「街歩きへ」;
- * a city finale's result offers only 「エピローグへ進む」, since the Golden Triangle moves on after
- * the epilogue (manifest cityTransition after_epilogue).
+ * a city finale's result offers 「エピローグへ進む」 beside it (the Golden Triangle is left by choice, manifest
+ * cityTransition manual), and the player here goes on to the epilogue.
  */
 function closeBattleResult(result: GameState): GameState {
   const finale = getActiveBattleContent(result.activeBattle!).battle.scope === "city_finale";
-  expect(getBattleResultExits(result)).toEqual({ epilogue: finale, leave: !finale });
+  expect(getBattleResultExits(result)).toEqual({ epilogue: finale, leave: true });
   if (!finale) return leaveBattleResult(result, result.revision);
   const epilogue = applyPlayerAction(result, playerActionChange({ kind: "battle_epilogue" }, () => 0));
   expect(epilogue.activeBattle).toBeNull();
@@ -43,13 +43,15 @@ function playScenes(initial: GameState, going: (state: GameState) => boolean, sa
 }
 
 /**
- * Leave a cleared city whose epilogue was read, as the journey does by itself (advanceCompletedJourneyCity), playing
- * its departure's scenes (GT-4: Delhi's at the station, in the city they leave) the same way. Returns the state after
- * the move and the last state in the city: the departure's last scene, or `before` itself when the departure has no
- * scenes (never the state after the move).
+ * Leave a cleared city whose epilogue was read with 「…へ出発」 (the Golden Triangle is left by choice; the last city offers
+ * none and stays), playing its departure's scenes (GT-4: Delhi's at the station, in the city they leave) the same way.
+ * Returns the state after the move and the last state in the city: the departure's last scene, or `before` itself when the
+ * departure has no scenes (never the state after the move).
  */
 function leaveCity(before: GameState, save: Save) {
-  let state = save(advanceCompletedJourneyCity(before, before.revision));
+  expect(advanceCompletedJourneyCity(before, before.revision), "the journey never moves on by itself").toBe(before);
+  const depart = listPlayerActions(before).find((action) => action.kind === "depart");
+  let state = depart ? save(applyPlayerAction(before, playerActionChange(depart, () => 0), () => 0)) : before;
   let leaving = before;
   for (let steps = 0; state.currentCityId === before.currentCityId && state.occasion?.kind === "depart"; steps++) {
     expect(steps).toBeLessThan(200);
@@ -160,7 +162,7 @@ describe("authored Golden Triangle journey", () => {
       const finale = episodes.find((episode) => episode.cityId === cityId && episode.kind === "city_finale")!;
       // A spent budget must not be reset to the initial grant at the next city.
       state = validateGameState({ ...state, travelBudget: state.travelBudget - 111 });
-      // The finale's result opens the city's epilogue (its only way out); the journey stays in the city.
+      // The finale's result opens the city's epilogue (the player goes on to it); the journey stays in the city.
       state = playBattle(startEpisode(state, finale.id), false);
       expect(state.completedCityIds).toContain(cityId);
       expect(state.battleRecords.find((record) => record.battleId === finale.battleId)?.bestScore).toBe(0);
@@ -177,9 +179,10 @@ describe("authored Golden Triangle journey", () => {
       state = departed.state;
       expect(state.viewedEpilogueCityIds).toContain(cityId);
       expect(state.currentCityId).toBe(journey.cities[cityIndex + 1]?.id ?? cityId);
-      // Only Delhi's departure has scenes (GT-4: at the station); played in Delhi, they may spend and change the relationship.
+      // Delhi's departure has scenes (GT-4: at the station; played in Delhi, they may spend and change the relationship),
+      // Agra's its last night (narration only); Jaipur, the last city, has no departure.
       const departureScenes = cityId === "delhi";
-      expect(departed.leaving.occasion?.kind === "depart").toBe(departureScenes);
+      expect(departed.leaving.occasion?.kind === "depart").toBe(cityId !== "jaipur");
       const fields = ["playerName", "heroineName", "travelBudget", "affection", "trust", "spark", "romanceStage", "confessionStatus", "memories", "completedEpisodeIds", "completedCityIds", "battleRecords", "playedDateIds"] as const;
       // The move itself keeps all of them (the last city does not move: its state is the one it left with); since the clear,
       // only the departure's scenes may change the money and the relationship.

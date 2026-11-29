@@ -312,6 +312,11 @@ export function readEpilogue(initial: GameState): GameState {
   return validateGameState(settleScenes(state, 0));
 }
 
+/** The cleared current city with its epilogue read (opened and read to its end now, unless already read): ready to depart. */
+export function withEpilogueRead(state: GameState): GameState {
+  return state.viewedEpilogueCityIds.includes(state.currentCityId) ? state : readEpilogue(openEpilogueScene(state));
+}
+
 /** A new game as the title screen starts it: the journey's first city with its arrival read. */
 export function newJourney(journeyId: string, names?: Names): GameState {
   const created = names ? createGame(names[0], names[1], { journeyId }) : createGame(undefined, undefined, { journeyId });
@@ -319,12 +324,11 @@ export function newJourney(journeyId: string, names?: Names): GameState {
 }
 
 /**
- * Leave a cleared city the way its journey does: a journey that moves on after
- * the epilogue reads it first; otherwise the player departs from the map.
+ * Leave a cleared city the way the game does: its epilogue read first (a city is left only after it, in either way of moving on),
+ * then the departure.
  */
 export function departFromClearedCity(state: GameState): GameState {
-  const read = getJourneyForCity(state.currentCityId)?.cityTransition === "after_epilogue"
-    ? readEpilogue(openEpilogueScene(state)) : state;
+  const read = withEpilogueRead(state);
   const departed = advanceOccasion(departToNextCity(read, read.revision), () => 0);
   if (departed === read) throw new Error(`${state.currentCityId} から次の都市へ出発できませんでした。`);
   return settleArrival(settleScenes(departed, 0));

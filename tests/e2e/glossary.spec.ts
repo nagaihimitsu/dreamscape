@@ -62,11 +62,9 @@ test("旅の図鑑: a term's card shows under the window with its first line and
   await expect(tab).toHaveAccessibleName("旅の図鑑：三時パン");
   await ops.settled(page);
 
-  // ≡メニュー and its 「ノート」 carry the dot of something new; the note opens on 旅の図鑑 (the page with something new),
+  // The header's 「ノート」 carries the dot of something new; the note opens on 旅の図鑑 (the page with something new),
   // which shows the term with 「NEW」 and 1 / 1.
-  await expect(ops.settingsButton(page)).toHaveAccessibleName(/旅の図鑑に新しい項目あり/u);
-  const panel = await ops.openMenu(page);
-  await expect(panel.getByRole("button", { name: /^ノート\s*、旅の図鑑に新しい項目あり$/u })).toBeVisible();
+  await expect(page.getByTestId("hud-note")).toHaveAccessibleName(/^ノート\s*、旅の図鑑に新しい項目あり$/u);
   await ops.menuItem(page, "ノート");
   const book = page.getByRole("dialog", { name: "ノート" });
   await expect(book).toBeVisible();

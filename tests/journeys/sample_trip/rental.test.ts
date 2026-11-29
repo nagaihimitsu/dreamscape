@@ -12,7 +12,7 @@ import { DAY_END } from "../../../src/domain/travel";
 import { getTravelDestinations } from "../../../src/domain/travel-destinations";
 import { beginTravelEvent, getTravelEventAvailability, getTravelHomeRoutes, getTravelSleepOptions, sleepAtHotel } from "../../../src/domain/travel-game";
 import { minimumHomeFare } from "../../../src/domain/travel-routes";
-import { completedCity } from "../../../src/dev/scenario-builders";
+import { completedCity, withEpilogueRead } from "../../../src/dev/scenario-builders";
 import { loadGame, saveGame, type StorageLike } from "../../../src/persistence";
 import { zodIssues } from "../../fixtures/zod-issues";
 
@@ -156,7 +156,7 @@ describe("rental transport (sample journey)", () => {
   it("returns every rental when the party leaves for the next city", () => {
     // No journey has both a rental and a next city yet, so the rental is planted in a cleared Delhi:
     // such a save would not load (nothing is rented out there), but departing must still return it.
-    const cleared = completedCity("delhi");
+    const cleared = withEpilogueRead(completedCity("delhi"));
     const before = { ...cleared, travel: { ...cleared.travel, rentedModeIds: [BIKE] } };
     expect(() => validateGameState(before)).toThrow("借りた乗り物の記録が一致しません。");
     // Delhi's departure has its own scenes (GT-4): they play in Delhi with the first actions, then the party leaves.

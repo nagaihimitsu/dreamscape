@@ -12,7 +12,7 @@ import { screenFor } from "../../../src/domain/screen";
 import { clueRecordAllowed } from "../../../src/domain/tourism";
 import { beginTravelEvent } from "../../../src/domain/travel-game";
 import { cityStart, openBattleScene, playBattleToResult } from "../../../src/dev/scenario-builders";
-import { ClueNotebook } from "../../../src/features/tourism/ClueNotebook";
+import { ClueBookPage } from "../../../src/features/tourism/ClueNotebook";
 import { clueRecordedNotice } from "../../../src/features/tourism/clue-source";
 
 // A clue heard in conversation (2026-11-18) on the sample journey (fictional): a choice's # clue: and a head's # on_done: clue
@@ -139,8 +139,8 @@ describe("a clue heard in conversation", () => {
 });
 
 describe("the clue book for a clue heard in conversation", () => {
-  const book = (props: Partial<Parameters<typeof ClueNotebook>[0]>) =>
-    renderToStaticMarkup(createElement(ClueNotebook, { discoveredIds: [RAIN], onClose: () => {}, ...props }));
+  const book = (props: Partial<Parameters<typeof ClueBookPage>[0]>) =>
+    renderToStaticMarkup(createElement(ClueBookPage, { discoveredIds: [RAIN], onClose: () => {}, ...props }));
   const reasoning = { caseClueIds: [RAIN, "smp_obs_mihon_market_timer", "smp_obs_mihon_market_rows"], claimText: "", questionEn: "Which one?",
     selectedIds: [], maxSelections: 1 as const, selectionEnabled: true, canToggle: () => true, onSelect: () => {} };
   const provenance = (markup: string) => [...markup.matchAll(/class="case-provenance">([^<]*)</gu)].map((match) => match[1]);

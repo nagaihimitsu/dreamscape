@@ -292,5 +292,5 @@ INCLUDE modules.ink
 }
 # speaker: narrator
 # photo: gt_album_a145 # photo_caption: 半分に割った最後の一切れ
-ペーターの最後の一切れを半分に割って、彼女は片方をこちらへ差し出した。新婚ではない二人の、アーグラ最後の夜だった。
+ペーターの最後の一切れを半分に割って、彼女は片方をこちらへ差し出した。
 -> END

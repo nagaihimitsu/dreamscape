@@ -5,7 +5,8 @@ import { getCityContent } from "../../content";
 import { formatMoneyForCity } from "../../content/currency";
 import { transportLabel } from "../../content/transport";
 import type { GameState } from "../../domain/game";
-import { getDirection } from "../../domain/travel";
+import type { TravelPlace } from "../../content/travel-schemas";
+import { getDirection, type Direction } from "../../domain/travel";
 import type { EventChoice, RouteChoice, SleepOption, TravelWaitOption } from "../../domain/travel-destinations";
 import { getTravelEventDefinition, type TravelMode } from "../../domain/travel-game";
 import { compareRouteTime } from "../../domain/travel-routes";
@@ -90,9 +91,23 @@ export function PlaceCard({ game, entry, api, plan, onPlan, scope = "page", map 
     {map && <div className="place-card-map">
       <PlaceInsetMap here={here} there={place} name={name} glyph={dateOnly ? PLACE_MARK.date : PLACE_MARK.main} visited={visitedPlaceIds(game)} />
       {/* The direction as a small pill over the map's corner (2026-11-20 user decision: the header already names the current place). */}
-      {here && <p className="place-card-direction">{isCurrent ? "現在地" : `現在地から${getDirection(here, place)}`}</p>}
+      {here && <DirectionPill here={here} place={place} isCurrent={isCurrent} />}
     </div>}
   </section>;
+}
+
+/**
+ * The inset map frames both marks with north up, so a mark in the top-left corner is the place to the north-west
+ * of the other: the destination to the north-west or the west (its name above its disc), or the current place
+ * when the destination is to the south-east. Then the pill takes the top-right corner instead of covering it.
+ */
+const PILL_RIGHT: ReadonlySet<Direction> = new Set<Direction>(["北西", "西", "南東"]);
+
+function DirectionPill({ here, place, isCurrent }: { here: TravelPlace; place: TravelPlace; isCurrent: boolean }) {
+  const direction = isCurrent ? null : getDirection(here, place);
+  return <p className={`place-card-direction${direction && PILL_RIGHT.has(direction) ? " is-right" : ""}`}>
+    {direction ? `現在地から${direction}` : "現在地"}
+  </p>;
 }
 
 /** What the ways of an event need from its card. */

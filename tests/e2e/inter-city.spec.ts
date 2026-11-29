@@ -4,14 +4,13 @@ type TravelFile = { events: { placeId: string; category: string }[] };
 const mainPlaces = (cityId: string) =>
   generated<TravelFile>(`travel/${cityId}.json`).events.filter((event) => event.category === "main").map((event) => event.placeId);
 
-// Chosen from the generated catalog (never a fixed journey): the first available
-// journey with two cities that moves on by itself after a city's epilogue.
-const journey = journeyCatalog().journeys.find((item) =>
-  item.status === "available" && item.cities.length >= 2 && item.cityTransition === "after_epilogue");
+// Chosen from the generated catalog (never a fixed journey): the first available journey with two cities. A city is
+// left only after its epilogue: by itself (cityTransition after_epilogue) or with 「…へ出発」 and its confirmation.
+const journey = journeyCatalog().journeys.find((item) => item.status === "available" && item.cities.length >= 2);
 
 // docs/07 「旅行の変更」 and AGENTS.md 「都市間の出発時…思い出・関係値・イベント履歴を維持する」.
 test("finishing a journey's first city reads its ending and moves the journey to the next city's map", { tag: tier.gate }, async ({ page }) => {
-  expect(journey, "an available journey with two cities that moves on after the epilogue").toBeDefined();
+  expect(journey, "an available journey with two cities").toBeDefined();
   const { id: journeyId, cities: [from, to] } = journey!;
   const source = savedGame(journeyId);
   test.setTimeout(120_000);
@@ -29,8 +28,14 @@ test("finishing a journey's first city reads its ending and moves the journey to
   expect(finale.completedCityIds).toEqual([from.id]);
   await ops.toEpilogue(page);
 
-  // The ending is followed automatically by the departure (a city's departure scenes play in it and may spend money,
-  // as Delhi's station does) and the next city's arrival and its own map. The move itself keeps every value.
+  // A journey left by choice: the ending read, back in the city, 「…へ出発」 and its confirmation.
+  if (journey!.cityTransition !== "after_epilogue") {
+    await playUntil(page, (state) => state.viewedEpilogueCityIds.includes(from.id) && !state.occasion && !state.activeEpilogue, { source });
+    await page.getByRole("button", { name: `${to.nameJa}へ出発` }).click();
+    await page.getByRole("button", { name: "出発する" }).click();
+  }
+  // The departure (a city's departure scenes play in it and may spend money, as Delhi's station does), then the next
+  // city's arrival and its own map. The move itself keeps every value.
   let leaving = finale;
   const arrived = await playUntil(page, (state) => {
     if (state.currentCityId === from.id) leaving = state;

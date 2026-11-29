@@ -89,6 +89,8 @@ function play(initial: GameState, done: (state: GameState) => boolean, prefer: r
 }
 
 const noScene = (state: GameState) => !state.occasion && !state.activeEncounter && !state.activeDate && !state.activeEpilogue && !state.activeBattle && !state.activeTourism;
+/** A cleared city's epilogue read to its end, back in free time, then 「…へ出発」 (a city is left only after its epilogue). */
+const readEpilogueAndDepart = (cleared: GameState) => act(play(act(cleared, { kind: "read_epilogue" }), noScene).state, { kind: "depart" });
 const atMinute = (state: GameState, minute: number) => validateGameState({ ...state, travel: { ...state.travel, minute } });
 
 /** A date started where the party is (its own moment has no scenes here), played to its end. */
@@ -123,7 +125,7 @@ const shown = (played: Played, text: string) => played.lines.some((line) => line
 const delhiStart = () => finishEpisode(newJourney("golden_triangle"), "gt_delhi_main_red_fort");
 
 describe("Golden Triangle inserted scenes (GT-4)", () => {
-  it("places the 18 scenes at their moments, with their sources, flags, items and backgrounds", () => {
+  it("places the 19 scenes at their moments, with their sources, flags, items and backgrounds", () => {
     const own = scenes.filter((scene) => /^places\/gt_(delhi|agra|jaipur)_inserts$/u.test(scene.story.storyId));
     const table = Object.fromEntries(own.map((scene) => [scene.id, [scene.kind, scene.at, scene.priority, scene.sources ?? "listed"]]));
     expect(table).toEqual({
@@ -138,6 +140,7 @@ describe("Golden Triangle inserted scenes (GT-4)", () => {
       gt_delhi_depart_scam_quiz: ["battle", [{ depart: "delhi" }], -2, "listed"],
       gt_delhi_depart_station: ["talk", [{ depart: "delhi" }], -1, "listed"],
       gt_agra_arrive_reel: ["talk", [{ arrive: "agra" }], 1, "none"],
+      gt_agra_depart_last_night: ["talk", [{ depart: "agra" }], -1, "none"],
       gt_jaipur_hotel_mehndi_night: ["talk", [{ hotel: "jaipur_hotel_hub" }], -1, "listed"],
       gt_jaipur_hotel_mehndi_morning: ["talk", [{ hotel: "jaipur_hotel_hub" }], 1, "listed"],
       gt_jaipur_hotel_radish_night: ["talk", [{ hotel: "jaipur_hotel_hub" }], -2, "none"],
@@ -244,7 +247,7 @@ describe("Golden Triangle inserted scenes (GT-4)", () => {
     const homework = rest(baoli.state, 20 * 60, ["write_the_metro"]);
     expect(ids(homework)).toEqual(["gt_delhi_hotel_homework"]);
     const cleared = clearCity(homework.state);
-    const epilogue = act(cleared, { kind: "read_epilogue" });
+    const epilogue = readEpilogueAndDepart(cleared);
     const before = epilogue.travelBudget;
     // No clue from Dubey and spark below the office scene's threshold: taken in, the deposit paid (path 3).
     const agra = play(epilogue, (state) => state.currentCityId === "agra" && noScene(state), ["open_the_app", "pay_deposit", "hand_water"]);
@@ -261,7 +264,7 @@ describe("Golden Triangle inserted scenes (GT-4)", () => {
 
     // Without the date and the homework, doubting at once, and spark at the office scene's threshold: she sees through
     // it by the handwriting (path 2). No money, no Roohi news, no reel.
-    const plain = act(withRelationship(clearCity(delhiStart()), { affection: 0, trust: 0, spark: 6 }), { kind: "read_epilogue" });
+    const plain = readEpilogueAndDepart(withRelationship(clearCity(delhiStart()), { affection: 0, trust: 0, spark: 6 }));
     const left = play(plain, (state) => state.currentCityId === "agra" && noScene(state), ["check_the_board", "ask_the_caller", "half_and_half"]);
     expect(ids(left)).toEqual(["gt_delhi_depart_scam", "gt_delhi_depart_scam_office", "gt_delhi_depart_station"]);
     expect(left.state.travelBudget).toBe(plain.travelBudget);

@@ -28,8 +28,6 @@ import { SceneTint, WeatherLayer } from "../components/SceneAtmosphere";
 import { ItemShowLayer } from "../components/ItemShow";
 import { ItemOutLayer, itemOutCard } from "../components/ItemOut";
 import { DIALOGUE_WINDOW_ATTRIBUTE, shakeScene, shakeWindow } from "../components/DialogueText";
-import { SceneNotebookTool } from "../components/SceneHeading";
-import { NotebookCueContext } from "../components/notebook-cue";
 import { JourneyHud } from "../app/JourneyHud";
 import { useItemShowLeave } from "../app/useItemShowLeave";
 import { ALBUM_PHOTO_NOTICE_MS, AlbumPhotoNotice, FIRST_ALBUM_PHOTO_NOTICE_MS, type AlbumPhotoNoticeState } from "../features/journey/AlbumPhotoNotice";
@@ -500,21 +498,19 @@ function EffectsStage({ reduce, systemReduced, onReduce, onRide }: {
 
     <div className={`effects-room-screen${reduce ? " reduce-motion" : ""}`} data-breath={breathStill ? "still" : undefined}>
       {game && <JourneyHud game={game} place={place} view="all" replaced={replaced} seenItemIds={seenItems}
-        onItemsSeen={(ids) => setSeenItems((seen) => new Set([...seen, ...ids]))} noteNew={englishNew ? ["旅のことば"] : []}
+        onItemsSeen={(ids) => setSeenItems((seen) => new Set([...seen, ...ids]))} noteNew={[...(englishNew ? ["旅のことば"] : []), ...(clue.unseen ? ["手がかり帳"] : [])]}
+        noteGleam={clue.gleam} noteClues
         holdNotices={!!photoNotice || !!itemShow || !!itemLeave || !!itemOut || !!outLeave} itemFlight={itemLeave} itemOutFlight={outLeave}
         onSaveLoad={() => {
           playSe("save");
           setSaveMark((count) => count + 1);
           setStatus("セーブの印と音だけを出しました（何も保存していません）。");
         }}
-        saveMark={saveMark} onRecords={notShown("旅の記録")} onNote={notShown("ノート")}
-        onSettings={notShown("ゲームの設定")} />}
-      {game && <NotebookCueContext.Provider value={clue}>
-        <SceneNotebookTool onClick={() => {
+        saveMark={saveMark} onRecords={notShown("旅の記録")} onNote={() => {
           setClue((last) => ({ ...last, unseen: false }));
-          setStatus("手がかり帳は、見本では開きません（点は消えました）。");
-        }} />
-      </NotebookCueContext.Provider>}
+          setStatus("ノート（手がかり帳）は、見本では開きません（点は消えました）。");
+        }}
+        onSettings={notShown("ゲームの設定")} />}
       <div className="effects-room-stage-area">
         <div className="vn-scene effects-room-stage">
           <div className="vn-background">

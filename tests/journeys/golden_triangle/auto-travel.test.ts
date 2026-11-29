@@ -30,9 +30,11 @@ function fixtureStart(cityId: "test_delhi" | "test_jaipur"): GameState {
     travel: { ...base.travel, currentPlaceId: hotel, hotelPlaceId: hotel } });
 }
 
-describe("automatic India city transition with development-only content", () => {
+// The automatic move after the epilogue (cityTransition after_epilogue; the Uzbekistan journey's), on the Golden Triangle's
+// three-city chain copied with it (the Golden Triangle itself is left by choice since 2026-11-29).
+describe("automatic city transition after the epilogue on the three-city chain, with development-only content", () => {
   let cleanup: () => void;
-  beforeEach(() => { cleanup = installTestGoldenTriangle(); });
+  beforeEach(() => { cleanup = installTestGoldenTriangle({ cityTransition: "after_epilogue" }); });
   afterEach(() => cleanup());
 
   it("reads the epilogue before changing maps, preserving the journey and saving only once", () => {

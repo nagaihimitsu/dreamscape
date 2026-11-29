@@ -114,7 +114,7 @@
 /* Row 2: what is pressed, side by side at the row's right end (user decision
    2026-11-11): 「ノート」, 「旅の記録」 (2026-11-28 user decision: 🗒️ and 📱 left of
    the held items) and 「セーブ・ロード」 (2026-11-29), 「服」, the held items, then the screen's own tool (free time's
-   「地図」, a guide's or a battle's 「手がかり帳」), then ≡メニュー. On other screens the
+   「地図」; 手がかり帳 is a page of 「ノート」 since 2026-11-29), then ≡メニュー (画面の出典 and ゲームの設定 only). On other screens the
    tool's place is empty and takes no room. Each is a white mark; its word is its name
    (visually hidden since 2026-11-25: the header as blended as it can be). */
 .hud-actions { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: flex-end; gap: var(--ds-space-1); }
@@ -163,16 +163,14 @@
 .hud-actions :is(.hud-tool, .held-item-button, .hud-outfits-button)[aria-expanded="true"] .icon { color: var(--ds-hairline); }
 
 /* Over a story scene that waits for no choice (hud-view.ts, user decision
-   2026-11-11) the header shows only the place and time, 「ノート」, 「旅の記録」,
-   「セーブ・ロード」 and ≡メニュー (2026-11-29 user decision). The budget, the held
-   items and the screen's tool (手がかり帳) keep their room,
-   so neither the header nor the scene under it moves when they show at a
-   choice; hidden, they are neither seen, pressed, focused nor read. */
-.journey-hud[data-view="talk"] :is(.hud-wallet, .held-items, .hud-outfits, .hud-screen-tool > *) { visibility: hidden; }
+   2026-11-11) the row of keys is the same as in free time (2026-11-29 user decision:
+   one header for the talk and the walk, the held items and 「服」 too); only the
+   budget keeps its room, so neither the header nor the scene under it moves when it
+   shows at a choice; hidden, it is neither seen nor read. */
+.journey-hud[data-view="talk"] .hud-wallet { visibility: hidden; }
 /* In such a talk the header steps back further (2026-11-25 user decision, after comparing the talk with a romance game
    on an iPhone): the place and time show as the talk begins (and when its place changes: the plate's key), then fade
-   away after five seconds, keeping their room (still read by screen readers); 「ノート」, 「旅の記録」, 「セーブ・ロード」
-   and ≡メニュー stay, round marks without their words, as every key (its name for screen readers and voice control). At a choice ("all") the whole header shows
+   away after five seconds, keeping their room (still read by screen readers); the keys stay, round marks without their words, as every key (its name for screen readers and voice control). At a choice ("all") the whole header shows
    again; back in the talk, the place and time show again for a while. */
 .journey-hud[data-view="talk"] .hud-plate { animation: hud-plate-away var(--notice-long) linear forwards; }
 @keyframes hud-plate-away {
@@ -203,7 +201,11 @@
   right: var(--ds-space-2);
   display: grid;
   gap: var(--ds-space-1);
-  width: 180px; /* 「セーブ・ロード」 on one line beside its icon at 15 px */
+  /* As wide as its longest item (「セーブ・ロード」 on one line beside its icon), at least 180 px; never past the
+     screen's edge (then, as with large text, an item wraps). A fixed 180 px broke 「セーブ・ロード」 at 320 px. */
+  width: max-content;
+  min-width: 180px;
+  max-width: calc(100vw - var(--ds-space-2) * 2);
   max-height: calc(100dvh - var(--hud-h, 96px) - var(--ds-space-2));
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -240,8 +242,6 @@
   text-align: left;
 }
 .hud-menu-panel .icon { width: var(--ds-icon); height: var(--ds-icon); color: var(--ds-ink); }
-/* Between ≡メニュー's groups (2026-11-19): a thin rule across, never a thick left line. */
-.hud-menu-rule { width: 100%; margin: var(--ds-space-1) 0; border: 0; border-top: var(--ds-edge-thin) solid var(--ds-line); }
 /* ≡メニュー's panel comes down out of the header (2026-11-27 user decision: 「スーッと上から」): it slides down a
    little as a blind unrolls over it from its top edge, and its items follow one after another. Only the opening
    moves; it closes at once (styles.css, Motion). The press on an item is never held back. The menus that open
@@ -296,8 +296,8 @@
 }
 
 /* The two-tone focus ring (§2.1): seen on the dark, on the glass and over photos. */
-.journey-hud button:focus-visible,
-.journey-hud summary:focus-visible {
+.journey-hud button:focus-visible:not([data-quiet-focus]),
+.journey-hud summary:focus-visible:not([data-quiet-focus]) {
   outline: var(--ds-edge-thick) solid var(--ds-focus);
   outline-offset: 0;
   box-shadow: var(--ds-focus-halo);

@@ -34,10 +34,8 @@ test("autosaved progress, a battle question, the English note and the text speed
   expect(progress.completedEpisodeIds).toEqual(["milano_duomo_episode"]);
 
   // The English records (their own save; 英語ノート is not shown for now, 2026-11-20) are kept, and the text speed (the
-  // presentation settings) is kept as chosen. 英語ノート has no place in ≡メニュー (Milan has no other page of 「ノート」).
-  const menu = await ops.openMenu(page);
-  await expect(menu.getByRole("button", { name: /ノート/u })).toHaveCount(0);
-  await ops.settingsButton(page).click();
+  // presentation settings) is kept as chosen. 英語ノート has no 「ノート」 in the header (Milan has no other page of it).
+  await expect(page.getByTestId("hud-note")).toHaveCount(0);
   await ops.setTextSpeed(page, 45);
   const kept = await allStorage(page);
   expect(kept[learningKey()]).toBeDefined();
@@ -67,6 +65,9 @@ test("autosaved progress, a battle question, the English note and the text speed
   await ops.closeDialog(settings);
   const afterReload = await allStorage(page);
   expect(afterReload[presentationKey]).toBe(kept[presentationKey]);
+  // The recap covers the screen under the header (2026-11-29 user decision): a tap on it ends it.
+  await recap.click();
+  await expect(recap).toHaveCount(0);
 
   // Reloading in the middle of a date returns to the same line (docs/07 acceptance 5, 6).
   await ops.goTo(page, "p_novecento");
@@ -163,26 +164,24 @@ test("a manual save keeps the saved position and settings when unsaved changes a
   await page.clock.install();
   await ops.startJourney(page);
 
-  // セーブ・ロード (one item since 2026-11-19)・旅の記録・画面の出典 (in free time)・ゲームの設定 live in the (Milan has no page
-  // of ノート: no words of the country, no terms, and 英語ノート is not shown for now)
-  // header's ≡メニュー (UI redesign §3.1, U2/U24/U28; named 「設定」 until 2026-11-14), a disclosure: by keyboard it opens on
-  // セーブ・ロード, the arrows move between its items (past the rules between its groups), Esc closes it back on ≡メニュー,
-  // and leaving it with Tab closes it.
+  // 画面の出典 (in free time) and ゲームの設定 live in the header's ≡メニュー (UI redesign §3.1, U2/U24/U28; named 「設定」
+  // until 2026-11-14; セーブ・ロード and 旅の記録 are the header's own marks since 2026-11-29), a disclosure: by keyboard it
+  // opens on 画面の出典, the arrows move between its items, Esc closes it back on ≡メニュー, and leaving it with Tab closes it.
   const gear = ops.settingsButton(page);
   const panel = page.getByTestId("hud-menu-panel");
   const item = (name: string) => panel.getByRole("button", { name, exact: true });
   await gear.focus();
   await page.keyboard.press("Enter");
-  await expect(panel.getByRole("button")).toHaveText(["セーブ・ロード", "旅の記録", "画面の出典", "ゲームの設定"]);
-  await expect(item("セーブ・ロード")).toBeFocused();
+  await expect(panel.getByRole("button")).toHaveText(["画面の出典", "ゲームの設定"]);
+  await expect(item("画面の出典")).toBeFocused();
   await page.keyboard.press("ArrowDown");
-  await expect(item("旅の記録")).toBeFocused();
+  await expect(item("ゲームの設定")).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(panel).toBeHidden();
   await expect(gear).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(item("セーブ・ロード")).toBeFocused();
-  for (let step = 0; step < 4; step++) await page.keyboard.press("Tab");
+  await expect(item("画面の出典")).toBeFocused();
+  for (let step = 0; step < 2; step++) await page.keyboard.press("Tab");
   await expect(panel).toBeHidden();
   // ゲームの設定 opens the settings dialog on its title bar's 「× 閉じる」 (2026-11-14), and gives the focus back to
   // ≡メニュー when it closes.
@@ -201,7 +200,7 @@ test("a manual save keeps the saved position and settings when unsaved changes a
   await expect(saveLoad.getByText(/^自動保存：(?:たった今|オン)$/u)).toBeVisible();
   await ops.closeDialog(saveLoad);
   await ops.openMenu(page);
-  await expect(item("セーブ・ロード")).toBeFocused();
+  await expect(item("画面の出典")).toBeFocused();
   await ops.tapAt(page, await ops.centerOf(await ops.destination(page, "p_duomo")));
   await expect(panel).toBeHidden();
   await expect(gear).toBeFocused();
@@ -244,12 +243,14 @@ test("a manual save keeps the saved position and settings when unsaved changes a
   await ops.goTo(page, "p_duomo");
   await expect(page.getByTestId("tourism-guide")).toBeVisible();
   expect(await readSave(page)).toEqual(initial);
-  // A quick double tap on ≡メニュー → 「セーブ・ロード」 over the guide (AGENTS.md 選択肢の誤タップ防止): the dialog opens
+  // A quick double tap on the header's 「セーブ・ロード」 over the guide (AGENTS.md 選択肢の誤タップ防止): the dialog opens
   // under the finger and takes no press for a moment, so the second tap saves nothing; then 「セーブ」 of the slot played
   // saves the scene, the dialog closes and the guide's line stays where it was. The page's clock is held, so the second
   // tap comes within that moment however slow the machine.
   const guideLine = await page.getByTestId("dialogue-text").textContent();
-  const savePoint = await ops.centerOf((await ops.openMenu(page)).getByRole("button", { name: "セーブ・ロード", exact: true }));
+  // (Once the header shows over the guide: its title card hides it at first.)
+  await page.getByTestId("hud-save-load").click({ trial: true });
+  const savePoint = await ops.centerOf(page.getByTestId("hud-save-load"));
   await ops.holdClock(page);
   await page.touchscreen.tap(savePoint.x, savePoint.y);
   const saveDialog = page.getByRole("dialog", { name: "セーブ・ロード" });
@@ -297,13 +298,13 @@ test("a manual save keeps the saved position and settings when unsaved changes a
   await expect(reopened.getByLabel("自動保存する")).not.toBeChecked();
   await ops.closeDialog(reopened);
 
-  // ロード asks too: やめる keeps the scene and gives the focus back to ≡メニュー, and loading brings
-  // the manual save's scene back (its word shows under the header for a moment).
+  // ロード asks too: やめる keeps the scene and gives the focus back to the header's 「セーブ・ロード」 it was opened from, and
+  // loading brings the manual save's scene back (its word shows under the header for a moment).
   await ops.readGuide(page);
   const asked = await ops.askToLoad(page);
   await asked.dialog.getByRole("button", { name: "やめる", exact: true }).click();
   await expect(asked.dialog).toBeHidden();
-  await expect(gear).toBeFocused();
+  await expect(page.getByTestId("hud-save-load")).toBeFocused();
   await expect(page.getByTestId("tourism-guide")).toHaveCount(0);
   const loading = await ops.askToLoad(page);
   await loading.loadButton.click();
