@@ -1,18 +1,30 @@
-import { defineConfig, devices } from "@playwright/test";
+import { existsSync } from "node:fs";
+import { chromium, defineConfig, devices } from "@playwright/test";
 
 // GitHub Actions sets CI. There a leftover test.only fails the run, failures
 // are annotated on the run and kept as an HTML report, and a failing
 // test is never retried, so an unstable test shows up instead of passing.
 const ci = !!process.env.CI;
 
+/** The Chromium the cloud work environment (Claude Code on the web) puts in, for another Playwright version. */
+const cloudChromium = "/opt/pw-browsers/chromium";
+
 /**
  * The Chromium executable to launch instead of the one this Playwright version
- * installs (DREAMSCAPE_CHROMIUM, an absolute path), for a machine whose installed
- * browsers belong to another Playwright version, e.g.
- * `DREAMSCAPE_CHROMIUM=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell npx playwright test`.
- * Unset (CI), Playwright's own browser. Every Chromium config spreads it into its devices.
+ * installs, for a machine whose installed browsers belong to another Playwright version:
+ * DREAMSCAPE_CHROMIUM (an absolute path) when set, e.g.
+ * `DREAMSCAPE_CHROMIUM=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell npx playwright test`;
+ * else, off CI, the cloud work environment's Chromium when this version's own is not installed
+ * (there no test started without it). Otherwise (CI) Playwright's own browser.
+ * Every Chromium config spreads it into its devices.
  */
-export const chromiumLaunch = process.env.DREAMSCAPE_CHROMIUM ? { launchOptions: { executablePath: process.env.DREAMSCAPE_CHROMIUM } } : {};
+function chromiumExecutable(): string | undefined {
+  if (process.env.DREAMSCAPE_CHROMIUM) return process.env.DREAMSCAPE_CHROMIUM;
+  if (ci) return undefined;
+  return !existsSync(chromium.executablePath()) && existsSync(cloudChromium) ? cloudChromium : undefined;
+}
+const chromiumPath = chromiumExecutable();
+export const chromiumLaunch = chromiumPath ? { launchOptions: { executablePath: chromiumPath } } : {};
 
 /** The phone every tier emulates. Lines show at once and decorative motion is
  * short (prefers-reduced-motion); a test that checks the typewriter turns it off. */

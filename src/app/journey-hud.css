@@ -201,7 +201,11 @@
   right: var(--ds-space-2);
   display: grid;
   gap: var(--ds-space-1);
-  width: 180px; /* 「セーブ・ロード」 on one line beside its icon at 15 px */
+  /* As wide as its longest item (「セーブ・ロード」 on one line beside its icon), at least 180 px; never past the
+     screen's edge (then, as with large text, an item wraps). A fixed 180 px broke 「セーブ・ロード」 at 320 px. */
+  width: max-content;
+  min-width: 180px;
+  max-width: calc(100vw - var(--ds-space-2) * 2);
   max-height: calc(100dvh - var(--hud-h, 96px) - var(--ds-space-2));
   overflow-y: auto;
   overscroll-behavior: contain;
