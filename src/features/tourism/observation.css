@@ -280,3 +280,67 @@
 /* Cannot be pressed now: the disabled press (styles.css; 2026-11-27 user request: one UI). */
 .observation-marker-toggle:disabled { opacity: 1; border-color: transparent; background: var(--ds-disabled-bg); color: var(--ds-disabled-ink); box-shadow: none; text-shadow: none; }
 .observation-replay:disabled { opacity: 1; border-color: transparent; background: var(--ds-disabled-bg); color: var(--ds-disabled-ink); box-shadow: none; text-shadow: none; }
+
+/* More than one photo to look at (2026-11-30, a landmark's observationImageAssetIds): ‹ › at the photo's sides, as the SNS's
+   cards turn (sns.css .sns-turn; none at either end), and a dot per photo at its foot on a smoke pill (the place's pill's
+   ground). A finger's swipe across the whole photo turns it too; the photo turned to comes in from the side it was pulled
+   from, as 旅の記録's photos (travel-log.css; none with less motion). */
+.observation-turn {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: var(--ds-press);
+  height: var(--ds-press);
+  min-height: var(--ds-press);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  touch-action: manipulation;
+}
+.observation-turn.is-prev { left: 0; }
+.observation-turn.is-next { right: 0; }
+.observation-turn[hidden] { display: none; }
+.observation-turn > span[aria-hidden] {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--ds-light);
+  color: var(--ds-ink);
+  font-size: var(--ds-text-heading);
+  line-height: 1;
+  box-shadow: var(--ds-shadow-small);
+}
+.observation-dots {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: var(--ds-space-2);
+  translate: -50% 0;
+  display: flex;
+  gap: var(--ds-space-1);
+  padding: var(--ds-space-1) var(--ds-space-2);
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-smoke);
+  pointer-events: none;
+}
+.observation-dot {
+  width: var(--ds-size-1);
+  height: var(--ds-size-1);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ds-on-dark) 50%, transparent);
+}
+.observation-dot.is-on { background: var(--ds-on-dark); }
+.observation-image[data-turn="next"] { animation: observation-photo-in-next var(--motion-fast) var(--ease-out); }
+.observation-image[data-turn="prev"] { animation: observation-photo-in-prev var(--motion-fast) var(--ease-out); }
+@keyframes observation-photo-in-next { from { translate: 56px 0; opacity: 0; } }
+@keyframes observation-photo-in-prev { from { translate: -56px 0; opacity: 0; } }
+.reduce-motion .observation-image { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .observation-image { animation: none; }
+}

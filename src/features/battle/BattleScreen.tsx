@@ -303,6 +303,8 @@ export function BattleScreen({
   // Keep the same registered location photograph across dialogue, questions
   // and results. A city-wide finale has no landmark: its story's background.
   const landmarkAsset = tourismAssets.find((asset) => asset.id === landmark?.imageAssetId);
+  // An answer's reveal: the landmark's photo, or another of its observation photos the question names.
+  const revealPhoto = (assetId: string | undefined) => assetId ? tourismAssets.find((asset) => asset.id === assetId) : landmarkAsset;
   // The city whose outfit the heroine wears here (her portrait and her face by the quiz card).
   const heroineCityId = battle.cityId ?? landmark?.cityId;
   const storyId = battle.storyId;
@@ -600,11 +602,12 @@ export function BattleScreen({
               )}
               {/* The explanation as the narration (2026-11-28 user decision: no one's words, so she is no teacher). */}
               <p className="quiz-explanation">{answer.correct ? question.correctExplanationJa : question.incorrectExplanationJa}</p>
-              {/* The reveal on the landmark photo, only where the question has a region (revealRegion). */}
-              {question.revealRegion && landmarkAsset && (
+              {/* The reveal on the landmark photo, only where the question has a region (revealRegion); on another of its
+                  observation photos where the question names one (revealImageAssetId, 2026-11-30). */}
+              {question.revealRegion && revealPhoto(question.revealImageAssetId) && (
                 <LandmarkReveal
                   key={question.id}
-                  asset={landmarkAsset}
+                  asset={revealPhoto(question.revealImageAssetId)!}
                   region={question.revealRegion}
                   captionJa={question.revealCaptionJa}
                 />

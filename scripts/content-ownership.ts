@@ -112,10 +112,11 @@ const ENTRY_REFERENCES: Partial<Record<MergedKind, Record<string, (entry: Entry,
   "romance/progression.json": { memoryCallbacks: (entry) => fields(entry, "memory", ["memoryId"]) },
   "tourism/catalog.json": {
     landmarks: (entry) => [
-      ...fields(entry, "city", ["cityId"]), ...fields(entry, "asset", ["imageAssetId"]), ...fields(entry, "story", ["guideStoryId"]),
-      ...fields(entry, "battle", ["battleId"]), ...fields(entry, "clue", ["clueIds"]),
+      ...fields(entry, "city", ["cityId"]), ...fields(entry, "asset", ["imageAssetId", "observationImageAssetIds"]),
+      ...fields(entry, "story", ["guideStoryId"]), ...fields(entry, "battle", ["battleId"]), ...fields(entry, "clue", ["clueIds"]),
     ],
-    clues: (entry) => [...fields(entry, "landmark", ["landmarkId"]), ...fields(entry, "question", ["relatedQuestionIds"])],
+    clues: (entry) => [...fields(entry, "landmark", ["landmarkId"]), ...fields(entry, "asset", ["imageAssetId"]),
+      ...fields(entry, "question", ["relatedQuestionIds"])],
   },
 };
 
