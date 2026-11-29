@@ -255,9 +255,4 @@ export function clothPlanFairness(plan: ClothPlan, windows: CueTapWindows): stri
   return problems;
 }
 
-export const CLOTH_PLAN = clothPlan(CLOTH_TUNING);
 export const clothFlapRules = clothFlapRulesFor(CLOTH_TUNING);
-/** When taps start to count (she starts down), the gold step's beat (she stands on it around it), and when a play without a tap ends. */
-export const CLOTH_START_MS = CLOTH_PLAN.script.start;
-export const CLOTH_NICHE_MS = CLOTH_PLAN.script.moment;
-export const CLOTH_END_MS = CLOTH_PLAN.script.end;

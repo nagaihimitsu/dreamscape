@@ -46,7 +46,7 @@ export function QuizChoices({ question, optionsJa, learning, reader, japaneseOnl
   disabled: boolean;
   /** The option answered, from the answer's press (it stays pressed while a right answer is held still). */
   chosenId?: string;
-  /** The chosen option's gold pulse. */
+  /** The chosen option's glow. */
   glowing: boolean;
   /** Its mark pops (an answer given in this screen, not a restored one). */
   popping: boolean;

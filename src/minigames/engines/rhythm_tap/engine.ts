@@ -339,16 +339,6 @@ export function rhythmTapBeats({ firstMs, count, intervalMs, endIntervalMs = int
   return beats.map((beat) => Math.round(beat));
 }
 
-/** Beats that go on from the last of `beats`, these gaps apart (a change of tempo, a peak). */
-export function rhythmTapThen(beats: readonly number[], gaps: readonly number[]): number[] {
-  const out = [...beats];
-  for (const gap of gaps) out.push(out[out.length - 1] + gap);
-  return out;
-}
-
-/** A tempo's beat interval in milliseconds. */
-export const rhythmTapInterval = (bpm: number): number => Math.round(60000 / bpm);
-
 /** A phrase of a written beat map: each character of `steps` lasts `stepMs` (spaces and `|` are bar lines: no time). */
 export interface RhythmTapPhrase { stepMs: number; steps: string }
 /** A written step: its character and its moment. */

@@ -3,7 +3,7 @@ import { SE_VOLUME } from "../../audio/se-rules";
 import type { CueTapFieldProps, CueTapSkin } from "../engines/cue_tap/EnginePlay";
 import { useMiniGameKit } from "../host/kit";
 import {
-  CRICKET_TUNING, CRICKET_WARMUP, CRICKET_WARMUP_PLAN, cricketAtBouncer, cricketCounts, cricketIsWarmup, cricketOntoPlank, cricketPlan, cricketPlanner,
+  CRICKET_TUNING, CRICKET_WARMUP, cricketAtBouncer, cricketCounts, cricketIsWarmup, cricketOntoPlank, cricketPlanner,
   cricketRulesFor, cricketTravel, type CricketOutcome, type CricketParams, type CricketPlan, type CricketTuning,
 } from "./rules";
 import "./skin.css";
@@ -391,21 +391,3 @@ export function cricketSkinFor(tuning: CricketTuning): CueTapSkin<CricketParams,
 export const cricketSkin = cricketSkinFor(CRICKET_TUNING);
 
 /** For the tests: where the bouncer and the real ball are, her run-up's phase, when a swing meets the ball (the story's tuning). */
-const STORY_PLANS = { quick: cricketPlan(CRICKET_TUNING, "quick"), slower: cricketPlan(CRICKET_TUNING, "slower") };
-export const CRICKET_FIELD_POINTS = {
-  plans: STORY_PLANS,
-  bouncerBall: (ms: number, ball: "quick" | "slower" = "quick") => bouncerBall(ms, STORY_PLANS[ball]),
-  bowledBall: (ms: number, ball: "quick" | "slower" = "quick") => bowledBall(ms, STORY_PLANS[ball], CRICKET_TUNING.cleanLateMs),
-  phaseAt: (ms: number) => phaseAt(ms, STORY_PLANS.quick, CRICKET_TUNING),
-  meetsAt: (tapMs: number) => meetsAt(tapMs, STORY_PLANS.quick),
-  /** Practice's warm-up: its one ball (never a bouncer), her run-up's phase, when a swing meets the ball, her face at the end. */
-  warmup: {
-    plan: CRICKET_WARMUP_PLAN,
-    bouncerBall: (ms: number) => bouncerBall(ms, CRICKET_WARMUP_PLAN),
-    bowledBall: (ms: number) => bowledBall(ms, CRICKET_WARMUP_PLAN, CRICKET_WARMUP_PLAN.tuning.cleanLateMs),
-    phaseAt: (ms: number) => phaseAt(ms, CRICKET_WARMUP_PLAN, CRICKET_WARMUP),
-    meetsAt: (tapMs: number) => meetsAt(tapMs, CRICKET_WARMUP_PLAN),
-    face: WARMUP_FACE,
-  },
-  HAND, BOUNCE, BAT, OVER, DEAD_CALL_JA, SORRY_LINE_JA,
-} as const;

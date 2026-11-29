@@ -103,5 +103,3 @@ export function pitchStats(samples: ArrayLike<number>): PitchStats | undefined {
   };
 }
 
-/** How many semitones apart two pitches are (positive when `high` is higher). */
-export const semitonesBetween = (high: number, low: number) => round(12 * Math.log2(high / low), 1);

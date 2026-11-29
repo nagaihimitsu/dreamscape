@@ -63,7 +63,3 @@ export function relationshipChangeLines(change: RelationshipChange): string[][] 
   return [values, [`反応：${result}${chance}`]];
 }
 
-/** The display's lines as text (a line's parts joined by 「　」, as the display shows them). */
-export function describeRelationshipChange(change: RelationshipChange): string[] {
-  return relationshipChangeLines(change).map((parts) => parts.join(RELATIONSHIP_PART_GAP));
-}

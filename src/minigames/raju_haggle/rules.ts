@@ -90,8 +90,6 @@ export function rajuStepTuning(tuning: RajuTuning): StepPickTuning {
   };
 }
 export const RAJU_TUNING: StepPickTuning = rajuStepTuning(RAJU_HAGGLE_TUNING);
-/** His pride at the start: the stares that may bounce off him before he gives up. */
-export const RAJU_PRIDE = RAJU_TUNING.moods!.patience;
 /** He asks once more this long before doing nothing ends the haggle. */
 export const RAJU_NUDGE_BEFORE_MS = 4000;
 

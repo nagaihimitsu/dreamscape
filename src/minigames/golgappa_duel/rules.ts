@@ -275,8 +275,6 @@ export function golgappaRulesFor(duel: GolgappaGame, practice: GolgappaGame): Mi
 
 /** The story's duel. */
 export const GOLGAPPA_GAME = golgappaGame();
-export const GOLGAPPA_TUNING = GOLGAPPA_GAME.tuning;
-export const GOLGAPPA_HER_HAND_MS = GOLGAPPA_GAME.handMs;
 /** The practice before it. */
 export const GOLGAPPA_WARMUP_GAME = golgappaWarmup();
 export const golgappaRules = golgappaRulesFor(GOLGAPPA_GAME, GOLGAPPA_WARMUP_GAME);

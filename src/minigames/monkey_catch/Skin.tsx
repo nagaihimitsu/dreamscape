@@ -538,24 +538,4 @@ export function monkeyCatchSkinFor(tuning: MonkeyTuning): CueTapSkin<MonkeyCatch
 export const monkeyCatchSkin = monkeyCatchSkinFor(MONKEY_TUNING);
 
 /** For the tests: where the thing and the shells are, the ring, the monkey's grip (the story's tuning). */
-const STORY_PLAN = monkeyPlan(MONKEY_TUNING);
-const STORY_COURSE = storyCourse(STORY_PLAN, MONKEY_TUNING);
-export const MONKEY_FIELD_POINTS = {
-  plan: STORY_PLAN,
-  untouched: (ms: number) => untouched(ms, STORY_PLAN, MONKEY_TUNING),
-  thingAt: (ms: number, tapMs: number | null, outcome: MonkeyCatchOutcome | null) => thingAt(ms, tapMs, outcome, STORY_COURSE),
-  shellAt: (index: number, ms: number, tapMs: number | null) => shellAt(index, ms, tapMs, STORY_PLAN, MONKEY_TUNING),
-  ringAt: (ms: number) => ringAt(ms, STORY_PLAN, MONKEY_TUNING),
-  gripAt: (ms: number) => gripAt(ms, STORY_PLAN, MONKEY_TUNING),
-  impactOf: (outcome: MonkeyCatchOutcome, tapMs: number | null) => impactOf(outcome, tapMs, STORY_COURSE),
-  ledge: ledgeOf(STORY_PLAN, MONKEY_TUNING),
-  HELD, HANDS, THROUGH_DEPTH, SHELL_LINE_JA,
-} as const;
 
-/** For the tests: practice's plain drop as the field draws it (where the thing is, the ring, the monkey's hand). */
-export const MONKEY_WARMUP_FIELD_POINTS = {
-  untouched: (ms: number) => WARMUP_COURSE.untouched(ms),
-  thingAt: (ms: number, tapMs: number | null, outcome: MonkeyCatchOutcome | null) => thingAt(ms, tapMs, outcome, WARMUP_COURSE),
-  ringAt: (ms: number) => WARMUP_COURSE.ringAt(ms),
-  gripAt: (ms: number) => WARMUP_COURSE.gripAt(ms),
-} as const;

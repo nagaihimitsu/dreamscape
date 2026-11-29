@@ -42,7 +42,6 @@ export const occasionTripSchema = z.object({
 export type OccasionTrip = z.infer<typeof occasionTripSchema>;
 
 export const OCCASION_KINDS = ["visit", "battle", "date", "hotel", "epilogue", "depart", "arrive", "tour", "shop"] as const;
-export type OccasionKind = (typeof OCCASION_KINDS)[number];
 
 /** The tour step an occasion runs (tour stages 2b, 3): its `# at: tour <tour> <step>` scenes run around it. */
 export const occasionTourSchema = z.object({ id: stableContentId, step: stableContentId }).strict();

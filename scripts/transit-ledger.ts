@@ -19,7 +19,6 @@ type TourismSource = z.infer<typeof tourismSourceSchema>;
 // the ledger against the routes (transport-validation.ts); `inconclusive`
 // builds but is not ready for release (journey:transit, city:bundle apply).
 
-
 /**
  * available: a route of this mode exists. not_suitable: the service exists
  * there but the game does not use it (e.g. walking is short). not_applicable:
@@ -40,7 +39,6 @@ export const transitLedgerSchema = z.object({
   sourceRefs: z.record(id, tourismSourceSchema), decisions: z.array(decisionSchema),
 }).strict();
 export type TransitLedger = z.infer<typeof transitLedgerSchema>;
-export type TransitDecision = TransitLedger["decisions"][number];
 /** A decision with its sources written out (city bundles edit this form). */
 const editableDecisionSchema = z.object({ ...decisionFields, cityId: id, sources: z.array(tourismSourceSchema).min(1) }).strict();
 

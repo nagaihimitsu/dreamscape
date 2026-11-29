@@ -27,8 +27,6 @@ export interface MehndiParams {
 /** The places on her palm, in the field's order (and Tab's): each a spot of the search. */
 export const MEHNDI_SPOTS = ["index", "pinky", "peacock", "thumb", "vine", "wrist"] as const;
 export type MehndiSpot = (typeof MEHNDI_SPOTS)[number];
-export const MEHNDI_TARGETS: readonly MehndiTarget[] = ["thumb", "peacock", "vine"];
-export const MEHNDI_TEXTS: readonly MehndiText[] = ["player", "illegible", "farhana"];
 /** The hidden name's numbers (E1; Debug's room may change them for its next play). */
 export type MehndiTuning = {
   /**
@@ -75,7 +73,6 @@ export const mehndiSetupFor = (_tuning: MehndiTuning) => (params: MehndiParams):
   idleMs: null,
   idleEnds: "play",
 });
-export const mehndiSetup = mehndiSetupFor(MEHNDI_TUNING);
 
 export const mehndiGameFor = (tuning: MehndiTuning): SearchGame<MehndiParams, MehndiOutcome> => ({
   setup: mehndiSetupFor(tuning),
@@ -102,6 +99,5 @@ export const mehndiGameFor = (tuning: MehndiTuning): SearchGame<MehndiParams, Me
     }
   },
 });
-export const mehndiGame = mehndiGameFor(MEHNDI_TUNING);
 export const mehndiRulesFor = (tuning: MehndiTuning) => searchRules(mehndiGameFor(tuning));
 export const mehndiRules = mehndiRulesFor(MEHNDI_TUNING);

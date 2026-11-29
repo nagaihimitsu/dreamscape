@@ -62,8 +62,6 @@ const paths = {
 
 export type IconName = keyof typeof paths;
 
-export const iconNames = Object.keys(paths) as IconName[];
-
 /** A decorative line icon in the current text colour; pair it with a visible word. */
 export function Icon({ name, className }: { name: IconName; className?: string }) {
   return (

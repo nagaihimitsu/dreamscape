@@ -314,10 +314,6 @@ export function nextTourismEncounter(state: GameState, nextRoll: () => number = 
   return id ? startTourismEncounter(state, id, state.revision, nextRoll) : state;
 }
 
-/** An inserted scene of the occasion can start now (its entry rules; no scene is running). */
-export function momentSceneEligible(state: GameState, id: string): boolean {
-  return momentSceneAvailability(state, id).available;
-}
 /** Why an inserted scene can or cannot start now (Debug's candidate table reads the reason). */
 export function momentSceneAvailability(state: GameState, id: string): Availability {
   const event = findEncounter(id);

@@ -74,8 +74,8 @@ const leastContrast = (fill: string, ink: string) =>
   Math.min(...["#000000", "#ffffff"].map((behind) => contrast(mix(fill, behind, 1 - BAND_FILL_SHARE), ink)));
 
 /**
- * A band's colours as shown: the name's ink is white or the window's navy, whichever reads better on the fill, and the
- * fill is darkened (under white) or lightened (under navy) only as far as the name needs to keep 4.5:1 over anything
+ * A band's colours as shown: the name's ink is white or the darkest grey, whichever reads better on the fill, and the
+ * fill is darkened (under white) or lightened (under the grey) only as far as the name needs to keep 4.5:1 over anything
  * behind the see-through band. The edge as written.
  */
 export function bandColours({ fill, edge }: NameBandColours): Required<Omit<NameBand, "x">> {

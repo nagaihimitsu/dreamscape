@@ -123,7 +123,7 @@ export function Modal({
 }
 
 /**
- * The shared frame's title bar (UI redesign stage 2.3): the dialog's heading on a parchment
+ * The shared frame's title bar (UI redesign stage 2.3): the dialog's heading on a glass
  * band at the top. A dialog for viewing passes `onClose` and gets the 44-px 「× 閉じる」 there,
  * and has no other close (2026-11-14 user decision); a confirmation passes none and keeps its
  * two answers at its foot (ModalAnswers). `subline`: a line that stays in the band under the

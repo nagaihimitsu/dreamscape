@@ -9,9 +9,6 @@
 // page's. The size is worked out from the font's own advances (measured from the file), so the name fits its room and is
 // never pressed wider than it is.
 
-/** The writing's font family (skin.css declares it and names it, with the fallback after it). */
-export const WRITING_FONT = "Fasol SP Demo";
-
 /**
  * Fasol SP Demo's advance of each letter and the space, in em (its hmtx, 1000 units to the em). One case: a capital has
  * its small letter's glyph.

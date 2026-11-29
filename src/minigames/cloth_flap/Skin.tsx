@@ -526,9 +526,3 @@ export const clothFlapSkin = clothFlapSkinFor(CLOTH_TUNING);
  * For the tests: where a foot is on a step, her walk with the story's tuning (the plan, where she is, when she stops), and
  * practice's walk (`warmup`).
  */
-const STORY_WALK = clothWalk(clothPlan(CLOTH_TUNING), CLOTH_TUNING.bobMs);
-export const CLOTH_FIELD_POINTS = {
-  footOn, NICHE, ...STORY_WALK, pigeonAlong, footstepLevel, clothWalk, LAST_STEP, WAIT_LINE_JA,
-  reactionOf: (outcome: ClothFlapOutcome, tapMs: number | null) => reactionOf(outcome, tapMs, STORY_WALK),
-  warmup: WARMUP_WALK,
-} as const;

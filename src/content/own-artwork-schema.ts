@@ -44,5 +44,4 @@ export const ownArtworkCatalogSchema = z
   })
   .strict();
 
-export type OwnArtworkGroup = z.infer<typeof ownArtworkGroupSchema>;
 export type OwnArtworkCatalog = z.infer<typeof ownArtworkCatalogSchema>;
