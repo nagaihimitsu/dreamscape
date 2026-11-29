@@ -36,6 +36,7 @@ INCLUDE modules.ink
 # speaker: eg_edmund
 ハサン。村で聞いたら、谷の古い話なら彼だと言われた。ところが、呪いのこととなると、このとおり
 # speaker: eg_edmund
+# term: eg_term_howard_carter
 先週が、あの穴の日だった。カーターが、ろうそくで墓をのぞいた日だよ
 # speaker: eg_edmund
 # em: 呪い
@@ -106,6 +107,7 @@ INCLUDE modules.ink
 彼女は掲示の前で、名前を指で一つずつたどった。上から下まで。もう一度、上から。
 # speaker: heroine
 # emotion: worried
+# term: eg_term_thutmose_iv
 ……ない。トトメス4世のお墓。夢を見た、あの王子の
 # speaker: heroine
 # emotion: worried
@@ -113,6 +115,7 @@ INCLUDE modules.ink
 # speaker: narrator
 鞄の中の絵はがきに、彼女はそっと手を当てた。
 # speaker: narrator
+# term: eg_term_tutankhamun
 掲示のいちばん下に、別の券の墓が書いてあった。ツタンカーメン王の墓。二人で千四百ポンド。
 # speaker: heroine
 いちばん有名なお墓は、別の券なんだ。……どうする？
@@ -191,6 +194,7 @@ INCLUDE modules.ink
     はい。思ってたより、ずっと
 }
 # speaker: enemy
+# term: eg_term_howard_carter
 一九二二年の、十一月二十六日。カーターは、ろうそくで、扉の穴から中をのぞいた
 # speaker: enemy
 後ろで待っていたカーナーヴォン卿が聞いた。何か見えるか、と
@@ -236,6 +240,7 @@ INCLUDE modules.ink
     # speaker: heroine
     サッカラで、将軍のお墓の話を聞きました。王さまになってから、この谷に新しいお墓を作った人
     # speaker: enemy
+    # term: eg_term_horemheb
     ホルエムヘブか。古いのを捨てて、ここへ来た。……みんな、最後はこの谷に来たがった
 }
 # speaker: enemy

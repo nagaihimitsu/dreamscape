@@ -24,11 +24,13 @@ INCLUDE modules.ink
 # speaker: narrator
 坂を上りきると、中段の柱廊の壁に、舟と、見たことのない家と、人と動物が描かれていた。
 # speaker: narrator
+# term: eg_term_punt
 香りの国プントへの船旅だ。プントは、今のエリトリアのあたりだと考えられている。
 # speaker: heroine
 # emotion: happy
 女王さまが、船を出したんだ。……遠くの国まで、何を探しに行ったんだろう
 # speaker: narrator
+# term: eg_term_amun
 反対側の壁では、女王が自分の生まれを語っている。父の王に跡継ぎに選ばれた。そのうえ、本当の父はアメン神だ、と。
 # speaker: heroine
 # emotion: teasing
@@ -38,6 +40,7 @@ INCLUDE modules.ink
     カルナックのオベリスクの女王さまだよね。アブドゥさんが、声をひそめてた人
 }
 # speaker: narrator
+# term: eg_term_false_beard
 柱の前に、女王の像が並んでいた。あごの先に、細く長い付けひげ。
 # speaker: narrator
 付けひげは、王の力の印だった。女王の公式の像も、それを着けている。

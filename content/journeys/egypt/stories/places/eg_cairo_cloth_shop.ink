@@ -24,6 +24,8 @@ INCLUDE modules.ink
 え、そうですか？
 # speaker: eg_hanan
 # cutin: name
+# term: eg_term_galabeya
+# local_word: eg_cairo_word_galabeya
 ハナーンよ。ここで、ガラベーヤを売ってるの
 # speaker: heroine
 ガラベーヤ？

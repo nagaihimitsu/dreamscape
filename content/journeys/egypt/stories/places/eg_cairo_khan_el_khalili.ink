@@ -28,10 +28,12 @@ INCLUDE modules.ink
 # speaker: narrator
 奥の店では、男が小さな槌で真鍮の皿を叩いていた。この辺りには、売り物を自分の手で作る職人の工房が多い。
 # speaker: narrator
+# local_word: eg_cairo_word_kam
 前を歩く年配の旅行者が、ランタンを指さして「カーム？」と聞いた。いくら、という意味らしい。
 # speaker: heroine
 カーム。……覚えた。使う勇気は、まだないけど
 # speaker: narrator
+# term: eg_term_ahwa
 どこかのアフワから、ラジオの歌が流れてくる。ミントの匂いと、甘い煙。
 # speaker: heroine
 # emotion: happy
@@ -53,6 +55,8 @@ INCLUDE modules.ink
 # emotion: happy
 全部灯ったら、すごそう……
 # speaker: eg_cairo_fanous_seller
+# term: eg_term_fanous
+# local_word: eg_cairo_word_fanous
 ファヌース。ランタンのことだよ。ラマダンの月には、この市場じゅうに灯るんだ
 # speaker: heroine
 今は、ラマダンじゃないですよね
@@ -228,6 +232,7 @@ INCLUDE modules.ink
     # speaker: heroine
     ……三百五十
     # speaker: enemy
+    # local_word: eg_cairo_word_khalas
     三百六十。ハラース
     # speaker: heroine
     # emotion: surprised
@@ -306,11 +311,13 @@ INCLUDE modules.ink
 # person: eg_karim
 # background: eg_bg_cairo_khan_el_khalili
 # speaker: narrator
+# term: eg_term_ahwa
 有名なカフェの前は、席が空くのを待つ人でいっぱいだった。一本入った路地に、小さなアフワがある。
 # speaker: narrator
 椅子が四つ、ラジオが一つ。隣の卓では、年配の客が水たばこの煙をゆっくり吐いていた。
 # speaker: eg_karim
 # unnamed
+# local_word: eg_cairo_word_ahwa
 アフワへ、ようこそ
 # speaker: heroine
 アフワ？　コーヒーのこと？
@@ -319,10 +326,12 @@ INCLUDE modules.ink
 コーヒーのことです。それから、こういう店のことも。同じ言葉です
 # speaker: eg_karim
 # cutin: name
+# local_word: eg_cairo_word_karkade
 カリームです。お茶も、カルカデもあります。ご注文は
 * [Shai, please. # option: shai # translation: シャイ（お茶）をください。]
     # money: -150
     # speaker: narrator
+    # local_word: eg_cairo_word_shai
     細いグラスのお茶が二つ来た。グラスの向こうの路地が、少し赤く見える。
 * [Ahwa, please. # option: ahwa # translation: アフワ（コーヒー）をください。]
     # money: -150

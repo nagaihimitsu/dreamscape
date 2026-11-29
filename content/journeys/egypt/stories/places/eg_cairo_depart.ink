@@ -412,6 +412,7 @@ INCLUDE modules.ink
 # speaker: narrator
 彼女は駅の売店へ歩いていって、湯気の立つグラスを二つ持って戻ってきた。
 # speaker: heroine
+# local_word: eg_cairo_word_shai
 シャイ。……一つ、あげる
 # speaker: heroine
 # emotion: serious

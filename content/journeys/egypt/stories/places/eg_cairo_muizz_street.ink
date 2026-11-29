@@ -23,6 +23,7 @@ INCLUDE modules.ink
     夜なのに、昼より人が多いみたい
 }
 # speaker: narrator
+# term: eg_term_minaret
 古い通りの両側に、石の建物が続いている。丸屋根、細いミナレット、格子の窓。
 # speaker: narrator
 建物の壁に灯りが当たり、通りを歩く人の影が、石畳に長く伸びていた。
@@ -78,6 +79,7 @@ INCLUDE modules.ink
     }
 -
 # speaker: narrator
+# term: eg_term_bab_zuwayla
 通りを南へ歩くと、両脇に塔を一本ずつ載せた、大きな門が見えてきた。ズワイラ門だ。
 { cond("episode eg_cairo_main_khan_el_khalili"):
     # speaker: heroine

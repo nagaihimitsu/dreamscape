@@ -24,6 +24,7 @@ INCLUDE modules.ink
 # emotion: surprised
 わ……。ピラミッドの隣に、もう一つ大きいのを建てちゃったんだね
 # speaker: narrator
+# term: eg_term_obelisk
 正門の前には、一本のオベリスクが、台の上に少し浮かせて据えてあった。
 # speaker: heroine
 # emotion: smile

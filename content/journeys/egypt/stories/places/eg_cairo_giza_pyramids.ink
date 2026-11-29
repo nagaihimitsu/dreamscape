@@ -74,6 +74,7 @@ INCLUDE modules.ink
     南側の穴から。1954年に。……王の船も、石も、ここへは川を来ました
 }
 # speaker: enemy
+# term: eg_term_casing_stone
 このピラミッドも、もとは外側を白い石で覆われていました
 # speaker: enemy
 後の時代に剥がされて、カイロの建物に使うために運ばれた、と伝えられています
@@ -146,6 +147,7 @@ INCLUDE modules.ink
 # emotion: serious
 言った言葉と、本当の場所が、違うんだね
 # speaker: heroine
+# term: eg_term_howard_carter
 カーターさんもそうだった。その日の日誌の言葉と、後で本に書いた言葉が違ってた
 # speaker: enemy
 スフィンクスの鼻は、ナポレオンの兵が大砲で撃ち落とした。……よく、そう言われます

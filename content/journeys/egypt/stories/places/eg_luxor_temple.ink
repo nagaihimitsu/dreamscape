@@ -21,6 +21,7 @@ INCLUDE modules.ink
 塔門の前に、先のとがった細い石の柱が一本。見上げると、首が痛くなるほど高い。
 # speaker: heroine
 # reaction: heroine,surprised,question
+# term: eg_term_obelisk
 オベリスク……。あれ、一本だけ？　門の前って、ふつう二本で対になってない？
 # speaker: narrator
 彼女の言うとおり、門の反対側には、何も立っていない。
@@ -107,6 +108,7 @@ INCLUDE modules.ink
 # background: eg_bg_luxor_temple
 { quiz_correct:
     # speaker: enemy
+    # local_word: eg_luxor_word_aywa
     アイワ。動いたのは、扉じゃない。下の神殿の方さ。掘り出されて、出てきたんだ
     # speaker: heroine
     # reaction: heroine,surprised,sparkle
@@ -154,6 +156,7 @@ INCLUDE modules.ink
 # background: eg_bg_luxor_temple
 { quiz_correct:
     # speaker: enemy
+    # local_word: eg_luxor_word_aywa
     アイワ。ローマの人たちが、ここを自分たちの祈りの部屋にしたんだ。古い浮彫を、漆喰で塗りこめてね
 - else:
     # speaker: enemy
@@ -166,11 +169,13 @@ INCLUDE modules.ink
 # speaker: narrator
 奥の部屋の壁いっぱいに、小さな場面がいくつも続いていた。
 # speaker: enemy
+# term: eg_term_amenhotep_iii
 次。王さまの、生まれたときの話だよ。アメンヘテプ3世。……この王さまは、自分の父親を誰だと言ってる？
 -> quiz(4) ->
 # background: eg_bg_luxor_temple
 { quiz_correct:
     # speaker: enemy
+    # local_word: eg_luxor_word_aywa
     アイワ。父親のトトメス4世の姿を借りた神さまが、本当の父親だとさ
 - else:
     # speaker: enemy
@@ -178,6 +183,7 @@ INCLUDE modules.ink
 }
 # speaker: heroine
 # emotion: serious
+# term: eg_term_thutmose_iv
 トトメス4世……。待ってください。それ、夢の碑文の王子です
 # speaker: narrator
 {heroine_name}は鞄から絵はがきを出した。スフィンクスの足もとの石に、王子が見た夢。後半は割れて、読めない。
@@ -216,9 +222,11 @@ INCLUDE modules.ink
 # background: eg_bg_luxor_temple
 { quiz_correct:
     # speaker: enemy
+    # term: eg_term_amun
     そう。年に一度、神さまの像がカルナックから運ばれて、こっちのアメンに会いに来たんだ
 - else:
     # speaker: enemy
+    # term: eg_term_amun
     この神殿に向けてさ。年に一度のオペトの祭りで、神さまの像がカルナックから運ばれてきた
 }
 # speaker: heroine

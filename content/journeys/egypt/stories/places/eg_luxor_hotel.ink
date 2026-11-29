@@ -18,6 +18,7 @@ INCLUDE modules.ink
 朝のルクソール駅を出ると、乾いた光がまっすぐ顔に当たった。駅前に、馬車が何台も並んでいる。
 # speaker: eg_yusuf
 # unnamed
+# local_word: eg_cairo_word_sabah_el_kheir
 サバーフ・イル＝ヘール！　宿まで？　乗って乗って
 # speaker: eg_yusuf
 # unnamed
@@ -35,6 +36,7 @@ INCLUDE modules.ink
 - else:
     # speaker: eg_yusuf
     # unnamed
+    # local_word: eg_cairo_word_sabah_el_nour
     笑ったね。笑った人は、乗る決まり。……あ、返事は「サバーフ・インヌール」。光の朝を、って意味
     # speaker: heroine
     サバーフ・インヌール
@@ -54,6 +56,7 @@ INCLUDE modules.ink
 # item_out: eg_cairo_postcard_dream_stele
 {heroine_name}が鞄から、カイロの宿でもらった絵はがきを出した。
 # speaker: narrator
+# term: eg_term_dream_stele
 表はスフィンクス。裏には、夢の碑文の一節と、何も書いていない余白。
 # speaker: eg_yusuf
 夢の王さまの墓？　なら谷だ。渡し船で西へ渡って、そのまた奥。……中に入れるかは、その日の掲示しだい

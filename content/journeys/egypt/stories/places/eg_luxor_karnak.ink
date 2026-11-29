@@ -14,6 +14,7 @@ INCLUDE modules.ink
 # scene: guide
 # background: eg_bg_luxor_karnak
 # speaker: narrator
+# term: eg_term_ram_sphinx
 羊の頭のスフィンクスが二列に並び、門までの道の両側から、こちらを見下ろしていた。
 # speaker: heroine
 # emotion: surprised
@@ -32,6 +33,7 @@ INCLUDE modules.ink
 # speaker: heroine
 神さまに会う前に、まずここで身支度したんだ。……毎日、仕事の前に
 # speaker: narrator
+# term: eg_term_scarab
 池のほとりに、石でできた大きなスカラベがのっていた。
 # speaker: narrator
 そのまわりを、何人もの人が、同じ向きにぐるぐると歩いている。
@@ -49,6 +51,8 @@ INCLUDE modules.ink
 # scene: battle
 # background: eg_bg_luxor_karnak
 # speaker: narrator
+# term: eg_term_galabeya
+# term: eg_term_scarab
 スカラベの台座のまわりを、灰色のガラベーヤの老人が歩いていた。一周ごとに、指を一本折る。
 # speaker: narrator
 七本目を折り終えると、老人はこちらに気づき、当たり前のように台座を指さした。
@@ -86,6 +90,7 @@ INCLUDE modules.ink
 # speaker: narrator
 それ以上は言わずに、アブドゥはこちらの袖を引いた。
 # speaker: narrator
+# term: eg_term_obelisk
 柱のあいだを抜けると、空を刺すような石の柱が立っていた。オベリスクだ。
 # speaker: enemy
 ハトシェプスト女王のオベリスク。この神殿で、いちばん高い
@@ -162,9 +167,11 @@ INCLUDE modules.ink
     # speaker: narrator
     札を受け取ると、アブドゥはそれを丁寧にたたんで、胸のポケットにしまった。
     # speaker: enemy
+    # local_word: eg_cairo_word_shukran
     シュクラン。……あなたたち、いい客だ
 * [「シュクラン」と、お礼の言葉だけ言う # option: thanks_only]
     # speaker: narrator
+    # local_word: eg_cairo_word_shukran
     アブドゥは手を引っこめて、声を上げて笑った。
     # speaker: enemy
     言葉だけか。いいよ。次は、見せるだけにする
@@ -245,6 +252,7 @@ INCLUDE modules.ink
 # emotion: happy
 かわいい。……あ、裏に字が彫ってある
 # speaker: eg_luxor_scarab_seller
+# term: eg_term_heart_scarab
 字のあるのは、心臓のスカラベ。昔は、死んだ人のためのお守りだった
 * [What does it mean? # option: ask_meaning # translation: どういう意味があるんですか？]
     # money: -150

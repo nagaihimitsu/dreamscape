@@ -25,6 +25,7 @@ INCLUDE modules.ink
 白髪の受付係が立ち上がり、胸に手を当てた。
 # speaker: eg_nabil
 # cutin: name
+# local_word: eg_cairo_word_ahlan_wa_sahlan
 アハラン・ワ・サハラン。ようこそ、お客さま。受付のナビールでございます
 # speaker: narrator
 彼は紙の台帳を開き、万年筆で、二人の名前を一字ずつ書き写していく。台の端には、電源の入っていない予約の機械。
@@ -103,9 +104,11 @@ The sands of the Sanctuary, upon which I am, have reached me; turn to me in orde
 彼女が差し出すと、男は眼鏡を額に押し上げて、鉛筆の英語を読んだ。
 # speaker: eg_edmund
 # unnamed
+# term: eg_term_dream_stele
 夢の碑文か。……わたしの本には、呪いしか出てこない
 # speaker: eg_edmund
 # cutin: name
+# term: eg_term_tutankhamun
 エドマンド・ヘイル。物書きだ。『ツタンカーメンの呪い』の、新しい本を書いている
 # speaker: eg_edmund
 さて、ここからが呪いの話だ……と言いたいところだが、最後の章が書けなくてね
@@ -172,11 +175,13 @@ The sands of the Sanctuary, upon which I am, have reached me; turn to me in orde
 # speaker: narrator
 朝の受付で、ナビールが台帳の新しい頁に定規を当てていた。
 # speaker: eg_nabil
+# local_word: eg_cairo_word_sabah_el_kheir
 おはようございます。サバーフ・イル＝ヘール
 # speaker: heroine
 # reaction: heroine,surprised,question
 サバーフ……イル＝ヘール？
 # speaker: eg_nabil
+# local_word: eg_cairo_word_sabah_el_nour
 お上手です。返すときは、サバーフ・インヌール。光の朝を、と
 # speaker: heroine
 # reaction: heroine,happy,sparkle
@@ -291,6 +296,7 @@ The sands of the Sanctuary, upon which I am, have reached me; turn to me in orde
 # background: eg_bg_cairo_hotel
 # bgm: morning
 # speaker: narrator
+# local_word: eg_cairo_word_shai
 朝の受付の台に、湯気の立つシャイのグラスが二つ置いてあった。
 # speaker: eg_nabil
 お連れさまが、早くに降りてこられて。お二人分、と
@@ -443,6 +449,7 @@ The sands of the Sanctuary, upon which I am, have reached me; turn to me in orde
 {
 - ending_reached:
     # speaker: eg_nabil
+    # local_word: eg_cairo_word_mabrouk
     それから……マブルーク。おめでとうございます、と申し上げてよろしいのでしょうね
     # speaker: heroine
     # reaction: heroine,shy,blush
@@ -499,6 +506,7 @@ The sands of the Sanctuary, upon which I am, have reached me; turn to me in orde
 # speaker: narrator
 宿の屋上には、干した敷布と、古いアンテナと、朝の光があった。
 # speaker: narrator
+# term: eg_term_minaret
 手すりのそばで、{heroine_name}が先に待っていた。屋根の向こうに、ミナレットが何本も立っている。
 # speaker: heroine
 # emotion: smile

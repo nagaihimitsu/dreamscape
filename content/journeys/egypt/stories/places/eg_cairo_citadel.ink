@@ -25,6 +25,7 @@ INCLUDE modules.ink
 # speaker: narrator
 モスクの入口で靴を脱ぎ、手に持って中へ入る。
 # speaker: narrator
+# term: eg_term_alabaster
 壁も柱も、乳白色の石でできていた。アラバスターだ。
 # speaker: heroine
 # emotion: happy
@@ -32,6 +33,7 @@ INCLUDE modules.ink
 # speaker: heroine
 建てた人は、わざとこの石を使わせたの。弱っていた国のアラバスターの仕事を、立て直すために
 # speaker: narrator
+# term: eg_term_muhammad_ali
 祈りの間の隅に、青銅の透かしの柵がある。奥に眠るのは、このモスクを建てたムハンマド・アリーだ。
 # speaker: heroine
 自分のお墓の建物で、国の仕事まで立て直そうとしたんだ。……欲ばりな人だね
@@ -99,11 +101,13 @@ INCLUDE modules.ink
 # background: eg_bg_cairo_citadel
 { quiz_correct:
     # speaker: enemy
+    # term: eg_term_obelisk
     そう。ルクソールの神殿の、石の柱だ。今はパリの広場に立っている
     # speaker: enemy
     三千年の石と、止まった時計の取り替えっこだ。……時計屋としては、少し胸が痛い
 - else:
     # speaker: enemy
+    # term: eg_term_obelisk
     オベリスクだよ。ルクソールの神殿の石の柱を一本、パリへ
     # speaker: enemy
     三千年の石と、止まった時計の取り替えっこだ。……時計屋としては、少し胸が痛い
@@ -219,6 +223,7 @@ INCLUDE modules.ink
 # speaker: narrator
 城塞の坂を下りきった道ばたに、赤い水の入った大きなガラスの器を据えた屋台があった。
 # speaker: eg_cairo_karkade_seller
+# local_word: eg_cairo_word_karkade
 カルカデ！　冷たいのがあるよ。温かいのもある
 # speaker: heroine
 # emotion: surprised

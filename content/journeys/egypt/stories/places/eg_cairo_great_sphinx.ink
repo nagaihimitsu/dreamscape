@@ -27,6 +27,7 @@ INCLUDE modules.ink
 近くの客のイヤホンから、女性の声が漏れてきた。驚くほど速い。
 # speaker: eg_dalia
 # unnamed
+# term: eg_term_horus
 ……第十八王朝のころ、スフィンクスは太陽の神、地平線のホルスと見なされました。では、次へ
 # speaker: heroine
 # emotion: teasing
@@ -69,6 +70,7 @@ INCLUDE modules.ink
 四十代くらいの女性。小さなマイクを持ち、腰には無線機。手元の紙に、時間が赤で書き込んである。
 # speaker: eg_dalia
 # unnamed
+# term: eg_term_dream_stele
 前脚の間に立つのが、夢の碑文。王子が見た夢を、王になってから彫らせた石です
 # speaker: eg_dalia
 # unnamed
@@ -182,6 +184,7 @@ INCLUDE modules.ink
 # speaker: narrator
 ダリアは頭を下げ、手を挙げて団体をバスの方へ促した。
 # speaker: enemy
+# local_word: eg_cairo_word_yalla
 ヤッラ、皆さん。バスへ
 # speaker: heroine
 # emotion: worried

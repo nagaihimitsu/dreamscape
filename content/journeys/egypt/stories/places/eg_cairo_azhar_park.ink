@@ -15,6 +15,7 @@ INCLUDE modules.ink
 # hint: カイロの観光を一つ終えてから
 # background: eg_bg_cairo_azhar_park
 # speaker: narrator
+# term: eg_term_minaret
 丘の上の公園は、町の音が一段遠かった。芝生の向こうに、城塞の丸屋根と、ミナレットがいくつも並んで見える。
 { cond("time night"):
     # speaker: narrator

@@ -37,6 +37,7 @@ INCLUDE modules.ink
 # speaker: narrator
 ガラスの箱が、間をあけて一つずつ並んでいる。中には、布に包まれた、小さく乾いた体。
 # speaker: narrator
+# term: eg_term_ramesses_ii
 名札の一つに、ラムセス2世の名があった。
 # speaker: narrator
 彼女は、声を落とした。

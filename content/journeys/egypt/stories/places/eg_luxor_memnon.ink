@@ -20,8 +20,10 @@ INCLUDE modules.ink
 # emotion: surprised
 道ばたに、こんなに大きな人が……。信号待ちしてるみたい
 # speaker: narrator
+# term: eg_term_amenhotep_iii
 二体とも、アメンヘテプ3世の像だ。ローマの時代、このうちの一体が、朝に声を出すと評判になった。
 # speaker: narrator
+# term: eg_term_strabo
 二千年ほど前、地理学者のストラボンがここを訪ね、朝に、軽く打つような音を聞いたと書き残した。
 # speaker: narrator
 ただし彼は、その音が台座から出たのか、近くの誰かが鳴らしたのかは分からない、とも書いた。

@@ -16,6 +16,7 @@ INCLUDE modules.ink
 # priority: -1
 # background: eg_bg_cairo_islamic_cairo
 # speaker: narrator
+# term: eg_term_sultan_hasan
 スルタン・ハサン・モスクの門の前で、靴を脱いで預ける。
 # speaker: narrator
 門の脇で、係の人が、畳んだ灰色の布を何枚か抱えていた。
@@ -87,6 +88,7 @@ INCLUDE modules.ink
 # speaker: narrator
 彼女は柵の前で足を止め、しばらく、何も言わずに丸屋根を見上げていた。
 # speaker: narrator
+# term: eg_term_sultan_hasan
 建て始めたのは1356年。このモスクを建てさせたスルタンの名を取って、スルタン・ハサン・モスクと呼ばれている。
 # speaker: narrator
 外へ出ると、すぐ上の丘に、城塞の壁が見えた。目と鼻の先だ。
@@ -240,6 +242,7 @@ INCLUDE modules.ink
 # emotion: smile
 分からない、って言えるの、いいな。……ほんとかもしれない、って思いながら見上げられる
 # speaker: enemy
+# term: eg_term_minaret
 スルタン・ハサンのモスクは、ミナレットが四本の計画だったそうです。でも、今は二本しかありません
 -> quiz(3) ->
 # background: eg_bg_cairo_islamic_cairo

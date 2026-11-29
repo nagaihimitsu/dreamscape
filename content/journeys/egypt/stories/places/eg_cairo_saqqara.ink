@@ -20,6 +20,7 @@ INCLUDE modules.ink
 タクシーの運転手は、こちらが乗り込む前から喋っていた。
 # speaker: eg_ashraf
 # unnamed
+# local_word: eg_cairo_word_yalla
 サッカラ？　遠いよ。でも、いい道を知ってる。ヤッラ！
 # speaker: narrator
 走り出すと、話は道のことになった。どの橋が混むか。どの抜け道を、自分が最初に見つけたか。
@@ -32,6 +33,8 @@ INCLUDE modules.ink
 # speaker: narrator
 ダッシュボードの上で、油の染みた紙袋が揺れている。揚げた豆の匂いがした。
 # speaker: eg_ashraf
+# local_word: eg_cairo_word_itfaddal
+# local_word: eg_cairo_word_taameya
 俺の昼めしだ。ターメイヤ。……食べるか？　イトファッダル
 * [Thank you. I'd love some. # option: taameya_yes # translation: ありがとう。ぜひ。]
     # item: eg_cairo_taameya
@@ -117,6 +120,7 @@ INCLUDE modules.ink
 # reaction: heroine,happy,sparkle
 階段だ……。ピラミッドって、最初は階段だったんだ
 # speaker: narrator
+# term: eg_term_serdab
 ピラミッドの北の側に回ると、斜めに傾いた石の箱があった。こちらを向いた壁に、小さな穴が二つ。
 # speaker: narrator
 {heroine_name}が、片方の穴をのぞいた。
@@ -186,9 +190,13 @@ INCLUDE modules.ink
 { quiz_correct:
     # speaker: enemy
     # reaction: enemy,surprised
+    # term: eg_term_djoser
+    # term: eg_term_imhotep
     ……そうです。石で建てることを始めた、と伝えられる人。映画は、その人の名前を、ミイラにつけたんです
 - else:
     # speaker: enemy
+    # term: eg_term_djoser
+    # term: eg_term_imhotep
     本物は、ジェセル王の大臣です。この階段を設計したと、多くの学者が考えている人
 }
 # speaker: heroine
@@ -233,6 +241,7 @@ INCLUDE modules.ink
 # speaker: narrator
 中庭を出ると、ハーテムは砂地の向こうを鉛筆で指した。低い四角い墓が、いくつも砂に埋もれている。
 # speaker: enemy
+# term: eg_term_tutankhamun
 呪いの話をしに来る人も多いんです。ツタンカーメンの呪い、ってやつ
 # speaker: heroine
 あ、聞いたことある。墓に入った人が、次々に……っていう
@@ -296,6 +305,7 @@ INCLUDE modules.ink
     ハーテムが包みを開けると、揚げた豆の匂いがした。彼の手が止まる。
     # speaker: enemy
     # reaction: enemy,surprised
+    # local_word: eg_cairo_word_taameya
     ……ターメイヤ。いいんですか
     # speaker: heroine
     # emotion: happy
@@ -325,6 +335,7 @@ INCLUDE modules.ink
     王家の谷って、ルクソールの？　夜行列車で行ける、あの谷
 }
 # speaker: enemy
+# term: eg_term_horemheb
 ホルエムヘブ。行くなら、名前を覚えておいてください。ここに、空いた墓を残していった人です
 # speaker: narrator
 ハーテムは画板を抱えて、まだ影の残る壁の方へ戻っていった。

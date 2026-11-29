@@ -16,6 +16,7 @@ INCLUDE modules.ink
 # person: eg_abbas
 # background: eg_bg_cairo_nile_felucca
 # speaker: narrator
+# term: eg_term_felucca
 川岸の石段の下で、木の帆船が一艘、波に揺れていた。大きな三角の帆は、まだ畳んだまま。
 # speaker: narrator
 舳先に座っていた年配の船頭が、二人を見て、黙って手を差し出した。乗れ、ということらしい。
@@ -219,6 +220,7 @@ INCLUDE modules.ink
 船が岸の石段に寄ると、アッバースはまた黙った。綱を杭に掛け、二人が降りるのを、手を差し出して待っている。
 # speaker: heroine
 # emotion: smile
+# local_word: eg_cairo_word_shukran
 シュクラン、アッバースさん。……さっきの話、陸では言いません
 # speaker: eg_abbas
 風の日に、また来な。……船があればな

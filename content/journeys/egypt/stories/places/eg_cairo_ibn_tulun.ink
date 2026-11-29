@@ -268,6 +268,7 @@ INCLUDE modules.ink
 # speaker: narrator
 階段は、塔の外を回りながら上へ細くなっていく。
 # speaker: narrator
+# term: eg_term_minaret
 一段ごとに、街が低くなった。屋根と屋根の向こうに、ミナレットがいくつも立っている。
 # speaker: heroine
 # emotion: happy

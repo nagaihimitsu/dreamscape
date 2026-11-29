@@ -33,11 +33,13 @@ INCLUDE modules.ink
 # speaker: narrator
 彼女は携帯で調べて、画面を読み上げた。
 # speaker: heroine
+# term: eg_term_mariette
 マリエットさん。この博物館のもとを作った、フランスの考古学者だって
 # speaker: heroine
 一生かけて集めた物のそばに、葬られたかったんだって。それで、ここに
 # speaker: heroine
 # emotion: worried
+# term: eg_term_tutankhamun
 でも、王さまたちのミイラは、もう別の博物館に引っ越したんだよね。ツタンカーメンの宝も、ギザへ
 # speaker: heroine
 # emotion: serious

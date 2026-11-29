@@ -189,6 +189,7 @@ INCLUDE modules.ink
 }
 { cond("seen eg_cairo_hotel_bar"):
     # speaker: eg_edmund
+    # term: eg_term_dream_stele
     ところで、君たちの絵はがき。夢の碑文の、割れた後半の話
 - else:
     # speaker: eg_edmund
