@@ -129,7 +129,7 @@ test("several events show inside the row: an event with one route goes, one with
     const builders = await import(/* @vite-ignore */ modules.builders);
     const { saveGame } = await import(/* @vite-ignore */ modules.persistence);
     const { journeyStorage } = await import(/* @vite-ignore */ modules.journeyStorage);
-    return saveGame(journeyStorage(localStorage, "milano"), builders.withAp(builders.completedCity("milano"), 12));
+    return saveGame(journeyStorage(localStorage, "milano"), builders.completedCity("milano"));
   }, devModules);
   expect(placed).toEqual({ ok: true });
   await page.reload();
