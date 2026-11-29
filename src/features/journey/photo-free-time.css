@@ -804,6 +804,8 @@
 .place-inset-map .leaflet-control-attribution { pointer-events: auto; font-size: var(--ds-text-small); }
 .place-inset-map .travel-map-marker-label { --map-label-max: 150px; }
 .place-inset-map .travel-map-marker-label.is-below { top: calc(100% + var(--ds-space-1)); bottom: auto; }
+/* Two places too close for their names beside the marks (PlaceInsetMap's data-crowded): the marks only. */
+.place-inset-map[data-crowded] .travel-map-marker-label { display: none; }
 .place-inset-error { font-size: var(--ds-text-small); line-height: var(--ds-leading-body); }
 /* The direction: a display-only pill over the small map's top-left corner (above Leaflet's layers). */
 .place-card-direction {

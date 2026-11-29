@@ -18,6 +18,11 @@ const INSET_PADDING = { paddingTopLeft: [36, 48] as L.PointTuple, paddingBottomR
 /** With the selected place to the south, the names change sides: 「現在地」 above its ring, the place's name under
  * its larger disc and clear of the credit. */
 const INSET_PADDING_SOUTH = { paddingTopLeft: [36, 40] as L.PointTuple, paddingBottomRight: [36, 60] as L.PointTuple, maxZoom: INSET_MAX_ZOOM };
+/** Two places so close that, with room for their names, their marks would meet (the disc's and the ring's drawn radii,
+ * 28 and 17 px, and a little air): the names are left out and the marks get that room (2026-11-29 user decision). */
+const INSET_CROWDED_PX = 48;
+/** Room around the marks without their names: the disc's drawn radius, and under it clear of the map's credit. */
+const INSET_PADDING_BARE = { paddingTopLeft: [36, 28] as L.PointTuple, paddingBottomRight: [36, 52] as L.PointTuple, maxZoom: INSET_MAX_ZOOM };
 const INSET_FLY_S = 0.4;
 
 const mark = (L: Leaflet, place: TravelPlace, html: string, size: number) => L.marker([place.latitude, place.longitude], {
@@ -125,7 +130,13 @@ function LeafletInsetMap({ L, here, there, name, glyph, visited = [], onView }: 
         return;
       }
       const bounds = L.latLngBounds([[from.latitude, from.longitude], [there.latitude, there.longitude]]);
-      const padding = south ? INSET_PADDING_SOUTH : INSET_PADDING;
+      const named = south ? INSET_PADDING_SOUTH : INSET_PADDING;
+      // How far apart the marks would stand with room for their names.
+      const zoom = Math.min(map.getBoundsZoom(bounds, false, L.point(named.paddingTopLeft).add(named.paddingBottomRight)), INSET_MAX_ZOOM);
+      const apart = map.project([from.latitude, from.longitude], zoom).distanceTo(map.project([there.latitude, there.longitude], zoom));
+      const crowded = apart < INSET_CROWDED_PX;
+      frame.toggleAttribute("data-crowded", crowded);
+      const padding = crowded ? INSET_PADDING_BARE : named;
       if (animate) map.flyToBounds(bounds, { ...padding, duration: INSET_FLY_S });
       else map.fitBounds(bounds, { ...padding, animate: false });
     });
