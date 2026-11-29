@@ -223,5 +223,15 @@
       "titleJa": "光の朝を",
       "descriptionJa": "カイロの宿の屋上で、朝。絵はがきに足した一行を読んでから、彼女が声で言った返事。"
     }
+  },
+  "memories": {
+    "eg_cairo_date_nile_felucca_memory": {
+      "titleJa": "行きは風、帰りは川",
+      "descriptionJa": "ナイルのファルーカで、風を受けて上り、流れに任せて戻った。風が止んだとき、{heroine_name}は舵を持ってみたいと自分から言った。"
+    },
+    "eg_cairo_date_tower_memory": {
+      "titleJa": "突き返された塔",
+      "descriptionJa": "夜のカイロタワーの上で、{heroine_name}が、意地で建てたと伝えられる塔の話をした。下には、川と街の灯りが広がっていた。"
+    }
   }
 }

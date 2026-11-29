@@ -354,6 +354,172 @@
           "claimJa": "Talgo はカイロ〜ルクソール〜アスワンの夜行の座席の列車（2030列車はカイロ・ラムセスを出て、上エジプト駅・ギザに停まる）。カイロ→ルクソールの外国人の片道は Talgo の2等 $75。Abela の寝台列車は新しい上エジプト駅を使い、ラムセス駅からはもう出ない。"
         }
       ]
+    },
+    {
+      "id": "eg_cairo_trip_saqqara_taxi",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Falafel",
+          "url": "https://en.wikipedia.org/wiki/Falafel",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "エジプトでは豆の揚げ団子をターメイヤと呼び、ひよこ豆ではなくそら豆で作ることが多い。"
+        }
+      ]
+    },
+    {
+      "id": "eg_cairo_tour_dahshur_out_leg",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Memphis, Egypt",
+          "url": "https://en.wikipedia.org/wiki/Memphis,_Egypt",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "メンフィスはカイロの南約20km、ナイルの西の岸にある。上エジプトと下エジプトの境目の町だった。"
+        },
+        {
+          "publisher": "The Fitzwilliam Museum, Education Department",
+          "title": "Fact Sheet: The Ancient Egyptians（Boats）",
+          "url": "https://schools.fitzmuseum.cam.ac.uk/wp-content/uploads/2022/03/fs_boats.pdf",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ナイルの流れは南から北へ向かう（「The current of the river flowed from south to north」）。"
+        }
+      ]
+    },
+    {
+      "id": "eg_cairo_tour_dahshur_memphis",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Memphis (Egypt)",
+          "url": "https://en.wikivoyage.org/wiki/Memphis_(Egypt)",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "旅行案内（誰でも書けるウィキ）では、メンフィスは地表に残るものが少なく、ミト・ラヒーナの村に小さな野外博物館がある。1820年にカヴィリアがプタハの神殿の南の端で見つけた、高さ約10mのラムセス2世の像の一組のうち、一体は博物館の小さな屋根の下に横たわり、もう一体は大エジプト博物館にある。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Memphis, Egypt",
+          "url": "https://en.wikipedia.org/wiki/Memphis,_Egypt",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "横たわる巨像は、ムハンマド・アリーが大英博物館に贈ろうとしたが、大きな像を船でロンドンへ運ぶのが難しいため断られ、守るために建てた博物館に残った。この像は二体一組の片方で、もう一体は2018年1月に大エジプト博物館の入口に据えられた。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Memphis, Egypt",
+          "url": "https://en.wikipedia.org/wiki/Memphis,_Egypt",
+          "checkedAt": "2026-11-29",
+          "claimType": "interpretation",
+          "claimJa": "博物館の大きなアラバスターのスフィンクスは第18王朝のもので、アメンヘテプ2世かトトメス4世の治世に彫られた可能性が高い（「most likely having been carved during the reign of either Amenhotep II or Thutmose IV」）。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Memphis, Egypt",
+          "url": "https://en.wikipedia.org/wiki/Memphis,_Egypt",
+          "checkedAt": "2026-11-29",
+          "claimType": "interpretation",
+          "claimJa": "プタハの大神殿の名 Hut-ka-Ptah が、マネトによってギリシア語 Aigyptos と書かれ、英語の Egypt の語源になったと考えられている（「is believed to be」）。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Great Sphinx of Giza",
+          "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "若いトトメス4世が大スフィンクスの前足を掘り出し、そのあいだに夢の碑文（花崗岩の石板）を納めた祠を建てた。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Dream Stele",
+          "url": "https://en.wikipedia.org/wiki/Dream_Stele",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "夢の碑文は、王子トトメスが昼寝の夢の中で、砂を払えば王にすると神に約束された、と語る。"
+        }
+      ]
+    },
+    {
+      "id": "eg_cairo_tour_dahshur_to_leg",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Dahshur",
+          "url": "https://en.wikivoyage.org/wiki/Dahshur",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "旅行案内（誰でも書けるウィキ）では、ダハシュールは1996年まで立ち入りの制限された軍の地域で、観光の道から外れている。ギザやサッカラより訪れる人がずっと少なく、静か。"
+        }
+      ]
+    },
+    {
+      "id": "eg_cairo_tour_dahshur_bent",
+      "sources": [
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "The Bent Pyramid",
+          "url": "https://egymonuments.gov.eg/en/monuments/the-bent-pyramid",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "屈折ピラミッドはスネフェル王のピラミッド。55度で積み始めたが、石の重さによる不安定で43度に変えた。王の設計者はその後、すぐ近くに赤いピラミッドを造った。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Bent Pyramid",
+          "url": "https://en.wikipedia.org/wiki/Bent_Pyramid",
+          "checkedAt": "2026-11-29",
+          "claimType": "interpretation",
+          "claimJa": "角度を変えた理由は、不安定になったためとする説のほか、王の死が近かった説、メイドゥムのピラミッドの崩落への備えとする説などがある。下は約54度、上は43度。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Red Pyramid",
+          "url": "https://en.wikipedia.org/wiki/Red_Pyramid",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "赤いピラミッドは屈折ピラミッドの約1km北にあり、屈折ピラミッドの上の部分と同じ43度のゆるい角度で造られた。土地の人は「el-heram el-watwaat（コウモリのピラミッド）」とも呼ぶ。"
+        },
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "Dahshur",
+          "url": "https://egymonuments.gov.eg/en/archaeological-sites/dahshur",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "スネフェル王は、サッカラのジェセル王のピラミッドと競うため、ダハシュールの岩の台地に最初のピラミッドを造ろうとした（「to compete with the pyramid of King Djoser in Saqqara」）。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Bent Pyramid",
+          "url": "https://en.wikipedia.org/wiki/Bent_Pyramid",
+          "checkedAt": "2026-11-29",
+          "claimType": "interpretation",
+          "claimJa": "もとの磨いた石灰岩の化粧石が大部分残るのは、エジプトの約118のピラミッドの中で珍しい。古典的なピラミッドでいちばん急なので、石を盗むのが危なすぎたためとされる。"
+        }
+      ]
+    },
+    {
+      "id": "eg_cairo_tour_dahshur_back_leg",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Memphis, Egypt",
+          "url": "https://en.wikipedia.org/wiki/Memphis,_Egypt",
+          "checkedAt": "2026-11-29",
+          "claimType": "interpretation",
+          "claimJa": "プタハの大神殿の名 Hut-ka-Ptah が、英語の Egypt の語源になったと考えられている（「is believed to be」）。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Memphis, Egypt",
+          "url": "https://en.wikipedia.org/wiki/Memphis,_Egypt",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "新王国の初めから、町は mn-nfr（メン・ネフェル、「永く、美しい」の意）と呼ばれた。Memphis はそのギリシア語の形で、町の名はペピ1世のピラミッドの名と一致する。"
+        }
+      ]
     }
   ]
 }

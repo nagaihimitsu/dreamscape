@@ -375,14 +375,21 @@
       "cityId": "cairo",
       "nameJa": "サッカラ",
       "nameEn": "Saqqara",
-      "descriptionJa": "（仮）サッカラを訪ねる。",
+      "descriptionJa": "階段ピラミッドの周壁の前で、斜めの光が変わる前に、彫られた扉を鉛筆で写している大学院生に止められる。",
       "imageAssetId": "eg_img_cairo_saqqara",
       "guideStoryId": "places/eg_cairo_saqqara.eg_cairo_saqqara_guide",
       "battleId": "eg_cairo_main_saqqara_battle",
       "clueIds": [
         "eg_obs_cairo_saqqara_six_steps",
         "eg_obs_cairo_saqqara_limestone",
-        "eg_obs_cairo_saqqara_scaffold"
+        "eg_obs_cairo_saqqara_scaffold",
+        "eg_clue_cairo_saqqara_curse",
+        "eg_clue_cairo_horemheb"
+      ],
+      "order": [
+        "guide",
+        "battle",
+        "observe"
       ]
     },
     {
@@ -1466,6 +1473,54 @@
           "checkedAt": "2026-11-29",
           "claimType": "documented_fact",
           "claimJa": "後に出した本では、同じ場面の答えは「Yes, wonderful things」と書かれている。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_saqqara_curse",
+      "landmarkId": "cairo_saqqara",
+      "kind": "document",
+      "titleJa": "本物の呪いの文",
+      "descriptionJa": "サッカラの古い役人の墓には、本物の墓の呪いの文が、まれに残っている。墓を荒らす泥棒より、墓を世話する神官に宛てて、墓を大切に、清らかに保てと求めたものらしい。ツタンカーメンの墓には、呪いの文は彫られていなかった。――サッカラで、碑文を写す大学院生のハーテムに聞いた。",
+      "factId": "eg_fact_cairo_saqqara_curse_priests",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Curse of the pharaohs",
+          "url": "https://en.wikipedia.org/wiki/Curse_of_the_pharaohs",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "本物の墓の呪いの文はごくまれで、古王国時代の私人の墓に多い。サッカラのケンティカ・イケヒのマスタバの例。ツタンカーメンの墓に呪いの文は彫られていなかった。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Curse of the pharaohs",
+          "url": "https://en.wikipedia.org/wiki/Curse_of_the_pharaohs",
+          "checkedAt": "2026-11-29",
+          "claimType": "interpretation",
+          "claimJa": "それらの呪いは、泥棒への警告というより、墓を大切に守り儀礼の清らかさを保つよう、カーの神官に向けたものらしい（「These appear to be directed towards the ka priests」）。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_horemheb",
+      "landmarkId": "cairo_saqqara",
+      "kind": "document",
+      "titleJa": "使われなかった将軍の墓",
+      "descriptionJa": "将軍ホルエムヘブは、サッカラに自分の墓を造った。けれど本当に王になると、王家の谷に王の格にふさわしい新しい墓を造り、サッカラの墓には葬られなかった。――サッカラで、ハーテムに聞いた。",
+      "factId": "eg_fact_cairo_horemheb_tomb",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "Saqqara",
+          "url": "https://egymonuments.gov.eg/en/archaeological-sites/saqqara",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "サッカラには、王になった将軍ホルエムヘブの墓がある。彼はここに葬られなかった。王位に就くと、王家の谷に王の格にふさわしい新しい墓を造ったため（「He was never buried here however, for, upon ascending the throne, he built a new tomb in the Valley of the Kings worthy of his royal rank.」）。"
         }
       ]
     }

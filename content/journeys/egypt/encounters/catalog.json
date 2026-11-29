@@ -68,6 +68,12 @@
         "鋏の穴が、ひとつ。"
       ],
       "carry": "journey"
+    },
+    {
+      "id": "eg_cairo_taameya",
+      "cityId": "cairo",
+      "nameJa": "アシュラフのターメイヤ",
+      "descriptionJa": "サッカラへのタクシーで、運転手のアシュラフが紙に包んで持たせてくれたターメイヤのサンドイッチ。"
     }
   ],
   "encounters": []
