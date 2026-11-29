@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createGame, type GameState } from "../domain";
 import { defaultJourneyId } from "../content/journeys";
 import {
-  deleteSaveData, keepJourneyMemory, LEARNING_KEY, loadGame, loadJourneyMemory, MEMORY_KEY, replaceWithNewJourney, SAVE_KEY, saveGame,
+  deleteSaveData, keepJourneyMemory, LEARNING_KEY, loadGame, loadJourneyMemory, MEMORY_KEY, replaceWithNewJourney, restoreJourneyMemory, SAVE_KEY, saveGame,
   type StorageLike,
 } from "./index";
 import { journeyPhysicalKey, parseJourneyPhysicalKey } from "./journey-storage";
@@ -45,6 +45,26 @@ describe("旅の思い出 (2026-11-19)", () => {
     expect(loadJourneyMemory(storage)).toEqual({ status: "invalid", raw: "{broken" });
     expect(keepJourneyMemory(storage, game(5), null).ok).toBe(false);
     expect(keepJourneyMemory(storage, game(5), "{broken")).toEqual({ ok: true });
+  });
+
+  // 2026-11-30: 「もう一度この旅を」 whose new journey is refused puts the memory back, so the slot stays as it was.
+  it("puts back the memory a refused start replaced, and leaves one another tab kept since", () => {
+    const storage = new MemoryStorage();
+    keepJourneyMemory(storage, game(10), null);
+    const shown = storage.getItem(MEMORY_KEY);
+    const finished = game(40);
+    keepJourneyMemory(storage, finished, shown);
+    restoreJourneyMemory(storage, finished, shown);
+    expect(storage.getItem(MEMORY_KEY)).toBe(shown);
+    // None before: none again.
+    const empty = new MemoryStorage();
+    keepJourneyMemory(empty, finished, null);
+    restoreJourneyMemory(empty, finished, null);
+    expect(empty.getItem(MEMORY_KEY)).toBeNull();
+    // Another tab's memory since then stays.
+    keepJourneyMemory(empty, game(50), null);
+    restoreJourneyMemory(empty, finished, null);
+    expect(loadJourneyMemory(empty).status === "loaded" && (loadJourneyMemory(empty) as { state: GameState }).state.revision).toBe(50);
   });
 
   it("starts the journey again over the finished save this tab observed, its revision from the start", () => {

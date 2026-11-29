@@ -62,5 +62,16 @@ describe("save slots", () => {
     base.data.set(other.physicalKey("dreamscape.save.v1"), "{broken");
     expect(saveToAnotherSlot(from, other, play).ok).toBe(false);
     expect(base.data.get(other.physicalKey("dreamscape.save.v1"))).toBe("{broken");
+    // The save written but its 旅の思い出 refused (storage full): the slot keeps no memory of the journey written over.
+    const full = journeyStorage(base, "milano", 2);
+    full.setItem(MEMORY_KEY, "former");
+    from.setItem(MEMORY_KEY, "kept");
+    const refusing = { ...full, setItem: (key: string, value: string) => {
+      if (key === MEMORY_KEY) throw new Error("QuotaExceededError");
+      full.setItem(key, value);
+    } };
+    expect(saveToAnotherSlot(from, refusing, { ...play, revision: 3 }).ok).toBe(false);
+    expect(loadGame(full)).toMatchObject({ status: "loaded", state: { revision: 3 } });
+    expect(full.getItem(MEMORY_KEY)).toBeNull();
   });
 });

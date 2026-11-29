@@ -155,6 +155,12 @@ export function validateTours(content: TourCheckContent): ContentWarning[] {
     else if (last.toPlaceId !== hotelPlaceId) {
       const walk = travel.routes.find((route) => route.fromPlaceId === last.toPlaceId && route.toPlaceId === hotelPlaceId && route.mode === "walk");
       if (!walk) fail(`ツアーの最後の行き先 ${last.toPlaceId} は宿でも、宿へ歩いて帰れる地点でもありません（Tour ends with no walk home）`);
+      // Ended before 21:00, the party must be able to be home by 21:00 (the fare home kept, as every save checks:
+      // minimumHomeFare); ended later, any return of the night does (2026-11-30: such a tour's end was refused, and play
+      // could not go on).
+      else if (minute < DAY_END && minute + walk.minutes > DAY_END)
+        fail(`ツアーの最後の行き先 ${last.toPlaceId} に ${clock(minute)} に着き、宿まで歩くと21:00を過ぎます。21:00より前に終わるツアーは、` +
+          `21:00までに宿へ歩いて帰れる所で終えるか、宿で終えてください（Tour ends with no walk home by 21:00）`);
       else if (minute + walk.minutes > DAY_END)
         warn(`Tour returns late: ${shown} ends at ${last.toPlaceId} at ${clock(minute)}, and the walk to the hotel ends after 21:00 (not stopped)`);
     } else if (minute > DAY_END) warn(`Tour returns late: ${shown} is back at the hotel at ${clock(minute)}, after 21:00 (not stopped)`);

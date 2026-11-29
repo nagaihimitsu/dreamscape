@@ -254,8 +254,11 @@ export const ops = {
     await expect(start).toHaveAccessibleName(ops.startLabel);
     await start.click();
     // A journey with an opening movie (manifest openingMovie) plays it first: skip it, as a player may. A browser that
-    // cannot play it ends it by itself, so it may be gone already.
-    if (await page.getByTestId("opening-movie").isVisible().catch(() => false))
+    // cannot play it ends it by itself, so it may be gone already. A title shown before the game's files (EarlyTitle)
+    // leaves the press to the game's own, so the movie may come a moment later: wait for it or for the title to go.
+    const movie = page.getByTestId("opening-movie");
+    await expect.poll(async () => await movie.isVisible() || !(await start.count()), { timeout: 30_000 }).toBe(true);
+    if (await movie.isVisible().catch(() => false))
       await page.getByTestId("opening-movie-skip").click().catch(() => undefined);
   },
   /** Title screen: the start button, whatever it says (「旅をはじめる」, or 「元のデータを退避して／残して新しく始める」 over an unreadable save). */

@@ -57,6 +57,16 @@ describe("response profile cross-file validation", () => {
     await expect(buildContent(fixture, false)).rejects.toThrow(/Ink randomness is forbidden.*RANDOM/);
   }, 30_000);
 
+  // AGENTS.md 「恋愛」: a confession's result never comes by chance; its file is checked as every date's (2026-11-30).
+  it("rejects a shuffle in a confession's Ink script", async () => {
+    const storyId = storyFileOf(dateData.dates.find((date) => date.kind === "confession")!.storyId);
+    const file = path.join(fixture, storySourceFile(storyId));
+    const source = await readFile(file, "utf8");
+    expect(source).toMatch(/# background:[^\n]*\n/);
+    await writeFile(file, source.replace(/(# background:[^\n]*\n)/, "$1{~今日は|今夜は}\n"));
+    await expect(buildContent(fixture, false)).rejects.toThrow(/Ink randomness is forbidden.*shuffle/);
+  }, 30_000);
+
   // 2026-11-15: a relationship repair's kind, repetition, choices and effects are its writer's; a repair that cannot
   // repeat is a warning, and only an ordinary date marked as one stops (counted twice).
   it("only warns about a recovery event that cannot repeat, whatever its choices and effects", async () => {

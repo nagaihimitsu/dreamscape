@@ -325,12 +325,19 @@ test("セーブ・ロード saves into the slot chosen and loads another slot's 
   expect(JSON.parse((await allStorage(page))[slot2]!)).toEqual(played);
   await ops.closeDialog(dialog);
 
-  // ロード of セーブ2 switches to its journey (saving is automatic: nothing is lost, so it asks nothing).
+  // ロード of セーブ2 switches to its journey (saving is automatic: nothing is lost, so it asks nothing). The journey's lock
+  // stays held across the switch: no 「読み込み中…」 of the lock or the content comes between (2026-11-30: it was let go and
+  // asked again, and the game's screen was built twice).
+  await page.evaluate(() => {
+    const seen = () => { if (document.querySelector("section.paper.intro")) (window as { introSeen?: boolean }).introSeen = true; };
+    new MutationObserver(seen).observe(document.body, { childList: true, subtree: true });
+  });
   dialog = await ops.openSaveLoad(page, "load");
   await dialog.getByTestId("save-slot-2").getByRole("button", { name: /をロード$/u }).click();
   await expect(page.getByTestId("tourism-guide")).toHaveCount(0);
   dialog = await ops.openSaveLoad(page, "load");
   await expect(dialog.getByTestId("save-slot-2")).toContainText("遊んでいる枠");
+  expect(await page.evaluate(() => (window as { introSeen?: boolean }).introSeen ?? false)).toBe(false);
   await ops.closeDialog(dialog);
 });
 

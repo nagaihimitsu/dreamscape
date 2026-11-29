@@ -1,4 +1,4 @@
-import { Story } from "inkjs";
+import { storyFrom } from "./ink-story";
 import type { SceneDone, SceneEntry, SceneOption } from "../src/content/scene-schemas";
 import { relationshipAxisLabels, type RelationshipAxis } from "../src/domain/relationship-change";
 import { bindItemReader } from "../src/story/items";
@@ -95,7 +95,7 @@ export function walkOptionPaths(input: { compiled: string; start?: string; conds
   const found = new Map<string, string[]>();
   let truncated = false;
   for (const assignment of condWalk(input.conds).assignments) for (const result of input.romance ? ["positive", "negative"] : [undefined]) {
-    const story = new Story(input.compiled);
+    const story = storyFrom(input.compiled);
     story.onError = (message) => { throw new Error(message); };
     story.BindExternalFunction("cond", (text: unknown) => typeof text === "string" && assignment[text] === true, true);
     bindItemReader(story, {}, input.itemIds);

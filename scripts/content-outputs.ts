@@ -8,6 +8,7 @@ import { JOURNEY_PART_MARKER } from "./dist-guard";
 import { JOURNEY_FILES_FILE, type JourneyFiles } from "./journey-files";
 import { WITHHELD_FILES_FILE, type WithheldFiles } from "./withheld-files";
 import { derivedImageDirectory } from "../src/content/code-images";
+import { DEFAULT_BACKGROUND_ID } from "../src/content/default-background";
 import { generatedScenesSchema } from "../src/content/scene-schemas";
 import { tourCatalogSchema } from "../src/content/tour-schemas";
 import { glossaryListSchema } from "../src/content/glossary";
@@ -27,6 +28,8 @@ export const GENERATED_DIRECTORY = "src/content/generated";
 export const BUILD_INFO_FILE = `${GENERATED_DIRECTORY}/build-info.json`;
 /** Which journey provides each tourism image, for the credits list (image-rights.ts imageJourneyIndex). */
 export const IMAGE_JOURNEYS_FILE = `${GENERATED_DIRECTORY}/image-journeys.json`;
+/** The shared default background alone (src/content/title-backdrop.ts: the title reads it before the game's files). */
+export const TITLE_BACKDROP_FILE = `${GENERATED_DIRECTORY}/title-backdrop.json`;
 /** Every journey's album images (album-images.ts albumImagesOf; the game reads each journey's from its journey part). */
 export const ALBUM_IMAGES_FILE = `${GENERATED_DIRECTORY}/album-images.json`;
 /** The SNS of every journey (sns-posts.ts validateSns; the game reads each journey's from its journey part). */
@@ -115,6 +118,9 @@ export function writeContentOutputs(
   // The game imports the validated, merged catalogs only from this mirror.
   // The catalogs the game reads at its start come in their schemas' form (content-validation.ts, game-forms.ts).
   writeContentMirror(sources, mirrorDirectory(root), validated.catalogOverrides, validated.cityForms);
+  const presentation = JSON.parse(readFileSync(path.join(mirrorDirectory(root), "romance/presentation.json"), "utf8")) as
+    { backgrounds?: Record<string, unknown> };
+  writeFileSync(path.join(root, TITLE_BACKDROP_FILE), `${JSON.stringify(presentation.backgrounds?.[DEFAULT_BACKGROUND_ID] ?? {}, null, 2)}\n`);
   // Vite serves and builds the game's images from this folder (publicDir in vite.config.ts).
   assemblePublicDirectory(new Map([...sources.publicFiles, ...derivedFiles]), generatedPublicDirectory(root));
   // Which journey each served file belongs to (the production build sorts its files by it for 「オフラインで遊ぶ」), and

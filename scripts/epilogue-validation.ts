@@ -1,4 +1,4 @@
-import { Story } from "inkjs";
+import { storyFrom } from "./ink-story";
 import { checkLinesWithoutChoice, latinNameValues } from "./ink-validation";
 import { forEachCondAssignment } from "./scene-conditions";
 import { parseStoryTags, type TagContext } from "../src/content/tags";
@@ -17,7 +17,7 @@ export function validateEpilogue(
     let scenarios = 0;
     for (const romanceStage of [1, 2, 3, 4]) {
       for (const endingReached of [false, true]) for (const latin of latinNameValues(compiled)) {
-        const story = new Story(compiled);
+        const story = storyFrom(compiled);
         bind(story);
         story.onError = (message) => {
           throw new Error(message);

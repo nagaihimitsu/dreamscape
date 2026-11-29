@@ -1,5 +1,6 @@
 import { Compiler, CompilerOptions, JsonFileHandler } from "inkjs/compiler/Compiler";
 import { Story } from "inkjs";
+import { storyFrom } from "./ink-story";
 import { bindMemoryReader } from "../src/story/memory";
 import { RELATIONSHIP_TONES, type RelationshipTone } from "../src/domain/romance-tone";
 import type { DateDefinition, EffectDefinition } from "../src/content/schemas";
@@ -64,7 +65,9 @@ export function compileInk(source: string, filename = "story.ink", includes: Rec
  * Inspect compiled instructions, not raw text: Ink removes comments and encodes
  * dialogue/string literals separately, so mentioning RANDOM in prose is safe. */
 export function validateNoInkRandom(compiled: string): void {
-  const forbidden = new Map([["rnd", "RANDOM"], ["srnd", "SEED_RANDOM"], ["lrnd", "LIST_RANDOM"]]);
+  // `seq` is a shuffle's pick ({~a|b}), Ink's own roll as RANDOM is (2026-11-30: it passed, and a confession could
+  // be decided by chance; the other sequences, {a|b}, {&a|b} and {!a|b}, follow the visits and stay allowed).
+  const forbidden = new Map([["rnd", "RANDOM"], ["srnd", "SEED_RANDOM"], ["lrnd", "LIST_RANDOM"], ["seq", "{~…} (a shuffle)"]]);
   const inspect = (value: unknown): void => {
     if (Array.isArray(value)) {
       for (const item of value) {
@@ -134,7 +137,7 @@ export function validateStory(
   // Set per walk: each assignment of the story's cond("…") texts (scene-conditions.ts).
   let bindConditions: (story: Story) => void = () => {};
   const createStory = () => {
-    const story = new Story(compiled);
+    const story = storyFrom(compiled);
     bindMemoryReader(story, memories.available, memories.known);
     bindConditions(story);
     story.onError = (message) => { throw new Error(message); };
@@ -308,7 +311,7 @@ export function validateStory(
 export function validateLearningTopic(compiled: string, context: TagContext, topicId: string): void {
   if (compiledConditionTexts(compiled).length)
     throw new Error(`cond("…") is not available in an English-note topic explanation (it is not a scene)`);
-  const story = new Story(compiled);
+  const story = storyFrom(compiled);
   story.variablesState.$("topic", topicId);
   let lines = 0;
   while (story.canContinue) {

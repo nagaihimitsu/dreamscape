@@ -1,7 +1,7 @@
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { contentSourcesFromTree, contentTreeFromFiles, selectJourneys } from "./content-sources";
-import { validateContent } from "./content-validation";
+import { checkSourceDates, validateContent } from "./content-validation";
 
 // validateContent works on loaded sources only: these tests build small
 // content trees in memory (nothing below `root` exists) and check rejections
@@ -187,5 +187,18 @@ describe("one journey layer with the core layer (selectJourneys)", () => {
     expect(() => validateContent(load(tree))).toThrow("Reference to another layer");
     // trip_b alone: the background is just unknown, which the later checks report.
     expect(() => validateContent(selectJourneys(load(tree), ["trip_b"]))).toThrow(NO_TOURISM);
+  });
+});
+
+// AGENTS.md 「出典や確認日を捏造しない」 (2026-11-30): a source is never checked on a day still to come; a writer a day
+// ahead of the build's UTC day passes.
+describe("source dates", () => {
+  const files = (checkedAt: string) => new Map([["content/journeys/trip/tourism/catalog.json",
+    Buffer.from(json({ assets: [{ id: "photo", checkedAt }] }))]]);
+  it("stops a checkedAt after tomorrow, and lets today and tomorrow pass", () => {
+    expect(() => checkSourceDates(files("2026-11-30"), "2026-11-30")).not.toThrow();
+    expect(() => checkSourceDates(files("2026-12-01"), "2026-11-30")).not.toThrow();
+    expect(() => checkSourceDates(files("2026-12-02"), "2026-11-30")).toThrow("Source checked in the future");
+    expect(() => checkSourceDates(files("2099-12-31"), "2026-11-30")).toThrow("content/journeys/trip/tourism/catalog.json");
   });
 });

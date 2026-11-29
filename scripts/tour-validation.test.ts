@@ -74,6 +74,9 @@ describe("tour checks of content:build (tour stage 2a)", () => {
     ["an end with no walk home", (input) => ({ ...input, cities: input.cities.map((item) => ({ ...item, travel: travel({ routes: [] }) })),
       tours: [{ ...input.tours[0], tour: tour({ steps: [leg("out", "tst_fort"), visit, leg("back", "tst_square")] }) }] }), "Tour ends with no walk home"],
     ["an offer at an unknown place", tour({ offers: [{ ...tour().offers[0], placeIds: ["tst_nowhere"] }] }), "Unknown offer place"],
+    // Ended at 20:50, the walk home ends after 21:00: no fare home on time could be kept, and the end was refused.
+    ["an end before 21:00 with no walk home by 21:00", tour({ steps: [leg("out", "tst_fort"), visit, leg("back", "tst_square", 470)] }),
+      "Tour ends with no walk home by 21:00"],
   ])("stops %s", (_label, change, message) => {
     const input = typeof change === "function" ? change(content()) : content([change]);
     expect(() => validateTours(input)).toThrow(message);
@@ -97,7 +100,7 @@ describe("tour checks of content:build (tour stage 2a)", () => {
     ["a leg without a documented fact", [tour({ steps: [{ ...leg("out", "tst_fort"), sources: [guess] } as Tour["steps"][number], visit, leg("back", "tst_hotel")] })], "Tour leg sources"],
     ["an arrival after the place closes", [tour({ steps: [leg("out", "tst_fort", 500), visit, leg("back", "tst_hotel")] })], "Tour schedule outside the windows"],
     ["a return to the hotel after 21:00", [tour({ steps: [leg("out", "tst_fort"), visit, leg("back", "tst_hotel", 500)] })], "Tour returns late"],
-    ["a walk home that ends after 21:00", [tour({ steps: [leg("out", "tst_fort"), visit, leg("back", "tst_square", 470)] })], "Tour returns late"],
+    ["a walk home after an end at 21:00 or later", [tour({ steps: [leg("out", "tst_fort"), visit, leg("back", "tst_square", 490)] })], "Tour returns late"],
     ["a desk at a tour-only place", [tour({ offers: [{ ...tour().offers[0], placeIds: ["tst_fort"] }] })], "Tour offer place out of reach"],
     ["an introduced offer without its introduction", [tour({ offers: [{ id: "friend", channel: "introduced", sellerJa: "知人", price: 0, sources: [fact, guess] }] })],
       "Introduced tour offer without its introduction"],
