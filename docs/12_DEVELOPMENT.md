@@ -72,7 +72,7 @@ Dreamscapeを開発・制作する人の入口です。起動とコマンド、�
 - **次にすることを書く。** 直し方を一文で言います。
 - 思いがけない例外のほかは、stack（コードの呼び出しの跡）を出しません。
 
-例（`scripts/album-images.ts`。文は単体テスト `scripts/album-images.test.ts` から）：
+例（`scripts/album-images.ts`）：
 
 ```text
 同じIDのアルバムの絵が2つあります：content/journeys/trip_a/public/assets/album/a_tower.webp と content/journeys/trip_b/public/assets/album/a_tower.jpg。ID はファイル名（拡張子を除く）で、すべての旅行編で1つだけにします。どちらかの名前を変えてください（Duplicate album image ID: a_tower）。
