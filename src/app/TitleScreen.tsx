@@ -103,6 +103,8 @@ export function TitleScreen({ art, problem, journeyChoice, saveSlots, start, aut
             <span aria-hidden="true"> →</span>
           </>}
         </button>
+        {/* Said aloud too: the pressed button, now unpressable, may lose the keyboard, and its new words go unheard. */}
+        <p className="sr-only" role="status">{start.waiting ? "読み込み中…" : ""}</p>
       </form>}
       <p className="fine-print">
         {autoSave ? "このブラウザに進行を自動保存します。" : "進行は手動でセーブできます。"}
