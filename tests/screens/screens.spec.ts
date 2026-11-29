@@ -133,7 +133,7 @@ const flows: FlowScene[] = [
     await toBattle(page);
     await playUntil(page, (state) => state.activeBattle?.phase === "result");
   } },
-  { scene: "flow-date", titleJa: "デート（行き先と訪問先の写真）", descriptionJa: "ドゥオモの対決とその後の道中交流「切れた三本目」（最初の選択）の後、ノヴェチェント美術館のデートを始める", open: async (page) => {
+  { scene: "flow-date", titleJa: "デート（行き先）", descriptionJa: "ドゥオモの対決とその後の道中交流「切れた三本目」（最初の選択）の後、ノヴェチェント美術館のデートを始める", open: async (page) => {
     await toBattle(page);
     await playUntil(page, (state) => state.activeBattle?.phase === "result");
     await ops.toFreeTimeThroughScenes(page);

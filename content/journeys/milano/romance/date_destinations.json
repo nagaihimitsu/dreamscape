@@ -317,12 +317,7 @@
           "claimType": "documented_fact",
           "claimJa": "フォンタナのネオン作品は手で曲げた管から成る。"
         }
-      ],
-      "referenceImage": {
-        "url": "https://www.museodelnovecento.org/percorsi/sala-fontana",
-        "labelJa": "作品を公式サイトで見る（外部）",
-        "backgroundNoteJa": "背景写真にネオン作品は写っていません"
-      }
+      ]
     },
     {
       "id": "milano_san_maurizio",

@@ -56,48 +56,6 @@
 .vn-background { position: absolute; inset: 0; z-index: -1; }
 .vn-background .canal-scene { width: 100%; height: 100%; }
 .vn-background .scene-stamp { display: none; }
-/* The visited place's reference photo (D17): a note and its external link,
-   top-left under the header, in the margin beside the portrait. */
-.date-reference {
-  position: absolute;
-  z-index: 1;
-  top: calc(var(--scene-top, 0px) + var(--ds-space-2));
-  left: var(--ds-space-2);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--ds-space-1);
-  /* Keep the reference in the margin beside the centered character's face.
-     A compact width also leaves room for the lower choice window. */
-  width: min(118px, calc(35% - var(--ds-space-2)));
-  padding: var(--ds-space-2) var(--ds-space-2) var(--ds-space-2);
-  border-radius: var(--ds-radius-control);
-  background: var(--ds-smoke);
-  color: var(--ds-on-dark);
-  font-size: var(--ds-text-small);
-  line-height: var(--ds-leading-tight);
-  overflow-wrap: anywhere;
-}
-/* The link is a pressable rectangle (§2.3): the talk's smoked glass with its white hairline, 44 px, ↗ for leaving the game. */
-.date-reference a {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--ds-space-1);
-  width: 100%;
-  min-height: var(--ds-press-small);
-  padding: var(--ds-space-1) var(--ds-space-2);
-  border: 0;
-  border-radius: var(--ds-radius-control);
-  background: var(--ds-action-fill);
-  -webkit-backdrop-filter: var(--ds-smoke-blur);
-  backdrop-filter: var(--ds-smoke-blur);
-  box-shadow: var(--ds-action-shadow);
-  color: var(--ds-action-ink);
-  text-shadow: var(--ds-action-text-shadow);
-  font-weight: var(--ds-weight-bold);
-  text-decoration: none;
-}
-.date-reference a:focus-visible { outline: var(--ds-edge-thick) solid var(--ds-focus); outline-offset: 0; box-shadow: var(--ds-focus-halo); }
 /* The portrait and the window are independent layers over the same backdrop.
    The layer is sized and placed on the area below the header (the whole scene
    where none lies over it) and clipped at that area's top edge only: the top 10.714 %
@@ -341,9 +299,6 @@
   .conversation-active #city-epilogue-screen { height: auto; }
   .conversation-active .vn-scene { height: auto; min-height: 480px; }
   .conversation-active .vn-scene[data-has-choices="true"] { min-height: 640px; }
-}
-@media (min-width: 701px) {
-  .date-reference { width: 240px; }
 }
 @media (max-width: 700px) and (orientation: portrait) {
   .vn-scene .vn-dialogue {

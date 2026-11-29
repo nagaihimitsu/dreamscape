@@ -87,31 +87,6 @@
               ],
               "additionalProperties": false
             }
-          },
-          "referenceImage": {
-            "type": "object",
-            "properties": {
-              "url": {
-                "type": "string",
-                "format": "uri"
-              },
-              "labelJa": {
-                "type": "string",
-                "minLength": 1,
-                "language": "ja"
-              },
-              "backgroundNoteJa": {
-                "type": "string",
-                "minLength": 1,
-                "language": "ja"
-              }
-            },
-            "required": [
-              "url",
-              "labelJa",
-              "backgroundNoteJa"
-            ],
-            "additionalProperties": false
           }
         },
         "required": [
