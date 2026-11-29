@@ -27,7 +27,7 @@ import argparse, json, re, shutil, subprocess, sys
 from pathlib import Path
 import numpy as np, cv2
 from PIL import Image, ImageDraw
-from rig_pixels import at_rig  # her drawings are kept at twice the rig's pixels (rig_pixels.py)
+from rig_pixels import RIG_SOURCE, at_rig  # her drawings are kept at twice the rig's pixels (rig_pixels.py)
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
@@ -98,7 +98,7 @@ if head == 'auto':
     H = rig['head']
     top = (((xx - H['cx']) / H['rx']) ** 2 + ((yy - H['cy']) / H['ry']) ** 2 <= 1) & (yy < 150)  # the cap and the top of the hair
     region = top | hair
-    a = np.asarray(at_rig(ROOT / 'authoring/characters/heroine/default_01/standing_01/neutral.png').convert('RGBA')).astype(np.float32)
+    a = np.asarray(Image.open(RIG_SOURCE).convert('RGBA')).astype(np.float32)
     b = np.asarray(Image.open(aligned).convert('RGBA')).astype(np.float32)
     difference = np.abs(a - b).max(-1)[region].mean()
     head = 'same' if difference < 25 else 'keep-hair'

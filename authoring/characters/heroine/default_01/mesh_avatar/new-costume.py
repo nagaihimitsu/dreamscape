@@ -30,11 +30,11 @@ import argparse, json, shutil
 from pathlib import Path
 import numpy as np, cv2
 from PIL import Image
-from rig_pixels import at_rig, at_size  # default_01's drawings are kept at twice the rig's pixels
+from rig_pixels import RIG_SOURCE, at_rig, at_size  # default_01's drawings are kept at twice the rig's pixels
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
-DEFAULT = ROOT / 'authoring/characters/heroine/default_01/standing_01/neutral.png'
+DEFAULT = RIG_SOURCE  # default_01's neutral at the rig's pixels, as drawn (rig_pixels.py)
 AVATAR = ROOT / 'public/assets/characters/heroine/default_01/standing_01/avatar'
 FACE = ROOT / 'public/assets/characters/heroine/face/standing_01'  # its sprites.json (served)
 FACE_ORIGINALS = ROOT / 'authoring/characters/heroine/face/standing_01'  # its drawings (lossless; served as WebP)
@@ -126,11 +126,21 @@ save('neutral', neutral)
 
 sheet_file = json.load(open(FACE / 'sprites.json'))
 sheet = sheet_file['layers']
+cut = cv2.GaussianBlur(keep, (0, 0), 1.2) if keep is not None else None  # where the outfit's own hair stays on top
 def sprite_of(name):
+    """A face drawing at the rig's pixels (for the still pictures), the outfit's hair cut out."""
     x, y, sw, sh = sheet[name]
     sprite = np.asarray(at_size(FACE_ORIGINALS / f'{name}.png', (sw, sh)).convert('RGBA')).astype(np.float32)
-    if keep is not None:
-        sprite[..., 3] *= 1 - cv2.GaussianBlur(keep, (0, 0), 1.2)[y:y + sh, x:x + sw]
+    if cut is not None:
+        sprite[..., 3] *= 1 - cut[y:y + sh, x:x + sw]
+    return sprite
+def kept_sprite_of(name):
+    """A face drawing at the pixels it is kept at (twice the rig's), the outfit's hair cut out there: the copy is the
+    shared drawing itself where no hair covers it (not brought down and upscaled again, which shifted its colours)."""
+    x, y, sw, sh = sheet[name]
+    drawing = Image.open(FACE_ORIGINALS / f'{name}.png').convert('RGBA')
+    sprite = np.asarray(drawing).astype(np.float32)
+    sprite[..., 3] *= 1 - cv2.resize(cut[y:y + sh, x:x + sw], drawing.size, interpolation=cv2.INTER_LINEAR)
     return sprite
 if keep is not None:
     # The face drawings with the outfit's hair cut out, for its own built/sprites/.
@@ -138,7 +148,7 @@ if keep is not None:
     if sprites_out.exists(): shutil.rmtree(sprites_out)
     sprites_out.mkdir(parents=True)
     for name in sheet:
-        Image.fromarray(np.clip(sprite_of(name), 0, 255).astype(np.uint8)).save(sprites_out / f'{name}.png', optimize=True)
+        Image.fromarray(np.clip(kept_sprite_of(name), 0, 255).astype(np.uint8)).save(sprites_out / f'{name}.png', optimize=True)
     json.dump(sheet_file, open(sprites_out / 'sprites.json', 'w'), indent=2)
     print(f'wrote {len(sheet)} face drawings with the outfit\'s hair cut out to {sprites_out}')
 
