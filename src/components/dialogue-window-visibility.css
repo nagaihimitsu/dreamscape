@@ -31,7 +31,7 @@
    twice, then it rests. The whole scene is the control (the first tap only
    shows the window); its focus ring is drawn on the cue. Under reduced motion
    there is no ring: the eye stands still. */
-.vn-window-restore { padding-bottom: calc(20px + var(--ds-safe-bottom)); }
+.vn-window-restore { padding-bottom: calc(var(--ds-space-6) + var(--ds-safe-bottom)); }
 .vn-window-restore:focus-visible { outline: none; }
 .vn-window-restore-hint {
   position: relative;

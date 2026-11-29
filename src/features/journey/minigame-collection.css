@@ -75,14 +75,14 @@ dialog.modal.minigame-collection-stage {
   left: 0;
   right: 0;
   margin: 0;
-  padding-top: calc(6px + var(--ds-safe-top));
+  padding-top: calc(var(--ds-space-2) + var(--ds-safe-top));
 }
 .minigame-collection-window {
   position: relative;
   z-index: 2;
   max-width: var(--ds-width-narrow);
   width: calc(100% - var(--ds-space-4));
-  margin: 0 auto calc(8px + var(--ds-safe-bottom));
+  margin: 0 auto calc(var(--ds-space-2) + var(--ds-safe-bottom));
   padding: var(--ds-space-3);
   border: var(--ds-edge-thin) solid var(--ds-line);
   border-radius: var(--ds-radius-control);

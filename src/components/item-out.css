@@ -16,7 +16,7 @@
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: max(clamp(10px, 3dvh, var(--ds-space-8)), calc(var(--notices-h, 0px) + var(--ds-space-2))) var(--ds-space-4) 0;
+  padding: max(clamp(var(--ds-space-2), 3dvh, var(--ds-space-8)), calc(var(--notices-h, 0px) + var(--ds-space-2))) var(--ds-space-4) 0;
   pointer-events: none;
 }
 /* Clear of what a scene keeps in the top left corner, drawn over this layer: a date's reference note (romance-scene.css:
