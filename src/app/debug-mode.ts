@@ -17,7 +17,7 @@ export const DEBUG_MODE_KEY = "dreamscape.debug-mode.v1";
  * The id of the sheet under a Debug session's bar (src/dev/DebugMode.tsx) where the game puts its Debug panels
  * (「この時点の候補」, SNS): they open over the scene from the bar's 「候補」, never pushing the scene down.
  */
-export const DEBUG_PANEL_SLOT = "debug-panel-slot";
+export const DEBUG_PANEL_SLOT = "creator-panels";
 const ON = "on";
 
 /**
