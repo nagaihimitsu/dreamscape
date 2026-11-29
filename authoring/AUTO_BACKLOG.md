@@ -51,6 +51,7 @@ Claude Code に、確認を挟まずに改善を続けさせるときの一覧�
 
 ## 済み
 
+- 点検を消した（5回目）：本番の旅行編（インド・ミラノ・ルアンパパーン・ウズベキスタン）の、書いた内容を固定するテスト38ファイル（約5,100行。分岐・差し込みの場面・デートの中身・交通のデータ・下書きの道具の出力など）。内容が壊れていないかは `content:build` と `test:walk` が確かめる。残したのは、最後まで遊べること（インドの `scenario`・ミラノの `full-route`）、いちばん安く回れること（インドの `budget`）、都市の終わりと次の都市への出発が1回の保存になること（インドの `auto-travel`、docs/10 が名指しする保存の決まり）。架空の見本の編（`sample_trip`）のテストは、仕組みを確かめる場なので全部残した。ウズベキスタン編は公開するときに安く回れるテストを足す（NUMBERS_GUIDE）。
 - 点検を消した（4回目）：下書きの台本の点検（`journey:scenario`・`journey-scenario-validation.ts` とそのテスト）、インド編の点検（`india:check`・`check-india-followup.ts`・`india-followup.ts` とそのテスト）、通し読みの書き出しのテスト。通し読み（`journey:readthrough`）は何も確かめない、書く人が台本を遊ぶ順に読む道具なので残した。準備のできぐあい（公開の道具が使う）・お金のつり合い（いちばん安く回れることのテストが使う）・声の変わった所（組み立てが使う）・移動の点検（都市の取り込みが使う）は残した。
 - 点検を消した（3回目）：画面の撮影と一覧（`npm run screens`・`scripts/dev/screens.ts`・`screen-gallery.ts`・`tests/screens/`・`playwright.screens.config.ts`・手動の確認の「Screens for review」）、資料の URL の例がどれも開くかを確かめるテスト、注意を保存して比べる道具（`content:warnings`・`content-warnings.ts` とそのテスト。組み立てが使う定数1つは `build-content.ts` に移した）。資料からも外した。
 - 点検を消した（2回目）：ミニゲームごとのテスト（11の遊びの rules・practice・skin・bot・lines・marks）とエンジンごとのテスト（6ファイル）、ホストの手触りのテスト（juice）、テストの雛形（`src/minigames/testing/`）、テストだけが使う試しの遊び手（`engines/*/bot.ts`）、一覧のテストの「各ゲームにテストファイルがある・規則の文を調べる」確認。約7,100行。残したのは、ホストの開始と結果・時計・種・一覧・代わり（fallback）・使い所（minigame-uses）・札（tag）。資料（docs/13・MINIGAME_FEEL_GUIDE）から雛形とボットの手順を外した。

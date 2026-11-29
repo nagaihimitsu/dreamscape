@@ -306,8 +306,7 @@ describe("save format v25 (docs/07: one format per version, no migration)", () =
       return state;
     };
     // Milan cleared; the Duomo's string put off, then taken (seen once, completed), the pick given at the Castello
-    // (its use names the encounter and option), and tram rides counted (planted: the writer is pinned in
-    // tests/journeys/milano/transport.test.ts).
+    // (its use names the encounter and option), and tram rides counted.
     let state = play(play(play(completedCity("milano"), "duomo_string", "leave"), "duomo_string", "case"), "castello_pick", "give");
     expect(state.seenEncounterIds).toEqual(["duomo_string", "castello_pick"]);
     expect(state.completedEncounterIds).toEqual(["duomo_string", "castello_pick"]);

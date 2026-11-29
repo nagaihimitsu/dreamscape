@@ -575,7 +575,6 @@ interface MiniGamePlayProps<Params, Outcome extends string> {
 - 場面の中を、遊ぶ人の操作（`listPlayerActions`）で進む。選択肢では分かれて全部たどる（同じ Ink の状態は1回。上限あり）。ミニゲームの所では、結果ごとに `{ kind: "minigame", outcome }` があることと、当てた後の状態が正しく（`validateGameState`）、保存して読み込むと同じで、選択肢の場を過ぎることを確かめ、その先も進む。
 - 全ての使い所に届いたこと。条件で隠れて届かない使い所は、名前を出して失敗する。直し方は、このテストの小さな表に開き方（関係値・フラグなど）を1行足す。
 - 使い所の引数で、全ての結果に規則で届くこと（`outcomeOf(autoRecord(o)) === o`）。規則は `import.meta.glob` で探すので、ゲームごとの配線は要らない。
-- 今のメヘターブ・バーグのテスト（`tests/journeys/golden_triangle/mehtab-bagh-cricket.test.ts`）は、その場面の物語の決まり（噛み合いが1回）を見るテストとして残し、結果を選ぶ所を `chooseMiniGameOutcome` に替える。
 
 ### 6.4 E2E
 
