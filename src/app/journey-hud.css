@@ -163,16 +163,14 @@
 .hud-actions :is(.hud-tool, .held-item-button, .hud-outfits-button)[aria-expanded="true"] .icon { color: var(--ds-hairline); }
 
 /* Over a story scene that waits for no choice (hud-view.ts, user decision
-   2026-11-11) the header shows only the place and time, 「ノート」, 「旅の記録」,
-   「セーブ・ロード」 and ≡メニュー (2026-11-29 user decision). The budget, the held
-   items and the screen's tool (手がかり帳) keep their room,
-   so neither the header nor the scene under it moves when they show at a
-   choice; hidden, they are neither seen, pressed, focused nor read. */
-.journey-hud[data-view="talk"] :is(.hud-wallet, .held-items, .hud-outfits, .hud-screen-tool > *) { visibility: hidden; }
+   2026-11-11) the row of keys is the same as in free time (2026-11-29 user decision:
+   one header for the talk and the walk, the held items and 「服」 too); only the
+   budget keeps its room, so neither the header nor the scene under it moves when it
+   shows at a choice; hidden, it is neither seen nor read. */
+.journey-hud[data-view="talk"] .hud-wallet { visibility: hidden; }
 /* In such a talk the header steps back further (2026-11-25 user decision, after comparing the talk with a romance game
    on an iPhone): the place and time show as the talk begins (and when its place changes: the plate's key), then fade
-   away after five seconds, keeping their room (still read by screen readers); 「ノート」, 「旅の記録」, 「セーブ・ロード」
-   and ≡メニュー stay, round marks without their words, as every key (its name for screen readers and voice control). At a choice ("all") the whole header shows
+   away after five seconds, keeping their room (still read by screen readers); the keys stay, round marks without their words, as every key (its name for screen readers and voice control). At a choice ("all") the whole header shows
    again; back in the talk, the place and time show again for a while. */
 .journey-hud[data-view="talk"] .hud-plate { animation: hud-plate-away var(--notice-long) linear forwards; }
 @keyframes hud-plate-away {

@@ -107,8 +107,8 @@ const noop = () => undefined;
  * time's 「地図」; HudScreenTool) and ≡メニュー (the game's main menu, named 「設定」
  * until 2026-11-14) with 画面の出典 and ゲームの設定.
  * Over a story scene
- * that waits for no choice (`view` "talk", hud-view.ts) the budget, the held items and the screen's tool keep their
- * room but are not shown (journey-hud.css); 「ノート」, 「旅の記録」, 「セーブ・ロード」 and ≡メニュー stay (2026-11-29).
+ * that waits for no choice (`view` "talk", hud-view.ts) the budget keeps its room but is not shown (journey-hud.css);
+ * the row of keys, the held items and 「服」 too, is the same as in free time (2026-11-29 user decision).
  * Its height is measured as `--hud-h` for the reserves of the scenes it lies over.
  * Its feedback (2026-11-13 user decision; display only, for changes in play): the held items' キラリ, their
  * 「NEW」 and their float as one is given away, 「…を手に入れました」 under it (ItemGainNotice), coins and
@@ -172,13 +172,15 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, scenePlaceJa,
     .filter((item) => itemUsableIn(game, item.id, game.currentCityId) && game.inventory[item.id] === "held")
     .map((item) => ({ id: item.id, name: item.nameJa, description: item.descriptionJa, lines: itemLines(game, item.linesJa), iconPath: item.iconPath }));
   const shown = view === "all";
+  // The held items and 「服」 show also over a talk (2026-11-29); a quiet line hides the whole header.
+  const keysShown = view !== "quiet";
   // 「服」 (2026-11-20): 普段の服 (the outfit this city gives her) and each outfit bought, her small picture in each.
   const bought = ownedOutfits(game);
   const outfitOptions: OutfitOption[] = [
     { id: null, name: "普段の服", picture: characterPicture("heroine", "neutral", { cityId: game.currentCityId }) },
     ...bought.map((outfit) => ({ id: outfit.id, name: outfit.nameJa, picture: characterPicture("heroine", "neutral", { costume: outfit.costume }) })),
   ];
-  const outfitsCue = useSeenChange(bought.map((outfit) => outfit.id).join("\n"), shown, itemsChange, replaced);
+  const outfitsCue = useSeenChange(bought.map((outfit) => outfit.id).join("\n"), keysShown, itemsChange, replaced);
   // The outfits' dot: one bought since the panel was last opened (a load brings none).
   const [outfitsOpenedAt, setOutfitsOpenedAt] = useState(0);
   // A quiet line hides the header (journey-hud.css): a focus left on one of its buttons goes to the line, which reads on.
@@ -190,8 +192,8 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, scenePlaceJa,
   const budgetCue = useSeenChange(game.travelBudget, shown, valueChange, replaced);
   const itemKey = items.map((item) => item.id).join("\n");
   // A line's item card flying into the bag: the bag's pop waits for it to land.
-  const itemsCue = useSeenChange(itemKey, shown && !itemFlight && !itemOutFlight, itemsChange, replaced);
-  const spentCue = useSeenChange(game.inventory, shown, spentChange, replaced);
+  const itemsCue = useSeenChange(itemKey, keysShown && !itemFlight && !itemOutFlight, itemsChange, replaced);
+  const spentCue = useSeenChange(game.inventory, keysShown, spentChange, replaced);
   // item_pouch (and a short vibration) as a new item's picture pops and キラリ crosses the bag, not for the items a load
   // brings; item_give as one given away or used leaves it.
   useEffect(() => {
@@ -259,9 +261,9 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, scenePlaceJa,
         {toast && <p key={toast.key} className="item-gain-notice hud-toast">{toast.text}</p>}
       </div>
       {coinsFlying && <HudFlight key={`coins-${budgetCue?.count}`} count={coins} to={budgetRef} />}
-      {itemFlight && <ItemShowFlight key={itemFlight.key} itemId={itemFlight.itemId} toBag={itemFlight.held && shown} />}
+      {itemFlight && <ItemShowFlight key={itemFlight.key} itemId={itemFlight.itemId} toBag={itemFlight.held && keysShown} />}
       {photoFlight && <PhotoShowFlight key={`photo-${photoFlight.key}`} flight={photoFlight} toRecords={view !== "quiet"} />}
-      {itemOutFlight && <ItemOutFlight key={`out-${itemOutFlight.key}`} itemId={itemOutFlight.itemId} toBag={itemOutFlight.held && shown} />}
+      {itemOutFlight && <ItemOutFlight key={`out-${itemOutFlight.key}`} itemId={itemOutFlight.itemId} toBag={itemOutFlight.held && keysShown} />}
     </div>
   );
 }
@@ -270,8 +272,8 @@ type Cue<C> = { change: C; count: number };
 
 /**
  * The changes of one of the header's values that the player has seen, for its cue (display only;
- * the header always shows the value itself). The budget and the held items wait for a choice over
- * a story scene (`shown` false, hud-view.ts), so a change made while they are hidden counts when
+ * the header always shows the value itself). The budget waits for a choice over a story scene, the held
+ * items for a line that is not quiet (`shown` false, hud-view.ts), so a change made while they are hidden counts when
  * they show again. Null until the first change; nothing on the first showing. `replaced`
  * (JourneyHud's): when it changes, the value then is taken as seen, with no cue.
  */
