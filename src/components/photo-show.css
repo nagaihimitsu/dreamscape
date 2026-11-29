@@ -6,7 +6,10 @@
    included (--photo-bottom, measured), and no higher than the area under the header and the notices there
    (--notices-h). Nothing dims the scene round it: the people and the place stay as they are, and a tap anywhere (the
    print too) reads on. The picture keeps its own ratio, at most about a quarter of the screen's height, and less where
-   the room above the window is shorter (--photo-room, measured). The album's pictures are the author's own art (never
+   the room above the window is shorter (--photo-room, measured). Over a line's choices it is as large as over a line
+   without them (2026-11-29 user decision): the room is measured down to the window's top, and the talk goes down for
+   the print into the room under the window (--photo-drop on the scene); only what still does not fit makes the picture
+   smaller (--photo-fit), so the print never rises under the header. The album's pictures are the author's own art (never
    credited), so a print just taken may develop through a filter. */
 
 /* The print's own colour, named once (docs/14 「物の書き物と写真」): a date stamp's orange ink. */
@@ -53,8 +56,9 @@
   height: auto;
   max-width: 100%;
   /* About a quarter of the screen at most, and within the room above the window, less the margin under it (its caption
-     on a line); never smaller than a small picture. */
-  max-height: max(64px, min(24dvh, calc(var(--photo-room, 100dvh) - var(--ds-space-8) - var(--ds-space-6))));
+     on a line); smaller only where the print would still be over the talk once the talk has gone down for it
+     (--photo-fit, PhotoShow.tsx); never smaller than a small picture. */
+  max-height: max(64px, min(24dvh, calc(var(--photo-room, 100dvh) - var(--ds-space-8) - var(--ds-space-6)), var(--photo-fit, 100dvh)));
   border-radius: 0;
 }
 .photo-print-margin {
@@ -87,6 +91,11 @@
 }
 /* A print with nothing in its margin keeps as much room under its picture as round it. */
 .photo-print:not(:has(.photo-print-margin)) { padding-bottom: var(--ds-space-2); }
+/* Short of room over a line's choices (PhotoShow.tsx PRINT_FITS), so that its picture keeps at least a small picture's
+   height: the margin without the stamp, then the picture alone. */
+.photo-print[data-fit="caption"] .photo-print-stamp { display: none; }
+.photo-print[data-fit="bare"] .photo-print-margin { display: none; }
+.photo-print[data-fit="bare"] { padding-bottom: var(--ds-space-2); }
 /* A photo just taken (data-taken): a short flash over the scene, then the print comes up a little turned and its picture
    develops, from a pale wash into its colours. */
 .photo-show-flash {

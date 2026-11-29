@@ -368,7 +368,9 @@
   .vn-scene .vn-dialogue {
     display: grid;
     margin-bottom: var(--vn-controls-row);
-    grid-template-rows: minmax(0, auto) minmax(var(--vn-window-room), auto);
+    /* A line's photo over its choices takes the talk down into the room under the window, as far as it needs
+       (--photo-drop, PhotoShow.tsx; 2026-11-29 user decision: the photo as large as over a line without choices). */
+    grid-template-rows: minmax(0, auto) minmax(max(0px, calc(var(--vn-window-room) - var(--photo-drop, 0px))), auto);
     grid-template-columns: minmax(0, 1fr);
   }
   .vn-scene .vn-dialogue > .vn-choices {

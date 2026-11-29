@@ -5,6 +5,7 @@ import { playCue, useSceneFastForward } from "../audio/sound-effects";
 import { CardFlight } from "./ItemShow";
 import type { Box } from "./item-show";
 import { DIALOGUE_WINDOW_ATTRIBUTE } from "./DialogueText";
+import { printPlace } from "./photo-place";
 import "./photo-show.css";
 
 // A line's `# photo:` shown on the scene (2026-11-12; the default since 2026-11-25, `# photo_show: small` keeps it to the
@@ -51,32 +52,94 @@ export function PhotoShowLayer({ photo }: { photo?: StoryPhoto }) {
   return <PhotoPrint key={image.id} imageId={image.id} path={image.path} caption={photo.caption} />;
 }
 
+/** How far the talk goes down for the print (set on the scene; romance-scene.css and battle.css take it from the room under the window). */
+const TALK_DROP = "--photo-drop";
+
 /**
- * Keeps the print above the dialogue window: the room under the print (`--photo-bottom`, from the layer's foot to the
- * window's top, its choices included) and the room it has above that (`--photo-room`, down from where the print may
- * begin under the header), in px, measured as the window grows or moves (a line's cards under it, its choices above it)
- * and as the screen changes. A scene without a window keeps the print at its foot.
+ * How a print too short of room keeps its picture at least a small picture's height (--ds-size-6): its margin first
+ * without the stamp (the place and time the header shows too), then without its words.
  */
-function useAboveWindow(ref: RefObject<HTMLDivElement | null>) {
+const PRINT_FITS = [undefined, "caption", "bare"] as const;
+
+/**
+ * Keeps the print above the talk, as large as over a line without choices (2026-11-29 user decision): the room it has
+ * (`--photo-room`, from where the print may begin under the header down to the window's top, as if no choices stood
+ * there), the talk taken down into the room under its window as far as the print needs (`--photo-drop` on the scene;
+ * none where a line's card hangs there), the picture smaller only by what still does not fit (`--photo-fit`; on a short
+ * screen its margin's words go first, PRINT_FITS), and the room under the print (`--photo-bottom`, from the layer's foot
+ * to the talk's top). In px, measured as the talk grows or moves (a line's cards under it, its choices above it), as the
+ * picture loads and as the screen changes. A scene without a window keeps the print at its foot.
+ */
+function useAboveWindow(layerRef: RefObject<HTMLDivElement | null>, printRef: RefObject<HTMLElement | null>) {
   useLayoutEffect(() => {
-    const layer = ref.current;
+    const layer = layerRef.current;
     const scene = layer?.parentElement;
-    if (!layer || !scene) return;
+    const print = printRef.current;
+    const picture = print?.querySelector("img");
+    if (!layer || !scene || !print || !picture) return;
     const measure = () => {
-      const dialogue = scene.querySelector(`[${DIALOGUE_WINDOW_ATTRIBUTE}]`)?.getBoundingClientRect();
+      // Measured with the talk where it stands and the print whole, its picture as large as it may be.
+      scene.style.setProperty(TALK_DROP, "0px");
+      layer.style.removeProperty("--photo-fit");
+      delete print.dataset.fit;
       const box = layer.getBoundingClientRect();
-      const top = Number.parseFloat(getComputedStyle(layer).paddingTop) || 0;
-      const windowTop = dialogue && dialogue.height > 0 ? dialogue.top : box.bottom;
-      layer.style.setProperty("--photo-bottom", `${Math.max(0, Math.round(box.bottom - windowTop))}px`);
-      layer.style.setProperty("--photo-room", `${Math.max(0, Math.round(windowTop - box.top - top))}px`);
+      const style = getComputedStyle(layer);
+      const printTop = box.top + (Number.parseFloat(style.paddingTop) || 0);
+      const gap = Number.parseFloat(style.getPropertyValue("--ds-space-2")) || 0;
+      const least = Number.parseFloat(style.getPropertyValue("--ds-size-6")) || 0;
+      const talk = scene.querySelector(`[${DIALOGUE_WINDOW_ATTRIBUTE}]`);
+      const talkBox = talk?.getBoundingClientRect();
+      const shown = talk && talkBox && talkBox.height > 0 ? { talk, box: talkBox } : undefined;
+      const talkTop = shown ? shown.box.top : box.bottom;
+      const pane = shown?.talk.querySelector(":scope > .vn-window, :scope > .battle-window")?.getBoundingClientRect();
+      const card = shown?.talk.querySelector(".line-cards")?.getBoundingClientRect();
+      const lowest = Math.max(pane?.bottom ?? talkTop, card && card.height > 0 ? card.bottom : 0);
+      const roomBelow = shown && pane ? shown.box.bottom - lowest : 0;
+      layer.style.setProperty("--photo-room", `${Math.max(0, Math.round((pane?.top ?? talkTop) - printTop))}px`);
+      // The talk down as far as the whole print needs; again where its choices, which scrolled in a shorter room, grow
+      // back into the room it leaves.
+      let drop = 0;
+      let droppedTop = talkTop;
+      for (let tries = 0; tries < 3; tries++) {
+        const more = printPlace({ printTop, printHeight: print.offsetHeight, talkTop: droppedTop, roomBelow: roomBelow - drop, gap }).drop;
+        if (!more) break;
+        drop += more;
+        scene.style.setProperty(TALK_DROP, `${drop}px`);
+        droppedTop = shown ? shown.talk.getBoundingClientRect().top : talkTop;
+      }
+      layer.style.setProperty("--photo-bottom", `${Math.max(0, Math.round(box.bottom - droppedTop))}px`);
+      // Still over the talk: the picture smaller by as much, again while its margin's words wrap more. Not before the
+      // picture has its size (its load measures again).
+      if (!picture.complete || !picture.naturalHeight) return;
+      const overTalk = () => printPlace({ printTop, printHeight: print.offsetHeight, talkTop: droppedTop, roomBelow: 0, gap }).over;
+      for (const fit of PRINT_FITS) {
+        if (fit) print.dataset.fit = fit;
+        layer.style.removeProperty("--photo-fit");
+        for (let over = overTalk(), tries = 0; over > 0 && tries < 4; over = overTalk(), tries++)
+          layer.style.setProperty("--photo-fit", `${Math.max(0, picture.offsetHeight - over)}px`);
+        if (picture.offsetHeight >= least) break;
+      }
     };
     measure();
-    const observer = new ResizeObserver(measure);
+    // Later changes are measured on the next frame: the talk's own size changes with its going down.
+    let frame = 0;
+    const later = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(measure);
+    };
+    const observer = new ResizeObserver(later);
     observer.observe(layer);
-    const dialogue = scene.querySelector(`[${DIALOGUE_WINDOW_ATTRIBUTE}]`);
-    if (dialogue) observer.observe(dialogue);
-    return () => observer.disconnect();
-  }, [ref]);
+    observer.observe(print);
+    const talk = scene.querySelector(`[${DIALOGUE_WINDOW_ATTRIBUTE}]`);
+    if (talk) observer.observe(talk);
+    picture.addEventListener("load", measure);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      picture.removeEventListener("load", measure);
+      scene.style.removeProperty(TALK_DROP);
+    };
+  }, [layerRef, printRef]);
 }
 
 function PhotoPrint({ imageId, path, caption }: { imageId: string; path: string; caption?: string }) {
@@ -85,8 +148,8 @@ function PhotoPrint({ imageId, path, caption }: { imageId: string; path: string;
   const [taken] = useState(() => fresh?.imageId === imageId);
   const stamp = stampOf?.(imageId);
   const layer = useRef<HTMLDivElement>(null);
-  useAboveWindow(layer);
   const ref = useRef<HTMLElement>(null);
+  useAboveWindow(layer, ref);
   useEffect(() => {
     if (taken && fresh?.sound) playCue("album_photo");
   // Once, as the print appears.

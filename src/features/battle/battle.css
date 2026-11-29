@@ -303,7 +303,7 @@
   /* The story scenes' grid (romance-scene.css): the choices, the window's room with the window at its top. */
   .battle-screen[data-talk] .battle-paper-shell {
     display: grid;
-    grid-template-rows: minmax(0, auto) minmax(var(--vn-window-room), auto);
+    grid-template-rows: minmax(0, auto) minmax(max(0px, calc(var(--vn-window-room) - var(--photo-drop, 0px))), auto);
     grid-template-columns: minmax(0, 1fr);
   }
   .battle-screen[data-talk] .battle-paper-shell > .vn-choices {
