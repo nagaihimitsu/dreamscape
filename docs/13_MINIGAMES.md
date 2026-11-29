@@ -99,7 +99,7 @@
 ゲームの関数：
 
 - `src/domain/minigame.ts` に2つ。`openMiniGame(state)` は、いま開いている場面のフレームの `minigame` を返す（無ければ null）。`chooseMiniGameOutcome(state, outcome, revision, nextRoll)` は、結果の `# option:` の選択肢を探し、その画面の選択肢のボタンと同じ操作（`src/domain/player-action.ts` の `playerActionChange` の `*_choose`）を当てる。場面の種類から選ぶ関数への表は、この1つ（遊ぶ人の操作の表）だけ。
-- GameApp は、5つの画面に同じ `onMiniGameOutcome` を渡す。
+- GameApp は、5つの画面に同じ選び方（`MiniGameProvider` の `onOutcome`。`src/app/useMiniGameEnvironment.tsx`）を渡す。
 - 遊ぶ人の操作の一覧（`listPlayerActions`）は、ミニゲームの所では選択肢の代わりに `{ kind: "minigame", outcome }` を結果ごとに出す。画面が出すのも開始のボタンで、選択肢ではないから。
 
 ### 1.6 クリア後のミニゲーム集（2026-11-20のユーザー判断）
@@ -327,7 +327,7 @@ interface MiniGamePlayProps<Params, Outcome extends string> {
 - おまかせ：`Play` に `auto` を渡す。遊ぶ間、画面のどこかを押すか Enter・Space で、すぐ結果へ飛ぶ（待ち時間を減らす決まり、2026-11-13）。
 - ヒロインの反応：遊ぶ間、皮が `react(kind, lineJa?)` で、帯の左下に彼女の顔（立ち絵の顔の切り抜き `CharacterFace`、64px）と短い吹き出しを0.9秒出す（1.5秒に1回まで）。`kind` と顔：`cheer` 嬉しい（happy）・`surprise` 大きな驚き（surprised_big）・`laugh` 笑う（teasing_big）・`tease` からかう（teasing）・`oops` あっ（surprised）。必ず見せる瞬間（メヘンディで文字を見つけた時）は `react(kind, lineJa, { over: true })` で、1.5秒の間と出ている反応を越えて出す（2026-11-14）。場の彼女の立ち絵（`cast.heroine`）も同じ顔になる。画面は `cast` に彼女の見た目（その行の表情・場面の衣装）だけを渡し、枠が描く（デートの画面が遊ぶ間ずっと真顔だった不具合の直し）。台詞はキャラクターバイブルを読んでから書く（AGENTS）。
 - 手応えの道具（`juice`。値は試遊の報告 group3 6.4）：`hitStop(ms?, target?)`（40〜150ms、既定90。時計を止め、当たった物を±3→±1pxで震わせる）、`shake("s" | "m" | "l")`（縦2px・120ms、縦横4px・200ms、8px・320ms。0.85倍ずつ収まる）、`flash("hit" | "big")`、`burst(要素か場の0〜1の点, "star" | "ring" | "dust" | "splash", size?)`（6つまで、濃い2pxの縁で明るい写真の上でも見える、400ms以内）、`squash(target, "press" | "land" | "pop")`、`denied(target)`（押しても何も起きない物：小さく揺れて `ui_denied`。押して無反応を作らない）。Web Animations の `translate`・`scale` で描くので、皮の `transform` と重なる。動きを減らすと、`shake`・`flash`・`burst`・`squash` は何もせず、`hitStop` は止めるだけ、`denied` は音だけ。
-- 選ぶ：`onMiniGameOutcome(outcome)`。1回の遊びで選ぶのは1回だけ。ゲームが断ったら（起きないはず。6.3 が確かめる）、「今はこの結果を選べません」と出して開始のボタンへ戻る。
+- 選ぶ：`onOutcome(outcome)`。1回の遊びで選ぶのは1回だけ。ゲームが断ったら（起きないはず。6.3 が確かめる）、「今はこの結果を選べません」と出して開始のボタンへ戻る。
 - 二度押し：枠の数えが無い遊び（と「もう一回」）を始めた直後（今の0.45秒）の押しは、開始のボタンの2回目として捨てる。ただし、なぞるゲーム（`controls: "drag"`。最初のなぞりをすぐ始めてよい）では、押したボタンのあった所（周り12px）に落ちた押しだけを捨てる（キーの押しは時間だけで捨てる）。ローティーで0.45秒以内に始めたなぞりが消えた不具合の直し（group2 N10）。
 - 動きを減らす：`still` を渡し、層に `data-still` を付けて、CSS のアニメーションと transition を止める。遊びに要る動き（飛んでくる球、針）は、`Play` が時計から JS で描くので止まらない。
 - フォーカス：始めると、層の主な操作（`data-minigame-primary` の要素。無ければ層）へ。中断すると開始のボタンへ。結果の後は、次のフレームの画面の決まりのまま。
@@ -648,7 +648,7 @@ interface MiniGamePlayProps<Params, Outcome extends string> {
 | R2 | `cue_tap` のエンジンを作る：`src/domain/cricket-batting.ts` の時刻の規則を一般にし（前置き・近づく・ちょうど・近い・押さない）、`CricketBatting.tsx` からメーターと「振る」と時刻の扱いを移す | M |
 | R3 | クリケットを皮にする：`src/minigames/cricket_batting/`（定義、写しの表、場の絵の `Skin.tsx`、`skin.css`。class を `mg-cricket-batting-…` に）。今の規則のテストを雛形とエンジンのテストへ | M |
 | R4 | 枠：`MiniGame.tsx` と `CricketBatting.tsx` の枠の部分（層、結果の文、読み上げ、フォーカス、裏に回ったとき）を `host/` へ移す。足すもの：時計と一時停止、中断、おまかせを押して飛ばす、読み込みと失敗のとき、`seed`、`status`、`MiniGameProvider`。`minigame.css` を枠と皮に分ける | L |
-| R5 | 5つの画面に `ChoicePoint`・`MiniGameSlot`・`cast`。RomanceScene の特別な所を消す。GameApp は `MiniGameProvider` と `onMiniGameOutcome` を1つ | M |
+| R5 | 5つの画面に `ChoicePoint`・`MiniGameSlot`・`cast`。RomanceScene の特別な所を消す。GameApp は `MiniGameProvider` と `onOutcome` を1つ | M |
 | R6 | ゲームの関数：`src/domain/minigame.ts`（`openMiniGame`・`chooseMiniGameOutcome`）、`player-action.ts` に `minigame` の操作 | S |
 | R7 | フレームの保存の形：`minigame.params`（任意）と、登録と札を読む関数での検査 | S |
 | R8 | ビルド：全ての `walkScene` で `miniGames: true`、告白のデートで `false`（理由の文）。引数の zod、おまかせの輪のエラー、`later` の注意、`minigame-uses.json` | M |
