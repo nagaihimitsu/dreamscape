@@ -1,10 +1,5 @@
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import { allRewardRules, battles, scenes, tourismClues, type BattleDefinition } from "../../../src/content";
-import type { RewardRule } from "../../../src/content/journey-schemas";
-import { battleTagApGained } from "../../../src/domain/battle";
-import { BattleRewards } from "../../../src/features/journey/BattleRewards";
+import { battles, scenes, tourismClues, type BattleDefinition } from "../../../src/content";
 import { getJourney, getJourneyForCity } from "../../../src/content/journeys";
 import type { SceneEntry } from "../../../src/content/scene-schemas";
 import { getBattleResultExits } from "../../../src/domain/chapter";
@@ -135,7 +130,7 @@ describe("a reasoning quiz placed at the epilogue (the sample's coach stop)", ()
     expect(getBattleResultExits(result)).toEqual({ epilogue: false, leave: true });
     const left = restore(leaveBattleToFreeTime(result, result.revision, () => 0));
     expect(leaveBattleToFreeTime(left, result.revision, () => 0)).toBe(left);
-    expect(left).toMatchObject({ activeBattle: null, battleRewardReceipt: null });
+    expect(left).toMatchObject({ activeBattle: null });
     const epilogue = left;
     expect(epilogue.activeEpilogue).not.toBeNull();
     expect(epilogue.occasion).toMatchObject({ kind: "epilogue", at: "main:epilogue", ran: ["epilogue"], started: [QUIZ] });
@@ -145,53 +140,24 @@ describe("a reasoning quiz placed at the epilogue (the sample's coach stop)", ()
   });
 
   it("gives its head # on_done: and its choices' tags once (its first play), not on a reload or a second tap; # repeat: once never runs it again", () => {
-    // As content:build would write `# on_done: money +7` and the first choice's `# money: +3` and `# ap: -1` (the sample writes none).
+    // As content:build would write `# on_done: money +7` and the first choice's `# money: +3` (the sample writes none).
     patchScene(QUIZ, (scene) => ({ ...scene, done: { money: 7 },
-      options: scene.options.map((option) => (option.id === "ask_which_three" ? { ...option, money: 3, ap: -1 } : option)) }));
+      options: scene.options.map((option) => (option.id === "ask_which_three" ? { ...option, money: 3 } : option)) }));
     const before = cleared(true);
     const started = toEpilogue(before);
     const budget = started.travelBudget;
-    expect(started.ap).toBeGreaterThan(0);
     const result = playBattleToResult(started, { after: (next) => reload(next) });
     expect(result.activeBattle?.appliedOptionIds).toEqual(["ask_which_three"]);
     expect(result.travelBudget).toBe(budget + 3 + 7);
-    expect(result.ap).toBe(started.ap - 1);
     // Leaving the reloaded result, twice: nothing more.
     const left = restore(leaveBattleToFreeTime(reload(result), result.revision, () => 0));
     expect(left.travelBudget).toBe(budget + 10);
-    expect(left.ap).toBe(started.ap - 1);
     // Once played, its turn is passed (repeat once): a later moment of the same kind goes on without it.
     const played = restore({ ...before, battleRecords: left.battleRecords, travelBudget: left.travelBudget });
     expect(momentStepAvailability(played, QUIZ)).toEqual({ available: false, reason: "もう遊んだクイズです。" });
     const passed = toEpilogue(played);
     expect(passed.activeBattle).toBeNull();
     expect(passed.occasion).toMatchObject({ at: "main:epilogue", started: [] });
-  });
-
-  it("shows the AP its tags gave in its result screen's total (a choice's # ap:, the head's # on_done: ap)", () => {
-    const rewards = (state: GameState) => renderToStaticMarkup(createElement(BattleRewards, { game: state }));
-    // Without AP tags (the sample's): nothing gained. The screen shows the total only (2026-11-20 user decision: no
-    // breakdown under it).
-    const plain = playBattleToResult(toEpilogue(cleared(true)));
-    expect(battleTagApGained(plain)).toBe(0);
-    expect(rewards(plain)).toContain(">+0<");
-    // As content:build would write `# on_done: ap +2` and the first choice's `# ap: +1` (with their scene_tag rules).
-    patchScene(QUIZ, (scene) => ({ ...scene, done: { ap: 2 },
-      options: scene.options.map((option) => (option.id === "ask_which_three" ? { ...option, ap: 1 } : option)) }));
-    const rules = allRewardRules as RewardRule[];
-    const tagRules: RewardRule[] = [
-      { id: `${QUIZ}__on_done`, sceneId: QUIZ, trigger: "scene_tag", ap: 2, minScore: null, titleJa: "三時に出た馬車" },
-      { id: `${QUIZ}__ask_which_three`, sceneId: QUIZ, trigger: "scene_tag", ap: 1, minScore: null, titleJa: "三時に出た馬車" },
-    ];
-    rules.push(...tagRules);
-    undo.push(() => { for (const rule of tagRules) rules.splice(rules.indexOf(rule), 1); });
-    const started = toEpilogue(cleared(true));
-    const result = playBattleToResult(started);
-    expect(result.ap - started.ap).toBe(3);
-    expect(battleTagApGained(result)).toBe(3);
-    expect(rewards(result)).toContain(">+3<");
-    // A second play (repeat always, the records of the first) gives nothing, and says so.
-    expect(battleTagApGained({ ...result, battleRecords: result.battleRecords.map((record) => ({ ...record, attempts: 2 })) })).toBe(0);
   });
 
   it("repeated always, it runs again, and gives nothing more: its tags apply on the first play only", () => {

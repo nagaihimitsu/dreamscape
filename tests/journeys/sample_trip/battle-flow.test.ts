@@ -1,6 +1,6 @@
 // The sample journey's battles, each one flow (the unified event design, stage 5; fictional content): the game
 // answers -> quiz(n) -> and -> reasoning -> with its existing screens, every step saves and resumes (restored from JSON and
-// checked with validateGameState) without scoring, recording, rewarding or applying a choice's tags twice, and the
+// checked with validateGameState) without scoring, recording or applying a choice's tags twice, and the
 // conversation's choices apply their tags once per battle (decision 10): on its first play, once in a run.
 import { readFileSync } from "node:fs";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
@@ -143,7 +143,7 @@ describe("a battle as one flow (stage 5): the sample's battles", () => {
     expect(question.activeBattle).toMatchObject({ phase: "question", roundIndex: 1, reasoning: { status: "accepted" } });
   });
 
-  it("saves and resumes at every step with the same result, records and rewards as a straight play, for B and C", () => {
+  it("saves and resumes at every step with the same result, and records as a straight play, for B and C", () => {
     const plans: [string, Plan][] = [[MARKET, { answers: [true, false, true], reasoning: ["press", "failure", "press"] }],
       [LIBRARY, { answers: [false, true, true], reasoning: ["failure", "failure"] }]];
     for (const [battleId, plan] of plans) {
@@ -154,7 +154,6 @@ describe("a battle as one flow (stage 5): the sample's battles", () => {
       expect(advanceBattle(state, state.revision)).toBe(state);
       const left = leaveBattle(state, state.revision);
       expect(leaveBattle(left, state.revision)).toBe(left);
-      expect(left.claimedRewardIds.filter((id) => state.claimedRewardIds.includes(id))).toEqual(state.claimedRewardIds);
     }
   });
 

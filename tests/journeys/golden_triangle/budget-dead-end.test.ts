@@ -41,7 +41,7 @@ describe("Golden Triangle: out of money in a city", () => {
     const others = jaipurDates.filter((id) => id !== "gt_jaipur_date_johari_bazaar");
     expect(isBudgetDeadEnd(at(afterSight, { money: home + 500, placeId: "jaipur_amber_fort", played: others }))).toBe(false);
     expect(isBudgetDeadEnd(at(afterSight, { money: home + 499, placeId: "jaipur_amber_fort", played: others }))).toBe(true);
-    // With the relationship at stage 2 the rooftop confession (the inn, no AP, no money) opens tonight: not by day while it is
+    // With the relationship at stage 2 the rooftop confession (the inn, no money) opens tonight: not by day while it is
     // to come; once it is played, nothing is left.
     const close = { ...afterSight, romanceStage: 2 as const };
     expect(isBudgetDeadEnd(at(close, { money: 0, played: jaipurDates }))).toBe(false);

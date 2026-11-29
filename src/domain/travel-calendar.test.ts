@@ -21,8 +21,8 @@ describe("fictional travel calendar", () => {
     expect(lotus.closedWeekdays).toEqual([0]);
     expect(taj.closedWeekdays).toEqual([4]);
     for (const [place, weekday] of [[lotus, 0], [taj, 4]] as const) {
-      const snapshot = { currentPlaceId: "hotel", hotelPlaceId: "hotel", day: 1, minute: 600, ap: 3, travelBudget: 10, weekday };
-      const event = { id: "fixture_event", placeId: place.id, activityMinutes: 30, apCost: 0 };
+      const snapshot = { currentPlaceId: "hotel", hotelPlaceId: "hotel", day: 1, minute: 600, travelBudget: 10, weekday };
+      const event = { id: "fixture_event", placeId: place.id, activityMinutes: 30 };
       const outward = { fromPlaceId: "hotel", toPlaceId: place.id, mode: "walk" as const, minutes: 5, cost: 0 };
       const back = { ...outward, fromPlaceId: place.id, toPlaceId: "hotel" };
       expect(planTravelEvent(snapshot, event, outward, back, place)).toEqual({ ok: false, reason: "closed_day" });

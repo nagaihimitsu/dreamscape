@@ -3,14 +3,13 @@
 // Each step lists what the player can do now (listPlayerActions: the screens' own availability
 // rules), takes one of those actions as GameApp's commit does (applyPlayerAction), saves and loads
 // it with the game's own saveGame / loadGame, and checks:
-// - safety: the state passes validateGameState, AP stays within 0..cap, AP changes only by the
-//   rewards whose IDs are newly recorded (each ID once) minus the AP of a date started in that step,
-//   every offered action changes the state, and the save → load round trip gives the same state;
+// - safety: the state passes validateGameState, every offered action changes the state, and the
+//   save → load round trip gives the same state;
 // - liveness: before the end of the journey there is always something to do (zero actions = stuck);
 // - progression (unified event design stage 2b): a city not yet cleared can still be cleared — the
 //   build's progression check (scripts/progression-check.ts) run from the current state finds a way
-//   to its finale ("the city can no longer be cleared" otherwise). Money and AP that no longer cover
-//   the main parts or dates a city's finale still needs are listed in the summary, never failed
+//   to its finale ("the city can no longer be cleared" otherwise). Money that no longer covers
+//   the main parts a city's finale still needs is listed in the summary, never failed
 //   (they are set when balancing the finished scenario);
 // - progress (the fixed run only): every start's run leaves its first city at least once (a departure,
 //   or the end of the journey from its last city), and the walks clear every city of every available
@@ -31,24 +30,20 @@
 // DREAMSCAPE_WALK_STEPS (steps per seed) widen it (e2e-explore.yml's walk job, run by hand).
 import { screenFor } from "../../src/domain/screen";
 import { itemUsableIn } from "../../src/domain/item-cities";
-import { usableAp, usableMoney } from "../../src/domain/reservations";
-import { placeSceneById } from "../../src/domain/scene-effects";
-import { mainScene, sceneOfAddress, taggedDateScene } from "../../src/domain/reservations";
-import { momentQuizBattle, type SceneEntry } from "../../src/content/scene-schemas";
+import { usableMoney } from "../../src/domain/reservations";
+import { momentQuizBattle } from "../../src/content/scene-schemas";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { afterAll, describe, expect, it } from "vitest";
-import { allRewardRules, balance, battles, cityContents, dates, episodes, getCityContent, getTour, journeyConfig, landmarks, progression, scenes, tourismClues, tours } from "../../src/content";
+import { balance, battles, cityContents, dates, episodes, getCityContent, getTour, journeyConfig, landmarks, scenes, tourismClues, tours } from "../../src/content";
 import { isTourOnlyPlace } from "../../src/content/travel-schemas";
 import { bookTour, cancelTourBooking } from "../../src/domain/tour";
 import { spendableMoney } from "../../src/domain/conditions";
 import {
-  apShortNow, canStillClearCity, mainPaymentsOf, moneyShortNow, sceneItemsOf, tourProgression, type ProgressionContent, type ProgressionSnapshot,
+  canStillClearCity, mainPaymentsOf, moneyShortNow, sceneItemsOf, tourProgression, type ProgressionContent, type ProgressionSnapshot,
 } from "../../scripts/progression-check";
 import { encounters } from "../../src/content/encounters";
-import { getJourney, journeys } from "../../src/content/journeys";
-import { cityFinaleResult, cityStart, playBattleToResult, playMomentUntil } from "../../src/dev/scenario-builders";
-import { leaveBattleToFreeTime } from "../../src/domain/encounter";
-import { openEpilogue } from "../../src/domain/occasion";
+import { journeys } from "../../src/content/journeys";
+import { cityStart } from "../../src/dev/scenario-builders";
 import { getActiveBattleContent } from "../../src/domain/battle";
 import { storyBattlesForCity } from "../../src/domain/chapter";
 import { isJourneyComplete } from "../../src/domain/city-travel";
@@ -162,7 +157,7 @@ function pick(state: GameState, actions: PlayerAction[], next: () => number): Pl
 /** The content the progression check reads, from the runtime catalogs (the same check as content:build's). */
 const progressionContent: ProgressionContent = {
   journeys, episodes, storyBattles: journeyConfig.storyBattles, battles, landmarks, encounters: encounters.encounters, items: encounters.items, dates,
-  rewards: allRewardRules, romance: progression, sceneItems: sceneItemsOf(scenes), clues: tourismClues,
+  sceneItems: sceneItemsOf(scenes), clues: tourismClues,
   momentQuizIds: scenes.flatMap((scene) => momentQuizBattle(scene) ?? []),
   // Registered cities only (a journey may list cities not built yet).
   travel: playable.flatMap((journey) => journey.cities).filter((city) => city.id in cityContents).map((city) => {
@@ -182,74 +177,14 @@ const snapshotOf = (state: GameState): ProgressionSnapshot => ({
   couple: state.confessionStatus === "accepted", romanceStage: state.romanceStage, cityDay: state.travel.day,
   journeyDay: state.travel.calendar?.journeyDay, money: spendableMoney(state),
 });
-/** Seeds whose walk had too little money or AP for what a city's finale still needs, by city (the summary; never failed). */
-const shortOf = { money: new Map<string, Set<number>>(), ap: new Map<string, Set<number>>() };
+/** Seeds whose walk had too little money for what a city's finale still needs, by city (the summary; never failed). */
+const shortOf = { money: new Map<string, Set<number>>() };
 const noteShort = (kind: keyof typeof shortOf, cityId: string, seed: number) => {
   if (!shortOf[kind].has(cityId)) shortOf[kind].set(cityId, new Set());
   shortOf[kind].get(cityId)!.add(seed);
 };
 const hasFinale = (cityId: string) => episodes.some((episode) => episode.cityId === cityId && episode.kind === "city_finale");
 
-function ruleAp(id: string): number {
-  const rule = allRewardRules.find((item) => item.id === id);
-  if (!rule) throw new Error(`no reward rule has the recorded ID ${id}`);
-  return rule.ap;
-}
-/** AP the step spent: only starting a date costs AP (startDate). */
-function spentAp(previous: GameState, next: GameState): number {
-  const active = next.activeDate;
-  if (!active || previous.activeDate?.runId === active.runId) return 0;
-  const date = dates.find((item) => item.id === active.dateId);
-  if (!date) throw new Error(`no date has the started ID ${active.dateId}`);
-  return date.apCost;
-}
-const optionAp = (scene: SceneEntry | undefined, optionId: string | undefined) => scene?.options.find((option) => option.id === optionId)?.ap ?? 0;
-/**
- * AP the step's scene tags gave or spent (stage 3a): a choice's # ap: (a place scene's, a guide's not re-read, an
- * epilogue's, a tagged date's not replayed, a battle conversation's on the battle's first play, once per choice) and
- * # on_done: ap (a place scene's when it closes done; a battle's head, when its first result is recorded: a moment quiz's
- * reward AP is written so, 2026-11-18). Other main parts' # on_done: ap has no content yet.
- */
-function tagAp(previous: GameState, next: GameState, action: PlayerAction): number {
-  const encounter = previous.activeEncounter;
-  const place = encounter && placeSceneById(encounter.encounterId);
-  if (action.kind === "encounter_choose" && place)
-    return optionAp(place, encounter.frame.choices.find((choice) => choice.index === action.index)?.optionId);
-  if ((action.kind === "encounter_finish" || action.kind === "encounter_next") && place && next.activeEncounter?.runId !== encounter.runId)
-    return (encounter.chosen ?? []).some((item) => place.options.find((option) => option.id === item.optionId)?.later) ? 0 : place.done.ap ?? 0;
-  const tourism = previous.activeTourism;
-  if (action.kind === "guide_choose" && tourism && !tourism.replay)
-    return optionAp(sceneOfAddress(landmarks.find((item) => item.id === tourism.landmarkId)?.guideStoryId),
-      tourism.frame?.choices.find((choice) => choice.index === action.index)?.optionId);
-  const epilogue = previous.activeEpilogue;
-  if (action.kind === "epilogue_choose" && epilogue) {
-    const finale = episodes.find((item) => item.id === epilogue.episodeId)!;
-    return optionAp(sceneOfAddress(epilogue.kind === "arrival" ? getCityContent(finale.cityId).city.arrivalStoryId : finale.epilogueStoryId),
-      epilogue.frame.choices.find((choice) => choice.index === action.index)?.optionId);
-  }
-  const date = previous.activeDate;
-  if (action.kind === "date_choose" && date && !date.replay)
-    return optionAp(taggedDateScene(date.dateId), date.frame.choices.find((choice) => choice.index === action.index)?.optionId);
-  return battleTagAp(previous, next, action);
-}
-/**
- * A battle's tags apply on its first play only (no result recorded yet; battle.ts chooseBattle, finishBattle): a conversation
- * choice's # ap: (once per choice), and its head's # on_done: ap as the first result is recorded. Both may come in one step: a
- * last choice whose story ends there goes on to the result in the same action (chooseBattle → finishBattle).
- */
-function battleTagAp(previous: GameState, next: GameState, action: PlayerAction): number {
-  const battle = previous.activeBattle;
-  if (!battle || previous.battleRecords.some((record) => record.battleId === battle.battleId)) return 0;
-  let ap = 0;
-  if (action.kind === "battle_choose") {
-    const optionId = battle.frame?.choices.find((choice) => choice.index === action.index)?.optionId;
-    if (optionId && !battle.appliedOptionIds.includes(optionId))
-      ap += optionAp(sceneOfAddress(battles.find((item) => item.id === battle.battleId)?.storyId), optionId);
-  }
-  if (battle.phase !== "result" && next.activeBattle?.battleId === battle.battleId && next.activeBattle.phase === "result")
-    ap += mainScene({ battle: battle.battleId })?.done.ap ?? 0;
-  return ap;
-}
 const describeAction = (action: PlayerAction) => JSON.stringify(action);
 
 /** What the walks reached, per journey (printed at the end, never asserted). */
@@ -339,7 +274,6 @@ function walk(seed: number, total: number) {
     const previous = current;
     const changed = run(step, "the action", () => applyPlayerAction(previous, playerActionChange(action, roll)));
     if (changed === previous) fail(step, "an offered action changed nothing");
-    if (changed.ap < 0) fail(step, `AP out of range: ${changed.ap}`);
     // Stage 3b (4.8): what may never happen with the moment record.
     if (screenFor(changed) === "free_time" && changed.occasion) fail(step, "an occasion did not end: free time with the moment record still open");
     if (usableMoney(changed) < 0) fail(step, `the usable money is below 0: ${usableMoney(changed)}`);
@@ -357,7 +291,6 @@ function walk(seed: number, total: number) {
       if (cancelTourBooking(changed, previous.revision) !== changed || cancelTourBooking(previous, previous.revision - 1) !== previous)
         fail(step, "the cancel was taken again in the same revision");
     }
-    if (usableAp(changed) < 0) fail(step, `the usable AP is below 0: ${usableAp(changed)}`);
     const met = changed.activeEncounter;
     if (met && met.runId !== previous.activeEncounter?.runId && previous.completedEncounterIds.includes(met.encounterId) &&
         !encounters.encounters.find((item) => item.id === met.encounterId)?.repeatable)
@@ -365,14 +298,6 @@ function walk(seed: number, total: number) {
     // A held item is this city's or carried through the journey from a city it has done (the item design §2.8).
     for (const [itemId, status] of Object.entries(changed.inventory))
       if (status === "held" && !itemUsableIn(changed, itemId, changed.currentCityId)) fail(step, `an item of another city is held: ${itemId}`);
-    const lost = previous.claimedRewardIds.filter((id) => !changed.claimedRewardIds.includes(id));
-    if (lost.length) fail(step, `reward IDs were forgotten (and could be paid again): ${lost.join(", ")}`);
-    const earned = changed.claimedRewardIds.filter((id) => !previous.claimedRewardIds.includes(id));
-    const spent = run(step, "counting the AP of a started date", () => spentAp(previous, changed));
-    const tags = run(step, "counting the AP of the scene tags", () => tagAp(previous, changed, action));
-    const expected = previous.ap + run(step, "counting the AP of the new reward IDs", () => earned.reduce((sum, id) => sum + ruleAp(id), 0)) - spent + tags;
-    if (changed.ap !== expected)
-      fail(step, `AP (held + stored) is ${changed.ap}, expected ${expected}: new reward IDs [${earned.join(", ")}], AP of a started date ${spent}, AP of the scene tags ${tags}`);
     const storage = run(step, "opening the journey's storage", () => journeyStorage(base, journeyId));
     // saveGame validates the state (validateGameState) and refuses a revision that did not increase.
     // (No expected previous snapshot: one tab, so the other-tab check would only repeat a validation.)
@@ -394,8 +319,6 @@ function walk(seed: number, total: number) {
       if (!run(step, "the progression check", () => canStillClearCity(progressionContent, cityId, now)))
         fail(step, `the city can no longer be cleared: ${cityId}'s finale can never show on the map from this state (scripts/progression-check.ts)`);
       if (run(step, "the money summary", () => moneyShortNow(progressionContent, cityId, now)) !== undefined) noteShort("money", cityId, seed);
-      if (run(step, "the AP summary", () => apShortNow(progressionContent, cityId, now, restored.ap, new Set(restored.claimedRewardIds))) !== undefined)
-        noteShort("ap", cityId, seed);
     }
     state = restored;
     since++;
@@ -435,8 +358,7 @@ function summary(): string {
         .filter((route) => route.mode !== "walk").map((route) => `${cityId}/${route.mode}`))]), seen.rides),
       count("tours finished", tours.filter((tour) => cityIds.includes(tour.cityId)).map((tour) => tour.id), seen.tours));
   }
-  for (const [kind, label] of [["money", "money too short for the main parts a finale still needs"], ["ap", "AP too short for the dates a finale still needs"]] as const)
-    lines.push(`${label} (not failed): ${shortOf[kind].size ? [...shortOf[kind]].map(([cityId, seen]) => `${cityId} (seeds ${[...seen].join(", ")})`).join("; ") : "none"}`);
+  lines.push(`money too short for the main parts a finale still needs (not failed): ${shortOf.money.size ? [...shortOf.money].map(([cityId, seen]) => `${cityId} (seeds ${[...seen].join(", ")})`).join("; ") : "none"}`);
   return lines.join("\n");
 }
 
@@ -467,33 +389,5 @@ describe("random walk through the game functions", () => {
       journey.cities.filter((city) => !reachedFor(journey.id)[kind].has(city.id)).map((city) => `${journey.id}: ${city.id}`));
     expect(missing("cleared"), `no walk cleared these cities. ${fix}`).toEqual([]);
     expect(missing("epilogues"), `no walk read the epilogue of these cities. ${fix}`).toEqual([]);
-  });
-});
-
-// The walk's count of a battle's tag AP (battleTagAp), on the sample's epilogue quiz (fictional): its last conversation choice
-// may end its story, and then the same action records the first result, so the choice's # ap: and the head's # on_done: ap
-// both count in that one step (the sample writes no AP there: the scene list is changed for the test, as content:build would).
-describe.runIf(!!getJourney("sample_trip"))("the walk's AP of a battle's tags", () => {
-  it("counts a choice's # ap: and the head's # on_done: ap together when the choice goes on to the first result in one action", () => {
-    const quiz = "smp_mihon_special_b_coach";
-    const finale = cityFinaleResult("mihon");
-    const cleared = validateGameState({ ...leaveBattleToFreeTime(finale, finale.revision, () => 0), discoveredClueIds: [...finale.discoveredClueIds, "smp_obs_mihon_coach_bell"] });
-    const choosing = playMomentUntil(openEpilogue(cleared, true, () => 0), (state) => state.activeBattle?.battleId === quiz && !!state.activeBattle.frame?.choices.length);
-    const choice = choosing.activeBattle!.frame!.choices[0];
-    const result = playBattleToResult(choosing);
-    expect(result.activeBattle).toMatchObject({ battleId: quiz, phase: "result" });
-    expect(choosing.battleRecords.some((record) => record.battleId === quiz)).toBe(false);
-    const list = scenes as SceneEntry[];
-    const index = list.findIndex((scene) => momentQuizBattle(scene) === quiz);
-    const kept = list[index];
-    list[index] = { ...kept, done: { ...kept.done, ap: 3 }, options: kept.options.map((option) => (option.id === choice.optionId ? { ...option, ap: 2 } : option)) };
-    try {
-      const choose: PlayerAction = { kind: "battle_choose", index: choice.index };
-      expect(tagAp(choosing, result, choose)).toBe(5);
-      // The result recorded already (a replay): nothing.
-      expect(tagAp({ ...choosing, battleRecords: result.battleRecords }, result, choose)).toBe(0);
-    } finally {
-      list[index] = kept;
-    }
   });
 });

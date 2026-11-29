@@ -459,9 +459,9 @@ describe("content build acceptance", () => {
 
   it("rejects valid JSON with invalid schema", async () => {
     await changeDate("milano_cafe_01", (date) => {
-      date.apCost = -1;
+      date.minAffection = -1;
     });
-    await expect(buildContent(fixture, false)).rejects.toThrow(/apCost[\s\S]*Too small: expected number to be >=0/);
+    await expect(buildContent(fixture, false)).rejects.toThrow(/minAffection[\s\S]*Too small: expected number to be >=0/);
   });
 
   it("requires the name variables expected by the runtime", async () => {
@@ -524,20 +524,6 @@ describe("content build acceptance", () => {
     expect(result.dates.find((date) => date.id === "milano_cafe_01")?.when).toEqual(when);
   });
 
-  it("warns about a paid special event without stopping (decision 32), and still stops when its map event's AP differs", async () => {
-    await changeDate("milano_invitation_01", (date) => {
-      expect(date.kind).toBe("special");
-      date.apCost = 1;
-    });
-    await expect(buildContent(fixture, false)).rejects.toThrow("Travel date category or AP mismatch: milano_invitation_01");
-    const travelFile = path.join(fixture, "content/journeys/milano/travel/milano.json");
-    await replace("content/journeys/milano/travel/milano.json", '"titleJa": "片道だけの先導",\n      "activityMinutes": 15,\n      "apCost": 0', '"titleJa": "片道だけの先導",\n      "activityMinutes": 15,\n      "apCost": 1');
-    expect(await readFile(travelFile, "utf8")).toContain('"apCost": 1');
-    const result = await buildContent(fixture, false);
-    expect(result.warnings.filter((warning) => warning.kind === "special-date-ap")).toEqual([{ kind: "special-date-ap",
-      message: "AP を使う特別なデートです：milano_invitation_01（special）は 1 AP。ふつうは AP 不要（0）です。AP が足りないと始められません（止めません）。" }]);
-  });
-
   it("rejects invalid confession readiness branches", async () => {
     await replace(
       await oneSceneConfession(fixture),
@@ -575,17 +561,6 @@ describe("content build acceptance", () => {
     };
     expect(() => validateStory(compiled, context, { choiceCount: 2, effectCount: 2, kind: "normal" }, {}, all))
       .toThrow("Only confession can apply a confession outcome");
-  });
-
-  it("rejects duplicate city first-clear reward source IDs", async () => {
-    await replace(
-      "content/journeys/golden_triangle/cities/agra.json",
-      '"gt_agra_first_clear"',
-      '"gt_delhi_first_clear"',
-    );
-    await expect(buildContent(fixture, false)).rejects.toThrow(
-      "Duplicate reward source",
-    );
   });
 
   it("still validates the example quiz, which is never played", async () => {

@@ -13,7 +13,7 @@ const TERM = "smp_term_mihon_sanji_pan";
 const CREDIT = "Dreamscape 見本の旅のための自作画像（架空の街）";
 
 test("旅の図鑑: a term's card shows under the window with its first line and goes with it, and the term waits in 旅の図鑑 with its NEW marks", { tag: tier.sample }, async ({ page }) => {
-  await ops.openDebugScene(page, { cityId: "mihon", scene: "tourism", id: "mihon_market", progress: "initial", ap: 12, affection: 0, trust: 0, spark: 0, roll: "positive" });
+  await ops.openDebugScene(page, { cityId: "mihon", scene: "tourism", id: "mihon_market", progress: "initial", affection: 0, trust: 0, spark: 0, roll: "positive" });
   const line = page.getByTestId("dialogue-text");
   const cards = page.getByTestId("line-card");
   const guide = page.getByTestId("tourism-guide");
@@ -104,7 +104,7 @@ test("旅の図鑑: a term's card shows under the window with its first line and
 // guide teaches the sample's fictional Trisól on its fifth line. Its card shows under the window with the line (written
 // at once), with 旅のことば's mark for readers, the word, its reading and meaning; nothing is saved for it.
 test("旅のことば: a word's card shows under the window with its line", { tag: tier.sample }, async ({ page }) => {
-  await ops.openDebugScene(page, { cityId: "mihon", scene: "tourism", id: "mihon_clock_tower", progress: "initial", ap: 12, affection: 0, trust: 0, spark: 0, roll: "positive" });
+  await ops.openDebugScene(page, { cityId: "mihon", scene: "tourism", id: "mihon_clock_tower", progress: "initial", affection: 0, trust: 0, spark: 0, roll: "positive" });
   const line = page.getByTestId("dialogue-text");
   const cards = page.getByTestId("line-card");
   for (let read = 0; read < 8 && await cards.count() === 0; read++) {

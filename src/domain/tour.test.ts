@@ -151,13 +151,13 @@ describe("tour offers and booking (tour stage 2a)", () => {
       const state = start();
       expect(getTourOffers({ ...state, travelBudget: 39 }).map((choice) => choice.reason)[0]).toBe("帰りの交通費を確保しているため、今は予約できません。");
       const booked = book({ ...state, travelBudget: 40 });
-      expect(tourKeepBack(booked)).toEqual({ money: 30, ap: 0 });
+      expect(tourKeepBack(booked)).toEqual({ money: 30 });
       expect(usableMoney(booked)).toBe(0);
       // Free time's other payments do not spend it either: the bicycle (6) is rented only with 6 beyond it.
       expect(getRentalOffers({ ...booked, travelBudget: 35 })[0].reason).toBe("旅行予算が足りません。");
       expect(getRentalOffers({ ...booked, travelBudget: 36 })[0].available).toBe(true);
       expect(getTravelEventAvailability({ ...booked, travelBudget: 30 }, "smp_mihon_special_b_market", "walk").available).toBe(true);
-      expect(tourKeepBack(start())).toEqual({ money: 0, ap: 0 });
+      expect(tourKeepBack(start())).toEqual({ money: 0 });
     } finally { list[index] = original; }
   });
 });

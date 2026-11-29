@@ -12,20 +12,22 @@ import {
 
 /** Generate a valid history via the current game rules. */
 function currentFreeTime(): GameState {
-  const state = createDebugState({ scene: "tourism", id: "duomo_milano", progress: "completed", ap: 12, affection: 0, trust: 0, spark: 0, roll: "positive" });
+  const state = createDebugState({ scene: "tourism", id: "duomo_milano", progress: "completed", affection: 0, trust: 0, spark: 0, roll: "positive" });
   return validateGameState({ ...state, activeTourism: null });
 }
 
 const recoveryId = "milano_recovery_01";
 const confessionId = "milano_confession_01";
 
+/** Milan's ordinary dates: free time is exhausted once every one of them is played (none is left to start). */
+const ordinaryDates = dates.filter((date) => date.kind === "normal" && date.chapterId === "milano").map((date) => date.id);
+
 function stranded(): GameState {
   const base = currentFreeTime();
-  // One genuine previous normal date; low relationships and no AP model
-  // repeated unfortunate choices after the travel rewards have been spent.
+  // Every ordinary date played; low relationships model repeated unfortunate choices.
   return validateGameState({
-    ...base, ap: 0, affection: -8, trust: -8, spark: -8,
-    playedDateIds: ["milano_cafe_01"],
+    ...base, affection: -8, trust: -8, spark: -8,
+    playedDateIds: ordinaryDates,
   });
 }
 
@@ -81,7 +83,7 @@ describe("relationship recovery when free time is exhausted", () => {
     expect(isEventVisible(stuck, recoveryId)).toBe(true);
     expect(getDateAvailability(stuck, recoveryId).available).toBe(true);
     expect(isEventVisible({ ...stuck, playedDateIds: [] }, recoveryId)).toBe(false);
-    expect(isEventVisible({ ...stuck, ap: 2 }, recoveryId)).toBe(false);
+    expect(isEventVisible({ ...stuck, playedDateIds: ["milano_cafe_01"] }, recoveryId)).toBe(false);
     const settled = { ...stuck, affection: 10, trust: 10, spark: 10, completedRecoveryCount: 2,
       playedDateIds: [...stuck.playedDateIds, recoveryId] };
     expect(canConfessSuccessfully(settled)).toBe(true);
@@ -101,11 +103,10 @@ describe("relationship recovery when free time is exhausted", () => {
     let shown = 0;
     let states = 0;
     for (const start of [currentFreeTime(), stranded()])
-      for (const ap of [0, 1, 2, 12])
-        for (const played of [[], ["milano_cafe_01"], ordinary])
+      for (const played of [[], ["milano_cafe_01"], ordinary])
           for (const values of [{ affection: -8, trust: -8, spark: -8 }, { affection: 10, trust: 10, spark: 10 }])
             for (const answer of ["none", "rejected", "repaired", "accepted"] as const) {
-              let state: GameState = { ...start, ap, ...values, playedDateIds: played };
+              let state: GameState = { ...start, ...values, playedDateIds: played };
               if (answer !== "none") state = { ...state, playedDateIds: [...played, confessionId],
                 confessionStatus: answer === "repaired" ? "rejected" : answer, endingReached: answer === "accepted",
                 lastRejectedDateCount: answer === "accepted" ? null : completedDateCount(state) };
@@ -113,7 +114,7 @@ describe("relationship recovery when free time is exhausted", () => {
                 state = { ...state, playedDateIds: [...state.playedDateIds, recoveryId], completedRecoveryCount: 1, recoveryAfterRejection: true };
               const expected = before(state);
               expect({ visible: isEventVisible(state, recoveryId), available: getDateAvailability(state, recoveryId).available },
-                JSON.stringify({ ap, played: played.length, values, answer })).toEqual(expected);
+                JSON.stringify({ played: played.length, values, answer })).toEqual(expected);
               shown += expected.visible ? 1 : 0;
               states++;
             }
@@ -124,14 +125,14 @@ describe("relationship recovery when free time is exhausted", () => {
 
   it("gives the former reason while an ordinary date can be chosen instead", () => {
     const stuck = stranded();
-    expect(ordinaryAvailable({ ...stuck, ap: 12 })).toBe(true);
-    expect(getDateAvailability({ ...stuck, ap: 12 }, recoveryId)).toEqual({ available: false, reason: "今は別のひとときを選べます。" });
+    expect(ordinaryAvailable({ ...stuck, playedDateIds: ["milano_cafe_01"] })).toBe(true);
+    expect(getDateAvailability({ ...stuck, playedDateIds: ["milano_cafe_01"] }, recoveryId)).toEqual({ available: false, reason: "今は別のひとときを選べます。" });
     expect(getDateAvailability(stuck, recoveryId)).toEqual({ available: true, reason: "" });
   });
 
   it("shows a recovery date its writer gave no conditions whenever its other conditions hold: the game forces no rule (2026-11-15)", () => {
     onTestFinished(withWhen(recoveryId, undefined));
-    // Free time with AP, no date completed yet, and ordinary dates to start: the former rule would hide it.
+    // Free time, no date completed yet, and ordinary dates to start: the former rule would hide it.
     const free = currentFreeTime();
     expect(ordinaryAvailable(free)).toBe(true);
     expect(completedDateCount(free)).toBe(0);
@@ -151,21 +152,18 @@ describe("relationship recovery when free time is exhausted", () => {
     expect(isEventVisible(played, recoveryId)).toBe(true);
   });
 
-  it("lets badly hurt relationships recover repeatedly without granting AP, rewards or memories", () => {
+  it("lets badly hurt relationships recover repeatedly without granting memories", () => {
     let state = stranded();
     const originalMemories = [...state.memories];
-    const originalRewards = [...state.claimedRewardIds];
     // Each completed conversation is genuine. Experience is capped at three,
     // while subsequent attempts remain possible if the relationship is poor.
     for (let i = 0; i < 4; i++) {
       state = complete(state, recoveryId, 0, 0);
-      expect(state.ap).toBe(0);
       expect(state.memories).toEqual(originalMemories);
-      expect(state.claimedRewardIds).toEqual(originalRewards);
       expect(state.playedDateIds.filter((id) => id === recoveryId)).toHaveLength(1);
       expect(state.playedDateIds.filter((id) => id === "milano_cafe_01")).toHaveLength(1);
       expect(state.completedRecoveryCount).toBe(Math.min(i + 1, 3));
-      expect(completedDateCount(state)).toBe(1 + Math.min(i + 1, 3));
+      expect(completedDateCount(state)).toBe(ordinaryDates.length + Math.min(i + 1, 3));
       state = validateGameState(JSON.parse(JSON.stringify(state)));
     }
     expect(state.affection).toBeGreaterThan(-8);
@@ -173,19 +171,16 @@ describe("relationship recovery when free time is exhausted", () => {
     expect(getDateAvailability(state, recoveryId).available).toBe(true);
   });
 
-  it("can reach a successful confession from negative values, one ordinary date and no AP", () => {
+  it("can reach a successful confession from negative values once every ordinary date is played", () => {
     let state = stranded();
     const originalMemories = [...state.memories];
-    const originalRewards = [...state.claimedRewardIds];
     // Fixed successful tickets exercise a possible recovery path, including
     // the need to rebuild trust and romantic interest through different choices.
     for (let i = 0; i < 6; i++) state = complete(state, recoveryId, 0, 0);
     for (let i = 0; i < 18; i++) state = complete(state, recoveryId, 1, 0);
-    expect(state.ap).toBe(0);
     expect(state.memories).toEqual(originalMemories);
-    expect(state.claimedRewardIds).toEqual(originalRewards);
     expect(state.completedRecoveryCount).toBe(3);
-    expect(completedDateCount(state)).toBe(4); // 1 normal + at most 3 recoveries
+    expect(completedDateCount(state)).toBe(ordinaryDates.length + 3); // every ordinary date + at most 3 recoveries
     expect(state.romanceStage).toBe(4);
     expect(canConfessSuccessfully(state)).toBe(true);
     state = validateGameState(JSON.parse(JSON.stringify(state)));

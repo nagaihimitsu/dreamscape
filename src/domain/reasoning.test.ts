@@ -28,9 +28,6 @@ function unchangedProgress(state: GameState) {
     revision,
     activeBattle,
     battleRecords,
-    battleRewardReceipt,
-    ap,
-    claimedRewardIds,
     ...rest
   } = state;
   return rest;
@@ -96,7 +93,6 @@ describe("small proof steps inside three-round battles", () => {
       state = roundTrip(state);
       expect(state.activeBattle?.reasoning?.selectedClueIds).toEqual([clueId]);
       expect(unchangedProgress(state)).toEqual(unchangedProgress(initial));
-      expect(state.ap).toBe(initial.ap);
     },
   );
 
@@ -123,7 +119,6 @@ describe("small proof steps inside three-round battles", () => {
       state = readScene(state);
       expect(state.activeBattle?.phase).toBe("reasoning");
       expect(state.activeBattle?.score).toBe(score);
-      expect(state.ap).toBe(0);
     }
     state = select(state, battle.reasoning!.correctClueIds);
     state = submitBattleEvidence(state, state.revision);
@@ -187,7 +182,7 @@ describe("small proof steps inside three-round battles", () => {
   });
 
   it.each([0, 1, 2, 3])(
-    "awards completion, clear, and eligible score AP once for either special battle with %i correct",
+    "records either special battle once with %i correct, and its replay in the same record",
     (score) => {
       for (const kind of ["contradiction", "connection"] as const) {
         const battle = special(kind);
@@ -204,27 +199,6 @@ describe("small proof steps inside three-round battles", () => {
           },
         ]);
         expect(unchangedProgress(state)).toEqual(unchangedProgress(initial));
-        const suffix = kind === "contradiction" ? "scala" : "brera";
-        const completionRewardId = `battle_${suffix}_first`;
-        const scoreRewardId = `victory_${suffix}_first`;
-        const clearRewardId = `episode_${suffix}_first`;
-        const rewardIds = [completionRewardId, ...(score >= 2 ? [scoreRewardId] : []), clearRewardId];
-        expect(state.ap).toBe(initial.ap + rewardIds.length);
-        expect(state.claimedRewardIds).toEqual([...initial.claimedRewardIds, ...rewardIds]);
-        expect(state.battleRewardReceipt?.entries).toEqual(rewardIds.map((rewardId) => ({ rewardId, earnedAp: 1 })));
-        // A save completed before these rewards existed remains readable and is
-        // not silently credited during validation.
-        const previouslyCompleted = { ...state, ap: initial.ap, claimedRewardIds: initial.claimedRewardIds, battleRewardReceipt: null };
-        expect(roundTrip(previouslyCompleted).ap).toBe(initial.ap);
-        expect(() =>
-          validateGameState({
-            ...state,
-            battleRewardReceipt: {
-              battleRunId: state.activeBattle!.runId,
-              entries: [{ rewardId: "battle_duomo_first", earnedAp: 1 }],
-            },
-          }),
-        ).toThrow("受け取った報酬の定義が一致しません。");
         expect(canAccessFreeTime(state)).toBe(true);
         const result = state;
         expect(advanceBattle(result, result.revision)).toBe(result);
@@ -232,12 +206,6 @@ describe("small proof steps inside three-round battles", () => {
         expect(state.battleRecords[0].attempts).toBe(2);
         expect(state.battleRecords[0].bestScore).toBe(3);
         expect(unchangedProgress(state)).toEqual(unchangedProgress(initial));
-        expect(state.ap).toBe(initial.ap + 3);
-        expect(state.battleRewardReceipt?.entries).toEqual(score < 2 ? [{ rewardId: scoreRewardId, earnedAp: 1 }] : []);
-        for (const rewardId of [completionRewardId, scoreRewardId, clearRewardId]) {
-          expect(state.claimedRewardIds.filter((id) => id === rewardId)).toHaveLength(1);
-        }
-        expect(state.claimedRewardIds).not.toContain(`guide_${suffix}_first`);
         state = leaveBattle(state, state.revision);
         expect(state.activeBattle).toBeNull();
         roundTrip(state);
@@ -245,23 +213,18 @@ describe("small proof steps inside three-round battles", () => {
     },
   );
 
-  it("preserves relationship values and adds special battle AP above 12 (no cap)", () => {
-    let initial: GameState = { ...createGame(), ap: 12, affection: 2, trust: -1, spark: 3 };
+  it("preserves relationship values through either special battle", () => {
+    let initial: GameState = { ...createGame(), affection: 2, trust: -1, spark: 3 };
     initial = startEpisode(initial, "milano_duomo_episode");
     initial = readGuide(initial);
     initial = startTourismBattle(initial, initial.revision);
     initial = finish(initial, 3);
     initial = leaveBattle(initial, initial.revision);
-    expect(initial.ap).toBeGreaterThan(12);
     roundTrip(initial);
     for (const kind of ["contradiction", "connection"] as const) {
       const battle = special(kind);
       const state = finish(startBattle(initial, battle.id), 3);
       expect(unchangedProgress(state)).toEqual(unchangedProgress(initial));
-      const suffix = kind === "contradiction" ? "scala" : "brera";
-      const rewardIds = [`battle_${suffix}_first`, `victory_${suffix}_first`, `episode_${suffix}_first`];
-      expect(state.ap).toBe(initial.ap + rewardIds.length);
-      expect(state.battleRewardReceipt?.entries).toEqual(rewardIds.map((rewardId) => ({ rewardId, earnedAp: 1 })));
     }
   });
 });

@@ -30,7 +30,7 @@ const test = base.extend<{ normalStorageUnchanged: void }>({
 test.describe.configure({ timeout: 120_000 });
 
 const settings = (input: Pick<DebugSettings, "cityId" | "scene" | "id"> & Partial<DebugSettings>): DebugSettings =>
-  ({ progress: "completed", ap: 12, affection: 0, trust: 0, spark: 0, roll: "positive", ...input });
+  ({ progress: "completed", affection: 0, trust: 0, spark: 0, roll: "positive", ...input });
 
 type SpecialBattle = { cityId: string; battleId: string; correctClueIds: string[] };
 
@@ -194,7 +194,7 @@ for (const roll of ["positive", "negative"] as const) {
       return { cityId: defaultDebugCityId as string, dateId: debugTargets(defaultDebugCityId).date[0]?.id as string | undefined };
     }, devModules);
     expect(date.dateId, "a date of Debug's default city").toBeDefined();
-    await ops.openDebugScene(page, settings({ cityId: date.cityId, scene: "date", id: date.dateId!, ap: 6, roll }));
+    await ops.openDebugScene(page, settings({ cityId: date.cityId, scene: "date", id: date.dateId!, roll }));
     await expect(page.getByTestId("romance-scene")).toBeVisible();
     const opened = (await debugGame(page))!;
     expect(opened.activeDate?.dateId).toBe(date.dateId);
@@ -206,25 +206,23 @@ for (const roll of ["positive", "negative"] as const) {
     await expect.poll(() => page.getByTestId("relationship-change").locator("p").allTextContents()).toEqual(describeRelationshipChange(change!));
     const finished = await playUntil(page, (state) => !state.activeDate, { source: debugGame });
     expect(finished.playedDateIds).toContain(date.dateId);
-    expect(finished.ap).toBe(opened.ap);
-    await expect(page.getByTestId("travel-menu")).toBeVisible();
+      await expect(page.getByTestId("travel-menu")).toBeVisible();
     await ops.backToDebugSettings(page);
   });
 }
 
 test("a Debug launch URL opens its scene and offers the same URL", { tag: tier.debug }, async ({ page }) => {
   const url = debugQueryString({ dataMode: "real", cityId: "milano", scene: "date", target: "milano_brera_date_01",
-    progress: "completed", ap: 9, affection: 0, trust: 0, spark: 0, roll: "negative" });
+    progress: "completed", affection: 0, trust: 0, spark: 0, roll: "negative" });
   await page.goto(`/${url}`);
   await ops.debugShown(page.getByTestId("debug-session"));
   await expect(page.getByTestId("romance-scene")).toBeVisible();
-  // The development-only, read-only hook shows Debug's own game (its date spent AP from 9).
+  // The development-only, read-only hook shows Debug's own game.
   const debug = await page.evaluate((name) => {
     const hook = (window as unknown as Record<string, DreamscapeDebugHook>)[name];
     return { state: hook.getState(), scene: hook.getScene() };
   }, DEBUG_HOOK_NAME);
   expect(debug.state?.activeDate?.dateId).toBe("milano_brera_date_01");
-  expect(debug.state?.ap).toBeLessThan(9);
   expect(debug.scene?.url).toBe(url);
   // Back on the scene picker, the same scene's URL is offered for copying.
   await ops.backToDebugSettings(page);

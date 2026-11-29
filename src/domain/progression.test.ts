@@ -1,7 +1,7 @@
 import { seedCurrentFreeTime } from "../../tests/fixtures/current-game";
 import { describe, expect, it, onTestFinished } from "vitest";
 import { installRepeatableDate } from "../../tests/fixtures/repeatable-date";
-import { dates, progression } from "../content";
+import { progression } from "../content";
 import { beginStory, continueStory } from "../story/runtime";
 import {
   advanceDate,
@@ -54,18 +54,14 @@ function play(
   }
   return state;
 }
-/** Stand-in for AP earned elsewhere on the journey (sightseeing rewards). */
-function withTravelAp(state: GameState, ap = 4): GameState {
-  return validateGameState({ ...state, ap: state.ap + ap });
-}
 function toWalk() {
-  return withTravelAp(play(seedCurrentFreeTime(createGame("晴", "灯")), cafe, [0, 0]));
+  return play(seedCurrentFreeTime(createGame("晴", "灯")), cafe, [0, 0]);
 }
 function toInvitation() {
   return play(toWalk(), walk, [0, 0]);
 }
 function toNight() {
-  return withTravelAp(play(toInvitation(), invitation, [0]));
+  return play(toInvitation(), invitation, [0]);
 }
 function lowPath() {
   return play(toNight(), night, [0, 1]);
@@ -92,14 +88,11 @@ describe("relationship progression", () => {
     );
     expect(lowPath().romanceStage).toBe(4);
   });
-  it("keeps the next date funded by refusing an already completed date", () => {
+  it("refuses an already completed date", () => {
     let state = toWalk();
-    expect(state.ap).toBe(6);
     expect(getDateAvailability(state, cafe).available).toBe(false);
     expect(startDate(state, cafe)).toBe(state);
     state = play(state, walk, [0, 0]);
-    expect(state.ap).toBe(3);
-    state = withTravelAp(state);
     state = play(state, invitation, [0]);
     state = play(state, night, [0, 1]);
     expect(state.romanceStage).toBe(4);
@@ -117,7 +110,6 @@ describe("relationship progression", () => {
     const transcript: string[] = [];
     const resolutions: NonNullable<GameState["activeDate"]>["resolvedChoices"] = [];
     const completed = play(state, invitation, [0], transcript, resolutions);
-    expect(completed.ap).toBe(state.ap);
     expect(completed.affection).toBe(state.affection + resolutions[0].deltas.affection);
     expect(startDate(completed, invitation)).toBe(completed);
     expect(transcript.join("\n")).toContain("ガッレリアの中央");
@@ -145,9 +137,6 @@ describe("relationship progression", () => {
           expect(completed.memories.length).toBe(state.memories.length + 1);
           expect(chosen[1].memory).toHaveLength(1);
           expect(completed.memories).toContain(chosen[1].memory![0]);
-          expect(completed.ap).toBe(
-            state.ap - dates.find((date) => date.id === id)!.apCost,
-          );
         });
       }
   }
@@ -174,12 +163,11 @@ describe("confession and relationship ending", () => {
     expect(opening(["milano_cafe_01"]))
       .not.toContain("あの教会で、別々に見て戻ったときも思った");
   });
-  it("offers confession from stage 2 even before success is guaranteed, without charging AP", () => {
+  it("offers confession from stage 2 even before success is guaranteed", () => {
     const early = toWalk();
     expect(getDateAvailability(early, confession).available).toBe(true);
     expect(canConfessSuccessfully(early)).toBe(false);
     const started = startDate(early, confession);
-    expect(started.ap).toBe(early.ap);
     expect(startDate(started, confession)).toBe(started);
   });
   it("lets a deferred relationship grow and earn the ending exactly once", () => {
@@ -187,7 +175,6 @@ describe("confession and relationship ending", () => {
     onTestFinished(installRepeatableDate(confession));
     let state = toInvitation();
     expect(canConfessSuccessfully(state)).toBe(false);
-    const ap = state.ap;
     state = play(state, confession, [0]);
     expect(state.confessionStatus).toBe("deferred");
     expect(state.endingReached).toBe(false);
@@ -209,7 +196,6 @@ describe("confession and relationship ending", () => {
     expect(
       state.memories.filter((id) => id === "milano_confession_promise"),
     ).toHaveLength(1);
-    expect(state.ap).toBe(ap - dates.find((date) => date.id === night)!.apCost);
     expect(finishDate(state, state.revision)).toBe(state);
     expect(startDate(state, confession)).toBe(state);
     expect(validateGameState(JSON.parse(JSON.stringify(state)))).toEqual(state);

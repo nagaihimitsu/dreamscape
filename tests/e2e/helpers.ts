@@ -272,7 +272,7 @@ export async function placeGuideSave(page: Page, journeyId: string): Promise<Gam
 }
 
 /**
- * placeSave with a date on screen: Milan cleared (scenario-builders' completedCity, 12 AP) and the first
+ * placeSave with a date on screen: Milan cleared (scenario-builders' completedCity) and the first
  * date that Debug lists for the journey's first city started there with the saved reaction ticket 0
  * (every reply positive), at its first line. Returns the saved state. Development server only.
  */

@@ -349,7 +349,10 @@ describe("Golden Triangle inserted scenes (GT-4)", () => {
         const lines = played.lines.slice(first, last + 1);
         // The name typed (kana or kanji) is never what the pattern shows.
         expect(lines.filter((line) => line.includes(playerName))).toEqual([]);
-        return lines.find((line) => line.startsWith(found));
+        // The Latin form is one line; the Hindi-letter form is the same passage split over four lines.
+        const at = lines.findIndex((line) => line.startsWith("親指の付け根、蔓が三回巻いたところ。"));
+        if (at < 0) return undefined;
+        return lines[at].startsWith(found) ? lines[at] : lines.slice(at, at + 4).join("");
       };
       // A kana name: written in Hepburn, in Latin letters only.
       const kana = night("たいち");

@@ -108,13 +108,11 @@ describe("Milan encounter route", () => {
   });
 
   it("redeems the ticket the wish's talk gives at Rina's crest room after the Galleria's battle", () => {
-    // A real game: the Duomo, then the Galleria with one correct answer (its two-correct reward still to earn).
+    // A real game: the Duomo, then the Galleria with one correct answer.
     let game = finishEpisode(finishEpisode(createGame("ユウ", "ミオ"), "milano_duomo_episode"), "milano_galleria_episode", { answer: firstCorrect(1) });
-    expect(game.claimedRewardIds).not.toContain("victory_galleria_first");
     const budget = game.travelBudget;
-    // The wish completes with any choice and earns the battle's two-correct reward once; its ticket talk gives the ticket.
+    // The wish completes with any choice; its ticket talk gives the ticket.
     game = play(game, "galleria_fortune", "believe");
-    expect(game.claimedRewardIds.filter((id) => id === "victory_galleria_first")).toHaveLength(1);
     expect(game.inventory.galleria_ticket).toBeUndefined();
     const beforeTicket = game;
     game = play(game, "milano_galleria_ticket_gift", "");
@@ -130,7 +128,6 @@ describe("Milan encounter route", () => {
     const given = play(withTicket, "galleria_print", "boy");
     expect(given.inventory.galleria_ticket).toBe("gifted");
     expect(game.encounterRewards).toEqual({});
-    expect(game.claimedRewardIds.filter((id) => id === "victory_galleria_first")).toHaveLength(1);
     expect(game.travelBudget).toBe(budget);
     // Without the ticket (a save of the version before the rewrite): the sample, or the paid print once.
     const paid = play(beforeTicket, "galleria_print", "pay");
@@ -149,7 +146,7 @@ describe("Milan place entry", () => {
       completedEpisodeIds: [...first.completedEpisodeIds, "milano_galleria_episode"],
       battleRecords: [{ battleId: "milano_galleria_01", firstScore: 0, lastScore: 0, bestScore: 0, attempts: 1 }],
     };
-    // The wish is met in the Galleria's first observation; every choice completes it, with the shared AP.
+    // The wish is met in the Galleria's first observation; every choice completes it.
     expect(encounterOffered(first, "galleria_fortune").available).toBe(true);
 
     let state = meetEncounter(second, "galleria_fortune", () => 100);
@@ -164,8 +161,6 @@ describe("Milan place entry", () => {
       validateEncounterState(state);
       state = encounterCanFinish(state) ? finishEncounter(state, state.revision) : advanceEncounter(state, state.revision);
     }
-    // The Galleria's guide, read on the way to its observation, and the wish give 1 each.
-    expect(state.ap).toBe(second.ap + 2);
     expect(state.inventory).toEqual({});
     expect(state.encounterRewards).toEqual({});
     expect(state.completedEncounterIds).toEqual(["galleria_fortune"]);

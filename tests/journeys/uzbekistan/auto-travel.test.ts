@@ -51,11 +51,11 @@ describe("four-city Uzbekistan handoff with test-only scenarios", () => {
     cleanup();
   });
 
-  it("starts independently and preserves histories, money and AP across all three departures", () => {
+  it("starts independently and preserves histories, money across all three departures", () => {
     const journey = getJourney("uzbekistan")!;
     const memory = effects.find((effect) => effect.memoryId)?.memoryId ?? scenes.flatMap((scene) => scene.options.flatMap((option) => option.memory ?? []))[0];
     if (!memory) throw new Error("No existing memory fixture");
-    let state = createGame("旅人", "相手", { journeyId: journey.id, initialState: { ...journey.initialState!, ap: 12 } });
+    let state = createGame("旅人", "相手", { journeyId: journey.id, initialState: { ...journey.initialState! } });
     expect(state.currentCityId).toBe("tashkent");
     expect(state.travelBudget).toBe(3_000_000);
     expect(state.completedCityIds).toEqual([]);
@@ -80,8 +80,6 @@ describe("four-city Uzbekistan handoff with test-only scenarios", () => {
         seenEncounterIds: [...state.seenEncounterIds, `${cityId}_encounter`],
         inventory: { ...state.inventory, [`${cityId}_item`]: "held" },
         travel: { ...state.travel, day: 3, calendar: { journeyDay: 3 + index * 2, cityStartJourneyDay: 1 + index * 2, startWeekday: 0 } } });
-      expect(state.claimedRewardIds.some((id) => id.startsWith("milano"))).toBe(false);
-      expect(state.ap).toBeGreaterThan(0);
       expect(state.completedCityIds).toEqual(cityIds.slice(0, index + 1));
       if (index === cityIds.length - 1) {
         expect(getNextCity(state)).toBeUndefined();
@@ -121,8 +119,8 @@ describe("four-city Uzbekistan handoff with test-only scenarios", () => {
       expect(state.inventory[`${cityId}_item`]).toBe("left_behind");
       // The departure keeps the journey as the epilogue left it: the epilogue's own choice may change it (the sample's
       // first choice, which advanceCityEpilogue takes, gives affection +1).
-      for (const field of ["playerName", "heroineName", "ap", "travelBudget", "affection", "trust", "spark",
-        "romanceStage", "confessionStatus", "memories", "claimedRewardIds", "completedEpisodeIds", "completedCityIds",
+      for (const field of ["playerName", "heroineName", "travelBudget", "affection", "trust", "spark",
+        "romanceStage", "confessionStatus", "memories", "completedEpisodeIds", "completedCityIds",
         "battleRecords", "playedDateIds", "completedEncounterIds", "seenEncounterIds", "itemUses"] as const) expect(state[field], field).toEqual(lastStep[field]);
       expect(advanceCompletedJourneyCity(state, lastStep.revision)).toBe(state);
       expect(advanceCompletedJourneyCity(state, state.revision)).toBe(state);
@@ -166,7 +164,7 @@ describe("four-city Uzbekistan handoff with test-only scenarios", () => {
   it.each(cityIds)("opens each test scene in %s Debug with its own currency balance", (cityId) => {
     for (const [scene, id] of [["tourism", `${cityId}_landmark`], ["battle", `${cityId}_battle`],
       ["encounter", `${cityId}_encounter`], ["date", `${cityId}_date`]] as const) {
-      const state = createDebugState({ cityId, scene, id, progress: "completed", ap: 12,
+      const state = createDebugState({ cityId, scene, id, progress: "completed",
         affection: 0, trust: 0, spark: 0, roll: "positive" });
       expect(state.currentCityId).toBe(cityId);
       expect(state.travelBudget).toBe(3_000_000);

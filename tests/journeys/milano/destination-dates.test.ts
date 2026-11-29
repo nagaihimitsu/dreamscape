@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { allRewardRules, dates, episodes as allEpisodes, progression } from "../../../src/content";
+import { dates, episodes as allEpisodes, progression } from "../../../src/content";
 import { conditionLeaves } from "../../../src/content/condition-schemas";
-import { nextMorning, playBattleToResult, withAp, withRelationship, wrongAnswer } from "../../../src/dev/scenario-builders";
+import { nextMorning, playBattleToResult, withRelationship, wrongAnswer } from "../../../src/dev/scenario-builders";
 import { readGuide } from "../../fixtures/read-guide";
 import {
   advanceDate, chooseDate, createGame, evaluateProgression, finishDate, getDateAvailability,
@@ -35,12 +35,8 @@ function finishBattle(initial: GameState): GameState {
 function continueStoryBattles(initial: GameState): GameState {
   let state = initial;
   while (getNextStoryBattle(state)) {
-    const before = state;
     const special = getNextStoryBattle(state)!;
     state = finishBattle(startBattle(state, special.battleId));
-    const rewardAp = allRewardRules.filter((rule) => rule.battleId === special.battleId &&
-      (rule.trigger === "battle_complete" || rule.trigger === "episode_clear")).reduce((sum, rule) => sum + rule.ap, 0);
-    expect(state.ap).toBe(before.ap + rewardAp);
     state = leaveBattle(state, state.revision);
   }
   return state;
@@ -106,15 +102,11 @@ describe("real-place optional dates", () => {
     }
   });
 
-  it.each(ids)("%s refuses insufficient AP and a second completion", (id) => {
+  it.each(ids)("%s refuses a second completion", (id) => {
     const date = dates.find((item) => item.id === id)!;
     const milestone = (date.when as { episodeCompleted: string }).episodeCompleted;
     const state = checkpoints[episodes.findIndex((item) => item.id === milestone) + 1];
-    const poor = { ...state, ap: date.apCost - 1 };
-    expect(getDateAvailability(poor, id).available).toBe(false);
-    expect(startDate(poor, id)).toBe(poor);
     const started = startDate(state, id);
-    expect(started.ap).toBe(state.ap - date.apCost);
     expect(startDate(started, id)).toBe(started);
     expect(validateGameState(JSON.parse(JSON.stringify(started)))).toEqual(started);
     const completed = playDate(state, id, [0, 1]);
@@ -209,7 +201,7 @@ describe("real-place optional dates", () => {
     expect(later.trust).toBeGreaterThan(closer.trust);
   });
 
-  it("can visit all seven places once with finite zero-score travel rewards", () => {
+  it("can visit all seven places once with zero-score play", () => {
     // This checkpoint was reached through every real episode and A/B/C battle,
     // with every guide read and every quiz answered incorrectly.
     let state = checkpoints.at(-1)!;
@@ -218,8 +210,6 @@ describe("real-place optional dates", () => {
     expect(state.completedGuideIds).toHaveLength(4);
     expect(state.playedDateIds).toEqual([]);
     expect(state.battleRecords.every((record) => record.firstScore === 0)).toBe(true);
-    const initialAp = state.ap;
-    expect(initialAp).toBe(23);
 
     const route: readonly [string, [number, number]][] = [
       ["milano_novecento_date_01", [2, 0]],
@@ -230,19 +220,12 @@ describe("real-place optional dates", () => {
       ["milano_starbucks_roastery_date_01", [0, 1]],
       ["milano_brera_date_01", [1, 0]],
     ];
-    let spent = 0;
     for (const [id, choices] of route) {
-      const date = dates.find((item) => item.id === id)!;
       expect(getDateAvailability(state, id).available).toBe(true);
       state = playDate(state, id, choices);
-      spent += date.apCost;
-      expect(state.ap).toBe(initialAp - spent);
-      expect(state.ap).toBeGreaterThanOrEqual(0);
       expect(state.playedDateIds.filter((played) => played === id)).toHaveLength(1);
       expect(startDate(state, id)).toBe(state);
     }
-    expect(spent).toBe(13);
-    expect(state.ap).toBe(10);
     expect(state.playedDateIds).toEqual(route.map(([id]) => id));
     expect(state.memories).toHaveLength(7);
     expect(new Set(state.memories).size).toBe(7);
@@ -260,7 +243,6 @@ describe("real-place optional dates", () => {
     state = playDate(state, ids[2], [1, 0]);
     state = clearEpisode(state, "milano_finale");
     expect(state.playedDateIds).toEqual([...ids.slice(0, 3)]);
-    expect(state.ap).toBeGreaterThanOrEqual(0);
     expect(getDateAvailability(state, "milano_confession_01").available).toBe(true);
     // The honest confession is free and succeeds once the existing history and affection qualify.
     state = playDate(state, "milano_confession_01", [2]);
@@ -276,7 +258,7 @@ describe("Milan's confession, played once like every date (2026-11-13)", () => {
   let threeDates: GameState | undefined;
   const afterThreeDates = () => threeDates ??= (() => {
     let state = clearEpisode(createGame(), "milano_duomo_episode");
-    for (const id of ["milano_cafe_01", "milano_walk_01", "milano_night_01"]) state = playDate(withAp(state, 12), id, [0, 0]);
+    for (const id of ["milano_cafe_01", "milano_walk_01", "milano_night_01"]) state = playDate(state, id, [0, 0]);
     state = evaluateProgression(withRelationship(state, { affection: 2, trust: 1, spark: 0 }));
     expect(state.romanceStage).toBeGreaterThanOrEqual(2);
     return state;
@@ -300,7 +282,7 @@ describe("Milan's confession, played once like every date (2026-11-13)", () => {
     // Nor after what would let a repeatable one be played again: the reassurance after a deferral, a new date after a rejection.
     if (outcome === "accepted") return;
     state = outcome === "deferred" ? playDate(atNight(state), "milano_reassurance_01", [0])
-      : playDate(withAp(state, 12), "milano_san_satiro_date_01", [0, 0]);
+      : playDate(state, "milano_san_satiro_date_01", [0, 0]);
     expect(getDateAvailability(state, confession)).toEqual(closed);
   }, 60000);
 

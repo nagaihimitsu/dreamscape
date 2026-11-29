@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { allRewardRules, balance, battleQuizzes, battles, dates, learningTranslations, progression } from "../content";
+import { balance, battleQuizzes, battles, dates, learningTranslations, progression } from "../content";
 import { getJourney } from "../content/journeys";
 import { quizSchema } from "../content/schemas";
 import { questionAtLevel } from "../content/english-levels";
@@ -7,18 +7,17 @@ import { cityStart, openBattleScene } from "../dev/scenario-builders";
 import { getActiveBattleContent } from "./battle";
 import { createGame, setEnglishLevel, validateGameState, type GameState } from "./game";
 import { canConfessSuccessfully } from "./conditions";
-import { confessionThresholds, DEFAULT_DIFFICULTY, difficultyOf, economyLevelLabel, isJapaneseOnly, rewardApBonus, startingBudget } from "./difficulty";
-import { earnRewards } from "./rewards";
+import { confessionThresholds, DEFAULT_DIFFICULTY, difficultyOf, economyLevelLabel, isJapaneseOnly, startingBudget } from "./difficulty";
 
-// The difficulty (2026-11-19 user decision; src/domain/difficulty.ts): the English of the quizzes and how tight money and AP
-// are, chosen apart when a journey starts. The sample journey's clock tower (fictional) has its first question in B2 too.
+// The difficulty (2026-11-19 user decision; src/domain/difficulty.ts): the English of the quizzes and how tight money
+// is, chosen apart when a journey starts. The sample journey's clock tower (fictional) has its first question in B2 too.
 
 const BATTLE = "smp_mihon_main_clock_tower_battle";
 const QUESTION = "smp_mihon_clock_tower_q1";
 const restore = (state: GameState) => validateGameState(JSON.parse(JSON.stringify(state)));
 const withDifficulty = (state: GameState, difficulty: GameState["difficulty"]) => validateGameState({ ...state, difficulty });
 
-describe("the difficulty's money and AP", () => {
+describe("the difficulty's money", () => {
   const journey = getJourney("golden_triangle")!;
   const india = (economy: "relaxed" | "standard" | "tight") =>
     createGame("たいち", "あゆみ", { journeyId: "golden_triangle", difficulty: { english: "B1", economy } });
@@ -36,22 +35,6 @@ describe("the difficulty's money and AP", () => {
     expect(india("relaxed").travelBudget).toBe(Math.floor(journey.initialBudget! * balance.difficulty.economy.relaxed.budgetPercent / 100));
     expect(india("tight").travelBudget).toBe(Math.floor(journey.initialBudget! * balance.difficulty.economy.tight.budgetPercent / 100));
     expect(startingBudget(99, "tight")).toBe(Math.floor(99 * balance.difficulty.economy.tight.budgetPercent / 100));
-  });
-
-  it("adds the level's bonus to a reward's AP by its kind, once, with no cap", () => {
-    const rule = allRewardRules.find((item) => item.ap > 0 && rewardApBonus("relaxed", item.trigger) > 0)!;
-    const bonus = rewardApBonus("relaxed", rule.trigger);
-    const without = allRewardRules.find((item) => item.ap > 0 && rewardApBonus("relaxed", item.trigger) === 0)!;
-    const relaxed = withDifficulty(createGame(), { english: "B1", economy: "relaxed" });
-    expect(earnRewards(relaxed, [without.id]).state.ap).toBe(relaxed.ap + without.ap);
-    expect(rewardApBonus("relaxed", "scene_tag")).toBe(0);
-    expect(rewardApBonus("standard", rule.trigger)).toBe(0);
-    const earned = earnRewards(relaxed, [rule.id]);
-    expect(earned.state.ap).toBe(relaxed.ap + rule.ap + bonus);
-    expect(earned.entries).toEqual([{ rewardId: rule.id, earnedAp: rule.ap + bonus }]);
-    expect(earnRewards(earned.state, [rule.id]).state).toEqual(earned.state);
-    expect(earnRewards(createGame(), [rule.id]).state.ap).toBe(rule.ap);
-    expect(earnRewards({ ...relaxed, ap: 40 }, [rule.id]).state.ap).toBe(40 + rule.ap + bonus);
   });
 });
 

@@ -40,7 +40,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 - 前の都市の `cities/<前の都市ID>.json` の `nextCityId` に新しい都市を書きます。書けるのは `manifest.json` で次の順にある都市だけです。新しい都市が制作中（`productionStatus: "prototype"`）でも書けます。次の都市が公開されるまで、遊ぶ人は前の都市にとどまります（[FUTURE_CITIES](FUTURE_CITIES.md)）。
 - 旅行編の設定は全都市に効きます。次の点に気をつけます。
   - 乗り物：`transportModes` は旅行編ごとに徒歩のほかに2つまでです。新しい都市はその中から使います。インド編ならオートリキシャ（`auto_rickshaw`）と地下鉄（`metro`）です。3つ目を足すと止まります。都市ごとに乗り物を変える仕組みはまだありません。
-  - 件数：`cityPlan` の `mainTourismCount`（本筋の観光の数）と `dateCount`（行き先のある通常デートの数）は、どの都市にも同じ数を求めます。違うと `journey:readiness` が `event_count_mismatch` を出し、`journey:release` が止まります。インド編は本筋4件・デート6件です。`cityClearAp` と `lodgingCost` も全都市で同じです（違うと止まる）。
+  - 件数：`cityPlan` の `mainTourismCount`（本筋の観光の数）と `dateCount`（行き先のある通常デートの数）は、どの都市にも同じ数を求めます。違うと `journey:readiness` が `event_count_mismatch` を出し、`journey:release` が止まります。インド編は本筋4件・デート6件です。`lodgingCost` も全都市で同じです（違うと止まる）。
   - 予算：`initialBudget` は旅全体の残高です。都市が増えると、いちばん安く回るのに要る額も増えます。インド編は `tests/journeys/golden_triangle/budget.test.ts` が全都市の合計を確かめるので、予算を見直します（手順21）。
   - 都市の移り方：インド編は `cityTransition: "after_epilogue"` です。前の都市のエピローグを読み終えると、次の都市へ移ります。
   - オープニングムービーとタイトルの絵は旅行編に1つだけです。新しい都市には作りません。代わりに都市の到着（ロゴと到着の会話）を作ります。
@@ -77,7 +77,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 | 観光地 | `tourism/catalog.json` の `landmarks` | 最小 |
 | 観察ポイント | `tourism/catalog.json` の `clues` | 観察を入れる観光地（`observation: false` を書かない観光地）では最小（ないと `journey:readiness` が `observations_missing`）。推理クイズの証拠にも要る |
 | 会話の背景 | `<旅行編>/romance/presentation.json` の `backgrounds` | 最小 |
-| 本筋・フィナーレ・報酬 | `<旅行編>/progression/journey.json` の `episodes`・`rewards` | 最小 |
+| 本筋・フィナーレ | `<旅行編>/progression/journey.json` の `episodes` | 最小 |
 | クイズの相手（対決） | `<旅行編>/battles/catalog.json` | 最小 |
 | クイズ（通常3問・フィナーレ5問） | `<旅行編>/quizzes/<クイズID>.json` | 最小 |
 | 和訳・単語の意味 | `<旅行編>/learning/translations.json`・`word-meanings.json` | 最小 |
@@ -116,7 +116,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 | 9 | クイズを作る（英文・和訳・単語） | 脚本 |
 | 10 | シナリオ（Ink）を書く | 脚本 |
 | 10b | 編集者が改稿する（書いた人とは別の人が、初めて遊ぶ人の目で整える） | 脚本 |
-| 11 | 品物・お金・APの効果を書く | 脚本 |
+| 11 | 品物・お金の効果を書く | 脚本 |
 | 12 | カタログへ登録し、下書きを本番へ移す | データ |
 | 13 | 背景・移動画面・タイトルの絵 | 絵 |
 | 14 | 立ち絵と大きさ | 絵 |
@@ -143,7 +143,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
   - 置き場所：`<制作資料>/drafts/` のメモ（例 `drafts/README.md`）。
 - 守る決まり：見本の編の名前（旅行編ID `sample_trip`、接頭辞 `smp`、都市ID `mihon`、`order: 9000`）は使えません。公開後はIDを変えません（[必要な安定ID](../docs/07_DATA_AND_TESTS.md#必要な安定id)）。
 - 確かめ方と終わりの目安：場合Aなら、乗り物と件数（`cityPlan`）の制約を読み、この都市で守れると分かる。場合Bなら、`journey:new` のコマンドを書ける。
-- インド編では：3都市を同じ骨組みにし、各都市を本筋4件・デート6件・フィナーレ5問・都市クリア4APにした（`manifest.json` の `cityPlan`）。
+- インド編では：3都市を同じ骨組みにし、各都市を本筋4件・デート6件・フィナーレ5問にした（`manifest.json` の `cityPlan`。都市クリアの4APは2026-11-29にAPとともになくした）。
 
 ### 手順2. 観光地を選ぶ
 
@@ -176,7 +176,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
   - 乗り物の宣言（`manifest.json` の `transportModes`）：`{ id, nameJa, movingJa, kind, rental?, se? }`。`kind` は演出の絵で、`rail`・`tram`・`bus`・`car`・`three_wheeler`・`bicycle` から選ぶ。徒歩（`walk`）は宣言しない。借りる乗り物は `"rental": true` と、設定の `rentals`。
   - 宿と都市の設定（`travel/<都市ID>-settings.json`）：`hotelPlaceId`、`initialBudget`、`lodgingCost`（`cityPlan.lodgingCost` と同じ）、`retryMinutes`、`notes`（ゲーム用の前提のメモ）、任意の `storyBackgroundId`・`rentals`。
   - 地点（`travel/<都市ID>.json` の `places`）：`id`・`cityId`・`nameJa`・`nameEn`・`latitude`・`longitude`・`backgroundId`・`sources`、任意の `openingWindows`・`closedWeekdays`。観光地の地点は `landmarkIds`、デートの地点は `destinationIds` で観光地・行き先を指す（合わないと止まる）。
-  - 地図の出来事（同じファイルの `events`）：エピソード・推理クイズ・デートと同じID、`cityId`・`placeId`・`category`（`main`・`date`）・`titleJa`・`activityMinutes`・`apCost`（本筋は0、デートはデートの `apCost` と同じ。違うと止まる）・任意の `admissionCost`（2人分）。脚本がまだない出来事は `"contentStatus": "pending_content"`（制作中の都市だけ。`journey:release -- --apply` が外す）。
+  - 地図の出来事（同じファイルの `events`）：エピソード・推理クイズ・デートと同じID、`cityId`・`placeId`・`category`（`main`・`date`）・`titleJa`・`activityMinutes`・任意の `admissionCost`（2人分）。脚本がまだない出来事は `"contentStatus": "pending_content"`（制作中の都市だけ。`journey:release -- --apply` が外す）。
   - 経路（`routes`）：片道ごとに `fromPlaceId`・`toPlaceId`・`mode`・`minutes`・`cost`（片道の `farePartySize` 人分）・`estimation: "game_model"`・`sources`・任意の `transferNote`（40字まで。超えると止まる）。各地点に同じ地点への徒歩0分の経路も置く（ないと止まる）。
   - 交通判断台帳（`travel/<都市ID>-transit.json`、`schemaVersion: 2`）：地点の組（向きを区別）×乗り物ごとに `available`・`not_suitable`・`not_applicable`・`inconclusive` と、`checkedAt`・`reasonJa`・出典。
   - 地点・経路・台帳は手順6の都市の作業用JSON（`city:bundle`）でまとめて書ける。
@@ -248,7 +248,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 
   - 場合B：`journey:new` が作った都市を、`npm run city:bundle -- export <都市ID> artifacts/city-work/<名前>.json` で書き出し、実在のデータに置き換えて `check`・`apply` する。
   - 作業用JSONには、都市・地点・経路（`routeSources` と `sourceRef`）・宿の設定・デートの行き先・観光地・観察ポイント・背景・画像・交通判断が入る（[CITY_BUNDLES](CITY_BUNDLES.md)）。
-  - 都市ファイル（`cities/<都市ID>.json`）：`countryCode`・`nameJa`・`themeJa`・`landmarkIdsPlanned`・`firstClearReward`（`rewardSourceId` は `<頭>_first_clear`。インド編は `ap: 0` で、都市クリアのAPは別の `city_clear` 報酬）・`productionStatus`（制作中は `prototype`）、任意の `nextCityId`・`arrivalStoryId`・`backdropImagePath` か `backdropAssetId`。
+  - 都市ファイル（`cities/<都市ID>.json`）：`countryCode`・`nameJa`・`themeJa`・`landmarkIdsPlanned`・`productionStatus`（制作中は `prototype`）、任意の `nextCityId`・`arrivalStoryId`・`backdropImagePath` か `backdropAssetId`。
   - 場合A：前の都市の `nextCityId`。
 - 守る決まり：作業用JSONは編集用の写しで、正本は `content/` です。書き出しは `content/`・`public/` の外へ。`baseFingerprint` は手で変えない。地点・出来事のIDは都市をまたいで重ねない。
 - 確かめ方と終わりの目安：
@@ -295,8 +295,8 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
   - 通常のクイズ：`quizzes/<頭>_main_<観光地>_quiz.json`（ファイル名＝クイズID）。3問。各問に `id`（`<頭>_<観光地>_<要点>`）・`questionEn`・`options`（A・B・C の `textEn`）・`correctOptionId`・`vocabularyJa`・`hintJa`・`correctExplanationJa`・`incorrectExplanationJa`・`sources`・`difficulty`。クイズに `englishLevel`（`A2`・`B1`・`B2`）。今のクイズはどれも `B1` で、英語は B1 ほどを目安にする。遊ぶ人は英語の難しさ（A2・B1・B2）を選べるので、ほかの段階の英文を問題の `levels` に書く（書き方は[クイズと観光](../docs/04_BATTLE_TOURISM.md#英語難易度)。訳は `learning/translations.json` の `<問題ID>@<段階>`、語の意味も要る）。
   - 任意：`hintHeroineJa`（ヒントを彼女の言葉で）、`heroineCorrectJa`（正解の後の一言）、`revealRegion`・`revealCaptionJa`（答えの後の写真の種明かし）。
   - フィナーレ：`quizzes/<頭>_finale_quiz.json`。5問、`scope: "city_finale"`・`cityId`・`landmarkId: null`。
-  - 推理クイズB・C：`battles/catalog.json` の `format`（`"B"`・`"C"`）と `reasoning`（`kind` は `contradiction`・`connection`、`roundIndex`、候補の証拠 `caseClueIds` 3〜5枚、正解 `correctClueIds` はBが1枚・Cが2枚）。`progression/journey.json` の `storyBattles` に対決ID・前提・案内文・ボタン名・`completionReward`。
-  - 時点に置く推理クイズ（駅前など、地図に出ない所。2026-11-18）：地図の出来事を持たない観光地を `tourism/catalog.json` に足し（案内の `guideStoryId` は書かず `observation: false`。写真の `imageAssetId` と、ケース資料にする手がかりの `clueIds` は書く）、`cities/<都市>.json` の `landmarkIdsPlanned` にも足す（足さないと止まる）。クイズは `battles/catalog.json` に足して `landmarkId` でその観光地を指し、`quizzes/` に3問を置く。`progression/journey.json` の `storyBattles`・エピソードにも、travel の出来事にも書かない（書くと止まる）。脚本は手順10の表の「時点に置く推理クイズ」。報酬の AP を付けるなら、頭の `# on_done: ap +N` か選択肢の `# ap:` で書く。
+  - 推理クイズB・C：`battles/catalog.json` の `format`（`"B"`・`"C"`）と `reasoning`（`kind` は `contradiction`・`connection`、`roundIndex`、候補の証拠 `caseClueIds` 3〜5枚、正解 `correctClueIds` はBが1枚・Cが2枚）。`progression/journey.json` の `storyBattles` に対決ID・前提・案内文・ボタン名。
+  - 時点に置く推理クイズ（駅前など、地図に出ない所。2026-11-18）：地図の出来事を持たない観光地を `tourism/catalog.json` に足し（案内の `guideStoryId` は書かず `observation: false`。写真の `imageAssetId` と、ケース資料にする手がかりの `clueIds` は書く）、`cities/<都市>.json` の `landmarkIdsPlanned` にも足す（足さないと止まる）。クイズは `battles/catalog.json` に足して `landmarkId` でその観光地を指し、`quizzes/` に3問を置く。`progression/journey.json` の `storyBattles`・エピソードにも、travel の出来事にも書かない（書くと止まる）。脚本は手順10の表の「時点に置く推理クイズ」。
   - 和訳：`learning/translations.json` に問題IDごとに、原文の写し `source` と、公平な `questionJa`・`optionsJa`。
   - 単語の意味：この旅行編だけの語（地名など）は `learning/word-meanings.json`。複数の旅行編で使う語は共通の `content/learning/word-meanings.json`。
   - 任意：英語ノートの解説 `learning/details.json` と、その会話（`learning/<頭>_english`）。
@@ -364,25 +364,25 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 - 確かめ方と終わりの目安：`npm run content:build`（直す前と後で注意を比べる）、`npm run voice:changes -- --journey <旅行編ID>`（ヒロインの台詞を変えたとき）。直しに関わっていない人が、変えた場面をすべての道で読んだ。ゲームの中で場面を見る手順は[書いた場面をDebugで確かめる](DEBUG_CHECK_GUIDE.md)。
 - インド編では：分かりやすさの改稿（#132、2026-11-14）と、行動・物・札で伝える二回目の改稿（#136、2026-11-15）。手引きはこの2回から作った。
 
-### 手順11. 品物・お金・APの効果を書く
+### 手順11. 品物・お金の効果を書く
 
-- 目的：選択や場面の終わりに、品物・お金・AP・関係の値・フラグの変化を付ける。
+- 目的：選択や場面の終わりに、品物・お金・関係の値・フラグの変化を付ける。
 - 前に要るもの：手順10（どの選択肢・場面に付けるか）。
 - 作るもの：
   - 品物：`encounters/catalog.json` の `items` に `id`・`cityId`・`nameJa`・`descriptionJa`・任意の `iconPath`（自作の絵は own-artwork に登録）・`linesJa`・`"carry": "journey"`（旅の間持ち歩く）。
-  - 選択肢の札：`# option:`・`# give:`・`# use:`・`# requires:`・`# money: -300`・`# ap: +1`・`# rel:`・`# set:`・`# clue:`・`# then:`・`# later`。
-  - 選択のない場面の札：`# on_done: money -300`・`# on_done: ap -1`・`# on_done: item <品物ID>`・`# on_done: set …`・`# on_done: clue <手がかりID>`。
+  - 選択肢の札：`# option:`・`# give:`・`# use:`・`# requires:`・`# money: -300`・`# rel:`・`# set:`・`# clue:`・`# then:`・`# later`。
+  - 選択のない場面の札：`# on_done: money -300`・`# on_done: item <品物ID>`・`# on_done: set …`・`# on_done: clue <手がかりID>`。
   - 会話で手がかりを渡す（2026-11-18）：人から聞いたことを手がかり帳に記録し、推理クイズの証拠や条件（`clue <手がかりID>`）にするときは、手がかりを `tourism/catalog.json` の `clues` に足し（`kind: "document"`・`region: null` が使いやすい。持ち主の観光地は、その手がかりを証拠にする推理クイズの観光地。出典は1件以上）、その場面が終わったとき全員に渡すなら頭の `# on_done: clue <手がかりID>`、聞くかを選ばせるなら選択肢のすぐ次の行に `# clue: <手がかりID>` を書く（ふつうのデートの knot に書いた選択肢には `# profile:` が要るので、手伝いの knot に書いて呼ぶ）。手がかり帳では「会話で聞いた」と出て、聞いた場所は説明文に書く。記録したときは短い知らせが出る。Debug では起動用 URL の `clues=` か、場面の確認の「手がかりを得たことにする」で、聞いた状態から始められる。
   - フラグ：`progression/story.json` の `flags` に宣言する。
-  - 一度かぎりのAP報酬：`progression/journey.json` の `rewards`（`trigger` は `guide_read`・`battle_complete`・`battle_score`・`episode_clear`・`city_clear`）。場面の札から作る `scene_tag` は作者が書かない。
-  - デートのAP：デートの `apCost`（作者が決める。インド編の通常デートは2・4・6、告白などの特別なデートは0）。入場料：出来事の `admissionCost`（2人分）。
+  - 入場料：出来事の `admissionCost`（2人分）。
+  - APはない（2026-11-29のユーザー判断。docs/01）。`# ap:`・`# on_done: ap`・`# on_done: reward` を書くと `content:build` が止まる。
 - 守る決まり：
   - 品物は所属都市で手に入れ、贈与・使用もその都市で行う。持ち歩く印のない品物は、次の都市へ出発すると置いていく。次の都市がある都市の、持ち歩く印のない品物には、その都市での使い道が要る（ないと止まる）。入手元のない品物も止まる。
-  - APは0〜12（上限を超えた分は保留）。読み直し・再読込・セーブ再開・連打で二重に増減しない（ゲームが守る）。
+  - 札の効果は、読み直し・再読込・セーブ再開・連打で二重に当たらない（ゲームが守る）。
   - どの選択の場にも、何も要らない選択肢か、保証された選択肢を1つ置く（止まる）。
   - 告白のデートの中では `# profile:` を使わない（止まる）。
   - 品物・お金・恋愛を都市のクリアの条件にしたときは、どの都市もクリアできる道を残す（止まる・注意）。
-- 確かめ方と終わりの目安：`npm run content:build` のエラーと注意（お金で詰むおそれ、AP で詰むおそれ、二度と満たされない条件）。`npm run balance:report -- --journey <旅行編ID>` で出入りを見る（手順21）。
+- 確かめ方と終わりの目安：`npm run content:build` のエラーと注意（お金で詰むおそれ、二度と満たされない条件）。`npm run balance:report -- --journey <旅行編ID>` で出入りを見る（手順21）。
 - インド編では：カムラの段ボールのメモ（`gt_delhi_kamla_memo`）は `"carry": "journey"` の品物で、ジャイプールのエピローグの後だけ6行目が出る（`linesJa` の `when`）。
 
 ### 手順12. カタログへ登録し、下書きを本番へ移す
@@ -488,15 +488,15 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 
 ### 手順21. バランスを調整する
 
-- 目的：予算・運賃・入場料・AP・関係値を、物語を書き終えた後に合わせる。
+- 目的：予算・運賃・入場料・関係値を、物語を書き終えた後に合わせる。
 - 前に要るもの：手順10〜12（シナリオとカタログがそろっている）。
 - 作るもの・見るもの：
-  - `npm run balance:report -- --journey <旅行編ID> --out <ファイル>`：都市ごとのお金・AP・関係値の出入りの表（先に `npm run content:build`。何も検査しない）。
-  - 直す所：`initialBudget`、出来事の `admissionCost`、経路の `cost`、ツアーの `price`、場面の `# money:`・`# on_done: money`、デートの `apCost`、報酬の `ap`、`cityPlan.cityClearAp`。
+  - `npm run balance:report -- --journey <旅行編ID> --out <ファイル>`：都市ごとのお金・関係値の出入りの表（先に `npm run content:build`。何も検査しない）。
+  - 直す所：`initialBudget`、出来事の `admissionCost`、経路の `cost`、ツアーの `price`、場面の `# money:`・`# on_done: money`。
   - 予算のテスト：いちばん安く回れば本筋を最後まで遊べることを、`tests/journeys/<旅行編ID>/budget.test.ts` で確かめる（インド編の `tests/journeys/golden_triangle/budget.test.ts` を手本に）。
 - 数字の出し方（時刻表データと丸め方、運賃の式、資料のない値と期限のある値、予算の案の立て方）は [旅の数字の決め方](NUMBERS_GUIDE.md)。
 - 守る決まり：お金を使いすぎて旅を続けられなくなるのは遊びの結果でよい。ただし、いちばん安く回れば本筋を最後まで遊べることはテストで守る（[AGENTS.md の第一原則](../AGENTS.md)）。公開中の旅行編で交通費を上げる・経路をなくすときはセーブの版を上げる。
-- 確かめ方と終わりの目安：予算のテストが通る。`content:build` の「お金で詰むおそれ」「AP で詰むおそれ」の注意を読み、残すかを決める。
+- 確かめ方と終わりの目安：予算のテストが通る。`content:build` の「お金で詰むおそれ」の注意を読み、残すかを決める。
 - インド編では：`balance:report` を作り（#123）、予算を₹38,000にした（#124。いちばん安い運賃で全部遊べる額）。
 
 ### 手順22. 検査とテスト
@@ -522,7 +522,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 | 公開前の全体 | `npm run verify`、`npm run test:e2e`、`npm run test:e2e:prod`、`npm run test:e2e:sample` | [開発時の確認](../docs/10_DEVELOPMENT_CHECKS.md)の「大きな変更・公開前」 |
 
 - Debug の使い方：開発サーバーでは `?debug` で場面の確認が開く。公開版では、Debug モードをオンにした端末だけ（入り方は [Debugで確かめる手引き](DEBUG_CHECK_GUIDE.md#12-公開版本番ビルドで)）。Debug の遊びは通常のセーブに触れない。関係の値の変化は Debug モードの間だけ画面に出る。
-- 止まるものと注意の分かれ目（第一原則）：止まるのは、進めなくなる・参照先がない・二重に払う／受け取る・保存が食い違うものと、告白を乱数で変えない・出典の印の決まりを破るもの。そのほか（恋愛でしかクリアできない都市、お金や AP で詰むおそれ、決して満たされない条件など）は注意で知らせ、作者が決める（[生成時の検査と報告](../docs/02_TECH_ARCHITECTURE.md#生成時の検査と報告)）。
+- 止まるものと注意の分かれ目（第一原則）：止まるのは、進めなくなる・参照先がない・二重に払う／受け取る・保存が食い違うものと、告白を乱数で変えない・出典の印の決まりを破るもの。そのほか（恋愛でしかクリアできない都市、お金で詰むおそれ、決して満たされない条件など）は注意で知らせ、作者が決める（[生成時の検査と報告](../docs/02_TECH_ARCHITECTURE.md#生成時の検査と報告)）。
 - CI：PR では本番ビルドだけが動きます。単体テスト・E2E・探索は Actions から手で動かします（[CI](../docs/10_DEVELOPMENT_CHECKS.md#cigithub-actions)）。
 
 ### 手順23. 公開する
@@ -568,7 +568,7 @@ flowchart TD
   GB --> S14["14 立ち絵"]
   GB --> S20["20 ムービー（新しい旅行編だけ）"]
   S4 --> S9
-  S10 --> S11["11 品物・お金・AP"]
+  S10 --> S11["11 品物・お金"]
   S9 --> S12["12 登録と取り込み"]
   S11 --> S12
   S12 --> GC{{"関門C 本筋が通しで遊べる"}}
@@ -696,7 +696,7 @@ Git の履歴（`git log origin/main`）から、ゴールデントライアン�
 
 ### 調整と確認
 
-- [ ] `balance:report` を見て、予算・運賃・AP を決めた
+- [ ] `balance:report` を見て、予算・運賃を決めた
 - [ ] いちばん安く回れば本筋を最後まで遊べることを、`tests/journeys/<旅行編ID>/` のテストで確かめた
 - [ ] `npm run content:build` が通り、注意を読んだ
 - [ ] 公開の状態にした後、`npm run test:walk` で新しい都市をクリアし、エピローグを読み、都市を出られる

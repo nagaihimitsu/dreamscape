@@ -91,7 +91,7 @@ describe("a clue heard in conversation", () => {
     const { state, steps } = visitTower([], (current) => current.completedEncounterIds.includes("smp_mihon_clock_gears"));
     expect(state.discoveredClueIds.filter((id) => id === RAIN)).toHaveLength(1);
     expect(heardAt(steps).map(({ previous }) => previous.activeEncounter?.encounterId)).toEqual(["smp_mihon_clock_gears"]);
-    // Its # on_done: clue applied again (its AP is the scene's own once-only rule's) leaves the record as it is.
+    // Its # on_done: clue applied again leaves the record as it is.
     expect(applyDoneEffects(state, "smp_mihon_clock_gears", { clues: sceneById("smp_mihon_clock_gears")!.done.clues })).toEqual(state);
   });
 

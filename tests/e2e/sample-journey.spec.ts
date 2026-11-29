@@ -13,7 +13,7 @@ import { expect, expectNoActiveScene, generated, journeyCatalog, ops, playUntil,
 // state shortcut (inter-city.spec.ts).
 const JOURNEY = "sample_trip";
 
-type TravelEvent = { id: string; placeId: string; category: "main" | "date"; apCost: number };
+type TravelEvent = { id: string; placeId: string; category: "main" | "date" };
 type MapRoute = { fromPlaceId: string; toPlaceId: string; mode: string };
 type Rental = { modeId: string; placeIds: string[]; cost: number };
 type Progression = {
@@ -78,15 +78,10 @@ function correctAnswers(route: SampleRoute): Pick {
   };
 }
 
-/** Play the open battle to its result; AP rises by exactly what the result's receipt credits (docs/07 acceptance 2). */
+/** Play the open battle to its result. */
 async function playBattleToResult(page: Page, pick: Pick) {
-  const before = await readSave(page, JOURNEY);
   const result = await playUntil(page, (state) => state.activeBattle?.phase === "result", { source: savedGame(JOURNEY), pick });
   await expect(page.getByTestId("battle-result")).toBeVisible();
-  await expect(page.getByTestId("battle-rewards")).toBeVisible();
-  const receipt = result.battleRewardReceipt!.entries;
-  expect(result.ap).toBe(before.ap + receipt.reduce((sum, entry) => sum + entry.earnedAp, 0));
-  expect(result.claimedRewardIds).toEqual([...before.claimedRewardIds, ...receipt.map((entry) => entry.rewardId)]);
   return result;
 }
 
@@ -104,8 +99,7 @@ test("the sample journey plays from a new journey through its city finale and ep
   await ops.startJourney(page, JOURNEY, ["ユウ", "ミオ"]);
   await expect(menu).toHaveAttribute("aria-label", `${route.city.nameJa}の行き先`);
   expect(await ops.readTravelers(page)).toContain("ユウ");
-  expect(await readSave(page, JOURNEY)).toMatchObject({ currentCityId: route.city.id, ap: 0 });
-  await expect(page.getByLabel("残り0AP")).toBeVisible();
+  expect(await readSave(page, JOURNEY)).toMatchObject({ currentCityId: route.city.id });
   // The city's free-time backdrop (cities/<city>.json backdropAssetId): content:build derives its reduced copy from
   // the photo, and the free-time screen draws this copy behind its cards (FreeTimeBackdrop).
   const backdropId = generated<{ backdropAssetId?: string }>(`cities/${route.city.id}.json`).backdropAssetId;
@@ -184,7 +178,7 @@ test("the sample journey plays from a new journey through its city finale and ep
   await expect(page.getByTestId("observation-viewport")).toBeVisible();
 
   // 2. Going on from the observation, the talk placed after observe (the place file's knot) runs and goes back to the
-  // observation; then the normal battle and its rewards.
+  // observation; then the normal battle.
   await page.getByTestId("observation-proceed").click();
   await expect(page.getByTestId("encounter-screen")).toBeVisible();
   await playUntil(page, (state) => !state.activeEncounter && state.activeTourism?.phase === "exploring", { source, pick });
@@ -202,10 +196,9 @@ test("the sample journey plays from a new journey through its city finale and ep
   await ops.closeDialog(viewer);
   const result = await playBattleToResult(page, pick);
   expect(result.completedEpisodeIds).toEqual([route.episode.id]);
-  expect(result.ap).toBeGreaterThan(0);
   // (Optional part) 「街歩きへ」 meets the gift encounter after the main part (priority +1, while the
   // bookmark is held): the bookmark is given (AGENTS.md: an item is gained, given and used in its own city). Then the
-  // bell (+2): its first choice spends an AP (# ap: -1). The gift's first line takes the bookmark out (# item_out:,
+  // bell (+2). The gift's first line takes the bookmark out (# item_out:,
   // 2026-11-15): its card over the scene with its name and, as nothing is written on it, its description, said once to
   // screen readers; the next line (after the choice) has none, and the card is gone.
   await page.getByRole("button", { name: "街歩きへ進む", exact: true }).click();
@@ -224,24 +217,19 @@ test("the sample journey plays from a new journey through its city finale and ep
   const met = await playUntil(page, (state) => !state.activeEncounter, { source, pick });
   expect(met.completedEncounterIds.filter((id) => route.encounterIds.includes(id)).sort()).toEqual([...route.encounterIds].sort());
   for (const itemId of route.itemIds) expect(met.inventory[itemId], itemId).toBe("gifted");
-  expect(met.ap).toBe(result.ap - 1);
   await expect(menu).toBeVisible();
-  await expect(page.getByLabel(`残り${met.ap}AP`)).toBeVisible();
 
-  // 3. The date: by day the bench painter comes first (stage 4: the date's moment); the date's AP is kept back until the
-  // date starts, then spent once, and the date ends on the map (docs/07 acceptance 3, 4).
+  // 3. The date: by day the bench painter comes first (stage 4: the date's moment); the date starts after it
+  // and ends on the map (docs/07 acceptance 3, 4).
   await goToPlace(page, route, route.date);
   await expect(page.getByTestId("encounter-screen")).toBeVisible();
-  expect((await readSave(page, JOURNEY)).ap).toBe(met.ap);
   await playUntil(page, (state) => !state.activeEncounter, { source, pick });
   await expect(page.getByTestId("romance-scene")).toBeVisible();
   const dating = await readSave(page, JOURNEY);
   expect(dating.activeDate?.dateId).toBe(route.date.id);
-  expect(dating.ap).toBe(met.ap - route.date.apCost);
   const dated = await playUntil(page, (state) => !state.activeDate, { source, pick });
   await expect(menu).toBeVisible();
   expect(dated.playedDateIds).toEqual([route.date.id]);
-  expect(dated.ap).toBe(dating.ap);
   expectNoActiveScene(dated);
 
   // 4. (Optional part) Special battles B and C: the place's guide, then the battle whose
@@ -261,7 +249,7 @@ test("the sample journey plays from a new journey through its city finale and ep
     await expect(menu).toBeVisible();
   }
 
-  // 5. The city finale clears the city (its clear reward is in the receipt, paid once). Before it, the sugar sweets
+  // 5. The city finale clears the city Before it, the sugar sweets
   // (stage 4: the finale's -1, paid as they end).
   const beforeFinale = await readSave(page, JOURNEY);
   await goToPlace(page, route, route.finale);
@@ -291,7 +279,7 @@ test("the sample journey plays from a new journey through its city finale and ep
   await expect(memories).toBeVisible();
   await expect(menu).toHaveCount(0);
   expectNoActiveScene(ended);
-  expect(ended).toMatchObject({ currentCityId: route.city.id, completedCityIds: [route.city.id], ap: finale.ap });
+  expect(ended).toMatchObject({ currentCityId: route.city.id, completedCityIds: [route.city.id] });
   // The rental lasts while the party stays in the city.
   expect(ended.travel.rentedModeIds).toEqual(rental ? [rental.offer.modeId] : []);
   // 旅の思い出 looks back: the end roll again, and 旅の記録.

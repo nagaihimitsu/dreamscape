@@ -4,7 +4,6 @@ import { finalizeBattleProgress } from "./chapter";
 import {
   battles,
   landmarks,
-  rewardRules,
   tourismClues,
 } from "../content";
 import {
@@ -101,9 +100,6 @@ describe("optional tourism and discoveries", () => {
     expect(state.activeTourism!.phase).toBe("exploring");
     expect(state.visitedLandmarkIds).toEqual([landmarkId()]);
     expect(romance(state)).toEqual(romance(before));
-    expect(state.ap).toBe(
-      before.ap + rewardRules.find((rule) => rule.trigger === "guide_read")!.ap,
-    );
     expect(reload(state)).toEqual(state);
     state = closeTourism(state, state.revision);
     state = openTourism(state, landmarkId());
@@ -120,7 +116,6 @@ describe("optional tourism and discoveries", () => {
     expect(state.discoveredClueIds).toEqual([]);
     expect(state.visitedLandmarkIds).toEqual([landmarkId()]);
     expect(romance(state)).toEqual(romance(before));
-    expect(state.ap).toBe(before.ap);
     expect(startTourismBattle(state, before.revision)).toBe(state);
     expect(reload(state)).toEqual(state);
   });
@@ -160,9 +155,9 @@ describe("optional tourism and discoveries", () => {
     expect(closeTourism(state, state.revision - 1)).toBe(state);
   });
 
-  it("blocks overlapping romance, names and rewards while allowing visits after the romance ending", () => {
+  it("blocks overlapping romance, names and battle results while allowing visits after the romance ending", () => {
     const fresh = explore();
-    // A tourism scene holds no battle, so no battle result can be recorded or paid from it.
+    // A tourism scene holds no battle, so no battle result can be recorded from it.
     expect(fresh.activeTourism).not.toBeNull();
     expect(fresh.activeBattle).toBeNull();
     expect(finalizeBattleProgress(fresh)).toBe(fresh);

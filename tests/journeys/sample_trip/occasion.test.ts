@@ -164,17 +164,17 @@ describe("Debug: the candidate table and 「場面から始める」", () => {
   });
 
   it("opens a visit and plays it with the real functions up to the scene named by from", () => {
-    const state = createDebugState({ cityId: "mihon", scene: "occasion", id: TOWER, progress: "initial", ap: 0, affection: 0, trust: 0, spark: 0,
+    const state = createDebugState({ cityId: "mihon", scene: "occasion", id: TOWER, progress: "initial", affection: 0, trust: 0, spark: 0,
       roll: "positive", from: "smp_mihon_clock_gears" });
     expect(state.activeEncounter?.encounterId).toBe("smp_mihon_clock_gears");
     expect(state.seenEncounterIds).toContain(STALL);
-    expect(() => createDebugState({ cityId: "mihon", scene: "occasion", id: TOWER, progress: "initial", ap: 0, affection: 0, trust: 0, spark: 0,
+    expect(() => createDebugState({ cityId: "mihon", scene: "occasion", id: TOWER, progress: "initial", affection: 0, trust: 0, spark: 0,
       roll: "positive", from: "duomo_string" })).toThrow("場面 duomo_string はこの時点で始まりませんでした。");
   });
 
   // The item design §2.7: Debug starts a city without the earlier cities' items, and prep= plays only the city's own scenes.
   const debugAt = (change: { from?: string; prep?: string[] }) => createDebugState({ cityId: "mihon", scene: "occasion", id: TOWER, progress: "initial",
-    ap: 0, affection: 0, trust: 0, spark: 0, roll: "positive", ...change });
+    affection: 0, trust: 0, spark: 0, roll: "positive", ...change });
   it("stops prep= on another city's scene, naming both cities", () => {
     const milan = encounters.encounters.find((item) => item.cityId === "milano")!;
     expect(() => debugAt({ from: "smp_mihon_clock_gears", prep: [milan.id] }))

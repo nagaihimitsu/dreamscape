@@ -13,8 +13,8 @@ describe("Debug's read-only hook", () => {
     const read = hook.getState()!;
     expect(read).toEqual(state);
     expect(read).not.toBe(state);
-    read.ap = 99;
-    expect(hook.getState()!.ap).toBe(0);
+    read.travelBudget += 99;
+    expect(hook.getState()!.travelBudget).toBe(state.travelBudget);
     hook.getScene()!.cityId = "milano";
     expect(hook.getScene()).toEqual(scene);
     expect(() => { "use strict"; (target as { [DEBUG_HOOK_NAME]: unknown })[DEBUG_HOOK_NAME] = {}; }).toThrow(TypeError);

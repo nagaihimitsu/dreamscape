@@ -4,7 +4,7 @@
 // items and the romance; a played finale whose condition later turns false; the map condition checked
 // once, on departing (decision 21).
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { allRewardRules, episodes, journeyConfig, landmarks } from "../content";
+import { episodes, journeyConfig, landmarks } from "../content";
 import { installTestCity } from "../dev/test-cities";
 import { playBattleToResult, readGuide } from "../dev/scenario-builders";
 import type { Condition } from "../content/condition-schemas";
@@ -47,7 +47,7 @@ describe("the shape of a landmark's main part (stage 2b)", () => {
   });
   afterEach(() => cleanup());
 
-  it("opens the observation at once at a landmark without a guide, records the visit, and offers no guide or its AP", () => {
+  it("opens the observation at once at a landmark without a guide, records the visit, and offers no guide", () => {
     delete landmark().guideStoryId;
     const visit = depart(atTestCity(), EPISODE);
     expect(visit.activeTourism).toMatchObject({ landmarkId: LANDMARK, phase: "exploring", storyState: null, frame: null });
@@ -56,8 +56,6 @@ describe("the shape of a landmark's main part (stage 2b)", () => {
     const battle = restore(proceedFromTourism(visit, visit.revision, () => 0));
     const result = playBattleToResult(battle);
     expect(result.completedGuideIds).toEqual([]);
-    const guideRules = allRewardRules.filter((rule) => rule.episodeId === EPISODE && rule.trigger === "guide_read").map((rule) => rule.id);
-    expect(result.claimedRewardIds.filter((id) => guideRules.includes(id))).toEqual([]);
   });
 
   it("goes from the guide straight to the battle at a landmark without an observation", () => {

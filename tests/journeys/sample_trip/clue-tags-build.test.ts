@@ -46,7 +46,7 @@ describe("a clue heard in conversation, as content:build reads it", () => {
       .toEqual({ id: "stay_below", knot: "smp_mihon_clock_bell", clues: [BELL_CLUE] });
     expect(bell.options.find((option) => option.id === "stay_below")).toEqual({ id: "stay_below", knot: "smp_mihon_clock_bell", clues: [BELL_CLUE, RAIN] });
     expect(bell.options.find((option) => option.id === "climb")).not.toHaveProperty("clues");
-    expect(after.find((scene) => scene.id === "smp_mihon_clock_gears")!.done).toEqual({ ap: 1, clues: [HANDS] });
+    expect(after.find((scene) => scene.id === "smp_mihon_clock_gears")!.done).toEqual({ clues: [HANDS] });
     const changed = after.filter((scene) => before.find((item) => item.id === scene.id)?.fingerprint !== scene.fingerprint).map((scene) => scene.id);
     expect(changed.sort()).toEqual(["smp_mihon_clock_bell", "smp_mihon_clock_gears"]);
   });
