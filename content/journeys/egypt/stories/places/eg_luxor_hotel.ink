@@ -18,15 +18,29 @@ INCLUDE modules.ink
 朝のルクソール駅を出ると、乾いた光がまっすぐ顔に当たった。駅前に、馬車が何台も並んでいる。
 # speaker: eg_yusuf
 # unnamed
-サバーフ・イル＝ヘール！　宿まで？　乗って乗って。馬の名前はカーター。よく掘ります、砂を
+サバーフ・イル＝ヘール！　宿まで？　乗って乗って
+# speaker: eg_yusuf
+# unnamed
+馬の名前はカーター。ツタンカーメンの墓を掘り当てた、あのカーター。よく掘ります、砂を
 # speaker: heroine
 # reaction: heroine,happy,music
 ふふっ……カーターって。その名前だから、掘るようになっちゃったんじゃない？
-# speaker: eg_yusuf
-# unnamed
-笑ったね。笑った人は、乗る決まり。……あ、返事は「サバーフ・インヌール」。光の朝を、って意味
+{ cond("seen eg_cairo_hotel_morning_greeting"):
+    # speaker: heroine
+    # emotion: smile
+    あ、それ、カイロで教わった。……サバーフ・インヌール
+    # speaker: eg_yusuf
+    # unnamed
+    おっ、知ってる人だ。笑って、返事もできる人は、乗る決まり
+- else:
+    # speaker: eg_yusuf
+    # unnamed
+    笑ったね。笑った人は、乗る決まり。……あ、返事は「サバーフ・インヌール」。光の朝を、って意味
+    # speaker: heroine
+    サバーフ・インヌール
+}
 # speaker: heroine
-サバーフ・インヌール。……でも、地図だと、宿はすぐそこですよね
+……でも、地図だと、宿はすぐそこですよね
 # speaker: heroine
 わたし、歩きたいな。一晩、列車に揺られてたから
 # speaker: eg_yusuf
@@ -37,6 +51,7 @@ INCLUDE modules.ink
 # speaker: eg_yusuf
 こっちの岸は、生きてる人の岸。神殿と、町と、駅。向こうの岸は、王さまたちの墓ばかり。死んだ人の岸だよ
 # speaker: narrator
+# item_out: eg_cairo_postcard_dream_stele
 {heroine_name}が鞄から、カイロの宿でもらった絵はがきを出した。
 # speaker: narrator
 表はスフィンクス。裏には、夢の碑文の一節と、何も書いていない余白。
@@ -90,7 +105,7 @@ INCLUDE modules.ink
 宿の屋上に上がると、川の向こうに、草木のない茶色の山並みが続いていた。西の岸だ。
 # speaker: heroine
 # emotion: smile
-サバーフ・イル＝ヘール。……駅で、覚えたの。返事は？
+サバーフ・イル＝ヘール。……覚えたら、使いたくなっちゃって。返事は？
 * [「サバーフ・インヌール」 # option: answer_light]
     # speaker: heroine
     # reaction: heroine,happy,music

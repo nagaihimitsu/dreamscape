@@ -196,6 +196,19 @@
       ]
     },
     {
+      "id": "eg_luxor_cloth_shop_intro",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Galabeya",
+          "url": "https://en.wikipedia.org/wiki/Galabeya",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ガラベーヤはゆったりした伝統の衣服で、エジプトの国民服とされる。男性のものは無地・縞・格子が多く、女性のものは柄や明るい色（ときに黒）が多い。"
+        }
+      ]
+    },
+    {
       "id": "eg_cairo_cloth_shop_intro",
       "sources": [
         {

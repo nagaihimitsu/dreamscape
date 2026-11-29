@@ -172,10 +172,10 @@ INCLUDE modules.ink
 = sleeper_dinner
 # speaker: narrator
 # se: door_knock
-個室の扉を、三度、軽くたたく音。
+個室の扉を、二度、軽くたたく音。
 # speaker: eg_samir
 # cutin: name
-乗務員のサミールです。夕食をお持ちしました。ノックは三回。三回なら、わたしです
+乗務員のサミールです。夕食をお持ちしました。ノックは二回。三回のときは、急ぎの用です
 # speaker: narrator
 盆の上に、温かい皿とパン。窓の外は、もう真っ暗だ。
 # speaker: heroine
@@ -268,6 +268,8 @@ INCLUDE modules.ink
 -> END
 
 // 【出発・2回目から】短い場面。切符の払い方は1回目と同じ（毎回払う。払えないときは、ナビールの座席）。ムスタファは出ない。
+// 前の回にどの席だったかは台詞で言わない（フラグは「一度でもその席にした」で、前の回の席を表さない。2026-11-29 の編集）。
+// ナビールの座席は、前に使ったか（flag eg_cairo_nabil_seats）で分け、初めて聞く回には決まりを言う。
 // 2回目の出発だけ、ホームの端に彼らしい背中が見える一行（cond("not seen eg_cairo_depart_again")：この場面を初めて見る回）。
 // 列車の夜は、選んだ選択肢の行き先で分ける（フラグは前の回の席も残っているので読まない）。
 === eg_cairo_depart_again ===
@@ -296,7 +298,7 @@ INCLUDE modules.ink
     # set: eg_cairo_train_class_elite
     # speaker: heroine
     # reaction: heroine,teasing,music
-    いちばん新しい車両？　……ふふ、ぜいたくな往復だね
+    新しい車両で、また南へ。……ふふ、ぜいたくな往復だね
     -> twin_night
 * [寝台の車両。二人で一部屋 # option: standard_twin]
     # money: -11845
@@ -317,14 +319,21 @@ INCLUDE modules.ink
     # set: eg_cairo_train_class_seat
     # speaker: heroine
     # emotion: smile
-    座席で一晩。……うん、平気。たぶん
+    座席で一晩。夜行には、もう慣れたよ。……たぶん
     -> seat_night
 = reserved_seats
 # speaker: heroine
 # reaction: heroine,worried,sweat
-……今度も、どの席も足りないや
-# speaker: eg_nabil
-いつもの二つが、空いております。お代は、いつか、どなたかに
+あれ……どの席も、今の旅行予算じゃ足りないや
+{ cond("flag eg_cairo_nabil_seats"):
+    # speaker: eg_nabil
+    いつもの二つが、空いております。お代は、いつか、どなたかに
+- else:
+    # speaker: eg_nabil
+    失礼。夜行の座席を二つ、毎晩、宿の名前で押さえてございます。お代は、宿の積み立てから
+    # speaker: eg_nabil
+    お返しは、わたくしにではなく。いつか、どなたかの忘れ物を、届けてくだされば
+}
 * [「お借りします」 # option: nabil_seats]
     # set: eg_cairo_train_class_seat
     # set: eg_cairo_nabil_seats
@@ -343,12 +352,12 @@ INCLUDE modules.ink
 # background: eg_bg_cairo_night_train
 # speaker: narrator
 # se: door_knock
-個室の扉を、三度たたく音。
+個室の扉を、二度たたく音。
 # speaker: eg_samir
-またのご乗車を。ノックは三回、覚えておいでですか
+またのご乗車を。ノックは二回、覚えておいでですか
 # speaker: heroine
 # reaction: heroine,teasing,music
-三回なら、サミールさん。……遅れるのも、予定のうち
+三回は、急ぎの用。……遅れるのも、予定のうち
 # speaker: eg_samir
 ……お客さまに言われると、少し恥ずかしいものですね
 -> END
@@ -397,7 +406,7 @@ INCLUDE modules.ink
 # sources: none
 # background: eg_bg_cairo_station
 # speaker: narrator
-北行きの列車が、カイロの駅に着いた。
+北行きの列車が、朝のカイロに着いた。
 # speaker: narrator
 改札を出たところで、{heroine_name}が先に立ち止まった。昨日の夜から、ほとんど口をきいていない。
 # speaker: narrator
@@ -406,7 +415,7 @@ INCLUDE modules.ink
 シャイ。……一つ、あげる
 # speaker: heroine
 # emotion: serious
-昨日は、わたしも言い方が強かった。それは、ごめん
+昨日は、黙りこんじゃって、ごめん
 # speaker: heroine
 でも、言ったことは取り消さない
 { cond("flag eg_luxor_let_edmund_write"):

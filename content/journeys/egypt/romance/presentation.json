@@ -119,6 +119,12 @@
       "captionJa": "ルクソール ／ ルクソールの宿",
       "fallback": "neutral"
     },
+    "eg_bg_luxor_cloth_shop": {
+      "nameJa": "市場の布屋",
+      "captionJa": "ルクソール ／ 市場の布屋",
+      "fallback": "neutral",
+      "placeJa": "市場の布屋"
+    },
     "eg_bg_luxor_station": {
       "nameJa": "ルクソール駅",
       "captionJa": "ルクソール ／ ルクソール駅",

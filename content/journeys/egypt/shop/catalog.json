@@ -12,6 +12,16 @@
         "eg_galabeya_loose"
       ],
       "photoAssetId": "eg_img_cairo_muizz_street"
+    },
+    {
+      "id": "eg_luxor_cloth_shop",
+      "cityId": "luxor",
+      "nameJa": "市場の布屋",
+      "descriptionJa": "ルクソールの市場の奥の、布の棚でできた細い店。主人は値段より先に、布の重さを言う。",
+      "heroineLineJa": "わたしの背より高い棚に、布がぎっしり。……奥まで、ずっと布だね",
+      "outfitIds": [
+        "eg_galabeya_white"
+      ]
     }
   ],
   "outfits": [
@@ -30,6 +40,14 @@
       "descriptionJa": "肩から下がまっすぐ落ちる、ゆったりした型のガラベーヤ。どこも締めつけない。袖口にだけ、細い刺繍の線がある。",
       "price": 1500,
       "boughtLineJa": "これ、すごく楽。……夜行列車で着てたら、寝ちゃいそう"
+    },
+    {
+      "id": "eg_galabeya_white",
+      "costume": "salwar_kameez_01",
+      "nameJa": "白い綿のガラベーヤ",
+      "descriptionJa": "エジプトの国民服とされる、ゆったりした長い服。白い綿の一着で、首回りに同じ白い糸の細かな刺繍が入っている。",
+      "price": 900,
+      "boughtLineJa": "白って、汚したらどうしようって思っちゃう。……でも、今日は汚してもいい日にする"
     }
   ]
 }
