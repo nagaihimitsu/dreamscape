@@ -126,6 +126,27 @@ test("the production build serves no photo or other file of a journey players ca
   expect(await served(photo.path), `${playable.id}: ${photo.path}`).toBe(true);
 });
 
+// 2026-11-29: a slot without a save shows its title before its journey's content (its part) is in; a journey started
+// meanwhile says 「読み込み中…」 and begins as the content comes (JourneyContentGate, GameApp journeyReady). The game's
+// service worker would serve the part past the page's route, so this page has none.
+test.describe(() => {
+test.use({ serviceWorkers: "block" });
+test("a first visit sees the title before its journey's content is in, and a journey started meanwhile begins as it comes", { tag: tier.prod }, async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>((resolve) => { release = resolve; });
+  await page.route("**/assets/milano-*.js", async (route) => { await held; await route.continue(); });
+  await page.goto("/");
+  await ops.chooseJourney(page, "milano");
+  await ops.fillNames(page);
+  await ops.startButton(page).click();
+  await expect(page.getByRole("status").filter({ hasText: "読み込み中…" })).toBeVisible();
+  await expect(ops.startButton(page)).toBeDisabled();
+  release();
+  await expect(ops.startButton(page)).toHaveCount(0);
+  await expect(page.getByTestId("journey-context")).toBeVisible();
+});
+});
+
 // Report only (user decision: load size is measured and reported, not a gate). Counts
 // every response of the game's origin until the title screen and its images are
 // shown: headers plus body as sent (`vite preview` does not compress; GitHub Pages

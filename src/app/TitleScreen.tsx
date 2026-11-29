@@ -27,6 +27,8 @@ export function TitleScreen({ art, problem, journeyChoice, saveSlots, start, aut
   saveSlots?: ReactNode;
   start: {
     action: TitleAction;
+    /** Started before the journey's content was in: it begins as the content comes (GameApp). */
+    waiting?: boolean;
     player: string; heroine: string; onPlayer: (name: string) => void; onHeroine: (name: string) => void;
     playerRef?: Ref<HTMLInputElement>;
     difficulty: Difficulty; onDifficulty: (difficulty: Difficulty) => void; journeyId: string;
@@ -94,6 +96,7 @@ export function TitleScreen({ art, problem, journeyChoice, saveSlots, start, aut
             : "旅をはじめる"}
           <span aria-hidden="true"> →</span>
         </button>
+        {start.waiting && <p role="status">読み込み中…</p>}
       </form>}
       <p className="fine-print">
         {autoSave ? "このブラウザに進行を自動保存します。" : "進行は手動でセーブできます。"}
