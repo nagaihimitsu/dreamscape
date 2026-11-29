@@ -5,9 +5,15 @@ are kept and served at twice the pixels of the moving picture's rig (2048 x 3072
 upscale-2x.py. The rig, the layers' rectangles and the scripts in this folder stay at the rig's pixels: a script reads a
 drawing through `at_rig` (or `at_size` for a part), which gives it at those pixels whichever size is on disk.
 """
+from pathlib import Path
 from PIL import Image
 
 RIG = (1024, 1536)  # default_01's standing_01 rig (rig.json `image`)
+# default_01's neutral picture as drawn at the rig's pixels (before the 2x upscale): the reference every outfit is lined
+# up with and gets its head from (new-costume.py, add-costume.py). Not a downscale of the kept 2x picture: lining up
+# with SIFT on so few points (about 10) moved with it (kurta_01: rotation 0.77 -> 0.97 deg), so outfits made again would
+# not match the ones made before.
+RIG_SOURCE = Path(__file__).resolve().parent / 'rig-source.png'
 
 
 def at_size(path, size):

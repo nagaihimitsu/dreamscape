@@ -42,6 +42,7 @@
 - **絵の細かさ**（2026-11-29。会話で寄ると、3倍の iPhone ではヒロインの絵全体が縦約2,900画素に映り、縦1,536画素の絵では引き伸ばされてぼけていた）：骨組み（`rig.json`）・層と差分の位置（`layers.json`・`sprites.json`）・このフォルダのスクリプトは、**骨組みの画素（1024×1536）**のまま。描く絵（静止画の元の絵、`base`・目の層・顔の差分の元の絵）は、**その2倍（2048×3072）**で持ち、その軽い版を配信します（`characters.json` の `canvas` も 2048×3072）。
   - 2倍の絵は、骨組みの画素で作った絵から、アニメ絵向けのAI超解像（waifu2x）で作ります：[`upscale-2x.py`](characters/heroine/default_01/mesh_avatar/upscale-2x.py)。まだ骨組みの画素の絵だけを2倍にするので、何度実行しても構いません（`--originals <静止画のフォルダ>`、`--avatar <動く立ち絵の配信のフォルダ>`・`--face <共通の顔の配信のフォルダ>`。後の2つは配信のフォルダの JSON を読み、`authoring/` の元の絵を2倍にする）。2倍にしたら `npm run images:optimize -- --write` で WebP を作り直します。初めの1回はモデルを取ってきます。`hairmask.png` は描かないので、骨組みの画素のままです。普通の拡大では細かさが増えないので、使いません。
   - このフォルダのスクリプトは、絵を [`rig_pixels.py`](characters/heroine/default_01/mesh_avatar/rig_pixels.py) の `at_rig` で骨組みの画素に戻して読みます。Mesh Avatar Studio に渡す絵は、`uv run --with pillow python <mesh_avatar>/rig_pixels.py <絵.png> <写し.png>` で作った骨組みの画素の写しにします。
+  - 基本の衣装の `neutral` だけは、2倍にする前の描いたままの絵を [`rig-source.png`](characters/heroine/default_01/mesh_avatar/rig-source.png)（1024×1536）として残し、衣装の顔の位置合わせと頭の貼り付け（`new-costume.py`・`add-costume.py`）と、基本の衣装の骨組みづくりにはこれを使います。2倍の絵を縮めた写しで位置合わせをすると、目印が10点ほどしかないため結果が動き（クルタで回転 0.77度 → 0.97度）、作り直した衣装が前と合わなくなったためです（2026-11-29）。
   - 動かす部品（[6.](#6-動かす部品を作り直すとき)、`0.8.0-dreamscape.4`）は、網・マスク・目の形を骨組みの画素で作り、絵は2倍の絵から描きます。キャンバスは、画面の画素がそれだけ細かければ（2倍まで）細かく描きます。立ち絵の置き方の拡大（`placement.scale`）の分も、キャンバスを大きく作ってから縮めて、画面の画素とそろえます（`character-portrait.css`）。
 - `# emotion:` の表情IDが、そのまま `face_<表情ID>` を選びます。**顔のない表情は、元の顔（`neutral`）のまま動きます**（表情の静止画には切り替わりません）。
 - 表情の静止画（`expressions` の WebP）は、動かせないとき（「演出を短縮する」・端末の動きを減らす設定・WebGL がない・読み込めない）と、読み込みが終わるまでに出ます。顔の丸枠とミニゲームの全身の絵も静止画です。
@@ -107,7 +108,7 @@
 
    - `neutral.png`：衣装の絵に、基本の衣装の顔を、どちらの絵でも髪でない所だけ重ねたもの（耳飾りは避ける）。
    - `<表情ID>.png`：12表情の静止画。顔の差分は、衣装の髪と耳飾りを切り抜いて重ねる。
-   - `<作業用>/sprites/`：衣装の髪を切り抜いた顔の差分一式。
+   - `<作業用>/sprites/`：衣装の髪を切り抜いた顔の差分一式。共通の顔の2倍の絵から、2倍のまま切り抜く（縮めてから2倍にし直すと色がずれたため。2026-11-29）。
    - 目のまわりの金色（瞳）は耳飾りと見なさない（2026-11-20、喜びの閉じ目から瞳がのぞいた）。
 5. **層を作り直す**：作業フォルダの `source.png` を `neutral.png`（骨組みの画素のもの。2倍にする前）で置き換えて `tools/build-layers.py` をもう一度実行し、`built/sprites/` を `<作業用>/sprites/` で置き換えます。骨組みは基本の衣装と同じになります。
 6. **ゲームに入れる**：[3.](#3-衣装を足すとき顔は共通) の3.・5.と同じ（`upscale-2x.py --avatar` が `built/sprites/` も2倍にする）。ただし `built/sprites/` も写し（`sprites.json` は配信のフォルダ、PNG は `authoring/` の同じ場所）、`avatarFace` は書きません。元の衣装の絵は `authoring/characters/heroine/<衣装>/mesh_avatar/outfit.png` に残します。
@@ -117,7 +118,7 @@
 
 道具の準備：Node.js 22.17 以上、Python と [uv](https://docs.astral.sh/uv/)。Mesh Avatar Studio を手元に持ってきて `npm install`、（Mesh Avatar Studio の側で）`npm run doctor` で足りない物を確かめます。以下の `npm run …` と `tools/…` は、どれも Mesh Avatar Studio の側のコマンドです（このリポジトリの `package.json` にはありません）。手順の元は向こうの [agent-guide](https://github.com/shinshin86/mesh-avatar-studio/blob/main/docs/agent-guide.md) です。ここでは、この作品でのやり方だけを書きます。
 
-1. **元の絵**：その衣装・ポーズの `neutral` の元の絵（可逆の PNG。配信用の WebP ではなく）で、`uv run tools/new-project.py <neutral.png> <名前>` を実行します。全身の絵のままで構いません。ヒロインの元の絵は2倍で持っているので、骨組みの画素の写し（[1.](#1-仕組み)）を渡します。
+1. **元の絵**：その衣装・ポーズの `neutral` の元の絵（可逆の PNG。配信用の WebP ではなく）で、`uv run tools/new-project.py <neutral.png> <名前>` を実行します。全身の絵のままで構いません。ヒロインの元の絵は2倍で持っているので、骨組みの画素の写し（[1.](#1-仕組み)。基本の衣装は `rig-source.png`）を渡します。
 2. **骨組み**：`rig.draft.json` に、頭・顔の部品・目の輪郭・口・頬・髪の毛束・身体を、拡大した方眼（`tools/grid.py --region …`）で読んで書きます。ヒロインの下書き [`rig.draft.json`](characters/heroine/default_01/mesh_avatar/rig.draft.json) が見本です。この作品の絵で気をつけること：
    - 全身の絵なので、`view.padTop` は胸から上の絵の値（-0.07）のままにしない（ゲームでは 0 で読みます）。`body.pivotY` は足もと。
    - 首から下は一体で動かす（2026-11-19。胸から上の絵向けの初めの値では、左右の揺れで胸のまわりだけが大きくずれ、足もとも滑り、足もとを支点に傾く動きでドレスがしなっていた）：`body.hip` を `{ "shift": 9, "band": [<腰より下>, <足もと>] }`（左右の揺れを腰から上で一体にし、足もとへ消す）、`body.rollBand` を足もとの近く（`[1380, 1500]`。全身が1枚のまま傾く）、`body.maxRoll` は 0.012、`head.weightBand` は首から鎖骨まで少し広め（`[268, 345]`）。
@@ -126,7 +127,7 @@
 3. **確かめる**：`npm run validate-rig`、`tools/overlay.py` で重ねて見て直します。
 4. **層を作る**：`tools/build-layers.py`、`npm run render-poses` で、顔の向きや髪の揺れが崩れないか見ます。
 5. **まばたきと口の絵を描いてもらう**：作者に、元の絵柄で6コマの絵を描いてもらいます（[見本](characters/heroine/default_01/mesh_avatar/blink-mouth-sheet.png)）。並びは上の段が「通常の顔・まばたき（閉じ）・まばたき（半目）」、下の段が「あ・う・お」。胸から上で構いません。位置は後で合わせるので、元の絵と同じ大きさでなくてよい。画像生成で描くと前髪が消えたり絵柄が変わったりしたので、作者の絵を使います。
-6. **位置を合わせる**：`tools/variant-requests.py` で差分のマスクを作ってから、[`register-sheet.py`](characters/heroine/default_01/mesh_avatar/register-sheet.py) `<neutral.png> <6コマの絵>` で各コマを元の絵に合わせます。コマの境目（`X`・`Y`）は絵に合わせて直します。
+6. **位置を合わせる**：`tools/variant-requests.py` で差分のマスクを作ってから、[`register-sheet.py`](characters/heroine/default_01/mesh_avatar/register-sheet.py) `<neutral.png> <6コマの絵>` で各コマを元の絵に合わせます（`<neutral.png>` は 1. で渡した骨組みの画素の絵。基本の衣装は `rig-source.png`）。コマの境目（`X`・`Y`）は絵に合わせて直します。
 7. **差分にする**：[`sheet-to-variants.py`](characters/heroine/default_01/mesh_avatar/sheet-to-variants.py) `projects/<名前>` で、閉じ目・半目・「あ」「う」「お」を `variants/` に入れます。「う」は向こうの道具が知らないので、`variants/mouth_u.png` を `work/mouth_u_full.png` に移してから `tools/build-sprites.py` を実行し、[`cut-mouth-u.py`](characters/heroine/default_01/mesh_avatar/cut-mouth-u.py) で切り出します。
 8. **表情の顔を切り出す**：[2.](#2-表情を足すとき)の3.と同じく `cut-faces.py`、`cut-closed-eyes.py` を実行します。顔の範囲とあごの線（[`face-geometry.json`](characters/heroine/default_01/mesh_avatar/face-geometry.json)。`new-costume.py` も使う）と、口の範囲（`cut-faces.py` の `zone`）は、ヒロインの全身の絵の座標なので、ほかの絵では方眼で読み直します。
    - `build-sprites.py` は `built/sprites/` を作り直し、顔の差分も消えます。順番はいつも 7.→8. です。

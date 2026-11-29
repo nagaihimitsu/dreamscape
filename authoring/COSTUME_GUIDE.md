@@ -79,12 +79,15 @@ uv run --with pillow --with numpy --with opencv-python-headless python \
 4. 12表情の元の絵（可逆の PNG）を `authoring/characters/heroine/<衣装ID>/standing_01/` に作る。
 5. 動く立ち絵を `public/assets/characters/heroine/<衣装ID>/standing_01/avatar/` に作る。
    - 同じ頭：骨組みと層だけ。顔は全衣装で共通のフォルダ（`avatarFace`）を使う。
-   - 髪を残す：骨組みと層に加えて、衣装の髪と耳飾りを切り抜いた顔の差分の写し（`built/sprites/`）。
-   - ここまでは 1024×1536（骨組みの画素）で作り、最後に12表情の元の絵と、動く立ち絵の描く層（`base`・目の層・顔の差分の写し。元の絵の PNG は `authoring/characters/heroine/<衣装ID>/standing_01/avatar/` に置き、配信は軽い WebP）を、[`upscale-2x.py`](characters/heroine/default_01/mesh_avatar/upscale-2x.py) で 2048×3072 にする（アニメ絵向けのAI超解像 waifu2x。CPU で1枚約40秒、12表情と層で10分ほど。初めの1回はモデルを取ってくる。骨組みと層の位置は 1024×1536 のまま。[動く立ち絵の作り方の 1.](LIVE_PORTRAIT_GUIDE.md#1-仕組み)）。
+   - 髪を残す：骨組みと層に加えて、衣装の髪と耳飾りを切り抜いた顔の差分の写し（`built/sprites/`。共通の顔の2倍の絵から、2倍のまま切り抜く）。
+   - 衣装の顔は、基本の衣装の描いたままの1倍の絵（[`rig-source.png`](characters/heroine/default_01/mesh_avatar/rig-source.png)）に合わせて位置をそろえ、頭もそこから貼る。
+   - ここまでは 1024×1536（骨組みの画素）で作り、最後に12表情の元の絵と、動く立ち絵の描く層（`base`・目の層。元の絵の PNG は `authoring/characters/heroine/<衣装ID>/standing_01/avatar/` に置き、配信は軽い WebP）を、[`upscale-2x.py`](characters/heroine/default_01/mesh_avatar/upscale-2x.py) で 2048×3072 にする（アニメ絵向けのAI超解像 waifu2x。CPU で1枚約40秒。`add-costume.py` 全体で、4コアの CPU で12〜14分。初めの1回はモデルを取ってくる。骨組みと層の位置は 1024×1536 のまま。[動く立ち絵の作り方の 1.](LIVE_PORTRAIT_GUIDE.md#1-仕組み)）。
 6. `characters.json` に衣装を登録し（12表情の WebP、`avatar`、同じ頭なら `avatarFace`）、`own-artwork.json` に絵を1枚ずつ書き、`npm run images:optimize -- --write` で配信用の WebP を作る。
 7. 12表情の顔を並べた画像 `<mesh-avatar-studio>/work/costume_<衣装ID>/check.png` を作る。
 
 着る場面（`wardrobe`）は書かず、コミットもしません。作り直すときは `--replace` を付けます（前の絵と登録を置き換えます）。
+
+2026-11-29に通しで試した：`kurta_01` を同じ衣装の絵から `--replace` で作り直すと、12表情の静止画は前の絵と平均0.01/255の差でそろい、顔の差分の写しは共通の顔の絵と見える所の色が一致した（作り直した衣装は `characters.json` の衣装の並びの末尾に移る）。頭が同じ衣装も、2048×3072 の絵から作れて、ゲームの確認画面で動いた。
 
 ## 6. 見て確かめる
 
