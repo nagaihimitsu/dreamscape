@@ -8,6 +8,7 @@ import { JOURNEY_PART_MARKER } from "./dist-guard";
 import { JOURNEY_FILES_FILE, type JourneyFiles } from "./journey-files";
 import { WITHHELD_FILES_FILE, type WithheldFiles } from "./withheld-files";
 import { derivedImageDirectory } from "../src/content/code-images";
+import { generatedScenesSchema } from "../src/content/scene-schemas";
 import { journeyFilesShip, type Journey } from "../src/content/journey-catalog";
 
 // The outputs of content:build, written after the content was validated:
@@ -78,8 +79,10 @@ export function writeContentOutputs(
   // The scenes' cond("…") texts and their conditions (scripts/scene-conditions.ts; read by src/domain/scene-conditions.ts).
   writeFileSync(path.join(directory, "scene-conditions.json"),
     `${JSON.stringify(validated.sceneConditions ?? { conditions: {}, stories: {} }, null, 2)}\n`);
-  // The scene list (scripts/scene-table.ts; read by src/content/index.ts).
-  writeFileSync(path.join(directory, "scenes.json"), `${JSON.stringify(validated.scenes ?? { scenes: [] }, null, 2)}\n`);
+  // The scene list (scripts/scene-table.ts; read by src/content/index.ts, which trusts this check and does not repeat it:
+  // the schema only checks, it fills nothing in).
+  writeFileSync(path.join(directory, "scenes.json"),
+    `${JSON.stringify(generatedScenesSchema.parse(validated.scenes ?? { scenes: [] }), null, 2)}\n`);
   writeFileSync(path.join(root, IMAGE_JOURNEYS_FILE), `${JSON.stringify(imageJourneyIndex(sources), null, 2)}\n`);
   // The album's illustrations of every journey, for the tools and the tests (the game reads each journey's from its part).
   writeFileSync(path.join(root, ALBUM_IMAGES_FILE), `${JSON.stringify(validated.albumImages ?? [], null, 2)}\n`);
