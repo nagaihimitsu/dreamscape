@@ -5,8 +5,9 @@
    the glass of 2026-11-28, 「前の正方形・手書きのほうがよかった」). It lies over the portraits and under the window (z-index 2), its foot just above the window's top, its choices
    included (--photo-bottom, measured), and no higher than the area under the header and the notices there
    (--notices-h). Nothing dims the scene round it: the people and the place stay as they are, and a tap anywhere (the
-   print too) reads on. The picture keeps its own ratio, at most about a quarter of the screen's height, and less where
-   the room above the window is shorter (--photo-room, measured). Over a line's choices it is as large as over a line
+   print too) reads on. The picture keeps its own ratio, at most 40 % of the screen's height and the width of a dialog
+   (2026-11-29 user decision: as large as before 2026-11-28, 「画面に表示される写真はもっと大きかったはず」; it had been made
+   a quarter), and less where the room above the window is shorter (--photo-room, measured). Over a line's choices it is as large as over a line
    without them (2026-11-29 user decision): the room is measured down to the window's top, and the talk goes down for
    the print into the room under the window (--photo-drop on the scene); only what still does not fit makes the picture
    smaller (--photo-fit), so the print never rises under the header. The album's pictures are the author's own art (never
@@ -38,7 +39,7 @@
   display: block;
   flex: none;
   width: fit-content;
-  max-width: min(100%, var(--ds-card));
+  max-width: min(100%, var(--ds-width-narrow));
   margin: 0;
   padding: var(--ds-space-2) var(--ds-space-2) 0;
   border-radius: 0;
@@ -55,10 +56,10 @@
   width: auto;
   height: auto;
   max-width: 100%;
-  /* About a quarter of the screen at most, and within the room above the window, less the margin under it (its caption
+  /* 40 % of the screen at most (as before 2026-11-28), and within the room above the window, less the margin under it (its caption
      on a line); smaller only where the print would still be over the talk once the talk has gone down for it
      (--photo-fit, PhotoShow.tsx); never smaller than a small picture. */
-  max-height: max(64px, min(24dvh, calc(var(--photo-room, 100dvh) - var(--ds-space-8) - var(--ds-space-6)), var(--photo-fit, 100dvh)));
+  max-height: max(64px, min(40dvh, calc(var(--photo-room, 100dvh) - var(--ds-space-8) - var(--ds-space-6)), var(--photo-fit, 100dvh)));
   border-radius: 0;
 }
 .photo-print-margin {
