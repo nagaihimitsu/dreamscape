@@ -129,7 +129,9 @@ async function resume(page: Page, journeyId: string) {
   const selector = page.getByLabel("旅行編");
   const game = page.getByTestId("journey-context");
   await expect(game.or(selector).first()).toBeVisible();
-  if (!(await game.isVisible()) && await selector.inputValue() !== journeyId) await ops.chooseJourney(page, journeyId);
+  // The title may show a moment before the saved game opens over it: ops.chooseJourney reads the select only while it is
+  // there (it waited on a select gone meanwhile, 2026-11-29).
+  if (!(await game.isVisible())) await ops.chooseJourney(page, journeyId);
   await expect(game).toBeVisible();
 }
 
