@@ -25,11 +25,22 @@ INCLUDE modules.ink
 # speaker: heroine
 # reaction: heroine,happy,music
 ふふっ……カーターって。その名前だから、掘るようになっちゃったんじゃない？
-# speaker: eg_yusuf
-# unnamed
-笑ったね。笑った人は、乗る決まり。……あ、返事は「サバーフ・インヌール」。光の朝を、って意味
+{ cond("seen eg_cairo_hotel_morning_greeting"):
+    # speaker: heroine
+    # emotion: smile
+    あ、それ、カイロで教わった。……サバーフ・インヌール
+    # speaker: eg_yusuf
+    # unnamed
+    おっ、知ってる人だ。笑って、返事もできる人は、乗る決まり
+- else:
+    # speaker: eg_yusuf
+    # unnamed
+    笑ったね。笑った人は、乗る決まり。……あ、返事は「サバーフ・インヌール」。光の朝を、って意味
+    # speaker: heroine
+    サバーフ・インヌール
+}
 # speaker: heroine
-サバーフ・インヌール。……でも、地図だと、宿はすぐそこですよね
+……でも、地図だと、宿はすぐそこですよね
 # speaker: heroine
 わたし、歩きたいな。一晩、列車に揺られてたから
 # speaker: eg_yusuf
@@ -94,7 +105,7 @@ INCLUDE modules.ink
 宿の屋上に上がると、川の向こうに、草木のない茶色の山並みが続いていた。西の岸だ。
 # speaker: heroine
 # emotion: smile
-サバーフ・イル＝ヘール。……駅で、覚えたの。返事は？
+サバーフ・イル＝ヘール。……覚えたら、使いたくなっちゃって。返事は？
 * [「サバーフ・インヌール」 # option: answer_light]
     # speaker: heroine
     # reaction: heroine,happy,music
