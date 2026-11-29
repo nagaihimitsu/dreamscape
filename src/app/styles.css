@@ -763,6 +763,8 @@ dialog.modal[aria-labelledby="settings-title"] .name-form.difficulty-settings {
   font-size: var(--ds-text-small);
   color: var(--ds-ink-muted);
   line-height: var(--ds-leading-reading);
+  /* A note written once, never typed out: no lone 「す。」 on its last line (the title's 「空欄のままなら…」 at 320 px). */
+  text-wrap: pretty;
 }
 .intro > .fine-print {
   margin-top: var(--ds-space-6);
@@ -790,6 +792,8 @@ footer {
   letter-spacing: var(--ds-tracking-3);
   color: var(--ds-ink-muted);
   padding: var(--ds-space-6) var(--ds-space-4) var(--ds-space-8);
+  /* No last line of a lone 「語。」 at 320 px (the browser evens the last lines; an older one wraps as before). */
+  text-wrap: pretty;
 }
 footer span {
   padding: 0 var(--ds-space-2);

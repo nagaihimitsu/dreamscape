@@ -21,8 +21,9 @@ test("a new Milan journey walks to the Duomo, plays its guide, quiz battle and a
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await ops.goTo(page, "p_duomo");
   await expect(page.getByTestId("tourism-guide")).toBeVisible();
-  // The window's head holds the harmless 「隠す」 as in every scene. The guide has no way to skip it (2026-11-25 user decision).
-  await expect(page.getByTestId("tourism-guide").getByRole("button", { name: "会話ウィンドウを隠す", exact: true })).toBeVisible();
+  // The talk's tools (at the scene's lower left, DialogueControls) hold the harmless 「隠す」 as in every scene. The guide
+  // has no way to skip it (2026-11-25 user decision).
+  await expect(page.getByRole("group", { name: "会話の操作" }).getByRole("button", { name: "会話ウィンドウを隠す", exact: true })).toBeVisible();
   // Over the guide the header shows the place and time and ≡メニュー.
   await expect(page.getByText("現在地：ドゥオモ広場")).toBeVisible();
   await expect(page.getByTestId("travel-transition")).toHaveCount(0);

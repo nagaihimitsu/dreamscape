@@ -37,6 +37,7 @@ const toAgra = async (page: Page) => {
   await placeSave(page, "golden_triangle", "cityStart", "agra", ["航", "澪"]);
   await ops.chooseJourney(page, "golden_triangle");
   await expect(page.getByTestId("travel-menu")).toBeVisible();
+  await ops.endRecap(page);
 };
 const flows: FlowScene[] = [
   { scene: "flow-title", titleJa: "タイトル画面", descriptionJa: "最初の画面", open: async (page) => {

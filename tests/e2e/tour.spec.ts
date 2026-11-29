@@ -20,6 +20,7 @@ test("books Agra's day tour at the inn, rests, rides, visits Fatehpur Sikri and 
   await placeSave(page, journeyId, "cityStart", "agra", ["旅人", "澪"]);
   await ops.chooseJourney(page, journeyId);
   await expect(page.getByTestId("travel-menu")).toHaveAttribute("aria-label", "アーグラの行き先");
+  await ops.endRecap(page);
   const start = await readSave(page, journeyId);
 
   // The tour's card in the row opens the sheet; its card shows the itinerary, both offers and their prices for two; the

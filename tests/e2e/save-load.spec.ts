@@ -413,6 +413,8 @@ test("a quick double tap on 「もう一度試す」 does not read on the saved 
   // State shortcut (lane 2 in docs/10): Milan's save holds its first sightseeing guide at the first line.
   const placed = await placeGuideSave(page, "milano");
   await page.reload();
+  // The title opens the first journey in a new browser (the Indian one since #367): Milan's is chosen.
+  await ops.chooseJourney(page, "milano");
   await expect(page.getByTestId("tourism-guide")).toBeVisible();
   const second = await context.newPage();
   await second.clock.install();
@@ -446,6 +448,7 @@ test("an unreadable save stays as it was until the player backs it up and starts
   await page.goto("/");
   await page.evaluate(([key, raw]) => localStorage.setItem(key, raw), [saveKey(), damaged]);
   await page.reload();
+  await ops.chooseJourney(page, "milano");
   const alert = page.getByRole("alert");
   await expect(alert).toContainText("保存データを読み込めませんでした");
   // The title offers only a start that keeps the original (no plain 「旅をはじめる」).
@@ -501,6 +504,7 @@ test("an unreadable save that another tab replaces before the start is kept, and
   await page.goto("/");
   await page.evaluate(([key]) => localStorage.setItem(key, "{damaged-save"), [saveKey()]);
   await page.reload();
+  await ops.chooseJourney(page, "milano");
   await expect(page.getByRole("alert")).toContainText("保存データを読み込めませんでした");
   // Another tab of the site (not the game, which this tab's lock keeps closed there) writes the slot.
   const other = await context.newPage();
@@ -572,6 +576,7 @@ test("a save from a newer version is reported as such, and deleting it removes o
   await page.evaluate((items) => { for (const [key, value] of Object.entries(items)) localStorage.setItem(key, value); },
     { ...others, [saveKey()]: newer, [learningKey()]: JSON.stringify({ schemaVersion: 1, revision: 0, alwaysTranslate: false, revealed: {}, marks: {}, records: {}, openQuestion: null, openTopic: null }) });
   await page.reload();
+  await ops.chooseJourney(page, "milano");
   const alert = page.getByRole("alert");
   await expect(alert).toContainText("新しいバージョンの保存データです");
   await expect(alert).toContainText("アプリを更新してください");
@@ -703,6 +708,8 @@ test("from another journey, the cleanup lists that journey's own old data, and a
   await page.goto("/");
   await ops.beginJourney(page, "golden_triangle");
   await expect.poll(async () => (await allStorage(page))[saveKey("golden_triangle")]).toBeDefined();
+  // The version the game writes now (its own new save): never a fixed number, which each new version of the save breaks.
+  const version = (JSON.parse((await allStorage(page))[saveKey("golden_triangle")]) as { schemaVersion: number }).schemaVersion;
   const name = (journeyId: string) => journeyCatalog().journeys.find((journey) => journey.id === journeyId)!.nameJa;
   const backup = `${saveKey("golden_triangle")}.backup.1762500000000`;
   const old = { [backup]: "{damaged-save", [saveKey()]: JSON.stringify({ schemaVersion: 13, revision: 3, completedChapters: [] }) };
@@ -711,7 +718,7 @@ test("from another journey, the cleanup lists that journey's own old data, and a
   // are never listed and are compared apart: the save must stay, everything else exactly as expected.
   const besidesGame = async () => {
     const { [saveKey("golden_triangle")]: game, [readLinesKey("golden_triangle")]: _read, ...rest } = await allStorage(page);
-    expect(game).toContain('"schemaVersion":23');
+    expect(game).toContain(`"schemaVersion":${version}`);
     return rest;
   };
   const before = await besidesGame();
