@@ -1,5 +1,6 @@
 import { Compiler, CompilerOptions, JsonFileHandler } from "inkjs/compiler/Compiler";
 import { Story } from "inkjs";
+import { storyFrom } from "./ink-story";
 import { bindMemoryReader } from "../src/story/memory";
 import { RELATIONSHIP_TONES, type RelationshipTone } from "../src/domain/romance-tone";
 import type { DateDefinition, EffectDefinition } from "../src/content/schemas";
@@ -134,7 +135,7 @@ export function validateStory(
   // Set per walk: each assignment of the story's cond("…") texts (scene-conditions.ts).
   let bindConditions: (story: Story) => void = () => {};
   const createStory = () => {
-    const story = new Story(compiled);
+    const story = storyFrom(compiled);
     bindMemoryReader(story, memories.available, memories.known);
     bindConditions(story);
     story.onError = (message) => { throw new Error(message); };
@@ -308,7 +309,7 @@ export function validateStory(
 export function validateLearningTopic(compiled: string, context: TagContext, topicId: string): void {
   if (compiledConditionTexts(compiled).length)
     throw new Error(`cond("…") is not available in an English-note topic explanation (it is not a scene)`);
-  const story = new Story(compiled);
+  const story = storyFrom(compiled);
   story.variablesState.$("topic", topicId);
   let lines = 0;
   while (story.canContinue) {

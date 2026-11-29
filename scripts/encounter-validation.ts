@@ -1,4 +1,5 @@
 import { Story } from "inkjs";
+import { storyFrom } from "./ink-story";
 import type { EncounterCatalog, EncounterDefinition } from "../src/content/encounter-schemas";
 import type { JourneyConfig } from "../src/content/journey-schemas";
 import type { QuizDefinition, QuizQuestion } from "../src/content/schemas";
@@ -34,7 +35,7 @@ export function validateEncounterStory(
   ];
   forEachCondAssignment(compiled, (bind) => {
     for (const [contextIndex, inventory] of inventoryContexts.entries()) for (const result of ["positive", "negative"]) for (const latin of latinNameValues(compiled)) {
-      const story = new Story(compiled);
+      const story = storyFrom(compiled);
       bind(story);
       bindItemReader(story, inventory, itemIds);
       bindMemoryReader(story, [], memoryIds);
@@ -95,7 +96,7 @@ export function validateEncounterStory(
         if (choiceTags.effects.length)
           throw new Error("Encounter story cannot apply Ink effects");
         if (choiceTags.translationJa) onTranslation?.(choice.text.trim(), choiceTags.translationJa);
-        const branch = new Story(compiled);
+        const branch = storyFrom(compiled);
         bind(branch);
         const branchInventory: Record<string, ItemStatus> = { ...inventory };
         if (option.requiresItemId) branchInventory[option.requiresItemId] = "held";

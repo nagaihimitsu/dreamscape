@@ -1,4 +1,4 @@
-import { Story } from "inkjs";
+import { storyFrom } from "./ink-story";
 import type { BattleDefinition, QuizDefinition } from "../src/content/schemas";
 import type { TourismCatalog } from "../src/content/tourism-schemas";
 import { checkLinesWithoutChoice, latinNameValues } from "./ink-validation";
@@ -66,7 +66,7 @@ export function validateTourism(
     try {
       // Each cond assignment, and each value of the name in Latin letters the guide reads.
       for (const latin of latinNameValues(compiled)) forEachCondAssignment(compiled, (bind) => {
-        const story = new Story(compiled);
+        const story = storyFrom(compiled);
         bind(story);
         story.onError = (message) => {
           throw new Error(message);
