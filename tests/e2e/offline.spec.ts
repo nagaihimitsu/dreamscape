@@ -257,7 +257,7 @@ test("Milano kept from the title plays with the server stopped: the page, the pi
   // (The error guard fails this test on any file of the game that did not arrive.)
 });
 
-test("without a network the title opens a journey the device keeps, and index.html starts loading that journey's part; the remembered journey stays, and with a network nothing changes", { tag: tier.prod }, async ({ page, server }) => {
+test("without a network the title opens a journey the device keeps, and index.html starts loading no part of a journey this device has no save of; the remembered journey stays, and with a network nothing changes", { tag: tier.prod }, async ({ page, server }) => {
   test.setTimeout(240_000);
   // index.html's own script names each playable journey's part file (scripts/journey-parts-build.ts).
   const parts = JSON.parse(/var p=(\{[^}]*\})/u.exec(readFileSync("dist/index.html", "utf8"))![1]) as Record<string, string>;
@@ -287,7 +287,8 @@ test("without a network the title opens a journey the device keeps, and index.ht
   await page.reload();
   await expect(ops.startButton(page)).toBeVisible();
   await expect(selector).toHaveValue(INDIA);
-  expect(await preloaded()).toContain(parts[INDIA]);
+  // No save of either journey here: no part is fetched ahead (journeyPartPreloadScript; its unit test picks the journey).
+  expect(await preloaded()).not.toContain(parts[INDIA]);
   await settled();
 
   // Without one: Milano, the journey that plays here; nothing says the chosen journey is missing; the remembered one stays.
@@ -295,7 +296,7 @@ test("without a network the title opens a journey the device keeps, and index.ht
   await page.reload();
   await expect(ops.startButton(page)).toBeVisible();
   await expect(selector).toHaveValue(MILANO);
-  expect(await preloaded()).toEqual(expect.arrayContaining([parts[MILANO]]));
+  expect(await preloaded()).not.toContain(parts[MILANO]);
   expect(await preloaded()).not.toContain(parts[INDIA]);
   await expect(page.locator(".offline-hint")).toHaveCount(0);
   await expect(page.getByTestId("offline-title-status")).toHaveText(`この端末に入っています：${nameOf(MILANO)}`);
