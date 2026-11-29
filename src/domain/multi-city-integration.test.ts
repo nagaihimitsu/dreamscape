@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { effects, scenes } from "../content";
 import { loadGame, saveGame, type StorageLike } from "../persistence";
 import { getBattleAvailability, startBattle } from "./battle";
-import { clearCity, playBattleToResult } from "../dev/scenario-builders";
+import { clearCity, playBattleToResult, withEpilogueRead } from "../dev/scenario-builders";
 import { readGuide } from "../../tests/fixtures/read-guide";
 import { departToNextCity, getNextCity } from "./city-travel";
 import { getEpisodeAvailability, leaveBattleResult, startEpisode } from "./chapter";
@@ -29,7 +29,8 @@ function finishBattle(initial: GameState): GameState {
   return leaveBattleResult(state, state.revision);
 }
 
-const finishMilan = () => clearCity(createGame());
+/** Milan cleared and its epilogue read: a city is left only after its epilogue. */
+const finishMilan = () => withEpilogueRead(clearCity(createGame()));
 
 /** Meet the encounter in a new observation of its landmark, play it with one option, and close the observation. */
 function playEncounter(initial: GameState, encounterId: string, optionId: string): GameState {

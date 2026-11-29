@@ -43,8 +43,7 @@ const finaleOf = (cityId: string) => episodes.find((item) => item.cityId === cit
 // city's finale, clear it and read its epilogue without a browser.
 const playableCities = journeys.filter((journey) => journey.status === "available").flatMap((journey) =>
   journey.cities.filter((city) => getCityContent(city.id).city.productionStatus === "complete")
-    .map((city, index) => ({ journeyId: journey.id, cityId: city.id, earlier: journey.cities.slice(0, index).map((item) => item.id),
-      afterEpilogue: journey.cityTransition === "after_epilogue" })));
+    .map((city, index) => ({ journeyId: journey.id, cityId: city.id, earlier: journey.cities.slice(0, index).map((item) => item.id) })));
 
 beforeAll(() => {
   if (!getJourney("sample_trip"))
@@ -56,12 +55,12 @@ describe("scenario builders", () => {
     expect(playableCities.map((item) => item.cityId)).toEqual(expect.arrayContaining(["milano", "delhi", "agra", "jaipur", "mihon"]));
   });
 
-  it.each(playableCities)("starts, reaches the finale result, clears and ends $cityId ($journeyId)", ({ journeyId, cityId, earlier, afterEpilogue }) => {
+  it.each(playableCities)("starts, reaches the finale result, clears and ends $cityId ($journeyId)", ({ journeyId, cityId, earlier }) => {
     const start = cityStart(cityId, ["航", "澪"]);
     expect(start).toMatchObject({ currentCityId: cityId, playerName: "航", heroineName: "澪", completedCityIds: earlier, ...noScene });
     expect(start.travel.currentPlaceId).toBe(start.travel.hotelPlaceId);
-    // A journey that moves on after the epilogue has shown every earlier city's epilogue.
-    expect(start.viewedEpilogueCityIds).toEqual(afterEpilogue ? earlier : []);
+    // A city is left only after its epilogue: every earlier city's epilogue has been shown.
+    expect(start.viewedEpilogueCityIds).toEqual(earlier);
     if (!earlier.length) expect(start).toEqual(newJourney(journeyId, ["航", "澪"]));
 
     const finale = cityFinaleResult(cityId);

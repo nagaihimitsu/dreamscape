@@ -1191,10 +1191,6 @@ export function validateContent(sources: ContentSources,
       return cityId ? { cityId, admission: (event.admissionCost ?? 0) > 0 } : undefined;
     },
     departs: (cityId) => !!cities.find((item) => item.id === cityId)?.nextCityId,
-    epilogueRequired: (cityId) => {
-      const owner = journeyCatalog.journeys.find((item) => item.cities.some((planned) => planned.id === cityId));
-      return !owner || owner.cityTransition === "after_epilogue" || owner.cities.at(-1)?.id === cityId;
-    },
   };
   const loops = thenLoopErrors([...taggedScenes, ...catalogEntries], placeLandmarks, loopContext);
   if (loops.length) throw new Error(loops.join("\n"));

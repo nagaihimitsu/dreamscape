@@ -160,8 +160,8 @@ type Mode = {
 /**
  * A source of an item and what it waits for: a battle played, a guide read, a landmark visited, the finale (the epilogue,
  * a finale's or a departure's scenes), a date (the romance); none: always there (an arrival, a hotel, a trip, a catalog
- * encounter). `mainPath`: a main scene a Debug or walk start at a later city plays (arrival, battle; the epilogue when the journey
- * moves on after it). Guides are skipped there, so a guide's item counts as outside the main path.
+ * encounter). `mainPath`: a main scene a Debug or walk start at a later city plays (arrival, battle, the epilogue: a city is left
+ * only after it). Guides are skipped there, so a guide's item counts as outside the main path.
  */
 type ItemSource = { battleId?: string; guideLandmarkId?: string; landmarkId?: string; afterFinale?: boolean; dateId?: string; mainPath?: boolean };
 /**
@@ -193,11 +193,10 @@ function sceneOver(content: ProgressionContent, scene: SceneItems, cityId: strin
 /** The sources of a scene's items: one per main part, or one per moment the inserted scene runs at (any of them gives it). */
 function sceneSources(content: ProgressionContent, scene: SceneItems): ItemSource[] {
   const main = scene.main;
-  // A later-city start skips the guides and reads the epilogue only when the journey moves on after it (departFromClearedCity).
-  const readsEpilogue = journeyOf(content, scene.cityId)?.cityTransition === "after_epilogue";
+  // A later-city start skips the guides and reads the epilogue (departFromClearedCity: a city is left only after it).
   // (A moment quiz, a main battle with # at:, gives at its moment below: its departure or epilogue, after the finale.)
   if (main && !scene.at?.length) return [main.battle ? { battleId: main.battle, mainPath: true } : main.guide ? { guideLandmarkId: main.guide }
-    : main.epilogue ? { afterFinale: true, mainPath: readsEpilogue } : main.date ? { dateId: main.date } : { mainPath: true }];
+    : main.epilogue ? { afterFinale: true, mainPath: true } : main.date ? { dateId: main.date } : { mainPath: true }];
   const travel = content.travel.find((item) => item.cityId === scene.cityId);
   const landmarkOfEvent = (eventId: string) => content.episodes.find((episode) => episode.id === eventId)?.landmarkId ??
     content.battles.find((battle) => battle.id === eventId)?.landmarkId ?? null;
@@ -408,8 +407,7 @@ function earlierClueReachable(content: ProgressionContent, cityId: string, clueI
   return sources.some((source) => comes(reach, source, earlierMode) && (!mode.noEarlierItems || !!source.mainPath));
 }
 
-/** Whether a scene that a Debug or walk start at a later city plays gives it: an arrival, a battle, the epilogue only in an
- * after_epilogue journey, never a guide (the item design §2.5 9). */
+/** Whether a scene that a Debug or walk start at a later city plays gives it: an arrival, a battle, the epilogue, never a guide (the item design §2.5 9). */
 const onMainPath = (content: ProgressionContent, cityId: string, itemId: string) =>
   (cityModel(content, cityId).itemSources.get(itemId) ?? []).some((source) => source.mainPath);
 
@@ -576,20 +574,16 @@ function epilogueReachable(content: ProgressionContent, city: City, reach: Reach
     ((starter.landmarkIds ?? []).some((id) => reach.landmarks.has(id)) && when(starter.when)));
 }
 const authoredCities = (content: ProgressionContent) => [...new Set((content.epilogueStarters ?? []).map((starter) => starter.cityId))];
-/** A city the player cannot leave without its epilogue: one of a journey that moves on after the epilogue, or the journey's last city. */
-const epilogueRequired = (content: ProgressionContent, cityId: string) => {
-  const journey = journeyOf(content, cityId);
-  return journey?.cityTransition === "after_epilogue" || journey?.cities.at(-1)?.id === cityId;
-};
 
 /** Check 9's errors: a city whose finale can never show on the map, however well the player plays; a city whose author-started epilogue can never begin. */
 export function progressionErrors(content: ProgressionContent): string[] {
-  const epilogues = authoredCities(content).filter((cityId) => epilogueRequired(content, cityId)).flatMap((cityId) => {
+  // Every city's epilogue must be able to begin: a city is left only after it (2026-11-29), and the journey ends with its last city's.
+  const epilogues = authoredCities(content).flatMap((cityId) => {
     const city = cityModel(content, cityId);
     return epilogueReachable(content, city, reachCity(content, city, startSnapshot(), {}), {}) ? [] : [`No way to start the epilogue of city ${cityId}: ` +
       `its epilogue begins only with a then: epilogue, and none of its scenes with one (${(content.epilogueStarters ?? []).filter((item) => item.cityId === cityId)
-        .map((item) => item.sceneId).join(", ")}) can ever come, however the city is played; ${journeyOf(content, cityId)?.cityTransition === "after_epilogue"
-        ? "the journey moves on only after the epilogue" : "the journey ends only with its last city's epilogue"} (A19)`];
+        .map((item) => item.sceneId).join(", ")}) can ever come, however the city is played; ${journeyOf(content, cityId)?.cities.at(-1)?.id === cityId
+        ? "the journey ends only with its last city's epilogue" : "the city is left only after its epilogue"} (A19)`];
   });
   return [...epilogues, ...finaleCities(content).flatMap((cityId) => {
     const city = cityModel(content, cityId);
@@ -736,12 +730,11 @@ export function progressionWarnings(content: ProgressionContent, clueUses: reado
       const clues = [...new Set(leaves.flatMap((leaf) => ("clue" in leaf ? [leaf.clue] : [])).filter((id) => !city.clueSources.has(id) &&
         earlierClueSources(content, city).some(({ sources }) => sources.has(id)) &&
         !earlierClueSources(content, city).some(({ cityId: earlier }) => earlierClueReachable(content, earlier, id, { noEarlierItems: true }))))];
-      const readsEpilogue = journeyOf(content, cityId)?.cityTransition === "after_epilogue";
       const what = items.length && clues.length ? "an item and a clue" : clues.length ? "a clue" : "an item";
       warnings.push({ kind: "earlier-item-start", message: `City ${cityId} needs ${what} from an earlier city that only an optional date, inserted scene, ` +
-        `guide${readsEpilogue ? "" : ", epilogue"} or encounter there gives: its finale ${finale.id} (or a main part it needs) shows on the map only with ` +
+        `guide or encounter there gives: its finale ${finale.id} (or a main part it needs) shows on the map only with ` +
         `${[...items, ...clues].join(", ")}; a play started at ${cityId} (Debug, the exploration walk's start of a later city) has played the earlier cities along their ` +
-        `main path only (arrival, battles, finale${readsEpilogue ? ", epilogue" : ""}; guides${readsEpilogue ? "" : " and epilogues"} skipped), so it may lack ` +
+        `main path only (arrival, battles, finale, epilogue; guides skipped), so it may lack ` +
         `${clues.length && !items.length ? "the clue" : "the item"} and then cannot clear ${cityId} (normal play starts at the first city; not stopped)` });
     }
     if (!reachCity(content, city, start, { noRomance: true }).finale)
@@ -775,16 +768,12 @@ export function progressionWarnings(content: ProgressionContent, clueUses: reado
       `${used.length ? `; used by ${used.map((use) => `${use.usedBy} (${use.clueId})`).join(", ")}` : ""} ` +
       `(not stopped: a question or the evidence can be answered without them)` });
   }
-  // The author-started epilogue (3.9 (d)): a city of a journey the player leaves by choice may never reach its then: epilogue
-  // scenes (the city is left without the epilogue), and any such city may lose them in some plays (fragile parts).
+  // The author-started epilogue (3.9 (d)): a city whose then: epilogue scenes can never come is stopped above (progressionErrors);
+  // any such city may lose them in some plays (fragile parts).
   for (const cityId of authoredCities(content)) {
     const city = cityModel(content, cityId);
     const start = startSnapshot();
-    const reachable = epilogueReachable(content, city, reachCity(content, city, start, {}), {});
-    if (!reachable && !epilogueRequired(content, cityId))
-      warnings.push({ kind: "epilogue-unreachable", message: `The epilogue of city ${cityId} may never start: no scene with its then: epilogue can come, ` +
-        `however the city is played; the player may leave for the next city without it (not stopped)` });
-    else if (reachable && !epilogueReachable(content, city, reachCity(content, city, start, { fragile: true }), { fragile: true }))
+    if (epilogueReachable(content, city, reachCity(content, city, start, {}), {}) && !epilogueReachable(content, city, reachCity(content, city, start, { fragile: true }), { fragile: true }))
       warnings.push({ kind: "epilogue-unreachable", message: `The epilogue of city ${cityId} may become impossible to start in some plays: its then: epilogue ` +
         `scenes come only while a part holds that can turn false for good (money spent, an item given or used, a battle played, a day limit)` });
   }
