@@ -46,3 +46,19 @@ INCLUDE modules.ink
 # speaker: narrator
 サミールは満足そうにうなずき、何かを書き留めた。たぶん、また誤解が一つ増えた。
 -> END
+
+// 【4】都市の出発：アーグラ最後の夜（2026-11-29 のユーザー判断「場面を分ける」）。
+// インド編は自分で出発を選ぶので、エピローグを読んだ後もアーグラに残れる。エピローグの終わりにあった
+// 「アーグラ最後の夜だった」を、出発を押したときに流れるここへ移した。窓辺のグラスの花びらは、エピローグの
+// 「着いた日の花びら」を受ける。
+=== gt_agra_depart_last_night ===
+# scene: talk
+# at: depart agra
+# priority: -1
+# sources: none
+# background: gt_bg_agra_hotel_room
+# speaker: narrator
+荷物をまとめ終えた部屋で、窓辺のグラスの花びらだけが、着いた日のまま浮かんでいた。
+# speaker: narrator
+新婚ではない二人の、アーグラ最後の夜だった。
+-> END

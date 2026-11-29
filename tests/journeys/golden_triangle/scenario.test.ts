@@ -179,9 +179,10 @@ describe("authored Golden Triangle journey", () => {
       state = departed.state;
       expect(state.viewedEpilogueCityIds).toContain(cityId);
       expect(state.currentCityId).toBe(journey.cities[cityIndex + 1]?.id ?? cityId);
-      // Only Delhi's departure has scenes (GT-4: at the station); played in Delhi, they may spend and change the relationship.
+      // Delhi's departure has scenes (GT-4: at the station; played in Delhi, they may spend and change the relationship),
+      // Agra's its last night (narration only); Jaipur, the last city, has no departure.
       const departureScenes = cityId === "delhi";
-      expect(departed.leaving.occasion?.kind === "depart").toBe(departureScenes);
+      expect(departed.leaving.occasion?.kind === "depart").toBe(cityId !== "jaipur");
       const fields = ["playerName", "heroineName", "travelBudget", "affection", "trust", "spark", "romanceStage", "confessionStatus", "memories", "completedEpisodeIds", "completedCityIds", "battleRecords", "playedDateIds"] as const;
       // The move itself keeps all of them (the last city does not move: its state is the one it left with); since the clear,
       // only the departure's scenes may change the money and the relationship.
