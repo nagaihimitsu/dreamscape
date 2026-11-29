@@ -67,7 +67,7 @@ export function loadGame(storage: StorageLike): LoadResult {
       status: "invalid",
       kind: "storage",
       message:
-        "このブラウザの保存領域を読み取れません。保存の設定を確認してください。",
+        "このブラウザの保存領域を読み取れません。ブラウザの保存設定を確認してください。",
       raw: null,
     };
   }
@@ -260,7 +260,7 @@ export function backupAndCreate(
     return {
       ok: false,
       message:
-        "元のセーブを残して新しく始める処理に失敗しました。保存領域を確認してください。",
+        "元のセーブを残して新しく始める処理に失敗しました。ブラウザの保存設定を確認してください。",
     };
   }
 }

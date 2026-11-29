@@ -551,7 +551,7 @@ test("the title offers no start or deletion over another journey's save, and dis
     };
   });
   await page.reload();
-  await expect(page.getByRole("alert")).toContainText("このブラウザの保存領域を読み取れません。保存の設定を確認してください。");
+  await expect(page.getByRole("alert")).toContainText("このブラウザの保存領域を読み取れません。ブラウザの保存設定を確認してください。");
   await ops.fillNames(page);
   await expect(ops.startButton(page)).toBeDisabled();
   await expect(page.getByRole("button", { name: "保存データを消去する" })).toBeDisabled();
