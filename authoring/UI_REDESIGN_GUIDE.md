@@ -178,7 +178,7 @@
 - 2026-11-10、ユーザーは街歩きの画面を、写真札で旅先を選ぶ B案にすると決めました。頼みは、作るのはまだで、先に仕様を考えることでした（記録からの言い換え）。
 - 仕様の問いへの答え（原文のまま）：「縦持ちならとりあえず3かな」「押すのではなく、写真札はフリックでスクロール選択にする」「写真で」。前の画面は「コメントアウト等で残す」。
 - 残し方：コメントにはせず、前の画面の部品 `MapListFreeTime` を、変えないまま `src/features/journey/FreeTimeHub.tsx` に置きました。毎回のビルドで型検査されます。
-- 戻し方：`FreeTimeHub` が返す1行を `<MapListFreeTime {...props} />` に替え、前の画面を確かめる `tests/e2e/travel-select.spec.ts` の先頭の `test.skip` を外します。この手順は [技術設計の「UX/スマホ」](../docs/02_TECH_ARCHITECTURE.md#uxスマホ) の「前の画面に戻すには」に1行で書きました。
+- 戻し方：`FreeTimeHub` が返す1行を `<MapListFreeTime {...props} />` に替えこの手順は [技術設計の「UX/スマホ」](../docs/02_TECH_ARCHITECTURE.md#uxスマホ) の「前の画面に戻すには」に1行で書きました。
 - コメントにしない理由：コメントの中のコードは型検査されません。周りが変わると、戻したときに動かなくなります。
 - 設定に切り替えのボタンは作りませんでした。戻すのは1行で足り、先回りして仕組みを作らない（[AGENTS.md](../AGENTS.md) の YAGNI）からです。
 - B案は同じ日に入りました（#44、28703cd）。前の画面は、2026-11-16 の今も残っています。
@@ -253,5 +253,5 @@ iPhone で触ってもらった後：
 
 - この作品の資料：[UI_RULES.md](../UI_RULES.md)、[画面の点検表](../UI_REVIEW_CHECKLIST.md)、[開発時の確認](../docs/10_DEVELOPMENT_CHECKS.md)（人が画面を確かめる・場面ごとの確認・タップ領域・想定する遊び手での確認・WebKit）、[技術設計の「UX/スマホ」](../docs/02_TECH_ARCHITECTURE.md#uxスマホ)。
 - ほかの手引き：[決め方の手引き](DECISION_GUIDE.md)（3章・8章・11章）、[調べてから作る手引き](RESEARCH_TO_BUILD_GUIDE.md)、[AIに仕事を分けて頼む手引き](AI_DELEGATION_GUIDE.md)、[横の点検の 6.3 閉じ方](SWEEP_CHECK_GUIDE.md#63-閉じ方)（1つの不満から全部の窓の閉じ方をそろえた例）、[「前と同じ」を確かめる](SAME_AS_BEFORE_GUIDE.md)、[計ってから速く・軽くする](MEASURE_FIRST_GUIDE.md)、[不具合を調べる手順](BUG_HUNT_GUIDE.md)。
-- コード：`src/features/journey/FreeTimeHub.tsx`（前の画面の残し方）、`src/components/scene-tap.ts`（押しても進まない物の一覧）、`tests/e2e/travel-select.spec.ts`（前の画面のテスト）。
+- コード：`src/features/journey/FreeTimeHub.tsx`（前の画面の残し方）、`src/components/scene-tap.ts`（押しても進まない物の一覧）。
 - Git の履歴：#15（1a2329a）、#16（a5e2639）、#17（30ee3c0）、#19（773eebc）、#21（6a2eb17）、#23（3f597c0）、#25（f23d910）、#26（443e126）、#29（7f719f0）、#30（3a345a1）、#32（64d1240）、#44（28703cd）、#47（2d9cb6b）、#48（9bf3da0）、#49（e25e0c9）、#51（271ed33）、67e5914（UI_RULES の例外）、4d8f23d（iPhone で暗い所をたたいて閉じる）。
