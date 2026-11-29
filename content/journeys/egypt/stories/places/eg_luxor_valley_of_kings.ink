@@ -106,7 +106,10 @@ INCLUDE modules.ink
 彼女は掲示の前で、名前を指で一つずつたどった。上から下まで。もう一度、上から。
 # speaker: heroine
 # emotion: worried
-……ない。トトメス四世のお墓。今日は、開いてないんだ
+……ない。トトメス4世のお墓。夢を見た、あの王子の
+# speaker: heroine
+# emotion: worried
+今日は、開いてないんだ
 # speaker: narrator
 鞄の中の絵はがきに、彼女はそっと手を当てた。
 # speaker: narrator

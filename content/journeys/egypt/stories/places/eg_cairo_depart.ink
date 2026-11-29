@@ -268,6 +268,8 @@ INCLUDE modules.ink
 -> END
 
 // 【出発・2回目から】短い場面。切符の払い方は1回目と同じ（毎回払う。払えないときは、ナビールの座席）。ムスタファは出ない。
+// 前の回にどの席だったかは台詞で言わない（フラグは「一度でもその席にした」で、前の回の席を表さない。2026-11-29 の編集）。
+// ナビールの座席は、前に使ったか（flag eg_cairo_nabil_seats）で分け、初めて聞く回には決まりを言う。
 // 2回目の出発だけ、ホームの端に彼らしい背中が見える一行（cond("not seen eg_cairo_depart_again")：この場面を初めて見る回）。
 // 列車の夜は、選んだ選択肢の行き先で分ける（フラグは前の回の席も残っているので読まない）。
 === eg_cairo_depart_again ===
@@ -296,35 +298,42 @@ INCLUDE modules.ink
     # set: eg_cairo_train_class_elite
     # speaker: heroine
     # reaction: heroine,teasing,music
-    また、いちばん新しいの？　……ふふ、ぜいたくな往復だね
+    新しい車両で、また南へ。……ふふ、ぜいたくな往復だね
     -> twin_night
 * [寝台の車両。二人で一部屋 # option: standard_twin]
     # money: -11845
     # set: eg_cairo_train_class_standard
     # speaker: heroine
     # emotion: smile
-    うん。上の段は、今回もわたしね
+    うん。上の段は、わたしね
     -> twin_night
 * [寝台の車両。一人ずつ一部屋 # option: standard_single]
     # money: -16150
     # set: eg_cairo_train_class_single
     # speaker: heroine
     # emotion: smile
-    一人ずつ、ね。……壁のノック、まだ覚えてる？
+    一人ずつ、ね。……寝る前に、壁をノックするね
     -> single_night
 * [夜行の座席の列車 # option: night_seat]
     # money: -8080
     # set: eg_cairo_train_class_seat
     # speaker: heroine
     # emotion: smile
-    座席で一晩。もう慣れたよ。……たぶん
+    座席で一晩。夜行には、もう慣れたよ。……たぶん
     -> seat_night
 = reserved_seats
 # speaker: heroine
 # reaction: heroine,worried,sweat
-……今度も、どの席も足りないや
-# speaker: eg_nabil
-いつもの二つが、空いております。お代は、いつか、どなたかに
+あれ……どの席も、今の旅行予算じゃ足りないや
+{ cond("flag eg_cairo_nabil_seats"):
+    # speaker: eg_nabil
+    いつもの二つが、空いております。お代は、いつか、どなたかに
+- else:
+    # speaker: eg_nabil
+    失礼。夜行の座席を二つ、毎晩、宿の名前で押さえてございます。お代は、宿の積み立てから
+    # speaker: eg_nabil
+    お返しは、わたくしにではなく。いつか、どなたかの忘れ物を、届けてくだされば
+}
 * [「お借りします」 # option: nabil_seats]
     # set: eg_cairo_train_class_seat
     # set: eg_cairo_nabil_seats
@@ -397,7 +406,7 @@ INCLUDE modules.ink
 # sources: none
 # background: eg_bg_cairo_station
 # speaker: narrator
-北行きの列車がカイロに着いたのは、まだ薄暗いうちだった。
+北行きの列車が、朝のカイロに着いた。
 # speaker: narrator
 改札を出たところで、{heroine_name}が先に立ち止まった。昨日の夜から、ほとんど口をきいていない。
 # speaker: narrator
@@ -406,7 +415,7 @@ INCLUDE modules.ink
 シャイ。……一つ、あげる
 # speaker: heroine
 # emotion: serious
-昨日は、わたしも言い方が強かった。それは、ごめん
+昨日は、黙りこんじゃって、ごめん
 # speaker: heroine
 でも、言ったことは取り消さない
 { cond("flag eg_luxor_let_edmund_write"):

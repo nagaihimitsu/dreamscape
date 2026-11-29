@@ -88,7 +88,7 @@ INCLUDE modules.ink
 # speaker: narrator
 柱のあいだを抜けると、空を刺すような石の柱が立っていた。オベリスクだ。
 # speaker: enemy
-女王さまのオベリスク。この神殿で、いちばん高い
+ハトシェプスト女王のオベリスク。この神殿で、いちばん高い
 # speaker: enemy
 世界でいちばん、と言う客もいる。わたしも、たまにそう言う
 # speaker: heroine
@@ -163,7 +163,7 @@ INCLUDE modules.ink
     札を受け取ると、アブドゥはそれを丁寧にたたんで、胸のポケットにしまった。
     # speaker: enemy
     シュクラン。……あなたたち、いい客だ
-* [「シュクラン」とだけ言う # option: thanks_only]
+* [「シュクラン」と、お礼の言葉だけ言う # option: thanks_only]
     # speaker: narrator
     アブドゥは手を引っこめて、声を上げて笑った。
     # speaker: enemy

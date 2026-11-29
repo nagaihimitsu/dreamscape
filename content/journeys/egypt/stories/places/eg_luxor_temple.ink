@@ -171,7 +171,7 @@ INCLUDE modules.ink
 # background: eg_bg_luxor_temple
 { quiz_correct:
     # speaker: enemy
-    アイワ。父親の姿を借りた神さまが、本当の父親だとさ
+    アイワ。父親のトトメス4世の姿を借りた神さまが、本当の父親だとさ
 - else:
     # speaker: enemy
     神さまだよ。アメン・ラーが、父親のトトメス4世の姿に化けたんだと

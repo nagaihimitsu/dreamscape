@@ -18,7 +18,10 @@ INCLUDE modules.ink
 朝のルクソール駅を出ると、乾いた光がまっすぐ顔に当たった。駅前に、馬車が何台も並んでいる。
 # speaker: eg_yusuf
 # unnamed
-サバーフ・イル＝ヘール！　宿まで？　乗って乗って。馬の名前はカーター。よく掘ります、砂を
+サバーフ・イル＝ヘール！　宿まで？　乗って乗って
+# speaker: eg_yusuf
+# unnamed
+馬の名前はカーター。ツタンカーメンの墓を掘り当てた、あのカーター。よく掘ります、砂を
 # speaker: heroine
 # reaction: heroine,happy,music
 ふふっ……カーターって。その名前だから、掘るようになっちゃったんじゃない？
@@ -37,6 +40,7 @@ INCLUDE modules.ink
 # speaker: eg_yusuf
 こっちの岸は、生きてる人の岸。神殿と、町と、駅。向こうの岸は、王さまたちの墓ばかり。死んだ人の岸だよ
 # speaker: narrator
+# item_out: eg_cairo_postcard_dream_stele
 {heroine_name}が鞄から、カイロの宿でもらった絵はがきを出した。
 # speaker: narrator
 表はスフィンクス。裏には、夢の碑文の一節と、何も書いていない余白。

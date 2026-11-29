@@ -12,7 +12,10 @@ INCLUDE modules.ink
 //   寝台 Elite 2人で1室 $250 ≈ 13,460／寝台 standard 2人で1室 $220 ≈ 11,845／standard 1人で1室ずつ $300 ≈ 16,150／
 //   夜行の座席（Talgo の2等）$150 ≈ 8,080。座席の列車は寝台と時刻が別なので、時刻は言わない。
 // どの運賃も払えないとき（使えるお金が 8,080 より少ないとき）だけ、払わずに乗れる選択肢が出る。
-// 物語の中の理由：彼女が予約のたびに、念のため帰りの座席を一つ押さえていた（慎重さ。バイブル 04「失敗の前に考えすぎる」）。
+// 物語の中の理由：彼女が予約のたびに、念のため帰りの座席を二人分押さえていた（慎重さ。バイブル 04「失敗の前に考えすぎる」）。
+// 乗務員サミールのノックの決まりは、南行き（eg_cairo_depart.ink）と同じ「二回。三回は急ぎの用」。
+// 初めての北行きでは、南行きが座席だった（flag eg_cairo_train_class_seat）ときだけ名乗る。寝台だったなら、もう会っている。
+// 2回目からは、前の回の席を台詞で言わない（どの回にどの席だったかは記録がない。2026-11-29 の編集）。
 // エドマンドの場面は、どの切符でも同じになるように、乗る前のホームに置いた（座席の列車にはラウンジ車がないため）。
 
 // 【出発】初めてルクソールを発つ夕方。ルクソール駅のホーム。
@@ -69,10 +72,10 @@ INCLUDE modules.ink
 
 = kept_seat
 # speaker: narrator
-画面の数字を見比べて、{heroine_name}の指が止まった。どの席も、今の手持ちでは足りない。
+画面の数字を見比べて、{heroine_name}の指が止まった。どの席も、今の旅行予算では足りない。
 # speaker: heroine
 # emotion: teasing
-……実はね。行きの切符を取ったとき、帰りの座席を一つ、押さえておいたの。念のため
+……実はね。行きの切符を取ったとき、帰りの座席を二つ、押さえておいたの。念のため
 # speaker: heroine
 使わずに済んだら、黙ってるつもりだった
 * [「その座席で帰ろう」 # option: kept_seat]
@@ -85,9 +88,14 @@ INCLUDE modules.ink
 # speaker: narrator
 # se: whistle
 ホームの端で、制服の男が笛を短く吹いた。
-# speaker: eg_samir
-# cutin: name
-サミールです。寝台車の乗務員をしております。夜中のノックは三回。三回なら、わたしです
+{ cond("flag eg_cairo_train_class_seat"):
+    # speaker: eg_samir
+    # cutin: name
+    サミールです。寝台車の乗務員をしております。ノックは二回。三回のときは、急ぎの用です
+- else:
+    # speaker: eg_samir
+    おや、行きの列車の。……乗務員のサミールです。帰りも、この列車に乗っております
+}
 # speaker: eg_samir
 今夜は、少し遅れて入ってきます。ご心配なく。遅れるのも、予定のうちです
 # speaker: heroine
@@ -122,25 +130,25 @@ INCLUDE modules.ink
 * [「新しい車両の寝台に、二人で一部屋」 # option: elite_shared]
     # money: -13460
     # speaker: heroine
-    下の段、また、わたしでいい？
+    新しい方ね。……下の段、わたしでいい？
 * [「寝台に、二人で一部屋」 # option: standard_shared]
     # money: -11845
     # speaker: heroine
-    下の段、また、わたしでいい？
+    下の段、わたしでいい？　窓が近いから
 * [「寝台を、一人ずつ一部屋」 # option: standard_single]
     # money: -16150
     # speaker: heroine
-    壁越しのおやすみ、今夜もね
+    壁越しに、おやすみって言うね
 * [「座席の列車にしよう」 # option: seat]
     # money: -8080
     # speaker: heroine
-    窓側、今度はあなたに譲るね
+    窓側、今夜はあなたに譲るね
 - -> platform
 
 = kept_seat
 # speaker: heroine
 # emotion: teasing
-……今回も、押さえてあるよ。帰りの座席。念のため
+帰りの座席、今回も押さえてあるよ。……念のため、いつも取っておくの
 * [「その座席で帰ろう」 # option: kept_seat]
     # speaker: heroine
     # emotion: smile
@@ -172,8 +180,6 @@ INCLUDE modules.ink
 ホームのベンチで、見覚えのある男が手帳を広げていた。イギリスの作家、エドマンドだ。
 # speaker: eg_edmund
 おお、またお会いしましたな。わたしも今夜の列車で北へ。最終章は、カイロで書く
-# speaker: eg_edmund
-先週は、あの穴の日だった。十一月二十六日。カーターがろうそくをかざして、扉の穴をのぞいた日だ
 { cond("episode eg_luxor_main_valley_of_kings"):
     # speaker: eg_edmund
     谷で聞いた職人の話も、まだ手帳の中で暴れている。……だが、本の題は『呪い』だ。売れないと困る
@@ -181,8 +187,13 @@ INCLUDE modules.ink
     # speaker: eg_edmund
     谷には、まだ行っておらんのかね。行くといい。わたしの本には、呪いしか出てこんがね
 }
-# speaker: eg_edmund
-ところで、君たちの絵はがき。夢の碑文の、割れた後半の話
+{ cond("seen eg_cairo_hotel_bar"):
+    # speaker: eg_edmund
+    ところで、君たちの絵はがき。夢の碑文の、割れた後半の話
+- else:
+    # speaker: eg_edmund
+    ところで、谷で見かけた、君たちの絵はがき。夢の碑文だね。後半が割れて読めない、あの
+}
 # speaker: eg_edmund
 あれを、わたしの本に書かせてくれんか。題は……そう、『割れた碑文の続き』
 # speaker: eg_edmund
