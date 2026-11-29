@@ -76,8 +76,10 @@ test("a quiz's question is read aloud as it shows, stops at the answer, waits fo
   const spoken = () => page.evaluate(() => (window as unknown as { __speech: { spoken: Spoken[] } }).__speech.spoken);
   const cancels = () => page.evaluate(() => (window as unknown as { __speech: { cancels: number } }).__speech.cancels);
 
-  // The default Debug city belongs to the default journey: the saved battle comes back at once, at its opening lines.
+  // The saved battle comes back at once, at its opening lines, once its journey is chosen (the title opens the first
+  // journey in a new browser, the Indian one since #367; the default Debug city is Milan's).
   await page.goto("/");
+  await ops.chooseJourney(page, placed.journeyId);
   await expect(page.getByRole("region", { name: "クイズ", exact: true })).toBeVisible();
   const source = savedGame(placed.journeyId);
   expect((await source(page))!.activeBattle?.phase, "the battle opens at its lines, before its first question").toBe("dialogue");
