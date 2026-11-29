@@ -113,13 +113,13 @@
 
 | 段 | タグ | 起動するもの | 内容 | 件数と所要時間（4コアの開発環境、2026年11月） |
 | --- | --- | --- | --- | --- |
-| 合否判定 | `@gate` | 開発サーバー（`npm run dev`） | `boot`・`play`・`save-load`・`inter-city`・`credits`・`tour` の `@gate` のテスト（`tour` の1件は Debug の起動URLで開く）（Debugモードの切り替えの `debug-mode` と「オフラインで遊ぶ」の `offline` は本番ビルドの段だけ） | 29件（2026-11-29に数えた。開発サーバーで約4分半） |
+| 合否判定 | `@gate` | 開発サーバー（`npm run dev`） | `boot`・`play`・`save-load`・`inter-city`・`credits`・`tour` の `@gate` のテスト（`tour` の1件は Debug の起動URLで開く）（Debugモードの切り替えの `debug-mode` と「オフラインで遊ぶ」の `offline` は本番ビルドの段だけ） | 30件（2026-11-30に数えた。開発サーバーで約4分） |
 | 本番ビルド | `@prod` | `npm run build` の後に `vite preview`（`playwright.prod.config.ts`） | 起動と全旅行編の開始画面、ミラノの開始からバトル結果・デートまで（`play`）、Debugモードの切り替えと本番のDebug（`debug-mode`）、出典・権利の一覧のライブラリのライセンス（`credits`）、本番での確認（下表）、「オフラインで遊ぶ」（`offline`。自分のサーバーを別に立てる：下の説明） | 27件（2026-11-30に数えた。約4分。内訳：`boot` 7件・`credits` 1件・`debug-mode` 2件・`play` 1件・`offline` 16件）。ビルド込みで約3分15秒（2026-11-17、22件、ほかの作業と並行した4コアで2ワーカー、1回の実行で3分14秒。19件のときは3回の実行で2分26秒・2分38秒・2分39秒、`offline` の11件だけなら、ビルドなしで2ワーカー約1分25秒。「オフラインで遊ぶ」の前の8件は、ビルド込みで約1分25秒だった） |
 | WebKit（手動。合否判定にしない） | `@smoke` | 開発サーバー（`playwright.webkit.config.ts`、iPhone 13 の WebKit） | `boot`・`play` の `@smoke` のテストを、Safariと同じ描画エンジン（Linux版のWebKit。実機のiPhoneとは同じではないので、公開前の実機確認は残す）で実行する。WebKitを使うのはこの設定だけで、手元の標準の実行とPRの確認はWebKitを必要としない | 2件（2026-11-29に数えた）。手元ではChromiumで同じ2件を確かめる（`npx playwright test --grep @smoke`） |
 
 | 実行 | コマンド |
 | --- | --- |
-| 開発サーバーの段（手元の標準） | `npm run test:e2e`（1つの開発サーバーで `gate` の29件を実行。2026-11-29に数えた） |
+| 開発サーバーの段（手元の標準） | `npm run test:e2e`（1つの開発サーバーで `gate` の30件を実行。2026-11-30に数えた） |
 | 本番ビルドの段 | `npm run test:e2e:prod`（先に `npm run build` を実行して生成物を書き直すため、開発サーバーのE2Eと同時に実行しない。「オフラインで遊ぶ」のテストは、その `dist/` を配る自分のサーバーをテストごとに空いたポートで立てる） |
 | WebKitでの `@smoke` | `npm run test:e2e:webkit`（WebKitを入れた環境だけ。`npx playwright install webkit` が必要） |
 | 1ファイル・1件 | `npx playwright test tests/e2e/play.spec.ts`、`npx playwright test -g "読めないセーブ"` |

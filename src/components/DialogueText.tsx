@@ -78,6 +78,14 @@ function LinePart({ span, chars, count, still }: { span: EmphasisSpan; chars: re
   </span>;
 }
 
+/**
+ * When a line was advanced from the keyboard (Enter or Space on it): the next line, a new element (SceneLine keys it by the
+ * game's revision), takes the focus as it comes, so the keys go on reading (2026-11-30: the focus fell to the page, and
+ * each line needed a Tab first). Only a line that comes within a moment takes it.
+ */
+let keyboardAdvanceAt = -Infinity;
+const KEYBOARD_FOCUS_MS = 1000;
+
 export function DialogueText({
   text,
   speed,
@@ -125,6 +133,13 @@ export function DialogueText({
   // Read as the line comes (each line is its own text).
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const stillWords = useMemo(() => sceneCuesQuiet(), [text]);
+  useEffect(() => {
+    if (!onAdvance || performance.now() - keyboardAdvanceAt > KEYBOARD_FOCUS_MS) return;
+    keyboardAdvanceAt = -Infinity;
+    if (document.activeElement === null || document.activeElement === document.body) textRef.current?.focus({ preventScroll: true });
+    // Once, as the line comes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   useEffect(() => {
     const reduced = systemMotionReduced();
     if (progressRef.current.text !== text) progressRef.current = { text, count: 0, paused: false, shaken: false };
@@ -235,6 +250,7 @@ export function DialogueText({
             ? (event) => {
                 if (isPressKey(event)) {
                   event.preventDefault();
+                  if (ready) keyboardAdvanceAt = performance.now();
                   activate();
                 }
               }

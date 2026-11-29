@@ -351,6 +351,25 @@ test("a new Milan journey walks to the Duomo, plays its guide, quiz battle and a
 // card names them in its row of modes with each one's time and fare, its 「行く」 says the chosen
 // way's line, time and fare, the ride is paid and timed by its route, and the transition shows the
 // mode's caption and art.
+// 2026-11-30: a line read on from the keyboard (Enter on the line) hands the focus to the next line, so Enter goes on reading
+// (each line is a new element: the focus fell to the page, and every line needed a Tab first).
+test("Enter on a line reads on, and the next line keeps the keyboard", { tag: tier.gate }, async ({ page }) => {
+  await ops.startJourney(page);
+  await ops.goTo(page, "p_duomo");
+  await expect(page.getByTestId("tourism-guide")).toBeVisible();
+  const line = page.getByTestId("dialogue-text");
+  await expect(line).toHaveAttribute("data-ready", "true");
+  await ops.settled(page);
+  await line.focus();
+  for (let step = 0; step < 2; step++) {
+    const before = (await readSave(page)).revision;
+    await expect(line).toHaveAttribute("data-ready", "true");
+    await page.keyboard.press("Enter");
+    await expect.poll(async () => (await readSave(page)).revision).toBe(before + 1);
+    await expect(line).toBeFocused();
+  }
+});
+
 test("a new Milan journey rides tram 16 to the Last Supper, named in the introduction card and shown on the way", { tag: tier.gate }, async ({ page }) => {
   await page.clock.install();
   await ops.startJourney(page, "milano");
