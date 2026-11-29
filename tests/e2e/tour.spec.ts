@@ -76,9 +76,7 @@ test("books Agra's day tour at the inn, rests, rides, visits Fatehpur Sikri and 
   // at the inn, then free time at the inn.
   await ops.settled(page);
   await playUntil(page, (state) => state.activeBattle?.phase === "result", { source });
-  const leave = page.getByRole("button", { name: /ツアーを続ける/ });
-  await expect(leave).toBeVisible();
-  await leave.click();
+  await ops.leaveResult(page, /ツアーを続ける/);
   await expect.poll(async () => (await readSave(page, journeyId)).activeEncounter?.encounterId).toBe("gt_agra_tour_guide_palace");
   await playUntil(page, (state) => state.activeEncounter?.encounterId === "gt_agra_tour_home", { source });
   const home = await readSave(page, journeyId);
