@@ -126,7 +126,7 @@ INCLUDE modules.ink
 # speaker: narrator
 電話の向こうの誰かに話すときだけの、やわらかい声だった。
 # speaker: narrator
-彼女はこちらに気づくと、背筋を伸ばした。声が、急に硬くなる。
+若い女性はこちらに気づくと、背筋を伸ばした。声が、急に硬くなる。
 # speaker: enemy
 # cutin: name
 失礼いたしました。アズハル大学で学んでおります、アマルと申します
@@ -145,7 +145,7 @@ INCLUDE modules.ink
 # emotion: smile
 はい。すごく、ちゃんとしてます
 # speaker: narrator
-アマルが、彼女の頭の布にちらりと目をやった。
+アマルが、{heroine_name}の頭の布にちらりと目をやった。
 { cond("flag eg_cairo_scarf_self"):
     # speaker: enemy
     失礼ですが、布が少し……。端を、ここで一度折ると、落ちにくくなります
@@ -235,12 +235,12 @@ INCLUDE modules.ink
 # speaker: enemy
 同じスルタンがピラミッドの白い石を運ばせた、という話はあるんです
 # speaker: enemy
-でも、それをこのモスクに使ったと書いた本は、まだ見たことがない、って先生は言います
+でも、それをあのモスクに使ったと書いた本は、まだ見たことがない、って先生は言います
 # speaker: heroine
 # emotion: smile
 分からない、って言えるの、いいな。……ほんとかもしれない、って思いながら見上げられる
 # speaker: enemy
-最初は、ミナレットが四本の計画だったそうです。でも、今は二本しかありません
+スルタン・ハサンのモスクは、ミナレットが四本の計画だったそうです。でも、今は二本しかありません
 -> quiz(3) ->
 # background: eg_bg_cairo_islamic_cairo
 { quiz_correct:
@@ -253,12 +253,12 @@ INCLUDE modules.ink
 # speaker: narrator
 アマルは、それ以上言わなかった。電話の向こうも、何も言わなかった。
 # speaker: narrator
-彼女も、膝の上で手を重ねたまま、黙っていた。
+{heroine_name}も、膝の上で手を重ねたまま、黙っていた。
 # speaker: eg_amal_grandmother
 ……今日は、よく話したね
 # speaker: narrator
 それだけだった。アマルは携帯を耳に戻した。声が、またやわらかくなる。
-# speaker: eg_amal
+# speaker: enemy
 ……うん。おばあちゃん、あのね。カイロは——
 # speaker: narrator
 言いかけて、アマルは口をつぐんだ。

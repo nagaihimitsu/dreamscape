@@ -121,7 +121,7 @@ INCLUDE modules.ink
 # reaction: heroine,surprised,sweat
 えっ、あ、あの……
 # speaker: narrator
-返事を待たずに、右の手首にもう一つ。左の手首の少し上に、もう一つ。
+返事を待たずに、反対の手首にもう一つ。最初の手首の少し上に、もう一つ。
 # speaker: eg_mahmoud
 # unnamed
 白檀。それから、これは名前を言わない。当ててごらん

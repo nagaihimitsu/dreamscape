@@ -111,13 +111,13 @@ INCLUDE modules.ink
 # speaker: enemy
 あの時計は、長いあいだ動かなかったそうだ。着いたときから動かなかった、と言う人もいる
 # speaker: heroine
-それでも、毎日合わせに来るんですね
+それでも、合わせてあげるんですね
 # speaker: enemy
 時計は、合わせる人がいるうちは、時計だ
 # speaker: narrator
 サイードは懐中時計を耳に当て、小さな音を聞いてから、ポケットに戻した。
 # speaker: enemy
-わたしの店も、そうして百年続いた。祖父の祖父の代から、この坂の下で
+わたしの店も、合わせる人がいて、百年続いた。祖父の祖父の代から、この坂の下で
 # speaker: heroine
 # emotion: surprised
 百年……。すごい
