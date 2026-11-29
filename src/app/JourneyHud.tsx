@@ -45,9 +45,9 @@ const mapCities = (): MapCity[] => getCities().map((city) => {
   return { hotelPlaceId: travelSettings.hotelPlaceId, places: travel.places };
 });
 
-/** How long the bounce of 「旅の記録」 or ≡メニュー as a photo's print lands plays, its flight included (milliseconds; hud-effects.css). */
+/** How long the bounce of 「旅の記録」 as a photo's print lands plays, its flight included (milliseconds; hud-effects.css). */
 const PHOTO_LANDING_MS = MOTION.long;
-/** How long a save's ribbon plays on ≡メニュー (milliseconds; hud-effects.css). */
+/** How long a save's ribbon plays on 「セーブ・ロード」 (milliseconds; hud-effects.css). */
 const SAVE_MARK_MS = MOTION.slow;
 
 /**
@@ -74,17 +74,17 @@ type MenuActions = {
   saveMark?: number;
   /**
    * 「旅の記録」: the journey's SNS and 写真 (TravelLog.tsx; 2026-11-19, アルバム made one with it; 2026-11-27, 「体験」 made
-   * the SNS); its 📱 in the header (HudRecordTools) and its item in ≡メニュー.
+   * the SNS); its 📱 in the header (HudRecordTools).
    */
   onRecords: () => void;
   /**
    * A photo taken that 旅の記録's 「写真」 has not shown yet (2026-11-25), or something arrived that its 「SNS」 has not
-   * (2026-11-27): a dot on 「旅の記録」 (its 📱) and on its item in ≡メニュー.
+   * (2026-11-27): a dot on 「旅の記録」 (its 📱).
    */
   recordsNew?: boolean;
   /**
    * 「ノート」: 旅のことば and 旅の図鑑 in one dialog (NoteDialog.tsx; 2026-11-20); none for a journey with neither. Its 🗒️ in
-   * the header (HudRecordTools) and its item in ≡メニュー.
+   * the header (HudRecordTools).
    */
   onNote?: () => void;
   /** Its name: 「ノート」, or its page's name for a note of one page (noteName). */
@@ -104,8 +104,8 @@ const noop = () => undefined;
  * end; the place name is never cut: it wraps), row 2 holds what can be
  * pressed, side by side at its right end (user decision 2026-11-11): 「ノート」, 「旅の記録」 and 「セーブ・ロード」
  * (HudRecordTools, 2026-11-28 and 2026-11-29), 「服」 once an outfit is bought (HudOutfits, 2026-11-20), the held items, the screen's own tool (free
- * time's 「地図」, a guide's or a battle's 「手がかり帳」; HudScreenTool) and ≡メニュー (the game's main menu, named 「設定」
- * until 2026-11-14) with セーブ・ロード | 旅の記録・ノート | 画面の出典・ゲームの設定.
+ * time's 「地図」; HudScreenTool) and ≡メニュー (the game's main menu, named 「設定」
+ * until 2026-11-14) with 画面の出典 and ゲームの設定.
  * Over a story scene
  * that waits for no choice (`view` "talk", hud-view.ts) the budget, the held items and the screen's tool keep their
  * room but are not shown (journey-hud.css); 「ノート」, 「旅の記録」, 「セーブ・ロード」 and ≡メニュー stay (2026-11-29).
@@ -160,7 +160,7 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, scenePlaceJa,
   itemFlight?: ItemShowLeave | null;
   /** A line's item taken out on its way back (`# item_out:`, GameApp's useItemShowLeave): into the bag when held and shown, else it fades. */
   itemOutFlight?: ItemShowLeave | null;
-  /** A photo just taken whose large print's line has gone (GameApp, 2026-11-25): the print flies into ≡メニュー, which bounces as it lands. */
+  /** A photo just taken whose large print's line has gone (GameApp, 2026-11-25): the print flies into 「旅の記録」, which bounces as it lands. */
   photoFlight?: PrintFlight | null;
 } & MenuActions) {
   const measured = useMeasuredHeight("--hud-h");
@@ -247,7 +247,7 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, scenePlaceJa,
           newIds={newItemIds} onSeen={() => onItemsSeen?.(items.map((item) => item.id))} />
         <nav className="hud-tools" aria-label="旅の操作">
           <span id={HUD_SCREEN_TOOL_ID} className="hud-screen-tool" />
-          <HudMenu {...actions} noteNew={noteNew} />
+          <HudMenu onScreenCredits={actions.onScreenCredits} onSettings={actions.onSettings} onReturnToFreeTime={actions.onReturnToFreeTime} />
         </nav>
       </div>
       {/* One notice under the header at a time: the session's word first, then the clue's, then 「…を手に入れました」. */}
@@ -315,10 +315,8 @@ const playMoney = () => playSe("money");
 /**
  * 🗒️「ノート」 and 📱「旅の記録」 at the left of the header's pressables (2026-11-28 user decision: left of the held items,
  * to open the note and the SNS and photos at once), and 「セーブ・ロード」 after them (2026-11-29 user decision): white
- * marks as the header's other tools, each opening its dialog as its item in ≡メニュー does (that item stays: the user's
- * choice). Like ≡メニュー they show also over a talk that waits for no choice (2026-11-29 user decision; only a quiet line
- * hides the whole header). Their dots (`noteNew`, the note's pages with something new; `recordsNew`) are on them, not on
- * ≡メニュー. Pressing one closes the free-time band's open 待機 menu and puts the focus on the button, so the dialog gives
+ * marks as the header's other tools, each opening its dialog (not in ≡メニュー too: 2026-11-29 user decision). Like ≡メニュー they show also over a talk that waits for no choice (2026-11-29 user decision; only a quiet line
+ * hides the whole header). Their dots (`noteNew`, the note's pages with something new; `recordsNew`) are on them. Pressing one closes the free-time band's open 待機 menu and puts the focus on the button, so the dialog gives
  * it back as it closes (Safari does not focus a pressed button); the dialogs take no press for a moment
  * (settlePresses), so the second tap of a double tap presses nothing in them. `photoMark`: a photo's print lands on
  * 「旅の記録」 (it bounces); `noteGleam`: a clue recorded while 手がかり帳 is a page of the note gleams on 「ノート」; `saveMark`: a save that succeeded drops a small ribbon onto 「セーブ・ロード」, which fades.
@@ -368,28 +366,19 @@ function keepFocusOffControls(event: { target: EventTarget; preventDefault: () =
 /**
  * ≡メニュー (U2, U24; 「設定」 with a gear until 2026-11-14, renamed as it is the game's main menu): a disclosure button
  * with its small panel right under the header (APG Disclosure, not an ARIA menu: ordinary buttons, and Tab works as
- * everywhere else), its items in three groups split by thin rules (2026-11-19 user decision, as the menu had grown):
- * セーブ・ロード (one item since 2026-11-19: the dialog of the slots, SaveLoadDialog); 旅の記録 and ノート (旅のことば and
- * 旅の図鑑 in one dialog since 2026-11-20), what the journey collected; 画面の出典 (one item for free time's and a story
- * scene's photos since 2026-11-20, on every screen with the way into 出典・権利の一覧) and ゲームの設定 (U28). Debug's
- * 移動画面に戻る comes last. セーブ・ロード, 旅の記録 and ノート also have their own marks in the header (HudRecordTools,
- * 2026-11-28 and 2026-11-29).
+ * everywhere else), its items: 画面の出典 (one item for free time's and a story scene's photos since 2026-11-20, on every
+ * screen with the way into 出典・権利の一覧) and ゲームの設定 (U28); Debug's 移動画面に戻る comes last. セーブ・ロード, 旅の記録
+ * and ノート are the header's own marks only (HudRecordTools; 2026-11-29 user decision: not in the menu too).
  * Opening moves the focus to the first item (ArrowUp/ArrowDown also move between the items); Esc closes and
  * returns it to ≡メニュー; leaving the group with the focus or a press elsewhere
  * closes it. A tap on the page outside the header only closes it (DismissLayer).
  * Choosing an item closes the panel and puts the focus on ≡メニュー before the action
  * runs, so a dialog it opens gives the focus back to ≡メニュー when it closes. The
- * panel then leaves from under the finger: セーブ・ロード, ノート and ゲームの設定 open dialogs
- * that take no press for a moment, so the second tap of a double tap presses nothing that lay under it.
- * 画面の出典 opens its dialog at once (the second tap lands inside the dialog);
- * 旅の記録's dialog takes no press for that moment, as its photos open larger on a tap.
- * Its marks (2026-11-13 user decision): while 英語ノート has an entry the player has not
- * opened it on, or 旅のことば a word, or 旅の図鑑 a term (`noteNew`, their names), a dot on its item 「ノート」, said in
- * their names; ≡メニュー itself has none, as the header's own 「ノート」 and 「旅の記録」 always show with it and carry theirs.
+ * panel then leaves from under the finger: ゲームの設定 opens a dialog that takes no press for a moment, so the second
+ * tap of a double tap presses nothing that lay under it; 画面の出典 opens its dialog at once (the second tap lands
+ * inside the dialog).
  */
-function HudMenu({ onSaveLoad, onRecords, recordsNew = false, onNote, noteLabel = "ノート", onScreenCredits, onSettings,
-  onReturnToFreeTime, noteNew }: MenuActions & { noteNew: readonly string[] }) {
-  const newIn = noteNew.join("と");
+function HudMenu({ onScreenCredits, onSettings, onReturnToFreeTime }: Pick<MenuActions, "onScreenCredits" | "onSettings" | "onReturnToFreeTime">) {
   const [open, setOpen] = useState(false);
   const group = useRef<HTMLDivElement>(null);
   const gear = useRef<HTMLButtonElement>(null);
@@ -465,11 +454,6 @@ function HudMenu({ onSaveLoad, onRecords, recordsNew = false, onNote, noteLabel 
         <Icon name="menu" /><span className="hud-tool-word">メニュー</span>
       </button>
       <div id="hud-menu-panel" className="hud-menu-panel" data-testid="hud-menu-panel" ref={panel} hidden={!open} onKeyDown={moveWithArrows}>
-        <button type="button" onClick={choose(onSaveLoad)}><Icon name="save" />セーブ・ロード</button>
-        <hr className="hud-menu-rule" />
-        <button type="button" onClick={choose(onRecords)}><Icon name="phone" />旅の記録{recordsNew && <NewDot label="新しい写真・投稿あり" />}</button>
-        {onNote && <button type="button" onClick={choose(onNote)}><Icon name="note" />{noteLabel}{newIn && <NewDot label={`${newIn}に新しい項目あり`} />}</button>}
-        <hr className="hud-menu-rule" />
         {onScreenCredits && <button type="button" onClick={choose(onScreenCredits)}><Icon name="credit" />画面の出典</button>}
         <button type="button" onClick={choose(onSettings)}><Icon name="sliders" />ゲームの設定</button>
         {/* Last, apart from the items of normal play; it opens a confirmation that settles presses. */}

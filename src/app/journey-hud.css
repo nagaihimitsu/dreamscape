@@ -114,7 +114,7 @@
 /* Row 2: what is pressed, side by side at the row's right end (user decision
    2026-11-11): 「ノート」, 「旅の記録」 (2026-11-28 user decision: 🗒️ and 📱 left of
    the held items) and 「セーブ・ロード」 (2026-11-29), 「服」, the held items, then the screen's own tool (free time's
-   「地図」, a guide's or a battle's 「手がかり帳」), then ≡メニュー. On other screens the
+   「地図」; 手がかり帳 is a page of 「ノート」 since 2026-11-29), then ≡メニュー (画面の出典 and ゲームの設定 only). On other screens the
    tool's place is empty and takes no room. Each is a white mark; its word is its name
    (visually hidden since 2026-11-25: the header as blended as it can be). */
 .hud-actions { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: flex-end; gap: var(--ds-space-1); }
@@ -240,8 +240,6 @@
   text-align: left;
 }
 .hud-menu-panel .icon { width: var(--ds-icon); height: var(--ds-icon); color: var(--ds-ink); }
-/* Between ≡メニュー's groups (2026-11-19): a thin rule across, never a thick left line. */
-.hud-menu-rule { width: 100%; margin: var(--ds-space-1) 0; border: 0; border-top: var(--ds-edge-thin) solid var(--ds-line); }
 /* ≡メニュー's panel comes down out of the header (2026-11-27 user decision: 「スーッと上から」): it slides down a
    little as a blind unrolls over it from its top edge, and its items follow one after another. Only the opening
    moves; it closes at once (styles.css, Motion). The press on an item is never held back. The menus that open
