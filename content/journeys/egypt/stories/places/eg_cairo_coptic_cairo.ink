@@ -245,7 +245,7 @@ INCLUDE modules.ink
 # emotion: worried
 ……どうしよう。一緒の車両がいいかな。それとも
 # speaker: narrator
-言いかけて、{heroine_name}はこちらを見た。決めてほしい、という顔だった。
+言いかけて、{heroine_name}はこちらを見た。続きは言わずに、返事を待っている。
 * [「一緒の車両にしよう」 # option: together]
     # speaker: heroine
     # emotion: smile

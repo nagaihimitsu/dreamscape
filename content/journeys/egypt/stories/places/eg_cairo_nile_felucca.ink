@@ -23,7 +23,7 @@ INCLUDE modules.ink
 - relationship_tone == "reserved" || relationship_tone == "strained":
     # speaker: heroine
     # emotion: worried
-    ……けっこう、揺れるんですね。よろしくお願いします
+    けっこう、揺れるんですね。よろしくお願いします
 - else:
     # speaker: heroine
     # emotion: teasing
@@ -210,7 +210,7 @@ INCLUDE modules.ink
     - else:
         # speaker: heroine
         # emotion: shy
-        ……うん。たまには、流されるのもいいね。一緒なら
+        うん。たまには、流されるのもいいね。一緒なら
         # speaker: narrator
         彼女は船べりにもたれて、目を細めた。
     }

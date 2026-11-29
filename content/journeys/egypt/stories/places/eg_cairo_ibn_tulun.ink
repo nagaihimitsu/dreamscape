@@ -260,6 +260,7 @@ INCLUDE modules.ink
 # speaker: heroine
 ねえ。あの塔、上ってみたい
 # speaker: narrator
+# emotion: surprised
 こちらが誘うより先に、{heroine_name}が言った。言ってから、自分で少し驚いた顔をする。
 # speaker: heroine
 # emotion: smile
@@ -302,5 +303,5 @@ INCLUDE modules.ink
 何が見えたかを、{heroine_name}は言わなかった。こちらも、言わなかった。
 # speaker: heroine
 # emotion: teasing
-……ないしょ
+……内緒
 -> END

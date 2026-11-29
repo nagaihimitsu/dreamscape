@@ -316,7 +316,7 @@ The sands of the Sanctuary, upon which I am, have reached me; turn to me in orde
 # bgm: inner_light
 # tint: off
 # speaker: narrator
-旅の最後の夜。荷造りは、もう終わっていた。
+旅の最後の日。荷造りは、もう終わっていた。
 { cond("item eg_cairo_cartouche held"):
     # speaker: narrator
     部屋の鏡の端に、二人の名前を書いたパピルスのカルトゥーシュが立てかけてある。
@@ -558,7 +558,7 @@ The sands of the Sanctuary, upon which I am, have reached me; turn to me in orde
 -
 # speaker: heroine
 # emotion: smile
-じゃあ、今日の行き先は、わたしが決めていい？　……実は、もう決めてあるの
+……ねえ、下に行こう。安心したら、お腹すいちゃった
 -> END
 
 = not_now

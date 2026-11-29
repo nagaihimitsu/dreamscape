@@ -10,7 +10,7 @@ INCLUDE modules.ink
 
 === eg_cairo_date_azhar_park ===
 # scene: date
-# title: がれきの丘の夕暮れ
+# title: がれきの丘の公園
 # when: episodes cairo >= 1
 # hint: カイロの観光を一つ終えてから
 # background: eg_bg_cairo_azhar_park
@@ -119,7 +119,7 @@ INCLUDE modules.ink
     - else:
         # speaker: heroine
         # emotion: smile
-        ……ありがと。言わなくていいって言われたら、言いたくなった
+        ありがと。言わなくていいって言われたら、言いたくなった
         -> unsaid
     }
 * [自分から先に、言わなかった小さな話を一つする # option: second_mine]

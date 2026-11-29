@@ -57,9 +57,9 @@ INCLUDE modules.ink
 * [What is it made of? # option: taameya_what # translation: 何でできているんですか？]
     # item: eg_cairo_taameya
     # speaker: eg_ashraf
-    そら豆だ。よその国の豆の揚げ団子は、ひよこ豆が多いだろう。エジプトのターメイヤは、そら豆
+    そら豆だ。よその国の豆の揚げ団子は、ひよこ豆が多いだろう。エジプトのターメイヤは、たいていそら豆
     # speaker: narrator
-    エジプトでは、ターメイヤはそら豆で作ることが多い。言いながら、彼は袋ごとこちらへ差し出した。
+    言いながら、彼は袋ごとこちらへ差し出した。
     # speaker: eg_ashraf
     説明より、食べた方が早い。一つは今、一つは後で
     # speaker: heroine
@@ -319,7 +319,7 @@ INCLUDE modules.ink
 { cond("episode eg_luxor_main_valley_of_kings"):
     # speaker: heroine
     # reaction: heroine,surprised
-    王家の谷……。わたしたち、行ってきたよ。あの谷のどこかに、その人の墓もあるんだ
+    王家の谷……。行ったのに、気づかなかった。あの谷のどこかに、その人の墓もあるんだ
 - else:
     # speaker: heroine
     王家の谷って、ルクソールの？　夜行列車で行ける、あの谷
