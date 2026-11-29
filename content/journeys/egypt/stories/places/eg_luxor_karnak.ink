@@ -110,7 +110,7 @@ INCLUDE modules.ink
     倒してないよ。足もとを、石の柱で包んだ。上には、自分の字を足した
 }
 # speaker: narrator
-{heroine_name}は、オベリスクの根もとの石を見上げたまま、しばらく動かなかった。
+{heroine_name}は、オベリスクの根もとを包む石を見つめたまま、しばらく動かなかった。
 # speaker: heroine
 隠したものって、残っちゃうんだね。……隠した人より、長く
 # speaker: enemy
@@ -146,7 +146,7 @@ INCLUDE modules.ink
     三つとも知ってたか。……案内の本、わたしより読んでるね
 - battle_score >= 1:
     # speaker: enemy
-    半分は知ってた。半分は、今日知った。それでいい
+    少しは知ってた。残りは、今日知った。それでいい
 - else:
     # speaker: enemy
     一つも知らなかった？　いい客だ。話しがいがある
