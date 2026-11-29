@@ -1,7 +1,7 @@
 /* 旅の記録's 「SNS」 (SnsView.tsx; 2026-11-26・27 user decisions, authoring/SNS_PLAN.md 「画面」): no frame or head row of its
-   own for a post: the photo's card (as the scenes' photo: a pane on the glass, level, its words in the game's one face;
-   2026-11-28 user decision: one UI first, no longer a tilted paper print in a pen's hand) is the post, its comments on
-   the chosen ground under it. Headings, hairlines and grounds tell things apart (no side accent). No count
+   own for a post: the photo's paper (the scenes' print: a white border with square corners, a little tilted, its words
+   level and written by hand; 2026-11-29 user decision: the print came back from the glass of 2026-11-28) is the post,
+   its comments on the chosen ground under it. Headings, hairlines and grounds tell things apart (no side accent). No count
    anywhere. Every pressable is 44 px but the dots (a picture of where the card is; ‹ › turn it). */
 /* The colour of this stylesheet's own thing, named once (docs/14 「デザインの決まり」): a like's red, which tells it. */
 :root {
@@ -134,15 +134,17 @@
 }
 .sns-turn[hidden] { display: none; }
 
-/* The card: a pane on the dialog's glass, its photo in it. */
+/* The paper: a print, tilted (--sns-tilt); its photo with it, its words level. */
 .sns-paper {
   margin: 0;
   padding: var(--ds-space-2) var(--ds-space-2) 0;
-  border-radius: var(--ds-radius-pane);
-  background: var(--ds-surface);
-  box-shadow: inset 0 0 0 var(--ds-edge-thin) var(--ds-line), var(--ds-shadow);
+  border-radius: 0;
+  background: var(--ds-light);
+  box-shadow: var(--ds-shadow);
+  transform: rotate(var(--sns-tilt, 0deg));
 }
-.sns-photo { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--ds-radius-control); background: var(--ds-photo-mat); }
+.sns-paper :is(.sns-margin, .sns-author, .sns-place) { rotate: calc(-1 * var(--sns-tilt, 0deg)); }
+.sns-photo { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 0; background: var(--ds-photo-mat); }
 .sns .sns-photo-open { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .sns-photo-open img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .sns-photo-open:focus-visible { outline-offset: var(--ds-focus-offset-in); }
@@ -188,10 +190,10 @@
   overflow-wrap: anywhere;
   pointer-events: none;
 }
-/* The card's margin: the post's line, its translation under it, the heart at its right. */
+/* The paper's margin: the post's line in a hand, its translation under it, the heart at its right. */
 .sns-margin { display: flex; align-items: center; gap: var(--ds-space-1); min-height: var(--ds-press-small); padding: var(--ds-space-1) 0 var(--ds-space-1) var(--ds-space-1); color: var(--ds-ink); }
 .sns-line { display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0; padding: var(--ds-space-1) 0; }
-.sns-line-text { font-family: var(--ds-font-sans); font-size: var(--ds-text-note); font-weight: var(--ds-weight-bold); line-height: var(--ds-leading-body); overflow-wrap: anywhere; }
+.sns-line-text { font-family: var(--ds-font-hand); font-size: var(--ds-text-note); font-weight: var(--ds-weight-bold); line-height: var(--ds-leading-body); overflow-wrap: anywhere; }
 .sns-line-translation { color: var(--ds-ink-muted); font-size: var(--ds-text-small); line-height: var(--ds-leading-body); overflow-wrap: anywhere; }
 /* The heart: a line, red and filled once pressed. */
 .sns .sns-like { display: grid; flex: none; place-items: center; width: var(--ds-press-small); height: var(--ds-press-small); color: var(--ds-ink-muted); }

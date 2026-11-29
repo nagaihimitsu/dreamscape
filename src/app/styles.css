@@ -152,9 +152,11 @@
   --ds-night-glass: color-mix(in srgb, var(--ds-light) 8%, transparent);
   --ds-night-glass-hover: color-mix(in srgb, var(--ds-light) 16%, transparent);
 
-  /* The typeface: one, Noto Sans JP, for every word (2026-11-28 user decision; the Mincho and Georgia are gone). Debug's
-     codes keep the monospace; a stylesheet's own @font-face (a hand on a photo or in a mini-game) is that thing's own. */
+  /* The typeface: one, Noto Sans JP, for every word (2026-11-28 user decision; the Mincho and Georgia are gone), but a
+     photo's words, written on its print by hand in Klee One (2026-11-29 user decision: the print came back). Debug's
+     codes keep the monospace; a stylesheet's own @font-face (a hand in a mini-game) is that thing's own. */
   --ds-font-sans: "Noto Sans JP", "Noto Sans", system-ui, sans-serif;
+  --ds-font-hand: "Klee One", "Noto Sans JP", sans-serif; /* a photo's caption on its print (photo-show.css, sns.css) */
   --ds-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace; /* a storage key, Debug's codes */
   /* The type scale: six steps (2026-11-28 user decision; the words in a field are the body's 16px, so an iPhone never
      zooms into one). */

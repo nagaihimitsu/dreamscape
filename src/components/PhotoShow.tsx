@@ -28,7 +28,7 @@ export type PhotoShowCue = {
 };
 export const PhotoShowContext = createContext<PhotoShowCue>({});
 
-/** Where the print on screen is (its box in the window, without its coming-in scale): its flight starts there. */
+/** Where the print on screen is (its box in the window, without its coming-in tilt and scale): its flight starts there. */
 let shownPrint: { imageId: string; box: Box } | null = null;
 
 /** The photo whose print was on screen last, if it is `imageId` (GameApp: the print that flies into 「旅の記録」 as its line goes). */
@@ -96,7 +96,7 @@ function PhotoPrint({ imageId, path, caption }: { imageId: string; path: string;
     const element = ref.current;
     if (!element) return;
     const measure = () => {
-      // Its own size about the middle it shows (the coming-in scale left out).
+      // Its own size about the middle it shows (the tilt and the coming-in scale left out).
       const rect = element.getBoundingClientRect();
       const width = element.offsetWidth;
       const height = element.offsetHeight;
