@@ -340,10 +340,13 @@ export const ops = {
    * Title screen: choose the journey. A page load opens the playable journey last opened in this browser
    * (in a new browser context, the first available one); its save, if any, opens with it.
    * Choosing the journey already chosen changes nothing on the title, so a save placed after the page loaded
-   * (placeSave) would not open: then the page is loaded again, which opens that journey with its save.
+   * (placeSave) would not open: then the page is loaded again, which opens that journey with its save. A page
+   * that opened on the remembered journey's save shows no title at all: then that game is left as it is.
    */
   async chooseJourney(page: Page, journeyId: string) {
     const select = page.getByLabel("旅行編");
+    await expect(select.or(page.getByTestId("journey-context"))).toBeVisible();
+    if (!await select.isVisible()) return;
     if (await select.inputValue() === journeyId) await page.reload();
     else await select.selectOption(journeyId);
   },

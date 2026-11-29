@@ -50,6 +50,9 @@
 .debug-room-entry button { min-height: var(--ds-press-small); margin-top: 0; }
 .debug-candidates { margin: var(--ds-space-2) var(--ds-space-2); padding: var(--ds-space-2) var(--ds-space-2); background: var(--debug-mode-debug-candidates-ground); border-radius: var(--ds-radius-control); font-size: var(--ds-text-note); line-height: var(--ds-leading-body); overflow-wrap: anywhere; }
 .debug-candidates summary { min-height: var(--ds-press-small); cursor: pointer; }
+/* Closed, its line stays one line (a long sightseeing name cut short): on three lines it ran under the header's
+   buttons over a scene at 320 px. Open, it wraps in full. */
+.debug-candidates:not([open]) summary { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .debug-candidates ol, .debug-candidates ul { margin: var(--ds-space-2) 0; padding-left: var(--ds-space-6); }
 .debug-candidates p { margin: var(--ds-space-1) 0; }
 /* Debug's SNS check (SnsDebugView.tsx): a city's name over its posts, a little room between posts and between comments. */
