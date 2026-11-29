@@ -1,0 +1,30 @@
+アルバムの写真・画風の対照の試作（3件、クオッカなし）の Krea 2 用プロンプト
+作成: 2026-11-29 ／ デリー2・ジャイプール1
+書き方: 手引き（authoring/KREA2_PHOTO_GUIDE.md）には従わない。画風が良かったときの絵を作ったプロンプトを、一字も変えずに写した（否定の文もそのまま）。
+生成の設定: 手引きの3章のとおり（1344×896、8ステップ、cfg 1.0、er_sde＋simple、参照画像なし）。batch_size 4。seed は前と違う値（ランダム）。filename_prefix は各項目のファイル名。
+送るもの: 全部（12枚）。zip は25MBくらいまで。
+
+ねらい: 試作（10_trial_krea2.txt）で画風が戻らなかった原因を分ける。
+- 今ゲームにある見本の絵（前の絵の行）と同じ画風に戻ったら → 原因は手引きの書き方のどこか。違う所を1つずつ戻して突き止める。
+- 試作と同じ崩れ方（髪が長く波打つ・バッグが腰の横・塗りが濃い）をしたら → プロンプトでは画風が決まらず、見本の絵はたまたま当たったもの。参照画像を読ませるやり方などを調べる。
+見るもの: 手引き9章の「画風」（髪・服の襟・バッグ・目・線と塗り）。4枚のうち何枚が見本と同じ画風か。
+
+################################################################
+
+[C1] 記念門の足もとのピクニック（D-054）
+  ファイル名: C1_D-054
+  元: 02_heroine_only_krea2.txt の D-054（02（ヒロイン1人））。今ゲームにある絵はこのプロンプトで作ったもの
+  前の絵: gt_album_d054
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. A young woman with shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, wearing a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. She stands on the wide lawns before India Gate in New Delhi, the tall pale sandstone memorial arch rising behind her. The grass is dotted with picnic mats, a balloon seller's colorful bunch, an ice-cream cart and silver lunch tins. She looks around with a surprised, questioning face, then at the camera. Bright Sunday-afternoon sun, blue sky. She is the only person in the frame (distant faceless crowd is fine if needed). No text, no signs with lettering, no logos, no watermark.
+
+[C2] 湖に浮かぶ宮殿（J-056）
+  ファイル名: C2_J-056
+  元: 02_heroine_only_krea2.txt の J-056（02（ヒロイン1人））。今ゲームにある絵はこのプロンプトで作ったもの
+  前の絵: gt_album_j056
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. A young woman with shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, wearing a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. She rests her hands on the railing of the lakeside promenade, gazing at Jal Mahal, an ochre sandstone palace with small domed pavilions that seems to float in the middle of Man Sagar Lake, its reflection rippling in the breeze, green Aravalli hills behind. Her expression is calm and enchanted. Soft late-afternoon light (or illuminated at night). She is the only person in the frame (distant faceless crowd is fine if needed). No text, no signs with lettering, no logos, no watermark.
+
+[C3] 「Thank you. We'll check it ourselves.」（D-123）
+  ファイル名: C3_D-123
+  元: 05_fix_others_krea2.txt の D-123（05（ヒロインと青年の2人））。今ゲームにある絵はこのプロンプトで作ったもの
+  前の絵: gt_album_d123
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. Exactly 2 characters in one single unified scene seen from one camera angle, each appearing only once (no duplicates, no repeated figures, no inset panels): the young woman and the young man with the badge. Crowds and taxis are small, distant, faceless background figures. Medium shot from the waist up, facing each other between rows of taxis, an arm's length apart: the young woman at left, the young man with the badge at right. The key moment: the young woman stands her ground with a bright, polite but immovable smile and holds up one open palm between them at chest height, a firm "thank you, no"; their hands do not touch; the young man's practiced smile has frozen halfway, a bead of sweat at his temple, his hands stopped awkwardly in mid-air. A young woman with shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, wearing a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals. The young man with the badge is a slim young Indian man in his early twenties, with neat short black hair swept back with a side part and a clean-shaven face, wearing a white long-sleeved dress shirt with rolled sleeves tucked into slim black trousers, black leather shoes and a black wristwatch, a blank white staff ID card hanging from a blue lanyard around his neck. Behind them, the busy forecourt of New Delhi railway station with its long modern facade and plain blank panels; the taxis are plain yellow and green with no lettering or emblems on their doors; across the road an alley entrance with a blank board and an arrow pointing in. Hazy late-morning sun. No text, no signs with lettering, no logos, no watermark.
