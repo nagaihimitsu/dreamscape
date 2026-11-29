@@ -65,7 +65,9 @@ export function compileInk(source: string, filename = "story.ink", includes: Rec
  * Inspect compiled instructions, not raw text: Ink removes comments and encodes
  * dialogue/string literals separately, so mentioning RANDOM in prose is safe. */
 export function validateNoInkRandom(compiled: string): void {
-  const forbidden = new Map([["rnd", "RANDOM"], ["srnd", "SEED_RANDOM"], ["lrnd", "LIST_RANDOM"]]);
+  // `seq` is a shuffle's pick ({~a|b}), Ink's own roll as RANDOM is (2026-11-30: it passed, and a confession could
+  // be decided by chance; the other sequences, {a|b}, {&a|b} and {!a|b}, follow the visits and stay allowed).
+  const forbidden = new Map([["rnd", "RANDOM"], ["srnd", "SEED_RANDOM"], ["lrnd", "LIST_RANDOM"], ["seq", "{~…} (a shuffle)"]]);
   const inspect = (value: unknown): void => {
     if (Array.isArray(value)) {
       for (const item of value) {
