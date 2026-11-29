@@ -1,0 +1,483 @@
+インド編 SNS の過去の投稿の写真・ジャイプール（51枚）の Krea 2 用プロンプト
+作成: 2026-11-29 ／ ジャイプール51（SNS-P158〜P208）
+書き方: authoring/KREA2_PHOTO_GUIDE.md（2026-11-27）のとおり。
+生成の設定: 手引きの3章のとおり（1344×896、batch_size 2。★の項目は 4）。filename_prefix は各項目のファイル名。
+送るもの: 良いほうだけ（決めかねたものは両方）。zip は25MBくらいまで。
+
+元: 2026-11-27-sns-india-past.md のジャイプール（158〜208）。投稿は stories/posts/jaipur.ink にもう書いてあり、今は仮の写真が出ている。
+生成の前に: 手引きの10章の試作3件で、画風が戻ることを確かめてから回す。
+届いたら: WebP（品質80）にして content/journeys/golden_triangle/public/assets/sns/<ファイル名>.webp の仮の写真と差し替える（札は変えない）。点検は手引きの9章（SNS だけの2つも）。
+
+################################################################
+
+ジャイプール（51枚）
+
+[SNS-P158] 鏡の間の三日目
+  ファイル名: gt_sns_saleem_mirror_sketch
+  投稿: gt_past_saleem_mirror（サリーム・先月）
+  場面: アンベール城の鏡の間の床に座ったサリームの、膝の画板の点描の写生。奥に、ぼやけてきらめく鏡の壁と天井。
+  写る人: サリーム（gt_saleem）の手と前腕だけ（真ん中）。警備員のズボンと靴（左の端）
+  服: いつもの服（ベージュのクルタの袖と、前腕の絵の具のしみ）
+  画角: 床に座った本人の目で、膝の画板を見下ろす
+  注意: 顔が枠の外なので en は使わず、手・前腕・袖だけを決め手の文に書いた。警備員は 00_characters.txt にいないので、ズボンと靴の色だけを書いた。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A first-person view of a person sitting cross-legged on the floor of a mirrored hall, looking down at the lap. In the center of the frame, a small wooden drawing board rests on the lap, holding a study of the ceiling drawn entirely in tiny dots of black ink. A slender-fingered hand grips the edge of the board, the forearm flecked with spots of colorful paint and the rolled sleeve of a beige cotton kurta at the elbow. At the left edge of the frame, the khaki uniform trouser legs and black shoes of a standing security guard reach in. Behind the board, the walls and domed ceiling of the Sheesh Mahal, the Hall of Mirrors at Amber Fort in Jaipur, are densely set with thousands of small convex mirror pieces in floral patterns, blurred and glittering. Daylight from the doorway scatters into countless tiny sparkles across the dim hall.
+
+[SNS-P159] 猿と金の皿
+  ファイル名: gt_sns_saleem_monkey_gold
+  投稿: gt_past_saleem_monkey（サリーム・去年の夏）
+  場面: 中庭の露店で、目を離したすきに猿が金の絵の具の小皿を持って逃げた直後。手前に一つ分空いた跡、城壁の上に金の皿を抱えた猿。
+  写る人: なし（猿が一匹、真ん中の城壁の上）
+  画角: 敷物に座った人の目の高さから、城壁を少し見上げる
+  注意: 「空いた跡」は否定の語を避けて、前に皿があった丸い跡と書いた。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view from a seated person's eye level on a rug in a courtyard of Amber Fort, looking slightly up at the top of a rampart. In the center of the frame, a rhesus monkey sits on top of the honey-colored wall, holding a small round dish of glittering gold paint in both hands and staring straight at the camera. In the foreground, a cotton rug is laid with a row of small round paint dishes in vermilion red, ultramarine blue and green, with a clean round mark in the row where a fourth dish used to sit and fine gold powder spilled around it. The honey-colored sandstone ramparts of Amber Fort in Jaipur rise with crenellations against a deep blue summer sky. Strong midday summer sun casts crisp, sharp shadows.
+
+[SNS-P160] 八年前の、最初の場所
+  ファイル名: gt_sns_saleem_first_corner
+  投稿: gt_past_saleem_first_day（サリーム・八年前）
+  場面: サリームが中庭で描き始めた最初の朝、これから座る隅。丸めた敷物と、壁に立てかけた木の板が一枚。奥に色絵の門。
+  写る人: なし
+  画角: 立った人の目の高さ、隅から5mほど
+  注意: 「何も留めていない板」は、否定を避けて木目の見える板と書いた。門は本編と同じガネーシュ・ポール（色絵で飾った門）にした。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view at a standing person's eye level of a quiet corner of a courtyard at Amber Fort, about five metres away. In the center of the frame, in the corner of the stone-paved courtyard, a rolled-up cotton rug lies on the paving and a single board of raw pale wood leans against the wall, its grain showing in the low light. Behind it rises Ganesh Pol, a tall gateway covered in delicate painted frescoes of floral patterns in soft greens, ochres and reds, with latticed windows above. Worn grey paving stones and honey-colored sandstone walls and arches frame the courtyard. Low early-morning sun makes the walls glow honey-gold, with long cool shadows across the paving.
+
+[SNS-P161] 最初の板
+  ファイル名: gt_sns_saleem_first_board
+  投稿: gt_past_saleem_first_day（サリーム・八年前）
+  場面: 同じ朝、板に最初の細密画を三枚留めたところ。城の門・象・中庭の柱。
+  写る人: なし
+  画角: 板の正面、立った人の目の高さで1.5mほど
+  注意: 絵の中の署名・字には触れない。門の絵の上の姿（本編の謎）は書かない。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A straight-on view of a wooden board leaning against a courtyard wall at Amber Fort, from about one and a half metres away at a standing person's eye level. In the center of the frame, three palm-sized miniature paintings are pinned side by side to the board with wooden clothespins: one of the fort's painted gateway, one of a decorated elephant, and one of carved courtyard columns, each painted in fine detail with jewel-bright colors and a thin gold border. On the stone paving below the board stand a glass jar holding a few fine brushes and a row of small round paint dishes. Behind the board, the honey-colored sandstone wall of the courtyard. Soft, slanting early-morning sunlight falls across the board.
+
+[SNS-P162] 窓を数えた新聞
+  ファイル名: gt_sns_gaura_window_tally
+  投稿: gt_past_gaura_windows（ガウラ・先月）
+  場面: ハワー・マハルの下で野菜を売るガウラが、暇な日に窓を数えた跡。膝の古新聞の余白にびっしりの数え印と、見上げた桃色の壁の小窓。
+  写る人: ガウラ（gt_gaura）の膝だけ（下）
+  服: いつもの服（色あせたローズ色のサリーの膝）
+  画角: 歩道に座った本人の目で、膝の新聞から壁を見上げる
+  注意: 新聞は `old folded newspaper` とだけ書き、紙面には触れず余白の数え印だけを書いた。数字は書かない。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A first-person view of a person sitting on the pavement, looking from her lap up at a towering facade. In the lower half of the frame, an old folded newspaper, soft and greyed with age, lies open on her lap over a faded rose-red cotton saree, and its wide margin is filled with rows of pencil tally marks, each group four short strokes crossed by a fifth, packed tightly together and running up toward the center of the frame. The upper half of the frame shows the Hawa Mahal in Jaipur, a five-story facade of pink-red sandstone covered in hundreds of small latticed jharokha windows and little domed canopies, rising tier upon tier against a blue sky. The shade of a parasol falls over the newspaper in cool shadow, while early-afternoon sunlight floods the bright pink wall above.
+
+[SNS-P163] 朝四時の大根
+  ファイル名: gt_sns_gaura_dawn_radish
+  投稿: gt_past_gaura_market（ガウラ・去年の冬）
+  場面: ガウラが仕入れに行く卸の市場で、まだ暗いうちに撮った大根の山。裸電球と青黒い空。
+  写る人: 遠くに売り手の背中が数人
+  画角: 立った人の目の高さ、大根の山を少し見下ろす
+  注意: 看板・トラックの字には触れない。売り手は奥の背中だけにした。
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. A view at a standing person's eye level, looking slightly down at a wholesale vegetable market on the edge of Jaipur before dawn. In the center of the frame, a big heap of white radishes with lush green leaves lies under a bare light bulb hanging from a wire. Behind it rise heaps of orange carrots and red tomatoes, and a small blue pickup truck with its open bed piled with vegetables. Far in the background, the backs of a few sellers wrapped in thick woollen shawls and knitted caps. Tarpaulin awnings on bamboo poles stretch overhead. Orange light from the bulbs glows against a blue-black sky, and the cold winter air is misty with breath and dust.
+
+[SNS-P164] 仕入れの帰り
+  ファイル名: gt_sns_gaura_dawn_bundle
+  投稿: gt_past_gaura_market（ガウラ・去年の冬）
+  場面: 同じ朝、仕入れた野菜の包み二つと、紐で束ねたガウラの日傘をサイクルリキシャに積んだところ。
+  写る人: リキシャの運転手の背中と手だけ（前）
+  服: 運転手は茶色の毛織りのショールと毛糸の帽子（00_characters.txt にいない人）
+  画角: リキシャの横に立った人の目の高さ
+  注意: 運転手は向こうを向いた背中と手だけを書いた。
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. A view at a standing person's eye level from beside a cycle rickshaw parked on a dark street of old Jaipur before dawn. In the center of the frame, the rickshaw's passenger seat is loaded with two large bundles of vegetables tied up in faded cloth, and an old beige parasol tied closed with string on its long wooden pole lies across them. In front, the rickshaw driver hunches over the handlebars facing away up the street, his back wrapped in a brown woollen shawl, a grey knitted cap on his head and his hands on the handle grips. The street is lined with the closed wooden shutters of the old city's arcaded shops. The yellow glow of a streetlight falls on the bundles under the dark sky.
+
+[SNS-P165] 孫にもらった携帯
+  ファイル名: gt_sns_gaura_new_phone
+  投稿: gt_past_gaura_phone（ガウラ・五年前）
+  場面: 孫に携帯をもらった日、初めて撮った一枚。布の上のトマトとオクラ。少し傾き、左上の角に指先がぼやけて入る。
+  写る人: ガウラ（gt_gaura）の指先だけ（左上の角）
+  画角: 座った本人の目で、手もとを見下ろす。少し傾く
+  注意: 指先は依頼書のとおり左上（顔アイコンの重なる角）に置いた。見どころの野菜は真ん中。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot, tilted slightly to the right. A first-person view of a seated person looking down at her goods on the pavement. In the center of the frame, a heap of shiny red tomatoes and a pile of fresh green okra sit on a faded checked cotton cloth spread over the paving stones, with a few loose tomatoes rolled to its edge. A blurred, out-of-focus fingertip of the photographer creeps into the top-left corner of the frame. The cloth lies on the worn stone pavement below the pink walls of Jaipur's old city. The shade of a parasol covers the cloth, with bright midday sunlight on the pavement beyond.
+
+[SNS-P166] いちばん大きい鞄
+  ファイル名: gt_sns_sushma_big_suitcase
+  投稿: gt_past_sushma_suitcase（スシュマ・先週）
+  場面: ドイツへ発つ息子のために母が買ってきた、包装のビニールが付いたままの大きな濃紺の旅行鞄。隣に普通の鞄、前に布で口を覆った瓶。
+  写る人: なし
+  画角: 立った人の目の高さ、2mほど
+  注意: 値札には触れない。瓶は漬物の瓶（布で口を覆う）。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view at a standing person's eye level of a living room floor, from about two metres away. In the center of the frame, a huge navy blue hard-shell suitcase stands upright, still wrapped in clear plastic packaging that catches the light. Beside it stands an ordinary medium-sized maroon suitcase, which looks small next to it. On the floor in front of the big suitcase sits a glass jar of mango pickle, its mouth covered with a red cloth tied with string. The modest Jaipur living room has a patterned rug, a low sofa with embroidered cushions and a window with sheer curtains. Orange evening sunlight streams in through the window and stretches long shadows across the floor.
+
+[SNS-P167] 屋上の日光浴
+  ファイル名: gt_sns_sushma_mango_jars
+  投稿: gt_past_sushma_mango（スシュマ・今年の夏）
+  場面: 家の屋上で、漬けたマンゴーの瓶十個を日に当てているところ。奥に桃色の旧市街の屋根と給水タンク。
+  写る人: なし
+  画角: 立った人が、瓶の列を斜めに見下ろす
+  注意: ラベルには触れない。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view from a standing person, looking diagonally down at jars on a flat rooftop. In the center of the frame, ten glass jars stand in three neat rows on the rooftop floor, each mouth covered with a thin white cloth tied with string, filled with yellow and red pieces of mango steeped in glistening oil and spices. Beyond the low parapet spread the pink rooftops of Jaipur's old city, with round black water tanks and a distant temple spire. Strong summer midday sun makes the glass jars sparkle with bright glints.
+
+[SNS-P168] マンゴーの盥
+  ファイル名: gt_sns_sushma_mango_basin
+  投稿: gt_past_sushma_mango（スシュマ・今年の夏）
+  場面: 瓶に詰める前、ステンレスの盥の切った青いマンゴーに香辛料をまぶしている途中。ふちに金の腕輪の手。
+  写る人: スシュマ（gt_sushma）の手だけ（右の端から）
+  服: いつもの服（オレンジのサリーの端と金の腕輪）
+  画角: 真上に近い角度から見下ろす
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view from almost directly above, looking down into a large stainless steel basin on a sunny rooftop. In the center of the frame, the basin is full of chopped raw green mango pieces sprinkled with red chilli powder, bright yellow turmeric and small black mustard seeds, half mixed. From the right edge of the frame, one hand with gold bangles rests on the rim of the basin, the edge of a bright orange saree with gold paisley print at the wrist. Beside the basin stand a glass bottle of golden mustard oil and a big steel spoon. The basin sits on a woven mat on the rooftop floor. Bright midday sunlight makes the steel shine.
+
+[SNS-P169] ★瓶より小さかった頃
+  ファイル名: gt_sns_sushma_old_album
+  投稿: gt_past_sushma_album（スシュマ・三年前）
+  場面: 古いアルバムの一枚を撮り直したもの。四歳くらいのヴィシャールが、背丈ほどの漬物壺のふたに手をかけて得意そうに笑う。
+  写る人: 紙焼きの中の、四歳のヴィシャール（gt_vishal）（真ん中）
+  服: 昔の写真のふだん着（白いTシャツと紺の半ズボン）
+  画角: アルバムを真上から
+  注意: 昔の写真で年が違うので、en の年を四歳に替え、子どもに合わない無精ひげの句を外し、服を替えた（体つき・髪は残した）。得意な顔が決め手なので grin を書いた。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. Framed like a casual everyday snapshot. A view from directly above of an open photo album lying on a table. In the center of the frame, a slightly faded old print photograph is mounted on the album page under a clear plastic film that catches a glint of lamplight. In the old photograph, in a kitchen, the boy stands beside a glazed ceramic pickle jar as tall as himself, one hand resting on its lid, chin raised, chest puffed out, grinning proudly with his eyes crinkled. The boy is a slim Indian boy about four years old with short, messy black hair, wearing a small white t-shirt and navy blue shorts. The kitchen in the old photograph has steel pots on a shelf and a pale green painted wall. The dark brown edges of the album page show around the print. Warm indoor lamplight falls on the album, and the old print has the slightly reddish, faded colors of a photograph from twenty years ago.
+
+[SNS-P170] 最後の章
+  ファイル名: gt_sns_divya_last_chapter
+  投稿: gt_past_divya_thesis（ディヴィヤ・先月）
+  場面: ベンガルールの研究所で博士論文を書くディヴィヤの夜の机。光るノートパソコン、空のカップ三つと湯気の立つ四つ目。
+  写る人: なし
+  画角: 椅子に座った人の目の高さ
+  注意: 画面は `glowing screen` とだけ。紙は棒グラフと星の点の絵だけを書いた。
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. A view at a seated person's eye level of a cluttered desk at night in a research institute in Bengaluru. In the center of the frame, an open laptop with a glowing screen sits among three drained coffee cups and a fourth cup with steam curling up from it. Beside the laptop lie a stack of papers covered in hand-drawn bar graphs and scattered star dots, and a wristwatch with a black band. Behind the desk, a tall window shows the dark night sky and distant city lights. A desk lamp casts a warm pool of light, mixed with the blue-white glow of the laptop screen.
+
+[SNS-P171] 観測所の夜
+  ファイル名: gt_sns_divya_dome_night
+  投稿: gt_past_divya_observatory（ディヴィヤ・去年の冬）
+  場面: 山の上の観測所で夜番をしていたとき。雪と岩の斜面の白い円屋根、隙間からのぞく望遠鏡、天の川。
+  写る人: なし
+  画角: 外に立った人の目の高さから、少し見上げる
+  注意: 観測所は実在の名前を書かず「ヒマラヤの山の上」とした。
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. A view from a standing person's eye level outside, looking slightly up at a mountaintop observatory high in the Himalayas on a winter night. In the center of the frame, a white round-domed observatory stands on a rocky slope patched with snow, and a narrow slit in the dome is open, revealing the dark shape of a telescope inside. Above it, the Milky Way arcs across a sky packed with countless stars. Rugged rocks and snowfields fill the foreground. Starlight glows faintly on the white dome and the snow, with a small red light glowing beside the entrance door.
+
+[SNS-P172] かじかむ指
+  ファイル名: gt_sns_divya_cold_console
+  投稿: gt_past_divya_observatory（ディヴィヤ・去年の冬）
+  場面: 同じ夜、観測所の中の机。手袋をはずした手が湯気の立つ魔法瓶のコップを包む。赤い作業灯だけの暗い部屋。
+  写る人: ディヴィヤ（gt_divya）の手だけ（真ん中）
+  服: 冬の服（紺の厚いセーターの袖口）と、いつもの黒いバンドの腕時計
+  画角: 座った本人の目で、手もとを見下ろす
+  注意: 画面は「暗い画面」とだけ書き、キーボードは出さない。
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. A first-person view of a seated person looking down at a desk inside an observatory control room on a winter night. In the center of the frame, a bare hand wearing a black band watch wraps around a steaming thermos cup, the cuff of a thick navy sweater at the wrist. Beside it on the desk lies one thick knitted woollen glove. Along the back of the desk stand a row of dark computer monitors and tangled cables. The dim room is lit by a single red work lamp, and the rising steam glows red in its light.
+
+[SNS-P173] 「で、何時に？」
+  ファイル名: gt_sns_divya_mother_almanac
+  投稿: gt_past_divya_mother（ディヴィヤ・三年前）
+  場面: ジャイプールの実家で研究の話をしたとき、母が黙って暦の冊子を開いた。光るノートパソコンの横に、母の手と小さな暦。
+  写る人: ディヴィヤの母（00_characters.txt にいない人）の手だけ（右の端から）
+  服: 母は金の腕輪
+  画角: 食卓に座った人の目の高さ
+  注意: 冊子は中の面を向こうへ向けて開いた形にし、表紙・紙面には触れない。
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. A view at a seated person's eye level across a dining table in a Jaipur family home in the early evening. In the center of the frame, an older woman's hand with a gold bangle reaches in from the right edge and holds open a small thin almanac booklet, its pages turned toward her and away from the camera, right beside an open laptop whose screen glows bright. Two cups of chai sit on the table between them, steam rising. A steel water jug and a cloth table mat lie on the wooden table. Warm light from the kitchen doorway falls across the table.
+
+[SNS-P174] 門の問題の会議
+  ファイル名: gt_sns_pooja_question_meeting
+  投稿: gt_past_pooja_questions（プージャー・先週）
+  場面: 結婚式の門で花婿側に出す問題を、いとこたちが屋上で考えている。輪の真ん中の敷物と、まわりの四人の膝と手。
+  写る人: いとこたち四人の膝と手だけ（まわりの端から）
+  服: 色とりどりのふだん着と、ガラスの腕輪
+  画角: 立った人が、輪の真ん中を見下ろす
+  注意: ノートは伏せた形（`lying face down`）にした。顔が枠の外なので en は使わない。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view from a standing person, looking steeply down at the middle of a circle of cousins sitting on a rooftop. In the center of the frame, a woven rug holds a notebook lying face down, a pen, a roll of red satin ribbon, a large pair of scissors and a steel plate of sweets. Around the rug, the knees and hands of four cousins reach in from the edges of the frame, their knees in bright yellow, green and pink clothes and their wrists stacked with colorful glass bangles, and one of them raises an index finger as she makes a point. At the top of the frame, the pink rooftops of Jaipur's old city. Orange evening sunlight washes over the rooftop.
+
+[SNS-P175] 縁談の箱
+  ファイル名: gt_sns_pooja_engagement_box
+  投稿: gt_past_pooja_engagement（プージャー・半年前）
+  場面: いとこの縁談が決まった日、家に届いたお祝いの菓子の箱。黄色と橙色のラドゥー、マリーゴールドの花びら、赤い糸の椰子の実。
+  写る人: なし
+  画角: 立った人が、机を斜めに見下ろす
+  注意: 箱は模様と色だけ（赤と金の模様）。
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. A view from a standing person, looking diagonally down at a low table in a family living room at night. In the center of the frame, a large sweet box with a red and gold patterned lid propped open is packed with neat rows of round laddoos in yellow and orange. Around the box lie scattered marigold petals and a small coconut wrapped with red thread. The low wooden table stands on a patterned rug, and strings of marigolds hang along the wall behind for the celebration. Warm lamplight in the living room glows on the sweets.
+
+[SNS-P176] ナーニーの一つ
+  ファイル名: gt_sns_pooja_engagement_sweet
+  投稿: gt_past_pooja_engagement（プージャー・半年前）
+  場面: 同じ夜、ナーニーがプージャーの手にラドゥーを一つ載せたところ。右から年寄りの手、左から若い手。
+  写る人: 花嫁の祖母（gt_jaipur_bride_grandmother）の手（右から）、プージャー（gt_pooja）の手（左から）
+  服: いつもの服（祖母は深紅のサリーの金の縁と細い金の腕輪、プージャーは色とりどりのガラスの腕輪）
+  画角: 二つの手の高さ、30cmほど
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. A view at the height of two hands, from about thirty centimetres away. In the center of the frame, from the right, an old wrinkled hand with knotted knuckles, thin gold bangles and the gold border of a deep red saree at the wrist offers a single round yellow laddoo, and from the left, a young hand stacked with multicolored glass bangles reaches up with an open palm to receive it. Behind the hands, the family living room is a soft blur of warm golden lamps and strings of marigolds. Warm, cozy lamplight at night glows on both hands.
+
+[SNS-P177] ★マイクの要らない人
+  ファイル名: gt_sns_pooja_debate_stage
+  投稿: gt_past_pooja_debate（プージャー・二年前）
+  場面: 大学の討論大会で、マイクから離れ、身を乗り出して話すプージャーを客席から撮った一枚。
+  写る人: プージャー（gt_pooja）（真ん中、全身）。手前に客の頭の後ろが数人
+  服: ふだん着（黄色い木綿のクルタ、白いチュリダール、深緑のドゥパッタ）
+  画角: 客席の中ほどから、壇上を少し見上げる。全身
+  注意: 依頼書で髪に花を編み込まないので、en の髪の花の句（woven with orange marigolds and white jasmine）を外した。服は `wearing` から後ろだけ替え、腕輪・足首飾り・靴は残した。横断幕は書かない。話す顔と体が決め手なので★。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, highly detailed background. Framed like a casual everyday snapshot. A full figure on the stage of a college auditorium, head to toe, seen from the middle of the audience, looking slightly up. In the center of the frame, the student stands at the front edge of the stage, leaning forward with one arm thrust out toward the audience and palm open, eyebrows raised, eyes bright and intent, mouth open mid-sentence. A few steps behind her on the left, a wooden lectern with a microphone stands by itself. Along the bottom of the frame, the backs of a few audience members' heads. The student is a slim Indian young woman around twenty with a long single black braid over her shoulder, a small red bindi, sharp eyebrows and small gold hoop earrings, wearing an everyday yellow cotton kurta, white churidar trousers and a dark green dupatta over her shoulders, stacks of multicolored glass bangles, gold anklets and gold juttis. The auditorium has a wooden stage, a dark red curtain behind and rows of seats. Bright white hall lights, with a spotlight on the stage.
+
+[SNS-P178] 扇風機の箱
+  ファイル名: gt_sns_farhana_fan_box
+  投稿: gt_past_farhana_fan（ファルハーナ・先週）
+  場面: 自分の店を持つのが夢のファルハーナが、店に置く扇風機を先に買った日。遊歩道の低い椅子の上の箱入りの扇風機。奥に湖とジャル・マハル。
+  写る人: なし
+  画角: 椅子のそばにしゃがんだ人の目の高さ
+  注意: 箱は `brown cardboard box` とだけ書き、ふたを開けて中の扇風機の白い枠を見せた。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view at a crouching person's eye level beside a low stool on the lakeside promenade. In the center of the frame, a new table fan sits on the low wooden stool, still packed in a brown cardboard box with its top flaps folded open to show the white fan guard inside. Beside it, a small tin holds several slim henna cones wrapped in clear plastic. Behind, across the calm water, the Jal Mahal, an ochre sandstone palace with small domed pavilions, seems to float in the middle of Man Sagar Lake in Jaipur, with green Aravalli hills behind. Orange evening light reflects on the lake surface and glows on the box.
+
+[SNS-P179] 花嫁の手
+  ファイル名: gt_sns_farhana_bride_hands
+  投稿: gt_past_farhana_brides（ファルハーナ・去年の冬）
+  場面: 結婚式の季節に、ファルハーナが一日に描いた三人の花嫁のうちの一人の手。手首から指先まで模様で埋めつくす。
+  写る人: 花嫁（00_characters.txt にいない人）の両手だけ（真ん中）
+  画角: 真上から見下ろす
+  注意: 模様は花・蔓・孔雀の羽とだけ書き、字には触れない。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view from directly above of a bride's two hands resting palms up side by side on red embroidered cloth. In the center of the frame, the hands are covered from wrist to fingertips in intricate dark-brown henna paste patterns of petals, curling vines and peacock feathers, the paste still glossy. Around them on the red cloth sit an open box of red bangles and a scattering of orange marigold flowers. The red cloth is embroidered with gold thread and tiny mirrors. Soft daylight from a window falls gently across the hands.
+
+[SNS-P180] 限界の手首
+  ファイル名: gt_sns_farhana_tired_wrist
+  投稿: gt_past_farhana_brides（ファルハーナ・去年の冬）
+  場面: 三人目を描き終えた夜、使い終えた筒を三本握ったまま膝の上でだらりと下がる、自分の手。
+  写る人: ファルハーナ（gt_farhana）の手と膝だけ（真ん中）
+  服: いつもの服（深緑のクルタの袖口、白いサルワール、細い金の腕輪）
+  画角: 座った本人の目で、自分の手を見下ろす
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. A first-person view of a seated person looking down at her own lap at night. In the center of the frame, a slender hand with henna-stained fingertips hangs limp over her knee, still loosely gripping three used henna cones squeezed flat. A thin gold bangle circles the wrist, and the gold-embroidered cuff of a dark green kurta shows at the forearm. White salwar trousers cover the lap, beside a patterned floor cushion and a low wooden table. The yellow light of a room lamp falls warmly on the tired hand.
+
+[SNS-P181] 初日の、自分の手
+  ファイル名: gt_sns_farhana_own_hand
+  投稿: gt_past_farhana_first_day（ファルハーナ・三年前）
+  場面: 遊歩道で店を始めた最初の日、客が来ないので自分の左手に描いた模様。奥に客の座らない低い椅子二つと、湖と宮殿。
+  写る人: ファルハーナ（gt_farhana）の左手だけ（真ん中）
+  服: いつもの服（深緑のクルタの金の刺繍の袖口、細い金の腕輪）
+  画角: 座った本人が、手を前に出して撮る
+  注意: 「空いた椅子」は否定の語を避けて `wait side by side` と書いた。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A first-person view of a seated person holding her left hand out in front of her on the lakeside promenade. In the center of the frame, the back of her left hand is covered in a freshly piped henna design of petals and paisleys, the paste still dark brown and raised, with a thin gold bangle on the wrist and the gold-embroidered cuff of a dark green kurta. Beyond the hand, two low wooden stools wait side by side on the promenade, and the Jal Mahal, an ochre sandstone palace with small domed pavilions, seems to float in the middle of Man Sagar Lake in Jaipur. Evening light bounces off the lake surface and glows warmly on the hand.
+
+[SNS-P182] 最初に買った秤
+  ファイル名: gt_sns_vishal_scale_box
+  投稿: gt_past_vishal_scale（ヴィシャール・三か月前）
+  場面: ドイツの会社の内定が出た日、ヴィシャールが最初に買った荷物用の吊りばかり。ベッドの上に、閉じたパソコンと腕時計と並ぶ。
+  写る人: なし
+  画角: 真上に近い角度から見下ろす
+  注意: 目盛り盤の数字は、包装に映る灯りの照り返しで隠れる形にした。包装の字には触れない。
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. A view from almost directly above of things laid out on a bed at night. In the center of the frame, a handheld luggage scale with a hook and a round dial lies sealed in clear plastic blister packaging, with a bright glare of lamplight on the plastic falling across its dial. Beside it lie a closed silver laptop and a wristwatch with a black leather strap. The bed has a rumpled grey cotton sheet, with the corner of a pillow at the top edge. Warm light from a bedroom lamp casts soft shadows.
+
+[SNS-P183] 屋上の寝床
+  ファイル名: gt_sns_vishal_roof_cot
+  投稿: gt_past_vishal_roof（ヴィシャール・去年の夏）
+  場面: 暑すぎる夜、屋上に出した縄のベッド。そばに母の漬物の瓶が並び、二つが倒れている。
+  写る人: なし
+  画角: 立った人の目の高さ
+  注意: 倒れた二つの瓶が見どころ（投稿の「もう二つ蹴った」）。
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. A view at a standing person's eye level on a flat rooftop in Jaipur's old city on a hot summer night. A charpai, a wooden-framed bed woven with rope, stands on the rooftop with a crumpled white sheet and a pillow on it. In the center of the frame, on the floor beside the bed, a line of glass jars with their mouths covered with cloth stands in a row, and two of them have been knocked over onto their sides. A pedestal fan beside the bed is plugged into an extension cord trailing across the floor. A low parapet wall and the dark rooftops of neighbouring houses surround the roof. Light from the windows of the floor below and distant streetlights glows faintly in the warm night.
+
+[SNS-P184] 屋上の星
+  ファイル名: gt_sns_vishal_roof_stars
+  投稿: gt_past_vishal_roof（ヴィシャール・去年の夏）
+  場面: 同じ夜、ベッドに寝転んで見上げた空。ほとんどが星空で、下の端に屋根と給水タンクと電線の影。
+  写る人: なし
+  画角: 寝転んだ人が、真上より少し手前を見上げる
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. A view from a person lying on their back on a rooftop bed, looking up at the night sky just short of straight overhead. The deep blue-black sky fills most of the frame, densely scattered with bright stars, with a faint band of the Milky Way across the center of the frame. Along the bottom edge run the black silhouettes of old city rooftops, a round water tank and a single electric wire crossing the sky. A few stars twinkle in soft blue and white. Warm summer air late at night, lit by soft starlight.
+
+[SNS-P185] 今朝の影
+  ファイル名: gt_sns_shastri_morning_shadow
+  投稿: gt_past_shastri_shadow（シャーストリー・先週）
+  場面: シャーストリーが毎朝ジャンタル・マンタルで影を眺める日課。巨大な日時計の斜面にまっすぐ落ちる朝の影。手前の石段に杖と写本と鳩二羽。
+  写る人: なし
+  画角: 石段に座った人の目の高さ
+  注意: 案内板と目盛りには触れない。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view at the eye level of a person sitting on a stone step at Jantar Mantar in Jaipur, early in the morning. In the center of the frame rises the Samrat Yantra, the giant sundial, a towering ochre triangular gnomon with a long staircase running up its sloping edge, and a long, perfectly straight morning shadow falls across its huge curved stone quadrant. On the stone step in the foreground lie a knotted wooden walking staff and a bundle of worn brown manuscripts tied with cloth, and two grey pigeons stand nearby on the step. Low early-morning sun stretches long shadows across the stone.
+
+[SNS-P186] 二つの携帯
+  ファイル名: gt_sns_shastri_two_phones
+  投稿: gt_past_shastri_phone（シャーストリー・去年）
+  場面: 孫に新しい携帯をもらった日、写本の束の上に古いボタンの携帯と新しい携帯を並べた一枚。
+  写る人: なし
+  画角: 真上から見下ろす
+  注意: 画面は `glowing screen` とだけ。古い携帯のボタンは `rubber keys worn smooth` と書いた。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view from directly above of a bundle of worn brown manuscripts on a floor mat at home. In the center of the frame, an old small grey push-button phone with its rubber keys worn smooth and a new slim smartphone with a glowing screen lie side by side on top of the manuscripts. Beside them lies the frayed edge of a beige shawl. The manuscripts are bound with faded red cloth and string, their pages browned and frayed at the edges. Soft daylight from a window in the house falls across the phones.
+
+[SNS-P187] 携帯の授業
+  ファイル名: gt_sns_shastri_phone_lesson
+  投稿: gt_past_shastri_phone（シャーストリー・去年）
+  場面: 同じ日、孫が画面を指さして使い方を教えているところ。年寄りの手の携帯と、横から指さす子どもの指。
+  写る人: シャーストリー（gt_shastri）の手と前腕だけ（真ん中）、孫の指だけ（右の端から）
+  服: いつもの服（白い半袖のクルタ）
+  画角: 手もとのすぐ近く、40cmほど
+  注意: 顔が枠の外になるよう、前腕は下の端から入る形にした。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view from just beside the hands, about forty centimetres away. In the center of the frame, an elderly man's deeply wrinkled hands hold a new smartphone with a glowing screen, his thin bare forearms rising from the bottom edge of the frame, where the white cotton of his short-sleeved kurta just shows. From the right edge of the frame, a child's small index finger reaches in and points at the screen. Behind the hands, a softly blurred home interior with a whitewashed wall and a wooden shelf. Soft daylight from a window falls across the hands.
+
+[SNS-P188] 新しい地図三枚
+  ファイル名: gt_sns_raju_new_maps
+  投稿: gt_past_raju_maps（ラージュー・先週）
+  場面: ラージューが新しく描いた宝の地図三枚を、ジャイガル城の城壁のふちに並べた一枚。最後の印は小石で隠す。
+  写る人: なし
+  画角: しゃがんだ人が見下ろす
+  注意: 地図は鉛筆の道・大砲・池の絵だけを書き、字には触れない。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view from a crouching person, looking down at the stone ledge of a rampart at Jaigarh Fort in Jaipur. In the center of the frame, three torn sheets of lined notebook paper lie side by side on the weathered stone, each drawn in pencil with winding paths, a little cannon and a square pond, and on each sheet a small pebble sits on the final spot of the route. A yellow pencil and a red pen lie beside the sheets. Beyond the ledge, the fort's sandstone walls snake along the ridge of the rugged Aravalli hills. Dry, bright midday sunlight with crisp shadows.
+
+[SNS-P189] 赤いバツ印
+  ファイル名: gt_sns_raju_red_cross
+  投稿: gt_past_raju_maps（ラージュー・先週）
+  場面: 同じ日、地図の一枚の赤いバツ印に、ぎりぎりまで寄った一枚。まわりはぼやけて、どこの印か分からない。
+  写る人: なし
+  画角: 紙のすぐ近く、数cm
+  注意: `close-up` の語を使わず、`from just a few centimetres away` と書いた。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view of a sheet of lined notebook paper from just a few centimetres away. In the center of the frame, a bold red X drawn in thick red pen fills the view, sharp and vivid. Around it, faint pencil lines blur softly out of focus, so the place it marks stays a mystery. The paper is creased and slightly crumpled, with grey smudges of grubby fingerprints near the X, and pale blue ruled lines run across the sheet. The sheet rests on warm, sandy stone. Bright daylight falls across the paper and catches its creases.
+
+[SNS-P190] 初めて売れた日
+  ファイル名: gt_sns_raju_first_sale
+  投稿: gt_past_raju_first_sale（ラージュー・去年）
+  場面: ラージューの地図が初めて売れた日、その場所のジャイヴァナ砲を撮った一枚。手前の柵に小さな手。
+  写る人: ラージュー（gt_raju）の手と袖だけ（下の端から）
+  服: いつもの服（大きめの深緑のTシャツの袖）
+  画角: 子どもの目の高さ（1.2mほど）から、大砲を少し見上げる
+  注意: 案内板には触れない。大砲の形はアルバムの文（J の Jaivana）と同じにした。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view at a child's eye level, about 1.2 metres high, looking slightly up at a giant cannon at Jaigarh Fort in Jaipur. In the center of the frame stands the Jaivana cannon, an enormous long dark metal barrel on a carriage with two giant spoked wheels, under a simple open-sided shelter roof. In the foreground, a small arm in the sleeve of a baggy dark green T-shirt reaches in from the bottom edge of the frame, its hand gripping the iron railing in front of the cannon. Afternoon light leaves cool shade under the roof and bright sunlight on the sandstone ground beyond.
+
+[SNS-P191] 新しい炉
+  ファイル名: gt_sns_nasreen_new_furnace
+  投稿: gt_past_nasreen_furnace（ナスリーン・先月）
+  場面: ナスリーンの夫の作業場で、新しくした土の炉。中で炭が赤く燃え、まわりに色とりどりのラックの塊とこて。
+  写る人: なし
+  画角: 作業場の入口に立った人が、炉を見下ろす
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. A view from a person standing in the doorway, looking down at a small clay furnace inside a bangle maker's workshop in an artisans' lane of Jaipur's old city. In the center of the frame, the small furnace of packed mud glows with red-hot charcoal inside. Around it on the floor lie lumps of red, green and yellow lac sticks, a metal spatula and tapered wooden rods for shaping bangles. An old metal fan stands against the dark wall. The workshop is dim and cramped, with soot-darkened walls and shelves. The furnace's strong red glow lights the room, with a little daylight from the doorway.
+
+[SNS-P192] 夫の手
+  ファイル名: gt_sns_nasreen_lac_hands
+  投稿: gt_past_nasreen_furnace（ナスリーン・先月）
+  場面: 同じ日、夫が温めたラックを木の棒に巻いて腕輪の形に伸ばしているところ。手の甲に汗。
+  写る人: ナスリーンの夫（00_characters.txt にいない人）の両手だけ（真ん中）
+  画角: 手のすぐ近く、40cmほど
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. A view of two hands at a furnace in a dim bangle workshop, from about forty centimetres away. In the center of the frame, a man's two thick-fingered hands wind a softened stick of red lac around a tapered wooden rod, stretching it into a bangle, with beads of sweat shining on the backs of his hands. On the floor below lie several finished red bangles. The small clay furnace glows beside the hands. The red glow of the furnace lights one side of the hands, and white daylight from the doorway lights the other.
+
+[SNS-P193] 十本の欠片
+  ファイル名: gt_sns_nasreen_broken_bangles
+  投稿: gt_past_nasreen_broken（ナスリーン・去年）
+  場面: 義理の弟が店へ運ぶ途中で落とし、十本割れた腕輪。浅い箱いっぱいの欠片と、割れずに残った束を持つ手。
+  写る人: ナスリーン（gt_nasreen）の手だけ（箱の横）
+  服: いつもの服（濃い紫のクルタの袖口、手首に赤・緑・金のガラスの腕輪）
+  画角: 立った人が箱を見下ろす
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. A view from a standing person, looking down at a shallow cardboard box on a shop counter in the evening. In the center of the frame, the box is full of broken pieces of lac bangles in red, green and pink, some studded with tiny glass beads. Beside the box, a plump hand holds up a bundle of unbroken bangles, the wrist stacked with red, green and gold glass bangles and the cuff of a deep purple kurta with gold paisley print at the wrist. Behind the counter, the small bangle shop in Johari Bazaar is lined with shelves of colorful lac bangles. The warm light of a bare bulb hangs over the counter.
+
+[SNS-P194] 遠足の前の晩
+  ファイル名: gt_sns_kavya_trip_bag
+  投稿: gt_past_kavya_trip（カヴィヤ・先週。ママの携帯で）
+  場面: 八歳のカヴィヤが、遠足の前の晩に支度をベッドにそろえて撮った一枚。端にぬいぐるみが見張りのように座る。少し傾く。
+  写る人: なし
+  画角: 子どもが立って見下ろす高さ。少し傾く
+  注意: ぬいぐるみは小さな象にした。
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot, tilted slightly to the right. A view from a child's standing height, looking down at things laid out on a bed at night. In the center of the frame, a folded school uniform of a light blue short-sleeved collared blouse and a navy pinafore dress, a pair of white socks, a small pink backpack, a water bottle and a steel lunch box are lined up neatly on a flowered cotton bedspread. At the end of the row, a small grey stuffed elephant toy sits upright like a guard. A pillow lies at the head of the bed. Warm light from the bedroom lamp falls over the bed.
+
+[SNS-P195] 自転車
+  ファイル名: gt_sns_kavya_bicycle
+  投稿: gt_past_kavya_bicycle（カヴィヤ・去年。ママの携帯で）
+  場面: 補助輪を外した日、家の前の壁に立てかけた小さな桃色の自転車。そばに外した補助輪が二つ。
+  写る人: なし
+  画角: 子どもの目の高さ（1mほど）
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view at a child's eye level, about one metre high, of the front of a house in a quiet Jaipur lane. In the center of the frame, a small pink bicycle leans against the pale pink plastered wall of the house. On the ground beside it lie two small training wheels that have just been taken off. A blue wooden door and a potted plant stand beside the wall, and the lane is paved with worn stone. Soft evening sunlight falls on the bicycle.
+
+[SNS-P196] ★三回ころんだ膝
+  ファイル名: gt_sns_kavya_bike_knee
+  投稿: gt_past_kavya_bicycle（カヴィヤ・去年。ママの携帯で）
+  場面: 同じ日、ママが撮った、自転車の横で得意そうなカヴィヤ。両膝に絆創膏が三枚。にっと笑う。
+  写る人: カヴィヤ（gt_kavya）（真ん中、全身）
+  服: いつもの服（学校の帰りの制服）
+  画角: 大人がしゃがんだ高さ、2mほど。全身
+  注意: 笑顔が決め手なので grin を書いた。絆創膏の数は「左に二つ・右に一つ」で1度だけ書いた。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A full figure of a girl, head to toe, seen from a crouching adult's eye level about two metres away, in front of a house in a quiet Jaipur lane. In the center of the frame, the girl stands beside a small pink bicycle holding its handlebars with both hands, chin raised and chest puffed out, grinning wide with her teeth showing, proud of herself, with adhesive bandages stuck on her knees, two on the left knee and one on the right. The girl is an 8-year-old Indian girl with black hair parted in the middle and worn in two long braids, a tiny red bindi and large dark eyes, wearing a school uniform of a light blue short-sleeved collared blouse under a navy blue pinafore dress with a front pocket, white socks and black Mary Jane shoes. Behind her, the pale pink plastered wall of the house and a blue wooden door. Soft evening sunlight.
+
+[SNS-P197] 帳場の一ルピー玉
+  ファイル名: gt_sns_jaipur_front_rupee_bowl
+  投稿: gt_past_front_rupees（フロントの女性・先週）
+  場面: 結婚式に呼ばれたお客さんのために、帳場の一ルピー玉の器を補充した。真鍮の器、封筒の束、ペン、呼び鈴。
+  写る人: なし
+  画角: 帳場に立った人が見下ろす
+  注意: 封筒は `crisp white envelopes` とだけ書いた。硬貨は立った人の高さから見て、寄りすぎない。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view from a person standing behind a wooden reception counter, looking down at its top in the morning. In the center of the frame, a small round brass bowl is heaped with shiny silver one-rupee coins. Beside it lie a neat stack of crisp white envelopes, a pen and a round silver call bell. Behind the counter rises the pink plastered wall of a Jaipur guesthouse, with a carved wooden door frame. Morning sunlight from the front entrance falls across the counter and glints on the coins and the brass.
+
+[SNS-P198] 屋上の山羊
+  ファイル名: gt_sns_jaipur_front_roof_goat
+  投稿: gt_past_front_goat（フロントの女性・去年）
+  場面: 宿の屋上に山羊が上がってきた日。干した白いシーツの向こうで、まだらの山羊が給水タンクの上に立つ。
+  写る人: なし
+  画角: 屋上の階段口に立った人の目の高さ
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view at a standing person's eye level from the stairway door onto the flat rooftop of a guesthouse in Jaipur's old city. In the foreground, rows of white bedsheets hang drying on lines. In the center of the frame, beyond the sheets, a brown and white patched goat stands on top of a round water tank, looking around. Beyond, the pink rooftops of the old city stretch away under a clear blue sky. Bright midday sunlight makes the sheets glow white.
+
+[SNS-P199] 目が合った山羊
+  ファイル名: gt_sns_jaipur_front_goat_stare
+  投稿: gt_past_front_goat（フロントの女性・去年）
+  場面: 同じ山羊が、シーツを一枚くわえて、横長の瞳孔でこちらをじっと見る。
+  写る人: なし（山羊が一頭）
+  画角: 山羊と同じ高さ、1mほど
+  注意: `close-up` の語を使わず、`about one metre away` と顔が大きく写ることで書いた。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view at the goat's own height, about one metre away, on a sunny rooftop. In the center of the frame, a brown and white patched goat's face fills much of the view, the corner of a white bedsheet clamped in its mouth and drooping down, its horizontal slit pupils staring straight at the camera, ears sticking out sideways and a tuft of beard on its chin. Behind the goat, a soft blur of blue sky and pink old city rooftops of Jaipur. Bright midday sunlight.
+
+[SNS-P200] 観光バス三台
+  ファイル名: gt_sns_amber_shop_buses
+  投稿: gt_past_shopkeeper_buses（土産物屋の店主・先週）
+  場面: アンベール城の門の脇の土産物屋の、観光バスが三台来た日の店先。品物がぎっしり、観光客の背中が十人ほど。
+  写る人: 観光客が十人ほど（背中。真ん中）
+  画角: 店の中から、店先越しに外を見る
+  注意: 店主は書かない。客は背中だけ（`with their backs to the camera`）。バスは白とだけ書き、字には触れない。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view from inside a dim souvenir shop by the gate of Amber Fort, looking out over the crowded shopfront to the bright street. Bundles of colorful string puppets hang along the shopfront, with carved wooden elephants, block-printed cloth and rolled paper scrolls packed tightly on the counters. In the center of the frame, about ten tourists pass by the shopfront with their backs to the camera, some picking up items to look at. Beyond them, the road climbs toward the honey-colored ramparts of Amber Fort on the hill, where three large white tour buses are parked. Bright midday sun fills the street outside, with the inside of the shop in soft shadow.
+
+[SNS-P201] 象の行列
+  ファイル名: gt_sns_amber_shop_elephants
+  投稿: gt_past_shopkeeper_elephants（土産物屋の店主・去年）
+  場面: 店主が店の象の置物を大きさの順に並べ直した日。棚三段に、鼻を同じ向きにした象が何十頭も。
+  写る人: なし
+  画角: 棚の正面、立った人の目の高さ
+  注意: 値札には触れない。
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. A straight-on view at a standing person's eye level of the shelves of a souvenir shop at Amber Fort in the evening. In the center of the frame, across three shelves, dozens of elephant figurines in carved wood, polished brass and brightly painted wood stand in a long procession from largest to smallest, all their trunks pointing the same way. A thick gold chain necklace hangs from the end of one shelf. The dark wooden shelves stand against a wall hung with colorful cloth. Warm yellow shop lights glow on the brass and painted figures.
+
+[SNS-P202] 鼻の折れた一頭
+  ファイル名: gt_sns_amber_shop_broken_trunk
+  投稿: gt_past_shopkeeper_elephants（土産物屋の店主・去年）
+  場面: 並べ直しの途中で、一頭だけ鼻が折れた。太い指の手のひらに、鼻の先が折れた色塗りの象。
+  写る人: 店主（gt_jaipur_amber_shopkeeper）の手だけ（真ん中）
+  服: いつもの服（赤紫の絹のシャツの袖まくりと、金の腕時計）
+  画角: 手のひらのすぐ近く、30cmほど
+  prompt: Detailed modern anime illustration with rich soft shading, highly detailed background. Framed like a casual everyday snapshot. A view of an open palm from about thirty centimetres away inside a souvenir shop. In the center of the frame, a thick-fingered palm holds a small painted wooden elephant in red, green and gold, the tip of its trunk snapped off and lying beside it on the palm. A gold wristwatch circles the wrist, under the rolled cuff of a shiny plum-purple silk shirt with a gold floral damask pattern. Behind the hand, shelves of elephant figurines blur softly. Warm yellow shop lights.
+
+[SNS-P203] ★窓からのガンガウル
+  ファイル名: gt_sns_bride_nani_gangaur
+  投稿: gt_past_bride_grandmother_gangaur（花嫁の祖母・今年の春）
+  場面: 花嫁の祖母が毎年ガンガウルの行列を見てきた二階の窓から、今年も撮った一枚。サリーの女性たちの行列、真鍮の壺、花の輿、先頭の楽隊。
+  写る人: 行列の女性たちと楽隊（群衆。上から見下ろすので顔は小さい）
+  服: 色鮮やかなサリー、楽隊は赤い制服
+  画角: 二階の窓から通りを見下ろす
+  注意: 顔の写る人が3人以上なので★。手前の左右の端に窓の石の格子がぼやけて入る。
+  prompt: Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view from a second-floor window, looking down at a street in Jaipur's old pink city during the Gangaur festival. In the center of the frame, a procession of women in brilliantly colored sarees of red, pink, yellow and green moves along the street, some balancing shining brass pots on their heads, around a palanquin decorated with flowers carrying the idol of the goddess Gauri. At the head of the procession, a band of musicians in red uniforms plays drums and brass horns. Across the street stands the lower part of a pink building with rows of small arched windows. Along the left and right edges of the foreground, the carved stone lattice of the window frame shows softly blurred. Warm orange spring evening light washes over the street.
+
+[SNS-P204] 格子の穴
+  ファイル名: gt_sns_bride_nani_lattice
+  投稿: gt_past_bride_grandmother_gangaur（花嫁の祖母・今年の春）
+  場面: 同じ日、窓の格子ごと撮ったいつもの見え方。小さな穴の向こうに行列のサリーの色が点のように散る。窓枠に金の腕輪の手。
+  写る人: 花嫁の祖母（gt_jaipur_bride_grandmother）の手だけ（下の真ん中）
+  服: いつもの服（深紅のサリーの金の縁と細い金の腕輪）
+  画角: 格子のすぐ内側
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view from just inside a carved stone window lattice. A fine stone jali lattice fills the whole frame with a dense pattern of small holes, and through each tiny hole the bright colors of sarees in the procession below scatter like dots of red, pink, yellow and green. At the bottom center of the frame, an old hand with thin gold bangles rests gently on the inner window sill, the gold border of a deep red saree at the wrist. Bright evening light outside shines through the holes, while the room inside is dim.
+
+[SNS-P205] 向かいの日傘
+  ファイル名: gt_sns_bride_nani_parasol
+  投稿: gt_past_bride_grandmother_parasol（花嫁の祖母・去年）
+  場面: 花嫁の祖母が二階の窓から毎朝見ている、向かいの歩道の古い日傘。今日も開いた。その下にガウラの小さな人影。
+  写る人: ガウラ（gt_gaura）の小さな人影（真ん中、日傘の陰）。通りのリキシャ
+  服: いつもの服（色あせた赤いサリー）
+  画角: 二階の窓から、斜めに見下ろす
+  注意: ガウラは遠くの小さな人影なので en は使わず、サリーの色だけを書いた。頭は日傘の縁に隠れる形にした。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view from a second-floor window, looking diagonally down across a street in Jaipur's old pink city in the morning. In the center of the frame, on the pavement at the foot of the pink building opposite, an old beige parasol tied to a wooden pole stands open, and beneath it sit small dots of color from vegetables on a spread cloth and a small figure in a faded red saree in the parasol's shade, her head hidden under its rim. In the street below the window, a cycle rickshaw, a wandering cow and a small car pass by. Slanting morning sunlight falls across the street.
+
+[SNS-P206] 朝の大鍋
+  ファイル名: gt_sns_jaigarh_chai_pot
+  投稿: gt_past_jaigarh_old_man_chai（ジャイガル城の茶屋の老人・先週。孫のラージューが撮って打った）
+  場面: ジャイガル城の門の外の茶屋で、老人がチャイを煮る煤けた大鍋。網杓子を持つ年寄りの手。
+  写る人: 茶屋の老人（gt_jaipur_jaigarh_old_man）の手だけ（上の端から）
+  服: いつもの服（生成りの木綿のクルタの袖まくり、手首の細い紐）
+  画角: 子どもの目の高さ（1.2mほど）
+  注意: 缶は「へこんだ鋼の缶」とだけ書き、ラベルには触れない。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view at a child's eye level, about 1.2 metres high, of a tea stall counter outside the gate of Jaigarh Fort in the morning. In the center of the frame, a big soot-blackened aluminium pot sits on a burner on an old wooden counter, milky chai frothing and steaming inside. Above the pot, an old wrinkled hand reaches in from the top edge of the frame holding a wooden-handled strainer ladle, the rolled sleeve of a beige handspun cotton kurta and a thin thread bracelet at the wrist. At the end of the counter stand two dented steel tins of ginger and sugar. Behind, the ochre stone wall of the fort gate. Morning sunlight shines through the rising steam.
+
+[SNS-P207] 九十八個のカップ
+  ファイル名: gt_sns_jaigarh_chai_cups
+  投稿: gt_past_jaigarh_old_man_chai（ジャイガル城の茶屋の老人・先週）
+  場面: 同じ日の夕方、その日に使った素焼きのカップを、孫が茶屋の裏の地面に十個ずつ並べて数えたところ。端に黄色い鉛筆。
+  写る人: なし
+  画角: 立った人が、列を斜めに見下ろす
+  注意: 数字は書かない（並びの数だけ）。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view from a standing person, looking diagonally down at the dusty ground behind a tea stall at Jaigarh Fort in the evening. In the center of the frame, small unglazed reddish clay kulhad cups stand in neat rows of ten across the ground, nearly a hundred cups in all. A yellow pencil lies at the end of the rows. Beyond, the massive ochre stone wall of the fort gate. Low evening sun casts a long shadow from each little cup.
+
+[SNS-P208] 逃げる孫
+  ファイル名: gt_sns_jaigarh_raju_runs
+  投稿: gt_past_jaigarh_old_man_story（ジャイガル城の茶屋の老人・去年）
+  場面: 老人が昔の話を始めたとたん、孫のラージューが地図を持って門の方へ走っていった。少しぶれた後ろ姿。
+  写る人: ラージュー（gt_raju）の後ろ姿（真ん中、遠く）
+  服: いつもの服（大きめの深緑のTシャツ、オリーブ色の半ズボン）
+  画角: 茶屋の台の前に座った人の目の高さ
+  注意: 後ろ姿なので en は使わず、髪と服の色と形を決め手の文に書いた。
+  prompt: Detailed modern anime illustration with rich soft shading, warm sunlight, highly detailed background. Framed like a casual everyday snapshot. A view at the eye level of a person sitting in front of a tea stall counter, looking along a stone path inside Jaigarh Fort toward a massive arched gate. In the center of the frame, a small boy runs away down the path toward the gate, seen from behind and blurred with motion, with messy curly black hair, a yellow pencil tucked behind his ear, a baggy smudged dark green T-shirt, olive-brown drawstring shorts and worn brown sandals, a sheet of lined notebook paper flapping in his hand. The worn stone paving of the path stays crisp and sharp. In the foreground, a wisp of steam drifts up from a chai pot. Ochre sandstone walls line the path. Bright midday sunlight.
