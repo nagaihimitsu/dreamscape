@@ -170,7 +170,7 @@ function removeLeastRecentlyUsed(directory: string, limit: number) {
  * line and each effect once, in the order first seen), otherwise the story is
  * validated and a successful result stored. Without a cache this is
  * validateStory itself. The callers' observers must not depend on how often a
- * line is seen: content:build's collect sets, journey:scenario's checks each line.
+ * line is seen: content:build's collect sets.
  */
 export function validateStoryCached(
   cache: StoryValidationCache | undefined,

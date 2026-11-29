@@ -375,7 +375,7 @@ describe("Ink validation cache", () => {
     const directory = temporaryDirectory();
     expect(openStoryValidationCache({ directory, env: { DREAMSCAPE_INK_CACHE: "off" } })).toBeUndefined();
     expect(readdirSync(directory)).toEqual([]);
-    // buildContent and journey:scenario take the default cache from the environment; an explicit one stays.
+    // buildContent takes the default cache from the environment; an explicit one stays.
     const explicit = openTestCache()!;
     vi.stubEnv("DREAMSCAPE_INK_CACHE", "off");
     try {

@@ -60,7 +60,7 @@ export function getJourneyAuthoringProfile(root: string, journeyId: string): Jou
   return profile;
 }
 
-/** The refusal of a journey ID the authoring tools do not know (journey:scaffold, journey:release, journey:scenario). */
+/** The refusal of a journey ID the authoring tools do not know (journey:scaffold, journey:release). */
 export function unknownAuthoringJourney(journeyId: string): string {
   return `旅行編「${journeyId}」は登録されていないか、制作ツールの設定（manifest.json の authoring）がありません。`;
 }

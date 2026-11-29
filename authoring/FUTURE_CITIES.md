@@ -6,7 +6,7 @@
 
 インド編の地点・交通・入場料・画像の制作調査には、[全調査統合版](journeys/golden_triangle/research/golden-triangle-all-research-20261103/README.md) と、そこに記載された出典の優先順位を参照してください。これは研究台帳であり、本番の経路・イベント・画像カタログではありません。
 
-追加調査と、同じ都市・旅行・設定スキーマで整えた[インド編の制作ドラフト](journeys/golden_triangle/drafts/README.md)も参照できます。ドラフトの生成と追補資料の構造は `npm run india:check` で検証できます。実際に登録するデータは `content/journeys/golden_triangle/cities`・`content/journeys/golden_triangle/travel` を正とし、生成ドラフトを完成済みと見なして自動上書きしないでください。
+追加調査と、同じ都市・旅行・設定スキーマで整えた[インド編の制作ドラフト](journeys/golden_triangle/drafts/README.md)も参照できます。実際に登録するデータは `content/journeys/golden_triangle/cities`・`content/journeys/golden_triangle/travel` を正とし、生成ドラフトを完成済みと見なして自動上書きしないでください。
 
 次の都市への移り方は、旅行編の `manifest.json` の `cityTransition` で決めます。`manual`（書かないときも。インド編）はプレイヤーが出発を選びます。`after_epilogue`（ウズベキスタン編）は、次の都市が公開済みなら、各都市のクリア後にエピローグを読み終えると次の都市へ自動で移ります。どちらでも、出発はその都市のエピローグを読んだ後です（2026-11-29）。デリー、アーグラ、ジャイプールはそれぞれ独立した市内マップで、マップ間の経路・交通手段・料金・所要時間は作りません。次都市が未公開の場合や最終都市では現在の都市に滞在します。
 
