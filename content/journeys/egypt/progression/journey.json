@@ -93,9 +93,9 @@
       "requiredEpisodeIds": [],
       "battleId": "eg_luxor_main_karnak_battle",
       "titleJa": "新しい習わし、古いスカラベ",
-      "descriptionJa": "（仮）シナリオの担当が書き直す。",
-      "clearTitleJa": "新しい習わし、古いスカラベ",
-      "clearDescriptionJa": "（仮）シナリオの担当が書き直す。"
+      "descriptionJa": "「いちばん選ばれた場所」と呼ばれた神殿。聖なる池のほとりで、番人がスカラベのまわりを七回歩いている。",
+      "clearTitleJa": "古い石に、新しい願い",
+      "clearDescriptionJa": "番人のアブドゥは、七回まわる習わしが新しいと知っていて、それでも娘のために毎朝歩く。何を願うかは、誰も口にしなかった。"
     },
     {
       "id": "eg_luxor_main_valley_of_kings",
@@ -105,9 +105,9 @@
       "requiredEpisodeIds": [],
       "battleId": "eg_luxor_main_valley_of_kings_battle",
       "titleJa": "言った言葉、書いた言葉",
-      "descriptionJa": "（仮）シナリオの担当が書き直す。",
-      "clearTitleJa": "言った言葉、書いた言葉",
-      "clearDescriptionJa": "（仮）シナリオの担当が書き直す。"
+      "descriptionJa": "ピラミッドのない谷。呪いの本を書く作家と、呪いの話をしない墓の番の男。",
+      "clearTitleJa": "その日に書いた言葉",
+      "clearDescriptionJa": "カーターのその日の日誌は、本の名文より短かった。墓を掘った職人は、サソリに刺されて休んだ。夢を見た王子の墓は、その日は開いていなかった。"
     },
     {
       "id": "eg_cairo_finale",

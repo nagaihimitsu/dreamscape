@@ -204,6 +204,22 @@
           "checkedAt": "2026-11-29",
           "claimType": "interpretation",
           "claimJa": "葬祭殿から出た女王の像が壊されていたのは、憎しみだけでなく、儀式として力を抜く扱いや、後の石の再利用でも説明できる、とする2025年の研究がある。"
+        },
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "Hatshepsut Temple",
+          "url": "https://egymonuments.gov.eg/monuments/hatshepsut-temple/",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "プントへの遠征の向かい側の壁で、女王は、父トトメス1世に跡継ぎに選ばれたうえに本当の父はアメン自身だと述べて、自分が正しい王だと語る。プントは今のエリトリア近くと考えられている。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Hatshepsut",
+          "url": "https://en.wikipedia.org/wiki/Hatshepsut",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ハトシェプストの公式の像は、王の力の印である付けひげを着けている。像と名は後に削られ、その理由の解釈は分かれる。"
         }
       ]
     },
@@ -238,6 +254,22 @@
           "checkedAt": "2026-11-29",
           "claimType": "documented_fact",
           "claimJa": "130年、皇帝ハドリアヌスの妻サビナに同行したユリア・バルビッラは、石が語るのを聞いたという詩をメムノンの左足に刻んだ。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Colossi of Memnon",
+          "url": "https://en.wikipedia.org/wiki/Colossi_of_Memnon",
+          "checkedAt": "2026-11-29",
+          "claimType": "legend",
+          "claimJa": "像を修復した年は分からない。セプティミウス・セウェルス帝が直したという地元の言い伝えがある（ページも「よりよい出典が要る」とする。要約で読んだ）。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Colossi of Memnon",
+          "url": "https://en.wikipedia.org/wiki/Colossi_of_Memnon",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "音の確かな最後の記録は196年で、上の段を積み直した重さのために音が止んだと考えられている（要約で読んだ）。"
         }
       ]
     },
@@ -264,6 +296,14 @@
           "checkedAt": "2026-11-29",
           "claimType": "documented_fact",
           "claimJa": "観光会社は日の出の気球の遊覧を出し、古代テーベ、カルナックとルクソールの神殿、王家の谷を空から見られる。2009年から気球は専用の発着場からだけ離陸する（要約で読んだ）。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Hot air ballooning in Luxor",
+          "url": "https://en.wikipedia.org/wiki/Hot_air_ballooning_in_Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールの気球には事故の歴史がある。2009年の事故の後に飛行を6か月止めて操縦士の訓練と安全策を見直し、2013年には燃料の管の漏れによる火で19人が亡くなり、2018年にも強風で1人が亡くなった（要約で読んだ）。"
         }
       ]
     }
