@@ -1,8 +1,10 @@
 // Every mini-game, one line each in alphabetical order (docs/13 2.1): each line exports a game's definition from its
 // folder's definition.ts, like the lines below. Adding a game is adding its line here; nothing else in the wiring changes.
+export { balloonSpotting } from "./balloon_spotting/definition";
 export { baraatDance } from "./baraat_dance/definition";
 export { clothFlap } from "./cloth_flap/definition";
 export { cricketBatting } from "./cricket_batting/definition";
+export { feluccaWind } from "./felucca_wind/definition";
 export { golgappaDuel } from "./golgappa_duel/definition";
 export { mehndiHiddenName } from "./mehndi_hidden_name/definition";
 export { monkeyCatch } from "./monkey_catch/definition";

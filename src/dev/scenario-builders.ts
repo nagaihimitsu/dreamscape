@@ -198,6 +198,16 @@ export function playCityToFinaleResult(initial: GameState, options: CityPlayOpti
     if (count > 50) throw new Error(`${cityId} のフィナーレまで進められませんでした。`);
     const special = getNextStoryBattle(state);
     const episode = special ? null : getNextEpisode(state);
+    // A round trip's hub whose finale waits for its other city (Egypt's Cairo, after Luxor): the round trip there, that
+    // city cleared, and the way back, as a player goes.
+    const away = getCities().find((item) => item.id === cityId)?.roundTripCityId;
+    if (!special && !episode && away && !state.completedCityIds.includes(away)) {
+      const there = settleArrival(settleScenes(advanceOccasion(departToNextCity(state, state.revision), () => 0), 0));
+      if (there.currentCityId !== away) throw new Error(`${cityId} から行き来の都市 ${away} へ出発できませんでした。`);
+      state = departFromClearedCity(clearCity(there, options));
+      if (state.currentCityId !== cityId) throw new Error(`${away} から ${cityId} へ戻れませんでした。`);
+      continue;
+    }
     if (!special && !episode) throw new Error(`${cityId} に次のクイズがありません。`);
     // A battle at a tour-only place is played on its tour, as in play (tour stage 2a): booked, the night, the visit, the way back.
     const tour = tourOf(state, special?.battleId ?? episode!.id);
@@ -780,6 +790,10 @@ export function isHotelInsert(sceneId: string): boolean {
  * to the morning's 9:00, when it is not day). Any other leaf, and a `not`, is left as it is (the caller names what stays
  * unmet). `any` and `atLeast` take their children in order.
  */
+/** The time-of-day parts of a condition that must all hold (`time day|night`, alone or inside `all`). */
+const timeParts = (condition: Condition): Condition[] =>
+  "all" in condition ? condition.all.flatMap(timeParts) : "time" in condition ? [condition] : [];
+
 function withCondition(state: GameState, condition: Condition): GameState {
   if ("all" in condition) return condition.all.reduce(withCondition, state);
   if ("any" in condition) {
@@ -896,7 +910,9 @@ export function startHotelInsertScene(state: GameState, sceneId: string, ticket:
 export function startDateScene(state: GameState, dateId: string, ticket: number): GameState {
   const definition = dates.find((item) => item.id === dateId);
   const ready = definition?.needsDeferred ? withDeferral(state, definition)
-    : definition?.kind === "confession" ? withConfession(state, definition) : state;
+    : definition?.kind === "confession" ? withConfession(state, definition)
+    // An ordinary date whose when asks for a time of day (Luxor's dawn balloon, set off the night before): the clock there.
+    : definition?.when ? timeParts(definition.when).reduce(withCondition, state) : state;
   const placed = atPlace(ready, scenePlaceId(state.currentCityId, dateId, undefined));
   const next = startDate(placed, dateId, () => ticket);
   if (!next.activeDate) {
