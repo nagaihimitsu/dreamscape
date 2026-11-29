@@ -117,22 +117,25 @@ describe("content build acceptance", () => {
       await writeFile(catalogFile, JSON.stringify({ ...catalog, assets: [...catalog.assets, ...assets] }));
       return (await buildContent(fixture, false)).warnings.filter((warning) => warning.message.includes(id));
     };
-    expect(await warningsAbout([record])).toEqual([{ kind: "tourism-photo", message: "観光写真を軽くできます: content/journeys/milano/tourism/catalog.json の " +
-      "\"milano_content_test_photo\"（assets/tourism/content-test-photo.jpg、JPEG 2000×1000）。npm run images:optimize -- --journey milano --write で、" +
-      "WebPにして1600×1800pxの枠に収めます。" }]);
-    expect(await warningsAbout([{ ...record, isPlaceholder: true }])).toEqual([]);
-    // A byte copy of a sample image (what journey:new copies) whose isPlaceholder was cleared: journey:readiness asks to
-    // replace it, and neither npm run images:optimize nor this warning names it (markSampleCopies), although it is a PNG.
+    // A placeholder of the same size, and a byte copy of a sample image (what journey:new copies) whose isPlaceholder was
+    // cleared: journey:readiness asks to replace it, and neither npm run images:optimize nor this warning names it
+    // (markSampleCopies), although it is a PNG. One build reads all three (a build is the slow part).
+    const placeholder = "assets/tourism/content-test-placeholder.jpg";
+    await writeFile(path.join(fixture, "content/journeys/milano/public", placeholder),
+      await readFile(path.join(fixture, "content/journeys/milano/public", photo)));
+    const placeholderPhoto = { ...record, id: "milano_content_test_placeholder", path: placeholder, isPlaceholder: true };
     const sampleImage = path.resolve("authoring/templates/sample_trip/public/assets/tourism/sample_trip/mihon_clock_tower.png");
     const copy = "assets/tourism/content-test-copy.png";
     await writeFile(path.join(fixture, "content/journeys/milano/public", copy), await readFile(sampleImage));
     const { width, height } = await sharp(sampleImage).metadata();
     const copyRecord = { ...record, id: "milano_content_test_copy", path: copy, width: width!, height: height! };
-    const placeholderPhoto = { ...record, isPlaceholder: true };
-    expect(await warningsAbout([placeholderPhoto, copyRecord], copyRecord.id)).toEqual([]);
+    const warnings = await warningsAbout([record, placeholderPhoto, copyRecord], "milano_content_test_");
+    expect(warnings).toEqual([{ kind: "tourism-photo", message: "観光写真を軽くできます: content/journeys/milano/tourism/catalog.json の " +
+      "\"milano_content_test_photo\"（assets/tourism/content-test-photo.jpg、JPEG 2000×1000）。npm run images:optimize -- --journey milano --write で、" +
+      "WebPにして1600×1800pxの枠に収めます。" }]);
     // The same picture re-encoded (no longer a byte copy) is a photo like any other.
     await sharp(sampleImage).png({ compressionLevel: 1 }).toFile(path.join(fixture, "content/journeys/milano/public", copy));
-    expect((await warningsAbout([placeholderPhoto, copyRecord], copyRecord.id)).map((warning) => warning.kind)).toEqual(["tourism-photo"]);
+    expect((await warningsAbout([record, placeholderPhoto, copyRecord], copyRecord.id)).map((warning) => warning.kind)).toEqual(["tourism-photo"]);
   }, 120000);
   it("rejects a registered but missing background image", async () => {
     const file = path.join(fixture, "content/romance/presentation.json");
