@@ -266,6 +266,11 @@
   --motion-scene: 450ms; /* a scene's picture giving way to the next, a card coming in */
   --motion-slow: 700ms; /* someone stepping back off the stage, a thing flying away */
   --motion-long: 1400ms; /* the heroine walking to a new `# stand:` place (2026-11-27 user decision: slowly) */
+  /* A presentation longer than a motion (src/components/motion.ts PRESENT; 2026-11-29): four lengths. */
+  --present-short: 1800ms;
+  --present-medium: 2400ms;
+  --present-long: 2800ms;
+  --present-longest: 4200ms;
   --motion-stagger: 40ms; /* between the items of a list coming in (an interval, not a length) */
   /* How long a notice stays to be read: two (src/components/motion.ts NOTICE). */
   --notice-short: 2500ms; /* a word that something was received: an item, a save */
@@ -982,7 +987,7 @@ footer span {
   padding: var(--modal-pad-top) var(--modal-pad-inline);
   border: 0;
   border-radius: var(--ds-radius-large);
-  max-width: min(440px, calc(100% - var(--ds-space-6)));
+  max-width: min(var(--ds-card), calc(100% - var(--ds-space-6)));
   width: 100%;
   max-height: 90dvh;
   overflow: auto;

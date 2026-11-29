@@ -34,10 +34,10 @@
   z-index: -1;
   inset: 0;
   background: var(--ds-night);
-  animation: travel-transition-dark 1.8s var(--ease-out) both;
+  animation: travel-transition-dark var(--present-short) var(--ease-out) both;
 }
 .travel-transition.is-held::before { animation: none; }
-.travel-transition-scene, .travel-ride-map { animation: travel-transition-overlay 1.8s var(--ease-out) both; }
+.travel-transition-scene, .travel-ride-map { animation: travel-transition-overlay var(--present-short) var(--ease-out) both; }
 /* The little scene in the dialogs' frame (UI redesign stage 2.3): a light ground mount with its
    hairline and 16-px corners; the caption is a display-only light ground pill (§2.3). */
 .travel-transition-scene {
@@ -111,7 +111,7 @@
   bottom: var(--ds-space-3);
   width: 102px;
   height: 58px;
-  animation: travel-transition-crossing 1.8s var(--ease-in-out) both;
+  animation: travel-transition-crossing var(--present-short) var(--ease-in-out) both;
 }
 .travel-transition-vehicle svg { display: block; width: 100%; height: 100%; }
 .travel-transition-vehicle.is-walk { bottom: var(--ds-space-3); }
@@ -144,7 +144,7 @@
 .travel-ride-view {
   position: absolute;
   inset: 0;
-  animation: travel-ride-near 1.8s var(--ease-in-out) both;
+  animation: travel-ride-near var(--present-short) var(--ease-in-out) both;
 }
 .travel-ride-tiles {
   position: absolute;

@@ -84,24 +84,6 @@
             "minimum": 0.5,
             "maximum": 1.2
           },
-          "nameBand": {
-            "type": "object",
-            "properties": {
-              "fill": {
-                "type": "string",
-                "pattern": "^#[0-9a-fA-F]{6}$"
-              },
-              "edge": {
-                "type": "string",
-                "pattern": "^#[0-9a-fA-F]{6}$"
-              }
-            },
-            "required": [
-              "fill",
-              "edge"
-            ],
-            "additionalProperties": false
-          },
           "variants": {
             "type": "array",
             "items": {
@@ -274,24 +256,6 @@
                     ],
                     "additionalProperties": false
                   }
-                },
-                "nameBand": {
-                  "type": "object",
-                  "properties": {
-                    "fill": {
-                      "type": "string",
-                      "pattern": "^#[0-9a-fA-F]{6}$"
-                    },
-                    "edge": {
-                      "type": "string",
-                      "pattern": "^#[0-9a-fA-F]{6}$"
-                    }
-                  },
-                  "required": [
-                    "fill",
-                    "edge"
-                  ],
-                  "additionalProperties": false
                 }
               },
               "required": [

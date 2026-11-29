@@ -17,7 +17,7 @@ export function WordBook({ answered }: { answered: readonly AnsweredWordSource[]
   const groups = wordBookGroups(answered);
   const photos = wordBookPhotos(groups);
   const [said, setSaid] = useState("");
-  if (!groups.length) return <p>答えた問題には、まだ単語がありません。</p>;
+  if (!groups.length) return <p>まだ単語はありません。</p>;
   return <div className="word-book" data-testid="word-book">
     {groups.map((group) => <section key={group.key} className="word-book-place" aria-labelledby={`word-book-${group.key}`}>
       <div className="word-book-place-head">

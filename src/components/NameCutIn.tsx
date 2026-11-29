@@ -1,9 +1,10 @@
+import { PRESENT } from "./motion";
 import { useEffect, useState } from "react";
 import type { NameCutIn } from "./speaker-plate";
 import "./name-cutin.css";
 
 /** How long a name plate stays when nothing ends it sooner. */
-export const NAME_CUT_IN_MS = 2400;
+export const NAME_CUT_IN_MS = PRESENT.medium;
 
 /**
  * The name plate of the line on screen (`cutIn`, from nameCutIn), while it lasts: from the line's first showing (or once

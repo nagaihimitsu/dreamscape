@@ -17,7 +17,7 @@ import {
 import { placeHeroineLine } from "./place-heroine-line";
 import { PlaceInsetMap } from "./PlaceInsetMap";
 import { placeDisplayName } from "./travel-labels";
-import { formatTravelTime } from "./travel-time";
+import { aboutMinutes, formatTravelTime, wayMinutes } from "./travel-time";
 import { TravelTours } from "./TravelTours";
 import { pressKindOf, type PressScope, type TravelSelectionApi } from "./useTravelSelection";
 import { visitedPlaceIds } from "./visited-places";
@@ -159,7 +159,7 @@ function WayPicker({ cityId, placeId, eventId, routes, isCurrent, selected, api,
   const { route } = way ?? [...routes].sort((a, b) => compareRouteTime(a.route, b.route))[0];
   const several = routes.length > 1;
   const label = (mode: TravelMode) => transportLabel(cityId, mode);
-  const cost = (shown: RouteChoice["route"]) => `約${shown.minutes}分 · ${formatMoneyForCity(cityId, shown.cost)}`;
+  const cost = (shown: RouteChoice["route"]) => `${aboutMinutes(shown.minutes)} · ${formatMoneyForCity(cityId, shown.cost)}`;
   return <div className="place-card-ways">
     {several && <div className="place-card-modes" role="group" aria-label="移動手段">
       {routes.map((choice) => <button key={choice.route.mode} type="button" className="place-card-mode" data-testid={`travel-mode-${eventId}-${choice.route.mode}`}
@@ -233,7 +233,7 @@ export function PlaceGoBar({ game, entry, api, plan }: { game: GameState; entry:
   // With no way open, the bar says why (the button stays greyed, with the fastest way's mode).
   const { route } = way ?? [...event.routes].sort((a, b) => compareRouteTime(a.route, b.route))[0];
   const detail = !way ? refusalReasonsJa(event)
-    : isCurrent ? "現在地" : `${transportLabel(cityId, route.mode)} 約${route.minutes}分 · ${formatMoneyForCity(cityId, route.cost)}`;
+    : isCurrent ? "現在地" : `${wayMinutes(transportLabel(cityId, route.mode), route.minutes)} · ${formatMoneyForCity(cityId, route.cost)}`;
   return <div className="map-go-bar" data-armed={selected && api.armed ? "true" : undefined}>
     <p className="map-go-bar-text">
       <span className="map-go-bar-name">{placeDisplayName(game, place)}</span>
@@ -257,7 +257,7 @@ export function StayGoBar({ game, api, picked }: { game: GameState; api: TravelS
   const selected = api.isSelected({ kind: "sleep" });
   const atHotel = game.travel.currentPlaceId === game.travel.hotelPlaceId;
   const detail = !way ? sleepRefusalReasonsJa(options)
-    : atHotel ? sleepWayJa(game, way.route, true) : `${sleepWayJa(game, way.route, true)} 約${way.route.minutes}分 · ${formatMoneyForCity(cityId, way.route.cost)}`;
+    : atHotel ? sleepWayJa(game, way.route, true) : `${wayMinutes(sleepWayJa(game, way.route, true), way.route.minutes)} · ${formatMoneyForCity(cityId, way.route.cost)}`;
   return <div className="map-go-bar" data-armed={selected && api.armed ? "true" : undefined}>
     <p className="map-go-bar-text">
       <span className="map-go-bar-name">ホテル</span>
@@ -316,7 +316,7 @@ export function StayCard({ game, api, picked, onPick, onAgain, scope = "page", h
   const { options } = api.sleep;
   const way = chooseSleepWay(options, picked);
   const chosenKey = way && sleepWayKey(way.route);
-  const cost = (route: SleepOption["route"]) => `約${route.minutes}分 · ${formatMoneyForCity(cityId, route.cost)}`;
+  const cost = (route: SleepOption["route"]) => `${aboutMinutes(route.minutes)} · ${formatMoneyForCity(cityId, route.cost)}`;
   return <section className="place-card" data-testid="stay-card" data-armed={selected && api.armed ? "true" : undefined} aria-labelledby={`${id}-name`}>
     <CardName id={`${id}-name`} name="ホテル" heading={heading} />
     <div className="place-card-event">

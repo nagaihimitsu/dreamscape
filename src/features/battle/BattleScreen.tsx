@@ -8,7 +8,7 @@ import type { GameState } from "../../domain/game";
 import { battleBackgroundId, battleChrome, getActiveBattleContent, getBattleOutcome } from "../../domain/battle";
 import { SceneChoices, type SceneChoiceView } from "../../components/SceneChoices";
 import { useEstablishingShot } from "../../components/useEstablishingShot";
-import { speakerSpot, useNameBand } from "../../components/name-band";
+import { nameBandAt, speakerSpot } from "../../components/name-band";
 import { DIALOGUE_WINDOW_ATTRIBUTE, DialogueText } from "../../components/DialogueText";
 import { LineStage, PhotoShowLayer, RecallLayer } from "../../components/LineStage";
 import { LineCards } from "../../components/LineCards";
@@ -395,7 +395,7 @@ export function BattleScreen({
     resultShown: feedbackShown, windowHidden: windowVisibility.hidden, onResult: advanceSafely });
   // Each part of the battle's talk opens on its establishing shot (the camera comes in with its next line; battle.css).
   const establishing = useEstablishingShot(`${battle.id}:${active.phase}`, game.revision);
-  const band = useNameBand(talk ? speakerSpot(stage, focus, "battle") : undefined, frame?.speaker === "heroine", { sceneId: battle.id, cityId: heroineCityId });
+  const band = nameBandAt(talk ? speakerSpot(stage, focus, "battle") : undefined);
   // A line's `# cutin: name` shows its speaker's name plate over the scene for a moment (NameCutIn): the opponent's
   // heading (role, name, the quote when written), or a person's. An episode's title card over the opening holds it.
   const nameCut = useNameCutIn(isDialogue && frame

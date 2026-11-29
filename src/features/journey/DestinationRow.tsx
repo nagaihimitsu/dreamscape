@@ -1,3 +1,4 @@
+import { aboutMinutes, wayMinutes } from "./travel-time";
 import { PLACE_MARK } from "./place-marks";
 import { useId, type KeyboardEvent } from "react";
 import { dates, episodes, getCityContent, journeyConfig, presentation } from "../../content";
@@ -33,12 +34,12 @@ export function formatDestinationMeta(game: GameState, current: TravelPlace, pla
   const onlyRoute = routes.length === 1 ? routes[0] : undefined;
   const fastestRoute = event.walkMinutes === null ? [...routes].sort(compareRouteTime)[0] : undefined;
   const shownRoute = onlyRoute ?? fastestRoute ?? routes.find((route) => route.mode === "walk");
-  return `${onlyRoute ? `${transportLabel(cityId, onlyRoute.mode)}約${onlyRoute.minutes}分 · ${formatMoneyForCity(cityId, onlyRoute.cost)}` : fastestRoute ? `${transportLabel(cityId, fastestRoute.mode)}約${fastestRoute.minutes}分` : `徒歩約${event.walkMinutes}分`}${shownRoute?.transferNote ? `（${shownRoute.transferNote}）` : ""}${shownRoute?.estimation === "game_model" ? "（ゲーム内の推定）" : ""}${event.walkMinutes === null ? " · 徒歩の所要時間不明" : ""}（${direction}）${place.events.length === 1 && apCost ? ` · ${apCost} AP` : ""}${place.events.length === 1 && event.admissionCost ? ` · 入場料 ${formatMoneyForCity(cityId, event.admissionCost)}（2人分・ゲーム設定）` : ""}`;
+  return `${onlyRoute ? `${wayMinutes(transportLabel(cityId, onlyRoute.mode), onlyRoute.minutes)} · ${formatMoneyForCity(cityId, onlyRoute.cost)}` : fastestRoute ? wayMinutes(transportLabel(cityId, fastestRoute.mode), fastestRoute.minutes) : wayMinutes("徒歩", event.walkMinutes ?? 0)}${shownRoute?.transferNote ? `（${shownRoute.transferNote}）` : ""}${shownRoute?.estimation === "game_model" ? "（ゲーム内の推定）" : ""}${event.walkMinutes === null ? " · 徒歩の所要時間不明" : ""}（${direction}）${place.events.length === 1 && apCost ? ` · ${apCost} AP` : ""}${place.events.length === 1 && event.admissionCost ? ` · 入場料 ${formatMoneyForCity(cityId, event.admissionCost)}（2人分・ゲーム設定）` : ""}`;
 }
 
-/** A route's time and fare: 「12分 · €0（ゲーム内の推定）」. */
+/** A route's time and fare: 「約12分 · €0（ゲーム内の推定）」. */
 function routeTimeAndFare(cityId: string, route: TravelRoute): string {
-  return `${route.minutes}分 · ${formatMoneyForCity(cityId, route.cost)}${route.estimation === "game_model" ? "（ゲーム内の推定）" : ""}`;
+  return `${aboutMinutes(route.minutes)} · ${formatMoneyForCity(cityId, route.cost)}${route.estimation === "game_model" ? "（ゲーム内の推定）" : ""}`;
 }
 
 /** The description of a travel event (its date, episode or story battle). */

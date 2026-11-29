@@ -38,7 +38,7 @@
             "minLength": 1
           },
           "descriptionJa": {
-            "default": "ふたりで旅先を訪ねる。",
+            "default": "ふたりで旅先を訪ねます。",
             "type": "string",
             "minLength": 1
           },

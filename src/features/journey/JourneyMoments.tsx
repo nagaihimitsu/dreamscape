@@ -1,3 +1,4 @@
+import { PRESENT } from "../../components/motion";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { DEFAULT_ITEM_ICON } from "../../content/code-images";
@@ -18,14 +19,15 @@ import { FitText } from "../../components/FitText";
 // leaves a city, the credit roll at the end of a journey. None of them changes the game or shows a relationship value.
 
 /** How long the title card shows (ms): dark at once, its photo and title come in, it holds and fades to the scene. Reduced motion: still, a little shorter. */
-const TITLE_MS = 2400;
-const TITLE_REDUCED_MS = 1800;
+const TITLE_MS = PRESENT.medium;
+const TITLE_REDUCED_MS = PRESENT.short;
 /** The chapter's stamp (ms): it drops on and lands (its sound then), holds about a second and fades; journey-moments.css's timeline matches. */
-const STAMP_MS = 1600;
-const STAMP_LAND_MS = 260;
+const STAMP_MS = PRESENT.short;
+/** It lands at the same share of its timeline as journey-moments.css's chapter-stamp-drop (16% of it). */
+const STAMP_LAND_MS = Math.round(STAMP_MS * 0.16);
 /** How long the packing shows (ms; its items come in one after another). Reduced motion: still. */
-const PACKING_MS = 4200;
-const PACKING_REDUCED_MS = 3600;
+const PACKING_MS = PRESENT.longest;
+const PACKING_REDUCED_MS = PRESENT.long;
 /** The credit roll's pace (px a second); held down (a long press, or Enter・Space held), it goes this many times as fast. */
 const ROLL_PX_PER_SECOND = 32;
 const ROLL_FAST_TIMES = 8;
@@ -94,7 +96,7 @@ export function ChapterStamp({ stamp, reduceMotion, onStart, onEnd }: {
   }, []);
   return <div className={`chapter-stamp${reduced ? " is-reduced" : ""}`} data-testid="chapter-stamp" aria-hidden="true">
     <div className="chapter-stamp-seal">
-      <span className="chapter-stamp-title">{stamp.titleJa}</span>
+      <span className="chapter-stamp-title"><FitText text={stamp.titleJa} minScale={12 / 14} maxLines={3} /></span>
       <span className="chapter-stamp-mark">完</span>
     </div>
   </div>;
