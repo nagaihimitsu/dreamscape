@@ -9,9 +9,9 @@
       "requiredEpisodeIds": [],
       "battleId": "eg_cairo_main_great_sphinx_battle",
       "titleJa": "砂を払え",
-      "descriptionJa": "（仮）シナリオの担当が書き直す。",
+      "descriptionJa": "見物の台で、ガイドが団体に三分の説明をしている。前脚の間の石板には、王子が見た夢が彫ってあるという。",
       "clearTitleJa": "砂を払え",
-      "clearDescriptionJa": "（仮）シナリオの担当が書き直す。"
+      "clearDescriptionJa": "夢の碑文の後半は、割れて読めない。ダリアは三分の説明に、一文だけ自分の言葉を足した。"
     },
     {
       "id": "eg_cairo_main_gem",
@@ -134,9 +134,9 @@
       "epilogueStoryId": "places/eg_cairo_hotel.eg_cairo_epilogue",
       "battleId": "eg_cairo_finale_battle",
       "titleJa": "案内書にないこと",
-      "descriptionJa": "（仮）シナリオの担当が書き直す。",
+      "descriptionJa": "ダリアから宿に伝言が届いた。ギザの台地で、三分ではない案内をするという。",
       "clearTitleJa": "案内書にないこと",
-      "clearDescriptionJa": "（仮）シナリオの担当が書き直す。"
+      "clearDescriptionJa": "同じ台地の同じ砂を、神は払えと頼み、人は罰だと語った。ダリアは何かを決めて、それを言わずに団体へ戻った。"
     },
     {
       "id": "eg_luxor_finale",

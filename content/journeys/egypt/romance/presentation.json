@@ -180,6 +180,10 @@
     "eg_cairo_date_azhar_park_memory": {
       "titleJa": "がれきの丘",
       "descriptionJa": "何百年もがれきを捨ててきた丘の公園。掘っていたら、ごみの山の下から、昔の城壁が出てきたという。"
+    },
+    "eg_cairo_date_sound_and_light_memory": {
+      "titleJa": "語らされるスフィンクス",
+      "descriptionJa": "夜の台地で、光に照らされたスフィンクスが三人の王の話を語った。誰かに語らせるより、自分の言葉で、と彼女は言った。"
     }
   }
 }

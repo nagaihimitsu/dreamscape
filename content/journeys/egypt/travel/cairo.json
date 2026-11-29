@@ -12316,6 +12316,21 @@
       "titleJa": "呪いの最終章",
       "activityMinutes": 90,
       "admissionCost": 1100
+    },
+    {
+      "id": "eg_cairo_date_confession",
+      "cityId": "cairo",
+      "placeId": "cairo_great_sphinx",
+      "category": "date",
+      "titleJa": "割れた石の続き",
+      "activityMinutes": 45,
+      "admissionCost": 1400,
+      "startWindows": [
+        {
+          "start": 840,
+          "end": 960
+        }
+      ]
     }
   ]
 }
