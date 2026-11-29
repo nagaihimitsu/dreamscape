@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { defineMiniGame } from "../contract";
+import { t } from "../../i18n";
 
 /**
  * `cloth_flap` (a skin of `cue_tap`): Agrasen ki Baoli, the pigeon's part. Hidden in a niche by the stairs, the player
@@ -37,26 +38,26 @@ import { defineMiniGame } from "../contract";
 export const clothFlap = defineMiniGame({
   id: "cloth_flap",
   engine: "cue_tap",
-  titleJa: "鳩の役",
+  titleJa: t("鳩の役"),
   howToJa: "階段を下りてくる人（ジャスミート）が、くぼみの前の白く光る段に立った瞬間に、「広げる」を1回押して布を広げる。警戒して、途中で立ち止まる・踏み出しかけて戻る・一段上がる・はずみをつけて二段跳ぶ。駆け下りる男の子にはつられない（約8秒）",
   outcomes: [
-    { id: "perfect", labelJa: "目の前で広げた", noteJa: "白く光る段に立っている間に押した", finishJa: "ばさっ！",
-      reaction: { kind: "laugh", linesJa: ["鳩、上手すぎ！", "今の、完璧な鳩だった"] } },
-    { id: "early", labelJa: "早すぎた", noteJa: "白く光る段に立つ前に押した（男の子・立ち止まり・踏み出しかけ・はずみの途中も）", finishJa: "バレた！", finishTone: "plain",
-      reaction: { kind: "tease", linesJa: ["ふふ、せっかちな鳩"] } },
-    { id: "late", labelJa: "遅すぎた", noteJa: "白く光る段から足が離れてから押した", finishJa: "後ろから！", finishTone: "plain",
-      reaction: { kind: "laugh", linesJa: ["後ろから来る鳩、初めて見た"] } },
-    { id: "frozen", labelJa: "広げられなかった", noteJa: "最後まで押さなかった", finishJa: "固まった！",
-      reaction: { kind: "tease", linesJa: ["……鳩、固まってる？"] } },
+    { id: "perfect", labelJa: t("目の前で広げた"), noteJa: "白く光る段に立っている間に押した", finishJa: t("ばさっ！"),
+      reaction: { kind: "laugh", linesJa: [t("鳩、上手すぎ！"), t("今の、完璧な鳩だった")] } },
+    { id: "early", labelJa: t("早すぎた"), noteJa: "白く光る段に立つ前に押した（男の子・立ち止まり・踏み出しかけ・はずみの途中も）", finishJa: t("バレた！"), finishTone: "plain",
+      reaction: { kind: "tease", linesJa: [t("ふふ、せっかちな鳩")] } },
+    { id: "late", labelJa: t("遅すぎた"), noteJa: "白く光る段から足が離れてから押した", finishJa: t("後ろから！"), finishTone: "plain",
+      reaction: { kind: "laugh", linesJa: [t("後ろから来る鳩、初めて見た")] } },
+    { id: "frozen", labelJa: t("広げられなかった"), noteJa: "最後まで押さなかった", finishJa: t("固まった！"),
+      reaction: { kind: "tease", linesJa: [t("……鳩、固まってる？")] } },
   ],
   defaultAuto: "perfect",
   params: () => z.object({
     warmup: z.enum(["yes"]).optional().describe("練習用の短く簡単な遊び（yes。練習が自動で使う。物語の札には書かない）"),
   }).strict(),
   examples: [{}],
-  startJa: "隠れる",
-  hintJa: "白く光る段に立った瞬間に「広げる」",
-  goalJa: "立ち止まりや後戻りにつられず、白く光る段に立った瞬間に「広げる」で驚かせる",
+  startJa: t("隠れる"),
+  hintJa: t("白く光る段に立った瞬間に「広げる」"),
+  goalJa: t("立ち止まりや後戻りにつられず、白く光る段に立った瞬間に「広げる」で驚かせる"),
   controls: "timing",
   durationSec: 8,
   practice: { params: { warmup: "yes" } },
@@ -65,7 +66,7 @@ export const clothFlap = defineMiniGame({
   finishAnchor: "top",
   music: "bright",
   timed: true,
-  keysJa: "Space・Enter で広げる",
+  keysJa: t("Space・Enter で広げる"),
   sounds: ["footstep", "cloth_flap", "pigeon_flutter"],
   quietScene: false,
   art: [],

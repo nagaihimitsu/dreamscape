@@ -1,5 +1,6 @@
 import { MEHNDI_SPOTS, MEHNDI_TUNING, type MehndiParams, type MehndiSpot, type MehndiTarget } from "./rules";
 import { WRITING_ASCENT, WRITING_BASELINE, WRITING_DESCENT, WRITING_MAX_SIZE, writingSize, writingWidth } from "./writing";
+import { t } from "../../i18n";
 
 // Where things lie on her palm, and what a point of the lamp or a finger points at (docs/13 2.2, 2.10). Pure: no React and
 // no browser (the story checks read this file through the definition's load()). The six places are what the look counts
@@ -13,12 +14,12 @@ import { WRITING_ASCENT, WRITING_BASELINE, WRITING_DESCENT, WRITING_MAX_SIZE, wr
 
 /** The places, where the eye stops in the pattern (their names say what is drawn there, never what hides in it). */
 export const MEHNDI_PLACES: Record<MehndiSpot, { x: number; y: number; labelJa: string }> = {
-  index: { x: 204, y: 104, labelJa: "人差し指の花" },
-  pinky: { x: 88, y: 204, labelJa: "小指の側の花" },
-  peacock: { x: 150, y: 236, labelJa: "孔雀の羽の付け根" },
-  thumb: { x: 214, y: 298, labelJa: "親指の付け根の蔓" },
-  vine: { x: 136, y: 322, labelJa: "真ん中の蔓" },
-  wrist: { x: 150, y: 392, labelJa: "手首の模様" },
+  index: { x: 204, y: 104, labelJa: t("人差し指の花") },
+  pinky: { x: 88, y: 204, labelJa: t("小指の側の花") },
+  peacock: { x: 150, y: 236, labelJa: t("孔雀の羽の付け根") },
+  thumb: { x: 214, y: 298, labelJa: t("親指の付け根の蔓") },
+  vine: { x: 136, y: 322, labelJa: t("真ん中の蔓") },
+  wrist: { x: 150, y: 392, labelJa: t("手首の模様") },
 };
 /** A pointer within this of a place points at it (the places are further apart than twice this). */
 export const MEHNDI_HIT = 30;

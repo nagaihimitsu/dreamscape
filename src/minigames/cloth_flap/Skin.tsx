@@ -7,6 +7,7 @@ import {
   type ClothFlapOutcome, type ClothFlapParams, type ClothMove, type ClothPlan, type ClothPose, type ClothTuning,
 } from "./rules";
 import "./skin.css";
+import { t } from "../../i18n";
 
 // The flap's field (a cue_tap skin): the view from inside a niche of the stepwell, through its arch. The stairs cross the
 // view from the upper left down to the lower right; Jasmeet comes down them warily (rules.ts clothPlan: three steady
@@ -204,7 +205,7 @@ const IMPACTS: Readonly<Record<ClothFlapOutcome, { stopMs?: number; burst?: { ki
  * The heroine's one word while the play goes on (unvoiced; she watches beside the niche, in on the prank): a whisper as
  * Jasmeet freezes in front of the gold step. Her face shows in the corner with it.
  */
-const WAIT_LINE_JA = "まだ……";
+const WAIT_LINE_JA = t("まだ……");
 
 /**
  * The one coming down (drawn when the use gives no picture): a young woman side on, walking to the right, in the colours
@@ -447,7 +448,7 @@ export function clothFlapSkinFor(tuning: ClothTuning): CueTapSkin<ClothFlapParam
               {art.walker ? <img src={art.walker} alt="" /> : <WalkerFigure pose={shownPose} reach={reach && !react} />}
             </span>
             {mark && <span className="mg-cloth-flap-bubble" data-tell={react ? undefined : pose}>{mark}</span>}
-            {react === "scream" && <span className="mg-cloth-flap-shriek" data-turned={turned || undefined}>きゃっ！</span>}
+            {react === "scream" && <span className="mg-cloth-flap-shriek" data-turned={turned || undefined}>{t("きゃっ！")}</span>}
           </span>
           <span className="mg-cloth-flap-boy mg-play-object" ref={boy} data-startled={boyStartled || undefined}><BoyFigure /></span>
           <span className="mg-cloth-flap-arch" />
@@ -500,12 +501,12 @@ export function clothFlapSkinFor(tuning: ClothTuning): CueTapSkin<ClothFlapParam
   return {
     tuning: (params) => walkFor(params).plan.tuning,
     rules: clothFlapRulesFor(tuning),
-    hintJa: "白く光る段に立った瞬間に「広げる」",
-    actionJa: "広げる",
-    actionHintJa: "階段を下りてくる人が、くぼみの前の白く光る段に立ったときに押します。立ち止まったり、一段戻ったり、跳んだりします。ほかの人にはつられないで。",
+    hintJa: t("白く光る段に立った瞬間に「広げる」"),
+    actionJa: t("広げる"),
+    actionHintJa: t("階段を下りてくる人が、くぼみの前の白く光る段に立ったときに押します。立ち止まったり、一段戻ったり、跳んだりします。ほかの人にはつられないで。"),
     // The practice's plain walk: no stop, no step back, no leap, nobody else.
-    practiceActionHintJa: "階段を下りてくる人が、くぼみの前の白く光る段に立ったときに押します。",
-    autoJa: "おまかせで広げています",
+    practiceActionHintJa: t("階段を下りてくる人が、くぼみの前の白く光る段に立ったときに押します。"),
+    autoJa: t("おまかせで広げています"),
     // The play ends as she reacts (her scream, her laugh at the cloth, her peering back), the host's finish over it…
     impactAt: ({ outcome, tapMs }, _still, params) => reactionOf(outcome, tapMs, walkFor(params)).at,
     // …and the field goes on to show the rest (after an early flap, the pigeon and her scream) before the result card.

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { defineMiniGame } from "../contract";
+import { t } from "../../i18n";
 
 /**
  * `say_together` (a skin of `rhythm_tap`): saying the words at the same moment as her. She counts 「せー」「の」 on a steady
@@ -31,26 +32,26 @@ import { defineMiniGame } from "../contract";
 export const sayTogether = defineMiniGame({
   id: "say_together",
   engine: "rhythm_tap",
-  titleJa: "一緒に言う",
+  titleJa: t("一緒に言う"),
   howToJa: "彼女の「せー」「の」の次の拍から、4つの言葉を1つずつ、彼女の言い方に合わせて「言う」を押し、声をそろえる（2つ目は少し遅れ、3つ目は伸ばし、息を吸ってから最後）。物語の結果は最初の言葉で決まる（約6秒）",
   // Her face only, no line on the result card: her first words follow at once in the story, and differ with the mood of
   // the choice before (delighted, or quiet and a little embarrassed); a line here would get ahead of one or the other.
   outcomes: [
-    { id: "together", labelJa: "声がそろった", noteJa: "最初の言葉を、彼女と同じ拍で言った（「の」の次の拍）", finishJa: "デーン！", reaction: { kind: "surprise" } },
-    { id: "early", labelJa: "先に言ってしまった", noteJa: "最初の言葉を、その拍より前に言った（「せー」から）", finishJa: "フライング！", finishTone: "plain",
+    { id: "together", labelJa: t("声がそろった"), noteJa: "最初の言葉を、彼女と同じ拍で言った（「の」の次の拍）", finishJa: t("デーン！"), reaction: { kind: "surprise" } },
+    { id: "early", labelJa: t("先に言ってしまった"), noteJa: "最初の言葉を、その拍より前に言った（「せー」から）", finishJa: t("フライング！"), finishTone: "plain",
       reaction: { kind: "surprise" } },
-    { id: "late", labelJa: "出遅れた", noteJa: "最初の言葉を、その拍より後に言った（終わるまで）", finishJa: "出遅れ！", finishTone: "plain", reaction: { kind: "oops" } },
+    { id: "late", labelJa: t("出遅れた"), noteJa: "最初の言葉を、その拍より後に言った（終わるまで）", finishJa: t("出遅れ！"), finishTone: "plain", reaction: { kind: "oops" } },
     // No call: she says them alone, and turns to look at the player.
-    { id: "silent", labelJa: "言わなかった", noteJa: "最後まで押さなかった（彼女だけが言う）", finishJa: null, reaction: { kind: "oops" } },
+    { id: "silent", labelJa: t("言わなかった"), noteJa: "最後まで押さなかった（彼女だけが言う）", finishJa: null, reaction: { kind: "oops" } },
   ],
   defaultAuto: "together",
   params: () => z.object({
     warmup: z.enum(["yes"]).optional().describe("練習用の短く簡単な遊び（yes。練習が自動で使う。物語の札には書かない）"),
   }).strict(),
   examples: [{}],
-  startJa: "息を吸う",
-  hintJa: "「せー」「の」の次から、彼女の言葉に合わせて「言う」",
-  goalJa: "「せー」「の」の後、彼女が言う4つの言葉に合わせて「言う」で声をそろえる",
+  startJa: t("息を吸う"),
+  hintJa: t("「せー」「の」の次から、彼女の言葉に合わせて「言う」"),
+  goalJa: t("「せー」「の」の後、彼女が言う4つの言葉に合わせて「言う」で声をそろえる"),
   controls: "rhythm",
   durationSec: 6,
   // Practice is the warm-up (rules.ts SAY_WARMUP_NUMBERS), not the real phrase.
@@ -60,7 +61,7 @@ export const sayTogether = defineMiniGame({
   // Her count is the beat (about 92 a minute): the scene's track stays, lowered (quietScene).
   music: "scene",
   timed: true,
-  keysJa: "Space・Enter で言う",
+  keysJa: t("Space・Enter で言う"),
   sounds: ["ui_tap", "local_word"],
   quietScene: true,
   art: [],

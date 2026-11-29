@@ -61,6 +61,7 @@ try {
   const ui = uiEnglishReport(process.cwd());
   console.log(`English screens: ${ui.total - ui.missing.length}/${ui.total} word(s) in English` +
     `${ui.unused.length ? `, ${ui.unused.length} English word(s) no screen uses` : ""}${verbose || !(ui.missing.length || ui.unused.length) ? "" : `; ${details}`}`);
+  if (ui.conflicts.length) warn(`Screen words with two different English in src/i18n/en/ (the game shows one of them): ${ui.conflicts.join(", ")}`);
   if (verbose) for (const word of ui.missing) console.log(`  No English: ${word}`);
   if (verbose) for (const word of ui.unused) console.log(`  English no screen uses: ${word}`);
   if (result.derivedImages) console.log(`Derived photo copies: ${result.derivedImages.count} (${result.derivedImages.made} encoded, the rest from the cache in node_modules/.cache/dreamscape/derived-images)`);

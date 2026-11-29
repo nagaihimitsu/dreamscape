@@ -3,6 +3,7 @@ import {
   cueTapMoment, cueTapOutcome, cueTapRules, cueTapScriptFairness, cueTapTuningFor, type CueTapRecord, type CueTapScript, type CueTapTuning,
 } from "../engines/cue_tap/engine";
 import type { CRICKET_BALLS, CRICKET_LET_GO } from "./definition";
+import { t } from "../../i18n";
 
 // The cricket's rules (docs/13 2.4): a cue_tap skin with a script. Her first delivery comes like any ball until it lands
 // on a crack in the dusty pitch and kicks up steeply over the bat and the bricks (a bouncer: leave it, and Sonia calls it
@@ -181,14 +182,14 @@ export function cricketTravel(plan: CricketPlan, ms: number): number {
  * was, so a player who plays again (`retry`, Debug's room) sees which way to move (「0.12秒早い」), or that it was at the bouncer.
  */
 export function cricketRating(record: CueTapRecord, plan: CricketPlan): MiniGameRating | null {
-  if (record !== null && cricketAtBouncer(plan, record)) return { stars: 1, scoreJa: "高い球に振った" };
+  if (record !== null && cricketAtBouncer(plan, record)) return { stars: 1, scoreJa: t("高い球に振った") };
   const engine = cueTapOutcome(record, plan.tuning);
   if (engine === "none" || record === null || !cricketCounts(plan, record)) return null;
   const off = record - cueTapMoment(plan.tuning);
   const seconds = (Math.abs(off) / 1000).toFixed(2);
   return {
     stars: engine === "clean" ? 3 : engine === "miss" ? 1 : 2,
-    scoreJa: engine === "clean" ? `ずれ ${seconds}秒` : `${seconds}秒${off < 0 ? "早い" : "遅い"}`,
+    scoreJa: engine === "clean" ? t("ずれ {seconds}秒", { seconds }) : off < 0 ? t("{seconds}秒早い", { seconds }) : t("{seconds}秒遅い", { seconds }),
   };
 }
 

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { defineMiniGame } from "../contract";
+import { t } from "../../i18n";
 
 /**
  * `golgappa_duel` (a skin of `rhythm_tap`): the Chandni Chowk date's golgappa duel. The vendor drops a golgappa into her
@@ -39,34 +40,34 @@ import { defineMiniGame } from "../contract";
 export const golgappaDuel = defineMiniGame({
   id: "golgappa_duel",
   engine: "rhythm_tap",
-  titleJa: "ゴルガッパの勝負",
+  titleJa: t("ゴルガッパの勝負"),
   howToJa: "屋台の男が器に落とすゴルガッパを、落ちるたびに「食べる」で食べる。速さが変わり、高く振りかぶるだけのフェイントもある。彼女は14個目で「バス」と手を上げる（旗が輪に重なる時）。一緒に「バス」か、もっと食べるか（その後は速く、1つ食べそびれるとむせる。約17秒）",
   outcomes: [
     // Her first breath only: the story's next lines (「引き分け！　今の、…」, 「…はい、水」, 「負けた……。」) are never said here.
-    { id: "together", labelJa: "二人同時に手を上げた", noteJa: "彼女が手を上げる0.15秒前から、自分の16個目を食べる前までに「バス」（15個目を食べそびれても）", finishJa: "同時！",
-      reaction: { kind: "surprise", linesJa: ["せーの、って言ってないのに"] } },
-    { id: "you_first", labelJa: "先に「バス」と言った", noteJa: "彼女が手を上げるより前に「バス」（12個目の手は冗談）", finishJa: "バス！",
-      reaction: { kind: "tease", linesJa: ["あれ、もうおしまい？", "ふふ、早い早い"] } },
-    { id: "choke", labelJa: "器にたまって、むせた", noteJa: "器に2つたまった（食べそびれるか、何もない時に押して「むせ」が3つたまると1つ残る。フェイントで押すと「むせ」が2つたまる。16個目からは、1つ食べそびれると次が落ちてくる。連打はむせる）", finishJa: "ごほっ！", finishTone: "oops",
-      reaction: { kind: "oops", linesJa: ["わっ、大丈夫！？"] } },
-    { id: "outlast", labelJa: "彼女より長く食べた", noteJa: "16個目を食べた後で「バス」か、むせずに最後まで食べ続けた（彼女の後は速く、フェイントもあり、16個目からは1つも食べそびれられない）", finishJa: "粘った！",
-      reaction: { kind: "surprise", linesJa: ["まだ食べるの！？", "え、どこに入ってるの？"] } },
+    { id: "together", labelJa: t("二人同時に手を上げた"), noteJa: "彼女が手を上げる0.15秒前から、自分の16個目を食べる前までに「バス」（15個目を食べそびれても）", finishJa: t("同時！"),
+      reaction: { kind: "surprise", linesJa: [t("せーの、って言ってないのに")] } },
+    { id: "you_first", labelJa: t("先に「バス」と言った"), noteJa: "彼女が手を上げるより前に「バス」（12個目の手は冗談）", finishJa: t("バス！"),
+      reaction: { kind: "tease", linesJa: [t("あれ、もうおしまい？"), t("ふふ、早い早い")] } },
+    { id: "choke", labelJa: t("器にたまって、むせた"), noteJa: "器に2つたまった（食べそびれるか、何もない時に押して「むせ」が3つたまると1つ残る。フェイントで押すと「むせ」が2つたまる。16個目からは、1つ食べそびれると次が落ちてくる。連打はむせる）", finishJa: t("ごほっ！"), finishTone: "oops",
+      reaction: { kind: "oops", linesJa: [t("わっ、大丈夫！？")] } },
+    { id: "outlast", labelJa: t("彼女より長く食べた"), noteJa: "16個目を食べた後で「バス」か、むせずに最後まで食べ続けた（彼女の後は速く、フェイントもあり、16個目からは1つも食べそびれられない）", finishJa: t("粘った！"),
+      reaction: { kind: "surprise", linesJa: [t("まだ食べるの！？"), t("え、どこに入ってるの？")] } },
   ],
   defaultAuto: "together",
   params: () => z.object({
     warmup: z.enum(["yes"]).optional().describe("練習用の短く簡単な遊び（yes。練習が自動で使う。物語の札には書かない）"),
   }).strict(),
   examples: [{}],
-  startJa: "勝負する",
-  hintJa: "落ちたら「食べる」。振りかぶるだけはフェイント。旗が彼女の「バス」",
-  goalJa: "落ちるたびに「食べる」（フェイントでは押さない）。彼女と一緒に「バス」か、速い残りも食べきるか",
+  startJa: t("勝負する"),
+  hintJa: t("落ちたら「食べる」。振りかぶるだけはフェイント。旗が彼女の「バス」"),
+  goalJa: t("落ちるたびに「食べる」（フェイントでは押さない）。彼女と一緒に「バス」か、速い残りも食べきるか"),
   controls: "rhythm",
   durationSec: 17,
   practice: { params: { warmup: "yes" } },
   countdown: "host",
   music: "scene",
   timed: true,
-  keysJa: "Space・Enter で食べる、S で「バス」",
+  keysJa: t("Space・Enter で食べる、S で「バス」"),
   sounds: ["cork_pop", "puri_crunch", "stamp", "snatch"],
   quietScene: true,
   art: [],

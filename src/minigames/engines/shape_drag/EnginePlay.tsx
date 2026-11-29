@@ -8,6 +8,7 @@ import {
   type ShapeStroke,
 } from "./engine";
 import "./engine.css";
+import { t } from "../../../i18n";
 
 // The shape_drag engine's play (docs/13 2.2): a square board in the middle of the field with the shape on it. One finger
 // drags a stroke across the board; the shape stretches under the finger while it drags, and when the finger lifts the
@@ -338,9 +339,9 @@ export function shapeDragPlay<Params, Outcome extends string>(skin: ShapeDragSki
           }));
         // The strokes left (a stroke limit), else the seconds left (a hand's end, or a time limit from the first stroke).
         const since = timer.current ? ms - timer.current.startedAt : 0;
-        const text = tuning.maxStrokes !== null ? `のこり${Math.max(0, tuning.maxStrokes - shape.current.strokes)}回`
-          : hand && !done ? `のこり${Math.max(0, Math.ceil((hand.endMs - ms) / 1000))}秒`
-            : tuning.timeMs !== null && !done ? `のこり${Math.max(0, Math.ceil((tuning.timeMs - since) / 1000))}秒` : shown;
+        const text = tuning.maxStrokes !== null ? t("のこり{count}回", { count: Math.max(0, tuning.maxStrokes - shape.current.strokes) })
+          : hand && !done ? t("のこり{seconds}秒", { seconds: Math.max(0, Math.ceil((hand.endMs - ms) / 1000)) })
+            : tuning.timeMs !== null && !done ? t("のこり{seconds}秒", { seconds: Math.max(0, Math.ceil((tuning.timeMs - since) / 1000)) }) : shown;
         if (text !== shown) {
           shown = text;
           latest.current.status(text);

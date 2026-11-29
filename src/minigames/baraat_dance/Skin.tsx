@@ -7,6 +7,7 @@ import {
   BARAAT_GAME, BARAAT_WARMUP_GAME, baraatExtraTaps, baraatFeet, type BaraatGame, type BaraatOutcome, type BaraatParams, type BaraatPhrase,
 } from "./rules";
 import "./skin.css";
+import { t } from "../../i18n";
 
 // The baraat dance's field (a rhythm_tap skin): the procession's street over the scene, warm with the procession's lights;
 // the band's drum at the bottom left, right over the lane's ring (one glance holds both), lighting on every beat (the
@@ -41,21 +42,21 @@ const RUN_FROM = 4;
 /** The procession's lights over the dark street: how many. */
 const LIGHTS = 6;
 /** Her line as the band speeds up (the heroine's quick reaction). */
-const HER_FASTER = "わ、速くなる！";
+const HER_FASTER = t("わ、速くなる！");
 /** What the field says as each phrase comes (none for the count-in and the first: the drum's count says it). */
 const PHRASE_WORDS: Partial<Record<BaraatPhrase["name"], string>> = {
-  chaal: "ずらして", burst: "細かく", break: "止まって！", faster: "テンポが上がる！", finale: "ラスト！",
+  chaal: t("ずらして"), burst: t("細かく"), break: t("止まって！"), faster: t("テンポが上がる！"), finale: t("ラスト！"),
 };
 
 /** The words over the lane and read out with 「踊る」: the story's dance's, and practice's warm-up's (its count and its beats only). */
 const WORDS = {
   dance: {
-    hintJa: "太鼓が4つ数えたら、印が輪に重なるたびに「踊る」。棒の印（休み）では押さない",
-    actionHintJa: "太鼓が鳴るたびに押します。最初の4つは数えるだけです。太鼓が止まる休み（レーンの棒の印）では押しません。拍の間に何度も押すと、足がもつれます。",
+    hintJa: t("太鼓が4つ数えたら、印が輪に重なるたびに「踊る」。棒の印（休み）では押さない"),
+    actionHintJa: t("太鼓が鳴るたびに押します。最初の4つは数えるだけです。太鼓が止まる休み（レーンの棒の印）では押しません。拍の間に何度も押すと、足がもつれます。"),
   },
   warmup: {
-    hintJa: "太鼓が2つ数えたら、印が輪に重なるたびに「踊る」",
-    actionHintJa: "太鼓が鳴るたびに押します。最初の2つは数えるだけです。拍の間に何度も押すと、足がもつれます。",
+    hintJa: t("太鼓が2つ数えたら、印が輪に重なるたびに「踊る」"),
+    actionHintJa: t("太鼓が鳴るたびに押します。最初の2つは数えるだけです。拍の間に何度も押すと、足がもつれます。"),
   },
 } as const;
 
@@ -237,13 +238,13 @@ export function baraatSkinFor(game: BaraatGame, words: { hintJa: string; actionH
         </span>
         {grade && (
           <span className="mg-baraat-dance-grade" data-kind={grade.kind} key={grade.at}>
-            {grade.kind === "perfect" ? "ぴったり" : "いいね"}
-            {grade.run >= RUN_FROM && <small>{grade.run}コンボ</small>}
+            {grade.kind === "perfect" ? t("ぴったり") : t("いいね")}
+            {grade.run >= RUN_FROM && <small>{t("{run}コンボ", { run: grade.run })}</small>}
           </span>
         )}
-        {restWord && !grade && <span className="mg-baraat-dance-grade" data-kind={restWord} data-testid="baraat-rest">{restWord === "kept" ? "ピタッ！" : "おっと！"}</span>}
+        {restWord && !grade && <span className="mg-baraat-dance-grade" data-kind={restWord} data-testid="baraat-rest">{restWord === "kept" ? t("ピタッ！") : t("おっと！")}</span>}
         {phrase && <span className="mg-baraat-dance-faster" key={phrase} data-testid="baraat-phrase">{phrase}</span>}
-        {tangleWord && <span className="mg-baraat-dance-tangle" data-testid="baraat-tangle">もつれそう</span>}
+        {tangleWord && <span className="mg-baraat-dance-tangle" data-testid="baraat-tangle">{t("もつれそう")}</span>}
       </div>
     );
   }
@@ -252,17 +253,17 @@ export function baraatSkinFor(game: BaraatGame, words: { hintJa: string; actionH
     tuning,
     rules: game.rules,
     hintJa: words.hintJa,
-    actionJa: "踊る",
+    actionJa: t("踊る"),
     actionHintJa: words.actionHintJa,
-    autoJa: "おまかせで踊っています",
+    autoJa: t("おまかせで踊っています"),
     stop: null,
     countIn,
     bigBeats,
-    statusJa: (summary) => (summary.came > 0 ? `のこり${beatCount - summary.came}拍` : ""),
+    statusJa: (summary) => (summary.came > 0 ? t("のこり{count}拍", { count: beatCount - summary.came }) : ""),
     // Under the card's score (rules.ts): the extra taps, when there were any (why a dance with every beat met stumbled).
     detailJa: (summary) => {
       const extra = baraatExtraTaps(summary);
-      return extra ? `余分に押した ${extra}回${summary.fooled ? `（休みで ${summary.fooled}回）` : ""}` : undefined;
+      return extra ? summary.fooled ? t("余分に押した {extra}回（休みで {fooled}回）", { extra, fooled: summary.fooled }) : t("余分に押した {extra}回", { extra }) : undefined;
     },
     endDelayMs: (_, still) => (still ? 300 : 600),
     Field: BaraatField,

@@ -5,6 +5,7 @@ import {
   type StepPickEnding, type StepPickMood, type StepPickPushResult, type StepPickRecord, type StepPickTuning,
 } from "./engine";
 import "./engine.css";
+import { t } from "../../../i18n";
 
 // The step_pick engine's play (docs/13 2.2): the skin's field shows the step on show (a price) and the other side's
 // patience (with moods, its mood now: round 3); three buttons sit at the bottom in thumb reach: the leave button (narrow,
@@ -215,7 +216,7 @@ export function stepPickPlay<Params, Outcome extends string>(skin: StepPickSkin<
                 onClick={(event) => { if (live) push(clock.at(event.timeStamp)); }}>{skin.pushJa}</button>
               <button ref={takeButton} type="button" className="primary mg-step-pick-take" data-testid="minigame-take"
                 aria-disabled={!canTake || undefined} aria-describedby={`${hintId}-take`}
-                aria-label={detail ? `${skin.takeJa}（${detail}）` : undefined}
+                aria-label={detail ? t("{label}（{detail}）", { label: skin.takeJa, detail }) : undefined}
                 onClick={(event) => onTake(event.timeStamp)}>
                 <span>{skin.takeJa}</span>
                 {detail && <small className="mg-step-pick-take-detail">{detail}</small>}

@@ -28,20 +28,26 @@ export function uiWords(root: string): Set<string> {
 }
 
 /** The English of src/i18n/en/*.json: the Japanese → its English (an empty English counts as none). */
-export function uiEnglish(root: string): Map<string, string> {
+export function uiEnglish(root: string, conflicts: string[] = []): Map<string, string> {
   const directory = path.join(root, "src/i18n/en");
   const english = new Map<string, string>();
   for (const name of readdirSync(directory).filter((item) => item.endsWith(".json")).sort()) {
     const file = JSON.parse(readFileSync(path.join(directory, name), "utf8")) as Record<string, unknown>;
-    for (const [ja, en] of Object.entries(file)) if (typeof en === "string" && en.trim()) english.set(ja, en);
+    for (const [ja, en] of Object.entries(file)) {
+      if (typeof en !== "string" || !en.trim()) continue;
+      // One table for every screen: the same Japanese has one English (the game would use the last file's).
+      if (english.has(ja) && english.get(ja) !== en) conflicts.push(`${ja}（${name}）`);
+      english.set(ja, en);
+    }
   }
   return english;
 }
 
 /** How many words have English, which have none, and the English no code asks for. */
-export function uiEnglishReport(root: string): { total: number; missing: string[]; unused: string[] } {
+export function uiEnglishReport(root: string): { total: number; missing: string[]; unused: string[]; conflicts: string[] } {
   const words = uiWords(root);
-  const english = uiEnglish(root);
+  const conflicts: string[] = [];
+  const english = uiEnglish(root, conflicts);
   return { total: words.size, missing: [...words].filter((word) => !english.has(word)),
-    unused: [...english.keys()].filter((word) => !words.has(word)) };
+    unused: [...english.keys()].filter((word) => !words.has(word)), conflicts };
 }

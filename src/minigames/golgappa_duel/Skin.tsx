@@ -7,6 +7,7 @@ import {
   GOLGAPPA_GAME, GOLGAPPA_HER_BLUFF, GOLGAPPA_HER_STOP, GOLGAPPA_WARMUP_GAME, golgappaDetail, type GolgappaGame, type GolgappaOutcome, type GolgappaParams,
 } from "./rules";
 import "./skin.css";
+import { inEnglish, t } from "../../i18n";
 
 // The golgappa duel's field (a rhythm_tap skin): the stall's counter from the customer's side, her leaf bowl on the left
 // with her behind it, the player's on the right, the vendor's hand above. The hand holds the next golgappa over a bowl and
@@ -40,14 +41,14 @@ const BLUFF_MS = 900;
 /** The onlookers count aloud from this golgappa of the player's on (「周りの客が数を数え出す」), each word this long. */
 const COUNT_FROM = 10;
 const COUNT_MS = 520;
-const COUNT_WORDS = ["", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二", "十三", "十四", "十五", "十六", "十七", "十八", "十九", "二十"];
+const COUNT_WORDS = inEnglish ? Array.from({ length: 21 }, (_, index) => (index ? String(index) : "")) : ["", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二", "十三", "十四", "十五", "十六", "十七", "十八", "十九", "二十"];
 /**
  * Her line as her 13th goes down: the next one is her last. In her bubble beside her face (not the host's reaction in
  * the corner), where her 「バス！」 takes its place as her hand goes up: one place to watch, never both at once.
  */
-const HER_NEXT_IS_LAST = "わたし、次でバス";
+const HER_NEXT_IS_LAST = t("わたし、次でバス");
 /** Her bluff's words beside her face (not a reaction: the field's own), before and after the joke. */
-const BLUFF_WORDS = ["バ……", "バ……なんてね"] as const;
+const BLUFF_WORDS = [t("バ……"), t("バ……なんてね")] as const;
 /** The host shows her reactions at most this often (with a little to spare). */
 const REACT_APART_MS = 1600;
 
@@ -282,18 +283,18 @@ export function golgappaSkinFor(game: GolgappaGame): RhythmTapSkin<GolgappaParam
         {gaugeSize > 0 && (
           <span className="mg-golgappa-duel-gauge" data-full={gauge >= gaugeSize - 1 || undefined} style={{ left: `${YOU.x + 19}%`, top: `${YOU.y - 4}%` }}>
             {Array.from({ length: gaugeSize }, (_, index) => <span key={index} className="mg-golgappa-duel-drop" data-filled={index < gauge || undefined} />)}
-            <small>むせ</small>
+            <small>{t("むせ")}</small>
           </span>
         )}
         <span className="mg-golgappa-duel-fall mg-play-object" ref={herFall}><Puri art={art.puri} /></span>
         <span className="mg-golgappa-duel-fall mg-golgappa-duel-fall-you mg-play-object" ref={yourFall}><Puri art={art.puri} /></span>
         {bite && !choked && (
-          <span className="mg-golgappa-duel-bite" data-kind={bite} style={{ left: `${YOU.x}%`, top: `${YOU.y - 17}%` }}>{bite === "perfect" ? "パリッ！" : "パリッ"}</span>
+          <span className="mg-golgappa-duel-bite" data-kind={bite} style={{ left: `${YOU.x}%`, top: `${YOU.y - 17}%` }}>{bite === "perfect" ? t("パリッ！") : t("パリッ")}</span>
         )}
-        {clack && !bite && !cough && !choked && feintWord !== "fooled" && <span className="mg-golgappa-duel-clack" style={{ left: `${YOU.x}%`, top: `${YOU.y - 16}%` }}>カチッ</span>}
-        {feintWord === "fooled" && <span className="mg-golgappa-duel-feint" data-testid="golgappa-feint" style={{ left: `${YOU.x}%` }}>フェイント！</span>}
-        {feintWord === "kept" && <span className="mg-golgappa-duel-seen" data-testid="golgappa-seen" style={{ left: `${YOU.x}%`, top: `${YOU.y - 17}%` }}>見切った！</span>}
-        {crowd && <span className="mg-golgappa-duel-crowd" key={crowd}>{crowd}！</span>}
+        {clack && !bite && !cough && !choked && feintWord !== "fooled" && <span className="mg-golgappa-duel-clack" style={{ left: `${YOU.x}%`, top: `${YOU.y - 16}%` }}>{t("カチッ")}</span>}
+        {feintWord === "fooled" && <span className="mg-golgappa-duel-feint" data-testid="golgappa-feint" style={{ left: `${YOU.x}%` }}>{t("フェイント！")}</span>}
+        {feintWord === "kept" && <span className="mg-golgappa-duel-seen" data-testid="golgappa-seen" style={{ left: `${YOU.x}%`, top: `${YOU.y - 17}%` }}>{t("見切った！")}</span>}
+        {crowd && <span className="mg-golgappa-duel-crowd" key={crowd}>{t("{crowd}！", { crowd })}</span>}
         {bluff > 0 && (
           <span className="mg-golgappa-duel-say mg-golgappa-duel-bluff" data-joke={bluff === 2 || undefined} data-testid="golgappa-bluff" style={{ left: `${HER.x + 17}%` }}>
             <Palm />{BLUFF_WORDS[bluff - 1]}
@@ -301,10 +302,10 @@ export function golgappaSkinFor(game: GolgappaGame): RhythmTapSkin<GolgappaParam
         )}
         {warning && <span className="mg-golgappa-duel-say mg-golgappa-duel-warn" data-testid="golgappa-warn" style={{ left: `${HER.x + 17}%` }}>{HER_NEXT_IS_LAST}</span>}
         <span ref={herSay} className="mg-golgappa-duel-say mg-golgappa-duel-say-her" data-shown={herStopped || undefined} style={{ left: `${HER.x + 17}%` }}>
-          <Palm />バス！
+          <Palm />{t("バス！")}
         </span>
-        {youStopped && <span className="mg-golgappa-duel-say" style={{ left: `${YOU.x}%`, top: `${YOU.y - 24}%` }}>バス！</span>}
-        {(choked || cough) && <span className="mg-golgappa-duel-say mg-golgappa-duel-say-choke" style={{ left: `${YOU.x}%`, top: `${YOU.y - 24}%` }}>ごほっ</span>}
+        {youStopped && <span className="mg-golgappa-duel-say" style={{ left: `${YOU.x}%`, top: `${YOU.y - 24}%` }}>{t("バス！")}</span>}
+        {(choked || cough) && <span className="mg-golgappa-duel-say mg-golgappa-duel-say-choke" style={{ left: `${YOU.x}%`, top: `${YOU.y - 24}%` }}>{t("ごほっ")}</span>}
         {!warmup && <span className="mg-golgappa-duel-count" style={{ left: `${HER.x}%` }}><small>{names.heroine}</small>{herCount}</span>}
         <span className="mg-golgappa-duel-count" style={{ left: `${YOU.x}%` }}><small>{names.player}</small>{yourCount}</span>
       </div>
@@ -314,16 +315,16 @@ export function golgappaSkinFor(game: GolgappaGame): RhythmTapSkin<GolgappaParam
   return {
     tuning,
     rules: game.rules,
-    hintJa: warmup ? "器に落ちたら「食べる」" : "落ちたら「食べる」。振りかぶるだけはフェイント。旗が彼女の「バス」",
-    actionJa: "食べる",
-    actionHintJa: warmup ? "自分の器にゴルガッパが落ちるたびに押します。"
-      : "自分の器にゴルガッパが落ちるたびに押します。屋台の男が手を高く振りかぶって何も落とさない時（フェイント）や、何もない時に押すと、むせそうになります。",
-    autoJa: "おまかせで食べています",
+    hintJa: warmup ? t("器に落ちたら「食べる」") : t("落ちたら「食べる」。振りかぶるだけはフェイント。旗が彼女の「バス」"),
+    actionJa: t("食べる"),
+    actionHintJa: warmup ? t("自分の器にゴルガッパが落ちるたびに押します。")
+      : t("自分の器にゴルガッパが落ちるたびに押します。屋台の男が手を高く振りかぶって何も落とさない時（フェイント）や、何もない時に押すと、むせそうになります。"),
+    autoJa: t("おまかせで食べています"),
     // The practice teaches 「食べる」 only: no 「バス」, no flag of hers.
-    stop: warmup ? null : { labelJa: "バス", hintJa: `もう十分、と手を上げます。押すと勝負が終わります。彼女は${GOLGAPPA_HER_STOP}個目で手を上げます（レーンの旗が輪に重なる時。${GOLGAPPA_HER_BLUFF}個目の手は冗談です）。` },
-    partner: warmup ? undefined : { atMs: handMs, flagJa: "バス" },
+    stop: warmup ? null : { labelJa: t("バス"), hintJa: t("もう十分、と手を上げます。押すと勝負が終わります。彼女は{stop}個目で手を上げます（レーンの旗が輪に重なる時。{bluff}個目の手は冗談です）。", { stop: GOLGAPPA_HER_STOP, bluff: GOLGAPPA_HER_BLUFF }) },
+    partner: warmup ? undefined : { atMs: handMs, flagJa: t("バス") },
     restRevealMs: numbers.feintTellMs,
-    statusJa: (summary) => (summary.came > 0 ? `${summary.came}個目` : ""),
+    statusJa: (summary) => (summary.came > 0 ? t("{count}個目", { count: summary.came }) : ""),
     // The card's score (rules.ts golgappaRating), and under it what ★3 asks for when a play with her or past her missed it
     // (the practice has no card).
     detailJa: warmup ? () => undefined : golgappaDetail,

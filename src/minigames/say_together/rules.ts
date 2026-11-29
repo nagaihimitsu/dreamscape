@@ -1,5 +1,6 @@
 import type { MiniGameRating, MiniGameRules } from "../contract";
 import { rhythmTapEnd, rhythmTapFairness, type RhythmTapRecord, type RhythmTapTuning } from "../engines/rhythm_tap/engine";
+import { t } from "../../i18n";
 
 // Saying it together (docs/13 2.4): a rhythm_tap skin. She counts 「せー」「の」 on a steady beat and says the four words
 // after it (ヤートリーガン、クリプヤー、ディヤーン、デーン！) the way the phrase is said (round 3, 2026-11-14): the first on
@@ -180,7 +181,7 @@ function sayGameAt(numbers: SayNumbers, { countAt, wordsAt, holdAt, breathAt }: 
     const { outcome, together } = judge(record);
     if (outcome === "silent") return null;
     const stars = outcome === "together" ? (together === wordCount ? 3 : 2) : together >= 2 ? 2 : 1;
-    return { stars, scoreJa: `${together}語そろった（${wordCount}語中）` };
+    return { stars, scoreJa: t("{together}語そろった（{total}語中）", { together, total: wordCount }) };
   };
   /** 「おまかせ」: the first word as the outcome asks (half way into its side), the others on her words; silent says none. */
   const autoRecord = (outcome: SayTogetherOutcome): SayRecord => {
@@ -236,5 +237,5 @@ export function sayFirstDetail(judgement: SayJudgement, game: SayGame = SAY_GAME
   if (judgement.firstMs === null) return undefined;
   const off = judgement.firstMs - game.wordsAt[0];
   const seconds = (Math.abs(off) / 1000).toFixed(2);
-  return judgement.outcome === "together" ? `出だし ${seconds}秒差` : `出だし ${seconds}秒${off < 0 ? "早い" : "遅い"}`;
+  return judgement.outcome === "together" ? t("出だし {seconds}秒差", { seconds }) : off < 0 ? t("出だし {seconds}秒早い", { seconds }) : t("出だし {seconds}秒遅い", { seconds });
 }

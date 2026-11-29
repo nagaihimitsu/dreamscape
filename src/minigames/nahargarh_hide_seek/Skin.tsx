@@ -7,6 +7,7 @@ import {
   HIDE_SEEK_DOORS, HIDE_SEEK_TUNING, hideSeekGameFor, hideSeekPeek, hideSeekRulesFor, type HideSeekOutcome, type HideSeekParams, type HideSeekTuning,
 } from "./rules";
 import "./skin.css";
+import { t } from "../../i18n";
 
 // The hide-and-seek's field (a search skin): a stretch of the palace corridor, a row of identical arched doors on one wall
 // that runs on past the screen's edge (it scrolls), under the ceiling's beams and the wall lamps' light. She plays too
@@ -50,10 +51,10 @@ const FOUND_CHIME_VOLUME = 0.7;
 const FOUND_BURST_SIZE = 1.5;
 const SOUNDS = { creak: "door_creak", call: "ui_tap", pigeon: "pigeon_flutter", chime: "quiz_correct" } as const;
 /** Her giggle in a call's echo, louder the second time (the third call brings her out). */
-const CALL_GIGGLE_JA = ["ふふっ", "くすくす"] as const;
-const ASK_JA = "……まだかな";
-const PEEK_JA = "ちらっ";
-const GASP_JA = "っ！";
+const CALL_GIGGLE_JA = [t("ふふっ"), t("くすくす")] as const;
+const ASK_JA = t("……まだかな");
+const PEEK_JA = t("ちらっ");
+const GASP_JA = t("っ！");
 
 /** Where her door is against the corridor's view: in it (its middle shows), or out of it on the left or the right. */
 type Side = "door" | "left" | "right";
@@ -92,15 +93,15 @@ export function hideSeekLean(door: number, target: number, warm = HIDE_SEEK_TUNI
 /** What an opened empty room says, for its door's name (the same lean the picture shows; a cold room is quiet). */
 export function hideSeekRoomJa(event: HideSeekRoomEvent, door: number, target: number, warm = HIDE_SEEK_TUNING.warmDoors): string {
   const { toward, next } = hideSeekLean(door, target, warm);
-  if (!toward) return "しんとしている";
-  const side = toward === "right" ? "右" : "左";
-  if (next) return `${side}の壁の向こうで、小さな声がした`;
+  if (!toward) return t("しんとしている");
+  const side = toward === "right" ? t("右") : t("左");
+  if (next) return t("{side}の壁の向こうで、小さな声がした", { side });
   switch (event) {
-    case "dust": return `ほこりが${side}へ流れた`;
-    case "pigeon": return `鳩が${side}へ飛んでいった`;
-    case "curtain": return `布が${side}へなびいた`;
-    case "steps": return `足あとが${side}へ続いている`;
-    case "portrait": return `絵の目が${side}を見ている`;
+    case "dust": return t("ほこりが{side}へ流れた", { side });
+    case "pigeon": return t("鳩が{side}へ飛んでいった", { side });
+    case "curtain": return t("布が{side}へなびいた", { side });
+    case "steps": return t("足あとが{side}へ続いている", { side });
+    case "portrait": return t("絵の目が{side}を見ている", { side });
   }
 }
 
@@ -119,8 +120,8 @@ export function hideSeekStatus(view: SearchView, calls: number): string {
   const opened = view.searched.length;
   const called = view.presses.call ?? 0;
   // Before the last call, the warning in place of the calls' count (the button says 「最後に呼ぶ」 too).
-  const callsJa = lastCallNext(view, calls) ? "次で出てくる" : called ? `呼んだ ${called}回` : "";
-  return [callsJa, opened ? `開けた扉 ${opened}` : ""].filter(Boolean).join("・");
+  const callsJa = lastCallNext(view, calls) ? t("次で出てくる") : called ? t("呼んだ {count}回", { count: called }) : "";
+  return [callsJa, opened ? t("開けた扉 {count}", { count: opened }) : ""].filter(Boolean).join(t("・"));
 }
 
 /** What happens in an empty room (drawn over the room's picture, inside the doorway), leaning toward her door or nowhere. */
@@ -273,7 +274,7 @@ const hideSeekFieldFor = (tuning: HideSeekTuning) => function HideSeekField({ se
     const at = view.nudge;
     if (at === null) return undefined;
     kitRef.current.react("tease");
-    say("giggle", "くすっ", at);
+    say("giggle", t("くすっ"), at);
     return undefined;
   }, [view.nudge, target]);
   // Her moments on the play's clock: she peeks out of her door and ducks back (the door ajar a while), until she is found
@@ -335,7 +336,7 @@ const hideSeekFieldFor = (tuning: HideSeekTuning) => function HideSeekField({ se
             const hers = door === target;
             const event = events[door];
             const lean = hideSeekLean(door, target, tuning.warmDoors);
-            const label = `扉${door + 1}${open && hers ? "：見つけた" : open && event ? `：空っぽの部屋。${hideSeekRoomJa(event, door, target, tuning.warmDoors)}` : ""}`;
+            const label = open && hers ? t("扉{number}：見つけた", { number: door + 1 }) : open && event ? t("扉{number}：空っぽの部屋。{room}", { number: door + 1, room: hideSeekRoomJa(event, door, target, tuning.warmDoors) }) : t("扉{number}", { number: door + 1 });
             return (
               <button key={door} type="button" ref={(element) => { doors.current[door] = element; }} className="mg-nahargarh-hide-seek-bay"
                 data-testid={`minigame-spot-${door}`} data-open={open || undefined}
@@ -407,12 +408,12 @@ const hideSeekFieldFor = (tuning: HideSeekTuning) => function HideSeekField({ se
 export const hideSeekSkinFor = (tuning: HideSeekTuning): SearchSkin<HideSeekParams, HideSeekOutcome> => ({
   game: hideSeekGameFor(tuning),
   rules: hideSeekRulesFor(tuning),
-  hintJa: "扉を押して開ける。廊下は横に続いている",
+  hintJa: t("扉を押して開ける。廊下は横に続いている"),
   buttons: [{
-    id: "call", labelJa: (view) => (lastCallNext(view, tuning.calls) ? "最後に呼ぶ" : "名前を呼ぶ"), tone: "secondary",
-    hintJa: `廊下に向かって、彼女の名前を呼びます。こだまの中に、返事がまじるかもしれません。${tuning.calls}回目で、彼女が出てきます。`,
+    id: "call", labelJa: (view) => (lastCallNext(view, tuning.calls) ? t("最後に呼ぶ") : t("名前を呼ぶ")), tone: "secondary",
+    hintJa: t("廊下に向かって、彼女の名前を呼びます。こだまの中に、返事がまじるかもしれません。{calls}回目で、彼女が出てきます。", { calls: tuning.calls }),
   }],
-  autoJa: "おまかせで探しています",
+  autoJa: t("おまかせで探しています"),
   // Her in the open door, the last echo, or her peeking from the corner, before the outcome shows.
   endDelayMs: (ending, still) => (still ? 700 : ending.kind === "found" ? 1400 : ending.kind === "button" ? 1300 : 1500),
   statusJa: (view) => hideSeekStatus(view, tuning.calls),
