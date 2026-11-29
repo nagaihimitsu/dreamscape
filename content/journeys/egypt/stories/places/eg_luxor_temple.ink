@@ -100,7 +100,7 @@ INCLUDE modules.ink
 # speaker: narrator
 大きな中庭に入ると、ザイナブは立ち止まり、杖の先で上を指した。
 # speaker: narrator
-柱の並ぶ中庭の壁の、ずっと上。さっき外から見たモスクの扉が、宙に浮いたような高さにある。
+柱の並ぶ中庭の壁の、ずっと上。さっき外から見えたモスクの、古い木の扉が、宙に浮いたような高さにある。
 # speaker: enemy
 見上げなさい
 -> quiz(1) ->
@@ -216,7 +216,7 @@ INCLUDE modules.ink
 # background: eg_bg_luxor_temple
 { quiz_correct:
     # speaker: enemy
-    そう。年に一度、神さまの像がこの道を運ばれて、こっちのアメンに会いに来たんだ
+    そう。年に一度、神さまの像がカルナックから運ばれて、こっちのアメンに会いに来たんだ
 - else:
     # speaker: enemy
     この神殿に向けてさ。年に一度のオペトの祭りで、神さまの像がカルナックから運ばれてきた
@@ -255,7 +255,7 @@ INCLUDE modules.ink
 祭りの船だよ。わたしが作った。来年の祭りに来られないなら、これで見なさい
 # speaker: heroine
 # emotion: shy
-いいんですか……。カイロまで、手で持っていきます。割らないように
+いいんですか……。カイロまで、手で持っていきます。なくさないように
 # speaker: enemy
 モスクへは、この子と上がる。あんたたちは、あとでうちへおいで。西の岸だよ。お茶を出す
 # speaker: eg_yusuf

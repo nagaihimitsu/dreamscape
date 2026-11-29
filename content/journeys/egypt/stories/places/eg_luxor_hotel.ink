@@ -26,7 +26,9 @@ INCLUDE modules.ink
 # unnamed
 笑ったね。笑った人は、乗る決まり。……あ、返事は「サバーフ・インヌール」。光の朝を、って意味
 # speaker: heroine
-サバーフ・インヌール。……でも、地図だと、宿はすぐそこですよね。わたし、歩きたいな。一晩、列車に揺られてたから
+サバーフ・インヌール。……でも、地図だと、宿はすぐそこですよね
+# speaker: heroine
+わたし、歩きたいな。一晩、列車に揺られてたから
 # speaker: eg_yusuf
 # cutin: name
 ユースフ。歩く客からは、お金を取らない主義なんだ。……今日だけね
@@ -35,12 +37,14 @@ INCLUDE modules.ink
 # speaker: eg_yusuf
 こっちの岸は、生きてる人の岸。神殿と、町と、駅。向こうの岸は、王さまたちの墓ばかり。死んだ人の岸だよ
 # speaker: narrator
-{heroine_name}が鞄から、カイロの宿でもらった絵はがきを出した。表はスフィンクス。裏に、夢の碑文の一節と、何も書いていない余白。
+{heroine_name}が鞄から、カイロの宿でもらった絵はがきを出した。
+# speaker: narrator
+表はスフィンクス。裏には、夢の碑文の一節と、何も書いていない余白。
 # speaker: eg_yusuf
 夢の王さまの墓？　なら谷だ。渡し船で西へ渡って、そのまた奥。……中に入れるかは、その日の掲示しだい
 # speaker: heroine
 # emotion: smile
-その日しだい、か。……会えるといいな。続きの手がかり、谷にあるかもしれないし
+その日しだい、か。……入れるといいな。続きの手がかり、谷にあるかもしれないし
 # speaker: eg_yusuf
 宿はそこの角。次は乗ってよ。カーターが泣くから
 -> END
@@ -86,7 +90,7 @@ INCLUDE modules.ink
 宿の屋上に上がると、川の向こうに、草木のない茶色の山並みが続いていた。西の岸だ。
 # speaker: heroine
 # emotion: smile
-サバーフ・イル＝ヘール。……昨日、覚えたの。返事は？
+サバーフ・イル＝ヘール。……駅で、覚えたの。返事は？
 * [「サバーフ・インヌール」 # option: answer_light]
     # speaker: heroine
     # reaction: heroine,happy,music
@@ -123,7 +127,9 @@ INCLUDE modules.ink
 # speaker: narrator
 夕方。西の岸の渡し場で、青い渡し船が、人で埋まるのを待っていた。
 # speaker: narrator
-ザイナブの家で、お茶を何杯もごちそうになった帰りだった。見送りに、ユースフと、杖をついたザイナブが岸まで出てきている。
+ザイナブの家で、お茶を何杯もごちそうになった帰りだった。
+# speaker: narrator
+見送りに、ユースフと、杖をついたザイナブが岸まで出てきている。
 # speaker: eg_yusuf
 今日のお茶、祖母がいちばんいいグラスを出したんだ。僕には、ふだんのしか出さないのに
 # speaker: enemy
@@ -154,15 +160,15 @@ INCLUDE modules.ink
 はい。……何を書くかは、まだ決めてないけど
 # speaker: enemy
 決めてないのに、書くって言える人は、書くよ
-{ cond("item eg_luxor_boat_model held"):
-    # speaker: narrator
-    # item_out: eg_luxor_boat_model
-    {heroine_name}は、もらった船の模型を、膝の上で両手に包んでいた。
-}
 # speaker: narrator
 最後の一人が乗りこむと、船はゆっくり岸を離れた。
 # speaker: narrator
 岸に残った二人が、小さくなっていく。ユースフは大きく手を振り、ザイナブは杖を一度だけ上げた。
+{ cond("item eg_luxor_boat_model held"):
+    # speaker: narrator
+    # item_out: eg_luxor_boat_model
+    {heroine_name}は、もらった木の船を、両手で包むように持っていた。
+}
 # speaker: narrator
 振り向くと、西の岸の山の向こうへ、日が沈んでいくところだった。
 # speaker: heroine
@@ -175,10 +181,10 @@ INCLUDE modules.ink
     ねえ。カイロに戻ったら、行きたい所があるの。ギザの……ううん、まだ内緒
     # speaker: heroine
     # emotion: teasing
-    言ったら、行き先を決めるのがあなたになっちゃうから。今度は、わたしが決める
+    着くまで、言わない。今度の行き先は、わたしが決めたから
 - romance_stage == 2:
     # speaker: heroine
-    ルクソール、来てよかった。一人だったら、あの馬車に、言われるまま乗ってたと思う
+    ルクソール、来てよかった。前のわたしなら、あの馬車に、言われるまま乗ってたと思う
     # speaker: heroine
     # emotion: smile
     歩きたいって、言ってみてよかった

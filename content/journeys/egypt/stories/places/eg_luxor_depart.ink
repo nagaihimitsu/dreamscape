@@ -28,7 +28,9 @@ INCLUDE modules.ink
 # speaker: heroine
 帰りの切符、まだ決めてなかったね。……行きと同じ表だよ
 # speaker: narrator
-{heroine_name}が携帯の予約の画面を見せた。寝台は、二人で一部屋か、一人ずつの部屋。新しく改装した車両は、少し高い。
+{heroine_name}が携帯の予約の画面を見せた。
+# speaker: narrator
+寝台は、二人で一部屋か、一人ずつの部屋。新しく改装した車両は、少し高い。
 # speaker: narrator
 いちばん安いのは、同じ夜に北へ走る、座席の列車だ。
 # speaker: heroine
@@ -62,7 +64,7 @@ INCLUDE modules.ink
     # money: -8080
     # speaker: heroine
     # emotion: smile
-    座ったまま、一晩。……でも、窓の外はずっと見ていられるね
+    座ったまま、一晩。……でも、窓の外の灯り、ずっと数えていられるね
 - -> platform
 
 = kept_seat
@@ -76,21 +78,16 @@ INCLUDE modules.ink
 * [「その座席で帰ろう」 # option: kept_seat]
     # speaker: heroine
     # emotion: smile
-    うん。座ったまま一晩。……でも、窓の外はずっと見ていられるね
+    うん。座ったまま一晩。……窓の外の灯り、一緒に数えようね
 - -> platform
 
 = platform
 # speaker: narrator
 # se: whistle
-ホームの端で、制服の男が笛を短く吹いた。北行きの寝台車の乗務員だ。
-{ cond("met eg_samir"):
-    # speaker: eg_samir
-    おや、行きの列車でもお会いしましたね。サミールです
-- else:
-    # speaker: eg_samir
-    # cutin: name
-    寝台車の乗務員の、サミールです
-}
+ホームの端で、制服の男が笛を短く吹いた。
+# speaker: eg_samir
+# cutin: name
+サミールです。寝台車の乗務員をしております。夜中のノックは三回。三回なら、わたしです
 # speaker: eg_samir
 今夜は、少し遅れて入ってきます。ご心配なく。遅れるのも、予定のうちです
 # speaker: heroine
@@ -239,7 +236,7 @@ INCLUDE modules.ink
     列車が動きだしても、{heroine_name}は窓の外を見たままだった。暗い畑の向こうに、ときどき小さな灯りが流れていく。
     # speaker: heroine
     # emotion: serious
-    ごめん。今は、うまく話せない。……明日の朝、ちゃんと話すね
+    今は、うまく話せない。……明日の朝、ちゃんと話したい
     # speaker: narrator
     それきり彼女は、窓の方を向いて目を閉じた。
 - else:
