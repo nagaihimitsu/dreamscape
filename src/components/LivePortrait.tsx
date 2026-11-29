@@ -1,7 +1,7 @@
 import { motionReduced } from "./reduced-motion";
 import { useEffect, useRef } from "react";
 import type { MeshAvatar, Rig } from "mesh-avatar";
-import { sharedFaceAssets } from "./live-portrait-assets";
+import { livePortraitAssets, spriteFolderOf } from "./live-portrait-assets";
 import { lineVoiceLevel, lineVoicePlaying } from "./useVoice";
 
 // The moving standing picture (2026-11-19 user decision; authoring/LIVE_PORTRAIT_TRIAL.md): a pose's mesh-avatar folder
@@ -24,19 +24,24 @@ const namesOf = (sheet: unknown): string[] => {
 };
 
 /**
- * Loads a moving picture: from its folder alone, or with the face drawings of a shared face folder (`avatarFace`:
- * the outfit's folder then holds only its rig and layers).
+ * Loads a moving picture: its rig and layers from its folder, its face drawings from a shared face folder
+ * (`avatarFace`) or else from its own built/sprites/ (an outfit without them moves with its layered eyes and mouth).
+ * The files are named for mesh-avatar by live-portrait-assets.ts (the drawings are served as WebP).
  */
 async function loadAvatar(node: HTMLCanvasElement, folder: string, face: string | undefined): Promise<MeshAvatar> {
   const base = import.meta.env.BASE_URL;
   // The folder fills the portrait's box as its still picture does (contain, standing on the bottom edge).
   const fit = { padTop: 0, padSide: 0 };
   const runtime = await import("mesh-avatar");
-  if (!face) return runtime.loadMeshAvatar(node, `${base}${folder}`, fit);
+  const spriteFolder = `${base}${spriteFolderOf(folder, face)}`;
+  const sheet = json(`${spriteFolder}sprites.json`);
   const [rig, layers, sprites] = await Promise.all([
-    json(`${base}${folder}rig.json`), json(`${base}${folder}built/layers.json`), json(`${base}${face}sprites.json`),
+    json(`${base}${folder}rig.json`), json(`${base}${folder}built/layers.json`),
+    // An outfit's own face drawings are optional (validateAvatarFolder); the shared face folder is not.
+    face ? sheet : sheet.catch(() => null),
   ]);
-  const assets = sharedFaceAssets(`${base}${folder}`, `${base}${face}`, namesOf(layers), namesOf(sprites));
+  const folders = { folder: `${base}${folder}`, sprites: sprites ? spriteFolder : null };
+  const assets = livePortraitAssets(folders, namesOf(layers), namesOf(sprites));
   return runtime.createMeshAvatar(node, { rig: rig as Rig, assets, ...fit });
 }
 

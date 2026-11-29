@@ -7,13 +7,16 @@ swin_unet/art 2x model as ONNX from huggingface.co/deepghs/waifu2x_onnx, downloa
 and checked by its SHA-256). A plain resize adds no detail; the upscaler redraws the lines sharp at the new size.
 
 A file is upscaled only while it is still at the rig's pixels (its rectangle in layers.json / sprites.json, or the whole
-canvas), so running this again does nothing to what is already done:
+canvas), so running this again does nothing to what is already done. It works on the lossless originals (PNG), which
+lie below authoring/ at the served paths (public/assets/X -> authoring/X); npm run images:optimize -- --write then makes
+the served WebP from them:
   --originals DIR   every PNG in DIR at the rig's canvas size (an outfit's still pictures, authoring/…/standing_01/)
-  --avatar DIR      a moving picture's folder: built/base.png and its eye layers (built/layers.json), and its own face
-                    drawings (built/sprites/ by its sprites.json) if it has them. hairmask.png stays: it is never drawn.
-  --face DIR        a shared face folder (its sprites.json), e.g. public/assets/characters/heroine/face/standing_01/
+  --avatar DIR      a moving picture's served folder (public/assets/…/avatar/): the originals of built/base and its eye
+                    layers (by built/layers.json), and of its own face drawings (by built/sprites/sprites.json) if it
+                    has them. hairmask.png, served as it is, stays: it is never drawn.
+  --face DIR        a shared face folder as served (its sprites.json), e.g. public/assets/characters/heroine/face/standing_01/
 The JSON files are not changed: the rig, the rectangles and the meshes stay at the rig's pixels (mesh-avatar
-0.8.0-dreamscape.4 draws the finer pictures over them). Then run npm run images:optimize -- --write for the WebP.
+0.8.0-dreamscape.4 draws the finer pictures over them).
 
   uv run --with pillow --with numpy --with onnxruntime python \\
     authoring/characters/heroine/default_01/mesh_avatar/upscale-2x.py --originals <dir> --avatar <dir> --face <dir>
@@ -28,6 +31,14 @@ import onnxruntime as ort
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from rig_pixels import RIG  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[5]  # the repository (this file is authoring/characters/heroine/default_01/mesh_avatar/)
+
+
+def original_of(served):
+    """The lossless original of a served drawing: public/assets/X.webp -> authoring/X.png."""
+    relative = served.resolve().relative_to(ROOT / 'public/assets')
+    return (ROOT / 'authoring' / relative).with_suffix('.png')
 
 MODEL_BASE = 'https://huggingface.co/deepghs/waifu2x_onnx/resolve/main/20250502/onnx_models/'
 MODELS = {
@@ -128,12 +139,12 @@ def main():
         jobs += [(file, RIG) for file in sorted(folder.glob('*.png'))]
     for folder in args.avatar:
         built = folder / 'built'
-        jobs.append((built / 'base.png', RIG))
-        jobs += [(built / f'{name}.png', size) for name, size in sheet(built, 'layers.json').items()]
+        jobs.append((original_of(built / 'base.webp'), RIG))
+        jobs += [(original_of(built / f'{name}.webp'), size) for name, size in sheet(built, 'layers.json').items()]
         if (built / 'sprites/sprites.json').exists():
-            jobs += [(built / 'sprites' / f'{name}.png', size) for name, size in sheet(built / 'sprites', 'sprites.json').items()]
+            jobs += [(original_of(built / 'sprites' / f'{name}.webp'), size) for name, size in sheet(built / 'sprites', 'sprites.json').items()]
     for folder in args.face:
-        jobs += [(folder / f'{name}.png', size) for name, size in sheet(folder, 'sprites.json').items()]
+        jobs += [(original_of(folder / f'{name}.webp'), size) for name, size in sheet(folder, 'sprites.json').items()]
     upscaler = Upscaler()
     done = sum(upscaler.file(path, size) for path, size in jobs)
     print(f'{done} of {len(jobs)} pictures upscaled (the rest were already at twice the rig\'s pixels)')

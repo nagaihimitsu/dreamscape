@@ -36,7 +36,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
 DEFAULT = ROOT / 'authoring/characters/heroine/default_01/standing_01/neutral.png'
 AVATAR = ROOT / 'public/assets/characters/heroine/default_01/standing_01/avatar'
-FACE = ROOT / 'public/assets/characters/heroine/face/standing_01'
+FACE = ROOT / 'public/assets/characters/heroine/face/standing_01'  # its sprites.json (served)
+FACE_ORIGINALS = ROOT / 'authoring/characters/heroine/face/standing_01'  # its drawings (lossless; served as WebP)
 
 ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
 ap.add_argument('outfit', help="the outfit's neutral picture (PNG, transparent background)")
@@ -127,7 +128,7 @@ sheet_file = json.load(open(FACE / 'sprites.json'))
 sheet = sheet_file['layers']
 def sprite_of(name):
     x, y, sw, sh = sheet[name]
-    sprite = np.asarray(at_size(FACE / f'{name}.png', (sw, sh)).convert('RGBA')).astype(np.float32)
+    sprite = np.asarray(at_size(FACE_ORIGINALS / f'{name}.png', (sw, sh)).convert('RGBA')).astype(np.float32)
     if keep is not None:
         sprite[..., 3] *= 1 - cv2.GaussianBlur(keep, (0, 0), 1.2)[y:y + sh, x:x + sw]
     return sprite

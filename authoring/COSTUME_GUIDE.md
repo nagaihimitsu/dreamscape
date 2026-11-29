@@ -80,7 +80,7 @@ uv run --with pillow --with numpy --with opencv-python-headless python \
 5. 動く立ち絵を `public/assets/characters/heroine/<衣装ID>/standing_01/avatar/` に作る。
    - 同じ頭：骨組みと層だけ。顔は全衣装で共通のフォルダ（`avatarFace`）を使う。
    - 髪を残す：骨組みと層に加えて、衣装の髪と耳飾りを切り抜いた顔の差分の写し（`built/sprites/`）。
-   - ここまでは 1024×1536（骨組みの画素）で作り、最後に12表情の元の絵と、動く立ち絵の描く層（`base.png`・目の層・顔の差分の写し）を、[`upscale-2x.py`](characters/heroine/default_01/mesh_avatar/upscale-2x.py) で 2048×3072 にする（アニメ絵向けのAI超解像 waifu2x。CPU で1枚約40秒、12表情と層で10分ほど。初めの1回はモデルを取ってくる。骨組みと層の位置は 1024×1536 のまま。[動く立ち絵の作り方の 1.](LIVE_PORTRAIT_GUIDE.md#1-仕組み)）。
+   - ここまでは 1024×1536（骨組みの画素）で作り、最後に12表情の元の絵と、動く立ち絵の描く層（`base`・目の層・顔の差分の写し。元の絵の PNG は `authoring/characters/heroine/<衣装ID>/standing_01/avatar/` に置き、配信は軽い WebP）を、[`upscale-2x.py`](characters/heroine/default_01/mesh_avatar/upscale-2x.py) で 2048×3072 にする（アニメ絵向けのAI超解像 waifu2x。CPU で1枚約40秒、12表情と層で10分ほど。初めの1回はモデルを取ってくる。骨組みと層の位置は 1024×1536 のまま。[動く立ち絵の作り方の 1.](LIVE_PORTRAIT_GUIDE.md#1-仕組み)）。
 6. `characters.json` に衣装を登録し（12表情の WebP、`avatar`、同じ頭なら `avatarFace`）、`own-artwork.json` に絵を1枚ずつ書き、`npm run images:optimize -- --write` で配信用の WebP を作る。
 7. 12表情の顔を並べた画像 `<mesh-avatar-studio>/work/costume_<衣装ID>/check.png` を作る。
 
@@ -91,7 +91,7 @@ uv run --with pillow --with numpy --with opencv-python-headless python \
 1. **`check.png`**：12表情の顔を並べた画像。前髪・眉・耳飾りのまわりに継ぎ目がないか、目から別の目がのぞいていないか、口が残っていないかを見ます。
 2. **`npm run content:build`**：ファイルと登録がそろっているか。
 3. **ゲームの確認画面**：`npm run dev` で `?character-preview` を開き、衣装を `<衣装ID>` にして、表情を切り替えます。動く立ち絵が静止画と同じ位置・大きさで動くか、表情の顔に変わるか、まばたきで頬の赤みが消えないかを見ます。
-4. **大きさ**：柄の細かい服ほど大きくなります（2倍の絵にした2026-11-29の時点で、基本の衣装は動く立ち絵が約2.7MB・静止画12枚で約2.4MB、サリーは動く立ち絵が約6.7MB・静止画12枚で約4.1MB。動く立ち絵の層は可逆の PNG）。ヒロインの絵は共通の層に入るので、「オフラインで遊ぶ」の共通のファイルが増えます。
+4. **大きさ**：柄の細かい服ほど大きくなります（2倍の絵にした2026-11-29の時点で、基本の衣装は動く立ち絵が約0.2MB・静止画12枚で約2.4MB、サリーは動く立ち絵が約0.8MB（顔の差分の写しを含む）・静止画12枚で約4.1MB。どれも軽い WebP）。ヒロインの絵は共通の層に入るので、「オフラインで遊ぶ」の共通のファイルが増えます。
 
 ## 7. 着る場面を書く
 
