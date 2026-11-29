@@ -108,9 +108,9 @@
   .hud-flight { display: none; }
 }
 
-/* ≡メニュー's marks: the English note's dot (fx.css; on the panel's light ground the muted ink, 5.9:1, at the item's end),
-   and a manual save's ribbon bookmark that drops onto the button's top right corner and fades (a brief highlight of
-   the button under reduced motion). */
+/* ≡メニュー's items' dots (fx.css; on the panel's light ground the muted ink, 5.9:1, at the item's end), and a manual
+   save's ribbon bookmark that drops onto the top right corner of the header's 「セーブ・ロード」 and fades (a brief
+   highlight of the button under reduced motion). */
 .hud-menu-panel .fx-dot {
   position: static;
   flex: none;
@@ -153,7 +153,7 @@
   .hud-save-mark { animation: hud-save-highlight var(--motion-slow) var(--ease-out) both; }
 }
 
-/* A photo's print lands on 「旅の記録」 or ≡メニュー (PhotoShowFlight, 2026-11-25; 2026-11-28): as its flight ends, the button gives a small bounce. */
+/* A photo's print lands on 「旅の記録」 (PhotoShowFlight, 2026-11-25; 2026-11-28; 2026-11-29 also over a talk): as its flight ends, the button gives a small bounce. */
 .hud-tool[data-photo-landing] {
   animation: hud-photo-landing var(--motion-scene) var(--motion-scene) var(--ease-out) both;
 }
