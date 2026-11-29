@@ -398,7 +398,7 @@ function dateTripWarnings(content: ConditionContent): ConditionWarning[] {
  *   deferCompletion), but the map leads to its landmark only once (one sightseeing episode or special
  *   battle there), so it is never met again;
  * - two story files share a priority at one landmark's visit: they run in file-name order;
- * - an encounter repeated always (repeatable) without `# until:`: it is met at every visit.
+ * - an encounter repeated always (repeatable) without `# until:` at a landmark the map visits more than once: it is met at every visit.
  */
 function visitWarnings(content: ConditionContent, rules: readonly EntryRule[]): ConditionWarning[] {
   const shown = (priority: number | string) => (typeof priority === "number" && priority > 0 ? `+${priority}` : String(priority));
@@ -431,7 +431,8 @@ function visitWarnings(content: ConditionContent, rules: readonly EntryRule[]): 
   // `# until:` becomes a `not` in the rule's when (encounter-head.ts), like a `# when: not …`: either closes the repetition.
   const closes = (condition: Condition | undefined): boolean => !!condition &&
     ("not" in condition || ("all" in condition && condition.all.some(closes)));
-  const repeated = placed.flatMap(({ rule, encounter }): ConditionWarning[] => encounter.repeatable && !closes(rule.when)
+  // A landmark the map visits once meets it again only within that visit (its observation reopened): the repeat the author asked for.
+  const repeated = placed.flatMap(({ rule, encounter }): ConditionWarning[] => encounter.repeatable && !closes(rule.when) && visitsOf(encounter.landmarkId) > 1
     ? [{ kind: "repeat-without-until", message: `Repeated encounter without until: ${encounter.id} (# repeat: always) has no # until:, so it is met at every visit of ${encounter.landmarkId}` }]
     : []);
   return [...later, ...same, ...repeated];
