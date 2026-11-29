@@ -561,6 +561,8 @@
   line-height: var(--ds-leading-reading);
   overflow-wrap: anywhere;
 }
+/* The explanation takes the focus only so screen readers read on from it (BattleScreen); it is not a control to outline. */
+.quiz-feedback:focus { outline: none; }
 .quiz-feedback-actions {
   display: flex;
   align-items: center;
