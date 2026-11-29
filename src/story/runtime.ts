@@ -1,4 +1,5 @@
 import { Story } from "inkjs";
+import { SimpleJson } from "inkjs/engine/SimpleJson";
 import { z } from "zod";
 import { presentation, scenes, stories, tagContext } from "../content";
 import { splitStoryAddress, storyFileOf } from "../content/story-address";
@@ -153,11 +154,25 @@ export function storyFingerprint(address: string): string {
 export type StoryConditionReader = (text: string) => boolean;
 const noConditions: StoryConditionReader = (text) => { throw new Error(`この会話では条件を読めません: ${text}`); };
 
+/**
+ * A story file's compiled JSON as Ink reads it (its own reader, which keeps a whole-number float such as 1.0 a float),
+ * read once per file: every step of a scene builds its story from it again (2026-11-29: reading the text was most of a
+ * tap's work on a slow phone). Ink builds its runtime from the object without changing it.
+ */
+const readStories = new Map<string, Record<string, unknown>>();
+function compiledStory(file: string): Record<string, unknown> {
+  const known = readStories.get(file);
+  if (known) return known;
+  const compiled = stories[file];
+  if (!compiled) throw new Error("シナリオが見つかりません。");
+  const read = SimpleJson.TextToDictionary(compiled);
+  readStories.set(file, read);
+  return read;
+}
+
 function runtime(address: string, saved?: string, memoryIds: readonly string[] = [], inventory: Readonly<Record<string, ItemStatus>> = {},
   conditions: StoryConditionReader = noConditions): Story {
-  const compiled = stories[storyFileOf(address)];
-  if (!compiled) throw new Error("シナリオが見つかりません。");
-  const story = new Story(compiled);
+  const story = new Story(compiledStory(storyFileOf(address)));
   bindMemoryReader(story, memoryIds, Object.keys(presentation.memories));
   bindItemReader(story, inventory, encounters.items.map((item) => item.id));
   // Read-only and the same for the same state, so Ink may read it ahead (like has_memory).
