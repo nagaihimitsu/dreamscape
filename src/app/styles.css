@@ -763,8 +763,6 @@ dialog.modal[aria-labelledby="settings-title"] .name-form.difficulty-settings {
   font-size: var(--ds-text-small);
   color: var(--ds-ink-muted);
   line-height: var(--ds-leading-reading);
-  /* A note written once, never typed out: no lone 「す。」 on its last line (the title's 「空欄のままなら…」 at 320 px). */
-  text-wrap: pretty;
 }
 .intro > .fine-print {
   margin-top: var(--ds-space-6);
@@ -792,8 +790,6 @@ footer {
   letter-spacing: var(--ds-tracking-3);
   color: var(--ds-ink-muted);
   padding: var(--ds-space-6) var(--ds-space-4) var(--ds-space-8);
-  /* No last line of a lone 「語。」 at 320 px (the browser evens the last lines; an older one wraps as before). */
-  text-wrap: pretty;
 }
 footer span {
   padding: 0 var(--ds-space-2);
@@ -1033,9 +1029,6 @@ footer span {
   text-wrap: balance;
 }
 .modal-title-text { min-width: 0; }
-/* A phrase a title keeps on one line, wrapping only between such phrases (「出典・／権利の一覧」, not 「出典・権／利の一覧」
-   beside 「× 閉じる」 at 320 px). */
-.keep-phrase { white-space: nowrap; }
 .modal-title-text .eyebrow { margin: 0; line-height: var(--ds-leading-body); }
 /* 「閉じる」 in the title bar: a secondary pressable with the × (§2.3, §2.5), 44 px, the same pane to press. */
 .modal-close {
@@ -1079,10 +1072,12 @@ footer span {
   justify-content: center;
   text-align: center;
   line-height: var(--ds-leading-body);
-  /* Two lines only at a <wbr> or a space (「消去せず／戻る」, not 「消去せず戻／る」 at 320 px); a word too long for the
-     button still breaks anywhere. */
-  word-break: keep-all;
   overflow-wrap: anywhere;
+}
+/* On a narrow screen the answers keep a step less room at their sides, so 「消去せず戻る」 stays on one line at 320 px
+   (it broke 「消去せず戻／る」; no rule against breaking a word is used, docs/14「見出しの字の収め方」). */
+@media (max-width: 360px) {
+  .modal-answers > :is(button, a) { padding-inline: var(--ds-space-2); }
 }
 .modal .translation-setting {
   display: flex;
