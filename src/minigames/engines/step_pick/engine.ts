@@ -54,8 +54,6 @@ export const stepPickTuningSchema = z.object({
 }).strict();
 export type StepPickTuning = z.infer<typeof stepPickTuningSchema>;
 
-/** The host's double-tap guard (src/minigames/host/timing.ts): input this soon after the start is the start button's second tap. */
-export const STEP_PICK_GUARD_MS = 450;
 /** Time to decide before doing nothing ends the play. */
 export const STEP_PICK_MIN_IDLE_MS = 8000;
 /** A push gap longer than this would drop a deliberate second press (people press about 3 times a second at most when they mean it). */

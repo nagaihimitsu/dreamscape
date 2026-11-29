@@ -33,7 +33,7 @@ function CardBody({ card }: { card: ItemCard }) {
 
 /**
  * The line's item (`itemId`, the frame's `itemShow`) on a card in the middle of the scene, over the portraits and under
- * the window (like a large photo, line-stage.css), with a soft gold gleam, while the line is on screen. item_get rings
+ * the window (like a large photo, line-stage.css), with a soft white gleam, while the line is on screen. item_get rings
  * as it appears (not on a quiet line, nor for a scene a load brought back, nor during 高速送り: playCue); a line after it
  * with the same item keeps the card as it is. An item the catalog does not have shows nothing.
  */

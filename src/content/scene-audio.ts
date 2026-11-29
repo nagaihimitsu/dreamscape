@@ -9,7 +9,6 @@ import { VOICE_ID } from "./voice-files";
 
 /** A voiced line: its recording's ID and the line's text as written (names such as {heroine_name} left in). */
 export const sceneVoiceSchema = z.object({ id: z.string().regex(VOICE_ID), textJa: z.string() }).strict();
-export type SceneVoice = z.infer<typeof sceneVoiceSchema>;
 
 export const sceneAudioSchema = z.object({
   schemaVersion: z.literal(1),

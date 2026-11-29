@@ -39,8 +39,6 @@ export type SearchEnding =
   | { kind: "button"; button: string; misses: number; helped: number }
   | { kind: "timeout"; misses: number; helped: number }
   | { kind: "idle"; misses: number; helped: number };
-export type SearchEndingKind = SearchEnding["kind"];
-export const SEARCH_ENDING_KINDS: readonly SearchEndingKind[] = ["found", "helped", "wrong", "button", "timeout", "idle"];
 
 const ID = /^[a-z][a-z0-9_]*$/u;
 
@@ -236,11 +234,6 @@ export function searchFieldMs(view: { roundAt: number; endedAt?: number }, ms: n
 /** The idle limit now (ms): shorter once a round was left to doing nothing, where the setup says so; null: none. */
 export function searchIdleMs(progress: Pick<SearchProgress, "left">, setup: SearchSetup): number | null {
   return progress.left && setup.idleAfterLeftMs != null && setup.idleMs !== null ? setup.idleAfterLeftMs : setup.idleMs;
-}
-
-/** The ending an action brought, as the play goes (null: the play goes on). */
-export function searchActionEnding(actions: readonly SearchAction[], setup: SearchSetup): SearchEnding | null {
-  return searchProgress(actions, setup).ending;
 }
 
 /** How a play's record ended: the first action that ended it, else its lapse (none: idle, the player stopped). */

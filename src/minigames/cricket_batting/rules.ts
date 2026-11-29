@@ -234,9 +234,3 @@ export function cricketFairness(tuning: CricketTuning): string[] {
 }
 
 export const cricketRules = cricketRulesFor(CRICKET_TUNING);
-/** The story's first ball (`ball quick`): the bouncer, the real ball's release, bounce, arrival at the bat and the bricks, and the end. */
-export const CRICKET_PLAN = cricketPlan(CRICKET_TUNING, "quick");
-export const CRICKET_RELEASE_MS = CRICKET_PLAN.release;
-export const CRICKET_CONTACT_MS = CRICKET_PLAN.contact;
-export const CRICKET_BRICKS_MS = CRICKET_PLAN.bricks;
-export const CRICKET_END_MS = CRICKET_PLAN.script.end;

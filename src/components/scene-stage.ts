@@ -264,9 +264,6 @@ export function stageFocus(stage: Stage, line: StageLine, scene: StageScene): St
 export const figureIsEnemy = (figure: StageFigure | undefined, scene: StageScene): boolean =>
   !!figure && (!!figure.standIn || figure.figure === scene.enemyFigure);
 
-/** Whether the (first) figure opposite her is the scene's enemy (figureIsEnemy). */
-export const oppositeIsEnemy = (stage: Stage, scene: StageScene): boolean => figureIsEnemy(stage.opposite, scene);
-
 /**
  * How a screen lays out who stands (encounter.css, battle.css): `two` for her and one person side by side (as without
  * `# together:`); `together` while two or three stand opposite her (2026-11-15, 2026-11-20), all in a row (her first,

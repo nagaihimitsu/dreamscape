@@ -7,7 +7,6 @@ import type { MiniGameRating, MiniGameRules } from "../../contract";
 
 /** What a tap did: right on the moment, a little early or late, far off, or no tap at all. */
 export type CueTapOutcome = "clean" | "early" | "late" | "miss" | "none";
-export const CUE_TAP_OUTCOMES: readonly CueTapOutcome[] = ["clean", "early", "late", "miss", "none"];
 
 /**
  * A play's record: the time of its tap from the play's start, or null (no tap before the play ended). Only a tap from the

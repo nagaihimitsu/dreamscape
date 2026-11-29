@@ -1,5 +1,5 @@
 import { ITEM_ID, ITEM_OUT_LINE, TINT_SWITCHES, WEATHER_KINDS, WEATHER_STOP } from "../src/content/tags";
-import type { CitySource, ContentSources } from "./content-sources";
+import type { CitySource } from "./content-sources";
 import { taggedLines } from "./line-tag-text";
 import { withoutComments } from "./place-files";
 
@@ -38,17 +38,6 @@ export type SceneItem = { journey: string | undefined; lines: number };
 export function sceneItems(items: readonly { id: string; cityId: string; linesJa?: readonly unknown[] }[],
   cities: readonly Pick<CitySource, "id" | "layer">[]): Map<string, SceneItem> {
   return new Map(items.map((item) => [item.id, { journey: cities.find((city) => city.id === item.cityId)?.layer, lines: item.linesJa?.length ?? 0 }]));
-}
-
-/** sceneItems of the merged encounters/catalog.json as loaded (its items with an ID and a city; nothing without the catalog). */
-export function catalogSceneItems(sources: Pick<ContentSources, "catalogs" | "cities">): Map<string, SceneItem> {
-  const catalog = sources.catalogs["encounters/catalog.json"]?.value;
-  const items = (typeof catalog === "object" && catalog !== null && Array.isArray((catalog as { items?: unknown }).items)
-    ? (catalog as { items: unknown[] }).items : [])
-    .filter((item): item is { id: string; cityId: string; linesJa?: unknown } => typeof item === "object" && item !== null &&
-      typeof (item as { id?: unknown }).id === "string" && typeof (item as { cityId?: unknown }).cityId === "string")
-    .map((item) => ({ id: item.id, cityId: item.cityId, ...(Array.isArray(item.linesJa) ? { linesJa: item.linesJa } : {}) }));
-  return sceneItems(items, sources.cities);
 }
 
 const WEATHER_VALUES: readonly string[] = [...WEATHER_KINDS, WEATHER_STOP];

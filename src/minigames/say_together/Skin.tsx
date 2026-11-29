@@ -291,5 +291,3 @@ export function sayTogetherSkinFor(game: SayGame, script: SayScript = STORY): Rh
 export const sayTogetherSkin = sayTogetherSkinFor(SAY_GAME);
 /** Practice's warm-up as a rhythm_tap skin: the same field, its own count, words and beat. */
 export const sayWarmupSkin = sayTogetherSkinFor(SAY_WARMUP, WARMUP);
-export const SAY_WORDS_TEXT = WORDS;
-export const SAY_WARMUP_TEXT = { count: WARMUP.count, words: WARMUP.words };

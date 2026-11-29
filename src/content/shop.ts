@@ -51,4 +51,3 @@ export const shopCatalogSchema = z.object({
 
 export type Outfit = z.infer<typeof outfitSchema>;
 export type Shop = z.infer<typeof shopSchema>;
-export type ShopCatalog = z.infer<typeof shopCatalogSchema>;

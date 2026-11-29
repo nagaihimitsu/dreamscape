@@ -28,7 +28,7 @@ export function useCuePlaying(count: number | undefined, ms: number): boolean {
 
 /**
  * キラリ over its button (an `fx-host`) while `playing` (useCuePlaying with SPARKLE_MS): a diagonal light crosses it and
- * three tiny sparkles burst out and fade, about 0.8 s. Under reduced motion and 「演出を短縮する」 one soft gold glow on
+ * three tiny sparkles burst out and fade, about 0.8 s. Under reduced motion and 「演出を短縮する」 one soft white glow on
  * the button instead, without movement. `cue` starts it again for the next change.
  */
 export function Sparkle({ playing, cue }: { playing: boolean; cue: number | undefined }) {

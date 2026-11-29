@@ -204,10 +204,4 @@ export function monkeyCatchFairness(tuning: MonkeyTuning): string[] {
   return problems;
 }
 
-export const MONKEY_PLAN = monkeyPlan(MONKEY_TUNING);
 export const monkeyCatchRules = monkeyCatchRulesFor(MONKEY_TUNING);
-/** When taps start to count, when it lets go for real, when the thing reaches the hands, and when a play without a tap ends. */
-export const MONKEY_START_MS = MONKEY_PLAN.script.start;
-export const MONKEY_RELEASE_MS = MONKEY_PLAN.release;
-export const MONKEY_HANDS_MS = MONKEY_PLAN.hands;
-export const MONKEY_END_MS = MONKEY_PLAN.script.end;

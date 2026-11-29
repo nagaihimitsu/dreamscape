@@ -94,8 +94,8 @@
 
 /* # remembered (2026-11-16 user decision): words said before, heard again in someone's head. The window (the element
    of data-dialogue-window: a story scene's .vn-dialogue, the battle's talk shell) takes a memory's tone through its
-   own colours: a faded sepia glass instead of the clear one (2026-11-25), a warm dim rim inside, and its band a faded
-   brown (the 「回想」 label beside the name: dialogue-controls.css). Only colours change: no filter, no size, nothing
+   own colours: a darker grey glass instead of the clear one, a dim rim inside, and its band a lighter grey (the
+   「回想」 label beside the name: dialogue-controls.css; 2026-11-28: white and greys only). Only colours change: no filter, no size, nothing
    moves. The text stays at 8:1 or more on the glass, and 5.7:1 on the band, over any picture behind (its 16 %
    show-through counted at black). */
 [data-dialogue-window][data-remembered] {

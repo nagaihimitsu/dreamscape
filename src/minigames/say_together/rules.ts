@@ -24,7 +24,6 @@ export type SayRecord = RhythmTapRecord;
 
 /** Her count before the words (「せー」「の」), and the words. */
 export const SAY_COUNT_BEATS = 2;
-export const SAY_WORD_COUNT = 4;
 
 /**
  * Saying it together's numbers. Her breath before the count (a tap in it is no tap), her count's beat (the first word
@@ -214,10 +213,6 @@ function sayGameAt(numbers: SayNumbers, { countAt, wordsAt, holdAt, breathAt }: 
 
 /** The story's game. */
 export const SAY_GAME = sayGame();
-/** When she says 「せー」 (taps before it are no tap), her first word (the story's beat), and the play's end at the latest. */
-export const SAY_COUNT_MS = SAY_GAME.countAt[0];
-export const SAY_WORDS_MS = SAY_GAME.wordsAt[0];
-export const SAY_END_MS = SAY_GAME.endMs;
 /** Practice's warm-up game. */
 export const SAY_WARMUP = sayWarmupGame();
 

@@ -46,11 +46,6 @@ export function audioFolderPath(sources: Pick<ContentSources, "root">, layer: Co
   return displayPath(sources.root, path.join(publicFolder, ...folder.split("/")));
 }
 
-/** A layer's sound folder as messages show it (`public/assets/se`, `content/journeys/<journeyId>/public/assets/se`). */
-export function soundFolderPath(sources: Pick<ContentSources, "root">, layer: ContentLayer): string {
-  return audioFolderPath(sources, layer, SOUND_FOLDER);
-}
-
 const EMPTY: SoundCatalog = { schemaVersion: 1, sources: [], sounds: [] };
 
 /**

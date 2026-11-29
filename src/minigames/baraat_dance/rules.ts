@@ -18,10 +18,6 @@ export type BaraatParams = { warmup?: "yes" };
 /** Whether the params are practice's warm-up. */
 export const baraatWarmup = (params: BaraatParams | null | undefined): boolean => params?.warmup === "yes";
 
-/** The drum's count-in, and the last big beats (the field makes them bigger): the story's shape. */
-export const BARAAT_COUNT_IN = 4;
-export const BARAAT_BIG_BEATS = 2;
-
 /** A phrase of the band: its name (the field's word for it), its tempo's number, its eighth-note steps (`x` a beat, `X` big, `o` a rest). */
 export interface BaraatPhrase {
   name: "count" | "teach" | "chaal" | "burst" | "break" | "faster" | "finale" | "warmup"; tempo: "bpm" | "fastBpm"; steps: string;
@@ -226,12 +222,6 @@ export function baraatGame(numbers: BaraatNumbers = BARAAT_NUMBERS, written: rea
 
 /** The story's dance. */
 export const BARAAT_GAME = baraatGame();
-export const BARAAT_TUNING = BARAAT_GAME.tuning;
-export const BARAAT_COUNT_IN_BEATS = BARAAT_GAME.countIn;
-export const BARAAT_BEATS = BARAAT_TUNING.beats.length;
-export const BARAAT_IN_STEP_HITS = BARAAT_NUMBERS.inStepHits;
-export const BARAAT_IN_STEP_EXTRA = BARAAT_NUMBERS.inStepExtra;
-export const baraatOutcome = BARAAT_GAME.outcome;
 /** Practice's warm-up. */
 export const BARAAT_WARMUP_GAME = baraatGame(BARAAT_WARMUP_NUMBERS, BARAAT_WARMUP_PHRASES);
 

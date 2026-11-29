@@ -9,8 +9,8 @@ import { MOTION } from "../../components/motion";
 export const CORRECT_HOLD_MS = MOTION.instant;
 
 /**
- * `hold`: held still, then its gold pulse, quiz_correct, the stamp and the feedback; `glow`: under reduced motion, its
- * gold glow and quiz_correct at once, nothing moving; `stamp`: a special battle's wrong answer (its existing stamp);
+ * `hold`: held still, then its glow, quiz_correct, the stamp and the feedback; `glow`: under reduced motion, its
+ * glow and quiz_correct at once, nothing moving; `stamp`: a special battle's wrong answer (its existing stamp);
  * `none`: an ordinary quiz's wrong answer (quiet: its sound and its card's small shake only).
  */
 export type AnswerBeat = "hold" | "glow" | "stamp" | "none";

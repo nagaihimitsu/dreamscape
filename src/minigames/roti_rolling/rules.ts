@@ -303,14 +303,4 @@ function rotiWithWarmup(real: RotiRules): RotiRules {
 
 /** The story's roti. */
 export const ROTI_GAME = rotiGame();
-export const ROTI_TUNING = ROTI_GAME.tuning;
-export const ROTI_SHAPES = ROTI_GAME.shapes;
-export const ROTI_AUTO = rotiAuto(ROTI_GAME);
-export const ROTI_HAND = ROTI_GAME.hand;
-export const ROTI_WINDOWS = ROTI_GAME.windows;
-export const ROTI_ROUND = { roundness: ROTI_NUMBERS.roundness, area: ROTI_NUMBERS.roundArea } as const;
-export const ROTI_BIG_SPAN = ROTI_NUMBERS.bigSpan;
-export const rotiNote = ROTI_GAME.note;
-export const rotiRoundness = ROTI_GAME.roundness;
-export const rotiDetail = ROTI_GAME.score;
 export const rotiRules = ROTI_GAME.rules;

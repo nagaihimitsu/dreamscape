@@ -84,7 +84,6 @@ const GESTURES: Record<ParasolGesture, string> = {
 const OTHER_GESTURES: readonly ParasolGesture[] = ["ask", "laugh", "wave", "basket", "cheer", "stretch"];
 /** What each child holds (round 3): the second one the tomato she gave; the others shuffled by the seed (two red things too). */
 export type ParasolHolding = "kite" | "tomato" | "ball" | "red_ball" | "flower";
-const OTHER_HOLDINGS: readonly ParasolHolding[] = ["kite", "ball", "red_ball", "flower"];
 const HOLDING_JA: Record<ParasolHolding, string> = {
   kite: "凧を持っている", tomato: "トマトを持っている", ball: "青いボールを持っている", red_ball: "赤いボールを持っている", flower: "赤い花を持っている",
 };
@@ -937,7 +936,6 @@ export const parasolSkinFor = (tuning: ParasolTuning): SearchSkin<ParasolParams,
   statusJa: (view) => status(view),
   Field: parasolFieldFor(tuning),
 });
-export const parasolSkin = parasolSkinFor(PARASOL_TUNING);
 
 /**
  * The practice's look as a search skin: the same game, rules, field and band (they read `warmup` in the params), its own
@@ -948,7 +946,6 @@ export const parasolWarmupSkinFor = (tuning: ParasolTuning, skin = parasolSkinFo
   hintJa: WARMUP_HINT_JA,
   endDelayMs: (_, still) => (still ? 500 : 800),
 });
-export const parasolWarmupSkin = parasolWarmupSkinFor(PARASOL_TUNING, parasolSkin);
 
 /** The parasol's play for a tuning: the street's rounds, or the practice's look when the params say `warmup`. */
 export function parasolPlayFor(tuning: ParasolTuning): ComponentType<MiniGamePlayProps<ParasolParams, ParasolOutcome>> {

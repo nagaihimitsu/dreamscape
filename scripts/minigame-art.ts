@@ -42,11 +42,6 @@ export function miniGameArtOf(sources: Pick<ContentSources, "root" | "layers" | 
   return images;
 }
 
-/** The pictures a story of `journeyId` may name: its journey's and the root's (ID → served path; TagContext.miniGameArt). */
-export function miniGameArtFor(art: readonly MiniGameArt[], journeyId: string | null): Record<string, string> {
-  return Object.fromEntries(art.filter((image) => image.journeyId === null || image.journeyId === journeyId).map((image) => [image.id, image.path]));
-}
-
 const KNOT_LINE = /^\s*={2,}\s*(?:function\s+)?([A-Za-z_][A-Za-z0-9_]*)/u;
 const MINIGAME_TAG = /#\s*minigame\s*:([^#]*)/gu;
 

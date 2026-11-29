@@ -54,7 +54,6 @@ import {
   presentationSchema,
   quizExampleSchema,
   progressionSchema,
-  type DateDefinition,
 } from "../src/content/schemas";
 import type { TagContext } from "../src/content/tags";
 import { albumFolderPath, albumImagesOf, checkAlbumTags, withPhotoSpots } from "./album-images";
@@ -95,7 +94,7 @@ import { checkSpeakerPeople } from "./speaker-people";
 import { MODULES_FILE, MODULES_INK } from "./modules-ink";
 import { walkScene } from "./scene-walk";
 import { catalogScenes, checkSceneReferences, insertedSceneEncounter, mainFileSceneId, mergeCatalogChoiceTags, momentQuizErrors, momentQuizWarnings, placeScenes, sceneConditionsOf, thenLoopErrors, thenLoopWarnings, momentText, momentWarnings, tourMomentErrors, type MainAddresses, type MomentQuizContext, type ThenLoopContext } from "./scene-table";
-import { momentQuizBattle, sceneDataCatalogSchema, sceneGivenClues, storyStateCatalogSchema, type SceneEntry, type SceneMain } from "../src/content/scene-schemas";
+import { momentQuizBattle, sceneDataCatalogSchema, sceneGivenClues, storyStateCatalogSchema, type SceneEntry } from "../src/content/scene-schemas";
 import { fnvHash } from "../src/content/fingerprint";
 import { parseConditionText, combineWhenUntil } from "../src/content/condition-text";
 import { validateQuizEntries } from "./quiz-validation";
@@ -227,9 +226,6 @@ function readEncounterHeads(sources: ContentSources, encounters: readonly { id: 
   }
   return heads;
 }
-
-/** The validated content: compiled stories, quizzes and the parsed catalogs content:build reports. */
-export type ValidatedContent = ReturnType<typeof validateContent>;
 
 /**
  * Validate the loaded content: layers and ownership, every catalog, city,

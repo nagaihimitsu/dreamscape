@@ -158,21 +158,3 @@ export function generatedSchemaFiles(currentSettings: Record<string, unknown> = 
   return files;
 }
 
-/**
- * The targets whose patterns match a root-relative path, as the editor reads them: `*` within one folder,
- * and a file matches when one pattern does and none of its exclusions (patterns starting with `!`).
- */
-export function matchingTargets(relative: string): Target[] {
-  // `**/` is any number of folders (also none); `*` stays within one.
-  const regex = (pattern: string) => new RegExp(`^${pattern.split("**/").map((part) => part.split("*")
-    .map((piece) => piece.replace(/[.+?^${}()|[\]\\]/gu, "\\$&")).join("[^/]*")).join("(?:[^/]+/)*")}$`, "u");
-  const file = `/${relative}`;
-  return SCHEMA_TARGETS.filter((target) => target.patterns.some((pattern) => regex(pattern).test(file)) &&
-    !(target.exclude ?? []).some((pattern) => regex(pattern).test(file)));
-}
-
-/** A manifest's keys that break the canonical order (MANIFEST_KEY_ORDER), or are not in it. */
-export function manifestKeyOrderProblems(manifest: Record<string, unknown>): string[] {
-  const positions = Object.keys(manifest).map((key) => MANIFEST_KEY_ORDER.indexOf(key));
-  return Object.keys(manifest).filter((key, index) => positions[index] < 0 || (index > 0 && positions[index] < positions[index - 1]));
-}

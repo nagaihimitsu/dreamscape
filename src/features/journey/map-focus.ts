@@ -6,7 +6,6 @@
 export type LatLng = { latitude: number; longitude: number };
 export type Frame = { width: number; height: number };
 export type Padding = { left: number; right: number; top: number; bottom: number };
-export type Rect = { left: number; top: number; right: number; bottom: number };
 
 /** Keeps a shown current place clear of the zoom column and 「大きく」 (72 = 54 + half a marker + 2) and of the attribution (40). */
 export const FOCUS_PADDING: Padding = { left: 72, right: 72, top: 32, bottom: 40 };
@@ -65,21 +64,6 @@ export function getFocusView({ destination, current, frame, padding = FOCUS_PADD
   for (let zoom = maxZoom; zoom >= floor; zoom--)
     if (inside(offset(destination, current, zoom), frame, padding)) return { center, zoom, showsCurrent: true };
   return { center, zoom: floor, showsCurrent: false };
-}
-
-/** The frame's controls: Leaflet's zoom column (top left), 「大きく」 (top right) and the attribution (bottom right). */
-export function mapControlRects({ width, height }: Frame): Rect[] {
-  return [
-    { left: 10, top: 10, right: 54, bottom: 98 },
-    { left: width - 54, top: 10, right: width - 10, bottom: 54 },
-    { left: width - 225, top: height - 18, right: width, bottom: height },
-  ];
-}
-
-/** Where `point` shows in the frame when the map is centred on `center` at `zoom`. */
-export function framePosition(point: LatLng, center: LatLng, zoom: number, frame: Frame): { x: number; y: number } {
-  const { dx, dy } = offset(center, point, zoom);
-  return { x: frame.width / 2 + dx, y: frame.height / 2 + dy };
 }
 
 /** The selected marker's name label width (px): the frame less both side paddings, at most 180. */

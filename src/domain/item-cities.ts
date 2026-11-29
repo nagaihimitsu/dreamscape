@@ -12,6 +12,3 @@ export function itemUsableIn(state: Pick<GameState, "completedCityIds">, itemId:
   const item = itemDefinition(itemId);
   return !!item && (item.cityId === cityId || (item.carry === "journey" && state.completedCityIds.includes(item.cityId)));
 }
-/** A held item carried here from an earlier city (the bag notes where it came from). */
-export const carriedFromEarlierCity = (state: Pick<GameState, "currentCityId" | "completedCityIds">, itemId: string) =>
-  itemUsableIn(state, itemId, state.currentCityId) && itemDefinition(itemId)?.cityId !== state.currentCityId;
