@@ -42,15 +42,11 @@ import { journeyAmbiencePlay, useSceneAmbience } from "../audio/ambience";
 import { sceneAmbience } from "../audio/scene-ambience";
 import { useReadLines } from "../components/useReadLines";
 import { useMeasuredHeight } from "../components/useMeasuredHeight";
-import { RomanceScene } from "../features/romance/RomanceScene";
 import { MiniGameProvider } from "../minigames/host/MiniGameProvider";
-import { BattleScreen } from "../features/battle/BattleScreen";
-import { TourismScreen } from "../features/tourism/TourismScreen";
 import { useLearning } from "../features/learning/useLearning";
 import { ENGLISH_NOTE_SHOWN, NOTE_PAGE_NAMES, NoteDialog, noteName } from "./NoteDialog";
 import { useLocalWords } from "../features/learning/useLocalWords";
 import { lineFrameOnScreen } from "../features/learning/local-words";
-import { FreeTimeHub } from "../features/journey/FreeTimeHub";
 import type { SeenCards } from "../features/journey/photo-cards";
 import { nightButtons, NightScreen } from "../features/journey/NightScreen";
 import { PhotoShowContext } from "../components/PhotoShow";
@@ -71,13 +67,11 @@ import { useJourneyMoments } from "./useJourneyMoments";
 import { useItemShowLeave } from "./useItemShowLeave";
 import { JourneyHud } from "./JourneyHud";
 import { hudView } from "./hud-view";
-import { EncounterScreen } from "../features/journey/EncounterScreen";
 import { advanceEncounter, chooseEncounter, answerEncounterQuiz, finishEncounter, proceedFromTourism, continueTourismEncounters, leaveBattleToFreeTime } from "../domain/encounter";
 import { chooseCityEpilogue, epilogueChoiceDisplay } from "../domain/epilogue";
 import { dateChoiceDisplay, type GameState } from "../domain/game";
 import { chooseTourismGuide, guideChoiceDisplay } from "../domain/tourism";
 import { shownSceneChoices } from "./scene-choices";
-import { EpilogueScreen } from "../features/journey/EpilogueScreen";
 import { advanceCityEpilogue, completeArrivalLogo } from "../domain/epilogue";
 import {
   getBattleResultExits,
@@ -135,6 +129,27 @@ import { SaveLoadDialogs } from "./SaveLoadDialogs";
 import { served } from "../components/served";
 
 /** 最初の3分の計測's note (Debug mode only): its own chunk, loaded when ゲームの設定 shows it (scripts/dist-guard.ts). */
+// The play's screens load after the title (2026-11-29: the title read about 2.4 MB before it showed): each is its own
+// file, fetched while the title waits (preloadScreens) and on demand otherwise; the switch below waits for one under a
+// Suspense that shows nothing for that moment.
+const screenLoaders = {
+  romance: () => import("../features/romance/RomanceScene").then((module) => ({ default: module.RomanceScene })),
+  battle: () => import("../features/battle/BattleScreen").then((module) => ({ default: module.BattleScreen })),
+  tourism: () => import("../features/tourism/TourismScreen").then((module) => ({ default: module.TourismScreen })),
+  freeTime: () => import("../features/journey/FreeTimeHub").then((module) => ({ default: module.FreeTimeHub })),
+  encounter: () => import("../features/journey/EncounterScreen").then((module) => ({ default: module.EncounterScreen })),
+  epilogue: () => import("../features/journey/EpilogueScreen").then((module) => ({ default: module.EpilogueScreen })),
+};
+const RomanceScene = lazy(screenLoaders.romance);
+const BattleScreen = lazy(screenLoaders.battle);
+const TourismScreen = lazy(screenLoaders.tourism);
+const FreeTimeHub = lazy(screenLoaders.freeTime);
+const EncounterScreen = lazy(screenLoaders.encounter);
+const EpilogueScreen = lazy(screenLoaders.epilogue);
+/** Fetches every play screen's file once, so the first scene after the title does not wait for its own. */
+function preloadScreens() {
+  for (const load of Object.values(screenLoaders)) load().catch(() => undefined);
+}
 const IntroTimingNote = lazy(() => import("./IntroTimingNote"));
 /** Debug's 台詞の声の速さ (Debug mode only): its own chunk, loaded when ゲームの設定 shows it (scripts/dist-guard.ts). */
 const DebugVoiceRate = lazy(() => import("./DebugVoiceRate"));
@@ -190,6 +205,11 @@ export function GameApp({
   showChangesRef.current = showChanges;
   const [shownChange, setShownChange] = useState<{ scene: string; change: RelationshipChange } | null>(null);
   useEffect(() => { if (!showChanges) setShownChange(null); }, [showChanges]);
+  // Once the first screen (the title, or a saved scene) has shown, the other play screens' files are fetched.
+  useEffect(() => {
+    const timer = window.setTimeout(preloadScreens, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
   // The travel art of a then: move (set once useTravelEffects is ready below).
   const playMoveRef = useRef<((previous: GameState, next: GameState) => void) | null>(null);
   // The journey's moments a saved change starts (useJourneyMoments, set once it is ready below).
@@ -619,6 +639,7 @@ export function GameApp({
             {albumImages.length > 0 && <AlbumPhotoNotice notice={shownPhotoNotice} />}
           </div>
         )}
+        <Suspense fallback={null}>
         {!game ? (
           <TitleScreen art={{ artwork: getJourney(journeyId)?.titleArt, tint: titleTint }}
             problem={invalid ? { loaded, message: invalid, deletion: titleActions.deletion, onDelete: saveLoad.requestDelete,
@@ -818,6 +839,7 @@ export function GameApp({
             debug={debugMarks}
           />
         )}
+        </Suspense>
       </main>
       </MiniGameProvider>
       </NotebookCueContext.Provider>
