@@ -77,6 +77,105 @@
       "kind": "rail"
     }
   ],
+  "openingMovie": {
+    "videoPath": "assets/movies/eg_opening.mp4",
+    "credits": [
+      {
+        "useJa": "写真：宇宙から見た夜のナイル",
+        "titleJa": "ISS025-E-9858",
+        "author": "NASA（国際宇宙ステーション第25次長期滞在の乗組員）",
+        "license": "パブリックドメイン",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-NASA",
+        "checkedAt": "2026-11-29",
+        "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=ISS025&roll=E&frame=9858",
+        "creditJa": "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+        "changesJa": "4256×2913px の写真から縦長の範囲を切り抜き（横1362〜2547px・縦681〜2788px。宇宙ステーションの窓の枠と写真番号の帯を外した）。動画では、カイロの光へゆっくり寄り、地図のカイロの印へ溶けて替わる。"
+      },
+      {
+        "useJa": "写真：ギザの三大ピラミッド",
+        "titleJa": "Giza pyramids, Egypt (2744339260).jpg",
+        "author": "V Manninen",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "checkedAt": "2026-11-29",
+        "url": "https://commons.wikimedia.org/wiki/File:Giza_pyramids,_Egypt_(2744339260).jpg",
+        "changesJa": "Wikimedia Commons の 1920×1440px 版の空を切り（縦160〜1440px）、1000×667px に縮小。動画では、白い縁の紙焼きにして傾け、下の余白に手書き風の名前を添え、動かしている。背景には同じ写真を大きくぼかして暗くしたものを使う。"
+      },
+      {
+        "useJa": "写真：大スフィンクス",
+        "titleJa": "Sphinx with the third pyramid.jpg",
+        "author": "Hesham Ebaid",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "checkedAt": "2026-11-29",
+        "url": "https://commons.wikimedia.org/wiki/File:Sphinx_with_the_third_pyramid.jpg",
+        "changesJa": "Wikimedia Commons の 1920×1192px 版の右を切り（横0〜1786px）、1000×667px に縮小。動画では、白い縁の紙焼きにして傾け、下の余白に手書き風の名前を添え、動かしている。背景には同じ写真を大きくぼかして暗くしたものを使う。"
+      },
+      {
+        "useJa": "写真：カイロタワーから見たナイル",
+        "titleJa": "Gezira Tower - Cairo, Egypt.jpg",
+        "author": "David Berkowitz",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "checkedAt": "2026-11-29",
+        "url": "https://commons.wikimedia.org/wiki/File:Gezira_Tower_-_Cairo,_Egypt.jpg",
+        "changesJa": "ゲームの観光写真（1600×1200px）を 1000×750px に縮小。動画では、白い縁の紙焼きにして傾け、下の余白に手書き風の名前を添え、動かしている。背景には同じ写真を大きくぼかして暗くしたものを使う。"
+      },
+      {
+        "useJa": "写真：イブン・トゥールーン・モスク",
+        "titleJa": "Kairo Ibn Tulun Moschee BW 5.jpg",
+        "author": "Berthold Werner",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "checkedAt": "2026-11-29",
+        "url": "https://commons.wikimedia.org/wiki/File:Kairo_Ibn_Tulun_Moschee_BW_5.jpg",
+        "changesJa": "GFDL と CC BY 3.0 から選べる写真で、CC BY 3.0 を使う。ゲームの観光写真（1600×1045px）を 1000×653px に縮小。動画では、白い縁の紙焼きにして傾け、下の余白に手書き風の名前を添え、動かしている。背景には同じ写真を大きくぼかして暗くしたものを使う。"
+      },
+      {
+        "useJa": "写真：ナイル西岸の夕日",
+        "titleJa": "Sunset over the West Bank of the Nile - panoramio.jpg",
+        "author": "ianpudsey",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "checkedAt": "2026-11-29",
+        "url": "https://commons.wikimedia.org/wiki/File:Sunset_over_the_West_Bank_of_the_Nile_-_panoramio.jpg",
+        "changesJa": "Wikimedia Commons の 1920×1440px 版を 1000×750px に縮小。動画では、白い縁の紙焼きにして傾け、下の余白に手書き風の名前を添え、動かしている。背景には同じ写真を大きくぼかして暗くしたものを使う。"
+      },
+      {
+        "useJa": "写真：夜のルクソール神殿",
+        "titleJa": "Luxor Temple at night, lights, Luxor, Egypt.jpg",
+        "author": "Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "checkedAt": "2026-11-29",
+        "url": "https://commons.wikimedia.org/wiki/File:Luxor_Temple_at_night,_lights,_Luxor,_Egypt.jpg",
+        "creditJa": "© Vyacheslav Argenberg",
+        "changesJa": "Wikimedia Commons の 1920×1280px 版の右と下を切り（横0〜1651px・縦0〜1101px。右端の人影を外した）、1000×667px に縮小。動画では、白い縁の紙焼きにして傾け、下の余白に手書き風の名前を添え、動かしている。背景には同じ写真を大きくぼかして暗くしたものを使う。"
+      },
+      {
+        "useJa": "写真：ハトシェプスト女王葬祭殿",
+        "titleJa": "Temple of Hatshepsut 2, Deir el-Bahari, Luxor, Egypt.jpg",
+        "author": "Vyacheslav Argenberg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "checkedAt": "2026-11-29",
+        "url": "https://commons.wikimedia.org/wiki/File:Temple_of_Hatshepsut_2,_Deir_el-Bahari,_Luxor,_Egypt.jpg",
+        "creditJa": "© Vyacheslav Argenberg",
+        "changesJa": "ゲームの観光写真（1600×1067px）を 1000×667px に縮小。動画では、白い縁の紙焼きにして傾け、下の余白に手書き風の名前を添え、動かしている。背景には同じ写真を大きくぼかして暗くしたものを使う。"
+      },
+      {
+        "useJa": "音楽",
+        "titleJa": "Desert City",
+        "author": "Kevin MacLeod",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "checkedAt": "2026-11-29",
+        "url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100564",
+        "creditJa": "\"Desert City\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+        "changesJa": "曲の頭から15秒を切り出し、終わりの1.2秒を小さくして消した。音の大きさをゲームの音楽にそろえ（約 -20 LUFS）、AAC に変換。"
+      }
+    ]
+  },
   "authoring": {
     "eventPrefix": "eg",
     "observationFile": "authoring/journeys/egypt/drafts/observation-cards.json",

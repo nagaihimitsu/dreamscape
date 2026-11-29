@@ -1,8 +1,8 @@
 # エジプト編のオープニングムービーの元
 
-「旅をはじめる」を押したときに流れる15秒の動画（ゲームに入れるときは `content/journeys/egypt/public/assets/movies/eg_opening.mp4`）を作る元のファイルです。ゲームはこのフォルダを読み込みません。
+「旅をはじめる」を押したときに流れる15秒の動画（`content/journeys/egypt/public/assets/movies/eg_opening.mp4`）を作った元のファイルです。ゲームはこのフォルダを読み込みません。
 
-**今は試作1です。** 写真8枚のうち4枚（ギザの三大ピラミッド・大スフィンクス・ナイル西岸の夕日・夜のルクソール神殿）は、ムービーに使えるライセンスのものがまだ手に入っておらず、灰色の仮の札で描いています（下の「まだの写真」）。そのため、まだゲームには入れていません。
+- 2026-11-29 にゲームに入れました（`manifest.json` の `openingMovie`。写真8枚と音楽1曲を `credits` に書いた）。ゲームの動画は、下の「作り直す」の命令で作ったもの（CRF 21、2,890,035 バイト。sha256 は `sources.json` の `movieFile`）。
 
 - 案はユーザーと決めた「ナイルをさかのぼる、太陽の一日」（2026-11-29）。
 - 絵は描いていません。実物の写真と文字と、緯度・経度から引いた線を、コードで1枚の canvas に組み立てて動画にします。インド編（[golden_triangle/movies/opening](../../../golden_triangle/movies/opening/README.md)）と同じ作り方で、動画を作る命令（`src/render.mjs`）はインド編のものを元にしています。
@@ -27,22 +27,20 @@
 - ゲームの「スキップ」の場所（画面の右上）には、大事な物を置いていません（`?guide=1` で枠を出せます）。
 - 「旅の余白」は、ゲームのタイトルで「Dreamscape」に添えている言葉です。旅の名前は、#483 の `manifest.json` の `nameJa`（「エジプト編」）に合わせました。
 
-## まだの写真
+## 写真の選び方
 
-ムービーの素材は、自作・CC0・パブリックドメイン・CC BY のものを使います（[新しい都市の手引き](../../../../NEW_CITY_GUIDE.md)の手順20）。2026-11-29 には、この作業の環境から Wikimedia Commons と Openverse が「要求が多すぎる」（HTTP 429）で応答せず、次の4枚を取れませんでした。#483 がゲームに入れた写真は、この4つの場所ではどれも CC BY-SA でした。
+ムービーの素材は、自作・CC0・パブリックドメイン・CC BY のものを使います（[新しい都市の手引き](../../../../NEW_CITY_GUIDE.md)の手順20）。#483 がゲームに入れた写真は、ギザの三大ピラミッド・大スフィンクス・夜のルクソール神殿などで CC BY-SA だったので、ムービーには Commons から CC BY・CC0 の別の写真を選びました（2026-11-29）。
 
-| 名前（`src/photos/`） | 場面 | 今わかっていること |
-|---|---|---|
-| `giza_pyramids.jpg` | 朝のギザ | 昼の写真で CC BY のものはまだ見つけていない（#483 の候補はどれも CC BY-SA。夜の写真は CC BY 3.0 がある） |
-| `giza_sphinx.jpg` | 夢の碑文 | 同じく CC BY-SA だけ。夢の碑文が写るものがよい |
-| `luxor_west_bank_sunset.jpg` | ナイル西岸の夕日 | Commons の `File:Sunset over the West Bank of the Nile - panoramio.jpg`（CC BY 3.0）。取れればすぐ使える |
-| `luxor_temple_night.jpg` | 夜のルクソール神殿 | Commons の `File:Luxor Temple at night, lights, Luxor, Egypt.jpg`（Vyacheslav Argenberg、CC BY 4.0）。取れればすぐ使える |
+- ギザの三大ピラミッド：V Manninen（CC BY 2.0）。晴れた日の3つのピラミッドと王妃のピラミッド。
+- 大スフィンクス：Hesham Ebaid（CC0）。顔と、後ろのメンカウラー王のピラミッド。足もとの夢の碑文は写っていない。
+- ナイル西岸の夕日：ianpudsey（CC BY 3.0）。夕日とミナレットとヤシの影。
+- 夜のルクソール神殿：Vyacheslav Argenberg（CC BY 4.0）。照らされたオベリスクとラムセス2世の像。右端の人影は切り落とした。
 
-入れ方：元の写真を `photos/`（このフォルダの中。Git には入れない）に置き、`src/tools/prepare_photos.py` の表に切り抜く範囲を書いて実行し、下の「作り直す」の命令で作り直します。`sources.json` に作者・ライセンス・確かめた日・変えたところを書き足します。写真がないあいだは、灰色の札で描かれます（[デザインの決まり](../../../../../docs/14_DESIGN_RULES.md)：写真が届く前の仮の色は灰色）。
+写真を替えるときは、元の写真を `photos/`（このフォルダの中。Git には入れない）に置き、`src/tools/prepare_photos.py` の表に切り抜く範囲を書いて実行し、下の命令で作り直します。`sources.json` と、ゲームの `manifest.json` の `openingMovie.credits` を直します。写真がないあいだは灰色の札で描かれます（写真が届く前の仮の色は灰色）。
 
 ## 作り直す
 
-リポジトリのいちばん上で、次の1つの命令を実行します（2分ほど）。
+リポジトリのいちばん上で、次の1つの命令を実行します（2分ほど）。できた動画を確かめてから、自分で `content/journeys/egypt/public/assets/movies/eg_opening.mp4` に写し、`npm run content:build` を実行します。
 
 ```
 node authoring/journeys/egypt/movies/opening/src/render.mjs
@@ -86,7 +84,7 @@ node authoring/journeys/egypt/movies/opening/src/render.mjs
 | 場所 | 中身 |
 |---|---|
 | `README.md` | この説明 |
-| `sources.json` | 素材の記録（出典、作者、ライセンス、確かめた日と根拠、変えたところ、ファイルの sha256）と、まだの写真 |
+| `sources.json` | 素材の記録（出典、作者、ライセンス、確かめた日と根拠、変えたところ、ファイルの sha256）と、ゲームに入れた動画の sha256 |
 | `music/segment.flac` | 動画の音楽（15.0 秒、48 kHz、ステレオ、16 bit） |
 | `src/index.html`・`src/css/movie.css` | 720×1280 の舞台と、フォントの読み込み |
 | `src/js/movie.js` | 時間の表・地図・カメラ・写真の動き・描くことの全部。`window.renderAt(秒)` |
@@ -100,18 +98,22 @@ node authoring/journeys/egypt/movies/opening/src/render.mjs
 
 ## 使った素材とライセンス
 
-くわしくは `sources.json`。動画の中には出典の字を出さず、ゲームの「出典・権利の一覧」の「オープニングムービー」に出します（ゲームに入れるときに、#483 の `manifest.json` に `openingMovie.credits` を書く）。
+くわしくは `sources.json`。動画の中には出典の字を出さず、ゲームの「出典・権利の一覧」の「オープニングムービー」に出します（`content/journeys/egypt/manifest.json` の `openingMovie.credits`）。
 
 | 素材 | 作者 | ライセンス | 入手元 |
 |---|---|---|---|
 | 宇宙から見た夜のナイル（ISS025-E-9858、2010-10-28） | NASA | パブリックドメイン。NASA が「Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center」と書くよう求めている | [NASA JSC](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=ISS025&roll=E&frame=9858) |
+| ギザの三大ピラミッド | V Manninen | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Giza_pyramids,_Egypt_(2744339260).jpg) |
+| 大スフィンクス | Hesham Ebaid | CC0 1.0 | [Commons](https://commons.wikimedia.org/wiki/File:Sphinx_with_the_third_pyramid.jpg) |
 | カイロタワーから見たナイル | David Berkowitz | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Gezira_Tower_-_Cairo,_Egypt.jpg) |
-| イブン・トゥールーン・モスク | Berthold Werner | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Kairo_Ibn_Tulun_Moschee_BW_5.jpg) |
-| ハトシェプスト女王葬祭殿 | Vyacheslav Argenberg | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Temple_of_Hatshepsut_2,_Deir_el-Bahari,_Luxor,_Egypt.jpg) |
+| イブン・トゥールーン・モスク | Berthold Werner | CC BY 3.0（GFDL との選択。CC BY 3.0 を使う） | [Commons](https://commons.wikimedia.org/wiki/File:Kairo_Ibn_Tulun_Moschee_BW_5.jpg) |
+| ナイル西岸の夕日 | ianpudsey | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Sunset_over_the_West_Bank_of_the_Nile_-_panoramio.jpg) |
+| 夜のルクソール神殿 | Vyacheslav Argenberg（「© Vyacheslav Argenberg」と書く） | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Luxor_Temple_at_night,_lights,_Luxor,_Egypt.jpg) |
+| ハトシェプスト女王葬祭殿 | Vyacheslav Argenberg（同じ） | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Temple_of_Hatshepsut_2,_Deir_el-Bahari,_Luxor,_Egypt.jpg) |
 | 音楽 "Desert City" | Kevin MacLeod（incompetech.com） | CC BY 4.0 | [incompetech](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100564) |
 | Noto Sans JP（500・700）、Klee One（600） | Google ほか、Fontworks | SIL Open Font License 1.1 | `@fontsource` の npm パッケージ |
 
-- Commons の写真3枚は、#483 がゲームに入れた写真と同じもので、作者とライセンスは #483 が 2026-11-29 に Commons の API で確かめた値です。この作業では Commons が応答しなかったので、ゲームに入れる前にページを開いて確かめ直します（Berkowitz の写真は Flickr から来たもの）。
+- Commons の写真7枚は、2026-11-29 に Commons の API で、ページの値とライセンスの札を確かめました。カイロタワー・イブン・トゥールーン・ハトシェプストの3枚は、ゲームの観光写真（#483）と同じものです。
 - 写真には、切り抜き・縮小のほか何もしていません（色の調整・修整・描き足しなし）。背景には、同じ写真を大きくぼかして暗くしたものを使っています。
-- 写真の中に人が大きく写らないものを選んでいます。
+- 写真の中に知らない人が大きく写らないようにしています（夜のルクソール神殿は右端の人影を切り落とした）。
 - 音は音楽だけです。

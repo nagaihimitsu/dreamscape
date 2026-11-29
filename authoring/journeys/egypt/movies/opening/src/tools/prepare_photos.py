@@ -26,11 +26,11 @@ PHOTOS = {
     "cairo_nile":             ("cairo_tower.webp", (0.0, 0.0, 1.0, 1.0), 1000),
     "cairo_ibn_tulun":        ("cairo_ibn_tulun.webp", (0.0, 0.0, 1.0, 1.0), 1000),
     "luxor_hatshepsut":       ("luxor_hatshepsut.webp", (0.0, 0.0, 1.0, 1.0), 1000),
-    # still to be found (CC BY, CC0 or public domain): README.md "まだの写真"
-    "giza_pyramids":          ("giza_pyramids.jpg", (0.0, 0.0, 1.0, 1.0), 1000),
-    "giza_sphinx":            ("giza_sphinx.jpg", (0.0, 0.0, 1.0, 1.0), 1000),
-    "luxor_west_bank_sunset": ("Sunset_over_the_West_Bank_of_the_Nile_-_panoramio.jpg", (0.0, 0.0, 1.0, 1.0), 1000),
-    "luxor_temple_night":     ("Luxor_Temple_at_night,_lights,_Luxor,_Egypt.jpg", (0.0, 0.0, 1.0, 1.0), 1000),
+    # Wikimedia Commons, the 1920px versions (sources.json)
+    "giza_pyramids":          ("giza_pyramids.jpg", (0.0, 0.111, 1.0, 1.0), 1000),            # the sky cut down to 3:2
+    "giza_sphinx":            ("giza_sphinx.jpg", (0.0, 0.0, 0.93, 1.0), 1000),               # 3:2, the Sphinx's face kept on the left
+    "luxor_west_bank_sunset": ("luxor_west_bank_sunset.jpg", (0.0, 0.0, 1.0, 1.0), 1000),
+    "luxor_temple_night":     ("luxor_temple_night.jpg", (0.0, 0.0, 0.86, 0.86), 1000),     # a visitor's silhouette at the right edge left out
 }
 SRGB = ImageCms.createProfile("sRGB")
 

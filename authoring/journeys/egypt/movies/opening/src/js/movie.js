@@ -42,7 +42,7 @@
   const PHOTOS = {
     iss:       { file: "photos/iss_nile_night.jpg",      aspect: 1185 / 2107 },
     giza:      { file: "photos/giza_pyramids.jpg",       aspect: 3 / 2 },
-    sphinx:    { file: "photos/giza_sphinx.jpg",         aspect: 4 / 3 },
+    sphinx:    { file: "photos/giza_sphinx.jpg",         aspect: 3 / 2 },
     nile:      { file: "photos/cairo_nile.jpg",          aspect: 4 / 3 },
     tulun:     { file: "photos/cairo_ibn_tulun.jpg",     aspect: 3 / 2 },
     sunset:    { file: "photos/luxor_west_bank_sunset.jpg", aspect: 4 / 3 },
