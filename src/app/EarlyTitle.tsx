@@ -35,7 +35,7 @@ function focusSelector(element: Element | null): string | undefined {
  * waited about 4 s for them after the first screen). The same title (TitleScreen.tsx) with what needs no game: the
  * journey's choice, the names, the difficulty and the start. Once `ready`, it hands what was entered to the game's title
  * (GameApp `initialTitle`), which replaces it with the keyboard on the same control (a text field's caret where it was);
- * a name being composed in its IME waits for the composition's end. 「旅をはじめる」 says 「読み込み中…」 on its button until the game
+ * a name being composed in its IME waits for the composition's end, and a press under way for its release. 「旅をはじめる」 says 「読み込み中…」 on its button until the game
  * begins the journey; 「出典・権利の一覧」 opens as the game comes. The way into 「オフラインで遊ぶ」 comes with the game, and so
  * would the save slots (it shows only for a journey with no save in any slot).
  */
@@ -51,11 +51,28 @@ export function EarlyTitle({ journeyId, storage, ready, selectorFocus, onSwitchJ
   const settings = usePresentationSettings(storage);
   const [tint] = useState(() => titleArtTint(new Date().getHours()));
   const main = useRef<HTMLElement>(null);
-  // A name being composed (its IME) waits for its end: the game's title takes over between keystrokes otherwise.
+  // A name being composed (its IME) waits for its end, and a press under way (a finger down) for its release: the game's
+  // title takes over between them, never under a keystroke or a tap (the button pressed would be another by its release).
   const composing = useRef(false);
-  const [, setCompositions] = useState(0);
+  const pressing = useRef(false);
+  const [, setWaits] = useState(0);
+  const waitOver = () => setWaits((count) => count + 1);
+  // The release anywhere (a finger can leave the title before it lifts); after its click, so a press is counted first.
   useEffect(() => {
-    if (!ready || composing.current) return;
+    const released = () => {
+      if (!pressing.current) return;
+      pressing.current = false;
+      window.setTimeout(waitOver);
+    };
+    window.addEventListener("pointerup", released);
+    window.addEventListener("pointercancel", released);
+    return () => {
+      window.removeEventListener("pointerup", released);
+      window.removeEventListener("pointercancel", released);
+    };
+  }, []);
+  useEffect(() => {
+    if (!ready || composing.current || pressing.current) return;
     const shell = main.current;
     const focused = document.activeElement;
     const inside = !!shell && !!focused && focused !== shell && shell.contains(focused);
@@ -80,7 +97,8 @@ export function EarlyTitle({ journeyId, storage, ready, selectorFocus, onSwitchJ
       <span className="edition" data-testid="journey-edition">{journey?.cities[0].nameJa}の旅</span>
     </header>
     <main id="main" ref={main} tabIndex={-1} onCompositionStart={() => { composing.current = true; }}
-      onCompositionEnd={() => { composing.current = false; setCompositions((count) => count + 1); }}>
+      onCompositionEnd={() => { composing.current = false; waitOver(); }}
+      onPointerDown={() => { pressing.current = true; }}>
       <TitleScreen art={{ artwork: journey?.titleArt, tint }} problem={null}
         journeyChoice={<JourneySelection value={journeyId} onChange={onSwitchJourney} restoreFocus={selectorFocus.restoreFocus}
           onFocusRestored={selectorFocus.onFocusRestored} />}
