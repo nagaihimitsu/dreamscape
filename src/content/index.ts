@@ -10,7 +10,7 @@ import battleData from "./generated/content/battles/catalog.json";
 import journeyData from "./generated/content/progression/journey.json";
 import { journeySchema } from "./journey-schemas";
 import tourismData from "./generated/content/tourism/catalog.json";
-import { tourismCatalogSchema } from "./tourism-schemas";
+import type { TourismCatalog } from "./tourism-schemas";
 import { travelCatalogSchema, travelSettingsSchema } from "./travel-schemas";
 import sharedPartData from "./generated/shared-part.json";
 import { bundledParts, partLoaders } from "./journey-part-files";
@@ -48,7 +48,7 @@ import {
   progressionSchema,
   balanceSchema,
   citySchema,
-  dateCatalogSchema,
+  type dateCatalogSchema,
   effectCatalogSchema,
   responseProfileCatalogSchema,
   presentationSchema,
@@ -72,7 +72,9 @@ const generatedScenes = sceneData as unknown as GeneratedScenes;
 export const scenes: readonly SceneEntry[] = generatedScenes.scenes;
 /** The declared story state: flags, people and named conditions (progression/story.json). */
 export const storyState = storyStateCatalogSchema.parse(storyStateData);
-const tourism = tourismCatalogSchema.parse(tourismData);
+// The date and tourism catalogs: content:build writes them as their schemas give them (scripts/content-outputs.ts
+// GAME_CHECKED_CATALOGS), so they are not checked again here.
+const tourism = tourismData as unknown as TourismCatalog;
 export const landmarks = tourism.landmarks;
 export const tourismAssets = tourism.assets;
 export const tourismClues = tourism.clues;
@@ -150,7 +152,7 @@ export function getOutfit(outfitId: string): Outfit | undefined {
   return shopCatalog.outfits.find((outfit) => outfit.id === outfitId);
 }
 export const progression = progressionSchema.parse(progressionData);
-export const dates = dateCatalogSchema.parse(dateData).dates;
+export const dates = (dateData as unknown as z.output<typeof dateCatalogSchema>).dates;
 export const dateDestinations = dateDestinationsSchema.parse(destinationData).destinations;
 export const effects = effectCatalogSchema.parse(effectData).effects;
 export const responseProfiles = responseProfileCatalogSchema.parse(responseProfileData).profiles;
