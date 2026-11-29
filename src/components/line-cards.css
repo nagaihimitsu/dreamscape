@@ -1,42 +1,40 @@
-/* A line's cards of 旅の図鑑 and 旅のことば (LineCards.tsx; 2026-11-28 user decision): at most two small panes of the
-   light glass under the dialogue window, with the line, as a note on its words. They hang from the window's foot (they
-   are its last child, out of its flow) and the window keeps that room under it (its margin): on a phone held upright
-   the talk's grid keeps the window's top where it is while they fit in the room it has under it anyway
-   (romance-scene.css --vn-window-room), and lifts it only by what does not fit; elsewhere the talk, at the scene's foot,
-   rises by their height. One under the other on a phone, side by side where the window is wide. Each is a row: a
-   term's photo small at its left (cropped to the row), its mark, name and reading on the first line, then its line;
-   no edge on one side. They take no tap of their own: a tap on them reads on, as anywhere on the scene. */
+/* A line's cards and tabs of 旅の図鑑 and 旅のことば (LineCards.tsx; 2026-11-28 user decisions). The dialogue window never
+   moves for them: it keeps the room for one card under it on every line (styles.css --line-card-room: on a phone held
+   upright its top stands that much higher, elsewhere the talk keeps that much above its controls). The large card hangs
+   from the window's foot (the window's last child, out of its flow), one at a time; the tabs stand at the scene's lower
+   right beside the talk's controls, one line each. On a screen too low for a card (LINE_CARDS_COMPACT_QUERY: 620 px high or less) every
+   card is a tab, and no room is kept. No edge on one side. */
 
-:is(.vn-window, .battle-window):has(> .line-cards:not(:empty)) {
-  margin-bottom: calc(var(--line-cards-h, 0px) + var(--ds-space-3));
-}
 .line-cards {
   position: absolute;
   z-index: 1;
   top: calc(100% + var(--ds-space-3));
   left: 0;
   right: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-  align-items: start;
-  gap: var(--ds-space-2);
   color: var(--ds-ink);
   text-align: left;
 }
+/* The card: a button (a press opens the entry larger), as a pane of the light glass; its line two lines at most. */
 .line-card {
   display: flex;
   align-items: flex-start;
   gap: var(--ds-space-3);
+  width: 100%;
   min-width: 0;
+  margin: 0;
   padding: var(--ds-space-2) var(--ds-space-3);
+  border: 0;
   border-radius: var(--ds-radius-pane);
   background: var(--ds-glass-bg);
   -webkit-backdrop-filter: var(--ds-glass-blur);
   backdrop-filter: var(--ds-glass-blur);
   box-shadow: var(--ds-shadow);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
   animation: ds-drop-in var(--motion-scene) var(--ease-out) both;
 }
-.line-card + .line-card { animation-delay: var(--motion-stagger); }
 /* The term's photo, small: a crop of it as wide as two lines are tall and a half more. */
 .line-card-photo {
   flex: none;
@@ -48,18 +46,19 @@
   background: var(--ds-glass-chosen);
 }
 .line-card-words {
+  display: block;
   flex: 1 1 auto;
   min-width: 0;
 }
 .line-card-head {
   display: flex;
-  flex-wrap: wrap;
   align-items: baseline;
-  gap: 0 var(--ds-space-2);
+  gap: var(--ds-space-2);
+  min-width: 0;
   margin: 0;
 }
 /* The mark (a lens: 旅の図鑑, a book: 旅のことば), quiet beside the name. */
-.line-card-head .icon {
+:is(.line-card-head, .line-tab) .icon {
   flex: none;
   align-self: center;
   width: var(--ds-icon-small);
@@ -67,47 +66,104 @@
   color: var(--ds-ink-muted);
 }
 .line-card-name {
+  flex: none;
+  max-width: 100%;
+  overflow: hidden;
   font-family: var(--ds-font-sans);
   font-size: var(--ds-text-body);
   font-weight: var(--ds-weight-bold);
   line-height: var(--ds-leading-body);
   letter-spacing: var(--ds-tracking-1);
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 .line-card-subtitle {
+  min-width: 0;
+  overflow: hidden;
   color: var(--ds-ink-muted);
   font-size: var(--ds-text-small);
   line-height: var(--ds-leading-tight);
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 .line-card-line {
+  display: -webkit-box;
   margin: 0;
+  overflow: hidden;
   font-size: var(--ds-text-note);
   line-height: var(--ds-leading-body);
   overflow-wrap: anywhere;
-}
-/* What the photo shows when it stands in for the term, and a word's note: small and quiet, under the line. */
-.line-card-note {
-  display: block;
-  color: var(--ds-ink-muted);
-  font-size: var(--ds-text-small);
-  line-height: var(--ds-leading-body);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 /* A word in its own script (旅のことば; as in its page, local-words.css): the system's fonts fill in the glyphs the game's
    font lacks, with no letter spacing nor Japanese width feature, which break scripts whose letters join. */
-.line-card[data-kind="word"] .line-card-name {
+:is(.line-card, .line-tab)[data-kind="word"] :is(.line-card-name, .line-tab-name) {
   font-weight: var(--ds-weight-medium);
   letter-spacing: 0;
   font-feature-settings: normal;
 }
 
-/* A narrow phone (320 px): the words take the whole card (the photo is in 旅の図鑑), so two cards stay short. */
+/* The tabs: at the scene's lower right, beside the talk's controls (dialogue-controls.css: three small presses 8 px apart,
+   4 px from the left), on the controls' own line; small pills of the light glass, each a 44-px press with its mark and
+   name, a long name cut short. A card folding away comes into its tab from where the card was. */
+.line-tabs {
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--ds-space-1) + 3 * var(--ds-press-small) + 3 * var(--ds-space-2));
+  right: var(--ds-space-2);
+  bottom: var(--ds-space-1);
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--ds-space-2);
+  min-width: 0;
+}
+.line-tab {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: var(--ds-space-2);
+  min-width: 0;
+  min-height: var(--ds-press-small);
+  margin: 0;
+  padding: var(--ds-space-1) var(--ds-space-4) var(--ds-space-1) var(--ds-space-3);
+  border: 0;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-glass-bg);
+  -webkit-backdrop-filter: var(--ds-glass-blur);
+  backdrop-filter: var(--ds-glass-blur);
+  box-shadow: var(--ds-shadow-small);
+  color: var(--ds-ink);
+  font: inherit;
+  cursor: pointer;
+  animation: ds-rise-in var(--motion-scene) var(--ease-out) both;
+}
+.line-tab[data-folded] { animation-name: line-tab-fold; }
+@keyframes line-tab-fold {
+  from { opacity: 0; transform: translate(-24px, -40px) scale(1.15); }
+}
+.line-tab-name {
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--ds-text-note);
+  font-weight: var(--ds-weight-bold);
+  line-height: var(--ds-leading-tight);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.line-card:focus-visible,
+.line-tab:focus-visible { outline: var(--ds-edge-thick) solid var(--ds-focus); outline-offset: 0; box-shadow: var(--ds-focus-halo); }
+.line-card:active,
+.line-tab:active { background: var(--ds-glass-press); }
+
+/* A narrow phone (320 px): the words take the whole card (the photo is in 旅の図鑑). */
 @media (max-width: 360px) {
   .line-card-photo { display: none; }
 }
 
-/* Reduced motion and 「演出を短縮する」: the cards come at once. */
-.reduce-motion .line-card { animation: none; }
+/* Reduced motion and 「演出を短縮する」: the cards and tabs come at once. */
+.reduce-motion :is(.line-card, .line-tab) { animation: none; }
 @media (prefers-reduced-motion: reduce) {
-  .line-card { animation: none; }
+  .line-card, .line-tab { animation: none; }
 }
