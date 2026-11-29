@@ -30,7 +30,9 @@ import {
 } from "./tourism";
 import { readGuide } from "../../tests/fixtures/read-guide";
 
-const landmarkId = () => landmarks[0].id;
+// The first landmark of the reference journey (Milan; catalogs follow the title's order, which puts India first).
+const firstLandmark = () => landmarks.find((landmark) => landmark.cityId === "milano")!;
+const landmarkId = () => firstLandmark().id;
 const clues = () =>
   tourismClues.filter((item) => item.landmarkId === landmarkId());
 function reload(state: GameState) {
@@ -67,7 +69,7 @@ function explore(initial = createGame()) {
 
 /** Build current battle checkpoints through the public game operations. */
 function battleCheckpoint(key: "intro" | "question" | "feedback" | "reaction" | "result"): GameState {
-  let state = startBattle(createGame(), landmarks[0].battleId);
+  let state = startBattle(createGame(), firstLandmark().battleId);
   expect(state.activeBattle).not.toBeNull();
   if (key === "intro") return state;
   for (let step = 0; step < 250; step++) {
@@ -112,7 +114,7 @@ describe("optional tourism and discoveries", () => {
     const before = state;
     state = startTourismBattle(state, state.revision);
     expect(state.activeTourism).toBeNull();
-    expect(state.activeBattle!.battleId).toBe(landmarks[0].battleId);
+    expect(state.activeBattle!.battleId).toBe(firstLandmark().battleId);
     expect(state.discoveredClueIds).toEqual([]);
     expect(state.visitedLandmarkIds).toEqual([landmarkId()]);
     expect(romance(state)).toEqual(romance(before));
@@ -162,7 +164,7 @@ describe("optional tourism and discoveries", () => {
     expect(fresh.activeBattle).toBeNull();
     expect(finalizeBattleProgress(fresh)).toBe(fresh);
     expect(setNames(fresh, "違う", "名前")).toBe(fresh);
-    expect(startBattle(fresh, battles[0].id)).toBe(fresh);
+    expect(startBattle(fresh, firstLandmark().battleId)).toBe(fresh);
     const state = explore(seedCurrentFreeTime(createGame()));
     expect(startDate(state, "milano_cafe_01")).toBe(state);
     const dating = startDate(seedCurrentFreeTime(createGame()), "milano_cafe_01", () => 0);

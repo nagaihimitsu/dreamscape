@@ -10,7 +10,7 @@ import { discoverClue, getReadableDocumentIds } from "../domain/tourism";
 import { canReturnToFreeTime, freeTimeReturnState, nextFreeTimeReturn } from "./free-time-return";
 
 // A landmark with documents to read (as the clue book's test picks it), visited from free time after its city's clear.
-const landmark = landmarks.find((item) => tourismClues.some((clue) => clue.landmarkId === item.id && clue.kind === "document"))!;
+const landmark = landmarks.find((item) => item.cityId === "milano" && tourismClues.some((clue) => clue.landmarkId === item.id && clue.kind === "document"))!;
 const journeyId = "this_journey";
 const free = completedCity(landmark.cityId);
 const guide = openTourismScene(free, landmark.id);

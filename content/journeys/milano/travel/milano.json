@@ -4849,7 +4849,13 @@
       "placeId": "p_darsena",
       "category": "date",
       "titleJa": "今日は返事をする日",
-      "activityMinutes": 15
+      "activityMinutes": 15,
+      "endWindows": [
+        {
+          "start": 0,
+          "end": 1080
+        }
+      ]
     },
     {
       "id": "milano_city_date_01",

@@ -19,7 +19,8 @@ import {
   type GameState,
 } from "./game";
 
-const dateId = dates[0].id;
+// The first date of the reference journey (Milan; catalogs follow the title's order, which puts India first).
+const dateId = dates.find((date) => date.chapterId === "milano")!.id;
 function freshDate() {
   return startDate(seedCurrentFreeTime(createGame()), dateId, stableRolls());
 }

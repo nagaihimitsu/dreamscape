@@ -38,6 +38,7 @@ import { dateDestinationsSchema } from "../src/content/date-destinations";
 import { validateMemoryReferences } from "../src/story/memory";
 import { validateItemReferences } from "../src/story/items";
 import { RELATIONSHIP_TONES } from "../src/domain/romance-tone";
+import { NIGHT_START } from "../src/domain/travel";
 import { createDialogueExpressionValidator, type DialogueObserver } from "./dialogue-expression-validation";
 import {
   battleCatalogSchema,
@@ -1566,7 +1567,12 @@ export function validateContent(sources: ContentSources,
   const runtimeEntryRules = [...encounterEntryRules.entries, ...insertedEncounters.map((item) => item.rule)];
   const conditionContent: ConditionContent = {
     journeys: journeyCatalog.journeys, cities, episodes: journey.episodes, battles, landmarks: tourism.landmarks,
-    encounters: runtimeEncounters, items: encounterCatalog.items, dates,
+    encounters: runtimeEncounters, items: encounterCatalog.items,
+    // A date whose map event must end by 18:00 (every endWindows ends by then) starts in the day whatever the trip.
+    dates: dates.map((date) => {
+      const event = travels.flatMap(({ travel }) => travel.events).find((item) => item.id === date.id);
+      return event?.endWindows?.length && event.endWindows.every((window) => window.end <= NIGHT_START) ? { ...date, endsByDayEnd: true } : date;
+    }),
     flags: storyStateCatalog.flags.map((flag) => flag.id), people: storyStateCatalog.people, namedConditions: storyStateCatalog.conditions,
     clues: tourism.clues.map((clue) => {
       const heardIn = [...new Set([...taggedScenes, ...catalogEntries].filter((scene) => sceneGivenClues([scene]).has(clue.id)).map((scene) => scene.cityId))];

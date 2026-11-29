@@ -56,7 +56,7 @@ describe("transport checks in content:build", () => {
       "travel/mihon.json": (data) => ({ ...data, routes: data.routes.filter((route: { mode: string; fromPlaceId: string; toPlaceId: string }) => !isWalkToMarket(route)) }),
     }));
     expect(withoutWalk.warnings.filter((warning) => warning.kind.startsWith("transit-"))).toEqual([{ kind: "transit-walk-missing", message:
-      "Directions without a walking route: authoring/templates/sample_trip/travel/mihon.json has no walk route for 1 direction(s), first mihon_hotel → mihon_market " +
+      "Directions without a walking route: authoring/templates/sample_trip/travel/mihon.json has no walk route for 1 direction(s) that no route serves or whose way back is walked, first mihon_hotel → mihon_market " +
       "(the city has a transit ledger, authoring/templates/sample_trip/travel/mihon-transit.json: a ledger reason that weighs a vehicle against walking needs that walk; " +
       "every place must still be reachable by some route)" }]);
     const unmarked = validateContent(edit({ "travel/mihon.json": (data) => ({ ...data,

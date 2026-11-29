@@ -23,7 +23,7 @@ function completeEpisode(state: GameState, episodeId: string): GameState {
 
 function beforeSpecial(kind: "contradiction" | "connection"): GameState {
   let state = createGame();
-  for (const episode of episodes.slice(0, 3)) state = completeEpisode(state, episode.id);
+  for (const episode of episodes.filter((item) => item.cityId === "milano").slice(0, 3)) state = completeEpisode(state, episode.id);
   expect(getNextStoryBattle(state)?.battleId).toBe("milano_la_scala_b01");
   if (kind === "connection") {
     state = finish(startBattle(state, "milano_la_scala_b01"));

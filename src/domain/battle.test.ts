@@ -23,8 +23,10 @@ import {
 } from "./battle";
 import { loadGame, saveGame, SAVE_KEY, type StorageLike } from "../persistence";
 
-const battleId = () => battles[0].id;
-const quiz = () => battleQuizzes[battles[0].quizId];
+// The first battle of the reference journey (Milan; catalogs follow the title's order, which puts India first).
+const firstBattle = () => battles.find((battle) => battle.id.startsWith("milano_"))!;
+const battleId = () => firstBattle().id;
+const quiz = () => battleQuizzes[firstBattle().quizId];
 function romance(state: GameState) {
   return {
     playerName: state.playerName,

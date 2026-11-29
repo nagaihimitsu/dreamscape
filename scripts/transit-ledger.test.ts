@@ -40,7 +40,7 @@ describe("per-city transit ledger", () => {
   it("has one decision per ordered pair and declared mode, counted per mode and status", () => {
     const { travel, ledger } = fixture();
     expect(inspectCityTransit(travel, ledger, modes, FILE)).toEqual({ cityId: "test_city", directions: 2, decisions: 4,
-      counts: counts({ available: 2 }, { not_applicable: 2 }), ready: true, missingWalks: [] });
+      counts: counts({ available: 2 }, { not_applicable: 2 }), ready: true, missingWalks: [], walkGaps: [] });
   });
 
   it("builds an inconclusive decision but does not call the city ready", () => {
@@ -61,7 +61,8 @@ describe("per-city transit ledger", () => {
   it("lists the directions without a walking route instead of refusing them (content:build warns)", () => {
     const { travel, ledger } = fixture();
     const noWalk = { ...travel, routes: travel.routes.filter((route) => !(route.mode === "walk" && route.fromPlaceId === "test_b" && route.toPlaceId === "test_a")) };
-    expect(inspectCityTransit(noWalk, ledger, modes, FILE)).toMatchObject({ ready: true, decisions: 4, missingWalks: ["test_b → test_a"] });
+    // Only the way back is walked: a gap that content:build warns about.
+    expect(inspectCityTransit(noWalk, ledger, modes, FILE)).toMatchObject({ ready: true, decisions: 4, missingWalks: ["test_b → test_a"], walkGaps: ["test_b → test_a"] });
   });
 
   it("keeps available and route in step, both ways", () => {
@@ -88,7 +89,7 @@ describe("per-city transit ledger", () => {
     const fort = { ...places[0], id: "test_fort", access: "tour" as const };
     const withFort = { ...travel, places: [...travel.places, fort],
       routes: [...travel.routes, { fromPlaceId: "test_fort", toPlaceId: "test_fort", mode: "walk", minutes: 0, cost: 0, sources: [model] }] };
-    expect(inspectCityTransit(withFort, ledger, modes, FILE)).toMatchObject({ directions: 2, decisions: 4, ready: true, missingWalks: [] });
+    expect(inspectCityTransit(withFort, ledger, modes, FILE)).toMatchObject({ directions: 2, decisions: 4, ready: true, missingWalks: [], walkGaps: [] });
     const extra = { ...ledger.decisions[0], toPlaceId: "test_fort" };
     expect(() => inspectCityTransit(withFort, { ...ledger, decisions: [...ledger.decisions, extra] }, modes, FILE))
       .toThrow("Transit decision for a tour-only place: test_a → test_fort（tram）");

@@ -214,15 +214,25 @@ describe("condition build warnings", () => {
     ]);
   });
 
-  it("warns about a date condition reading the time, rides or money, which the trip to the date changes", () => {
-    expect(warn({ dates: [{ id: "alpha_date", chapterId: "alpha", when: { time: "night" } },
+  it("warns about a date condition that the trip to the date can break, and not about one the trip only makes truer", () => {
+    expect(warn({ dates: [{ id: "alpha_date", chapterId: "alpha", when: { time: "day" } },
       { id: "beta_date", chapterId: "beta", until: { rides: { mode: "tram", atLeast: 3 } } },
-      { id: "gamma_date", chapterId: "alpha", when: { money: { atLeast: 300 } } }] }).map((warning) => [warning.kind, warning.message.slice(0, 60)]))
+      { id: "gamma_date", chapterId: "alpha", when: { money: { atLeast: 300 } } },
+      { id: "delta_date", chapterId: "alpha", until: { time: "night" } },
+      { id: "epsilon_date", chapterId: "alpha", when: { not: { time: "night" } } }] }).map((warning) => [warning.kind, warning.message.slice(0, 60)]))
       .toEqual([["date-condition-trip", "Date condition read before the trip only: date alpha_date (w"],
         ["date-condition-trip", "Date condition read before the trip only: date beta_date (un"],
-        ["date-condition-trip", "Date condition read before the trip only: date gamma_date (w"]]);
+        ["date-condition-trip", "Date condition read before the trip only: date gamma_date (w"],
+        ["date-condition-trip", "Date condition read before the trip only: date delta_date (u"],
+        ["date-condition-trip", "Date condition read before the trip only: date epsilon_date "]]);
+    // Night lasts until the night's sleep, rides only add up and money is only spent on the way: these hold on arrival.
+    expect(warn({ dates: [{ id: "alpha_date", chapterId: "alpha", when: { all: [{ time: "night" }, { rides: { mode: "tram", atLeast: 1 } }] } },
+      { id: "beta_date", chapterId: "beta", when: { money: { atMost: 100 } }, until: { any: [{ time: "day" }, { money: { atLeast: 500 } }] } },
+      { id: "gamma_date", chapterId: "alpha", when: { not: { time: "day" } } }] })).toEqual([]);
+    // A date whose map event ends by 18:00 starts in the day whatever the trip.
+    expect(warn({ dates: [{ id: "alpha_date", chapterId: "alpha", when: { time: "day" }, endsByDayEnd: true }] })).toEqual([]);
     // Entry rules read the moment's own state: no such warning.
-    expect(warn({}, [{ encounterId: "alpha_meeting", when: { time: "night" } }])).toEqual([]);
+    expect(warn({}, [{ encounterId: "alpha_meeting", when: { time: "day" } }])).toEqual([]);
   });
 
   it("gives every condition warning kind a label in the build report", () => {

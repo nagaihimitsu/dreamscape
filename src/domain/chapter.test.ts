@@ -28,7 +28,8 @@ import {
 } from "./chapter";
 import { loadGame, SAVE_KEY, saveGame, type StorageLike } from "../persistence";
 
-const episode = episodes[0];
+// The first episode of the reference journey (Milan; catalogs follow the title's order, which puts India first).
+const episode = episodes.find((item) => item.cityId === "milano")!;
 function reload(state: GameState): GameState {
   const next = validateGameState(JSON.parse(JSON.stringify(state)));
   expect(next).toEqual(state);
