@@ -48,7 +48,7 @@ Claude Code に、確認を挟まずに改善を続けさせるときの一覧�
 
 （上から順に1件ずつ。足すときは「何を・どこで・完了の条件」を1行で書く）
 
-（なし）
+- タイトルまでの残りの組み立て時間を縮める：共通のデータ（`src/content/index.ts`）は読み込むときに全部の一覧を zod で確かめ直していて、遅い回線と CPU 4倍遅くをまねた計測では、タイトルまでに約540ms（CPU）を使っていた（Node で1回ずつ計ると、場面の一覧 `generatedScenesSchema` 約20ms、デートの一覧 `dateCatalogSchema` 約15ms、観光 `tourismCatalogSchema` 約9ms、ほかは各5ms以下）。どれも `content:build` が確かめ済みのファイルだが、`schemas.ts`・`scene-schemas.ts` には既定値や変換（`.default()`・`.transform()`）があるので、確かめを省くとデータが変わる。既定値をビルドで埋めてからゲームでは確かめを省く、または使うときに初めて確かめる形にする。完了の条件：同じ計測でタイトルが早くなり、`content:build`・型の確認・単体テストが通る。
 
 ## 済み
 
