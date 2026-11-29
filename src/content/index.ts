@@ -33,7 +33,7 @@ import { dialogueExpressionCatalogSchema } from "./dialogue-expressions";
 import sceneConditionData from "./generated/scene-conditions.json";
 import sceneData from "./generated/scenes.json";
 import storyStateData from "./generated/content/progression/story.json";
-import { generatedScenesSchema, sceneGivenClues, storyStateCatalogSchema, type SceneEntry } from "./scene-schemas";
+import { sceneGivenClues, storyStateCatalogSchema, type GeneratedScenes, type SceneEntry } from "./scene-schemas";
 import { snsDataSchema, type SnsData } from "./sns";
 import { albumImageSchema, type AlbumImage } from "./album-images";
 import miniGameArtData from "./generated/minigame-art.json";
@@ -63,8 +63,12 @@ export const localWords: readonly LocalWord[] = localWordsCatalogSchema.parse(lo
 export const battles = battleCatalogSchema.parse(battleData).battles;
 export const journeyConfig = journeySchema.parse(journeyData);
 export const episodes = journeyConfig.episodes;
-/** The scenes content:build listed (place files, one-scene files' heads, today's encounter catalogs; scene-schemas.ts). */
-const generatedScenes = generatedScenesSchema.parse(sceneData);
+/**
+ * The scenes content:build listed (place files, one-scene files' heads, today's encounter catalogs; scene-schemas.ts).
+ * content:build checks the file against generatedScenesSchema as it writes it (scripts/content-outputs.ts), and the schema
+ * fills nothing in: the game does not check it again (2026-11-29: the largest check of the title's start on a slow phone).
+ */
+const generatedScenes = sceneData as unknown as GeneratedScenes;
 export const scenes: readonly SceneEntry[] = generatedScenes.scenes;
 /** The declared story state: flags, people and named conditions (progression/story.json). */
 export const storyState = storyStateCatalogSchema.parse(storyStateData);
