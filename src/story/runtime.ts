@@ -159,14 +159,15 @@ const noConditions: StoryConditionReader = (text) => { throw new Error(`この�
  * read once per file: every step of a scene builds its story from it again (2026-11-29: reading the text was most of a
  * tap's work on a slow phone). Ink builds its runtime from the object without changing it.
  */
-const readStories = new Map<string, Record<string, unknown>>();
+const readStories = new Map<string, { text: string; read: Record<string, unknown> }>();
 function compiledStory(file: string): Record<string, unknown> {
-  const known = readStories.get(file);
-  if (known) return known;
   const compiled = stories[file];
   if (!compiled) throw new Error("シナリオが見つかりません。");
+  // Read again when the file's text is another (the tests put their own stories in place of the game's).
+  const known = readStories.get(file);
+  if (known?.text === compiled) return known.read;
   const read = SimpleJson.TextToDictionary(compiled);
-  readStories.set(file, read);
+  readStories.set(file, { text: compiled, read });
   return read;
 }
 
