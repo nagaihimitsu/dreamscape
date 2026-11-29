@@ -109,7 +109,6 @@ VAR heroine_name = ""
       category: "date",
       titleJa: "追加のデート",
       activityMinutes: 60,
-      apCost: 2,
     });
     await writeFile(travelPath, JSON.stringify(travelCatalog));
     // A one-scene date (# effect: after each choice), as a new author writes one: the test fixture of that form.
@@ -128,7 +127,7 @@ VAR heroine_name = ""
 
     const result = await buildContent(root, false);
     expect(result.dates.find((date) => date.id === "fixture_simple_date")).toMatchObject({
-      kind: "normal", apCost: 2, choiceCount: 2, effectCount: 2,
+      kind: "normal", choiceCount: 2, effectCount: 2,
     });
 
     // Exercise the actual compiled Ink and its choice state, including restoring
@@ -162,7 +161,7 @@ VAR heroine_name = ""
     stories[dateStory] = result.stories[dateStory];
     const restore = (state: unknown) => validateGameState(JSON.parse(JSON.stringify(state)));
     let state = restore(createDebugState({
-      scene: "encounter", id: encounterId, progress: "completed", ap: 12,
+      scene: "encounter", id: encounterId, progress: "completed",
       affection: 5, trust: 5, spark: 5, roll: "positive",
     }));
     const initialBudget = state.travelBudget;
@@ -211,11 +210,9 @@ VAR heroine_name = ""
     expect(state.activeTourism?.landmarkId).toBe("galleria_vittorio_emanuele_ii");
     state = restore(closeTourism(state, state.revision));
 
-    const initialAp = state.ap;
     const initialMemories = [...state.memories];
     state = startDate(state, dateId, () => 0);
     expect(state.activeDate?.dateId).toBe(dateId);
-    expect(state.ap).toBe(initialAp - 2);
     for (let steps = 0; state.activeDate && steps < 80; steps++) {
       state = restore(state);
       const current = state.activeDate!;
@@ -234,7 +231,6 @@ VAR heroine_name = ""
     state = restore(state);
     expect(state.activeDate).toBeNull();
     expect(state.playedDateIds).toContain(dateId);
-    expect(state.ap).toBe(initialAp - 2);
     expect(state.memories).toEqual(initialMemories);
   } finally {
     const encounterIndex = encounters.encounters.findIndex((entry) => entry.id === encounterId);

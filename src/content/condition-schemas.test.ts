@@ -32,7 +32,6 @@ const EXAMPLES: Record<(typeof LEAF_KINDS)[number], Leaf> = {
   datesCompleted: { datesCompleted: { atLeast: 1 } },
   confessionReady: { confessionReady: true },
   normalDateAvailable: { normalDateAvailable: true },
-  ap: { ap: { atLeast: 2 } },
   flag: { flag: "a_flag" },
   met: { met: "a_person" },
   condition: { condition: "a_condition" },
@@ -59,9 +58,8 @@ describe("condition schema", () => {
   });
 
   it("refuses unknown parts (stage 3a reads every planned part)", () => {
-    // Stage 3a reads flags and the AP that can be spent.
+    // Stage 3a reads flags.
     expect(messages({ flag: "x" })).toEqual([]);
-    expect(messages({ ap: { atLeast: 2 } })).toEqual([]);
     expect(messages({ all: [{ placeVisited: "x" }] })).toEqual(["Unknown condition part: placeVisited"]);
     expect(conditionIssues({ all: [EXAMPLES.time, { met: "X" }] })[0].path).toEqual(["all", 1, "met"]);
   });

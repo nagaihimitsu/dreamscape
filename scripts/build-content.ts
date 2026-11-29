@@ -48,7 +48,7 @@ try {
       : `Ink validation cache: off (${noCache ? "--no-cache" : inkCacheDisabledByEnv() ? "DREAMSCAPE_INK_CACHE" : "code fingerprint unavailable"})`,
   );
   console.log(
-    `Content OK: ${result.dates.length} date, ${Object.keys(result.stories).length} story, ${result.routes} romance routes, ${result.battles.length} battle (${result.reasoningBattles} special), ${result.battleScenarios} battle scenes, ${result.tourismGuides} tourism guide, ${result.epilogueScenarios} epilogue contexts, ${result.tourism.clues.length} clues, ${result.journey.episodes.length} episode, ${result.journey.rewards.length} progression rewards.`,
+    `Content OK: ${result.dates.length} date, ${Object.keys(result.stories).length} story, ${result.routes} romance routes, ${result.battles.length} battle (${result.reasoningBattles} special), ${result.battleScenarios} battle scenes, ${result.tourismGuides} tourism guide, ${result.epilogueScenarios} epilogue contexts, ${result.tourism.clues.length} clues, ${result.journey.episodes.length} episode.`,
   );
   // One line per journey folder, so a forgotten or still empty folder shows before it is published.
   for (const journey of result.journeyContents) console.log(formatJourneyContents(journey));

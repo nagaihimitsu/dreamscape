@@ -18,7 +18,7 @@ function scaffoldFixture(): JourneyScaffoldInput {
   const city = source.cities.find((item) => item.cityId === "delhi")!;
   const planned = source.plannedLandmarks.delhi;
   return {
-    eventPrefix: "uz", cityClearAp: source.cityClearAp,
+    eventPrefix: "uz",
     cities: ids.map((id) => renamed(city, id)),
     plannedLandmarks: Object.fromEntries(ids.map((id) => [id, renamed(planned, id)])),
     observations: ids.flatMap((id) => renamed(source.observations.filter((clue) => planned.includes(clue.landmarkId)), id)),
@@ -75,13 +75,8 @@ describe("journey authoring with four cities", () => {
     for (const city of requirements) {
       expect(fragments.episodes.find((episode) => episode.id === city.finale.eventId)?.requiredEpisodeIds)
         .toEqual(city.main.map((event) => event.eventId));
-      for (const main of city.main) {
-        expect(fragments.rewards.filter((reward) => reward.episodeId === main.eventId).map((reward) => [reward.trigger, reward.ap]))
-          .toEqual([["guide_read", 1], ["battle_complete", 1], ["battle_score", 1], ["episode_clear", 1]]);
-      }
     }
     expect(fragments.episodes.filter((episode) => episode.kind === "episode").every((episode) => episode.requiredEpisodeIds.length === 0)).toBe(true);
-    expect(new Set(fragments.rewards.map((reward) => reward.id)).size).toBe(fragments.rewards.length);
     // Every scene is a knot of a place file: the finale in its venue's (Delhi's registered finale place, renamed), the epilogue in the hotel's.
     expect(requirements.at(-1)?.finale).toMatchObject({ battleStoryId: "places/uz_khiva_red_fort.uz_khiva_finale_battle",
       epilogueStoryId: "places/uz_khiva_hotel_hub.uz_khiva_epilogue" });

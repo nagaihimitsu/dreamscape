@@ -5,10 +5,6 @@
   "countryCode": "UZ",
   "nameJa": "サマルカンド",
   "themeJa": "青い建築と日常が交わる街",
-  "firstClearReward": {
-    "rewardSourceId": "uz_samarkand_first_clear",
-    "ap": 0
-  },
   "landmarkIdsPlanned": [
     "samarkand_registan",
     "samarkand_shah_i_zinda",

@@ -191,7 +191,7 @@ describe("encounter content validation", () => {
     expect(() => validateEncounterContent(data)).not.toThrow();
   });
 
-  it("rejects wrong city, place, story, AP reward or response profile", () => {
+  it("rejects wrong city, place, story or response profile", () => {
     const data = input();
     const event = data.catalog.encounters.find((item) => item.id === WISH)!;
     event.cityId = "missing_city";
@@ -200,9 +200,6 @@ describe("encounter content validation", () => {
     event.landmarkId = "missing_landmark";
     expect(() => validateEncounterContent(data)).toThrow("Unknown encounter landmark");
     event.landmarkId = "galleria_vittorio_emanuele_ii";
-    event.alternativeApRewardId = "missing_reward";
-    expect(() => validateEncounterContent(data)).toThrow("Invalid encounter alternative reward");
-    event.alternativeApRewardId = "victory_galleria_first";
     const originalWonStoryId = event.quiz!.wonStoryId;
     event.quiz!.wonStoryId = "encounters/missing";
     expect(() => validateEncounterContent(data)).toThrow("Unknown encounter story");
@@ -232,12 +229,11 @@ describe("encounter content validation", () => {
     expect(() => validateEncounterContent(data)).toThrow("Duplicate production quiz question ID");
   });
 
-  it("allows a repeatable conversation sharing an AP reward, with item, money and choice effects too (rev. 5)", () => {
+  it("allows a repeatable conversation with item, money and choice effects too (rev. 5)", () => {
     const data = input();
     const event = data.catalog.encounters.find((item) => item.id === WISH)!;
     expect(event.repeatable).toBe(true);
     expect(event.quiz?.chancePercent).toBe(25);
-    expect(event.alternativeApRewardId).toBe("victory_galleria_first");
     expect(() => validateEncounterContent(data)).not.toThrow();
     for (const change of [
       () => { event.options[0].cost = 1; },

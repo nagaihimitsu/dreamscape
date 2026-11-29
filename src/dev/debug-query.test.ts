@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { clockText, debugQueryString, parseClockText, parseDebugQuery, settingsQuery, type DebugQuery, type DebugSettings } from "./debug-query";
 
-const settings: DebugSettings = { cityId: "milano", scene: "date", id: "milano_brera_date_01", progress: "completed", ap: 9, affection: -3, trust: 2, spark: 0, roll: "negative" };
+const settings: DebugSettings = { cityId: "milano", scene: "date", id: "milano_brera_date_01", progress: "completed", affection: -3, trust: 2, spark: 0, roll: "negative" };
 
 describe("Debug launch URLs", () => {
   it("opens the scene picker (場面の確認) for ?debug alone", () => {
@@ -12,7 +12,7 @@ describe("Debug launch URLs", () => {
 
   it("writes every item in a fixed order and reads it back", () => {
     const url = debugQueryString(settingsQuery("real", settings));
-    expect(url).toBe("?debug&city=milano&scene=date&target=milano_brera_date_01&progress=completed&ap=9&affection=-3&trust=2&spark=0&roll=negative");
+    expect(url).toBe("?debug&city=milano&scene=date&target=milano_brera_date_01&progress=completed&affection=-3&trust=2&spark=0&roll=negative");
     expect(parseDebugQuery(url)).toEqual({ kind: "launch", query: settingsQuery("real", settings) });
     const fixture = debugQueryString(settingsQuery("fixture", { ...settings, cityId: "test_city" }));
     expect(fixture.startsWith("?debug&data=fixture&city=test_city&")).toBe(true);
@@ -82,7 +82,7 @@ describe("Debug launch URLs", () => {
   it("writes and reads 撮影の形 (shot=1) last, for any scene but the map check; never from the settings (2026-11-16)", () => {
     const query: DebugQuery = { ...settingsQuery("real", settings), shot: true };
     const url = debugQueryString(query);
-    expect(url).toBe("?debug&city=milano&scene=date&target=milano_brera_date_01&progress=completed&ap=9&affection=-3&trust=2&spark=0&roll=negative&shot=1");
+    expect(url).toBe("?debug&city=milano&scene=date&target=milano_brera_date_01&progress=completed&affection=-3&trust=2&spark=0&roll=negative&shot=1");
     expect(parseDebugQuery(url)).toEqual({ kind: "launch", query });
     expect(parseDebugQuery("?debug&shot=1&scene=free")).toEqual({ kind: "launch", query: { dataMode: "real", scene: "free", shot: true } });
     expect(debugQueryString(settingsQuery("real", settings))).not.toContain("shot");
@@ -91,7 +91,7 @@ describe("Debug launch URLs", () => {
   it("writes and reads 恋の段階 (stage) after the relationship values, for any scene; left out, the progress's own (2026-11-16)", () => {
     const staged: DebugSettings = { ...settings, stage: 2 };
     const url = debugQueryString(settingsQuery("real", staged));
-    expect(url).toBe("?debug&city=milano&scene=date&target=milano_brera_date_01&progress=completed&ap=9&affection=-3&trust=2&spark=0&stage=2&roll=negative");
+    expect(url).toBe("?debug&city=milano&scene=date&target=milano_brera_date_01&progress=completed&affection=-3&trust=2&spark=0&stage=2&roll=negative");
     expect(parseDebugQuery(url)).toEqual({ kind: "launch", query: settingsQuery("real", staged) });
     expect(parseDebugQuery("?debug&city=delhi&scene=free&time=19:00&stage=4"))
       .toEqual({ kind: "launch", query: { dataMode: "real", cityId: "delhi", scene: "free", time: 1140, stage: 4 } });
@@ -114,7 +114,7 @@ describe("Debug launch URLs", () => {
 
   it.each([
     ["?debug&city=milano", "場面（scene）がありません。"],
-    ["?debug&scene=battle&targt=x", "URLの項目「targt」は使えません。使える項目: data, city, scene, target, progress, ap, affection, trust, spark, stage, roll, from, prep"],
+    ["?debug&scene=battle&targt=x", "URLの項目「targt」は使えません。使える項目: data, city, scene, target, progress, affection, trust, spark, stage, roll, from, prep"],
     ["?debug&scene=battle&scene=date", "URLの項目「scene」が2回以上あります。"],
     ["?debug&scene=battle&city=", "URLの項目「city」に値がありません。"],
     ["?debug&scene=fight", "「scene=fight」は使えません。scene には tourism / battle / encounter / date / epilogue / occasion / tour / free / hotel / map のどれかを書きます。"],
@@ -134,8 +134,6 @@ describe("Debug launch URLs", () => {
     ["?debug&city=samarkand&scene=map&flags=a_flag", "flags は scene=map（地図・交通の確認）では使えません。"],
     ["?debug&scene=battle&city=Milano", "「city=Milano」はIDの形ではありません"],
     ["?debug&scene=battle&target=a%20b", "「target=a b」はIDの形ではありません"],
-    ["?debug&scene=battle&ap=13", "「ap=13」は使えません。ap には 0〜12 の整数を書きます。"],
-    ["?debug&scene=battle&ap=1.5", "「ap=1.5」は使えません。"],
     ["?debug&scene=battle&affection=-21", "「affection=-21」は使えません。affection には -20〜20 の整数を書きます。"],
     ["?debug&scene=battle&trust=many", "「trust=many」は使えません。"],
     ["?debug&scene=free&stage=0", "「stage=0」は使えません。stage には恋の段階 1〜4 の整数を書きます。"],

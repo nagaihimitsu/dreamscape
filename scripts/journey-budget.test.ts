@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { allRewardRules, battles, cityContents, dates, episodes, journeyConfig, landmarks, progression, scenes, tours } from "../src/content";
+import { battles, cityContents, dates, episodes, journeyConfig, landmarks, progression, scenes, tours } from "../src/content";
 import { encounters } from "../src/content/encounters";
 import { journeys } from "../src/content/journeys";
 import { isTourOnlyPlace } from "../src/content/travel-schemas";
@@ -14,7 +14,7 @@ import { mainPaymentsOf, requiredCitySpend, sceneItemsOf, tourProgression, type 
 
 const content: ProgressionContent = {
   journeys, episodes, storyBattles: journeyConfig.storyBattles, battles, landmarks, encounters: encounters.encounters, items: encounters.items, dates,
-  rewards: allRewardRules, romance: progression, sceneItems: sceneItemsOf(scenes),
+  sceneItems: sceneItemsOf(scenes),
   travel: Object.values(cityContents).map(({ city, travel, travelSettings }) => ({ cityId: city.id, hotelPlaceId: travelSettings.hotelPlaceId,
     initialBudget: travelSettings.initialBudget, events: travel.events, routes: travel.routes,
     tourOnlyPlaceIds: travel.places.filter((place) => isTourOnlyPlace(place)).map((place) => place.id) })),

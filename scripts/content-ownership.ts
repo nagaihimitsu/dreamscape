@@ -15,7 +15,7 @@ import { normalizeWord, wordPattern } from "../src/content/word-meanings";
 // pipeline, which reports them with its usual messages.
 
 type Namespace =
-  | "city" | "landmark" | "asset" | "clue" | "battle" | "episode" | "reward" | "date" | "destination" | "effect"
+  | "city" | "landmark" | "asset" | "clue" | "battle" | "episode" | "date" | "destination" | "effect"
   | "background" | "memory" | "story" | "quiz" | "question" | "encounter" | "item" | "localWord" | "place" | "term" | "outfit";
 /** A reference: what it points to, through which field, and the referenced ID(s). */
 type Reference = { namespace: Namespace | readonly Namespace[]; field: string; ids: unknown };
@@ -61,7 +61,7 @@ const ENTRY_REFERENCES: Partial<Record<MergedKind, Record<string, (entry: Entry,
       ...list(entry.linesJa).flatMap((line) => conditionReferences(line.when, "linesJa[].when"))],
     encounters: (entry) => [
       ...fields(entry, "city", ["cityId"]), ...fields(entry, "landmark", ["landmarkId"]), ...fields(entry, "story", ["storyId"]),
-      ...fields(entry, "item", ["completionItemId"]), ...fields(entry, "reward", ["alternativeApRewardId"]),
+      ...fields(entry, "item", ["completionItemId"]),
       ...list(entry.options).flatMap((option) => fields(option, "item", ["requiresItemId", "consumeItemId", "giftItemId"])),
       ...(isObject(entry.quiz)
         ? [...fields(entry.quiz, "story", ["wonStoryId", "lostStoryId", "alreadyStoryId"]), ...fields(entry.quiz, "item", ["rewardItemId"])]
@@ -127,7 +127,6 @@ const DEFINITIONS: [MergedKind, string, Namespace][] = [
   ["tourism/catalog.json", "clues", "clue"],
   ["battles/catalog.json", "battles", "battle"],
   ["progression/journey.json", "episodes", "episode"],
-  ["progression/journey.json", "rewards", "reward"],
   ["romance/date_catalog.json", "dates", "date"],
   ["romance/date_destinations.json", "destinations", "destination"],
   ["romance/effect_catalog.json", "effects", "effect"],
@@ -350,10 +349,6 @@ export function checkContentOwnership(sources: ContentSources): void {
       if (isObject(item)) define(namespace, item.id, merged.provenance.items[key][index], item.cityId);
     });
   }
-  const journey = catalog("progression/journey.json");
-  list((journey?.value as Entry | undefined)?.storyBattles).forEach((battle, index) => {
-    if (isObject(battle.completionReward)) define("reward", battle.completionReward.id, journey!.provenance.items.storyBattles[index]);
-  });
   const encounters = catalog("encounters/catalog.json");
   list((encounters?.value as Entry | undefined)?.encounters).forEach((encounter, index) => {
     if (isObject(encounter.quiz) && isObject(encounter.quiz.question))

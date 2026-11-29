@@ -7,7 +7,6 @@
       "chapterId": "mihon",
       "titleJa": "三時までの席",
       "descriptionJa": "時計塔の広場で、塔を向いたベンチに並んで座る。",
-      "apCost": 2,
       "storyId": "places/smp_mihon_clock_tower.smp_mihon_date_tower_square",
       "destinationId": "mihon_tower_square",
       "backgroundId": "smp_bg_mihon_clock_tower",

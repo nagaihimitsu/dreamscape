@@ -5,19 +5,19 @@ import {
 
 /**
  * The difficulty of a new journey at its title (2026-11-19 user decision): the English of the quizzes and how tight money
- * and AP are, chosen apart. Folded under a line that names both levels, so the start stays in view on a short phone; each
- * select says under it what its level does (romance/balance.json `difficulty`; a journey's own words for a level of money
- * and AP, its manifest `economyLevels`).
+ * is, chosen apart. Folded under a line that names both levels, so the start stays in view on a short phone; each select
+ * says under it what its level does (romance/balance.json `difficulty`; a journey's own words for a level of money, its
+ * manifest `economyLevels`).
  */
 export function DifficultyFields({ value, onChange, journeyId }: { value: Difficulty; onChange: (value: Difficulty) => void; journeyId: string }) {
   return <details className="difficulty-fields">
     <summary>
-      難易度：英語 {englishLevelLabel(value.english).labelJa}・お金とAP {economyLevelLabel(value.economy).labelJa}
+      難易度：英語 {englishLevelLabel(value.english).labelJa}・お金 {economyLevelLabel(value.economy).labelJa}
     </summary>
     <div className="difficulty-fields-body">
       <EnglishLevelField value={value.english} onChange={(english) => onChange({ ...value, english })} />
       <label>
-        お金とAPのきびしさ
+        お金のきびしさ
         <select name="economyLevel" value={value.economy} aria-describedby="title-economy-level"
           onChange={(event) => onChange({ ...value, economy: event.target.value as EconomyLevel })}>
           {ECONOMY_LEVELS.map((level) => <option key={level} value={level}>{economyLevelLabel(level).labelJa}</option>)}

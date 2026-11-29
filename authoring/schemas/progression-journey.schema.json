@@ -102,31 +102,6 @@
             "type": "string",
             "pattern": "^[a-z][a-z0-9_]*$"
           },
-          "completionReward": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string",
-                "pattern": "^[a-z][a-z0-9_]*$"
-              },
-              "ap": {
-                "type": "integer",
-                "exclusiveMinimum": 0,
-                "maximum": 9007199254740991
-              },
-              "titleJa": {
-                "type": "string",
-                "minLength": 1,
-                "language": "ja"
-              }
-            },
-            "required": [
-              "id",
-              "ap",
-              "titleJa"
-            ],
-            "additionalProperties": false
-          },
           "requiredEpisodeIds": {
             "type": "array",
             "items": {
@@ -157,72 +132,6 @@
           "titleJa",
           "descriptionJa",
           "actionLabelJa"
-        ],
-        "additionalProperties": false
-      }
-    },
-    "rewards": {
-      "minItems": 1,
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "pattern": "^[a-z][a-z0-9_]*$"
-          },
-          "episodeId": {
-            "type": "string",
-            "pattern": "^[a-z][a-z0-9_]*$"
-          },
-          "battleId": {
-            "type": "string",
-            "pattern": "^[a-z][a-z0-9_]*$"
-          },
-          "sceneId": {
-            "type": "string",
-            "pattern": "^[a-z][a-z0-9_]*$"
-          },
-          "trigger": {
-            "type": "string",
-            "enum": [
-              "guide_read",
-              "battle_complete",
-              "battle_score",
-              "episode_clear",
-              "city_clear",
-              "scene_tag"
-            ]
-          },
-          "ap": {
-            "type": "integer",
-            "exclusiveMinimum": 0,
-            "maximum": 9007199254740991
-          },
-          "minScore": {
-            "anyOf": [
-              {
-                "type": "integer",
-                "exclusiveMinimum": 0,
-                "maximum": 9007199254740991
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "titleJa": {
-            "type": "string",
-            "minLength": 1,
-            "language": "ja"
-          }
-        },
-        "required": [
-          "id",
-          "trigger",
-          "ap",
-          "minScore",
-          "titleJa"
         ],
         "additionalProperties": false
       }

@@ -40,7 +40,7 @@ function CardName({ id, name, heading }: { id: string; name: string; heading: bo
  * The selected place's introduction card (B案): its name, the place's own description (`descriptionJa` of the travel
  * place: general tourist information, never an event's teaser; none, no line), the heroine's few words about it (her
  * small face and a bubble, from its `heroineLinesJa`; on the page only, none without a line), then for each of its events its tag
- * (「ストーリー」 or 「デート」), the AP (when it takes some), time and admission (with several events, each tag beside its
+ * (「ストーリー」 or 「デート」), time and admission (with several events, each tag beside its
  * title, which chooses the event a departure takes), the chosen event's ways with their time and fare; the return
  * reserve, and the small map of the current place and this one. The event and the way chosen here (`plan`) are what a
  * swipe up on the place's photo card takes; its 「行く」 takes them too (`quietGo`: in the row, where the swipe departs, for
@@ -111,7 +111,7 @@ type WayContext = {
 
 /**
  * One event at the place: its tag (with several events, on the button that chooses it, before its title; else at the
- * start of its AP, time and admission line), and its ways (with several events, the chosen one's only).
+ * start of its time and admission line), and its ways (with several events, the chosen one's only).
  */
 function PlaceEvent({ game, placeId, choice, several, chosen, onChoose, way }: {
   game: GameState;
@@ -126,7 +126,6 @@ function PlaceEvent({ game, placeId, choice, several, chosen, onChoose, way }: {
   const definition = getTravelEventDefinition(game, event.id) ?? event;
   const tag = <span className={`place-card-tag${event.category === "date" ? " is-date" : ""}`}>{eventKindJa(event.category)}</span>;
   const meta = [
-    definition.apCost ? `AP ${definition.apCost}` : null,
     `${definition.activityMinutes}分`,
     definition.admissionCost ? `入場料 ${formatMoneyForCity(game.currentCityId, definition.admissionCost)}` : null,
   ].filter((part) => part !== null).join(" · ");
@@ -320,7 +319,7 @@ export function StayCard({ game, api, picked, onPick, onAgain, scope = "page", h
     <CardName id={`${id}-name`} name="ホテルに戻る" heading={heading} />
     <div className="place-card-event">
       <h3 className="place-card-event-title">休む</h3>
-      <p className="place-card-hook">ホテルに戻って休み、翌日9:00に出発します。{game.tour?.status === "booked" && "明日の朝、予約したツアーが始まります。"}宿泊費は{formatMoneyForCity(cityId, travelSettings.lodgingCost)}、APは使いません。予算の不足分は補助されます。</p>
+      <p className="place-card-hook">ホテルに戻って休み、翌日9:00に出発します。{game.tour?.status === "booked" && "明日の朝、予約したツアーが始まります。"}宿泊費は{formatMoneyForCity(cityId, travelSettings.lodgingCost)}です。予算の不足分は補助されます。</p>
       {options.length > 0 && <div className="place-card-ways">
         <CardOptions label="帰り方" chosenKey={chosenKey} onPick={onPick} onAgain={onAgain} options={options.map(({ route, plan }) => ({
           key: sleepWayKey(route), testId: `travel-sleep-route-${route.mode}${route.viaPlaceId ? `-${route.viaPlaceId}` : ""}`,

@@ -12,7 +12,7 @@ export function weekdayLabel(weekday: number): { short: string; spoken: string }
 }
 
 /**
- * How large the budget is set where money and AP are stacked: a long amount
+ * How large the budget is set in the header: a long amount
  * (`₭2,000,000`, `soʻm 4,000,000`) takes a smaller size instead of pushing the
  * place name out of the narrow header. Counted in characters, as the spec's
  * steps are (9 and 12).

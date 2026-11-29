@@ -419,8 +419,8 @@ function moveTiming(state: Readonly<GameState>, to: string, route: { mode: strin
   const event = eventId === null ? undefined : getTravelEventDefinition(state as GameState, eventId);
   const place = getCityContent(state.currentCityId).travel.places.find((item) => item.id === to);
   if (event && place) {
-    // (Money and AP are checked by planThen; only the time and the windows are read here.)
-    const snapshot = { ...state.travel, minute: start, weekday: getGameWeekday(state.travel.calendar), ap: Number.MAX_SAFE_INTEGER, travelBudget: Number.MAX_SAFE_INTEGER };
+    // (Money is checked by planThen; only the time and the windows are read here.)
+    const snapshot = { ...state.travel, minute: start, weekday: getGameWeekday(state.travel.calendar), travelBudget: Number.MAX_SAFE_INTEGER };
     const outbound = { fromPlaceId: state.travel.currentPlaceId, toPlaceId: to, mode: route.mode, cost: route.cost, minutes: route.minutes };
     const fit = homes.map((home) => planTravelEvent(snapshot, event, outbound, home, place)).find((plan) => plan.ok);
     if (fit?.ok) return { arrival, end: fit.endMinute, fare: cheapestOnTimeFare(homes, fit.endMinute) ?? homes[0].cost };
@@ -440,19 +440,19 @@ export function thenKeepBack(state: Readonly<GameState>): Payment | undefined {
   if ("epilogue" in then) {
     const fare = epilogueReturnFare(state);
     const epilogue = mainScene({ epilogue: state.currentCityId })?.done;
-    return { money: (typeof fare === "number" ? fare : state.travel.returnReserve) + Math.max(0, -(epilogue?.money ?? 0)), ap: Math.max(0, -(epilogue?.ap ?? 0)) };
+    return { money: (typeof fare === "number" ? fare : state.travel.returnReserve) + Math.max(0, -(epilogue?.money ?? 0)) };
   }
   const timing = moveTiming(state, then.move, { mode: then.modeId, cost: 0, minutes: then.minutes }, then.eventId);
-  const payments = then.eventId ? mainPartPayments(state, then.eventId) : { money: 0, ap: 0 };
-  return { money: ("fare" in timing ? timing.fare : state.travel.returnReserve) + payments.money, ap: payments.ap };
+  const payments = then.eventId ? mainPartPayments(state, then.eventId) : { money: 0 };
+  return { money: ("fare" in timing ? timing.fare : state.travel.returnReserve) + payments.money };
 }
 
 /**
  * The plan of a then: now: the move's fare and the main part's admission and payments there, checked against what is usable
- * after this occasion. `spend`: the money and AP its scene still pays before the then: runs (an inserted scene's `# on_done:`;
+ * after this occasion. `spend`: the money its scene still pays before the then: runs (an inserted scene's `# on_done:`;
  * a choice's own tags are applied to `state` first); the main part running now adds its first payment (4.1 step 1).
  */
-export function planThen(state: Readonly<GameState>, then: SceneThen, sceneId: string, spend: Payment = { money: 0, ap: 0 }): ThenPlan {
+export function planThen(state: Readonly<GameState>, then: SceneThen, sceneId: string, spend: Payment = { money: 0 }): ThenPlan {
   // A running tour (tour stage 2a) goes on from its visit: no then: leaves it. A booked tour starts the morning after its night:
   // a then: of the hotel's scenes after waking does not run, so the start is never skipped (A20).
   const tour = state.tour;
@@ -462,18 +462,15 @@ export function planThen(state: Readonly<GameState>, then: SceneThen, sceneId: s
   const kept = tourKeepBack(state);
   const running = runningMainPayment(state);
   const paying = spend.money + running.money + kept.money;
-  const payingAp = spend.ap + running.ap + kept.ap;
   if ("epilogue" in then) {
     if (!canStartAuthoredEpilogue(state as GameState, state.currentCityId)) return { ok: "still" };
     const epilogue = mainScene({ epilogue: state.currentCityId });
     const money = Math.max(0, -(epilogue?.done.money ?? 0));
-    const ap = Math.max(0, -(epilogue?.done.ap ?? 0));
     const reserve = epilogueReturnFare(state);
     if (reserve === "none") return { ok: false, reason: "ここからホテルへ帰る経路がありません。" };
     if (reserve === "late") return { ok: false, reason: "今日はホテルへの帰路を含めると時間が足りません。" };
     // (Until it runs, the fare home of today stays kept back too: every save in between keeps it.)
     if (state.travelBudget - paying < Math.max(state.travel.returnReserve, reserve + money)) return { ok: false, reason: "エピローグでの支払いや帰りのための予算が足りません。" };
-    if (state.ap - payingAp < ap) return { ok: false, reason: `APが足りません（AP ${ap}）。` };
     return { ok: true, plan: { epilogue: true, sceneId }, cost: 0 };
   }
   const from = state.travel.currentPlaceId;
@@ -486,11 +483,10 @@ export function planThen(state: Readonly<GameState>, then: SceneThen, sceneId: s
   // A main part there that cannot open now (its time, windows or closed day) is not opened: the visit opens without it.
   const event = "dropped" in timing ? undefined : mainEventAt(state, then.move);
   const admission = event?.admissionCost ?? 0;
-  const payments = event ? mainPartPayments(state, event.id) : { money: 0, ap: 0 };
+  const payments = event ? mainPartPayments(state, event.id) : { money: 0 };
   const cost = route.cost + admission;
   if (state.travelBudget - paying - cost < Math.max(state.travel.returnReserve, timing.fare + payments.money))
     return { ok: false, reason: "移動・入場や帰りのための予算が足りません。" };
-  if (state.ap - payingAp < payments.ap) return { ok: false, reason: "APが足りません。" };
   return { ok: true, plan: { move: then.move, modeId: route.mode, minutes: route.minutes, eventId: event?.id ?? null, sceneId }, cost };
 }
 
@@ -622,7 +618,7 @@ export function openEpilogue(state: GameState, authored: boolean, nextRoll: () =
   // The finale result's 「エピローグへ」 (stage 4): the rest of the finale's moment runs first (after battle, +N); the epilogue opens as it ends.
   if (!authored && state.activeBattle?.phase === "result" && finale?.kind === "battle" && !finale.then && !finale.onClose) {
     if (!epilogueOpening(state, cityId)) return state;
-    return advanceOccasion({ ...state, revision: state.revision + 1, activeBattle: null, battleRewardReceipt: null, occasion: { ...finale, onClose: "epilogue" } }, nextRoll);
+    return advanceOccasion({ ...state, revision: state.revision + 1, activeBattle: null, occasion: { ...finale, onClose: "epilogue" } }, nextRoll);
   }
   const opening = epilogueOpening(state, cityId, authored);
   if (!opening) return state;

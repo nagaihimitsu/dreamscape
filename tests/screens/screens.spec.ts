@@ -185,7 +185,7 @@ test("ツアーの車の移動（通常の操作）", async ({ page }) => {
 
 // Debug mode's relationship-change strip (always on in Debug): a date after its first reply.
 const changeUrl = debugQueryString({ dataMode: "real", cityId: "milano", scene: "date", target: "milano_brera_date_01",
-  progress: "completed", ap: 9, affection: 0, trust: 0, spark: 0, roll: "positive" });
+  progress: "completed", affection: 0, trust: 0, spark: 0, roll: "positive" });
 test("Debugの関係の変化（デートの返答の後）（Debug起動URL）", async ({ page }) => {
   await page.goto(`/${changeUrl}`);
   await ops.debugShown(page.getByTestId("debug-session"));

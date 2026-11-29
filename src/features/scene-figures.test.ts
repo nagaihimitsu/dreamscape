@@ -8,7 +8,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterAll, describe, expect, it, vi } from "vitest";
 import { dates } from "../content";
 import {
-  cityStart, completedCity, openBattleScene, openEpilogueScene, openTourismScene, rollTickets, startDateScene, withAp,
+  cityStart, completedCity, openBattleScene, openEpilogueScene, openTourismScene, rollTickets, startDateScene,
 } from "../dev/scenario-builders";
 import type { GameState } from "../domain/game";
 import type { StoryFrame } from "../story/frame-reader";
@@ -43,7 +43,7 @@ function atLine<K extends "activeDate" | "activeBattle" | "activeEpilogue" | "ac
 
 describe("a date's figures (RomanceScene): the India Gate date", () => {
   const DATE = "gt_delhi_date_india_gate";
-  const start = startDateScene(withAp(completedCity("delhi"), 12), DATE, rollTickets.positive);
+  const start = startDateScene(completedCity("delhi"), DATE, rollTickets.positive);
   const render = (game: GameState) => drawn(renderToStaticMarkup(createElement(RomanceScene, {
     game, date: dates.find((date) => date.id === DATE), speed: 0, onSpeed: nothing, reduceMotion: true, onSelect: () => true, onAdvance: nothing,
     onFinish: nothing })));

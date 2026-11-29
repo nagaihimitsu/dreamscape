@@ -24,10 +24,7 @@ const storyBattles = allJourney.storyBattles.filter((entry) => {
   const battle = battleData.battles.find((battle) => battle.id === entry.battleId);
   return localLandmarks.some((landmark) => landmark.id === battle?.landmarkId);
 });
-const journey = { ...allJourney, episodes, storyBattles,
-  rewards: allJourney.rewards.filter((rule) => rule.episodeId !== undefined
-    ? episodes.some((episode) => episode.id === rule.episodeId)
-    : storyBattles.some((battle) => battle.battleId === rule.battleId)) };
+const journey = { ...allJourney, episodes, storyBattles };
 const dates = dateCatalogSchema.parse(dateData).dates.filter((date) => date.chapterId === travel.cityId);
 const backgrounds = presentationSchema.parse(presentationData).backgrounds;
 const battles = battleCatalogSchema.parse(battleData).battles;
@@ -48,13 +45,13 @@ describe("Milan travel data references", () => {
     expect(() => check("missing_background")).toThrow("Unknown travel story background: milano/missing_background");
   });
 
-  it("offers every event a feasible time starting at the hotel with enough AP", () => {
+  it("offers every event a feasible time starting at the hotel", () => {
     for (const event of travel.events) {
       const place = travel.places.find((candidate) => candidate.id === event.placeId)!;
       const outbound = travel.routes.find((route) => route.fromPlaceId === settings.hotelPlaceId && route.toPlaceId === event.placeId && route.mode === "walk")!;
       const home = travel.routes.find((route) => route.fromPlaceId === event.placeId && route.toPlaceId === settings.hotelPlaceId && route.mode === "walk")!;
       const possible = Array.from({ length: 21 * 60 - 9 * 60 }, (_, offset) => 9 * 60 + offset).some((minute) =>
-        planTravelEvent({ day: 1, minute, currentPlaceId: settings.hotelPlaceId, hotelPlaceId: settings.hotelPlaceId, ap: 12, travelBudget: 0 }, event, outbound, home, place).ok);
+        planTravelEvent({ day: 1, minute, currentPlaceId: settings.hotelPlaceId, hotelPlaceId: settings.hotelPlaceId, travelBudget: 0 }, event, outbound, home, place).ok);
       expect(possible, event.id).toBe(true);
     }
   });
@@ -67,7 +64,7 @@ describe("Milan travel data references", () => {
     const event = travel.events.find((candidate) => candidate.placeId === "p_duomo")!;
     const place = travel.places.find((candidate) => candidate.id === event.placeId)!;
     const outbound = routes.find((route) => route.fromPlaceId === "p_hotel" && route.toPlaceId === "p_duomo" && route.mode === "walk")!;
-    const state = { day: 1, minute: 9 * 60, currentPlaceId: "p_hotel", hotelPlaceId: "p_hotel", ap: 12, travelBudget: 9 };
+    const state = { day: 1, minute: 9 * 60, currentPlaceId: "p_hotel", hotelPlaceId: "p_hotel", travelBudget: 9 };
     expect(planTravelEvent(state, event, outbound, taxi, place)).toEqual({ ok: false, reason: "budget" });
     expect(planTravelEvent({ ...state, travelBudget: 10 }, event, outbound, taxi, place).ok).toBe(true);
   });
@@ -104,10 +101,8 @@ describe("Milan travel data references", () => {
       .toThrow(/Unknown or invalid main travel event/);
   });
 
-  it("rejects a missing date, wrong AP, background or hotel", () => {
+  it("rejects a missing date, wrong background or hotel", () => {
     expect(() => validate({ ...travel, events: travel.events.filter((event) => event.id !== dates[0].id) })).toThrow(/Missing travel event/);
-    const events = travel.events.map((event) => event.id === dates[0].id ? { ...event, apCost: event.apCost + 1 } : event);
-    expect(() => validate({ ...travel, events })).toThrow(/AP mismatch/);
     const places = travel.places.map((place, index) => index === 0 ? { ...place, backgroundId: "missing" } : place);
     expect(() => validate({ ...travel, places })).toThrow(/Unknown travel background/);
     expect(() => validate(travel, "missing")).toThrow(/Unknown travel hotel/);

@@ -155,7 +155,6 @@ export function validateEncounterContent({
     if (!knownCities.has(item.cityId)) throw new Error(`Unknown item city: ${item.id}/${item.cityId}`);
   const storyIds: string[] = [];
   const questionIds = Object.values(quizzes).flatMap((quiz) => quiz.questions.map((question) => question.id));
-  const alternativeRewards: string[] = [];
   const itemSources: string[] = [];
   for (const event of catalog.encounters) {
     if (event.cityId !== cityId) throw new Error(`Unknown encounter city: ${event.id}/${event.cityId}`);
@@ -184,13 +183,6 @@ export function validateEncounterContent({
     if (event.completionItemId && catalog.items.find((item) => item.id === event.completionItemId)?.cityId !== event.cityId)
       throw new Error(`Encounter completion item city mismatch: ${event.id}/${event.completionItemId}`);
     if (event.completionItemId) itemSources.push(event.completionItemId);
-    if (event.alternativeApRewardId) {
-      alternativeRewards.push(event.alternativeApRewardId);
-      const rule = journey.rewards.find((reward) => reward.id === event.alternativeApRewardId);
-      const episode = journey.episodes.find((entry) => entry.id === rule?.episodeId);
-      if (!rule || rule.trigger !== "battle_score" || rule.ap !== 1 || rule.minScore !== 2 || episode?.cityId !== event.cityId || episode.landmarkId !== event.landmarkId)
-        throw new Error(`Invalid encounter alternative reward: ${event.id}/${event.alternativeApRewardId}`);
-    }
     const scenes: Array<{ id: string; options: EncounterDefinition["options"] | null }> = [{ id: event.storyId, options: event.options }];
     if (event.quiz) {
       if (!itemIds.has(event.quiz.rewardItemId)) throw new Error(`Unknown encounter quiz item: ${event.id}/${event.quiz.rewardItemId}`);
@@ -222,7 +214,6 @@ export function validateEncounterContent({
   }
   unique(storyIds, "encounter story ID");
   unique(questionIds, "production quiz question ID");
-  unique(alternativeRewards, "encounter alternative reward");
   unique(itemSources, "encounter item source");
   for (const item of catalog.items) {
     const hasUse = sceneItems.uses.includes(item.id) || catalog.encounters.some((event) =>

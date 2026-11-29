@@ -64,7 +64,7 @@
   line-height: var(--ds-leading-body);
 }
 
-/* Its price and AP under its words. */
+/* Its price under its words. */
 .encounter-choice-meta {
   display: flex;
   align-items: center;

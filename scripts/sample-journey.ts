@@ -96,9 +96,9 @@ export function readSampleJourney(directory = path.join(repositoryRoot, SAMPLE_J
 const japanese = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u;
 /** The sample labels its fictional names and claims with 見本 (and the English names with Mihon). */
 const sampleLabel = /見本|Mihon/u;
-/** JSON whose Japanese texts are shared phrasing any journey may reuse: word glosses, reward titles, the currency. */
+/** JSON whose Japanese texts are shared phrasing any journey may reuse: word glosses, the currency. */
 const sharedTextFiles = new Set(["learning/word-meanings.json"]);
-const sharedTextKeys = new Set(["vocabularyJa", "rewards", "currency"]);
+const sharedTextKeys = new Set(["vocabularyJa", "currency"]);
 /** The English quiz texts (question, options): the sample's own unless as short as a common answer ("Every hour."). */
 const englishQuizKeys = new Set(["questionEn", "textEn"]);
 const englishQuizText = (key: string | undefined, value: string) => !!key && englishQuizKeys.has(key) && value.trim().split(/\s+/u).length >= 3;

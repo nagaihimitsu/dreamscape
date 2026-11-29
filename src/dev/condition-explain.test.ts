@@ -48,14 +48,14 @@ describe("Debug's explanation of a condition", () => {
     // Milan's recovery: a date done, the relationship not settled, and no ordinary date to start instead.
     const recovery: Condition = { all: [{ datesCompleted: { atLeast: 1 } },
       { any: [{ not: { confessionReady: true } }, { not: { dateSinceRejection: true } }] }, { not: { normalDateAvailable: true } }] };
-    const open = { ...base, ap: 12, completedEpisodeIds: ["milano_duomo_episode"] };
+    const open = { ...base, completedEpisodeIds: ["milano_duomo_episode"] };
     expect(unmetConditionLabels(open, recovery)).toEqual([
       "終えたデート（再交流は3回まで）が1以上（今は0）",
-      "「この都市で、通常デートを今始められる（APも足りる）」ではないこと",
+      "「この都市で、通常デートを今始められる」ではないこと",
     ]);
     expect(explainCondition(open, { confessionReady: true })).toMatchObject({ kind: "leaf", value: false,
       label: "今告白すれば受け入れられる（関係の値と終えたデートの数を読む）" });
-    expect(unmetConditionLabels({ ...open, ap: 0, playedDateIds: ["milano_cafe_01"] }, recovery)).toEqual([]);
+    expect(unmetConditionLabels({ ...open, playedDateIds: ["milano_cafe_01"] }, recovery)).toEqual([]);
   });
 
   it("names a clue in 手がかり帳 by its title (2026-11-18), and its ID when no catalog has it", () => {

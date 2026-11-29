@@ -3,14 +3,10 @@
   "revision": 7,
   "playerName": "晴",
   "heroineName": "灯",
-  "ap": 2,
   "affection": 1,
   "romanceStage": 1,
   "completedChapters": [
     "milano"
-  ],
-  "claimedRewardIds": [
-    "chapter_milano_first_clear"
   ],
   "playedDateIds": [],
   "memories": [

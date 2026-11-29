@@ -18,7 +18,7 @@ import { AFTER_PARTS, type AfterPart, type RelationshipDelta, type SceneAt, type
 // Light module (no content loading): unit tests use it directly.
 
 export const PLACE_HEAD_TAGS = ["scene", "title", "at", "priority", "when", "until", "repeat", "person", "on_done", "then", "sources", "hint"] as const;
-export const CHOICE_EFFECT_TAGS = ["requires", "give", "use", "rel", "profile", "memory", "effect", "set", "clue", "outfit", "item", "money", "ap", "then", "later", "withhold"] as const;
+export const CHOICE_EFFECT_TAGS = ["requires", "give", "use", "rel", "profile", "memory", "effect", "set", "clue", "outfit", "item", "money", "then", "later", "withhold"] as const;
 /**
  * Kinds a place file may hold (a hotel's place file may hold its city's arrival and epilogue knots; their moments' talks may be in any place
  * file; a tour's file, `places/<tourId>`, holds its legs' narrations, `tour_leg`).
@@ -218,7 +218,7 @@ export function reachableKnots(file: Pick<PlaceFile, "knots" | "storyId">, start
       const resolved = resolveTarget(file, knot, target.name);
       if (resolved === undefined)
         throw new Error(`A divert goes to no knot, stitch or label: -> ${target.name} (line ${target.line} of ${knot.name}); ` +
-          `write the knot's name (a variable target cannot be followed by the build's AP rules and fingerprints, A2)`);
+          `write the knot's name (a variable target cannot be followed by the build's scene table and fingerprints, A2)`);
       if (typeof resolved === "object" && "knot" in resolved) queue.push(resolved.knot);
     }
   }
@@ -272,8 +272,6 @@ const ident = (value: string, what: string) => {
 /** The effects of one choice's tags (3.1 「選択肢の札」). */
 export function choiceOption(choice: PlaceChoice): SceneOption | undefined {
   const option: SceneOption = { id: choice.optionId ?? "", knot: choice.knot, ...(choice.translated ? { translated: true as const } : {}) };
-  let ap = 0;
-  let hasAp = false;
   for (const tag of choice.tags) {
     const where = `(line ${tag.line})`;
     switch (tag.key) {
@@ -288,13 +286,6 @@ export function choiceOption(choice: PlaceChoice): SceneOption | undefined {
       case "use": if (option.use) throw new Error(`One # use: per choice ${where}`); option.use = ident(tag.value, "# use:"); break;
       case "rel": option.rel = parseRelationship(tag.value, option.rel); break;
       case "money": option.money = (option.money ?? 0) + signedInteger(tag.value, `# money: ${where}`); break;
-      case "ap": {
-        const amount = signedInteger(tag.value, `# ap: ${where}`);
-        if (amount === 0) throw new Error(`# ap: 0 does nothing; write a signed number from 1 ${where}`);
-        ap += amount;
-        hasAp = true;
-        break;
-      }
       case "set": option.set = [...(option.set ?? []), ident(tag.value, "# set:")]; break;
       // A clue heard in conversation (2026-11-18): recorded in 手がかり帳 when the choice is chosen.
       case "clue": option.clues = [...(option.clues ?? []), ident(tag.value, "# clue:")]; break;
@@ -310,14 +301,10 @@ export function choiceOption(choice: PlaceChoice): SceneOption | undefined {
       case "then": if (option.then) throw new Error(`One # then: per choice ${where}`); option.then = parseThen(tag.value); break;
     }
   }
-  if (hasAp) {
-    if (ap === 0) throw new Error(`The # ap: lines of a choice add up to 0 (line ${choice.line})`);
-    option.ap = ap;
-  }
   if (option.money === 0) delete option.money;
   const effects = Object.keys(option).filter((key) => !["id", "knot", "translated"].includes(key));
   if (!choice.optionId) {
-    if (effects.length) throw new Error(`A choice with effects needs # option: <id> inside its [ ] (line ${choice.line}): the save and the AP rules name it (A6)`);
+    if (effects.length) throw new Error(`A choice with effects needs # option: <id> inside its [ ] (line ${choice.line}): the save names it (A6)`);
     return undefined;
   }
   ident(choice.optionId, "# option:");
@@ -327,7 +314,6 @@ export function choiceOption(choice: PlaceChoice): SceneOption | undefined {
 /** A head's `# on_done:` lines: what the scene does when it is done (main parts: the first time). */
 export function parseDone(values: readonly string[]): SceneDone {
   const done: SceneDone = {};
-  let ap = 0;
   for (const value of values) {
     const [part, ...rest] = value.trim().split(/\s+/u);
     const one = () => {
@@ -340,16 +326,10 @@ export function parseDone(values: readonly string[]): SceneDone {
     else if (part === "clue") done.clues = [...(done.clues ?? []), one()];
     else if (part === "rel") done.rel = parseRelationship(rest.join(" "), done.rel);
     else if (part === "money") done.money = (done.money ?? 0) + signedInteger(rest.join(" "), "# on_done: money");
-    else if (part === "reward") {
-      if (done.reward !== undefined) throw new Error(`Write # on_done: reward once: ${done.reward} and ${rest.join(" ")}`);
-      done.reward = one();
-    } else if (part === "ap") {
-      const amount = signedInteger(rest.join(" "), "# on_done: ap");
-      if (amount === 0) throw new Error("# on_done: ap 0 does nothing");
-      ap += amount;
-    } else throw new Error(`Unknown # on_done: ${value} (item, use, set, clue, rel, money, ap or reward)`);
+    else if (part === "ap" || part === "reward")
+      throw new Error(`# on_done: ${part} は使えません。APとその報酬はゲームからなくなりました（2026-11-29）: ${value}`);
+    else throw new Error(`Unknown # on_done: ${value} (item, use, set, clue, rel or money)`);
   }
-  if (ap) done.ap = ap;
   if (done.money === 0) delete done.money;
   return done;
 }

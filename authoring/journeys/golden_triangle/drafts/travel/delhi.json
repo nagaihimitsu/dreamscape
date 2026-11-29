@@ -2743,8 +2743,7 @@
       "placeId": "delhi_red_fort",
       "category": "main",
       "titleJa": "レッド・フォートを巡る",
-      "activityMinutes": 120,
-      "apCost": 0
+      "activityMinutes": 120
     },
     {
       "id": "gt_delhi_main_qutb_minar",
@@ -2752,8 +2751,7 @@
       "placeId": "delhi_qutb_minar",
       "category": "main",
       "titleJa": "クトゥブ・ミナールを巡る",
-      "activityMinutes": 105,
-      "apCost": 0
+      "activityMinutes": 105
     },
     {
       "id": "gt_delhi_main_humayun_tomb",
@@ -2761,8 +2759,7 @@
       "placeId": "delhi_humayun_tomb",
       "category": "main",
       "titleJa": "フマユーン廟を巡る",
-      "activityMinutes": 120,
-      "apCost": 0
+      "activityMinutes": 120
     },
     {
       "id": "gt_delhi_date_india_gate",
@@ -2770,8 +2767,7 @@
       "placeId": "delhi_india_gate",
       "category": "date",
       "titleJa": "インド門で過ごす",
-      "activityMinutes": 45,
-      "apCost": 2
+      "activityMinutes": 45
     },
     {
       "id": "gt_delhi_main_jama_masjid",
@@ -2779,8 +2775,7 @@
       "placeId": "delhi_jama_masjid",
       "category": "main",
       "titleJa": "ジャーマー・マスジドを巡る",
-      "activityMinutes": 60,
-      "apCost": 0
+      "activityMinutes": 60
     },
     {
       "id": "gt_delhi_date_chandni_chowk",
@@ -2788,8 +2783,7 @@
       "placeId": "delhi_chandni_chowk",
       "category": "date",
       "titleJa": "チャンドニー・チョークで過ごす",
-      "activityMinutes": 80,
-      "apCost": 2
+      "activityMinutes": 80
     },
     {
       "id": "gt_delhi_date_lodhi_garden",
@@ -2797,8 +2791,7 @@
       "placeId": "delhi_lodhi_garden",
       "category": "date",
       "titleJa": "ロディ・ガーデンで過ごす",
-      "activityMinutes": 70,
-      "apCost": 2
+      "activityMinutes": 70
     },
     {
       "id": "gt_delhi_date_agrasen_baoli",
@@ -2806,8 +2799,7 @@
       "placeId": "delhi_agrasen_baoli",
       "category": "date",
       "titleJa": "アグラセン・キ・バオリで過ごす",
-      "activityMinutes": 40,
-      "apCost": 2
+      "activityMinutes": 40
     },
     {
       "id": "gt_delhi_date_lotus_temple",
@@ -2815,8 +2807,7 @@
       "placeId": "delhi_lotus_temple",
       "category": "date",
       "titleJa": "ロータス寺院で過ごす",
-      "activityMinutes": 70,
-      "apCost": 2
+      "activityMinutes": 70
     },
     {
       "id": "gt_delhi_date_bangla_sahib",
@@ -2824,8 +2815,7 @@
       "placeId": "delhi_bangla_sahib",
       "category": "date",
       "titleJa": "グルドワーラ・バングラ・サーヒブで過ごす",
-      "activityMinutes": 60,
-      "apCost": 2
+      "activityMinutes": 60
     }
   ]
 }

@@ -125,7 +125,6 @@ export function mergeJourneyReleaseFragments(original: ReleaseFiles, release: Re
   };
   const journey = fragment("journey");
   merge(journey.episodes, fragments.episodes, "本筋の回", others("journey", "episodes"));
-  merge(journey.rewards, fragments.rewards, "報酬", others("journey", "rewards"));
   write("journey", journey);
   const battles = fragment("battles");
   merge(battles.battles, fragments.battles, "対決", others("battles", "battles"));

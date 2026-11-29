@@ -16,7 +16,7 @@ describe("「もう一度この旅を」 keeps what was collected (carry-over.ts
     const [first, second] = journeyBattles(base);
     const photo = { imageId: "x", caption: undefined, cityId: cityOf(base), day: 3, minute: 600, placeId: "p", storyId: "s" };
     const finished = {
-      ...base, revision: 80, ap: 1, completedCityIds: [cityOf(base)], album: [photo], glossary: ["a", "b"],
+      ...base, revision: 80, completedCityIds: [cityOf(base)], album: [photo], glossary: ["a", "b"],
       battleRecords: [{ battleId: second.id } as GameState["battleRecords"][number]], pastBattleIds: [first.id],
     } as GameState;
     const start = { ...fresh(), album: [{ ...photo, day: 1 }, { ...photo, imageId: "y" }], glossary: ["b", "c"] };
@@ -24,7 +24,7 @@ describe("「もう一度この旅を」 keeps what was collected (carry-over.ts
     expect(next.album.map((item) => [item.imageId, item.day])).toEqual([["x", 3], ["y", 3]]);
     expect(next.glossary).toEqual(["a", "b", "c"]);
     expect(pastBattleIds(next)).toEqual([first.id, second.id]);
-    expect(next).toMatchObject({ revision: start.revision, ap: start.ap, completedCityIds: [], battleRecords: [] });
+    expect(next).toMatchObject({ revision: start.revision, completedCityIds: [], battleRecords: [] });
   });
 
   it("adds nothing to a journey that collected nothing", () => {

@@ -102,7 +102,7 @@ export const landmarkSchema = z
     nameEn: text,
     descriptionJa: japanese,
     imageAssetId: id,
-    /** The landmark's guide (Ink); without it the visit has no guide and no guide AP (stage 2b, decision 26). */
+    /** The landmark's guide (Ink); without it the visit has no guide (stage 2b, decision 26). */
     guideStoryId: storyAddressSchema.optional(),
     battleId: id,
     /** false: the visit has no observation (stage 2b). Without a guide either, the battle starts on arrival. */

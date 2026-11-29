@@ -84,7 +84,7 @@ import { withFaceFrames } from "./face-frames";
 import { parseTourFiles, validateTours } from "./tour-validation";
 import { checkCityRentals, checkCityTransit, checkRouteModes, checkTransportModeCount, cityTransitWarnings, transportSummary } from "./transport-validation";
 import type { CityTransitReview } from "./transit-ledger";
-import { getAllRewardRules, journeySchema } from "../src/content/journey-schemas";
+import { journeySchema } from "../src/content/journey-schemas";
 import { journeyCatalogSchema } from "../src/content/journey-catalog";
 import { validateJourney } from "./journey-validation";
 import { validateEpilogue } from "./epilogue-validation";
@@ -93,7 +93,7 @@ import { includesModules, readFileChoices, readMainFileHead, readPlaceFile, choi
 import { checkSpeakerPeople } from "./speaker-people";
 import { MODULES_FILE, MODULES_INK } from "./modules-ink";
 import { walkScene } from "./scene-walk";
-import { catalogScenes, checkRuleIds, checkSceneReferences, insertedSceneEncounter, mainFileSceneId, mergeCatalogChoiceTags, momentQuizErrors, momentQuizWarnings, placeScenes, sceneConditionsOf, sceneRewardErrors, sceneTagRules, thenLoopErrors, thenLoopWarnings, momentText, momentWarnings, tourMomentErrors, type MainAddresses, type MomentQuizContext, type ThenLoopContext } from "./scene-table";
+import { catalogScenes, checkSceneReferences, insertedSceneEncounter, mainFileSceneId, mergeCatalogChoiceTags, momentQuizErrors, momentQuizWarnings, placeScenes, sceneConditionsOf, thenLoopErrors, thenLoopWarnings, momentText, momentWarnings, tourMomentErrors, type MainAddresses, type MomentQuizContext, type ThenLoopContext } from "./scene-table";
 import { momentQuizBattle, sceneDataCatalogSchema, sceneGivenClues, storyStateCatalogSchema, type SceneEntry, type SceneMain } from "../src/content/scene-schemas";
 import { fnvHash } from "../src/content/fingerprint";
 import { parseConditionText, combineWhenUntil } from "../src/content/condition-text";
@@ -560,14 +560,9 @@ export function validateContent(sources: ContentSources,
   });
   const episodeFiles = entryFiles("progression/journey.json", "episodes");
   const storyBattleFiles = entryFiles("progression/journey.json", "storyBattles");
-  const rewardFiles = entryFiles("progression/journey.json", "rewards");
   unique(journey.episodes.map((item) => item.id), "episode ID", episodeFiles);
   unique(journey.episodes.map((item) => item.battleId), "episode battle ID", episodeFiles);
   unique(journey.storyBattles.map((item) => item.battleId), "story battle ID", storyBattleFiles);
-  unique(cities.map((item) => item.firstClearReward.rewardSourceId), "reward source", cityFiles);
-  unique(journey.rewards.map((item) => item.id), "journey reward ID", rewardFiles);
-  unique([...journey.rewards.map((item) => item.id), ...journey.storyBattles.flatMap((item) => item.completionReward ? [item.completionReward.id] : [])], "journey reward ID",
-    [...rewardFiles, ...journey.storyBattles.flatMap((item, index) => item.completionReward ? [storyBattleFiles[index]] : [])]);
   if (tourism.clues.some((clue) => !tourism.landmarks.some((landmark) => landmark.id === clue.landmarkId)))
     throw new Error("Unknown or mismatched tourism clue");
   if (tourism.landmarks.some((landmark) => !cities.some((entry) => entry.id === landmark.cityId && entry.landmarkIdsPlanned.includes(landmark.id))))
@@ -1053,8 +1048,8 @@ export function validateContent(sources: ContentSources,
   const authoredEpilogueCities = new Set([...taggedScenes, ...catalogEntries].filter((scene) => (scene.then && "epilogue" in scene.then) ||
     scene.options.some((option) => option.then && "epilogue" in option.then)).map((scene) => scene.cityId));
   for (const scene of taggedScenes)
-    if ((scene.kind === "arrival" || (scene.kind === "epilogue" && !authoredEpilogueCities.has(scene.cityId))) && ((scene.done.money ?? 0) < 0 || (scene.done.ap ?? 0) < 0))
-      throw new Error(`An arrival or an epilogue the game starts by itself takes no # on_done: that spends money or AP (it cannot be refused; A21, A23; ` +
+    if ((scene.kind === "arrival" || (scene.kind === "epilogue" && !authoredEpilogueCities.has(scene.cityId))) && (scene.done.money ?? 0) < 0)
+      throw new Error(`An arrival or an epilogue the game starts by itself takes no # on_done: that spends money (it cannot be refused; A21; ` +
         `an epilogue its city starts by a then: epilogue may): ${storyLabel(scene.story.storyId)}${scene.story.knot ? ` (${scene.story.knot})` : ""}`);
   for (const item of sceneData.scenes) if (!taggedScenes.some((scene) => scene.id === item.id))
     throw new Error(`scenes/catalog.json names no scene of a place file: ${item.id}`);
@@ -1230,28 +1225,7 @@ export function validateContent(sources: ContentSources,
     const used = tourism.clues.filter((clue) => clue.landmarkId === landmark.id && clue.relatedQuestionIds.length).map((clue) => clue.id);
     if (used.length) sceneNotes.push({ kind: "unfindable-clue", message: `The order of ${landmark.id} observes after its battle: its clue(s) ${used.join(", ")} that the battle's questions use are found only after it (not stopped)` });
   }
-  // The tags' AP rules (scene_tag), made from the Ink text; their IDs may not collide with the authors' rewards.
-  if (journey.rewards.some((rule) => rule.trigger === "scene_tag"))
-    throw new Error("progression/journey.json rewards cannot use the trigger scene_tag: content:build makes those rules from the scenes' # ap: tags");
-  const sceneTitle = (scene: SceneEntry) => scene.title ?? tourism.landmarks.find((landmark) => scene.at[0] && landmark.id === momentLandmarks(scene.at[0], scene.cityId)[0])?.nameJa ??
-    cities.find((city) => city.id === scene.cityId)?.nameJa ?? scene.id;
-  const tagRules = sceneTagRules([...taggedScenes, ...catalogEntries], sceneTitle);
-  // `# on_done: reward` (an inserted scene's other way to earn a one-off reward): a reward of the scene's city, with AP, named once.
-  const rewardCity = (rule: (typeof journey.rewards)[number]) => rule.episodeId !== undefined
-    ? journey.episodes.find((episode) => episode.id === rule.episodeId)?.cityId
-    : (() => { const battle = battles.find((item) => item.id === rule.battleId);
-      return battle?.cityId ?? tourism.landmarks.find((item) => item.id === battle?.landmarkId)?.cityId; })();
-  const rewardProblems = sceneRewardErrors(taggedScenes, journey.rewards.map((rule) => ({ id: rule.id, ap: rule.ap, trigger: rule.trigger, cityId: rewardCity(rule) })),
-    encounterCatalog.encounters.flatMap((event) => event.alternativeApRewardId ? [{ encounterId: event.id, rewardId: event.alternativeApRewardId }] : []));
-  if (rewardProblems.length) throw new Error(rewardProblems.join("\n"));
-  checkRuleIds(tagRules, [
-    ...journey.rewards.map((rule) => ({ id: rule.id, origin: `the reward ${rule.id} of progression/journey.json` })),
-    ...journey.storyBattles.flatMap((battle) => battle.completionReward ? [{ id: battle.completionReward.id, origin: `the completion reward of ${battle.battleId}` }] : []),
-  ]);
-  const generatedScenes = {
-    scenes: [...taggedScenes, ...catalogEntries],
-    rewards: tagRules.map(({ origin: _origin, ...rule }) => rule),
-  };
+  const generatedScenes = { scenes: [...taggedScenes, ...catalogEntries] };
   const effectDates = new Map<string, Set<string>>();
   const deferredDateValidation: Array<() => void> = [];
   for (const date of dates) {
@@ -1288,10 +1262,6 @@ export function validateContent(sources: ContentSources,
     else if (date.hintJa && (date.minAffection > 0 || date.minRomanceStage > 1 || date.needsDeferred))
       sceneNotes.push({ kind: "scene-tag", message: `鍵の札が開かずに消えることがあります：${date.id} は関係の値でも開くので、` +
         "# when: がかなっても関係が足りなければ、鍵の札が消えてデートは出ません（止めません）。" });
-    // Decision 32: a special date that costs AP is the author's choice (a warning; it cannot start without the AP).
-    if (date.kind !== "normal" && date.apCost !== 0)
-      sceneNotes.push({ kind: "special-date-ap", message: `AP を使う特別なデートです：${date.id}（${date.kind}）は ${date.apCost} AP。ふつうは AP 不要（0）です。AP が足りないと始められません（止めません）。` +
-        (date.recovery ? "関係修復のデートは、AP が足りないと始められず、関係を築き直せないことがあります。" : "") });
     // A relationship repair (recovery) shows when its writer's when/until say (2026-11-15: no rule of the game any more);
     // its kind, repetition, choices and effects are the writer's too. The build stops only an ordinary date marked so: its
     // one play would count twice toward the completed dates (as an ordinary date, and as a recovery).
@@ -1591,10 +1561,6 @@ export function validateContent(sources: ContentSources,
   if (journey.episodes.some((episode) => !cities.some((item) => item.id === episode.cityId)) ||
       journey.storyBattles.some((battle) => !cities.some((item) => item.id === battleCity(battle.battleId))))
     throw new Error("Unknown journey city");
-  if (journey.rewards.some((reward) => reward.episodeId !== undefined && !journey.episodes.some((episode) => episode.id === reward.episodeId)))
-    throw new Error("Unknown reward episode");
-  if (journey.rewards.some((reward) => reward.battleId !== undefined && !journey.storyBattles.some((battle) => battle.battleId === reward.battleId)))
-    throw new Error("Unknown reward story battle");
   // Conditions of dates and encounter entry rules (scripts/condition-validation.ts): names that exist, readable where checked.
   const runtimeEncounters = [...encounterCatalog.encounters, ...insertedEncounters.map((item) => item.encounter)];
   const runtimeEntryRules = [...encounterEntryRules.entries, ...insertedEncounters.map((item) => item.rule)];
@@ -1694,7 +1660,7 @@ export function validateContent(sources: ContentSources,
     budgetPercent: Math.min(...ECONOMY_LEVELS.map((level) => balance.difficulty.economy[level].budgetPercent)),
     journeys: journeyCatalog.journeys, episodes: journey.episodes, storyBattles: journey.storyBattles, battles, landmarks: tourism.landmarks,
     momentQuizIds: generatedScenes.scenes.flatMap((scene) => momentQuizBattle(scene) ?? []),
-    encounters: runtimeEncounters, items: encounterCatalog.items, dates, rewards: getAllRewardRules(journey, generatedScenes.rewards), romance: progression,
+    encounters: runtimeEncounters, items: encounterCatalog.items, dates,
     travel: travels.map(({ city: current, travel, settings }) => ({ cityId: current.id, hotelPlaceId: settings.hotelPlaceId, initialBudget: settings.initialBudget,
       events: travel.events, routes: travel.routes, tourOnlyPlaceIds: travel.places.filter((place) => isTourOnlyPlace(place)).map((place) => place.id) })),
     tours: tourFiles.map(({ tour }) => tourProgression(tour)), mainPayments,
@@ -1728,11 +1694,6 @@ export function validateContent(sources: ContentSources,
     sceneItems: sceneItemsOf(generatedScenes.scenes),
     // The clues an observation finds at their landmarks (a condition's clue <ID>; 2026-11-18).
     clues: tourism.clues.map((clue) => ({ id: clue.id, landmarkId: clue.landmarkId })),
-    // The tags' AP (stage 3): once-only scenes' gains (their scene_tag rules) and the main parts' spends.
-    sceneAp: generatedScenes.scenes.filter((scene) => scene.repeat === "once").map((scene) => ({ cityId: scene.cityId,
-      gained: generatedScenes.rewards.filter((rule) => rule.sceneId === scene.id && !scene.options.some((option) => option.later && `${scene.id}__${option.id}` === rule.id))
-        .reduce((sum, rule) => sum + rule.ap, 0),
-      spent: scene.main ? Math.max(0, -(scene.done.ap ?? 0)) : 0 })),
   };
   const progressionProblems = progressionErrors(progressionContent);
   if (progressionProblems.length) throw new Error(progressionProblems.join("\n"));
@@ -1769,19 +1730,7 @@ export function validateContent(sources: ContentSources,
     // cities unfinished. The city status controls the deferred content gate.
     const isUnpublished = current.productionStatus === "prototype";
     if (!episodes.length && !isUnpublished) throw new Error(`City has no episodes: ${current.id}`);
-    const plan = owner?.cityPlan;
-    if (plan && episodes.length) {
-      const finale = episodes.find((episode) => episode.kind === "city_finale");
-      const episodeIds = new Set(episodes.map((episode) => episode.id));
-      const clearRewards = journey.rewards.filter((rule) => rule.episodeId !== undefined && episodeIds.has(rule.episodeId) && rule.trigger === "city_clear");
-      if (!finale || clearRewards.length !== 1 || clearRewards[0].episodeId !== finale.id || clearRewards[0].ap !== plan.cityClearAp)
-        throw new Error(`City clear reward does not match journey plan: ${current.id}`);
-    }
-    const episodeIds = new Set(episodes.map((episode) => episode.id));
-    const cityJourney = { ...journey, episodes, storyBattles: journey.storyBattles.filter((battle) => battleCity(battle.battleId) === current.id),
-      rewards: journey.rewards.filter((rule) => rule.episodeId !== undefined
-        ? episodeIds.has(rule.episodeId)
-        : rule.battleId !== undefined && battleCity(rule.battleId) === current.id) };
+    const cityJourney = { ...journey, episodes, storyBattles: journey.storyBattles.filter((battle) => battleCity(battle.battleId) === current.id) };
     const cityLandmarks = tourism.landmarks.filter((landmark) => landmark.cityId === current.id);
     const cityDates = dates.filter((date) => date.chapterId === current.id);
     const cityDestinations = destinations.filter((destination) => destination.cityId === current.id);
@@ -1809,7 +1758,7 @@ export function validateContent(sources: ContentSources,
         sources: taggedScenes.flatMap((scene) => [...(scene.done.items ?? []), ...scene.options.flatMap((option) => option.items ?? [])]),
       },
     });
-    if (episodes.length) validateJourney(cityJourney, current, cityLandmarks, battles, quizzes);
+    if (episodes.length) validateJourney(cityJourney, current, cityLandmarks, battles);
     else if (cityJourney.storyBattles.length) throw new Error(`Prototype battle has no city episodes: ${current.id}`);
     validateTravelContent(travel, settings, current.id, cityJourney, cityDates, battles,
       cityLandmarks.map((landmark) => landmark.id), cityDestinations.map((destination) => destination.id), presentation.backgrounds,
@@ -1944,7 +1893,7 @@ export function validateContent(sources: ContentSources,
       // Checked again with the frames (each inside its canvas), as the game reads it.
       ...(facedCharacters ? { "presentation/characters.json": (characterCatalogSchema.parse(facedCharacters), facedCharacters) } : {}),
     } as Partial<Record<CatalogKind, unknown>>,
-    /** The scene list and the tags' AP rules (generated/scenes.json). */
+    /** The scene list (generated/scenes.json). */
     scenes: generatedScenes,
     /** Probable mistakes that do not stop the build (content-report.ts). */
     warnings: [...sns.warnings, ...contentWarnings(sources), ...soundWarnings(sources, sounds), ...musicWarnings(sources, music), ...ambienceWarnings(sources, ambience), ...transitWarnings, ...conditionNotes, ...languageNotes, ...sceneNotes, ...tourNotes,

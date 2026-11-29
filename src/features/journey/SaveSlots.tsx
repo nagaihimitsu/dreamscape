@@ -17,7 +17,7 @@ function slotLine(summary: SlotSummary): { title: string; detail: string; diffic
     default: return {
       title: `${summary.playerName}・${summary.heroineName}`,
       detail: summary.finished ? `旅を終えました（${summary.cityJa}）` : `${summary.cityJa} ${summary.day}日目`,
-      difficulty: `英語 ${englishLevelLabel(summary.difficulty.english).labelJa}・お金とAP ${economyLevelLabel(summary.difficulty.economy).labelJa}`,
+      difficulty: `英語 ${englishLevelLabel(summary.difficulty.english).labelJa}・お金 ${economyLevelLabel(summary.difficulty.economy).labelJa}`,
     };
   }
 }

@@ -1,11 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { effects, getCityContent, rewardRules, scenes } from "../../../src/content";
+import { effects, getCityContent, scenes } from "../../../src/content";
 import { loadGame, saveGame, type StorageLike } from "../../../src/persistence";
 import { journeyStorage } from "../../../src/persistence/journey-storage";
 import { createDebugState } from "../../../src/dev/debug-state";
 import { clearCity } from "../../../src/dev/scenario-builders";
 import { departToNextCity, getNextCity } from "../../../src/domain/city-travel";
-import { finalizeBattleProgress } from "../../../src/domain/chapter";
 import { createGame, validateGameState, type GameState } from "../../../src/domain/game";
 import { installTestGoldenTriangle } from "./test-journey";
 import { getTravelEventDefinition, sleepAtHotel, waitForTravel } from "../../../src/domain/travel-game";
@@ -52,7 +51,7 @@ describe("three-city journey using development-only fixtures", () => {
     expect(test_agra.travel).toMatchObject({ hotelPlaceId: "test_agra_hotel", currentPlaceId: "test_agra_hotel", day: 1, minute: 540 });
     expect(test_agra.inventory.test_delhi_item).toBe("left_behind");
     expect(test_agra.completedEncounterIds).toContain("test_delhi_encounter");
-    for (const field of ["playerName", "heroineName", "ap", "travelBudget", "affection", "trust", "spark", "romanceStage", "confessionStatus", "memories", "claimedRewardIds", "completedEpisodeIds", "completedCityIds", "battleRecords", "playedDateIds"] as const)
+    for (const field of ["playerName", "heroineName", "travelBudget", "affection", "trust", "spark", "romanceStage", "confessionStatus", "memories", "completedEpisodeIds", "completedCityIds", "battleRecords", "playedDateIds"] as const)
       expect(test_agra[field]).toEqual(test_delhi[field]);
     expect(departToNextCity(test_agra, test_delhi.revision)).toBe(test_agra);
     expect(saveGame(storage, test_agra, test_delhi).ok).toBe(true);
@@ -92,48 +91,18 @@ describe("three-city journey using development-only fixtures", () => {
     expect(loadGame(storage)).toEqual({ status: "loaded", state: test_agra });
   }, 120_000);
 
-  it("awards 4 AP once for an actual city finale and preserves it after loading", () => {
-    const clearReward = rewardRules.find((rule) => rule.episodeId === "test_delhi_finale" && rule.trigger === "city_clear");
-    if (!clearReward) throw new Error("Expected fixture city-clear reward");
-    clearReward.ap = 4;
-    let sawFinale = false;
-    const completed = clearCity(initialDelhi(), { onResult: (result) => {
-      const entry = result.battleRewardReceipt?.entries.find((item) => item.rewardId === clearReward.id);
-      if (!result.completedCityIds.includes("test_delhi")) {
-        expect(entry).toBeUndefined();
-        expect(result.claimedRewardIds).not.toContain(clearReward.id);
-      } else {
-        sawFinale = true;
-        expect(entry).toMatchObject({ rewardId: clearReward.id, earnedAp: 4 });
-        expect(entry!.earnedAp).toBe(4);
-      }
-    } });
-    expect(sawFinale).toBe(true);
-    expect(completed.claimedRewardIds.filter((id) => id === clearReward.id)).toHaveLength(1);
-    const storage = new MemoryStorage();
-    expect(saveGame(storage, completed).ok).toBe(true);
-    const reloaded = loadGame(storage);
-    if (reloaded.status !== "loaded") throw new Error("Expected completed city to load");
-    // Loading pays nothing again, and no battle result is open that could record the finale twice.
-    expect(reloaded.state).toEqual(completed);
-    expect(reloaded.state.activeBattle).toBeNull();
-    expect(finalizeBattleProgress(reloaded.state)).toBe(reloaded.state);
-    expect(reloaded.state.claimedRewardIds.filter((id) => id === clearReward.id)).toHaveLength(1);
-  }, 120_000);
-
-  it("uses a free overnight at the test hotel without reducing budget or AP", () => {
+  it("uses a free overnight at the test hotel without reducing budget", () => {
     getCityContent("test_delhi").travelSettings.lodgingCost = 0;
-    const start = validateGameState({ ...initialDelhi(), ap: 4 });
+    const start = initialDelhi();
     const rested = sleepAtHotel(start, "walk", start.revision);
     expect(rested).not.toBe(start);
     expect(rested.travel).toMatchObject({ day: 2, minute: 540 });
     expect(rested.travelBudget).toBe(start.travelBudget);
-    expect(rested.ap).toBe(start.ap);
   });
 
   it.each(["test_delhi", "test_agra", "test_jaipur"])("opens all fixture scenes in %s Debug", (cityId) => {
     for (const [scene, id] of [["tourism", `${cityId}_landmark`], ["battle", `${cityId}_battle`], ["encounter", `${cityId}_encounter`], ["date", `${cityId}_date`]] as const) {
-      const state = createDebugState({ cityId, scene, id, progress: "completed", ap: 12, affection: 0, trust: 0, spark: 0, roll: "positive" });
+      const state = createDebugState({ cityId, scene, id, progress: "completed", affection: 0, trust: 0, spark: 0, roll: "positive" });
       expect(state.currentCityId).toBe(cityId);
       expect(state.activeTourism || state.activeBattle || state.activeEncounter || state.activeDate).toBeTruthy();
     }
@@ -141,7 +110,7 @@ describe("three-city journey using development-only fixtures", () => {
 
   it.each(["milano", "test_delhi", "test_agra", "test_jaipur"])("opens %s in isolated Debug", (cityId) => {
     const landmark = cityId === "milano" ? "duomo_milano" : `${cityId}_landmark`;
-    const state = createDebugState({ cityId, scene: "tourism", id: landmark, progress: "initial", ap: 12, affection: 0, trust: 0, spark: 0, roll: "positive" });
+    const state = createDebugState({ cityId, scene: "tourism", id: landmark, progress: "initial", affection: 0, trust: 0, spark: 0, roll: "positive" });
     expect(state.currentCityId).toBe(cityId);
     expect(state.activeTourism?.landmarkId).toBe(landmark);
   }, 120_000);

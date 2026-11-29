@@ -2,12 +2,12 @@ import { describe, expect, it } from "vitest";
 import { compileInk } from "./ink-validation";
 import { MODULES_FILE, MODULES_INK } from "./modules-ink";
 import { readPlaceFile } from "./place-files";
-import { placeScenes, sceneTagRules, checkRuleIds, momentWarnings, thenLoopErrors, thenLoopWarnings } from "./scene-table";
+import { placeScenes, momentWarnings, thenLoopErrors, thenLoopWarnings } from "./scene-table";
 import { walkScene } from "./scene-walk";
 import type { SceneEntry } from "../src/content/scene-schemas";
 
-// The build's walk of a tagged scene (3.3 check 6: A8, A10, the romance choice count) and the scene
-// table's AP rules (made statically from the Ink text; their ID collisions) and the then: loop (A12).
+// The build's walk of a tagged scene (3.3 check 6: A8, A10, the romance choice count) and the
+// then: loop (A12).
 
 const context = { effectIds: [], backgroundIds: [], emotionIds: ["neutral"] };
 const top = "INCLUDE modules.ink\n-> DONE\n";
@@ -43,15 +43,15 @@ describe("the scene walk", () => {
   });
 
   it("stops a choice point where no choice can be chosen in some state (A10), unless the head guarantees it", () => {
-    const body = "* [A # option: a]\n    # give: smp_x_card heroine\n    a\n    -> END\n* [B # option: b]\n    # ap: -2\n    b\n    -> END\n";
+    const body = "* [A # option: a]\n    # give: smp_x_card heroine\n    a\n    -> END\n* [B # option: b]\n    # money: -2\n    b\n    -> END\n";
     expect(() => walk(talk("", body))).toThrow("No choice can be chosen");
     expect(walk(talk("# when: item smp_x_card held\n", body))).toBe(2);
-    expect(walk(talk("# when: ap >= 2\n", body))).toBe(2);
+    expect(walk(talk("# when: money >= 2\n", body))).toBe(2);
     // An outer cond read true guarantees what it reads.
     expect(walk(talk("", `{ cond("item smp_x_card held"):\n${body}- else:\n    none\n    -> END\n}\n`))).toBe(3);
   });
 
-  it("does not credit the head's money or AP floor after a then: is decided: what the then: keeps back may take it (2.3, A10)", () => {
+  it("does not credit the head's money or item floor after a then: is decided: what the then: keeps back may take it (2.3, A10)", () => {
     const spends = "* [A # option: a]\n    # money: -8\n    a\n    -> END\n* [B # option: b]\n    # money: -50\n    b\n    -> END\n";
     expect(walk(talk("# when: money >= 8\n", spends))).toBe(2);
     // The head's then: is decided as the scene starts.
@@ -59,8 +59,8 @@ describe("the scene walk", () => {
     // A choice's then: decided before a later choice point; a choice that decides one itself.
     const later = "* [Go # option: go]\n    # then: move x_tower\n    -> next\n* [Stay # option: stay]\n    -> next\n- (next)\n" + spends;
     expect(() => walk(talk("# when: money >= 8\n", later))).toThrow("No choice can be chosen");
-    const deciding = "* [A # option: a]\n    # money: -8\n    # then: move x_tower\n    a\n    -> END\n* [B # option: b]\n    # ap: -1\n    b\n    -> END\n";
-    expect(() => walk(talk("# when: money >= 8\n# when: ap >= 1\n", deciding))).not.toThrow();
+    const deciding = "* [A # option: a]\n    # money: -8\n    # then: move x_tower\n    a\n    -> END\n* [B # option: b]\n    # give: smp_x_card heroine\n    b\n    -> END\n";
+    expect(() => walk(talk("# when: money >= 8\n# when: item smp_x_card held\n", deciding))).not.toThrow();
     expect(() => walk(talk("# when: money >= 8\n", deciding))).toThrow("No choice can be chosen");
   });
 
@@ -73,7 +73,7 @@ describe("the scene walk", () => {
     expect(walk(talk("", split))).toBe(2);
   });
 
-  it("counts money and AP as it counts items: a cond read true guarantees them, and what the path paid before comes off (docs/13 4.2, A10)", () => {
+  it("counts money as it counts items: a cond read true guarantees them, and what the path paid before comes off (docs/13 4.2, A10)", () => {
     const pay = (id: string, tag: string) => `* [${id} # option: ${id}]\n    # ${tag}\n    ${id}\n    -> END\n`;
     // A cond read true guarantees its money (the walk reads it both ways; false: the else).
     expect(walk(talk("", `{ cond("money >= 50"):\n${pay("a", "money: -50")}${pay("b", "money: -60")}- else:\n    none\n    -> END\n}\n`))).toBe(3);
@@ -84,9 +84,6 @@ describe("the scene walk", () => {
     expect(walk(talk("# when: money >= 70\n", twice))).toBe(4);
     // What a choice before gave counts too.
     expect(walk(talk("", first("money: +30").replace("* [Skip # option: skip]\n    -> next\n", "") + pay("a", "money: -30") + "* [Leave # option: leave]\n    -> END\n"))).toBe(2);
-    const apTwice = first("ap: -1") + pay("a", "ap: -2") + pay("b", "ap: -3");
-    expect(() => walk(talk("# when: ap >= 2\n", apTwice))).toThrow("No choice can be chosen");
-    expect(walk(talk("# when: ap >= 3\n", apTwice))).toBe(4);
   });
 
   it("does not count a then: move as sure, even on foot: it greys when no way home gets back in time or the main part there cannot be paid (A10)", () => {
@@ -113,25 +110,6 @@ describe("the scene walk", () => {
       "=== smp_x_aside ===\n* [H # option: h]\n    h\n- ->->\n";
     expect(walk(date, { romanceChoices: { knot: "smp_x_date", count: 1 } })).toBe(2);
     expect(() => walk(date, { romanceChoices: { knot: "smp_x_date", count: 2 } })).toThrow("Expected 2 romance choice moments");
-  });
-});
-
-describe("the tags' AP rules", () => {
-  it("are made from the Ink text, also in a branch the walk does not take, a helper knot's per scene that calls it", () => {
-    const { scenes } = scenesOf(`${top}\n=== smp_x_a ===\n# scene: talk\n# at: visit x\n# priority: +1\n# on_done: ap +1\n-> smp_x_help ->\n` +
-      "* {romance_stage >= 3} [A # option: a]\n    # ap: +2\n    a\n    -> END\n* [B]\n    -> END\n\n" +
-      "=== smp_x_b ===\n# scene: talk\n# at: visit x\n# priority: +2\n-> smp_x_help ->\n-> END\n\n" +
-      "=== smp_x_help ===\n* [H # option: h]\n    # ap: +1\n    h\n- ->->\n");
-    const rules = sceneTagRules(scenes, (scene) => scene.id);
-    expect(rules.map((rule) => [rule.id, rule.ap])).toEqual([["smp_x_a__a", 2], ["smp_x_a__h", 1], ["smp_x_a__on_done", 1], ["smp_x_b__h", 1]]);
-    expect(rules.every((rule) => rule.trigger === "scene_tag" && rule.minScore === null)).toBe(true);
-  });
-
-  it("stop at an ID collision: an option named on_done and the head's on_done, and the __ in names", () => {
-    const rule = (id: string, origin: string) => ({ id, sceneId: "s", trigger: "scene_tag" as const, ap: 1, minScore: null, titleJa: "t", origin });
-    expect(() => checkRuleIds([rule("a__on_done", "choice on_done"), rule("a__on_done", "head")], [])).toThrow("Two AP rules have the ID a__on_done");
-    expect(() => checkRuleIds([rule("a__b__c", "scene a, option b__c"), rule("a__b__c", "scene a__b, option c")], [])).toThrow("a__b__c");
-    expect(() => checkRuleIds([rule("x_reward", "tag")], [{ id: "x_reward", origin: "authored" }])).toThrow("authored");
   });
 });
 

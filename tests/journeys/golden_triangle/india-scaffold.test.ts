@@ -29,7 +29,6 @@ describe("Golden Triangle authoring scaffold", () => {
     expect(Object.keys(fragments.memories)).toHaveLength(6);
     expect(fragments.clues.map((clue) => clue.id)).toEqual(input.observations.filter((clue) => plan.main.some((main) => main.landmarkId === clue.landmarkId)).map((clue) => clue.id));
     expect(fragments.episodes.at(-1)?.requiredEpisodeIds).toEqual(plan.main.map((item) => item.eventId));
-    expect(fragments.rewards.find((reward) => reward.trigger === "city_clear")?.ap).toBe(4);
     const finale = fragments.finaleEvents[0];
     const destinationEvent = input.cities.find((city) => city.cityId === "delhi")!.events.find((event) => event.placeId === finale.placeId)!;
     expect(finale.admissionCost ?? 0).toBe(destinationEvent.admissionCost ?? 0);

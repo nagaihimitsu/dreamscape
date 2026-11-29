@@ -647,8 +647,6 @@ function EffectsStage({ reduce, systemReduced, onReduce, onRide }: {
         <button type="button" className="effects-room-chip" onClick={() => change((state) => ({ ...state, travelBudget: state.travelBudget + budgetStep(state.travelBudget) }))}>予算が増える</button>
         <button type="button" className="effects-room-chip" disabled={game.travelBudget <= 0}
           onClick={() => change((state) => ({ ...state, travelBudget: Math.max(0, state.travelBudget - budgetStep(state.travelBudget)) }))}>予算が減る</button>
-        <button type="button" className="effects-room-chip" onClick={() => change((state) => ({ ...state, ap: state.ap + 1 }))}>APが増える</button>
-        <button type="button" className="effects-room-chip" disabled={game.ap <= 0} onClick={() => change((state) => ({ ...state, ap: Math.max(0, state.ap - 1) }))}>APが減る</button>
         <button type="button" className="effects-room-chip" disabled={!gain}
           onClick={() => gain && change((state) => ({ ...state, inventory: { ...state.inventory, [gain]: "held" } }))}>品物を手に入れる</button>
         <button type="button" className="effects-room-chip" disabled={!give}

@@ -23,19 +23,18 @@ export type DestinationPlace<T extends DestinationEventCandidate> = {
 export type Coordinate = { id?: string; latitude: number; longitude: number };
 export type Direction = "現在地" | "方角不明" | "北" | "北東" | "東" | "南東" | "南" | "南西" | "西" | "北西";
 export type Route = Pick<TravelRoute, "fromPlaceId" | "toPlaceId" | "mode" | "minutes" | "cost">;
-export type Event = Pick<TravelEvent, "id" | "placeId" | "activityMinutes" | "apCost" | "admissionCost" | "startWindows" | "endWindows">;
+export type Event = Pick<TravelEvent, "id" | "placeId" | "activityMinutes" | "admissionCost" | "startWindows" | "endWindows">;
 
 export type TravelSnapshot = {
   currentPlaceId: string;
   hotelPlaceId: string;
   day: number;
   minute: number;
-  ap: number;
   travelBudget: number;
   /** Fictional journey weekday if a game calendar is configured; Monday is 0. */
   weekday?: number;
 };
-type FailureReason = "invalid" | "closed" | "closed_day" | "time" | "budget" | "ap" | "route";
+type FailureReason = "invalid" | "closed" | "closed_day" | "time" | "budget" | "route";
 type Failure = { ok: false; reason: FailureReason };
 const failure = (reason: FailureReason): Failure => ({ ok: false, reason });
 export const DAY_START = 9 * 60;
@@ -138,7 +137,7 @@ export function getDirection(from: Coordinate, to: Coordinate): Direction {
 
 function validSnapshot(state: TravelSnapshot): boolean {
   return !!state.currentPlaceId && !!state.hotelPlaceId && Number.isSafeInteger(state.day) && state.day >= 1 &&
-    Number.isSafeInteger(state.minute) && state.minute >= DAY_START && Number.isSafeInteger(state.ap) && state.ap >= 0 &&
+    Number.isSafeInteger(state.minute) && state.minute >= DAY_START &&
     Number.isSafeInteger(state.travelBudget) && state.travelBudget >= 0 &&
     (state.weekday === undefined || (Number.isInteger(state.weekday) && state.weekday >= 0 && state.weekday <= 6));
 }
@@ -167,11 +166,11 @@ export function planTravel(state: TravelSnapshot, route: Route): Failure | { ok:
  */
 export function planTravelEvent(state: TravelSnapshot, event: Event, outbound: Route, returnRoute: Route,
   place: Pick<TravelPlace, "id" | "openingWindows" | "closedWeekdays">): Failure | {
-  ok: true; arrivalMinute: number; endMinute: number; returnMinute: number; remainingBudget: number; remainingAp: number;
+  ok: true; arrivalMinute: number; endMinute: number; returnMinute: number; remainingBudget: number;
 } {
   const admissionCost = event.admissionCost ?? 0;
   if (!validSnapshot(state) || !event.id || !event.placeId || !Number.isSafeInteger(event.activityMinutes) || event.activityMinutes <= 0 ||
-      !Number.isSafeInteger(event.apCost) || event.apCost < 0 || !Number.isSafeInteger(admissionCost) || admissionCost < 0) return failure("invalid");
+      !Number.isSafeInteger(admissionCost) || admissionCost < 0) return failure("invalid");
   if (place.id !== event.placeId || outbound.toPlaceId !== event.placeId || !validRoute(returnRoute) || returnRoute.fromPlaceId !== event.placeId ||
       returnRoute.toPlaceId !== state.hotelPlaceId) return failure("route");
   const travel = planTravel(state, outbound);
@@ -179,7 +178,6 @@ export function planTravelEvent(state: TravelSnapshot, event: Event, outbound: R
   // Charge admission for both travelers once the scene actually starts, and
   // keep enough for the independently selected return route.
   if (travel.remainingBudget < admissionCost || travel.remainingBudget - admissionCost < returnRoute.cost) return failure("budget");
-  if (state.ap < event.apCost) return failure("ap");
   const endMinute = travel.arrivalMinute + event.activityMinutes;
   const windowsValid = (windows: Event["startWindows"]) => !windows || windows.every((window) =>
     Number.isSafeInteger(window.start) && Number.isSafeInteger(window.end) && window.start >= 0 && window.start < window.end && window.end <= 24 * 60);
@@ -195,12 +193,12 @@ export function planTravelEvent(state: TravelSnapshot, event: Event, outbound: R
   const returnMinute = endMinute + returnRoute.minutes;
   if (returnMinute > DAY_END) return failure("time");
   return { ok: true, arrivalMinute: travel.arrivalMinute, endMinute, returnMinute,
-    remainingBudget: travel.remainingBudget - admissionCost, remainingAp: state.ap - event.apCost };
+    remainingBudget: travel.remainingBudget - admissionCost };
 }
 
-/** Pay the available lodging cost without debt; no AP is charged and no budget is granted. */
+/** Pay the available lodging cost without debt; no budget is granted. */
 export function planOvernight(state: TravelSnapshot, returnRoute: Route, lodgingCost: number, allowLateReturn = false): Failure | {
-  ok: true; arrivalMinute: number; nextDay: number; nextMinute: number; remainingBudget: number; remainingAp: number; usedAssistance: boolean;
+  ok: true; arrivalMinute: number; nextDay: number; nextMinute: number; remainingBudget: number; usedAssistance: boolean;
 } {
   if (!validSnapshot(state) || !Number.isSafeInteger(lodgingCost) || lodgingCost < 0 || !Number.isSafeInteger(state.day + 1)) return failure("invalid");
   if (!validRoute(returnRoute) || returnRoute.fromPlaceId !== state.currentPlaceId || returnRoute.toPlaceId !== state.hotelPlaceId) return failure("route");
@@ -213,7 +211,7 @@ export function planOvernight(state: TravelSnapshot, returnRoute: Route, lodging
   if (returnRoute.cost > state.travelBudget) return failure("budget");
   const available = state.travelBudget - returnRoute.cost;
   return { ok: true, arrivalMinute: state.minute + returnRoute.minutes, nextDay: state.day + 1, nextMinute: DAY_START,
-    remainingBudget: Math.max(0, available - lodgingCost), remainingAp: state.ap, usedAssistance: available < lodgingCost };
+    remainingBudget: Math.max(0, available - lodgingCost), usedAssistance: available < lodgingCost };
 }
 
 /** Determine whether an affordable return still fits today's normal deadline. */

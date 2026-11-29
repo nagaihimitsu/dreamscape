@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { journeyCatalogSchema } from "../src/content/journey-catalog";
-import { getAllRewardRules, journeySchema } from "../src/content/journey-schemas";
+import { journeySchema } from "../src/content/journey-schemas";
 import { generatedScenesSchema } from "../src/content/scene-schemas";
 import { balanceSchema, dateCatalogSchema, presentationSchema, progressionSchema, responseProfileCatalogSchema } from "../src/content/schemas";
 import { tourCatalogSchema } from "../src/content/tour-schemas";
@@ -30,7 +30,7 @@ export function balanceInputs(root: string, journeyId?: string): BalanceInput[] 
   const itemIds = items.map((item) => item.id);
   const balance = balanceSchema.parse(read("content/romance/balance.json"));
   const shared = {
-    tours: tourCatalogSchema.parse(read("tours.json")), episodes: progression.episodes, rewards: getAllRewardRules(progression, scenes.rewards),
+    tours: tourCatalogSchema.parse(read("tours.json")), episodes: progression.episodes,
     dates: dateCatalogSchema.parse(read("content/romance/date_catalog.json")).dates, romance: progressionSchema.parse(read("content/romance/progression.json")),
     profiles: responseProfileCatalogSchema.parse(read("content/romance/response_profiles.json")).profiles,
     items,
@@ -39,7 +39,7 @@ export function balanceInputs(root: string, journeyId?: string): BalanceInput[] 
   return journeys.map((journey) => {
     const cityIds = new Set(journey.cities.map((city) => city.id));
     const own = scenes.scenes.filter((scene) => cityIds.has(scene.cityId));
-    // Only the scenes whose choices change money, AP or the relationship are walked for their choice points.
+    // Only the scenes whose choices change money or the relationship are walked for their choice points.
     const paths = Object.fromEntries(own.filter((scene) => scene.options.some(optionMatters) && stories[scene.story.storyId]).map((scene) =>
       [scene.id, walkOptionPaths({ compiled: stories[scene.story.storyId], start: scene.story.knot, conds: scene.conds,
         romance: scene.options.some((option) => option.profile), itemIds, memoryIds })]));

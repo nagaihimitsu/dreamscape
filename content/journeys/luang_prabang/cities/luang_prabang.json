@@ -4,10 +4,6 @@
   "countryCode": "LA",
   "nameJa": "ルアンパパーン",
   "themeJa": "川と寺院と手仕事の街",
-  "firstClearReward": {
-    "rewardSourceId": "lpb_luang_prabang_first_clear",
-    "ap": 0
-  },
   "landmarkIdsPlanned": [
     "luang_prabang_xieng_thong",
     "luang_prabang_royal_palace",

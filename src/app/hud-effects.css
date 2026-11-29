@@ -7,7 +7,6 @@
   --hud-effects-hud-flight-coin-ground: var(--ds-gray-6);
   --hud-effects-hud-flight-coin-ground-2: var(--ds-gray-4);
   --hud-effects-hud-flight-coin-shade: color-mix(in srgb, var(--ds-gray-1) 50%, transparent);
-  --hud-effects-hud-flight-star-ground: var(--ds-light);
 }
 /* 「{品物名}を手に入れました」: a light ground pill hanging from the header's bottom edge (below Debug mode's strip when
    it shows a change), over the screen; the region takes no presses and has no size of its own. */
@@ -72,7 +71,7 @@
   .journey-hud .item-gain-notice { animation-name: item-gain-notice-fade; }
 }
 
-/* Coins into the budget, stars into the AP as they rise in play (HudFlight): from around the screen's centre, one
+/* Coins into the budget as it rises in play (HudFlight): from around the screen's centre, one
    after another (70 ms apart, 520 ms each: hud-cues.ts), speeding up into the value and fading on it; the value's pop
    (journey-hud.css) waits for the first ones to arrive. None under reduced motion, where the pop is off too. */
 .hud-flight {
@@ -96,10 +95,6 @@
   border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, var(--hud-effects-hud-flight-coin-ground) 0 18%, var(--ds-light) 48%, var(--hud-effects-hud-flight-coin-ground-2) 100%);
   box-shadow: inset 0 0 0 var(--ds-edge) var(--hud-effects-hud-flight-coin-shade), var(--ds-shadow-small);
-}
-.hud-flight-star {
-  background: radial-gradient(circle, var(--hud-effects-hud-flight-star-ground) 0 25%, var(--ds-light) 70%);
-  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
 }
 @keyframes hud-flight {
   0% { opacity: 0; transform: translate(0, 0) scale(0.6); }

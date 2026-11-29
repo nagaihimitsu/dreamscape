@@ -8297,7 +8297,6 @@
       "titleJa": "レギスタン広場を巡る",
       "contentStatus": "pending_content",
       "activityMinutes": 120,
-      "apCost": 0,
       "admissionCost": 200000
     },
     {
@@ -8308,7 +8307,6 @@
       "titleJa": "シャーヒ・ズィンダ廟群を巡る",
       "contentStatus": "pending_content",
       "activityMinutes": 90,
-      "apCost": 0,
       "admissionCost": 160000
     },
     {
@@ -8319,7 +8317,6 @@
       "titleJa": "グーリ・アミール廟を巡る",
       "contentStatus": "pending_content",
       "activityMinutes": 75,
-      "apCost": 0,
       "admissionCost": 150000
     },
     {
@@ -8330,7 +8327,6 @@
       "titleJa": "ビビハニム・モスクを巡る",
       "contentStatus": "pending_content",
       "activityMinutes": 90,
-      "apCost": 0,
       "admissionCost": 150000
     },
     {
@@ -8341,7 +8337,6 @@
       "titleJa": "シヨブ・バザールでひと休み",
       "contentStatus": "pending_content",
       "activityMinutes": 60,
-      "apCost": 2,
       "admissionCost": 0
     },
     {
@@ -8352,7 +8347,6 @@
       "titleJa": "ウルグベク天文台でひと休み",
       "contentStatus": "pending_content",
       "activityMinutes": 75,
-      "apCost": 2,
       "admissionCost": 150000
     },
     {
@@ -8363,7 +8357,6 @@
       "titleJa": "アフラシャブ博物館でひと休み",
       "contentStatus": "pending_content",
       "activityMinutes": 75,
-      "apCost": 2,
       "admissionCost": 160000
     },
     {
@@ -8374,7 +8367,6 @@
       "titleJa": "ハズラティ・ヒズル・モスク前でひと休み",
       "contentStatus": "pending_content",
       "activityMinutes": 45,
-      "apCost": 2,
       "admissionCost": 0
     },
     {
@@ -8385,7 +8377,6 @@
       "titleJa": "ルハバード廟前でひと休み",
       "contentStatus": "pending_content",
       "activityMinutes": 45,
-      "apCost": 2,
       "admissionCost": 0
     },
     {
@@ -8396,7 +8387,6 @@
       "titleJa": "大学大通りでひと休み",
       "contentStatus": "pending_content",
       "activityMinutes": 60,
-      "apCost": 2,
       "admissionCost": 0
     }
   ]

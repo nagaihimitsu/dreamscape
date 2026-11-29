@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { episodes, presentation, scenes, tourismAssets } from "../../../src/content";
 import { encounters } from "../../../src/content/encounters";
-import { clearCity, cityStart, departFromClearedCity, finishEpisode, newJourney, withAp, withRelationship } from "../../../src/dev/scenario-builders";
+import { clearCity, cityStart, departFromClearedCity, finishEpisode, newJourney, withRelationship } from "../../../src/dev/scenario-builders";
 import { getActiveBattleContent } from "../../../src/domain/battle";
 import { setNames, startDate, validateGameState, type GameState } from "../../../src/domain/game";
 import { openMiniGame } from "../../../src/domain/minigame";
@@ -93,7 +93,7 @@ const atMinute = (state: GameState, minute: number) => validateGameState({ ...st
 
 /** A date started where the party is (its own moment has no scenes here), played to its end. */
 function playDate(state: GameState, dateId: string, prefer: readonly string[]): Played {
-  const started = roundtrip(startDate(withAp(state, 12), dateId, () => 4500));
+  const started = roundtrip(startDate(state, dateId, () => 4500));
   expect(started.activeDate?.dateId).toBe(dateId);
   const played = play(started, (current) => !current.activeDate, prefer);
   expect(played.state.playedDateIds).toContain(dateId);
@@ -223,7 +223,7 @@ describe("Golden Triangle inserted scenes (GT-4)", () => {
   }, 120_000);
 
   it("gives the India Gate print after the date only when the photographer took both of them", () => {
-    const start = withAp(delhiStart(), 12);
+    const start = delhiStart();
     const hired = travel(start, "gt_delhi_date_india_gate", noScene, ["hire_photographer"]);
     expect(hired.chosen).toContain("hire_photographer");
     expect(ids(hired)).toEqual(["gt_delhi_date_india_gate_print"]);
@@ -372,7 +372,7 @@ describe("Golden Triangle inserted scenes (GT-4)", () => {
       let budgetAtBattle: number | undefined;
       let budgetAfterBattle: number | undefined;
       let budgetAtEpilogue: number | undefined;
-      const played = travel(withAp(state, 12), "gt_jaipur_finale", (current) => {
+      const played = travel(state, "gt_jaipur_finale", (current) => {
         if (current.activeEncounter?.encounterId === "gt_jaipur_finale_before_envelope") budgetAtEnvelope ??= current.travelBudget;
         if (current.activeBattle) budgetAtBattle ??= current.travelBudget;
         if (current.activeBattle) expect(current.inventory.gt_jaipur_wedding_envelope).toBe("held");

@@ -16,7 +16,7 @@ const manifest = (id: string, order: number, status: "available" | "preparing", 
 });
 const city = (id: string) => json({
   schemaVersion: 1, id, countryCode: "IT", nameJa: "テスト市", themeJa: "旅の練習",
-  firstClearReward: { rewardSourceId: `${id}_clear`, ap: 1 }, landmarkIdsPlanned: [], productionStatus: "prototype",
+  landmarkIdsPlanned: [], productionStatus: "prototype",
 });
 /**
  * Two journeys, `trip_a` (available) and `trip_b` (preparing), with one
@@ -34,8 +34,7 @@ function files(): Record<string, string | null> {
     journeys[`${folder}/romance/presentation.json`] = json({ schemaVersion: 1, backgrounds: { [`${id}_bg`]: {} } });
     journeys[`${folder}/progression/journey.json`] = json({ schemaVersion: 1,
       episodes: [{ id: `${id}_episode`, kind: "episode", cityId, landmarkId: `${id}_landmark`, requiredEpisodeIds: [], battleId: `${id}_battle`,
-        titleJa: "見学", descriptionJa: "見学する。", clearTitleJa: "見学完了", clearDescriptionJa: "見学した。" }],
-      rewards: [{ id: `${id}_reward`, episodeId: `${id}_episode`, trigger: "episode_clear", ap: 1, minScore: null, titleJa: "見学完了" }] });
+        titleJa: "見学", descriptionJa: "見学する。", clearTitleJa: "見学完了", clearDescriptionJa: "見学した。" }] });
   }
   return {
     "content/romance/presentation.json": json({ schemaVersion: 1, backgrounds: { default_scene: {} }, memories: {} }),

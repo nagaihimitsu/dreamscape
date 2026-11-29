@@ -6,7 +6,7 @@
 // - 本筋（案内・バトル・都市フィナーレ・デート）は、カタログ（tourism/catalog.json の guideStoryId、battles・date_catalog の storyId）が
 //   「places/smp_mihon_clock_tower.<knot>」の住所で指す。本筋の knot には # at:・# priority:・# repeat: を書かない。
 //   フィナーレは会場の地点の場所のファイルに、エピローグは宿の場所のファイル（places/smp_mihon_hotel.ink）に書く。
-// - 効果は選択肢のすぐ次の行の札（# give:・# rel:・# set:・# ap: など）と、頭の # on_done: にだけ書く。
+// - 効果は選択肢のすぐ次の行の札（# give:・# rel:・# set:・# money: など）と、頭の # on_done: にだけ書く。
 //   効果のある選択肢には [ ] の中に # option: <ID> を付ける。ゲームが効果を当ててから、選んだ後の文へ進む。
 // - 本筋の順は既定（案内 → 観察 → バトル）。条件の書き方と札の一覧は docs/02 の「場面の時点と順番」。
 // - 観光地の訪問のほか、デート・エピローグ・移動・宿の時点の場面も書ける（段階4。# at: date・epilogue・trip・hotel など）。
@@ -98,13 +98,12 @@ INCLUDE modules.ink
 -
 -> END
 
-// ───── after observe：観察で「進む」を押すと始まり、終わると観察に戻る（会話）。トーマが近道を教えてくれる（AP を得る例）。
+// ───── after observe：観察で「進む」を押すと始まり、終わると観察に戻る（会話）。トーマが近道を教えてくれる。
 === smp_mihon_clock_gears ===
 # scene: talk
 # at: visit mihon_clock_tower
 # priority: after observe
 # person: smp_mihon_toma
-# on_done: ap +1
 # sources: none
 # speaker: heroine
 見て、あの歯車。止まってるのに、油でぴかぴかだ
@@ -311,7 +310,7 @@ INCLUDE modules.ink
     -> END
 
 // ───── +2：この場所の後日談（会話）。鐘の銘は英語のまま見せ、訳はヒロインの台詞で言う。
-// 「鐘楼に上がらせてもらう」は AP を使い、ときめき（spark）が上がる。もう1つの選択肢は何も要らない（AP が0でも選べる）。
+// 「鐘楼に上がらせてもらう」は、ときめき（spark）が上がる。
 // 「下から見上げておく」の # clue: は、会話で聞いたことを手がかり帳に記録する札（任意の部分「会話の手がかりと時点の推理クイズ」）。
 // 記録した手がかりは、街を出る前の停留所の推理クイズ（stories/places/smp_mihon_coach_stop.ink）の # when: と証拠になる。
 // 行の札の例：鐘が鳴る行の # shake: window（会話の窓が1回揺れる）と # shake: small（場面の絵と人物が1回小さく揺れる）、
@@ -338,7 +337,6 @@ Come back at three. Any three will do.
 # speaker: heroine
 『三時に戻っておいで。どの三時でもいいから』……だって。この街の『三時に会おう』って、ここから来たのかな
 * [鐘楼に上がらせてもらう # option: climb]
-    # ap: -1
     # rel: spark +1
     # speaker: heroine
     うわ、街じゅうの時計が見える。……どれも三時だね。並んで見ると、ちょっと可笑しい

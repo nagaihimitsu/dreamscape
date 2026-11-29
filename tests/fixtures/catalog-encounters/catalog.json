@@ -285,7 +285,6 @@
       "descriptionJa": "試験用の願掛け。クイズと展示券のくじがある。",
       "storyId": "encounters/test_galleria_wish",
       "repeatable": true,
-      "alternativeApRewardId": "victory_galleria_first",
       "options": [
         {
           "id": "believe",

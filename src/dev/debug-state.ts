@@ -7,10 +7,10 @@ import { battleCityId } from "../domain/chapter";
 import { isMomentQuiz } from "../domain/moments";
 import { validateGameState, type GameState } from "../domain/game";
 import { defaultJourneyId, getJourney } from "../content/journeys";
-import { clockText, debugSceneLabels, debugValueRanges, type DebugQuery, type DebugScene, type DebugSettings } from "./debug-query";
+import { clockText, debugSceneLabels, type DebugQuery, type DebugScene, type DebugSettings } from "./debug-query";
 import {
   atPlace, cityStart, completedCity, finishEpisode, isHotelInsert, openBattleScene, openEpilogueScene, openTourismScene, rollTickets,
-  startDateScene, startEncounterScene, startHotelInsertScene, startOccasionScene, tourScene, withAp, withRelationship,
+  startDateScene, startEncounterScene, startHotelInsertScene, startOccasionScene, tourScene, withRelationship,
 } from "./scenario-builders";
 import {
   checkDebugClues, checkDebugEpisodes, checkDebugFlags, checkDebugMet, withDebugClock, withDebugClues, withDebugEpisodes, withDebugFlags, withDebugMet,
@@ -105,7 +105,7 @@ export function debugTargets(cityId: string): Record<DebugScene, DebugTarget[]> 
 /** The scene picker's starting values for a city. */
 export function defaultDebugSettings(cityId = defaultDebugCityId): DebugSettings {
   return { cityId, scene: "tourism", id: firstDebugTarget(debugTargets(cityId).tourism), progress: "completed",
-    ap: debugValueRanges.ap[1], affection: 0, trust: 0, spark: 0, roll: "positive" };
+    affection: 0, trust: 0, spark: 0, roll: "positive" };
 }
 
 export type DebugLaunch = { kind: "scene"; settings: DebugSettings } | { kind: "map"; cityId: string };
@@ -140,7 +140,7 @@ export function resolveDebugLaunch(query: DebugQuery): DebugLaunch {
   if (query.episodes && progress === "completed" && !query.before)
     throw new Error("episodes は旅の進行が「旅の開始時」（progress=initial）のときに使います。都市クリア後は、どのエピソードも終えています。");
   return { kind: "scene", settings: { ...defaults, scene: query.scene, id,
-    progress, ap: query.ap ?? defaults.ap, affection: query.affection ?? defaults.affection,
+    progress, affection: query.affection ?? defaults.affection,
     trust: query.trust ?? defaults.trust, spark: query.spark ?? defaults.spark, roll: query.roll ?? defaults.roll,
     ...(query.from ? { from: query.from } : {}), ...(query.prep ? { prep: query.prep } : {}), ...(query.step ? { step: query.step } : {}),
     ...(query.without ? { without: query.without } : {}), ...(query.before ? { before: query.before } : {}),
@@ -208,7 +208,7 @@ function dateBeforeEpisode(settings: DebugSettings, before: string, cityId: stri
 /**
  * The scene's starting state from its progress's: with the episodes it finishes (played first), without the items `without` names, with the flags and the clues it adds, at its day and
  * time when one is chosen (the party at the hotel, where every scene's opener starts from; free time sets its clock at its
- * own place: openFreeTime), Debug's AP and relationship values, its 恋の段階 when one is chosen (else the progress's own), and
+ * own place: openFreeTime), Debug's relationship values, its 恋の段階 when one is chosen (else the progress's own), and
  * the people it has met (last, so they are first met at the scene's day, time and place; free time meets them at its own
  * place and clock: openFreeTime).
  */
@@ -217,7 +217,7 @@ function prepared(state: GameState, settings: DebugSettings): GameState {
   const base = withDebugClues(withDebugFlags(withoutHeldItems(played, settings.without ?? []), settings.flags ?? []), settings.clues ?? []);
   const clocked = settings.scene === "free" || (settings.day === undefined && settings.time === undefined) ? base
     : withDebugClock(atPlace(base, base.travel.hotelPlaceId), { day: settings.day, minute: settings.time });
-  const related = withRelationship(withAp(clocked, settings.ap), settings);
+  const related = withRelationship(clocked, settings);
   const staged = settings.stage === undefined ? related : withDebugStage(related, settings.stage);
   return settings.scene === "free" ? staged : withDebugMet(staged, settings.met ?? []);
 }

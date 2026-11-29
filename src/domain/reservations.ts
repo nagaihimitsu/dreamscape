@@ -4,11 +4,10 @@ import type { GameState } from "./game-state-schema";
 import { keptByThen } from "./occasion-hooks";
 
 /**
- * What a main part pays when it is first finished (its `# on_done: money -X`, `ap -N`; the unified
- * event design, stage 3a): checked on departing from the map and kept back while its occasion runs,
- * so the occasion's other scenes spend only what is left (A9, A23), and paid when the part is done.
- * The moment record (state.occasion, stage 3b) says which parts are still to come; a date's AP is
- * kept back the same way until the date starts (it is paid then, 2.3). Pure.
+ * What a main part pays when it is first finished (its `# on_done: money -X`; the unified event
+ * design, stage 3a): checked on departing from the map and kept back while its occasion runs, so
+ * the occasion's other scenes spend only what is left (A9), and paid when the part is done. The
+ * moment record (state.occasion, stage 3b) says which parts are still to come. Pure.
  */
 
 const sameMain = (left: SceneMain, right: SceneMain) => JSON.stringify(left) === JSON.stringify(right);
@@ -56,18 +55,15 @@ function pendingMainParts(state: Readonly<GameState>, eventId: string): SceneMai
   return parts;
 }
 
-/** The money and AP a map event's main parts will pay when first finished (each part's `# on_done:` that spends). */
-export function mainPartPayments(state: Readonly<GameState>, eventId: string): { money: number; ap: number } {
-  return pendingMainParts(state, eventId).map(mainScene).reduce((sum, scene) => ({
-    money: sum.money + Math.max(0, -(scene?.done.money ?? 0)),
-    ap: sum.ap + Math.max(0, -(scene?.done.ap ?? 0)),
-  }), { money: 0, ap: 0 });
-}
+/** A payment of money. */
+export type Payment = { money: number };
+const NONE: Payment = { money: 0 };
+const spendOf = (scene: SceneEntry | undefined): Payment => ({ money: Math.max(0, -(scene?.done.money ?? 0)) });
 
-/** A payment of money and AP. */
-export type Payment = { money: number; ap: number };
-const NONE: Payment = { money: 0, ap: 0 };
-const spendOf = (scene: SceneEntry | undefined): Payment => ({ money: Math.max(0, -(scene?.done.money ?? 0)), ap: Math.max(0, -(scene?.done.ap ?? 0)) });
+/** The money a map event's main parts will pay when first finished (each part's `# on_done:` that spends). */
+export function mainPartPayments(state: Readonly<GameState>, eventId: string): Payment {
+  return { money: pendingMainParts(state, eventId).map(mainScene).reduce((sum, scene) => sum + spendOf(scene).money, 0) };
+}
 /**
  * The city's epilogue while it is still to be read, in its own moment or open by itself (only an authored city's spends on its
  * first reading: its # on_done:, A21).
@@ -89,20 +85,17 @@ export function tourKeepBack(state: Readonly<GameState>): Payment {
   if (!record || !tour) return NONE;
   return tour.steps.slice(record.status === "running" ? record.step + 1 : 0).reduce((sum, step) => {
     if (step.kind !== "event") return sum;
-    const payment = mainPartPayments(state, step.eventId);
-    return { money: sum.money + payment.money, ap: sum.ap + payment.ap };
+    return { money: sum.money + mainPartPayments(state, step.eventId).money };
   }, NONE);
 }
 
 /**
- * What the running occasion keeps back for its main parts still to come (and a date's AP until it starts); the epilogue's moment
+ * What the running occasion keeps back for its main parts still to come; the epilogue's moment
  * keeps back its epilogue's first payment (a then: epilogue's, kept from its choice until the epilogue is read; 2.3). A booked or
  * running tour's later event steps are kept back too (tourKeepBack).
  */
 export function reservedPayments(state: Readonly<GameState>): Payment {
-  const own = occasionPayments(state);
-  const tour = tourKeepBack(state);
-  return { money: own.money + tour.money, ap: own.ap + tour.ap };
+  return { money: occasionPayments(state).money + tourKeepBack(state).money };
 }
 function occasionPayments(state: Readonly<GameState>): Payment {
   const occasion = state.occasion;
@@ -111,15 +104,13 @@ function occasionPayments(state: Readonly<GameState>): Payment {
   if (!occasion?.eventId) return NONE;
   const pending = new Set(pendingMainParts(state, occasion.eventId).map((main) => Object.keys(main)[0]));
   const parts = occasion.parts.filter((part) => (part === "guide" || part === "battle" || part === "date") && pending.has(part));
-  const kept = pendingMainParts(state, occasion.eventId).filter((main) => parts.includes(Object.keys(main)[0] as never)).map(mainScene)
-    .reduce((sum, scene) => ({ money: sum.money + spendOf(scene).money, ap: sum.ap + spendOf(scene).ap }), NONE);
-  const dateAp = occasion.kind === "date" && !occasion.ran.includes("date") ? dates.find((item) => item.id === occasion.eventId)?.apCost ?? 0 : 0;
-  return { money: kept.money, ap: kept.ap + dateAp };
+  return { money: pendingMainParts(state, occasion.eventId).filter((main) => parts.includes(Object.keys(main)[0] as never)).map(mainScene)
+    .reduce((sum, scene) => sum + spendOf(scene).money, 0) };
 }
 
 /**
  * What the main part running now (the occasion's step) pays when it is first finished, before a then: of it runs (4.1 step 1):
- * its `# on_done: money -X` and `ap -N` while they are still to be paid (a guide, a battle, a date; an authored epilogue not read yet).
+ * its `# on_done: money -X` while it is still to be paid (a guide, a battle, a date; an authored epilogue not read yet).
  */
 export function runningMainPayment(state: Readonly<GameState>): Payment {
   const occasion = state.occasion;
@@ -139,9 +130,4 @@ export function usableMoney(state: Readonly<GameState>): number {
   const keep = keptByThen(state);
   return keep ? state.travelBudget - runningMainPayment(state).money - Math.max(state.travel.returnReserve, keep.money) - tourKeepBack(state).money
     : state.travelBudget - state.travel.returnReserve - reservedPayments(state).money;
-}
-/** The AP that can be spent now: the main parts' AP is kept back (A23), and a decided then:'s. */
-export function usableAp(state: Readonly<GameState>): number {
-  const keep = keptByThen(state);
-  return keep ? state.ap - keep.ap - runningMainPayment(state).ap - tourKeepBack(state).ap : state.ap - reservedPayments(state).ap;
 }

@@ -1112,7 +1112,7 @@ dialog.modal[aria-labelledby="settings-title"] .setting-sub {
 /* 英語's quiz level: a little room before the checkboxes, or the line under 「日本語のみ」, under it. */
 dialog.modal[aria-labelledby="settings-title"] .name-form.difficulty-settings + .translation-setting { margin-top: var(--ds-space-1); }
 dialog.modal[aria-labelledby="settings-title"] .name-form.difficulty-settings + .setting-english-off { margin: var(--ds-space-2) 0 var(--ds-space-1); }
-/* 旅's line about money and AP, under the names (or the line that they cannot change now). */
+/* 旅's line about money, under the names (or the line that they cannot change now). */
 dialog.modal[aria-labelledby="settings-title"] .name-form + .fine-print { margin: var(--ds-space-2) 0 0; }
 /* 「解説の出典」: the quiz explanation's sources, first under the title bar, each a link on its own 44-px row. */
 dialog.modal .fact-sources h3 { margin: 0 0 var(--ds-space-1); font-size: var(--ds-text-body); font-weight: var(--ds-weight-bold); }

@@ -357,11 +357,6 @@
             "exclusiveMinimum": 0,
             "maximum": 9007199254740991
           },
-          "apCost": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 9007199254740991
-          },
           "admissionCost": {
             "type": "integer",
             "minimum": 0,
@@ -420,8 +415,7 @@
           "placeId",
           "category",
           "titleJa",
-          "activityMinutes",
-          "apCost"
+          "activityMinutes"
         ],
         "additionalProperties": false
       }

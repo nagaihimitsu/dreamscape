@@ -7,8 +7,8 @@
  * change the state, and a finished map event is settled like GameApp does);
  * every exported builder returns its state through validateGameState, and the
  * city builders stop with a message unless the finale cleared the city. Only
- * the scene openers and withAp/withRelationship/withClues set values directly, as
- * Debug always has: they place the player at the scene's place and set AP, the
+ * the scene openers and withRelationship/withClues set values directly, as
+ * Debug always has: they place the player at the scene's place and set the
  * relationship and the clues found (only those the save check keeps).
  * Never imported by production code (scripts/dist-guard.ts checks the build).
  */
@@ -139,7 +139,7 @@ export function playBattleToResult(initial: GameState, options: PlayOptions = {}
   return validateGameState(state);
 }
 
-/** Read the open sightseeing guide line by line to its end (the guide's reward is earned). */
+/** Read the open sightseeing guide line by line to its end. */
 export function readGuide(initial: GameState, options: PlayOptions = {}): GameState {
   let state = initial;
   for (let line = 0; state.activeTourism?.phase === "guide"; line++) {
@@ -354,7 +354,7 @@ function startOfCity(cityId: string, visited: Set<string>, names?: Names): GameS
   const { travelSettings } = getCityContent(cityId);
   const initial = journey?.initialState;
   return validateGameState({ ...base, currentCityId: cityId, travelBudget: journey?.initialBudget ?? travelSettings.initialBudget,
-    ap: initial?.ap ?? base.ap, affection: initial?.affection ?? base.affection,
+    affection: initial?.affection ?? base.affection,
     trust: initial?.trust ?? base.trust, spark: initial?.spark ?? base.spark,
     romanceStage: initial?.romanceStage ?? base.romanceStage, confessionStatus: initial?.confessionStatus ?? base.confessionStatus,
     travel: { ...base.travel, currentPlaceId: travelSettings.hotelPlaceId, hotelPlaceId: travelSettings.hotelPlaceId,
@@ -494,11 +494,6 @@ export function tourScene(state: GameState, tourId: string, stepId?: string): Ga
   }
   if (current.tour?.status !== "running" || current.tour.step !== step) throw new Error(`ツアー ${tourId} の行程 ${stepId} まで進められませんでした。`);
   return validateGameState(current);
-}
-
-/** Debug's AP value: the whole balance (never below 0). */
-export function withAp(state: GameState, ap: number): GameState {
-  return validateGameState({ ...state, ap: Math.max(0, ap) });
 }
 
 /** Debug's relationship values, set directly. */
@@ -764,7 +759,7 @@ export function isHotelInsert(sceneId: string): boolean {
 
 /**
  * Debug's records for a condition a scene needs (its `when:`, or a `cond("…")` its story reads), set directly as Debug sets
- * the AP: a date played, a flag, a scene seen or completed, the night (the clock moved on to 18:00), the day (the clock set
+ * the relationship: a date played, a flag, a scene seen or completed, the night (the clock moved on to 18:00), the day (the clock set
  * to the morning's 9:00, when it is not day). Any other leaf, and a `not`, is left as it is (the caller names what stays
  * unmet). `any` and `atLeast` take their children in order.
  */
@@ -801,7 +796,7 @@ function withCondition(state: GameState, condition: Condition): GameState {
 
 /**
  * Debug's records for a date that follows a deferral (needsDeferred: her answer, a reassurance), set directly as Debug sets
- * the AP: the city's confession played and deferred, at the stage it needs, after the ordinary dates a confession counts (the
+ * the relationship: the city's confession played and deferred, at the stage it needs, after the ordinary dates a confession counts (the
  * city's first ones recorded as played, as many as are missing), so Debug's relationship values alone decide her answer
  * (deferralAnswer). Then the parts of the date's own `when` Debug can set (withCondition: the reassurance played, the day).
  */
@@ -831,7 +826,7 @@ function missingCountedDates(state: GameState, keep: (dateId: string) => boolean
 
 /**
  * Debug's records for a confession date (2026-11-16: to see each of her answers without playing the city's dates first), set
- * directly as Debug sets the AP: the stage it needs (its minRomanceStage, when the state's is lower) and the ordinary dates a
+ * directly as Debug sets the relationship: the stage it needs (its minRomanceStage, when the state's is lower) and the ordinary dates a
  * confession counts (missingCountedDates, the dates its story asks about with `cond("date …")` left out), so that Debug's
  * relationship values alone decide her answer (confessionResult: accepted, deferred or rejected, never by chance). Then the parts
  * of the date's own `when` Debug can set (withCondition: the night).
@@ -877,7 +872,7 @@ export function startHotelInsertScene(state: GameState, sceneId: string, ticket:
 }
 
 /**
- * Start a date at its place with a saved reaction ticket; its AP is spent as on the map. A date that follows a deferral (her
+ * Start a date at its place with a saved reaction ticket. A date that follows a deferral (her
  * answer) starts after Debug's records of one (withDeferral), a confession after Debug's records of what it needs
  * (withConfession): Debug's relationship values decide her answer.
  */
@@ -892,7 +887,7 @@ export function startDateScene(state: GameState, dateId: string, ticket: number)
     const date = dates.find((item) => item.id === dateId);
     const parts = [...(date?.when ? [date.when] : []), ...(date?.until ? [{ not: date.until }] : [])];
     const unmet = parts.length ? unmetConditionLabels(placed, { all: parts }) : [];
-    throw new Error(`この進行状態ではデートを始められません。APや解放条件を確認してください。${unmet.length ? `デートの条件を満たしていません：${unmet.join("、")}` : ""}`);
+    throw new Error(`この進行状態ではデートを始められません。解放条件を確認してください。${unmet.length ? `デートの条件を満たしていません：${unmet.join("、")}` : ""}`);
   }
   return validateGameState(next);
 }

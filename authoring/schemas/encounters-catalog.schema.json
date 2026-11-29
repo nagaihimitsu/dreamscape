@@ -171,10 +171,6 @@
             "type": "string",
             "pattern": "^[a-z][a-z0-9_]*$"
           },
-          "alternativeApRewardId": {
-            "type": "string",
-            "pattern": "^[a-z][a-z0-9_]*$"
-          },
           "sources": {
             "minItems": 1,
             "type": "array",

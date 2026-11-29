@@ -4,13 +4,13 @@ import type { ConfessionThresholds } from "../content/journey-catalog";
 import { getJourney, getJourneyForCity } from "../content/journeys";
 import {
   ECONOMY_LEVELS, ENGLISH_CHOICES, ENGLISH_LEVELS,
-  type EconomyLevel, type EnglishChoice, type EnglishLevel, type RewardApBonusTrigger,
+  type EconomyLevel, type EnglishChoice, type EnglishLevel,
 } from "../content/schemas";
 
 /**
- * The difficulty (2026-11-19 user decision; docs/01_GAME_DESIGN.md): the English of the quizzes and how tight money and AP
- * are, chosen apart when a journey starts (romance/balance.json `difficulty` names each level and sets its numbers).
- * How tight money and AP are stays for the journey; the English can be changed in ゲームの設定 (from the next quiz).
+ * The difficulty (2026-11-19 user decision; docs/01_GAME_DESIGN.md): the English of the quizzes and how tight money is,
+ * chosen apart when a journey starts (romance/balance.json `difficulty` names each level and sets its numbers).
+ * How tight money is stays for the journey; the English can be changed in ゲームの設定 (from the next quiz).
  * The English is 「日本語のみ」 (`japanese`, the default) or a level (A2・B1・B2).
  */
 export const difficultySchema = z.object({
@@ -43,18 +43,6 @@ export function startingBudget(budget: number, economy: EconomyLevel): number {
 
 /** The tightest level's share of the starting budget (the build's money checks and the budget tests read the journey at it). */
 export const tightestBudgetPercent = Math.min(...ECONOMY_LEVELS.map((level) => balance.difficulty.economy[level].budgetPercent));
-
-/** The level's AP bonus for a kind of reward (none for a kind it leaves out, and for a scene's `ap` tag). */
-export function rewardApBonus(economy: EconomyLevel, trigger: string): number {
-  const bonus = balance.difficulty.economy[economy].rewardApBonus;
-  return trigger in bonus ? bonus[trigger as RewardApBonusTrigger] ?? 0 : 0;
-}
-
-/** The AP a reward gives at the save's level: as written, plus the level's bonus for its kind when it gives any. */
-export function rewardAp(state: { difficulty?: Difficulty }, rule: { ap: number; trigger: string }): number {
-  if (rule.ap <= 0) return rule.ap;
-  return rule.ap + rewardApBonus(difficultyOf(state).economy, rule.trigger);
-}
 
 /**
  * What a confession needs at the save's level (2026-11-19 user decision): the journey's own thresholds at that level

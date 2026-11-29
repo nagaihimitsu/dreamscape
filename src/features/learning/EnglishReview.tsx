@@ -147,7 +147,7 @@ export function EnglishReview({
         </div>
       )}
       {shown === "words" ? <WordBook answered={allEntries} /> : <>
-      {!selected && <p>回答済みの問題を振り返れます。復習しても得点やAPは変わりません。</p>}
+      {!selected && <p>回答済みの問題を振り返れます。復習しても得点は変わりません。</p>}
       {!allEntries.length && <p>まだ回答済みの問題はありません。</p>}
       {!game.activeBattle &&
         game.battleRecords.some((r) => !recorded.has(r.battleId)) && (

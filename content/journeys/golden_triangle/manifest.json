@@ -27,7 +27,6 @@
   "initialBudget": 38000,
   "startWeekday": 0,
   "initialState": {
-    "ap": 0,
     "affection": 0,
     "trust": 0,
     "spark": 0,
@@ -35,14 +34,13 @@
     "confessionStatus": "none"
   },
   "cityPlan": {
-    "cityClearAp": 4,
     "lodgingCost": 0,
     "mainTourismCount": 4,
     "dateCount": 6
   },
   "economyLevels": {
     "relaxed": {
-      "descriptionJa": "旅の予算が多めで、観光や都市をクリアしたときのAPが少し増えます。告白も届きやすくなります。",
+      "descriptionJa": "旅の予算が多めです。告白も届きやすくなります。",
       "confession": {
         "minAffection": 6,
         "minTrust": 3,

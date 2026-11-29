@@ -47,7 +47,7 @@ describe("unsaved progress", () => {
     const copy = JSON.parse(JSON.stringify(state)) as GameState;
     const reordered = Object.fromEntries(Object.entries(copy).reverse()) as GameState;
     expect(hasUnsavedProgress(state, reordered)).toBe(false);
-    expect(hasUnsavedProgress(state, { ...state, ap: state.ap + 1 })).toBe(true);
+    expect(hasUnsavedProgress(state, { ...state, travelBudget: state.travelBudget + 1 })).toBe(true);
   });
 
   it("asks before switching journeys, ロード or closing the page, from the start of a manual-save game to the next セーブ", () => {

@@ -48,7 +48,7 @@ export function validateEpilogue(
           if (tags.speaker) speaker = tags.speaker;
           if (tags.emotion !== undefined) explicitEmotion = true;
           if (tags.effects.length)
-            throw new Error("City epilogue cannot grant romance or AP effects");
+            throw new Error("City epilogue cannot grant romance effects");
           if (line) {
             hasText = true;
             observe?.(line, speaker, explicitEmotion);

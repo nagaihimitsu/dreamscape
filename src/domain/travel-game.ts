@@ -20,11 +20,11 @@ export type TravelAvailability = { available: boolean; reason: string; plan?: Pl
 
 /**
  * The travel plan's view of the state: what a booked tour keeps back for its event steps (tour stage 2a; tourKeepBack) is not spent
- * on fares, admissions, the night or a date's AP, so the plans' remaining budget leaves it out (the callers add it back).
+ * on fares, admissions or the night, so the plans' remaining budget leaves it out (the callers add it back).
  */
 function snapshot(state: GameState) {
   const kept = tourKeepBack(state);
-  return { ...state.travel, weekday: getGameWeekday(state.travel.calendar), ap: state.ap - kept.ap, travelBudget: state.travelBudget - kept.money };
+  return { ...state.travel, weekday: getGameWeekday(state.travel.calendar), travelBudget: state.travelBudget - kept.money };
 }
 function route(state: GameState, from: string, to: string, mode: TravelMode) {
   return getCityContent(state.currentCityId).travel.routes.find((item) => item.fromPlaceId === from && item.toPlaceId === to && item.mode === mode);
@@ -107,7 +107,7 @@ export const reasonJa: Record<string, string> = {
   invalid: "旅行の状態を確認できません。", closed: "到着する時間には、この出来事を始められません。",
   closed_day: "今日は休館日です。",
   time: "今日はホテルへの帰路を含めると時間が足りません。", budget: "移動や帰りのための予算が足りません。",
-  ap: "APが足りません。", route: "この移動経路はまだ利用できません。",
+  route: "この移動経路はまだ利用できません。",
 };
 /**
  * The same two reasons where the party is already at the event's place (2026-11-23): no arrival to wait for, and, at the
@@ -132,10 +132,8 @@ export function getTravelEventAvailability(state: GameState, eventId: string, mo
     return { available: false, reason: getTransportMode(state.currentCityId, mode)?.rental ? rentalReason(state.currentCityId, mode) : reasonJa.route };
   const returns = getTravelHomeRoutes(state, event.placeId)
     .sort(compareRouteCost);
-  // The main parts' payments (their # on_done: money -X, ap -N; stage 3a) are checked now and kept back during the trip.
+  // The main parts' payments (their # on_done: money -X; stage 3a) are checked now and kept back during the trip.
   const payments = mainPartPayments(state, eventId);
-  const dateAp = dates.find((item) => item.id === eventId)?.apCost ?? 0;
-  if (payments.ap && state.ap - tourKeepBack(state).ap - dateAp < payments.ap) return { available: false, reason: reasonJa.ap };
   const current = snapshot(state);
   const planWith = (returnRoute: HomeRoute, travelBudget = current.travelBudget) =>
     planTravelEvent({ ...current, travelBudget }, event, outbound, returnRoute, place);
@@ -153,7 +151,7 @@ export function getTravelEventAvailability(state: GameState, eventId: string, mo
       : reasonText(plan.reason) });
   }
   // When the ways fail for different reasons, money stays a way's reason only where money alone keeps it back: a way
-  // that would still be too late (or closed, or short of AP) with the money enough says that instead.
+  // that would still be too late (or closed) with the money enough says that instead.
   const differ = new Set(blocked.map((way) => way.key)).size > 1;
   const reasons = !differ ? blocked : blocked.map((way) => {
     if (way.key !== "budget") return way;
@@ -177,7 +175,7 @@ function blockedWaysReasonJa(blocked: readonly BlockedWay[]): string {
   return [...new Map(blocked.map((way) => [way.key, way.text])).values()].join("") || reasonJa.route;
 }
 
-/** Commit the departure and scene start together; the existing scene starter charges AP. */
+/** Commit the departure and scene start together. */
 export function beginTravelEvent(state: GameState, eventId: string, mode: TravelMode, expectedRevision: number, nextRoll?: () => number, replayBattleId?: string): GameState {
   if (state.revision !== expectedRevision) return state;
   const availability = getTravelEventAvailability(state, eventId, mode);
@@ -203,7 +201,7 @@ export function beginTravelEvent(state: GameState, eventId: string, mode: Travel
   }
   // The map event's occasion (stage 3b, 4.2): its main group decided now, run to its first stop (an inserted scene before
   // the main part, the guide, the observation, the battle or the date).
-  const cleared = reserved.activeBattle?.phase === "result" ? { ...reserved, activeBattle: null, battleRewardReceipt: null } : reserved;
+  const cleared = reserved.activeBattle?.phase === "result" ? { ...reserved, activeBattle: null } : reserved;
   const opened = openEventOccasion(cleared, eventId, nextRoll, prefix);
   return opened === cleared ? state : opened;
 }

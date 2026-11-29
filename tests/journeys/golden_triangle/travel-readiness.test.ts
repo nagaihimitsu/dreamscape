@@ -95,7 +95,7 @@ describe("India city travel data", () => {
     for (const origin of mapTravel("agra").places.filter((item) => item.id !== place.id)) {
       const outgoing = travel.routes.filter((route) => route.fromPlaceId === origin.id && route.toPlaceId === place.id);
       const feasible = outgoing.some((route) => home.some((returnRoute) => [0, 1, 2, 3, 4, 5, 6].some((weekday) =>
-        planTravelEvent({ currentPlaceId: origin.id, hotelPlaceId: travelSettings.hotelPlaceId, day: 1, minute: DAY_START, weekday, ap: 12, travelBudget: 3_100 },
+        planTravelEvent({ currentPlaceId: origin.id, hotelPlaceId: travelSettings.hotelPlaceId, day: 1, minute: DAY_START, weekday, travelBudget: 3_100 },
           finale, route, returnRoute, place).ok)));
       expect(feasible, `${origin.id}: start the finale with ₹3,100`).toBe(true);
     }
@@ -122,7 +122,7 @@ describe("India city travel data", () => {
     for (const from of places) for (const to of places) {
       const routes = travel.routes.filter((item) => item.fromPlaceId === from.id && item.toPlaceId === to.id);
       expect(routes.length, `${cityId}: ${from.id} → ${to.id}`).toBeGreaterThan(0);
-      const snapshot = { currentPlaceId: from.id, hotelPlaceId: hotel, day: 1, minute: DAY_START, ap: 12, travelBudget: budget };
+      const snapshot = { currentPlaceId: from.id, hotelPlaceId: hotel, day: 1, minute: DAY_START, travelBudget: budget };
       const returnRoutes = findTravelHomeRoutes(travel.routes, to.id, hotel);
       expect(returnRoutes.length, `${cityId}: return from ${to.id}`).toBeGreaterThan(0);
       // At least one authored route and hotel return must fit an ordinary day.
@@ -152,7 +152,7 @@ describe("India city travel data", () => {
       for (let weekday = 0; weekday < 7 && !feasible; weekday++) {
         for (let minute = DAY_START; minute < DAY_END && !feasible; minute += 30) {
           const snapshot = { currentPlaceId: origin.id, hotelPlaceId: travelSettings.hotelPlaceId,
-            day: 1, minute, weekday, ap: 12, travelBudget: budget };
+            day: 1, minute, weekday, travelBudget: budget };
           feasible = outgoing.some((route) => home.some((returnRoute) =>
             planTravelEvent(snapshot, event, route, returnRoute, place).ok));
         }

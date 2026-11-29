@@ -27,7 +27,6 @@ import {
 import {
   episodeSchema,
   journeySchema,
-  rewardRuleSchema,
 } from "../src/content/journey-schemas";
 import { buildContent } from "./content-pipeline";
 import { compileInk } from "./ink-validation";
@@ -56,7 +55,6 @@ const schemas = {
   asset: tourismAssetSchema,
   "tourism-catalog": tourismCatalogSchema,
   episode: episodeSchema,
-  reward: rewardRuleSchema,
   journey: journeySchema,
   city: citySchema,
   balance: balanceSchema,

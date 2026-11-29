@@ -48,7 +48,7 @@ describe("Luang Prabang city foundation", () => {
         expect(route.estimation).toBe("game_model");
         expect(route.sources.some((source) => source.claimType === "hypothesis")).toBe(true);
         const result = planTravel({ ...preview.travel, currentPlaceId: a.id, hotelPlaceId: travelSettings.hotelPlaceId,
-          ap: preview.ap, travelBudget: preview.travelBudget }, route);
+          travelBudget: preview.travelBudget }, route);
         expect(result.ok, `${a.id} to ${b.id} ${route.mode}`).toBe(true);
       }
     }

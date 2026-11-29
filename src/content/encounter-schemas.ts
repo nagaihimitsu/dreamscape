@@ -33,7 +33,6 @@ const encounterSchema = z.object({
   repeatable: z.boolean().optional(),
   completionMoney: money.optional(),
   completionItemId: id.optional(),
-  alternativeApRewardId: id.optional(),
   sources: z.array(quizQuestionSchema.shape.sources.element),
   quiz: z.object({
     question: quizQuestionSchema,

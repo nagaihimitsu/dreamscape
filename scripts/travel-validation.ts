@@ -72,7 +72,7 @@ export function validateTravelContent(
       throw new Error(`Pending travel event in playable city: ${event.id}`);
     if (event.contentStatus === "pending_content" && !date && !mainIds.has(event.id)) {
       if (event.category === "main") {
-        if (event.apCost !== 0 || !options.plannedLandmarkIds?.includes(place.id))
+        if (!options.plannedLandmarkIds?.includes(place.id))
           throw new Error(`Invalid pending main travel event: ${event.id}`);
       } else if (event.category === "date") {
         if (!place.destinationIds?.some((id) => destinationIds.includes(id)))
@@ -81,12 +81,12 @@ export function validateTravelContent(
       continue;
     }
     if (date) {
-      if (event.category !== "date" || event.apCost !== date.apCost)
-        throw new Error(`Travel date category or AP mismatch: ${event.id}`);
+      if (event.category !== "date")
+        throw new Error(`Travel date category mismatch: ${event.id}`);
       // Some special/confession events do not have an existing destination ID.
       if (date.destinationId && !place.destinationIds?.includes(date.destinationId))
         throw new Error(`Travel date place mismatch: ${event.id}/${date.destinationId}`);
-    } else if (!mainIds.has(event.id) || event.category !== "main" || event.apCost !== 0) {
+    } else if (!mainIds.has(event.id) || event.category !== "main") {
       throw new Error(`Unknown or invalid main travel event: ${event.id}`);
     } else {
       const episode = journey.episodes.find((candidate) => candidate.id === event.id);

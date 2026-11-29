@@ -29,7 +29,6 @@ export const dateSchema = z
      */
     clearTitleJa: text.optional(),
     clearDescriptionJa: text.optional(),
-    apCost: z.number().int().nonnegative().default(2),
     minRomanceStage: z.number().int().min(1).max(4).default(1),
     storyId: storyAddressSchema,
     /** When the date opens (src/content/condition-schemas.ts); without it the date has no progress condition. */
@@ -148,9 +147,6 @@ export const citySchema = z
     themeJa: text,
     /** A one-scene file (`arrivals/<city>`) or a place file's arrival knot (`places/<file>.<knot>`; stage 3). */
     arrivalStoryId: storyAddressSchema.optional(),
-    firstClearReward: z
-      .object({ rewardSourceId: id, ap: z.number().int().nonnegative() })
-      .strict(),
     landmarkIdsPlanned: z.array(id),
     productionStatus: z.enum(["prototype", "complete"]),
     /**
@@ -179,7 +175,7 @@ export const citySchema = z
       .optional(),
   })
   .strict();
-/** The levels of the difficulty (2026-11-19): the English of the quizzes by CEFR, and how tight money and AP are. */
+/** The levels of the difficulty (2026-11-19): the English of the quizzes by CEFR, and how tight money is. */
 export const ENGLISH_LEVELS = ["A2", "B1", "B2"] as const;
 export type EnglishLevel = (typeof ENGLISH_LEVELS)[number];
 /**
@@ -190,19 +186,10 @@ export const ENGLISH_CHOICES = ["japanese", ...ENGLISH_LEVELS] as const;
 export type EnglishChoice = (typeof ENGLISH_CHOICES)[number];
 export const ECONOMY_LEVELS = ["relaxed", "standard", "tight"] as const;
 export type EconomyLevel = (typeof ECONOMY_LEVELS)[number];
-/** The rewards a level's AP bonus can add to (every reward kind but a scene's `ap` tag, which a writer sets in its scene). */
-export const REWARD_AP_BONUS_TRIGGERS = ["guide_read", "battle_complete", "battle_score", "episode_clear", "city_clear"] as const;
-export type RewardApBonusTrigger = (typeof REWARD_AP_BONUS_TRIGGERS)[number];
 const difficultyLabel = z.object({ labelJa: text, descriptionJa: text }).strict();
 const economyLevel = difficultyLabel.extend({
   /** The share of the journey's starting budget (rounded down); the tightest level still covers the main story at its cheapest. */
   budgetPercent: z.number().int().min(1).max(1000),
-  /**
-   * AP added to each reward that gives AP, by its kind (a first read, a first clear…; a kind left out adds none; a scene's
-   * `ap` tag is never changed); never less than as authored (the AP checks read the numbers as written).
-   */
-  rewardApBonus: z.object(Object.fromEntries(REWARD_AP_BONUS_TRIGGERS.map((trigger) => [trigger, z.number().int().min(0).max(10).optional()])) as
-    Record<RewardApBonusTrigger, z.ZodOptional<z.ZodNumber>>).strict(),
 }).strict();
 export const balanceSchema = z
   .object({
@@ -212,7 +199,7 @@ export const balanceSchema = z
     maxNameLength: z.number().int().min(1).max(100),
     /**
      * The difficulty (2026-11-19 user decision; src/domain/difficulty.ts): the English of the quizzes (a question's text at
-     * each level, battleQuestionSchema `levels`) and how tight money and AP are, chosen apart when a journey starts.
+     * each level, battleQuestionSchema `levels`) and how tight money is, chosen apart when a journey starts.
      */
     difficulty: z.object({
       english: z.object({ japanese: difficultyLabel, A2: difficultyLabel, B1: difficultyLabel, B2: difficultyLabel }).strict(),
@@ -317,7 +304,7 @@ export const progressionSchema = z
           .strict(),
       )
       .length(4),
-    /** The confession's thresholds; a journey may set its own at a level of money and AP (manifest `economyLevels`). */
+    /** The confession's thresholds; a journey may set its own at a level of money (manifest `economyLevels`). */
     confession: confessionThresholdsSchema,
     // May be empty: a date without a matching callback uses fallbackMemoryCallbackJa.
     memoryCallbacks: z.array(z.object({ memoryId: id, textJa: text }).strict()),

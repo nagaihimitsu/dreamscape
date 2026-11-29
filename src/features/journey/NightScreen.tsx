@@ -44,7 +44,7 @@ export function NightScreen({ game, buttons, sns = null, reduceMotion, onAction,
   reduceMotion: boolean;
   /** The SNS's card: 旅の記録's 「SNS」 at the post. */
   onOpenSns?: (postId: string) => void;
-  /** A button other than the tours' (whose sheet and dialog open here): the epilogue, the departure, the AP, the rest. */
+  /** A button other than the tours' (whose sheet and dialog open here): the epilogue, the departure, the rest. */
   onAction: (kind: Exclude<NightButton["kind"], "book_tour" | "cancel_tour">) => void;
   onBookTour: (tourId: string, offerId: string) => boolean;
   onCancelTour: () => boolean;

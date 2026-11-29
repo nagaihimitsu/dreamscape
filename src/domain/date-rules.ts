@@ -37,7 +37,7 @@ export function hintedLockedDates(state: GameState): { dateId: string; hintJa: s
     ? [{ dateId: date.id, hintJa: date.hintJa }] : []);
 }
 
-/** Progress and relationship requirements only; AP and opening hours do not hide a destination. */
+/** Progress and relationship requirements only; opening hours do not hide a destination. */
 export function isDateUnlockedForTravel(state: GameState, dateId: string): boolean {
   const date = dates.find((item) => item.id === dateId);
   return !!date && dateBelongsToCity(state, date) && meetsDateConditions(state, date);
@@ -118,8 +118,8 @@ export function decidingOutcome(state: GameState, date: Pick<DateDefinition, "ki
 }
 
 /**
- * An ordinary date of the current city can be started now (the leaf normalDateAvailable): its availability below, AP
- * included. Until 2026-11-15 a relationship repair (`recovery`) showed only when this was false, the relationship needed
+ * An ordinary date of the current city can be started now (the leaf normalDateAvailable): its availability below.
+ * Until 2026-11-15 a relationship repair (`recovery`) showed only when this was false, the relationship needed
  * repair and a date had been completed; now its writer writes that in its `when` (Milan's milano_recovery_01). A normal
  * date's own conditions never read this (content:build stops it), so it does not read itself.
  */
@@ -192,8 +192,6 @@ export function getDateAvailability(
     return { available: false, reason: "今は別のひとときを選べます。" };
   if (!meetsDateConditions(state, date))
     return { available: false, reason: "もう少し、一緒の時間を過ごしてから。" };
-  if (state.ap < date.apCost)
-    return { available: false, reason: "APが足りません。" };
   return { available: true, reason: "" };
 }
 

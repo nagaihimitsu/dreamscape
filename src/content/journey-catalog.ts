@@ -18,7 +18,7 @@ export const confessionThresholdsSchema = z.object({
 }).strict();
 export type ConfessionThresholds = z.infer<typeof confessionThresholdsSchema>;
 /**
- * A journey's own setting at one level of money and AP (2026-11-19 user decision): the confession's thresholds there
+ * A journey's own setting at one level of money (2026-11-19 user decision): the confession's thresholds there
  * (none: romance/progression.json's) and the level's words at its title (none: romance/balance.json's).
  */
 const economyLevelSetting = z.object({ descriptionJa: text.optional(), confession: confessionThresholdsSchema.optional() }).strict();
@@ -40,7 +40,6 @@ export const journeyCatalogSchema = z.object({
     startWeekday: z.number().int().min(0).max(6).optional(),
     // Optional for existing journeys that already have an initial state.
     initialState: z.object({
-      ap: z.number().int().nonnegative(),
       affection: z.number().int(), trust: z.number().int(), spark: z.number().int(),
       romanceStage: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]),
       // A new journey starts with empty date/ending history. Other statuses
@@ -49,12 +48,11 @@ export const journeyCatalogSchema = z.object({
     }).strict().optional(),
     // Editorial game targets, not completed events or real-world prices.
     cityPlan: z.object({
-      cityClearAp: z.number().int().positive(),
       lodgingCost: z.number().int().nonnegative(),
       mainTourismCount: z.number().int().nonnegative(),
       dateCount: z.number().int().nonnegative(),
     }).strict().optional(),
-    // The levels of money and AP as this journey sets them (the level names are ECONOMY_LEVELS in schemas.ts).
+    // The levels of money as this journey sets them (the level names are ECONOMY_LEVELS in schemas.ts).
     economyLevels: z.object({ relaxed: economyLevelSetting.optional(), standard: economyLevelSetting.optional(),
       tight: economyLevelSetting.optional() }).strict().optional(),
     /** Whether completing the epilogue advances to the next released city. */

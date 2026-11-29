@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { dates } from "../../../src/content";
 import { miniGameOutcomeIds } from "../../../src/minigames/tag";
 import { chooseMiniGameOutcome, listPlayerActions } from "../../../src/domain/player-action";
-import { cityStart, finishEpisode, startDateScene, withAp } from "../../../src/dev/scenario-builders";
+import { cityStart, finishEpisode, startDateScene } from "../../../src/dev/scenario-builders";
 import { advanceDate, chooseDate, finishDate, validateGameState, type GameState } from "../../../src/domain/game";
 import { loadGame, parseGameState, saveGame, type StorageLike } from "../../../src/persistence";
 
@@ -16,8 +15,7 @@ const DATE_ID = "gt_agra_date_mehtab_bagh";
 
 /** Play the date: the first choice by index, then each mini-game by the given outcomes in turn (as the screen takes them). */
 function play(outcomes: string[]): { state: GameState; games: string[][]; lines: string[]; autos: string[] } {
-  const apCost = dates.find((date) => date.id === DATE_ID)!.apCost;
-  let state = startDateScene(withAp(finishEpisode(cityStart("agra"), "gt_agra_main_taj_mahal"), apCost), DATE_ID, 4500);
+  let state = startDateScene(finishEpisode(cityStart("agra"), "gt_agra_main_taj_mahal"), DATE_ID, 4500);
   const games: string[][] = [];
   const autos: string[] = [];
   const lines: string[] = [];
@@ -64,8 +62,7 @@ describe("the Mehtab Bagh date's cricket mini-game", () => {
   });
 
   it("saves the mini-game's tag with its frame, and loads no frame whose tag the tag reader no longer reads (docs/13 4.6)", () => {
-    const apCost = dates.find((date) => date.id === DATE_ID)!.apCost;
-    let state = startDateScene(withAp(finishEpisode(cityStart("agra"), "gt_agra_main_taj_mahal"), apCost), DATE_ID, 4500);
+      let state = startDateScene(finishEpisode(cityStart("agra"), "gt_agra_main_taj_mahal"), DATE_ID, 4500);
     while (!state.activeDate!.frame.minigame || !state.activeDate!.frame.choices.length)
       state = state.activeDate!.frame.choices.length ? chooseDate(state, state.activeDate!.frame.choices[0].index, state.revision) : advanceDate(state, state.revision);
     expect(parseGameState(JSON.stringify(state))).toEqual(state);
@@ -77,8 +74,7 @@ describe("the Mehtab Bagh date's cricket mini-game", () => {
 
   it("keeps one mesh resolution per play in the saved date: the replay draws no second ticket", () => {
     // Stop just before the date ends to read the resolved choices.
-    const apCost = dates.find((date) => date.id === DATE_ID)!.apCost;
-    let state = startDateScene(withAp(finishEpisode(cityStart("agra"), "gt_agra_main_taj_mahal"), apCost), DATE_ID, 4500);
+      let state = startDateScene(finishEpisode(cityStart("agra"), "gt_agra_main_taj_mahal"), DATE_ID, 4500);
     const outcomes = ["no_swing", "edge"];
     while (state.activeDate && !state.activeDate.frame.ended) {
       const frame = state.activeDate.frame;

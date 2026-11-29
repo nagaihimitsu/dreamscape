@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { dates } from "../../../src/content";
-import { clearCity, departFromClearedCity, finishEpisode, newJourney, withAp, withRelationship } from "../../../src/dev/scenario-builders";
+import { clearCity, departFromClearedCity, finishEpisode, newJourney, withRelationship } from "../../../src/dev/scenario-builders";
 import { evaluateProgression } from "../../../src/domain/date-rules";
 import { advanceDate, chooseDate, dateChoiceDisplay, finishDate, startDate, validateGameState, type GameState } from "../../../src/domain/game";
 
@@ -13,8 +13,7 @@ import { advanceDate, chooseDate, dateChoiceDisplay, finishDate, startDate, vali
 
 /** Plays a date to its end, choosing the first open option of `prefer`, else the first open one; returns every line shown. */
 function playDate(initial: GameState, dateId: string, prefer: readonly string[] = []): { state: GameState; lines: string[] } {
-  const apCost = dates.find((date) => date.id === dateId)!.apCost;
-  let state = startDate(apCost ? withAp(initial, apCost) : initial, dateId, () => 4500);
+  let state = startDate(initial, dateId, () => 4500);
   expect(state.activeDate?.dateId).toBe(dateId);
   const lines: string[] = [];
   for (let step = 0; state.activeDate; step++) {

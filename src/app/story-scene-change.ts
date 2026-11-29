@@ -5,7 +5,7 @@
  * opens a date or a guide, 「進む」 a battle's talk, 「相手の反応を見る」 the enemy's
  * reaction, 「エピローグへ進む」 the epilogue. The second tap of a quick double tap
  * on the line, the picture or the button that did it would press whatever is
- * there now: a control of the next screen (start another date and spend AP,
+ * there now: a control of the next screen (start another date,
  * start the epilogue, answer a question) or the new scene's first line, read on
  * before it is seen. So GameApp holds taps for a moment then (holdTaps,
  * src/components/tap-hold.ts; AGENTS.md 選択肢の誤タップ防止; the battle's answer

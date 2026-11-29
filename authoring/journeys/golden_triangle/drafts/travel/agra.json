@@ -2687,8 +2687,7 @@
       "placeId": "agra_taj_mahal",
       "category": "main",
       "titleJa": "タージ・マハルを巡る",
-      "activityMinutes": 150,
-      "apCost": 0
+      "activityMinutes": 150
     },
     {
       "id": "gt_agra_main_agra_fort",
@@ -2696,8 +2695,7 @@
       "placeId": "agra_agra_fort",
       "category": "main",
       "titleJa": "アーグラ城を巡る",
-      "activityMinutes": 120,
-      "apCost": 0
+      "activityMinutes": 120
     },
     {
       "id": "gt_agra_main_itimad_tomb",
@@ -2705,8 +2703,7 @@
       "placeId": "agra_itimad_tomb",
       "category": "main",
       "titleJa": "イティマード・ウッダウラ廟を巡る",
-      "activityMinutes": 70,
-      "apCost": 0
+      "activityMinutes": 70
     },
     {
       "id": "gt_agra_date_mehtab_bagh",
@@ -2714,8 +2711,7 @@
       "placeId": "agra_mehtab_bagh",
       "category": "date",
       "titleJa": "メヘターブ・バーグで過ごす",
-      "activityMinutes": 60,
-      "apCost": 2
+      "activityMinutes": 60
     },
     {
       "id": "gt_agra_main_fatehpur_sikri",
@@ -2723,8 +2719,7 @@
       "placeId": "agra_fatehpur_sikri",
       "category": "main",
       "titleJa": "ファテープル・シークリーを巡る",
-      "activityMinutes": 180,
-      "apCost": 0
+      "activityMinutes": 180
     },
     {
       "id": "gt_agra_date_akbar_tomb",
@@ -2732,8 +2727,7 @@
       "placeId": "agra_akbar_tomb",
       "category": "date",
       "titleJa": "アクバル廟で過ごす",
-      "activityMinutes": 80,
-      "apCost": 2
+      "activityMinutes": 80
     },
     {
       "id": "gt_agra_date_ram_bagh",
@@ -2741,8 +2735,7 @@
       "placeId": "agra_ram_bagh",
       "category": "date",
       "titleJa": "ラム・バーグで過ごす",
-      "activityMinutes": 60,
-      "apCost": 2
+      "activityMinutes": 60
     },
     {
       "id": "gt_agra_date_chini_rauza",
@@ -2750,8 +2743,7 @@
       "placeId": "agra_chini_rauza",
       "category": "date",
       "titleJa": "チーニー・カ・ラウザで過ごす",
-      "activityMinutes": 45,
-      "apCost": 2
+      "activityMinutes": 45
     },
     {
       "id": "gt_agra_date_mariam_tomb",
@@ -2759,8 +2751,7 @@
       "placeId": "agra_mariam_tomb",
       "category": "date",
       "titleJa": "マリアム・ウッザマーニー廟で過ごす",
-      "activityMinutes": 50,
-      "apCost": 2
+      "activityMinutes": 50
     },
     {
       "id": "gt_agra_date_guru_ka_taal",
@@ -2768,8 +2759,7 @@
       "placeId": "agra_guru_ka_taal",
       "category": "date",
       "titleJa": "グル・カ・タールで過ごす",
-      "activityMinutes": 55,
-      "apCost": 2
+      "activityMinutes": 55
     }
   ]
 }

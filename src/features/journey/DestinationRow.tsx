@@ -21,18 +21,17 @@ function ignoreRepeat(event: KeyboardEvent) {
   if (event.repeat && (event.key === "Enter" || event.key === " ")) event.preventDefault();
 }
 
-/** Today's row line: the route (or the fastest mode), time, fare, direction, AP and admission. */
+/** Today's row line: the route (or the fastest mode), time, fare, direction and admission. */
 export function formatDestinationMeta(game: GameState, current: TravelPlace, place: TravelDestinationPlace): string {
   const event = place.events[0];
   const cityId = game.currentCityId;
   const direction = getDirection(current, event.place);
-  const apCost = getTravelEventDefinition(game, event.id)?.apCost ?? event.apCost;
   // The line describes the routes the party can ride now (a rental mode once rented).
   const routes = event.describedRoutes;
   const onlyRoute = routes.length === 1 ? routes[0] : undefined;
   const fastestRoute = event.walkMinutes === null ? [...routes].sort(compareRouteTime)[0] : undefined;
   const shownRoute = onlyRoute ?? fastestRoute ?? routes.find((route) => route.mode === "walk");
-  return `${onlyRoute ? `${transportLabel(cityId, onlyRoute.mode)}約${onlyRoute.minutes}分 · ${formatMoneyForCity(cityId, onlyRoute.cost)}` : fastestRoute ? `${transportLabel(cityId, fastestRoute.mode)}約${fastestRoute.minutes}分` : `徒歩約${event.walkMinutes}分`}${shownRoute?.transferNote ? `（${shownRoute.transferNote}）` : ""}${shownRoute?.estimation === "game_model" ? "（ゲーム内の推定）" : ""}${event.walkMinutes === null ? " · 徒歩の所要時間不明" : ""}（${direction}）${place.events.length === 1 && apCost ? ` · ${apCost} AP` : ""}${place.events.length === 1 && event.admissionCost ? ` · 入場料 ${formatMoneyForCity(cityId, event.admissionCost)}（2人分・ゲーム設定）` : ""}`;
+  return `${onlyRoute ? `${transportLabel(cityId, onlyRoute.mode)}約${onlyRoute.minutes}分 · ${formatMoneyForCity(cityId, onlyRoute.cost)}` : fastestRoute ? `${transportLabel(cityId, fastestRoute.mode)}約${fastestRoute.minutes}分` : `徒歩約${event.walkMinutes}分`}${shownRoute?.transferNote ? `（${shownRoute.transferNote}）` : ""}${shownRoute?.estimation === "game_model" ? "（ゲーム内の推定）" : ""}${event.walkMinutes === null ? " · 徒歩の所要時間不明" : ""}（${direction}）${place.events.length === 1 && event.admissionCost ? ` · 入場料 ${formatMoneyForCity(cityId, event.admissionCost)}（2人分・ゲーム設定）` : ""}`;
 }
 
 /** A route's time and fare: 「12分 · €0（ゲーム内の推定）」. */
@@ -147,7 +146,7 @@ function TravelEventChoice({ game, placeId, choice, isCurrent, api, scope }: {
       aria-expanded={modes ? open : undefined} onKeyDown={ignoreRepeat}
       onClick={(click) => api.pressEvent(placeId, event.id, pressKindOf(click), scope)}>
       <span className="travel-event-title">{event.category === "main" ? "◇ 観光" : "♡ デート"} · {withNames(event.titleJa, game)}</span>
-      <small>{definition.apCost ? `${definition.apCost} AP` : "AP不要"} · {definition.activityMinutes}分{definition.admissionCost ? ` · 入場料 ${formatMoneyForCity(game.currentCityId, definition.admissionCost)}（2人分・ゲーム設定）` : ""}</small>
+      <small>{definition.activityMinutes}分{definition.admissionCost ? ` · 入場料 ${formatMoneyForCity(game.currentCityId, definition.admissionCost)}（2人分・ゲーム設定）` : ""}</small>
       <span className="travel-event-go">{modes ? "選ぶ" : isCurrent ? "始める" : "行く"}<Icon name={modes ? "chevron-down" : "chevron-right"} /></span>
     </button>
     {description && <p>{withNames(description, game)}</p>}
@@ -192,7 +191,7 @@ export function SleepChoice({ game, sleep, api, scope = "page", hintId }: {
   const cityId = game.currentCityId;
   return <div className="travel-sleep-choices" data-testid="travel-sleep-choices">
     <div className="travel-choices-head">
-      <p id={hintId}>滞在先へ戻り、翌日9:00に出発します。{game.tour?.status === "booked" && "明日の朝、予約したツアーが始まります。"}宿泊費は{formatMoneyForCity(cityId, travelSettings.lodgingCost)}、APは使いません。予算の不足分は補助されます。{getJourneyForCity(cityId)?.farePartySize === 2 && "移動料金は2人分です。"}{sleep.onlyWay ? (scope === "page" ? "もう一度『休む』を押すと休みます。" : "") : "帰り方を選んでください。"}</p>
+      <p id={hintId}>滞在先へ戻り、翌日9:00に出発します。{game.tour?.status === "booked" && "明日の朝、予約したツアーが始まります。"}宿泊費は{formatMoneyForCity(cityId, travelSettings.lodgingCost)}です。予算の不足分は補助されます。{getJourneyForCity(cityId)?.farePartySize === 2 && "移動料金は2人分です。"}{sleep.onlyWay ? (scope === "page" ? "もう一度『休む』を押すと休みます。" : "") : "帰り方を選んでください。"}</p>
       <ClearButton api={api} />
     </div>
     <div className="travel-routes">{sleep.options.map(({ route, plan }) => {

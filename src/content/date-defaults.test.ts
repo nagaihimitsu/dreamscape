@@ -15,7 +15,6 @@ describe("ordinary date defaults", () => {
     expect(date).toMatchObject({
       ...minimal,
       kind: "normal",
-      apCost: 2,
       minRomanceStage: 1,
       minAffection: 0,
       choiceCount: 2,
@@ -33,14 +32,12 @@ describe("ordinary date defaults", () => {
   it("keeps an explicitly configured existing date's conditions", () => {
     const date = dateSchema.parse({
       ...minimal,
-      apCost: 3,
       minRomanceStage: 2,
       when: { episodeCompleted: "milano_galleria_episode" },
       until: { any: [{ episodeCompleted: "milano_last_supper_episode" }, { cityCompleted: "milano" }] },
       destinationId: "milano_brera",
       allowAfterEnding: false,
     });
-    expect(date.apCost).toBe(3);
     expect(date.minRomanceStage).toBe(2);
     expect(date.when).toEqual({ episodeCompleted: "milano_galleria_episode" });
     expect(date.until).toEqual({ any: [{ episodeCompleted: "milano_last_supper_episode" }, { cityCompleted: "milano" }] });

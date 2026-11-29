@@ -76,7 +76,7 @@ describe("ways home: rule a", () => {
           if (minimumHomeFare(routes, place.id, hotelPlaceId, minute) !== cheapestOnTimeFare(without, minute))
             mismatches.push(`${cityId} ${place.id} ${minute}: reserve`);
           for (const travelBudget of budgets) {
-            const snapshot: TravelSnapshot = { currentPlaceId: place.id, hotelPlaceId, day: 1, minute, ap: 0, travelBudget };
+            const snapshot: TravelSnapshot = { currentPlaceId: place.id, hotelPlaceId, day: 1, minute, travelBudget };
             if (canReturnByDayEnd(snapshot, withRule) !== canReturnByDayEnd(snapshot, without))
               mismatches.push(`${cityId} ${place.id} ${minute} ${travelBudget}: on-time return`);
             if (JSON.stringify(bestOvernight(snapshot, withRule, lodgingCost)) !== JSON.stringify(bestOvernight(snapshot, without, lodgingCost)))

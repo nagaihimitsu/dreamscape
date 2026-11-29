@@ -95,7 +95,7 @@ export const CATALOG_RULES = [
   { kind: "presentation/own-artwork.json", fields: { schemaVersion: same, artworks: concat } },
   // The sound effects of each layer's public/assets/se/ and where they come from (2026-11-12; scripts/sound-files.ts).
   { kind: "presentation/sounds.json", fields: { schemaVersion: same, sources: concat, sounds: concat } },
-  { kind: "progression/journey.json", fields: { schemaVersion: same, episodes: concat, storyBattles: concat, rewards: concat } },
+  { kind: "progression/journey.json", fields: { schemaVersion: same, episodes: concat, storyBattles: concat } },
   // The story state an author declares (flags, people, named conditions; the unified event design, stage 3a).
   { kind: "progression/story.json", fields: { schemaVersion: same, flags: concat, people: concat, conditions: record, heroineSns: record } },
   { kind: "romance/balance.json", file: "core" },

@@ -101,11 +101,11 @@ describe("independent journey saves", () => {
     const loaded = loadJourneyDraft(india);
     expect(loaded.status).toBe("loaded");
     if (loaded.status !== "loaded") throw new Error("Expected India draft");
-    expect(loaded.draft).toMatchObject({ currentCityId: "delhi", travelBudget: null, ap: 0, affection: 0,
-      trust: 0, spark: 0, confessionStatus: "none", memories: [], claimedRewardIds: [],
+    expect(loaded.draft).toMatchObject({ currentCityId: "delhi", travelBudget: null, affection: 0,
+      trust: 0, spark: 0, confessionStatus: "none", memories: [],
       travel: { day: 1, minute: 540, hotelPlaceId: null, currentPlaceId: null } });
     expect(journeyDraftStartParameters(loaded.draft)).toMatchObject({ journeyId: "golden_triangle", cityId: "delhi", playerName: "旅人", heroineName: "小春",
-      initialState: { ap: 0, affection: 0, trust: 0, spark: 0 } });
+      initialState: { affection: 0, trust: 0, spark: 0 } });
     expect(promoteJourneyDraft(india, loaded.raw).ok).toBe(false);
     expect(india.getItem(SAVE_KEY)).toBe(loaded.raw);
     expect(() => createGame("旅人", "小春", { journeyId: "golden_triangle" })).toThrow("Journey is not ready: golden_triangle");
@@ -234,7 +234,7 @@ describe("independent journey saves", () => {
       fixture.travel.cityId = "delhi";
       cityContents.delhi = fixture;
       journey.status = "available";
-      journey.initialState = { ...previousInitial!, ap: 5 };
+      journey.initialState = { ...previousInitial!, affection: 5 };
       expect(promoteJourneyDraft(india, "stale").ok).toBe(false);
       expect(india.getItem(SAVE_KEY)).toBe(draft.raw);
       expect(promoteJourneyDraft(india, draft.raw)).toEqual({ ok: true });
@@ -242,7 +242,7 @@ describe("independent journey saves", () => {
       expect(result.status).toBe("loaded");
       if (result.status !== "loaded") throw new Error("Expected a game");
       expect(result.state).toMatchObject({ currentCityId: "delhi", playerName: "旅人", heroineName: "小春",
-        travelBudget: journey.initialBudget, ap: 0, memories: [], claimedRewardIds: [], completedCityIds: [] });
+        travelBudget: journey.initialBudget, affection: 0, memories: [], completedCityIds: [] });
       expect(result.state.travel.calendar).toEqual({ journeyDay: 1, cityStartJourneyDay: 1, startWeekday: 0 });
       expect(promoteJourneyDraft(india, draft.raw).ok).toBe(false);
     } finally {

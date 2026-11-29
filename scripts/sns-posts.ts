@@ -24,7 +24,7 @@ export const POST_HEAD_TAGS = ["post", "images", "where", "when", "until", "like
 export const COMMENT_HEAD_TAGS = ["when", "until", "one_of", "timing"] as const;
 export const SNS_LINE_TAGS = ["speaker", "translation"] as const;
 /** The effect tags of the scenes: a comment changes nothing in the game (authoring/SNS_PLAN.md 「作らないもの」). */
-const EFFECT_TAGS = ["give", "use", "rel", "profile", "memory", "set", "clue", "outfit", "item", "money", "ap", "then", "requires", "on_done"];
+const EFFECT_TAGS = ["give", "use", "rel", "profile", "memory", "set", "clue", "outfit", "item", "money", "then", "requires", "on_done"];
 
 /** How many comments on one post, and how many later ones, make the build warn (2026-11-26: reading should not tire). */
 export const SNS_COMMENT_WARNING = 4;
@@ -137,7 +137,7 @@ function checkLine(line: RawLine, context: PostsContext, defaultSpeaker?: string
   let translationJa: string | undefined;
   for (const tag of line.tags) {
     if (EFFECT_TAGS.includes(tag.key))
-      throw new Error(`${at}：投稿とコメントには効果の札 # ${tag.key}: を書けません。SNS は品物・お金・AP・関係値・フラグを変えません（no effect tag in a post）。`);
+      throw new Error(`${at}：投稿とコメントには効果の札 # ${tag.key}: を書けません。SNS は品物・お金・関係値・フラグを変えません（no effect tag in a post）。`);
     if (!(SNS_LINE_TAGS as readonly string[]).includes(tag.key))
       throw new Error(`${at}：投稿とコメントの行に書けない札です：# ${tag.key}（書ける札は # speaker: と # translation:。Unknown post tag: ${tag.key}）。`);
     if (!tag.value) throw new Error(`${at}：# ${tag.key}: の値がありません（Empty tag: ${tag.key}）。`);
@@ -312,7 +312,7 @@ export function postWarnings(posts: readonly (SnsPost & { file: string })[]): Co
       ...post.likes.filter((like) => !mayHoldAtNight(like.when)).map((like) => `${post.id} の # likes: ${like.personId}`),
     ].map((what) => ({ kind: "sns-night" as const,
       message: `SNS の${what}（${post.file}）の条件は、夜には成り立ちません。SNS は夜にだけ届くので、これは届きません（time day など。` +
-        `お金・AP・品物の条件は、夜の値で調べます）（condition never holds at night）` })),
+        `お金・品物の条件は、夜の値で調べます）（condition never holds at night）` })),
     ...(post.comments.length >= SNS_COMMENT_WARNING ? [{ kind: "sns-reading" as const,
       message: `SNS の投稿 ${post.id}（${post.file}）にコメントが${post.comments.length}件あります。読み疲れないよう、1つの投稿に2件くらいまでにします` +
         `（${post.comments.length} comments on one post）` }] : []),

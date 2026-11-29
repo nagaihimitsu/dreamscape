@@ -1,26 +1,14 @@
-import { getAllRewardRules, type JourneyConfig, type RewardRule } from "../src/content/journey-schemas";
-import type {
-  BattleDefinition,
-  QuizDefinition,
-} from "../src/content/schemas";
+import type { JourneyConfig } from "../src/content/journey-schemas";
+import type { BattleDefinition } from "../src/content/schemas";
 import type { LandmarkDefinition } from "../src/content/tourism-schemas";
 import { unique } from "./content-validation-utils";
 
-function validateRewardAmount(rule: RewardRule, quiz: QuizDefinition | undefined) {
-  if (rule.minScore !== null && (!quiz || rule.minScore > quiz.questions.length))
-    throw new Error(`Unreachable score reward: ${rule.id}`);
-}
-
-/** Validate independent stops and prerequisites while keeping rewards distinct. */
+/** Validate the city's stops and their prerequisites. */
 export function validateJourney(
   journey: JourneyConfig,
-  city: {
-    id: string;
-    firstClearReward: { rewardSourceId: string; ap: number };
-  },
+  city: { id: string },
   landmarks: LandmarkDefinition[],
   battles: BattleDefinition[],
-  quizzes: Record<string, QuizDefinition>,
 ): void {
   unique(
     journey.episodes.map((episode) => episode.id),
@@ -31,17 +19,6 @@ export function validateJourney(
     "episode battle",
   );
   unique(journey.storyBattles.map((encounter) => encounter.battleId), "story battle");
-  unique(
-    journey.rewards.map((rule) => rule.id),
-    "journey reward ID",
-  );
-  unique(
-    [
-      ...journey.rewards.map((rule) => rule.id),
-      ...journey.storyBattles.flatMap((battle) => battle.completionReward ? [battle.completionReward.id] : []),
-    ],
-    "journey reward ID",
-  );
   // The city's first episode is where a new arrival begins.
   if (journey.episodes[0].requiredEpisodeIds.length)
     throw new Error("Entry episode must begin the route without prerequisites");
@@ -64,16 +41,6 @@ export function validateJourney(
     if (!battle?.reasoning || journey.episodes.some((episode) => episode.battleId === encounter.battleId) ||
       !landmarks.some((landmark) => landmark.id === battle.landmarkId && landmark.cityId === city.id))
       throw new Error(`Invalid story battle: ${encounter.battleId}`);
-    const rules = getAllRewardRules(journey).filter((rule) => rule.battleId === encounter.battleId);
-    unique(rules.map((rule) => rule.trigger), "story battle reward trigger");
-    const landmark = landmarks.find((item) => item.id === battle.landmarkId);
-    for (const rule of rules) {
-      if (rule.trigger === "city_clear")
-        throw new Error(`Reward trigger does not fit the story battle: ${encounter.battleId}`);
-      if (rule.trigger === "guide_read" && !landmark?.guideStoryId)
-        throw new Error(`Guide reward at a landmark without a guide: ${rule.id} (${battle.landmarkId} has no guideStoryId, so it can never be earned)`);
-      validateRewardAmount(rule, quizzes[battle.quizId]);
-    }
   }
   for (const [index, episode] of journey.episodes.entries()) {
     unique(episode.requiredEpisodeIds, "episode prerequisite");
@@ -123,51 +90,5 @@ export function validateJourney(
       )
         throw new Error(`Episode tourism/battle mismatch: ${episode.id}`);
     }
-    const rules = journey.rewards.filter(
-      (rule) => rule.episodeId === episode.id,
-    );
-    // A landmark without a guide has no guide AP (decision 26): a guide reward there could never be earned.
-    const guided = episode.kind !== "city_finale" && !!landmark?.guideStoryId;
-    if (episode.kind !== "city_finale" && !guided && rules.some((rule) => rule.trigger === "guide_read"))
-      throw new Error(`Guide reward at a landmark without a guide: ${episode.id} (${episode.landmarkId} has no guideStoryId, ` +
-        `so its guide_read reward can never be earned; remove it)`);
-    const triggers =
-      episode.kind === "city_finale"
-        ? ["battle_complete", "battle_score", "city_clear"]
-        : [...(guided ? ["guide_read"] : []), "battle_complete", "battle_score", "episode_clear"];
-    if (rules.some((rule) => !triggers.includes(rule.trigger)))
-      throw new Error(`Reward trigger does not fit the episode: ${episode.id}`);
-    for (const trigger of triggers) {
-      const count = rules.filter((rule) => rule.trigger === trigger).length;
-      // A city whose first-clear AP is 0 may leave the episode-clear reward
-      // unspecified; a positive first-clear AP needs exactly one per episode.
-      const optionalEpisodeReward = trigger === "episode_clear" && city.firstClearReward.ap === 0;
-      if (optionalEpisodeReward ? count > 1 : count !== 1) {
-        throw new Error(`Episode needs one ${trigger} reward: ${episode.id}`);
-      }
-    }
-    const quiz = battle ? quizzes[battle.quizId] : undefined;
-    for (const rule of rules) validateRewardAmount(rule, quiz);
-  }
-  for (const rule of journey.rewards) {
-    if (rule.episodeId !== undefined && !journey.episodes.some((episode) => episode.id === rule.episodeId)) {
-      throw new Error(`Unknown reward episode: ${rule.id}`);
-    }
-    if (rule.battleId !== undefined && !journey.storyBattles.some((battle) => battle.battleId === rule.battleId))
-      throw new Error(`Unknown reward story battle: ${rule.id}`);
-    if (
-      rule.id === city.firstClearReward.rewardSourceId &&
-      (rule.episodeId === undefined || rule.trigger !== "episode_clear" || rule.ap !== city.firstClearReward.ap)
-    ) {
-      throw new Error(
-        "First-clear reward must keep its ID, trigger and amount",
-      );
-    }
-  }
-  // A positive first-clear AP is granted by exactly one episode-clear rule with
-  // the city's reward ID. It is not the city-clear reward.
-  const firstClearRules = journey.rewards.filter((rule) => rule.id === city.firstClearReward.rewardSourceId);
-  if (city.firstClearReward.ap === 0 ? firstClearRules.length !== 0 : firstClearRules.length !== 1) {
-    throw new Error("Missing first-clear reward rule");
   }
 }

@@ -6498,7 +6498,6 @@
       "titleJa": "アルク城",
       "contentStatus": "pending_content",
       "activityMinutes": 45,
-      "apCost": 0,
       "admissionCost": 120000,
       "startWindows": [
         {
@@ -6521,7 +6520,6 @@
       "titleJa": "ポイ・カリヤン",
       "contentStatus": "pending_content",
       "activityMinutes": 45,
-      "apCost": 0,
       "admissionCost": 50000,
       "startWindows": [
         {
@@ -6544,7 +6542,6 @@
       "titleJa": "サーマーン朝廟",
       "contentStatus": "pending_content",
       "activityMinutes": 40,
-      "apCost": 0,
       "admissionCost": 50000,
       "startWindows": [
         {
@@ -6567,7 +6564,6 @@
       "titleJa": "リャビ・ハウズ",
       "contentStatus": "pending_content",
       "activityMinutes": 30,
-      "apCost": 0,
       "admissionCost": 0,
       "startWindows": [
         {
@@ -6590,7 +6586,6 @@
       "titleJa": "チョル・ミノル外観",
       "contentStatus": "pending_content",
       "activityMinutes": 35,
-      "apCost": 2,
       "admissionCost": 0,
       "startWindows": [
         {
@@ -6613,7 +6608,6 @@
       "titleJa": "ボロ・ハウズ外観",
       "contentStatus": "pending_content",
       "activityMinutes": 30,
-      "apCost": 2,
       "admissionCost": 0,
       "startWindows": [
         {
@@ -6636,7 +6630,6 @@
       "titleJa": "トキ・ザルガロン",
       "contentStatus": "pending_content",
       "activityMinutes": 35,
-      "apCost": 2,
       "admissionCost": 0,
       "startWindows": [
         {
@@ -6659,7 +6652,6 @@
       "titleJa": "アブドゥルアジズ・ハン・マドラサ",
       "contentStatus": "pending_content",
       "activityMinutes": 40,
-      "apCost": 2,
       "admissionCost": 40000,
       "startWindows": [
         {
@@ -6682,7 +6674,6 @@
       "titleJa": "ウルグ・ベク・マドラサ",
       "contentStatus": "pending_content",
       "activityMinutes": 40,
-      "apCost": 2,
       "admissionCost": 40000,
       "startWindows": [
         {
@@ -6705,7 +6696,6 @@
       "titleJa": "マゴキ・アッタリ",
       "contentStatus": "pending_content",
       "activityMinutes": 35,
-      "apCost": 2,
       "admissionCost": 40000,
       "startWindows": [
         {

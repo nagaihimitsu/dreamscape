@@ -2,7 +2,7 @@ import { describe, expect, it, onTestFinished } from "vitest";
 import { contentSourcesFromTree, readContentTree, selectJourneys } from "../../../scripts/content-sources";
 import { validateContent } from "../../../scripts/content-validation";
 import { dates, scenes } from "../../../src/content";
-import { atPlace, cityStart, clearCity, departFromClearedCity, finishEpisode, newJourney, nextMorning, withAp, withRelationship } from "../../../src/dev/scenario-builders";
+import { atPlace, cityStart, clearCity, departFromClearedCity, finishEpisode, newJourney, nextMorning, withRelationship } from "../../../src/dev/scenario-builders";
 import type { Condition } from "../../../src/content/condition-schemas";
 import { completedDateCount, meets } from "../../../src/domain/conditions";
 import { evaluateProgression } from "../../../src/domain/date-rules";
@@ -33,8 +33,7 @@ const roundtrip = (state: GameState): GameState => {
 
 /** Play a date to its end (each step saved and loaded), choosing the first open option of `prefer`, else the first open one. */
 function playDate(initial: GameState, dateId: string, prefer: readonly string[] = []): { state: GameState; lines: string[]; chosen: string[] } {
-  const apCost = dates.find((date) => date.id === dateId)!.apCost;
-  let state = startDate(apCost ? withAp(initial, apCost) : initial, dateId, () => 4500);
+  let state = startDate(initial, dateId, () => 4500);
   expect(state.activeDate?.dateId).toBe(dateId);
   const lines: string[] = [];
   const chosen: string[] = [];
@@ -107,7 +106,7 @@ describe("Golden Triangle rooftop dates (GT-3b)", () => {
         "confession", "normal", "normal", "normal", "normal", "normal", "normal", "reassurance"]);
       for (const date of own.filter((item) => item.kind === "confession" || item.kind === "reassurance")) {
         // Each city's own rooftop at night.
-        expect(date).toMatchObject({ apCost: 0, minRomanceStage: 2, choiceCount: 1, backgroundId: `gt_bg_${cityId}_hotel_rooftop_night`,
+        expect(date).toMatchObject({ minRomanceStage: 2, choiceCount: 1, backgroundId: `gt_bg_${cityId}_hotel_rooftop_night`,
           storyId: `places/gt_${cityId}_hotel_hub_dates.${date.id}` });
         expect(date.destinationId).toBeUndefined();
       }
@@ -245,7 +244,7 @@ describe("Golden Triangle rooftop dates (GT-3b)", () => {
     const jaipur = finishEpisode(cityStart("jaipur"), "gt_jaipur_main_hawa_mahal");
     const johari = playDate(jaipur, "gt_jaipur_date_johari_bazaar");
     expect(johari.state.inventory.gt_jaipur_lac_bangles).toBe("held");
-    expect(johari.state.travelBudget).toBe(withAp(jaipur, 2).travelBudget - 500);
+    expect(johari.state.travelBudget).toBe(jaipur.travelBudget - 500);
     expect(johari.state.memories).toContain("gt_jaipur_date_johari_bazaar_memory");
   }, 120_000);
 

@@ -94,19 +94,19 @@ const noop = () => undefined;
 
 /**
  * The header of every game screen (UI redesign §3.1): row 1 shows where and when
- * the couple are and what they have (display only; the budget above the AP at
- * the right end; the place name is never cut: it wraps), row 2 holds what can be
+ * the couple are and what they have (display only; the budget at the right
+ * end; the place name is never cut: it wraps), row 2 holds what can be
  * pressed, side by side at its right end (user decision 2026-11-11): 「服」 once an outfit is bought (HudOutfits,
  * 2026-11-20), the held items, the screen's own tool (free time's 「地図」, a guide's or a battle's
  * 「手がかり帳」; HudScreenTool) and ≡メニュー (the game's main menu, named 「設定」 until 2026-11-14) with
  * セーブ・ロード | 旅の記録・ノート | 画面の出典・ゲームの設定.
  * Over a story scene
- * that waits for no choice (`view` "talk", hud-view.ts) the budget and AP, the held
+ * that waits for no choice (`view` "talk", hud-view.ts) the budget, the held
  * items and the screen's tool keep their room but are not shown (journey-hud.css).
  * Its height is measured as `--hud-h` for the reserves of the scenes it lies over.
  * Its feedback (2026-11-13 user decision; display only, for changes in play): the held items' キラリ, their
  * 「NEW」 and their float as one is given away, 「…を手に入れました」 under it (ItemGainNotice), coins and
- * stars flying into a rising budget and AP (HudFlight), the dot of ノート and a save's ribbon on ≡メニュー, and a
+ * coins flying into a rising budget (HudFlight), the dot of ノート and a save's ribbon on ≡メニュー, and a
  * line's item card (`# item_show:`) flying into the held items as its line goes (ItemShowFlight), and an item taken out
  * (`# item_out:`) going back into them (ItemOutFlight). The session's short words (`toast`: a save, a load, a tour's end)
  * show in the same place for a moment, the clue's word (ClueRecordedNotice) and the item notices waiting behind them.
@@ -175,7 +175,6 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, scenePlaceJa,
       document.querySelector<HTMLElement>(`[${DIALOGUE_LINE_ATTRIBUTE}]`)?.focus({ preventScroll: true });
   }, [view]);
   const budgetCue = useSeenChange(game.travelBudget, shown, valueChange, replaced);
-  const apCue = useSeenChange(game.ap, shown, valueChange, replaced);
   const itemKey = items.map((item) => item.id).join("\n");
   // A line's item card flying into the bag: the bag's pop waits for it to land.
   const itemsCue = useSeenChange(itemKey, shown && !itemFlight && !itemOutFlight, itemsChange, replaced);
@@ -190,17 +189,13 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, scenePlaceJa,
   useEffect(() => {
     if (spentCue) playSe("item_give");
   }, [spentCue]);
-  // money as the budget changes in play (a payment or a receipt) and ap_gain as the AP rises (a reward, a scene's AP):
-  // the moment it changes, also while the header hides it; not on the first showing nor for a load.
+  // money as the budget changes in play (a payment or a receipt): the moment it changes, also while the header hides it;
+  // not on the first showing nor for a load.
   usePlayChange(game.travelBudget, replaced, playMoney);
-  usePlayChange(game.ap, replaced, playApGain);
-  // Coins into the budget and stars into the AP as they rise (HudFlight), then the value's pop.
+  // Coins into the budget as it rises (HudFlight), then the value's pop.
   const budgetRef = useRef<HTMLSpanElement>(null);
-  const apRef = useRef<HTMLSpanElement>(null);
-  const coins = budgetCue?.change.direction === "up" ? flightTokens("coin", budgetCue.change.from, budgetCue.change.to) : 0;
-  const stars = apCue?.change.direction === "up" ? flightTokens("star", apCue.change.from, apCue.change.to) : 0;
+  const coins = budgetCue?.change.direction === "up" ? flightTokens(budgetCue.change.from, budgetCue.change.to) : 0;
   const coinsFlying = useCuePlaying(coins ? budgetCue?.count : undefined, FLIGHT_TOTAL_MS);
-  const starsFlying = useCuePlaying(stars ? apCue?.count : undefined, FLIGHT_TOTAL_MS);
   const spentIcon = spentCue ? itemDefinition(spentCue.change[0])?.iconPath : undefined;
   const newItemIds = items.filter((item) => seenItemIds && !seenItemIds.has(item.id)).map((item) => item.id);
   // In a tour's car (its leg's narration begun, the move not yet) the leg's label, not the place left behind; while the
@@ -223,8 +218,6 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, scenePlaceJa,
           {/* A new key per change the player sees plays its cue once (journey-hud.css). */}
           <span key={`budget-${budgetCue?.count ?? 0}`} ref={budgetRef} className="travel-budget" data-cue={budgetCue?.change.direction} data-fly={coins ? "" : undefined}
             data-length={moneyLength(money)} aria-label={`旅の予算 ${game.travelBudget}${currencyForCity(game.currentCityId).unitJa}`}>{money}</span>
-          <span key={`ap-${apCue?.count ?? 0}`} ref={apRef} className="ap" data-cue={apCue?.change.direction} data-fly={stars ? "" : undefined}
-            aria-label={`残り${game.ap}AP`}>{game.ap}<small> AP</small></span>
         </p>
       </div>
       <div className="hud-actions">
@@ -247,8 +240,7 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, scenePlaceJa,
       <div className="hud-toast-region" role="status" data-testid="session-toast">
         {toast && <p key={toast.key} className="item-gain-notice hud-toast">{toast.text}</p>}
       </div>
-      {coinsFlying && <HudFlight key={`coins-${budgetCue?.count}`} kind="coin" count={coins} to={budgetRef} />}
-      {starsFlying && <HudFlight key={`stars-${apCue?.count}`} kind="star" count={stars} to={apRef} />}
+      {coinsFlying && <HudFlight key={`coins-${budgetCue?.count}`} count={coins} to={budgetRef} />}
       {itemFlight && <ItemShowFlight key={itemFlight.key} itemId={itemFlight.itemId} toBag={itemFlight.held && shown} />}
       {photoFlight && <PhotoShowFlight key={`photo-${photoFlight.key}`} flight={photoFlight} toMenu={view !== "quiet"} />}
       {itemOutFlight && <ItemOutFlight key={`out-${itemOutFlight.key}`} itemId={itemOutFlight.itemId} toBag={itemOutFlight.held && shown} />}
@@ -260,10 +252,9 @@ type Cue<C> = { change: C; count: number };
 
 /**
  * The changes of one of the header's values that the player has seen, for its cue (display only;
- * the header always shows the value itself). The budget, the AP and the held items wait for a
- * choice over a story scene (`shown` false, hud-view.ts), so a change made while they are hidden
- * counts when they show again: an AP reward read on a battle's result shows as the AP rising once
- * free time shows it. Null until the first change; nothing on the first showing. `replaced`
+ * the header always shows the value itself). The budget and the held items wait for a choice over
+ * a story scene (`shown` false, hud-view.ts), so a change made while they are hidden counts when
+ * they show again. Null until the first change; nothing on the first showing. `replaced`
  * (JourneyHud's): when it changes, the value then is taken as seen, with no cue.
  */
 function useSeenChange<T, C>(value: T, shown: boolean, change: (seen: T, now: T) => C | null, replaced: number): Cue<C> | null {
@@ -281,7 +272,7 @@ function useSeenChange<T, C>(value: T, shown: boolean, change: (seen: T, now: T)
   }, [value, shown, change, replaced]);
   return cue;
 }
-/** A budget or AP that rose or fell, from what to what. */
+/** A budget that rose or fell, from what to what. */
 const valueChange = (seen: number, now: number): { direction: Direction; from: number; to: number } | null => {
   const direction = numberChange(seen, now);
   return direction && { direction, from: seen, to: now };
@@ -302,9 +293,6 @@ function usePlayChange(value: number, replaced: number, onChange: (before: numbe
   }, [value, replaced, onChange]);
 }
 const playMoney = () => playSe("money");
-const playApGain = (before: number, now: number) => {
-  if (now > before) playSe("ap_gain");
-};
 
 /**
  * A press on the header's text (the place, the money) keeps the focus where it

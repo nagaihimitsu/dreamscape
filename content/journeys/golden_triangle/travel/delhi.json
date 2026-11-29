@@ -8756,7 +8756,6 @@
       "category": "main",
       "titleJa": "レッド・フォートを巡る",
       "activityMinutes": 120,
-      "apCost": 0,
       "admissionCost": 1000
     },
     {
@@ -8766,7 +8765,6 @@
       "category": "main",
       "titleJa": "クトゥブ・ミナールを巡る",
       "activityMinutes": 105,
-      "apCost": 0,
       "admissionCost": 1200
     },
     {
@@ -8776,7 +8774,6 @@
       "category": "main",
       "titleJa": "フマユーン廟を巡る",
       "activityMinutes": 120,
-      "apCost": 0,
       "admissionCost": 1200
     },
     {
@@ -8786,7 +8783,6 @@
       "category": "date",
       "titleJa": "インド門で過ごす",
       "activityMinutes": 45,
-      "apCost": 4,
       "admissionCost": 0
     },
     {
@@ -8796,7 +8792,6 @@
       "category": "main",
       "titleJa": "ジャーマー・マスジドを巡る",
       "activityMinutes": 60,
-      "apCost": 0,
       "admissionCost": 800
     },
     {
@@ -8806,7 +8801,6 @@
       "category": "date",
       "titleJa": "チャンドニー・チョークで過ごす",
       "activityMinutes": 80,
-      "apCost": 4,
       "admissionCost": 0
     },
     {
@@ -8816,7 +8810,6 @@
       "category": "date",
       "titleJa": "ロディ・ガーデンで過ごす",
       "activityMinutes": 70,
-      "apCost": 6,
       "admissionCost": 0
     },
     {
@@ -8826,7 +8819,6 @@
       "category": "date",
       "titleJa": "アグラセン・キ・バオリで過ごす",
       "activityMinutes": 40,
-      "apCost": 2,
       "admissionCost": 0
     },
     {
@@ -8836,7 +8828,6 @@
       "category": "date",
       "titleJa": "ロータス寺院で過ごす",
       "activityMinutes": 70,
-      "apCost": 6,
       "admissionCost": 0
     },
     {
@@ -8846,7 +8837,6 @@
       "category": "date",
       "titleJa": "グルドワーラ・バングラ・サーヒブで過ごす",
       "activityMinutes": 60,
-      "apCost": 2,
       "admissionCost": 0
     },
     {
@@ -8856,7 +8846,6 @@
       "category": "main",
       "titleJa": "月が落ちた通り",
       "activityMinutes": 45,
-      "apCost": 0,
       "admissionCost": 1000
     }
   ],

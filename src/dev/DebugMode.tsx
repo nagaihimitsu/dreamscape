@@ -283,7 +283,7 @@ export default function DebugMode() {
         <DebugClockFields scene={settings.scene} time={settings.time} day={settings.day}
           onChange={(clock) => update({ ...settings, ...clock })} />
         <div className="debug-values">
-          {([["ap", "AP"], ["affection", relationshipAxisLabels.affection], ["trust", relationshipAxisLabels.trust], ["spark", relationshipAxisLabels.spark]] as const).map(([key, label]) => {
+          {([["affection", relationshipAxisLabels.affection], ["trust", relationshipAxisLabels.trust], ["spark", relationshipAxisLabels.spark]] as const).map(([key, label]) => {
             const [min, max] = debugValueRanges[key];
             return <label key={key}>{label}<input data-testid={`debug-${key}`} type="number" min={min} max={max} step="1" value={settings[key]}
               onChange={(event) => update({ ...settings, [key]: Math.min(max, Math.max(min, Math.trunc(Number(event.target.value)) || 0)) })} /></label>;
