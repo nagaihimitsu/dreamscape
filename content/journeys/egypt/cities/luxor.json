@@ -8,6 +8,6 @@
     "luxor_karnak",
     "luxor_valley_of_kings"
   ],
-  "productionStatus": "prototype",
+  "productionStatus": "complete",
   "arrivalStoryId": "places/eg_luxor_hotel.eg_luxor_arrival"
 }

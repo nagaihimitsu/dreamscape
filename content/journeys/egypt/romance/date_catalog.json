@@ -191,7 +191,7 @@
       "minAffection": 0,
       "storyId": "places/eg_cairo_hotel.eg_cairo_date_answer",
       "rewardOnlyOnce": true,
-      "backgroundId": "eg_bg_cairo_hotel_rooftop",
+      "backgroundId": "eg_bg_cairo_islamic_cairo",
       "repeatable": false,
       "needsDeferred": true,
       "choiceCount": 1,

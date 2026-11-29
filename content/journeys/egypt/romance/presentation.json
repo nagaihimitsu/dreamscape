@@ -3,8 +3,9 @@
   "backgrounds": {
     "eg_bg_cairo_hotel": {
       "nameJa": "カイロの宿",
-      "captionJa": "カイロ・ギザ ／ カイロの宿",
-      "fallback": "neutral"
+      "captionJa": "カイロ・ギザ ／ 滞在先（ナイルの近くのダウンタウンの眺めを用いたイメージ）",
+      "fallback": "neutral",
+      "imageAssetId": "eg_img_cairo_tower"
     },
     "eg_bg_cairo_great_sphinx": {
       "nameJa": "大スフィンクス",

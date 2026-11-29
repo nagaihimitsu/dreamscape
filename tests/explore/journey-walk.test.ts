@@ -46,15 +46,15 @@ import { journeys } from "../../src/content/journeys";
 import { cityStart } from "../../src/dev/scenario-builders";
 import { getActiveBattleContent } from "../../src/domain/battle";
 import { storyBattlesForCity } from "../../src/domain/chapter";
-import { isJourneyComplete } from "../../src/domain/city-travel";
+import { getRoundTripCity, isJourneyComplete } from "../../src/domain/city-travel";
 import { startCityArrival } from "../../src/domain/epilogue";
 import { createGame, validateGameState, type GameState } from "../../src/domain/game";
 import { applyPlayerAction, listPlayerActions, playerActionChange, type PlayerAction } from "../../src/domain/player-action";
 import { loadGame, saveGame } from "../../src/persistence";
 import { journeyStorage } from "../../src/persistence/journey-storage";
 
-const FIXED_STEPS = 1200;
-const RESTART_STEPS = 1200;
+const FIXED_STEPS = 2400;
+const RESTART_STEPS = 2400;
 const TRACE_LENGTH = 25;
 
 function envList(name: string): number[] | undefined {
@@ -123,7 +123,14 @@ function weight(state: GameState, action: PlayerAction): number {
     case "guide_again": return 0.2;
     case "battle_press": case "discover": return 0.4;
     case "battle_observe": return 0.1;
-    case "guide_next": case "observation_next": case "read_epilogue": case "battle_epilogue": case "depart": return 3;
+    case "guide_next": case "observation_next": case "read_epilogue": case "battle_epilogue": return 3;
+    // A round trip (行き来できる都市, 2026-11-29) may be taken at any time: a player goes mostly once the city is done (to the
+    // other city, or back to the city the journey ends in), now and then before (rarely back to a city already done); the departure to a next city stays as it was.
+    case "depart": {
+      const other = getRoundTripCity(state);
+      if (!other || state.completedCityIds.includes(state.currentCityId)) return 3;
+      return state.completedCityIds.includes(other.city.id) ? 0.02 : 0.2;
+    }
     case "wait": return 0.5;
     case "rest": return 0.3;
     // A tour (stage 2a): booked readily when it holds a main part the city's finale needs, rarely cancelled.

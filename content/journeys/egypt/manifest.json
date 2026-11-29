@@ -3,7 +3,7 @@
   "order": 50,
   "id": "egypt",
   "nameJa": "エジプト編",
-  "status": "preparing",
+  "status": "available",
   "cities": [
     {
       "id": "cairo",
@@ -24,7 +24,7 @@
     "unitJa": "エジプト・ポンド",
     "unit": "whole"
   },
-  "initialBudget": 60000,
+  "initialBudget": 75000,
   "startWeekday": 0,
   "initialState": {
     "affection": 0,

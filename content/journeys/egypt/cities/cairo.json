@@ -18,6 +18,6 @@
     "cairo_memphis",
     "cairo_dahshur"
   ],
-  "productionStatus": "prototype",
+  "productionStatus": "complete",
   "arrivalStoryId": "places/eg_cairo_hotel.eg_cairo_arrival"
 }
