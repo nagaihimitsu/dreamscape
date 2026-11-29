@@ -32,6 +32,11 @@ export default function App(props: AppProps = {}) {
   const [restoreSelectorFocus, setRestoreSelectorFocus] = useState(false);
   // The save slot played (save-slots.ts): the one this device played last in the journey, read again on a switch.
   const [saveSlot, setSaveSlot] = useState<SaveSlot>(() => readLastSlot(baseStorage, journeyId));
+  // What the title shown before the game took (JourneyContentGate's `initialTitle`: names, a press waiting) is for the
+  // game opened as the page opened: a switch of slot builds a new GameApp, which must not take it again (a 「旅をはじめる」
+  // pressed then would start a new journey over the other slot's save). A switch of journey starts the gate, and its
+  // draft, again.
+  const [titleTaken, setTitleTaken] = useState(false);
   const switchJourney = useCallback((id: string) => {
     holdTaps();
     setRestoreSelectorFocus(true);
@@ -42,6 +47,7 @@ export default function App(props: AppProps = {}) {
   // Another slot of the same journey: the game's screen is rebuilt on it (key below), as a journey switch rebuilds it.
   const switchSlot = useCallback((slot: SaveSlot) => {
     holdTaps();
+    setTitleTaken(true);
     setSaveSlot(slot);
     rememberSlot(baseStorage, journeyId, slot);
   }, [baseStorage, journeyId]);
@@ -81,7 +87,7 @@ export default function App(props: AppProps = {}) {
     earlyTitle={SAVE_SLOTS.every((slot) => !hasSave(journeyStorage(baseStorage, journeyId, slot)))} storage={scopedStorage} onSwitchJourney={switchJourney}
     selectorFocus={selectorFocus}>
     {({ GameApp }, journeyReady, initialTitle) => <GameApp key={saveSlot} {...props} storage={scopedStorage} journeyId={journeyId}
-      journeyReady={journeyReady} initialTitle={initialTitle} onSwitchJourney={switchJourney}
+      journeyReady={journeyReady} initialTitle={titleTaken ? undefined : initialTitle} onSwitchJourney={switchJourney}
       selectorFocus={selectorFocus} oldDataStorage={oldDataStorage} saves={{ journeyId, slot: saveSlot, base: baseStorage, onSwitch: switchSlot }} />}
   </JourneyContentGate>;
 }

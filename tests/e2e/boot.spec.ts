@@ -165,6 +165,38 @@ test("a first visit's title shows before the game's files, and what is entered t
   await expect(page.getByTestId("journey-context")).toBeVisible();
   expect(await ops.readTravelers(page)).toBe("航 と 澪");
 });
+
+// 2026-11-30: what the title before the game took is for the game opened then. Opening another slot builds the game
+// again, which must not press 「旅をはじめる」 again (an empty slot began a journey at once instead of its title). A title on
+// a slot without a save lists the other slots' saves as they are once the journey's content is in (before it, a valid one
+// read as unreadable).
+test("the title before the game hands its press to that game only, and another slot's save lists as itself", { tag: tier.prod }, async ({ page }) => {
+  let releaseGame = () => {};
+  const gameHeld = new Promise<void>((resolve) => { releaseGame = resolve; });
+  await page.route("**/assets/GameApp-*.js", async (route) => { await gameHeld; await route.continue(); });
+  await page.goto("/");
+  await page.getByLabel("旅行編").selectOption("milano");
+  await ops.fillNames(page, ["航", "澪"]);
+  await ops.startButton(page).click();
+  releaseGame();
+  await expect(page.getByTestId("journey-context")).toBeVisible();
+  let dialog = await ops.openSaveLoad(page, "save");
+  await dialog.getByTestId("save-slot-2").getByRole("button", { name: /にセーブ$/u }).click();
+  await expect(ops.sessionToast(page)).toHaveText("セーブ2に保存しました。");
+  dialog = await ops.openSaveLoad(page, "load");
+  await dialog.getByTestId("save-slot-3").getByRole("button", { name: /で新しくはじめる$/u }).click();
+  await expect(ops.startButton(page)).toBeVisible();
+  await expect(page.getByLabel("主人公の名前")).toHaveValue("");
+  // The page opens again on セーブ3 (still empty): セーブ2 is listed once the content is in.
+  let releasePart = () => {};
+  const partHeld = new Promise<void>((resolve) => { releasePart = resolve; });
+  await page.route("**/assets/milano-*.js", async (route) => { await partHeld; await route.continue(); });
+  await page.reload();
+  await expect(ops.startButton(page)).toBeVisible();
+  await expect(page.getByTestId("save-slot-2")).toHaveCount(0);
+  releasePart();
+  await expect(page.getByTestId("save-slot-2")).toContainText("航・澪");
+});
 });
 
 // Report only (user decision: load size is measured and reported, not a gate). Counts
