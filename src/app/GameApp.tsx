@@ -132,6 +132,7 @@ import { JourneyStage } from "./JourneyStage";
 import { RomanceEnding } from "./RomanceEnding";
 import { sceneClueBook } from "./scene-clue-book";
 import { SaveLoadDialogs } from "./SaveLoadDialogs";
+import { served } from "../components/served";
 
 /** 最初の3分の計測's note (Debug mode only): its own chunk, loaded when ゲームの設定 shows it (scripts/dist-guard.ts). */
 const IntroTimingNote = lazy(() => import("./IntroTimingNote"));
@@ -881,7 +882,7 @@ export function GameApp({
         onClose={() => setSettings(false)} />}
       {/* From the title, or over 「画面の出典」 (closing goes back to it, where it was). */}
       {creditsOpen && <LazyDialog onClose={() => setCreditsOpen(false)}><CreditsDialog onClose={() => setCreditsOpen(false)} /></LazyDialog>}
-      {opening && <OpeningMovie key={opening.videoPath} src={`${import.meta.env.BASE_URL}${opening.videoPath}`}
+      {opening && <OpeningMovie key={opening.videoPath} src={served(opening.videoPath)}
         muted={!displaySettings.value.bgm} onEnd={() => {
           if (introTiming.current) introTiming.current = endIntroMovie(introTiming.current, performance.now());
           setOpening(null);

@@ -6,6 +6,7 @@ import { CloseButton } from "./Modal";
 import "./held-items.css";
 import "./hud-outfits.css";
 import { focusQuietly } from "./scene-focus";
+import { served } from "./served";
 
 /** One choice of 「服」: 普段の服 (`id` null) or an outfit bought, with the heroine's small standing picture in it. */
 export type OutfitOption = { id: string | null; name: string; picture: string | null };
@@ -130,7 +131,7 @@ export function HudOutfits({ options, worn, canChange, onWear, gained, fresh = f
                   data-testid={`hud-outfit-${option.id ?? "usual"}`}
                   onClick={() => { if (canChange && !isWorn) onWear(option.id); }}>
                   <span className="hud-outfit-figure" aria-hidden="true">
-                    {option.picture && <img src={`${import.meta.env.BASE_URL}${option.picture}`} alt="" loading="lazy" decoding="async" />}
+                    {option.picture && <img src={served(option.picture)} alt="" loading="lazy" decoding="async" />}
                   </span>
                   <span className="hud-outfit-name">{option.name}</span>
                   {isWorn && <span className="hud-outfit-worn">着ています</span>}

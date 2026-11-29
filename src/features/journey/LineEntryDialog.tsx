@@ -6,8 +6,8 @@ import type { LineCard } from "../../components/LineCards";
 import { LocalWordBody } from "../learning/LocalWords";
 import "./glossary.css";
 import "../learning/local-words.css";
+import { served } from "../../components/served";
 
-const source = (path: string) => `${import.meta.env.BASE_URL}${path}`;
 
 /**
  * A term of 旅の図鑑 opened larger (its page's card, or a line's card or tab: 2026-11-28 user decision, looked up the moment it
@@ -22,7 +22,7 @@ export function GlossaryEntryDialog({ term, met = true, onClose }: { term: Liste
     <ModalTitle id="glossary-entry-title" eyebrow={GLOSSARY_CATEGORY_LABELS_JA[term.category]} onClose={onClose}
       closeTestId="glossary-entry-close">{term.nameJa}</ModalTitle>
     {subtitle && <p className="glossary-entry-subtitle">{subtitle}</p>}
-    {photo && <img className="glossary-entry-photo" src={source(photo.path)} alt={photo.altJa} data-testid="glossary-entry-photo" />}
+    {photo && <img className="glossary-entry-photo" src={served(photo.path)} alt={photo.altJa} data-testid="glossary-entry-photo" />}
     {photo && photoNote(term) && <p className="glossary-entry-photo-note" data-testid="glossary-entry-photo-note">{photoNote(term)}</p>}
     <p className="glossary-entry-line">{term.lineJa}</p>
     {!met && <p className="fine-print">Debug：この言葉には、まだ出会っていません。</p>}

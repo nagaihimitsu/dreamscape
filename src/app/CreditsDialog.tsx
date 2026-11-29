@@ -21,6 +21,7 @@ import {
   type VoiceCredit,
 } from "../content/credits";
 import "./credits.css";
+import { served } from "../components/served";
 
 /**
  * The library licences of the list: the production build's `third-party-licenses.json`
@@ -38,7 +39,7 @@ function useThirdPartyLicenses(): LicenceListState {
   useEffect(() => {
     if (!import.meta.env.PROD) return;
     let live = true;
-    fetch(`${import.meta.env.BASE_URL}${THIRD_PARTY_LICENSES_FILE}`)
+    fetch(served(THIRD_PARTY_LICENSES_FILE))
       .then((response) => (response.ok ? response.json() : null))
       .then((value: unknown) => {
         const licenses = parseThirdPartyLicenses(value);

@@ -3,6 +3,7 @@ import { presentation, tourismAssets } from "../content";
 import { DEFAULT_BACKGROUND_ID } from "../content/default-background";
 import type { TitleArt } from "../content/journey-catalog";
 import { MOTION } from "./motion";
+import { served } from "./served";
 /** Original decorative illustration; all game information is also available as text. */
 export function CanalScene({
   compact = false,
@@ -165,7 +166,7 @@ function BackgroundArtwork({ path, position, onArrive }: Artwork & { onArrive?: 
   }, [entering, loaded, failed]);
   if (failed) return null;
   // The scene's picture is what the screen is about (fetched before the music and the ambience streaming meanwhile).
-  return <img className="scene-artwork" src={`${import.meta.env.BASE_URL}${path}`} alt="" decoding="async" fetchPriority="high"
+  return <img className="scene-artwork" src={served(path)} alt="" decoding="async" fetchPriority="high"
     data-entering={entering || undefined} data-loaded={loaded || undefined}
     onLoad={() => setLoaded(true)} onError={() => setFailed(true)}
     style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: position ? `${position.x}% ${position.y}%` : "center" }} />;

@@ -11,8 +11,8 @@ import { MISSED_PHOTO_JA, travelLogPhotos, type LogPhoto } from "./travel-log";
 import { formatTravelTime } from "./travel-time";
 import { useSwipe } from "./useSwipe";
 import "./travel-log.css";
+import { served } from "../../components/served";
 
-const served = (path: string) => `${import.meta.env.BASE_URL}${path}`;
 
 /** The two axes of the log. */
 type Axis = "sns" | "photos";

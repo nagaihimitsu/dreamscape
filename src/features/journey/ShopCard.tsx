@@ -13,6 +13,7 @@ import { withNames } from "../romance/names";
 import "./shop-card.css";
 import { FitText } from "../../components/FitText";
 import { ignoreRepeat } from "../../components/press-keys";
+import { served } from "../../components/served";
 
 /** The served path of the heroine in a costume (its neutral picture), or null when it has none. */
 function outfitPicture(costume: string): string | null {
@@ -68,7 +69,7 @@ export function ShopCard({ game, onBuy, onWear, onEnter, heading = true, quietGo
         const worn = game.outfit === outfit.id;
         return <li key={outfit.id} className="shop-outfit" data-testid={`shop-outfit-${outfit.id}`}>
           <span className="shop-outfit-figure" aria-hidden="true">
-            {picture && <img src={`${import.meta.env.BASE_URL}${picture}`} alt="" loading="lazy" decoding="async" />}
+            {picture && <img src={served(picture)} alt="" loading="lazy" decoding="async" />}
           </span>
           <div className="shop-outfit-text">
             <h3 className="shop-outfit-name">{outfit.nameJa}</h3>
