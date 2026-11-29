@@ -29,6 +29,7 @@ const EXAMPLES: Record<(typeof LEAF_KINDS)[number], Leaf> = {
   romanceStage: { romanceStage: { atMost: 4 } },
   couple: { couple: true },
   dateSinceRejection: { dateSinceRejection: true },
+  rejected: { rejected: true },
   datesCompleted: { datesCompleted: { atLeast: 1 } },
   confessionReady: { confessionReady: true },
   normalDateAvailable: { normalDateAvailable: true },
@@ -137,7 +138,7 @@ describe("leaves of a condition", () => {
     expect(leafReference(EXAMPLES.epilogueViewed)).toEqual({ kind: "city", id: "a_city" });
     expect(leafReference(EXAMPLES.epilogueStarted)).toEqual({ kind: "city", id: "a_city" });
     expect(leafReference(EXAMPLES.clue)).toEqual({ kind: "clue", id: "a_clue" });
-    for (const situational of [EXAMPLES.time, EXAMPLES.cityDay, EXAMPLES.journeyDay, EXAMPLES.weekday, EXAMPLES.dateSinceRejection,
+    for (const situational of [EXAMPLES.time, EXAMPLES.cityDay, EXAMPLES.journeyDay, EXAMPLES.weekday, EXAMPLES.dateSinceRejection, EXAMPLES.rejected,
       EXAMPLES.datesCompleted, EXAMPLES.confessionReady, EXAMPLES.normalDateAvailable])
       expect(leafReference(situational)).toBeUndefined();
   });

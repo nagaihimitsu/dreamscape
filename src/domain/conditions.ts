@@ -95,6 +95,7 @@ const LEAVES: { [K in LeafKind]: (state: Readonly<GameState>, value: LeafValues[
   romanceStage: (state, range) => inRange(state.romanceStage, range),
   couple: (state) => state.confessionStatus === "accepted",
   dateSinceRejection,
+  rejected: (state) => state.confessionStatus === "rejected",
   datesCompleted: (state, range) => inRange(completedDateCount(state), range),
   confessionReady: canConfessSuccessfully,
   normalDateAvailable: (state) => normalDateAvailable(state),

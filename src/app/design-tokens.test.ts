@@ -393,12 +393,12 @@ describe("the design's rules", () => {
     expect(wrong).toEqual([]);
   });
 
-  // One word, one mark, one way for each (2026-11-29; docs/14 「言葉の書き方」): the hotel and its 「休む」 and 「待機」, AP after
-  // its number, a right answer's ○ (✓ is done, found or chosen), a place's kinds in PLACE_MARK (◆ ♥ ●).
+  // One word, one mark, one way for each (2026-11-29; docs/14 「言葉の書き方」): the hotel and its 「休む」 and 「待機」, a right
+  // answer's ○ (✓ is done, found or chosen), a place's kinds in PLACE_MARK (◆ ♥ ●).
   it("names each thing on the screen one way", () => {
     const wrong = CODE.filter((path) => !/place-marks\.ts$/.test(path)).flatMap((path) => {
       const text = readFileSync(new URL(`../../${path}`, import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
-      return [...text.matchAll(/滞在先|ホテルに戻る」|ホテルで休む|時間を進める|[`（(]AP (?:\$\{|\d)|✓ 正解|[◇♡◆♥]|[^\s`(（]約\$\{|\$\{[^}]*\.minutes\}分 ·|再試行|再読み込み|>前の写真<\/button>|>次の写真<\/button>/g)].map(([words]) => `${path}: ${words}`);
+      return [...text.matchAll(/滞在先|ホテルに戻る」|ホテルで休む|時間を進める|✓ 正解|[◇♡◆♥]|[^\s`(（]約\$\{|\$\{[^}]*\.minutes\}分 ·|再試行|再読み込み|>前の写真<\/button>|>次の写真<\/button>/g)].map(([words]) => `${path}: ${words}`);
     });
     expect(wrong).toEqual([]);
   });

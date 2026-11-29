@@ -75,6 +75,8 @@ export type LeafValues = {
    * (2026-11-15: a writer writes it on a confession that waits after a rejection; the game no longer makes every one wait).
    */
   dateSinceRejection: true;
+  /** The last confession's answer was a rejection (2026-11-29: e.g. a relationship repair offered after one). */
+  rejected: true;
   /**
    * The completed dates the romance stages and the confession count (ordinary dates and up to three recoveries; the whole
    * journey). Read from the progress only (2026-11-15: e.g. a relationship repair that waits for a first date).
@@ -151,6 +153,7 @@ const LEAF_VALUE_SCHEMAS: { [K in LeafKind]: z.ZodType<LeafValues[K]> } = {
   romanceStage: ordered(z.object({ atLeast: z.number().int().min(1).max(4).optional(), atMost: z.number().int().min(1).max(4).optional() }).strict()),
   couple: z.literal(true),
   dateSinceRejection: z.literal(true),
+  rejected: z.literal(true),
   datesCompleted: ordered(z.object({ atLeast: z.number().int().min(0).optional(), atMost: z.number().int().min(0).optional() }).strict()),
   confessionReady: z.literal(true),
   normalDateAvailable: z.literal(true),
