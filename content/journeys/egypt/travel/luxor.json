@@ -26,6 +26,9 @@
       "nameJa": "カルナック神殿",
       "nameEn": "Karnak Temple Complex",
       "descriptionJa": "ルクソールの東岸にあるアメン神の大神殿。羊の頭のスフィンクスが並ぶ入口から、塔門・列柱室・聖なる池が奥へ続く。",
+      "heroineLinesJa": [
+        "羊の顔のスフィンクスが並んでるんだって。人の顔のと、どっちが強そうかな"
+      ],
       "latitude": 25.71969,
       "longitude": 32.65273,
       "backgroundId": "eg_bg_luxor_karnak",
@@ -71,6 +74,15 @@
       "nameJa": "王家の谷",
       "nameEn": "Valley of the Kings",
       "descriptionJa": "ナイルの西岸の乾いた谷。新王国の王たちが地下の墓に葬られ、1922年にツタンカーメン王の墓が見つかった。",
+      "heroineLinesJa": [
+        {
+          "textJa": "夢の王子のお墓、次に行ったら開いてるかな。墓は逃げない、だっけ",
+          "when": {
+            "episodeCompleted": "eg_luxor_main_valley_of_kings"
+          }
+        },
+        "夢の王子のお墓が、あの山の向こうの谷のどこかにあるんだよね"
+      ],
       "latitude": 25.74049,
       "longitude": 32.60176,
       "backgroundId": "eg_bg_luxor_valley_of_kings",
@@ -116,6 +128,9 @@
       "nameJa": "ルクソール神殿",
       "nameEn": "Luxor Temple",
       "descriptionJa": "ルクソールの町の真ん中、ナイル沿いに立つ神殿。塔門の前には、対になるはずのオベリスクが1本だけ残る。",
+      "heroineLinesJa": [
+        "町の真ん中の神殿。夕方に行ったら、石がどんな色になるんだろう"
+      ],
       "latitude": 25.70049,
       "longitude": 32.64058,
       "backgroundId": "eg_bg_luxor_temple",
@@ -158,6 +173,9 @@
       "nameJa": "ハトシェプスト女王葬祭殿",
       "nameEn": "Temple of Hatshepsut",
       "descriptionJa": "西岸の崖の前に、三段のテラスで建てられた女王の葬祭殿。中段の柱廊に、香りの国プントへの船旅が描かれる。",
+      "heroineLinesJa": [
+        "崖の前に、段々の神殿。女王さまが建てたんだって。……かっこいい"
+      ],
       "latitude": 25.73761,
       "longitude": 32.6074,
       "backgroundId": "eg_bg_luxor_hatshepsut",
@@ -203,6 +221,9 @@
       "nameJa": "メムノンの巨像",
       "nameEn": "Colossi of Memnon",
       "descriptionJa": "西岸の道ばたに座る、アメンヘテプ3世の2体の巨像。ローマ時代には、夜明けに像が音を出すと言われ、旅人が足に詩を刻んだ。",
+      "heroineLinesJa": [
+        "道ばたに座ってる、大きな石の人。昔は朝に歌ったって言われてたんだって"
+      ],
       "latitude": 25.72049,
       "longitude": 32.61044,
       "backgroundId": "eg_bg_luxor_memnon",
@@ -242,6 +263,9 @@
       "nameJa": "熱気球の発着場",
       "nameEn": "Hot Air Balloon Launch Site",
       "descriptionJa": "西岸の発着場から、日の出のころ熱気球が飛び立つ。空から、神殿や王家の谷のある西岸の山並みを見渡せる。",
+      "heroineLinesJa": [
+        "夜明けの気球、乗ってみたい。怖いけど。怖いって言いながら、乗りたい"
+      ],
       "latitude": 25.73156,
       "longitude": 32.61889,
       "backgroundId": "eg_bg_luxor_balloon",
@@ -2670,5 +2694,11 @@
       "activityMinutes": 60,
       "admissionCost": 3000
     }
+  ],
+  "nightLinesJa": [
+    "ルクソールの夜、カイロより静かだね。馬の鈴の音だけ、遠くで鳴ってる",
+    "川の向こうは、王さまたちの岸。今夜は、あっちのほうが暗いね",
+    "明日、どっちの岸に行く？　決めていいなら、わたしが言うね",
+    "絵はがきの余白、まだ白いまま。でも、何か書けそうな気がしてきた"
   ]
 }

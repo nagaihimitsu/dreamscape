@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 1,
+  "terms": [
+    {
+      "id": "eg_term_ahwa",
+      "nameJa": "アフワ",
+      "readingJa": null,
+      "aliasJa": null,
+      "category": "place",
+      "lineJa": "エジプトの昔ながらのカフェ。名はコーヒーと同じ語で、お茶もカルカデも出す。",
+      "imageId": "eg_img_cairo_khan_el_khalili",
+      "photoNoteJa": "画像は、アフワも並ぶハーン・ハリーリの屋根のある路地"
+    },
+    {
+      "id": "eg_term_fanous",
+      "nameJa": "ファヌース",
+      "readingJa": null,
+      "aliasJa": null,
+      "category": "thing",
+      "lineJa": "色ガラスをはめた金属枠のランタン。ラマダンの月には市場じゅうに灯る。",
+      "imageId": "eg_img_cairo_khan_el_khalili",
+      "photoNoteJa": "画像はハーン・ハリーリの路地。奥の店先にランタンが下がる"
+    },
+    {
+      "id": "eg_term_galabeya",
+      "nameJa": "ガラベーヤ",
+      "readingJa": null,
+      "aliasJa": null,
+      "category": "clothing",
+      "lineJa": "ゆったりした長い服で、エジプトの国民服とされる。女性用は色も柄も明るい。",
+      "imageId": "eg_img_cairo_khan_el_khalili",
+      "photoNoteJa": "画像はハーン・ハリーリの路地。左の店先に長い服が吊るしてある"
+    },
+    {
+      "id": "eg_term_minaret",
+      "nameJa": "ミナレット",
+      "readingJa": null,
+      "aliasJa": null,
+      "category": "building",
+      "lineJa": "モスクの細く高い塔。スルタン・ハサン・モスクの南の塔は、マムルーク朝で最も高い。",
+      "imageId": "eg_img_cairo_islamic_cairo"
+    },
+    {
+      "id": "eg_term_alabaster",
+      "nameJa": "アラバスター",
+      "readingJa": null,
+      "aliasJa": null,
+      "category": "design",
+      "lineJa": "乳白色の石。ムハンマド・アリーは、衰えた国の石の仕事を立て直そうと使わせた。",
+      "imageId": "eg_img_cairo_citadel",
+      "photoNoteJa": "画像は「アラバスター・モスク」とも呼ばれるムハンマド・アリー・モスク"
+    },
+    {
+      "id": "eg_term_bab_zuwayla",
+      "nameJa": "ズワイラ門",
+      "readingJa": "ずわいらもん",
+      "aliasJa": "バーブ・ズワイラ",
+      "category": "building",
+      "lineJa": "ムイッズ通りの南の門。上の二本の塔は、門の横に建てたモスクのミナレット。",
+      "imageId": "eg_img_cairo_muizz_street",
+      "photoNoteJa": "画像はムイッズ通り"
+    },
+    {
+      "id": "eg_term_obelisk",
+      "nameJa": "オベリスク",
+      "readingJa": null,
+      "aliasJa": null,
+      "category": "building",
+      "lineJa": "先のとがった高い石の柱。ルクソール神殿では、ラムセス2世が塔門の前に2本立てた。",
+      "imageId": "eg_img_luxor_temple"
+    },
+    {
+      "id": "eg_term_serdab",
+      "nameJa": "セルダブ",
+      "readingJa": null,
+      "aliasJa": null,
+      "category": "building",
+      "lineJa": "王の像を納めた石の小部屋。王の魂は像に宿り、壁の穴から儀式を見たとされる。",
+      "imageId": "eg_img_cairo_saqqara",
+      "photoNoteJa": "画像はジェセル王の階段ピラミッド。セルダブはその北の面にある"
+    },
+    {
+      "id": "eg_term_casing_stone",
+      "nameJa": "化粧石",
+      "readingJa": "けしょういし",
+      "aliasJa": null,
+      "category": "building",
+      "lineJa": "ピラミッドの表面をなめらかに覆った石。後の時代に、多くが剥がされた。",
+      "imageId": "eg_img_cairo_dahshur",
+      "photoNoteJa": "画像は、化粧石が多く残るダハシュールの屈折ピラミッド"
+    },
+    {
+      "id": "eg_term_ram_sphinx",
+      "nameJa": "羊の頭のスフィンクス",
+      "readingJa": "ひつじのあたまのすふぃんくす",
+      "aliasJa": null,
+      "category": "design",
+      "lineJa": "人ではなく羊の頭を持つスフィンクス。カルナック神殿の入口の道の両側に並ぶ。",
+      "imageId": "eg_img_luxor_karnak"
+    },
+    {
+      "id": "eg_term_dream_stele",
+      "nameJa": "夢の碑文",
+      "readingJa": "ゆめのひぶん",
+      "aliasJa": null,
+      "category": "thing",
+      "lineJa": "トトメス4世が王になった年に、スフィンクスの前脚の間に立てた花崗岩の碑。",
+      "imageId": "eg_img_cairo_great_sphinx",
+      "photoNoteJa": "画像は大スフィンクス。碑は前脚の間に立つ"
+    },
+    {
+      "id": "eg_term_false_beard",
+      "nameJa": "付けひげ",
+      "readingJa": "つけひげ",
+      "aliasJa": null,
+      "category": "clothing",
+      "lineJa": "王の力の印の、あごの細長いひげ。女王ハトシェプストも公式の像では着けた。",
+      "imageId": "eg_img_luxor_hatshepsut",
+      "photoNoteJa": "画像は女王ハトシェプストの葬祭殿"
+    },
+    {
+      "id": "eg_term_heart_scarab",
+      "nameJa": "心臓のスカラベ",
+      "readingJa": "しんぞうのすからべ",
+      "aliasJa": null,
+      "category": "thing",
+      "lineJa": "死者と一緒に葬ったお守り。心臓が持ち主に不利な証言をしないよう願った。",
+      "imageId": "eg_img_luxor_karnak",
+      "photoNoteJa": "画像は、大きなスカラベの像があるカルナック神殿"
+    },
+    {
+      "id": "eg_term_scarab",
+      "nameJa": "スカラベ",
+      "readingJa": null,
+      "aliasJa": "フンコロガシ",
+      "category": "creature",
+      "lineJa": "糞の玉を転がす甲虫。古代エジプトでは、若い太陽の神ケプリと結びついた。",
+      "imageId": "eg_img_luxor_karnak",
+      "photoNoteJa": "画像は、聖なる池のほとりにスカラベの像があるカルナック神殿"
+    },
+    {
+      "id": "eg_term_felucca",
+      "nameJa": "ファルーカ",
+      "readingJa": null,
+      "aliasJa": null,
+      "category": "transport",
+      "lineJa": "三角の大きな帆で走る木の舟。同じ名の舟は、マルタなど地中海にもある。",
+      "imageId": "eg_img_cairo_nile_felucca"
+    },
+    {
+      "id": "eg_term_punt",
+      "nameJa": "プント",
+      "readingJa": null,
+      "aliasJa": null,
+      "category": "place",
+      "lineJa": "女王ハトシェプストが船を送った香りの国。今のエリトリアのあたりと考えられる。",
+      "imageId": "eg_img_luxor_hatshepsut",
+      "photoNoteJa": "画像は、プントへの船旅が壁に描かれたハトシェプスト女王葬祭殿"
+    },
+    {
+      "id": "eg_term_horus",
+      "nameJa": "ホルス",
+      "readingJa": null,
+      "aliasJa": null,
+      "category": "legend",
+      "lineJa": "古代エジプトの神（神話の存在）。スフィンクスは「地平線のホルス」とも見なされた。",
+      "imageId": "eg_img_cairo_great_sphinx",
+      "photoNoteJa": "画像は大スフィンクス"
+    },
+    {
+      "id": "eg_term_ptah",
+      "nameJa": "プタハ",
+      "readingJa": null,
+      "aliasJa": null,
+      "category": "legend",
+      "lineJa": "古代エジプトの神（神話の存在）。都メンフィスの神で、聖なる牛アピスはその化身。",
+      "imageId": "eg_img_cairo_memphis",
+      "photoNoteJa": "画像は、プタハの大神殿があった都メンフィスに残る王の巨像"
+    },
+    {
+      "id": "eg_term_amun",
+      "nameJa": "アメン",
+      "readingJa": null,
+      "aliasJa": null,
+      "category": "legend",
+      "lineJa": "古代エジプトの神（神話の存在）。カルナックの大神殿に、力を持つ神官団がいた。",
+      "imageId": "eg_img_luxor_karnak",
+      "photoNoteJa": "画像は、アメンの大神殿のあるカルナック神殿"
+    },
+    {
+      "id": "eg_term_djoser",
+      "nameJa": "ジェセル王",
+      "readingJa": "じぇせるおう",
+      "aliasJa": null,
+      "category": "person",
+      "lineJa": "古王国の王。サッカラに、六つの段を重ねた階段ピラミッドを造らせた。",
+      "imageId": "eg_img_cairo_saqqara",
+      "photoNoteJa": "画像は、彼の階段ピラミッド",
+      "mentionsJa": [
+        "ジェセル王",
+        "ジェセル"
+      ]
+    },
+    {
+      "id": "eg_term_imhotep",
+      "nameJa": "イムホテプ",
+      "readingJa": null,
+      "aliasJa": null,
+      "category": "person",
+      "lineJa": "ジェセル王の大臣。死後に神としてまつられ、医の神とも見なされた。",
+      "imageId": "eg_img_cairo_saqqara",
+      "photoNoteJa": "画像は、サッカラの階段ピラミッド"
+    },
+    {
+      "id": "eg_term_thutmose_iv",
+      "nameJa": "トトメス4世",
+      "readingJa": "とともすよんせい",
+      "aliasJa": null,
+      "category": "person",
+      "lineJa": "新王国・第18王朝の王。墓は1902年ごろ、カーターが王家の谷で見つけた。",
+      "imageId": "eg_img_cairo_great_sphinx",
+      "photoNoteJa": "画像は、彼が夢の碑文を立てた大スフィンクス",
+      "mentionsJa": [
+        "トトメス4世",
+        "トトメス四世"
+      ]
+    },
+    {
+      "id": "eg_term_amenhotep_iii",
+      "nameJa": "アメンヘテプ3世",
+      "readingJa": "あめんへてぷさんせい",
+      "aliasJa": null,
+      "category": "person",
+      "lineJa": "新王国の王。西岸の道ばたに座る、二体の巨大な像はこの王の姿。",
+      "imageId": "eg_img_luxor_memnon",
+      "photoNoteJa": "画像は、彼の座像であるメムノンの巨像",
+      "mentionsJa": [
+        "アメンヘテプ3世",
+        "アメンヘテプ三世"
+      ]
+    },
+    {
+      "id": "eg_term_ramesses_ii",
+      "nameJa": "ラムセス2世",
+      "readingJa": "らむせすにせい",
+      "aliasJa": null,
+      "category": "person",
+      "lineJa": "新王国・第19王朝の王。ルクソール神殿の塔門の前に、オベリスクを2本立てた。",
+      "imageId": "eg_img_cairo_memphis",
+      "photoNoteJa": "画像は、横たわる彼の巨像",
+      "mentionsJa": [
+        "ラムセス2世"
+      ]
+    },
+    {
+      "id": "eg_term_horemheb",
+      "nameJa": "ホルエムヘブ",
+      "readingJa": null,
+      "aliasJa": null,
+      "category": "person",
+      "lineJa": "将軍から王になった人。サッカラに造った墓は使われず、王家の谷に墓を造り直した。",
+      "imageId": "eg_img_luxor_valley_of_kings",
+      "photoNoteJa": "画像は、彼が王になってから墓を造った王家の谷"
+    },
+    {
+      "id": "eg_term_tutankhamun",
+      "nameJa": "ツタンカーメン",
+      "readingJa": null,
+      "aliasJa": null,
+      "category": "person",
+      "lineJa": "若くして即位し、9年ほどで亡くなった王。小さな墓に約5,000点の品があった。",
+      "imageId": "eg_img_luxor_valley_of_kings",
+      "photoNoteJa": "画像は、彼の墓のある王家の谷"
+    },
+    {
+      "id": "eg_term_howard_carter",
+      "nameJa": "ハワード・カーター",
+      "readingJa": null,
+      "aliasJa": null,
+      "category": "person",
+      "lineJa": "イギリスの考古学者。1922年、王家の谷でツタンカーメン王の墓を見つけた。",
+      "imageId": "eg_img_luxor_valley_of_kings",
+      "photoNoteJa": "画像は王家の谷",
+      "mentionsJa": []
+    },
+    {
+      "id": "eg_term_mariette",
+      "nameJa": "マリエット",
+      "readingJa": null,
+      "aliasJa": "オーギュスト・マリエット",
+      "category": "person",
+      "lineJa": "フランスの考古学者。サッカラで、砂から突き出たスフィンクスの頭を見つけた。",
+      "imageId": "eg_img_cairo_egyptian_museum",
+      "photoNoteJa": "画像は、前庭に彼の墓があるタハリールのエジプト考古学博物館"
+    },
+    {
+      "id": "eg_term_muhammad_ali",
+      "nameJa": "ムハンマド・アリー",
+      "readingJa": null,
+      "aliasJa": null,
+      "category": "person",
+      "lineJa": "19世紀前半のエジプトの支配者。城塞の丘に、オスマン風の大モスクを建てさせた。",
+      "imageId": "eg_img_cairo_citadel",
+      "photoNoteJa": "画像は、彼が建てさせ、自らも眠るムハンマド・アリー・モスク"
+    },
+    {
+      "id": "eg_term_sultan_hasan",
+      "nameJa": "スルタン・ハサン",
+      "readingJa": null,
+      "aliasJa": null,
+      "category": "person",
+      "lineJa": "マムルーク朝のスルタン。1356年、城塞の下に大きなモスクと学院を建て始めた。",
+      "imageId": "eg_img_cairo_islamic_cairo",
+      "photoNoteJa": "画像は、彼の名を取ったスルタン・ハサン・モスク"
+    },
+    {
+      "id": "eg_term_strabo",
+      "nameJa": "ストラボン",
+      "readingJa": null,
+      "aliasJa": null,
+      "category": "person",
+      "lineJa": "古代ギリシアの地理学者。紀元前20年ごろにエジプトを旅し、見聞を書き残した。",
+      "imageId": "eg_img_luxor_memnon",
+      "photoNoteJa": "画像は、彼が朝の音を聞きに訪ねたメムノンの巨像"
+    }
+  ]
+}
