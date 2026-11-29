@@ -8,6 +8,7 @@ import { screenFor } from "../domain/screen";
 import { debugExampleUrls, debugSessionExampleUrls } from "../../scripts/dev/screen-gallery";
 import { installPreparingJourneyTestCities } from "./test-cities";
 import { debugQueryString, parseDebugQuery, settingsQuery, type DebugQuery } from "./debug-query";
+import { relationshipAt } from "./scenario-builders";
 import { debugEpisodes } from "./debug-edits";
 import { createDebugState, debugSceneLocation, debugTargets, defaultDebugSettings, firstDebugTarget, resolveDebugLaunch, type DebugSettings, type DebugTarget } from "./debug-state";
 import { installTourTestCity, testTour } from "./test-tours";
@@ -44,7 +45,7 @@ describe("debug scene preparation", () => {
   it("opens her answer after Debug's records of a deferral (2026-11-13): Debug's relationship values decide it", () => {
     for (const [cityId, id] of [["milano", "milano_answer_01"], ["jaipur", "gt_jaipur_date_answer"]] as const) {
       expect(debugTargets(cityId).date.map((target) => target.id)).toContain(id);
-      for (const [values, outcome] of [[{ affection: 0, trust: 0, spark: 0 }, "rejected"], [{ affection: 8, trust: 4, spark: 4 }, "accepted"]] as const) {
+      for (const [values, outcome] of [[relationshipAt.rejected, "rejected"], [relationshipAt.accepted, "accepted"]] as const) {
         const game = createDebugState({ ...base, cityId, scene: "date", id, ...values });
         expect(validateGameState(game)).toEqual(game);
         expect(game).toMatchObject({ confessionStatus: "deferred", ...values });
@@ -239,7 +240,9 @@ describe("Debug launch URLs for the confession, the clock of any scene and the h
     for (const [cityId, id] of [["milano", "milano_confession_01"], ["agra", "gt_agra_date_confession"], ["jaipur", "gt_jaipur_date_confession"],
       ["jaipur", "gt_jaipur_date_her_confession"]] as const)
       expect(debugTargets(cityId).date.find((target) => target.id === id)?.name, id).toMatch(/（告白）$/u);
-    for (const [values, outcome] of [["", "rejected"], ["&affection=4&trust=2", "deferred"], ["&affection=8&trust=4&spark=4", "accepted"]] as const) {
+    const query = (values: { affection: number; trust: number; spark: number }) =>
+      `&affection=${values.affection}&trust=${values.trust}${values.spark ? `&spark=${values.spark}` : ""}`;
+    for (const [values, outcome] of [["", "rejected"], [query(relationshipAt.deferred), "deferred"], [query(relationshipAt.accepted), "accepted"]] as const) {
       const state = createDebugState(launch(`${confession}${values}`));
       expect(validateGameState(state)).toEqual(state);
       expect(state.activeDate, values).toMatchObject({ dateId: "gt_agra_date_confession", pendingOutcome: outcome });

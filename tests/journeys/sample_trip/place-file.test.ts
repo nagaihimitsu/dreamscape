@@ -14,7 +14,7 @@ import { choiceDisplay } from "../../../src/domain/scene-effects";
 import { chooseTourismGuide, guideChoiceDisplay, openTourism } from "../../../src/domain/tourism";
 import { beginTravelEvent, finishTravelEventIfComplete } from "../../../src/domain/travel-game";
 import { advanceCityEpilogue, chooseCityEpilogue } from "../../../src/domain/epilogue";
-import { openEpilogueScene, completedCity } from "../../../src/dev/scenario-builders";
+import { openEpilogueScene, completedCity, relationshipAt } from "../../../src/dev/scenario-builders";
 import { applyPlayerAction, listPlayerActions, playerActionChange } from "../../../src/domain/player-action";
 
 const BOOKMARK = "smp_mihon_three_bookmark";
@@ -132,8 +132,8 @@ describe("the clock tower's place file at play", () => {
   it("saves an epilogue whose choice raises the romance stage: the lines after it read the new stage", () => {
     let s = openEpilogueScene(completedCity("mihon"));
     for (let step = 0; !s.activeEpilogue!.frame.choices.length; step++) { expect(step).toBeLessThan(40); s = saved(advanceCityEpilogue(s, s.revision)); }
-    // One affection short of stage 2 (a date played, trust 1): waving back (affection +1) reaches it.
-    s = saved({ ...s, affection: 1, trust: 1, spark: 0, romanceStage: 1, playedDateIds: ["smp_mihon_date_tower_square"] });
+    // One affection short of stage 2 (a date played, its trust and spark): waving back (affection +1) reaches it.
+    s = saved({ ...s, ...relationshipAt.stage2, affection: relationshipAt.stage2.affection - 1, romanceStage: 1, playedDateIds: ["smp_mihon_date_tower_square"] });
     const wave = s.activeEpilogue!.frame.choices.find((choice) => choice.optionId === "wave_back")!;
     const chosen = saved(chooseCityEpilogue(s, wave.index, s.revision));
     expect(chosen.romanceStage).toBe(2);

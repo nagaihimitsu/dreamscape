@@ -42,18 +42,18 @@
     "relaxed": {
       "descriptionJa": "旅の予算が多めです。告白も届きやすくなります。",
       "confession": {
-        "minAffection": 6,
-        "minTrust": 3,
-        "minSpark": 3,
+        "minAffection": 10,
+        "minTrust": 12,
+        "minSpark": 10,
         "minCompletedDates": 2
       }
     },
     "tight": {
       "descriptionJa": "旅の予算が少なめです。安い乗り物を選べば、本筋は最後まで回れます。告白が届くには、デートを重ねて、ふたりの気持ちを十分に育てる必要があります。",
       "confession": {
-        "minAffection": 14,
-        "minTrust": 7,
-        "minSpark": 7,
+        "minAffection": 20,
+        "minTrust": 24,
+        "minSpark": 20,
         "minCompletedDates": 6
       }
     }

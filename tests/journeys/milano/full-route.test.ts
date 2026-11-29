@@ -10,7 +10,7 @@
 // The special battles B and C open their guide on the first visit, so the read route also reads their guides.
 import { describe, expect, it } from "vitest";
 import { battles, dates, episodes, getCityContent, journeyConfig } from "../../../src/content";
-import { newJourney } from "../../../src/dev/scenario-builders";
+import { newJourney, relationshipAt, withRelationship } from "../../../src/dev/scenario-builders";
 import { readGuide } from "../../fixtures/read-guide";
 import { advanceBattle, answerBattle, getActiveBattleContent, getReasoningContext, selectReasoningClue, submitBattleEvidence } from "../../../src/domain/battle";
 import { leaveBattleResult } from "../../../src/domain/chapter";
@@ -19,7 +19,7 @@ import {
   finishEncounter, getActiveEncounterDefinition, getEncounterOptionAvailability, proceedFromTourism,
 } from "../../../src/domain/encounter";
 import { advanceCityEpilogue, startCityEpilogue } from "../../../src/domain/epilogue";
-import { advanceDate, chooseDate, confessionResult, finishDate, startDate, validateGameState, type GameState } from "../../../src/domain/game";
+import { advanceDate, chooseDate, confessionResult, evaluateProgression, finishDate, startDate, validateGameState, type GameState } from "../../../src/domain/game";
 import { advanceTourismGuide } from "../../../src/domain/tourism";
 import { getTravelDestinations, getTravelWaitOptions } from "../../../src/domain/travel-destinations";
 import { applyPlayerAction } from "../../../src/domain/player-action";
@@ -155,12 +155,14 @@ describe("full Milan route", () => {
 
   it("clears the city from the map with read guides, plays every standard date and reaches each confession outcome", () => {
     let s = playMilano(true);
-    const early = playDate(s, "milano_cafe_01", 5000);
+    // At a deferral's values (2026-11-29: the values grow over more dates than one).
+    const early = withRelationship(playDate(s, "milano_cafe_01", 5000), relationshipAt.deferred);
     expect(confessionResult(early)).toBe("deferred");
     const postponed = playDate(early, "milano_confession_01");
     expect(postponed.confessionStatus).toBe("deferred");
     expect(playDate(atNight(postponed), "milano_reassurance_01").endingReached).toBe(false);
-    const rejectedSeed = playDate(s, "milano_san_satiro_date_01", 0, [0, 2]);
+    // Stage 2's values open the confession, below a deferral's (2026-11-29).
+    const rejectedSeed = evaluateProgression(withRelationship(playDate(s, "milano_san_satiro_date_01", 0, [0, 2]), relationshipAt.stage2));
     expect(confessionResult(rejectedSeed)).toBe("rejected");
     expect(playDate(rejectedSeed, "milano_confession_01").confessionStatus).toBe("rejected");
 

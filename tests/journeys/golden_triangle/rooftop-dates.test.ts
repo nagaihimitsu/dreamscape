@@ -2,7 +2,7 @@ import { describe, expect, it, onTestFinished } from "vitest";
 import { contentSourcesFromTree, readContentTree, selectJourneys } from "../../../scripts/content-sources";
 import { validateContent } from "../../../scripts/content-validation";
 import { dates, scenes } from "../../../src/content";
-import { atPlace, cityStart, clearCity, departFromClearedCity, finishEpisode, newJourney, nextMorning, withRelationship } from "../../../src/dev/scenario-builders";
+import { atPlace, cityStart, clearCity, departFromClearedCity, finishEpisode, newJourney, nextMorning, withRelationship, relationshipAt } from "../../../src/dev/scenario-builders";
 import type { Condition } from "../../../src/content/condition-schemas";
 import { completedDateCount, meets } from "../../../src/domain/conditions";
 import { evaluateProgression } from "../../../src/domain/date-rules";
@@ -61,9 +61,9 @@ const normalDates = (cityId: string) => dates.filter((date) => date.chapterId ==
 type Values = Pick<GameState, "affection" | "trust" | "spark">;
 /** The values that give each outcome of a confession after three dates (romance/progression.json). */
 const outcomeValues = {
-  accepted: { affection: 8, trust: 4, spark: 4 },
-  deferred: { affection: 4, trust: 2, spark: 0 },
-  rejected: { affection: 0, trust: 0, spark: 0 },
+  accepted: relationshipAt.accepted,
+  deferred: relationshipAt.deferred,
+  rejected: relationshipAt.rejected,
 } as const satisfies Record<string, Values>;
 
 /** `state` with the relationship values the confession reads, at 19:00. */
@@ -74,7 +74,7 @@ function agraAfterDates(): GameState {
   return agraDates ??= (() => {
     let state = finishEpisode(cityStart("agra"), "gt_agra_main_taj_mahal");
     for (const dateId of normalDates("agra").slice(0, 3)) state = playDate(state, dateId).state;
-    state = evaluateProgression(withRelationship(state, { affection: 2, trust: 1, spark: 0 }));
+    state = evaluateProgression(withRelationship(state, relationshipAt.stage2));
     expect(state.romanceStage).toBeGreaterThanOrEqual(2);
     return state;
   })();
@@ -122,7 +122,7 @@ describe("Golden Triangle rooftop dates (GT-3b)", () => {
   });
 
   it("is offered only at night, and takes the accepted outcome from confession_result", () => {
-    const evening = agraEvening({ affection: 8, trust: 4, spark: 4 });
+    const evening = agraEvening(relationshipAt.accepted);
     expect(getDateAvailability(validateGameState({ ...evening, travel: { ...evening.travel, minute: 12 * 60 } }), AGRA).available).toBe(false);
     const started = startDate(evening, AGRA);
     expect(started.activeDate).toMatchObject({ pendingOutcome: "accepted", resolutionMode: "fixed", randomPlan: [] });
@@ -214,7 +214,7 @@ describe("Golden Triangle rooftop dates (GT-3b)", () => {
     expect(getDateAvailability(atNight(agra), AGRA).available).toBe(false);
     let afterTaj = finishEpisode(agra, "gt_agra_main_taj_mahal");
     for (const dateId of normalDates("agra").slice(0, 3)) afterTaj = playDate(afterTaj, dateId).state;
-    afterTaj = evaluateProgression(withRelationship(afterTaj, { affection: 2, trust: 1, spark: 0 }));
+    afterTaj = evaluateProgression(withRelationship(afterTaj, relationshipAt.stage2));
     const noon = validateGameState({ ...afterTaj, travel: { ...afterTaj.travel, minute: 12 * 60 } });
     expect(getDateAvailability(noon, AGRA).available).toBe(false);
     const night = evening(afterTaj, outcomeValues.accepted);
@@ -448,7 +448,7 @@ describe("a confession after one in an earlier city (2026-11-15)", () => {
   const afterDates = (cityId: "agra" | "jaipur", episodeId: string): GameState => made.get(cityId) ?? (() => {
     let state = finishEpisode(cityStart(cityId), episodeId);
     for (const dateId of normalDates(cityId).slice(0, 3)) state = playDate(state, dateId).state;
-    state = evaluateProgression(withRelationship(state, { affection: 2, trust: 1, spark: 0 }));
+    state = evaluateProgression(withRelationship(state, relationshipAt.stage2));
     expect(state.romanceStage).toBeGreaterThanOrEqual(2);
     made.set(cityId, state);
     return state;

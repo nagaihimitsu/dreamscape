@@ -1,7 +1,8 @@
 import { describe, expect, it, onTestFinished } from "vitest";
 import { installRepeatableDate } from "../../tests/fixtures/repeatable-date";
 import { createDebugState } from "../dev/debug-state";
-import { dates } from "../content";
+import { dates, progression } from "../content";
+import { relationshipAt } from "../dev/scenario-builders";
 import {
   advanceDate, canConfessSuccessfully, chooseDate, confessionResult, evaluateProgression,
   finishDate, getDateAvailability, isEventVisible, startDate, validateGameState, type GameState,
@@ -74,7 +75,8 @@ describe("open romance progression", () => {
   });
 
   it("advances by the relationship and experience rather than particular event IDs, and never lowers a stage", () => {
-    const state = { ...initial(), affection: 10, trust: 5, spark: 5,
+    const top = progression.stages.find((stage) => stage.stage === 4)!;
+    const state = { ...initial(), affection: top.minAffection, trust: top.minTrust, spark: top.minSpark,
       playedDateIds: ["milano_cafe_01", "milano_brera_date_01", "milano_la_scala_date_01"] };
     const advanced = evaluateProgression(state);
     expect(advanced.romanceStage).toBe(4);
@@ -83,8 +85,9 @@ describe("open romance progression", () => {
 
   it.each([
     ["rejected", 20, -2, 10, ["milano_cafe_01"]],
-    ["deferred", 4, 2, 0, ["milano_cafe_01", "milano_la_scala_date_01"]],
-    ["accepted", 8, 4, 4, ["milano_cafe_01", "milano_la_scala_date_01", "milano_brera_date_01"]],
+    ["deferred", relationshipAt.deferred.affection, relationshipAt.deferred.trust, 0, ["milano_cafe_01", "milano_la_scala_date_01"]],
+    ["accepted", relationshipAt.accepted.affection, relationshipAt.accepted.trust, relationshipAt.accepted.spark,
+      ["milano_cafe_01", "milano_la_scala_date_01", "milano_brera_date_01"]],
   ] as const)("actually records %s instead of using affection alone", (outcome, affection, trust, spark, playedDateIds) => {
     const state = { ...initial(), romanceStage: 2 as const, affection, trust, spark, playedDateIds: [...playedDateIds] };
     expect(confessionResult(state)).toBe(outcome);

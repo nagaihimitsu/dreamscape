@@ -1,10 +1,10 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { dates, episodes as allEpisodes, progression } from "../../../src/content";
 import { conditionLeaves } from "../../../src/content/condition-schemas";
-import { nextMorning, playBattleToResult, withRelationship, wrongAnswer } from "../../../src/dev/scenario-builders";
+import { nextMorning, playBattleToResult, withRelationship, wrongAnswer, relationshipAt } from "../../../src/dev/scenario-builders";
 import { readGuide } from "../../fixtures/read-guide";
 import {
-  advanceDate, chooseDate, createGame, evaluateProgression, finishDate, getDateAvailability,
+  advanceDate, canConfessSuccessfully, chooseDate, createGame, evaluateProgression, finishDate, getDateAvailability,
   isEventVisible, startDate, taggedDateScene, validateGameState, type GameState,
 } from "../../../src/domain/game";
 import { beginTravelEvent, getTravelEventAvailability, isCompletedTravelEvent } from "../../../src/domain/travel-game";
@@ -194,7 +194,10 @@ describe("real-place optional dates", () => {
 
     let closer = playDate(checkpoints[3], "milano_la_scala_date_01", [0, 0]);
     closer = playDate(closer, "milano_brera_date_01", [0, 0]);
-    expect(closer.romanceStage).toBeGreaterThanOrEqual(3);
+    // A few more dates bring the relationship to stage 3 (2026-11-29: the stages on the journey's scale).
+    for (const id of ["milano_novecento_date_01", "milano_fondazione_prada_date_01", "milano_navigli_date_01"])
+      if (closer.romanceStage < 3) closer = playDate(closer, id, [0, 0]);
+    expect(closer.romanceStage, JSON.stringify({ affection: closer.affection, trust: closer.trust, spark: closer.spark })).toBeGreaterThanOrEqual(3);
     const laterLines: string[] = [];
     const later = playDate(closer, "milano_san_satiro_date_01", [2, 0], laterLines);
     expect(laterLines.join("\n")).toContain("彼女は反対側から身を寄せて、同じ見え方になる位置を探った。");
@@ -244,6 +247,14 @@ describe("real-place optional dates", () => {
     state = clearEpisode(state, "milano_finale");
     expect(state.playedDateIds).toEqual([...ids.slice(0, 3)]);
     expect(getDateAvailability(state, "milano_confession_01").available).toBe(true);
+    // Three dates open the confession, but the relationship grows over more of them (2026-11-29: the stages and the
+    // confession on one scale across the journey): more freely chosen destinations, still with zero quiz points.
+    const milanDates = dates.filter((date) => date.chapterId === "milano" && date.kind === "normal").map((date) => date.id);
+    for (const id of milanDates) {
+      if (canConfessSuccessfully(state)) break;
+      if (!state.playedDateIds.includes(id) && getDateAvailability(atNight(state), id).available) state = playDate(atNight(state), id, [0, 0]);
+    }
+    expect(canConfessSuccessfully(state), JSON.stringify({ affection: state.affection, trust: state.trust, spark: state.spark, dates: state.playedDateIds.length })).toBe(true);
     // The honest confession is free and succeeds once the existing history and affection qualify.
     state = playDate(state, "milano_confession_01", [2]);
     expect(state.endingReached).toBe(true);
@@ -259,15 +270,15 @@ describe("Milan's confession, played once like every date (2026-11-13)", () => {
   const afterThreeDates = () => threeDates ??= (() => {
     let state = clearEpisode(createGame(), "milano_duomo_episode");
     for (const id of ["milano_cafe_01", "milano_walk_01", "milano_night_01"]) state = playDate(state, id, [0, 0]);
-    state = evaluateProgression(withRelationship(state, { affection: 2, trust: 1, spark: 0 }));
+    state = evaluateProgression(withRelationship(state, relationshipAt.stage2));
     expect(state.romanceStage).toBeGreaterThanOrEqual(2);
     return state;
   })();
 
   it.each([
-    ["accepted", { affection: 8, trust: 4, spark: 4 }],
-    ["deferred", { affection: 4, trust: 2, spark: 0 }],
-    ["rejected", { affection: 0, trust: 0, spark: 0 }],
+    ["accepted", relationshipAt.accepted],
+    ["deferred", relationshipAt.deferred],
+    ["rejected", relationshipAt.rejected],
   ] as const)("after %s, the confession date is not offered again", (outcome, values) => {
     const before = evaluateProgression(withRelationship(afterThreeDates(), values));
     expect(getDateAvailability(before, confession)).toEqual({ available: true, reason: "" });
@@ -298,7 +309,7 @@ describe("Milan's confession, played once like every date (2026-11-13)", () => {
     let deferral: GameState | undefined;
     const deferred = () => deferral ??= (() => {
       const transcript: string[] = [];
-      const state = playDate(evaluateProgression(withRelationship(afterThreeDates(), { affection: 4, trust: 2, spark: 0 })), confession, [0], transcript);
+      const state = playDate(evaluateProgression(withRelationship(afterThreeDates(), relationshipAt.deferred)), confession, [0], transcript);
       expect(transcript).toContain("うれしい。だからこそ、その勢いで「うん」って言うのを待って。わたしはもう少し、自分の言葉で考えたい");
       expect(state.confessionStatus).toBe("deferred");
       return state;
@@ -320,7 +331,7 @@ describe("Milan's confession, played once like every date (2026-11-13)", () => {
     }, 60000);
 
     it("says not now when the confession's condition is not met: a final rejection", () => {
-      const morning = morningAfterReassurance({ affection: 4, trust: 2, spark: 0 });
+      const morning = morningAfterReassurance(relationshipAt.deferred);
       expect(startDate(morning, answer).activeDate).toMatchObject({ pendingOutcome: "rejected", resolutionMode: "fixed", randomPlan: [] });
       const transcript: string[] = [];
       const state = playDate(morning, answer, [2], transcript);
@@ -335,7 +346,7 @@ describe("Milan's confession, played once like every date (2026-11-13)", () => {
     }, 60000);
 
     it("says yes when it is met: the couple ending, its memory and the 「交際開始」 screen, from the map", () => {
-      const morning = morningAfterReassurance({ affection: 8, trust: 4, spark: 4 });
+      const morning = morningAfterReassurance(relationshipAt.accepted);
       const mode = ["walk", "tram", "taxi"].find((item) => getTravelEventAvailability(morning, answer, item).available)!;
       let state = applyPlayerAction(morning, (current) => beginTravelEvent(current, answer, mode, current.revision, () => 0), () => 0);
       expect(state.occasion).toMatchObject({ kind: "date", parts: ["date", "ending"] });

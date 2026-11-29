@@ -11,33 +11,33 @@
     },
     {
       "stage": 2,
-      "minAffection": 2,
-      "minTrust": 1,
-      "minSpark": 0,
+      "minAffection": 3,
+      "minTrust": 2,
+      "minSpark": 1,
       "minCompletedDates": 1,
       "playerSuffix": "さん"
     },
     {
       "stage": 3,
-      "minAffection": 4,
-      "minTrust": 2,
-      "minSpark": 2,
+      "minAffection": 7,
+      "minTrust": 8,
+      "minSpark": 6,
       "minCompletedDates": 2,
       "playerSuffix": ""
     },
     {
       "stage": 4,
-      "minAffection": 6,
-      "minTrust": 4,
-      "minSpark": 3,
+      "minAffection": 12,
+      "minTrust": 14,
+      "minSpark": 12,
       "minCompletedDates": 3,
       "playerSuffix": ""
     }
   ],
   "confession": {
-    "minAffection": 8,
-    "minTrust": 4,
-    "minSpark": 4,
+    "minAffection": 14,
+    "minTrust": 16,
+    "minSpark": 14,
     "minCompletedDates": 3
   },
   "memoryCallbacks": [],

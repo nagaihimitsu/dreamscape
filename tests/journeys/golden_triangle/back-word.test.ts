@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { dates } from "../../../src/content";
-import { clearCity, departFromClearedCity, finishEpisode, newJourney, withRelationship } from "../../../src/dev/scenario-builders";
+import { clearCity, departFromClearedCity, finishEpisode, newJourney, withRelationship, relationshipAt } from "../../../src/dev/scenario-builders";
 import { evaluateProgression } from "../../../src/domain/date-rules";
 import { advanceDate, chooseDate, dateChoiceDisplay, finishDate, startDate, validateGameState, type GameState } from "../../../src/domain/game";
 
@@ -34,7 +34,7 @@ const LOTUS = "gt_delhi_date_lotus_temple";
 /** The written word, or a reading of it, in any form. */
 const WORD = /まだ、?いたい|また、?いたい/u;
 /** The values that give an accepted confession (romance/progression.json; rooftop-dates.test.ts). */
-const ACCEPTED = { affection: 8, trust: 4, spark: 4 };
+const ACCEPTED = relationshipAt.accepted;
 
 /** Delhi after its first sightseeing, the given dates played (the Lotus Temple's with `answer`), then Agra's first sightseeing; the journey's first confession (Agra's) accepted at 19:00. */
 function acceptedConfession(withLotus: boolean, answer?: string): { lotus: string[]; confession: string[] } {
