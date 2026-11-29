@@ -157,6 +157,35 @@ export function eagerFiles(indexHtml: string): string[] {
   return [...files];
 }
 
+/**
+ * The addresses in the page, the manifest and the stylesheets that start at the site's root (`/assets/x.js`, not
+ * `./assets/x.js` or `//host/x`), as `file: address`. The build must work from any folder of any site (2026-11-29:
+ * the game may move to another homepage): every address of its own files is relative to index.html.
+ */
+export function findSiteRootPaths(files: readonly DistFile[]): string[] {
+  const rooted = (value: string) => value.startsWith("/") && !value.startsWith("//");
+  const found: string[] = [];
+  for (const file of files) {
+    if (file.text === null) continue;
+    const values = file.path === "index.html"
+      ? [...file.text.matchAll(/\s(?:src|href|content)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/giu)].map((match) => match[1] ?? match[2] ?? match[3])
+      : file.path === "manifest.webmanifest" ? manifestPaths(file.text)
+        : file.path.endsWith(".css") ? [...file.text.matchAll(/url\(\s*["']?([^"')]*)/giu)].map((match) => match[1])
+          : [];
+    for (const value of values) if (rooted(value.trim())) found.push(`${file.path}: ${value.trim()}`);
+  }
+  return found;
+}
+
+function manifestPaths(text: string): string[] {
+  try {
+    const manifest = JSON.parse(text) as { start_url?: unknown; scope?: unknown; icons?: { src?: unknown }[] };
+    return [manifest.start_url, manifest.scope, ...(manifest.icons ?? []).map((icon) => icon.src)].filter((value): value is string => typeof value === "string");
+  } catch {
+    return [];
+  }
+}
+
 /** The page's entry script (`assets/index-….js`, index.html's module script): it names the version of a page (the service worker, the offline list). */
 export function entryScript(indexHtml: string): string {
   const entry = eagerFiles(indexHtml).find((file) => file.endsWith(".js"));

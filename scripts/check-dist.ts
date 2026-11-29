@@ -4,7 +4,7 @@
  * (Debug ships only as lazily loaded files it alone opens), loads a journey's part
  * of the content on the title page or mixes two journeys' parts in a file, holds a
  * served file of a journey players cannot open yet (scripts/withheld-files.ts),
- * has a list for 「オフラインで遊ぶ」 (offline-files.json) that does not match its files, or
+ * has an address that starts at the site's root (the build must work from any folder), has a list for 「オフラインで遊ぶ」 (offline-files.json) that does not match its files, or
  * lacks the licence notices of the bundled libraries (see scripts/dist-guard.ts).
  * `npm run build` and `npm run verify` run it after `vite build`. It prints the sizes a
  * device takes in for each journey (scripts/offline-list-build.ts describeOfflineSizes).
@@ -15,7 +15,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import {
   checkDist, checkOfflineList, checkThirdPartyLicenses, describeDebugInGame, describeDebugOnTitle, describeFindings, describeJourneyParts, describeMiniGamesOnTitle,
-  describeOfflineList, describeWithheld, isTextAsset, miniGameMarkers,
+  describeOfflineList, describeWithheld, findSiteRootPaths, isTextAsset, miniGameMarkers,
   THIRD_PARTY_LICENSES_PATH, type DistFile,
 } from "./dist-guard";
 import { builtFile, describeOfflineSizes, type BuiltFile } from "./offline-list-build";
@@ -71,6 +71,11 @@ if (devOnly.length > 0) {
 }
 if (missing.length > 0) {
   console.error(`${folder}/index.html が読み込むファイルがビルドにありません: ${missing.join(", ")}`);
+  process.exit(1);
+}
+const rootPaths = findSiteRootPaths(files);
+if (rootPaths.length > 0) {
+  console.error(`${folder} に、サイトの一番上から始まるアドレスがあります（どのフォルダに置いても動くように、index.html からの相対で書きます）: ${rootPaths.join(", ")}`);
   process.exit(1);
 }
 if (onTitle.length > 0) {

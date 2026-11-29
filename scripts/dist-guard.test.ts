@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { describe, expect, it } from "vitest";
 import {
   checkDist, checkOfflineList, checkThirdPartyLicenses, debugEntryModules, describeDebugInGame, describeDebugOnTitle, describeFindings, describeJourneyParts,
-  describeMiniGamesOnTitle, describeOfflineList, describeWithheld, devOnlyMarkers, eagerFiles, findDebugCodeOnTitle, findDevOnlyCode, importedScripts, isDebugEntryChunk, isTextAsset,
+  describeMiniGamesOnTitle, describeOfflineList, describeWithheld, devOnlyMarkers, eagerFiles, findDebugCodeOnTitle, findSiteRootPaths, findDevOnlyCode, importedScripts, isDebugEntryChunk, isTextAsset,
   JOURNEY_PART_MARKER, journeyPartsIn, lazyDebugMarkers, miniGameMarkers, THIRD_PARTY_LICENSES_PATH, type DistFile,
 } from "./dist-guard";
 import { MINI_GAME_ENGINES, MINI_GAME_IDS } from "../src/minigames/registry";
@@ -119,6 +119,19 @@ describe("production build guard", () => {
       '<script src="./legacy.js"></script><script type="module">import "./inline"</script>',
       '<link rel="preload" href="./assets/font.woff2" as="font">',
     ].join("\n"))).toEqual(["assets/index-06YRtxEe.js", "assets/shared-a1.js", "assets/index-Cc3mH7MU.css"]);
+  });
+
+  it("finds the addresses that start at the site's root, so the build works from any folder (2026-11-29)", () => {
+    const page = `<link rel="icon" href="./favicon-16.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2">
+      <meta name="viewport" content="width=device-width"><script type="module" src="/assets/index-Aaaaaaaa.js"></script>`;
+    expect(findSiteRootPaths([
+      { path: "index.html", text: page },
+      { path: "manifest.webmanifest", text: JSON.stringify({ start_url: "./", icons: [{ src: "icon-192.png" }, { src: "/icon-512.png" }] }) },
+      { path: "assets/index-Bbbbbbbb.css", text: "a{background:url(./x.webp)}b{background:url('/assets/y.webp')}c{background:url(//cdn.example/z.png)}" },
+      { path: "assets/index-Aaaaaaaa.js", text: 'fetch("/elsewhere")' },
+      { path: "assets/title.webp", text: null },
+    ])).toEqual(["index.html: /assets/index-Aaaaaaaa.js", "manifest.webmanifest: /icon-512.png", "assets/index-Bbbbbbbb.css: /assets/y.webp"]);
+    expect(findSiteRootPaths([{ path: "index.html", text: '<script type="module" src="./assets/index-Aaaaaaaa.js"></script>' }])).toEqual([]);
   });
 
   it("reports the sample journey in generated content and in served image paths", () => {
