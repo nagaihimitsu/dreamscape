@@ -116,7 +116,7 @@
   background: var(--ds-glass-mark-on);
   color: var(--ds-glass-mark-full);
 }
-.dialogue-controls .text-button:focus-visible {
+.dialogue-controls .text-button:focus-visible:not([data-quiet-focus]) {
   outline: var(--ds-edge-thick) solid var(--ds-focus);
   outline-offset: 0;
   box-shadow: var(--ds-focus-halo);

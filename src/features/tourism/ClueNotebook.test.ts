@@ -10,7 +10,7 @@ import { readGuide } from "../../../tests/fixtures/read-guide";
 import { listPlayerActions } from "../../domain/player-action";
 import { discoverClue, getReadableDocumentIds } from "../../domain/tourism";
 import type { GameState } from "../../domain/game";
-import { ClueNotebook } from "./ClueNotebook";
+import { ClueBookPage } from "./ClueNotebook";
 import { shownNotebookClues } from "./notebook-clues";
 
 const landmark = landmarks.find((item) => item.cityId === "milano" && tourismClues.some((clue) => clue.landmarkId === item.id && clue.kind === "document"))!;
@@ -20,7 +20,7 @@ const offeredDocuments = (state: GameState) =>
   listPlayerActions(state).flatMap((action) => action.kind === "discover" && isDocument(action.clueId) ? [action.clueId] : []);
 /** The notebook as GameApp renders it for `state`: the clues it lists and the documents with 「資料を読む」. */
 function notebook(state: GameState) {
-  const markup = renderToStaticMarkup(createElement(ClueNotebook, {
+  const markup = renderToStaticMarkup(createElement(ClueBookPage, {
     landmarkId: state.activeTourism?.landmarkId, discoveredIds: state.discoveredClueIds,
     readableDocumentIds: getReadableDocumentIds(state), onDiscoverDocument: () => true, onClose: () => {},
   }));
@@ -62,7 +62,7 @@ describe("the documents a player can read in an observation", () => {
 describe("a reasoning quiz's clue book (2026-11-20 user decision)", () => {
   const battle = battles.find((item) => item.reasoning && item.landmarkId)!;
   const caseClueIds = battle.reasoning!.caseClueIds;
-  const markup = renderToStaticMarkup(createElement(ClueNotebook, {
+  const markup = renderToStaticMarkup(createElement(ClueBookPage, {
     landmarkId: battle.landmarkId!, discoveredIds: [], onClose: () => {},
     reasoning: { caseClueIds, claimText: "今朝、決まった運休です", selectedIds: [], maxSelections: 1, selectionEnabled: true,
       canToggle: () => true, onSelect: () => {} },

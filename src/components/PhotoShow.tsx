@@ -11,7 +11,7 @@ import "./photo-show.css";
 // small card): the picture on its pane of glass, smaller than the scene (2026-11-28 user decision: the photo goes with
 // the line, as a part of the words, not a turn of its own before them), right above the dialogue window, while its line
 // is on screen; the line writes itself on and reads on as any other, and a tap anywhere reads on. A photo just put in
-// the album flies into ≡メニュー as its line goes (PhotoShowFlight, drawn by JourneyHud). Presentation only, on every
+// the album flies into 「旅の記録」 as its line goes (PhotoShowFlight, drawn by JourneyHud). Presentation only, on every
 // reading of the line: the album takes the photo once (src/domain/album.ts). The photo card's status region
 // (AlbumPhotoNotice) says the photo is taken.
 
@@ -31,7 +31,7 @@ export const PhotoShowContext = createContext<PhotoShowCue>({});
 /** Where the print on screen is (its box in the window, without its coming-in scale): its flight starts there. */
 let shownPrint: { imageId: string; box: Box } | null = null;
 
-/** The photo whose print was on screen last, if it is `imageId` (GameApp: the print that flies into ≡メニュー as its line goes). */
+/** The photo whose print was on screen last, if it is `imageId` (GameApp: the print that flies into 「旅の記録」 as its line goes). */
 export const shownPrintOf = (imageId: string): Box | undefined => (shownPrint?.imageId === imageId ? shownPrint.box : undefined);
 
 /**

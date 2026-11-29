@@ -6,7 +6,6 @@ INCLUDE modules.ink
 // 後の道（スレーシュたちに会わない道）の二回目の噛み合いは、ミニゲーム「一緒に言う」（# minigame: say_together）。彼女の「せーの」に声を合わせ、そろい方で話が進む。
 // 最初の噛み合いの後、ドゥベイが元・放送係として、駅の運休の知らせ方を話す（手がかり gt_delhi_clue_dubey_announcement を、デートを初めて終えたときに頭の # on_done: で渡す。デリーを発つ日の駅前の推理クイズの証拠になる）。
 
-// 下書き（2026-11-18）：作者の確認待ち。確かめてほしいこと：authoring/journeys/golden_triangle/research/golden-triangle-station-scam-20261118/README.md
 // 【3】
 === gt_delhi_date_lodhi_garden ===
 # scene: date
@@ -126,7 +125,6 @@ INCLUDE modules.ink
         相手のいない電話に笑ううち、彼女の笑い声が、だんだん本物になっていった。
     }
 -
-// 下書き（2026-11-18）：作者の確認待ち。確かめてほしいこと：authoring/journeys/golden_triangle/research/golden-triangle-station-scam-20261118/README.md
 # speaker: narrator
 笑いがひと区切りすると、ドゥベイが二人のところへ来た。
 # speaker: heroine

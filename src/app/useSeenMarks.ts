@@ -15,14 +15,13 @@ const isWordMark = (id: string) => id.startsWith("word:");
  * What the player has looked at during this play (seen-marks.ts; GameApp): the held items in their open detail, the clues
  * in 手がかり帳 and the entries of 英語ノート; one not looked at has its dot (and 「NEW」). In this tab's memory only: a new
  * game, a load and Debug's return empty it (`forget`), and then everything there is counts as seen; what the player opens
- * is seen (`see`; the clue book while `notebook` is open). The dots of what is new, read from the game at each render.
+ * is seen (`see`; the clues as 手がかり帳's page shows: useNote). The dots of what is new, read from the game at each render.
  */
-export function useSeenMarks({ game, learning, learnedWords, notebook }: {
+export function useSeenMarks({ game, learning, learnedWords }: {
   game: GameState | null;
   learning: Learning;
   /** This device's words of the country in this journey (useLocalWords). */
   learnedWords: readonly string[];
-  notebook: boolean;
 }) {
   const [seenMarks, setSeenMarks] = useState<SeenMarks | null>(null);
   // The memory starts from everything there is, and what the player opens is seen.
@@ -38,9 +37,6 @@ export function useSeenMarks({ game, learning, learnedWords, notebook }: {
   useEffect(() => {
     if (game && !seenMarks) setSeenMarks(seenAll({ items: heldItemIds(game.inventory), clues: game.discoveredClueIds, english: englishIds, glossary: metTerms(game), album: albumIds, sns: snsIds }));
   });
-  useEffect(() => {
-    if (notebook && game) setSeenMarks((marks) => marks && markSeen(marks, "clues", game.discoveredClueIds));
-  }, [notebook, game]);
   const see = useCallback((kind: MarkKind, ids: readonly string[]) => setSeenMarks((marks) => marks && markSeen(marks, kind, ids)), []);
   const forget = useCallback(() => setSeenMarks(null), []);
   const questionMarks = englishIds.filter((id) => !isWordMark(id));

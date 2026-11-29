@@ -1,7 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { getCityContent, landmarks, tourismClues } from "../../content";
 import { notebookClues } from "./notebook-clues";
-import { Modal, ModalTitle } from "../../components/Modal";
 import { playSe } from "../../audio/sound-effects";
 import { ClueDetails } from "./ClueDetails";
 import { ClueImage } from "./ClueImage";
@@ -23,7 +22,30 @@ export interface NotebookReasoning {
   clues?: typeof tourismClues;
 }
 
-export function ClueNotebook({
+/** What 手がかり帳's page shows: the place or the city finale's city, the clues found, a reasoning quiz's case file. */
+export interface ClueBookProps {
+  landmarkId?: string;
+  cityId?: string;
+  discoveredIds: string[];
+  onObserve?: () => void;
+  /** The documents listed for reading now (getReadableDocumentIds); the unread ones get 「資料を読む」. */
+  readableDocumentIds?: readonly string[];
+  onDiscoverDocument?: (id: string) => boolean;
+  reasoning?: NotebookReasoning;
+}
+
+/** Where 手がかり帳's clues are from, over the note's title on its page: the landmark, else the city finale's city. */
+export function clueBookPlace({ landmarkId, cityId }: Pick<ClueBookProps, "landmarkId" | "cityId">): string {
+  return landmarks.find((item) => item.id === landmarkId)?.nameJa ?? (cityId ? getCityContent(cityId).city.nameJa : "旅の記録");
+}
+
+/**
+ * 手がかり帳 (S1, S6): a page of 「ノート」 while a sightseeing guide or a battle offers it (NoteDialog; 2026-11-29 user
+ * decision: one with the note, the header's own mark gone). The clue shown, one at a time (‹ ›, the picker), a reasoning
+ * quiz's claim and case file with its choice of evidence and 「推理に戻る」 (`onClose`: the note closes), or 「観光に戻って
+ * 調べる」 back to the observation.
+ */
+export function ClueBookPage({
   landmarkId,
   cityId,
   discoveredIds,
@@ -32,18 +54,7 @@ export function ClueNotebook({
   readableDocumentIds = [],
   onDiscoverDocument,
   reasoning,
-}: {
-  landmarkId?: string;
-  cityId?: string;
-  discoveredIds: string[];
-  onClose: () => void;
-  onObserve?: () => void;
-  /** The documents listed for reading now (getReadableDocumentIds); the unread ones get 「資料を読む」. */
-  readableDocumentIds?: readonly string[];
-  onDiscoverDocument?: (id: string) => boolean;
-  reasoning?: NotebookReasoning;
-}) {
-  const landmark = landmarks.find((item) => item.id === landmarkId);
+}: ClueBookProps & { onClose: () => void }) {
   const clues = notebookClues({
     landmarkId, cityId, discoveredIds, readableDocumentIds, caseClueIds: reasoning?.caseClueIds, clues: reasoning?.clues,
   });
@@ -65,21 +76,7 @@ export function ClueNotebook({
   // The mark over it (a reasoning quiz's, a city finale's) already says it was heard: no heading of its kind says it again.
   const marked = !!reasoning || !!cityId;
   return (
-    <Modal
-      labelledBy="cluebook-title"
-      onClose={onClose}
-      className={`clue-notebook${reasoning ? " case-notebook" : ""}`}
-      closeOnBackdrop
-    >
-      <ModalTitle
-        id="cluebook-title"
-        className="cluebook-header"
-        eyebrow={landmark?.nameJa ?? (cityId ? getCityContent(cityId).city.nameJa : "旅の記録")}
-        onClose={onClose}
-        closeTestId="cluebook-close"
-      >
-        手がかり帳
-      </ModalTitle>
+    <>
       {reasoning?.claimText && (
         <aside
           className="case-context"
@@ -192,6 +189,6 @@ export function ClueNotebook({
       {!reasoning && onObserve && (
         <div className="clue-footer"><button className="secondary" onClick={onObserve}>観光に戻って調べる</button></div>
       )}
-    </Modal>
+    </>
   );
 }

@@ -125,11 +125,11 @@ import { useSaveLoad } from "./useSaveLoad";
 import { RecordsDialogs, useRecords } from "./RecordsDialogs";
 import { usePhotoNotice } from "./usePhotoNotice";
 import { useMiniGameEnvironment } from "./useMiniGameEnvironment";
-import { sceneOnScreen } from "./scene-on-screen";
+import { clueBookOffered, sceneOnScreen } from "./scene-on-screen";
 import { encounterScreenView } from "./encounter-view";
 import { JourneyStage } from "./JourneyStage";
 import { RomanceEnding } from "./RomanceEnding";
-import { SceneClueNotebook } from "./SceneClueNotebook";
+import { sceneClueBook } from "./scene-clue-book";
 import { SaveLoadDialogs } from "./SaveLoadDialogs";
 
 /** 最初の3分の計測's note (Debug mode only): its own chunk, loaded when ゲームの設定 shows it (scripts/dist-guard.ts). */
@@ -274,9 +274,8 @@ export function GameApp({
   // The line on screen (its frame): its cards and its photo show while it is.
   const lineFrame = lineFrameOnScreen(game);
   const learnedWords = useLocalWords(storage, lineFrame);
-  const [notebook, setNotebook] = useState(false);
   // What the player has looked at during this play, and the dots of what is new (useSeenMarks.ts).
-  const seen = useSeenMarks({ game, learning, learnedWords: learnedWords.learned, notebook });
+  const seen = useSeenMarks({ game, learning, learnedWords: learnedWords.learned });
   // The cards and tabs of the line on screen (useLineCards.ts).
   const lineCards = useLineCards({ game, lineFrame, covered: momentCovers, learnedWords, see: seen.see, showToast: session.showToast });
   const { travelToEvent, returnToHotel, restAtDayEnd, playMove, playing: travelEffectPlaying, nightLeaving, nightLeavingClock, riding, nightVisual, effects: travelEffects } = useTravelEffects({
@@ -286,7 +285,9 @@ export function GameApp({
   // The day's end: the night screen, or the game's own rest (useDayEnd.ts).
   const { dayEnd, nightSns, nightScreen, forgetNight } = useDayEnd({ game, travelEffectPlaying, restAtDayEnd, notice, setNotice });
   // 「ノート」 (useNote.ts): its page, none while it is closed.
-  const note = useNote({ game, journeyId, learning, learnedWords: learnedWords.learned, seen });
+  // 手がかり帳 is its page while the scene on screen offers it (2026-11-29).
+  const cluesOffered = clueBookOffered(game);
+  const note = useNote({ game, journeyId, learning, learnedWords: learnedWords.learned, seen, clues: cluesOffered });
   const [confirmDeparture, setConfirmDeparture] = useState(false);
   const [settings, setSettings] = useState(false);
   // 「セーブ・ロード」 and the ways out of the game it holds (useSaveLoad.ts).
@@ -392,7 +393,7 @@ export function GameApp({
     // double tap on 「ロード」 or 「ロードする」 must not read the restored line on.
     holdTaps();
     setSceneEpoch((epoch) => epoch + 1);
-    setNotebook(false);
+    note.closeClues();
   }
   /** 「戻る」 of Debug's 「移動画面に戻りますか？」: the remembered free-time state replaces the game (saved as an action is). */
   function returnToFreeTime() {
@@ -410,7 +411,7 @@ export function GameApp({
     // As after a load: the undone scene's relationship change goes, the clue book closes, and the
     // free-time screen that appears under the finger takes no tap for a moment.
     setShownChange(null);
-    setNotebook(false);
+    note.closeClues();
     holdTaps();
   }
   /**
@@ -515,7 +516,7 @@ export function GameApp({
   const currentDate = dates.find((date) => date.id === active?.dateId);
   // What the story scene on screen is, its photo and background (scene-on-screen.ts).
   const scene = sceneOnScreen(game, !!moments.packingScene);
-  const { encounter, reasoningRule, currentLandmarkId, canObserve, cityNotebook } = scene;
+  const { encounter, reasoningRule, currentLandmarkId } = scene;
   const currentCity = game ? getCityContent(game.currentCityId) : undefined;
   // Before the trip starts, the heading names the selected journey's first city.
   const editionCityName = currentCity?.city.nameJa ?? getJourney(journeyId)?.cities[0].nameJa;
@@ -564,6 +565,8 @@ export function GameApp({
         seenItemIds={seen.marks?.items}
         onItemsSeen={(ids) => seen.see("items", ids)}
         noteNew={note.newPages.map((page) => NOTE_PAGE_NAMES[page])}
+        noteGleam={clues.gleam}
+        noteClues={cluesOffered}
         // 「…を手に入れました」 waits while the notices over a story scene show (one under the header at a time), and while a
         // line's item card (# item_show:, # item_out:) shows or flies into the bag, and under the title card or a ride's art.
         holdNotices={momentCovers || (!!shownPhotoNotice && !shownPhotoNotice.flown) || !!printFlight || !!lineItemId || !!itemLeave || !!lineItemOutId || !!itemOutLeave}
@@ -688,7 +691,7 @@ export function GameApp({
               game.discoveredClueIds.includes(id) ||
               commit((state) => discoverClue(state, id, game.revision))
             }
-            onNotebook={() => setNotebook(true)}
+            onNotebook={note.openClues}
             onBattle={() =>
               commit((state) => proceedFromTourism(state, game.revision, nextRomanceRoll))
             }
@@ -709,7 +712,7 @@ export function GameApp({
             speed={speed}
             onSpeed={setSpeed}
             onNotebook={
-              canObserve || cityNotebook ? () => setNotebook(true) : undefined
+              cluesOffered ? note.openClues : undefined
             }
             onAdvance={() =>
               commit((state) => advanceBattle(state, game.revision))
@@ -840,10 +843,10 @@ export function GameApp({
       {screenCreditsOpen && <ScreenCredits scenePhoto={scene.scenePhoto} photos={creditPhotos} factSources={scene.explanationSources} answer={scene.screenAnswer}
         clues={scene.screenClues} onAllCredits={() => setCreditsOpen(true)}
         onClose={() => setScreenCreditsOpen(false)} />}
-      {notebook && game && (canObserve || cityNotebook) && <SceneClueNotebook game={game} scene={scene} commit={commit} onClose={() => setNotebook(false)} />}
       {note.tab && game && note.pages.length > 0 && <NoteDialog pages={note.pages} tab={note.tab} onTab={note.openPage}
         game={game} learning={learning} learnedWords={learnedWords.learned} readAloud={readAloud}
         glossary={note.glossary && { ...note.glossary, revealAll: debugMarks }}
+        clueBook={cluesOffered ? sceneClueBook(game, scene, commit, note.close) : undefined}
         newPages={note.newPages} onClose={note.close} />}
       <SaveLoadDialogs saveLoad={saveLoad} session={session} saves={saves} storage={storage} journeyId={journeyId} isDebug={isDebug}
         onSwitchJourney={onSwitchJourney} displaySettings={displaySettings} offline={offline} oldDataStorage={oldDataStorage} loadSavedGame={loadSavedGame} />

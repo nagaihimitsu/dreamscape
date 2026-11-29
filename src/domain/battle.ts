@@ -721,9 +721,8 @@ export type BattleChrome = {
   /** The 「次へ進む」 (or 「問題へ進む」, 「結果を見る」) button under the line: the end of a part (before a call, the result, or a part's end before the first stop). */
   advance: { label: string; testId: "battle-advance" | "reasoning-rebuttal-advance" } | null;
   /**
-   * 手がかり帳 in the header, the battle's only one (user decision 2026-11-11): the header shows it at a choice
-   * (hud-view.ts: the talk's choices, a question, the reasoning stop) and keeps its room otherwise. Never during a
-   * rebuttal, which leads straight into the proof.
+   * 手がかり帳 as a page of 「ノート」 (GameApp; 2026-11-29 user decision, before a mark of its own in the header):
+   * never during a rebuttal, which leads straight into the proof.
    */
   notebookTab: boolean;
 };

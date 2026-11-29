@@ -8,11 +8,25 @@ import {
   getActiveBattleContent,
   getBattleObservationLandmarkId,
   battleBackgroundId,
+  battleChrome,
 } from "../domain/battle";
 import type { GameState } from "../domain/game";
 import { placeDisplayName, sceneBackdropPhoto } from "../features/journey/travel-labels";
 import { shownNotebookClues } from "../features/tourism/notebook-clues";
 import type { ScreenAnswer } from "../features/journey/PhotoCredits";
+
+/**
+ * Whether the scene on screen offers 手がかり帳 (2026-11-29 user decision: a page of 「ノート」, no mark of its own in the
+ * header): a sightseeing visit's (its guide and observation) and a battle's at a landmark or a city finale, except a
+ * rebuttal's lines (battleChrome). Read from the game alone, before the screen's other parts (useNote).
+ */
+export function clueBookOffered(game: GameState | null): boolean {
+  if (!game || game.activeEncounter || game.activeEpilogue) return false;
+  const battle = game.activeBattle ? getActiveBattleContent(game.activeBattle).battle : undefined;
+  const landmarkId = game.activeTourism?.landmarkId ?? battle?.landmarkId;
+  if (!landmarks.some((landmark) => landmark.id === landmarkId) && battle?.scope !== "city_finale") return false;
+  return !!game.activeTourism || (!!game.activeBattle && !!battle && battleChrome(game.activeBattle, battle).notebookTab);
+}
 
 /** The encounter on screen (GameApp shows EncounterScreen for it): its run, its definition and where it is drawn. */
 export type EncounterOnScreen = NonNullable<ReturnType<typeof encounterOnScreen>>;
