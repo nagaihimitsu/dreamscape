@@ -101,27 +101,27 @@
       "sources": [
         {
           "publisher": "Travel India Smart",
-          "title": "Common India Travel Scams in 2026 and How to Spot Them",
+          "title": "India Travel Scams in 2026 and How to Spot Them",
           "url": "https://www.travelindiasmart.com/trip-planning/india-travel-scams-2026",
-          "checkedAt": "2026-11-08",
+          "checkedAt": "2026-11-18",
           "claimType": "documented_fact",
-          "claimJa": "ニューデリー駅では「列車は運休、振り替えは上の階で」と声をかけ、近くの路地の私設の旅行会社へ連れて行く手口がある。対策は電光掲示板と公式アプリで確かめ、黒い上着の検札係や駅長に聞くこと。"
+          "claimJa": "ニューデリー駅では「列車は運休、振り替えは上の階で」と声をかけ、近くの路地の私設の旅行会社へ連れて行く手口がある。対策は電光掲示板と IRCTC のアプリで確かめ、黒い上着の検札係や駅長に聞くこと。"
         },
         {
-          "publisher": "Travel Trends Today",
-          "title": "Indiatourism Delhi office curbs cheating of foreign tourists",
-          "url": "https://www.traveltrendstoday.in/indiatourism-delhi-office-curbs-cheating-of-foreign-tourists",
-          "checkedAt": "2026-11-08",
+          "publisher": "Bennion Kearny",
+          "title": "Delhi Indian Railway Ticket Scam",
+          "url": "https://www.bennionkearny.com/?p=554",
+          "checkedAt": "2026-11-18",
           "claimType": "documented_fact",
-          "claimJa": "政府の観光案内所を装う事務所が外国人旅行者をだましてきたため、インド政府観光局は駅などに正しい案内所を示す表示を置いた。"
+          "claimJa": "客引きが「外国人向けの窓口は改装中で閉まっている」「道の向かいに移った」などと言い、上の階の外国人向け窓口へ行かせない手口がある（旅行ガイドの記述、2017年）。"
         },
         {
-          "publisher": "erail.in",
-          "title": "Foreign Tourists Train Reservation & Facilities in Indian Railway",
-          "url": "https://erail.in/info/ticket-booking-foreign-tourist/207",
-          "checkedAt": "2026-11-08",
+          "publisher": "Indian Railways",
+          "title": "Facilities for International Tourist",
+          "url": "https://www.indianrail.gov.in/international_Tourist.html",
+          "checkedAt": "2026-11-18",
           "claimType": "documented_fact",
-          "claimJa": "外国人旅行者向けの窓口（International Tourist Bureau）は、ニューデリー駅の2階にある。"
+          "claimJa": "外国人旅行者向けの窓口（International Tourist Bureau）は、ニューデリー駅の駅舎の First Floor（日本式の2階）にある（公式ページの記述）。"
         }
       ]
     },
@@ -166,7 +166,7 @@
           "url": "https://www.indianrail.gov.in/international_Tourist.html",
           "checkedAt": "2026-11-18",
           "claimType": "documented_fact",
-          "claimJa": "ニューデリー駅の International Tourist Bureau は駅舎の First Floor（日本式の2階）にあり、2014年12月から24時間開いている（公式ページの記述。今も24時間かは未確認）。"
+          "claimJa": "ニューデリー駅の International Tourist Bureau は、駅舎の First Floor（日本式の2階）にある（公式ページの記述）。"
         }
       ]
     },

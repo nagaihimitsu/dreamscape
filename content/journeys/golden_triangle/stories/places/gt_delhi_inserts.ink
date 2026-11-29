@@ -480,7 +480,6 @@ INCLUDE modules.ink
 次は、バスって言うんだよ。最初の一個の前に
 -> END
 
-// 下書き（2026-11-18）：作者の確認待ち。確かめてほしいこと：authoring/journeys/golden_triangle/research/golden-triangle-station-scam-20261118/README.md
 // （この場面で変えたのは、下の3行のコメント、# priority:（-2 から -3 へ）、3つの選択肢の後の行き先（-> across_the_road をやめ、合流して -> END）だけ。across_the_road 以降は gt_delhi_depart_scam_office へ移した）
 // 都市の出発の前：ニューデリー駅前の「劇場」（−3。全員が通る導入）
 // 旅行者を狙う組織的な詐欺（「列車は運休」「本当の窓口は向かい」と言って近くの路地の私設の旅行会社へ連れて行き、何倍もの値段のツアーを売る）。
@@ -550,7 +549,6 @@ Agra? Your train is cancelled today.
     でも……もし本当だったら。乗り遅れたら、アーグラの宿も、全部ずれちゃう
 - -> END
 
-// 下書き（2026-11-18）：作者の確認待ち。確かめてほしいこと：authoring/journeys/golden_triangle/research/golden-triangle-station-scam-20261118/README.md
 // 【4】都市の出発：道1（ロディ・ガーデンでドゥベイの話を聞いた人）。推理クイズB（矛盾追及）。
 // battles/catalog.json の gt_delhi_special_station_battle の storyId がこの knot を指す。主張・追及は手伝いの knot _claim・_press。
 // 道を渡る前に見抜くので、案内所の場面 gt_delhi_depart_scam_office（# when: not clue …）は流れない。
@@ -715,7 +713,6 @@ Thank you. We'll check it ourselves.
 次は、わたしが先に気づく番だからね
 -> END
 
-// 下書き（2026-11-18）：作者の確認待ち。確かめてほしいこと：authoring/journeys/golden_triangle/research/golden-triangle-station-scam-20261118/README.md
 // 推理クイズ gt_delhi_depart_scam_quiz の主張（手伝いの knot。手がかり帳には相手の台詞が出る）。
 === gt_delhi_depart_scam_quiz_claim ===
 # background: gt_bg_delhi_station_front
@@ -727,7 +724,6 @@ Thank you. We'll check it ourselves.
 だから駅の者が、こうして外で、お一人ずつお知らせしているんです
 ->->
 
-// 下書き（2026-11-18）：作者の確認待ち。確かめてほしいこと：authoring/journeys/golden_triangle/research/golden-triangle-station-scam-20261118/README.md
 // 推理クイズ gt_delhi_depart_scam_quiz の追及（手伝いの knot）。彼女が問い、青年は名札を見せる（はずれのカードへの誘い）。
 === gt_delhi_depart_scam_quiz_press ===
 # background: gt_bg_delhi_station_front
@@ -742,7 +738,6 @@ Thank you. We'll check it ourselves.
 青年は、首から下げた名札を指でつまんで、こちらに見せた。
 ->->
 
-// 下書き（2026-11-18）：作者の確認待ち。確かめてほしいこと：authoring/journeys/golden_triangle/research/golden-triangle-station-scam-20261118/README.md
 // （今の gt_delhi_depart_scam の across_the_road 以降を移した場面。文の変わらない行は、声の ID もそのまま）
 // 【4】都市の出発：道2・道3（ドゥベイの話を聞いていない人）。偽の案内所。出典は scenes/catalog.json の gt_delhi_depart_scam_office。
 // 道2（rel spark が仮のしきい値以上）：彼女がノートの筆跡を見抜き、手付金は払わない。
@@ -794,7 +789,7 @@ Thank you. We'll check it ourselves.
 # speaker: narrator
 # photo: gt_album_d125 # photo_caption: 偽の案内所と、三年分同じ字のノート # photo_with: gt_delhi_scam_suit_man
 男は分厚いノートを机に置いた。ここで旅を決めた人たちの感想だという。開くと、日本語がびっしり並んでいた。
-// 道2の条件：rel spark のしきい値 6 は仮（作者があとで計算して決める。README の「作者に確かめてほしいこと」5）。
+// 道2の条件：rel spark 6 以上（2026-11-29 に決めた。デリーでデートを1〜2回、気持ちの通う選び方で過ごした二人が届く高さ）。
 { cond("rel spark >= 6"):
     -> sees_through
 - else:
@@ -989,7 +984,6 @@ No, thank you.
     -> gt_delhi_depart_scam_reply_half ->
 - -> END
 
-// 下書き（2026-11-18）：作者の確認待ち。確かめてほしいこと：authoring/journeys/golden_triangle/research/golden-triangle-station-scam-20261118/README.md
 // 手伝いの knot（頭の札なし）。案内所の場面の道2と道3の両方から呼ぶ（声の ID のある行を1か所に置くため）。駅前に戻り、荷運びの男に会う。
 === gt_delhi_depart_scam_back_at_station ===
 # background: gt_bg_delhi_station_front
@@ -1004,7 +998,6 @@ No, thank you.
 男が顎で示した電光掲示板に、アーグラ行きの列車が出ていた。定刻。発車番線も、ちゃんと表示されている。
 ->->
 
-// 下書き（2026-11-18）：作者の確認待ち。確かめてほしいこと：authoring/journeys/golden_triangle/research/golden-triangle-station-scam-20261118/README.md
 // 手伝いの knot。ホームの検札係と、ベンチの彼女。地の文を一つ直した（「黒い上着の検札係」→「黒い上着を羽織った検札係」。声なし）。
 === gt_delhi_depart_scam_on_platform ===
 # background: gt_bg_delhi_station
@@ -1036,7 +1029,6 @@ No, thank you.
 ……疑うのは疲れるけど、全部を疑うようには、なりたくないな
 ->->
 
-// 下書き（2026-11-18）：作者の確認待ち。確かめてほしいこと：authoring/journeys/golden_triangle/research/golden-triangle-station-scam-20261118/README.md
 // 手伝いの knot。案内所の場面の終わりの返事「もっと早く止めればよかった」（道2・道3）。
 === gt_delhi_depart_scam_reply_stop ===
 # speaker: heroine
@@ -1044,7 +1036,6 @@ No, thank you.
 ううん。一人で全部背負わないで。止められなかったのは、わたしも同じ。次は、二人で、先に掲示板を見よう
 ->->
 
-// 下書き（2026-11-18）：作者の確認待ち。確かめてほしいこと：authoring/journeys/golden_triangle/research/golden-triangle-station-scam-20261118/README.md
 // 手伝いの knot。案内所の場面の終わりの返事「半分ずつ信じよう」（道2・道3）。
 === gt_delhi_depart_scam_reply_half ===
 # speaker: heroine
@@ -1106,7 +1097,6 @@ No, thank you.
 # speaker: gt_delhi_hotel_owner
 # phone: received
 追伸。駅前で、運休だと言われても、信じないように。毎年、うちのお客さんの誰かが引っかかるので
-// 下書き（2026-11-18）：作者の確認待ち。確かめてほしいこと：authoring/journeys/golden_triangle/research/golden-triangle-station-scam-20261118/README.md
 // （案内所の場面を見た道2・道3は今の行。駅前の推理クイズで見抜いた道1は、新しい行）
 { cond("seen gt_delhi_depart_scam_office"):
     # speaker: heroine
