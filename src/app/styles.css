@@ -1033,6 +1033,9 @@ footer span {
   text-wrap: balance;
 }
 .modal-title-text { min-width: 0; }
+/* A phrase a title keeps on one line, wrapping only between such phrases (「出典・／権利の一覧」, not 「出典・権／利の一覧」
+   beside 「× 閉じる」 at 320 px). */
+.keep-phrase { white-space: nowrap; }
 .modal-title-text .eyebrow { margin: 0; line-height: var(--ds-leading-body); }
 /* 「閉じる」 in the title bar: a secondary pressable with the × (§2.3, §2.5), 44 px, the same pane to press. */
 .modal-close {

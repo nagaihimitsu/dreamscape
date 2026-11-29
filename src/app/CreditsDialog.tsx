@@ -218,7 +218,7 @@ export function CreditsDialog({ onClose }: { onClose: () => void }) {
   const [movies] = useState(movieCredits);
   const licences = useThirdPartyLicenses();
   return <Modal labelledBy="credits-title" className="credits-modal" onClose={onClose} settlePresses closeOnBackdrop>
-    <ModalTitle id="credits-title" onClose={onClose} closeTestId="credits-close">出典・権利の一覧</ModalTitle>
+    <ModalTitle id="credits-title" onClose={onClose} closeTestId="credits-close"><span className="keep-phrase">出典・</span><wbr /><span className="keep-phrase">権利の一覧</span></ModalTitle>
     <CreditsList photos={photos} sounds={sounds} music={music} ambience={ambience} voices={voices} movies={movies} licences={licences} />
   </Modal>;
 }
