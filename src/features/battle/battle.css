@@ -332,144 +332,46 @@
   .battle-screen[data-talk]:is([data-phase="question"], [data-phase="feedback"]) .battle-paper-shell > .battle-window { align-self: stretch; }
 }
 
-/* A result (2026-11-25 user decision: part of the place, not a sheet laid over it). The stage gives its room to the
-   place's picture; the outcome and the score stand over it in light words; the rest (the trip's milestone,
-   what to do next) is a glass card at the foot (styles.css's glass surfaces). Its choices sit at the card's bottom in
-   thumb reach (2026-11-14, the phone UI audit: they floated mid-card) under the part that scrolls when the result is
-   long (an open breakdown, enlarged text); if even that leaves too little, the whole result scrolls. */
+/* A result (BattleResult, 2026-11-29 user decision: a night card as 「ホテルで休みました。」, night-rest.css .night-card): the
+   place's picture stays on, dimmed under the card's veil; the stage and the paper give way (the card is in document.body). */
 .battle-screen[data-phase="result"] .battle-stage { display: none; }
-.battle-screen[data-phase="result"] .battle-backdrop { opacity: var(--ds-opacity-strong); }
-.battle-screen[data-phase="result"] .battle-paper {
-  display: flex;
-  flex-direction: column;
-  width: min(100% - var(--ds-space-6), var(--ds-width));
-  max-width: none;
-  margin: 0 auto;
-  padding: 0 0 var(--ds-space-1);
-  border: 0;
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
-}
-.battle-result {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  min-height: 0;
-  padding: 0;
-}
-.battle-result-heading {
-  position: relative;
-  display: flex;
-  flex: 1 0 auto;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: var(--ds-space-6) var(--ds-space-2) var(--ds-space-6);
-  color: var(--ds-glass-mark-full);
-  text-align: center;
-  text-shadow: var(--ds-scene-text-shadow);
-}
-/* A soft shade behind the light words, whatever the picture (no edge: it fades out). */
-.battle-result-heading::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0 -12px;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--ds-shade) 55%, transparent), color-mix(in srgb, var(--ds-shade) 25%, transparent) 60%, transparent);
-  pointer-events: none;
-}
-.battle-result-heading .eyebrow {
-  display: flex;
-  align-items: center;
-  gap: var(--ds-space-2);
-  margin: 0;
-  color: color-mix(in srgb, var(--ds-light) 88%, transparent);
-  font-size: var(--ds-text-small);
-  font-weight: var(--ds-weight-bold);
-  letter-spacing: var(--ds-tracking-4);
-}
-.battle-result-heading .eyebrow::before,
-.battle-result-heading .eyebrow::after {
-  content: "";
-  width: 32px;
-  height: var(--ds-edge-thin);
-  background: var(--ds-hairline);
-  box-shadow: none;
-}
+.battle-screen[data-phase="result"] .battle-paper { display: none; }
+/* The outcome, the score and the milestone in white words on the night (--ds-on-dark about 16:1 on its veil). */
 .battle-result .outcome {
-  margin: var(--ds-space-2) 0 0;
-  color: var(--ds-glass-mark-full);
+  margin: 0;
+  color: var(--battle-outcome-ink);
   font-size: var(--result-outcome-size);
   font-weight: var(--ds-weight-regular);
   line-height: var(--ds-leading-tight);
   letter-spacing: var(--ds-tracking-2);
+  animation: battle-result-word var(--motion-slow) var(--ease-out) backwards;
 }
 /* Every question answered right: the word in a soft white light. */
-.battle-result[data-outcome="perfect"] .outcome {
-  color: var(--battle-outcome-ink);
-  text-shadow: var(--ds-scene-text-shadow), 0 0 22px color-mix(in srgb, var(--ds-light) 70%, transparent);
-}
-.battle-result .battle-score {
-  justify-content: center;
-  gap: var(--ds-space-2);
-  margin: var(--ds-space-1) 0 0;
-  color: var(--ds-glass-mark-full);
-}
+.battle-result[data-outcome="perfect"] .outcome { text-shadow: 0 0 22px color-mix(in srgb, var(--ds-light) 70%, transparent); }
+.battle-result .battle-score { justify-content: center; margin: var(--ds-space-2) 0 0; color: var(--ds-on-dark); }
 .battle-result .battle-score strong { font-size: var(--result-score-size); }
-.battle-result .battle-score > span { font-size: var(--ds-text-body); font-weight: var(--ds-weight-medium); letter-spacing: var(--ds-tracking-2); }
-/* It may give way down to its choices and a few lines of the part that scrolls (its least height). */
-.battle-result-card {
-  display: flex;
-  flex: 0 1 auto;
-  flex-direction: column;
-  padding: var(--ds-space-4) var(--ds-space-4) var(--ds-space-4);
-}
-.battle-result-body {
-  flex: 0 1 auto;
-  min-height: 4.5em;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-.battle-result-foot {
-  display: grid;
-  flex: none;
-  gap: var(--ds-space-2);
-}
-.battle-result-body + .battle-result-foot { padding-top: var(--ds-space-4); }
-.battle-result-actions {
-  display: grid;
-  gap: var(--ds-space-2);
-}
-.next-story-battle-note {
+.battle-result .battle-score > span { color: var(--ds-on-dark-muted); font-size: var(--ds-text-body); font-weight: var(--ds-weight-medium); letter-spacing: var(--ds-tracking-2); }
+/* The milestone as the recap's record: its title, then its lines. */
+.battle-result .episode-clear { width: 100%; margin-top: var(--ds-space-8); padding: 0; border-radius: 0; background: none; text-align: center; }
+.battle-result .episode-clear h2 {
   margin: 0;
-  font-size: var(--ds-text-note);
-  line-height: var(--ds-leading-body);
+  color: var(--ds-on-dark);
+  font-size: var(--ds-text-large);
+  font-weight: var(--ds-weight-medium);
+  line-height: var(--ds-leading-reading);
+  letter-spacing: var(--ds-tracking-2);
 }
-.battle-result-actions .secondary { margin-top: 0; }
-/* The result comes in: the outcome and the score rise into place, the card follows (nothing pressable moves; its
-   buttons show at once). */
-.battle-result-heading { animation: ds-rise-in var(--motion-short) var(--ease-out); }
-.battle-result .outcome { animation: battle-result-word var(--motion-slow) var(--ease-out) backwards; }
-/* The card only rises (its opacity stays whole, so its glass blurs the place from the first frame). */
-.battle-result-card { animation: ds-rise-in var(--motion-short) var(--ease-out); }
+.battle-result .episode-clear > p { margin: var(--ds-space-2) 0 0; color: var(--ds-on-dark); font-size: var(--ds-text-note); line-height: var(--ds-leading-reading); }
+.battle-result .next-story-battle-note { margin: var(--ds-space-4) 0 0; color: var(--ds-on-dark); font-size: var(--ds-text-note); line-height: var(--ds-leading-body); }
+/* Several ways on: the night screen's panes of glass (night-rest.css .night-screen-actions). */
+.battle-result .battle-result-actions { margin-top: var(--ds-space-6); }
 /* The word opens out from close letters, as a title card does. */
 @keyframes battle-result-word {
   from { opacity: 0; letter-spacing: -0.02em; }
 }
-.battle-screen[data-reduce-motion="true"] :is(.battle-result-heading, .battle-result .outcome, .battle-result-card) { animation: none; }
+.battle-result.is-reduced .outcome { animation: none; }
 @media (prefers-reduced-motion: reduce) {
-  .battle-screen :is(.battle-result-heading, .battle-result .outcome, .battle-result-card) { animation: none; }
-}
-
-@media (max-width: 700px) and (min-height: 501px) and (orientation: portrait) {
-  .battle-screen[data-phase="result"] .battle-paper { width: calc(100% - var(--ds-space-4)); padding: 0 0 var(--ds-space-1); }
-  .battle-result-card { padding: var(--ds-space-4) var(--ds-space-4) var(--ds-space-3); }
-  .battle-result .special-result-note { margin: var(--ds-space-1) 0; padding: var(--ds-space-2); line-height: var(--ds-leading-body); }
-  .battle-result-foot { gap: var(--ds-space-2); padding-top: var(--ds-space-3); }
-  .battle-result-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-space-2); }
-  .battle-result-actions .primary { grid-column: 1 / -1; }
-  .battle-result-actions button { min-height: var(--ds-press-small); padding: var(--ds-space-2) var(--ds-space-2); line-height: var(--ds-leading-body); }
+  .battle-result .outcome { animation: none; }
 }
 
 /* Wide, short screens use their horizontal space for the three choices.

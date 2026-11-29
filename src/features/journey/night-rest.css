@@ -343,3 +343,44 @@ button.night-sns:hover:enabled { background: var(--ds-night-glass-hover); }
   .night-rest.has-recap .night-rest-sky { display: none; }
   .night-rest.has-recap .today-route-map { height: 96px; }
 }
+
+/* A night card under the header (useTapToEnd: 前回までのあらすじ, a quiz's result; 2026-11-29 user decision: as 「ホテルで休みました。」):
+   the whole screen below the header on the night's veil, its words white in the middle, the header above it (its ≡メニュー
+   lists the photos' credits). In document.body, over the night screen and a notice, under the header's panels. Like the
+   night's card it takes every tap and no swipe scrolls under it (touch-action: none: a finger that moves a little while
+   tapping still ends it, never a scroll that would cancel the tap); it does not scroll, what it shows fits instead. */
+.night-card {
+  position: fixed;
+  z-index: var(--ds-layer-night-over);
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: calc(var(--hud-h, 96px) + var(--ds-space-4)) var(--ds-space-4) calc(var(--ds-space-6) + var(--ds-safe-bottom));
+  background: var(--ds-night-veil);
+  color: var(--ds-on-dark);
+  pointer-events: auto;
+  touch-action: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  animation: ds-fade-in var(--motion-slow) var(--ease-out) both;
+}
+/* A card with buttons of its own (a result with two ways on): only they are pressed. */
+.night-card.has-actions { cursor: auto; }
+/* Centred in the room under the header; from its top when it does not fit (auto margins). */
+.night-card-content {
+  margin: auto;
+  width: 100%;
+  max-width: var(--ds-card-narrow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: ds-rise-in var(--motion-long) var(--ease-out) both;
+}
+.night-card.is-reduced, .night-card.is-reduced .night-card-content { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .night-card, .night-card-content { animation: none; }
+}

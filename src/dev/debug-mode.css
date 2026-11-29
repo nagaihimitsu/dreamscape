@@ -16,7 +16,8 @@
 .debug-panel form { gap: var(--ds-space-3); }
 .debug-panel select, .debug-panel input { width: 100%; min-width: 0; min-height: var(--ds-press-small); padding: var(--ds-space-2); }
 .debug-values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-space-2); }
-.debug-session-bar { height: var(--ds-press-large); display: flex; justify-content: space-between; align-items: center; gap: var(--ds-space-2); padding: 0 var(--ds-space-2); background: var(--debug-mode-debug-session-bar-ground); color: white; font-size: var(--ds-text-note); }
+/* Above the night cards under the header (前回までのあらすじ, a quiz's result: .night-card) and the night screen, so its ways back stay pressable. */
+.debug-session-bar { position: relative; z-index: var(--ds-layer-hud); height: var(--ds-press-large); display: flex; justify-content: space-between; align-items: center; gap: var(--ds-space-2); padding: 0 var(--ds-space-2); background: var(--debug-mode-debug-session-bar-ground); color: white; font-size: var(--ds-text-note); }
 .debug-session-bar div { flex: 1 1 auto; min-width: 0; }
 .debug-session-bar strong, .debug-session-bar span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .debug-session-bar span { font-size: var(--ds-text-small); }

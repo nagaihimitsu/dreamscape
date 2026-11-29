@@ -362,7 +362,6 @@ body {
 .photo-free-time .photo-menu-note,
 .photo-free-time .free-time-extras,
 .photo-free-time .photo-menu .travel-rentals,
-.battle-result-card,
 .battle-screen[data-phase="reasoning"] .battle-paper,
 .modal,
 .hud-menu-panel,
@@ -382,8 +381,7 @@ body {
 .photo-menu .place-card,
 .photo-free-time .photo-menu-note,
 .photo-free-time .free-time-extras,
-.photo-free-time .photo-menu .travel-rentals,
-.battle-result-card {
+.photo-free-time .photo-menu .travel-rentals {
   position: relative;
   isolation: isolate;
   border: 0;
@@ -392,7 +390,7 @@ body {
   box-shadow: none;
 }
 :is(.photo-menu .place-card, .photo-free-time .photo-menu-note, .photo-free-time .free-time-extras,
-  .photo-free-time .photo-menu .travel-rentals, .battle-result-card)::before {
+  .photo-free-time .photo-menu .travel-rentals)::before {
   content: "";
   position: absolute;
   z-index: -1;

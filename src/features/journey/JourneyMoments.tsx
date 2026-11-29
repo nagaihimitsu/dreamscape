@@ -4,9 +4,8 @@ import { createPortal } from "react-dom";
 import { DEFAULT_ITEM_ICON } from "../../content/code-images";
 import { HeroineNote } from "../battle/HeroineNote";
 import { Modal } from "../../components/Modal";
-import { holdTaps } from "../../components/tap-hold";
 import { playSe } from "../../audio/sound-effects";
-import { NIGHT_TAP_HINT_JA, NightBackdrop, reducedMotionNow, useNightCard } from "./NightRest";
+import { NIGHT_TAP_HINT_JA, NightBackdrop, reducedMotionNow, useNightCard, useTapToEnd } from "./NightRest";
 import type { ChapterStampCard, EndRoll, EpisodeTitleCard, PackedItem, Packing, RecapPicture, ResumeRecap } from "./journey-moments";
 import type { JourneyNumbers } from "./journey-numbers";
 import { JourneyNumbersCard } from "./JourneyNumbers";
@@ -142,38 +141,13 @@ export function ResumeRecapCard({ recap, cityId, heroineName, reduceMotion, onCl
   onClose: () => void;
 }) {
   const [reduced] = useState(() => reducedMotionNow(reduceMotion));
-  const onCloseRef = useRef(onClose);
-  onCloseRef.current = onClose;
-  const ended = useRef(false);
-  const end = useRef(() => {
-    if (ended.current) return;
-    ended.current = true;
-    // What lay under it is now under the finger: the second tap of a double tap presses nothing there.
-    holdTaps();
-    onCloseRef.current();
-  });
-  useEffect(() => {
-    // The tap that led here (the load's 「ロード」) must not end it at once.
-    holdTaps();
-    const onKey = (event: KeyboardEvent) => {
-      if (event.repeat || !RECAP_ENDING_KEYS.has(event.key)) return;
-      // A key for the header's menu or an open dialog is theirs.
-      if (event.target instanceof Element && event.target.closest(".journey-hud, .hud-menu-panel, dialog")) return;
-      if (document.querySelector("dialog[open]")) return;
-      // The key ends the recap, not a control under it.
-      event.preventDefault();
-      event.stopPropagation();
-      end.current();
-    };
-    document.addEventListener("keydown", onKey, true);
-    return () => document.removeEventListener("keydown", onKey, true);
-  }, []);
+  const end = useTapToEnd({ onEnd: onClose });
   // Outside the app shell, as the night's card is: free time's card gestures (useCardGestures, on the shell) never see its
   // taps, so a finger that moves a little still ends it, and a drag on it never lifts a card under it.
-  return createPortal(<section className={`resume-recap${reduced ? " is-reduced" : ""}`} aria-labelledby="resume-recap-title" data-testid="resume-recap"
-    onClick={() => end.current()}>
+  return createPortal(<section className={`night-card resume-recap${reduced ? " is-reduced" : ""}`} aria-labelledby="resume-recap-title" data-testid="resume-recap"
+    onClick={end}>
     <NightBackdrop cityId={cityId} />
-    <div className="resume-recap-content">
+    <div className="night-card-content">
       <h2 id="resume-recap-title" className="resume-recap-title">前回までのあらすじ</h2>
       <p className="resume-recap-when">{recap.cityJa} · {recap.whenJa}</p>
       {recap.photo && <RecapPhoto photo={recap.photo} />}
@@ -187,9 +161,6 @@ export function ResumeRecapCard({ recap, cityId, heroineName, reduceMotion, onCl
     </div>
   </section>, document.body);
 }
-
-/** The keys that end the recap at once (a held key's repeats do not). */
-const RECAP_ENDING_KEYS = new Set(["Enter", " ", "Escape"]);
 
 function RecapPhoto({ photo }: { photo: RecapPicture }) {
   return <figure className="resume-recap-photo">
