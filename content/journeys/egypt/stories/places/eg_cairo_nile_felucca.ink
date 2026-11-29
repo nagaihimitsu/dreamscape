@@ -36,6 +36,7 @@ INCLUDE modules.ink
 # cutin: name
 アッバース。この船は、父の船だった。……陸では、話すことがない。川の上なら、ある
 # speaker: narrator
+# se: cloth_flap
 帆が上がった。風を受けた布が、ばん、と鳴る。
 # speaker: eg_abbas
 ヤッラ

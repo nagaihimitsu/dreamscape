@@ -68,6 +68,7 @@ INCLUDE modules.ink
 # scene: tour_leg
 # at: tour eg_cairo_tour_dahshur out
 # background: default_scene
+# ambience: eg_amb_taxi_traffic
 # speaker: narrator
 車は川を渡り、南へ向かった。
 # speaker: narrator
@@ -295,6 +296,7 @@ INCLUDE modules.ink
 # scene: tour_leg
 # at: tour eg_cairo_tour_dahshur back
 # background: default_scene
+# ambience: eg_amb_taxi_traffic
 # speaker: narrator
 帰りの道で、ターレクは信号のたびに、ルームミラーの中のこちらを見た。三つ目の信号で、口を開いた。
 # speaker: eg_tarek

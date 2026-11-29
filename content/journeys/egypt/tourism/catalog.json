@@ -336,6 +336,20 @@
       "creditJa": "写真：Marcosleal／Wikimedia Commons／CC BY-SA 3.0",
       "modificationJa": "Wikimedia Commons配信の1920×1275px縮小版を使用。元画像は4288×2848px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。 この縮小版もCC BY-SA 3.0で提供します。さらに縦横比を保って1600×1063pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 3.0で提供。",
       "checkedAt": "2026-11-29"
+    },
+    {
+      "id": "eg_img_luxor_corniche",
+      "path": "assets/tourism/egypt/luxor_corniche.webp",
+      "width": 1600,
+      "height": 713,
+      "altJa": "ルクソール東岸のナイル河岸の遊歩道（コルニーシュ）。川沿いの道と並木の向こうにナイルが広がる。",
+      "isPlaceholder": false,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Luxor_New_Corniche_R03.jpg",
+      "licenseName": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "creditJa": "写真：Marc Ryckaert／Wikimedia Commons／CC BY 3.0",
+      "modificationJa": "Wikimedia Commons配信の1920×856px縮小版を使用。元画像は5125×2286px。縦横比を維持し、描き足しやAI生成は行っていません。表示時は画面比率により端が切れる場合があります。架空の宿の背景として、宿のある河岸のイメージに用いています。さらに縦横比を保って1600×713pxに縮小し、WebP形式（品質80）に変換。",
+      "checkedAt": "2026-11-30"
     }
   ],
   "landmarks": [
