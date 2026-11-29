@@ -273,7 +273,7 @@ grep -rn --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=generated -
   -e '38000' -e '38,000' -e '38_000' -e '3万8' .
 ```
 
-探す書き方：数字だけ（JSON）、桁区切り（文章と表）、`_` 区切り（テストのコード）、万（「300万スム」）、通貨の記号つき（₹38,000、soʻm 3,000,000）。生成物は `content:build` で作り直されるので、探す所から外します。同じ型を全部探す考え方は [横の点検](SWEEP_CHECK_GUIDE.md) にあります。
+探す書き方：数字だけ（JSON）、桁区切り（文章と表）、`_` 区切り（テストのコード）、万（「300万スム」）、通貨の記号つき（₹38,000、soʻm 3,000,000）。生成物は `content:build` で作り直されるので、探す所から外します。
 
 ### 7.2 版・日付・表
 
@@ -324,4 +324,4 @@ grep -rn --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=generated -
 - 道具：`scripts/inspect-journey-balance.ts`（`npm run balance:report`）、`scripts/journey-balance.ts`、`npm run journey:transit -- --journey <旅行編ID>`
 - 調査の記録：[インド編の都市内の交通](journeys/golden_triangle/research/golden-triangle-transport-20261107/README.md)、[ミラノの交通](journeys/milano/research/travel/README.md)、[ミラノの徒歩経路の計算](journeys/milano/research/travel/MILANO_ROUTE_METHOD.md)、[ルアンパパーンの確認メモ](journeys/luang_prabang/research/field-check-2026-07/README.md)、[ウズベキスタンの調査](journeys/uzbekistan/research/uzbekistan-20261104/README.md)
 - コミット：#15（1a2329a 乗り物の仕組み）、#17（30ee3c0 ウズベキスタンの予算）、#22（399d179 インド編の交通の切り替え）、#41（ツアーとファテープル・シークリー）、#123（392c74f `balance:report`）、#124（4ff9f96 ₹38,000）
-- ほかの手引き：[新しい都市を1つ足す手引き](NEW_CITY_GUIDE.md)、[調べものの落とし穴集](RESEARCH_PITFALLS.md)、[AIと決めごとを進める型](DECISION_GUIDE.md)、[調べて → 方法を決めて → 作る](RESEARCH_TO_BUILD_GUIDE.md)、[横の点検](SWEEP_CHECK_GUIDE.md)、[コンテンツ制作ガイド](CONTENT_GUIDE.md)
+- ほかの手引き：[新しい都市を1つ足す手引き](NEW_CITY_GUIDE.md)、[調べものの落とし穴集](RESEARCH_PITFALLS.md)、[AIと決めごとを進める型](DECISION_GUIDE.md)、[調べて → 方法を決めて → 作る](RESEARCH_TO_BUILD_GUIDE.md)、[コンテンツ制作ガイド](CONTENT_GUIDE.md)

@@ -37,10 +37,9 @@
 - [13 ミニゲームの仕組み](docs/13_MINIGAMES.md)：ミニゲームの仕組みと、ゲームを足す人のチェックリスト。
 - [14 デザインの決まり](docs/14_DESIGN_RULES.md)：見た目（形・色・字・数値）の決まりと、ユーザーの判断の記録。画面を変える前に読む。
 - [08 公式資料](docs/08_REFERENCES.md)：使っている版と公式資料、史実の確かめ先。
-- [UI_RULES.md](UI_RULES.md)・[UI_REVIEW_CHECKLIST.md](UI_REVIEW_CHECKLIST.md)：画面の作り方と、作った後の点検。
+- [UI_RULES.md](UI_RULES.md)：画面の作り方。
 - [UI監査記録](docs/UI_AUDIT_2026_10.md)：2026年10月の画面の点検の記録。
 - [不具合を調べる手順](authoring/BUG_HUNT_GUIDE.md)：報告を受けたときと、CIだけで落ちるときに調べる順番。
-- [大きな作り替えで「前と同じ」を確かめる](authoring/SAME_AS_BEFORE_GUIDE.md)：変える前の結果を残し、変えた後と比べる道具を先に作るやり方。
 - [計ってから速く・軽くする](authoring/MEASURE_FIRST_GUIDE.md)：読み込み・生成・画像を、同じ条件で計ってから直すやり方。
 - [画面を作り直す進め方](authoring/UI_REDESIGN_GUIDE.md)：今の画面を一覧にして測り、小さな直しから入れて、実機で見るまでの順番。
 - [没入感を上げる進め方](authoring/UI_IMMERSION_GUIDE.md)：見本の画面と iPhone の感想から、すりガラス・人物の寄せ方・名前札などを直す順番。デザインの決まりの使い方と、ほかの会話と同時に進めるときの GitHub の流れ。
@@ -60,7 +59,6 @@
 - [AIに仕事を分けて頼む手引き](authoring/AI_DELEGATION_GUIDE.md)：AIの担当を分けて速く進め、取り込む前に確かめるやり方。
 - [「調べて → 方法を決めて → 作る」の進め方](authoring/RESEARCH_TO_BUILD_GUIDE.md)：「調べて」「方法を考えて」「実装して」と頼まれたときの進め方。
 - [表現の道具（札・機能）を足すときの考え方](authoring/EXPRESSION_TOOLS_GUIDE.md)：新しい札を作る前に見ること、作るときにそろえるもの、一律の決まりを制作者の条件に移す手順。
-- [横の点検](authoring/SWEEP_CHECK_GUIDE.md)：1つの指摘を直したら、同じ型の所をほかにも全部探す手順。
 - [ミニゲームの手応えの作り方と確かめ方](authoring/MINIGAME_FEEL_GUIDE.md)：物語の中のミニゲームを気持ちよくする基準と、試遊・ボットでの確かめ方。
 - [無料の素材の探し方](authoring/FREE_ASSETS_GUIDE.md)：曲・環境音・効果音の探し方とライセンスの読み方、写真で足りない所。
 - [旅の数字の決め方](authoring/NUMBERS_GUIDE.md)：運賃・移動の時間・予算の出し方と、バランス調整で見ること。

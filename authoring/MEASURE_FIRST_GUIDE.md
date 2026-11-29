@@ -287,4 +287,4 @@ diff /tmp/dist-before.txt /tmp/dist-after.txt
 - 時間と検査：[単体テストの組と所要時間](../docs/10_DEVELOPMENT_CHECKS.md#単体テストの組と所要時間)、[会話の全分岐検査のキャッシュ](../docs/10_DEVELOPMENT_CHECKS.md#会話の全分岐検査のキャッシュ)、[本番ビルドの検査](../docs/10_DEVELOPMENT_CHECKS.md#本番ビルドの検査)
 - コード：`src/media/`（先読み）、`src/sw/cache-rules.ts`、`scripts/journey-parts-build.ts`、`scripts/story-validation-cache.ts`、`scripts/image-optimization.ts`（`PORTRAIT_WEBP`）、`scripts/withheld-files.ts`、`scripts/check-dist.ts`、`scripts/dist-guard.ts`、`tests/e2e/boot.spec.ts`、`src/app/intro-timing.ts`
 - コミット：32da75a・69fd147・a399028（2026-11-06 テストと生成）、#126（bbabf77・6ce8614・3b51f2e・19b300c・658695b 読み込み）、53f7bfa（表情が変わるときの立ち絵）、#127（cbd2e1f 立ち絵の軽い版）、#139（80ceb4d 準備中の旅行編のファイル）
-- ほかの手引き：[調べて → 方法を決めて → 作る](RESEARCH_TO_BUILD_GUIDE.md)、[AIに仕事を分けて頼む手引き](AI_DELEGATION_GUIDE.md)、[AIと決めごとを進める型](DECISION_GUIDE.md)、[旅の数字の決め方](NUMBERS_GUIDE.md)、[大きな作り替えで「前と同じ」を確かめる](SAME_AS_BEFORE_GUIDE.md)
+- ほかの手引き：[調べて → 方法を決めて → 作る](RESEARCH_TO_BUILD_GUIDE.md)、[AIに仕事を分けて頼む手引き](AI_DELEGATION_GUIDE.md)、[AIと決めごとを進める型](DECISION_GUIDE.md)、[旅の数字の決め方](NUMBERS_GUIDE.md)

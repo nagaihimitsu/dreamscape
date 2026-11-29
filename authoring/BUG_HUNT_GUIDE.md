@@ -226,9 +226,9 @@ await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
 - CI の字体で押す点が外れた → 押す前に、その点に目当てのボタンがあるかを確かめる（0416942。押す前に見える所まで流す）。
 - iPhone の Safari がクリックを送らないことがある → 周りの暗い所で閉じる確認に `@smoke` も付け、WebKit の段でも流す（#133）。
 
-足したテストは、直す前の形で落ちることを一度見ます。守りたい所をわざと壊して確かめるやり方は [「前と同じ」を確かめる手引き 7章](SAME_AS_BEFORE_GUIDE.md#7-テストを足したら守る所を1つ壊す) にあります。新しい E2E は `--repeat-each=3` で3回通してから入れます。
+足したテストは、直す前の形で落ちることを一度見ます。新しい E2E は `--repeat-each=3` で3回通してから入れます。
 
-直したら、同じ型の所をほかにも探します（[横の点検 3章](SWEEP_CHECK_GUIDE.md#3-直した後にも同じ型を探す)）。新しい確かめ方は、[開発時の確認](../docs/10_DEVELOPMENT_CHECKS.md) の表にも1行足します（a365529 は「読み込み」の行に足した）。
+直したら、同じ型の所をほかにも探します。新しい確かめ方は、[開発時の確認](../docs/10_DEVELOPMENT_CHECKS.md) の表にも1行足します（a365529 は「読み込み」の行に足した）。
 
 ## 11. チェックリスト
 
@@ -250,5 +250,5 @@ await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
 - [決め方の手引き](DECISION_GUIDE.md)：5章 聞く前に調べる、10章 報告のしかた。
 - [AIへの頼み方の手引き](AI_DELEGATION_GUIDE.md)：6章 ディスク・ポート・重いコマンド、見本の編の生成。
 - [Debugで確かめる手引き](DEBUG_CHECK_GUIDE.md)：1.2 公開版で Debug を開く、6章 出ない理由（鍵のかかった札）。
-- [横の点検](SWEEP_CHECK_GUIDE.md)、[「前と同じ」を確かめる手引き](SAME_AS_BEFORE_GUIDE.md)、[計ってから速く・軽くする](MEASURE_FIRST_GUIDE.md)
+- [計ってから速く・軽くする](MEASURE_FIRST_GUIDE.md)
 - コミット：a365529（スワイプ、#127）、474be0a（鍵のかかった札は Debug だけ）、0416942（CI の字体、#16）、c50d31d（遅いランナー）、9786480（#29）、d351b7f（#35）、38f663b・fef54b5・0082bbe（中身を足して落ちたテスト）

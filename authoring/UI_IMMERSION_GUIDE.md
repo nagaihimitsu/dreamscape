@@ -148,7 +148,6 @@
 - [ ] 見た目の値を、デザインの決まりの名前で書き、段階を足していない（7章）
 - [ ] 字と地のコントラストを数で確かめた。透けるものは後ろが黒と白の両方で数えた（3章）
 - [ ] 同じ場面を前と後で撮って比べた。ユーザーに見せる画像は2倍で撮った（6章）
-- [ ] [画面の点検表](../UI_REVIEW_CHECKLIST.md) を通した
 
 出すとき：
 
@@ -162,7 +161,7 @@ iPhone の感想の後：
 
 ## 12. 参考
 
-- 決まり：[デザインの決まり](../docs/14_DESIGN_RULES.md)、[技術設計の「UX/スマホ」](../docs/02_TECH_ARCHITECTURE.md#uxスマホ)（会話の窓、街歩きと結果の画面のすりガラス）、[UI_RULES.md](../UI_RULES.md)、[画面の点検表](../UI_REVIEW_CHECKLIST.md)。
+- 決まり：[デザインの決まり](../docs/14_DESIGN_RULES.md)、[技術設計の「UX/スマホ」](../docs/02_TECH_ARCHITECTURE.md#uxスマホ)（会話の窓、街歩きと結果の画面のすりガラス）、[UI_RULES.md](../UI_RULES.md)。
 - ほかの手引き：[画面を作り直す進め方](UI_REDESIGN_GUIDE.md)、[Debug の確認](DEBUG_CHECK_GUIDE.md)、[AIに仕事を分けて頼む手引き](AI_DELEGATION_GUIDE.md)、[決め方の手引き](DECISION_GUIDE.md)。
 - コード：
   - `src/app/styles.css`：デザインの決まりの変数

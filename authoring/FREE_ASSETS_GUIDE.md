@@ -54,7 +54,7 @@
 学んだこと：
 
 - 窓を開けるのは、読むための操作です。何度も開くので、毎回の音はうるさく感じます。
-- 1つ指摘されたら、同じ音を鳴らしている所を全部探します（[横の点検の手引き](SWEEP_CHECK_GUIDE.md)）。1回目でそうしていれば、2回目の指摘は要りませんでした。
+- 1つ指摘されたら、同じ音を鳴らしている所を全部探します。1回目でそうしていれば、2回目の指摘は要りませんでした。
 
 ### 1.2 台本の音は、少なく入れてから足す
 
@@ -355,4 +355,4 @@ CC0 は表記が要りません。それでも、一覧には作者とページ�
 - 効果音：#102（2026-11-12。操作・演出・クイズ・旅の音と `# se:`）。窓の音を止めた直し：a54197e（2026-11-14、設定の一覧）、4d8f23d（2026-11-15、すべてのダイアログ。#133）。思い出の絵の音を1回に：e32aaf6（2026-11-16）。
 - 曲：#107（2026-11-13）。ミニゲームの曲：c635e4d（2026-11-13。公開は #128）。環境音：#113。音と演出の見本：#115。
 - 写真：[宿の部屋の飾りの写真の記録（2026-11-14）](journeys/golden_triangle/research/golden-triangle-agra-room-photo-20261114/README.md)、[夜と夕方の写真の記録（2026-11-15）](journeys/golden_triangle/research/golden-triangle-night-photos-20261115/README.md)、[旅の図鑑の言葉の調査の記録](journeys/golden_triangle/research/golden-triangle-glossary-20261113/README.md)（2026-11-23〜25 の探し直し）、[オープニングの空港の場面の記録](journeys/golden_triangle/research/golden-triangle-delhi-opening-20261123/README.md)（自作の図の SVG）、[13 ミニゲームの仕組みの 2.12](../docs/13_MINIGAMES.md#212-絵と置き場所)（写真と描いた絵の重ね方）。
-- ほかの手引き：[調べものの落とし穴集](RESEARCH_PITFALLS.md)（写真の基本）、[新しい都市を1つ足す手引き](NEW_CITY_GUIDE.md)（手順5 写真、手順17 音）、[コンテンツ制作ガイド](CONTENT_GUIDE.md)（札と一覧の書き方）、[発注マニュアル](ORDERING_MANUAL.md)（頼むもの・頼まないもの）、[AIと決めごとを進める型](DECISION_GUIDE.md)（聞き方）、[横の点検の手引き](SWEEP_CHECK_GUIDE.md)（同じ型を全部探す）、[調べて方法を決めて作る進め方](RESEARCH_TO_BUILD_GUIDE.md)。
+- ほかの手引き：[調べものの落とし穴集](RESEARCH_PITFALLS.md)（写真の基本）、[新しい都市を1つ足す手引き](NEW_CITY_GUIDE.md)（手順5 写真、手順17 音）、[コンテンツ制作ガイド](CONTENT_GUIDE.md)（札と一覧の書き方）、[発注マニュアル](ORDERING_MANUAL.md)（頼むもの・頼まないもの）、[AIと決めごとを進める型](DECISION_GUIDE.md)（聞き方）、[調べて方法を決めて作る進め方](RESEARCH_TO_BUILD_GUIDE.md)。

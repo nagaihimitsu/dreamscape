@@ -222,7 +222,7 @@
     - 時点のクイズ（`# at: depart|epilogue`）は、会話・問い・正誤・推理・結果の各段とその後の場面で、通常の保存から同じ所へ再開できる（`tests/journeys/sample_trip/moment-quiz.test.ts`。各段の状態は `playMomentUntil` で作る）。結果の画面の出口は「先へ進む」で、時点の次の手番へ続く。
     - 頭の `# on_done:` と会話の選択肢の札（お金・手がかりなど）は、最初の遊びで1回だけ当たり、再読込・連打・`# repeat: always` の2回目で二重に当たらない（同じテスト、`tests/journeys/sample_trip/clue-tags.test.ts`）。
     - 時点の外で時点のクイズが開いている保存（時点の記録がない・ほかの手番・始めていない・時点の種類が違う）は読まない（「クイズの時点の記録が一致しません。」。同じテスト）。
-    - 会話で手がかりを拾ったとき、音と振動がなくても、そのとき見えている画面で分かる（知らせ。`clue-tags.test.ts`。UIの確認は `UI_REVIEW_CHECKLIST.md`）。
+    - 会話で手がかりを拾ったとき、音と振動がなくても、そのとき見えている画面で分かる（知らせ。`clue-tags.test.ts`）。
     - いちばん安い本筋の道で、出発の時点の強制の支払い（手付金など）を払っても最後まで遊べる（その支払いを置いた旅行編のテストで確かめる。本筋の予算の数と収支表の「本筋だけ」は、場面の `cond` の分かれ道の中の支払いを数えないため）。
     - 組み立て関数（`src/dev/scenario-builders.ts`）は時点のクイズを結果まで遊んで進み（`readEpilogue`・`departFromClearedCity`・`cityStart`）、`withClues` は保存の検査が認めない手がかりを断り、`openBattleScene` は時点のクイズを断る。Debug の起動用 URL の `clues=` は、場面が渡す手がかりだけを受け付け、ほかは理由を出して断る（`moment-quiz.test.ts`）。探索テストは、要約に時点のクイズに届いたかを出す（合否にしない）。
 
