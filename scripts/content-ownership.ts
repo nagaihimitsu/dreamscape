@@ -95,7 +95,6 @@ const ENTRY_REFERENCES: Partial<Record<MergedKind, Record<string, (entry: Entry,
     ],
     storyBattles: (entry) => [...fields(entry, "battle", ["battleId"]), ...fields(entry, "episode", ["requiredEpisodeIds"]),
       ...conditionReferences(entry.when, "when")],
-    rewards: (entry) => [...fields(entry, "episode", ["episodeId"]), ...fields(entry, "battle", ["battleId"])],
   },
   "romance/date_catalog.json": {
     dates: (entry) => [

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getCities, tourismClues } from "../content";
+import { dates, getCities, tourismClues } from "../content";
 import { encounters } from "../content/encounters";
 import type { Condition } from "../content/condition-schemas";
 import { createGame } from "../domain/game";
@@ -55,7 +55,9 @@ describe("Debug's explanation of a condition", () => {
     ]);
     expect(explainCondition(open, { confessionReady: true })).toMatchObject({ kind: "leaf", value: false,
       label: "今告白すれば受け入れられる（関係の値と終えたデートの数を読む）" });
-    expect(unmetConditionLabels({ ...open, playedDateIds: ["milano_cafe_01"] }, recovery)).toEqual([]);
+    // Every ordinary date played: none is left to start.
+    const ordinary = dates.filter((date) => date.kind === "normal" && date.chapterId === base.currentCityId).map((date) => date.id);
+    expect(unmetConditionLabels({ ...open, playedDateIds: ordinary }, recovery)).toEqual([]);
   });
 
   it("names a clue in 手がかり帳 by its title (2026-11-18), and its ID when no catalog has it", () => {

@@ -235,7 +235,7 @@
 ## 以前「将来のテスト」としていた項目
 次の4つは、今は既存のテストが確かめている（2026-11-14に確認）。
 - 英語3択に正解がちょうど1つで、選択肢がちょうど3つ：スキーマ（選択肢はA・B・Cの3つ）と `scripts/quiz-validation.ts`（ID・英文の重複、正解が1つ）。`src/content/battle-content.test.ts` の「requires exactly three questions and three distinct options」「rejects a missing correct answer」。
-- クイズ再戦で完了が二重にならない：`src/domain/battle.test.ts` の「records first and best scores across direct replay without duplicate completion」（今の画面では、終えたクイズはもう一度は遊べない。APは2026-11-29になくなった）。
+- クイズ再戦で完了が二重にならない：`src/domain/battle.test.ts` の「records first and best scores across direct replay without duplicate completion」、`src/domain/chapter.test.ts` の「records later replays of the episode's battle after a first zero score」（今の画面では、終えたクイズはもう一度は遊べない。APは2026-11-29になくなった）。
 - B/C特殊戦で証拠メモを開閉しても回答状態保持：`tests/e2e/debug-scenes.spec.ts` の「special battle …: the evidence chosen in the clue book stays chosen, is accepted and leads to the result」（手がかり帳を開き直しても選んだ資料が残る）、`src/domain/reasoning.test.ts` の「C accepts only the exact two clues, in either order, while preserving a partial choice」。
 - sourceURLあり・解釈区分あり・参照切れなし：`src/content/battle-content.test.ts` の「requires source evidence with claim category, URL and real calendar date」「rejects a missing production quiz reference」、`src/content/tourism-content.test.ts` の「requires image credits, a source, rights and a checked date」「rejects unknown city, image, guide and battle references」。
 
