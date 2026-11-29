@@ -101,6 +101,7 @@ import { TitleScreen } from "./TitleScreen";
 import { screenOnShow, storySceneChanged, storySceneOnScreen } from "./story-scene-change";
 import { focusSceneHeading } from "../components/scene-focus";
 import { holdTaps } from "../components/tap-hold";
+import { playScreens } from "./play-screens";
 import { DEBUG_PANEL_SLOT, useDebugMode, useDebugShot, useDebugVoiceRate } from "./debug-mode";
 import { DebugModeSetting } from "./DebugModeSetting";
 import { canReturnToFreeTime, freeTimeReturnState, nextFreeTimeReturn, type FreeTimeReturn } from "./free-time-return";
@@ -129,27 +130,6 @@ import { SaveLoadDialogs } from "./SaveLoadDialogs";
 import { served } from "../components/served";
 
 /** 最初の3分の計測's note (Debug mode only): its own chunk, loaded when ゲームの設定 shows it (scripts/dist-guard.ts). */
-// The play's screens load after the title (2026-11-29: the title read about 2.4 MB before it showed): each is its own
-// file, fetched while the title waits (preloadScreens) and on demand otherwise; the switch below waits for one under a
-// Suspense that shows nothing for that moment.
-const screenLoaders = {
-  romance: () => import("../features/romance/RomanceScene").then((module) => ({ default: module.RomanceScene })),
-  battle: () => import("../features/battle/BattleScreen").then((module) => ({ default: module.BattleScreen })),
-  tourism: () => import("../features/tourism/TourismScreen").then((module) => ({ default: module.TourismScreen })),
-  freeTime: () => import("../features/journey/FreeTimeHub").then((module) => ({ default: module.FreeTimeHub })),
-  encounter: () => import("../features/journey/EncounterScreen").then((module) => ({ default: module.EncounterScreen })),
-  epilogue: () => import("../features/journey/EpilogueScreen").then((module) => ({ default: module.EpilogueScreen })),
-};
-const RomanceScene = lazy(screenLoaders.romance);
-const BattleScreen = lazy(screenLoaders.battle);
-const TourismScreen = lazy(screenLoaders.tourism);
-const FreeTimeHub = lazy(screenLoaders.freeTime);
-const EncounterScreen = lazy(screenLoaders.encounter);
-const EpilogueScreen = lazy(screenLoaders.epilogue);
-/** Fetches every play screen's file once, so the first scene after the title does not wait for its own. */
-function preloadScreens() {
-  for (const load of Object.values(screenLoaders)) load().catch(() => undefined);
-}
 const IntroTimingNote = lazy(() => import("./IntroTimingNote"));
 /** Debug's 台詞の声の速さ (Debug mode only): its own chunk, loaded when ゲームの設定 shows it (scripts/dist-guard.ts). */
 const DebugVoiceRate = lazy(() => import("./DebugVoiceRate"));
@@ -204,12 +184,9 @@ export function GameApp({
   const showChangesRef = useRef(showChanges);
   showChangesRef.current = showChanges;
   const [shownChange, setShownChange] = useState<{ scene: string; change: RelationshipChange } | null>(null);
+  const { RomanceScene, BattleScreen, TourismScreen, FreeTimeHub, EncounterScreen, EpilogueScreen } = playScreens();
   useEffect(() => { if (!showChanges) setShownChange(null); }, [showChanges]);
-  // Once the first screen (the title, or a saved scene) has shown, the other play screens' files are fetched.
-  useEffect(() => {
-    const timer = window.setTimeout(preloadScreens, 0);
-    return () => window.clearTimeout(timer);
-  }, []);
+
   // The travel art of a then: move (set once useTravelEffects is ready below).
   const playMoveRef = useRef<((previous: GameState, next: GameState) => void) | null>(null);
   // The journey's moments a saved change starts (useJourneyMoments, set once it is ready below).
@@ -639,7 +616,6 @@ export function GameApp({
             {albumImages.length > 0 && <AlbumPhotoNotice notice={shownPhotoNotice} />}
           </div>
         )}
-        <Suspense fallback={null}>
         {!game ? (
           <TitleScreen art={{ artwork: getJourney(journeyId)?.titleArt, tint: titleTint }}
             problem={invalid ? { loaded, message: invalid, deletion: titleActions.deletion, onDelete: saveLoad.requestDelete,
@@ -839,7 +815,6 @@ export function GameApp({
             debug={debugMarks}
           />
         )}
-        </Suspense>
       </main>
       </MiniGameProvider>
       </NotebookCueContext.Provider>

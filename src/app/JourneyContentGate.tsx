@@ -1,11 +1,12 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { journeyContentLoaded, loadJourneyContent } from "../content";
 import { JourneySelection, type SelectorFocus } from "../features/journey/JourneySelection";
+import { loadPlayScreens, playScreensLoaded } from "./play-screens";
 
 /**
  * Shows `children` (the journey's game: its title, or its save as it was) once the journey's content is loaded
  * (src/content/index.ts loadJourneyContent; a production build loads each journey's part when it opens, the development
- * server has them all). Nothing of the game, its save included, is read before: a save is checked against its journey's
+ * server has them all) and the play screens' files are in (play-screens.tsx; loaded alongside). Nothing of the game, its save included, is read before: a save is checked against its journey's
  * content. Meanwhile the journey selector and a status line, as while PlayableJourney checks a save. A part that cannot
  * be loaded (offline, or a newer version replaced it on the server) is said so, with a reload of the page.
  * App keys it by the journey, so a switch starts it again.
@@ -13,11 +14,11 @@ import { JourneySelection, type SelectorFocus } from "../features/journey/Journe
 export function JourneyContentGate({ journeyId, onSwitchJourney, selectorFocus, children }: {
   journeyId: string; onSwitchJourney: (id: string) => void; selectorFocus: SelectorFocus; children: ReactNode;
 }) {
-  const [status, setStatus] = useState<"loading" | "ready" | "failed">(() => journeyContentLoaded(journeyId) ? "ready" : "loading");
+  const [status, setStatus] = useState<"loading" | "ready" | "failed">(() => journeyContentLoaded(journeyId) && playScreensLoaded() ? "ready" : "loading");
   useEffect(() => {
     if (status !== "loading") return;
     let current = true;
-    loadJourneyContent(journeyId).then(() => { if (current) setStatus("ready"); }, () => { if (current) setStatus("failed"); });
+    Promise.all([loadJourneyContent(journeyId), loadPlayScreens()]).then(() => { if (current) setStatus("ready"); }, () => { if (current) setStatus("failed"); });
     return () => { current = false; };
   }, [journeyId, status]);
   if (status === "ready") return children;
