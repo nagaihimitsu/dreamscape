@@ -244,6 +244,40 @@
           "claimJa": "カルトゥーシュは王の名を囲む輪で、悪いものから守る意味があった。フランス兵が、鉄砲の紙の薬莢（カルトゥーシュ）に形が似ていると名付けた（文化の調査 S55。WebFetch の要約で読んだ）。"
         }
       ]
+    },
+    {
+      "id": "eg_luxor_valley_edmund",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Howard Carter",
+          "url": "https://en.wikipedia.org/wiki/Howard_Carter",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "1922年11月26日、カーターは墓の扉の左上に小さな穴を開け、ろうそくの明かりで中をのぞいた。"
+        },
+        {
+          "publisher": "Griffith Institute, University of Oxford",
+          "title": "TAA i.2.1 Carter Season 1 transcription（Howard Carter の発掘日誌 1922–1923 の翻字）",
+          "url": "https://tutankhamun.griffith.ox.ac.uk/sites/default/files/2026-07/TAA%20i.2.1.001%2C%20025-055%20Carter%20Season%201%20transcription.pdf",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "11月26日の日誌：カーナーヴォン卿が「Can you see anything」と聞き、カーターは「Yes, it is wonderful」と答えた。"
+        }
+      ]
+    },
+    {
+      "id": "eg_luxor_karnak_scarab_stall",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Heart scarab",
+          "url": "https://en.wikipedia.org/wiki/Heart_scarab",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "心臓のスカラベは死者のためのお守りで、死者の書の第30B章の呪文が刻まれる。死後に心臓を量られるとき、心臓が持ち主に不利な証言をしないように願うものだった。"
+        }
+      ]
     }
   ]
 }

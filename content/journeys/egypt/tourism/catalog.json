@@ -467,7 +467,7 @@
       "cityId": "luxor",
       "nameJa": "カルナック神殿",
       "nameEn": "Karnak Temple Complex",
-      "descriptionJa": "（仮）カルナック神殿を訪ねる。",
+      "descriptionJa": "ナイルの東岸の、アメン神の大神殿。古代の名はイペト・スウト（いちばん選ばれた場所）。奥に聖なる池がある。",
       "imageAssetId": "eg_img_luxor_karnak",
       "guideStoryId": "places/eg_luxor_karnak.eg_luxor_karnak_guide",
       "battleId": "eg_luxor_main_karnak_battle",
@@ -482,14 +482,15 @@
       "cityId": "luxor",
       "nameJa": "王家の谷",
       "nameEn": "Valley of the Kings",
-      "descriptionJa": "（仮）王家の谷を訪ねる。",
+      "descriptionJa": "ナイルの西岸の乾いた谷。新王国の王たちが、ピラミッドではなく、岩を掘った地下の墓に葬られた。",
       "imageAssetId": "eg_img_luxor_valley_of_kings",
       "guideStoryId": "places/eg_luxor_valley_of_kings.eg_luxor_valley_of_kings_guide",
       "battleId": "eg_luxor_main_valley_of_kings_battle",
       "clueIds": [
         "eg_obs_luxor_valley_of_kings_tombs",
         "eg_obs_luxor_valley_of_kings_cliffs",
-        "eg_obs_luxor_valley_of_kings_entrance"
+        "eg_obs_luxor_valley_of_kings_entrance",
+        "eg_clue_luxor_carter_diary"
       ]
     },
     {
@@ -1435,6 +1436,36 @@
           "checkedAt": "2026-11-29",
           "claimType": "documented_fact",
           "claimJa": "トトメス4世が前脚の間に立てた夢の碑文の石板。碑文の後半は割れて失われている（記事の本文による。文化の調査 S01）。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_luxor_carter_diary",
+      "landmarkId": "luxor_valley_of_kings",
+      "kind": "document",
+      "titleJa": "その日の日誌の言葉",
+      "descriptionJa": "1922年11月26日、扉の穴をのぞいたカーターは「何か見えるか」と聞かれた。その日の日誌に書いた答えは「ええ、素晴らしい」だけ。よく知られた「ええ、素晴らしいものが」は、後に出した本の文。",
+      "factId": "eg_fact_luxor_carter_diary",
+      "relatedQuestionIds": [
+        "eg_luxor_valley_of_kings_carter_diary"
+      ],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Griffith Institute, University of Oxford",
+          "title": "TAA i.2.1 Carter Season 1 transcription（Howard Carter の発掘日誌 1922–1923 の翻字）",
+          "url": "https://tutankhamun.griffith.ox.ac.uk/sites/default/files/2026-07/TAA%20i.2.1.001%2C%20025-055%20Carter%20Season%201%20transcription.pdf",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "11月26日の日誌：カーナーヴォン卿が「Can you see anything」と聞き、カーターは「Yes, it is wonderful」と答えた。"
+        },
+        {
+          "publisher": "Griffith Institute, University of Oxford（PDF の掲載元）",
+          "title": "Carter, The Tomb of Tut.ankh.Amen, Volume I",
+          "url": "https://tutankhamun.griffith.ox.ac.uk/sites/default/files/2026-03/Carter_The%20Tomb%20of%20Tut.ankh_.Amen_Volume%20I.pdf",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "後に出した本では、同じ場面の答えは「Yes, wonderful things」と書かれている。"
         }
       ]
     }
