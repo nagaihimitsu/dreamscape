@@ -34,8 +34,10 @@ INCLUDE modules.ink
 店番の女性が、顔を上げた。
 # speaker: gt_nasreen
 # cutin: name
+# voice: gt_jaipur_date_johari_bazaar_nasreen_015
 いらっしゃい。ナスリーンよ
 # speaker: gt_nasreen
+# voice: gt_jaipur_date_johari_bazaar_nasreen_016
 腕輪は、夫と義理の弟が、近くの職人の路地で、小さな炉に向かって作ってるの。売るのは、女の仕事
 { cond("battle gt_delhi_main_red_fort_battle"):
     # speaker: narrator
@@ -76,8 +78,10 @@ INCLUDE modules.ink
 # speaker: gt_nasreen
 # term: gt_term_parvati
 # term: gt_term_shiva
+# voice: gt_jaipur_date_johari_bazaar_nasreen_017
 昔ね、女神パールヴァティーがシヴァと結婚するとき、腕輪職人たちがラックの腕輪を作ったの
 # speaker: gt_nasreen
+# voice: gt_jaipur_date_johari_bazaar_nasreen_018
 それからずっと、花嫁や結婚した女の人は、ラックの腕輪で手首を飾るのよ
 # speaker: gt_nasreen
 # voice: gt_jaipur_date_johari_bazaar_nasreen_005

@@ -203,8 +203,10 @@ INCLUDE modules.ink
 # speaker: narrator
 リヤの顔が、ぱっと明るくなる。彼女は旗を下ろし、大佐の前に立った。
 # speaker: gt_riya
+# voice: gt_agra_main_agra_fort_battle_riya_003
 大佐。ジャイプールまでの道中、一番前の席で、窓の外の解説をお願いできませんか
 # speaker: gt_riya
+# voice: gt_agra_main_agra_fort_battle_riya_004
 皆さん、大佐のお話を聞きたがっています
 # speaker: enemy
 # voice: gt_agra_main_agra_fort_battle_duggal_018

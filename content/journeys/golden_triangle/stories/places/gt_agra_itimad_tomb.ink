@@ -148,8 +148,10 @@ INCLUDE modules.ink
 # voice: gt_agra_main_itimad_tomb_005
 建てたのも、建ててもらったのも、自分の足で来た人たちなんですね
 # speaker: enemy
+# voice: gt_agra_main_itimad_tomb_battle_vimla_021
 分かってきたじゃない。白い大理石で覆った最初の墓も、石をはめ込む模様も、全部こっちが先
 # speaker: enemy
+# voice: gt_agra_main_itimad_tomb_battle_vimla_022
 タージは、それを大きくしただけ
 # speaker: narrator
 三つ目の主張は、一番下に、一番大きな字で書いてあった。

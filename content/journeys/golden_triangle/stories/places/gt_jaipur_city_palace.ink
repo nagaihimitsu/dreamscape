@@ -142,8 +142,10 @@ INCLUDE modules.ink
 { quiz_correct:
     # speaker: enemy
     # photo: gt_album_j036 # photo_caption: 四つの季節の門 # photo_with: gt_jaipur_city_palace_woman gt_vishal
+    # voice: gt_jaipur_main_city_palace_battle_sushma_019
     四つの季節。春も、夏も、秋も、冬も
     # speaker: enemy
+    # voice: gt_jaipur_main_city_palace_battle_sushma_020
     ……うちの台所には、季節ごとの漬物があったの。あんたが忘れても、瓶は覚えてる
 - else:
     # speaker: enemy

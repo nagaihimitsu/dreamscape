@@ -72,10 +72,13 @@ INCLUDE modules.ink
 撮るなら、大根も一緒に入れなさい。四十年、あの窓の下にいるのは、こっちなんだから
 # speaker: enemy
 # cutin: name
+# voice: gt_jaipur_main_hawa_mahal_battle_gaura_019
 ガウラよ。この歩道で野菜を売って四十年
 # speaker: enemy
+# voice: gt_jaipur_main_hawa_mahal_battle_gaura_020
 朝四時に卸の市場で仕入れて、昼過ぎまでここに座ってる
 # speaker: enemy
+# voice: gt_jaipur_main_hawa_mahal_battle_gaura_021
 膝が痛いのは、三十年前から
 # speaker: heroine
 # voice: gt_jaipur_main_hawa_mahal_002
