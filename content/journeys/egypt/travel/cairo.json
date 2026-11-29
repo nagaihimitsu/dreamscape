@@ -377,7 +377,7 @@
       "cityId": "cairo",
       "nameJa": "オールド・カイロのコプト地区",
       "nameEn": "Coptic Cairo",
-      "descriptionJa": "ローマの要塞バビロンの跡に、古い教会やシナゴーグが集まる地区。吊り下げ教会は要塞の門の上に建ち、29段の階段を上って入る。",
+      "descriptionJa": "ローマの要塞バビロンの跡に、古い教会やシナゴーグが集まる地区。吊り下げ教会へは、29段の階段を上って入る。",
       "latitude": 30.0054,
       "longitude": 31.2301,
       "backgroundId": "eg_bg_cairo_coptic_cairo",
@@ -762,6 +762,9 @@
       "latitude": 30.02889,
       "longitude": 31.24944,
       "backgroundId": "eg_bg_cairo_ibn_tulun",
+      "landmarkIds": [
+        "cairo_ibn_tulun"
+      ],
       "openingWindows": [
         {
           "start": 540,
@@ -12230,6 +12233,14 @@
       "placeId": "cairo_coptic_cairo",
       "category": "main",
       "titleJa": "捨てられない紙",
+      "activityMinutes": 90
+    },
+    {
+      "id": "eg_cairo_special_c_ibn_tulun",
+      "cityId": "cairo",
+      "placeId": "cairo_ibn_tulun",
+      "category": "main",
+      "titleJa": "井戸に映らなかった顔",
       "activityMinutes": 90
     },
     {

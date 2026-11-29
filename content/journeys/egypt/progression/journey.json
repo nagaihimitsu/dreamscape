@@ -81,9 +81,9 @@
       "requiredEpisodeIds": [],
       "battleId": "eg_cairo_main_coptic_cairo_battle",
       "titleJa": "捨てられない紙",
-      "descriptionJa": "（仮）シナリオの担当が書き直す。",
+      "descriptionJa": "吊り下げ教会の階段の上で、若い女性が聖画に金を貼っている。",
       "clearTitleJa": "捨てられない紙",
-      "clearDescriptionJa": "（仮）シナリオの担当が書き直す。"
+      "clearDescriptionJa": "デミアナは聖画を譲らなかった。代わりに、祖母の言い伝えの続きを自分の言葉で話し、金を一枚貼るところを見せてくれた。"
     },
     {
       "id": "eg_luxor_main_karnak",
@@ -155,5 +155,13 @@
       "clearDescriptionJa": "（仮）シナリオの担当が書き直す。"
     }
   ],
-  "storyBattles": []
+  "storyBattles": [
+    {
+      "battleId": "eg_cairo_special_c_ibn_tulun",
+      "requiredEpisodeIds": [],
+      "titleJa": "井戸に映らなかった顔",
+      "descriptionJa": "らせんの塔の下で、婚約したばかりの女性が、隣の家の井戸の言い伝えにこだわっている。",
+      "actionLabelJa": "イブン・トゥールーンへ行く"
+    }
+  ]
 }
