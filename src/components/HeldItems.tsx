@@ -1,9 +1,10 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { DEFAULT_ITEM_ICON } from "../content/code-images";
 import { DismissLayer } from "./DismissLayer";
 import { NewDot, Sparkle, SPARKLE_MS, useCuePlaying } from "./fx";
 import { Icon } from "./icons";
 import { CloseButton } from "./Modal";
+import { useHeaderPopover } from "./useHeaderPopover";
 import "./held-items.css";
 import { MOTION } from "./motion";
 import { focusQuietly } from "./scene-focus";
@@ -61,40 +62,7 @@ export function HeldItems({ items, gained, spent, newIds = [], onSeen }: {
   const shown = open && items.length > 0;
   const fresh = newIds.length > 0;
 
-  useEffect(() => {
-    if (!shown) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape" || document.querySelector("dialog[open]")) return;
-      setOpen(false);
-      buttonRef.current && focusQuietly(buttonRef.current);
-    };
-    // A press on another of the header's buttons (above the layer) closes the detail too, and works as usual.
-    const onPointerDown = (event: PointerEvent) => {
-      const target = event.target instanceof Element ? event.target : null;
-      if (target && !groupRef.current?.contains(target) && !target.closest(".dismiss-layer")) setOpen(false);
-    };
-    document.addEventListener("keydown", onKeyDown);
-    document.addEventListener("pointerdown", onPointerDown, true);
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      document.removeEventListener("pointerdown", onPointerDown, true);
-    };
-  }, [shown]);
-
-  // The detail ends above the screen's bottom edge wherever the header is (free time
-  // can show the site's masthead above it) and scrolls inside when it is longer.
-  useLayoutEffect(() => {
-    const detail = detailRef.current;
-    if (!shown || !detail) return;
-    const fit = () => { detail.style.maxHeight = `${Math.max(120, window.innerHeight - detail.getBoundingClientRect().top - 12)}px`; };
-    fit();
-    window.addEventListener("resize", fit);
-    window.addEventListener("scroll", fit, { passive: true });
-    return () => {
-      window.removeEventListener("resize", fit);
-      window.removeEventListener("scroll", fit);
-    };
-  }, [shown]);
+  useHeaderPopover({ shown, close: () => setOpen(false), group: groupRef, button: buttonRef, panel: detailRef });
 
   const ghost = spentPlaying && spent
     ? <span key={spent.count} className="held-item-ghost" aria-hidden="true"><img src={iconPath(spent.iconPath)} alt="" /></span>
