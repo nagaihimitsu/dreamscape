@@ -5,6 +5,7 @@ import { NewDot, Sparkle, SPARKLE_MS, useCuePlaying } from "./fx";
 import { Icon } from "./icons";
 import "./held-items.css";
 import { MOTION } from "./motion";
+import { focusQuietly } from "./scene-focus";
 
 /** `iconPath`: the item's own icon from its catalog entry; a generic icon otherwise. */
 /** `lines`: what is written on the item (a note's lines, the catalog's `linesJa`), shown in order under the description. */
@@ -63,7 +64,7 @@ export function HeldItems({ items, gained, spent, newIds = [], onOpen, onSeen }:
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape" || document.querySelector("dialog[open]")) return;
       setOpen(false);
-      buttonRef.current?.focus();
+      buttonRef.current && focusQuietly(buttonRef.current);
     };
     // A press on another of the header's buttons (above the layer) closes the detail too, and works as usual.
     const onPointerDown = (event: PointerEvent) => {
@@ -101,7 +102,7 @@ export function HeldItems({ items, gained, spent, newIds = [], onOpen, onSeen }:
   const isNew = (item: HeldItem) => openedNew.includes(item.id);
   const close = (focusWasInside: boolean) => {
     setOpen(false);
-    if (focusWasInside) buttonRef.current?.focus({ preventScroll: true });
+    if (focusWasInside) buttonRef.current && focusQuietly(buttonRef.current);
   };
   return (
     <div
@@ -149,7 +150,7 @@ export function HeldItems({ items, gained, spent, newIds = [], onOpen, onSeen }:
             {single && isNew(single) && <NewTag />}
             <button type="button" className="modal-close held-item-close" aria-label={single ? "アイテムの詳細を閉じる" : "所持品を閉じる"} onClick={() => {
               setOpen(false);
-              buttonRef.current?.focus();
+              buttonRef.current && focusQuietly(buttonRef.current);
             }}><Icon name="close" />閉じる</button>
           </div>
           {single

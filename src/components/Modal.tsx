@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactNode, type Ref } from "react";
 import { useSettling } from "./ConfirmActionButton";
 import { Icon } from "./icons";
 import { holdTaps } from "./tap-hold";
+import { focusQuietly } from "./scene-focus";
 
 /** A press on the dialog's ::backdrop: the event's target is the dialog itself, at a point outside its box. */
 function onBackdrop(event: { target: EventTarget; currentTarget: HTMLDialogElement; clientX: number; clientY: number }) {
@@ -64,7 +65,9 @@ export function Modal({
       // If the trigger was replaced (for example by starting a date), the
       // new scene owns its own focus and scroll position.
       if (!previouslyFocused?.isConnected) return;
-      previouslyFocused.focus({ preventScroll: true });
+      // Back on its opener with no ring after a finger (2026-11-29 user decision: the header's keys showed a thick ring
+      // after each dialog); a key pressed since shows it (scene-focus.ts).
+      focusQuietly(previouslyFocused);
       for (const position of scrollPositions) {
         if (position.element.isConnected) {
           position.element.scrollTop = position.top;

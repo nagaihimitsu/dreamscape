@@ -184,8 +184,8 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-.line-card:focus-visible,
-.line-tab:focus-visible { outline: var(--ds-edge-thick) solid var(--ds-focus); outline-offset: 0; box-shadow: var(--ds-focus-halo); }
+.line-card:focus-visible:not([data-quiet-focus]),
+.line-tab:focus-visible:not([data-quiet-focus]) { outline: var(--ds-edge-thick) solid var(--ds-focus); outline-offset: 0; box-shadow: var(--ds-focus-halo); }
 .line-card:active,
 .line-tab:active { background: var(--ds-glass-press); }
 

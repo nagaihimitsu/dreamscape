@@ -38,6 +38,7 @@ import { useMeasuredHeight } from "../components/useMeasuredHeight";
 import "./journey-hud.css";
 import "./hud-effects.css";
 import { MOTION } from "../components/motion";
+import { focusQuietly } from "../components/scene-focus";
 
 /** Every loaded city's map (place IDs are unique across them), for a background that names its place by placeId. */
 const mapCities = (): MapCity[] => getCities().map((city) => {
@@ -332,7 +333,7 @@ function HudRecordTools({ onNote, noteLabel = "ノート", noteNew, noteGleam, n
   const savePlaying = useCuePlaying(saveMark, SAVE_MARK_MS);
   const press = (action: () => void) => (event: ReactMouseEvent<HTMLButtonElement>) => {
     closeWaitMenu();
-    event.currentTarget.focus({ preventScroll: true });
+    focusQuietly(event.currentTarget);
     action();
   };
   const newIn = noteNew.join("と");
@@ -385,7 +386,7 @@ function HudMenu({ onScreenCredits, onSettings, onReturnToFreeTime }: Pick<MenuA
   const group = useRef<HTMLDivElement>(null);
   const gear = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
-  const backToGear = () => gear.current?.focus({ preventScroll: true });
+  const backToGear = () => gear.current && focusQuietly(gear.current);
 
   useLayoutEffect(() => {
     if (open) panel.current?.querySelector("button")?.focus({ preventScroll: true });

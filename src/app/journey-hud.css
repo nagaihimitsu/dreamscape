@@ -292,8 +292,8 @@
 }
 
 /* The two-tone focus ring (§2.1): seen on the dark, on the glass and over photos. */
-.journey-hud button:focus-visible,
-.journey-hud summary:focus-visible {
+.journey-hud button:focus-visible:not([data-quiet-focus]),
+.journey-hud summary:focus-visible:not([data-quiet-focus]) {
   outline: var(--ds-edge-thick) solid var(--ds-focus);
   outline-offset: 0;
   box-shadow: var(--ds-focus-halo);
