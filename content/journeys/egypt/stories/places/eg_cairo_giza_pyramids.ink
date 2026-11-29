@@ -69,7 +69,7 @@ INCLUDE modules.ink
 王さまの言葉じゃなくて、石を運んだ人の言葉なんだね
 { cond("episode eg_cairo_main_gem"):
     # speaker: heroine
-    GEMで見た、ばらばらだった船も、このピラミッドのそばから出てきたんだよね
+    大エジプト博物館で見た、ばらばらだった船も、このピラミッドのそばから出てきたんだよね
     # speaker: enemy
     南側の穴から。1954年に。……王の船も、石も、ここへは川を来ました
 }
@@ -81,12 +81,12 @@ INCLUDE modules.ink
 {heroine_name}はピラミッドの肌を見上げた。今は、石の段が、でこぼこと積み重なって見える。
 { cond("episode eg_cairo_main_islamic_cairo"):
     # speaker: heroine
-    スルタン・ハサンのモスク、見てきました。あれも、ここの石……？
+    スルタン・ハサンのモスクでも、その話を聞きました。本当かどうかは、分からないって
     # speaker: enemy
-    そう言う人もいます。でも、モスクに使ったとまで書いた記録を、わたしは知りません
+    わたしも、分かりません。案内書には、分かることしか書いてありませんけど
     # speaker: heroine
     # emotion: smile
-    知らないって、言うんですね
+    分からないって、言うんですね
     # speaker: enemy
     言います。今日は
 - else:
@@ -139,7 +139,7 @@ INCLUDE modules.ink
     ここではありません。ナイルの岸の、エンババ村の近く。ピラミッドは、遠くに見えていただけです
 }
 # speaker: enemy
-名前を付けたのは、勝った本人です。……四十世紀が、本当にその戦いを見ていたかどうか
+名前を付けたのは、ナポレオン本人です。……四十世紀が、本当にその戦いを見ていたかどうか
 # speaker: narrator
 {heroine_name}は、鞄の中の絵はがきをそっと押さえた。
 # speaker: heroine
@@ -328,7 +328,7 @@ INCLUDE modules.ink
     柵にもたれて、台地を下りていくバスを数えた。四台目で、ペンの音が止まった。
     # speaker: heroine
     # emotion: smile
-    ……待っててくれたね。急かされたら、きっと書けなかった
+    待っててくれたね。急かされたら、きっと書けなかった
 * [「隣で、何か書いてもいい？」と聞く # option: write_too]
     # rel: affection +1
     # speaker: heroine
@@ -381,7 +381,7 @@ INCLUDE modules.ink
     ……うん。知ってた、って言いたいけど。聞けて、よかった
     # speaker: heroine
     # emotion: smile
-    こわかったの、本当だから
+    怖かったの、本当だから
 * [黙って、彼女の手を取ろうとする # option: reach_hand]
     # speaker: narrator
     伸ばした手に、彼女は自分の手ではなく、絵はがきの端を持たせた。
@@ -461,7 +461,7 @@ INCLUDE modules.ink
 * [「書いてくれて、うれしい」と言う # option: glad_you_wrote]
     # speaker: heroine
     # emotion: smile
-    ……うん。見せるの、ちょっと勇気がいった。読んでくれて、ありがとう
+    うん。見せるの、ちょっと勇気がいった。読んでくれて、ありがとう
 * [「旅の続きも、一緒に行こう」と言う # option: keep_traveling]
     # speaker: heroine
     # emotion: smile

@@ -37,7 +37,7 @@ INCLUDE modules.ink
     # speaker: heroine
     ……変にならないかな。でも、せっかく持ってきたし。やってみる
     -> own
-* [「きみは、どうしたい？」 # option: ask_her]
+* [「君は、どうしたい？」 # option: ask_her]
     # set: eg_cairo_scarf_self
     # speaker: narrator
     彼女は、係の人の布と、自分の鞄を見比べた。

@@ -209,7 +209,7 @@ INCLUDE modules.ink
 名前で選ばない客は、久しぶりだ。……それだけを入れよう。一つの香りの小瓶なら、六百
 # speaker: narrator
 彼女は、こちらを見た。
-* [「きみの値段を、言ってみて」 # option: her_price]
+* [「君の値段を、言ってみて」 # option: her_price]
     # money: -360
     # item: eg_cairo_perfume_vial
     # set: eg_cairo_haggled
@@ -279,10 +279,10 @@ INCLUDE modules.ink
 {
 - battle_score == 3:
     # speaker: enemy
-    市場の下も、昔の門も、カフェの客も。あんたたちは、値切る前に、ちゃんとこの町を知っていた
+    市場の下も、昔の宮殿の町も、カフェの客も。あんたたちは、値切る前に、ちゃんとこの町を知っていた
 - battle_score == 2:
     # speaker: enemy
-    三つのうち二つ。値切りなら、上出来だ
+    二つも当てたか。値切りなら、上出来の数だ
 - else:
     # speaker: enemy
     知らないことは、値切れない。だから、また来なさい
@@ -382,7 +382,7 @@ INCLUDE modules.ink
 }
 # speaker: heroine
 # emotion: surprised
-……カリームさん、人の話をまとめるの、うまいね
+カリームさん、人の話をまとめるの、うまいね
 # speaker: eg_karim
 ここで聞いた話は、全部覚えています。言う相手がいないので
 # speaker: heroine

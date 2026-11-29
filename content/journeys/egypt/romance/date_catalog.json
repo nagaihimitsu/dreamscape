@@ -19,7 +19,7 @@
       "id": "eg_cairo_date_azhar_park",
       "kind": "normal",
       "chapterId": "cairo",
-      "titleJa": "がれきの丘の夕暮れ",
+      "titleJa": "がれきの丘の公園",
       "descriptionJa": "何百年もがれきを捨ててきた丘の公園で、城塞とミナレットの並びを見下ろす。",
       "storyId": "places/eg_cairo_azhar_park.eg_cairo_date_azhar_park",
       "destinationId": "cairo_azhar_park",
@@ -41,7 +41,7 @@
       "choiceCount": 2,
       "effectCount": 2,
       "clearTitleJa": "一年だけのいちばん",
-      "clearDescriptionJa": "夜のカイロタワーの上で、川と街の灯りを見た。いちばん高かったのは一年だけの塔は、それからもずっと立っている。"
+      "clearDescriptionJa": "夜のカイロタワーの上で、川と街の灯りを見た。アフリカでいちばん高かったのは、一年だけ。それでも塔は、ずっと立っている。"
     },
     {
       "id": "eg_cairo_date_muizz_street",
@@ -55,7 +55,7 @@
       "choiceCount": 2,
       "effectCount": 2,
       "clearTitleJa": "明日の小さな誓い",
-      "clearDescriptionJa": "七百年前の誓いと、六百年前の誓いの通りで、{heroine_name}も小さな誓いを一つ立てた。明日は、わたしが道を選ぶ。"
+      "clearDescriptionJa": "七百年前の誓いと、六百年前の誓いの通りで、{heroine_name}も小さな誓いを一つ立てた。「明日は、わたしが道を選ぶ」。"
     },
     {
       "id": "eg_cairo_date_nmec",

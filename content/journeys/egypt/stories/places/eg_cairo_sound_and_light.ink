@@ -45,7 +45,7 @@ INCLUDE modules.ink
 # emotion: teasing
 昔から、語らされてたんだね、スフィンクス
 # speaker: heroine
-……スフィンクスに語らせるの、ずるいね。本当は、人が書いた台本なのに
+スフィンクスに語らせるの、ずるいね。本当は、人が書いた台本なのに
 * [「ずるい。でも、聞き入っちゃう」 # option: sly_but_listening]
     # profile: honest
     # memory: eg_cairo_date_sound_and_light_memory
@@ -87,7 +87,7 @@ INCLUDE modules.ink
     - else:
         # speaker: heroine
         # emotion: serious
-        ……そっか。人が言うより、石が言うほうが、本当っぽく聞こえるんだ
+        そっか。人が言うより、石が言うほうが、本当っぽく聞こえるんだ
         # speaker: heroine
         夢の碑文の王さまも、そうだったのかな。自分で言うより、神さまに言わせたほうが
     }
@@ -116,7 +116,7 @@ INCLUDE modules.ink
     # profile: attentive
     { romance_result == "negative":
         # speaker: heroine
-        ……うん。ありがとう。そう言われると、なんだか、急がなきゃって思っちゃうけど
+        うん。ありがとう。そう言われると、なんだか、急がなきゃって思っちゃうけど
     - else:
         # speaker: heroine
         # emotion: shy

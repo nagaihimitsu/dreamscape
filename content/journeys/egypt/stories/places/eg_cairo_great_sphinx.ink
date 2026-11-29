@@ -108,7 +108,7 @@ INCLUDE modules.ink
 # background: eg_bg_cairo_great_sphinx
 { quiz_correct:
     # speaker: eg_cairo_tour_guest
-    なんだ。王国と引き換えに、砂掃除か
+    なんだ。王国と引き換えに、砂掃除か。取引じゃないか
     # speaker: narrator
     団体から笑い声が上がった。ダリアは一瞬だけ目を丸くして、それから、口の端で笑った。
 - else:

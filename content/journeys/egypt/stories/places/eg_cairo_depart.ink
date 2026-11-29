@@ -172,10 +172,10 @@ INCLUDE modules.ink
 = sleeper_dinner
 # speaker: narrator
 # se: door_knock
-個室の扉を、二度、軽くたたく音。
+個室の扉を、三度、軽くたたく音。
 # speaker: eg_samir
 # cutin: name
-乗務員のサミールです。夕食をお持ちしました。ノックは二回。三回のときは、急ぎの用です
+乗務員のサミールです。夕食をお持ちしました。ノックは三回。三回なら、わたしです
 # speaker: narrator
 盆の上に、温かい皿とパン。窓の外は、もう真っ暗だ。
 # speaker: heroine
@@ -296,28 +296,28 @@ INCLUDE modules.ink
     # set: eg_cairo_train_class_elite
     # speaker: heroine
     # reaction: heroine,teasing,music
-    また、いちばん新しいの？　……ふふ、ぜいたくな往復だね
+    いちばん新しい車両？　……ふふ、ぜいたくな往復だね
     -> twin_night
 * [寝台の車両。二人で一部屋 # option: standard_twin]
     # money: -11845
     # set: eg_cairo_train_class_standard
     # speaker: heroine
     # emotion: smile
-    うん。上の段は、今回もわたしね
+    うん。上の段は、わたしね
     -> twin_night
 * [寝台の車両。一人ずつ一部屋 # option: standard_single]
     # money: -16150
     # set: eg_cairo_train_class_single
     # speaker: heroine
     # emotion: smile
-    一人ずつ、ね。……壁のノック、まだ覚えてる？
+    一人ずつ、ね。……寝る前に、壁をノックするね
     -> single_night
 * [夜行の座席の列車 # option: night_seat]
     # money: -8080
     # set: eg_cairo_train_class_seat
     # speaker: heroine
     # emotion: smile
-    座席で一晩。もう慣れたよ。……たぶん
+    座席で一晩。……うん、平気。たぶん
     -> seat_night
 = reserved_seats
 # speaker: heroine
@@ -343,12 +343,12 @@ INCLUDE modules.ink
 # background: eg_bg_cairo_night_train
 # speaker: narrator
 # se: door_knock
-個室の扉を、二度たたく音。
+個室の扉を、三度たたく音。
 # speaker: eg_samir
-またのご乗車を。ノックは二回、覚えておいでですか
+またのご乗車を。ノックは三回、覚えておいでですか
 # speaker: heroine
 # reaction: heroine,teasing,music
-三回は、急ぎの用。……遅れるのも、予定のうち
+三回なら、サミールさん。……遅れるのも、予定のうち
 # speaker: eg_samir
 ……お客さまに言われると、少し恥ずかしいものですね
 -> END
@@ -397,7 +397,7 @@ INCLUDE modules.ink
 # sources: none
 # background: eg_bg_cairo_station
 # speaker: narrator
-北行きの列車がカイロに着いたのは、まだ薄暗いうちだった。
+北行きの列車が、カイロの駅に着いた。
 # speaker: narrator
 改札を出たところで、{heroine_name}が先に立ち止まった。昨日の夜から、ほとんど口をきいていない。
 # speaker: narrator
@@ -443,7 +443,7 @@ INCLUDE modules.ink
 -
 # speaker: heroine
 # emotion: smile
-ねえ。今日の行き先、わたしが決めてもいい？　……もう、決めてあるの
+ねえ。今日行きたい所、昨日の夜のうちに決めておいたの。……聞いてくれる？
 -> END
 
 // 【カイロへ戻った朝・ふつう】ルクソールから初めて戻った朝（言い合いがなかったとき）。一度だけ。
