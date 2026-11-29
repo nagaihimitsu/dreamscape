@@ -382,9 +382,19 @@ export function GameApp({
   });
   // The press the title before the game left to it (EarlyTitle.tsx), done once as the game opens.
   const titleRequest = useRef(initialTitle?.request);
+  const titleFocus = useRef(initialTitle?.focus);
   useEffect(() => {
     const pressed = titleRequest.current;
     titleRequest.current = undefined;
+    // The control that had the keyboard in the title before the game takes it again here (its caret where it was).
+    const focus = titleFocus.current;
+    titleFocus.current = undefined;
+    const target = focus && !pressed ? main.current?.querySelector<HTMLElement>(focus.selector) : null;
+    if (target) {
+      target.focus({ preventScroll: true });
+      if (target instanceof HTMLInputElement && typeof focus?.start === "number" && typeof focus.end === "number")
+        target.setSelectionRange(focus.start, focus.end);
+    }
     if (pressed === "begin") begin();
     else if (pressed === "credits") {
       // The pressed button went with the title before the game: the list opens from this title's own, which takes the
