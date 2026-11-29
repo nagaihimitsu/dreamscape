@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { journeys } from "../../content/journeys";
 import type { Journey } from "../../content/journey-catalog";
+import { FitText } from "../../components/FitText";
 
 const journeyLabel = (journey: Journey) => `${journey.nameJa}${journey.status === "preparing" ? "（準備中）" : ""}`;
 
@@ -34,7 +35,9 @@ export function JourneySelection({ value, onChange, restoreFocus = false, onFocu
   // the whole selected name, wrapped; the transparent select on top of it stays
   // the control (tap, keyboard, screen readers and the phone's own picker).
   const box = <span className="journey-select">
-    <span className="journey-select-value" aria-hidden="true">{selected ? journeyLabel(selected) : ""}</span>
+    {/* A journey's name is a writer's (FitText: one line if it fits a little smaller, else two even lines; 2026-11-29:
+        「インド・ゴールデントライアングル／編」 at 320 px). */}
+    <span className="journey-select-value" aria-hidden="true">{selected ? <FitText text={journeyLabel(selected)} /> : ""}</span>
     <select ref={select} id={aside ? selectId : undefined} aria-label="旅行編" value={value} onChange={(event) => onChange(event.target.value)}>
       {journeys.map((journey) => <option key={journey.id} value={journey.id}>{journeyLabel(journey)}</option>)}
     </select>
