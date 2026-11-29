@@ -12,6 +12,9 @@ export function useJourneyLock(journeyId: string, storage: StorageLike, attempt:
     journeyId, attempt, status: enabled ? "loading" : "ready",
   });
   const [generation, setGeneration] = useState(0);
+  // The journey's one lock whatever the slot (journeyLockName): a slot switch gives a new storage but keeps holding it
+  // (2026-11-30: it was let go and asked again, the game's screen built twice and the lock free a moment for another tab).
+  const lockName = journeyLockName(storage);
 
   useEffect(() => {
     const report = (status: JourneyLockStatus) => setAnswer({ journeyId, attempt, status });
@@ -21,7 +24,7 @@ export function useJourneyLock(journeyId: string, storage: StorageLike, attempt:
     }
     report("loading");
     const locks = typeof navigator === "undefined" ? undefined : navigator.locks;
-    const hold = holdJourneyLock(locks, journeyLockName(storage), report);
+    const hold = holdJourneyLock(locks, lockName, report);
     if (!hold) return;
     const pagehide = () => hold.pageHidden();
     // A page restored from the back-forward cache asks again.
@@ -35,6 +38,6 @@ export function useJourneyLock(journeyId: string, storage: StorageLike, attempt:
       window.removeEventListener("pagehide", pagehide);
       window.removeEventListener("pageshow", pageshow);
     };
-  }, [journeyId, storage, generation, attempt, enabled]);
+  }, [journeyId, lockName, generation, attempt, enabled]);
   return !enabled ? "ready" : answer.journeyId === journeyId && answer.attempt === attempt ? answer.status : "loading";
 }
