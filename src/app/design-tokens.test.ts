@@ -365,7 +365,7 @@ describe("the design's rules", () => {
 
   // What the code draws or plays outside a mini-game takes its greys from GRAY and its ways of motion from EASE (a drawn
   // scene or portrait keeps the colours of what it draws).
-  const DRAWINGS = /CanalScene|transport-art|EnemyPortrait|greys\.ts$/;
+  const DRAWINGS = /SceneView|transport-art|EnemyPortrait|greys\.ts$/;
   const CODE = (readdirSync(new URL("../", import.meta.url), { recursive: true }) as string[])
     .map((path) => `src/${path.replaceAll("\\", "/")}`)
     .filter((path) => /\.tsx?$/.test(path) && !/\.test\.tsx?$|^src\/(?:minigames|dev)\//.test(path));
