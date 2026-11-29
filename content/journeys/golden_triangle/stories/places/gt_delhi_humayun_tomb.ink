@@ -251,10 +251,13 @@ INCLUDE modules.ink
 # speaker: narrator
 スレーシュは落ちた新聞を拾い、少し笑った。
 # speaker: enemy
+# voice: gt_delhi_main_humayun_tomb_battle_suresh_023
 税務署に三十五年いて分かったことがある
 # speaker: enemy
+# voice: gt_delhi_main_humayun_tomb_battle_suresh_024
 いちばん申告が合わないのは、家族の帳簿だ
 # speaker: enemy
+# voice: gt_delhi_main_humayun_tomb_battle_suresh_025
 わしの頃も、若いのはみんなここで会っていたよ
 {
 - battle_score == 3:

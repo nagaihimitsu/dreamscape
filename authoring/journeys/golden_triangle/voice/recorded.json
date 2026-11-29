@@ -7877,6 +7877,482 @@
     "gt_jaipur_date_panna_meena_kund_034": {
       "text": "カムラさんに『毎日言葉にしなさい』って言われたから",
       "script": "2026-11-27_split"
+    },
+    "gt_delhi_date_agrasen_baoli_jasmeet_006": {
+      "text": "ここ、出るって言われてるんですよ",
+      "script": "2026-11-29_cast"
+    },
+    "gt_delhi_date_agrasen_baoli_jasmeet_007": {
+      "text": "昔は底に黒い水が溜まっていて、その水に呼ばれて、飛び込んだ人がいたって。……言い伝えですけど",
+      "script": "2026-11-29_cast"
+    },
+    "gt_delhi_date_bangla_sahib_harbans_021": {
+      "text": "向こうへ行ったら、わしは、何も運ばない人になる",
+      "script": "2026-11-29_cast"
+    },
+    "gt_delhi_date_bangla_sahib_harbans_022": {
+      "text": "四十年、何かを運んできた。運ばないわしを、息子に見せるのが、嫌なんだ",
+      "script": "2026-11-29_cast"
+    },
+    "gt_delhi_epilogue_aman_008": {
+      "text": "祖母に言われました。どう出会ったかより、毎日ちゃんと言葉にしなさい、と",
+      "script": "2026-11-29_cast"
+    },
+    "gt_delhi_epilogue_aman_009": {
+      "text": "……六十年言わなかった人が、言うんですよ",
+      "script": "2026-11-29_cast"
+    },
+    "gt_delhi_main_humayun_tomb_battle_suresh_023": {
+      "text": "税務署に三十五年いて分かったことがある",
+      "script": "2026-11-29_cast"
+    },
+    "gt_delhi_main_humayun_tomb_battle_suresh_024": {
+      "text": "いちばん申告が合わないのは、家族の帳簿だ",
+      "script": "2026-11-29_cast"
+    },
+    "gt_delhi_main_humayun_tomb_battle_suresh_025": {
+      "text": "わしの頃も、若いのはみんなここで会っていたよ",
+      "script": "2026-11-29_cast"
+    },
+    "gt_delhi_depart_scam_delhi_scam_young_man_006": {
+      "text": "外国の方の振り替えは、観光客の窓口でしかできません",
+      "script": "2026-11-29_cast"
+    },
+    "gt_delhi_depart_scam_delhi_scam_young_man_007": {
+      "text": "でも、駅の中の窓口は、今日は工事で閉まっています",
+      "script": "2026-11-29_cast"
+    },
+    "gt_delhi_depart_scam_delhi_scam_young_man_008": {
+      "text": "臨時の窓口が、道の向かいに。歩いて五分です",
+      "script": "2026-11-29_cast"
+    },
+    "gt_delhi_main_jama_masjid_battle_zoheb_013": {
+      "text": "一時間以内に、外国の観光客がアタルを買えば、俺は一年手を引く",
+      "script": "2026-11-29_cast"
+    },
+    "gt_delhi_main_jama_masjid_battle_zoheb_014": {
+      "text": "買わなきゃ、爺さんは店を売る。観光客が買うのは携帯のケースだけさ",
+      "script": "2026-11-29_cast"
+    },
+    "gt_delhi_main_jama_masjid_battle_zoheb_015": {
+      "text": "爺さんの息子だよ。ドバイにいる",
+      "script": "2026-11-29_cast"
+    },
+    "gt_delhi_main_jama_masjid_battle_zoheb_016": {
+      "text": "親父を引き取りたいけど、店がある限り動かないって",
+      "script": "2026-11-29_cast"
+    },
+    "gt_delhi_main_jama_masjid_battle_zoheb_017": {
+      "text": "だから俺が買う役。賭けも、負けても納得できるようにって、俺が考えた",
+      "script": "2026-11-29_cast"
+    },
+    "gt_delhi_date_lodhi_garden_dubey_016": {
+      "text": "わたしの決まり文句を、大きな声で。『乗客の皆さま、ご注意ください』",
+      "script": "2026-11-29_cast"
+    },
+    "gt_delhi_date_lodhi_garden_dubey_017": {
+      "text": "ヒンディー語でね。ヤートリーガン、クリプヤー、ディヤーン、デーン",
+      "script": "2026-11-29_cast"
+    },
+    "gt_delhi_date_lodhi_garden_dubey_018": {
+      "text": "合格。退職してから、毎日、誰にも話しかけることがなくなりましてね",
+      "script": "2026-11-29_cast"
+    },
+    "gt_delhi_date_lodhi_garden_dubey_019": {
+      "text": "それで、この会を始めたんです。声には、行き先が要る",
+      "script": "2026-11-29_cast"
+    },
+    "gt_delhi_main_red_fort_battle_nidhi_013": {
+      "text": "英語の宿題なんです。『外国人観光客に遺産について質問する』",
+      "script": "2026-11-29_cast"
+    },
+    "gt_delhi_main_red_fort_battle_nidhi_014": {
+      "text": "一時間後にバスが出ます。さっき韓国の団体に逃げられました",
+      "script": "2026-11-29_cast"
+    },
+    "gt_delhi_finale_battle_delhi_sweet_shopkeeper_002": {
+      "text": "ああ、あのばあさんか。ジャレビー百グラムで三回値切った。それから聞かれたよ",
+      "script": "2026-11-29_cast"
+    },
+    "gt_delhi_finale_battle_delhi_sweet_shopkeeper_003": {
+      "text": "一年分の香辛料を、一番安く買えるのはどこかって",
+      "script": "2026-11-29_cast"
+    },
+    "gt_delhi_finale_battle_aman_026": {
+      "text": "祖母は、誰にも何も頼まない人なんです",
+      "script": "2026-11-29_cast"
+    },
+    "gt_delhi_finale_battle_aman_027": {
+      "text": "僕の結婚式の準備で、家族はみんな僕に頼みごとをする",
+      "script": "2026-11-29_cast"
+    },
+    "gt_delhi_finale_battle_aman_028": {
+      "text": "祖母だけは何も言わない。だから、何を考えてるのか分からない",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_main_agra_fort_battle_riya_003": {
+      "text": "大佐。ジャイプールまでの道中、一番前の席で、窓の外の解説をお願いできませんか",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_main_agra_fort_battle_riya_004": {
+      "text": "皆さん、大佐のお話を聞きたがっています",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_main_fatehpur_sikri_battle_mukesh_025": {
+      "text": "この町の聖者の墓に、しるしをくださいと頼みに来たんです",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_main_fatehpur_sikri_battle_mukesh_026": {
+      "text": "そしたら門に、これだ。世界は橋だ、家を建てるな",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_main_fatehpur_sikri_battle_mukesh_027": {
+      "text": "……しるし、来ちゃったでしょう",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_main_fatehpur_sikri_battle_mukesh_028": {
+      "text": "皇帝ってのは、度量が大きいんだな",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_main_fatehpur_sikri_battle_mukesh_029": {
+      "text": "よその宗教の言葉を、自分の勝ちを祝う門に刻むなんて",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_main_fatehpur_sikri_battle_mukesh_030": {
+      "text": "……うちの施主なら、絶対に許さない",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_main_fatehpur_sikri_battle_mukesh_031": {
+      "text": "先週、息子が言いました。ベンガルールで仕事が決まった。向こうで暮らすって",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_main_fatehpur_sikri_battle_mukesh_032": {
+      "text": "……誰も住まない二階に、今日、屋根を流すんです",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_main_fatehpur_sikri_battle_mukesh_033": {
+      "text": "わたしだ。四時、予定どおり屋根を流せ。……それと、図面の変更だ",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_main_fatehpur_sikri_battle_mukesh_034": {
+      "text": "二階の奥に一部屋、わたしの部屋を作る。本を読む部屋だ",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_main_fatehpur_sikri_battle_mukesh_035": {
+      "text": "息子が帰ってきたら、そこで一緒に茶を飲む",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_date_guru_ka_taal_harbans_012": {
+      "text": "……向こうへ行ったら、わしは、何も運ばない人になる",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_date_guru_ka_taal_harbans_013": {
+      "text": "四十年、何かを運んできた。運ばないわしを、息子に見せるのが嫌なんだ",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_date_guru_ka_taal_harbans_014": {
+      "text": "……向こうへ行ったら、わしは、何も運ばない人になる",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_date_guru_ka_taal_harbans_015": {
+      "text": "四十年、何かを運んできた。運ばないわしを、息子に見せるのが嫌なんだ",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_hotel_vinod_vinod_001": {
+      "text": "ラジーヴさんです。駅から来るお客さん。列車が遅れています。……ヴィノードです。運転をしています",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_hotel_vinod_vinod_002": {
+      "text": "その字は、わたしが書きました。読めなくて、当然です",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_hotel_vinod_vinod_003": {
+      "text": "明日の朝、このお客さんを、シークリーへ乗せていきます。ファテープル・シークリー。……お二人は、もう？",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_hotel_vinod_vinod_004": {
+      "text": "宿で買うと、ガイドがつきます。予約のサイトで買うと、ほかのお客さんと乗り合い。運転は、どちらも、わたしです",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_hotel_vinod_vinod_005": {
+      "text": "車は、わたしのものです。会社が、あちこちで売ってくれる",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_hotel_vinod_vinod_006": {
+      "text": "……わたしに直接頼めば、間に入る分が要りません。ガイドはいない",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_hotel_vinod_vinod_007": {
+      "text": "乗り合いでもない。わたしと、お二人だけ",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_hotel_vinod_vinod_008": {
+      "text": "それは、正しい。道の上の話は、疑ってください",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_hotel_vinod_vinod_009": {
+      "text": "宿の帳場で、ヴィノードの白い車か、と聞いてください。サミールさんが、知っています",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_hotel_vinod_vinod_010": {
+      "text": "……ハネムーン",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_hotel_vinod_vinod_011": {
+      "text": "分かりました。帳面の中だけ",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_hotel_vinod_vinod_012": {
+      "text": "数字だけは、ちゃんと書けます。運転手なので",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_hotel_vinod_vinod_013": {
+      "text": "どれで行くかは、お二人が決めることです。帳場でも、サイトでも、わたしでも",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_main_itimad_tomb_battle_vimla_021": {
+      "text": "分かってきたじゃない。白い大理石で覆った最初の墓も、石をはめ込む模様も、全部こっちが先",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_main_itimad_tomb_battle_vimla_022": {
+      "text": "タージは、それを大きくしただけ",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_date_mariam_tomb_vimla_007": {
+      "text": "あら。署名の前に読む人ね。……今度の請願書は、これ",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_date_mariam_tomb_vimla_008": {
+      "text": "案内やガイドの説明で、この方を正しい名前で呼んでほしい、という内容",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_date_mariam_tomb_agra_mariam_daughter_006": {
+      "text": "おばあちゃんが言ってる",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_date_mariam_tomb_agra_mariam_daughter_007": {
+      "text": "名前なんてどうでもいい、って男の人は言うけど、それは、ずっと自分の名前で呼ばれてきた人の言い方だって",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_main_taj_mahal_battle_nikhil_013": {
+      "text": "ニキルです。ラクナウで銀行員をしています",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_main_taj_mahal_battle_nikhil_014": {
+      "text": "恋人のタンヴィが、今トイレの列に並んでいて",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_main_taj_mahal_battle_nikhil_015": {
+      "text": "戻ってきたら、あのベンチで指輪を出すんです。三か月前から決めてたんです",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_finale_battle_anwar_026": {
+      "text": "皇帝は、この岸に、自分のための黒いタージを建てるつもりだった",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_finale_battle_anwar_027": {
+      "text": "白い妃と、黒い皇帝。川を挟んで、永遠に見つめ合うはずだったのです",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_finale_battle_anwar_028": {
+      "text": "フランスの宝石商、タヴェルニエだよ",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_finale_battle_anwar_029": {
+      "text": "三百六十年前、タージが建っていくのをその目で見た男だ",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_finale_battle_anwar_030": {
+      "text": "手を切る話の二万という数も、あの男の旅行記にある",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_finale_battle_anwar_031": {
+      "text": "それは黒い墓の話ではないね。昔の人が向こう岸について何と書いたか",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_finale_battle_anwar_032": {
+      "text": "この岸の土から何が出たか。わしが聞きたいのは、その二つだ",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_finale_battle_anwar_024": {
+      "text": "……黒、は誰が足したのだろうね。わしの前の、誰かのガイドか。わしの前の前か",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_finale_battle_anwar_025": {
+      "text": "黒いとは書いていない、か。……古い本は、わしの話を半分しか手伝ってくれなかったらしい",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_finale_battle_anwar_033": {
+      "text": "皆さん、この若いお嬢さんは、わしの話を二つも壊した。では、お願いしよう",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_finale_battle_anwar_034": {
+      "text": "あなたの本当の話で、この人たちを泣かせてみなさい",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_finale_battle_anwar_035": {
+      "text": "参った。……では、わしの番だ。わしの家がどこか、お嬢さんは知っているかね",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_finale_battle_anwar_036": {
+      "text": "タージの南門の外、タージ・ガンジだ。七代、あそこに住んでいる",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_finale_battle_claim_anwar_002": {
+      "text": "黒い墓は、この岸に建つはずだった",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_finale_battle_claim_anwar_003": {
+      "text": "違うと言うなら、昔の記録から一つ、この岸の土から一つ",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_finale_battle_claim_anwar_004": {
+      "text": "二つ並べて、わしの話のどこが嘘か見せてみなさい",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_tour_morning_vinod_003": {
+      "text": "おはようございます。顔は知っているから、紙は要らない、と言ったんですが",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_tour_out_mother_vinod_007": {
+      "text": "一つ、聞いてもいいですか。母は、わたしが乗せたお客さんの話を、必ず聞きたがります",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_tour_out_mother_vinod_008": {
+      "text": "どこから来て、何を見て、どういう二人か",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_tour_out_mother_vinod_009": {
+      "text": "サミールさんは、新婚さんだと言っていました",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_tour_out_mother_vinod_010": {
+      "text": "でも、お二人は、新婚さんの顔には見えない。……母に、何と言えばいいですか",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_tour_arrive_vinod_003": {
+      "text": "ガイドさんは、もうすぐ来ます。ルクサーナさんなら、心配いりません。この町で、いちばん口の休まない人です",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_tour_mathri_vinod_007": {
+      "text": "母からです。皆さんに、と",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_tour_mathri_vinod_008": {
+      "text": "母に、伝えました。同じ町を、同じ日に見たかった二人",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_tour_mathri_vinod_009": {
+      "text": "母はしばらく黙って、それから言いました",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_tour_mathri_vinod_010": {
+      "text": "それはもう、旅の話じゃなくて、二人の話だね、と",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_tour_mother_door_vinod_001": {
+      "text": "言えますよ。今日は、会社の時間表がありません。お二人が、わたしに直接頼んだので",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_tour_mother_door_vinod_002": {
+      "text": "母の家は、この道の先です。ただし、上がったら、夕方まで出てこられません。戸口までにしてください",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_tour_back_awake_vinod_004": {
+      "text": "でも、この人は、わたしの母のことを聞きました",
+      "script": "2026-11-29_cast"
+    },
+    "gt_agra_tour_back_awake_vinod_005": {
+      "text": "レモンのことも、娘の字のことも、トラックの OK のことも。いつも、こうですか",
+      "script": "2026-11-29_cast"
+    },
+    "gt_jaipur_main_city_palace_battle_sushma_019": {
+      "text": "四つの季節。春も、夏も、秋も、冬も",
+      "script": "2026-11-29_cast"
+    },
+    "gt_jaipur_main_city_palace_battle_sushma_020": {
+      "text": "……うちの台所には、季節ごとの漬物があったの。あんたが忘れても、瓶は覚えてる",
+      "script": "2026-11-29_cast"
+    },
+    "gt_jaipur_main_hawa_mahal_battle_gaura_019": {
+      "text": "ガウラよ。この歩道で野菜を売って四十年",
+      "script": "2026-11-29_cast"
+    },
+    "gt_jaipur_main_hawa_mahal_battle_gaura_020": {
+      "text": "朝四時に卸の市場で仕入れて、昼過ぎまでここに座ってる",
+      "script": "2026-11-29_cast"
+    },
+    "gt_jaipur_main_hawa_mahal_battle_gaura_021": {
+      "text": "膝が痛いのは、三十年前から",
+      "script": "2026-11-29_cast"
+    },
+    "gt_jaipur_hotel_mehndi_morning_jaipur_hotel_front_003": {
+      "text": "まあ、濃い。いい色。……濃く染まるほど、愛されるって言うのよ",
+      "script": "2026-11-29_cast"
+    },
+    "gt_jaipur_hotel_mehndi_morning_jaipur_hotel_front_004": {
+      "text": "旦那さまに、ってね。お姑さんに、って言う人もいるけど",
+      "script": "2026-11-29_cast"
+    },
+    "gt_jaipur_hotel_radish_night_jaipur_hotel_front_001": {
+      "text": "あら、大根。……葉っぱが、まだぴんとしてる。朝いちばんの市場で仕入れた顔ね",
+      "script": "2026-11-29_cast"
+    },
+    "gt_jaipur_hotel_radish_night_jaipur_hotel_front_002": {
+      "text": "いいわ、料理人に渡しておく。明日の朝ね",
+      "script": "2026-11-29_cast"
+    },
+    "gt_jaipur_hotel_radish_night_jaipur_hotel_front_003": {
+      "text": "それは、朝のお楽しみ",
+      "script": "2026-11-29_cast"
+    },
+    "gt_jaipur_hotel_radish_morning_jaipur_hotel_front_001": {
+      "text": "お待たせ。ゆうべの大根よ。刻んで、香辛料と混ぜて、小麦の生地に包んで焼いたの",
+      "script": "2026-11-29_cast"
+    },
+    "gt_jaipur_hotel_radish_morning_jaipur_hotel_front_002": {
+      "text": "大根は、こっちの言葉でムーリー。だから、ムーリー・パラーター。北インドじゃ、大根はよくパラーターに詰めるのよ",
+      "script": "2026-11-29_cast"
+    },
+    "gt_jaipur_hotel_radish_morning_jaipur_hotel_front_003": {
+      "text": "ダヒーと、漬物を添えて食べてね。ダヒーは、ヨーグルトのこと",
+      "script": "2026-11-29_cast"
+    },
+    "gt_jaipur_date_jal_mahal_farhana_008": {
+      "text": "わたしはファルハーナ。この遊歩道で、毎日、旅行者や地元の娘さんたちの手に描いてるの",
+      "script": "2026-11-29_cast"
+    },
+    "gt_jaipur_date_jal_mahal_farhana_009": {
+      "text": "いつか、扇風機と鏡のある自分のお店を持つのが夢",
+      "script": "2026-11-29_cast"
+    },
+    "gt_jaipur_date_jal_mahal_farhana_010": {
+      "text": "結婚式なら、手の甲と手のひら、両方ね",
+      "script": "2026-11-29_cast"
+    },
+    "gt_jaipur_date_jal_mahal_farhana_011": {
+      "text": "……花嫁さんの手には、模様の中に花婿の名前を隠すの",
+      "script": "2026-11-29_cast"
+    },
+    "gt_jaipur_date_jal_mahal_farhana_012": {
+      "text": "初夜に、花婿がそれを探すのよ。見つけられないと、からかわれる",
+      "script": "2026-11-29_cast"
+    },
+    "gt_jaipur_date_johari_bazaar_nasreen_015": {
+      "text": "いらっしゃい。ナスリーンよ",
+      "script": "2026-11-29_cast"
+    },
+    "gt_jaipur_date_johari_bazaar_nasreen_016": {
+      "text": "腕輪は、夫と義理の弟が、近くの職人の路地で、小さな炉に向かって作ってるの。売るのは、女の仕事",
+      "script": "2026-11-29_cast"
+    },
+    "gt_jaipur_date_johari_bazaar_nasreen_017": {
+      "text": "昔ね、女神パールヴァティーがシヴァと結婚するとき、腕輪職人たちがラックの腕輪を作ったの",
+      "script": "2026-11-29_cast"
+    },
+    "gt_jaipur_date_johari_bazaar_nasreen_018": {
+      "text": "それからずっと、花嫁や結婚した女の人は、ラックの腕輪で手首を飾るのよ",
+      "script": "2026-11-29_cast"
     }
   }
 }

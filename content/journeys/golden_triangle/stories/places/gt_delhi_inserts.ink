@@ -511,10 +511,13 @@ Agra? Your train is cancelled today.
 # voice: gt_delhi_depart_scam_001
 えっ、運休？
 # speaker: gt_delhi_scam_young_man
+# voice: gt_delhi_depart_scam_delhi_scam_young_man_006
 外国の方の振り替えは、観光客の窓口でしかできません
 # speaker: gt_delhi_scam_young_man
+# voice: gt_delhi_depart_scam_delhi_scam_young_man_007
 でも、駅の中の窓口は、今日は工事で閉まっています
 # speaker: gt_delhi_scam_young_man
+# voice: gt_delhi_depart_scam_delhi_scam_young_man_008
 臨時の窓口が、道の向かいに。歩いて五分です
 # speaker: narrator
 そこへ、反射材のベストを着て、無線機を持った男が通りかかった。青年が声をかけると、男は面倒くさそうにうなずいた。

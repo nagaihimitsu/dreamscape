@@ -212,8 +212,10 @@ INCLUDE modules.ink
         ハルバンスの手が、初めて止まった。
     }
     # speaker: gt_harbans
+    # voice: gt_delhi_date_bangla_sahib_harbans_021
     向こうへ行ったら、わしは、何も運ばない人になる
     # speaker: gt_harbans
+    # voice: gt_delhi_date_bangla_sahib_harbans_022
     四十年、何かを運んできた。運ばないわしを、息子に見せるのが、嫌なんだ
     # speaker: heroine
     # emotion: serious

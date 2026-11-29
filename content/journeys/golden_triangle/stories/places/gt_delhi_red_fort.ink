@@ -84,8 +84,10 @@ INCLUDE modules.ink
 ショールを肩に掛け直した女性が、笛を首から下げたまま頭を下げる。下げ方が速い。謝り慣れている。
 # speaker: enemy
 # term: gt_term_indian_english
+# voice: gt_delhi_main_red_fort_battle_nidhi_013
 英語の宿題なんです。『外国人観光客に遺産について質問する』
 # speaker: enemy
+# voice: gt_delhi_main_red_fort_battle_nidhi_014
 一時間後にバスが出ます。さっき韓国の団体に逃げられました
 # speaker: heroine
 # emotion: worried
@@ -455,8 +457,10 @@ INCLUDE modules.ink
 # speaker: gt_delhi_sweet_shopkeeper
 # term: gt_term_jalebi
 # term: gt_term_bargaining
+# voice: gt_delhi_finale_battle_delhi_sweet_shopkeeper_002
 ああ、あのばあさんか。ジャレビー百グラムで三回値切った。それから聞かれたよ
 # speaker: gt_delhi_sweet_shopkeeper
+# voice: gt_delhi_finale_battle_delhi_sweet_shopkeeper_003
 一年分の香辛料を、一番安く買えるのはどこかって
 # speaker: enemy
 # voice: gt_delhi_finale_battle_aman_013
@@ -488,10 +492,13 @@ INCLUDE modules.ink
 # speaker: narrator
 アマンは香辛料の袋に手をつき、深く息を吐いた。
 # speaker: enemy
+# voice: gt_delhi_finale_battle_aman_026
 祖母は、誰にも何も頼まない人なんです
 # speaker: enemy
+# voice: gt_delhi_finale_battle_aman_027
 僕の結婚式の準備で、家族はみんな僕に頼みごとをする
 # speaker: enemy
+# voice: gt_delhi_finale_battle_aman_028
 祖母だけは何も言わない。だから、何を考えてるのか分からない
 # speaker: heroine
 # voice: gt_delhi_finale_008

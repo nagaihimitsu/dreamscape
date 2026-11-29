@@ -174,8 +174,10 @@ INCLUDE modules.ink
 フロントの女性が、それを見て声を上げた。
 # speaker: gt_jaipur_hotel_front
 # term: gt_term_mehndi_colour
+# voice: gt_jaipur_hotel_mehndi_morning_jaipur_hotel_front_003
 まあ、濃い。いい色。……濃く染まるほど、愛されるって言うのよ
 # speaker: gt_jaipur_hotel_front
+# voice: gt_jaipur_hotel_mehndi_morning_jaipur_hotel_front_004
 旦那さまに、ってね。お姑さんに、って言う人もいるけど
 # speaker: heroine
 # reaction: heroine,surprised_big,blush
@@ -241,8 +243,10 @@ INCLUDE modules.ink
 # voice: gt_jaipur_hotel_radish_night_001
 あの、これ……台所に渡しなさいって、言われたんです。通りで野菜を売ってる、ガウラさんに
 # speaker: gt_jaipur_hotel_front
+# voice: gt_jaipur_hotel_radish_night_jaipur_hotel_front_001
 あら、大根。……葉っぱが、まだぴんとしてる。朝いちばんの市場で仕入れた顔ね
 # speaker: gt_jaipur_hotel_front
+# voice: gt_jaipur_hotel_radish_night_jaipur_hotel_front_002
 いいわ、料理人に渡しておく。明日の朝ね
 # speaker: heroine
 # reaction: heroine,surprised,question
@@ -250,6 +254,7 @@ INCLUDE modules.ink
 # photo: gt_album_j087 # photo_caption: 新聞紙の包みを、帳場へ # photo_with: gt_jaipur_hotel_front
 本当に、お皿に戻ってくるんだ……。何になるんですか？
 # speaker: gt_jaipur_hotel_front
+# voice: gt_jaipur_hotel_radish_night_jaipur_hotel_front_003
 それは、朝のお楽しみ
 # speaker: narrator
 # leave: gt_jaipur_hotel_front
@@ -276,6 +281,7 @@ INCLUDE modules.ink
 # speaker: narrator
 こんがりした生地の合わせ目から、白い細切りがのぞいている。
 # speaker: gt_jaipur_hotel_front
+# voice: gt_jaipur_hotel_radish_morning_jaipur_hotel_front_001
 お待たせ。ゆうべの大根よ。刻んで、香辛料と混ぜて、小麦の生地に包んで焼いたの
 # speaker: heroine
 # reaction: heroine,surprised_big,sparkle
@@ -283,9 +289,11 @@ INCLUDE modules.ink
 ほんとに戻ってきた……！　ガウラさんの大根が、パンになってる
 # speaker: gt_jaipur_hotel_front
 # local_word: gt_jaipur_word_mooli
+# voice: gt_jaipur_hotel_radish_morning_jaipur_hotel_front_002
 大根は、こっちの言葉でムーリー。だから、ムーリー・パラーター。北インドじゃ、大根はよくパラーターに詰めるのよ
 # speaker: gt_jaipur_hotel_front
 # local_word: gt_jaipur_word_dahi
+# voice: gt_jaipur_hotel_radish_morning_jaipur_hotel_front_003
 ダヒーと、漬物を添えて食べてね。ダヒーは、ヨーグルトのこと
 # speaker: narrator
 # leave: gt_jaipur_hotel_front
