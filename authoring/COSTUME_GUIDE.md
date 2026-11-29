@@ -112,7 +112,7 @@ uv run --with pillow --with numpy --with opencv-python-headless python \
 
 ## 8. ゲームに入れる
 
-1. 変更の範囲に合わせて確かめます：`npm run content:build`、型の確認（`npm run typecheck`）、文書を変えたら `npx vitest run scripts/docs-links.test.ts`。
+1. 変更の範囲に合わせて確かめます：`npm run content:build`、型の確認（`npm run typecheck`）。
 2. 作業用の枝からコミットし、PR を出し、GitHub の自動の確認が通ったら squash で取り込みます（[AGENTS.md](../AGENTS.md)）。
 3. 取り込むと公開されます。スマートフォンで、その場面を開いて見ます。
 

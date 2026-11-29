@@ -40,12 +40,11 @@ export async function expectNoDebugCode(page: Page, paths: readonly string[], al
  * tier is its own CI job. A test without one of these tags runs nowhere,
  * which scripts/e2e-specs.test.ts refuses.
  * - gate: the main flows, on the development server.
- * - debug: Debug as a scene launchpad (development server only; never counted as a save/resume check).
  * - prod: also against the production build (`vite preview` of `npm run build`).
  * - smoke: also in the WebKit (iPhone) run (playwright.webkit.config.ts). Not a gate.
  * Every job runs by hand (e2e.yml, e2e-webkit.yml); pull requests check only the build (ci.yml).
  */
-export const tier = { gate: "@gate", debug: "@debug", prod: "@prod", smoke: "@smoke" } as const;
+export const tier = { gate: "@gate", prod: "@prod", smoke: "@smoke" } as const;
 
 /** Keys the game writes (saves, backups, English notes, presentation settings). */
 const gameKeyPrefix = "dreamscape.";

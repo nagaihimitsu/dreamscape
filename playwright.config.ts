@@ -45,8 +45,7 @@ export const shared = {
   reporter: ci ? [["github"], ["html", { open: "never" }], ["list"]] : "list",
 } satisfies Parameters<typeof defineConfig>[0];
 
-// Development server tiers (docs/10「E2Eの段」). `npm run test:e2e` runs both on
-// one server; CI runs each project as its own job (--project=gate, --project=debug).
+// Development server tier (docs/10「E2Eの段」): `npm run test:e2e` runs it on one server.
 export default defineConfig({
   ...shared,
   use: {
@@ -56,7 +55,6 @@ export default defineConfig({
   },
   projects: [
     { name: "gate", grep: /@gate/, use: phone },
-    { name: "debug", grep: /@debug/, use: phone },
   ],
   webServer: {
     command: "npm run dev -- --port 4173",
