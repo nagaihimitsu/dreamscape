@@ -263,5 +263,5 @@
 ## 10. 参考
 
 - この手引きの例の PR：#22（インド編の交通の切り替え）、#126・#127（読み込み）、#128（旅の図鑑）、#132・#136（インド編の改稿。#132 には英語の読み上げも）、#137（`# together:`）、#141（`# remembered`）。
-- 仲間の手引き：[決め方の手引き](DECISION_GUIDE.md)、[調べものの落とし穴集](RESEARCH_PITFALLS.md)、[AIに仕事を分けて頼む手引き](AI_DELEGATION_GUIDE.md)、[シナリオ改稿のポイント](SCENARIO_EDITING_GUIDE.md)、[書いた場面をDebugで確かめる](DEBUG_CHECK_GUIDE.md)、[表現の道具を足すときの考え方](EXPRESSION_TOOLS_GUIDE.md)、[横の点検](SWEEP_CHECK_GUIDE.md)、[ミニゲームの手応えの作り方](MINIGAME_FEEL_GUIDE.md)、[無料の素材の探し方](FREE_ASSETS_GUIDE.md)、[旅の数字の決め方](NUMBERS_GUIDE.md)。
+- 仲間の手引き：[決め方の手引き](DECISION_GUIDE.md)、[調べものの落とし穴集](RESEARCH_PITFALLS.md)、[AIに仕事を分けて頼む手引き](AI_DELEGATION_GUIDE.md)、[シナリオ改稿のポイント](SCENARIO_EDITING_GUIDE.md)、[書いた場面をDebugで確かめる](DEBUG_CHECK_GUIDE.md)、[表現の道具を足すときの考え方](EXPRESSION_TOOLS_GUIDE.md)、[ミニゲームの手応えの作り方](MINIGAME_FEEL_GUIDE.md)、[無料の素材の探し方](FREE_ASSETS_GUIDE.md)、[旅の数字の決め方](NUMBERS_GUIDE.md)。
 - 作る順番の中の位置：[新しい都市を1つ足す手引きの3章](NEW_CITY_GUIDE.md#3-同時に進める)（同時に進める作業）。

@@ -2,12 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { CanalScene } from "../../components/CanalScene";
 import { SceneHeading } from "../../components/SceneHeading";
 import { DIALOGUE_WINDOW_ATTRIBUTE, DialogueText } from "../../components/DialogueText";
-import { LineStage, PhotoShowLayer, RecallLayer } from "../../components/LineStage";
+import { LineStage} from "../../components/LineStage";
 import { LineCards } from "../../components/LineCards";
-import { SceneTint, WeatherLayer } from "../../components/SceneAtmosphere";
+import { SceneTint} from "../../components/SceneAtmosphere";
 import { keepsAboveHeads } from "../../components/figures-top";
-import { ItemShowLayer } from "../../components/ItemShow";
-import { ItemOutLayer, type ItemOutCard } from "../../components/ItemOut";
+import { type ItemOutCard } from "../../components/ItemOut";
 import { sceneTimeTint } from "./time-of-day";
 import { lineCues, lineSpeed, showsSpeakerPlate, type PhoneNames } from "../../components/line-staging";
 import { playSe } from "../../audio/sound-effects";
@@ -27,7 +26,7 @@ import type { MiniGameTag } from "../../minigames/tag";
 import { figureIsEnemy, oppositeFigures, stageCast, type StageLine, type StageScene } from "../../components/scene-stage";
 import { stageLayout, useSceneStage } from "../../components/useSceneStage";
 import { useStageGlide } from "../../components/useStageGlide";
-import { NameCutInPlate, useNameCutIn } from "../../components/NameCutIn";
+import { useNameCutIn } from "../../components/NameCutIn";
 import { loggedSpeaker, type NameCutIn } from "../../components/speaker-plate";
 import { ComicEffect } from "../../components/ComicEffect";
 import type { ReactionMark } from "../../content/dialogue-reactions";
@@ -41,6 +40,9 @@ import type { Learning } from "../learning/useLearning";
 import { EncounterChoices, type EncounterChoiceView } from "./EncounterChoices";
 import "../romance/romance-scene.css";
 import "./encounter.css";
+import { TranslationToggle } from "../../components/TranslationToggle";
+import { served } from "../../components/served";
+import { SceneOverlays } from "../../components/SceneOverlays";
 
 export type EncounterScreenView = {
   id: string;
@@ -170,16 +172,12 @@ export function EncounterScreen({ view, learning, englishOff = false, speed, red
   return (
     <div className="vn-scene encounter-scene" data-testid="encounter-screen" data-has-choices={!!quiz || view.choices.length > 0} data-dialogue-hidden={windowVisibility.hidden || undefined} data-quiet={staging?.quiet}
       data-establishing={establishing || undefined} {...sceneTap.props}>
-      <div className="vn-background" data-testid="scene-picture">{view.backgroundAsset ? <img className="encounter-background" src={`${import.meta.env.BASE_URL}${view.backgroundAsset.path}`} alt="" decoding="async" fetchPriority="high" /> : <CanalScene backgroundId={view.background} />}
+      <div className="vn-background" data-testid="scene-picture">{view.backgroundAsset ? <img className="encounter-background" src={served(view.backgroundAsset.path)} alt="" decoding="async" fetchPriority="high" /> : <CanalScene backgroundId={view.background} />}
         <SceneTint color={sceneTimeTint(view.minute, view.staging?.tint === "off")} />
       </div>
       {/* The scene's weather stays over its quiz too. */}
-      <WeatherLayer weather={view.staging?.weather} />
-      <RecallLayer imageId={staging?.recall} />
-      <PhotoShowLayer photo={staging?.photo} />
-      <NameCutInPlate cutIn={nameCut} />
-      <ItemShowLayer itemId={staging?.itemShow} aboveHeads={keepsAboveHeads(staging?.speaker)} quiet={!!staging?.quiet} />
-      <ItemOutLayer card={quiz ? undefined : view.itemOut} quiet={!!staging?.quiet} />
+      <SceneOverlays weather={view.staging?.weather} recall={staging?.recall} photo={staging?.photo} nameCut={nameCut} itemShow={staging?.itemShow}
+        aboveHeads={keepsAboveHeads(staging?.speaker)} quiet={!!staging?.quiet} itemOut={quiz ? undefined : view.itemOut} />
       <SceneHeading label={view.placeJa} badge={view.badgeJa} />
       {/* Two or three people opposite her (# together:) stand beside each other (stageCast; each keeps its portrait as another goes). */}
       {!quiz && (stage.heroine || stage.opposite) && <div ref={stageLayer} className="vn-character-layer encounter-character-layer" data-two-characters={cast.two}
@@ -217,9 +215,7 @@ export function EncounterScreen({ view, learning, englishOff = false, speed, red
                 <p className="encounter-quiz-prompt" data-no-advance>
                   <InteractiveEnglish text={quiz.questionEn} vocabulary={[]} label="問題文" onDoubleTap={() => revealTranslation(learning, quiz.id, "question")} />
                 </p>
-                <button type="button" className="text-button" aria-expanded={visible(learning, quiz.id, "question")} onClick={() => toggleTranslation(learning, quiz.id, "question")}>
-                  {visible(learning, quiz.id, "question") ? "訳を閉じる" : "訳を見る"}
-                </button>
+                <TranslationToggle open={visible(learning, quiz.id, "question")} label="問題文" onToggle={() => toggleTranslation(learning, quiz.id, "question")} />
                 {visible(learning, quiz.id, "question") && <p>{quiz.questionJa}</p>}
                 </>}
                 {quiz.result && <><p role="status">{quiz.result}</p><button type="button" className="next" data-testid="encounter-advance" aria-label="続きを読む" onClick={continueFromResult}><span aria-hidden="true">→</span></button></>}

@@ -4,6 +4,22 @@ import { Icon } from "./icons";
 import { holdTaps } from "./tap-hold";
 import { focusQuietly } from "./scene-focus";
 
+/**
+ * The one 「× 閉じる」 of a dialog's title bar and of the top bar's panels (所持品, 服): at the top right, over the top
+ * bar's ≡メニュー, so the second tap of a quick double tap is held (holdTaps) rather than opening that panel again.
+ * `label`: the name a reader hears when 「閉じる」 alone would not say what closes.
+ */
+export function CloseButton({ onClose, label, className = "", testId }: { onClose: () => void; label?: string; className?: string; testId?: string }) {
+  return (
+    <button type="button" className={`modal-close ${className}`.trim()} aria-label={label} data-testid={testId} onClick={() => {
+      holdTaps();
+      onClose();
+    }}>
+      <Icon name="close" />閉じる
+    </button>
+  );
+}
+
 /** A press on the dialog's ::backdrop: the event's target is the dialog itself, at a point outside its box. */
 function onBackdrop(event: { target: EventTarget; currentTarget: HTMLDialogElement; clientX: number; clientY: number }) {
   if (event.target !== event.currentTarget) return false;
@@ -123,7 +139,7 @@ export function Modal({
 }
 
 /**
- * The shared frame's title bar (UI redesign stage 2.3): the dialog's heading on a parchment
+ * The shared frame's title bar (UI redesign stage 2.3): the dialog's heading on a glass
  * band at the top. A dialog for viewing passes `onClose` and gets the 44-px 「× 閉じる」 there,
  * and has no other close (2026-11-14 user decision); a confirmation passes none and keeps its
  * two answers at its foot (ModalAnswers). `subline`: a line that stays in the band under the
@@ -144,15 +160,7 @@ export function ModalTitle({ id, children, eyebrow, onClose, closeTestId, classN
   return (
     <div className={`modal-title-bar${subline ? " has-subline" : ""} ${className}`.trim()}>
       {eyebrow ? <div className="modal-title-text"><p className="eyebrow">{eyebrow}</p>{heading}</div> : heading}
-      {onClose && (
-        <button type="button" className="modal-close" data-testid={closeTestId} onClick={() => {
-          // At the top right, over the top bar's ≡メニュー: the second tap of a quick double tap would open its panel again.
-          holdTaps();
-          onClose();
-        }}>
-          <Icon name="close" />閉じる
-        </button>
-      )}
+      {onClose && <CloseButton onClose={onClose} testId={closeTestId} />}
       {subline && <div className="modal-title-subline">{subline}</div>}
     </div>
   );

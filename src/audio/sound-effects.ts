@@ -5,6 +5,7 @@ import {
   audioContext, decodedSoundCache, fetchSound, madeAudioContext, onAudioStateChange, onPageHidden, runningAudioContext, wantAudio,
 } from "./audio-context";
 import { admitsSe, SE_LATE_MS, SE_MAX_PLAYING, seLevel, type SeLevel } from "./se-rules";
+import { served } from "../components/served";
 
 // The sound effects (2026-11-12): the sounds the game plays by itself (playSe: a tap, a dialog, a quiz's answer, a ride)
 // and a line's `# se:` (useLineSounds). Fire and forget, several at once (se-rules.ts), on the page's AudioContext
@@ -33,7 +34,7 @@ let bus: GainNode | undefined;
 let preloaded = false;
 let warned = false;
 
-const urlOf = (id: string) => `${import.meta.env.BASE_URL}${soundPath(id)}`;
+const urlOf = (id: string) => served(soundPath(id));
 
 /** Stops every sound effect playing (the page hidden, the audio suspended, the setting turned off). */
 function stopAll() {

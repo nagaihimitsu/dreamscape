@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import App from "../app/App";
 import { browserStorage, type DebugGameAccess } from "../app/app-storage";
-import { useDebugShot } from "../app/debug-mode";
+import { DEBUG_PANEL_SLOT, useDebugShot } from "../app/debug-mode";
 import DebugShotSetting from "../app/DebugShotSetting";
 import { getCities, getCityContent } from "../content";
 import { loadGame, saveGame } from "../persistence";
@@ -67,6 +67,7 @@ export default function DebugMode() {
   const [session, setSession] = useState<Session | null>(null);
   // The Debug bar's 「フラグ・時刻・段階・人」 (DebugEditDialog) and its way into the running game (GameApp sets it).
   const [editing, setEditing] = useState(false);
+  const [panelsOpen, setPanelsOpen] = useState(false);
   const gameAccess = useRef<DebugGameAccess | null>(null);
   const [prototype, setPrototype] = useState<DebugSceneInfo | null>(null);
   const [message, setMessage] = useState("");
@@ -222,9 +223,11 @@ export default function DebugMode() {
     <div className="debug-session" data-testid="debug-session" data-shot={shot.on || undefined}>
       {!shot.on && <header className="debug-session-bar">
         <div><strong>Debug · 通常セーブとは別</strong><span data-testid="debug-place">開始地点: {session.info.location}</span></div>
+        <button type="button" aria-expanded={panelsOpen} aria-controls={DEBUG_PANEL_SLOT} onClick={() => setPanelsOpen(!panelsOpen)}><span className="debug-bar-keep">候補</span></button>
         <button type="button" data-testid="debug-edit-open" onClick={() => setEditing(true)}><span className="debug-bar-keep">フラグ・時刻・</span><wbr /><span className="debug-bar-keep">段階・人</span></button>
         <button type="button" onClick={backToSettings}><span className="debug-bar-keep">場面の選択へ</span><wbr /><span className="debug-bar-keep">戻る</span></button>
       </header>}
+      {!shot.on && <div id={DEBUG_PANEL_SLOT} className="debug-panel-sheet" hidden={!panelsOpen} />}
       <App key={session.key} storage={session.storage} nextRomanceRoll={session.roll} debug debugAccess={gameAccess} debugShot={shot}
         debugPanel={(state) => <><OccasionCandidatesView state={state} /><SnsDebugView state={state} /></>} />
       {editing && !shot.on && <DebugEditDialog access={gameAccess} onClose={() => setEditing(false)} />}

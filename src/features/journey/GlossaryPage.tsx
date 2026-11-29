@@ -4,9 +4,9 @@ import type { ListedTerm } from "../../content/glossary";
 import { GlossaryEntryDialog } from "./LineEntryDialog";
 import { glossaryBook, glossaryProgress, glossaryProgressSpoken } from "./glossary-book";
 import "./glossary.css";
+import { served } from "../../components/served";
 
 const photoOf = (term: ListedTerm) => tourismAssets.find((asset) => asset.id === term.imageId);
-const source = (path: string) => `${import.meta.env.BASE_URL}${path}`;
 
 /**
  * 「旅の図鑑」, the page of ≡メニュー's 「ノート」 (NoteDialog.tsx; its own item 2026-11-13, one dialog with 英語ノート since
@@ -41,7 +41,7 @@ export function GlossaryPage({ journeyId, met, newIds, revealAll = false }: {
               {isMet || revealAll
                 ? <button type="button" className="glossary-card" data-testid={`glossary-card-${term.id}`} data-met={isMet || undefined}
                   onClick={() => setOpened({ term, met: isMet })}>
-                  <span className="glossary-card-photo">{photo && <img src={source(photo.path)} alt="" loading="lazy" decoding="async" />}</span>
+                  <span className="glossary-card-photo">{photo && <img src={served(photo.path)} alt="" loading="lazy" decoding="async" />}</span>
                   <span className="glossary-card-name">{term.nameJa}</span>
                   {isNew && <><span className="glossary-card-new" aria-hidden="true">NEW</span><span className="sr-only">、新しい言葉</span></>}
                   {!isMet && <span className="glossary-card-unmet">未入手</span>}

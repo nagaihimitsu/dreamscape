@@ -1,11 +1,14 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { DEFAULT_ITEM_ICON } from "../content/code-images";
 import { DismissLayer } from "./DismissLayer";
 import { NewDot, Sparkle, SPARKLE_MS, useCuePlaying } from "./fx";
 import { Icon } from "./icons";
+import { CloseButton } from "./Modal";
+import { useHeaderPopover } from "./useHeaderPopover";
 import "./held-items.css";
 import { MOTION } from "./motion";
 import { focusQuietly } from "./scene-focus";
+import { served } from "./served";
 
 /** `iconPath`: the item's own icon from its catalog entry; a generic icon otherwise. */
 /** `lines`: what is written on the item (a note's lines, the catalog's `linesJa`), shown in order under the description. */
@@ -14,7 +17,7 @@ export type HeldItem = { id: string; name: string; description: string; lines?: 
 /** How long an item given away or used plays (milliseconds; held-items.css): the picture's shrink and its icon's float. */
 const SPENT_MS = MOTION.slow;
 
-const iconPath = (path: string | undefined) => `${import.meta.env.BASE_URL}${path ?? DEFAULT_ITEM_ICON}`;
+const iconPath = (path: string | undefined) => served(path ?? DEFAULT_ITEM_ICON);
 const iconSource = (item: HeldItem) => iconPath(item.iconPath);
 const ItemLines = ({ item }: { item: HeldItem }) => item.lines
   ? <ol className="held-item-lines" aria-label={`${item.name}に書かれていること`}>{item.lines.map((line, index) => <li key={index}>{line}</li>)}</ol>
@@ -30,7 +33,7 @@ const NewTag = () => <span className="held-item-new"><span aria-hidden="true">NE
  * which does nothing else (DismissLayer), or by the focus leaving the group (Tab
  * past the detail, Shift+Tab before the button), as ≡メニュー's panel does: the
  * detail pauses the scene while it is open, so it never stays open behind the
- * focus. `onOpen` runs as it opens (the header closes its other popovers). Items
+ * focus. Items
  * are read-only here: using them remains part of their events. `gained`: how many
  * times the header has shown a new item; each new count pops the button's picture
  * once (journey-hud.css; the button itself stays where it is), then キラリ crosses
@@ -42,9 +45,9 @@ const NewTag = () => <span className="held-item-new"><span aria-hidden="true">NE
  * said in its name (「新しい品物あり」), and 「NEW」 beside them in the detail for
  * that opening; `onSeen` runs as the detail opens with some (2026-11-13 user decision).
  */
-export function HeldItems({ items, gained, spent, newIds = [], onOpen, onSeen }: {
+export function HeldItems({ items, gained, spent, newIds = [], onSeen }: {
   items: HeldItem[]; gained?: number; spent?: { count: number; iconPath?: string }; newIds?: readonly string[];
-  onOpen?: () => void; onSeen?: () => void;
+  onSeen?: () => void;
 }) {
   const [open, setOpen] = useState(false);
   // The items new as the detail opened: their 「NEW」 stays while it is open (the next opening has none).
@@ -59,40 +62,7 @@ export function HeldItems({ items, gained, spent, newIds = [], onOpen, onSeen }:
   const shown = open && items.length > 0;
   const fresh = newIds.length > 0;
 
-  useEffect(() => {
-    if (!shown) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape" || document.querySelector("dialog[open]")) return;
-      setOpen(false);
-      buttonRef.current && focusQuietly(buttonRef.current);
-    };
-    // A press on another of the header's buttons (above the layer) closes the detail too, and works as usual.
-    const onPointerDown = (event: PointerEvent) => {
-      const target = event.target instanceof Element ? event.target : null;
-      if (target && !groupRef.current?.contains(target) && !target.closest(".dismiss-layer")) setOpen(false);
-    };
-    document.addEventListener("keydown", onKeyDown);
-    document.addEventListener("pointerdown", onPointerDown, true);
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      document.removeEventListener("pointerdown", onPointerDown, true);
-    };
-  }, [shown]);
-
-  // The detail ends above the screen's bottom edge wherever the header is (free time
-  // can show the site's masthead above it) and scrolls inside when it is longer.
-  useLayoutEffect(() => {
-    const detail = detailRef.current;
-    if (!shown || !detail) return;
-    const fit = () => { detail.style.maxHeight = `${Math.max(120, window.innerHeight - detail.getBoundingClientRect().top - 12)}px`; };
-    fit();
-    window.addEventListener("resize", fit);
-    window.addEventListener("scroll", fit, { passive: true });
-    return () => {
-      window.removeEventListener("resize", fit);
-      window.removeEventListener("scroll", fit);
-    };
-  }, [shown]);
+  useHeaderPopover({ shown, close: () => setOpen(false), group: groupRef, button: buttonRef, panel: detailRef });
 
   const ghost = spentPlaying && spent
     ? <span key={spent.count} className="held-item-ghost" aria-hidden="true"><img src={iconPath(spent.iconPath)} alt="" /></span>
@@ -109,7 +79,7 @@ export function HeldItems({ items, gained, spent, newIds = [], onOpen, onSeen }:
       className="held-items"
       ref={groupRef}
       role="group"
-      aria-label="所持アイテム"
+      aria-label="所持品"
       onBlur={(event) => {
         const next = event.relatedTarget;
         if (shown && next instanceof Node && !groupRef.current?.contains(next)) setOpen(false);
@@ -124,7 +94,6 @@ export function HeldItems({ items, gained, spent, newIds = [], onOpen, onSeen }:
         aria-controls={shown ? `${id}-detail` : undefined}
         onClick={() => {
           if (!shown) {
-            onOpen?.();
             setOpenedNew(newIds);
             if (fresh) onSeen?.();
           }
@@ -148,10 +117,10 @@ export function HeldItems({ items, gained, spent, newIds = [], onOpen, onSeen }:
           <div className="held-item-detail-heading">
             <strong id={`${id}-name`}>{single ? single.name : `所持品（${items.length}個）`}</strong>
             {single && isNew(single) && <NewTag />}
-            <button type="button" className="modal-close held-item-close" aria-label={single ? "アイテムの詳細を閉じる" : "所持品を閉じる"} onClick={() => {
+            <CloseButton className="held-item-close" label={single ? "品物の詳細を閉じる" : "所持品を閉じる"} onClose={() => {
               setOpen(false);
               buttonRef.current && focusQuietly(buttonRef.current);
-            }}><Icon name="close" />閉じる</button>
+            }} />
           </div>
           {single
             ? <><p>{single.description}</p><ItemLines item={single} /></>

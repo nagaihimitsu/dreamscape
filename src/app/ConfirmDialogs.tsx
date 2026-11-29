@@ -83,7 +83,7 @@ export function DepartureDialog({ game, cityJa, onStay, onDepart }: {
 }) {
   return <Modal labelledBy="departure-title" onClose={onStay}>
     <ModalTitle id="departure-title">{cityJa}へ出発</ModalTitle>
-    <p>次の街へ進みます。この街でしか使えない未使用アイテムは、持って行けません。{game.travel.rentedModeIds.length > 0 &&
+    <p>次の街へ進みます。この街でしか使えない未使用の品物は、持って行けません。{game.travel.rentedModeIds.length > 0 &&
       `借りている${game.travel.rentedModeIds.map((modeId) => getTransportMode(game.currentCityId, modeId)?.nameJa ?? modeId).join("・")}は返します。`}</p>
     <DepartureLuggage {...departureLuggage(game)} />
     <ModalAnswers
@@ -115,7 +115,7 @@ export function AgainDialog({ game, journeyId, memory, difficulty, onDifficulty,
     <div className="name-form">
       <DifficultyFields value={difficulty} onChange={onDifficulty} journeyId={journeyId} />
     </div>
-    {memory.status === "invalid" && memory.raw === null && <p role="alert">このブラウザの保存領域を読み取れないため、始められません。保存の設定を確認してください。</p>}
+    {memory.status === "invalid" && memory.raw === null && <p role="alert">このブラウザの保存領域を読み取れないため、始められません。ブラウザの保存設定を確認してください。</p>}
     <ModalAnswers
       cancel={<button type="button" className="secondary" autoFocus onClick={onCancel}>やめる</button>}
       action={<button type="button" className="primary" data-testid="again-confirm"

@@ -92,8 +92,6 @@ export const PARASOL_TUNING: ParasolTuning = {
   // the handover, then they run off and the round is over at 4.3 s.
   handoverMs: 700, walkFromMs: 1300, walkOffMs: 4300,
 };
-export const PARASOL_QUICK_MISSES = PARASOL_TUNING.quickMisses;
-export const PARASOL_IDLE_MS = PARASOL_TUNING.idleMs;
 
 /** The rounds the tag plays (1 to 3, all three when it says nothing); the practice's look is one round. */
 export const parasolRounds = (params: ParasolParams) => parasolWarmup(params)
@@ -160,7 +158,6 @@ export const parasolSetupFor = (tuning: ParasolTuning) => (params: ParasolParams
     idleEnds: "round",
   };
 };
-export const parasolSetup = parasolSetupFor(PARASOL_TUNING);
 
 export const parasolGameFor = (tuning: ParasolTuning): SearchGame<ParasolParams, ParasolOutcome> => ({
   setup: parasolSetupFor(tuning),
@@ -186,7 +183,6 @@ export const parasolGameFor = (tuning: ParasolTuning): SearchGame<ParasolParams,
     }
   },
 });
-export const parasolGame = parasolGameFor(PARASOL_TUNING);
 
 /**
  * How well the look went (the result card's ★ only; never saved, never Ink), in step with the outcome: found with no

@@ -5,6 +5,7 @@ import { useSceneFastForward } from "../audio/sound-effects";
 import { Icon, type IconName } from "./icons";
 import { TOUCH } from "./touch";
 import "./line-cards.css";
+import { served } from "./served";
 
 /** A card a line brings: a term it has just put in 旅の図鑑 (`# term:`), or a word of the country it has just taught (`# local_word:`). */
 export type LineCard = { kind: "term" | "word"; id: string };
@@ -136,7 +137,7 @@ export function LineCards() {
       {large && <button key={`${large.card.kind}-${large.card.id}`} type="button" className="line-card" data-kind={large.card.kind}
         data-testid="line-card" data-from={from ?? undefined} onClick={open} onPointerDown={down} onPointerUp={up}
         onPointerCancel={() => { press.current = null; }}>
-        {large.content.photo && <img className="line-card-photo" src={`${import.meta.env.BASE_URL}${large.content.photo.path}`}
+        {large.content.photo && <img className="line-card-photo" src={served(large.content.photo.path)}
           alt={large.content.photo.alt} decoding="async" />}
         <span className="line-card-words">
           <span className="line-card-head">

@@ -15,6 +15,7 @@ import {
 } from "./sns";
 import { useSwipe } from "./useSwipe";
 import "./sns.css";
+import { served } from "../../components/served";
 
 // 旅の記録's 「SNS」 (2026-11-26・27 user decisions; authoring/SNS_PLAN.md 「画面」): the timeline of the nights (a night's two
 // cards, a photo a slide: the heroine's posts, and under them the people's), the comments and likes under each, the people
@@ -22,7 +23,6 @@ import "./sns.css";
 // Each page opens in place inside 旅の記録 and 「‹」 goes back to where the page before it was. A photo opens larger over it
 // (TravelLog's viewer).
 
-const served = (path: string) => `${import.meta.env.BASE_URL}${path}`;
 
 /** A page over the timeline. */
 type Page = { kind: "people"; day?: SnsDay } | { kind: "person"; personId: string } | { kind: "heroine" } | { kind: "post"; postId: string };
@@ -129,7 +129,7 @@ function SnsTop({ game, openPostId, actions, onOpen }: { game: GameState; openPo
       <Faces faces={met.slice(-4).reverse()} size="sm" />
       <Icon name="chevron-right" />
     </button>}
-    {days.length === 0 && <p className="sns-empty" data-testid="sns-empty">まだ投稿はありません。夜になると、旅の写真や出会った人の便りがここに届きます。</p>}
+    {days.length === 0 && <p className="sns-empty" data-testid="sns-empty">まだ投稿はありません。</p>}
     {days.map((day) => <section key={`${day.cityId}:${day.day}`} className="sns-day" aria-labelledby={`sns-day-${day.cityId}-${day.day}`}>
       <DayHead day={day} onMet={() => onOpen({ kind: "people", day })} />
       {day.heroine.length > 0 && <SnsCard posts={day.heroine} startPostId={openPostId} actions={actions} />}

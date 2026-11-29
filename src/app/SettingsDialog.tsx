@@ -87,7 +87,7 @@ export function SettingsDialog({ game, display, learning, readAloudAvailable, vi
         note={game.activeBattle ? "解いている途中のクイズは、始めたときの英語のまま進みます。" : "次のクイズから変わります。"}
         onChange={onEnglishLevel} />
     </div>
-    {japaneseOnly ? <p className="fine-print setting-english-off">英語のレベルを選ぶと、読み上げと日本語訳の設定が出ます。</p> : <>
+    {japaneseOnly ? null : <>
       {readAloudAvailable && <SettingCheck checked={value.autoReadAloud} disabled={locked} onChange={(on) => update({ autoReadAloud: on })}
         note={autoReadAloud && `クイズの問題文を、出たときに一度読みます。答えると止まります。${NO_ENGLISH_VOICE_JA}`}>問題が出たら英語を自動で読み上げる</SettingCheck>}
       {readAloudAvailable && <SettingCheck checked={value.readAloud} disabled={locked} onChange={(on) => update({ readAloud: on })}

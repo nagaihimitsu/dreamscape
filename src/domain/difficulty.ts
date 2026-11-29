@@ -41,9 +41,6 @@ export function startingBudget(budget: number, economy: EconomyLevel): number {
   return Math.floor(budget * balance.difficulty.economy[economy].budgetPercent / 100);
 }
 
-/** The tightest level's share of the starting budget (the build's money checks and the budget tests read the journey at it). */
-export const tightestBudgetPercent = Math.min(...ECONOMY_LEVELS.map((level) => balance.difficulty.economy[level].budgetPercent));
-
 /**
  * What a confession needs at the save's level (2026-11-19 user decision): the journey's own thresholds at that level
  * (manifest `economyLevels`), else romance/progression.json's. Still the hidden values only, never chance.

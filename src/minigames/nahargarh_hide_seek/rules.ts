@@ -45,10 +45,6 @@ export type HideSeekTuning = {
 export const HIDE_SEEK_TUNING: HideSeekTuning = {
   calls: 3, idleMs: 9000, hintMs: 6000, quickDoors: 2, peekFirstMs: 3000, peekEveryMs: 6500, peekMs: 700, ajarMs: 2000, askMs: 6000, warmDoors: 3,
 };
-export const HIDE_SEEK_CALLS = HIDE_SEEK_TUNING.calls;
-export const HIDE_SEEK_IDLE_MS = HIDE_SEEK_TUNING.idleMs;
-export const HIDE_SEEK_HINT_MS = HIDE_SEEK_TUNING.hintMs;
-export const HIDE_SEEK_QUICK_DOORS = HIDE_SEEK_TUNING.quickDoors;
 
 /** Her door at a time of the play (ms from its start): she peeks out (`peek`), it stands ajar after (`ajar`), or it is shut. */
 export function hideSeekPeek(ms: number, tuning: HideSeekTuning = HIDE_SEEK_TUNING): "peek" | "ajar" | null {
@@ -81,7 +77,6 @@ export function hideSeekSetupFor(tuning: HideSeekTuning) {
     idleEnds: "before_action",
   });
 }
-export const hideSeekSetup = hideSeekSetupFor(HIDE_SEEK_TUNING);
 
 export function hideSeekGameFor(tuning: HideSeekTuning): SearchGame<HideSeekParams, HideSeekOutcome> {
   const setup = hideSeekSetupFor(tuning);
@@ -110,6 +105,5 @@ export function hideSeekGameFor(tuning: HideSeekTuning): SearchGame<HideSeekPara
     },
   };
 }
-export const hideSeekGame = hideSeekGameFor(HIDE_SEEK_TUNING);
 export const hideSeekRulesFor = (tuning: HideSeekTuning) => searchRules(hideSeekGameFor(tuning));
 export const hideSeekRules = hideSeekRulesFor(HIDE_SEEK_TUNING);

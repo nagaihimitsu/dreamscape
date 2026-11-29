@@ -12,7 +12,6 @@ export const livedTimeSchema = z.object({
   day: z.number().int().positive().safe(),
   minute: z.number().int().min(540).max(1980),
 }).strict();
-export type LivedTime = z.infer<typeof livedTimeSchema>;
 
 export const livedTimesSchema = z.array(livedTimeSchema)
   .refine((items) => new Set(items.map((item) => item.id)).size === items.length, "同じ体験の時刻が2つあります。");

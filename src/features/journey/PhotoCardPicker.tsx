@@ -1,7 +1,7 @@
 import { motionReduced } from "../../components/reduced-motion";
 import { PLACE_MARK } from "./place-marks";
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
-import { getCityContent, presentation } from "../../content";
+import { getCityContent } from "../../content";
 import { derivedImagePath } from "../../content/derived-images";
 import { getCardPhotos, getPlacePhoto } from "../../content/place-photo";
 import type { TourismAsset } from "../../content/tourism-schemas";
@@ -18,6 +18,7 @@ import { centreOf, INSTANT, rowItems, useCardGestures, type CardSwipe } from "./
 import { whenLaidOut } from "./when-laid-out";
 import "./travel-menu.css";
 import { EASE, MOTION } from "../../components/motion";
+import { served } from "../../components/served";
 
 /** No card joining the row. */
 const NONE_JOINING: readonly string[] = [];
@@ -295,7 +296,6 @@ function cardFace(game: GameState, card: RowCard, recommendedId: string | null |
     return { testId: "travel-wait", name: "待機", available: true, top: null, bottom: null, kinds, swipeable,
       photo: photos.wait ? <CardPhoto asset={photos.wait} /> : <PlainTile><Icon name="hourglass" /></PlainTile> };
   if (card.kind === "stay") {
-    const hotel = getCityContent(game.currentCityId).travel.places.find((place) => place.id === game.travel.hotelPlaceId);
     // The inn's own photo (a travel place's photoAssetId) when it has one, else the bed on its background colour.
     const hotelPhoto = getPlacePhoto(game.currentCityId, game.travel.hotelPlaceId);
     return { testId: "travel-stay", name: "ホテル", available: true, top: null, bottom: null, kinds, swipeable,
@@ -341,7 +341,7 @@ export function rowCardName(game: GameState, card: RowCard): string {
 
 /** A card's photo: the reduced `card` copy of a registered photo (its credit is in ≡メニュー's 「画面の出典」). */
 function CardPhoto({ asset }: { asset: TourismAsset }) {
-  return <img src={`${import.meta.env.BASE_URL}${derivedImagePath(asset, "card")}`} alt="" width={480} height={320} loading="lazy" decoding="async" />;
+  return <img src={served(derivedImagePath(asset, "card"))} alt="" width={480} height={320} loading="lazy" decoding="async" />;
 }
 
 /** A tile in place of a photo: the place's background colour (else the slate) with a mark. */

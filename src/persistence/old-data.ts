@@ -29,7 +29,7 @@ import { runWithSlotLocks, slotLockName, type LockedRun, type LockManagerLike } 
  * only, so nothing of it is in browser storage.
  */
 
-/** A journey of this version; a preparing one opens its preparation page, not a game. */
+/** A journey of this version; a preparing one opens its 「公開をお待ちください」 page, not a game. */
 export type KnownJourney = { id: string; nameJa: string; status: "available" | "preparing" };
 export type OldDataContext = {
   journeys: readonly KnownJourney[];

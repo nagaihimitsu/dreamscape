@@ -9,14 +9,13 @@ import { battleBackgroundId, battleChrome, getActiveBattleContent, getBattleOutc
 import { SceneChoices, type SceneChoiceView } from "../../components/SceneChoices";
 import { useEstablishingShot } from "../../components/useEstablishingShot";
 import { nameBandAt, speakerSpot } from "../../components/name-band";
-import { DIALOGUE_WINDOW_ATTRIBUTE, DialogueText } from "../../components/DialogueText";
-import { LineStage, PhotoShowLayer, RecallLayer } from "../../components/LineStage";
+import { DIALOGUE_WINDOW_ATTRIBUTE} from "../../components/DialogueText";
+import { LineStage} from "../../components/LineStage";
 import { LineCards } from "../../components/LineCards";
-import { SceneTint, WeatherLayer } from "../../components/SceneAtmosphere";
-import { ItemShowLayer } from "../../components/ItemShow";
-import { ItemOutLayer, itemOutCard } from "../../components/ItemOut";
+import { SceneTint} from "../../components/SceneAtmosphere";
+import { itemOutCard } from "../../components/ItemOut";
 import { sceneTimeTint } from "../journey/time-of-day";
-import { lineCues, lineSpeed, showsSpeakerPlate } from "../../components/line-staging";
+import { showsSpeakerPlate } from "../../components/line-staging";
 import { playSe } from "../../audio/sound-effects";
 import { DialogueWindowHide, DialogueWindowRestore, useDialogueWindow } from "../../components/DialogueWindowVisibility";
 import { useAutoAdvance } from "../../components/useAutoAdvance";
@@ -33,7 +32,7 @@ import { figureIsEnemy, oppositeFigures, sceneStageOf, stageLine, type PortraitF
 import { loggedSpeaker, nameCutIn, speakerPlate } from "../../components/speaker-plate";
 import { stageLayout, useSceneStage } from "../../components/useSceneStage";
 import { useStageGlide } from "../../components/useStageGlide";
-import { NameCutInPlate, useNameCutIn } from "../../components/NameCutIn";
+import { useNameCutIn } from "../../components/NameCutIn";
 import { ComicEffect } from "../../components/ComicEffect";
 import { useDialogueLog } from "../../components/DialogueLog";
 import { EnemyPortrait } from "./EnemyPortrait";
@@ -62,6 +61,8 @@ import { metQuestions } from "../learning/EnglishReview";
 import { metWordKeys } from "../learning/met-words";
 import type { Learning } from "../learning/useLearning";
 import "./battle.css";
+import { SceneOverlays } from "../../components/SceneOverlays";
+import { SceneLine } from "../../components/SceneLine";
 
 interface Props {
   learning: Learning;
@@ -485,12 +486,8 @@ export function BattleScreen({
         <CanalScene backgroundId={backgroundId} imageAssetId={landmarkAsset?.id} />
         <SceneTint color={sceneTimeTint(game.travel.minute, atmosphere.tint === "off")} />
       </div>
-      <WeatherLayer weather={atmosphere.weather} />
-      <RecallLayer imageId={staging?.recall} />
-      <PhotoShowLayer photo={staging?.photo} />
-      <NameCutInPlate cutIn={nameCut} />
-      <ItemShowLayer itemId={staging?.itemShow} quiet={!!staging?.quiet} />
-      <ItemOutLayer card={itemOutCard(game, staging?.itemOut)} quiet={!!staging?.quiet} />
+      <SceneOverlays weather={atmosphere.weather} recall={staging?.recall} photo={staging?.photo} nameCut={nameCut} itemShow={staging?.itemShow}
+        quiet={!!staging?.quiet} itemOut={itemOutCard(game, staging?.itemOut)} />
       {/* The battle's heading in every phase (S5): its landmark, or the battle's title for a city
           finale; 手がかり帳 is in the header, shown at a choice: the talk's choices, a question, the
           reasoning stop (whose panel also has its own 「手がかり帳を開く」). */}
@@ -561,19 +558,8 @@ export function BattleScreen({
         ) : isDialogue && frame ? (
           <>
             <LineStage frame={frame} names={{ heroine: game.heroineName, player: game.playerName, enemy: battle.enemyNameJa }} compact={choosing}>
-              <DialogueText
-                key={game.revision}
-                ref={sceneTap.line}
-                text={frame.text}
-                delivery={frame.delivery}
-                voiceId={frame.voiceId}
-                seId={frame.seId}
-                cues={lineCues(frame, !!nameCut)}
-                voice={auto.voice}
-                speed={auto.fast ? 0 : lineSpeed(speed, frame)}
-                onReady={onReady}
-                onAdvance={advanceSafely}
-              />
+              <SceneLine revision={game.revision} frame={frame} lineRef={sceneTap.line} nameCut={!!nameCut} auto={auto} speed={speed}
+                onReady={onReady} onAdvance={advanceSafely} />
             </LineStage>
             {chrome.advance && <button
               className="next"

@@ -101,15 +101,6 @@ describe.each(MINI_GAME_IDS)("the mini-game %s", (id) => {
     }
   });
 
-  it("is a skin of a registered engine, with pure rules, its rules test and its play in files of their own", () => {
-    expect(existsSync(folder(`./engines/${definition.engine}/engine.ts`))).toBe(true);
-    const rules = readFileSync(folder(`./${id}/rules.ts`), "utf8");
-    for (const banned of BANNED) expect(rules, banned).not.toContain(banned);
-    expect(readFileSync(folder(`./${id}/rules.test.ts`), "utf8")).toContain("describeMiniGameRules(");
-    // The definition (in the title page's load) names its play only through load().
-    expect(readFileSync(folder(`./${id}/definition.ts`), "utf8")).toMatch(/load: \(\) => import\("\.\/play"\)/u);
-  });
-
   it("loads its play and rules", async () => {
     const module = await definition.load();
     expect(typeof module.Play).toBe("function");

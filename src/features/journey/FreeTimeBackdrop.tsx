@@ -5,7 +5,7 @@ import { motionReduced } from "../../components/reduced-motion";
 /**
  * The picture behind free time (UI redesign §3.4, §4; docs/02 「街歩きの画面」): the city's own artwork
  * (`backdropImagePath`) or the reduced `backdrop` copy of its `backdropAssetId` photo, dimmed, fixed to the
- * screen and cropped to fill it; or a plain parchment gradient when the city has none. Decorative only: every
+ * screen and cropped to fill it; or a plain grey gradient when the city has none. Decorative only: every
  * text over it sits on its own card (§2.4); a photo's credit is in ≡メニュー's 「画面の出典」, own artwork has none.
  *
  * A city with a moving backdrop (`backdropVideoPath`, 2026-11-25) plays it muted in a loop over the artwork, which is

@@ -86,7 +86,7 @@ export function ReasoningCutIn({
       </div>
       <div className="reasoning-cutin-copy" role="status" aria-live="polite" aria-atomic="true">
         <strong>{contradiction ? "矛盾追及！" : "証拠連結！"}</strong>
-        <p>{contradiction ? "主張と矛盾する証拠を1枚突きつけろ！" : "2つの証拠を組み合わせよ！"}</p>
+        <p>{contradiction ? "主張と食い違う証拠を1枚選びましょう。" : "2つの証拠を組み合わせましょう。"}</p>
       </div>
       <button ref={skip} type="button" className="reasoning-cutin-skip" data-testid="reasoning-cutin-skip" onClick={finish}>
         演出をスキップ

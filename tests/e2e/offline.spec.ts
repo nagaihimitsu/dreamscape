@@ -583,8 +583,8 @@ test("「端末から消す」 removes the kept journey and leaves the save, the
   await expect(dialog).toContainText(`ほかの旅行編と共通のファイル（${formatOfflineSize(bytes(list.shared))}）も消します。`);
   await expect(dialog).toContainText(`もう一度入れることもできます（また${formatOfflineSize(bytes(files))}を読み込みます）。`);
   await expect(dialog).toContainText("保存データ（ゲームの進行）・クイズと旅のことばの記録・設定は消えません。");
-  // 「消さずに戻る」 removes nothing.
-  await dialog.getByRole("button", { name: "消さずに戻る", exact: true }).click();
+  // 「消去せず戻る」 removes nothing.
+  await dialog.getByRole("button", { name: "消去せず戻る", exact: true }).click();
   await expect(row.getByRole("button", { name: "端末から消す", exact: true })).toBeFocused();
   expect((await readOfflineStore(page))?.state?.installed?.journeys).toEqual([MILANO]);
 

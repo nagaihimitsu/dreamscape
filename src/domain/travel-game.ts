@@ -1,5 +1,5 @@
 import { mainPartPayments, tourKeepBack } from "./reservations";
-import { battles, dates, episodes, getCityContent } from "../content";
+import { dates, episodes, getCityContent } from "../content";
 import { getBattleAvailability, startBattle } from "./battle";
 import { getEpisodeAvailability, isEpisodeUnlocked, isStoryBattleUnlocked } from "./chapter";
 import { getDateAvailability, isDateUnlockedForTravel, isEventVisible, type GameState } from "./game";

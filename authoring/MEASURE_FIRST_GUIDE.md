@@ -113,7 +113,7 @@ await cdp.send("Network.emulateNetworkConditions", { offline: false, latency: 15
 
 - 生成1回は約15秒。そのうち約12秒が、デートの会話の全分岐の検査（`validateStory`、生成1回で212回）でした。Ink のコンパイルは約1秒です。
 - 単体テスト一式では、`validateStory` が18,441回呼ばれ、全ワーカーの作業時間1,471秒のうち1,066秒（72%）でした。
-- 全体の待ち時間610秒を決めていたのは、1つのファイル（`scripts/city-bundle.test.ts`、609秒）でした。1つのファイルの中のテストは順に流れるからです。
+- 全体の待ち時間610秒を決めていたのは、1つのファイル（609秒）でした。1つのファイルの中のテストは順に流れるからです。
 
 直したこと。
 
@@ -234,7 +234,7 @@ diff /tmp/dist-before.txt /tmp/dist-after.txt
 - SSIMULACRA2 で比べるスクリプト。比べ方と表は、この手引きの5章に写しました。
 - 前と後の `dist/` の一覧。6.2 のコマンドで作り直せます。
 
-次に計った人は、道具をリポジトリに残します。置き場所の例は `scripts/dev/` です（画面一覧の道具 `npm run screens` がある所。これも合否にしない道具です）。結果は、日付と条件を付けて docs に書きます。読み込みなら [技術設計の「計り方」](../docs/02_TECH_ARCHITECTURE.md#読み込みを速くする工夫)、時間なら [開発時の確認の表](../docs/10_DEVELOPMENT_CHECKS.md#単体テストの組と所要時間) です。道具が残らないと、次の人は一から作ります（[旅の数字の決め方](NUMBERS_GUIDE.md) にも、ミラノの路面電車の道具が今はない、とあります）。
+次に計った人は、道具をリポジトリに残します。置き場所の例は `scripts/dev/` です。結果は、日付と条件を付けて docs に書きます。読み込みなら [技術設計の「計り方」](../docs/02_TECH_ARCHITECTURE.md#読み込みを速くする工夫)、時間なら [開発時の確認の表](../docs/10_DEVELOPMENT_CHECKS.md#単体テストの組と所要時間) です。道具が残らないと、次の人は一から作ります（[旅の数字の決め方](NUMBERS_GUIDE.md) にも、ミラノの路面電車の道具が今はない、とあります）。
 
 ## 8. 新しい旅行編を足したら
 
@@ -287,4 +287,4 @@ diff /tmp/dist-before.txt /tmp/dist-after.txt
 - 時間と検査：[単体テストの組と所要時間](../docs/10_DEVELOPMENT_CHECKS.md#単体テストの組と所要時間)、[会話の全分岐検査のキャッシュ](../docs/10_DEVELOPMENT_CHECKS.md#会話の全分岐検査のキャッシュ)、[本番ビルドの検査](../docs/10_DEVELOPMENT_CHECKS.md#本番ビルドの検査)
 - コード：`src/media/`（先読み）、`src/sw/cache-rules.ts`、`scripts/journey-parts-build.ts`、`scripts/story-validation-cache.ts`、`scripts/image-optimization.ts`（`PORTRAIT_WEBP`）、`scripts/withheld-files.ts`、`scripts/check-dist.ts`、`scripts/dist-guard.ts`、`tests/e2e/boot.spec.ts`、`src/app/intro-timing.ts`
 - コミット：32da75a・69fd147・a399028（2026-11-06 テストと生成）、#126（bbabf77・6ce8614・3b51f2e・19b300c・658695b 読み込み）、53f7bfa（表情が変わるときの立ち絵）、#127（cbd2e1f 立ち絵の軽い版）、#139（80ceb4d 準備中の旅行編のファイル）
-- ほかの手引き：[調べて → 方法を決めて → 作る](RESEARCH_TO_BUILD_GUIDE.md)、[AIに仕事を分けて頼む手引き](AI_DELEGATION_GUIDE.md)、[AIと決めごとを進める型](DECISION_GUIDE.md)、[旅の数字の決め方](NUMBERS_GUIDE.md)、[大きな作り替えで「前と同じ」を確かめる](SAME_AS_BEFORE_GUIDE.md)
+- ほかの手引き：[調べて → 方法を決めて → 作る](RESEARCH_TO_BUILD_GUIDE.md)、[AIに仕事を分けて頼む手引き](AI_DELEGATION_GUIDE.md)、[AIと決めごとを進める型](DECISION_GUIDE.md)、[旅の数字の決め方](NUMBERS_GUIDE.md)

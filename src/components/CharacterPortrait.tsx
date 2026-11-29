@@ -12,6 +12,7 @@ import { useWornCostume } from "./worn-costume";
 import { pictureTopAt, zoomedPlacement } from "./figure-zoom";
 import "./character-portrait.css";
 import { MOTION } from "./motion";
+import { served } from "./served";
 
 const characters = catalog.characters;
 
@@ -235,7 +236,7 @@ function CharacterImage({ path, neutralPath, fallback, onImageError, breathOf, i
   }, [candidate, shown, failedPaths]);
   // A figure on stage is what the scene is about: fetched before the music and the ambience streaming meanwhile.
   if (shown) return (
-    <img src={`${import.meta.env.BASE_URL}${shown}`} alt="" fetchPriority="high" style={imageStyle ? { ...breath, ...imageStyle } : breath}
+    <img src={served(shown)} alt="" fetchPriority="high" style={imageStyle ? { ...breath, ...imageStyle } : breath}
       onError={() => fail(shown)} />
   );
   if (fallback) return fallback;

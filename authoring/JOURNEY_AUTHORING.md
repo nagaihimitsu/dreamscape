@@ -22,7 +22,7 @@
 
 ## ウズベキスタン編の例
 
-`uzbekistan` 旅行編（準備中）には、タシュケント・サマルカンド・ブハラ・ヒヴァの4都市を登録しています。各都市に、主な観光地4件とデート6件の場所・画像・観察の素材・市内の移動・料金と出典を用意しました。シナリオとクイズはまだ作っていないので、本番では旅の準備（名前を別に保存する）までです。
+`uzbekistan` 旅行編（準備中）には、タシュケント・サマルカンド・ブハラ・ヒヴァの4都市を登録しています。各都市に、主な観光地4件とデート6件の場所・画像・観察の素材・市内の移動・料金と出典を用意しました。シナリオとクイズはまだ作っていないので、本番では「公開をお待ちください」の画面だけです。
 
 移動は徒歩・地下鉄（タシュケント）・タクシーです。タクシーの料金は、配車アプリの料金表の式から計算したゲーム用の見積もりです（料金表の有効期限は[データ契約の「セーブの版」](../docs/07_DATA_AND_TESTS.md#セーブの版)の、料金の出典の有効期限の項。2026年11月10日までで、もう切れています。公開の前に確かめ直します）。初めの予算300万スムと無料の宿泊は、ゲーム用の仮の値です。各都市のエピローグの後に、次の公開済みの都市へ進みます。都市の間の地図の移動はありません。調べた結果と制限は[4都市の制作資料](journeys/uzbekistan/research/uzbekistan-20261104/README.md)にあります。
 
@@ -51,19 +51,12 @@ npm run journey:release -- --check --journey uzbekistan --through tashkent --nar
 
 通常観光は順不同で訪問できます（APはありません。2026-11-29のユーザー判断）。フィナーレが地図に出る条件は `progression/journey.json` の `when` に書け、書かなければ同じ都市の主観光（`requiredEpisodeIds`）と特殊戦をすべて終えると出ます。特殊戦B/Cの場所・証拠・対戦人物は脚本とクイズの制作時に決め、見本の編の特殊戦B・C（[見本の編](templates/sample_trip/README.md) の「任意の部分」）やミラノ編と同じ形式で追加してください。
 
-インド編には `--journey golden_triangle` を指定します。`india:scaffold`、`india:readiness`、`india:release` は `--journey golden_triangle` を付けた同じコマンドの別名です。インド編だけの調査・下書きの検査ツール（`india:check`、`india:draft`）は `scripts/journeys/golden_triangle/` にあります。インド編の交通は、ほかの旅行編と同じく都市ごとの交通判断台帳（`travel/<都市ID>-transit.json`）で、`journey:transit` で確かめます（`india:check` の最後の段も同じ確認）。
+インド編には `--journey golden_triangle` を指定します。`india:scaffold`、`india:readiness`、`india:release` は `--journey golden_triangle` を付けた同じコマンドの別名です。インド編だけの調査・下書きのツール（`india:draft`）は `scripts/journeys/golden_triangle/` にあります。インド編の交通は、ほかの旅行編と同じく都市ごとの交通判断台帳（`travel/<都市ID>-transit.json`）で、`journey:transit` で確かめます。
 
 ## クイズより先に脚本を制作する場合
 
 未登録のInkを `content/journeys/<旅行編ID>/stories/` へ入れると、公開用の検証契約がないためビルドは失敗します。脚本だけを先に仕上げるときは `authoring/journeys/<旅行編ID>/drafts/scenario/<都市ID>/stories/` に、requirementsと同じ相対パスで場所のファイルを保存します（`stories/places/<接頭辞>_<地点>.ink`。その場所の knot をまとめて書く）。各都市に `narrative.json`、scenario直下に各都市を結合した `narrative.json` を置きます。
 
-```sh
-npm run journey:scenario -- --journey <旅行編ID> --directory authoring/journeys/<旅行編ID>/drafts/scenario
-# 制作途中では一都市だけでも確認できます
-npm run journey:scenario -- --journey <旅行編ID> --directory authoring/journeys/<旅行編ID>/drafts/scenario --city <都市ID>
-```
-
-インド編の下書き（`authoring/journeys/golden_triangle/drafts/scenario`）は、都市ごとにも `--city` なしでも通ります（2026-11-14 に確かめた。その日にアーグラとジャイプールのフィナーレの地点を今の会場に直した。[制作記録](journeys/golden_triangle/drafts/scenario/README.md)）。
 
 この検査は、場所のファイルを `content:build` と同じく読み、計画の knot を場面として通しで歩きます。ファイルと knot の対応、頭の札、都市内の背景、デートの `# profile:` と思い出、3択の全経路、関係段階と反応、対決のクイズの全部の正誤（クイズを第1問から順に1回ずつ呼ぶか）を確認します。場所のファイルが `INCLUDE modules.ink` と `-> DONE` で始まらないときは止まります。計画にない knot（差し込みの場面など）は、この検査では歩きません（移した後に `content:build` が確かめます）。デートの選択肢でのみ返答する脚本を想定し、主人公の直接台詞（`# speaker: player`）があると注意を出します（止めません）。仮クイズや公開カタログは作りません。成功は脚本の契約検証であり、公開準備完了を意味しません。
 
@@ -77,7 +70,7 @@ npm run journey:scenario -- --journey <旅行編ID> --directory authoring/journe
 
 ## ルアンパパーン編
 
-`luang_prabang` 旅行編（準備中）には、市街地の主な観光地4件、デートの候補6件、写真・観察の素材と、都市の中の移動のデータを登録しています。本文とクイズはまだ作っていないので、本番では旅の準備までです。クァンシーの滝は登録していません。
+`luang_prabang` 旅行編（準備中）には、市街地の主な観光地4件、デートの候補6件、写真・観察の素材と、都市の中の移動のデータを登録しています。本文とクイズはまだ作っていないので、本番では「公開をお待ちください」の画面だけです。クァンシーの滝は登録していません。
 
 移動は徒歩・トゥクトゥク・自転車です。自転車は滞在先のホテルで借りると、ルアンパパーンにいる間乗れます。自転車の経路は、作者の2026年7月の現地での確認を出典にしています。貸し出しの場所と料金は仮の値です。歩き・トゥクトゥク・自転車の時間、トゥクトゥクの料金、初めの予算200万キープ、無料の宿泊は、ゲーム用の見積もりと仮の値です。
 

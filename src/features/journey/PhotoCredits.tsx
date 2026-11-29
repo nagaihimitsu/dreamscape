@@ -11,6 +11,7 @@ import { SourceNotes } from "../../components/SourceNotes";
 import type { GameState } from "../../domain/game";
 import { getTravelDestinations } from "../../domain/travel-destinations";
 import type { RecapPicture } from "./journey-moments";
+import { served } from "../../components/served";
 
 export type ShownPhoto = { key: string; labelJa: string; asset: TourismAsset; kind: "backdrop" | "card" | "recap" };
 
@@ -44,7 +45,7 @@ function PhotoCreditList({ photos }: { photos: ShownPhoto[] }) {
     {photos.some((photo) => photo.kind !== "recap") && <p className="fine-print">{DERIVED_PHOTO_NOTE_JA}</p>}
     <ul className="photo-credits-list" data-testid="photo-credits">
       {photos.map((photo) => <li key={photo.key}>
-        <img src={`${import.meta.env.BASE_URL}${derivedImagePath(photo.asset, photo.kind)}`} alt="" width={96} height={64} loading="lazy" decoding="async" />
+        <img src={served(derivedImagePath(photo.asset, photo.kind))} alt="" width={96} height={64} loading="lazy" decoding="async" />
         <div>
           <h3>{photo.labelJa}</h3>
           <ImageCredit asset={photo.asset} />
@@ -104,7 +105,7 @@ export function ScreenCredits({ scenePhoto, photos, factSources = [], answer, cl
       </ul>
     </section>}
     {scenePhoto && <>
-      <img src={`${import.meta.env.BASE_URL}${scenePhoto.path}`} alt={scenePhoto.altJa} />
+      <img src={served(scenePhoto.path)} alt={scenePhoto.altJa} />
       <div className="background-credit">
         <ImageCredit asset={scenePhoto} />
       </div>

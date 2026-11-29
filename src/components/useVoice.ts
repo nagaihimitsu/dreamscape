@@ -7,6 +7,7 @@ import { clampVoiceRate, effectiveVoiceMs } from "../audio/voice-rate";
 import {
   playOnVoiceElement, releaseVoiceElement, setVoiceElementRate, voiceElement, wantVoiceElement, type VoiceElement, type VoiceElementLoad,
 } from "../audio/voice-element";
+import { served } from "./served";
 
 // The voices of lines (2026-11-12): a line's `# voice: <ID>` (src/content/tags.ts) plays its recording, a journey's
 // public/assets/voice/<ID>.mp3, as the line's text starts. Played through the page's one AudioContext (made and woken on a
@@ -55,7 +56,7 @@ type ElementSound = { kind: "element"; media: VoiceElement; guard: number | unde
 type Voice = { voiceId: string; sound: BufferSound | ElementSound; done: Done; handover?: VoiceElementLoad };
 let playing: Voice | null = null;
 
-const voiceUrl = (voiceId: string) => `${import.meta.env.BASE_URL}${voicePath(voiceId)}`;
+const voiceUrl = (voiceId: string) => served(voicePath(voiceId));
 
 // The page's audio suspended again (iOS after a call or another app's sound): the voice playing would never end (auto
 // mode waits for it), so it stops.

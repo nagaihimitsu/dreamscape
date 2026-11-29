@@ -405,6 +405,20 @@ describe("the design's rules", () => {
     expect(wrong).toEqual([]);
   });
 
+  // A text's lines run to its right edge (2026-11-27 user decision; docs/14 「見出しの字の収め方」): iPhone's Safari
+  // wraps a `text-wrap: pretty` text early to even its lines and leaves room at the right (the notes of 「オフラインで遊ぶ」,
+  // 2026-11-29), and a rule that keeps a word or a phrase whole cuts the lines short in a narrow place. Two even lines are
+  // a heading's (FitText, a title bar: `balance`).
+  it("wraps every text to its right edge", () => {
+    const styles = STYLESHEETS.flatMap((path) => declarations(read(path))
+      .filter(({ property, value }) => (/^text-wrap(?:-style)?$/.test(property) && /\bpretty\b/.test(value))
+        || (property === "word-break" && /keep-all|auto-phrase/.test(value)))
+      .map(({ property, value }) => `${path}: ${property}: ${value}`));
+    const code = CODE.flatMap((path) => [...readFileSync(new URL(`../../${path}`, import.meta.url), "utf8")
+      .matchAll(/textWrap(?:Style)?:\s*["']pretty["']|wordBreak:\s*["'](?:keep-all|auto-phrase)["']/g)].map(([words]) => `${path}: ${words}`));
+    expect([...styles, ...code]).toEqual([]);
+  });
+
   // The code asks whether motion is reduced through src/components/reduced-motion.ts (a part that follows the system's
   // setting as it changes listens to its own query), and no picture says draggable (main.tsx keeps every picture still).
   it("asks one way whether motion is reduced, and keeps every picture from being dragged in one place", () => {

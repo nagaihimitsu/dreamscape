@@ -24,7 +24,6 @@ export type SayRecord = RhythmTapRecord;
 
 /** Her count before the words (「せー」「の」), and the words. */
 export const SAY_COUNT_BEATS = 2;
-export const SAY_WORD_COUNT = 4;
 
 /**
  * Saying it together's numbers. Her breath before the count (a tap in it is no tap), her count's beat (the first word
@@ -34,7 +33,7 @@ export const SAY_WORD_COUNT = 4;
  * after her word: a phone's touch and screen land a tap late, group2's playtest of 2026-11-13: −110/+170 for the first
  * word, the story's), the later words' late side (the ★ only: +200, so a slow phone is not marked down on them;
  * 2026-11-14), and how long after the last word the play ends at the latest. Her words come 0.87, 0.52 and 1.25 s apart
- * after a 0.65 s count. Round 3's bots (rules.test.ts): the first word as before; all four together for about four in
+ * after a 0.65 s count. Round 3's bots (measured when it was tuned): the first word as before; all four together for about four in
  * five average players and a third of careless ones (a sweet moment, not a test: 2026-11-14).
  */
 export const SAY_NUMBERS = {
@@ -214,10 +213,6 @@ function sayGameAt(numbers: SayNumbers, { countAt, wordsAt, holdAt, breathAt }: 
 
 /** The story's game. */
 export const SAY_GAME = sayGame();
-/** When she says 「せー」 (taps before it are no tap), her first word (the story's beat), and the play's end at the latest. */
-export const SAY_COUNT_MS = SAY_GAME.countAt[0];
-export const SAY_WORDS_MS = SAY_GAME.wordsAt[0];
-export const SAY_END_MS = SAY_GAME.endMs;
 /** Practice's warm-up game. */
 export const SAY_WARMUP = sayWarmupGame();
 

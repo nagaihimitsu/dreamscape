@@ -11,6 +11,7 @@ import { bagBox, CardFlight } from "./ItemShow";
 import { isVectorIcon, itemFlight, type Box } from "./item-show";
 import { itemOutAnnouncement, itemOutFit, itemOutStep, itemOutText, type ItemOutText } from "./item-out";
 import "./item-out.css";
+import { served } from "./served";
 
 // A line's `# item_out: <item ID> [<n>]` (2026-11-15 user decision, 「品物を取り出す」): the item, taken out of the bag, on
 // a quiet card with what is written on it, in the scene's free area between the header and the dialogue window, while
@@ -217,7 +218,7 @@ function SheetBody({ card, list, onScroll, scrollTop }: {
   return <>
     <div className="item-out-head">
       <span className="item-out-picture">
-        <img src={`${import.meta.env.BASE_URL}${card.iconPath}`} alt="" decoding="async" data-vector={isVectorIcon(card.iconPath) || undefined} />
+        <img src={served(card.iconPath)} alt="" decoding="async" data-vector={isVectorIcon(card.iconPath) || undefined} />
       </span>
       <span className="item-out-name">{card.name}</span>
     </div>

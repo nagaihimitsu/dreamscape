@@ -12,6 +12,12 @@ import { VOICE_RATE_DEFAULT, clampVoiceRate, parseVoiceRate } from "../audio/voi
  * neither 「保存データの消去」 nor 「古い保存データの整理」 touches it.
  */
 export const DEBUG_MODE_KEY = "dreamscape.debug-mode.v1";
+
+/**
+ * The id of the sheet under a Debug session's bar (src/dev/DebugMode.tsx) where the game puts its Debug panels
+ * (「この時点の候補」, SNS): they open over the scene from the bar's 「候補」, never pushing the scene down.
+ */
+export const DEBUG_PANEL_SLOT = "creator-panels";
 const ON = "on";
 
 /**

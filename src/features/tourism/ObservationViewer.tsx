@@ -15,6 +15,7 @@ import {
 } from "./viewport";
 import { NotebookCueMarks } from "../../components/notebook-cue";
 import "./observation.css";
+import { served } from "../../components/served";
 
 interface ObservationPoint {
   id: string;
@@ -266,7 +267,7 @@ export function ObservationViewer({
         </div>
         <img
           className="observation-image"
-          src={`${import.meta.env.BASE_URL}${asset.path}`}
+          src={served(asset.path)}
           alt={asset.altJa}
           style={{
             width: fitted.width * view.scale,

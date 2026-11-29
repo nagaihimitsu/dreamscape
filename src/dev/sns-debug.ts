@@ -47,7 +47,7 @@ const leaves = (node: ExplainedNode): SnsDebugPart[] => node.kind === "leaf" ? [
 const partsOf = (state: Readonly<GameState>, condition: Condition | undefined): SnsDebugPart[] =>
   condition ? leaves(explainCondition(state, condition)) : [];
 const nameOf = (state: Readonly<GameState>, id: string) => snsFace(state, id).nameJa;
-const NEXT_NIGHT = "条件は今そろっている。次に調べる夜（21時の夜の画面・宿で休む・都市を出る）に届く";
+const NEXT_NIGHT = "条件は今そろっている。次に調べる夜（21時の夜の画面・ホテルで休む・都市を出る）に届く";
 
 function commentRow(state: Readonly<GameState>, post: SnsPost, comment: SnsComment): SnsDebugComment {
   const [first] = comment.lines;

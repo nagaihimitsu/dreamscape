@@ -2,6 +2,7 @@ import { motionReduced } from "./reduced-motion";
 import { useEffect, useRef } from "react";
 import type { MeshAvatar, Rig } from "mesh-avatar";
 import { livePortraitAssets, spriteFolderOf } from "./live-portrait-assets";
+import { served } from "./served";
 import { lineVoiceLevel, lineVoicePlaying } from "./useVoice";
 
 // The moving standing picture (2026-11-19 user decision; authoring/LIVE_PORTRAIT_TRIAL.md): a pose's mesh-avatar folder
@@ -29,18 +30,17 @@ const namesOf = (sheet: unknown): string[] => {
  * The files are named for mesh-avatar by live-portrait-assets.ts (the drawings are served as WebP).
  */
 async function loadAvatar(node: HTMLCanvasElement, folder: string, face: string | undefined): Promise<MeshAvatar> {
-  const base = import.meta.env.BASE_URL;
   // The folder fills the portrait's box as its still picture does (contain, standing on the bottom edge).
   const fit = { padTop: 0, padSide: 0 };
   const runtime = await import("mesh-avatar");
-  const spriteFolder = `${base}${spriteFolderOf(folder, face)}`;
+  const spriteFolder = served(spriteFolderOf(folder, face));
   const sheet = json(`${spriteFolder}sprites.json`);
   const [rig, layers, sprites] = await Promise.all([
-    json(`${base}${folder}rig.json`), json(`${base}${folder}built/layers.json`),
+    json(served(`${folder}rig.json`)), json(served(`${folder}built/layers.json`)),
     // An outfit's own face drawings are optional (validateAvatarFolder); the shared face folder is not.
     face ? sheet : sheet.catch(() => null),
   ]);
-  const folders = { folder: `${base}${folder}`, sprites: sprites ? spriteFolder : null };
+  const folders = { folder: served(folder), sprites: sprites ? spriteFolder : null };
   const assets = livePortraitAssets(folders, namesOf(layers), namesOf(sprites));
   return runtime.createMeshAvatar(node, { rig: rig as Rig, assets, ...fit });
 }

@@ -25,7 +25,6 @@ export const compactTravelSchema = z.object({
   // The city's night lines pass through unchanged.
   nightLinesJa: nightLinesSchema.optional(),
 }).strict();
-export type CompactTravel = z.infer<typeof compactTravelSchema>;
 type RouteSource = TravelRoute["sources"];
 const key = (route: Pick<TravelRoute, "fromPlaceId" | "toPlaceId" | "mode">) =>
   `${route.fromPlaceId}:${route.toPlaceId}:${route.mode}`;

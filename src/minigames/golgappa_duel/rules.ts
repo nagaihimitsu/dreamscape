@@ -42,7 +42,7 @@ export const GOLGAPPA_TOGETHER_AFTER = 1;
  * feint fools a tap from 0.1 s before it to 0.15 s after, and fills two drops of the three-drop choke gauge; its mark on
  * the lane (and the hand's wind-up) shows it 0.29 s before. 「同時」 from 0.15 s before her hand. A golgappa falls for
  * 280 ms (less than the shortest time between two drops: one falls at a time); she eats hers in 250 ms. Round 3's bots
- * (rules.test.ts): eating on past her, the average player outlasts her about 7 times in 10, cleanly (★3) 3 to 4.
+ * (measured when it was tuned): eating on past her, the average player outlasts her about 7 times in 10, cleanly (★3) 3 to 4.
  */
 export const GOLGAPPA_NUMBERS = {
   firstMs: 800,
@@ -275,8 +275,6 @@ export function golgappaRulesFor(duel: GolgappaGame, practice: GolgappaGame): Mi
 
 /** The story's duel. */
 export const GOLGAPPA_GAME = golgappaGame();
-export const GOLGAPPA_TUNING = GOLGAPPA_GAME.tuning;
-export const GOLGAPPA_HER_HAND_MS = GOLGAPPA_GAME.handMs;
 /** The practice before it. */
 export const GOLGAPPA_WARMUP_GAME = golgappaWarmup();
 export const golgappaRules = golgappaRulesFor(GOLGAPPA_GAME, GOLGAPPA_WARMUP_GAME);

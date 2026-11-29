@@ -33,7 +33,7 @@ export const MEHNDI_HIT = 30;
  * lines (past their half width), its tails 2 inside the palm's edge, its centre 28 from the place (2026-11-17: slanted
  * −22° in a room of 54, as measured on 2026-11-16, the tall strokes of a long name ran into the spiral's last turn, and the
  * tails of one ending in g, j, p, q or y out past the palm's edge; level, a short name keeps the largest size).
- * skin.test.ts measures these from the shapes drawn.
+ * Measured from the shapes drawn.
  */
 export const MEHNDI_WRITING: Record<MehndiTarget, { x: number; y: number; rotate: number; width: number; onVine: boolean }> = {
   thumb: { x: 201.5, y: 323, rotate: 0, width: 52, onVine: false },
@@ -55,7 +55,7 @@ export function mehndiWritingRing(target: MehndiTarget): { x: number; y: number;
 /**
  * The dotted ring of her hint (「このへん、かな」): centred on the place to point at, round all of the writing's room at the
  * largest size (its far corners RING_CLEAR inside it), and no wider: every decoration lies outside it, so the area she
- * hints holds nothing that looks like letters but the writing (skin.test.ts). Until 2026-11-17 it was 117 across at every
+ * hints holds nothing that looks like letters but the writing. Until 2026-11-17 it was 117 across at every
  * target: at the central vine it took in a part of two runs of decorations.
  */
 export function mehndiHintRing(target: MehndiTarget): { x: number; y: number; diameter: number } {
@@ -94,7 +94,7 @@ export interface MehndiGlyph { letter: string; dx: number; turn?: "mirror" | "ha
 /**
  * A mark: Fasol SP letters laid over each other or turned; its ink (em; x about the mark's origin, y up from the baseline;
  * the bounds of the glyphs' outlines in FasolSPDemo.otf, a half turn about the small letters' middle, WRITING_BASELINE
- * above the baseline, as it is drawn: marks.test.ts reads them from the file); and the letters a glance might take it for.
+ * above the baseline, as it is drawn); and the letters a glance might take it for.
  */
 export interface MehndiDecoyMark {
   glyphs: readonly MehndiGlyph[];
@@ -116,8 +116,8 @@ export type MehndiMarkId = "hh" | "kk" | "ky" | "km" | "hz" | "tk" | "mk" | "mh"
 /**
  * The fifteen marks, reviewed (2026-11-17): each was drawn large and at the game's size from the font's own glyphs, and
  * reads as no vowel, no digit or punctuation mark, and no letter of another script (Cyrillic Ж Ф Ш Я З Д Л Б И Н к, Greek
- * θ α, and ø þ œ ə were looked for). `readsAs` lists the consonants a glance might take a mark for (marks.test.ts lets no
- * run spell a word with them). Forms tried and left out: s over x (a dollar sign), a turned r over f (L), d over q (d, o),
+ * θ α, and ø þ œ ə were looked for). `readsAs` lists the consonants a glance might take a mark for (no
+ * run may spell a word with them). Forms tried and left out: s over x (a dollar sign), a turned r over f (L), d over q (d, o),
  * e over k (an e), any bowl (o, a, ø), a stem through x (Ж), n over w and w over r (w).
  */
 export const MEHNDI_DECOY_MARKS: Readonly<Record<MehndiMarkId, MehndiDecoyMark>> = {
@@ -155,7 +155,7 @@ export interface MehndiDecoy {
 /**
  * The runs (reviewed, 2026-11-17): on the fingers, across the palm and above the wrist, one in each of the writing's three
  * rooms (as long as a name: drawn in the two rooms the writing is not in). Each is drawn only where the writing's place is
- * another (mehndiDecoysFor). skin.test.ts measures, from the shapes drawn, that every run at the largest size lies inside
+ * another (mehndiDecoysFor). measured from the shapes drawn, every run at the largest size lies inside
  * the hand, off the fingertips, clear of every line, nearest its own place, and far from the writing, its place and its ring.
  */
 export const MEHNDI_DECOYS: readonly MehndiDecoy[] = [
@@ -298,7 +298,7 @@ const nearestMark = (marks: readonly MehndiMark[], x: number, y: number, within:
  * earlier of two as near): the thing's place. Else the place within `reach`, as before. Else, for a finger on a small
  * palm (`pad` wider than MEHNDI_MARK_PAD), the thing within `pad`. The order is safe: every decoration lies further from
  * the writing's place than its reach, the writing's box (padded) lies beyond every other place's reach, and the wider pad
- * only counts where no place is within reach (marks.test.ts).
+ * only counts where no place is within reach.
  */
 export function mehndiPointAt(marks: readonly MehndiMark[], x: number, y: number, reach = MEHNDI_HIT, pad = MEHNDI_MARK_PAD): MehndiPointed | null {
   const on = nearestMark(marks, x, y, MEHNDI_MARK_PAD);

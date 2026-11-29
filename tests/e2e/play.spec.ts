@@ -25,7 +25,7 @@ test("a new Milan journey walks to the Duomo, plays its guide, quiz battle and a
   // has no way to skip it (2026-11-25 user decision).
   await expect(page.getByRole("group", { name: "会話の操作" }).getByRole("button", { name: "会話ウィンドウを隠す", exact: true })).toBeVisible();
   // Over the guide the header shows the place and time and ≡メニュー.
-  await expect(page.getByText("現在地：ドゥオモ広場")).toBeVisible();
+  await expect(page.locator(".hud-place", { hasText: "ドゥオモ広場" })).toBeVisible();
   await expect(page.getByTestId("travel-transition")).toHaveCount(0);
   const line = page.getByTestId("dialogue-text");
   await expect(line).toHaveAttribute("data-ready", "true");
@@ -344,7 +344,7 @@ test("a new Milan journey walks to the Duomo, plays its guide, quiz battle and a
   expect(finished.playedDateIds).toEqual(["milano_novecento_date_01"]);
   expect(finished.memories.length).toBeGreaterThan(0);
   expectNoActiveScene(finished);
-  await expect(page.getByText("現在地：ノヴェチェント美術館")).toBeVisible();
+  await expect(page.locator(".hud-place", { hasText: "ノヴェチェント美術館" })).toBeVisible();
 });
 
 // The journey's own transport modes (manifest transportModes): the destination's introduction
@@ -391,7 +391,7 @@ test("a new Milan journey rides tram 16 to the Last Supper, named in the introdu
   await page.clock.resume();
   await expect(transition).toHaveCount(0);
   await expect(page.getByTestId("tourism-guide")).toBeVisible();
-  await expect(page.getByText("現在地：最後の晩餐")).toBeVisible();
+  await expect(page.locator(".hud-place", { hasText: "最後の晩餐" })).toBeVisible();
 });
 
 // Every available journey (from the generated catalog, Golden Triangle with its auto-rickshaw

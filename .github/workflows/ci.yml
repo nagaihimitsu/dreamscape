@@ -1,7 +1,7 @@
 name: CI
 
 # Pull requests check only the build. The unit tests run by hand
-# (workflow_dispatch), as do the E2E workflows (e2e.yml, e2e-explore.yml).
+# (workflow_dispatch), as do the E2E workflows (e2e.yml, e2e-webkit.yml).
 on:
   pull_request:
   workflow_dispatch:

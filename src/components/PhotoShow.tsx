@@ -7,6 +7,7 @@ import type { Box } from "./item-show";
 import { DIALOGUE_WINDOW_ATTRIBUTE } from "./DialogueText";
 import { printPlace } from "./photo-place";
 import "./photo-show.css";
+import { served } from "./served";
 
 // A line's `# photo:` shown on the scene (2026-11-12; the default since 2026-11-25, `# photo_show: small` keeps it to the
 // small card): the picture on its pane of glass, smaller than the scene (2026-11-28 user decision: the photo goes with
@@ -186,7 +187,7 @@ type PrintProps = Omit<ComponentPropsWithoutRef<"figure">, "children" | "classNa
 /** The print itself: the picture in its white frame, the caption written in the margin under it, and its stamp. */
 function PrintBody({ ref, path, caption, stamp, ...props }: PrintProps & { ref?: Ref<HTMLElement>; path: string; caption?: string; stamp?: string }) {
   return <figure className="photo-print" ref={ref} {...props}>
-    <img src={`${import.meta.env.BASE_URL}${path}`} alt="" decoding="async" />
+    <img src={served(path)} alt="" decoding="async" />
     {(caption || stamp) && <figcaption className="photo-print-margin">
       {caption && <span className="photo-print-caption">{caption}</span>}
       {stamp && <span className="photo-print-stamp">{stamp}</span>}
@@ -210,7 +211,7 @@ export function PhotoShowFlight({ flight, toRecords }: { flight: PrintFlight; to
   const image = getAlbumImage(flight.imageId);
   if (!image) return null;
   return <CardFlight box={flight.box} toBag={toRecords} target={recordsBox} className="photo-print photo-print-leaving">
-    <img src={`${import.meta.env.BASE_URL}${image.path}`} alt="" decoding="async" />
+    <img src={served(image.path)} alt="" decoding="async" />
     {flight.caption && <span className="photo-print-margin"><span className="photo-print-caption">{flight.caption}</span></span>}
   </CardFlight>;
 }

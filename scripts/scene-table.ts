@@ -1,5 +1,4 @@
 import type { Condition } from "../src/content/condition-schemas";
-import { conditionLeaves } from "../src/content/condition-schemas";
 import type { EncounterDefinition } from "../src/content/encounter-schemas";
 import type { EncounterEntryRule } from "../src/content/encounter-entry-rules";
 import { fnvHash } from "../src/content/fingerprint";
@@ -682,5 +681,3 @@ export function tourMomentErrors(scenes: readonly SceneEntry[]): string[] {
   return errors;
 }
 
-/** The leaves a condition reads (for the stage-3a parts' references). */
-export const conditionParts = (condition: Condition) => conditionLeaves(condition);

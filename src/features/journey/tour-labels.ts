@@ -27,7 +27,7 @@ export function tourItinerary(tour: Tour): { lines: string[]; end: string } {
   return { lines, end: `${tourClock(schedule.at(-1)?.end ?? 0)}ごろ解散` };
 }
 
-/** Who sells an offer, as its badge says it: 「Web予約」, 「窓口：宿のフロント」, 「紹介：…」. */
+/** Who sells an offer, as its badge says it: 「Web予約」, 「窓口：ホテルのフロント」, 「紹介：…」. */
 export function tourSellerBadge(offer: Pick<TourOffer, "channel" | "sellerJa">): string {
   return offer.channel === "web" ? "Web予約" : offer.channel === "desk" ? `窓口：${offer.sellerJa}` : `紹介：${offer.sellerJa}`;
 }

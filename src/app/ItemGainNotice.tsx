@@ -5,6 +5,7 @@ import { itemDefinition } from "../domain/item-cities";
 import { gainedItemIds } from "../domain/item-changes";
 import "./hud-effects.css";
 import { NOTICE } from "../components/motion";
+import { served } from "../components/served";
 
 /** How long one 「…を手に入れました」 stays (milliseconds; hud-effects.css plays its coming and going in that time). */
 export const ITEM_GAIN_NOTICE_MS = NOTICE.short;
@@ -55,7 +56,7 @@ export function ItemGainNotice({ inventory, replaced, hold }: { inventory: GameS
     <div className="item-gain-notice-region" role="status" data-testid="item-gain-notice">
       {shown && (
         <p key={shown.key} className="item-gain-notice">
-          <img src={`${import.meta.env.BASE_URL}${shown.iconPath}`} alt="" />
+          <img src={served(shown.iconPath)} alt="" />
           <span>{`${shown.name}を手に入れました`}</span>
         </p>
       )}

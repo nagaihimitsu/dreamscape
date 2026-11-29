@@ -4,6 +4,7 @@ import { DERIVED_PHOTO_NOTE_JA } from "../../content/credits";
 import { derivedImagePath } from "../../content/derived-images";
 import { ImageCredit } from "../../components/ImageCredit";
 import { wordBookGroups, wordBookPhotos, type AnsweredWordSource, type WordCard } from "./word-book";
+import { served } from "../../components/served";
 
 /**
  * 「単語帳」 of the English notes (2026-11-11 user decision): a card for each word of the questions answered, grouped by
@@ -23,7 +24,7 @@ export function WordBook({ answered }: { answered: readonly AnsweredWordSource[]
       <div className="word-book-place-head">
         <span className="word-book-place-photo" aria-hidden="true">
           {group.photo
-            ? <img src={`${import.meta.env.BASE_URL}${derivedImagePath(group.photo, "card")}`} alt="" width={480} height={320} loading="lazy" decoding="async" />
+            ? <img src={served(derivedImagePath(group.photo, "card"))} alt="" width={480} height={320} loading="lazy" decoding="async" />
             : <span className="word-book-place-plain">{PLACE_MARK.main}</span>}
         </span>
         <h3 id={`word-book-${group.key}`}>{group.cityNameJa} ／ {group.placeNameJa}</h3>

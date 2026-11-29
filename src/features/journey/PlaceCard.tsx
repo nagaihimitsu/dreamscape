@@ -1,6 +1,6 @@
 import { ignoreRepeat } from "../../components/press-keys";
 import { PLACE_MARK } from "./place-marks";
-import { forwardRef, useId, useImperativeHandle, useRef, useState, type KeyboardEvent } from "react";
+import { forwardRef, useId, useImperativeHandle, useRef, useState} from "react";
 import { getCityContent } from "../../content";
 import { formatMoneyForCity } from "../../content/currency";
 import { transportLabel } from "../../content/transport";
@@ -288,7 +288,7 @@ export function StayGoBar({ game, api, picked }: { game: GameState; api: TravelS
   return <div className="map-go-bar" data-armed={selected && api.armed ? "true" : undefined}>
     <p className="map-go-bar-text">
       <span className="map-go-bar-name">ホテル</span>
-      <span className={`map-go-bar-detail${way ? "" : " is-unavailable"}`}>{detail}</span>
+      {detail && <span className={`map-go-bar-detail${way ? "" : " is-unavailable"}`}>{detail}</span>}
     </p>
     <button type="button" className="primary map-go-bar-go" data-testid="travel-sleep-go" data-mode={way?.route.mode}
       disabled={!way || !selected} onKeyDown={ignoreRepeat}
@@ -299,7 +299,7 @@ export function StayGoBar({ game, api, picked }: { game: GameState; api: TravelS
 }
 
 /**
- * A way home in words: 「ホテルに戻って休む」 at the hotel, else 「徒歩で帰る」 and the like (photo-cards.ts sleepWayLabelJa,
+ * A way home in words: 「休む」 at the hotel, else 「徒歩で帰る」 and the like (photo-cards.ts sleepWayLabelJa,
  * the live regions), or on the screen (`short`) the mode alone, 「徒歩」 and the like (sleepWayShortJa).
  */
 export function sleepWayJa(game: GameState, route: SleepOption["route"], short = false): string {
@@ -314,7 +314,7 @@ const usesAssistance = (plan: SleepOption["plan"]) => plan.ok && plan.usedAssist
 /**
  * 「ホテル」's card: 休む, today's ways home as chips with their time and fare, one always chosen (`picked`, else the
  * first that can be taken, the fastest: the card chosen afresh and each new day start there; CardOptions: one way is a
- * line, at the hotel 「ホテルに戻って休む」). A way that cannot be taken is greyed and cannot be chosen, each reason said once
+ * line; at the hotel no line, since 「休む」 says it). A way that cannot be taken is greyed and cannot be chosen, each reason said once
  * under them. Going back is resting (the game has no going back without resting): a swipe up on its photo card rests by
  * the chosen way (user decision 2026-11-11), as does its 「休む」 (`quietGo`: in the row, for screen readers and keys only;
  * in the expanded map the bar at its foot: StayGoBar), through the shared selection's pressSleepRoute (its arming waits
@@ -350,10 +350,10 @@ export function StayCard({ game, api, picked, onPick, onAgain, scope = "page", h
       <h3 className="place-card-event-title">休む</h3>
       <p className="place-card-hook">ホテルに戻って休み、翌日9:00に出発します。{game.tour?.status === "booked" && "明日の朝、予約したツアーが始まります。"}宿泊費は{formatMoneyForCity(cityId, travelSettings.lodgingCost)}です。予算の不足分は補助されます。</p>
       {options.length > 0 && <div className="place-card-ways">
-        <CardOptions label="帰り方" chosenKey={chosenKey} onPick={onPick} onAgain={onAgain} options={options.map(({ route, plan }) => ({
+        {!atHotel && <CardOptions label="帰り方" chosenKey={chosenKey} onPick={onPick} onAgain={onAgain} options={options.map(({ route, plan }) => ({
           key: sleepWayKey(route), testId: `travel-sleep-route-${route.mode}${route.viaPlaceId ? `-${route.viaPlaceId}` : ""}`,
-          label: sleepWayJa(game, route, true), cost: atHotel ? null : cost(route), available: plan.ok,
-        }))} />
+          label: sleepWayJa(game, route, true), cost: cost(route), available: plan.ok,
+        }))} />}
         {way && usesAssistance(way.plan) && <p className="fine-print">この帰り方では、宿泊費の不足分が補助されます。</p>}
         {go && <button type="button" className={`primary place-card-go${quietGo ? " is-quiet" : ""}`} data-testid="travel-sleep-go" data-mode={way?.route.mode}
           disabled={!way || !selected} onKeyDown={ignoreRepeat}

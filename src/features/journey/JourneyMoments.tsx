@@ -11,6 +11,7 @@ import type { JourneyNumbers } from "./journey-numbers";
 import { JourneyNumbersCard } from "./JourneyNumbers";
 import "./journey-moments.css";
 import { FitText } from "../../components/FitText";
+import { served } from "../../components/served";
 
 // The journey's moments (2026-11-11 user decision; the rules in journey-moments.ts, GameApp's useJourneyMoments shows them):
 // the title card as an episode begins, the stamp as it ends (2026-11-13), the recap of a resumed game, the packing as the party
@@ -32,7 +33,6 @@ const ROLL_FAST_TIMES = 8;
 /** How long a press is held before the roll goes fast (ms). */
 const ROLL_HOLD_MS = 350;
 
-const served = (path: string) => `${import.meta.env.BASE_URL}${path}`;
 
 /**
  * 話の始まりの題名の札: as an episode's first part begins (its guide, observation or battle), its title over the place's

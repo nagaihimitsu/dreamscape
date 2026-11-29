@@ -145,7 +145,7 @@
   overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
 }
-.vn-dialogue .section-meta { display: none; }
+
 .vn-choice-exit {
   position: absolute;
   z-index: 3;

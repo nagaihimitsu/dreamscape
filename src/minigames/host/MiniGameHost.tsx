@@ -27,6 +27,7 @@ import {
 } from "./timing";
 import type { MiniGameEnvironment } from "./MiniGameProvider";
 import "./host.css";
+import { served } from "../../components/served";
 
 // The shared host of every mini-game (docs/13 2.6). The flow, the same for every game:
 //   instruction card → (練習 → 次は本番！) → 3・2・1・スタート → play → そこまで！ → result card → the story.
@@ -123,7 +124,7 @@ export function MiniGameHost({ tag, ready, cast, environment, slot }: {
   const practiceParams = useMemo(() => (practiceOffer ? read({ ...tag.params, ...practiceOffer.params }) : params), [read, practiceOffer, tag.params, params]);
   const art = useMemo(() => Object.fromEntries(Object.entries(tag.art ?? {}).flatMap(([slotId, imageId]) => {
     const path = miniGameArtPath(environment.context, imageId);
-    return path ? [[slotId, `${import.meta.env.BASE_URL}${path}`]] : [];
+    return path ? [[slotId, served(path)]] : [];
   })), [tag, environment.context]);
   const seed = useMemo(() => miniGameSeed(environment.revision, tag.id, tag.prefix), [environment.revision, tag]);
   // The module played: the game's own, or Debug's room's retune of it with the edited numbers.
@@ -519,7 +520,7 @@ export function MiniGameHost({ tag, ready, cast, environment, slot }: {
             disabled={!armed || load.status !== "loaded" || !!run} onClick={(event) => start(true, false, event.currentTarget)}>練習する</button>}
           <button ref={startButton} type="button" className="primary minigame-start" data-testid="minigame-start"
             disabled={!armed || load.status !== "loaded" || !!run} onClick={(event) => start(false, false, event.currentTarget)}>
-            {load.status === "loading" ? "準備中…" : definition.startJa} <span aria-hidden="true">→</span>
+            {load.status === "loading" ? "読み込み中…" : definition.startJa} <span aria-hidden="true">→</span>
           </button>
         </div>
       )}

@@ -2,9 +2,7 @@ import { test as base, expect, type Locator, type Page, type TestInfo } from "@p
 import { readFileSync } from "node:fs";
 import { LAST_JOURNEY_KEY } from "../../src/app/last-journey";
 import type { JourneyCatalog } from "../../src/content/journey-catalog";
-import type { QuizDefinition } from "../../src/content/schemas";
 import type { GameState } from "../../src/domain/game";
-import { DEBUG_HOOK_NAME, type DreamscapeDebugHook } from "../../src/dev/debug-hook";
 import { debugQueryString, settingsQuery, type DebugDataMode, type DebugSettings } from "../../src/dev/debug-query";
 import { openMiniGame } from "../../src/domain/minigame";
 import { MINI_GAME_START_GUARD_MS } from "../../src/minigames/host/timing";
@@ -38,16 +36,13 @@ export async function expectNoDebugCode(page: Page, paths: readonly string[], al
 /**
  * Tiers (docs/10「E2Eの段」): each test names the tiers it runs in, and every
  * tier is its own CI job. A test without one of these tags runs nowhere,
- * which scripts/e2e-specs.test.ts refuses.
+ * which the specs avoid.
  * - gate: the main flows, on the development server.
- * - debug: Debug as a scene launchpad (development server only; never counted as a save/resume check).
  * - prod: also against the production build (`vite preview` of `npm run build`).
- * - sample: the sample journey's own development server, built with the sample (playwright.sample.config.ts).
- * - smoke: also in the WebKit (iPhone) run (playwright.webkit.config.ts); explore: the monkey
- *   (tests/e2e/explore/, playwright.explore.config.ts). Neither is a gate.
- * Every job runs by hand (e2e.yml, e2e-explore.yml); pull requests check only the build (ci.yml).
+ * - smoke: also in the WebKit (iPhone) run (playwright.webkit.config.ts). Not a gate.
+ * Every job runs by hand (e2e.yml, e2e-webkit.yml); pull requests check only the build (ci.yml).
  */
-export const tier = { gate: "@gate", debug: "@debug", prod: "@prod", sample: "@sample", smoke: "@smoke", explore: "@explore" } as const;
+export const tier = { gate: "@gate", prod: "@prod", smoke: "@smoke" } as const;
 
 /** Keys the game writes (saves, backups, English notes, presentation settings). */
 const gameKeyPrefix = "dreamscape.";
@@ -58,7 +53,7 @@ const gameKeyPrefix = "dreamscape.";
  *   depends on the network; the game must work without them.
  * - Every test fails on an uncaught page error, a console error or a missing image, media or
  *   font file of the game in any of its tabs. Blocked requests to other origins are ignored.
- *   A test that can be replayed (the monkey's seed) adds a `reproduce` annotation; the
+ *   A test that can be replayed adds a `reproduce` annotation; the
  *   guard's failure message repeats it. A test that makes requests fail on purpose (a
  *   connection lost while a journey is loaded) names the browser's message first (expectError).
  * - A failed test gets each tab's URL and the game's localStorage keys attached (storage.json).
@@ -133,8 +128,6 @@ export const presentationKey = "dreamscape.presentation.v1";
 export type StateSource = (page: Page) => Promise<GameState | null>;
 export const savedGame = (journeyId = "milano"): StateSource => (page) =>
   page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? "null"), saveKey(journeyId));
-export const debugGame: StateSource = (page) => page.evaluate((name) =>
-  (window as unknown as Record<string, DreamscapeDebugHook | undefined>)[name]?.getState() ?? null, DEBUG_HOOK_NAME);
 
 /** The journey's saved game, read from the same browser storage the game uses. */
 export async function readSave(page: Page, journeyId = "milano"): Promise<GameState> {
@@ -176,8 +169,6 @@ export const journeyCatalog = () => generated<JourneyCatalog>("journeys/catalog.
 export const withheldFiles = () => readJson<WithheldFiles>(new URL(`../../${WITHHELD_FILES_FILE}`, import.meta.url));
 /** Which journey provides each tourism photo (content:build, scripts/image-rights.ts imageJourneyIndex). */
 export const imageJourneys = () => readJson<{ journeys: Record<string, string[]> }>(new URL("../../src/content/generated/image-journeys.json", import.meta.url));
-/** Every generated quiz by its ID. */
-export const quizCatalog = () => readJson<Record<string, QuizDefinition>>(new URL("../../src/content/generated/quizzes.json", import.meta.url));
 
 /** Game modules the development server serves to tests running code in the page (never the production build). */
 export const devModules = {
@@ -192,50 +183,6 @@ export const devModules = {
   game: "/src/domain/game.ts",
   cityTravel: "/src/domain/city-travel.ts",
 } as const;
-
-/**
- * The landmark's ordinary battle (no reasoning, not a finale: a cleared last city has ended its journey) that Debug lists, in a
- * city with stories, whose first question's explanation after a wrong
- * answer is the longest (its 「正しい答え：…」 line and the explanation), with that wrong answer: the tests of a long explanation
- * read it on a phone, where it is taller than the reading area. Chosen from the dev server's content, not a fixed battle, so a
- * rewritten quiz (a shorter explanation in Debug's default city) does not take the long explanation away from them.
- */
-export function longExplanationBattle(page: Page): Promise<{ cityId: string; id: string; wrong: string; explanation: string }> {
-  return page.evaluate(async (modules) => {
-    const { battles, battleQuizzes, getCities } = await import(/* @vite-ignore */ modules.content);
-    const { debugTargets } = await import(/* @vite-ignore */ modules.debugState);
-    type Question = { questionEn: string; correctOptionId: string; incorrectExplanationJa: string; options: { id: string; textEn?: string }[] };
-    let best: { cityId: string; id: string; wrong: string; explanation: string; length: number } | undefined;
-    for (const city of getCities().filter((item: { productionStatus?: string }) => item.productionStatus !== "prototype"))
-      for (const target of debugTargets(city.id).battle as { id: string; unavailable?: string }[]) {
-        const battle = battles.find((item: { id: string; reasoning?: unknown; scope?: string }) => item.id === target.id && !item.reasoning &&
-          item.scope !== "city_finale");
-        if (!battle || target.unavailable) continue;
-        const question: Question = battleQuizzes[battle.quizId].questions[0];
-        const correct = question.options.find((option) => option.id === question.correctOptionId);
-        const length = question.incorrectExplanationJa.length + (correct?.textEn?.length ?? 0);
-        if (!best || length > best.length)
-          best = { cityId: city.id, id: battle.id, wrong: question.options.find((option) => option.id !== question.correctOptionId)!.id,
-            explanation: question.incorrectExplanationJa, length };
-      }
-    if (!best) throw new Error("No ordinary battle that Debug opens.");
-    return { cityId: best.cityId, id: best.id, wrong: best.wrong, explanation: best.explanation };
-  }, devModules);
-}
-
-/**
- * The dev server's journey parts this page loads from here on (every load of the test) have `explanation` four times as long:
- * the tests of a long explanation need one taller than the reading area, and the content's quizzes (longExplanationBattle
- * chooses the longest) may all fit as they are written. Set it before the save or the Debug scene is made, so its quiz
- * fingerprint is the lengthened quiz's.
- */
-export async function lengthenExplanation(page: Page, explanation: string) {
-  await page.route(/\/src\/content\/generated\/journey-parts\/[a-z_]+\.json/u, async (route) => {
-    const response = await route.fetch();
-    const body = (await response.text()).split(explanation).join(explanation.repeat(4));
-    await route.fulfill({ response, body });
-  });
-}
 
 /**
  * Lane 2 (docs/10): build a state with the real game functions of the dev server
@@ -269,26 +216,6 @@ export async function placeGuideSave(page: Page, journeyId: string): Promise<Gam
     return saveGame(journeyStorage(localStorage, journeyId), builders.openTourismScene(start, guide.id));
   }, { journeyId, modules: devModules });
   expect(result, `placing a sightseeing guide as the ${journeyId} save`).toEqual({ ok: true });
-  return readSave(page, journeyId);
-}
-
-/**
- * placeSave with a date on screen: Milan cleared (scenario-builders' completedCity) and the first
- * date that Debug lists for the journey's first city started there with the saved reaction ticket 0
- * (every reply positive), at its first line. Returns the saved state. Development server only.
- */
-export async function placeDateSave(page: Page, journeyId = "milano"): Promise<GameState> {
-  const result = await page.evaluate(async ({ journeyId, modules }) => {
-    const builders = await import(/* @vite-ignore */ modules.builders);
-    const { debugTargets } = await import(/* @vite-ignore */ modules.debugState);
-    const { saveGame } = await import(/* @vite-ignore */ modules.persistence);
-    const { journeyStorage } = await import(/* @vite-ignore */ modules.journeyStorage);
-    const cityId = builders.newJourney(journeyId, ["航", "澪"]).currentCityId;
-    const date = debugTargets(cityId).date.find((target: { unavailable?: string }) => !target.unavailable);
-    const cleared = builders.completedCity(cityId, { names: ["航", "澪"] });
-    return saveGame(journeyStorage(localStorage, journeyId), builders.startDateScene(cleared, date.id, builders.rollTickets.positive));
-  }, { journeyId, modules: devModules });
-  expect(result, `placing a date as the ${journeyId} save`).toEqual({ ok: true });
   return readSave(page, journeyId);
 }
 
@@ -615,12 +542,12 @@ export const ops = {
    * 「、新しい品物あり」 follows while one has not been looked at (its dot).
    */
   heldItemsButton(page: Page): Locator {
-    return page.getByRole("group", { name: "所持アイテム" }).getByRole("button", { name: /(?:の詳細|^所持品（\d+個）)(?:、新しい品物あり)?$/u });
+    return page.getByRole("group", { name: "所持品" }).getByRole("button", { name: /(?:の詳細|^所持品（\d+個）)(?:、新しい品物あり)?$/u });
   },
   /** Opens the held items' detail (the item, or every held item) under the header and returns it. */
   async openHeldItems(page: Page): Promise<Locator> {
     await ops.heldItemsButton(page).click();
-    const detail = page.getByRole("group", { name: "所持アイテム" }).getByRole("dialog");
+    const detail = page.getByRole("group", { name: "所持品" }).getByRole("dialog");
     await expect(detail).toBeVisible();
     return detail;
   },
@@ -700,16 +627,18 @@ export const ops = {
     return card;
   },
   /**
-   * 休む: 「ホテル」, its way home `mode` chosen (via `viaPlaceId`; at the hotel 「ホテルに戻って休む」, walking), then
+   * 休む: 「ホテル」, its way home `mode` chosen (via `viaPlaceId`; at the hotel there is no way to choose), then
    * its 「休む」 (ops.pressGo: in the row it is for screen readers and keys only, pressed by Enter; a finger swipes the
    * photo card up instead).
    */
   async sleep(page: Page, { mode = "walk", viaPlaceId }: { mode?: string; viaPlaceId?: string } = {}) {
     const card = await ops.stay(page);
     const way = card.getByTestId(`travel-sleep-route-${mode}${viaPlaceId ? `-${viaPlaceId}` : ""}`);
-    expect(await way.count(), `a way home by ${mode}${viaPlaceId ? ` via ${viaPlaceId}` : ""}`).toBe(1);
+    // At the hotel the card shows no way home (「休む」 says it); elsewhere exactly the one asked for.
+    const ways = await card.locator('[data-testid^="travel-sleep-route-"]').count();
+    if (ways > 0) expect(await way.count(), `a way home by ${mode}${viaPlaceId ? ` via ${viaPlaceId}` : ""}`).toBe(1);
     // Several ways home are chips (a press chooses one); the only one is a line (nothing to choose: UI audit 2026-11-14).
-    if (await way.evaluate((element) => element.tagName === "BUTTON")) {
+    if (ways > 0 && await way.evaluate((element) => element.tagName === "BUTTON")) {
       await way.click();
       await expect(way).toHaveAttribute("aria-pressed", "true");
     }

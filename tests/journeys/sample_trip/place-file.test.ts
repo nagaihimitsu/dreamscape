@@ -6,12 +6,10 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { getJourney } from "../../../src/content/journeys";
 import { cityStart, rollTickets, startEncounterScene } from "../../../src/dev/scenario-builders";
-import { readGuide } from "../../fixtures/read-guide";
 import { meets } from "../../../src/domain/conditions";
 import { advanceEncounter, chooseEncounter, continueTourismEncounters, encounterCanFinish, encounterChoiceDisplay, finishEncounter } from "../../../src/domain/encounter";
 import { advanceDate, chooseDate, finishDate, validateGameState, type GameState } from "../../../src/domain/game";
 import { choiceDisplay } from "../../../src/domain/scene-effects";
-import { chooseTourismGuide, guideChoiceDisplay, openTourism } from "../../../src/domain/tourism";
 import { beginTravelEvent, finishTravelEventIfComplete } from "../../../src/domain/travel-game";
 import { advanceCityEpilogue, chooseCityEpilogue } from "../../../src/domain/epilogue";
 import { openEpilogueScene, completedCity, relationshipAt } from "../../../src/dev/scenario-builders";

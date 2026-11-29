@@ -1,11 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createGame } from "../domain";
-import { cityContents, getCityContent } from "../content";
+import { getCityContent } from "../content";
 import { getJourney } from "../content/journeys";
 import { backupAndCreate, deleteSaveData, isSaveBackupKey, LEARNING_KEY, loadGame, LOCAL_WORDS_KEY, READ_LINES_KEY, SAVE_KEY, saveBackupTime, saveGame } from "./index";
 import { journeyPhysicalKey, journeyStorage, parseJourneyPhysicalKey, storagePhysicalKey } from "./journey-storage";
 import { DEBUG_MODE_KEY } from "../app/debug-mode";
-import { journeyDraftStartParameters, loadJourneyDraft, promoteJourneyDraft, saveJourneyDraft } from "./journey-preparation";
 
 function memoryStorage() {
   const data = new Map<string, string>();
@@ -81,55 +80,21 @@ describe("independent journey saves", () => {
     expect(deleteSaveData(milan, { game: milan.getItem(SAVE_KEY), learning: null }).ok).toBe(true);
     expect(base.getItem(SAVE_KEY)).toBe("unprefixed save");
     expect(base.getItem(LEARNING_KEY)).toBe("unprefixed notes");
-    // Milan has no preparation stage; its slot never holds a draft.
-    expect(saveJourneyDraft(milan, "旅人", "小春").ok).toBe(false);
     expect(loadGame(milan)).toEqual({ status: "empty" });
   });
 
-  it("preserves the Milan save and learning slots while creating the India preparation", () => {
+  it("keeps the Milan save and learning slots apart from India's", () => {
     const base = memoryStorage();
     const milan = journeyStorage(base, "milano");
     const india = journeyStorage(base, "golden_triangle");
     const state = createGame("ミラノ", "あゆみ");
     expect(saveGame(milan, state)).toEqual({ ok: true });
     milan.setItem(LEARNING_KEY, "milan notes");
-    const original = milan.getItem(SAVE_KEY);
-    expect(saveJourneyDraft(india, "  旅人  ", "小春")).toEqual({ ok: true });
-    expect(milan.getItem(SAVE_KEY)).toBe(original);
-    expect(loadGame(milan)).toEqual({ status: "loaded", state });
-    expect(milan.getItem(LEARNING_KEY)).toBe("milan notes");
-    const loaded = loadJourneyDraft(india);
-    expect(loaded.status).toBe("loaded");
-    if (loaded.status !== "loaded") throw new Error("Expected India draft");
-    expect(loaded.draft).toMatchObject({ currentCityId: "delhi", travelBudget: null, affection: 0,
-      trust: 0, spark: 0, confessionStatus: "none", memories: [],
-      travel: { day: 1, minute: 540, hotelPlaceId: null, currentPlaceId: null } });
-    expect(journeyDraftStartParameters(loaded.draft)).toMatchObject({ journeyId: "golden_triangle", cityId: "delhi", playerName: "旅人", heroineName: "小春",
-      initialState: { affection: 0, trust: 0, spark: 0 } });
-    expect(promoteJourneyDraft(india, loaded.raw).ok).toBe(false);
-    expect(india.getItem(SAVE_KEY)).toBe(loaded.raw);
-    expect(() => createGame("旅人", "小春", { journeyId: "golden_triangle" })).toThrow("Journey is not ready: golden_triangle");
     india.setItem(LEARNING_KEY, "india notes");
+    expect(loadGame(milan)).toEqual({ status: "loaded", state });
     expect(milan.getItem(LEARNING_KEY)).toBe("milan notes");
     expect(india.getItem(LEARNING_KEY)).toBe("india notes");
     expect(storagePhysicalKey(milan, LEARNING_KEY)).not.toBe(storagePhysicalKey(india, LEARNING_KEY));
-  });
-
-  it("never overwrites a corrupt, newer, or concurrently created preparation", () => {
-    const base = memoryStorage();
-    const india = journeyStorage(base, "golden_triangle");
-    for (const raw of ["broken", '{"kind":"journey_preparation","schemaVersion":2}', '{"schemaVersion":999}']) {
-      india.setItem(SAVE_KEY, raw);
-      expect(loadJourneyDraft(india)).toMatchObject({ status: "invalid", raw });
-      expect(saveJourneyDraft(india, "名前", "名前").ok).toBe(false);
-      expect(india.getItem(SAVE_KEY)).toBe(raw);
-    }
-    india.removeItem(SAVE_KEY);
-    expect(saveJourneyDraft(india, "一人目", "名前").ok).toBe(true);
-    const first = india.getItem(SAVE_KEY);
-    expect(saveJourneyDraft(india, "二人目", "名前").ok).toBe(false);
-    expect(india.getItem(SAVE_KEY)).toBe(first);
-    expect(saveJourneyDraft(base, "名前", "名前").ok).toBe(false);
   });
 
   it("isolates backups, deletion, and concurrent snapshot checks", () => {
@@ -137,7 +102,7 @@ describe("independent journey saves", () => {
     const milan = journeyStorage(base, "milano");
     const india = journeyStorage(base, "golden_triangle");
     expect(saveGame(milan, createGame()).ok).toBe(true);
-    expect(saveJourneyDraft(india, "旅人", "小春").ok).toBe(true);
+    india.setItem(SAVE_KEY, "india save");
     const indiaSnapshot = india.getItem(SAVE_KEY);
     india.setItem(LEARNING_KEY, "india notes");
     expect(backupAndCreate(milan, createGame("別名", "小春"), milan.getItem(SAVE_KEY)).ok).toBe(true);
@@ -216,50 +181,8 @@ describe("independent journey saves", () => {
     }
   });
 
-  it("promotes saved names and initial values only after real city registration is available", () => {
-    const base = memoryStorage();
-    const india = journeyStorage(base, "golden_triangle");
-    const journey = getJourney("golden_triangle")!;
-    const previousStatus = journey.status;
-    const previousBudget = journey.initialBudget;
-    const previousInitial = journey.initialState;
-    const previousDelhi = cityContents.delhi;
-    try {
-      expect(saveJourneyDraft(india, "旅人", "小春").ok).toBe(true);
-      const draft = loadJourneyDraft(india);
-      if (draft.status !== "loaded") throw new Error("Expected a draft");
-      // Fixture only: control city availability separately from release data.
-      const fixture = structuredClone(getCityContent("milano"));
-      fixture.city.id = "delhi";
-      fixture.travel.cityId = "delhi";
-      cityContents.delhi = fixture;
-      journey.status = "available";
-      journey.initialState = { ...previousInitial!, affection: 5 };
-      expect(promoteJourneyDraft(india, "stale").ok).toBe(false);
-      expect(india.getItem(SAVE_KEY)).toBe(draft.raw);
-      expect(promoteJourneyDraft(india, draft.raw)).toEqual({ ok: true });
-      const result = loadGame(india);
-      expect(result.status).toBe("loaded");
-      if (result.status !== "loaded") throw new Error("Expected a game");
-      expect(result.state).toMatchObject({ currentCityId: "delhi", playerName: "旅人", heroineName: "小春",
-        travelBudget: journey.initialBudget, affection: 0, memories: [], completedCityIds: [] });
-      expect(result.state.travel.calendar).toEqual({ journeyDay: 1, cityStartJourneyDay: 1, startWeekday: 0 });
-      expect(promoteJourneyDraft(india, draft.raw).ok).toBe(false);
-    } finally {
-      if (previousDelhi) cityContents.delhi = previousDelhi;
-      else delete cityContents.delhi;
-      journey.status = previousStatus;
-      journey.initialBudget = previousBudget;
-      journey.initialState = previousInitial;
-    }
-  });
-
-  it("validates journey IDs and names", () => {
+  it("validates journey IDs", () => {
     const base = memoryStorage();
     expect(() => journeyStorage(base, "../milano")).toThrow("Invalid journey ID");
-    const india = journeyStorage(base, "golden_triangle");
-    expect(saveJourneyDraft(india, "  ", "名前").ok).toBe(false);
-    expect(saveJourneyDraft(india, "あ".repeat(25), "名前").ok).toBe(false);
-    expect(loadJourneyDraft(india).status).toBe("empty");
   });
 });

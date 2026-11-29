@@ -5,7 +5,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 - ここに書いたコマンド・項目・ファイルは、2026-11-14 のリポジトリにあるものです（コマンドと検査の決まりは、この日にコードと照らした）。まだないものは「まだ仕組みがない」と書きます。
 - 決まりの元は [AGENTS.md](../AGENTS.md) です。この手引きと食い違うときは AGENTS.md に従います。
 - 手順と並べて読む手引き：[調べものの落とし穴集](RESEARCH_PITFALLS.md)（手順3〜5）、[シナリオ改稿のポイント](SCENARIO_EDITING_GUIDE.md)（手順10b）、[発注マニュアル](ORDERING_MANUAL.md)（手順13〜15・18）、[人物の声の作り方](CHARACTER_VOICE_GUIDE.md)（手順18）、[書いた場面をDebugで確かめる](DEBUG_CHECK_GUIDE.md)（手順10〜22）。AI と進めるときは [AIと決めごとを進める型](DECISION_GUIDE.md) と [AIに仕事を分けて頼む手引き](AI_DELEGATION_GUIDE.md) も。
-- 手順の途中で使う手引き：[旅の数字の決め方](NUMBERS_GUIDE.md)（手順3・11・21）、[表現の道具を足すときの考え方](EXPRESSION_TOOLS_GUIDE.md)（手順16。新しい札が欲しくなったとき）、[無料の素材の探し方](FREE_ASSETS_GUIDE.md)（手順5・17）、[ミニゲームの手応えの作り方と確かめ方](MINIGAME_FEEL_GUIDE.md)（手順19）、[横の点検](SWEEP_CHECK_GUIDE.md)（手順10b・22。1つ直したら同じ型を全部探す）、[外の書き手とのやりとり](WRITER_HANDOFF_GUIDE.md)（手順10・10b。書き手に説明書を渡すときと、原稿を受け取ったとき）、[不具合を調べる手順](BUG_HUNT_GUIDE.md)（手順22。テストやCIで落ちたとき）。新しい仕組みや表現を調べて作るときは [「調べて → 方法を決めて → 作る」の進め方](RESEARCH_TO_BUILD_GUIDE.md)。
+- 手順の途中で使う手引き：[旅の数字の決め方](NUMBERS_GUIDE.md)（手順3・11・21）、[表現の道具を足すときの考え方](EXPRESSION_TOOLS_GUIDE.md)（手順16。新しい札が欲しくなったとき）、[無料の素材の探し方](FREE_ASSETS_GUIDE.md)（手順5・17）、[ミニゲームの手応えの作り方と確かめ方](MINIGAME_FEEL_GUIDE.md)（手順19）、[外の書き手とのやりとり](WRITER_HANDOFF_GUIDE.md)（手順10・10b。書き手に説明書を渡すときと、原稿を受け取ったとき）、[不具合を調べる手順](BUG_HUNT_GUIDE.md)（手順22。テストやCIで落ちたとき）。新しい仕組みや表現を調べて作るときは [「調べて → 方法を決めて → 作る」の進め方](RESEARCH_TO_BUILD_GUIDE.md)。
 - 例はインド・ゴールデントライアングル編です（旅行編ID `golden_triangle`、接頭辞 `gt`、デリー・アーグラ・ジャイプール）。ファイルの書き方の手本は、架空の街の[見本の編](templates/sample_trip/README.md)です。
 
 この文書での書き方：
@@ -333,13 +333,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 | エピローグ | 宿（`<頭>_epilogue`） | `# scene: epilogue`。フィナーレの `epilogueStoryId` で指す |
 | 出発の前 | 宿など | `# at: depart <都市ID>`（次の都市があるときだけ流れる） |
 
-- 下書きから始めてもよい：`<制作資料>/drafts/scenario/<都市ID>/stories/places/…` に置き、次で確かめる。
-
-  ```sh
-  npm run journey:scenario -- --journey <旅行編ID> --directory authoring/journeys/<旅行編ID>/drafts/scenario --city <都市ID>
-  ```
-
-  場所のファイルの読み方、頭の札、背景、デートの `# profile:`、選択の全経路、対決のクイズの正誤を確かめる（仮のクイズは作らない）。下書きと本番の両方に同じ場面があると止まる。`journey:scenario` は `journey:scaffold` と同じ入力（観察資料。手順12）と、下書きのフォルダの `<都市ID>/narrative.json`（手順12の脚本の情報。`--city` なしでは、全都市をまとめた `narrative.json` も直下に）を読む。どちらもないと動かない。
+- 下書きから始めてもよい：`<制作資料>/drafts/scenario/<都市ID>/stories/places/…` に置く。本番の `stories/` へ移すと `content:build` が確かめる。
 - 守る決まり：
   - 名前は `{player_name}`・`{heroine_name}`・`{player_address}` と書き、ベタ書きしない。
   - 台詞は「」で囲まない（名札が話し手を示す）。主人公が言う言葉の選択肢だけ「」で囲む。
@@ -393,11 +387,11 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
   - 制作ツールの道（`manifest.json` に `authoring` がある旅行編）：
     1. `npm run journey:scaffold -- --requirements --journey <旅行編ID> --city <都市ID>` で、固定のID・Inkの住所・入力の雛形（`narrativeTemplate`）を見る。
     2. 雛形を JSON に保存し、各 `null` を題・紹介・クリアの文・相手の名前・デートの思い出・フィナーレの会場（`placeId`）と所要時間に置き換える。
-    3. 下書きの `stories/` を本番の `<旅行編>/stories/` へ移し（移す。写しを残すと `journey:scenario` が二重管理で止まる）、クイズを `<旅行編>/quizzes/` に置く。カタログがまだ指していない場面は `content:build` が「No catalog points at …」で止めるので、`content:build` が通るのは次の `--apply` の後。
+    3. 下書きの `stories/` を本番の `<旅行編>/stories/` へ移し（移す。写しを残さない）、クイズを `<旅行編>/quizzes/` に置く。カタログがまだ指していない場面は `content:build` が「No catalog points at …」で止めるので、`content:build` が通るのは次の `--apply` の後。
     4. `npm run journey:release -- --check --journey <旅行編ID> --through <都市ID> --narrative <narrative.json> --translations <和訳.json>` で一時領域に統合して検証し、通ったら `--apply` でカタログへ反映する。
   - 手で写す道：見本の編の同じ種類の項目を写し、IDと内容を置き換えて、既存のカタログの配列に足す（[CONTENT_GUIDE の「見本の編（雛形）」](CONTENT_GUIDE.md)）。
 - 制作ツールの道の制約：
-  - `journey:scaffold` は、本筋の観光地ごとに観察資料（`authoring.observationFile`）の観察ポイントと、仮でない JPEG・WebP 画像の記録（SHA-256）を求めます。観察を入れない都市には使えないので（`journey:scenario` も同じ）、手で写す道を使います。
+  - `journey:scaffold` は、本筋の観光地ごとに観察資料（`authoring.observationFile`）の観察ポイントと、仮でない JPEG・WebP 画像の記録（SHA-256）を求めます。観察を入れない都市には使えないので、手で写す道を使います。
   - 推理クイズB・Cは作りません（手で足す）。クイズの相手の絵は `portrait: "abstract"` で作ります（立ち絵は手順14）。
   - 観察資料の観察ポイントの `relatedQuestionIds` は `[]` のままにし、問題IDは公開後に `tourism/catalog.json` 側で付けます（[観察だけの手がかり](../docs/07_DATA_AND_TESTS.md#観察だけの手がかり)）。
   - `narrative.json` は初めの登録の入力です。公開後に直しても自動では反映されません。公開後の変更はカタログと都市データを直接直します。
@@ -512,14 +506,11 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 | 1ファイル | `npm run content:inspect -- <ファイル>`（`-- --all` は生成物を書かずに全体） | 形とInkのコンパイル |
 | 公開の準備 | `npm run journey:readiness -- --journey <旅行編ID>` | 足りないもの、見本の残り、件数、「特定できず」の交通。見本のままの設定（国コード・座標・通貨と開始資金）は「確かめること」に出る（止めない） |
 | 交通 | `npm run journey:transit -- --journey <旅行編ID>` | 判断の数、徒歩の経路がない向き |
-| 下書きの脚本 | `npm run journey:scenario -- --journey <旅行編ID> --directory <下書き> --city <都市ID>` | 下書きの全経路 |
 | 場面の並び | `npm run journey:readthrough -- --journey <旅行編ID>` | 点検のための読み物 |
 | 探索 | `npm run test:walk` | 公開中の全旅行編を種付きで歩く。`manifest.json` の2つ目からの都市は、制作中でも開始地点になる（場合Aでは、新しい都市が `complete` になるまで止まる。コードから読んだもので、動かしてはまだ確かめていない）。その都市をクリアしてエピローグを読み、都市を出られるか |
 | 単体テスト | `npm run test:quick`、`tests/journeys/<旅行編ID>/` のテスト | 予算のテストなど |
-| 画面 | Debug 起動URL、`npm run screens` | 320・360・390px で、[UI_REVIEW_CHECKLIST](../UI_REVIEW_CHECKLIST.md) |
+| 画面 | Debug 起動URL | 320・360・390px |
 | 通常の保存と再開 | 通常の操作で遊ぶ（Debug は代わりにならない） | 都市の途中でのセーブ・ロード、前の都市からの移り |
-| 想定する遊び手 | [想定する遊び手での確認](../docs/10_DEVELOPMENT_CHECKS.md#想定する遊び手での確認) | 片手・キーボードと読み上げ・英語が苦手な人 |
-| 公開前の全体 | `npm run verify`、`npm run test:e2e`、`npm run test:e2e:prod`、`npm run test:e2e:sample` | [開発時の確認](../docs/10_DEVELOPMENT_CHECKS.md)の「大きな変更・公開前」 |
 
 - Debug の使い方：開発サーバーでは `?debug` で場面の確認が開く。公開版では、Debug モードをオンにした端末だけ（入り方は [Debugで確かめる手引き](DEBUG_CHECK_GUIDE.md#12-公開版本番ビルドで)）。Debug の遊びは通常のセーブに触れない。関係の値の変化は Debug モードの間だけ画面に出る。
 - 止まるものと注意の分かれ目（第一原則）：止まるのは、進めなくなる・参照先がない・二重に払う／受け取る・保存が食い違うものと、告白を乱数で変えない・出典の印の決まりを破るもの。そのほか（恋愛でしかクリアできない都市、お金で詰むおそれ、決して満たされない条件など）は注意で知らせ、作者が決める（[生成時の検査と報告](../docs/02_TECH_ARCHITECTURE.md#生成時の検査と報告)）。
@@ -533,8 +524,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
   1. `npm run journey:readiness -- --journey <旅行編ID>` で、準備中であること以外の問題がない。
   2. `npm run journey:release -- --check --journey <旅行編ID> --through <都市ID>`（制作ツールの道では `--narrative`・`--translations` も）。
   3. 通ったら同じコマンドを `--apply` で実行する。都市が `complete`、旅行編が `available` になる。`complete` の都市には都市フィナーレが要る。
-  4. `npm run verify` と E2E 一式。
-  5. コミットして PR を出す（PR の CI は本番ビルド）。`main` へ入ると `pages.yml` が GitHub Pages へ公開する。
+  4. コミットして PR を出す（PR の CI は本番ビルド）。`main` へ入ると `pages.yml` が GitHub Pages へ公開する。
 - 守る決まり：`status` を手で書き換えない。公開後はIDを変えない。料金の出典に有効期限があるものは、公開の前に確かめ直す。
 - 確かめ方と終わりの目安：公開版で、新しい旅（場合B）か前の都市からの移り（場合A）を通常の操作で遊べる。
 - インド編では：[完成確認と公開](journeys/golden_triangle/drafts/RELEASE_GATE.md)の手順で、デリー → アーグラ → ジャイプールの順に反映した。
@@ -644,7 +634,7 @@ Git の履歴（`git log origin/main`）から、ゴールデントライアン�
 
 - 都市ごとに乗り物を変える仕組み：乗り物は旅行編で徒歩のほかに2つまで。今の2つと違う乗り物が名物の都市は、同じ旅行編に足せない。演出の絵（`kind`）に船などはない。
 - 都市ごとに件数を変える仕組み：`cityPlan` の本筋とデートの数は全都市で同じ。
-- 観察のない都市の `journey:scaffold`・`journey:scenario`：本筋の観光地ごとに観察ポイントが要る。観察を入れない都市は、見本の編から手で写す。
+- 観察のない都市の `journey:scaffold`：本筋の観光地ごとに観察ポイントが要る。観察を入れない都市は、見本の編から手で写す。
 - 推理クイズB・Cの雛形を作るツール：`journey:scaffold` は作らない。見本の編（朝市・図書室）やミラノ編から手で写す。
 - 予算のテストの共通版：いちばん安く回れば本筋を最後まで遊べることを確かめるテストは、旅行編ごとに書く（インド編の `budget.test.ts`）。共通のテストはない。
 - 実在の人の声の同意の記録の置き場所：決まっていない。
@@ -700,8 +690,7 @@ Git の履歴（`git log origin/main`）から、ゴールデントライアン�
 - [ ] いちばん安く回れば本筋を最後まで遊べることを、`tests/journeys/<旅行編ID>/` のテストで確かめた
 - [ ] `npm run content:build` が通り、注意を読んだ
 - [ ] 公開の状態にした後、`npm run test:walk` で新しい都市をクリアし、エピローグを読み、都市を出られる
-- [ ] 320・360・390px の画面で見た（UI_REVIEW_CHECKLIST）。通常の操作でセーブ・ロードした
-- [ ] `npm run verify` と E2E 一式が通る
+- [ ] 320・360・390px の画面で見た。通常の操作でセーブ・ロードした
 
 ### 公開
 

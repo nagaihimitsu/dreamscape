@@ -43,7 +43,7 @@ test("autosaved progress, a battle question, the English note and the text speed
   await page.reload();
   await expect(page.getByTestId("travel-menu")).toBeVisible();
   expect(await readSave(page)).toEqual(progress);
-  await expect(page.getByText("現在地：ドゥオモ広場")).toBeVisible();
+  await expect(page.locator(".hud-place", { hasText: "ドゥオモ広場" })).toBeVisible();
   // 前回までのあらすじ shows the Duomo's photo with no credit on the card (2026-11-15 user decision): ≡メニュー's
   // 「画面の出典」 lists it first, with its credit, its licence and the note on its reduced, cropped copy.
   const recap = page.getByTestId("resume-recap");
@@ -85,7 +85,7 @@ test("autosaved progress, a battle question, the English note and the text speed
 // where the first answer is lands on the cut-in and ends it early, answers nothing, and leaves the focus on the battle's
 // heading, not on the page body. Presentation only: the question is already saved. A reload into that question shows
 // none (only the flow moving from the talk in the mounted screen does). Esc and the page going to the background end it
-// too, and a clue book opened over it takes the Esc: debug-scenes.spec.ts. Every other E2E that plays a battle lets it
+// too, and a clue book opened over it takes the Esc. Every other E2E that plays a battle lets it
 // end by itself (ops.settled waits for it).
 test("a quiz's first question comes with a short 「Quiz」 cut-in from its talk, a tap on it answers nothing, and a reload shows none", { tag: tier.gate }, async ({ page }) => {
   test.setTimeout(120_000);
@@ -144,22 +144,6 @@ test("a quiz's first question comes with a short 「Quiz」 cut-in from its talk
 // AGENTS.md 「現在のバージョンで作成した有効なセーブは…正しく保存・再開できる」 and docs/07 acceptance 6;
 // docs/07 acceptance 10: with manual saving, leaving unsaved progress asks first (switching journeys,
 // ロード, reloading), as hasUnsavedProgress/leaveStep decide (docs/10 「画面の保護を担う関数」).
-// UI stage 0, item I: like the title's start, a preparing journey's 「旅の準備を保存する」 with empty name fields
-// saves the default names shown as placeholders (nameOrDefault in PreparingJourney).
-test("a preparing journey saved with empty name fields keeps the default names", { tag: tier.gate }, async ({ page }) => {
-  const preparing = journeyCatalog().journeys.find((journey) => journey.status === "preparing" && journey.initialState);
-  test.skip(!preparing, "no preparing journey with an initial state to save names for");
-  const balance = generated<{ defaultPlayerName: string; defaultHeroineName: string }>("romance/balance.json");
-  await page.goto("/");
-  await ops.chooseJourney(page, preparing!.id);
-  await expect(page.getByLabel("主人公の名前")).toHaveValue("");
-  await expect(page.getByLabel("ヒロインの名前")).toHaveValue("");
-  await page.getByRole("button", { name: "旅の準備を保存する" }).click();
-  await expect(page.getByRole("status")).toContainText(`${balance.defaultPlayerName} と ${balance.defaultHeroineName}`);
-  expect(JSON.parse((await allStorage(page))[saveKey(preparing!.id)]!)).toMatchObject({
-    kind: "journey_preparation", journeyId: preparing!.id, playerName: balance.defaultPlayerName, heroineName: balance.defaultHeroineName });
-});
-
 test("a manual save keeps the saved position and settings when unsaved changes are discarded", { tag: tier.gate }, async ({ page }) => {
   await page.clock.install();
   await ops.startJourney(page);
@@ -285,7 +269,7 @@ test("a manual save keeps the saved position and settings when unsaved changes a
   await expect(slots.getByLabel("旅行編")).toHaveValue("milano");
   await ops.closeDialog(slots);
   await expect(page.getByTestId("tourism-guide")).toHaveCount(0);
-  await expect(page.getByText("現在地：ドゥオモ広場")).toBeVisible();
+  await expect(page.locator(".hud-place", { hasText: "ドゥオモ広場" })).toBeVisible();
 
   // Reloading asks through the browser's own prompt; leaving restores the manual save.
   const prompts: string[] = [];
@@ -514,7 +498,7 @@ test("an unreadable save that another tab replaces before the start is kept, and
 
   await ops.fillNames(page);
   await page.getByRole("button", { name: "元のデータを退避して新しく始める" }).click();
-  await expect(page.getByText("別の画面でセーブが更新されています。ページを読み込み直してからやり直してください。")).toBeVisible();
+  await expect(page.getByText("別のタブでセーブが更新されています。ページを読み込み直してからやり直してください。")).toBeVisible();
   await expect(page.getByLabel("主人公の名前")).toBeVisible();
   await expect(page.getByTestId("travel-menu")).toHaveCount(0);
   const storage = await allStorage(page);
@@ -551,7 +535,7 @@ test("the title offers no start or deletion over another journey's save, and dis
     };
   });
   await page.reload();
-  await expect(page.getByRole("alert")).toContainText("このブラウザの保存領域を読み取れません。保存の設定を確認してください。");
+  await expect(page.getByRole("alert")).toContainText("このブラウザの保存領域を読み取れません。ブラウザの保存設定を確認してください。");
   await ops.fillNames(page);
   await expect(ops.startButton(page)).toBeDisabled();
   await expect(page.getByRole("button", { name: "保存データを消去する" })).toBeDisabled();

@@ -16,7 +16,7 @@ export function SnsDebugView({ state }: { state: GameState }) {
   return (
     <details className="debug-candidates debug-sns" data-testid="debug-sns">
       <summary>Debug：SNS（届いた投稿 {came}／{posts.length}）</summary>
-      <p>条件の真偽は今の状態で読む。届くかは夜にだけ調べる（21時の夜の画面・宿で休む・都市を出る・旅の終わり）。</p>
+      <p>条件の真偽は今の状態で読む。届くかは夜にだけ調べる（21時の夜の画面・ホテルで休む・都市を出る・旅の終わり）。</p>
       {cities.map((city) => (
         <section key={city.cityId} aria-label={`${city.cityNameJa}の投稿`}>
           <p className="debug-sns-city">{city.cityNameJa}{city.reached ? "" : "（まだ着いていない）"}</p>

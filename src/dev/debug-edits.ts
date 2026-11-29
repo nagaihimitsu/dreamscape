@@ -315,9 +315,9 @@ export function withDebugClock(state: GameState, clock: { day?: number; minute?:
   const fare = minimumHomeFare(getUsableRoutes(state), travel.currentPlaceId, travel.hotelPlaceId, minute);
   const place = getCityContent(state.currentCityId).travel.places.find((item) => item.id === travel.currentPlaceId)?.nameJa ?? travel.currentPlaceId;
   if (fare === undefined)
-    throw new Error(`${place}からは、${clockText(minute)}には宿へ帰れません。もっと早い時刻にするか、宿で時刻を変えてください。`);
+    throw new Error(`${place}からは、${clockText(minute)}にはホテルへ帰れません。もっと早い時刻にするか、ホテルで時刻を変えてください。`);
   if (fare > state.travelBudget - tourKeepBack(state).money)
-    throw new Error(`${place}から${clockText(minute)}に宿へ帰る交通費（${formatMoneyForCity(state.currentCityId, fare)}）を、今の予算では確保できません。`);
+    throw new Error(`${place}から${clockText(minute)}にホテルへ帰る交通費（${formatMoneyForCity(state.currentCityId, fare)}）を、今の予算では確保できません。`);
   const newDay = day !== travel.day;
   return validateGameState({ ...state, travel: { ...travel, day, minute, returnReserve: fare,
     ...(travel.calendar ? { calendar: { ...travel.calendar, journeyDay: travel.calendar.cityStartJourneyDay + day - 1 } } : {}),

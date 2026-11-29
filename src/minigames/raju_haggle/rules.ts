@@ -17,8 +17,7 @@ export type RajuHaggleOutcome = "buy_map" | "fair_map" | "haggle_map" | "decline
 export type RajuHaggleParams = object;
 
 /**
- * Each outcome's price in rupees as the field shows it (null: no deal). The scene's choices pay the same (`# money:`;
- * tests/journeys/golden_triangle/raju-haggle.test.ts keeps them together).
+ * Each outcome's price in rupees as the field shows it (null: no deal). The scene's choices pay the same (`# money:`).
  */
 export const RAJU_PRICES: Readonly<Record<RajuHaggleOutcome, number | null>> = { buy_map: 50, fair_map: 40, haggle_map: 30, decline_map: null };
 
@@ -55,7 +54,7 @@ export type RajuTuning = {
 };
 // A stare that ignores him does not work (2026-11-14 playtest: one a second, never reading him, reached ₹30): after a
 // landed stare he is on guard a while (recoverMs), his boasts at ₹40 are long and he takes a moment to turn away, so a
-// steady starer bounces off him (rules.test.ts: one a second never reaches ₹30; any steady pace from 0.6 to 1.6 s about
+// steady starer bounces off him (as tuned: one a second never reaches ₹30; any steady pace from 0.6 to 1.6 s about
 // 1 in 6, against 7 in 10 before), while one who stares in his wobbles still gets there.
 export const RAJU_HAGGLE_TUNING: RajuTuning = {
   staresPerPrice: 2, pride: 3, stareGapMs: 350, idleMs: 12000,
@@ -91,8 +90,6 @@ export function rajuStepTuning(tuning: RajuTuning): StepPickTuning {
   };
 }
 export const RAJU_TUNING: StepPickTuning = rajuStepTuning(RAJU_HAGGLE_TUNING);
-/** His pride at the start: the stares that may bounce off him before he gives up. */
-export const RAJU_PRIDE = RAJU_TUNING.moods!.patience;
 /** He asks once more this long before doing nothing ends the haggle. */
 export const RAJU_NUDGE_BEFORE_MS = 4000;
 

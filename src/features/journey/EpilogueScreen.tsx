@@ -8,22 +8,21 @@ import { getNextCity } from "../../domain/city-travel";
 import { tourLegUnderway } from "../../domain/tour";
 import { getJourneyForCity } from "../../content/journeys";
 import type { GameState } from "../../domain/game";
-import { DIALOGUE_WINDOW_ATTRIBUTE, DialogueText } from "../../components/DialogueText";
-import { LineStage, PhotoShowLayer, RecallLayer } from "../../components/LineStage";
+import { DIALOGUE_WINDOW_ATTRIBUTE} from "../../components/DialogueText";
+import { LineStage} from "../../components/LineStage";
 import { LineCards } from "../../components/LineCards";
-import { SceneTint, WeatherLayer } from "../../components/SceneAtmosphere";
+import { SceneTint} from "../../components/SceneAtmosphere";
 import { keepsAboveHeads } from "../../components/figures-top";
-import { ItemShowLayer } from "../../components/ItemShow";
-import { ItemOutLayer, itemOutCard } from "../../components/ItemOut";
+import { itemOutCard } from "../../components/ItemOut";
 import { sceneTimeTint } from "./time-of-day";
-import { lineCues, lineSpeed, showsSpeakerPlate } from "../../components/line-staging";
+import { showsSpeakerPlate } from "../../components/line-staging";
 import { CanalScene } from "../../components/CanalScene";
 import { CharacterFigure, CharacterPortrait } from "../../components/CharacterPortrait";
 import { ChoicePoint } from "../../minigames/host/ChoicePoint";
 import { MiniGameSlot } from "../../minigames/host/MiniGameProvider";
 import { figureIsEnemy, oppositeFigures, sceneStageOf, stageCast, stageLine } from "../../components/scene-stage";
 import { loggedSpeaker, nameCutIn, speakerPlate } from "../../components/speaker-plate";
-import { NameCutInPlate, useNameCutIn } from "../../components/NameCutIn";
+import { useNameCutIn } from "../../components/NameCutIn";
 import { stageLayout, useSceneStage } from "../../components/useSceneStage";
 import { useStageGlide } from "../../components/useStageGlide";
 import "./encounter.css";
@@ -40,6 +39,8 @@ import { CityArrivalLogo } from "./CityArrivalLogo";
 import { SceneChoices, type SceneChoiceView } from "../../components/SceneChoices";
 import { useEstablishingShot } from "../../components/useEstablishingShot";
 import { nameBandAt, speakerSpot } from "../../components/name-band";
+import { SceneOverlays } from "../../components/SceneOverlays";
+import { SceneLine } from "../../components/SceneLine";
 
 export function EpilogueScreen({
   game,
@@ -145,13 +146,9 @@ export function EpilogueScreen({
           <CanalScene backgroundId={frame.background} />
           <SceneTint color={sceneTimeTint(game.travel.minute, frame.tint === "off")} />
         </div>
-        <WeatherLayer weather={frame.weather} />
-        <RecallLayer imageId={frame.recall} />
-        <PhotoShowLayer photo={frame.photo} />
-        <NameCutInPlate cutIn={nameCut} />
         {/* Not under an arrival's title card, which holds the first line. */}
-        <ItemShowLayer itemId={showLogo ? undefined : frame.itemShow} aboveHeads={keepsAboveHeads(frame.speaker)} quiet={!!frame.quiet} />
-        <ItemOutLayer card={showLogo ? undefined : itemOutCard(game, frame.itemOut)} quiet={!!frame.quiet} />
+        <SceneOverlays weather={frame.weather} recall={frame.recall} photo={frame.photo} nameCut={nameCut} itemShow={showLogo ? undefined : frame.itemShow}
+          aboveHeads={keepsAboveHeads(frame.speaker)} quiet={!!frame.quiet} itemOut={showLogo ? undefined : itemOutCard(game, frame.itemOut)} />
         {/* With the scene's person on stage the two stand side by side (the encounter's slots), the person alone in the
             middle while she is off stage; her portrait keeps its place in the tree, so it is not drawn again when they
             come in. Two or three people opposite her (# together:) stand beside each other (stageCast; each keeps its portrait as
@@ -204,19 +201,8 @@ export function EpilogueScreen({
               {/* Takes a lost focus when the talk opens (scene-focus.ts); inert under an arrival's title card. */}
               <h1 className="sr-only" tabIndex={-1}>{label.heading}</h1>
               <LineStage frame={frame} names={{ heroine: game.heroineName, player: game.playerName, enemy: enemyName }} compact={frame.choices.length > 0}>
-                <DialogueText
-                  key={game.revision}
-                  ref={sceneTap.line}
-                  text={frame.text}
-                  delivery={frame.delivery}
-                  voiceId={frame.voiceId}
-                  seId={frame.seId}
-                  cues={lineCues(frame, !!nameCut)}
-                  voice={autoAdvance.voice}
-                  speed={autoAdvance.fast ? 0 : lineSpeed(speed, frame)}
-                  onReady={onReady}
-                  onAdvance={advanceSafely}
-                />
+                <SceneLine revision={game.revision} frame={frame} lineRef={sceneTap.line} nameCut={!!nameCut} auto={autoAdvance} speed={speed}
+                  onReady={onReady} onAdvance={advanceSafely} />
               </LineStage>
               {frame.ended && <button
                 className="next"

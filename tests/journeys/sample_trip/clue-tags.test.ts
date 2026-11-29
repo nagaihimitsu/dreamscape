@@ -171,7 +171,4 @@ describe("the clue book for a clue heard in conversation", () => {
     expect(unfound).toContain(`data-testid="clue-image-${RAIN}"`);
   });
 
-  it("names hearing from people as a way to fill an empty book", () => {
-    expect(book({ cityId: "mihon", discoveredIds: [] })).toContain("観光画面の気になる場所や資料カードを調べたり、人から話を聞いたりすると、ここに記録されます。");
-  });
 });

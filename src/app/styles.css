@@ -531,7 +531,7 @@ h3 {
 .records-extras > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 .records-extras > .secondary { min-height: var(--ds-press-small); margin: 0; padding: var(--ds-space-2) var(--ds-space-2); }
 .records-kept { width: 100%; min-height: var(--ds-press-small); margin: 0 0 var(--ds-space-4); }
-.records-progress { margin: 0 0 var(--ds-space-2); font-size: var(--ds-text-body); font-weight: var(--ds-weight-bold); }
+
 /* 「と」 between the names in 旅の記録 (on --ds-surface). */
 .amp {
   color: var(--ds-ink-muted);
@@ -755,10 +755,6 @@ dialog.modal[aria-labelledby="settings-title"] .name-form.difficulty-settings {
   color: var(--ds-ink-muted);
   opacity: 1;
 }
-.name-form .name-defaults {
-  grid-column: 1 / -1;
-  margin: -8px 0 0;
-}
 .fine-print {
   font-size: var(--ds-text-small);
   color: var(--ds-ink-muted);
@@ -777,12 +773,7 @@ dialog.modal[aria-labelledby="settings-title"] .name-form.difficulty-settings {
   padding: var(--ds-space-1) var(--ds-space-2);
   border-radius: var(--ds-radius-pill);
 }
-.section-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ds-space-2);
-}
+
 footer {
   text-align: center;
   font-family: var(--ds-font-sans);
@@ -1147,7 +1138,7 @@ dialog.modal[aria-labelledby="settings-title"] .setting-sub {
 }
 /* 英語's quiz level: a little room before the checkboxes, or the line under 「日本語のみ」, under it. */
 dialog.modal[aria-labelledby="settings-title"] .name-form.difficulty-settings + .translation-setting { margin-top: var(--ds-space-1); }
-dialog.modal[aria-labelledby="settings-title"] .name-form.difficulty-settings + .setting-english-off { margin: var(--ds-space-2) 0 var(--ds-space-1); }
+
 /* 旅's line about money, under the names (or the line that they cannot change now). */
 dialog.modal[aria-labelledby="settings-title"] .name-form + .fine-print { margin: var(--ds-space-2) 0 0; }
 /* 「解説の出典」: the quiz explanation's sources, first under the title bar, each a link on its own 44-px row. */
@@ -1305,10 +1296,7 @@ dialog.modal .offline-summary {
   .story-paper {
     padding-top: var(--ds-space-6);
   }
-  .section-meta .eyebrow {
-    font-size: var(--ds-text-small);
-    letter-spacing: var(--ds-tracking-3);
-  }
+
   .modal {
     --modal-pad-top: var(--ds-space-6);
     --modal-pad-inline: var(--ds-space-6);
@@ -1417,22 +1405,7 @@ dialog.modal .offline-summary {
     line-height: var(--ds-leading-body);
   }
   /* Keep the direct battle route available without a large action panel. */
-  .mobile-play-active .guide-active > .tourism-actions {
-    display: flex;
-    gap: var(--ds-space-2);
-    padding: var(--ds-space-1) var(--ds-space-2);
-  }
-  .mobile-play-active .guide-active > .tourism-actions .fine-print {
-    display: none;
-  }
-  .mobile-play-active .guide-active > .tourism-actions button {
-    flex: 1;
-    min-width: 0;
-    min-height: var(--ds-press-small);
-    margin: 0;
-    padding: var(--ds-space-2) var(--ds-space-2);
-    font-size: var(--ds-text-small);
-  }
+
   .mobile-play-active .guide-active .tourism-guide-scene {
     flex: 1 1 0;
     min-height: 0;
@@ -1522,7 +1495,6 @@ dialog.modal[open]::backdrop {
   dialog.modal[open]::backdrop,
   dialog.modal[open] > * { animation: none; }
 }
-
 
 /* No picture is dragged out of the game (main.tsx's dragstart does it in the other browsers; 2026-11-29). */
 img { -webkit-user-drag: none; }
@@ -1837,10 +1809,6 @@ img { -webkit-user-drag: none; }
   .intro .name-form .primary {
     grid-column: 1 / -1;
     margin-top: 0;
-  }
-  /* The difficulty's folded line (2026-11-19) takes the room the closer rows give back. */
-  .intro .name-form .name-defaults {
-    margin-top: -4px;
   }
 }
 

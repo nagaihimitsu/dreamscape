@@ -970,7 +970,6 @@
   .battle-reveal :is(.battle-reveal-zoom, .battle-reveal-region) { animation: none; }
 }
 
-
 /* A question, its explanation and the reasoning on a phone held upright (2026-11-25 user decision, after seeing a question
    on an iPhone: its glass ran empty to the screen's foot over the place, and the person asking stood small in a strip
    above it). The panel is as tall as what it holds, at the foot (a long explanation still scrolls inside it); the stage

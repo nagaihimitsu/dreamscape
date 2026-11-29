@@ -231,7 +231,7 @@ export function readContentTree(root: string, scope: "all" | "manifests" = "all"
     ...(voiceRecords.unreadable.length ? { unreadableVoiceRecords: voiceRecords.unreadable } : {}) };
 }
 
-/** A journey's recorded.json (voice-records.ts: voiceRecordsFolder + RECORDED_FILE, which voice-records.test.ts checks). */
+/** A journey's recorded.json (voice-records.ts: voiceRecordsFolder + RECORDED_FILE). */
 export const recordedVoicesFile = (journeyId: string) => `authoring/journeys/${journeyId}/voice/recorded.json`;
 
 /**

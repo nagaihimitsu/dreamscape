@@ -8,7 +8,7 @@ import { validateJourney } from "../../scripts/journey-validation";
 import { journeySchema } from "./journey-schemas";
 import { battleCatalogSchema } from "./schemas";
 import { tourismCatalogSchema } from "./tourism-schemas";
-import { balance, getCities } from ".";
+import { getCities } from ".";
 // Read-only data comes from the generated mirror; fixture edits use changeCatalogEntry.
 import journeyData from "./generated/content/progression/journey.json";
 import cityData from "./generated/content/cities/milano.json";

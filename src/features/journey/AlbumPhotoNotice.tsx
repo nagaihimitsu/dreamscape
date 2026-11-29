@@ -4,6 +4,7 @@ import type { AlbumPhoto } from "../../domain/album-state";
 import { ALBUM_IMAGE_ALT_JA } from "./album-pages";
 import "./album-photo-notice.css";
 import { NOTICE } from "../../components/motion";
+import { served } from "../../components/served";
 
 /** How long the photo card stays (milliseconds); longer with the journey's first photo. */
 export const ALBUM_PHOTO_NOTICE_MS = NOTICE.long;
@@ -38,7 +39,7 @@ export function AlbumPhotoNotice({ notice }: { notice: AlbumPhotoNoticeState | n
       {notice && !notice.flown && (
         <div key={notice.id} className="album-photo-notice" data-from-large={notice.fromLarge || undefined}
           style={{ "--album-notice-ms": `${duration}ms` } as CSSProperties}>
-          {image && <img className="album-photo-notice-picture" src={`${import.meta.env.BASE_URL}${image.path}`} alt="" decoding="async" />}
+          {image && <img className="album-photo-notice-picture" src={served(image.path)} alt="" decoding="async" />}
           <p className="album-photo-notice-text">
             <span className="album-photo-notice-label">写真に残しました</span>
             <span className="sr-only">：</span>

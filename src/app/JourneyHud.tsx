@@ -52,17 +52,6 @@ const PHOTO_LANDING_MS = MOTION.long;
 const SAVE_MARK_MS = MOTION.slow;
 
 /**
- * The header's popovers open one at a time, all hanging from its bottom edge:
- * ≡メニュー's panel and the held items' detail close each other (a press outside
- * either closes it), and opening one of them also closes the previous free-time
- * screen's open 待機 menu in its bottom band (MapListFreeTime; a `<details>`,
- * which closes only when its own summary is pressed).
- */
-function closeWaitMenu() {
-  for (const details of document.querySelectorAll<HTMLDetailsElement>('[data-testid="travel-actions"] details[open]')) details.open = false;
-}
-
-/**
  * What ≡メニュー's panel opens; 画面の出典 lists the photos free time shows (cards, a backdrop photo), the recap card's
  * place photo (also on the night screen) or a story scene's registered photo (its credits: the scene shows no 出典 of its
  * own, nor does a quiz answer's reveal of the same photo; 2026-11-15), the sources of a quiz answer's explanation and of
@@ -223,7 +212,8 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, scenePlaceJa,
   const placeJa = hudPlaceName(placeDisplayName(game, place), { legJa: tourLegUnderway(game)?.labelJa, backdrop, sceneJa: scenePlaceJa },
     backdrop?.placeId ? mapCities() : []);
   return (
-    <div className="journey-hud" data-testid="journey-bar" data-view={view} ref={measured} onMouseDown={keepFocusOffControls}>
+    // A landmark of its own (2026-11-29, an axe check: the place and the held items lay outside every landmark).
+    <section className="journey-hud" aria-label="旅の状況" data-testid="journey-bar" data-view={view} ref={measured} onMouseDown={keepFocusOffControls}>
       <div className="hud-status">
         {/* A new place shows its plate again in a talk, where it fades after a while (journey-hud.css). Words only, no
             marks before them (2026-11-25 user decision: the header as blended as it can be). */}
@@ -236,16 +226,16 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, scenePlaceJa,
         <p className="hud-wallet">
           {/* A new key per change the player sees plays its cue once (journey-hud.css). */}
           <span key={`budget-${budgetCue?.count ?? 0}`} ref={budgetRef} className="travel-budget" data-cue={budgetCue?.change.direction} data-fly={coins ? "" : undefined}
-            data-length={moneyLength(money)} aria-label={`旅の予算 ${game.travelBudget}${currencyForCity(game.currentCityId).unitJa}`}>{money}</span>
+            data-length={moneyLength(money)} aria-label={`旅行予算 ${game.travelBudget}${currencyForCity(game.currentCityId).unitJa}`}>{money}</span>
         </p>
       </div>
       <div className="hud-actions">
         <HudRecordTools onNote={actions.onNote} noteLabel={actions.noteLabel} noteNew={noteNew} onRecords={actions.onRecords}
           recordsNew={actions.recordsNew} photoMark={printKey} noteGleam={noteGleam} noteClues={noteClues} onSaveLoad={actions.onSaveLoad} saveMark={actions.saveMark} />
-        <HudOutfits options={outfitOptions} worn={game.outfit ?? null} canChange={canChangeOutfit(game)} onOpen={closeWaitMenu}
+        <HudOutfits options={outfitOptions} worn={game.outfit ?? null} canChange={canChangeOutfit(game)}
           onWear={(id) => onWearOutfit?.(id)} gained={outfitsCue?.count} fresh={(outfitsCue?.count ?? 0) > outfitsOpenedAt}
           onSeen={() => setOutfitsOpenedAt(outfitsCue?.count ?? 0)} />
-        <HeldItems items={items} gained={itemsCue?.count} onOpen={closeWaitMenu}
+        <HeldItems items={items} gained={itemsCue?.count}
           spent={spentCue ? { count: spentCue.count, iconPath: spentIcon } : undefined}
           newIds={newItemIds} onSeen={() => onItemsSeen?.(items.map((item) => item.id))} />
         <nav className="hud-tools" aria-label="旅の操作">
@@ -265,7 +255,7 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, scenePlaceJa,
       {itemFlight && <ItemShowFlight key={itemFlight.key} itemId={itemFlight.itemId} toBag={itemFlight.held && keysShown} />}
       {photoFlight && <PhotoShowFlight key={`photo-${photoFlight.key}`} flight={photoFlight} toRecords={view !== "quiet"} />}
       {itemOutFlight && <ItemOutFlight key={`out-${itemOutFlight.key}`} itemId={itemOutFlight.itemId} toBag={itemOutFlight.held && keysShown} />}
-    </div>
+    </section>
   );
 }
 
@@ -332,7 +322,6 @@ function HudRecordTools({ onNote, noteLabel = "ノート", noteNew, noteGleam, n
   const photoLanding = useCuePlaying(photoMark, PHOTO_LANDING_MS);
   const savePlaying = useCuePlaying(saveMark, SAVE_MARK_MS);
   const press = (action: () => void) => (event: ReactMouseEvent<HTMLButtonElement>) => {
-    closeWaitMenu();
     focusQuietly(event.currentTarget);
     action();
   };
@@ -449,7 +438,6 @@ function HudMenu({ onScreenCredits, onSettings, onReturnToFreeTime }: Pick<MenuA
         aria-expanded={open}
         aria-controls="hud-menu-panel"
         onClick={() => {
-          if (!open) closeWaitMenu();
           // No sound as the menu's panel opens or closes (user decision 2026-11-14): it is pressed often.
           setOpen(!open);
         }}

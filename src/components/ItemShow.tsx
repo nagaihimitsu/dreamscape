@@ -5,6 +5,7 @@ import { playCue } from "../audio/sound-effects";
 import { useFiguresTop } from "./figures-top";
 import { isVectorIcon, itemFlight, type Box } from "./item-show";
 import "./item-show.css";
+import { served } from "./served";
 
 // A line's `# item_show: <item ID>` (2026-11-13 user decision): the item's card in the five story screens
 // (ItemShowLayer), and its way into the header's bag as the line goes (ItemShowFlight, drawn by JourneyHud).
@@ -25,7 +26,7 @@ let shownCard: { itemId: string; box: Box } | null = null;
 function CardBody({ card }: { card: ItemCard }) {
   return <>
     <span className="item-show-picture">
-      <img src={`${import.meta.env.BASE_URL}${card.iconPath}`} alt="" decoding="async" data-vector={isVectorIcon(card.iconPath) || undefined} />
+      <img src={served(card.iconPath)} alt="" decoding="async" data-vector={isVectorIcon(card.iconPath) || undefined} />
     </span>
     <span className="item-show-name">{card.name}</span>
   </>;
@@ -33,7 +34,7 @@ function CardBody({ card }: { card: ItemCard }) {
 
 /**
  * The line's item (`itemId`, the frame's `itemShow`) on a card in the middle of the scene, over the portraits and under
- * the window (like a large photo, line-stage.css), with a soft gold gleam, while the line is on screen. item_get rings
+ * the window (like a large photo, line-stage.css), with a soft white gleam, while the line is on screen. item_get rings
  * as it appears (not on a quiet line, nor for a scene a load brought back, nor during 高速送り: playCue); a line after it
  * with the same item keeps the card as it is. An item the catalog does not have shows nothing.
  */

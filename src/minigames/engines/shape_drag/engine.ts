@@ -238,13 +238,6 @@ export type ShapeHand = NonNullable<ShapeDragTuning["hand"]>;
 /** When the hand is on the shape around its `index`-th turn. */
 export const shapeHandSpan = (hand: ShapeHand, index: number): { from: number; to: number } =>
   ({ from: hand.turns[index].at - hand.leadMs, to: hand.turns[index].at + hand.stayMs });
-/** The turn whose hand is on the shape at `ms` (its index), or -1. */
-export function shapeHandAt(hand: ShapeHand, ms: number): number {
-  return hand.turns.findIndex((_, index) => {
-    const span = shapeHandSpan(hand, index);
-    return ms >= span.from && ms <= span.to;
-  });
-}
 /** The windows the hand leaves free: from the start to its first touch, between its visits, from its last to the end. */
 export function shapeHandWindows(hand: ShapeHand): { from: number; to: number }[] {
   const windows: { from: number; to: number }[] = [];

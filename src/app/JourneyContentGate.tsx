@@ -25,7 +25,7 @@ export function JourneyContentGate({ journeyId, onSwitchJourney, selectorFocus, 
     <JourneySelection value={journeyId} onChange={onSwitchJourney} restoreFocus={selectorFocus.restoreFocus}
       onFocusRestored={status === "loading" ? undefined : selectorFocus.onFocusRestored} />
     {status === "loading"
-      ? <p role="status">旅の準備をしています。</p>
+      ? <p role="status">読み込み中…</p>
       : <>
         <p role="alert">旅行編のデータを読み込めませんでした。通信を確かめて、ページを読み込み直してください。</p>
         <button type="button" className="secondary" onClick={() => window.location.reload()}>ページを読み込み直す</button>

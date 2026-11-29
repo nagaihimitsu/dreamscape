@@ -151,7 +151,7 @@ describe("journey lock", () => {
     const notice = journeyLockNotice("unsupported");
     expect(notice).toEqual({ role: "alert", retry: false,
       message: "このブラウザでは別タブとの保存競合を防げないため、この旅行編を開けません。対応ブラウザをご利用ください。" });
-    expect(journeyLockNotice("loading")).toEqual({ role: "status", message: "保存データを確認しています。", retry: false });
+    expect(journeyLockNotice("loading")).toEqual({ role: "status", message: "読み込み中…", retry: false });
   });
 
   it("keeps the journey closed when a request throws instead of returning a promise, on the first request or a retry", async () => {
@@ -183,12 +183,10 @@ describe("journey lock", () => {
     expect(view.statuses).toEqual(["unsupported"]);
   });
 
-  it("asks only for views that edit the slot: not Debug, not a read-only preparation page", () => {
-    const initialState = {} as NonNullable<Parameters<typeof needsJourneyLock>[0]>["initialState"];
-    expect(needsJourneyLock({ status: "available", initialState: undefined }, false)).toBe(true);
-    expect(needsJourneyLock({ status: "preparing", initialState }, false)).toBe(true);
-    expect(needsJourneyLock({ status: "preparing", initialState: undefined }, false)).toBe(false);
-    expect(needsJourneyLock({ status: "available", initialState: undefined }, true)).toBe(false);
+  it("asks only for views that edit the slot: not Debug, not a preparing journey's page", () => {
+    expect(needsJourneyLock({ status: "available" }, false)).toBe(true);
+    expect(needsJourneyLock({ status: "preparing" }, false)).toBe(false);
+    expect(needsJourneyLock({ status: "available" }, true)).toBe(false);
     // An unknown journey still edits a slot.
     expect(needsJourneyLock(undefined, false)).toBe(true);
   });

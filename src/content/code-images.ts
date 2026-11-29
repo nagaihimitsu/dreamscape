@@ -3,7 +3,7 @@ import { REACTION_MARKS, type ReactionMark } from "./dialogue-reactions";
 // Served files (URL paths below the game's base) that the game's code names
 // itself. Every other image path comes from content data, which content:build
 // checks. The dev server answers a missing file with its HTML page, so the
-// browser would not show the loss: code-images.test.ts checks these files and
+// browser would not show the loss: content:build checks these files and
 // that no other code names a served path.
 
 /** The icon of a held item whose catalog entry has no `iconPath`. */

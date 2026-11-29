@@ -1,4 +1,5 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { createPortal } from "react-dom";
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
   albumImages,
   balance,
@@ -106,7 +107,7 @@ import { TitleScreen } from "./TitleScreen";
 import { screenOnShow, storySceneChanged, storySceneOnScreen } from "./story-scene-change";
 import { focusSceneHeading } from "../components/scene-focus";
 import { holdTaps } from "../components/tap-hold";
-import { useDebugMode, useDebugShot, useDebugVoiceRate } from "./debug-mode";
+import { DEBUG_PANEL_SLOT, useDebugMode, useDebugShot, useDebugVoiceRate } from "./debug-mode";
 import { DebugModeSetting } from "./DebugModeSetting";
 import { canReturnToFreeTime, freeTimeReturnState, nextFreeTimeReturn, type FreeTimeReturn } from "./free-time-return";
 import { endIntroMovie, introChange, recordIntro, startIntroTiming, type IntroTiming } from "./intro-timing";
@@ -131,6 +132,7 @@ import { JourneyStage } from "./JourneyStage";
 import { RomanceEnding } from "./RomanceEnding";
 import { sceneClueBook } from "./scene-clue-book";
 import { SaveLoadDialogs } from "./SaveLoadDialogs";
+import { served } from "../components/served";
 
 /** 最初の3分の計測's note (Debug mode only): its own chunk, loaded when ゲームの設定 shows it (scripts/dist-guard.ts). */
 const IntroTimingNote = lazy(() => import("./IntroTimingNote"));
@@ -595,7 +597,7 @@ export function GameApp({
       <main id="main" ref={main} tabIndex={-1} {...{ [PAGE_MARGIN_ATTRIBUTE]: "" }}>
         {debugMarks && <RelationshipChangeNote change={game && shownChange && shownChange.scene === changeScreenKey(game) ? shownChange.change : null}
           conditions={storyScene && game ? sceneConditionTruths(game) : []} />}
-        {debugPanel && game && debugMarks && debugPanel(game)}
+        {debugPanel && game && debugMarks && <DebugPanelSheet>{debugPanel(game)}</DebugPanelSheet>}
         {learning.error && (
           <div className="notice" role="status">
             {learning.error}
@@ -667,7 +669,7 @@ export function GameApp({
             onAdvance={() =>
               commit((state) => advanceCityEpilogue(state, game.revision))
             }
-            choices={shownSceneChoices(game.activeEpilogue.frame.choices, (index) => epilogueChoiceDisplay(game, index))}
+            choices={shownSceneChoices(game.activeEpilogue.frame.choices, (index) => epilogueChoiceDisplay(game, index), learning.data.alwaysTranslate)}
             onChoose={(index) => commit((state) => chooseCityEpilogue(state, index, game.revision, nextRomanceRoll))}
           />
         ) : game.activeTourism ? (
@@ -685,7 +687,7 @@ export function GameApp({
             onReplayGuide={() =>
               commit((state) => replayTourismGuide(state, game.revision))
             }
-            guideChoices={shownSceneChoices(game.activeTourism.frame?.choices ?? [], (index) => guideChoiceDisplay(game, index))}
+            guideChoices={shownSceneChoices(game.activeTourism.frame?.choices ?? [], (index) => guideChoiceDisplay(game, index), learning.data.alwaysTranslate)}
             onChooseGuide={(index) => commit((state) => chooseTourismGuide(state, index, game.revision, nextRomanceRoll))}
             onDiscover={(id) =>
               game.discoveredClueIds.includes(id) ||
@@ -718,7 +720,7 @@ export function GameApp({
               commit((state) => advanceBattle(state, game.revision))
             }
             choices={shownSceneChoices(game.activeBattle.phase === "dialogue" ? game.activeBattle.frame?.choices.filter((choice) => !choice.call) ?? [] : [],
-              (index) => battleChoiceDisplay(game, index))}
+              (index) => battleChoiceDisplay(game, index), learning.data.alwaysTranslate)}
             onChoose={(index) => commit((state) => chooseBattle(state, index, game.revision, nextRomanceRoll))}
             onAnswer={(id) =>
               commit((state) => answerBattle(state, id, game.revision))
@@ -880,7 +882,7 @@ export function GameApp({
         onClose={() => setSettings(false)} />}
       {/* From the title, or over 「画面の出典」 (closing goes back to it, where it was). */}
       {creditsOpen && <LazyDialog onClose={() => setCreditsOpen(false)}><CreditsDialog onClose={() => setCreditsOpen(false)} /></LazyDialog>}
-      {opening && <OpeningMovie key={opening.videoPath} src={`${import.meta.env.BASE_URL}${opening.videoPath}`}
+      {opening && <OpeningMovie key={opening.videoPath} src={served(opening.videoPath)}
         muted={!displaySettings.value.bgm} onEnd={() => {
           if (introTiming.current) introTiming.current = endIntroMovie(introTiming.current, performance.now());
           setOpening(null);
@@ -895,4 +897,10 @@ export function GameApp({
     </PhotoShowContext.Provider>
     </WornCostumeContext.Provider>
   );
+}
+
+/** A Debug session's panels in the sheet under its bar (DEBUG_PANEL_SLOT), over the scene; where there is no sheet, in place. */
+function DebugPanelSheet({ children }: { children: ReactNode }) {
+  const slot = document.getElementById(DEBUG_PANEL_SLOT);
+  return slot ? createPortal(children, slot) : <>{children}</>;
 }

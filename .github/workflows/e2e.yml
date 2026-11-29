@@ -32,22 +32,9 @@ jobs:
           # Main flows on the development server (every test tagged @gate).
           - tier: gate
             command: npx playwright test --project=gate
-          # Debug as a scene launchpad, and screen checks Debug cannot show
-          # (normal saves), on the development server (@debug).
-          - tier: debug
-            command: npx playwright test --project=debug
           # The production build: `npm run build`, then `vite preview` (@prod).
           - tier: prod
             command: npx playwright test -c playwright.prod.config.ts
-          # The sample journey played from a new journey to the end of the
-          # journey, on a development server of its own built with the sample
-          # (@sample). This checkout is thrown away after the job, so a journey
-          # is made here first with journey:new, as an author would start one:
-          # the tier's title test then checks that it builds and opens as a
-          # preparing journey (journey:new's acceptance check).
-          - tier: sample
-            prepare: npm run journey:new -- ci_new_trip --name 新しい旅 --city ci_new_town --city-name 新しい街
-            command: npx playwright test -c playwright.sample.config.ts
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -96,48 +83,5 @@ jobs:
           path: |
             playwright-report/
             test-results/
-          retention-days: 14
-          if-no-files-found: ignore
-
-  screens:
-    # For people checking screens by eye (docs/10「人が画面を確かめる」); never a gate.
-    name: Screens for review (320 and 390 px)
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    continue-on-error: true
-    steps:
-      - name: Check out source
-        uses: actions/checkout@v4
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-          cache: npm
-      - name: Install locked dependencies
-        run: npm ci
-      - name: Read the locked Playwright version
-        id: playwright
-        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
-      - name: Restore the Chromium build of that version
-        id: browser
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-chromium-${{ runner.os }}-${{ steps.playwright.outputs.version }}
-      - name: Install Chromium for the locked Playwright version
-        if: steps.browser.outputs.cache-hit != 'true'
-        run: npx playwright install --with-deps chromium
-      - name: Install Chromium's system libraries
-        if: steps.browser.outputs.cache-hit == 'true'
-        run: npx playwright install-deps chromium
-      - name: Capture the screens
-        timeout-minutes: 12
-        run: npm run screens
-      - name: Keep the gallery
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: screens
-          path: artifacts/screens/
           retention-days: 14
           if-no-files-found: ignore

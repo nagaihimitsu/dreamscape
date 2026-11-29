@@ -3,6 +3,7 @@ import { getAlbumImage, storyState } from "../content";
 import type { LetterLine, PhoneLine, Speaker, StoryFrame } from "../story/frame-reader";
 import { LETTER_LABELS, phoneBubbles, type PhoneBubble, type PhoneNames } from "./line-staging";
 import "./line-stage.css";
+import { served } from "./served";
 
 // The scene tags of the line on screen (2026-11-11 user decision), as the five dialogue screens show them. Presentation
 // only: the line is still its DialogueText (tap, keyboard, 高速送り, auto-advance, the log and 隠す work as on any line).
@@ -16,7 +17,7 @@ export function RecallLayer({ imageId }: { imageId?: string }) {
   const image = imageId ? getAlbumImage(imageId) : undefined;
   if (!image) return null;
   return <div className="recall-layer" key={imageId} aria-hidden="true">
-    <img src={`${import.meta.env.BASE_URL}${image.path}`} alt="" decoding="async" />
+    <img src={served(image.path)} alt="" decoding="async" />
   </div>;
 }
 
