@@ -31,7 +31,7 @@ const NewTag = () => <span className="held-item-new"><span aria-hidden="true">NE
  * which does nothing else (DismissLayer), or by the focus leaving the group (Tab
  * past the detail, Shift+Tab before the button), as ≡メニュー's panel does: the
  * detail pauses the scene while it is open, so it never stays open behind the
- * focus. `onOpen` runs as it opens (the header closes its other popovers). Items
+ * focus. Items
  * are read-only here: using them remains part of their events. `gained`: how many
  * times the header has shown a new item; each new count pops the button's picture
  * once (journey-hud.css; the button itself stays where it is), then キラリ crosses
@@ -43,9 +43,9 @@ const NewTag = () => <span className="held-item-new"><span aria-hidden="true">NE
  * said in its name (「新しい品物あり」), and 「NEW」 beside them in the detail for
  * that opening; `onSeen` runs as the detail opens with some (2026-11-13 user decision).
  */
-export function HeldItems({ items, gained, spent, newIds = [], onOpen, onSeen }: {
+export function HeldItems({ items, gained, spent, newIds = [], onSeen }: {
   items: HeldItem[]; gained?: number; spent?: { count: number; iconPath?: string }; newIds?: readonly string[];
-  onOpen?: () => void; onSeen?: () => void;
+  onSeen?: () => void;
 }) {
   const [open, setOpen] = useState(false);
   // The items new as the detail opened: their 「NEW」 stays while it is open (the next opening has none).
@@ -125,7 +125,6 @@ export function HeldItems({ items, gained, spent, newIds = [], onOpen, onSeen }:
         aria-controls={shown ? `${id}-detail` : undefined}
         onClick={() => {
           if (!shown) {
-            onOpen?.();
             setOpenedNew(newIds);
             if (fresh) onSeen?.();
           }

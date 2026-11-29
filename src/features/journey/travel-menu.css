@@ -1,6 +1,6 @@
 .travel-menu { margin: var(--ds-space-1) 0 0; }
 .travel-menu h2 { margin: var(--ds-space-4) 0 var(--ds-space-2); font-size: var(--ds-text-large); }
-.travel-reserve { margin: 0; color: var(--ds-ink-muted); font-size: var(--ds-text-small); }
+
 .travel-rentals { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-1) var(--ds-space-3); margin: var(--ds-space-1) 0; }
 .travel-rented { margin: 0; color: var(--ds-ink-muted); font-size: var(--ds-text-small); }
 .travel-rent-open { width: auto; min-height: var(--ds-press-small); margin: 0; padding: var(--ds-space-2) var(--ds-space-3); font-size: var(--ds-text-note); }
@@ -86,16 +86,12 @@
   text-shadow: none;
   box-shadow: 0 0 0 var(--ds-edge) var(--ds-light);
 }
-.travel-list { display: grid; }
-.travel-choice-header { display: flex; justify-content: space-between; align-items: center; gap: var(--ds-space-2); }
-.travel-choice-header h3 { margin: 0; font-size: var(--ds-text-large); }
-.travel-choice-header button { min-height: var(--ds-press-small); }
+
 dialog.modal.travel-choice-modal { --modal-pad-top: var(--ds-space-4); --modal-pad-inline: var(--ds-space-4); width: min(var(--ds-card), calc(100% - var(--ds-space-6))); max-height: calc(100dvh - var(--ds-space-6)); }
 .travel-choice-modal .modal-title-bar { margin-bottom: var(--ds-space-2); }
-.travel-choice-modal .travel-choice-header button { flex: 0 0 auto; width: auto; min-height: var(--ds-press-small); padding: var(--ds-space-2) var(--ds-space-3); white-space: nowrap; }
+
 .travel-choice-modal p { margin: var(--ds-space-2) 0; font-size: var(--ds-text-note); line-height: var(--ds-leading-body); }
 .travel-choice-routes { display: grid; gap: var(--ds-space-1); }
-
 
 /* Free time's cards over the city's picture (UI redesign §3.4, §2.4): every
    block has its own opaque light ground; the map block, its notes and the list
@@ -103,16 +99,7 @@ dialog.modal.travel-choice-modal { --modal-pad-top: var(--ds-space-4); --modal-p
    sticky map block stays over. */
 .free-time-hub .travel-menu { display: flex; flex-direction: column; gap: var(--ds-space-2); margin: 0; }
 /* F4: a display-only note, so a pill. */
-.free-time-hub .travel-reserve {
-  align-self: flex-start;
-  padding: var(--ds-space-1) var(--ds-space-3);
-  border-radius: var(--ds-radius-pill);
-  background: var(--ds-surface);
-  color: var(--ds-ink-muted);
-  box-shadow: var(--ds-shadow-small);
-  font-size: var(--ds-text-small);
-  line-height: var(--ds-leading-body);
-}
+
 .free-time-hub .travel-rentals {
   margin: 0;
   padding: 0 var(--ds-space-3);
@@ -130,26 +117,9 @@ dialog.modal.travel-choice-modal { --modal-pad-top: var(--ds-space-4); --modal-p
 }
 
 /* The list card (§3.6): 「近くの行き先」, the rows and 「ほかの行き先を見る」. */
-.travel-list-card {
-  padding: 0 var(--ds-space-2) var(--ds-space-1);
-  border: var(--ds-edge-thin) solid var(--ds-line);
-  border-radius: var(--ds-radius-pane);
-  background: var(--ds-surface);
-  color: var(--ds-ink);
-  box-shadow: var(--ds-shadow);
-  touch-action: manipulation;
-}
-.travel-list-card h2 {
-  margin: 0;
-  padding: var(--ds-space-1) var(--ds-space-1) var(--ds-space-1);
-  font-family: var(--ds-font-sans);
-  font-size: var(--ds-text-large);
-  font-weight: var(--ds-weight-bold);
-  line-height: var(--ds-leading-tight);
-}
-.travel-list-card > p { margin: var(--ds-space-1); font-size: var(--ds-text-note); line-height: var(--ds-leading-body); }
+
 .travel-destination { border-bottom: var(--ds-edge-thin) solid var(--ds-line); }
-.travel-list > .travel-destination:last-child { border-bottom: 0; }
+
 /* One button for the whole row: photo, category words, name, route line, reason. */
 .travel-destination-button {
   display: flex;
@@ -168,69 +138,10 @@ dialog.modal.travel-choice-modal { --modal-pad-top: var(--ds-space-4); --modal-p
   cursor: pointer;
 }
 .travel-destination-button:focus-visible { outline: var(--ds-edge-thick) solid var(--ds-focus); outline-offset: 0; box-shadow: inset 0 0 0 var(--ds-edge-thick) var(--ds-dark); }
-.travel-thumb {
-  flex: none;
-  width: var(--ds-size-5);
-  height: var(--ds-press-small);
-  margin-top: var(--ds-space-1);
-  border-radius: var(--ds-radius-control);
-  object-fit: cover;
-  background: var(--ds-surface-chosen);
-}
-.travel-thumb.is-plain {
-  display: grid;
-  place-items: center;
-  color: color-mix(in srgb, var(--ds-light) 88%, transparent);
-  font-size: var(--ds-text-large);
-}
-.travel-destination-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
-.travel-destination-head { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-2); min-height: 17px; }
-.travel-category { color: var(--ds-here); font-size: var(--ds-text-small); font-weight: var(--ds-weight-medium); line-height: var(--ds-leading-body); white-space: nowrap; }
+
 /* 「おすすめ」: display only, a pill without an edge (§2.3). */
-.travel-recommended {
-  flex: none;
-  padding: 0 var(--ds-space-2);
-  border-radius: var(--ds-radius-pill);
-  background: var(--ds-dark-2);
-  color: var(--ds-on-dark);
-  font-size: var(--ds-text-small);
-  font-weight: var(--ds-weight-bold);
-  line-height: var(--ds-leading-body);
-}
-.travel-destination-title {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ds-space-1);
-  font-family: var(--ds-font-sans);
-  font-size: var(--ds-text-large);
-  font-weight: var(--ds-weight-bold);
-  line-height: var(--ds-leading-tight);
-}
-.travel-destination-title > span { min-width: 0; overflow-wrap: anywhere; }
-.travel-destination-title .icon { flex: none; width: var(--ds-icon-small); height: var(--ds-icon-small); color: var(--ds-ink-muted); }
-.travel-destination-meta { min-width: 0; overflow-wrap: anywhere; color: var(--ds-ink-muted); font-size: var(--ds-text-note); line-height: var(--ds-leading-body); }
-.travel-destination-reason { color: var(--ds-ink-muted); font-size: var(--ds-text-small); line-height: var(--ds-leading-body); }
-.travel-destination.is-unavailable .travel-thumb { opacity: var(--ds-opacity-soft); }
-.travel-destination.is-unavailable .travel-destination-title { color: var(--ds-ink-muted); }
+
 /* F17: a ribbon summary (pressable: a chevron). */
-.travel-other { margin: var(--ds-space-1) 0 var(--ds-space-1); }
-.travel-other > summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: var(--ds-press-small);
-  padding: var(--ds-space-1) var(--ds-space-3);
-  border-radius: var(--ds-radius-control);
-  background: var(--ds-surface-chosen);
-  font-size: var(--ds-text-body);
-  font-weight: var(--ds-weight-bold);
-  list-style: none;
-  cursor: pointer;
-}
-.travel-other > summary::-webkit-details-marker { display: none; }
-.travel-other > summary .icon { width: var(--ds-icon-small); height: var(--ds-icon-small); }
-.travel-other[open] > summary .icon { transform: rotate(180deg); }
 
 /* The bottom band (§3.4 item 7): opaque, fixed to the screen's bottom, under the
    header (z 20) and ≡メニュー's dismiss layer (z 19), over the stuck map (z 3). */
@@ -247,7 +158,7 @@ dialog.modal.travel-choice-modal { --modal-pad-top: var(--ds-space-4); --modal-p
   box-shadow: var(--ds-shadow-up);
   touch-action: manipulation;
 }
-.travel-band-row { display: flex; gap: var(--ds-space-2); max-width: var(--ds-width); margin: 0 auto; }
+
 .travel-band .travel-wait summary,
 .travel-band .travel-sleep-toggle {
   display: inline-flex;
@@ -269,45 +180,24 @@ dialog.modal.travel-choice-modal { --modal-pad-top: var(--ds-space-4); --modal-p
 .travel-band .icon { width: var(--ds-icon); height: var(--ds-icon); color: var(--ds-ink); }
 .travel-band .travel-wait summary { list-style: none; }
 .travel-band .travel-wait summary::-webkit-details-marker { display: none; }
-.travel-band .travel-wait summary .travel-band-word::after { content: "▾"; margin-left: var(--ds-space-1); }
-.travel-band .travel-wait[open] summary .travel-band-word::after { content: "▴"; }
+
 .travel-band .travel-wait[open] summary { background: var(--ds-surface-chosen); }
 /* The open 待機 menu rises above the band (the band is its containing block). */
-.travel-band .travel-wait-actions {
-  position: absolute;
-  bottom: calc(100% + var(--ds-space-1));
-  left: var(--ds-space-4);
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--ds-space-2);
-  width: max-content;
-  max-width: calc(100% - var(--ds-space-8));
-  padding: var(--ds-space-2);
-  border: var(--ds-edge-thin) solid var(--ds-line);
-  border-radius: var(--ds-radius-pane);
-  background: var(--ds-surface);
-  box-shadow: var(--ds-shadow);
-}
+
 /* It rises out of the band as ≡メニュー's panel comes down out of the header (journey-hud.css), its waits after it. */
-.travel-band .travel-wait-actions { animation: travel-band-rise var(--motion-short) var(--ease-out); }
-.travel-band .travel-wait-actions > * { animation: ds-rise-in var(--motion-short) var(--ease-out) backwards; }
-.travel-band .travel-wait-actions > :nth-child(2) { animation-delay: calc(var(--motion-stagger) * 0.5); }
-.travel-band .travel-wait-actions > :nth-child(n + 3) { animation-delay: var(--motion-stagger); }
+
 @keyframes travel-band-rise {
   /* The sides and top open wide at the end so the pane's shadow is not cut off. */
   from { opacity: 0; transform: translateY(14px); clip-path: inset(100% -40px 0 -40px); }
   35% { opacity: 1; }
   to { opacity: 1; transform: none; clip-path: inset(-40px); }
 }
-.reduce-motion .travel-band .travel-wait-actions,
-.reduce-motion .travel-band .travel-wait-actions > *,
 .reduce-motion .travel-band .travel-band-sleep { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   .travel-band .travel-wait-actions,
   .travel-band .travel-wait-actions > *,
   .travel-band .travel-band-sleep { animation: none; }
 }
-.travel-band .travel-wait-actions button { width: auto; min-height: var(--ds-press-small); margin: 0; padding: var(--ds-space-2) var(--ds-space-3); font-size: var(--ds-text-note); }
 
 /* The selected marker (U21): the same glyph in yellow on a dark 40-px disc with a white
    ring, slightly enlarged, the current place's green ring outside the disc, the name above it
@@ -351,46 +241,12 @@ dialog.modal.travel-choice-modal { --modal-pad-top: var(--ds-space-4); --modal-p
    its choices) inside it. No mark before its name (2026-11-13 user decision, like the cards: no ◆ badge).
    Drawn inside the row (no border or margin), so selecting a row never moves what is under the finger. */
 .travel-destination.is-selected { border-radius: var(--ds-radius-control); background: var(--ds-surface-chosen); box-shadow: inset 0 0 0 var(--ds-edge) var(--ds-ink), var(--ds-shadow); }
-.travel-destination-title { justify-content: flex-start; }
-.travel-destination-title > .icon { margin-left: auto; }
-.travel-hint-strip {
-  display: block;
-  margin-top: var(--ds-space-2);
-  padding: var(--ds-space-2) var(--ds-space-2);
-  border-radius: var(--ds-radius-control);
-  background: var(--ds-dark-2);
-  color: var(--ds-on-dark);
-  font-size: var(--ds-text-note);
-  font-weight: var(--ds-weight-bold);
-  line-height: var(--ds-leading-body);
-}
-.travel-hint-muted { margin-top: var(--ds-space-1); color: var(--ds-ink-muted); font-size: var(--ds-text-note); line-height: var(--ds-leading-body); }
 
 /* Inline choices (§3.6): the header with ×, then the events or the modes. */
-.travel-choices,
 .travel-band-sleep { touch-action: manipulation; }
-.travel-choices { display: grid; gap: var(--ds-space-2); padding: 0 var(--ds-space-2) var(--ds-space-2); }
-.travel-choices-head { display: flex; align-items: flex-start; gap: var(--ds-space-2); }
-.travel-choices-head p { flex: 1; margin: var(--ds-space-1) 0 0; color: var(--ds-ink); font-size: var(--ds-text-note); line-height: var(--ds-leading-body); }
-.travel-choices-close {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: var(--ds-press-small);
-  height: var(--ds-press-small);
-  margin: 0;
-  padding: 0;
-  border: var(--ds-edge) solid transparent;
-  box-shadow: var(--ds-press-shadow);
-  border-radius: var(--ds-radius-pane);
-  background: var(--ds-surface);
-  color: var(--ds-ink);
-  cursor: pointer;
-}
-.travel-choices-close .icon { width: var(--ds-icon); height: var(--ds-icon); }
+
 .travel-routes { display: grid; gap: var(--ds-space-2); }
-.travel-route,
-.travel-event-button {
+.travel-route {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -414,21 +270,9 @@ dialog.modal.travel-choice-modal { --modal-pad-top: var(--ds-space-4); --modal-p
 }
 .travel-route > span { min-width: 0; overflow-wrap: anywhere; }
 .travel-route-cost { margin-left: auto; color: var(--ds-ink-muted); font-size: var(--ds-text-note); font-weight: var(--ds-weight-medium); }
-.travel-route:disabled,
-.travel-event-button:disabled { opacity: 1; border-color: transparent; background: var(--ds-disabled-bg); color: var(--ds-disabled-ink); box-shadow: none; text-shadow: none; }
+.travel-route:disabled { opacity: 1; border-color: transparent; background: var(--ds-disabled-bg); color: var(--ds-disabled-ink); box-shadow: none; text-shadow: none; }
 .travel-route:disabled .travel-route-cost { color: var(--ds-disabled-ink); }
-.travel-route:focus-visible,
-.travel-event-button:focus-visible,
-.travel-choices-close:focus-visible { outline: var(--ds-edge-thick) solid var(--ds-focus); outline-offset: var(--ds-focus-offset); box-shadow: var(--ds-focus-halo); }
-.travel-event { display: grid; gap: var(--ds-space-1); }
-.travel-event-title { flex: 1 1 100%; min-width: 0; overflow-wrap: anywhere; }
-.travel-event-button small { color: var(--ds-ink-muted); font-size: var(--ds-text-small); font-weight: var(--ds-weight-medium); }
-.travel-event-go { display: inline-flex; align-items: center; gap: var(--ds-space-1); margin-left: auto; font-size: var(--ds-text-note); }
-.travel-event-go .icon { width: var(--ds-icon-small); height: var(--ds-icon-small); }
-.travel-event > p { margin: 0 var(--ds-space-1); font-size: var(--ds-text-note); line-height: var(--ds-leading-body); }
-.travel-event > .travel-routes { margin-left: var(--ds-space-3); }
-.travel-choices .fine-print,
-.travel-sleep-choices .fine-print { margin: var(--ds-space-1) var(--ds-space-1) 0; color: var(--ds-ink-muted); font-size: var(--ds-text-small); }
+.travel-route:focus-visible { outline: var(--ds-edge-thick) solid var(--ds-focus); outline-offset: var(--ds-focus-offset); box-shadow: var(--ds-focus-halo); }
 
 /* 休む's ways home (§3.4 item 7): the band grows upward (the panel sits on its top edge,
    so the band's measured height stays the row's); its height ends at the map block. */
@@ -446,9 +290,9 @@ dialog.modal.travel-choice-modal { --modal-pad-top: var(--ds-space-4); --modal-p
   /* It rises out of the band as 待機's menu does (above). */
   animation: travel-band-rise var(--motion-short) var(--ease-out);
 }
-.travel-band-sleep .travel-sleep-choices { display: grid; gap: var(--ds-space-2); max-width: var(--ds-width); margin: 0 auto; padding-bottom: var(--ds-space-1); }
+
 .travel-band .travel-sleep-toggle.is-selected { border-width: var(--ds-edge); background: var(--ds-surface-chosen); }
-.travel-map-selection .travel-sleep-choices { display: grid; gap: var(--ds-space-2); }
+
 /* Cannot be pressed now: the disabled press (styles.css; 2026-11-27 user request: one UI). */
 .travel-band .travel-sleep-toggle:disabled { opacity: 1; border-color: transparent; background: var(--ds-disabled-bg); color: var(--ds-disabled-ink); box-shadow: none; text-shadow: none; }
-.travel-choices-close:disabled { opacity: 1; border-color: transparent; background: var(--ds-disabled-bg); color: var(--ds-disabled-ink); box-shadow: none; text-shadow: none; }
+

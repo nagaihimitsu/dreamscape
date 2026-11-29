@@ -39,17 +39,7 @@
   font-size: var(--ds-text-body);
   line-height: var(--ds-leading-reading);
 }
-.guide-reward-note {
-  font-size: var(--ds-text-small);
-  color: var(--ds-here);
-  margin-top: var(--ds-space-3);
-}
-.replay-guide {
-  margin: var(--ds-space-4) var(--ds-space-6) 0;
-}
-.replay-guide .text-button {
-  padding: var(--ds-space-2) 0;
-}
+
 @media (max-width: 480px) {
   .journey-stage {
     padding: var(--ds-space-2) var(--ds-space-6);

@@ -66,26 +66,7 @@
 
 /* The screen's heading, drawn as the map notebook's banner: a ribbon with no
    edge and no chevron (display-only, §2.3). */
-.free-time-banner {
-  display: flex;
-  align-items: center;
-  gap: var(--ds-space-2);
-  min-height: var(--ds-press-small);
-  margin: 0;
-  padding: var(--ds-space-1) var(--ds-space-3);
-  border-radius: var(--ds-radius-control);
-  background: var(--ds-surface-chosen);
-  color: var(--ds-ink);
-  box-shadow: var(--ds-shadow-small);
-  font-family: var(--ds-font-sans);
-  font-size: var(--ds-text-large);
-  font-weight: var(--ds-weight-bold);
-  line-height: var(--ds-leading-tight);
-  letter-spacing: var(--ds-tracking-1);
-}
-.free-time-banner span { min-width: 0; overflow-wrap: anywhere; }
-.free-time-banner .icon { flex: none; width: var(--ds-icon); height: var(--ds-icon); color: var(--ds-ink-muted); }
-.free-time-banner .free-time-banner-plane { margin-left: auto; color: var(--ds-hairline); }
+
 @media (max-width: 360px) {
   .free-time-banner .free-time-banner-plane { display: none; }
 }
