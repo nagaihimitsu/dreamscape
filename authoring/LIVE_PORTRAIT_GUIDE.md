@@ -23,7 +23,7 @@
   | ファイル | 中身 |
   |---|---|
   | `avatar.json`・`rig.json` | 名前と、骨組み（頭・目・口・髪の毛束・身体の位置）。頭が同じ衣装は基本の衣装と同じ |
-  | `built/base.png`・`hairmask.png`・`layers.json`・`eye*.png` | その衣装の元の絵（`neutral`）を動かすための層 |
+  | `built/layers.json`・`hairmask.png`、`built/base.webp`・`eye*.webp` | その衣装の元の絵（`neutral`）を動かすための層 |
 
 - 共通の顔のフォルダの中身：
 
@@ -37,6 +37,12 @@
   | `eyes_closed_<0/1>__<表情ID>.png` | 表情ごとのまばたきの閉じ目（頬の赤みを残す） |
   | `eyes_closed_*`・`eyes_half_*`・`mouth_a`・`mouth_u`・`mouth_o` | 作者が描いたまばたきと口（[`blink-mouth-sheet.png`](characters/heroine/default_01/mesh_avatar/blink-mouth-sheet.png)） |
 
+- **描く絵は軽い WebP で配信します**（2026-11-29。静止画と同じ品質85・透明度はそのまま）。上の表の `.png` の絵（`base`・目の層・顔の差分）の劣化のない元の絵は、配信しない `authoring/` の同じ場所（`public/assets/X.webp` に対して `authoring/X.png`。例 `authoring/characters/heroine/face/standing_01/face_shy.png`）に置き、`npm run images:optimize -- --write` が配信用の WebP を作ります。`public/` に残すのは JSON と `hairmask.png`（描かずに読むだけ）です。動く立ち絵の部品は `.png` の名前で絵を求めるので、ゲームが WebP の場所を教えます（`src/components/live-portrait-assets.ts`）。`sprites.json` に載っていない絵は、読み込まれません。
+
+- **絵の細かさ**（2026-11-29。会話で寄ると、3倍の iPhone ではヒロインの絵全体が縦約2,900画素に映り、縦1,536画素の絵では引き伸ばされてぼけていた）：骨組み（`rig.json`）・層と差分の位置（`layers.json`・`sprites.json`）・このフォルダのスクリプトは、**骨組みの画素（1024×1536）**のまま。描く絵（静止画の元の絵、`base`・目の層・顔の差分の元の絵）は、**その2倍（2048×3072）**で持ち、その軽い版を配信します（`characters.json` の `canvas` も 2048×3072）。
+  - 2倍の絵は、骨組みの画素で作った絵から、アニメ絵向けのAI超解像（waifu2x）で作ります：[`upscale-2x.py`](characters/heroine/default_01/mesh_avatar/upscale-2x.py)。まだ骨組みの画素の絵だけを2倍にするので、何度実行しても構いません（`--originals <静止画のフォルダ>`、`--avatar <動く立ち絵の配信のフォルダ>`・`--face <共通の顔の配信のフォルダ>`。後の2つは配信のフォルダの JSON を読み、`authoring/` の元の絵を2倍にする）。2倍にしたら `npm run images:optimize -- --write` で WebP を作り直します。初めの1回はモデルを取ってきます。`hairmask.png` は描かないので、骨組みの画素のままです。普通の拡大では細かさが増えないので、使いません。
+  - このフォルダのスクリプトは、絵を [`rig_pixels.py`](characters/heroine/default_01/mesh_avatar/rig_pixels.py) の `at_rig` で骨組みの画素に戻して読みます。Mesh Avatar Studio に渡す絵は、`uv run --with pillow python <mesh_avatar>/rig_pixels.py <絵.png> <写し.png>` で作った骨組みの画素の写しにします。
+  - 動かす部品（[6.](#6-動かす部品を作り直すとき)、`0.8.0-dreamscape.4`）は、網・マスク・目の形を骨組みの画素で作り、絵は2倍の絵から描きます。キャンバスは、画面の画素がそれだけ細かければ（2倍まで）細かく描きます。立ち絵の置き方の拡大（`placement.scale`）の分も、キャンバスを大きく作ってから縮めて、画面の画素とそろえます（`character-portrait.css`）。
 - `# emotion:` の表情IDが、そのまま `face_<表情ID>` を選びます。**顔のない表情は、元の顔（`neutral`）のまま動きます**（表情の静止画には切り替わりません）。
 - 表情の静止画（`expressions` の WebP）は、動かせないとき（「演出を短縮する」・端末の動きを減らす設定・WebGL がない・読み込めない）と、読み込みが終わるまでに出ます。顔の丸枠とミニゲームの全身の絵も静止画です。
 - 作業用のスクリプトと素材は [`characters/heroine/default_01/mesh_avatar/`](characters/heroine/default_01/mesh_avatar/) にあります。
@@ -54,8 +60,8 @@
    uv run --with pillow --with numpy --with opencv-python-headless python <mesh_avatar>/cut-closed-eyes.py <表情の絵>
    ```
 
-4. できた `built/sprites/` の新しいファイル（`face_<表情ID>.png`、`eyes_closed_0__<表情ID>.png`・`eyes_closed_1__<表情ID>.png`、口が開いた表情は `mouthopen_<表情ID>.png`、口を閉じた表情は `mouthrest_<表情ID>.png` と `mouth_a__<表情ID>.png`・`mouth_u__…`・`mouth_o__…`）と `sprites.json` を、共通の顔のフォルダ `public/assets/characters/heroine/face/standing_01/` に写し、新しい PNG を `own-artwork.json` の動く立ち絵の `paths` に1行ずつ足します。
-5. 顔を共通にしているほかの衣装にも、その表情の静止画を作ります：衣装ごとに [3.](#3-衣装を足すとき顔は共通) の2.（`new-costume.py`）をもう一度実行し、新しい表情の WebP を作って `expressions` に足します。
+4. できた `built/sprites/` の新しい PNG（`face_<表情ID>.png`、`eyes_closed_0__<表情ID>.png`・`eyes_closed_1__<表情ID>.png`、口が開いた表情は `mouthopen_<表情ID>.png`、口を閉じた表情は `mouthrest_<表情ID>.png` と `mouth_a__<表情ID>.png`・`mouth_u__…`・`mouth_o__…`）を共通の顔の元の絵のフォルダ `authoring/characters/heroine/face/standing_01/` に、`sprites.json` を共通の顔のフォルダ `public/assets/characters/heroine/face/standing_01/` に写し、新しい絵を `.webp` の名前で `own-artwork.json` の動く立ち絵の `paths` に1行ずつ足します（`sprites.json` に載っている絵だけが読み込まれます）。写したら `upscale-2x.py --face public/assets/characters/heroine/face/standing_01` で新しい差分を2倍にし（[1.](#1-仕組み)）、`npm run images:optimize -- --write` で WebP を作ります。表情の元の絵（1.）も、骨組みの画素で描いてもらったものなら `upscale-2x.py --originals authoring/characters/heroine/default_01/standing_01` で2倍にしてから `images:optimize` します。
+5. 顔を共通にしているほかの衣装にも、その表情の静止画を作ります：衣装ごとに [3.](#3-衣装を足すとき顔は共通) の2.（`new-costume.py`）をもう一度実行し、`upscale-2x.py --originals authoring/characters/heroine/<衣装>/standing_01` で2倍にしてから、新しい表情の WebP を作って `expressions` に足します。
 6. [7. 確かめること](#7-確かめること) をします。
 
 ## 3. 衣装を足すとき（顔は共通）
@@ -64,7 +70,7 @@
 
 頭（顔・髪・帽子）を基本の衣装 `default_01` と同じに描いた衣装は、**衣装の絵1枚**から、動く立ち絵と12表情の静止画を作れます。帽子・髪型・耳飾りが違っても顔（目・鼻・口・輪郭）の位置が同じなら、[頭の違う衣装（髪を残す）](#頭の違う衣装髪を残す)で、やはり絵1枚から作れます。顔の向きや大きさが違う衣装は [4.](#4-新しい人物顔の違う衣装に作るとき) です。
 
-1. **衣装の絵を描いてもらう**：基本の衣装の `neutral` と同じ 1024×1536、同じポーズ・位置で、服だけを変えた絵（透過の PNG）を1枚。顔・髪・帽子は描き直さないように頼みます（描き直されても、2.で基本の衣装の頭に置き換えます）。
+1. **衣装の絵を描いてもらう**：基本の衣装の `neutral` と同じ 1024×1536（2048×3072 でもよい。骨組みの画素に戻して使う）、同じポーズ・位置で、服だけを変えた絵（透過の PNG）を1枚。顔・髪・帽子は描き直さないように頼みます（描き直されても、2.で基本の衣装の頭に置き換えます）。
 2. **頭をそろえ、静止画を作る**：リポジトリの直下で次を実行します。
 
    ```sh
@@ -75,11 +81,11 @@
 
    - [`new-costume.py`](characters/heroine/default_01/mesh_avatar/new-costume.py) は、衣装の絵に基本の衣装の頭（あごより上と、髪）を重ねた `neutral.png` と、共通の顔を重ねた表情の絵（`<表情ID>.png`、11枚）を書きます。
    - 表示される「head: mean difference」が大きいとき（0 から遠いとき）は、衣装の絵の頭が基本の衣装とずれています。ポーズや位置が同じか確かめます（そのまま置き換えるので、首まわりがつながっているかを目で見ます）。
-3. **静止画を配信用にする**：`npm run images:optimize -- --write` で WebP を作り、`characters.json` に衣装 `<衣装>` の `standing_01` を足して `expressions` に12枚を登録し、`own-artwork.json` にも書きます（[コンテンツ制作ガイド](CONTENT_GUIDE.md#基本の衣装表情の画像を足す)）。`canvas` と `placement` は基本の衣装と同じにします。
-4. **層を作る**：Mesh Avatar Studio で `uv run tools/new-project.py authoring/characters/heroine/<衣装>/standing_01/neutral.png <衣装>`、`rig.draft.json` を基本の衣装の [`rig.draft.json`](characters/heroine/default_01/mesh_avatar/rig.draft.json) で置き換え、`tools/build-layers.py projects/<衣装> --rig rig.draft.json` を実行します。頭が同じなら、骨組みは基本の衣装と同じになります。
+3. **静止画を配信用にする**：`upscale-2x.py --originals authoring/characters/heroine/<衣装>/standing_01` で2倍にし（[1.](#1-仕組み)）、`npm run images:optimize -- --write` で WebP を作り、`characters.json` に衣装 `<衣装>` の `standing_01` を足して `expressions` に12枚を登録し、`own-artwork.json` にも書きます（[コンテンツ制作ガイド](CONTENT_GUIDE.md#基本の衣装表情の画像を足す)）。`canvas` と `placement` は基本の衣装と同じにします。
+4. **層を作る**：`neutral.png` の骨組みの画素の写し（[1.](#1-仕組み)の `rig_pixels.py`）を作り、Mesh Avatar Studio で `uv run tools/new-project.py <その写し> <衣装>`、`rig.draft.json` を基本の衣装の [`rig.draft.json`](characters/heroine/default_01/mesh_avatar/rig.draft.json) で置き換え、`tools/build-layers.py projects/<衣装> --rig rig.draft.json` を実行します。頭が同じなら、骨組みは基本の衣装と同じになります。
    - 裾の位置やスカートの長さが大きく違うときだけ、`body`（`hip.band`・`breathBand`・`rollBand`）を直してから作ります。
-5. **ゲームに入れる**：`projects/<衣装>/` の `avatar.json`・`rig.json`・`built/`（`sprites/` はない）を `public/assets/characters/heroine/<衣装>/standing_01/avatar/` に写し、PNG を `own-artwork.json` に書き、`characters.json` の衣装・ポーズに `"avatar": "assets/characters/heroine/<衣装>/standing_01/avatar/"` と `"avatarFace": "assets/characters/heroine/face/standing_01/"` を足します。
-6. [7. 確かめること](#7-確かめること) をします。動く立ち絵の大きさは衣装1つで約0.8MB（主に `base.png`）です。
+5. **ゲームに入れる**：`projects/<衣装>/` の `avatar.json`・`rig.json`・`built/` の `layers.json` と `hairmask.png`（`sprites/` はない）を `public/assets/characters/heroine/<衣装>/standing_01/avatar/` に、`built/` のほかの PNG（描く絵）を `authoring/characters/heroine/<衣装>/standing_01/avatar/built/` に写し、描く絵を `.webp` の名前で、`hairmask.png` はそのまま `own-artwork.json` に書き、`characters.json` の衣装・ポーズに `"avatar": "assets/characters/heroine/<衣装>/standing_01/avatar/"` と `"avatarFace": "assets/characters/heroine/face/standing_01/"` を足します。写したら `upscale-2x.py --avatar public/assets/characters/heroine/<衣装>/standing_01/avatar` で描く層を2倍にし、`npm run images:optimize -- --write` で WebP を作ります。
+6. [7. 確かめること](#7-確かめること) をします。動く立ち絵の大きさは衣装1つで約0.2MB（配信する WebP。2倍の絵、2026-11-29）です。
 
 吹き出しの横の小さな丸い顔（クイズの耳打ち・街歩きや「前回までのあらすじ」の一言）のために、顔だけの絵を作る必要はありません。着ている衣装の静止画を丸く切り抜いて出し、切り抜く位置は `content:build` が動く立ち絵の目の位置（`built/layers.json` の `eyes`）から衣装・ポーズごとに求めます（`characters.json` の生成物のポーズの `face`。`scripts/face-frames.ts`）。頭の位置や大きさが基本の衣装と違っても、顔に合わせて切り抜かれます。動く立ち絵のない衣装は、基本の衣装と同じ位置で切り抜きます（ずれるときは、ポーズに `"face": { "x": 中心のx, "y": 中心のy, "size": 一辺 }` を絵の画素で書けます）。
 
@@ -103,15 +109,15 @@
    - `<表情ID>.png`：12表情の静止画。顔の差分は、衣装の髪と耳飾りを切り抜いて重ねる。
    - `<作業用>/sprites/`：衣装の髪を切り抜いた顔の差分一式。
    - 目のまわりの金色（瞳）は耳飾りと見なさない（2026-11-20、喜びの閉じ目から瞳がのぞいた）。
-5. **層を作り直す**：作業フォルダの `source.png` を `neutral.png` で置き換えて `tools/build-layers.py` をもう一度実行し、`built/sprites/` を `<作業用>/sprites/` で置き換えます。骨組みは基本の衣装と同じになります。
-6. **ゲームに入れる**：[3.](#3-衣装を足すとき顔は共通) の3.・5.と同じ。ただし `built/sprites/` も写し、`avatarFace` は書きません。元の衣装の絵は `authoring/characters/heroine/<衣装>/mesh_avatar/outfit.png` に残します。
-7. [7. 確かめること](#7-確かめること)。とくに前髪・眉・耳飾りのまわりに継ぎ目がないか、12表情とまばたきを並べて見ます。大きさは衣装の絵しだいで、サリーは動く立ち絵が約2.7MB（`base.png` 約1.5MB、顔の差分の写し約0.7MB）、静止画が12枚で約1.8MB。
+5. **層を作り直す**：作業フォルダの `source.png` を `neutral.png`（骨組みの画素のもの。2倍にする前）で置き換えて `tools/build-layers.py` をもう一度実行し、`built/sprites/` を `<作業用>/sprites/` で置き換えます。骨組みは基本の衣装と同じになります。
+6. **ゲームに入れる**：[3.](#3-衣装を足すとき顔は共通) の3.・5.と同じ（`upscale-2x.py --avatar` が `built/sprites/` も2倍にする）。ただし `built/sprites/` も写し（`sprites.json` は配信のフォルダ、PNG は `authoring/` の同じ場所）、`avatarFace` は書きません。元の衣装の絵は `authoring/characters/heroine/<衣装>/mesh_avatar/outfit.png` に残します。
+7. [7. 確かめること](#7-確かめること)。とくに前髪・眉・耳飾りのまわりに継ぎ目がないか、12表情とまばたきを並べて見ます。大きさは衣装の絵しだいで、サリーは動く立ち絵が約0.8MB（顔の差分の写しを含む）、静止画が12枚で約4.1MB（配信する WebP。2倍の絵、2026-11-29）。
 
 ## 4. 新しい人物・顔の違う衣装に作るとき
 
 道具の準備：Node.js 22.17 以上、Python と [uv](https://docs.astral.sh/uv/)。Mesh Avatar Studio を手元に持ってきて `npm install`、（Mesh Avatar Studio の側で）`npm run doctor` で足りない物を確かめます。以下の `npm run …` と `tools/…` は、どれも Mesh Avatar Studio の側のコマンドです（このリポジトリの `package.json` にはありません）。手順の元は向こうの [agent-guide](https://github.com/shinshin86/mesh-avatar-studio/blob/main/docs/agent-guide.md) です。ここでは、この作品でのやり方だけを書きます。
 
-1. **元の絵**：その衣装・ポーズの `neutral` の元の絵（可逆の PNG。配信用の WebP ではなく）で、`uv run tools/new-project.py <neutral.png> <名前>` を実行します。全身の絵のままで構いません。
+1. **元の絵**：その衣装・ポーズの `neutral` の元の絵（可逆の PNG。配信用の WebP ではなく）で、`uv run tools/new-project.py <neutral.png> <名前>` を実行します。全身の絵のままで構いません。ヒロインの元の絵は2倍で持っているので、骨組みの画素の写し（[1.](#1-仕組み)）を渡します。
 2. **骨組み**：`rig.draft.json` に、頭・顔の部品・目の輪郭・口・頬・髪の毛束・身体を、拡大した方眼（`tools/grid.py --region …`）で読んで書きます。ヒロインの下書き [`rig.draft.json`](characters/heroine/default_01/mesh_avatar/rig.draft.json) が見本です。この作品の絵で気をつけること：
    - 全身の絵なので、`view.padTop` は胸から上の絵の値（-0.07）のままにしない（ゲームでは 0 で読みます）。`body.pivotY` は足もと。
    - 首から下は一体で動かす（2026-11-19。胸から上の絵向けの初めの値では、左右の揺れで胸のまわりだけが大きくずれ、足もとも滑り、足もとを支点に傾く動きでドレスがしなっていた）：`body.hip` を `{ "shift": 9, "band": [<腰より下>, <足もと>] }`（左右の揺れを腰から上で一体にし、足もとへ消す）、`body.rollBand` を足もとの近く（`[1380, 1500]`。全身が1枚のまま傾く）、`body.maxRoll` は 0.012、`head.weightBand` は首から鎖骨まで少し広め（`[268, 345]`）。
@@ -127,17 +133,17 @@
 
 ## 5. ゲームに入れる
 
-1. `projects/<名前>/` の `avatar.json`・`rig.json`・`built/` の層（`layers.json`・層の PNG）を、`public/assets/characters/<人物>/<衣装>/<ポーズ>/avatar/` に写します（`source.png`・`work/`・`review/` は写さない）。顔の差分（`built/sprites/`）は、ほかの衣装と共通にするなら `public/assets/characters/<人物>/face/<ポーズ>/` に、しないなら衣装のフォルダの `built/sprites/` に写します。
-2. その PNG を全部、`content/presentation/own-artwork.json` に1行ずつ書きます。
+1. `projects/<名前>/` の `avatar.json`・`rig.json`・`built/` の層（`layers.json`・層の PNG）を、`public/assets/characters/<人物>/<衣装>/<ポーズ>/avatar/` に写します（`source.png`・`work/`・`review/` は写さない）。顔の差分（`built/sprites/`）は、ほかの衣装と共通にするなら `public/assets/characters/<人物>/face/<ポーズ>/` に、しないなら衣装のフォルダの `built/sprites/` に写します。描く絵の PNG は、その配信の場所に対する `authoring/` の同じ場所に写し、配信の場所には JSON と `hairmask.png` だけを置きます（[1.](#1-仕組み)）。写したら `upscale-2x.py`（`--avatar`、共通の顔なら `--face` も）で描く絵を2倍にし、`npm run images:optimize -- --write` で WebP を作ります。
+2. 配信するファイル（描く絵の `.webp` と `hairmask.png`）を全部、`content/presentation/own-artwork.json` に1行ずつ書きます。
 3. `characters.json` のその衣装・ポーズに `"avatar": "assets/characters/<人物>/<衣装>/<ポーズ>/avatar/"` を足し、共通の顔を使うなら `"avatarFace": "assets/characters/<人物>/face/<ポーズ>/"` も足します。
 4. 作業用のスクリプトと素材（骨組みの下書き・6コマの絵）を `authoring/characters/<人物>/<衣装>/mesh_avatar/` に残します。
 
 ## 6. 動かす部品を作り直すとき
 
-ゲームは、mesh-avatar 0.8.0 を Dreamscape 用に直した部品を使っています（表情ごとの顔 `setFace`、表情ごとの閉じ目、口を開けた表情の口、描いた「う」と「あ」の代用、端末の画素の密度どおり最大3倍で描く。元は2倍までで、3倍の iPhone ではぼけて見えた。口を閉じた絵の表情の閉じた口 `mouthrest_` と、表情ごとの話す口）。部品は [`vendor/mesh-avatar-0.8.0-dreamscape.3.tgz`](../vendor/mesh-avatar-0.8.0-dreamscape.3.tgz) で、`package.json` の依存です（ライセンスの一覧に自動で載るため）。
+ゲームは、mesh-avatar 0.8.0 を Dreamscape 用に直した部品を使っています（表情ごとの顔 `setFace`、表情ごとの閉じ目、口を開けた表情の口、描いた「う」と「あ」の代用、端末の画素の密度どおり最大3倍で描く。元は2倍までで、3倍の iPhone ではぼけて見えた。口を閉じた絵の表情の閉じた口 `mouthrest_` と、表情ごとの話す口、骨組みより細かい絵（2倍の絵を骨組みの画素の網の上に描き、キャンバスもその分まで細かく描く。2026-11-29）。部品は [`vendor/mesh-avatar-0.8.0-dreamscape.4.tgz`](../vendor/mesh-avatar-0.8.0-dreamscape.4.tgz) で、`package.json` の依存です（ライセンスの一覧に自動で載るため）。
 
 1. Mesh Avatar Studio の `406714b`（2026-11-17）に [`mesh-avatar-faces.patch`](characters/heroine/default_01/mesh_avatar/mesh-avatar-faces.patch) を当てます（`git apply`）。
-2. `packages/runtime/package.json` の `version` を上げ（今は `0.8.0-dreamscape.3`。次は `.4` など）、`dependencies`（fflate。部品に同梱済み）と `publishConfig` を外します。
+2. `packages/runtime/package.json` の `version` を上げ（今は `0.8.0-dreamscape.4`。次は `.5` など）、`dependencies`（fflate。部品に同梱済み）と `publishConfig` を外します。
 3. `packages/runtime` で `npm pack`、できた tgz を `vendor/` に置いて、Dreamscape で `npm install ./vendor/<tgz>` を実行します。古い tgz は消します。
 4. 直した所はパッチにも書き戻します（`git diff -- packages/runtime/src > mesh-avatar-faces.patch`）。
 

@@ -7,6 +7,7 @@ import type { ContentWarning } from "./content-report";
 import { displayPath, type ContentSources, type JourneyManifest } from "./content-sources";
 import { authoringFolder, authoringProfileOf } from "./journey-authoring";
 import { requireServedFile, servedFile } from "./public-assets";
+import { livePortraitDrawings, spriteFolderOf } from "../src/components/live-portrait-assets";
 
 // How tourism photos are served: as WebP. (The portraits: further below, PORTRAIT_WEBP.)
 // A photo the observation viewer zooms (up to 5×) keeps its size; any other
@@ -184,6 +185,8 @@ export function tourismPhotoWarnings(sources: ContentSources, photos: readonly T
 // the copies are about 80 % smaller, with no difference visible at phone size. A copy keeps the served path, so
 // nothing that names it changes. `npm run images:optimize` makes the copies from the originals (optimize-images.ts);
 // content:build warns about a portrait still served lossless. The sample journey's portraits are left alone.
+// The drawings of a pose's moving standing picture (its base, layers and face drawings; 2026-11-29) are served the
+// same way, their originals at the same paths below authoring/ (live-portrait-assets.ts names them).
 
 /** sharp's WebP settings of a served portrait: lossy colour, lossless alpha (alphaQuality 100), sharp RGB→YUV conversion. */
 export const PORTRAIT_WEBP = { quality: 85, alphaQuality: 100, smartSubsample: true, effort: 6 } as const;
@@ -213,11 +216,31 @@ export function portraitOriginalOf(assetPath: string, journeyId: string | undefi
 }
 
 type CharacterPictures = { characters: readonly { imagePath: string | null; variants: readonly { imagePath: string | null }[];
-  costumes?: readonly { poses: readonly { expressions: Record<string, string> }[] }[] }[] };
+  costumes?: readonly { poses: readonly { expressions: Record<string, string>; avatar?: string; avatarFace?: string }[] }[] }[] };
+
+/**
+ * The served drawings of a pose's moving standing picture (live-portrait-assets.ts livePortraitDrawings), by its served
+ * built/layers.json and sprites.json; none while those are not served (presentation validation names what is missing).
+ */
+function movingPictureDrawings(sources: ContentSources, pose: { avatar?: string; avatarFace?: string }): string[] {
+  if (!pose.avatar) return [];
+  const namesIn = (assetPath: string): string[] | undefined => {
+    const file = servedFile(sources.publicFiles, assetPath);
+    if (!file) return undefined;
+    const layers = (JSON.parse(readFileSync(file, "utf8")) as { layers?: unknown }).layers;
+    return Object.keys(typeof layers === "object" && layers ? layers : {});
+  };
+  const layers = namesIn(`${pose.avatar}built/layers.json`);
+  if (!layers) return [];
+  const spriteFolder = spriteFolderOf(pose.avatar, pose.avatarFace);
+  const sprites = namesIn(`${spriteFolder}sprites.json`);
+  return livePortraitDrawings({ folder: pose.avatar, sprites: sprites ? spriteFolder : null }, layers, sprites ?? []);
+}
 
 /**
  * The raster portraits (.png, .webp; not the SVG placeholders) the merged character catalog names (each character's
- * imagePath, its variants' and its costumes' expressions), once each, in catalog order. `catalog` is the validated
+ * imagePath, its variants' and its costumes' expressions, and the drawings of its poses' moving pictures), once each, in
+ * catalog order. `catalog` is the validated
  * merged catalog (same order as its provenance, which gives the layer of each character).
  */
 export function portraitsOf(sources: ContentSources, catalog: CharacterPictures): Portrait[] {
@@ -228,7 +251,8 @@ export function portraitsOf(sources: ContentSources, catalog: CharacterPictures)
     const catalogFile = files[index] ?? "";
     const manifest = sources.manifests.find((item) => catalogFile.startsWith(item.directory + path.sep));
     const paths = [character.imagePath, ...character.variants.map((variant) => variant.imagePath),
-      ...(character.costumes ?? []).flatMap((costume) => costume.poses.flatMap((pose) => Object.values(pose.expressions)))];
+      ...(character.costumes ?? []).flatMap((costume) => costume.poses.flatMap((pose) =>
+        [...Object.values(pose.expressions), ...movingPictureDrawings(sources, pose)]))];
     return paths.flatMap((assetPath): Portrait[] => {
       if (!assetPath || !/\.(?:png|webp)$/iu.test(assetPath) || seen.has(assetPath)) return [];
       seen.add(assetPath);

@@ -18,7 +18,9 @@ Give it the outfit's neutral picture (the same pose as default_01, transparent b
   picture once first (LIVE_PORTRAIT_GUIDE.md "頭の違う衣装（髪を残す）").
 
 --align first lines the outfit picture's face up with default_01 (SIFT on the eyes, nose and mouth; a similarity
-transform) and makes it 1024 x 1536; with --align-only it writes just that (aligned.png) and stops.
+transform) and makes it 1024 x 1536; with --align-only it writes just that (aligned.png) and stops. A picture of
+2048 x 3072 (the size her pictures are kept at) is first brought to 1024 x 1536: everything here is made at the rig's
+pixels, and add-costume.py brings the results to twice them (upscale-2x.py).
 
 Run from the repository root:
   uv run --with pillow --with numpy --with opencv-python-headless python \\
@@ -28,12 +30,14 @@ import argparse, json, shutil
 from pathlib import Path
 import numpy as np, cv2
 from PIL import Image
+from rig_pixels import at_rig, at_size  # default_01's drawings are kept at twice the rig's pixels
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
 DEFAULT = ROOT / 'authoring/characters/heroine/default_01/standing_01/neutral.png'
 AVATAR = ROOT / 'public/assets/characters/heroine/default_01/standing_01/avatar'
-FACE = ROOT / 'public/assets/characters/heroine/face/standing_01'
+FACE = ROOT / 'public/assets/characters/heroine/face/standing_01'  # its sprites.json (served)
+FACE_ORIGINALS = ROOT / 'authoring/characters/heroine/face/standing_01'  # its drawings (lossless; served as WebP)
 
 ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
 ap.add_argument('outfit', help="the outfit's neutral picture (PNG, transparent background)")
@@ -46,9 +50,11 @@ args = ap.parse_args()
 if args.keep_hair and not args.sprites_out:
     raise SystemExit('--keep-hair needs --sprites-out (the outfit\'s own built/sprites/)')
 
-head_src = np.asarray(Image.open(DEFAULT).convert('RGBA')).astype(np.float32)
+head_src = np.asarray(at_rig(DEFAULT).convert('RGBA')).astype(np.float32)
 h, w = head_src.shape[:2]
-outfit_image = np.asarray(Image.open(args.outfit).convert('RGBA'))
+outfit_picture = Image.open(args.outfit)
+if outfit_picture.size == (2 * w, 2 * h): outfit_picture = at_rig(args.outfit)  # drawn at the size she is kept at
+outfit_image = np.asarray(outfit_picture.convert('RGBA'))
 out = Path(args.out)
 out.mkdir(parents=True, exist_ok=True)
 def save(name, image):
@@ -121,9 +127,9 @@ save('neutral', neutral)
 sheet_file = json.load(open(FACE / 'sprites.json'))
 sheet = sheet_file['layers']
 def sprite_of(name):
-    sprite = np.asarray(Image.open(FACE / f'{name}.png').convert('RGBA')).astype(np.float32)
+    x, y, sw, sh = sheet[name]
+    sprite = np.asarray(at_size(FACE_ORIGINALS / f'{name}.png', (sw, sh)).convert('RGBA')).astype(np.float32)
     if keep is not None:
-        x, y, sw, sh = sheet[name]
         sprite[..., 3] *= 1 - cv2.GaussianBlur(keep, (0, 0), 1.2)[y:y + sh, x:x + sw]
     return sprite
 if keep is not None:

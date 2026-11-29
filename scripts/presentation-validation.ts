@@ -3,6 +3,7 @@ import type { presentationSchema } from "../src/content/schemas";
 import type { tourismCatalogSchema } from "../src/content/tourism-schemas";
 import { readFileSync } from "node:fs";
 import { servedFile } from "./public-assets";
+import { livePortraitDrawings, spriteFolderOf } from "../src/components/live-portrait-assets";
 
 type Presentation = ReturnType<typeof presentationSchema.parse>;
 type Characters = ReturnType<typeof characterCatalogSchema.parse>;
@@ -102,8 +103,9 @@ export function validateCharacters(
 /**
  * A pose's moving standing picture (`avatar`, a mesh-avatar folder; its face drawings in `avatarFace` when the outfit
  * shares them, else in the folder's built/sprites/): its rig, its layers and every drawing its sprite sheet names are
- * served, and each whole-face drawing (face_<expression>) is named by a known expression, so a missing file or a
- * misspelt face stops the build instead of leaving a portrait still or wrong in the game.
+ * served (the drawings as WebP, the hair mask as PNG: live-portrait-assets.ts), and each whole-face drawing
+ * (face_<expression>) is named by a known expression, so a missing file or a misspelt face stops the build instead of
+ * leaving a portrait still or wrong in the game.
  */
 function validateAvatarFolder(
   publicFiles: PublicFiles, folder: string, faceFolder: string | undefined, label: string, emotions: Presentation["emotions"],
@@ -118,16 +120,15 @@ function validateAvatarFolder(
   const json = (relative: string) => readJson(need(relative));
   need("avatar.json");
   need("rig.json");
-  need("built/base.png");
   need("built/hairmask.png");
-  const layers = json("built/layers.json").layers;
-  for (const name of Object.keys(typeof layers === "object" && layers ? layers : {})) need(`built/${name}.png`);
+  const namesOf = (sheet: unknown) => Object.keys(typeof sheet === "object" && sheet ? sheet : {});
+  const layers = namesOf(json("built/layers.json").layers);
   // The face drawings: the shared face folder (required when named), else the folder's own (optional).
-  const spriteFolder = faceFolder ?? `${folder}built/sprites/`;
-  if (!faceFolder && !servedFile(publicFiles, `${spriteFolder}sprites.json`)) return;
-  const sprites = readJson(needIn(spriteFolder, "sprites.json")).layers;
-  for (const name of Object.keys(typeof sprites === "object" && sprites ? sprites : {})) {
-    needIn(spriteFolder, `${name}.png`);
+  const spriteFolder = spriteFolderOf(folder, faceFolder);
+  const hasSprites = !!faceFolder || !!servedFile(publicFiles, `${spriteFolder}sprites.json`);
+  const sprites = hasSprites ? namesOf(readJson(needIn(spriteFolder, "sprites.json")).layers) : [];
+  for (const drawing of livePortraitDrawings({ folder, sprites: hasSprites ? spriteFolder : null }, layers, sprites)) needIn("", drawing);
+  for (const name of sprites) {
     const face = /^face_(.+)$/.exec(name)?.[1];
     if (face && !emotions[face]) throw new Error(`Unknown expression of a moving portrait face: ${label}/${name}`);
   }

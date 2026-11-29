@@ -10,6 +10,7 @@ dropped: the skin under the bangs is in shadow, so the whole lid came out grey.)
 import sys, json
 import numpy as np, cv2
 from PIL import Image
+from rig_pixels import at_rig  # the expression pictures are kept at twice the rig's pixels (rig_pixels.py)
 A=sys.argv[1]
 OWN_EYES={'happy'}
 src8=np.asarray(Image.open('source.png').convert('RGBA'))
@@ -23,7 +24,7 @@ def skin_of(img8):
     return (lab[...,0]>160)&(lab[...,1]>=130)&(lab[...,1]<=175)&(lab[...,2]>=132)&(lab[...,2]<=154)&(img8[...,3]>250)
 src_skin=skin_of(src8)
 for n in faces:
-    art8=np.asarray(Image.open(f'{A}/{n}.png').convert('RGBA'))
+    art8=np.asarray(at_rig(f'{A}/{n}.png').convert('RGBA'))
     if n in OWN_EYES:
         img=art8.astype(np.float32)
     else:

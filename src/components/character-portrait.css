@@ -45,13 +45,19 @@
 }
 /* The moving standing picture (LivePortrait.tsx): its canvas lies over the still picture in the same box and draws the
    figure as the still picture does (contain, on the bottom edge). Once it moves, the still picture under it is hidden;
-   until then (and if it never does) the still picture shows. */
+   until then (and if it never does) the still picture shows.
+   It is drawn at the size it is seen (2026-11-29): the portrait's placement enlarges its box by a transform
+   (--placement-scale, CharacterPortrait), which stretched a canvas drawn at the box's size (by 1.4: soft on a phone).
+   So the canvas is laid out that much larger (mesh-avatar draws it at its laid-out size) and shrunk back about its
+   bottom centre: it covers the box as before, its pixels one to one with the screen's. */
 .vn-character > canvas.live-portrait {
   position: absolute;
-  inset: 0;
+  left: calc((1 - var(--placement-scale, 1)) * 50%);
+  bottom: 0;
   display: block;
-  width: 100%;
-  height: 100%;
+  width: calc(100% * var(--placement-scale, 1));
+  height: calc(100% * var(--placement-scale, 1));
+  scale: calc(var(--figure-scale, 1) / var(--placement-scale, 1));
 }
 .vn-character[data-live="ready"] > :is(img, svg) { visibility: hidden; }
 /* A face in a small round frame (CharacterFace): the standing picture, scaled so that its head

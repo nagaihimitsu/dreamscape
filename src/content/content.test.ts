@@ -205,24 +205,26 @@ describe("content build acceptance", () => {
   it("accepts delivered neutral and smile art and enforces the shared canvas", async () => {
     const file = path.join(fixture, "content/presentation/characters.json");
     const data = JSON.parse(await readFile(file, "utf8"));
-    const expressions = data.characters[0].costumes.find((costume: { id: string }) => costume.id === "south_europe_01").poses[0].expressions;
+    const pose = data.characters[0].costumes.find((costume: { id: string }) => costume.id === "south_europe_01").poses[0];
+    const expressions = pose.expressions;
+    const { width, height } = pose.canvas as { width: number; height: number };
     const dir = "assets/characters/heroine/south_europe_01/standing_01";
     await mkdir(path.join(fixture, "public", dir), { recursive: true });
-    const render = (width: number) => sharp({
-      create: { width, height: 1536, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0.5 } },
+    const render = (imageWidth: number) => sharp({
+      create: { width: imageWidth, height, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0.5 } },
     }).png().toBuffer();
     expressions.neutral = `${dir}/neutral.png`;
-    await writeFile(path.join(fixture, "public", expressions.neutral), await render(1024));
+    await writeFile(path.join(fixture, "public", expressions.neutral), await render(width));
     await writeFile(file, JSON.stringify(data));
     await registerOwnArtwork(fixture, "content", [expressions.neutral]);
     await expect(buildContent(fixture, false)).resolves.toBeDefined();
     expressions.smile = `${dir}/smile.png`;
-    await writeFile(path.join(fixture, "public", expressions.smile), await render(1024));
+    await writeFile(path.join(fixture, "public", expressions.smile), await render(width));
     await writeFile(file, JSON.stringify(data));
     await registerOwnArtwork(fixture, "content", [expressions.smile]);
     await expect(buildContent(fixture, false)).resolves.toBeDefined();
-    await writeFile(path.join(fixture, "public", expressions.smile), await render(512));
-    await expect(buildContent(fixture, false)).rejects.toThrow("dimensions do not match canvas 1024x1536");
+    await writeFile(path.join(fixture, "public", expressions.smile), await render(width / 2));
+    await expect(buildContent(fixture, false)).rejects.toThrow(`dimensions do not match canvas ${width}x${height}`);
   });
   it("checks the basic costume and pose references without requiring finished images", async () => {
     const file = path.join(fixture, "content/presentation/characters.json");
@@ -255,8 +257,9 @@ describe("content build acceptance", () => {
     const pose = heroine.costumes.find((costume: { id: string }) => costume.id === "default_01").poses[0];
     const expressionIds = ["neutral", "smile", "happy", "shy", "shy_deep", "surprised", "surprised_big", "worried", "serious", "teasing", "teasing_big", "exasperated"];
     expect(data.expressionIds).toEqual(expect.arrayContaining(expressionIds));
-    expect(pose.canvas).toEqual({ width: 1024, height: 1536 });
-    // A tiny canvas keeps this reference/registration test fast. Actual 1024×1536
+    // Kept at twice the rig's pixels (2026-11-29: rig_pixels.py, upscale-2x.py).
+    expect(pose.canvas).toEqual({ width: 2048, height: 3072 });
+    // A tiny canvas keeps this reference/registration test fast. Actual 2048×3072
     // dimensions and transparency are exercised by the shared-canvas test above.
     pose.canvas = { width: 8, height: 12 };
     const dir = "assets/characters/heroine/default_01/standing_01";

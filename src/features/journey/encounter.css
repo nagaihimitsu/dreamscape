@@ -102,6 +102,8 @@
   height: auto !important;
   aspect-ratio: 2 / 3;
   transform: translateX(-50%) !important;
+  /* No placement scale here: its moving picture is drawn at the box's size (character-portrait.css). */
+  --placement-scale: 1 !important;
   transform-origin: center bottom !important;
 }
 /* Two people side by side (2026-11-11 user decision): each canvas is wider than its half of the

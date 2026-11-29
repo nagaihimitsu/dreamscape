@@ -3,7 +3,10 @@
 From the outfit's neutral picture (the same pose as default_01, transparent background) it makes:
 - authoring/characters/heroine/<id>/standing_01/: neutral.png and the 12 expressions (lossless originals), and
   authoring/characters/heroine/<id>/mesh_avatar/outfit.png (the picture as given);
-- public/assets/characters/heroine/<id>/standing_01/avatar/: its moving standing picture;
+- public/assets/characters/heroine/<id>/standing_01/avatar/: its moving standing picture (its rig, layers.json and hair
+  mask; its drawings' lossless originals in authoring/characters/heroine/<id>/standing_01/avatar/, served as WebP);
+- all made at the rig's pixels (1024 x 1536), then the stills and the moving picture's drawn layers brought to twice
+  them with upscale-2x.py (2026-11-29; it downloads its model once);
 - the outfit in content/presentation/characters.json (expressions as WebP, avatar, avatarFace when shared) and its
   pictures in content/presentation/own-artwork.json; then `npm run images:optimize -- --write` makes the WebPs;
 - <work>/check.png: the 12 expressions' faces side by side, to look at before anything else.
@@ -24,6 +27,7 @@ import argparse, json, re, shutil, subprocess, sys
 from pathlib import Path
 import numpy as np, cv2
 from PIL import Image, ImageDraw
+from rig_pixels import at_rig  # her drawings are kept at twice the rig's pixels (rig_pixels.py)
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
@@ -33,6 +37,7 @@ FACE_FOLDER = 'assets/characters/heroine/face/standing_01/'
 CHARACTERS = ROOT / 'content/presentation/characters.json'
 OWN_ARTWORK = ROOT / 'content/presentation/own-artwork.json'
 PY = ['uv', 'run', '--with', 'pillow', '--with', 'numpy', '--with', 'opencv-python-headless', 'python']
+UPSCALE = ['uv', 'run', '--with', 'pillow', '--with', 'numpy', '--with', 'onnxruntime', 'python', HERE / 'upscale-2x.py']
 
 ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
 ap.add_argument('outfit', help="the outfit's neutral picture (PNG, transparent background)")
@@ -60,6 +65,8 @@ work.mkdir(parents=True, exist_ok=True)
 originals = ROOT / f'authoring/characters/heroine/{args.id}/standing_01'
 served = f'assets/characters/heroine/{args.id}/standing_01'
 avatar = ROOT / 'public' / served / 'avatar'
+# Its drawings' lossless originals (served as WebP made by images:optimize), at the served paths below authoring/.
+avatar_originals = ROOT / 'authoring' / served.removeprefix('assets/') / 'avatar'
 
 def run(command, cwd=ROOT):
     print('$', ' '.join(str(c) for c in command), flush=True)
@@ -91,7 +98,7 @@ if head == 'auto':
     H = rig['head']
     top = (((xx - H['cx']) / H['rx']) ** 2 + ((yy - H['cy']) / H['ry']) ** 2 <= 1) & (yy < 150)  # the cap and the top of the hair
     region = top | hair
-    a = np.asarray(Image.open(ROOT / 'authoring/characters/heroine/default_01/standing_01/neutral.png').convert('RGBA')).astype(np.float32)
+    a = np.asarray(at_rig(ROOT / 'authoring/characters/heroine/default_01/standing_01/neutral.png').convert('RGBA')).astype(np.float32)
     b = np.asarray(Image.open(aligned).convert('RGBA')).astype(np.float32)
     difference = np.abs(a - b).max(-1)[region].mean()
     head = 'same' if difference < 25 else 'keep-hair'
@@ -111,13 +118,20 @@ else:
     sprites = work / 'sprites'
     run(PY + [NEW_COSTUME, aligned, '--out', originals, '--keep-hair', hairmask, '--sprites-out', sprites])
     project = build_layers(originals / 'neutral.png')
-if avatar.exists(): shutil.rmtree(avatar)
-(avatar / 'built').mkdir(parents=True)
+for folder in (avatar, avatar_originals):
+    if folder.exists(): shutil.rmtree(folder)
+    (folder / 'built/sprites' if sprites else folder / 'built').mkdir(parents=True)
 shutil.copy(project / 'rig.json', avatar / 'rig.json')
 shutil.copy(DEFAULT_AVATAR / 'avatar.json', avatar / 'avatar.json')
+# The drawings (PNG; not the hair mask, read and never drawn) are originals; the rest is served as it is.
+drawn = lambda file: file.suffix == '.png' and file.name != 'hairmask.png'
 for file in (project / 'built').iterdir():
-    if file.is_file(): shutil.copy(file, avatar / 'built' / file.name)
-if sprites: shutil.copytree(sprites, avatar / 'built/sprites')
+    if file.is_file(): shutil.copy(file, (avatar_originals if drawn(file) else avatar) / 'built' / file.name)
+for file in (sprites.iterdir() if sprites else []):
+    shutil.copy(file, (avatar_originals if drawn(file) else avatar) / 'built/sprites' / file.name)
+# Made at the rig's pixels; kept and served at twice them (upscale-2x.py: the stills, and the drawn layers of the moving
+# picture; its rig and rectangles stay).
+run(UPSCALE + ['--originals', originals, '--avatar', avatar])
 
 # 4. Registered: characters.json (the expressions as WebP; the files come from images:optimize) and own-artwork.json.
 expressions = {e: f'{served}/{e}.webp' for e in base_pose['expressions'] if (originals / f'{e}.png').exists()}
@@ -128,7 +142,11 @@ heroine['costumes'] = [c for c in heroine['costumes'] if c['id'] != args.id] + [
 CHARACTERS.write_text(json.dumps(characters, ensure_ascii=False, indent=2) + '\n')
 artwork = json.loads(OWN_ARTWORK.read_text())
 artwork['artworks'] = [g for g in artwork['artworks'] if not any(p.startswith(served + '/') for p in g['paths'])]
-paths = sorted(expressions.values()) + sorted(str(p.relative_to(ROOT / 'public')) for p in avatar.rglob('*.png'))
+layer_names = list(json.loads((avatar / 'built/layers.json').read_text())['layers'])
+sprite_names = list(json.loads((avatar / 'built/sprites/sprites.json').read_text())['layers']) if sprites else []
+drawings = ([f'{served}/avatar/built/base.webp'] + [f'{served}/avatar/built/{n}.webp' for n in layer_names]
+            + [f'{served}/avatar/built/sprites/{n}.webp' for n in sprite_names])
+paths = sorted(expressions.values()) + sorted(drawings + [f'{served}/avatar/built/hairmask.png'])
 artwork['artworks'].append({'noteJa': f'ヒロインの衣装 {args.id}（作者が用意した衣装の絵1枚から add-costume.py で作った立ち絵と動く立ち絵。'
                             f'元の絵は authoring/characters/heroine/{args.id}/。作り方は authoring/COSTUME_GUIDE.md）', 'paths': paths})
 OWN_ARTWORK.write_text(json.dumps(artwork, ensure_ascii=False, indent=2) + '\n')
@@ -140,7 +158,7 @@ cell_w, cell_h = 240, 200
 sheet = Image.new('RGB', (cell_w * 4, (cell_h + 14) * ((len(names) + 3) // 4)), 'white')
 draw = ImageDraw.Draw(sheet)
 for i, expression in enumerate(names):
-    image = Image.open(originals / f'{expression}.png').convert('RGBA')
+    image = at_rig(originals / f'{expression}.png').convert('RGBA')
     ground = Image.new('RGBA', image.size, (255, 255, 255, 255))
     ground.alpha_composite(image)
     x, y = (i % 4) * cell_w, (i // 4) * (cell_h + 14)

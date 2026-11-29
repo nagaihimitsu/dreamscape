@@ -1,6 +1,7 @@
 import sys, json
 import numpy as np, cv2
 from PIL import Image
+from rig_pixels import at_rig  # the expression pictures are kept at twice the rig's pixels (rig_pixels.py)
 A=sys.argv[1]
 src=np.asarray(Image.open('source.png').convert('RGBA'))
 hair=np.asarray(Image.open('built/hairmask.png').convert('L'))>140
@@ -67,12 +68,12 @@ def zone_soft(n):
     zone=(((xx-513)/float(WIDE.get(n,40)))**2+((yy-(241 if n in WIDE else 245))/(31.0 if n in WIDE else 26.0))**2)<=1
     return cv2.GaussianBlur(zone.astype(np.float32),(0,0),2.5)
 for n in names:
-    e=np.asarray(Image.open(f'{A}/{n}.png').convert('RGBA'))
+    e=np.asarray(at_rig(f'{A}/{n}.png').convert('RGBA'))
     zsoft=zone_soft(n)
     # the expression's own mouth, feathered at the zone edge: opening (mouthopen_) or resting (mouthrest_)
     cut(f'mouthopen_{n}' if n in CLOSED else f'mouthrest_{n}', e, (np.clip(zsoft*1.2,0,1)*above*e[...,3]).astype(np.uint8))
     # the face's mouth zone: the closed mouth it rests with, or the base mouth for the vowels, with the face's blush
-    donor=np.asarray(Image.open(CLOSED.get(n,'source.png')).convert('RGBA'))
+    donor=np.asarray(at_rig(CLOSED.get(n,'source.png')).convert('RGBA'))
     blush=local_blush(e,zsoft,donor)
     c=donor.astype(np.float32); c[...,:3]=np.clip(c[...,:3]*blush,0,255)
     if n not in CLOSED:
