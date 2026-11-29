@@ -113,22 +113,24 @@
 
 ### 5.2 ヒロイン
 
+> 2026-11-29：髪とバッグの所を、ユーザーが送った立ち絵に合わせて直した。前の文の `shoulder-length … bob hair with slightly wavy tips`（肩までの長さ・毛先が波打つ）と `with the bag resting at her front hip`（バッグが腰の前）が、髪が長く波打つ絵とバッグが腰に下がる絵（[12 の一覧](journeys/golden_triangle/album-photos/12_heroine_redo_list.md)）のもとになっていたと見て、立ち絵のとおり「あごまでの長さ・一色の焦げ茶・前髪・毛先が少し内に巻く」「細い黒いボディバッグを胸の高い所に」にした。服の文は変えていない。11 の対照の試作は、前の文のまま（見本の絵を作ったときと同じ文で比べるため）。
+
 いつもの服・全身（足もとまで写る絵）：
 
 ```text
-The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip, and black flat sandals.
+The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress reaching her ankles with a band collar and three small buttons at the chest, loose elbow-length sleeves, and a light grey pleated underskirt peeking out below the hem, a small slim black crossbody sling bag worn high across her chest, and black flat sandals.
 ```
 
 いつもの服・腰から上（足もとが写らない絵。足もとの語があると、全身の彼女がもう1人出やすい）：
 
 ```text
-The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a black crossbody body bag worn diagonally across her torso with the bag resting at her front hip.
+The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears a light grey baseball cap, a long white A-line dress with a band collar, three small buttons at the chest and loose elbow-length sleeves, and a small slim black crossbody sling bag worn high across her chest.
 ```
 
 服を替えるとき：髪と目の所までを残し、`and wears` の後ろだけを替えます。
 
 ```text
-The young woman has shoulder-length brown bob hair with slightly wavy tips and warm amber-brown eyes, and wears <服の文>.
+The young woman has chin-length bob hair in one even dark brown color with soft bangs, the ends curling slightly inward, and warm amber-brown eyes, and wears <服の文>.
 ```
 
 | 服 | `<服の文>` |
@@ -284,9 +286,9 @@ SNS の写真は、出会った人が携帯で撮った日常の写真です。�
 
 **画風（全件）**
 
-- [ ] 髪：まっすぐ寄りのボブで、毛先だけ軽くはねる（巻き毛でない）
+- [ ] 髪：あごまでの長さのボブで、一色の焦げ茶。ほぼまっすぐで、毛先が少し内に巻く（波打つ・肩まで伸びる・毛先だけ明るい二色でない）
 - [ ] 服：立ち襟に小さなボタン3つ、肘までの袖。全身なら裾の下にグレーのプリーツ
-- [ ] バッグ：胸の前に斜めに掛けた小さな黒いボディバッグ（腰の横の四角い肩掛けでない）
+- [ ] バッグ：細い黒いボディバッグが、胸の高い所に横向きに乗る（腰の前や横・お腹の前に下がらない。四角く大きくない）
 - [ ] 目：大きく、光が入る
 - [ ] 線と塗り：細い線、明るい色（太い線・ざらついた質感・濃い茶色の影でない）
 - [ ] クオッカ：参考画像（`authoring/characters/quokka/reference.jpg`）のとおり、頭の大きい姿で、灰色のパーカー・濃い灰色のズボン・黒い靴、細長い尾。頭のてっぺんが彼女の腰くらい（約95cm）
