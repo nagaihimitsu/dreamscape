@@ -13,6 +13,103 @@
           "claimJa": "カイロの地下鉄は、中ほどの2両が女性用（1両は21時まで、1両は終日）。"
         }
       ]
+    },
+    {
+      "id": "eg_luxor_hotel_first_morning",
+      "sources": [
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "Valley of the Kings - Discover Egypt's Monuments",
+          "url": "https://egymonuments.gov.eg/archaeological-sites/valley-of-the-kings/",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "太陽は西の地平に沈んで東に生まれ直すので、西は葬送と結びつき、墓地はふつう西岸に置かれた。王たちは、テーベの川向こうの谷の、崖から立ち上がるピラミッド形の峰の陰に葬られた（元の文で確かめた。調査 ルクソール A3-2・A6-1）。"
+        }
+      ]
+    },
+    {
+      "id": "eg_luxor_temple_walk",
+      "sources": [
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "Luxor Temple - Discover Egypt's Monuments",
+          "url": "https://egymonuments.gov.eg/monuments/luxor-temple/",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "古代の名はイペト・レシト（南の聖所）。ラムセス2世は塔門の前にオベリスクを2本立てたが、その場に残るのは1本で、もう1本は1836年からパリのコンコルド広場にある（元の文で確かめた。調査 ルクソール A2）。"
+        },
+        {
+          "publisher": "Egyptian Streets",
+          "title": "Islam Meets Ancient Egypt: The Mosque Located Inside Luxor's Iconic Temple（2020-01-27）",
+          "url": "https://egyptianstreets.com/2020/01/27/islam-meets-ancient-egypt-the-mosque-located-inside-luxors-iconic-temple/",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソール神殿の中に、アブ・ハッガーグ・モスクが建っている。モスクの元の木の扉は、今の入口の反対側の高い所にあり、今も使われている（要約で読んだ。調査 ルクソール A2-1）。"
+        }
+      ]
+    },
+    {
+      "id": "eg_luxor_depart_first",
+      "sources": [
+        {
+          "publisher": "Seat61（Mark Smith）",
+          "title": "Cairo to Luxor & Aswan by sleeper train",
+          "url": "https://www.seat61.com/cairo-to-luxor-and-aswan-by-sleeper-train.htm",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロ⇄ルクソールの夜行の寝台列車は2023年から Abela Trains が運営する。外国人の片道 USD：Elite（新しく改装した車両）2人で1室 $125・1人で1室 $170、standard 2人で1室 $110・1人で1室 $150。夕食・朝食がつき、電子の切符をメールで受け取る（要約で読んだ。調査 交通 B3）。"
+        },
+        {
+          "publisher": "Seat61（Mark Smith）",
+          "title": "Train travel in Egypt",
+          "url": "https://www.seat61.com/Egypt.htm",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "Talgo はカイロ〜ルクソール〜アスワンの夜行の座席の列車で、外国人の片道は2等 $75（2026年の値）（要約で読んだ。調査 交通 B3）。"
+        },
+        {
+          "publisher": "Arab Finance",
+          "title": "USD/EGP exchange rate on November 15, 2026",
+          "url": "https://www.arabfinance.com/en/news/newdetails/usd-egp-exchange-rate-on-november-15-2026",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "2026-11-15、Banque Misr とエジプト国立銀行で USD の売りは EGP 53.84。場面の運賃（2人分）はこの値で換算した（要約で読んだ。調査 交通 B3）。"
+        }
+      ]
+    },
+    {
+      "id": "eg_luxor_depart_again",
+      "sources": [
+        {
+          "publisher": "Seat61（Mark Smith）",
+          "title": "Cairo to Luxor & Aswan by sleeper train",
+          "url": "https://www.seat61.com/cairo-to-luxor-and-aswan-by-sleeper-train.htm",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "夜行の寝台列車の外国人の片道 USD：Elite 2人で1室 $125・standard 2人で1室 $110・standard 1人で1室 $150（要約で読んだ。調査 交通 B3）。"
+        },
+        {
+          "publisher": "Seat61（Mark Smith）",
+          "title": "Train travel in Egypt",
+          "url": "https://www.seat61.com/Egypt.htm",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "Talgo は夜行の座席の列車で、外国人の片道は2等 $75（2026年の値）（要約で読んだ。調査 交通 B3）。"
+        }
+      ]
+    },
+    {
+      "id": "eg_luxor_depart_edmund",
+      "sources": [
+        {
+          "publisher": "Griffith Institute, University of Oxford",
+          "title": "TAA i.2.1 Carter Season 1 transcription（Howard Carter の発掘日誌 1922–1923 の翻字）",
+          "url": "https://tutankhamun.griffith.ox.ac.uk/sites/default/files/2026-07/TAA%20i.2.1.001%2C%20025-055%20Carter%20Season%201%20transcription.pdf",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "1922年11月26日、カーターは扉に穴を開けてろうそくで中をのぞき、カーナヴォン卿の「Can you see anything」に「Yes, it is wonderful」と答えた（元の文で確かめた。調査 ルクソール A3-1）。"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "eg_luxor_boat_model",
+      "cityId": "luxor",
+      "nameJa": "祭りの船の模型",
+      "descriptionJa": "ルクソール神殿の前で、ザイナブがくれた手のひらほどの木の船。祭りの船を、自分で作ったという。",
+      "carry": "journey"
+    },
+    {
+      "id": "eg_luxor_ticket_stub",
+      "cityId": "luxor",
+      "nameJa": "北行きの切符の控え",
+      "descriptionJa": "ルクソールから北へ乗った夜の列車の、切符の控え。手帳のあいだに挟んである。",
+      "carry": "journey"
+    }
+  ],
+  "encounters": []
+}
