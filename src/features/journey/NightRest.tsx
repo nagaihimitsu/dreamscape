@@ -104,6 +104,44 @@ export function useNightCard({ reduceMotion, ms, reducedMs, onEnd }: { reduceMot
 }
 
 /**
+ * A screen-wide card that waits for the player under the header (前回までのあらすじ, a quiz's result: 2026-11-29 user
+ * decision, as 「ホテルで休みました。」): taps are held as it appears and as it goes (holdTaps), and `end` (a tap on it, the
+ * caller's onClick) or Enter, Space or Esc runs `onEnd` once. A key meant for the header's menu or an open dialog is
+ * theirs. `enabled: false` (a card with buttons of its own) leaves taps and keys to them; taps are still held as it appears.
+ */
+export function useTapToEnd({ onEnd, enabled = true }: { onEnd: () => void; enabled?: boolean }): () => void {
+  const onEndRef = useRef(onEnd);
+  onEndRef.current = onEnd;
+  const ended = useRef(false);
+  const end = useRef(() => {
+    if (ended.current) return;
+    ended.current = true;
+    // What lay under it is now under the finger: the second tap of a double tap presses nothing there.
+    holdTaps();
+    onEndRef.current();
+  });
+  // The tap that led here must not end it at once, nor press a button on it.
+  useEffect(() => holdTaps(), []);
+  useEffect(() => {
+    if (!enabled) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.repeat || !ENDING_KEYS.has(event.key)) return;
+      if (event.target instanceof Element && event.target.closest(".journey-hud, .hud-menu-panel, dialog")) return;
+      if (document.querySelector("dialog[open]")) return;
+      // The key ends the card, not a control under it.
+      event.preventDefault();
+      event.stopPropagation();
+      end.current();
+    };
+    document.addEventListener("keydown", onKey, true);
+    return () => document.removeEventListener("keydown", onKey, true);
+  }, [enabled]);
+  return () => {
+    if (enabled) end.current();
+  };
+}
+
+/**
  * The day's end card (21:00; GameApp, getDayEnd with no night action): the game has already rested at the hotel by itself, as
  * 「休む」 does, and saved. It covers what the night led to (the next morning, or the hotel's scenes after waking) until it ends:
  * the screen turns to the night colour, a crescent moon and a few stars come out with 「夜も更けたので、ホテルで休みました。」,

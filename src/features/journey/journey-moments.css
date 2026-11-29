@@ -95,46 +95,11 @@
   .episode-title-card, .episode-title-photo, .episode-title-text { animation: none; }
 }
 
-/* ── 前回までのあらすじ ── the whole screen under the header, as 「ホテルで休みました。」 is (2026-11-29 user decision): the city
-   at night behind it (NightBackdrop, night-rest.css), the record in white words in the middle, the header above it (its
-   ≡メニュー lists the photo's credit). In document.body, over the night screen and a notice, under the header's panels. Like
-   the night's card it takes every tap and no swipe scrolls under it (touch-action: none: a finger that moves a little while
-   tapping still ends it, never a scroll that would cancel the tap); it does not scroll, its photo shrinks to fit instead. */
-.resume-recap {
-  position: fixed;
-  z-index: var(--ds-layer-night-over);
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  padding: calc(var(--hud-h, 96px) + var(--ds-space-4)) var(--ds-space-4) calc(var(--ds-space-6) + var(--ds-safe-bottom));
-  background: var(--ds-night);
-  color: var(--ds-on-dark);
-  pointer-events: auto;
-  touch-action: none;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  -webkit-user-select: none;
-  user-select: none;
-  animation: ds-fade-in var(--motion-slow) var(--ease-out) both;
-}
+/* ── 前回までのあらすじ ── a night card (night-rest.css .night-card, 2026-11-29 user decision: as 「ホテルで休みました。」) on the
+   night colour with the city at night behind it (NightBackdrop), the record in white words in the middle. */
+.night-card.resume-recap { background: var(--ds-night); }
 /* The night's veil at once (no dusk: it is not the night falling). */
 .resume-recap .night-backdrop::after { animation: none; }
-/* Centred in the room under the header; from its top when it does not fit (auto margins). */
-.resume-recap-content {
-  margin: auto;
-  width: 100%;
-  max-width: var(--ds-card-narrow);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  animation: ds-rise-in var(--motion-long) var(--ease-out) both;
-}
-.resume-recap.is-reduced, .resume-recap.is-reduced .resume-recap-content { animation: none; }
-@media (prefers-reduced-motion: reduce) {
-  .resume-recap, .resume-recap-content { animation: none; }
-}
 /* --ds-on-dark-muted on the night colour: about 13:1; --ds-on-dark about 16:1. */
 .resume-recap-title { margin: 0; color: var(--ds-on-dark-muted); font-size: var(--ds-text-small); font-weight: var(--ds-weight-bold); letter-spacing: var(--ds-tracking-2); }
 .resume-recap-when { margin: var(--ds-space-1) 0 0; color: var(--ds-on-dark-muted); font-size: var(--ds-text-small); line-height: var(--ds-leading-body); }

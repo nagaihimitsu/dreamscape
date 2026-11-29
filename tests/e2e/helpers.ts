@@ -764,13 +764,28 @@ export const ops = {
    * played with their first choices, back to the travel menu. Returns the saved state there.
    */
   async toFreeTimeThroughScenes(page: Page): Promise<GameState> {
-    await page.getByRole("button", { name: "街歩きへ進む", exact: true }).click();
+    await ops.leaveResult(page, "街歩きへ進む");
     const state = await playUntil(page, (current) => !current.activeEncounter && !current.occasion);
     await expect(page.getByTestId("travel-menu")).toBeVisible();
     return state;
   },
+  /**
+   * A quiz's result's way on (BattleResult, 2026-11-29): its button when the result offers several, else a tap on the
+   * result (its one way, named for screen readers in the result's words).
+   */
+  async leaveResult(page: Page, way: string | RegExp) {
+    const result = page.getByTestId("battle-result");
+    await expect(result).toBeVisible();
+    const button = result.getByRole("button", { name: way, exact: typeof way === "string" });
+    if (await button.count()) await button.click();
+    else {
+      await expect(result).toContainText(way);
+      await ops.settled(page);
+      await result.click();
+    }
+  },
   async toEpilogue(page: Page) {
-    await page.getByRole("button", { name: "エピローグへ進む", exact: true }).click();
+    await ops.leaveResult(page, "エピローグへ進む");
     await expect(page.getByTestId("city-epilogue-screen")).toBeVisible();
   },
   /**

@@ -108,7 +108,7 @@ test("恋の段階 2 offers Agra's rooftop confession (the journey's first) at n
   expect((await debugGame(page))!.romanceStage).toBe(2);
 
   await playUntil(page, (state) => state.activeBattle?.phase === "result", { source: debugGame });
-  await page.getByRole("button", { name: "街歩きへ進む", exact: true }).click();
+  await ops.leaveResult(page, "街歩きへ進む");
   const free = await playUntil(page, (state) => !state.activeBattle && !state.activeEncounter && !state.occasion, { source: debugGame });
   await expect(page.getByTestId("travel-menu")).toBeVisible();
   expect(free.completedEpisodeIds).toContain("gt_agra_main_taj_mahal");
