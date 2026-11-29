@@ -11,6 +11,14 @@ import { debugGame, expect, ops, placeSave, playUntil, savedGame, test, type Pag
 // player (or a Debug launch URL) does and saves it with its record for the gallery.
 const out = process.env.SCREENS_OUT ?? path.resolve("artifacts/screens");
 
+// The game's face (Noto Sans JP) comes from Google Fonts, which the E2E tests keep out (helpers' externalNetwork): without
+// it every shot showed the wider fallback face, whose lines break where a player's never do (2026-11-29: 「出典・権利の
+// 一覧」 on two lines only in the shots). The shots let it in (the route added last is asked first); without a network
+// the fallback face shows, as before.
+test.beforeEach(async ({ context }) => {
+  await context.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//u, (route) => route.continue());
+});
+
 async function save(page: Page, scene: string, titleJa: string, route: Shot["route"], width: number) {
   // The settled screen: no travel transition over it, every image loaded (so two runs match).
   await expect(page.getByTestId("travel-transition")).toHaveCount(0);
@@ -18,6 +26,9 @@ async function save(page: Page, scene: string, titleJa: string, route: Shot["rou
   // start loading, so ask for them now (the game itself keeps loading them lazily).
   await page.evaluate(() => { for (const image of document.images) if (image.loading === "lazy") image.loading = "eager"; });
   await expect.poll(() => page.evaluate(() => [...document.images].every((image) => image.complete))).toBe(true);
+  // The face's characters load as they are first shown (its subsets): a shot before that shows the wider fallback face,
+  // whose lines break where the game's never do (2026-11-29: 「出典・権利の一覧」 on two lines only in the shot).
+  await page.evaluate(() => document.fonts.ready);
   const file = `shots/${width}/${scene}.png`;
   mkdirSync(path.join(out, `shots/${width}`), { recursive: true });
   const image = await page.screenshot({ path: path.join(out, file), fullPage: true, animations: "disabled", caret: "hide" });

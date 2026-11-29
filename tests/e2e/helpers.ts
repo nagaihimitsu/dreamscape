@@ -346,8 +346,10 @@ export const ops = {
   async chooseJourney(page: Page, journeyId: string) {
     const select = page.getByLabel("旅行編");
     await expect(select.or(page.getByTestId("journey-context"))).toBeVisible();
-    if (!await select.isVisible()) return;
-    if (await select.inputValue() === journeyId) await page.reload();
+    // The title may show a moment before the saved game opens over it: a select gone meanwhile is that game.
+    const chosen = await select.inputValue({ timeout: 2000 }).catch(() => null);
+    if (chosen === null) return;
+    if (chosen === journeyId) await page.reload();
     else await select.selectOption(journeyId);
   },
   /**
@@ -1063,7 +1065,12 @@ async function act(page: Page, state: GameState, pick: Pick) {
     return page.getByTestId("battle-choice").first().click();
   if (encounter && !(await page.locator(nextButtons).filter({ visible: true }).count())) {
     const choose = page.locator(`[data-choice="${pick(state)}"]`);
-    if (await choose.count()) return ops.pressChoice(choose);
+    // The replies take a press only a moment after the line is whole (EncounterScreen's choiceReady): a press before
+    // that is lost, and nothing is saved.
+    if (await choose.count()) {
+      await expect(choose).toBeEnabled();
+      return ops.pressChoice(choose);
+    }
   }
   // The arrival logo finishes by itself and saves its completion.
   if (state.activeEpilogue?.kind === "arrival" && !state.activeEpilogue.logoComplete) return;

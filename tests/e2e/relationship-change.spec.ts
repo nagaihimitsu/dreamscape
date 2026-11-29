@@ -25,6 +25,8 @@ test("with Debug mode on, a date reply's relationship change shows above the sce
   await page.goto("/");
   await placeDateSave(page);
   await page.reload();
+  // The title opens the first journey in a new browser (the Indian one since #367): Milan's is chosen.
+  await ops.chooseJourney(page, "milano");
   await expect(page.getByTestId("romance-scene")).toBeVisible();
   await ops.turnOnDebugMode(page);
 
@@ -80,6 +82,8 @@ test("a reply made while Debug mode is off is not shown, not even when Debug mod
   await page.goto("/");
   await placeDateSave(page);
   await page.reload();
+  // The title opens the first journey in a new browser (the Indian one since #367): Milan's is chosen.
+  await ops.chooseJourney(page, "milano");
   await expect(page.getByTestId("romance-scene")).toBeVisible();
 
   // Off (as on every device until the password is given): the reply changes the values, nothing is shown.
