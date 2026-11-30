@@ -252,7 +252,6 @@
      hover   over Luxor
      home    a climbing turn through the west, and the flight back north: it ends south of Cairo, looking over
              the city to the fan of the delta, where the title lands */
-  const HOVER = { back: 170, up: 105, ahead: -88 };        // the eye sits north of its focus and looks down past it
   function cam3(t) {
     const C = CITY.cairo.w, X = CITY.luxor.w;
     if (t < S.dive) {
@@ -260,21 +259,24 @@
       return look([lerp(C[0] + 70, C[0] + 2, e) + 12 * Math.sin(u * 3.1), lerp(C[1] + 470, C[1] + 22, e), lerp(250, 8, e)],
         [C[0] - 12 * (1 - e), C[1] - 46 + 130 * (1 - e) * (1 - e), 30 * e], 0.10 * Math.sin(u * 2.4) * (1 - u));
     }
-    const hover = (F, k) => ({ eye: [F[0] + 18, F[1] - HOVER.back + 7 * k, HOVER.up - 1.5 * k], tgt: [F[0] + 4, F[1] + HOVER.ahead + 7 * k, 0] });
-    if (t < S.travel[0]) { const h = hover(C, t - S.dive); return look(h.eye, h.tgt, 0.02 * Math.sin(t * 0.9)); }
+    // where the eye hovers and what it looks at, from the city: over Cairo from the north, high; over Luxor from the
+    // north-west and lower, so that the temple shows its front and its side above the prints
+    const VC = { e: [18, -170, 105], g: [4, -88] }, VX = { e: [-100, -125, 58], g: [-54, -73] };
+    const hover = (F, k, V) => ({ eye: [F[0] + V.e[0], F[1] + V.e[1] + 6 * k, V.e[2] - 1.2 * k], tgt: [F[0] + V.g[0], F[1] + V.g[1] + 6 * k, 0] });
+    if (t < S.travel[0]) { const h = hover(C, t - S.dive, VC); return look(h.eye, h.tgt, 0.02 * Math.sin(t * 0.9)); }
     if (t < S.travel[1]) {
       const u = span(t, S.travel[0], S.travel[1]), e = ioCubic(u), dip = Math.pow(Math.sin(Math.PI * u), 0.8);
-      const k0 = S.travel[0] - S.dive, F = pointAt(e), A = pointAt(Math.min(1, e + 0.1));
-      const eye = [F[0] + 18 * (1 - dip), F[1] - HOVER.back + 7 * k0 * (1 - u) + 50 * dip, HOVER.up - 1.5 * k0 * (1 - u) - 62 * dip];
-      const tgt = [lerp(F[0] + 4, A[0], dip), lerp(F[1] + HOVER.ahead + 7 * k0 * (1 - u), A[1] + 40, dip), 0];
+      const F = pointAt(e), A = pointAt(Math.min(1, e + 0.1)), a = hover(F, (S.travel[0] - S.dive) * (1 - u), VC), b = hover(F, 0, VX);
+      const eye = [lerp(a.eye[0], b.eye[0], e) * (1 - dip) + F[0] * dip, lerp(a.eye[1], b.eye[1], e) + 50 * dip, lerp(a.eye[2], b.eye[2], e) * (1 - dip) + 43 * dip];
+      const tgt = [lerp(lerp(a.tgt[0], b.tgt[0], e), A[0], dip), lerp(lerp(a.tgt[1], b.tgt[1], e), A[1] + 40, dip), 0];
       return look(eye, tgt, 0.12 * Math.sin(2 * Math.PI * u) * dip);
     }
-    const h = hover(X, t - S.travel[1]);
+    const h = hover(X, t - S.travel[1], VX);
     if (t < S.home[0]) return look(h.eye, h.tgt, 0.02 * Math.sin(t * 0.9));
     const u = span(t, S.home[0], S.home[1]), e = ioCubic(u), turn = ioSine(span(u, 0, 0.62)), k = Math.max(0, t - S.home[1]);
-    const h0 = hover(X, S.home[0] - S.travel[1]), end = [C[0] + 10, C[1] + 235 - 5 * k, 98 - 1.2 * k];
+    const h0 = hover(X, S.home[0] - S.travel[1], VX), end = [C[0] + 10, C[1] + 235 - 5 * k, 98 - 1.2 * k];
     const eye = [lerp(h0.eye[0], end[0], e) - 60 * Math.sin(Math.PI * e), lerp(h0.eye[1], end[1], e), lerp(h0.eye[2], end[2], e) + 150 * Math.sin(Math.PI * e)];
-    const a = -Math.PI * turn, d = lerp(82, 275, turn);
+    const a0 = Math.atan2(VX.g[0] - VX.e[0], VX.g[1] - VX.e[1]), a = lerp(a0, -Math.PI, turn), d = lerp(Math.hypot(VX.g[0] - VX.e[0], VX.g[1] - VX.e[1]), 275, turn);
     return look(eye, [eye[0] + Math.sin(a) * d - 10 * turn, eye[1] + Math.cos(a) * d, 0], -0.3 * Math.sin(Math.PI * turn));
   }
   const proj3 = (c, x, y, z) => {
@@ -298,8 +300,7 @@
   }
   /* ---------- the great buildings, as simple solids of light ----------
      Far larger than life, so that they read from the air: the three pyramids of Giza west of Cairo (in their real
-     order along the diagonal, the Great Pyramid to the north-east), and at Luxor a temple's two pylon towers with an
-     obelisk before them. Each is a frustum (a pyramid is one whose top has no size). Faces are filled dark gold,
+     order along the diagonal, the Great Pyramid to the north-east), and at Luxor a temple (below). Each is a frustum (a pyramid is one whose top has no size). Faces are filled dark gold,
      brighter where they face the light, and their edges glow. */
   const SOLIDS = (() => {
     const frustum = (cx, cy, ax, ay, bx, by, z0, z1) => {
@@ -311,12 +312,24 @@
     out.push({ ...frustum(C[0] - 34, C[1] + 8, 17, 17, 0, 0, 0, 30), flare: 1 });       // Khufu
     out.push({ ...frustum(C[0] - 54, C[1] + 27, 16, 16, 0, 0, 0, 28), flare: 0.7 });    // Khafre
     out.push({ ...frustum(C[0] - 68, C[1] + 43, 8, 8, 0, 0, 0, 14), flare: 0.5 });      // Menkaure
-    out.push(frustum(X[0] + 5, X[1] - 8, 5.5, 3, 4.6, 2, 0, 20), frustum(X[0] + 18, X[1] - 8, 5.5, 3, 4.6, 2, 0, 20));   // the pylon's two towers
-    out.push(frustum(X[0] + 11.5, X[1] - 8, 1.6, 2.2, 1.6, 2, 0, 11));                  // the gate between them
-    out.push(frustum(X[0] + 11.5, X[1] + 4, 1.3, 1.3, 0.9, 0.9, 0, 30), { ...frustum(X[0] + 11.5, X[1] + 4, 0.9, 0.9, 0, 0, 30, 33.5), flare: 0.6 });   // the obelisk and its tip
+    /* Luxor: a temple seen from the north, as the camera comes to it. From the front: an avenue of sphinxes, two
+       obelisks and two seated colossi, the pylon (two battered towers with flared cornices and the gate between),
+       a court with a processional colonnade under its architraves, and the sanctuary at the back. */
+    const x0 = X[0] + 12, y0 = X[1] - 4, box = (cx, cy, ax, ay, z0, z1) => frustum(cx, cy, ax, ay, ax, ay, z0, z1);
+    for (const sx of [-1, 1]) {
+      out.push(frustum(x0 + sx * 11.8, y0, 9, 3.2, 7.6, 1.9, 0, 24), frustum(x0 + sx * 11.8, y0, 7.6, 1.9, 8.3, 2.6, 24, 25.6));   // a tower and its cornice
+      out.push(frustum(x0 + sx * 5.2, y0 - 9, 1.25, 1.25, 0.8, 0.8, 0, 29), { ...frustum(x0 + sx * 5.2, y0 - 9, 0.8, 0.8, 0, 0, 29, 32.5), flare: 0.55 });   // an obelisk
+      out.push(box(x0 + sx * 3.4, y0 - 5.2, 1.5, 1.7, 0, 6.5), box(x0 + sx * 3.4, y0 - 5.6, 0.85, 0.85, 6.5, 9.2));                 // a seated colossus
+      for (let k = 0; k < 7; k++) out.push(box(x0 + sx * 3.2, y0 - 15 - k * 5, 1.0, 1.7, 0, 1.7));                                     // the sphinxes
+      for (let k = 0; k < 6; k++) { const y = y0 + 7 + k * 5;                                                                          // the colonnade
+        out.push(box(x0 + sx * 4.6, y, 0.85, 0.85, 0, 14), frustum(x0 + sx * 4.6, y, 0.85, 0.85, 1.45, 1.45, 14, 16));
+        out.push(box(x0 + sx * 11, y, 0.7, 0.7, 0, 9.5), frustum(x0 + sx * 11, y, 0.7, 0.7, 1.15, 1.15, 9.5, 11)); }
+      out.push(box(x0 + sx * 4.6, y0 + 19.5, 1.2, 14.2, 16, 17.6), box(x0 + sx * 11, y0 + 19.5, 1.0, 14.2, 11, 12.2));                 // the architraves
+    }
+    out.push(box(x0, y0, 2.8, 2.6, 0, 13), frustum(x0, y0, 2.8, 2.6, 3.4, 3.1, 13, 14.4));                                             // the gate and its cornice
+    out.push(frustum(x0, y0 + 42, 9, 6.5, 8.4, 6, 0, 11), frustum(x0, y0 + 42, 8.4, 6, 9, 6.6, 11, 12.3));                             // the sanctuary
     return out;
   })();
-  const SUN = (() => { const v = [-0.45, 0.62, 0.64], l = Math.hypot(...v); return v.map(x => x / l); })();   // where the faces' light comes from
   function drawSolids(c, t) {
     const cam = q => { const dx = q[0] - c.eye[0], dy = q[1] - c.eye[1], dz = q[2] - c.eye[2]; return [dx * c.r[0] + dy * c.r[1] + dz * c.r[2], dx * c.up[0] + dy * c.up[1] + dz * c.up[2], dx * c.f[0] + dy * c.f[1] + dz * c.f[2]]; };
     const NEAR = 2.5, sc = q => [W / 2 + q[0] * FOCAL / q[2], H * 0.46 - q[1] * FOCAL / q[2]];
@@ -335,7 +348,7 @@
           if (u[2] >= NEAR) clipped.push(u);
           if ((u[2] >= NEAR) !== (w[2] >= NEAR)) { const k = (NEAR - u[2]) / (w[2] - u[2]); clipped.push(u.map((x, j) => x + (w[j] - x) * k)); } }
         if (clipped.length < 3) continue;
-        list.push({ depth: cam(m)[2], pts: clipped.map(sc), shade: 0.22 + 0.78 * Math.max(0, n[0] * SUN[0] + n[1] * SUN[1] + n[2] * SUN[2]) });
+        list.push({ depth: cam(m)[2], pts: clipped.map(sc), shade: (n[0] < 0 ? 1 : 0.34) * n[0] * n[0] + 0.7 * n[1] * n[1] + 0.52 * n[2] * n[2] });   // west faces bright, east faces dim, north and south between, tops a little darker
       }
     }
     list.sort((a, b) => b.depth - a.depth);
