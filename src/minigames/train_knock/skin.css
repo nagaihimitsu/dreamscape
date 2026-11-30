@@ -1,0 +1,89 @@
+/* The sleeper's knock field (Skin.tsx): the grey panelled wall of the compartment, a door at the left (the attendant's
+   knock shakes it and lights three notches), a window at the right with the night's lights streaming by, rings spreading
+   from her spot on the wall and from the player's under it, whose turn it is as two small figures, and the track's joint
+   ticking at the bottom. Over the scene's picture. Everything the play judges has a dark edge or a white one. */
+/* The colours of this game's things, named once (docs/14 「デザインの決まり」). */
+:root {
+  --train-knock-wall-fill: rgba(150, 152, 156, 0.88);
+  --train-knock-seam-line: rgba(60, 62, 66, 0.5);
+  --train-knock-window-fill: #2a2c31;
+  --train-knock-window-edge: #d9dadc;
+  --train-knock-door-fill: #7d8085;
+  --train-knock-door-edge: #2c2d30;
+  --train-knock-handle-fill: #d9dadc;
+  --train-knock-notch-off: rgba(255, 255, 255, 0.16);
+  --train-knock-notch-on: #ffffff;
+  --train-knock-ring-her: #ffffff;
+  --train-knock-ring-edge: #2c2d30;
+  --train-knock-ring-you: #2c2d30;
+  --train-knock-spot-fill: #eeeeee;
+  --train-knock-light-dot: rgba(255, 255, 255, 0.7);
+  --train-knock-turn-off: rgba(255, 255, 255, 0.3);
+  --train-knock-turn-on: #ffffff;
+  --train-knock-joint-fill: #ffffff;
+}
+.mg-train-knock { position: absolute; inset: 0; overflow: hidden; container-type: size; }
+.mg-train-knock-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mg-train-knock-wall { fill: var(--train-knock-wall-fill); }
+.mg-train-knock-seams { fill: none; stroke: var(--train-knock-seam-line); stroke-width: 0.4; }
+.mg-train-knock-window { fill: var(--train-knock-window-fill); stroke: var(--train-knock-window-edge); stroke-width: 0.8; }
+.mg-train-knock-door-leaf { fill: var(--train-knock-door-fill); stroke: var(--train-knock-door-edge); stroke-width: 0.6; }
+.mg-train-knock-handle { fill: var(--train-knock-handle-fill); stroke: var(--train-knock-door-edge); stroke-width: 0.3; }
+.mg-train-knock-notch { fill: var(--train-knock-notch-off); stroke: var(--train-knock-door-edge); stroke-width: 0.3; }
+.mg-train-knock-notch[data-lit] { fill: var(--train-knock-notch-on); }
+/* The door shakes at each of the attendant's knocks (not with less motion: the notches still light). */
+.mg-train-knock-door { transform-box: fill-box; transform-origin: 100% 50%; }
+.mg-train-knock-door[data-knock="yes"] { animation: mg-train-knock-shake 110ms linear infinite alternate; }
+@keyframes mg-train-knock-shake { from { translate: -0.7px 0; } to { translate: 0.7px 0; } }
+/* The rings: hers white with a dark edge and solid; the player's dark (dashed when the knock met nothing). */
+.mg-train-knock-ring-her, .mg-train-knock-ring-you { fill: none; opacity: 0; }
+.mg-train-knock-ring-her { stroke: var(--train-knock-ring-her); stroke-width: 1.2; filter: drop-shadow(0 0.4px 0 var(--train-knock-ring-edge)); }
+.mg-train-knock-ring-you { stroke: var(--train-knock-ring-you); stroke-width: 1.2; stroke-dasharray: 1.4 1.2; }
+.mg-train-knock-ring-you[data-met="yes"] { stroke-dasharray: none; stroke-width: 1.6; }
+.mg-train-knock-spot { fill: var(--train-knock-spot-fill); stroke: var(--train-knock-ring-edge); stroke-width: 0.35; }
+.mg-train-knock-spot-you { fill: none; stroke-dasharray: 0.8 0.7; }
+/* The window's lights: dots streaming left across it (still with less motion). */
+.mg-train-knock-lights {
+  position: absolute;
+  left: 72%;
+  top: 14%;
+  width: 22%;
+  height: 34%;
+  background-image: radial-gradient(circle, var(--train-knock-light-dot) 0 18%, transparent 22%);
+  background-size: 34% 44%;
+  animation: mg-train-knock-stream 900ms linear infinite;
+  pointer-events: none;
+}
+@keyframes mg-train-knock-stream { from { background-position: 0 0; } to { background-position: -34% 0; } }
+.mg-train-knock[data-still] .mg-train-knock-lights { animation: none; }
+/* Whose turn it is: her small figure in her call, the player's in the answer (a round head over shoulders). */
+.mg-train-knock-turns { position: absolute; left: 50%; bottom: 14%; display: flex; gap: var(--ds-space-4); transform: translateX(-50%); pointer-events: none; }
+.mg-train-knock-turn {
+  position: relative;
+  display: block;
+  width: 7cqw;
+  height: 9cqw;
+  border-radius: 50% 50% 0 0 / 60% 60% 0 0;
+  background: var(--train-knock-turn-off);
+  border: var(--ds-edge-thin) solid var(--train-knock-door-edge);
+  transition: background-color 90ms linear;
+}
+.mg-train-knock-turn[data-on] { background: var(--train-knock-turn-on); }
+.mg-train-knock-turn-you { border-style: dashed; }
+.mg-train-knock[data-still] .mg-train-knock-turn { transition: none; }
+/* The track's joint: a small white bar at the bottom, pulsing each time it ticks (the beat to hold on to). */
+.mg-train-knock-joint {
+  position: absolute;
+  left: 50%;
+  bottom: 5%;
+  width: 14cqw;
+  height: 0;
+  border-top: var(--ds-edge-thick) solid var(--train-knock-joint-fill);
+  border-radius: var(--ds-radius-pill);
+  filter: drop-shadow(0 1px 0 var(--train-knock-ring-edge));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.mg-train-knock-joint[data-tick] { animation: mg-train-knock-tick 300ms ease-out both; }
+@keyframes mg-train-knock-tick { from { transform: translateX(-50%) scaleX(1.5); opacity: 1; } to { transform: translateX(-50%) scaleX(1); opacity: 0.45; } }
+.mg-train-knock[data-still] .mg-train-knock-joint { animation: none; }

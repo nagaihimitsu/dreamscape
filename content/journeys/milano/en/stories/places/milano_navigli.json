@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "who": "narrator",
+      "ja": "ナヴィリオの夜。向こう岸の声が水を越えてくる。隣の足音だけ、ときどき半拍遅れる。",
+      "en": "Night in the Navigli. Voices from the other bank came across the water. Only the footsteps beside you were sometimes half a beat late."
+    },
+    {
+      "who": "heroine",
+      "ja": "さっきから歩幅を合わせようとして、歩き方を忘れました",
+      "en": "I've been trying to match your steps for a while. Now I forgot how to walk."
+    },
+    {
+      "who": "player",
+      "ja": "どうりで右足だけ偉そうだった",
+      "en": "No wonder your right foot looked so proud of itself."
+    },
+    {
+      "who": "heroine",
+      "ja": "見てたの、それ。先に言ってよ",
+      "en": "You saw that? You should have told me!"
+    },
+    {
+      "who": "heroine",
+      "ja": "運河沿いには、家の入口をつなぐ共同の廊下がある建物もあるんだって。つい窓を見ちゃう",
+      "en": "Some buildings by the canal have a shared hallway that connects the doors of the homes. I can't stop looking at the windows."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は水際から一人分あけて歩く。",
+      "en": "She walked with room for one person between her and the edge of the water."
+    },
+    {
+      "who": "narrator",
+      "ja": "二つの足音がそろった瞬間だけ、彼女がこちらの手を見た。",
+      "en": "Only when your footsteps matched for a moment did she look at your hand."
+    },
+    {
+      "who": "choice",
+      "ja": "「三歩だけ競争しよう」",
+      "en": "“Let's race. Just three steps.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "競争すると余計に頑張っちゃうよ。今日はゆっくりがいい",
+      "en": "If we race, I'll try way too hard. Today I want to go slow."
+    },
+    {
+      "who": "heroine",
+      "ja": "三歩なら勝つ。よーい、って言った人がもう一歩出てるから",
+      "en": "Three steps? I'll win. Look, the one who said “ready” is already a step ahead."
+    },
+    {
+      "who": "choice",
+      "ja": "「先に歩いてみて」",
+      "en": "“Try walking ahead of me.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "先頭はちょっと恥ずかしい。一緒にいて、遅くなったらそのままで",
+      "en": "Going first is a little embarrassing. Stay with me, and if I get slow, just let me be slow."
+    },
+    {
+      "who": "heroine",
+      "ja": "じゃあ、この辺。わたし、運河側だといつも遅くなる",
+      "en": "Then, about here. I always get slow on the canal side."
+    },
+    {
+      "who": "choice",
+      "ja": "「別々の歩幅で並べるよ」",
+      "en": "“We can walk side by side with different steps.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "言うのは簡単なんだけど、つい見ちゃうんだよね、隣の足",
+      "en": "That's easy to say, but I keep looking at the feet next to me."
+    },
+    {
+      "who": "heroine",
+      "ja": "それ、やってみたかった。合わなくなったら橋で待とう",
+      "en": "I wanted to try that. If we get out of step, let's wait for each other at the bridge."
+    },
+    {
+      "who": "narrator",
+      "ja": "橋の手前で彼女が止まった。立ち飲みの輪を避けたのかと思ったら、手すりの向こうを見ていた。",
+      "en": "Just before the bridge, she stopped. You thought she was going around a group drinking on the street, but she was looking past the railing."
+    },
+    {
+      "who": "heroine",
+      "ja": "わたしがゆっくりなの、疲れたからだと思った？",
+      "en": "Did you think I was slow because I'm tired?"
+    },
+    {
+      "who": "choice",
+      "ja": "「少しそう思った」",
+      "en": "“A little, yes.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "少し、か。……疲れてはいないよ。今は、橋から水を見たいだけ",
+      "en": "A little, huh. ...I'm not tired. Right now, I just want to look at the water from the bridge."
+    },
+    {
+      "who": "heroine",
+      "ja": "正解は半分。疲れたのと、まだ帰りたくないのと",
+      "en": "Half right. I'm tired, and I don't want to go back yet."
+    },
+    {
+      "who": "choice",
+      "ja": "「早く帰りたくなかった？」",
+      "en": "“You didn't want to go back so soon?”"
+    },
+    {
+      "who": "heroine",
+      "ja": "気持ちまで先回りしないで。言いたくなったら自分で言うね",
+      "en": "Don't run ahead of my feelings. When I want to say it, I'll say it myself."
+    },
+    {
+      "who": "heroine",
+      "ja": "……それをそっちが先に言うの、ずるい。うん、もう少し",
+      "en": "...That's not fair, you saying it first. Yes. A little longer."
+    },
+    {
+      "who": "choice",
+      "ja": "「腰掛けて、答えを待つ」",
+      "en": "Sit down and wait for her answer."
+    },
+    {
+      "who": "heroine",
+      "ja": "座らずに、そばで立っててくれる？　今そこで灯りが切れそう",
+      "en": "Can you stand next to me instead of sitting? I think that light is about to go out."
+    },
+    {
+      "who": "heroine",
+      "ja": "ありがとう。座った途端、もう一周する元気が出てきた。困ったね",
+      "en": "Thanks. The moment I sat down, I got enough energy for one more walk around. Now what do we do?"
+    },
+    {
+      "who": "narrator",
+      "ja": "橋の上だけは、どちらの足音も聞こえなかった。",
+      "en": "On the bridge, you couldn't hear either of your footsteps."
+    },
+    {
+      "who": "narrator",
+      "ja": "橋を下りて、二人は違う速さで同じ角を曲がった。",
+      "en": "Down from the bridge, the two of you turned the same corner at different speeds."
+    },
+    {
+      "who": "narrator",
+      "ja": "洗濯屋小路の石の洗い場の近くに、子どもの赤い手袋が落ちていた。拾った彼女が、しゃがんだまま止まる。",
+      "en": "Near the stone washing place in Vicolo dei Lavandai, a child's red glove lay on the ground. She picked it up and stopped, still crouching."
+    },
+    {
+      "who": "heroine",
+      "ja": "遠くから見える所に掛けたい。でも、子どもの目の高さって、ここなんだね",
+      "en": "I want to hang it where people can see it from far away. But a child's eyes are down here, aren't they?"
+    },
+    {
+      "who": "heroine",
+      "ja": "この傾いた石、昔は洗濯する人たちが水を引いて使ってたんだって。手袋を置いたら濡れちゃうかな",
+      "en": "Long ago, people doing laundry brought water to these slanted stones. If I put the glove here, will it get wet?"
+    },
+    {
+      "who": "player",
+      "ja": "僕らの見やすいところが、いちばんとは限らないか",
+      "en": "The place that's easy for us to see isn't always the best, huh."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は手袋の濡れていない方だけをつまんだ。",
+      "en": "She held only the dry part of the glove."
+    },
+    {
+      "who": "narrator",
+      "ja": "こちらが隣にしゃがんだので、彼女は額がぶつかる寸前で笑った。",
+      "en": "You crouched down next to her, and she laughed as your heads almost bumped."
+    },
+    {
+      "who": "choice",
+      "ja": "「低い所で手に持って待つ」",
+      "en": "Hold it down low and wait."
+    },
+    {
+      "who": "heroine",
+      "ja": "一人で十分だよ。少し先で、片手が寒そうな人を見てて",
+      "en": "I can do this alone. Go a little ahead and look for someone with one cold hand."
+    },
+    {
+      "who": "heroine",
+      "ja": "わたしも横にいよう。二人ともこの姿勢だと、何か隠してる人みたいだけど",
+      "en": "I'll stay next to you. With both of us down like this, we look like we're hiding something, though."
+    },
+    {
+      "who": "choice",
+      "ja": "「片手だけ寒い人を探そう」",
+      "en": "“Let's look for someone with one cold hand.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "見ただけで当てるより、いま来た道にいるか見てみたい",
+      "en": "Instead of guessing just by looking, I want to check the way we came."
+    },
+    {
+      "who": "heroine",
+      "ja": "いい観察。……あの人、片方だけ手をポケットに。あ、大人だった",
+      "en": "Good idea. ...That person has only one hand in a pocket. Oh, it's a grown-up."
+    },
+    {
+      "who": "choice",
+      "ja": "「見つけやすい場所を一緒に選ぶ」",
+      "en": "Pick a spot together where it's easy to find."
+    },
+    {
+      "who": "heroine",
+      "ja": "わたしはここで手渡したい。少し待ってもいい？",
+      "en": "I want to hand it over right here. Can we wait a little?"
+    },
+    {
+      "who": "heroine",
+      "ja": "うん。勝手に持って遠くへ行く前に、それがいい",
+      "en": "Yes. That's better than carrying it far away on our own."
+    },
+    {
+      "who": "narrator",
+      "ja": "洗い場の石には、人がそこで働いていた頃の傾きが残っている。彼女が同じ高さに手を置いた。",
+      "en": "The stones of the washing place still had the slant from the days when people worked there. She put her hand at the same height."
+    },
+    {
+      "who": "narrator",
+      "ja": "小路の奥から、親子連れが足もとを見ながら戻ってきた。子どもの片手だけが、むき出しだった。",
+      "en": "From the end of the lane, a parent and child came back, looking at the ground. Only one of the child's hands was bare."
+    },
+    {
+      "who": "heroine",
+      "ja": "持ち主、見つかった。なのに、立ちたくない。いまの高さだと、水の色がちょっと違う",
+      "en": "We found the owner. But I don't want to stand up. From down here, the water is a slightly different color."
+    },
+    {
+      "who": "choice",
+      "ja": "「その目線、貸して」",
+      "en": "“Let me borrow your view.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "真似して転ばないで。濡れてない場所で見よう",
+      "en": "Don't copy me and fall over. Let's look from a dry spot."
+    },
+    {
+      "who": "heroine",
+      "ja": "貸し出し無料。返すときは、膝に手をついてゆっくりね",
+      "en": "It's free to borrow. When you give it back, put your hands on your knees and go slowly."
+    },
+    {
+      "who": "choice",
+      "ja": "「待ててよかった」",
+      "en": "“I'm glad we could wait.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "もう少し待ちたかったな。手袋じゃなくて、この景色に",
+      "en": "I wanted to wait a little longer. Not for the glove. For this view."
+    },
+    {
+      "who": "heroine",
+      "ja": "うん。何もしないで待つの、わたしは意外と苦手。付き合ってくれてありがとう",
+      "en": "Yes. I'm actually bad at waiting and doing nothing. Thanks for staying with me."
+    },
+    {
+      "who": "choice",
+      "ja": "「先に立って手を貸す」",
+      "en": "Stand up first and give her a hand."
+    },
+    {
+      "who": "heroine",
+      "ja": "大丈夫、自分で立てる。隣が空いてたほうが立ちやすいよ",
+      "en": "It's okay, I can stand by myself. It's easier when there's space next to me."
+    },
+    {
+      "who": "heroine",
+      "ja": "ありがとう。……思ったよりちゃんと握っちゃった",
+      "en": "Thank you. ...I held on tighter than I meant to."
+    },
+    {
+      "who": "narrator",
+      "ja": "立ち上がりながら、彼女はこちらの膝についた砂を指さした。",
+      "en": "As she stood up, she pointed at the sand on your knee."
+    },
+    {
+      "who": "narrator",
+      "ja": "{heroine_name}が手袋を差し出すと、子どもはその場で片手にはめた。",
+      "en": "When {heroine_name} held out the glove, the child put it on right there."
+    },
+    {
+      "who": "narrator",
+      "ja": "去っていく子どもの両手で、赤い手袋が揺れた。二人は水に近い道を選んだ。",
+      "en": "The child walked away, a red glove on each hand, swinging. The two of you took the path close to the water."
+    },
+    {
+      "ja": "拍を外して歩く",
+      "en": "Walking Off the Beat"
+    },
+    {
+      "ja": "片方だけの手袋",
+      "en": "Just One Glove"
+    }
+  ]
+}

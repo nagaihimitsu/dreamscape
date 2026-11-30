@@ -40,6 +40,10 @@ INCLUDE modules.ink
     # reaction: heroine,surprised_big,exclamation
     # voice: gt_agra_date_guru_ka_taal_002
     ハルバンスさん！　どうして、アーグラに？
+    # speaker: narrator
+    デリーのバングラー・サーヒブで、ローティーの生地を一緒に丸めた老人だ。
+    # speaker: narrator
+    彼女の丸めた一枚目を見て、これはインドだ、と言った人。
 - else:
     # speaker: narrator
     奥の長い敷物の端から、大きな声が飛んできた。

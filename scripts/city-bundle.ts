@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { citySchema, dateCatalogSchema, presentationSchema } from "../src/content/schemas";
 import { travelCatalogSchema, travelSettingsSchema } from "../src/content/travel-schemas";
-import { tourismCatalogSchema } from "../src/content/tourism-schemas";
+import { observationPhotoIds, tourismCatalogSchema } from "../src/content/tourism-schemas";
 import { dateDestinationsSchema } from "../src/content/date-destinations";
 import { loadContentSources, parseCatalog, readJourneyCatalog, requireCity } from "./content-sources";
 import { buildContent } from "./content-pipeline";
@@ -67,7 +67,7 @@ export function exportCityBundle(root: string, cityId: string): CityBundle {
     backgrounds[id] = presentation.backgrounds[id];
   }
   const assetIds = new Set(Object.values(backgrounds).map((item) => item.imageAssetId).filter((item): item is string => !!item));
-  for (const landmark of landmarks) assetIds.add(landmark.imageAssetId);
+  for (const landmark of landmarks) for (const assetId of observationPhotoIds(landmark)) assetIds.add(assetId);
   const assets = tourism.assets.filter((item) => assetIds.has(item.id));
   if (assets.length !== assetIds.size) throw new Error(`都市 ${cityId} が使う画像の登録（assets）が足りません。`);
   let transitDecisions: unknown[] | null = null;

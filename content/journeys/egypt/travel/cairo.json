@@ -1027,6 +1027,62 @@
           "claimJa": "ツアーで行く地点。訪問枠は 08:00〜16:00（最終入場）とした（ゲーム用）。"
         }
       ]
+    },
+    {
+      "id": "cairo_serapeum",
+      "cityId": "cairo",
+      "nameJa": "セラペウム",
+      "nameEn": "Serapeum of Saqqara",
+      "descriptionJa": "サッカラの台地の砂の下に掘られた、聖なる牛アピスの墓の回廊。石の棺が並ぶ。",
+      "heroineLinesJa": [
+        "牛のお墓が、地面の下にあるんだって。どうやって見つけたんだろう"
+      ],
+      "latitude": 29.87611,
+      "longitude": 31.21,
+      "backgroundId": "eg_bg_cairo_serapeum",
+      "landmarkIds": [
+        "cairo_serapeum"
+      ],
+      "openingWindows": [
+        {
+          "start": 480,
+          "end": 960
+        }
+      ],
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Serapeum of Saqqara（記事の座標）",
+          "url": "https://en.wikipedia.org/wiki/Serapeum_of_Saqqara",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "セラペウムの座標（29°52′34″N 31°12′36″E）を、ゲーム用の代表点にした。訪問者の入口や券売所の位置ではない。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Serapeum of Saqqara",
+          "url": "https://en.wikipedia.org/wiki/Serapeum_of_Saqqara",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "アピスの牛を葬った地下の回廊。石の棺は、ふたを除いて約40トン。大回廊の大部分は、いま観光で入れる。"
+        },
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "Saqqara",
+          "url": "https://egymonuments.gov.eg/en/archaeological-sites/saqqara",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "サッカラは毎日 08:00〜16:00。外国人大人の券は、サッカラ地区 EGP 600、セラペウムは別に EGP 340。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "セラペウムの訪問枠と入場料（ゲーム用）",
+          "url": "https://egymonuments.gov.eg",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "訪問枠はサッカラ地区と同じ 08:00〜16:00 とした（セラペウムだけの時間は公式のページにない）。入場料はセラペウムの券2枚の EGP 680 とした。セラペウムは地区の中にあり、地区の券（600）も要ると考えられるが、公式のページは明記していない。ゲームでは、地図に出る前にサッカラの本筋で地区の券を払っているので、重ねて取らない（ゲーム用。バランス調整で見直す）。"
+        }
+      ]
     }
   ],
   "routes": [
@@ -12249,6 +12305,1216 @@
           "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分（ルクソールの短い乗車の相場に合わせた式。カイロの料金表は見つからなかった）。時間は探して値段を決める5分＋最初の10kmを時速20km、その先を時速40kmとして5分単位で切り上げ。実際の運賃・時間ではない。"
         }
       ]
+    },
+    {
+      "fromPlaceId": "cairo_serapeum",
+      "toPlaceId": "cairo_serapeum",
+      "mode": "walk",
+      "minutes": 0,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "同じ地点の移動",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "同じ地点の中の移動は0分・0円とするゲームの決まり。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_serapeum",
+      "toPlaceId": "cairo_hotel",
+      "mode": "taxi",
+      "minutes": 65,
+      "cost": 330,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロでは Uber が使え、白いタクシーはメーター付きだが使わないことも多い。Uber の運転手を時間で借りると1時間 EGP 600〜800 ほど（2026年）。2026年の配車アプリの料金表は見つからなかった（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-30 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（カイロ）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分（ルクソールの短い乗車の相場に合わせた式。カイロの料金表は見つからなかった）。時間は探して値段を決める5分＋最初の10kmを時速20km、その先を時速40kmとして5分単位で切り上げ。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_hotel",
+      "toPlaceId": "cairo_serapeum",
+      "mode": "taxi",
+      "minutes": 65,
+      "cost": 330,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロでは Uber が使え、白いタクシーはメーター付きだが使わないことも多い。Uber の運転手を時間で借りると1時間 EGP 600〜800 ほど（2026年）。2026年の配車アプリの料金表は見つからなかった（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-30 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（カイロ）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分（ルクソールの短い乗車の相場に合わせた式。カイロの料金表は見つからなかった）。時間は探して値段を決める5分＋最初の10kmを時速20km、その先を時速40kmとして5分単位で切り上げ。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_serapeum",
+      "toPlaceId": "cairo_great_sphinx",
+      "mode": "taxi",
+      "minutes": 50,
+      "cost": 230,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロでは Uber が使え、白いタクシーはメーター付きだが使わないことも多い。Uber の運転手を時間で借りると1時間 EGP 600〜800 ほど（2026年）。2026年の配車アプリの料金表は見つからなかった（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-30 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（カイロ）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分（ルクソールの短い乗車の相場に合わせた式。カイロの料金表は見つからなかった）。時間は探して値段を決める5分＋最初の10kmを時速20km、その先を時速40kmとして5分単位で切り上げ。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_great_sphinx",
+      "toPlaceId": "cairo_serapeum",
+      "mode": "taxi",
+      "minutes": 50,
+      "cost": 230,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロでは Uber が使え、白いタクシーはメーター付きだが使わないことも多い。Uber の運転手を時間で借りると1時間 EGP 600〜800 ほど（2026年）。2026年の配車アプリの料金表は見つからなかった（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-30 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（カイロ）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分（ルクソールの短い乗車の相場に合わせた式。カイロの料金表は見つからなかった）。時間は探して値段を決める5分＋最初の10kmを時速20km、その先を時速40kmとして5分単位で切り上げ。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_serapeum",
+      "toPlaceId": "cairo_gem",
+      "mode": "taxi",
+      "minutes": 60,
+      "cost": 270,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロでは Uber が使え、白いタクシーはメーター付きだが使わないことも多い。Uber の運転手を時間で借りると1時間 EGP 600〜800 ほど（2026年）。2026年の配車アプリの料金表は見つからなかった（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-30 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（カイロ）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分（ルクソールの短い乗車の相場に合わせた式。カイロの料金表は見つからなかった）。時間は探して値段を決める5分＋最初の10kmを時速20km、その先を時速40kmとして5分単位で切り上げ。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_gem",
+      "toPlaceId": "cairo_serapeum",
+      "mode": "taxi",
+      "minutes": 60,
+      "cost": 270,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロでは Uber が使え、白いタクシーはメーター付きだが使わないことも多い。Uber の運転手を時間で借りると1時間 EGP 600〜800 ほど（2026年）。2026年の配車アプリの料金表は見つからなかった（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-30 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（カイロ）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分（ルクソールの短い乗車の相場に合わせた式。カイロの料金表は見つからなかった）。時間は探して値段を決める5分＋最初の10kmを時速20km、その先を時速40kmとして5分単位で切り上げ。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_serapeum",
+      "toPlaceId": "cairo_saqqara",
+      "mode": "walk",
+      "minutes": 27,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-30 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_serapeum",
+      "toPlaceId": "cairo_saqqara",
+      "mode": "taxi",
+      "minutes": 10,
+      "cost": 50,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロでは Uber が使え、白いタクシーはメーター付きだが使わないことも多い。Uber の運転手を時間で借りると1時間 EGP 600〜800 ほど（2026年）。2026年の配車アプリの料金表は見つからなかった（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-30 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（カイロ）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分（ルクソールの短い乗車の相場に合わせた式。カイロの料金表は見つからなかった）。時間は探して値段を決める5分＋最初の10kmを時速20km、その先を時速40kmとして5分単位で切り上げ。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_saqqara",
+      "toPlaceId": "cairo_serapeum",
+      "mode": "walk",
+      "minutes": 27,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-30 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_saqqara",
+      "toPlaceId": "cairo_serapeum",
+      "mode": "taxi",
+      "minutes": 10,
+      "cost": 50,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロでは Uber が使え、白いタクシーはメーター付きだが使わないことも多い。Uber の運転手を時間で借りると1時間 EGP 600〜800 ほど（2026年）。2026年の配車アプリの料金表は見つからなかった（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-30 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（カイロ）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分（ルクソールの短い乗車の相場に合わせた式。カイロの料金表は見つからなかった）。時間は探して値段を決める5分＋最初の10kmを時速20km、その先を時速40kmとして5分単位で切り上げ。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_serapeum",
+      "toPlaceId": "cairo_citadel",
+      "mode": "taxi",
+      "minutes": 70,
+      "cost": 370,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロでは Uber が使え、白いタクシーはメーター付きだが使わないことも多い。Uber の運転手を時間で借りると1時間 EGP 600〜800 ほど（2026年）。2026年の配車アプリの料金表は見つからなかった（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-30 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（カイロ）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分（ルクソールの短い乗車の相場に合わせた式。カイロの料金表は見つからなかった）。時間は探して値段を決める5分＋最初の10kmを時速20km、その先を時速40kmとして5分単位で切り上げ。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_citadel",
+      "toPlaceId": "cairo_serapeum",
+      "mode": "taxi",
+      "minutes": 70,
+      "cost": 360,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロでは Uber が使え、白いタクシーはメーター付きだが使わないことも多い。Uber の運転手を時間で借りると1時間 EGP 600〜800 ほど（2026年）。2026年の配車アプリの料金表は見つからなかった（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-30 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（カイロ）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分（ルクソールの短い乗車の相場に合わせた式。カイロの料金表は見つからなかった）。時間は探して値段を決める5分＋最初の10kmを時速20km、その先を時速40kmとして5分単位で切り上げ。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_serapeum",
+      "toPlaceId": "cairo_islamic_cairo",
+      "mode": "taxi",
+      "minutes": 70,
+      "cost": 360,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロでは Uber が使え、白いタクシーはメーター付きだが使わないことも多い。Uber の運転手を時間で借りると1時間 EGP 600〜800 ほど（2026年）。2026年の配車アプリの料金表は見つからなかった（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-30 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（カイロ）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分（ルクソールの短い乗車の相場に合わせた式。カイロの料金表は見つからなかった）。時間は探して値段を決める5分＋最初の10kmを時速20km、その先を時速40kmとして5分単位で切り上げ。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_islamic_cairo",
+      "toPlaceId": "cairo_serapeum",
+      "mode": "taxi",
+      "minutes": 70,
+      "cost": 360,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロでは Uber が使え、白いタクシーはメーター付きだが使わないことも多い。Uber の運転手を時間で借りると1時間 EGP 600〜800 ほど（2026年）。2026年の配車アプリの料金表は見つからなかった（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-30 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（カイロ）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分（ルクソールの短い乗車の相場に合わせた式。カイロの料金表は見つからなかった）。時間は探して値段を決める5分＋最初の10kmを時速20km、その先を時速40kmとして5分単位で切り上げ。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_serapeum",
+      "toPlaceId": "cairo_khan_el_khalili",
+      "mode": "taxi",
+      "minutes": 70,
+      "cost": 350,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロでは Uber が使え、白いタクシーはメーター付きだが使わないことも多い。Uber の運転手を時間で借りると1時間 EGP 600〜800 ほど（2026年）。2026年の配車アプリの料金表は見つからなかった（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-30 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（カイロ）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分（ルクソールの短い乗車の相場に合わせた式。カイロの料金表は見つからなかった）。時間は探して値段を決める5分＋最初の10kmを時速20km、その先を時速40kmとして5分単位で切り上げ。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_khan_el_khalili",
+      "toPlaceId": "cairo_serapeum",
+      "mode": "taxi",
+      "minutes": 70,
+      "cost": 370,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロでは Uber が使え、白いタクシーはメーター付きだが使わないことも多い。Uber の運転手を時間で借りると1時間 EGP 600〜800 ほど（2026年）。2026年の配車アプリの料金表は見つからなかった（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-30 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（カイロ）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分（ルクソールの短い乗車の相場に合わせた式。カイロの料金表は見つからなかった）。時間は探して値段を決める5分＋最初の10kmを時速20km、その先を時速40kmとして5分単位で切り上げ。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_serapeum",
+      "toPlaceId": "cairo_coptic_cairo",
+      "mode": "taxi",
+      "minutes": 65,
+      "cost": 310,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロでは Uber が使え、白いタクシーはメーター付きだが使わないことも多い。Uber の運転手を時間で借りると1時間 EGP 600〜800 ほど（2026年）。2026年の配車アプリの料金表は見つからなかった（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-30 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（カイロ）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分（ルクソールの短い乗車の相場に合わせた式。カイロの料金表は見つからなかった）。時間は探して値段を決める5分＋最初の10kmを時速20km、その先を時速40kmとして5分単位で切り上げ。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_coptic_cairo",
+      "toPlaceId": "cairo_serapeum",
+      "mode": "taxi",
+      "minutes": 60,
+      "cost": 290,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロでは Uber が使え、白いタクシーはメーター付きだが使わないことも多い。Uber の運転手を時間で借りると1時間 EGP 600〜800 ほど（2026年）。2026年の配車アプリの料金表は見つからなかった（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-30 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（カイロ）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分（ルクソールの短い乗車の相場に合わせた式。カイロの料金表は見つからなかった）。時間は探して値段を決める5分＋最初の10kmを時速20km、その先を時速40kmとして5分単位で切り上げ。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_serapeum",
+      "toPlaceId": "cairo_giza_pyramids",
+      "mode": "taxi",
+      "minutes": 55,
+      "cost": 240,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロでは Uber が使え、白いタクシーはメーター付きだが使わないことも多い。Uber の運転手を時間で借りると1時間 EGP 600〜800 ほど（2026年）。2026年の配車アプリの料金表は見つからなかった（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-30 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（カイロ）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分（ルクソールの短い乗車の相場に合わせた式。カイロの料金表は見つからなかった）。時間は探して値段を決める5分＋最初の10kmを時速20km、その先を時速40kmとして5分単位で切り上げ。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_giza_pyramids",
+      "toPlaceId": "cairo_serapeum",
+      "mode": "taxi",
+      "minutes": 50,
+      "cost": 230,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロでは Uber が使え、白いタクシーはメーター付きだが使わないことも多い。Uber の運転手を時間で借りると1時間 EGP 600〜800 ほど（2026年）。2026年の配車アプリの料金表は見つからなかった（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-30 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（カイロ）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分（ルクソールの短い乗車の相場に合わせた式。カイロの料金表は見つからなかった）。時間は探して値段を決める5分＋最初の10kmを時速20km、その先を時速40kmとして5分単位で切り上げ。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_serapeum",
+      "toPlaceId": "cairo_nile_felucca",
+      "mode": "taxi",
+      "minutes": 70,
+      "cost": 340,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロでは Uber が使え、白いタクシーはメーター付きだが使わないことも多い。Uber の運転手を時間で借りると1時間 EGP 600〜800 ほど（2026年）。2026年の配車アプリの料金表は見つからなかった（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-30 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（カイロ）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分（ルクソールの短い乗車の相場に合わせた式。カイロの料金表は見つからなかった）。時間は探して値段を決める5分＋最初の10kmを時速20km、その先を時速40kmとして5分単位で切り上げ。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nile_felucca",
+      "toPlaceId": "cairo_serapeum",
+      "mode": "taxi",
+      "minutes": 65,
+      "cost": 320,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロでは Uber が使え、白いタクシーはメーター付きだが使わないことも多い。Uber の運転手を時間で借りると1時間 EGP 600〜800 ほど（2026年）。2026年の配車アプリの料金表は見つからなかった（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-30 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（カイロ）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分（ルクソールの短い乗車の相場に合わせた式。カイロの料金表は見つからなかった）。時間は探して値段を決める5分＋最初の10kmを時速20km、その先を時速40kmとして5分単位で切り上げ。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_serapeum",
+      "toPlaceId": "cairo_azhar_park",
+      "mode": "taxi",
+      "minutes": 75,
+      "cost": 370,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロでは Uber が使え、白いタクシーはメーター付きだが使わないことも多い。Uber の運転手を時間で借りると1時間 EGP 600〜800 ほど（2026年）。2026年の配車アプリの料金表は見つからなかった（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-30 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（カイロ）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分（ルクソールの短い乗車の相場に合わせた式。カイロの料金表は見つからなかった）。時間は探して値段を決める5分＋最初の10kmを時速20km、その先を時速40kmとして5分単位で切り上げ。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_azhar_park",
+      "toPlaceId": "cairo_serapeum",
+      "mode": "taxi",
+      "minutes": 75,
+      "cost": 380,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロでは Uber が使え、白いタクシーはメーター付きだが使わないことも多い。Uber の運転手を時間で借りると1時間 EGP 600〜800 ほど（2026年）。2026年の配車アプリの料金表は見つからなかった（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-30 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（カイロ）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分（ルクソールの短い乗車の相場に合わせた式。カイロの料金表は見つからなかった）。時間は探して値段を決める5分＋最初の10kmを時速20km、その先を時速40kmとして5分単位で切り上げ。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_serapeum",
+      "toPlaceId": "cairo_tower",
+      "mode": "taxi",
+      "minutes": 65,
+      "cost": 330,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロでは Uber が使え、白いタクシーはメーター付きだが使わないことも多い。Uber の運転手を時間で借りると1時間 EGP 600〜800 ほど（2026年）。2026年の配車アプリの料金表は見つからなかった（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-30 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（カイロ）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分（ルクソールの短い乗車の相場に合わせた式。カイロの料金表は見つからなかった）。時間は探して値段を決める5分＋最初の10kmを時速20km、その先を時速40kmとして5分単位で切り上げ。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_tower",
+      "toPlaceId": "cairo_serapeum",
+      "mode": "taxi",
+      "minutes": 70,
+      "cost": 340,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロでは Uber が使え、白いタクシーはメーター付きだが使わないことも多い。Uber の運転手を時間で借りると1時間 EGP 600〜800 ほど（2026年）。2026年の配車アプリの料金表は見つからなかった（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-30 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（カイロ）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分（ルクソールの短い乗車の相場に合わせた式。カイロの料金表は見つからなかった）。時間は探して値段を決める5分＋最初の10kmを時速20km、その先を時速40kmとして5分単位で切り上げ。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_serapeum",
+      "toPlaceId": "cairo_muizz_street",
+      "mode": "taxi",
+      "minutes": 70,
+      "cost": 360,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロでは Uber が使え、白いタクシーはメーター付きだが使わないことも多い。Uber の運転手を時間で借りると1時間 EGP 600〜800 ほど（2026年）。2026年の配車アプリの料金表は見つからなかった（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-30 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（カイロ）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分（ルクソールの短い乗車の相場に合わせた式。カイロの料金表は見つからなかった）。時間は探して値段を決める5分＋最初の10kmを時速20km、その先を時速40kmとして5分単位で切り上げ。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_muizz_street",
+      "toPlaceId": "cairo_serapeum",
+      "mode": "taxi",
+      "minutes": 70,
+      "cost": 360,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロでは Uber が使え、白いタクシーはメーター付きだが使わないことも多い。Uber の運転手を時間で借りると1時間 EGP 600〜800 ほど（2026年）。2026年の配車アプリの料金表は見つからなかった（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-30 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（カイロ）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分（ルクソールの短い乗車の相場に合わせた式。カイロの料金表は見つからなかった）。時間は探して値段を決める5分＋最初の10kmを時速20km、その先を時速40kmとして5分単位で切り上げ。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_serapeum",
+      "toPlaceId": "cairo_nmec",
+      "mode": "taxi",
+      "minutes": 65,
+      "cost": 320,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロでは Uber が使え、白いタクシーはメーター付きだが使わないことも多い。Uber の運転手を時間で借りると1時間 EGP 600〜800 ほど（2026年）。2026年の配車アプリの料金表は見つからなかった（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-30 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（カイロ）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分（ルクソールの短い乗車の相場に合わせた式。カイロの料金表は見つからなかった）。時間は探して値段を決める5分＋最初の10kmを時速20km、その先を時速40kmとして5分単位で切り上げ。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_nmec",
+      "toPlaceId": "cairo_serapeum",
+      "mode": "taxi",
+      "minutes": 65,
+      "cost": 300,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロでは Uber が使え、白いタクシーはメーター付きだが使わないことも多い。Uber の運転手を時間で借りると1時間 EGP 600〜800 ほど（2026年）。2026年の配車アプリの料金表は見つからなかった（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-30 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（カイロ）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分（ルクソールの短い乗車の相場に合わせた式。カイロの料金表は見つからなかった）。時間は探して値段を決める5分＋最初の10kmを時速20km、その先を時速40kmとして5分単位で切り上げ。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_serapeum",
+      "toPlaceId": "cairo_sound_and_light",
+      "mode": "taxi",
+      "minutes": 50,
+      "cost": 230,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロでは Uber が使え、白いタクシーはメーター付きだが使わないことも多い。Uber の運転手を時間で借りると1時間 EGP 600〜800 ほど（2026年）。2026年の配車アプリの料金表は見つからなかった（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-30 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（カイロ）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分（ルクソールの短い乗車の相場に合わせた式。カイロの料金表は見つからなかった）。時間は探して値段を決める5分＋最初の10kmを時速20km、その先を時速40kmとして5分単位で切り上げ。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_sound_and_light",
+      "toPlaceId": "cairo_serapeum",
+      "mode": "taxi",
+      "minutes": 50,
+      "cost": 220,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロでは Uber が使え、白いタクシーはメーター付きだが使わないことも多い。Uber の運転手を時間で借りると1時間 EGP 600〜800 ほど（2026年）。2026年の配車アプリの料金表は見つからなかった（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-30 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（カイロ）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分（ルクソールの短い乗車の相場に合わせた式。カイロの料金表は見つからなかった）。時間は探して値段を決める5分＋最初の10kmを時速20km、その先を時速40kmとして5分単位で切り上げ。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_serapeum",
+      "toPlaceId": "cairo_ibn_tulun",
+      "mode": "taxi",
+      "minutes": 65,
+      "cost": 330,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロでは Uber が使え、白いタクシーはメーター付きだが使わないことも多い。Uber の運転手を時間で借りると1時間 EGP 600〜800 ほど（2026年）。2026年の配車アプリの料金表は見つからなかった（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-30 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（カイロ）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分（ルクソールの短い乗車の相場に合わせた式。カイロの料金表は見つからなかった）。時間は探して値段を決める5分＋最初の10kmを時速20km、その先を時速40kmとして5分単位で切り上げ。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_ibn_tulun",
+      "toPlaceId": "cairo_serapeum",
+      "mode": "taxi",
+      "minutes": 70,
+      "cost": 340,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロでは Uber が使え、白いタクシーはメーター付きだが使わないことも多い。Uber の運転手を時間で借りると1時間 EGP 600〜800 ほど（2026年）。2026年の配車アプリの料金表は見つからなかった（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-30 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（カイロ）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分（ルクソールの短い乗車の相場に合わせた式。カイロの料金表は見つからなかった）。時間は探して値段を決める5分＋最初の10kmを時速20km、その先を時速40kmとして5分単位で切り上げ。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_serapeum",
+      "toPlaceId": "cairo_egyptian_museum",
+      "mode": "taxi",
+      "minutes": 70,
+      "cost": 340,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロでは Uber が使え、白いタクシーはメーター付きだが使わないことも多い。Uber の運転手を時間で借りると1時間 EGP 600〜800 ほど（2026年）。2026年の配車アプリの料金表は見つからなかった（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-30 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（カイロ）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分（ルクソールの短い乗車の相場に合わせた式。カイロの料金表は見つからなかった）。時間は探して値段を決める5分＋最初の10kmを時速20km、その先を時速40kmとして5分単位で切り上げ。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "cairo_egyptian_museum",
+      "toPlaceId": "cairo_serapeum",
+      "mode": "taxi",
+      "minutes": 70,
+      "cost": 340,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Cairo",
+          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "カイロでは Uber が使え、白いタクシーはメーター付きだが使わないことも多い。Uber の運転手を時間で借りると1時間 EGP 600〜800 ほど（2026年）。2026年の配車アプリの料金表は見つからなかった（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-30 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（カイロ）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分（ルクソールの短い乗車の相場に合わせた式。カイロの料金表は見つからなかった）。時間は探して値段を決める5分＋最初の10kmを時速20km、その先を時速40kmとして5分単位で切り上げ。実際の運賃・時間ではない。"
+        }
+      ]
     }
   ],
   "events": [
@@ -12435,6 +13701,15 @@
       "titleJa": "途中で角度を変えた王",
       "activityMinutes": 90,
       "admissionCost": 400
+    },
+    {
+      "id": "eg_cairo_special_c_serapeum",
+      "cityId": "cairo",
+      "placeId": "cairo_serapeum",
+      "category": "main",
+      "titleJa": "日誌のない回廊",
+      "activityMinutes": 90,
+      "admissionCost": 680
     }
   ],
   "nightLinesJa": [

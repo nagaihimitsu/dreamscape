@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "who": "narrator",
+      "ja": "元蒸留所を生かしたプラダ財団。金色の建物の前で、彼女は上着を一度脱いで、すぐに着直した。",
+      "en": "Fondazione Prada is in an old distillery. In front of the golden building, she took off her jacket, then put it right back on."
+    },
+    {
+      "who": "heroine",
+      "ja": "昔、真っ黄色のコートを買ったんです。一度も外に着ていけなかった。ここの隣なら、だいぶ地味だったかも",
+      "en": "I once bought a bright yellow coat. I never wore it outside, not once. Next to this place, it might have looked pretty plain."
+    },
+    {
+      "who": "player",
+      "ja": "返品した？",
+      "en": "Did you return it?"
+    },
+    {
+      "who": "heroine",
+      "ja": "できませんでした。家の中で着すぎて",
+      "en": "I couldn't. I wore it too much at home."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は上着のボタンをいちばん上まで留めた。",
+      "en": "She buttoned her jacket all the way to the top."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女はこちらの上着の色と自分の袖を並べた。",
+      "en": "She held her sleeve next to your jacket to compare the colors."
+    },
+    {
+      "who": "choice",
+      "ja": "「家では一軍だったんだ」",
+      "en": "“So it was the star of your home.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "笑うところかな。外に着ていきたかったのは、ほんとだよ",
+      "en": "Is that funny? I really did want to wear it outside."
+    },
+    {
+      "who": "heroine",
+      "ja": "そう！　ご飯のときはさすがに脱ぐ、特別待遇でした",
+      "en": "Yes! I did take it off for meals. Very special treatment."
+    },
+    {
+      "who": "choice",
+      "ja": "「その色のどこが好き？」",
+      "en": "“What do you like about that color?”"
+    },
+    {
+      "who": "heroine",
+      "ja": "理由が言えたら買っていい、とかじゃないよね。単に好きだったの",
+      "en": "It's not like I can only buy it if I have a reason, right? I just liked it."
+    },
+    {
+      "who": "heroine",
+      "ja": "朝の台所が明るくなるの。わたしが通るだけで",
+      "en": "It makes the kitchen bright in the morning. Just from me walking through."
+    },
+    {
+      "who": "choice",
+      "ja": "「着てるところ、見てみたい」",
+      "en": "“I want to see you wearing it.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "見せるってなるとまた着られなくなりそう。自分から出てくるまで待って",
+      "en": "If I have to show it, I might not be able to wear it again. Wait until I come out in it on my own."
+    },
+    {
+      "who": "heroine",
+      "ja": "帰ったら一度だけ。見たあとに「よく目立つね」は禁止ね",
+      "en": "Just once, when we get home. After you see it, no saying “Wow, it really stands out.”"
+    },
+    {
+      "who": "narrator",
+      "ja": "金色の外側の下には元の建物の形が残っている。彼女は壁と並んで、肩幅を比べるように立った。",
+      "en": "Under the golden outside, the shape of the old building was still there. She stood next to the wall, like she was comparing shoulders with it."
+    },
+    {
+      "who": "heroine",
+      "ja": "ここ、昔の建物と新しく作った建物が並んでるんだって。金色の方は昔からあった建物なんだね",
+      "en": "They say old buildings and new buildings stand side by side here. So the golden one was here from the start."
+    },
+    {
+      "who": "heroine",
+      "ja": "目立ちたい日と、見られたくない日って、同じ日に来るんだね",
+      "en": "The days I want to stand out and the days I don't want to be seen can come on the same day, huh."
+    },
+    {
+      "who": "choice",
+      "ja": "「横に立って一緒に目立つ」",
+      "en": "Stand next to her and stand out together."
+    },
+    {
+      "who": "heroine",
+      "ja": "今日は一人で立ってみる。写真はまだ撮らないでね",
+      "en": "Today I'll try standing alone. Don't take a picture yet, okay?"
+    },
+    {
+      "who": "heroine",
+      "ja": "来て。これで目立つ仕事を半分ずつ……いや、二倍になったかも",
+      "en": "Come here. Now we share the job of standing out, half each... no, maybe it's twice as much now."
+    },
+    {
+      "who": "choice",
+      "ja": "「見たいところだけ見るよ」",
+      "en": "“I'll only look at the parts I want to see.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "わたしが見せたいところも聞いてくれたら、もっといいな",
+      "en": "It would be even better if you asked what I want to show you, too."
+    },
+    {
+      "who": "heroine",
+      "ja": "それなら、まず袖。あのコート、袖口だけ違う黄色だったの",
+      "en": "Then the sleeves first. On that coat, just the cuffs were a different yellow."
+    },
+    {
+      "who": "choice",
+      "ja": "「僕なら夕方から着る」",
+      "en": "“I'd start wearing it in the evening.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "夜に隠して着るのも、ちょっと悔しい。着るなら晴れた日がいい",
+      "en": "Hiding it at night feels a little unfair, too. If I wear it, I want a sunny day."
+    },
+    {
+      "who": "heroine",
+      "ja": "少しずつ夜になるから？　いい考え。わたしは夕方の一駅から始めようかな",
+      "en": "Because it slowly turns into night? Good idea. Maybe I'll start with one train stop in the evening."
+    },
+    {
+      "who": "narrator",
+      "ja": "帰り道で彼女は自分の袖口をひと折りした。裏の色が、細い一本だけのぞいた。",
+      "en": "On the way back, she folded up her cuff once. Just a thin line of the inside color showed."
+    },
+    {
+      "who": "narrator",
+      "ja": "しばらく歩くと、その裏の色が、さっきより少し長くのぞいていた。",
+      "en": "After walking for a while, a little more of that inside color was showing than before."
+    },
+    {
+      "ja": "金色のせいにする",
+      "en": "Blame It on the Gold"
+    }
+  ]
+}

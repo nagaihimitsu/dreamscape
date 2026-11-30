@@ -67,6 +67,8 @@ INCLUDE modules.ink
         # speaker: narrator
         彼女は一段ごとに、くぼみの数を数えながら下りてきた。
         # speaker: narrator
+        くぼみの端から、こちらのいつもの靴がはみ出している。
+        # speaker: narrator
         どこにいるか、最初から分かっている顔だった。
     - else:
         # speaker: narrator

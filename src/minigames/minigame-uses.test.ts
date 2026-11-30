@@ -43,7 +43,11 @@ function placeOf(state: GameState): string {
   const frame = active && "frame" in active ? active.frame : null;
   const phase = active && "phase" in active ? active.phase : "";
   const score = active && "score" in active ? active.score : "";
-  return `${sceneOn(state)}|${phase}|${score}|${active && "storyState" in active ? active.storyState : ""}|${frame?.text ?? ""}|${state.travelBudget}`;
+  // A reasoning quiz's statement (B/C): pressing it or giving wrong evidence comes back to it with Ink's counts moved on,
+  // so the point is its reasoning state (pressed, the clues chosen), and the loop is walked once (Deir el-Medina's).
+  const story = state.activeBattle?.phase === "reasoning" ? JSON.stringify(state.activeBattle.reasoning)
+    : active && "storyState" in active ? active.storyState : "";
+  return `${sceneOn(state)}|${phase}|${score}|${story}|${frame?.text ?? ""}|${state.travelBudget}`;
 }
 const frameOf = (state: GameState) => JSON.stringify((state.activeEncounter ?? state.activeEpilogue ?? state.activeTourism ?? state.activeBattle ?? state.activeDate)?.frame ?? null);
 
@@ -77,7 +81,8 @@ function walkUses(start: GameState, roll: () => number, until?: string): { met: 
       // a play may end on falls back to one of them (docs/13 4.2).
       const definition = MINI_GAMES[game.tag.id];
       const available = miniGameAvailableOutcomes(state)!;
-      expect(actions, text).toEqual(available.map((outcome): PlayerAction => ({ kind: "minigame", outcome })));
+      // (A battle's conversation at a landmark with an observation also has the way back to it: not a choice of the game.)
+      expect(actions.filter((action) => action.kind !== "battle_observe"), text).toEqual(available.map((outcome): PlayerAction => ({ kind: "minigame", outcome })));
       for (const outcome of definition.outcomes) {
         expect(available, `${text}: ${outcome.id} falls back to an available outcome`).toContain(availableOutcome(definition, outcome.id, available));
         if (!available.includes(outcome.id)) greyed.add(`${text}: ${outcome.id}`);

@@ -1,0 +1,23 @@
+import { describe, expect, it } from "vitest";
+import { getJourney } from "../../content/journeys";
+import { playGuideCardLines, playGuideTools } from "./play-guide";
+
+const firstCity = (journeyId: string) => ({ currentCityId: getJourney(journeyId)!.cities[0].id });
+
+describe("操作の案内", () => {
+  it("shows a row's swipe and flick, and a list's press, then what going costs", () => {
+    const costs = "移動や観光で時刻が進み、旅行予算が減ります。21:00でその日は終わりです。";
+    expect(playGuideCardLines("row")).toEqual(["札を横に払うと行き先が変わり、上へはじくと出発します。", "行き方は、札の下で選べます。", costs]);
+    expect(playGuideCardLines("list")).toEqual(["行き先を押すと、その下に行き方と「行く」が出ます。", costs]);
+  });
+
+  it("names every tool of the header in its order: the note only when the journey has one, the SNS only where there is one", () => {
+    const india = playGuideTools(firstCity("golden_triangle"), "ノート");
+    expect(india.map((tool) => tool.id)).toEqual(["note", "records", "saveLoad", "outfits", "items", "map", "menu"]);
+    expect(india[1].lineJa).toContain("SNS");
+    expect(india.filter((tool) => tool.whenShown).map((tool) => tool.id)).toEqual(["outfits", "map"]);
+    const milano = playGuideTools(firstCity("milano"), null);
+    expect(milano.map((tool) => tool.id)).toEqual(["records", "saveLoad", "outfits", "items", "map", "menu"]);
+    expect(milano[0].lineJa).not.toContain("SNS");
+  });
+});

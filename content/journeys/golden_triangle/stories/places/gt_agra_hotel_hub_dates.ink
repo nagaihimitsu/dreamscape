@@ -157,14 +157,23 @@ INCLUDE modules.ink
     わたしの話？　……てっきり、そっちが何か言うのかと思った
     # speaker: narrator
     彼女は少し考えてから、背中の方のドームを、親指で指した。
-    # speaker: heroine
-    # voice: gt_agra_date_confession_026
-    # photo: gt_album_a128 # photo_caption: 白鳥と寝る話
-    じゃあ、白鳥の話。サミールさんの白鳥、まだ部屋にいるの。毎晩、首でハートを作ったまま、こっちを見てる
-    # speaker: heroine
-    # reaction: heroine,teasing,sweat
-    # voice: gt_agra_date_confession_027
-    片付けてくださいって、言えばいいだけなのにね。言えないまま、今夜も白鳥と寝るの。……笑っていいよ
+    // エピローグでは白鳥が片付けられる（gt_agra_hotel_hub.ink の gt_agra_epilogue）。その後にこのデートを選んだときは、片付いた後の話にする（2026-11-30 のユーザー判断）。
+    { cond("epilogue_started agra"):
+        # speaker: heroine
+        じゃあ、白鳥の話。サミールさんの白鳥、とうとう片付けられちゃった。部屋に戻ったら、ただの白い寝台になってたの
+        # speaker: heroine
+        # reaction: heroine,teasing,sweat
+        毎晩こっちを見てて困ってたのに、いなくなったら、ちょっと寂しいの。……笑っていいよ
+    - else:
+        # speaker: heroine
+        # voice: gt_agra_date_confession_026
+        # photo: gt_album_a128 # photo_caption: 白鳥と寝る話
+        じゃあ、白鳥の話。サミールさんの白鳥、まだ部屋にいるの。毎晩、首でハートを作ったまま、こっちを見てる
+        # speaker: heroine
+        # reaction: heroine,teasing,sweat
+        # voice: gt_agra_date_confession_027
+        片付けてくださいって、言えばいいだけなのにね。言えないまま、今夜も白鳥と寝るの。……笑っていいよ
+    }
     # speaker: narrator
     笑うと、彼女もつられて笑った。言いかけたことは、ドームの見えない側の夜に、そのまま置いてきた。
 }
@@ -320,6 +329,8 @@ INCLUDE modules.ink
 # speaker: heroine
 # voice: gt_agra_date_reassurance_001
 チャイ、二つもらってきた。一つは、そっちの
+# speaker: narrator
+この屋上で気持ちを伝えたとき、彼女は、少しだけ待ってほしいと言った。返事は、まだ聞いていない。
 # speaker: heroine
 # emotion: serious
 # voice: gt_agra_date_reassurance_002

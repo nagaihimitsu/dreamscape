@@ -5,7 +5,7 @@ import { citySchema, battleCatalogSchema, dateCatalogSchema, presentationSchema,
 import { dateDestinationsSchema } from "../src/content/date-destinations";
 import { journeySchema } from "../src/content/journey-schemas";
 import { plannedCityCounts, type Journey } from "../src/content/journey-catalog";
-import { hasObservation, tourismCatalogSchema } from "../src/content/tourism-schemas";
+import { hasObservation, observationPhotoIds, tourismCatalogSchema } from "../src/content/tourism-schemas";
 import { travelCatalogSchema, travelSettingsSchema } from "../src/content/travel-schemas";
 import { learningCatalogSchema, questionSource } from "../src/content/learning-schema";
 import { existsSync, readFileSync } from "node:fs";
@@ -168,6 +168,12 @@ export function inspectJourneyReadiness(input: JourneyReadinessInput): JourneyRe
           if (landmark.guideStoryId && !input.storyExists(landmark.guideStoryId)) problem(eventIssues, "guide_story_missing", `観光案内の脚本が未登録: ${landmark.guideStoryId}`);
           const asset = input.tourism.assets.find((item) => item.id === landmark.imageAssetId);
           if (!asset || asset.isPlaceholder || !input.assetExists(asset.path)) problem(eventIssues, "observation_image_missing", `観察用画像が未完成: ${event.placeId}`);
+          // The observation's further photos (observationImageAssetIds; 2026-11-30), each named.
+          for (const assetId of observationPhotoIds(landmark).slice(1)) {
+            const more = input.tourism.assets.find((item) => item.id === assetId);
+            if (!more || more.isPlaceholder || !input.assetExists(more.path))
+              problem(eventIssues, "observation_image_missing", `観察用画像が未完成: ${event.placeId}（${assetId}）`);
+          }
           // A landmark without an observation (observation: false, the author's choice per place) needs no clues.
           if (hasObservation(landmark) && !landmark.clueIds.length) problem(eventIssues, "observations_missing", `観察ポイント・資料が未登録: ${event.placeId}`);
           for (const clueId of landmark.clueIds) if (!input.tourism.clues.some((clue) => clue.id === clueId && clue.landmarkId === landmark.id))

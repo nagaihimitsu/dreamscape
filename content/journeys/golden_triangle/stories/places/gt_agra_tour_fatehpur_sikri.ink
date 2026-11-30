@@ -34,6 +34,8 @@ INCLUDE modules.ink
 # bgm: morning
 # speaker: narrator
 朝の帳場で、サミールが待ちかまえていた。手には、見覚えのある名刺。
+# speaker: narrator
+着いた日に、部屋に置いていったのと同じ名刺だ。叔父アンワルは、アーグラ一のガイド。
 { cond("tour gt_agra_tour_fatehpur_sikri by hotel_desk"):
     # speaker: gt_samir
     # voice: gt_agra_tour_morning_samir_006
@@ -133,6 +135,8 @@ INCLUDE modules.ink
     # emotion: worried
     # voice: gt_agra_tour_morning_004
     運転手つきの車、って聞くと、まだ少し、デリーの駅を思い出しちゃう
+    # speaker: narrator
+    ニューデリー駅の前では、親切そうな青年に、列車は運休だと言われた。嘘だった。
     # speaker: narrator
     男は紙を下ろし、軽く頭を下げた。
     # speaker: gt_vinod
@@ -288,6 +292,8 @@ HORN OK PLEASE。
 # voice: gt_agra_tour_out_mother_001
 サミールさん、運転手さんにまで……
 { cond("flag gt_agra_said_for_now"):
+    # speaker: narrator
+    ラーム・バーグの茶屋で新婚かと聞かれて、こちらは『今のところは』と付け足していた。
     # speaker: heroine
     # reaction: heroine,teasing,question
     # voice: gt_agra_tour_out_mother_002
@@ -452,7 +458,7 @@ HORN OK PLEASE。
 }
 { cond("seen gt_agra_hotel_vinod"):
     # speaker: narrator
-    ヴィノードは、前に渡した番号の紙を、こちらがまだ持っているか確かめてから、うなずいた。
+    ヴィノードは、ダッシュボードから通行料の受け取りをもう一枚取り、裏に電話番号を書いて、こちらに渡した。
 - else:
     # speaker: narrator
     # photo: gt_album_a048 # photo_caption: 木陰の車、牛の字の電話番号 # photo_with: gt_vinod
@@ -660,7 +666,7 @@ HORN OK PLEASE。
 # speaker: gt_rukhsana
 ……今日のお二人は、いちばん高いツアーを買ってくださったのに
 # speaker: narrator
-彼女は、こちらを見た。言いにくいことを先に言ってしまった人の顔だった。
+ルクサーナは、こちらを見た。言いにくいことを先に言ってしまった人の顔だった。
 * [We paid for you, not for an answer. # option: paid_for_you # translation: 払ったのは、答えにじゃなくて、あなたにです。]
     # rel: trust +1
     # speaker: gt_rukhsana

@@ -66,6 +66,7 @@ INCLUDE modules.ink
 昔、カリフがラマダンの夜にカイロへ着いたとき、町の人がランタンを持って迎えた——と言われてる
 # speaker: eg_cairo_fanous_seller
 ファヌースって言葉は、ギリシアの「ランタン」から来たそうだ。遠くから来た言葉だよ。あんたたちみたいに
+-> eg_cairo_khan_fanous_glow ->
 * [This small one. # option: small # translation: この小さいのを。]
     # money: -250
     # item: eg_cairo_fanous
@@ -109,6 +110,48 @@ INCLUDE modules.ink
 # emotion: happy
 夜、部屋で灯したら、壁が全部、模様になりそう
 -> END
+
+// ───── ランタンの屋台の、壁の模様探し（2026-11-30）。ミニゲーム「ランタンの模様」（# minigame: fanous_glow）。
+// 売り子が灯した色ガラスの窓の模様が、路地の板壁に映る。彼女が自分から「あの星の模様、どれから出てるの？」と聞き、
+// 壁の模様を映しているランタンを、彼女より先に探す（1つ目は八つ角の星、2つ目は向きのある三日月。売り子がランタンを順に揺らし、壁の模様は同じランタンと一緒に揺れる）。
+// 噛み合いの選択ではない（手伝いの knot の、場面の中の遊び）。結果の選択肢に関係値は付けない（docs/13 4.4）。
+// どの結果でも、売り子の「その模様が好きなら」へ合流し、英語の3択へ戻る。おまかせは found。
+=== eg_cairo_khan_fanous_glow ===
+# speaker: eg_cairo_fanous_seller
+言葉より、灯したほうが早い。見ていきな
+# speaker: narrator
+# se: switch_clunk
+売り子は、手近なランタンのスイッチを次々に入れた。路地の板壁に、白い模様がいくつも浮かぶ。
+# speaker: heroine
+# emotion: happy
+あ、星……。ねえ、あの星の模様、どれから出てるの？
+# speaker: eg_cairo_fanous_seller
+当ててみな。わたしは、揺らしてやるだけだ
+# speaker: narrator
+# minigame: fanous_glow auto found art.alley eg_img_cairo_khan_el_khalili
+売り子が、吊るしたランタンを一つずつ、指の先で揺らしはじめた。壁の模様も、いっしょに揺れる。
+* [模様探し：二つとも、こちらが先に見つけた # option: found]
+    # speaker: narrator
+    星も、三日月も、壁の模様と同じ窓だった。ランタンが揺れるたび、壁の白い形が同じ向きに動く。
+    # speaker: heroine
+    # emotion: surprised
+    角の数も、向きも、見てたんだ。……わたし、星の角を指で数えてたのに
+* [模様探し：迷いながら二つとも見つけた # option: found_slow]
+    # speaker: narrator
+    似た窓が、いくつもあった。手を伸ばしては引っこめ、揺れる壁の模様と見比べて、ようやく二つとも当てた。
+    # speaker: heroine
+    # emotion: smile
+    六つと八つ、間違えるよね。三日月も、向きが逆なだけで別の模様だし。……わたしも、最初は六つだと思った
+* [模様探し：彼女が先に見つけた # option: pointed]
+    # speaker: narrator
+    彼女が先に、一つのランタンを指さした。揺れる壁の模様と、同じ動きだった。
+    # speaker: heroine
+    # emotion: teasing
+    ほら、揺れるのを見てれば分かるよ。……ずるじゃないよ、見てただけ
+-
+# speaker: eg_cairo_fanous_seller
+その模様が好きなら、同じのが手に入るよ。壁にも、ちゃんと映る
+->->
 
 // ───── クイズ（本筋）。battles/catalog.json の eg_cairo_main_khan_el_khalili_battle の storyId がこの knot を指す。
 // 出会い方：手首に勝手に香油（S58）。マフムードは名乗るまで呼び名「香油の店の主人」（# unnamed）。
@@ -167,7 +210,9 @@ INCLUDE modules.ink
 # emotion: smile
 怖い話なのか、楽しい話なのか、分からなくなってきました
 # speaker: narrator
-マフムードが声を上げて笑った。棚の小瓶が、かすかに触れ合って鳴った。
+マフムードは声を上げて笑い、そばの棚を手のひらで叩いた。
+# speaker: narrator
+並んだ小瓶が、かすかに触れ合って鳴った。
 # speaker: enemy
 もう一つ聞こう。千年前、あんたはここで値切れたか
 -> quiz(2) ->
@@ -368,6 +413,7 @@ INCLUDE modules.ink
 誰と競争してるの？
 # speaker: eg_karim
 お客さんとです。……今日は、ぼくが先でした
+-> eg_cairo_khan_ahwa_intro ->
 # speaker: eg_karim
 この人は、毎月第一木曜の夜に、演奏会で歌ったんです。一回の演奏会が、何時間も続いたそうです
 # speaker: heroine
@@ -405,12 +451,60 @@ INCLUDE modules.ink
 # speaker: eg_karim
 ぼくの話は……誰も聞かないので、用意がありません。次に来るまでに、作っておきます
 # speaker: narrator
-グラスの間で、次はどこへ行くかの話が、行ったり来たりした。
+飲んでいるあいだに、次はどこへ行くかの話が、行ったり来たりした。
 # speaker: narrator
-ラジオの曲は、まだ終わらない。二人がグラスを空にして立ち上がると、カリームがこちらを見た。
+ラジオの曲は、まだ終わらない。二人が飲み終えて立ち上がると、カリームがこちらを見た。
 # speaker: eg_karim
 次はどこへ行くか、さっきから二回、話が変わりました。……つまり、お二人は、まだ決めていない、と
 # speaker: heroine
 # emotion: shy
 ……まとめなくていいから、そこは
 -> END
+
+// ───── 路地のアフワの、歌い出し当て（2026-11-30）。ミニゲーム「歌い出し」（# minigame: ahwa_intro）。
+// 前奏の長い曲（曲名・歌の中身は出さない）。彼女が自分から「わたしたちも、やっていい？」と言い出し、カリームと彼女と主人公が、歌が入る瞬間に手を上げる。
+// 前奏の休み・彼女の手・隣の卓の咳払いに釣られない。噛み合いの選択ではない（手伝いの knot の、場面の中の遊び）。結果の選択肢に関係値は付けない（docs/13 4.4）。
+// どの結果でも、カリームの一言の後、「この人は、毎月第一木曜の夜に」へ戻る。おまかせは with_karim。
+=== eg_cairo_khan_ahwa_intro ===
+# speaker: heroine
+# emotion: teasing
+まだ前奏、続いてるよね。……わたしたちも、やっていい？　歌が入る瞬間に、手を上げるの
+# speaker: eg_karim
+どうぞ。つまり、歌が入る瞬間に、手を上げる。それだけです
+# speaker: narrator
+# minigame: ahwa_intro auto with_karim art.lane eg_img_cairo_khan_el_khalili
+カリームは盆を卓に置いて、片手を肩の高さに構えた。隣の卓の客は、まだ目を閉じている。
+* [歌い出し：カリームと同時に手を上げた # option: with_karim]
+    # speaker: narrator
+    歌が入った。三つの手が、ほとんど同時に上がった。
+    # speaker: heroine
+    # emotion: happy
+    そろった！　……今の、ちょっと気持ちよかった
+    # speaker: eg_karim
+    同時、ですね。今日は、どちらが先かは、数えないことにします
+* [歌い出し：歌より先に手を上げた # option: before_karim]
+    # speaker: narrator
+    手が先に上がった。歌は、まだ入っていない。少しして、歌が入り、カリームの手が上がった。
+    # speaker: heroine
+    # emotion: surprised
+    早い！　歌より先に、手が出てた
+    # speaker: eg_karim
+    歌より先に、ですか。それは、ぼくの記録にもありません
+* [歌い出し：カリームより遅れて手を上げた # option: after_karim]
+    # speaker: narrator
+    歌が入って、カリームの手が上がり、そのあとに二つの手が続いた。
+    # speaker: heroine
+    # emotion: shy
+    遅れた……。耳より先に、目で追っちゃった
+    # speaker: eg_karim
+    今日は、ぼくが先でした。……いつもどおりです
+* [歌い出し：手を上げなかった # option: none]
+    # speaker: narrator
+    歌が入った。カリームの手と、彼女の手が上がる。こちらの手は、卓の上のままだった。
+    # speaker: heroine
+    # emotion: smile
+    聞いてただけ？　……歌、聞き入っちゃうよね
+    # speaker: eg_karim
+    聞くのも、お客さんの仕事です
+-
+->->

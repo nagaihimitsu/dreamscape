@@ -38,6 +38,8 @@ INCLUDE modules.ink
 # speaker: narrator
 三回説明して、三回とも笑顔で流された。
 # speaker: narrator
+サミールは笑顔のまま、手にした帳面に何か書き込んだ。
+# speaker: narrator
 # leave: gt_samir
 去り際にサミールが置いていった名刺には、こう添えてあった。
 # speaker: narrator
@@ -175,7 +177,7 @@ INCLUDE modules.ink
 # voice: gt_agra_hotel_vinod_vinod_011
 分かりました。帳面の中だけ
 # speaker: narrator
-ヴィノードは、ダッシュボードから通行料の受け取りを一枚取り、裏に数字を並べた。名前の字よりは、ずっと読めた。
+ヴィノードは、ダッシュボードから通行料の受け取りを一枚取り、裏に、三通りの値段を数字で並べた。名前の字よりは、ずっと読めた。
 # speaker: heroine
 # reaction: heroine,teasing,music
 # voice: gt_agra_hotel_vinod_008

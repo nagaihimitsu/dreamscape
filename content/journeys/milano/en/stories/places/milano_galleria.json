@@ -1,0 +1,903 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "who": "narrator",
+      "ja": "ガッレリアのガラス屋根に、靴の音がいくつも返る。{heroine_name}が十秒録る間、こちらは息まで止めていた。",
+      "en": "Footsteps echoed again and again under the glass roof of the Galleria. While {heroine_name} recorded ten seconds, you even held your breath."
+    },
+    {
+      "who": "heroine",
+      "ja": "そんなに頑張らなくても。息くらい、入っていいですよ",
+      "en": "You don't have to try that hard. It's okay if your breathing gets in."
+    },
+    {
+      "who": "player",
+      "ja": "じゃあ、息もミラノの音ってことで",
+      "en": "Then my breathing can be a Milan sound too."
+    },
+    {
+      "who": "narrator",
+      "ja": "目の前を通った赤い鞄が、引き返してもう一度同じ速さで通った。",
+      "en": "A red bag passed in front of you, turned back, and passed again at the same speed."
+    },
+    {
+      "who": "heroine",
+      "ja": "今の、巻き戻したのわたしじゃないよね",
+      "en": "That wasn't me rewinding it, right?"
+    },
+    {
+      "who": "enemy",
+      "ja": "そのまま、そのまま。今度は初めて会った感じで、こっちに笑って",
+      "en": "Stay like that, just like that. Now smile at me like we just met."
+    },
+    {
+      "who": "heroine",
+      "ja": "初めて会ったんですけど",
+      "en": "We did just meet."
+    },
+    {
+      "who": "narrator",
+      "ja": "男は足もとのケースから香水瓶を取り、二人の顔に重ねて画面を確認した。",
+      "en": "The man took a perfume bottle from the case at his feet, held it up in front of your two faces, and checked his screen."
+    },
+    {
+      "who": "narrator",
+      "ja": "赤い鞄の女は、さっきから三度目の往復に入っている。",
+      "en": "The woman with the red bag was already on her third trip back and forth."
+    },
+    {
+      "who": "enemy",
+      "ja": "瓶だけじゃ客は買わない。後ろに恋人がいれば、続きが気になる",
+      "en": "A bottle alone doesn't sell. Put a couple behind it, and people want to know what happens next."
+    },
+    {
+      "who": "player",
+      "ja": "誰が撮っていいって？",
+      "en": "Who said you could film us?"
+    },
+    {
+      "who": "enemy",
+      "ja": "ガッレリアを歩いてて、背景になるなって方が難しいよ",
+      "en": "If you walk through the Galleria, it's hard not to end up in the background."
+    },
+    {
+      "who": "heroine",
+      "ja": "二つの出口の用事は違っても、途中まで同じ道なんだ",
+      "en": "The two exits are for different things, but the path is the same until halfway."
+    },
+    {
+      "who": "heroine",
+      "ja": "ここをまっすぐ行った人、買い物じゃなくてスカラ座に用があったのかも",
+      "en": "The people who went straight ahead maybe weren't shopping. Maybe they were going to La Scala."
+    },
+    {
+      "who": "heroine",
+      "ja": "通り抜ける道で待っていれば、人はそりゃ映ります。でも、この人の顔はあなたの商品じゃないです",
+      "en": "Sure, if you wait on a street people walk through, they'll be in your video. But this person's face isn't your product."
+    },
+    {
+      "who": "enemy",
+      "ja": "君の手にも録音機があるけどね",
+      "en": "There's a recorder in your hand too, you know."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女の親指が止まった。再生すると、鞄の女が息を切らして値段を交渉する声まで入っていた。",
+      "en": "Her thumb stopped. When she played it back, it even had the woman with the bag, out of breath, bargaining over a price."
+    },
+    {
+      "who": "heroine",
+      "ja": "……ほんとだ。これはわたしが消します",
+      "en": "...You're right. I'll delete this myself."
+    },
+    {
+      "who": "heroine",
+      "ja": "座らなくても、ここが誰かの客間になるのか",
+      "en": "So even if you don't sit down, this place can be someone's living room."
+    },
+    {
+      "who": "heroine",
+      "ja": "客間って呼ぶの、立ち話をしてるあの二人を見ると分かる気がする",
+      "en": "When I see those two chatting on their feet, I think I understand why people call it a living room."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は削除を押し、今度はレンズの前に立った。",
+      "en": "She pressed delete, and this time she stood in front of the lens."
+    },
+    {
+      "who": "enemy",
+      "ja": "いい顔。そのまま香水持って",
+      "en": "Nice face. Now hold the perfume, just like that."
+    },
+    {
+      "who": "heroine",
+      "ja": "持ちません。今撮ってるぶんを見せてください",
+      "en": "No, I won't. Show me what you're filming right now."
+    },
+    {
+      "who": "narrator",
+      "ja": "サンドロは画面を胸に伏せ、床のモザイクへ顎をしゃくった。雄牛の上で、また誰かがかかとで回っている。",
+      "en": "Sandro held the screen against his chest and pointed his chin at the mosaic on the floor. On the bull, someone was spinning on one heel again."
+    },
+    {
+      "who": "enemy",
+      "ja": "次はあれだ。「ミラノの幸運の香り」。回る人と、この街の牛。説明いらずだろ",
+      "en": "That's next. “The Lucky Scent of Milan.” A spinning person and this city's bull. No need to explain, right?"
+    },
+    {
+      "who": "milano_galleria_bag_woman",
+      "ja": "その牛、ほんとにミラノの牛？",
+      "en": "That bull... is it really Milan's bull?"
+    },
+    {
+      "who": "heroine",
+      "ja": "ミラノの真ん中で、みんなトリノの牛の上を回ってたんだ",
+      "en": "In the middle of Milan, everyone was spinning on Turin's bull."
+    },
+    {
+      "who": "heroine",
+      "ja": "よその街の印に、ここの人が願掛けしてる。わたし、そういうの好きです",
+      "en": "People here make wishes on another city's sign. I like things like that."
+    },
+    {
+      "who": "heroine",
+      "ja": "ミラノの床でも、雄牛はトリノの印。「この街の牛」じゃなかったんですね",
+      "en": "Even on a floor in Milan, the bull is Turin's sign. It wasn't “this city's bull” after all."
+    },
+    {
+      "who": "enemy",
+      "ja": "……コピーは書き直しだ。「よその街の幸運」じゃ、香水は売れない",
+      "en": "...I have to rewrite the copy. “Another city's luck” won't sell perfume."
+    },
+    {
+      "who": "narrator",
+      "ja": "伏せた画面の端に、鞄の女が手を差し入れた。",
+      "en": "The woman with the bag put her hand on the edge of the hidden screen."
+    },
+    {
+      "who": "milano_galleria_bag_woman",
+      "ja": "私にも",
+      "en": "Show me too."
+    },
+    {
+      "who": "narrator",
+      "ja": "三人に画面を囲まれて、男は二人の映ったテイクを消した。鞄の女は、自分の分の出演料を受け取るまで引かなかった。",
+      "en": "With three people around his screen, the man deleted the takes with you two in them. The woman with the bag didn't leave until she got paid for her part."
+    },
+    {
+      "who": "enemy",
+      "ja": "次は人形でやるよ。あれは時間単価が安い",
+      "en": "Next time I'll use dolls. They're cheaper by the hour."
+    },
+    {
+      "who": "narrator",
+      "ja": "ケースにしまった瓶をもう一度出して、男は自分の顔の前に置いた。",
+      "en": "The man took the bottle out of the case again and held it in front of his own face."
+    },
+    {
+      "who": "heroine",
+      "ja": "……わたし、記録してる側は景色に入ってないと思ってた",
+      "en": "...I thought the person recording wasn't part of the scene."
+    },
+    {
+      "who": "player",
+      "ja": "消すとき、手が止まったね",
+      "en": "Your hand stopped when you were deleting it."
+    },
+    {
+      "who": "heroine",
+      "ja": "うん。いい音だったから。そこが一番いやだった",
+      "en": "Yeah. Because it was a nice sound. That was the part I hated most."
+    },
+    {
+      "who": "narrator",
+      "ja": "ガッレリアの真ん中の床、雄牛のモザイクの前で、少年が靴を脱いでいる。母親が、片足立ちの彼の肩を支えた。",
+      "en": "On the floor in the middle of the Galleria, in front of the bull mosaic, a boy was taking off his shoes. His mother held his shoulder while he stood on one foot."
+    },
+    {
+      "who": "milano_galleria_boy",
+      "ja": "かかとで回るといいことがあるんでしょ。僕の靴、昨日買ったばっかり。靴だけ良くなったら困る",
+      "en": "If you spin on your heel, good things happen, right? I just bought these shoes yesterday. It would be bad if only my shoes got lucky."
+    },
+    {
+      "who": "milano_galleria_mother",
+      "ja": "そういう言い伝えなの。雄牛の上で、かかとで一回転。効いたかどうかは、誰も確かめてないけどね",
+      "en": "That's the old story. You spin once on your heel, on the bull. But nobody has checked if it works."
+    },
+    {
+      "who": "heroine",
+      "ja": "ちょっと回ってみたいな……。でも、靴下で回るの、怖くない？",
+      "en": "I kind of want to try spinning... But isn't spinning in socks scary?"
+    },
+    {
+      "who": "narrator",
+      "ja": "少年は靴を履き直し、かかとで一周だけして、自分で拍手した。",
+      "en": "The boy put his shoes back on, spun just once on his heel, and clapped for himself."
+    },
+    {
+      "who": "milano_galleria_boy",
+      "ja": "一回でやめとく。残りは明日の僕の分",
+      "en": "Just one. The rest is for me tomorrow."
+    },
+    {
+      "who": "heroine",
+      "ja": "いいね。使い切らない運",
+      "en": "Nice. Luck you don't use up all at once."
+    },
+    {
+      "who": "milano_galleria_mother",
+      "ja": "なら、この子が転ばないように一歩あけて。いいこと一個、もうできた",
+      "en": "Then step back one step, so he doesn't fall. There, one good thing done already."
+    },
+    {
+      "who": "heroine",
+      "ja": "いまの一歩、けっこういいご利益ですね",
+      "en": "That one step was some pretty good luck."
+    },
+    {
+      "who": "milano_galleria_boy",
+      "ja": "牛にも休み時間いるもんね",
+      "en": "The bull needs a break too, right?"
+    },
+    {
+      "who": "narrator",
+      "ja": "少年は靴紐を結び直し、順番を後ろの人へ譲った。",
+      "en": "The boy tied his shoes again and gave his turn to the person behind him."
+    },
+    {
+      "who": "heroine",
+      "ja": "……ほんとは、わたしもちょっと回ってみたかった。次に来たときにしよう",
+      "en": "...Honestly, I wanted to spin a little too. Next time we come, then."
+    },
+    {
+      "who": "narrator",
+      "ja": "柱のそばで、少年の母親が財布から細長い紙を一枚抜いた。",
+      "en": "By a pillar, the boy's mother took a long, thin piece of paper out of her wallet."
+    },
+    {
+      "who": "milano_galleria_mother",
+      "ja": "これ、リナの紋章室の券。手回しの版画の出店でね、この子の相手をしてくれた人に渡してって、何枚か預かってるの",
+      "en": "This is a ticket for Lina's Crest Room. It's a little stall with a hand press for prints. She gave me a few for people who spend time with my boy."
+    },
+    {
+      "who": "heroine",
+      "ja": "わたしたち、靴の話をしてただけですよ？",
+      "en": "But we were just talking about shoes?"
+    },
+    {
+      "who": "milano_galleria_mother",
+      "ja": "この子、知らない人とは靴の話しかしないの。それを最後まで聞いてくれたら、十分",
+      "en": "With strangers, he only talks about shoes. If you listen to the end, that's plenty."
+    },
+    {
+      "who": "narrator",
+      "ja": "受け取った券の角には、切り込みが一つだけ入っていた。",
+      "en": "The ticket you got had just one notch cut in its corner."
+    },
+    {
+      "who": "narrator",
+      "ja": "柱の陰に、折り畳みの台が一つ。手回しのプレス機の横で、刷り上がった紙が洗濯ばさみに吊られて揺れている。",
+      "en": "Behind a pillar stood one folding table. Next to a hand-turned press, fresh prints hung from clothespins, swaying a little."
+    },
+    {
+      "who": "milano_rina",
+      "ja": "紋章室へようこそ。部屋って言っても、この台一つだけどね",
+      "en": "Welcome to the Crest Room. Well, it's a “room” with just this one table."
+    },
+    {
+      "who": "narrator",
+      "ja": "吊られた一枚は、床のモザイクと同じ雄牛だった。",
+      "en": "One of the hanging prints showed the same bull as the floor mosaic."
+    },
+    {
+      "who": "milano_rina",
+      "ja": "床の雄牛は、トリノの紋章。ミラノの真ん中に、よその街の牛がいる。私はそういう物を刷るのが好きなの",
+      "en": "The bull on the floor is Turin's crest. Another city's bull, right in the middle of Milan. I love printing things like that."
+    },
+    {
+      "who": "milano_rina",
+      "ja": "その券、使う？　切り込みを入れる代わりに、好きな版で一枚刷ってあげる",
+      "en": "Want to use that ticket? Instead of cutting a notch, I'll print you one sheet from any plate you like."
+    },
+    {
+      "who": "narrator",
+      "ja": "台の上の版は二つ。雄牛のほかに、細い線を格子に組んだ版がある。ガラスの面を、鉄の骨が区切っている。頭の上の屋根と同じ形だ。",
+      "en": "There were two plates on the table. Next to the bull, there was a plate of thin lines in a grid. Iron ribs divided the glass into squares. It was the same shape as the roof above."
+    },
+    {
+      "who": "heroine",
+      "ja": "わたしなら屋根かな。床ばっかり見てたから、上のあの線に気づくの、遅くなっちゃった",
+      "en": "For me, the roof, I think. I was only looking at the floor, so I was late to notice those lines up there."
+    },
+    {
+      "who": "narrator",
+      "ja": "台の前には、短い列ができていた。",
+      "en": "A short line had formed in front of the table."
+    },
+    {
+      "who": "narrator",
+      "ja": "その一番後ろで、雄牛の前で靴を脱いでいた少年が、券を持たずにつま先立ちしている。",
+      "en": "At the very end of it was the boy who took off his shoes at the bull. He had no ticket, and he was standing on his toes."
+    },
+    {
+      "who": "milano_rina",
+      "ja": "見本はただ。実演は一回四ユーロ。紙が出るまで、私が何を刷ったか当てた顔をしないでね",
+      "en": "Looking at the samples is free. A live print is four euros. Until the paper comes out, don't make a face like you already know what I printed."
+    },
+    {
+      "who": "narrator",
+      "ja": "ハンドルを半回転。紙をはがすと、雄牛の腹がいちばん濃く出ていた。",
+      "en": "Half a turn of the handle. When the paper came off, the bull's belly was the darkest part."
+    },
+    {
+      "who": "heroine",
+      "ja": "床では踏まれてる牛が、紙の上だと胸を張ってる。……うん、こっちも好き",
+      "en": "On the floor, people step on this bull. On paper, it stands proud. ...Yeah, I like this one too."
+    },
+    {
+      "who": "narrator",
+      "ja": "刷り上がった紙の上で、細い線が交差していた。リナが光にかざすと、線の間だけが白く抜ける。",
+      "en": "Thin lines crossed on the fresh print. When Lina held it up to the light, only the spaces between the lines shone white."
+    },
+    {
+      "who": "heroine",
+      "ja": "わたしの言ったの、聞いてたんだ。……これなら、見上げなくても持って帰れるね",
+      "en": "You were listening to what I said. ...With this, I can take the roof home without looking up."
+    },
+    {
+      "who": "narrator",
+      "ja": "少年は券を両手で受け取り、ハンドルに体ごとぶら下がった。出てきた雄牛は、角が片方かすれていた。",
+      "en": "The boy took the ticket with both hands and hung on the handle with his whole body. The bull that came out had one faded horn."
+    },
+    {
+      "who": "milano_galleria_boy",
+      "ja": "これ、僕の。一回しか回してないから",
+      "en": "This one's mine. I only spun once, after all."
+    },
+    {
+      "who": "heroine",
+      "ja": "わたしも一枚ほしかったけど……あの顔は、刷っても出ないもんね",
+      "en": "I wanted one too... but you can't print a face like that, right?"
+    },
+    {
+      "who": "narrator",
+      "ja": "見本には同じ牛が三頭並ぶ。端の一頭だけに、リナの指の跡がついていた。",
+      "en": "The sample showed three of the same bull in a row. Only the one at the end had Lina's fingerprint on it."
+    },
+    {
+      "who": "milano_rina",
+      "ja": "それ、いちばん先に売れかけたの。私の指をどこに飾る気か、ちょっと聞きたかった",
+      "en": "That one almost sold first. I kind of wanted to ask where they planned to hang my fingerprint."
+    },
+    {
+      "who": "heroine",
+      "ja": "わたしも、その一頭から見ました",
+      "en": "I looked at that one first too."
+    },
+    {
+      "who": "narrator",
+      "ja": "リナは版に薄く色を引いた。出てきた牛の片角だけ、インクが足りない。",
+      "en": "Lina put a thin layer of color on the plate. The bull that came out was missing ink on one horn."
+    },
+    {
+      "who": "milano_rina",
+      "ja": "角がないのも一回のうち。二度目は請求しないよ",
+      "en": "A missing horn is part of the show. I won't charge for the second one."
+    },
+    {
+      "who": "narrator",
+      "ja": "二枚目の牛には、ちゃんと角があった。",
+      "en": "The second bull had both horns."
+    },
+    {
+      "who": "heroine",
+      "ja": "二頭目を見ると、一頭目がかわいくなってきた",
+      "en": "Now that I see the second one, the first one is starting to look cute."
+    },
+    {
+      "who": "narrator",
+      "ja": "リナは手の甲で挨拶した。掌は真っ青だった。",
+      "en": "Lina waved goodbye with the back of her hand. Her palm was bright blue."
+    },
+    {
+      "who": "heroine",
+      "ja": "あれで握手してたら、立派なお土産ができてたね",
+      "en": "If we'd shaken hands with her, we'd have a great souvenir."
+    },
+    {
+      "who": "narrator",
+      "ja": "ガッレリアの中央で、彼女がこちらの前に回った。手を伸ばし、袖に触れる直前で止める。",
+      "en": "In the middle of the Galleria, she stepped in front of you. She reached out, and stopped just before touching your sleeve."
+    },
+    {
+      "who": "heroine",
+      "ja": "今日は片道だけ、わたしが先を歩きたい。振り返ったら、そこにいてくれる？",
+      "en": "Today, just one way, I want to walk in front. When I turn around, will you be there?"
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は触れかけた指を自分の袖口に戻した。",
+      "en": "She took back the fingers that almost touched you and held her own cuff."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は見失わない距離まで、自分から歩幅を縮めた。",
+      "en": "On her own, she made her steps shorter, so she wouldn't lose you."
+    },
+    {
+      "who": "choice",
+      "ja": "「一歩後ろにいる」",
+      "en": "“I'll stay one step behind.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "あまり近いと引率みたいだね。見えるくらいにいてくれれば十分",
+      "en": "If you're that close, it's like a school trip. Just stay where I can see you."
+    },
+    {
+      "who": "heroine",
+      "ja": "うん。ついてきてるか、たまに反射で確かめるね",
+      "en": "Okay. Sometimes I'll check in the shop windows that you're still there."
+    },
+    {
+      "who": "choice",
+      "ja": "「横顔の見える位置なら」",
+      "en": "“Where I can see your face from the side.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "顔より行き先を見てほしい。わたしがどっちを選ぶか",
+      "en": "Look at where we're going, not at my face. Watch which way I choose."
+    },
+    {
+      "who": "heroine",
+      "ja": "それ、わたしは道を見ていられるかな。試してみよう",
+      "en": "Then can I still keep my eyes on the road? Let's try it."
+    },
+    {
+      "who": "choice",
+      "ja": "「到着するまで質問は一つだけ」",
+      "en": "“Only one question until we get there.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "質問は聞きたいよ。わたしが先頭でも、二人で歩いてるから",
+      "en": "I want to hear your questions. I'm in front, but we're walking together."
+    },
+    {
+      "who": "heroine",
+      "ja": "じゃあ先にわたしから。お腹すいてる？　……そこで行き先が変わります",
+      "en": "Then I'll go first. Are you hungry? ...That changes where we go."
+    },
+    {
+      "who": "narrator",
+      "ja": "横を向いた彼女の口元に、言いかけた言葉が残った。",
+      "en": "She turned her face away. A word she almost said stayed on her lips."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女が選んだのは店ではなく、広場が初めてのぞく柱の間だった。",
+      "en": "She didn't choose a shop. She chose a spot between the pillars, where you first see the square."
+    },
+    {
+      "who": "heroine",
+      "ja": "ここで、今日はわたしが待ってたかったの",
+      "en": "I wanted to be the one waiting here today."
+    },
+    {
+      "who": "narrator",
+      "ja": "ガッレリアの混雑が切れ、二人の前に柱二本ぶんの空間ができた。彼女がその真ん中で止まる。",
+      "en": "The crowd in the Galleria opened up, and a space two pillars wide appeared in front of you two. She stopped in the middle of it."
+    },
+    {
+      "who": "narrator",
+      "ja": "橋の上で告白してから、彼女の返事は「待って」のままだ。",
+      "en": "Since you told her your feelings on the bridge, her answer has still been \"Wait.\""
+    },
+    {
+      "who": "heroine",
+      "ja": "あの返事、今日はしないって先に言わせて。そうしたら、普通の話をしても逃げてるみたいにならないから",
+      "en": "Let me say this first: I won't give you my answer today. Then if we talk about normal things, it won't feel like I'm running away."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は次の柱に向かって息を吐いた。",
+      "en": "She breathed out toward the next pillar."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は隣を見てから、二人に聞こえる声で話し始めた。",
+      "en": "She looked at you beside her, then began to talk in a voice only you two could hear."
+    },
+    {
+      "who": "choice",
+      "ja": "「じゃあ、夕飯の話がしたい」",
+      "en": "“Then let's talk about dinner.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "いきなり切り替えるの難しいね。もうちょっと並んで歩こう",
+      "en": "It's hard to switch so fast. Let's walk side by side a little longer."
+    },
+    {
+      "who": "heroine",
+      "ja": "いいね。お腹がすいたって、ずっと言いにくかった",
+      "en": "Nice. I've wanted to say I'm hungry for a long time."
+    },
+    {
+      "who": "choice",
+      "ja": "「待つのは得意じゃない、と伝える」",
+      "en": "Tell her I'm bad at waiting."
+    },
+    {
+      "who": "heroine",
+      "ja": "今日はその言葉が、少しだけ急かす音に聞こえた。時間をください",
+      "en": "Today, those words sounded a little like you were rushing me. Please give me time."
+    },
+    {
+      "who": "heroine",
+      "ja": "言ってくれてありがとう。うまく待てなくてもいい。わたしが決めたら、わたしから話す",
+      "en": "Thank you for telling me. It's okay if you can't wait well. When I decide, I'll be the one to tell you."
+    },
+    {
+      "who": "choice",
+      "ja": "「普通の話、僕から失敗していい？」",
+      "en": "“Can I fail at normal talk first?”"
+    },
+    {
+      "who": "heroine",
+      "ja": "無理に面白くしなくていいよ。そばにいてくれるだけで",
+      "en": "You don't have to try to be funny. Just being next to me is enough."
+    },
+    {
+      "who": "heroine",
+      "ja": "どうぞ。一つ目の話題に天気を持ってきたら、わたしも盛大に失敗してあげる",
+      "en": "Go ahead. If your first topic is the weather, I'll fail big too, just for you."
+    },
+    {
+      "who": "narrator",
+      "ja": "まだ返事のない二人の靴が、もう一本の柱まで進んだ。",
+      "en": "Your two pairs of shoes, still with no answer, walked on to one more pillar."
+    },
+    {
+      "who": "narrator",
+      "ja": "次の柱まで歩いて、彼女から「昨日、何食べた？」と尋ねた。その答えだけを、今日はちゃんと待った。",
+      "en": "At the next pillar, she asked, “What did you eat yesterday?” Today, she really waited for just that answer."
+    },
+    {
+      "who": "narrator",
+      "ja": "二つの広場を結ぶガッレリア。その真ん中で、彼女は右でも左でもなく、来た方を向いた。",
+      "en": "The Galleria links two squares. In the middle of it, she didn't turn right or left. She turned back the way you came."
+    },
+    {
+      "who": "heroine",
+      "ja": "帰り道って、行きたいところを言っても許される時間かな",
+      "en": "On the way back, is it okay to say where I want to go?"
+    },
+    {
+      "who": "player",
+      "ja": "どこへ？",
+      "en": "Where?"
+    },
+    {
+      "who": "heroine",
+      "ja": "いま通ったところ。あの店の前で話しかけようと思って、通り過ぎちゃった",
+      "en": "The place we just passed. I wanted to talk to you in front of that shop, but we walked right past it."
+    },
+    {
+      "who": "heroine",
+      "ja": "この通路、ドゥオモ広場とスカラ広場をつないでるんだよね。今日はその途中で戻りたくなっちゃった",
+      "en": "This passage connects Piazza del Duomo and Piazza della Scala, right? Today I wanted to turn back halfway."
+    },
+    {
+      "who": "narrator",
+      "ja": "店の明かりが二人の間を横切った。彼女はまだ半歩先にいる。",
+      "en": "Shop lights passed between you two. She was still half a step ahead."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は袖を少し引いて、来た方の柱を指した。",
+      "en": "She pulled your sleeve a little and pointed at the pillars back the way you came."
+    },
+    {
+      "who": "choice",
+      "ja": "「じゃあ巻き戻そう」",
+      "en": "“Then let's rewind.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "笑い話にするには、ちょっと勇気を使ったとこ。普通に戻ろう",
+      "en": "That took a little courage. It's not something to joke about. Let's just go back."
+    },
+    {
+      "who": "heroine",
+      "ja": "足で巻き戻すの初めて。台詞まで同じだとわたしまた言いそびれるから、そこは変えてね",
+      "en": "My first time rewinding with my feet. If the lines are the same too, I'll miss my chance again, so change those, okay?"
+    },
+    {
+      "who": "choice",
+      "ja": "「ここで聞かせて」",
+      "en": "“Tell me here.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "場所も一緒に覚えておきたい。もう少しだけ付き合って",
+      "en": "I want to remember the place too. Stay with me a little longer."
+    },
+    {
+      "who": "heroine",
+      "ja": "ありがとう。名所とか関係ない話でもいい？",
+      "en": "Thank you. Is it okay if it's not about famous sights?"
+    },
+    {
+      "who": "choice",
+      "ja": "「僕にも言いたいことがある」",
+      "en": "“I have something to say too.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "先にいい？　いま口を開けたところだから",
+      "en": "Can I go first? I just opened my mouth."
+    },
+    {
+      "who": "heroine",
+      "ja": "それ、先に聞かせて……あっ、またわたしの番を譲っちゃった。今日はわたしから",
+      "en": "Tell me that first... Oh, I gave you my turn again. Today I'm going first."
+    },
+    {
+      "who": "narrator",
+      "ja": "閉じた店のガラスに二人の像が並ぶ。彼女はガラスの中の自分に、小さく一度うなずいた。",
+      "en": "In the glass of a closed shop, your two reflections stood side by side. She gave one small nod to herself in the glass."
+    },
+    {
+      "who": "heroine",
+      "ja": "旅が終わったら、用事がない日に会ってみたい。ここみたいに、会うためだけに通る場所がほしい",
+      "en": "After the trip, I want to meet on a day with no reason. I want a place like this, one we pass through just to see each other."
+    },
+    {
+      "who": "choice",
+      "ja": "「用事なら僕が作るよ」",
+      "en": "“I'll make up a reason.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "なくていいって言ったのに。埋めなくても、会いたいの",
+      "en": "I said we don't need one. Even without a reason, I want to see you."
+    },
+    {
+      "who": "heroine",
+      "ja": "何にする？　あ、いま二人とも予定を作る気でいる",
+      "en": "What will it be? Oh, now we're both making plans."
+    },
+    {
+      "who": "choice",
+      "ja": "「最寄りの駅で待ち合わせよう」",
+      "en": "“Let's meet at the nearest station.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "もう決めるのは少し早いかな。でも、聞いてくれたのはうれしい",
+      "en": "It's a little early to decide that. But I'm happy you asked."
+    },
+    {
+      "who": "heroine",
+      "ja": "いい。どっちが先に見つけるか、それだけ決めよう",
+      "en": "Nice. Let's just decide who finds the other first."
+    },
+    {
+      "who": "choice",
+      "ja": "「会いたいって言ってくれたら行く」",
+      "en": "“I'll come if you say you want to see me.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "毎回わたしからは寂しい。半分ずつがいい",
+      "en": "It's lonely if it's always me. Let's do half and half."
+    },
+    {
+      "who": "heroine",
+      "ja": "言うよ。その代わり、そっちからも言ってね",
+      "en": "I'll say it. But you say it too, okay?"
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は店のガラスに映る二人を見てから歩き出した。",
+      "en": "She looked at the two of you in the shop glass, then started walking."
+    },
+    {
+      "who": "narrator",
+      "ja": "今度こそ帰る方を向いた。ガラスの二人も、ほとんど同時に向きを変えた。",
+      "en": "This time she really turned toward home. The two in the glass turned at almost the same time."
+    },
+    {
+      "who": "narrator",
+      "ja": "ガッレリアの端まで来ると、ガラス屋根の外だけ雨が降っていた。傘を出した彼女は、開く寸前で柄を握り直した。",
+      "en": "At the end of the Galleria, rain was falling only outside the glass roof. She took out her umbrella, but just before opening it, she held the handle again."
+    },
+    {
+      "who": "heroine",
+      "ja": "いま傘を開いたら、せっかくの雨宿りが一秒で終わるんですよね",
+      "en": "If I open my umbrella now, our nice break from the rain ends in one second, right?"
+    },
+    {
+      "who": "narrator",
+      "ja": "雨粒が線になる向こうを彼女は眺めた。",
+      "en": "She watched the rain falling in lines out there."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は畳んだ傘を、二人から遠いほうの手に持ち替えた。二人の間の手が、空いた。",
+      "en": "She moved the closed umbrella to her hand farther from you. The hand between you was free now."
+    },
+    {
+      "who": "choice",
+      "ja": "「一分だけ傘を預かる」",
+      "en": "“I'll hold your umbrella for a minute.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "預けなくても開かないよ。わたしが決めたんだから",
+      "en": "I won't open it, even if you don't hold it. I decided that myself."
+    },
+    {
+      "who": "heroine",
+      "ja": "はい。利息は一緒に雨音を聞く一分で",
+      "en": "Okay. The interest is one minute of listening to the rain together."
+    },
+    {
+      "who": "choice",
+      "ja": "「僕はもう少しここにいたい」",
+      "en": "“I want to stay here a bit longer.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "雨が強くなる前には歩こうね。ずっと、ではないよ",
+      "en": "Let's walk before the rain gets heavy. Not forever, okay?"
+    },
+    {
+      "who": "heroine",
+      "ja": "わたしも。二人とも帰りそびれた顔で、ちゃんと残りたいんだね",
+      "en": "Me too. We both look like we missed our time to go, but we really want to stay."
+    },
+    {
+      "who": "choice",
+      "ja": "「屋根のどの音が好き？」",
+      "en": "“Which sound on the roof do you like?”"
+    },
+    {
+      "who": "heroine",
+      "ja": "今日は比べるより、ぼんやり聴きたいな",
+      "en": "Today I'd rather just listen, not compare."
+    },
+    {
+      "who": "heroine",
+      "ja": "端っこ。ガラスの上と路面で二回鳴るところ",
+      "en": "The edge. Where the rain hits twice, on the glass and on the street."
+    },
+    {
+      "who": "narrator",
+      "ja": "開く前の傘の柄に、二人の指の影が重なった。",
+      "en": "On the handle of the closed umbrella, the shadows of your fingers touched."
+    },
+    {
+      "who": "narrator",
+      "ja": "立ち止まる人と追い越す人が分かれていく。彼女が傘を開いたとき、雨はまだ小降りだった。",
+      "en": "People who stopped and people who walked on went their own ways. When she opened her umbrella, the rain was still light."
+    },
+    {
+      "who": "narrator",
+      "ja": "ガッレリアの端で彼女が人の流れをよけた。店の窓に、小さな隙間を空けた二人が映っている。",
+      "en": "At the edge of the Galleria, she stepped out of the flow of people. In a shop window, you two stood with a small gap between you."
+    },
+    {
+      "who": "narrator",
+      "ja": "告白への彼女の返事は、断りだった。",
+      "en": "When you told her your feelings, her answer was no."
+    },
+    {
+      "who": "narrator",
+      "ja": "ここまで、二人ともほとんど話さずに歩いてきた。",
+      "en": "Until now, you had both walked here almost without talking."
+    },
+    {
+      "who": "heroine",
+      "ja": "今日どうしたいか、片方だけが決めると、もう片方は「いいよ」しか言えなくなるね。ひとつずつ言ってみない？",
+      "en": "If only one of us decides what to do today, the other can only say “okay.” Shall we each say one thing?"
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は慌ててこちらの顔色を読もうとして、いったん自分の手を見た。",
+      "en": "She quickly tried to read your face, then looked down at her own hands for a moment."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は窓に映る二人を指さし、先にこちらの名を呼んだ。",
+      "en": "She pointed at the two of you in the window and called your name first."
+    },
+    {
+      "who": "choice",
+      "ja": "「先に、君のを聞かせて」",
+      "en": "“You first. Tell me yours.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "またわたしだけが先？　小さいことでいいから、今日はそちらからも聞きたい",
+      "en": "Me first again? Something small is fine. Today I want to hear yours too."
+    },
+    {
+      "who": "heroine",
+      "ja": "今日は広場まで歩く。ここで終わり。さあ、そっちの番",
+      "en": "Today I'll walk to the square. That's mine, that's all. Now, your turn."
+    },
+    {
+      "who": "choice",
+      "ja": "「僕の希望は、おやつ」",
+      "en": "“My wish is a snack.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "お腹がすいてるのは分かった。わたしはゆっくり話せる所がいいな",
+      "en": "Okay, you're hungry. I'd like a place where we can talk slowly."
+    },
+    {
+      "who": "heroine",
+      "ja": "いい。わたしの希望は、立ち食いしないこと。両方かなう場所を探そう",
+      "en": "Good. My wish is not eating standing up. Let's find a place for both."
+    },
+    {
+      "who": "choice",
+      "ja": "「さっきの沈黙を急いで埋めたくない」",
+      "en": "“I don't want to rush to fill that silence.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "わたしは今、おしゃべりしたい日みたい。半分ずつにしよう",
+      "en": "I think today is a day I want to chat. Let's do half and half."
+    },
+    {
+      "who": "heroine",
+      "ja": "わたしも。じゃあ少しだけ、次の柱まで黙ってみようか",
+      "en": "Me too. Then let's be quiet for a bit, until the next pillar."
+    },
+    {
+      "who": "narrator",
+      "ja": "二人の間で先に伸びたのは、行き先を指す彼女の手だった。",
+      "en": "Between you two, the first thing to reach out was her hand, pointing the way."
+    },
+    {
+      "who": "narrator",
+      "ja": "柱を一本過ぎたところで、彼女は自分から歩幅を決めた。隣には、一人ぶんの空きがある。",
+      "en": "After one pillar, she chose the pace herself. Next to her, there was room for one person."
+    },
+    {
+      "ja": "回らない願掛け",
+      "en": "A Wish Without a Spin"
+    },
+    {
+      "ja": "リナの紋章室",
+      "en": "Lina's Crest Room"
+    },
+    {
+      "ja": "片道だけの先導",
+      "en": "Leading the Way, One Way Only"
+    },
+    {
+      "ja": "今日は返事をしない日",
+      "en": "A Day Without an Answer"
+    },
+    {
+      "ja": "帰り道の予約",
+      "en": "Booking the Way Back"
+    },
+    {
+      "ja": "雨が決めた相席",
+      "en": "Sheltered Together by the Rain"
+    },
+    {
+      "ja": "一言ずつ先に言う",
+      "en": "Taking Turns to Speak"
+    }
+  ]
+}

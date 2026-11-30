@@ -31,6 +31,8 @@ INCLUDE modules.ink
     # recall: gt_album_d078
     # voice: gt_jaipur_date_albert_hall_001
     鳩……。デリーの階段井戸以来、鳩には、ちょっと思うところがあるんだけど
+    # speaker: narrator
+    デリーの階段井戸では、くぼみから飛び出した鳩に、本物の悲鳴を上げさせられた。
 - else:
     # speaker: heroine
     # reaction: heroine,surprised_big,sweat
@@ -54,7 +56,7 @@ INCLUDE modules.ink
     - else:
         # speaker: narrator
         # emotion: happy
-        一握り撒いた瞬間、灰色の波が足もとに押し寄せた。肩に一羽、頭に一羽。彼女は、悲鳴の手前で笑い出した。
+        一握り撒いた瞬間、灰色の波が足もとに押し寄せた。こちらの肩に一羽、頭に一羽。彼女は、悲鳴の手前で笑い出した。
         # speaker: heroine
         # reaction: heroine,teasing_big,music
         # photo: gt_album_j041 # photo_caption: 鳩の王さま

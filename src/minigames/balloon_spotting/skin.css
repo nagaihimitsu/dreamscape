@@ -1,0 +1,157 @@
+/* The balloon's field (Skin.tsx): looking down over the basket's rim at Luxor's west bank at dawn; each round a stretch
+   of the bank drifting under the basket, the things to look at drawn on it with long shadows to the left. The things are
+   buttons with a dark edge and a shadow (they stand out of the ground); the rings say a look (dashed), a find (white) and
+   her find (dotted). */
+/* The colours of this game's things, named once (docs/14 「デザインの決まり」). */
+:root {
+  --balloon-spotting-soil-ground: #8f8273;
+  --balloon-spotting-crop-ground: #6f8a52;
+  --balloon-spotting-crop-ground-2: #5d7a45;
+  --balloon-spotting-crop-ground-3: #86985c;
+  --balloon-spotting-crop-edge: rgba(40, 46, 32, 0.45);
+  --balloon-spotting-canal-line: #6c7d7a;
+  --balloon-spotting-track-line: rgba(214, 210, 202, 0.75);
+  --balloon-spotting-sand-ground: #b5aa98;
+  --balloon-spotting-cliff-ground: #8a7766;
+  --balloon-spotting-strata-line: rgba(60, 48, 40, 0.4);
+  --balloon-spotting-haze-ground: rgba(214, 217, 220, 0.92);
+  --balloon-spotting-haze-ground-2: rgba(170, 175, 180, 0.92);
+  --balloon-spotting-shadow-ground: rgba(20, 22, 20, 0.42);
+  --balloon-spotting-edge: #24221f;
+  --balloon-spotting-palm-ground: #3f5f33;
+  --balloon-spotting-hay-ground: #9a8d6c;
+  --balloon-spotting-hut-ground: #a3968a;
+  --balloon-spotting-door-ground: #4a3f36;
+  --balloon-spotting-stone-ground: #a69886;
+  --balloon-spotting-stone-ground-2: #8c7f6f;
+  --balloon-spotting-cow-ground: #6e5340;
+  --balloon-spotting-bus-ground: #f2f2f2;
+  --balloon-spotting-glass-ground: #5c636a;
+  --balloon-spotting-ledge-line: #5e5046;
+  --balloon-spotting-ruin-ground: #9b8e80;
+  --balloon-spotting-terrace-ground: #d4d2cd;
+  --balloon-spotting-colonnade-line: #6f6a62;
+  --balloon-spotting-ramp-ground: #bdb9b1;
+  --balloon-spotting-block-ground: #f4f4f4;
+  --balloon-spotting-lot-ground: #7d7f82;
+  --balloon-spotting-car-ground: #f0f0f0;
+  --balloon-spotting-car-ground-2: #3a3c40;
+  --balloon-spotting-car-ground-3: #a7a9ac;
+  --balloon-spotting-detail-line: rgba(36, 34, 31, 0.55);
+  --balloon-spotting-skin-ground: #b07a58;
+  --balloon-spotting-robe-ground: #8e9196;
+  --balloon-spotting-shirt-ground: #e6e6e6;
+  --balloon-spotting-donkey-line: #6d6a66;
+  --balloon-spotting-tool-line: #5a4232;
+  --balloon-spotting-envelope-ground: #d8d9db;
+  --balloon-spotting-gore-ground: #4c4f54;
+  --balloon-spotting-pattern-line: #4c4f54;
+  --balloon-spotting-wicker-ground: #7a5a3c;
+  --balloon-spotting-wicker-ground-2: #5b4129;
+  --balloon-spotting-wicker-line: rgba(30, 20, 12, 0.5);
+}
+.mg-balloon-spotting { position: absolute; inset: 0; overflow: hidden; container-type: size; background: var(--balloon-spotting-soil-ground); }
+/* The view down past the rim: the ground of the round on show (and the one before it, drifting away). */
+.mg-balloon-spotting-view { position: absolute; inset: 0 0 12%; overflow: hidden; }
+.mg-balloon-spotting-scene { position: absolute; inset: 0; animation: mg-balloon-spotting-drift 9s linear both; }
+/* The ground drifts slowly the way the balloon goes (with the wind from the north: toward the bottom of the view). */
+@keyframes mg-balloon-spotting-drift { from { translate: 0 -1.5%; } to { translate: 0 1.5%; } }
+.mg-balloon-spotting-scene[data-leaving] { animation: mg-balloon-spotting-away 700ms ease-in both; pointer-events: none; }
+.mg-balloon-spotting-scene[data-entering] { animation: mg-balloon-spotting-come 700ms ease-out both, mg-balloon-spotting-drift 9s linear 700ms both; }
+@keyframes mg-balloon-spotting-away { from { translate: 0 0; opacity: 1; } to { translate: 0 60%; opacity: 0; } }
+@keyframes mg-balloon-spotting-come { from { translate: 0 -60%; } to { translate: 0 0; } }
+.mg-balloon-spotting[data-still] .mg-balloon-spotting-scene { animation: none; }
+.mg-balloon-spotting-land { position: absolute; inset: -4% 0; width: 100%; height: 108%; }
+.mg-balloon-spotting-soil { fill: var(--balloon-spotting-soil-ground); }
+.mg-balloon-spotting-crop { stroke: var(--balloon-spotting-crop-edge); stroke-width: 0.4; }
+.mg-balloon-spotting-crop-0 { fill: var(--balloon-spotting-crop-ground); }
+.mg-balloon-spotting-crop-1 { fill: var(--balloon-spotting-crop-ground-2); }
+.mg-balloon-spotting-crop-2 { fill: var(--balloon-spotting-crop-ground-3); }
+.mg-balloon-spotting-canal { fill: none; stroke: var(--balloon-spotting-canal-line); stroke-width: 7; vector-effect: non-scaling-stroke; }
+.mg-balloon-spotting-track { fill: none; stroke: var(--balloon-spotting-track-line); stroke-width: 5; vector-effect: non-scaling-stroke; }
+.mg-balloon-spotting-sand { fill: var(--balloon-spotting-sand-ground); }
+.mg-balloon-spotting-cliff { fill: var(--balloon-spotting-cliff-ground); }
+.mg-balloon-spotting-strata { fill: none; stroke: var(--balloon-spotting-strata-line); stroke-width: 2; vector-effect: non-scaling-stroke; }
+/* The practice: the morning haze below, four balloons in it. */
+.mg-balloon-spotting-haze { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, var(--balloon-spotting-haze-ground), var(--balloon-spotting-haze-ground-2)); }
+/* A thing below: a button the size of a thumb or more (17% of the view's width, 44px at the least). */
+.mg-balloon-spotting-spot {
+  position: absolute;
+  width: max(44px, 19cqw);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.mg-balloon-spotting-spot:focus-visible { outline: var(--ds-edge-thick) solid var(--ds-focus); outline-offset: var(--ds-focus-offset); }
+.mg-balloon-spotting-figure { display: block; width: 100%; height: 100%; overflow: visible; }
+.mg-balloon-spotting-shadow { fill: var(--balloon-spotting-shadow-ground); }
+.mg-balloon-spotting-palm { fill: var(--balloon-spotting-palm-ground); stroke: var(--balloon-spotting-edge); stroke-width: 1.2; stroke-linejoin: round; }
+.mg-balloon-spotting-hay { fill: var(--balloon-spotting-hay-ground); stroke: var(--balloon-spotting-edge); stroke-width: 1.2; }
+.mg-balloon-spotting-hut { fill: var(--balloon-spotting-hut-ground); stroke: var(--balloon-spotting-edge); stroke-width: 1.2; }
+.mg-balloon-spotting-door { fill: var(--balloon-spotting-door-ground); }
+.mg-balloon-spotting-stone { fill: var(--balloon-spotting-stone-ground); stroke: var(--balloon-spotting-edge); stroke-width: 1.3; stroke-linejoin: round; }
+.mg-balloon-spotting-stone-base { fill: var(--balloon-spotting-stone-ground-2); stroke: var(--balloon-spotting-edge); stroke-width: 1.2; }
+.mg-balloon-spotting-cow { fill: var(--balloon-spotting-cow-ground); stroke: var(--balloon-spotting-edge); stroke-width: 1.2; }
+.mg-balloon-spotting-bus { fill: var(--balloon-spotting-bus-ground); stroke: var(--balloon-spotting-edge); stroke-width: 1.2; }
+.mg-balloon-spotting-glass { fill: var(--balloon-spotting-glass-ground); }
+.mg-balloon-spotting-ledge { fill: none; stroke: var(--balloon-spotting-ledge-line); stroke-width: 3; stroke-linejoin: round; }
+.mg-balloon-spotting-ruin { fill: var(--balloon-spotting-ruin-ground); stroke: var(--balloon-spotting-edge); stroke-width: 1.1; }
+.mg-balloon-spotting-terrace { fill: var(--balloon-spotting-terrace-ground); stroke: var(--balloon-spotting-edge); stroke-width: 1.3; stroke-linejoin: round; }
+.mg-balloon-spotting-colonnade { fill: none; stroke: var(--balloon-spotting-colonnade-line); stroke-width: 1.6; stroke-dasharray: 1.2 1.6; }
+.mg-balloon-spotting-ramp { fill: var(--balloon-spotting-ramp-ground); stroke: var(--balloon-spotting-edge); stroke-width: 1; }
+.mg-balloon-spotting-block { fill: var(--balloon-spotting-block-ground); stroke: var(--balloon-spotting-edge); stroke-width: 1.3; }
+.mg-balloon-spotting-lot { fill: var(--balloon-spotting-lot-ground); stroke: var(--balloon-spotting-edge); stroke-width: 1.2; }
+.mg-balloon-spotting-car { stroke: var(--balloon-spotting-edge); stroke-width: 0.6; }
+.mg-balloon-spotting-car-0 { fill: var(--balloon-spotting-car-ground); }
+.mg-balloon-spotting-car-1 { fill: var(--balloon-spotting-car-ground-2); }
+.mg-balloon-spotting-car-2 { fill: var(--balloon-spotting-car-ground-3); }
+.mg-balloon-spotting-detail { fill: none; stroke: var(--balloon-spotting-detail-line); stroke-width: 0.9; }
+.mg-balloon-spotting-skin { fill: var(--balloon-spotting-skin-ground); stroke: var(--balloon-spotting-edge); stroke-width: 1.1; }
+.mg-balloon-spotting-robe { fill: var(--balloon-spotting-robe-ground); stroke: var(--balloon-spotting-edge); stroke-width: 1.2; stroke-linejoin: round; }
+.mg-balloon-spotting-shirt { fill: var(--balloon-spotting-shirt-ground); stroke: var(--balloon-spotting-edge); stroke-width: 1.2; stroke-linejoin: round; }
+.mg-balloon-spotting-donkey { fill: none; stroke: var(--balloon-spotting-donkey-line); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.mg-balloon-spotting-arm { fill: none; stroke: var(--balloon-spotting-edge); stroke-width: 2.6; stroke-linecap: round; }
+.mg-balloon-spotting-tool { fill: none; stroke: var(--balloon-spotting-tool-line); stroke-width: 2.2; stroke-linecap: round; }
+/* Round 3's people lifting their arms (the field's frames set data-active): the farmer's hoe and the man's shading hand
+   go up (one arm), the child's two arms go up and swing (with less motion: up, not swinging). */
+.mg-balloon-spotting-hoe, .mg-balloon-spotting-shading, .mg-balloon-spotting-arm-left, .mg-balloon-spotting-arm-right { transition: rotate var(--motion-fast) var(--ease-out); }
+.mg-balloon-spotting-hoe { transform-origin: 34px 31px; }
+.mg-balloon-spotting-shading { transform-origin: 34px 30px; }
+.mg-balloon-spotting-arm-left { transform-origin: 26px 31px; }
+.mg-balloon-spotting-arm-right { transform-origin: 34px 31px; }
+.mg-balloon-spotting-spot[data-active] .mg-balloon-spotting-hoe { rotate: -120deg; }
+.mg-balloon-spotting-spot[data-active] .mg-balloon-spotting-shading { rotate: -150deg; }
+.mg-balloon-spotting-spot[data-active] .mg-balloon-spotting-arm-left { rotate: 150deg; animation: mg-balloon-spotting-wave-left 260ms ease-in-out infinite alternate; }
+.mg-balloon-spotting-spot[data-active] .mg-balloon-spotting-arm-right { rotate: -150deg; animation: mg-balloon-spotting-wave-right 260ms ease-in-out infinite alternate; }
+@keyframes mg-balloon-spotting-wave-left { from { rotate: 130deg; } to { rotate: 175deg; } }
+@keyframes mg-balloon-spotting-wave-right { from { rotate: -130deg; } to { rotate: -175deg; } }
+.mg-balloon-spotting[data-still] .mg-balloon-spotting-spot .mg-balloon-spotting-arm-left,
+.mg-balloon-spotting[data-still] .mg-balloon-spotting-spot .mg-balloon-spotting-arm-right { animation: none; }
+/* The practice's balloons from above: the envelope, its pattern (rings, gores, dots or none) and its crown. */
+.mg-balloon-spotting-envelope { fill: var(--balloon-spotting-envelope-ground); stroke: var(--balloon-spotting-edge); stroke-width: 1.4; }
+.mg-balloon-spotting-gore { fill: var(--balloon-spotting-gore-ground); }
+.mg-balloon-spotting-pattern { fill: none; stroke: var(--balloon-spotting-pattern-line); stroke-width: 2.4; }
+.mg-balloon-spotting-crown { fill: var(--balloon-spotting-edge); }
+/* The rings: a wrong look (dashed, dimmed thing), a find (white, glowing), her find (dotted, with her pointing). */
+.mg-balloon-spotting-ring { position: absolute; inset: -6%; border-radius: 50%; pointer-events: none; }
+.mg-balloon-spotting-spot[data-ring="wrong"] .mg-balloon-spotting-ring { border: var(--ds-edge-thick) dashed var(--ds-on-dark); box-shadow: 0 0 0 var(--ds-edge-thin) var(--ds-shade); }
+.mg-balloon-spotting-spot[data-ring="wrong"] .mg-balloon-spotting-figure { opacity: var(--ds-opacity-soft); }
+.mg-balloon-spotting-spot[data-ring="found"] .mg-balloon-spotting-ring { border: var(--ds-edge-heavy) solid var(--ds-game-mark); box-shadow: 0 0 0 var(--ds-edge-thin) var(--ds-shade), 0 0 12px var(--ds-game-mark); }
+.mg-balloon-spotting-spot[data-ring="pointed"] .mg-balloon-spotting-ring { border: var(--ds-edge-heavy) dotted var(--ds-game-mark); box-shadow: 0 0 0 var(--ds-edge-thin) var(--ds-shade); }
+/* The basket's rim across the bottom (wicker). */
+.mg-balloon-spotting-basket {
+  position: absolute;
+  inset: auto 0 0;
+  height: 13%;
+  border-top: var(--ds-edge-heavy) solid var(--balloon-spotting-wicker-ground-2);
+  background:
+    repeating-linear-gradient(90deg, var(--balloon-spotting-wicker-line) 0 1px, transparent 1px 10px),
+    repeating-linear-gradient(0deg, var(--balloon-spotting-wicker-line) 0 1px, transparent 1px 7px),
+    linear-gradient(to bottom, var(--balloon-spotting-wicker-ground), var(--balloon-spotting-wicker-ground-2));
+  box-shadow: 0 -2px 6px var(--balloon-spotting-shadow-ground);
+}

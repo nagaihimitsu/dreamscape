@@ -10,7 +10,7 @@ INCLUDE modules.ink
 # scene: guide
 # background: milano_galleria
 # speaker: narrator
-ガッレリアのガラス屋根に、靴の音がいくつも返る。{heroine_name}が十秒録る間、主人公は息まで止めていた。
+ガッレリアのガラス屋根に、靴の音がいくつも返る。{heroine_name}が十秒録る間、こちらは息まで止めていた。
 # speaker: heroine
 # emotion: smile
 そんなに頑張らなくても。息くらい、入っていいですよ
@@ -215,7 +215,7 @@ INCLUDE modules.ink
     # item_out: galleria_ticket
     その券、使う？　切り込みを入れる代わりに、好きな版で一枚刷ってあげる
     # speaker: narrator
-    もう一枚の版には、細い線が格子に組まれていた。ガラスの面を、鉄の骨が区切っている。頭の上の屋根と同じ形だ。
+    台の上の版は二つ。雄牛のほかに、細い線を格子に組んだ版がある。ガラスの面を、鉄の骨が区切っている。頭の上の屋根と同じ形だ。
     # speaker: heroine
     わたしなら屋根かな。床ばっかり見てたから、上のあの線に気づくの、遅くなっちゃった
     # speaker: narrator
@@ -362,6 +362,8 @@ INCLUDE modules.ink
 # background: milano_city_date_landmark
 # speaker: narrator
 ガッレリアの混雑が切れ、二人の前に柱二本ぶんの空間ができた。彼女がその真ん中で止まる。
+# speaker: narrator
+橋の上で告白してから、彼女の返事は「待って」のままだ。
 # speaker: heroine
 あの返事、今日はしないって先に言わせて。そうしたら、普通の話をしても逃げてるみたいにならないから
 {
@@ -477,7 +479,7 @@ INCLUDE modules.ink
 
 = join_1
 # speaker: narrator
-閉じた店のガラスに二人の像が並ぶ。彼女は自分の方を向いて、小さく一度うなずいた。
+閉じた店のガラスに二人の像が並ぶ。彼女はガラスの中の自分に、小さく一度うなずいた。
 # speaker: heroine
 旅が終わったら、用事がない日に会ってみたい。ここみたいに、会うためだけに通る場所がほしい
 
@@ -542,7 +544,7 @@ INCLUDE modules.ink
 雨粒が線になる向こうを彼女は眺めた。
 - relationship_tone == "romantic_tension" || relationship_tone == "warm":
 # speaker: narrator
-彼女は畳んだ傘を反対の手に移し、二人の間を空けた。
+彼女は畳んだ傘を、二人から遠いほうの手に持ち替えた。二人の間の手が、空いた。
 }
 
 * [「一分だけ傘を預かる」 # option: first_playful]
@@ -598,6 +600,10 @@ INCLUDE modules.ink
 # background: milano_city_date_landmark
 # speaker: narrator
 ガッレリアの端で彼女が人の流れをよけた。店の窓に、小さな隙間を空けた二人が映っている。
+# speaker: narrator
+告白への彼女の返事は、断りだった。
+# speaker: narrator
+ここまで、二人ともほとんど話さずに歩いてきた。
 # speaker: heroine
 # emotion: serious
 今日どうしたいか、片方だけが決めると、もう片方は「いいよ」しか言えなくなるね。ひとつずつ言ってみない？
@@ -607,7 +613,7 @@ INCLUDE modules.ink
 彼女は慌ててこちらの顔色を読もうとして、いったん自分の手を見た。
 - relationship_tone == "romantic_tension" || relationship_tone == "warm":
 # speaker: narrator
-彼女は窓に映る二人を指さし、先に主人公の名を呼んだ。
+彼女は窓に映る二人を指さし、先にこちらの名を呼んだ。
 }
 
 * [「先に、君のを聞かせて」 # option: first_attentive]

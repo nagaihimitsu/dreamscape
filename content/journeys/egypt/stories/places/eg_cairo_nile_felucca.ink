@@ -121,8 +121,7 @@ INCLUDE modules.ink
         ほんとに逆に行った……！　面白い。もう一回
     }
 -
-# speaker: narrator
-風が戻ってきた。帆がふくらみ、船はまた南へ傾いて走りだす。
+-> eg_cairo_nile_felucca_wind ->
 # speaker: eg_abbas
 ヤッラ！
 # speaker: narrator
@@ -134,7 +133,7 @@ INCLUDE modules.ink
     # speaker: narrator
     彼女は三通りを、順にまねてみせた。最後の一つで、こちらの肩をつつく。
     # speaker: heroine
-    ほら、急いで。綱、そっちも持って
+    ほら、急いで。綱、しっかり持って
     # speaker: eg_abbas
     うまい。三つ目は、息子の言い方にそっくりだ
 - else:
@@ -228,3 +227,50 @@ INCLUDE modules.ink
 # speaker: narrator
 船を売るのかどうか、彼は言わなかった。畳んだ帆の下で、船は小さく揺れていた。
 -> END
+
+// ───── 1回目の噛み合いの後、風が戻ってくる所（2026-11-30）。ミニゲーム「風をつかむ」（# minigame: felucca_wind）。
+// アッバースが帆の綱を主人公に渡し、舵は彼女のまま。水面を渡ってくる風の影が船に届く瞬間に、主人公が綱を引く。
+// 噛み合いの選択ではない（手伝いの knot の、場面の中の遊び）。結果の選択肢に関係値は付けない（docs/13 4.4）。
+// どの結果でも帆に風が入り、船は南へ走りだす（変わるのは、その数行だけ）。おまかせは caught。
+=== eg_cairo_nile_felucca_wind ===
+# speaker: narrator
+アッバースが、たぐっていた帆の綱を、こちらの手に押しつけた。
+# speaker: eg_abbas
+持ってな。舵はそっち、綱はあんた。……風は、先に水に来る。暗くなった所が、風だ
+# speaker: narrator
+# minigame: felucca_wind auto caught art.river eg_img_cairo_nile_felucca
+川の北のほうで、水面が、ところどころ暗くさざめきはじめた。
+* [風：届いた瞬間に綱を引いて、帆が一度で風をつかんだ # option: caught]
+    # speaker: narrator
+    綱を引いた瞬間、帆が風を抱えこんで、ばん、と鳴った。
+    # speaker: heroine
+    # emotion: happy
+    わたしも、舵で合わせたんだよ。……二人で、風をつかまえた
+* [風：少し早く引いて、張りすぎた帆に船が傾いた # option: heeled]
+    # speaker: narrator
+    少し早かった。張りつめた帆に風がぶつかり、船がぐらりと傾く。
+    # speaker: heroine
+    # reaction: heroine,surprised,sweat
+    ……舵、離さなかったよ。えらいでしょ
+    # speaker: narrator
+    アッバースが綱を少しゆるめると、船はゆっくり起き上がった。
+* [風：引くのが遅れて、帆がばたついた # option: flapped]
+    # speaker: narrator
+    遅れた。先に届いた風に、ゆるんだ帆がばたばたと暴れ、綱が手の中で跳ねる。
+    # speaker: narrator
+    両手で引き直すと、帆はようやく静かにふくらんだ。
+    # speaker: heroine
+    # emotion: teasing
+    帆が、怒ってるみたいだった。……次は、わたしが「今」って言ってあげようか
+* [風：アッバースが綱を取って引いた # option: abbas]
+    # speaker: narrator
+    アッバースの手が、横から綱をつかんだ。ひと引きで、帆がふくらむ。
+    # speaker: eg_abbas
+    風は、待てば来る。来てから、引けばいい
+    # speaker: heroine
+    # emotion: teasing
+    取られちゃったね。……でも、わたしの舵は、ちゃんと合ってたでしょ？
+-
+# speaker: narrator
+船はまた南へ傾いて走りだす。
+->->

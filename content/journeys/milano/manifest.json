@@ -4,6 +4,7 @@
   "id": "milano",
   "nameJa": "ミラノ編",
   "status": "available",
+  "english": "available",
   "cities": [
     {
       "id": "milano",

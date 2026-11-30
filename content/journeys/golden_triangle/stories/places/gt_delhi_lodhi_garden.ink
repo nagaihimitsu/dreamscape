@@ -305,7 +305,7 @@ INCLUDE modules.ink
 # leave: gt_dubey
 輪の向こう側で、誰よりも大きな声で笑っている老人がいた。胸ポケットに、赤い薔薇。隣には、淡い色のサリーの女性。
 # speaker: narrator
-会が終わると、二人は人目を避けるように、別々の門から出ていった。
+会が終わると、老人とサリーの女性は、人目を避けるように別々の門から出ていった。
 # speaker: heroine
 # reaction: heroine,teasing,heart
 # voice: gt_delhi_date_lodhi_garden_015

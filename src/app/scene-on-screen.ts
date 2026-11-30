@@ -13,7 +13,8 @@ import {
 import type { GameState } from "../domain/game";
 import { placeDisplayName, sceneBackdropPhoto } from "../features/journey/travel-labels";
 import { shownNotebookClues } from "../features/tourism/notebook-clues";
-import type { ScreenAnswer } from "../features/journey/PhotoCredits";
+import type { ScreenAnswer, ShownPhoto } from "../features/journey/PhotoCredits";
+import { clueImageAssetId, observationPhotoIds } from "../content/tourism-schemas";
 
 /**
  * Whether the scene on screen offers 手がかり帳 (2026-11-29 user decision: a page of 「ノート」, no mark of its own in the
@@ -110,8 +111,25 @@ export function sceneOnScreen(game: GameState | null, packing: boolean) {
   const explainedAnswer = explainedQuestion && game?.activeBattle?.answers[game.activeBattle.roundIndex];
   const screenAnswer: ScreenAnswer | undefined = explainedQuestion && explainedAnswer
     ? { optionId: explainedAnswer.optionId, correctOptionId: explainedQuestion.correctOptionId } : undefined;
+  // A landmark's further observation photos the screen shows (2026-11-30; observationImageAssetIds): the reveal of the answer on
+  // screen on one, and the clue book's clues on one. Listed in 「画面の出典」 after the scene's photo, the photo itself.
+  const revealAssetId = explainedQuestion?.revealRegion ? explainedQuestion.revealImageAssetId : undefined;
+  const furtherPhotos = [
+    ...(revealAssetId && currentBattle?.landmarkId ? [{ landmarkId: currentBattle.landmarkId, assetId: revealAssetId }] : []),
+    ...screenClues.map((clue) => ({ landmarkId: clue.landmarkId, assetId: clue.imageAssetId })),
+  ].flatMap(({ landmarkId, assetId }): ShownPhoto[] => {
+    const landmark = landmarks.find((item) => item.id === landmarkId);
+    if (!landmark || !assetId) return [];
+    const photoId = clueImageAssetId({ imageAssetId: assetId }, landmark);
+    const photos = observationPhotoIds(landmark);
+    const asset = photoOf(photoId);
+    return asset && photoId !== landmark.imageAssetId && photos.includes(photoId)
+      ? [{ key: `photo:${photoId}`, labelJa: `${landmark.nameJa}（写真 ${photos.indexOf(photoId) + 1} / ${photos.length}）`, asset, kind: "photo" }] : [];
+  });
+  const screenPhotos = furtherPhotos.filter((photo, index) => furtherPhotos.findIndex((other) => other.key === photo.key) === index);
   return {
     encounter, activeBattleContent, reasoningRule, reasoningContext, currentLandmarkId, canObserve, cityNotebook, notebookCityId,
     observationLandmarkId, explanationSources, scenePhoto, sceneBackgroundId, scenePlaceJa, caseClueIds, screenClues, screenAnswer,
+    screenPhotos,
   };
 }

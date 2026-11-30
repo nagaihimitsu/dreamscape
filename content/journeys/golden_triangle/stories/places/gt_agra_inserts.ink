@@ -23,6 +23,8 @@ INCLUDE modules.ink
 # voice: gt_agra_arrive_reel_001
 # photo: gt_album_a006 # photo_caption: 階段井戸の動画、アーグラまで # photo_with: gt_samir
 な、なんで知ってるんですか！
+# speaker: narrator
+デリーの階段井戸で撮った、怖い動画だ。最後に、彼女の質問みたいな悲鳴が入っている。
 # speaker: gt_samir
 # voice: gt_agra_arrive_reel_samir_002
 アーグラの宿の者は、みんな見ています。うちの白鳥の動画より、再生が多いんです。少し悔しいくらい

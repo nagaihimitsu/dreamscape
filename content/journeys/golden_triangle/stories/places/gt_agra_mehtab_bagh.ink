@@ -119,7 +119,7 @@ INCLUDE modules.ink
 # speaker: narrator
 # se: bricks_fall
 # photo: gt_album_a114 # photo_caption: 三球目、煉瓦が一つ落ちた # photo_with: gt_sonia
-三球目で、煉瓦が一つ落ちた。アウト。打った少年が信じられないという顔をして、ソニアが一番大きな声で叫んだ。
+三球目で、煉瓦が一つ落ちた。アウト。打席の少年が信じられないという顔をして、ソニアが一番大きな声で叫んだ。
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
 # voice: gt_agra_date_mehtab_bagh_010
@@ -377,7 +377,7 @@ INCLUDE modules.ink
     # speaker: narrator
     # photo: gt_album_a121 # photo_caption: 煉瓦の前の集合写真 # photo_show: small # photo_with: gt_sonia
     写真代を渡すと、子どもたちが煉瓦の前に並んだ。
-* [「写真はいいから、もう一回握手しよう」 # option: shake_instead]
+* [「写真はいいから、握手にしよう」 # option: shake_instead]
     # speaker: narrator
     ソニアは少しむっとした顔をしてから、差し出された手を、思いきり握り返した。
     # speaker: gt_sonia

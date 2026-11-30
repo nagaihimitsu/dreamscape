@@ -49,7 +49,7 @@ INCLUDE modules.ink
 # emotion: teasing
 困った角度のおかげで、きれいなまま残ったんだ
 # speaker: narrator
-見回すと、ほかの旅行者は数えるほどだった。ギザで聞いた呼び込みの声も、ここにはない。
+見回すと、ほかの旅行者は数えるほどだった。土産物の呼び込みの声も、ここにはない。
 # speaker: heroine
 長いあいだ軍の土地で、旅行者は入れなかったんですよね。……人見知りのピラミッドだ
 # speaker: eg_tarek

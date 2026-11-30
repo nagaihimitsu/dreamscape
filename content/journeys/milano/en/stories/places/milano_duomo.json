@@ -1,0 +1,468 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "who": "narrator",
+      "ja": "ドゥオモ広場に出ると、{heroine_name}はスマホを縦にかまえた。画面には、大聖堂のてっぺんまできれいに入っている。",
+      "en": "When you came out onto Piazza del Duomo, {heroine_name} held up her phone. The whole cathedral fit nicely on the screen, all the way to the top."
+    },
+    {
+      "who": "heroine",
+      "ja": "一枚目、何を撮ったと思います？",
+      "en": "What do you think my first one was?"
+    },
+    {
+      "who": "player",
+      "ja": "大聖堂。今のはさすがに当てられる",
+      "en": "The cathedral. Even I can guess that one."
+    },
+    {
+      "who": "heroine",
+      "ja": "はずれ。録音です。帰ってから十秒だけ、ここに戻れるように",
+      "en": "Wrong. It's a recording. So when I get home, I can come back here for ten seconds."
+    },
+    {
+      "who": "narrator",
+      "ja": "再生すると、ごそっ、ごそっ、と布をこする音がした。彼女は自分の袖をにらんだ。",
+      "en": "When she played it, there was a rustle, rustle, of cloth rubbing. She glared at her own sleeve."
+    },
+    {
+      "who": "heroine",
+      "ja": "……帰ってから、この上着が着られますね",
+      "en": "...Well, back home I'll get to hear my jacket."
+    },
+    {
+      "who": "narrator",
+      "ja": "すぐそばで、もっと大きな布を頭からかぶっている人がいた。",
+      "en": "Right next to you, someone had an even bigger cloth over their head."
+    },
+    {
+      "who": "narrator",
+      "ja": "布の下から棒つきのマイクだけが出ている。先端が彼女の袖を追った。",
+      "en": "Only a microphone on a pole stuck out from under the cloth. Its tip followed her sleeve."
+    },
+    {
+      "who": "enemy",
+      "ja": "悪いが、あと十秒だけここを無人にしてくれ",
+      "en": "Sorry, but please leave this place empty for ten more seconds."
+    },
+    {
+      "who": "heroine",
+      "ja": "じゃあ、まずあなたが出ないと",
+      "en": "Then you have to leave first."
+    },
+    {
+      "who": "narrator",
+      "ja": "布が持ち上がった。中から出てきた男の鼻に、布目がついていた。",
+      "en": "The cloth lifted. The man who came out had the pattern of the cloth pressed into his nose."
+    },
+    {
+      "who": "enemy",
+      "ja": "リヴィオ。録音の注文がね、「ミラノの広場、人の気配なし」。注文した奴は、ここに来たことがない",
+      "en": "I'm Livio. My order for a recording says, “A square in Milan, no sign of people.” The guy who ordered it has never been here."
+    },
+    {
+      "who": "player",
+      "ja": "何時から待ってるんです？",
+      "en": "How long have you been waiting?"
+    },
+    {
+      "who": "enemy",
+      "ja": "鳩しかいない朝から。あいつらの羽音を消したら、今度は俺の腹が鳴った",
+      "en": "Since the morning, when there were only pigeons. I took out the sound of their wings, and then my stomach started growling."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は、地下へ下りる見学の入口を指さした。",
+      "en": "She pointed at the entrance where visitors go underground."
+    },
+    {
+      "who": "heroine",
+      "ja": "わたし、あそこも見てきます。広場って、上だけじゃなさそう",
+      "en": "I'll go look down there too. I don't think a square is only on top."
+    },
+    {
+      "who": "heroine",
+      "ja": "地下にも先客がいましたね",
+      "en": "Someone was here before us, even underground."
+    },
+    {
+      "who": "heroine",
+      "ja": "今の聖堂の下にも、その場所を空けてもらった歴史があるんですね",
+      "en": "So under this church too, there's a history of a place being cleared for it."
+    },
+    {
+      "who": "heroine",
+      "ja": "空っぽの場所が先にあったと思ってた。ここを空けるために、誰かの建物を片づけたんですね",
+      "en": "I thought the empty space was here first. They cleared away someone's building to make room here."
+    },
+    {
+      "who": "enemy",
+      "ja": "わざわざ下まで行くのか。足音、録ってもいいか？",
+      "en": "You're going all the way down? Can I record your footsteps?"
+    },
+    {
+      "who": "heroine",
+      "ja": "わたしの分だけなら。後ろの人の分は、その人に聞いて",
+      "en": "Only mine. For the person behind me, ask them."
+    },
+    {
+      "who": "narrator",
+      "ja": "二人は見学の入口から、地下へ下りた。",
+      "en": "The two of you went down under the ground through the visitors' entrance."
+    },
+    {
+      "who": "heroine",
+      "ja": "あの形で、水に入る人を迎えたんですね",
+      "en": "So that shape welcomed people stepping into the water."
+    },
+    {
+      "who": "heroine",
+      "ja": "洗い場かと思ったら洗礼の水盤。誰かにとっては、忘れられない一日だったんだ",
+      "en": "I thought it was a place for washing, but it was a basin for baptism. For someone, it was a day they'd never forget."
+    },
+    {
+      "who": "narrator",
+      "ja": "二人が戻ると、リヴィオはマイクを地面に近づけていた。自分の靴が鳴るので、片足を上げている。",
+      "en": "When you two came back, Livio was holding the mic close to the ground. His own shoes made noise, so he was lifting one foot."
+    },
+    {
+      "who": "player",
+      "ja": "片方は、まだ地面にありますよ",
+      "en": "Your other foot is still on the ground."
+    },
+    {
+      "who": "enemy",
+      "ja": "両方上げる値段は、もらってない",
+      "en": "Nobody paid me to lift both."
+    },
+    {
+      "who": "heroine",
+      "ja": "誰の足音か分からなくなっても、誰かがここに来たことは残りますね",
+      "en": "Even if we can't tell whose footsteps they are, the fact that someone came here stays."
+    },
+    {
+      "who": "heroine",
+      "ja": "名簿の名前は、石には見えない支えですね",
+      "en": "The names in that book hold this place up, even if you can't see them in the stone."
+    },
+    {
+      "who": "heroine",
+      "ja": "石に彫らなくても、名前を残す本があるんだ。今も続いてるのがいいな",
+      "en": "There's a book that keeps names, even without carving them in stone. I like that it still goes on today."
+    },
+    {
+      "who": "narrator",
+      "ja": "十秒がそろいかけた時、広場の端で小さな子が、誰かを探して手を振った。",
+      "en": "When the ten seconds were almost done, a small child at the edge of the square waved, looking for someone."
+    },
+    {
+      "who": "narrator",
+      "ja": "探されている母親は、こちらのすぐ後ろにいた。彼女が先に気づいた。",
+      "en": "The mother the child was looking for was right behind you. She noticed first."
+    },
+    {
+      "who": "heroine",
+      "ja": "あ、こっちだよ！",
+      "en": "Oh, over here!"
+    },
+    {
+      "who": "enemy",
+      "ja": "……九秒半",
+      "en": "...Nine and a half seconds."
+    },
+    {
+      "who": "narrator",
+      "ja": "男は停止ボタンを押した。子が母親に追いつくまで、もう一度は押さなかった。",
+      "en": "The man pressed stop. He didn't press record again until the child reached the mother."
+    },
+    {
+      "who": "enemy",
+      "ja": "注文主には人のいない夜を売る。いまのは俺の放送に取っておく。今の声、使っても？",
+      "en": "I'll sell my client a night with no people. That one I'll keep for my own show. Can I use your voice from just now?"
+    },
+    {
+      "who": "heroine",
+      "ja": "いまのは、あの子に言ったので",
+      "en": "I said that to the child, so..."
+    },
+    {
+      "who": "enemy",
+      "ja": "了解。なら俺の腹から録り直しだ",
+      "en": "Got it. Then I'll record again, starting with my stomach."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女のスマホには、赤い録音ボタンが残った。押すのは、次の場所でも間に合う。",
+      "en": "The red record button stayed on her phone. She could still press it at the next place."
+    },
+    {
+      "who": "narrator",
+      "ja": "大聖堂の正面の脇で、ギターを抱えた女が弦を張り替えていた。開いたケースは空っぽで、足を止める客もいない。",
+      "en": "By the front of the cathedral, a woman holding a guitar was changing a string. Her open case was empty, and no one stopped to listen."
+    },
+    {
+      "who": "milano_nora",
+      "ja": "客はいるよ。上に",
+      "en": "I have listeners. Up there."
+    },
+    {
+      "who": "narrator",
+      "ja": "女が顎で示した先、尖った塔のてっぺんに、石の人が立っている。あっちの塔にも、こっちの塔にも。",
+      "en": "She pointed with her chin. At the top of the sharp spires stood people made of stone. On that spire, and on this one too."
+    },
+    {
+      "who": "milano_nora",
+      "ja": "ノラ。毎日あの人たちに向かって弾いてる。一度も帰らない客なんて、ほかにいないからね",
+      "en": "I'm Nora. Every day I play for them. Where else can you find listeners who never go home?"
+    },
+    {
+      "who": "heroine",
+      "ja": "ほんとだ……。下から見ると、みんなで聴いてくれてるみたい",
+      "en": "It's true... From down here, it looks like they're all listening."
+    },
+    {
+      "who": "narrator",
+      "ja": "鈍い音がして、三本目の弦が跳ねた。ノラは予備の袋を歯で開けようとして、袋ごと石畳に落とした。",
+      "en": "There was a dull sound, and the third string snapped. Nora tried to open the packet of spare strings with her teeth and dropped the whole thing on the stones."
+    },
+    {
+      "who": "milano_nora",
+      "ja": "拾うの、私が先だとギターも一緒に落ちる。悪いけど、片方だけ手、貸してくれる？",
+      "en": "If I pick it up first, the guitar falls too. Sorry, could you lend me one hand?"
+    },
+    {
+      "who": "heroine",
+      "ja": "わたし、ギターのほうを持ちます。……思ったより、軽くない",
+      "en": "I'll hold the guitar. ...It's not as light as I thought."
+    },
+    {
+      "who": "narrator",
+      "ja": "丸まる弦を押さえると、ノラの両手が空いた。新しい弦を張り終えると、ケースの隅から青いピックを二枚出した。",
+      "en": "When you held down the curling string, Nora had both hands free. She put on the new string, then took two blue picks from the corner of her case."
+    },
+    {
+      "who": "narrator",
+      "ja": "袋を拾うと、中から青いピックが二枚こぼれた。",
+      "en": "When you picked up the packet, two blue picks fell out."
+    },
+    {
+      "who": "narrator",
+      "ja": "ピックも拾い集めて、袋ごとノラに渡した。",
+      "en": "You picked up the picks too, and gave the whole bag to Nora."
+    },
+    {
+      "who": "narrator",
+      "ja": "ノラは袋から新しい弦を出して張り替え、一本だけ鳴らした。",
+      "en": "Nora took a new string from the bag, put it on, and played it once."
+    },
+    {
+      "who": "narrator",
+      "ja": "それから、二枚のピックのうち一枚をこちらへ押し戻した。",
+      "en": "Then she pushed one of the two picks back to you."
+    },
+    {
+      "who": "narrator",
+      "ja": "{heroine_name}がギターを返すと、ノラはそれをケースに寝かせ、やっと両手を空けた。",
+      "en": "When {heroine_name} gave the guitar back, Nora laid it in its case and finally had both hands free."
+    },
+    {
+      "who": "milano_nora",
+      "ja": "場所も助かる。また弾いてるときにね",
+      "en": "The space helps too. Come back while I'm playing."
+    },
+    {
+      "who": "heroine",
+      "ja": "今度ここを通ったら、弦が戻ったか聴いてみよう",
+      "en": "Next time we pass here, let's listen and see if the string is back."
+    },
+    {
+      "who": "milano_nora",
+      "ja": "一枚どうぞ。予備が、誰かの本番になる日もあるから",
+      "en": "Take one. Some days, a spare is what someone really needs."
+    },
+    {
+      "who": "heroine",
+      "ja": "あ……城の中庭で、親指で弾いてた子がいた。ケースに、これと同じ形の跡があったの",
+      "en": "Oh... In the castle courtyard, there was a kid playing with his thumb. His case had a mark the same shape as this."
+    },
+    {
+      "who": "milano_nora",
+      "ja": "ティノだ。あの子、ダルセナの岸でもよく弾いてる。会えたら渡して。私からって言わなくていい",
+      "en": "That's Tino. He often plays on the bank of the Darsena too. If you see him, give it to him. You don't have to say it's from me."
+    },
+    {
+      "who": "milano_nora",
+      "ja": "城の中庭で小さいギターを弾いてる子がいたら、その子に。いなけりゃ、あなたの",
+      "en": "If you see a kid playing a small guitar in the castle courtyard, give it to him. If not, it's yours."
+    },
+    {
+      "who": "heroine",
+      "ja": "渡すかどうかは、会ってから決めようか",
+      "en": "Let's decide if we give it when we meet him."
+    },
+    {
+      "who": "narrator",
+      "ja": "張り替えた弦が鳴った。塔の上の客は、今日も一人も帰らなかった。",
+      "en": "The new string rang out. Today again, not one of the listeners on the spires went home."
+    },
+    {
+      "who": "narrator",
+      "ja": "ドゥオモ広場で、彼女がカメラを差し出した。自分はポーズを取らず、広場の人の流れに混じるつもりらしい。",
+      "en": "In Piazza del Duomo, she held out her camera. She didn't plan to pose. It seemed she wanted to mix into the crowd in the square."
+    },
+    {
+      "who": "heroine",
+      "ja": "大聖堂を撮って。あとでわたしを探せるくらい、小さく",
+      "en": "Take a picture of the cathedral. With me small, so you have to look for me later."
+    },
+    {
+      "who": "heroine",
+      "ja": "足元の地下には昔の礼拝施設の跡もあるんだって。そこまで写るかな",
+      "en": "They say there are remains of old places of worship under our feet. Will those be in the picture too?"
+    },
+    {
+      "who": "player",
+      "ja": "人物が主役じゃなくていいの？",
+      "en": "You don't want to be the star of the photo?"
+    },
+    {
+      "who": "heroine",
+      "ja": "いつも撮る係なんです。一枚くらい、たしかにここにいたっていう証拠がほしい",
+      "en": "I'm always the one taking pictures. I want at least one that proves I was really here."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女はストラップを渡すまで、カメラから両手を離さなかった。",
+      "en": "She didn't take both hands off the camera until she gave you the strap."
+    },
+    {
+      "who": "narrator",
+      "ja": "カメラを渡すとき、彼女は背伸びして、ファインダー越しにこちらをのぞいた。",
+      "en": "When she gave you the camera, she stood on her toes and peeked at you through the viewfinder."
+    },
+    {
+      "who": "choice",
+      "ja": "「袖だけでも分かる」",
+      "en": "“I'd know you by your sleeve.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "わたしがここにいたって話だから、袖だけで済まさないで",
+      "en": "This is about me being here, so don't stop at my sleeve."
+    },
+    {
+      "who": "heroine",
+      "ja": "じゃあ腕は振らない。難易度、ちょっと上げます",
+      "en": "Then I won't wave. I'll make it a little harder."
+    },
+    {
+      "who": "choice",
+      "ja": "「どの辺まで歩きたい？」",
+      "en": "“How far do you want to walk?”"
+    },
+    {
+      "who": "heroine",
+      "ja": "範囲を決めたら探すのが簡単すぎる。行き先は内緒",
+      "en": "If you know the area, it's too easy to find me. Where I go is a secret."
+    },
+    {
+      "who": "heroine",
+      "ja": "あの境目。地下に前の広場が残ってるって知ると、石の上を歩く足も撮ってほしいな",
+      "en": "To that line there. Since the old square is still underground, I want you to get my feet walking on the stones too."
+    },
+    {
+      "who": "choice",
+      "ja": "「一枚だけ僕に任せて」",
+      "en": "“Leave just one shot to me.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "一枚だけって言われると緊張する。何枚かにしてくれる？",
+      "en": "Just one makes me nervous. Can you take a few?"
+    },
+    {
+      "who": "heroine",
+      "ja": "うん。一枚だけね。変でも、あとで二人で見る",
+      "en": "Okay. Just one. Even if it's weird, we'll look at it together later."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女が広場の人の流れに紛れてから、こちらは大聖堂ごとシャッターを切った。",
+      "en": "After she disappeared into the crowd in the square, you took the photo with the whole cathedral in it."
+    },
+    {
+      "who": "narrator",
+      "ja": "画面を拡大すると、人の肩と肩の間に彼女がいた。大聖堂を見上げず、こちらを向いて笑っている。",
+      "en": "When you zoomed in, she was there between people's shoulders. She wasn't looking up at the cathedral. She was facing you and smiling."
+    },
+    {
+      "who": "heroine",
+      "ja": "しまった。カメラ見たら普通の記念写真だ",
+      "en": "Oops. I looked at the camera, so it's just a normal souvenir photo."
+    },
+    {
+      "who": "choice",
+      "ja": "「こっちを見た理由を聞く」",
+      "en": "Ask why she looked this way."
+    },
+    {
+      "who": "heroine",
+      "ja": "そこまで理由がある顔してた？　たまたまかもよ",
+      "en": "Did I look like I had a reason? Maybe it just happened."
+    },
+    {
+      "who": "heroine",
+      "ja": "ちゃんと探してくれてるか、気になった。……探してたね",
+      "en": "I wanted to know if you were really looking for me. ...You were."
+    },
+    {
+      "who": "choice",
+      "ja": "「次は交代して探して」",
+      "en": "“Next time, switch and find me.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "今日は撮る係をお休みしたいの。もう少しだけ",
+      "en": "Today I want a break from being the one with the camera. Just a little longer."
+    },
+    {
+      "who": "heroine",
+      "ja": "見つけるよ。立ち止まって人に道を譲る癖、もう知ってる",
+      "en": "I'll find you. I already know your habit of stopping to let people pass."
+    },
+    {
+      "who": "choice",
+      "ja": "「この一枚を送っていい？」",
+      "en": "“Can I send you this one?”"
+    },
+    {
+      "who": "heroine",
+      "ja": "先に二人で見よう。送るかは、ちょっと考えさせて",
+      "en": "Let's look at it together first. Let me think about sending it."
+    },
+    {
+      "who": "heroine",
+      "ja": "うん。元の大きさで。探すところも家に持って帰りたい",
+      "en": "Yes. Full size. I want to take the looking-for-me part home too."
+    },
+    {
+      "who": "narrator",
+      "ja": "小さな画面を一緒に見るために、肩が触れた。",
+      "en": "Your shoulders touched as you looked at the small screen together."
+    },
+    {
+      "who": "narrator",
+      "ja": "二人は画面を縮めた。小さくなった彼女は、また人の流れに紛れた。それでも今度は、すぐ見つかった。",
+      "en": "You two zoomed back out. The tiny her got lost in the crowd again. But this time, you found her right away."
+    },
+    {
+      "ja": "切れた三本目",
+      "en": "The Broken Third String"
+    },
+    {
+      "ja": "わたしを探す一枚",
+      "en": "A Photo to Find Me In"
+    }
+  ]
+}

@@ -96,7 +96,7 @@ INCLUDE modules.ink
 谷は、白かった。草が一本もない。崖も、道も、足もとの砂も、同じ色をしている。
 { cond("episode eg_cairo_main_great_sphinx"):
     # speaker: heroine
-    ダリアさんが言ってた谷だ。夢を見た王さまのお墓も、ここにあるんだよね
+    スフィンクスのガイドのダリアさんが言ってた谷だ。夢を見た王さまのお墓も、ここにあるんだよね
 - else:
     # speaker: heroine
     ナビールさんが言ってた谷だ。絵はがきの王子さまのお墓も、ここにあるんだよね

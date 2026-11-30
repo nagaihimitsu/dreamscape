@@ -296,6 +296,66 @@
     }
     ctx.stroke();
   }
+  /* ---------- the great buildings, as simple solids of light ----------
+     Far larger than life, so that they read from the air: the three pyramids of Giza west of Cairo (in their real
+     order along the diagonal, the Great Pyramid to the north-east), and at Luxor a temple's two pylon towers with an
+     obelisk before them. Each is a frustum (a pyramid is one whose top has no size). Faces are filled dark gold,
+     brighter where they face the light, and their edges glow. */
+  const SOLIDS = (() => {
+    const frustum = (cx, cy, ax, ay, bx, by, z0, z1) => {
+      const v = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [cx + i * ax, cy + j * ay, z0]).concat([[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [cx + i * bx, cy + j * by, z1]));
+      const faces = [[0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]]; if (bx > 0.3) faces.push([4, 5, 6, 7]);
+      return { v, faces, mid: [cx, cy, (z0 + z1) / 2], top: [cx, cy, z1] };
+    };
+    const C = CITY.cairo.w, X = CITY.luxor.w, out = [];
+    out.push({ ...frustum(C[0] - 34, C[1] + 8, 17, 17, 0, 0, 0, 30), flare: 1 });       // Khufu
+    out.push({ ...frustum(C[0] - 54, C[1] + 27, 16, 16, 0, 0, 0, 28), flare: 0.7 });    // Khafre
+    out.push({ ...frustum(C[0] - 68, C[1] + 43, 8, 8, 0, 0, 0, 14), flare: 0.5 });      // Menkaure
+    out.push(frustum(X[0] + 5, X[1] - 8, 5.5, 3, 4.6, 2, 0, 20), frustum(X[0] + 18, X[1] - 8, 5.5, 3, 4.6, 2, 0, 20));   // the pylon's two towers
+    out.push(frustum(X[0] + 11.5, X[1] - 8, 1.6, 2.2, 1.6, 2, 0, 11));                  // the gate between them
+    out.push(frustum(X[0] + 11.5, X[1] + 4, 1.3, 1.3, 0.9, 0.9, 0, 30), { ...frustum(X[0] + 11.5, X[1] + 4, 0.9, 0.9, 0, 0, 30, 33.5), flare: 0.6 });   // the obelisk and its tip
+    return out;
+  })();
+  const SUN = (() => { const v = [-0.45, 0.62, 0.64], l = Math.hypot(...v); return v.map(x => x / l); })();   // where the faces' light comes from
+  function drawSolids(c, t) {
+    const cam = q => { const dx = q[0] - c.eye[0], dy = q[1] - c.eye[1], dz = q[2] - c.eye[2]; return [dx * c.r[0] + dy * c.r[1] + dz * c.r[2], dx * c.up[0] + dy * c.up[1] + dz * c.up[2], dx * c.f[0] + dy * c.f[1] + dz * c.f[2]]; };
+    const NEAR = 2.5, sc = q => [W / 2 + q[0] * FOCAL / q[2], H * 0.46 - q[1] * FOCAL / q[2]];
+    const list = [];
+    for (const S3 of SOLIDS) {
+      if (cam(S3.mid)[2] < -40) continue;
+      for (const f of S3.faces) {
+        const P = f.map(i => S3.v[i]), a = P[0], b = P[1], d = P[P.length - 1];
+        let n = [(b[1] - a[1]) * (d[2] - a[2]) - (b[2] - a[2]) * (d[1] - a[1]), (b[2] - a[2]) * (d[0] - a[0]) - (b[0] - a[0]) * (d[2] - a[2]), (b[0] - a[0]) * (d[1] - a[1]) - (b[1] - a[1]) * (d[0] - a[0])];
+        const nl = Math.hypot(...n) || 1; n = n.map(x => x / nl);
+        const m = [0, 1, 2].map(k => P.reduce((sum, q) => sum + q[k], 0) / P.length);
+        if (n[0] * (m[0] - S3.mid[0]) + n[1] * (m[1] - S3.mid[1]) + n[2] * (m[2] - S3.mid[2]) < 0) n = n.map(x => -x);   // outward
+        if (n[0] * (c.eye[0] - m[0]) + n[1] * (c.eye[1] - m[1]) + n[2] * (c.eye[2] - m[2]) <= 0) continue;                // facing away
+        let poly = P.map(cam); const clipped = [];                                                                           // cut at the near plane
+        for (let i = 0; i < poly.length; i++) { const u = poly[i], w = poly[(i + 1) % poly.length];
+          if (u[2] >= NEAR) clipped.push(u);
+          if ((u[2] >= NEAR) !== (w[2] >= NEAR)) { const k = (NEAR - u[2]) / (w[2] - u[2]); clipped.push(u.map((x, j) => x + (w[j] - x) * k)); } }
+        if (clipped.length < 3) continue;
+        list.push({ depth: cam(m)[2], pts: clipped.map(sc), shade: 0.22 + 0.78 * Math.max(0, n[0] * SUN[0] + n[1] * SUN[1] + n[2] * SUN[2]) });
+      }
+    }
+    list.sort((a, b) => b.depth - a.depth);
+    ctx.save(); ctx.lineJoin = "round";
+    for (const F of list) {
+      ctx.beginPath(); F.pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath();
+      const k = F.shade; ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = `rgba(${Math.round(30 + 215 * k)},${Math.round(18 + 150 * k)},${Math.round(8 + 60 * k)},0.94)`; ctx.fill();
+      ctx.globalCompositeOperation = "lighter"; ctx.strokeStyle = rgba(COL.gold, 0.9); ctx.shadowColor = rgba(COL.amber, 1); ctx.shadowBlur = 12;
+      ctx.lineWidth = clamp(FOCAL / F.depth * 0.22, 1, 3.5); ctx.stroke(); ctx.shadowBlur = 0;
+    }
+    ctx.globalCompositeOperation = "lighter";
+    for (const S3 of SOLIDS) if (S3.flare) {                 // a star on each summit
+      const q = proj3(c, S3.top[0], S3.top[1], S3.top[2]); if (!q) continue;
+      const d = clamp(q[2] * 5, 5, 60) * S3.flare * (0.85 + 0.15 * Math.sin(t * 6 + S3.top[0]));
+      ctx.globalAlpha = 0.95; ctx.drawImage(SPR.hot, q[0] - d, q[1] - d, 2 * d, 2 * d);
+      ctx.globalAlpha = 0.5; ctx.drawImage(SPR.gold, q[0] - d * 3, q[1] - d * 0.35, d * 6, d * 0.7); ctx.drawImage(SPR.gold, q[0] - d * 0.3, q[1] - d * 2.4, d * 0.6, d * 4.8);
+    }
+    ctx.restore();
+  }
   /* every light and mote through the camera c; gain dims them (under the prints they are a setting, not the subject) */
   function drawField(c, t, gain) {
     const put = (spr, x, y, z, b, size, tw) => {
@@ -320,6 +380,7 @@
       ctx.globalAlpha = st.b * (0.7 + 0.3 * Math.sin(t * 5 + st.ph)); const d = 1.2 + 1.6 * st.b; ctx.drawImage(st.b > 0.6 ? SPR.hot : SPR.lapis, x - d, y - d, 2 * d, 2 * d);
     }
     drawField(c, t, 1);
+    drawSolids(c, t); ctx.globalCompositeOperation = "lighter";
     const g = proj3(c, CITY.cairo.w[0], CITY.cairo.w[1], 12);                                       // Cairo's glow grows as it nears
     if (g) { const gr = Math.min(1400, 60 * g[2]), halo = ctx.createRadialGradient(g[0], g[1], 0, g[0], g[1], gr);
       halo.addColorStop(0, rgba(COL.hot, 0.25 + 0.5 * u)); halo.addColorStop(0.35, rgba(COL.amber, 0.10 + 0.22 * u)); halo.addColorStop(1, rgba(COL.amber, 0));
@@ -501,6 +562,7 @@
       ctx.save(); ctx.globalCompositeOperation = "lighter"; drawField(c, t, Math.min(1, 0.72 + 0.28 * Math.max(move, home))); ctx.restore();
       drawWarp(t);
       drawRoute(t, c);
+      drawSolids(c, t);
       drawDrift(t);
       drawPrints(t);
       drawDream(t);

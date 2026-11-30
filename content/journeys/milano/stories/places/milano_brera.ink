@@ -24,6 +24,8 @@ INCLUDE modules.ink
 === milano_brera_c01 ===
 # scene: battle
 # background: milano_brera_date
+# speaker: narrator
+《接吻》の前に、赤と青の布を肩にかけた二人がいた。中庭で歩幅を測っていた男女だ。
 # speaker: enemy
 舞台が暗いの。青い布は沈む。別れの場面は真っ赤一色。客席の後ろまで見える
 # speaker: narrator
@@ -140,7 +142,7 @@ INCLUDE modules.ink
 
 * [I'll be the one about to leave. # option: pose # translation: 出ていく直前の役をやるよ。]
     # speaker: narrator
-    一歩を宙に止めると、学生は鉛筆を下ろした。
+    こちらが一歩を宙に止めると、学生は鉛筆を下ろした。
     # speaker: milano_brera_student
     もう残る人の膝です。帰っていいですよ
     # speaker: narrator
@@ -187,7 +189,7 @@ INCLUDE modules.ink
 絵を見る人が動くまで、彼女は隣を一歩あけた。
 - relationship_tone == "romantic_tension" || relationship_tone == "warm":
 # speaker: narrator
-彼女は主人公の肩のすぐ横から、画面の端を指した。
+彼女はこちらの肩のすぐ横から、画面の端を指した。
 }
 
 * [「行かないで、と言ってみて」 # option: first_bold]
@@ -268,7 +270,7 @@ INCLUDE modules.ink
 = join_2
 { relationship_tone_after == "romantic_tension" || relationship_tone_after == "guarded_attraction":
 # speaker: narrator
-台詞を選び終えた口元を、彼女がそっと見た。
+台詞を選び終えたこちらの口元を、彼女がそっと見た。
 }
 # speaker: narrator
 次の絵に移るとき、彼女は《接吻》にだけ聞こえる声で「じゃあね」と言った。

@@ -64,6 +64,8 @@ INCLUDE modules.ink
 わざわざ下まで行くのか。足音、録ってもいいか？
 # speaker: heroine
 わたしの分だけなら。後ろの人の分は、その人に聞いて
+# speaker: narrator
+二人は見学の入口から、地下へ下りた。
 -> quiz(2) ->
 # background: milano_duomo
 { quiz_correct:
@@ -151,13 +153,17 @@ INCLUDE modules.ink
     # speaker: narrator
     袋を拾うと、中から青いピックが二枚こぼれた。
     # speaker: narrator
-    ノラは新しい弦を一本だけ鳴らしてから、二枚のうち一枚をこちらへ押し戻した。
+    ピックも拾い集めて、袋ごとノラに渡した。
+    # speaker: narrator
+    ノラは袋から新しい弦を出して張り替え、一本だけ鳴らした。
+    # speaker: narrator
+    それから、二枚のピックのうち一枚をこちらへ押し戻した。
     -> duomo_string_pick
 
 * [I'll give you some room. # option: leave # translation: 少し場所を空けます。]
     # later
     # speaker: narrator
-    ノラはギターを膝から下ろし、やっと両手を空けた。
+    {heroine_name}がギターを返すと、ノラはそれをケースに寝かせ、やっと両手を空けた。
     # speaker: milano_nora
     場所も助かる。また弾いてるときにね
     # speaker: heroine
@@ -204,7 +210,7 @@ INCLUDE modules.ink
 彼女はストラップを渡すまで、カメラから両手を離さなかった。
 - relationship_tone == "romantic_tension" || relationship_tone == "warm":
 # speaker: narrator
-カメラを渡すとき、彼女は背伸びして、ファインダー越しの相手をのぞいた。
+カメラを渡すとき、彼女は背伸びして、ファインダー越しにこちらをのぞいた。
 }
 
 * [「袖だけでも分かる」 # option: first_playful]
@@ -243,6 +249,8 @@ INCLUDE modules.ink
     -> join_1
 
 = join_1
+# speaker: narrator
+彼女が広場の人の流れに紛れてから、こちらは大聖堂ごとシャッターを切った。
 # speaker: narrator
 画面を拡大すると、人の肩と肩の間に彼女がいた。大聖堂を見上げず、こちらを向いて笑っている。
 # speaker: heroine
