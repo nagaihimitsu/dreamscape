@@ -163,8 +163,8 @@
     },
     {
       "who": "narrator",
-      "ja": "スカラ座の前の柵のそばで、年配の客が二人、喉飴の袋を挟んで言い合っている。",
-      "en": "By the fence in front of La Scala, two older theatregoers were arguing, with a bag of throat sweets between them."
+      "ja": "スカラ座の前の柵のそばで、年配の客が二人、喉飴をなめながら、袋を挟んで言い合っている。",
+      "en": "By the fence in front of La Scala, two older theatregoers were sucking throat sweets and arguing, with the bag between them."
     },
     {
       "who": "milano_la_scala_regular_man",
@@ -232,6 +232,11 @@
       "en": "Today's going to be a long one."
     },
     {
+      "who": "narrator",
+      "ja": "菓子売りは、こちらを指さした。",
+      "en": "The sweet seller pointed at you."
+    },
+    {
       "who": "milano_la_scala_candy_seller",
       "ja": "あんたたちも、たまにはこの人を見習って黙ってみたら",
       "en": "You two should follow this one's example and try being quiet for once."
@@ -268,7 +273,7 @@
     },
     {
       "who": "narrator",
-      "ja": "彼女は主人公の前だけに、小さくお辞儀し直した。",
+      "ja": "彼女はこちらの前だけに、小さくお辞儀し直した。",
       "en": "She bowed again, a small bow, just for you."
     },
     {
@@ -383,8 +388,8 @@
     },
     {
       "who": "narrator",
-      "ja": "礼が終わっても、彼女は少しの間こちらを見ていた。",
-      "en": "Even after her bow, she kept looking at you for a moment."
+      "ja": "最後の礼をしたあとも、彼女は少しの間こちらを見ていた。",
+      "en": "Even after her last bow, she kept looking at you for a moment."
     },
     {
       "who": "narrator",
