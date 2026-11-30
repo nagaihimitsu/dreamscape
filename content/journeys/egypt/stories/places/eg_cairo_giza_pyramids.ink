@@ -243,6 +243,11 @@ INCLUDE modules.ink
 同じ台地の、同じ砂です。夢の碑文の神さまは、払ってくれと頼んだ
 # speaker: enemy
 顔を壊した後の人たちは、罰だと語った
+# speaker: heroine
+# emotion: serious
+……わたしなら、そのどっちでもない話を書きたいな
+# speaker: narrator
+誰に言うでもなくそう言って、{heroine_name}は鞄の上から絵はがきに手を置いた。ダリアが、ちらりとそれを見た。
 # speaker: enemy
 # quiet: line
 わたしには、ただの砂に見えます。払う人がいるから、ここが見える
@@ -252,16 +257,17 @@ INCLUDE modules.ink
 # se: pen_click
 ストップウォッチが、かちりと止まった。
 # speaker: eg_fathi
-……四十二分
+……五十三分
 # speaker: narrator
 ファトヒは帽子を脱いで、上着の内ポケットから、たたんだ紙を一枚出した。
 # speaker: eg_fathi
 来月から、新人の研修を、お前に任せるつもりだった。三分版も、作り直していい、と。……上に、話を通してきた
-# speaker: enemy
-# reaction: enemy,exclamation
-……それ、もっと早く聞きたかったです
+# speaker: narrator
+ダリアの手が、一度だけ、上着のポケットの携帯のほうへ動いた。それから、止まった。
 # speaker: eg_fathi
-早く言ったら、今日の四十二分は聞けなかった
+……電話は、もう切れてるぞ
+# speaker: enemy
+……はい。切ったのは、わたしです
 # speaker: narrator
 ダリアは、紙を受け取らなかった。ファトヒも、差し出したままにはしなかった。たたみ直して、ポケットに戻す。
 # speaker: enemy
@@ -283,13 +289,8 @@ INCLUDE modules.ink
     いくつか外れて、ちょうどよかった。外れた所で、話が長くなるので
 - else:
     # speaker: enemy
-    外れのほうが多かった。おかげで、四十二分になりました
+    外れのほうが多かった。おかげで、五十三分になりました
 }
-# speaker: heroine
-# emotion: serious
-……わたしなら、どっちでもない話を書きたいな
-# speaker: narrator
-誰に言うでもなくそう言って、{heroine_name}は鞄の上から絵はがきに手を置いた。
 # speaker: narrator
 ファトヒは帽子をダリアの頭にのせると、次の予約を確かめに、駐車場のほうへ歩いていった。
 # speaker: enemy
