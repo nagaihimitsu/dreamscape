@@ -56,7 +56,8 @@ INCLUDE modules.ink
 // 野次：向かいのランタン屋（eg_cairo_khan_fanous の売り子と同じ人。屋台の場面で、この値切りを覚えている）。
 // どうするかは彼女が決める。主人公の言葉はきっかけで、主人公が代わりに値切る選択肢は置かない。
 //   keep_price  言った値段は言った値段。150 で買う。マフムードは口をきかなくなる（代償：勝ったまま嫌われる）
-//   pay_full    元の値段 600 を置いて、施しだと怒られ、売ってもらえない（代償：間違えて謝る。品物なし。払わない）
+//   pay_full    （option の ID は前のまま）勝ったまま買わずに返し、「売れなかった男」にしたと言われ、店の前で値切るなと言われる（代償：嫌われる。謝る拍にしない。品物なし。払わない）
+//   インド編ジャーマー・マスジドの「同情で買うなら出ていけ」と重ならないよう、施しを断られる形はやめた（2026-11-30 の3回目）
 //   her_call    彼女が決める：客が値を上げ、店が下げる「逆の値切り」。300 で決まる（笑い）。フラグ eg_cairo_haggled_up
 // どの道でも彼女は自分で値切った（eg_cairo_haggled はいつも立つ。布の店とカイロの地点のひと言が読む）。
 // 品物 eg_cairo_perfume_vial は「名前のない、自分の鼻で選んだ香り」のまま（ギザの告白のデートが、断っていなければ香りのひと言を出す：eg_cairo_declined_perfume）。
@@ -259,9 +260,9 @@ INCLUDE modules.ink
     マフムードは小瓶を薄い紙で包んだ。そのあいだ、一言も話さなかった。
     # speaker: heroine
     # emotion: worried
-    あの、ごめんなさい。こんなに下げるつもりじゃ——
+    あの、こんなに下げるつもりじゃ——
     # speaker: enemy
-    謝るな。謝られたら、本当に下げられたことになる
+    言うな。それを言われたら、本当に下げられたことになる
     # speaker: narrator
     マフムードは自分のポケットから札を出して、ハムザの手に押しつけた。それから丸椅子に戻り、新聞を広げ直した。もう、こちらを見なかった。
     # speaker: eg_hamza
@@ -272,48 +273,35 @@ INCLUDE modules.ink
     # speaker: heroine
     # emotion: serious
     安く買えたのに、ぜんぜんうれしくない。……でも、返さない。あの人が、自分で言った値段だから
-* [「元の値段を、払ったらどうかな」 # option: pay_full]
+* [「買わなくても、いいんだよ」 # option: pay_full]
     # set: eg_cairo_haggled
     # set: eg_cairo_declined_perfume
     # speaker: heroine
-    ……そうだよね。ちゃんと払えば、いいんだよね
+    ……うん。こんな値段で買うの、ずるい気がする
     # speaker: narrator
-    彼女は財布から六百を出して、小瓶の横の台に、そっと置いた。
-    # speaker: narrator
-    マフムードの顔から、表情が消えた。
-    # speaker: enemy
-    なんだ、これは
-    # speaker: heroine
-    # emotion: worried
-    あの、元のお値段で。そのほうが、マフムードさんも——
-    # speaker: enemy
-    施しか。この路地の全員の前で、わたしに施しをするのか
-    # speaker: narrator
-    向かいのランタン屋が、気まずそうに目をそらした。
-    # speaker: enemy
-    ハラースと言った値段を、客に上から直される。四十年で、いちばんの恥だ
-    # speaker: enemy
-    その金をしまいなさい。小瓶も置いていきなさい。あんたには売らない
-    # speaker: heroine
-    # reaction: heroine,surprised,sweat
-    え……
-    # speaker: narrator
-    彼女は札を握ったまま、しばらく動けなかった。それから、深く頭を下げた。
+    彼女は小瓶を、マフムードの手に、両手でそっと返した。
     # speaker: heroine
     # emotion: serious
-    ごめんなさい。失礼なことをしました
+    やっぱり、今日は買いません。これで帰れば、マフムードさんは損をしないから
+    # speaker: narrator
+    路地が、さっきとは別の静けさになった。マフムードは、返された小瓶を見下ろしていた。
     # speaker: enemy
-    ……分かればいい。売らないのは、変わらないがね
+    ……値切って、四十年の評判を下げさせて、買わない
     # speaker: eg_hamza
-    え、売らないの？　じゃあ、僕の先月の分は？
+    おじさん、それ、いちばん格好つかないやつだ
     # speaker: enemy
-    黙れ、ハムザ
+    黙れ、ハムザ。……お嬢さん。損をしないのは、わたしの財布だけだ。路地じゅうが見ていた。明日から、わたしは「百五十と言って、売れなかった男」だ
+    # speaker: enemy
+    もう、この路地で値切るな。少なくとも、わたしの店の前では
+    # speaker: heroine
+    # reaction: heroine,surprised,sweat
+    ……はい
     # speaker: narrator
     # leave: enemy
     小瓶は、棚の元の場所に戻された。名前のない香りの瓶が、ほかの瓶の列にまぎれて、どれだったか分からなくなった。
     # speaker: heroine
     # emotion: worried
-    わたし、あの人の「ハラース」を、なかったことにしようとしたんだね。……よかれと思って
+    いちばんずるくないほうを選んだつもりだったのに。……いちばん、あの人を困らせたのかも
 * [「どうしたい？」 # option: her_call]
     # money: -300
     # item: eg_cairo_perfume_vial
@@ -611,12 +599,12 @@ INCLUDE modules.ink
 {
 - cond("flag eg_cairo_declined_perfume"):
     # speaker: eg_cairo_ahwa_regular
-    マフムードの台に、札束を叩きつけて、追い出されたそうだな
+    マフムードを百まで値切って、小瓶を投げ返して帰ったそうだな
     # speaker: heroine
     # reaction: heroine,exasperated,sweat
-    叩きつけてません！　そっと置きました！　……追い出されたのは、ほんとですけど
+    百五十です！　投げてません、両手で返しました！　……買わなかったのは、ほんとですけど
     # speaker: eg_karim
-    つまり、そっと置いて、追い出された、と
+    つまり、百五十まで値切って、両手で返して、買わなかった、と
 - cond("flag eg_cairo_haggled_up"):
     # speaker: eg_cairo_ahwa_regular
     客のほうが値を吊り上げて、千で買ったそうだな

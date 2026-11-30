@@ -216,7 +216,7 @@ INCLUDE modules.ink
         彼女は包みと老人の顔を見比べて、それから、ゆっくり首を横に振った。
         # speaker: heroine
         # emotion: serious
-        ごめんなさい。今日は、持ちません。……ハナーンさんに、自分で取りに来てくださいって、伝えてもらえますか
+        今日は、持ちません。……ハナーンさんに、自分で取りに来てくださいって、伝えてもらえますか
         # speaker: eg_cairo_tailor
         はっ。やっと断る通りがかりが来た
         # speaker: heroine

@@ -1,30 +1,29 @@
 INCLUDE modules.ink
 -> DONE
 
-// アズハル公園の場所のファイル（2026-11-29。2026-11-30 に作り直した：REWRITE_20261130.md 4章）。デート「がれきの丘の代役」。
-// 前の稿は、彼女が入口の案内の紙を読み上げていた。紙は使わない。小話は、婚約写真を撮る写真屋の口上から出す。
-// 第三者：写真屋のシャリーフ（40代。架空）と、婚約した二人ヤスミーン・オマル（架空）。
-//   シャリーフの欲しいもの：助手が来ない日に、光が変わる前に婚約写真を撮り終えること。客はみな、ごみの下から出た城壁を背に撮りたがる、と言う。
-//   ヤスミーンとオマルは、写真機の前で板のように固い。
-// 体験：彼女が自分から、助手の代わりに銀の板（光を返す板）を持つ。最初はオマルの顔にまともに当てる（笑い）。
-//   光を当てられたオマルが、今日初めて板でない顔で笑う（失敗だが、謝る拍にしない。2回目の書き直し）。
-//   それから、光を合わせる間だけ、二人が婚約者の「代役」として壁の前に立たされる。触れない距離のまま（人前の触れ合いは控えめ：設計 0章の5）。
-// 反転：1回目の選択で決まった代役の一枚が、今日いちばんの一枚になってしまう（計画が成功しすぎて困る）。
-//   その一枚を見て、婚約者の二人が、真似から始めて自分たちの形を見つける（彼女が人の問題を解く係にしない）。
-// 小話はシャリーフの口上でなく、その場の出来事から：花壇を掘った庭師（架空）の手押し車のがれきと、苗木を植える手から。
-// 小話：sub A1（何百年もがれきを捨てた丘。掘ったら、ごみの下から1.5kmの城壁）、sub A2（公園のお金を出した人はファーティマ朝のカリフの子孫）。
+// アズハル公園の場所のファイル（2026-11-29。2026-11-30 に3回作り直した：REWRITE_20261130.md 4章）。デート「がれきに一本」。
+// 前の稿（案内の紙の読み上げ）も、その次の稿（婚約写真の代役）も使わない。代役の稿はインド編チーニー・カ・ラウザーの「代役の二人」と重なったため外した。
+// インド編のデートと筋を照らした：写真・婚約・代役・恋人のふり・猿・子どもの遊び・食べ物・鳩・噂話は使わない。
+// 第三者：公園の年配の庭師（架空）。欲しいもの：今日じゅうに苗木を一本植えること。腰が痛くて、穴が手のひらの深さで止まっている。
+// 体験と彼女の体：彼女が自分から「掘ってもいいですか」と言い、シャベルを持つ。少し掘るとすぐ、がれき（割れた煉瓦・石）に当たる。
+//   掘る穴が、そのまま丘の中身を見せる（何百年も町のがれきを捨てた丘：sub A1）。城壁がごみの下から出た話は、穴を見下ろす庭師が言う（sub A1）。
+// 1回目の選択で、出来事が変わる（インド編メヘターブの「振らなかった」の形を見本に、選んだやり方がそのまま木の植わり方になる）：
+//   lift    大きな石を二人で持ち上げる → 石は抜けるが、彼女が尻もちをつく（謝らない失敗。笑い）。木はまっすぐ植わる
+//   around  石をよけて掘る → 穴がいびつになり、木が少し傾いて植わる。庭師は「傾いた木は、風を覚える」と言い張る
+//   her     掘る場所を彼女に決めてもらう → 彼女が地面を踏んで音を聞いて選ぶ。結果は噛み合いで変わる（柔らかい土か、もっと硬い所か）
+//   どの道でも、穴の底から、模様の残った器のかけらが一つ出る。
+// 2回目の選択：そのかけらをどうするか：〈持って帰ろう〉〈木の下に埋め戻そう〉〈庭師さんに渡そう〉。庭師は「丘の物は丘に」と言う人。
+// 小話：sub A2（公園のお金を出した人は、カイロを造ったファーティマ朝のカリフの子孫）は、苗木を植える庭師の小言から出す。
 //   「カリフの骨を捨てた東のごみの丘が、この丘かもしれない」は、ハーン・ハリーリを終えたときだけの、彼女の「もしかして」（sub A2【仮定】。言い切らない）。
-// 噛み合いの選択は2回：
-//   1回目：代役で「もっと近く。お互いを見て」：〈半歩だけ寄る〉〈どこまでならいいか聞く〉〈変な顔で笑わせる〉
-//   2回目：シャリーフが代役の写真を送ろうかと言う：〈ください〉〈消してください〉〈彼女の顔を見る〉
-// 時間帯は決めていない（昼なら傾いた日の光、夜なら三脚の灯りを板で返す）。
+// 謝る拍は置かない（2026-11-30 の編全体の決まり）。人前の触れ合いは控えめ（設計 0章の5）：土の付いた手を見せ合うだけ。
+// 時間帯は決めていない（夜は、閉まる前の灯りの下で掘る）。
 
 === eg_cairo_date_azhar_park ===
 # scene: date
-# title: がれきの丘の代役
+# title: がれきに一本
 # when: episodes cairo >= 1
 # hint: カイロの観光を一つ終えてから
-# person: eg_sherif
+# person: eg_cairo_azhar_gardener
 # background: eg_bg_cairo_azhar_park
 # speaker: narrator
 # term: eg_term_minaret
@@ -40,246 +39,152 @@ INCLUDE modules.ink
 # emotion: happy
 きれい……。さっきまで、あの下を歩いてたんだね
 # speaker: narrator
-芝生の端の、古い石の壁の前で、カメラを二台ぶら下げた男が、電話に向かって声を荒らげていた。
+芝生の端の花壇で、年配の庭師が、地面に座りこんでいた。横に、鉢に入った細い苗木が一本。足もとの穴は、手のひらほどの深さしかない。
 # speaker: narrator
-そのそばで、白いドレスの若い女性と、背広の若い男性が、少し離れて立っている。どうやら、婚約の写真らしい。
-# speaker: eg_sherif
-# unnamed
-来ない？　今日に限って？
-# speaker: narrator
-男は電話を切ると、ぐるりと見回して、まっすぐこちらへ歩いてきた。手に、銀色の大きな丸い板を持っている。
-# speaker: eg_sherif
-# unnamed
-あなた。腕は、まっすぐ伸びる？
+庭師はシャベルを杖にして立ち上がろうとして、腰を押さえて、また座った。
 # speaker: heroine
-# reaction: heroine,surprised,question
-え、はい。伸び……ます
-# speaker: eg_sherif
-# cutin: name
-シャリーフ。写真屋だ。助手が来ない。これで、光をあの人の顔に返して。五分。……いや、十分
-# speaker: narrator
-こちらが何か言うより先に、彼女はもう板を受け取っていた。
-# speaker: heroine
-# emotion: teasing
-やってみたい。……こういうの、一回やってみたかったの
-{ cond("time night"):
-    # speaker: narrator
-    三脚の上の灯りが、板の銀色に跳ね返る。
-- else:
-    # speaker: narrator
-    傾いた日の光が、板の銀色に跳ね返る。
-}
-# speaker: narrator
-彼女が板を傾けると、まぶしい光の輪が芝生の上を走り——背広の男性の顔に、まともに当たった。
-# speaker: eg_omar
-# unnamed
-うわっ
-# speaker: narrator
-男性は目を押さえて、それから、思わず笑った。今日初めての、板でない顔だった。
-# speaker: eg_sherif
-今の顔！　今の、もう一回！
-# speaker: eg_omar
-# unnamed
-……無理です
-# speaker: heroine
-# emotion: teasing
-もう一回、当てましょうか？
-# speaker: eg_sherif
-当てるな！　……いや、当てるか？　いや、当てるな。もう少し左。そう。そのまま、息もしないで
-# speaker: narrator
-彼女は両腕で板を支えたまま、本当に息を止めた。
-# speaker: narrator
-そこへ、手押し車を押した年配の庭師が、婚約者の二人と壁の間を、のんびり横切っていった。荷台には、割れた煉瓦と、土のついた石のかけらが山になっている。
-# speaker: eg_sherif
-おじさん！　写ってる！
+# emotion: worried
+……あの。それ、何を植えるんですか
 # speaker: eg_cairo_azhar_gardener
-花壇を掘ったら、また出た。この丘は、どこを掘ってもこれだ。何百年分の、町のがれきの山だからな
-# speaker: eg_cairo_azhar_gardener
-その壁だって、ごみの下から出てきたんだ。掘っても掘っても、一キロ半続いた
+木だ。今日じゅうに、一本。……腰が、言うことを聞かない
 # speaker: narrator
-庭師は手押し車を止めずに、花壇のほうへ行ってしまった。
-# speaker: eg_yasmine
-# unnamed
-……シャリーフさん。わたしたちの写真の後ろ、ごみの山なの？
-# speaker: eg_sherif
-昔の話だ！　今は公園だ！　……はい、笑って
-# speaker: narrator
-二人は笑った。板のように固い笑顔だった。シャリーフが、空を仰ぐ。
-# speaker: eg_sherif
-だめだ、板が二枚だ。……ちょっと、髪と服を直してきて。それから、あなたたち
-# speaker: narrator
-シャリーフは、銀の板を持った彼女とこちらを、壁の前に並べた。
-# speaker: eg_sherif
-光を合わせる間だけ、代わりに立って。婚約者の代役。ほら、もっと近く。お互いを見て
+彼女は苗木と、浅い穴と、庭師の腰を順に見た。それから、一歩前に出た。
 # speaker: heroine
-# reaction: heroine,shy,sweat
-だ、代役……？　わたしたちが？
-* [半歩だけ、彼女のほうへ寄る # option: first_closer]
+# emotion: serious
+掘ってもいいですか。わたし、こういうの、やってみたかったんです
+# speaker: eg_cairo_azhar_gardener
+……好きにしな。ただし、この丘は、すぐ固くなるぞ
+# speaker: narrator
+彼女はシャベルを受け取って、両手で握り直した。最初のひと掘りは、土に軽く入った。
+# speaker: narrator
+# se: impact_thud
+二回目で、がつん、と手に響いた。
+# speaker: heroine
+# reaction: heroine,surprised,exclamation
+いった……。今の、石？
+# speaker: narrator
+土の中から、割れた煉瓦の角がのぞいていた。その横に、白っぽい石のかけら。その下にも、また何か。
+# speaker: eg_cairo_azhar_gardener
+少し掘ると、すぐこれだ。この丘は、何百年も、町で壊した物のがれきを捨ててきた山だからな
+# speaker: eg_cairo_azhar_gardener
+あっちの壁だって、そうだ。公園にしようと掘ったら、ごみの下から出てきた。掘っても掘っても、一キロ半続いた
+# speaker: narrator
+庭師があごで示した先、木々の向こうに、古い石の壁が連なっていた。
+# speaker: heroine
+# emotion: surprised
+じゃあ、わたしが今、掘ってるのも……
+# speaker: eg_cairo_azhar_gardener
+町が捨てた物だ。好きなだけ掘れ
+# speaker: narrator
+彼女は交代でこちらにシャベルを渡し、また受け取り、二人で穴を広げた。手のひらが、すぐに土で白くなる。
+# speaker: narrator
+膝の深さまで来たところで、シャベルの先が、びくともしない物に当たった。土を払うと、大人の頭ほどの石だった。
+# speaker: eg_cairo_azhar_gardener
+……そいつは手ごわい。どうする
+* [「二人で、持ち上げよう」 # option: first_lift]
     # profile: bold
     # memory: eg_cairo_date_azhar_park_memory
-    { romance_result == "negative":
-        # speaker: narrator
-        彼女は、同じだけ、半歩下がった。
-        # speaker: heroine
-        # emotion: worried
-        人が見てるから……ここでは、ね
-        # speaker: eg_sherif
-        遠ざかってどうする！
-    - else:
-        # speaker: narrator
-        彼女は下がらなかった。板を胸の前に抱えたまま、ちらりとこちらを見上げる。
-        # speaker: heroine
-        # emotion: shy
-        ……半歩なら。代役だから
-    }
-    -> shot_half
-* [「どこまでなら、いい？」と小声で聞く # option: first_ask]
+    -> lift
+* [石をよけて、横を掘る # option: first_around]
+    # profile: honest
+    # memory: eg_cairo_date_azhar_park_memory
+    -> around
+* [「どこを掘るか、決めて」と彼女に言う # option: first_her]
     # profile: attentive
     # memory: eg_cairo_date_azhar_park_memory
-    { romance_result == "negative":
-        # speaker: heroine
-        # reaction: heroine,shy,sweat
-        そ、そういうの聞かれると、かえって意識しちゃう……
-        # speaker: eg_sherif
-        そこ、相談しない！
-    - else:
-        # speaker: heroine
-        # emotion: smile
-        ……聞いてくれるんだ。じゃあ、ここまで
-        # speaker: narrator
-        彼女はつま先で、砂利の上に小さな線を引いた。肩一つ分の距離だった。
-        # speaker: eg_sherif
-        遠い！
-    }
-    -> shot_line
-* [変な顔をして、彼女を笑わせる # option: first_funny_face]
-    # profile: playful
-    # memory: eg_cairo_date_azhar_park_memory
-    { romance_result == "negative":
-        # speaker: heroine
-        # emotion: exasperated
-        今、笑わせないで……！　板、まだ持ってるんだから
-        # speaker: narrator
-        板が揺れて、光の輪がシャリーフの顔を直撃した。
-        # speaker: eg_sherif
-        目が！
-    - else:
-        # speaker: narrator
-        彼女が吹き出した。板の光が芝生の上で跳ねる。
-    }
-    -> shot_laugh
+    -> her_spot
 
-// 1回目の選択で、代役の「いちばんの一枚」の形が変わり、それを見た婚約者の二人が、自分たちの形を見つける（2回目の書き直し）。
-// 半歩：寄った半歩か、下がった半歩。線：足もとの線か、照れてそっぽを向いた二人。笑い：笑った彼女か、光が入りすぎた一枚。
-= shot_half
+// 1回目の選択で、木の植わり方が変わる。どの道でも、穴の底から模様の残ったかけらが出て、2回目の選択（find）へ。
+= lift
 # speaker: narrator
-シャッターの音が、何度か鳴った。シャリーフは、画面をのぞきこんだまま、しばらく黙っていた。
+穴のふちに並んでしゃがみ、石の下に指をかけた。
+# speaker: heroine
+# emotion: serious
+いち、にの……さん！
+# speaker: narrator
+石は、思ったより素直に抜けた。抜けた勢いで、彼女は石を抱えたまま、後ろの芝生に尻もちをついた。
 { romance_result == "negative":
-    # speaker: eg_sherif
-    ……今日いちばんの一枚だ。代役の。半歩、離れたところ
+    # speaker: heroine
+    # reaction: heroine,exasperated,sweat
+    ……今、手、先に離したでしょ。わたしだけ持ってたもん
+    # speaker: narrator
+    石を膝にのせたまま、彼女は少しむくれていた。庭師が、腰を押さえながら笑った。
 - else:
-    # speaker: eg_sherif
-    ……今日いちばんの一枚だ。代役の。半歩、寄ったところ
+    # speaker: heroine
+    # reaction: heroine,teasing_big,music
+    抜けた！　……抜けたけど、わたしも抜けた。お尻から
+    # speaker: narrator
+    彼女は石を抱えたまま、芝生の上で笑い転げた。庭師まで、腰を押さえながら笑っていた。
 }
--> yasmine_sees ->
+# speaker: eg_cairo_azhar_gardener
+その石は、昔、どこかの家の壁だったかもしれんな。……ほら、穴がきれいになった。木は、まっすぐ立つ
+-> find
+
+= around
+# speaker: narrator
+石はそのままにして、その横を掘り進めた。穴は、片側だけ深い、いびつな形になった。
+# speaker: narrator
+鉢から出した苗木を当ててみると、幹が少しだけ、石のないほうへ傾いた。
 { romance_result == "negative":
-    # speaker: eg_yasmine
-    この、間があいてるのがいい。近すぎないの
-    # speaker: eg_omar
-    # cutin: name
-    オマルです。……間なら、ぼくだって
-    # speaker: narrator
-    オマルは、わざわざ半歩、下がった。ヤスミーンが、こらえきれずに笑い出した。
+    # speaker: heroine
+    # emotion: worried
+    傾いちゃった……。持ち上げてみれば、よかったかな
 - else:
-    # speaker: eg_yasmine
-    この半歩のところがいい。近づいてる途中の
-    # speaker: eg_omar
-    # cutin: name
-    オマルです。……半歩なら、ぼくだって
-    # speaker: narrator
-    オマルは、ヤスミーンのほうへ、自分から半歩だけ寄った。ヤスミーンは、下がらなかった。
+    # speaker: heroine
+    # emotion: teasing
+    ちょっと傾いてる。……でも、石をよけて生えてるみたいで、かわいい
 }
--> own_pose
+# speaker: eg_cairo_azhar_gardener
+傾いた木は、風を覚える。……と、わたしは言っている
+# speaker: heroine
+# reaction: heroine,teasing,music
+それ、今考えましたよね
+-> find
 
-= shot_line
+= her_spot
+# speaker: heroine
+# reaction: heroine,surprised,question
+わたしが？　……じゃあ、ちょっと待って
 # speaker: narrator
-シャッターの音が、何度か鳴った。シャリーフは、画面をのぞきこんだまま、しばらく黙っていた。
+彼女は穴のまわりの地面を、つま先で一歩ずつ踏んでいった。とん、とん、と。三歩目で首をかしげ、五歩目で止まった。
+# speaker: heroine
+# emotion: serious
+ここ。音が、ちょっとだけ柔らかい
+# speaker: eg_cairo_azhar_gardener
+……音で選ぶやつは、初めて見た
 { romance_result == "negative":
-    # speaker: eg_sherif
-    ……今日いちばんの一枚だ。代役の。二人とも、そっぽを向いて、耳が赤い
-    -> yasmine_sees ->
-    # speaker: eg_yasmine
-    照れてる……。わたしたち、照れてもいないのに
-    # speaker: eg_omar
-    # cutin: name
-    オマルです。……照れてるよ。ずっと
     # speaker: narrator
-    ヤスミーンが、初めてまっすぐオマルの顔を見た。オマルは、見られて、そっぽを向いた。
+    掘りはじめて二回目で、がつん。さっきより大きな石だった。
+    # speaker: heroine
+    # reaction: heroine,exasperated,sweat
+    柔らかかったのは、上のところだけだった……
+    # speaker: narrator
+    結局、元の穴に戻って、石の横を掘った。当ててみた苗木は、少し傾いた。
+    # speaker: eg_cairo_azhar_gardener
+    傾いた木は、風を覚える。……と、わたしは言っている
 - else:
-    # speaker: eg_sherif
-    ……今日いちばんの一枚だ。代役の。顔じゃない。足もとだ。靴が二足と、砂利の線
-    -> yasmine_sees ->
-    # speaker: eg_yasmine
-    線、わたしも引きたい
     # speaker: narrator
-    ヤスミーンはかかとで、砂利の上に線を引いた。オマルが、わざとその線を踏んだ。
-    # speaker: eg_omar
-    # cutin: name
-    オマルです。……踏んだら、だめだった？
-    # speaker: narrator
-    ヤスミーンはオマルの腕を軽く押して、それから笑った。
+    シャベルは、すっと入った。石に当たらないまま、膝の深さまで掘れた。
+    # speaker: heroine
+    # reaction: heroine,happy,sparkle
+    ほら！　当たった。……当たらなかった、のほうが正しいけど
+    # speaker: eg_cairo_azhar_gardener
+    ……がれきにも、すき間はあるか。今度から、わたしも踏んでみよう
 }
--> own_pose
+-> find
 
-= shot_laugh
+= find
 # speaker: narrator
-シャッターの音が、何度か鳴った。シャリーフは、画面をのぞきこんだまま、しばらく黙っていた。
-{ romance_result == "negative":
-    # speaker: eg_sherif
-    ……光が入りすぎて、顔が分からない。分からないのに、今日いちばんの一枚だ
-    -> yasmine_sees ->
-    # speaker: eg_yasmine
-    顔が分からないの、いい。緊張しない
-    # speaker: narrator
-    芝生に置いてあった銀の板を、オマルが拾い上げた。そして、まっすぐシャリーフの顔に光を当てた。
-    # speaker: eg_omar
-    # cutin: name
-    オマルです。……仕返しです
-    # speaker: eg_sherif
-    目が！
-    # speaker: narrator
-    ヤスミーンが声を上げて笑った。光の中で、二人の顔が、もう板ではなかった。
-- else:
-    # speaker: eg_sherif
-    ……今日いちばんの一枚だ。代役の。笑ってる彼女と、それを見てる顔
-    -> yasmine_sees ->
-    # speaker: eg_yasmine
-    わたし、今日、笑ってる写真が一枚もない
-    # speaker: narrator
-    オマルは少し考えて、それから、さっきこちらがしたのと同じ、変な顔をした。
-    # speaker: eg_omar
-    # cutin: name
-    オマルです。……こう？
-    # speaker: narrator
-    ヤスミーンが、声を立てて笑った。
-}
--> own_pose
-
-= yasmine_sees
+苗木を入れる前に、彼女が穴の底を手でならした。指先に、平たい物が当たった。
 # speaker: narrator
-戻ってきたヤスミーンが、画面をのぞきこんだ。
-# speaker: eg_yasmine
-# cutin: name
-ヤスミーンです。……わたし、これがいい
-->->
-
-= own_pose
-# speaker: eg_sherif
-それだ。……今度は、本物の「それだ」だ
+土を払うと、手のひらにのるほどの、器のかけらだった。内側に、線の模様が少しだけ残っている。
+# speaker: heroine
+# emotion: surprised
+……誰かが、これでごはんを食べてたんだ。たぶん、ずっと前に
+# speaker: eg_cairo_azhar_gardener
+割れたから、捨てた。捨てたから、ここにある。……丘の物は、丘にあるのがいちばんいい、と、わたしは思うがね
 # speaker: narrator
-シャッターの音が鳴った。今度の二人は、代役の真似から始めて、途中から、自分たちの顔になっていた。
-# speaker: narrator
-花壇のほうで、さっきの庭師が、苗木の根もとに土をかけていた。がれきをよけて、少しずつ。
+庭師はそう言って、苗木の根もとに土をかけはじめた。がれきをよけて、少しずつ。
 # speaker: eg_cairo_azhar_gardener
 この公園の金を出したのは、昔この町を造ったカリフたちの子孫だそうだ。……だから、がれきの上でも丁寧に植えろと、うるさく言われる
 { cond("episode eg_cairo_main_khan_el_khalili"):
@@ -290,55 +195,67 @@ INCLUDE modules.ink
     もしかして、この丘だったりして。……そう書いてあるのを見たわけじゃないけど
     # speaker: eg_cairo_azhar_gardener
     骨？　わたしが掘るのは、苗木の穴だけだ
-    # speaker: eg_sherif
-    そんな話、婚約の客の前でするな！
+    # speaker: heroine
+    でも、もしそうなら……子孫のお金で、そこに木を植えてることになるね
 }
-# speaker: eg_sherif
-そうだ。代役の写真、送ろうか。番号をくれれば
-* [「ください」 # option: second_take]
-    # profile: bold
+# speaker: narrator
+彼女は、かけらを手のひらにのせたまま、こちらを見た。
+* [「持って帰ろう。旅の記念に」 # option: second_keep]
+    # profile: playful
     { romance_result == "negative":
         # speaker: heroine
-        # reaction: heroine,surprised,question
-        え、欲しいの？　……代役の写真なのに
+        # emotion: serious
+        ……ううん。それは、だめだと思う。この丘の物だもん
         # speaker: narrator
-        彼女は、そう言ってから、送り先の番号を言うこちらの口もとを、黙って見ていた。
+        彼女はかけらを、苗木の根もとの土の中に、そっと押しこんだ。言い方は柔らかかったが、迷いはなかった。
     - else:
         # speaker: heroine
-        # emotion: shy
-        ……わたしにも、送ってね。待ち受けにはしないけど
-    }
-* [「消してください」 # option: second_delete]
-    # profile: honest
-    { romance_result == "negative":
-        # speaker: heroine
-        # emotion: worried
-        ……消しちゃうんだ。ちょっとだけ、いい写真だったのに
+        # emotion: teasing
+        持って帰ったら、わたしたちも、町のがれきを運んだ人になっちゃう。……それは、ちょっと面白いけど
         # speaker: narrator
-        シャリーフが消すボタンを押すのを、彼女は最後まで見ていた。
-    - else:
-        # speaker: heroine
-        # emotion: smile
-        うん。あれは、ヤスミーンさんたちの写真の、練習だもんね
+        彼女はしばらくかけらを眺めてから、苗木の根もとに埋めた。埋める前に、指でもう一度だけ模様をなぞった。
     }
-* [彼女の顔を見る # option: second_look_her]
+* [「木の下に、埋め戻そう」 # option: second_bury]
     # profile: attentive
     { romance_result == "negative":
         # speaker: heroine
-        # emotion: teasing
-        わたしに決めさせるの？　……じゃあ、いらない。ずるいから
+        # emotion: worried
+        うん。……分かってる。分かってるけど、ちょっとだけ、持っていたかったな
+        # speaker: narrator
+        彼女はかけらを根もとに置いて、上から土をかけた。かけ終わっても、しばらくその場所を見ていた。
     - else:
         # speaker: heroine
         # emotion: smile
-        じゃあ、一枚だけ。……同じほうを見てるのだけ、ください
+        うん。木の根っこの、お守りにする
+        # speaker: narrator
+        二人で、かけらの上に土をかけた。苗木の根もとを、彼女が手のひらで押さえた。
+    }
+* [「庭師さんに、渡そう」 # option: second_gardener]
+    # profile: honest
+    { romance_result == "negative":
+        # speaker: eg_cairo_azhar_gardener
+        いらん。毎日、山ほど出る
+        # speaker: heroine
+        # reaction: heroine,exasperated,sweat
+        山ほど……。わたしの大発見、山ほどの一つだった
+        # speaker: narrator
+        結局、かけらは苗木の根もとに埋まった。
+    - else:
+        # speaker: narrator
+        庭師はかけらを受け取って、目の高さに持ち上げて眺めた。
+        # speaker: eg_cairo_azhar_gardener
+        毎日、山ほど出る。……だが、模様が残ってるのは、珍しい
+        # speaker: narrator
+        庭師はそれを、苗木の根もとの、いちばん深い所に置いた。それから、上から土をかけた。
     }
 -
 # speaker: narrator
-撮り終えたヤスミーンとオマルが、壁の前で、さっきの一枚をのぞきこんで笑っている。
+苗木は、腰の高さもなかった。根もとの土だけが、まわりの芝生より黒い。
+# speaker: eg_cairo_azhar_gardener
+いつか、ここも誰かが掘る。そのとき、この木の根と、そのかけらが一緒に出てくる
+# speaker: narrator
+彼女は土で白くなった両手を、こちらに広げて見せた。こちらの手も、同じ色だった。
 # speaker: heroine
 # emotion: smile
-知らない二人の婚約写真に、わたしたちの真似が混ざっちゃった
-# speaker: heroine
-# emotion: teasing
-……何百年かして、誰かがこの丘を掘ったら、首をかしげるかもね。この二人の最初の一枚、どうして他人なんだろう、って
+何百年分のがれきの上に、わたしたちの一本。……いつか掘った人、首をかしげるね。どうしてここだけ、こんなに丁寧に埋めてあるんだろう、って
 -> END

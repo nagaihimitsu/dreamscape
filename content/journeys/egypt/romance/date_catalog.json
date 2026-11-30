@@ -19,15 +19,15 @@
       "id": "eg_cairo_date_azhar_park",
       "kind": "normal",
       "chapterId": "cairo",
-      "titleJa": "がれきの丘の代役",
-      "descriptionJa": "何百年もがれきを捨ててきた丘の公園。ごみの下から出た城壁の前で、婚約の写真を撮る写真屋がいる。",
+      "titleJa": "がれきに一本",
+      "descriptionJa": "何百年もがれきを捨ててきた丘の公園。花壇で、腰を痛めた庭師が、苗木を一本植えあぐねている。",
       "storyId": "places/eg_cairo_azhar_park.eg_cairo_date_azhar_park",
       "destinationId": "cairo_azhar_park",
       "backgroundId": "eg_bg_cairo_azhar_park",
       "choiceCount": 2,
       "effectCount": 2,
-      "clearTitleJa": "同じほうを見る",
-      "clearDescriptionJa": "婚約の写真の代役に立たされて、{heroine_name}は見つめ合う代わりに、二人で同じほうを見ることにした。"
+      "clearTitleJa": "がれきの上の一本",
+      "clearDescriptionJa": "庭師の代わりに、{heroine_name}がシャベルを持った。掘るたびにがれきが出る丘に、二人で苗木を一本植えた。"
     },
     {
       "id": "eg_cairo_date_tower",

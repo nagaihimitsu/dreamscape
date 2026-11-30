@@ -70,7 +70,7 @@ INCLUDE modules.ink
 部屋の隅に立っていた制服の男が、低い声で言った。顔は、少しも笑っていない。
 # speaker: heroine
 # emotion: worried
-す、すみません。日本の……よその家に上がるときの、挨拶みたいなもので
+あ、日本の……よその家に上がるときの、挨拶みたいなもので
 # speaker: eg_raafat
 # unnamed
 ……そうですか。悪くない
@@ -93,7 +93,7 @@ INCLUDE modules.ink
 パリへ運ぶのに、書類が山ほど要った。その書類を、フランス語でパスポールと呼んだ。それだけです
 # speaker: heroine
 # emotion: worried
-……九人目、でしたか。ごめんなさい
+……九人目、でしたか
 * [「僕も、聞きたかった」と小声で言う # option: first_me_too]
     # profile: playful
     # memory: eg_cairo_date_nmec_memory
@@ -118,7 +118,7 @@ INCLUDE modules.ink
     { romance_result == "negative":
         # speaker: heroine
         # emotion: serious
-        待って。わたしが聞いたんだから、謝るのは、わたし
+        待って。わたしが聞いたんだから、頭を下げるのは、わたし
         # speaker: narrator
         彼女はこちらの前に半歩出て、もう一度、自分で頭を下げた。ラアファトは、二人の頭を順に見た。
     - else:
