@@ -296,12 +296,15 @@ INCLUDE modules.ink
 悪いのは、あの王さま。それで、この話はおしまい
 ->->
 
-// ───── デート（2026-11-29 単位7b、2026-11-30 の書き直しで一から作り直した）。題「付けひげの命令」。噛み合いの選択は2回。
-// 選択肢の ID・# profile: の組は前のまま使い、文と返事を書き直した（first_*：bold・honest・attentive、second_*：provocative・honest・playful）。
-// 第三者：坂の下の写真屋。紐の付いた付けひげと板の頭巾で、王さまの写真を撮る。看板に使う「外国の人が王さまになった写真」が欲しい
-//   （看板にさせてくれるなら、ひげ代はいらない）。小話（付けひげは王の力の印・文化 S16、壁で女王が自分の正しさを語る・A4-2）は、
-//   この人の売り込みの口上から出す（地の文の解説にしない）。
-// 体の動き：彼女が自分でひげの紐を耳にかける。長い坂を上り、上の段の女王の像の前で、そっとひげをあごに当てる。
+// ───── デート（2026-11-29 単位7b、2026-11-30 の書き直しで一から作り直した。同日の2回目で、付けひげの出どころを替えた）。題「付けひげの命令」。
+// 噛み合いの選択は2回。選択肢の ID・# profile: の組は前のまま使った（first_*：bold・honest・attentive、second_*：provocative・honest・playful）。
+// 第三者：坂の下の土産物屋。籠に、紐の付いた付けひげを並べて売っている。隣の店の男と、いつもの賭けをしている
+//   （「外国の人は、ひげを着けて上まで行かない。行っても、下りてくるまでに外す」）。着けたまま上まで行って、着けたまま戻ってきたら、ただでいい。
+//   賭けの賞品は、隣の店の冷たいカルカデ。小話（付けひげは王の力の印・文化 S16、壁で女王が自分の正しさを語る・A4-2）は、この人の売り込みから出す。
+// 1回目の選択が後に効く：賭けに乗る（フラグ eg_luxor_beard_dare）か、買って好きなときに着けるか。
+// 2回目の選択（ひげのまま／ひげなしで言う／主人公に着けさせる）と組み合わせて、帰り道の土産物屋の賭けの結末が変わる。
+//   賭けに乗って着けたまま戻れば、賞品のカルカデで彼女の「王の命令」がかなう。外せば、賭けは土産物屋の持ち出しになる。人が替われば、店どうしで言い合いになる。
+// 体の動き：彼女が自分でひげの紐を耳にかける。長い坂を上り、上の段の女王の像の前で、像と同じに腕を組む。
 // 芯：ひげを着けると、彼女は芝居の「王の命令」で、小さな望み（冷たいカルカデ）を口にする。ひげなしでも言うかは、2回目の選択で。
 //   「わたしも付けひげを着けてた」とは言わない。意味は、行為で見せる。
 // 推理クイズを遊んでいれば、ヌールの一言から一つ足す。カルナックを遊んでいれば、アブドゥの一言。どの選択も正解にしない。
@@ -311,17 +314,15 @@ INCLUDE modules.ink
 # hint: ルクソールの観光を一つ終えてから
 # background: eg_bg_luxor_hatshepsut
 # speaker: narrator
-坂の下の日よけに、写真屋が店を広げていた。板に描いたファラオの頭巾と、紐の付いた、細く編んだ黒いひげ。
+坂の下に、土産物の店が並んでいた。いちばん手前の店先に、籠が一つ。紐の付いた、細く編んだ黒いひげが、何本も入っている。
 # speaker: eg_luxor_beard_seller
-王さま、一枚どう。十秒で王さまになれる。ひげ付きで
+ファラオのひげ、どう。着ければ、十秒で王さま
 # speaker: heroine
 # reaction: heroine,surprised,question
 ひげ……？
 # speaker: eg_luxor_beard_seller
 # term: eg_term_false_beard
 女王さまも、着けてた。上の段の像を見てきな。ちゃんと、あごに着けてる
-# speaker: eg_luxor_beard_seller
-女の人のほうが、よく似合う。女王さまが、証明済みだ
 # speaker: heroine
 # emotion: teasing
 売り込み、上手ですね
@@ -335,22 +336,25 @@ INCLUDE modules.ink
     # emotion: teasing
     アブドゥさんなら、このひげの話、三倍の長さにするね
 }
-# speaker: eg_luxor_beard_seller
-で、どうする。看板の写真を探してるんだ。外国の人が、王さまになってる写真。看板にさせてくれるなら、ひげ代はいらない
-# speaker: heroine
-看板……
 # speaker: narrator
-彼女は、ひげと、板の頭巾と、こちらを順番に見た。口もとが、もう半分笑っている。
+隣の店の男が、冷たい飲み物の瓶を並べながら、鼻で笑った。土産物屋が、そちらをあごでしゃくる。
+# speaker: eg_luxor_beard_seller
+あいつと、賭けをしてるんだ。外国の人は、ひげを着けて上まで行かない。行っても、下りてくるまでに外す、って言う
+# speaker: eg_luxor_beard_seller
+着けたまま上まで行って、着けたまま戻ってきたら、ひげはただでいい。あいつに、冷たいカルカデを一杯おごらせる
+# speaker: narrator
+彼女は、ひげと、隣の店の瓶と、こちらを順番に見た。口もとが、もう半分笑っている。
 { romance_stage >= 3:
     # speaker: heroine
     # emotion: teasing
     ねえ、どうしよう。……止めないの？
 - else:
     # speaker: heroine
-    着けてみたい気も、ちょっとする。……でも、看板は
+    着けてみたい気も、ちょっとする。……でも、着けたまま上まで？
 }
-* [「看板になっちゃえば？」 # option: first_wanted]
+* [「着けたまま、上まで行ってみたら？」 # option: first_wanted]
     # profile: bold
+    # set: eg_luxor_beard_dare
     # memory: eg_luxor_date_hatshepsut_memory
     { romance_result == "negative":
         # speaker: heroine
@@ -363,15 +367,11 @@ INCLUDE modules.ink
     - else:
         # speaker: heroine
         # emotion: happy
-        言ったね？　じゃあ、なる。看板の女王
+        言ったね？　じゃあ、乗る。賭け
         # speaker: narrator
-        彼女はひげの紐を自分で耳にかけ、板の頭巾の穴から顔を出した。
-        # speaker: eg_luxor_beard_seller
-        動かないで。……はい、王さま
+        彼女はひげの紐を自分で耳にかけ、あごの下で、きゅっと位置を直した。
     }
-    # speaker: eg_luxor_beard_seller
-    ひげは、持っていきな。看板の分のお礼だ
-* [「ひげは買って、看板は断ろう」 # option: first_made]
+* [「買おう。着けるのは、好きなときに」 # option: first_made]
     # profile: honest
     # money: -50
     # memory: eg_luxor_date_hatshepsut_memory
@@ -384,67 +384,77 @@ INCLUDE modules.ink
     - else:
         # speaker: heroine
         # emotion: smile
-        うん、それがいい。看板の顔は、ちょっと荷が重いもん
+        うん、それがいい。賭けの駒になるのは、ちょっと荷が重いもん
         # speaker: narrator
-        彼女はひげの紐を耳にかけて、こちらを向いた。
-        # speaker: heroine
-        # emotion: teasing
-        ……どう？　王さまっぽい？
+        彼女はひげを受け取って、鞄の口からのぞくように差しこんだ。
     }
+    # speaker: eg_luxor_beard_seller
+    買う人は、たいてい着けない。……まあ、いい
 * [「どうしたい？」 # option: first_ask]
     # profile: attentive
+    # set: eg_luxor_beard_dare
     # memory: eg_luxor_date_hatshepsut_memory
     { romance_result == "negative":
         # speaker: heroine
         # reaction: heroine,exasperated,sweat
         えっ、わたしに戻ってくるの？　……決めてって、言ったつもりだったのに
         # speaker: eg_luxor_beard_seller
-        じゃあ、わたしが決める。はい、着けて
+        じゃあ、乗ったことにする。はい、着けて
         # speaker: narrator
-        気がつくと、彼女のあごに、ひげが結ばれていた。シャッターの音が、一回。
+        気がつくと、彼女のあごに、ひげが結ばれていた。隣の店の男が、指を一本立てて笑った。
     - else:
         # speaker: heroine
-        ……着けたい。看板も、一回くらい、なってみたい
+        ……着けたまま、行ってみたい。上まで
         # speaker: heroine
         # reaction: heroine,shy,blush
         言っちゃった
         # speaker: narrator
-        彼女は自分でひげの紐を耳にかけ、板の頭巾の穴から顔を出した。シャッターの音が、一回。
+        彼女は自分でひげの紐を耳にかけた。隣の店の男が、指を一本立てて笑った。
     }
-    # speaker: eg_luxor_beard_seller
-    ひげは、持っていきな。看板の分のお礼だ
 -
 # speaker: narrator
 坂を上る。長い、まっすぐな坂だ。崖に照り返した日差しが、横からも来る。
-# speaker: narrator
-彼女はひげを外して、手に持ったまま上っていた。ときどき、あごに当てては、また外す。
-# speaker: heroine
-これ、編んだ毛のところが、ちくちくする。……女王さまのも、ちくちくしたのかな
+{ cond("flag eg_luxor_beard_dare"):
+    # speaker: narrator
+    すれ違う団体の何人かが、彼女のあごを二度見した。彼女はひげを押さえて、まっすぐ前を見て上っていく。
+    # speaker: heroine
+    これ、編んだ毛のところが、ちくちくする。……でも、外したら、あの人のお茶がなくなる
+- else:
+    # speaker: narrator
+    彼女は鞄からひげを出して、手に持ったまま上っていた。ときどき、あごに当てては、また外す。
+    # speaker: heroine
+    これ、編んだ毛のところが、ちくちくする。……女王さまのも、ちくちくしたのかな
+}
 # speaker: narrator
 中段の柱廊の壁に、人の姿と文字が、びっしり彫られていた。
 # speaker: heroine
 # emotion: teasing
-あれが、写真屋さんの言ってた「売り込みの壁」だね。選ばれて、そのうえ神さまの子。……念には念を、だ
+あれが、土産物屋さんの言ってた「売り込みの壁」だね。選ばれて、そのうえ神さまの子。……念には念を、だ
 # speaker: narrator
 いちばん上の段まで上ると、柱の前に、女王の像が並んでいた。腕を胸の前で組み、あごの先に、細く長いひげ。
 # speaker: heroine
 # reaction: heroine,surprised,exclamation
 ほんとだ。着けてる
-# speaker: narrator
-彼女は、像と同じように腕を組み、手の中のひげを、そっとあごに当てた。
+{ cond("flag eg_luxor_beard_dare"):
+    # speaker: narrator
+    彼女は、ひげを着けたまま、像と同じように腕を組んだ。
+- else:
+    # speaker: narrator
+    彼女は、像と同じように腕を組み、手の中のひげを、そっとあごに当てた。
+}
 # speaker: narrator
 通りかかった年配の女の人が、それを見て、声を出して笑った。それから自分のあごを指でつまんで、大きくうなずいてみせた。
 { cond("battle eg_luxor_special_c_hatshepsut"):
     # speaker: heroine
     # emotion: teasing
-    ヌールちゃんに見られたら、四十三問目にされそう
+    ヌールちゃんに見られたら、四十四問目にされそう
 }
 # speaker: heroine
 # emotion: teasing
 # local_word: eg_cairo_word_karkade
 ……こほん。王の命令です。帰りに、冷たいカルカデを飲みます
 # speaker: narrator
-言ってから、彼女はひげを下ろした。耳が、少し赤い。
+言ってから、彼女は腕をほどいた。耳が、少し赤い。
 # speaker: heroine
 ねえ。今の、ひげを外しても、言ったほうがいい？
 * [「ひげのままでいい」 # option: second_decide]
@@ -453,10 +463,30 @@ INCLUDE modules.ink
         # speaker: heroine
         # emotion: serious
         それだと、ずっと、ひげに言わせることになっちゃう。……ちょっと、ずるくない？
+        # speaker: narrator
+        そう言いながらも、彼女はひげを外さなかった。
     - else:
         # speaker: heroine
         # emotion: teasing
         じゃあ、今日は一日、王さま。命令がたまっても、知らないよ
+    }
+    { cond("flag eg_luxor_beard_dare"):
+        # speaker: narrator
+        坂の下に戻ると、土産物屋が、両手を空へ突き上げた。
+        # speaker: eg_luxor_beard_seller
+        着けたまま！　ほら、見たか
+        # speaker: narrator
+        隣の店の男が、苦い顔で瓶の栓を抜いた。赤いカルカデが、氷の入ったグラスに注がれる。一杯、それから、もう二杯。
+        # speaker: eg_luxor_beard_seller
+        王さまの分と、家来の分。賭けは、三杯にしておいた
+        # speaker: heroine
+        # reaction: heroine,happy,music
+        王の命令、かなっちゃった
+    - else:
+        # speaker: narrator
+        坂の下に戻ると、土産物屋が、ひげのあごを見て目を丸くした。
+        # speaker: eg_luxor_beard_seller
+        買った人が、本当に着けて下りてきた。……初めてだ
     }
 * [「ひげなしで聞きたい」 # option: second_unknown]
     # profile: honest
@@ -464,9 +494,13 @@ INCLUDE modules.ink
         # speaker: heroine
         # reaction: heroine,shy,sweat
         ……今それ言われると、言いにくいな
+        # speaker: narrator
+        彼女はひげをあごから離して、手の中に握った。
         # speaker: heroine
         冷たいの。……飲みたい。小さい声だけど、ひげなし
     - else:
+        # speaker: narrator
+        彼女はひげをあごから離して、手の中に握った。
         # speaker: heroine
         # emotion: smile
         冷たいカルカデ、飲みたい。……あなたと
@@ -474,27 +508,59 @@ INCLUDE modules.ink
         # reaction: heroine,shy,blush
         ひげなしだと、最後の一言が、勝手に増えちゃった
     }
+    { cond("flag eg_luxor_beard_dare"):
+        # speaker: narrator
+        坂の下に戻ると、隣の店の男が、こちらのあごを見るなり手を叩いた。土産物屋は、天を仰いだ。
+        # speaker: eg_luxor_beard_seller
+        上で外したな。……お茶は、こっちのおごりだ
+        # speaker: heroine
+        # emotion: teasing
+        その分、ひげなしで、自分で注文します
+        # speaker: narrator
+        彼女は隣の店の前に立ち、指を二本立てて、カルカデを頼んだ。土産物屋は、彼女の手の中のひげを指さして、それは持っていけ、と手を振った。
+    - else:
+        # speaker: narrator
+        坂の下の店で、彼女は自分から指を二本立てて、冷たいカルカデを頼んだ。
+    }
 * [「僕にも、何か命令して」 # option: second_doubt]
     # profile: playful
     { romance_result == "negative":
         # speaker: heroine
         # reaction: heroine,exasperated,sweat
-        命令されたいの？　……変なの。じゃあ、帽子をかぶって。日差し、強いから
+        命令されたいの？　……変なの。じゃあ、帰りの坂は、このひげを着けて
     - else:
         # speaker: heroine
         # emotion: happy
-        じゃあ、命令。帰りの坂は、わたしより先に下りないこと。……ゆっくり下りたいの
+        じゃあ、命令。帰りの坂は、あなたがこのひげを着けて。……わたし、後ろから見てる
+    }
+    # speaker: narrator
+    彼女は、自分のあごから外したひげの紐を、こちらの耳にかけた。
+    { cond("flag eg_luxor_beard_dare"):
+        # speaker: narrator
+        坂の下に戻ると、土産物屋と隣の店の男が、同時にこちらのあごを指さした。
+        # speaker: eg_luxor_beard_seller
+        着けたまま戻った！
+        # speaker: narrator
+        隣の男が、人が替わっている、と言い返す。二人の言い合いは、すぐに店の奥まで広がっていった。
+        # speaker: heroine
+        # reaction: heroine,teasing,music
+        ……知らないふりして、カルカデ買いに行こう
+    - else:
+        # speaker: narrator
+        坂の下に戻ると、土産物屋が、こちらのあごを見て、腹を抱えた。
+        # speaker: eg_luxor_beard_seller
+        女の人が買ったひげを、男の人が着けて下りてくるとはね
     }
 -
 { romance_stage >= 3:
     # speaker: narrator
-    坂の下へ戻る途中で、彼女は一度だけ、葬祭殿を振り返った。手の中のひげを、鞄の内ポケットにしまう。
+    冷たいグラスを手に、彼女は一度だけ、葬祭殿を振り返った。
     # speaker: heroine
     # emotion: smile
-    カイロに戻ったら、最初の夕ごはんは、わたしが選ぶね。……ひげなしで言ってるからね
+    カイロに戻ったら、最初の夕ごはん、わたしが決めてもいい？　……ひげなしで言ってるからね
 - else:
     # speaker: narrator
-    坂の下へ戻る途中で、彼女は一度だけ、葬祭殿を振り返った。
+    冷たいグラスを手に、彼女は一度だけ、葬祭殿を振り返った。
     # speaker: heroine
     # emotion: smile
     このひげ、旅の終わりまで持っていこうかな。……使い道は、まだないけど

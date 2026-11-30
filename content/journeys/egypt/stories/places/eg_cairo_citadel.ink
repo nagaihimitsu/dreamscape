@@ -27,9 +27,14 @@ INCLUDE modules.ink
 # speaker: heroine
 # emotion: happy
 石なのに、ろうそくの色みたい。……靴を抱えてる人、ほかにもいる。よかった
+# speaker: heroine
+この石、わざと使わせたんだって。弱ってた国の石の仕事を、立て直すために
 # speaker: narrator
 # term: eg_term_muhammad_ali
 祈りの間の隅に、青銅の透かしの柵がある。奥に眠るのは、このモスクを建てたムハンマド・アリーだ。
+# speaker: heroine
+# emotion: teasing
+自分のお墓のある建物で、国の仕事まで立て直そうとしたんだ。……欲ばりな人だね
 # speaker: narrator
 祈りの間の奥で、年配の男が一人、壁にもたれて静かに座っていた。{heroine_name}は声を出さずに、二歩、下がった。
 # speaker: narrator
@@ -58,6 +63,7 @@ INCLUDE modules.ink
 // - 反転（型6）：彼女が老人の古い腕時計に気づく。裏ぶたの内側に、サイードが四十年前に針で刻んだ印がある。探していた「動いた時計」は
 //   見つからず、別の、動き続けた時計が見つかる。サイードは老人に名乗らない（「腕は、よかったらしい」）。白状の型にしない。
 // - 謎として残すもの：塔の時計が動いたことがあるのか。最後まで分からない。「明日も、聞く」。
+// - 結末の形：サイードの帳面に「動いていた時計」の欄が増える（探し物が替わったまま続く）。彼女を許す・数に入れるの形にはしない。
 === eg_cairo_main_citadel_battle ===
 # scene: battle
 # background: eg_bg_cairo_citadel
@@ -107,6 +113,9 @@ INCLUDE modules.ink
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
 ひどい……
+# speaker: eg_said
+# unnamed
+止まった時計は、一日に二度だけ正しい。あんたの目も、たまたま正しい所を向いただけだ
 # speaker: enemy
 # cutin: name
 サイードだ。坂の下で、時計屋をやっている。……今は、時計より、携帯の画面を替える仕事のほうが多いがね
@@ -261,7 +270,7 @@ INCLUDE modules.ink
 # emotion: surprised
 その時計……ねじを巻くもの、ですか。携帯じゃなくて
 # speaker: eg_cairo_citadel_guard
-そうとも。四十年、一度も止まったことがない。坂の下の時計屋で、直してもらってからな
+そうとも。四十年、一度も止まったことがない。坂の下の時計屋で、直してもらってからな。毎朝、お茶の前に、ねじを巻く
 # speaker: narrator
 # pause: 800
 サイードの手が、止まった。
@@ -282,7 +291,11 @@ INCLUDE modules.ink
 # speaker: enemy
 ……腕は、よかったらしい
 # speaker: narrator
-サイードはふたを閉め、時計を耳に当てて、しばらく黙って聞いた。それから、急に時計屋の顔になった。
+サイードはふたを閉め、時計を耳に当てて、しばらく黙って聞いた。
+# speaker: enemy
+……時計は、合わせる人がいるうちは、時計だ
+# speaker: narrator
+それから、急に時計屋の顔になった。
 # speaker: enemy
 四十秒、進んでいる。坂の下の店へ持っていきなさい。まだ、やっている
 # speaker: eg_cairo_citadel_guard
@@ -308,24 +321,21 @@ INCLUDE modules.ink
 動いている時計を、一つ見つけた。……探していたのとは、別のだがね
 # speaker: enemy
 あれが動いたことがあるかは、まだ分からん。明日も、聞く
-# speaker: heroine
-# emotion: teasing
-わたし、三百十二人目に、入れてもらえますか
-# speaker: enemy
-入れない。観光客だ
 # speaker: narrator
-そう言いながら、サイードは帳面を開いて、消した線の横に、短い線を半分だけ引いた。
+サイードは帳面を開くと、線の束の隣に、新しい欄を一つ作った。上に、短く何か書く。
 # speaker: heroine
-# reaction: heroine,happy,music
-半分……
+# reaction: heroine,surprised,question
+なんて書いたんですか
+# speaker: enemy
+『動いていた時計』。……一
 # speaker: narrator
 # leave: enemy
 サイードは帳面を閉じて、坂のほうへ下りていった。閉じる手つきは、さっき時計のふたを閉めたときと同じだった。
 # speaker: narrator
-{heroine_name}は、手のひらの飴を見た。男の子にもらったまま、まだ握っていた。
+{heroine_name}は、手のひらの飴を見た。男の子にもらったまま、まだ握っていた。包みをほどいて、口に入れる。
 # speaker: heroine
-# emotion: smile
-これ、半分の線の、記念にしよう
+# reaction: heroine,exasperated,sweat
+……甘い。迷子だと思われた味
 -> END
 
 // ───── 本筋の後の寄り道（城塞の坂の下のカルカデ売り）。

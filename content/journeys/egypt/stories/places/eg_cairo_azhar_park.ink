@@ -7,10 +7,11 @@ INCLUDE modules.ink
 //   シャリーフの欲しいもの：助手が来ない日に、光が変わる前に婚約写真を撮り終えること。客はみな、ごみの下から出た城壁を背に撮りたがる、と言う。
 //   ヤスミーンとオマルは、写真機の前で板のように固い。
 // 体験：彼女が自分から、助手の代わりに銀の板（光を返す板）を持つ。最初はオマルの顔にまともに当てる（笑い）。
-//   それから、光を合わせる間だけ、二人が婚約者の「代役」として壁の前に立たされる。
-//   見つめ合え、と言われて、彼女が自分でポーズを変える：二人で同じほうを見る。触れない距離のまま（人前の触れ合いは控えめ：設計 0章の5）。
-// 反転：代役の写真が、今日いちばんの一枚になってしまう（計画が成功しすぎて困る）。オマルがすねる。彼女が謝る（代償）。
-//   最後に二人の形を見つけるのはオマル本人で、彼女ではない（ヒロインが人の問題を解く係にしない）。
+//   光を当てられたオマルが、今日初めて板でない顔で笑う（失敗だが、謝る拍にしない。2回目の書き直し）。
+//   それから、光を合わせる間だけ、二人が婚約者の「代役」として壁の前に立たされる。触れない距離のまま（人前の触れ合いは控えめ：設計 0章の5）。
+// 反転：1回目の選択で決まった代役の一枚が、今日いちばんの一枚になってしまう（計画が成功しすぎて困る）。
+//   その一枚を見て、婚約者の二人が、真似から始めて自分たちの形を見つける（彼女が人の問題を解く係にしない）。
+// 小話はシャリーフの口上でなく、その場の出来事から：花壇を掘った庭師（架空）の手押し車のがれきと、苗木を植える手から。
 // 小話：sub A1（何百年もがれきを捨てた丘。掘ったら、ごみの下から1.5kmの城壁）、sub A2（公園のお金を出した人はファーティマ朝のカリフの子孫）。
 //   「カリフの骨を捨てた東のごみの丘が、この丘かもしれない」は、ハーン・ハリーリを終えたときだけの、彼女の「もしかして」（sub A2【仮定】。言い切らない）。
 // 噛み合いの選択は2回：
@@ -73,17 +74,30 @@ INCLUDE modules.ink
 # speaker: eg_omar
 # unnamed
 うわっ
-# speaker: heroine
-# reaction: heroine,surprised_big,exclamation
-ごめんなさい！　そっちじゃなくて、花嫁さんのほう……！
+# speaker: narrator
+男性は目を押さえて、それから、思わず笑った。今日初めての、板でない顔だった。
 # speaker: eg_sherif
-まだ花嫁じゃない。婚約だ。……もう少し左。そう。そのまま、息もしないで
+今の顔！　今の、もう一回！
+# speaker: eg_omar
+# unnamed
+……無理です
+# speaker: heroine
+# emotion: teasing
+もう一回、当てましょうか？
+# speaker: eg_sherif
+当てるな！　……いや、当てるか？　いや、当てるな。もう少し左。そう。そのまま、息もしないで
 # speaker: narrator
 彼女は両腕で板を支えたまま、本当に息を止めた。
+# speaker: narrator
+そこへ、手押し車を押した年配の庭師が、婚約者の二人と壁の間を、のんびり横切っていった。荷台には、割れた煉瓦と、土のついた石のかけらが山になっている。
 # speaker: eg_sherif
-この壁が人気なんだ。客はみんな、ここで撮りたがる
-# speaker: eg_sherif
-この丘は、何百年も、町で壊した物のがれきを捨ててきた山だった。公園にしようと掘ったら、ごみの下から、この壁が出てきた。一キロ半も
+おじさん！　写ってる！
+# speaker: eg_cairo_azhar_gardener
+花壇を掘ったら、また出た。この丘は、どこを掘ってもこれだ。何百年分の、町のがれきの山だからな
+# speaker: eg_cairo_azhar_gardener
+その壁だって、ごみの下から出てきたんだ。掘っても掘っても、一キロ半続いた
+# speaker: narrator
+庭師は手押し車を止めずに、花壇のほうへ行ってしまった。
 # speaker: eg_yasmine
 # unnamed
 ……シャリーフさん。わたしたちの写真の後ろ、ごみの山なの？
@@ -118,6 +132,7 @@ INCLUDE modules.ink
         # emotion: shy
         ……半歩なら。代役だから
     }
+    -> shot_half
 * [「どこまでなら、いい？」と小声で聞く # option: first_ask]
     # profile: attentive
     # memory: eg_cairo_date_azhar_park_memory
@@ -136,6 +151,7 @@ INCLUDE modules.ink
         # speaker: eg_sherif
         遠い！
     }
+    -> shot_line
 * [変な顔をして、彼女を笑わせる # option: first_funny_face]
     # profile: playful
     # memory: eg_cairo_date_azhar_park_memory
@@ -149,71 +165,133 @@ INCLUDE modules.ink
         目が！
     - else:
         # speaker: narrator
-        彼女が吹き出した。板の光が芝生の上で跳ねる。シャッターの音が、続けて鳴った。
-        # speaker: eg_sherif
-        それだ！　……いや、代役で「それだ」じゃ困るんだが
+        彼女が吹き出した。板の光が芝生の上で跳ねる。
     }
--
-# speaker: heroine
-# emotion: serious
-シャリーフさん。見つめ合うの、なしでもいいですか
+    -> shot_laugh
+
+// 1回目の選択で、代役の「いちばんの一枚」の形が変わり、それを見た婚約者の二人が、自分たちの形を見つける（2回目の書き直し）。
+// 半歩：寄った半歩か、下がった半歩。線：足もとの線か、照れてそっぽを向いた二人。笑い：笑った彼女か、光が入りすぎた一枚。
+= shot_half
 # speaker: narrator
-返事を待たずに、彼女は壁の前で向きを変えた。城塞のほうを向いて、こちらの隣に、肩が触れない距離で立つ。
-# speaker: heroine
-こっち。……二人で、同じほうを見るの
+シャッターの音が、何度か鳴った。シャリーフは、画面をのぞきこんだまま、しばらく黙っていた。
+{ romance_result == "negative":
+    # speaker: eg_sherif
+    ……今日いちばんの一枚だ。代役の。半歩、離れたところ
+- else:
+    # speaker: eg_sherif
+    ……今日いちばんの一枚だ。代役の。半歩、寄ったところ
+}
+-> yasmine_sees ->
+{ romance_result == "negative":
+    # speaker: eg_yasmine
+    この、間があいてるのがいい。近すぎないの
+    # speaker: eg_omar
+    # cutin: name
+    オマルです。……間なら、ぼくだって
+    # speaker: narrator
+    オマルは、わざわざ半歩、下がった。ヤスミーンが、こらえきれずに笑い出した。
+- else:
+    # speaker: eg_yasmine
+    この半歩のところがいい。近づいてる途中の
+    # speaker: eg_omar
+    # cutin: name
+    オマルです。……半歩なら、ぼくだって
+    # speaker: narrator
+    オマルは、ヤスミーンのほうへ、自分から半歩だけ寄った。ヤスミーンは、下がらなかった。
+}
+-> own_pose
+
+= shot_line
 # speaker: narrator
-並んで、城塞の丸屋根を見た。シャッターの音が、何度か鳴った。
+シャッターの音が、何度か鳴った。シャリーフは、画面をのぞきこんだまま、しばらく黙っていた。
+{ romance_result == "negative":
+    # speaker: eg_sherif
+    ……今日いちばんの一枚だ。代役の。二人とも、そっぽを向いて、耳が赤い
+    -> yasmine_sees ->
+    # speaker: eg_yasmine
+    照れてる……。わたしたち、照れてもいないのに
+    # speaker: eg_omar
+    # cutin: name
+    オマルです。……照れてるよ。ずっと
+    # speaker: narrator
+    ヤスミーンが、初めてまっすぐオマルの顔を見た。オマルは、見られて、そっぽを向いた。
+- else:
+    # speaker: eg_sherif
+    ……今日いちばんの一枚だ。代役の。顔じゃない。足もとだ。靴が二足と、砂利の線
+    -> yasmine_sees ->
+    # speaker: eg_yasmine
+    線、わたしも引きたい
+    # speaker: narrator
+    ヤスミーンはかかとで、砂利の上に線を引いた。オマルが、わざとその線を踏んだ。
+    # speaker: eg_omar
+    # cutin: name
+    オマルです。……踏んだら、だめだった？
+    # speaker: narrator
+    ヤスミーンはオマルの腕を軽く押して、それから笑った。
+}
+-> own_pose
+
+= shot_laugh
 # speaker: narrator
-シャリーフは、カメラの画面をのぞきこんだまま、しばらく黙っていた。
-# speaker: eg_sherif
-……今日いちばんの一枚だ。代役の
+シャッターの音が、何度か鳴った。シャリーフは、画面をのぞきこんだまま、しばらく黙っていた。
+{ romance_result == "negative":
+    # speaker: eg_sherif
+    ……光が入りすぎて、顔が分からない。分からないのに、今日いちばんの一枚だ
+    -> yasmine_sees ->
+    # speaker: eg_yasmine
+    顔が分からないの、いい。緊張しない
+    # speaker: narrator
+    芝生に置いてあった銀の板を、オマルが拾い上げた。そして、まっすぐシャリーフの顔に光を当てた。
+    # speaker: eg_omar
+    # cutin: name
+    オマルです。……仕返しです
+    # speaker: eg_sherif
+    目が！
+    # speaker: narrator
+    ヤスミーンが声を上げて笑った。光の中で、二人の顔が、もう板ではなかった。
+- else:
+    # speaker: eg_sherif
+    ……今日いちばんの一枚だ。代役の。笑ってる彼女と、それを見てる顔
+    -> yasmine_sees ->
+    # speaker: eg_yasmine
+    わたし、今日、笑ってる写真が一枚もない
+    # speaker: narrator
+    オマルは少し考えて、それから、さっきこちらがしたのと同じ、変な顔をした。
+    # speaker: eg_omar
+    # cutin: name
+    オマルです。……こう？
+    # speaker: narrator
+    ヤスミーンが、声を立てて笑った。
+}
+-> own_pose
+
+= yasmine_sees
 # speaker: narrator
 戻ってきたヤスミーンが、画面をのぞきこんだ。
 # speaker: eg_yasmine
 # cutin: name
-ヤスミーンです。……わたし、これがいい。このポーズがいい
-# speaker: eg_omar
-# cutin: name
-オマルです。……それ、他人の写真だろ
-# speaker: eg_omar
-見つめ合うのが嫌だったなら、最初から言えばいい
-# speaker: heroine
-# reaction: heroine,surprised,sweat
-ち、違うんです。見つめ合うのが嫌とかじゃなくて、わたしが勝手に——
-# speaker: eg_omar
-いいよ。どうせ、ぼくは板だ
-# speaker: narrator
-彼女は、さっきまで持っていた銀の板を、そっと芝生に置いた。
-# speaker: heroine
-# emotion: serious
-ごめんなさい。余計なことをしました
-# speaker: narrator
-オマルは何か言いかけて、やめた。それから、丘の下の町を、しばらく眺めていた。
-# speaker: eg_omar
-……あっちが、ぼくの家の方角。あっちが、きみの
-# speaker: narrator
-オマルは、遠くの二つの方角を、両手で指さした。ヤスミーンが、その真ん中を見る。
-# speaker: eg_omar
-真ん中を見る。……二人で、真ん中
+ヤスミーンです。……わたし、これがいい
+->->
+
+= own_pose
 # speaker: eg_sherif
 それだ。……今度は、本物の「それだ」だ
 # speaker: narrator
-シャッターの音が鳴った。今度の二人は、板ではなかった。
+シャッターの音が鳴った。今度の二人は、代役の真似から始めて、途中から、自分たちの顔になっていた。
 # speaker: narrator
-シャリーフはカメラを下ろすと、急に口が軽くなった。
-# speaker: eg_sherif
-この公園を造るお金を出した人は、昔この町を造ったカリフたちの子孫なんだそうだ。だから、客には「カリフの丘」と言っている
+花壇のほうで、さっきの庭師が、苗木の根もとに土をかけていた。がれきをよけて、少しずつ。
+# speaker: eg_cairo_azhar_gardener
+この公園の金を出したのは、昔この町を造ったカリフたちの子孫だそうだ。……だから、がれきの上でも丁寧に植えろと、うるさく言われる
 { cond("episode eg_cairo_main_khan_el_khalili"):
     # speaker: heroine
     # emotion: worried
     ……マフムードさんが言ってた。カリフたちの骨は、町の東のごみの丘に捨てられた、って
     # speaker: heroine
     もしかして、この丘だったりして。……そう書いてあるのを見たわけじゃないけど
+    # speaker: eg_cairo_azhar_gardener
+    骨？　わたしが掘るのは、苗木の穴だけだ
     # speaker: eg_sherif
-    # reaction: heroine,exasperated,sweat
     そんな話、婚約の客の前でするな！
-    # speaker: heroine
-    しません。……でも、もしそうなら、子孫が、骨の丘を緑の丘にしたことになるなって
 }
 # speaker: eg_sherif
 そうだ。代役の写真、送ろうか。番号をくれれば
@@ -256,8 +334,11 @@ INCLUDE modules.ink
     }
 -
 # speaker: narrator
-撮り終えた三人が、壁の前で荷物をまとめている。ヤスミーンが、こちらに小さく手を振った。
+撮り終えたヤスミーンとオマルが、壁の前で、さっきの一枚をのぞきこんで笑っている。
 # speaker: heroine
 # emotion: smile
-がれきの丘で、知らない人の婚約の代役。……今日のこと、誰に話しても、信じてもらえなさそう
+知らない二人の婚約写真に、わたしたちの真似が混ざっちゃった
+# speaker: heroine
+# emotion: teasing
+……何百年かして、誰かがこの丘を掘ったら、首をかしげるかもね。この二人の最初の一枚、どうして他人なんだろう、って
 -> END

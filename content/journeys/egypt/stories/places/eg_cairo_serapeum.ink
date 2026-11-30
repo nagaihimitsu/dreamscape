@@ -224,7 +224,7 @@ INCLUDE modules.ink
     砂の上に、顔だけ出てたんだ……
 }
 # speaker: narrator
-ペトラのあとについて、回廊の奥へ歩いた。
+箱を抱え直したペトラのあとについて、回廊の奥へ歩いた。
 # speaker: narrator
 天井の高い通路が、まっすぐ続いている。両脇に部屋が並び、その一つに、大きな石の棺が置かれていた。
 # speaker: heroine
@@ -309,7 +309,7 @@ INCLUDE modules.ink
 # speaker: enemy
 アイーダ。第二幕の、行進曲
 # speaker: narrator
-言ってから、ペトラは手帳の予定表の頁を開いた。それから、目の前の石の棺を見た。それから、また頁を見た。
+言ってから、ペトラは箱から予定表を抜き出した。それから、目の前の石の棺を見た。それから、また予定表を見た。
 # speaker: enemy
 ……アイーダの筋書きを、最初に書いたのが誰か、知ってる？
 # speaker: heroine
@@ -325,7 +325,7 @@ INCLUDE modules.ink
 # emotion: serious
 ……ここ、みたい
 # speaker: narrator
-ペトラは答えなかった。手帳を棺の縁に置き、ペンのふたを外した。
+ペトラは答えなかった。予定表を棺の縁に置き、鉛筆を出した。消せるように、薄く。
 # speaker: narrator
 三本の線の横に、小さな字で、一行。
 # speaker: narrator

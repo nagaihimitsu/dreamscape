@@ -12,8 +12,15 @@ INCLUDE modules.ink
 //   言い伝えの中の筋どうしの比べで、方舟や洪水が本当にあったとは言わない。使い回しの文（「もう一度、並べてみます」・点数の一言）も替えた。
 // - 丘の方舟・中庭の井戸・恋人の顔の話は、どれも言い伝え（家の伝説は Wikipedia で要出典の印）。言い伝えとして話す。
 // - 『007』の撮影はこの場面では言わない。モスクの中で人前の触れ合いはしない。
-// - 場面の芯：しるしに決めてもらいたいラナに、ヒロインが「もったいないかも」と言い、「あなたもでしょ」と返される。
-//   彼女はそれを取り消さない。最後に一言だけ「……当たってた」。らせんの塔の会話で、彼女が自分で「上ってみたい」と言う。
+// - 2回目の書き直し（2026-11-30、点検で B）：推理と決心をつなぎ、彼女の弱点を台詞ではなく行為で見せ、笑いを足した。
+//   * 案内で、彼女は日陰の回廊を回らず、焼けた石の中庭をまっすぐ突っ切る（誰にも聞かずに選ぶ。足の裏が熱くて跳ねる）。
+//   * ラナの早口に押されると、また「どっちでも」が二回出る。ラナはそれを指摘しない（「あなたもでしょ」はやめた）。
+//   * 推理で分かること：言い伝えの中で、この井戸は洪水の最後の水が引いた所で、恋人のために作られた井戸ではない。
+//     だから、顔が映らなかったのは「しるし」にならない。顔を見せる井戸がないなら、顔は本物を見るしかない——
+//     前振りは、ラナが先に試させた新婚の夫の「妻の顔なら、横にあるけど」。ラナは婚約者に「週末、顔を見せに来て」と電話し、
+//     行くかどうかは、会って話してから決める（決め方が、しるしから人へ移る）。
+//   * 「で、結局どっちがのぞくの」に、彼女は返事をせずに自分で井戸をのぞく。映ったのは自分の顔（笑い）。
+//   * らせんの塔の会話で、彼女が自分で「上ってみたい」と言い、帰りに今度は二人で井戸をのぞく。
 
 // ───── 観光案内。tourism/catalog.json の guideStoryId がこの knot を指す。
 // クイズ1の答え（羊皮紙を指に巻いた言い伝え）を先に言わない。彼女の問い「どうしてこういう形に」で止める。
@@ -35,6 +42,20 @@ INCLUDE modules.ink
 あ、見て。あの塔
 # speaker: narrator
 回廊の屋根の向こうに、塔が一本立っている。その外側を、階段がぐるりと巻いて上っていた。
+# speaker: narrator
+塔は、中庭の向こう側だった。日陰の回廊をぐるりと回るか、日なたの中庭をまっすぐ渡るか。
+# speaker: narrator
+こちらが何か言うより先に、{heroine_name}はもう、日なたへ一歩出ていた。
+# speaker: heroine
+# reaction: heroine,surprised,sweat
+……あつっ
+# speaker: narrator
+日を吸った石は、入口のあたりより、ずっと熱かったらしい。それでも彼女は引き返さず、爪先立ちで、跳ねるように中庭を渡っていく。
+# speaker: heroine
+# reaction: heroine,exasperated,sweat
+近いほうが、いいでしょ。……あつ、あつっ
+# speaker: narrator
+向こうの日陰に着くと、{heroine_name}は柱に手をついて、片足ずつ石から浮かせた。回廊を歩いてきた家族連れの子どもが、それを見て同じように跳ねた。
 # speaker: heroine
 # emotion: teasing
 階段が、外にある。……内側に作り忘れたのかな
@@ -47,7 +68,7 @@ INCLUDE modules.ink
 // ───── 推理クイズC（証拠連結）。battles/catalog.json の eg_cairo_special_c_ibn_tulun の storyId がこの knot を指す。
 // 地図に出る条件は頭の # when:（カイロの本筋を2つ終えた後。設計 8章）。progression/journey.json の storyBattles に登録。
 // 第1問・第2問はモスクの塔の下、第2問の後に隣の家（ガイヤー・アンダーソン博物館）の中庭の井戸へ移って、主張と資料と第3問。
-// 「どっちでも」を2回置く（誰がのぞくか、先に井戸でいいか）。ラナの「あなたもでしょ」は、この場面の中のこの2回を指す。
+// 「どっちでも」を2回置く（誰がのぞくか、先に井戸でいいか）。終わりの「で、結局どっちがのぞくの」で、彼女は三回目を言わずに自分でのぞく。
 // ラナは場面の中で婚約者に電話する（いつも）。電話の後の選択肢で、フラグ eg_cairo_rana_called を立てる（SNS が読む）。
 === eg_cairo_special_c_ibn_tulun ===
 # scene: battle
@@ -84,6 +105,13 @@ INCLUDE modules.ink
 それは……
 # speaker: enemy
 だから、ほかの人で試したいの。見えたら、井戸は本物。見えなかったら、ただの井戸
+# speaker: enemy
+さっきも、通りがかりの新婚さんに頼んだの。奥さんは『見えた』って。旦那さんは……
+# speaker: enemy
+『妻の顔なら、横にあるけど』って。……役に立たない人
+# speaker: heroine
+# reaction: heroine,teasing,music
+ふふ。……それ、いちばん確かなような
 # speaker: enemy
 で、どっちがのぞく？　あなた？　そっちの人？
 # speaker: heroine
@@ -183,10 +211,12 @@ INCLUDE modules.ink
     # speaker: enemy
     ……ほとんど、わたしが答えちゃったじゃない。早口も、たまには役に立つのね
 }
+# speaker: enemy
+見せる井戸じゃなくて、水を流した井戸。……こっちのほうが、ずっと働き者ね
 # speaker: narrator
 ラナは井戸の縁に手をついて、しばらく水面を見ていた。
 # speaker: enemy
-じゃあ、見えなかったのは、何でもないってこと？
+じゃあ、見えなかったのは、しるしでも何でもないってこと？
 # speaker: enemy
 ……それはそれで、困るのよ
 # speaker: heroine
@@ -196,57 +226,75 @@ INCLUDE modules.ink
 # speaker: enemy
 見えたら、行こうと思ってた。見えなかったら……
 # speaker: narrator
-指輪を、親指で回す。言葉の続きは出てこなかった。
+指輪を、親指で回す。言葉の続きは出てこなかった。代わりに、ラナはくるりとこちらを向いた。
+# speaker: enemy
+で、結局。どっちがのぞくの？　試すって言ったでしょ
 # speaker: heroine
-# emotion: serious
-……しるしに決めてもらうのは、ちょっと、もったいないかも
+え、えっと、どっち——
 # speaker: narrator
-ラナが顔を上げた。
-# speaker: enemy
-あなたもでしょ
-# speaker: enemy
-さっきから『どっちでも』ばっかり。誰がのぞくかも、どこから行くかも
+言いかけて、{heroine_name}は口を閉じた。
+# speaker: narrator
+返事の代わりに、彼女は井戸の縁へ二歩進み、両手を縁について、まっすぐ中をのぞきこんだ。
+# speaker: narrator
+暗い水の、ずっと下。丸い空の切れはしと、そこに乗った顔が一つ。
 # speaker: heroine
-# emotion: surprised
-あ……
-# speaker: narrator
-{heroine_name}は何か言いかけて、口を閉じた。言い返す言葉は、出てこなかった。
-# speaker: narrator
-ラナは小さく息を吐いて、電話を取り出した。
+# reaction: heroine,exasperated,sweat
+……わたしの顔でした。おでこに、汗
 # speaker: enemy
-当たってるでしょ。わたしにも、あなたにも
+自分の顔！
 # speaker: narrator
-画面を押す指は、今度は迷わなかった。
+ラナは噴き出した。中庭の格子窓に、笑い声が跳ね返った。
+# speaker: enemy
+最悪じゃない。しるしだったら、いちばん困るやつ
+# speaker: heroine
+# reaction: heroine,teasing,music
+しるしじゃないって、さっき、ラナさんが言いました
+# speaker: enemy
+……言った。言ったわね
+# speaker: narrator
+ラナの笑いが、ゆっくり止まった。井戸をのぞきこむ{heroine_name}の横顔と、水の中の同じ顔を、見比べている。
+# speaker: enemy
+見せる井戸じゃないなら、顔は……本物を見るしかない、か
+# speaker: enemy
+あの旦那さん、役に立ってたわ
+# speaker: narrator
+ラナは電話を取り出した。画面を押す指は、今度は迷わなかった。
 # speaker: enemy
 もしもし。……うん、わたし。違うの、怒ってない
 # speaker: enemy
-会って話したい。電話じゃなくて。……行くかどうかを決めに行くんじゃないの。話しに行くの
+週末、カイロに来て。顔、見せて。……電話じゃなくて、顔
+# speaker: enemy
+井戸？　井戸は関係ない。洪水の話だから。……あとで説明する、長いの
+# speaker: enemy
+行くかどうかは、それから決める。あなたの顔を見て、話してから。……うん。わたしが決める
 # speaker: narrator
 # leave: enemy
-ラナは片手を挙げて、こちらに背を向けた。話し声が、家の階段の上へ遠ざかっていく。
+ラナは片手を挙げて、こちらに背を向けた。話し声が、家の階段の上へ遠ざかっていく。早口は、少しも直っていなかった。
 # speaker: narrator
-中庭に、二人と井戸だけが残った。{heroine_name}は、まだ井戸の縁を見ている。
-* [「さっきの、気にしてる？」 # option: ask]
+中庭に、二人と井戸だけが残った。{heroine_name}は、まだ井戸の縁に手をついている。
+* [「何が映ったか、もう一回見せて」 # option: ask]
     # set: eg_cairo_rana_called
     # rel: trust +1
     # speaker: heroine
-    少し。……ううん、けっこう
-* [「ラナさんは、ああいう人なんだよ」 # option: soothe]
+    # reaction: heroine,shy,sweat
+    だめ。……汗、拭いてからにする
+* [「ラナさん、走ってたね」 # option: soothe]
     # set: eg_cairo_rana_called
     # speaker: heroine
-    うん。……でも、ああいう人の言うことって、だいたい
+    # emotion: smile
+    うん。電話しながら走ってた。顔を見に行く人の速さだね、あれ
 * [「『どっちでも』、二回言ってたね」 # option: tease]
     # set: eg_cairo_rana_called
     # rel: spark +1
     # speaker: heroine
     # emotion: exasperated
-    数えてたの？　……もう
+    数えてたの？　……三回目は、言わなかったでしょ
 -
 # speaker: narrator
-彼女は井戸の縁から、一歩さがった。それから、自分の言ったことを確かめるように、小さくうなずいた。
+彼女は井戸の縁から手を離して、一歩さがった。それから、片足ずつ、そっと石から浮かせた。
 # speaker: heroine
-# emotion: serious
-……当たってた
+# reaction: heroine,teasing,music
+……足の裏、まだ熱い。さっきの中庭の
 -> END
 
 // 主張（手がかり帳の「主張」に出る）。選択肢・クイズ・推理の呼び口は書けない。
@@ -294,16 +342,16 @@ INCLUDE modules.ink
 ラナさん、ちゃんと話せたかな
 # speaker: heroine
 # emotion: teasing
-……さっきの『もったいない』、ラナさんに言ったのに、ちゃんと自分に返ってきちゃった
+……さっきの井戸。わたしの顔しか映らなかったの、ちょっと悔しい
 # speaker: heroine
-だから……帰りに、あの井戸、のぞいていかない？　何が映るか、確かめに行くんじゃなくて。のぞきたいから
+だから、帰りに、もう一回のぞいていかない？　今度は、一人じゃなくて
 * [「一緒にのぞこう」 # option: together]
     # speaker: heroine
     # emotion: smile
     うん。一緒に
 * [「先にのぞいていいよ」 # option: you_first]
     # speaker: heroine
-    ううん。せっかくだから、一緒に。……それも、わたしが決めた
+    ううん。一人でのぞくのは、もうやったから
 -
 # speaker: narrator
 帰りぎわ、隣の家の中庭に寄った。井戸の縁に、二人で並んで身をかがめる。

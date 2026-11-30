@@ -101,6 +101,8 @@ INCLUDE modules.ink
 # speaker: enemy
 # cutin: name
 二百四十。……マフムードだ。この店を四十年やって、言い値の半分より下で売ったことは、一度もない
+# speaker: enemy
+値切りは会話だよ、お嬢さん。数字を一つ投げて終わりじゃない。さあ、話そう
 # speaker: narrator
 向かいの屋台で、ランタンを磨いていた売り子が顔を上げた。
 # speaker: eg_cairo_fanous_seller
@@ -134,7 +136,7 @@ INCLUDE modules.ink
 路地の音だけが、しばらく続いた。
 # speaker: enemy
 # reaction: enemy,sigh
-……黙るか。黙る客がいちばん手ごわいと、わたしは四十年言ってきた。五百
+……会話だと言ったのに、黙るか。黙る客がいちばん手ごわいと、わたしは四十年言ってきた。五百
 # speaker: narrator
 彼女の口が、小さく動いた。まだ何も言ってない、と言ったように見えた。
 # speaker: enemy
@@ -169,7 +171,7 @@ INCLUDE modules.ink
 # speaker: enemy
 三百五十！
 # speaker: narrator
-彼女は振り返らなかった。振り返れなかったのだと思う。耳まで赤い。
+彼女は振り返らなかった。背中がこわばって、耳まで赤い。
 # speaker: enemy
 三百！
 # speaker: eg_cairo_fanous_seller
@@ -361,7 +363,7 @@ INCLUDE modules.ink
     先月の分の、残り半分ね。毎度
     # speaker: enemy
     # reaction: enemy,sigh
-    わたしの手に残ったのは、百。……四十年で、いちばん妙な値切りだった
+    わたしの手に残ったのは、百。……妙な会話だった。だが、会話だった
     # speaker: heroine
     # emotion: smile
     でも、最後まで下げたのは、マフムードさんですよ
@@ -575,6 +577,16 @@ INCLUDE modules.ink
 この人は、毎月第一木曜の夜に、演奏会で歌ったんです。一回の演奏会が、何時間も続いたそうです
 # speaker: heroine
 何時間も？　……一曲が終わらないうちに、夜が明けちゃいそう
+# speaker: heroine
+# emotion: surprised
+カリームさん、人の話をまとめるの、うまいね。……カリームさん自身の話は？
+# speaker: narrator
+カリームは、盆を持ち直した。初めて、少し困った顔をした。
+# speaker: eg_karim
+ぼくの話は……用意がありません。次に来るまでに、作っておきます
+# speaker: heroine
+# emotion: teasing
+じゃあ、また来なきゃ。作ってなかったら、まとめてあげる
 # speaker: narrator
 グラスの間で、次はどこへ行くかの話が、行ったり来たりした。
 # speaker: narrator

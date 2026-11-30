@@ -385,11 +385,8 @@ INCLUDE modules.ink
     # emotion: smile
     ピラミッド。ここまで上ると、ちゃんと見えるんだ
 }
-# speaker: heroine
-# reaction: heroine,exasperated,sweat
-腕が、まだ鏡を持ってる形のまま
 # speaker: narrator
-彼女は腕を下ろして、袖の白い粉を払った。払いながら、手が止まった。
+彼女は、肩まで白くなった袖の粉を払った。払いながら、手が止まった。
 # speaker: heroine
 # emotion: serious
 ……消しゴム、って言っちゃった。ハディールさん、今夜も思い出すよね、きっと
