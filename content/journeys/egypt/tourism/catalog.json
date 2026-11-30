@@ -550,7 +550,7 @@
       "cityId": "cairo",
       "nameJa": "エジプト考古学博物館",
       "nameEn": "Egyptian Museum (Tahrir)",
-      "descriptionJa": "タハリール広場の赤い博物館。前庭のマリエットの墓の前で、呪いの本を書く作家が最終章を広げている。",
+      "descriptionJa": "タハリール広場の赤い博物館。前庭のマリエットの墓の前で、呪いの本を書く作家が、青い顔で最終章を広げている。",
       "imageAssetId": "eg_img_cairo_egyptian_museum",
       "guideStoryId": "places/eg_cairo_egyptian_museum.eg_cairo_egyptian_museum_guide",
       "battleId": "eg_cairo_special_b_egyptian_museum",
@@ -1449,8 +1449,8 @@
       "id": "eg_clue_cairo_museum_no_curse_text",
       "landmarkId": "cairo_egyptian_museum",
       "kind": "document",
-      "titleJa": "墓を掘った人の言葉",
-      "descriptionJa": "ツタンカーメンの墓の中に、呪いの文は彫られていなかった。墓を掘ったカーターは、呪いの話を「たわごと（tommy-rot）」と呼び、エジプト学者の気持ちは恐れではなく、敬意と畏れだと言った。",
+      "titleJa": "第一章の年表",
+      "descriptionJa": "エドマンドの原稿の束のいちばん下の一枚。1922年11月29日、ツタンカーメンの墓が開かれる。1923年2月16日、カーターが王の眠る部屋を開ける。卿が亡くなる2週間前、小説家コレッリの手紙が雑誌に載る。その後、「王の墓で呪いが見つかった」と書く新聞が出はじめる。1923年4月5日、卿が亡くなる。",
       "factId": "eg_fact_cairo_museum_no_curse_text",
       "relatedQuestionIds": [
         "eg_cairo_egyptian_museum_tommy_rot"
@@ -1461,17 +1461,9 @@
           "publisher": "Wikipedia",
           "title": "Curse of the pharaohs",
           "url": "https://en.wikipedia.org/wiki/Curse_of_the_pharaohs",
-          "checkedAt": "2026-11-29",
+          "checkedAt": "2026-11-30",
           "claimType": "documented_fact",
-          "claimJa": "よく誤解されるが、ファラオの墓に彫られた呪いの文は見つかっていない（「Despite popular misconceptions, no curse was found inscribed in the Pharaoh's tomb.」）。"
-        },
-        {
-          "publisher": "Wikipedia",
-          "title": "Howard Carter",
-          "url": "https://en.wikipedia.org/wiki/Howard_Carter",
-          "checkedAt": "2026-11-29",
-          "claimType": "documented_fact",
-          "claimJa": "カーターは呪いの話を「tommy-rot」として退け、「the sentiment of the Egyptologist ... is not one of fear, but of respect and awe」と述べた。"
+          "claimJa": "墓が開かれたのは1922年11月29日、カーターが玄室を開けたのは1923年2月16日、カーナーヴォン卿の死は1923年4月5日。卿が亡くなる2週間前にコレッリの手紙が『New York World』に載り、その後「a curse had been found in the King's tomb」という報道が出た（「though this was untrue」）。墓に彫られた呪いの文は見つかっていない（「no curse was found inscribed in the Pharaoh's tomb」）。年表の紙をエドマンドの原稿とするのは、ゲームの架空。"
         }
       ]
     },

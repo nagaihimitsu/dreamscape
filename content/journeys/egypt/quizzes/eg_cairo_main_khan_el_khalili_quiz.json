@@ -6,7 +6,7 @@
   "questions": [
     {
       "id": "eg_cairo_khan_tombs_below",
-      "questionEn": "The perfume seller grins. 'Do you know what is under this market?' Before the market was built, what was here?",
+      "questionEn": "'Two hundred and forty?' the perfume seller cries. 'Do you know who once rested under the floor of my shop?' Before the market was built, what was here?",
       "options": [
         {
           "id": "A",
@@ -26,10 +26,6 @@
         {
           "word": "perfume seller",
           "meaning": "香油売り"
-        },
-        {
-          "word": "grins",
-          "meaning": "にやりと笑う"
         },
         {
           "word": "tombs",
@@ -58,9 +54,21 @@
         {
           "word": "sultans",
           "meaning": "スルタンたち（君主）"
+        },
+        {
+          "word": "cries",
+          "meaning": "叫ぶ"
+        },
+        {
+          "word": "rested",
+          "meaning": "眠っていた（葬られていた）"
+        },
+        {
+          "word": "floor",
+          "meaning": "床"
         }
       ],
-      "hintJa": "市場の名は、ここに隊商宿を建てた人の名から来ている。その人は、建てる前に何を壊した？",
+      "hintJa": "市場の名になったハリーリは、隊商宿を建てるために、そこにあった物を壊した。マフムードの「眠っていた」という言い方に気をつけて。",
       "correctExplanationJa": "1380年代、マムルークの厩舎長ジャハルカス・アル＝ハリーリが、ファーティマ朝のカリフたちの霊廟を壊して隊商宿を建てました。市場の名はこの人から来ています。カリフ一族の骨は町の東のごみの丘へ捨てられた、とも伝えられます。いま値切り合う市場の下は、王たちの墓の跡です。",
       "incorrectExplanationJa": "ここにあったのは砦や湖ではなく、ファーティマ朝のカリフたちの墓所でした。ハリーリはそれを壊して隊商宿を建て、骨を町の東のごみの丘へ捨てた、とも伝えられます。",
       "sources": [
@@ -84,7 +92,7 @@
       "difficulty": "medium",
       "levels": {
         "A2": {
-          "questionEn": "The perfume seller smiles. 'What is under this market?' What was here before the market?",
+          "questionEn": "'Only two hundred and forty?' the perfume seller says. 'Who was under my shop long ago?' What was here before the market?",
           "options": [
             {
               "id": "A",
@@ -123,11 +131,15 @@
             {
               "word": "sultans",
               "meaning": "スルタンたち（君主）"
+            },
+            {
+              "word": "long ago",
+              "meaning": "ずっと昔"
             }
           ]
         },
         "B2": {
-          "questionEn": "The perfume merchant grins: 'Any idea what lies beneath this market?' What occupied the site before the market was built?",
+          "questionEn": "'Two hundred and forty?' the perfume merchant exclaims. 'Have you any idea who once lay beneath my shop floor?' What occupied the site before the market was built?",
           "options": [
             {
               "id": "A",
@@ -146,10 +158,6 @@
             {
               "word": "merchant",
               "meaning": "商人"
-            },
-            {
-              "word": "grins",
-              "meaning": "にやりと笑う"
             },
             {
               "word": "beneath",
@@ -178,6 +186,14 @@
             {
               "word": "moored",
               "meaning": "係留した"
+            },
+            {
+              "word": "exclaims",
+              "meaning": "声を上げる"
+            },
+            {
+              "word": "lay",
+              "meaning": "横たわっていた（lie の過去形）"
             }
           ]
         }
@@ -185,7 +201,7 @@
     },
     {
       "id": "eg_cairo_khan_closed_city",
-      "questionEn": "'A thousand years ago, could you have bargained here?' he asks. In Fatimid times, could ordinary people walk these streets?",
+      "questionEn": "'A thousand years ago, you could not even have walked into this street!' he says. Is he right? In Fatimid times, could ordinary people walk here?",
       "options": [
         {
           "id": "A",
@@ -202,10 +218,6 @@
       ],
       "correctOptionId": "C",
       "vocabularyJa": [
-        {
-          "word": "bargained",
-          "meaning": "値切った"
-        },
         {
           "word": "Fatimid",
           "meaning": "ファーティマ朝の"
@@ -229,9 +241,13 @@
         {
           "word": "palace",
           "meaning": "宮殿"
+        },
+        {
+          "word": "could not have walked",
+          "meaning": "歩けなかっただろう"
         }
       ],
-      "hintJa": "そのころのカイロは、カリフのための町だった。町が皆に開かれたのは、サラディンの後。",
+      "hintJa": "ファーティマ朝のカイロは、誰が住むために造られた町だったか。",
       "correctExplanationJa": "ファーティマ朝のカイロ（969年に都として造られた）は、庶民には閉じた「宮殿の町」でした。町が皆に開かれたのは、サラディンがファーティマ朝を終わらせた後のこと。宮殿の跡に店と隊商宿が建ち、商いの中心になりました。",
       "incorrectExplanationJa": "ファーティマ朝のころのカイロは、庶民には閉じた「宮殿の町」で、ふつうの人は歩けませんでした。皆に開かれ、市場の町になったのは、サラディンの後です。",
       "sources": [
@@ -247,7 +263,7 @@
       "difficulty": "medium",
       "levels": {
         "A2": {
-          "questionEn": "'A thousand years ago, could you buy things here?' he asks. Could normal people walk here in Fatimid times?",
+          "questionEn": "'A thousand years ago, you could not come into this street!' he says. Is that true? Could normal people walk here in Fatimid times?",
           "options": [
             {
               "id": "A",
@@ -278,7 +294,7 @@
           ]
         },
         "B2": {
-          "questionEn": "'Could you have haggled here a millennium ago?' he asks. In the Fatimid era, were ordinary people free to walk these streets?",
+          "questionEn": "'A millennium ago, you would not even have been allowed into this lane!' he declares. Is he right? In the Fatimid era, were ordinary people free to walk these streets?",
           "options": [
             {
               "id": "A",
@@ -294,10 +310,6 @@
             }
           ],
           "vocabularyJa": [
-            {
-              "word": "haggled",
-              "meaning": "値切った"
-            },
             {
               "word": "millennium",
               "meaning": "千年"
@@ -325,6 +337,18 @@
             {
               "word": "barred",
               "meaning": "締め出された"
+            },
+            {
+              "word": "allowed",
+              "meaning": "許された"
+            },
+            {
+              "word": "lane",
+              "meaning": "路地"
+            },
+            {
+              "word": "declares",
+              "meaning": "言い放つ"
             }
           ]
         }
@@ -332,7 +356,7 @@
     },
     {
       "id": "eg_cairo_khan_fishawy_guests",
-      "questionEn": "'Tired? Go to that old café,' he says. 'It has been open since 1797.' Who has sat at its tables over the years?",
+      "questionEn": "Out of breath, the perfume seller points at the old café. 'That place has been open since 1797. Do you know who sat in those chairs?' Who has sat at its tables over the years?",
       "options": [
         {
           "id": "A",
@@ -376,9 +400,17 @@
         {
           "word": "Nobel winner",
           "meaning": "ノーベル賞の受賞者"
+        },
+        {
+          "word": "out of breath",
+          "meaning": "息を切らして"
+        },
+        {
+          "word": "points at",
+          "meaning": "〜を指さす"
         }
       ],
-      "hintJa": "同じ一家が七代続けてきた店。20世紀には、ノーベル賞を取る人たちも座った。",
+      "hintJa": "町なかの、夜通し開いている店。そこに長く座り込んで、何かを書いたり話したりしそうなのは、どんな仕事の人だろう。",
       "correctExplanationJa": "エル・フィシャウィ・カフェは1797年に開き、少なくとも七代、同じ一家が営んできました。20世紀には作家や学者が集まり、ノーベル文学賞のナギーブ・マフフーズや、ノーベル化学賞のアフメド・ズウェイルも客でした。いまも24時間、毎日開いているそうです。",
       "incorrectExplanationJa": "このカフェに集まったのは、王族や船乗りではなく、作家や学者たちでした。ノーベル文学賞のナギーブ・マフフーズや、ノーベル化学賞のアフメド・ズウェイルも客だったと伝えられます。",
       "sources": [
@@ -394,7 +426,7 @@
       "difficulty": "easy",
       "levels": {
         "A2": {
-          "questionEn": "'Tired? Go to that old café,' he says. 'It opened in 1797.' Who sat there over the years?",
+          "questionEn": "The perfume seller is out of breath. He points at the old café. 'It opened in 1797. Who sat in those chairs?' Who sat there over the years?",
           "options": [
             {
               "id": "A",
@@ -425,11 +457,15 @@
             {
               "word": "sailors",
               "meaning": "船乗り"
+            },
+            {
+              "word": "out of breath",
+              "meaning": "息を切らして"
             }
           ]
         },
         "B2": {
-          "questionEn": "'Weary? Try that old café,' he says. 'It has served customers since 1797.' Who has frequented it over the years?",
+          "questionEn": "Breathless, the perfume merchant gestures at the old café. 'It has served customers since 1797. Do you know who has occupied those chairs?' Who has frequented it over the years?",
           "options": [
             {
               "id": "A",
@@ -445,10 +481,6 @@
             }
           ],
           "vocabularyJa": [
-            {
-              "word": "weary",
-              "meaning": "疲れた"
-            },
             {
               "word": "café",
               "meaning": "カフェ"
@@ -484,6 +516,18 @@
             {
               "word": "boatmen",
               "meaning": "船頭"
+            },
+            {
+              "word": "breathless",
+              "meaning": "息を切らして"
+            },
+            {
+              "word": "gestures at",
+              "meaning": "〜を手で示す"
+            },
+            {
+              "word": "occupied",
+              "meaning": "（席を）占めた"
             }
           ]
         }

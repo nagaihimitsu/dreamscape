@@ -1,148 +1,232 @@
 INCLUDE modules.ink
 -> DONE
 
-// カイロタワーの場所のファイル。設計：authoring/journeys/egypt/drafts/STORY_DESIGN.md の5章（カイロのデート）。夜だけ。
-// 小話は行き先の facts（romance/date_destinations.json の cairo_tower）：突き返された金で建てたと伝えられる塔（伝説。将軍の文書が元の話として、彼女が自分で言い分ける。
-// 呼び名をめぐる下品な言葉遊びは使わない）、ハスの花の形と、アフリカでいちばん高かったのは1年だけ（事実）。
-// 彼女はエレベーターを待つ間に、携帯で塔の話を読んでいた（調べたことを自分から話す）。
-// 噛み合いは2回。1回目：意地で建てた塔をからかう。2回目：「いちばんじゃなくなっても、ずっと立ってる」。
-// 段階3以上なら、終わりに彼女から「次は、わたしが行き先を決めてもいい？」。
-
+// カイロタワーのデート（2026-11-30 作り直し。W3）。設計：drafts/REWRITE_20261130.md の2章・4章、STORY_DESIGN.md の5章。夜だけ。
+// 芯：彼女が「今日のお茶は、わたしが払う」と決めてくる（バイブル「甘えたい／対等でありたい」）。
+//   回る食堂で、席を立って戻ったら卓が回って行ってしまい、知らない老紳士ムニールの向かいに座って、勘定の決意を本人に宣言してしまう（喜劇）。
+//   ムニールはもてなしたい人。勘定を自分が払うと言い張り、彼女が小銭を突き返すと、塔の言い伝えを自分の持ちネタとして語って、
+//   突き返された小銭で卓の上に「小銭の塔」を積む。言い伝えの読み上げはしない。携帯・案内の紙も出さない。
+// 小話の出どころ：sub T1（突き返された金の塔【伝説】。ムニールが「と、言われている」と言い分ける。呼び名の言葉遊びは使わない）、
+//   sub T2（ハスの花を思わせる格子・アフリカでいちばんは一年だけ・エジプトでいちばんは三十七年・回る食堂【事実】）。
+//   回る食堂は、どこが回るか（床か窓ぎわか）・一周の時間を確かめていないので書かない。「卓ごとゆっくり回る」「入口は動かない」だけ。
+// 噛み合い1回目：勘定をめぐって彼女に「{player_address}も、何か言って」と振られる。ごちそうになる／自分が払う／彼女の味方をする。
+//   「自分が払う」で噛み合わないと、彼女が決めてきたことを横取りしたことになる（主人公とのぶつかり）。どれも正解にしない。
+// ミニゲーム（手伝いの knot。噛み合いではない）：ムニールが「先に見つけた者が払う」と今決めた決まりを言い出し、展望台で彼が言う灯りを
+//   彼女が言い直して、二人で先を争う。入り方も結果の台詞も、気球の「見つけっこ」「半分こ」と重ねない。結果で勘定を払う人が変わる。
+// 噛み合い2回目：一周して戻ってきた自分たちの卓（冷めたお茶）で、彼女が自分から「交代で払う」決まりを言い出す。
+// 段階3以上：彼女から、次の行き先をもう決めてあると言う。
 === eg_cairo_date_tower ===
 # scene: date
-# title: 突き返された塔
+# title: 小銭の塔
 # when: episodes cairo >= 1
 # when: time night
 # hint: 夜、カイロの観光を一つ終えてから
+# person: eg_munir
 # background: eg_bg_cairo_tower
 # speaker: narrator
-川の中州から、細い塔が一本、夜空へ伸びていた。
-# speaker: narrator
-近づくと、外の壁は網の目のような格子でできている。見上げると、籠を細長く編んだみたいだった。
-# speaker: narrator
-エレベーターを待つあいだ、{heroine_name}はずっと携帯で何かを読んでいた。
+川の中州から、細い塔が一本、夜空へ伸びていた。外の壁は網の目の格子で、下から見上げると、閉じかけたつぼみのように見える。
+# speaker: heroine
+# emotion: smile
+ハスの花なんだって、この形。……つぼみのまま、ずっと咲かないの
+// 彼女の決意は、塔の下で先に言わせておく（あとで、知らない人に向かって同じことを言ってしまう前振り）。
 {
 - relationship_tone == "reserved" || relationship_tone == "strained":
     # speaker: heroine
-    あの、知ってました？　この塔、突き返したお金で建てた、って話があるんです
+    あの。上で、お茶を飲みませんか。……今日は、わたしに払わせてください。そう決めてきたので
 - else:
     # speaker: heroine
     # emotion: teasing
-    ねえ、この塔、突き返したお金で建てたんだって。……って話があるの
+    上で、お茶にしよう。言っておくけど、今日はわたしが払うからね。決めてきたの
 }
+# speaker: narrator
+エレベーターで上がった先の食堂は、窓ぎわにぐるりと卓が並んでいた。窓の外には、黒い川と、どこまでも続く街の灯り。
+# speaker: narrator
+入口のすぐ前の卓で、お茶を二つ頼んだ。しばらく外を見ていると、{heroine_name}が首をかしげた。
 # speaker: heroine
-昔、アメリカが、エジプトのナセル大統領に、こっそり大金を渡したんだって。よその国の独立を手伝うのを、やめさせるために
+# reaction: heroine,surprised,question
+……ねえ。川、さっきは右のほうにあったよね？
+# speaker: narrator
+川は、いつのまにか正面に来ていた。卓ごと、食堂がゆっくり回っているのだ。動いているのが、ほとんど分からないくらいに。
 # speaker: heroine
-ナセルは怒って、そのお金で、川の向こうのアメリカの大使館から見える所に、この塔を建てた
+# emotion: happy
+回ってる……！　座ってるだけで、景色のほうから来てくれるんだ
+# speaker: heroine
+ちょっと、手を洗ってくるね。お茶が来る前に戻るから
+// 喜劇の山。こちらの目から見せる：卓は回って入口から離れたのに、彼女は「さっき卓のあった所」へまっすぐ戻る。
+# speaker: narrator
+彼女が席を立ってから、お茶が来て、川が少し左へずれた。
+# speaker: narrator
+入口のほうを見ると、ちょうど彼女が戻ってくるところだった。迷いもせず、入口のすぐ前の卓へ歩いていく。
+# speaker: narrator
+今そこにあるのは、白い口ひげの老紳士が一人でお茶を飲んでいる卓だった。
+# speaker: narrator
+彼女は、その向かいに、すとんと座った。
 # speaker: heroine
 # emotion: serious
-……って、伝えられてるの。エジプトの将軍が出した文書が、元なんだって
-# speaker: heroine
-だから、ほんとかどうかは、分からない
+ねえ、さっきの続き。勘定は、絶対わたしが払うからね。もう何も言わせないから
 # speaker: narrator
-エレベーターの扉が開いた。上っていくあいだ、彼女は階の数字を目で追っていた。
+老紳士は、グラスを置いた。ゆっくりした英語で、まじめに答える。
+# speaker: eg_munir
+# unnamed
+……それは、ご親切に。では、甘いものも頼んでいいかな
 # speaker: narrator
-展望台に出ると、風が吹きつけた。手すりの向こうに、黒い川と、街の灯りがどこまでも広がっている。
+彼女は、老紳士の口ひげを、たっぷり三つ数えるあいだ見つめた。
 # speaker: heroine
-# reaction: heroine,surprised_big,sparkle
-わ……。川だけ、暗い。灯りの中に、黒い道が一本通ってるみたい
--> eg_cairo_date_tower_lights ->
+# reaction: heroine,surprised_big,exclamation
+……！　ご、ごめんなさい！　席、ここだったんです！　さっきまで！
 # speaker: narrator
-しばらく黙って見下ろしてから、彼女は手すりに肘をついて、こちらを見た。
+こちらが卓の間をぬって迎えに行くと、老紳士はもう、肩を揺らして笑っていた。
+# speaker: eg_munir
+# cutin: name
+ムニールだ。この食堂ではね、席のほうが客を置いていく。毎晩、誰かが知らない人の向かいに座る。今夜は、あなただった
+# speaker: eg_munir
+座りなさい。二人とも。席に逃げられた人は、わたしの客だ。お茶も、わたしが払う
 # speaker: heroine
-# emotion: teasing
-でもさ。お金を突き返して、わざわざ相手から見える所に塔を建てるって、意地っぱりすぎない？
-* [「かっこいいと思う」 # option: first_cool]
-    # profile: honest
-    # memory: eg_cairo_date_tower_memory
-    { romance_result == "negative":
-        # speaker: heroine
-        かっこいい、かなあ。意地で塔を建てるって、ずいぶんお金のかかる意地だよ
-        # speaker: heroine
-        でも、黙ってもらっておくよりは、いいのかも
-    - else:
-        # speaker: heroine
-        # emotion: smile
-        うん。わたしも、ちょっとそう思った。黙ってもらっておくより、ずっといい
-        # speaker: heroine
-        ほんとの話かどうかは、分からないけどね
-    }
-* [「もらっておけば、よかったのに」 # option: first_keep]
-    # profile: playful
-    # memory: eg_cairo_date_tower_memory
-    { romance_result == "negative":
-        # speaker: heroine
-        # reaction: heroine,exasperated,sigh
-        えー、夢がない。……今の、ちょっとがっかり
-    - else:
-        # speaker: heroine
-        # reaction: heroine,teasing_big,music
-        言うと思った。……でも、もらってたら、この景色はなかったんだよ
-    }
-* [「意地っぱりなところ、君に似てる」 # option: first_like_you]
-    # profile: provocative
+# emotion: worried
+えっ、だめです。間違えたのは、わたしなので。……払うのは、わたしです。ムニールさんの分も
+// 小銭の押し合い。言い伝えは、ムニールが押し合いに勝つための持ちネタとして出す（【伝説】と言い分ける）。
+# speaker: narrator
+ムニールが胸のポケットから小銭を出して、卓に置いた。彼女はそれを、両手でそっと、彼のほうへ押し戻した。
+# speaker: narrator
+ムニールが押し出す。彼女が押し戻す。小銭が、卓の上を三往復した。
+# speaker: eg_munir
+突き返したね。……いいかい、お嬢さん。この塔は、突き返された金で建ったんだよ
+# speaker: eg_munir
+昔、アメリカがナセルに、こっそり大金を渡した。よその国の独立を手伝うのをやめろ、という金だ。ナセルは怒って、その金で、川の向こうのアメリカの大使館から、いやでも見える所に、これを建てた
+# speaker: eg_munir
+……と、言われている。本当かどうかは、誰も知らない。わたしは、本当だと思うほうが楽しいね
+# speaker: narrator
+窓が、ちょうど川の向こう岸を向いた。ムニールはお茶のグラスを持ち上げて、向こう岸へ、軽く掲げてみせた。
+# speaker: eg_munir
+ここを通るたびに、こうする。子どものころから、毎回だ
+# speaker: heroine
+# reaction: heroine,teasing,music
+毎回……。向こうの人、気づいてるかな
+# speaker: eg_munir
+気づかなくていい。意地は、相手に届かなくても張れる
+# speaker: narrator
+ムニールは、突き返された小銭を、一枚ずつ積みはじめた。
+# speaker: eg_munir
+だから、あなたが突き返した金で、わたしも塔を建てる。……ほら。この卓で、いちばん高い
+# speaker: heroine
+# reaction: heroine,teasing_big,music
+ふふっ……！　塔、建っちゃった
+# speaker: narrator
+彼女は笑いながら、卓の下で、こちらの膝を軽くつついた。
+# speaker: heroine
+{player_address}も、何か言って。わたしが払うって、決めてきたんだから
+* [「ムニールさんに、ごちそうになろう」 # option: first_accept]
+    # profile: attentive
     # memory: eg_cairo_date_tower_memory
     { romance_result == "negative":
         # speaker: heroine
         # emotion: worried
-        意地っぱり……。わたし、そう見えてる？
-        # speaker: heroine
-        ……ちょっと、考えとく
+        え……。そっちの味方なの？　……わたし、今日こそって思ってたのに
+        # speaker: narrator
+        彼女は小銭の塔とこちらの顔を見比べて、口をとがらせた。
     - else:
         # speaker: heroine
-        # reaction: heroine,surprised,question
-        え、わたし？　どこが？
+        # emotion: smile
+        ……そうだね。もてなしたい人の邪魔をするのも、よくないかも
         # speaker: heroine
         # emotion: teasing
-        ……認めないところが似てる、って言いたいんでしょ。分かってるもん
+        でも、あきらめたわけじゃないからね。まだ
+    }
+* [「ここは自分が払います」と財布を出す # option: first_take_over]
+    # profile: bold
+    # memory: eg_cairo_date_tower_memory
+    { romance_result == "negative":
+        # speaker: heroine
+        # emotion: serious
+        ……待って。それが、いちばん困る
+        # speaker: heroine
+        払うって決めてきたの、わたしだよ。横から持っていかないで
+        # speaker: narrator
+        財布を引っこめると、ムニールが、おや、という顔で二人を見比べた。小銭の塔だけが、まっすぐ立っていた。
+    - else:
+        # speaker: heroine
+        # reaction: heroine,exasperated,sweat
+        あっ、ずるい。払いたい人が、三人目になっちゃった
+        # speaker: narrator
+        財布が一つ増えて、卓の上は、もう誰が何を払うのか分からなくなった。ムニールが手を叩いて喜んでいる。
+    }
+* [「彼女が払うって、決めてたんです」と言う # option: first_back_her]
+    # profile: honest
+    # memory: eg_cairo_date_tower_memory
+    { romance_result == "negative":
+        # speaker: narrator
+        ムニールが、ほう、と眉を上げた。彼女の耳が、みるみる赤くなる。
+        # speaker: heroine
+        # reaction: heroine,shy,sweat
+        そ、そんなにまっすぐ言わなくても……。子どもが言い張ってるみたいになっちゃった
+    - else:
+        # speaker: heroine
+        # emotion: happy
+        でしょ？　……ほら、ムニールさん。証人がいます
+        # speaker: eg_munir
+        証人つきか。手ごわい
     }
 -
+# speaker: eg_munir
+# local_word: eg_cairo_word_khalas
+ハラース。こうしよう。上の展望台で、わたしが灯りを三つ言う。先に見つけたほうが、払う
+# speaker: heroine
+# reaction: heroine,surprised,question
+先に見つけたほうが……払うんですか？　負けたほうじゃなくて？
+# speaker: eg_munir
+払えるのは、勝った者だけだ。……今、わたしが決めた
 # speaker: narrator
-彼女は、足もとの格子を指さした。下から見上げた、あの網の目だ。
-# speaker: heroine
-この網の形、ハスの花をかたどってるんだって。昔のエジプトの、大事な花
-# speaker: heroine
-それでね、できたときは、アフリカでいちばん高かったの。……一年だけ
-# speaker: heroine
-次の年には、南アフリカの塔に抜かれちゃった。エジプトでいちばん、のほうは、三十七年続いたんだけど
+ムニールは小銭の塔をそのままにして立ち上がり、帽子をしっかりと頭に押さえつけた。
+-> eg_cairo_date_tower_lights ->
+// 勘定の後。一周して、自分たちの卓が入口の前に戻ってくる（喜劇の落ち）。そこで彼女が、自分から決まりを言い出す。
 # speaker: narrator
-下の階のどこかで、食堂がゆっくり回っているらしい。窓の灯りが、少しずつ位置を変えていく。
+入口の前に、見覚えのある卓が回ってきた。お茶のグラスが二つ、手をつけないまま、すっかり冷めて待っていた。
 # speaker: heroine
-# emotion: serious
-いちばんじゃなくなっても、ずっと立ってるんだね
-* [「いちばんじゃなくても、いいと思う」 # option: second_enough]
+# reaction: heroine,teasing,music
+……おかえり。一周してきたんだね、わたしたちのお茶
+# speaker: narrator
+二人で座り直して、冷めたお茶を飲んだ。彼女はムニールの一枚を、卓の上で指先でくるりと回した。
+# speaker: heroine
+ねえ。これからの旅、交代で払うことにしない？　一回ずつ。そしたら、塔を建てなくてすむでしょ
+* [「いいね。交代にしよう」 # option: second_turns]
+    # profile: honest
+    { romance_result == "negative":
+        # speaker: heroine
+        ……うん。言い出したのはわたしなのに、決まっちゃうと、なんだか係の当番みたいだね
+        # speaker: heroine
+        当番表、作ったほうがいいのかな。……作らないけど
+    - else:
+        # speaker: heroine
+        # emotion: happy
+        決まり。……次がどっちの番か、忘れないでね。わたしは、絶対に忘れないから
+    }
+* [「数えなくていいよ」 # option: second_dont_count]
     # profile: attentive
     { romance_result == "negative":
         # speaker: heroine
-        それは、いちばんになったことがある人の言い方だよ
-        # speaker: heroine
-        ……ごめん。今の、ちょっと意地悪だった
-    - else:
-        # speaker: heroine
-        # emotion: smile
-        うん。……わたしも、そう思えたらいいな。いちばんじゃない日のほうが、ずっと多いから
-    }
-* [「一年でも、いちばんになってみたい」 # option: second_one_year]
-    # profile: bold
-    { romance_result == "negative":
-        # speaker: heroine
-        一年だけでいいの？　欲がないのか、あるのか、分からないね
-    - else:
-        # speaker: heroine
-        # reaction: heroine,teasing,music
-        ふふ、言うね。……一年、何のいちばん？　聞かせて
-    }
-* [「君は、何のいちばんになりたい？」 # option: second_ask_her]
-    # profile: honest
-    { romance_result == "negative":
-        # speaker: heroine
-        # emotion: worried
-        急に言われても……。そういうの、すぐに答えられないんだ、わたし
-    - else:
+        # emotion: serious
+        数えたいの、わたしは。……してもらってばっかりだと、隣を歩くのが、ちょっと下手になるから
         # speaker: narrator
-        彼女は、すぐには答えなかった。川の暗いところを、しばらく見ていた。
+        彼女はそれだけ言って、冷めたお茶を、もうひと口飲んだ。
+    - else:
         # speaker: heroine
-        ……まだ、分からない。でも、聞いてくれて、うれしい。考えてみる
+        # emotion: shy
+        ……そう言われると、数えたくなくなるね。ずるい言い方
+        # speaker: heroine
+        じゃあ、数えない。そのかわり、わたしが払いたいときは、止めないで
+    }
+* [「次も、灯りで決めよう」 # option: second_lights_again]
+    # profile: playful
+    { romance_result == "negative":
+        # speaker: heroine
+        # reaction: heroine,exasperated,sigh
+        毎回あんなに本気で探すの？　……もう、目の奥に灯りが残ってるのに
+    - else:
+        # speaker: heroine
+        # emotion: teasing
+        いいよ。次は、わたしが灯りを言う番ね
+        # speaker: heroine
+        {player_address}には、ぜったい見つけられないのを選ぶから。覚悟しておいて
     }
 -
 { cond("stage >= 3"):
@@ -150,49 +234,95 @@ INCLUDE modules.ink
     帰りのエレベーターの前で、彼女がこちらの袖を軽く引いた。
     # speaker: heroine
     # emotion: shy
-    ねえ。次は、わたしが行き先を決めてもいい？
+    ねえ。次の行き先、わたしが決めてもいい？　……実は、もう決めてあるの
     # speaker: heroine
     # emotion: teasing
-    実は、もう決めてある。まだ、内緒だけど
+    払うのがどっちかは、着いてから決めようね。灯りがなくても、勝負はできるから
 - else:
     # speaker: narrator
-    帰りのエレベーターは、上りより速く感じた。
+    帰りのエレベーターのあいだ、彼女は手のひらの一枚を、ずっと握っていた。
     # speaker: heroine
-    高い所から降りるときって、ちょっとさびしいね。……また、上ろうね
+    # emotion: smile
+    一年って、けっこう長いよね。……自慢する相手、探さなきゃ
 }
 -> END
 
-// ───── 展望台の灯り探し（2026-11-30）。ミニゲーム「夜の灯り探し」（# minigame: tower_lights）。
-// 彼女が自分から言い出す遊び。彼女が言う灯り（川で動いてちかちかする船・丘の上の塔が二本の明かり・川をまたいで車が流れる橋）を、先に見つけたほうが見つけたことになる。
-// 場所の名前は言わない（夜に見えるかを1点ずつ確かめていないので、「丘の上の明かり」「橋」とだけ書く）。
-// 噛み合いの選択ではない（手伝いの knot の、場面の中の遊び）。結果の選択肢に関係値は付けない（docs/13 4.4）。
-// どの結果でも、少し黙って見下ろしてから、1回目の噛み合い（「でもさ。お金を突き返して……」）へ戻る。おまかせは together。
+// ───── 展望台の灯りの勝負（2026-11-30 作り直し）。ミニゲーム「夜の灯り探し」（# minigame: tower_lights）。
+// ムニールが言う灯り（川の上で動いてちかちかする船・丘の上の塔が二本の明かり・川をまたいで車が流れる橋）を、彼女が言い直してから、
+// 二人で先を争う（ゲームの「彼女が言う灯り」と合う）。場所の名前は言わない（夜に見えるかを1点ずつ確かめていないので）。
+// 入り方は、ムニールが今決めた「先に見つけた者が払う」決まり。結果で勘定を払う人が変わる：
+//   all_you＝こちらが払う（彼女は、勝負に負けて払えないのをくやしがる）／together＝どちらが先か振り返る間に、ムニールが下で払ってしまう（相手が勝つ）／
+//   all_her＝彼女が三人分を払えて跳びはねる。ゲームの結果のカードの一言（「わたしの番、なかった……」など）と、すぐ後の台詞を重ねない。
+// 噛み合いの選択ではない（手伝いの knot の、場面の中の遊び）。結果の選択肢に関係値は付けない（docs/13 4.4）。おまかせは together。
+// どの結果でも、最後にムニールが「小銭の塔のいちばん上の一枚」を彼女に渡し、塔がアフリカでいちばんだったのは一年だけ、を自分の自慢として言って帰る。
 === eg_cairo_date_tower_lights ===
+# speaker: narrator
+展望台に出ると、風が真横から吹きつけた。格子のすきまを抜けて、細い笛のような音がする。
 # speaker: heroine
-# emotion: teasing
-ねえ、見つけっこしよう。わたしが言う灯り、先に見つけてね
+# reaction: heroine,surprised_big,sparkle
+わ……。街の灯り、足もとまで来てる。川のところだけ、黒い帯が一本ぬけてるみたい
+# speaker: narrator
+ムニールは片手で帽子を押さえ、もう片方の手で、夜の街をひと払いした。
+# speaker: eg_munir
+川の上で、動きながら、ちかちかしている船。丘の上の、塔が二本ある明かり。川をまたいで、車が流れていく橋。この順だ
 # speaker: heroine
-夜は、昼より難しいよ。……灯りしか、見えないんだから
+# emotion: serious
+動いて、ちかちかする船。塔が二本の明かり。車の流れる橋。……{player_address}、手加減しないでね。わたし、払いに行くから
 # speaker: narrator
 # minigame: tower_lights auto together
-手すりから身を乗り出すと、黒い川の両側に、街の灯りが散らばっていた。
-* [見つけっこ：三つとも、こちらが先に見つけた # option: all_you]
+彼女は手すりをつかんで、ぐっと身を乗り出した。
+* [灯り：三つとも、こちらが先に見つけた # option: all_you]
     # speaker: narrator
-    動く船も、丘の上の明かりも、橋も、彼女が言いおわる前に指をさした。
+    船も、丘の明かりも、橋も、彼女が言いおわる前に指をさした。
+    # speaker: eg_munir
+    三つとも、そちらだ。払うのは、あなた
     # speaker: heroine
-    # reaction: heroine,surprised,sweat
-    夜なのに、全部……。わたしが言う前から、探してたでしょ
-* [見つけっこ：彼女と分けあって見つけた # option: together]
+    # reaction: heroine,exasperated,sweat
+    勝負に負けたから、払わせてもらえない……。こんなに悔しい負け方、知らなかった
     # speaker: narrator
-    船はこちらが、橋は彼女が先に指をさした。丘の霞は、いつのまにか薄くなっていた。
-    # speaker: heroine
-    # emotion: happy
-    半分こだね。……車の流れる橋って、見てると、ずっと見ちゃう
-* [見つけっこ：三つとも、彼女が先に見つけた # option: all_her]
-    # speaker: narrator
-    船も、丘の上の明かりも、橋も、彼女が先に指をさした。
+    下の食堂で勘定をすませるあいだ、彼女は小銭の塔の前で腕を組んで、ずっとこちらをにらんでいた。
     # speaker: heroine
     # emotion: teasing
-    わたし、夜のほうが得意なの。……見えるのが灯りだけだと、迷わないから
+    次は、片目をつぶって探して。それで、ちょうどいいから
+* [灯り：彼女と分けあって見つけた # option: together]
+    # speaker: narrator
+    船はこちらが、橋は彼女が、ほとんど同時に指をさした。どっちが先かと、二人でムニールを振り返る。
+    # speaker: narrator
+    ムニールが、いなかった。
+    # speaker: heroine
+    # reaction: heroine,surprised,question
+    あれ……？　ムニールさん？
+    # speaker: narrator
+    下の食堂へ降りると、卓の上の小銭の塔は、もう崩してあった。勘定は、すんでいた。
+    # speaker: eg_munir
+    引き分けのときは、塔を建てた者が払う。……今、決めた
+    # speaker: heroine
+    # reaction: heroine,exasperated,sigh
+    ずるい……！　わたしたちが灯りを探してるあいだに！
+    # speaker: eg_munir
+    灯りは、よく見えたかね？　わたしには、勘定書きがよく見えた
+* [灯り：三つとも、彼女が先に見つけた # option: all_her]
+    # speaker: narrator
+    船も、丘の明かりも、橋も、彼女が先に指をさした。最後の橋のときには、もう片手を高く上げていた。
+    # speaker: heroine
+    # reaction: heroine,happy,music
+    払える！　払えるよ、わたし！
+    # speaker: narrator
+    勘定を払えて跳びはねる人を、初めて見た。ムニールが帽子を押さえたまま、声を上げて笑う。
+    # speaker: eg_munir
+    まいった。……では、いい払いっぷりを見せてもらおう
+    # speaker: narrator
+    下の食堂で、彼女は自分の財布から三人分を払った。お釣りを受け取る手つきまで、得意げだった。
 -
+# speaker: narrator
+ムニールはポケットから小銭を一枚出して、彼女の手のひらにのせた。小銭の塔の、いちばん上にあった一枚だという。
+# speaker: eg_munir
+この塔はね、できたとき、アフリカでいちばん高かった。……一年だけ。エジプトでいちばん、のほうは、三十七年もった
+# speaker: eg_munir
+その一枚は、今夜この卓でいちばん高かった一枚だ。持っていきなさい。一年くらいは、自慢できる
+# speaker: heroine
+# emotion: smile
+……はい。一年、自慢します
+# speaker: narrator
+ムニールは帽子を軽く持ち上げて、エレベーターのほうへ歩いていった。
 ->->
