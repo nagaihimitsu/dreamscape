@@ -439,6 +439,10 @@ INCLUDE modules.ink
 # speaker: eg_margaret
 拾得物として、わたしが預かっています
 # speaker: heroine
+……そもそも、どうして猫を置くんですか
+# speaker: eg_margaret
+事件が閉じたら、支店も閉じます。ベイカー通り支店の調査員は、わたし一人ですので
+# speaker: heroine
 # emotion: teasing
 じゃあ、猫の代金は、ちゃんと払われてます。オットーさん。これ、泥棒じゃなくて、お買い物です
 # speaker: narrator

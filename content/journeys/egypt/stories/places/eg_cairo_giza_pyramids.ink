@@ -181,9 +181,6 @@ INCLUDE modules.ink
 # speaker: heroine
 # emotion: serious
 ピラミッドの名前を借りたんだ。……そのほうが、遠くまで届くから
-# speaker: heroine
-# term: eg_term_howard_carter
-カーターさんの日誌も、その日は、後の本よりずっと短かったよね
 # speaker: narrator
 ファトヒがストップウォッチを見て、何か言いかけた。その前に、{heroine_name}がダリアのほうへ一歩出た。
 # speaker: heroine
