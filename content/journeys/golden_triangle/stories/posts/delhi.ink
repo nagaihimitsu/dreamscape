@@ -451,7 +451,7 @@ INCLUDE modules.ink
 # where: 家の机
 # when: battle gt_delhi_main_qutb_minar_battle
 # when: episodes agra >= 1
-願書、二人で書いた
+娘と二人で、大学の願書を書いた
 
 = heroine
 # speaker: heroine
@@ -467,7 +467,7 @@ INCLUDE modules.ink
 # where: 村の布屋
 # when: date gt_delhi_date_india_gate
 # when: couple
-ダーディーが、布を選び始めた
+ダーディーが、婚礼の布を選び始めた
 
 = heroine
 # speaker: heroine
