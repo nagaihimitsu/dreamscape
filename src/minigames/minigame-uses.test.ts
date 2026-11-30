@@ -43,7 +43,11 @@ function placeOf(state: GameState): string {
   const frame = active && "frame" in active ? active.frame : null;
   const phase = active && "phase" in active ? active.phase : "";
   const score = active && "score" in active ? active.score : "";
-  return `${sceneOn(state)}|${phase}|${score}|${active && "storyState" in active ? active.storyState : ""}|${frame?.text ?? ""}|${state.travelBudget}`;
+  // A reasoning quiz's statement (B/C): pressing it or giving wrong evidence comes back to it with Ink's counts moved on,
+  // so the point is its reasoning state (pressed, the clues chosen), and the loop is walked once (Deir el-Medina's).
+  const story = state.activeBattle?.phase === "reasoning" ? JSON.stringify(state.activeBattle.reasoning)
+    : active && "storyState" in active ? active.storyState : "";
+  return `${sceneOn(state)}|${phase}|${score}|${story}|${frame?.text ?? ""}|${state.travelBudget}`;
 }
 const frameOf = (state: GameState) => JSON.stringify((state.activeEncounter ?? state.activeEpilogue ?? state.activeTourism ?? state.activeBattle ?? state.activeDate)?.frame ?? null);
 
