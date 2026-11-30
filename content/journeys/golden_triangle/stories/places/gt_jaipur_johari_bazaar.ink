@@ -65,6 +65,8 @@ INCLUDE modules.ink
 # photo: gt_album_j067 # photo_caption: 「花嫁さん？」「違います！」 # photo_with: gt_nasreen
 ち、違います！　ただの招待客です！
 { cond("flag gt_agra_said_for_now"):
+    # speaker: narrator
+    アーグラの茶屋で新婚かと聞かれ、「今のところは」と付け足したのは、こちらだった。
     # speaker: heroine
     # reaction: heroine,teasing,question
     # voice: gt_jaipur_date_johari_bazaar_005

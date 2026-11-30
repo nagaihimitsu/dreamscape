@@ -329,6 +329,8 @@ INCLUDE modules.ink
 # speaker: heroine
 # voice: gt_agra_date_reassurance_001
 チャイ、二つもらってきた。一つは、そっちの
+# speaker: narrator
+この屋上で気持ちを伝えたとき、彼女は、少しだけ待ってほしいと言った。返事は、まだ聞いていない。
 # speaker: heroine
 # emotion: serious
 # voice: gt_agra_date_reassurance_002

@@ -292,6 +292,8 @@ INCLUDE modules.ink
     ラフィークは残りの一着を棚から下ろし、値札を指で叩いた。
     # speaker: gt_rafiq
     今度は、札の値段だ。女房の字は、読めるだろう
+    # speaker: narrator
+    一着目は、札よりずっと安い値を付けて買った。ラフィークは、あのとき何も言わなかった。
     # speaker: heroine
     # emotion: worried
     # voice: gt_agra_cloth_shop_haggle_013

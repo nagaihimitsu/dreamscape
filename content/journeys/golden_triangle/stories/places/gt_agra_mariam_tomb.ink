@@ -112,6 +112,8 @@ INCLUDE modules.ink
 # voice: gt_agra_date_mariam_tomb_010
 # photo: gt_album_a082 # photo_caption: ヴィムラー先生、ふたたび # photo_with: gt_vimla gt_agra_mariam_father
 ヴィムラー先生！
+# speaker: narrator
+イティマード・ウッダウラ廟で、盛った請願書に署名を集めていた、元ヒンディー語の教師だ。
 # speaker: gt_vimla
 # voice: gt_agra_date_mariam_tomb_vimla_007
 あら。署名の前に読む人ね。……今度の請願書は、これ
