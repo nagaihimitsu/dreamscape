@@ -144,7 +144,7 @@ INCLUDE modules.ink
 * [Would this pick fit your hand? # option: give # translation: このピック、手に合いそう？]
     # give: blue_pick milano_tino
     # speaker: narrator
-    ティノは弦を一本だけ弾いた。
+    ティノはピックを受け取り、弦を一本だけ弾いた。
     # speaker: milano_tino
     うわ。自分の指だと、こんなに強く弾けなかった
     # speaker: narrator
@@ -158,7 +158,7 @@ INCLUDE modules.ink
     # speaker: milano_tino
     曲じゃなくて一音なら、外しようがないね
     # speaker: narrator
-    豪快に隣の弦をはじき、本人がいちばん驚いた。
+    ティノはピックを受け取って構え、豪快に隣の弦をはじいた。本人がいちばん驚いた。
     # speaker: heroine
     いまのでお願いします。二回目は、違う音になっちゃうから
     # speaker: narrator

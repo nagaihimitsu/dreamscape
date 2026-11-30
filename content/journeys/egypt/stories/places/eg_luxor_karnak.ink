@@ -278,7 +278,7 @@ INCLUDE modules.ink
     # item: eg_luxor_scarab_amulet
     # speaker: narrator
     # item_show: eg_luxor_scarab_amulet
-    店の女は、彼女が見ていた灰色のひとつを、迷わず紙に包んだ。
+    屋台の女は、彼女が見ていた灰色のひとつを、迷わず紙に包んだ。
     # speaker: heroine
     # reaction: heroine,surprised,question
     あ、それ。……どうして、わたしが見てたのが分かったんですか

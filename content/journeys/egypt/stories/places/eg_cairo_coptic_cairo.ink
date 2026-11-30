@@ -156,7 +156,7 @@ INCLUDE modules.ink
 # speaker: enemy
 じゃあ、祖母の仲間ね
 # speaker: enemy
-紙の話のついでに、もう一つ。あのシナゴーグの裏の話
+紙の話のついでに、もう一つ。その物置があったシナゴーグの、裏の話
 -> quiz(3) ->
 # background: eg_bg_cairo_coptic_cairo
 { quiz_correct:

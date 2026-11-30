@@ -142,7 +142,7 @@ INCLUDE modules.ink
 
 * [I'll be the one about to leave. # option: pose # translation: 出ていく直前の役をやるよ。]
     # speaker: narrator
-    一歩を宙に止めると、学生は鉛筆を下ろした。
+    こちらが一歩を宙に止めると、学生は鉛筆を下ろした。
     # speaker: milano_brera_student
     もう残る人の膝です。帰っていいですよ
     # speaker: narrator
@@ -270,7 +270,7 @@ INCLUDE modules.ink
 = join_2
 { relationship_tone_after == "romantic_tension" || relationship_tone_after == "guarded_attraction":
 # speaker: narrator
-台詞を選び終えた口元を、彼女がそっと見た。
+台詞を選び終えたこちらの口元を、彼女がそっと見た。
 }
 # speaker: narrator
 次の絵に移るとき、彼女は《接吻》にだけ聞こえる声で「じゃあね」と言った。

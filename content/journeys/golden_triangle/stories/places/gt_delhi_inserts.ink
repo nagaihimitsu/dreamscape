@@ -440,10 +440,10 @@ INCLUDE modules.ink
     # voice: gt_delhi_hotel_sick_morning_roohi_002
     # term: gt_term_cumin_water
     わたし、ルーヒー。十三歳。これは、クミンを煮出した水
-    # speaker: enemy
-    # voice: gt_delhi_hotel_sick_morning_roohi_003
-    わたし、ゴルガッパなら百個食べても平気。デリーの子だから
 }
+# speaker: enemy
+# voice: gt_delhi_hotel_sick_morning_roohi_003
+わたし、ゴルガッパなら百個食べても平気。デリーの子だから
 # speaker: gt_delhi_hotel_okami
 # voice: gt_delhi_hotel_sick_morning_delhi_hotel_okami_003
 百個は嘘。この子は四十個で、一晩泣いたの。それと、あんたは学校。もう七時半よ

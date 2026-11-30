@@ -26,7 +26,7 @@ INCLUDE modules.ink
 彼女はカップの取っ手を自分の方へ向けた。
 - relationship_tone == "romantic_tension" || relationship_tone == "warm":
 # speaker: narrator
-彼女は二人のカップを並べてから、そっと取っ手をこちらに向けた。
+こちらのカップも届いた。彼女は二つを並べてから、そっと取っ手をこちらに向けた。
 }
 
 * [「その一口目、実況しようか」 # option: first_playful]

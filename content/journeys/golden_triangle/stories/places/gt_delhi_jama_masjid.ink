@@ -146,7 +146,9 @@ INCLUDE modules.ink
 }
 # speaker: narrator
 # se: cork_pop
-ハミードは別の瓶の栓を抜いた。今度の匂いは花ではなかった。
+ハミードは別の瓶の栓を抜いた。
+# speaker: narrator
+ガラス棒が、{heroine_name}の手首にもうひと筋。今度の匂いは花ではなかった。
 # speaker: heroine
 # reaction: heroine,surprised,question
 # voice: gt_delhi_main_jama_masjid_003

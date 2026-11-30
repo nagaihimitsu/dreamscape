@@ -452,7 +452,7 @@ HORN OK PLEASE。
 }
 { cond("seen gt_agra_hotel_vinod"):
     # speaker: narrator
-    ヴィノードは、前に渡した番号の紙を、こちらがまだ持っているか確かめてから、うなずいた。
+    ヴィノードは、ダッシュボードから通行料の受け取りをもう一枚取り、裏に電話番号を書いて、こちらに渡した。
 - else:
     # speaker: narrator
     # photo: gt_album_a048 # photo_caption: 木陰の車、牛の字の電話番号 # photo_with: gt_vinod
@@ -660,7 +660,7 @@ HORN OK PLEASE。
 # speaker: gt_rukhsana
 ……今日のお二人は、いちばん高いツアーを買ってくださったのに
 # speaker: narrator
-彼女は、こちらを見た。言いにくいことを先に言ってしまった人の顔だった。
+ルクサーナは、こちらを見た。言いにくいことを先に言ってしまった人の顔だった。
 * [We paid for you, not for an answer. # option: paid_for_you # translation: 払ったのは、答えにじゃなくて、あなたにです。]
     # rel: trust +1
     # speaker: gt_rukhsana

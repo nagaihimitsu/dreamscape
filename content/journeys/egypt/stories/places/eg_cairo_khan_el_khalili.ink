@@ -210,7 +210,9 @@ INCLUDE modules.ink
 # emotion: smile
 怖い話なのか、楽しい話なのか、分からなくなってきました
 # speaker: narrator
-マフムードが声を上げて笑った。棚の小瓶が、かすかに触れ合って鳴った。
+マフムードは声を上げて笑い、そばの棚を手のひらで叩いた。
+# speaker: narrator
+並んだ小瓶が、かすかに触れ合って鳴った。
 # speaker: enemy
 もう一つ聞こう。千年前、あんたはここで値切れたか
 -> quiz(2) ->

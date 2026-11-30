@@ -127,6 +127,8 @@ INCLUDE modules.ink
 # speaker: narrator
 # se: phone_ring
 リヤの二台の携帯が、同時に鳴った。会社と、バスの運転手らしい。
+# speaker: narrator
+リヤは片方の電話に謝りながら、旗を振って、大佐に出口を示した。
 # speaker: enemy
 # reaction: enemy,anger
 # voice: gt_agra_main_agra_fort_battle_duggal_008

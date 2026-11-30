@@ -103,7 +103,7 @@ INCLUDE modules.ink
 予定のうち、なんだ……
 # speaker: narrator
 # item_show: eg_luxor_ticket_stub
-{heroine_name}は、宿で刷ってもらった切符の控えを、手帳のあいだに挟んだ。
+{heroine_name}は、手にした切符の控えを、手帳のあいだに挟んだ。
 -> END
 
 // 【出発】2回目からルクソールを発つ夕方（毎回）。短く、運賃だけ。

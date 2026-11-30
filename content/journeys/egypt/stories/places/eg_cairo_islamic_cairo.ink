@@ -260,7 +260,7 @@ INCLUDE modules.ink
 # speaker: eg_amal_grandmother
 ……今日は、よく話したね
 # speaker: narrator
-それだけだった。アマルは携帯を耳に戻した。声が、またやわらかくなる。
+それだけだった。アマルは携帯を口もとへ寄せた。声が、またやわらかくなる。
 # speaker: enemy
 ……うん。おばあちゃん、あのね。カイロは——
 # speaker: narrator
