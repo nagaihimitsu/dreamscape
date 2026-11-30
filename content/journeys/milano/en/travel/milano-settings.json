@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "ja": "ゲーム内調整値。予算と宿泊費は二人分。宿泊は予約済み料金への自己負担という設定で実際の宿泊料金ではない。ホテルはコルドゥージオ付近の架空の宿。",
+      "en": "In-game values. The budget and hotel cost are for two people. The hotel cost is set as your own share of an already-booked rate, not a real hotel price. The hotel is a fictional place near Cordusio."
+    }
+  ]
+}
