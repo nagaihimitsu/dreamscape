@@ -133,6 +133,7 @@ INCLUDE modules.ink
 ちょっとだけ、目を閉じてもいい？ 寝ないから。たぶん
 # speaker: narrator
 そう言ったきり、彼女の返事は途切れた。こちらのまぶたも、いつのまにか重くなっていた。
+# bgm: eg_ritual
 # speaker: narrator
 バスの音が遠くなる。人の声も遠くなる。風が砂を運ぶ音だけが、耳の近くに残った。
 # speaker: narrator
@@ -240,6 +241,7 @@ INCLUDE modules.ink
 分からない、も答えだ
 # speaker: narrator
 声が遠のいていく。砂の音も、それを追うように小さくなった。
+# bgm: default
 # speaker: narrator
 目を開けると、壁の影が少し伸びていた。ダリアの団体のバスは、もう見えなかった。
 # speaker: narrator

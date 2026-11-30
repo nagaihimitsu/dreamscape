@@ -3,7 +3,8 @@
 エジプト編に、BGM 9曲・環境音 6つ・効果音 1つを入れ、台本に札を足した記録です。手順は [新しい都市を1つ足す手引きの手順17](../../../NEW_CITY_GUIDE.md#手順17-bgm環境音効果音) と [無料の素材の探し方](../../../FREE_ASSETS_GUIDE.md)、形はインド編（`content/journeys/golden_triangle/presentation/`）に合わせました。
 
 - 一覧：`content/journeys/egypt/presentation/music.json`・`ambience.json`・`sounds.json`（出典・ライセンス・`creditJa`・`fromJa`）。「出典・権利の一覧」の「音楽」「環境音」「効果音」に出ます。
-- ファイル：`content/journeys/egypt/public/assets/bgm/`（15MB）・`ambience/`（2.8MB）・`se/`（28KB）。
+- 拡張（2026-11-30）で BGM を6曲足した（下の「拡張の分」）。
+- ファイル：`content/journeys/egypt/public/assets/bgm/`（拡張の後で28MB）・`ambience/`（2.8MB）・`se/`（28KB）。
 - 作り方：`tools/mkbgm.py`（曲。loudnorm 2回で −20 LUFS・最大 −1.5 dBTP、MP3 ステレオ 96kbps・44.1kHz、メタデータと表紙の絵を外す）、`tools/mkloop.py`（環境音。切り出し、終わりに続く3秒を頭へ等パワーで重ねてループ化、モノラル・帯域調整、−24 LUFS、強い音の頭を −4〜−2 dBFS でやわらかく抑える、MP3 モノラル 64kbps）、`tools/burner.py`（効果音の合成）。元のファイルは置いていません（下の URL から取れます）。
 - **私（AI）は音を聞いていません。** 曲は説明・楽器・長さ・測った大きさから、環境音は録った場所・時刻と、大きさ・鋭い音・持続する高さのある音（歌や呼びかけ）の分析で選びました。耳で確かめてほしい所は、最後の「聞いて確かめてほしいこと」に書きました。
 
@@ -72,3 +73,61 @@
 4. `eg_ibn_al_noor` の2分の切り所と、くり返しのつなぎ目。
 5. 環境音のつなぎ目（60秒ごと）。
 6. `eg_balloon_burner` がバーナーの音に聞こえるか。
+
+## 拡張の分（2026-11-30）：BGM 6曲と、鳴らし方
+
+[拡張の設計](../drafts/EXPANSION_DESIGN.md)の新しい場面（スフィンクスのなぞなぞの夢、推理クイズ4つ、新しい地点2つ）のために、BGM を6曲足し、今の地点で同じ曲が重なっていた所を散らした。探し方・ライセンスの絞り方・加工（`tools/mkbgm.py`、−20 LUFS・最大 −1.5 dBTP、MP3 ステレオ 96kbps）は前回と同じ。**今回も私（AI）は音を聞いていない。** 作者の説明・楽器・長さと、15秒・5秒ごとの大きさの測り（どこで大きくなるか）で選んだ。
+
+### 足した曲（6曲）
+
+| ID | 曲（作者・ライセンス） | 加工・測った大きさ | 鳴る所 | 選んだ理由 |
+| --- | --- | --- | --- | --- |
+| `eg_ritual` | "Ritual" Kevin MacLeod（CC BY 4.0、[USUAN1100466](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100466)） | 全体（4分19秒）、−20.5 LUFS | 大スフィンクスの本筋の、まどろみから目覚めまで（札。下の表） | アルトフルートとバスフルートの「とても遅い」曲（作者の説明）。暗い・神秘・沈んだ調子で、声の入る楽器がない。後半の3分の1が6 dBほど大きくなるので、問いごとに声が近づく流れに合うと見た |
+| `eg_ossuary_rest` | "Ossuary 5 - Rest" Kevin MacLeod（CC BY 4.0、[USUAN1500047](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500047)） | 全体（3分51秒）、−20.4 LUFS | セラペウム `cairo_serapeum`（地点ができたら `play.places`。下の表） | シンセだけの遅い持続音。作者は「死後の世界か、その入口」と書き、組曲の中でいちばん落ち着いた曲としている。聖なる牛の地下の墓の回廊に合わせた |
+| `eg_unanswered_questions` | "Unanswered Questions" Kevin MacLeod（CC BY 4.0、[USUAN1200025](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200025)） | 全体（2分43秒）、−20.4 LUFS | 南行きの初めての出発の、駅のホームの推理クイズB（札。下の表） | コラ（弦を弾く楽器）1つだけで、一定の拍に暗い旋律、作者の説明は「張りつめていく」。大きさがほぼ一定（5秒ごとの差が小さい）で、台詞の下で邪魔しにくい |
+| `eg_drums_of_the_deep` | "Drums of the Deep" Kevin MacLeod（CC BY 4.0、[USUAN1400021](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400021)） | 全体（2分52秒）、−20.4 LUFS | 王家の谷 `luxor_valley_of_kings`（`eg_ibn_al_noor` から替えた） | 打楽器と弦の、暗く張りつめた曲（「少し力のある、雰囲気の曲」）。岩山の谷の墓に。大きさはほぼ一定 |
+| `eg_expeditionary` | "Expeditionary" Kevin MacLeod（CC BY 4.0、[USUAN1100436](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100436)） | 全体（3分7秒）、−20.4 LUFS | ハトシェプスト女王葬祭殿の推理クイズC（札。下の表。デートは今の Temple of the Mystics のまま） | 打楽器・カリンバ・低音・フルート。「ゆったり・神秘」で、張りつめすぎない。9歳のヌールのいる場面なので、暗さの強い曲を避けた |
+| `eg_ancient_ruins` | "Ancient Ruins" tcarisland（CC BY 4.0、[OpenGameArt](https://opengameart.org/content/ancient-ruins-1)） | 頭から2分（終わり4秒を小さく）、−20.4 LUFS。2分10秒ごろから音が大きくなっていき（5秒ごとの測りで 6 dB ほど）、その手前で切った | デイル・エル＝メディーナ `luxor_deir_el_medina`（地点ができたら `play.places`。下の表） | 作者の説明は「古い神殿の、異国の探検の曲」、音階は「D Egyptian」、タグにボンゴ・ジャズ。遺跡になった職人の村と、劇の稽古の軽さの両方に合うと見た。加工したことを `creditJa` に書いた |
+
+- 確認日：incompetech の曲の一覧（pieces.json、1443曲）・よくある質問（CC BY 4.0 の表記）・曲のページと、OpenGameArt の「Ancient Ruins」のページ（License：CC-BY 4.0）を 2026-11-30 に読んだ。
+- ほかの旅行編・共通の一覧・エジプト編の今の曲と重ならないことを、`content/presentation/music.json` と各旅行編の `music.json` の出典で確かめた（「Desert City」はインド編と前から重なっている。今回は触っていない）。
+
+### 今の地点の曲を散らした（`play.places`）
+
+| 地点 | 前 | 後 | 理由 |
+| --- | --- | --- | --- |
+| `cairo_ibn_tulun`（推理クイズC） | `eg_ibn_al_noor` | `eg_teller_of_the_tales` | タハリールの推理クイズB（`eg_ibn_al_noor` のまま）と同じ曲だった。リュートとギターの静かな二重奏で、中庭の井戸の言い伝えの場面に合う |
+| `luxor_valley_of_kings` | `eg_ibn_al_noor` | `eg_drums_of_the_deep` | 同上（3か所で鳴っていた） |
+
+`eg_ibn_al_noor` はタハリールのエジプト考古学博物館だけになった。地点の曲は、どれも多くて3か所（推理クイズの6つは、どれも別の曲）。
+
+### メインの会話が後で入れる札（新しい場面の Ink と、新しい地点の一覧）
+
+ほかの担当が書いている途中の Ink と、まだ `travel/*.json` にない地点（`play.places` に書くとビルドが「ない地点」で止める）には書いていない。
+
+| 場面・地点 | ファイル・knot | どこに | 書くもの |
+| --- | --- | --- | --- |
+| 大スフィンクスのなぞなぞ（**書いた**） | `eg_cairo_great_sphinx.ink` の `eg_cairo_main_great_sphinx_battle` | 「バスの音が遠くなる」の行の前／「目を開けると」の行の前 | `# bgm: eg_ritual`／`# bgm: default`（地点の Tabuk に戻る）。環境音は地点の砂の風のまま |
+| 駅の推理クイズB | `eg_cairo_depart.ink` の `eg_cairo_special_b_ramses_station` | 場面の頭（`# background: eg_bg_cairo_station` のすぐ下） | `# bgm: eg_unanswered_questions`。場面が終われば戻るので、終わりの札は要らない。列車の夜の knot（`eg_cairo_depart_first_night`）は今の `# ambience: eg_amb_night_train` のまま。駅の環境音はエジプトの録音がない（インド編の駅の音は使えない）ので付けない |
+| セラペウム | `content/journeys/egypt/presentation/music.json` の `play.places` | 地点 `cairo_serapeum` が `travel/cairo.json` に入った後 | `"cairo_serapeum": "eg_ossuary_rest"`（案内・観察・推理クイズCのどれでも流れる）。環境音は付けない（`ambience.json` に書かない。地下の静けさに合う録音がなく、聞けないので合成もしなかった）。入口の地上の行だけ風を鳴らしたいなら、その行に `# ambience: eg_amb_desert_wind`、回廊へ下りる行に `# ambience: stop` |
+| ハトシェプスト女王葬祭殿の推理クイズC | `eg_luxor_hatshepsut.ink` の `eg_luxor_special_c_hatshepsut` | 場面の頭（`# background:` のすぐ下） | `# bgm: eg_expeditionary`。環境音は地点の `eg_amb_desert_wind` のまま |
+| デイル・エル＝メディーナ | `music.json` と `ambience.json` の `play.places` | 地点 `luxor_deir_el_medina` が `travel/luxor.json` に入った後 | `music.json`：`"luxor_deir_el_medina": "eg_ancient_ruins"`、`ambience.json`：`"luxor_deir_el_medina": "amb_wind"`（共通の、開けた所の風。西岸の岩山の下の村） |
+
+- 札を入れるまで、`eg_unanswered_questions`・`eg_expeditionary`・`eg_ossuary_rest`・`eg_ancient_ruins` は `content:build` の「使っていない曲」の注意に出る（止まらない）。
+- 駅の推理クイズとハトシェプストのクイズは、地点の曲（駅は `place` の Ave Marimba、ハトシェプストは Temple of the Mystics）のままでも動く。札は曲を分けるためのもの。
+
+### 外した曲
+
+- incompetech：「Ossuary 1 - A Beginning」（セラペウムの次点。持続音に旋律がのる。作者の説明では「Rest」のほうが落ち着く）、「Eastern Thought」（「とても東洋的」とあり、金属の打楽器が東アジアの音かもしれない）、「Confused State」（推理の次点。暗く不安な頭が、子どものいるハトシェプストに重い）、「East of Tunesia」（マルタの音楽が元。1分42秒）、「Lord of the Land」（中世ヨーロッパ風）、「Tenebrous Brothers Carnival - Snake Lady」（見世物小屋の曲）、「Echoes of Time」「Long Note」の各曲（ホラーに近い持続音）、「Ancient Mystery Waltz」「Send for the Horses」「Opium」「Deliberate Thought」（声・合唱が入る）、「Unanswered Questions」をデイル・エル＝メディーナに（作者の説明「痛み・貧しさ・囚われを映す記録映画に」は飢えのストライキに合うが、子どもの劇の稽古の地点の曲には暗いので、駅に回した）。
+- OpenGameArt：「Ancient Temple」（Alexandr Zhelanov、CC BY 4.0。−8.9 LUFS と強く圧縮されていて、1分37秒）、「The Desert of Dreams」（Insydnis、CC BY 3.0。夢の場面に名前は合うが、タグに合唱）、「Desert Settlement」（荒廃した世界の電気ギター）、「mirage」（サックス）、「Desert Wasteland」（同じ作者の曲。オーストラリアの楽器ディジュリドゥ）、「Cavernous Depths」（同じ作者。チェンバロ）、「Osiris Tomb」「White Limestone」（速い拍の曲）、「Darbuka Delight」（作者が「よい出来ではない」と書く）、「Something Arabic」（説明が音階のことだけで、中身を確かめられない）。
+- 探した所：incompetech の一覧を、World（ジャンル25）と、説明・題に mystery・ossuary・dream・cave・tomb・underground・village・investigation・thought などのある曲で拾った。OpenGameArt の音楽を egyptian・arabian・middle eastern・arabic・ancient egypt・desert・tomb・village・mystery・riddle で探した（作者 tcarisland の曲も一通り見た）。環境音は Internet Archive の radio aporee を、エジプトの駅・列車、ルクソール・サッカラ・西岸、洞窟・墓・地下で探したが、新しく使える録音はなかった（ルクソールの街の音は前と同じくパブリックドメイン・マークで使えない）。
+
+### 聞いて確かめてほしいこと（拡張の分）
+
+1. `eg_ritual`：まどろみで入れ替わるとき、曲の頭（最初の20秒ほどは小さく入ってくる）が小さすぎないか。後半の大きくなる所が、なぞなぞの終わりの静かな台詞（「続きは、わたしのものではない」）に強すぎないか。
+2. `eg_ossuary_rest`：作者が「少しとげがある」と書いている。ペトラの場面に怖すぎないか。
+3. `eg_drums_of_the_deep`：王家の谷では、エドマンドとの軽い寄り道でも流れる。暗すぎたら `music.json` の `play.places.luxor_valley_of_kings` を `eg_ibn_al_noor` に戻すだけでよい。
+4. `eg_unanswered_questions`：コラ（西アフリカの楽器）の音が、カイロの駅のホームに合うか。
+5. `eg_expeditionary`：作者の調子の欄に「不安」もある。子どものいる場面に合うか。
+6. `eg_ancient_ruins`：2分の切り所とくり返しのつなぎ目。「ジャズ」の味が、村の跡に浮かないか。
+7. `eg_teller_of_the_tales` が、イブン・トゥールーンの推理クイズの間も合うか（シタデル・コプト地区と同じ曲になった）。
