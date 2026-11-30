@@ -488,7 +488,7 @@ INCLUDE modules.ink
 ザイナブは、手の中の木の舟を、{heroine_name}の手に載せた。
 # speaker: enemy
 # item_show: eg_luxor_boat_model
-あげる。わたしの説明を最後まで聞かなかった人に、あげることにしてるの。……だいたい、子どもだけど
+あげる。神殿で、わたしの説明に付き合ってくれた人に、あげることにしてるの。……だいたい、子どもだけど
 # speaker: enemy
 神さまも、年に一度は神殿を出た。この舟も、たまには外に出してあげて
 # speaker: heroine

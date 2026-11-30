@@ -25,11 +25,14 @@ INCLUDE modules.ink
 # title: 罠と、転がる猫と、蛇の絵
 # at: visit luxor_hatshepsut
 # priority: +2
+# when: battle eg_luxor_special_c_hatshepsut
 # person: eg_harrison
 # person: eg_otto
 # sources: none
 # background: eg_bg_luxor_hatshepsut
 # bgm: eg_expeditionary
+# speaker: narrator
+ヌールの最後の問いを、二人ともまだ口の中で転がしていた。
 # speaker: narrator
 長い坂を下りはじめたとき、坂の真ん中で、誰かがしゃがみこんでいた。
 # speaker: narrator

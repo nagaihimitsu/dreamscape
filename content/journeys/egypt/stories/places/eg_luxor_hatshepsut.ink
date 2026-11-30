@@ -478,7 +478,7 @@ INCLUDE modules.ink
     }
     { cond("flag eg_luxor_beard_dare"):
         # speaker: narrator
-        坂の下に戻ると、主人が、こちらのあごを見るなり、にやりとした。手のひらを上にして、差し出してくる。
+        坂の下に戻ると、主人が、彼女のあごを見るなり、にやりとした。手のひらを上にして、差し出してくる。
         # speaker: eg_luxor_beard_seller
         上で外したな。ひげは、返してもらう
         # speaker: heroine
@@ -527,7 +527,7 @@ INCLUDE modules.ink
     冷たいグラスを手に、彼女は一度だけ、葬祭殿を振り返った。
     # speaker: heroine
     # emotion: smile
-    王の命令、一つ目は、かなった。……二つ目は、カイロに戻ってから出すね。ひげなしで
+    王の命令、一つ目は、かなった。……二つ目は、まだ考えてない。ひげなしでも言えるようなのにする
 - else:
     # speaker: narrator
     冷たいグラスを手に、彼女は一度だけ、葬祭殿を振り返った。
