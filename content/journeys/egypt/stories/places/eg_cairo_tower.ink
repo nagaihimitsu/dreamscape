@@ -46,6 +46,7 @@ INCLUDE modules.ink
 # speaker: heroine
 # reaction: heroine,surprised_big,sparkle
 わ……。川だけ、暗い。灯りの中に、黒い道が一本通ってるみたい
+-> eg_cairo_date_tower_lights ->
 # speaker: narrator
 しばらく黙って見下ろしてから、彼女は手すりに肘をついて、こちらを見た。
 # speaker: heroine
@@ -160,3 +161,38 @@ INCLUDE modules.ink
     高い所から降りるときって、ちょっとさびしいね。……また、上ろうね
 }
 -> END
+
+// ───── 展望台の灯り探し（2026-11-30）。ミニゲーム「夜の灯り探し」（# minigame: tower_lights）。
+// 彼女が自分から言い出す遊び。彼女が言う灯り（川で動いてちかちかする船・丘の上の塔が二本の明かり・川をまたいで車が流れる橋）を、先に見つけたほうが見つけたことになる。
+// 場所の名前は言わない（夜に見えるかを1点ずつ確かめていないので、「丘の上の明かり」「橋」とだけ書く）。
+// 噛み合いの選択ではない（手伝いの knot の、場面の中の遊び）。結果の選択肢に関係値は付けない（docs/13 4.4）。
+// どの結果でも、少し黙って見下ろしてから、1回目の噛み合い（「でもさ。お金を突き返して……」）へ戻る。おまかせは together。
+=== eg_cairo_date_tower_lights ===
+# speaker: heroine
+# emotion: teasing
+ねえ、見つけっこしよう。わたしが言う灯り、先に見つけてね
+# speaker: heroine
+夜は、昼より難しいよ。……灯りしか、見えないんだから
+# speaker: narrator
+# minigame: tower_lights auto together
+手すりから身を乗り出すと、黒い川の両側に、街の灯りが散らばっていた。
+* [見つけっこ：三つとも、こちらが先に見つけた # option: all_you]
+    # speaker: narrator
+    動く船も、丘の上の明かりも、橋も、彼女が言いおわる前に指をさした。
+    # speaker: heroine
+    # reaction: heroine,surprised,sweat
+    夜なのに、全部……。わたしが言う前から、探してたでしょ
+* [見つけっこ：彼女と分けあって見つけた # option: together]
+    # speaker: narrator
+    船はこちらが、橋は彼女が先に指をさした。丘の霞は、いつのまにか薄くなっていた。
+    # speaker: heroine
+    # emotion: happy
+    半分こだね。……車の流れる橋って、見てると、ずっと見ちゃう
+* [見つけっこ：三つとも、彼女が先に見つけた # option: all_her]
+    # speaker: narrator
+    船も、丘の上の明かりも、橋も、彼女が先に指をさした。
+    # speaker: heroine
+    # emotion: teasing
+    わたし、夜のほうが得意なの。……見えるのが灯りだけだと、迷わないから
+-
+->->

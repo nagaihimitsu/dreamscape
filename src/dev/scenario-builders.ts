@@ -630,22 +630,6 @@ function throughObservation(initial: GameState, ticket: number): GameState {
   return state;
 }
 
-/**
- * A visit whose observation comes after its battle (the Great Sphinx's guide → battle → observe): the observation's 「進む」,
- * its scenes played with their first choices, until the target scene starts or the visit ends.
- */
-function observationAfterBattle(initial: GameState, encounterId: string, ticket: number): GameState {
-  let state = initial;
-  for (let step = 0; state.activeEncounter?.encounterId !== encounterId; step++) {
-    if (step > MAX_STEPS) throw new Error("観察から先へ進めませんでした。");
-    if (state.activeEncounter) state = playEncounterFirstChoice(state, ticket);
-    else if (state.activeTourism?.phase === "exploring")
-      state = act(state, (current) => proceedFromTourism(current, current.revision, () => ticket), "観察の「進む」");
-    else break;
-  }
-  return state;
-}
-
 /** Depart from the map to the landmark's map event (its episode or special battle) by the first mode that can go now. */
 function departToLandmark(initial: GameState, landmarkId: string, ticket: number): GameState {
   const { travel } = getCityContent(initial.currentCityId);
@@ -690,13 +674,21 @@ export function startEncounterScene(state: GameState, encounterId: string, ticke
   };
   if (encounter && !encounter.landmarkId) throw new Error(`この場面は観光地の訪問の場面ではありません（${encounterId}）。時点を開く操作で流してください。`);
   if (encounter?.landmarkId && slot !== "observe") {
-    let next = untilEncounter(departToLandmark(state, encounter.landmarkId, ticket), encounterId, ticket);
+    // A landmark already visited (Debug's cleared city) cannot be departed to again: its visit is opened as 「場面から始める」
+    // opens it (the visit without its map event, played through to the scene).
+    let departed: GameState;
+    try {
+      departed = departToLandmark(state, encounter.landmarkId, ticket);
+    } catch (error) {
+      if (!state.visitedLandmarkIds.includes(encounter.landmarkId)) throw error;
+      return startOccasionScene(state, encounter.landmarkId, encounterId, [], ticket);
+    }
+    let next = untilEncounter(departed, encounterId, ticket);
     if (slot === "after" && next.activeEncounter?.encounterId !== encounterId) {
       if (next.activeEncounter) throw new Error(unmetRule(next));
       const arrived = next;
-      const afterBattle = (atBattle: GameState) => observationAfterBattle(untilEncounter(act(playBattleToResult(atBattle, {}),
-        (current) => leaveBattleToFreeTime(current, current.revision, () => ticket), "クイズの結果を閉じる"), encounterId, ticket),
-        encounterId, ticket);
+      const afterBattle = (atBattle: GameState) => untilEncounter(act(playBattleToResult(atBattle, {}),
+        (current) => leaveBattleToFreeTime(current, current.revision, () => ticket), "クイズの結果を閉じる"), encounterId, ticket);
       next = afterBattle(tourismToBattle(arrived, {}));
       // A scene whose condition a scene of the observation meets (Rina's crest room after the Galleria's wish): the visit
       // again, through its observation's scenes with their first choices, as play meets them.

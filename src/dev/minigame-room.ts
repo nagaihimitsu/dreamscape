@@ -4,6 +4,7 @@ import type { GameState } from "../domain/game";
 import { openMiniGame } from "../domain/minigame";
 import { applyPlayerAction, listPlayerActions, playerActionChange } from "../domain/player-action";
 import { debugQueryString, settingsQuery } from "./debug-query";
+import { debugEpisodes } from "./debug-edits";
 import { createDebugState, debugCityState, debugTargets, defaultDebugSettings, type DebugScene, type DebugSettings } from "./debug-state";
 import { isHotelInsert, isShopScene, rollTickets, startHotelInsertScene, startShopScene, withRelationship } from "./scenario-builders";
 import { usableMoney } from "../domain/reservations";
@@ -41,9 +42,34 @@ export function miniGameUseLaunch(use: MiniGameUse): DebugSettings | string {
     : "epilogue" in main ? episodes.find((episode) => episode.cityId === main.epilogue && episode.kind === "city_finale")?.id ?? "" : "";
   const offered = debugTargets(entry.cityId)[scene].find((item) => item.id === target);
   if (!offered || offered.unavailable) return `${use.sceneId}：Debugでは ${scene} ${target} を開けません${offered?.unavailable ? `（${offered.unavailable}）` : ""}`;
-  // A road encounter (a landmark visit's moment) is met on the way there, so it opens from the city's start: in a cleared
-  // city every landmark's visit is done and Debug cannot depart to it (2026-11-30, the papyrus stall's ring).
-  return { ...defaultDebugSettings(entry.cityId), scene, id: target, ...(scene === "encounter" ? { progress: "initial" as const } : {}) };
+  const launch: DebugSettings = { ...defaultDebugSettings(entry.cityId), scene, id: target };
+  return scene === "encounter" ? withEpisodesToReach(launch) : launch;
+}
+
+const reaching = new Map<string, DebugSettings>();
+/**
+ * An encounter whose landmark cannot be departed to once the city is done (its map event, a special battle, is played
+ * already: the Egyptian museum's and Ibn Tulun's), opened from the city's start with the city's episodes finished one by
+ * one, as few as let it start (the same way a date opens before an episode: dateBeforeEpisode). The launch as it is when
+ * it starts as it is, or when no number of episodes lets it.
+ */
+function withEpisodesToReach(launch: DebugSettings): DebugSettings {
+  const key = `${launch.cityId}|${launch.id}`;
+  const known = reaching.get(key);
+  if (known) return known;
+  const starts = (settings: DebugSettings) => {
+    try { createDebugState(settings); return true; } catch { return false; }
+  };
+  let found = launch;
+  if (!starts(launch)) {
+    const ids = debugEpisodes(launch.cityId ?? "").map((episode) => episode.id);
+    for (let count = 0; count <= ids.length; count++) {
+      const attempt: DebugSettings = { ...launch, progress: "initial", episodes: ids.slice(0, count) };
+      if (starts(attempt)) { found = attempt; break; }
+    }
+  }
+  reaching.set(key, found);
+  return found;
 }
 
 /**

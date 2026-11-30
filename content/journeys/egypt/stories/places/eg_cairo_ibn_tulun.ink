@@ -267,6 +267,7 @@ INCLUDE modules.ink
 ……今の、『どっちでも』じゃなかったよね
 # speaker: narrator
 階段は、塔の外を回りながら上へ細くなっていく。
+-> eg_cairo_ibn_tulun_minaret_climb ->
 # speaker: narrator
 # term: eg_term_minaret
 一段ごとに、街が低くなった。屋根と屋根の向こうに、ミナレットがいくつも立っている。
@@ -306,3 +307,39 @@ INCLUDE modules.ink
 # emotion: teasing
 ……内緒
 -> END
+
+// ───── らせん階段を上る所（2026-11-30）。ミニゲーム「らせん階段を上る」（# minigame: minaret_climb）。
+// 彼女が先に立ち、主人公は一段うしろ。彼女の足どりに合わせて上る。風が来て彼女が壁に手をつくとき、角で止まるときは押さない。
+// 噛み合いの選択ではない（手伝いの knot の、場面の中の遊び）。結果の選択肢に関係値は付けない（docs/13 4.4）。
+// どの結果でも、「一段ごとに、街が低くなった」へ戻る（変わるのは、その前の数行だけ）。おまかせは in_step。
+=== eg_cairo_ibn_tulun_minaret_climb ===
+# speaker: narrator
+{heroine_name}が先に立ち、こちらは一段うしろ。階段の内側は、手すりのない壁だった。
+# speaker: heroine
+# emotion: smile
+先に行くね。……足音、聞いててよ
+# speaker: narrator
+# minigame: minaret_climb auto in_step
+石の段に、{heroine_name}の足が、とん、と着いた。
+* [階段：彼女の足どりに合わせて、一段ずつ上った # option: in_step]
+    # speaker: narrator
+    彼女の足が着くのと同じ拍で、こちらの足も段を踏んだ。二人分の足音が、塔の壁で一つになって返ってくる。
+    # speaker: heroine
+    # emotion: teasing
+    今の、そろってたね。……そろえようとしたの、気づいた？
+* [階段：風に足を止められて、遅れた # option: paused]
+    # speaker: narrator
+    途中で、強い風が壁をなでていった。{heroine_name}は壁に手をつき、こちらも足を止める。
+    # speaker: narrator
+    風が過ぎるのを待って、二人はまた段に足をかけた。
+    # speaker: heroine
+    # emotion: surprised
+    急に来るんだね、風。……手すり、なかったの、忘れてた
+* [階段：遅れて、彼女が先に上で待っていた # option: she_waited]
+    # speaker: narrator
+    風と角で足が遅れた。気づくと、{heroine_name}は上の段で壁にもたれて、こちらを見下ろしていた。
+    # speaker: heroine
+    # emotion: teasing
+    ゆっくりでいいよ。……わたし、先に景色を見ちゃった
+-
+->->

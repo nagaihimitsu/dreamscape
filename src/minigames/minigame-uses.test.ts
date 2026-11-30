@@ -81,7 +81,8 @@ function walkUses(start: GameState, roll: () => number, until?: string): { met: 
       // a play may end on falls back to one of them (docs/13 4.2).
       const definition = MINI_GAMES[game.tag.id];
       const available = miniGameAvailableOutcomes(state)!;
-      expect(actions, text).toEqual(available.map((outcome): PlayerAction => ({ kind: "minigame", outcome })));
+      // (A battle's conversation at a landmark with an observation also has the way back to it: not a choice of the game.)
+      expect(actions.filter((action) => action.kind !== "battle_observe"), text).toEqual(available.map((outcome): PlayerAction => ({ kind: "minigame", outcome })));
       for (const outcome of definition.outcomes) {
         expect(available, `${text}: ${outcome.id} falls back to an available outcome`).toContain(availableOutcome(definition, outcome.id, available));
         if (!available.includes(outcome.id)) greyed.add(`${text}: ${outcome.id}`);
