@@ -209,6 +209,25 @@ INCLUDE modules.ink
 聞かれなかったからね
 # speaker: narrator
 アマルは小さく笑って、首を振った。
+// 2026-11-30（4回目の直し）：彼女が自分から祖母に一つ聞く拍を足した（筋は変えない。スープの味は祖母の言い分）。
+# speaker: narrator
+{heroine_name}が、アマルの携帯のほうへ、半歩近づいた。
+# speaker: heroine
+# emotion: serious
+あの……わたしからも、おばあさまに一つ聞いていいですか
+# speaker: narrator
+アマルが目を丸くして、それから、携帯をこちらへ向けてくれた。
+# speaker: heroine
+ひいおじいさんは、スープの門のスープ、おいしかったって言ってましたか
+# speaker: eg_amal_grandmother
+……まずかった、ってさ。米がやわらかすぎて。でも、毎朝、並んだって
+# speaker: heroine
+# emotion: smile
+毎朝……。まずいのに
+# speaker: eg_amal_grandmother
+並ぶと、同じ村の顔がいたからだよ。……そんなこと、孫には聞かれなかったね
+# speaker: narrator
+アマルが、携帯を胸の前で持ち直した。少しだけ、悔しそうな顔だった。
 # speaker: eg_amal_grandmother
 あなたたち、スルタン・ハサンのモスクは見てきたのかい
 # speaker: heroine

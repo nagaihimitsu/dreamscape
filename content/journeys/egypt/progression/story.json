@@ -352,21 +352,21 @@
       "nameJa": "ハーテム",
       "callJa": "青年",
       "titleJa": "碑文を写す大学院生",
-      "descriptionJa": "サッカラの周壁の前で、寝そべって彫られた扉を写していた大学院生。団体の客に「助手かい」と聞かれ、「助手、です」と答えた。"
+      "descriptionJa": "サッカラの周壁の前で、寝そべって彫られた扉を写していた大学院生。団体の質問への答えを壁の陰からささやき、彼女に伝えさせた。"
     },
     {
       "id": "eg_cairo_saqqara_shirt_man",
       "cityId": "cairo",
       "nameJa": "Tシャツの男",
       "titleJa": "サッカラの団体の客",
-      "descriptionJa": "包帯を巻いたミイラの絵のTシャツで、映画の悪役の墓を探しに来た。"
+      "descriptionJa": "包帯を巻いたミイラの絵のTシャツで、映画の悪役の墓を探しに来た。ここへ来たのは映画のせいだ、と笑った。"
     },
     {
       "id": "eg_cairo_saqqara_girl",
       "cityId": "cairo",
       "nameJa": "女の子",
       "titleJa": "Tシャツの男の娘",
-      "descriptionJa": "サッカラで、開かない扉と本物の呪いについて質問した。映画を見て、エジプト学者になると決めた。"
+      "descriptionJa": "サッカラで、イムホテプはいい人かと、開かない扉のわけを質問した。"
     },
     {
       "id": "eg_ashraf",

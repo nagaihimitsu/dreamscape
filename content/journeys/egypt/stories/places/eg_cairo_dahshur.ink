@@ -100,6 +100,13 @@ INCLUDE modules.ink
 じゃあ、あの肩のところで、「ここまでにしとこう」って言ったんだ
 # speaker: enemy
 ……その説は、聞いたことがありません。カード二十二番
+# speaker: narrator
+ターレクがカードを読むより先に、{heroine_name}が手を挙げた。
+# speaker: heroine
+# emotion: teasing
+当ててみます。王さまは怒って、こんなの壊せ、って言った。わたしなら、折れたのなんて恥ずかしくて、すぐ消しちゃう
+# speaker: enemy
+……カードを、読んでもいいですか
 -> quiz(2) ->
 # background: eg_bg_cairo_dahshur
 { quiz_correct:
@@ -116,7 +123,7 @@ INCLUDE modules.ink
 # speaker: enemy
 面がまっすぐなピラミッドが初めてうまくいったのは、あちらだと言われています
 # speaker: narrator
-{heroine_name}は、二つのピラミッドを見比べていた。折れた方と、まっすぐな方。
+{heroine_name}は、二つのピラミッドを見比べていた。折れた方と、まっすぐな方。予想は、外れていた。
 # speaker: heroine
 折れた方を壊さないで、すぐ近くで、もう一回やったんだ
 # speaker: narrator
