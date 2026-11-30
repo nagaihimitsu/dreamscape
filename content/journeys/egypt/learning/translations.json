@@ -4290,6 +4290,240 @@
         "B": "書きはしたが、洪水がその多くをだめにし、日誌は返されなかった。",
         "C": "コプト語だけで書いたので、記録は今日まで読めないままになっている。"
       }
+    },
+    "eg_cairo_ramses_station_square_name": {
+      "source": {
+        "questionEn": "'Since when?' she asks. In 1955, the giant statue of Ramesses II was set up in the square outside Cairo's main station. What happened to the square then?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "It was named after Nasser, the prime minister who brought the statue there."
+          },
+          {
+            "id": "B",
+            "textEn": "It was renamed Ramses Square. Before that, it was called Bab al-Hadid Square."
+          },
+          {
+            "id": "C",
+            "textEn": "It was closed to cars, so that people could walk all the way around the king."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「いつから、ですか」と彼女が聞きます。1955年、ラムセス2世の巨大な像が、カイロの中央駅の前の広場に据えられました。そのあと、広場はどうなったでしょう？",
+      "optionsJa": {
+        "A": "像を運ばせた首相、ナセルにちなんで名づけられた。",
+        "B": "「ラムセス広場」と名を変えた。それまでは、バーブ・アル＝ハディード広場と呼ばれていた。",
+        "C": "人が王の周りをぐるりと歩けるよう、車が入れなくなった。"
+      }
+    },
+    "eg_cairo_ramses_station_square_name@A2": {
+      "source": {
+        "questionEn": "'Since when?' she asks. In 1955, a very big statue of King Ramesses II came to the square in front of Cairo's main station. What happened to the square?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "It got the name of Nasser, the leader who brought the statue."
+          },
+          {
+            "id": "B",
+            "textEn": "It got a new name, Ramses Square. Its old name was Bab al-Hadid Square."
+          },
+          {
+            "id": "C",
+            "textEn": "Cars could not go there any more, so people walked around the king."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「いつから、ですか」と彼女が聞きます。1955年、ラムセス2世王のとても大きな像が、カイロの中央駅の前の広場に来ました。広場はどうなったでしょう？",
+      "optionsJa": {
+        "A": "像を運ばせた指導者、ナセルの名前がついた。",
+        "B": "「ラムセス広場」という新しい名前がついた。昔の名前はバーブ・アル＝ハディード広場だった。",
+        "C": "車がもう入れなくなり、人が王の周りを歩いた。"
+      }
+    },
+    "eg_cairo_ramses_station_square_name@B2": {
+      "source": {
+        "questionEn": "'Since when, exactly?' she asks. In 1955 the colossal statue of Ramesses II was erected in the square outside Cairo's main railway station. What became of the square?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "It was named in honour of Nasser, the prime minister who had the statue brought there."
+          },
+          {
+            "id": "B",
+            "textEn": "It was renamed Ramses Square; until then it had been known as Bab al-Hadid Square."
+          },
+          {
+            "id": "C",
+            "textEn": "It was closed to traffic so that pedestrians could circle the king freely."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「いつから、ですか。正確には」と彼女が聞きます。1955年、ラムセス2世の巨像が、カイロの中央駅の前の広場に建てられました。広場はどうなったでしょう？",
+      "optionsJa": {
+        "A": "像を運ばせた首相ナセルをたたえて、その名がつけられた。",
+        "B": "「ラムセス広場」と改名された。それまではバーブ・アル＝ハディード広場として知られていた。",
+        "C": "歩く人が自由に王の周りを回れるよう、車の通行が止められた。"
+      }
+    },
+    "eg_cairo_ramses_station_what_harmed": {
+      "source": {
+        "questionEn": "Mustafa reads the paper twice. 'Protect him? From what?' In the years before 2006, what was harming the statue in the square?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Water from the fountain at its feet, which slowly cracked the stone."
+          },
+          {
+            "id": "B",
+            "textEn": "The station's loudspeakers, so loud that they shook the stone day and night."
+          },
+          {
+            "id": "C",
+            "textEn": "Dirty air from the traffic, and the constant shaking of cars and the metro."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "ムスタファは資料を二度読みます。「守る？　何から」。2006年までの間、広場の像を傷つけていたものは何だったでしょう？",
+      "optionsJa": {
+        "A": "足もとの噴水の水。少しずつ石にひびを入れた。",
+        "B": "駅の拡声器。大きな音で、昼も夜も石を揺らした。",
+        "C": "車の行き来で汚れた空気と、車や地下鉄の絶え間ない揺れ。"
+      }
+    },
+    "eg_cairo_ramses_station_what_harmed@A2": {
+      "source": {
+        "questionEn": "Mustafa reads the paper two times. 'Keep him safe? Safe from what?' Before 2006, what was hurting the statue in the square?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Water from the fountain under it. The water broke the stone little by little."
+          },
+          {
+            "id": "B",
+            "textEn": "The station's loudspeakers. They were so loud that the stone shook all day."
+          },
+          {
+            "id": "C",
+            "textEn": "Dirty air from cars, and the shaking from cars and trains under the ground."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "ムスタファは資料を2回読みます。「安全に？　何から」。2006年より前、広場の像を傷つけていたものは何でしょう？",
+      "optionsJa": {
+        "A": "像の下の噴水の水。水が少しずつ石を壊した。",
+        "B": "駅の拡声器。音が大きすぎて、一日じゅう石が揺れた。",
+        "C": "車の汚れた空気と、車や地下を走る列車の揺れ。"
+      }
+    },
+    "eg_cairo_ramses_station_what_harmed@B2": {
+      "source": {
+        "questionEn": "Mustafa reads the document a second time. 'Protect him? From what, precisely?' In the years leading up to 2006, what was damaging the statue in the square?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Seepage from the fountain at its base, gradually fracturing the granite."
+          },
+          {
+            "id": "B",
+            "textEn": "The station's loudspeakers, whose volume made the stone tremble around the clock."
+          },
+          {
+            "id": "C",
+            "textEn": "Corrosive pollution from traffic, combined with incessant vibration from vehicles and the metro."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "ムスタファは資料をもう一度読みます。「守る？　正確には、何から」。2006年に至るまでの間、広場の像を傷めていたものは何でしょう？",
+      "optionsJa": {
+        "A": "土台の噴水からしみ出す水。少しずつ花崗岩を割っていった。",
+        "B": "駅の拡声器。その音量が、昼も夜も石を震わせた。",
+        "C": "車の行き来による腐食性の汚染と、車両や地下鉄の絶え間ない振動。"
+      }
+    },
+    "eg_cairo_ramses_station_iron_gate": {
+      "source": {
+        "questionEn": "'One more, before your train,' Mustafa says. Youssef Chahine's 1958 film Cairo Station has an Arabic title too: Bab al-Hadid, or the Iron Gate. What else was called by that name?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The square in front of the station, before it became Ramses Square."
+          },
+          {
+            "id": "B",
+            "textEn": "The statue of Ramesses II, because of the iron bars inside its body."
+          },
+          {
+            "id": "C",
+            "textEn": "The gate of the Citadel, where the story of the film comes to an end."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「列車の前に、もう一つ」とムスタファが言います。ユーセフ・シャヒーン監督の1958年の映画『カイロ駅』には、アラビア語の題もあります。『バーブ・アル＝ハディード』、つまり「鉄の門」です。ほかに、その名前で呼ばれていたものは何でしょう？",
+      "optionsJa": {
+        "A": "ラムセス広場になる前の、駅前の広場。",
+        "B": "体の中に鉄の棒が入っている、ラムセス2世の像。",
+        "C": "映画の話が終わる場所、シタデルの門。"
+      }
+    },
+    "eg_cairo_ramses_station_iron_gate@A2": {
+      "source": {
+        "questionEn": "'One more question, before your train,' Mustafa says. The 1958 film Cairo Station has an Arabic name too: Bab al-Hadid, or the Iron Gate. What other place had that name?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The square in front of the station, before its new name, Ramses Square."
+          },
+          {
+            "id": "B",
+            "textEn": "The statue of Ramesses II, because there are iron bars inside it."
+          },
+          {
+            "id": "C",
+            "textEn": "The gate of the Citadel, where the film's story ends."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「列車の前に、もう一問」とムスタファが言います。1958年の映画『カイロ駅』には、アラビア語の名前もあります。『バーブ・アル＝ハディード』、つまり「鉄の門」です。ほかに、その名前だった場所はどこでしょう？",
+      "optionsJa": {
+        "A": "「ラムセス広場」という新しい名前の前の、駅前の広場。",
+        "B": "中に鉄の棒が入っているので、ラムセス2世の像。",
+        "C": "映画の話が終わる、シタデルの門。"
+      }
+    },
+    "eg_cairo_ramses_station_iron_gate@B2": {
+      "source": {
+        "questionEn": "'One last question before your departure,' Mustafa says. Youssef Chahine's 1958 film Cairo Station bears the Arabic title Bab al-Hadid, or the Iron Gate. What else once went by that name?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The square outside the station, prior to its renaming as Ramses Square."
+          },
+          {
+            "id": "B",
+            "textEn": "The statue of Ramesses II, on account of the iron bars reinforcing its body."
+          },
+          {
+            "id": "C",
+            "textEn": "The gateway of the Citadel, where the film's plot reaches its climax."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「ご出発の前に、最後の一問を」とムスタファが言います。ユーセフ・シャヒーン監督の1958年の映画『カイロ駅』は、『バーブ・アル＝ハディード』、つまり「鉄の門」というアラビア語の題を持っています。かつて、ほかにその名で通っていたものは何でしょう？",
+      "optionsJa": {
+        "A": "「ラムセス広場」と改名される前の、駅前の広場。",
+        "B": "体を補強する鉄の棒が入っていることから、ラムセス2世の像。",
+        "C": "映画の筋が山場を迎える、シタデルの門。"
+      }
     }
   }
 }
