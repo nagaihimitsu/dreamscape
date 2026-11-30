@@ -318,7 +318,7 @@
       "descriptionJa": "西岸の小さな谷間に残る、王家の谷の墓を造った職人たちの村の跡。石の土台の上に、日干し煉瓦の家の壁が並ぶ。",
       "heroineLinesJa": [
         {
-          "textJa": "あの劇、校長先生に見せる日は、いつなんだろう",
+          "textJa": "あの劇、集会所の本番は、いつなんだろう。長老さん、座ったままの幕を見て、なんて言うかな",
           "when": {
             "battlePlayed": "eg_luxor_special_b_deir_el_medina"
           }
@@ -3511,7 +3511,7 @@
       "cityId": "luxor",
       "placeId": "luxor_karnak",
       "category": "main",
-      "titleJa": "新しい習わし、古いスカラベ",
+      "titleJa": "歩かない賭け",
       "activityMinutes": 120,
       "admissionCost": 1200
     },
@@ -3529,7 +3529,7 @@
       "cityId": "luxor",
       "placeId": "luxor_hatshepsut",
       "category": "main",
-      "titleJa": "割れた女王",
+      "titleJa": "四十二問目",
       "activityMinutes": 90,
       "admissionCost": 880
     },
@@ -3538,7 +3538,7 @@
       "cityId": "luxor",
       "placeId": "luxor_temple",
       "category": "main",
-      "titleJa": "神さまに姿を貸した王",
+      "titleJa": "おうちまで",
       "activityMinutes": 105,
       "admissionCost": 1000
     },
@@ -3547,7 +3547,7 @@
       "cityId": "luxor",
       "placeId": "luxor_hatshepsut",
       "category": "date",
-      "titleJa": "女王の付けひげ",
+      "titleJa": "付けひげの命令",
       "activityMinutes": 75,
       "admissionCost": 880
     },
@@ -3556,7 +3556,7 @@
       "cityId": "luxor",
       "placeId": "luxor_memnon",
       "category": "date",
-      "titleJa": "直したら黙った石",
+      "titleJa": "聞こえた人の帳面",
       "activityMinutes": 45
     },
     {
@@ -3573,7 +3573,7 @@
       "cityId": "luxor",
       "placeId": "luxor_deir_el_medina",
       "category": "main",
-      "titleJa": "私たちは飢えている",
+      "titleJa": "一礼で終わる劇",
       "activityMinutes": 90,
       "admissionCost": 440
     }

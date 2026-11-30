@@ -89,9 +89,14 @@ INCLUDE modules.ink
 # se: whistle
 ホームの端で、制服の男が笛を短く吹いた。
 { cond("flag eg_cairo_train_class_seat"):
-    # speaker: eg_samir
-    # cutin: name
-    サミールです。寝台車の乗務員をしております。ノックは二回。三回のときは、急ぎの用です
+    { cond("seen eg_luxor_train_don"):
+        # speaker: eg_samir
+        おや、行きの朝の。日の出を待った車両の。……乗務員のサミールです。帰りは、ドンのお出ましがないといいのですが
+    - else:
+        # speaker: eg_samir
+        # cutin: name
+        サミールです。寝台車の乗務員をしております。ノックは二回。三回のときは、急ぎの用です
+    }
 - else:
     # speaker: eg_samir
     おや、行きの列車の。……乗務員のサミールです。帰りも、この列車に乗っております
@@ -101,6 +106,12 @@ INCLUDE modules.ink
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
 予定のうち、なんだ……
+// ファルーカのアッバースの「向こうの風を見てきてくれ」を、ここで一行だけ回収する（W3。乗った人にだけ）。
+{ cond("date eg_cairo_date_nile_felucca"):
+    # speaker: heroine
+    # emotion: smile
+    ホームの旗、南へなびいてる。……アッバースさんに言わなきゃ。ルクソールの風も、北から来てたよって
+}
 # speaker: narrator
 # item_show: eg_luxor_ticket_stub
 {heroine_name}は、手にした切符の控えを、手帳のあいだに挟んだ。
@@ -168,7 +179,7 @@ INCLUDE modules.ink
 //   3 「断る」（主人公が代わりに）→ 彼女「断ってくれたのは、うれしい。でも、わたしが言いたかった」。eg_luxor_train_quarrel。
 // 1と3は、カイロへ戻った朝の仲直りに続く（その場面は単位1の arrive cairo。彼女から）。
 // 今夜は仲直りしない。彼女は「明日、ちゃんと話す」とだけ言う（バイブル 10「考える時間が必要ならそう伝える」）。
-// 前振り：ルクソールのフィナーレのザイナブ「書くなら、自分の字で書きな。人に書かせるんじゃないよ」。
+// 前振り：ルクソールのエピローグで、ザイナブが「あの続き、うちの神殿の壁にはないよ」と言い、彼女が「壁じゃない所に、あるのかも」と返す（2026-11-30 の4回目の書き直し）。
 === eg_luxor_depart_edmund ===
 # scene: talk
 # at: depart luxor

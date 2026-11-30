@@ -72,7 +72,7 @@
           "meaning": "車の通行が止められた"
         }
       ],
-      "hintJa": "像は、王その人の姿をしている。広場は、誰の名前をもらった？",
+      "hintJa": "像は、ただ広場に立っただけではなかった。地図の上でも、広場の何かが変わった。",
       "correctExplanationJa": "1955年、ナセル首相は、メンフィスの近くで割れて見つかっていた像を、カイロの中央駅（ラムセス駅）の前の広場へ移しました。像は元の高さに組み直されて台の上に立ち、広場は「ラムセス広場」と名を変えました。それまでの名は、バーブ・アル＝ハディード広場です。",
       "incorrectExplanationJa": "広場は、首相の名ではなく王の名をもらい、「ラムセス広場」になりました。それまでの名はバーブ・アル＝ハディード広場です。車も通り続けていて、像は後に、その車の揺れに悩まされることになります。",
       "sources": [
@@ -217,7 +217,7 @@
     },
     {
       "id": "eg_cairo_ramses_station_what_harmed",
-      "questionEn": "Mustafa reads the paper twice. 'Protect him? From what?' In the years before 2006, what was harming the statue in the square?",
+      "questionEn": "'Repaired? Then something was hurting him,' Mustafa says, his finger on the paper. In the years before 2006, what was harming the statue in the square?",
       "options": [
         {
           "id": "A",
@@ -235,12 +235,12 @@
       "correctOptionId": "C",
       "vocabularyJa": [
         {
-          "word": "twice",
-          "meaning": "2回"
+          "word": "hurting",
+          "meaning": "傷つけている"
         },
         {
-          "word": "protect",
-          "meaning": "守る"
+          "word": "repaired",
+          "meaning": "直された、修復された"
         },
         {
           "word": "harming",
@@ -291,7 +291,7 @@
           "meaning": "地下鉄"
         }
       ],
-      "hintJa": "いま見せた資料に、移した理由が書いてある。駅前の広場に、いちばん多かったものは？",
+      "hintJa": "駅前の広場に、朝から晩まで、何が集まっていたか。三千年残った石を、五十年で傷めそうなものは？",
       "correctExplanationJa": "ラムセス広場は、像には向かない場所でした。車の排気で汚れた空気と、車や地下鉄の絶え間ない揺れに、像がさらされていたからです。2006年、政府は像をギザへ移すことを決め、8月25日、像は立ったまま一つの塊で、2台の平台の車に載せられ、10時間かけて運ばれました。2018年には、大エジプト博物館の入口の大広間へ移っています。",
       "incorrectExplanationJa": "像を傷めていたのは、噴水の水でも放送の声でもなく、車の排気で汚れた空気と、車や地下鉄の絶え間ない揺れでした。それで2006年、像はギザへ移され、2018年に大エジプト博物館の入口の大広間に入りました。",
       "sources": [
@@ -315,7 +315,7 @@
       "difficulty": "easy",
       "levels": {
         "A2": {
-          "questionEn": "Mustafa reads the paper two times. 'Keep him safe? Safe from what?' Before 2006, what was hurting the statue in the square?",
+          "questionEn": "'They fixed him? Then something hurt him,' Mustafa says. Before 2006, what was hurting the statue in the square?",
           "options": [
             {
               "id": "A",
@@ -332,8 +332,8 @@
           ],
           "vocabularyJa": [
             {
-              "word": "safe",
-              "meaning": "安全な"
+              "word": "fixed",
+              "meaning": "直した"
             },
             {
               "word": "hurting",
@@ -378,7 +378,7 @@
           ]
         },
         "B2": {
-          "questionEn": "Mustafa reads the document a second time. 'Protect him? From what, precisely?' In the years leading up to 2006, what was damaging the statue in the square?",
+          "questionEn": "'Restored? Then something must have been wounding him,' Mustafa murmurs, tracing the lines with a finger. In the years leading up to 2006, what was damaging the statue in the square?",
           "options": [
             {
               "id": "A",
@@ -395,8 +395,20 @@
           ],
           "vocabularyJa": [
             {
-              "word": "precisely",
-              "meaning": "正確には"
+              "word": "tracing",
+              "meaning": "なぞりながら"
+            },
+            {
+              "word": "murmurs",
+              "meaning": "つぶやく"
+            },
+            {
+              "word": "wounding",
+              "meaning": "傷つけている"
+            },
+            {
+              "word": "restored",
+              "meaning": "修復された"
             },
             {
               "word": "leading up to",
@@ -562,7 +574,7 @@
           "meaning": "終わる"
         }
       ],
-      "hintJa": "ムスタファが最初の問いの後に言った「鉄の門」を思い出す。",
+      "hintJa": "今夜のムスタファの話の中に、同じ意味の言葉が、前にも一度出てきた。",
       "correctExplanationJa": "1958年のユーセフ・シャヒーン監督の映画『カイロ駅』は、アラビア語の題を『バーブ・アル＝ハディード（鉄の門）』といいます。駅で新聞を売る青年の話です。駅前の広場も、1955年に「ラムセス広場」と名を変えるまで、バーブ・アル＝ハディード広場と呼ばれていました。広場の名が変わった後も、同じ名前が映画の題に残っています。",
       "incorrectExplanationJa": "同じ名前で呼ばれていたのは、駅前の広場です。1955年に「ラムセス広場」となるまで、広場はバーブ・アル＝ハディード広場でした。映画の話は、カイロの駅の中で進み、駅の構内で終わります。",
       "sources": [

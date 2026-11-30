@@ -1,145 +1,254 @@
 INCLUDE modules.ink
 -> DONE
 
-// ピラミッドの音と光のショー（地図にない場所 cairo_sound_and_light は、このデートだけ。設計 5章）。
-// 小話：sub L1（語り手はスフィンクス。三人の王の歴史を語り直す。言葉は10から選べる）、
-// sub L2（16世紀の旅人ヘルフリッヒは、神官が頭の中に入って話すとスフィンクスがしゃべるようだったと書いた【伝説】。
-// 頭の上の穴は1926年にふさがれた【事実】）。出典は romance/date_destinations.json の cairo_sound_and_light の facts。
-// ショーの台詞そのものは確かめていないので、語りの中身は書かない（「スフィンクスが語り直していく形だった」まで）。
-// 地図に出るのは夜、スフィンクスの本筋を終えた後（頭の # when:）。夢の碑文の話を知っている前提で、1回目の3択の一つが拾う。
-// 1回目：「スフィンクスに語らせるの、ずるいね」。2回目：絵はがきの余白を思い出して「わたしは、誰かに語らせたくない」。
-// 語りの始めに、昼のまどろみの声（スフィンクスの本筋）を思い出す一言（夢だったかは言わない。拡張の設計 1.5）。
-// どちらも正解を決めない。段階4で、まだフィナーレの前なら、告白のデートの前触れの一言（設計 5章）。
+// ピラミッドの音と光のショーのデート（2026-11-30 作り直し。W3）。地図にない場所 cairo_sound_and_light は、このデートだけ（設計 5章）。
+// 地図に出るのは夜、スフィンクスの本筋を終えた後（頭の # when:）。昼のまどろみで声を聞いた後の夜、という前提で書く（夢だったかは言わない）。
+// 芯：ショーそのものを体験として書く（冷えた客席・台地に響く低い声・光がピラミッドをなめる・後ろの列の別の言葉のささやき・隣の客）。
+//   隣の席の七歳のサルマは、「スフィンクスは夜しゃべる」と祖父に聞いて、手のひらに質問を書いてきた。語りの切れ目に叫ぶが、録音の語りは答えない。
+//   彼女は、昔は頭の中に人が入ってしゃべったという話（sub L2【伝説】）と、頭の穴は百年ほど前にふさがれた（同【事実】）を一言ずつ思い出し、
+//   自分がスフィンクスの代わりに答えると決める。座席の後ろから、低く遅く短い声で（体を動かす瞬間）。
+//   サルマの質問は「あなたの鼻は、どこ？」。彼女の即興の答え（毎晩、光に探してもらっている）に、光がちょうどピラミッドを走る（笑い）。
+//   後ろの列に「シーッ」とにらまれるが、謝らずに、スフィンクスの声のまま「叱られた」と言って切り抜ける（謝る拍は編全体で減らす）。山場の静けさで、サルマの祖父が大いびきをかく（笑い）。
+// 小話：sub L1（語り手はスフィンクス・三人の王・言葉は10から選べる【事実】）。ショーの台詞そのものは確かめていないので、語りの中身は書かない。
+//   言葉の選び方（日ごとか、耳あてか）も確かめていないので書かない。
+// 噛み合い1回目：「わたしが答えちゃ、だめかな」。やってみて／嘘になるよ（噛み合わないと、彼女が言い返して一人でやる：主人公とのぶつかり）／手で筒を作って差し出す。
+// 噛み合い2回目：出口へ向かう列で「わたしのスフィンクス、どうだった？」。からかう／鼻の答えのことを聞く／聞いていたのは君だけ、と言う。
+// 主題の言葉（書いた言葉・自分の言葉・分からないと言える）は言わない。「誰かに語らせる」も台詞にしない。代わりに答える、という行為で見せる。
+// 段階4で、まだフィナーレの前なら、告白のデートの前触れの一言（設計 5章）。
+// 反転は使わない（祖父は「知っていた」にならない。寝ていただけ）。
 === eg_cairo_date_sound_and_light ===
 # scene: date
+# title: スフィンクスの答え
 # when: time night
 # when: episode eg_cairo_main_great_sphinx
+# person: eg_salma
 # background: eg_bg_cairo_sound_and_light
 # tint: off
 # speaker: narrator
-夜の台地のふもとに、客席の列が並んでいた。
+台地のふもとに、客席の列が並んでいた。椅子は冷たく、砂の上を渡ってくる風は、昼とは別の土地のように冷えている。
 # speaker: narrator
-暗がりの奥に、スフィンクスとピラミッドの形が、空より少し黒く沈んでいる。
-{ romance_stage >= 3:
+暗がりの奥に、スフィンクスとピラミッドの形が、空より少しだけ黒く沈んでいた。
+{
+- relationship_tone == "reserved" || relationship_tone == "strained":
     # speaker: heroine
-    # emotion: teasing
-    昼に見た顔だよね。……暗いと、ちょっと偉そう
+    昼にお会いした顔、ですよね。……暗いと、知らない人みたいです
 - else:
     # speaker: heroine
-    昼に見た顔のはずなのに、暗いと、別の人みたい
+    # emotion: teasing
+    昼に会ったばかりの顔なのに。暗いと、ちょっと偉そう
 }
+# speaker: narrator
+隣の席では、七つくらいの女の子が、膝をそろえて座っていた。その向こうで、おじいさんが腕を組み、もう舟をこいでいる。
+# speaker: narrator
+女の子は、スフィンクスから目を離さない。片方の手を、ぎゅっと握りしめたまま。
 # speaker: narrator
 光が一筋、スフィンクスの顔に当たった。客席のざわめきが、すっと引いていく。
 # speaker: narrator
-低い声が、語りはじめた。三人の王の話を、スフィンクスが語り直していく形だった。
+低い声が、台地いっぱいに響いた。スフィンクスが、三人の王の話を語りはじめる。
 # speaker: heroine
-語りの言葉、十の中から選べるんだって。……十か国語のスフィンクス
+# emotion: surprised
+……声、大きい。お腹のほうに響く
 # speaker: narrator
-昼、スフィンクスの見物の台の陰でまどろんだときの、あの低い声を思い出した。
-# speaker: heroine
-昼間の声のほうが、ちょっと好きだったかも。短かったけど
+クフ王のピラミッドが、下から順に光に染まっていく。後ろの列では、別の言葉の小さなささやきが、ずっと続いていた。
 # speaker: narrator
-クフ王のピラミッドが、下から順に光に染まっていく。{heroine_name}は前を向いたまま、声を落とした。
+語りがひと息ついた、そのときだった。
+# speaker: eg_salma
+# unnamed
+すみませーん！
+# speaker: narrator
+隣の女の子が立ち上がって、スフィンクスに向かって、英語で叫んだ。
+# speaker: eg_salma
+# unnamed
+しつもん、あります！
+# speaker: narrator
+スフィンクスは答えなかった。光は次のピラミッドへ移り、低い声は、王の話の続きを語りはじめた。
+# speaker: narrator
+女の子はしばらく立ったまま待って、それから、椅子に腰を落とした。握っていた手のひらを開く。ペンで、何か書いてあった。
+# speaker: eg_salma
+# cutin: name
+サルマ。七歳。……スフィンクスは夜しゃべる、っておじいちゃんが言った。だから、質問、考えてきたのに
+# speaker: eg_salma
+聞いてない。ずっと、自分の話ばっかり
 # speaker: heroine
-ガイドブックに、変な話が載ってたの。十六世紀に来た、旅の人の話
+# emotion: worried
+……ずっと、自分の話ばっかり。たしかに
 # speaker: heroine
-神官がスフィンクスの頭の中に入って話すと、スフィンクスがしゃべってるみたいだった、って書いたんだって
+語りの言葉は、十の中から選べるんだって。……でも、聞いてくれる耳は、一つもないみたい
+// 彼女が自分で思いつき、自分でやると決める所。知っていることは一言ずつ、彼女の声で（読み上げにしない）。
+# speaker: narrator
+{heroine_name}は、スフィンクスとサルマの手のひらを見比べていた。それから、こちらに顔を寄せて、声を落とした。
 # speaker: heroine
-本当かは分からないけど、頭の上には本当に穴があって、百年くらい前に、ふたをされたらしいよ
+昔の旅の人が書いてるの。神官が頭の中に入って話すと、スフィンクスがしゃべってるみたいだったって。本当かは分からないけど
 # speaker: heroine
-# emotion: teasing
-昔から、語らされてたんだね、スフィンクス
+頭のてっぺんの穴は、百年くらい前に、ふたをされちゃった。……だから、今は外からしか入れないね
 # speaker: heroine
-スフィンクスに語らせるの、ずるいね。本当は、人が書いた台本なのに
-* [「ずるい。でも、聞き入っちゃう」 # option: sly_but_listening]
-    # profile: honest
-    # memory: eg_cairo_date_sound_and_light_memory
-    { romance_result == "negative":
-        # speaker: heroine
-        ……聞き入ってたの、そっち？ わたし、さっきから話しかけてたのに
-        # speaker: narrator
-        彼女は少しだけ口をとがらせて、前を向き直した。
-    - else:
-        # speaker: heroine
-        # emotion: smile
-        でしょ。ずるいのに、ちゃんと聞いちゃう。……わたしも、さっきから
-    }
-* [「君なら、スフィンクスに何を言わせる？」 # option: what_would_you]
-    # profile: playful
+# emotion: serious
+……ねえ。わたしが答えちゃ、だめかな。スフィンクスの代わりに
+* [「やってみて」 # option: first_go]
+    # profile: attentive
     # memory: eg_cairo_date_sound_and_light_memory
     { romance_result == "negative":
         # speaker: heroine
         # emotion: worried
-        え、わたし？ 急に言われても……。台本なんて、書いたことないよ
+        ……背中を押されると、急にこわくなる。声が震えても、笑わないでね
         # speaker: narrator
-        彼女はしばらく考えて、結局、首を横に振った。
+        彼女は、二回、深く息を吸った。
     - else:
         # speaker: heroine
         # emotion: teasing
-        うーん。『砂、まだ払ってもらってません』かな
-        # speaker: heroine
-        # emotion: happy
-        ……ふふ。何千年分の苦情。絶対、怖いでしょ
+        言ったね。……見てて。ちゃんと、それっぽくやるから
     }
-* [「自分の声より、信じてもらえるからかも」 # option: more_believable]
-    # profile: attentive
+* [「嘘になるよ」 # option: first_a_lie]
+    # profile: honest
     # memory: eg_cairo_date_sound_and_light_memory
     { romance_result == "negative":
         # speaker: heroine
-        ……そうかも。でも、それって、ちょっとさびしいね
+        # emotion: serious
+        分かってる。でも、黙ってたら、あの子、ショーが終わるまで待つんだよ
+        # speaker: heroine
+        嘘になるなら、わたしの嘘にする。{player_address}は、知らない顔してて
         # speaker: narrator
-        彼女はそれきり、光の方を見ていた。
+        言い返す間もなかった。彼女はもう、座席の背から身を乗り出していた。
     - else:
         # speaker: heroine
-        # emotion: serious
-        そっか。人が言うより、石が言うほうが、本当っぽく聞こえるんだ
+        # reaction: heroine,surprised,question
+        嘘……。そっか、そうだよね
         # speaker: heroine
-        夢の碑文の王さまも、そうだったのかな。自分で言うより、神さまに言わせたほうが
+        じゃあ、すぐ嘘だって分かる嘘にする。あの子が笑えるのだけ
+    }
+* [両手で筒を作って、彼女の口もとに差し出す # option: first_megaphone]
+    # profile: playful
+    # memory: eg_cairo_date_sound_and_light_memory
+    { romance_result == "negative":
+        # speaker: narrator
+        差し出した筒を見て、彼女は吹き出した。
+        # speaker: heroine
+        # reaction: heroine,exasperated,sweat
+        や、やめて、笑っちゃう……！　低い声、出せなくなる
+        # speaker: narrator
+        後ろの列から、咳払いが一つ聞こえた。彼女は口を押さえて、こちらの筒をそっと下ろさせた。
+    - else:
+        # speaker: heroine
+        # reaction: heroine,teasing_big,music
+        ……それ、いい。スフィンクスの頭の中は、ここね
+        # speaker: narrator
+        彼女は筒に口を寄せた。笑いをこらえて、肩が小さく揺れている。
     }
 -
+// 代わりに答える。彼女の声は「低く、遅く、短い」。まどろみで聞いた声に「似ていた」とだけ書く（同じ夢を見たかは決めない）。
 # speaker: narrator
-光がピラミッドからスフィンクスへ戻り、語りは終わりに近づいていった。
-# speaker: narrator
-{heroine_name}は、膝の上の鞄に手を置いた。中には、あの絵はがきが入っている。
+{heroine_name}は、サルマの座席の後ろへ、そっと顔を寄せた。サルマからは見えない高さで。
 # speaker: heroine
 # emotion: serious
-わたしは……誰かに語らせたくないな。自分のことは
-* [「じゃあ、自分で語って」 # option: tell_it_yourself]
-    # profile: bold
+……サルマ。質問を、言いなさい
+# speaker: narrator
+低くて、遅くて、短い声だった。昼のまどろみの中で聞いた声に、少しだけ似ていた。
+# speaker: narrator
+サルマが、びくっと背筋を伸ばした。スフィンクスを見つめたまま、手のひらに書いてきた質問を言う。
+# speaker: eg_salma
+あなたの鼻は、どこ？
+# speaker: narrator
+こちらの隣で、彼女の肩が一度ふるえた。笑いをこらえて、声を作り直す。
+# speaker: heroine
+落とした。ずっと、昔に
+# speaker: eg_salma
+さがした？
+# speaker: heroine
+毎晩。だから、夜になると、光に探してもらっている
+# speaker: narrator
+ちょうどそのとき、白い光が、ピラミッドの斜面を端から端へ、なめるように走った。
+# speaker: eg_salma
+……ほんとだ。探してる！
+# speaker: narrator
+サルマは光の行方を追って、身を乗り出した。それから、もう一度スフィンクスのほうへ向き直る。
+# speaker: eg_salma
+見つかったら、どうするの？
+# speaker: heroine
+くしゃみを、する。何千年ぶりの
+# speaker: narrator
+サルマが両手で口を押さえて、声を立てずに笑い転げた。
+# speaker: narrator
+「シーッ」と、後ろの列から鋭い声が飛んだ。
+# speaker: narrator
+{heroine_name}は座席の陰で小さくなった。息を止めたまま、サルマの耳もとに、最後の一言だけ落とす。
+# speaker: heroine
+# reaction: heroine,shy,sweat
+……スフィンクスも、叱られる。今夜は、ここまで
+# speaker: narrator
+サルマは真顔でうなずいて、口にチャックをする手まねをした。後ろの人は、まだこちらをにらんでいた。
+// 山場の静けさを、祖父のいびきが破る。にらんでいた人まで笑って、彼女の失敗が少しだけ帳消しになる。
+# speaker: narrator
+語りは終わりに近づき、三つのピラミッドが、いっせいに光の中に浮かんだ。客席のどこかで、息をのむ音がした。
+# speaker: narrator
+その静けさのまんなかで、サルマのおじいさんが、盛大にいびきをかいた。
+# speaker: narrator
+今度は、後ろの列からも、こらえきれない笑いがもれた。にらんでいた人まで、口を押さえて下を向いている。
+# speaker: heroine
+# reaction: heroine,teasing_big,music
+……今の、わたしより、ずっとうるさかった
+# speaker: narrator
+最後の光が消えて、客席の明かりがついた。おじいさんが目を開けて、大きく伸びをする。
+# speaker: eg_salma_grandfather
+……いいショーだったな、サルマ
+# speaker: eg_salma
+おじいちゃん、寝てた。スフィンクス、わたしに答えたよ。鼻、毎晩さがしてるんだって
+# speaker: eg_salma_grandfather
+そうか。わしが小さいころは、何も言ってくれなかったがな
+# speaker: narrator
+サルマはおじいさんの手を引いて、出口のほうへ歩きだした。途中で一度だけ振り返り、スフィンクスに大きく手を振った。
+# speaker: narrator
+こちらには、振らなかった。{heroine_name}は少しだけ残念そうに、それから、満足そうに笑った。
+# speaker: narrator
+出口へ向かう人の列は、ゆっくりしか進まなかった。彼女はスカーフを首に巻き直して、こほん、と咳をした。声が少しかすれている。
+# speaker: heroine
+# emotion: teasing
+……ねえ。わたしのスフィンクス、どうだった？　正直に
+* [「本物より、こわかった」 # option: second_scarier]
+    # profile: playful
     { romance_result == "negative":
         # speaker: heroine
-        # emotion: surprised
-        えっ、今？ ショーの最中に？
+        # emotion: worried
+        こわかった……？　わたし、やさしくしたつもりだったんだけど
         # speaker: heroine
-        ……そういうことじゃなくて。もう、聞いてた？
+        あの子、こわがってなかったよね？　……なかったよね？
     - else:
+        # speaker: narrator
+        彼女はわざと背を丸めて、かすれた低い声を作った。
         # speaker: heroine
-        # emotion: smile
-        うん。……いつか、ね。いちばん最初に、聞かせてあげる
+        # reaction: heroine,teasing_big,music
+        ……砂、まだ払ってもらってません
+        # speaker: heroine
+        # emotion: teasing
+        ……ふふっ、だめ。何千年分の苦情って、自分で言って笑っちゃう
     }
-* [「話したくなったら、聞く」 # option: listen_when_ready]
-    # profile: attentive
-    { romance_result == "negative":
-        # speaker: heroine
-        うん。ありがとう。そう言われると、なんだか、急がなきゃって思っちゃうけど
-    - else:
-        # speaker: heroine
-        # emotion: shy
-        そう言ってくれると思った。……待ってて。ちゃんと、自分の言葉にするから
-    }
-* [「何を語るか、一緒に考えようか」 # option: think_together]
+* [「鼻の答え、とっさに出たの？」 # option: second_the_nose]
     # profile: honest
     { romance_result == "negative":
         # speaker: heroine
-        考えてくれるのは、うれしい。……でも、これは、わたしが決めたいの
+        # emotion: serious
+        うん、とっさに。……あの子、明日の夜も、光が鼻を探してるって思って見るのかな
+        # speaker: heroine
+        ちょっと、言いすぎたかも。くしゃみは、とくに
+    - else:
+        # speaker: heroine
+        # reaction: heroine,happy,sparkle
+        出たの！　自分でもびっくりした。頭の中に、誰かいたのかも
+        # speaker: heroine
+        # emotion: teasing
+        ……わたしだけど
+    }
+* [「あの子の質問、最後まで聞いてたのは君だけだった」 # option: second_you_listened]
+    # profile: attentive
+    { romance_result == "negative":
+        # speaker: heroine
+        # reaction: heroine,shy,sweat
+        ……そんなふうに言われると、恥ずかしい。半分は、わたしがやってみたかっただけだよ
     - else:
         # speaker: heroine
         # emotion: smile
-        決めるのは、わたし。……でも、聞いてくれる人がいると、考えやすいかも
+        ……うん。手のひらに書いてくるくらい、聞いてほしかったんだもん。見てられなかった
     }
 -
-# speaker: narrator
-最後の光が消えて、客席の明かりがついた。人の列が、出口の方へゆっくり動きだす。
 { romance_stage >= 4 and not cond("episode eg_cairo_finale"):
     # speaker: heroine
     # emotion: shy
@@ -147,7 +256,7 @@ INCLUDE modules.ink
 - else:
     # speaker: heroine
     # emotion: smile
-    スフィンクス、明日の夜も、十か国語で語らされるんだね。……お疲れさま
+    スフィンクス、明日の夜も、鼻を探してもらうんだね。……お疲れさま
 }
 # speaker: narrator
 振り返ると、スフィンクスの顔は、もう暗がりの中に戻っていた。
