@@ -26,6 +26,8 @@ export function snsImageIdOf(assetPath: string): string | undefined {
 
 /** Who writes on the SNS: the heroine, or a person of progression/story.json people (with a portrait, not hidden). */
 export const SNS_HEROINE = "heroine";
+/** The protagonist on the SNS: never a writer, only a face among those who like a post (their like). */
+export const SNS_PLAYER = "player";
 
 /**
  * One line: who says it (`heroine` or a person's ID) and the text, the names set still as `{heroine_name}`・`{player_name}`;
