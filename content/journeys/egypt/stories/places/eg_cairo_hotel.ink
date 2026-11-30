@@ -306,6 +306,8 @@ The sands of the Sanctuary, upon which I am, have reached me; turn to me in orde
 # speaker: narrator
 # letter: note
 話したいことがある。屋上で。わたしから言う。
+# speaker: narrator
+ギザのスフィンクスの前で、彼女は絵はがきを胸に当てて、「少しだけ、待ってて」と言っていた。
 -> END
 
 // エピローグ。progression/journey.json のカイロのフィナーレの epilogueStoryId がこの knot を指す。読むと旅が終わる。
@@ -326,13 +328,15 @@ The sands of the Sanctuary, upon which I am, have reached me; turn to me in orde
 旅の最後の日。荷造りは、もう終わっていた。
 { cond("item eg_cairo_cartouche held"):
     # speaker: narrator
-    部屋の鏡の端に、二人の名前を書いたパピルスのカルトゥーシュが立てかけてある。
+    部屋の鏡の端に、パピルスのカルトゥーシュが立てかけてある。
+    # speaker: narrator
+    ギザの台地の下の店で、シャイマーに二人の名前を書いてもらった一枚だ。
     # speaker: heroine
     # emotion: smile
     明日には外すけど。今夜だけは、ここが二人の部屋だって、飾っておきたかったの
 }
 # speaker: narrator
-受付へ降りると、ナビールが台の下の引き出しを、底が見えるまで空けていた。
+受付へ降りると、ナビールが台の下の忘れ物の引き出しを、底が見えるまで空けていた。
 # speaker: eg_nabil
 今日が、わたくしの最後の勤めです。お二人が、最後のお客さまになりました
 { cond("flag eg_cairo_wrote_stele"):

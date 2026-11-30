@@ -34,6 +34,8 @@ INCLUDE modules.ink
 低い声が、語りはじめた。三人の王の話を、スフィンクスが語り直していく形だった。
 # speaker: heroine
 語りの言葉、十の中から選べるんだって。……十か国語のスフィンクス
+# speaker: narrator
+昼、スフィンクスの見物の台の陰でまどろんだときの、あの低い声を思い出した。
 # speaker: heroine
 昼間の声のほうが、ちょっと好きだったかも。短かったけど
 # speaker: narrator

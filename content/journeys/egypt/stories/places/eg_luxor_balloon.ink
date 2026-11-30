@@ -113,11 +113,11 @@ INCLUDE modules.ink
 ……生まれた
 { cond("episode eg_luxor_main_valley_of_kings"):
     # speaker: heroine
-    あそこ、ハサンさんの谷だ。上から見ても、ちゃんと隠れてる
+    あそこ、王家の谷。ハサンさんの谷だ。上から見ても、ちゃんと隠れてる
 }
 { cond("episode eg_luxor_main_karnak"):
     # speaker: heroine
-    川の向こうの、門がいくつも並んでるの、カルナックだよね。アブドゥさん、もう歩いてるかな
+    川の向こうの、門がいくつも並んでるの、カルナックだよね。アブドゥさん、もうスカラベのまわりを歩いてるかな
 }
 # speaker: narrator
 上がってからも、マナールはときどき小さな声で数えていた。燃料の目盛り。風の向き。ほかの気球との間。
