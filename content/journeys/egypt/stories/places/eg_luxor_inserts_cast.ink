@@ -77,12 +77,12 @@ KARNAK, ILL. SAYS HOWDY TO KARNAK — POP. 430
 # speaker: eg_luxor_duke
 ある。だから、名前の親に、村からのあいさつを届けに来た。この幕を、本物のカルナックの人に渡して、写真を撮って送る。村の集会所に貼るんだ
 # speaker: eg_luxor_duke
-カイロにも寄ってきた。向こうの人は、カイロの言い方を間違えてたな。ケイロだ。うちの郡では、ケイロ
+カイロにも寄ってきた。隣の郡にも、カイロって町があってな。うちのほうでは、ケイロと読む。向こうの人にそう言ったら、笑って握手された
 # speaker: heroine
 # emotion: teasing
-……向こうのほうが、先なんじゃないでしょうか
+……どっちが先か、聞きました？
 # speaker: eg_luxor_duke
-先に住んだほうが正しいとは、限らない
+聞いた。向こうが先だった。……五千年くらい
 # speaker: narrator
 デュークは横断幕を肩にかけ、塔門を見上げた。
 # speaker: eg_luxor_duke
