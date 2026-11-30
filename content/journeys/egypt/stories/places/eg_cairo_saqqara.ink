@@ -247,14 +247,14 @@ INCLUDE modules.ink
     # reaction: heroine,exasperated,sweat
     え、ええと……見習いの人です
 }
+# speaker: narrator
+Tシャツの男の後ろから、九つか十くらいの女の子が顔を出した。娘らしい。帽子のつばの下で、目が光っている。
 # speaker: eg_cairo_saqqara_girl
 # term: eg_term_imhotep
 じゃあ、イムホテプって、いい人？
 # speaker: heroine
 # term: eg_term_djoser
 ジェセル王のために、すごくがんばった人。……たぶん、いい人
-# speaker: narrator
-Tシャツの男の娘らしい、九つか十くらいの女の子だった。帽子のつばの下で、目が光っている。
 # speaker: heroine
 じゃあ、次は中庭へ！　こちらでーす
 # speaker: narrator
@@ -422,7 +422,7 @@ Tシャツの男が、砂の上の画板をのぞきこんだ。それから、�
     # emotion: shy
     ……わたしの、初めてのお給料、かな
     # speaker: narrator
-    彼女は少し困った顔で、お札を財布の奥にしまった。ハーテムは、聞こえないふりをして鉛筆を削っていた。
+    彼女は少し困った顔で、お札を財布の奥にしまった。ハーテムは、鉛筆を削る手を止めなかった。
 -
 # speaker: narrator
 ハーテムがポケットから、半分に折ったパンを出した。乾いて、端が丸まっている。それが昼ごはんらしい。
@@ -454,7 +454,7 @@ Tシャツの男が、砂の上の画板をのぞきこんだ。それから、�
     おわびとしては、足りません。……昼ごはんとしては、足ります
 * [包みのことは言わずにおく # option: keep_taameya]
     # speaker: narrator
-    彼女も、それ以上は言わなかった。ハーテムは乾いたパンをかじり、また壁を見た。
+    彼女も、包みには触れなかった。ハーテムは乾いたパンをかじり、また壁を見た。
 - -> horemheb
 
 = horemheb

@@ -43,7 +43,7 @@ INCLUDE modules.ink
 # emotion: surprised
 ……あ。あの無線の声
 # speaker: enemy
-……来てくれたんですね。上司のファトヒです。わたしの案内が会社で使えるか、今日は見に来ています
+……来てくれたんですね。こちらは、上司のファトヒ。わたしの案内が会社で使えるか、今日は見に来ています
 # speaker: enemy
 何分かは、分かりません。今日は、案内書にないことを言うので
 # speaker: eg_fathi
@@ -84,15 +84,15 @@ INCLUDE modules.ink
     # speaker: heroine
     スルタン・ハサンのモスクでも、その話を聞きました。本当かどうかは、分からないって
     # speaker: enemy
-    わたしも、分かりません。案内書には、分かることしか書いてありませんけど
+    わたしも、確かめられませんでした。三分版なら、ここは飛ばす所です
     # speaker: heroine
     # emotion: smile
-    分からないって、言うんですね
+    今日は、飛ばさないんですね
     # speaker: enemy
-    言います。今日は
+    飛ばしません。今日は
 - else:
     # speaker: enemy
-    どの建物になったかまでは、分かりません。分からないことは、今日は分からないと言います
+    どの建物になったかまでは、確かめられていません。三分版なら、飛ばす所です
 }
 # speaker: eg_cairo_tour_guest
 でも結局、奴隷が鞭で打たれて造ったんだろう。映画で見たよ
@@ -145,10 +145,10 @@ INCLUDE modules.ink
 {heroine_name}は、鞄の中の絵はがきをそっと押さえた。
 # speaker: heroine
 # emotion: serious
-言った言葉と、本当の場所が、違うんだね
+ピラミッドの名前を借りたんだ。……そのほうが、遠くまで届くから
 # speaker: heroine
 # term: eg_term_howard_carter
-カーターさんもそうだった。その日の日誌の言葉と、後で本に書いた言葉が違ってた
+カーターさんの日誌も、その日は、後の本よりずっと短かったよね
 # speaker: enemy
 スフィンクスの鼻は、ナポレオンの兵が大砲で撃ち落とした。……よく、そう言われます
 -> quiz(4) ->
@@ -290,7 +290,7 @@ INCLUDE modules.ink
     来てくれて、ありがとう。……誘ったの、わたしなのにね。ちょっと緊張してる
 - else:
     # speaker: heroine
-    もう一度、ここに来たかったの。帰る前に、どうしても
+    帰る前に、どうしても、ここに戻ってきたかったの
 }
 # speaker: narrator
 柵の向こうで、スフィンクスは、初めて来た日と同じ顔をしていた。前脚の間の石板も、同じ所に立っている。
@@ -405,7 +405,7 @@ INCLUDE modules.ink
     覚えなくても、ここに書いてあるのに
     # speaker: heroine
     # emotion: shy_deep
-    ……でも、うれしい。書いた言葉を、覚えててくれる人がいるの
+    ……でも、うれしい。間違えて覚えてたら、ちゃんと直してあげる
 -
 // シタデルの坂の下でカルカデの意味を聞いていれば（単位4の交流 eg_cairo_citadel_karkade）、乾杯の色の一言。結婚の祝いはカルカデで乾杯（文化 S44）。
 { cond("seen eg_cairo_citadel_karkade"):
@@ -414,7 +414,7 @@ INCLUDE modules.ink
     帰りに、カルカデ飲もう。……あの赤い色、乾杯の色なんでしょ
 }
 # speaker: narrator
-スフィンクスは、前と同じ顔でこちらを見ていた。石板の後半は、今も割れたままだ。
+日が傾いて、スフィンクスの顔に影が落ちはじめていた。石板の後半は、今も割れたままだ。
 # speaker: narrator
 続きは、彼女の字で、絵はがきの方に書いてある。
 -> END
@@ -427,7 +427,7 @@ INCLUDE modules.ink
 # emotion: serious
 これは、まだ読まないで
 # speaker: heroine
-逃げてるんじゃないよ。決めたら、自分で言うから。書いた言葉と、言う言葉を、同じにしたいの
+逃げてるんじゃないよ。決めたら、自分で言うから
 # speaker: heroine
 # emotion: shy
 ……だから、少しだけ、待ってて
@@ -460,7 +460,7 @@ INCLUDE modules.ink
 # letter: card
 砂は、自分で払う。
 # speaker: heroine
-これが、わたしの続き。……恋の言葉じゃ、ないけど
+これが、書いたこと。……恋の言葉じゃ、ないけど
 # speaker: heroine
 # emotion: serious
 あなたといる旅が好き。でも、恋人かどうかは、今のわたしには、まだ分からない
@@ -479,10 +479,10 @@ INCLUDE modules.ink
     # emotion: teasing
     ほんと？ 二行目、ちょっと格好つけすぎたかなって思ってたの
     # speaker: heroine
-    ……でも、消さない。わたしが書いたから
+    ……でも、消さない。インク、もう乾いちゃったし
 -
 # speaker: narrator
-スフィンクスは、前と同じ顔でこちらを見ていた。石板の後半は、今も割れたままだ。
+日が傾いて、スフィンクスの顔に影が落ちはじめていた。石板の後半は、今も割れたままだ。
 # speaker: narrator
 続きは、彼女の字で、絵はがきの方にある。
 -> END

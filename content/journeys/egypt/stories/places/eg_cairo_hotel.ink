@@ -345,7 +345,9 @@ The sands of the Sanctuary, upon which I am, have reached me; turn to me in orde
 # item_show: eg_cairo_postcard_dream_stele
 {heroine_name}は絵はがきを出した。余白には、ギザで彼女が書いた字が並んでいる。
 # speaker: heroine
-返そうかと、ちょっと思ったんです。引き出しに。……でも、これはもう、わたしの字だから
+返そうかと、ちょっと思ったんです。引き出しに
+# speaker: narrator
+言いながら、はがきは彼女の手から離れなかった。
 -> take_it_home
 = write_now
 # speaker: narrator
@@ -367,7 +369,7 @@ The sands of the Sanctuary, upon which I am, have reached me; turn to me in orde
     # set: eg_cairo_wrote_at_desk
     # speaker: heroine
     # reaction: heroine,teasing,music
-    内緒。王さまみたいに、誰かに読ませるために書いたんじゃないから
+    内緒。聞かれると、書いたのを消したくなるから
 * [ナビールと並んで、台帳の最後の頁を眺める # option: watch_ledger]
     # set: eg_cairo_wrote_stele
     # set: eg_cairo_wrote_at_desk
@@ -394,7 +396,7 @@ The sands of the Sanctuary, upon which I am, have reached me; turn to me in orde
 = leave_boat
 # speaker: narrator
 # item_show: eg_luxor_boat_model
-彼女は鞄から、小さな船の模型を出した。ルクソールで、ザイナブにもらった祭りの船だ。
+{heroine_name}が、こちらの鞄から小さな船の模型を出した。ルクソールで、ザイナブがこちらにだけ渡した祭りの船だ。
 # speaker: heroine
 代わりに、これを置いていってもいいですか。次の、誰かのために
 * [「いいと思う」 # option: leave_boat_yes]
@@ -406,7 +408,7 @@ The sands of the Sanctuary, upon which I am, have reached me; turn to me in orde
     # use: eg_luxor_boat_model
     # speaker: heroine
     # emotion: serious
-    いいの。祭りを見に行けない人のための船だもん。次に見る人は、わたしじゃなくていい
+    いいの。祭りを見に行けない人のための船だもん。次に見る人は、わたしたちじゃなくていい
 -
 # speaker: narrator
 空の引き出しの真ん中に、船がひとつ置かれた。
@@ -463,7 +465,7 @@ The sands of the Sanctuary, upon which I am, have reached me; turn to me in orde
     # emotion: smile
     わたしたち、旅の連れなんです。最後まで、いい連れでした
     # speaker: heroine
-    来てくれて、ありがとう。……台地の砂、自分で払えた気がする
+    ここまで一緒に来てくれて、うれしかった。……帰る前に、シャイをもう一杯だけ付き合って
 - cond("flag eg_cairo_wrote_at_desk"):
     { romance_stage >= 3:
         # speaker: heroine
@@ -547,14 +549,14 @@ The sands of the Sanctuary, upon which I am, have reached me; turn to me in orde
 わたしの望むことは、わたしが言う。あなたの隣で、この先も旅をしたい。
 # speaker: heroine
 # emotion: serious
-好き。……これだけは、はがきじゃなくて、声で言いたかった
+好き。……読むだけだと、ずるい気がしたから
 # speaker: narrator
 屋根の下で、朝のクラクションが一つ鳴った。彼女は笑わずに、こちらを見たまま待っている。
 * [「好きだ。ずっと、言いたかった」 # option: say_it_back]
     # memory: eg_cairo_date_answer_memory
     # speaker: heroine
     # reaction: heroine,shy_deep,heart
-    知ってた。……うそ。ちょっとだけ、怖かった。聞けて、よかった
+    ……ずっと、なんだ。待たせたの、わたしだけじゃなかったんだね
 * [「その一行、もらってもいい？」 # option: ask_for_the_line]
     # memory: eg_cairo_date_answer_memory
     # speaker: heroine
@@ -586,11 +588,11 @@ The sands of the Sanctuary, upon which I am, have reached me; turn to me in orde
 この旅で隣にいてくれたのは、本当にうれしかった。それは、答えとは別に、ちゃんと本当
 * [「言ってくれて、ありがとう」 # option: thank_her]
     # speaker: heroine
-    うん。……書くより、声で言うほうが、ずっと怖かった
+    うん。……ここに来るまで、階段、三回くらい引き返したんだ
 * [「その余白、まだ空いてるね」 # option: the_space_left]
     # speaker: heroine
     # emotion: smile
-    うん。空けておく。次に何か書くのも、わたしだから
+    うん。空けておく。急いで埋めるものじゃないから
 * [「残りの旅も、いつもどおりで」 # option: as_usual]
     # speaker: heroine
     # reaction: heroine,exasperated,sweat

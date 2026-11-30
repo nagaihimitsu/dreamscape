@@ -175,7 +175,7 @@ INCLUDE modules.ink
 {
 - battle_score == 3:
     # speaker: enemy
-    三つとも。……あなたたち、この家に住んでたの？
+    全問。……この家の、前の住人だったりする？
 - battle_score == 2:
     # speaker: enemy
     二つ。わたしより、よっぽどちゃんと見てる
@@ -230,7 +230,7 @@ INCLUDE modules.ink
     # set: eg_cairo_rana_called
     # rel: trust +1
     # speaker: heroine
-    ……少し。ううん、けっこう
+    少し。……ううん、けっこう
 * [「ラナさんは、ああいう人なんだよ」 # option: soothe]
     # set: eg_cairo_rana_called
     # speaker: heroine
@@ -240,7 +240,7 @@ INCLUDE modules.ink
     # rel: spark +1
     # speaker: heroine
     # emotion: exasperated
-    ……数えてたの？　もう
+    数えてたの？　……もう
 -
 # speaker: narrator
 彼女は井戸の縁から、一歩さがった。それから、自分の言ったことを確かめるように、小さくうなずいた。

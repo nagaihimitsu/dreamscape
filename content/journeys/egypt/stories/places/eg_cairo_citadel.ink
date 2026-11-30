@@ -20,13 +20,13 @@ INCLUDE modules.ink
 # emotion: surprised
 塔、鉛筆みたい。……ねえ、来る途中に見たモスクと、形が違わない？
 # speaker: narrator
-入口で靴を脱ぎ、手に持って中へ入る。{heroine_name}は脱いだ靴を胸に抱えて、つま先立ちで敷物の上を進んだ。
+靴は入口で脱ぐ。{heroine_name}は脱いだ靴を胸に抱えて、つま先立ちで敷物の上を進んだ。
 # speaker: narrator
 # term: eg_term_alabaster
 壁も柱も、乳白色の石でできていた。アラバスターだ。
 # speaker: heroine
 # emotion: happy
-石なのに、ろうそくの色みたい。……靴、抱えてるの、わたしだけじゃなくてよかった
+石なのに、ろうそくの色みたい。……靴を抱えてる人、ほかにもいる。よかった
 # speaker: narrator
 # term: eg_term_muhammad_ali
 祈りの間の隅に、青銅の透かしの柵がある。奥に眠るのは、このモスクを建てたムハンマド・アリーだ。
@@ -42,7 +42,7 @@ INCLUDE modules.ink
 # speaker: narrator
 足場の隙間から、大きな文字盤が見えた。針は、さっきから同じ所を指したままだった。
 # speaker: heroine
-止まってる……。止まってる時計って、どうしてこんなに気になるんだろう
+止まってる……。いつから、あの時刻のままなんだろう
 -> END
 
 // ───── クイズ（本筋）。battles/catalog.json の eg_cairo_main_citadel_battle の storyId がこの knot を指す。
@@ -66,7 +66,7 @@ INCLUDE modules.ink
 # speaker: narrator
 塔の下の日陰に、灰色の上着の老人が腰かけていた。膝の上に、小さな帳面。
 # speaker: narrator
-誰かが前を通るたびに、老人は顔を上げて何か尋ね、帳面に短い線を一本引いていく。
+誰かが前を通るたびに、老人は顔を上げて何か尋ね、帳面に短い縦の線を書き足していく。
 # speaker: eg_said
 # unnamed
 お嬢さん。今、何時かね
@@ -167,7 +167,7 @@ INCLUDE modules.ink
 # speaker: narrator
 父親が、一歩下がった。母親が、子どもを引き寄せた。
 # speaker: narrator
-いちばん小さな男の子だけが、ポケットから飴を一つ出して、{heroine_name}の手のひらにのせた。
+いちばん小さな男の子だけが、ポケットから飴を一つ出して、{heroine_name}に差し出した。
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
 ……迷子だと思われた
@@ -197,7 +197,7 @@ INCLUDE modules.ink
 # speaker: enemy
 逃れた者は、ほとんどいなかった
 # speaker: narrator
-サイードはそれきり黙った。{heroine_name}も、何も言わなかった。
+サイードはそれきり黙った。{heroine_name}も、口を開かなかった。
 # speaker: narrator
 # se: pigeon_flutter
 城壁の上から、鳩が一羽、飛び立った。
@@ -209,7 +209,7 @@ INCLUDE modules.ink
 # emotion: serious
 あの人、ずっとここにいる感じがします
 # speaker: narrator
-言うが早いか、{heroine_name}は歩きだしていた。今度は、目を見すぎないように、少しだけ横を見ながら。
+言い終わる前に、{heroine_name}は歩きだしていた。今度は、目を見すぎないように、少しだけ横を見ながら。
 # speaker: heroine
 すみません。今、何時ですか
 # speaker: narrator
@@ -339,7 +339,7 @@ INCLUDE modules.ink
 # person: eg_cairo_karkade_seller
 # background: eg_bg_cairo_citadel
 # speaker: narrator
-城塞の坂を下りきった道ばたに、赤い水の入った大きなガラスの器を据えた屋台があった。
+城塞の坂を下りきった道ばたに、赤い水をなみなみと入れた、大きなガラスの壺の屋台が出ていた。
 # speaker: eg_cairo_karkade_seller
 # local_word: eg_cairo_word_karkade
 カルカデ！　冷たいのがあるよ。温かいのもある
@@ -382,7 +382,7 @@ INCLUDE modules.ink
 # emotion: smile
 乾杯の色、なんだね
 # speaker: narrator
-彼女はコップの中の赤を、日に透かして見た。それから、何か言いかけて、やめた。
+彼女はコップの中の赤を、日に透かして見た。それから口を開いて、また閉じた。
 # speaker: heroine
 # emotion: shy
 ……ううん。何でもない。おいしいね、って言おうとしただけ

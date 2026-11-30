@@ -69,7 +69,7 @@ INCLUDE modules.ink
     一人ずつ？　……気を遣ってくれた？
     # speaker: heroine
     # emotion: smile
-    ありがとう。でも、ちょっと、もったいなかったかも
+    ありがとう。でも、二部屋ぶん、高かったんじゃない？
     -> leave
 * [夜行の座席の列車 # option: night_seat]
     # money: -8080
@@ -752,12 +752,12 @@ INCLUDE modules.ink
 でも、言ったことは取り消さない
 { cond("flag eg_luxor_let_edmund_write"):
     # speaker: heroine
-    まだ書いてもいない続きを、先に誰かに渡されるのは、嫌だった
+    絵はがきの続きを、わたしより先に、誰かに渡されるのは嫌だった
     # speaker: heroine
     いい話になるかどうかは、わたしが書いてから、わたしが決めたい
 - else:
     # speaker: heroine
-    断ってくれたのは、うれしかった。本当に。……でも、あれは、わたしが言いたかった
+    断ってくれたのは、うれしかった。それは、本当
     # speaker: heroine
     わたしの話なんだから。わたしの口で、断りたかった
 }

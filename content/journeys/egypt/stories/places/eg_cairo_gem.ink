@@ -56,7 +56,7 @@ INCLUDE modules.ink
 # background: eg_bg_cairo_gem
 # speaker: narrator
 # leave: enemy
-入口の大広間は、ガラスの屋根から光が落ちて、外より明るいくらいだった。
+入口の大広間は、ガラスの屋根から光が落ちて、外と変わらないほど明るかった。
 # speaker: narrator
 # term: eg_term_ramesses_ii
 その真ん中に、石の王が立っている。ラムセス2世。見上げると、首の後ろが痛くなる高さだ。

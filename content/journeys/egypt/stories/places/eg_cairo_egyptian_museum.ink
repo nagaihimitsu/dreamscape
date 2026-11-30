@@ -111,7 +111,7 @@ INCLUDE modules.ink
 # reaction: heroine,teasing,music
 ふふ。……呪いの本の作家さんが、呪いを怖がって——
 # speaker: narrator
-言い終わる前に、エドマンドの顔から、表情が消えた。
+言い終わる前に、エドマンドの口もとがこわばった。
 # speaker: enemy
 笑うといい。わたしの本を読んで、夜中に灯りを消せなくなった読者たちも、今ごろ笑っているだろう
 # speaker: heroine
@@ -125,7 +125,7 @@ INCLUDE modules.ink
 笑われたことは、書いておく。作家は、根に持つ生き物でね
 # speaker: heroine
 # reaction: heroine,shy,sweat
-……はい
+根に持たないでください……
 # speaker: enemy
 それで、だ。確かめてほしい。扉に呪いの言葉が本当にあったなら、わたしは呪われている。なかったなら……ただの、ついていない男だ
 # speaker: heroine
@@ -217,7 +217,7 @@ INCLUDE modules.ink
 }
 { cond("episode eg_cairo_main_saqqara"):
     # speaker: heroine
-    本物の呪いの文なら、サッカラで聞きました。もっと古い、ふつうの人のお墓に。墓を守る神官に向けて書いてあるって
+    本物の呪いの文なら、サッカラで聞きました。もっと古い、役人さんたちのお墓に。墓を守る神官に向けて書いてあるって
     # speaker: enemy
     ほう。それは使え——
     # speaker: narrator
@@ -422,7 +422,9 @@ INCLUDE modules.ink
 締め切りは、呪いより怖いが……まあ、遅れるのも予定のうちだ。寝台車の乗務員が、そう言っていた
 # speaker: narrator
 # leave: enemy
-エドマンドは原稿を胸に抱えて立ち上がり、マリエットの墓に、帽子を持ち上げる仕草だけして、門の方へ歩いていった。墓の縁には、もう一枚の紙も残っていなかった。
+エドマンドは原稿を小脇に抱え直し、マリエットの墓に、帽子を持ち上げる仕草だけして、門の方へ歩いていった。
+# speaker: narrator
+墓の縁には、もう一枚の紙も残っていなかった。
 # speaker: heroine
 # emotion: smile
 題、何になるんだろう。……決まったら、読んでみたいな

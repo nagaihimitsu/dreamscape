@@ -68,10 +68,10 @@
       "landmarkId": "cairo_khan_el_khalili",
       "requiredEpisodeIds": [],
       "battleId": "eg_cairo_main_khan_el_khalili_battle",
-      "titleJa": "値切らない客は、話をしない客だ",
-      "descriptionJa": "ハーン・ハリーリの香油の店で、主人に値切れと言われる。",
-      "clearTitleJa": "名前を言わない香り",
-      "clearDescriptionJa": "手首に三つの香りを付けられて、{heroine_name}は名前を知らない一つを、自分の鼻で選んだ。マフムードは、買っても断っても、それは会話だと言った。"
+      "titleJa": "下がりすぎた値段",
+      "descriptionJa": "ハーン・ハリーリの香油の店で、初めて自分で値切ってみる。",
+      "clearTitleJa": "逆の値切り",
+      "clearDescriptionJa": "{heroine_name}が黙っているあいだに、マフムードの値段は仕入れより下がってしまった。その値で買うか、どうするか。決めたのは、彼女だった。"
     },
     {
       "id": "eg_cairo_main_coptic_cairo",

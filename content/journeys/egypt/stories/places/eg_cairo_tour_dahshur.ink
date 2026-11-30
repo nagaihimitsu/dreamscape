@@ -315,10 +315,10 @@ INCLUDE modules.ink
     # emotion: smile
     言い直さなくても、よかったのに
     # speaker: eg_tarek
-    言われたから、ではありません。カードの声じゃなくて、自分の声で言いたかった
+    言われたから、ではありません。カードを書いたのも、わたしなので
 - cond("flag eg_cairo_tarek_told_player"):
     # speaker: eg_tarek
-    教えていただいたので。……でも、言い直すのは、自分の口でしたかった
+    教えていただいたので。……でも、今度は、カードを見ないで言いたかった
     # speaker: heroine
     # emotion: smile
     今の、ちゃんと話す声でした

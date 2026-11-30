@@ -26,7 +26,7 @@ INCLUDE modules.ink
 # emotion: surprised
 どこも吊り下がってないね。ちゃんと地面に建ってるように見えるけど
 # speaker: narrator
-入口へは、細い階段がまっすぐ上っている。
+入口へは、細い階段が一本、上へ続いている。
 # speaker: narrator
 上り口で、黒い服の年配の女性が胸の前で十字を切り、一段ずつ、ゆっくり上っていった。手に、細いろうそくを一本持っている。
 # speaker: narrator
@@ -61,7 +61,7 @@ INCLUDE modules.ink
 # scene: battle
 # background: eg_bg_cairo_coptic_cairo
 # speaker: narrator
-二十九段。最後の段で、{heroine_name}は振り返って、小さく息をついた。
+二十九段。最後の段で、{heroine_name}は振り返って、肩で一つ息をした。
 # speaker: narrator
 入口の脇の、日の当たる壁ぎわに、低い腰掛けが一つ。若い女性が膝に板をのせ、身をかがめている。
 # speaker: narrator
@@ -72,7 +72,7 @@ INCLUDE modules.ink
 # speaker: narrator
 感嘆の息が、まっすぐ板にかかった。
 # speaker: narrator
-金の一枚が、ふわりと浮いた。日の光の中を、ひらひらと階段のほうへ流れていく。
+金の一枚が、ふわりと浮いた。日の光の中を、ひらひらと階段の下へ舞っていく。
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
 あっ、待って……！
@@ -303,7 +303,7 @@ INCLUDE modules.ink
     二つ、当たり。天井を見上げてたときの顔は、いい顔だった
 - else:
     # speaker: enemy
-    当たりは、少なかった。……風よけは、上手
+    外れのほうが、多かった。……風よけは、上手
 }
 # speaker: narrator
 デミアナは、金の箱から次の一枚を出した。
@@ -326,7 +326,7 @@ INCLUDE modules.ink
 最後の段で、彼女は人さし指の金を見た。拭こうとして、やめた。
 # speaker: heroine
 # emotion: serious
-……明日の朝、あの人、どのくらい早く来るんだろう
+明日の朝、あの人、どのくらい早く来るんだろう
 -> END
 
 // ───── 会話（時点：地下鉄に初めて乗るとき。設計 6章の eg_cairo_trip_metro）。
@@ -370,7 +370,7 @@ INCLUDE modules.ink
     # speaker: narrator
     彼女は笑って、それから真ん中の列のほうを見た。
     # speaker: heroine
-    じゃあ、わたしが決める。真ん中に乗ってみたい。中がどうなってるか、見てみたいの
+    決めた。真ん中に乗ってみたい。中がどうなってるか、見てみたいの
     # speaker: heroine
     # emotion: smile
     降りたら、何があったか話すね

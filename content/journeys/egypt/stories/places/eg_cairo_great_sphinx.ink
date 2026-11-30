@@ -243,7 +243,7 @@ INCLUDE modules.ink
 # emotion: serious
 ……まだ、分からない
 # speaker: enemy
-分からない、も答えだ
+おまえのは、まだ割れていない
 # speaker: narrator
 声が遠のいていく。砂の音も、それを追うように小さくなった。
 # bgm: default
