@@ -556,7 +556,7 @@ The sands of the Sanctuary, upon which I am, have reached me; turn to me in orde
     # memory: eg_cairo_date_answer_memory
     # speaker: heroine
     # reaction: heroine,shy_deep,heart
-    知ってた。……うそ。ずっと、なんだ。待たせたの、わたしだけじゃなかったんだね
+    知ってた。……うそ、知らなかった。ずっと、だったんだ。待たせたの、わたしだけじゃなかったんだね
 * [「その一行、もらってもいい？」 # option: ask_for_the_line]
     # memory: eg_cairo_date_answer_memory
     # speaker: heroine
