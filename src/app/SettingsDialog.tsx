@@ -94,7 +94,10 @@ export function SettingsDialog({ game, display, learning, readAloudAvailable, vi
         note={autoReadAloud && t("クイズの問題文を、出たときに一度読みます。答えると止まります。{note}", { note: NO_ENGLISH_VOICE_JA })}>{t("問題が出たら英語を自動で読み上げる")}</SettingCheck>}
       {readAloudAvailable && <SettingCheck checked={value.readAloud} disabled={locked} onChange={(on) => update({ readAloud: on })}
         note={readAloud && t("クイズの英文の横に出ます。{note}", { note: autoReadAloud ? "" : NO_ENGLISH_VOICE_JA })}>{t("英語を読み上げるボタンを出す")}</SettingCheck>}
-      {/* English play shows no Japanese translation (2026-11-29). */}
+      {/* English play: 「日本語訳あり」 (2026-11-30 user request), a tap on a line turns it over to its Japanese (DialogueText).
+          The quizzes' Japanese translation stays for Japanese play (2026-11-29). */}
+      {inEnglish && <SettingCheck checked={value.japaneseOnTap} disabled={locked} onChange={(on) => update({ japaneseOnTap: on })}
+        note={value.japaneseOnTap && t("台詞をタップすると、窓が裏返って日本語になります。もう一度タップすると英語に戻ります。")}>{t("日本語訳あり")}</SettingCheck>}
       {!inEnglish && <SettingCheck checked={learning.data.alwaysTranslate} disabled={!!learning.error}
         onChange={(on) => learning.update((state) => ({ ...state, alwaysTranslate: on, revealed: {} }))}>{t("常に日本語訳を表示する")}</SettingCheck>}
     </>}

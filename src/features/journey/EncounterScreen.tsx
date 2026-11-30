@@ -59,6 +59,8 @@ export type EncounterScreenView = {
   /** The line is remembered (`# remembered`, speakerPlate): 「回想」 beside the name, the window in a memory's tone. */
   remembered?: boolean;
   text: string;
+  /** In English play, the line's Japanese (「日本語訳あり」: DialogueText). */
+  japanese?: string;
   /** The line's `# pause:`, `# shake:` and `# size:`. */
   delivery?: LineDelivery;
   /** The line's `# voice:`: its recording, played as its text starts. */
@@ -224,7 +226,7 @@ export function EncounterScreen({ view, learning, englishOff = false, speed, red
             ) : (
               <>
                 <LineStage frame={staging ?? { speaker: "narrator" }} names={view.phoneNames ?? {}} compact={view.choices.length > 0}>
-                  <DialogueText key={view.revision} ref={sceneTap.line} text={view.text} delivery={view.delivery} speed={autoAdvance.fast ? 0 : lineSpeed(speed, staging)}
+                  <DialogueText key={view.revision} ref={sceneTap.line} text={view.text} japanese={view.japanese} delivery={view.delivery} speed={autoAdvance.fast ? 0 : lineSpeed(speed, staging)}
                     voiceId={view.voiceId} seId={view.seId} cues={lineCues(staging, !!nameCut)} voice={autoAdvance.voice} onReady={onReady} onAdvance={advance} />
                 </LineStage>
                 {!view.choices.length && view.ended ? (

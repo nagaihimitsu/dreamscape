@@ -32,6 +32,7 @@ const albumImageIdSchema = z.string().regex(ALBUM_IMAGE_ID);
 export const storyFrameSchema = z
   .object({
     text: z.string(),
+    japanese: z.string().min(1).optional(),
     speaker: speakerSchema,
     speakerPersonId: z.string().regex(/^[a-z][a-z0-9_]*$/u).optional(),
     background: z.string(),

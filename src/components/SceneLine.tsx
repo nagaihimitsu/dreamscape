@@ -19,7 +19,7 @@ export function SceneLine({ revision, frame, lineRef, nameCut, auto, speed, onRe
   onReady: (ready: boolean) => void;
   onAdvance: () => void;
 }) {
-  return <DialogueText key={revision} ref={lineRef} text={frame.text} delivery={frame.delivery} voiceId={frame.voiceId}
+  return <DialogueText key={revision} ref={lineRef} text={frame.text} japanese={frame.japanese} delivery={frame.delivery} voiceId={frame.voiceId}
     seId={frame.seId} cues={lineCues(frame, nameCut)} voice={auto.voice} speed={auto.fast ? 0 : lineSpeed(speed, frame)}
     onReady={onReady} onAdvance={onAdvance} />;
 }

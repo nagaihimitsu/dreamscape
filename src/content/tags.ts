@@ -49,6 +49,8 @@ export interface StoryTags {
   reactions?: Partial<Record<ReactionTarget, DialogueReaction>>;
   optionId?: string;
   translationJa?: string;
+  /** `# ja:` (2026-11-30): the Japanese of a line the English version says in English (scripts/english.ts adds it). */
+  japanese?: string;
   /** `# local_word: <id>`: the words of the country the line teaches (learned when it is shown in normal play). */
   localWordIds?: string[];
   /**
@@ -455,6 +457,9 @@ export function parseStoryTags(
     } else if (key === "translation") {
       if (result.translationJa) throw new Error("Duplicate translation tag");
       result.translationJa = value;
+    } else if (key === "ja") {
+      if (result.japanese || !value) throw new Error("Empty or duplicate ja tag");
+      result.japanese = value;
     } else if (key === "local_word") {
       if (!/^[a-z][a-z0-9_]*$/u.test(value)) throw new Error(`Invalid local_word tag: ${value} (write # local_word: <word ID>)`);
       if (context.localWordIds && !context.localWordIds.includes(value))

@@ -23,13 +23,20 @@ describe("the English version's stories", () => {
   it("puts the English in place, leaves out the translations and voices, and keeps the story's shape", () => {
     const table = new Map([["こんにちは、{heroine_name}。", "Hello, {heroine_name}."], ["「はい」", "\"Yes.\""], ["門の前", "At the gate"]]);
     const { source } = englishInkSource(story, table);
-    expect(source).toContain("Hello, {heroine_name}. # photo_caption: At the gate");
+    // A translated line keeps its Japanese as `# ja:` (「日本語訳あり」), a choice does not.
+    expect(source).toContain("Hello, {heroine_name}. # photo_caption: At the gate # ja: こんにちは、{heroine_name}。");
     expect(source).toContain("* [\"Yes.\" # option: yes]");
     expect(source).toContain("* [Not yet. # option: no]");
     expect(source).not.toContain("translation");
     expect(source).not.toContain("voice");
     // Untranslated lines stay Japanese.
     expect(source).toContain("  よし -> END");
+    expect(logicShape(compileInk(source))).toBe(logicShape(compileInk(story)));
+  });
+
+  it("puts the Japanese of a line with a divert on a tag line before it", () => {
+    const { source } = englishInkSource(story, new Map([["よし", "Good."]]));
+    expect(source).toContain("# ja: よし\n  Good. -> END");
     expect(logicShape(compileInk(source))).toBe(logicShape(compileInk(story)));
   });
 
