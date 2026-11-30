@@ -222,6 +222,36 @@
           "eg_clue_cairo_museum_no_curse_text"
         ]
       }
+    },
+    {
+      "id": "eg_luxor_special_c_hatshepsut",
+      "titleJa": "割れた女王",
+      "descriptionJa": "ハトシェプスト女王葬祭殿の中段のテラスで、親子の英語のクイズの審判を頼まれる。父親は、女王の像をばらばらにしたのは女王を憎んだ王だと言い切る。",
+      "landmarkId": "luxor_hatshepsut",
+      "enemyNameJa": "ワーエル",
+      "enemyTitleJa": "娘と旅する銀行員",
+      "enemyDescriptionJa": "アレクサンドリアの銀行員。娘と英語のクイズを出し合い、数をよく覚えている。娘の質問に、最後まで聞く前に答えてしまう。",
+      "enemyQuoteJa": "「さて、問題」",
+      "storyId": "places/eg_luxor_hatshepsut.eg_luxor_special_c_hatshepsut",
+      "quizId": "eg_luxor_special_c_hatshepsut_quiz",
+      "format": "C",
+      "backgroundId": "eg_bg_luxor_hatshepsut",
+      "portrait": "abstract",
+      "reasoning": {
+        "kind": "connection",
+        "roundIndex": 2,
+        "caseClueIds": [
+          "eg_clue_luxor_hatshepsut_break_points",
+          "eg_clue_luxor_hatshepsut_ritual",
+          "eg_clue_luxor_hatshepsut_reuse",
+          "eg_clue_luxor_hatshepsut_found_1920s",
+          "eg_clue_luxor_hatshepsut_father_amun"
+        ],
+        "correctClueIds": [
+          "eg_clue_luxor_hatshepsut_break_points",
+          "eg_clue_luxor_hatshepsut_ritual"
+        ]
+      }
     }
   ]
 }

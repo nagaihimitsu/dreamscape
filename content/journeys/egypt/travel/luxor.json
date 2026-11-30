@@ -179,6 +179,9 @@
       "latitude": 25.73761,
       "longitude": 32.6074,
       "backgroundId": "eg_bg_luxor_hatshepsut",
+      "landmarkIds": [
+        "luxor_hatshepsut"
+      ],
       "destinationIds": [
         "luxor_hatshepsut"
       ],
@@ -2658,6 +2661,15 @@
       "titleJa": "言った言葉、書いた言葉",
       "activityMinutes": 120,
       "admissionCost": 1500
+    },
+    {
+      "id": "eg_luxor_special_c_hatshepsut",
+      "cityId": "luxor",
+      "placeId": "luxor_hatshepsut",
+      "category": "main",
+      "titleJa": "割れた女王",
+      "activityMinutes": 90,
+      "admissionCost": 880
     },
     {
       "id": "eg_luxor_finale",
