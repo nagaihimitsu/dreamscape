@@ -126,6 +126,7 @@ INCLUDE modules.ink
 # when: not seen eg_cairo_depart_first
 # on_done: item eg_cairo_ticket_stub
 # background: eg_bg_cairo_station
+# bgm: eg_unanswered_questions
 # speaker: narrator
 夜の上エジプト駅。真新しいホームに、南へ向かう長い列車が入ってくる。
 # speaker: narrator

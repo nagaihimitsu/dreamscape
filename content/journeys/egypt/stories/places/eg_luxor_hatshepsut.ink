@@ -50,6 +50,7 @@ INCLUDE modules.ink
 # when: episodes luxor >= 1
 # person: eg_nour
 # background: eg_bg_luxor_hatshepsut
+# bgm: eg_expeditionary
 # speaker: narrator
 中段のテラスに着くと、柱の陰に、女の子がしゃがみこんでいた。
 # speaker: narrator
