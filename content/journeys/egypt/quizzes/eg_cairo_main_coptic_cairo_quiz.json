@@ -201,7 +201,7 @@
         },
         {
           "id": "B",
-          "textEn": "The night sky over the desert, with a star for each saint."
+          "textEn": "The night sky over the desert, dark and endless."
         },
         {
           "id": "C",
@@ -231,21 +231,21 @@
           "meaning": "洪水"
         },
         {
-          "word": "saint",
-          "meaning": "聖人"
-        },
-        {
           "word": "tent",
           "meaning": "テント"
         },
         {
           "word": "travelers",
           "meaning": "旅人たち"
+        },
+        {
+          "word": "endless",
+          "meaning": "果てしない"
         }
       ],
       "hintJa": "天井の板は、ゆるい弧を描いて、両側へ下りていく。その形を、上下さかさまにして思い浮かべて。",
       "correctExplanationJa": "観光考古省の案内によれば、吊り下げ教会の木の天井は、ノアの方舟に似せて造られました。人々を乗せて洪水を渡った舟の腹の中で、人々が祈っていることになります。",
-      "incorrectExplanationJa": "天井は星空でも、テントの内側でもありません。観光考古省の案内では、吊り下げ教会の木の天井は、ノアの方舟に似せて造られた、とされています。",
+      "incorrectExplanationJa": "天井は夜空でも、テントの内側でもありません。観光考古省の案内では、吊り下げ教会の木の天井は、ノアの方舟に似せて造られた、とされています。",
       "sources": [
         {
           "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
@@ -267,7 +267,7 @@
             },
             {
               "id": "B",
-              "textEn": "The night sky, with a star for each saint."
+              "textEn": "The dark sky over the desert at night."
             },
             {
               "id": "C",
@@ -292,17 +292,13 @@
               "meaning": "洪水"
             },
             {
-              "word": "saint",
-              "meaning": "聖人"
-            },
-            {
               "word": "tent",
               "meaning": "テント"
             }
           ]
         },
         "B2": {
-          "questionEn": "'Look up,' she murmurs. 'This wooden ceiling was designed to resemble something.' What was it designed to resemble?",
+          "questionEn": "'Look up,' she murmurs. 'This wooden ceiling was built to imitate something.' What was it built to imitate?",
           "options": [
             {
               "id": "A",
@@ -310,7 +306,7 @@
             },
             {
               "id": "B",
-              "textEn": "The desert night sky, with a star for every saint."
+              "textEn": "The immense night sky above the desert."
             },
             {
               "id": "C",
@@ -327,8 +323,8 @@
               "meaning": "天井"
             },
             {
-              "word": "resemble",
-              "meaning": "〜に似る"
+              "word": "imitate",
+              "meaning": "まねる、似せる"
             },
             {
               "word": "Noah's ark",
@@ -343,12 +339,12 @@
               "meaning": "洪水"
             },
             {
-              "word": "saint",
-              "meaning": "聖人"
-            },
-            {
               "word": "interior",
               "meaning": "内側"
+            },
+            {
+              "word": "immense",
+              "meaning": "果てしなく広い"
             }
           ]
         }

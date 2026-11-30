@@ -6,7 +6,7 @@
   "questions": [
     {
       "id": "eg_cairo_saqqara_real_imhotep",
-      "questionEn": "A tourist in a mummy T-shirt asks you, 'Where is Imhotep buried? The bad guy from the movie!' Who was the real Imhotep?",
+      "questionEn": "A visitor in a mummy T-shirt asks you, 'Where is Imhotep buried? The bad guy from the movie!' Who was the real Imhotep?",
       "options": [
         {
           "id": "A",
@@ -24,8 +24,8 @@
       "correctOptionId": "A",
       "vocabularyJa": [
         {
-          "word": "tourist",
-          "meaning": "観光客"
+          "word": "visitor",
+          "meaning": "訪問者、観光客"
         },
         {
           "word": "mummy",
@@ -143,7 +143,7 @@
           ]
         },
         "B2": {
-          "questionEn": "A tourist in a mummy T-shirt wants to know where the film villain Imhotep is buried. Who, in fact, was the historical Imhotep?",
+          "questionEn": "A visitor in a mummy T-shirt is keen to find out where the film villain Imhotep is buried. Who, in fact, was the historical Imhotep?",
           "options": [
             {
               "id": "A",
@@ -162,6 +162,10 @@
             {
               "word": "mummy",
               "meaning": "ミイラ"
+            },
+            {
+              "word": "keen to",
+              "meaning": "しきりに〜したがって"
             },
             {
               "word": "villain",

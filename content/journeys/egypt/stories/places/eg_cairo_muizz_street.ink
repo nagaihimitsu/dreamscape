@@ -142,7 +142,7 @@ INCLUDE modules.ink
 }
 { cond("episode eg_luxor_finale"):
     # speaker: heroine
-    ユースフさんも、来年、こうやって何かを担ぐのかな。……向こうは、船だけど
+    ユースフさん、来年の祭りの日、もう決めたかな。……馬車か、おばあさんの手か
 }
 # speaker: narrator
 門の下の暗がりに、小さな仕立て屋があった。裸電球の下で、老人がミシンを踏んでいる。

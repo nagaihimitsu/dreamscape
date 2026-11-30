@@ -471,7 +471,7 @@
     },
     "eg_cairo_saqqara_real_imhotep": {
       "source": {
-        "questionEn": "A tourist in a mummy T-shirt asks you, 'Where is Imhotep buried? The bad guy from the movie!' Who was the real Imhotep?",
+        "questionEn": "A visitor in a mummy T-shirt asks you, 'Where is Imhotep buried? The bad guy from the movie!' Who was the real Imhotep?",
         "options": [
           {
             "id": "A",
@@ -488,7 +488,7 @@
         ],
         "correctOptionId": "A"
       },
-      "questionJa": "ミイラのTシャツを着た観光客が、あなたに聞きます。「イムホテプはどこに葬られてるんだい？　映画の悪役の！」本物のイムホテプは、どんな人だったのでしょう？",
+      "questionJa": "ミイラのTシャツを着た客が、あなたに聞きます。「イムホテプはどこに葬られてるんだい？　映画の悪役の！」本物のイムホテプは、どんな人だったのでしょう？",
       "optionsJa": {
         "A": "ジェセル王の大臣で、多くの学者がこのピラミッドを設計したと考える人。",
         "B": "最初の医学の本を書き、のちに王にされた医者。",
@@ -523,7 +523,7 @@
     },
     "eg_cairo_saqqara_real_imhotep@B2": {
       "source": {
-        "questionEn": "A tourist in a mummy T-shirt wants to know where the film villain Imhotep is buried. Who, in fact, was the historical Imhotep?",
+        "questionEn": "A visitor in a mummy T-shirt is keen to find out where the film villain Imhotep is buried. Who, in fact, was the historical Imhotep?",
         "options": [
           {
             "id": "A",
@@ -540,7 +540,7 @@
         ],
         "correctOptionId": "A"
       },
-      "questionJa": "ミイラのTシャツの観光客が、映画の悪役イムホテプがどこに葬られているのか知りたがっています。では実際、歴史上のイムホテプはどんな人だったのでしょう？",
+      "questionJa": "ミイラのTシャツの客が、映画の悪役イムホテプがどこに葬られているのか、しきりに知りたがっています。では実際、歴史上のイムホテプはどんな人だったのでしょう？",
       "optionsJa": {
         "A": "ジェセル王の宰相で、この階段ピラミッドを設計したと広く考えられている人。",
         "B": "最初の医学書を著し、のちに王位に就いた医者。",
@@ -1493,7 +1493,7 @@
           },
           {
             "id": "B",
-            "textEn": "The night sky over the desert, with a star for each saint."
+            "textEn": "The night sky over the desert, dark and endless."
           },
           {
             "id": "C",
@@ -1505,7 +1505,7 @@
       "questionJa": "「上を見て」と彼女が静かに言います。「この木の天井は、あるものに似せて造られたの」。何に似せて造られたのでしょう？",
       "optionsJa": {
         "A": "ノアの方舟。洪水の物語に出てくる大きな舟。",
-        "B": "砂漠の夜空。聖人一人に一つずつ星がある。",
+        "B": "砂漠の夜空。暗く、果てしない。",
         "C": "テントの内側。砂漠の旅人が使ったような。"
       }
     },
@@ -1519,7 +1519,7 @@
           },
           {
             "id": "B",
-            "textEn": "The night sky, with a star for each saint."
+            "textEn": "The dark sky over the desert at night."
           },
           {
             "id": "C",
@@ -1531,13 +1531,13 @@
       "questionJa": "「上を見て」と彼女が言います。「上の木は、何かに似ているの」。天井は何に似ているでしょう？",
       "optionsJa": {
         "A": "ノアの方舟。洪水の話の大きな舟。",
-        "B": "夜空。聖人一人に一つずつ星がある。",
+        "B": "夜の砂漠の、暗い空。",
         "C": "砂漠の大きなテントの中。"
       }
     },
     "eg_cairo_coptic_ark_ceiling@B2": {
       "source": {
-        "questionEn": "'Look up,' she murmurs. 'This wooden ceiling was designed to resemble something.' What was it designed to resemble?",
+        "questionEn": "'Look up,' she murmurs. 'This wooden ceiling was built to imitate something.' What was it built to imitate?",
         "options": [
           {
             "id": "A",
@@ -1545,7 +1545,7 @@
           },
           {
             "id": "B",
-            "textEn": "The desert night sky, with a star for every saint."
+            "textEn": "The immense night sky above the desert."
           },
           {
             "id": "C",
@@ -1554,10 +1554,10 @@
         ],
         "correctOptionId": "A"
       },
-      "questionJa": "「上を見て」と彼女がささやきます。「この木の天井は、あるものに似せて設計されたの」。何に似せて設計されたのでしょう？",
+      "questionJa": "「上を見て」と彼女がささやきます。「この木の天井は、あるものをまねて造られたの」。何をまねて造られたのでしょう？",
       "optionsJa": {
         "A": "ノアの方舟。大洪水の物語の船。",
-        "B": "砂漠の夜空。聖人ごとに一つずつ星がある。",
+        "B": "砂漠の上に広がる、果てしない夜空。",
         "C": "砂漠の旅人が使ったテントの内側。"
       }
     },
