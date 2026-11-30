@@ -323,6 +323,8 @@ INCLUDE modules.ink
 # speaker: enemy
 記念に。昔の切符です。もう、どの改札も通れませんが
 # speaker: narrator
+切符を受け取って、二人は列車に乗りこんだ。
+# speaker: narrator
 # se: whistle
 笛が鳴り、列車が動きだした。
 # speaker: narrator
@@ -365,6 +367,8 @@ INCLUDE modules.ink
     # speaker: eg_mustafa
     # unnamed
     ルクソール行き、まもなく発車いたします。……失礼。もう、放送する係ではないのに
+    # speaker: narrator
+    二人は列車に乗りこんだ。
     # speaker: narrator
     # se: whistle
     笛が鳴り、列車が動きだした。

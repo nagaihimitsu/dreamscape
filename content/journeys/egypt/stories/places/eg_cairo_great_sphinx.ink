@@ -416,7 +416,9 @@ INCLUDE modules.ink
 # speaker: eg_shaimaa
 輪は、自分で描くといい。守ってほしい名前を、囲むの
 # speaker: narrator
-彼女は{player_name}の名前のまわりに、先に輪を描いた。迷いのない、ひと筆だった。
+{heroine_name}がシャイマーから筆を借りて、{player_name}の名前のまわりに、先に輪を描いた。
+# speaker: narrator
+迷いのない、ひと筆だった。
 # speaker: heroine
 # emotion: teasing
 次はそっちの番。わたしの名前、はみ出さないようにね
