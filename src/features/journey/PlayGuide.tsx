@@ -9,7 +9,7 @@ import type { GameState } from "../../domain/game";
 import { t } from "../../i18n";
 import { reducedMotionNow } from "./NightRest";
 import {
-  GUIDE_CARD_SELECTOR, GUIDE_LIST_SELECTOR, PLAY_GUIDE_PAGES, playGuideCardLines, playGuideTools, type PlayGuideCards,
+  GUIDE_CARD_SELECTOR, GUIDE_CLOCK_SELECTORS, GUIDE_LIST_SELECTOR, PLAY_GUIDE_PAGES, playGuideCardLines, playGuideTools, type PlayGuideCards,
 } from "./play-guide";
 import "./play-guide.css";
 
@@ -27,19 +27,38 @@ function holeOf(element: Element | null): Hole | null {
   return { x: box.left - RING_ROOM, y: box.top - RING_ROOM, width: box.width + 2 * RING_ROOM, height: box.height + 2 * RING_ROOM, radius: radius + RING_ROOM };
 }
 
-/** Where the guide's page rings now: the chosen card, or the header's tools that are on screen; and how the cards lie. */
-function measure(page: (typeof PLAY_GUIDE_PAGES)[number], selectors: readonly string[]): { holes: Hole[]; cards: PlayGuideCards } {
+/** What the guide's page rings now, and how the cards lie. */
+type Shape = {
+  /** The rings: the chosen card, the place and time and the budget; or the header's tools that are on screen. */
+  holes: Hole[];
+  /** The chosen card's ring (the finger moves over it), on the first page. */
+  card: Hole | null;
+  /** The tools' selectors on screen now (a tool named only while shown is left out when not). */
+  shown: ReadonlySet<string>;
+  cards: PlayGuideCards;
+  width: number; height: number;
+};
+const NO_SHAPE: Shape = { holes: [], card: null, shown: new Set(), cards: "row", width: 0, height: 0 };
+
+function measure(page: (typeof PLAY_GUIDE_PAGES)[number], toolSelectors: readonly string[]): Shape {
   const cards: PlayGuideCards = document.querySelector(GUIDE_LIST_SELECTOR) ? "list" : "row";
-  const found = page === "cards" ? [holeOf(document.querySelector(GUIDE_CARD_SELECTOR))] : selectors.map((selector) => holeOf(document.querySelector(selector)));
-  return { holes: found.filter((hole): hole is Hole => !!hole), cards };
+  const ring = (selector: string) => holeOf(document.querySelector(selector));
+  const card = page === "cards" ? ring(GUIDE_CARD_SELECTOR) : null;
+  const tools = toolSelectors.map((selector) => [selector, ring(selector)] as const).filter(([, hole]) => hole);
+  const found = page === "cards" ? [card, ...GUIDE_CLOCK_SELECTORS.map(ring)] : tools.map(([, hole]) => hole);
+  return {
+    holes: found.filter((hole): hole is Hole => !!hole), card, shown: new Set(tools.map(([selector]) => selector)), cards,
+    width: window.innerWidth, height: window.innerHeight,
+  };
 }
 
 /**
  * 操作の案内 over the first free time of a journey started with it (2026-11-30 user decision: for whoever wants it, over in
  * a tap or two; it shows how, it does not make the player do it). Two pages over the real screen, dimmed but for what each
  * page names, ringed:
- * - 行き先を選ぶ: the chosen card, a finger over it swiping sideways and then flicking up (a row; a list is pressed);
- * - 旅の道具: 「ノート」, 「旅の記録」 (its SNS) and 「所持品」 in the header, each with its line.
+ * - 行き先を選ぶ: the chosen card, a finger over it swiping sideways and then flicking up (a row; a list is pressed), and
+ *   the header's place and time and its 旅行予算, which going changes;
+ * - 旅の道具: every tool of the header (play-guide.ts playGuideTools), each with its line.
  * A tap anywhere (or Enter, Space, →) turns to the second page, and on it closes; 「× 閉じる」 or Esc closes at once. Outside
  * the app shell (as 前回までのあらすじ), which is inert meanwhile, so free time's gestures and keys never see it. Shown
  * once; nothing of it is saved.
@@ -57,8 +76,7 @@ export function PlayGuide({ game, noteLabel, reduceMotion, onClose }: {
   const [reduced] = useState(() => reducedMotionNow(reduceMotion));
   const tools = playGuideTools(game, noteLabel);
   const selectors = tools.map((tool) => tool.selector).join("\n");
-  const [shape, setShape] = useState<{ holes: Hole[]; cards: PlayGuideCards; width: number; height: number }>(
-    { holes: [], cards: "row", width: 0, height: 0 });
+  const [shape, setShape] = useState<Shape>(NO_SHAPE);
   const section = useRef<HTMLElement>(null);
   const maskId = useId();
   const onCloseRef = useRef(onClose);
@@ -66,7 +84,7 @@ export function PlayGuide({ game, noteLabel, reduceMotion, onClose }: {
 
   // The rings follow the screen: as the page turns, as the window changes, and once the cards dealt in have settled.
   useLayoutEffect(() => {
-    const update = () => setShape({ ...measure(page, selectors.split("\n")), width: window.innerWidth, height: window.innerHeight });
+    const update = () => setShape(measure(page, selectors.split("\n")));
     update();
     const later = window.setTimeout(update, MOTION.slow);
     window.addEventListener("resize", update);
@@ -116,7 +134,7 @@ export function PlayGuide({ game, noteLabel, reduceMotion, onClose }: {
     if (event.target instanceof Element && event.target.closest("button")) return;
     next();
   };
-  const card = page === "cards" ? shape.holes[0] : undefined;
+  const card = shape.card;
   const finger: CSSProperties | undefined = card && shape.cards === "row" ? {
     left: card.x + card.width / 2, top: card.y + card.height / 2,
     ["--play-guide-swipe" as string]: `${Math.round(-card.width * 0.6)}px`,
@@ -138,26 +156,27 @@ export function PlayGuide({ game, noteLabel, reduceMotion, onClose }: {
     {finger && <span key={page} className="play-guide-finger" style={finger} aria-hidden="true" />}
     <div className="play-guide-card">
       <div className="play-guide-head">
-        <p className="play-guide-step">{t("{page} / {count}", { page: pageIndex + 1, count: PLAY_GUIDE_PAGES.length })}</p>
+        <h2 id={titleId}>{page === "cards" ? t("行き先を選ぶ") : t("旅の道具")}</h2>
         <CloseButton onClose={close} label={t("操作の案内を閉じる")} className="play-guide-close" testId="play-guide-close" />
       </div>
       {page === "cards" ? <>
-        <h2 id={titleId}>{t("行き先を選ぶ")}</h2>
         <ul className="play-guide-lines">
           {playGuideCardLines(shape.cards).map((line) => <li key={line}>{line}</li>)}
         </ul>
       </> : <>
-        <h2 id={titleId}>{t("旅の道具")}</h2>
         <ul className="play-guide-tools">
-          {tools.map((tool) => <li key={tool.id}>
+          {tools.filter((tool) => !tool.whenShown || shape.shown.has(tool.selector)).map((tool) => <li key={tool.id}>
             <Icon name={tool.icon} />
             <span><strong>{tool.nameJa}</strong>{tool.lineJa}</span>
           </li>)}
         </ul>
       </>}
-      {!last && <button type="button" className="primary arrow-only play-guide-next" data-testid="play-guide-next" aria-label={t("次へ")} onClick={next}>
-        <span aria-hidden="true">→</span>
-      </button>}
+      <div className="play-guide-foot">
+        <p className="play-guide-step">{t("{page} / {count}", { page: pageIndex + 1, count: PLAY_GUIDE_PAGES.length })}</p>
+        {!last && <button type="button" className="primary arrow-only play-guide-next" data-testid="play-guide-next" aria-label={t("次へ")} onClick={next}>
+          <span aria-hidden="true">→</span>
+        </button>}
+      </div>
     </div>
   </section>, document.body);
 }
