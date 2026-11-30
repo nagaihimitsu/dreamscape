@@ -399,7 +399,7 @@ INCLUDE modules.ink
     # photo: gt_album_j120 # photo_caption: 一と、四分の一 # photo_with: gt_pooja gt_kamla gt_aman
     今度は、さっきより大きな声が出た。プージャーが目を丸くする。
     # speaker: narrator
-    一と四分の一倍。ジャイプールの王さまは人より上、と言っているような称号だ。
+    一と四分の一倍。ジャイプールの人間はデリーの人より上、と言いたげに、プージャーは花婿側を見た。
 - else:
     # speaker: gt_pooja
     # local_word: gt_jaipur_word_sawai
