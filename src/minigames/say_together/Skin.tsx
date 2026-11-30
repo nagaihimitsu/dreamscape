@@ -123,6 +123,10 @@ function FarTomb() {
   );
 }
 
+/** The script with the tag's own four words (`words a/b/c/d`; the form is the definition's SAY_WORDS_FORM), else as it is. */
+export const scriptWithWords = (script: SayScript, words: string | undefined): SayScript =>
+  (words ? { ...script, words: words.split("/") } : script);
+
 /** A held word with its long syllable `held` ー longer (ディヤーーン、). */
 const heldWord = (word: string, held: number) => word.replace("ー", "ー".repeat(1 + held));
 
@@ -130,7 +134,7 @@ const heldWord = (word: string, held: number) => word.replace("ー", "ー".repea
 function HerWords({ script, count, held }: { script: SayScript; count: number; held: number }) {
   const { words } = script;
   return <>{words.slice(0, count).map((word, index) => (
-    <span key={word} className="mg-say-together-word" data-last={index === words.length - 1 || undefined} data-held={(index === script.held && held > 0) || undefined}>
+    <span key={index} className="mg-say-together-word" data-last={index === words.length - 1 || undefined} data-held={(index === script.held && held > 0) || undefined}>
       {index === script.held ? heldWord(word, held) : word}
     </span>
   ))}</>;
@@ -139,7 +143,7 @@ function HerWords({ script, count, held }: { script: SayScript; count: number; h
 /** The player's words said so far (a word skipped is not there): dark on her beat, plain off it. */
 function YourWords({ script, words }: { script: SayScript; words: readonly SayWord[] }) {
   return <>{words.map((state, index) => state && (
-    <span key={script.words[index]} className="mg-say-together-word" data-state={state} data-last={index === words.length - 1 || undefined}>{script.words[index]}</span>
+    <span key={index} className="mg-say-together-word" data-state={state} data-last={index === words.length - 1 || undefined}>{script.words[index]}</span>
   ))}</>;
 }
 
@@ -154,7 +158,8 @@ export function sayTogetherSkinFor(game: SayGame, script: SayScript = STORY): Rh
     lit: 0, her: 0, yours: game.wordsAt.map(() => null), nod: false, glow: false, peak: false, look: false, lifted: false, held: 0, breath: false,
   };
 
-  function SayTogetherField({ cast, names, still, art, sound, vibrate, frames }: RhythmTapFieldProps<SayTogetherParams, SayTogetherOutcome>) {
+  function SayTogetherField({ params, cast, names, still, art, sound, vibrate, frames }: RhythmTapFieldProps<SayTogetherParams, SayTogetherOutcome>) {
+    const said = scriptWithWords(script, params?.words);
     const [view, setView] = useState<SayView>(START);
     const herBubble = useRef<HTMLSpanElement>(null);
     const yourBubble = useRef<HTMLSpanElement>(null);
@@ -236,7 +241,7 @@ export function sayTogetherSkinFor(game: SayGame, script: SayScript = STORY): Rh
         }
       });
     }, [frames]);
-    const herText = view.her > 0 ? <><HerWords script={script} count={view.her} held={view.held} />{view.breath && <span className="mg-say-together-breath" data-testid="say-breath">{BREATH}</span>}</>
+    const herText = view.her > 0 ? <><HerWords script={said} count={view.her} held={view.held} />{view.breath && <span className="mg-say-together-breath" data-testid="say-breath">{BREATH}</span>}</>
       : view.lit > 0 ? script.count[Math.min(view.lit, script.count.length) - 1] : "……";
     const anyYours = view.yours.some((word) => word !== null);
     return (
@@ -260,7 +265,7 @@ export function sayTogetherSkinFor(game: SayGame, script: SayScript = STORY): Rh
           <span ref={yourBubble} className="mg-say-together-bubble mg-say-together-bubble-yours" data-together={view.glow || undefined}
             data-peak={view.peak || undefined} data-lifted={view.lifted || undefined} data-testid="say-yours">
             <small>{names.player}</small>
-            <span className="mg-say-together-text"><YourWords script={script} words={view.yours} /></span>
+            <span className="mg-say-together-text"><YourWords script={said} words={view.yours} /></span>
           </span>
         )}
       </div>

@@ -179,7 +179,7 @@ INCLUDE modules.ink
 # emotion: teasing
 わたしが「せーの」って言うね。みんなと一緒に。……一人だけ黙ってたら、目立つからね
 # speaker: narrator
-# minigame: say_together auto together
+# minigame: say_together auto together words 私たちは、/飢えて/いるー/ぞー！ art.lawn eg_img_luxor_valley_of_kings
 彼女は子どもたちの方を向いて、大きく息を吸った。
 * [声を合わせた：「の」の次の拍で、子どもたちと声がそろった # option: together]
     # speaker: narrator
