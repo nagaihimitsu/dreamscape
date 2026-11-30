@@ -168,9 +168,11 @@ INCLUDE modules.ink
     # speaker: narrator
     ソーヌーはそう叫んで、城壁に向かって演説の真似を始めた。
     # speaker: narrator
+    振り回した手が、通路わきの土産物屋の棚に当たった。
+    # speaker: narrator
     # se: shop_bells
     # photo: gt_album_d011 # photo_caption: ソーヌーの演説、鈴が一斉に鳴る # photo_with: gt_sonu
-    手振りが大きすぎて、土産物屋の棚の鈴が一斉に鳴った。
+    吊るしてあった鈴が、一斉に鳴った。
 - else:
     # speaker: gt_sonu
     # cutin: name
@@ -179,9 +181,11 @@ INCLUDE modules.ink
     # speaker: narrator
     ソーヌーはそう言って、城壁の上で国旗を掲げる首相の真似を始めた。
     # speaker: narrator
+    振り回した手が、通路わきの土産物屋の棚に当たった。
+    # speaker: narrator
     # se: shop_bells
     # photo: gt_album_d011 # photo_caption: ソーヌーの演説、鈴が一斉に鳴る # photo_with: gt_sonu
-    手振りが大きすぎて、土産物屋の棚の鈴が一斉に鳴った。
+    吊るしてあった鈴が、一斉に鳴った。
 }
 # speaker: enemy
 # reaction: enemy,anger
