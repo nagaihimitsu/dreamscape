@@ -196,6 +196,11 @@
       "nameJa": "南行きの夜行列車",
       "captionJa": "カイロ・ギザ ／ ルクソールへ向かう夜行列車",
       "fallback": "neutral"
+    },
+    "eg_bg_luxor_deir_el_medina": {
+      "nameJa": "デイル・エル＝メディーナ",
+      "captionJa": "ルクソール ／ デイル・エル＝メディーナ（職人の村）",
+      "fallback": "neutral"
     }
   },
   "memories": {

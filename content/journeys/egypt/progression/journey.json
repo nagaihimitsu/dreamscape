@@ -155,10 +155,17 @@
       "kind": "city_finale",
       "cityId": "luxor",
       "landmarkId": null,
-      "requiredEpisodeIds": [
-        "eg_luxor_main_karnak",
-        "eg_luxor_main_valley_of_kings"
-      ],
+      "requiredEpisodeIds": [],
+      "when": {
+        "all": [
+          {
+            "episodeCompleted": "eg_luxor_main_karnak"
+          },
+          {
+            "episodeCompleted": "eg_luxor_main_valley_of_kings"
+          }
+        ]
+      },
       "epilogueStoryId": "places/eg_luxor_hotel.eg_luxor_epilogue",
       "battleId": "eg_luxor_finale_battle",
       "titleJa": "神さまに姿を貸した王",
@@ -188,6 +195,13 @@
       "titleJa": "割れた女王",
       "descriptionJa": "ハトシェプスト女王葬祭殿で、父と娘が英語のクイズを出し合っている。娘は、壊された女王の像の話で泣きそうになっている。",
       "actionLabelJa": "ハトシェプスト女王葬祭殿へ行く"
+    },
+    {
+      "battleId": "eg_luxor_special_b_deir_el_medina",
+      "requiredEpisodeIds": [],
+      "titleJa": "私たちは飢えている",
+      "descriptionJa": "王の墓を造った職人の村の跡で、小学校の先生が子どもたちに劇の稽古をつけている。最後は、みんなで王に頭を下げる場面だ。",
+      "actionLabelJa": "デイル・エル＝メディーナへ行く"
     }
   ]
 }

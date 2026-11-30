@@ -136,7 +136,8 @@
       "luxor_temple": "amb_crowd_outdoor",
       "luxor_hatshepsut": "eg_amb_desert_wind",
       "luxor_memnon": "amb_wind",
-      "luxor_balloon": "amb_wind"
+      "luxor_balloon": "amb_wind",
+      "luxor_deir_el_medina": "eg_amb_desert_wind"
     }
   }
 }

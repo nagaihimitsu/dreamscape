@@ -605,6 +605,23 @@
         "eg_clue_luxor_hatshepsut_found_1920s",
         "eg_clue_luxor_hatshepsut_father_amun"
       ]
+    },
+    {
+      "id": "luxor_deir_el_medina",
+      "cityId": "luxor",
+      "nameJa": "デイル・エル＝メディーナ",
+      "nameEn": "Deir el-Medina",
+      "descriptionJa": "西岸の丘のあいだに残る、王家の谷の墓を造った職人たちの村の跡。村の跡で、小学校の先生が子どもたちに劇の稽古をつけている。",
+      "imageAssetId": "eg_img_luxor_valley_of_kings",
+      "guideStoryId": "places/eg_luxor_deir_el_medina.eg_luxor_deir_el_medina_guide",
+      "battleId": "eg_luxor_special_b_deir_el_medina",
+      "observation": false,
+      "clueIds": [
+        "eg_clue_luxor_deir_strike_papyrus",
+        "eg_clue_luxor_deir_absence_list",
+        "eg_clue_luxor_deir_village",
+        "eg_clue_luxor_deir_scribe"
+      ]
     }
   ],
   "clues": [
@@ -1862,6 +1879,104 @@
           "checkedAt": "2026-11-29",
           "claimType": "documented_fact",
           "claimJa": "プントへの遠征の向かい側で、女王は、父トトメス1世に跡継ぎに選ばれたうえに本当の父はアメン自身だと述べて、自分が正しい王だと語る。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_luxor_deir_strike_papyrus",
+      "landmarkId": "luxor_deir_el_medina",
+      "kind": "document",
+      "titleJa": "墓の書記の記録（トリノのパピルス）",
+      "descriptionJa": "ラムセス3世の29年、職人たちの配給が止まった。墓の書記が書いた記録には、作業班が見張りの所を「私たちは飢えている！」と叫んで通り、トトメス3世の葬祭殿の裏に座り込んだ、とある。今はイタリアのトリノのエジプト博物館にある。",
+      "factId": "eg_fact_luxor_deir_strike_papyrus",
+      "relatedQuestionIds": [
+        "eg_luxor_deir_el_medina_we_are_hungry"
+      ],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Museo Egizio（トリノ・エジプト博物館）",
+          "title": "Highlights: Turin Strike Papyrus",
+          "url": "https://collezionepapiri.museoegizio.it/en-GB/section/Papyrus-Collection/History-and-content/Highlights-Turin-Strike-Papyrus/",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "ストライキ・パピルス（Cat. 1880）は、ラムセス3世の治世のデイル・エル＝メディーナ近くのストライキを伝える神官文字の行政文書で、墓の書記アムンナクトが書いた。配給が止まり、「29年」の日付で、作業班は見張りの所を「we are hungry!」と叫んで通り、トトメス3世の葬祭殿の裏に座り込んだ。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_luxor_deir_absence_list",
+      "landmarkId": "luxor_deir_el_medina",
+      "kind": "document",
+      "titleJa": "休んだ理由の名簿",
+      "descriptionJa": "ラムセス2世の時代の石灰岩のかけら（大英博物館 EA 5634）に、40人の職人の名と、休んだ日の理由が書いてある。目の病。サソリにひどく刺された。妻や娘の月のもの。",
+      "factId": "eg_fact_luxor_deir_absence_list",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Universität Hamburg, Centre for the Study of Manuscript Cultures",
+          "title": "Manuscript of the Month: Stung by a scorpion",
+          "url": "https://www.csmc.uni-hamburg.de/publications/aom/mom/54-en.html",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "大英博物館 EA 5634 は、両面に神官文字が書かれた石灰岩のオストラコンで、職人の休みの記録付きの名簿（第19王朝、ラムセス2世の治世39〜40年、前1250年ごろ）。40人の名があり、2人が目の病、1人がサソリにひどく刺された。10人の記録に、妻か娘の月のものが理由として出る。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_luxor_deir_village",
+      "landmarkId": "luxor_deir_el_medina",
+      "kind": "document",
+      "titleJa": "職人の村",
+      "descriptionJa": "王家の谷の王の墓を掘り、飾った職人たちは、この谷間の村に家族と住んだ。いちばん多いときで家は68軒ほど。細い道が一本、村を貫いていた。",
+      "factId": "eg_fact_luxor_deir_village",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Deir el-Medina",
+          "url": "https://en.wikipedia.org/wiki/Deir_el-Medina",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "王家の谷の墓の職人の村。いちばん多いときで家は68軒ほど、5,600平方メートルに広がり、細い道が村を貫いていた（原文「around 68 houses spread over an area of 5,600 m2 with a narrow road running the length of the village」）。"
+        },
+        {
+          "publisher": "Universität Hamburg, Centre for the Study of Manuscript Cultures",
+          "title": "Manuscript of the Month: Stung by a scorpion",
+          "url": "https://www.csmc.uni-hamburg.de/publications/aom/mom/54-en.html",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "デイル・エル＝メディーナには、新王国の時代、王家の谷の王の墓を造り、飾るために雇われた職人が住んだ。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_luxor_deir_scribe",
+      "landmarkId": "luxor_deir_el_medina",
+      "kind": "document",
+      "titleJa": "墓の書記",
+      "descriptionJa": "職人の仕事場には「墓の書記」がいて、毎日のことを書き留めた。誰が休んだかも、その日のうちに小さなかけらに書いたらしい。ラムセス3世の時代の書記の一人が、アメンナクトという人だった。",
+      "factId": "eg_fact_luxor_deir_scribe",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Museo Egizio（トリノ・エジプト博物館）",
+          "title": "Highlights: Turin Strike Papyrus",
+          "url": "https://collezionepapiri.museoegizio.it/en-GB/section/Papyrus-Collection/History-and-content/Highlights-Turin-Strike-Papyrus/",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "ラムセス3世の時代の行政文書を書いたのは、墓の書記アムンナクト。"
+        },
+        {
+          "publisher": "Universität Hamburg, Centre for the Study of Manuscript Cultures",
+          "title": "Manuscript of the Month: Stung by a scorpion",
+          "url": "https://www.csmc.uni-hamburg.de/publications/aom/mom/54-en.html",
+          "checkedAt": "2026-11-30",
+          "claimType": "interpretation",
+          "claimJa": "仕事場の書記が、職人の休みを毎日、小さなかけらに書き留めていたらしい（原文「A scribe at the worksite most likely jotted down the worker’s absence on smaller fragments on a daily basis」）。"
         }
       ]
     }

@@ -194,7 +194,8 @@
       "luxor_temple": "eg_desert_city",
       "luxor_hatshepsut": "eg_temple_of_the_mystics",
       "luxor_memnon": "eg_egyptian_meditation",
-      "luxor_balloon": "eg_desert_city"
+      "luxor_balloon": "eg_desert_city",
+      "luxor_deir_el_medina": "eg_old_road"
     }
   }
 }
