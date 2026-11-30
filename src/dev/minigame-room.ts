@@ -5,7 +5,7 @@ import { openMiniGame } from "../domain/minigame";
 import { applyPlayerAction, listPlayerActions, playerActionChange } from "../domain/player-action";
 import { debugQueryString, settingsQuery } from "./debug-query";
 import { createDebugState, debugCityState, debugTargets, defaultDebugSettings, type DebugScene, type DebugSettings } from "./debug-state";
-import { isHotelInsert, rollTickets, startHotelInsertScene, withRelationship } from "./scenario-builders";
+import { isHotelInsert, isShopScene, rollTickets, startHotelInsertScene, startShopScene, withRelationship } from "./scenario-builders";
 import { usableMoney } from "../domain/reservations";
 import { miniGameOptionId, miniGameOutcomeIds, miniGameTagText } from "../minigames/tag";
 import { miniGameUseKey, miniGameUseListSchema, miniGameUseTag, type MiniGameUse } from "../minigames/uses";
@@ -33,6 +33,7 @@ export function miniGameUseLaunch(use: MiniGameUse): DebugSettings | string {
   const entry = scenes.find((scene) => scene.id === use.sceneId);
   const scene = DEBUG_SCENE[use.kind];
   if (!entry || !scene) return `${use.sceneId}（${use.kind}）はDebugの場面の確認から開けません`;
+  if (isShopScene(entry.id)) return `${use.sceneId}：店の場面です。自由時間の「店に入る」で流れます`;
   if (isHotelInsert(entry.id))
     return `${use.sceneId}：宿の時点（「休む」）の場面です。場面の確認の「宿の場面（休む）」で、初めて出るときの形を開けます（2回目からの分かれ道は、遊んで進めます）`;
   const main = entry.main;
@@ -40,7 +41,9 @@ export function miniGameUseLaunch(use: MiniGameUse): DebugSettings | string {
     : "epilogue" in main ? episodes.find((episode) => episode.cityId === main.epilogue && episode.kind === "city_finale")?.id ?? "" : "";
   const offered = debugTargets(entry.cityId)[scene].find((item) => item.id === target);
   if (!offered || offered.unavailable) return `${use.sceneId}：Debugでは ${scene} ${target} を開けません${offered?.unavailable ? `（${offered.unavailable}）` : ""}`;
-  return { ...defaultDebugSettings(entry.cityId), scene, id: target };
+  // A road encounter (a landmark visit's moment) is met on the way there, so it opens from the city's start: in a cleared
+  // city every landmark's visit is done and Debug cannot depart to it (2026-11-30, the papyrus stall's ring).
+  return { ...defaultDebugSettings(entry.cityId), scene, id: target, ...(scene === "encounter" ? { progress: "initial" as const } : {}) };
 }
 
 /**
@@ -107,10 +110,11 @@ function firstReaching(starts: readonly GameState[], tagText: string): number {
  * (`# at: hotel …`, which 場面の確認 does not list), through 「休む」 after its city is cleared (startHotelInsertScene, with
  * 場面の確認's defaults for the relationship); or why it cannot (a message).
  */
-export type MiniGameUseOpening = { kind: "debug"; settings: DebugSettings } | { kind: "hotel"; settings: DebugSettings; sceneId: string };
+export type MiniGameUseOpening = { kind: "debug"; settings: DebugSettings } | { kind: "hotel" | "shop"; settings: DebugSettings; sceneId: string };
 
 export function miniGameUseOpening(use: MiniGameUse): MiniGameUseOpening | string {
   const entry = scenes.find((scene) => scene.id === use.sceneId);
+  if (entry && isShopScene(entry.id)) return { kind: "shop", settings: { ...defaultDebugSettings(entry.cityId), scene: "encounter", id: entry.id }, sceneId: entry.id };
   if (entry && isHotelInsert(entry.id)) return { kind: "hotel", settings: { ...defaultDebugSettings(entry.cityId), scene: "encounter", id: entry.id }, sceneId: entry.id };
   const launch = miniGameUseLaunch(use);
   return typeof launch === "string" ? launch : { kind: "debug", settings: launch };
@@ -186,6 +190,7 @@ export function miniGameUseStates(opening: MiniGameUseOpening, roll: DebugSettin
   const settings = { ...opening.settings, roll };
   if (opening.kind === "debug") return [createDebugState(settings), ...dateBranches(settings).map((branch) => branch.state)];
   const base = withRelationship(debugCityState(settings.cityId ?? "", "completed"), settings);
+  if (opening.kind === "shop") return [startShopScene(base, opening.sceneId, rollTickets[roll])];
   return hotelInsertBranches(opening.sceneId).flatMap((conds, index) => {
     try {
       return [startHotelInsertScene(base, opening.sceneId, rollTickets[roll], conds)];

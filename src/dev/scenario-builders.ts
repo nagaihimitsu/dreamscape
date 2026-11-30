@@ -25,7 +25,7 @@ import {
   advanceEncounter, answerEncounterQuiz, chooseEncounter, continueTourismEncounters, encounterCanFinish, encounterEntryRule, encounterVisitSlot, finishEncounter,
   getEncounterOptionAvailability, leaveBattleToFreeTime, nextObservationScene, proceedFromTourism, startTourismEncounter, visitedLandmarkOfEvent,
 } from "../domain/encounter";
-import { advanceOccasion, closeRomanceEnding, openEpilogue, openOccasion } from "../domain/occasion";
+import { advanceOccasion, closeRomanceEnding, enterShop, openEpilogue, openOccasion } from "../domain/occasion";
 import { sceneById, sceneOption } from "../domain/scene-effects";
 import { isSceneOpen } from "../domain/game-state-schema";
 import { hasObservation, landmarkParts } from "../content/tourism-schemas";
@@ -777,6 +777,32 @@ function playOccasionStep(state: GameState, ticket: number): GameState {
   if (state.activeBattle) return playBattleToResult(state);
   if (state.occasion?.romanceEnding) return act(state, (current) => closeRomanceEnding(current, current.revision, () => ticket), "「交際開始」");
   throw new Error("この時点を進められませんでした。");
+}
+
+/** A scene of the city's shop (`# at: shop …`, gone into from free time; 2026-11-30: a shop scene's mini-game opens through it). */
+export function isShopScene(sceneId: string): boolean {
+  return !!sceneById(sceneId)?.at.some((at) => "shop" in at);
+}
+
+/**
+ * A shop scene as a player meets it: the state meets the scene's own condition (as startHotelInsertScene does), free time's
+ * 「店に入る」 opens the shop's moment, and the scenes before it are played with their first choices until it starts. Stops with
+ * a message when its condition cannot be met or it does not start.
+ */
+export function startShopScene(state: GameState, sceneId: string, ticket: number): GameState {
+  const scene = sceneById(sceneId);
+  if (!scene || !isShopScene(sceneId)) throw new Error(`${sceneId} は店の場面（# at: shop）ではありません。`);
+  if (scene.cityId !== state.currentCityId)
+    throw new Error(`${sceneId} は${getCities().find((city) => city.id === scene.cityId)?.nameJa ?? scene.cityId}の場面です。`);
+  let current = scene.when ? withCondition(state, scene.when) : state;
+  const unmet = scene.when ? unmetConditionLabels(current, scene.when) : [];
+  if (unmet.length) throw new Error(`店の場面 ${sceneId} の条件をDebugでは満たせません：${unmet.join("、")}`);
+  current = enterShop(validateGameState(current), current.revision, () => ticket);
+  for (let step = 0; current.activeEncounter?.encounterId !== sceneId; step++) {
+    if (!isSceneOpen(current) || step > MAX_STEPS) throw new Error(`店の場面 ${sceneId} は店に入った時点で始まりませんでした（条件が合わないか、先の場面が終わらせました）。`);
+    current = playOccasionStep(current, ticket);
+  }
+  return validateGameState(current);
 }
 
 /** A scene of the hotel's moment (`# at: hotel …`: an insert before or after the night, not a landmark visit's scene). */
