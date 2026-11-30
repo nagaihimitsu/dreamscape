@@ -175,7 +175,7 @@ INCLUDE modules.ink
 # voice: gt_agra_hotel_vinod_vinod_011
 分かりました。帳面の中だけ
 # speaker: narrator
-ヴィノードは、ダッシュボードから通行料の受け取りを一枚取り、裏に数字を並べた。名前の字よりは、ずっと読めた。
+ヴィノードは、ダッシュボードから通行料の受け取りを一枚取り、裏に、三通りの値段を数字で並べた。名前の字よりは、ずっと読めた。
 # speaker: heroine
 # reaction: heroine,teasing,music
 # voice: gt_agra_hotel_vinod_008

@@ -134,7 +134,7 @@ INCLUDE modules.ink
 彼女はポケットの口を丁寧に整えた。
 - relationship_tone == "romantic_tension" || relationship_tone == "warm":
 # speaker: narrator
-彼女は主人公のポケットまでのぞくふりをした。
+彼女はこちらのポケットまでのぞくふりをした。
 }
 
 * [「僕のヒントは朝寝坊」 # option: first_playful]

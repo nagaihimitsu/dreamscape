@@ -24,6 +24,8 @@ INCLUDE modules.ink
 === milano_brera_c01 ===
 # scene: battle
 # background: milano_brera_date
+# speaker: narrator
+《接吻》の前に、赤と青の布を肩にかけた二人がいた。中庭で歩幅を測っていた男女だ。
 # speaker: enemy
 舞台が暗いの。青い布は沈む。別れの場面は真っ赤一色。客席の後ろまで見える
 # speaker: narrator
@@ -187,7 +189,7 @@ INCLUDE modules.ink
 絵を見る人が動くまで、彼女は隣を一歩あけた。
 - relationship_tone == "romantic_tension" || relationship_tone == "warm":
 # speaker: narrator
-彼女は主人公の肩のすぐ横から、画面の端を指した。
+彼女はこちらの肩のすぐ横から、画面の端を指した。
 }
 
 * [「行かないで、と言ってみて」 # option: first_bold]

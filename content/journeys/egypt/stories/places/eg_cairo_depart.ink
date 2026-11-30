@@ -48,6 +48,7 @@ INCLUDE modules.ink
 * [寝台、新しく直した車両。二人で一部屋 # option: elite_twin]
     # money: -13460
     # set: eg_cairo_train_class_elite
+    # set: eg_cairo_met_samir
     # speaker: heroine
     # reaction: heroine,surprised,sparkle
     新しい車両！　……いいの？　なんだか、もう、わくわくしてきた
@@ -55,6 +56,7 @@ INCLUDE modules.ink
 * [寝台の車両。二人で一部屋 # option: standard_twin]
     # money: -11845
     # set: eg_cairo_train_class_standard
+    # set: eg_cairo_met_samir
     # speaker: heroine
     # emotion: smile
     二人で一部屋。……うん。寝台車って、一度乗ってみたかったんだ
@@ -62,6 +64,7 @@ INCLUDE modules.ink
 * [寝台の車両。一人ずつ一部屋 # option: standard_single]
     # money: -16150
     # set: eg_cairo_train_class_single
+    # set: eg_cairo_met_samir
     # speaker: heroine
     # reaction: heroine,surprised,question
     一人ずつ？　……気を遣ってくれた？
@@ -357,13 +360,27 @@ INCLUDE modules.ink
 # speaker: narrator
 # se: door_knock
 個室の扉を、二度たたく音。
-# speaker: eg_samir
-またのご乗車を。ノックは二回、覚えておいでですか
-# speaker: heroine
-# reaction: heroine,teasing,music
-三回は、急ぎの用。……遅れるのも、予定のうち
-# speaker: eg_samir
-……お客さまに言われると、少し恥ずかしいものですね
+{ cond("flag eg_cairo_met_samir"):
+    # speaker: eg_samir
+    またのご乗車を。ノックは二回、覚えておいでですか
+    # speaker: heroine
+    # reaction: heroine,teasing,music
+    三回は、急ぎの用。……遅れるのも、予定のうち
+    # speaker: eg_samir
+    ……お客さまに言われると、少し恥ずかしいものですね
+- else:
+    # speaker: eg_samir
+    # cutin: name
+    乗務員のサミールです。ノックは二回。三回のときは、急ぎの用です
+    # speaker: heroine
+    # emotion: smile
+    二回なら、ふつうの用。……覚えました
+    # speaker: eg_samir
+    着くのが少し遅れても、ご心配なく。遅れるのも予定のうちです
+    # speaker: heroine
+    # reaction: heroine,exasperated,sweat
+    今の、安心していいところですか
+}
 -> END
 = single_night
 # background: eg_bg_cairo_station

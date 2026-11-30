@@ -198,7 +198,7 @@ INCLUDE modules.ink
 彼女は声がどこまで届くか、靴先で距離を測った。
 - relationship_tone == "romantic_tension" || relationship_tone == "warm":
 # speaker: narrator
-彼女は主人公の前だけに、小さくお辞儀し直した。
+彼女はこちらの前だけに、小さくお辞儀し直した。
 }
 
 * [「客席で黙って待つ」 # option: first_attentive]
