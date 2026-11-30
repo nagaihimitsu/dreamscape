@@ -10,7 +10,7 @@ import { defaultJourneyId, getJourney } from "../content/journeys";
 import { clockText, debugSceneLabels, type DebugQuery, type DebugScene, type DebugSettings } from "./debug-query";
 import {
   atPlace, cityStart, completedCity, finishEpisode, isHotelInsert, openBattleScene, openEpilogueScene, openTourismScene, rollTickets,
-  startDateScene, startEncounterScene, startHotelInsertScene, startOccasionScene, tourScene, withRelationship,
+  startDateScene, startDebugEncounterScene, startHotelInsertScene, startOccasionScene, tourScene, withRelationship,
 } from "./scenario-builders";
 import {
   checkDebugClues, checkDebugEpisodes, checkDebugFlags, checkDebugMet, withDebugClock, withDebugClues, withDebugEpisodes, withDebugFlags, withDebugMet,
@@ -243,7 +243,7 @@ export function createDebugState(settings: DebugSettings): GameState {
     case "free": return openFreeTime(state, settings.id, settings);
     case "tourism": return openTourismScene(state, settings.id);
     case "battle": return openBattleScene(state, settings.id);
-    case "encounter": return startEncounterScene(state, settings.id, ticket);
+    case "encounter": return startDebugEncounterScene(state, settings.id, ticket);
     case "date": return settings.before ? dateBeforeEpisode(settings, settings.before, cityId) : startDateScene(state, settings.id, ticket);
     case "occasion": return startOccasionScene(state, settings.id, settings.from, settings.prep ?? [], ticket);
     case "hotel": return startHotelInsertScene(state, settings.id, ticket);

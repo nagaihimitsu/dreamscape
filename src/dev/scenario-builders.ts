@@ -664,6 +664,22 @@ function departToLandmark(initial: GameState, landmarkId: string, ticket: number
  *   after the scene the observation goes on.
  * The encounters that run before it in the same moment are played with their first choices. Free time never starts one.
  */
+/**
+ * Debug's 「場面の確認」 of an encounter: startEncounterScene, except that a landmark already visited (Debug's cleared city)
+ * cannot be departed to again, so its visit is opened as 「場面から始める」 opens it (the visit without its map event, played
+ * through to the scene; 2026-11-30, the scenes after a main part). Tests that meet an encounter by its moment keep
+ * startEncounterScene, which refuses it.
+ */
+export function startDebugEncounterScene(state: GameState, encounterId: string, ticket: number): GameState {
+  try {
+    return startEncounterScene(state, encounterId, ticket);
+  } catch (error) {
+    const landmarkId = encounters.encounters.find((item) => item.id === encounterId && item.cityId === state.currentCityId)?.landmarkId;
+    if (!landmarkId || encounterVisitSlot(encounterId) === "observe" || !state.visitedLandmarkIds.includes(landmarkId)) throw error;
+    return startOccasionScene(state, landmarkId, encounterId, [], ticket);
+  }
+}
+
 export function startEncounterScene(state: GameState, encounterId: string, ticket: number): GameState {
   const encounter = encounters.encounters.find((item) => item.id === encounterId && item.cityId === state.currentCityId);
   const slot = encounterVisitSlot(encounterId);
@@ -674,16 +690,7 @@ export function startEncounterScene(state: GameState, encounterId: string, ticke
   };
   if (encounter && !encounter.landmarkId) throw new Error(`この場面は観光地の訪問の場面ではありません（${encounterId}）。時点を開く操作で流してください。`);
   if (encounter?.landmarkId && slot !== "observe") {
-    // A landmark already visited (Debug's cleared city) cannot be departed to again: its visit is opened as 「場面から始める」
-    // opens it (the visit without its map event, played through to the scene).
-    let departed: GameState;
-    try {
-      departed = departToLandmark(state, encounter.landmarkId, ticket);
-    } catch (error) {
-      if (!state.visitedLandmarkIds.includes(encounter.landmarkId)) throw error;
-      return startOccasionScene(state, encounter.landmarkId, encounterId, [], ticket);
-    }
-    let next = untilEncounter(departed, encounterId, ticket);
+    let next = untilEncounter(departToLandmark(state, encounter.landmarkId, ticket), encounterId, ticket);
     if (slot === "after" && next.activeEncounter?.encounterId !== encounterId) {
       if (next.activeEncounter) throw new Error(unmetRule(next));
       const arrived = next;
