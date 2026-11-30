@@ -57,6 +57,8 @@ INCLUDE modules.ink
 # scene: battle
 # when: city luxor
 # background: eg_bg_cairo_egyptian_museum
+# speaker: narrator
+近づくと、男は紙の束の一枚を手に取り、ひとりごとのように読み上げた。
 # speaker: enemy
 # cutin: name
 さて。ここからが、呪いの話だ

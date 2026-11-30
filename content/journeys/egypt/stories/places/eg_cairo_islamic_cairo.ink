@@ -256,7 +256,7 @@ INCLUDE modules.ink
 # speaker: narrator
 アマルは、それ以上言わなかった。電話の向こうも、何も言わなかった。
 # speaker: narrator
-{heroine_name}も、膝の上で手を重ねたまま、黙っていた。
+{heroine_name}も、両手を重ねたまま、黙っていた。
 # speaker: eg_amal_grandmother
 ……今日は、よく話したね
 # speaker: narrator
