@@ -221,6 +221,34 @@
           "eg_clue_cairo_museum_no_curse_text"
         ]
       }
+    },
+    {
+      "id": "eg_cairo_special_b_ramses_station",
+      "titleJa": "駅を見捨てた王",
+      "descriptionJa": "南へ発つ夜、上エジプト駅のホームで、元駅員のムスタファが列車を見送っている。ラムセス駅の前に立っていた王は、駅を見捨てた、と言う。",
+      "landmarkId": "cairo_ramses_station",
+      "enemyNameJa": "ムスタファ",
+      "enemyTitleJa": "もう放送しない駅員",
+      "enemyDescriptionJa": "ラムセス駅に四十二年勤めた元駅員。定年の後も、南行きの夜行を見送りにホームへ来る。放送の口調が抜けない。",
+      "enemyQuoteJa": "「ルクソール行き、まもなく……失礼」",
+      "storyId": "places/eg_cairo_depart.eg_cairo_special_b_ramses_station",
+      "quizId": "eg_cairo_special_b_ramses_station_quiz",
+      "format": "B",
+      "backgroundId": "eg_bg_cairo_station",
+      "portrait": "abstract",
+      "reasoning": {
+        "kind": "contradiction",
+        "roundIndex": 1,
+        "caseClueIds": [
+          "eg_clue_cairo_ramses_moved_to_protect",
+          "eg_clue_cairo_ramses_found_memphis",
+          "eg_clue_cairo_night_trains_bashtil",
+          "eg_clue_cairo_cairo_station_film"
+        ],
+        "correctClueIds": [
+          "eg_clue_cairo_ramses_moved_to_protect"
+        ]
+      }
     }
   ]
 }

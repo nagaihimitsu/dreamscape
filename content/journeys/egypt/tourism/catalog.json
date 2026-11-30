@@ -533,6 +533,22 @@
       ]
     },
     {
+      "id": "cairo_ramses_station",
+      "cityId": "cairo",
+      "nameJa": "ラムセス駅とラムセス広場",
+      "nameEn": "Ramses Station and Ramses Square",
+      "descriptionJa": "カイロの中央駅と、駅前の広場。広場には1955年から2006年まで、ラムセス2世の巨像が立っていた。",
+      "imageAssetId": "eg_img_cairo_gem",
+      "battleId": "eg_cairo_special_b_ramses_station",
+      "observation": false,
+      "clueIds": [
+        "eg_clue_cairo_ramses_moved_to_protect",
+        "eg_clue_cairo_ramses_found_memphis",
+        "eg_clue_cairo_night_trains_bashtil",
+        "eg_clue_cairo_cairo_station_film"
+      ]
+    },
+    {
       "id": "cairo_dahshur",
       "cityId": "cairo",
       "nameJa": "ダハシュールの屈折ピラミッド",
@@ -1456,6 +1472,90 @@
           "checkedAt": "2026-11-29",
           "claimType": "documented_fact",
           "claimJa": "1902年に移転が終わり、マリエットの墓は「in accordance with his wish to be buried among the artifacts he had spent much of his life collecting」博物館の庭へ移された。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_ramses_moved_to_protect",
+      "landmarkId": "cairo_ramses_station",
+      "kind": "document",
+      "titleJa": "2006年の決定",
+      "descriptionJa": "2006年、エジプト政府は駅前の像を移すことに決めた。ラムセス広場は像に向かない場所で、像は車の排気で汚れた空気と、車や地下鉄の絶え間ない揺れにさらされていた。像はまずギザの仮の置き場へ運ばれ、2018年に大エジプト博物館の入口の大広間へ移った。",
+      "factId": "eg_fact_cairo_ramses_moved_to_protect",
+      "relatedQuestionIds": [
+        "eg_cairo_ramses_station_what_harmed"
+      ],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Statue of Ramesses II",
+          "url": "https://en.wikipedia.org/wiki/Statue_of_Ramesses_II",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "2006年、ラムセス広場は像に向かない場所だとして、政府は像を移すことに決めた。像は汚染と、車と地下鉄の絶え間ない揺れにさらされていた。まずギザの仮の置き場へ移し、2018年に大エジプト博物館の入口の大広間へ移した。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_ramses_found_memphis",
+      "landmarkId": "cairo_ramses_station",
+      "kind": "document",
+      "titleJa": "メンフィスで見つかった王",
+      "descriptionJa": "像は1820年、古都メンフィスの近くのミト・ラヒーナで、6つに割れて見つかった。それから何十年も、そこに横たわっていた。",
+      "factId": "eg_fact_cairo_ramses_found_memphis",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Statue of Ramesses II",
+          "url": "https://en.wikipedia.org/wiki/Statue_of_Ramesses_II",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "1820年、像は古代のメンフィスに近いミト・ラヒーナで、6つに割れた姿で見つかり、何十年もそこに横たわっていた。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_night_trains_bashtil",
+      "landmarkId": "cairo_ramses_station",
+      "kind": "document",
+      "titleJa": "寝台列車の乗り場",
+      "descriptionJa": "南行きの寝台列車は、もうラムセス駅からは出ない。たいていの人は、新しい上エジプト駅（バシュティール）か、ギザ駅から乗る。寝台列車の切符の窓口は、今もラムセス駅にある。",
+      "factId": "eg_fact_cairo_night_trains_bashtil",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "The Man in Seat 61",
+          "title": "Cairo to Luxor & Aswan by sleeper train",
+          "url": "https://www.seat61.com/cairo-to-luxor-and-aswan-by-sleeper-train.htm",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "Abela の寝台列車は、たいてい新しい上エジプト駅（バシュティール）か、ギザ駅から乗る。カイロ・ラムセス駅からはもう出ない（「the sleeper trains no longer leave from there」）。寝台の切符は、ラムセス駅の Abela Trains の予約窓口でも買える。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_cairo_station_film",
+      "landmarkId": "cairo_ramses_station",
+      "kind": "document",
+      "titleJa": "映画『カイロ駅』",
+      "descriptionJa": "1958年、ユーセフ・シャヒーン監督のエジプト映画。カイロの駅で新聞を売る青年の話で、アラビア語の題は『バーブ・アル＝ハディード（鉄の門）』。",
+      "factId": "eg_fact_cairo_cairo_station_film",
+      "relatedQuestionIds": [
+        "eg_cairo_ramses_station_iron_gate"
+      ],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Cairo Station",
+          "url": "https://en.wikipedia.org/wiki/Cairo_Station",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "『カイロ駅』（The Iron Gate、アラビア語 باب الحديد Bāb al-Ḥadīd）は、ユーセフ・シャヒーン監督の1958年のエジプト映画。カイロの駅で新聞を売る青年キナーウィの話。"
         }
       ]
     },
