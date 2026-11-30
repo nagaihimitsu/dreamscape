@@ -4,216 +4,216 @@
     {
       "who": "narrator",
       "ja": "旧食堂に入った瞬間、絵の横幅を目で追うだけで首が動いた。{heroine_name}はスマホを出しかけて、鞄の底にしまう。",
-      "en": ""
+      "en": "The moment you walked into the old refectory, just following the width of the painting made your head turn. {heroine_name} started to take out her phone, then put it back at the bottom of her bag."
     },
     {
       "who": "heroine",
       "ja": "今日はあとで録ります。ここで、わたしが何を言いそうになったか",
-      "en": ""
+      "en": "I'll record it later today. What I almost said in here."
     },
     {
       "who": "narrator",
       "ja": "隣の男が手のひらを少し開いた。連れの女性が男の手から、自分の手首へと目を移す。",
-      "en": ""
+      "en": "The man next to you opened his hand a little. The woman with him moved her eyes from his hand to her own wrist."
     },
     {
       "who": "player",
       "ja": "知ってる合図？",
-      "en": ""
+      "en": "A sign you know?"
     },
     {
       "who": "heroine",
       "ja": "いいえ。でも、あの人に何か必要なら……",
-      "en": ""
+      "en": "No. But if he needs something..."
     },
     {
       "who": "narrator",
       "ja": "声をかける前に、女性が首を振った。",
-      "en": ""
+      "en": "Before she could speak to him, the woman shook her head."
     },
     {
       "who": "heroine",
       "ja": "お水、いりますか？",
-      "en": ""
+      "en": "Would you like some water?"
     },
     {
       "who": "narrator",
       "ja": "男は片手を上げた。彼女がもう一歩寄ると、連れの女性が二人の間に入った。",
-      "en": ""
+      "en": "The man raised one hand. When she stepped a little closer, the woman with him stepped between them."
     },
     {
       "who": "enemy",
       "ja": "兄には声を休める約束があるの。夕方、小さな舞台が一本。聞き返されると、この人は絶対しゃべっちゃう",
-      "en": ""
+      "en": "My brother promised to rest his voice. He has a small show this evening. If you ask him something, he'll talk for sure."
     },
     {
       "who": "narrator",
       "ja": "兄は唇を結んだままうなずいた。",
-      "en": ""
+      "en": "Her brother nodded, his lips pressed together."
     },
     {
       "who": "heroine",
       "ja": "あの手、助けてっていう意味かと……",
-      "en": ""
+      "en": "I thought that hand meant “help me”..."
     },
     {
       "who": "enemy",
       "ja": "それ、私に「あと五分」の手。子どもの頃、風呂から出ないときも同じ手だった",
-      "en": ""
+      "en": "That's his “five more minutes” hand, for me. When we were kids, he made the same hand when he wouldn't get out of the bath."
     },
     {
       "who": "heroine",
       "ja": "描いた光が、こちらの壁まで届いたみたい",
-      "en": ""
+      "en": "It's like the painted light reaches all the way to this wall."
     },
     {
       "who": "heroine",
       "ja": "ランプを探してた。こっちの部屋の窓と、絵の光を合わせたんですね",
-      "en": ""
+      "en": "I was looking for a lamp. So the light in the painting matches the windows in this room."
     },
     {
       "who": "narrator",
       "ja": "妹は腕時計を外し、兄の手にのせた。兄は時刻を見ず、時計を持ったまま絵を見た。",
-      "en": ""
+      "en": "His sister took off her watch and put it in his hand. He didn't look at the time. He held the watch and looked at the painting."
     },
     {
       "who": "heroine",
       "ja": "あれじゃ、何時に出たらいいか分からないよね",
-      "en": ""
+      "en": "Like that, he won't know what time to leave."
     },
     {
       "who": "player",
       "ja": "見てほしいのは、そっちじゃないのかも",
-      "en": ""
+      "en": "Maybe that's not what she wants him to look at."
     },
     {
       "who": "narrator",
       "ja": "彼女は助け舟を出しかけて、絵の中の人の手を見た。",
-      "en": ""
+      "en": "She almost stepped in to help, then looked at the hands of the people in the painting."
     },
     {
       "who": "heroine",
       "ja": "顔が向く先と腕が指す先、両方いるんだ",
-      "en": ""
+      "en": "So you need both: where the face turns, and where the arms point."
     },
     {
       "who": "heroine",
       "ja": "手だけ見たから読み違えた。マタイは隣の人にも、あの言葉に気づいてほしかったんだ",
-      "en": ""
+      "en": "I only looked at the hands, so I got it wrong. Matthew wanted the people next to him to notice those words too."
     },
     {
       "who": "heroine",
       "ja": "同じ手でも、誰に向けたかで違うんですね",
-      "en": ""
+      "en": "Even the same hand means something different, depending on who it's for."
     },
     {
       "who": "enemy",
       "ja": "うちの五分はたいてい七分。それは絵を見ても分かんないよ",
-      "en": ""
+      "en": "Our five minutes are usually seven. You can't tell that from the painting."
     },
     {
       "who": "narrator",
       "ja": "兄の肩が一度だけ上がった。声を出さずに笑って、時計を妹に返した。",
-      "en": ""
+      "en": "Her brother's shoulders went up once. He laughed without a sound and gave the watch back to his sister."
     },
     {
       "who": "heroine",
       "ja": "描きながら変えられる時間を選んだんですね",
-      "en": ""
+      "en": "So he chose a way that gave him time to change things while he painted."
     },
     {
       "who": "heroine",
       "ja": "乾いた壁を選んだのは、急がずに手を入れられるから。絵を前に立ち止まるのは、見る人だけじゃなかったんだ",
-      "en": ""
+      "en": "He chose a dry wall so he could take his time and make changes. The viewers weren't the only ones who stopped in front of the painting."
     },
     {
       "who": "narrator",
       "ja": "外へ出ると、彼女は録音を始めた。三秒で止めた。",
-      "en": ""
+      "en": "Outside, she started recording. She stopped after three seconds."
     },
     {
       "who": "heroine",
       "ja": "さっき、あの人の静かな時間を、わたしがいい話にして持って帰ろうとした。なんて言えばいいかな",
-      "en": ""
+      "en": "Back there, I tried to turn his quiet time into a nice story to take home. What should I say?"
     },
     {
       "who": "player",
       "ja": "三秒のままでも、いいんじゃない",
-      "en": ""
+      "en": "Maybe three seconds is fine as it is."
     },
     {
       "who": "narrator",
       "ja": "兄妹は向こうの角を曲がった。曲がり切るところで兄が手を上げた。今度は二人とも、意味を決めずに手を振り返した。",
-      "en": ""
+      "en": "The brother and sister turned the far corner. Just as they went around it, the brother raised his hand. This time, you both waved back without deciding what it meant."
     },
     {
       "who": "narrator",
       "ja": "教会の前の角を曲がった先に、さっきの兄妹がいた。兄は声を休めたまま、両腕を大きく広げて静止している。",
-      "en": ""
+      "en": "Around the corner in front of the church, there they were again. Still resting his voice, the brother stood frozen with his arms spread wide."
     },
     {
       "who": "milano_ida",
       "ja": "それだと「大きな魚」。……違うの？　今日の注文、この人が手でやるって言い出して",
-      "en": ""
+      "en": "That means “a big fish.” ...No? He said he'd order today's dinner with his hands."
     },
     {
       "who": "heroine",
       "ja": "絵の中の人たちも、声じゃなくて、手と顔の向きで返事してましたね",
-      "en": ""
+      "en": "The people in the painting answered with their hands and faces too, not their voices."
     },
     {
       "who": "milano_ida",
       "ja": "あの人たちは、ずっとあの手のままで通じてるから",
-      "en": ""
+      "en": "Well, those people have kept the same hands for centuries, and everyone still gets it."
     },
     {
       "who": "narrator",
       "ja": "兄が首を振り、今度は指で四角を描いた。",
-      "en": ""
+      "en": "Her brother shook his head and drew a square with his fingers."
     },
     {
       "who": "narrator",
       "ja": "こちらが指を一本立て、くるくる回すと、兄はフォークを巻き取る真似で応じた。",
-      "en": ""
+      "en": "You held up one finger and turned it around and around. He answered by acting out rolling pasta on a fork."
     },
     {
       "who": "heroine",
       "ja": "通じた。食べたいものの話になると、みんな役者なんですね",
-      "en": ""
+      "en": "It worked. When it's about food, everyone's an actor."
     },
     {
       "who": "narrator",
       "ja": "兄は少し考えてから、両手で丸を作った。",
-      "en": ""
+      "en": "He thought for a moment, then made a circle with both hands."
     },
     {
       "who": "milano_ida",
       "ja": "……ピザ？　四角って言うから、私が勝手にパスタにした",
-      "en": ""
+      "en": "...Pizza? You drew a square, so I just decided it was pasta."
     },
     {
       "who": "heroine",
       "ja": "当てるより、聞いたほうが早かったね。……わたしも、さっきの手、聞けばよかったんだ",
-      "en": ""
+      "en": "Asking was faster than guessing. ...I should have asked about that hand earlier too."
     },
     {
       "who": "narrator",
       "ja": "兄は指にキスをして、こちらへ小さく投げた。",
-      "en": ""
+      "en": "He kissed his fingers and gently tossed it toward you."
     },
     {
       "who": "milano_ida",
       "ja": "それだけは通訳がいらないね",
-      "en": ""
+      "en": "That one doesn't need a translator."
     },
     {
       "who": "heroine",
       "ja": "あれ、わたしもいつか自然にやってみたい",
-      "en": ""
+      "en": "I want to do that naturally someday too."
     },
     {
       "ja": "広場の無声映画",
-      "en": ""
+      "en": "A Silent Movie in the Square"
     }
   ]
 }
