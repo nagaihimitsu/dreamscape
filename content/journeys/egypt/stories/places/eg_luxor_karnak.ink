@@ -67,7 +67,7 @@ INCLUDE modules.ink
 # speaker: enemy
 六！　……あと一回。六でやめる人は、急いでる人。八まで行く人は、欲ばりな人。七が、ちょうどいい
 # speaker: narrator
-団体が、どっと笑った。老人は笑いが引くのを待ってから、こちらに気づいた。
+前のほうの何人かが、くすりと笑った。老人はそれで満足したらしく、こちらに気づいた。
 # speaker: enemy
 # cutin: name
 アブドゥ。ここの番人だ。さあ、あなたたちも七回。願いごとは、口に出さずに
@@ -113,7 +113,7 @@ INCLUDE modules.ink
 # speaker: enemy
 だから、まだ空いてる。あなたたちの願いは、列のいちばん前だ
 # speaker: narrator
-団体が、また笑った。今度は、さっきより大きく。台座の前に、もう一度、列ができた。
+さっき指を折るのをやめた人が、黙ってまた台座の前に並んだ。その後ろに、もう一人。
 # speaker: narrator
 アブドゥの手のひらに、札が一枚、二枚と載っていく。
 # speaker: heroine
@@ -160,7 +160,7 @@ INCLUDE modules.ink
 # speaker: enemy
 わたしの家の古いラジオと同じだ。妻は捨てたい。わたしは捨てたくない。だから、棚ごと布をかけてある
 # speaker: narrator
-団体が、腹を抱えて笑った。心づけの札が、また増えた。
+前の列のおじいさんが一人だけ、深く、深くうなずいた。心づけの札が、また一枚増えた。
 # speaker: narrator
 笑い声のあいだで、{heroine_name}だけが、オベリスクの根もとを包む石を見上げていた。
 # speaker: heroine
@@ -201,7 +201,7 @@ INCLUDE modules.ink
 # speaker: enemy
 ないね。だから、本当かもしれない
 # speaker: narrator
-団体の一人が、足もとの土を靴の先でつついた。もう一人が、それを写真に撮った。
+団体の一人が、足もとの土を、靴の先でそっとつついた。
 {
 - battle_score == 3:
     # speaker: enemy

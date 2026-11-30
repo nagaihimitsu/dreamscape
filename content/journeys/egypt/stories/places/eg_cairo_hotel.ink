@@ -396,7 +396,7 @@ The sands of the Sanctuary, upon which I am, have reached me; turn to me in orde
 = leave_boat
 # speaker: narrator
 # item_show: eg_luxor_boat_model
-{heroine_name}が、こちらの鞄から小さな船の模型を出した。ルクソールで、ザイナブがこちらにだけ渡した祭りの船だ。
+彼女は鞄から、小さな船の模型を出した。ルクソールで、ザイナブにもらった祭りの船だ。
 # speaker: heroine
 代わりに、これを置いていってもいいですか。次の、誰かのために
 * [「いいと思う」 # option: leave_boat_yes]

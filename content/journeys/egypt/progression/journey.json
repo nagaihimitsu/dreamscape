@@ -168,10 +168,10 @@
       },
       "epilogueStoryId": "places/eg_luxor_hotel.eg_luxor_epilogue",
       "battleId": "eg_luxor_finale_battle",
-      "titleJa": "外から見てきた神殿",
-      "descriptionJa": "町の真ん中のルクソール神殿を、七十六年外から見てきた、御者ユースフの祖母ザイナブと歩く。",
+      "titleJa": "じいさんの案内",
+      "descriptionJa": "町の真ん中のルクソール神殿を、御者ユースフの祖母ザイナブと歩く。案内は、亡くなった夫の話の確かめ。",
       "clearTitleJa": "二つ目の予約",
-      "clearDescriptionJa": "夢の碑文の王は、息子の物語の中で、神さまに姿を貸していた。来年の祭りの日の予約で孫を叱るザイナブに、{heroine_name}は口を出し、それきり目を合わせてもらえなかった。"
+      "clearDescriptionJa": "夢の碑文の王は、息子の物語の中で、神さまに姿を貸していた。祭りの日の予約で叱られるユースフをかばって、{heroine_name}は、彼が自分で言うはずだった言葉まで言ってしまった。"
     }
   ],
   "storyBattles": [
