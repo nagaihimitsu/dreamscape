@@ -31,7 +31,7 @@ INCLUDE modules.ink
 # term: eg_term_muhammad_ali
 祈りの間の隅に、青銅の透かしの柵がある。奥に眠るのは、このモスクを建てたムハンマド・アリーだ。
 # speaker: narrator
-柵の前で、年配の男が一人、静かに手を上げて祈っていた。{heroine_name}は声を出さずに、二歩、下がった。
+祈りの間の奥で、年配の男が一人、壁にもたれて静かに座っていた。{heroine_name}は声を出さずに、二歩、下がった。
 # speaker: narrator
 外の中庭には、木の屋根をかぶった泉がある。手と足を清めるための泉だ。
 # speaker: narrator
@@ -137,7 +137,7 @@ INCLUDE modules.ink
 # speaker: enemy
 三千年の石と、この時計の取り替えっこだ。向こうの石は、今も立っている。こっちの時計は、動いているのを見た者がいない
 # speaker: enemy
-長いこと動かなかった、と言う人がいる。着いたときから動かなかった、と言う人もいる。話は山ほどある。見た者がいない
+長いこと動かなかった、と言う人がいる。着いたときから動かなかった、と言う人もいる。話は山ほどあるが、どれも聞いた話だ
 # speaker: enemy
 時計屋として、どうしても知りたい。あれが一度でも、まともに動いたことがあるのか。……ないなら、わたしたちは、ずいぶん高い置物をもらったことになる
 # speaker: narrator
@@ -234,16 +234,16 @@ INCLUDE modules.ink
 # background: eg_bg_cairo_citadel
 { quiz_correct:
     # speaker: eg_cairo_citadel_guard
-    そのとおり！　馬ごと、この壁から、ひゅうっと！　馬は死んで、男は助かった！
+    そのとおり！　馬ごと、この壁から跳んだ。馬は死んで、男は助かった！
     # speaker: heroine
     # reaction: heroine,surprised,exclamation
-    と、飛んだ……
+    ……あの高さから
 - else:
     # speaker: eg_cairo_citadel_guard
-    馬ごとだ！　馬ごと、この壁から、ひゅうっと！　馬は死んで、男は助かった！
+    馬ごとだ！　馬ごと、この壁から跳んだ。馬は死んで、男は助かった！
     # speaker: heroine
     # reaction: heroine,surprised,exclamation
-    と、飛んだ……
+    ……あの高さから
 }
 # speaker: narrator
 老人は手綱を放して、得意そうに胸を張った。手のひらが、なんとなく上を向いている。

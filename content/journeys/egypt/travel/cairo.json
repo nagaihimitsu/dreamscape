@@ -13532,7 +13532,7 @@
       "cityId": "cairo",
       "placeId": "cairo_gem",
       "category": "main",
-      "titleJa": "消す手、残す手",
+      "titleJa": "判事は、通りすがり",
       "activityMinutes": 150,
       "admissionCost": 3660
     },
@@ -13541,7 +13541,7 @@
       "cityId": "cairo",
       "placeId": "cairo_saqqara",
       "category": "main",
-      "titleJa": "呪いの文は、誰に宛てたか",
+      "titleJa": "にわか案内人",
       "activityMinutes": 120,
       "admissionCost": 1200
     },
@@ -13550,7 +13550,7 @@
       "cityId": "cairo",
       "placeId": "cairo_citadel",
       "category": "main",
-      "titleJa": "一日に二度だけ正しい時計",
+      "titleJa": "三百十二人目",
       "activityMinutes": 90,
       "admissionCost": 1100
     },
@@ -13576,7 +13576,7 @@
       "cityId": "cairo",
       "placeId": "cairo_coptic_cairo",
       "category": "main",
-      "titleJa": "捨てられない紙",
+      "titleJa": "消した一枚",
       "activityMinutes": 90
     },
     {

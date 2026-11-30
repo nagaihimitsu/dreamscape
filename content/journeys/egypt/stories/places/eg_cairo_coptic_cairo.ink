@@ -222,7 +222,7 @@ INCLUDE modules.ink
 * [「デミアナさんの言うとおりかもしれない」 # option: coptic_she_is_right]
     # speaker: heroine
     # emotion: serious
-    うん。……そうだよね。わたしが楽になりたいだけかもしれない
+    うん。……今行っても、あの人を困らせるだけだよね
     # speaker: heroine
     でも、それでも、謝りたいの。いつか、あの人が困らない形で
 * [「謝りたいなら、一緒に考える」 # option: coptic_think_together]

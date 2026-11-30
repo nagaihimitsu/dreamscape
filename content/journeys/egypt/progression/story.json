@@ -455,6 +455,14 @@
       "descriptionJa": "カイロタワーの回る食堂で、一人でお茶を飲んでいた。突き返された小銭で、卓の上に塔を建てた。"
     },
     {
+      "id": "eg_hadeel",
+      "cityId": "cairo",
+      "nameJa": "ハディール",
+      "callJa": "若い修復家",
+      "titleJa": "古い糊を外したい修復家",
+      "descriptionJa": "大エジプト博物館の若い修復家。像の耳の古い糊を外したいと、三週間ヤヒヤと言い合っている。"
+    },
+    {
       "id": "eg_salma",
       "cityId": "cairo",
       "nameJa": "サルマ",

@@ -17,22 +17,22 @@
     },
     {
       "id": "eg_cairo_main_gem_battle",
-      "titleJa": "消す手、残す手",
-      "descriptionJa": "大エジプト博物館の大階段で、手の絵ばかりの手帳を拾う。落とし主の修復家ヤヒヤは、昔の修理の跡を消すか残すか、今日中に決めなければならない。",
+      "titleJa": "判事は、通りすがり",
+      "descriptionJa": "大エジプト博物館の大階段で、像の耳の古い糊を外すか残すか、三週間言い合っている修復家二人に、判事にされる。",
       "landmarkId": "cairo_gem",
       "enemyNameJa": "ヤヒヤ",
-      "enemyTitleJa": "跡を消せない修復家",
-      "enemyDescriptionJa": "大エジプト博物館で古い物の修理をしている。手帳に描くのは、人の手だけ。消そうとしている跡が誰の手なのか、知っている。",
+      "enemyTitleJa": "手の絵を描く修復家",
+      "enemyDescriptionJa": "大エジプト博物館で古い物の修理をしている。手帳に描くのは、人の手だけ。六十年前の糊に残った親指の跡を、消したくない。",
       "storyId": "places/eg_cairo_gem.eg_cairo_main_gem_battle",
       "quizId": "eg_cairo_main_gem_quiz",
       "backgroundId": "eg_bg_cairo_gem",
       "portrait": "abstract",
-      "enemyQuoteJa": "「これは、わたしの手ではありません」"
+      "enemyQuoteJa": "「動かした人の手も、像の一部です」"
     },
     {
       "id": "eg_cairo_main_saqqara_battle",
-      "titleJa": "呪いの文は、誰に宛てたか",
-      "descriptionJa": "サッカラの周壁の前で、写真を撮ろうとして止められる。光が変わる前に、彫られた扉を写したい大学院生だった。",
+      "titleJa": "にわか案内人",
+      "descriptionJa": "サッカラの周壁の前で、寝そべって彫りを写す大学院生を、映画の悪役の墓を探す団体から守るため、案内役を買って出る。",
       "landmarkId": "cairo_saqqara",
       "enemyNameJa": "ハーテム",
       "enemyTitleJa": "碑文を写す大学院生",
@@ -40,21 +40,22 @@
       "storyId": "places/eg_cairo_saqqara.eg_cairo_main_saqqara_battle",
       "quizId": "eg_cairo_main_saqqara_quiz",
       "backgroundId": "eg_bg_cairo_saqqara",
-      "portrait": "abstract"
+      "portrait": "abstract",
+      "enemyQuoteJa": "「来ないで！　……影が」"
     },
     {
       "id": "eg_cairo_main_citadel_battle",
-      "titleJa": "一日に二度だけ正しい時計",
-      "descriptionJa": "シタデルの中庭の時計塔の下で、懐中時計を持った老人に時刻を聞かれる。老人は、動かない大きな針に自分の時計を合わせた。",
+      "titleJa": "三百十二人目",
+      "descriptionJa": "シタデルの時計塔の下で、時刻を聞いては人の目を見ている時計屋に会う。足場の中の時計が、一度でもまともに動いたことがあるのか、確かめたいのだという。",
       "landmarkId": "cairo_citadel",
       "enemyNameJa": "サイード",
-      "enemyTitleJa": "店を閉める時計屋",
-      "enemyDescriptionJa": "城の坂の下で時計屋をしてきた老人。最後の置き時計を、毎日ねじを巻く人に譲りたいと言う。店の歴史を、少しばかり長く語ってきた。",
+      "enemyTitleJa": "聞きこみをする時計屋",
+      "enemyDescriptionJa": "城の坂の下の時計屋。今は時計より、携帯の画面を替える仕事のほうが多い。フランスから来た時計塔が動いたことがあるのかを、通る人の目で確かめている。",
       "storyId": "places/eg_cairo_citadel.eg_cairo_main_citadel_battle",
       "quizId": "eg_cairo_main_citadel_quiz",
       "backgroundId": "eg_bg_cairo_citadel",
       "portrait": "abstract",
-      "enemyQuoteJa": "「止まった時計は、一日に二度だけ正しい」"
+      "enemyQuoteJa": "「今、何時かね」"
     },
     {
       "id": "eg_cairo_main_islamic_cairo_battle",
@@ -85,16 +86,17 @@
     },
     {
       "id": "eg_cairo_main_coptic_cairo_battle",
-      "titleJa": "捨てられない紙",
-      "descriptionJa": "吊り下げ教会の階段の上で、聖画に金を貼るデミアナに、譲ってほしいと頼んで断られる。",
+      "titleJa": "消した一枚",
+      "descriptionJa": "吊り下げ教会の階段の上で、聖画に金を貼るデミアナに会う。中の天井を見上げた彼女は、そのまま、祈る人に携帯を向けてしまう。",
       "landmarkId": "cairo_coptic_cairo",
       "enemyNameJa": "デミアナ",
       "enemyTitleJa": "聖画の店の娘",
-      "enemyDescriptionJa": "父の描いた聖画に、金を貼っている。祖母から聞いた言い伝えを、『おとぎ話ね』で終わらせない人に話したい。",
+      "enemyDescriptionJa": "父の描いた聖画に、金を貼っている。父の口まねで、この教会の言い伝えを語る。祈りに来る人の朝を、軽く扱われるのが許せない。",
       "storyId": "places/eg_cairo_coptic_cairo.eg_cairo_main_coptic_cairo_battle",
       "quizId": "eg_cairo_main_coptic_cairo_quiz",
       "backgroundId": "eg_bg_cairo_coptic_cairo",
-      "portrait": "abstract"
+      "portrait": "abstract",
+      "enemyQuoteJa": "「息は、横に向けてください。金は、ため息でも飛ぶので」"
     },
     {
       "id": "eg_cairo_main_dahshur_battle",
