@@ -438,6 +438,12 @@ INCLUDE modules.ink
 # voice: gt_delhi_finale_battle_delhi_auto_driver_001
 メーターは壊れてるよ
 # speaker: narrator
+デリーのオートには、メーターで決まる運賃がある。
+# speaker: narrator
+「壊れてる」は、メーターを使わずに、自分の言い値で乗せたいときの決まり文句らしい。
+# speaker: narrator
+運転手は、かなり高い値段を口にした。
+# speaker: narrator
 アマンは即座に聞き返した。
 # speaker: enemy
 # voice: gt_delhi_finale_battle_aman_012
