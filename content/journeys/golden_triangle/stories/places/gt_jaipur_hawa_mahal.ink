@@ -399,7 +399,7 @@ INCLUDE modules.ink
     # photo: gt_album_j120 # photo_caption: 一と、四分の一 # photo_with: gt_pooja gt_kamla gt_aman
     今度は、さっきより大きな声が出た。プージャーが目を丸くする。
     # speaker: narrator
-    一と四分の一倍。ジャイプールの人間はデリーの人より上、と言いたげに、プージャーは花婿側を見た。
+    けれど、すぐに胸を張って、花婿側を横目で見た。
 - else:
     # speaker: gt_pooja
     # local_word: gt_jaipur_word_sawai
@@ -408,10 +408,10 @@ INCLUDE modules.ink
     一と四分の一！
     # speaker: narrator
     プージャーが得意げに笑った。
-    # speaker: gt_pooja
-    # voice: gt_jaipur_finale_battle_pooja_007
-    つまりジャイプールの人間は、デリーの人の一と四分の一倍ってこと
 }
+# speaker: gt_pooja
+# voice: gt_jaipur_finale_battle_pooja_007
+王さまは、ふつうの人の一と四分の一倍えらいってこと。ジャイプールの人間も、デリーの人よりね
 # speaker: enemy
 # voice: gt_jaipur_finale_battle_kamla_006
 何が一と四分の一よ。わたしはデリーに六十年、ジャイプールにはまだ数日。それでも、あんたたちの誰より長生きしてるわ
