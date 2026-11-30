@@ -1,15 +1,16 @@
 INCLUDE modules.ink
 -> DONE
 
-// 大スフィンクスの場所のファイル（設計 3章「大スフィンクス（本筋）」・4章・6章）。
-// 案内 → 本筋（ダリアの三分の説明に、彼女が台本にない質問をする）→ 寄り道（台地の下の町のパピルスの店のシャイマー）。
-// 物語の芯：夢の碑文の後半は割れて読めない（会話の手がかり eg_clue_cairo_stele_broken）。ダリアは三分版に一文だけ自分の言葉を足す。
-// ダリアは案内では名前のない「ガイド」（# unnamed）、本筋の名乗りから enemy。上司ファトヒは、ここでは無線の声だけ（フィナーレで顔を出す）。
+// 大スフィンクスの場所のファイル（設計 3章「大スフィンクス（本筋）」、拡張の設計 1章「スフィンクスとのなぞなぞ対決」）。
+// 案内 → 本筋（ダリアの三分の説明の後、壁の陰でまどろむと、像の声が三つのなぞを出す）→ 寄り道（台地の下の町のパピルスの店のシャイマー）。
+// 物語の芯：夢の碑文の後半は割れて読めない（会話の手がかり eg_clue_cairo_stele_broken）。像も「続きは、わたしのものではない」と言う
+// （ギザの最後で彼女が自分の続きを書く伏線。ここでは書かせない）。
+// ダリアは案内では名前のない「ガイド」（# unnamed）、本筋の冒頭で名乗る脇役（# speaker: eg_dalia）。上司ファトヒは無線の声だけ。
 // スフィンクスの足もとまで近づけるかは未確認（カイロ README）なので、見物の台から石板が見える、までにした。
 
 // 観光案内。tourism/catalog.json の guideStoryId がこの knot を指す。
 // 事実：第18王朝にスフィンクスは地平線のホルス（ホルエムアケト）と見なされた（観光・考古省）。頭と胴の傷み方の違いは観察（eg_obs_cairo_great_sphinx_erosion）に任せ、
-// ここでは彼女の目に入ったこととして言うだけにした。クイズ（夢の中身・石板の出どころ・跡継ぎか）の答えは言わない。
+// ここでは彼女の目に入ったこととして言うだけにした。なぞなぞ（神の頼み・石板の前の仕事・誰にも確かめられないこと）の答えは言わない。
 === eg_cairo_great_sphinx_guide ===
 # scene: guide
 # background: eg_bg_cairo_great_sphinx
@@ -55,10 +56,20 @@ INCLUDE modules.ink
 -> END
 
 // ───── 本筋。battles/catalog.json の eg_cairo_main_great_sphinx_battle の storyId がこの knot を指す。1本の流れ（-> quiz(n) -> でクイズ）。
-// 出会い方：ダリアが三分版を終えかけた所で、彼女が「後半には何て書いてあったんですか」と聞く（台本にない質問）。
-// 問いごとに状況が動く：1 団体が「取引じゃないか」と乗る／2 説明が三分を超えて上司の無線が鳴る／3「分からない」が答え。
-// 結末：団体の客の「めでたしめでたしで」に、ダリアが一文だけ自分の言葉を足す。会社の三分版は変わらない（上司への不満は解けない）。
-// 最後にダリアが宿へ伝言を残していいかと聞く（フィナーレの冒頭の伝言の前振り）。王家の谷を先に回っていれば、谷の話を一言。
+// 1 冒頭（ダリア、脇役）：彼女が「割れた後半には何て書いてあったんですか」と台本にない質問をする。後の場面が頼る3つだけを残す：
+//   上司ファトヒの無線「次の場所まで、あと何分だ」（フィナーレの「あ。あの無線の声」）、
+//   「続きを想像するなら、王家の谷へ」（王家の谷の「ダリアさんが言ってた谷だ」。谷を先に回っていれば、墓が開いていなかった一言）、
+//   「宿に伝言を残してもいいですか」（フィナーレの冒頭のメモ）。ダリアは、なぞなぞの答えになる話（王子の昼寝の夢の中身・石の出どころ）を言わない。
+// 2 まどろみ：団体が去り、見物の台の壁の陰に座る。石板は遠いまま、声だけが近い（足もとへは入らない）。
+// 3 声（相手。# speaker: enemy）：像は神を名乗らず、お告げも褒美も与えない。低く、遅く、短い。「問おう」「答えよ」は一度ずつ。冗談を言わない。彼女の名前を呼ばない。
+//   石板の中身は「前脚の間の石は言う」と、石が語る形で言わせる（碑文の内容：main S1・文化 S01）。「地平線のホルスと呼んだ時代がある」は観光・考古省（main S1）。
+//   ギリシャのスフィンクスのなぞなぞ（足の数を問うた）は、ギリシャの話だと像が言う形で一度だけ【伝説：ギリシャの話】。
+//   出典：Wikipedia「Sphinx」（https://en.wikipedia.org/wiki/Sphinx、2026-11-30 に確認。テーバイのスフィンクスが
+//   「一つの声を持ち、四つ足にも二本足にも三つ足にもなるものは」と問い、オイディプスが「人」と答えた。アポロドーロス『ビブリオテーケー』3.5.8 による）。クイズには使わない。
+//   問いごとに声が近づく：1「砂は、今日も来る」と風が強くなる／2「扉だったものに、夢を書いた」／3 反転：像も、夢を見せたのが自分だったか分からない。
+//   彼女が問う側に回る（「あなたの望みは」）。像が聞き返す（「おまえの望みは」→「まだ、分からない」。段階1）。
+// 4 目覚め：バスはもういない。絵はがきの砂を指で払う（「砂は自分で払う」は告白の断りの道の言葉なので、ここで言葉にしない）。
+//   主人公の日本語の3択はどれも正解にしない。# rel: は別々の軸に1つずつ。二人が同じ夢を見たかは、どの道でも決めない。
 === eg_cairo_main_great_sphinx_battle ===
 # scene: battle
 # on_done: clue eg_clue_cairo_stele_broken
@@ -82,11 +93,6 @@ INCLUDE modules.ink
 団体の何人かが振り返った。ガイドの女性の口が、次の言葉の形のまま止まる。
 # speaker: eg_dalia
 # unnamed
-……後半、ですか
-# speaker: narrator
-彼女は手元の紙を見た。答えは、そこには書いていないらしい。
-# speaker: eg_dalia
-# unnamed
 後半は、割れてなくなっています。読めるのは、神さまの言葉の途中までです
 # speaker: narrator
 腰の無線機が、短く鳴った。
@@ -94,123 +100,185 @@ INCLUDE modules.ink
 # unnamed
 次の場所まで、あと何分だ
 # speaker: narrator
-女性は無線機を見下ろして、つまみを一つ回し、音を絞った。
+女性は無線機を見下ろして、小さく息をついた。それから、{heroine_name}の方へ向き直った。
+# speaker: eg_dalia
+# cutin: name
+ダリアです。ごめんなさい。その質問に答えるには、三分じゃ足りなくて
+{ cond("episode eg_luxor_main_valley_of_kings"):
+    # speaker: heroine
+    夢を見た王さまのお墓、王家の谷で探したんです。その日は、開いてなかったけど
+    # speaker: eg_dalia
+    それなら、続きはまだ、どこにもないってことですね
+- else:
+    # speaker: eg_dalia
+    続きを想像するなら、王家の谷へ。夢を見た王の墓も、谷にあります
+}
+# speaker: eg_dalia
+宿に、伝言を残してもいいですか。今度は、三分じゃない案内をしてみたいので
+# speaker: narrator
+{heroine_name}が宿の名前を言うと、ダリアはそれを手の甲に書きとめた。
+# speaker: eg_dalia
+# local_word: eg_cairo_word_yalla
+ヤッラ、皆さん。バスへ
+# speaker: narrator
+団体はダリアの後について、階段を下りていった。腰の無線機が、また鳴っていた。
+# speaker: narrator
+人がいなくなると、見物の台は急に広くなった。
+# speaker: narrator
+二人は台の端の、石の壁の陰に腰を下ろした。日ざしが強い。壁に当てた背中だけが、ひんやりしている。
+# speaker: heroine
+王子さまも、こんなふうに眠ったのかな。狩りの途中で、この像の陰で
+# speaker: heroine
+# emotion: teasing
+ちょっとだけ、目を閉じてもいい？ 寝ないから。たぶん
+# speaker: narrator
+そう言ったきり、彼女の返事は途切れた。こちらのまぶたも、いつのまにか重くなっていた。
+# speaker: narrator
+バスの音が遠くなる。人の声も遠くなる。風が砂を運ぶ音だけが、耳の近くに残った。
+# speaker: narrator
+石板は、柵の向こうの遠い所に立ったままだった。声だけが、すぐ近くでした。
 # speaker: enemy
 # cutin: name
-……ダリアです。今日の皆さんの案内係。続きは読めません。でも、前半なら話せます
+問おう。三つだけ
+# speaker: heroine
+# emotion: surprised
+……え？
 # speaker: enemy
-案内書の三分版より、少し長くなりますけど
-# speaker: eg_cairo_tour_guest
-バスに間に合うなら、いいよ
+写真を撮って去る者は、多い。問いに答えていく者は、少ない
 # speaker: enemy
-間に合わせます。……王子は狩りの途中、真昼に、この像の陰で眠りました
+北の海の向こうに、わたしと同じ名の者がいたという。旅人に、足の数を問うたそうだ
 # speaker: enemy
-夢に神が現れて、言いました。おまえに、地上の王国を与えよう、と
+それは、ギリシャの話だ。わたしは、ここのことだけを問う
+# speaker: heroine
+ここのこと……。この台地の？
+# speaker: enemy
+前脚の間の石の、話を
 -> quiz(1) ->
 # background: eg_bg_cairo_great_sphinx
 { quiz_correct:
-    # speaker: eg_cairo_tour_guest
-    なんだ。王国と引き換えに、砂掃除か。取引じゃないか
+    # speaker: enemy
+    そうだ。砂だ
     # speaker: narrator
-    団体から笑い声が上がった。ダリアは一瞬だけ目を丸くして、それから、口の端で笑った。
+    風が強くなった。閉じたまぶたの上を、細かい砂が打っていく。
 - else:
     # speaker: enemy
-    神さまが困っていたのは、砂です。像を少しずつ埋めていく、聖域の砂
-    # speaker: eg_cairo_tour_guest
-    王国と引き換えに、砂掃除？ 取引じゃないか
+    前脚の間の石は言う。聖域の砂が迫っている、望みを叶えてほしい、と
     # speaker: narrator
-    団体から笑い声が上がった。ダリアも、少しだけ笑った。
+    風が強くなった。閉じたまぶたの上を、細かい砂が打っていく。
 }
 # speaker: enemy
-取引です。言い出したのは神さまのほう、ということになっています
+砂は、今日も来る
 # speaker: heroine
-# emotion: smile
-神さまのほうから、頼みごとをするんだ。……ちょっと、親しみが湧くかも
-# speaker: narrator
-ダリアは手元の紙をめくった。裏まで、数字がびっしり並んでいた。
+王国をくれるのに、頼みごとは砂なんだ
 # speaker: enemy
-石板は高さ三・六メートル、花崗岩。……ここまでは案内書どおり。ここからが、わたしの好きな所です
+埋もれる者には、釣り合う
+# speaker: narrator
+声は、さっきより近かった。
+# speaker: enemy
+次を問う。わたしの前に立つ石の、昔を
 -> quiz(2) ->
 # background: eg_bg_cairo_great_sphinx
 { quiz_correct:
     # speaker: enemy
-    そう、扉の石。裏の穴が、カフラー王の神殿の敷居の穴と、ぴったり合うんです
+    そう。扉の上の石だった
+    # speaker: heroine
+    # emotion: surprised
+    借りてきた石に、夢を書いたんだ
 - else:
     # speaker: enemy
-    新しく切った石じゃないんです。裏の穴が、カフラー王の神殿の敷居の穴と、ぴったり合う
+    扉の上の石だった。裏の穴が、古い王の神殿の敷居の穴と合う
+    # speaker: heroine
+    # emotion: surprised
+    じゃあ、借りてきた石に、夢を書いたの？
 }
+# speaker: enemy
+扉だったものに、夢を書いた
+# speaker: enemy
+人はわたしを、地平線のホルスと呼んだ時代がある。その時代の王が、あの石を選んだ
 # speaker: heroine
-# emotion: surprised
-神さまのお告げを、借りてきた扉の石に彫ったの……？
+そう呼ばれて、どう思ったの
 # speaker: enemy
-千年以上前の王の、神殿の入口です。……物を大事にする王さま、とも言えますね
+呼ばれた。それだけだ
 # speaker: narrator
-団体の誰かが吹き出した。無線機が、また鳴った。今度は、ダリアも音を絞らなかった。
-# speaker: eg_fathi
-# unnamed
-ダリア。三分は、とっくに過ぎてる
+声は、もう耳のすぐそばにあった。砂の音が、その後ろで低く続いている。
 # speaker: enemy
-……分かってます。あと一つだけ
-# speaker: narrator
-ダリアは無線機を腰に戻し、団体ではなく、{heroine_name}の方を見た。
-# speaker: enemy
-ここからは、案内書にない話です。……この夢、少し都合がよすぎると思いませんか
+三つめだ。答えよ
 -> quiz(3) ->
 # background: eg_bg_cairo_great_sphinx
 { quiz_correct:
     # speaker: enemy
-    分からない。……それが、いちばん正直な答えです
-    # speaker: enemy
-    三分版には、入れられない答えですけど
+    そうだ。誰にも分からない
 - else:
     # speaker: enemy
-    兄たちの名前が削られた石板から、兄たちを押しのけて王になった、という説が出ました
-    # speaker: enemy
-    でも、神に選ばれる話は、当時の王たちがよく使った型でもある。だから、分からない。それが答えです
+    石の昔は、裏の穴が語る。砂は、今も来る。分からないのは、夢だけだ
 }
-# speaker: eg_cairo_tour_guest
-分からない、で終わるのかい。めでたしめでたしで締めてくれよ。写真を撮る間に聞くんだから
-# speaker: narrator
-何人かが笑い、何人かはもう携帯を構えていた。ダリアは口を開きかけて、一度閉じた。
-# speaker: narrator
-それから、マイクを持ち直した。
 # speaker: enemy
-# quiet: line
-夢を見たのが本当か、誰にも分かりません。分かるのは、王になった人が、これを彫らせたことだけです
+王子が、本当に夢を見たのか。見せたのが、わたしだったのか
 # speaker: enemy
-……以上です。三分と、少し
-# speaker: narrator
-誰かが小さく手を叩いて、それが団体の半分ほどに広がった。
-# speaker: narrator
-ダリアは頭を下げ、手を挙げて団体をバスの方へ促した。
-# speaker: enemy
-# local_word: eg_cairo_word_yalla
-ヤッラ、皆さん。バスへ
+わたしにも、分からない
 # speaker: heroine
-# emotion: worried
-……聞いてよかったのかな。案内、長くさせちゃった
+# emotion: surprised
+あなたにも？
+# speaker: enemy
+前脚の間の石の後半は、割れた。わたしが何を望んだのかも、そこに書いてあったのだろう
 # speaker: heroine
 # emotion: serious
-でも、聞きたかった
-# speaker: narrator
-列のいちばん後ろで、ダリアが振り返った。
+あなたの望みは、何だったの
 # speaker: enemy
-わたしも、言いたかったんです。……ありがとう
-{ cond("episode eg_luxor_main_valley_of_kings"):
+# quiet: line
+割れた。……続きは、わたしのものではない
+# speaker: narrator
+しばらく、風の音だけが続いた。
+# speaker: enemy
+おまえの望みは
+# speaker: heroine
+わたしの？
+# speaker: heroine
+# emotion: serious
+……まだ、分からない
+# speaker: enemy
+分からない、も答えだ
+# speaker: narrator
+声が遠のいていく。砂の音も、それを追うように小さくなった。
+# speaker: narrator
+目を開けると、壁の影が少し伸びていた。ダリアの団体のバスは、もう見えなかった。
+# speaker: narrator
+{heroine_name}の膝の上の絵はがきに、砂がうっすら積もっていた。彼女は指先で、それを払った。
+# speaker: heroine
+# emotion: surprised
+ねえ。今、何か聞こえなかった？
+* [「聞こえた」 # option: heard_it]
+    # rel: trust +1
     # speaker: heroine
-    夢を見た王さまのお墓、王家の谷で探したんです。その日は、開いてなかったけど
-    # speaker: enemy
-    それなら、続きはまだ、どこにもないってことですね
-- else:
-    # speaker: enemy
-    続きを想像するなら、王家の谷へ。夢を見た王の墓も、谷にあります
-}
-# speaker: enemy
-……また台地に来ることがあったら、宿に伝言を残してもいいですか。今度は、三分じゃない案内をしてみたいので
+    ほんとに？ 何て……
+    # speaker: narrator
+    言いかけて、{heroine_name}は首を横に振った。
+    # speaker: heroine
+    # emotion: smile
+    やっぱり、聞かない。答え合わせしたら、なくなっちゃいそうだから
+* [「夢を見ていたみたい」 # option: was_dreaming]
+    # rel: affection +1
+    # speaker: heroine
+    # emotion: teasing
+    寝ちゃったの、わたしだけじゃなかったんだ
+    # speaker: heroine
+    わたしも、たぶん夢。なぞなぞを出されたの。三つも
+    # speaker: heroine
+    # emotion: smile
+    寝言、言ってなかった？ 言ってたら、忘れてね
+* [黙って石板を見る # option: look_at_stele]
+    # rel: spark +1
+    # speaker: narrator
+    柵の向こうの石板は、さっきと同じ所に立っていた。後半は、割れたままだ。
+    # speaker: narrator
+    {heroine_name}も何も言わずに、同じ所を見た。肩が触れそうで、触れない距離のまま。
+    # speaker: heroine
+    割れたままの所、さっきより、ちょっとだけ近くに見える
+-
 # speaker: narrator
-{heroine_name}が宿の名前を言うと、ダリアはそれを手の甲に書きとめた。
-# speaker: narrator
-それから団体の後を走っていった。腰の無線機が、また鳴っていた。
+柵の向こうで、スフィンクスは、さっきと同じ顔をしていた。
+# speaker: heroine
+行こっか。でも、あの石、帰る前にもう一回ちゃんと見たい
 -> END
 
 // ───── 寄り道（本筋の後、+1）。台地の下の町のパピルスの店。設計 6章 eg_cairo_sphinx_papyrus。出典は scenes/catalog.json（文化 S52・S55）。
