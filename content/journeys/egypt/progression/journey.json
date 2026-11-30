@@ -104,10 +104,10 @@
       "landmarkId": "luxor_karnak",
       "requiredEpisodeIds": [],
       "battleId": "eg_luxor_main_karnak_battle",
-      "titleJa": "番人の取り分",
-      "descriptionJa": "「いちばん選ばれた場所」と呼ばれた神殿。聖なる池のほとりで、番人がスカラベのまわりを歩く客の七回を数えている。",
+      "titleJa": "歩かない賭け",
+      "descriptionJa": "「いちばん選ばれた場所」と呼ばれた神殿。聖なる池のスカラベのまわりを、人が黙って歩いている。そばの日陰に、番人が一人。",
       "clearTitleJa": "古い石に、新しい習わし",
-      "clearDescriptionJa": "正しいことを言うたびに、番人アブドゥの口上はおもしろくなり、心づけは厚くなった。何を願うかは、誰も口にしなかった。"
+      "clearDescriptionJa": "番人アブドゥは、三つの場所で、彼女を歩きたくさせようとした。賭けたのは、奥さんのフールのサンドイッチ。何を願うかは、誰も口にしなかった。"
     },
     {
       "id": "eg_luxor_main_valley_of_kings",
@@ -168,10 +168,10 @@
       },
       "epilogueStoryId": "places/eg_luxor_hotel.eg_luxor_epilogue",
       "battleId": "eg_luxor_finale_battle",
-      "titleJa": "じいさんの案内",
-      "descriptionJa": "町の真ん中のルクソール神殿を、御者ユースフの祖母ザイナブと歩く。案内は、亡くなった夫の話の確かめ。",
-      "clearTitleJa": "二つ目の予約",
-      "clearDescriptionJa": "夢の碑文の王は、息子の物語の中で、神さまに姿を貸していた。祭りの日の予約で叱られるユースフをかばって、{heroine_name}は、彼が自分で言うはずだった言葉まで言ってしまった。"
+      "titleJa": "おうちまで",
+      "descriptionJa": "初めてユースフの馬車に乗って、町の真ん中のルクソール神殿へ。案内は、急いで家に帰りたい彼の姉、ザイナブ。",
+      "clearTitleJa": "鳩が冷めないうちに",
+      "clearDescriptionJa": "夢の碑文の王は、息子の物語の中で、神さまに姿を貸していた。「おうちまで」は、宿のつもりだった。ユースフの家では、朝から鳩が詰められていた。"
     }
   ],
   "storyBattles": [

@@ -3511,7 +3511,7 @@
       "cityId": "luxor",
       "placeId": "luxor_karnak",
       "category": "main",
-      "titleJa": "番人の取り分",
+      "titleJa": "歩かない賭け",
       "activityMinutes": 120,
       "admissionCost": 1200
     },
@@ -3538,7 +3538,7 @@
       "cityId": "luxor",
       "placeId": "luxor_temple",
       "category": "main",
-      "titleJa": "じいさんの案内",
+      "titleJa": "おうちまで",
       "activityMinutes": 105,
       "admissionCost": 1000
     },

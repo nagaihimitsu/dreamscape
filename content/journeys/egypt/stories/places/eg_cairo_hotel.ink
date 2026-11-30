@@ -310,7 +310,7 @@ The sands of the Sanctuary, upon which I am, have reached me; turn to me in orde
 
 // エピローグ。progression/journey.json のカイロのフィナーレの epilogueStoryId がこの knot を指す。読むと旅が終わる。
 // 題：わざと置いていくもの。ナビールの最後の勤めの日。引き出しはほとんど空。
-// 彼女は絵はがきを、書いた言葉ごと持って帰る（引き出しに返さない）。代わりに、ルクソールの祭りの船の模型を「次の、誰かのために」置く
+// 彼女は絵はがきを、書いた言葉ごと持って帰る（引き出しに返さない）。代わりに、ルクソールの神さまの舟の模型を「次の、誰かのために」置く
 // （なければ北行きの切符の半券、それもなければ何も置かず「次は、わたしが忘れ物を取りに来る」）。忘れ物の引き出しに、初めてわざと置かれた物。
 // 告白のデートで書いていなければ（eg_cairo_wrote_stele がない）、ここで、受付の台で書く。中身は見せない（告白ではない）。
 // 関係の状態で終わり方を分ける：交際（ナビールの「マブルーク」）・断られた・保留のまま・告白していない。
@@ -396,7 +396,7 @@ The sands of the Sanctuary, upon which I am, have reached me; turn to me in orde
 = leave_boat
 # speaker: narrator
 # item_show: eg_luxor_boat_model
-彼女は鞄から、小さな船の模型を出した。ルクソールで、ザイナブにもらった祭りの船だ。
+彼女は鞄から、小さな木の舟を出した。ルクソールで、ザイナブにもらった神さまの舟だ。
 # speaker: heroine
 代わりに、これを置いていってもいいですか。次の、誰かのために
 * [「いいと思う」 # option: leave_boat_yes]
@@ -408,10 +408,10 @@ The sands of the Sanctuary, upon which I am, have reached me; turn to me in orde
     # use: eg_luxor_boat_model
     # speaker: heroine
     # emotion: serious
-    いいの。祭りを見に行けない人のための船だもん。次に見る人は、わたしたちじゃなくていい
+    いいの。神さまだって、年に一度は出かけたんだって。ずっと同じ鞄の中にいるより、次の誰かのところへ行くほうがいい
 -
 # speaker: narrator
-空の引き出しの真ん中に、船がひとつ置かれた。
+空の引き出しの真ん中に、舟がひとつ置かれた。
 -> ledger
 = leave_stub
 # speaker: narrator
