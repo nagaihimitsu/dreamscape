@@ -221,6 +221,36 @@
           "eg_clue_cairo_museum_no_curse_text"
         ]
       }
+    },
+    {
+      "id": "eg_cairo_special_c_serapeum",
+      "titleJa": "日誌のない回廊",
+      "descriptionJa": "セラペウムの地下の入口で、手帳を読みにくそうにしている女性に灯りを向ける。回廊を見つけた人の日誌を探しているという。",
+      "landmarkId": "cairo_serapeum",
+      "enemyNameJa": "ペトラ",
+      "enemyTitleJa": "元図書館の司書",
+      "enemyDescriptionJa": "ドイツから一人で来た。正確で、出典を聞きたがる。亡くなった夫が計画していた旅を、終えに来たという。",
+      "enemyQuoteJa": "「その話、どこに書いてあるの？」",
+      "storyId": "places/eg_cairo_serapeum.eg_cairo_special_c_serapeum",
+      "quizId": "eg_cairo_special_c_serapeum_quiz",
+      "format": "C",
+      "backgroundId": "eg_bg_cairo_serapeum",
+      "portrait": "abstract",
+      "reasoning": {
+        "kind": "connection",
+        "roundIndex": 2,
+        "caseClueIds": [
+          "eg_clue_cairo_serapeum_flood",
+          "eg_clue_cairo_serapeum_diary_lent",
+          "eg_clue_cairo_serapeum_apis",
+          "eg_clue_cairo_serapeum_coffins",
+          "eg_clue_cairo_serapeum_mariette_grave"
+        ],
+        "correctClueIds": [
+          "eg_clue_cairo_serapeum_flood",
+          "eg_clue_cairo_serapeum_diary_lent"
+        ]
+      }
     }
   ]
 }

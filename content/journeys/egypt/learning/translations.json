@@ -3588,6 +3588,240 @@
         "B": "これらのピラミッドを夢でちらりと見た、外国の君主。",
         "C": "王朝が絶えてずっと後の、働き手たち自身。"
       }
+    },
+    "eg_cairo_serapeum_coptic": {
+      "source": {
+        "questionEn": "'He did not come to Egypt to dig,' the woman says, tapping her notebook. In 1850, what had Mariette come to Egypt to do?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "To find and buy old Coptic manuscripts for the Louvre."
+          },
+          {
+            "id": "B",
+            "textEn": "To look for the lost tombs of the sacred Apis bulls."
+          },
+          {
+            "id": "C",
+            "textEn": "To draw the Step Pyramid for a book about Egypt."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「あの人は、掘るためにエジプトへ来たんじゃないの」と、女性は手帳を軽くたたきながら言います。1850年、マリエットは何をしにエジプトへ来ていたのでしょう？",
+      "optionsJa": {
+        "A": "ルーヴル美術館のために、古いコプト語の写本を探して買うため。",
+        "B": "聖なる牛アピスの、失われた墓を探すため。",
+        "C": "エジプトについての本のために、階段ピラミッドを描くため。"
+      }
+    },
+    "eg_cairo_serapeum_coptic@A2": {
+      "source": {
+        "questionEn": "'He did not come here to dig,' the woman says. Why did Mariette come to Egypt in 1850?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "To buy old handwritten Coptic books for the Louvre."
+          },
+          {
+            "id": "B",
+            "textEn": "To look for the lost tombs of the holy Apis bulls."
+          },
+          {
+            "id": "C",
+            "textEn": "To draw the Step Pyramid for a book about Egypt."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「あの人は、ここへ掘りに来たんじゃないの」と女性は言います。マリエットは、なぜ1850年にエジプトへ来たのでしょう？",
+      "optionsJa": {
+        "A": "ルーヴル美術館のために、古い手書きのコプト語の本を買うため。",
+        "B": "聖なる牛アピスの、失われた墓を探すため。",
+        "C": "エジプトについての本のために、階段ピラミッドを描くため。"
+      }
+    },
+    "eg_cairo_serapeum_coptic@B2": {
+      "source": {
+        "questionEn": "'Digging was never his errand,' the woman remarks, tapping her notebook. What had brought Mariette to Egypt in 1850?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "A mission to seek out and purchase Coptic manuscripts for the Louvre."
+          },
+          {
+            "id": "B",
+            "textEn": "A search for the long-lost burial vaults of the sacred Apis bulls."
+          },
+          {
+            "id": "C",
+            "textEn": "A commission to sketch the Step Pyramid for a survey of Egypt."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「掘ることは、あの人の用向きではなかった」と、女性は手帳を軽くたたきながら言います。1850年、マリエットをエジプトへ来させたものは何だったのでしょう？",
+      "optionsJa": {
+        "A": "ルーヴル美術館のために、コプト語の写本を探し出して買い入れる任務。",
+        "B": "長く失われていた、聖なる牛アピスの埋葬の地下室の探索。",
+        "C": "エジプトの調査書のために、階段ピラミッドをスケッチする仕事の依頼。"
+      }
+    },
+    "eg_cairo_serapeum_sphinx_head": {
+      "source": {
+        "questionEn": "'So how does a man looking for books end up under the sand?' she asks. What led Mariette to these underground galleries?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "A map he found inside one of the Coptic manuscripts."
+          },
+          {
+            "id": "B",
+            "textEn": "A hole that opened in the ground after a heavy rain."
+          },
+          {
+            "id": "C",
+            "textEn": "A sphinx's head in the sand, and the line of sphinxes behind it."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "「じゃあ、本を探していた人が、どうして砂の下に行き着くの？」と彼女は尋ねます。マリエットをこの地下の回廊へ導いたものは何でしょう？",
+      "optionsJa": {
+        "A": "コプト語の写本の一つの中で見つけた地図。",
+        "B": "大雨の後に地面に開いた穴。",
+        "C": "砂の中のスフィンクスの頭と、その後ろに並ぶスフィンクスの列。"
+      }
+    },
+    "eg_cairo_serapeum_sphinx_head@A2": {
+      "source": {
+        "questionEn": "'How did a man who wanted books find this place?' she asks. What showed Mariette the way here?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "A map he found inside an old Coptic book."
+          },
+          {
+            "id": "B",
+            "textEn": "A hole in the ground that opened after heavy rain."
+          },
+          {
+            "id": "C",
+            "textEn": "The head of a sphinx in the sand, and more sphinxes in a line."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "「本が欲しかった人が、どうやってこの場所を見つけたの？」と彼女は尋ねます。マリエットに、ここへの道を示したものは何でしょう？",
+      "optionsJa": {
+        "A": "古いコプト語の本の中で見つけた地図。",
+        "B": "大雨の後に開いた、地面の穴。",
+        "C": "砂の中のスフィンクスの頭と、一列に並ぶほかのスフィンクス。"
+      }
+    },
+    "eg_cairo_serapeum_sphinx_head@B2": {
+      "source": {
+        "questionEn": "'How does a hunter of manuscripts wind up beneath the sand?' she wonders aloud. What drew Mariette down into these galleries?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "A map he discovered tucked inside one of the Coptic manuscripts."
+          },
+          {
+            "id": "B",
+            "textEn": "A shaft that opened in the ground after an unusually heavy rain."
+          },
+          {
+            "id": "C",
+            "textEn": "A sphinx's head jutting from a dune, and the buried avenue behind it."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "「写本を探し求める人が、どうして砂の下に行き着くのかしら」と、彼女は声に出して不思議がります。マリエットをこの回廊へ引き寄せたものは何でしょう？",
+      "optionsJa": {
+        "A": "コプト語の写本の一つにはさみ込まれていた地図。",
+        "B": "いつになく激しい雨の後に地面に開いた縦穴。",
+        "C": "砂丘から突き出たスフィンクスの頭と、その後ろの埋もれた参道。"
+      }
+    },
+    "eg_cairo_serapeum_lost_notes": {
+      "source": {
+        "questionEn": "'If he had written it down, we would be able to read it,' she insists. Put the two records together. Why do so few of Mariette's own notes remain?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "He never wrote anything down; he only cared about the coffins."
+          },
+          {
+            "id": "B",
+            "textEn": "He wrote notes, but a flood destroyed many, and his diary was never returned."
+          },
+          {
+            "id": "C",
+            "textEn": "He wrote only in Coptic, so no one has been able to read his notes."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「書き留めていたなら、読めるはずでしょう」と彼女は言い張ります。二つの記録を合わせてください。マリエット自身の記録が、これほど少ししか残っていないのはなぜでしょう？",
+      "optionsJa": {
+        "A": "何も書き留めなかった。棺のことしか気にかけていなかった。",
+        "B": "記録は書いたが、洪水が多くを失わせ、日誌は返されなかった。",
+        "C": "コプト語でしか書かなかったので、誰も記録を読めずにいる。"
+      }
+    },
+    "eg_cairo_serapeum_lost_notes@A2": {
+      "source": {
+        "questionEn": "'If he wrote it, we could read it,' she says. Think about the two records together. Why are so few of Mariette's notes left?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "He never wrote anything; he only cared about the coffins."
+          },
+          {
+            "id": "B",
+            "textEn": "He wrote notes, but a flood took many, and his diary never came back."
+          },
+          {
+            "id": "C",
+            "textEn": "He wrote only in Coptic, so nobody can read his notes."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「書いたのなら、読めるはず」と彼女は言います。二つの記録を合わせて考えてください。マリエットの記録が少ししか残っていないのはなぜでしょう？",
+      "optionsJa": {
+        "A": "何も書かなかった。棺のことしか気にかけていなかった。",
+        "B": "記録は書いたが、洪水が多くを奪い、日誌は戻ってこなかった。",
+        "C": "コプト語でしか書かなかったので、誰も記録を読めない。"
+      }
+    },
+    "eg_cairo_serapeum_lost_notes@B2": {
+      "source": {
+        "questionEn": "'Had he written it down, we could read it today,' she maintains. Taking both records together, why do so few of Mariette's own notes survive?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "He never committed anything to paper; the coffins were all he cared about."
+          },
+          {
+            "id": "B",
+            "textEn": "He did write, but a flood ruined much of it, and his diary was never returned."
+          },
+          {
+            "id": "C",
+            "textEn": "He wrote solely in Coptic, so his notes have remained unreadable to this day."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「書き留めていたなら、今日でも読めたはずよ」と彼女は主張します。二つの記録を合わせると、マリエット自身の記録がこれほど少ししか残っていないのはなぜでしょう？",
+      "optionsJa": {
+        "A": "何一つ紙に書き留めなかった。棺のことしか気にかけていなかった。",
+        "B": "書きはしたが、洪水がその多くをだめにし、日誌は返されなかった。",
+        "C": "コプト語だけで書いたので、記録は今日まで読めないままになっている。"
+      }
     }
   }
 }

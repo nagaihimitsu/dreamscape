@@ -181,6 +181,13 @@
       "titleJa": "呪いの最終章",
       "descriptionJa": "タハリールの博物館の前庭で、作家のエドマンドが、呪いの本の最終章の証拠を確かめてくれと言う。",
       "actionLabelJa": "エジプト考古学博物館へ行く"
+    },
+    {
+      "battleId": "eg_cairo_special_c_serapeum",
+      "requiredEpisodeIds": [],
+      "titleJa": "日誌のない回廊",
+      "descriptionJa": "サッカラの砂の下、聖なる牛の回廊の入口で、ドイツから来た女性が手帳の一節を探している。",
+      "actionLabelJa": "セラペウムへ行く"
     }
   ]
 }
