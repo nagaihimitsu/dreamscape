@@ -14,6 +14,7 @@ import { nameCutIn, speakerPlate } from "../components/speaker-plate";
 import type { EncounterScreenView } from "../features/journey/EncounterScreen";
 import type { EncounterOnScreen } from "./scene-on-screen";
 
+import { t } from "../i18n";
 /** What EncounterScreen shows of the encounter on screen (pure: GameApp reads it from the game at each render). */
 export function encounterScreenView(game: GameState, encounter: EncounterOnScreen): EncounterScreenView {
   const { active: activeEncounter, definition: currentEncounter, person: encounterPerson, landmark: encounterLandmark,
@@ -78,17 +79,17 @@ export function encounterScreenView(game: GameState, encounter: EncounterOnScree
     ended: encounterCanFinish(game),
     // On a running tour (stage 2a) the visit's last scene leads on to the tour's next step; a leg's scenes (stage 3) lead on with
     // the tour. On a booked tour's morning (the hotel's scenes after waking) the last scene leads to the tour's start.
-    finishLabel: (game.occasion?.kind === "tour" ? "ツアーを続ける" : undefined) ??
-      ({ observe: "観光に戻る", onward: "先へ進む" } as const)[encounterLeadsOnward(game) || "none" as never] ??
-      (game.tour?.status === "running" ? "ツアーを続ける"
-        : game.tour?.status === "booked" && game.occasion?.kind === "hotel" && game.occasion.ran.includes("sleep") ? "ツアーに出発する" : undefined),
+    finishLabel: (game.occasion?.kind === "tour" ? t("ツアーを続ける") : undefined) ??
+      ({ observe: t("観光に戻る"), onward: t("先へ進む") } as const)[encounterLeadsOnward(game) || "none" as never] ??
+      (game.tour?.status === "running" ? t("ツアーを続ける")
+        : game.tour?.status === "booked" && game.occasion?.kind === "hotel" && game.occasion.ran.includes("sleep") ? t("ツアーに出発する") : undefined),
     badgeJa: tourSceneBadge(game),
     quiz: (activeEncounter.phase === "quiz" || activeEncounter.phase === "feedback") && currentEncounter.quiz ? {
       id: currentEncounter.quiz.question.id,
       questionEn: currentEncounter.quiz.question.questionEn,
       questionJa: currentEncounter.quiz.translations.questionJa,
       options: currentEncounter.quiz.question.options.map((option, index) => ({ index, textEn: option.textEn, translationJa: currentEncounter.quiz!.translations.options[option.id] })),
-      result: encounterFeedback ? `${encounterFeedback.correct ? "正解" : "不正解"}。${encounterFeedback.explanationJa}` : undefined,
+      result: encounterFeedback ? (encounterFeedback.correct ? t("正解。{explanation}", { explanation: encounterFeedback.explanationJa }) : t("不正解。{explanation}", { explanation: encounterFeedback.explanationJa })) : undefined,
     } : undefined,
   };
 }

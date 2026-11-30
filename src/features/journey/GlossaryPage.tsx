@@ -5,6 +5,7 @@ import { GlossaryEntryDialog } from "./LineEntryDialog";
 import { glossaryBook, glossaryProgress, glossaryProgressSpoken } from "./glossary-book";
 import "./glossary.css";
 import { served } from "../../components/served";
+import { t } from "../../i18n";
 
 const photoOf = (term: ListedTerm) => tourismAssets.find((asset) => asset.id === term.imageId);
 
@@ -28,8 +29,8 @@ export function GlossaryPage({ journeyId, met, newIds, revealAll = false }: {
       <p className="glossary-progress" data-testid="glossary-progress">
         <span aria-hidden="true">{glossaryProgress(book)}</span><span className="sr-only">{glossaryProgressSpoken(book)}</span>
       </p>
-      {revealAll && <p className="fine-print glossary-debug-note">Debug：まだ出会っていない言葉も「未入手」の印を付けて出しています。</p>}
-      {book.met === 0 && !revealAll && <p className="glossary-empty">物語で初めて出会った言葉が、写真と一緒にここに入ります。</p>}
+      {revealAll && <p className="fine-print glossary-debug-note">{t("Debug：まだ出会っていない言葉も「未入手」の印を付けて出しています。")}</p>}
+      {book.met === 0 && !revealAll && <p className="glossary-empty">{t("物語で初めて出会った言葉が、写真と一緒にここに入ります。")}</p>}
       {book.groups.map((group) => <section key={group.category} className="glossary-group" aria-labelledby={`glossary-group-${group.category}`}>
         <h3 id={`glossary-group-${group.category}`}>
           {group.titleJa}<span className="glossary-group-count" aria-hidden="true">{group.met} / {group.cards.length}</span>
@@ -43,12 +44,12 @@ export function GlossaryPage({ journeyId, met, newIds, revealAll = false }: {
                   onClick={() => setOpened({ term, met: isMet })}>
                   <span className="glossary-card-photo">{photo && <img src={served(photo.path)} alt="" loading="lazy" decoding="async" />}</span>
                   <span className="glossary-card-name">{term.nameJa}</span>
-                  {isNew && <><span className="glossary-card-new" aria-hidden="true">NEW</span><span className="sr-only">、新しい言葉</span></>}
-                  {!isMet && <span className="glossary-card-unmet">未入手</span>}
+                  {isNew && <><span className="glossary-card-new" aria-hidden="true">NEW</span><span className="sr-only">{t("、新しい言葉")}</span></>}
+                  {!isMet && <span className="glossary-card-unmet">{t("未入手")}</span>}
                 </button>
                 : <div className="glossary-card glossary-card-empty" data-testid={`glossary-card-${term.id}`}>
-                  <span className="glossary-card-photo" aria-hidden="true">？</span>
-                  <span className="sr-only">まだ出会っていない言葉</span>
+                  <span className="glossary-card-photo" aria-hidden="true">{t("？")}</span>
+                  <span className="sr-only">{t("まだ出会っていない言葉")}</span>
                 </div>}
             </li>;
           })}

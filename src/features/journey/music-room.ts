@@ -4,6 +4,7 @@ import type { SceneAudio } from "../../content/scene-audio";
 import type { SceneAt } from "../../content/scene-schemas";
 import { knotAddress } from "../../content/story-address";
 import type { RoomScene } from "../../domain/scene-completed";
+import { t } from "../../i18n";
 
 // 旅の音楽室 (2026-11-13 user decision): the tracks and the heroine's voiced lines the player has already heard, derived
 // from what the game and this device keep (no new saved data): the tracks of the places visited and the `# bgm:` of the
@@ -42,18 +43,18 @@ export type SceneNames = {
 
 /** Where and when a moment of `# at:` happens, in words (an untitled scene's group name). */
 function momentLabelJa(at: SceneAt, cityId: string, names: SceneNames): string {
-  if ("visit" in at) return at.visit === "any" ? `${names.city(cityId)}の観光地で` : `${names.landmark(at.visit)}で`;
-  if ("place" in at) return `${names.place(cityId, at.place)}で`;
-  if ("date" in at) return `デート「${names.date(at.date)}」で`;
-  if ("finale" in at) return `${names.city(at.finale)}のフィナーレで`;
-  if ("epilogue" in at) return `${names.city(at.epilogue)}のエピローグで`;
-  if ("depart" in at) return `${names.city(at.depart)}を発つ日`;
-  if ("arrive" in at) return `${names.city(at.arrive)}に着いた日`;
-  if ("hotel" in at) return `${names.city(cityId)}のホテルで`;
-  if ("trip" in at) return `${names.city(cityId)}の移動中に`;
-  if ("ticket" in at) return `${names.place(cityId, at.ticket)}の窓口で`;
-  if ("shop" in at) return `${names.city(cityId)}の店で`;
-  return `${names.tour(at.tour)}で`;
+  if ("visit" in at) return at.visit === "any" ? t("{city}の観光地で", { city: names.city(cityId) }) : t("{place}で", { place: names.landmark(at.visit) });
+  if ("place" in at) return t("{place}で", { place: names.place(cityId, at.place) });
+  if ("date" in at) return t("デート「{date}」で", { date: names.date(at.date) });
+  if ("finale" in at) return t("{city}のフィナーレで", { city: names.city(at.finale) });
+  if ("epilogue" in at) return t("{city}のエピローグで", { city: names.city(at.epilogue) });
+  if ("depart" in at) return t("{city}を発つ日", { city: names.city(at.depart) });
+  if ("arrive" in at) return t("{city}に着いた日", { city: names.city(at.arrive) });
+  if ("hotel" in at) return t("{city}のホテルで", { city: names.city(cityId) });
+  if ("trip" in at) return t("{city}の移動中に", { city: names.city(cityId) });
+  if ("ticket" in at) return t("{place}の窓口で", { place: names.place(cityId, at.ticket) });
+  if ("shop" in at) return t("{city}の店で", { city: names.city(cityId) });
+  return t("{place}で", { place: names.tour(at.tour) });
 }
 
 /**
@@ -66,17 +67,17 @@ function momentLabelJa(at: SceneAt, cityId: string, names: SceneNames): string {
 export function sceneGroup(scene: Pick<RoomScene, "id" | "main" | "at" | "cityId" | "title">, names: SceneNames): SceneGroup {
   const main = scene.main;
   if (main) {
-    const labelJa = "guide" in main ? `${names.landmark(main.guide)}の案内`
+    const labelJa = "guide" in main ? t("{place}の案内", { place: names.landmark(main.guide) })
       : "battle" in main ? names.battle(main.battle)
       : "date" in main ? names.date(main.date)
-      : "epilogue" in main ? `${names.city(main.epilogue)}のエピローグ`
-      : `${names.city(main.arrival)}に到着`;
+      : "epilogue" in main ? t("{city}のエピローグ", { city: names.city(main.epilogue) })
+      : t("{city}に到着", { city: names.city(main.arrival) });
     return { key: scene.id, labelJa };
   }
   if (scene.title) return { key: scene.id, labelJa: scene.title };
   const at = scene.at[0];
   // The name says the city and the place or moment, so the scenes it names together are one group (a tour's legs and steps too).
-  const labelJa = at ? momentLabelJa(at, scene.cityId, names) : `${names.city(scene.cityId)}で`;
+  const labelJa = at ? momentLabelJa(at, scene.cityId, names) : t("{city}で", { city: names.city(scene.cityId) });
   return { key: `at:${labelJa}`, labelJa };
 }
 
@@ -115,7 +116,10 @@ export function heardTracks<S extends RoomScene>({ play, visitedPlaceIds, scenes
     for (const address of sceneAddresses(scene))
       for (const trackId of audio.stories[address]?.bgm ?? []) add(inScenes, trackId, sceneLabel(scene));
   const placeTracks = new Set(play ? [play.place, ...Object.values(play.places)] : []);
-  const listed = (names: readonly string[]) => `${names.slice(0, TRACK_LABEL_USES).join("、")}${names.length > TRACK_LABEL_USES ? "など" : ""}`;
+  const listed = (names: readonly string[]) => {
+    const shown = names.slice(0, TRACK_LABEL_USES).join(t("、"));
+    return names.length > TRACK_LABEL_USES ? t("{names}など", { names: shown }) : shown;
+  };
   const tracks = order.flatMap((id) => {
     const words = labelOf(id);
     if (words === undefined) return [];
@@ -124,7 +128,7 @@ export function heardTracks<S extends RoomScene>({ play, visitedPlaceIds, scenes
   // Two tracks heard in the same scenes only would read alike: 「（その1）」「（その2）」 tell them apart.
   const count = (labelJa: string) => tracks.filter((track) => track.labelJa === labelJa).length;
   return tracks.map((track, index) => count(track.labelJa) < 2 ? track
-    : { ...track, labelJa: `${track.labelJa}（その${tracks.slice(0, index + 1).filter((other) => other.labelJa === track.labelJa).length}）` });
+    : { ...track, labelJa: t("{label}（その{number}）", { label: track.labelJa, number: tracks.slice(0, index + 1).filter((other) => other.labelJa === track.labelJa).length }) });
 }
 
 /**

@@ -11,7 +11,8 @@ import { VOICE_RATE_DEFAULT, clampVoiceRate, parseVoiceRate } from "../audio/voi
  * of a save, a backup, the English notes or Debug's own memory storage, and
  * neither 「保存データの消去」 nor 「古い保存データの整理」 touches it.
  */
-export const DEBUG_MODE_KEY = "dreamscape.debug-mode.v1";
+import { DEBUG_MODE_KEY } from "./debug-mode-key";
+export { DEBUG_MODE_KEY };
 
 /**
  * The id of the sheet under a Debug session's bar (src/dev/DebugMode.tsx) where the game puts its Debug panels

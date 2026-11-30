@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { defineMiniGame } from "../contract";
+import { t } from "../../i18n";
 
 /**
  * `raju_haggle` (a skin of `step_pick` with moods): Raju's treasure map at Jaigarh's gate (2026-11-13), the staring contest
@@ -30,32 +31,32 @@ import { defineMiniGame } from "../contract";
 export const rajuHaggle = defineMiniGame({
   id: "raju_haggle",
   engine: "step_pick",
-  titleJa: "地図の値段",
+  titleJa: t("地図の値段"),
   howToJa: "ラージューとにらめっこ。目が泳いだ時に「じっと見る」と効き、2回で地図の値段が₹50・₹40・₹30と下がる。胸を張っている時に見ると、むくれる（3回でへそを曲げて売ってくれない）。₹40では背を向けて振り返る、ふりもする。「この値段で」で決めるか、「やめておく」（5〜15秒）",
   // An attitude, not a skill: no finish word, flash or sound, no ★, no practice. Her face (and a word where the story
   // has none of hers next) on the result card: the deals at ₹40 and ₹30 go on at once with her own delight, so the card
   // shows her face only.
   outcomes: [
-    { id: "buy_map", labelJa: "言い値の₹50で買った", noteJa: "最初の値段で決めた（払えないときは ₹40 に）", fallback: "fair_map",
-      finishJa: null, reaction: { kind: "cheer", linesJa: ["やった、地図！"] } },
-    { id: "fair_map", labelJa: "₹40で話がまとまった", noteJa: "目が泳いだ時に2回見て、₹40で決めた（払えないときは ₹30 に）", fallback: "haggle_map",
+    { id: "buy_map", labelJa: t("言い値の₹50で買った"), noteJa: "最初の値段で決めた（払えないときは ₹40 に）", fallback: "fair_map",
+      finishJa: null, reaction: { kind: "cheer", linesJa: [t("やった、地図！")] } },
+    { id: "fair_map", labelJa: t("₹40で話がまとまった"), noteJa: "目が泳いだ時に2回見て、₹40で決めた（払えないときは ₹30 に）", fallback: "haggle_map",
       finishJa: null, reaction: { kind: "cheer" } },
-    { id: "haggle_map", labelJa: "₹30まで値切った", noteJa: "目が泳いだ時に4回見るか、背を向けて振り返った所を見抜いて、₹30で決めた（払えないときは買わない）", fallback: "decline_map",
+    { id: "haggle_map", labelJa: t("₹30まで値切った"), noteJa: "目が泳いだ時に4回見るか、背を向けて振り返った所を見抜いて、₹30で決めた（払えないときは買わない）", fallback: "decline_map",
       finishJa: null, reaction: { kind: "laugh" } },
-    { id: "decline_map", labelJa: "地図は買わなかった", noteJa: "「やめておく」を押した、胸を張っている時や₹30で3回見てラージューがへそを曲げた、または12秒何もしなかった",
-      finishJa: null, reaction: { kind: "oops", linesJa: ["地図、ちょっと見たかったな"] } },
+    { id: "decline_map", labelJa: t("地図は買わなかった"), noteJa: "「やめておく」を押した、胸を張っている時や₹30で3回見てラージューがへそを曲げた、または12秒何もしなかった",
+      finishJa: null, reaction: { kind: "oops", linesJa: [t("地図、ちょっと見たかったな")] } },
   ],
   defaultAuto: "fair_map",
   params: () => z.object({}).strict(),
   examples: [{}],
-  startJa: "値段を聞く",
-  hintJa: "目が泳いだ時に「じっと見る」と値段が下がる。胸を張っている時に見ると、むくれる",
-  goalJa: "顔を読んで、目が泳いだ時に「じっと見る」。決めたら「この値段で」（胸を張っている時は、むくれる）",
+  startJa: t("値段を聞く"),
+  hintJa: t("目が泳いだ時に「じっと見る」と値段が下がる。胸を張っている時に見ると、むくれる"),
+  goalJa: t("顔を読んで、目が泳いだ時に「じっと見る」。決めたら「この値段で」（胸を張っている時は、むくれる）"),
   controls: "tap",
   durationSec: 10,
   music: "scene",
   timed: true,
-  keysJa: "Tab で選び、Enter・Space で押す（最初は「じっと見る」）",
+  keysJa: t("Tab で選び、Enter・Space で押す（最初は「じっと見る」）"),
   sounds: ["ui_page", "stamp", "ui_tap", "snatch", "footstep"],
   quietScene: false,
   art: [],

@@ -1,9 +1,10 @@
+import { t } from "../i18n";
 /** What a source supports, as its pill names it (AGENTS.md: facts, interpretations, hypotheses and legends kept apart). */
 export const claimLabels: Record<string, string> = {
-  documented_fact: "確認された事実",
-  interpretation: "美術史の解釈",
-  hypothesis: "学説・仮説",
-  legend: "伝承",
+  documented_fact: t("確認された事実"),
+  interpretation: t("美術史の解釈"),
+  hypothesis: t("学説・仮説"),
+  legend: t("伝承"),
 };
 
 export interface SourceNote {

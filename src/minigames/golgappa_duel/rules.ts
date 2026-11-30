@@ -3,6 +3,7 @@ import {
   rhythmTapFairness, rhythmTapPick, rhythmTapRules, rhythmTapSteps, rhythmTapVsPartner, type RhythmTapPhrase, type RhythmTapRecord,
   type RhythmTapSummary, type RhythmTapTuning,
 } from "../engines/rhythm_tap/engine";
+import { t } from "../../i18n";
 
 // The golgappa duel's rules (docs/13 2.4): a rhythm_tap skin. The vendor's hand is written as phrases, each at its own
 // pace (round 3, 2026-11-14: no longer one even speed-up): it gives hers (`h`), then the player's (`y`: the beats), now
@@ -121,7 +122,7 @@ export interface GolgappaGame {
  */
 export function golgappaRating(summary: RhythmTapSummary, outcome: GolgappaOutcome): MiniGameRating {
   const stars = outcome === "choke" || outcome === "you_first" ? 1 : outcome === "outlast" && golgappaClean(summary) ? 3 : 2;
-  return { stars, scoreJa: `${summary.hits}個食べた・ぴったり${summary.perfects}${summary.fooled ? `・つられた${summary.fooled}` : ""}` };
+  return { stars, scoreJa: summary.fooled ? t("{hits}個食べた・ぴったり{perfects}・つられた{fooled}", { hits: summary.hits, perfects: summary.perfects, fooled: summary.fooled }) : t("{hits}個食べた・ぴったり{perfects}", { hits: summary.hits, perfects: summary.perfects }) };
 }
 
 /** Nothing left in the bowl (no miss, no full choke gauge) and no feint bitten at: the clean play ★3 asks for past her. */
@@ -134,8 +135,8 @@ function golgappaClean(summary: RhythmTapSummary): boolean {
  * default, done perfectly, is ★2: it says why in a few words). None for ★3 or ★1.
  */
 export function golgappaDetail(summary: RhythmTapSummary, outcome: GolgappaOutcome): string | undefined {
-  if (outcome === "together") return "★3は彼女より長く、残さず・つられずに";
-  if (outcome === "outlast" && !golgappaClean(summary)) return "★3は残さず・つられずに";
+  if (outcome === "together") return t("★3は彼女より長く、残さず・つられずに");
+  if (outcome === "outlast" && !golgappaClean(summary)) return t("★3は残さず・つられずに");
   return undefined;
 }
 

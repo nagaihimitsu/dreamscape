@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { battles, dates, episodes, getCityContent, getCityShop, getTour, landmarks } from "../content";
 import { landmarkParts } from "../content/tourism-schemas";
 import { decidesConfession } from "../content/schemas";
@@ -226,8 +227,8 @@ export function momentStepAvailability(state: GameState, sceneId: string): Avail
   const scene = placeSceneById(sceneId);
   const battleId = scene && momentQuizBattle(scene);
   if (!scene || !battleId) return momentSceneAvailability(state, sceneId);
-  if (!meets(state, scene.when)) return { available: false, reason: "時点の条件を満たしていません。" };
-  if (scene.repeat === "once" && battlePlayed(state, battleId)) return { available: false, reason: "もう遊んだクイズです。" };
+  if (!meets(state, scene.when)) return { available: false, reason: t("時点の条件を満たしていません。") };
+  if (scene.repeat === "once" && battlePlayed(state, battleId)) return { available: false, reason: t("もう遊んだクイズです。") };
   return momentBattleAvailability(state, battleId);
 }
 /** A scene step of the occasion can start now. */
@@ -416,7 +417,7 @@ function moveTiming(state: Readonly<GameState>, to: string, route: { mode: strin
   const start = state.travel.activeEvent?.endMinute ?? state.travel.minute;
   const arrival = start + route.minutes;
   const homes = getTravelHomeRoutes(state as GameState, to).sort(compareRouteCost);
-  if (!homes.length) return { reason: "移動・入場や帰りのための旅行予算が足りません。" };
+  if (!homes.length) return { reason: t("移動・入場や帰りのための旅行予算が足りません。") };
   const event = eventId === null ? undefined : getTravelEventDefinition(state as GameState, eventId);
   const place = getCityContent(state.currentCityId).travel.places.find((item) => item.id === to);
   if (event && place) {
@@ -457,7 +458,7 @@ export function planThen(state: Readonly<GameState>, then: SceneThen, sceneId: s
   // A running tour (tour stage 2a) goes on from its visit: no then: leaves it. A booked tour starts the morning after its night:
   // a then: of the hotel's scenes after waking does not run, so the start is never skipped (A20).
   const tour = state.tour;
-  if (tour?.status === "running") return { ok: false, reason: "epilogue" in then ? "ツアーの途中ではエピローグに進めません。" : "ツアーの途中では移動できません。" };
+  if (tour?.status === "running") return { ok: false, reason: "epilogue" in then ? t("ツアーの途中ではエピローグに進めません。") : t("ツアーの途中では移動できません。") };
   if (tour?.status === "booked" && state.travel.day === tour.bookedDay + 1) return { ok: "still" };
   // What a booked tour keeps back for its event steps (tourKeepBack) is not spent by the then: either.
   const kept = tourKeepBack(state);
@@ -468,17 +469,17 @@ export function planThen(state: Readonly<GameState>, then: SceneThen, sceneId: s
     const epilogue = mainScene({ epilogue: state.currentCityId });
     const money = Math.max(0, -(epilogue?.done.money ?? 0));
     const reserve = epilogueReturnFare(state);
-    if (reserve === "none") return { ok: false, reason: "ここからホテルへ帰る経路がありません。" };
-    if (reserve === "late") return { ok: false, reason: "今日はホテルへの帰路を含めると時間が足りません。" };
+    if (reserve === "none") return { ok: false, reason: t("ここからホテルへ帰る経路がありません。") };
+    if (reserve === "late") return { ok: false, reason: t("今日はホテルへの帰路を含めると時間が足りません。") };
     // (Until it runs, the fare home of today stays kept back too: every save in between keeps it.)
-    if (state.travelBudget - paying < Math.max(state.travel.returnReserve, reserve + money)) return { ok: false, reason: "エピローグでの支払いや帰りのための旅行予算が足りません。" };
+    if (state.travelBudget - paying < Math.max(state.travel.returnReserve, reserve + money)) return { ok: false, reason: t("エピローグでの支払いや帰りのための旅行予算が足りません。") };
     return { ok: true, plan: { epilogue: true, sceneId }, cost: 0 };
   }
   const from = state.travel.currentPlaceId;
   const routes = getUsableRoutes(state as GameState).filter((route) => route.fromPlaceId === from && route.toPlaceId === then.move &&
     (!then.by || route.mode === then.by)).sort((left, right) => (left.mode === WALK_MODE_ID ? -1 : 0) - (right.mode === WALK_MODE_ID ? -1 : 0) || left.cost - right.cost);
   const route = from === then.move ? { mode: then.by ?? WALK_MODE_ID, cost: 0, minutes: 0 } : routes[0];
-  if (!route) return { ok: false, reason: "この移動経路はまだ利用できません。" };
+  if (!route) return { ok: false, reason: t("この移動経路はまだ利用できません。") };
   const timing = moveTiming(state, then.move, route, mainEventAt(state, then.move)?.id ?? null);
   if ("reason" in timing) return { ok: false, reason: timing.reason };
   // A main part there that cannot open now (its time, windows or closed day) is not opened: the visit opens without it.
@@ -487,7 +488,7 @@ export function planThen(state: Readonly<GameState>, then: SceneThen, sceneId: s
   const payments = event ? mainPartPayments(state, event.id) : { money: 0 };
   const cost = route.cost + admission;
   if (state.travelBudget - paying - cost < Math.max(state.travel.returnReserve, timing.fare + payments.money))
-    return { ok: false, reason: "移動・入場や帰りのための旅行予算が足りません。" };
+    return { ok: false, reason: t("移動・入場や帰りのための旅行予算が足りません。") };
   return { ok: true, plan: { move: then.move, modeId: route.mode, minutes: route.minutes, eventId: event?.id ?? null, sceneId }, cost };
 }
 

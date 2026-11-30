@@ -8,6 +8,7 @@ import {
   type MonkeyCatchOutcome, type MonkeyCatchParams, type MonkeyPlan, type MonkeyTuning, type MonkeyWarmupPlan,
 } from "./rules";
 import "./skin.css";
+import { t } from "../../i18n";
 
 // The catch's field (a cue_tap skin): the player at the foot of the gate's wall, looking up. The monkey sits on the wall's
 // edge holding the thing out (the tag's `thing`: a small bottle, or sunglasses) and teases (rules.ts monkeyPlan): its arm
@@ -253,7 +254,7 @@ const IMPACTS: Readonly<Record<MonkeyCatchOutcome, { stopMs?: number; burst?: { 
 };
 
 /** The heroine's one word while the play goes on (unvoiced): as the first shell falls past the open hands, she laughs. */
-const SHELL_LINE_JA = "殻だった。セーフ";
+const SHELL_LINE_JA = t("殻だった。セーフ");
 
 /** The monkey after the play: it bobs (the catch impressed it), or leans over the edge to see where the thing went. */
 type MonkeyReact = "cheer" | "peer";
@@ -517,12 +518,12 @@ export function monkeyCatchSkinFor(tuning: MonkeyTuning): CueTapSkin<MonkeyCatch
   return {
     tuning: (params) => courseOf(params).tuning,
     rules: monkeyCatchRulesFor(tuning),
-    hintJa: "落とし物が輪に届く瞬間に「受け止める」",
-    actionJa: "受け止める",
-    actionHintJa: "猿の手から離れて落ちてくる落とし物が、両手の上の輪に届くのに合わせて押します。猿はからかって、腕だけ振ったり、殻を落としたり、取り返したりします。",
+    hintJa: t("落とし物が輪に届く瞬間に「受け止める」"),
+    actionJa: t("受け止める"),
+    actionHintJa: t("猿の手から離れて落ちてくる落とし物が、両手の上の輪に届くのに合わせて押します。猿はからかって、腕だけ振ったり、殻を落としたり、取り返したりします。"),
     // The practice's one plain drop: no teasing.
-    practiceActionHintJa: "猿の手から離れて落ちてくる落とし物が、両手の上の輪に届くのに合わせて押します。",
-    autoJa: "おまかせで受け止めています",
+    practiceActionHintJa: t("猿の手から離れて落ちてくる落とし物が、両手の上の輪に届くのに合わせて押します。"),
+    autoJa: t("おまかせで受け止めています"),
     // The play ends as it meets the hands (a catch, a bounce) or goes past them, the host's finish over it…
     impactAt: ({ outcome, tapMs }, _still, params) => impactOf(outcome, tapMs, courseOf(params)),
     // …and the field goes on: the catch settling in the hands (the monkey on the wall reacting), the bounce off the

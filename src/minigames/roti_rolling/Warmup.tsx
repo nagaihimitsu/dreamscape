@@ -3,6 +3,7 @@ import { shapePath, type ShapeDragFieldProps, type ShapeDragSkin } from "../engi
 import type { ShapeRollMark } from "../engines/shape_drag/engine";
 import { ROTI_WARMUP, type RotiOutcome, type RotiParams } from "./rules";
 import { RotiArrow, RotiBoardFace, RotiDough, RotiPinAtRest, RotiPinRolling, RotiTable, softOutline, useRotiEnd, useRotiPress } from "./Skin";
+import { t } from "../../i18n";
 
 // Practice's field (rules.ts ROTI_WARMUP; 2026-11-16): the same table, board, dough and pin as the real roti's, and only
 // the stroke to learn. A smaller ball and an arrow that never burns down: up the board first (a push away), then across
@@ -53,12 +54,12 @@ export const rotiWarmupSkin: ShapeDragSkin<RotiParams, RotiOutcome> = {
   tuning: ROTI_WARMUP.tuning,
   classifier: ROTI_WARMUP.shapes,
   rules: ROTI_WARMUP.rules,
-  hintJa: "矢印の向きに、指で生地をなぞって伸ばす",
-  doneJa: "できた",
-  doneHintJa: "練習を終えるときに押します。押さなくても、二回伸ばすと終わります。",
-  autoJa: "おまかせで伸ばしています",
+  hintJa: t("矢印の向きに、指で生地をなぞって伸ばす"),
+  doneJa: t("できた"),
+  doneHintJa: t("練習を終えるときに押します。押さなくても、二回伸ばすと終わります。"),
+  autoJa: t("おまかせで伸ばしています"),
   noteJa: () => null,
-  notReadyJa: "まず生地をなぞって伸ばそう",
+  notReadyJa: t("まず生地をなぞって伸ばそう"),
   strokeSound: "cloth_grab",
   Backdrop: WarmupBackdrop,
   Board: WarmupBoard,

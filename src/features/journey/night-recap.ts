@@ -4,6 +4,7 @@ import { nightLineJa, todayRoute } from "../../domain/day-end";
 import type { GameState } from "../../domain/game";
 import { withNames } from "../romance/names";
 import { placeDisplayName } from "./travel-labels";
+import { t } from "../../i18n";
 
 /** A stop of today's route: its place and its name as the screens write it (the hotel is 「ホテル」). */
 export type RouteStop = { place: TravelPlace; nameJa: string };
@@ -123,5 +124,5 @@ export function nudgeMarksApart(boxes: readonly MarkBox[], gap = 2, rounds = 50)
 
 /** Today's route said in words (the card's live region): 「今日の道のり：ホテル、時計塔、朝市。」 */
 export function routeSentenceJa(route: readonly RouteStop[]): string {
-  return route.length > 1 ? `今日の道のり：${route.map((stop) => stop.nameJa).join("、")}。` : "";
+  return route.length > 1 ? t("今日の道のり：{stops}。", { stops: route.map((stop) => stop.nameJa).join(t("、")) }) : "";
 }

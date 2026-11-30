@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { getCityContent, getCityTours, getTour, type Tour, type TourLeg, type TourOffer, type TourStep } from "../content";
 import { fnvHash } from "../content/fingerprint";
 import { getJourneyForCity } from "../content/journeys";
@@ -104,9 +105,9 @@ export function getTourOffers(state: GameState): TourOfferChoice[] {
       place.id === travel.events.find((event) => event.id === step.eventId)?.placeId)).find((place) => place?.closedWeekdays?.includes(tomorrow));
     return tour.offers.filter((offer) => meets(state, offer.when) && (!offer.placeIds || offer.placeIds.includes(state.travel.currentPlaceId)))
       .map((offer) => {
-        const short = state.travelBudget < offer.price ? "旅行予算が足りません。"
-          : usableMoney(state) - offer.price - lodging < payments.money ? "帰りの交通費を確保しているため、今は予約できません。" : "";
-        const reason = closed ? `明日は${closed.nameJa}が休みのため、このツアーは催行されません。` : short;
+        const short = state.travelBudget < offer.price ? t("旅行予算が足りません。")
+          : usableMoney(state) - offer.price - lodging < payments.money ? t("帰りの交通費を確保しているため、今は予約できません。") : "";
+        const reason = closed ? t("明日は{name}が休みのため、このツアーは催行されません。", { name: closed.nameJa }) : short;
         return { tour, offer, available: !reason, reason, shortOfMoney: short !== "" };
       });
   });
@@ -130,7 +131,7 @@ export function cancelTourBooking(state: GameState, expectedRevision: number): G
 
 /** The scene label's tag while a tour runs: 「ツアー・見学」 at its visit (guide, battle, scenes), 「ツアー」 at a leg's scenes (tour stage 3). */
 export const tourSceneBadge = (state: Pick<GameState, "tour" | "occasion">): string | undefined =>
-  (state.tour?.status !== "running" ? undefined : state.occasion?.kind === "tour" ? "ツアー" : "ツアー・見学");
+  (state.tour?.status !== "running" ? undefined : state.occasion?.kind === "tour" ? t("ツアー") : t("ツアー・見学"));
 
 /**
  * The leg the party is riding (tour stages 2b, 3): its narration has begun and its move has not happened yet (the narration and the

@@ -7,6 +7,7 @@ import { LocalWordBody } from "../learning/LocalWords";
 import "./glossary.css";
 import "../learning/local-words.css";
 import { served } from "../../components/served";
+import { t } from "../../i18n";
 
 
 /**
@@ -25,14 +26,14 @@ export function GlossaryEntryDialog({ term, met = true, onClose }: { term: Liste
     {photo && <img className="glossary-entry-photo" src={served(photo.path)} alt={photo.altJa} data-testid="glossary-entry-photo" />}
     {photo && photoNote(term) && <p className="glossary-entry-photo-note" data-testid="glossary-entry-photo-note">{photoNote(term)}</p>}
     <p className="glossary-entry-line">{term.lineJa}</p>
-    {!met && <p className="fine-print">Debug：この言葉には、まだ出会っていません。</p>}
+    {!met && <p className="fine-print">{t("Debug：この言葉には、まだ出会っていません。")}</p>}
   </Modal>;
 }
 
 /** A word of 旅のことば opened larger from a line (2026-11-28): as on its page, the word, its reading, meaning, note and sources. */
 export function LocalWordEntryDialog({ word, onClose }: { word: LocalWord; onClose: () => void }) {
   return <Modal labelledBy="local-word-entry-title" className="glossary-entry local-word-entry" onClose={onClose} closeOnBackdrop>
-    <ModalTitle id="local-word-entry-title" eyebrow="旅のことば" onClose={onClose} closeTestId="local-word-entry-close">{word.word}</ModalTitle>
+    <ModalTitle id="local-word-entry-title" eyebrow={t("旅のことば")} onClose={onClose} closeTestId="local-word-entry-close">{word.word}</ModalTitle>
     <div className="local-word"><LocalWordBody word={word} heading={false} /></div>
   </Modal>;
 }

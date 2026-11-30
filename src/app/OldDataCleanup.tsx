@@ -6,6 +6,7 @@ import {
   type KeyedStorage, type OldDataContext, type OldDataItem, type OldDataListing,
 } from "../persistence/old-data";
 
+import { t } from "../i18n";
 type Notice = { role: "status" | "alert"; text: string };
 
 function readList(storage: KeyedStorage, context: OldDataContext): OldDataListing | null {
@@ -19,7 +20,7 @@ function KeyList({ item }: { item: OldDataItem }) {
   return <ul className="old-data-keys">
     {item.keys.map((entry) => <li key={entry.key}>
       <code>{entry.key}</code>
-      <span>{entry.noteJa}{entry.backedUpAt === null ? "" : `・${backupTime(entry.backedUpAt)}に退避`}・{formatOldDataSize(entry.chars)}</span>
+      <span>{entry.noteJa}{entry.backedUpAt === null ? "" : t("・{time}に退避", { time: backupTime(entry.backedUpAt) })}・{formatOldDataSize(entry.chars)}</span>
     </li>)}
   </ul>;
 }
@@ -80,13 +81,13 @@ export function OldDataCleanup({ storage, context, onClose }: { storage: KeyedSt
     pressed.current = false;
     setWorking(false);
     if (run.status === "busy") {
-      const owner = chosenItems.find((item) => item.lock?.name === run.name)?.lock?.ownerJa ?? "選んだ旅行編";
-      reread({ role: "alert", text: `${owner}を別のタブで開いているため、何も消去しませんでした。そのタブを閉じてからやり直してください。` });
+      const owner = chosenItems.find((item) => item.lock?.name === run.name)?.lock?.ownerJa ?? t("選んだ旅行編");
+      reread({ role: "alert", text: t("{owner}を別のタブで開いているため、何も消去しませんでした。そのタブを閉じてからやり直してください。", { owner }) });
     } else if (run.status === "unsupported") {
-      reread({ role: "alert", text: "このブラウザでは別タブとの競合を防げないため、何も消去しませんでした。" });
+      reread({ role: "alert", text: t("このブラウザでは別タブとの競合を防げないため、何も消去しませんでした。") });
     } else if (run.value.ok) {
       setChosen([]);
-      reread({ role: "status", text: `消去しました（キー${run.value.removedKeys.length}個）。` });
+      reread({ role: "status", text: t("消去しました（キー{count}個）。", { count: run.value.removedKeys.length }) });
     } else {
       reread({ role: "alert", text: run.value.message });
     }
@@ -102,11 +103,11 @@ export function OldDataCleanup({ storage, context, onClose }: { storage: KeyedSt
   // the confirmation, like every confirmation, has only its two answers (Esc goes back to the list).
   return <Modal labelledBy="old-data-title" className="old-data" onClose={confirming ? back : onClose}>
     {confirming
-      ? <ModalTitle id="old-data-title" headingRef={heading}>選んだ保存データを消去しますか？</ModalTitle>
-      : <ModalTitle id="old-data-title" headingRef={heading} onClose={onClose}>古い保存データの整理</ModalTitle>}
+      ? <ModalTitle id="old-data-title" headingRef={heading}>{t("選んだ保存データを消去しますか？")}</ModalTitle>
+      : <ModalTitle id="old-data-title" headingRef={heading} onClose={onClose}>{t("古い保存データの整理")}</ModalTitle>}
     <div className="old-data-body" ref={body}>
       {confirming ? <>
-        <p>次の{chosenItems.length}件（キー{chosenKeys}個）を消去します。元には戻せません。</p>
+        <p>{t("次の{count}件（キー{keys}個）を消去します。元には戻せません。", { count: chosenItems.length, keys: chosenKeys })}</p>
         <ul className="old-data-list">
           {chosenItems.map((item) => <li key={item.id}>
             <strong>{item.titleJa}</strong>
@@ -114,35 +115,35 @@ export function OldDataCleanup({ storage, context, onClose }: { storage: KeyedSt
             <KeyList item={item} />
           </li>)}
         </ul>
-        <p className="fine-print">一覧にないデータ（開いている旅行編のセーブ、今の版で読み込めるセーブ、この版にある旅行編のクイズと旅のことばの記録、表示設定など）は残ります。選んだ旅行編を別のタブで開いている間は消去できません。</p>
+        <p className="fine-print">{t("一覧にないデータ（開いている旅行編のセーブ、今の版で読み込めるセーブ、この版にある旅行編のクイズと旅のことばの記録、表示設定など）は残ります。選んだ旅行編を別のタブで開いている間は消去できません。")}</p>
       </> : <>
-        <p>このブラウザに残っている、今のゲームでは使わない保存データです。消去するものを選んでください。</p>
+        <p>{t("このブラウザに残っている、今のゲームでは使わない保存データです。消去するものを選んでください。")}</p>
         {notice && <p className="old-data-notice" role={notice.role} ref={noticeLine} tabIndex={-1}>{notice.text}</p>}
-        {!listing ? <p role="alert">保存データを読み取れませんでした。ブラウザの保存設定を確認してください。</p>
-          : items.length === 0 ? <p>整理できる古い保存データはありません。</p>
+        {!listing ? <p role="alert">{t("保存データを読み取れませんでした。ブラウザの保存設定を確認してください。")}</p>
+          : items.length === 0 ? <p>{t("整理できる古い保存データはありません。")}</p>
           : <ul className="old-data-list">
             {items.map((item) => <li key={item.id}>
               <label className="translation-setting">
                 <input type="checkbox" checked={chosen.includes(item.id)}
                   onChange={(event) => setChosen((ids) => event.target.checked ? [...ids, item.id] : ids.filter((id) => id !== item.id))} />
-                <span><strong>{item.titleJa}</strong> <span className="old-data-size">（{formatOldDataSize(item.keys.reduce((sum, entry) => sum + entry.chars, 0))}）</span></span>
+                <span><strong>{item.titleJa}</strong> <span className="old-data-size">{t("（{size}）", { size: formatOldDataSize(item.keys.reduce((sum, entry) => sum + entry.chars, 0)) })}</span></span>
               </label>
               <p className="old-data-impact">{item.impactJa}</p>
               <KeyList item={item} />
             </li>)}
           </ul>}
-        <p className="fine-print">開いている旅行編のセーブ、今の版で読み込めるセーブ、この版にある旅行編のクイズと旅のことばの記録、表示設定などは一覧に出ず、消去しません。ほかのサイトのデータにも触れません。</p>
+        <p className="fine-print">{t("開いている旅行編のセーブ、今の版で読み込めるセーブ、この版にある旅行編のクイズと旅のことばの記録、表示設定などは一覧に出ず、消去しません。ほかのサイトのデータにも触れません。")}</p>
       </>}
     </div>
     {confirming ? <div className="old-data-actions">
       <ModalAnswers
-        cancel={<button type="button" className="secondary" onClick={back}>消去せず戻る</button>}
-        action={<ConfirmActionButton className="danger-button" disabled={working} onClick={() => void remove()}>消去する</ConfirmActionButton>} />
+        cancel={<button type="button" className="secondary" onClick={back}>{t("消去せず戻る")}</button>}
+        action={<ConfirmActionButton className="danger-button" disabled={working} onClick={() => void remove()}>{t("消去する")}</ConfirmActionButton>} />
     </div> : items.length > 0 && <div className="old-data-actions">
       <div className="modal-answers">
         <button type="button" className="danger-button" ref={removeButton} disabled={!chosenItems.length || footSettling}
-          onClick={() => { setNotice(null); setConfirming(true); setFocusRequest({ target: "heading" }); }}>選んだデータを消去する</button>
-        <p className="fine-print old-data-hint">{chosenItems.length ? `${chosenItems.length}件を選んでいます。` : "消去するものにチェックを付けると押せます。"}</p>
+          onClick={() => { setNotice(null); setConfirming(true); setFocusRequest({ target: "heading" }); }}>{t("選んだデータを消去する")}</button>
+        <p className="fine-print old-data-hint">{chosenItems.length ? t("{count}件を選んでいます。", { count: chosenItems.length }) : t("消去するものにチェックを付けると押せます。")}</p>
       </div>
     </div>}
   </Modal>;

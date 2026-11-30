@@ -1,4 +1,5 @@
 import type { MehndiSpot } from "./rules";
+import { t } from "../../i18n";
 
 // Her lines in the hidden name's look (docs/13 2.2; docs/09 for her voice): short, light, never a fixed tic, and true in
 // every branch of the story (she knows what is written and where; or she knows a secret of her own is there; or, in
@@ -10,36 +11,36 @@ import type { MehndiSpot } from "./rules";
 
 /** Her word at a wrong place (the look goes on), by the place, then before the hints; and her hint of the area. */
 export const WRONG_JA: Record<MehndiSpot, string> = {
-  index: "そこは、ただの花びら",
-  pinky: "そこは、ただの花びら",
-  peacock: "そこは、孔雀の羽だけ",
-  thumb: "そこは、ただの蔓",
-  vine: "そこは、ただの蔓",
-  wrist: "そこは、手首の飾り",
+  index: t("そこは、ただの花びら"),
+  pinky: t("そこは、ただの花びら"),
+  peacock: t("そこは、孔雀の羽だけ"),
+  thumb: t("そこは、ただの蔓"),
+  vine: t("そこは、ただの蔓"),
+  wrist: t("そこは、手首の飾り"),
 };
 /** Her first word at a wrong thing opens with this (round 2 playtest): she enjoys the mistake. Only the first (no fixed tic). */
-export const FIRST_WRONG_JA = "ふふ、";
+export const FIRST_WRONG_JA = t("ふふ、");
 /** Her warning, at the wrong thing before the hints: a promise, kept by mehndiAnswer (the next wrong point brings her hint). */
-export const AGAIN_JA = "そこでもないよ。次も外れたら、教えちゃうね";
-export const HINT_JA = "このへん、かな";
+export const AGAIN_JA = t("そこでもないよ。次も外れたら、教えちゃうね");
+export const HINT_JA = t("このへん、かな");
 /**
  * Her word at a decoration (the marks that look like writing), in turn: she sees that it is pattern, enjoys the mistake a
  * little, and notices the hand that drew it. True in every branch (in FARHANA's she does not know what Farhana hid, so the
  * third is a quiet irony); she never says that she knows what the real writing looks like.
  */
 export const DECOY_JA = [
-  "それは字じゃなくて、飾り。似てるでしょ",
-  "字の形をまねた飾り。よく見ると、少し違うの",
-  "ファルハーナさんの遊び心かな。字みたいな線、あちこちにあるね",
+  t("それは字じゃなくて、飾り。似てるでしょ"),
+  t("字の形をまねた飾り。よく見ると、少し違うの"),
+  t("ファルハーナさんの遊び心かな。字みたいな線、あちこちにあるね"),
 ] as const;
 /**
  * Her hand as the hot and cold: the lamp near the writing (she knows it is there / she does not), held long elsewhere.
  * They come again, in turn, each time the lamp comes near again or rests on another place again (2026-11-14 playtest: once
  * each, a long sweep went silent), at most once in the field's TELL_AGAIN_MS.
  */
-export const NEAR_KNOWS_JA = ["ふふ……どうかな", "……さあ、どうでしょう", "あ、そこは……ううん、なんでもない"] as const;
-export const NEAR_WONDERS_JA = ["ん？　そこ、何か……", "え、そこ？　何かある？", "……そこだけ、模様がこみいってる"] as const;
-export const LINGER_JA = ["そこ、じっと見すぎ", "そこばっかり見てる", "……そこ、そんなに気になる？"] as const;
+export const NEAR_KNOWS_JA = [t("ふふ……どうかな"), t("……さあ、どうでしょう"), t("あ、そこは……ううん、なんでもない")] as const;
+export const NEAR_WONDERS_JA = [t("ん？　そこ、何か……"), t("え、そこ？　何かある？"), t("……そこだけ、模様がこみいってる")] as const;
+export const LINGER_JA = [t("そこ、じっと見すぎ"), t("そこばっかり見てる"), t("……そこ、そんなに気になる？")] as const;
 
 /**
  * Her answer to a wrong thing or place pointed at. Her words follow what the player did, not the places the rules count

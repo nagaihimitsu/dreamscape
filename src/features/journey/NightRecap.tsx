@@ -7,6 +7,7 @@ import { whenLaidOut } from "./when-laid-out";
 import { nudgeMarksApart, routeMarks, type NightRecap, type RouteStop, type TodayWord } from "./night-recap";
 import "../battle/battle.css";
 import "./night-rest.css";
+import { t } from "../../i18n";
 
 /** The closest the route's map comes (its marks still show apart). */
 const ROUTE_MAX_ZOOM = 16;
@@ -82,9 +83,9 @@ export function TodayRouteMap({ route }: { route: readonly RouteStop[] }) {
     };
   }, [L, routeKey]);
   return <figure className="today-route" data-testid="today-route">
-    <figcaption className="today-route-title">今日の道のり</figcaption>
+    <figcaption className="today-route-title">{t("今日の道のり")}</figcaption>
     <div ref={container} className="today-route-map" />
-    {tilesFailed && <p role="status" className="today-route-error">地図を読み込めません。通信を確認してください。</p>}
+    {tilesFailed && <p role="status" className="today-route-error">{t("地図を読み込めません。通信を確認してください。")}</p>}
     <ol className="today-route-stops">
       {route.map((stop, index) => <li key={index}><span className="today-route-number" aria-hidden="true">{index + 1}</span>{stop.nameJa}</li>)}
     </ol>
@@ -97,7 +98,7 @@ export function TodayRouteMap({ route }: { route: readonly RouteStop[] }) {
  */
 export function TodayWordLine({ word }: { word: TodayWord }) {
   return <p className="today-word" data-testid="today-word">
-    <span className="today-word-label">今日の一語<span className="sr-only">：</span></span>
+    <span className="today-word-label">{t("今日の一語")}<span className="sr-only">{t("：")}</span></span>
     <span className="today-word-en" lang="en">{word.word}</span>
     <span className="today-word-meaning">{word.meaningJa}</span>
   </p>;

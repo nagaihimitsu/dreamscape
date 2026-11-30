@@ -10,6 +10,7 @@ import {
   type Choice, type PressKind, type PressResult, type PressSource, type ScrollInstruction, type SelectionTarget, type TargetChoices,
   type TravelSelection,
 } from "./travel-selection";
+import { t } from "../../i18n";
 
 /** Where a press happened: the page (the list, the small map, the band) or the expanded map's dialog. */
 export type PressScope = "page" | "dialog";
@@ -67,7 +68,7 @@ export function useTravelSelection(game: GameState, handlers: {
     return targetFor({ kind: "place", placeId });
   }
   const describe = (target: TargetChoices, openEventId: string | null) =>
-    (options.announce ?? announcement)(target, target.kind === "place" ? nameOf(target.placeId) : "ホテル", openEventId);
+    (options.announce ?? announcement)(target, target.kind === "place" ? nameOf(target.placeId) : t("ホテル"), openEventId);
 
   function apply(result: PressResult, target: TargetChoices, job: Omit<ScrollJob, "scroll" | "target">) {
     const { effect } = result;

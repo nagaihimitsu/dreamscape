@@ -12,6 +12,7 @@ import { NightRecapView, TodayWordLine } from "./NightRecap";
 import { SnsNightCardView } from "./SnsNightCard";
 import type { SnsNightCard } from "./sns";
 import "./night-rest.css";
+import { t } from "../../i18n";
 
 /** A button of the night screen: a night action, or the rest. */
 export type NightButton = { kind: NightAction | "rest"; label: string };
@@ -141,7 +142,7 @@ function NightLayout({ rootRef, cityId, line, recap, word = null, sns = null, on
       {/* Last, a small plain line in the reading order (2026-11-13): nothing announces it and it never sits over a button. */}
       {word && <TodayWordLine word={word} />}
     </div>
-    <p className="sr-only" role="status">{announced ? (leaving ? `${line}${NIGHT_TAP_HINT_JA}。` : line) : ""}</p>
+    <p className="sr-only" role="status">{announced ? (leaving ? t("{line}{hint}。", { line, hint: NIGHT_TAP_HINT_JA }) : line) : ""}</p>
     {children}
   </section>;
 }

@@ -7,6 +7,7 @@ import "./hud-effects.css";
 import { NOTICE } from "../components/motion";
 import { served } from "../components/served";
 
+import { t } from "../i18n";
 /** How long one 「…を手に入れました」 stays (milliseconds; hud-effects.css plays its coming and going in that time). */
 export const ITEM_GAIN_NOTICE_MS = NOTICE.short;
 
@@ -57,7 +58,7 @@ export function ItemGainNotice({ inventory, replaced, hold }: { inventory: GameS
       {shown && (
         <p key={shown.key} className="item-gain-notice">
           <img src={served(shown.iconPath)} alt="" />
-          <span>{`${shown.name}を手に入れました`}</span>
+          <span>{t("{name}を手に入れました", { name: shown.name })}</span>
         </p>
       )}
     </div>

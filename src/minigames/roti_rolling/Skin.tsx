@@ -5,6 +5,7 @@ import { shapePath, type ShapeDragFieldProps, type ShapeDragSkin, type ShapeDrag
 import type { ShapePoint, ShapeRollMark } from "../engines/shape_drag/engine";
 import { ROTI_GAME, ROTI_WAYS, rotiNextWay, type RotiGame, type RotiOutcome, type RotiParams } from "./rules";
 import "./skin.css";
+import { t } from "../../i18n";
 
 // The roti's field (a shape_drag skin with a hand, round 3): the work table seen from above, a round wooden board, the
 // dough on it and the pin; Harbans looks on from the far corner and turns the dough on his own beat — his hand comes in
@@ -116,7 +117,7 @@ function windowOf(game: RotiGame, view: Pick<ShapeDragView, "hand" | "rolls">) {
 function slotWord(game: RotiGame, index: number): string | null {
   const slot = game.windows[index];
   if (!slot || (index > 0 && game.windows[index - 1].kind === slot.kind)) return null;
-  return slot.kind === "pause" ? "鉄板を見てくる。二回、押せ" : slot.kind === "quick" ? "速くするぞ" : slot.kind === "hot" ? "鉄板が熱い。急げ" : null;
+  return slot.kind === "pause" ? t("鉄板を見てくる。二回、押せ") : slot.kind === "quick" ? t("速くするぞ") : slot.kind === "hot" ? t("鉄板が熱い。急げ") : null;
 }
 
 /**
@@ -126,7 +127,7 @@ function slotWord(game: RotiGame, index: number): string | null {
  */
 export function rotiHarbansWord(game: RotiGame, seed: number, view: ShapeDragView): { key: string; word: string } | null {
   if (view.outcome !== null || view.pin) return null;
-  if (view.hand?.phase && view.hand.deg === 0) return { key: `feint${view.hand.visit}`, word: "粉だ" };
+  if (view.hand?.phase && view.hand.deg === 0) return { key: `feint${view.hand.visit}`, word: t("粉だ") };
   const { index, slot, stroked } = windowOf(game, view);
   // His hand on the dough after a window that had no stroke: that window's word stays (visit v follows window v).
   const closed = index < 0 && view.hand ? view.hand.visit : -1;
@@ -135,12 +136,12 @@ export function rotiHarbansWord(game: RotiGame, seed: number, view: ShapeDragVie
   if (closedWord) return { key: `slot${closed}`, word: closedWord };
   if (stroked || (index < 0 && view.strokes > 0)) {
     const key = `stroke${view.strokes}`;
-    if (view.rolls.at(-1)?.skid) return { key, word: "おっと、手だ" };
-    if (game.note(view.measures)) return { key, word: "おっと" };
-    return rotiFollowedArrow(seed, view.rolls) ? { key, word: "そうだ" } : null;
+    if (view.rolls.at(-1)?.skid) return { key, word: t("おっと、手だ") };
+    if (game.note(view.measures)) return { key, word: t("おっと") };
+    return rotiFollowedArrow(seed, view.rolls) ? { key, word: t("そうだ") } : null;
   }
   // The breath after the feint, before a stroke: his 「粉だ」 stays.
-  if (slot?.kind === "breath" && game.hand.turns[index - 1]?.deg === 0) return { key: `feint${index - 1}`, word: "粉だ" };
+  if (slot?.kind === "breath" && game.hand.turns[index - 1]?.deg === 0) return { key: `feint${index - 1}`, word: t("粉だ") };
   // The twist and the climax, as each begins.
   const word = slot ? slotWord(game, index) : null;
   return word ? { key: `slot${index}`, word } : null;
@@ -376,13 +377,13 @@ export function rotiSkinFor(game: RotiGame): ShapeDragSkin<RotiParams, RotiOutco
     useEffect(() => {
       if (!hotWindow || cheered.current.hot) return;
       cheered.current.hot = true;
-      live.current.react("cheer", "あと少し！");
+      live.current.react("cheer", t("あと少し！"));
     }, [hotWindow]);
     const ringReached = view.outcome === null && view.measures.span >= numbers.bigSpan && !game.note(view.measures);
     useEffect(() => {
       if (!ringReached || cheered.current.ring) return;
       cheered.current.ring = true;
-      live.current.react("surprise", "わ、大きい！");
+      live.current.react("surprise", t("わ、大きい！"));
     }, [ringReached]);
     useRotiEnd(view.outcome, press, hole);
     const path = useMemo(() => shapePath(softOutline(view.points)), [view.points]);
@@ -440,21 +441,21 @@ export function rotiSkinFor(game: RotiGame): ShapeDragSkin<RotiParams, RotiOutco
     tuning,
     classifier: game.shapes,
     rules: game.rules,
-    hintJa: "ハルバンスが回す合間に、矢印の向きに一回ずつ",
-    doneJa: "できた",
-    doneHintJa: "ローティーを伸ばし終えるときに押します。押さなくても、ハルバンスが鉄板に運ぶときに終わります。",
-    autoJa: "おまかせで伸ばしています",
+    hintJa: t("ハルバンスが回す合間に、矢印の向きに一回ずつ"),
+    doneJa: t("できた"),
+    doneHintJa: t("ローティーを伸ばし終えるときに押します。押さなくても、ハルバンスが鉄板に運ぶときに終わります。"),
+    autoJa: t("おまかせで伸ばしています"),
     noteJa: (measures) => game.note(measures),
-    notReadyJa: "まず生地をなぞって伸ばそう",
+    notReadyJa: t("まず生地をなぞって伸ばそう"),
     meter: (view) => {
       const { percent, boxy, small } = game.roundness(view.measures);
       const rolled = view.strokes > 0 || view.pin !== null;
       // A box, or a ball barely rolled, is not a round roti however round it measures: the bar does not light, the words say
       // why; one round and big enough to be まん丸 says so (the card's ★3).
       const roundEnough = view.measures.roundness >= numbers.roundness;
-      const why = boxy ? "（四角い）" : small && roundEnough ? "（まだ小さい）" : game.perfect(view.measures) ? "（まん丸）" : "";
+      const why = boxy ? t("（四角い）") : small && roundEnough ? t("（まだ小さい）") : game.perfect(view.measures) ? t("（まん丸）") : "";
       return {
-        labelJa: "丸さ", value: rolled ? view.measures.roundness : null, mark: numbers.roundness,
+        labelJa: t("丸さ"), value: rolled ? view.measures.roundness : null, mark: numbers.roundness,
         over: rolled && roundEnough && !boxy && !small, textJa: rolled ? `${percent}%${why}` : "—",
       };
     },

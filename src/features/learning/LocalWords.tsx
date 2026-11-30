@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import type { LocalWord } from "../../content/local-words";
 import type { LocalWordGroup } from "./local-words";
 import "./local-words.css";
@@ -8,7 +9,7 @@ import "./local-words.css";
  * and its sources as links (the clue cards' 「根拠」 list). No score and no mastery.
  */
 export function LocalWords({ groups }: { groups: readonly LocalWordGroup[] }) {
-  if (!groups.length) return <p>まだ覚えた言葉はありません。</p>;
+  if (!groups.length) return <p>{t("まだ覚えた言葉はありません。")}</p>;
   return <div className="local-words" data-testid="local-words">
     {groups.map((group) => <section key={group.key} aria-labelledby={`local-words-${group.key}`}>
       <h3 id={`local-words-${group.key}`}>{group.titleJa}</h3>
@@ -32,7 +33,7 @@ export function LocalWordBody({ word, heading = true }: { word: LocalWord; headi
     <p className="local-word-meaning">{word.meaningJa}</p>
     {word.noteJa && <p className="local-word-note">{word.noteJa}</p>}
     <details className="clue-sources local-word-sources">
-      <summary>出典</summary>
+      <summary>{t("出典")}</summary>
       {word.sources.map((source, index) => <div key={`${source.url}:${index}`}>
         <p>{source.claimJa}</p>
         <a href={source.url} target="_blank" rel="noreferrer">{source.publisher} · {source.title}</a>

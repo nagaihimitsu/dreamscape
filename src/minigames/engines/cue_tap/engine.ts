@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { MiniGameRating, MiniGameRules } from "../../contract";
+import { t } from "../../../i18n";
 
 // The `cue_tap` engine's rules (docs/13 2.2): something comes toward the player, and one tap meets it. The outcome comes
 // from when the player taps against the moment it arrives; nothing is random. Times are milliseconds of the host's clock
@@ -217,7 +218,7 @@ export function cueTapRating(record: CueTapRecord, tuning: CueTapTuning): MiniGa
   const seconds = (Math.abs(off) / 1000).toFixed(2);
   return {
     stars: engine === "clean" ? 3 : engine === "miss" ? 1 : 2,
-    scoreJa: engine === "clean" ? `${seconds}秒差` : `${seconds}秒${off < 0 ? "早い" : "遅い"}`,
+    scoreJa: engine === "clean" ? t("{seconds}秒差", { seconds }) : off < 0 ? t("{seconds}秒早い", { seconds }) : t("{seconds}秒遅い", { seconds }),
   };
 }
 

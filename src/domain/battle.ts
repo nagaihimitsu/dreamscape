@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { z } from "zod";
 import { SOUND_ID } from "../content/sounds";
 import { WEATHER_KINDS } from "../content/tags";
@@ -202,31 +203,31 @@ export const momentBattleAvailability = (state: GameState, battleId: string): Av
  */
 function battleAvailability(state: GameState, battleId: string, mapChecked: boolean): Availability {
   if (!battles.some((item) => item.id === battleId))
-    return { available: false, reason: "クイズが見つかりません。" };
+    return { available: false, reason: t("クイズが見つかりません。") };
   if (battleCityId(battleId) !== state.currentCityId)
-    return { available: false, reason: "この街のクイズではありません。" };
+    return { available: false, reason: t("この街のクイズではありません。") };
   if (state.activeEncounter)
-    return { available: false, reason: "途中の交流を終えてから進めます。" };
+    return { available: false, reason: t("途中の交流を終えてから進めます。") };
   if (state.activeTourism)
-    return { available: false, reason: "観光画面からクイズへ進んでください。" };
+    return { available: false, reason: t("観光画面からクイズへ進んでください。") };
   if (state.activeDate || state.activeEpilogue)
-    return { available: false, reason: "途中の恋愛会話を終えてから試せます。" };
+    return { available: false, reason: t("途中の恋愛会話を終えてから試せます。") };
   if (state.activeBattle && state.activeBattle.phase !== "result")
     return {
       available: false,
-      reason: "途中のクイズを再開してください。",
+      reason: t("途中のクイズを再開してください。"),
     };
   const episode = episodes.find((item) => item.battleId === battleId);
   if (mapChecked) return { available: true, reason: "" };
   if (!isStoryBattleUnlocked(state, battleId))
-    return { available: false, reason: "先に必要な観光を終えると、クイズへ進めます。" };
+    return { available: false, reason: t("先に必要な観光を終えると、クイズへ進めます。") };
   if (episode && !isEpisodeUnlocked(state, episode))
     return {
       available: false,
-      reason: "先の観光エピソードを終えると、クイズへ進めます。",
+      reason: t("先の観光エピソードを終えると、クイズへ進めます。"),
     };
   if (episode && isEpisodeBlockedByStoryBattle(state, episode))
-    return { available: false, reason: "先に、旅の途中のクイズへ進みましょう。" };
+    return { available: false, reason: t("先に、旅の途中のクイズへ進みましょう。") };
   return { available: true, reason: "" };
 }
 function playerAddress(state: GameState): string {
@@ -370,7 +371,7 @@ const battleScene = (battle: BattleDefinition) => sceneOfAddress(battle.storyId)
 export function battleChoiceDisplay(state: GameState, index: number): ChoiceDisplay {
   const active = state.activeBattle;
   const choice = active?.phase === "dialogue" ? active.frame?.choices.find((item) => item.index === index && !item.call) : undefined;
-  if (!active || !choice) return { show: "grey", reason: "この選択肢は使えません。" };
+  if (!active || !choice) return { show: "grey", reason: t("この選択肢は使えません。") };
   const scene = battleScene(getActiveBattleContent(active).battle);
   const option = sceneOption(scene, choice.optionId);
   if (scene && choice.optionId !== undefined && !option) return { show: "hidden" };
@@ -732,7 +733,7 @@ export function battleChrome(active: ActiveBattle, battle: BattleDefinition): Ba
   const stop = dialogue ? battleDialogueStop(active) : null;
   const rebuttal = dialogue && active.linePart === "rebuttal";
   const partEnd = stop === "quiz" || stop === "reasoning" || stop === "end" || !!active.sceneEnd;
-  const label = stop === "end" ? "結果を見る" : battle.reasoning ? "次へ進む" : "問題へ進む";
+  const label = stop === "end" ? t("結果を見る") : battle.reasoning ? t("次へ進む") : t("問題へ進む");
   return {
     rebuttal,
     choosing: stop === "choices",

@@ -48,6 +48,8 @@ export type CitySource = {
 /** An Ink file and its text. */
 export type StorySource = { id: string; file: string; layer: string; source: string };
 /** A quiz file and its parsed (unvalidated) JSON. */
+/** A file of `en/` (the English of the layer's source file `source`, a path relative to the layer; scripts/english.ts). */
+export type EnglishSource = { file: string; layer: string; source: string; data: unknown };
 export type QuizSource = { file: string; layer: string; example: boolean; data: unknown };
 /** A tour file (`tours/<id>.json` of a journey folder; tour design stage 2a), its file name's ID and its parsed (unvalidated) JSON. */
 export type TourSource = { file: string; layer: string; id: string; data: unknown };
@@ -111,6 +113,8 @@ export type ContentSources = {
   postFiles?: PostsSource[];
   quizFiles: QuizSource[];
   tourFiles: TourSource[];
+  /** The English files (`en/**` of each layer; scripts/english.ts). Absent: none. */
+  englishFiles?: EnglishSource[];
   /** Static file roots served by the game: root `public/`, then each journey's `public/` that has files. */
   publicRoots: string[];
   /** Every served file: URL path (posix, e.g. `assets/items/item.svg`) → its file, in root order. */
@@ -405,6 +409,7 @@ export function contentSourcesFromTree(tree: ContentTree): ContentSources {
   const storyFileById = new Map<string, string>();
   const quizzes: (LayerFile & { example: boolean })[] = [];
   const tours: (LayerFile & { id: string })[] = [];
+  const englishFiles: EnglishSource[] = [];
   for (const item of files) {
     const type = classifyContentFile(item.relative, item.layer.type);
     if (type.type === "unknown") {
@@ -417,6 +422,7 @@ export function contentSourcesFromTree(tree: ContentTree): ContentSources {
     else if (type.type === "travel") travelFiles.push({ ...item, cityId: type.cityId });
     else if (type.type === "quiz") quizzes.push({ ...item, example: type.example });
     else if (type.type === "tour") tours.push({ ...item, id: type.id });
+    else if (type.type === "english") englishFiles.push({ file: item.file, layer: item.layer.id, source: type.source, data: parseJson(item.file, bytesOf(item)) });
     else if (type.type === "posts") postFiles.push({ cityId: type.cityId, file: item.file, layer: item.layer.id, source: bytesOf(item).toString("utf8") });
     else if (type.type === "story") {
       const previous = storyFileById.get(type.id);
@@ -508,7 +514,7 @@ export function contentSourcesFromTree(tree: ContentTree): ContentSources {
   }
 
   return {
-    root, layers, manifests, catalogs, cities, storyFiles: stories, postFiles, quizFiles, tourFiles,
+    root, layers, manifests, catalogs, cities, storyFiles: stories, postFiles, quizFiles, tourFiles, englishFiles,
     publicRoots: publicDirectories.filter((directory) => servedRoots.has(directory)), publicFiles, tree,
   };
 }

@@ -13,6 +13,7 @@ import {
 } from "./rules";
 import { WRITING_BASELINE, writingSize } from "./writing";
 import "./skin.css";
+import { t } from "../../i18n";
 
 // The hidden name's field (a search skin): her right palm held out in the night, the mehndi's broad lines dim; where the
 // lamp is held (a small soft-edged pool of light that flickers a little), the fine lines come out, and at one place,
@@ -72,7 +73,7 @@ const FINGER_LIFT_PX = 52;
  */
 const AIM_MS = 450;
 const LAMP_SHOW_MS = 120;
-const AIM_JA = "離すと、ここ";
+const AIM_JA = t("離すと、ここ");
 const SOUNDS = { found: "clue_new", wrong: "ui_tap" } as const;
 
 // The hand's shapes, as data the drawing reads (where the writing and the decorations lie is measured from them).
@@ -590,8 +591,8 @@ export const mehndiSkinFor = (tuning: MehndiTuning): SearchSkin<MehndiParams, Me
   game: mehndiGameFor(tuning),
   rules: mehndiRulesFor(tuning),
   hintJa: MEHNDI_HINT_JA,
-  buttons: [{ id: "later", labelJa: "明日にする", hintJa: "今夜は探すのをやめて、明日にします。", tone: "secondary" }],
-  autoJa: "おまかせで探しています",
+  buttons: [{ id: "later", labelJa: t("明日にする"), hintJa: t("今夜は探すのをやめて、明日にします。"), tone: "secondary" }],
+  autoJa: t("おまかせで探しています"),
   // The writing lit and ringed, or the lamp going out, before the outcome shows.
   endDelayMs: (ending, still) => (still ? 900 : ending.kind === "found" ? 1500 : 1100),
   Field: mehndiFieldFor(tuning),

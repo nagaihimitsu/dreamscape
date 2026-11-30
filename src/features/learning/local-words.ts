@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import { cityContents, localWords as catalogWords, type LocalWord } from "../../content";
 import { LOCAL_WORDS_KEY, type StorageLike } from "../../persistence";
 import { getJourneyForCity } from "../../content/journeys";
@@ -125,7 +126,7 @@ export function journeyHasLocalWords(journeyId: string, catalog: readonly LocalW
 export type LocalWordGroup = { key: string; titleJa: string; words: LocalWord[] };
 
 /** The heading of the words that belong to no city. */
-export const JOURNEY_WORDS_TITLE_JA = "この旅の言葉";
+export const JOURNEY_WORDS_TITLE_JA = t("この旅の言葉");
 
 /**
  * 「旅のことば」: the words learned, grouped by their city (the city's name; words without a city

@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 /**
  * How the sizes of 「オフラインで遊ぶ」 read on screen (user decisions 2026-11-17: no 「ダウンロード」, sizes rounded, in the
  * decimal megabytes phones show). Pure, and apart from plan.ts: the title page's own files hold these few lines for
@@ -8,10 +9,10 @@ const megabytes = (bytes: number) => bytes / 1_000_000;
 /** A size as the screens write it: 「0.1 MB未満」, 「約4.5 MB」 under 10 MB, 「約170 MB」 above, 「約1.2 GB」 from 1,000 MB. */
 export function formatOfflineSize(bytes: number): string {
   const size = megabytes(bytes);
-  if (size < 0.1) return "0.1 MB未満";
-  if (Number(size.toFixed(1)) < 10) return `約${size.toFixed(1)} MB`;
-  if (Math.round(size) < 1000) return `約${Math.round(size)} MB`;
-  return `約${(size / 1000).toFixed(1)} GB`;
+  if (size < 0.1) return t("0.1 MB未満");
+  if (Number(size.toFixed(1)) < 10) return t("約{size} MB", { size: size.toFixed(1) });
+  if (Math.round(size) < 1000) return t("約{size} MB", { size: Math.round(size) });
+  return t("約{size} GB", { size: (size / 1000).toFixed(1) });
 }
 
 /** How far a run is, in the unit of its whole: 「76 / 170 MB」, 「3.2 / 7.3 MB」 under 10 MB, 「0.4 / 1.2 GB」 from 1,000 MB. */

@@ -6,6 +6,7 @@ import { getTransportMode } from "../../content/transport";
 import { Modal, ModalTitle } from "../../components/Modal";
 import type { GameState } from "../../domain/game";
 import { getRentalOffers } from "../../domain/transport";
+import { t } from "../../i18n";
 
 /**
  * Free time's rentals: the rental modes rented in this city, and the offers at
@@ -20,17 +21,17 @@ export function TravelRentals({ game, onRent }: { game: GameState; onRent: (mode
   if (!offers.length && !rented.length) return null;
   const forTwo = getJourneyForCity(game.currentCityId)?.farePartySize === 2;
   return <div className="travel-rentals" data-testid="travel-rentals">
-    {rented.length > 0 && <p className="travel-rented">{rented.join("・")}を借りています（{city.nameJa}にいるあいだ）</p>}
+    {rented.length > 0 && <p className="travel-rented">{t("{modes}を借りています（{city}にいるあいだ）", { modes: rented.join(t("・")), city: city.nameJa })}</p>}
     {offers.length > 0 && <button type="button" className="secondary travel-rent-open" onClick={() => setOpen(true)}>
-      {offers.map((choice) => choice.mode.nameJa).join("・")}を借りる
+      {t("{modes}を借りる", { modes: offers.map((choice) => choice.mode.nameJa).join(t("・")) })}
     </button>}
     {open && <Modal labelledBy="travel-rent-title" className="travel-choice-modal" onClose={() => setOpen(false)} closeOnBackdrop>
-      <ModalTitle id="travel-rent-title" onClose={() => setOpen(false)}>乗り物を借りる</ModalTitle>
-      <p>借りると、{city.nameJa}にいるあいだ乗れます。次の街へ出発するときに返します。{forTwo && "料金は2人分です。"}</p>
+      <ModalTitle id="travel-rent-title" onClose={() => setOpen(false)}>{t("乗り物を借りる")}</ModalTitle>
+      <p>{t("借りると、{city}にいるあいだ乗れます。次の街へ出発するときに返します。{fare}", { city: city.nameJa, fare: forTwo ? t("料金は2人分です。") : "" })}</p>
       <div className="travel-choice-routes">{offers.map((choice) => <div key={choice.offer.modeId}>
         <button type="button" className="secondary travel-route" data-testid={`travel-rent-${choice.offer.modeId}`} disabled={!choice.available}
           onClick={() => { if (onRent(choice.offer.modeId)) setOpen(false); }}>
-          {choice.mode.nameJa}を借りる · {formatMoneyForCity(game.currentCityId, choice.offer.cost)}
+          {t("{mode}を借りる", { mode: choice.mode.nameJa })} · {formatMoneyForCity(game.currentCityId, choice.offer.cost)}
         </button>
         {!choice.available && <p className="fine-print">{choice.reason}</p>}
       </div>)}</div>

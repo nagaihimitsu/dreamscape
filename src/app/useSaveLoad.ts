@@ -9,6 +9,7 @@ import type { DeleteSnapshot } from "./save-deletion";
 import { leaveStep } from "./unsaved-progress";
 import type { useGameSession } from "./useGameSession";
 
+import { t } from "../i18n";
 /**
  * 「セーブ・ロード」 (SaveSlots.tsx; GameApp) and the ways out of the game it holds: saving into a slot, loading one (another
  * slot or journey once the player has confirmed losing unsaved play), 保存データの消去 and 「古い保存データの整理」, and what
@@ -65,7 +66,7 @@ export function useSaveLoad({ session, saves, journeyId, isDebug, oldDataStorage
     setOpenedAt(null);
     const saved = slot === playedSlot || !saves
       ? save()
-      : session.saveTo(journeyStorage(saves.base, journeyId, slot), `セーブ${slot}`);
+      : session.saveTo(journeyStorage(saves.base, journeyId, slot), t("セーブ{slot}", { slot }));
     if (!saved) return;
     playSe("save");
     setSaveMark((count) => count + 1);

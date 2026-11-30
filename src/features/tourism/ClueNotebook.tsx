@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import { useLayoutEffect, useRef, useState } from "react";
 import { getCityContent, landmarks, tourismClues } from "../../content";
 import { notebookClues } from "./notebook-clues";
@@ -36,7 +37,7 @@ export interface ClueBookProps {
 
 /** Where 手がかり帳's clues are from, over the note's title on its page: the landmark, else the city finale's city. */
 export function clueBookPlace({ landmarkId, cityId }: Pick<ClueBookProps, "landmarkId" | "cityId">): string {
-  return landmarks.find((item) => item.id === landmarkId)?.nameJa ?? (cityId ? getCityContent(cityId).city.nameJa : "旅の記録");
+  return landmarks.find((item) => item.id === landmarkId)?.nameJa ?? (cityId ? getCityContent(cityId).city.nameJa : t("旅の記録"));
 }
 
 /**
@@ -80,20 +81,20 @@ export function ClueBookPage({
       {reasoning?.claimText && (
         <aside
           className="case-context"
-          aria-label="照らし合わせる主張"
+          aria-label={t("照らし合わせる主張")}
           data-testid="case-context"
         >
-          <p className="case-context-label">相手の主張</p>
+          <p className="case-context-label">{t("相手の主張")}</p>
           <blockquote>{reasoning.claimText}</blockquote>
         </aside>
       )}
       {clues.length > 0 && (
-        <div className="clue-navigation" aria-label="手がかりの切り替え">
+        <div className="clue-navigation" aria-label={t("手がかりの切り替え")}>
           <button
             type="button"
             className="clue-page-button"
             disabled={currentIndex === 0}
-            aria-label="前の手がかり"
+            aria-label={t("前の手がかり")}
             onClick={() => {
               playSe("ui_page");
               setCurrentId(clues[currentIndex - 1].id);
@@ -102,7 +103,7 @@ export function ClueBookPage({
             <span aria-hidden="true">‹</span>
           </button>
           <label className="clue-picker">
-            <span className="sr-only">表示する手がかり</span>
+            <span className="sr-only">{t("表示する手がかり")}</span>
             <select
               data-testid="clue-picker"
               value={current?.id ?? ""}
@@ -110,7 +111,7 @@ export function ClueBookPage({
             >
               {clues.map((clue, index) => (
                 <option key={clue.id} value={clue.id}>
-                  {index + 1}. {clue.titleJa}{reasoning?.selectedIds.includes(clue.id) ? "（選択中）" : ""}
+                  {index + 1}. {clue.titleJa}{reasoning?.selectedIds.includes(clue.id) ? t("（選択中）") : ""}
                 </option>
               ))}
             </select>
@@ -119,7 +120,7 @@ export function ClueBookPage({
             type="button"
             className="clue-page-button"
             disabled={currentIndex >= clues.length - 1}
-            aria-label="次の手がかり"
+            aria-label={t("次の手がかり")}
             onClick={() => {
               playSe("ui_page");
               setCurrentId(clues[currentIndex + 1].id);
@@ -132,12 +133,12 @@ export function ClueBookPage({
       <div className="cluebook-body" data-testid="cluebook" ref={readingArea}>
         <p className="sr-only">
           {reasoning
-            ? "ケース資料は未発見でも読めます。何度開いても、時間制限やペナルティはありません。"
-            : "見つけたことは、何度でも読み返せます。"}
+            ? t("ケース資料は未発見でも読めます。何度開いても、時間制限やペナルティはありません。")
+            : t("見つけたことは、何度でも読み返せます。")}
         </p>
         {clues.length === 0 ? (
           <p className="empty-clues">
-            まだ手がかりはありません。
+            {t("まだ手がかりはありません。")}
           </p>
         ) : (
           current && (
@@ -154,7 +155,7 @@ export function ClueBookPage({
               )}
               {unreadDocument ? <>
                 <h3><FitText text={current.titleJa} /></h3>
-                <button className="secondary" data-testid={`read-document-${current.id}`} onClick={() => onDiscoverDocument(current.id)}>資料を読む</button>
+                <button className="secondary" data-testid={`read-document-${current.id}`} onClick={() => onDiscoverDocument(current.id)}>{t("資料を読む")}</button>
               </> : <ClueDetails clue={current} heard={heard} kind={!(heard && marked)} image={heard ? undefined : <ClueImage clue={current} />} />}
             </article>
           )
@@ -163,11 +164,11 @@ export function ClueBookPage({
       {reasoning && (
         <footer className="case-footer">
           <p aria-live="polite">
-            {reasoning.selectedIds.length} / {reasoning.maxSelections} 枚を選択
+            {t("{count} / {max} 枚を選択", { count: reasoning.selectedIds.length, max: reasoning.maxSelections })}
             {reasoning.selectionEnabled &&
               reasoning.maxSelections === 2 &&
               reasoning.selectedIds.length === 2 && (
-                <span>変更するときは、選択中の証拠を外してください。</span>
+                <span>{t("変更するときは、選択中の証拠を外してください。")}</span>
               )}
           </p>
           <div className="case-footer-actions">
@@ -179,15 +180,15 @@ export function ClueBookPage({
                 disabled={!reasoning.canToggle(current.id)}
                 onClick={() => reasoning.onSelect(current.id)}
               >
-                {currentSelected ? (reasoning.selectionEnabled ? "✓ 選択中 · 外す" : "✓ 提示した証拠") : "この証拠を選ぶ"}
+                {currentSelected ? (reasoning.selectionEnabled ? t("✓ 選択中 · 外す") : t("✓ 提示した証拠")) : t("この証拠を選ぶ")}
               </button>
             )}
-            <button className="primary" data-testid="case-return" onClick={onClose}>推理に戻る</button>
+            <button className="primary" data-testid="case-return" onClick={onClose}>{t("推理に戻る")}</button>
           </div>
         </footer>
       )}
       {!reasoning && onObserve && (
-        <div className="clue-footer"><button className="secondary" onClick={onObserve}>観光に戻って調べる</button></div>
+        <div className="clue-footer"><button className="secondary" onClick={onObserve}>{t("観光に戻って調べる")}</button></div>
       )}
     </>
   );

@@ -7,6 +7,8 @@ import { DifficultyFields } from "../features/journey/DifficultyFields";
 import { TitleNameFields } from "../features/journey/TitleNameFields";
 import type { LoadResult } from "../persistence";
 import type { TitleAction } from "./save-recovery";
+import { LanguageChoice } from "./LanguageChoice";
+import { t } from "../i18n";
 
 /**
  * The title screen, shown while there is no game (GameApp's): the journey's title art in the colour of the device's time
@@ -49,29 +51,29 @@ export function TitleScreen({ art, problem, journeyChoice, saveSlots, start, aut
         caption={art.artwork?.captionJa ?? titleBackdrop.captionJa} tint={art.tint.color ?? undefined} />
     </div>
     <section className="paper intro">
-      <p className="eyebrow">旅のはじまり</p>
+      <p className="eyebrow">{t("旅のはじまり")}</p>
       <h1>
-        予定のない午後を、
+        {t("予定のない午後を、")}
         <br />
-        きみと。
+        {t("きみと。")}
       </h1>
       <p className="lead">
-        街の風景に立ち止まり、奇妙な人々と出会う。
+        {t("街の風景に立ち止まり、奇妙な人々と出会う。")}
         <br />
-        そのあとは、ふたりで街歩き。
+        {t("そのあとは、ふたりで街歩き。")}
       </p>
       {problem && (
         <div className="notice warning" role="alert">
           <strong>{loaded?.status === "invalid" && loaded.kind === "newer"
-            ? "新しいバージョンの保存データです"
-            : "保存データを読み込めませんでした"}</strong>
+            ? t("新しいバージョンの保存データです")
+            : t("保存データを読み込めませんでした")}</strong>
           <p>{problem.message}</p>
           {loaded?.status === "invalid" && loaded.kind === "journey" ? <p>
-            旅行編を切り替え、元の編のデータを確認してください。
-          </p> : loaded?.status === "invalid" && loaded.raw !== null && <p>
+            {t("旅行編を切り替え、元の編のデータを確認してください。")}
+          </p> : loaded?.status === "invalid" && loaded.kind !== "language" && loaded.raw !== null && <p>
             {autoSave
-              ? "元のデータは残っています。バックアップを保存してから新しく始めるか、保存データの消去を選べます。"
-              : "元のデータは残っています。新しく始めた場合、手動セーブ時に元のデータをバックアップします。"}
+              ? t("元のデータは残っています。バックアップを保存してから新しく始めるか、保存データの消去を選べます。")
+              : t("元のデータは残っています。新しく始めた場合、手動セーブ時に元のデータをバックアップします。")}
           </p>}
           {problem.deletion !== "hidden" && <button
             className="secondary"
@@ -79,10 +81,10 @@ export function TitleScreen({ art, problem, journeyChoice, saveSlots, start, aut
             onClick={problem.onDelete}
             disabled={problem.deletion === "disabled"}
           >
-            保存データを消去する
+            {t("保存データを消去する")}
           </button>}
           {problem.onOldData && <button type="button" className="text-button old-data-entry"
-            onClick={problem.onOldData}>古い保存データの整理</button>}
+            onClick={problem.onOldData}>{t("古い保存データの整理")}</button>}
         </div>
       )}
       {journeyChoice}
@@ -96,22 +98,23 @@ export function TitleScreen({ art, problem, journeyChoice, saveSlots, start, aut
           data-testid="title-start"
           disabled={start.action === "disabled"}
         >
-          {start.waiting ? "読み込み中…" : <>
+          {start.waiting ? t("読み込み中…") : <>
             {problem
-              ? autoSave ? "元のデータを退避して新しく始める" : "元のデータを残して新しく始める"
-              : "旅をはじめる"}
+              ? autoSave ? t("元のデータを退避して新しく始める") : t("元のデータを残して新しく始める")
+              : t("旅をはじめる")}
             <span aria-hidden="true"> →</span>
           </>}
         </button>
         {/* Said aloud too: the pressed button, now unpressable, may lose the keyboard, and its new words go unheard. */}
-        <p className="sr-only" role="status">{start.waiting ? "読み込み中…" : ""}</p>
+        <p className="sr-only" role="status">{start.waiting ? t("読み込み中…") : ""}</p>
       </form>}
       <p className="fine-print">
-        {autoSave ? "このブラウザに進行を自動保存します。" : "進行は手動でセーブできます。"}
+        {autoSave ? t("このブラウザに進行を自動保存します。") : t("進行は手動でセーブできます。")}
         <br />
-        名前はあとから「メニュー」の「ゲームの設定」で変更できます。
+        {t("名前はあとから「メニュー」の「ゲームの設定」で変更できます。")}
       </p>
-      <button type="button" className="text-button credits-entry" onClick={onCredits}>出典・権利の一覧</button>
+      <button type="button" className="text-button credits-entry" onClick={onCredits}>{t("出典・権利の一覧")}</button>
+      <LanguageChoice />
     </section>
   </>;
 }

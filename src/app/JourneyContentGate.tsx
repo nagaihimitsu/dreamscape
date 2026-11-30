@@ -4,6 +4,7 @@ import type { StorageLike } from "../persistence/keys";
 import { EarlyTitle, type TitleDraft } from "./EarlyTitle";
 import { gameFiles, gameLoaded, loadGame, loadPlayScreens, playScreens, playScreensLoaded, useGameReady, type PlayScreens } from "./play-screens";
 
+import { t } from "../i18n";
 /**
  * Shows `children` (the journey's game: its title, or its save as it was) when what it needs is in (play-screens.tsx;
  * src/content/index.ts loadJourneyContent: a production build loads each journey's part when it opens, the development
@@ -50,10 +51,10 @@ export function JourneyContentGate({ journeyId, hasSave, earlyTitle, storage, on
     <JourneySelection value={journeyId} onChange={onSwitchJourney} restoreFocus={selectorFocus.restoreFocus}
       onFocusRestored={status === "loading" ? undefined : selectorFocus.onFocusRestored} />
     {status === "loading"
-      ? <p role="status">読み込み中…</p>
+      ? <p role="status">{t("読み込み中…")}</p>
       : <>
-        <p role="alert">旅行編のデータを読み込めませんでした。通信を確かめて、ページを読み込み直してください。</p>
-        <button type="button" className="secondary" onClick={() => window.location.reload()}>ページを読み込み直す</button>
+        <p role="alert">{t("旅行編のデータを読み込めませんでした。通信を確かめて、ページを読み込み直してください。")}</p>
+        <button type="button" className="secondary" onClick={() => window.location.reload()}>{t("ページを読み込み直す")}</button>
       </>}
   </section></main></div>;
 }

@@ -2,8 +2,9 @@ import { useEffect, useId, useRef, type ReactNode } from "react";
 import { journeys } from "../../content/journeys";
 import type { Journey } from "../../content/journey-catalog";
 import { FitText } from "../../components/FitText";
+import { t } from "../../i18n";
 
-const journeyLabel = (journey: Journey) => `${journey.nameJa}${journey.status === "preparing" ? "（準備中）" : ""}`;
+const journeyLabel = (journey: Journey) => journey.status === "preparing" ? t("{name}（準備中）", { name: journey.nameJa }) : journey.nameJa;
 
 /**
  * Switching journeys rebuilds the screen, which removes the focused select.
@@ -38,13 +39,13 @@ export function JourneySelection({ value, onChange, restoreFocus = false, onFocu
     {/* A journey's name is a writer's (FitText: one line if it fits a little smaller, else two even lines; 2026-11-29:
         「インド・ゴールデントライアングル／編」 at 320 px). */}
     <span className="journey-select-value" aria-hidden="true">{selected ? <FitText text={journeyLabel(selected)} /> : ""}</span>
-    <select ref={select} id={aside ? selectId : undefined} aria-label="旅行編" value={value} onChange={(event) => onChange(event.target.value)}>
+    <select ref={select} id={aside ? selectId : undefined} aria-label={t("旅行編")} value={value} onChange={(event) => onChange(event.target.value)}>
       {journeys.map((journey) => <option key={journey.id} value={journey.id}>{journeyLabel(journey)}</option>)}
     </select>
   </span>;
-  if (!aside) return <label className="journey-selection">旅行編{box}</label>;
+  if (!aside) return <label className="journey-selection">{t("旅行編")}{box}</label>;
   return <div className="journey-selection">
-    <div className="journey-selection-head"><label htmlFor={selectId}>旅行編</label>{aside}</div>
+    <div className="journey-selection-head"><label htmlFor={selectId}>{t("旅行編")}</label>{aside}</div>
     {box}
   </div>;
 }

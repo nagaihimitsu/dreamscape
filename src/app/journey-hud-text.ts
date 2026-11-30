@@ -1,14 +1,15 @@
+import { t } from "../i18n";
 /**
  * Pure rules of the header's text (UI redesign §2.2 and §3.1), kept apart from
  * the component so that they are tested without a browser.
  */
 
 /** 月〜日 for `getGameWeekday`'s 0–6. */
-const WEEKDAYS = ["月", "火", "水", "木", "金", "土", "日"] as const;
+const WEEKDAYS = [t("月"), t("火"), t("水"), t("木"), t("金"), t("土"), t("日")];
 
 export function weekdayLabel(weekday: number): { short: string; spoken: string } {
   const day = WEEKDAYS[weekday];
-  return { short: `（${day}）`, spoken: `ゲーム内の${day}曜日` };
+  return { short: t("（{day}）", { day }), spoken: t("ゲーム内の{day}曜日", { day }) };
 }
 
 /**
@@ -28,9 +29,9 @@ export function moneyLength(text: string): "regular" | "long" | "longer" {
  * header; 「オン」 before this tab has saved (a resumed game is its save until the first action).
  */
 export function autoSaveLine(savedAt: number | null, now: number): string {
-  if (savedAt === null) return "自動保存：オン";
+  if (savedAt === null) return t("自動保存：オン");
   const minutes = Math.floor(Math.max(0, now - savedAt) / 60_000);
-  if (minutes < 1) return "自動保存：たった今";
-  if (minutes < 60) return `自動保存：${minutes}分前`;
-  return `自動保存：${Math.floor(minutes / 60)}時間前`;
+  if (minutes < 1) return t("自動保存：たった今");
+  if (minutes < 60) return t("自動保存：{minutes}分前", { minutes });
+  return t("自動保存：{hours}時間前", { hours: Math.floor(minutes / 60) });
 }

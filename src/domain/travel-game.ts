@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { mainPartPayments, tourKeepBack } from "./reservations";
 import { dates, episodes, getCityContent } from "../content";
 import { getBattleAvailability, startBattle } from "./battle";
@@ -104,25 +105,25 @@ export function getTravelSleepOptions(state: GameState) {
 
 /** Why a departure cannot be made (the map's reasons; a `# then: move` reads the same). */
 export const reasonJa: Record<string, string> = {
-  invalid: "旅行の状態を確認できません。", closed: "到着する時間には、この出来事を始められません。",
-  closed_day: "今日は休館日です。",
-  time: "今日はホテルへの帰路を含めると時間が足りません。", budget: "移動や帰りのための旅行予算が足りません。",
-  route: "この移動経路はまだ利用できません。",
+  invalid: t("旅行の状態を確認できません。"), closed: t("到着する時間には、この出来事を始められません。"),
+  closed_day: t("今日は休館日です。"),
+  time: t("今日はホテルへの帰路を含めると時間が足りません。"), budget: t("移動や帰りのための旅行予算が足りません。"),
+  route: t("この移動経路はまだ利用できません。"),
 };
 /**
  * The same two reasons where the party is already at the event's place (2026-11-23): no arrival to wait for, and, at the
  * hotel, no way back: the scene itself would end after the day's end (21:00).
  */
-const hereReasonJa: Record<string, string> = { closed: "今の時間には、この出来事を始められません。" };
-const atHotelReasonJa: Record<string, string> = { ...hereReasonJa, time: "今日は21:00までに終えられません。" };
+const hereReasonJa: Record<string, string> = { closed: t("今の時間には、この出来事を始められません。") };
+const atHotelReasonJa: Record<string, string> = { ...hereReasonJa, time: t("今日は21:00までに終えられません。") };
 
 /** Existing availability, confirmed directed routes and return feasibility are all checked before spending. */
 export function getTravelEventAvailability(state: GameState, eventId: string, mode: TravelMode): TravelAvailability {
   const event = getTravelEventDefinition(state, eventId);
-  if (!event) return { available: false, reason: "行き先が見つかりません。" };
-  if (event.contentStatus === "pending_content") return { available: false, reason: "この出来事は制作中です。" };
-  if (isCompletedTravelEvent(state, eventId)) return { available: false, reason: "この出来事は終えています。" };
-  if (state.travel.activeEvent) return { available: false, reason: "途中の場面を終えてから出発できます。" };
+  if (!event) return { available: false, reason: t("行き先が見つかりません。") };
+  if (event.contentStatus === "pending_content") return { available: false, reason: t("この出来事は制作中です。") };
+  if (isCompletedTravelEvent(state, eventId)) return { available: false, reason: t("この出来事は終えています。") };
+  if (state.travel.activeEvent) return { available: false, reason: t("途中の場面を終えてから出発できます。") };
   const existing = normalAvailability(state, eventId);
   if (!existing.available) return existing;
   const outbound = route(state, state.travel.currentPlaceId, event.placeId, mode);
@@ -147,7 +148,7 @@ export function getTravelEventAvailability(state: GameState, eventId: string, mo
     if (plan.ok && plan.remainingBudget - returnRoute.cost < payments.money) { blocked.push({ returnRoute, key: "budget", text: reasonJa.budget }); continue; }
     if (plan.ok) return { available: true, reason: "", plan: { ...plan, returnReserve: returnRoute.cost } };
     blocked.push({ returnRoute, key: plan.reason, text: plan.reason === "budget" && (event.admissionCost ?? 0) > 0
-      ? "移動・入場や帰りのための旅行予算が足りません。"
+      ? t("移動・入場や帰りのための旅行予算が足りません。")
       : reasonText(plan.reason) });
   }
   // When the ways fail for different reasons, money stays a way's reason only where money alone keeps it back: a way
@@ -170,7 +171,7 @@ type BlockedWay = { returnRoute: HomeRoute; key: string; text: string };
 function blockedWaysReasonJa(blocked: readonly BlockedWay[]): string {
   const kinds = new Set(blocked.map((way) => way.key));
   if (kinds.size === 2 && kinds.has("time") && kinds.has("budget"))
-    return "今日はホテルへの帰路を含めると時間が足りません（速い乗り物で帰るには旅行予算が足りません）。";
+    return t("今日はホテルへの帰路を含めると時間が足りません（速い乗り物で帰るには旅行予算が足りません）。");
   // Each kind once, in the order the ways were tried, in the words of its last way.
   return [...new Map(blocked.map((way) => [way.key, way.text])).values()].join("") || reasonJa.route;
 }

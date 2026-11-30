@@ -223,6 +223,11 @@ export type ContentFileType =
   | { type: "quiz"; example: boolean }
   /** `tours/<tourId>.json` (a journey layer only; tour design stage 2a). */
   | { type: "tour"; id: string }
+  /**
+   * `en/<path>.json`: the English of a source file of the same layer (`en/stories/<storyId>.json` for a story or posts
+   * file, `en/<file>.json` for a data file; the English version, scripts/english.ts). `source` is the path it translates.
+   */
+  | { type: "english"; source: string }
   | { type: "public" }
   | { type: "other" }
   | { type: "unknown" };
@@ -240,6 +245,8 @@ export function classifyContentFile(relative: string, layer: LayerType): Content
     return relative.startsWith("public/assets/") ? { type: "public" } : { type: "unknown" };
   if (!relative.endsWith(".json") && !relative.endsWith(".ink")) return { type: "other" };
   if (layer === "journey" && relative === MANIFEST_FILE) return { type: "manifest" };
+  const english = /^en\/(.+\.json)$/u.exec(relative);
+  if (english) return { type: "english", source: english[1] };
   const rule = catalogRules.get(relative);
   if (rule) return { type: "catalog", kind: rule.kind as MergedKind };
   const city = /^cities\/([^/]+)\.json$/u.exec(relative);

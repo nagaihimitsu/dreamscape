@@ -3,6 +3,7 @@ import {
   rhythmTapOpens, rhythmTapPick, rhythmTapRules, rhythmTapSteps, type RhythmTapPhrase, type RhythmTapRecord, type RhythmTapSummary,
   type RhythmTapTuning,
 } from "../engines/rhythm_tap/engine";
+import { t } from "../../i18n";
 
 // The baraat dance's rules (docs/13 2.4): a rhythm_tap skin. The band's drum counts four (not to tap: taps then are not
 // counted), then plays dance phrases (round 3, 2026-11-14: no longer sixteen even beats): on the beat, the 3-3-2 groove
@@ -206,7 +207,7 @@ export function baraatGame(numbers: BaraatNumbers = BARAAT_NUMBERS, written: rea
   const rate = (summary: RhythmTapSummary, given: BaraatOutcome): MiniGameRating | null => {
     if (given === "stood_still") return null;
     const stars = given !== "in_step" ? 1 : summary.perfects >= numbers.threeStarPerfects && summary.fooled === 0 ? 3 : 2;
-    return { stars, scoreJa: `ぴったり ${summary.perfects}拍・${beats.length}拍中${summary.hits}拍` };
+    return { stars, scoreJa: t("ぴったり {perfects}拍・{total}拍中{hits}拍", { perfects: summary.perfects, total: beats.length, hits: summary.hits }) };
   };
   /** Mashing: a tap every 140 ms from the first beat's window to the end. */
   const mashed = Array.from({ length: Math.floor((beats[beats.length - 1] - rhythmTapOpens(tuning)) / 140) }, (_, index) => rhythmTapOpens(tuning) + index * 140);

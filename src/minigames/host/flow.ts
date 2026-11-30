@@ -2,6 +2,7 @@ import type { MiniGameFinishTone, MiniGameRating, MiniGameReaction } from "../co
 import type { VibrationKind } from "../../audio/vibration";
 import { seededRandom } from "./seed";
 import { MINI_GAME_COUNT_STEP_MS, MINI_GAME_FINISH_MS, MINI_GAME_GO_MS, MINI_GAME_PRACTICE_STOP_MS, MINI_GAME_START_GUARD_MS, MINI_GAME_VIBRATE_GAP_MS } from "./timing";
+import { t } from "../../i18n";
 
 // The host's flow as pure functions (docs/13 2.6): the count before a play, the finish's strength, practice's cut-in
 // into the real play, the result card's buttons and its counted score, the heroine's line and face. MiniGameHost.tsx draws them; the tests read them here.
@@ -47,7 +48,7 @@ export const HOST_SOUNDS: readonly string[] = [...new Set([...Object.values(FINI
 export const vibrationDoubles = (lastAt: number, now: number): boolean => now - lastAt < MINI_GAME_VIBRATE_GAP_MS;
 
 /** The finish word: the outcome's own, 「そこまで！」 when it has none, nothing when it says null. */
-export const finishWord = (finishJa: string | null | undefined): string | null => (finishJa === null ? null : finishJa ?? "そこまで！");
+export const finishWord = (finishJa: string | null | undefined): string | null => (finishJa === null ? null : finishJa ?? t("そこまで！"));
 
 /** When the result card comes after `end`: after the finish word, or after the field's hold when that is longer. */
 export const resultCardDelay = (holdMs: number | undefined): number => Math.max(MINI_GAME_FINISH_MS, holdMs && holdMs > 0 ? holdMs : 0);

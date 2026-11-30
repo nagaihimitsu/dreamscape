@@ -20,6 +20,7 @@ import { SCENE_NAMES } from "./scene-names";
 import "../romance/romance-scene.css";
 import "./encounter.css";
 import "./minigame-collection.css";
+import { t } from "../../i18n";
 
 /** content:build's list of where the stories play each game (scripts/scene-walk.ts); unreadable, the collection is empty. */
 const USES: readonly MiniGameUse[] = (() => {
@@ -60,7 +61,7 @@ export function MiniGameCollection({ game, play, onClose }: { game: GameState; p
       const definition = miniGameDefinition(use.game);
       const scene = sceneOf(use.sceneId);
       if (!definition || !scene) return [];
-      const whereJa = `${SCENE_NAMES.city(cityId)}・${withNames(sceneGroup(scene, SCENE_NAMES).labelJa, game)}`;
+      const whereJa = t("{city}・{place}", { city: SCENE_NAMES.city(cityId), place: withNames(sceneGroup(scene, SCENE_NAMES).labelJa, game) });
       return [{ definition, use, cityId, whereJa, lookSceneId: lookSceneId(scene) }];
     });
   }, [game]);
@@ -68,19 +69,19 @@ export function MiniGameCollection({ game, play, onClose }: { game: GameState; p
   const back = useCallback(() => setPlaying(null), []);
   return <>
     <Modal labelledBy={titleId} onClose={onClose} className="minigame-collection" settlePresses closeOnBackdrop>
-      <ModalTitle id={titleId} onClose={onClose}>ミニゲーム集</ModalTitle>
-      <p className="fine-print">この旅のミニゲームを、物語とは別に、何度でも遊べます。ここでの結果は、旅には残りません。</p>
-      {play.auto && <p className="fine-print" data-testid="minigame-collection-auto">「ゲームの設定」の「ミニゲームをおまかせにする」がオンなので、どのゲームもおまかせで進みます。</p>}
+      <ModalTitle id={titleId} onClose={onClose}>{t("ミニゲーム集")}</ModalTitle>
+      <p className="fine-print">{t("この旅のミニゲームを、物語とは別に、何度でも遊べます。ここでの結果は、旅には残りません。")}</p>
+      {play.auto && <p className="fine-print" data-testid="minigame-collection-auto">{t("「ゲームの設定」の「ミニゲームをおまかせにする」がオンなので、どのゲームもおまかせで進みます。")}</p>}
       {entries.length ? <ul className="minigame-collection-list">
         {entries.map((entry) => <li key={entry.definition.id}>
           <button type="button" className="minigame-collection-item" data-testid={`minigame-collection-open-${entry.definition.id}`}
             onClick={() => setPlaying(entry)}>
             <span className="minigame-collection-name">{entry.definition.titleJa}
-              {entry.definition.durationSec ? <span className="minigame-collection-length">約{entry.definition.durationSec}秒</span> : null}</span>
+              {entry.definition.durationSec ? <span className="minigame-collection-length">{t("約{seconds}秒", { seconds: entry.definition.durationSec })}</span> : null}</span>
             <span className="minigame-collection-where">{entry.whereJa}</span>
           </button>
         </li>)}
-      </ul> : <p>この旅には、遊べるミニゲームがありません。</p>}
+      </ul> : <p>{t("この旅には、遊べるミニゲームがありません。")}</p>}
     </Modal>
     {playing && <MiniGameStage entry={playing} game={game} play={play} onClose={back} />}
   </>;

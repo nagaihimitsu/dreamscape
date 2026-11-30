@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type Rea
 import type { MiniGameRating } from "../contract";
 import { countedScore, resultButtons, resultCardCompact, type ScreenSpan } from "./flow";
 import { MINI_GAME_RESULT_GUARD_MS, MINI_GAME_SCORE_COUNT_MS, MINI_GAME_STAR_STEP_MS } from "./timing";
+import { t } from "../../i18n";
 
 // The result card (docs/13 2.6; group3 6.3-5): at the bottom, in the place of the play's controls, which the host hides
 // as it comes (2026-11-14, the phone UI audit: they still looked pressable under it), so its buttons are where the
@@ -85,7 +86,7 @@ export function ResultCard({ label, rating, score, detail, face, line, retry, an
   return (
     // A key held down from the play (its repeats) never presses the card's buttons.
     <section ref={card} className="minigame-result" data-anchor={anchor} data-compact={compact || undefined} data-testid="minigame-result"
-      aria-label="結果"
+      aria-label={t("結果")}
       onKeyDown={(event) => { if (event.repeat) event.preventDefault(); }}>
       {/* Its words: part of the card low down (no box of its own there), a card of their own high up (host.css). */}
       <div ref={body} className="minigame-result-body">
@@ -110,9 +111,9 @@ export function ResultCard({ label, rating, score, detail, face, line, retry, an
         )}
       </div>
       <div className="minigame-result-actions">
-        {buttons.retry && <button type="button" className="secondary" data-testid="minigame-again" onClick={guarded(onRetry)}>もう一回</button>}
+        {buttons.retry && <button type="button" className="secondary" data-testid="minigame-again" onClick={guarded(onRetry)}>{t("もう一回")}</button>}
         {buttons.next && <button ref={primary} type="button" className="primary arrow-only" data-testid="minigame-next" data-minigame-card-primary
-          aria-label="次へ" onClick={guarded(onNext)}><span aria-hidden="true">→</span></button>}
+          aria-label={t("次へ")} onClick={guarded(onNext)}><span aria-hidden="true">→</span></button>}
       </div>
     </section>
   );

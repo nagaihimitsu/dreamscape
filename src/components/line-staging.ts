@@ -2,6 +2,7 @@ import type { SystemSoundId } from "../content/sounds";
 import type { LetterKind, PhoneSide } from "../content/tags";
 import type { PhoneLine, Speaker, StoryFrame } from "../story/frame-reader";
 
+import { t } from "../i18n";
 // How the dialogue screens show a line's scene tags (2026-11-11 user decision; frame-reader.ts stageFrame keeps
 // them on the frame). Pure rules, apart from the components (LineStage.tsx).
 
@@ -69,4 +70,4 @@ export function phoneBubbles(phone: PhoneLine, speaker: Speaker, names: PhoneNam
 }
 
 /** What a sheet of paper (`# letter:`) is called, for screen readers. */
-export const LETTER_LABELS = { letter: "手紙", note: "メモ", card: "カード" } as const satisfies Record<LetterKind, string>;
+export const LETTER_LABELS = { letter: t("手紙"), note: t("メモ"), card: t("カード") } as const satisfies Record<LetterKind, string>;

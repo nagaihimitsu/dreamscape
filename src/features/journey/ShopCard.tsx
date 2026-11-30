@@ -14,6 +14,7 @@ import "./shop-card.css";
 import { FitText } from "../../components/FitText";
 import { ignoreRepeat } from "../../components/press-keys";
 import { served } from "../../components/served";
+import { t } from "../../i18n";
 
 /** The served path of the heroine in a costume (its neutral picture), or null when it has none. */
 function outfitPicture(costume: string): string | null {
@@ -61,8 +62,8 @@ export function ShopCard({ game, onBuy, onWear, onEnter, heading = true, quietGo
     {line && <HeroineNote key={boughtOutfit?.id ?? "shop"} className="place-card-heroine" label={game.heroineName} hideLabel
       text={withNames(line, game)} emotion={boughtOutfit ? "happy" : "smile"} cityId={cityId} testId="shop-heroine-line" />}
     {canEnter && <button type="button" className={`primary shop-enter${quietGo ? " is-quiet" : ""}`} data-testid="shop-enter"
-      onKeyDown={ignoreRepeat} onClick={() => onEnter()}>店に入る</button>}
-    <ul className="shop-outfits" aria-label="売っている服">
+      onKeyDown={ignoreRepeat} onClick={() => onEnter()}>{t("店に入る")}</button>}
+    <ul className="shop-outfits" aria-label={t("売っている服")}>
       {choices.map((choice) => {
         const { outfit } = choice;
         const picture = outfitPicture(outfit.costume);
@@ -76,31 +77,31 @@ export function ShopCard({ game, onBuy, onWear, onEnter, heading = true, quietGo
             <p className="shop-outfit-description">{outfit.descriptionJa}</p>
             {choice.owned
               ? worn
-                ? <p className="shop-outfit-state" data-testid="shop-outfit-worn">着ています</p>
-                : <button type="button" className="secondary shop-outfit-action" data-testid="shop-outfit-wear" onClick={() => onWear(outfit.id)}>着てみる</button>
+                ? <p className="shop-outfit-state" data-testid="shop-outfit-worn">{t("着ています")}</p>
+                : <button type="button" className="secondary shop-outfit-action" data-testid="shop-outfit-wear" onClick={() => onWear(outfit.id)}>{t("着てみる")}</button>
               : talks
-                ? <p className="shop-outfit-asking" data-testid="shop-outfit-asking">店の言い値 {money(outfit.price)}</p>
+                ? <p className="shop-outfit-asking" data-testid="shop-outfit-asking">{t("店の言い値 {price}", { price: money(outfit.price) })}</p>
                 : <button type="button" className="primary shop-outfit-action" data-testid="shop-outfit-buy" disabled={!choice.available}
                 onClick={() => setConfirm(choice)}>
-                <span>買う</span><span className="shop-outfit-price">{money(outfit.price)}</span>
+                <span>{t("買う")}</span><span className="shop-outfit-price">{money(outfit.price)}</span>
               </button>}
-            {choice.owned && <p className="fine-print">購入済み。上の「服」から、いつでも着替えられます。</p>}
+            {choice.owned && <p className="fine-print">{t("購入済み。上の「服」から、いつでも着替えられます。")}</p>}
             {!choice.owned && choice.reason && <p className="fine-print">{choice.reason}</p>}
           </div>
         </li>;
       })}
     </ul>
     {confirm && <Modal labelledBy={`${id}-confirm`} className="travel-choice-modal" onClose={() => setConfirm(null)}>
-      <ModalTitle id={`${id}-confirm`}>{confirm.outfit.nameJa}を買う</ModalTitle>
-      <p>{confirm.outfit.nameJa}を{money(confirm.outfit.price)}で買いますか？</p>
-      <p className="fine-print">買ったあとの旅行予算：{money(game.travelBudget - confirm.outfit.price)}。買った服は、この旅のあいだ、上の「服」から着替えられます。</p>
+      <ModalTitle id={`${id}-confirm`}>{t("{name}を買う", { name: confirm.outfit.nameJa })}</ModalTitle>
+      <p>{t("{name}を{price}で買いますか？", { name: confirm.outfit.nameJa, price: money(confirm.outfit.price) })}</p>
+      <p className="fine-print">{t("買ったあとの旅行予算：{budget}。買った服は、この旅のあいだ、上の「服」から着替えられます。", { budget: money(game.travelBudget - confirm.outfit.price) })}</p>
       <ModalAnswers
-        cancel={<button type="button" className="secondary" onClick={() => setConfirm(null)}>やめる</button>}
+        cancel={<button type="button" className="secondary" onClick={() => setConfirm(null)}>{t("やめる")}</button>}
         action={<ConfirmActionButton className="primary" data-testid="shop-buy-confirm" onClick={() => {
           if (!onBuy(confirm.outfit.id)) return;
           setBought(confirm.outfit.id);
           setConfirm(null);
-        }}>買う</ConfirmActionButton>} />
+        }}>{t("買う")}</ConfirmActionButton>} />
     </Modal>}
   </section>;
 }

@@ -3,6 +3,7 @@ import {
   centreStroke, shapeClassify, shapeDragRules, shapeHandWindows, shapeMeasures, shapeOfRecord, type ShapeClassifier, type ShapeDragRecord,
   type ShapeDragTuning, type ShapeHand, type ShapeMeasures, type ShapeRollMark, type ShapeStroke,
 } from "../engines/shape_drag/engine";
+import { t } from "../../i18n";
 
 // The roti's rules (docs/13 2.4): a shape_drag skin with a hand. Harbans turns the dough on his own beat (「押して、回す。
 // 押して、回す」, round 3: no fixed cycle any more); the player rolls a ball of dough with a pin in the windows between his
@@ -213,8 +214,8 @@ export function rotiGame(numbers: RotiNumbers = ROTI_NUMBERS): RotiGame {
     fallback: "country",
   };
   const note = (measures: ShapeMeasures): string | null => {
-    if (measures.span >= numbers.warnSpan) return "板からはみ出しそう";
-    if (measures.area >= numbers.warnArea) return "生地がうすくなってきた";
+    if (measures.span >= numbers.warnSpan) return t("板からはみ出しそう");
+    if (measures.area >= numbers.warnArea) return t("生地がうすくなってきた");
     return null;
   };
   const roundness = (measures: ShapeMeasures) => ({
@@ -226,11 +227,11 @@ export function rotiGame(numbers: RotiNumbers = ROTI_NUMBERS): RotiGame {
   // barely rolled or not at all says so, not its roundness (2026-11-14 playtest: doing nothing read 「丸さ 100%」).
   const score = (measures: ShapeMeasures, outcome: RotiOutcome): string | undefined => {
     if (outcome === "torn") return undefined;
-    if (outcome === "truck_bed") return `四角さ ${Math.round(measures.boxiness * 100)}%`;
-    if (outcome === "country" && measures.area < numbers.roundArea) return measures.area < ROTI_BALL_AREA ? "まだ玉のまま" : "伸ばし足りない";
-    const round = `丸さ ${roundness(measures).percent}%`;
+    if (outcome === "truck_bed") return t("四角さ {percent}%", { percent: Math.round(measures.boxiness * 100) });
+    if (outcome === "country" && measures.area < numbers.roundArea) return measures.area < ROTI_BALL_AREA ? t("まだ玉のまま") : t("伸ばし足りない");
+    const round = t("丸さ {percent}%", { percent: roundness(measures).percent });
     if (outcome !== "round" || measures.span < numbers.bigSpan) return round;
-    return perfect(measures) ? `${round}・まん丸・大きさ ◎` : `${round}・大きさ ◎`;
+    return perfect(measures) ? t("{round}・まん丸・大きさ ◎", { round }) : t("{round}・大きさ ◎", { round });
   };
   /**
    * The result card's ★ (display only: never saved, never in Ink; docs/13 4.1), in step with the outcome: round ★2, round

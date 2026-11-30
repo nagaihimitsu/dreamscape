@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import type { StorageLike } from "../persistence";
 
+import { t } from "../i18n";
 const key = "dreamscape.presentation.v1";
 interface Preferences {
   schemaVersion: 1;
@@ -132,7 +133,7 @@ export function usePresentationSettings(storage: StorageLike = window.localStora
       return {
         raw: null,
         value: null,
-        error: "表示設定を読み込めませんでした。",
+        error: t("表示設定を読み込めませんでした。"),
       };
     }
   });
@@ -144,7 +145,7 @@ export function usePresentationSettings(storage: StorageLike = window.localStora
     initial.error ||
       (initial.value
         ? ""
-        : "表示設定を読み込めません。元のデータは保持しています。"),
+        : t("表示設定を読み込めません。元のデータは保持しています。")),
   );
   function update(
     change: Partial<Pick<Preferences, "confirmChoices" | "reduceMotion" | "autoSave" | "dialogueSpeed" | "autoAdvance" | "skipUnread" | "readAloud"
@@ -154,7 +155,7 @@ export function usePresentationSettings(storage: StorageLike = window.localStora
     try {
       if (storage.getItem(key) !== raw.current) {
         setError(
-          "別のタブで表示設定が変更されました。ページを読み込み直してください。",
+          t("別のタブで表示設定が変更されました。ページを読み込み直してください。"),
         );
         return false;
       }
@@ -165,7 +166,7 @@ export function usePresentationSettings(storage: StorageLike = window.localStora
       setValue(next);
       return true;
     } catch {
-      setError("表示設定を保存できませんでした。");
+      setError(t("表示設定を保存できませんでした。"));
       return false;
     }
   }

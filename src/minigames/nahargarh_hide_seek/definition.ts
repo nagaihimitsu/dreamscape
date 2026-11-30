@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { defineMiniGame } from "../contract";
+import { t } from "../../i18n";
 
 /**
  * `nahargarh_hide_seek` (a skin of `search`): the Nahargarh Fort date's hide-and-seek. A corridor of identical arched doors
@@ -27,15 +28,15 @@ import { defineMiniGame } from "../contract";
 export const nahargarhHideSeek = defineMiniGame({
   id: "nahargarh_hide_seek",
   engine: "search",
-  titleJa: "かくれんぼ",
+  titleJa: t("かくれんぼ"),
   howToJa: "同じ形の扉が12並ぶ廊下で、隠れた彼女を探す。彼女は時々扉から顔をのぞかせ、空っぽの部屋は彼女の方へなびく。扉を開ける・「名前を呼ぶ」（こだまに彼女の笑い声がまじる）・初めから何もしないで待つ、のどれでもよい（5〜20秒）",
   // An attitude, not a skill: no finish word, flash or sound, no ★, no practice. Her face on the result card only: the story
   // goes on at once with her own first words (in both of its romance branches), so the card never speaks for her.
   outcomes: [
-    { id: "call_her_name", labelJa: "名前を呼んだ", noteJa: "「名前を呼ぶ」を3回押した", finishJa: null, reaction: { kind: "tease" } },
-    { id: "door_by_door", labelJa: "一つずつ開けて見つけた", noteJa: "3つ目以降に開けた扉で見つけた", finishJa: null, reaction: { kind: "oops" } },
-    { id: "door_quick", labelJa: "すぐに見つけた", noteJa: "1つ目か2つ目に開けた扉で見つけた（彼女がのぞいた扉を開ければ、すぐ）", finishJa: null, reaction: { kind: "surprise" } },
-    { id: "just_wait", labelJa: "廊下で待った", noteJa: "扉を開けたり呼んだり、廊下を扉1枚分より先へ動かしたりする前に、何もしないで9秒たった（3秒で彼女が扉からのぞき、6秒で「……まだかな」。その後で手を止めても終わらない。6秒ごとに彼女の扉から笑い声）",
+    { id: "call_her_name", labelJa: t("名前を呼んだ"), noteJa: "「名前を呼ぶ」を3回押した", finishJa: null, reaction: { kind: "tease" } },
+    { id: "door_by_door", labelJa: t("一つずつ開けて見つけた"), noteJa: "3つ目以降に開けた扉で見つけた", finishJa: null, reaction: { kind: "oops" } },
+    { id: "door_quick", labelJa: t("すぐに見つけた"), noteJa: "1つ目か2つ目に開けた扉で見つけた（彼女がのぞいた扉を開ければ、すぐ）", finishJa: null, reaction: { kind: "surprise" } },
+    { id: "just_wait", labelJa: t("廊下で待った"), noteJa: "扉を開けたり呼んだり、廊下を扉1枚分より先へ動かしたりする前に、何もしないで9秒たった（3秒で彼女が扉からのぞき、6秒で「……まだかな」。その後で手を止めても終わらない。6秒ごとに彼女の扉から笑い声）",
       finishJa: null, reaction: { kind: "oops" } },
   ],
   defaultAuto: "door_by_door",
@@ -43,16 +44,16 @@ export const nahargarhHideSeek = defineMiniGame({
     hide: z.coerce.number().int().min(1).max(12).default(7).describe("彼女が隠れる扉（手前から数えて1〜12。書かなければ7）"),
   }).strict(),
   examples: [{}, { hide: "2" }],
-  startJa: "探しに行く",
-  hintJa: "扉を押して彼女を探す（名前を呼んでも、待ってもいい）",
-  goalJa: "扉を押して彼女を探す（名前を呼んでも、待ってもいい）",
+  startJa: t("探しに行く"),
+  hintJa: t("扉を押して彼女を探す（名前を呼んでも、待ってもいい）"),
+  goalJa: t("扉を押して彼女を探す（名前を呼んでも、待ってもいい）"),
   controls: "tap-target",
   durationSec: 15,
   music: "calm",
   // The result card high, over the wall and the ceiling: her in her door stays in view below it.
   resultAnchor: "top",
   timed: true,
-  keysJa: "Tab で扉を選び、Enter・Space で開ける",
+  keysJa: t("Tab で扉を選び、Enter・Space で開ける"),
   sounds: ["door_creak", "ui_tap", "pigeon_flutter", "quiz_correct"],
   quietScene: false,
   art: [],

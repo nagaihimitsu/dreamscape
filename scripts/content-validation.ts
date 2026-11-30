@@ -729,6 +729,8 @@ export function validateContent(sources: ContentSources,
   }
   const stories: Record<string, string> = {};
   const storySources: Record<string, string> = {};
+  /** The stories compiled with the game's modules.ink (place files and one-scene files that include it). */
+  const storyModules = new Set<string>();
   const storyMemoryReferences: Record<string, string[]> = {};
   // The texts of each story's cond("…") (scene-conditions.ts), checked once the scenes' cities are known.
   const storyConditionTexts: Record<string, string[]> = {};
@@ -817,6 +819,7 @@ export function validateContent(sources: ContentSources,
       }
     }
     const compiled = modules ? compileInk(source, file, { [MODULES_FILE]: MODULES_INK }) : compileInk(source, file);
+    if (modules) storyModules.add(id);
     stories[id] = compiled;
     storySources[id] = source;
   }
@@ -1859,6 +1862,8 @@ export function validateContent(sources: ContentSources,
   });
   return {
     stories,
+    /** Each story's source as it was compiled (a place file's with its heads blanked) and whether it includes modules.ink: the English version compiles them again (scripts/english-build.ts). */
+    storySources, storyModules,
     /** Every scene's cond("…") texts and their JSON conditions (src/domain/scene-conditions.ts reads them). */
     sceneConditions,
     routes,

@@ -5,6 +5,7 @@ import { LETTER_LABELS, phoneBubbles, type PhoneBubble, type PhoneNames } from "
 import "./line-stage.css";
 import { served } from "./served";
 
+import { t } from "../i18n";
 // The scene tags of the line on screen (2026-11-11 user decision), as the five dialogue screens show them. Presentation
 // only: the line is still its DialogueText (tap, keyboard, 高速送り, auto-advance, the log and 隠す work as on any line).
 
@@ -58,7 +59,7 @@ function PhoneScreen({ phone, speaker, personId, names, compact, children }: {
 }) {
   const { earlier, current } = phoneBubbles(phone, speaker, names, personId);
   const thread = useScrolledToEnd<HTMLDivElement>(phone);
-  return <div className="phone-screen" role="group" aria-label="スマホのメッセージ" data-compact={compact || undefined}>
+  return <div className="phone-screen" role="group" aria-label={t("スマホのメッセージ")} data-compact={compact || undefined}>
     <div className="phone-thread" ref={thread}>
       {earlier.map((bubble) => <PhoneMessage key={bubble.key} bubble={bubble}><p className="phone-bubble">{bubble.text}</p></PhoneMessage>)}
       <PhoneMessage bubble={current}><div className="phone-bubble phone-bubble-current">{children}</div></PhoneMessage>

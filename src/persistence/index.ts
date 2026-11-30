@@ -1,5 +1,6 @@
 import { GAME_STATE_VERSION, validateGameState, type GameState } from "../domain";
 import { getJourneyForCity } from "../content/journeys";
+import { language, t } from "../i18n";
 import { LEARNING_KEY, LOCAL_WORDS_KEY, MEMORY_KEY, READ_LINES_KEY, SAVE_KEY, type StorageLike } from "./keys";
 
 // The keys and the storage's shape live in keys.ts (light: the title and the journey lock read them without the game).
@@ -12,7 +13,14 @@ export const SUPPORTED_SAVE_VERSION = GAME_STATE_VERSION;
 export type LoadResult =
   | { status: "empty" }
   | { status: "loaded"; state: GameState }
-  | { status: "invalid"; kind: "storage" | "newer" | "legacy" | "corrupt" | "journey"; message: string; raw: string | null };
+  | { status: "invalid"; kind: "storage" | "newer" | "legacy" | "corrupt" | "journey" | "language"; message: string; raw: string | null };
+
+/**
+ * A save kept for its owner, which this tab neither opens nor replaces: another journey's, or one made in the other
+ * language (it opens when the game is played in that language; src/i18n).
+ */
+export const isKeptForOther = (loaded: LoadResult): boolean =>
+  loaded.status === "invalid" && (loaded.kind === "journey" || loaded.kind === "language");
 
 export type SaveResult = { ok: true } | { ok: false; message: string };
 
@@ -20,7 +28,10 @@ export function parseGameState(raw: string): GameState {
   return validateGameState(JSON.parse(raw) as unknown);
 }
 
-const wrongJourneyMessage = "保存先の旅行編と現在地の旅行編が一致しないか、現在地を確認できません。元のデータは変更せず保護しています。";
+const otherLanguageMessage = (saved: string) => saved === "en"
+  ? t("このセーブは英語で遊んだ旅です。言語を English にすると続きから遊べます。元のデータは変更せず保護しています。")
+  : t("このセーブは日本語で遊んだ旅です。言語を日本語にすると続きから遊べます。元のデータは変更せず保護しています。");
+const wrongJourneyMessage = t("保存先の旅行編と現在地の旅行編が一致しないか、現在地を確認できません。元のデータは変更せず保護しています。");
 
 /** Check ownership without imposing a journey on isolated in-memory Debug storage. */
 function belongsToSlot(storage: StorageLike, cityId: string): boolean {
@@ -42,7 +53,7 @@ export function loadGame(storage: StorageLike): LoadResult {
       status: "invalid",
       kind: "storage",
       message:
-        "このブラウザの保存領域を読み取れません。ブラウザの保存設定を確認してください。",
+        t("このブラウザの保存領域を読み取れません。ブラウザの保存設定を確認してください。"),
       raw: null,
     };
   }
@@ -55,7 +66,7 @@ export function loadGame(storage: StorageLike): LoadResult {
       status: "invalid",
       kind: "corrupt",
       message:
-        "セーブを読み込めませんでした。保存データの形式を確認できません。元のデータは残っています。",
+        t("セーブを読み込めませんでした。保存データの形式を確認できません。元のデータは残っています。"),
       raw,
     };
   }
@@ -63,7 +74,7 @@ export function loadGame(storage: StorageLike): LoadResult {
     ? value.schemaVersion : undefined;
   if (typeof version === "number" && Number.isInteger(version) && version > SUPPORTED_SAVE_VERSION) {
     return { status: "invalid", kind: "newer", raw,
-      message: "このセーブは新しいバージョンで作成されています。アプリを更新してください。元のデータは残っています。" };
+      message: t("このセーブは新しいバージョンで作成されています。アプリを更新してください。元のデータは残っています。") };
   }
   // Older versions are not migrated. The version number alone cannot rule out
   // a damaged file, so the notice says so and keeps the original untouched.
@@ -72,14 +83,16 @@ export function loadGame(storage: StorageLike): LoadResult {
   const otherSnapshot = typeof value === "object" && value !== null && "kind" in value;
   if (!otherSnapshot && typeof version === "number" && Number.isInteger(version) && version >= 1 && version < SUPPORTED_SAVE_VERSION) {
     return { status: "invalid", kind: "legacy", raw,
-      message: `保存データの形式はバージョン${version}です。現在のバージョンでは読み込めません。データの破損によって読み込めない場合もあります。元のデータは残っています。` };
+      message: t("保存データの形式はバージョン{version}です。現在のバージョンでは読み込めません。データの破損によって読み込めない場合もあります。元のデータは残っています。", { version }) };
   }
   if (foreignSnapshot(storage, value)) return { status: "invalid", kind: "journey", raw, message: wrongJourneyMessage };
   try {
-    return { status: "loaded", state: validateGameState(value) };
+    const state = validateGameState(value);
+    if ((state.language ?? "ja") !== language) return { status: "invalid", kind: "language", raw, message: otherLanguageMessage(state.language ?? "ja") };
+    return { status: "loaded", state };
   } catch {
     return { status: "invalid", kind: "corrupt", raw,
-      message: "セーブを読み込めませんでした。データが壊れているか、このバージョンに対応していません。元のデータは残っています。" };
+      message: t("セーブを読み込めませんでした。データが壊れているか、このバージョンに対応していません。元のデータは残っています。") };
   }
 }
 
@@ -105,7 +118,7 @@ export function saveGame(
     if (saved.status === "invalid") {
       return {
         ok: false,
-        message: "読み込めないセーブを保護するため、上書きしませんでした。",
+        message: t("読み込めないセーブを保護するため、上書きしませんでした。"),
       };
     }
     const current = saved.status === "loaded" ? serialize(saved.state) : null;
@@ -119,7 +132,7 @@ export function saveGame(
       return {
         ok: false,
         message:
-          "別のタブでセーブが更新されています。上書きせずに保護しました。ロードして最新の場面から再開してください。",
+          t("別のタブでセーブが更新されています。上書きせずに保護しました。ロードして最新の場面から再開してください。"),
       };
     }
     storage.setItem(SAVE_KEY, raw);
@@ -128,7 +141,7 @@ export function saveGame(
     return {
       ok: false,
       message:
-        "保存できませんでした。空き容量やブラウザの保存設定を確認して、もう一度お試しください。",
+        t("保存できませんでした。空き容量やブラウザの保存設定を確認して、もう一度お試しください。"),
     };
   }
 }
@@ -142,14 +155,14 @@ export function replaceWithNewJourney(storage: StorageLike, next: GameState, exp
   try {
     if (!belongsToSlot(storage, next.currentCityId)) return { ok: false, message: wrongJourneyMessage };
     const saved = loadGame(storage);
-    if (saved.status === "invalid") return { ok: false, message: "読み込めないセーブを保護するため、上書きしませんでした。" };
+    if (saved.status === "invalid") return { ok: false, message: t("読み込めないセーブを保護するため、上書きしませんでした。") };
     const current = saved.status === "loaded" ? serialize(saved.state) : null;
     if (current !== (expectedPrevious === null ? null : serialize(expectedPrevious)))
-      return { ok: false, message: "別のタブでセーブが更新されています。上書きせずに保護しました。ロードして最新の場面から再開してください。" };
+      return { ok: false, message: t("別のタブでセーブが更新されています。上書きせずに保護しました。ロードして最新の場面から再開してください。") };
     storage.setItem(SAVE_KEY, serialize(next));
     return { ok: true };
   } catch {
-    return { ok: false, message: "保存できませんでした。空き容量やブラウザの保存設定を確認して、もう一度お試しください。" };
+    return { ok: false, message: t("保存できませんでした。空き容量やブラウザの保存設定を確認して、もう一度お試しください。") };
   }
 }
 
@@ -179,10 +192,10 @@ export function keepJourneyMemory(storage: StorageLike, finished: GameState, exp
   try {
     if (!belongsToSlot(storage, finished.currentCityId)) return { ok: false, message: wrongJourneyMessage };
     if (!writeIfUnchanged(storage, MEMORY_KEY, expectedRaw, serialize(finished)))
-      return { ok: false, message: "別のタブで旅の思い出が更新されています。ページを読み込み直してからやり直してください。" };
+      return { ok: false, message: t("別のタブで旅の思い出が更新されています。ページを読み込み直してからやり直してください。") };
     return { ok: true };
   } catch {
-    return { ok: false, message: "旅の思い出を保存できませんでした。空き容量やブラウザの保存設定を確認して、もう一度お試しください。" };
+    return { ok: false, message: t("旅の思い出を保存できませんでした。空き容量やブラウザの保存設定を確認して、もう一度お試しください。") };
   }
 }
 
@@ -232,9 +245,9 @@ export function backupAndCreate(
     const replacement = serialize(state);
     const original = storage.getItem(SAVE_KEY);
     const current = loadGame(storage);
-    if (current.status === "invalid" && current.kind === "journey") return { ok: false, message: wrongJourneyMessage };
+    if (current.status === "invalid" && isKeptForOther(current)) return { ok: false, message: current.message };
     if (expectedOriginal !== undefined && original !== expectedOriginal)
-      return { ok: false, message: "別のタブでセーブが更新されています。ページを読み込み直してからやり直してください。" };
+      return { ok: false, message: t("別のタブでセーブが更新されています。ページを読み込み直してからやり直してください。") };
     if (original !== null) {
       const prefix = `${BACKUP_PREFIX}${Date.now()}`;
       let key = prefix;
@@ -243,13 +256,13 @@ export function backupAndCreate(
       storage.setItem(key, original);
     }
     if (!writeIfUnchanged(storage, SAVE_KEY, original, replacement))
-      return { ok: false, message: "別のタブでセーブが更新されています。上書きせずに保護しました。" };
+      return { ok: false, message: t("別のタブでセーブが更新されています。上書きせずに保護しました。") };
     return { ok: true };
   } catch {
     return {
       ok: false,
       message:
-        "元のセーブを残して新しく始める処理に失敗しました。ブラウザの保存設定を確認してください。",
+        t("元のセーブを残して新しく始める処理に失敗しました。ブラウザの保存設定を確認してください。"),
     };
   }
 }
@@ -274,10 +287,10 @@ export function deleteSaveData(
       return {
         ok: false,
         message:
-          "別のタブで保存データが更新されました。ページを読み込み直してからやり直してください。",
+          t("別のタブで保存データが更新されました。ページを読み込み直してからやり直してください。"),
       };
     const current = loadGame(storage);
-    if (current.status === "invalid" && current.kind === "journey") return { ok: false, message: wrongJourneyMessage };
+    if (current.status === "invalid" && isKeptForOther(current)) return { ok: false, message: current.message };
     // Another slot still plays the journey: only this slot's save goes; the records the slots share stay.
     if (expected.sharedKept) {
       storage.removeItem(SAVE_KEY);
@@ -300,7 +313,7 @@ export function deleteSaveData(
     return {
       ok: false,
       message:
-        "消去できませんでした。保存状態を確認してからやり直してください。一部のデータが消去されている場合があります。",
+        t("消去できませんでした。保存状態を確認してからやり直してください。一部のデータが消去されている場合があります。"),
     };
   }
 }

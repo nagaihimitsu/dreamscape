@@ -1,5 +1,6 @@
 import type { MiniGameRating, MiniGameRules } from "../contract";
 import { searchEnding, searchRules, type SearchGame, type SearchRecord, type SearchSetup } from "../engines/search/engine";
+import { t } from "../../i18n";
 
 // The parasol's rules (docs/13 2.4): a search skin of three rounds, the three things the heroine later tells the vegetable
 // seller she saw from the window (2026-11-13 playtest: the game now looks at what the story reports), each a different
@@ -195,15 +196,15 @@ export function parasolRating(record: SearchRecord, params: ParasolParams, tunin
   if (ending.kind !== "found" || ending.helped > 0) return null;
   const endMs = typeof record?.endMs === "number" && Number.isFinite(record.endMs) ? record.endMs : null;
   // Tenths rounded up: a time over the ★3 bar never reads as the bar itself.
-  const seconds = endMs === null ? null : `${(Math.ceil(endMs / 100) / 10).toFixed(1)}秒`;
+  const seconds = endMs === null ? null : t("{value}秒", { value: (Math.ceil(endMs / 100) / 10).toFixed(1) });
   const starMs = tuning.starMsPerRound * parasolRounds(params);
-  const looked = seconds === null ? undefined : ending.misses > 0 ? `${seconds}・見間違い ${ending.misses}` : `${seconds}で見つけた`;
+  const looked = seconds === null ? undefined : ending.misses > 0 ? t("{seconds}・見間違い {misses}", { seconds, misses: ending.misses }) : t("{seconds}で見つけた", { seconds });
   if (ending.misses > tuning.quickMisses) return { stars: 1, ...(looked ? { scoreJa: looked } : {}) };
   const inTime = endMs !== null && endMs <= starMs;
   if (ending.misses === 0 && inTime) return { stars: 3, ...(looked ? { scoreJa: looked } : {}) };
-  const limitJa = `${(starMs / 1000).toFixed(1)}秒まで`;
-  const bar = ending.misses === 0 ? limitJa : inTime ? "見間違いなし" : `見間違いなしで${limitJa}`;
-  const scoreJa = seconds === null ? undefined : `${ending.misses > 0 ? looked : seconds}（★3は${bar}）`;
+  const limitJa = t("{value}秒まで", { value: (starMs / 1000).toFixed(1) });
+  const bar = ending.misses === 0 ? limitJa : inTime ? t("見間違いなし") : t("見間違いなしで{limit}", { limit: limitJa });
+  const scoreJa = seconds === null ? undefined : t("{score}（★3は{bar}）", { score: (ending.misses > 0 ? looked : seconds) ?? "", bar });
   return { stars: 2, ...(scoreJa ? { scoreJa } : {}) };
 }
 

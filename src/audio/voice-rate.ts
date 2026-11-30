@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 // Debug's speed of the lines' voices (2026-11-13 user request: 「Debugモードで、ヒロインのボイスの再生速度を変えられるように」):
 // the author hears the recorded voices faster or slower to judge the pace that fits. The rule only: the scale, the
 // rate the voices play at (always 1× with Debug mode off) and how long a voice then takes. Stored by
@@ -34,5 +35,5 @@ export function effectiveVoiceMs(lengthMs: number, rate: number): number {
 
 /** A rate as the control says it: 「1.25倍」 (two decimals). */
 export function voiceRateJa(rate: number): string {
-  return `${clampVoiceRate(rate).toFixed(2)}倍`;
+  return t("{rate}倍", { rate: clampVoiceRate(rate).toFixed(2) });
 }

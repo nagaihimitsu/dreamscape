@@ -12,6 +12,7 @@ import { imageJourneyIndex } from "./image-rights";
 import { sampleMarks } from "./sample-journey";
 import { chooseStoryCache, type StoryValidationCache } from "./story-validation-cache";
 import { voiceRecordWarnings } from "./voice-changes";
+import { buildEnglish, writeEnglishOutputs } from "./english-build";
 
 // content:build in three steps: load (content-sources.ts reads every content
 // file once) → validate (content-validation.ts, pure; content-images.ts then
@@ -46,6 +47,9 @@ export async function buildContent(
   const storyCache = chooseStoryCache(options.storyCache);
   const content = validateContent(sources, { storyCache });
   await checkContentImages(sources.publicFiles, content.images);
+  // The English version (english-build.ts): the stories compiled again with their English, and the table of English.
+  const english = buildEnglish(sources, { stories: content.stories, storySources: content.storySources, storyModules: content.storyModules,
+    scenes: content.scenes });
   // The reduced copies of the free-time photos and the album's and SNS's pictures (derived-images.ts), served beside the other public files.
   let derivedImages: { count: number; made: number } | undefined;
   if (writeOutput) {
@@ -57,12 +61,13 @@ export async function buildContent(
       pictures: [...content.albumImages, ...content.sns.images],
     }));
     writeContentOutputs(root, sources, content, derived.files);
+    writeEnglishOutputs(root, english);
     derivedImages = { count: derived.files.size, made: derived.made };
   }
   const photos = markSampleCopies(tourismPhotos(sources, content.tourism, readObservationCards(root, sources.manifests, "skip")), sampleMarks().imageHashes);
   // The portraits still served lossless (image-optimization.ts; reads the served WebP files).
   const portraits = portraitsOf(sources, parseCatalog(sources, characterCatalogSchema, "presentation/characters.json"));
   const compressionOf = (file: string) => existsSync(file) ? webpCompressionOf(readFileSync(file)) : undefined;
-  return { ...content, derivedImages, warnings: [...content.warnings, ...tourismPhotoWarnings(sources, photos),
+  return { ...content, derivedImages, english, warnings: [...content.warnings, ...english.warnings, ...tourismPhotoWarnings(sources, photos),
     ...portraitWarnings(sources, portraits, compressionOf), ...voiceRecordWarnings(sources)] };
 }

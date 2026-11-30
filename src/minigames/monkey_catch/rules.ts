@@ -1,6 +1,7 @@
 import type { MiniGameRules } from "../contract";
 import { cueTapRules, cueTapScriptFairness, cueTapTuningFor, type CueTapRecord, type CueTapScript, type CueTapTuning } from "../engines/cue_tap/engine";
 import type { MONKEY_THINGS } from "./definition";
+import { t } from "../../i18n";
 
 // The monkey's catch (docs/13 2.4): a cue_tap skin with a script. The monkey on the gate's wall teases before it gives
 // back what it took: it jerks its arm down with its fist still closed (a feint), drops a peanut shell from its other hand
@@ -114,11 +115,11 @@ export const MONKEY_ON_SHELL_MS = 150;
  */
 export function monkeyTrapJa(plan: MonkeyPlan, tapMs: number): string | null {
   // On the second shell, before the catch's own window (a clean tap meets the thing, not the shell).
-  if (Math.abs(tapMs - plan.shells[1].hands) <= MONKEY_ON_SHELL_MS) return tapMs < plan.hands - plan.tuning.cleanEarlyMs ? "殻で手を閉じた" : null;
+  if (Math.abs(tapMs - plan.shells[1].hands) <= MONKEY_ON_SHELL_MS) return tapMs < plan.hands - plan.tuning.cleanEarlyMs ? t("殻で手を閉じた") : null;
   if (tapMs >= plan.release || tapMs < plan.feint) return null;
-  if (tapMs < plan.shells[0].drop) return "フェイントで手を閉じた";
-  if (tapMs < plan.fake.drop) return "殻で手を閉じた";
-  return "取り返された時に手を閉じた";
+  if (tapMs < plan.shells[0].drop) return t("フェイントで手を閉じた");
+  if (tapMs < plan.fake.drop) return t("殻で手を閉じた");
+  return t("取り返された時に手を閉じた");
 }
 
 /**

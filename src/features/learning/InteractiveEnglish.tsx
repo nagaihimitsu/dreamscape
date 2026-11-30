@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import { Icon } from "../../components/icons";
 import { useEffect, useRef, useState } from "react";
 import { wordMeanings } from "../../content";
@@ -102,7 +103,7 @@ export function InteractiveEnglish({
               type="button"
               key={`${index}-${token.text}`}
               className={token.met ? "english-word met-word" : "english-word"}
-              aria-label={`${token.text}の意味${token.met ? MET_WORD_HINT : ""}`}
+              aria-label={`${t("{word}の意味", { word: token.text })}${token.met ? MET_WORD_HINT : ""}`}
               onClick={() => tap(token, index)}
             >
               {token.text}
@@ -120,12 +121,12 @@ export function InteractiveEnglish({
       {word && (
         <span className="word-meaning" role="status" lang="ja">
           <strong lang="en">{word.text}</strong>：{word.meaning}
-          {!word.contextual && <small>（一般的な意味）</small>}
+          {!word.contextual && <small>{t("（一般的な意味）")}</small>}
           {word.met && <small>{MET_WORD_HINT}</small>}{" "}
           <button
             type="button"
             className="word-close"
-            aria-label="単語の意味を閉じる"
+            aria-label={t("単語の意味を閉じる")}
             onClick={() => {
               lastWordIndex.current = null;
               setWord(null);

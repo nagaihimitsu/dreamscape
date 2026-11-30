@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import type { BattleOutcome } from "../../domain/battle";
@@ -32,15 +33,15 @@ export function BattleResult({ outcome, score, total, clearedEpisode, ways, redu
   return createPortal(<section className={`night-card battle-result${reduced ? " is-reduced" : ""}${only ? "" : " has-actions"}`}
     aria-labelledby="battle-result-title" data-testid="battle-result" data-outcome={outcome} onClick={end}>
     <div className="night-card-content">
-      <h2 id="battle-result-title" className="sr-only">結果</h2>
+      <h2 id="battle-result-title" className="sr-only">{t("結果")}</h2>
       <OutcomeHeading outcome={outcome} />
       <p className="battle-score">
         <strong>{score}</strong>
-        <span> / {total} 問正解</span>
+        <span> / {t("{total}問正解", { total })}</span>
       </p>
       {clearedEpisode && <EpisodeClear episode={clearedEpisode} />}
       {notes.map((note) => <p key={note} className="next-story-battle-note">{note}</p>)}
-      {only ? <p className="sr-only">{only.labelJa}。{NIGHT_TAP_HINT_JA}</p>
+      {only ? <p className="sr-only">{t("{label}。{hint}", { label: only.labelJa, hint: NIGHT_TAP_HINT_JA })}</p>
         : ways.length > 0 && <div className="night-screen-actions battle-result-actions">
           {ways.map((way) => <button key={way.labelJa} type="button" className="secondary" data-testid={way.testId} onClick={way.onPress}>
             {way.labelJa}

@@ -4,6 +4,7 @@ import type { RhythmTapFieldProps, RhythmTapSkin } from "../engines/rhythm_tap/E
 import { useMiniGameKit } from "../host/kit";
 import { SAY_GAME, SAY_WARMUP, sayFirstDetail, type SayGame, type SayRecord, type SayTogetherOutcome, type SayTogetherParams, type SayWord } from "./rules";
 import "./skin.css";
+import { inEnglish, t } from "../../i18n";
 
 // Saying it together's field (a rhythm_tap skin): the player's view across a wide morning lawn, a stone tomb far off on
 // the left, her standing a step away on the right. Her bubble over her head counts 「せー」「の」 and then says the four
@@ -17,14 +18,14 @@ import "./skin.css";
 // says 「さん」「し」 on the same even beat, the player with her (no held syllable, no breath; rules.ts).
 
 /** The words, as said, in her rhythm from her first. Katakana as the story writes them (not a name). */
-const WORDS = ["ヤートリーガン、", "クリプヤー、", "ディヤーン、", "デーン！"] as const;
+const WORDS = [t("ヤートリーガン、"), t("クリプヤー、"), t("ディヤーン、"), t("デーン！")] as const;
 /** The word whose long syllable she holds, and how many more ー it grows to as she holds it. */
 const HELD_WORD = 2;
 const HELD_MAX = 3;
 /** Her breath before the last word, as her bubble shows it. */
-const BREATH = "すっ";
+const BREATH = t("すっ");
 /** Her count, a word a beat. */
-const COUNT = ["せー", "の"] as const;
+const COUNT = [t("せー"), t("の")] as const;
 
 /** What she says in a play and what the player is told: her count, her words, the word she holds (null: none). */
 interface SayScript {
@@ -37,14 +38,14 @@ interface SayScript {
 /** The story's phrase. */
 const STORY: SayScript = {
   count: COUNT, words: WORDS, held: HELD_WORD,
-  hintJa: "「せー」「の」の次から、彼女の言葉に合わせて「言う」",
-  actionHintJa: "彼女が「せー」「の」と数えた次の拍から、言葉を1つずつ、彼女が言うのに合わせて押します（4回）。2つ目は少し遅れ、3つ目は伸ばして、息を吸ってから最後の言葉。最初の言葉がそろうと、声がそろいます。",
+  hintJa: t("「せー」「の」の次から、彼女の言葉に合わせて「言う」"),
+  actionHintJa: t("彼女が「せー」「の」と数えた次の拍から、言葉を1つずつ、彼女が言うのに合わせて押します（4回）。2つ目は少し遅れ、3つ目は伸ばして、息を吸ってから最後の言葉。最初の言葉がそろうと、声がそろいます。"),
 };
 /** Practice's warm-up: a plain count, not the story's words (2026-11-16). */
 const WARMUP: SayScript = {
-  count: ["いち", "に"], words: ["さん、", "し！"], held: null,
-  hintJa: "「いち」「に」の次から、彼女と一緒に「言う」（2回）",
-  actionHintJa: "練習です。彼女が「いち」「に」と数えた次の拍から、「さん」「し」を1つずつ、彼女が言うのに合わせて押します（2回、同じ間隔）。",
+  count: [t("いち"), t("に")], words: [t("さん、"), t("し！")], held: null,
+  hintJa: t("「いち」「に」の次から、彼女と一緒に「言う」（2回）"),
+  actionHintJa: t("練習です。彼女が「いち」「に」と数えた次の拍から、「さん」「し」を1つずつ、彼女が言うのに合わせて押します（2回、同じ間隔）。"),
 };
 /** Her nod on a count beat lasts this long (not with less motion). */
 const NOD_MS = 180;
@@ -124,7 +125,8 @@ function FarTomb() {
 }
 
 /** A held word with its long syllable `held` ー longer (ディヤーーン、). */
-const heldWord = (word: string, held: number) => word.replace("ー", "ー".repeat(1 + held));
+const LONG_SOUND = inEnglish ? "a" : "ー";
+const heldWord = (word: string, held: number) => word.replace(LONG_SOUND, LONG_SOUND.repeat(1 + held));
 
 /** Her words said so far, each kept whole on a line (a line breaks between words, never inside one), the held one held. */
 function HerWords({ script, count, held }: { script: SayScript; count: number; held: number }) {
@@ -271,15 +273,15 @@ export function sayTogetherSkinFor(game: SayGame, script: SayScript = STORY): Rh
     tuning: game.tuning,
     rules: game.rules,
     hintJa: script.hintJa,
-    actionJa: "言う",
+    actionJa: t("言う"),
     actionHintJa: script.actionHintJa,
-    autoJa: "おまかせで言っています",
+    autoJa: t("おまかせで言っています"),
     stop: null,
     countIn: game.countAt,
     bigBeats: [wordCount - 1],
     // Her breath before 「せー」: a tap then is no tap (turned away; the player can still say it with her).
     ignoreBeforeMs: game.countAt[0],
-    statusJa: (summary) => (summary.came > 0 ? `のこり${wordCount - summary.came}語` : ""),
+    statusJa: (summary) => (summary.came > 0 ? t("のこり{count}語", { count: wordCount - summary.came }) : ""),
     // The skin ends the play itself (on the last word, with the card's lines): the engine's own end is a fallback.
     detailJa: () => undefined,
     endDelayMs: (_, still) => (still ? HOLD_STILL_MS : HOLD_MS),

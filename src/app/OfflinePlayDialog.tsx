@@ -10,6 +10,7 @@ import {
 import type { OfflineJourney } from "./offline-summary";
 import "./offline.css";
 
+import { t } from "../i18n";
 /** The dialog's steps: its list, or the confirmation of keeping or removing (the one place that asks, before anything is loaded or removed). */
 type Step = { kind: "list" } | { kind: "keep"; journeyId: string } | { kind: "remove"; target: string | "all" };
 /** Where the focus goes after a step change: the confirmation's heading, the button the player came from, or the line that says what happened. */
@@ -28,7 +29,7 @@ function GuardedButton({ wait, action, className, onPress }: { wait: boolean; ac
 function Notice({ notice }: { notice: OfflineNotice }) {
   return <>
     <p className="offline-notice" role={notice.role} tabIndex={-1}>{notice.text}</p>
-    {notice.reload && <button type="button" className="secondary offline-reload" onClick={() => window.location.reload()}>ページを読み込み直す</button>}
+    {notice.reload && <button type="button" className="secondary offline-reload" onClick={() => window.location.reload()}>{t("ページを読み込み直す")}</button>}
   </>;
 }
 
@@ -127,7 +128,7 @@ export function OfflinePlayDialog({ onClose, journeys }: { onClose: () => void; 
   return <Modal labelledBy="offline-title" className="offline-play" onClose={confirm ? back : onClose} settlePresses>
     {confirm
       ? <ModalTitle id="offline-title" headingRef={heading}>{confirm.title}</ModalTitle>
-      : <ModalTitle id="offline-title" headingRef={heading} onClose={onClose} closeTestId="offline-close">オフラインで遊ぶ</ModalTitle>}
+      : <ModalTitle id="offline-title" headingRef={heading} onClose={onClose} closeTestId="offline-close">{t("オフラインで遊ぶ")}</ModalTitle>}
     <div className="offline-body" ref={body} data-testid="offline-play">
       {confirm ? <>
         {confirm.body.map((text) => <p key={text}>{text}</p>)}
@@ -138,7 +139,7 @@ export function OfflinePlayDialog({ onClose, journeys }: { onClose: () => void; 
           <p className="offline-line" role={view.blocked.role} tabIndex={-1}>{view.blocked.text}</p>
           {view.notice && <Notice notice={view.notice} />}
           {view.blocked.removeAll && <div className="offline-actions">
-            <GuardedButton wait={settling} action={{ id: "remove", label: "端末から消す" }} className="text-button delete-entry" onPress={() => act(ALL_ROW, "remove")} />
+            <GuardedButton wait={settling} action={{ id: "remove", label: t("端末から消す") }} className="text-button delete-entry" onPress={() => act(ALL_ROW, "remove")} />
           </div>}
         </section>}
         {!view.blocked && view.notice && <div className="offline-row" data-row={ALL_ROW}><Notice notice={view.notice} /></div>}

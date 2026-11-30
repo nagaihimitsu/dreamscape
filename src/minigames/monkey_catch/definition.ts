@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { defineMiniGame } from "../contract";
+import { t } from "../../i18n";
 
 /** What the monkey drops (the tag's `thing`): it changes the picture only, never the timing. */
 export const MONKEY_THINGS = ["bottle", "glasses"] as const;
@@ -39,16 +40,16 @@ export const MONKEY_THINGS = ["bottle", "glasses"] as const;
 export const monkeyCatch = defineMiniGame({
   id: "monkey_catch",
   engine: "cue_tap",
-  titleJa: "猿の落とし物",
+  titleJa: t("猿の落とし物"),
   howToJa: "壁の上の猿が返してくる落とし物（小瓶かサングラス）が、両手の上の輪に届く瞬間に、「受け止める」を1回押して受け止める。猿はからかって、腕だけ振る・殻を落とす・落としてすぐ取り返す。最後は殻と一緒に落とし、落とし物は壁の飾りの出っ張りに当たって少し遅れて来る（約7秒）",
   outcomes: [
-    { id: "caught", labelJa: "受け止めた", noteJa: "輪に届く瞬間（針が白い所）に押した", finishJa: "キャッチ！",
-      reaction: { kind: "surprise", linesJa: ["わっ、取った！", "ナイスキャッチ！"] } },
+    { id: "caught", labelJa: t("受け止めた"), noteJa: "輪に届く瞬間（針が白い所）に押した", finishJa: t("キャッチ！"),
+      reaction: { kind: "surprise", linesJa: [t("わっ、取った！"), t("ナイスキャッチ！")] } },
     // Her face only when it gets away: for her bottle the story goes on to the glass breaking and 「しばらく何も言わなかった」,
     // and its next line tells the slip (指先に…跳ねて／手の先をかすめて) itself.
-    { id: "fumbled", labelJa: "指先で弾いた", noteJa: "少し早いか、少し遅い（一緒に落ちた殻で手を閉じたときも）", finishJa: "つるっ！", finishTone: "plain",
+    { id: "fumbled", labelJa: t("指先で弾いた"), noteJa: "少し早いか、少し遅い（一緒に落ちた殻で手を閉じたときも）", finishJa: t("つるっ！"), finishTone: "plain",
       reaction: { kind: "oops" } },
-    { id: "missed", labelJa: "受け止められなかった", noteJa: "早すぎるか遅すぎる（フェイント・最初の殻・取り返された時も）、または押さなかった", finishJa: "落ちた！", finishTone: "oops",
+    { id: "missed", labelJa: t("受け止められなかった"), noteJa: "早すぎるか遅すぎる（フェイント・最初の殻・取り返された時も）、または押さなかった", finishJa: t("落ちた！"), finishTone: "oops",
       reaction: { kind: "oops" } },
   ],
   defaultAuto: "caught",
@@ -57,9 +58,9 @@ export const monkeyCatch = defineMiniGame({
     warmup: z.enum(["yes"]).optional().describe("練習用の短く簡単な遊び（yes。練習が自動で使う。物語の札には書かない）"),
   }).strict(),
   examples: [{}, { thing: "glasses" }],
-  startJa: "構える",
-  hintJa: "落とし物が輪に届く瞬間に「受け止める」",
-  goalJa: "猿のフェイントや殻につられず、落とし物が輪に届く瞬間に「受け止める」",
+  startJa: t("構える"),
+  hintJa: t("落とし物が輪に届く瞬間に「受け止める」"),
+  goalJa: t("猿のフェイントや殻につられず、落とし物が輪に届く瞬間に「受け止める」"),
   controls: "timing",
   durationSec: 7,
   // Practice is a plain drop of its own (no teasing): the real catch's routine is never rehearsed.
@@ -70,7 +71,7 @@ export const monkeyCatch = defineMiniGame({
   // The catch is at the bottom, in the hands: the result card sits high (over the wall), leaving it in view.
   resultAnchor: "top",
   timed: true,
-  keysJa: "Space・Enter で受け止める",
+  keysJa: t("Space・Enter で受け止める"),
   sounds: ["cloth_grab", "bat_hit", "item_pouch"],
   quietScene: false,
   art: [],

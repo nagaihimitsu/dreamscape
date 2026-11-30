@@ -4,6 +4,7 @@ import { playSe } from "../../audio/sound-effects";
 import { useNightCard } from "./NightRest";
 import "./time-passage.css";
 import { MOTION, PRESENT } from "../../components/motion";
+import { t } from "../../i18n";
 
 /** How long 「次の日」 shows (ms; time-passage.css's timeline matches); reduced motion: still, shorter. */
 const PASSAGE_MS = PRESENT.long;
@@ -20,7 +21,7 @@ export function TimePassage({ onEnd, reduceMotion }: { onEnd: () => void; reduce
   return createPortal(<div className={`time-passage${reduceMotion ? " is-reduced" : ""}`} data-testid="time-passage" aria-hidden="true"
     onClick={end} onAnimationEnd={(event) => { if (event.target === event.currentTarget) end(); }}>
     <div className="time-passage-sky">
-      <span className="time-passage-label">次の日</span>
+      <span className="time-passage-label">{t("次の日")}</span>
       <span className="time-passage-sun" />
       <span className="time-passage-moon" />
       <span className="time-passage-horizon" />

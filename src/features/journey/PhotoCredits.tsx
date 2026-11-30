@@ -12,6 +12,7 @@ import type { GameState } from "../../domain/game";
 import { getTravelDestinations } from "../../domain/travel-destinations";
 import type { RecapPicture } from "./journey-moments";
 import { served } from "../../components/served";
+import { t } from "../../i18n";
 
 export type ShownPhoto = { key: string; labelJa: string; asset: TourismAsset; kind: "backdrop" | "card" | "recap" };
 
@@ -28,7 +29,7 @@ export function freeTimePhotos(game: GameState): ShownPhoto[] {
     const asset = getPlacePhoto(game.currentCityId, place.id);
     return asset ? [{ key: `row-${place.id}`, labelJa: place.events[0].place.nameJa, asset, kind: "card" }] : [];
   });
-  return [...(backdrop ? [{ key: "backdrop", labelJa: `背景（${city.nameJa}）`, asset: backdrop, kind: "backdrop" as const }] : []), ...rows];
+  return [...(backdrop ? [{ key: "backdrop", labelJa: t("背景（{city}）", { city: city.nameJa }), asset: backdrop, kind: "backdrop" as const }] : []), ...rows];
 }
 
 /**
@@ -37,7 +38,7 @@ export function freeTimePhotos(game: GameState): ShownPhoto[] {
  * author's own album picture, which has no credit.
  */
 export function recapPhotos(picture: RecapPicture | null | undefined): ShownPhoto[] {
-  return picture?.credit ? [{ key: "recap", labelJa: `前回までのあらすじ（${picture.captionJa}）`, asset: picture.credit, kind: "recap" }] : [];
+  return picture?.credit ? [{ key: "recap", labelJa: t("前回までのあらすじ（{caption}）", { caption: picture.captionJa }), asset: picture.credit, kind: "recap" }] : [];
 }
 
 function PhotoCreditList({ photos }: { photos: ShownPhoto[] }) {
@@ -92,11 +93,11 @@ export function ScreenCredits({ scenePhoto, photos, factSources = [], answer, cl
     .filter(Boolean).join(" ");
   const right = answer && answer.optionId === answer.correctOptionId;
   return <Modal labelledBy="screen-credits-title" className={className} onClose={onClose} closeOnBackdrop>
-    <ModalTitle id="screen-credits-title" onClose={onClose}>画面の出典</ModalTitle>
+    <ModalTitle id="screen-credits-title" onClose={onClose}>{t("画面の出典")}</ModalTitle>
     {factSources.length > 0 && <section className="fact-sources" aria-labelledby="fact-sources-title" data-testid="fact-sources">
-      <h3 id="fact-sources-title">解説の出典</h3>
+      <h3 id="fact-sources-title">{t("解説の出典")}</h3>
       {answer && <p className="screen-credits-choice" data-testid="screen-credits-answer">
-        選んだ答え <b>{answer.optionId}</b>{right ? " ○ 正解" : <>　○ 正解 <b>{answer.correctOptionId}</b></>}
+        {t("選んだ答え")} <b>{answer.optionId}</b>{right ? <> {t("○ 正解")}</> : <>　{t("○ 正解")} <b>{answer.correctOptionId}</b></>}
       </p>}
       <ul>
         {factSources.map((source, index) => <li key={`${source.url}:${index}`}>
@@ -111,16 +112,16 @@ export function ScreenCredits({ scenePhoto, photos, factSources = [], answer, cl
       </div>
     </>}
     {clues.length > 0 && <section className="screen-credits-sources" aria-labelledby="screen-credits-clues" data-testid="screen-credits-clues">
-      <h3 id="screen-credits-clues">手がかりの根拠と解釈</h3>
+      <h3 id="screen-credits-clues">{t("手がかりの根拠と解釈")}</h3>
       {clues.map((clue) => <div key={clue.id} className="screen-credits-clue">
         <h4>{clue.titleJa}</h4>
         <SourceNotes sources={clue.sources} />
       </div>)}
     </section>}
     {photos.length > 0 && <PhotoCreditList photos={photos} />}
-    {!scenePhoto && photos.length === 0 && factSources.length === 0 && clues.length === 0 && <p>いまの画面には、出典を示す写真はありません。</p>}
+    {!scenePhoto && photos.length === 0 && factSources.length === 0 && clues.length === 0 && <p>{t("いまの画面には、出典を示す写真はありません。")}</p>}
     <div className="settings-data-links screen-credits-all">
-      <button type="button" className="text-button credits-entry" onClick={onAllCredits}>出典・権利の一覧</button>
+      <button type="button" className="text-button credits-entry" onClick={onAllCredits}>{t("出典・権利の一覧")}</button>
     </div>
   </Modal>;
 }

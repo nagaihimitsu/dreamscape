@@ -15,6 +15,7 @@ import { loadGame, loadPlayScreens, PlayScreensGate } from "./play-screens";
 import { JourneyContentGate } from "./JourneyContentGate";
 import { browserKeyedStorage, browserStorage, type AppProps} from "./app-storage";
 
+import { t } from "../i18n";
 export default function App(props: AppProps = {}) {
   const baseStorage = props.storage ?? browserStorage;
   // The title opens the journey last opened on this device; without a network on a device that keeps journeys for
@@ -77,7 +78,7 @@ export default function App(props: AppProps = {}) {
   // Debug supplies an isolated, pre-populated game; do not alter its storage.
   if (props.debug) return <PlayScreensGate>{({ GameApp }) => <GameApp {...props} />}</PlayScreensGate>;
   const lockNotice = journeyLockNotice(lockStatus);
-  if (lockNotice) return <JourneyLockScreen journeyName={journey?.nameJa ?? "旅行編"} notice={lockNotice} onRetry={retryLock}
+  if (lockNotice) return <JourneyLockScreen journeyName={journey?.nameJa ?? t("旅行編")} notice={lockNotice} onRetry={retryLock}
     selector={<JourneySelection value={journeyId} onChange={switchJourney} restoreFocus={restoreSelectorFocus}
       onFocusRestored={lockStatus === "loading" ? undefined : selectorFocusRestored} />} />;
   if (journey?.status === "preparing") return <UnavailableJourney journey={journey} onSwitchJourney={switchJourney} selectorFocus={selectorFocus} />;
@@ -119,6 +120,6 @@ function JourneyLockScreen({ journeyName, notice, selector, onRetry }: {
     {selector}
     <h1 ref={heading} tabIndex={-1}>{journeyName}</h1>
     <p role={notice.role}>{notice.message}</p>
-    {notice.retry && <button type="button" className="secondary" onClick={onRetry}>もう一度試す</button>}
+    {notice.retry && <button type="button" className="secondary" onClick={onRetry}>{t("もう一度試す")}</button>}
   </section></main></div>;
 }
