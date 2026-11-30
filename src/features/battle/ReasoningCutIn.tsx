@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import { PRESENT, MOTION } from "../../components/motion";
 import { useCallback, useEffect, useRef } from "react";
 import { playSe } from "../../audio/sound-effects";
@@ -85,11 +86,11 @@ export function ReasoningCutIn({
         )}
       </div>
       <div className="reasoning-cutin-copy" role="status" aria-live="polite" aria-atomic="true">
-        <strong>{contradiction ? "矛盾追及！" : "証拠連結！"}</strong>
-        <p>{contradiction ? "主張と食い違う証拠を1枚選びましょう。" : "2つの証拠を組み合わせましょう。"}</p>
+        <strong>{contradiction ? t("矛盾追及！") : t("証拠連結！")}</strong>
+        <p>{contradiction ? t("主張と食い違う証拠を1枚選びましょう。") : t("2つの証拠を組み合わせましょう。")}</p>
       </div>
       <button ref={skip} type="button" className="reasoning-cutin-skip" data-testid="reasoning-cutin-skip" onClick={finish}>
-        演出をスキップ
+        {t("演出をスキップ")}
       </button>
     </div>
   );

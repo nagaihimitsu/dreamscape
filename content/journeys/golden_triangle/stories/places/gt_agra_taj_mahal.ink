@@ -247,7 +247,7 @@ INCLUDE modules.ink
 # leave: enemy
 # leave: gt_tanvi
 # photo: gt_album_a018 # photo_caption: ベンチではなく出口へ、少し近い距離で # photo_show: small # photo_with: gt_nikhil gt_tanvi
-二人が立ち上がると、ニキルとタンヴィは並んで、ベンチではなく出口の方へ歩いていった。
+こちらと{heroine_name}が席を立つと、ニキルとタンヴィは並んで、ベンチではなく出口の方へ歩いていった。
 # speaker: narrator
 さっきより、少しだけ近い距離で。
 # speaker: heroine

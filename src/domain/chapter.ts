@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { applyDoneEffects } from "./scene-effects";
 import { mainScene } from "./reservations";
 import {
@@ -105,22 +106,22 @@ export function getEpisodeAvailability(
 ): Availability {
   const episode = episodes.find((item) => item.id === episodeId);
   if (!episode)
-    return { available: false, reason: "旅の予定が見つかりません。" };
+    return { available: false, reason: t("旅の予定が見つかりません。") };
   if (sceneOpen(state))
-    return { available: false, reason: "途中の場面を終えてから出発できます。" };
+    return { available: false, reason: t("途中の場面を終えてから出発できます。") };
   if (!isEpisodeUnlocked(state, episode))
     return {
       available: false,
       reason:
         episode.kind !== "city_finale"
-          ? "先の観光エピソードを終えると出発できます。"
+          ? t("先の観光エピソードを終えると出発できます。")
           // Only cities with special battles have mid-journey battles to mention.
           : storyBattlesForCity(episode.cityId).length
-            ? "観光地と旅の途中のクイズを巡ると、このクイズへ進めます。"
-            : "観光地を巡ると、このクイズへ進めます。",
+            ? t("観光地と旅の途中のクイズを巡ると、このクイズへ進めます。")
+            : t("観光地を巡ると、このクイズへ進めます。"),
     };
   if (isEpisodeBlockedByStoryBattle(state, episode))
-    return { available: false, reason: "先に、旅の途中のクイズへ進みましょう。" };
+    return { available: false, reason: t("先に、旅の途中のクイズへ進みましょう。") };
   return { available: true, reason: "" };
 }
 /** A scene is open that an episode cannot start over. */

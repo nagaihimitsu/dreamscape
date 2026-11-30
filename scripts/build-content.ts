@@ -3,6 +3,8 @@ import { codeError, errorText } from "./cli-error";
 import { SAMPLE_JOURNEY_DIRECTORY } from "./content-layout";
 import { buildContent } from "./content-pipeline";
 import { CONTENT_WARNING_LABELS, formatJourneyContents, type ContentWarningKind } from "./content-report";
+import { formatEnglishReport } from "./english-build";
+import { uiEnglishReport } from "./ui-english";
 import { inkCacheDisabledByEnv, openStoryValidationCache } from "./story-validation-cache";
 
 // Warnings (stale dialogue annotations after Ink edits, and the content
@@ -54,6 +56,14 @@ try {
   // One line per journey folder, so a forgotten or still empty folder shows before it is published.
   for (const journey of result.journeyContents) console.log(formatJourneyContents(journey));
   for (const line of result.transport) console.log(line);
+  for (const line of formatEnglishReport(result.english)) console.log(line);
+  // The screens' own words (scripts/ui-english.ts): a count, the words with --verbose.
+  const ui = uiEnglishReport(process.cwd());
+  console.log(`English screens: ${ui.total - ui.missing.length}/${ui.total} word(s) in English` +
+    `${ui.unused.length ? `, ${ui.unused.length} English word(s) no screen uses` : ""}${verbose || !(ui.missing.length || ui.unused.length) ? "" : `; ${details}`}`);
+  if (ui.conflicts.length) warn(`Screen words with two different English in src/i18n/en/ (the game shows one of them): ${ui.conflicts.join(", ")}`);
+  if (verbose) for (const word of ui.missing) console.log(`  No English: ${word}`);
+  if (verbose) for (const word of ui.unused) console.log(`  English no screen uses: ${word}`);
   if (result.derivedImages) console.log(`Derived photo copies: ${result.derivedImages.count} (${result.derivedImages.made} encoded, the rest from the cache in node_modules/.cache/dreamscape/derived-images)`);
   if (withSample) console.log(`Sample journey included from ${SAMPLE_JOURNEY_DIRECTORY} (development and tests only; npm run content:build without --with-sample removes it)`);
   // Unused dictionary entries do no harm: a count, the words with --verbose.

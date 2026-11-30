@@ -7,6 +7,7 @@ import {
   cricketRulesFor, cricketTravel, type CricketOutcome, type CricketParams, type CricketPlan, type CricketTuning,
 } from "./rules";
 import "./skin.css";
+import { t } from "../../i18n";
 
 // The cricket's field (a cue_tap skin): the batter's view of the pitch over the scene, the bowler small at the far end,
 // three stacked bricks behind the bat. She runs up and bowls twice (rules.ts cricketPlan): first a ball that lands on a
@@ -161,8 +162,8 @@ const IMPACTS: Readonly<Record<CricketOutcome, { stopMs: number; burst: "star" |
 };
 
 /** Sonia's call as the bouncer goes over (on the field, by her side of the children), and the bowler's word (unvoiced). */
-const DEAD_CALL_JA = "高い！ 今のはなし";
-const SORRY_LINE_JA = "ごめん、もう一球！";
+const DEAD_CALL_JA = t("高い！ 今のはなし");
+const SORRY_LINE_JA = t("ごめん、もう一球！");
 /** Her face at the warm-up's end (practice's outcome is not the story's): pleased at a hit, a little surprised otherwise. */
 const WARMUP_FACE: Readonly<Record<CricketOutcome, "cheer" | "oops">> = { six: "cheer", over_wall: "cheer", edge: "cheer", bowled: "oops", no_swing: "oops" };
 
@@ -363,13 +364,13 @@ export function cricketSkinFor(tuning: CricketTuning): CueTapSkin<CricketParams,
   return {
     tuning: (params) => planOf(params).tuning,
     rules: cricketRulesFor(tuning),
-    hintJa: "針が白い所に来たら「振る」（高い球は見送る）",
-    actionJa: "振る",
-    actionHintJa: "ボールが板に届くのに合わせて押します。高く跳ね上がる球は見送ります。弾んだところで速さが変わります。",
+    hintJa: t("針が白い所に来たら「振る」（高い球は見送る）"),
+    actionJa: t("振る"),
+    actionHintJa: t("ボールが板に届くのに合わせて押します。高く跳ね上がる球は見送ります。弾んだところで速さが変わります。"),
     // The practice's one slow, straight ball has no high ball and no change of pace.
-    practiceHintJa: "針が白い所に来たら「振る」",
-    practiceActionHintJa: "ゆっくりまっすぐ来るボールが、板に届くのに合わせて押します。",
-    autoJa: "おまかせで打っています",
+    practiceHintJa: t("針が白い所に来たら「振る」"),
+    practiceActionHintJa: t("ゆっくりまっすぐ来るボールが、板に届くのに合わせて押します。"),
+    autoJa: t("おまかせで打っています"),
     // The needle follows only the real ball (it waits through the bouncer), at its pace before and after the bounce.
     progress: (ms, params) => {
       const plan = planOf(params);

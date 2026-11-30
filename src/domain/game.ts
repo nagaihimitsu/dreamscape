@@ -1,3 +1,4 @@
+import { inEnglish, t } from "../i18n";
 import { defaultJourneyId, getJourney, type Journey } from "../content/journeys";
 import { sceneConditionReader } from "./scene-conditions";
 import { createRomanceRollPlan, resolveRomanceChoice } from "./romance-random";
@@ -94,6 +95,7 @@ export function createGame(
       ...(journey.startWeekday === undefined ? {} : { calendar: { journeyDay: 1, cityStartJourneyDay: 1, startWeekday: journey.startWeekday } }) },
     travelBudget: startingBudget(journey.initialBudget ?? travelSettings.initialBudget, difficulty.economy),
     difficulty,
+    ...(inEnglish ? { language: "en" as const } : {}),
     inventory: {},
     completedEncounterIds: [],
     seenEncounterIds: [],
@@ -414,7 +416,7 @@ export { taggedDateScene } from "./reservations";
 export function dateChoiceDisplay(state: GameState, index: number): ChoiceDisplay {
   const active = state.activeDate;
   const choice = active?.frame.choices.find((item) => item.index === index);
-  if (!active || !choice) return { show: "grey", reason: "この選択肢は使えません。" };
+  if (!active || !choice) return { show: "grey", reason: t("この選択肢は使えません。") };
   const scene = taggedDateScene(active.dateId);
   if (!scene) {
     // A one-scene date's choice tags (stage 3b): hidden or greyed out like a place file's (a replay asks nothing to be paid).

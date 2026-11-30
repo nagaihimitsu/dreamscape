@@ -28,6 +28,7 @@ import {
 import type { MiniGameEnvironment } from "./MiniGameProvider";
 import "./host.css";
 import { served } from "../../components/served";
+import { t } from "../../i18n";
 
 // The shared host of every mini-game (docs/13 2.6). The flow, the same for every game:
 //   instruction card → (練習 → 次は本番！) → 3・2・1・スタート → play → そこまで！ → result card → the story.
@@ -501,11 +502,11 @@ export function MiniGameHost({ tag, ready, cast, environment, slot }: {
   const line = ended && outcome?.reaction ? pickLine(outcome.reaction.linesJa, seed) : undefined;
   const filledLine = line ? fillNames(line, names) : undefined;
   const score = ended?.rating?.scoreJa ?? ended?.detail;
-  const announced = toReal ? "練習おわり。次は本番。" : cardShown && ended ? [
-    label(ended.outcome), score ?? "", ended.rating ? `★3つのうち${ended.rating.stars}つ` : "",
-    ended.rating?.scoreJa && ended.detail ? ended.detail : "", filledLine ? `「${filledLine}」` : "",
-  ].filter(Boolean).join("。") : "";
-  const goal = auto !== null ? "おまかせで遊びます。" : definition.goalJa ?? definition.hintJa;
+  const announced = toReal ? t("練習おわり。次は本番。") : cardShown && ended ? [
+    label(ended.outcome), score ?? "", ended.rating ? t("★3つのうち{stars}つ", { stars: ended.rating.stars }) : "",
+    ended.rating?.scoreJa && ended.detail ? ended.detail : "", filledLine ? t("「{line}」", { line: filledLine }) : "",
+  ].filter(Boolean).join(t("。")) : "";
+  const goal = auto !== null ? t("おまかせで遊びます。") : definition.goalJa ?? definition.hintJa;
   // The real play's 「中断する」 goes once its outcome is decided (its one try spent: group1 round 2), as after its end;
   // practice's stays until the real play starts (leaving in its cut-in goes back to the instruction card).
   const showQuit = quitShown({ practice: !!run?.practice, ended: !!ended, decided: locked, cardShown });
@@ -516,32 +517,32 @@ export function MiniGameHost({ tag, ready, cast, environment, slot }: {
         {definition.controls && auto === null && <HandDemo kind={definition.controls} still={still} />}
         <div className="minigame-card-text">
           {!brief && <p className="minigame-card-title">{definition.titleJa}
-            {definition.durationSec ? <span className="minigame-card-length">約{definition.durationSec}秒</span> : null}</p>}
+            {definition.durationSec ? <span className="minigame-card-length">{t("約{seconds}秒", { seconds: definition.durationSec })}</span> : null}</p>}
           <p className="choice-hint minigame-card-goal">{goal}</p>
         </div>
       </div>
       {failed ? (
         <div className="minigame-failed" role="alert">
-          <p>ミニゲームを読み込めませんでした。</p>
+          <p>{t("ミニゲームを読み込めませんでした。")}</p>
           <div className="minigame-failed-actions">
-            {load.status === "failed" && <button type="button" className="secondary" data-testid="minigame-retry" onClick={() => setAttempt((value) => value + 1)}>もう一度</button>}
-            <button type="button" className="primary" data-testid="minigame-fallback" disabled={!armed} onClick={() => choose(taken(tag.auto))}>おまかせで進める</button>
+            {load.status === "failed" && <button type="button" className="secondary" data-testid="minigame-retry" onClick={() => setAttempt((value) => value + 1)}>{t("もう一度")}</button>}
+            <button type="button" className="primary" data-testid="minigame-fallback" disabled={!armed} onClick={() => choose(taken(tag.auto))}>{t("おまかせで進める")}</button>
           </div>
         </div>
       ) : (
         <div className="minigame-card-actions" data-practice={practiceOffer ? true : undefined}>
           {practiceOffer && <button type="button" className="secondary minigame-practice" data-testid="minigame-practice"
-            disabled={!armed || load.status !== "loaded" || !!run} onClick={(event) => start(true, false, event.currentTarget)}>練習する</button>}
+            disabled={!armed || load.status !== "loaded" || !!run} onClick={(event) => start(true, false, event.currentTarget)}>{t("練習する")}</button>}
           <button ref={startButton} type="button" className="primary minigame-start" data-testid="minigame-start"
             disabled={!armed || load.status !== "loaded" || !!run} onClick={(event) => start(false, false, event.currentTarget)}>
-            {load.status === "loading" ? "読み込み中…" : definition.startJa} <span aria-hidden="true">→</span>
+            {load.status === "loading" ? t("読み込み中…") : definition.startJa} <span aria-hidden="true">→</span>
           </button>
         </div>
       )}
       {auto === null && (definition.keysJa === null
-        ? <p className="fine-print minigame-keys">キーボードでは遊べません。「メニュー」→「ゲームの設定」の「ミニゲームをおまかせにする」で進められます。</p>
+        ? <p className="fine-print minigame-keys">{t("キーボードでは遊べません。「メニュー」→「ゲームの設定」の「ミニゲームをおまかせにする」で進められます。")}</p>
         : <p className="fine-print minigame-keys">{definition.keysJa}</p>)}
-      {refused && <p className="fine-print" role="alert">今はこの結果を選べません。</p>}
+      {refused && <p className="fine-print" role="alert">{t("今はこの結果を選べません。")}</p>}
       {environment.debug && (
         <div className="minigame-debug" role="group" aria-label="結果を選ぶ（Debug）">
           <p className="fine-print">Debug：結果を選ぶ</p>
@@ -564,10 +565,10 @@ export function MiniGameHost({ tag, ready, cast, environment, slot }: {
             {/* The name, 「練習」 and the status wrap onto a second line where they do not fit beside 「中断する」 (320 px). */}
             <span className="minigame-band-info">
               <span className="minigame-band-title">{definition.titleJa}</span>
-              {run.practice && <span className="minigame-band-practice" data-testid="minigame-practice-label">練習</span>}
+              {run.practice && <span className="minigame-band-practice" data-testid="minigame-practice-label">{t("練習")}</span>}
               <span className="minigame-band-status" data-testid="minigame-status">{status}</span>
             </span>
-            {showQuit && <button type="button" className="minigame-quit" data-testid="minigame-quit" data-minigame-quit onClick={quit}>中断する</button>}
+            {showQuit && <button type="button" className="minigame-quit" data-testid="minigame-quit" data-minigame-quit onClick={quit}>{t("中断する")}</button>}
           </header>
           <div ref={stage} className="minigame-stage" onPointerDownCapture={dropBlocked} onPointerUpCapture={dropBlocked} onClickCapture={dropBlocked}
             onKeyDownCapture={dropBlocked}>
@@ -583,13 +584,13 @@ export function MiniGameHost({ tag, ready, cast, environment, slot }: {
               {face(reaction.kind)}{reaction.lineJa && <p className="minigame-react-line">{reaction.lineJa}</p>}
             </div>
           )}
-          {count && <p key={count} className="minigame-count" data-phase={count} data-testid="minigame-count" aria-hidden="true">{count === "go" ? "スタート！" : count}</p>}
+          {count && <p key={count} className="minigame-count" data-phase={count} data-testid="minigame-count" aria-hidden="true">{count === "go" ? t("スタート！") : count}</p>}
           {finishing && ended?.word && <p className="minigame-finish" data-level={ended.level} data-anchor={definition.finishAnchor ?? "center"}
             data-testid="minigame-finish" aria-hidden="true">{ended.word}</p>}
           {toReal && (
             <div className="minigame-cutin" data-testid="minigame-cutin" aria-hidden="true">
-              <p className="minigame-cutin-sub">練習おわり</p>
-              <p className="minigame-cutin-main">次は本番！</p>
+              <p className="minigame-cutin-sub">{t("練習おわり")}</p>
+              <p className="minigame-cutin-main">{t("次は本番！")}</p>
             </div>
           )}
           {cardShown && ended && (
@@ -601,10 +602,10 @@ export function MiniGameHost({ tag, ready, cast, environment, slot }: {
               onNext={() => choose(ended.outcome)} onRetry={(from) => start(false, true, from)} />
           )}
           {paused && !ended && (
-            <div className="minigame-pause" role="group" aria-label="一時停止中" data-testid="minigame-pause">
-              <p>一時停止中</p>
-              <button type="button" className="primary" data-testid="minigame-resume" onClick={resume}>続ける</button>
-              {showQuit && <button type="button" className="secondary" data-minigame-quit onClick={quit}>中断する</button>}
+            <div className="minigame-pause" role="group" aria-label={t("一時停止中")} data-testid="minigame-pause">
+              <p>{t("一時停止中")}</p>
+              <button type="button" className="primary" data-testid="minigame-resume" onClick={resume}>{t("続ける")}</button>
+              {showQuit && <button type="button" className="secondary" data-minigame-quit onClick={quit}>{t("中断する")}</button>}
             </div>
           )}
           <p className="sr-only" role="status" data-testid="minigame-announce">{announced}</p>

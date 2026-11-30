@@ -43,6 +43,7 @@ import "./encounter.css";
 import { TranslationToggle } from "../../components/TranslationToggle";
 import { served } from "../../components/served";
 import { SceneOverlays } from "../../components/SceneOverlays";
+import { t } from "../../i18n";
 
 export type EncounterScreenView = {
   id: string;
@@ -199,7 +200,7 @@ export function EncounterScreen({ view, learning, englishOff = false, speed, red
           </div>;
         })}
       </div>}
-      <section className="vn-dialogue paper story-paper encounter-dialogue" {...{ [DIALOGUE_WINDOW_ATTRIBUTE]: "" }} aria-label="寄り道の会話" data-has-choices={!!quiz || view.choices.length > 0} data-remembered={remembered || undefined} inert={windowVisibility.hidden} aria-hidden={windowVisibility.hidden || undefined}>
+      <section className="vn-dialogue paper story-paper encounter-dialogue" {...{ [DIALOGUE_WINDOW_ATTRIBUTE]: "" }} aria-label={t("寄り道の会話")} data-has-choices={!!quiz || view.choices.length > 0} data-remembered={remembered || undefined} inert={windowVisibility.hidden} aria-hidden={windowVisibility.hidden || undefined}>
         <div className="vn-window">
           <DialogueWindowHead
             speaker={showsSpeakerPlate(staging) && view.speaker}
@@ -213,12 +214,12 @@ export function EncounterScreen({ view, learning, englishOff = false, speed, red
                 {/* Its words open their meanings: a tap beside one (or on a meaning shown) does not go on past the result. */}
                 {englishOff && quiz.questionJa ? <p className="encounter-quiz-prompt" lang="ja">{quiz.questionJa}</p> : <>
                 <p className="encounter-quiz-prompt" data-no-advance>
-                  <InteractiveEnglish text={quiz.questionEn} vocabulary={[]} label="問題文" onDoubleTap={() => revealTranslation(learning, quiz.id, "question")} />
+                  <InteractiveEnglish text={quiz.questionEn} vocabulary={[]} label={t("問題文")} onDoubleTap={() => revealTranslation(learning, quiz.id, "question")} />
                 </p>
-                <TranslationToggle open={visible(learning, quiz.id, "question")} label="問題文" onToggle={() => toggleTranslation(learning, quiz.id, "question")} />
+                <TranslationToggle open={visible(learning, quiz.id, "question")} label={t("問題文")} onToggle={() => toggleTranslation(learning, quiz.id, "question")} />
                 {visible(learning, quiz.id, "question") && <p>{quiz.questionJa}</p>}
                 </>}
-                {quiz.result && <><p role="status">{quiz.result}</p><button type="button" className="next" data-testid="encounter-advance" aria-label="続きを読む" onClick={continueFromResult}><span aria-hidden="true">→</span></button></>}
+                {quiz.result && <><p role="status">{quiz.result}</p><button type="button" className="next" data-testid="encounter-advance" aria-label={t("続きを読む")} onClick={continueFromResult}><span aria-hidden="true">→</span></button></>}
               </>
             ) : (
               <>
@@ -228,7 +229,7 @@ export function EncounterScreen({ view, learning, englishOff = false, speed, red
                 </LineStage>
                 {!view.choices.length && view.ended ? (
                   <button type="button" className="next" data-testid="encounter-advance" disabled={!ready} onClick={advance}
-                    aria-label={view.finishLabel ?? "街歩きへ"}><span aria-hidden="true">→</span></button>
+                    aria-label={view.finishLabel ?? t("街歩きへ")}><span aria-hidden="true">→</span></button>
                 ) : null}
               </>
             )}

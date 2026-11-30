@@ -130,6 +130,7 @@ import { sceneClueBook } from "./scene-clue-book";
 import { SaveLoadDialogs } from "./SaveLoadDialogs";
 import { served } from "../components/served";
 
+import { t } from "../i18n";
 /** 最初の3分の計測's note (Debug mode only): its own chunk, loaded when ゲームの設定 shows it (scripts/dist-guard.ts). */
 const IntroTimingNote = lazy(() => import("./IntroTimingNote"));
 /** Debug's 台詞の声の速さ (Debug mode only): its own chunk, loaded when ゲームの設定 shows it (scripts/dist-guard.ts). */
@@ -220,7 +221,7 @@ export function GameApp({
     lineCards.termsAddedBy(previous, next);
     clues.recorded(previous, next);
     // The action that ended a tour (tour stage 2a) says so in free time, for a moment under the header.
-    if (!!previous.tour && !next.tour && next.completedTourIds.length > previous.completedTourIds.length) session.showToast("ツアーが終わりました。");
+    if (!!previous.tour && !next.tour && next.completedTourIds.length > previous.completedTourIds.length) session.showToast(t("ツアーが終わりました。"));
     if (!showChangesRef.current) return;
     if (introTiming.current) introTiming.current = recordIntro(introTiming.current, performance.now(), introChange(previous, next));
     const change = relationshipChange(previous, next);
@@ -584,9 +585,9 @@ export function GameApp({
     >
       <header className="masthead">
         <a href="#main" className="brand">
-          Dreamscape<span>旅の余白</span>
+          Dreamscape<span>{t("旅の余白")}</span>
         </a>
-        <span className="edition" data-testid="journey-edition">{editionCityName}の旅</span>
+        <span className="edition" data-testid="journey-edition">{t("{city}の旅", { city: editionCityName ?? "" })}</span>
       </header>
       {game && <JourneyHud
         game={game}
@@ -648,7 +649,7 @@ export function GameApp({
           <div className="notice" role="status">
             {notice}
             <button className="text-button" onClick={() => setNotice("")}>
-              閉じる
+              {t("閉じる")}
             </button>
           </div>
         )}
@@ -669,7 +670,7 @@ export function GameApp({
                   player with a save finds it in ≡メニューの「セーブ・ロード」). */}
               <JourneySelection value={journeyId} onChange={saveLoad.requestJourneySwitch} restoreFocus={selectorFocus?.restoreFocus}
                 aside={offlineEntries && offline.entryShown ? <button type="button" className="text-button offline-entry" data-testid="offline-entry"
-                  onClick={() => offline.setOpen(true)}>オフラインで遊ぶ{offline.mark && `（${offline.mark}）`}</button> : undefined} />
+                  onClick={() => offline.setOpen(true)}>{t("オフラインで遊ぶ")}{offline.mark && t("（{mark}）", { mark: offline.mark })}</button> : undefined} />
               {offlineEntries && offline.entryShown && <p role="status" className="sr-only" data-testid="offline-title-status">{offlineTitleStatus(offline.offline, journeys)?.text}</p>}
               {offlineEntries && offlineTitleHint(offline.offline, offline.online, journeyId) && <p className="fine-print offline-hint">{offlineTitleHint(offline.offline, offline.online, journeyId)}</p>}
             </>}
@@ -865,7 +866,7 @@ export function GameApp({
       </MiniGameProvider>
       </NotebookCueContext.Provider>
       <footer>
-        Dreamscape <span>·</span> 旅の余白に、ふたりの物語。
+        Dreamscape <span>·</span> {t("旅の余白に、ふたりの物語。")}
       </footer>
       {confirmDeparture && game && departure && <DepartureDialog game={game} cityJa={departure.city.nameJa}
         onStay={() => setConfirmDeparture(false)}

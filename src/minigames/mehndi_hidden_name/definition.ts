@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { defineMiniGame } from "../contract";
+import { t } from "../../i18n";
 
 /**
  * `mehndi_hidden_name` (a skin of `search`): the Jaipur hotel's night, her palm with the mehndi drawn at Jal Mahal. The
@@ -44,20 +45,20 @@ import { defineMiniGame } from "../contract";
  * apart. The play's line does not repeat it: longer, it takes a second line on a phone and the palm is drawn smaller for it
  * (on a 320 × 568 phone, 210px wide for 223px), where the letters are already small.
  */
-export const MEHNDI_HINT_JA = "なぞって灯りを動かし、模様にまぎれた文字を押す";
+export const MEHNDI_HINT_JA = t("なぞって灯りを動かし、模様にまぎれた文字を押す");
 
 export const mehndiHiddenName = defineMiniGame({
   id: "mehndi_hidden_name",
   engine: "search",
-  titleJa: "手のひらの模様",
+  titleJa: t("手のひらの模様"),
   howToJa: "暗い中で小さな灯りを動かし、手のひらの模様にまぎれた文字を探して押す（灯りを止めて輪が出たら、指を離しても、照らしている所を指せる）。模様のあちこちに、文字に似せた飾りがある（本物は時々光る。動きを減らしているときは、うっすら光ったまま。灯りが近いと彼女の指が動く）。違う所や飾りを指すと彼女が答え、2つ目で「次も外れたら、教えちゃうね」、3つ目からはだいたいの場所を教えてくれる（見つけるのは自分）。「明日にする」でやめる（時間の制限は無い）",
   // An attitude more than a skill: no finish word, flash or sound, no ★, no practice (a practice would show the place). Her
   // face on the result card only: the story goes on with her own words about what was written.
   outcomes: [
-    { id: "found", labelJa: "見つけた", noteJa: "隠した文字の所を押した", finishJa: null, reaction: { kind: "cheer" } },
-    { id: "wrong_spot", labelJa: "違う所も指して、見つけた", noteJa: "文字の無い模様や、文字に似せた飾りを押してから、文字を見つけた（違う所や飾りの3つ目からは彼女がだいたいの場所を教える。見つけるのはいつも遊ぶ人）。物語は過去のこととして書く",
+    { id: "found", labelJa: t("見つけた"), noteJa: "隠した文字の所を押した", finishJa: null, reaction: { kind: "cheer" } },
+    { id: "wrong_spot", labelJa: t("違う所も指して、見つけた"), noteJa: "文字の無い模様や、文字に似せた飾りを押してから、文字を見つけた（違う所や飾りの3つ目からは彼女がだいたいの場所を教える。見つけるのはいつも遊ぶ人）。物語は過去のこととして書く",
       finishJa: null, reaction: { kind: "tease" } },
-    { id: "later", labelJa: "明日にする", noteJa: "「明日にする」を押した", finishJa: null, reaction: { kind: "tease" } },
+    { id: "later", labelJa: t("明日にする"), noteJa: "「明日にする」を押した", finishJa: null, reaction: { kind: "tease" } },
   ],
   defaultAuto: "found",
   params: () => z.object({
@@ -71,16 +72,16 @@ export const mehndiHiddenName = defineMiniGame({
     { target: "thumb", text: "player" }, { target: "peacock", text: "illegible" }, { target: "vine", text: "farhana" },
     { target: "peacock", text: "player" }, { target: "vine", text: "player" },
   ],
-  startJa: "手のひらを見る",
+  startJa: t("手のひらを見る"),
   hintJa: MEHNDI_HINT_JA,
-  goalJa: "指でなぞって灯りを動かし、模様にまぎれた文字を見つけて押す（文字に似せた飾りもある）",
+  goalJa: t("指でなぞって灯りを動かし、模様にまぎれた文字を見つけて押す（文字に似せた飾りもある）"),
   controls: "drag",
   // A quiet night for two: the scene's waltz goes on (docs/13 2.11).
   music: "scene",
   // The result card high, over the fingertips: the writing (in the palm and at the thumb) stays in view below it.
   resultAnchor: "top",
   timed: false,
-  keysJa: "Tab で模様を選び（灯りが来る）、Enter・Space で指す",
+  keysJa: t("Tab で模様を選び（灯りが来る）、Enter・Space で指す"),
   sounds: ["clue_new", "ui_tap"],
   quietScene: false,
   art: [],

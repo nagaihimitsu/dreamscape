@@ -1,8 +1,9 @@
 import type { StoryStateCatalog } from "../content/scene-schemas";
 import type { StoryFrame } from "../story/frame-reader";
 
+import { t } from "../i18n";
 /** The narration's name in the log (UI redesign §3.3, decision H); the window shows no band for it (2026-11-25). */
-export const NARRATION_PLATE = "旅の風景";
+export const NARRATION_PLATE = t("旅の風景");
 
 /**
  * The name on a line's plate (the dialogue window and its log) and whether the line is narration:
@@ -32,11 +33,11 @@ export function speakerPlate(
 export type SpeakerPlate = { name: string; narration: boolean; remembered?: true };
 
 /** The mark beside the name on a remembered line's plate (`# remembered`, 2026-11-16 user decision): a label, not a button. */
-export const REMEMBERED_MARK = "回想";
+export const REMEMBERED_MARK = t("回想");
 
 /** The name the conversation log keeps for a line: a remembered line's 「<name>（回想）」. */
 export const loggedSpeaker = (plate: { name: string; remembered?: boolean }): string =>
-  plate.remembered ? `${plate.name}（${REMEMBERED_MARK}）` : plate.name;
+  plate.remembered ? t("{name}（{mark}）", { name: plate.name, mark: REMEMBERED_MARK }) : plate.name;
 
 /** A name plate's text (NameCutInPlate): the role over the name, and a battle opponent's quote when written. */
 export type NameCutIn = { titleJa?: string; nameJa: string; quoteJa?: string };

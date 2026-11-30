@@ -6,6 +6,7 @@
 import { TOUCH } from "../../components/touch";
 import type { DestinationChoices, TravelSleepChoices } from "../../domain/travel-destinations";
 import type { TravelMode } from "../../domain/travel-game";
+import { t } from "../../i18n";
 
 /** A second press (or a choice) counts only this long after the press that selected or revealed it. */
 export const ARMING_MS = TOUCH.guardMs;
@@ -186,18 +187,18 @@ export function withFocusEnd(selection: TravelSelection | null, until: number): 
 /** What the live region says for the selected target (`name` = the place's display name). */
 export function announcement(target: TargetChoices, name: string, openEventId: string | null = null): string {
   if (target.kind === "sleep")
-    return target.choices.onlyWay ? "ホテルを選びました。もう一度「休む」を押すと休みます。" : "ホテルを選びました。帰り方を選んでください。";
+    return target.choices.onlyWay ? t("ホテルを選びました。もう一度「休む」を押すと休みます。") : t("ホテルを選びました。帰り方を選んでください。");
   const choices = target.choices;
-  if (!choices) return `${name}（現在地）を選びました。ここで始められる予定はありません。`;
-  if (!choices.available) return `${name}を選びました。今は行けません。${choices.reason ?? ""}`;
+  if (!choices) return t("{name}（現在地）を選びました。ここで始められる予定はありません。", { name });
+  if (!choices.available) return t("{name}を選びました。今は行けません。{reason}", { name, reason: choices.reason ?? "" });
   const open = openEventId ? choices.events.find((event) => event.event.id === openEventId) : undefined;
-  if (open) return `移動手段を選んでください（${open.routes.length}件）。`;
+  if (open) return t("移動手段を選んでください（{count}件）。", { count: open.routes.length });
   switch (targetShape(target)) {
-    case "one": return `${name}を選びました。地図に表示しています。${choices.isCurrent ? "もう一度押すと、ここで始めます。" : "もう一度押すと出発します。"}`;
-    case "modes": return `${name}を選びました。移動手段を選んでください（${choices.events[0].routes.length}件）。`;
-    case "events": return `${name}を選びました。ここでできることから選んでください（${choices.events.length}件）。`;
-    default: return `${name}を選びました。今は行けません。${choices.events[0]?.reason ?? ""}`;
+    case "one": return t("{name}を選びました。地図に表示しています。{next}", { name, next: choices.isCurrent ? t("もう一度押すと、ここで始めます。") : t("もう一度押すと出発します。") });
+    case "modes": return t("{name}を選びました。移動手段を選んでください（{count}件）。", { name, count: choices.events[0].routes.length });
+    case "events": return t("{name}を選びました。ここでできることから選んでください（{count}件）。", { name, count: choices.events.length });
+    default: return t("{name}を選びました。今は行けません。{reason}", { name, reason: choices.events[0]?.reason ?? "" });
   }
 }
 
-export const CLEARED_JA = "選択を解除しました。";
+export const CLEARED_JA = t("選択を解除しました。");

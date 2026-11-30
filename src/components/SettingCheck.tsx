@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { t } from "../i18n";
 /**
  * One checkbox of a settings list (ゲームの設定, セーブ・ロード's 自動保存): the box and its label in one 44-px row, and
  * its note (`note`, when there is one) under the label.
@@ -29,7 +30,7 @@ export function VolumeSetting({ label, value, disabled = false, onChange }: {
 }) {
   const percent = Math.round(value * 100);
   return <label className="translation-setting volume-setting setting-sub">
-    <span aria-hidden="true">大きさ</span>
+    <span aria-hidden="true">{t("大きさ")}</span>
     <input type="range" aria-label={label} aria-valuetext={`${percent}%`} min={0} max={100} step={10}
       value={percent} disabled={disabled} onChange={(event) => onChange(Number(event.target.value) / 100)} />
     <span className="volume-value" aria-hidden="true">{percent}%</span>

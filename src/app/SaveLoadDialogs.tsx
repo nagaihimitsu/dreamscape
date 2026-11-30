@@ -15,6 +15,7 @@ import type { useGameSession } from "./useGameSession";
 import type { useOfflineEntries } from "./useOfflineEntries";
 import type { useSaveLoad } from "./useSaveLoad";
 
+import { t } from "../i18n";
 // Opened from a button, its own file, loaded when first opened (LazyDialog shows nothing while it loads and says so if it
 // cannot be loaded).
 const OldDataCleanup = lazy(() => import("./OldDataCleanup").then((module) => ({ default: module.OldDataCleanup })));
@@ -39,11 +40,11 @@ export function SaveLoadDialogs({ saveLoad, session, saves, storage, journeyId, 
 }) {
   const offlineEntries = offline.entries;
   return <>
-    {saveLoad.confirmLoad && <ConfirmDialog id="load-title" title="保存した場面を読み込みますか？" action="ロードする" settlePresses
+    {saveLoad.confirmLoad && <ConfirmDialog id="load-title" title={t("保存した場面を読み込みますか？")} action={t("ロードする")} settlePresses
       onCancel={() => saveLoad.setConfirmLoad(false)} onAction={() => { saveLoad.setConfirmLoad(false); loadSavedGame(); }}>
-      <p>まだ保存していない進行は失われます。</p>
+      <p>{t("まだ保存していない進行は失われます。")}</p>
     </ConfirmDialog>}
-    {saveLoad.deleteSnapshot && <DeleteSaveDialog debug={isDebug} journeyJa={getJourney(journeyId)?.nameJa ?? "この旅行編"} slot={saves?.slot ?? 1}
+    {saveLoad.deleteSnapshot && <DeleteSaveDialog debug={isDebug} journeyJa={getJourney(journeyId)?.nameJa ?? t("この旅行編")} slot={saves?.slot ?? 1}
       sharedKept={saveLoad.deleteSnapshot.sharedKept} offlineNote={offlineEntries ? offlineDeleteNote(offline.offline) : undefined}
       onCancel={() => saveLoad.setDeleteSnapshot(null)}
       onConfirm={() => {
@@ -66,11 +67,11 @@ export function SaveLoadDialogs({ saveLoad, session, saves, storage, journeyId, 
             {offline.line.text}{offline.line.live && <span className="offline-summary-live" aria-hidden="true">{offline.line.live}</span>}
           </p>
           {offline.entryShown && <div className="settings-data-links">
-            <button type="button" className="text-button offline-entry" data-testid="offline-save-load-entry" onClick={() => offline.setOpen(true)}>オフラインで遊ぶ</button>
+            <button type="button" className="text-button offline-entry" data-testid="offline-save-load-entry" onClick={() => offline.setOpen(true)}>{t("オフラインで遊ぶ")}</button>
           </div>}
         </>}
         {saveLoad.oldData && <div className="settings-data-links">
-          <button type="button" className="text-button old-data-entry" onClick={() => saveLoad.setOldDataOpen(true)}>古い保存データの整理</button>
+          <button type="button" className="text-button old-data-entry" onClick={() => saveLoad.setOldDataOpen(true)}>{t("古い保存データの整理")}</button>
         </div>}
         {/* Another journey (from ゲームの設定 until 2026-11-20): its slots are its own; set apart from the saved data by a thin rule. */}
         {!isDebug && onSwitchJourney && <div className="save-load-journey">
@@ -78,13 +79,13 @@ export function SaveLoadDialogs({ saveLoad, session, saves, storage, journeyId, 
         </div>}
       </>}
       onClose={saveLoad.close} />}
-    {saveLoad.switchSlotTo !== null && saves && <ConfirmDialog id="switch-slot-title" title={`セーブ${saveLoad.switchSlotTo}に切り替える`} action="切り替える"
+    {saveLoad.switchSlotTo !== null && saves && <ConfirmDialog id="switch-slot-title" title={t("セーブ{slot}に切り替える", { slot: saveLoad.switchSlotTo })} action={t("切り替える")}
       onCancel={() => saveLoad.setSwitchSlotTo(null)} onAction={() => saves.onSwitch(saveLoad.switchSlotTo!)}>
-      <p>手動セーブしていない進行は失われます。切り替えますか？</p>
+      <p>{t("手動セーブしていない進行は失われます。切り替えますか？")}</p>
     </ConfirmDialog>}
-    {saveLoad.switchJourneyTo && <ConfirmDialog id="switch-journey-title" title="旅行編を切り替える" action="切り替える"
+    {saveLoad.switchJourneyTo && <ConfirmDialog id="switch-journey-title" title={t("旅行編を切り替える")} action={t("切り替える")}
       onCancel={() => saveLoad.setSwitchJourneyTo(null)} onAction={() => onSwitchJourney?.(saveLoad.switchJourneyTo!)}>
-      <p>手動セーブしていない進行は失われます。切り替えますか？</p>
+      <p>{t("手動セーブしていない進行は失われます。切り替えますか？")}</p>
     </ConfirmDialog>}
     {/* From the title's notice, or over セーブ・ロード (closing goes back to it, where it was). */}
     {saveLoad.oldDataOpen && oldDataStorage && <LazyDialog onClose={() => saveLoad.setOldDataOpen(false)}>

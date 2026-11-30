@@ -54,7 +54,7 @@ INCLUDE modules.ink
 こっちの岸は、生きてる人の岸。神殿と、町と、駅。向こうの岸は、王さまたちの墓ばかり。死んだ人の岸だよ
 # speaker: narrator
 # item_out: eg_cairo_postcard_dream_stele
-{heroine_name}が鞄から、カイロの宿でもらった絵はがきを出した。
+{heroine_name}が鞄から、カイロの宿でもらった絵はがきを出して、ユースフに見せた。
 # speaker: narrator
 # term: eg_term_dream_stele
 表はスフィンクス。裏には、夢の碑文の一節と、何も書いていない余白。

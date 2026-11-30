@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "ja": "Dreamscape のために作者が用意したヒロインの立ち絵（配信するのは軽い版の WebP。元の可逆の絵は authoring/characters/heroine/）",
+      "en": ""
+    },
+    {
+      "ja": "ヒロインの動く立ち絵（mesh-avatar の部品。衣装ごとの層は衣装のフォルダ、全衣装で共通の顔・まばたき・口は assets/characters/heroine/face/。配信するのは描く絵の軽い版の WebP（2倍の細かさ。元の可逆の絵は authoring/characters/heroine/ の同じ場所）。元の立ち絵と、作者が描いた閉じ目・半目・口から作ったもの。作り方は authoring/LIVE_PORTRAIT_TRIAL.md）",
+      "en": ""
+    },
+    {
+      "ja": "ヒロインのサリーの衣装（作者が用意した衣装の絵1枚に、基本の衣装の顔を重ねて作った立ち絵と動く立ち絵。元の絵は authoring/characters/heroine/saree_01/。作り方は authoring/LIVE_PORTRAIT_GUIDE.md）",
+      "en": ""
+    },
+    {
+      "ja": "Dreamscape のために作った仮の立ち絵（図形だけのSVG）",
+      "en": ""
+    },
+    {
+      "ja": "Dreamscape のために作った漫符（反応の印、線画のSVG）",
+      "en": ""
+    },
+    {
+      "ja": "Dreamscape のために作った品物のアイコン（SVG）",
+      "en": ""
+    },
+    {
+      "ja": "作者の画像から作ったファビコン・ホーム画面用アイコン",
+      "en": ""
+    },
+    {
+      "ja": "ヒロインの衣装 salwar_kameez_01（作者が用意した衣装の絵1枚から add-costume.py で作った立ち絵と動く立ち絵。元の絵は authoring/characters/heroine/salwar_kameez_01/。作り方は authoring/COSTUME_GUIDE.md）",
+      "en": ""
+    },
+    {
+      "ja": "ヒロインの衣装 kurta_01（作者が用意した衣装の絵1枚から add-costume.py で作った立ち絵と動く立ち絵。元の絵は authoring/characters/heroine/kurta_01/。作り方は authoring/COSTUME_GUIDE.md）",
+      "en": ""
+    },
+    {
+      "ja": "ヒロインの衣装 anarkali_01（作者が用意した衣装の絵1枚から add-costume.py で作った立ち絵と動く立ち絵。元の絵は authoring/characters/heroine/anarkali_01/。作り方は authoring/COSTUME_GUIDE.md）",
+      "en": ""
+    }
+  ]
+}

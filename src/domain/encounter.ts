@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { encounters } from "../content/encounters";
 import { sceneConditionReader } from "./scene-conditions";
 import { responseProfileSchema } from "../content/schemas";
@@ -133,27 +134,27 @@ function activeStoryId(active: ActiveEncounter, id: string): string {
  * Debug's candidate table (momentSceneAvailability).
  */
 function getEncounterEntryAvailability(state: GameState, event: EncounterDefinition): Availability {
-  if (event.cityId !== state.currentCityId) return unavailable("この街の場面ではありません。");
-  if (!meets(state, entryRule(event)?.when)) return unavailable("この場所を訪れたあとに出会えます。");
-  if (!canAccessFreeTime(state)) return unavailable("旅を進めると始められます。");
+  if (event.cityId !== state.currentCityId) return unavailable(t("この街の場面ではありません。"));
+  if (!meets(state, entryRule(event)?.when)) return unavailable(t("この場所を訪れたあとに出会えます。"));
+  if (!canAccessFreeTime(state)) return unavailable(t("旅を進めると始められます。"));
   if (state.activeEncounter || state.activeDate || state.activeTourism || state.activeEpilogue || state.activeBattle)
-    return unavailable("途中の場面を終えてから始められます。");
-  if (!event.repeatable && state.completedEncounterIds.includes(event.id)) return unavailable("この場面は終えています。");
+    return unavailable(t("途中の場面を終えてから始められます。"));
+  if (!event.repeatable && state.completedEncounterIds.includes(event.id)) return unavailable(t("この場面は終えています。"));
   // A head # then: (stage 3b) that cannot be paid keeps the scene from showing (2.3).
   const head = sceneById(event.id)?.then;
   const plan = head && planThen(state, head, event.id, insertedDoneReserve(event.id));
-  if (plan && plan.ok === false) return unavailable("この場面の移動ができません。");
+  if (plan && plan.ok === false) return unavailable(t("この場面の移動ができません。"));
   // A place file's scene: its own # on_done: that spends must be payable from what is left (it is kept back while it runs). With
   // a head then: decided as it starts, the plan read it against what the then: keeps back (the moment's other parts do not run).
   const place = placeSceneById(event.id);
   if (place) {
     if (plan && plan.ok === true && state.occasion) return available;
     const reserve = doneReserve(place.done);
-    return usableMoney(state) < reserve.money ? unavailable("この場面の支払いができません。") : available;
+    return usableMoney(state) < reserve.money ? unavailable(t("この場面の支払いができません。")) : available;
   }
   const actionable = event.options.filter((option) => !option.deferCompletion);
   if (actionable.length && actionable.every((option) => !optionItemsBelongToEncounter(state, event, option) || (option.requiresItemId && state.inventory[option.requiresItemId] !== "held")))
-    return unavailable("必要な品物を持っていません。");
+    return unavailable(t("必要な品物を持っていません。"));
   return available;
 }
 
@@ -193,7 +194,7 @@ export function encounterChoiceDisplay(state: GameState, index: number): ChoiceD
   const choice = active?.frame.choices.find((item) => item.index === index);
   const place = active && placeSceneById(active.encounterId);
   if (active && choice && place) {
-    if (active.phase !== "story") return { show: "grey", reason: "この選択肢は使えません。" };
+    if (active.phase !== "story") return { show: "grey", reason: t("この選択肢は使えません。") };
     const option = sceneOption(place, choice.optionId);
     if (choice.optionId !== undefined && !option) return { show: "hidden" };
     const shown = choiceDisplay(state, option, doneReserve(place.done));
@@ -217,19 +218,19 @@ export function getEncounterOptionAvailability(state: GameState, index: number):
   const place = active && placeSceneById(active.encounterId);
   if (active && place) {
     const choice = active.frame.choices.find((item) => item.index === index);
-    if (!choice) return unavailable("この選択肢は使えません。");
+    if (!choice) return unavailable(t("この選択肢は使えません。"));
     const shown = encounterChoiceDisplay(state, index);
-    return shown.show === "open" ? available : unavailable(shown.show === "grey" ? shown.reason : "この選択肢は使えません。");
+    return shown.show === "open" ? available : unavailable(shown.show === "grey" ? shown.reason : t("この選択肢は使えません。"));
   }
   const event = active && getActiveEncounterDefinition(active);
   const choice = active?.frame.choices.find((item) => item.index === index);
   const option = event && choice ? encounterChoiceOption(event, choice) : undefined;
-  if (!active || active.phase !== "story" || active.selectedOptionId !== null || !option || !active.frame.choices.some((choice) => choice.index === index)) return unavailable("この選択肢は使えません。");
-  if (!event || event.cityId !== state.currentCityId || !optionItemsBelongToEncounter(state, event, option)) return unavailable("この街では使えない品物です。");
+  if (!active || active.phase !== "story" || active.selectedOptionId !== null || !option || !active.frame.choices.some((choice) => choice.index === index)) return unavailable(t("この選択肢は使えません。"));
+  if (!event || event.cityId !== state.currentCityId || !optionItemsBelongToEncounter(state, event, option)) return unavailable(t("この街では使えない品物です。"));
   const cost = option.cost ?? 0;
-  if (state.travelBudget < cost) return unavailable("旅行予算が足りません。");
-  if (state.travelBudget - cost < state.travel.returnReserve) return unavailable("帰りの交通費を確保しているため、今は使えません。");
-  if (option.requiresItemId && state.inventory[option.requiresItemId] !== "held") return unavailable("必要な品物を持っていません。");
+  if (state.travelBudget < cost) return unavailable(t("旅行予算が足りません。"));
+  if (state.travelBudget - cost < state.travel.returnReserve) return unavailable(t("帰りの交通費を確保しているため、今は使えません。"));
+  if (option.requiresItemId && state.inventory[option.requiresItemId] !== "held") return unavailable(t("必要な品物を持っていません。"));
   return available;
 }
 
@@ -279,7 +280,7 @@ export function getTourismEncounterAvailability(state: GameState, id: string): A
       (state.activeTourism && (state.activeTourism.phase !== "exploring" || state.activeTourism.landmarkId !== landmarkId)) ||
       state.activeBattle || state.activeDate || state.activeEncounter || state.activeEpilogue ||
       occasion?.started.includes(id) || (!event.repeatable && state.completedEncounterIds.includes(id)))
-    return unavailable("今は話しかけられません。");
+    return unavailable(t("今は話しかけられません。"));
   // An encounter whose quiz waits for the landmark's battle is met during the
   // first observation, before its milestone; its story then ends without the quiz.
   if (entryRule(event)?.quizAfterLandmarkBattle) return available;
@@ -318,7 +319,7 @@ export function nextTourismEncounter(state: GameState, nextRoll: () => number = 
 /** Why an inserted scene can or cannot start now (Debug's candidate table reads the reason). */
 export function momentSceneAvailability(state: GameState, id: string): Availability {
   const event = findEncounter(id);
-  return event ? getEncounterEntryAvailability(state, event) : unavailable("場面が見つかりません。");
+  return event ? getEncounterEntryAvailability(state, event) : unavailable(t("場面が見つかりません。"));
 }
 
 /** Begin an inserted scene of the occasion: its tickets are drawn now and its head # then: is decided (paid) at its start. */

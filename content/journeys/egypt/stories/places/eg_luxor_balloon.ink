@@ -44,6 +44,8 @@ INCLUDE modules.ink
 # speaker: heroine
 # reaction: heroine,surprised,sweat
 ばれました。……怖い。でも、やってみたい
+# speaker: narrator
+ふくらんだ気球が起き上がり、下のかごが、まっすぐに立った。乗りこむ番だ。
 * [手を差し出す # option: first_hand]
     # profile: bold
     # memory: eg_luxor_date_balloon_memory

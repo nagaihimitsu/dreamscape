@@ -23,6 +23,7 @@ import {
 import "./credits.css";
 import { served } from "../components/served";
 
+import { inEnglish, t } from "../i18n";
 /**
  * The library licences of the list: the production build's `third-party-licenses.json`
  * (decision D7), `dev` on the development server (it has no such file), `failed` when the
@@ -56,9 +57,9 @@ function useThirdPartyLicenses(): LicenceListState {
 }
 
 function Licences({ state }: { state: LicenceListState }) {
-  if (state.status === "dev") return <p className="fine-print">開発用のサーバーでは表示しません。公開版（本番ビルド）では、ここに一覧が出ます。</p>;
-  if (state.status === "loading") return <p role="status">読み込み中…</p>;
-  if (state.status === "failed") return <p role="status">ライブラリのライセンス一覧を読み込めませんでした。ページを開き直してください。</p>;
+  if (state.status === "dev") return <p className="fine-print">{t("開発用のサーバーでは表示しません。公開版（本番ビルド）では、ここに一覧が出ます。")}</p>;
+  if (state.status === "loading") return <p role="status">{t("読み込み中…")}</p>;
+  if (state.status === "failed") return <p role="status">{t("ライブラリのライセンス一覧を読み込めませんでした。ページを開き直してください。")}</p>;
   return <ul className="credits-licences" data-testid="credits-licences">
     {state.licenses.map((licence) => <li key={`${licence.name}@${licence.version}`}>
       <details>
@@ -74,19 +75,19 @@ function Licences({ state }: { state: LicenceListState }) {
  * page it comes from (none for one made for Dreamscape), the credit its author asks for, and what its sounds or tracks
  * are used for (`usesLabelJa`).
  */
-function SoundCredits({ sounds, usesLabelJa = "使っている音" }: { sounds: readonly SoundCredit[]; usesLabelJa?: string }) {
+function SoundCredits({ sounds, usesLabelJa = t("使っている音") }: { sounds: readonly SoundCredit[]; usesLabelJa?: string }) {
   return <ul className="credits-sounds">
     {sounds.map(({ source, usesJa }) => {
       const licence = SOUND_LICENSE_TEXT[source.license];
       return <li key={source.id}>
         <p className="credits-place">{source.titleJa}</p>
-        <p>作者：{source.author}</p>
-        <p>ライセンス：{licence.url ? <a href={licence.url} target="_blank" rel="noreferrer">{licence.labelJa}</a> : licence.labelJa}</p>
+        <p>{t("作者：{author}", { author: source.author })}</p>
+        <p>{t("ライセンス：")}{licence.url ? <a href={licence.url} target="_blank" rel="noreferrer">{licence.labelJa}</a> : licence.labelJa}</p>
         {source.creditJa && <p>{source.creditJa}</p>}
         {source.license !== "own" && source.url && <p>
-          <a href={source.url} target="_blank" rel="noreferrer">元の作品{source.site ? `（${source.site}）` : ""}</a>
+          <a href={source.url} target="_blank" rel="noreferrer">{source.site ? t("元の作品（{site}）", { site: source.site }) : t("元の作品")}</a>
         </p>}
-        <p>{usesLabelJa}：{usesJa.join("、")}</p>
+        <p>{usesLabelJa}{t("：")}{usesJa.join(t("、"))}</p>
       </li>;
     })}
   </ul>;
@@ -104,11 +105,11 @@ function MovieCredits({ movies }: { movies: readonly JourneyMovieCredits[] }) {
         {journey.credits.map((credit) => <li key={`${credit.useJa}-${credit.url}`}>
           <p className="credits-place">{credit.useJa}</p>
           <p>{credit.titleJa}</p>
-          <p>作者：{credit.author}</p>
-          <p>ライセンス：<a href={credit.licenseUrl} target="_blank" rel="noreferrer">{credit.license}</a></p>
+          <p>{t("作者：{author}", { author: credit.author })}</p>
+          <p>{t("ライセンス：")}<a href={credit.licenseUrl} target="_blank" rel="noreferrer">{credit.license}</a></p>
           {credit.creditJa && <p>{credit.creditJa}</p>}
           {credit.changesJa && <p>{credit.changesJa}</p>}
-          <p><a href={credit.url} target="_blank" rel="noreferrer">元の作品</a></p>
+          <p><a href={credit.url} target="_blank" rel="noreferrer">{t("元の作品")}</a></p>
         </li>)}
       </ul>
     </details>)}
@@ -128,8 +129,8 @@ export function CreditsList({ photos, sounds = [], music = [], ambience = [], vo
 }) {
   return <div className="credits-list">
     <section aria-labelledby="credits-photos-title">
-      <h3 id="credits-photos-title">写真</h3>
-      <p className="fine-print">観光地と背景の写真です。旅行編ごとに開いて、作者・元の画像・ライセンスを確かめられます。</p>
+      <h3 id="credits-photos-title">{t("写真")}</h3>
+      <p className="fine-print">{t("観光地と背景の写真です。旅行編ごとに開いて、作者・元の画像・ライセンスを確かめられます。")}</p>
       {photos.map((journey) => <details key={journey.journeyId} className="credits-journey" data-testid={`credits-journey-${journey.journeyId}`}>
         <summary>{journey.headingJa}</summary>
         {journey.kinds.map((group) => <section key={group.kind}>
@@ -144,57 +145,57 @@ export function CreditsList({ photos, sounds = [], music = [], ambience = [], vo
       </details>)}
     </section>
     {sounds.length > 0 && <section aria-labelledby="credits-sounds-title" data-testid="credits-sounds">
-      <h3 id="credits-sounds-title">効果音</h3>
-      <p className="fine-print">ゲームの中で鳴る音です。開くと、もとの作品ごとに作者・ライセンスと、使っている音を確かめられます。</p>
+      <h3 id="credits-sounds-title">{t("効果音")}</h3>
+      <p className="fine-print">{t("ゲームの中で鳴る音です。開くと、もとの作品ごとに作者・ライセンスと、使っている音を確かめられます。")}</p>
       <details className="credits-journey">
-        <summary>効果音の出典（{sounds.length}件）</summary>
+        <summary>{t("効果音の出典（{count}件）", { count: sounds.length })}</summary>
         <SoundCredits sounds={sounds} />
       </details>
     </section>}
     {music.length > 0 && <section aria-labelledby="credits-music-title" data-testid="credits-music">
-      <h3 id="credits-music-title">音楽</h3>
-      <p className="fine-print">ゲームの中で流れる曲です。開くと、もとの作品ごとに作者・ライセンスと、使っている場面を確かめられます。</p>
+      <h3 id="credits-music-title">{t("音楽")}</h3>
+      <p className="fine-print">{t("ゲームの中で流れる曲です。開くと、もとの作品ごとに作者・ライセンスと、使っている場面を確かめられます。")}</p>
       <details className="credits-journey">
-        <summary>音楽の出典（{music.length}件）</summary>
-        <SoundCredits sounds={music} usesLabelJa="使っている場面" />
+        <summary>{t("音楽の出典（{count}件）", { count: music.length })}</summary>
+        <SoundCredits sounds={music} usesLabelJa={t("使っている場面")} />
       </details>
     </section>}
     {ambience.length > 0 && <section aria-labelledby="credits-ambience-title" data-testid="credits-ambience">
-      <h3 id="credits-ambience-title">環境音</h3>
-      <p className="fine-print">場面の後ろで小さく流れる、場所の音です。開くと、もとの録音ごとに作者・ライセンスと、使っている音を確かめられます。</p>
+      <h3 id="credits-ambience-title">{t("環境音")}</h3>
+      <p className="fine-print">{t("場面の後ろで小さく流れる、場所の音です。開くと、もとの録音ごとに作者・ライセンスと、使っている音を確かめられます。")}</p>
       <details className="credits-journey">
-        <summary>環境音の出典（{ambience.length}件）</summary>
-        <SoundCredits sounds={ambience} usesLabelJa="使っている音" />
+        <summary>{t("環境音の出典（{count}件）", { count: ambience.length })}</summary>
+        <SoundCredits sounds={ambience} usesLabelJa={t("使っている音")} />
       </details>
     </section>}
     {voices.length > 0 && <section aria-labelledby="credits-voices-title" data-testid="credits-voices">
-      <h3 id="credits-voices-title">声</h3>
-      <p className="fine-print">台詞の声の作り方です。声のある旅行編だけに載せています。開くと、声ごとに使ったモデル・作者・ライセンスを確かめられます。</p>
+      <h3 id="credits-voices-title">{t("声")}</h3>
+      <p className="fine-print">{t("台詞の声の作り方です。声のある旅行編だけに載せています。開くと、声ごとに使ったモデル・作者・ライセンスを確かめられます。")}</p>
       <details className="credits-journey">
-        <summary>声の出典（{voices.length}件）</summary>
+        <summary>{t("声の出典（{count}件）", { count: voices.length })}</summary>
         <ul className="credits-sounds">
           {voices.map((voice) => <li key={`${voice.journeyId}-${voice.url}`}>
             <p className="credits-place">{voice.journeyNameJa}</p>
-            <p>{voice.useJa}：{voice.titleJa}（{voice.author}、{voice.license}）</p>
+            <p>{t("{use}：{title}（{author}、{license}）", { use: voice.useJa, title: voice.titleJa, author: voice.author, license: voice.license })}</p>
             {voice.creditJa && <p>{voice.creditJa}</p>}
-            <p><a href={voice.url} target="_blank" rel="noreferrer">元の作品</a></p>
+            <p><a href={voice.url} target="_blank" rel="noreferrer">{t("元の作品")}</a></p>
           </li>)}
         </ul>
       </details>
     </section>}
     {movies.length > 0 && <section aria-labelledby="credits-movies-title" data-testid="credits-movies">
-      <h3 id="credits-movies-title">オープニングムービー</h3>
-      <p className="fine-print">旅をはじめるときに流れる動画の中の、写真と音楽です。旅行編ごとに開いて、作者・ライセンスと、動画のために変えたところを確かめられます。</p>
+      <h3 id="credits-movies-title">{t("オープニングムービー")}</h3>
+      <p className="fine-print">{t("旅をはじめるときに流れる動画の中の、写真と音楽です。旅行編ごとに開いて、作者・ライセンスと、動画のために変えたところを確かめられます。")}</p>
       <MovieCredits movies={movies} />
     </section>}
     <section aria-labelledby="credits-map-title" data-testid="credits-map">
-      <h3 id="credits-map-title">地図</h3>
+      <h3 id="credits-map-title">{t("地図")}</h3>
       <p>{MAP_CREDIT.textJa}</p>
-      <p><a href={MAP_CREDIT.url} target="_blank" rel="noreferrer">OpenStreetMap の著作権とライセンス</a></p>
+      <p><a href={MAP_CREDIT.url} target="_blank" rel="noreferrer">{t("OpenStreetMap の著作権とライセンス")}</a></p>
       <p className="fine-print">{MAP_CREDIT.noteJa}</p>
     </section>
     <section aria-labelledby="credits-fonts-title">
-      <h3 id="credits-fonts-title">文字（フォント）</h3>
+      <h3 id="credits-fonts-title">{t("文字（フォント）")}</h3>
       <p>{FONT_CREDIT.textJa}</p>
       <p>{FONT_CREDIT.links.map((link, index) => <span key={link.url}>
         {index > 0 && " · "}
@@ -202,7 +203,7 @@ export function CreditsList({ photos, sounds = [], music = [], ambience = [], vo
       </span>)}</p>
     </section>
     <section aria-labelledby="credits-libraries-title">
-      <h3 id="credits-libraries-title">ライブラリ</h3>
+      <h3 id="credits-libraries-title">{t("ライブラリ")}</h3>
       <Licences state={licences} />
     </section>
     <p className="fine-print credits-own-artwork">{OWN_ARTWORK_NOTE_JA}</p>
@@ -215,11 +216,12 @@ export function CreditsDialog({ onClose }: { onClose: () => void }) {
   const [sounds] = useState(soundCredits);
   const [music] = useState(musicCredits);
   const [ambience] = useState(ambienceCredits);
-  const [voices] = useState(voiceCredits);
+  // English play has no voices (2026-11-29): nor their credits.
+  const [voices] = useState(() => (inEnglish ? [] : voiceCredits()));
   const [movies] = useState(movieCredits);
   const licences = useThirdPartyLicenses();
   return <Modal labelledBy="credits-title" className="credits-modal" onClose={onClose} settlePresses closeOnBackdrop>
-    <ModalTitle id="credits-title" onClose={onClose} closeTestId="credits-close">出典・権利の一覧</ModalTitle>
+    <ModalTitle id="credits-title" onClose={onClose} closeTestId="credits-close">{t("出典・権利の一覧")}</ModalTitle>
     <CreditsList photos={photos} sounds={sounds} music={music} ambience={ambience} voices={voices} movies={movies} licences={licences} />
   </Modal>;
 }

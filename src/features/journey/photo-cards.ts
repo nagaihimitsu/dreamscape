@@ -15,6 +15,7 @@ import { compareRouteTime } from "../../domain/travel-routes";
 import { announcement, sameTarget, type SelectionTarget, type TargetChoices } from "./travel-selection";
 import { formatTravelTime } from "./travel-time";
 import { MOTION } from "../../components/motion";
+import { inEnglish, t } from "../../i18n";
 
 /** A place's card: the destination with every event there (sightseeing and dates alike). */
 export type PhotoCardEntry = {
@@ -91,7 +92,7 @@ export function rowCards(entries: readonly PhotoCardEntry[], { tour, shop = null
 }
 
 /** What a locked date's card says (its face's words for readers, and the live regions' when it is chosen): the writer's hint only. */
-export const lockedCardJa = (hintJa: string): string => `まだ行けません：${hintJa}`;
+export const lockedCardJa = (hintJa: string): string => t("まだ行けません：{hint}", { hint: hintJa });
 
 /**
  * The cards new to the row (2026-11-13): those of `ids` (the row as it shows now, in its order) that `seen` (every card
@@ -109,7 +110,10 @@ export function newCardIds(seen: ReadonlySet<string> | null, ids: readonly strin
 export type SeenCards = Map<string, ReadonlySet<string>>;
 
 /** What the live region says as new cards join the row (their names, in the row's order). */
-export const joinedCardsJa = (names: readonly string[]): string => `新しい行き先が加わりました：${names.join("、")}`;
+export const joinedCardsJa = (names: readonly string[]): string => t("新しい行き先が加わりました：{names}", { names: names.join(t("、")) });
+
+/** Sentences put one after another (English needs the space between them that Japanese does not). */
+const joinSentences = (sentences: readonly string[]): string => sentences.join(inEnglish ? " " : "");
 
 /** The card chosen when the screen opens (and when the chosen card leaves the row): the first place's, else the first. */
 export function defaultCardIndex(cards: readonly RowCard[]): number {
@@ -200,11 +204,11 @@ export function chooseWait<T extends TravelWaitOption>(options: readonly T[], pi
  * at the inn after 20:30).
  */
 export function waitLabelJa(option: Pick<TravelWaitOption, "minutes" | "until">): string {
-  if (option.until === null) return `${option.minutes}分待つ`;
-  return `${untilJa(option.until)}まで待つ`;
+  if (option.until === null) return t("{minutes}分待つ", { minutes: option.minutes });
+  return t("{time}まで待つ", { time: untilJa(option.until) });
 }
 
-const untilJa = (until: number) => (until === NIGHT_START ? `夜（${formatTravelTime(NIGHT_START)}）` : formatTravelTime(until));
+const untilJa = (until: number) => (until === NIGHT_START ? t("夜（{time}）", { time: formatTravelTime(NIGHT_START) }) : formatTravelTime(until));
 
 /**
  * 「待機」's only wait (nothing to choose: CardOptions' line) as a sentence that says what happens, not a label that reads
@@ -212,15 +216,15 @@ const untilJa = (until: number) => (until === NIGHT_START ? `夜（${formatTrave
  * 「21:00まで待ちます。」. `now` is the travel clock's minute.
  */
 export function waitLineJa(option: Pick<TravelWaitOption, "minutes" | "until">, now: number): string {
-  if (option.until === null) return `${option.minutes}分待つと${formatTravelTime(now + option.minutes)}になります。`;
-  return `${untilJa(option.until)}まで待ちます。`;
+  if (option.until === null) return t("{minutes}分待つと{time}になります。", { minutes: option.minutes, time: formatTravelTime(now + option.minutes) });
+  return t("{time}まで待ちます。", { time: untilJa(option.until) });
 }
 
 /** Why a wait cannot be chosen (the line under 「待機」's waits), and the live regions' words when none can be waited. */
-export const WAIT_BLOCKED_JA = `${formatTravelTime(DAY_END)}までにホテルへ帰れなくなる待ち方は選べません。`;
+export const WAIT_BLOCKED_JA = t("{time}までにホテルへ帰れなくなる待ち方は選べません。", { time: formatTravelTime(DAY_END) });
 /** Why no wait can be waited (the words floating over the card: refusalNoteJa). */
-export const WAIT_REFUSAL_REASON_JA = `${formatTravelTime(DAY_END)}までにホテルへ帰れなくなります。`;
-export const WAIT_REFUSAL_JA = `待てません。${WAIT_REFUSAL_REASON_JA}`;
+export const WAIT_REFUSAL_REASON_JA = t("{time}までにホテルへ帰れなくなります。", { time: formatTravelTime(DAY_END) });
+export const WAIT_REFUSAL_JA = t("待てません。{reason}", { reason: WAIT_REFUSAL_REASON_JA });
 
 /** A way home of 「ホテル」's card, as a key: its mode and the place where it changes to walking (none: direct). */
 export function sleepWayKey(route: { mode: string; viaPlaceId?: string }): string {
@@ -241,7 +245,8 @@ export function chooseSleepWay<T extends Pick<SleepOption, "route" | "plan">>(op
  * 「{mode}で帰る」 and, when it changes to walking at a place, 「・{place}から徒歩」 (`mode` and `via` already in words).
  */
 export function sleepWayLabelJa({ atHotel, mode, via }: { atHotel: boolean; mode: string; via?: string }): string {
-  return atHotel ? "休む" : `${mode}で帰る${via ? `・${via}から徒歩` : ""}`;
+  if (atHotel) return t("休む");
+  return via ? t("{mode}で帰る・{via}から徒歩", { mode, via }) : t("{mode}で帰る", { mode });
 }
 
 /**
@@ -250,13 +255,14 @@ export function sleepWayLabelJa({ atHotel, mode, via }: { atHotel: boolean; mode
  * at a place; at the hotel nothing (「休む」 already says it all: 2026-11-29, no words a scene makes obvious).
  */
 export function sleepWayShortJa({ atHotel, mode, via }: { atHotel: boolean; mode: string; via?: string }): string {
-  return atHotel ? "" : `${mode}${via ? `・${via}から徒歩` : ""}`;
+  if (atHotel) return "";
+  return via ? t("{mode}・{via}から徒歩", { mode, via }) : mode;
 }
 
 /** Why a way home cannot be taken ("" when it can). */
 export function sleepReasonJa(plan: SleepOption["plan"]): string {
   if (plan.ok) return "";
-  return plan.reason === "budget" ? "この移動手段の旅行予算が足りません。" : "この経路では帰れません。";
+  return plan.reason === "budget" ? t("この移動手段の旅行予算が足りません。") : t("この経路では帰れません。");
 }
 
 /** The ways home that cannot be taken, one line per reason with the ways it holds back (in their order). */
@@ -273,23 +279,23 @@ export function blockedSleepWays<T extends Pick<SleepOption, "route" | "plan">>(
 /** Why a swipe up on 「ホテル」 cannot rest: the reasons, each once (none: no way home). */
 export function sleepRefusalReasonsJa(options: readonly Pick<SleepOption, "route" | "plan">[]): string {
   const reasons = blockedSleepWays(options).map((line) => line.reason);
-  return reasons.length ? reasons.join("") : "ホテルへの経路は確認されていません。";
+  return reasons.length ? joinSentences(reasons) : t("ホテルへの経路は確認されていません。");
 }
 
 /** The live regions' words when a swipe up on 「ホテル」 cannot rest. */
 export function sleepRefusalJa(options: readonly Pick<SleepOption, "route" | "plan">[]): string {
-  return `休めません。${sleepRefusalReasonsJa(options)}`;
+  return t("休めません。{reason}", { reason: sleepRefusalReasonsJa(options) });
 }
 
 /** Why a swipe up cannot depart: the chosen event's reasons, each once. */
 export function refusalReasonsJa(event: EventChoice): string {
   const reasons = blockedWays(event.routes).map((line) => line.reason).filter((reason) => reason);
-  return (reasons.length ? reasons : [event.reason ?? "今は行けません。"]).join("");
+  return joinSentences(reasons.length ? reasons : [event.reason ?? t("今は行けません。")]);
 }
 
 /** The live regions' words when a swipe up cannot depart. */
 export function refusalJa(event: EventChoice): string {
-  return `出発できません。${refusalReasonsJa(event)}`;
+  return t("出発できません。{reason}", { reason: refusalReasonsJa(event) });
 }
 
 /**
@@ -297,7 +303,7 @@ export function refusalJa(event: EventChoice): string {
  * the last 「。」 (「今日は休館日です」).
  */
 export function refusalNoteJa(reasons: string): string {
-  return reasons.replace(/。$/, "");
+  return reasons.replace(/[。.]$/, "");
 }
 
 /** The ways that cannot be taken, one line per reason with the modes it holds back (data order). */
@@ -320,7 +326,7 @@ export function cardKinds(card: RowCard): CardKinds {
 
 /** The tag of an event in the selected place's card, in words: 「ストーリー」 (sightseeing, the main story) or 「デート」. */
 export function eventKindJa(category: TravelDestinationEvent["category"]): string {
-  return category === "date" ? "デート" : "ストーリー";
+  return category === "date" ? t("デート") : t("ストーリー");
 }
 
 /** What a screen reader reads for a card: 「13件中2件目、ガッレリア」, then its marks (おすすめ, 訪問済み, 今は行けない …). */
@@ -330,17 +336,17 @@ export function photoCardLabel({ position, count, name, marks = [] }: {
   name: string;
   marks?: readonly string[];
 }): string {
-  return [`${count}件中${position}件目`, name, ...marks].join("、");
+  return [t("{count}件中{position}件目", { count, position }), name, ...marks].join(t("、"));
 }
 
 /** The live regions' words when the tour's card is chosen. */
-export const TOUR_CHOSEN_JA = "ツアーを選びました。予約の案内を出しています。";
+export const TOUR_CHOSEN_JA = t("ツアーを選びました。予約の案内を出しています。");
 /** The live regions' words when the shop's card is chosen (`name`: the shop's). */
-export const shopChosenJa = (name: string): string => `${name}を選びました。売っている服を出しています。`;
+export const shopChosenJa = (name: string): string => t("{name}を選びました。売っている服を出しています。", { name });
 
 /** The live regions' words when 「待機」's card is chosen: the wait its swipe up (and 「待つ」) takes (`wait`, in words), or none. */
 export function waitChosenJa(wait: string | null): string {
-  return wait ? `「待機」を選びました。待ち方を出しています（「${wait}」を選んでいます）。` : "「待機」を選びました。今は待てません。";
+  return wait ? t("「待機」を選びました。待ち方を出しています（「{wait}」を選んでいます）。", { wait }) : t("「待機」を選びました。今は待てません。");
 }
 
 /**
@@ -350,9 +356,9 @@ export function waitChosenJa(wait: string | null): string {
  */
 export function photoCardAnnouncement(target: TargetChoices, name: string, openEventId: string | null = null, sleepWay: string | null = null): string {
   if (target.kind === "sleep")
-    return sleepWay ? `「ホテル」を選びました。帰り方を出しています（「${sleepWay}」を選んでいます）。` : "「ホテル」を選びました。今は休めません。";
+    return sleepWay ? t("「ホテル」を選びました。帰り方を出しています（「{way}」を選んでいます）。", { way: sleepWay }) : t("「ホテル」を選びました。今は休めません。");
   if (!target.choices || !target.choices.available) return announcement(target, name, openEventId);
-  return `${name}を選びました。紹介と行き方を出しています。`;
+  return t("{name}を選びました。紹介と行き方を出しています。", { name });
 }
 
 /** The card a key moves the choice to (← the previous, → the next, and ↑↓ in the list; Home, End), or null for any other key. */

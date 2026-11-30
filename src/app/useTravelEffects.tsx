@@ -15,9 +15,10 @@ import { DAY_END_REST_JA, NIGHT_RESTED_JA } from "../features/journey/night-rest
 import type { HomeRoute } from "../domain/travel-routes";
 import type { GameChange } from "./useGameSession";
 
+import { t } from "../i18n";
 /** The declared labels and art of a route's mode; content:build refuses undeclared modes, so the fallback never shows in built content. */
 function presentation(cityId: string, mode: TravelMode): TransportMode {
-  return getTransportMode(cityId, mode) ?? { ...WALK_MODE, id: mode, nameJa: "移動", movingJa: "移動中" };
+  return getTransportMode(cityId, mode) ?? { ...WALK_MODE, id: mode, nameJa: t("移動"), movingJa: t("移動中") };
 }
 /** A tour's leg drawn like a ride (tour stage 2a): its own caption and art kind, not one of the journey's modes. */
 const legArt = (leg: TourLeg): TransportMode => ({ id: leg.id, nameJa: leg.labelJa, movingJa: leg.vehicle.movingJa, kind: leg.vehicle.kind });

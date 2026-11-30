@@ -27,6 +27,8 @@ INCLUDE modules.ink
 彼女の言うとおり、門の反対側には、何も立っていない。
 # speaker: heroine
 もう一本、どこに行っちゃったんだろう。倒れたなら、かけらくらい残ってそうなのに
+# speaker: narrator
+{heroine_name}は鞄からガイドブックを出して、頁をめくった。
 # speaker: heroine
 ここの古い名前は、イペト・レシト。南の聖所、って意味なんだって。……南の、ってことは、北にも何かあるのかな
 # speaker: narrator

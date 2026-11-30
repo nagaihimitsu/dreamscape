@@ -1,10 +1,11 @@
 // 「前に出た単語の印」 (2026-11-11 user decision): in a battle's English question and options, a word the word book holds
 // (the `vocabularyJa` of the questions answered before) is marked where it comes again. Seen only, and said to screen
 // readers; pressing the word does what it always does (its meaning). No score.
+import { t } from "../../i18n";
 import { normalizeWord } from "../../content/word-meanings";
 
 /** Said after a word met before: in its name for screen readers and in its meaning's note. */
-export const MET_WORD_HINT = "（前に出た単語）";
+export const MET_WORD_HINT = t("（前に出た単語）");
 
 /**
  * The key two words match by, kept simple: the word in lower case without accents (normalizeWord), its spaces made one,

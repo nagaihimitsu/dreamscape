@@ -7,6 +7,7 @@ import { AutoAdvanceButton, type useAutoAdvance } from "./useAutoAdvance";
 import { LineTabs } from "./LineCards";
 import "./dialogue-controls.css";
 
+import { t } from "../i18n";
 /**
  * The dialogue window's head (UI redesign §3.3, decision H): the speaker's name band on the window's top edge, which it
  * straddles (--vn-head-overhang). The band stands over the speaker on the stage, in the colours of their clothes
@@ -61,10 +62,10 @@ export function DialogueControls({ close, entries, auto, hidden }: {
   hidden?: boolean;
 }) {
   return <>
-    <div className="dialogue-controls" role="group" aria-label="会話の操作" data-no-advance {...{ [DIALOGUE_TOOLS_ATTRIBUTE]: "" }}
+    <div className="dialogue-controls" role="group" aria-label={t("会話の操作")} data-no-advance {...{ [DIALOGUE_TOOLS_ATTRIBUTE]: "" }}
       inert={hidden || undefined} aria-hidden={hidden || undefined}>
       {close}
-      <DialogueLog entries={entries} label="ログ" />
+      <DialogueLog entries={entries} label={t("ログ")} />
       <AutoAdvanceButton state={auto} />
     </div>
     {/* The line's tabs of 旅の図鑑 and 旅のことば, at the lower right beside the controls (LineCards.tsx). */}

@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import { useEffect, useRef } from "react";
 import { canSubmitBattleEvidence, getActiveBattleContent, getReasoningContext, reasoningEvidenceCount } from "../../domain/battle";
 import type { GameState } from "../../domain/game";
@@ -47,22 +48,22 @@ export function ReasoningPanel({
     <section
       className="reasoning-panel"
       data-testid="reasoning-panel"
-      aria-label="証拠で考える"
+      aria-label={t("証拠で考える")}
     >
       <div className="reasoning-prompt">
-        <h2>{rule.kind === "contradiction" ? "矛盾追及" : "証拠連結"}</h2>
+        <h2>{rule.kind === "contradiction" ? t("矛盾追及") : t("証拠連結")}</h2>
         <p className="reasoning-help">
           {rule.kind === "contradiction"
-            ? "相手の主張と食い違う証拠を1枚探しましょう。"
-            : "関連する2つの証拠を選びましょう。"}
+            ? t("相手の主張と食い違う証拠を1枚探しましょう。")
+            : t("関連する2つの証拠を選びましょう。")}
         </p>
         <div className="reasoning-claim">
-          <p className="fine-print">{definition.enemyNameJa}の主張</p>
+          <p className="fine-print">{t("{name}の主張", { name: definition.enemyNameJa })}</p>
           <blockquote>{context?.claimText}</blockquote>
         </div>
         {context?.pressedText && (
           <details className="reasoning-press-notes">
-            <summary>追及で聞いたこと</summary>
+            <summary>{t("追及で聞いたこと")}</summary>
             <p>{context.pressedText}</p>
           </details>
         )}
@@ -73,7 +74,7 @@ export function ReasoningPanel({
         aria-live="polite"
       >
         <p className="fine-print">
-          選んだ証拠 {selected.length} / {count}枚
+          {t("選んだ証拠 {selected} / {count}枚", { selected: selected.length, count })}
         </p>
         {selected.length > 0 && (
           <ul>
@@ -93,7 +94,7 @@ export function ReasoningPanel({
             data-testid="reasoning-notebook"
             onClick={onNotebook}
           >
-            手がかり帳を開く
+            {t("手がかり帳を開く")}
           </button>
         )}
         {rule.kind === "contradiction" && (
@@ -102,7 +103,7 @@ export function ReasoningPanel({
             data-testid="reasoning-press"
             onClick={onPress}
           >
-            {reasoning?.pressed ? "追及を読み直す" : "追及する"}
+            {reasoning?.pressed ? t("追及を読み直す") : t("追及する")}
           </button>
         )}
       </div>
@@ -114,11 +115,11 @@ export function ReasoningPanel({
         onClick={onSubmit}
       >
         {rule.kind === "contradiction"
-          ? "この証拠を示す"
-          : "2つの証拠を組み合わせる"}
+          ? t("この証拠を示す")
+          : t("2つの証拠を組み合わせる")}
       </button>
       <p className="fine-print">
-        間違えても選び直せます。時間制限はありません。
+        {t("間違えても選び直せます。時間制限はありません。")}
       </p>
     </section>
   );

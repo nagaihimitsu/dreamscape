@@ -31,6 +31,9 @@ export const journeyCatalogSchema = z.object({
     id,
     nameJa: text,
     status: z.enum(["available", "preparing"]),
+    // The English version (2026-11-29 user decision; scripts/english.ts): "available" lists the journey in English for
+    // every player, "preparing" only while Debug mode is on. Absent: the journey is played in Japanese only.
+    english: z.enum(["available", "preparing"]).optional(),
     // A city may set its own planned counts (2026-11-29 user decision): they replace cityPlan's for that city.
     cities: z.array(z.object({ id, nameJa: text, mainTourismCount: plannedCount.optional(),
       dateCount: plannedCount.optional() }).strict()).min(1),

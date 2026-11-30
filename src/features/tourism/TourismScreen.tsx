@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { tourSceneBadge } from "../../domain/tour";
 import {
@@ -219,7 +220,7 @@ export function TourismScreen({
       {active.phase === "guide" && <SceneHeading label={landmark.nameJa} badge={tourSceneBadge(game)} />}
       {(active.phase === "guide" ? asset : photo).isPlaceholder && (
         <p className="image-placeholder-note">
-          仮画像です。実物の細部を再現した資料ではありません。
+          {t("仮画像です。実物の細部を再現した資料ではありません。")}
         </p>
       )}
       {active.phase === "guide" && frame ? (
@@ -337,21 +338,21 @@ export function TourismScreen({
               data-testid="discovery-detail"
               aria-live="polite"
             >
-              <span className="sr-only">手がかり帳に記録しました。</span>
+              <span className="sr-only">{t("手がかり帳に記録しました。")}</span>
               {/* Found by this observation just now, whatever a scene may also give (heard: false). */}
               <ClueDetails clue={selected} heard={false} action={
                 <button type="button" className="text-button" onClick={() => setDetailOpen(false)}>
-                  説明を閉じる
+                  {t("説明を閉じる")}
                 </button>
               } />
             </article>
           )}
           <details className="tourism-credits">
-            <summary>画像の出典と利用条件</summary>
+            <summary>{t("画像の出典と利用条件")}</summary>
             {/* The photo shown (2026-11-30: one of the observation's photos). */}
             <p>{photo.creditJa}</p>
             <p>{photo.modificationJa}</p>
-            <p><a href={photo.sourceUrl} target="_blank" rel="noreferrer">画像の出典</a> · <a href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.licenseName}</a></p>
+            <p><a href={photo.sourceUrl} target="_blank" rel="noreferrer">{t("画像の出典")}</a> · <a href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.licenseName}</a></p>
           </details>
         </div>
       )}

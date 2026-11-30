@@ -14,8 +14,9 @@ import { FOCUS_MS, type PressKind } from "./travel-selection";
 import type { PressScope, TravelSelectionApi } from "./useTravelSelection";
 import { trailPlaceIds, visitedPlaceIds } from "./visited-places";
 import "./place-map.css";
+import { t } from "../../i18n";
 
-const TILE_ERROR_JA = "地図の一部を読み込めません。通信を確認してください。行き先一覧は引き続き利用できます。";
+const TILE_ERROR_JA = t("地図の一部を読み込めません。通信を確認してください。行き先一覧は引き続き利用できます。");
 
 type Props = { game: GameState; events: TravelEvent[] };
 type Place = TravelPlace;
@@ -50,7 +51,7 @@ type MapCanvasProps = Props & {
   onTilesFailed?: () => void;
 };
 
-const mapLabel = (cityNameJa: string) => `${cityNameJa}の地図。ドラッグで移動、ピンチまたはプラス・マイナスで拡大縮小できます。`;
+const mapLabel = (cityNameJa: string) => t("{city}の地図。ドラッグで移動、ピンチまたはプラス・マイナスで拡大縮小できます。", { city: cityNameJa });
 
 /** Both map sizes use the same tiles, markers and selection behavior. Until Leaflet is loaded (leaflet.ts), the empty frame. */
 function MapCanvas(props: MapCanvasProps) {
@@ -97,10 +98,10 @@ function LeafletMapCanvas({ L, game, events, places, selectedId, onMarker, onFoc
     mapRef.current = map;
     const zoomIn = map.zoomControl.getContainer()?.querySelector<HTMLElement>(".leaflet-control-zoom-in");
     const zoomOut = map.zoomControl.getContainer()?.querySelector<HTMLElement>(".leaflet-control-zoom-out");
-    zoomIn?.setAttribute("aria-label", "地図を拡大");
-    zoomOut?.setAttribute("aria-label", "地図を縮小");
-    if (zoomIn) zoomIn.title = "地図を拡大";
-    if (zoomOut) zoomOut.title = "地図を縮小";
+    zoomIn?.setAttribute("aria-label", t("地図を拡大"));
+    zoomOut?.setAttribute("aria-label", t("地図を縮小"));
+    if (zoomIn) zoomIn.title = t("地図を拡大");
+    if (zoomOut) zoomOut.title = t("地図を縮小");
     // The public OSM service supplies interactive tiles on demand; do not prefetch.
     let errors = 0;
     L.tileLayer(OSM_TILES.url, { maxZoom: 19, attribution: OSM_TILES.attribution }).on("tileerror", () => {
@@ -160,7 +161,8 @@ function LeafletMapCanvas({ L, game, events, places, selectedId, onMarker, onFoc
       const selected = place.id === selectedId;
       const categories = new Set(events.filter((event) => event.placeId === place.id).map((event) => event.category));
       const visited = visitedIds.includes(place.id);
-      const label = `${place.nameJa}${here ? "、現在地" : ""}${categories.has("main") ? "、観光" : ""}${categories.has("date") ? "、デート" : ""}${visited ? "、行った場所" : ""}`;
+      const label = [place.nameJa, here && t("現在地"), categories.has("main") && t("観光"), categories.has("date") && t("デート"), visited && t("行った場所")]
+        .filter(Boolean).join(t("、"));
       const symbol = markGlyphs(categories.has("main"), categories.has("date"));
       const classes = `travel-map-marker${here ? " is-here" : ""}${visited ? " is-visited" : ""}${selected ? " is-selected" : ""}`;
       // The selected marker (U21): the glyph in yellow on a dark disc, larger, with its name above (display only).
@@ -173,7 +175,7 @@ function LeafletMapCanvas({ L, game, events, places, selectedId, onMarker, onFoc
         const element = marker.getElement();
         if (!element) return;
         // The name is the label only: no `title` tooltip repeating it beside the marker.
-        element.setAttribute("aria-label", `${label}${selected ? "、選択中" : ""}`);
+        element.setAttribute("aria-label", selected ? t("{label}、選択中", { label }) : label);
         element.dataset.testid = `map-marker-${place.id}`;
         if (selected) element.dataset.selected = "true";
         // Enter selects on keydown (and cancels Leaflet's own keypress → click); Space selects on keyup,
@@ -232,12 +234,12 @@ function LeafletMapCanvas({ L, game, events, places, selectedId, onMarker, onFoc
 /** The map's legend: each mark named by its shape, never by its colour alone (UI redesign §3.5). */
 function MapLegend() {
   return <p className="travel-map-legend">
-    <span><span className="travel-map-glyph is-main" aria-hidden="true">{PLACE_MARK.main}</span> 観光</span>
-    <span><span className="travel-map-glyph is-date" aria-hidden="true">{PLACE_MARK.date}</span> デート</span>
-    <span><span className="travel-map-glyph is-other" aria-hidden="true">{PLACE_MARK.other}</span> ホテルなど</span>
-    <span>輪つき 現在地</span>
-    <span><span className="travel-map-legend-visited" aria-hidden="true">✓</span> 行った場所</span>
-    <span><span className="travel-map-legend-disc" aria-hidden="true" /> 大きな丸 選んだ場所</span>
+    <span><span className="travel-map-glyph is-main" aria-hidden="true">{PLACE_MARK.main}</span> {t("観光")}</span>
+    <span><span className="travel-map-glyph is-date" aria-hidden="true">{PLACE_MARK.date}</span> {t("デート")}</span>
+    <span><span className="travel-map-glyph is-other" aria-hidden="true">{PLACE_MARK.other}</span> {t("ホテルなど")}</span>
+    <span>{t("輪つき 現在地")}</span>
+    <span><span className="travel-map-legend-visited" aria-hidden="true">✓</span> {t("行った場所")}</span>
+    <span><span className="travel-map-legend-disc" aria-hidden="true" /> {t("大きな丸 選んだ場所")}</span>
   </p>;
 }
 
@@ -282,25 +284,25 @@ export function PlaceMapDialog({ game, events, places, selectedId, onMarker, onF
   const ownMapRef = useRef<L.Map | null>(null);
   const bar = selection?.bar ?? null;
   return <Modal labelledBy="travel-map-expanded-title" className="travel-map-modal" onClose={onClose} closeOnBackdrop>
-    <ModalTitle id="travel-map-expanded-title" onClose={onClose}>{city.nameJa}の地図</ModalTitle>
+    <ModalTitle id="travel-map-expanded-title" onClose={onClose}>{t("{city}の地図", { city: city.nameJa })}</ModalTitle>
     <div className="travel-map-modal-body">
       <div className="travel-map-modal-map">
         <MapCanvas game={game} events={events} places={places} selectedId={selectedId} onMarker={onMarker} onFocusEnd={onFocusEnd} mapRef={mapRef ?? ownMapRef} initialView={initialView} expanded />
       </div>
       <MapLegend />
-      <label className="travel-map-modal-place">地点を名前で探す <select data-testid="map-place-select" value={selectedId ?? ""}
+      <label className="travel-map-modal-place">{t("地点を名前で探す")} <select data-testid="map-place-select" value={selectedId ?? ""}
         onChange={(event) => { if (event.currentTarget.value) onMarker(event.currentTarget.value, "pointer"); }}>
-        <option value="">地点を選択</option>{places.map((place) => <option key={place.id} value={place.id}>{placeDisplayName(game, place)}</option>)}
+        <option value="">{t("地点を選択")}</option>{places.map((place) => <option key={place.id} value={place.id}>{placeDisplayName(game, place)}</option>)}
       </select></label>
       {selection && <>
         <Announce message={selection.message} testId="map-announce" />
-        <section className="travel-map-selection" data-testid={bar ? "map-selection-detail" : "map-selection"} aria-label="選んだ行き先">
-          <h3>選んだ行き先</h3>
+        <section className="travel-map-selection" data-testid={bar ? "map-selection-detail" : "map-selection"} aria-label={t("選んだ行き先")}>
+          <h3>{t("選んだ行き先")}</h3>
           {selection.slot}
         </section>
       </>}
     </div>
-    {bar && <section className="travel-map-bar" data-testid="map-selection" aria-label="選んだ行き先へ">{bar}</section>}
+    {bar && <section className="travel-map-bar" data-testid="map-selection" aria-label={t("選んだ行き先へ")}>{bar}</section>}
   </Modal>;
 }
 
@@ -363,8 +365,8 @@ export function PlaceMap({ game, events, selection, children }: Props & {
     <div className="travel-map" data-testid="travel-map" ref={blockRef}>
       <div className="travel-map-preview">
         <MapCanvas game={game} events={events} places={places} selectedId={selectedId} onMarker={press("page")} onFocusEnd={api?.focusEnd} mapRef={mapRef} onTilesFailed={() => setTilesFailed(true)} />
-        <button type="button" className="travel-map-expand" data-testid="map-expand" aria-label="地図を大きく見る" onClick={openExpanded}>
-          <Icon name="map" /><span>大きく</span>
+        <button type="button" className="travel-map-expand" data-testid="map-expand" aria-label={t("地図を大きく見る")} onClick={openExpanded}>
+          <Icon name="map" /><span>{t("大きく")}</span>
         </button>
       </div>
     </div>

@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import { systemMotionReduced } from "../../components/reduced-motion";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { tourSceneBadge } from "../../domain/tour";
@@ -414,10 +415,10 @@ export function BattleScreen({
   const resultWays: ResultWay[] = isResult ? [
     ...(nextStoryBattle && onNextStoryBattle ? [{ labelJa: nextStoryBattle.actionLabelJa, onPress: onNextStoryBattle,
       testId: `next-story-battle-${nextStoryBattle.battleId}`, note: nextStoryBattle.descriptionJa }] : []),
-    ...(onEpilogue ? [{ labelJa: "エピローグへ進む", onPress: onEpilogue, testId: "city-epilogue-start" }] : []),
-    ...(onLeave ? [{ labelJa: leaveLabel ?? (isSpecial ? "街歩きへ戻る" : "街歩きへ進む"), onPress: onLeave }] : []),
-    ...(onNextEpisode ? [{ labelJa: nextIsFinale ? "都市ボスに挑む" : "次の観光地へ進む", onPress: onNextEpisode, testId: "next-tourism" }] : []),
-    ...(onEnglish ? [{ labelJa: "回答した問題を振り返る", onPress: () => onEnglish() }] : []),
+    ...(onEpilogue ? [{ labelJa: t("エピローグへ進む"), onPress: onEpilogue, testId: "city-epilogue-start" }] : []),
+    ...(onLeave ? [{ labelJa: leaveLabel ?? (isSpecial ? t("街歩きへ戻る") : t("街歩きへ進む")), onPress: onLeave }] : []),
+    ...(onNextEpisode ? [{ labelJa: nextIsFinale ? t("都市ボスに挑む") : t("次の観光地へ進む"), onPress: onNextEpisode, testId: "next-tourism" }] : []),
+    ...(onEnglish ? [{ labelJa: t("回答した問題を振り返る"), onPress: () => onEnglish() }] : []),
   ] : [];
   // The quiz's speaker buttons stop reading when it goes or the next question comes.
   const reader = useReadAloud(readAloud, quizCard ? `${active.roundIndex}:${question?.id}` : "", autoReadAloud);
@@ -477,9 +478,9 @@ export function BattleScreen({
             {Array.from({ length: 8 }, (_, index) => <i key={index} />)}
           </div>
           <div className="answer-effect-stamp">
-            {perfectAnswer ? <><span className="answer-effect-perfect-title">Perfect</span><strong>全問正解</strong></> : <>
+            {perfectAnswer ? <><span className="answer-effect-perfect-title">Perfect</span><strong>{t("全問正解")}</strong></> : <>
               <span className="answer-effect-symbol">{answer.correct ? "○" : "×"}</span>
-              <strong>{answer.correct ? "正解！" : "不正解"}</strong>
+              <strong>{answer.correct ? t("正解！") : t("不正解")}</strong>
             </>}
           </div>
         </div>
@@ -551,7 +552,7 @@ export function BattleScreen({
         ref={readingArea}
         className={`paper battle-paper${talk ? " battle-dialogue" : ""}`}
         id="battle-content"
-        aria-label="クイズ"
+        aria-label={t("クイズ")}
         data-testid={chrome.rebuttal ? "reasoning-rebuttal" : undefined}
       >
         {isResult ? (
@@ -588,15 +589,15 @@ export function BattleScreen({
               id="battle-feedback"
               tabIndex={-1}
             >
-              <h3 className="sr-only" role="status">{answer.correct ? "正解" : "不正解"}</h3>
+              <h3 className="sr-only" role="status">{answer.correct ? t("正解") : t("不正解")}</h3>
               {/* After a wrong answer the right option shows it (its mark and translation, QuizChoices); screen readers
                   hear it here, read on from the explanation. */}
               {!answer.correct && (
                 <p className="sr-only" data-testid="correct-answer">
-                  正しい答え：
+                  {t("正しい答え：")}
                   {japaneseOnly ? correctTranslation : <>
                     <span lang="en">{question.options.find((option) => option.id === question.correctOptionId)?.textEn}</span>
-                    {correctTranslation && <>（{correctTranslation}）</>}
+                    {correctTranslation && <>{t("（{text}）", { text: correctTranslation })}</>}
                   </>}
                 </p>
               )}
@@ -615,13 +616,13 @@ export function BattleScreen({
               {/* Its sources, with the answer chosen, are in ≡メニュー's 「画面の出典」 while it shows (2026-11-20 user decision). */}
               <div className="quiz-feedback-actions">
                 {!japaneseOnly && onEnglish && <button type="button" className="text-button" onClick={() => onEnglish(question.id)}>
-                  英文を確認する
+                  {t("英文を確認する")}
                 </button>}
                 <button
                   type="button"
                   className="next"
                   data-testid="battle-advance"
-                  aria-label="相手の反応を見る"
+                  aria-label={t("相手の反応を見る")}
                   onClick={advanceSafely}
                 >
                   <span aria-hidden="true">→</span>
@@ -631,7 +632,7 @@ export function BattleScreen({
           ) : (
           <div className="question-area" data-testid="battle-question">
             {/* The battle's progress, for screen readers only (no question count on the screen). */}
-            <p className="sr-only">第{active.roundIndex + 1}問 / 全{quiz.questions.length}問</p>
+            <p className="sr-only">{t("第{number}問 / 全{total}問", { number: active.roundIndex + 1, total: quiz.questions.length })}</p>
             {japaneseOnly ? (
               <h2 className="question-en question-ja" lang="ja">{quizTranslation?.questionJa}</h2>
             ) : (<>
@@ -641,7 +642,7 @@ export function BattleScreen({
                 text={question.questionEn}
                 vocabulary={question.vocabularyJa}
                 metWords={metWords}
-                label="問題文"
+                label={t("問題文")}
                 onDoubleTap={() =>
                   revealTranslation(learning, question.textKey, "question")
                 }
@@ -669,7 +670,7 @@ export function BattleScreen({
         {(active.phase === "question" || holding) && (
           <HeroineNote
             className="hint-whisper"
-            label={`${game.heroineName}の耳打ち`}
+            label={t("{name}の耳打ち", { name: game.heroineName })}
             hideLabel
             text={question.hintHeroineJa ?? question.hintJa}
             emotion="smile"

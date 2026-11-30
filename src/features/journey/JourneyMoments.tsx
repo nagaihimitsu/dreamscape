@@ -12,6 +12,7 @@ import { JourneyNumbersCard } from "./JourneyNumbers";
 import "./journey-moments.css";
 import { FitText } from "../../components/FitText";
 import { served } from "../../components/served";
+import { t } from "../../i18n";
 
 // The journey's moments (2026-11-11 user decision; the rules in journey-moments.ts, GameApp's useJourneyMoments shows them):
 // the title card as an episode begins, the stamp as it ends (2026-11-13), the recap of a resumed game, the packing as the party
@@ -51,11 +52,11 @@ export function EpisodeTitle({ card, reduceMotion, onEnd }: { card: EpisodeTitle
     {card.photo && !photoFailed && <img className="episode-title-photo" src={served(card.photo.path)} alt="" decoding="async"
       onError={() => setPhotoFailed(true)} />}
     <div className="episode-title-text" aria-hidden="true">
-      <p className="episode-title-place">{card.finale ? `${card.placeJa} · 都市フィナーレ` : card.placeJa}</p>
+      <p className="episode-title-place">{card.finale ? t("{place} · 都市フィナーレ", { place: card.placeJa }) : card.placeJa}</p>
       <span className="episode-title-rule" />
       <p className="episode-title-name">{card.titleJa}</p>
     </div>
-    <p className="sr-only" role="status">{announced ? `${card.placeJa}。${card.titleJa}` : ""}</p>
+    <p className="sr-only" role="status">{announced ? t("{place}。{title}", { place: card.placeJa, title: card.titleJa }) : ""}</p>
   </div>, document.body);
 }
 
@@ -95,7 +96,7 @@ export function ChapterStamp({ stamp, reduceMotion, onStart, onEnd }: {
   return <div className={`chapter-stamp${reduced ? " is-reduced" : ""}`} data-testid="chapter-stamp" aria-hidden="true">
     <div className="chapter-stamp-seal">
       <span className="chapter-stamp-title"><FitText text={stamp.titleJa} minScale={12 / 14} maxLines={3} /></span>
-      <span className="chapter-stamp-mark">完</span>
+      <span className="chapter-stamp-mark">{t("完")}</span>
     </div>
   </div>;
 }
@@ -114,8 +115,8 @@ export function DepartureLuggage({ carried, left }: { carried: readonly PackedIt
     </li>)}</ul>
   </section>;
   return <>
-    {part("持っていく品物", carried)}
-    {part("この街に置いていく品物", left, " is-left")}
+    {part(t("持っていく品物"), carried)}
+    {part(t("この街に置いていく品物"), left, " is-left")}
   </>;
 }
 
@@ -148,11 +149,11 @@ export function ResumeRecapCard({ recap, cityId, heroineName, reduceMotion, onCl
     onClick={end}>
     <NightBackdrop cityId={cityId} />
     <div className="night-card-content">
-      <h2 id="resume-recap-title" className="resume-recap-title">前回までのあらすじ</h2>
+      <h2 id="resume-recap-title" className="resume-recap-title">{t("前回までのあらすじ")}</h2>
       <p className="resume-recap-when">{recap.cityJa} · {recap.whenJa}</p>
       {recap.photo && <RecapPhoto photo={recap.photo} />}
       <div className="resume-recap-chapter">
-        {recap.chapter.cityJa && <p className="resume-recap-city">{recap.chapter.cityJa}で</p>}
+        {recap.chapter.cityJa && <p className="resume-recap-city">{t("{city}で", { city: recap.chapter.cityJa })}</p>}
         <h3><FitText text={recap.chapter.titleJa} /></h3>
         <p>{recap.chapter.descriptionJa}</p>
       </div>
@@ -171,9 +172,11 @@ function RecapPhoto({ photo }: { photo: RecapPicture }) {
 
 /** The words of the packing (its live region): 「荷造り。持って行く物：A、B。デリーに置いていく物：C。」 */
 export function packingSentenceJa(packing: Packing): string {
-  const names = (items: readonly PackedItem[]) => items.map((item) => item.nameJa).join("、");
-  return `荷造り。${packing.carried.length ? `持って行く物：${names(packing.carried)}。` : ""}${
-    packing.left.length ? `${packing.fromCityJa}に置いていく物：${names(packing.left)}。` : ""}`;
+  const names = (items: readonly PackedItem[]) => items.map((item) => item.nameJa).join(t("、"));
+  return t("荷造り。{carried}{left}", {
+    carried: packing.carried.length ? t("持って行く物：{names}。", { names: names(packing.carried) }) : "",
+    left: packing.left.length ? t("{city}に置いていく物：{names}。", { city: packing.fromCityJa, names: names(packing.left) }) : "",
+  });
 }
 
 /**
@@ -187,17 +190,17 @@ export function PackingScene({ packing, reduceMotion, onEnd }: { packing: Packin
   const { reduced, announced, end } = useNightCard({ reduceMotion, ms: PACKING_MS, reducedMs: PACKING_REDUCED_MS, onEnd });
   return <section className={`packing-scene${reduced ? " is-reduced" : ""}`} data-testid="packing-scene" data-obstructs-dialogue="" onClick={end}>
     <div className="packing-content" aria-hidden="true">
-      <p className="packing-title">{packing.fromCityJa}を発つ</p>
+      <p className="packing-title">{t("{city}を発つ", { city: packing.fromCityJa })}</p>
       {packing.carried.length > 0 && <div className="packing-case">
         <span className="packing-case-handle" />
-        <p className="packing-label">持って行く物</p>
+        <p className="packing-label">{t("持って行く物")}</p>
         <PackedList items={packing.carried} />
       </div>}
       {packing.left.length > 0 && <div className="packing-left">
-        <p className="packing-label">{packing.fromCityJa}に置いていく物</p>
+        <p className="packing-label">{t("{city}に置いていく物", { city: packing.fromCityJa })}</p>
         <PackedList items={packing.left} />
       </div>}
-      <p className="packing-next">{packing.toCityJa}へ</p>
+      <p className="packing-next">{t("{city}へ", { city: packing.toCityJa })}</p>
     </div>
     <p className="sr-only" role="status">{announced ? packingSentenceJa(packing) : ""}</p>
   </section>;
@@ -331,8 +334,8 @@ export function EndRollDialog({ roll, numbers, reduceMotion, onClose }: {
       }}>
       <div className="end-roll-content">
         <header className="end-roll-opening">
-          <p className="end-roll-eyebrow">旅の終わり</p>
-          <h2 id="end-roll-title" className="end-roll-title"><FitText text={roll.journeyJa || "旅の記録"} /></h2>
+          <p className="end-roll-eyebrow">{t("旅の終わり")}</p>
+          <h2 id="end-roll-title" className="end-roll-title"><FitText text={roll.journeyJa || t("旅の記録")} /></h2>
           <span className="end-roll-ornament" aria-hidden="true" />
         </header>
         {numbers && <JourneyNumbersCard numbers={numbers} reduceMotion={reduceMotion} />}
@@ -351,14 +354,14 @@ export function EndRollDialog({ roll, numbers, reduceMotion, onClose }: {
         <footer className="end-roll-last">
           <span className="end-roll-ornament" aria-hidden="true" />
           <p className="end-roll-fin" lang="fr">Fin</p>
-          <p className="end-roll-last-title">{roll.journeyJa || "旅の記録"}</p>
+          <p className="end-roll-last-title">{roll.journeyJa || t("旅の記録")}</p>
         </footer>
       </div>
     </div>
-    {fast && <p className="end-roll-fast" aria-hidden="true"><span>▶▶</span>早送り</p>}
+    {fast && <p className="end-roll-fast" aria-hidden="true"><span>▶▶</span>{t("早送り")}</p>}
     <div className="end-roll-bar">
-      {!still && <button ref={toggleButton} type="button" className="secondary" disabled={ended} onClick={toggle}>{playing ? "止める" : "続ける"}</button>}
-      <button ref={closeButton} type="button" className="primary" data-testid="end-roll-close" onClick={onClose}>閉じる</button>
+      {!still && <button ref={toggleButton} type="button" className="secondary" disabled={ended} onClick={toggle}>{playing ? t("止める") : t("続ける")}</button>}
+      <button ref={closeButton} type="button" className="primary" data-testid="end-roll-close" onClick={onClose}>{t("閉じる")}</button>
     </div>
   </Modal>;
 }

@@ -12,6 +12,7 @@ import { formatTravelTime } from "./travel-time";
 import { useSwipe } from "./useSwipe";
 import "./travel-log.css";
 import { served } from "../../components/served";
+import { t } from "../../i18n";
 
 
 /** The two axes of the log. */
@@ -74,23 +75,23 @@ export function TravelLogDialog({ game, missedPhotos = false, photosNew = false,
     const index = photos.findIndex((item) => item.imageId === photo.imageId);
     if (index >= 0) return setViewing({ photos, index });
     if (!photo.path) return;
-    const when = post ? (post.arrived ? `${post.arrived.day}日目` : post.pastJa ?? "") : photo.album ? `${photo.album.day}日目 ${formatTravelTime(photo.album.minute)}` : "";
+    const when = post ? (post.arrived ? t("{day}日目", { day: post.arrived.day }) : post.pastJa ?? "") : photo.album ? t("{day}日目 {time}", { day: photo.album.day, time: formatTravelTime(photo.album.minute) }) : "";
     setViewing({ index: 0, photos: [{ imageId: photo.imageId, path: photo.path, thumbPath: photo.thumbPath ?? photo.path,
-      altJa: post?.line.textJa ?? "", titleJa: post ? `${post.author.nameJa}の写真` : "写真",
+      altJa: post?.line.textJa ?? "", titleJa: post ? t("{name}の写真", { name: post.author.nameJa }) : t("写真"),
       metaJa: [when, photo.placeNameJa].filter(Boolean).join(" · "), missed: false }] });
   }
 
   return <>
     <Modal labelledBy="travel-log-title" className="travel-log" onClose={onClose} settlePresses closeOnBackdrop>
-      <ModalTitle id="travel-log-title" onClose={onClose} closeTestId="travel-log-close">旅の記録</ModalTitle>
+      <ModalTitle id="travel-log-title" onClose={onClose} closeTestId="travel-log-close">{t("旅の記録")}</ModalTitle>
       {extras}
-      {hasSns && <div className="travel-log-axes" role="group" aria-label="記録の見方">
+      {hasSns && <div className="travel-log-axes" role="group" aria-label={t("記録の見方")}>
         <button type="button" aria-pressed={axis === "sns"} data-testid="travel-log-sns" onClick={() => setAxis("sns")}>
-          SNS{sns.isNew && axis !== "sns" && <NewDot label="新しい投稿・コメントあり" />}</button>
+          SNS{sns.isNew && axis !== "sns" && <NewDot label={t("新しい投稿・コメントあり")} />}</button>
         <button type="button" aria-pressed={axis === "photos"} data-testid="travel-log-photos" onClick={() => setAxis("photos")}>
-          写真<span className="travel-log-count">{taken}</span>{photosNew && axis !== "photos" && <NewDot label="新しい写真あり" />}</button>
+          {t("写真")}<span className="travel-log-count">{taken}</span>{photosNew && axis !== "photos" && <NewDot label={t("新しい写真あり")} />}</button>
       </div>}
-      {!hasSns && <h3 className="travel-log-photos-title">写真<span className="travel-log-count">{taken}</span></h3>}
+      {!hasSns && <h3 className="travel-log-photos-title">{t("写真")}<span className="travel-log-count">{taken}</span></h3>}
       {axis === "sns" ? <SnsView game={game} newIds={newIds} openPostId={sns.openPostId} numbers={numbers} reduceMotion={reduceMotion}
         onLike={sns.onLike} onPhoto={openSnsPhoto} />
         : <>
@@ -108,14 +109,14 @@ export function TravelLogDialog({ game, missedPhotos = false, photosNew = false,
  * Grey is not the only sign of one not taken: a line above the grid says what the grey ones are, and its button's name says so.
  */
 export function PhotoGrid({ photos, onOpen }: { photos: readonly LogPhoto[]; onOpen: (index: number) => void }) {
-  if (photos.length === 0) return <p className="travel-log-empty" data-testid="album-empty">まだ写真はありません。</p>;
+  if (photos.length === 0) return <p className="travel-log-empty" data-testid="album-empty">{t("まだ写真はありません。")}</p>;
   return <>
     {photos.some((photo) => photo.missed) &&
-      <p className="travel-log-photos-note" data-testid="album-missed-note">灰色の写真は、まだ残していない写真です。</p>}
+      <p className="travel-log-photos-note" data-testid="album-missed-note">{t("灰色の写真は、まだ残していない写真です。")}</p>}
     <ul className="travel-log-grid" data-testid="travel-log-grid">
       {photos.map((photo, index) => <li key={photo.imageId}>
         <button type="button" className={photo.missed ? "is-missed" : undefined} data-testid={photo.missed ? "album-missed" : undefined}
-          aria-label={photo.missed ? `${photo.titleJa}（${MISSED_PHOTO_JA}）を大きく見る` : `${photo.titleJa}の写真を大きく見る`}
+          aria-label={photo.missed ? t("{title}（{missed}）を大きく見る", { title: photo.titleJa, missed: MISSED_PHOTO_JA }) : t("{title}の写真を大きく見る", { title: photo.titleJa })}
           onClick={() => onOpen(index)}>
           <img src={served(photo.thumbPath)} alt="" loading="lazy" decoding="async" />
         </button>
@@ -177,12 +178,12 @@ function PhotoViewer({ viewing, onClose }: { viewing: Viewing; onClose: () => vo
         data-testid="album-photo-large" />
     </div>
     <p className="album-meta">{photo.metaJa}</p>
-    {photos.length > 1 && <nav className="photo-viewer-pager" aria-label="写真">
+    {photos.length > 1 && <nav className="photo-viewer-pager" aria-label={t("写真")}>
       <button type="button" className="album-page-button" disabled={at === 0} onClick={() => go(-1)}>
-        <span aria-hidden="true">‹</span><span className="sr-only">前の写真</span></button>
+        <span aria-hidden="true">‹</span><span className="sr-only">{t("前の写真")}</span></button>
       <p className="album-page-count" aria-live="polite">{at + 1} / {photos.length}</p>
       <button type="button" className="album-page-button" disabled={at === last} onClick={() => go(1)}>
-        <span aria-hidden="true">›</span><span className="sr-only">次の写真</span></button>
+        <span aria-hidden="true">›</span><span className="sr-only">{t("次の写真")}</span></button>
     </nav>}
   </Modal>;
 }

@@ -52,7 +52,7 @@ INCLUDE modules.ink
 # scene: battle
 # background: eg_bg_cairo_coptic_cairo
 # speaker: narrator
-二十九。最後の段で、{heroine_name}が振り返って小さく息をついた。
+二十九段。最後の段で、{heroine_name}が振り返って小さく息をついた。
 # speaker: narrator
 入口の脇、日の当たる壁ぎわに、低い腰掛けが一つ。
 # speaker: narrator
@@ -61,7 +61,9 @@ INCLUDE modules.ink
 # emotion: surprised
 わ……きれい
 # speaker: narrator
-声が届いたとたん、女性の指先で、薄い金の一枚がふわりと浮いた。
+思わずのぞきこんだ{heroine_name}の息が、板にかかった。
+# speaker: narrator
+女性の指先で、薄い金の一枚がふわりと浮いた。
 # speaker: narrator
 女性は動かずに、金が板へ戻るのを待った。それから、顔を上げずに言った。
 # speaker: enemy

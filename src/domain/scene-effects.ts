@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { getOutfit, responseProfiles, scenes } from "../content";
 import { INSERTED_KINDS, type SceneDone, type SceneEntry, type SceneOption } from "../content/scene-schemas";
 import { responseProfileSchema } from "../content/schemas";
@@ -60,7 +61,7 @@ export function choiceDisplay(state: Readonly<GameState>, option: SceneOption | 
   // with the scene's # on_done: still to pay as it ends (unless 「また今度」), against what the then: keeps back where it goes
   // (today's fare home and the moment's other parts are not kept back then). Greyed when that cannot be paid.
   if (option.then && state.occasion && !state.occasion.then) {
-    if (money > 0 && state.travelBudget < money) return { show: "grey", reason: "旅行予算が足りません。" };
+    if (money > 0 && state.travelBudget < money) return { show: "grey", reason: t("旅行予算が足りません。") };
     const after = applyChoiceTags(state as GameState, option);
     const plan = thenPlanOf(after, option.then, option.later ? undefined : reserve);
     if (plan.ok === false) return { show: "grey", reason: plan.reason };
@@ -68,7 +69,7 @@ export function choiceDisplay(state: Readonly<GameState>, option: SceneOption | 
     // (A then: that does nothing now, an epilogue read already: the choice is read as any other.)
   }
   if (money > 0 && usableMoney(state) - reserve.money < money)
-    return { show: "grey", reason: state.travelBudget - reserve.money >= money ? "帰りの交通費を確保しているため、今は使えません。" : "旅行予算が足りません。" };
+    return { show: "grey", reason: state.travelBudget - reserve.money >= money ? t("帰りの交通費を確保しているため、今は使えません。") : t("旅行予算が足りません。") };
   return { show: "open" };
 }
 

@@ -1,4 +1,5 @@
 import { GLOSSARY_CATEGORIES, GLOSSARY_CATEGORY_LABELS_JA, type GlossaryCategory, type ListedTerm } from "../../content/glossary";
+import { t } from "../../i18n";
 
 // 「旅の図鑑」 (≡メニュー, 2026-11-13 user decision; GlossaryDialog): a journey's terms as a grid of cards by group, the ones
 // the save has met and the ones it has not, and how far it has come. Pure, so it is tested without a browser.
@@ -30,4 +31,4 @@ export function glossaryBook(terms: readonly ListedTerm[], met: readonly string[
 /** How far 旅の図鑑 has come, as its head shows it: 「12 / 30」. */
 export const glossaryProgress = (book: Pick<GlossaryBook, "met" | "total">) => `${book.met} / ${book.total}`;
 /** The same, as a reader hears it. */
-export const glossaryProgressSpoken = (book: Pick<GlossaryBook, "met" | "total">) => `${book.total}語のうち${book.met}語に出会いました`;
+export const glossaryProgressSpoken = (book: Pick<GlossaryBook, "met" | "total">) => t("{total}語のうち{met}語に出会いました", { total: book.total, met: book.met });

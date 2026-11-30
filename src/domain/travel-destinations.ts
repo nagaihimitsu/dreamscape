@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { getCityContent } from "../content";
 import type { TravelEvent, TravelPlace, TravelRoute } from "../content/travel-schemas";
 import type { GameState } from "./game";
@@ -93,10 +94,10 @@ export function destinationChoicesOf(state: GameState, destination: TravelDestin
   const events = destination.events.map((event): EventChoice => {
     const routes = event.routes.map((route): RouteChoice => {
       const availability = getTravelEventAvailability(state, event.id, route.mode);
-      return availability.available ? { route, available: true } : { route, available: false, reason: availability.reason || "今は利用できません。" };
+      return availability.available ? { route, available: true } : { route, available: false, reason: availability.reason || t("今は利用できません。") };
     });
     const available = routes.some((route) => route.available);
-    return available ? { event, routes, available } : { event, routes, available, reason: event.unavailableReason || "今は利用できません。" };
+    return available ? { event, routes, available } : { event, routes, available, reason: event.unavailableReason || t("今は利用できません。") };
   });
   const only = events.length === 1 && events[0].routes.length === 1 && events[0].routes[0].available ? events[0] : null;
   const first = destination.events[0];
@@ -105,7 +106,7 @@ export function destinationChoicesOf(state: GameState, destination: TravelDestin
     isCurrent: first.placeId === state.travel.currentPlaceId,
     events,
     available: destination.available,
-    ...(destination.available ? {} : { reason: first.unavailableReason || "今は行けません。" }),
+    ...(destination.available ? {} : { reason: first.unavailableReason || t("今は行けません。") }),
     onlyWay: only ? { eventId: only.event.id, mode: only.routes[0].route.mode } : null,
   };
 }

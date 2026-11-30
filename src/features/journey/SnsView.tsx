@@ -16,6 +16,7 @@ import {
 import { useSwipe } from "./useSwipe";
 import "./sns.css";
 import { served } from "../../components/served";
+import { t } from "../../i18n";
 
 // 旅の記録's 「SNS」 (2026-11-26・27 user decisions; authoring/SNS_PLAN.md 「画面」): the timeline of the nights (a night's two
 // cards, a photo a slide: the heroine's posts, and under them the people's), the comments and likes under each, the people
@@ -101,16 +102,16 @@ export function SnsView({ game, newIds, openPostId, numbers, reduceMotion, onLik
   const backLabel = (index: number) => {
     const before = pages[index - 1];
     if (!before) return "SNS";
-    if (before.kind === "people") return "出会った人";
-    if (before.kind === "person") return snsPersonPage(game, before.personId)?.face.nameJa ?? "戻る";
+    if (before.kind === "people") return t("出会った人");
+    if (before.kind === "person") return snsPersonPage(game, before.personId)?.face.nameJa ?? t("戻る");
     if (before.kind === "heroine") return game.heroineName;
-    return "投稿";
+    return t("投稿");
   };
   return <div ref={root} className="sns" data-testid="sns">
     <div hidden={!!page}><SnsTop game={game} openPostId={openPostId} actions={actions} onOpen={open} /></div>
     {page && <div className="sns-page" key={pages.length}>
       <button type="button" className="sns-back" data-testid="sns-back" onClick={back}>
-        <span aria-hidden="true">‹</span> {backLabel(pages.length - 1)}<span className="sr-only">へ戻る</span></button>
+        <span aria-hidden="true">‹</span> {backLabel(pages.length - 1)}<span className="sr-only">{t("へ戻る")}</span></button>
       {page.kind === "people" && <PeoplePage game={game} day={page.day} onPerson={onPerson} />}
       {page.kind === "person" && <PersonPage game={game} personId={page.personId} actions={actions} onPost={(postId) => open({ kind: "post", postId })} />}
       {page.kind === "heroine" && <HeroinePage game={game} numbers={numbers} reduceMotion={reduceMotion} actions={actions} />}
@@ -125,11 +126,11 @@ function SnsTop({ game, openPostId, actions, onOpen }: { game: GameState; openPo
   const met = useMemo(() => snsMetPeople(game).flatMap((group) => group.people), [game]);
   return <>
     {met.length > 0 && <button type="button" className="sns-met-all" data-testid="sns-met-all" onClick={() => onOpen({ kind: "people" })}>
-      <span>出会った人</span>
+      <span>{t("出会った人")}</span>
       <Faces faces={met.slice(-4).reverse()} size="sm" />
       <Icon name="chevron-right" />
     </button>}
-    {days.length === 0 && <p className="sns-empty" data-testid="sns-empty">まだ投稿はありません。</p>}
+    {days.length === 0 && <p className="sns-empty" data-testid="sns-empty">{t("まだ投稿はありません。")}</p>}
     {days.map((day) => <section key={`${day.cityId}:${day.day}`} className="sns-day" aria-labelledby={`sns-day-${day.cityId}-${day.day}`}>
       <DayHead day={day} onMet={() => onOpen({ kind: "people", day })} />
       {day.heroine.length > 0 && <SnsCard posts={day.heroine} startPostId={openPostId} actions={actions} />}
@@ -141,12 +142,12 @@ function SnsTop({ game, openPostId, actions, onOpen }: { game: GameState; openPo
 /** A night's heading 「デリー · 2日目」, a hairline, and the faces of the people first met that day (a button to them). */
 function DayHead({ day, onMet }: { day: SnsDay; onMet?: () => void }) {
   return <div className="sns-day-head">
-    <h3 id={`sns-day-${day.cityId}-${day.day}`}>{day.cityNameJa} · {day.day}日目</h3>
+    <h3 id={`sns-day-${day.cityId}-${day.day}`}>{t("{city} · {day}日目", { city: day.cityNameJa, day: day.day })}</h3>
     <span className="sns-rule" aria-hidden="true" />
     {onMet && day.met.length > 0 && <button type="button" className="sns-day-met" onClick={onMet}>
       <Faces faces={day.met.slice(0, 4)} size="xs" />
       <Icon name="chevron-right" />
-      <span className="sr-only">この日に会った人（{day.met.map((face) => face.nameJa).join("、")}）</span>
+      <span className="sr-only">{t("この日に会った人（{names}）", { names: day.met.map((face) => face.nameJa).join(t("、")) })}</span>
     </button>}
   </div>;
 }
@@ -194,7 +195,7 @@ function SnsCard({ posts, startPostId, actions }: { posts: readonly SnsPostView[
   const many = slides.length > 1;
   const hasUnder = posts.some((post) => post.comments.length || post.likers.length);
   return <article className="sns-card" data-sns-posts={posts.map((post) => post.id).join(" ")} data-testid="sns-card"
-    aria-label={`${current.post.author.nameJa}の投稿`}>
+    aria-label={t("{name}の投稿", { name: current.post.author.nameJa })}>
     <div className="sns-strip" {...swipe}>
       <div className="sns-track" style={{ "--sns-at": at } as CSSProperties}>
         {slides.map((slide, slideIndex) => <div key={slide.key} className="sns-slide" inert={slideIndex !== at}
@@ -204,9 +205,9 @@ function SnsCard({ posts, startPostId, actions }: { posts: readonly SnsPostView[
       </div>
       {many && <>
         <button ref={prevButton} type="button" className="sns-turn is-prev" hidden={at === 0} onClick={() => go(-1)}>
-          <span aria-hidden="true">‹</span><span className="sr-only">前の写真</span></button>
+          <span aria-hidden="true">‹</span><span className="sr-only">{t("前の写真")}</span></button>
         <button ref={nextButton} type="button" className="sns-turn is-next" hidden={at === last} onClick={() => go(1)}>
-          <span aria-hidden="true">›</span><span className="sr-only">次の写真</span></button>
+          <span aria-hidden="true">›</span><span className="sr-only">{t("次の写真")}</span></button>
       </>}
     </div>
     {many && <div className="sns-dots" aria-hidden="true">
@@ -216,7 +217,7 @@ function SnsCard({ posts, startPostId, actions }: { posts: readonly SnsPostView[
         {post.comments.some((comment) => actions.newIds.has(comment.id)) && <span className="sns-new-dot" />}
       </span>)}
     </div>}
-    {many && <p className="sr-only" aria-live="polite">{`${current.post.author.nameJa}の写真 ${at + 1} / ${slides.length}`}</p>}
+    {many && <p className="sr-only" aria-live="polite">{t("{name}の写真 {at} / {total}", { name: current.post.author.nameJa, at: at + 1, total: slides.length })}</p>}
     {hasUnder && <div className="sns-unders">
       {posts.map((post, postIndex) => <div key={post.id} className="sns-under" inert={postIndex !== current.postIndex}
         aria-hidden={postIndex !== current.postIndex || undefined} data-current={postIndex === current.postIndex || undefined}>
@@ -235,7 +236,7 @@ function Paper({ post, photo, actions }: { post: SnsPostView; photo: SnsPhotoVie
   return <figure className="sns-paper">
     <div className="sns-photo">
       <button type="button" className="sns-photo-open" onClick={() => actions.onPhoto(photo, post)}
-        aria-label={`${photo.placeNameJa ? `${photo.placeNameJa}の` : ""}写真を大きく見る`}>
+        aria-label={photo.placeNameJa ? t("{place}の写真を大きく見る", { place: photo.placeNameJa }) : t("写真を大きく見る")}>
         {photo.path && <img src={served(photo.path)} alt="" loading="lazy" decoding="async" />}
       </button>
       <button type="button" className="sns-author" onClick={() => actions.onPerson(post.author.id)}>
@@ -260,10 +261,10 @@ function Paper({ post, photo, actions }: { post: SnsPostView; photo: SnsPhotoVie
  */
 function LikeButton({ post, onLike }: { post: SnsPostView; onLike?: (postId: string) => void }) {
   if (post.pastJa) return null;
-  if (!onLike) return post.liked ? <span className="sns-like is-liked is-still"><Icon name="heart" /><span className="sr-only">いいね済み</span></span> : null;
+  if (!onLike) return post.liked ? <span className="sns-like is-liked is-still"><Icon name="heart" /><span className="sr-only">{t("いいね済み")}</span></span> : null;
   return <button type="button" className={`sns-like${post.liked ? " is-liked" : ""}`} aria-pressed={post.liked} data-testid="sns-like"
     onClick={() => onLike(post.id)}>
-    <Icon name="heart" /><span className="sr-only">いいね</span>
+    <Icon name="heart" /><span className="sr-only">{t("いいね")}</span>
   </button>;
 }
 
@@ -273,7 +274,7 @@ function PostUnder({ post, actions }: { post: SnsPostView; actions: Actions }) {
     {post.likers.length > 0 && <p className="sns-likers">
       <Icon name="heart" />
       <Faces faces={post.likers} size="xs" />
-      <span className="sr-only">いいね：{post.likers.map((face) => face.nameJa).join("、")}</span>
+      <span className="sr-only">{t("いいね：{names}", { names: post.likers.map((face) => face.nameJa).join(t("、")) })}</span>
     </p>}
     {post.comments.length > 0 && <ul className="sns-comments">
       {post.comments.map((comment) => <Comment key={comment.id} comment={comment} isNew={actions.newIds.has(comment.id)} onPerson={actions.onPerson} />)}
@@ -285,7 +286,7 @@ function PostUnder({ post, actions }: { post: SnsPostView; actions: Actions }) {
 function Comment({ comment, isNew, onPerson }: { comment: SnsCommentView; isNew: boolean; onPerson: (id: string) => void }) {
   return <li className="sns-comment" data-testid="sns-comment">
     {comment.lines.map((line, index) => <p key={index} className={`sns-comment-line${index ? " is-reply" : ""}`}>
-      {index === 0 && isNew && <span className="sns-new-dot"><span className="sr-only">新着：</span></span>}
+      {index === 0 && isNew && <span className="sns-new-dot"><span className="sr-only">{t("新着：")}</span></span>}
       <button type="button" className="sns-who" onClick={() => onPerson(line.speaker.id)}>
         <Face face={line.speaker} size={index ? "xs" : "sm"} />
         <span className="sns-who-name">{line.speaker.nameJa}</span>
@@ -304,7 +305,7 @@ function PeoplePage({ game, day, onPerson }: { game: GameState; day?: SnsDay; on
   const all = groups.flatMap((group) => group.people);
   const shown = day ? [{ cityId: day.cityId, cityNameJa: "", people: day.met.map((face) => all.find((person) => person.id === face.id) ?? face) }] : groups;
   return <section aria-labelledby="sns-people-title">
-    <h3 id="sns-people-title" className="sns-page-title" tabIndex={-1}>{day ? `${day.cityNameJa} · ${day.day}日目に会った人` : "出会った人"}</h3>
+    <h3 id="sns-people-title" className="sns-page-title" tabIndex={-1}>{day ? t("{city} · {day}日目に会った人", { city: day.cityNameJa, day: day.day }) : t("出会った人")}</h3>
     {shown.map((group) => <div key={group.cityId} className="sns-people-group">
       {group.cityNameJa && <h4 className="sns-section-title"><span>{group.cityNameJa}</span><span className="sns-rule" aria-hidden="true" /></h4>}
       <ul className="sns-people">
@@ -351,40 +352,42 @@ function PersonPage({ game, personId, actions, onPost }: { game: GameState; pers
   const page = useMemo(() => snsPersonPage(game, personId), [game, personId]);
   if (!page) return null;
   const { met, titleJa } = page.note;
-  const noteJa = [titleJa, met && `${met.cityNameJa} · ${met.day}日目に${met.placeNameJa ? `${met.placeNameJa}で` : ""}会った`].filter(Boolean).join("。");
+  const noteJa = [titleJa, met && (met.placeNameJa
+    ? t("{city} · {day}日目に{place}で会った", { city: met.cityNameJa, day: met.day, place: met.placeNameJa })
+    : t("{city} · {day}日目に会った", { city: met.cityNameJa, day: met.day }))].filter(Boolean).join(t("。"));
   const heroine = { id: SNS_HEROINE, nameJa: game.heroineName, characterId: "heroine" };
-  return <article aria-label={`${page.face.nameJa}のページ`} data-testid="sns-person-page">
+  return <article aria-label={t("{name}のページ", { name: page.face.nameJa })} data-testid="sns-person-page">
     <PageHead face={page.face} introJa={page.introJa} />
-    {noteJa && <aside className="sns-note" aria-label={`${game.heroineName}のメモ`}>
-      <p className="sns-note-head"><Face face={heroine} size="xs" />{game.heroineName}のメモ</p>
+    {noteJa && <aside className="sns-note" aria-label={t("{name}のメモ", { name: game.heroineName })}>
+      <p className="sns-note-head"><Face face={heroine} size="xs" />{t("{name}のメモ", { name: game.heroineName })}</p>
       <p className="sns-note-text">{noteJa}</p>
     </aside>}
-    {page.photos.length > 0 && <PageSection title={`${page.face.nameJa}の写真`}>
+    {page.photos.length > 0 && <PageSection title={t("{name}の写真", { name: page.face.nameJa })}>
       <ul className="sns-grid is-3">
         {page.photos.map((tile, index) => <li key={`${tile.postId}:${index}`}>
-          <button type="button" onClick={() => tile.postId && onPost(tile.postId)} aria-label="この写真の投稿を見る">
+          <button type="button" onClick={() => tile.postId && onPost(tile.postId)} aria-label={t("この写真の投稿を見る")}>
             {(tile.thumbPath ?? tile.path) && <img src={served(tile.thumbPath ?? tile.path!)} alt="" loading="lazy" decoding="async" />}
           </button>
         </li>)}
       </ul>
     </PageSection>}
-    {page.comments.length > 0 && <PageSection title={`${game.heroineName}の投稿へのコメント`}>
+    {page.comments.length > 0 && <PageSection title={t("{name}の投稿へのコメント", { name: game.heroineName })}>
       <ul className="sns-their-comments">
         {page.comments.map(({ post, comment }) => <li key={comment.id}>
           <button type="button" onClick={() => post.postId && onPost(post.postId)}>
             {(post.thumbPath ?? post.path) && <img src={served(post.thumbPath ?? post.path!)} alt="" loading="lazy" decoding="async" />}
             <span>{comment.lines[0].textJa}</span>
-            <span className="sr-only">（投稿を見る）</span>
+            <span className="sr-only">{t("（投稿を見る）")}</span>
           </button>
         </li>)}
       </ul>
     </PageSection>}
-    {page.withPhotos.length > 0 && <PageSection title="一緒に写っている写真">
+    {page.withPhotos.length > 0 && <PageSection title={t("一緒に写っている写真")}>
       <ul className="sns-grid is-5">
         {page.withPhotos.map((photo) => {
           const image = getAlbumImage(photo.imageId);
           return <li key={photo.imageId}>
-            <button type="button" aria-label={`${photo.caption ?? "写真"}を大きく見る`}
+            <button type="button" aria-label={t("{caption}を大きく見る", { caption: photo.caption ?? t("写真") })}
               onClick={() => actions.onPhoto({ imageId: photo.imageId, ...(image ? { path: image.path } : {}), album: photo })}>
               {image && <img src={served(pictureThumbPath(image))} alt="" loading="lazy" decoding="async" />}
             </button>
@@ -398,7 +401,7 @@ function PersonPage({ game, personId, actions, onPost }: { game: GameState; pers
 /** The heroine's page: her face, name and words, 旅の数字 (small), then her day cards, the newest first. */
 function HeroinePage({ game, numbers, reduceMotion, actions }: { game: GameState; numbers: JourneyNumbers | null; reduceMotion: boolean; actions: Actions }) {
   const page = useMemo(() => snsHeroinePage(game), [game]);
-  return <article aria-label={`${game.heroineName}のページ`} data-testid="sns-heroine-page">
+  return <article aria-label={t("{name}のページ", { name: game.heroineName })} data-testid="sns-heroine-page">
     <PageHead face={page.face} introJa={page.introJa} />
     {numbers && <div className="sns-numbers"><JourneyNumbersCard numbers={numbers} reduceMotion={reduceMotion} /></div>}
     {page.days.map((day) => <section key={`${day.cityId}:${day.day}`} className="sns-day" aria-labelledby={`sns-day-${day.cityId}-${day.day}`}>

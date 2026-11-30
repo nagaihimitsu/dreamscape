@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import type { GameState } from "./game-state-schema";
 
 /**
@@ -24,5 +25,5 @@ export function screenFor(state: Pick<GameState, "activeEncounter" | "activeEpil
  * e.g. 「街歩きへ」).
  */
 export const resultExitLabel = (state: Pick<GameState, "occasion" | "tour">): string | undefined =>
-  state.occasion?.then && "epilogue" in state.occasion.then ? "エピローグへ進む" : state.tour?.status === "running" ? "ツアーを続ける"
-    : state.occasion?.kind === "depart" || state.occasion?.kind === "epilogue" ? "先へ進む" : undefined;
+  state.occasion?.then && "epilogue" in state.occasion.then ? t("エピローグへ進む") : state.tour?.status === "running" ? t("ツアーを続ける")
+    : state.occasion?.kind === "depart" || state.occasion?.kind === "epilogue" ? t("先へ進む") : undefined;

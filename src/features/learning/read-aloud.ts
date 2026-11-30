@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 // 「英語を読み上げるボタン」 (2026-11-11 user decision): the rules of the read-aloud buttons, kept apart from the browser's
 // speech (ReadAloud.tsx) so that they can be tested. The browser's own Web Speech API reads: no audio files, no network.
 
@@ -33,7 +34,7 @@ export function autoReadKey(on: boolean, phase: string, run: string, round: numb
 
 /** A button's name (its aria-label): which English it reads, the question ("question") or an option (its mark). */
 export function readAloudLabel(part: string): string {
-  return part === "question" ? "問題文の英文を読み上げる" : `選択肢${part}の英文を読み上げる`;
+  return part === "question" ? t("問題文の英文を読み上げる") : t("選択肢{mark}の英文を読み上げる", { mark: part });
 }
 
 /** What the voice choice reads of a voice (SpeechSynthesisVoice). */

@@ -11,6 +11,7 @@ import {
   type ParasolGesture, type ParasolOutcome, type ParasolParams, type ParasolPlace, type ParasolSpot, type ParasolTuning,
 } from "./rules";
 import "./skin.css";
+import { t } from "../../i18n";
 
 // The parasol's field (a search skin): a lattice window of the palace's upper floor (the pierced stone wall round it, a
 // cusped arch over it, a sill under it), and through it the old city's street from above: the far pavement with five
@@ -53,19 +54,19 @@ interface KindLook {
   stallJa: string;
 }
 const KINDS: Record<ParasolKind, KindLook> = {
-  juice: { panels: ["#c63f2c", "#f1e9dc"], rib: "#7d2a1e", person: ["#3f6ea6", "#24262b"], stall: "#3f7f55", labelJa: "赤白の縞の傘、ジュースの屋台", stallJa: "ジュースの屋台" },
-  chai: { panels: ["#d8c59d", "#ccb68b"], rib: "#8d7752", worn: true, person: ["#f2eee4", "#24262b"], stall: "#7b5636", labelJa: "古い日傘、チャイの屋台", stallJa: "チャイの屋台" },
-  fruit: { panels: ["#2d68ad", "#3a78c0"], rib: "#1d4675", person: ["#7a8c5a", "#e08a2a"], stall: "#8a6440", labelJa: "青い傘、果物の荷車", stallJa: "果物の荷車" },
-  bangles: { panels: ["#e9c43a", "#f2d35a"], rib: "#9a7a14", person: ["#9b3f8c", "#24262b"], stall: "#5b3a6e", labelJa: "黄色い傘、腕輪の店", stallJa: "腕輪の店" },
-  spices: { panels: ["#8c4a2f", "#9d5a3a"], rib: "#5a2c18", person: ["#d9c79a", "#24262b"], stall: "#6e5a3c", labelJa: "茶色の傘、香辛料の店", stallJa: "香辛料の店" },
-  greens: { panels: ["#2e9852", "#3aa863"], rib: "#1d6537", person: ["#5c8a3c", "#24262b"], stall: "#8c6f4b", labelJa: "緑の傘、野菜の店", stallJa: "緑の傘の野菜の店" },
-  old: { panels: ["#c4a77b", "#b99c70"], rib: "#7b6340", worn: true, person: ["#b8323a", "#a52b33"], stall: "#56709d", labelJa: "古い日傘、野菜の店", stallJa: "古い日傘の野菜の店" },
-  marigold: { panels: ["#e5862a", "#ee983b"], rib: "#9c5414", person: ["#e9d36a", "#24262b"], stall: "#7a5a3c", labelJa: "橙の傘、花輪の店", stallJa: "花輪の店" },
-  old_garland: { panels: ["#c9ad86", "#bda27a"], rib: "#7e6747", worn: true, person: ["#3d7d74", "#24262b"], stall: "#7d4f6a", labelJa: "古い日傘、花輪の店", stallJa: "古い日傘の花輪の店" },
-  new_greens: { panels: ["#f3ecd9", "#e9e0c8"], rib: "#a89a76", person: ["#c25a2a", "#24262b"], stall: "#4f7a8f", labelJa: "新しい生成りの日傘、野菜の店", stallJa: "新しい日傘の野菜の店" },
-  black: { panels: ["#24262b", "#30333a"], rib: "#0f1013", person: ["#c9c2b4", "#24262b"], stall: null, labelJa: "黒い傘、車道を行く人", stallJa: "" },
-  floral: { panels: ["#e48bb0", "#eea7c3"], rib: "#a65476", person: ["#2f8c8a", "#24262b"], stall: null, labelJa: "花柄の日傘、車道を行く人", stallJa: "" },
-  white: { panels: ["#eef1f4", "#dfe4ea"], rib: "#8d96a0", person: ["#6b5b8f", "#24262b"], stall: null, labelJa: "白い傘、車道を行く人", stallJa: "" },
+  juice: { panels: ["#c63f2c", "#f1e9dc"], rib: "#7d2a1e", person: ["#3f6ea6", "#24262b"], stall: "#3f7f55", labelJa: t("赤白の縞の傘、ジュースの屋台"), stallJa: t("ジュースの屋台") },
+  chai: { panels: ["#d8c59d", "#ccb68b"], rib: "#8d7752", worn: true, person: ["#f2eee4", "#24262b"], stall: "#7b5636", labelJa: t("古い日傘、チャイの屋台"), stallJa: t("チャイの屋台") },
+  fruit: { panels: ["#2d68ad", "#3a78c0"], rib: "#1d4675", person: ["#7a8c5a", "#e08a2a"], stall: "#8a6440", labelJa: t("青い傘、果物の荷車"), stallJa: t("果物の荷車") },
+  bangles: { panels: ["#e9c43a", "#f2d35a"], rib: "#9a7a14", person: ["#9b3f8c", "#24262b"], stall: "#5b3a6e", labelJa: t("黄色い傘、腕輪の店"), stallJa: t("腕輪の店") },
+  spices: { panels: ["#8c4a2f", "#9d5a3a"], rib: "#5a2c18", person: ["#d9c79a", "#24262b"], stall: "#6e5a3c", labelJa: t("茶色の傘、香辛料の店"), stallJa: t("香辛料の店") },
+  greens: { panels: ["#2e9852", "#3aa863"], rib: "#1d6537", person: ["#5c8a3c", "#24262b"], stall: "#8c6f4b", labelJa: t("緑の傘、野菜の店"), stallJa: t("緑の傘の野菜の店") },
+  old: { panels: ["#c4a77b", "#b99c70"], rib: "#7b6340", worn: true, person: ["#b8323a", "#a52b33"], stall: "#56709d", labelJa: t("古い日傘、野菜の店"), stallJa: t("古い日傘の野菜の店") },
+  marigold: { panels: ["#e5862a", "#ee983b"], rib: "#9c5414", person: ["#e9d36a", "#24262b"], stall: "#7a5a3c", labelJa: t("橙の傘、花輪の店"), stallJa: t("花輪の店") },
+  old_garland: { panels: ["#c9ad86", "#bda27a"], rib: "#7e6747", worn: true, person: ["#3d7d74", "#24262b"], stall: "#7d4f6a", labelJa: t("古い日傘、花輪の店"), stallJa: t("古い日傘の花輪の店") },
+  new_greens: { panels: ["#f3ecd9", "#e9e0c8"], rib: "#a89a76", person: ["#c25a2a", "#24262b"], stall: "#4f7a8f", labelJa: t("新しい生成りの日傘、野菜の店"), stallJa: t("新しい日傘の野菜の店") },
+  black: { panels: ["#24262b", "#30333a"], rib: "#0f1013", person: ["#c9c2b4", "#24262b"], stall: null, labelJa: t("黒い傘、車道を行く人"), stallJa: "" },
+  floral: { panels: ["#e48bb0", "#eea7c3"], rib: "#a65476", person: ["#2f8c8a", "#24262b"], stall: null, labelJa: t("花柄の日傘、車道を行く人"), stallJa: "" },
+  white: { panels: ["#eef1f4", "#dfe4ea"], rib: "#8d96a0", person: ["#6b5b8f", "#24262b"], stall: null, labelJa: t("白い傘、車道を行く人"), stallJa: "" },
 };
 /** The stalls other than hers, shuffled over the stalls' places by the seed (the decoys: two more old parasols, two more vegetable stalls). */
 const OTHER_STALLS: readonly ParasolKind[] = ["juice", "chai", "fruit", "bangles", "spices", "greens", "marigold", "old_garland", "new_greens"];
@@ -73,19 +74,19 @@ const WALKERS: Readonly<Record<"road_1" | "road_2" | "road_3", ParasolKind>> = {
 
 /** What a customer does (round 2): hers argues over the price; the others are shuffled by the seed (two with arms up too). */
 const GESTURES: Record<ParasolGesture, string> = {
-  argue: "両手を振り上げている",
-  ask: "指を3本立てて、何か聞いている",
-  laugh: "笑っている",
-  wave: "片手を振っている",
-  basket: "頭にかごを載せている",
-  cheer: "喜んで両手を上げている",
-  stretch: "伸びをしている",
+  argue: t("両手を振り上げている"),
+  ask: t("指を3本立てて、何か聞いている"),
+  laugh: t("笑っている"),
+  wave: t("片手を振っている"),
+  basket: t("頭にかごを載せている"),
+  cheer: t("喜んで両手を上げている"),
+  stretch: t("伸びをしている"),
 };
 const OTHER_GESTURES: readonly ParasolGesture[] = ["ask", "laugh", "wave", "basket", "cheer", "stretch"];
 /** What each child holds (round 3): the second one the tomato she gave; the others shuffled by the seed (two red things too). */
 export type ParasolHolding = "kite" | "tomato" | "ball" | "red_ball" | "flower";
 const HOLDING_JA: Record<ParasolHolding, string> = {
-  kite: "凧を持っている", tomato: "トマトを持っている", ball: "青いボールを持っている", red_ball: "赤いボールを持っている", flower: "赤い花を持っている",
+  kite: t("凧を持っている"), tomato: t("トマトを持っている"), ball: t("青いボールを持っている"), red_ball: t("赤いボールを持っている"), flower: t("赤い花を持っている"),
 };
 /** Each child's shirt, by what they hold. */
 const CHILD_BODY: Record<ParasolHolding, string> = { kite: "#6a9ad0", tomato: "#e8b84a", ball: "#c46a8a", red_ball: "#7aa05a", flower: "#9a7ac0" };
@@ -144,7 +145,7 @@ export const PARASOL_WARMUP_FIELD: Record<(typeof PARASOL_WARMUP_SPOTS)[number],
   warm_4: { x: 86, y: ROW.far, r: STALL_R },
 };
 /** The practice's hint: what to find (the blue umbrella is the only one). */
-const WARMUP_HINT_JA = "青い傘を押す";
+const WARMUP_HINT_JA = t("青い傘を押す");
 
 /** What stands at each stall for the tag's `at` and the seed: the old parasol at hers, the others shuffled. */
 export function parasolKinds(at: ParasolPlace, seed = 0): Record<ParasolSpot, ParasolKind> {
@@ -252,9 +253,9 @@ const SOUNDS = { found: "clue_new", look: "ui_tap" } as const;
  */
 const RECENT_MS = 500;
 const ROUND_WORDS = [
-  { hintJa: "野菜を並べた、古い日傘を押す", lookedJa: "見た傘" },
-  { hintJa: "値段で揉めている客を押す", lookedJa: "見た人" },
-  { hintJa: "トマトをもらった子を、行ってしまう前に押す", lookedJa: "見た子" },
+  { hintJa: t("野菜を並べた、古い日傘を押す"), lookedJa: t("見た傘") },
+  { hintJa: t("値段で揉めている客を押す"), lookedJa: t("見た人") },
+  { hintJa: t("トマトをもらった子を、行ってしまう前に押す"), lookedJa: t("見た子") },
 ] as const;
 const RIBS = 8;
 const OUTLINE = "#24262b";
@@ -496,7 +497,7 @@ function Customer({ gesture, place, ring }: { gesture: ParasolGesture; place: Pl
       <text y="2.6" textAnchor="middle" fontSize={text.length > 2 ? 5.6 : 7.4} fontWeight="700" fill={ink}>{text}</text>
     </g>
   );
-  const mark = gesture === "argue" ? burst("#b2241f", "₹!") : gesture === "cheer" ? burst("#c26a12", "♪!") : gesture === "stretch" ? burst("#5f5a9a", "ん〜") : gesture === "ask" ? (
+  const mark = gesture === "argue" ? burst("#b2241f", "₹!") : gesture === "cheer" ? burst("#c26a12", "♪!") : gesture === "stretch" ? burst("#5f5a9a", t("ん〜")) : gesture === "ask" ? (
     <g transform={`translate(${fixed(r * 1.3)} ${fixed(-r * 0.9)})`}>
       <ellipse rx="6" ry="4.6" fill="#ffffff" stroke={OUTLINE} strokeWidth="0.9" />
       <text y="2.4" textAnchor="middle" fontSize="6.4" fontWeight="700" fill={OUTLINE}>?</text>
@@ -672,11 +673,11 @@ function JaliPattern({ id }: { id: string }) {
 function status(view: SearchView): string {
   const round = Math.min(view.round, ROUND_WORDS.length - 1);
   const looked = view.searched.length - (view.done[round]?.found ? 1 : 0);
-  return `${round + 1}/${view.total}　${ROUND_WORDS[round].lookedJa} ${looked}`;
+  return t("{round}/{total}　{seen} {count}", { round: round + 1, total: view.total, seen: ROUND_WORDS[round].lookedJa, count: looked });
 }
 
 /** Her word as the tomato child reaches the side street's mouth (round 3's own time: she points it out). */
-const LEAVING_JA = "あ、行っちゃう！";
+const LEAVING_JA = t("あ、行っちゃう！");
 /** The stop at a round's find before the last (the last one's is the host's finish). */
 const FIND_STOP_MS = 70;
 
@@ -834,7 +835,7 @@ const parasolFieldFor = (tuning: ParasolTuning) => function ParasolField({ param
     return (
       <button key={id} type="button" ref={ref} className="mg-parasol-search-spot mg-play-object" data-testid={`minigame-spot-${index}`}
         data-first={index === 0 || undefined} {...marks}
-        aria-disabled={!live || searched || undefined} aria-label={`${labelJa}${searched ? "：違った" : ""}`} style={style}
+        aria-disabled={!live || searched || undefined} aria-label={searched ? t("{label}：違った", { label: labelJa }) : labelJa} style={style}
         onClick={(event) => {
           // A child already walked out of the window: nothing there to press.
           if (event.currentTarget.hasAttribute("data-gone")) return;
@@ -894,7 +895,7 @@ const parasolFieldFor = (tuning: ParasolTuning) => function ParasolField({ param
           if (!customerShown()) return null;
           const place = PARASOL_CUSTOMER_FIELD[stall];
           const gesture = gestures[index];
-          const labelJa = `${KINDS[kinds[stall]].stallJa}の前の客、${GESTURES[gesture]}`;
+          const labelJa = t("{stall}の前の客、{gesture}", { stall: KINDS[kinds[stall]].stallJa, gesture: GESTURES[gesture] });
           return thing(1, index, labelJa, place, `customer-${stall}`, <Customer gesture={gesture} place={place} ring={ringOf(1, index)} />, {
             ref: (element) => { customers.current[index] = element; },
             marks: { "data-active": parasolActive(gesture, 0, tuning) || undefined },
@@ -909,7 +910,7 @@ const parasolFieldFor = (tuning: ParasolTuning) => function ParasolField({ param
         {childrenShown && PARASOL_CHILDREN.map((child, index) => {
           const holding = holdings[index];
           const first = parasolChildAt(index, at, 0, tuning);
-          return thing(2, index, `通りを行く子ども、${HOLDING_JA[holding]}`, { x: first.x, y: first.y, r: PARASOL_CHILD_R, walk: true }, child,
+          return thing(2, index, t("通りを行く子ども、{holding}", { holding: HOLDING_JA[holding] }), { x: first.x, y: first.y, r: PARASOL_CHILD_R, walk: true }, child,
             <Child holding={holding} ring={ringOf(2, index)} />, {
               ref: (element) => { children.current[index] = element; },
               marks: { "data-tomato": index === PARASOL_TOMATO_CHILD || undefined },
@@ -929,8 +930,8 @@ export const parasolSkinFor = (tuning: ParasolTuning): SearchSkin<ParasolParams,
   game: parasolGameFor(tuning),
   rules: parasolRulesFor(tuning),
   hintJa: (view) => ROUND_WORDS[Math.min(view.round, ROUND_WORDS.length - 1)].hintJa,
-  buttons: [{ id: "ask", labelJa: "どこ？", hintJa: "いま探しているものがどこか、彼女に指さしてもらいます。", tone: "secondary" }],
-  autoJa: "おまかせで探しています",
+  buttons: [{ id: "ask", labelJa: t("どこ？"), hintJa: t("いま探しているものがどこか、彼女に指さしてもらいます。"), tone: "secondary" }],
+  autoJa: t("おまかせで探しています"),
   // The child found and ringed (or pointed out), before the outcome shows.
   endDelayMs: (_, still) => (still ? 700 : 1400),
   statusJa: (view) => status(view),

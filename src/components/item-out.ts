@@ -1,5 +1,6 @@
 import type { ItemOutTag } from "../content/tags";
 
+import { t } from "../i18n";
 // A line's `# item_out: <item ID>` / `# item_out: <item ID> <n>` (2026-11-15 user decision, 「品物を取り出す」): the item,
 // taken out of the bag, on a quiet card with what is written on it while the line is on screen (ItemOut.tsx). Pure
 // rules, apart from the component. Presentation only: the card never gives, uses or moves the item.
@@ -46,7 +47,7 @@ export function itemOutAnnouncement(name: string, text: ItemOutText, step: ItemO
   if (step === "move") return highlighted ? sentence(highlighted) : "";
   if (step !== "enter") return "";
   const body = highlighted ?? ("lines" in text ? text.lines.map(sentence).join("") : text.description);
-  return `${name}を取り出した。${sentence(body)}`;
+  return t("{name}を取り出した。{body}", { name, body: sentence(body) });
 }
 
 /** The space kept between the card and the dialogue window under it (CSS px). */

@@ -172,7 +172,7 @@ INCLUDE modules.ink
 # photo: gt_album_j137 # photo_caption: アーグラの分は、空いている
 アーグラの分は、空いている。
 # speaker: narrator
-アーグラでは、名物ガイドの伝説の代わりに、人前で本当の話をした。
+アーグラで{heroine_name}は、名物ガイドの伝説の代わりに、人前で本当の話をした。
 # speaker: heroine
 # voice: gt_jaipur_epilogue_007
 アーグラは、自分で書かなきゃね。……本当の話の方を、短く

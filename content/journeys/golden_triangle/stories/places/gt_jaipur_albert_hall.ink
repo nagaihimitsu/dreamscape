@@ -44,6 +44,8 @@ INCLUDE modules.ink
     { romance_result == "negative":
         # speaker: narrator
         一握り撒いた瞬間、灰色の波が、こちらではなく彼女の足もとに押し寄せた。
+        # speaker: narrator
+        そのうちの一羽が、彼女の肩へ飛び乗った。
         # speaker: heroine
         # emotion: surprised_big
         # voice: gt_jaipur_date_albert_hall_003

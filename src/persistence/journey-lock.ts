@@ -2,6 +2,7 @@ import type { Journey } from "../content/journeys";
 import { SAVE_KEY, type StorageLike } from "./keys";
 import { journeyPhysicalKey, storagePhysicalKey } from "./journey-storage";
 
+import { t } from "../i18n";
 /** The other-tab protection of a journey's save slot (AGENTS.md 「別タブ競合の保護」, docs/07 acceptance 10). */
 export type JourneyLockStatus = "loading" | "ready" | "busy" | "unsupported";
 
@@ -156,11 +157,11 @@ export function journeyLockNotice(status: JourneyLockStatus): JourneyLockNotice 
     case "ready":
       return null;
     case "loading":
-      return { role: "status", message: "読み込み中…", retry: false };
+      return { role: "status", message: t("読み込み中…"), retry: false };
     case "busy":
-      return { role: "alert", message: "この旅行編は別のタブで開いています。そちらを閉じてから「もう一度試す」を押してください。", retry: true };
+      return { role: "alert", message: t("この旅行編は別のタブで開いています。そちらを閉じてから「もう一度試す」を押してください。"), retry: true };
     case "unsupported":
       return { role: "alert", retry: false,
-        message: "このブラウザでは別タブとの保存競合を防げないため、この旅行編を開けません。対応ブラウザをご利用ください。" };
+        message: t("このブラウザでは別タブとの保存競合を防げないため、この旅行編を開けません。対応ブラウザをご利用ください。") };
   }
 }

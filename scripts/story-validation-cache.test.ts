@@ -164,7 +164,7 @@ describe("Ink validation cache", () => {
         if (specifier.startsWith("node:") || !/^(?:\.|@?[a-z0-9])/u.test(specifier)) continue;
         if (specifier.startsWith(".")) {
           const base = path.relative(repository, path.resolve(path.dirname(path.join(repository, file)), specifier)).split(path.sep).join("/");
-          expect(code.files.some((known) => [base, `${base}.ts`, `${base}.tsx`, `${base}.mts`].includes(known)),
+          expect(code.files.some((known) => [base, `${base}.ts`, `${base}.tsx`, `${base}.mts`, `${base}/index.ts`].includes(known)),
             `${file} imports ${specifier}`).toBe(true);
         } else {
           expect(code.packages, `${file} imports ${specifier}`).toContain(specifier.split("/").slice(0, specifier.startsWith("@") ? 2 : 1).join("/"));

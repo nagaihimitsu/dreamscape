@@ -1,17 +1,32 @@
 import data from "./generated/content/journeys/catalog.json";
 import type { JourneyCatalog } from "./journey-catalog";
+import { englishPreview, inEnglish } from "../i18n";
 
 /**
  * The journeys (each journey's manifest.json, in manifest order). content:build checks the catalog against
  * journeyCatalogSchema as it writes it (scripts/content-outputs.ts journeyCatalogOf), and the schema fills nothing in: the
  * game does not check it again (2026-11-29: the title's first file then does without the schemas' code before it shows).
  */
-export const journeys = (data as unknown as JourneyCatalog).journeys;
+const catalog = (data as unknown as JourneyCatalog).journeys;
+/**
+ * Whether a journey can be played in English (its manifest's `english`): "available" for everyone, "preparing" only on
+ * the development server and while Debug mode is on (2026-11-29 user decision; docs/02 「英語版」).
+ */
+export function englishOpen(journey: Pick<JourneyCatalog["journeys"][number], "english">): boolean {
+  return journey.english === "available" || (journey.english === "preparing" && englishPreview);
+}
+/** Whether any journey can be played in English (the title and the settings then offer the language). */
+export const englishOffered = catalog.some(englishOpen);
+/**
+ * The journeys in manifest order, as this play sees them: in English play, a journey that cannot be played in English
+ * reads as preparing (the title lists it, nothing starts it; its saves stay as they are, kept for Japanese play).
+ */
+export const journeys = inEnglish ? catalog.map((journey) => (englishOpen(journey) ? journey : { ...journey, status: "preparing" as const })) : catalog;
 /**
  * The journey the title screen opens on a device that remembers none: the first available journey in manifest
  * order (content:build requires one). The title lists the journeys in that order (2026-11-29: インド編 first).
  */
-export const firstJourneyId = journeys.find((journey) => journey.status === "available")!.id;
+export const firstJourneyId = (journeys.find((journey) => journey.status === "available") ?? catalog.find((journey) => journey.status === "available"))!.id;
 /**
  * The journey the code's defaults use when they name none: a new game without a journey (createGame), Debug's start and
  * its scenarios, and the tests. ミラノ編, which has every kind of scene (special battles B and C, the observation), when

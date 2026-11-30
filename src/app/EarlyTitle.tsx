@@ -8,6 +8,7 @@ import { useNameReading } from "../features/journey/useNameReading";
 import type { StorageLike } from "../persistence/keys";
 import { TitleScreen } from "./TitleScreen";
 
+import { t } from "../i18n";
 /** What the title shown before the game (EarlyTitle) hands to the game's own title: its fields and a press waiting. */
 export type TitleDraft = {
   player: string; heroine: string; difficulty: Difficulty;
@@ -27,7 +28,7 @@ function focusSelector(element: Element | null): string | undefined {
   if (name) return `[name="${name}"]`;
   const testId = element.getAttribute("data-testid");
   if (testId) return `[data-testid="${testId}"]`;
-  return ['select[aria-label="旅行編"]', "details.difficulty-fields > summary", "button.credits-entry"].find((selector) => element.matches(selector));
+  return [`select[aria-label="${t("旅行編")}"]`, "details.difficulty-fields > summary", "button.credits-entry"].find((selector) => element.matches(selector));
 }
 
 /**
@@ -92,9 +93,9 @@ export function EarlyTitle({ journeyId, storage, ready, selectorFocus, onSwitchJ
   return <div className={`app-shell${settings.value.reduceMotion ? " reduce-motion" : ""}`}>
     <header className="masthead">
       <a href="#main" className="brand">
-        Dreamscape<span>旅の余白</span>
+        Dreamscape<span>{t("旅の余白")}</span>
       </a>
-      <span className="edition" data-testid="journey-edition">{journey?.cities[0].nameJa}の旅</span>
+      <span className="edition" data-testid="journey-edition">{t("{city}の旅", { city: journey?.cities[0].nameJa ?? "" })}</span>
     </header>
     <main id="main" ref={main} tabIndex={-1} onCompositionStart={() => { composing.current = true; }}
       onCompositionEnd={() => { composing.current = false; waitOver(); }}
@@ -108,7 +109,7 @@ export function EarlyTitle({ journeyId, storage, ready, selectorFocus, onSwitchJ
         autoSave={settings.value.autoSave} onCredits={() => setRequest((pressed) => pressed ?? "credits")} />
     </main>
     <footer>
-      Dreamscape <span>·</span> 旅の余白に、ふたりの物語。
+      Dreamscape <span>·</span> {t("旅の余白に、ふたりの物語。")}
     </footer>
   </div>;
 }

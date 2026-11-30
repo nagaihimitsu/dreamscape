@@ -10,6 +10,7 @@ import { MOTION } from "./motion";
 import { focusQuietly } from "./scene-focus";
 import { served } from "./served";
 
+import { t } from "../i18n";
 /** `iconPath`: the item's own icon from its catalog entry; a generic icon otherwise. */
 /** `lines`: what is written on the item (a note's lines, the catalog's `linesJa`), shown in order under the description. */
 export type HeldItem = { id: string; name: string; description: string; lines?: string[]; iconPath?: string };
@@ -20,10 +21,10 @@ const SPENT_MS = MOTION.slow;
 const iconPath = (path: string | undefined) => served(path ?? DEFAULT_ITEM_ICON);
 const iconSource = (item: HeldItem) => iconPath(item.iconPath);
 const ItemLines = ({ item }: { item: HeldItem }) => item.lines
-  ? <ol className="held-item-lines" aria-label={`${item.name}に書かれていること`}>{item.lines.map((line, index) => <li key={index}>{line}</li>)}</ol>
+  ? <ol className="held-item-lines" aria-label={t("{name}に書かれていること", { name: item.name })}>{item.lines.map((line, index) => <li key={index}>{line}</li>)}</ol>
   : null;
 /** 「NEW」 beside an item the player had not looked at when the detail opened (read as 「新しい品物」). */
-const NewTag = () => <span className="held-item-new"><span aria-hidden="true">NEW</span><span className="sr-only">新しい品物</span></span>;
+const NewTag = () => <span className="held-item-new"><span aria-hidden="true">NEW</span><span className="sr-only">{t("新しい品物")}</span></span>;
 
 /**
  * The items held in this city, in the header (UI redesign U20): one item is its
@@ -79,7 +80,7 @@ export function HeldItems({ items, gained, spent, newIds = [], onSeen }: {
       className="held-items"
       ref={groupRef}
       role="group"
-      aria-label="所持品"
+      aria-label={t("所持品")}
       onBlur={(event) => {
         const next = event.relatedTarget;
         if (shown && next instanceof Node && !groupRef.current?.contains(next)) setOpen(false);
@@ -89,7 +90,7 @@ export function HeldItems({ items, gained, spent, newIds = [], onSeen }: {
         ref={buttonRef}
         type="button"
         className={`held-item-button fx-host${single ? "" : " held-items-bag"}`}
-        aria-label={`${single ? `${single.name}の詳細` : `所持品（${items.length}個）`}${fresh ? "、新しい品物あり" : ""}`}
+        aria-label={`${single ? t("{name}の詳細", { name: single.name }) : t("所持品（{count}個）", { count: items.length })}${fresh ? t("、新しい品物あり") : ""}`}
         aria-expanded={shown}
         aria-controls={shown ? `${id}-detail` : undefined}
         onClick={() => {
@@ -105,7 +106,7 @@ export function HeldItems({ items, gained, spent, newIds = [], onSeen }: {
           data-gained={gainedPlaying ? "" : undefined} data-spent={spentPlaying && !gainedPlaying ? "" : undefined}>
           {single
             ? <img src={iconSource(single)} alt="" />
-            : <><span className="held-items-bag-icon"><Icon name="bag" /><span className="held-items-count">{items.length}</span></span><span className="held-items-word">所持品</span></>}
+            : <><span className="held-items-bag-icon"><Icon name="bag" /><span className="held-items-count">{items.length}</span></span><span className="held-items-word">{t("所持品")}</span></>}
         </span>
         <Sparkle playing={gainedPlaying} cue={gained} />
         {ghost}
@@ -115,9 +116,9 @@ export function HeldItems({ items, gained, spent, newIds = [], onSeen }: {
         <DismissLayer owner={groupRef.current} onClose={close} />
         <div ref={detailRef} id={`${id}-detail`} className="held-item-detail" role="dialog" aria-labelledby={`${id}-name`}>
           <div className="held-item-detail-heading">
-            <strong id={`${id}-name`}>{single ? single.name : `所持品（${items.length}個）`}</strong>
+            <strong id={`${id}-name`}>{single ? single.name : t("所持品（{count}個）", { count: items.length })}</strong>
             {single && isNew(single) && <NewTag />}
-            <CloseButton className="held-item-close" label={single ? "品物の詳細を閉じる" : "所持品を閉じる"} onClose={() => {
+            <CloseButton className="held-item-close" label={single ? t("品物の詳細を閉じる") : t("所持品を閉じる")} onClose={() => {
               setOpen(false);
               buttonRef.current && focusQuietly(buttonRef.current);
             }} />

@@ -31,7 +31,7 @@ INCLUDE modules.ink
 # voice: gt_agra_date_mariam_tomb_agra_mariam_father_002
 映画の方が正しいんだ
 # speaker: narrator
-母親は笑って、揚げ菓子を配っている。
+母親は笑って、揚げ菓子を配っている。祖母は黙って、それを受け取った。
 # speaker: heroine
 # emotion: surprised
 # voice: gt_agra_date_mariam_tomb_001

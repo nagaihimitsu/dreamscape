@@ -36,6 +36,7 @@ import { usePreloadDestination } from "../../media/preload-ahead";
 import "./free-time-hub.css";
 import "./photo-free-time.css";
 import { MOTION } from "../../components/motion";
+import { t } from "../../i18n";
 
 /**
  * Free time as B案「写真札で旅先を選ぶ」 (docs/02 「街歩きの画面」): the epilogue's button, one row of photo cards (「待機」,
@@ -183,7 +184,7 @@ export function PhotoCardFreeTime({
     }
   }
 
-  if (!current) return <p role="alert">現在地を確認できません。保存状態を確認してください。</p>;
+  if (!current) return <p role="alert">{t("現在地を確認できません。保存状態を確認してください。")}</p>;
   /**
    * The card under the row. Its name is visible only in the expanded map: on the page the chosen photo card right above
    * (row or list) already names it (2026-11-20 user decision), so there it is for readers only.
@@ -235,8 +236,8 @@ export function PhotoCardFreeTime({
   // The expanded map's 「選んだ行き先」: the selected card's card, or a line for the current place or for no selection.
   const selectedCard = cardOfTarget(cards, target);
   const slot = selectedCard ? cardOf(selectedCard, "dialog")
-    : target?.kind === "place" ? <p>{current.nameJa}（現在地）には、ここで始められる予定はありません。</p>
-    : <p>地図の印か「地点を名前で探す」で選ぶと、ここに行き先が出ます。</p>;
+    : target?.kind === "place" ? <p>{t("{place}（現在地）には、ここで始められる予定はありません。", { place: current.nameJa })}</p>
+    : <p>{t("地図の印か「地点を名前で探す」で選ぶと、ここに行き先が出ます。")}</p>;
   // Its bar at the dialog's foot: the selected place's or 「ホテル」's way and 「行く」 or 「休む」 (none otherwise).
   const mapBar = selectedCard?.kind === "place" ? <PlaceGoBar game={game} entry={selectedCard.entry} api={api} plan={planOf(selectedCard.id)} />
     : selectedCard?.kind === "stay" ? <StayGoBar game={game} api={api} picked={sleepPick} /> : null;
@@ -246,20 +247,20 @@ export function PhotoCardFreeTime({
     {/* The colour of the time of day over it (time-of-day.ts; it eases over when the clock moves while the screen shows). */}
     <div className="free-time-tint" aria-hidden="true" style={{ backgroundColor: timeOfDayTint(game.travel.minute) }} />
     {/* The screen's name for readers and for the focus after a screen change (the row shows the rest). */}
-    <h1 className="sr-only" tabIndex={-1}>{city.nameJa}の行き先</h1>
+    <h1 className="sr-only" tabIndex={-1}>{t("{city}の行き先", { city: city.nameJa })}</h1>
     <HudScreenTool>
-      <button type="button" className="hud-tool" data-testid="map-expand" aria-label="地図を大きく見る" onClick={() => setMapOpen(true)}>
-        <Icon name="map" /><span className="hud-tool-word">地図</span>
+      <button type="button" className="hud-tool" data-testid="map-expand" aria-label={t("地図を大きく見る")} onClick={() => setMapOpen(true)}>
+        <Icon name="map" /><span className="hud-tool-word">{t("地図")}</span>
       </button>
     </HudScreenTool>
     <CityProgress game={game} onEpilogue={onEpilogue} />
 
-    <section className="photo-menu" aria-label={`${city.nameJa}の行き先`} data-testid="travel-menu">
+    <section className="photo-menu" aria-label={t("{city}の行き先", { city: city.nameJa })} data-testid="travel-menu">
       {/* 「待機」 is named only while one of its waits can be made (late in the evening none can). Out of money for good in this
           city, the line says so and points to ロード instead (B1, 2026-11-13: running short is part of play, and nothing ends the trip). */}
       {noPlace && <p className="photo-menu-note">{outOfMoney
-        ? "旅行予算が足りず、この街で今できることがありません。メニューの「セーブ・ロード」で前のセーブに戻れます。"
-        : wait ? "今すぐ行ける場所はありません。「ホテル」で休むか、「待機」で時間を待てます。" : "今すぐ行ける場所はありません。「ホテル」で休めます。"}</p>}
+        ? t("旅行予算が足りず、この街で今できることがありません。メニューの「セーブ・ロード」で前のセーブに戻れます。")
+        : wait ? t("今すぐ行ける場所はありません。「ホテル」で休むか、「待機」で時間を待てます。") : t("今すぐ行ける場所はありません。「ホテル」で休めます。")}</p>}
       <div className="photo-stage">
         <CardProbe />
         {/* The chosen card's sheets and confirmations are held here: the row and the list draw the card in different

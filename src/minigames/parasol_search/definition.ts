@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { defineMiniGame } from "../contract";
+import { t } from "../../i18n";
 
 /**
  * `parasol_search` (a skin of `search`): Hawa Mahal's upper floor, a lattice window over the old city's street. Looking
@@ -33,18 +34,18 @@ import { defineMiniGame } from "../contract";
 export const parasolSearch = defineMiniGame({
   id: "parasol_search",
   engine: "search",
-  titleJa: "日傘を探す",
+  titleJa: t("日傘を探す"),
   howToJa: "格子の窓から見下ろした通りで、古い日傘（似た傘がある）・値段で揉める客（言い争いは時々。₹ の印が目じるしで、腕を上げて叫ぶだけの人もいる）・トマトをもらった子ども（走って通りを出ていく）を順に押して見つける。「どこ？」で彼女に教えてもらう（約10秒）",
   // The finish word for the player's own find; her face (and a word that does not get ahead of the story's next lines: the
   // narration of what the seller did, then her thought about the window) on the result card.
   outcomes: [
-    { id: "found", labelJa: "すぐに見つけた", noteJa: "3つとも自分で見つけ、違うものを見たのは合わせて1つまで", finishJa: "見つけた！",
-      reaction: { kind: "cheer", linesJa: ["ちゃんと、見えたね"] } },
+    { id: "found", labelJa: t("すぐに見つけた"), noteJa: "3つとも自分で見つけ、違うものを見たのは合わせて1つまで", finishJa: t("見つけた！"),
+      reaction: { kind: "cheer", linesJa: [t("ちゃんと、見えたね")] } },
     // Found all the same (★1 for the wrong looks): 「見つけた！」 finishes as a good end, not the whistle (docs/13 2.6).
-    { id: "found_slow", labelJa: "何度か見間違えて見つけた", noteJa: "3つとも自分で見つけ、違うものを2つ以上見た", finishJa: "見つけた！",
-      finishTone: "good", reaction: { kind: "cheer", linesJa: ["ふう……目がまわりそう"] } },
+    { id: "found_slow", labelJa: t("何度か見間違えて見つけた"), noteJa: "3つとも自分で見つけ、違うものを2つ以上見た", finishJa: t("見つけた！"),
+      finishTone: "good", reaction: { kind: "cheer", linesJa: [t("ふう……目がまわりそう")] } },
     // Her name in the label: two women are on the scene (the heroine and the seller).
-    { id: "pointed", labelJa: "{heroine_name}と一緒に見つけた", noteJa: "どれかで「どこ？」を押したか、8秒何もしなかったか、トマトの子が横道の入口まで行った（4.3秒。彼女が「あ、行っちゃう！」と指さす）。彼女が指さすと次へ進む（任せた次からは4秒）",
+    { id: "pointed", labelJa: t("{heroine_name}と一緒に見つけた"), noteJa: "どれかで「どこ？」を押したか、8秒何もしなかったか、トマトの子が横道の入口まで行った（4.3秒。彼女が「あ、行っちゃう！」と指さす）。彼女が指さすと次へ進む（任せた次からは4秒）",
       finishJa: null, reaction: { kind: "tease" } },
   ],
   defaultAuto: "found",
@@ -57,9 +58,9 @@ export const parasolSearch = defineMiniGame({
       .describe("練習用の短く簡単な遊び（yes。向かいの歩道の4つの傘から青い傘を1つ押すだけ。練習が自動で使う。物語の札には書かない）"),
   }).strict(),
   examples: [{}, { at: "left" }, { at: "right" }, { at: "left", rounds: "1" }],
-  startJa: "見下ろす",
-  hintJa: "格子の窓から、古い日傘から順に3つ見つけて押す",
-  goalJa: "古い日傘、値段で揉める客、トマトをもらった子どもを、順に押して見つける",
+  startJa: t("見下ろす"),
+  hintJa: t("格子の窓から、古い日傘から順に3つ見つけて押す"),
+  goalJa: t("古い日傘、値段で揉める客、トマトをもらった子どもを、順に押して見つける"),
   controls: "tap-target",
   durationSec: 10,
   // The practice: a short, simple look of its own (one round, the blue umbrella among four plain ones on the far
@@ -71,7 +72,7 @@ export const parasolSearch = defineMiniGame({
   // The result card high, over the far pavement: the find (her stall, the customer, the child, near the window) stays in view.
   resultAnchor: "top",
   timed: true,
-  keysJa: "Tab で選び、Enter・Space で見る",
+  keysJa: t("Tab で選び、Enter・Space で見る"),
   sounds: ["clue_new", "ui_tap"],
   quietScene: false,
   art: [],

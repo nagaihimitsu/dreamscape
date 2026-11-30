@@ -9,11 +9,12 @@ import "./hud-outfits.css";
 import { focusQuietly } from "./scene-focus";
 import { served } from "./served";
 
+import { t } from "../i18n";
 /** One choice of 「服」: 普段の服 (`id` null) or an outfit bought, with the heroine's small standing picture in it. */
 export type OutfitOption = { id: string | null; name: string; picture: string | null };
 
 /** The words under the choices while she cannot change (a scene is open). */
-export const OUTFIT_LOCKED_JA = "着替えは、街歩きの間にできます。";
+export const OUTFIT_LOCKED_JA = t("着替えは、街歩きの間にできます。");
 
 /**
  * The header's 「服」 (2026-11-20 user decision), left of the held items: shown once the party has bought an outfit (a
@@ -50,7 +51,7 @@ export function HudOutfits({ options, worn, canChange, onWear, gained, fresh = f
       className="hud-outfits"
       ref={groupRef}
       role="group"
-      aria-label="ヒロインの服"
+      aria-label={t("ヒロインの服")}
       onBlur={(event) => {
         const next = event.relatedTarget;
         if (shown && next instanceof Node && !groupRef.current?.contains(next)) setOpen(false);
@@ -61,7 +62,7 @@ export function HudOutfits({ options, worn, canChange, onWear, gained, fresh = f
         type="button"
         className="hud-outfits-button fx-host"
         data-testid="hud-outfits"
-        aria-label={`服（今は${wornName}）${fresh ? "、新しい服あり" : ""}`}
+        aria-label={`${t("服（今は{name}）", { name: wornName })}${fresh ? t("、新しい服あり") : ""}`}
         aria-expanded={shown}
         aria-controls={shown ? `${id}-detail` : undefined}
         onClick={() => {
@@ -73,7 +74,7 @@ export function HudOutfits({ options, worn, canChange, onWear, gained, fresh = f
       >
         <span className="held-item-picture">
           <span className="held-items-bag-icon"><Icon name="hanger" /></span>
-          <span className="held-items-word">服</span>
+          <span className="held-items-word">{t("服")}</span>
         </span>
         <Sparkle playing={gainedPlaying} cue={gained} />
         {fresh && <NewDot />}
@@ -86,8 +87,8 @@ export function HudOutfits({ options, worn, canChange, onWear, gained, fresh = f
         <div ref={detailRef} id={`${id}-detail`} className="held-item-detail hud-outfits-detail" role="dialog" aria-labelledby={`${id}-name`}
           data-testid="hud-outfits-panel">
           <div className="held-item-detail-heading">
-            <strong id={`${id}-name`}>服を選ぶ</strong>
-            <CloseButton className="held-item-close" label="服を閉じる" onClose={() => {
+            <strong id={`${id}-name`}>{t("服を選ぶ")}</strong>
+            <CloseButton className="held-item-close" label={t("服を閉じる")} onClose={() => {
               setOpen(false);
               buttonRef.current && focusQuietly(buttonRef.current);
             }} />
@@ -103,7 +104,7 @@ export function HudOutfits({ options, worn, canChange, onWear, gained, fresh = f
                     {option.picture && <img src={served(option.picture)} alt="" loading="lazy" decoding="async" />}
                   </span>
                   <span className="hud-outfit-name">{option.name}</span>
-                  {isWorn && <span className="hud-outfit-worn">着ています</span>}
+                  {isWorn && <span className="hud-outfit-worn">{t("着ています")}</span>}
                 </button>
               </li>;
             })}

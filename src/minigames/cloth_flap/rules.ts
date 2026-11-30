@@ -2,6 +2,7 @@ import type { MiniGameRules } from "../contract";
 import {
   cueTapRules, cueTapScriptFairness, cueTapTuningFor, type CueTapRecord, type CueTapScript, type CueTapTuning, type CueTapWindows,
 } from "../engines/cue_tap/engine";
+import { t } from "../../i18n";
 
 // The cloth flap (docs/13 2.4): a cue_tap skin with a script. Hidden in a niche of the stepwell, the player spreads the
 // cloth once as Jasmeet, coming down the stairs, stands on the gold step in front of it. She knows a pigeon is waiting
@@ -221,10 +222,10 @@ export function clothTrapJa(plan: ClothPlan, tapMs: number): string | null {
   const backOnThird = plan.moves.find((move) => move.kind === "back")?.land ?? Number.POSITIVE_INFINITY;
   const leap = plan.moves.find((move) => move.kind === "leap")?.lift ?? Number.NEGATIVE_INFINITY;
   if (tapMs < wary || tapMs >= leap) return null;
-  if (tapMs >= backOnThird) return "はずみの途中で広げた";
-  if (plan.feint && tapMs >= plan.feint.lift) return "踏み出しかけで広げた";
-  if (tapMs >= (plan.boy[0]?.lift ?? Number.POSITIVE_INFINITY) && tapMs < onFourth) return "男の子で広げた";
-  return "立ち止まりで広げた";
+  if (tapMs >= backOnThird) return t("はずみの途中で広げた");
+  if (plan.feint && tapMs >= plan.feint.lift) return t("踏み出しかけで広げた");
+  if (tapMs >= (plan.boy[0]?.lift ?? Number.POSITIVE_INFINITY) && tapMs < onFourth) return t("男の子で広げた");
+  return t("立ち止まりで広げた");
 }
 
 /** The flap's rules with a tuning (the story's, or Debug's room's edited one). Clean: right in front of her. Any tap

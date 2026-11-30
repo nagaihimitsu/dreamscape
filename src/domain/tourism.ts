@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { z } from "zod";
 import { sceneConditionReader } from "./scene-conditions";
 import { isEpisodeBlockedByStoryBattle, recordGuideRead, isEpisodeUnlocked } from "./chapter";
@@ -79,25 +80,25 @@ export function getTourismAvailability(
   mapChecked = false,
 ): Availability {
   if (!landmarks.some((item) => item.id === landmarkId && item.cityId === state.currentCityId))
-    return { available: false, reason: "観光地が見つかりません。" };
+    return { available: false, reason: t("観光地が見つかりません。") };
   if (state.activeEncounter)
-    return { available: false, reason: "途中の交流を終えてから訪ねられます。" };
+    return { available: false, reason: t("途中の交流を終えてから訪ねられます。") };
   if (state.activeDate || state.activeEpilogue)
     return {
       available: false,
-      reason: "途中の恋愛会話を終えてから訪ねられます。",
+      reason: t("途中の恋愛会話を終えてから訪ねられます。"),
     };
   if (state.activeTourism && state.activeTourism.landmarkId !== landmarkId)
     return {
       available: false,
-      reason: "今の観光画面を閉じてから訪ねられます。",
+      reason: t("今の観光画面を閉じてから訪ねられます。"),
     };
   if (
     state.activeBattle &&
     battles.find((item) => item.id === state.activeBattle!.battleId)
       ?.landmarkId !== landmarkId
   )
-    return { available: false, reason: "今のクイズと同じ観光地へ戻れます。" };
+    return { available: false, reason: t("今のクイズと同じ観光地へ戻れます。") };
   const episode = mapChecked ? undefined : episodes.find((item) => item.landmarkId === landmarkId);
   if (
     episode &&
@@ -107,12 +108,12 @@ export function getTourismAvailability(
   )
     return {
       available: false,
-      reason: "先の観光エピソードを終えると訪ねられます。",
+      reason: t("先の観光エピソードを終えると訪ねられます。"),
     };
   if (
     episode && !state.activeTourism && !state.activeBattle &&
     isEpisodeBlockedByStoryBattle(state, episode)
-  ) return { available: false, reason: "先に、旅の途中のクイズへ進みましょう。" };
+  ) return { available: false, reason: t("先に、旅の途中のクイズへ進みましょう。") };
   return { available: true, reason: "" };
 }
 
@@ -130,7 +131,7 @@ const guideScene = (landmarkId: string) => sceneOfAddress(landmarks.find((item) 
 export function guideChoiceDisplay(state: GameState, index: number): ChoiceDisplay {
   const active = state.activeTourism;
   const choice = active?.phase === "guide" ? active.frame?.choices.find((item) => item.index === index) : undefined;
-  if (!active || !choice) return { show: "grey", reason: "この選択肢は使えません。" };
+  if (!active || !choice) return { show: "grey", reason: t("この選択肢は使えません。") };
   const scene = guideScene(active.landmarkId);
   const option = sceneOption(scene, choice.optionId);
   if (scene && choice.optionId !== undefined && !option) return { show: "hidden" };

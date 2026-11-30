@@ -11,6 +11,7 @@ import {
   type RajuLook, type RajuTuning,
 } from "./rules";
 import "./skin.css";
+import { t } from "../../i18n";
 
 // Raju's haggle (a step_pick skin with moods, round 3): at the fort's gate, Raju with his paper map on the left, his speech
 // bubble over him (his face and his words), and the paper of his prices on the right: the price on show, the passed ones
@@ -33,8 +34,8 @@ export const RAJU_SAY_MS = 1300;
 /** A field this short hides his picture (skin.css's container query): no place for her word that covers nothing. */
 const SHORT_FIELD_PX = 300;
 /** Her word when his pride is down to its last bit, and when she sees him peek back on his fake walk-away. */
-const PITY_JA = "ちょっと、かわいそうかも……";
-const PEEK_JA = "ふふっ、ちらちら見てる";
+const PITY_JA = t("ちょっと、かわいそうかも……");
+const PEEK_JA = t("ふふっ、ちらちら見てる");
 /** His pride left: all of it at the start, none once he gives up. */
 const prideOf = (tuning: StepPickTuning, view: Pick<StepPickView<RajuHaggleOutcome>, "bounces">) => Math.max(0, (tuning.moods?.patience ?? 0) - view.bounces);
 
@@ -44,14 +45,14 @@ const takenAt = (step: number, available: readonly string[]): RajuHaggleOutcome 
 const price = (outcome: RajuHaggleOutcome) => RAJU_PRICES[outcome];
 
 /** His boasts (by the seed and the stretch, looks only), and the ones once his pride is hurt. */
-const BOASTS = ["全部、手描きだよ！", "この地図、三日かかったんだよ", "本物の宝の地図なんだから", "ここの印、ぼくしか知らないよ"] as const;
-const HUFFS = ["じろじろ見ないでよ！", "……ふん！"] as const;
+const BOASTS = [t("全部、手描きだよ！"), t("この地図、三日かかったんだよ"), t("本物の宝の地図なんだから"), t("ここの印、ぼくしか知らないよ")] as const;
+const HUFFS = [t("じろじろ見ないでよ！"), t("……ふん！")] as const;
 /** His tells while his eyes wander (which one: the seed and the stretch, looks only; each means the same: a stare lands now). */
 export const RAJU_TELLS = [
-  { id: "sigh", lineJa: "……はあ" },
-  { id: "map", lineJa: "（地図を、ちらっ）" },
-  { id: "fidget", lineJa: "（地図の端を、くるくる）" },
-  { id: "nana", lineJa: "（ナーナーの店の方を、ちらっ）" },
+  { id: "sigh", lineJa: t("……はあ") },
+  { id: "map", lineJa: t("（地図を、ちらっ）") },
+  { id: "fidget", lineJa: t("（地図の端を、くるくる）") },
+  { id: "nana", lineJa: t("（ナーナーの店の方を、ちらっ）") },
 ] as const;
 export const rajuTell = (seed: number, index: number) => RAJU_TELLS[Math.floor(seededRandom(seed + index * 7919)() * RAJU_TELLS.length)];
 const pick = <T,>(list: readonly T[], seed: number, index: number): T => list[Math.floor(seededRandom(seed * 31 + index)() * list.length)];
@@ -66,34 +67,34 @@ const lookOf = (view: StepPickView<RajuHaggleOutcome>): RajuLook | null => (view
  */
 export function rajuCallJa(view: StepPickView<RajuHaggleOutcome>, available: readonly string[], waiting: boolean, seed: number, pride: number, full: number,
   holding = false): string {
-  if (view.ending?.kind === "out") return "もういい！　地図は売らない！";
-  if (view.ending?.kind === "none") return "……買わないの？";
-  if (waiting) return "……買うの？　買わないの？";
+  if (view.ending?.kind === "out") return t("もういい！　地図は売らない！");
+  if (view.ending?.kind === "none") return t("……買わないの？");
+  if (waiting) return t("……買うの？　買わないの？");
   const step = view.step;
   const own = RAJU_MAP.steps[step];
   const taken = takenAt(step, available);
-  if (price(taken) === null) return "……買えないなら、見るだけね";
+  if (price(taken) === null) return t("……買えないなら、見るだけね");
   const look = lookOf(view);
   const index = view.mood?.index ?? 0;
   // What the last stare did, while its moment lasts (a stare that moved the price on starts his routine afresh).
   const fresh = view.pushedAt !== null && view.mood !== null && (view.pushedAt >= view.mood.from || holding);
-  if (fresh && view.lastPush === "bounced") return step >= RAJU_MAP.steps.length - 1 ? "もう無理だってば！" : pick(HUFFS, seed, view.pushes);
-  if (fresh && view.lastPush === "called") return taken === "haggle_map" ? "わ、わかったよ！　三十！" : "わ、わかったよ！";
+  if (fresh && view.lastPush === "bounced") return step >= RAJU_MAP.steps.length - 1 ? t("もう無理だってば！") : pick(HUFFS, seed, view.pushes);
+  if (fresh && view.lastPush === "called") return taken === "haggle_map" ? t("わ、わかったよ！　三十！") : t("わ、わかったよ！");
   if (fresh && view.lastPush === "landed" && view.landed === 0 && step > 0) {
-    if (taken === "fair_map") return own === taken ? "……四十なら、いいよ" : "五十は……無理そう？　じゃあ、四十";
-    return own === taken ? "さ、三十！　もう、これ以上は無理！" : "……三十でいいよ。特別だからね";
+    if (taken === "fair_map") return own === taken ? t("……四十なら、いいよ") : t("五十は……無理そう？　じゃあ、四十");
+    return own === taken ? t("さ、三十！　もう、これ以上は無理！") : t("……三十でいいよ。特別だからね");
   }
   switch (look) {
-    case "recover": return "う……そんなに見ないでよ";
+    case "recover": return t("う……そんなに見ないでよ");
     case "wobble": return rajuTell(seed, index + view.pushes * 3).lineJa;
-    case "turn": return "……じゃあ、いいよ。ほかのお客さん、探すから";
-    case "peek": return "（ちらっ）";
-    case "back": return "……べつに、行かないけど";
-    case "floor": return "さ、三十！　もう、これ以上は無理！";
+    case "turn": return t("……じゃあ、いいよ。ほかのお客さん、探すから");
+    case "peek": return t("（ちらっ）");
+    case "back": return t("……べつに、行かないけど");
+    case "floor": return t("さ、三十！　もう、これ以上は無理！");
     default:
       if (pride < full) return pick(HUFFS, seed, index);
-      if (step === 0 && index === 0 && taken === "buy_map") return "五十ルピー！　全部、手描きだよ";
-      if (step === 0 && index === 0 && taken !== own) return taken === "fair_map" ? "五十は……無理そう？　じゃあ、四十" : "……三十でいいよ。特別だからね";
+      if (step === 0 && index === 0 && taken === "buy_map") return t("五十ルピー！　全部、手描きだよ");
+      if (step === 0 && index === 0 && taken !== own) return taken === "fair_map" ? t("五十は……無理そう？　じゃあ、四十") : t("……三十でいいよ。特別だからね");
       return pick(BOASTS, seed, index);
   }
 }
@@ -255,7 +256,7 @@ function RajuHaggleField({ available, still, seed, cast, art, sound, vibrate, vi
           his pose and his words carry it: 2026-11-14 playtest). */}
       <p className="sr-only" aria-live="polite" data-testid="raju-look">{lookJa(view, tuning)}</p>
       <div className="mg-raju-haggle-paper mg-play-object" ref={paper} data-none={nothingPayable || undefined}>
-        <p className="mg-raju-haggle-paper-title">地図の値段</p>
+        <p className="mg-raju-haggle-paper-title">{t("地図の値段")}</p>
         <ol>
           {RAJU_MAP.steps.map((own, step) => {
             const taken = takenAt(step, available);
@@ -266,15 +267,15 @@ function RajuHaggleField({ available, still, seed, cast, art, sound, vibrate, vi
               <li key={own} data-state={state} data-deal={deal || undefined}>
                 <span className="mg-raju-haggle-mark" aria-hidden="true">{state === "now" && !decided ? "▶" : ""}</span>
                 {taken !== own && <s className="mg-raju-haggle-was">₹{price(own)}</s>}
-                <span className="mg-raju-haggle-price">{amount === null ? "買えない" : `₹${amount}`}</span>
+                <span className="mg-raju-haggle-price">{amount === null ? t("買えない") : `₹${amount}`}</span>
                 {/* The deal: stamped at the end of its price's row, the price still readable. */}
-                {deal && <span className="mg-raju-haggle-stamp" data-on="row">決まり</span>}
+                {deal && <span className="mg-raju-haggle-stamp" data-on="row">{t("決まり")}</span>}
               </li>
             );
           })}
         </ol>
         {/* No deal: stamped across the paper's middle. */}
-        {decided && price(decided) === null && <span className="mg-raju-haggle-stamp">買わない</span>}
+        {decided && price(decided) === null && <span className="mg-raju-haggle-stamp">{t("買わない")}</span>}
       </div>
     </div>
   );
@@ -282,13 +283,13 @@ function RajuHaggleField({ available, still, seed, cast, art, sound, vibrate, vi
 
 /** His look in words (a screen reader's, never on show): how a stare would land now, said as what he is doing. */
 const LOOK_JA: Record<RajuLook, string> = {
-  boast: "胸を張っている", wobble: "目が泳いでいる", recover: "たじろいでいる", turn: "背を向けた", peek: "ちらっとこっちを見た", back: "戻ってきた",
-  floor: "もう下げられないと言っている",
+  boast: t("胸を張っている"), wobble: t("目が泳いでいる"), recover: t("たじろいでいる"), turn: t("背を向けた"), peek: t("ちらっとこっちを見た"), back: t("戻ってきた"),
+  floor: t("もう下げられないと言っている"),
 };
 export function lookJa(view: StepPickView<RajuHaggleOutcome>, tuning: StepPickTuning): string {
   const look = lookOf(view);
   if (!look) return "";
-  return `ラージュー：${look === "boast" && prideOf(tuning, view) <= 1 ? "むくれている" : LOOK_JA[look]}`;
+  return t("ラージュー：{look}", { look: look === "boast" && prideOf(tuning, view) <= 1 ? t("むくれている") : LOOK_JA[look] });
 }
 
 /**
@@ -299,11 +300,11 @@ export function lookJa(view: StepPickView<RajuHaggleOutcome>, tuning: StepPickTu
 function status(view: StepPickView<RajuHaggleOutcome>, available: readonly RajuHaggleOutcome[], tuning: StepPickTuning): string {
   const step = Math.min(view.step, RAJU_MAP.steps.length - 1);
   const amount = price(takenAt(step, available));
-  if (amount === null) return "買える値段がない";
+  if (amount === null) return t("買える値段がない");
   if (view.ending) return `₹${amount}`;
   const needed = tuning.pushesPerStep[step];
   const left = needed === undefined ? null : Math.max(1, needed - view.landed);
-  return `₹${amount}　${left === null ? "もう下がらない" : `あと${left}回で値下げ`}`;
+  return left === null ? t("₹{amount}　もう下がらない", { amount }) : t("₹{amount}　あと{left}回で値下げ", { amount, left });
 }
 
 /** The haggle as a step_pick skin for a tuning (Debug's room retunes it): its steps, rules, words and field. */
@@ -312,20 +313,20 @@ export function rajuHaggleSkinFor(numbers: RajuTuning): StepPickSkin<RajuHaggleP
   return {
     tuning,
     rules: rajuHaggleRulesFor(tuning),
-    hintJa: "目が泳いだ時に「じっと見る」と値段が下がる。胸を張っている時に見ると、むくれる",
-    pushJa: "じっと見る",
-    pushHintJa: "ラージューをじっと見ます。目が泳いでいる時なら2回で値段が一つ下がり、胸を張っている時だと、むくれます。むくれすぎると地図は買えません。",
-    takeJa: "この値段で",
-    takeHintJa: "いま出ている値段で地図を買います。",
+    hintJa: t("目が泳いだ時に「じっと見る」と値段が下がる。胸を張っている時に見ると、むくれる"),
+    pushJa: t("じっと見る"),
+    pushHintJa: t("ラージューをじっと見ます。目が泳いでいる時なら2回で値段が一つ下がり、胸を張っている時だと、むくれます。むくれすぎると地図は買えません。"),
+    takeJa: t("この値段で"),
+    takeHintJa: t("いま出ている値段で地図を買います。"),
     takeDetailJa: (step, available) => {
       const amount = price(takenAt(step, available));
       return amount === null ? "" : `₹${amount}`;
     },
-    leaveJa: "やめておく",
-    leaveHintJa: "地図を買わずに進みます。",
-    autoJa: "おまかせで値段を決めています",
+    leaveJa: t("やめておく"),
+    leaveHintJa: t("地図を買わずに進みます。"),
+    autoJa: t("おまかせで値段を決めています"),
     takeOpen: (step, available) => price(takenAt(step, available)) !== null,
-    takeClosedJa: "今は手持ちで買える値段がない。「やめておく」で進む",
+    takeClosedJa: t("今は手持ちで買える値段がない。「やめておく」で進む"),
     statusJa: (view, available) => status(view, available, tuning),
     // The deal's stamp, or his stomping off, before the outcome shows.
     endDelayMs: (ending, still) => (still ? 600 : ending.kind === "out" ? 1300 : 1000),
@@ -334,7 +335,7 @@ export function rajuHaggleSkinFor(numbers: RajuTuning): StepPickSkin<RajuHaggleP
       const taken = (availableOutcome(rajuHaggle, outcome, available) ?? outcome) as RajuHaggleOutcome;
       const paid = price(taken);
       const asked = price(RAJU_MAP.steps[0]);
-      return paid !== null && asked !== null && paid < asked ? `₹${asked - paid} 値切った` : undefined;
+      return paid !== null && asked !== null && paid < asked ? t("₹{saved} 値切った", { saved: asked - paid }) : undefined;
     },
     Field: RajuHaggleField,
   };

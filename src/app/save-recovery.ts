@@ -1,5 +1,5 @@
 import type { GameState } from "../domain/game";
-import { backupAndCreate, saveGame, type LoadResult, type SaveResult, type StorageLike } from "../persistence";
+import { backupAndCreate, isKeptForOther, saveGame, type LoadResult, type SaveResult, type StorageLike } from "../persistence";
 
 /** What a tab knows about its journey's slot besides the game it shows. */
 export type SaveBaseline = {
@@ -24,7 +24,7 @@ export type TitleAction = "shown" | "disabled" | "hidden";
  */
 export function titleSaveActions(loaded: LoadResult): { start: TitleAction; deletion: TitleAction } {
   if (loaded.status !== "invalid") return { start: "shown", deletion: "shown" };
-  if (loaded.kind === "journey") return { start: "hidden", deletion: "hidden" };
+  if (isKeptForOther(loaded)) return { start: "hidden", deletion: "hidden" };
   if (loaded.raw === null) return { start: "disabled", deletion: "disabled" };
   return { start: "shown", deletion: "shown" };
 }

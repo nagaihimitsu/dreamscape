@@ -8,16 +8,17 @@ import { slotSummaries, type SlotSummary } from "../../app/save-slots";
 import type { SaveSlots } from "../../app/app-storage";
 import { economyLevelLabel, englishLevelLabel } from "../../domain/difficulty";
 import "./save-slots.css";
+import { t } from "../../i18n";
 
 /** What a slot's row says of it (relationship values are never shown): with a save, its difficulty too (2026-11-19). */
 function slotLine(summary: SlotSummary): { title: string; detail: string; difficulty?: string } {
   switch (summary.status) {
-    case "empty": return { title: "空き", detail: "まだ使っていません" };
-    case "unreadable": return { title: "読み込めないセーブ", detail: "開くと、データの案内を確かめられます" };
+    case "empty": return { title: t("空き"), detail: t("まだ使っていません") };
+    case "unreadable": return { title: t("読み込めないセーブ"), detail: t("開くと、データの案内を確かめられます") };
     default: return {
-      title: `${summary.playerName}・${summary.heroineName}`,
-      detail: summary.finished ? `旅を終えました（${summary.cityJa}）` : `${summary.cityJa} ${summary.day}日目`,
-      difficulty: `英語 ${englishLevelLabel(summary.difficulty.english).labelJa}・お金 ${economyLevelLabel(summary.difficulty.economy).labelJa}`,
+      title: t("{player}・{heroine}", { player: summary.playerName, heroine: summary.heroineName }),
+      detail: summary.finished ? t("旅を終えました（{city}）", { city: summary.cityJa }) : t("{city} {day}日目", { city: summary.cityJa, day: summary.day }),
+      difficulty: t("英語 {english}・お金 {economy}", { english: englishLevelLabel(summary.difficulty.english).labelJa, economy: economyLevelLabel(summary.difficulty.economy).labelJa }),
     };
   }
 }
@@ -33,7 +34,7 @@ export function SaveSlotList({ saves, onChoose }: { saves: SaveSlots; onChoose: 
   // names and 「旅をはじめる」 alone. 「メニュー」's 「セーブ・ロード」 always shows the list.
   if (!summaries.some((summary) => summary.slot !== saves.slot && summary.status !== "empty")) return null;
   return <div className="save-slots-title">
-    <p className="save-slots-caption">セーブの枠</p>
+    <p className="save-slots-caption">{t("セーブの枠")}</p>
     <SlotRows summaries={summaries} current={saves.slot} onChoose={onChoose} />
   </div>;
 }
@@ -41,21 +42,21 @@ export function SaveSlotList({ saves, onChoose }: { saves: SaveSlots; onChoose: 
 function SlotRows({ summaries, current, onChoose }: { summaries: SlotSummary[]; current: SaveSlot; onChoose: (slot: SaveSlot) => void }) {
   return <SlotList summaries={summaries} current={current} action={(summary, line) => summary.slot === current ? null
     : <button type="button" className="secondary" onClick={() => onChoose(summary.slot)}
-      aria-label={`セーブ${summary.slot}（${line.title}）${summary.status === "empty" ? "で新しくはじめる" : "を開く"}`}>
-      {summary.status === "empty" ? "新しくはじめる" : "開く"}
+      aria-label={summary.status === "empty" ? t("セーブ{slot}（{title}）で新しくはじめる", { slot: summary.slot, title: line.title }) : t("セーブ{slot}（{title}）を開く", { slot: summary.slot, title: line.title })}>
+      {summary.status === "empty" ? t("新しくはじめる") : t("開く")}
     </button>} />;
 }
 
 /** One row per slot; `action` is the row's button (null: the slot played shows its mark, any other slot nothing). */
 function SlotList({ summaries, current, action }: { summaries: SlotSummary[]; current: SaveSlot;
   action: (summary: SlotSummary, line: ReturnType<typeof slotLine>) => ReactNode }) {
-  return <ol className="save-slots" aria-label="セーブの枠">
+  return <ol className="save-slots" aria-label={t("セーブの枠")}>
     {summaries.map((summary) => {
       const line = slotLine(summary);
       const playing = summary.slot === current;
       const button = action(summary, line);
       return <li key={summary.slot} className={playing ? "save-slot playing" : "save-slot"} data-testid={`save-slot-${summary.slot}`}>
-        <span className="save-slot-number">セーブ{summary.slot}{playing && <span className="save-slot-mark">遊んでいる枠</span>}</span>
+        <span className="save-slot-number">{t("セーブ{slot}", { slot: summary.slot })}{playing && <span className="save-slot-mark">{t("遊んでいる枠")}</span>}</span>
         <span className="save-slot-text">
           <strong>{line.title}</strong>
           <span>{line.detail}</span>
@@ -103,48 +104,48 @@ export function SaveLoadDialog({ readSlots, current, autoSave, debug = false, no
   const [mode, setMode] = useState<SaveLoadMode>("save");
   const [overwrite, setOverwrite] = useState<SlotSummary | null>(null);
   const saveAction = (summary: SlotSummary, line: ReturnType<typeof slotLine>) => {
-    if (summary.slot !== current && summary.status === "unreadable") return <span className="save-slot-off">上書きできません</span>;
-    return <button type="button" className="secondary" aria-label={`セーブ${summary.slot}（${line.title}）にセーブ`}
-      onClick={() => summary.slot !== current && summary.status === "saved" ? setOverwrite(summary) : onSave(summary.slot)}>セーブ</button>;
+    if (summary.slot !== current && summary.status === "unreadable") return <span className="save-slot-off">{t("上書きできません")}</span>;
+    return <button type="button" className="secondary" aria-label={t("セーブ{slot}（{title}）にセーブ", { slot: summary.slot, title: line.title })}
+      onClick={() => summary.slot !== current && summary.status === "saved" ? setOverwrite(summary) : onSave(summary.slot)}>{t("セーブ")}</button>;
   };
   const loadAction = (summary: SlotSummary, line: ReturnType<typeof slotLine>) => {
-    if (summary.slot === current && summary.status === "empty") return <span className="save-slot-off">セーブなし</span>;
+    if (summary.slot === current && summary.status === "empty") return <span className="save-slot-off">{t("セーブなし")}</span>;
     const fresh = summary.status === "empty";
-    return <button type="button" className="secondary" aria-label={`セーブ${summary.slot}（${line.title}）${fresh ? "で新しくはじめる" : "をロード"}`}
-      onClick={() => onLoad(summary.slot)}>{fresh ? "新しくはじめる" : "ロード"}</button>;
+    return <button type="button" className="secondary" aria-label={fresh ? t("セーブ{slot}（{title}）で新しくはじめる", { slot: summary.slot, title: line.title }) : t("セーブ{slot}（{title}）をロード", { slot: summary.slot, title: line.title })}
+      onClick={() => onLoad(summary.slot)}>{fresh ? t("新しくはじめる") : t("ロード")}</button>;
   };
   return <Modal labelledBy="save-load-title" onClose={onClose} closeOnBackdrop settlePresses>
-    <ModalTitle id="save-load-title" onClose={onClose}>セーブ・ロード</ModalTitle>
-    <div className="save-load-modes" role="group" aria-label="セーブかロードか">
+    <ModalTitle id="save-load-title" onClose={onClose}>{t("セーブ・ロード")}</ModalTitle>
+    <div className="save-load-modes" role="group" aria-label={t("セーブかロードか")}>
       {(["save", "load"] as const).map((each) => <button key={each} type="button" aria-pressed={mode === each}
         data-testid={`save-load-${each}`} onClick={() => setMode(each)}>
-        <Icon name={each} />{each === "save" ? "セーブ" : "ロード"}
+        <Icon name={each} />{each === "save" ? t("セーブ") : t("ロード")}
       </button>)}
     </div>
     <SlotList summaries={summaries} current={current} action={mode === "save" ? saveAction : loadAction} />
     <p className="fine-print">{debug
-      ? "Debug用の一時データです。通常のセーブには保存しません。"
+      ? t("Debug用の一時データです。通常のセーブには保存しません。")
       : mode === "save"
-        ? "ほかの枠にセーブすると、今の旅をその枠に写します。遊ぶ枠は変わりません。クイズの英語の記録・旅のことば・既読の記録は、この旅行編のどの枠でも共有します。"
-        : "ほかの枠をロードすると、その枠の旅に切り替えます。"}</p>
+        ? t("ほかの枠にセーブすると、今の旅をその枠に写します。遊ぶ枠は変わりません。クイズの英語の記録・旅のことば・既読の記録は、この旅行編のどの枠でも共有します。")
+        : t("ほかの枠をロードすると、その枠の旅に切り替えます。")}</p>
     <div className="save-load-settings">
       <SettingCheck checked={autoSave.on} disabled={autoSave.disabled} onChange={autoSave.onChange}
-        note={autoSave.on ? autoSave.savedLine : "オフの間は、ここで「セーブ」を押したときに保存します。"}>ゲームの進行を自動保存する</SettingCheck>
+        note={autoSave.on ? autoSave.savedLine : t("オフの間は、ここで「セーブ」を押したときに保存します。")}>{t("ゲームの進行を自動保存する")}</SettingCheck>
       {notice?.at === "autosave" && <p role="status">{notice.text}</p>}
       <div className="settings-data-links">
         <button type="button" className="text-button delete-entry" onClick={onDelete}>
-          {debug ? "Debug用の一時データの消去" : "保存データの消去"}
+          {debug ? t("Debug用の一時データの消去") : t("保存データの消去")}
         </button>
       </div>
       {notice?.at === "delete" && <p role="status">{notice.text}</p>}
       {more}
     </div>
     {overwrite && <Modal labelledBy="save-overwrite-title" onClose={() => setOverwrite(null)}>
-      <ModalTitle id="save-overwrite-title">セーブ{overwrite.slot}に上書きしますか？</ModalTitle>
-      <p>{slotLine(overwrite).title}（{slotLine(overwrite).detail}）のセーブは、今の旅に置き換わります。元には戻せません。</p>
+      <ModalTitle id="save-overwrite-title">{t("セーブ{slot}に上書きしますか？", { slot: overwrite.slot })}</ModalTitle>
+      <p>{t("{title}（{detail}）のセーブは、今の旅に置き換わります。元には戻せません。", { title: slotLine(overwrite).title, detail: slotLine(overwrite).detail })}</p>
       <ModalAnswers
-        cancel={<button type="button" className="secondary" autoFocus onClick={() => setOverwrite(null)}>やめる</button>}
-        action={<ConfirmActionButton className="primary" onClick={() => { const slot = overwrite.slot; setOverwrite(null); onSave(slot); }}>上書きする</ConfirmActionButton>} />
+        cancel={<button type="button" className="secondary" autoFocus onClick={() => setOverwrite(null)}>{t("やめる")}</button>}
+        action={<ConfirmActionButton className="primary" onClick={() => { const slot = overwrite.slot; setOverwrite(null); onSave(slot); }}>{t("上書きする")}</ConfirmActionButton>} />
     </Modal>}
   </Modal>;
 }

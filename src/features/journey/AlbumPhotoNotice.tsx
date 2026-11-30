@@ -5,6 +5,7 @@ import { ALBUM_IMAGE_ALT_JA } from "./album-pages";
 import "./album-photo-notice.css";
 import { NOTICE } from "../../components/motion";
 import { served } from "../../components/served";
+import { t } from "../../i18n";
 
 /** How long the photo card stays (milliseconds); longer with the journey's first photo. */
 export const ALBUM_PHOTO_NOTICE_MS = NOTICE.long;
@@ -20,7 +21,7 @@ export const FIRST_ALBUM_PHOTO_NOTICE_MS = NOTICE.long;
 export type AlbumPhotoNoticeState = { id: number; photo: AlbumPhoto; first: boolean; fromLarge?: boolean; flown?: boolean; sound?: boolean };
 
 /** Where the album is, said once, with the journey's first photo. */
-export const ALBUM_PLACE_HINT_JA = "メニューの「旅の記録」の「写真」で見られます";
+export const ALBUM_PLACE_HINT_JA = t("メニューの「旅の記録」の「写真」で見られます");
 
 /**
  * 「写真の札」 (2026-11-12 user decision): a small card right under the header when a line's `# photo:` has just put a
@@ -35,17 +36,17 @@ export function AlbumPhotoNotice({ notice }: { notice: AlbumPhotoNoticeState | n
   const duration = notice?.first ? FIRST_ALBUM_PHOTO_NOTICE_MS : ALBUM_PHOTO_NOTICE_MS;
   return (
     <div className="album-photo-notice-region" role="status" data-testid="album-photo-notice">
-      {notice?.flown && <p key={notice.id} className="sr-only">写真に残しました：{notice.photo.caption ?? ALBUM_IMAGE_ALT_JA}</p>}
+      {notice?.flown && <p key={notice.id} className="sr-only">{t("写真に残しました：{caption}", { caption: notice.photo.caption ?? ALBUM_IMAGE_ALT_JA })}</p>}
       {notice && !notice.flown && (
         <div key={notice.id} className="album-photo-notice" data-from-large={notice.fromLarge || undefined}
           style={{ "--album-notice-ms": `${duration}ms` } as CSSProperties}>
           {image && <img className="album-photo-notice-picture" src={served(image.path)} alt="" decoding="async" />}
           <p className="album-photo-notice-text">
-            <span className="album-photo-notice-label">写真に残しました</span>
-            <span className="sr-only">：</span>
+            <span className="album-photo-notice-label">{t("写真に残しました")}</span>
+            <span className="sr-only">{t("：")}</span>
             <span className="album-photo-notice-caption">{notice.photo.caption ?? ALBUM_IMAGE_ALT_JA}</span>
             {/* Where the album is: for screen readers only (2026-11-27 user decision: no words of how-to on the scene). */}
-            {notice.first && <span className="sr-only">。{ALBUM_PLACE_HINT_JA}</span>}
+            {notice.first && <span className="sr-only">{t("。")}{ALBUM_PLACE_HINT_JA}</span>}
           </p>
         </div>
       )}

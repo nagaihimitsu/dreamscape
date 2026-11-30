@@ -1,5 +1,6 @@
 import { balance } from "../content/balance";
 import { getJourney } from "../content/journeys";
+import { inEnglish } from "../i18n";
 import {
   ECONOMY_LEVELS, ENGLISH_CHOICES, ENGLISH_LEVELS,
   type EconomyLevel, type EnglishChoice, type EnglishLevel,
@@ -15,7 +16,10 @@ import {
  */
 export type Difficulty = { english: EnglishChoice; economy: EconomyLevel };
 
-export const DEFAULT_DIFFICULTY: Difficulty = { english: "japanese", economy: "standard" };
+/** In English play (src/i18n) the quiz is always in English: its default level is A2, and 「日本語のみ」 is not offered. */
+export const DEFAULT_DIFFICULTY: Difficulty = { english: inEnglish ? "A2" : "japanese", economy: "standard" };
+/** The English choices the title and ゲームの設定 offer: in English play, the levels only. */
+export const OFFERED_ENGLISH_CHOICES: readonly EnglishChoice[] = inEnglish ? ENGLISH_LEVELS : ENGLISH_CHOICES;
 
 export const englishLevelLabel = (level: EnglishChoice) => balance.difficulty.english[level];
 /** A level's name and words, with the journey's own words when it has them (manifest `economyLevels`). */

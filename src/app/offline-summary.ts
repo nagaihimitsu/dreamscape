@@ -7,15 +7,16 @@
 import type { OfflineEvent, OfflineSnapshot } from "../offline/offline-status";
 import { formatOfflineSize, progressPercent } from "../offline/sizes";
 
+import { t } from "../i18n";
 /** A journey as these words need it. */
 export type OfflineJourney = { id: string; nameJa: string; status: string };
 
 /** The names of journeys, in the catalog's order. */
 export const journeyNames = (ids: readonly string[], catalog: readonly OfflineJourney[]): string =>
-  catalog.filter((journey) => ids.includes(journey.id)).map((journey) => journey.nameJa).join("、");
+  catalog.filter((journey) => ids.includes(journey.id)).map((journey) => journey.nameJa).join(t("、"));
 
-export const OFFLINE_UNSUPPORTED_JA = "このブラウザでは、端末に入れて遊ぶことはできません。";
-export const OFFLINE_UNREADABLE_JA = "この端末に入っているオフライン用のデータを、この版では読み取れません。";
+export const OFFLINE_UNSUPPORTED_JA = t("このブラウザでは、端末に入れて遊ぶことはできません。");
+export const OFFLINE_UNREADABLE_JA = t("この端末に入っているオフライン用のデータを、この版では読み取れません。");
 
 /** A run that stopped on a problem (not one the player stopped, and not one another tab's work refused): the dialog says what to do. */
 function problemStop(snapshot: OfflineSnapshot): OfflineSnapshot["stop"] {
@@ -34,26 +35,27 @@ export function offlineSummary(snapshot: OfflineSnapshot, catalog: readonly Offl
   const { run, installed } = snapshot;
   if (run) {
     const live = run.total > 0 ? `${progressPercent(run.done, run.total)}%` : undefined;
-    const text = run.journeyId !== null ? `入れています：${journeyNames([run.journeyId], catalog)}`
-      : `${run.kind === "repair" ? "足りないファイルを入れ直しています" : "新しい版の分を入れています"}：${journeyNames(installed, catalog)}`;
+    const text = run.journeyId !== null ? t("入れています：{names}", { names: journeyNames([run.journeyId], catalog) })
+      : run.kind === "repair" ? t("足りないファイルを入れ直しています：{names}", { names: journeyNames(installed, catalog) })
+        : t("新しい版の分を入れています：{names}", { names: journeyNames(installed, catalog) });
     return { text, ...(live ? { live } : {}), entry: true };
   }
   const parts: string[] = [];
   if (installed.length) {
     const names = journeyNames(installed, catalog);
-    parts.push(snapshot.newer ? `新しい版の分があります：${names}（${formatOfflineSize(snapshot.pending)}）`
-      : snapshot.pending > 0 ? `一部のファイルが端末からなくなっています：${names}（${formatOfflineSize(snapshot.pending)}）`
-        : `この端末に入っています：${names}`);
+    parts.push(snapshot.newer ? t("新しい版の分があります：{names}（{size}）", { names, size: formatOfflineSize(snapshot.pending) })
+      : snapshot.pending > 0 ? t("一部のファイルが端末からなくなっています：{names}（{size}）", { names, size: formatOfflineSize(snapshot.pending) })
+        : t("この端末に入っています：{names}", { names }));
   }
   // A run that stopped on a problem is not merely "left midway": the player may believe the journey is in.
   const stop = problemStop(snapshot);
   if (stop) {
-    const what = stop.journeyId !== null ? journeyNames([stop.journeyId], catalog) : snapshot.newer ? "新しい版の分" : "足りないファイル";
-    parts.push(`入れるのが止まりました：${what}（「オフラインで遊ぶ」で確かめてください）`);
+    const what = stop.journeyId !== null ? journeyNames([stop.journeyId], catalog) : snapshot.newer ? t("新しい版の分") : t("足りないファイル");
+    parts.push(t("入れるのが止まりました：{what}（「オフラインで遊ぶ」で確かめてください）", { what }));
   }
   const partial = snapshot.partial.filter((journeyId) => journeyId !== stop?.journeyId);
-  if (partial.length) parts.push(`途中まで入っています：${journeyNames(partial, catalog)}`);
-  return { text: parts.length ? parts.join("。") : "旅行編をこの端末に入れておくと、通信がなくても遊べます。", entry: true };
+  if (partial.length) parts.push(t("途中まで入っています：{names}", { names: journeyNames(partial, catalog) }));
+  return { text: parts.length ? parts.join(t("。")) : t("旅行編をこの端末に入れておくと、通信がなくても遊べます。"), entry: true };
 }
 
 /**
@@ -77,11 +79,11 @@ export function offlineTitleStatus(snapshot: OfflineSnapshot, catalog: readonly 
 export function offlineEntryMark(snapshot: OfflineSnapshot): string | null {
   if (snapshot.support !== "ok") return null;
   const { run } = snapshot;
-  if (run) return run.total > 0 ? `${progressPercent(run.done, run.total)}%` : "入れています";
-  if (problemStop(snapshot)) return "止まりました";
-  if (snapshot.partial.length) return "途中まで";
+  if (run) return run.total > 0 ? `${progressPercent(run.done, run.total)}%` : t("入れています");
+  if (problemStop(snapshot)) return t("止まりました");
+  if (snapshot.partial.length) return t("途中まで");
   if (!snapshot.installed.length) return null;
-  return snapshot.newer ? "新しい版あり" : snapshot.pending > 0 ? "足りない分あり" : "入っています";
+  return snapshot.newer ? t("新しい版あり") : snapshot.pending > 0 ? t("足りない分あり") : t("入っています");
 }
 
 /**
@@ -90,19 +92,19 @@ export function offlineEntryMark(snapshot: OfflineSnapshot): string | null {
  */
 export function offlineTitleHint(snapshot: OfflineSnapshot, online: boolean, journeyId: string): string | null {
   return !online && snapshot.installed.length > 0 && !snapshot.installed.includes(journeyId)
-    ? "この旅行編は端末に入っていないため、通信がないと絵や音が出ません。" : null;
+    ? t("この旅行編は端末に入っていないため、通信がないと絵や音が出ません。") : null;
 }
 
 /** The short word under the header for what happened to a journey's loading while the player was elsewhere in the game. */
 export function offlineToast(event: OfflineEvent, catalog: readonly OfflineJourney[]): string {
-  const name = journeyNames([event.journeyId], catalog) || "旅行編";
-  if (event.type === "done") return `${name}を、この端末に入れ終えました。`;
-  if (event.reason === "quota") return `空きが足りないため、${name}を入れるのを止めました。`;
-  if (event.reason === "offline") return `通信が切れたため、${name}を入れるのを止めました。`;
-  return `${name}を入れるのが止まりました。「オフラインで遊ぶ」で確かめてください。`;
+  const name = journeyNames([event.journeyId], catalog) || t("旅行編");
+  if (event.type === "done") return t("{name}を、この端末に入れ終えました。", { name });
+  if (event.reason === "quota") return t("空きが足りないため、{name}を入れるのを止めました。", { name });
+  if (event.reason === "offline") return t("通信が切れたため、{name}を入れるのを止めました。", { name });
+  return t("{name}を入れるのが止まりました。「オフラインで遊ぶ」で確かめてください。", { name });
 }
 
 /** What 「保存データの消去」's confirmation adds on a device that keeps a journey (or part of one): those files are no save. */
 export function offlineDeleteNote(snapshot: OfflineSnapshot): string | null {
-  return snapshot.installed.length || snapshot.partial.length ? "この端末に入れた旅行編のファイル（オフラインで遊ぶ）は消えません。" : null;
+  return snapshot.installed.length || snapshot.partial.length ? t("この端末に入れた旅行編のファイル（オフラインで遊ぶ）は消えません。") : null;
 }

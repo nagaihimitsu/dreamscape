@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { defineMiniGame } from "../contract";
+import { t } from "../../i18n";
 
 /**
  * `baraat_dance` (a skin of `rhythm_tap`): the Jaipur finale's last moment, dancing in the groom's procession. The
@@ -37,19 +38,19 @@ import { defineMiniGame } from "../contract";
 export const baraatDance = defineMiniGame({
   id: "baraat_dance",
   engine: "rhythm_tap",
-  titleJa: "花婿の行列で踊る",
+  titleJa: t("花婿の行列で踊る"),
   howToJa: "楽隊の太鼓が4つ数えてから、太鼓が鳴るたびに「踊る」を押す。裏拍、細かい連打、太鼓が止まる休み（押さない）、テンポが上がって最後の大きな2つ。連打すると足がもつれる（約17秒）",
   outcomes: [
-    { id: "in_step", labelJa: "拍に乗って踊れた", noteJa: "20拍のうち18拍以上に合わせ、余計な押し（休みで押すのも）は4回まで", finishJa: "決まった！",
-      reaction: { kind: "surprise", linesJa: ["いつ練習したの？"] } },
+    { id: "in_step", labelJa: t("拍に乗って踊れた"), noteJa: "20拍のうち18拍以上に合わせ、余計な押し（休みで押すのも）は4回まで", finishJa: t("決まった！"),
+      reaction: { kind: "surprise", linesJa: [t("いつ練習したの？")] } },
     // Her face only: the story's very next line says the drum would not wait, and hers after it (二人で同じだけずれてる) closes it.
-    { id: "off_beat_together", labelJa: "ずれたまま、二人で踊った", noteJa: "押したが、合ったのは17拍まで（連打ではない）", finishJa: "踊りきった！",
+    { id: "off_beat_together", labelJa: t("ずれたまま、二人で踊った"), noteJa: "押したが、合ったのは17拍まで（連打ではない）", finishJa: t("踊りきった！"),
       finishTone: "good", reaction: { kind: "laugh" } },
-    { id: "stumble", labelJa: "足がもつれた", noteJa: "余計な押し（1拍に2回目からの押し、休みでの押し）が8回以上で、合った拍の数以上（連打）。または、18拍以上合わせても余計な押しが5回以上",
-      finishJa: "おっとっと！", finishTone: "oops", reaction: { kind: "oops", linesJa: ["わっ、足、足！"] } },
+    { id: "stumble", labelJa: t("足がもつれた"), noteJa: "余計な押し（1拍に2回目からの押し、休みでの押し）が8回以上で、合った拍の数以上（連打）。または、18拍以上合わせても余計な押しが5回以上",
+      finishJa: t("おっとっと！"), finishTone: "oops", reaction: { kind: "oops", linesJa: [t("わっ、足、足！")] } },
     // No call: nobody danced. Her face only: the story's very next line says the feet would not move, and her serious line
     // (she pulls the player in) follows.
-    { id: "stood_still", labelJa: "立ったままだった", noteJa: "一度も押さなかった（太鼓が数える4拍の間の押しは数えない）", finishJa: null,
+    { id: "stood_still", labelJa: t("立ったままだった"), noteJa: "一度も押さなかった（太鼓が数える4拍の間の押しは数えない）", finishJa: null,
       reaction: { kind: "oops" } },
   ],
   defaultAuto: "off_beat_together",
@@ -57,9 +58,9 @@ export const baraatDance = defineMiniGame({
     warmup: z.enum(["yes"]).optional().describe("練習用の短く簡単な遊び（yes。練習が自動で使う。物語の札には書かない）"),
   }).strict(),
   examples: [{}],
-  startJa: "輪に入る",
-  hintJa: "太鼓が4つ数えたら、印が輪に重なるたびに「踊る」。棒の印（休み）では押さない",
-  goalJa: "太鼓が4つ数えたら、印が輪に重なる拍ごとに「踊る」。太鼓が止まる休みでは押さない。連打すると足がもつれる",
+  startJa: t("輪に入る"),
+  hintJa: t("太鼓が4つ数えたら、印が輪に重なるたびに「踊る」。棒の印（休み）では押さない"),
+  goalJa: t("太鼓が4つ数えたら、印が輪に重なる拍ごとに「踊る」。太鼓が止まる休みでは押さない。連打すると足がもつれる"),
   controls: "rhythm",
   durationSec: 17,
   // A short, simple warm-up of its own (rules.ts BARAAT_WARMUP_PHRASES), not the dance.
@@ -69,7 +70,7 @@ export const baraatDance = defineMiniGame({
   // The drum is the music (its own phrases at 96, then 108): the scene's track stays, lowered (quietScene).
   music: "scene",
   timed: true,
-  keysJa: "Space・Enter で踊る",
+  keysJa: t("Space・Enter で踊る"),
   sounds: ["drum_beat", "bangles_clink"],
   quietScene: true,
   art: [],

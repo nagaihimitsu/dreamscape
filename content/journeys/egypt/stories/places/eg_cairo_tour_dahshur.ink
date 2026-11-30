@@ -253,7 +253,7 @@ INCLUDE modules.ink
 # speaker: eg_tarek
 ……それは、カードにありません
 # speaker: narrator
-車の横まで来ると、ターレクは一人で、カードの束を見下ろしていた。輪ゴムを外して、また掛けて。
+車の横まで来ると、ターレクは少し離れて、一人でカードの束を見下ろしていた。輪ゴムを外して、また掛けて。
 # speaker: heroine
 ……さっきの、メンフィスの名前のこと
 # speaker: heroine

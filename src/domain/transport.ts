@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { getCityContent } from "../content";
 import { formatMoneyForCity } from "../content/currency";
 import { getTransportMode, type TransportMode } from "../content/transport";
@@ -35,9 +36,9 @@ export function rentalReason(cityId: string, modeId: string): string {
   const mode = getTransportMode(cityId, modeId);
   const offer = getRentalOffer(cityId, modeId);
   const { travel, travelSettings } = getCityContent(cityId);
-  const places = (offer?.placeIds ?? []).map((placeId) => placeId === travelSettings.hotelPlaceId ? "ホテル"
+  const places = (offer?.placeIds ?? []).map((placeId) => placeId === travelSettings.hotelPlaceId ? t("ホテル")
     : travel.places.find((place) => place.id === placeId)?.nameJa ?? placeId);
-  return `${mode?.nameJa ?? modeId}は${places.length ? places.join("・") : "この街"}で借りると乗れます。`;
+  return t("{mode}は{places}で借りると乗れます。", { mode: mode?.nameJa ?? modeId, places: places.length ? places.join(t("・")) : t("この街") });
 }
 
 export type RentalChoice = { offer: RentalOffer; mode: TransportMode; available: boolean; reason: string };
@@ -54,11 +55,11 @@ export function getRentalOffers(state: GameState): RentalChoice[] {
     if (!mode?.rental || !offer.placeIds.includes(state.travel.currentPlaceId) || state.travel.rentedModeIds.includes(offer.modeId)) return [];
     // (What a booked tour keeps back for its event steps is not spent here either; tour stage 2a.)
     const budget = state.travelBudget - tourKeepBack(state).money;
-    const reason = hasActiveScene(state) ? "途中の場面を終えてから借りられます。"
-      : state.travel.minute >= DAY_END ? "今日はもう借りられません。"
-      : budget < offer.cost ? "旅行予算が足りません。"
+    const reason = hasActiveScene(state) ? t("途中の場面を終えてから借りられます。")
+      : state.travel.minute >= DAY_END ? t("今日はもう借りられません。")
+      : budget < offer.cost ? t("旅行予算が足りません。")
       : budget - offer.cost < state.travel.returnReserve
-        ? `帰りの交通費（${formatMoneyForCity(state.currentCityId, state.travel.returnReserve)}）を確保しているため、今は借りられません。` : "";
+        ? t("帰りの交通費（{money}）を確保しているため、今は借りられません。", { money: formatMoneyForCity(state.currentCityId, state.travel.returnReserve) }) : "";
     return [{ offer, mode, available: !reason, reason }];
   });
 }

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { defineMiniGame } from "../contract";
+import { t } from "../../i18n";
 
 /**
  * Where a ball the batter lets go goes (the tag's `letgo`): past the plank into the bricks behind it (the first ball's
@@ -47,22 +48,22 @@ export const CRICKET_BALLS = ["quick", "slower"] as const;
 export const cricketBatting = defineMiniGame({
   id: "cricket_batting",
   engine: "cue_tap",
-  titleJa: "クリケットの打席",
+  titleJa: t("クリケットの打席"),
   howToJa: "向こうから投げられた球を、「振る」を1回押して打つ。最初の球は割れ目で高く跳ね上がる（見送る）。本番の一球は弾んだところで速さが変わる（約6秒）",
   outcomes: [
     // The story's 「わ、見た？」 follows: her first breath here, lost for words for a moment.
-    { id: "six", labelJa: "まっすぐ打ち返した", noteJa: "針が白い所で振った", finishJa: "六点！",
-      reaction: { kind: "surprise", linesJa: ["……うそ、川まで？"] } },
+    { id: "six", labelJa: t("まっすぐ打ち返した"), noteJa: "針が白い所で振った", finishJa: t("六点！"),
+      reaction: { kind: "surprise", linesJa: [t("……うそ、川まで？")] } },
     // Her face only: the story's 「一瞬の静けさ」 comes before Sonia's call and her laugh.
-    { id: "over_wall", labelJa: "横へ高く上がった", noteJa: "少し早く振った（高く跳ね上がる最初の球に振ったときも）", finishJa: "アウト！", finishTone: "plain",
+    { id: "over_wall", labelJa: t("横へ高く上がった"), noteJa: "少し早く振った（高く跳ね上がる最初の球に振ったときも）", finishJa: t("アウト！"), finishTone: "plain",
       reaction: { kind: "surprise" } },
-    { id: "edge", labelJa: "板の端に当たった", noteJa: "少し遅く振った", finishJa: "当たった！",
-      reaction: { kind: "oops", linesJa: ["わっ、足もとまで来た"] } },
-    { id: "bowled", labelJa: "空振り", noteJa: "早すぎるか遅すぎる", finishJa: "アウト！",
-      reaction: { kind: "cheer", linesJa: ["やった、煉瓦！"] } },
+    { id: "edge", labelJa: t("板の端に当たった"), noteJa: "少し遅く振った", finishJa: t("当たった！"),
+      reaction: { kind: "oops", linesJa: [t("わっ、足もとまで来た")] } },
+    { id: "bowled", labelJa: t("空振り"), noteJa: "早すぎるか遅すぎる", finishJa: t("アウト！"),
+      reaction: { kind: "cheer", linesJa: [t("やった、煉瓦！")] } },
     // No call: Sonia lets this ball go uncounted in the story. Her face only: the story's next line is hers
     // (「……今の、振らなかったでしょ」「今の、見送ったでしょ」).
-    { id: "no_swing", labelJa: "振らなかった", noteJa: "最後まで押さなかった（letgo plank の球は、板きれに当たった後に振っても）", finishJa: null,
+    { id: "no_swing", labelJa: t("振らなかった"), noteJa: "最後まで押さなかった（letgo plank の球は、板きれに当たった後に振っても）", finishJa: null,
       reaction: { kind: "oops" } },
   ],
   defaultAuto: "six",
@@ -75,9 +76,9 @@ export const cricketBatting = defineMiniGame({
       .describe("練習用の短く簡単な遊び（yes。練習が自動で付ける。物語の札には書かない）：短い助走から、ゆっくりまっすぐの球が1つだけ（高く跳ね上がる球も、弾んだ後の速さの変化も無い）。ball と letgo は使わない"),
   }).strict(),
   examples: [{}, { ball: "slower", letgo: "plank" }],
-  startJa: "構える",
-  hintJa: "針が白い所に来たら「振る」（高い球は見送る）",
-  goalJa: "高く跳ね上がる球は見送り、本番の一球を針が白い所に来た瞬間に「振る」で打ち返す",
+  startJa: t("構える"),
+  hintJa: t("針が白い所に来たら「振る」（高い球は見送る）"),
+  goalJa: t("高く跳ね上がる球は見送り、本番の一球を針が白い所に来た瞬間に「振る」で打ち返す"),
   controls: "timing",
   durationSec: 6,
   practice: { params: { warmup: "yes" } },
@@ -86,7 +87,7 @@ export const cricketBatting = defineMiniGame({
   // The children cheer in the field right after a six (Skin): the card adds no applause of its own.
   fieldCheers: true,
   timed: true,
-  keysJa: "Space・Enter で振る",
+  keysJa: t("Space・Enter で振る"),
   sounds: ["bat_hit", "bricks_fall", "applause"],
   quietScene: false,
   art: [],

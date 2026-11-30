@@ -13,7 +13,7 @@ INCLUDE modules.ink
 # speaker: heroine
 道に迷ってるんだったら、ずいぶん小さい範囲ですね
 # speaker: narrator
-女が布の一方を引いた。
+そばで見ていた女が、男の肩の布の一方を引いた。
 # speaker: milano_brera_woman
 その三歩で、客はあんたを忘れるのよ
 # speaker: narrator
@@ -27,7 +27,9 @@ INCLUDE modules.ink
 # speaker: enemy
 舞台が暗いの。青い布は沈む。別れの場面は真っ赤一色。客席の後ろまで見える
 # speaker: narrator
-弟は借り物の青い布を畳もうとしなかった。二人の前にはハイエツの《接吻》がある。
+話しているのは姉のほうだ。隣の弟は、借り物の青い布を畳もうとしなかった。
+# speaker: narrator
+姉弟の前には、ハイエツの《接吻》がある。
 # speaker: heroine
 弟さんは、どういう色にしたいんです？
 # speaker: milano_brera_brother
@@ -35,6 +37,8 @@ INCLUDE modules.ink
 # speaker: enemy
 # reaction: heroine,serious
 時間がない。最後列の客が何を拾うか、絵に聞きに来たの
+# speaker: narrator
+姉は《接吻》の前を離れ、マンテーニャの絵のほうへ歩いた。弟も布を抱えてついていく。
 -> quiz(1) ->
 # background: milano_brera_date
 { quiz_correct:
@@ -45,7 +49,7 @@ INCLUDE modules.ink
 ずらっと奥に続く感じとは逆ね。身体を足もとから見通すから、むしろこちらへ迫る
 }
 # speaker: narrator
-マンテーニャの絵の前で、二人は少し立ち止まった。近づいて見えるのは、赤く目立つからではなかった。
+マンテーニャの絵の前で、姉弟は少し立ち止まった。近づいて見えるのは、赤く目立つからではなかった。
 # speaker: enemy
 そうか、客の立つ位置まで絵に決められるのか
 # speaker: player
@@ -100,7 +104,7 @@ INCLUDE modules.ink
 # speaker: enemy
 色は残す。別れを見せるのは、あんたのその足に任せる
 # speaker: narrator
-弟が歩き出し、姉だけが布を持ったまま残った。稽古の続きだと分かるまで、彼女も少し息を止めた。
+弟が歩き出し、姉だけが布を持ったまま残った。稽古の続きだと分かるまで、{heroine_name}も少し息を止めた。
 -> END
 
 === milano_brera_c01_claim ===

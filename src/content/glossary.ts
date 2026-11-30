@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { japaneseText } from "./text-language";
 
+import { t } from "../i18n";
 // 旅の図鑑 (2026-11-13 user decision): words a Japanese traveller cannot picture at once (ゴルガッパ, ブラックバック). A
 // journey's optional catalog `glossary/terms.json` lists them, merged across the journeys like the other catalogs; a
 // line's `# term: <id>` (src/content/tags.ts) shows the term's card over the scene the first time the line is on screen
@@ -20,8 +21,8 @@ export const GLOSSARY_CATEGORIES = ["food", "creature", "thing", "design", "clot
 export type GlossaryCategory = (typeof GLOSSARY_CATEGORIES)[number];
 /** The heading of each group in 旅の図鑑. */
 export const GLOSSARY_CATEGORY_LABELS_JA: Readonly<Record<GlossaryCategory, string>> = {
-  food: "食べ物", creature: "生き物", thing: "もの", design: "意匠と工芸", clothing: "衣装", building: "建物", place: "町と場所",
-  custom: "ならわし", music: "音楽と踊り", legend: "神話と言い伝え", person: "人", transport: "乗り物",
+  food: t("食べ物"), creature: t("生き物"), thing: t("もの"), design: t("意匠と工芸"), clothing: t("衣装"), building: t("建物"), place: t("町と場所"),
+  custom: t("ならわし"), music: t("音楽と踊り"), legend: t("神話と言い伝え"), person: t("人"), transport: t("乗り物"),
 };
 
 /** The most characters a term's line may have (content:build stops a longer one: a card under the window has room for about three lines). */
@@ -77,7 +78,7 @@ export const glossaryListSchema = z.array(listedTermSchema)
 
 /** What the card and 旅の図鑑 show under a term's name: its reading and its other name (「別名：…」), or nothing. */
 export function termSubtitle(term: Pick<GlossaryTerm, "readingJa" | "aliasJa">): string | null {
-  const parts = [term.readingJa, term.aliasJa ? `別名：${term.aliasJa}` : null].filter((part): part is string => !!part);
+  const parts = [term.readingJa, term.aliasJa ? t("別名：{alias}", { alias: term.aliasJa }) : null].filter((part): part is string => !!part);
   return parts.length ? parts.join("　") : null;
 }
 

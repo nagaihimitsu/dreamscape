@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import {
   constrainView,
@@ -260,7 +261,7 @@ export function ObservationViewer({
   }
 
   const fitted = fittedSize(asset, viewport);
-  const proceed = <button type="button" className="primary arrow-only observation-proceed" data-testid="observation-proceed" aria-label="進む" onClick={onProceed}>
+  const proceed = <button type="button" className="primary arrow-only observation-proceed" data-testid="observation-proceed" aria-label={t("進む")} onClick={onProceed}>
     <span aria-hidden="true">→</span>
   </button>;
   return (
@@ -274,7 +275,7 @@ export function ObservationViewer({
         data-y={view.y}
         tabIndex={0}
         role="region"
-        aria-label="観光画像の観察"
+        aria-label={t("観光画像の観察")}
         aria-describedby="observation-help"
         onPointerDown={pointerDown}
         onPointerMove={pointerMove}
@@ -318,7 +319,7 @@ export function ObservationViewer({
         <div className="observation-overlay">
           <span className="observation-location">{landmarkName}</span>
           <button type="button" className="notebook-button fx-host" onPointerDown={(event) => event.stopPropagation()} onClick={onNotebook}>
-            手がかり帳<NotebookCueMarks />
+            {t("手がかり帳")}<NotebookCueMarks />
           </button>
         </div>
         <img
@@ -347,7 +348,7 @@ export function ObservationViewer({
                 style={{ left: position.x, top: position.y }}
                 data-testid={`hotspot-${point.id}`}
                 data-clue-id={point.id}
-                aria-label={`${point.titleJa}${found ? "（発見済み）" : "を調べる"}`}
+                aria-label={t(found ? "{title}（発見済み）" : "{title}を調べる", { title: point.titleJa })}
                 aria-pressed={selectedId === point.id}
                 onClick={(event) => {
                   // Pointer taps are handled on release so a drag/pinch can never discover a clue.
@@ -369,11 +370,11 @@ export function ObservationViewer({
         {many && <>
           <button ref={prevButton} type="button" className="observation-turn is-prev" data-testid="observation-photo-prev" hidden={!canTurn(-1)}
             onPointerDown={(event) => event.stopPropagation()} onClick={() => turnPhoto(-1)}>
-            <span aria-hidden="true">‹</span><span className="sr-only">前の写真</span>
+            <span aria-hidden="true">‹</span><span className="sr-only">{t("前の写真")}</span>
           </button>
           <button ref={nextButton} type="button" className="observation-turn is-next" data-testid="observation-photo-next" hidden={!canTurn(1)}
             onPointerDown={(event) => event.stopPropagation()} onClick={() => turnPhoto(1)}>
-            <span aria-hidden="true">›</span><span className="sr-only">次の写真</span>
+            <span aria-hidden="true">›</span><span className="sr-only">{t("次の写真")}</span>
           </button>
           <span className="observation-dots" aria-hidden="true">
             {Array.from({ length: photos!.count }, (_, index) =>
@@ -381,22 +382,22 @@ export function ObservationViewer({
           </span>
         </>}
       </div>
-      {many && <p className="sr-only" aria-live="polite" data-testid="observation-photo-count">{`写真 ${photos!.index + 1} / ${photos!.count}`}</p>}
-      <div className="observation-controls" aria-label="画像の拡大と縮小">
+      {many && <p className="sr-only" aria-live="polite" data-testid="observation-photo-count">{t("写真 {index} / {count}", { index: photos!.index + 1, count: photos!.count })}</p>}
+      <div className="observation-controls" aria-label={t("画像の拡大と縮小")}>
         <button
           type="button"
           data-testid="zoom-out"
-          aria-label="画像を縮小"
+          aria-label={t("画像を縮小")}
           disabled={view.scale <= MIN_SCALE}
           onClick={() => zoom(1 / 1.4)}
         >
           −
         </button>
-        <output aria-label="画像の倍率">{view.scale.toFixed(1)}倍</output>
+        <output aria-label={t("画像の倍率")}>{t("{scale}倍", { scale: view.scale.toFixed(1) })}</output>
         <button
           type="button"
           data-testid="zoom-in"
-          aria-label="画像を拡大"
+          aria-label={t("画像を拡大")}
           disabled={view.scale >= MAX_SCALE}
           onClick={() => zoom(1.4)}
         >
@@ -406,10 +407,10 @@ export function ObservationViewer({
           type="button"
           data-testid="zoom-reset"
           className="observation-reset"
-          aria-label="画像全体を見る"
+          aria-label={t("画像全体を見る")}
           onClick={() => updateView(INITIAL_VIEW)}
         >
-          全体
+          {t("全体")}
         </button>
       </div>
       <div className="observation-options">
@@ -420,23 +421,23 @@ export function ObservationViewer({
           aria-pressed={!markersVisible}
           onClick={() => setMarkersVisible((visible) => !visible)}
         >
-          {markersVisible ? "印を隠す" : "印を表示"}
+          {markersVisible ? t("印を隠す") : t("印を表示")}
         </button>
       </div>
       {/* 「進む」 on a row of its own under the toolbar, the row's wide part (2026-11-14, the phone UI audit: it was the
           smallest button); a guide to read again puts its button before it. */}
       <div className="observation-next">
-        {onReplayGuide && <button type="button" className="observation-replay" data-testid="guide-replay" onClick={onReplayGuide}>観光案内をもう一度読む</button>}
+        {onReplayGuide && <button type="button" className="observation-replay" data-testid="guide-replay" onClick={onReplayGuide}>{t("観光案内をもう一度読む")}</button>}
         {proceed}
       </div>
       {/* For screen readers only (2026-11-11, the user's decision): on screen the numbered marks not yet found
           call for a tap with a ring that spreads as the observation opens (observation.css). */}
       <p id="observation-help" className="sr-only">
-        番号をタップ。2本指で拡大、ドラッグで移動。キーボードでは矢印キーで移動できます。
+        {t("番号をタップ。2本指で拡大、ドラッグで移動。キーボードでは矢印キーで移動できます。")}
       </p>
       {/* On screen only while the picture itself has keyboard focus (2026-11-11, the user's decision); screen
           readers have the line above. */}
-      <p className="observation-key-hint" aria-hidden="true">矢印キーで移動できます。</p>
+      <p className="observation-key-hint" aria-hidden="true">{t("矢印キーで移動できます。")}</p>
     </div>
   );
 }

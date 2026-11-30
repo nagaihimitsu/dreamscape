@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { z } from "zod";
 import { sceneConditionReader } from "./scene-conditions";
 import { episodes, getCityContent, getCityStoryBackground, progression, scenes } from "../content";
@@ -73,7 +74,7 @@ export function epilogueScene(active: z.infer<typeof activeEpilogueSchema>) {
 export function epilogueChoiceDisplay(state: GameState, index: number): ChoiceDisplay {
   const active = state.activeEpilogue;
   const choice = active?.frame.choices.find((item) => item.index === index);
-  if (!active || !choice) return { show: "grey", reason: "この選択肢は使えません。" };
+  if (!active || !choice) return { show: "grey", reason: t("この選択肢は使えません。") };
   const scene = epilogueScene(active);
   const option = sceneOption(scene, choice.optionId);
   if (scene && choice.optionId !== undefined && !option) return { show: "hidden" };

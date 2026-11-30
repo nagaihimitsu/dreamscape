@@ -3,6 +3,7 @@ import { LEARNING_KEY, LOCAL_WORDS_KEY, MEMORY_KEY, READ_LINES_KEY, SAVE_KEY, is
 import { journeyPhysicalKey, parseJourneyPhysicalKey, type SaveSlot } from "./journey-storage";
 import { runWithSlotLocks, slotLockName, type LockedRun, type LockManagerLike } from "./journey-lock";
 
+import { t } from "../i18n";
 /**
  * 「古い保存データの整理」 (Settings): which of this browser's Dreamscape keys the game no longer uses
  * and the player may remove, with what each one is and what removing it changes (AGENTS.md 「削除は
@@ -104,7 +105,8 @@ type SaveContent = { kind: "current" } | { kind: "old" | "newer"; version: numbe
 /** Read a game save as the game would (`journeyId` = the slot it is in; omitted = any journey). */
 function describeSave(raw: string, journeyId?: string): SaveContent {
   const result = loadGame({ getItem: (key) => key === SAVE_KEY ? raw : null, setItem: () => { throw new Error("read only"); }, journeyId });
-  if (result.status === "loaded") return { kind: "current" };
+  // A save of the other language is a current save: it opens when the game is played in that language.
+  if (result.status === "loaded" || (result.status === "invalid" && result.kind === "language")) return { kind: "current" };
   if (result.status === "invalid" && (result.kind === "legacy" || result.kind === "newer")) {
     const version = (JSON.parse(raw) as { schemaVersion: number }).schemaVersion;
     return { kind: result.kind === "legacy" ? "old" : "newer", version };
@@ -112,14 +114,14 @@ function describeSave(raw: string, journeyId?: string): SaveContent {
   return { kind: "unreadable" };
 }
 
-const UNREADABLE_JA = "読み込めないデータ";
+const UNREADABLE_JA = t("読み込めないデータ");
 /** A journey this version does not have: its save may be fine in a version that has the journey. */
-const ABSENT_JOURNEY_SAVE_JA = "この版では読み込めないセーブ";
+const ABSENT_JOURNEY_SAVE_JA = t("この版では読み込めないセーブ");
 
 function contentNote(content: SaveContent, unreadableJa = UNREADABLE_JA): string {
   switch (content.kind) {
-    case "old": return `バージョン${content.version}の旧版のセーブ`;
-    case "newer": return `新しい版（バージョン${content.version}）のセーブ`;
+    case "old": return t("バージョン{version}の旧版のセーブ", { version: content.version });
+    case "newer": return t("新しい版（バージョン{version}）のセーブ", { version: content.version });
     default: return unreadableJa;
   }
 }
@@ -138,7 +140,7 @@ function unusedSaves(entries: ReadonlyMap<string, string>, keys: readonly string
     const content = describeSave(value);
     if (content.kind === "current") continue;
     const note = contentNote(content, unreadableJa);
-    listed.push(entry(key, value, key.includes(".backup.") ? `退避したデータ（${note}）` : note));
+    listed.push(entry(key, value, key.includes(".backup.") ? t("退避したデータ（{note}）", { note }) : note));
   }
   return listed;
 }
@@ -176,18 +178,23 @@ export function listOldData(entries: ReadonlyMap<string, string>, context: OldDa
       const slotJa = saveSlot === 1 ? "" : String(saveSlot);
       if (content.kind === "old") items.push({
         id: saveSlot === 1 ? `old_version:${journey.id}` : `old_version:${journey.id}:slot${saveSlot}`, lock,
-        titleJa: `${journey.nameJa}のセーブ${slotJa}（旧版）`,
-        impactJa: `バージョン${content.version}の形式のため、今の版では再開できません。` + (journey.status === "available"
-          ? `消去すると、${journey.nameJa}${saveSlot === 1 ? "" : `のセーブ${saveSlot}`}は次に開いたとき新しい旅から始まります。`
-          : `${journey.nameJa}は準備中で、今は遊べません。消去すると、遊べるようになったとき新しい旅から始まります。`) + "クイズと旅のことばの記録は消えません。",
+        titleJa: t("{journey}のセーブ{slot}（旧版）", { journey: journey.nameJa, slot: slotJa }),
+        impactJa: t("{format}{effect}{learning}", {
+          format: t("バージョン{version}の形式のため、今の版では再開できません。", { version: content.version }),
+          effect: journey.status !== "available"
+            ? t("{journey}は準備中で、今は遊べません。消去すると、遊べるようになったとき新しい旅から始まります。", { journey: journey.nameJa })
+            : saveSlot === 1 ? t("消去すると、{journey}は次に開いたとき新しい旅から始まります。", { journey: journey.nameJa })
+              : t("消去すると、{journey}のセーブ{slot}は次に開いたとき新しい旅から始まります。", { journey: journey.nameJa, slot: saveSlot }),
+          learning: t("クイズと旅のことばの記録は消えません。"),
+        }),
         keys: [entry(saveKey, raw, contentNote(content))],
       });
     }
     const backups = unusedSaves(entries, slot.backups);
     if (backups.length) items.push({
       id: `backup:${journey.id}`, lock,
-      titleJa: `${journey.nameJa}のバックアップ（${backups.length}件）`,
-      impactJa: "読み込めなかったセーブを、新しく始める前に退避したものです。ゲームはバックアップを読み込みません。消去すると元のデータは取り出せなくなります。今のセーブとクイズと旅のことばの記録は消えません。",
+      titleJa: t("{journey}のバックアップ（{count}件）", { journey: journey.nameJa, count: backups.length }),
+      impactJa: t("読み込めなかったセーブを、新しく始める前に退避したものです。ゲームはバックアップを読み込みません。消去すると元のデータは取り出せなくなります。今のセーブとクイズと旅のことばの記録は消えません。"),
       keys: backups,
     });
   }
@@ -196,51 +203,51 @@ export function listOldData(entries: ReadonlyMap<string, string>, context: OldDa
   const rootSaves = unusedSaves(entries, [...entries.keys()].filter((key) => key === SAVE_KEY || isSaveBackupKey(key)));
   if (rootSaves.length) items.push({
     id: "old_milano:save", lock: null,
-    titleJa: "以前のミラノ編のセーブ",
-    impactJa: "旅行編ごとに保存先を分ける前の、ミラノ編のセーブです。今のゲームは読み込みません。今のミラノ編のセーブとクイズと旅のことばの記録は消えません。",
+    titleJa: t("以前のミラノ編のセーブ"),
+    impactJa: t("旅行編ごとに保存先を分ける前の、ミラノ編のセーブです。今のゲームは読み込みません。今のミラノ編のセーブとクイズと旅のことばの記録は消えません。"),
     keys: rootSaves,
   });
   const rootNotes = entries.get(LEARNING_KEY);
   if (rootNotes !== undefined) items.push({
     id: "old_milano:learning", lock: null,
-    titleJa: "以前のミラノ編のクイズと旅のことばの記録",
-    impactJa: "旅行編ごとに保存先を分ける前のクイズと旅のことばの記録です。今のゲームは読み込みません。消去すると、その記録と復習の印は戻せません。今のミラノ編のクイズと旅のことばの記録は消えません。",
-    keys: [entry(LEARNING_KEY, rootNotes, "クイズと旅のことばの記録")],
+    titleJa: t("以前のミラノ編のクイズと旅のことばの記録"),
+    impactJa: t("旅行編ごとに保存先を分ける前のクイズと旅のことばの記録です。今のゲームは読み込みません。消去すると、その記録と復習の印は戻せません。今のミラノ編のクイズと旅のことばの記録は消えません。"),
+    keys: [entry(LEARNING_KEY, rootNotes, t("クイズと旅のことばの記録"))],
   });
 
   for (const [journeyId, slot] of [...byJourney].filter(([id]) => !known.has(id)).sort(([a], [b]) => a.localeCompare(b))) {
-    const name = `旅行編「${journeyId}」`;
+    const name = t("旅行編「{id}」", { id: journeyId });
     const lock = { name: slotLockName(journeyPhysicalKey(journeyId, SAVE_KEY)), ownerJa: name };
     const saves = unusedSaves(entries, [...slot.saves.values(), ...slot.backups], ABSENT_JOURNEY_SAVE_JA);
     if (saves.length) items.push({
       id: `removed:${journeyId}:save`, lock,
-      titleJa: `この版にない${name}のセーブ`,
-      impactJa: "この版のゲームにない旅行編のため、読み込みません。その旅行編がある版で開くと使われることがあります。消去すると戻せません。",
+      titleJa: t("この版にない{name}のセーブ", { name }),
+      impactJa: t("この版のゲームにない旅行編のため、読み込みません。その旅行編がある版で開くと使われることがあります。消去すると戻せません。"),
       keys: saves,
     });
     if (slot.learning !== undefined) items.push({
       id: `removed:${journeyId}:learning`, lock,
-      titleJa: `この版にない${name}のクイズと旅のことばの記録`,
-      impactJa: "この版のゲームにない旅行編のクイズと旅のことばの記録です。今のゲームは読み込みません。消去すると、その記録と復習の印は戻せません。",
-      keys: [entry(slot.learning, entries.get(slot.learning)!, "クイズと旅のことばの記録")],
+      titleJa: t("この版にない{name}のクイズと旅のことばの記録", { name }),
+      impactJa: t("この版のゲームにない旅行編のクイズと旅のことばの記録です。今のゲームは読み込みません。消去すると、その記録と復習の印は戻せません。"),
+      keys: [entry(slot.learning, entries.get(slot.learning)!, t("クイズと旅のことばの記録"))],
     });
     if (slot.readLines !== undefined) items.push({
       id: `removed:${journeyId}:read_lines`, lock,
-      titleJa: `この版にない${name}の既読の記録`,
-      impactJa: "この版のゲームにない旅行編で読んだ台詞の記録です（高速送りが止まる所を決めます）。今のゲームは読み込みません。消去すると戻せません。",
-      keys: [entry(slot.readLines, entries.get(slot.readLines)!, "既読の記録")],
+      titleJa: t("この版にない{name}の既読の記録", { name }),
+      impactJa: t("この版のゲームにない旅行編で読んだ台詞の記録です（高速送りが止まる所を決めます）。今のゲームは読み込みません。消去すると戻せません。"),
+      keys: [entry(slot.readLines, entries.get(slot.readLines)!, t("既読の記録"))],
     });
     if (slot.localWords !== undefined) items.push({
       id: `removed:${journeyId}:local_words`, lock,
-      titleJa: `この版にない${name}の覚えたその国の言葉`,
-      impactJa: "この版のゲームにない旅行編で覚えた、その国の言葉の記録です。今のゲームは読み込みません。消去すると戻せません。",
-      keys: [entry(slot.localWords, entries.get(slot.localWords)!, "覚えたその国の言葉")],
+      titleJa: t("この版にない{name}の覚えたその国の言葉", { name }),
+      impactJa: t("この版のゲームにない旅行編で覚えた、その国の言葉の記録です。今のゲームは読み込みません。消去すると戻せません。"),
+      keys: [entry(slot.localWords, entries.get(slot.localWords)!, t("覚えたその国の言葉"))],
     });
     if (slot.memories.length) items.push({
       id: `removed:${journeyId}:memory`, lock,
-      titleJa: `この版にない${name}の旅の思い出`,
-      impactJa: "この版のゲームにない旅行編で、終えた旅を残したものです。今のゲームは読み込みません。消去すると戻せません。",
-      keys: slot.memories.map((key) => entry(key, entries.get(key)!, "旅の思い出")),
+      titleJa: t("この版にない{name}の旅の思い出", { name }),
+      impactJa: t("この版のゲームにない旅行編で、終えた旅を残したものです。今のゲームは読み込みません。消去すると戻せません。"),
+      keys: slot.memories.map((key) => entry(key, entries.get(key)!, t("旅の思い出"))),
     });
   }
   return items;
@@ -270,16 +277,16 @@ export type OldDataRemoval =
  */
 export function removeOldData(storage: KeyedStorage, listing: OldDataListing, chosenIds: readonly string[]): OldDataRemoval {
   const chosen = listing.items.filter((item) => chosenIds.includes(item.id));
-  if (!chosen.length) return { ok: false, message: "消去するデータを選んでください。", removedKeys: [] };
+  if (!chosen.length) return { ok: false, message: t("消去するデータを選んでください。"), removedKeys: [] };
   const keys = chosen.flatMap((item) => item.keys.map((key) => key.key));
   try {
     const now = readDreamscapeEntries(storage);
     const removable = new Set(listOldData(now, listing.context).flatMap((item) => item.keys.map((key) => key.key)));
     if (keys.some((key) => now.get(key) !== listing.values.get(key) || !removable.has(key)))
       return { ok: false, removedKeys: [],
-        message: "一覧を開いた後に保存データが変わったため、何も消去しませんでした。一覧を読み直しました。選んだ内容を確かめてからやり直してください。" };
+        message: t("一覧を開いた後に保存データが変わったため、何も消去しませんでした。一覧を読み直しました。選んだ内容を確かめてからやり直してください。") };
   } catch {
-    return { ok: false, removedKeys: [], message: "保存データを読み取れなかったため、何も消去しませんでした。ブラウザの保存設定を確認してください。" };
+    return { ok: false, removedKeys: [], message: t("保存データを読み取れなかったため、何も消去しませんでした。ブラウザの保存設定を確認してください。") };
   }
   const removedKeys: string[] = [];
   for (const key of keys) {
@@ -287,7 +294,8 @@ export function removeOldData(storage: KeyedStorage, listing: OldDataListing, ch
       storage.removeItem(key);
     } catch {
       return { ok: false, removedKeys,
-        message: `${key} を消去できませんでした。${removedKeys.length ? `その前の${removedKeys.length}個のキーは消去しました。` : "何も消去していません。"}一覧を読み直したので、残っているものを確かめてください。` };
+        message: t("{key} を消去できませんでした。{done}一覧を読み直したので、残っているものを確かめてください。", { key,
+          done: removedKeys.length ? t("その前の{count}個のキーは消去しました。", { count: removedKeys.length }) : t("何も消去していません。") }) };
     }
     removedKeys.push(key);
   }
@@ -308,5 +316,5 @@ export function removeChosenOldData(storage: KeyedStorage, locks: LockManagerLik
 /** Approximate size as the list shows it (UTF-16, rounded up to 0.1 KB). */
 export function formatOldDataSize(chars: number): string {
   const tenths = Math.max(1, Math.ceil((chars * 2) / 102.4));
-  return `約${(tenths / 10).toFixed(1)} KB`;
+  return t("約{size} KB", { size: (tenths / 10).toFixed(1) });
 }

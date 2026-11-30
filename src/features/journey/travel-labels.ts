@@ -1,5 +1,6 @@
 import type { TravelPlace } from "../../content/travel-schemas";
 import type { GameState } from "../../domain/game";
+import { t } from "../../i18n";
 
 /**
  * How the screens name a travel place. The hotel is the couple's own 「ホテル」 rather than its data name (a
@@ -10,9 +11,9 @@ export function placeDisplayName(
   game: { travel: Pick<GameState["travel"], "hotelPlaceId"> },
   place: Pick<TravelPlace, "id" | "nameJa"> | undefined,
 ): string {
-  if (!place) return "不明";
+  if (!place) return t("不明");
   if (place.id !== game.travel.hotelPlaceId) return place.nameJa;
-  return "ホテル";
+  return t("ホテル");
 }
 
 /** A city's map as the screens name its places: its places and its own hotel. */

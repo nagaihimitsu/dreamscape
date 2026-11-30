@@ -321,7 +321,9 @@ INCLUDE modules.ink
 記念に。昔の切符です。もう、どの改札も通れませんが
 # speaker: narrator
 # se: whistle
-笛が鳴った。ムスタファは、列車が見えなくなるまで、帽子のつばに手を当てていた。
+笛が鳴り、列車が動きだした。
+# speaker: narrator
+窓の向こうで、ムスタファは、見えなくなるまで帽子のつばに手を当てていた。
 -> END
 
 === eg_cairo_special_b_ramses_station_claim ===
@@ -362,7 +364,9 @@ INCLUDE modules.ink
     ルクソール行き、まもなく発車いたします。……失礼。もう、放送する係ではないのに
     # speaker: narrator
     # se: whistle
-    笛が鳴った。老人は、列車が見えなくなるまで、そこに立っていた。
+    笛が鳴り、列車が動きだした。
+    # speaker: narrator
+    窓の向こうで、老人は、見えなくなるまでそこに立っていた。
 }
 # background: eg_bg_cairo_night_train
 # ambience: eg_amb_night_train

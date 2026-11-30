@@ -13,6 +13,7 @@ import { eventPlace } from "../../domain/moments";
 import { withNames } from "../romance/names";
 import { albumPages, type AlbumContent, type AlbumPhotoView } from "./album-pages";
 import { formatTravelTime } from "./travel-time";
+import { t } from "../../i18n";
 
 // The journey's moments (2026-11-11 user decision) as pure rules, apart from their screens: the title card when an
 // episode begins, the recap when a saved game is resumed, the packing when the party leaves a city and the credit roll
@@ -242,7 +243,7 @@ export function resumeRecap(game: GameState): ResumeRecap | null {
   const look = lookBackOf(game, subject);
   return {
     cityJa: cityNameJa(game.currentCityId),
-    whenJa: `${game.travel.day}日目 ${formatTravelTime(game.travel.minute)}`,
+    whenJa: t("{day}日目 {time}", { day: game.travel.day, time: formatTravelTime(game.travel.minute) }),
     chapter: {
       titleJa: look.titleJa, descriptionJa: look.descriptionJa,
       ...(look.cityId && look.cityId !== game.currentCityId ? { cityJa: cityNameJa(look.cityId) } : {}),

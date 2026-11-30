@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "ja": "たいち",
+      "en": "Taichi"
+    },
+    {
+      "ja": "あゆみ",
+      "en": "Ayumi"
+    },
+    {
+      "ja": "日本語のみ",
+      "en": "Japanese only"
+    },
+    {
+      "ja": "クイズの問題文と選択肢を日本語訳だけで出します。英語は出しません。",
+      "en": "The quiz is shown in Japanese only, with no English."
+    },
+    {
+      "ja": "やさしい",
+      "en": "Easy"
+    },
+    {
+      "ja": "短い文と身近な言葉で問います（A2程度）。",
+      "en": "Short sentences with everyday words (about A2)."
+    },
+    {
+      "ja": "ふつう",
+      "en": "Normal"
+    },
+    {
+      "ja": "旅先で読む案内くらいの英文です（B1程度）。",
+      "en": "English like the guides you read on a trip (about B1)."
+    },
+    {
+      "ja": "むずかしい",
+      "en": "Hard"
+    },
+    {
+      "ja": "長めの文や言い回しを使います（B2程度）。",
+      "en": "Longer sentences and richer expressions (about B2)."
+    },
+    {
+      "ja": "ゆったり",
+      "en": "Relaxed"
+    },
+    {
+      "ja": "旅の予算が多めです。",
+      "en": "You have a bigger travel budget."
+    },
+    {
+      "ja": "標準の予算で旅をします。",
+      "en": "You travel on a standard budget."
+    },
+    {
+      "ja": "きびしい",
+      "en": "Tight"
+    },
+    {
+      "ja": "旅の予算が少なめです。安い乗り物を選べば、本筋は最後まで回れます。",
+      "en": "You have a smaller travel budget. Choose cheap transport and you can still finish the main story."
+    }
+  ]
+}

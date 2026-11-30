@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import { z } from "zod";
 import { battleAnswerSchema, getBattleContentByHash } from "../../domain/battle";
 import { battles } from "../../content";
@@ -93,7 +94,7 @@ export function loadLearning(storage: StorageLike) {
       raw: null,
       data: fresh(),
       error:
-        "クイズと旅のことばの記録の保存データを確認できないため、上書きせず保護しています。",
+        t(t("クイズと旅のことばの記録の保存データを確認できないため、上書きせず保護しています。")),
     };
   }
 }

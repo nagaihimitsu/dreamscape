@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import { useState } from "react";
 import {
   learningDetails,
@@ -142,18 +143,18 @@ export function EnglishReview({
   return (
     <>
       {allEntries.length > 0 && (
-        <div className="review-views" role="group" aria-label="ノートの見方">
-          <button type="button" className="secondary" aria-pressed={shown === "questions"} onClick={() => setView("questions")}>問題</button>
-          <button type="button" className="secondary" aria-pressed={shown === "words"} onClick={() => setView("words")}>単語帳</button>
+        <div className="review-views" role="group" aria-label={t("ノートの見方")}>
+          <button type="button" className="secondary" aria-pressed={shown === "questions"} onClick={() => setView("questions")}>{t("問題")}</button>
+          <button type="button" className="secondary" aria-pressed={shown === "words"} onClick={() => setView("words")}>{t("単語帳")}</button>
         </div>
       )}
       {shown === "words" ? <WordBook answered={allEntries} /> : <>
-      {!selected && <p>回答済みの問題を振り返れます。復習しても得点は変わりません。</p>}
-      {!allEntries.length && <p>まだ回答済みの問題はありません。</p>}
+      {!selected && <p>{t("回答済みの問題を振り返れます。復習しても得点は変わりません。")}</p>}
+      {!allEntries.length && <p>{t("まだ回答済みの問題はありません。")}</p>}
       {!game.activeBattle &&
         game.battleRecords.some((r) => !recorded.has(r.battleId)) && (
           <p>
-            以前の回答内容は未記録です。新たに回答した問題から振り返れます。
+            {t("以前の回答内容は未記録です。新たに回答した問題から振り返れます。")}
           </p>
         )}
       {allEntries.length > 0 && (
@@ -163,15 +164,15 @@ export function EnglishReview({
             checked={markedOnly}
             onChange={(event) => setMarkedOnly(event.target.checked)}
           />{" "}
-          復習に登録した問題だけ見る
+          {t("復習に登録した問題だけ見る")}
         </label>
       )}
       {markedOnly && entries.length === 0 && (
-        <p>まだ復習に登録した問題はありません。</p>
+        <p>{t("まだ復習に登録した問題はありません。")}</p>
       )}
       {entries.length > 0 && (
         <div className="review-list">
-          <label htmlFor="review-question-picker">回答した問題を選ぶ</label>
+          <label htmlFor="review-question-picker">{t("回答した問題を選ぶ")}</label>
           <select
             id="review-question-picker"
             value={selectedIndex >= 0 ? entries[selectedIndex].question.id : ""}
@@ -179,10 +180,10 @@ export function EnglishReview({
               if (event.target.value) select(event.target.value);
             }}
           >
-            <option value="">問題を選んでください</option>
+            <option value="">{t("問題を選んでください")}</option>
             {entries.map(({ battle, question, questionNumber }) => (
               <option key={`${battle.id}-${question.id}`} value={question.id}>
-                第{questionNumber}問 · {battle.enemyNameJa} · {question.questionEn}
+                {t("第{number}問", { number: questionNumber })} · {battle.enemyNameJa} · {question.questionEn}
               </option>
             ))}
           </select>
@@ -190,26 +191,26 @@ export function EnglishReview({
             <button
               type="button"
               className="secondary"
-              aria-label="前の問題"
+              aria-label={t("前の問題")}
               disabled={selectedIndex <= 0}
               onClick={() => {
                 playSe("ui_page");
                 select(entries[selectedIndex - 1].question.id);
               }}
             >
-              前へ
+              {t("前へ")}
             </button>
             <button
               type="button"
               className="secondary"
-              aria-label={selectedIndex < 0 ? "最初の問題" : "次の問題"}
+              aria-label={selectedIndex < 0 ? t("最初の問題") : t("次の問題")}
               disabled={selectedIndex === entries.length - 1}
               onClick={() => {
                 playSe("ui_page");
                 select(entries[selectedIndex + 1].question.id);
               }}
             >
-              {selectedIndex < 0 ? "最初" : "次へ"}
+              {selectedIndex < 0 ? t("最初") : t("次へ")}
             </button>
           </div>
         </div>
@@ -247,7 +248,7 @@ export function EnglishReview({
                 <InteractiveEnglish
                   text={question.questionEn}
                   vocabulary={question.vocabularyJa}
-                  label="問題文"
+                  label={t("問題文")}
                   onDoubleTap={() => reveal("question")}
                 />
               </h3>
@@ -265,7 +266,7 @@ export function EnglishReview({
                     })
                   }
                 >
-                  {marked ? "復習の登録を解除" : "あとで復習する"}
+                  {marked ? t("復習の登録を解除") : t("あとで復習する")}
                 </button>
                 <ReadAloudButton reader={reader} part="question" text={question.questionEn} />
                 <button
@@ -275,8 +276,8 @@ export function EnglishReview({
                   onClick={() => toggle("question")}
                 >
                   {showTranslation("question")
-                    ? "問題文の訳を閉じる"
-                    : "問題文の訳を見る"}
+                    ? t("問題文の訳を閉じる")
+                    : t("問題文の訳を見る")}
                 </button>
               </div>
               {showTranslation("question") && <p>{tr.questionJa}</p>}
@@ -288,20 +289,20 @@ export function EnglishReview({
                       <InteractiveEnglish
                         text={o.textEn}
                         vocabulary={question.vocabularyJa}
-                        label={`選択肢${o.id}`}
+                        label={t("選択肢{mark}", { mark: o.id })}
                         onDoubleTap={() => reveal(o.id)}
                       />
                     </span>
                     <br />
                     <ReadAloudButton reader={reader} part={o.id} text={o.textEn} />
-                    <TranslationToggle className="review-translation-toggle" open={showTranslation(o.id)} label={`選択肢${o.id}`}
+                    <TranslationToggle className="review-translation-toggle" open={showTranslation(o.id)} label={t("選択肢{mark}", { mark: o.id })}
                       onToggle={() => toggle(o.id)} />
                     {showTranslation(o.id) && <span>{tr.optionsJa[o.id]}</span>}{" "}
                     {answer.optionId === o.id && (
-                      <strong>（選んだ答え）</strong>
+                      <strong>{t("（選んだ答え）")}</strong>
                     )}{" "}
                     {question.correctOptionId === o.id && (
-                      <strong>（正解）</strong>
+                      <strong>{t("（正解）")}</strong>
                     )}
                   </li>
                 ))}
@@ -316,9 +317,9 @@ export function EnglishReview({
               </p>
               {details && (
                 <section>
-                  <h3>英文を確認する</h3>
+                  <h3>{t("英文を確認する")}</h3>
                   <details>
-                    <summary>文の組み立て</summary>
+                    <summary>{t("文の組み立て")}</summary>
                     <dl>
                       {details.segments.map((segment) => (
                         <div key={segment.textEn}>
@@ -335,16 +336,16 @@ export function EnglishReview({
                     >
                       <summary>
                         {item.category === "grammar"
-                          ? "この文法が気になる："
-                          : "この表現の意味："}
+                          ? t("この文法が気になる：")
+                          : t("この表現の意味：")}
                         {item.titleJa}
                       </summary>
                       <p>{item.explanationJa}</p>
                       <details>
-                        <summary>自分でも使ってみる</summary>
+                        <summary>{t("自分でも使ってみる")}</summary>
                         <p lang="en">{item.exampleEn}</p>
                         <details>
-                          <summary>訳を見る</summary>
+                          <summary>{t("訳を見る")}</summary>
                           <p>{item.exampleJa}</p>
                         </details>
                       </details>
@@ -354,7 +355,7 @@ export function EnglishReview({
                           target="_blank"
                           rel="noreferrer"
                         >
-                          英文法の参考資料
+                          {t("英文法の参考資料")}
                         </a>
                       </p>
                       <button
@@ -362,7 +363,7 @@ export function EnglishReview({
                         className="secondary"
                         onClick={() => topic(details.storyId, item.id)}
                       >
-                        {game.heroineName}と確認する
+                        {t("{name}と確認する", { name: game.heroineName })}
                       </button>
                       {learning.data.openTopic === item.id && story && (
                         <div className="learning-story" aria-live="polite">
@@ -381,7 +382,7 @@ export function EnglishReview({
                                 )
                               }
                             >
-                              続きを読む
+                              {t("続きを読む")}
                             </button>
                           )}
                         </div>
