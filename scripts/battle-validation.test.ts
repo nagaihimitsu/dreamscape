@@ -48,4 +48,23 @@ describe("a battle question's reveal", () => {
     expect(revealRegionProblem(quiz, { landmarks: [], assets: tourism.assets }, "quizzes/q.json"))
       .toMatch(/No landmark photo for the revealRegion of smp_mihon_clock_tower_q1: mihon_clock_tower/u);
   });
+
+  it("may name another observation photo of the landmark (revealImageAssetId), only with a region", () => {
+    const quiz = JSON.parse(JSON.stringify(sampleQuiz())) as QuizDefinition;
+    const withPhotos = {
+      landmarks: [{ ...tourism.landmarks[0], observationImageAssetIds: ["smp_img_face"] }] as TourismCatalog["landmarks"],
+      assets: [...tourism.assets, { id: "smp_img_face" }, { id: "smp_img_other" }] as TourismCatalog["assets"],
+    };
+    quiz.questions[0].revealImageAssetId = "smp_img_face";
+    expect(revealRegionProblem(quiz, withPhotos, "quizzes/q.json")).toBeUndefined();
+    // Not one of the landmark's photos (another landmark's, or a photo the observation does not show).
+    quiz.questions[0].revealImageAssetId = "smp_img_other";
+    expect(revealRegionProblem(quiz, withPhotos, "quizzes/q.json"))
+      .toMatch(/^写真の種明かしの写真（revealImageAssetId: smp_img_other）は、観光地 mihon_clock_tower の観察の写真/u);
+    // A photo without a region shows nothing.
+    quiz.questions[0].revealImageAssetId = "smp_img_face";
+    quiz.questions[1].revealImageAssetId = "smp_img_face";
+    expect(revealRegionProblem(quiz, withPhotos, "quizzes/q.json"))
+      .toMatch(/A revealImageAssetId without a revealRegion: smp_mihon_clock_tower_q2/u);
+  });
 });

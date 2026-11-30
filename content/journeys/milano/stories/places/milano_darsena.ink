@@ -24,7 +24,9 @@ INCLUDE modules.ink
 # speaker: milano_tino
 あ、お城の。……ここ、水の音があるから、間違えても目立たないんだ
 # speaker: narrator
-ポケットの中で、青いピックの角が指に当たった。
+こちらのポケットの中で、青いピックの角が指に当たった。
+# speaker: narrator
+取り出すと、{heroine_name}がのぞきこんだ。
 # speaker: heroine
 # item_out: blue_pick
 ねえ、これ。あのケースの跡と、同じ形

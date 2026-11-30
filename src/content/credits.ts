@@ -6,7 +6,7 @@ import ambienceData from "./generated/ambience.json";
 import { landmarks, presentation, tourismAssets } from "./index";
 import { journeyFilesShip, type Journey, type OpeningMovieCredit } from "./journey-catalog";
 import { journeys } from "./journeys";
-import type { LandmarkDefinition, TourismAsset } from "./tourism-schemas";
+import { observationPhotoIds, type LandmarkDefinition, type TourismAsset } from "./tourism-schemas";
 import { soundCatalogSchema, type SoundEntry, type SoundSource } from "./sounds";
 import { musicDataSchema } from "./music";
 import { ambienceDataSchema } from "./ambience";
@@ -81,7 +81,7 @@ export function commonsFileTitle(sourceUrl: string): string | null {
 export function groupPhotoCredits(input: {
   journeys: readonly Pick<Journey, "id" | "nameJa" | "status">[];
   tourismAssets: readonly TourismAsset[];
-  landmarks: readonly Pick<LandmarkDefinition, "nameJa" | "imageAssetId">[];
+  landmarks: readonly Pick<LandmarkDefinition, "nameJa" | "imageAssetId" | "observationImageAssetIds">[];
   backgrounds: Readonly<Record<string, { nameJa: string; imageAssetId?: string }>>;
   imageJourneys: Readonly<Record<string, readonly string[]>>;
 }): JourneyPhotoCredits[] {
@@ -98,7 +98,9 @@ export function groupPhotoCredits(input: {
       throw new Error(`Tourism asset without a journey in the image index: ${asset.id}`);
 
   const landmarkName = new Map<string, string>();
-  for (const landmark of input.landmarks) if (!landmarkName.has(landmark.imageAssetId)) landmarkName.set(landmark.imageAssetId, landmark.nameJa);
+  // A landmark's photos: its own and the further ones its observation shows (observationPhotoIds), under its name.
+  for (const landmark of input.landmarks)
+    for (const assetId of observationPhotoIds(landmark)) if (!landmarkName.has(assetId)) landmarkName.set(assetId, landmark.nameJa);
   const backgroundName = new Map<string, string>();
   for (const background of Object.values(input.backgrounds))
     if (background.imageAssetId && !backgroundName.has(background.imageAssetId)) backgroundName.set(background.imageAssetId, background.nameJa);

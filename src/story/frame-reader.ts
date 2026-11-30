@@ -38,6 +38,8 @@ export interface LetterLine {
 export const STACK_MAX = 40;
 export interface StoryFrame {
   text: string;
+  /** In English play, the line's Japanese (`# ja:`, 2026-11-30): 「日本語訳あり」 shows it when the line is tapped. */
+  japanese?: string;
   speaker: Speaker;
   /** With speaker "person": who says the line (the person's ID). */
   speakerPersonId?: string;
@@ -190,6 +192,7 @@ function readTags(
     if (parsed.unnamed) frame.unnamed = true;
     else delete frame.unnamed;
   }
+  if (parsed.japanese) frame.japanese = parsed.japanese;
   if (parsed.background) frame.background = parsed.background;
   if (parsed.emotion) {
     frame.emotion = parsed.emotion;
@@ -358,6 +361,8 @@ export function readStoryFrame(
   if (!lineRead) {
     delete frame.voiceId;
     delete frame.seId;
+    // The line on screen keeps its Japanese.
+    if (previous?.japanese) frame.japanese = previous.japanese;
   }
   const staging = stageFrame(frame, previous, lineRead);
   for (const key of ["recall", "recallKept", "remembered", "phone", "letter", "quiet", "stand", "itemShow", "itemOut", "leave", "together"] as const)

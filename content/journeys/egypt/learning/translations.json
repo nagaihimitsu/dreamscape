@@ -3,236 +3,236 @@
   "questions": {
     "eg_cairo_great_sphinx_dream_request": {
       "source": {
-        "questionEn": "The guide says the god spoke to the sleeping prince and promised him the kingdom. What did the god ask for in return?",
+        "questionEn": "A prince once slept in my shadow at noon. The stone between my paws says a god came to him in a dream, promised him a kingdom, and asked for one favor in return. What was the favor?",
         "options": [
           {
             "id": "A",
-            "textEn": "A golden statue of the prince, placed in front of the god."
+            "textEn": "To bring a golden crown from the far south and put it on my head."
           },
           {
             "id": "B",
-            "textEn": "Help, because the sand of his holy place was pressing in on him."
+            "textEn": "To make my body taller than the pyramids behind me."
           },
           {
             "id": "C",
-            "textEn": "A new temple on the far side of the Nile, built in one year."
+            "textEn": "To clear away the sand that was pressing in on the holy place."
           }
         ],
-        "correctOptionId": "B"
+        "correctOptionId": "C"
       },
-      "questionJa": "ガイドによると、神は眠っている王子に語りかけ、王国を与えると約束しました。神は見返りに何を求めましたか？",
+      "questionJa": "昔、一人の王子が、真昼にわたしの影で眠った。わたしの前脚の間の石は言う。夢の中で神が王子のもとへ来て、王国を約束し、見返りに一つだけ頼みごとをした、と。その頼みごととは何か。",
       "optionsJa": {
-        "A": "王子の金の像を、神の前に置くこと。",
-        "B": "聖域の砂が神に迫っているので、助けること。",
-        "C": "ナイルの向こう岸に、1年で新しい神殿を建てること。"
+        "A": "遠い南から金の冠を持ってきて、わたしの頭にのせること。",
+        "B": "わたしの体を、後ろのピラミッドより高くすること。",
+        "C": "聖域に迫っていた砂を、取りのけること。"
       }
     },
     "eg_cairo_great_sphinx_dream_request@A2": {
       "source": {
-        "questionEn": "The guide says a god came to the prince in a dream. The god said, 'You will be king.' What did the god want from him?",
+        "questionEn": "A prince slept in my shadow at noon. The stone between my paws says a god came in his dream. The god said, 'You will be king.' Then the god asked for one thing. What was it?",
         "options": [
           {
             "id": "A",
-            "textEn": "A gold statue of the prince in front of the god."
+            "textEn": "A gold crown from the south, for my head."
           },
           {
             "id": "B",
-            "textEn": "Help, because sand was coming over his holy place."
+            "textEn": "A body taller than the pyramids behind me."
           },
           {
             "id": "C",
-            "textEn": "A new temple across the Nile, built in one year."
+            "textEn": "To take away the sand that was covering the holy place."
           }
         ],
-        "correctOptionId": "B"
+        "correctOptionId": "C"
       },
-      "questionJa": "ガイドによると、夢の中で神が王子のところに来ました。神は「おまえは王になる」と言いました。神は王子に何をしてほしかったのですか？",
+      "questionJa": "真昼に、一人の王子がわたしの影で眠った。わたしの前脚の間の石は言う。王子の夢に神が来た。神は「おまえは王になる」と言った。それから、神は一つだけ頼んだ。それは何か。",
       "optionsJa": {
-        "A": "神の前に、王子の金の像を置くこと。",
-        "B": "聖域に砂がかぶさってきているので、助けること。",
-        "C": "ナイルの向こうに、1年で新しい神殿を建てること。"
+        "A": "南から来た金の冠を、わたしの頭に。",
+        "B": "後ろのピラミッドより高い体を。",
+        "C": "聖域にかぶさってきていた砂を、取りのけること。"
       }
     },
     "eg_cairo_great_sphinx_dream_request@B2": {
       "source": {
-        "questionEn": "According to the guide, the god addressed the sleeping prince and pledged him the throne. What did the god request in exchange?",
+        "questionEn": "At midday a prince once dozed in my shade. The stone between my paws relates that a god appeared to him in a dream, pledged him the throne, and sought a single favor in return. What was it?",
         "options": [
           {
             "id": "A",
-            "textEn": "A golden likeness of the prince, set up before the god."
+            "textEn": "That a golden crown be fetched from the distant south and placed upon my head."
           },
           {
             "id": "B",
-            "textEn": "Relief, since the sands of his sanctuary were closing in on him."
+            "textEn": "That my body be raised higher than the pyramids looming behind me."
           },
           {
             "id": "C",
-            "textEn": "A fresh temple on the opposite bank of the Nile, completed within a year."
+            "textEn": "That the sand encroaching on the sanctuary be cleared away."
           }
         ],
-        "correctOptionId": "B"
+        "correctOptionId": "C"
       },
-      "questionJa": "ガイドによると、神は眠っている王子に語りかけ、王位を約束しました。神は引き換えに何を求めましたか？",
+      "questionJa": "昔、真昼に一人の王子が、わたしの陰でまどろんだ。わたしの前脚の間の石が語るところでは、神が夢の中で王子の前に現れ、王位を誓って約束し、見返りにただ一つの頼みごとを求めたという。それは何か。",
       "optionsJa": {
-        "A": "王子の金の像を、神の前に立てること。",
-        "B": "聖域の砂が迫っているので、それから救うこと。",
-        "C": "ナイルの対岸に、1年以内に新しい神殿を完成させること。"
+        "A": "遠い南から金の冠を取り寄せ、わたしの頭の上にのせること。",
+        "B": "わたしの体を、背後にそびえるピラミッドより高く積み上げること。",
+        "C": "聖域に迫ってくる砂を、取りのけること。"
       }
     },
     "eg_cairo_great_sphinx_stele_reused": {
       "source": {
-        "questionEn": "The guide checks her notes: the stone is 3.6 meters tall and made of granite. Where did the king get this stone?",
+        "questionEn": "The stone that stands before me tells a dream. Long before that, it had another job. People walked under it, and on its back are holes where something once turned. What was it?",
         "options": [
           {
             "id": "A",
-            "textEn": "It was cut fresh from a quarry, just for the dream."
+            "textEn": "The stone above the door of King Khafre's temple nearby."
           },
           {
             "id": "B",
-            "textEn": "It was a gift from a foreign king who heard the story."
+            "textEn": "A roof stone from a hall where the pyramid workers ate."
           },
           {
             "id": "C",
-            "textEn": "It was an old door stone from King Khafre's temple nearby."
+            "textEn": "A tall stone by the road that showed travelers the way."
           }
         ],
-        "correctOptionId": "C"
+        "correctOptionId": "A"
       },
-      "questionJa": "ガイドがメモを確かめます。石の高さは3.6メートルで、花崗岩でできています。王はこの石をどこから手に入れたのでしょう？",
+      "questionJa": "わたしの前に立つ石は、夢を語っている。だが、それよりずっと前、あの石には別の仕事があった。人はその下を歩き、石の裏には、かつて何かが回っていた穴がある。あの石は何だったか。",
       "optionsJa": {
-        "A": "夢のためだけに、石切り場から新しく切り出した。",
-        "B": "この話を聞いた外国の王からの贈り物だった。",
-        "C": "近くのカフラー王の神殿の、古い扉の石だった。"
+        "A": "近くにあるカフラー王の神殿の、扉の上の石。",
+        "B": "ピラミッドで働く人たちが食事をした広間の、屋根の石。",
+        "C": "道ばたに立ち、旅人に道を示した背の高い石。"
       }
     },
     "eg_cairo_great_sphinx_stele_reused@A2": {
       "source": {
-        "questionEn": "The guide reads her notes: the stone is 3.6 meters tall. Where did the king get it?",
+        "questionEn": "The stone in front of me tells a dream. Before that, it had a different job. People walked under it. On its back there are holes, and something turned in them. What was it?",
         "options": [
           {
             "id": "A",
-            "textEn": "Workers cut a new stone from a quarry for the dream."
+            "textEn": "The stone over the door of King Khafre's temple near here."
           },
           {
             "id": "B",
-            "textEn": "A king from another country sent it to him as a present."
+            "textEn": "A roof stone from a room where pyramid workers ate."
           },
           {
             "id": "C",
-            "textEn": "It was an old door stone from King Khafre's temple."
+            "textEn": "A tall stone by the road that showed people the way."
           }
         ],
-        "correctOptionId": "C"
+        "correctOptionId": "A"
       },
-      "questionJa": "ガイドがメモを読みます。石の高さは3.6メートルです。王はこれをどこから手に入れたのでしょう？",
+      "questionJa": "わたしの前の石は、夢を語っている。その前、あの石には別の仕事があった。人はその下を歩いた。石の裏には穴があって、その中で何かが回っていた。あの石は何だったか。",
       "optionsJa": {
-        "A": "夢のために、働く人たちが石切り場から新しい石を切り出した。",
-        "B": "ほかの国の王が、贈り物として彼に送った。",
-        "C": "カフラー王の神殿の、古い扉の石だった。"
+        "A": "この近くの、カフラー王の神殿の扉の上の石。",
+        "B": "ピラミッドで働く人たちが食事をした部屋の、屋根の石。",
+        "C": "道ばたに立ち、人に道を示した背の高い石。"
       }
     },
     "eg_cairo_great_sphinx_stele_reused@B2": {
       "source": {
-        "questionEn": "Consulting her notes, the guide explains that the slab is 3.6 meters of granite. Where did the king obtain it?",
+        "questionEn": "The slab before me recounts a dream, yet long before that it served another purpose. People walked beneath it, and its back bears sockets in which something once pivoted. What was it?",
         "options": [
           {
             "id": "A",
-            "textEn": "It was freshly quarried, solely in order to record the dream."
+            "textEn": "The lintel over the doorway of King Khafre's nearby temple."
           },
           {
             "id": "B",
-            "textEn": "A foreign ruler sent it as a gift after hearing the tale."
+            "textEn": "A ceiling block from a hall where the pyramid builders took their meals."
           },
           {
             "id": "C",
-            "textEn": "It was recycled from a doorway of King Khafre's temple."
+            "textEn": "A towering wayside stone that guided travelers along the route."
           }
         ],
-        "correctOptionId": "C"
+        "correctOptionId": "A"
       },
-      "questionJa": "ガイドはメモを見ながら、その石板が3.6メートルの花崗岩だと説明します。王はそれをどこから手に入れたのでしょう？",
+      "questionJa": "わたしの前の石板は夢を物語る。だが、それよりはるか前、あの石は別の役目を果たしていた。人はその下を通り、その裏には、かつて何かが軸で回っていた受け穴がある。あの石は何だったか。",
       "optionsJa": {
-        "A": "夢を記録するためだけに、新しく切り出された。",
-        "B": "この話を聞いた外国の支配者が、贈り物として送った。",
-        "C": "カフラー王の神殿の出入口から、再利用された。"
+        "A": "近くにあるカフラー王の神殿の、入口の上のまぐさ石。",
+        "B": "ピラミッドを造った人たちが食事をとった広間の、天井の石。",
+        "C": "旅人に道筋を示した、道ばたにそびえる石。"
       }
     },
     "eg_cairo_great_sphinx_true_heir": {
       "source": {
-        "questionEn": "'If he was going to be king anyway, why carve a dream about it?' the guide asks. So, was the prince the true heir?",
+        "questionEn": "The prince slept. The king had it carved. Of everything in this story, one thing can never be checked by anyone, not even by me. What is it?",
         "options": [
           {
             "id": "A",
-            "textEn": "No one knows. There is a clue against him, but it is not proof."
+            "textEn": "Whether the stone between my paws was once part of a temple."
           },
           {
             "id": "B",
-            "textEn": "Yes. The dream proves that the gods chose him, so he must be the heir."
+            "textEn": "Whether the prince really had that dream."
           },
           {
             "id": "C",
-            "textEn": "No. The stone itself says that he pushed his older brothers aside."
+            "textEn": "Whether the sand still blows against me today."
           }
         ],
-        "correctOptionId": "A"
+        "correctOptionId": "B"
       },
-      "questionJa": "「どのみち王になるはずだったなら、なぜその夢を彫ったのでしょう？」とガイドが問いかけます。では、王子は本当の跡継ぎだったのでしょうか？",
+      "questionJa": "王子は眠った。王はそれを彫らせた。この話のすべての中で、一つだけ、誰にも確かめられないことがある。わたしにさえも。それは何か。",
       "optionsJa": {
-        "A": "誰にも分からない。彼に不利な手がかりはあるが、証拠ではない。",
-        "B": "そうだ。夢が、神々が彼を選んだことを証明しているので、彼は跡継ぎに違いない。",
-        "C": "違う。石板そのものに、彼が兄たちを押しのけたと書いてある。"
+        "A": "わたしの前脚の間の石が、かつて神殿の一部だったかどうか。",
+        "B": "王子が本当にその夢を見たかどうか。",
+        "C": "今日も砂がわたしに吹きつけているかどうか。"
       }
     },
     "eg_cairo_great_sphinx_true_heir@A2": {
       "source": {
-        "questionEn": "'He was going to be king anyway. So why did he write about a dream?' the guide asks. Was the prince the right person to be the next king?",
+        "questionEn": "The prince slept. Later, as king, he had the stone carved. One thing in this story no one can check, not even me. What is it?",
         "options": [
           {
             "id": "A",
-            "textEn": "No one knows. One thing looks bad for him, but it is not proof."
+            "textEn": "If the stone between my paws was once part of a temple."
           },
           {
             "id": "B",
-            "textEn": "Yes. The dream shows the gods chose him, so it must be true."
+            "textEn": "If the prince really had that dream."
           },
           {
             "id": "C",
-            "textEn": "No. The stone says he pushed his brothers away."
+            "textEn": "If sand still blows over me today."
           }
         ],
-        "correctOptionId": "A"
+        "correctOptionId": "B"
       },
-      "questionJa": "「どのみち王になるはずだった。それなら、なぜ夢のことを書いたのでしょう？」とガイドが問いかけます。王子は、次の王になるべき人だったのでしょうか？",
+      "questionJa": "王子は眠った。後に、王になって、王子は石を彫らせた。この話には、誰にも確かめられないことが一つある。わたしにさえも。それは何か。",
       "optionsJa": {
-        "A": "誰にも分からない。彼に不利に見えることが一つあるが、証拠ではない。",
-        "B": "そうだ。夢が神々が彼を選んだことを示しているので、本当に違いない。",
-        "C": "違う。石板に、彼が兄たちを押しのけたと書いてある。"
+        "A": "わたしの前脚の間の石が、昔は神殿の一部だったか。",
+        "B": "王子が本当にその夢を見たか。",
+        "C": "今日も砂がわたしに吹きつけているか。"
       }
     },
     "eg_cairo_great_sphinx_true_heir@B2": {
       "source": {
-        "questionEn": "'Had he been destined for the throne regardless, why inscribe a dream about it?' the guide wonders. Was the prince, then, the rightful heir?",
+        "questionEn": "The prince slumbered; the king had it carved. In this whole tale, one matter lies beyond anyone's power to verify, mine included. Which is it?",
         "options": [
           {
             "id": "A",
-            "textEn": "It cannot be settled: one clue weighs against him, yet falls short of proof."
+            "textEn": "Whether the slab between my paws once belonged to a temple."
           },
           {
             "id": "B",
-            "textEn": "Certainly; the dream demonstrates divine selection, so he must have been."
+            "textEn": "Whether the prince genuinely experienced that dream."
           },
           {
             "id": "C",
-            "textEn": "No; the stele itself plainly records that he thrust his elder brothers aside."
+            "textEn": "Whether sand continues to drift against me to this day."
           }
         ],
-        "correctOptionId": "A"
+        "correctOptionId": "B"
       },
-      "questionJa": "「いずれにせよ王位に就く運命だったのなら、なぜその夢を刻んだのでしょう？」とガイドは首をかしげます。では、王子は正統な跡継ぎだったのでしょうか？",
+      "questionJa": "王子はまどろみ、王はそれを彫らせた。この物語全体の中で、一つだけ、誰の力でも――わたしの力も含めて――確かめようのないことがある。それはどれか。",
       "optionsJa": {
-        "A": "決着はつけられない。彼に不利な手がかりが一つあるが、証明には届かない。",
-        "B": "もちろんそうだ。夢が神の選びを示しているので、そうだったに違いない。",
-        "C": "違う。石板そのものに、彼が兄たちを押しのけたとはっきり記されている。"
+        "A": "わたしの前脚の間の石板が、かつて神殿のものだったかどうか。",
+        "B": "王子が本当にその夢を見たのかどうか。",
+        "C": "今日に至るまで、砂がわたしに吹き寄せ続けているかどうか。"
       }
     },
     "eg_cairo_gem_ramesses_moves": {
@@ -3587,6 +3587,942 @@
         "A": "彼自身の息子クフ。父の試みを土台にした。",
         "B": "これらのピラミッドを夢でちらりと見た、外国の君主。",
         "C": "王朝が絶えてずっと後の、働き手たち自身。"
+      }
+    },
+    "eg_luxor_hatshepsut_senenmut": {
+      "source": {
+        "questionEn": "'Question one!' Wael reads from the back of his guidebook. 'This temple rises in wide terraces against the cliff. Who designed it?'",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Thutmose I, the queen's father, long before she came to the throne."
+          },
+          {
+            "id": "B",
+            "textEn": "Senenmut, a high official who served as steward of the god Amun."
+          },
+          {
+            "id": "C",
+            "textEn": "The queen herself, who drew every line of the plan alone."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「第1問！」ワーエルが案内書の後ろの頁を読みます。「この神殿は、崖を背に広いテラスを重ねて立っている。設計したのは誰？」",
+      "optionsJa": {
+        "A": "女王の父トトメス1世。女王が王座に就くずっと前に。",
+        "B": "センエンムト。アメン神の家令を務めた、位の高い役人。",
+        "C": "女王自身。設計図の線を、全部ひとりで引いた。"
+      }
+    },
+    "eg_luxor_hatshepsut_senenmut@A2": {
+      "source": {
+        "questionEn": "'Question one!' Wael reads from the back of his guidebook. 'This temple has big terraces in front of the cliff. Who planned it?'",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Thutmose I, the queen's father, many years before she was queen."
+          },
+          {
+            "id": "B",
+            "textEn": "Senenmut, an important man who worked for the god Amun."
+          },
+          {
+            "id": "C",
+            "textEn": "The queen herself. She drew all of the plan alone."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「第1問！」ワーエルが案内書の後ろの頁を読みます。「この神殿には、崖の前に大きなテラスがある。設計したのは誰？」",
+      "optionsJa": {
+        "A": "女王の父トトメス1世。女王が女王になる何年も前に。",
+        "B": "センエンムト。アメン神のために働いた、えらい人。",
+        "C": "女王自身。設計図を全部ひとりで描いた。"
+      }
+    },
+    "eg_luxor_hatshepsut_senenmut@B2": {
+      "source": {
+        "questionEn": "'Question one!' Wael reads aloud from the back of his guidebook. 'This temple climbs the foot of the cliff in broad terraces. Who was its architect?'",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Thutmose I, the queen's father, long before she ever took the throne."
+          },
+          {
+            "id": "B",
+            "textEn": "Senenmut, a senior official who acted as steward of the god Amun."
+          },
+          {
+            "id": "C",
+            "textEn": "The queen herself, who sketched every line of the plan unaided."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「第1問！」ワーエルが案内書の後ろの頁を声に出して読みます。「この神殿は、崖のふもとを広いテラスで上っていく。設計者は誰？」",
+      "optionsJa": {
+        "A": "女王の父トトメス1世。女王が王座に就くより、ずっと前に。",
+        "B": "センエンムト。アメン神の家令を務めた、高い位の役人。",
+        "C": "女王自身。人の手を借りずに、設計図の線を全部引いた。"
+      }
+    },
+    "eg_luxor_hatshepsut_punt": {
+      "source": {
+        "questionEn": "Nour takes the guidebook and reads slowly. 'Question two. On a wall of the middle terrace, the queen's ships sail to a faraway land. Which land was it?'",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Crete, an island far away across the sea to the north."
+          },
+          {
+            "id": "B",
+            "textEn": "Persia, a kingdom far beyond the desert to the east."
+          },
+          {
+            "id": "C",
+            "textEn": "Punt, a land that may have been near today's Eritrea."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "ヌールが案内書を受け取って、ゆっくり読みます。「第2問。中段のテラスの壁で、女王の船が遠い国へ向かっている。それは、どの国？」",
+      "optionsJa": {
+        "A": "クレタ。北の海をはるかに越えた島。",
+        "B": "ペルシャ。東の砂漠のはるか向こうの王国。",
+        "C": "プント。今のエリトリアのあたりにあったかもしれない国。"
+      }
+    },
+    "eg_luxor_hatshepsut_punt@A2": {
+      "source": {
+        "questionEn": "Nour takes the guidebook and reads slowly. 'Question two. On a wall here, the queen's ships go to a land far away. Which land?'",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Crete, an island far away over the sea to the north."
+          },
+          {
+            "id": "B",
+            "textEn": "Persia, a country far away past the desert to the east."
+          },
+          {
+            "id": "C",
+            "textEn": "Punt, a land that was maybe near Eritrea today."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "ヌールが案内書を受け取って、ゆっくり読みます。「第2問。ここの壁で、女王の船が遠くの国へ行く。どの国？」",
+      "optionsJa": {
+        "A": "クレタ。北の海の向こうの、遠い島。",
+        "B": "ペルシャ。東の砂漠の向こうの、遠い国。",
+        "C": "プント。たぶん、今のエリトリアの近くにあった国。"
+      }
+    },
+    "eg_luxor_hatshepsut_punt@B2": {
+      "source": {
+        "questionEn": "Nour takes the guidebook and reads with care. 'Question two. On a wall of the middle terrace, the queen's fleet sets sail for a distant land. Which land was it?'",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Crete, an island lying far across the sea to the north."
+          },
+          {
+            "id": "B",
+            "textEn": "Persia, a kingdom stretching far beyond the eastern desert."
+          },
+          {
+            "id": "C",
+            "textEn": "Punt, a land thought to have lain near present-day Eritrea."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "ヌールが案内書を受け取って、ていねいに読みます。「第2問。中段のテラスの壁で、女王の船団が遠い国へ船出する。それは、どの国？」",
+      "optionsJa": {
+        "A": "クレタ。北の海のはるか向こうにある島。",
+        "B": "ペルシャ。東の砂漠のはるか先まで広がる王国。",
+        "C": "プント。今のエリトリアの近くにあったと考えられている国。"
+      }
+    },
+    "eg_luxor_hatshepsut_broken_statues": {
+      "source": {
+        "questionEn": "Wael stares at the two papers for a long time. 'So why were so many of her statues broken at the neck, the waist and the knees?'",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "It was an old ritual to stop a statue's power, also done to other kings' statues."
+          },
+          {
+            "id": "B",
+            "textEn": "The next king hated her so much that he wanted every part of her smashed."
+          },
+          {
+            "id": "C",
+            "textEn": "Later, people cut them at those points to carry the stone away for buildings."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "ワーエルは、二枚の資料を長いあいだ見つめています。「じゃあ、どうして女王の像の多くは、首と腰とひざで割られていたんだ？」",
+      "optionsJa": {
+        "A": "像の力を止める古い儀式だった。ほかの王の像にもされた。",
+        "B": "次の王が女王をひどく憎み、体のどこもかも粉々にしたかった。",
+        "C": "後の時代に人々が、建物に使う石を運ぶため、そこで切った。"
+      }
+    },
+    "eg_luxor_hatshepsut_broken_statues@A2": {
+      "source": {
+        "questionEn": "Wael looks at the two papers for a long time. 'So why did so many of her statues break at the neck, the waist and the knees?'",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "It was an old way to stop the power of a statue. It was done to other kings, too."
+          },
+          {
+            "id": "B",
+            "textEn": "The next king hated her a lot, so he wanted to break every part of her."
+          },
+          {
+            "id": "C",
+            "textEn": "Later, people cut them there to take the stone away for buildings."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "ワーエルは、二枚の資料を長いあいだ見ています。「じゃあ、どうして女王の像の多くは、首と腰とひざで割れたんだ？」",
+      "optionsJa": {
+        "A": "像の力を止める昔のやり方だった。ほかの王にもされた。",
+        "B": "次の王が女王をとても憎んでいて、体を全部こわしたかった。",
+        "C": "後の時代に人々が、建物に使う石を持っていくため、そこで切った。"
+      }
+    },
+    "eg_luxor_hatshepsut_broken_statues@B2": {
+      "source": {
+        "questionEn": "Wael studies the two papers for a long moment. 'Then why were so many of her statues broken at the neck, the waist and the knees?'",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "It was an ancient rite to deactivate a statue, performed on other kings' statues as well."
+          },
+          {
+            "id": "B",
+            "textEn": "Her successor loathed her so deeply that he wanted every part of her shattered."
+          },
+          {
+            "id": "C",
+            "textEn": "Later generations cut them at those points to haul the stone off for building."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "ワーエルは、二枚の資料をしばらくじっくり見ています。「では、なぜ女王の像の多くは、首と腰とひざで割られていたのか？」",
+      "optionsJa": {
+        "A": "像を働かなくする古代の儀式で、ほかの王の像にも行われた。",
+        "B": "後を継いだ王が女王をひどく嫌い、体のどこもかも砕きたかった。",
+        "C": "後の世代が、建てる物のために石を運び出そうと、そこで切った。"
+      }
+    },
+    "eg_luxor_deir_el_medina_grain_pay": {
+      "source": {
+        "questionEn": "'In our story, the king's men bring the workers their wages,' Rasha tells the children. 'Who remembers what they got?' What were the royal tomb builders paid with?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Gold rings, handed out by the king himself."
+          },
+          {
+            "id": "B",
+            "textEn": "Rations of grain, given out by the officials."
+          },
+          {
+            "id": "C",
+            "textEn": "Fields by the Nile for their families to work."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「わたしたちのお話では、王さまの家来が、職人たちに賃金を届けます」とラシャは子どもたちに言います。「職人たちが何をもらったか、覚えている人は？」。王の墓を造った人たちは、何で給料を払われたでしょう？",
+      "optionsJa": {
+        "A": "金の指輪。王さま自らが手渡した。",
+        "B": "穀物の配給。役人が配った。",
+        "C": "ナイルのほとりの畑。家族が耕すためのもの。"
+      }
+    },
+    "eg_luxor_deir_el_medina_grain_pay@A2": {
+      "source": {
+        "questionEn": "'In our story, the king's men give the workers their wages,' Rasha says. 'What were they?' What did the tomb builders get for their work?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Gold rings from the king's own hands."
+          },
+          {
+            "id": "B",
+            "textEn": "Grain, given out by the king's officials."
+          },
+          {
+            "id": "C",
+            "textEn": "Fields near the Nile for their families."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「わたしたちのお話では、王さまの家来が、職人たちに賃金を渡します」とラシャは言います。「それは何だった？」。墓を造った人たちは、働いた分として何をもらったでしょう？",
+      "optionsJa": {
+        "A": "王さま自身の手からの、金の指輪。",
+        "B": "穀物。王さまの役人が配った。",
+        "C": "家族のための、ナイルの近くの畑。"
+      }
+    },
+    "eg_luxor_deir_el_medina_grain_pay@B2": {
+      "source": {
+        "questionEn": "'In our story, the king's men arrive with the workers' wages,' Rasha prompts the children. 'Who can tell me what those wages were?' How were the builders of the royal tombs paid?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "In gold rings, bestowed by the king in person."
+          },
+          {
+            "id": "B",
+            "textEn": "In grain rations, distributed by officials."
+          },
+          {
+            "id": "C",
+            "textEn": "In plots of land by the Nile for their families to cultivate."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「わたしたちのお話では、王さまの家来が、職人たちの賃金を持ってやって来ます」とラシャは子どもたちをうながします。「その賃金が何だったか、言える人は？」。王の墓を造った人たちは、どのように給料を払われたでしょう？",
+      "optionsJa": {
+        "A": "金の指輪で。王さまがじきじきに授けた。",
+        "B": "穀物の配給で。役人が配った。",
+        "C": "ナイルのほとりの区画の土地で。家族が耕すためのもの。"
+      }
+    },
+    "eg_luxor_deir_el_medina_we_are_hungry": {
+      "source": {
+        "questionEn": "Rasha reads the papyrus twice. 'So they stopped work,' she says quietly. 'But I am sure they did it politely.' As the workers went past the guard post, what did they shout?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "'Long live the king!' to show they were still loyal."
+          },
+          {
+            "id": "B",
+            "textEn": "'We are hungry!' because their grain had not come."
+          },
+          {
+            "id": "C",
+            "textEn": "'The tomb is finished!' so they could go home early."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "ラシャはパピルスを2回読みます。「じゃあ、仕事はやめたのね」と静かに言います。「でも、きっと礼儀正しくやったはず」。見張りの所を通るとき、職人たちは何と叫んだでしょう？",
+      "optionsJa": {
+        "A": "「王さま万歳！」。まだ忠実だと示すため。",
+        "B": "「私たちは飢えている！」。穀物が届いていなかったから。",
+        "C": "「墓ができた！」。早く家に帰れるように。"
+      }
+    },
+    "eg_luxor_deir_el_medina_we_are_hungry@A2": {
+      "source": {
+        "questionEn": "Rasha reads the paper again. 'OK, they stopped work,' she says. 'But they were polite, I'm sure.' What did the workers shout at the guard post?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "'Long live the king!' They still loved him."
+          },
+          {
+            "id": "B",
+            "textEn": "'We are hungry!' Their grain did not come."
+          },
+          {
+            "id": "C",
+            "textEn": "'The tomb is finished!' They wanted to go home."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "ラシャはもう一度紙を読みます。「わかった、仕事はやめた」と言います。「でも、きっと礼儀正しかった」。職人たちは、見張りの所で何と叫んだでしょう？",
+      "optionsJa": {
+        "A": "「王さま万歳！」。まだ王さまが好きだった。",
+        "B": "「私たちは飢えている！」。穀物が来なかった。",
+        "C": "「墓ができた！」。家に帰りたかった。"
+      }
+    },
+    "eg_luxor_deir_el_medina_we_are_hungry@B2": {
+      "source": {
+        "questionEn": "Rasha reads the papyrus a second time. 'Very well, they downed tools,' she concedes softly. 'But surely they did so respectfully.' What did the workers cry out as they filed past the guard post?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "'Long live the king!', to prove their loyalty was unshaken."
+          },
+          {
+            "id": "B",
+            "textEn": "'We are hungry!', since their grain had failed to arrive."
+          },
+          {
+            "id": "C",
+            "textEn": "'The tomb is complete!', so that they might go home early."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "ラシャはパピルスをもう一度読みます。「いいでしょう、仕事は放り出した」と小さな声でしぶしぶ認めます。「でも、きっとうやうやしくやったはずです」。見張りの所を列になって通るとき、職人たちは何と叫んだでしょう？",
+      "optionsJa": {
+        "A": "「王さま万歳！」。忠誠が揺るがないと示すため。",
+        "B": "「私たちは飢えている！」。穀物が届かなかったから。",
+        "C": "「墓が完成した！」。早く家に帰れるように。"
+      }
+    },
+    "eg_luxor_deir_el_medina_to_pharaoh": {
+      "source": {
+        "questionEn": "'Then the officials paid the grain, and everyone went back to work,' Rasha says. 'That is where our story ends.' What really happened after the grain was paid?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The workers went back to the tombs and never stopped work again."
+          },
+          {
+            "id": "B",
+            "textEn": "Days later they sat down again, refused to go home, and wanted to complain to the pharaoh himself."
+          },
+          {
+            "id": "C",
+            "textEn": "The king sent soldiers, and new workers were brought from the north."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「それから役人が穀物を払って、みんな仕事に戻りました」とラシャは言います。「わたしたちのお話は、そこで終わります」。穀物が払われた後、本当は何が起きたでしょう？",
+      "optionsJa": {
+        "A": "職人たちは墓に戻り、二度と仕事をやめなかった。",
+        "B": "数日後にまた座り込み、家に帰るのを拒み、ファラオ本人に訴えたいと言った。",
+        "C": "王が兵士を送り、北から新しい職人が連れてこられた。"
+      }
+    },
+    "eg_luxor_deir_el_medina_to_pharaoh@A2": {
+      "source": {
+        "questionEn": "'Then the grain came, and they all went back to work,' Rasha says. 'Our story ends there.' What really happened after the grain was paid?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "They went back to the tombs and never stopped work again."
+          },
+          {
+            "id": "B",
+            "textEn": "Days later they stopped again, did not go home, and wanted to tell the pharaoh."
+          },
+          {
+            "id": "C",
+            "textEn": "The king sent soldiers and brought new workers from the north."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「それから穀物が来て、みんな仕事に戻りました」とラシャは言います。「お話はそこで終わり」。穀物が払われた後、本当は何が起きたでしょう？",
+      "optionsJa": {
+        "A": "墓に戻り、二度と仕事をやめなかった。",
+        "B": "数日後にまた仕事をやめ、家に帰らず、ファラオに伝えたいと言った。",
+        "C": "王が兵士を送り、北から新しい職人を連れてきた。"
+      }
+    },
+    "eg_luxor_deir_el_medina_to_pharaoh@B2": {
+      "source": {
+        "questionEn": "'Whereupon the officials paid the grain and everyone returned to work,' Rasha says. 'And there our story concludes.' What actually happened once the grain had been paid?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The workers returned to the tombs and never again laid down their tools."
+          },
+          {
+            "id": "B",
+            "textEn": "Within days they staged another sit-in, refused to return to the village, and demanded to take their case directly to the pharaoh."
+          },
+          {
+            "id": "C",
+            "textEn": "The king deployed soldiers, and replacement workers were brought in from the north."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「そこで役人が穀物を払い、みんな仕事に戻りました」とラシャは言います。「そして、わたしたちのお話は幕を閉じます」。穀物が払われた後、実際には何が起きたでしょう？",
+      "optionsJa": {
+        "A": "職人たちは墓に戻り、二度と道具を置かなかった。",
+        "B": "数日のうちにまた座り込みを行い、村へ戻るのを拒み、ファラオに直に訴え出ることを強く求めた。",
+        "C": "王が兵士を配備し、代わりの職人が北から連れてこられた。"
+      }
+    },
+    "eg_cairo_serapeum_coptic": {
+      "source": {
+        "questionEn": "'He did not come to Egypt to dig,' the woman says, tapping her notebook. In 1850, what had Mariette come to Egypt to do?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "To find and buy old Coptic manuscripts for the Louvre."
+          },
+          {
+            "id": "B",
+            "textEn": "To look for the lost tombs of the sacred Apis bulls."
+          },
+          {
+            "id": "C",
+            "textEn": "To draw the Step Pyramid for a book about Egypt."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「あの人は、掘るためにエジプトへ来たんじゃないの」と、女性は手帳を軽くたたきながら言います。1850年、マリエットは何をしにエジプトへ来ていたのでしょう？",
+      "optionsJa": {
+        "A": "ルーヴル美術館のために、古いコプト語の写本を探して買うため。",
+        "B": "聖なる牛アピスの、失われた墓を探すため。",
+        "C": "エジプトについての本のために、階段ピラミッドを描くため。"
+      }
+    },
+    "eg_cairo_serapeum_coptic@A2": {
+      "source": {
+        "questionEn": "'He did not come here to dig,' the woman says. Why did Mariette come to Egypt in 1850?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "To buy old handwritten Coptic books for the Louvre."
+          },
+          {
+            "id": "B",
+            "textEn": "To look for the lost tombs of the holy Apis bulls."
+          },
+          {
+            "id": "C",
+            "textEn": "To draw the Step Pyramid for a book about Egypt."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「あの人は、ここへ掘りに来たんじゃないの」と女性は言います。マリエットは、なぜ1850年にエジプトへ来たのでしょう？",
+      "optionsJa": {
+        "A": "ルーヴル美術館のために、古い手書きのコプト語の本を買うため。",
+        "B": "聖なる牛アピスの、失われた墓を探すため。",
+        "C": "エジプトについての本のために、階段ピラミッドを描くため。"
+      }
+    },
+    "eg_cairo_serapeum_coptic@B2": {
+      "source": {
+        "questionEn": "'Digging was never his errand,' the woman remarks, tapping her notebook. What had brought Mariette to Egypt in 1850?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "A mission to seek out and purchase Coptic manuscripts for the Louvre."
+          },
+          {
+            "id": "B",
+            "textEn": "A search for the long-lost burial vaults of the sacred Apis bulls."
+          },
+          {
+            "id": "C",
+            "textEn": "A commission to sketch the Step Pyramid for a survey of Egypt."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「掘ることは、あの人の用向きではなかった」と、女性は手帳を軽くたたきながら言います。1850年、マリエットをエジプトへ来させたものは何だったのでしょう？",
+      "optionsJa": {
+        "A": "ルーヴル美術館のために、コプト語の写本を探し出して買い入れる任務。",
+        "B": "長く失われていた、聖なる牛アピスの埋葬の地下室の探索。",
+        "C": "エジプトの調査書のために、階段ピラミッドをスケッチする仕事の依頼。"
+      }
+    },
+    "eg_cairo_serapeum_sphinx_head": {
+      "source": {
+        "questionEn": "'So how does a man looking for books end up under the sand?' she asks. What led Mariette to these underground galleries?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "A map he found inside one of the Coptic manuscripts."
+          },
+          {
+            "id": "B",
+            "textEn": "A hole that opened in the ground after a heavy rain."
+          },
+          {
+            "id": "C",
+            "textEn": "A sphinx's head in the sand, and the line of sphinxes behind it."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "「じゃあ、本を探していた人が、どうして砂の下に行き着くの？」と彼女は尋ねます。マリエットをこの地下の回廊へ導いたものは何でしょう？",
+      "optionsJa": {
+        "A": "コプト語の写本の一つの中で見つけた地図。",
+        "B": "大雨の後に地面に開いた穴。",
+        "C": "砂の中のスフィンクスの頭と、その後ろに並ぶスフィンクスの列。"
+      }
+    },
+    "eg_cairo_serapeum_sphinx_head@A2": {
+      "source": {
+        "questionEn": "'How did a man who wanted books find this place?' she asks. What showed Mariette the way here?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "A map he found inside an old Coptic book."
+          },
+          {
+            "id": "B",
+            "textEn": "A hole in the ground that opened after heavy rain."
+          },
+          {
+            "id": "C",
+            "textEn": "The head of a sphinx in the sand, and more sphinxes in a line."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "「本が欲しかった人が、どうやってこの場所を見つけたの？」と彼女は尋ねます。マリエットに、ここへの道を示したものは何でしょう？",
+      "optionsJa": {
+        "A": "古いコプト語の本の中で見つけた地図。",
+        "B": "大雨の後に開いた、地面の穴。",
+        "C": "砂の中のスフィンクスの頭と、一列に並ぶほかのスフィンクス。"
+      }
+    },
+    "eg_cairo_serapeum_sphinx_head@B2": {
+      "source": {
+        "questionEn": "'How does a hunter of manuscripts wind up beneath the sand?' she wonders aloud. What drew Mariette down into these galleries?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "A map he discovered tucked inside one of the Coptic manuscripts."
+          },
+          {
+            "id": "B",
+            "textEn": "A shaft that opened in the ground after an unusually heavy rain."
+          },
+          {
+            "id": "C",
+            "textEn": "A sphinx's head jutting from a dune, and the buried avenue behind it."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "「写本を探し求める人が、どうして砂の下に行き着くのかしら」と、彼女は声に出して不思議がります。マリエットをこの回廊へ引き寄せたものは何でしょう？",
+      "optionsJa": {
+        "A": "コプト語の写本の一つにはさみ込まれていた地図。",
+        "B": "いつになく激しい雨の後に地面に開いた縦穴。",
+        "C": "砂丘から突き出たスフィンクスの頭と、その後ろの埋もれた参道。"
+      }
+    },
+    "eg_cairo_serapeum_lost_notes": {
+      "source": {
+        "questionEn": "'If he had written it down, we would be able to read it,' she insists. Put the two records together. Why do so few of Mariette's own notes remain?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "He never wrote anything down; he only cared about the coffins."
+          },
+          {
+            "id": "B",
+            "textEn": "He wrote notes, but a flood destroyed many, and his diary was never returned."
+          },
+          {
+            "id": "C",
+            "textEn": "He wrote only in Coptic, so no one has been able to read his notes."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「書き留めていたなら、読めるはずでしょう」と彼女は言い張ります。二つの記録を合わせてください。マリエット自身の記録が、これほど少ししか残っていないのはなぜでしょう？",
+      "optionsJa": {
+        "A": "何も書き留めなかった。棺のことしか気にかけていなかった。",
+        "B": "記録は書いたが、洪水が多くを失わせ、日誌は返されなかった。",
+        "C": "コプト語でしか書かなかったので、誰も記録を読めずにいる。"
+      }
+    },
+    "eg_cairo_serapeum_lost_notes@A2": {
+      "source": {
+        "questionEn": "'If he wrote it, we could read it,' she says. Think about the two records together. Why are so few of Mariette's notes left?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "He never wrote anything; he only cared about the coffins."
+          },
+          {
+            "id": "B",
+            "textEn": "He wrote notes, but a flood took many, and his diary never came back."
+          },
+          {
+            "id": "C",
+            "textEn": "He wrote only in Coptic, so nobody can read his notes."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「書いたのなら、読めるはず」と彼女は言います。二つの記録を合わせて考えてください。マリエットの記録が少ししか残っていないのはなぜでしょう？",
+      "optionsJa": {
+        "A": "何も書かなかった。棺のことしか気にかけていなかった。",
+        "B": "記録は書いたが、洪水が多くを奪い、日誌は戻ってこなかった。",
+        "C": "コプト語でしか書かなかったので、誰も記録を読めない。"
+      }
+    },
+    "eg_cairo_serapeum_lost_notes@B2": {
+      "source": {
+        "questionEn": "'Had he written it down, we could read it today,' she maintains. Taking both records together, why do so few of Mariette's own notes survive?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "He never committed anything to paper; the coffins were all he cared about."
+          },
+          {
+            "id": "B",
+            "textEn": "He did write, but a flood ruined much of it, and his diary was never returned."
+          },
+          {
+            "id": "C",
+            "textEn": "He wrote solely in Coptic, so his notes have remained unreadable to this day."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「書き留めていたなら、今日でも読めたはずよ」と彼女は主張します。二つの記録を合わせると、マリエット自身の記録がこれほど少ししか残っていないのはなぜでしょう？",
+      "optionsJa": {
+        "A": "何一つ紙に書き留めなかった。棺のことしか気にかけていなかった。",
+        "B": "書きはしたが、洪水がその多くをだめにし、日誌は返されなかった。",
+        "C": "コプト語だけで書いたので、記録は今日まで読めないままになっている。"
+      }
+    },
+    "eg_cairo_ramses_station_square_name": {
+      "source": {
+        "questionEn": "'Since when?' she asks. In 1955, the giant statue of Ramesses II was set up in the square outside Cairo's main station. What happened to the square then?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "It was named after Nasser, the prime minister who brought the statue there."
+          },
+          {
+            "id": "B",
+            "textEn": "It was renamed Ramses Square. Before that, it was called Bab al-Hadid Square."
+          },
+          {
+            "id": "C",
+            "textEn": "It was closed to cars, so that people could walk all the way around the king."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「いつから、ですか」と彼女が聞きます。1955年、ラムセス2世の巨大な像が、カイロの中央駅の前の広場に据えられました。そのあと、広場はどうなったでしょう？",
+      "optionsJa": {
+        "A": "像を運ばせた首相、ナセルにちなんで名づけられた。",
+        "B": "「ラムセス広場」と名を変えた。それまでは、バーブ・アル＝ハディード広場と呼ばれていた。",
+        "C": "人が王の周りをぐるりと歩けるよう、車が入れなくなった。"
+      }
+    },
+    "eg_cairo_ramses_station_square_name@A2": {
+      "source": {
+        "questionEn": "'Since when?' she asks. In 1955, a very big statue of King Ramesses II came to the square in front of Cairo's main station. What happened to the square?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "It got the name of Nasser, the leader who brought the statue."
+          },
+          {
+            "id": "B",
+            "textEn": "It got a new name, Ramses Square. Its old name was Bab al-Hadid Square."
+          },
+          {
+            "id": "C",
+            "textEn": "Cars could not go there any more, so people walked around the king."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「いつから、ですか」と彼女が聞きます。1955年、ラムセス2世王のとても大きな像が、カイロの中央駅の前の広場に来ました。広場はどうなったでしょう？",
+      "optionsJa": {
+        "A": "像を運ばせた指導者、ナセルの名前がついた。",
+        "B": "「ラムセス広場」という新しい名前がついた。昔の名前はバーブ・アル＝ハディード広場だった。",
+        "C": "車がもう入れなくなり、人が王の周りを歩いた。"
+      }
+    },
+    "eg_cairo_ramses_station_square_name@B2": {
+      "source": {
+        "questionEn": "'Since when, exactly?' she asks. In 1955 the colossal statue of Ramesses II was erected in the square outside Cairo's main railway station. What became of the square?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "It was named in honour of Nasser, the prime minister who had the statue brought there."
+          },
+          {
+            "id": "B",
+            "textEn": "It was renamed Ramses Square; until then it had been known as Bab al-Hadid Square."
+          },
+          {
+            "id": "C",
+            "textEn": "It was closed to traffic so that pedestrians could circle the king freely."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「いつから、ですか。正確には」と彼女が聞きます。1955年、ラムセス2世の巨像が、カイロの中央駅の前の広場に建てられました。広場はどうなったでしょう？",
+      "optionsJa": {
+        "A": "像を運ばせた首相ナセルをたたえて、その名がつけられた。",
+        "B": "「ラムセス広場」と改名された。それまではバーブ・アル＝ハディード広場として知られていた。",
+        "C": "歩く人が自由に王の周りを回れるよう、車の通行が止められた。"
+      }
+    },
+    "eg_cairo_ramses_station_what_harmed": {
+      "source": {
+        "questionEn": "Mustafa reads the paper twice. 'Protect him? From what?' In the years before 2006, what was harming the statue in the square?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Water from the fountain at its feet, which slowly cracked the stone."
+          },
+          {
+            "id": "B",
+            "textEn": "The station's loudspeakers, so loud that they shook the stone day and night."
+          },
+          {
+            "id": "C",
+            "textEn": "Dirty air from the traffic, and the constant shaking of cars and the metro."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "ムスタファは資料を二度読みます。「守る？　何から」。2006年までの間、広場の像を傷つけていたものは何だったでしょう？",
+      "optionsJa": {
+        "A": "足もとの噴水の水。少しずつ石にひびを入れた。",
+        "B": "駅の拡声器。大きな音で、昼も夜も石を揺らした。",
+        "C": "車の行き来で汚れた空気と、車や地下鉄の絶え間ない揺れ。"
+      }
+    },
+    "eg_cairo_ramses_station_what_harmed@A2": {
+      "source": {
+        "questionEn": "Mustafa reads the paper two times. 'Keep him safe? Safe from what?' Before 2006, what was hurting the statue in the square?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Water from the fountain under it. The water broke the stone little by little."
+          },
+          {
+            "id": "B",
+            "textEn": "The station's loudspeakers. They were so loud that the stone shook all day."
+          },
+          {
+            "id": "C",
+            "textEn": "Dirty air from cars, and the shaking from cars and trains under the ground."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "ムスタファは資料を2回読みます。「安全に？　何から」。2006年より前、広場の像を傷つけていたものは何でしょう？",
+      "optionsJa": {
+        "A": "像の下の噴水の水。水が少しずつ石を壊した。",
+        "B": "駅の拡声器。音が大きすぎて、一日じゅう石が揺れた。",
+        "C": "車の汚れた空気と、車や地下を走る列車の揺れ。"
+      }
+    },
+    "eg_cairo_ramses_station_what_harmed@B2": {
+      "source": {
+        "questionEn": "Mustafa reads the document a second time. 'Protect him? From what, precisely?' In the years leading up to 2006, what was damaging the statue in the square?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Seepage from the fountain at its base, gradually fracturing the granite."
+          },
+          {
+            "id": "B",
+            "textEn": "The station's loudspeakers, whose volume made the stone tremble around the clock."
+          },
+          {
+            "id": "C",
+            "textEn": "Corrosive pollution from traffic, combined with incessant vibration from vehicles and the metro."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "ムスタファは資料をもう一度読みます。「守る？　正確には、何から」。2006年に至るまでの間、広場の像を傷めていたものは何でしょう？",
+      "optionsJa": {
+        "A": "土台の噴水からしみ出す水。少しずつ花崗岩を割っていった。",
+        "B": "駅の拡声器。その音量が、昼も夜も石を震わせた。",
+        "C": "車の行き来による腐食性の汚染と、車両や地下鉄の絶え間ない振動。"
+      }
+    },
+    "eg_cairo_ramses_station_iron_gate": {
+      "source": {
+        "questionEn": "'One more, before your train,' Mustafa says. Youssef Chahine's 1958 film Cairo Station has an Arabic title too: Bab al-Hadid, or the Iron Gate. What else was called by that name?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The square in front of the station, before it became Ramses Square."
+          },
+          {
+            "id": "B",
+            "textEn": "The statue of Ramesses II, because of the iron bars inside its body."
+          },
+          {
+            "id": "C",
+            "textEn": "The gate of the Citadel, where the story of the film comes to an end."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「列車の前に、もう一つ」とムスタファが言います。ユーセフ・シャヒーン監督の1958年の映画『カイロ駅』には、アラビア語の題もあります。『バーブ・アル＝ハディード』、つまり「鉄の門」です。ほかに、その名前で呼ばれていたものは何でしょう？",
+      "optionsJa": {
+        "A": "ラムセス広場になる前の、駅前の広場。",
+        "B": "体の中に鉄の棒が入っている、ラムセス2世の像。",
+        "C": "映画の話が終わる場所、シタデルの門。"
+      }
+    },
+    "eg_cairo_ramses_station_iron_gate@A2": {
+      "source": {
+        "questionEn": "'One more question, before your train,' Mustafa says. The 1958 film Cairo Station has an Arabic name too: Bab al-Hadid, or the Iron Gate. What other place had that name?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The square in front of the station, before its new name, Ramses Square."
+          },
+          {
+            "id": "B",
+            "textEn": "The statue of Ramesses II, because there are iron bars inside it."
+          },
+          {
+            "id": "C",
+            "textEn": "The gate of the Citadel, where the film's story ends."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「列車の前に、もう一問」とムスタファが言います。1958年の映画『カイロ駅』には、アラビア語の名前もあります。『バーブ・アル＝ハディード』、つまり「鉄の門」です。ほかに、その名前だった場所はどこでしょう？",
+      "optionsJa": {
+        "A": "「ラムセス広場」という新しい名前の前の、駅前の広場。",
+        "B": "中に鉄の棒が入っているので、ラムセス2世の像。",
+        "C": "映画の話が終わる、シタデルの門。"
+      }
+    },
+    "eg_cairo_ramses_station_iron_gate@B2": {
+      "source": {
+        "questionEn": "'One last question before your departure,' Mustafa says. Youssef Chahine's 1958 film Cairo Station bears the Arabic title Bab al-Hadid, or the Iron Gate. What else once went by that name?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The square outside the station, prior to its renaming as Ramses Square."
+          },
+          {
+            "id": "B",
+            "textEn": "The statue of Ramesses II, on account of the iron bars reinforcing its body."
+          },
+          {
+            "id": "C",
+            "textEn": "The gateway of the Citadel, where the film's plot reaches its climax."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「ご出発の前に、最後の一問を」とムスタファが言います。ユーセフ・シャヒーン監督の1958年の映画『カイロ駅』は、『バーブ・アル＝ハディード』、つまり「鉄の門」というアラビア語の題を持っています。かつて、ほかにその名で通っていたものは何でしょう？",
+      "optionsJa": {
+        "A": "「ラムセス広場」と改名される前の、駅前の広場。",
+        "B": "体を補強する鉄の棒が入っていることから、ラムセス2世の像。",
+        "C": "映画の筋が山場を迎える、シタデルの門。"
       }
     }
   }

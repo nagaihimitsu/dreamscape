@@ -196,6 +196,7 @@ INCLUDE modules.ink
     ううん、一人で歩きたい。……願いごとって、一人のものでしょ？
     # speaker: narrator
     彼女は台座の前に立ち、アブドゥの後ろについて歩きだした。指を、一本ずつ折りながら。
+    -> eg_luxor_karnak_seven ->
     # speaker: narrator
     七本目の指を折ったところで、彼女は立ち止まり、こちらを振り返った。
     # speaker: heroine
@@ -208,6 +209,7 @@ INCLUDE modules.ink
     わたしが？　……うん。じゃあ、歩く。七回目で照れても、笑わないでね
     # speaker: narrator
     彼女は台座の前に立ち、アブドゥの後ろについて歩きだした。指を、一本ずつ折りながら。
+    -> eg_luxor_karnak_seven ->
     # speaker: narrator
     七本目の指を折ったところで、彼女は立ち止まった。耳まで少し赤い。
     # speaker: heroine
@@ -276,7 +278,7 @@ INCLUDE modules.ink
     # item: eg_luxor_scarab_amulet
     # speaker: narrator
     # item_show: eg_luxor_scarab_amulet
-    店の女は、彼女が見ていた灰色のひとつを、迷わず紙に包んだ。
+    屋台の女は、彼女が見ていた灰色のひとつを、迷わず紙に包んだ。
     # speaker: heroine
     # reaction: heroine,surprised,question
     あ、それ。……どうして、わたしが見てたのが分かったんですか
@@ -297,3 +299,23 @@ INCLUDE modules.ink
 # speaker: narrator
 台の上で、残ったスカラベたちが、日を受けて小さく光っていた。
 -> END
+
+// ───── 彼女が歩く七回を、口に出さずに数える所（2026-11-30）。ミニゲーム「七回を数える」（# minigame: karnak_seven）。
+// 彼女が歩いたとき（walk_together・her_call）だけ。彼女が歩きだした後に呼ぶ。歩かない選択肢（dont_walk）では遊ばない。
+// 彼女がスカラベの頭の前を通るたびに数える。ほかの人が通るとき、団体客が横切って彼女が立ち止まるときは数えない。七回目は彼女が少しゆっくりになる。
+// 噛み合いの選択ではない（手伝いの knot の、場面の中の遊び）。結果の選択肢に関係値は付けない（docs/13 4.4）。フラグ eg_luxor_scarab_walked は変えない。
+// どの結果でも、「七本目の指を折ったところで、彼女は……」へ戻る（変わるのは、その前の一行だけ）。願いの中身は言わない。おまかせは counted_seven。
+=== eg_luxor_karnak_seven ===
+# speaker: narrator
+こちらは池のほとりに立って、口に出さずに数えはじめた。池のまわりには、ほかにも歩く人がいる。
+# speaker: narrator
+# minigame: karnak_seven auto counted_seven art.temple eg_img_luxor_karnak
+彼女がスカラベの頭の前を通るたびに、指が一本、折れていく。
+* [数え：七回、彼女の指と同じに数えた # option: counted_seven]
+    # speaker: narrator
+    数えた数は、七。……彼女の七本目の指と、同じだった。
+* [数え：どこかで、彼女の数とずれた # option: miscounted]
+    # speaker: narrator
+    数えた数は、どこかで彼女とずれた。……それでも、七本目の指だけは、はっきり見えた。
+-
+->->

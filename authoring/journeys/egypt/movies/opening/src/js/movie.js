@@ -77,28 +77,6 @@
     luxor: { ja: "ルクソール", en: "LUXOR", w: proj(25.687, 32.639), side: -1 },
   };
 
-  /* ---------- camera: screen = (world - c) * s + a ---------- */
-  const VIEW = {
-    cairo: { c: CITY.cairo.w, s: 3, a: [380, 250] },   // where the fall from the night sky ends
-    luxor: { c: CITY.luxor.w, s: 3, a: [430, 250] },
-    whole: { c: [-17, 300], s: 1, a: [360, 470] },
-  };
-  const mixView = (A, B, u) => ({ c: [lerp(A.c[0], B.c[0], u), lerp(A.c[1], B.c[1], u)], s: Math.exp(lerp(Math.log(A.s), Math.log(B.s), u)), a: [lerp(A.a[0], B.a[0], u), lerp(A.a[1], B.a[1], u)] });
-  const travelEase = u => ioCubic(u);
-  function camera(t) {
-    const drift = [0, 4 * Math.sin(t * 0.5)];             // a breath of movement while the camera waits
-    if (t < S.travel[0]) { const v = VIEW.cairo; return { c: [v.c[0] + drift[0], v.c[1] + drift[1] + 3 * t], s: v.s, a: v.a }; }
-    if (t < S.travel[1]) {
-      const u = travelEase(span(t, S.travel[0], S.travel[1]));
-      const head = pointAt(u), dip = Math.sin(Math.PI * u);
-      return { c: head, s: 3 * (1 - 0.38 * dip), a: [lerp(VIEW.cairo.a[0], VIEW.luxor.a[0], u), 250 + 330 * dip] };
-    }
-    const lux = { c: [VIEW.luxor.c[0], VIEW.luxor.c[1] + drift[1] + 3 * (t - S.travel[1])], s: 3, a: VIEW.luxor.a };
-    if (t < S.home[0]) return lux;
-    return mixView(lux, VIEW.whole, ioCubic(span(t, S.home[0], S.home[1])));
-  }
-  const toScreen = (cam, w) => [(w[0] - cam.c[0]) * cam.s + cam.a[0], (w[1] - cam.c[1]) * cam.s + cam.a[1]];
-
   /* ---------- prints: [photo, caption, centre x, centre y, width, tilt (deg), lands at, leaves at, focus] ---------- */
   const PRINTS = [
     { id: "giza",   cap: "ギザ",                     x: 410, y: 560,  w: 500, rot: -3, in: at(8),    out: at(15.5) },
@@ -178,7 +156,7 @@
     if (prev && cur.u < 1) put(prev.id, 1);
     put(cur.id, prev ? ioSine(cur.u) : ioSine(cur.u));
     ctx.globalAlpha = 1;
-    ctx.fillStyle = "rgba(12,12,12,0.42)"; ctx.fillRect(0, 0, W, H);            // smoked glass
+    ctx.fillStyle = "rgba(8,10,18,0.58)"; ctx.fillRect(0, 0, W, H);             // smoked glass, dark enough for the lights
     const v = ctx.createRadialGradient(W / 2, H * 0.46, H * 0.3, W / 2, H * 0.46, H * 0.78);
     v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,0.45)");
     ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
@@ -251,6 +229,8 @@
     for (const L of LIGHTS) if (rnd() < 0.3) out.push({ x: L.x + gauss() * 1.5, y: L.y + gauss() * 1.5, z: -Math.log(1 - rnd()) * (4 + 16 * L.b), b: 0.5 * L.b + 0.2, r: 0.5 + rnd(), ph: rnd() * 6.283, s: SPR[rnd() < 0.62 ? "gold" : rnd() < 0.7 ? "turq" : "lapis"] });
     const C = CITY.cairo.w;
     for (let i = 0; i < 1900; i++) { const z = -Math.log(1 - rnd()) * 42, w = 4 + z * 0.16; out.push({ x: C[0] + gauss() * w, y: C[1] + gauss() * w, z, b: 0.9, r: 0.6 + rnd(), ph: rnd() * 6.283, s: SPR[rnd() < 0.55 ? "gold" : rnd() < 0.5 ? "hot" : rnd() < 0.6 ? "turq" : "amber"] }); }
+    const X = CITY.luxor.w;                                  // and a smaller one over Luxor
+    for (let i = 0; i < 800; i++) { const z = -Math.log(1 - rnd()) * 30, w = 3 + z * 0.14; out.push({ x: X[0] + gauss() * w, y: X[1] + gauss() * w, z, b: 0.85, r: 0.6 + rnd(), ph: rnd() * 6.283, s: SPR[rnd() < 0.55 ? "gold" : rnd() < 0.5 ? "hot" : rnd() < 0.6 ? "turq" : "amber"] }); }
     return out;
   })();
   const STARS = (() => {
@@ -258,16 +238,44 @@
     return Array.from({ length: 420 }, () => { const az = rnd() * 6.283, el = Math.asin(rnd() * 0.9 + 0.02); return { d: [Math.cos(el) * Math.cos(az), Math.cos(el) * Math.sin(az), Math.sin(el)], b: 0.25 + 0.75 * rnd() * rnd(), ph: rnd() * 6.283 }; });
   })();
   const FOCAL = 900;
-  function cam3(t) {
-    const u = span(t, 0, S.dive), e = 0.38 * u + 0.62 * Math.pow(u, 2.3), C = CITY.cairo.w;   // slow and high at first, then the plunge
-    const eye = [lerp(C[0] + 70, C[0] + 2, e) + 12 * Math.sin(u * 3.1), lerp(C[1] + 470, C[1] + 22, e), lerp(250, 8, e)];
-    const tgt = [C[0] - 12 * (1 - e), C[1] - 46 + 130 * (1 - e) * (1 - e), 30 * e];
+  function look(eye, tgt, roll) {                          // a camera at eye looking at tgt, banked by roll (rad)
     let f = [tgt[0] - eye[0], tgt[1] - eye[1], tgt[2] - eye[2]]; const fl = Math.hypot(f[0], f[1], f[2]); f = f.map(v => v / fl);
     let r = [-f[1], f[0], 0]; const rl = Math.hypot(r[0], r[1]); r = r.map(v => v / rl);       // up x forward, up = +z
-    const roll = 0.10 * Math.sin(u * 2.4) * (1 - u);                                              // a slight bank
     const up0 = [f[1] * r[2] - f[2] * r[1], f[2] * r[0] - f[0] * r[2], f[0] * r[1] - f[1] * r[0]];
     const cr = Math.cos(roll), sr = Math.sin(roll);
     return { eye, f, r: r.map((v, i) => v * cr + up0[i] * sr), up: up0.map((v, i) => v * cr - r[i] * sr) };
+  }
+  /* The whole movie is seen through this one camera.
+     dive    high over Upper Egypt, falling north along the river into Cairo's light
+     hover   over Cairo, looking south (upstream): the delta's lights pass under the prints
+     travel  low and fast up the valley behind the head of the line, to Luxor
+     hover   over Luxor
+     home    a climbing turn through the west, and the flight back north: it ends south of Cairo, looking over
+             the city to the fan of the delta, where the title lands */
+  const HOVER = { back: 170, up: 105, ahead: -88 };        // the eye sits north of its focus and looks down past it
+  function cam3(t) {
+    const C = CITY.cairo.w, X = CITY.luxor.w;
+    if (t < S.dive) {
+      const u = span(t, 0, S.dive), e = 0.38 * u + 0.62 * Math.pow(u, 2.3);   // slow and high at first, then the plunge
+      return look([lerp(C[0] + 70, C[0] + 2, e) + 12 * Math.sin(u * 3.1), lerp(C[1] + 470, C[1] + 22, e), lerp(250, 8, e)],
+        [C[0] - 12 * (1 - e), C[1] - 46 + 130 * (1 - e) * (1 - e), 30 * e], 0.10 * Math.sin(u * 2.4) * (1 - u));
+    }
+    const hover = (F, k) => ({ eye: [F[0] + 18, F[1] - HOVER.back + 7 * k, HOVER.up - 1.5 * k], tgt: [F[0] + 4, F[1] + HOVER.ahead + 7 * k, 0] });
+    if (t < S.travel[0]) { const h = hover(C, t - S.dive); return look(h.eye, h.tgt, 0.02 * Math.sin(t * 0.9)); }
+    if (t < S.travel[1]) {
+      const u = span(t, S.travel[0], S.travel[1]), e = ioCubic(u), dip = Math.pow(Math.sin(Math.PI * u), 0.8);
+      const k0 = S.travel[0] - S.dive, F = pointAt(e), A = pointAt(Math.min(1, e + 0.1));
+      const eye = [F[0] + 18 * (1 - dip), F[1] - HOVER.back + 7 * k0 * (1 - u) + 50 * dip, HOVER.up - 1.5 * k0 * (1 - u) - 62 * dip];
+      const tgt = [lerp(F[0] + 4, A[0], dip), lerp(F[1] + HOVER.ahead + 7 * k0 * (1 - u), A[1] + 40, dip), 0];
+      return look(eye, tgt, 0.12 * Math.sin(2 * Math.PI * u) * dip);
+    }
+    const h = hover(X, t - S.travel[1]);
+    if (t < S.home[0]) return look(h.eye, h.tgt, 0.02 * Math.sin(t * 0.9));
+    const u = span(t, S.home[0], S.home[1]), e = ioCubic(u), turn = ioSine(span(u, 0, 0.62)), k = Math.max(0, t - S.home[1]);
+    const h0 = hover(X, S.home[0] - S.travel[1]), end = [C[0] + 10, C[1] + 235 - 5 * k, 98 - 1.2 * k];
+    const eye = [lerp(h0.eye[0], end[0], e) - 60 * Math.sin(Math.PI * e), lerp(h0.eye[1], end[1], e), lerp(h0.eye[2], end[2], e) + 150 * Math.sin(Math.PI * e)];
+    const a = -Math.PI * turn, d = lerp(82, 275, turn);
+    return look(eye, [eye[0] + Math.sin(a) * d - 10 * turn, eye[1] + Math.cos(a) * d, 0], -0.3 * Math.sin(Math.PI * turn));
   }
   const proj3 = (c, x, y, z) => {
     const dx = x - c.eye[0], dy = y - c.eye[1], dz = z - c.eye[2], depth = dx * c.f[0] + dy * c.f[1] + dz * c.f[2];
@@ -275,6 +283,90 @@
     const k = FOCAL / depth;
     return [W / 2 + (dx * c.r[0] + dy * c.r[1] + dz * c.r[2]) * k, H * 0.46 - (dx * c.up[0] + dy * c.up[1] + dz * c.up[2]) * k, k];
   };
+  /* a line through points on the ground, cut where it passes behind the camera */
+  function line3(c, pts, z) {
+    const cs = pts.map(([x, y]) => { const dx = x - c.eye[0], dy = y - c.eye[1], dz = z - c.eye[2]; return [dx * c.r[0] + dy * c.r[1] + dz * c.r[2], dx * c.up[0] + dy * c.up[1] + dz * c.up[2], dx * c.f[0] + dy * c.f[1] + dz * c.f[2]]; });
+    const NEAR = 3, sc = q => [W / 2 + q[0] * FOCAL / q[2], H * 0.46 - q[1] * FOCAL / q[2]];
+    ctx.beginPath();
+    for (let i = 1; i < cs.length; i++) {
+      let a = cs[i - 1], b = cs[i]; if (a[2] < NEAR && b[2] < NEAR) continue;
+      if (a[2] < NEAR) { const u = (NEAR - a[2]) / (b[2] - a[2]); a = a.map((v, j) => v + (b[j] - v) * u); }
+      if (b[2] < NEAR) { const u = (NEAR - b[2]) / (a[2] - b[2]); b = b.map((v, j) => v + (a[j] - v) * u); }
+      const A = sc(a), B = sc(b); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]);
+    }
+    ctx.stroke();
+  }
+  /* ---------- the great buildings, as simple solids of light ----------
+     Far larger than life, so that they read from the air: the three pyramids of Giza west of Cairo (in their real
+     order along the diagonal, the Great Pyramid to the north-east), and at Luxor a temple's two pylon towers with an
+     obelisk before them. Each is a frustum (a pyramid is one whose top has no size). Faces are filled dark gold,
+     brighter where they face the light, and their edges glow. */
+  const SOLIDS = (() => {
+    const frustum = (cx, cy, ax, ay, bx, by, z0, z1) => {
+      const v = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [cx + i * ax, cy + j * ay, z0]).concat([[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [cx + i * bx, cy + j * by, z1]));
+      const faces = [[0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]]; if (bx > 0.3) faces.push([4, 5, 6, 7]);
+      return { v, faces, mid: [cx, cy, (z0 + z1) / 2], top: [cx, cy, z1] };
+    };
+    const C = CITY.cairo.w, X = CITY.luxor.w, out = [];
+    out.push({ ...frustum(C[0] - 34, C[1] + 8, 17, 17, 0, 0, 0, 30), flare: 1 });       // Khufu
+    out.push({ ...frustum(C[0] - 54, C[1] + 27, 16, 16, 0, 0, 0, 28), flare: 0.7 });    // Khafre
+    out.push({ ...frustum(C[0] - 68, C[1] + 43, 8, 8, 0, 0, 0, 14), flare: 0.5 });      // Menkaure
+    out.push(frustum(X[0] + 5, X[1] - 8, 5.5, 3, 4.6, 2, 0, 20), frustum(X[0] + 18, X[1] - 8, 5.5, 3, 4.6, 2, 0, 20));   // the pylon's two towers
+    out.push(frustum(X[0] + 11.5, X[1] - 8, 1.6, 2.2, 1.6, 2, 0, 11));                  // the gate between them
+    out.push(frustum(X[0] + 11.5, X[1] + 4, 1.3, 1.3, 0.9, 0.9, 0, 30), { ...frustum(X[0] + 11.5, X[1] + 4, 0.9, 0.9, 0, 0, 30, 33.5), flare: 0.6 });   // the obelisk and its tip
+    return out;
+  })();
+  const SUN = (() => { const v = [-0.45, 0.62, 0.64], l = Math.hypot(...v); return v.map(x => x / l); })();   // where the faces' light comes from
+  function drawSolids(c, t) {
+    const cam = q => { const dx = q[0] - c.eye[0], dy = q[1] - c.eye[1], dz = q[2] - c.eye[2]; return [dx * c.r[0] + dy * c.r[1] + dz * c.r[2], dx * c.up[0] + dy * c.up[1] + dz * c.up[2], dx * c.f[0] + dy * c.f[1] + dz * c.f[2]]; };
+    const NEAR = 2.5, sc = q => [W / 2 + q[0] * FOCAL / q[2], H * 0.46 - q[1] * FOCAL / q[2]];
+    const list = [];
+    for (const S3 of SOLIDS) {
+      if (cam(S3.mid)[2] < -40) continue;
+      for (const f of S3.faces) {
+        const P = f.map(i => S3.v[i]), a = P[0], b = P[1], d = P[P.length - 1];
+        let n = [(b[1] - a[1]) * (d[2] - a[2]) - (b[2] - a[2]) * (d[1] - a[1]), (b[2] - a[2]) * (d[0] - a[0]) - (b[0] - a[0]) * (d[2] - a[2]), (b[0] - a[0]) * (d[1] - a[1]) - (b[1] - a[1]) * (d[0] - a[0])];
+        const nl = Math.hypot(...n) || 1; n = n.map(x => x / nl);
+        const m = [0, 1, 2].map(k => P.reduce((sum, q) => sum + q[k], 0) / P.length);
+        if (n[0] * (m[0] - S3.mid[0]) + n[1] * (m[1] - S3.mid[1]) + n[2] * (m[2] - S3.mid[2]) < 0) n = n.map(x => -x);   // outward
+        if (n[0] * (c.eye[0] - m[0]) + n[1] * (c.eye[1] - m[1]) + n[2] * (c.eye[2] - m[2]) <= 0) continue;                // facing away
+        let poly = P.map(cam); const clipped = [];                                                                           // cut at the near plane
+        for (let i = 0; i < poly.length; i++) { const u = poly[i], w = poly[(i + 1) % poly.length];
+          if (u[2] >= NEAR) clipped.push(u);
+          if ((u[2] >= NEAR) !== (w[2] >= NEAR)) { const k = (NEAR - u[2]) / (w[2] - u[2]); clipped.push(u.map((x, j) => x + (w[j] - x) * k)); } }
+        if (clipped.length < 3) continue;
+        list.push({ depth: cam(m)[2], pts: clipped.map(sc), shade: 0.22 + 0.78 * Math.max(0, n[0] * SUN[0] + n[1] * SUN[1] + n[2] * SUN[2]) });
+      }
+    }
+    list.sort((a, b) => b.depth - a.depth);
+    ctx.save(); ctx.lineJoin = "round";
+    for (const F of list) {
+      ctx.beginPath(); F.pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath();
+      const k = F.shade; ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = `rgba(${Math.round(30 + 215 * k)},${Math.round(18 + 150 * k)},${Math.round(8 + 60 * k)},0.94)`; ctx.fill();
+      ctx.globalCompositeOperation = "lighter"; ctx.strokeStyle = rgba(COL.gold, 0.9); ctx.shadowColor = rgba(COL.amber, 1); ctx.shadowBlur = 12;
+      ctx.lineWidth = clamp(FOCAL / F.depth * 0.22, 1, 3.5); ctx.stroke(); ctx.shadowBlur = 0;
+    }
+    ctx.globalCompositeOperation = "lighter";
+    for (const S3 of SOLIDS) if (S3.flare) {                 // a star on each summit
+      const q = proj3(c, S3.top[0], S3.top[1], S3.top[2]); if (!q) continue;
+      const d = clamp(q[2] * 5, 5, 60) * S3.flare * (0.85 + 0.15 * Math.sin(t * 6 + S3.top[0]));
+      ctx.globalAlpha = 0.95; ctx.drawImage(SPR.hot, q[0] - d, q[1] - d, 2 * d, 2 * d);
+      ctx.globalAlpha = 0.5; ctx.drawImage(SPR.gold, q[0] - d * 3, q[1] - d * 0.35, d * 6, d * 0.7); ctx.drawImage(SPR.gold, q[0] - d * 0.3, q[1] - d * 2.4, d * 0.6, d * 4.8);
+    }
+    ctx.restore();
+  }
+  /* every light and mote through the camera c; gain dims them (under the prints they are a setting, not the subject) */
+  function drawField(c, t, gain) {
+    const put = (spr, x, y, z, b, size, tw) => {
+      const p = proj3(c, x, y, z); if (!p) return;
+      let d = size * p[2]; if (p[0] < -d || p[0] > W + d || p[1] < -d || p[1] > H + d) return;
+      let a = b * tw * gain; if (d > 5) { a *= 5 / d; d = Math.min(d, 70); }                       // near lights go soft and wide, out of focus
+      d = Math.max(d, 0.9); ctx.globalAlpha = Math.min(1, a); ctx.drawImage(spr, p[0] - d, p[1] - d, 2 * d, 2 * d);
+    };
+    for (const L of LIGHTS) put(L.s, L.x, L.y, 0, 0.3 + 0.7 * L.b, 0.9 + 1.2 * L.b, 0.8 + 0.2 * Math.sin(t * L.f + L.ph));
+    for (const M of MOTES) put(M.s, M.x, M.y, M.z + 5 * t * M.r, M.b, 0.8 * M.r + 0.4, 0.65 + 0.35 * Math.sin(t * 4 * M.r + M.ph));
+  }
   function drawDive(t) {
     const c = cam3(t), u = span(t, 0, S.dive);
     const sky = ctx.createLinearGradient(0, 0, 0, H);      // the night: lapis above, black below
@@ -287,40 +379,20 @@
       if (x < -4 || x > W + 4 || y < -4 || y > H + 4) continue;
       ctx.globalAlpha = st.b * (0.7 + 0.3 * Math.sin(t * 5 + st.ph)); const d = 1.2 + 1.6 * st.b; ctx.drawImage(st.b > 0.6 ? SPR.hot : SPR.lapis, x - d, y - d, 2 * d, 2 * d);
     }
-    const put = (spr, x, y, z, b, size, tw) => {
-      const p = proj3(c, x, y, z); if (!p) return;
-      let d = size * p[2]; if (p[0] < -d || p[0] > W + d || p[1] < -d || p[1] > H + d) return;
-      let a = b * tw; if (d > 5) { a *= 5 / d; d = Math.min(d, 70); }                              // near lights go soft and wide, out of focus
-      d = Math.max(d, 0.9); ctx.globalAlpha = Math.min(1, a); ctx.drawImage(spr, p[0] - d, p[1] - d, 2 * d, 2 * d);
-    };
-    for (const L of LIGHTS) put(L.s, L.x, L.y, 0, 0.3 + 0.7 * L.b, 0.9 + 1.2 * L.b, 0.8 + 0.2 * Math.sin(t * L.f + L.ph));
-    for (const M of MOTES) put(M.s, M.x, M.y, M.z + 5 * t * M.r, M.b, 0.8 * M.r + 0.4, 0.65 + 0.35 * Math.sin(t * 4 * M.r + M.ph));
+    drawField(c, t, 1);
+    drawSolids(c, t); ctx.globalCompositeOperation = "lighter";
     const g = proj3(c, CITY.cairo.w[0], CITY.cairo.w[1], 12);                                       // Cairo's glow grows as it nears
     if (g) { const gr = Math.min(1400, 60 * g[2]), halo = ctx.createRadialGradient(g[0], g[1], 0, g[0], g[1], gr);
       halo.addColorStop(0, rgba(COL.hot, 0.25 + 0.5 * u)); halo.addColorStop(0.35, rgba(COL.amber, 0.10 + 0.22 * u)); halo.addColorStop(1, rgba(COL.amber, 0));
       ctx.globalAlpha = 1; ctx.fillStyle = halo; ctx.fillRect(0, 0, W, H); }
     ctx.restore();
   }
-  /* the same lights lying on the map, under everything that follows */
-  function drawLights(t, cam, a) {
-    ctx.save(); ctx.globalCompositeOperation = "lighter";
-    const size = 1.25 * Math.pow(cam.s, 0.7);
-    for (const L of LIGHTS) {
-      const x = (L.x - cam.c[0]) * cam.s + cam.a[0], y = (L.y - cam.c[1]) * cam.s + cam.a[1];
-      if (x < -12 || x > W + 12 || y < -12 || y > H + 12) continue;
-      const d = size * (0.75 + 1.1 * L.b);
-      ctx.globalAlpha = Math.min(1, 0.25 + 0.75 * L.b) * a;
-      ctx.drawImage(L.s, x - d, y - d, 2 * d, 2 * d);
-    }
-    ctx.restore();
-  }
-
   /* ---------- flourishes: rings, sparks, drifting motes, the flash ---------- */
   const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
   function ring(x, y, t, t0, r1, width) {                 // a ring of light leaving a point
     const u = span(t, t0, t0 + 0.7); if (u <= 0 || u >= 1) return;
     ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.strokeStyle = rgba(COL.gold, 0.95 * (1 - u) * (1 - u)); ctx.lineWidth = width * (1 - 0.6 * u);
-    ctx.shadowColor = rgba(COL.amber, 1); ctx.shadowBlur = 20; ctx.beginPath(); ctx.arc(x, y, r1 * outCubic(u), 0, 7); ctx.stroke(); ctx.restore();
+    ctx.shadowColor = rgba(COL.amber, 1); ctx.shadowBlur = 20; ctx.beginPath(); ctx.ellipse(x, y, r1 * outCubic(u), r1 * outCubic(u) * 0.42, 0, 0, 7); ctx.stroke(); ctx.restore();   // lying on the ground
   }
   function burst(x, y, t, t0, n, reach, seed) {           // sparks thrown from a point
     const u = span(t, t0, t0 + 0.75); if (u <= 0 || u >= 1) return;
@@ -360,69 +432,51 @@
     hit(S.travel[1], 0.5); hit(S.title[1], 0.38);          // arriving at Luxor; the title landing
   }
 
-  function strokePath(pts, cam) {
-    ctx.beginPath();
-    pts.forEach((p, i) => { const [x, y] = toScreen(cam, p); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
-    ctx.stroke();
-  }
   function pathTo(p) {                                     // the river from Cairo up to the share p
     const out = [NILE[0]]; let d = clamp(p) * LEN;
     for (let i = 0; i < SEG.length && d > 0; i++) { if (d >= SEG[i]) { out.push(NILE[i + 1]); d -= SEG[i]; } else { out.push(pointAt(p)); d = 0; } }
     return out;
   }
-  function offsetPath(pts, cam, off) {                     // the same path in screen space, moved sideways by off px (the way home)
-    const sp = pts.map(p => toScreen(cam, p));
-    return sp.map((p, i) => {
-      const a = sp[Math.max(0, i - 1)], b = sp[Math.min(sp.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
-      return [p[0] - dy / l * off, p[1] + dx / l * off];
-    });
-  }
-
-  function drawMap(t, cam) {
-    ctx.save();
-    // latitude lines with their degrees at the left edge
-    ctx.font = `500 16px ${FONT_SANS}`; ctx.textBaseline = "bottom"; ctx.textAlign = "right";
-    for (let lat = 31; lat >= 25; lat--) {
-      const y = toScreen(cam, proj(lat, LON0))[1]; if (y < -20 || y > H + 20) continue;
-      ctx.fillStyle = "rgba(255,255,255,0.10)"; ctx.fillRect(0, Math.round(y), W, 1);
-      ctx.fillStyle = "rgba(255,255,255,0.42)"; ctx.fillText(`${lat}°N`, W - 22, y - 6);
-    }
-    ctx.lineCap = "round"; ctx.lineJoin = "round";            // (the way ahead is the lights themselves: drawLights)
-    // the way travelled: a white line with a soft glow
+  /* what is drawn on the ground: a grid of latitude and longitude, the way travelled, the way home, the two cities */
+  function drawRoute(t, c) {
+    ctx.save(); ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.globalCompositeOperation = "lighter"; ctx.lineWidth = 1; ctx.strokeStyle = rgba(COL.gold, 0.13);
+    for (let lat = 32; lat >= 23; lat -= 0.5) { const y = proj(lat, LON0)[1]; line3(c, [[-520, y], [-260, y], [0, y], [260, y], [520, y]], 0); }
+    for (let lon = 28; lon <= 36; lon += 0.5) { const x = proj(LAT0, lon)[0], pts = []; for (let lat = 32; lat >= 23; lat -= 0.5) pts.push([x, proj(lat, LON0)[1]]); line3(c, pts, 0); }
+    ctx.globalCompositeOperation = "source-over";
     const p = ioCubic(span(t, S.travel[0], S.travel[1]));
-    if (p > 0) {
-      ctx.shadowColor = rgba(COL.amber, 1); ctx.shadowBlur = 20;
-      ctx.strokeStyle = "#ffe6b0"; ctx.lineWidth = 3.6; strokePath(pathTo(p), cam); ctx.shadowBlur = 0;
-      if (p < 1) {                                           // the head of the line: a comet with sparks behind it
-        const [hx, hy] = toScreen(cam, pointAt(p));
-        ctx.save(); ctx.globalCompositeOperation = "lighter";
-        ctx.globalAlpha = 0.9; ctx.drawImage(DOT, hx - 46, hy - 46, 92, 92); ctx.globalAlpha = 1; ctx.drawImage(SPR.hot, hx - 16, hy - 16, 32, 32);
-        for (let i = 0; i < 26; i++) { const back = pointAt(p - 0.004 - 0.05 * hash(i + 400)), [bx, by] = toScreen(cam, back), j = 16 * (hash(i + 430 + Math.floor(t * 30)) - 0.5), d = 2 + 4 * hash(i + 460);
-          ctx.globalAlpha = 0.75 * hash(i + 490); ctx.drawImage(DOT, bx + j - d, by + j * 0.6 - d, 2 * d, 2 * d); }
+    if (p > 0) {                                           // the way travelled: a line of gold light on the ground
+      ctx.shadowColor = rgba(COL.amber, 1); ctx.shadowBlur = 22; ctx.strokeStyle = "#ffe6b0";
+      const h = proj3(c, ...pointAt(p), 0); ctx.lineWidth = h ? clamp(h[2] * 0.9, 3, 9) : 4; line3(c, pathTo(p), 0.4); ctx.shadowBlur = 0;
+      if (p < 1 && h) {                                    // its head: a comet with sparks behind it
+        ctx.save(); ctx.globalCompositeOperation = "lighter"; const k = clamp(h[2] / 8, 0.6, 2.2);
+        ctx.globalAlpha = 0.9; ctx.drawImage(DOT, h[0] - 60 * k, h[1] - 60 * k, 120 * k, 120 * k); ctx.globalAlpha = 1; ctx.drawImage(SPR.hot, h[0] - 20 * k, h[1] - 20 * k, 40 * k, 40 * k);
+        for (let i = 0; i < 30; i++) { const b = pointAt(p - 0.003 - 0.04 * hash(i + 400)), q = proj3(c, b[0] + 5 * (hash(i + 430 + Math.floor(t * 30)) - 0.5), b[1], 1 + 6 * hash(i + 445)); if (!q) continue;
+          const d = (2 + 4 * hash(i + 460)) * k; ctx.globalAlpha = 0.8 * hash(i + 490); ctx.drawImage(i % 4 ? DOT : SPR.turq, q[0] - d, q[1] - d, 2 * d, 2 * d); }
         ctx.restore();
       }
     }
-    // the way home: from Luxor back north, dashed, beside the first line
-    const q = ioCubic(span(t, S.home[0] + 0.15, S.home[1]));
+    const q = ioCubic(span(t, S.home[0], S.home[1]));      // the way home: turquoise, from Luxor back to Cairo, ahead of the camera
     if (q > 0) {
-      const back = pathTo(1).slice().reverse(), lenBack = [];
-      let acc = 0; for (let i = 0; i < back.length; i++) { if (i) acc += Math.hypot(back[i][0] - back[i - 1][0], back[i][1] - back[i - 1][1]); lenBack.push(acc); }
-      const upto = q * acc, pts = [back[0]];
-      for (let i = 1; i < back.length; i++) { if (lenBack[i] <= upto) pts.push(back[i]); else { const u = (upto - lenBack[i - 1]) / (lenBack[i] - lenBack[i - 1]); pts.push([lerp(back[i - 1][0], back[i][0], u), lerp(back[i - 1][1], back[i][1], u)]); break; } }
-      const sp = offsetPath(pts, cam, 9);
-      ctx.setLineDash([9, 7]); ctx.strokeStyle = rgba(COL.turq, 0.9); ctx.lineWidth = 2.4;
-      ctx.beginPath(); sp.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); ctx.setLineDash([]);
+      const back = pathTo(1).slice().reverse(), upto = Math.min(1, q * 1.25) * LEN, pts = [back[0]]; let acc = 0;
+      for (let i = 1; i < back.length; i++) { const l = Math.hypot(back[i][0] - back[i - 1][0], back[i][1] - back[i - 1][1]); if (acc + l <= upto) { pts.push(back[i]); acc += l; } else { const u = (upto - acc) / l; pts.push([lerp(back[i - 1][0], back[i][0], u), lerp(back[i - 1][1], back[i][1], u)]); break; } }
+      ctx.shadowColor = rgba(COL.turq, 1); ctx.shadowBlur = 16; ctx.strokeStyle = rgba(COL.turq, 0.95); ctx.lineWidth = 3; ctx.setLineDash([10, 9]); line3(c, pts.map(([x, y]) => [x - 2.2, y]), 0.8); ctx.setLineDash([]); ctx.shadowBlur = 0;
     }
-    // the two cities
     for (const key of ["cairo", "luxor"]) {
-      const C = CITY[key], [x, y] = toScreen(cam, C.w);
-      const reached = key === "cairo" ? 1 : clamp((p - 0.985) / 0.015);
-      if (key === "luxor") { ring(x, y, t, S.travel[1], 150, 5); ring(x, y, t, S.travel[1] + 0.12, 260, 3); burst(x, y, t, S.travel[1], 30, 230, 600); }
-      else { ring(x, y, t, S.dive + 0.05, 240, 5); ring(x, y, t, S.home[1], 130, 4); burst(x, y, t, S.home[1], 22, 160, 700); }
-      ctx.fillStyle = "rgba(255,255,255,0.18)"; ctx.beginPath(); ctx.arc(x, y, 15, 0, 7); ctx.fill();
-      ctx.strokeStyle = rgba(COL.gold, 0.95); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 9, 0, 7); ctx.stroke();
-      ctx.fillStyle = `rgba(255,255,255,${0.35 + 0.65 * reached})`; ctx.beginPath(); ctx.arc(x, y, 5, 0, 7); ctx.fill();
-      const lx = x + 24 * C.side, al = C.side > 0 ? "left" : "right";
+      const C = CITY[key], g = proj3(c, C.w[0], C.w[1], 0); if (!g || g[2] > 60) continue;
+      const x = g[0], y = g[1], top = proj3(c, C.w[0], C.w[1], 150), reached = key === "cairo" ? 1 : clamp((p - 0.985) / 0.015);
+      if (top && reached > 0) {                            // a pillar of light stands on the city
+        ctx.save(); ctx.globalCompositeOperation = "lighter"; const lg = ctx.createLinearGradient(x, y, top[0], top[1]);
+        lg.addColorStop(0, rgba(COL.hot, 0.85 * reached)); lg.addColorStop(0.3, rgba(COL.gold, 0.4 * reached)); lg.addColorStop(1, rgba(COL.gold, 0));
+        ctx.strokeStyle = lg; ctx.shadowColor = rgba(COL.amber, 1); ctx.shadowBlur = 24; ctx.lineWidth = clamp(g[2] * 1.6, 3, 16); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(top[0], top[1]); ctx.stroke();
+        const hr = clamp(g[2] * 16, 30, 260), halo = ctx.createRadialGradient(x, y, 0, x, y, hr); halo.addColorStop(0, rgba(COL.hot, 0.5 * reached)); halo.addColorStop(0.4, rgba(COL.amber, 0.16 * reached)); halo.addColorStop(1, rgba(COL.amber, 0));
+        ctx.shadowBlur = 0; ctx.fillStyle = halo; ctx.fillRect(x - hr, y - hr, 2 * hr, 2 * hr); ctx.restore();
+      }
+      if (key === "luxor") { ring(x, y, t, S.travel[1], 190, 5); ring(x, y, t, S.travel[1] + 0.12, 330, 3); burst(x, y, t, S.travel[1], 34, 250, 600); }
+      else { ring(x, y, t, S.dive + 0.05, 260, 5); ring(x, y, t, S.home[1], 300, 5); ring(x, y, t, S.home[1] + 0.14, 480, 3); burst(x, y, t, S.home[1], 36, 300, 700); }
+      if (g[2] < 2.4 || x < 20 || x > W - 20 || y < -60 || y > H + 60) continue;   // the name only when the city is near and in the frame
+      ctx.strokeStyle = rgba(COL.gold, 0.95); ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(x, y, 13, 6, 0, 0, 7); ctx.stroke();
+      const lx = x + 26 * C.side, al = C.side > 0 ? "left" : "right";
       ctx.textAlign = al; ctx.textBaseline = "alphabetic"; ctx.shadowColor = "rgba(0,0,0,0.85)"; ctx.shadowBlur = 10;   // readable over the lights
       ctx.fillStyle = "rgba(255,255,255,0.95)"; ctx.font = `700 24px ${FONT_SANS}`; ctx.letterSpacing = "3px"; ctx.fillText(C.en, lx, y - 2);
       ctx.fillStyle = "rgba(255,255,255,0.72)"; ctx.font = `500 16px ${FONT_SANS}`; ctx.letterSpacing = "1px"; ctx.fillText(C.ja, lx, y + 22);
@@ -498,16 +552,17 @@
   /* ---------- one frame ---------- */
   function renderAt(t) {
     t = clamp(t, 0, DUR);
-    const cam = camera(t);
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = "none";
     ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H);
     if (t < S.dive) drawDive(t);
     else {
+      const c = cam3(t);
       drawBackdrop(t);
-      const tr = Math.sin(Math.PI * span(t, S.travel[0], S.travel[1])), end = span(t, S.home[0], S.home[1]);
-      drawLights(t, cam, 0.5 + 0.4 * tr + 0.35 * end);       // the river of lights: brighter while the line runs, and under the title
+      const move = Math.sin(Math.PI * span(t, S.travel[0], S.travel[1])), home = span(t, S.home[0], S.home[0] + 0.5);
+      ctx.save(); ctx.globalCompositeOperation = "lighter"; drawField(c, t, Math.min(1, 0.72 + 0.28 * Math.max(move, home))); ctx.restore();
       drawWarp(t);
-      drawMap(t, cam);
+      drawRoute(t, c);
+      drawSolids(c, t);
       drawDrift(t);
       drawPrints(t);
       drawDream(t);
@@ -520,11 +575,10 @@
 
   /* how far anything on screen travels between t and t + dt (px): render.mjs blends more captures when it is large */
   function probe(t) {
-    const cam = camera(t), pts = [toScreen(cam, CITY.cairo.w), toScreen(cam, CITY.luxor.w), toScreen(cam, pointAt(ioCubic(span(t, S.travel[0], S.travel[1]))))];
-    for (const P of PRINTS) { const p = printPose(P, t); if (p) pts.push([p.x, p.y], [p.x + Math.cos(p.rot * Math.PI / 180) * p.s * P.w / 2, p.y + Math.sin(p.rot * Math.PI / 180) * p.s * P.w / 2]); else pts.push(null); }
-    if (t < S.dive) { const c = cam3(t), C = CITY.cairo.w; for (const [x, y, z] of [[C[0], C[1], 0], [C[0] - 60, C[1] - 150, 0], [C[0] + 20, C[1] + 200, 0], [C[0], C[1], 60]]) pts.push(proj3(c, x, y, z)); }
-    else pts.push(null, null, null, null);
-    if (t > S.travel[0] && t < S.travel[1]) pts.push([0, t * 600]);   // the streaks
+    const c = cam3(t), C = CITY.cairo.w, X = CITY.luxor.w, F = pointAt(ioCubic(span(t, S.travel[0], S.travel[1]))), pts = [];
+    const near = q => (q && q[2] > 0.6 && q[2] < 40 ? q : null);   // far points hardly move; points almost in the lens are out of focus anyway
+    for (const [x, y, z] of [[C[0], C[1], 0], [C[0] - 60, C[1] - 150, 0], [C[0] + 20, C[1] + 200, 0], [C[0], C[1], 60], [X[0], X[1], 0], [X[0], X[1] - 120, 0], [F[0], F[1], 0], [F[0] - 30, F[1] - 60, 0], [F[0] + 30, F[1] + 80, 0]]) pts.push(near(proj3(c, x, y, z)));
+    for (const P of PRINTS) { const p = printPose(P, t); if (p) pts.push([p.x, p.y], [p.x + Math.cos(p.rot * Math.PI / 180) * p.s * P.w / 2, p.y + Math.sin(p.rot * Math.PI / 180) * p.s * P.w / 2]); else pts.push(null, null); }
     return pts;
   }
   function motionPx(t, dt) {

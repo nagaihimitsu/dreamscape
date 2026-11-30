@@ -85,6 +85,12 @@ export const tourismClueSchema = z
      * question depends on. See docs/07 「観察だけの手がかり」.
      */
     relatedQuestionIds: uniqueIds,
+    /**
+     * The photo the clue is on: one of its landmark's observation photos (observationPhotoIds; content:build checks it).
+     * A hotspot's region is a part of this photo, which the observation shows it on; the clue book, a reasoning quiz's
+     * case file and their zoom show this photo too. Without it, the landmark's imageAssetId.
+     */
+    imageAssetId: id.optional(),
     region: observationRegionSchema.nullable(),
     sources: z.array(tourismSourceSchema).min(1),
   })
@@ -102,6 +108,12 @@ export const landmarkSchema = z
     nameEn: text,
     descriptionJa: japanese,
     imageAssetId: id,
+    /**
+     * More photos its observation shows after imageAssetId, in this order (2026-11-30): the player turns between them, and a
+     * hotspot is on the one its clue names (the clue's imageAssetId). Each is an asset of the catalog, none twice nor the
+     * imageAssetId again, and only where the visit has an observation (content:build checks). Without it, the one photo.
+     */
+    observationImageAssetIds: uniqueIds.optional(),
     /** The landmark's guide (Ink); without it the visit has no guide (stage 2b, decision 26). */
     guideStoryId: storyAddressSchema.optional(),
     battleId: id,
@@ -145,6 +157,16 @@ export function landmarkOrderError(landmark: { id: string; guideStoryId?: string
   if (!missing.length && !extra.length && !twice.length) return undefined;
   return `The order of ${landmark.id} lists each part the landmark has once (guide with a guideStoryId, observe unless observation is false, battle)` +
     `${missing.length ? `; missing: ${missing.join(", ")}` : ""}${extra.length ? `; not at this landmark: ${extra.join(", ")}` : ""}${twice.length ? `; twice: ${twice.join(", ")}` : ""}`;
+}
+
+/** The photos a visit's observation shows, in order: the landmark's imageAssetId, then its observationImageAssetIds. */
+export function observationPhotoIds(landmark: { imageAssetId: string; observationImageAssetIds?: readonly string[] }): string[] {
+  return [landmark.imageAssetId, ...(landmark.observationImageAssetIds ?? [])];
+}
+
+/** The photo a clue is on (its hotspot's region, its picture in the clue book): its imageAssetId, else its landmark's photo. */
+export function clueImageAssetId(clue: { imageAssetId?: string }, landmark: { imageAssetId: string }): string {
+  return clue.imageAssetId ?? landmark.imageAssetId;
 }
 
 /** An observation-only clue: no quiz question depends on it (empty relatedQuestionIds). */

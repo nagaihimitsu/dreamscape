@@ -1,0 +1,661 @@
+{
+  "schemaVersion": 1,
+  "id": "eg_cairo_special_c_serapeum_quiz",
+  "landmarkId": "cairo_serapeum",
+  "englishLevel": "B1",
+  "questions": [
+    {
+      "id": "eg_cairo_serapeum_coptic",
+      "questionEn": "'He did not come to Egypt to dig,' the woman says, tapping her notebook. In 1850, what had Mariette come to Egypt to do?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "To find and buy old Coptic manuscripts for the Louvre."
+        },
+        {
+          "id": "B",
+          "textEn": "To look for the lost tombs of the sacred Apis bulls."
+        },
+        {
+          "id": "C",
+          "textEn": "To draw the Step Pyramid for a book about Egypt."
+        }
+      ],
+      "correctOptionId": "A",
+      "vocabularyJa": [
+        {
+          "word": "dig",
+          "meaning": "掘る"
+        },
+        {
+          "word": "tapping",
+          "meaning": "軽くたたきながら"
+        },
+        {
+          "word": "notebook",
+          "meaning": "手帳"
+        },
+        {
+          "word": "Mariette",
+          "meaning": "マリエット（フランスの考古学者）"
+        },
+        {
+          "word": "Coptic",
+          "meaning": "コプト語の"
+        },
+        {
+          "word": "manuscripts",
+          "meaning": "写本（手書きの本）"
+        },
+        {
+          "word": "Louvre",
+          "meaning": "ルーヴル美術館（パリ）"
+        },
+        {
+          "word": "sacred",
+          "meaning": "聖なる"
+        },
+        {
+          "word": "Apis",
+          "meaning": "アピス（聖なる牛）"
+        },
+        {
+          "word": "bulls",
+          "meaning": "雄牛"
+        },
+        {
+          "word": "Step Pyramid",
+          "meaning": "階段ピラミッド"
+        }
+      ],
+      "hintJa": "彼が探しに来たのは、地面の下の物ではなかった。図書館の棚に収まるような物だった。",
+      "correctExplanationJa": "マリエットは、ルーヴル美術館のために、質のよいコプト語の写本を探して買い集める役目を受け、1850年に初めてエジプトへ来ました。サッカラの墓地に心を引かれたのは、その後のことです。",
+      "incorrectExplanationJa": "アピスの墓を探しに来たのでも、ピラミッドを描きに来たのでもありません。マリエットは、ルーヴル美術館のためにコプト語の写本を買い集める役目で、1850年にエジプトへ来ていました。",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Serapeum of Saqqara",
+          "url": "https://en.wikipedia.org/wiki/Serapeum_of_Saqqara",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "マリエットは「had gone to Egypt to collect Coptic-language manuscripts」。のちにサッカラの墓地に関心を持った。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Auguste Mariette",
+          "url": "https://en.wikipedia.org/wiki/Auguste_Mariette",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "ルーヴルの収蔵のために質のよいコプト語の写本を探して買う政府の役目を受けた。「Mariette first went to Egypt in 1850.」"
+        }
+      ],
+      "difficulty": "easy",
+      "levels": {
+        "A2": {
+          "questionEn": "'He did not come here to dig,' the woman says. Why did Mariette come to Egypt in 1850?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "To buy old handwritten Coptic books for the Louvre."
+            },
+            {
+              "id": "B",
+              "textEn": "To look for the lost tombs of the holy Apis bulls."
+            },
+            {
+              "id": "C",
+              "textEn": "To draw the Step Pyramid for a book about Egypt."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "dig",
+              "meaning": "掘る"
+            },
+            {
+              "word": "Mariette",
+              "meaning": "マリエット（フランスの考古学者）"
+            },
+            {
+              "word": "handwritten",
+              "meaning": "手書きの"
+            },
+            {
+              "word": "Coptic",
+              "meaning": "コプト語の"
+            },
+            {
+              "word": "Louvre",
+              "meaning": "ルーヴル美術館（パリ）"
+            },
+            {
+              "word": "holy",
+              "meaning": "聖なる"
+            },
+            {
+              "word": "Apis",
+              "meaning": "アピス（聖なる牛）"
+            },
+            {
+              "word": "bulls",
+              "meaning": "雄牛"
+            },
+            {
+              "word": "Step Pyramid",
+              "meaning": "階段ピラミッド"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "'Digging was never his errand,' the woman remarks, tapping her notebook. What had brought Mariette to Egypt in 1850?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "A mission to seek out and purchase Coptic manuscripts for the Louvre."
+            },
+            {
+              "id": "B",
+              "textEn": "A search for the long-lost burial vaults of the sacred Apis bulls."
+            },
+            {
+              "id": "C",
+              "textEn": "A commission to sketch the Step Pyramid for a survey of Egypt."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "errand",
+              "meaning": "用向き、役目"
+            },
+            {
+              "word": "remarks",
+              "meaning": "言う"
+            },
+            {
+              "word": "tapping",
+              "meaning": "軽くたたきながら"
+            },
+            {
+              "word": "Mariette",
+              "meaning": "マリエット（フランスの考古学者）"
+            },
+            {
+              "word": "mission",
+              "meaning": "任務"
+            },
+            {
+              "word": "seek out",
+              "meaning": "探し出す"
+            },
+            {
+              "word": "purchase",
+              "meaning": "買い入れる"
+            },
+            {
+              "word": "Coptic",
+              "meaning": "コプト語の"
+            },
+            {
+              "word": "manuscripts",
+              "meaning": "写本（手書きの本）"
+            },
+            {
+              "word": "Louvre",
+              "meaning": "ルーヴル美術館（パリ）"
+            },
+            {
+              "word": "long-lost",
+              "meaning": "長く失われていた"
+            },
+            {
+              "word": "burial vaults",
+              "meaning": "埋葬のための地下室"
+            },
+            {
+              "word": "sacred",
+              "meaning": "聖なる"
+            },
+            {
+              "word": "Apis",
+              "meaning": "アピス（聖なる牛）"
+            },
+            {
+              "word": "commission",
+              "meaning": "依頼された仕事"
+            },
+            {
+              "word": "sketch",
+              "meaning": "スケッチする"
+            },
+            {
+              "word": "survey",
+              "meaning": "調査書"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eg_cairo_serapeum_sphinx_head",
+      "questionEn": "'So how does a man looking for books end up under the sand?' she asks. What led Mariette to these underground galleries?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "A map he found inside one of the Coptic manuscripts."
+        },
+        {
+          "id": "B",
+          "textEn": "A hole that opened in the ground after a heavy rain."
+        },
+        {
+          "id": "C",
+          "textEn": "A sphinx's head in the sand, and the line of sphinxes behind it."
+        }
+      ],
+      "correctOptionId": "C",
+      "vocabularyJa": [
+        {
+          "word": "end up",
+          "meaning": "結局〜することになる"
+        },
+        {
+          "word": "led",
+          "meaning": "導いた"
+        },
+        {
+          "word": "Mariette",
+          "meaning": "マリエット（フランスの考古学者）"
+        },
+        {
+          "word": "underground",
+          "meaning": "地下の"
+        },
+        {
+          "word": "galleries",
+          "meaning": "回廊"
+        },
+        {
+          "word": "Coptic",
+          "meaning": "コプト語の"
+        },
+        {
+          "word": "manuscripts",
+          "meaning": "写本（手書きの本）"
+        },
+        {
+          "word": "heavy rain",
+          "meaning": "大雨"
+        },
+        {
+          "word": "sphinx's",
+          "meaning": "スフィンクスの"
+        },
+        {
+          "word": "sphinxes",
+          "meaning": "スフィンクス（複数）"
+        }
+      ],
+      "hintJa": "砂の上に、何かが少しだけ顔を出していた。それをたどっていくと……。",
+      "correctExplanationJa": "1850年、マリエットは、動く砂丘から突き出たスフィンクスの頭を一つ見つけました。砂を払い、スフィンクスの並ぶ参道をたどっていくと、アピスの牛を葬った地下の回廊に着いたのです。初めて地下の墓に入ったのは、翌年の11月でした。",
+      "incorrectExplanationJa": "写本の中の地図や、雨で開いた穴ではありません。砂丘から突き出たスフィンクスの頭を見つけたマリエットが、砂を払い、スフィンクスの並ぶ参道をたどって、この回廊に着きました。",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Serapeum of Saqqara",
+          "url": "https://en.wikipedia.org/wiki/Serapeum_of_Saqqara",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "1850年、砂丘から突き出たスフィンクスの頭から参道をたどり、翌年11月に初めて地下の墓に入った：「In 1850, Mariette found the head of one sphinx sticking out of the shifting desert dunes, cleared the sand and followed the avenue to the site.」「In November the following year he entered the catacombs for the first time.」"
+        }
+      ],
+      "difficulty": "medium",
+      "levels": {
+        "A2": {
+          "questionEn": "'How did a man who wanted books find this place?' she asks. What showed Mariette the way here?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "A map he found inside an old Coptic book."
+            },
+            {
+              "id": "B",
+              "textEn": "A hole in the ground that opened after heavy rain."
+            },
+            {
+              "id": "C",
+              "textEn": "The head of a sphinx in the sand, and more sphinxes in a line."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "Mariette",
+              "meaning": "マリエット（フランスの考古学者）"
+            },
+            {
+              "word": "Coptic",
+              "meaning": "コプト語の"
+            },
+            {
+              "word": "heavy rain",
+              "meaning": "大雨"
+            },
+            {
+              "word": "sphinx",
+              "meaning": "スフィンクス"
+            },
+            {
+              "word": "sphinxes",
+              "meaning": "スフィンクス（複数）"
+            },
+            {
+              "word": "in a line",
+              "meaning": "一列に並んで"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "'How does a hunter of manuscripts wind up beneath the sand?' she wonders aloud. What drew Mariette down into these galleries?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "A map he discovered tucked inside one of the Coptic manuscripts."
+            },
+            {
+              "id": "B",
+              "textEn": "A shaft that opened in the ground after an unusually heavy rain."
+            },
+            {
+              "id": "C",
+              "textEn": "A sphinx's head jutting from a dune, and the buried avenue behind it."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "hunter",
+              "meaning": "探し求める人"
+            },
+            {
+              "word": "manuscripts",
+              "meaning": "写本（手書きの本）"
+            },
+            {
+              "word": "wind up",
+              "meaning": "結局〜に行き着く"
+            },
+            {
+              "word": "beneath",
+              "meaning": "〜の下に"
+            },
+            {
+              "word": "wonders aloud",
+              "meaning": "声に出して不思議がる"
+            },
+            {
+              "word": "drew",
+              "meaning": "引き寄せた"
+            },
+            {
+              "word": "Mariette",
+              "meaning": "マリエット（フランスの考古学者）"
+            },
+            {
+              "word": "galleries",
+              "meaning": "回廊"
+            },
+            {
+              "word": "tucked",
+              "meaning": "はさみ込まれた"
+            },
+            {
+              "word": "Coptic",
+              "meaning": "コプト語の"
+            },
+            {
+              "word": "shaft",
+              "meaning": "縦穴"
+            },
+            {
+              "word": "unusually",
+              "meaning": "いつになく"
+            },
+            {
+              "word": "sphinx's",
+              "meaning": "スフィンクスの"
+            },
+            {
+              "word": "jutting",
+              "meaning": "突き出た"
+            },
+            {
+              "word": "dune",
+              "meaning": "砂丘"
+            },
+            {
+              "word": "avenue",
+              "meaning": "並木道（ここではスフィンクスの並ぶ参道）"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eg_cairo_serapeum_lost_notes",
+      "questionEn": "'If he had written it down, we would be able to read it,' she insists. Put the two records together. Why do so few of Mariette's own notes remain?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "He never wrote anything down; he only cared about the coffins."
+        },
+        {
+          "id": "B",
+          "textEn": "He wrote notes, but a flood destroyed many, and his diary was never returned."
+        },
+        {
+          "id": "C",
+          "textEn": "He wrote only in Coptic, so no one has been able to read his notes."
+        }
+      ],
+      "correctOptionId": "B",
+      "vocabularyJa": [
+        {
+          "word": "written it down",
+          "meaning": "書き留めた"
+        },
+        {
+          "word": "insists",
+          "meaning": "言い張る"
+        },
+        {
+          "word": "records",
+          "meaning": "記録"
+        },
+        {
+          "word": "Mariette's",
+          "meaning": "マリエット（フランスの考古学者）の"
+        },
+        {
+          "word": "notes",
+          "meaning": "記録、覚え書き"
+        },
+        {
+          "word": "remain",
+          "meaning": "残っている"
+        },
+        {
+          "word": "coffins",
+          "meaning": "棺"
+        },
+        {
+          "word": "flood",
+          "meaning": "洪水"
+        },
+        {
+          "word": "destroyed",
+          "meaning": "だめにした、失わせた"
+        },
+        {
+          "word": "diary",
+          "meaning": "日誌"
+        },
+        {
+          "word": "returned",
+          "meaning": "返された"
+        },
+        {
+          "word": "Coptic",
+          "meaning": "コプト語"
+        }
+      ],
+      "hintJa": "二枚の資料は、どちらも「記録がどうなったか」の話。書かなかったのか、書いたのに手もとから消えたのか。",
+      "correctExplanationJa": "二つの資料を合わせると、マリエットの記録が少ない理由が見えます。彼は記録を書いていましたが、その多くを本にしないまま残しました。その多くは1878年、ナイルの水がブーラークの博物館にあふれたときに失われ、発掘の日誌の原本は、エジプト学者のグレボーが借りたまま返しませんでした。書かなかったのではなく、書いたものが、二つの道で消えたのです。彼が亡くなった翌年の1882年には、マスペロが、残った原稿をもとに『メンフィスのセラペウム』を一冊出しています。",
+      "incorrectExplanationJa": "マリエットは記録を書かなかったわけでも、コプト語でしか書かなかったわけでもありません。書いた記録の多くは1878年の洪水で失われ、発掘の日誌の原本は、借りた人が返さないままになりました。",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Serapeum of Saqqara",
+          "url": "https://en.wikipedia.org/wiki/Serapeum_of_Saqqara",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "「Mariette left most of his notes unpublished.」その多くは「got destroyed when the Nile flooded the Museum of Egyptian Antiquities at Boulaq in 1878」。発掘の日誌の原本は「was borrowed by Eugène Grébaut but never returned」。「Gaston Maspero released one volume of Le Sérapeum de Memphis based on the surviving manuscripts in 1882」。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Auguste Mariette",
+          "url": "https://en.wikipedia.org/wiki/Auguste_Mariette",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "1881年1月18日、カイロで亡くなった（マスペロの本は、その翌年）。"
+        }
+      ],
+      "difficulty": "hard",
+      "levels": {
+        "A2": {
+          "questionEn": "'If he wrote it, we could read it,' she says. Think about the two records together. Why are so few of Mariette's notes left?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "He never wrote anything; he only cared about the coffins."
+            },
+            {
+              "id": "B",
+              "textEn": "He wrote notes, but a flood took many, and his diary never came back."
+            },
+            {
+              "id": "C",
+              "textEn": "He wrote only in Coptic, so nobody can read his notes."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "records",
+              "meaning": "記録"
+            },
+            {
+              "word": "Mariette's",
+              "meaning": "マリエット（フランスの考古学者）の"
+            },
+            {
+              "word": "notes",
+              "meaning": "記録、覚え書き"
+            },
+            {
+              "word": "coffins",
+              "meaning": "棺"
+            },
+            {
+              "word": "flood",
+              "meaning": "洪水"
+            },
+            {
+              "word": "diary",
+              "meaning": "日誌"
+            },
+            {
+              "word": "came back",
+              "meaning": "戻ってきた"
+            },
+            {
+              "word": "Coptic",
+              "meaning": "コプト語"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "'Had he written it down, we could read it today,' she maintains. Taking both records together, why do so few of Mariette's own notes survive?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "He never committed anything to paper; the coffins were all he cared about."
+            },
+            {
+              "id": "B",
+              "textEn": "He did write, but a flood ruined much of it, and his diary was never returned."
+            },
+            {
+              "id": "C",
+              "textEn": "He wrote solely in Coptic, so his notes have remained unreadable to this day."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "maintains",
+              "meaning": "主張する"
+            },
+            {
+              "word": "records",
+              "meaning": "記録"
+            },
+            {
+              "word": "Mariette's",
+              "meaning": "マリエット（フランスの考古学者）の"
+            },
+            {
+              "word": "notes",
+              "meaning": "記録、覚え書き"
+            },
+            {
+              "word": "survive",
+              "meaning": "残っている"
+            },
+            {
+              "word": "committed anything to paper",
+              "meaning": "何かを紙に書き留めた"
+            },
+            {
+              "word": "coffins",
+              "meaning": "棺"
+            },
+            {
+              "word": "flood",
+              "meaning": "洪水"
+            },
+            {
+              "word": "ruined",
+              "meaning": "だめにした"
+            },
+            {
+              "word": "diary",
+              "meaning": "日誌"
+            },
+            {
+              "word": "returned",
+              "meaning": "返された"
+            },
+            {
+              "word": "solely",
+              "meaning": "〜だけ"
+            },
+            {
+              "word": "Coptic",
+              "meaning": "コプト語"
+            },
+            {
+              "word": "unreadable",
+              "meaning": "読めない"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

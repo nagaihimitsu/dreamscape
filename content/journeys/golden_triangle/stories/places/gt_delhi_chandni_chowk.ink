@@ -191,6 +191,8 @@ INCLUDE modules.ink
 # voice: gt_delhi_date_chandni_chowk_delhi_chandni_vendor_001
 最後の一つ。おまけだ
 # speaker: narrator
+男は最後の一つを、{heroine_name}の器に置いた。
+# speaker: narrator
 緑の水が、今日いちばんたっぷり入っている。
 # speaker: heroine
 # emotion: worried

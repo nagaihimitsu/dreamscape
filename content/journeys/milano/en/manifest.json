@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "ja": "ミラノ編",
+      "en": "Milan"
+    },
+    {
+      "ja": "ミラノ",
+      "en": "Milan"
+    },
+    {
+      "ja": "ユーロ",
+      "en": "euros"
+    },
+    {
+      "ja": "路面電車",
+      "en": "Tram"
+    },
+    {
+      "ja": "路面電車で移動中",
+      "en": "Riding the tram"
+    },
+    {
+      "ja": "タクシー",
+      "en": "Taxi"
+    },
+    {
+      "ja": "タクシーで移動中",
+      "en": "In a taxi"
+    },
+    {
+      "ja": "ミラノ ／ ドゥオモ",
+      "en": "Milan / The Duomo"
+    }
+  ]
+}

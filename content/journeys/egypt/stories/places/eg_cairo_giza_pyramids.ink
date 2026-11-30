@@ -294,6 +294,9 @@ INCLUDE modules.ink
 }
 # speaker: narrator
 柵の向こうで、スフィンクスは、初めて来た日と同じ顔をしていた。前脚の間の石板も、同じ所に立っている。
+// 初めて来た日の、まどろみの声の名残（スフィンクスの本筋。拡張の設計 1.5）。返事の道に関係なく一行だけ。
+# speaker: heroine
+今日は、何も聞こえないね
 { cond("episode eg_cairo_main_khan_el_khalili") and not cond("flag eg_cairo_declined_perfume"):
     # speaker: narrator
     風の向きが変わって、かすかに香油の匂いがした。ハーン・ハリーリで、彼女が自分で選んだ香りだ。

@@ -2,6 +2,9 @@ import { z } from "zod";
 import { defineMiniGame } from "../contract";
 import { t } from "../../i18n";
 
+/** `words`: four words of 1–10 characters, no spaces or slashes inside, joined by `/`. */
+export const SAY_WORDS_FORM = /^[^\s/]{1,10}(?:\/[^\s/]{1,10}){3}$/u;
+
 /**
  * `say_together` (a skin of `rhythm_tap`): saying the words at the same moment as her. She counts 「せー」「の」 on a steady
  * beat and says the four words after it the way the phrase is said (round 3, 2026-11-14): the first on the next beat,
@@ -47,6 +50,8 @@ export const sayTogether = defineMiniGame({
   defaultAuto: "together",
   params: () => z.object({
     warmup: z.enum(["yes"]).optional().describe("練習用の短く簡単な遊び（yes。練習が自動で使う。物語の札には書かない）"),
+    words: z.string().regex(SAY_WORDS_FORM).optional()
+      .describe("彼女と言う4つの言葉を / で区切る（例 私たちは、/飢えて/いるーっ、/いる！。3つ目の「ー」を彼女が伸ばす。書かなければ最初の場面の言葉）"),
   }).strict(),
   examples: [{}],
   startJa: t("息を吸う"),

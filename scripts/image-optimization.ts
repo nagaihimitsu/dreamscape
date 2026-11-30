@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { z } from "zod";
-import type { TourismAsset } from "../src/content/tourism-schemas";
+import { observationPhotoIds, type TourismAsset } from "../src/content/tourism-schemas";
 import type { ContentWarning } from "./content-report";
 import { displayPath, type ContentSources, type JourneyManifest } from "./content-sources";
 import { authoringFolder, authoringProfileOf } from "./journey-authoring";
@@ -122,15 +122,16 @@ export type TourismPhoto = {
 /**
  * The tourism photos of the loaded content, in catalog order. `assets` are
  * the validated records of the merged tourism catalog (same order as its
- * provenance), `landmarks` give the landmarks' imageAssetId.
+ * provenance), `landmarks` give the landmarks' observation photos (observationPhotoIds).
  */
 export function tourismPhotos(
   sources: ContentSources,
-  catalog: { assets: readonly TourismAsset[]; landmarks: readonly { imageAssetId: string }[] },
+  catalog: { assets: readonly TourismAsset[]; landmarks: readonly { imageAssetId: string; observationImageAssetIds?: readonly string[] }[] },
   cards: readonly ObservationCards[],
 ): TourismPhoto[] {
   const files = sources.catalogs["tourism/catalog.json"]?.provenance.items.assets ?? [];
-  const landmarkImages = new Set(catalog.landmarks.map((landmark) => landmark.imageAssetId));
+  // Every photo a landmark's observation shows (its own, then observationImageAssetIds) is zoomed in.
+  const landmarkImages = new Set(catalog.landmarks.flatMap(observationPhotoIds));
   const cardImages = new Set(cards.flatMap((card) => Object.values(card.images).map((image) => path.posix.normalize(image.path))));
   const templates = path.join(sources.root, "authoring", "templates") + path.sep;
   return catalog.assets.map((asset, index): TourismPhoto => {

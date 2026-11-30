@@ -1,6 +1,7 @@
 import { isPressKey } from "./press-keys";
 import { motionReduced, systemMotionReduced } from "./reduced-motion";
-import { useEffect, useImperativeHandle, useMemo, useRef, useState, type CSSProperties, type Ref } from "react";
+import { useContext, useEffect, useImperativeHandle, useMemo, useRef, useState, type CSSProperties, type Ref } from "react";
+import { JapaneseTapContext } from "./japanese-tap";
 import type { LineDelivery, SceneShakeSize } from "../content/tags";
 import { vibrate } from "../audio/vibration";
 import { SCENE_SHAKES, sceneShakeFrames } from "./scene-atmosphere";
@@ -88,6 +89,7 @@ const KEYBOARD_FOCUS_MS = 1000;
 
 export function DialogueText({
   text,
+  japanese,
   speed,
   onReady,
   onAdvance,
@@ -99,6 +101,12 @@ export function DialogueText({
   ref,
 }: {
   text: string;
+  /**
+   * The line's Japanese in English play (the frame's `japanese`). With 「日本語訳あり」 on (JapaneseTapContext), a tap on the
+   * whole line turns the window over to it, and a tap again turns it back (2026-11-30 user request); a tap elsewhere on the
+   * scene and the keys still read on.
+   */
+  japanese?: string;
   speed: number;
   onReady: (ready: boolean) => void;
   /** Clicking text reveals it first; a subsequent click advances. */
@@ -231,6 +239,27 @@ export function DialogueText({
     }
   }
   useImperativeHandle(ref, () => ({ activate }));
+  // 「日本語訳あり」: the window turns over (a quarter turn out, the other side in), or at once under reduced motion.
+  const turnable = useContext(JapaneseTapContext) && !!japanese && !!onAdvance;
+  const [turned, setTurned] = useState(false);
+  const turning = useRef(false);
+  function turn() {
+    if (turning.current || dialogueObstructed() || textRef.current?.closest("[inert]")) return;
+    const target = textRef.current?.closest<HTMLElement>(`[${DIALOGUE_WINDOW_ATTRIBUTE}]`) ?? textRef.current;
+    if (!target?.animate || motionReduced(false, target)) {
+      setTurned((value) => !value);
+      return;
+    }
+    turning.current = true;
+    target.animate([{ rotate: "y 0deg" }, { rotate: "y 90deg" }], { duration: MOTION.instant, easing: EASE.in }).finished
+      .then(() => {
+        setTurned((value) => !value);
+        return target.animate([{ rotate: "y -90deg" }, { rotate: "y 0deg" }], { duration: MOTION.instant, easing: EASE.out }).finished;
+      })
+      .catch(() => undefined)
+      .finally(() => { turning.current = false; });
+  }
+  const pressed = turnable && ready ? turn : activate;
   useEffect(() => {
     if (ready) onReady(true);
   }, [ready, onReady]);
@@ -244,7 +273,9 @@ export function DialogueText({
         data-ready={ready}
         role={onAdvance ? "button" : undefined}
         tabIndex={onAdvance ? 0 : undefined}
-        onClick={onAdvance ? activate : undefined}
+        aria-pressed={turnable ? turned : undefined}
+        lang={turned ? "ja" : undefined}
+        onClick={onAdvance ? pressed : undefined}
         onKeyDown={
           onAdvance
             ? (event) => {
@@ -257,9 +288,9 @@ export function DialogueText({
             : undefined
         }
       >
-        <span className="sr-only">{text}</span>
+        <span className="sr-only">{turned ? japanese : text}</span>
         <span aria-hidden="true" className={delivery?.large ? "dialogue-large" : undefined}>
-          {emphasised ? spans.map((span) => <LinePart key={span.start} span={span} chars={chars} count={count} still={stillWords} />) : <>
+          {turned ? japanese : emphasised ? spans.map((span) => <LinePart key={span.start} span={span} chars={chars} count={count} still={stillWords} />) : <>
             {chars.slice(0, count).join("")}
             <span className="unrevealed">{chars.slice(count).join("")}</span>
           </>}

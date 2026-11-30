@@ -475,5 +475,7 @@
   "別名：{alias}": "Also called: {alias}",
   "徒歩": "On foot",
   "歩いて移動中": "Walking",
+  "日本語訳あり": "Japanese translation",
+  "台詞をタップすると、窓が裏返って日本語になります。もう一度タップすると英語に戻ります。": "Tap a line and the window turns over to show it in Japanese. Tap again to go back to English.",
   "操作の案内を見る": "Show how to play"
 }

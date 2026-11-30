@@ -132,7 +132,7 @@ INCLUDE modules.ink
 # person: milano_la_scala_candy_seller
 # background: milano_la_scala_date
 # speaker: narrator
-スカラ座の前の柵のそばで、年配の客が二人、喉飴の袋を挟んで言い合っている。
+スカラ座の前の柵のそばで、年配の客が二人、喉飴をなめながら、袋を挟んで言い合っている。
 # speaker: milano_la_scala_regular_man
 うちの祖父さんは桟敷を持ってた。だから俺は、この劇場の半分は身内みたいなもんだ
 # speaker: milano_la_scala_regular_woman
@@ -171,6 +171,8 @@ INCLUDE modules.ink
 
 * [No sweets for me, thanks. # option: leave # translation: 飴は遠慮しておきます。]
     # later
+    # speaker: narrator
+    菓子売りは、こちらを指さした。
     # speaker: milano_la_scala_candy_seller
     あんたたちも、たまにはこの人を見習って黙ってみたら
     # speaker: narrator
@@ -198,7 +200,7 @@ INCLUDE modules.ink
 彼女は声がどこまで届くか、靴先で距離を測った。
 - relationship_tone == "romantic_tension" || relationship_tone == "warm":
 # speaker: narrator
-彼女は主人公の前だけに、小さくお辞儀し直した。
+彼女はこちらの前だけに、小さくお辞儀し直した。
 }
 
 * [「客席で黙って待つ」 # option: first_attentive]
@@ -285,7 +287,7 @@ INCLUDE modules.ink
 = join_2
 { relationship_tone_after == "romantic_tension" || relationship_tone_after == "guarded_attraction":
 # speaker: narrator
-礼が終わっても、彼女は少しの間こちらを見ていた。
+最後の礼をしたあとも、彼女は少しの間こちらを見ていた。
 }
 # speaker: narrator
 広場の雑踏の中で、二人分だけの公演が終わった。カーテンの代わりに信号がもう一度変わった。

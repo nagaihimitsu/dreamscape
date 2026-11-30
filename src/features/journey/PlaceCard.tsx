@@ -6,7 +6,7 @@ import { formatMoneyForCity } from "../../content/currency";
 import { transportLabel } from "../../content/transport";
 import type { GameState } from "../../domain/game";
 import type { TravelPlace } from "../../content/travel-schemas";
-import { getDirection } from "../../domain/travel";
+import { getDirection, type Direction } from "../../domain/travel";
 import type { EventChoice, RouteChoice, SleepOption, TravelWaitOption } from "../../domain/travel-destinations";
 import { getTravelEventDefinition, type TravelMode } from "../../domain/travel-game";
 import { compareRouteTime } from "../../domain/travel-routes";
@@ -123,9 +123,25 @@ const DirectionPill = forwardRef<{ place: () => void }, { here: TravelPlace; pla
     const direction = isCurrent ? null : getDirection(here, place);
     // Its top is measured geometry (as the map's own marks), not a step of the room.
     return <p ref={element} className={`place-card-direction${at?.side === "right" ? " is-right" : ""}`} style={at ? { top: at.top } : undefined}>
-      {direction ? t("現在地から{direction}", { direction }) : t("現在地")}
+      {direction ? t("現在地から{direction}", { direction: directionWord(direction) }) : t("現在地")}
     </p>;
   });
+
+/** The direction's word in the language played (the English version: “Southeast of where you are”). */
+function directionWord(direction: Direction): string {
+  switch (direction) {
+    case "北": return t("北");
+    case "北東": return t("北東");
+    case "東": return t("東");
+    case "南東": return t("南東");
+    case "南": return t("南");
+    case "南西": return t("南西");
+    case "西": return t("西");
+    case "北西": return t("北西");
+    case "現在地": return t("現在地");
+    case "方角不明": return t("方角不明");
+  }
+}
 
 /** What the ways of an event need from its card. */
 type WayContext = {

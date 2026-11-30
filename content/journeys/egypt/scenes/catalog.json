@@ -348,6 +348,27 @@
       ]
     },
     {
+      "id": "eg_cairo_depart_first_hotel",
+      "sources": [
+        {
+          "publisher": "The Man in Seat 61",
+          "title": "Cairo to Luxor & Aswan by sleeper train",
+          "url": "https://www.seat61.com/cairo-to-luxor-and-aswan-by-sleeper-train.htm",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "2023年から Abela Trains が寝台列車を運営する。南行きの寝台はカイロの上エジプト駅（バシュティール）とギザから乗り、ラムセス駅からはもう出ない。2段の寝台の個室で、夕食と朝食がつく。外国人の片道は Elite の2人で1室 $125・1人で1室 $170、standard の2人で1室 $110・1人で1室 $150。電子の切符をメールで受け取る。遅れることがある。"
+        },
+        {
+          "publisher": "The Man in Seat 61",
+          "title": "Train travel in Egypt",
+          "url": "https://www.seat61.com/Egypt.htm",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "Talgo はカイロ〜ルクソール〜アスワンの夜行の座席の列車（2030列車はカイロ・ラムセスを出て、上エジプト駅・ギザに停まる）。カイロ→ルクソールの外国人の片道は Talgo の2等 $75。Abela の寝台列車は新しい上エジプト駅を使い、ラムセス駅からはもう出ない。"
+        }
+      ]
+    },
+    {
       "id": "eg_cairo_depart_again",
       "sources": [
         {

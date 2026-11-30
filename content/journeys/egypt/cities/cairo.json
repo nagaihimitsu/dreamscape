@@ -15,8 +15,10 @@
     "cairo_coptic_cairo",
     "cairo_ibn_tulun",
     "cairo_egyptian_museum",
+    "cairo_ramses_station",
     "cairo_memphis",
-    "cairo_dahshur"
+    "cairo_dahshur",
+    "cairo_serapeum"
   ],
   "productionStatus": "complete",
   "arrivalStoryId": "places/eg_cairo_hotel.eg_cairo_arrival",

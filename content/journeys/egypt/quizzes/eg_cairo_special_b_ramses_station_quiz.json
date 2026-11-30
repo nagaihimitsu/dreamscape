@@ -1,0 +1,745 @@
+{
+  "schemaVersion": 1,
+  "id": "eg_cairo_special_b_ramses_station_quiz",
+  "landmarkId": "cairo_ramses_station",
+  "englishLevel": "B1",
+  "questions": [
+    {
+      "id": "eg_cairo_ramses_station_square_name",
+      "questionEn": "'Since when?' she asks. In 1955, the giant statue of Ramesses II was set up in the square outside Cairo's main station. What happened to the square then?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "It was named after Nasser, the prime minister who brought the statue there."
+        },
+        {
+          "id": "B",
+          "textEn": "It was renamed Ramses Square. Before that, it was called Bab al-Hadid Square."
+        },
+        {
+          "id": "C",
+          "textEn": "It was closed to cars, so that people could walk all the way around the king."
+        }
+      ],
+      "correctOptionId": "B",
+      "vocabularyJa": [
+        {
+          "word": "giant",
+          "meaning": "巨大な"
+        },
+        {
+          "word": "statue",
+          "meaning": "像"
+        },
+        {
+          "word": "Ramesses II",
+          "meaning": "ラムセス2世"
+        },
+        {
+          "word": "set up",
+          "meaning": "据えられた、立てられた"
+        },
+        {
+          "word": "square",
+          "meaning": "広場"
+        },
+        {
+          "word": "main station",
+          "meaning": "中央駅"
+        },
+        {
+          "word": "named after",
+          "meaning": "〜にちなんで名づけられた"
+        },
+        {
+          "word": "Nasser",
+          "meaning": "ナセル（当時の首相）"
+        },
+        {
+          "word": "prime minister",
+          "meaning": "首相"
+        },
+        {
+          "word": "renamed",
+          "meaning": "改名された"
+        },
+        {
+          "word": "Bab al-Hadid",
+          "meaning": "バーブ・アル＝ハディード（「鉄の門」）"
+        },
+        {
+          "word": "closed to cars",
+          "meaning": "車の通行が止められた"
+        }
+      ],
+      "hintJa": "像は、王その人の姿をしている。広場は、誰の名前をもらった？",
+      "correctExplanationJa": "1955年、ナセル首相は、メンフィスの近くで割れて見つかっていた像を、カイロの中央駅（ラムセス駅）の前の広場へ移しました。像は元の高さに組み直されて台の上に立ち、広場は「ラムセス広場」と名を変えました。それまでの名は、バーブ・アル＝ハディード広場です。",
+      "incorrectExplanationJa": "広場は、首相の名ではなく王の名をもらい、「ラムセス広場」になりました。それまでの名はバーブ・アル＝ハディード広場です。車も通り続けていて、像は後に、その車の揺れに悩まされることになります。",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Statue of Ramesses II",
+          "url": "https://en.wikipedia.org/wiki/Statue_of_Ramesses_II",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "1955年、ナセル首相が像のかけらを、カイロの中央駅（ラムセス駅）の前の大きなバーブ・アル＝ハディード広場へ移し、広場は「ラムセス広場」と改名された。像は元の高さに組み直され、噴水の縁の高さ3mの台に立てられた。"
+        }
+      ],
+      "difficulty": "easy",
+      "levels": {
+        "A2": {
+          "questionEn": "'Since when?' she asks. In 1955, a very big statue of King Ramesses II came to the square in front of Cairo's main station. What happened to the square?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "It got the name of Nasser, the leader who brought the statue."
+            },
+            {
+              "id": "B",
+              "textEn": "It got a new name, Ramses Square. Its old name was Bab al-Hadid Square."
+            },
+            {
+              "id": "C",
+              "textEn": "Cars could not go there any more, so people walked around the king."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "statue",
+              "meaning": "像"
+            },
+            {
+              "word": "Ramesses II",
+              "meaning": "ラムセス2世"
+            },
+            {
+              "word": "square",
+              "meaning": "広場"
+            },
+            {
+              "word": "main station",
+              "meaning": "中央駅"
+            },
+            {
+              "word": "Nasser",
+              "meaning": "ナセル（当時の首相）"
+            },
+            {
+              "word": "leader",
+              "meaning": "指導者"
+            },
+            {
+              "word": "Bab al-Hadid",
+              "meaning": "バーブ・アル＝ハディード（「鉄の門」）"
+            },
+            {
+              "word": "any more",
+              "meaning": "もう（〜ない）"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "'Since when, exactly?' she asks. In 1955 the colossal statue of Ramesses II was erected in the square outside Cairo's main railway station. What became of the square?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "It was named in honour of Nasser, the prime minister who had the statue brought there."
+            },
+            {
+              "id": "B",
+              "textEn": "It was renamed Ramses Square; until then it had been known as Bab al-Hadid Square."
+            },
+            {
+              "id": "C",
+              "textEn": "It was closed to traffic so that pedestrians could circle the king freely."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "colossal",
+              "meaning": "巨大な"
+            },
+            {
+              "word": "statue",
+              "meaning": "像"
+            },
+            {
+              "word": "Ramesses II",
+              "meaning": "ラムセス2世"
+            },
+            {
+              "word": "erected",
+              "meaning": "建てられた"
+            },
+            {
+              "word": "railway station",
+              "meaning": "鉄道の駅"
+            },
+            {
+              "word": "became of",
+              "meaning": "（what became of で）〜はどうなったか"
+            },
+            {
+              "word": "in honour of",
+              "meaning": "〜をたたえて"
+            },
+            {
+              "word": "Nasser",
+              "meaning": "ナセル（当時の首相）"
+            },
+            {
+              "word": "prime minister",
+              "meaning": "首相"
+            },
+            {
+              "word": "renamed",
+              "meaning": "改名された"
+            },
+            {
+              "word": "Bab al-Hadid",
+              "meaning": "バーブ・アル＝ハディード（「鉄の門」）"
+            },
+            {
+              "word": "traffic",
+              "meaning": "車の行き来"
+            },
+            {
+              "word": "pedestrians",
+              "meaning": "歩行者"
+            },
+            {
+              "word": "circle",
+              "meaning": "〜の周りを回る"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eg_cairo_ramses_station_what_harmed",
+      "questionEn": "Mustafa reads the paper twice. 'Protect him? From what?' In the years before 2006, what was harming the statue in the square?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "Water from the fountain at its feet, which slowly cracked the stone."
+        },
+        {
+          "id": "B",
+          "textEn": "The station's loudspeakers, so loud that they shook the stone day and night."
+        },
+        {
+          "id": "C",
+          "textEn": "Dirty air from the traffic, and the constant shaking of cars and the metro."
+        }
+      ],
+      "correctOptionId": "C",
+      "vocabularyJa": [
+        {
+          "word": "twice",
+          "meaning": "2回"
+        },
+        {
+          "word": "protect",
+          "meaning": "守る"
+        },
+        {
+          "word": "harming",
+          "meaning": "傷つけている"
+        },
+        {
+          "word": "statue",
+          "meaning": "像"
+        },
+        {
+          "word": "square",
+          "meaning": "広場"
+        },
+        {
+          "word": "fountain",
+          "meaning": "噴水"
+        },
+        {
+          "word": "cracked",
+          "meaning": "ひびを入れた"
+        },
+        {
+          "word": "loudspeakers",
+          "meaning": "拡声器、スピーカー"
+        },
+        {
+          "word": "shook",
+          "meaning": "揺らした（shake の過去形）"
+        },
+        {
+          "word": "dirty air",
+          "meaning": "汚れた空気"
+        },
+        {
+          "word": "traffic",
+          "meaning": "車の行き来"
+        },
+        {
+          "word": "constant",
+          "meaning": "絶え間ない"
+        },
+        {
+          "word": "shaking",
+          "meaning": "揺れ"
+        },
+        {
+          "word": "metro",
+          "meaning": "地下鉄"
+        }
+      ],
+      "hintJa": "いま見せた資料に、移した理由が書いてある。駅前の広場に、いちばん多かったものは？",
+      "correctExplanationJa": "ラムセス広場は、像には向かない場所でした。車の排気で汚れた空気と、車や地下鉄の絶え間ない揺れに、像がさらされていたからです。2006年、政府は像をギザへ移すことを決め、8月25日、像は立ったまま一つの塊で、2台の平台の車に載せられ、10時間かけて運ばれました。2018年には、大エジプト博物館の入口の大広間へ移っています。",
+      "incorrectExplanationJa": "像を傷めていたのは、噴水の水でも放送の声でもなく、車の排気で汚れた空気と、車や地下鉄の絶え間ない揺れでした。それで2006年、像はギザへ移され、2018年に大エジプト博物館の入口の大広間に入りました。",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Statue of Ramesses II",
+          "url": "https://en.wikipedia.org/wiki/Statue_of_Ramesses_II",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "2006年、ラムセス広場は像に向かない場所だとして移すことが決まった。像は汚染と、車と地下鉄の絶え間ない揺れにさらされていた（「exposed to corrosive pollution and constant vibration from traffic and subways」）。まずギザの仮の置き場へ移し、のちに大エジプト博物館へ移す計画だった。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Statue of Ramesses II",
+          "url": "https://en.wikipedia.org/wiki/Statue_of_Ramesses_II",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "2006年8月25日、像は一つの塊のまま、立てた姿勢で2台の平台の車に載せて、10時間かけて運ばれた。2018年、400m先の大エジプト博物館の入口の大広間へ移された。"
+        }
+      ],
+      "difficulty": "easy",
+      "levels": {
+        "A2": {
+          "questionEn": "Mustafa reads the paper two times. 'Keep him safe? Safe from what?' Before 2006, what was hurting the statue in the square?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "Water from the fountain under it. The water broke the stone little by little."
+            },
+            {
+              "id": "B",
+              "textEn": "The station's loudspeakers. They were so loud that the stone shook all day."
+            },
+            {
+              "id": "C",
+              "textEn": "Dirty air from cars, and the shaking from cars and trains under the ground."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "safe",
+              "meaning": "安全な"
+            },
+            {
+              "word": "hurting",
+              "meaning": "傷つけている"
+            },
+            {
+              "word": "statue",
+              "meaning": "像"
+            },
+            {
+              "word": "square",
+              "meaning": "広場"
+            },
+            {
+              "word": "fountain",
+              "meaning": "噴水"
+            },
+            {
+              "word": "little by little",
+              "meaning": "少しずつ"
+            },
+            {
+              "word": "loudspeakers",
+              "meaning": "拡声器、スピーカー"
+            },
+            {
+              "word": "shook",
+              "meaning": "揺れた（shake の過去形）"
+            },
+            {
+              "word": "dirty air",
+              "meaning": "汚れた空気"
+            },
+            {
+              "word": "shaking",
+              "meaning": "揺れ"
+            },
+            {
+              "word": "under the ground",
+              "meaning": "地下の"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "Mustafa reads the document a second time. 'Protect him? From what, precisely?' In the years leading up to 2006, what was damaging the statue in the square?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "Seepage from the fountain at its base, gradually fracturing the granite."
+            },
+            {
+              "id": "B",
+              "textEn": "The station's loudspeakers, whose volume made the stone tremble around the clock."
+            },
+            {
+              "id": "C",
+              "textEn": "Corrosive pollution from traffic, combined with incessant vibration from vehicles and the metro."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "precisely",
+              "meaning": "正確には"
+            },
+            {
+              "word": "leading up to",
+              "meaning": "〜に至るまでの"
+            },
+            {
+              "word": "damaging",
+              "meaning": "傷めている"
+            },
+            {
+              "word": "statue",
+              "meaning": "像"
+            },
+            {
+              "word": "seepage",
+              "meaning": "しみ出し"
+            },
+            {
+              "word": "fountain",
+              "meaning": "噴水"
+            },
+            {
+              "word": "base",
+              "meaning": "土台"
+            },
+            {
+              "word": "gradually",
+              "meaning": "少しずつ"
+            },
+            {
+              "word": "fracturing",
+              "meaning": "割れさせている"
+            },
+            {
+              "word": "granite",
+              "meaning": "花崗岩"
+            },
+            {
+              "word": "loudspeakers",
+              "meaning": "拡声器、スピーカー"
+            },
+            {
+              "word": "volume",
+              "meaning": "音量"
+            },
+            {
+              "word": "tremble",
+              "meaning": "震える"
+            },
+            {
+              "word": "around the clock",
+              "meaning": "昼も夜も"
+            },
+            {
+              "word": "corrosive",
+              "meaning": "腐食させる"
+            },
+            {
+              "word": "pollution",
+              "meaning": "汚染"
+            },
+            {
+              "word": "combined with",
+              "meaning": "〜と合わさって"
+            },
+            {
+              "word": "incessant",
+              "meaning": "絶え間ない"
+            },
+            {
+              "word": "vibration",
+              "meaning": "振動"
+            },
+            {
+              "word": "vehicles",
+              "meaning": "車両"
+            },
+            {
+              "word": "metro",
+              "meaning": "地下鉄"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eg_cairo_ramses_station_iron_gate",
+      "questionEn": "'One more, before your train,' Mustafa says. Youssef Chahine's 1958 film Cairo Station has an Arabic title too: Bab al-Hadid, or the Iron Gate. What else was called by that name?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "The square in front of the station, before it became Ramses Square."
+        },
+        {
+          "id": "B",
+          "textEn": "The statue of Ramesses II, because of the iron bars inside its body."
+        },
+        {
+          "id": "C",
+          "textEn": "The gate of the Citadel, where the story of the film comes to an end."
+        }
+      ],
+      "correctOptionId": "A",
+      "vocabularyJa": [
+        {
+          "word": "Youssef Chahine",
+          "meaning": "ユーセフ・シャヒーン（映画監督）"
+        },
+        {
+          "word": "film",
+          "meaning": "映画"
+        },
+        {
+          "word": "Cairo Station",
+          "meaning": "カイロ駅（映画の題）"
+        },
+        {
+          "word": "Arabic",
+          "meaning": "アラビア語の"
+        },
+        {
+          "word": "title",
+          "meaning": "題"
+        },
+        {
+          "word": "Bab al-Hadid",
+          "meaning": "バーブ・アル＝ハディード（「鉄の門」）"
+        },
+        {
+          "word": "iron",
+          "meaning": "鉄"
+        },
+        {
+          "word": "gate",
+          "meaning": "門"
+        },
+        {
+          "word": "square",
+          "meaning": "広場"
+        },
+        {
+          "word": "became",
+          "meaning": "〜になった"
+        },
+        {
+          "word": "statue",
+          "meaning": "像"
+        },
+        {
+          "word": "Ramesses II",
+          "meaning": "ラムセス2世"
+        },
+        {
+          "word": "bars",
+          "meaning": "棒"
+        },
+        {
+          "word": "Citadel",
+          "meaning": "シタデル（城塞）"
+        },
+        {
+          "word": "comes to an end",
+          "meaning": "終わる"
+        }
+      ],
+      "hintJa": "ムスタファが最初の問いの後に言った「鉄の門」を思い出す。",
+      "correctExplanationJa": "1958年のユーセフ・シャヒーン監督の映画『カイロ駅』は、アラビア語の題を『バーブ・アル＝ハディード（鉄の門）』といいます。駅で新聞を売る青年の話です。駅前の広場も、1955年に「ラムセス広場」と名を変えるまで、バーブ・アル＝ハディード広場と呼ばれていました。広場の名が変わった後も、同じ名前が映画の題に残っています。",
+      "incorrectExplanationJa": "同じ名前で呼ばれていたのは、駅前の広場です。1955年に「ラムセス広場」となるまで、広場はバーブ・アル＝ハディード広場でした。映画の話は、カイロの駅の中で進み、駅の構内で終わります。",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Cairo Station",
+          "url": "https://en.wikipedia.org/wiki/Cairo_Station",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "『カイロ駅』（アラビア語の題 باب الحديد Bāb al-Ḥadīd、英語で The Iron Gate）は、ユーセフ・シャヒーン監督の1958年のエジプト映画。カイロの駅で新聞を売る青年キナーウィの話で、最後は駅の操車場で取り押さえられる。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Statue of Ramesses II",
+          "url": "https://en.wikipedia.org/wiki/Statue_of_Ramesses_II",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "像は1955年に、カイロの中央駅（ラムセス駅）の前のバーブ・アル＝ハディード広場へ移され、広場は「ラムセス広場」と改名された。像の体の中には、支えの鉄の棒が入っている。"
+        }
+      ],
+      "difficulty": "medium",
+      "levels": {
+        "A2": {
+          "questionEn": "'One more question, before your train,' Mustafa says. The 1958 film Cairo Station has an Arabic name too: Bab al-Hadid, or the Iron Gate. What other place had that name?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "The square in front of the station, before its new name, Ramses Square."
+            },
+            {
+              "id": "B",
+              "textEn": "The statue of Ramesses II, because there are iron bars inside it."
+            },
+            {
+              "id": "C",
+              "textEn": "The gate of the Citadel, where the film's story ends."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "film",
+              "meaning": "映画"
+            },
+            {
+              "word": "Cairo Station",
+              "meaning": "カイロ駅（映画の題）"
+            },
+            {
+              "word": "Arabic",
+              "meaning": "アラビア語の"
+            },
+            {
+              "word": "Bab al-Hadid",
+              "meaning": "バーブ・アル＝ハディード（「鉄の門」）"
+            },
+            {
+              "word": "iron",
+              "meaning": "鉄"
+            },
+            {
+              "word": "gate",
+              "meaning": "門"
+            },
+            {
+              "word": "square",
+              "meaning": "広場"
+            },
+            {
+              "word": "statue",
+              "meaning": "像"
+            },
+            {
+              "word": "Ramesses II",
+              "meaning": "ラムセス2世"
+            },
+            {
+              "word": "bars",
+              "meaning": "棒"
+            },
+            {
+              "word": "Citadel",
+              "meaning": "シタデル（城塞）"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "'One last question before your departure,' Mustafa says. Youssef Chahine's 1958 film Cairo Station bears the Arabic title Bab al-Hadid, or the Iron Gate. What else once went by that name?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "The square outside the station, prior to its renaming as Ramses Square."
+            },
+            {
+              "id": "B",
+              "textEn": "The statue of Ramesses II, on account of the iron bars reinforcing its body."
+            },
+            {
+              "id": "C",
+              "textEn": "The gateway of the Citadel, where the film's plot reaches its climax."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "departure",
+              "meaning": "出発"
+            },
+            {
+              "word": "Youssef Chahine",
+              "meaning": "ユーセフ・シャヒーン（映画監督）"
+            },
+            {
+              "word": "film",
+              "meaning": "映画"
+            },
+            {
+              "word": "Cairo Station",
+              "meaning": "カイロ駅（映画の題）"
+            },
+            {
+              "word": "bears",
+              "meaning": "（題などを）持つ"
+            },
+            {
+              "word": "Arabic",
+              "meaning": "アラビア語の"
+            },
+            {
+              "word": "Bab al-Hadid",
+              "meaning": "バーブ・アル＝ハディード（「鉄の門」）"
+            },
+            {
+              "word": "went by",
+              "meaning": "（go by で）〜の名で通る"
+            },
+            {
+              "word": "prior to",
+              "meaning": "〜より前に"
+            },
+            {
+              "word": "renaming",
+              "meaning": "改名"
+            },
+            {
+              "word": "statue",
+              "meaning": "像"
+            },
+            {
+              "word": "Ramesses II",
+              "meaning": "ラムセス2世"
+            },
+            {
+              "word": "on account of",
+              "meaning": "〜のために"
+            },
+            {
+              "word": "reinforcing",
+              "meaning": "補強している"
+            },
+            {
+              "word": "gateway",
+              "meaning": "門"
+            },
+            {
+              "word": "Citadel",
+              "meaning": "シタデル（城塞）"
+            },
+            {
+              "word": "plot",
+              "meaning": "筋"
+            },
+            {
+              "word": "climax",
+              "meaning": "山場"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

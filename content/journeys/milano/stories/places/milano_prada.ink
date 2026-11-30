@@ -25,7 +25,7 @@ INCLUDE modules.ink
 彼女は上着のボタンをいちばん上まで留めた。
 - relationship_tone == "romantic_tension" || relationship_tone == "warm":
 # speaker: narrator
-彼女は主人公の上着の色と自分の袖を並べた。
+彼女はこちらの上着の色と自分の袖を並べた。
 }
 
 * [「家では一軍だったんだ」 # option: first_playful]

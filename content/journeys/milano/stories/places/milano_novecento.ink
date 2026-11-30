@@ -26,7 +26,7 @@ INCLUDE modules.ink
 人差し指は胸の前で、自分にしか読めない速さで動いた。
 - relationship_tone == "romantic_tension" || relationship_tone == "warm":
 # speaker: narrator
-彼女は主人公の視線と重なる高さで、もう一度指を動かした。
+彼女はこちらの視線と重なる高さで、もう一度指を動かした。
 }
 
 * [「最後まで見てから読む」 # option: first_attentive]
