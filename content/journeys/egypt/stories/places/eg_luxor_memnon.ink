@@ -123,7 +123,10 @@ INCLUDE modules.ink
     - else:
         # speaker: heroine
         # reaction: heroine,teasing_big,music
-        でしょ！　聞こえたよね！　……ふふっ、だめ、顔が笑っちゃう
+        でしょ！　聞こえたよね！　じゃあ帳面には、『聞こえた気がする。隣の人も、そう言った』
+        # speaker: heroine
+        # emotion: teasing
+        証人がいると、安心でしょ？　……ふふっ、だめ、顔が笑っちゃう
     }
 * [「今の、スプーンでしょ」 # option: first_spoon]
     # profile: honest
