@@ -74,7 +74,7 @@ INCLUDE modules.ink
 # cutin: name
 あら。……ありがとう。助かるわ
 # speaker: enemy
-ペトラです。ドイツから。四十年、図書館で、人の探す本を探してきたの
+ペトラです。ドイツから。三十八年、図書館で、人の探す本を探してきたの
 # speaker: enemy
 自分の探し物となると、このとおり。灯りも持たずに来てしまった
 # speaker: heroine
@@ -120,7 +120,7 @@ INCLUDE modules.ink
 # speaker: narrator
 ペトラは脇に抱えていた平たい紙の箱を、階段の段に下ろした。角のすり切れた、靴の箱ほどの大きさ。十字に掛けた紐を、指でほどく。
 # speaker: enemy
-返ってきた本に、挟まっていた物の箱。四十年分。……旅に持ってくるものじゃないけれど、図書館に置いてくるのも違う気がして
+返ってきた本に、挟まっていた物の箱。勤めはじめた年からの分。……旅に持ってくるものじゃないけれど、図書館に置いてくるのも違う気がして
 # speaker: narrator
 中には、紙がぎっしり立ててあった。しおり代わりのバスの切符。古本屋の領収書。誰かの買い物の控え。押し花が一つ。どれも、挟んだ人の名前は書いていない。
 # speaker: narrator
@@ -128,7 +128,7 @@ INCLUDE modules.ink
 # speaker: enemy
 最後に勤めた日に、エジプトの古い案内の本から出てきたの。持ち主は分からない。……それで、来てみた
 # speaker: enemy
-四十年、人の探す本を探してきたのよ。最後くらい、人の探してた場所を探したっていいでしょう
+ずっと、人の探す本を探してきたのよ。最後くらい、人の探してた場所を探したっていいでしょう
 # speaker: narrator
 # letter: note
 ギザ。ルクソール。セラペウム。
@@ -148,8 +148,6 @@ INCLUDE modules.ink
 # speaker: heroine
 # reaction: heroine,teasing,music
 イダさん、きっと若い女の人で、新婚旅行の予定だったんですよ
-# speaker: enemy
-出典は？
 # speaker: enemy
 出典は？
 # speaker: heroine
@@ -263,7 +261,7 @@ INCLUDE modules.ink
 # speaker: narrator
 ペトラの指が、「借りて」の字の上で止まった。
 # speaker: enemy
-借りられるのは、棚にある本だけ。……四十年、毎日、そう言ってきたのに
+借りられるのは、棚にある本だけ。……貸出のカウンターで、毎日、そう言ってきたのに
 # speaker: enemy
 ……Ach so
 # speaker: enemy

@@ -5,7 +5,7 @@ INCLUDE modules.ink
 // 札の書き方は authoring/CONTENT_GUIDE.md の「ツアー」。手本はインド編の gt_agra_tour_fatehpur_sikri.ink。
 // 見学の行程は dahshur の一つだけ（エピソード eg_cairo_main_dahshur。案内とクイズは eg_cairo_dahshur.ink）。
 // メンフィスは見学の行程にせず、行きの区間（out）の後と、次の区間（to_dahshur）の語りで語る（2026-11-29、メインの会話の決定）。
-// 運転手兼ガイドのターレク（31）。叔父の会社で、初めて一人で客を案内する。番号を振った説明のカードを四十二枚持ち、カードを読む声と素の声がはっきり違う。
+// 運転手兼ガイドのターレク（31）。カードを持たない古株の社長の会社で、初めて一人で客を案内する。番号を振った説明のカードを三十七枚持ち、カードを読む声と素の声がはっきり違う。
 // 販売で中を分ける所は cond("tour eg_cairo_tour_dahshur by <販売>")：
 //   宿の受付（hotel_desk）：ターレクが行く先々で案内する。
 //   予約サイト（web）：車と運転手だけ。案内は英語のカード。それでもターレクは、少しずつ話してしまう。
@@ -42,19 +42,19 @@ INCLUDE modules.ink
     # speaker: eg_tarek
     ご予約は、車と運転手だけ、でしたね。説明は、こちらのカードをどうぞ。英語ですが
     # speaker: narrator
-    渡されたカードには、隅に番号が振ってあった。一から四十二まで。
+    渡されたカードには、隅に番号が振ってあった。一から三十七まで。
     # speaker: heroine
     # reaction: heroine,surprised
-    四十二枚……。これ、全部、手で書いたんですか？
+    三十七枚……。これ、全部、手で書いたんですか？
     # speaker: eg_tarek
-    昨日の夜、書き直しました。……あ、いえ。わたしは運転手ですから、話しません。どうぞ、読んでください
+    昨日の夜、書き直しました。……ご予約は車だけなので、わたしの口の分は、料金に入っていません。どうぞ、読んでください
     # speaker: narrator
     そう言う彼の手には、同じ番号の束が、もう一つ残っていた。
 - else:
     # speaker: narrator
     宿の入口で、受付のナビールが手を振っていた。ターレクは、深く頭を下げて応える。
     # speaker: eg_tarek
-    叔父の会社の車です。……正直に申し上げます。一人でお客さまを案内するのは、今日が初めてです
+    会社の車です。……正直に申し上げます。一人でお客さまを案内するのは、今日が初めてです
     # speaker: heroine
     # reaction: heroine,smile
     わたしたちも、ダハシュールは初めてです。おあいこですね
@@ -85,7 +85,7 @@ INCLUDE modules.ink
 # reaction: heroine,smile
 読む声と、話す声、ぜんぜん違いますね
 # speaker: eg_tarek
-叔父にも言われます。カードを読むと、テレビのニュースみたいだ、と
+社長にも言われます。カードを読むと、テレビのニュースみたいだ、と
 # speaker: narrator
 次の赤信号で、また一枚。
 # speaker: eg_tarek
@@ -122,7 +122,7 @@ INCLUDE modules.ink
     # emotion: teasing
     ターレクさん。……話したいこと、ありそうな顔ですけど
     # speaker: eg_tarek
-    運転手は、話しません。……少しだけなら
+    料金に入っていない分を、……少しだけなら
 }
 # speaker: narrator
 屋根の下に、石の王が一人、仰向けに横たわっていた。足の先から頭まで、歩いて何歩もかかる。
@@ -152,7 +152,7 @@ INCLUDE modules.ink
 # emotion: teasing
 大きすぎて、もらい手がいなかった王さま……
 # speaker: eg_tarek
-おかげで、ここにいられます。……これは、カードにありません。叔父に聞いた話です
+おかげで、ここにいられます。……これは、カードにありません。社長に聞いた話です
 # speaker: narrator
 庭の奥に、白っぽい石のスフィンクスがいた。顔はおだやかで、前足をそろえている。
 # speaker: eg_tarek
@@ -347,7 +347,7 @@ INCLUDE modules.ink
 # speaker: narrator
 宿が近づくと、ターレクはカードの束を、助手席に置いた。
 # speaker: eg_tarek
-最後に一つだけ、英語で聞いてもいいですか。叔父に、必ず聞けと言われています
+最後に一つだけ、英語で聞いてもいいですか。社長に、必ず聞けと言われています
 # speaker: eg_tarek
 How was my tour?
 * [You fixed your own mistake. That's what I'll remember. # option: fixed_it # translation: 自分の間違いを、自分で直した。そこを覚えていると思う。]
