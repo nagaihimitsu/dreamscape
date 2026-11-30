@@ -29,7 +29,11 @@ INCLUDE modules.ink
 # photo: gt_album_a111 # photo_caption: 塀の外のクリケット、対岸のタージ
 見て。タージ・マハルの前で、クリケット。誰もタージの方、見てないね
 # speaker: narrator
-打者の後ろ、本当なら三本の棒を立てる所に、煉瓦が三つ積んである。投げた球でこれを崩せば、打者はアウトだ。
+クリケットは、投げる側と打つ側に分かれる。打者は、自分の後ろにある的を、バットで守る。
+# speaker: narrator
+ここでは、本当なら三本の棒を立てる的の代わりに、煉瓦が三つ積んである。
+# speaker: narrator
+投げた球が当たって煉瓦が落ちたら、打者はアウト。打ち返して遠くへ飛ばせば、点が入る。
 # speaker: narrator
 バットは板きれ。一人だけ、髪を後ろで固く結んだ女の子が、全員に指示を飛ばしていた。
 その子が、こちらに気づいて走ってきた。英語は短く、迷いがない。
@@ -115,7 +119,7 @@ INCLUDE modules.ink
 # emotion: happy
 彼女の最初の一球は、地面を三回はねて、打者の足もとで止まった。子どもたちが笑い、彼女も笑った。
 # speaker: narrator
-二球目は、煉瓦の手前で失速した。
+二球目は、打者の後ろの煉瓦の手前で失速した。
 # speaker: narrator
 # se: bricks_fall
 # photo: gt_album_a114 # photo_caption: 三球目、煉瓦が一つ落ちた # photo_with: gt_sonia
@@ -132,6 +136,8 @@ INCLUDE modules.ink
 # speaker: narrator
 # photo: gt_album_a115 # photo_caption: 「本気で投げるから。本気で打ってね」
 板きれのバットを渡された。マウンドの代わりの土の盛り上がりに、彼女が立つ。
+# speaker: narrator
+こちらの背中の後ろには、あの煉瓦が三つ。球を打ち返せずに崩されたら、こちらのアウトだ。
 # speaker: narrator
 ボールを握り直して、まっすぐこちらを見た。
 # speaker: heroine
