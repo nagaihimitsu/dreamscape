@@ -133,7 +133,7 @@ INCLUDE modules.ink
     # speaker: narrator
     彼女は三通りを、順にまねてみせた。最後の一つで、こちらの肩をつつく。
     # speaker: heroine
-    ほら、急いで。綱、そっちも持って
+    ほら、急いで。綱、しっかり持って
     # speaker: eg_abbas
     うまい。三つ目は、息子の言い方にそっくりだ
 - else:
