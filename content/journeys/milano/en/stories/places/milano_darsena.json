@@ -13,8 +13,13 @@
     },
     {
       "who": "narrator",
-      "ja": "ポケットの中で、青いピックの角が指に当たった。",
+      "ja": "こちらのポケットの中で、青いピックの角が指に当たった。",
       "en": "In your pocket, the corner of the blue pick touched your finger."
+    },
+    {
+      "who": "narrator",
+      "ja": "取り出すと、{heroine_name}がのぞきこんだ。",
+      "en": "When you took it out, {heroine_name} leaned in to look."
     },
     {
       "who": "heroine",
@@ -50,6 +55,11 @@
       "who": "narrator",
       "ja": "ダルセナの岸に折り畳み椅子と小さな送信機がある。椅子に座ったリヴィオは、膝にパン屑を落としたまま片手を挙げた。",
       "en": "On the bank of the Darsena stood a folding chair and a small transmitter. Livio sat in the chair with bread crumbs on his lap and raised one hand."
+    },
+    {
+      "who": "narrator",
+      "ja": "ドゥオモ広場で、布をかぶって録音していた男だ。",
+      "en": "It was the man who recorded sounds under a cloth in Piazza del Duomo."
     },
     {
       "who": "enemy",
@@ -248,6 +258,11 @@
     },
     {
       "who": "narrator",
+      "ja": "橋に上がる前から、こちらは何度か口を開きかけては、閉じていた。",
+      "en": "Even before you stepped onto the bridge, you had opened your mouth a few times, then closed it again."
+    },
+    {
+      "who": "narrator",
       "ja": "ナヴィリオの橋に半分ほど上がったところで、彼女の方から立ち止まった。運河を見ないで、こちらを向いている。",
       "en": "Halfway up the bridge over the Navigli, she stopped first. She wasn't looking at the canal. She was looking at you."
     },
@@ -258,8 +273,8 @@
     },
     {
       "who": "heroine",
-      "ja": "あの教会で、別々に見て戻ったときも思った。待ち合わせるの、わたしけっこう好きです",
-      "en": "At that church, when we looked around on our own and met up again, I thought so too. I really like meeting up with you."
+      "ja": "サン・マウリツィオで、別々に見て戻ったときも思った。待ち合わせるの、わたしけっこう好きです",
+      "en": "I thought so at San Maurizio too, when we looked around on our own and met up again. I really like meeting up with you."
     },
     {
       "who": "choice",

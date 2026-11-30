@@ -134,7 +134,7 @@ INCLUDE modules.ink
 - relationship_tone == "romantic_tension" || relationship_tone == "warm":
 # speaker: narrator
 # reaction: heroine,smile
-二人が同時にしゃがんだので、彼女は額がぶつかる寸前で笑った。
+こちらが隣にしゃがんだので、彼女は額がぶつかる寸前で笑った。
 }
 
 * [「低い所で手に持って待つ」 # option: first_attentive]

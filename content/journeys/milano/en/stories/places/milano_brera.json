@@ -27,6 +27,11 @@
       "en": "Without looking at you, the two of them walked straight into the gallery."
     },
     {
+      "who": "narrator",
+      "ja": "《接吻》の前に、赤と青の布を肩にかけた二人がいた。中庭で歩幅を測っていた男女だ。",
+      "en": "In front of The Kiss stood two people with red and blue cloth on their shoulders. They were the man and woman who were counting steps in the courtyard."
+    },
+    {
       "who": "enemy",
       "ja": "舞台が暗いの。青い布は沈む。別れの場面は真っ赤一色。客席の後ろまで見える",
       "en": "The stage is dark. Blue cloth just disappears. For the goodbye scene, all red. Then even the back row can see it."
@@ -203,7 +208,7 @@
     },
     {
       "who": "narrator",
-      "ja": "一歩を宙に止めると、学生は鉛筆を下ろした。",
+      "ja": "こちらが一歩を宙に止めると、学生は鉛筆を下ろした。",
       "en": "You held one step in the air, and the student put his pencil down."
     },
     {
@@ -278,7 +283,7 @@
     },
     {
       "who": "narrator",
-      "ja": "彼女は主人公の肩のすぐ横から、画面の端を指した。",
+      "ja": "彼女はこちらの肩のすぐ横から、画面の端を指した。",
       "en": "From right beside your shoulder, she pointed to the edge of the painting."
     },
     {
@@ -383,7 +388,7 @@
     },
     {
       "who": "narrator",
-      "ja": "台詞を選び終えた口元を、彼女がそっと見た。",
+      "ja": "台詞を選び終えたこちらの口元を、彼女がそっと見た。",
       "en": "She glanced softly at your lips, which had just picked their words."
     },
     {

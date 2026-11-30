@@ -32,7 +32,7 @@ INCLUDE modules.ink
 # reaction: heroine,smile
 鼻だけ戻せないかな、鼻だけ。今の、俺の親父にそっくりだった
 # speaker: narrator
-娘は粘土の塊に親指を入れ、もう一つ穴を開けた。
+娘は、鼻のひしゃげた粘土の頭に親指を入れ、もう一つ穴を開けた。
 # speaker: milano_castello_daughter
 じゃあおじいちゃんの貯金箱
 # speaker: heroine

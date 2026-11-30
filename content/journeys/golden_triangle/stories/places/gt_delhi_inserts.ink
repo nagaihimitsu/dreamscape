@@ -256,6 +256,8 @@ INCLUDE modules.ink
 # speaker: narrator
 # quiet: scene
 夜中の二時。宿の廊下の長椅子で、こちらは天井の扇風機を見上げていた。洗面所との往復は、もう三回目になる。
+# speaker: narrator
+お腹が、きりきりと痛む。思い当たるのは、チャンドニー・チョークで食べたゴルガッパだ。
 # se: door_open
 隣の部屋の扉が、そっと開いた。パーカーのフードをかぶった彼女が、顔だけ出す。
 # speaker: heroine
@@ -335,7 +337,7 @@ INCLUDE modules.ink
 # speaker: narrator
 # emotion: worried
 # photo: gt_album_d102 # photo_caption: 膝を抱えた白い顔
-廊下に出ると、彼女が長椅子で膝を抱えていた。顔が白い。
+廊下に出ると、彼女が長椅子で膝を抱えていた。顔が白い。片手で、お腹を押さえている。
 # speaker: heroine
 # emotion: worried
 # voice: gt_delhi_hotel_sick_night_heroine_001
@@ -393,6 +395,11 @@ INCLUDE modules.ink
 { cond("flag gt_delhi_player_sick"):
     # speaker: narrator
     # se: door_knock
+    { not cond("seen gt_delhi_hotel_sick_night_player"):
+        # speaker: narrator
+        明け方から、お腹が痛くて眠れなかった。チャンドニー・チョークで食べたゴルガッパが、あたったらしい。
+    }
+    # speaker: narrator
     朝、こちらの部屋の扉を叩く音がした。
     # speaker: narrator
     開けると、宿のおかみが、湯気の立つ鍋を抱えて立っていた。
@@ -410,6 +417,14 @@ INCLUDE modules.ink
 - else:
     # speaker: narrator
     # se: door_knock
+    { not cond("seen gt_delhi_hotel_sick_night_heroine"):
+        # speaker: narrator
+        明け方、隣の部屋の彼女から、メッセージが来ていた。
+        # speaker: heroine
+        # phone: received
+        お腹いたい。ゴルガッパ、あたったみたい。最後の一個……
+    }
+    # speaker: narrator
     朝、隣の部屋の扉を叩く音がした。
     # speaker: narrator
     廊下に出てみると、宿のおかみが、湯気の立つ鍋を抱えて立っていた。
@@ -868,6 +883,8 @@ No, thank you.
 -> gt_delhi_depart_scam_back_at_station ->
 -> gt_delhi_depart_scam_on_platform ->
 { cond("flag gt_delhi_said_bas"):
+    # speaker: narrator
+    チャンドニー・チョークの屋台では、「もう十分」の一言を、彼女は自分で言えた。
     # speaker: heroine
     # reaction: heroine,exasperated,sigh
     # voice: gt_delhi_depart_scam_016
@@ -1085,7 +1102,9 @@ No, thank you.
 
 = roohi_news
 # speaker: narrator
-駅まで送ってくれた宿の主人から、携帯に伝言が届いた。娘から頼まれたのだという。
+駅まで送ってくれた宿の主人から、携帯に伝言が届いた。
+# speaker: narrator
+娘のルーヒーに頼まれたのだという。帳場で、英語の作文の宿題を広げていた子だ。
 { cond("flag gt_delhi_roohi_metro_essay"):
     # speaker: gt_delhi_hotel_owner
     # phone: received
@@ -1132,12 +1151,16 @@ No, thank you.
     携帯が震えた。ロディ・ガーデンの笑う会の連絡に、長い伝言が一つ流れてきた。
     # speaker: narrator
     差出人は、新聞で顔を隠していた、あの人だ。
+    # speaker: narrator
+    ミーナと笑う会に通っていることを、家族に言うかどうか。結果は、この連絡で知らせると言っていた。
     # speaker: gt_suresh
     # phone: received
     自主申告をした。夕食の席で。誰も笑わなかった。最初に拍手をしたのは、メヘルだった
     # speaker: gt_suresh
     # phone: received
     それから、メヘルにも申告があるそうだ。今夜、カビールという青年が夕食に来る。……わしは、何も知らなかったことにしておく
+    # speaker: narrator
+    カビール。フマユーン廟で、メヘルと隠れて会っていた同級生だ。
     # speaker: heroine
     # reaction: heroine,happy,heart
     # voice: gt_delhi_depart_station_005

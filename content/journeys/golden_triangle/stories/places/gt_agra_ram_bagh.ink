@@ -135,6 +135,8 @@ INCLUDE modules.ink
     # voice: gt_agra_date_ram_bagh_018
     雨か。わたしが路地で買ったのも、雨の匂いだった。皇帝と、好みが合うね
 - cond("flag gt_agra_rain_on_lawn"):
+    # speaker: narrator
+    デリーで買った雨の匂いの小瓶は、アクバル廟で猿に盗られ、芝生の上で割れた。
     # speaker: heroine
     # voice: gt_agra_date_ram_bagh_019
     雨か。わたしの雨は、猿のせいで、もう鹿の芝生に降っちゃったけど。皇帝と、好みは合ってたんだね

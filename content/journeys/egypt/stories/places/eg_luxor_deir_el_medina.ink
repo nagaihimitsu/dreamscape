@@ -344,7 +344,7 @@ INCLUDE modules.ink
 - else:
     # speaker: heroine
     # emotion: smile
-    エドマンドさんに、教えたいな。呪いより、ずっとにぎやかな話だもん
+    呪いの本を書いてるエドマンドさんに、教えたいな。呪いより、ずっとにぎやかな話だもん
 }
 # speaker: heroine
 # emotion: teasing

@@ -54,6 +54,8 @@ INCLUDE modules.ink
 # speaker: heroine
 # emotion: surprised
 ……あ。あの無線の声
+# speaker: narrator
+スフィンクスの前で、ダリアの腰の無線機から聞こえた声だ。
 # speaker: enemy
 上司のファトヒです。わたしの案内が会社で使えるか、今日は見に来るはずでした。……客のいる前で
 # speaker: eg_fathi
@@ -155,7 +157,7 @@ INCLUDE modules.ink
 牛二十一頭。……それは、客が喜ぶ。写真を撮る
 { cond("episode eg_cairo_main_saqqara"):
     # speaker: heroine
-    サッカラで会った人も、映画の話には、うんざりしてたね
+    サッカラで会ったハーテムさんも、映画の話には、うんざりしてたね
 }
 # speaker: heroine
 王家の谷の職人さんたちの出勤簿にも、休んだ理由が書いてあったよね。サソリに刺された、とか
@@ -361,6 +363,8 @@ INCLUDE modules.ink
 # speaker: narrator
 柵の向こうで、スフィンクスは、初めて来た日と同じ顔をしていた。前脚の間の石板も、同じ所に立っている。
 // 初めて来た日の、まどろみの声の名残（スフィンクスの本筋。拡張の設計 1.5）。返事の道に関係なく一行だけ。
+# speaker: narrator
+初めて来た日、見物の台の陰でまどろんだとき、なぞを出す声を聞いた気がした。
 # speaker: heroine
 今日は、何も聞こえないね
 { cond("item eg_cairo_brass_dish held"):
@@ -375,6 +379,8 @@ INCLUDE modules.ink
 { cond("item eg_luxor_scarab_amulet held"):
     # speaker: narrator
     彼女は首から小さなスカラベのお守りを外して、こちらの手のひらにのせた。
+    # speaker: narrator
+    ルクソールのカルナックで、彼女が自分で選んだお守りだ。
     # speaker: heroine
     心臓が、本人に都合の悪いことを言わないように黙らせるお守り、だったよね
     # speaker: heroine

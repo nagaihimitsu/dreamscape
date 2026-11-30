@@ -113,7 +113,7 @@ INCLUDE modules.ink
 ……生まれた
 { cond("episode eg_luxor_main_valley_of_kings"):
     # speaker: heroine
-    あそこ、ハサンさんの谷だ。上から見ても、ちゃんと隠れてる
+    あそこ、王家の谷。ハサンさんの谷だ。上から見ても、ちゃんと隠れてる
 }
 { cond("episode eg_luxor_main_karnak"):
     # speaker: heroine

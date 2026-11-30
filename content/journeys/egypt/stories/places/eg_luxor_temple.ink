@@ -210,12 +210,21 @@ INCLUDE modules.ink
     パンの袋が、彼女の腕で揺れた。ザイナブは袋を見下ろして、黙った。
 }
 { cond("visited cairo_citadel"):
-    # speaker: heroine
-    # reaction: heroine,surprised,exclamation
-    あっ。カイロのお城の時計。オベリスクのお返しだって言われてる時計、ほとんど動かなかったって聞きました
-    # speaker: enemy
-    # reaction: enemy,surprised
-    見てきたの？　……いい。その話、わたしの好きな話。でも、今日はしない
+    { cond("episode eg_cairo_main_citadel"):
+        # speaker: heroine
+        # reaction: heroine,surprised,exclamation
+        あっ。カイロのお城の時計。オベリスクのお返しだって言われてる時計、ほとんど動かなかったって聞きました
+        # speaker: enemy
+        # reaction: enemy,surprised
+        見てきたの？　……いい。その話、わたしの好きな話。でも、今日はしない
+    - else:
+        # speaker: heroine
+        # reaction: heroine,surprised,exclamation
+        あっ。オベリスクのお返しの時計って、カイロのお城にあるんですよね
+        # speaker: enemy
+        # reaction: enemy,surprised
+        まだ見てないの？　……いい。その話、わたしの好きな話。でも、今日はしない
+    }
 - else:
     # speaker: enemy
     お返しに、フランスから時計が来たって言われてる。カイロの城に。ほとんど動かなかったって。……今日は、そこまで

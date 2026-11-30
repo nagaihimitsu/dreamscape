@@ -362,6 +362,8 @@ INCLUDE modules.ink
 # background: milano_city_date_landmark
 # speaker: narrator
 ガッレリアの混雑が切れ、二人の前に柱二本ぶんの空間ができた。彼女がその真ん中で止まる。
+# speaker: narrator
+橋の上で告白してから、彼女の返事は「待って」のままだ。
 # speaker: heroine
 あの返事、今日はしないって先に言わせて。そうしたら、普通の話をしても逃げてるみたいにならないから
 {
@@ -598,6 +600,8 @@ INCLUDE modules.ink
 # background: milano_city_date_landmark
 # speaker: narrator
 ガッレリアの端で彼女が人の流れをよけた。店の窓に、小さな隙間を空けた二人が映っている。
+# speaker: narrator
+告白への彼女の返事は、断りだった。
 # speaker: narrator
 ここまで、二人ともほとんど話さずに歩いてきた。
 # speaker: heroine

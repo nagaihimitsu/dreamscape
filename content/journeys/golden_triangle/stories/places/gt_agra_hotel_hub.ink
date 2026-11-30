@@ -38,6 +38,8 @@ INCLUDE modules.ink
 # speaker: narrator
 三回説明して、三回とも笑顔で流された。
 # speaker: narrator
+サミールは笑顔のまま、手にした帳面に何か書き込んだ。
+# speaker: narrator
 # leave: gt_samir
 去り際にサミールが置いていった名刺には、こう添えてあった。
 # speaker: narrator

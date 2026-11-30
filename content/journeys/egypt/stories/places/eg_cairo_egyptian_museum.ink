@@ -401,7 +401,7 @@ INCLUDE modules.ink
     # emotion: serious
     それと……わたしたちの絵はがきの話は、消してください
     # speaker: enemy
-    あれは、いちばんいい頁だ。列車で、君の連れはいいと言った
+    あれは、いちばんいい頁だ。ルクソールの駅で、君の連れはいいと言った
     # speaker: heroine
     この人は、いいって言いました。わたしは、まだ言っていません
     # speaker: heroine

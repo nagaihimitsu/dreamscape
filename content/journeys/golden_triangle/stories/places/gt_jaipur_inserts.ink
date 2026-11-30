@@ -39,6 +39,8 @@ INCLUDE modules.ink
         # speaker: narrator
         夜、宿の中庭のランプの下。乾いたペーストを指でこそげ落とすと、オレンジ色の模様が現れた。
         # speaker: narrator
+        ジャル・マハルの遊歩道で、ファルハーナに描いてもらったメヘンディだ。
+        # speaker: narrator
         彼女は、その手のひらを、こちらへ差し出した。
     }
     # speaker: heroine
@@ -170,6 +172,10 @@ INCLUDE modules.ink
 # bgm: morning
 # speaker: narrator
 朝、宿の帳場。手のひらの模様は、一晩で、オレンジから赤茶色のほうへ、ぐっと濃くなっていた。
+{ not cond("seen gt_jaipur_hotel_mehndi_night"):
+    # speaker: narrator
+    ジャル・マハルの遊歩道で、ファルハーナに描いてもらったメヘンディだ。
+}
 # speaker: narrator
 フロントの女性が、それを見て声を上げた。
 # speaker: gt_jaipur_hotel_front
@@ -386,6 +392,8 @@ INCLUDE modules.ink
 # item_show: gt_jaipur_wedding_envelope
 封筒の表に、彼女は自分とこちらの名前を並べて書いた。それから、今夜のための支度を一つずつ確かめていく。
 { cond("item gt_jaipur_lac_bangles held"):
+    # speaker: narrator
+    鞄の中には、ジョーハリー・バザールで買った、ラックの腕輪もある。
     # speaker: heroine
     # emotion: smile
     # voice: gt_jaipur_finale_before_envelope_007
@@ -485,7 +493,7 @@ INCLUDE modules.ink
 # voice: gt_jaipur_finale_after_reel_001
 こ、ここまで！？　ジャイプールにまで！
 # speaker: narrator
-デリーの階段井戸で、頼まれて出た怖い動画だ。その最後に、彼女の「きゃー？」が、おまけで入っている。
+デリーの階段井戸で、頼まれて出た怖い動画だ。その最後に、鳩に驚く前の彼女の「きゃー？」が、おまけで入っている。
 # speaker: gt_pooja
 # voice: gt_jaipur_finale_after_reel_pooja_002
 さっきの問題に答えた声で、分かった。質問みたいな声だったから。……ねえ、もう一回やって。『きゃー？』って
@@ -499,6 +507,7 @@ INCLUDE modules.ink
 # photo: gt_album_j132 # photo_caption: 指のすきまから
 プージャーはけらけら笑い、いとこたちを呼びに戻っていった。
 # speaker: narrator
+# emotion: shy
 彼女は両手で顔を覆い、それから、指のすきまからこちらを見た。
 # speaker: heroine
 # emotion: smile

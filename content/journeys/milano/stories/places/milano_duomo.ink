@@ -64,6 +64,8 @@ INCLUDE modules.ink
 わざわざ下まで行くのか。足音、録ってもいいか？
 # speaker: heroine
 わたしの分だけなら。後ろの人の分は、その人に聞いて
+# speaker: narrator
+二人は見学の入口から、地下へ下りた。
 -> quiz(2) ->
 # background: milano_duomo
 { quiz_correct:
@@ -151,6 +153,8 @@ INCLUDE modules.ink
     # speaker: narrator
     袋を拾うと、中から青いピックが二枚こぼれた。
     # speaker: narrator
+    ピックも拾い集めて、袋ごとノラに渡した。
+    # speaker: narrator
     ノラは袋から新しい弦を出して張り替え、一本だけ鳴らした。
     # speaker: narrator
     それから、二枚のピックのうち一枚をこちらへ押し戻した。
@@ -206,7 +210,7 @@ INCLUDE modules.ink
 彼女はストラップを渡すまで、カメラから両手を離さなかった。
 - relationship_tone == "romantic_tension" || relationship_tone == "warm":
 # speaker: narrator
-カメラを渡すとき、彼女は背伸びして、ファインダー越しの相手をのぞいた。
+カメラを渡すとき、彼女は背伸びして、ファインダー越しにこちらをのぞいた。
 }
 
 * [「袖だけでも分かる」 # option: first_playful]

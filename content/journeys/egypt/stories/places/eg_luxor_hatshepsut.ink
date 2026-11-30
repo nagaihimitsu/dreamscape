@@ -415,6 +415,8 @@ INCLUDE modules.ink
 # speaker: narrator
 通りかかった年配の女の人が、それを見て、声を出して笑った。それから自分のあごを指でつまんで、大きくうなずいてみせた。
 { cond("battle eg_luxor_special_c_hatshepsut"):
+    # speaker: narrator
+    中段のテラスで審判をした、親子の英語のクイズ。父親のワーエルは、娘のヌールに「悪い王さま」の話をしていた。
     # speaker: heroine
     # emotion: teasing
     ヌールちゃんに見られたら、四十三問目にされそう

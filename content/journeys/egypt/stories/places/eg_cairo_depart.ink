@@ -203,6 +203,8 @@ INCLUDE modules.ink
 # speaker: enemy
 王がいて、夜行が出て、わたくしが夕刊を売る。ずっと、そうだった。ずっと、そうであるはずだった
 { cond("episode eg_cairo_main_gem"):
+    # speaker: narrator
+    {heroine_name}が、はっと顔を上げた。大エジプト博物館の入口で、首が痛くなるほど見上げた石の王。
     # speaker: heroine
     # reaction: heroine,surprised,sparkle
     それって、博物館の入口の……。わたし、会いました。大広間で——
@@ -381,6 +383,8 @@ INCLUDE modules.ink
 # emotion: worried
 ムスタファさん、わたしたち、本当は——
 # speaker: narrator
+切符を受け取って、二人は列車に乗りこんだ。
+# speaker: narrator
 # se: whistle
 笛が鳴った。
 # speaker: eg_mustafa
@@ -442,6 +446,8 @@ INCLUDE modules.ink
     # speaker: eg_mustafa
     # unnamed
     夕刊、夕刊……。南へお発ちのみなさま、夕刊
+    # speaker: narrator
+    二人は列車に乗りこんだ。
     # speaker: narrator
     # se: whistle
     笛が鳴り、列車が動きだした。
@@ -550,6 +556,9 @@ INCLUDE modules.ink
     # speaker: narrator
     返さずにいると、壁の向こうは、少しのあいだ静かになった。
 -
+# speaker: narrator
+# se: door_knock
+そのとき、今度は扉が三回たたかれた。
 # speaker: eg_samir
 失礼いたしました。三回は、急ぎの用です。……朝食のお時間を、お伝えし忘れておりました
 # speaker: narrator
@@ -739,7 +748,9 @@ INCLUDE modules.ink
 # speaker: narrator
 北行きの列車が、朝のカイロに着いた。
 # speaker: narrator
-改札を出たところで、{heroine_name}が先に立ち止まった。昨日の夜から、ほとんど口をきいていない。
+改札を出たところで、{heroine_name}が先に立ち止まった。
+# speaker: narrator
+昨日、ルクソールのホームで、作家のエドマンドに返事をしてから、ほとんど口をきいていない。
 # speaker: narrator
 彼女は駅の売店へ歩いていって、湯気の立つグラスを二つ持って戻ってきた。
 # speaker: heroine
@@ -812,19 +823,19 @@ INCLUDE modules.ink
 {
 - cond("episode eg_luxor_finale"):
     # speaker: eg_nabil
-    谷に、続きはございましたか
+    王家の谷に、あの絵はがきの続きはございましたか
     # speaker: heroine
     # emotion: serious
     なかった。……でも、どこにあるのかは、分かった気がする
 - cond("episode eg_luxor_main_valley_of_kings"):
     # speaker: eg_nabil
-    谷に、続きはございましたか
+    王家の谷に、あの絵はがきの続きはございましたか
     # speaker: heroine
     # emotion: worried
     なかった。少なくとも、谷には
 - else:
     # speaker: eg_nabil
-    谷へは、行かれましたか
+    王家の谷へは、行かれましたか。夢を見た王子さまのお墓に
     # speaker: heroine
     # emotion: smile
     まだなんです。次は、ちゃんと行く。続きを探しに

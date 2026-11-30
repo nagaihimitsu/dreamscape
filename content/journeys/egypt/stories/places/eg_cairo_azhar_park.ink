@@ -40,7 +40,7 @@ INCLUDE modules.ink
 }
 # speaker: heroine
 # emotion: happy
-きれい……。さっきまで、あの下を歩いてたんだね
+きれい……。いつも、あの下を歩いてるんだね
 # speaker: narrator
 城塞のほうを向いたベンチのすぐ前で、年配の庭師が、地面に座りこんでいた。横に、鉢に入った細い苗木が一本。足もとの穴は、手のひらほどの深さしかない。
 # speaker: narrator
