@@ -1,0 +1,76 @@
+/* The minaret climb's field (Skin.tsx): the tower from the side with its stair winding round the outside, her a step ahead
+   of the player (back views), the roofs and other minarets sinking as they climb. A gust comes as white streaks across the
+   field (her hand on the wall, the tower's shadow line shivering). Over the scene's picture (or the use's bg). What the
+   play judges (the two figures, the stair) has a dark edge so it stands out of a photo. */
+/* The colours of this game's things, named once (docs/14 「デザインの決まり」). */
+:root {
+  --minaret-climb-sky-top: rgba(236, 237, 238, 0.5);
+  --minaret-climb-sky-low: rgba(206, 208, 210, 0.32);
+  --minaret-climb-city-fill: #9b9a97;
+  --minaret-climb-tower-fill: #bdb9b1;
+  --minaret-climb-tower-edge: #4a4945;
+  --minaret-climb-cap-fill: #d4d1ca;
+  --minaret-climb-ramp-line: #ece9e3;
+  --minaret-climb-ramp-edge: #3c3b38;
+  --minaret-climb-back-line: #77746e;
+  --minaret-climb-shadow-line: #6a6862;
+  --minaret-climb-her-body: #f4f4f4;
+  --minaret-climb-her-edge: #2c2d30;
+  --minaret-climb-her-hair: #54565b;
+  --minaret-climb-scarf-fill: #8c8f95;
+  --minaret-climb-you-body: #55585e;
+  --minaret-climb-you-head: #3a3c41;
+  --minaret-climb-wind-line: #ffffff;
+}
+.mg-minaret-climb { position: absolute; inset: 0; overflow: hidden; container-type: size; }
+.mg-minaret-climb-sky { position: absolute; inset: 0; background: linear-gradient(to bottom, var(--minaret-climb-sky-top), var(--minaret-climb-sky-low)); }
+.mg-minaret-climb-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+.mg-minaret-climb-world { will-change: transform; }
+.mg-minaret-climb-city { fill: var(--minaret-climb-city-fill); opacity: var(--ds-opacity-strong); }
+.mg-minaret-climb-tower { fill: var(--minaret-climb-tower-fill); stroke: var(--minaret-climb-tower-edge); stroke-width: 0.5; stroke-linejoin: round; }
+.mg-minaret-climb-cap { fill: var(--minaret-climb-cap-fill); stroke: var(--minaret-climb-tower-edge); stroke-width: 0.5; }
+.mg-minaret-climb-spire { fill: var(--minaret-climb-tower-edge); }
+.mg-minaret-climb-balcony { fill: var(--minaret-climb-ramp-line); stroke: var(--minaret-climb-ramp-edge); stroke-width: 0.4; }
+/* The shadow line down the tower's face (it shivers in a gust). */
+.mg-minaret-climb-shadow { fill: none; stroke: var(--minaret-climb-shadow-line); stroke-width: 0.8; stroke-linecap: round; opacity: var(--ds-opacity-strong); transform-box: fill-box; transform-origin: 50% 0; }
+.mg-minaret-climb[data-phase="wind"] .mg-minaret-climb-shadow { animation: mg-minaret-climb-shiver 160ms linear infinite alternate; }
+@keyframes mg-minaret-climb-shiver { from { rotate: -3deg; } to { rotate: 3deg; } }
+.mg-minaret-climb[data-still] .mg-minaret-climb-shadow { animation: none; }
+/* The stair: the steps in front are bright with a dark edge; the way round the back is a thin dim line. */
+.mg-minaret-climb-ramp { fill: none; stroke: var(--minaret-climb-ramp-line); stroke-width: 1.1; stroke-linecap: round; }
+.mg-minaret-climb-back { fill: none; stroke: var(--minaret-climb-back-line); stroke-width: 0.5; stroke-dasharray: 1.6 1.4; opacity: var(--ds-opacity-strong); }
+.mg-minaret-climb-ramp { filter: drop-shadow(0 0.4px 0 var(--minaret-climb-ramp-edge)); }
+/* The two figures: back views, hers pale with a scarf, the player's dark. */
+.mg-minaret-climb-her, .mg-minaret-climb-you { transition: opacity 120ms linear; }
+.mg-minaret-climb-torso { stroke-width: 0.5; stroke-linejoin: round; }
+.mg-minaret-climb-her-body .mg-minaret-climb-torso { fill: var(--minaret-climb-her-body); stroke: var(--minaret-climb-her-edge); }
+.mg-minaret-climb-her-body .mg-minaret-climb-head { fill: var(--minaret-climb-her-hair); stroke: var(--minaret-climb-her-edge); stroke-width: 0.5; }
+.mg-minaret-climb-you-body .mg-minaret-climb-torso { fill: var(--minaret-climb-you-body); stroke: var(--minaret-climb-her-edge); }
+.mg-minaret-climb-you-body .mg-minaret-climb-head { fill: var(--minaret-climb-you-head); stroke: var(--minaret-climb-her-edge); stroke-width: 0.5; }
+.mg-minaret-climb-legs { fill: none; stroke: var(--minaret-climb-her-edge); stroke-width: 1; stroke-linecap: round; }
+.mg-minaret-climb-scarf { fill: var(--minaret-climb-scarf-fill); stroke: var(--minaret-climb-her-edge); stroke-width: 0.3; }
+/* Her arm: out at the top (the last step), a hand on the wall in a gust; neither at other times. */
+.mg-minaret-climb-reach, .mg-minaret-climb-wallhand { fill: none; stroke: var(--minaret-climb-her-edge); stroke-width: 1.1; stroke-linecap: round; opacity: 0; }
+.mg-minaret-climb[data-phase="top"] .mg-minaret-climb-reach { opacity: 1; }
+.mg-minaret-climb[data-phase="wind"] .mg-minaret-climb-wallhand { opacity: 1; }
+/* The gust: white streaks across the field, right to left (a stop's looks: a line of dashes and not colour alone). */
+.mg-minaret-climb-wind { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity 120ms linear; }
+.mg-minaret-climb[data-phase="wind"] .mg-minaret-climb-wind { opacity: 1; }
+.mg-minaret-climb-wind > span {
+  position: absolute;
+  left: 100%;
+  width: 36%;
+  height: 0;
+  border-top: var(--ds-edge-thick) dashed var(--minaret-climb-wind-line);
+  border-radius: var(--ds-radius-pill);
+  filter: drop-shadow(0 1px 0 var(--minaret-climb-ramp-edge));
+  animation: mg-minaret-climb-gust 700ms linear infinite;
+}
+.mg-minaret-climb-wind > span:nth-child(1) { top: 24%; }
+.mg-minaret-climb-wind > span:nth-child(2) { top: 38%; animation-delay: 160ms; width: 28%; }
+.mg-minaret-climb-wind > span:nth-child(3) { top: 52%; animation-delay: 320ms; }
+.mg-minaret-climb-wind > span:nth-child(4) { top: 66%; animation-delay: 80ms; width: 30%; }
+.mg-minaret-climb-wind > span:nth-child(5) { top: 80%; animation-delay: 240ms; }
+@keyframes mg-minaret-climb-gust { from { translate: 0 0; } to { translate: -150cqw 0; } }
+.mg-minaret-climb[data-still] .mg-minaret-climb-wind > span { animation: none; left: 30%; }
+.mg-minaret-climb[data-still] .mg-minaret-climb-her, .mg-minaret-climb[data-still] .mg-minaret-climb-you { transition: none; }
