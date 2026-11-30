@@ -343,7 +343,7 @@ Many handwritten books were collected at his court.
     # speaker: narrator
     # emotion: teasing_big
     # photo: gt_album_a075 # photo_caption: サングラスがすごく似合う猿
-    彼女が笑いながら写真を撮ると、猿はまぶしそうに空を見上げ、サングラスを外して、ぽいと放り上げた。
+    彼女が笑いながら写真を撮ると、猿はサングラス越しに空を見上げて首をかしげ、それを外して、ぽいと放り上げた。
     # speaker: narrator
     思ったより暗かったらしい。
     -> gt_agra_akbar_tomb_monkey_catch_glasses ->
