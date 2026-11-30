@@ -33,7 +33,9 @@ INCLUDE modules.ink
 # speaker: heroine
 初めて会ったんですけど
 # speaker: narrator
-男は棚から香水瓶を取り、二人の顔に重ねて画面を確認した。鞄の女はさっきから三度目の往復に入っている。
+男は足もとのケースから香水瓶を取り、二人の顔に重ねて画面を確認した。
+# speaker: narrator
+赤い鞄の女は、さっきから三度目の往復に入っている。
 # speaker: enemy
 瓶だけじゃ客は買わない。後ろに恋人がいれば、続きが気になる
 # speaker: player
@@ -217,7 +219,9 @@ INCLUDE modules.ink
     # speaker: heroine
     わたしなら屋根かな。床ばっかり見てたから、上のあの線に気づくの、遅くなっちゃった
     # speaker: narrator
-    台の端に、雄牛の前で靴を脱いでいた少年がいた。券を持たずに、列の一番後ろでつま先立ちしている。
+    台の前には、短い列ができていた。
+    # speaker: narrator
+    その一番後ろで、雄牛の前で靴を脱いでいた少年が、券を持たずにつま先立ちしている。
 - else:
     # speaker: milano_rina
     見本はただ。実演は一回四ユーロ。紙が出るまで、私が何を刷ったか当てた顔をしないでね
@@ -529,7 +533,7 @@ INCLUDE modules.ink
 # title: 雨が決めた相席
 # background: milano_city_date_landmark
 # speaker: narrator
-ガッレリアの端で雨が道を切った。傘を出した彼女は、開く寸前で柄を握り直した。
+ガッレリアの端まで来ると、ガラス屋根の外だけ雨が降っていた。傘を出した彼女は、開く寸前で柄を握り直した。
 # speaker: heroine
 いま傘を開いたら、せっかくの雨宿りが一秒で終わるんですよね
 {

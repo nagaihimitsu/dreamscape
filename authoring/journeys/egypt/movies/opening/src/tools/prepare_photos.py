@@ -20,17 +20,15 @@ OUT = ROOT / "src" / "photos"
 
 # name in the movie: (original file in photos/, crop box as shares of the original (left, top, right, bottom), width)
 PHOTOS = {
-    # NASA ISS025-E-9858 (4256x2913): the Nile at night; a 9:16 cut of the valley and the delta, the frame of the window left out
-    "iss_nile_night":         ("ISS025-E-9858.JPG", (1362 / 4256, 681 / 2913, 2547 / 4256, 2788 / 2913), 1185),
     # the game's photos (content/journeys/egypt/public/assets/tourism/egypt/), CC BY
     "cairo_nile":             ("cairo_tower.webp", (0.0, 0.0, 1.0, 1.0), 1000),
     "cairo_ibn_tulun":        ("cairo_ibn_tulun.webp", (0.0, 0.0, 1.0, 1.0), 1000),
     "luxor_hatshepsut":       ("luxor_hatshepsut.webp", (0.0, 0.0, 1.0, 1.0), 1000),
-    # still to be found (CC BY, CC0 or public domain): README.md "まだの写真"
-    "giza_pyramids":          ("giza_pyramids.jpg", (0.0, 0.0, 1.0, 1.0), 1000),
-    "giza_sphinx":            ("giza_sphinx.jpg", (0.0, 0.0, 1.0, 1.0), 1000),
-    "luxor_west_bank_sunset": ("Sunset_over_the_West_Bank_of_the_Nile_-_panoramio.jpg", (0.0, 0.0, 1.0, 1.0), 1000),
-    "luxor_temple_night":     ("Luxor_Temple_at_night,_lights,_Luxor,_Egypt.jpg", (0.0, 0.0, 1.0, 1.0), 1000),
+    # Wikimedia Commons, the 1920px versions (sources.json)
+    "giza_pyramids":          ("giza_pyramids.jpg", (0.0, 0.111, 1.0, 1.0), 1000),            # the sky cut down to 3:2
+    "giza_sphinx":            ("giza_sphinx.jpg", (0.0, 0.0, 0.93, 1.0), 1000),               # 3:2, the Sphinx's face kept on the left
+    "luxor_west_bank_sunset": ("luxor_west_bank_sunset.jpg", (0.0, 0.0, 1.0, 1.0), 1000),
+    "luxor_temple_night":     ("luxor_temple_night.jpg", (0.0, 0.0, 0.86, 0.86), 1000),     # a visitor's silhouette at the right edge left out
 }
 SRGB = ImageCms.createProfile("sRGB")
 

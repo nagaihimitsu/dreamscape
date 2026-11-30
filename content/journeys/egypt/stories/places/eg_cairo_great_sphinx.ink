@@ -84,7 +84,7 @@ INCLUDE modules.ink
 # unnamed
 ……後半、ですか
 # speaker: narrator
-彼女は手元の紙を見た。答えは、そこには書いていないらしい。
+ガイドの女性は手元の紙を見た。答えは、そこには書いていないらしい。
 # speaker: eg_dalia
 # unnamed
 後半は、割れてなくなっています。読めるのは、神さまの言葉の途中までです
@@ -232,7 +232,7 @@ INCLUDE modules.ink
 # unnamed
 いらっしゃい。見ていって。……古代と同じ紙です
 # speaker: narrator
-言い終わるとき、彼女は一度だけ、店の奥をちらりと見た。
+言い終わるとき、女性は一度だけ、店の奥をちらりと見た。
 * [Is it the same as ancient paper? # option: same_as_ancient # translation: 古代の紙と、同じなんですか。]
     # rel: trust +1
     # speaker: narrator

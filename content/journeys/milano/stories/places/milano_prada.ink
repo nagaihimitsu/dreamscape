@@ -105,10 +105,10 @@ INCLUDE modules.ink
     -> join_2
 
 = join_2
-{ relationship_tone_after == "romantic_tension" || relationship_tone_after == "guarded_attraction":
-# speaker: narrator
-彼女の袖の裏だけが、さっきより少し長く出ていた。
-}
 # speaker: narrator
 帰り道で彼女は自分の袖口をひと折りした。裏の色が、細い一本だけのぞいた。
+{ relationship_tone_after == "romantic_tension" || relationship_tone_after == "guarded_attraction":
+# speaker: narrator
+しばらく歩くと、その裏の色が、さっきより少し長くのぞいていた。
+}
 -> END

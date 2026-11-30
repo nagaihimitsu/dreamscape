@@ -95,7 +95,7 @@ INCLUDE modules.ink
         # speaker: narrator
         彼女は口をいっぱいにしたまま、目だけで「バス？」と聞き返した。
         # speaker: narrator
-        乗り物の、あのバスだ。飲み込んで、息を吸って、屋台の男に向かって言う。
+        こちらがうなずく。乗り物の、あのバスだ。彼女は飲み込んで、息を吸って、屋台の男に向かって言う。
         # speaker: heroine
         # voice: gt_delhi_date_chandni_chowk_006
         ば、ばす……
@@ -109,7 +109,7 @@ INCLUDE modules.ink
         # speaker: narrator
         彼女は口をいっぱいにしたまま、目だけで「バス？」と聞き返した。
         # speaker: narrator
-        乗り物の、あのバスだ。飲み込んで、息を吸って、屋台の男に向かって言う。
+        こちらがうなずく。乗り物の、あのバスだ。彼女は飲み込んで、息を吸って、屋台の男に向かって言う。
         # speaker: heroine
         # voice: gt_delhi_date_chandni_chowk_008
         バ、バス！
@@ -146,7 +146,7 @@ INCLUDE modules.ink
     # memory: gt_delhi_date_chandni_chowk_memory
     # set: gt_delhi_said_bas
     # speaker: narrator
-    器の中に、二つたまっていた。慌てて一つ放り込むと、酸っぱい水が喉に飛び込んだ。むせて、声が出ない。
+    こちらの器の中に、二つたまっていた。慌てて一つ放り込むと、酸っぱい水が喉に飛び込んだ。むせて、声が出ない。
     { romance_result == "negative":
         # speaker: narrator
         彼女が、慌ててこちらの器の上に手をかざした。

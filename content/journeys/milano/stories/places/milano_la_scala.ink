@@ -80,7 +80,7 @@ INCLUDE modules.ink
 # emotion: serious
 わたし、そこの証人にはなれません
 # speaker: narrator
-アダの手から布が落ちた。彼女は拾って、椅子の上に置いた。
+アダの手から、椅子を拭いていた布が落ちた。{heroine_name}が拾って、椅子の上に置いた。
 -> quiz(3) ->
 # background: milano_la_scala_date
 { quiz_correct:
@@ -95,7 +95,9 @@ INCLUDE modules.ink
 # speaker: enemy
 劇場の椅子だとは保証しません。はい。……じゃあ取りやめで
 # speaker: narrator
-切って、ようやく腰掛けた。彼女の膝の高さに、ぴったりだった。
+切って、ようやく腰掛けた。背もたれの値札が揺れた。
+# speaker: narrator
+椅子は、アダの膝の高さにぴったりだった。
 # speaker: enemy
 子どもの頃ね、足が床につかないから、ばあちゃんがあの桟に板を渡した。いま見たら、傷が両方にある
 # speaker: heroine

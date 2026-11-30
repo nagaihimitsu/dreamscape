@@ -85,7 +85,7 @@ INCLUDE modules.ink
 # voice: gt_agra_main_itimad_tomb_battle_vimla_003
 この墓は、誰の赤ちゃんでもない。娘が、亡くなった両親のために建てたものです。それを『タージの赤ちゃん』だなんて
 # speaker: narrator
-ヴィムラーは紙の束から一枚を抜き、クリップボードごと差し出した。観光局宛ての請願書。
+ヴィムラーは紙の束から一枚を抜き、ペンと一緒に、クリップボードごと差し出した。観光局宛ての請願書。
 # speaker: narrator
 案内板の「ベビー・タージ」を外してほしい、という内容だった。
 # speaker: enemy
@@ -117,7 +117,9 @@ INCLUDE modules.ink
     いいえ、こちらが先。タージの工事が始まる四年前に、もう完成していたの。世間が順番を逆にしているのよ
 }
 # speaker: narrator
-二つ目の主張は、ここに眠る人についてだった。{heroine_name}が読み上げかけると、ヴィムラーが先に言った。
+二つ目の主張は、ここに眠る人についてだった。
+# speaker: narrator
+{heroine_name}が『イティマード……』と読み上げかけると、ヴィムラーが先に言った。
 # speaker: enemy
 # voice: gt_agra_main_itimad_tomb_battle_vimla_008
 # term: gt_term_itimad_ud_daula

@@ -291,7 +291,7 @@ INCLUDE modules.ink
     # voice: gt_delhi_agrasen_baoli_pigeon_flap_jasmeet_001
     見えてるよ。鳩にしては、大きすぎ
     # speaker: narrator
-    彼女が笑いかけた、そのとき。
+    ジャスミートが笑いかけた、そのとき。
     # speaker: narrator
     # se: pigeon_flutter
     布の音に驚いた本物の鳩が、くぼみの奥から、こちらの肩を越えて飛び出した。
@@ -301,7 +301,7 @@ INCLUDE modules.ink
     # speaker: narrator
     広げた布が、ジャスミートの背中の後ろで、ばさりと鳴る。
     # speaker: narrator
-    振り返った彼女の目の前に、白い布が広がっていた。
+    振り返ったジャスミートの目の前に、白い布が広がっていた。
 * [布を広げられなかった # option: frozen]
     # speaker: narrator
     手が、動かなかった。足音はくぼみの前を通り過ぎ、少し下で止まった。

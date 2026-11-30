@@ -708,7 +708,7 @@ HORN OK PLEASE。
     名前は、あとから違うのを付けられちゃったけど、船のことは、本人のまま残ってるんだ
 }
 # speaker: gt_rukhsana
-息子が、学校の劇で、皇帝の役をやるんです。好きだなんて台詞、言えるか、と毎晩怒っていて
+うちの息子が、学校の劇で、皇帝の役をやるんです。好きだなんて台詞、言えるか、と毎晩怒っていて
 # speaker: gt_rukhsana
 今夜は、船の話をしてやります。恋の台詞より、あの子は、こっちを覚えるかもしれない
 # speaker: heroine
@@ -746,6 +746,8 @@ HORN OK PLEASE。
 ……いや、よく見ると、二人とも笑っていた。
 # speaker: narrator
 パドマの足もとで、新しい赤いサンダルが光っている。
+# speaker: narrator
+スンダルは、屋台の紙の箱を小脇に抱えていた。中は、パドマが履いてきた古い靴だという。
 # speaker: heroine
 # reaction: heroine,surprised,sparkle
 # voice: gt_agra_tour_shared_sandals_001

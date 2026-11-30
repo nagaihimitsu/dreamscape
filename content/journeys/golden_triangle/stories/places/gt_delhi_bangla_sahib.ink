@@ -20,7 +20,7 @@ INCLUDE modules.ink
 # speaker: narrator
 シク教の礼拝所で、ここでは男も女も、頭を覆って入る。
 # emotion: happy
-入口で配られる橙色の布を、彼女は手際よく結んだ。それから、こちらを見て、こらえきれずに笑った。
+入口で配られる橙色の布を、彼女は手際よく結んだ。見よう見まねで巻いたこちらを見て、こらえきれずに笑った。
 # speaker: heroine
 # reaction: heroine,teasing,music
 # voice: gt_delhi_date_bangla_sahib_001

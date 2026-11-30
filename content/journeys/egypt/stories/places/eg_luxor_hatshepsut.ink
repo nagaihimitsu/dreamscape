@@ -12,7 +12,9 @@ INCLUDE modules.ink
 # hint: ルクソールの観光を一つ終えてから
 # background: eg_bg_luxor_hatshepsut
 # speaker: narrator
-切り立った崖の前に、白い段が三つ重なっていた。まっすぐな長い坂が、真ん中を上っていく。
+ハトシェプスト女王葬祭殿。切り立った崖の前に、白い段が三つ重なっていた。
+# speaker: narrator
+まっすぐな長い坂が、真ん中を上っていく。
 { romance_stage >= 3:
     # speaker: heroine
     # emotion: teasing

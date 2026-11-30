@@ -202,7 +202,7 @@ INCLUDE modules.ink
     やっぱり？　……うん、そうする。そっちの方が、ママも怒らないし
     # speaker: narrator
     # emotion: worried
-    ルーヒーは消しゴムで「女性車両」を消しはじめた。彼女が、その手元を少し寂しそうに見ていた。
+    ルーヒーは消しゴムで「女性車両」を消しはじめた。{heroine_name}は、その手元を少し寂しそうに見ていた。
     # speaker: heroine
     # voice: gt_delhi_hotel_homework_003
     ねえ。インド門のを出して、女性車両のは、自分用に書いておくのはどう？　誰にも見せない作文も、あっていいと思う
@@ -370,6 +370,8 @@ INCLUDE modules.ink
     # speaker: heroine
     # voice: gt_delhi_hotel_sick_night_heroine_007
     じゃあ、わたしの青いポーチも持ってきて。粉の袋が入ってる。心配性で持ってきたのが、自分に効くとは思わなかった
+    # speaker: narrator
+    台所でお湯をもらい、青いポーチを持って、廊下へ戻った。
 -
 # speaker: narrator
 # photo: gt_album_d103 # photo_caption: 最後の一個を譲った夜
@@ -678,7 +680,9 @@ Thank you. We'll check it ourselves.
 # voice: gt_delhi_depart_scam_quiz_010
 運休になったe切符は、運賃が自動で払い戻される。申し込みも、いらないって
 # speaker: narrator
-ベストの男が、無線機を耳に当てたまま、青年の肩を軽く叩いた。ヒンディー語で、短く何か言う。
+いつの間にか、さっきのベストの男が、青年の後ろに来ていた。
+# speaker: narrator
+男は無線機を耳に当てたまま、青年の肩を軽く叩いた。ヒンディー語で、短く何か言う。
 青年は一度だけ、道の向かいの路地の方を振り返った。上で待つ誰かへの言い訳を、考えるような顔だった。
 # speaker: enemy
 # voice: gt_delhi_depart_scam_quiz_delhi_scam_young_man_009
@@ -756,7 +760,9 @@ Thank you. We'll check it ourselves.
 # bgm: gt_vadodora
 # ambience: stop
 # speaker: narrator
-道を渡り、大通りから一本入った路地の、狭い階段を上がる。扉には、大きな英語の看板。政府公認・観光案内所。
+青年に急かされて道を渡り、大通りから一本入った路地の、狭い階段を上がる。
+# speaker: narrator
+扉には、大きな英語の看板。政府公認・観光案内所。
 # background: gt_bg_delhi_scam_office
 # speaker: narrator
 中にはインドの旗が飾られ、額に入った「証明書」が壁に並び、天井の扇風機がゆっくり回っていた。

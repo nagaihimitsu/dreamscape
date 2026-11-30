@@ -153,6 +153,8 @@ INCLUDE modules.ink
 ……千二百で、どうですか
 # speaker: eg_hanan
 あら。市場で、値切りを覚えてきたのね
+# speaker: narrator
+ハナーンは笑って、首を横に振った。
 # speaker: heroine
 千三百
 # speaker: eg_hanan
@@ -165,6 +167,8 @@ INCLUDE modules.ink
 ……千で、どうですか
 # speaker: eg_hanan
 あら。市場で、値切りを覚えてきたのね
+# speaker: narrator
+ハナーンは笑って、首を横に振った。
 # speaker: heroine
 千百
 # speaker: eg_hanan
@@ -193,6 +197,8 @@ INCLUDE modules.ink
 = second_embroidered
 # speaker: narrator
 ハナーンは、残りの刺繍の一着を台に広げた。
+# speaker: narrator
+彼女はそれを体に当てて、鏡の前に立った。
 # speaker: eg_hanan
 ふだんの日の服の次は、お祝いの日の服でしょう
 * [We'll take it. # option: second_emb_buy # translation: これもください。]

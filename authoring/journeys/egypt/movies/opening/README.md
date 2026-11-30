@@ -1,12 +1,12 @@
 # エジプト編のオープニングムービーの元
 
-「旅をはじめる」を押したときに流れる15秒の動画（ゲームに入れるときは `content/journeys/egypt/public/assets/movies/eg_opening.mp4`）を作る元のファイルです。ゲームはこのフォルダを読み込みません。
+「旅をはじめる」を押したときに流れる15秒の動画（`content/journeys/egypt/public/assets/movies/eg_opening.mp4`）を作った元のファイルです。ゲームはこのフォルダを読み込みません。
 
-**今は試作1です。** 写真8枚のうち4枚（ギザの三大ピラミッド・大スフィンクス・ナイル西岸の夕日・夜のルクソール神殿）は、ムービーに使えるライセンスのものがまだ手に入っておらず、灰色の仮の札で描いています（下の「まだの写真」）。そのため、まだゲームには入れていません。
+- 2026-11-29 にゲームに入れました（`manifest.json` の `openingMovie`。写真7枚と音楽1曲を `credits` に書いた）。ゲームの動画は、下の「作り直す」の命令で作ったもの（CRF 24、2,891,334 バイト。sha256 は `sources.json` の `movieFile`）。
 
 - 案はユーザーと決めた「ナイルをさかのぼる、太陽の一日」（2026-11-29）。
 - 絵は描いていません。実物の写真と文字と、緯度・経度から引いた線を、コードで1枚の canvas に組み立てて動画にします。インド編（[golden_triangle/movies/opening](../../../golden_triangle/movies/opening/README.md)）と同じ作り方で、動画を作る命令（`src/render.mjs`）はインド編のものを元にしています。
-- 見た目は今の[デザインの決まり](../../../../../docs/14_DESIGN_RULES.md)に合わせています。描く物は白と灰色だけ（金・羊皮紙・セピア・藍は使わない）。面は煙ったすりガラス。色は写真の色に任せる。写真は白い縁で角の四角い、少し傾いたプリントで、名前は手書きの字（Klee One）。そのほかの字は Noto Sans JP。インド編の紙の地図と金の線は、この決まりの前に作ったものなので使っていません。
+- 見た目は今の[デザインの決まり](../../../../../docs/14_DESIGN_RULES.md)に合わせています。面は煙ったすりガラスで、ガラスの板・字・写真のプリントは白と灰色。光の演出（灯り・閃光・光の輪・火花・進む線）だけは色を付ける（下の「2026-11-29 のユーザーの判断」。docs/14 にも書いた）。写真は白い縁で角の四角い、少し傾いたプリントで、名前は手書きの字（Klee One）。そのほかの字は Noto Sans JP。インド編の紙の地図と金の線は、この決まりの前に作ったものなので使っていません。
 
 ## 15秒の流れ
 
@@ -14,35 +14,36 @@
 
 | 秒 | 場面 | 画面 |
 |---|---|---|
-| 0.0–2.8 | 夜（宇宙から） | 国際宇宙ステーションから撮った夜のナイル。光の筋の中のいちばん明るい点（カイロ）へゆっくり寄る |
-| 2.3–3.0 | 地図へ | 写真が、煙ったガラスの上の地図に溶けて替わる。カイロの光が、そのまま地図のカイロの印になる。ナイルの流れは点線で南へ続く |
-| 2.8–5.4 | 朝のギザ | 「ギザ」「大スフィンクス」の写真が落ちてくる。スフィンクスが前に出て、1行「スフィンクスの陰で眠った王子は、夢を見た。」、少し遅れて「――と、碑は語る」 |
+| 0.0–2.8 | 夜（光の中へ） | 計算で描いた夜のナイル。谷の灯りの筋と、花のように開くデルタの灯りを、上エジプトの高い空から立体で見下ろす。灯りの上には光の粒が浮かび、カイロからは光が噴き上がる。カメラは川に沿って落ち、カイロの光の中へ飛び込む |
+| 2.8 | 閃光 | 小節の頭で画面が白く光り、晴れると地図の上にいる。カイロの印から光の輪が広がる |
+| 2.8–5.4 | 朝のギザ | 「ギザ」「大スフィンクス」の写真が、焼き付けたばかりのように白く光って落ち、火花が散る。スフィンクスが前に出て、1行「スフィンクスの陰で眠った王子は、夢を見た。」、少し遅れて「――と、碑は語る」 |
 | 5.8–6.9 | 昼のカイロ | 「ナイルとカイロ」「イブン・トゥールーン・モスク」 |
-| 6.8–8.4 | 南へ | 白い線がナイルをさかのぼってルクソールへ（約500km）。緯度の線が上へ流れる。背景が夕方の写真に替わる |
+| 6.8–8.4 | 南へ | 光の尾を引く白い線が、灯りの川をさかのぼってルクソールへ（約500km）。光の筋が画面を流れる。背景が夕方の写真に替わる。着くと光の輪と火花 |
 | 8.4–10.4 | ルクソール | 「ナイル西岸の夕日」→「ルクソール神殿」（夜）→「ハトシェプスト女王葬祭殿」（朝） |
-| 10.2–11.2 | 帰り道 | 写真が去り、ルクソールから北へ点線の帰り道が引かれる（ルクソールへ行き、カイロへ帰る旅）。カメラが引いて川の全体が見える |
-| 10.7–15.0 | 題名 | すりガラスの板に「Dreamscape」「旅の余白」「カイロ・ギザ ⇄ ルクソール」「エジプト編」 |
+| 10.2–11.2 | 帰り道 | 写真が去り、ルクソールから北へ点線の帰り道が引かれる（ルクソールへ行き、カイロへ帰る旅）。カメラが引いて、灯りの川の全体が見える |
+| 10.7–15.0 | 題名 | すりガラスの板に「Dreamscape」「旅の余白」「カイロ・ギザ ⇄ ルクソール」「エジプト編」。題字が光り、ガラスを光が横切り、火花が散る |
 
+- 2026-11-29 のユーザーの判断：はじめは冒頭に宇宙ステーションからの写真（NASA ISS025-E-9858）を使ったが、「画質が荒い」「数式で実現して」「全体的にもっと派手に、光り輝くデルタの立体的な光の中に飛び込んでいくように」「一目でカッコいい感じに」「白黒なのがだめ」との指示で、冒頭を計算で描く立体の灯りに替え、全体に光の演出（閃光・光の輪・火花・光の筋・漂う光の粒）を足し、光に色を付けた。宇宙からの写真は使わなくなった。
+- 光の色は、夜の街の金と琥珀色、いちばん明るい所の白、差し色にトルコ石と瑠璃の青（古代エジプトのファイアンスの色）。夜空は瑠璃から黒へ。`movie.js` の `COL`。
+- 灯りの場所は、人が住む所（川沿いの帯と町、デルタの扇と2つの支流、カイロ、ファイユーム、海岸、運河）を緯度・経度から決め、決まった種の乱数で散らしています（毎回同じ絵になる）。本物の夜景の写しではなく、様子を表した図です。
 - 夢の碑文の文は、碑が語る話（伝説。王の正しさを示すための話とする見方もある）であることが分かるように、「――と、碑は語る」で結んでいます。碑の話の出典は、観光の台本を作る作業で確かめます（[計画](../../PLAN.md)の「まだ確かめていないこと」）。
 - ゲームの「スキップ」の場所（画面の右上）には、大事な物を置いていません（`?guide=1` で枠を出せます）。
 - 「旅の余白」は、ゲームのタイトルで「Dreamscape」に添えている言葉です。旅の名前は、#483 の `manifest.json` の `nameJa`（「エジプト編」）に合わせました。
 
-## まだの写真
+## 写真の選び方
 
-ムービーの素材は、自作・CC0・パブリックドメイン・CC BY のものを使います（[新しい都市の手引き](../../../../NEW_CITY_GUIDE.md)の手順20）。2026-11-29 には、この作業の環境から Wikimedia Commons と Openverse が「要求が多すぎる」（HTTP 429）で応答せず、次の4枚を取れませんでした。#483 がゲームに入れた写真は、この4つの場所ではどれも CC BY-SA でした。
+ムービーの素材は、自作・CC0・パブリックドメイン・CC BY のものを使います（[新しい都市の手引き](../../../../NEW_CITY_GUIDE.md)の手順20）。#483 がゲームに入れた写真は、ギザの三大ピラミッド・大スフィンクス・夜のルクソール神殿などで CC BY-SA だったので、ムービーには Commons から CC BY・CC0 の別の写真を選びました（2026-11-29）。
 
-| 名前（`src/photos/`） | 場面 | 今わかっていること |
-|---|---|---|
-| `giza_pyramids.jpg` | 朝のギザ | 昼の写真で CC BY のものはまだ見つけていない（#483 の候補はどれも CC BY-SA。夜の写真は CC BY 3.0 がある） |
-| `giza_sphinx.jpg` | 夢の碑文 | 同じく CC BY-SA だけ。夢の碑文が写るものがよい |
-| `luxor_west_bank_sunset.jpg` | ナイル西岸の夕日 | Commons の `File:Sunset over the West Bank of the Nile - panoramio.jpg`（CC BY 3.0）。取れればすぐ使える |
-| `luxor_temple_night.jpg` | 夜のルクソール神殿 | Commons の `File:Luxor Temple at night, lights, Luxor, Egypt.jpg`（Vyacheslav Argenberg、CC BY 4.0）。取れればすぐ使える |
+- ギザの三大ピラミッド：V Manninen（CC BY 2.0）。晴れた日の3つのピラミッドと王妃のピラミッド。
+- 大スフィンクス：Hesham Ebaid（CC0）。顔と、後ろのメンカウラー王のピラミッド。足もとの夢の碑文は写っていない。
+- ナイル西岸の夕日：ianpudsey（CC BY 3.0）。夕日とミナレットとヤシの影。
+- 夜のルクソール神殿：Vyacheslav Argenberg（CC BY 4.0）。照らされたオベリスクとラムセス2世の像。右端の人影は切り落とした。
 
-入れ方：元の写真を `photos/`（このフォルダの中。Git には入れない）に置き、`src/tools/prepare_photos.py` の表に切り抜く範囲を書いて実行し、下の「作り直す」の命令で作り直します。`sources.json` に作者・ライセンス・確かめた日・変えたところを書き足します。写真がないあいだは、灰色の札で描かれます（[デザインの決まり](../../../../../docs/14_DESIGN_RULES.md)：写真が届く前の仮の色は灰色）。
+写真を替えるときは、元の写真を `photos/`（このフォルダの中。Git には入れない）に置き、`src/tools/prepare_photos.py` の表に切り抜く範囲を書いて実行し、下の命令で作り直します。`sources.json` と、ゲームの `manifest.json` の `openingMovie.credits` を直します。写真がないあいだは灰色の札で描かれます（写真が届く前の仮の色は灰色）。
 
 ## 作り直す
 
-リポジトリのいちばん上で、次の1つの命令を実行します（2分ほど）。
+リポジトリのいちばん上で、次の1つの命令を実行します（15分ほど。光の粒が多く、動きのぶれのために1コマを何枚も重ねるため）。できた動画を確かめてから、自分で `content/journeys/egypt/public/assets/movies/eg_opening.mp4` に写し、`npm run content:build` を実行します。
 
 ```
 node authoring/journeys/egypt/movies/opening/src/render.mjs
@@ -56,6 +57,8 @@ node authoring/journeys/egypt/movies/opening/src/render.mjs
 指定（`--frames-only`・`--encode-only`・`--from`・`--to`・`--shutter`・`--crf`・`--max-bytes`・`--gain`）は、インド編の README と同じです。音楽の大きさの調整は `--gain -7.0`（この曲の切り出しは約 -13 LUFS。ゲームの音楽と同じ約 -20 LUFS にする）が初めから入っています。
 
 `src/index.html` をブラウザで開いて見るときは、`src/` を http で配ってください（例：`npx http-server authoring/journeys/egypt/movies/opening/src`。`file://` ではフォントと写真を読めないことがあります）。再生ボタンとつまみで、音楽つきで見られます。
+
+Playwright が求める版の Chromium がないときは、`CHROMIUM_PATH=<Chromium の場所>` を付けて実行します。
 
 必要なもの：Node.js と、リポジトリの `npm install` で入る Playwright（E2E テストと同じ Chromium）、ffmpeg（libx264 と AAC）。写真を切り直すときは Python 3 と Pillow、フォントを作り直すときは fontTools と brotli。
 
@@ -71,6 +74,9 @@ node authoring/journeys/egypt/movies/opening/src/render.mjs
 | カメラ | `VIEW` と `camera(t)` |
 | ナイルの線 | `NILE`（緯度・経度） |
 | 夢の碑文の文 | `DREAM1`・`DREAM2` |
+| 冒頭の灯りと飛び込み | `LIGHTS`（灯りの場所）・`MOTES`（浮かぶ光）・`cam3`（カメラの道）・`drawDive` |
+| 光の色 | `COL` |
+| 光の演出 | `ring`・`burst`・`drawWarp`・`drawDrift`・`drawFlash` |
 | 題名 | `drawTitle` |
 
 画面に出る字を変えたら、`src/tools/make_fonts.py` でフォントを作り直します（`movie.js` の中の `"…"` の字を集めて、その字だけのフォントを作る）。元のフォントは `npm pack @fontsource/noto-sans-jp@5.3.1` と `npm pack @fontsource/klee-one@5.3.1` で取り出した `files/` です。
@@ -86,7 +92,7 @@ node authoring/journeys/egypt/movies/opening/src/render.mjs
 | 場所 | 中身 |
 |---|---|
 | `README.md` | この説明 |
-| `sources.json` | 素材の記録（出典、作者、ライセンス、確かめた日と根拠、変えたところ、ファイルの sha256）と、まだの写真 |
+| `sources.json` | 素材の記録（出典、作者、ライセンス、確かめた日と根拠、変えたところ、ファイルの sha256）と、ゲームに入れた動画の sha256 |
 | `music/segment.flac` | 動画の音楽（15.0 秒、48 kHz、ステレオ、16 bit） |
 | `src/index.html`・`src/css/movie.css` | 720×1280 の舞台と、フォントの読み込み |
 | `src/js/movie.js` | 時間の表・地図・カメラ・写真の動き・描くことの全部。`window.renderAt(秒)` |
@@ -100,18 +106,21 @@ node authoring/journeys/egypt/movies/opening/src/render.mjs
 
 ## 使った素材とライセンス
 
-くわしくは `sources.json`。動画の中には出典の字を出さず、ゲームの「出典・権利の一覧」の「オープニングムービー」に出します（ゲームに入れるときに、#483 の `manifest.json` に `openingMovie.credits` を書く）。
+くわしくは `sources.json`。動画の中には出典の字を出さず、ゲームの「出典・権利の一覧」の「オープニングムービー」に出します（`content/journeys/egypt/manifest.json` の `openingMovie.credits`）。
 
 | 素材 | 作者 | ライセンス | 入手元 |
 |---|---|---|---|
-| 宇宙から見た夜のナイル（ISS025-E-9858、2010-10-28） | NASA | パブリックドメイン。NASA が「Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center」と書くよう求めている | [NASA JSC](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=ISS025&roll=E&frame=9858) |
+| ギザの三大ピラミッド | V Manninen | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Giza_pyramids,_Egypt_(2744339260).jpg) |
+| 大スフィンクス | Hesham Ebaid | CC0 1.0 | [Commons](https://commons.wikimedia.org/wiki/File:Sphinx_with_the_third_pyramid.jpg) |
 | カイロタワーから見たナイル | David Berkowitz | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Gezira_Tower_-_Cairo,_Egypt.jpg) |
-| イブン・トゥールーン・モスク | Berthold Werner | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Kairo_Ibn_Tulun_Moschee_BW_5.jpg) |
-| ハトシェプスト女王葬祭殿 | Vyacheslav Argenberg | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Temple_of_Hatshepsut_2,_Deir_el-Bahari,_Luxor,_Egypt.jpg) |
+| イブン・トゥールーン・モスク | Berthold Werner | CC BY 3.0（GFDL との選択。CC BY 3.0 を使う） | [Commons](https://commons.wikimedia.org/wiki/File:Kairo_Ibn_Tulun_Moschee_BW_5.jpg) |
+| ナイル西岸の夕日 | ianpudsey | CC BY 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Sunset_over_the_West_Bank_of_the_Nile_-_panoramio.jpg) |
+| 夜のルクソール神殿 | Vyacheslav Argenberg（「© Vyacheslav Argenberg」と書く） | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Luxor_Temple_at_night,_lights,_Luxor,_Egypt.jpg) |
+| ハトシェプスト女王葬祭殿 | Vyacheslav Argenberg（同じ） | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Temple_of_Hatshepsut_2,_Deir_el-Bahari,_Luxor,_Egypt.jpg) |
 | 音楽 "Desert City" | Kevin MacLeod（incompetech.com） | CC BY 4.0 | [incompetech](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100564) |
 | Noto Sans JP（500・700）、Klee One（600） | Google ほか、Fontworks | SIL Open Font License 1.1 | `@fontsource` の npm パッケージ |
 
-- Commons の写真3枚は、#483 がゲームに入れた写真と同じもので、作者とライセンスは #483 が 2026-11-29 に Commons の API で確かめた値です。この作業では Commons が応答しなかったので、ゲームに入れる前にページを開いて確かめ直します（Berkowitz の写真は Flickr から来たもの）。
+- Commons の写真7枚は、2026-11-29 に Commons の API で、ページの値とライセンスの札を確かめました。カイロタワー・イブン・トゥールーン・ハトシェプストの3枚は、ゲームの観光写真（#483）と同じものです。
 - 写真には、切り抜き・縮小のほか何もしていません（色の調整・修整・描き足しなし）。背景には、同じ写真を大きくぼかして暗くしたものを使っています。
-- 写真の中に人が大きく写らないものを選んでいます。
+- 写真の中に知らない人が大きく写らないようにしています（夜のルクソール神殿は右端の人影を切り落とした）。
 - 音は音楽だけです。
