@@ -414,7 +414,7 @@ The sands of the Sanctuary, upon which I am, have reached me; turn to me in orde
 = leave_stub
 # speaker: narrator
 # item_show: eg_luxor_ticket_stub
-彼女は手帳から、北行きの寝台列車の半券を抜いた。
+彼女は手帳から、北行きの夜の列車の半券を抜いた。
 # speaker: heroine
 代わりに、これを置いていってもいいですか。次に来た誰かが、南へ行きたくなるように
 * [「いいと思う」 # option: leave_stub_yes]
