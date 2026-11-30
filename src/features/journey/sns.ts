@@ -1,7 +1,8 @@
 import { cityContents, getAlbumImage, getSnsImage, snsData, storyState } from "../../content";
 import { pictureThumbPath } from "../../content/derived-images";
 import { getJourneyForCity } from "../../content/journeys";
-import { SNS_HEROINE, snsCommentId, type SnsLine, type SnsPost } from "../../content/sns";
+import { PLAYER_ICON } from "../../content/code-images";
+import { SNS_HEROINE, SNS_PLAYER, snsCommentId, type SnsLine, type SnsPost } from "../../content/sns";
 import type { AlbumPhoto } from "../../domain/album-state";
 import type { GameState } from "../../domain/game";
 import { metPeople } from "../../domain/met-people";
@@ -19,8 +20,11 @@ import { t } from "../../i18n";
 // (snsNightArrivals). What is new to the player (the dots) is the screen's own memory of the tab: each post and comment
 // says when it came.
 
-/** A face on the SNS: whose, their name, and the icon (the portrait and its outfit; the person's own, fixed). */
-export type SnsFace = { id: string; nameJa: string; characterId?: string; costume?: string };
+/**
+ * A face on the SNS: whose, their name, and the icon (the portrait and its outfit; the person's own, fixed), or a picture of
+ * its own (`picture`: the protagonist's icon).
+ */
+export type SnsFace = { id: string; nameJa: string; characterId?: string; costume?: string; picture?: string };
 /** A line as shown: the text and its translation, the names filled in. */
 export type SnsText = { textJa: string; translationJa?: string };
 /**
@@ -31,7 +35,8 @@ export type SnsPhotoView = { imageId: string; path?: string; thumbPath?: string;
 /** A comment as shown: its writer, its lines (the comment, then the replies) and the night it came (none on a past post). */
 export type SnsCommentView = { id: string; writer: SnsFace; lines: (SnsText & { speaker: SnsFace })[]; arrived?: SnsNight };
 /**
- * A post as shown. `likers`: the faces of those who like it (postLikers); `liked`: the player likes it. `arrived`: the night
+ * A post as shown. `likers`: the faces of those who like it (postLikers), the protagonist's first while the player likes it
+ * (2026-11-30); `liked`: the player likes it. `arrived`: the night
  * it came; a past post (`# past:`, 2026-11-27) has none but `pastJa`, when it was posted (「去年の冬」), and no player's like.
  */
 export type SnsPostView = {
@@ -60,6 +65,9 @@ export function snsFace(game: Readonly<GameState>, id: string): SnsFace {
   return { id, nameJa: person.nameJa, ...(person.characterId ? { characterId: person.characterId } : {}),
     ...(person.sns?.iconCostume ? { costume: person.sns.iconCostume } : {}) };
 }
+
+/** The protagonist's face on the SNS (2026-11-30 user decision): their icon, among those who like a post they like. */
+const playerFace = (game: Readonly<GameState>): SnsFace => ({ id: SNS_PLAYER, nameJa: game.playerName, picture: PLAYER_ICON });
 
 const textOf = (game: Readonly<GameState>, line: SnsLine): SnsText =>
   ({ textJa: withNames(line.textJa, game), ...(line.translationJa ? { translationJa: withNames(line.translationJa, game) } : {}) });
@@ -113,8 +121,10 @@ export function snsPostView(game: Readonly<GameState>, postId: string): SnsPostV
       lines: comment.lines.map((line) => ({ speaker: snsFace(game, line.speaker), ...textOf(game, line) })) }];
   });
   const { cityId, day, minute } = record;
+  const liked = likesPost(game, post.id);
+  const likers = [...(liked ? [playerFace(game)] : []), ...postLikers(game, post.id).map((id) => snsFace(game, id))];
   return { id: post.id, author: snsFace(game, post.author), photos: photosOf(game, post, record.imageIds), line: textOf(game, post.line),
-    comments, likers: postLikers(game, post.id).map((id) => snsFace(game, id)), liked: likesPost(game, post.id), arrived: { cityId, day, minute } };
+    comments, likers, liked, arrived: { cityId, day, minute } };
 }
 
 /** A post's own page's heading: its night (「デリー · 2日目」), or for a past post its writer and when (「モヌ · 去年の冬」). */

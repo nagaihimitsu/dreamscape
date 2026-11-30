@@ -9,6 +9,9 @@ import { REACTION_MARKS, type ReactionMark } from "./dialogue-reactions";
 /** The icon of a held item whose catalog entry has no `iconPath`. */
 export const DEFAULT_ITEM_ICON = "assets/items/item.svg";
 
+/** The protagonist's icon (2026-11-30 user decision): their face among those who like a post on the SNS. */
+export const PLAYER_ICON = "assets/characters/protagonist/icon.webp";
+
 /** The decorative artwork of a reaction mark. */
 export function reactionMarkImage(mark: ReactionMark): string {
   return `assets/effects/${mark}.svg`;
@@ -33,4 +36,4 @@ export function derivedImageDirectory(journeyId: string): string {
 }
 
 /** Every served file the code uses; they belong to the root public/ (shared by every journey). */
-export const CODE_IMAGE_FILES: readonly string[] = [...REACTION_MARKS.map(reactionMarkImage), DEFAULT_ITEM_ICON];
+export const CODE_IMAGE_FILES: readonly string[] = [...REACTION_MARKS.map(reactionMarkImage), DEFAULT_ITEM_ICON, PLAYER_ICON];
