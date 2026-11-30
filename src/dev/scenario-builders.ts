@@ -674,7 +674,16 @@ export function startEncounterScene(state: GameState, encounterId: string, ticke
   };
   if (encounter && !encounter.landmarkId) throw new Error(`この場面は観光地の訪問の場面ではありません（${encounterId}）。時点を開く操作で流してください。`);
   if (encounter?.landmarkId && slot !== "observe") {
-    let next = untilEncounter(departToLandmark(state, encounter.landmarkId, ticket), encounterId, ticket);
+    // A landmark already visited (Debug's cleared city) cannot be departed to again: its visit is opened as 「場面から始める」
+    // opens it (the visit without its map event, played through to the scene).
+    let departed: GameState;
+    try {
+      departed = departToLandmark(state, encounter.landmarkId, ticket);
+    } catch (error) {
+      if (!state.visitedLandmarkIds.includes(encounter.landmarkId)) throw error;
+      return startOccasionScene(state, encounter.landmarkId, encounterId, [], ticket);
+    }
+    let next = untilEncounter(departed, encounterId, ticket);
     if (slot === "after" && next.activeEncounter?.encounterId !== encounterId) {
       if (next.activeEncounter) throw new Error(unmetRule(next));
       const arrived = next;

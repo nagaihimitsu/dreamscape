@@ -407,6 +407,7 @@ INCLUDE modules.ink
 誰と競争してるの？
 # speaker: eg_karim
 お客さんとです。……今日は、ぼくが先でした
+-> eg_cairo_khan_ahwa_intro ->
 # speaker: eg_karim
 この人は、毎月第一木曜の夜に、演奏会で歌ったんです。一回の演奏会が、何時間も続いたそうです
 # speaker: heroine
@@ -451,3 +452,51 @@ INCLUDE modules.ink
 # emotion: shy
 ……まとめなくていいから、そこは
 -> END
+
+// ───── 路地のアフワの、歌い出し当て（2026-11-30）。ミニゲーム「歌い出し」（# minigame: ahwa_intro）。
+// 前奏の長い曲（曲名・歌の中身は出さない）。彼女が自分から「わたしたちも、やっていい？」と言い出し、カリームと彼女と主人公が、歌が入る瞬間に手を上げる。
+// 前奏の休み・彼女の手・隣の卓の咳払いに釣られない。噛み合いの選択ではない（手伝いの knot の、場面の中の遊び）。結果の選択肢に関係値は付けない（docs/13 4.4）。
+// どの結果でも、カリームの一言の後、「この人は、毎月第一木曜の夜に」へ戻る。おまかせは with_karim。
+=== eg_cairo_khan_ahwa_intro ===
+# speaker: heroine
+# emotion: teasing
+まだ前奏、続いてるよね。……わたしたちも、やっていい？　歌が入る瞬間に、手を上げるの
+# speaker: eg_karim
+どうぞ。つまり、歌が入る瞬間に、手を上げる。それだけです
+# speaker: narrator
+# minigame: ahwa_intro auto with_karim art.lane eg_img_cairo_khan_el_khalili
+カリームは盆を卓に置いて、片手を肩の高さに構えた。隣の卓の客は、まだ目を閉じている。
+* [歌い出し：カリームと同時に手を上げた # option: with_karim]
+    # speaker: narrator
+    歌が入った。三つの手が、ほとんど同時に上がった。
+    # speaker: heroine
+    # emotion: happy
+    そろった！　……今の、ちょっと気持ちよかった
+    # speaker: eg_karim
+    同時、ですね。今日は、どちらが先かは、数えないことにします
+* [歌い出し：歌より先に手を上げた # option: before_karim]
+    # speaker: narrator
+    手が先に上がった。歌は、まだ入っていない。少しして、歌が入り、カリームの手が上がった。
+    # speaker: heroine
+    # emotion: surprised
+    早い！　歌より先に、手が出てた
+    # speaker: eg_karim
+    歌より先に、ですか。それは、ぼくの記録にもありません
+* [歌い出し：カリームより遅れて手を上げた # option: after_karim]
+    # speaker: narrator
+    歌が入って、カリームの手が上がり、そのあとに二つの手が続いた。
+    # speaker: heroine
+    # emotion: shy
+    遅れた……。耳より先に、目で追っちゃった
+    # speaker: eg_karim
+    今日は、ぼくが先でした。……いつもどおりです
+* [歌い出し：手を上げなかった # option: none]
+    # speaker: narrator
+    歌が入った。カリームの手と、彼女の手が上がる。こちらの手は、卓の上のままだった。
+    # speaker: heroine
+    # emotion: smile
+    聞いてただけ？　……歌、聞き入っちゃうよね
+    # speaker: eg_karim
+    聞くのも、お客さんの仕事です
+-
+->->
