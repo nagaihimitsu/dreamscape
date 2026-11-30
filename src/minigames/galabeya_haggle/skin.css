@@ -1,0 +1,140 @@
+/* The white galabeya's haggle (Skin.tsx): over the scene's picture (the cloth stall), the gown hangs in the middle, the
+   heroine stands on the left and the seller on the right, the counters hang over them as three tags. */
+/* The colours of this game's things, named once (docs/14 「デザインの決まり」). */
+:root {
+  --galabeya-haggle-gown-ground: #f4f4f5;
+  --galabeya-haggle-gown-edge: #6b6e75;
+  --galabeya-haggle-gown-fold-line: rgba(120, 124, 132, 0.45);
+  --galabeya-haggle-gown-thread-line: #ffffff;
+  --galabeya-haggle-eye-ground: rgba(244, 244, 245, 0.92);
+  --galabeya-haggle-eye-line: #2a2b2f;
+  --galabeya-haggle-eye-ground-on: #ffffff;
+  --galabeya-haggle-drawn-face: #b9bbc0;
+  --galabeya-haggle-drawn-hair: #6a6c72;
+  --galabeya-haggle-drawn-body: #8d8f95;
+  --galabeya-haggle-strike-line: #4a4c52;
+}
+.mg-galabeya-haggle { position: absolute; inset: 0; color: var(--ds-ink); container-type: size; }
+
+/* The counters: three tags in a row at the top, the one on show large and framed, the passed ones struck out, the coming faint. */
+.mg-galabeya-haggle-tags { position: absolute; z-index: 2; top: 2%; left: 4%; right: 4%; display: flex; gap: var(--ds-space-2); justify-content: center; margin: 0; padding: 0; list-style: none; }
+.mg-galabeya-haggle-tags li {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  max-width: 120px;
+  padding: var(--ds-space-1) var(--ds-space-2);
+  border: var(--ds-edge) solid transparent;
+  border-radius: var(--ds-radius-control);
+  background: var(--ds-smoke);
+  font-weight: var(--ds-weight-bold);
+  line-height: var(--ds-leading-body);
+}
+.mg-galabeya-haggle-tags small { color: var(--ds-on-dark-muted); font-size: var(--ds-text-small); }
+.mg-galabeya-haggle-price { font-size: var(--ds-text-large); font-variant-numeric: tabular-nums; }
+.mg-galabeya-haggle-tags li[data-state="passed"] { opacity: var(--ds-opacity-soft); }
+.mg-galabeya-haggle-tags li[data-state="passed"] .mg-galabeya-haggle-price { text-decoration: line-through 2px var(--galabeya-haggle-strike-line); }
+.mg-galabeya-haggle-tags li[data-state="coming"] { opacity: var(--ds-opacity-faint); }
+.mg-galabeya-haggle-tags li[data-state="now"] { border-color: var(--ds-on-dark); background: var(--ds-dark); }
+.mg-galabeya-haggle-tags li[data-state="now"] .mg-galabeya-haggle-price { font-size: var(--ds-text-heading); }
+.mg-galabeya-haggle-tags li[data-deal] { border-style: double; }
+
+/* The gown in the middle, behind the two. */
+.mg-galabeya-haggle-gown { position: absolute; left: 50%; bottom: 8%; width: 40%; max-width: 190px; height: 56%; transform: translateX(-50%); overflow: visible; }
+.mg-galabeya-haggle-gown-body { fill: var(--galabeya-haggle-gown-ground); stroke: var(--galabeya-haggle-gown-edge); stroke-width: 1.5; stroke-linejoin: round; }
+.mg-galabeya-haggle-gown-thread { fill: none; stroke: var(--galabeya-haggle-gown-thread-line); stroke-width: 1.4; stroke-linecap: round; }
+.mg-galabeya-haggle-gown-fold { fill: none; stroke: var(--galabeya-haggle-gown-fold-line); stroke-width: 1; }
+
+/* Her: on the left from the bottom; her wink is a badge by her face (and she leans in as it lights). */
+.mg-galabeya-haggle-her { position: absolute; left: 0; bottom: 0; display: block; width: 44%; height: 62%; transform-origin: 50% 100%; transition: transform var(--motion-fast) var(--ease-out); }
+.mg-galabeya-haggle-her > * { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.mg-galabeya-haggle-her[data-wink] { transform: translateX(4%) rotate(3deg); }
+.mg-galabeya-haggle-wink {
+  position: absolute;
+  z-index: 2;
+  left: 8%;
+  bottom: 62%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 40px;
+  border: var(--ds-edge-thin) solid var(--ds-line);
+  border-radius: var(--ds-radius-pill);
+  background: var(--galabeya-haggle-eye-ground);
+  opacity: var(--ds-opacity-soft);
+  transition: opacity var(--motion-fast) var(--ease-out), scale var(--motion-fast) var(--ease-out);
+}
+.mg-galabeya-haggle-wink[data-on] { border-color: var(--ds-ink); background: var(--galabeya-haggle-eye-ground-on); opacity: 1; scale: 1.18; }
+.mg-galabeya-haggle-eye { width: 34px; height: 20px; }
+.mg-galabeya-haggle-eye-line, .mg-galabeya-haggle-eye-closed { fill: none; stroke: var(--galabeya-haggle-eye-line); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.mg-galabeya-haggle-eye-pupil { fill: var(--galabeya-haggle-eye-line); }
+
+/* Him: on the right from the bottom. Each look is its own pose, so it is read from his body as well as his words:
+   folding, he bobs over the cloth; the stage sigh, he rocks back with a hand on his chest; her wink: he is still; the real
+   sigh, his shoulders drop; the shelf, he turns away; settled, a nod. */
+.mg-galabeya-haggle-seller { position: absolute; right: 0; bottom: 0; display: block; width: 50%; height: 66%; transform-origin: 50% 100%; }
+.mg-galabeya-haggle-sway { display: block; width: 100%; height: 100%; transform-origin: 50% 100%; }
+.mg-galabeya-haggle-sway > img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.mg-galabeya-haggle-seller[data-figure="drawn"] .mg-galabeya-haggle-sway { display: flex; align-items: flex-end; justify-content: center; }
+.mg-galabeya-haggle-drawn { width: 80%; height: auto; }
+.mg-galabeya-haggle-drawn-face { fill: var(--galabeya-haggle-drawn-face); }
+.mg-galabeya-haggle-drawn-hair { fill: var(--galabeya-haggle-drawn-hair); }
+.mg-galabeya-haggle-drawn-body { fill: var(--galabeya-haggle-drawn-body); }
+.mg-galabeya-haggle[data-look="fold"] .mg-galabeya-haggle-seller { animation: mg-galabeya-haggle-fold 640ms ease-in-out infinite alternate; }
+.mg-galabeya-haggle[data-look="stage"] .mg-galabeya-haggle-seller { transform: rotate(-5deg) translateY(-2%); }
+.mg-galabeya-haggle[data-look="sigh"] .mg-galabeya-haggle-seller { transform: translateY(3%) rotate(2deg); }
+.mg-galabeya-haggle[data-look="shelf"] .mg-galabeya-haggle-seller { transform: translateX(6%) scale(-0.96, 0.96); }
+.mg-galabeya-haggle[data-look="settle"] .mg-galabeya-haggle-seller { animation: mg-galabeya-haggle-nod 520ms ease-in-out 2 alternate; }
+.mg-galabeya-haggle-seller { transition: transform 220ms ease-out; }
+.mg-galabeya-haggle[data-ended="out"] .mg-galabeya-haggle-seller, .mg-galabeya-haggle[data-ended="leave"] .mg-galabeya-haggle-seller,
+.mg-galabeya-haggle[data-ended="none"] .mg-galabeya-haggle-seller { transform: translateX(10%) scale(-0.94, 0.94); opacity: var(--ds-opacity-strong); }
+@keyframes mg-galabeya-haggle-fold { from { transform: translateY(0) rotate(-1deg); } to { transform: translateY(2%) rotate(1deg); } }
+@keyframes mg-galabeya-haggle-nod { from { transform: translateY(0); } to { transform: translateY(3%); } }
+/* A push: he flinches (it landed) or stiffens (it bounced). */
+.mg-galabeya-haggle-sway[data-answer="landed"], .mg-galabeya-haggle-sway[data-answer="called"] { animation: mg-galabeya-haggle-flinch 240ms ease-out; }
+.mg-galabeya-haggle-sway[data-answer="bounced"] { animation: mg-galabeya-haggle-stiff 260ms ease-out; }
+@keyframes mg-galabeya-haggle-flinch { 35% { transform: translate(-4%, 2%) scale(0.96, 1.04); } }
+@keyframes mg-galabeya-haggle-stiff { 40% { transform: translateX(3%) scale(1.04); } }
+/* Less motion: the poses are still, at once. */
+.mg-galabeya-haggle[data-still] .mg-galabeya-haggle-seller, .mg-galabeya-haggle[data-still] .mg-galabeya-haggle-her, .mg-galabeya-haggle[data-still] .mg-galabeya-haggle-wink { animation: none; transition: none; }
+.mg-galabeya-haggle[data-still] .mg-galabeya-haggle-sway { animation: none; }
+
+/* His words: a pane of glass under the tags, to his side of the field. */
+.mg-galabeya-haggle-bubble {
+  position: absolute;
+  z-index: 2;
+  top: 27%;
+  right: 4%;
+  max-width: min(60%, 260px);
+  margin: 0;
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border: var(--ds-edge-thin) solid var(--ds-line);
+  border-radius: var(--ds-radius-pane);
+  background: var(--ds-surface);
+  box-shadow: var(--ds-shadow);
+  font-size: var(--ds-text-body);
+  font-weight: var(--ds-weight-bold);
+  line-height: var(--ds-leading-body);
+  overflow-wrap: anywhere;
+  animation: mg-galabeya-haggle-say 200ms var(--ease-out, ease-out) both;
+}
+@keyframes mg-galabeya-haggle-say { from { opacity: 0; transform: translateY(4px); } }
+.mg-galabeya-haggle[data-still] .mg-galabeya-haggle-bubble { animation: none; }
+
+@media (max-height: 620px) {
+  .mg-galabeya-haggle-tags { top: 1%; }
+  .mg-galabeya-haggle-bubble { top: 25%; }
+}
+/* A short field: the tags and his words only, over the two. */
+@container (max-height: 300px) {
+  .mg-galabeya-haggle-gown { display: none; }
+  .mg-galabeya-haggle-her, .mg-galabeya-haggle-seller { height: 54%; }
+  .mg-galabeya-haggle-wink { bottom: 54%; }
+  .mg-galabeya-haggle-bubble { top: 22%; right: auto; left: 4%; max-width: calc(100% - var(--ds-space-6)); }
+}
+@container (max-height: 180px) {
+  .mg-galabeya-haggle-her, .mg-galabeya-haggle-seller, .mg-galabeya-haggle-wink { display: none; }
+  .mg-galabeya-haggle-bubble { top: auto; bottom: var(--ds-space-2); }
+}
