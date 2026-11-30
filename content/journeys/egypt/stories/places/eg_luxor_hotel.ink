@@ -58,6 +58,8 @@ INCLUDE modules.ink
 # speaker: narrator
 # term: eg_term_dream_stele
 表はスフィンクス。裏には、夢の碑文の一節と、何も書いていない余白。
+# speaker: narrator
+夢を見た王子のお墓を探している、と{heroine_name}が言った。
 # speaker: eg_yusuf
 夢の王さまの墓？　なら谷だ。渡し船で西へ渡って、そのまた奥。……中に入れるかは、その日の掲示しだい
 # speaker: heroine
@@ -79,7 +81,7 @@ INCLUDE modules.ink
 # sources: none
 # background: eg_bg_luxor_station
 # speaker: narrator
-朝のルクソール駅。馬車の列のいちばん手前で、見覚えのある帽子が持ち上がった。
+朝のルクソール駅。馬車の列のいちばん手前で、御者が帽子を持ち上げた。見覚えのある顔だ。
 # speaker: eg_yusuf
 おかえり！　カーターが覚えてたよ。……うそ。覚えてたのは僕
 { cond("city luxor"):
