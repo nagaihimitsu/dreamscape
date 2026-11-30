@@ -85,6 +85,8 @@ type MenuActions = {
   onSettings: () => void;
   /** 移動画面に戻る（Debug）: only while Debug mode offers it (src/app/free-time-return.ts). */
   onReturnToFreeTime?: () => void;
+  /** 旅行予算を足す（Debug）: normal play with Debug mode on only (src/app/DebugBudget.tsx). */
+  onDebugBudget?: () => void;
 };
 
 const noop = () => undefined;
@@ -241,7 +243,7 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, scenePlaceJa,
           newIds={newItemIds} onSeen={() => onItemsSeen?.(items.map((item) => item.id))} />
         <nav className="hud-tools" aria-label={t("旅の操作")}>
           <span id={HUD_SCREEN_TOOL_ID} className="hud-screen-tool" />
-          <HudMenu onScreenCredits={actions.onScreenCredits} onSettings={actions.onSettings} onReturnToFreeTime={actions.onReturnToFreeTime} />
+          <HudMenu onScreenCredits={actions.onScreenCredits} onSettings={actions.onSettings} onReturnToFreeTime={actions.onReturnToFreeTime} onDebugBudget={actions.onDebugBudget} />
         </nav>
       </div>
       {/* One notice under the header at a time: the session's word first, then the clue's, then 「…を手に入れました」. */}
@@ -371,7 +373,7 @@ function keepFocusOffControls(event: { target: EventTarget; preventDefault: () =
  * tap of a double tap presses nothing that lay under it; 画面の出典 opens its dialog at once (the second tap lands
  * inside the dialog).
  */
-function HudMenu({ onScreenCredits, onSettings, onReturnToFreeTime }: Pick<MenuActions, "onScreenCredits" | "onSettings" | "onReturnToFreeTime">) {
+function HudMenu({ onScreenCredits, onSettings, onReturnToFreeTime, onDebugBudget }: Pick<MenuActions, "onScreenCredits" | "onSettings" | "onReturnToFreeTime" | "onDebugBudget">) {
   const [open, setOpen] = useState(false);
   const group = useRef<HTMLDivElement>(null);
   const gear = useRef<HTMLButtonElement>(null);
@@ -450,6 +452,7 @@ function HudMenu({ onScreenCredits, onSettings, onReturnToFreeTime }: Pick<MenuA
         <button type="button" onClick={choose(onSettings)}><Icon name="sliders" />{t("ゲームの設定")}</button>
         {/* Last, apart from the items of normal play; it opens a confirmation that settles presses. */}
         {onReturnToFreeTime && <button type="button" onClick={choose(onReturnToFreeTime)}><Icon name="map" />移動画面に戻る（Debug）</button>}
+        {onDebugBudget && <button type="button" data-testid="hud-debug-budget" onClick={choose(onDebugBudget)}><Icon name="coin" />旅行予算を足す（Debug）</button>}
       </div>
       {open && <DismissLayer owner={group.current} onClose={(focusWasInside) => {
         setOpen(false);

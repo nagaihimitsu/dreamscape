@@ -80,6 +80,8 @@ export const lazyDebugMarkers: readonly DevOnlyMarker[] = [
   { text: "録音した声を速く・ゆっくり聞いて", source: "src/app/DebugVoiceRate.tsx" },
   // Debug's 撮影の形 (2026-11-16; Debug mode only): GameApp loads it lazily in ⚙設定 while Debug mode is on.
   { text: "遊びの画面にDebugの表示を出しません", source: "src/app/DebugShotSetting.tsx" },
+  // Debug's 旅行予算 (2026-12-01; Debug mode only): GameApp loads it lazily from ≡メニュー while Debug mode is on.
+  { text: "このゲームの旅行予算を、すぐに変えます", source: "src/app/DebugBudget.tsx" },
   // 仮の場面 (in-memory test cities, shared by unit tests and Debug).
   { text: "仮の場面の元になる都市がありません", source: "src/dev/fixture-template.ts" },
 ];
@@ -237,6 +239,7 @@ export const debugEntryModules: readonly { name: string; source: string }[] = [
   { name: "IntroTimingNote", source: "src/app/IntroTimingNote.tsx" },
   { name: "DebugVoiceRate", source: "src/app/DebugVoiceRate.tsx" },
   { name: "DebugShotSetting", source: "src/app/DebugShotSetting.tsx" },
+  { name: "DebugBudget", source: "src/app/DebugBudget.tsx" },
 ];
 
 /** Whether a built file is the lazy chunk (or its stylesheet) of a module only Debug mode opens (debugEntryModules). */

@@ -6,9 +6,9 @@ import type { GameState } from "../domain/game";
 import { getGameWeekday, getTimePeriod } from "../domain/travel";
 import { clockText, debugClockPresets, debugDayRange, debugRomanceStages, debugTimeRange, parseClockText, type DebugRomanceStage, type DebugScene } from "./debug-query";
 import { metPersonIds } from "../domain/met-people";
-import { formatMoneyForCity } from "../content/currency";
+import { DebugBudgetFields } from "../app/DebugBudget";
 import {
-  debugBudgetFloor, debugBudgetStep, debugEditRefusal, debugFlagGroups, debugPersonGroups, playMetIds, setDebugBudget, setDebugFlag, setDebugMet, setDebugStage, withDebugClock, type DebugClueGroup,
+  debugEditRefusal, debugFlagGroups, debugPersonGroups, playMetIds, setDebugFlag, setDebugMet, setDebugStage, withDebugClock, type DebugClueGroup,
   type DebugEpisode, type DebugFlagGroup, type DebugPersonGroup,
 } from "./debug-edits";
 
@@ -246,7 +246,6 @@ export function DebugEditDialog({ access, onClose }: { access: { current: DebugG
   const met = useMemo(() => (game ? { all: [...metPersonIds(game)], play: playMetIds(game) } : null), [game]);
   const [time, setTime] = useState(() => (game ? clockText(game.travel.minute) : ""));
   const [day, setDay] = useState(() => (game ? String(game.travel.day) : ""));
-  const [budget, setBudget] = useState(() => (game ? String(game.travelBudget) : ""));
   const [error, setError] = useState("");
   const refusal = game ? debugEditRefusal(game) : "ゲームがまだ始まっていません。";
   function apply(change: (state: GameState) => GameState) {
@@ -254,7 +253,7 @@ export function DebugEditDialog({ access, onClose }: { access: { current: DebugG
       if (!access.current?.replace(change)) throw new Error("変えられませんでした。ゲームの画面の案内を確認してください。");
       const next = access.current.game();
       setGame(next);
-      if (next) { setTime(clockText(next.travel.minute)); setDay(String(next.travel.day)); setBudget(String(next.travelBudget)); }
+      if (next) { setTime(clockText(next.travel.minute)); setDay(String(next.travel.day)); }
       setError("");
     } catch (thrown) {
       setError(thrown instanceof Error ? thrown.message : String(thrown));
@@ -266,12 +265,6 @@ export function DebugEditDialog({ access, onClose }: { access: { current: DebugG
     if (minute === null) { setError(`時刻を${clockText(minMinute)}〜${clockText(maxMinute)}で入れてください。`); return; }
     apply((state) => withDebugClock(state, { day: Number(day), minute }));
   }
-  function submitBudget(event: FormEvent) {
-    event.preventDefault();
-    apply((state) => setDebugBudget(state, Number(budget)));
-  }
-  const money = (amount: number) => (game ? formatMoneyForCity(game.currentCityId, amount) : "");
-  const step = game ? debugBudgetStep(game.currentCityId) : 0;
   return <Modal labelledBy={`${id}-title`} onClose={onClose} className="debug-edit-dialog">
     <ModalTitle id={`${id}-title`} eyebrow="Debug" onClose={onClose} closeTestId="debug-edit-close">{debugEditTitle}</ModalTitle>
     <p className="debug-note">このDebugのゲームだけを、すぐに変えます（通常のセーブは変わりません）。</p>
@@ -296,17 +289,7 @@ export function DebugEditDialog({ access, onClose }: { access: { current: DebugG
     </section>
     <section className="debug-edit-section" aria-labelledby={`${id}-budget`}>
       <h3 id={`${id}-budget`}>旅行予算</h3>
-      <p role="status" data-testid="debug-edit-budget">{game ? `今：${money(game.travelBudget)}` : ""}</p>
-      {step > 0 && <button type="button" className="secondary debug-budget-add" data-testid="debug-edit-budget-add" disabled={!game}
-        onClick={() => apply((state) => setDebugBudget(state, state.travelBudget + step))}>＋{money(step)}</button>}
-      <form className="debug-clock-exact debug-budget-exact" onSubmit={submitBudget}>
-        <label>金額
-          <input type="number" inputMode="numeric" data-testid="debug-edit-budget-amount" min={game ? debugBudgetFloor(game) : 0} step={1} required
-            value={budget} disabled={!game} onChange={(event) => setBudget(event.target.value)} />
-        </label>
-        <button type="submit" className="secondary" data-testid="debug-edit-budget-set" disabled={!game}>この金額にする</button>
-      </form>
-      <p className="debug-note">お金が足りなくなっても、ここで足せば続けて遊べます。場面の途中は増やすことだけできます。</p>
+      <DebugBudgetFields game={game} apply={apply} />
     </section>
     <section className="debug-edit-section" aria-labelledby={`${id}-stage`}>
       <h3 id={`${id}-stage`}>恋の段階</h3>

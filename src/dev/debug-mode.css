@@ -5,8 +5,6 @@
   --debug-mode-debug-candidates-ground: var(--ds-gray-6);
   --debug-mode-debug-clock-edge: var(--ds-gray-5);
   --debug-mode-debug-flag-ink: var(--ds-gray-3);
-  --debug-mode-debug-edit-error-ground: #f6dede;
-  --debug-mode-debug-edit-error-ink: #6b1f1f;
 }
 .debug-panel { max-width: var(--ds-width); margin: 0 auto; padding: var(--ds-space-4) var(--ds-space-4); }
 .debug-panel h1 { margin: 0; font-size: var(--ds-text-heading); }
@@ -64,7 +62,6 @@
 .debug-sns li + li { margin-top: var(--ds-space-2); }
 
 /* Flags, free time's clock and 恋の段階 (DebugStateTools.tsx): in 場面の確認 and in the Debug bar's 「フラグ・時刻・予算・段階・人」. */
-.debug-note { margin: 0; font-size: var(--ds-text-note); line-height: var(--ds-leading-body); }
 .debug-panel .debug-note { font-size: var(--ds-text-note); }
 .debug-clock { display: grid; gap: var(--ds-space-2); min-width: 0; margin: 0; padding: var(--ds-space-2) var(--ds-space-3) var(--ds-space-3); border: var(--ds-edge-thin) solid var(--debug-mode-debug-clock-edge); border-radius: var(--ds-radius-control); }
 .debug-clock legend { padding: 0 var(--ds-space-1); font-weight: var(--ds-weight-bold); }
@@ -84,17 +81,4 @@
 .debug-panel .debug-flag, .debug-flag { display: flex; align-items: flex-start; gap: var(--ds-space-2); min-height: var(--ds-press-small); padding: var(--ds-space-2) var(--ds-space-1); font-size: var(--ds-text-note); line-height: var(--ds-leading-body); cursor: pointer; }
 .debug-flag input[type="checkbox"] { flex: none; width: 22px; height: 22px; min-height: 0; margin: 0; padding: 0; }
 .debug-flag code { display: block; color: var(--debug-mode-debug-flag-ink); font-size: var(--ds-text-small); overflow-wrap: anywhere; }
-.debug-edit-dialog { --modal-pad-top: var(--ds-space-4); --modal-pad-inline: var(--ds-space-4); }
 .debug-edit-refusal { margin: var(--ds-space-2) 0 0; padding: var(--ds-space-2) var(--ds-space-3); border-radius: var(--ds-radius-control); background: var(--debug-mode-debug-panel-ground); font-size: var(--ds-text-note); line-height: var(--ds-leading-body); }
-.debug-edit-error { margin: var(--ds-space-2) 0 0; padding: var(--ds-space-2) var(--ds-space-3); border-radius: var(--ds-radius-control); background: var(--debug-mode-debug-edit-error-ground); color: var(--debug-mode-debug-edit-error-ink); font-size: var(--ds-text-note); line-height: var(--ds-leading-body); overflow-wrap: anywhere; }
-.debug-edit-error:empty { margin: 0; padding: 0; }
-.debug-edit-section { display: grid; gap: var(--ds-space-2); margin: var(--ds-space-4) 0 0; }
-.debug-edit-section h3 { margin: 0; font-size: var(--ds-text-large); }
-.debug-edit-section > p { margin: 0; font-size: var(--ds-text-body); }
-.debug-clock-exact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--ds-space-2); align-items: end; }
-.debug-clock-exact label { display: grid; gap: var(--ds-space-1); font-size: var(--ds-text-note); }
-.debug-clock-exact input { width: 100%; min-width: 0; min-height: var(--ds-press-small); padding: var(--ds-space-2); font-size: var(--ds-text-body); }
-.debug-clock-exact button { grid-column: 1 / -1; min-height: var(--ds-press-small); margin-top: 0; }
-/* 旅行予算 (2026-12-01): one field, so the field takes the row. */
-.debug-budget-exact { grid-template-columns: minmax(0, 1fr); }
-.debug-budget-add { min-height: var(--ds-press-small); margin-top: 0; }
