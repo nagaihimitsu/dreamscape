@@ -3,27 +3,6 @@
   "checkedAt": "2026-11-29",
   "photos": [
     {
-      "name": "iss_nile_night",
-      "useJa": "写真：宇宙から見た夜のナイル",
-      "titleJa": "ISS025-E-9858 (Nile River Valley and Delta at night)",
-      "author": "NASA（国際宇宙ステーション第25次長期滞在の乗組員）",
-      "license": "パブリックドメイン",
-      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-NASA",
-      "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=ISS025&roll=E&frame=9858",
-      "downloadUrl": "https://eol.jsc.nasa.gov/DatabaseImages/ESC/large/ISS025/ISS025-E-9858.JPG",
-      "creditJa": "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center (ISS025-E-9858)",
-      "basisJa": "2026-11-29 に NASA ジョンソン宇宙センターの写真のページ（撮影 2010-10-28 23:38:48 GMT、焦点距離 16mm、4256×2913px）と、同じサイトの FAQ「Conditions of use of astronaut photographs」を開いた。FAQ は使うときに上の creditJa の文を書くよう求めている。NASA の職員が職務で撮った写真は米国の著作権の対象外（PD-USGov-NASA）。ページには別の権利の注記はなかった。",
-      "changesJa": "4256×2913px の元の写真を切り抜き（横1362〜2547px・縦681〜2788px。宇宙ステーションの窓の枠と、下の写真番号の帯を外した縦長の範囲）。縮小・色の調整はしていない（色の形式は元から sRGB）。動画では、カイロの光へゆっくり寄り、地図のカイロの印へ溶けて替わる。",
-      "crop": [
-        1362,
-        681,
-        2547,
-        2788
-      ],
-      "sha256Original": "c7523ab8eef0f8f93d8e28fe47dd286b2e9fac3df6c1776a0f3ec41d3a62b6c8",
-      "sha256": "5a93c6c21b79f23b06c3bd8842d98c0ae414177e240d8fdbbde704d59cc9f78a"
-    },
-    {
       "name": "giza_pyramids",
       "useJa": "写真：ギザの三大ピラミッド",
       "titleJa": "Giza pyramids, Egypt (2744339260).jpg",
@@ -186,8 +165,8 @@
   ],
   "movieFile": {
     "path": "content/journeys/egypt/public/assets/movies/eg_opening.mp4",
-    "sha256": "8ac24710341fe2967adff14b3c063257d627c89821eaf745c635fcdccd1dfb32",
-    "bytes": 2890035,
-    "crf": 21
+    "sha256": "02da5808a09196051c6779628e8ec217cfb0ad8ed64860a97fcf85c0bb58f284",
+    "bytes": 2891334,
+    "crf": 24
   }
 }

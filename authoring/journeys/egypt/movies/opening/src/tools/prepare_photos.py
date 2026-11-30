@@ -20,8 +20,6 @@ OUT = ROOT / "src" / "photos"
 
 # name in the movie: (original file in photos/, crop box as shares of the original (left, top, right, bottom), width)
 PHOTOS = {
-    # NASA ISS025-E-9858 (4256x2913): the Nile at night; a 9:16 cut of the valley and the delta, the frame of the window left out
-    "iss_nile_night":         ("ISS025-E-9858.JPG", (1362 / 4256, 681 / 2913, 2547 / 4256, 2788 / 2913), 1185),
     # the game's photos (content/journeys/egypt/public/assets/tourism/egypt/), CC BY
     "cairo_nile":             ("cairo_tower.webp", (0.0, 0.0, 1.0, 1.0), 1000),
     "cairo_ibn_tulun":        ("cairo_ibn_tulun.webp", (0.0, 0.0, 1.0, 1.0), 1000),

@@ -122,7 +122,8 @@ function serve() {
 async function captureFrames() {
   const { chromium } = require("playwright");
   const server = await serve();
-  const browser = await chromium.launch({ args: ["--font-render-hinting=none", "--enable-font-subpixel-positioning", "--disable-lcd-text", "--force-color-profile=srgb"] });
+  // CHROMIUM_PATH: a Chromium to use when the one this Playwright version asks for is not installed
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ["--font-render-hinting=none", "--enable-font-subpixel-positioning", "--disable-lcd-text", "--force-color-profile=srgb"] });
   try {
     const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
     const problems = [];

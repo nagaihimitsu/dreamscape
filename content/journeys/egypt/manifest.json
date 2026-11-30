@@ -81,17 +81,6 @@
     "videoPath": "assets/movies/eg_opening.mp4",
     "credits": [
       {
-        "useJa": "写真：宇宙から見た夜のナイル",
-        "titleJa": "ISS025-E-9858",
-        "author": "NASA（国際宇宙ステーション第25次長期滞在の乗組員）",
-        "license": "パブリックドメイン",
-        "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-NASA",
-        "checkedAt": "2026-11-29",
-        "url": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=ISS025&roll=E&frame=9858",
-        "creditJa": "Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
-        "changesJa": "4256×2913px の写真から縦長の範囲を切り抜き（横1362〜2547px・縦681〜2788px。宇宙ステーションの窓の枠と写真番号の帯を外した）。動画では、カイロの光へゆっくり寄り、地図のカイロの印へ溶けて替わる。"
-      },
-      {
         "useJa": "写真：ギザの三大ピラミッド",
         "titleJa": "Giza pyramids, Egypt (2744339260).jpg",
         "author": "V Manninen",
