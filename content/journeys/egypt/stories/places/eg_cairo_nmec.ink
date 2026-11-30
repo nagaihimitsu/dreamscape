@@ -15,7 +15,7 @@ INCLUDE modules.ink
 // 敬意の一行（「ちゃんと見て、ちゃんと帰る」）を部屋の入口に置き、後の「笑うところじゃなかったかな」がそれを破った揺れになるようにした（2026-11-30 の2回目）。
 // 噛み合いの選択は2回：
 //   1回目：よく聞かれる質問だと分かって、彼女が小さくなる：〈ぼくも聞きたかった〉〈代わりにラアファトに頭を下げる〉〈黙って隣でガラスの箱を見る〉
-//   2回目：外のベンチで「笑うところじゃなかったかな」：〈いちばん笑ってたのはラアファトさん〉〈王さまは怒ってないと思う〉〈謝りに戻ろうか〉
+//   2回目：外のベンチで「笑うところじゃなかったかな」：〈書類のことなら笑っていい〉〈王さまは怒ってないと思う〉〈もう一回見に戻ろうか〉
 // 段階で変わる所：入口の一言（段階3以上は「袖をつかむかも」）、最後の一言。
 // 人前の触れ合いは控えめ（物語の設計 0章の5）。ミイラを笑いや小道具にしない（笑うのは書類のことで、王のことではない）。
 // 部屋の作り（暗さ・階段など）は確かめていないので書かない。
@@ -112,6 +112,7 @@ INCLUDE modules.ink
         # speaker: eg_raafat
         ……少しは、ましです
     }
+    -> joke_child
 * [代わりに、ラアファトさんに頭を下げる # option: first_bow]
     # profile: bold
     # memory: eg_cairo_date_nmec_memory
@@ -127,6 +128,7 @@ INCLUDE modules.ink
         # speaker: eg_raafat
         日本の挨拶が、二つ。……今日は、多い日だ
     }
+    -> joke_flat
 * [黙って、彼女の隣でガラスの箱を見る # option: first_quiet]
     # profile: attentive
     # memory: eg_cairo_date_nmec_memory
@@ -141,7 +143,11 @@ INCLUDE modules.ink
         # emotion: smile
         ラアファトも、もう何も言わなかった。部屋の静けさが、少しも気まずくなかった。
     }
--
+    -> joke_laugh
+
+// 1回目の選択で、王の部屋での冗談の受け方が変わる（me_too → 子どもが笑う／bow → 番の人が真顔で返す／quiet → 番の人が吹き出す）。
+// 2回目の選択で、終わり方が変わる（もう一度言ってと頼まれる／外から一礼する／部屋へ戻って、今度は黙って見る）。
+= parade
 # speaker: eg_raafat
 2021年に、王たちはここへ引っ越してきました。夜の大通りを、金色の車で。治めた順に並んで
 # speaker: eg_raafat
@@ -153,6 +159,10 @@ INCLUDE modules.ink
 # speaker: heroine
 # emotion: teasing
 三千年たっても、引っ越しは書類なんだね
+->->
+
+= joke_laugh
+-> parade ->
 # speaker: narrator
 # pause: 600
 部屋の隅で、ぶふっ、と音がした。
@@ -160,6 +170,36 @@ INCLUDE modules.ink
 ラアファトだった。口を押さえて、体を二つに折っている。部屋じゅうの人が、いっせいに番の人を見た。
 # speaker: eg_raafat
 ……っ、失礼。……お二人、外へ。笑わせる人は、外へ
+-> bench
+
+= joke_flat
+-> parade ->
+# speaker: narrator
+# pause: 600
+部屋の隅から、低い声が返ってきた。
+# speaker: eg_raafat
+書類は、今も増えています。毎年
+# speaker: narrator
+ラアファトの顔は、少しも笑っていなかった。彼女の冗談は、静かな部屋の床に、そのまま落ちた。
+# speaker: heroine
+# reaction: heroine,shy,sweat
+……出よっか
+-> bench
+
+= joke_child
+-> parade ->
+# speaker: narrator
+# pause: 600
+ガラスの箱の向こうで、小さな男の子が、ぷっと吹き出した。聞こえていたらしい。
+# speaker: narrator
+男の子の母親が肩を抱き、ラアファトが、男の子と彼女を順ににらんだ。
+# speaker: eg_raafat
+……そこの、二人と一人。外へ
+# speaker: narrator
+男の子は母親に連れられて反対の出口へ、二人はもう一方の出口へ。すれ違いざま、男の子が小さく親指を立てた。
+-> bench
+
+= bench
 # speaker: narrator
 博物館の外に出ると、光がまぶしかった。並んで、ベンチに腰を下ろす。
 # speaker: narrator
@@ -167,20 +207,21 @@ INCLUDE modules.ink
 # speaker: heroine
 # emotion: worried
 ちゃんと見て、ちゃんと帰る、って言ったのに。……笑うところじゃなかったかな
-* [「いちばん笑ってたのは、ラアファトさんだよ」 # option: second_he_laughed]
+* [「書類のことなら、笑っていいと思う」 # option: second_he_laughed]
     # profile: playful
     { romance_result == "negative":
         # speaker: heroine
         # emotion: worried
-        それが困るの。あの人、静かにさせる係なのに。……わたしのせいで、みんなに見られてた
+        書類のこと、だったけど……王さまの前で言うことじゃなかったかも
     - else:
         # speaker: narrator
         # emotion: happy
         彼女は、こらえていた分を吐き出すように笑った。
         # speaker: heroine
         # emotion: happy
-        口、押さえてたよね。あんなに真面目な顔の人が
+        そうだよね。笑ったのは、書類の山。王さまじゃない
     }
+    -> end_repeat
 * [「王さまは、怒ってないと思う」 # option: second_king_fine]
     # profile: attentive
     { romance_result == "negative":
@@ -194,12 +235,14 @@ INCLUDE modules.ink
         # speaker: heroine
         それに、ちゃんとお辞儀はしたし
     }
-* [「謝りに、戻ろうか」 # option: second_go_back]
+    -> end_bow
+* [「もう一回、見に戻ろうか」 # option: second_go_back]
     # profile: honest
     { romance_result == "negative":
         # speaker: heroine
         # reaction: heroine,exasperated,sweat
-        戻ったら、また笑わせちゃうかもしれないよ。……あの人、たぶん、もう一回は耐えられない
+        戻ったら、また何か言っちゃいそう。……今日は、外からにしよう
+        -> end_bow
     - else:
         # speaker: heroine
         # emotion: serious
@@ -207,9 +250,11 @@ INCLUDE modules.ink
         # speaker: narrator
         彼女は両手で頬を軽く叩いた。真面目な顔は、三秒もたなかった。
     }
--
+    -> end_return
+
+= end_repeat
 # speaker: narrator
-入口のほうから、制服の男が歩いてきた。ラアファトだった。手に、紙の杯のお茶を持っている。
+入口のほうから、制服の男が歩いてきた。ラアファトだった。手に、鍵の束を下げている。
 # speaker: eg_raafat
 休憩です
 # speaker: narrator
@@ -227,7 +272,31 @@ INCLUDE modules.ink
 # speaker: eg_raafat
 ……三千年たっても。引っ越しは、書類。……ありがとう
 # speaker: narrator
-ラアファトは口の中で二回くり返すと、お茶を持ったまま、真面目な顔で建物へ戻っていった。入口の手前で、一度だけ、ぶふっと音がした。
+ラアファトは口の中で二回くり返すと、真面目な顔で建物へ戻っていった。入口の手前で、一度だけ、ぶふっと音がした。
+-> last
+
+= end_bow
+# speaker: narrator
+彼女は立ち上がって、博物館の建物のほうへ向き直った。それから、王の部屋のあるあたりに、小さくお辞儀をした。
+# speaker: heroine
+# emotion: smile
+笑っちゃって、お邪魔しました、の分。……これで、ちゃんと帰れる
+-> last
+
+= end_return
+# speaker: narrator
+二人で入口に戻ると、ラアファトが、腕を組んで立っていた。
+# speaker: eg_raafat
+笑わせる人は、入れません。……一分なら
+# speaker: narrator
+王の部屋は、さっきと同じ静けさだった。今度は二人とも、何も言わなかった。彼女はガラスの前で、最初と同じ小さなお辞儀をした。
+# speaker: narrator
+出口で、ラアファトが小声で言った。
+# speaker: eg_raafat
+さっきのは、もう同僚に言いました
+-> last
+
+= last
 # speaker: heroine
 # emotion: smile
 大砲で迎えられる引っ越し、いいな。わたしの引っ越しは、段ボールとガムテープだった

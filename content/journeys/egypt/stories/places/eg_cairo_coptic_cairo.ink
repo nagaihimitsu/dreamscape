@@ -369,49 +369,66 @@ INCLUDE modules.ink
 明日の朝、あの人、どのくらい早く来るんだろう
 -> END
 
-// ───── 会話（時点：地下鉄に初めて乗るとき。設計 6章の eg_cairo_trip_metro）。
-// どこから乗っても、カイロで初めて地下鉄に乗る前に一度だけ（行き先は言わない）。中ほどの2両が女性専用（交通 B1、Wikivoyage）。
-// 彼女が、女性専用の車両に乗るか、二人で一般の車両に乗るかを決める。「どっちでもいいよ」を選ぶと、彼女が自分の口ぐせに
-// 気づいて、自分で決める。効果はない。出典は scenes/catalog.json。
+// ───── 会話（時点：地下鉄に初めて乗るとき。設計 6章の eg_cairo_trip_metro。2026-11-30 に作り直した。W7 の持ち物）。
+// どこから乗っても、カイロで初めて地下鉄に乗る前に一度だけ（行き先・駅の名前は言わない）。効果はない。
+// 前の稿の「女性専用の車両」は、インド編のデリーのフィナーレ（女性車両）と重なるのでやめた。
+// 拍：切符の値段は、乗る駅の数で決まる（2026年3月からの運賃。出典は scenes/catalog.json）。彼女が壁の路線図を指でたどって、駅を数える。
+// 今いる駅を数に入れるかで、九と十の境目に立ってしまう（数え方の決まりは調べていないので、場面でも決めない。彼女の迷いのまま）。
+// 「呪いの猫」の地下鉄の回（eg_cairo_inserts_caper.ink、2回目から・ホーム）とは、時（初めて・改札の手前）と拍（数える）を分けた。
 === eg_cairo_trip_metro ===
 # scene: talk
-# title: 真ん中の車両
+# title: 九つ目の駅
 # at: trip metro
 # priority: -1
 # when: not rides metro >= 1
 # speaker: narrator
-改札を抜けてホームに出ると、少し鉄の匂いがした。
-# speaker: narrator
-並ぶ人の列が、ホームの真ん中あたりだけ、女の人ばかりになっている。
+改札の手前の壁に、路線図が貼ってあった。線の上に、駅の丸がずらりと並んでいる。
 # speaker: heroine
-あ、ガイドブックに書いてあった。真ん中の二両は、女性専用なんだって
+切符の値段、乗る駅の数で変わるんだって。九駅までなら、一人十ポンド。十六駅までなら、十二ポンド
+# speaker: heroine
+# emotion: serious
+……数えてみる
+# speaker: narrator
+{heroine_name}は人さし指を、今いる駅の丸に置いた。それから、一つずつ、行き先のほうへずらしていく。
+# speaker: heroine
+いち、に、さん、し……ご、ろく、なな、はち。……く
+# speaker: narrator
+指は、行き先の丸の上で止まった。彼女は首をかしげて、指を最初の丸に戻した。
 # speaker: heroine
 # emotion: worried
-……どうしよう。一緒の車両がいいかな。それとも
-# speaker: narrator
-言いかけて、{heroine_name}はこちらを見た。続きは言わずに、返事を待っている。
-* [「一緒の車両にしよう」 # option: together]
+待って。今いる駅は、数に入るのかな。入れたら、十。……十だと、十二ポンドの側だ
+# speaker: heroine
+# reaction: heroine,exasperated,sweat
+九と十の、ちょうど境目にいる……
+* [「今いる駅は、数えないんじゃないかな」]
     # speaker: heroine
-    # emotion: smile
-    うん。知らない駅で一人になるの、ちょっと心細かったし
-    # speaker: narrator
-    遠くで、電車の明かりが近づいてくる。二人は、端に近い扉の前に並んだ。
-* [「女性専用のほうが、楽かもしれないよ」 # option: suggest_women]
+    だよね。まだ乗ってないもん。じゃあ、九つ
     # speaker: heroine
-    楽、かあ。……うん、そうかも。一回、乗ってみる
+    # emotion: happy
+    ふふ。九で止まると、なんだか得した気分。……一駅ぶん、ぎりぎりで
+* [「窓口で、行き先を言えば分かるよ」]
     # speaker: heroine
-    降りたら、ホームの同じあたりで待ってるね
-    # speaker: narrator
-    {heroine_name}は小さく手を振って、真ん中の列の最後に並んだ。
-* [「どっちでもいいよ」 # option: either]
+    # reaction: heroine,surprised,sweat
+    あ。……そっか。それが、いちばん早いね
     # speaker: heroine
     # emotion: teasing
-    ふふ。それ、わたしがいつも言うやつ
+    でも、窓口に着く前に、自分の答えを出しておきたいの。答え合わせしたいから
     # speaker: narrator
-    彼女は笑って、それから真ん中の列のほうを見た。
+    彼女は、もう一度、最初の丸から数え直した。今度は声を出さずに、唇だけ動かして。
+* [「もう一回、一緒に数えよう」]
+    # speaker: narrator
+    今度は二本の指で、両側から数えた。彼女は今いる駅から、こちらは行き先から。
+    # speaker: narrator
+    真ん中あたりの丸の上で、指先がぶつかった。
     # speaker: heroine
-    決めた。真ん中に乗ってみたい。中がどうなってるか、見てみたいの
-    # speaker: heroine
-    # emotion: smile
-    降りたら、何があったか話すね
-- -> END
+    # emotion: happy
+    ぶつかった。……ここで会うなら、どっちから数えても同じ数なんだね。たぶん
+-
+# speaker: narrator
+後ろで、小さな男の子が母親の手を引いて、路線図の前に割りこんできた。男の子は、{heroine_name}の指の先をじっと見て、自分も人さし指を丸に置いた。
+# speaker: narrator
+二本の指が、並んで、一つずつ丸をたどっていく。男の子のほうが、少し速い。
+# speaker: heroine
+# emotion: teasing
+……負けた。この子、もう行き先に着いてる
+-> END
