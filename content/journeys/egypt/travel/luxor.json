@@ -306,6 +306,74 @@
           "claimJa": "発着場は OpenStreetMap の「Balloons」の面（way 1239628816）をゲーム用の代表点にした（運営会社の資料では確かめていない）。料金は2人で EGP 3,000 の仮の値。夜明けの飛行は場面の中で描く。"
         }
       ]
+    },
+    {
+      "id": "luxor_deir_el_medina",
+      "cityId": "luxor",
+      "nameJa": "デイル・エル＝メディーナ",
+      "nameEn": "Deir el-Medina",
+      "descriptionJa": "西岸の小さな谷間に残る、王家の谷の墓を造った職人たちの村の跡。石の土台の上に、日干し煉瓦の家の壁が並ぶ。",
+      "heroineLinesJa": [
+        {
+          "textJa": "あの劇、校長先生に見せる日は、いつなんだろう",
+          "when": {
+            "battlePlayed": "eg_luxor_special_b_deir_el_medina"
+          }
+        },
+        {
+          "textJa": "ハサンさんが言ってた、お墓を掘った人たちの村。……すぐ近くなんだね",
+          "when": {
+            "episodeCompleted": "eg_luxor_main_valley_of_kings"
+          }
+        },
+        "丘のあいだの、小さな村の跡。家の壁だけが、きれいに並んでる"
+      ],
+      "latitude": 25.72838,
+      "longitude": 32.60104,
+      "backgroundId": "eg_bg_luxor_deir_el_medina",
+      "landmarkIds": [
+        "luxor_deir_el_medina"
+      ],
+      "openingWindows": [
+        {
+          "start": 360,
+          "end": 960
+        }
+      ],
+      "sources": [
+        {
+          "publisher": "OpenStreetMap contributors（Nominatim の検索）",
+          "title": "OpenStreetMap way 89828313",
+          "url": "https://www.openstreetmap.org/way/89828313",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "デイル・エル＝メディーナの座標は、OpenStreetMap の地物（way 89828313）の点をゲーム用の代表点にした（調査 ルクソールの地点の表）。入口・券売所の位置は確かめていない。"
+        },
+        {
+          "publisher": "Ministry of Tourism and Antiquities（mota.gov.eg）",
+          "title": "Ticket prices for visiting Archaeological sites and Museums（ticket-english-5-11-2024）",
+          "url": "https://www.mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "観光・考古省の入場料の表で、Deir al-Medina は外国人大人 EGP 220（学生 110）、開いているのは 6:00〜17:00。パシェドゥの墓は別の券（EGP 120）。同じ表のハトシェプスト女王葬祭殿 440・王家の谷 750 は、ゲームの値と合う。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Deir el-Medina",
+          "url": "https://en.wikipedia.org/wiki/Deir_el-Medina",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "王家の谷の墓を造った職人の村。ルクソールの対岸の西岸の、小さな自然の円形の谷間にあり、北の王家の谷へ歩いて行ける。いちばん多いときで家は68軒ほど、細い道が村を貫く。壁は石の土台の上の日干し煉瓦。昔の名は「Set maat」（真理の場所）で、職人は「真理の場所の召使い」と呼ばれた。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "デイル・エル＝メディーナの訪問枠と入場料（ゲーム用）",
+          "url": "https://www.mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "訪問枠は 6:00〜16:00（閉まる1時間前を最後の到着とした）、2人分の入場料は EGP 440 とした。パシェドゥの墓の別の券は含めない（ゲーム用）。"
+        }
+      ]
     }
   ],
   "routes": [
@@ -2638,6 +2706,800 @@
           "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
         }
       ]
+    },
+    {
+      "fromPlaceId": "luxor_deir_el_medina",
+      "toPlaceId": "luxor_deir_el_medina",
+      "mode": "walk",
+      "minutes": 0,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "同じ地点の移動",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "同じ地点の中の移動は0分・0円とするゲームの決まり。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_deir_el_medina",
+      "toPlaceId": "luxor_hotel",
+      "mode": "walk",
+      "minutes": 74,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールの東岸と西岸のあいだには国営の渡し船（外国人 LE20、2025年10月の時点）があり、満員になるか、もう1隻が着くと出る（要約で読んだ）。徒歩の経路の計算に、OpenStreetMap の渡しの区間（約470m）が入る。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_deir_el_medina",
+      "toPlaceId": "luxor_hotel",
+      "mode": "taxi",
+      "minutes": 40,
+      "cost": 190,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_hotel",
+      "toPlaceId": "luxor_deir_el_medina",
+      "mode": "walk",
+      "minutes": 74,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールの東岸と西岸のあいだには国営の渡し船（外国人 LE20、2025年10月の時点）があり、満員になるか、もう1隻が着くと出る（要約で読んだ）。徒歩の経路の計算に、OpenStreetMap の渡しの区間（約470m）が入る。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_hotel",
+      "toPlaceId": "luxor_deir_el_medina",
+      "mode": "taxi",
+      "minutes": 40,
+      "cost": 200,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_deir_el_medina",
+      "toPlaceId": "luxor_karnak",
+      "mode": "walk",
+      "minutes": 98,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールの東岸と西岸のあいだには国営の渡し船（外国人 LE20、2025年10月の時点）があり、満員になるか、もう1隻が着くと出る（要約で読んだ）。徒歩の経路の計算に、OpenStreetMap の渡しの区間（約470m）が入る。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_deir_el_medina",
+      "toPlaceId": "luxor_karnak",
+      "mode": "taxi",
+      "minutes": 35,
+      "cost": 170,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_karnak",
+      "toPlaceId": "luxor_deir_el_medina",
+      "mode": "walk",
+      "minutes": 98,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールの東岸と西岸のあいだには国営の渡し船（外国人 LE20、2025年10月の時点）があり、満員になるか、もう1隻が着くと出る（要約で読んだ）。徒歩の経路の計算に、OpenStreetMap の渡しの区間（約470m）が入る。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_karnak",
+      "toPlaceId": "luxor_deir_el_medina",
+      "mode": "taxi",
+      "minutes": 35,
+      "cost": 180,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_deir_el_medina",
+      "toPlaceId": "luxor_valley_of_kings",
+      "mode": "walk",
+      "minutes": 24,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_deir_el_medina",
+      "toPlaceId": "luxor_valley_of_kings",
+      "mode": "taxi",
+      "minutes": 25,
+      "cost": 110,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_valley_of_kings",
+      "toPlaceId": "luxor_deir_el_medina",
+      "mode": "walk",
+      "minutes": 24,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_valley_of_kings",
+      "toPlaceId": "luxor_deir_el_medina",
+      "mode": "taxi",
+      "minutes": 25,
+      "cost": 110,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_deir_el_medina",
+      "toPlaceId": "luxor_temple",
+      "mode": "walk",
+      "minutes": 75,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールの東岸と西岸のあいだには国営の渡し船（外国人 LE20、2025年10月の時点）があり、満員になるか、もう1隻が着くと出る（要約で読んだ）。徒歩の経路の計算に、OpenStreetMap の渡しの区間（約470m）が入る。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_deir_el_medina",
+      "toPlaceId": "luxor_temple",
+      "mode": "taxi",
+      "minutes": 40,
+      "cost": 190,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_temple",
+      "toPlaceId": "luxor_deir_el_medina",
+      "mode": "walk",
+      "minutes": 75,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        },
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールの東岸と西岸のあいだには国営の渡し船（外国人 LE20、2025年10月の時点）があり、満員になるか、もう1隻が着くと出る（要約で読んだ）。徒歩の経路の計算に、OpenStreetMap の渡しの区間（約470m）が入る。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_temple",
+      "toPlaceId": "luxor_deir_el_medina",
+      "mode": "taxi",
+      "minutes": 40,
+      "cost": 210,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_deir_el_medina",
+      "toPlaceId": "luxor_hatshepsut",
+      "mode": "walk",
+      "minutes": 33,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_deir_el_medina",
+      "toPlaceId": "luxor_hatshepsut",
+      "mode": "taxi",
+      "minutes": 15,
+      "cost": 80,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_hatshepsut",
+      "toPlaceId": "luxor_deir_el_medina",
+      "mode": "walk",
+      "minutes": 33,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_hatshepsut",
+      "toPlaceId": "luxor_deir_el_medina",
+      "mode": "taxi",
+      "minutes": 15,
+      "cost": 80,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_deir_el_medina",
+      "toPlaceId": "luxor_memnon",
+      "mode": "walk",
+      "minutes": 21,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_deir_el_medina",
+      "toPlaceId": "luxor_memnon",
+      "mode": "taxi",
+      "minutes": 10,
+      "cost": 50,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_memnon",
+      "toPlaceId": "luxor_deir_el_medina",
+      "mode": "walk",
+      "minutes": 21,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_memnon",
+      "toPlaceId": "luxor_deir_el_medina",
+      "mode": "taxi",
+      "minutes": 10,
+      "cost": 50,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_deir_el_medina",
+      "toPlaceId": "luxor_balloon",
+      "mode": "walk",
+      "minutes": 28,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_deir_el_medina",
+      "toPlaceId": "luxor_balloon",
+      "mode": "taxi",
+      "minutes": 15,
+      "cost": 60,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_balloon",
+      "toPlaceId": "luxor_deir_el_medina",
+      "mode": "walk",
+      "minutes": 28,
+      "cost": 0,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "徒歩の経路計算 routed-foot（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-foot/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの歩く道の距離を 2026-11-29 に計算し、分速75mで割って切り上げたゲーム用の時間。実際に歩いた時間ではなく、入口の位置・暑さ・坂は考えていない。"
+        }
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_balloon",
+      "toPlaceId": "luxor_deir_el_medina",
+      "mode": "taxi",
+      "minutes": 15,
+      "cost": 60,
+      "estimation": "game_model",
+      "sources": [
+        {
+          "publisher": "Wikivoyage",
+          "title": "Luxor",
+          "url": "https://en.wikivoyage.org/wiki/Luxor",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ルクソールのタクシーにメーターはなく、町の中の短い乗車は LE40〜60、西岸への往復はおよそ LE200。Uber は使えず、Careem と inDrive は使える。地下鉄の記載はない（要約で読んだ）。"
+        },
+        {
+          "publisher": "FOSSGIS / Project OSRM（地図 © OpenStreetMap contributors, ODbL）",
+          "title": "車の経路計算 routed-car（table/v1）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-30",
+          "claimType": "hypothesis",
+          "claimJa": "地点の代表点どうしの車の道路距離を 2026-11-29 に計算した値。門・駐車場の位置や通行の規制は考えていない。"
+        },
+        {
+          "publisher": "Dreamscape ゲーム編集",
+          "title": "タクシーの所要時間と料金の推定（ルクソール）",
+          "url": "https://routing.openstreetmap.de/routed-car/table/v1/driving/",
+          "checkedAt": "2026-11-29",
+          "claimType": "hypothesis",
+          "claimJa": "料金は EGP 30＋道路1kmあたり EGP 10 を EGP 10 単位で切り上げた1台（2人）分。時間は探して値段を決める5分＋時速30kmとして5分単位で切り上げ。東岸と西岸のあいだは南の橋を回る道の距離。実際の運賃・時間ではない。"
+        }
+      ]
     }
   ],
   "events": [
@@ -2693,6 +3555,15 @@
       "titleJa": "死者の岸の上の朝",
       "activityMinutes": 60,
       "admissionCost": 3000
+    },
+    {
+      "id": "eg_luxor_special_b_deir_el_medina",
+      "cityId": "luxor",
+      "placeId": "luxor_deir_el_medina",
+      "category": "main",
+      "titleJa": "私たちは飢えている",
+      "activityMinutes": 90,
+      "admissionCost": 440
     }
   ],
   "nightLinesJa": [

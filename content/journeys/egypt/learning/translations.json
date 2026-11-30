@@ -3588,6 +3588,240 @@
         "B": "これらのピラミッドを夢でちらりと見た、外国の君主。",
         "C": "王朝が絶えてずっと後の、働き手たち自身。"
       }
+    },
+    "eg_luxor_deir_el_medina_grain_pay": {
+      "source": {
+        "questionEn": "'In our story, the king's men bring the workers their wages,' Rasha tells the children. 'Who remembers what they got?' What were the royal tomb builders paid with?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Gold rings, handed out by the king himself."
+          },
+          {
+            "id": "B",
+            "textEn": "Rations of grain, given out by the officials."
+          },
+          {
+            "id": "C",
+            "textEn": "Fields by the Nile for their families to work."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「わたしたちのお話では、王さまの家来が、職人たちに賃金を届けます」とラシャは子どもたちに言います。「職人たちが何をもらったか、覚えている人は？」。王の墓を造った人たちは、何で給料を払われたでしょう？",
+      "optionsJa": {
+        "A": "金の指輪。王さま自らが手渡した。",
+        "B": "穀物の配給。役人が配った。",
+        "C": "ナイルのほとりの畑。家族が耕すためのもの。"
+      }
+    },
+    "eg_luxor_deir_el_medina_grain_pay@A2": {
+      "source": {
+        "questionEn": "'In our story, the king's men give the workers their wages,' Rasha says. 'What were they?' What did the tomb builders get for their work?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Gold rings from the king's own hands."
+          },
+          {
+            "id": "B",
+            "textEn": "Grain, given out by the king's officials."
+          },
+          {
+            "id": "C",
+            "textEn": "Fields near the Nile for their families."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「わたしたちのお話では、王さまの家来が、職人たちに賃金を渡します」とラシャは言います。「それは何だった？」。墓を造った人たちは、働いた分として何をもらったでしょう？",
+      "optionsJa": {
+        "A": "王さま自身の手からの、金の指輪。",
+        "B": "穀物。王さまの役人が配った。",
+        "C": "家族のための、ナイルの近くの畑。"
+      }
+    },
+    "eg_luxor_deir_el_medina_grain_pay@B2": {
+      "source": {
+        "questionEn": "'In our story, the king's men arrive with the workers' wages,' Rasha prompts the children. 'Who can tell me what those wages were?' How were the builders of the royal tombs paid?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "In gold rings, bestowed by the king in person."
+          },
+          {
+            "id": "B",
+            "textEn": "In grain rations, distributed by officials."
+          },
+          {
+            "id": "C",
+            "textEn": "In plots of land by the Nile for their families to cultivate."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「わたしたちのお話では、王さまの家来が、職人たちの賃金を持ってやって来ます」とラシャは子どもたちをうながします。「その賃金が何だったか、言える人は？」。王の墓を造った人たちは、どのように給料を払われたでしょう？",
+      "optionsJa": {
+        "A": "金の指輪で。王さまがじきじきに授けた。",
+        "B": "穀物の配給で。役人が配った。",
+        "C": "ナイルのほとりの区画の土地で。家族が耕すためのもの。"
+      }
+    },
+    "eg_luxor_deir_el_medina_we_are_hungry": {
+      "source": {
+        "questionEn": "Rasha reads the papyrus twice. 'So they stopped work,' she says quietly. 'But I am sure they did it politely.' As the workers went past the guard post, what did they shout?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "'Long live the king!' to show they were still loyal."
+          },
+          {
+            "id": "B",
+            "textEn": "'We are hungry!' because their grain had not come."
+          },
+          {
+            "id": "C",
+            "textEn": "'The tomb is finished!' so they could go home early."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "ラシャはパピルスを2回読みます。「じゃあ、仕事はやめたのね」と静かに言います。「でも、きっと礼儀正しくやったはず」。見張りの所を通るとき、職人たちは何と叫んだでしょう？",
+      "optionsJa": {
+        "A": "「王さま万歳！」。まだ忠実だと示すため。",
+        "B": "「私たちは飢えている！」。穀物が届いていなかったから。",
+        "C": "「墓ができた！」。早く家に帰れるように。"
+      }
+    },
+    "eg_luxor_deir_el_medina_we_are_hungry@A2": {
+      "source": {
+        "questionEn": "Rasha reads the paper again. 'OK, they stopped work,' she says. 'But they were polite, I'm sure.' What did the workers shout at the guard post?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "'Long live the king!' They still loved him."
+          },
+          {
+            "id": "B",
+            "textEn": "'We are hungry!' Their grain did not come."
+          },
+          {
+            "id": "C",
+            "textEn": "'The tomb is finished!' They wanted to go home."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "ラシャはもう一度紙を読みます。「わかった、仕事はやめた」と言います。「でも、きっと礼儀正しかった」。職人たちは、見張りの所で何と叫んだでしょう？",
+      "optionsJa": {
+        "A": "「王さま万歳！」。まだ王さまが好きだった。",
+        "B": "「私たちは飢えている！」。穀物が来なかった。",
+        "C": "「墓ができた！」。家に帰りたかった。"
+      }
+    },
+    "eg_luxor_deir_el_medina_we_are_hungry@B2": {
+      "source": {
+        "questionEn": "Rasha reads the papyrus a second time. 'Very well, they downed tools,' she concedes softly. 'But surely they did so respectfully.' What did the workers cry out as they filed past the guard post?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "'Long live the king!', to prove their loyalty was unshaken."
+          },
+          {
+            "id": "B",
+            "textEn": "'We are hungry!', since their grain had failed to arrive."
+          },
+          {
+            "id": "C",
+            "textEn": "'The tomb is complete!', so that they might go home early."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "ラシャはパピルスをもう一度読みます。「いいでしょう、仕事は放り出した」と小さな声でしぶしぶ認めます。「でも、きっとうやうやしくやったはずです」。見張りの所を列になって通るとき、職人たちは何と叫んだでしょう？",
+      "optionsJa": {
+        "A": "「王さま万歳！」。忠誠が揺るがないと示すため。",
+        "B": "「私たちは飢えている！」。穀物が届かなかったから。",
+        "C": "「墓が完成した！」。早く家に帰れるように。"
+      }
+    },
+    "eg_luxor_deir_el_medina_to_pharaoh": {
+      "source": {
+        "questionEn": "'Then the officials paid the grain, and everyone went back to work,' Rasha says. 'That is where our story ends.' What really happened after the grain was paid?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The workers went back to the tombs and never stopped work again."
+          },
+          {
+            "id": "B",
+            "textEn": "Days later they sat down again, refused to go home, and wanted to complain to the pharaoh himself."
+          },
+          {
+            "id": "C",
+            "textEn": "The king sent soldiers, and new workers were brought from the north."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「それから役人が穀物を払って、みんな仕事に戻りました」とラシャは言います。「わたしたちのお話は、そこで終わります」。穀物が払われた後、本当は何が起きたでしょう？",
+      "optionsJa": {
+        "A": "職人たちは墓に戻り、二度と仕事をやめなかった。",
+        "B": "数日後にまた座り込み、家に帰るのを拒み、ファラオ本人に訴えたいと言った。",
+        "C": "王が兵士を送り、北から新しい職人が連れてこられた。"
+      }
+    },
+    "eg_luxor_deir_el_medina_to_pharaoh@A2": {
+      "source": {
+        "questionEn": "'Then the grain came, and they all went back to work,' Rasha says. 'Our story ends there.' What really happened after the grain was paid?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "They went back to the tombs and never stopped work again."
+          },
+          {
+            "id": "B",
+            "textEn": "Days later they stopped again, did not go home, and wanted to tell the pharaoh."
+          },
+          {
+            "id": "C",
+            "textEn": "The king sent soldiers and brought new workers from the north."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「それから穀物が来て、みんな仕事に戻りました」とラシャは言います。「お話はそこで終わり」。穀物が払われた後、本当は何が起きたでしょう？",
+      "optionsJa": {
+        "A": "墓に戻り、二度と仕事をやめなかった。",
+        "B": "数日後にまた仕事をやめ、家に帰らず、ファラオに伝えたいと言った。",
+        "C": "王が兵士を送り、北から新しい職人を連れてきた。"
+      }
+    },
+    "eg_luxor_deir_el_medina_to_pharaoh@B2": {
+      "source": {
+        "questionEn": "'Whereupon the officials paid the grain and everyone returned to work,' Rasha says. 'And there our story concludes.' What actually happened once the grain had been paid?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "The workers returned to the tombs and never again laid down their tools."
+          },
+          {
+            "id": "B",
+            "textEn": "Within days they staged another sit-in, refused to return to the village, and demanded to take their case directly to the pharaoh."
+          },
+          {
+            "id": "C",
+            "textEn": "The king deployed soldiers, and replacement workers were brought in from the north."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「そこで役人が穀物を払い、みんな仕事に戻りました」とラシャは言います。「そして、わたしたちのお話は幕を閉じます」。穀物が払われた後、実際には何が起きたでしょう？",
+      "optionsJa": {
+        "A": "職人たちは墓に戻り、二度と道具を置かなかった。",
+        "B": "数日のうちにまた座り込みを行い、村へ戻るのを拒み、ファラオに直に訴え出ることを強く求めた。",
+        "C": "王が兵士を配備し、代わりの職人が北から連れてこられた。"
+      }
     }
   }
 }

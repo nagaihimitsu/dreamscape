@@ -228,6 +228,17 @@ INCLUDE modules.ink
     # speaker: enemy
     扉の段だけは、消す。最後の章は……墓を掘った人の話で、いってみるか。題は、そのままだ
 }
+{ cond("battle eg_luxor_special_b_deir_el_medina"):
+    # speaker: heroine
+    # emotion: smile
+    職人さんの話なら、もう一つあります。西岸の村の跡で、小学校の先生が、子どもたちと劇の稽古をしてて
+    # speaker: heroine
+    穀物が届かなくて、職人さんたちが「私たちは飢えている」って叫んだ記録。子どもたち、声をそろえて言ってました
+    # speaker: enemy
+    ……書記が残した、あの座り込みか。名前だけは、知っていたが
+    # speaker: narrator
+    エドマンドは手帳を開いた。今度は、ボールペンを下ろさずに書いた。
+}
 # speaker: heroine
 # emotion: serious
 エドマンドさん。一つ、お願いしてもいいですか

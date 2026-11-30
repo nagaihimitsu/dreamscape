@@ -221,6 +221,34 @@
           "eg_clue_cairo_museum_no_curse_text"
         ]
       }
+    },
+    {
+      "id": "eg_luxor_special_b_deir_el_medina",
+      "titleJa": "私たちは飢えている",
+      "descriptionJa": "王の墓を造った職人の村の跡で、小学校の先生が子どもたちに劇の稽古をつけている。最後は、みんなで王に頭を下げる場面だ。",
+      "landmarkId": "luxor_deir_el_medina",
+      "enemyNameJa": "ラシャ",
+      "enemyTitleJa": "劇の稽古をつける先生",
+      "enemyDescriptionJa": "西岸の村の小学校の先生。子どもには明るい声で、大人には疲れた声で話す。劇の台本は、波風の立たない話しか書かない。",
+      "enemyQuoteJa": "「はい、そこで一礼！」",
+      "storyId": "places/eg_luxor_deir_el_medina.eg_luxor_special_b_deir_el_medina",
+      "quizId": "eg_luxor_special_b_deir_el_medina_quiz",
+      "format": "B",
+      "backgroundId": "eg_bg_luxor_deir_el_medina",
+      "portrait": "abstract",
+      "reasoning": {
+        "kind": "contradiction",
+        "roundIndex": 1,
+        "caseClueIds": [
+          "eg_clue_luxor_deir_strike_papyrus",
+          "eg_clue_luxor_deir_absence_list",
+          "eg_clue_luxor_deir_village",
+          "eg_clue_luxor_deir_scribe"
+        ],
+        "correctClueIds": [
+          "eg_clue_luxor_deir_strike_papyrus"
+        ]
+      }
     }
   ]
 }

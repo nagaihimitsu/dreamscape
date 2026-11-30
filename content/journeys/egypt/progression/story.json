@@ -305,6 +305,28 @@
       "callJa": "船頭",
       "titleJa": "ファルーカの船頭",
       "descriptionJa": "父の代からのファルーカを操る、ナイルの船頭。陸では口数が少なく、川の上でだけよく話す。"
+    },
+    {
+      "id": "eg_rasha",
+      "cityId": "luxor",
+      "nameJa": "ラシャ",
+      "titleJa": "西岸の村の小学校の先生",
+      "descriptionJa": "職人の村の跡で、子どもたちに劇の稽古をつけていた先生。子どもに向ける声と、大人に向ける声が違う。",
+      "callJa": "先生らしい女の人"
+    },
+    {
+      "id": "eg_khaled",
+      "cityId": "luxor",
+      "nameJa": "ハーリド",
+      "titleJa": "劇の稽古をしていた男の子",
+      "descriptionJa": "ラシャ先生の学校の男の子。十歳。図書室の本を、先生より先に読んでしまう。",
+      "callJa": "男の子"
+    },
+    {
+      "id": "eg_deir_children",
+      "cityId": "luxor",
+      "nameJa": "子どもたち",
+      "titleJa": "ラシャ先生の学校の子どもたち"
     }
   ],
   "conditions": {

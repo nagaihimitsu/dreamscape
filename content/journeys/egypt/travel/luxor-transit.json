@@ -1031,6 +1031,342 @@
       "sourceRefs": [
         "eg_luxor_fact"
       ]
+    },
+    {
+      "fromPlaceId": "luxor_deir_el_medina",
+      "toPlaceId": "luxor_hotel",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-30",
+      "reasonJa": "車の道で約15.3km。徒歩は74分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_luxor_fact",
+        "eg_luxor_car",
+        "eg_luxor_model"
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_deir_el_medina",
+      "toPlaceId": "luxor_hotel",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-30",
+      "reasonJa": "ルクソールには地下鉄がない。町の中の乗り物はタクシー・配車アプリ・馬車・渡し船など。",
+      "sourceRefs": [
+        "eg_luxor_fact"
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_hotel",
+      "toPlaceId": "luxor_deir_el_medina",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-30",
+      "reasonJa": "車の道で約16.5km。徒歩は74分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_luxor_fact",
+        "eg_luxor_car",
+        "eg_luxor_model"
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_hotel",
+      "toPlaceId": "luxor_deir_el_medina",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-30",
+      "reasonJa": "ルクソールには地下鉄がない。町の中の乗り物はタクシー・配車アプリ・馬車・渡し船など。",
+      "sourceRefs": [
+        "eg_luxor_fact"
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_deir_el_medina",
+      "toPlaceId": "luxor_karnak",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-30",
+      "reasonJa": "車の道で約13.2km。徒歩は98分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_luxor_fact",
+        "eg_luxor_car",
+        "eg_luxor_model"
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_deir_el_medina",
+      "toPlaceId": "luxor_karnak",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-30",
+      "reasonJa": "ルクソールには地下鉄がない。町の中の乗り物はタクシー・配車アプリ・馬車・渡し船など。",
+      "sourceRefs": [
+        "eg_luxor_fact"
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_karnak",
+      "toPlaceId": "luxor_deir_el_medina",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-30",
+      "reasonJa": "車の道で約14.2km。徒歩は98分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_luxor_fact",
+        "eg_luxor_car",
+        "eg_luxor_model"
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_karnak",
+      "toPlaceId": "luxor_deir_el_medina",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-30",
+      "reasonJa": "ルクソールには地下鉄がない。町の中の乗り物はタクシー・配車アプリ・馬車・渡し船など。",
+      "sourceRefs": [
+        "eg_luxor_fact"
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_deir_el_medina",
+      "toPlaceId": "luxor_valley_of_kings",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-30",
+      "reasonJa": "車の道で約7.8km。徒歩は24分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_luxor_fact",
+        "eg_luxor_car",
+        "eg_luxor_model"
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_deir_el_medina",
+      "toPlaceId": "luxor_valley_of_kings",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-30",
+      "reasonJa": "ルクソールには地下鉄がない。町の中の乗り物はタクシー・配車アプリ・馬車・渡し船など。",
+      "sourceRefs": [
+        "eg_luxor_fact"
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_valley_of_kings",
+      "toPlaceId": "luxor_deir_el_medina",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-30",
+      "reasonJa": "車の道で約7.9km。徒歩は24分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_luxor_fact",
+        "eg_luxor_car",
+        "eg_luxor_model"
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_valley_of_kings",
+      "toPlaceId": "luxor_deir_el_medina",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-30",
+      "reasonJa": "ルクソールには地下鉄がない。町の中の乗り物はタクシー・配車アプリ・馬車・渡し船など。",
+      "sourceRefs": [
+        "eg_luxor_fact"
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_deir_el_medina",
+      "toPlaceId": "luxor_temple",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-30",
+      "reasonJa": "車の道で約15.6km。徒歩は75分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_luxor_fact",
+        "eg_luxor_car",
+        "eg_luxor_model"
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_deir_el_medina",
+      "toPlaceId": "luxor_temple",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-30",
+      "reasonJa": "ルクソールには地下鉄がない。町の中の乗り物はタクシー・配車アプリ・馬車・渡し船など。",
+      "sourceRefs": [
+        "eg_luxor_fact"
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_temple",
+      "toPlaceId": "luxor_deir_el_medina",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-30",
+      "reasonJa": "車の道で約17.4km。徒歩は75分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_luxor_fact",
+        "eg_luxor_car",
+        "eg_luxor_model"
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_temple",
+      "toPlaceId": "luxor_deir_el_medina",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-30",
+      "reasonJa": "ルクソールには地下鉄がない。町の中の乗り物はタクシー・配車アプリ・馬車・渡し船など。",
+      "sourceRefs": [
+        "eg_luxor_fact"
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_deir_el_medina",
+      "toPlaceId": "luxor_hatshepsut",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-30",
+      "reasonJa": "車の道で約4.3km。徒歩は33分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_luxor_fact",
+        "eg_luxor_car",
+        "eg_luxor_model"
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_deir_el_medina",
+      "toPlaceId": "luxor_hatshepsut",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-30",
+      "reasonJa": "ルクソールには地下鉄がない。町の中の乗り物はタクシー・配車アプリ・馬車・渡し船など。",
+      "sourceRefs": [
+        "eg_luxor_fact"
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_hatshepsut",
+      "toPlaceId": "luxor_deir_el_medina",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-30",
+      "reasonJa": "車の道で約4.4km。徒歩は33分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_luxor_fact",
+        "eg_luxor_car",
+        "eg_luxor_model"
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_hatshepsut",
+      "toPlaceId": "luxor_deir_el_medina",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-30",
+      "reasonJa": "ルクソールには地下鉄がない。町の中の乗り物はタクシー・配車アプリ・馬車・渡し船など。",
+      "sourceRefs": [
+        "eg_luxor_fact"
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_deir_el_medina",
+      "toPlaceId": "luxor_memnon",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-30",
+      "reasonJa": "車の道で約1.4km。徒歩は21分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_luxor_fact",
+        "eg_luxor_car",
+        "eg_luxor_model"
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_deir_el_medina",
+      "toPlaceId": "luxor_memnon",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-30",
+      "reasonJa": "ルクソールには地下鉄がない。町の中の乗り物はタクシー・配車アプリ・馬車・渡し船など。",
+      "sourceRefs": [
+        "eg_luxor_fact"
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_memnon",
+      "toPlaceId": "luxor_deir_el_medina",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-30",
+      "reasonJa": "車の道で約1.4km。徒歩は21分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_luxor_fact",
+        "eg_luxor_car",
+        "eg_luxor_model"
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_memnon",
+      "toPlaceId": "luxor_deir_el_medina",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-30",
+      "reasonJa": "ルクソールには地下鉄がない。町の中の乗り物はタクシー・配車アプリ・馬車・渡し船など。",
+      "sourceRefs": [
+        "eg_luxor_fact"
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_deir_el_medina",
+      "toPlaceId": "luxor_balloon",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-30",
+      "reasonJa": "車の道で約2.5km。徒歩は28分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_luxor_fact",
+        "eg_luxor_car",
+        "eg_luxor_model"
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_deir_el_medina",
+      "toPlaceId": "luxor_balloon",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-30",
+      "reasonJa": "ルクソールには地下鉄がない。町の中の乗り物はタクシー・配車アプリ・馬車・渡し船など。",
+      "sourceRefs": [
+        "eg_luxor_fact"
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_balloon",
+      "toPlaceId": "luxor_deir_el_medina",
+      "mode": "taxi",
+      "status": "available",
+      "checkedAt": "2026-11-30",
+      "reasonJa": "車の道で約2.7km。徒歩は28分なので、タクシーを使える（ゲーム用の推定）。",
+      "sourceRefs": [
+        "eg_luxor_fact",
+        "eg_luxor_car",
+        "eg_luxor_model"
+      ]
+    },
+    {
+      "fromPlaceId": "luxor_balloon",
+      "toPlaceId": "luxor_deir_el_medina",
+      "mode": "metro",
+      "status": "not_applicable",
+      "checkedAt": "2026-11-30",
+      "reasonJa": "ルクソールには地下鉄がない。町の中の乗り物はタクシー・配車アプリ・馬車・渡し船など。",
+      "sourceRefs": [
+        "eg_luxor_fact"
+      ]
     }
   ]
 }
