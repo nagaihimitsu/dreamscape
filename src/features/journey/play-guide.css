@@ -27,6 +27,11 @@
   animation: ds-fade-in var(--motion-fast) var(--ease-out);
 }
 .play-guide:focus { outline: none; }
+/* The words over what the page rings when there is more room there (a talk's window and a quiz lie low). */
+.play-guide[data-place="top"] {
+  justify-content: flex-start;
+  padding-top: calc(var(--ds-space-4) + var(--ds-safe-top));
+}
 .play-guide-shade {
   position: absolute;
   inset: 0;
@@ -63,10 +68,17 @@
   82% { opacity: 1; transform: translate(0, var(--play-guide-flick)) scale(1); }
   92%, 100% { opacity: 0; transform: translate(0, var(--play-guide-flick)) scale(1); }
 }
+/* A tap: the disc comes down on the spot and lifts, again and again. */
+.play-guide-finger[data-motion="tap"] { animation: play-guide-tap var(--present-short) var(--ease-out) infinite; }
+@keyframes play-guide-tap {
+  0% { opacity: 0; transform: scale(1.4); }
+  20%, 45% { opacity: 1; transform: scale(1); }
+  70%, 100% { opacity: 0; transform: scale(1.4); }
+}
 .play-guide.is-reduced .play-guide-finger { animation: none; opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .play-guide { animation: none; }
-  .play-guide-finger { animation: none; opacity: 1; }
+  .play-guide .play-guide-finger { animation: none; opacity: 1; }
 }
 
 /* The page's words on the light glass, at the foot, as wide as a card at most. */
@@ -152,6 +164,8 @@
   font-weight: var(--ds-weight-bold);
   line-height: var(--ds-leading-tight);
 }
+/* The talk's three tools, one under another. */
+.play-guide-tools.is-row { grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-2); }
 /* The way on, its arrow alone, at the foot's right beside the page's count. */
 .play-guide-next { width: auto; min-width: var(--ds-size-5); min-height: var(--ds-press-small); padding: var(--ds-space-2) var(--ds-space-4); }
 .play-guide.is-reduced .play-guide-card { animation: none; }
