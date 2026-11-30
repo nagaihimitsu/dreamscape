@@ -132,7 +132,7 @@ INCLUDE modules.ink
 # person: milano_la_scala_candy_seller
 # background: milano_la_scala_date
 # speaker: narrator
-スカラ座の前の柵のそばで、年配の客が二人、喉飴の袋を挟んで言い合っている。
+スカラ座の前の柵のそばで、年配の客が二人、喉飴をなめながら、袋を挟んで言い合っている。
 # speaker: milano_la_scala_regular_man
 うちの祖父さんは桟敷を持ってた。だから俺は、この劇場の半分は身内みたいなもんだ
 # speaker: milano_la_scala_regular_woman
