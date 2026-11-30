@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "who": "narrator",
+      "ja": "サン・マウリツィオ教会の内部は壁で二つに分かれている。",
+      "en": "Inside San Maurizio church, a wall divides the space in two."
+    },
+    {
+      "who": "narrator",
+      "ja": "かつて一般の人と、修道院の内側で暮らす女性たちが、それぞれの側でミサにあずかった。",
+      "en": "Long ago, ordinary people and the women who lived inside the convent each heard Mass on their own side."
+    },
+    {
+      "who": "heroine",
+      "ja": "修道女たちがいた向こう側にも壁画が残ってるんだって。どんな色に見えていたんだろう",
+      "en": "They say there are wall paintings on the other side too, where the nuns were. I wonder what colors they saw."
+    },
+    {
+      "who": "heroine",
+      "ja": "別々に絵を見て、一色だけ覚えて、ここで会いませんか",
+      "en": "Shall we look at the paintings separately, remember just one color, and meet here?"
+    },
+    {
+      "who": "heroine",
+      "ja": "わたし、好きな人と同じものを見るのがデートだと思ってたから、逆をしてみたい",
+      "en": "I always thought a date meant looking at the same things with someone you like. So I want to try the opposite."
+    },
+    {
+      "who": "player",
+      "ja": "待ち合わせに遅れたら？",
+      "en": "What if I'm late to meet you?"
+    },
+    {
+      "who": "heroine",
+      "ja": "わたしのほうが遅いと思います。いまから謝っておきます",
+      "en": "I think I'll be the late one. I'm saying sorry now."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は仕切りのそばに戻る場所を指で示した。",
+      "en": "She pointed to a spot by the dividing wall, where you'd meet again."
+    },
+    {
+      "who": "narrator",
+      "ja": "先に去りかけて、彼女は一度だけ小さく手を振った。",
+      "en": "As she started to leave first, she gave one small wave."
+    },
+    {
+      "who": "choice",
+      "ja": "「時間は決めずに待つ」",
+      "en": "“I'll wait, with no set time.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "時間は少しだけ決めておこう。わたし、本気で見始めると長いよ",
+      "en": "Let's set a little time. When I really start looking, I take forever."
+    },
+    {
+      "who": "heroine",
+      "ja": "ありがとう。待たせないことより、ちゃんと見てくることをがんばる",
+      "en": "Thank you. I'll worry less about being quick, and more about really looking."
+    },
+    {
+      "who": "choice",
+      "ja": "「僕の色も当ててみて」",
+      "en": "“Try to guess my color too.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "先に当てようとすると、あなたのことしか考えなくなるよ。絵も見たい",
+      "en": "If I try to guess first, I'll only think about you. I want to see the paintings too."
+    },
+    {
+      "who": "heroine",
+      "ja": "ふたつ覚えていい？　わたしの好きな色と、あなたが好きそうな色。あ、もう反則だ",
+      "en": "Can I remember two? The color I like, and the color you might like. Oh, that's already cheating."
+    },
+    {
+      "who": "choice",
+      "ja": "「会ったら先に声をかけて」",
+      "en": "“When we meet, you say hi first.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "先に見つけた方、がいいな。待つ役まで決めたくない",
+      "en": "I'd like it to be whoever finds the other first. I don't want to decide who waits."
+    },
+    {
+      "who": "heroine",
+      "ja": "うん。見つけたらすぐに言う。教会の中だから、ちっちゃい声でね",
+      "en": "Okay. I'll tell you as soon as I find you. We're in a church, so in a tiny voice."
+    },
+    {
+      "who": "narrator",
+      "ja": "二人は仕切りの壁の両側に分かれ、それぞれの壁画を見て回った。",
+      "en": "You two went to opposite sides of the dividing wall and looked around at the wall paintings."
+    },
+    {
+      "who": "narrator",
+      "ja": "待ち合わせの場所に戻ってきた彼女は「青」と言ってから、息を吸った。",
+      "en": "When she came back to the meeting spot, she said “Blue,” then took a breath."
+    },
+    {
+      "who": "heroine",
+      "ja": "帰る途中に別の青があって、最初の青がわからなくなった。でも、戻るとき、早く話したかったのは覚えてる",
+      "en": "On the way back I saw another blue, and I lost the first one. But I remember wanting to tell you, fast, as I came back."
+    },
+    {
+      "who": "choice",
+      "ja": "「じゃあ二色とも聞く」",
+      "en": "“Then tell me both colors.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "混ぜる前の色は戻せないな。今覚えてるほうだけでもいい？",
+      "en": "I can't unmix the colors. Is it okay if I just tell you the one I remember now?"
+    },
+    {
+      "who": "heroine",
+      "ja": "最初のはひんやり。次のは、日なたの水。青を二つ持ってきたってことだね",
+      "en": "The first was cool. The next was like water in the sun. So I brought back two blues."
+    },
+    {
+      "who": "choice",
+      "ja": "「僕は待ってる間の色にする」",
+      "en": "“My color is the color of waiting.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "それはずるい。あなたが絵を見て選んだのを聞きたかった",
+      "en": "That's not fair. I wanted to hear one you chose from the paintings."
+    },
+    {
+      "who": "heroine",
+      "ja": "それだと待たせたわたしの色じゃない。……何色？　やっぱり聞きたい",
+      "en": "Then isn't it the color of me making you wait? ...What color? I really want to know."
+    },
+    {
+      "who": "choice",
+      "ja": "「次は二人で同じ青を探そう」",
+      "en": "“Next time, let's find the same blue together.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "今日だけは違うまま帰ろうよ。わたしの青、もう少し貸さないでおく",
+      "en": "Just for today, let's go home with different ones. I'm not lending you my blue just yet."
+    },
+    {
+      "who": "heroine",
+      "ja": "うん。別々に見たから、一緒に見たい所ができた",
+      "en": "Yes. Because we looked separately, now there's a place I want to see together."
+    },
+    {
+      "who": "narrator",
+      "ja": "戻ってきた二人の足が、同じ床で向かい合わせに止まった。",
+      "en": "When you two came back, your feet stopped on the same floor, facing each other."
+    },
+    {
+      "who": "narrator",
+      "ja": "教会の外で、彼女はようやくいつもの声に戻った。",
+      "en": "Outside the church, her voice was finally back to normal."
+    },
+    {
+      "who": "heroine",
+      "ja": "待ち合わせ、もう一回やりたい",
+      "en": "I want to meet like that again."
+    },
+    {
+      "ja": "別々に見て、ここで会う",
+      "en": "Look Apart, Meet Here"
+    }
+  ]
+}
