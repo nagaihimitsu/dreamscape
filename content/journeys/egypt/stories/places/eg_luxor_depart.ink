@@ -89,14 +89,9 @@ INCLUDE modules.ink
 # se: whistle
 ホームの端で、制服の男が笛を短く吹いた。
 { cond("flag eg_cairo_train_class_seat"):
-    { cond("seen eg_luxor_train_don"):
-        # speaker: eg_samir
-        おや、行きの朝の。日の出を待った車両の。……乗務員のサミールです。帰りは、ドンのお出ましがないといいのですが
-    - else:
-        # speaker: eg_samir
-        # cutin: name
-        サミールです。寝台車の乗務員をしております。ノックは二回。三回のときは、急ぎの用です
-    }
+    # speaker: eg_samir
+    # cutin: name
+    サミールです。寝台車の乗務員をしております。ノックは二回。三回のときは、急ぎの用です
 - else:
     # speaker: eg_samir
     おや、行きの列車の。……乗務員のサミールです。帰りも、この列車に乗っております

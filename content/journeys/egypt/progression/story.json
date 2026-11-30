@@ -114,16 +114,40 @@
       "noteJa": "カイロタワーのデートの灯りの勝負で、三つとも主人公が先に見つけた（同じデートの中で、彼女の怒り方を変える）"
     },
     {
-      "id": "eg_caper_cat_in_bag",
-      "noteJa": "地下鉄のホームで、オットーに呪いの猫の包みを預けられた（呪いの猫の通し線。ハトシェプスト女王葬祭殿の寄り道と、カイロの宿のロビーの場面が読む）"
-    },
-    {
       "id": "eg_cairo_tower_sided_munir",
       "noteJa": "カイロタワーのデートで、主人公が「ムニールさんに、ごちそうになろう」と言った（同じデートの中で、勘定の後の一言を変える）"
     },
     {
       "id": "eg_cairo_tower_took_wallet",
       "noteJa": "カイロタワーのデートで、主人公が「ここは自分が払います」と財布を出した（同じデートの中で、勘定の後の一言を変える）"
+    },
+    {
+      "id": "eg_caper_covered_otto",
+      "noteJa": "心臓のスカラベの通し線で、オットーの行き先を、マーガレットかハリソンに言わなかった（ギザ・ルクソールの宿のテラスで立つ。カイロの宿のロビーが読む）"
+    },
+    {
+      "id": "eg_caper_took_fee",
+      "noteJa": "大エジプト博物館へのタクシーで、マーガレットの前金を受け取った（カイロの宿のロビーが読む）"
+    },
+    {
+      "id": "eg_caper_margaret_doubt",
+      "noteJa": "大エジプト博物館へのタクシーで、書類が嘘だったらとマーガレットに問うた（カイロの宿のロビーが読む）"
+    },
+    {
+      "id": "eg_caper_asked_otto",
+      "noteJa": "ルクソールの宿のテラスで、オットーに「運び屋のことも、この人に教えて」と頼んだ（カイロの宿のロビーで、オットーが写真の裏の追伸で答える）"
+    },
+    {
+      "id": "eg_caper_credited_harrison",
+      "noteJa": "カイロの宿のロビーで、警察に、ハリソンが測った穴のことを話した（同じ場面の後の一言が読む）"
+    },
+    {
+      "id": "eg_caper_credited_margaret",
+      "noteJa": "カイロの宿のロビーで、警察に、書類が嘘だとマーガレットの名前で話した（同じ場面の後の一言が読む）"
+    },
+    {
+      "id": "eg_caper_credited_otto",
+      "noteJa": "カイロの宿のロビーで、警察に、盗まれた物を返す人から来たと話し、オットーの名刺を渡した（同じ場面の後の一言が読む）"
     }
   ],
   "people": [
@@ -520,25 +544,25 @@
       "id": "eg_otto",
       "cityId": "cairo",
       "nameJa": "オットー",
-      "callJa": "カーディガンの老人",
-      "titleJa": "怪盗紳士を名乗る人",
-      "descriptionJa": "よその国の美術館の売店で、長いあいだ名品の写しを売っていた。「呪いの猫」を持ち去るたびに、ちょうどの代金と手書きのレシートを置いていく。書いてある字は、そのまま信じる。"
+      "callJa": "白いカーネーションの男",
+      "titleJa": "怪盗紳士",
+      "descriptionJa": "盗むのは、盗まれた物だけ。返す先は、持ち主の土地。ギザでは写真屋、ルクソールの宿では添乗員だった。「持ち主のもとへ。——O.B.」の名刺を残す。"
     },
     {
       "id": "eg_margaret",
       "cityId": "cairo",
       "nameJa": "マーガレット",
       "callJa": "鹿撃ち帽の女の人",
-      "titleJa": "損害の調査員を名乗る人",
-      "descriptionJa": "「ドーズ損害調査事務所（ベイカー通り支店）」の、ただ一人の調査員。何にでも請求書を書く。オットーを追い、オットーに回収費を請求し、オットーは必ず払う。"
+      "titleJa": "保険の調査員",
+      "descriptionJa": "依頼ごとに雇われる保険の調査員。かばんの紐の穴一つから、何が起きたかを言い当てる。書類どおりの物を書類どおりの所へ戻せば、報酬が出る。"
     },
     {
       "id": "eg_harrison",
       "cityId": "luxor",
       "nameJa": "ハリソン",
       "callJa": "つば広の帽子の男",
-      "titleJa": "冒険家を名乗る測量士",
-      "descriptionJa": "休みの間だけ冒険家。罠を疑って敷石の継ぎ目を叩き、坂を転がる石膏の猫から一直線に逃げた。絵の蛇がいちばん怖い。神殿の奥の入口で、猫一匹も持ちこませなかった。"
+      "titleJa": "冒険家",
+      "descriptionJa": "調査隊の測量係。崖の谷あいの盗掘の穴に、夜に一人で下りて測った。蛇は大嫌いだが、それでも下りる。物は、出た穴の記録と一緒に帰すものだと言う。"
     },
     {
       "id": "eg_cairo_caper_driver",
@@ -548,26 +572,11 @@
       "descriptionJa": "知らない人が後ろの席に乗りこんできても、黙って自分の道を走った。"
     },
     {
-      "id": "eg_irma",
+      "id": "eg_cairo_caper_officer",
       "cityId": "cairo",
-      "nameJa": "イルマ",
-      "titleJa": "ピラミッド形態エネルギー研究所の所長",
-      "descriptionJa": "ダハシュールの屈折ピラミッドの下で、ギザの角度に曲げた銅の枠を立てていた白衣の人。枠の下で、バナナが傷みにくくなるかを量っている。帰りの車で、所員を一人増やした。"
-    },
-    {
-      "id": "eg_luxor_don",
-      "cityId": "luxor",
-      "nameJa": "ドン",
-      "callJa": "クリーム色の背広の老人",
-      "titleJa": "窓と話をつけた人",
-      "descriptionJa": "南行きの寝台列車の朝、車両の端の窓の前に、自分の腰掛けを置いていた。オレンジを一本の皮のまま剥き、日の出まで自分が段取りしたと言う。"
-    },
-    {
-      "id": "eg_luxor_don_wife",
-      "cityId": "luxor",
-      "nameJa": "エレナ",
-      "titleJa": "ドンの妻",
-      "descriptionJa": "魔法瓶を二本さげて、寝台列車の朝の窓へ来た。夫の「話をつけた」を、一度も打ち消さない。"
+      "nameJa": "警察の人",
+      "titleJa": "宿に来た警察の人",
+      "descriptionJa": "夜のカイロの宿に呼ばれて、緑の石のスカラベを受け取った。裏の字を照明にかざしてから、名前の欄を指さした。"
     },
     {
       "id": "eg_luxor_duke",
@@ -575,7 +584,7 @@
       "nameJa": "デューク",
       "callJa": "カウボーイの帽子の男",
       "titleJa": "イリノイ州カルナックの農家",
-      "descriptionJa": "アメリカのカルナック村（人口四百三十）から、名前の親の神殿に、手縫いの横断幕を届けに来た。帽子には、空港の値札がついたまま。"
+      "descriptionJa": "アメリカのカルナック村（人口四百三十）から、名前の親の神殿に、手縫いの横断幕を届けに来た。村の二百五十周年の行進の、正装のまま。"
     },
     {
       "id": "eg_luxor_nagwa",
@@ -598,20 +607,31 @@
       ]
     },
     "eg_caper_two_seen": {
-      "atLeast": {
-        "count": 2,
-        "of": [
-          {
-            "encounterSeen": "eg_cairo_caper_metro"
-          },
-          {
-            "encounterSeen": "eg_cairo_caper_taxi"
-          },
-          {
-            "encounterSeen": "eg_luxor_caper_terrace"
-          }
-        ]
-      }
+      "all": [
+        {
+          "encounterSeen": "eg_cairo_caper_sphinx"
+        },
+        {
+          "any": [
+            {
+              "encounterSeen": "eg_cairo_caper_taxi"
+            },
+            {
+              "encounterSeen": "eg_luxor_caper_terrace"
+            }
+          ]
+        }
+      ]
+    },
+    "eg_caper_knows_belly": {
+      "any": [
+        {
+          "encounterSeen": "eg_luxor_caper_terrace"
+        },
+        {
+          "encounterSeen": "eg_luxor_karnak_scarab_stall"
+        }
+      ]
     }
   }
 }
