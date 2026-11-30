@@ -66,6 +66,7 @@ INCLUDE modules.ink
 昔、カリフがラマダンの夜にカイロへ着いたとき、町の人がランタンを持って迎えた——と言われてる
 # speaker: eg_cairo_fanous_seller
 ファヌースって言葉は、ギリシアの「ランタン」から来たそうだ。遠くから来た言葉だよ。あんたたちみたいに
+-> eg_cairo_khan_fanous_glow ->
 * [This small one. # option: small # translation: この小さいのを。]
     # money: -250
     # item: eg_cairo_fanous
@@ -107,6 +108,48 @@ INCLUDE modules.ink
 # emotion: happy
 夜、部屋で灯したら、壁が全部、模様になりそう
 -> END
+
+// ───── ランタンの屋台の、壁の模様探し（2026-11-30）。ミニゲーム「ランタンの模様」（# minigame: fanous_glow）。
+// 売り子が灯した色ガラスの窓の模様が、路地の板壁に映る。彼女が自分から「あの星の模様、どれから出てるの？」と聞き、
+// 壁の模様を映しているランタンを、彼女より先に探す（1つ目は八つ角の星、2つ目は向きのある三日月。売り子がランタンを順に揺らし、壁の模様は同じランタンと一緒に揺れる）。
+// 噛み合いの選択ではない（手伝いの knot の、場面の中の遊び）。結果の選択肢に関係値は付けない（docs/13 4.4）。
+// どの結果でも、売り子の「その模様が好きなら」へ合流し、英語の3択へ戻る。おまかせは found。
+=== eg_cairo_khan_fanous_glow ===
+# speaker: eg_cairo_fanous_seller
+言葉より、灯したほうが早い。見ていきな
+# speaker: narrator
+# se: switch_clunk
+売り子は、手近なランタンのスイッチを次々に入れた。路地の板壁に、白い模様がいくつも浮かぶ。
+# speaker: heroine
+# emotion: happy
+あ、星……。ねえ、あの星の模様、どれから出てるの？
+# speaker: eg_cairo_fanous_seller
+当ててみな。わたしは、揺らしてやるだけだ
+# speaker: narrator
+# minigame: fanous_glow auto found art.alley eg_img_cairo_khan_el_khalili
+売り子が、吊るしたランタンを一つずつ、指の先で揺らしはじめた。壁の模様も、いっしょに揺れる。
+* [模様探し：二つとも、こちらが先に見つけた # option: found]
+    # speaker: narrator
+    星も、三日月も、壁の模様と同じ窓だった。ランタンが揺れるたび、壁の白い形が同じ向きに動く。
+    # speaker: heroine
+    # emotion: surprised
+    角の数も、向きも、見てたんだ。……わたし、星の角を指で数えてたのに
+* [模様探し：迷いながら二つとも見つけた # option: found_slow]
+    # speaker: narrator
+    似た窓が、いくつもあった。手を伸ばしては引っこめ、揺れる壁の模様と見比べて、ようやく二つとも当てた。
+    # speaker: heroine
+    # emotion: smile
+    六つと八つ、間違えるよね。三日月も、向きが逆なだけで別の模様だし。……わたしも、最初は六つだと思った
+* [模様探し：彼女が先に見つけた # option: pointed]
+    # speaker: narrator
+    彼女が先に、一つのランタンを指さした。揺れる壁の模様と、同じ動きだった。
+    # speaker: heroine
+    # emotion: teasing
+    ほら、揺れるのを見てれば分かるよ。……ずるじゃないよ、見てただけ
+-
+# speaker: eg_cairo_fanous_seller
+その模様が好きなら、同じのが手に入るよ。壁にも、ちゃんと映る
+->->
 
 // ───── クイズ（本筋）。battles/catalog.json の eg_cairo_main_khan_el_khalili_battle の storyId がこの knot を指す。
 // 出会い方：手首に勝手に香油（S58）。マフムードは名乗るまで呼び名「香油の店の主人」（# unnamed）。
