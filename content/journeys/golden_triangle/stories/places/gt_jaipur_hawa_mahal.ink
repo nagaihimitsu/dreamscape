@@ -114,6 +114,8 @@ INCLUDE modules.ink
     # term: gt_term_krishna
     クリシュナ様の冠！　それそれ。四十年かかって、やっと最後まで聞けた
 - else:
+    # speaker: narrator
+    すぐ隣で、観光客を連れたガイドが、屋根を指さして何か話していた。
     # speaker: enemy
     # voice: gt_jaipur_main_hawa_mahal_battle_gaura_009
     # term: gt_term_krishna
