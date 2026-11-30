@@ -20,7 +20,8 @@ import { t } from "../../i18n";
 
 // 旅の記録's 「SNS」 (2026-11-26・27 user decisions; authoring/SNS_PLAN.md 「画面」): the timeline of the nights (a night's two
 // cards, a photo a slide: the heroine's posts, and under them the people's), the comments and likes under each, the people
-// met and their pages, the heroine's page with 旅の数字. Read-only but for the player's like (a heart; no count anywhere).
+// met and their pages, the heroine's page with 旅の数字. Read-only but for the player's like (a heart; no count anywhere;
+// the protagonist's face among those who like it, 2026-11-30).
 // Each page opens in place inside 旅の記録 and 「‹」 goes back to where the page before it was. A photo opens larger over it
 // (TravelLog's viewer).
 
@@ -152,10 +153,14 @@ function DayHead({ day, onMet }: { day: SnsDay; onMet?: () => void }) {
   </div>;
 }
 
-/** A face: the person's icon in a round frame (their portrait in their own outfit, never the worn one), else their initial. */
+/**
+ * A face: the person's icon in a round frame (their portrait in their own outfit, never the worn one; the protagonist's own
+ * picture), else their initial.
+ */
 function Face({ face, size }: { face: SnsFace; size: "xs" | "sm" | "md" | "lg" }) {
   return <span className={`sns-face is-${size}`} aria-hidden="true">
-    {face.characterId ? <CharacterFace characterId={face.characterId} costume={face.costume} fixed />
+    {face.picture ? <img className="sns-face-picture" src={served(face.picture)} alt="" decoding="async" />
+      : face.characterId ? <CharacterFace characterId={face.characterId} costume={face.costume} fixed />
       : <span className="sns-face-initial">{[...face.nameJa][0]}</span>}
   </span>;
 }
@@ -255,16 +260,31 @@ function Paper({ post, photo, actions }: { post: SnsPostView; photo: SnsPhotoVie
   </figure>;
 }
 
+/** The small hearts a like sends out, each its own way up (degrees from straight up). */
+const SPARKS = [-70, -35, 0, 35, 70];
+
 /**
  * The player's heart (2026-11-26): a line when not liked, red when liked; pressed again, taken back. No count. None on a past
- * post (`# past:`: from before the two met, it is only read).
+ * post (`# past:`: from before the two met, it is only read). Liked, a heart rises from it and small ones fly out
+ * (2026-11-30 user decision; none while motion is reduced), and the protagonist's face joins those who like it.
  */
 function LikeButton({ post, onLike }: { post: SnsPostView; onLike?: (postId: string) => void }) {
+  // Each like's burst, new each time (its key), gone when its rise ends.
+  const [burst, setBurst] = useState(0);
+  const bursts = useRef(0);
   if (post.pastJa) return null;
   if (!onLike) return post.liked ? <span className="sns-like is-liked is-still"><Icon name="heart" /><span className="sr-only">{t("いいね済み")}</span></span> : null;
   return <button type="button" className={`sns-like${post.liked ? " is-liked" : ""}`} aria-pressed={post.liked} data-testid="sns-like"
-    onClick={() => onLike(post.id)}>
+    onClick={() => {
+      setBurst(post.liked ? 0 : (bursts.current += 1));
+      onLike(post.id);
+    }}>
     <Icon name="heart" /><span className="sr-only">{t("いいね")}</span>
+    {burst > 0 && <span key={burst} className="sns-like-burst" aria-hidden="true" data-testid="sns-like-burst">
+      <span className="sns-like-rise" onAnimationEnd={() => setBurst(0)}><Icon name="heart" /></span>
+      {SPARKS.map((angle) => <span key={angle} className="sns-like-spark" style={{ "--sns-spark": `${angle}deg` } as CSSProperties}>
+        <Icon name="heart" /></span>)}
+    </span>}
   </button>;
 }
 
