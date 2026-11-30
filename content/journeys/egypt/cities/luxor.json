@@ -6,7 +6,8 @@
   "themeJa": "生きる人の東岸と、死者の西岸",
   "landmarkIdsPlanned": [
     "luxor_karnak",
-    "luxor_valley_of_kings"
+    "luxor_valley_of_kings",
+    "luxor_hatshepsut"
   ],
   "productionStatus": "complete",
   "arrivalStoryId": "places/eg_luxor_hotel.eg_luxor_arrival",

@@ -181,6 +181,13 @@
       "titleJa": "呪いの最終章",
       "descriptionJa": "タハリールの博物館の前庭で、作家のエドマンドが、呪いの本の最終章の証拠を確かめてくれと言う。",
       "actionLabelJa": "エジプト考古学博物館へ行く"
+    },
+    {
+      "battleId": "eg_luxor_special_c_hatshepsut",
+      "requiredEpisodeIds": [],
+      "titleJa": "割れた女王",
+      "descriptionJa": "ハトシェプスト女王葬祭殿で、父と娘が英語のクイズを出し合っている。娘は、壊された女王の像の話で泣きそうになっている。",
+      "actionLabelJa": "ハトシェプスト女王葬祭殿へ行く"
     }
   ]
 }

@@ -3588,6 +3588,240 @@
         "B": "これらのピラミッドを夢でちらりと見た、外国の君主。",
         "C": "王朝が絶えてずっと後の、働き手たち自身。"
       }
+    },
+    "eg_luxor_hatshepsut_senenmut": {
+      "source": {
+        "questionEn": "'Question one!' Wael reads from the back of his guidebook. 'This temple rises in wide terraces against the cliff. Who designed it?'",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Thutmose I, the queen's father, long before she came to the throne."
+          },
+          {
+            "id": "B",
+            "textEn": "Senenmut, a high official who served as steward of the god Amun."
+          },
+          {
+            "id": "C",
+            "textEn": "The queen herself, who drew every line of the plan alone."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「第1問！」ワーエルが案内書の後ろの頁を読みます。「この神殿は、崖を背に広いテラスを重ねて立っている。設計したのは誰？」",
+      "optionsJa": {
+        "A": "女王の父トトメス1世。女王が王座に就くずっと前に。",
+        "B": "センエンムト。アメン神の家令を務めた、位の高い役人。",
+        "C": "女王自身。設計図の線を、全部ひとりで引いた。"
+      }
+    },
+    "eg_luxor_hatshepsut_senenmut@A2": {
+      "source": {
+        "questionEn": "'Question one!' Wael reads from the back of his guidebook. 'This temple has big terraces in front of the cliff. Who planned it?'",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Thutmose I, the queen's father, many years before she was queen."
+          },
+          {
+            "id": "B",
+            "textEn": "Senenmut, an important man who worked for the god Amun."
+          },
+          {
+            "id": "C",
+            "textEn": "The queen herself. She drew all of the plan alone."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「第1問！」ワーエルが案内書の後ろの頁を読みます。「この神殿には、崖の前に大きなテラスがある。設計したのは誰？」",
+      "optionsJa": {
+        "A": "女王の父トトメス1世。女王が女王になる何年も前に。",
+        "B": "センエンムト。アメン神のために働いた、えらい人。",
+        "C": "女王自身。設計図を全部ひとりで描いた。"
+      }
+    },
+    "eg_luxor_hatshepsut_senenmut@B2": {
+      "source": {
+        "questionEn": "'Question one!' Wael reads aloud from the back of his guidebook. 'This temple climbs the foot of the cliff in broad terraces. Who was its architect?'",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Thutmose I, the queen's father, long before she ever took the throne."
+          },
+          {
+            "id": "B",
+            "textEn": "Senenmut, a senior official who acted as steward of the god Amun."
+          },
+          {
+            "id": "C",
+            "textEn": "The queen herself, who sketched every line of the plan unaided."
+          }
+        ],
+        "correctOptionId": "B"
+      },
+      "questionJa": "「第1問！」ワーエルが案内書の後ろの頁を声に出して読みます。「この神殿は、崖のふもとを広いテラスで上っていく。設計者は誰？」",
+      "optionsJa": {
+        "A": "女王の父トトメス1世。女王が王座に就くより、ずっと前に。",
+        "B": "センエンムト。アメン神の家令を務めた、高い位の役人。",
+        "C": "女王自身。人の手を借りずに、設計図の線を全部引いた。"
+      }
+    },
+    "eg_luxor_hatshepsut_punt": {
+      "source": {
+        "questionEn": "Nour takes the guidebook and reads slowly. 'Question two. On a wall of the middle terrace, the queen's ships sail to a faraway land. Which land was it?'",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Crete, an island far away across the sea to the north."
+          },
+          {
+            "id": "B",
+            "textEn": "Persia, a kingdom far beyond the desert to the east."
+          },
+          {
+            "id": "C",
+            "textEn": "Punt, a land that may have been near today's Eritrea."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "ヌールが案内書を受け取って、ゆっくり読みます。「第2問。中段のテラスの壁で、女王の船が遠い国へ向かっている。それは、どの国？」",
+      "optionsJa": {
+        "A": "クレタ。北の海をはるかに越えた島。",
+        "B": "ペルシャ。東の砂漠のはるか向こうの王国。",
+        "C": "プント。今のエリトリアのあたりにあったかもしれない国。"
+      }
+    },
+    "eg_luxor_hatshepsut_punt@A2": {
+      "source": {
+        "questionEn": "Nour takes the guidebook and reads slowly. 'Question two. On a wall here, the queen's ships go to a land far away. Which land?'",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Crete, an island far away over the sea to the north."
+          },
+          {
+            "id": "B",
+            "textEn": "Persia, a country far away past the desert to the east."
+          },
+          {
+            "id": "C",
+            "textEn": "Punt, a land that was maybe near Eritrea today."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "ヌールが案内書を受け取って、ゆっくり読みます。「第2問。ここの壁で、女王の船が遠くの国へ行く。どの国？」",
+      "optionsJa": {
+        "A": "クレタ。北の海の向こうの、遠い島。",
+        "B": "ペルシャ。東の砂漠の向こうの、遠い国。",
+        "C": "プント。たぶん、今のエリトリアの近くにあった国。"
+      }
+    },
+    "eg_luxor_hatshepsut_punt@B2": {
+      "source": {
+        "questionEn": "Nour takes the guidebook and reads with care. 'Question two. On a wall of the middle terrace, the queen's fleet sets sail for a distant land. Which land was it?'",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Crete, an island lying far across the sea to the north."
+          },
+          {
+            "id": "B",
+            "textEn": "Persia, a kingdom stretching far beyond the eastern desert."
+          },
+          {
+            "id": "C",
+            "textEn": "Punt, a land thought to have lain near present-day Eritrea."
+          }
+        ],
+        "correctOptionId": "C"
+      },
+      "questionJa": "ヌールが案内書を受け取って、ていねいに読みます。「第2問。中段のテラスの壁で、女王の船団が遠い国へ船出する。それは、どの国？」",
+      "optionsJa": {
+        "A": "クレタ。北の海のはるか向こうにある島。",
+        "B": "ペルシャ。東の砂漠のはるか先まで広がる王国。",
+        "C": "プント。今のエリトリアの近くにあったと考えられている国。"
+      }
+    },
+    "eg_luxor_hatshepsut_broken_statues": {
+      "source": {
+        "questionEn": "Wael stares at the two papers for a long time. 'So why were so many of her statues broken at the neck, the waist and the knees?'",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "It was an old ritual to stop a statue's power, also done to other kings' statues."
+          },
+          {
+            "id": "B",
+            "textEn": "The next king hated her so much that he wanted every part of her smashed."
+          },
+          {
+            "id": "C",
+            "textEn": "Later, people cut them at those points to carry the stone away for buildings."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "ワーエルは、二枚の資料を長いあいだ見つめています。「じゃあ、どうして女王の像の多くは、首と腰とひざで割られていたんだ？」",
+      "optionsJa": {
+        "A": "像の力を止める古い儀式だった。ほかの王の像にもされた。",
+        "B": "次の王が女王をひどく憎み、体のどこもかも粉々にしたかった。",
+        "C": "後の時代に人々が、建物に使う石を運ぶため、そこで切った。"
+      }
+    },
+    "eg_luxor_hatshepsut_broken_statues@A2": {
+      "source": {
+        "questionEn": "Wael looks at the two papers for a long time. 'So why did so many of her statues break at the neck, the waist and the knees?'",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "It was an old way to stop the power of a statue. It was done to other kings, too."
+          },
+          {
+            "id": "B",
+            "textEn": "The next king hated her a lot, so he wanted to break every part of her."
+          },
+          {
+            "id": "C",
+            "textEn": "Later, people cut them there to take the stone away for buildings."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "ワーエルは、二枚の資料を長いあいだ見ています。「じゃあ、どうして女王の像の多くは、首と腰とひざで割れたんだ？」",
+      "optionsJa": {
+        "A": "像の力を止める昔のやり方だった。ほかの王にもされた。",
+        "B": "次の王が女王をとても憎んでいて、体を全部こわしたかった。",
+        "C": "後の時代に人々が、建物に使う石を持っていくため、そこで切った。"
+      }
+    },
+    "eg_luxor_hatshepsut_broken_statues@B2": {
+      "source": {
+        "questionEn": "Wael studies the two papers for a long moment. 'Then why were so many of her statues broken at the neck, the waist and the knees?'",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "It was an ancient rite to deactivate a statue, performed on other kings' statues as well."
+          },
+          {
+            "id": "B",
+            "textEn": "Her successor loathed her so deeply that he wanted every part of her shattered."
+          },
+          {
+            "id": "C",
+            "textEn": "Later generations cut them at those points to haul the stone off for building."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "ワーエルは、二枚の資料をしばらくじっくり見ています。「では、なぜ女王の像の多くは、首と腰とひざで割られていたのか？」",
+      "optionsJa": {
+        "A": "像を働かなくする古代の儀式で、ほかの王の像にも行われた。",
+        "B": "後を継いだ王が女王をひどく嫌い、体のどこもかも砕きたかった。",
+        "C": "後の世代が、建てる物のために石を運び出そうと、そこで切った。"
+      }
     }
   }
 }
