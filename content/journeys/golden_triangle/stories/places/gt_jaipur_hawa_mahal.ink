@@ -328,6 +328,8 @@ INCLUDE modules.ink
 # speaker: narrator
 あちこちから、ブーイングと笑い声が一緒に上がった。本気で怒っている顔は、一つもない。
 # speaker: narrator
+花嫁側が門をふさいで、花婿側に祝儀をねだる。婚礼の、お決まりの遊びらしい。
+# speaker: narrator
 デリーから来た花婿側の親戚たちが、顔を見合わせる。
 # speaker: narrator
 ジャイプールのことなど、誰も知らない。カムラが、{heroine_name}の背中を押した。
