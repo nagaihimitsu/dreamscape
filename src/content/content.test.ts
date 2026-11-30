@@ -78,13 +78,13 @@ describe("content build acceptance", () => {
     await expect(buildContent(fixture, false)).rejects.toThrow("Missing title art image: milano/assets/title/missing.webp (place it in content/journeys/milano/public/)");
   }, 120000);
   it("checks an opening movie's file and credits: stops without the file, notes a share-alike licence and a movie without credits", async () => {
-    // Milan has no movie in the game; the fixture gives it one (2026-11-17, manifest openingMovie.credits).
+    // The fixture gives Milan a movie at a path of its own, so the game's movie file does not count (2026-11-17, manifest openingMovie.credits).
     const manifestFile = path.join(fixture, "content/journeys/milano/manifest.json");
     const manifest = JSON.parse(await readFile(manifestFile, "utf8"));
     const credit = { useJa: "写真：試験の門", titleJa: "Test gate.jpg", author: "ta", license: "CC BY 4.0",
       licenseUrl: "https://creativecommons.org/licenses/by/4.0/", checkedAt: "2026-11-17", url: "https://commons.wikimedia.org/wiki/File:Test_gate.jpg" };
     const withMovie = (openingMovie: unknown) => writeFile(manifestFile, JSON.stringify({ ...manifest, openingMovie }));
-    const videoPath = "assets/movies/milano_opening.mp4";
+    const videoPath = "assets/movies/content_test_opening.mp4";
     // Credits without the movie file: the build stops (the file is missing).
     await withMovie({ videoPath, credits: [credit] });
     await expect(buildContent(fixture, false)).rejects.toThrow(
