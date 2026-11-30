@@ -63,7 +63,7 @@ function Ground({ kind }: { kind: "river" | "hill" | "bridges" }) {
       {kind !== "hill" && <path d="M34 0 Q 31 50, 36 100 H 64 Q 69 50, 66 0 Z" className="mg-tower-lights-river" />}
       {kind === "hill" && <path d="M0 100 V 52 Q 24 38, 50 30 Q 78 24, 100 40 V 100 Z" className="mg-tower-lights-hill" />}
       {kind === "river" && <path d="M40 10 Q 46 30, 40 50 M56 30 Q 52 62, 58 90" className="mg-tower-lights-glint" />}
-      {[...banks, ...hillDots].map((dot, index) => <rect key={index} x={dot.x} y={dot.y} width={dot.s} height={dot.s * 0.7} className="mg-tower-lights-city" />)}
+      {[...banks, ...hillDots].map((dot, index) => <rect key={index} x={dot.x} y={dot.y} width={dot.s * 0.55} height={dot.s * 0.4} className="mg-tower-lights-city" />)}
     </svg>
   );
 }

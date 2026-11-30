@@ -67,10 +67,10 @@
 /* The radio: a grille on the left, the screen on the right, two knobs under it. */
 .mg-ahwa-intro-radio {
   position: absolute;
-  left: 50%;
-  top: 25%;
-  width: 78%;
-  height: 24%;
+  left: 45%;
+  top: 20%;
+  width: 72%;
+  height: 22%;
   translate: -50% 0;
   border-radius: var(--ds-radius-control);
   background: linear-gradient(to bottom, var(--ahwa-intro-radio-ground), var(--ahwa-intro-radio-ground-2));
@@ -97,8 +97,9 @@
 .mg-ahwa-intro-knob-0 { left: 46%; }
 .mg-ahwa-intro-knob-1 { left: 64%; }
 /* Karim on the left, the heroine on the right, both behind the table (the host's standing pictures). */
-.mg-ahwa-intro-karim, .mg-ahwa-intro-heroine { position: absolute; bottom: 24%; height: 44%; aspect-ratio: 2 / 3; pointer-events: none; }
-.mg-ahwa-intro-karim { left: -4%; transform-origin: 50% 100%; }
+.mg-ahwa-intro-karim, .mg-ahwa-intro-heroine { position: absolute; bottom: 24%; height: 38%; aspect-ratio: 2 / 3; pointer-events: none; }
+.mg-ahwa-intro-waiter-hair { fill: var(--ahwa-intro-radio-edge); }
+.mg-ahwa-intro-karim { left: 0; transform-origin: 50% 100%; }
 .mg-ahwa-intro-heroine { right: -4%; }
 .mg-ahwa-intro-karim > *, .mg-ahwa-intro-heroine > * { width: 100%; height: 100%; }
 /* Karim's breath: his shoulders lift (the tell before the voice; with less motion, only a small lift stays). */

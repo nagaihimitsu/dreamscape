@@ -119,6 +119,18 @@ function Customer() {
   );
 }
 
+/** Karim without a standing picture of his own (he has none yet): a waiter's shoulders and head, a cloth over his arm. */
+function Waiter() {
+  return (
+    <svg viewBox="0 0 60 90" className="mg-ahwa-intro-waiter-figure" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+      <path d="M6 90 Q 8 50, 30 46 Q 52 50, 54 90 Z" className="mg-ahwa-intro-customer-body" />
+      <path d="M22 50 L 30 90 L 38 50 Z" className="mg-ahwa-intro-customer-cap" />
+      <circle cx={30} cy={30} r={12} className="mg-ahwa-intro-customer-head" />
+      <path d="M19 26 Q 30 10, 41 26 Q 30 20, 19 26 Z" className="mg-ahwa-intro-waiter-hair" />
+    </svg>
+  );
+}
+
 /** What the field shows when each outcome is decided: the stop, the burst at the radio's screen, the shake; and her face. */
 const IMPACTS: Readonly<Record<AhwaOutcome, { stopMs?: number; burst?: { kind: "ring" | "splash" | "dust"; size: number }; shake?: "s" | "m"; react: "cheer" | "surprise" | "laugh" | "tease" }>> = {
   with_karim: { stopMs: 100, burst: { kind: "ring", size: 1.2 }, shake: "s", react: "cheer" },
@@ -251,7 +263,7 @@ export function ahwaIntroSkinFor(tuning: AhwaTuning): CueTapSkin<AhwaParams, Ahw
           <span className="mg-ahwa-intro-knob mg-ahwa-intro-knob-0" />
           <span className="mg-ahwa-intro-knob mg-ahwa-intro-knob-1" />
         </span>
-        <span className="mg-ahwa-intro-karim" data-breath={breathing || undefined}>{cast.person}</span>
+        <span className="mg-ahwa-intro-karim" data-breath={breathing || undefined}>{cast.person ?? <Waiter />}</span>
         <span className="mg-ahwa-intro-heroine">{cast.heroine}</span>
         <span className="mg-ahwa-intro-table" />
         <span className="mg-ahwa-intro-glass mg-ahwa-intro-glass-0" />

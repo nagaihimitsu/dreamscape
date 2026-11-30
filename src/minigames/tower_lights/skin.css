@@ -30,8 +30,8 @@
   --tower-lights-cars-dim-line: rgba(246, 245, 234, 0.4);
   --tower-lights-train-line: #d9d8cc;
   --tower-lights-lamp-line: #f1f0e0;
-  --tower-lights-haze-ground: rgba(204, 207, 212, 0.9);
-  --tower-lights-haze-ground-2: rgba(150, 154, 160, 0.9);
+  --tower-lights-haze-ground: rgba(176, 179, 184, 0.9);
+  --tower-lights-haze-ground-2: rgba(118, 122, 128, 0.9);
 }
 .mg-tower-lights { position: absolute; inset: 0; overflow: hidden; container-type: size; background: var(--tower-lights-night-ground); }
 .mg-tower-lights-view { position: absolute; inset: 0; overflow: hidden; }
