@@ -40,7 +40,9 @@ export function miniGameUseLaunch(use: MiniGameUse): DebugSettings | string {
     : "epilogue" in main ? episodes.find((episode) => episode.cityId === main.epilogue && episode.kind === "city_finale")?.id ?? "" : "";
   const offered = debugTargets(entry.cityId)[scene].find((item) => item.id === target);
   if (!offered || offered.unavailable) return `${use.sceneId}：Debugでは ${scene} ${target} を開けません${offered?.unavailable ? `（${offered.unavailable}）` : ""}`;
-  return { ...defaultDebugSettings(entry.cityId), scene, id: target };
+  // A road encounter (a landmark visit's moment) is met on the way there, so it opens from the city's start: in a cleared
+  // city every landmark's visit is done and Debug cannot depart to it (2026-11-30, the papyrus stall's ring).
+  return { ...defaultDebugSettings(entry.cityId), scene, id: target, ...(scene === "encounter" ? { progress: "initial" as const } : {}) };
 }
 
 /**

@@ -332,12 +332,20 @@ INCLUDE modules.ink
 = written
 # speaker: narrator
 # item_show: eg_cairo_cartouche
-シャイマーは乾いた一枚に、細い筆で輪を二つ描いた。片方に{player_name}、もう片方に{heroine_name}。
+シャイマーは乾いた一枚に、細い筆で字を二つ置いた。片方に{player_name}、もう片方に{heroine_name}。
 # speaker: eg_shaimaa
 音を一つずつ、絵の字に置きかえただけ。日本の名前は初めて。……読める人が見たら、笑うかもね
 # speaker: heroine
 # emotion: happy
 ふふ。読めないのに、ちゃんと自分の名前に見える
+# speaker: eg_shaimaa
+輪は、自分で描くといい。守ってほしい名前を、囲むの
+# speaker: narrator
+彼女は{player_name}の名前のまわりに、先に輪を描いた。迷いのない、ひと筆だった。
+# speaker: heroine
+# emotion: teasing
+次はそっちの番。わたしの名前、はみ出さないようにね
+-> eg_cairo_sphinx_papyrus_ring ->
 # speaker: eg_shaimaa
 輪は、ちゃんと守るから。……乾くまで、折らないでね
 -> END
@@ -352,3 +360,38 @@ INCLUDE modules.ink
 # speaker: eg_shaimaa
 また台地に来たら、寄って。手が止まってたら、本気の話をしてあげる
 -> END
+
+// ───── パピルスの店の、名前の輪（2026-11-30）。ミニゲーム「名前の輪」（# minigame: cartouche_ring）。
+// シャイマーが細い筆を渡し、彼女が先に主人公の名前の輪を描く。次に主人公が、彼女の名前の輪を描く（紙の上の板に彼女の名前が書いてある）。
+// 噛み合いの選択ではない（手伝いの knot の、場面の中の遊び）。結果の選択肢に関係値は付けない（docs/13 4.4）。
+// どの結果でも、輪が描かれて乾くのを待つ流れへ戻る（変わるのは数行だけ）。おまかせは closed_ring。
+=== eg_cairo_sphinx_papyrus_ring ===
+# speaker: eg_shaimaa
+筆は細いから、力を入れないで。広げたいほうへ、すっとなぞって
+# speaker: narrator
+# minigame: cartouche_ring auto closed_ring
+{heroine_name}の名前は、輪のないまま、乾いた紙の真ん中で待っている。
+* [輪：名前のまわりに、余白をあけて輪が閉じた # option: closed_ring]
+    # speaker: narrator
+    名前の四つの角が、輪の中にゆったり収まった。シャイマーが、筆の先で輪の端を少しだけ揃える。
+    # speaker: heroine
+    # emotion: happy
+    ……名前が、囲まれてるだけなのに、ちょっと守られてる気がする
+* [輪：名前に輪がくっついて閉じた # option: wobbly_ring]
+    # speaker: narrator
+    輪は閉じた。ただ、名前の端が、輪の線にぎゅっと寄っている。
+    # speaker: eg_shaimaa
+    狭い輪も、守りは守り。名前のほうが、少し窮屈なだけ
+    # speaker: heroine
+    # emotion: smile
+    窮屈でも、守られてるなら、いいかな
+* [輪：名前が輪からはみ出した # option: open_ring]
+    # speaker: narrator
+    名前の端が、輪の外に出てしまった。シャイマーは笑って、筆の先でもうひと筆、輪を足した。
+    # speaker: eg_shaimaa
+    最初はみんなそう。足りなければ、足せばいいの
+    # speaker: heroine
+    # emotion: smile
+    足してもらえてよかった。名前だけ置いていかれるところだった
+-
+->->

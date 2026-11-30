@@ -2,6 +2,7 @@
 // folder's definition.ts, like the lines below. Adding a game is adding its line here; nothing else in the wiring changes.
 export { balloonSpotting } from "./balloon_spotting/definition";
 export { baraatDance } from "./baraat_dance/definition";
+export { cartoucheRing } from "./cartouche_ring/definition";
 export { clothFlap } from "./cloth_flap/definition";
 export { cricketBatting } from "./cricket_batting/definition";
 export { feluccaWind } from "./felucca_wind/definition";
