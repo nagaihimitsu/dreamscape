@@ -61,7 +61,7 @@ INCLUDE modules.ink
 //   インド編ジャーマー・マスジドの「同情で買うなら出ていけ」と重ならないよう、施しを断られる形はやめた（2026-11-30 の3回目）
 //   her_call    彼女が決める：客が値を上げ、店が下げる「逆の値切り」。300 で決まる（笑い）。フラグ eg_cairo_haggled_up
 // どの道でも彼女は自分で値切った（eg_cairo_haggled はいつも立つ。布の店とカイロの地点のひと言が読む）。
-// 品物 eg_cairo_brass_dish（誰の注文でもなく主人が勝手に打った模様の、手のひらほどの真鍮の小皿）。前の eg_cairo_brass_dish から替えた。
+// 品物 eg_cairo_brass_dish（誰の注文でもなく主人が勝手に打った模様の、手のひらほどの真鍮の小皿）。前の稿の香油の小瓶（eg_cairo_perfume_vial）から替えた。
 // フラグ eg_cairo_declined_perfume は ID のまま「買わずに返した」印（ギザの告白のデートが、持っていれば皿のひと言を出す）。
 === eg_cairo_main_khan_el_khalili_battle ===
 # scene: battle
@@ -226,7 +226,7 @@ INCLUDE modules.ink
 人の間を縫って、真鍮の板の束を肩にかついだ少年が走ってきた。板どうしが触れ合って、しゃらしゃら鳴る。
 # speaker: eg_hamza
 # cutin: name
-ハムザです、卸の店の。……おじさん、先月の分、今日こそ払ってもらうからね
+ハムザです、真鍮の板の卸の。……おじさん、先月の分、今日こそ払ってもらうからね
 # speaker: eg_hamza
 で、なに、百五十？　その皿、うちの板だけで二百かかってるやつだよね
 # speaker: narrator

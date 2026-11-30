@@ -16,10 +16,10 @@
       "carry": "journey"
     },
     {
-      "id": "eg_cairo_perfume_vial",
+      "id": "eg_cairo_brass_dish",
       "cityId": "cairo",
-      "nameJa": "香油の小瓶",
-      "descriptionJa": "ハーン・ハリーリの香油の店で、見本の瓶を一つずつ嗅いで、自分の鼻で選んだ香り。名前はない。店の主人が自分で混ぜたという。"
+      "nameJa": "真鍮の小皿",
+      "descriptionJa": "ハーン・ハリーリの真鍮の工房で、壁の小皿を一枚ずつのぞいて、自分で選んだ一枚。誰の注文でもなく、主人が勝手に打った模様で、線が一か所だけ少し曲がっている。"
     },
     {
       "id": "eg_cairo_fanous",

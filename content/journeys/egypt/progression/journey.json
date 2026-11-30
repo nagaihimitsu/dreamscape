@@ -20,10 +20,10 @@
       "landmarkId": "cairo_gem",
       "requiredEpisodeIds": [],
       "battleId": "eg_cairo_main_gem_battle",
-      "titleJa": "判事は、通りすがり",
-      "descriptionJa": "大エジプト博物館の大階段で、像の耳の古い糊を外すか残すか言い合う修復家二人に、判事にされる。",
+      "titleJa": "明かりを持つ人",
+      "descriptionJa": "大エジプト博物館の大階段で、像の耳の古い糊を外すか残すか言い合う修復家二人に、手を一本貸す。",
       "clearTitleJa": "耳を落とすな",
-      "clearDescriptionJa": "判決は、言い過ぎて却下された。像の耳の裏には、六十年前の人の鉛筆の字が残っていた。ハディールは謝罪を受け取ったが、許してはいない。"
+      "clearDescriptionJa": "明かりを持つだけのはずが、口を出して人を傷つけた。像の耳の裏には、六十年前の人の鉛筆の字が残っていた。ハディールは、謝っても返事をしなかった。"
     },
     {
       "id": "eg_cairo_main_saqqara",
@@ -69,7 +69,7 @@
       "requiredEpisodeIds": [],
       "battleId": "eg_cairo_main_khan_el_khalili_battle",
       "titleJa": "下がりすぎた値段",
-      "descriptionJa": "ハーン・ハリーリの香油の店で、初めて自分で値切ってみる。",
+      "descriptionJa": "ハーン・ハリーリの真鍮の工房で、初めて自分で値切ってみる。",
       "clearTitleJa": "逆の値切り",
       "clearDescriptionJa": "{heroine_name}が黙っているあいだに、マフムードの値段は仕入れより下がってしまった。その値で買うか、どうするか。決めたのは、彼女だった。"
     },

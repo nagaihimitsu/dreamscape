@@ -1173,7 +1173,7 @@
     },
     "eg_cairo_khan_tombs_below": {
       "source": {
-        "questionEn": "'Two hundred and forty?' the perfume seller cries. 'Do you know who once rested under this floor?' Before the market was built, what was here?",
+        "questionEn": "'Two hundred and forty?' the old brass worker cries. 'Do you know who once rested under this floor?' Before the market was built, what was here?",
         "options": [
           {
             "id": "A",
@@ -1190,7 +1190,7 @@
         ],
         "correctOptionId": "A"
       },
-      "questionJa": "「二百四十？」と香油売りが声を上げます。「この床の下に、昔、誰が眠っていたか知っているのか？」。市場が建てられる前、ここには何があったのでしょう？",
+      "questionJa": "「二百四十？」と真鍮の老職人が声を上げます。「この床の下に、昔、誰が眠っていたか知っているのか？」。市場が建てられる前、ここには何があったのでしょう？",
       "optionsJa": {
         "A": "カイロの昔の支配者、ファーティマ朝のカリフたちの墓。",
         "B": "昔、川の渡り場を守るために築かれた、ローマの砦。",
@@ -1199,7 +1199,7 @@
     },
     "eg_cairo_khan_tombs_below@A2": {
       "source": {
-        "questionEn": "'Only two hundred and forty?' the perfume seller says. 'Who was under this floor long ago?' What was here before the market?",
+        "questionEn": "'Only two hundred and forty?' the old brass worker says. 'Who was under this floor long ago?' What was here before the market?",
         "options": [
           {
             "id": "A",
@@ -1216,7 +1216,7 @@
         ],
         "correctOptionId": "A"
       },
-      "questionJa": "「たった二百四十？」と香油売りが言います。「ずっと昔、この床の下にいたのは誰だ？」。市場の前、ここには何があったのでしょう？",
+      "questionJa": "「たった二百四十？」と真鍮の老職人が言います。「ずっと昔、この床の下にいたのは誰だ？」。市場の前、ここには何があったのでしょう？",
       "optionsJa": {
         "A": "カイロの昔のファーティマ朝の支配者たちの墓。",
         "B": "川を見張っていた、古いローマの砦。",
@@ -1225,7 +1225,7 @@
     },
     "eg_cairo_khan_tombs_below@B2": {
       "source": {
-        "questionEn": "'Two hundred and forty?' the perfume merchant exclaims. 'Have you any idea who once lay beneath this very floor?' What occupied the site before the market was built?",
+        "questionEn": "'Two hundred and forty?' the old brass craftsman exclaims. 'Have you any idea who once lay beneath this very floor?' What occupied the site before the market was built?",
         "options": [
           {
             "id": "A",
@@ -1242,7 +1242,7 @@
         ],
         "correctOptionId": "A"
       },
-      "questionJa": "「二百四十だと？」と香油商人が声を上げます。「かつて、まさにこの床の下に誰が横たわっていたか、見当がつくかね？」。市場が建てられる前、この場所を占めていたのは何でしょう？",
+      "questionJa": "「二百四十だと？」と真鍮の老職人が声を上げます。「かつて、まさにこの床の下に誰が横たわっていたか、見当がつくかね？」。市場が建てられる前、この場所を占めていたのは何でしょう？",
       "optionsJa": {
         "A": "ファーティマ朝のカリフたちの墓所。",
         "B": "川の渡り場を守るローマの要塞。",
@@ -1329,7 +1329,7 @@
     },
     "eg_cairo_khan_fishawy_guests": {
       "source": {
-        "questionEn": "Out of breath, the perfume seller points at the old café. 'That place has been open since 1797. Do you know who sat in those chairs?' Who has sat at its tables over the years?",
+        "questionEn": "Out of breath, the brass worker points at the old café. 'That place has been open since 1797. Do you know who sat in those chairs?' Who has sat at its tables over the years?",
         "options": [
           {
             "id": "A",
@@ -1346,7 +1346,7 @@
         ],
         "correctOptionId": "B"
       },
-      "questionJa": "息を切らしながら、香油売りは古いカフェを指さします。「あの店は1797年から開いている。あの椅子に誰が座ってきたか知っているか？」。長年のあいだ、あの店の席に座ってきたのは誰でしょう？",
+      "questionJa": "息を切らしながら、真鍮の老職人は古いカフェを指さします。「あの店は1797年から開いている。あの椅子に誰が座ってきたか知っているか？」。長年のあいだ、あの店の席に座ってきたのは誰でしょう？",
       "optionsJa": {
         "A": "王とその客だけ。1990年に誰でも入れるようになるまで。",
         "B": "作家や知識人。たとえばノーベル賞を受けたナギーブ・マフフーズ。",
@@ -1355,7 +1355,7 @@
     },
     "eg_cairo_khan_fishawy_guests@A2": {
       "source": {
-        "questionEn": "The perfume seller is out of breath. He points at the old café. 'It opened in 1797. Who sat in those chairs?' Who sat there over the years?",
+        "questionEn": "The old brass worker is out of breath. He points at the old café. 'It opened in 1797. Who sat in those chairs?' Who sat there over the years?",
         "options": [
           {
             "id": "A",
@@ -1372,7 +1372,7 @@
         ],
         "correctOptionId": "B"
       },
-      "questionJa": "香油売りは息を切らしています。彼は古いカフェを指さします。「あの店は1797年に開いた。あの椅子に座ったのは誰だ？」。長年のあいだ、そこに座ったのは誰でしょう？",
+      "questionJa": "真鍮の老職人は息を切らしています。彼は古いカフェを指さします。「あの店は1797年に開いた。あの椅子に座ったのは誰だ？」。長年のあいだ、そこに座ったのは誰でしょう？",
       "optionsJa": {
         "A": "王とその友だちだけ。1990年まで。",
         "B": "作家や知識人。たとえば作家ナギーブ・マフフーズ。",
@@ -1381,7 +1381,7 @@
     },
     "eg_cairo_khan_fishawy_guests@B2": {
       "source": {
-        "questionEn": "Breathless, the perfume merchant points at the old café. 'It has served customers since 1797. Do you know who has occupied those chairs?' Who has frequented it over the years?",
+        "questionEn": "Breathless, the old brass craftsman points at the old café. 'It has served customers since 1797. Do you know who has occupied those chairs?' Who has frequented it over the years?",
         "options": [
           {
             "id": "A",
@@ -1398,7 +1398,7 @@
         ],
         "correctOptionId": "B"
       },
-      "questionJa": "息を切らした香油商人が、古いカフェを指さします。「あの店は1797年から客をもてなしてきた。あの椅子に誰が座ってきたか知っているかね？」。長年のあいだ、あの店に通ってきたのは誰でしょう？",
+      "questionJa": "息を切らした真鍮の老職人が、古いカフェを指さします。「あの店は1797年から客をもてなしてきた。あの椅子に誰が座ってきたか知っているかね？」。長年のあいだ、あの店に通ってきたのは誰でしょう？",
       "optionsJa": {
         "A": "王族とその客だけ。1990年に一般の人を入れるまで。",
         "B": "作家や知識人。ノーベル賞受賞者のナギーブ・マフフーズもその一人。",

@@ -6,7 +6,7 @@
   "questions": [
     {
       "id": "eg_cairo_khan_tombs_below",
-      "questionEn": "'Two hundred and forty?' the perfume seller cries. 'Do you know who once rested under this floor?' Before the market was built, what was here?",
+      "questionEn": "'Two hundred and forty?' the old brass worker cries. 'Do you know who once rested under this floor?' Before the market was built, what was here?",
       "options": [
         {
           "id": "A",
@@ -24,8 +24,8 @@
       "correctOptionId": "A",
       "vocabularyJa": [
         {
-          "word": "perfume seller",
-          "meaning": "香油売り"
+          "word": "brass worker",
+          "meaning": "真鍮の職人"
         },
         {
           "word": "tombs",
@@ -92,7 +92,7 @@
       "difficulty": "medium",
       "levels": {
         "A2": {
-          "questionEn": "'Only two hundred and forty?' the perfume seller says. 'Who was under this floor long ago?' What was here before the market?",
+          "questionEn": "'Only two hundred and forty?' the old brass worker says. 'Who was under this floor long ago?' What was here before the market?",
           "options": [
             {
               "id": "A",
@@ -109,8 +109,8 @@
           ],
           "vocabularyJa": [
             {
-              "word": "perfume seller",
-              "meaning": "香油売り"
+              "word": "brass worker",
+              "meaning": "真鍮の職人"
             },
             {
               "word": "tombs",
@@ -139,7 +139,7 @@
           ]
         },
         "B2": {
-          "questionEn": "'Two hundred and forty?' the perfume merchant exclaims. 'Have you any idea who once lay beneath this very floor?' What occupied the site before the market was built?",
+          "questionEn": "'Two hundred and forty?' the old brass craftsman exclaims. 'Have you any idea who once lay beneath this very floor?' What occupied the site before the market was built?",
           "options": [
             {
               "id": "A",
@@ -156,8 +156,8 @@
           ],
           "vocabularyJa": [
             {
-              "word": "merchant",
-              "meaning": "商人"
+              "word": "craftsman",
+              "meaning": "職人"
             },
             {
               "word": "beneath",
@@ -356,7 +356,7 @@
     },
     {
       "id": "eg_cairo_khan_fishawy_guests",
-      "questionEn": "Out of breath, the perfume seller points at the old café. 'That place has been open since 1797. Do you know who sat in those chairs?' Who has sat at its tables over the years?",
+      "questionEn": "Out of breath, the brass worker points at the old café. 'That place has been open since 1797. Do you know who sat in those chairs?' Who has sat at its tables over the years?",
       "options": [
         {
           "id": "A",
@@ -426,7 +426,7 @@
       "difficulty": "easy",
       "levels": {
         "A2": {
-          "questionEn": "The perfume seller is out of breath. He points at the old café. 'It opened in 1797. Who sat in those chairs?' Who sat there over the years?",
+          "questionEn": "The old brass worker is out of breath. He points at the old café. 'It opened in 1797. Who sat in those chairs?' Who sat there over the years?",
           "options": [
             {
               "id": "A",
@@ -465,7 +465,7 @@
           ]
         },
         "B2": {
-          "questionEn": "Breathless, the perfume merchant points at the old café. 'It has served customers since 1797. Do you know who has occupied those chairs?' Who has frequented it over the years?",
+          "questionEn": "Breathless, the old brass craftsman points at the old café. 'It has served customers since 1797. Do you know who has occupied those chairs?' Who has frequented it over the years?",
           "options": [
             {
               "id": "A",
