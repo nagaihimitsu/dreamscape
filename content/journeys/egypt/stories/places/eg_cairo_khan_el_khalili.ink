@@ -79,6 +79,8 @@ INCLUDE modules.ink
 * [The colorful one. # option: colorful # translation: 色のきれいなのを。]
     # money: -250
     # item: eg_cairo_fanous
+    # speaker: narrator
+    {heroine_name}が指さしたのは、屋台のいちばん上の、大きな色ガラスのランタンだった。
     # speaker: eg_cairo_fanous_seller
     あの大きいのは、ろうそくを入れるやつだ。旅なら、こっち
     # speaker: narrator
@@ -191,6 +193,8 @@ INCLUDE modules.ink
 すみません。ちょっと……考えさせてください
 # speaker: enemy
 考えるなら、座る所がいる。疲れたら、あのカフェへ行くといい
+# speaker: narrator
+マフムードは、路地の先の古いカフェをあごで示した。店の外の路地まで、椅子が並んでいる。
 -> quiz(3) ->
 # background: eg_bg_cairo_khan_el_khalili
 { quiz_correct:
@@ -400,6 +404,8 @@ INCLUDE modules.ink
 カリームは、盆を持ち直した。初めて、少し困った顔をした。
 # speaker: eg_karim
 ぼくの話は……誰も聞かないので、用意がありません。次に来るまでに、作っておきます
+# speaker: narrator
+グラスの間で、次はどこへ行くかの話が、行ったり来たりした。
 # speaker: narrator
 ラジオの曲は、まだ終わらない。二人がグラスを空にして立ち上がると、カリームがこちらを見た。
 # speaker: eg_karim

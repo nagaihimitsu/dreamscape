@@ -23,6 +23,8 @@ INCLUDE modules.ink
 # term: eg_term_amenhotep_iii
 二体とも、アメンヘテプ3世の像だ。ローマの時代、このうちの一体が、朝に声を出すと評判になった。
 # speaker: narrator
+地震で、その像の上の半分が崩れ落ちた後のことだ。
+# speaker: narrator
 # term: eg_term_strabo
 二千年ほど前、地理学者のストラボンがここを訪ね、朝に、軽く打つような音を聞いたと書き残した。
 # speaker: narrator
@@ -77,14 +79,14 @@ INCLUDE modules.ink
 # emotion: smile
 ……風の音しかしない。でも、ちょっと聞こえそうな気がした
 # speaker: narrator
-左の像の足には、細かい字がたくさん刻まれている。ローマの時代の旅人たちが残した字だ。
+声を出したという方の像の足には、細かい字がたくさん刻まれている。ローマの時代の旅人たちが残した字だ。
 # speaker: narrator
 皇帝ハドリアヌスの妻に付き従ったユリア・バルビッラは、石が語るのを聞いたと詩にして、この左足に刻んだ。
 # speaker: heroine
 # emotion: surprised
 落書きなのに、詩なんだ。二千年近く残る、落書き
 # speaker: narrator
-やがて、像は直された。直してから、石は歌わなくなったという。
+やがて、崩れた所は石を積んで直された。直してから、石は歌わなくなったという。
 # speaker: narrator
 直したのはある皇帝だ、と伝わる話もある。けれど、いつ直したのかは分かっていない。
 # speaker: heroine

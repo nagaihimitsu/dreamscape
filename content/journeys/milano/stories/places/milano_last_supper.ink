@@ -117,7 +117,7 @@ INCLUDE modules.ink
 
 * [May I try a gesture? # option: act # translation: 身振りを一つ試してもいい？]
     # speaker: narrator
-    指を一本立て、くるくる回した。兄はフォークを巻き取る真似で応じた。
+    こちらが指を一本立て、くるくる回すと、兄はフォークを巻き取る真似で応じた。
     # speaker: heroine
     通じた。食べたいものの話になると、みんな役者なんですね
     -> END

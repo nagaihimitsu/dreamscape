@@ -202,7 +202,9 @@ INCLUDE modules.ink
 # photo: gt_album_j014 # photo_caption: もう一回、大きな声
 この絵の本物は、中庭の奥の露店にあります。描いた人が、今もそこにいます
 # speaker: narrator
-観光客の何人かが、顔を見合わせて中庭の方へ歩き出した。戻ってくると、サリームは筆を止めて、こちらを見ていた。
+観光客の何人かが、顔を見合わせて中庭の方へ歩き出した。
+# speaker: narrator
+{heroine_name}が露店へ戻ると、サリームは筆を止めて、こちらを見ていた。
 {
 - battle_score == 3:
     # speaker: enemy
@@ -218,7 +220,7 @@ INCLUDE modules.ink
     見分けたのは、ほとんどおれだ。だが最後に声を出したのは、あんただ
 }
 # speaker: narrator
-サリームは{heroine_name}の手から絵を取り、裏返した。細い筆で、自分の名前を書き入れる。
+サリームは{heroine_name}の手から自分の絵を取り、裏返した。細い筆で、自分の名前を書き入れる。
 # speaker: enemy
 # item_show: gt_jaipur_salim_miniature
 # voice: gt_jaipur_main_amber_fort_battle_saleem_016

@@ -51,7 +51,7 @@ INCLUDE modules.ink
 # speaker: eg_nabil
 目を留めてくださった方に、お渡ししたいのです。お嫌でなければ
 # speaker: narrator
-裏を返すと、誰かの鉛筆の、細い英語が並んでいた。
+{heroine_name}が受け取って裏を返すと、誰かの鉛筆の、細い英語が並んでいた。
 # speaker: narrator
 # letter: note
 # translation: わたしのいる聖所の砂が、わたしに迫っている。わたしの望むことをしに、こちらを向け。

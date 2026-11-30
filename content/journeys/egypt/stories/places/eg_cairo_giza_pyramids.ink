@@ -319,7 +319,7 @@ INCLUDE modules.ink
 # emotion: serious
 続き、書いてもいい？
 # speaker: narrator
-うなずくと、彼女は石板と同じ向きに絵はがきを持ち、余白にペンを当てた。一行書いて、止まって、また書く。
+こちらがうなずくと、彼女は石板と同じ向きに絵はがきを持ち、余白にペンを当てた。一行書いて、止まって、また書く。
 * [「何を書いてるの？」と聞く # option: ask_what]
     # rel: spark +1
     # speaker: heroine

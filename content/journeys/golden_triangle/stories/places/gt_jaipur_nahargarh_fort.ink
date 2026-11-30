@@ -78,7 +78,7 @@ INCLUDE modules.ink
         名前を呼ぶと、声が廊下に跳ね返って、四方から同じ名前が返ってきた。どこから自分の声が戻ってくるのかも分からない。
         # stand: close
         # photo: gt_album_j076 # photo_caption: 同じ形の扉が続く廊下で、かくれんぼ
-        三回目に呼んだとき、笑い声のしていた扉が開いて、彼女が駆け寄ってきた。
+        三回目に呼んだとき、すぐ近くの扉が開いて、彼女が笑いながら駆け寄ってきた。
         # speaker: heroine
         # reaction: heroine,teasing_big,music
         # voice: gt_jaipur_date_nahargarh_fort_005

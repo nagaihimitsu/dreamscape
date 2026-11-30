@@ -160,7 +160,9 @@ INCLUDE modules.ink
 記念に。昔の切符です。もう、どの改札も通れませんが
 # speaker: narrator
 # se: whistle
-笛が鳴った。ムスタファは、列車が見えなくなるまで、帽子のつばに手を当てていた。
+笛が鳴り、列車が動きだした。
+# speaker: narrator
+窓の向こうで、ムスタファは、見えなくなるまで帽子のつばに手を当てていた。
 # background: eg_bg_cairo_night_train
 # ambience: eg_amb_night_train
 # speaker: narrator

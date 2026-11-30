@@ -113,8 +113,10 @@ INCLUDE modules.ink
     }
 -
 # speaker: narrator
+それからも二人で書き足して、裏表紙は不満のリストでいっぱいになった。
+# speaker: narrator
 # photo: gt_album_a090 # photo_caption: 不満を裏返すと
-裏表紙いっぱいになった不満のリストを、二人で頭から読み返した。今度は一つずつ、帰ったら恋しくなるものに裏返して。
+それを、頭から読み返した。今度は一つずつ、帰ったら恋しくなるものに裏返して。
 # speaker: heroine
 # voice: gt_agra_date_ram_bagh_030
 クラクションがないと、静かすぎて眠れなくなるかも。チャイは、日本のコンビニには売ってない
