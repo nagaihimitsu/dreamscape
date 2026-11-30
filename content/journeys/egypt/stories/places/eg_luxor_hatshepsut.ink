@@ -286,6 +286,7 @@ INCLUDE modules.ink
 {heroine_name}は、上の段の女王の像を、もう一度だけ見上げた。
 # speaker: heroine
 四十二問目、あの子は、最後まで言えたかな
+-> END
 
 // 主張（手がかり帳の「主張」に出る）。選択肢・クイズ・推理の呼び口は書けない。
 === eg_luxor_special_c_hatshepsut_claim ===
