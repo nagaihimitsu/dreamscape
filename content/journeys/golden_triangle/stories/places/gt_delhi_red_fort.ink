@@ -20,7 +20,7 @@ INCLUDE modules.ink
 # voice: gt_delhi_red_fort_guide_001
 向こう側で会おうね。……なんだか、国境を越えるみたい
 # speaker: narrator
-列の前で、制服の女性係員が鞄を開けさせ、中のガイドブックを一瞥して閉じる。
+列の前で、制服の女性係員が{heroine_name}の鞄を開けさせ、中のガイドブックを一瞥して閉じる。
 # speaker: narrator
 挟んであった段ボールの切れ端が、ひらりと落ちた。
 # speaker: heroine
@@ -35,7 +35,7 @@ INCLUDE modules.ink
 次の鞄が、もう台に載っている。
 # speaker: narrator
 # item_out: gt_delhi_kamla_memo 1
-返ってきた切れ端の一行目を、指でなぞる。今は、まだ明るい昼間だ。
+{heroine_name}は、返ってきた切れ端の一行目を指でなぞった。今は、まだ明るい昼間だ。
 # speaker: heroine
 # voice: gt_delhi_red_fort_guide_003
 暗くなってからって、何だろう。夕日がきれい、とか？　カムラさんの言い方だと、もっと何かありそう
@@ -457,7 +457,7 @@ INCLUDE modules.ink
 自転車リキシャの鈴。ショールの老婦人なら、百人はいる。
 # speaker: narrator
 # photo: gt_album_d110 # photo_caption: 夜のチャンドニー・チョークで写真を見せて回る # photo_with: gt_aman gt_delhi_sweet_shopkeeper
-アマンが写真を見せて回る。三軒目の揚げ菓子屋で、店主が手を打った。
+アマンが祖母の写真を見せて回る。三軒目の揚げ菓子屋で、店主が手を打った。
 # speaker: gt_delhi_sweet_shopkeeper
 # term: gt_term_jalebi
 # term: gt_term_bargaining
