@@ -9,6 +9,12 @@ INCLUDE modules.ink
 // メンフィスでのカード十二番の言い間違いは、クイズの終わりで言いかけてやめるところまで。本人に伝えるかの選択は、
 // 見学の後の場面（eg_cairo_tour_dahshur.ink の eg_cairo_tour_dahshur_to_car）。
 // 案内とクイズの事実の出典は、クイズ（quizzes/eg_cairo_main_dahshur_quiz.json）と観察（tourism/catalog.json の eg_obs_cairo_dahshur_*）。
+// 相乗りの客イルマ（人物 eg_irma。マッドサイエンティスト。設計は eg_cairo_tour_dahshur.ink の頭のコメント）も一緒にいる。
+// 案内：イルマが折れ目の下に銅の枠を立てる。角度の資料が一度ずれる（54度・55度）のに苦しむ。「古代人が作ってくれた対照実験」。
+//   イルマの言う「力が強すぎたから、王さまが弱めた」は、クイズ1問目の答え（石の重さで不安定）に、先にぶつけておく彼女の言い張り。
+// クイズ：問いの合間に、イルマが自分の説で答えを先回りし、ターレクのカードの答えに言い換えで食い下がる。
+//   2問目の後、赤いピラミッドが43度で成功したと聞き、自分の枠の角度（ギザ）がどちらでもないことに気づいて黙る。
+//   クイズの英文・答え・解説は変えない（彼女の説は、場面の中の言い張りとしてだけ出す）。
 
 // 【観光案内】tourism/catalog.json の cairo_dahshur の guideStoryId がこの knot を指す。
 === eg_cairo_dahshur_guide ===
@@ -23,6 +29,14 @@ INCLUDE modules.ink
 ……途中で、折れてる？
 # speaker: eg_tarek
 屈折ピラミッド。スネフェル王のピラミッドです
+# speaker: narrator
+後ろで、銅の棒がからからと鳴った。イルマが白衣の裾を風に取られながら、もう枠を組み立てはじめている。
+# speaker: eg_irma
+角度は？　下と、上と
+# speaker: eg_tarek
+下は、資料によって、五十四度とも、五十五度とも。上は、四十三度です
+# speaker: eg_irma
+一度、ずれてる。……うちの検査室なら、始末書よ
 { cond("tour eg_cairo_tour_dahshur by web"):
     # speaker: eg_tarek
     ……ここからは、カードの二十一番です。どうぞ
@@ -49,6 +63,21 @@ INCLUDE modules.ink
 # emotion: teasing
 困った角度のおかげで、きれいなまま残ったんだ
 # speaker: narrator
+イルマは折れ目の真下まで歩いていき、組み上げた枠を砂の上に据えた。四角すいの中に、糸で吊った小さな振り子を下げる。
+# speaker: eg_irma
+一つのピラミッドに、角度が二つ。古代の人が、わたしのために対照実験を用意してくれたの
+# speaker: heroine
+# reaction: heroine,surprised,sweat
+イルマさんのために、ですか
+# speaker: eg_irma
+四千年以上、待たせたわね
+# speaker: narrator
+振り子は、風に揺れているだけに見えた。イルマは雲のない空を、片手をかざして見上げた。
+# speaker: eg_irma
+雷の一本でもあれば、話は早いのに
+# speaker: eg_tarek
+ダハシュールの空に、雷は……カードにありません
+# speaker: narrator
 見回すと、ほかの旅行者は数えるほどだった。土産物の呼び込みの声も、ここにはない。
 # speaker: heroine
 長いあいだ軍の土地で、旅行者は入れなかったんですよね。……人見知りのピラミッドだ
@@ -59,6 +88,13 @@ INCLUDE modules.ink
 # speaker: heroine
 # emotion: neutral
 でも、どうして途中で折れちゃったんだろう。最初から、この形にしたかったのかな
+# speaker: eg_irma
+決まってるでしょう。下の角度で、力が強すぎたの。だから王さまが、上で弱めた
+# speaker: heroine
+# emotion: teasing
+……それ、カードにありますか？
+# speaker: eg_tarek
+ありません
 -> END
 
 // 【クイズ】battles/catalog.json の eg_cairo_main_dahshur_battle の storyId がこの knot を指す。1本の流れ（-> quiz(n) -> でクイズ）。
@@ -84,6 +120,10 @@ INCLUDE modules.ink
 一枚を抜いて、背筋を伸ばす。読む声になった。
 # speaker: enemy
 カード二十一番
+# speaker: eg_irma
+答えは、力の出すぎ
+# speaker: enemy
+……まだ、問題を読んでいません
 -> quiz(1) ->
 # background: eg_bg_cairo_dahshur
 { quiz_correct:
@@ -93,6 +133,10 @@ INCLUDE modules.ink
     # speaker: enemy
     急な坂のまま積むと、石の重さで危うくなった。それで途中から、ゆるい角度に変えた、と言われています
 }
+# speaker: eg_irma
+石の重さで、危うくなった。……力が重さとして出た、と言い換えられるわね
+# speaker: enemy
+言い換えないでください。カードの字が、変わってしまう
 # speaker: enemy
 ほかの説もあります。王の命が残り少なくて、急いだのだ、という説も。カードには、いちばん多い説を書きました
 # speaker: heroine
@@ -126,6 +170,14 @@ INCLUDE modules.ink
 {heroine_name}は、二つのピラミッドを見比べていた。折れた方と、まっすぐな方。予想は、外れていた。
 # speaker: heroine
 折れた方を壊さないで、すぐ近くで、もう一回やったんだ
+# speaker: eg_irma
+四十三度で、うまくいった……？
+# speaker: narrator
+イルマは、砂の上に立てた自分の枠を振り返った。ギザの角度。屈折ピラミッドの下の角度でも、上の角度でも、赤いピラミッドの角度でもない。
+# speaker: eg_irma
+……どれでもないわね、わたしのは
+# speaker: narrator
+それきり、彼女は振り子の糸をつまんで、黙った。
 # speaker: narrator
 ターレクは、何も答えなかった。親指が、束の真ん中のあたりで止まっている。
 # speaker: enemy
