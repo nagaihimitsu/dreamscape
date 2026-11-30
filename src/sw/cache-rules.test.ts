@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cacheKey, cacheNames, cacheRule, fileRule, staleCache } from "./cache-rules";
+import { cacheKey, cacheNames, cacheRule, fileRule, ownPath, staleCache } from "./cache-rules";
 
 // The service worker's rules (2026-11-13): which request it answers how, on GitHub Pages' sub-path.
 const scope = "https://example.github.io/dreamscape/";
@@ -42,6 +42,25 @@ describe("service worker cache rules", () => {
     expect(get("./assets/index-WvJOQTlj.js", { method: "POST" })).toBe("pass");
     expect(get("./assets/voice/golden_triangle/gt_line_001.mp3", { range: true })).toBe("pass");
     expect(get("./assets/movies/gt_opening.mp4")).toBe("pass");
+  });
+
+  it("keeps nothing of the other pages and folders of a site the game shares its folder with (placed at its root)", () => {
+    const root = "https://example.com/";
+    const at = (path: string, mode?: string) => cacheRule({ url: new URL(path, root).href, method: "GET", mode }, root);
+    expect(at("/", "navigate")).toBe("network-first");
+    expect(at("/?debug", "navigate")).toBe("network-first");
+    expect(at("/assets/index-WvJOQTlj.js")).toBe("code");
+    expect(at("/manifest.webmanifest")).toBe("network-first");
+    // Another page of the site, in a folder or beside index.html, and the files of its folders.
+    expect(at("/blog/", "navigate")).toBe("pass");
+    expect(at("/about.html", "navigate")).toBe("pass");
+    expect(at("/blog/style.css")).toBe("pass");
+    expect(at("/images/top.webp")).toBe("pass");
+    // Opening one of the game's files itself is no page of the game: never kept as the page.
+    expect(get("./manifest.webmanifest", { mode: "navigate" })).toBe("pass");
+    expect(ownPath("assets/se/ui_tap.mp3")).toBe(true);
+    expect(ownPath("icon-192.png")).toBe(true);
+    expect(ownPath("blog/index.html")).toBe(false);
   });
 
   it("leaves the page's own requests for the files 「オフラインで遊ぶ」 keeps to the network: never kept twice", () => {

@@ -28,6 +28,7 @@ INCLUDE modules.ink
 # background: eg_bg_luxor_balloon
 # tint: off
 # speaker: narrator
+# se: eg_balloon_burner
 川を渡った先の暗い原っぱで、ごうっと火が鳴った。炎の明かりに、横たわった気球の布が浮かび上がる。
 # speaker: narrator
 あちこちで火が鳴り、しぼんだ気球が、地面に寝そべったまま、少しずつふくらんでいく。
@@ -94,6 +95,7 @@ INCLUDE modules.ink
 # speaker: eg_manar
 四、全員乗った。……上がります
 # speaker: narrator
+# se: eg_balloon_burner
 火が鳴るたびに、地面が少しずつ遠くなる。気がつくと、ほかの気球も、暗い空に浮かんでいた。
 # speaker: narrator
 東の空のふちが、白くなりはじめた。

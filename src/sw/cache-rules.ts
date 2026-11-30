@@ -11,7 +11,7 @@ import { DOWNLOAD_PARAM } from "../offline/state.ts";
 
 export type CacheRule =
   /**
-   * Left to the browser as if there were no worker: another site, not a GET, a range (video, streamed audio), a movie,
+   * Left to the browser as if there were no worker: another site, another page or folder of this one, not a GET, a range (video, streamed audio), a movie,
    * and the page's own requests for the files 「オフラインで遊ぶ」 keeps (DOWNLOAD_PARAM: always the network, never kept here).
    */
   | "pass"
@@ -36,6 +36,15 @@ export function fileRule(path: string): CacheRule {
   return "network-first";
 }
 
+/**
+ * Whether a path under the scope is one of the game's own: a file beside index.html (the page, the manifest, the
+ * icons, the lists) or one under assets/. The game may share its folder with the other pages of a site (placed at the
+ * site's root, 2026-11-29): their pages and their files in other folders are none of the worker's.
+ */
+export function ownPath(path: string): boolean {
+  return !path.includes("/") || path.startsWith("assets/");
+}
+
 /** What the worker needs to know of a request. */
 export type RequestFacts = { url: string; method: string; mode?: string; range?: boolean };
 
@@ -48,8 +57,10 @@ export function cacheRule(request: RequestFacts, scope: string): CacheRule {
   const url = new URL(request.url);
   const base = new URL(scope);
   if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname) || url.searchParams.has(DOWNLOAD_PARAM)) return "pass";
-  if (request.mode === "navigate") return "network-first";
-  return fileRule(decodeURIComponent(url.pathname.slice(base.pathname.length)));
+  const path = decodeURIComponent(url.pathname.slice(base.pathname.length));
+  // Only the page is kept as a page (under the scope): a navigation to any other address is left to the browser.
+  if (request.mode === "navigate") return path === "" || path === "index.html" ? "network-first" : "pass";
+  return ownPath(path) ? fileRule(path) : "pass";
 }
 
 /**

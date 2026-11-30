@@ -105,7 +105,11 @@ describe("where a request goes", () => {
       expect(route("https://example.github.io/other/assets/se/ui_tap.mp3", known), name).toBe("pass");
       expect(route("https://tile.openstreetmap.org/16/1/2.png", known), name).toBe("pass");
       expect(route("https://example.org/", known, { mode: "navigate" }), name).toBe("pass");
+      // The other pages and folders of a site the game shares its folder with (2026-11-29).
+      expect(route("./blog/", known, { mode: "navigate" }), name).toBe("pass");
+      expect(route("./blog/style.css", known), name).toBe("pass");
     }
+    expect(route("./blog/", "unknown", { mode: "navigate" })).toBe("pass");
   });
 
   it("waits for the store when it has not been read yet: every request of the site and the fonts", () => {

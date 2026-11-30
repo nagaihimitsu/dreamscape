@@ -16,6 +16,7 @@ INCLUDE modules.ink
 # priority: -1
 # person: eg_ashraf
 # background: default_scene
+# ambience: eg_amb_taxi_traffic
 # speaker: narrator
 タクシーの運転手は、こちらが乗り込む前から喋っていた。
 # speaker: eg_ashraf
@@ -70,6 +71,7 @@ INCLUDE modules.ink
     じゃあ、いただきます。……そら豆って、こんなに香ばしくなるんだ
 -
 # speaker: narrator
+# se: phone_ring
 信号で止まったとき、彼の携帯が鳴った。画面に、若い男の写真が出ている。
 # speaker: eg_ashraf
 息子だ。……あとで、かけ直す

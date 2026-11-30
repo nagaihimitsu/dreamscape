@@ -245,6 +245,7 @@ INCLUDE modules.ink
 列車が、ようやくホームに入ってきた。エドマンドは手帳をしまい、寝台車の方へ歩いていった。
 { cond("flag eg_luxor_train_quarrel"):
     # speaker: narrator
+    # ambience: eg_amb_night_train
     列車が動きだしても、{heroine_name}は窓の外を見たままだった。暗い畑の向こうに、ときどき小さな灯りが流れていく。
     # speaker: heroine
     # emotion: serious
@@ -253,6 +254,7 @@ INCLUDE modules.ink
     それきり彼女は、窓の方を向いて目を閉じた。
 - else:
     # speaker: narrator
+    # ambience: eg_amb_night_train
     列車が動きだすと、{heroine_name}は小さくあくびをした。
     # speaker: heroine
     # emotion: smile

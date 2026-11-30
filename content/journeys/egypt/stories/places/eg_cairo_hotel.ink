@@ -17,6 +17,7 @@ INCLUDE modules.ink
 # on_done: item eg_cairo_postcard_dream_stele
 # background: eg_bg_cairo_hotel
 # speaker: narrator
+# ambience: eg_amb_tahrir_traffic
 # se: car_horn
 空港からのタクシーは、最後の角までクラクションを鳴らしていた。
 # speaker: narrator
@@ -486,6 +487,7 @@ The sands of the Sanctuary, upon which I am, have reached me; turn to me in orde
 # se: switch_clunk
 ナビールが、台の明かりを消した。
 # speaker: narrator
+# se: car_horn
 窓の下では、来た夜と同じように、クラクションが鳴っていた。
 -> END
 

@@ -106,4 +106,9 @@
 
 - **タイトルの絵**：要らないと判断した。インド編はタイトルにタージ・マハルの観光写真を使っている（`manifest.json` の `titleArt.imagePath` が `assets/tourism/india/agra_taj_mahal.webp`）。エジプト編も、出典つきのギザの写真 `assets/tourism/egypt/cairo_giza_pyramids.webp`（`captionJa` 例「カイロ・ギザ ／ ギザの三大ピラミッド」）を `titleArt` に書けばよい。22:7 に切り抜かれるので、ピラミッドが安全域（[技術設計の「既定背景とタイトルの絵」](../../../../docs/02_TECH_ARCHITECTURE.md#既定背景とタイトルの絵)）に入るかを見て、要るなら `imagePosition` を付ける。
 - **会話の背景で写真のないもの**（今は無地の `fallback: neutral`）：`eg_bg_cairo_hotel`・`eg_bg_cairo_hotel_bar`・`eg_bg_cairo_hotel_rooftop`・`eg_bg_cairo_station`・`eg_bg_cairo_night_train`・`eg_bg_luxor_hotel`・`eg_bg_luxor_cloth_shop`・`eg_bg_luxor_station`・`eg_bg_luxor_ferry`（`content/journeys/egypt/romance/presentation.json`）。駅・渡し船・市場は Commons の写真で足りる見込み。架空の宿の中（受付・バー・屋上）と寝台の個室は、写真がなければ描いた絵になる。今回の依頼の範囲（人物・アルバム・SNS）に入れていない。パピルスの店の場面（`eg_cairo_great_sphinx.ink` 225行）は共通の `default_scene`。
-- **ミニゲームの絵**：エジプト編の台本に `# minigame:` がないので、なし。
+- **ミニゲームの絵**：2026-11-30 から、エジプト編のミニゲームを2本、コード（SVG・CSS）で描いて作っている（`drafts/minigames/`）。描いた絵に替えるかは、できたものを見てから決める。
+
+### F 品物のアイコン：届いたら（2026-11-30 に足した）
+
+- WebP にして `content/journeys/egypt/public/assets/items/<品物ID>.webp` に置き、`presentation/own-artwork.json` にパスを足し、`encounters/catalog.json` のその品物に `iconPath` を書く（インド編の品物と同じ）。
+- 9品物：`eg_luxor_boat_model`・`eg_luxor_ticket_stub`・`eg_cairo_perfume_vial`・`eg_cairo_fanous`・`eg_cairo_cartouche`・`eg_luxor_scarab_amulet`・`eg_cairo_postcard_dream_stele`・`eg_cairo_ticket_stub`・`eg_cairo_taameya`。

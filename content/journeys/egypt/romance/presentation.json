@@ -117,8 +117,9 @@
     },
     "eg_bg_luxor_hotel": {
       "nameJa": "ルクソールの宿",
-      "captionJa": "ルクソール ／ ルクソールの宿",
-      "fallback": "neutral"
+      "captionJa": "ルクソール ／ 滞在先（東岸のナイル河岸を用いたイメージ）",
+      "fallback": "neutral",
+      "imageAssetId": "eg_img_luxor_corniche"
     },
     "eg_bg_luxor_cloth_shop": {
       "nameJa": "市場の布屋",

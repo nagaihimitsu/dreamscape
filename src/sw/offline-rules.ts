@@ -8,7 +8,7 @@
  *   whole, or the asked part of it (a movie, streamed audio).
  * - The page's own requests for the files it keeps (cache-rules.ts, DOWNLOAD_PARAM) always go to the network.
  */
-import type { RequestFacts } from "./cache-rules";
+import { ownPath, type RequestFacts } from "./cache-rules";
 import { PAGE_FILE, type OfflineFile, type OfflineList } from "../offline/list";
 import { DOWNLOAD_PARAM, offlineKey, type OfflineState } from "../offline/state";
 
@@ -82,7 +82,7 @@ export type StoreTarget =
   /** The fonts' stylesheet or one of its font files, kept under its own address. */
   | { kind: "font" };
 
-/** What of the store a request asks for; null for what the store never answers (a write, the page's own downloads, another site or path). */
+/** What of the store a request asks for; null for what the store never answers (a write, the page's own downloads, another site, or a page or folder of this one that is not the game's). */
 export function storeTarget(request: RequestFacts, scope: string): StoreTarget | null {
   if (request.method !== "GET") return null;
   const url = new URL(request.url);
@@ -95,6 +95,7 @@ export function storeTarget(request: RequestFacts, scope: string): StoreTarget |
   } catch {
     return null;
   }
+  if (!ownPath(path)) return null;
   return request.mode === "navigate" && (path === "" || path === PAGE_FILE) ? { kind: "page" } : { kind: "file", path };
 }
 
