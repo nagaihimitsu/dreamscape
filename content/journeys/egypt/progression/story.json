@@ -402,30 +402,30 @@
       "id": "eg_rasha",
       "cityId": "luxor",
       "nameJa": "ラシャ",
-      "titleJa": "西岸の村の小学校の先生",
-      "descriptionJa": "職人の村の跡で、子どもたちに劇の稽古をつけていた先生。子どもに向ける声と、大人に向ける声が違う。子どもたちに座り込まれた。",
-      "callJa": "先生らしい女の人"
+      "titleJa": "西岸の村の素人劇団の座長",
+      "descriptionJa": "職人の村の跡で、村の劇団の稽古をつけていた座長。客に向ける声と、役者に向ける声が違う。役者たちに座り込まれた。",
+      "callJa": "座長らしい女の人"
     },
     {
       "id": "eg_khaled",
       "cityId": "luxor",
       "nameJa": "ハーリド",
-      "titleJa": "劇の稽古をしていた男の子",
-      "descriptionJa": "ラシャ先生の学校の男の子。十歳。図書室の本を、先生より先に読んでしまう。",
+      "titleJa": "ラシャの息子",
+      "descriptionJa": "十歳。村の劇団の小道具の係。村の図書室の本を、母より先に読んでしまう。",
       "callJa": "男の子"
     },
     {
       "id": "eg_deir_children",
       "cityId": "luxor",
-      "nameJa": "子どもたち",
-      "titleJa": "ラシャ先生の学校の子どもたち"
+      "nameJa": "役者たち",
+      "titleJa": "村の素人劇団の役者たち"
     },
     {
       "id": "eg_petra",
       "cityId": "cairo",
       "nameJa": "ペトラ",
       "titleJa": "元図書館の司書",
-      "descriptionJa": "セラペウムの入口で、回廊を見つけた人の日誌を探していた。亡くなった夫の旅の予定表の「セラペウム」に、理由を一つ、推定で書き足した。"
+      "descriptionJa": "セラペウムの入口で、回廊を見つけた人の日誌を探していた。返却本から出た持ち主不明の予定表の「セラペウム」に、理由を一つ、推定で書き足した。"
     },
     {
       "id": "eg_cairo_museum_gardener",

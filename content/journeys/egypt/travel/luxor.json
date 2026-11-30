@@ -318,7 +318,7 @@
       "descriptionJa": "西岸の小さな谷間に残る、王家の谷の墓を造った職人たちの村の跡。石の土台の上に、日干し煉瓦の家の壁が並ぶ。",
       "heroineLinesJa": [
         {
-          "textJa": "あの劇、校長先生に見せる日は、いつなんだろう",
+          "textJa": "あの劇、集会所の本番は、いつなんだろう。長老さん、座ったままの幕を見て、なんて言うかな",
           "when": {
             "battlePlayed": "eg_luxor_special_b_deir_el_medina"
           }

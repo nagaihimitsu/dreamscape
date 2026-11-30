@@ -371,9 +371,9 @@ INCLUDE modules.ink
 { cond("battle eg_luxor_special_b_deir_el_medina"):
     # speaker: heroine
     # emotion: smile
-    職人さんの話なら、もう一つあります。西岸の村の跡で、小学校の先生が、子どもたちと劇の稽古をしてて
+    職人さんの話なら、もう一つあります。西岸の村の跡で、村の劇団の人たちが、劇の稽古をしてて
     # speaker: heroine
-    穀物が届かなくて、職人さんたちが「私たちは飢えている」って叫んだ記録。子どもたち、声をそろえて言ってました
+    穀物が届かなくて、職人さんたちが「私たちは飢えている」って叫んだ記録。役者さんたち、声をそろえて言ってました
     # speaker: enemy
     ……書記が残した、あの座り込みか。名前しか、知らなかった
     # speaker: narrator

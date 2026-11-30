@@ -194,7 +194,7 @@ INCLUDE modules.ink
 役者たちが、誰が合図をするかで、もめはじめた。三人が同時に手を挙げ、三人とも「わたしが言う」と言う。
 # speaker: heroine
 # emotion: teasing
-……あの、わたしが数えましょうか。誰の味方でもない人が数えたほうが、もめないかも
+……あの、わたしが数えましょうか。こういうの、一回やってみたかったの
 # speaker: eg_khaled
 外国の人は、いちばん大きい声が出るしね
 # speaker: heroine
