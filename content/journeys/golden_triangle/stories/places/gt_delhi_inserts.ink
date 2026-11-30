@@ -883,6 +883,8 @@ No, thank you.
 -> gt_delhi_depart_scam_back_at_station ->
 -> gt_delhi_depart_scam_on_platform ->
 { cond("flag gt_delhi_said_bas"):
+    # speaker: narrator
+    チャンドニー・チョークの屋台では、「もう十分」の一言を、彼女は自分で言えた。
     # speaker: heroine
     # reaction: heroine,exasperated,sigh
     # voice: gt_delhi_depart_scam_016
@@ -1100,7 +1102,9 @@ No, thank you.
 
 = roohi_news
 # speaker: narrator
-駅まで送ってくれた宿の主人から、携帯に伝言が届いた。娘から頼まれたのだという。
+駅まで送ってくれた宿の主人から、携帯に伝言が届いた。
+# speaker: narrator
+娘のルーヒーに頼まれたのだという。帳場で、英語の作文の宿題を広げていた子だ。
 { cond("flag gt_delhi_roohi_metro_essay"):
     # speaker: gt_delhi_hotel_owner
     # phone: received
@@ -1147,12 +1151,16 @@ No, thank you.
     携帯が震えた。ロディ・ガーデンの笑う会の連絡に、長い伝言が一つ流れてきた。
     # speaker: narrator
     差出人は、新聞で顔を隠していた、あの人だ。
+    # speaker: narrator
+    ミーナと笑う会に通っていることを、家族に言うかどうか。結果は、この連絡で知らせると言っていた。
     # speaker: gt_suresh
     # phone: received
     自主申告をした。夕食の席で。誰も笑わなかった。最初に拍手をしたのは、メヘルだった
     # speaker: gt_suresh
     # phone: received
     それから、メヘルにも申告があるそうだ。今夜、カビールという青年が夕食に来る。……わしは、何も知らなかったことにしておく
+    # speaker: narrator
+    カビール。フマユーン廟で、メヘルと隠れて会っていた同級生だ。
     # speaker: heroine
     # reaction: heroine,happy,heart
     # voice: gt_delhi_depart_station_005

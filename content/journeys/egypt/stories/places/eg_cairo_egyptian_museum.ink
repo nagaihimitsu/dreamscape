@@ -63,7 +63,7 @@ INCLUDE modules.ink
 # cutin: name
 さて。ここからが、呪いの話だ
 # speaker: narrator
-エドマンドは原稿から顔も上げずに言い、それから、ようやくこちらを見た。
+呪いの本の作家、エドマンドだった。原稿から顔も上げずに言い、それから、ようやくこちらを見た。
 # speaker: enemy
 おや、谷の二人じゃないか。ちょうどいい。証人がほしかったところだ
 # speaker: enemy
@@ -261,7 +261,7 @@ INCLUDE modules.ink
     # emotion: serious
     それと……わたしたちの絵はがきの話は、消してください
     # speaker: enemy
-    あれは、いちばんいい頁だ。列車で、君の連れはいいと言った
+    あれは、いちばんいい頁だ。ルクソールの駅で、君の連れはいいと言った
     # speaker: heroine
     この人は、いいって言いました。わたしは、まだ言っていません
     # speaker: heroine
@@ -274,7 +274,7 @@ INCLUDE modules.ink
     {heroine_name}は破れた一枚を受け取り、四つにたたんで、鞄の奥にしまった。
 - else:
     # speaker: enemy
-    列車の夜、断られたのは正しかったな。他人の話は、他人のものだ
+    ルクソールの駅で、断られたのは正しかったな。他人の話は、他人のものだ
     # speaker: enemy
     ……あの谷の男にも、同じことを言われる気がするよ
 }

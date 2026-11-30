@@ -34,6 +34,8 @@ INCLUDE modules.ink
 # bgm: morning
 # speaker: narrator
 朝の帳場で、サミールが待ちかまえていた。手には、見覚えのある名刺。
+# speaker: narrator
+着いた日に、部屋に置いていったのと同じ名刺だ。叔父アンワルは、アーグラ一のガイド。
 { cond("tour gt_agra_tour_fatehpur_sikri by hotel_desk"):
     # speaker: gt_samir
     # voice: gt_agra_tour_morning_samir_006
@@ -133,6 +135,8 @@ INCLUDE modules.ink
     # emotion: worried
     # voice: gt_agra_tour_morning_004
     運転手つきの車、って聞くと、まだ少し、デリーの駅を思い出しちゃう
+    # speaker: narrator
+    ニューデリー駅の前では、親切そうな青年に、列車は運休だと言われた。嘘だった。
     # speaker: narrator
     男は紙を下ろし、軽く頭を下げた。
     # speaker: gt_vinod
@@ -288,6 +292,8 @@ HORN OK PLEASE。
 # voice: gt_agra_tour_out_mother_001
 サミールさん、運転手さんにまで……
 { cond("flag gt_agra_said_for_now"):
+    # speaker: narrator
+    ラーム・バーグの茶屋で新婚かと聞かれて、こちらは『今のところは』と付け足していた。
     # speaker: heroine
     # reaction: heroine,teasing,question
     # voice: gt_agra_tour_out_mother_002

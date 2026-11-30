@@ -26,7 +26,7 @@ INCLUDE modules.ink
 }
 # speaker: heroine
 # emotion: happy
-きれい……。さっきまで、あの下を歩いてたんだね
+きれい……。いつも、あの下を歩いてるんだね
 # speaker: narrator
 彼女は、入口でもらった案内の紙を広げた。
 # speaker: heroine
@@ -78,7 +78,9 @@ INCLUDE modules.ink
 { cond("episode eg_cairo_main_khan_el_khalili"):
     # speaker: heroine
     # emotion: worried
-    マフムードさんの話、覚えてる？　市場を建てた人が、カリフたちの骨を、町の東のごみの丘へ捨てたって
+    ハーン・ハリーリの香油の店で、マフムードさんが言ってたこと、覚えてる？
+    # speaker: heroine
+    市場を建てた人が、カリフたちの骨を、町の東のごみの丘へ捨てたって
     # speaker: heroine
     ……もしかして、この丘だったりして
     # speaker: narrator

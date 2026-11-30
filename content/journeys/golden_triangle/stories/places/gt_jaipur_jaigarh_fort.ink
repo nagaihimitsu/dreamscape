@@ -204,6 +204,8 @@ INCLUDE modules.ink
 # photo: gt_album_j055 # photo_caption: 模型のようなアンベール城
 チャイのカップを手に、城壁のふちに立つ。下には、アンベール城と、その前の湖が、模型のように小さく見えた。
 { cond("episode gt_jaipur_main_amber_fort"):
+    # speaker: narrator
+    アンベール城の中庭で、画家のサリームから買った絵にも、あの門が描かれていた。
     # speaker: heroine
     # voice: gt_jaipur_date_jaigarh_fort_010
     あ、あの門。サリームさんが描いてた門だ。上から見ると、絵より、ずっと小さい

@@ -54,6 +54,8 @@ INCLUDE modules.ink
 # background: milano_darsena_finale
 # speaker: narrator
 ダルセナの岸に折り畳み椅子と小さな送信機がある。椅子に座ったリヴィオは、膝にパン屑を落としたまま片手を挙げた。
+# speaker: narrator
+ドゥオモ広場で、布をかぶって録音していた男だ。
 # speaker: enemy
 # cutin: name
 # reaction: heroine,surprised
@@ -177,12 +179,14 @@ INCLUDE modules.ink
 # title: 橋の途中で、こちらを向く
 # background: milano_night_landmark
 # speaker: narrator
+橋に上がる前から、こちらは何度か口を開きかけては、閉じていた。
+# speaker: narrator
 ナヴィリオの橋に半分ほど上がったところで、彼女の方から立ち止まった。運河を見ないで、こちらを向いている。
 # speaker: heroine
 何か言いかけたよね。渡り切る前に聞きたい
 { cond("date milano_maurizio_date_sound"):
     # speaker: heroine
-    あの教会で、別々に見て戻ったときも思った。待ち合わせるの、わたしけっこう好きです
+    サン・マウリツィオで、別々に見て戻ったときも思った。待ち合わせるの、わたしけっこう好きです
 }
 * [「恋人として、これからも会いたい」 # option: as_lovers]
     # memory: milano_confession_promise

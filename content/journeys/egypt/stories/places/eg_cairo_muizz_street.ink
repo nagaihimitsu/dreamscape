@@ -83,7 +83,7 @@ INCLUDE modules.ink
 通りを南へ歩くと、両脇に塔を一本ずつ載せた、大きな門が見えてきた。ズワイラ門だ。
 { cond("episode eg_cairo_main_khan_el_khalili"):
     # speaker: heroine
-    さっきの病院の辺りが「宮殿の間」。マフムードさんが言ってた、カフェに座った作家の小説の題になった所
+    さっきの病院の辺りが「宮殿の間」。香油の店のマフムードさんが言ってた、カフェの作家の小説の題になった所
 - else:
     # speaker: heroine
     さっきの病院の辺りが「宮殿の間」。ノーベル賞の作家が書いた小説の、題になった所なんだって
@@ -110,7 +110,9 @@ INCLUDE modules.ink
 こっちの誓いは、ちょっと好き。自分がいちばんつらかった場所を、別のものに変えたんだもん
 { cond("episode eg_luxor_finale"):
     # speaker: heroine
-    ユースフさん、来年、船を担ぐのかな。……あれも、まだ決まっていない約束だよね
+    ルクソールのユースフさん、来年の祭りの日は、馬車を出すのかな。おばあさんと祭りに行くのかな
+    # speaker: heroine
+    ……あれも、まだ決まっていない約束だよね
 }
 # speaker: heroine
 # emotion: serious

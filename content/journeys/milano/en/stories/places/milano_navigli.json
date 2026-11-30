@@ -173,8 +173,8 @@
     },
     {
       "who": "narrator",
-      "ja": "二人が同時にしゃがんだので、彼女は額がぶつかる寸前で笑った。",
-      "en": "You both crouched down at the same time, and she laughed as your heads almost bumped."
+      "ja": "こちらが隣にしゃがんだので、彼女は額がぶつかる寸前で笑った。",
+      "en": "You crouched down next to her, and she laughed as your heads almost bumped."
     },
     {
       "who": "choice",
@@ -283,8 +283,13 @@
     },
     {
       "who": "narrator",
-      "ja": "彼女は立つ前に、こちらの膝についた砂を指さした。",
-      "en": "Before standing up, she pointed at the sand on your knee."
+      "ja": "立ち上がりながら、彼女はこちらの膝についた砂を指さした。",
+      "en": "As she stood up, she pointed at the sand on your knee."
+    },
+    {
+      "who": "narrator",
+      "ja": "{heroine_name}が手袋を差し出すと、子どもはその場で片手にはめた。",
+      "en": "When {heroine_name} held out the glove, the child put it on right there."
     },
     {
       "who": "narrator",
