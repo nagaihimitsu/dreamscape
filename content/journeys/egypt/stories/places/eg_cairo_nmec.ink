@@ -4,17 +4,17 @@ INCLUDE modules.ink
 // 国立エジプト文明博物館のデート（2026-11-29。2026-11-30 に作り直した：REWRITE_20261130.md 4章）。題「静かな部屋の笑い声」。
 // 開くのは大エジプト博物館（本筋）の後（頭の # when:）。あの大広間の像の「本人」に会いに行く、という入り方は前の稿のまま。
 // 前の稿は、外のベンチで彼女が携帯で調べて、パスポートの話・空港の儀礼・赤い髪・行進を次々に読み上げていた。並べ立てはやめる。
-// 第三者：王のミイラの部屋の番の人、ガマール（50代。架空）。
+// 第三者：王のミイラの部屋の番の人、ラアファト（50代。架空）。
 //   欲しいもの：部屋を静かに保つこと。それから、一日に何人も聞かれる「パスポートの話」を、もう聞かれないこと。
 //   2021年の行進の夜は、博物館の入口にいた（架空の人の、実在の出来事の場での思い出。礼砲21発と、治めた順の車列は sub N2 の事実）。
 // 体験と彼女の体：ガラスの箱の前で、気づくと小さくお辞儀をしている（彼女の挨拶）。それから、いちばんありふれた質問をしてしまう（九人目）。
-// 揺れ：「三千年たっても、引っ越しは書類なんだね」を、彼女が部屋の中で小声で言う。静けさを守る係のガマールが、吹き出してしまう。
-//   部屋じゅうに見られたガマールは、二人を部屋から出す（笑わせた人は外へ）。外で「笑うところじゃなかったかな」（前の稿から残した揺れ）。
-//   最後に、休憩に出てきたガマールが、同僚に言いたいので、さっきのをもう一度正確に言ってくれと頼む。
+// 揺れ：「三千年たっても、引っ越しは書類なんだね」を、彼女が部屋の中で小声で言う。静けさを守る係のラアファトが、吹き出してしまう。
+//   部屋じゅうに見られたラアファトは、二人を部屋から出す（笑わせた人は外へ）。外で「笑うところじゃなかったかな」（前の稿から残した揺れ）。
+//   最後に、休憩に出てきたラアファトが、同僚に言いたいので、さっきのをもう一度正確に言ってくれと頼む。
 // 小話（sub N1）：パスポートは出ていない。運ぶのに要った山ほどの書類をフランス語でパスポールと呼んだのが元かもしれない。向こうの空港で、王としての軍の儀礼で迎えられた。
 // 噛み合いの選択は2回：
-//   1回目：九人目と言われて、彼女が小さくなる：〈ぼくも聞きたかった〉〈代わりにガマールに頭を下げる〉〈黙って隣でガラスの箱を見る〉
-//   2回目：外のベンチで「笑うところじゃなかったかな」：〈いちばん笑ってたのはガマールさん〉〈王さまは怒ってないと思う〉〈謝りに戻ろうか〉
+//   1回目：九人目と言われて、彼女が小さくなる：〈ぼくも聞きたかった〉〈代わりにラアファトに頭を下げる〉〈黙って隣でガラスの箱を見る〉
+//   2回目：外のベンチで「笑うところじゃなかったかな」：〈いちばん笑ってたのはラアファトさん〉〈王さまは怒ってないと思う〉〈謝りに戻ろうか〉
 // 段階で変わる所：入口の一言（段階3以上は「袖をつかむかも」）、最後の一言。
 // 人前の触れ合いは控えめ（物語の設計 0章の5）。ミイラを笑いや小道具にしない（笑うのは書類のことで、王のことではない）。
 // 部屋の作り（暗さ・階段など）は確かめていないので書かない。
@@ -24,7 +24,7 @@ INCLUDE modules.ink
 # title: 静かな部屋の笑い声
 # when: episode eg_cairo_main_gem
 # hint: 大エジプト博物館を見てから
-# person: eg_gamal
+# person: eg_raafat
 # background: eg_bg_cairo_nmec
 # speaker: narrator
 フスタートの国立エジプト文明博物館。広い展示室のガラスの箱に、壺や小さな像が、ゆったりと並んでいる。
@@ -57,7 +57,7 @@ INCLUDE modules.ink
 # speaker: heroine
 # reaction: heroine,shy,sweat
 ……あ。つい
-# speaker: eg_gamal
+# speaker: eg_raafat
 # unnamed
 それは、何の挨拶ですか
 # speaker: narrator
@@ -65,7 +65,7 @@ INCLUDE modules.ink
 # speaker: heroine
 # emotion: worried
 す、すみません。日本の……よその家に上がるときの、挨拶みたいなもので
-# speaker: eg_gamal
+# speaker: eg_raafat
 # unnamed
 ……そうですか。悪くない
 # speaker: narrator
@@ -74,18 +74,18 @@ INCLUDE modules.ink
 あの、一つだけ。この王さまって、パスポートを持って、飛行機でパリへ行ったんですよね
 # speaker: narrator
 男は目を閉じた。長い、長い息を吐いた。
-# speaker: eg_gamal
+# speaker: eg_raafat
 # unnamed
 今日、九人目です
 # speaker: heroine
 # reaction: heroine,surprised,sweat
 九人……
-# speaker: eg_gamal
+# speaker: eg_raafat
 # cutin: name
-ガマールです。この部屋の番をしています。……パスポートは、出ていません
-# speaker: eg_gamal
+ラアファトです。この部屋の番をしています。……パスポートは、出ていません
+# speaker: eg_raafat
 パリへ運ぶのに、書類が山ほど要った。それをフランス語で、パスポールと呼んだそうです。それで、話がふくらんだ
-# speaker: eg_gamal
+# speaker: eg_raafat
 本当にあったのは、向こうの空港で、王としての礼で迎えられたことです。兵隊が並んで
 # speaker: heroine
 # emotion: worried
@@ -97,7 +97,7 @@ INCLUDE modules.ink
         # speaker: heroine
         # reaction: heroine,exasperated,sweat
         それ、十人目になるだけだから……！
-        # speaker: eg_gamal
+        # speaker: eg_raafat
         十人目は、数えないでおきます
     - else:
         # speaker: narrator
@@ -105,10 +105,10 @@ INCLUDE modules.ink
         # speaker: heroine
         # emotion: smile
         じゃあ、二人で九人目。……半分ずつね
-        # speaker: eg_gamal
+        # speaker: eg_raafat
         九人目は、九人目です
     }
-* [代わりに、ガマールさんに頭を下げる # option: first_bow]
+* [代わりに、ラアファトさんに頭を下げる # option: first_bow]
     # profile: bold
     # memory: eg_cairo_date_nmec_memory
     { romance_result == "negative":
@@ -116,11 +116,11 @@ INCLUDE modules.ink
         # emotion: serious
         待って。わたしが聞いたんだから、謝るのは、わたし
         # speaker: narrator
-        彼女はこちらの前に半歩出て、もう一度、自分で頭を下げた。ガマールは、二人の頭を順に見た。
+        彼女はこちらの前に半歩出て、もう一度、自分で頭を下げた。ラアファトは、二人の頭を順に見た。
     - else:
         # speaker: narrator
-        彼女も慌てて、一緒に頭を下げた。二つ並んだお辞儀に、ガマールの眉が少し上がった。
-        # speaker: eg_gamal
+        彼女も慌てて、一緒に頭を下げた。二つ並んだお辞儀に、ラアファトの眉が少し上がった。
+        # speaker: eg_raafat
         日本の挨拶が、二つ。……今日は、多い日だ
     }
 * [黙って、彼女の隣でガラスの箱を見る # option: first_quiet]
@@ -135,15 +135,15 @@ INCLUDE modules.ink
         彼女は小さくうなずいて、こちらと並んだまま、しばらく何も言わずに王の箱の前に立っていた。
         # speaker: narrator
         # emotion: smile
-        ガマールも、もう何も言わなかった。部屋の静けさが、少しも気まずくなかった。
+        ラアファトも、もう何も言わなかった。部屋の静けさが、少しも気まずくなかった。
     }
 -
-# speaker: eg_gamal
+# speaker: eg_raafat
 2021年に、王たちはここへ引っ越してきました。夜の大通りを、金色の車で。治めた順に並んで
-# speaker: eg_gamal
+# speaker: eg_raafat
 わたしは、入口にいました。大砲が、二十一発鳴った
 # speaker: narrator
-ガマールは、それだけ言うと、また部屋の隅の自分の場所に戻った。
+ラアファトは、それだけ言うと、また部屋の隅の自分の場所に戻った。
 # speaker: narrator
 彼女は王の箱の前で、さっきの話を、口の中で転がしているようだった。それから、こちらに顔を寄せて、ささやいた。
 # speaker: heroine
@@ -153,8 +153,8 @@ INCLUDE modules.ink
 # pause: 600
 部屋の隅で、ぶふっ、と音がした。
 # speaker: narrator
-ガマールだった。口を押さえて、肩を震わせている。部屋じゅうの人が、いっせいに番の人を見た。
-# speaker: eg_gamal
+ラアファトだった。口を押さえて、肩を震わせている。部屋じゅうの人が、いっせいに番の人を見た。
+# speaker: eg_raafat
 ……っ、失礼。……お二人、外へ。笑わせる人は、外へ
 # speaker: narrator
 博物館の外に出ると、光がまぶしかった。並んで、ベンチに腰を下ろす。
@@ -163,7 +163,7 @@ INCLUDE modules.ink
 # speaker: heroine
 # emotion: worried
 ……笑うところじゃなかったかな。王さまの前だったのに
-* [「いちばん笑ってたのは、ガマールさんだよ」 # option: second_he_laughed]
+* [「いちばん笑ってたのは、ラアファトさんだよ」 # option: second_he_laughed]
     # profile: playful
     { romance_result == "negative":
         # speaker: heroine
@@ -205,25 +205,25 @@ INCLUDE modules.ink
     }
 -
 # speaker: narrator
-入口のほうから、制服の男が歩いてきた。ガマールだった。手に、紙の杯のお茶を持っている。
-# speaker: eg_gamal
+入口のほうから、制服の男が歩いてきた。ラアファトだった。手に、紙の杯のお茶を持っている。
+# speaker: eg_raafat
 休憩です
 # speaker: narrator
-ガマールは二人の前で止まると、少し咳払いをした。
-# speaker: eg_gamal
+ラアファトは二人の前で止まると、少し咳払いをした。
+# speaker: eg_raafat
 さっきの、書類の。……もう一度、言ってください。正確に。同僚に言いたいので
 # speaker: heroine
 # reaction: heroine,surprised,question
 え……
 # speaker: narrator
-彼女はこちらを見て、ガマールを見て、それから背筋を伸ばした。
+彼女はこちらを見て、ラアファトを見て、それから背筋を伸ばした。
 # speaker: heroine
 # emotion: teasing
 三千年たっても、引っ越しは書類なんですね
-# speaker: eg_gamal
+# speaker: eg_raafat
 ……三千年たっても。引っ越しは、書類。……ありがとう
 # speaker: narrator
-ガマールは口の中で二回くり返すと、お茶を持ったまま、真面目な顔で建物へ戻っていった。肩が、また少し揺れていた。
+ラアファトは口の中で二回くり返すと、お茶を持ったまま、真面目な顔で建物へ戻っていった。肩が、また少し揺れていた。
 # speaker: heroine
 # emotion: smile
 大砲で迎えられる引っ越し、いいな。わたしの引っ越しは、段ボールとガムテープだった

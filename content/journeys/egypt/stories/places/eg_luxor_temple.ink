@@ -100,8 +100,7 @@ INCLUDE modules.ink
 # reaction: heroine,exasperated,sweat
 えっ、そんなこと、一言も……
 # speaker: narrator
-# leave: eg_yusuf
-返事をする前に、ユースフは駅の方へ走っていった。振り返って、一度だけ手を合わせる。
+返事をする前に、ユースフは駅の方へ走っていった。振り返って、一度だけ胸に手を当てる。
 # speaker: enemy
 くわしいのかい
 # speaker: heroine

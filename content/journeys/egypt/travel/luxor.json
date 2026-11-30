@@ -3511,7 +3511,7 @@
       "cityId": "luxor",
       "placeId": "luxor_karnak",
       "category": "main",
-      "titleJa": "新しい習わし、古いスカラベ",
+      "titleJa": "番人の取り分",
       "activityMinutes": 120,
       "admissionCost": 1200
     },
@@ -3529,7 +3529,7 @@
       "cityId": "luxor",
       "placeId": "luxor_hatshepsut",
       "category": "main",
-      "titleJa": "割れた女王",
+      "titleJa": "九歳の仮説",
       "activityMinutes": 90,
       "admissionCost": 880
     },
@@ -3538,7 +3538,7 @@
       "cityId": "luxor",
       "placeId": "luxor_temple",
       "category": "main",
-      "titleJa": "神さまに姿を貸した王",
+      "titleJa": "外から見てきた神殿",
       "activityMinutes": 105,
       "admissionCost": 1000
     },
@@ -3547,7 +3547,7 @@
       "cityId": "luxor",
       "placeId": "luxor_hatshepsut",
       "category": "date",
-      "titleJa": "女王の付けひげ",
+      "titleJa": "付けひげの命令",
       "activityMinutes": 75,
       "admissionCost": 880
     },
@@ -3573,7 +3573,7 @@
       "cityId": "luxor",
       "placeId": "luxor_deir_el_medina",
       "category": "main",
-      "titleJa": "私たちは飢えている",
+      "titleJa": "一礼で終わる劇",
       "activityMinutes": 90,
       "admissionCost": 440
     }

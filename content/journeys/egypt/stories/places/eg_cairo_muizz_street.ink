@@ -65,7 +65,6 @@ INCLUDE modules.ink
 # emotion: teasing
 ……持っちゃった。前、わたしが持つね。後ろ、お願い
 # speaker: narrator
-# leave: eg_hanan
 二人で布の両端を抱えて、人の流れに入った。前を彼女が、後ろをこちらが。間に、布が一本、橋のように渡っている。
 # speaker: narrator
 子どもが二人、きゃあきゃあ言いながら布の下をくぐっていった。三人目は、くぐる途中で止まって、布にぶら下がろうとした。
@@ -128,7 +127,7 @@ INCLUDE modules.ink
     - else:
         # speaker: heroine
         # emotion: smile
-        うん。持っちゃったの、わたしだし。……昔、ここで働かされた人たちにも、言えたらよかったのにね。これは無理やりじゃない、って
+        うん。持っちゃったの、わたしだし。……昔、ここで働かされた人たちは、そうは言えなかったんだよね
     }
 -
 # speaker: narrator

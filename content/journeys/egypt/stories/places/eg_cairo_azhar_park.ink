@@ -254,7 +254,6 @@ INCLUDE modules.ink
     }
 -
 # speaker: narrator
-# leave: eg_sherif
 撮り終えた三人が、壁の前で荷物をまとめている。ヤスミーンが、こちらに小さく手を振った。
 # speaker: heroine
 # emotion: smile

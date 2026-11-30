@@ -327,8 +327,6 @@ INCLUDE modules.ink
     # speaker: eg_cairo_museum_gardener
     # unnamed
     それなら、いい
-    # speaker: narrator
-    男は、張っていた原稿の端から、やっと手を離した。
 * [ひまわりの種を、一粒もらう # option: museum_take_seed]
     # speaker: narrator
     手のひらを出すと、男は袋を傾けて、三粒落としてくれた。塩がきいていた。
@@ -341,6 +339,8 @@ INCLUDE modules.ink
     # speaker: narrator
     受け取ったグラスは、まだ熱かった。エドマンドの指先が、少し赤くなっていた。
 -
+# speaker: narrator
+掃除係の男は、張っていた原稿の端から、やっと手を離した。{heroine_name}の手のひらに、紙の跡が赤く残っていた。
 # speaker: enemy
 あなた、お名前は。……本の謝辞に書かせてほしい。三日続けて、わたしの呪いを片づけてくれた人として
 # speaker: eg_cairo_museum_gardener

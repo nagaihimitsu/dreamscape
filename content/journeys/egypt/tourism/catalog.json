@@ -593,7 +593,7 @@
       "cityId": "luxor",
       "nameJa": "ハトシェプスト女王葬祭殿",
       "nameEn": "Temple of Hatshepsut",
-      "descriptionJa": "崖の前の段々の葬祭殿。中段のテラスで、九歳の女の子が泣きそうな顔をしている。父親は、壊された女王の像の話をしていた。",
+      "descriptionJa": "崖の前の段々の葬祭殿。中段のテラスで、九歳の女の子が父親に怒っている。父親は、壊された女王の像の話を、娘の話より先に終わらせてしまう。",
       "imageAssetId": "eg_img_luxor_hatshepsut",
       "guideStoryId": "places/eg_luxor_hatshepsut.eg_luxor_hatshepsut_guide",
       "battleId": "eg_luxor_special_c_hatshepsut",
@@ -1809,7 +1809,7 @@
       "landmarkId": "luxor_hatshepsut",
       "kind": "document",
       "titleJa": "割れた所",
-      "descriptionJa": "トトメス3世の時代に壊された女王の像は、首・腰・ひざという、折れやすい所で割られている（2025年の研究。1922〜28年の発掘の記録を見直した）。",
+      "descriptionJa": "トトメス3世の時代に壊された女王の像は、首・腰・ひざで割られている（2025年の研究。1922〜28年の発掘の記録を見直した）。",
       "factId": "eg_fact_luxor_hatshepsut_break_points",
       "relatedQuestionIds": [
         "eg_luxor_hatshepsut_broken_statues"
@@ -1831,7 +1831,7 @@
       "landmarkId": "luxor_hatshepsut",
       "kind": "document",
       "titleJa": "像の力を止める扱い",
-      "descriptionJa": "首・腰・ひざで割る壊し方は、エジプト学で像の「不活性化」と呼ばれる。像の力を止める扱いで、エジプトの歴史を通じて、ほかの多くの王の像にも行われた。",
+      "descriptionJa": "エジプト学で、像の「不活性化」と呼ばれる扱いがある。像を、折れやすい所で割って、像の力を止める（働かなくする）。エジプトの歴史を通じて、多くの王の像に行われた。",
       "factId": "eg_fact_luxor_hatshepsut_ritual",
       "relatedQuestionIds": [
         "eg_luxor_hatshepsut_broken_statues"
@@ -1913,7 +1913,7 @@
       "landmarkId": "luxor_deir_el_medina",
       "kind": "document",
       "titleJa": "墓の書記の記録（トリノのパピルス）",
-      "descriptionJa": "ラムセス3世の29年、職人たちの配給が止まった。墓の書記が書いた記録には、作業班が見張りの所を「私たちは飢えている！」と叫んで通り、トトメス3世の葬祭殿の裏に座り込んだ、とある。今はイタリアのトリノのエジプト博物館にある。",
+      "descriptionJa": "ラムセス3世の29年、職人たちの配給が止まった。墓の書記が書いた記録には、作業班が仕事をやめ、見張りの所を叫びながら通り、トトメス3世の葬祭殿の裏に座り込んで、払われていない穀物を求めた、とある。今はイタリアのトリノのエジプト博物館にある。",
       "factId": "eg_fact_luxor_deir_strike_papyrus",
       "relatedQuestionIds": [
         "eg_luxor_deir_el_medina_we_are_hungry"
