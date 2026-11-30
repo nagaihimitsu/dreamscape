@@ -60,7 +60,7 @@
           "meaning": "埋もれた"
         }
       ],
-      "hintJa": "この辺りは、ずっと昔、ナイルのそばの要塞だった。その要塞の名は、遠い国の都と同じ。",
+      "hintJa": "この地区には、教会より古い、ローマの時代の石の壁が、いまも地面から顔を出している。",
       "correctExplanationJa": "吊り下げ教会は、ローマ時代の要塞「バビロン」の門の塔の上に建ち、身廊が通路の上に架かっています。29段の階段から、昔の旅人は「階段の教会」とも呼びました。ローマ時代から地面が高くなったので、塔の多くは土に埋まり、今は「吊り下がって」いるようには見えにくくなっています。エジプトの「バビロン」の名は、前6世紀にペルシア人が築いた砦の集落がそう呼ばれたことに始まります。",
       "incorrectExplanationJa": "教会が乗っているのは杭や古い教会ではなく、ローマ時代の要塞「バビロン」の門の塔です。身廊が通路の上に架かっているので「吊り下げ」と呼ばれます。",
       "sources": [
@@ -192,8 +192,171 @@
       }
     },
     {
+      "id": "eg_cairo_coptic_ark_ceiling",
+      "questionEn": "'Look up,' she says quietly. 'This wooden ceiling was made to look like something.' What was it made to look like?",
+      "options": [
+        {
+          "id": "A",
+          "textEn": "Noah's ark, the great boat from the story of the flood."
+        },
+        {
+          "id": "B",
+          "textEn": "The night sky over the desert, with a star for each saint."
+        },
+        {
+          "id": "C",
+          "textEn": "The inside of a tent, like the ones desert travelers used."
+        }
+      ],
+      "correctOptionId": "A",
+      "vocabularyJa": [
+        {
+          "word": "look up",
+          "meaning": "見上げる"
+        },
+        {
+          "word": "wooden",
+          "meaning": "木の"
+        },
+        {
+          "word": "ceiling",
+          "meaning": "天井"
+        },
+        {
+          "word": "Noah's ark",
+          "meaning": "ノアの方舟"
+        },
+        {
+          "word": "flood",
+          "meaning": "洪水"
+        },
+        {
+          "word": "saint",
+          "meaning": "聖人"
+        },
+        {
+          "word": "tent",
+          "meaning": "テント"
+        },
+        {
+          "word": "travelers",
+          "meaning": "旅人たち"
+        }
+      ],
+      "hintJa": "天井の板は、ゆるい弧を描いて、両側へ下りていく。その形を、上下さかさまにして思い浮かべて。",
+      "correctExplanationJa": "観光考古省の案内によれば、吊り下げ教会の木の天井は、ノアの方舟に似せて造られました。人々を乗せて洪水を渡った舟の腹の中で、人々が祈っていることになります。",
+      "incorrectExplanationJa": "天井は星空でも、テントの内側でもありません。観光考古省の案内では、吊り下げ教会の木の天井は、ノアの方舟に似せて造られた、とされています。",
+      "sources": [
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "The Hanging Church",
+          "url": "https://egymonuments.gov.eg/en/monuments/the-hanging-church",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "「The church's ceiling was made to look like Noah's Ark.」木の半円の天井。"
+        }
+      ],
+      "difficulty": "easy",
+      "levels": {
+        "A2": {
+          "questionEn": "'Look up,' she says. 'The wood up there looks like something.' What does the ceiling look like?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "Noah's ark, the big boat in the flood story."
+            },
+            {
+              "id": "B",
+              "textEn": "The night sky, with a star for each saint."
+            },
+            {
+              "id": "C",
+              "textEn": "The inside of a big desert tent."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "look up",
+              "meaning": "見上げる"
+            },
+            {
+              "word": "ceiling",
+              "meaning": "天井"
+            },
+            {
+              "word": "Noah's ark",
+              "meaning": "ノアの方舟"
+            },
+            {
+              "word": "flood",
+              "meaning": "洪水"
+            },
+            {
+              "word": "saint",
+              "meaning": "聖人"
+            },
+            {
+              "word": "tent",
+              "meaning": "テント"
+            }
+          ]
+        },
+        "B2": {
+          "questionEn": "'Look up,' she murmurs. 'This wooden ceiling was designed to resemble something.' What was it designed to resemble?",
+          "options": [
+            {
+              "id": "A",
+              "textEn": "Noah's ark, the vessel from the story of the great flood."
+            },
+            {
+              "id": "B",
+              "textEn": "The desert night sky, with a star for every saint."
+            },
+            {
+              "id": "C",
+              "textEn": "The interior of a tent used by desert travelers."
+            }
+          ],
+          "vocabularyJa": [
+            {
+              "word": "murmurs",
+              "meaning": "ささやく"
+            },
+            {
+              "word": "ceiling",
+              "meaning": "天井"
+            },
+            {
+              "word": "resemble",
+              "meaning": "〜に似る"
+            },
+            {
+              "word": "Noah's ark",
+              "meaning": "ノアの方舟"
+            },
+            {
+              "word": "vessel",
+              "meaning": "船"
+            },
+            {
+              "word": "flood",
+              "meaning": "洪水"
+            },
+            {
+              "word": "saint",
+              "meaning": "聖人"
+            },
+            {
+              "word": "interior",
+              "meaning": "内側"
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "eg_cairo_coptic_geniza",
-      "questionEn": "'Let me tell you about papers nobody could throw away,' she says. In the storeroom of the nearby synagogue, why were old writings kept for centuries?",
+      "questionEn": "'Near here, in the synagogue, there was a storeroom where nobody threw away a single paper,' she says without looking up. Why were the old writings kept there for centuries?",
       "options": [
         {
           "id": "A",
@@ -211,16 +374,16 @@
       "correctOptionId": "C",
       "vocabularyJa": [
         {
-          "word": "throw away",
-          "meaning": "捨てる"
+          "word": "synagogue",
+          "meaning": "シナゴーグ（ユダヤ教の会堂）"
         },
         {
           "word": "storeroom",
           "meaning": "物置"
         },
         {
-          "word": "synagogue",
-          "meaning": "シナゴーグ（ユダヤ教の会堂）"
+          "word": "threw away",
+          "meaning": "捨てた"
         },
         {
           "word": "centuries",
@@ -228,16 +391,16 @@
         },
         {
           "word": "rabbis",
-          "meaning": "ラビ（ユダヤ教の先生）"
+          "meaning": "ラビたち"
         },
         {
           "word": "tax",
           "meaning": "税"
         }
       ],
-      "hintJa": "そこには、祈りの本だけでなく、帳簿も、子どもの練習帳もあった。紙そのものより、紙に書かれているかもしれない言葉が大事だった。",
+      "hintJa": "しまわれていたのは、祈りの本だけではなかった。大事にされたのは、紙の値打ちではなかった。",
       "correctExplanationJa": "近くのベン・エズラ・シナゴーグの物置（ゲニザ）は、神の名が書かれているかもしれない古い書き物をしまう場所でした。捨てることができなかったので、祈りの本も、商人の帳簿も、手紙も、子どもの練習帳も、850年分積み重なりました。いまは約40万点がケンブリッジ大学にあり、中にはイタリアより早い複式簿記の帳簿もありました。",
-      "incorrectExplanationJa": "税の書類を守る決まりや、お金の隠し場所だったからではありません。神の名が書かれているかもしれない紙は、捨てることができなかったのです。だから850年分の書き物が積み重なりました。",
+      "incorrectExplanationJa": "町がお金を払ったのでも、隠し場所だったのでもありません。神の名が書かれているかもしれない書き物は、捨てることができなかった。だから祈りの本も、商人の帳簿も、手紙も、子どもの練習帳も、850年分ここに積み重なりました。",
       "sources": [
         {
           "publisher": "Ministry of Tourism and Antiquities (egymonuments.gov.eg)",
@@ -267,7 +430,7 @@
       "difficulty": "medium",
       "levels": {
         "A2": {
-          "questionEn": "'I will tell you about papers no one could throw away,' she says. Why did the old synagogue keep its old papers?",
+          "questionEn": "'Near here, people kept every old paper in a room at the synagogue,' she says. Why did they keep them for hundreds of years?",
           "options": [
             {
               "id": "A",
@@ -284,16 +447,16 @@
           ],
           "vocabularyJa": [
             {
-              "word": "throw away",
-              "meaning": "捨てる"
-            },
-            {
               "word": "synagogue",
               "meaning": "シナゴーグ（ユダヤ教の会堂）"
             },
             {
+              "word": "hundreds of years",
+              "meaning": "何百年も"
+            },
+            {
               "word": "rabbis",
-              "meaning": "ラビ（ユダヤ教の先生）"
+              "meaning": "ラビたち"
             },
             {
               "word": "tax",
@@ -302,7 +465,7 @@
           ]
         },
         "B2": {
-          "questionEn": "'Let me tell you about papers no one dared discard,' she says. Why did writings accumulate for centuries in the nearby synagogue's storeroom?",
+          "questionEn": "'In the nearby synagogue there was a storeroom where not a single paper was ever discarded,' she says, her eyes on her work. Why were the old writings preserved there for centuries?",
           "options": [
             {
               "id": "A",
@@ -319,18 +482,6 @@
           ],
           "vocabularyJa": [
             {
-              "word": "dared",
-              "meaning": "あえて〜した"
-            },
-            {
-              "word": "discard",
-              "meaning": "捨てる"
-            },
-            {
-              "word": "accumulate",
-              "meaning": "たまる"
-            },
-            {
               "word": "synagogue",
               "meaning": "シナゴーグ（ユダヤ教の会堂）"
             },
@@ -339,8 +490,16 @@
               "meaning": "物置"
             },
             {
+              "word": "discarded",
+              "meaning": "捨てられた"
+            },
+            {
+              "word": "preserved",
+              "meaning": "保存された"
+            },
+            {
               "word": "rabbis",
-              "meaning": "ラビ（ユダヤ教の先生）"
+              "meaning": "ラビたち"
             },
             {
               "word": "preserve",
@@ -356,178 +515,7 @@
             },
             {
               "word": "bear",
-              "meaning": "（文字を）記している"
-            },
-            {
-              "word": "discarded",
-              "meaning": "捨てられた"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "eg_cairo_coptic_moses_well",
-      "questionEn": "'Behind the synagogue there is a well with a fence around it,' she says. What does local tradition say about this well?",
-      "options": [
-        {
-          "id": "A",
-          "textEn": "Baby Moses was found here, and Mary drew water here for Jesus."
-        },
-        {
-          "id": "B",
-          "textEn": "A sultan drank from it here before a great battle."
-        },
-        {
-          "id": "C",
-          "textEn": "A Roman soldier hid a treasure in it that was never found."
-        }
-      ],
-      "correctOptionId": "A",
-      "vocabularyJa": [
-        {
-          "word": "synagogue",
-          "meaning": "シナゴーグ（ユダヤ教の会堂）"
-        },
-        {
-          "word": "well",
-          "meaning": "井戸"
-        },
-        {
-          "word": "fence",
-          "meaning": "柵"
-        },
-        {
-          "word": "local tradition",
-          "meaning": "土地の言い伝え"
-        },
-        {
-          "word": "Moses",
-          "meaning": "モーセ"
-        },
-        {
-          "word": "drew water",
-          "meaning": "水を汲んだ"
-        },
-        {
-          "word": "sultan",
-          "meaning": "スルタン（君主）"
-        },
-        {
-          "word": "treasure",
-          "meaning": "宝"
-        }
-      ],
-      "hintJa": "ここはシナゴーグの裏。そして、ここは聖家族の逃避の言い伝えが残る地区。二つの信仰の物語が重なる。",
-      "correctExplanationJa": "土地の言い伝えでは、ここは赤ん坊のモーセが母に隠され、姉ミリアムに見守られて、ファラオの娘に拾われた場所。そして、マリアが幼いイエスを洗う水を汲んだ場所でもあります。一つの井戸に、ユダヤ教とキリスト教の二つの物語が重なっています。",
-      "incorrectExplanationJa": "この井戸に重なるのは、スルタンや宝の話ではありません。土地の言い伝えでは、赤ん坊のモーセが拾われた場所であり、マリアが幼いイエスを洗う水を汲んだ場所でもあります。",
-      "sources": [
-        {
-          "publisher": "Wikipedia",
-          "title": "Ben Ezra Synagogue",
-          "url": "https://en.wikipedia.org/wiki/Ben_Ezra_Synagogue",
-          "checkedAt": "2026-11-29",
-          "claimType": "legend",
-          "claimJa": "裏の中庭の「Well of Moses」。土地の言い伝えで、モーセが隠されファラオの娘に拾われた場所、マリアがイエスを洗う水を汲んだ場所。"
-        }
-      ],
-      "difficulty": "medium",
-      "levels": {
-        "A2": {
-          "questionEn": "'There is an old well behind the synagogue,' she says. What do people here say about it?",
-          "options": [
-            {
-              "id": "A",
-              "textEn": "Baby Moses was found here, and Mary got water here for Jesus."
-            },
-            {
-              "id": "B",
-              "textEn": "A great sultan drank water from it before a big battle."
-            },
-            {
-              "id": "C",
-              "textEn": "A Roman soldier hid his gold in it, and no one ever found it."
-            }
-          ],
-          "vocabularyJa": [
-            {
-              "word": "well",
-              "meaning": "井戸"
-            },
-            {
-              "word": "synagogue",
-              "meaning": "シナゴーグ（ユダヤ教の会堂）"
-            },
-            {
-              "word": "Moses",
-              "meaning": "モーセ"
-            },
-            {
-              "word": "sultan",
-              "meaning": "スルタン（君主）"
-            },
-            {
-              "word": "battle",
-              "meaning": "戦い"
-            }
-          ]
-        },
-        "B2": {
-          "questionEn": "'Behind the synagogue lies a fenced well,' she says. What does local tradition tell of it?",
-          "options": [
-            {
-              "id": "A",
-              "textEn": "Here the infant Moses was found, and here Mary drew water to bathe Jesus."
-            },
-            {
-              "id": "B",
-              "textEn": "A sultan drank from it on the eve of a great battle."
-            },
-            {
-              "id": "C",
-              "textEn": "A Roman soldier concealed treasure in it that has never been recovered."
-            }
-          ],
-          "vocabularyJa": [
-            {
-              "word": "synagogue",
-              "meaning": "シナゴーグ（ユダヤ教の会堂）"
-            },
-            {
-              "word": "fenced",
-              "meaning": "柵で囲まれた"
-            },
-            {
-              "word": "well",
-              "meaning": "井戸"
-            },
-            {
-              "word": "local tradition",
-              "meaning": "土地の言い伝え"
-            },
-            {
-              "word": "infant",
-              "meaning": "赤ん坊"
-            },
-            {
-              "word": "Moses",
-              "meaning": "モーセ"
-            },
-            {
-              "word": "bathe",
-              "meaning": "洗う、入浴させる"
-            },
-            {
-              "word": "on the eve of",
-              "meaning": "〜の前夜に"
-            },
-            {
-              "word": "concealed",
-              "meaning": "隠した"
-            },
-            {
-              "word": "recovered",
-              "meaning": "取り戻された"
+              "meaning": "（名などを）記す"
             }
           ]
         }

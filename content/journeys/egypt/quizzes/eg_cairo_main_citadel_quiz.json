@@ -56,7 +56,7 @@
           "meaning": "ルクソール神殿"
         }
       ],
-      "hintJa": "その品は、いまパリの広場に立っている。もとはルクソールにあった、とても古い石。",
+      "hintJa": "エジプトは、時計よりずっと古い時代の物を差し出した。",
       "correctExplanationJa": "時計は1846年ごろ、フランス王ルイ・フィリップから贈られました。その代わりにエジプトが渡したのが、ルクソール神殿のオベリスク。いまパリのコンコルド広場に立っています。時計は長く動かず、後にファルーク王が修理させました。三千年の石の柱と、止まった時計の取り替えっこです。",
       "incorrectExplanationJa": "エジプトが渡したのは馬でも玉座でもなく、ルクソール神殿のオベリスクでした。いまパリのコンコルド広場に立っています。時計は長く動かず、後にファルーク王が直させました。",
       "sources": [
@@ -211,7 +211,7 @@
           "meaning": "乗っ取った"
         }
       ],
-      "hintJa": "招かれた長たちは、もてなされてから、細い坂道を下っていった。その先の門で。",
+      "hintJa": "式は、もてなしの形をしていた。長たちが坂を下りきった所で、それが変わった。",
       "correctExplanationJa": "1811年3月1日、ムハンマド・アリーは、息子の出陣を祝う式にマムルークの長たちを城塞へ招きました。長たちはコーヒーでもてなされ、列を作って細い坂道を下りました。門に着いたとき門が閉められ、両側の壁と屋根の上から兵が撃ちました。逃れた者は、ほとんどいなかったと伝えられます。",
       "incorrectExplanationJa": "長たちは、称号や贈り物を受け取って帰ったのでも、城塞に立てこもったのでもありません。坂を下りて門に着いたとき、門が閉められ、壁と屋根の上から撃たれました。逃れた者は、ほとんどいなかったと伝えられます。",
       "sources": [
@@ -332,7 +332,7 @@
     },
     {
       "id": "eg_cairo_citadel_one_survivor",
-      "questionEn": "'They say one man got away,' he says. How does the famous story describe his escape?",
+      "questionEn": "'One man got away!' the old guard says, holding invisible reins. How does the famous story describe his escape?",
       "options": [
         {
           "id": "A",
@@ -351,7 +351,19 @@
       "vocabularyJa": [
         {
           "word": "got away",
-          "meaning": "逃げ延びた"
+          "meaning": "逃げた"
+        },
+        {
+          "word": "guard",
+          "meaning": "警備員"
+        },
+        {
+          "word": "invisible",
+          "meaning": "目に見えない"
+        },
+        {
+          "word": "reins",
+          "meaning": "手綱"
         },
         {
           "word": "describe",
@@ -367,10 +379,10 @@
         },
         {
           "word": "guards",
-          "meaning": "見張りの兵"
+          "meaning": "番兵たち"
         }
       ],
-      "hintJa": "よく語られるのは、いちばん劇的な話。城壁の高さを思い出して。",
+      "hintJa": "心づけをもらう話し手が好むのは、聞いた人が忘れられない話。",
       "correctExplanationJa": "言い伝えでは、一人のマムルークが馬ごと城壁から跳び下り、馬は死んだが本人は助かった、と語られます。けれど別の話では、彼は遅れて門の外で待っていて、裏切りに気づいて逃げ、シリアへ渡りました。劇的な方が覚えられ、地味な方が本当かもしれません。",
       "incorrectExplanationJa": "よく語られる言い伝えでは、彼は馬ごと城壁から跳び下りて助かりました。ただ別の話では、門の外で待っていて、異変に気づいて逃げた、とも伝わります。",
       "sources": [
@@ -386,7 +398,7 @@
       "difficulty": "medium",
       "levels": {
         "A2": {
-          "questionEn": "'People say one man got away,' he says. In the famous story, how did he get away?",
+          "questionEn": "'One man got away!' the old guard says. In the famous story, how did he get away?",
           "options": [
             {
               "id": "A",
@@ -407,17 +419,21 @@
               "meaning": "逃げた"
             },
             {
+              "word": "guard",
+              "meaning": "警備員"
+            },
+            {
               "word": "mosque",
               "meaning": "モスク"
             },
             {
               "word": "guards",
-              "meaning": "見張りの兵"
+              "meaning": "番兵たち"
             }
           ]
         },
         "B2": {
-          "questionEn": "'Legend has it that a single man escaped,' he says. How does the popular tale describe his flight?",
+          "questionEn": "'Legend has it that a single man escaped!' the old guard declares, gripping invisible reins. How does the popular tale describe his flight?",
           "options": [
             {
               "id": "A",
@@ -435,11 +451,23 @@
           "vocabularyJa": [
             {
               "word": "legend has it",
-              "meaning": "言い伝えによれば"
+              "meaning": "言い伝えでは"
+            },
+            {
+              "word": "declares",
+              "meaning": "言い放つ"
+            },
+            {
+              "word": "gripping",
+              "meaning": "握りしめて"
+            },
+            {
+              "word": "reins",
+              "meaning": "手綱"
             },
             {
               "word": "tale",
-              "meaning": "話"
+              "meaning": "物語"
             },
             {
               "word": "flight",
@@ -447,7 +475,7 @@
             },
             {
               "word": "concealed",
-              "meaning": "隠した"
+              "meaning": "隠れた"
             },
             {
               "word": "nightfall",

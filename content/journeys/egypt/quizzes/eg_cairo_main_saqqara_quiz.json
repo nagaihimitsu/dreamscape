@@ -6,7 +6,7 @@
   "questions": [
     {
       "id": "eg_cairo_saqqara_real_imhotep",
-      "questionEn": "'Tourists keep asking me where the movie villain Imhotep is buried,' the student sighs. Who was the real Imhotep?",
+      "questionEn": "A tourist in a mummy T-shirt asks you, 'Where is Imhotep buried? The bad guy from the movie!' Who was the real Imhotep?",
       "options": [
         {
           "id": "A",
@@ -24,16 +24,20 @@
       "correctOptionId": "A",
       "vocabularyJa": [
         {
-          "word": "villain",
-          "meaning": "悪役"
+          "word": "tourist",
+          "meaning": "観光客"
+        },
+        {
+          "word": "mummy",
+          "meaning": "ミイラ"
         },
         {
           "word": "Imhotep",
           "meaning": "イムホテプ"
         },
         {
-          "word": "sighs",
-          "meaning": "ため息をつく"
+          "word": "buried",
+          "meaning": "葬られた"
         },
         {
           "word": "minister",
@@ -56,7 +60,7 @@
           "meaning": "罰"
         }
       ],
-      "hintJa": "後の時代、彼は医の神としてまつられた。でも、本人が医者だった証拠は？ この階段ピラミッドの前で考えてみて。",
+      "hintJa": "神としてまつられたのは、死んでずっと後のこと。生きていたころの彼の仕事は、いまあなたが立っている台地に残っている。",
       "correctExplanationJa": "イムホテプはジェセル王の大臣（宰相）で、多くの学者がこの階段ピラミッドの設計者と考えています（像の台座の称号と、「石で建てることを発明した」という後の伝えが根拠）。死後に少しずつ神としてまつられ、医の神アスクレピオスと同じだと見なされましたが、本人が医者だった証拠はありません。映画の悪役の名は、石で建てることを始めた人の名でした。",
       "incorrectExplanationJa": "本物のイムホテプは、ジェセル王の大臣で、この階段ピラミッドを設計したと多くの学者が考える人です。のちに医の神としてまつられましたが、医者だった証拠はなく、呪いをかけた神官でもありません。",
       "sources": [
@@ -88,7 +92,7 @@
       "difficulty": "medium",
       "levels": {
         "A2": {
-          "questionEn": "'People always ask me where the movie bad guy Imhotep is,' the student says. Who was the real Imhotep?",
+          "questionEn": "A man in a mummy T-shirt asks, 'Where is Imhotep's tomb? The bad man from the movie!' Who was the real Imhotep?",
           "options": [
             {
               "id": "A",
@@ -105,12 +109,16 @@
           ],
           "vocabularyJa": [
             {
-              "word": "bad guy",
-              "meaning": "悪役"
+              "word": "mummy",
+              "meaning": "ミイラ"
             },
             {
               "word": "Imhotep",
               "meaning": "イムホテプ"
+            },
+            {
+              "word": "tomb",
+              "meaning": "墓"
             },
             {
               "word": "officer",
@@ -135,7 +143,7 @@
           ]
         },
         "B2": {
-          "questionEn": "'Visitors constantly ask where the film villain Imhotep lies,' the student sighs. Who was the historical Imhotep?",
+          "questionEn": "A tourist in a mummy T-shirt wants to know where the film villain Imhotep is buried. Who, in fact, was the historical Imhotep?",
           "options": [
             {
               "id": "A",
@@ -152,8 +160,8 @@
           ],
           "vocabularyJa": [
             {
-              "word": "constantly",
-              "meaning": "絶えず"
+              "word": "mummy",
+              "meaning": "ミイラ"
             },
             {
               "word": "villain",
@@ -162,6 +170,10 @@
             {
               "word": "Imhotep",
               "meaning": "イムホテプ"
+            },
+            {
+              "word": "in fact",
+              "meaning": "実際には"
             },
             {
               "word": "historical",
@@ -173,7 +185,7 @@
             },
             {
               "word": "physician",
-              "meaning": "医者"
+              "meaning": "医師"
             },
             {
               "word": "crowned",
@@ -181,7 +193,7 @@
             },
             {
               "word": "entombed",
-              "meaning": "葬られた、閉じ込められた"
+              "meaning": "葬られた"
             },
             {
               "word": "Djoser's",
@@ -197,7 +209,7 @@
     },
     {
       "id": "eg_cairo_saqqara_dummy_chapels",
-      "questionEn": "'There are doors carved on these chapels, but you can't go inside,' he says. Why were they built?",
+      "questionEn": "'Why are there so many doors that don't open?' a girl asks. These chapels have doors carved on them, but you can't go inside. Why were they built?",
       "options": [
         {
           "id": "A",
@@ -232,10 +244,10 @@
         },
         {
           "word": "renewal",
-          "meaning": "再生、若返り"
+          "meaning": "若返り、再生"
         }
       ],
-      "hintJa": "扉は彫ってあるのに、中には何もない。生きている人のための建物ではないとしたら？",
+      "hintJa": "扉は彫ってあるのに、奥に部屋はない。この中庭を使う者は、扉を開ける必要がなかった。",
       "correctExplanationJa": "中庭の礼拝堂の多くは、中身のない見せかけの建物です。王が長く治めたときに行う若返りの祭り（ヘブ・セド）を、死んだ後もあの世で行うための舞台だったと考えられています。南の墓では、いちばん腕のよい青いタイルの装飾が、いちばん暗くて誰も入らない場所にありました。生きている人に見せるためではなかったのです。",
       "incorrectExplanationJa": "店でも、働き手の家でもありません。多くは中身のない見せかけの建物で、死んだ王があの世で若返りの祭り（ヘブ・セド）を行うための舞台だったと考えられています。",
       "sources": [
@@ -251,7 +263,7 @@
       "difficulty": "medium",
       "levels": {
         "A2": {
-          "questionEn": "'These little buildings have doors, but you can't go in,' he says. Why did people build them?",
+          "questionEn": "'Why are there so many doors that don't open?' a girl asks. These little buildings have doors, but you can't go in. Why did people build them?",
           "options": [
             {
               "id": "A",
@@ -277,12 +289,12 @@
             },
             {
               "word": "workers",
-              "meaning": "働き手"
+              "meaning": "職人たち"
             }
           ]
         },
         "B2": {
-          "questionEn": "'These chapels bear carved doors, yet none can be entered,' he observes. What was their purpose?",
+          "questionEn": "'Why are there so many doors that never open?' a girl asks. These chapels bear carved doors, yet none can be entered. What was their purpose?",
           "options": [
             {
               "id": "A",
@@ -300,11 +312,7 @@
           "vocabularyJa": [
             {
               "word": "bear",
-              "meaning": "（印・模様を）持つ"
-            },
-            {
-              "word": "observes",
-              "meaning": "述べる"
+              "meaning": "（印などを）帯びる"
             },
             {
               "word": "purpose",
@@ -324,7 +332,7 @@
             },
             {
               "word": "lodgings",
-              "meaning": "宿、住まい"
+              "meaning": "宿舎"
             }
           ]
         }
@@ -332,7 +340,7 @@
     },
     {
       "id": "eg_cairo_saqqara_curse_for_priests",
-      "questionEn": "'Real curse texts are here at Saqqara, not in Tutankhamun's tomb,' he says. Who do experts think these old curses were mainly for?",
+      "questionEn": "'A real curse, like Tutankhamun's?' the girl asks. Real curse texts are found here at Saqqara, not in Tutankhamun's tomb. Who do experts think these old curses were mainly for?",
       "options": [
         {
           "id": "A",
@@ -382,7 +390,7 @@
           "meaning": "清らかな"
         }
       ],
-      "hintJa": "泥棒への脅しなら、もっと目立つ所に書きそう。墓をいちばんよく出入りしたのは、誰？",
+      "hintJa": "怖がらせたい相手と、守ってほしい相手は、同じとはかぎらない。",
       "correctExplanationJa": "本物の墓の呪いの文はごくまれで、多くは古王国時代の私人の墓にあります。サッカラのケンティカ・イケヒの墓の文もその一つ。泥棒への警告というより、墓を世話する神官（カーの神官）に向けて、墓を大切に守り、清らかに保てと求めたものらしい、と考えられています。ツタンカーメンの墓には、呪いの文は彫られていませんでした。",
       "incorrectExplanationJa": "古い墓の呪いの文は、泥棒や王の敵より、墓を世話する神官に向けて、墓を守り清らかに保てと求めたものらしい、と考えられています。サッカラのケンティカ・イケヒの墓の文がその例です。",
       "sources": [
@@ -406,7 +414,7 @@
       "difficulty": "hard",
       "levels": {
         "A2": {
-          "questionEn": "'The real curse words are here, not in Tutankhamun's tomb,' he says. Who do experts think they were for?",
+          "questionEn": "'A real curse, like Tutankhamun's?' the girl asks. The real curse words are here, not in Tutankhamun's tomb. Who do experts think they were for?",
           "options": [
             {
               "id": "A",
@@ -445,7 +453,7 @@
           ]
         },
         "B2": {
-          "questionEn": "'Genuine tomb curses are found here at Saqqara, not in Tutankhamun's tomb,' he notes. To whom do scholars believe they were chiefly addressed?",
+          "questionEn": "'A genuine curse, like Tutankhamun's?' the girl asks. Real tomb curses are found here at Saqqara, not in Tutankhamun's tomb. To whom do scholars believe they were chiefly addressed?",
           "options": [
             {
               "id": "A",

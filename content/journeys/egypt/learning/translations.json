@@ -315,7 +315,7 @@
     },
     "eg_cairo_gem_meteorite_dagger": {
       "source": {
-        "questionEn": "He points to a small dagger from Tutankhamun's tomb. 'Iron was rare in his time,' he says. Where did this iron come from?",
+        "questionEn": "'In this museum there is a small dagger from Tutankhamun's tomb,' the young restorer says. 'Iron was rare in his time.' Where did its iron come from?",
         "options": [
           {
             "id": "A",
@@ -332,7 +332,7 @@
         ],
         "correctOptionId": "A"
       },
-      "questionJa": "彼はツタンカーメンの墓から出た小さな短剣を指さします。「彼の時代には、鉄は珍しかった」と言います。この鉄は、どこから来たのでしょう？",
+      "questionJa": "「この館に、ツタンカーメンの墓から出た小さな短剣があります」と若い修復家が言います。「彼の時代、鉄は珍しかった」。その鉄はどこから来たのでしょう？",
       "optionsJa": {
         "A": "隕石から。空から落ちてきた鉄。",
         "B": "神官だけが知っていた、砂漠の秘密の鉱山から。",
@@ -341,7 +341,7 @@
     },
     "eg_cairo_gem_meteorite_dagger@A2": {
       "source": {
-        "questionEn": "He shows a small knife from Tutankhamun's tomb. 'Iron was hard to find then,' he says. Where did the iron come from?",
+        "questionEn": "'This museum has a small knife from Tutankhamun's tomb,' the young woman says. 'Iron was hard to find then.' Where did the iron come from?",
         "options": [
           {
             "id": "A",
@@ -358,7 +358,7 @@
         ],
         "correctOptionId": "A"
       },
-      "questionJa": "彼はツタンカーメンの墓から出た小さなナイフを見せます。「当時、鉄は見つけにくかった」と言います。その鉄は、どこから来たのでしょう？",
+      "questionJa": "「この館に、ツタンカーメンの墓の小さなナイフがあります」と若い女性が言います。「そのころ、鉄は手に入りにくかった」。その鉄はどこから来たのでしょう？",
       "optionsJa": {
         "A": "隕石から。空から落ちてきた。",
         "B": "砂漠の秘密の鉱山から。",
@@ -367,7 +367,7 @@
     },
     "eg_cairo_gem_meteorite_dagger@B2": {
       "source": {
-        "questionEn": "Indicating a slender dagger from Tutankhamun's tomb, he notes that iron was scarce in that era. What was the source of its iron?",
+        "questionEn": "'Somewhere in this museum lies a slender dagger from Tutankhamun's tomb,' the young restorer says, noting that iron was scarce in that era. What was the source of its iron?",
         "options": [
           {
             "id": "A",
@@ -384,7 +384,7 @@
         ],
         "correctOptionId": "A"
       },
-      "questionJa": "ツタンカーメンの墓から出た細身の短剣を示しながら、彼は、その時代には鉄が乏しかったと言います。その鉄は、どこから来たのでしょう？",
+      "questionJa": "「この館のどこかに、ツタンカーメンの墓から出た細身の短剣がある」と若い修復家は言い、その時代には鉄が乏しかったと付け加えます。その鉄の出どころは何でしょう？",
       "optionsJa": {
         "A": "隕石。天から落ちてきた金属。",
         "B": "神官だけが場所を知っていた、砂漠の鉱山。",
@@ -393,7 +393,7 @@
     },
     "eg_cairo_gem_boat_rebuilt": {
       "source": {
-        "questionEn": "'This boat was found in 1,224 pieces,' he says. How did the chief restorer manage to put it back together?",
+        "questionEn": "'This museum has a boat that was found in 1,224 pieces,' she says. How did the chief restorer manage to put it back together?",
         "options": [
           {
             "id": "A",
@@ -410,7 +410,7 @@
         ],
         "correctOptionId": "C"
       },
-      "questionJa": "「この船は、1,224の部品の状態で見つかりました」と彼は言います。修復長は、どうやってこれを元どおりに組み立てたのでしょう？",
+      "questionJa": "「この館に、1,224の部品で見つかった船があります」と彼女は言います。修復長は、どうやってそれを元どおりに組み立てたのでしょう？",
       "optionsJa": {
         "A": "もともとの造り手たち自身の指示書を、パピルスの上に見つけた。",
         "B": "部品のつなぎ方として考えられるすべてを、計算機に試させた。",
@@ -419,7 +419,7 @@
     },
     "eg_cairo_gem_boat_rebuilt@A2": {
       "source": {
-        "questionEn": "'This boat was in 1,224 pieces,' he says. How did the restorer put it together again?",
+        "questionEn": "'This museum has a boat. It was in 1,224 pieces,' she says. How did the restorer put it together again?",
         "options": [
           {
             "id": "A",
@@ -436,7 +436,7 @@
         ],
         "correctOptionId": "C"
       },
-      "questionJa": "「この船は1,224の部品になっていました」と彼は言います。修復家は、どうやってもう一度組み立てたのでしょう？",
+      "questionJa": "「この館に船があります。1,224の部品になっていました」と彼女は言います。修復家は、どうやってそれをもう一度組み立てたのでしょう？",
       "optionsJa": {
         "A": "昔の造り手たちのメモが書かれたパピルスを見つけた。",
         "B": "計算機を使って、それらをつなぐすべてのやり方を試した。",
@@ -445,7 +445,7 @@
     },
     "eg_cairo_gem_boat_rebuilt@B2": {
       "source": {
-        "questionEn": "'This vessel was recovered in 1,224 pieces,' he says. How did the chief restorer succeed in reassembling it?",
+        "questionEn": "'A vessel in this museum was recovered in 1,224 pieces,' she says. How did the chief restorer succeed in reassembling it?",
         "options": [
           {
             "id": "A",
@@ -462,7 +462,7 @@
         ],
         "correctOptionId": "C"
       },
-      "questionJa": "「この船は1,224の部品の状態で回収されました」と彼は言います。修復長は、どうやって組み立て直すことに成功したのでしょう？",
+      "questionJa": "「この館の船は、1,224の部品で回収されました」と彼女は言います。修復長は、どうやって組み立て直すことに成功したのでしょう？",
       "optionsJa": {
         "A": "もともとの造り手たちの指示書を、パピルスの上に見つけ出した。",
         "B": "部品をつなぐ考えうるすべての方法を、計算機に試させた。",
@@ -471,7 +471,7 @@
     },
     "eg_cairo_saqqara_real_imhotep": {
       "source": {
-        "questionEn": "'Tourists keep asking me where the movie villain Imhotep is buried,' the student sighs. Who was the real Imhotep?",
+        "questionEn": "A tourist in a mummy T-shirt asks you, 'Where is Imhotep buried? The bad guy from the movie!' Who was the real Imhotep?",
         "options": [
           {
             "id": "A",
@@ -488,7 +488,7 @@
         ],
         "correctOptionId": "A"
       },
-      "questionJa": "「観光客は、映画の悪役イムホテプがどこに葬られているか、ずっと聞いてくるんです」と学生はため息をつきます。本物のイムホテプは、どんな人だったのでしょう？",
+      "questionJa": "ミイラのTシャツを着た観光客が、あなたに聞きます。「イムホテプはどこに葬られてるんだい？　映画の悪役の！」本物のイムホテプは、どんな人だったのでしょう？",
       "optionsJa": {
         "A": "ジェセル王の大臣で、多くの学者がこのピラミッドを設計したと考える人。",
         "B": "最初の医学の本を書き、のちに王にされた医者。",
@@ -497,7 +497,7 @@
     },
     "eg_cairo_saqqara_real_imhotep@A2": {
       "source": {
-        "questionEn": "'People always ask me where the movie bad guy Imhotep is,' the student says. Who was the real Imhotep?",
+        "questionEn": "A man in a mummy T-shirt asks, 'Where is Imhotep's tomb? The bad man from the movie!' Who was the real Imhotep?",
         "options": [
           {
             "id": "A",
@@ -514,7 +514,7 @@
         ],
         "correctOptionId": "A"
       },
-      "questionJa": "「みんな、映画の悪役イムホテプはどこにいるのかって、いつも聞くんです」と学生は言います。本物のイムホテプは、誰だったのでしょう？",
+      "questionJa": "ミイラのTシャツの男が聞きます。「イムホテプの墓はどこ？　映画の悪い男の！」本物のイムホテプは、どんな人だったのでしょう？",
       "optionsJa": {
         "A": "ジェセル王の役人。多くの人が、彼がこのピラミッドを設計したと考えている。",
         "B": "最初の医学の本を書き、そのあと王になった医者。",
@@ -523,7 +523,7 @@
     },
     "eg_cairo_saqqara_real_imhotep@B2": {
       "source": {
-        "questionEn": "'Visitors constantly ask where the film villain Imhotep lies,' the student sighs. Who was the historical Imhotep?",
+        "questionEn": "A tourist in a mummy T-shirt wants to know where the film villain Imhotep is buried. Who, in fact, was the historical Imhotep?",
         "options": [
           {
             "id": "A",
@@ -540,7 +540,7 @@
         ],
         "correctOptionId": "A"
       },
-      "questionJa": "「訪れる人は、映画の悪役イムホテプがどこに眠っているか、絶えず聞いてくるんです」と学生はため息をつきます。歴史上のイムホテプは、誰だったのでしょう？",
+      "questionJa": "ミイラのTシャツの観光客が、映画の悪役イムホテプがどこに葬られているのか知りたがっています。では実際、歴史上のイムホテプはどんな人だったのでしょう？",
       "optionsJa": {
         "A": "ジェセル王の宰相で、この階段ピラミッドを設計したと広く考えられている人。",
         "B": "最初の医学書を著し、のちに王位に就いた医者。",
@@ -549,7 +549,7 @@
     },
     "eg_cairo_saqqara_dummy_chapels": {
       "source": {
-        "questionEn": "'There are doors carved on these chapels, but you can't go inside,' he says. Why were they built?",
+        "questionEn": "'Why are there so many doors that don't open?' a girl asks. These chapels have doors carved on them, but you can't go inside. Why were they built?",
         "options": [
           {
             "id": "A",
@@ -566,7 +566,7 @@
         ],
         "correctOptionId": "B"
       },
-      "questionJa": "「この礼拝堂には扉が彫ってあるのに、中には入れません」と彼は言います。これらは、なぜ建てられたのでしょう？",
+      "questionJa": "「どうして、開かないドアばっかりなの？」と女の子が聞きます。この礼拝堂には扉が彫ってあるのに、中には入れません。何のために建てられたのでしょう？",
       "optionsJa": {
         "A": "訪れた家族が王への贈り物を買う店として。",
         "B": "死んだ王の若返りの祭りの舞台として、永遠に。",
@@ -575,7 +575,7 @@
     },
     "eg_cairo_saqqara_dummy_chapels@A2": {
       "source": {
-        "questionEn": "'These little buildings have doors, but you can't go in,' he says. Why did people build them?",
+        "questionEn": "'Why are there so many doors that don't open?' a girl asks. These little buildings have doors, but you can't go in. Why did people build them?",
         "options": [
           {
             "id": "A",
@@ -592,7 +592,7 @@
         ],
         "correctOptionId": "B"
       },
-      "questionJa": "「この小さな建物には扉があるのに、中には入れません」と彼は言います。人々は、なぜこれを建てたのでしょう？",
+      "questionJa": "「どうして、開かないドアばっかりなの？」と女の子が聞きます。この小さな建物には扉があるのに、入れません。人々はなぜこれを建てたのでしょう？",
       "optionsJa": {
         "A": "王に贈り物を持ってきた人のための店として。",
         "B": "死んだ王が、そこで祭りを永遠に行えるように。",
@@ -601,7 +601,7 @@
     },
     "eg_cairo_saqqara_dummy_chapels@B2": {
       "source": {
-        "questionEn": "'These chapels bear carved doors, yet none can be entered,' he observes. What was their purpose?",
+        "questionEn": "'Why are there so many doors that never open?' a girl asks. These chapels bear carved doors, yet none can be entered. What was their purpose?",
         "options": [
           {
             "id": "A",
@@ -618,7 +618,7 @@
         ],
         "correctOptionId": "B"
       },
-      "questionJa": "「この礼拝堂には扉が彫られていますが、どれにも入れません」と彼は言います。これらの目的は何だったのでしょう？",
+      "questionJa": "「どうして、開かないドアばっかりなの？」と女の子が聞きます。この礼拝堂には扉が彫られているのに、どれも入れません。何のための建物だったのでしょう？",
       "optionsJa": {
         "A": "巡礼者が王への供え物を買う店。",
         "B": "死んだ王の若返りの祭りのための、永遠の舞台。",
@@ -627,7 +627,7 @@
     },
     "eg_cairo_saqqara_curse_for_priests": {
       "source": {
-        "questionEn": "'Real curse texts are here at Saqqara, not in Tutankhamun's tomb,' he says. Who do experts think these old curses were mainly for?",
+        "questionEn": "'A real curse, like Tutankhamun's?' the girl asks. Real curse texts are found here at Saqqara, not in Tutankhamun's tomb. Who do experts think these old curses were mainly for?",
         "options": [
           {
             "id": "A",
@@ -644,7 +644,7 @@
         ],
         "correctOptionId": "C"
       },
-      "questionJa": "「本物の呪いの文は、ツタンカーメンの墓ではなく、ここサッカラにあります」と彼は言います。専門家は、こうした古い呪いが主に誰に向けたものだと考えているのでしょう？",
+      "questionJa": "「ツタンカーメンみたいな、本物の呪い？」と女の子が聞きます。本物の呪いの文は、ツタンカーメンの墓ではなく、ここサッカラにあります。専門家は、この古い呪いが主に誰に向けたものだと考えているのでしょう？",
       "optionsJa": {
         "A": "墓泥棒。すぐにも死ぬぞと警告した。",
         "B": "王の敵。決して安らかに眠れないように。",
@@ -653,7 +653,7 @@
     },
     "eg_cairo_saqqara_curse_for_priests@A2": {
       "source": {
-        "questionEn": "'The real curse words are here, not in Tutankhamun's tomb,' he says. Who do experts think they were for?",
+        "questionEn": "'A real curse, like Tutankhamun's?' the girl asks. The real curse words are here, not in Tutankhamun's tomb. Who do experts think they were for?",
         "options": [
           {
             "id": "A",
@@ -670,7 +670,7 @@
         ],
         "correctOptionId": "C"
       },
-      "questionJa": "「本物の呪いの言葉は、ツタンカーメンの墓ではなく、ここにあります」と彼は言います。専門家は、それが誰に向けたものだと考えているのでしょう？",
+      "questionJa": "「ツタンカーメンみたいな、本物の呪い？」と女の子が聞きます。本物の呪いの言葉は、ツタンカーメンの墓ではなく、ここにあります。専門家は、それが誰に向けたものだと考えているのでしょう？",
       "optionsJa": {
         "A": "泥棒。泥棒はもうすぐ死ぬ、と書いてあった。",
         "B": "王の敵。決して休めないように。",
@@ -679,7 +679,7 @@
     },
     "eg_cairo_saqqara_curse_for_priests@B2": {
       "source": {
-        "questionEn": "'Genuine tomb curses are found here at Saqqara, not in Tutankhamun's tomb,' he notes. To whom do scholars believe they were chiefly addressed?",
+        "questionEn": "'A genuine curse, like Tutankhamun's?' the girl asks. Real tomb curses are found here at Saqqara, not in Tutankhamun's tomb. To whom do scholars believe they were chiefly addressed?",
         "options": [
           {
             "id": "A",
@@ -696,7 +696,7 @@
         ],
         "correctOptionId": "C"
       },
-      "questionJa": "「本物の墓の呪いは、ツタンカーメンの墓ではなく、ここサッカラで見つかります」と彼は言います。学者は、それが主に誰に宛てられたものだと考えているのでしょう？",
+      "questionJa": "「ツタンカーメンのみたいな、本物の呪い？」と女の子が聞きます。本物の墓の呪いは、ツタンカーメンの墓ではなく、ここサッカラにあります。学者は、それが主に誰に宛てたものだと考えているのでしょう？",
       "optionsJa": {
         "A": "墓泥棒。すみやかで確実な死を警告した。",
         "B": "王の敵。あの世での安らぎを奪った。",
@@ -861,7 +861,7 @@
     },
     "eg_cairo_citadel_one_survivor": {
       "source": {
-        "questionEn": "'They say one man got away,' he says. How does the famous story describe his escape?",
+        "questionEn": "'One man got away!' the old guard says, holding invisible reins. How does the famous story describe his escape?",
         "options": [
           {
             "id": "A",
@@ -878,7 +878,7 @@
         ],
         "correctOptionId": "B"
       },
-      "questionJa": "「一人だけ逃げ延びた男がいるそうだ」と彼は言います。有名な話では、彼の脱出はどう語られているでしょう？",
+      "questionJa": "「一人だけ、逃げた男がいる！」と警備の老人が、見えない手綱を握って言います。有名な話では、彼はどうやって逃げたと語られているでしょう？",
       "optionsJa": {
         "A": "暗くなるまで、モスクの中に隠れていた。",
         "B": "馬に乗ったまま、城壁から跳び下りた。",
@@ -887,7 +887,7 @@
     },
     "eg_cairo_citadel_one_survivor@A2": {
       "source": {
-        "questionEn": "'People say one man got away,' he says. In the famous story, how did he get away?",
+        "questionEn": "'One man got away!' the old guard says. In the famous story, how did he get away?",
         "options": [
           {
             "id": "A",
@@ -904,7 +904,7 @@
         ],
         "correctOptionId": "B"
       },
-      "questionJa": "「一人だけ逃げた男がいると言われている」と彼は言います。有名な話では、彼はどうやって逃げたのでしょう？",
+      "questionJa": "「一人だけ、逃げた男がいる！」と警備の老人が言います。有名な話では、彼はどうやって逃げたのでしょう？",
       "optionsJa": {
         "A": "夜になるまで、モスクに隠れた。",
         "B": "馬に乗ったまま、壁から跳んだ。",
@@ -913,7 +913,7 @@
     },
     "eg_cairo_citadel_one_survivor@B2": {
       "source": {
-        "questionEn": "'Legend has it that a single man escaped,' he says. How does the popular tale describe his flight?",
+        "questionEn": "'Legend has it that a single man escaped!' the old guard declares, gripping invisible reins. How does the popular tale describe his flight?",
         "options": [
           {
             "id": "A",
@@ -930,7 +930,7 @@
         ],
         "correctOptionId": "B"
       },
-      "questionJa": "「言い伝えでは、たった一人が逃げたという」と彼は言います。よく知られた話では、彼の逃走はどう語られているでしょう？",
+      "questionJa": "「言い伝えでは、一人だけ逃げた男がいる！」と警備の老人が、見えない手綱を握りしめて言い放ちます。よく知られた物語では、彼の逃走はどう語られているでしょう？",
       "optionsJa": {
         "A": "日暮れまで、モスクに身を隠した。",
         "B": "馬に乗ったまま、城壁から跳んだ。",
@@ -1483,9 +1483,87 @@
         "C": "長く砂に埋もれていた、以前の教会の屋根。"
       }
     },
+    "eg_cairo_coptic_ark_ceiling": {
+      "source": {
+        "questionEn": "'Look up,' she says quietly. 'This wooden ceiling was made to look like something.' What was it made to look like?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Noah's ark, the great boat from the story of the flood."
+          },
+          {
+            "id": "B",
+            "textEn": "The night sky over the desert, with a star for each saint."
+          },
+          {
+            "id": "C",
+            "textEn": "The inside of a tent, like the ones desert travelers used."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「上を見て」と彼女が静かに言います。「この木の天井は、あるものに似せて造られたの」。何に似せて造られたのでしょう？",
+      "optionsJa": {
+        "A": "ノアの方舟。洪水の物語に出てくる大きな舟。",
+        "B": "砂漠の夜空。聖人一人に一つずつ星がある。",
+        "C": "テントの内側。砂漠の旅人が使ったような。"
+      }
+    },
+    "eg_cairo_coptic_ark_ceiling@A2": {
+      "source": {
+        "questionEn": "'Look up,' she says. 'The wood up there looks like something.' What does the ceiling look like?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Noah's ark, the big boat in the flood story."
+          },
+          {
+            "id": "B",
+            "textEn": "The night sky, with a star for each saint."
+          },
+          {
+            "id": "C",
+            "textEn": "The inside of a big desert tent."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「上を見て」と彼女が言います。「上の木は、何かに似ているの」。天井は何に似ているでしょう？",
+      "optionsJa": {
+        "A": "ノアの方舟。洪水の話の大きな舟。",
+        "B": "夜空。聖人一人に一つずつ星がある。",
+        "C": "砂漠の大きなテントの中。"
+      }
+    },
+    "eg_cairo_coptic_ark_ceiling@B2": {
+      "source": {
+        "questionEn": "'Look up,' she murmurs. 'This wooden ceiling was designed to resemble something.' What was it designed to resemble?",
+        "options": [
+          {
+            "id": "A",
+            "textEn": "Noah's ark, the vessel from the story of the great flood."
+          },
+          {
+            "id": "B",
+            "textEn": "The desert night sky, with a star for every saint."
+          },
+          {
+            "id": "C",
+            "textEn": "The interior of a tent used by desert travelers."
+          }
+        ],
+        "correctOptionId": "A"
+      },
+      "questionJa": "「上を見て」と彼女がささやきます。「この木の天井は、あるものに似せて設計されたの」。何に似せて設計されたのでしょう？",
+      "optionsJa": {
+        "A": "ノアの方舟。大洪水の物語の船。",
+        "B": "砂漠の夜空。聖人ごとに一つずつ星がある。",
+        "C": "砂漠の旅人が使ったテントの内側。"
+      }
+    },
     "eg_cairo_coptic_geniza": {
       "source": {
-        "questionEn": "'Let me tell you about papers nobody could throw away,' she says. In the storeroom of the nearby synagogue, why were old writings kept for centuries?",
+        "questionEn": "'Near here, in the synagogue, there was a storeroom where nobody threw away a single paper,' she says without looking up. Why were the old writings kept there for centuries?",
         "options": [
           {
             "id": "A",
@@ -1502,7 +1580,7 @@
         ],
         "correctOptionId": "C"
       },
-      "questionJa": "「誰も捨てられなかった紙の話をさせて」と彼女は言います。近くのシナゴーグの物置に、古い書き物が何世紀も残されたのはなぜでしょう？",
+      "questionJa": "「この近くのシナゴーグに、誰も紙を一枚も捨てなかった物置があったの」と彼女は顔を上げずに言います。古い書き物が、何世紀もそこにしまわれていたのはなぜでしょう？",
       "optionsJa": {
         "A": "ラビたちが町からお金をもらって、税の書類をすべて保管していた。",
         "B": "その乾いた部屋は、戦争の間、お金や金を隠すのに使われた。",
@@ -1511,7 +1589,7 @@
     },
     "eg_cairo_coptic_geniza@A2": {
       "source": {
-        "questionEn": "'I will tell you about papers no one could throw away,' she says. Why did the old synagogue keep its old papers?",
+        "questionEn": "'Near here, people kept every old paper in a room at the synagogue,' she says. Why did they keep them for hundreds of years?",
         "options": [
           {
             "id": "A",
@@ -1528,7 +1606,7 @@
         ],
         "correctOptionId": "C"
       },
-      "questionJa": "「誰も捨てられなかった紙の話をするね」と彼女は言います。古いシナゴーグは、なぜ古い紙を取っておいたのでしょう？",
+      "questionJa": "「この近くで、人々はシナゴーグの部屋に古い紙を全部しまっていたの」と彼女は言います。なぜ何百年も取っておいたのでしょう？",
       "optionsJa": {
         "A": "町がラビたちにお金を払って、税の書類をすべて取っておかせた。",
         "B": "戦争の間、人々がその乾いた部屋にお金を隠した。",
@@ -1537,7 +1615,7 @@
     },
     "eg_cairo_coptic_geniza@B2": {
       "source": {
-        "questionEn": "'Let me tell you about papers no one dared discard,' she says. Why did writings accumulate for centuries in the nearby synagogue's storeroom?",
+        "questionEn": "'In the nearby synagogue there was a storeroom where not a single paper was ever discarded,' she says, her eyes on her work. Why were the old writings preserved there for centuries?",
         "options": [
           {
             "id": "A",
@@ -1554,89 +1632,11 @@
         ],
         "correctOptionId": "C"
       },
-      "questionJa": "「誰もあえて捨てなかった紙の話をさせて」と彼女は言います。近くのシナゴーグの物置に、書き物が何世紀もたまっていったのはなぜでしょう？",
+      "questionJa": "「近くのシナゴーグに、紙が一枚も捨てられなかった物置があったの」と彼女は、手もとから目を離さずに言います。古い書き物が、何世紀もそこに保存されたのはなぜでしょう？",
       "optionsJa": {
         "A": "町がラビたちにお金を払い、税の記録を一つ残らず保存させた。",
         "B": "その乾いた部屋は、戦時にお金の隠し場所になった。",
         "C": "神の名が記されているかもしれない物は、簡単には捨てられなかった。"
-      }
-    },
-    "eg_cairo_coptic_moses_well": {
-      "source": {
-        "questionEn": "'Behind the synagogue there is a well with a fence around it,' she says. What does local tradition say about this well?",
-        "options": [
-          {
-            "id": "A",
-            "textEn": "Baby Moses was found here, and Mary drew water here for Jesus."
-          },
-          {
-            "id": "B",
-            "textEn": "A sultan drank from it here before a great battle."
-          },
-          {
-            "id": "C",
-            "textEn": "A Roman soldier hid a treasure in it that was never found."
-          }
-        ],
-        "correctOptionId": "A"
-      },
-      "questionJa": "「シナゴーグの裏に、柵で囲まれた井戸があるの」と彼女は言います。土地の言い伝えは、この井戸について何と言っているでしょう？",
-      "optionsJa": {
-        "A": "赤ん坊のモーセがここで見つかり、マリアがここでイエスのために水を汲んだ。",
-        "B": "スルタンが大きな戦いの前に、ここでこの水を飲んだ。",
-        "C": "ローマの兵士がこの中に宝を隠し、それは見つからなかった。"
-      }
-    },
-    "eg_cairo_coptic_moses_well@A2": {
-      "source": {
-        "questionEn": "'There is an old well behind the synagogue,' she says. What do people here say about it?",
-        "options": [
-          {
-            "id": "A",
-            "textEn": "Baby Moses was found here, and Mary got water here for Jesus."
-          },
-          {
-            "id": "B",
-            "textEn": "A great sultan drank water from it before a big battle."
-          },
-          {
-            "id": "C",
-            "textEn": "A Roman soldier hid his gold in it, and no one ever found it."
-          }
-        ],
-        "correctOptionId": "A"
-      },
-      "questionJa": "「シナゴーグの裏に古い井戸があるの」と彼女は言います。ここの人たちは、それについて何と言っているでしょう？",
-      "optionsJa": {
-        "A": "赤ん坊のモーセがここで見つかり、マリアがここでイエスのために水を汲んだ。",
-        "B": "偉大なスルタンが、大きな戦いの前に、その水を飲んだ。",
-        "C": "ローマの兵士がその中に自分の金を隠し、誰も見つけなかった。"
-      }
-    },
-    "eg_cairo_coptic_moses_well@B2": {
-      "source": {
-        "questionEn": "'Behind the synagogue lies a fenced well,' she says. What does local tradition tell of it?",
-        "options": [
-          {
-            "id": "A",
-            "textEn": "Here the infant Moses was found, and here Mary drew water to bathe Jesus."
-          },
-          {
-            "id": "B",
-            "textEn": "A sultan drank from it on the eve of a great battle."
-          },
-          {
-            "id": "C",
-            "textEn": "A Roman soldier concealed treasure in it that has never been recovered."
-          }
-        ],
-        "correctOptionId": "A"
-      },
-      "questionJa": "「シナゴーグの裏に、柵で囲まれた井戸があるの」と彼女は言います。土地の言い伝えは、それについて何を語っているでしょう？",
-      "optionsJa": {
-        "A": "ここで赤ん坊のモーセが見つかり、ここでマリアがイエスを洗う水を汲んだ。",
-        "B": "スルタンが大きな戦いの前夜に、その水を飲んだ。",
-        "C": "ローマの兵士がその中に宝を隠し、いまだに取り戻されていない。"
       }
     },
     "eg_cairo_finale_merer_diary": {
