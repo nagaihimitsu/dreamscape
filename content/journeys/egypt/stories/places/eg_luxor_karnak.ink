@@ -17,10 +17,12 @@ INCLUDE modules.ink
 //   1：習わしは新しい（当てられたら「新しいなら、なおさら言われて歩かなくていい」と返される）
 //   2：女王のオベリスクは倒されず包まれた（ここで彼女は、答えとは別の所で本当に心を動かされる。「隠したものって……」。
 //      アブドゥはそれを自分の手柄にしない。「石を見てた顔だ。わたしを見てた顔じゃない」）
-//   3：何もない中庭の下に七百の像（「あなたの『ない』も、同じだ」という、ずるい最後の手）
+//   3：何もない中庭の下に七百の像（「あなたの『ない』も、同じだ」という、反則すれすれの最後の手）
 // - 歩くかは主人公の選択と彼女の答え。歩けば七回のミニゲーム。歩かなければ、彼女がサンドイッチを勝ち取る。
-// - 結末の反転：歩いた道では、勝ったアブドゥが、サンドイッチを差し出す。「勝ったほうが、ふるまう。それが、わたしの賭けだ」。
-//   どっちに転んでも、もらえた。違うのは、渡すときの顔だけ（相手が勝って、気持ちよく負ける）。
+// - 結末は、三つの選択で分かれる（2026-11-30 の5回目。年配の人が決まりで小さな物を渡す形が編で続くので、勝った番人はふるまわない）：
+//   lose_the_bet：歩く。アブドゥが勝ち、サンドイッチを抱えて昼を待つ（「負けた者は、匂いだけ覚えて帰る」）。相手が勝って、気持ちよく負ける。
+//   her_call    ：彼女が決めて歩く。ただし「賭けた人も一緒に」とアブドゥを歩かせる。二人とも歩いて、賭けは流れ、パンを三つにちぎって分ける。
+//   take_the_food：歩かない。彼女が勝ち、アブドゥは悔しそうに包みを渡す。
 // - 七回まわるミニゲーム（karnak_seven）の結果で、場面が変わる：
 //   七回が合えば、二人の指がそろう。ずれれば、彼女が自分で八回目を歩き、それを見た家族連れと次の客が八回まわりはじめる
 //   （新しい習わしが、目の前で、自分たちのせいで生まれる。フラグ eg_luxor_scarab_eight。屋台の人が読む）。
@@ -190,9 +192,9 @@ INCLUDE modules.ink
 人の顔で賭けに勝っても、サンドイッチがまずくなる
 # speaker: heroine
 # emotion: smile
-……ずるい番人さんだと思ってたのに
+……もっと、手段を選ばない番人さんだと思ってたのに
 # speaker: enemy
-ずるいのは、次だ
+選ばないのは、次だ
 # speaker: narrator
 連れていかれたのは、がらんとした中庭だった。乾いた土と、石のかけら。日差しだけが、たっぷりある。
 # speaker: enemy
@@ -214,9 +216,9 @@ INCLUDE modules.ink
 ……何もない、と言う所にかぎって、いちばんたくさん入ってる。あなたの「ない」も、同じだ
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
-それ、ずるいです。今のは、本当にずるい
+それ、反則です。今のは、本当に反則
 # speaker: enemy
-ずるい番人に賭けたのが、悪い
+番人は、人の反則を見張る係だ。自分のは、見張らない
 {
 - battle_score == 3:
     # speaker: enemy
@@ -244,23 +246,68 @@ INCLUDE modules.ink
     # speaker: narrator
     彼女は台座の前に立ち、知らない人たちの後ろについて歩きだした。指を、一本ずつ折りながら。
     -> eg_luxor_karnak_seven ->
+    # speaker: narrator
+    日陰に戻ると、アブドゥが、新聞紙の包みを両手で胸に抱えていた。
+    # speaker: enemy
+    勝った。……昼の休みに、ゆっくりいただく
+    # speaker: narrator
+    包みの端から、そら豆の匂いが、まだ漂ってくる。{heroine_name}の鼻が、また動いた。
+    # speaker: heroine
+    # reaction: heroine,exasperated,sweat
+    ……目の前で、しまうんですね
+    # speaker: enemy
+    勝った者は、包みを抱いて昼を待つ。負けた者は、匂いだけ覚えて帰る。昔からの決まりだ
+    # speaker: heroine
+    # emotion: teasing
+    それも、つい近ごろ始まった習わしですよね
+    # speaker: enemy
+    ……今日、始まった
+    # speaker: heroine
+    # reaction: heroine,happy,music
+    ふふっ。……負けるって、おなかがすくんだね。でも、歩いてよかった
 * [「歩くかどうか、君が決めて」 # option: her_call]
     # set: eg_luxor_scarab_walked
     # rel: trust +1
     # speaker: heroine
-    わたしが？　……うん。じゃあ、歩く。アブドゥさんに言われたからじゃないよ。そこは、間違えないで
+    わたしが？　……うん。じゃあ、歩く。そのかわり、アブドゥさんも一緒に
     # speaker: enemy
-    間違えないよ。勝ちは勝ちだけど
+    # reaction: enemy,surprised
+    番人が？
+    # speaker: heroine
+    # emotion: teasing
+    賭けた人が日陰で見てるだけなんて、不公平です。……七回、一緒に
     # speaker: narrator
-    彼女は台座の前に立ち、知らない人たちの後ろについて歩きだした。指を、一本ずつ折りながら。
+    アブドゥは、膝の包みと、彼女の顔を見比べた。それから、包みを日陰の石の上にそっと置いて、立ち上がった。
+    # speaker: enemy
+    ……膝が、文句を言う
+    # speaker: narrator
+    彼女が先に、アブドゥがその後ろについて、知らない人たちの列に入った。彼女は指を一本ずつ折り、アブドゥは、何も折らずに歩いた。
     -> eg_luxor_karnak_seven ->
+    # speaker: narrator
+    七回目を終えて、アブドゥは日陰の石に、どさりと腰を下ろした。息が、少し上がっている。
+    # speaker: enemy
+    二人とも歩いた。……この賭けは、どっちの勝ちだ
+    # speaker: heroine
+    # emotion: smile
+    どっちも負け、ってことにしません？
+    # speaker: enemy
+    負けた者どうしは、分けて食べる。それが、いちばん、けんかにならない
+    # speaker: narrator
+    アブドゥは包みを開き、丸いパンを、太い指で三つにちぎった。いちばん小さいのを、自分の手に残した。
+    # speaker: enemy
+    ここでは食べるな。外でだ。……わたしは、あとで食べる
+    # speaker: narrator
+    門の外の日陰で、ちぎったパンをかじった。まだ少しあたたかくて、そら豆がこぼれそうに詰まっている。
+    # speaker: heroine
+    # reaction: heroine,happy,music
+    ……おいしい。誰も勝ってないのに、いちばん得した気がする
 * [「サンドイッチ、もらって帰ろう」 # option: take_the_food]
     # speaker: heroine
     # reaction: heroine,happy,music
     うん。今日は、歩かないで帰る人になる
     # speaker: heroine
     # emotion: serious
-    ……願いごとがないからじゃないよ。まだ、言葉になってないの。なってないのを持って歩くの、なんだか、ずるい気がして
+    ……願いごとがないからじゃないよ。まだ、言葉になってないの。なってないのを持って歩くの、なんだか、嘘をつくみたいで
     # speaker: narrator
     アブドゥは、長いこと包みを見つめてから、両手で、うやうやしく差し出した。
     # speaker: enemy
@@ -326,7 +373,7 @@ INCLUDE modules.ink
     そのときに、心臓が持ち主に不利なことを言わないように。黙っていて、とお願いする石だよ
     # speaker: heroine
     # emotion: teasing
-    自分の心臓に、黙っててってお願いするの？　ちょっと、ずるいお守りだね
+    自分の心臓に、黙っててってお願いするの？　ちょっと、虫のいいお守りだね
     # speaker: heroine
     でも、分かる気もする。言わなくていいって、言ってもらえるの
     # speaker: narrator
@@ -366,15 +413,16 @@ INCLUDE modules.ink
 // 結果の選択肢に関係値は付けない（docs/13 4.4）。フラグ eg_luxor_scarab_walked は変えない。願いの中身は言わない。
 // 結果で場面が分かれる：
 // - counted_seven：こちらの七と彼女の七が合う。二人の指がそろう。
-// - miscounted：数えが割れる。アブドゥは包みを見ていて決めてくれない。彼女が自分で八回目を歩く
+// - miscounted：数えが割れる。彼女が自分で八回目を歩く
 //   （その場で決まりを作る後出しは、タワーのデートと重なるので使わない）。
 //   それを見た家族連れと次の客が八回まわり、アブドゥは「明日から聞かれる。七か八か」と頭を抱える（噂の出どころが自分たち）。
+//   アブドゥが見ているか、一緒に歩いたかは、呼んだ側で決まるので、ここでは彼の居場所を書かない。
 //   フラグ eg_luxor_scarab_eight（屋台の人が読む）。
-// どちらの後も、勝ったアブドゥがサンドイッチを差し出す（「勝ったほうが、ふるまう」）。賭けの反転は、この一言。
+// 結果の後の賭けの決着は、呼んだ側の選択肢（lose_the_bet・her_call）に書く。
 // おまかせは counted_seven。
 === eg_luxor_karnak_seven ===
 # speaker: narrator
-こちらは池のほとりに立って、口に出さずに数えはじめた。アブドゥは日陰で、包みを膝にのせたまま、黙って見ている。
+こちらは池のほとりに立って、口に出さずに数えはじめた。
 # speaker: narrator
 # minigame: karnak_seven auto counted_seven art.temple eg_img_luxor_karnak
 台座のまわりには、ほかにも歩く人がいる。彼女がスカラベの頭の前を通るたびに、指が一本、折れていく。
@@ -398,8 +446,6 @@ INCLUDE modules.ink
     # speaker: heroine
     # reaction: heroine,surprised,interrobang
     えっ。……わたし、七回、歩いたよね？
-    # speaker: enemy
-    わたしは、包みを見てた。……どっちの指が正しいかは、知らないね
     # speaker: heroine
     # emotion: serious
     ……じゃあ、もう一回、歩く。七か六か分からないままは、いやだから
@@ -417,23 +463,4 @@ INCLUDE modules.ink
     # emotion: shy
     願いごとは、八回分。……どれも、内緒
 -
-# speaker: narrator
-アブドゥが立ち上がって、新聞紙の包みを差し出した。
-# speaker: heroine
-# reaction: heroine,surprised,question
-え？　わたし、歩いたから、負けですよね
-# speaker: enemy
-だから、渡す。勝ったほうが、ふるまう。それが、わたしの賭けだ
-# speaker: heroine
-# reaction: heroine,surprised_big,interrobang
-……じゃあ、最初から、どっちでも、もらえたんですか
-# speaker: enemy
-負けたら、悔しそうに渡す。勝ったら、えらそうに渡す。違いは、顔だけだ
-# speaker: enemy
-ここでは食べるな。外でだ
-# speaker: narrator
-門の外の日陰で包みを開けると、まだ少しあたたかかった。丸いパンの中に、そら豆がたっぷり詰まっている。
-# speaker: heroine
-# reaction: heroine,happy,music
-……おいしい。負けて、よかったかも
 ->->

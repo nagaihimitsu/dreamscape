@@ -140,7 +140,7 @@
       "cityId": "cairo",
       "nameJa": "ラナ",
       "titleJa": "見送りに行けない人",
-      "descriptionJa": "今夜ドバイへ発つ友だちに「どっちでもいいでしょ」と言ってしまった。搭乗口の友だちに、二十秒で三回、言い直した。"
+      "descriptionJa": "今夜シドニーへ発つ友だちに「どっちでもいいでしょ」と言ってしまった。搭乗口の友だちに、二十秒で三回、言い直した。"
     },
     {
       "id": "eg_yahya",
@@ -608,7 +608,7 @@
             "encounterSeen": "eg_cairo_caper_taxi"
           },
           {
-            "encounterSeen": "eg_luxor_caper_valley"
+            "encounterSeen": "eg_luxor_caper_terrace"
           }
         ]
       }

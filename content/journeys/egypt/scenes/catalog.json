@@ -420,22 +420,6 @@
           "checkedAt": "2026-11-29",
           "claimType": "documented_fact",
           "claimJa": "ナイルの流れは南から北へ向かう（「The current of the river flowed from south to north」）。"
-        },
-        {
-          "publisher": "Wikipedia",
-          "title": "Pyramid power",
-          "url": "https://en.wikipedia.org/wiki/Pyramid_power",
-          "checkedAt": "2026-11-30",
-          "claimType": "documented_fact",
-          "claimJa": "ピラミッド・パワーは、ピラミッドや同じ形の物に食べ物を保存するなどの力があるとする疑似科学の考えで、その力がある証拠はない。1930年代、フランスの金物商でダウジングの著者アントワーヌ・ボヴィが、小さなピラミッドの模型が食べ物を保存するという考えを広めた。ボヴィは段ボールでピラミッドを作って試したと書き、エジプトを訪ねたとは一度も書いていない（「Bovis never claimed to have visited Egypt」）。（2026-11-30 に記事の元の文を開いて確かめた。人物イルマの説は、この考えを信じる人の言い分として書いた）"
-        },
-        {
-          "publisher": "Wikipedia",
-          "title": "Great Pyramid of Giza",
-          "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
-          "checkedAt": "2026-11-30",
-          "claimType": "documented_fact",
-          "claimJa": "大ピラミッドの化粧石の面は 51°50′40″ の傾きで、四つの面がそろっていた。（2026-11-30 に記事の元の文を開いて確かめた）"
         }
       ]
     },
@@ -523,6 +507,22 @@
           "checkedAt": "2026-11-29",
           "claimType": "documented_fact",
           "claimJa": "赤いピラミッドは屈折ピラミッドの約1km北にある。土地の人は「el-heram el-watwaat（コウモリのピラミッド）」とも呼ぶ。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Pyramid power",
+          "url": "https://en.wikipedia.org/wiki/Pyramid_power",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "ピラミッド・パワーは、ピラミッドや同じ形の物に食べ物を保存するなどの力があるとする疑似科学の考えで、その力がある証拠はない。1930年代、フランスの金物商でダウジングの著者アントワーヌ・ボヴィが、小さなピラミッドの模型が食べ物を保存するという考えを広めた。ボヴィは段ボールでピラミッドを作って試したと書き、エジプトを訪ねたとは一度も書いていない（「Bovis never claimed to have visited Egypt」）。（2026-11-30 に記事の元の文を開いて確かめた。人物イルマの説は、この考えを信じる人の言い分として書いた）"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Great Pyramid of Giza",
+          "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "大ピラミッドの化粧石の面は 51°50′40″ の傾きで、四つの面がそろっていた。（2026-11-30 に記事の元の文を開いて確かめた）"
         }
       ]
     },

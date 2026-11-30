@@ -66,7 +66,7 @@ INCLUDE modules.ink
 オットー・ベルク！　そこを動かないで！
 # speaker: narrator
 老人はびくりとして、それから、まっすぐこちらへ歩いてきた。走らない。膝をかばう、速い早歩きだ。
-{ cond("seen eg_luxor_caper_valley"):
+{ cond("seen eg_luxor_caper_terrace"):
     # speaker: heroine
     # reaction: heroine,surprised,sweat
     え、谷にいた、あのおじいさん……！
@@ -183,7 +183,7 @@ INCLUDE modules.ink
     # unnamed
     二匹目。……あなたが、保管している側ですね。保管料の件は、別紙で
 }
-{ cond("seen eg_luxor_caper_valley"):
+{ cond("seen eg_luxor_caper_terrace"):
     # speaker: heroine
     # emotion: teasing
     あの人、ルクソールの谷にもいました。猫を、谷に返そうとしてた
@@ -323,7 +323,7 @@ INCLUDE modules.ink
 }
 # speaker: narrator
 その隣で、つば広の帽子の男が、椅子に浅く腰かけていた。腰に革の上着を巻き、ベルトには鉄の巻き尺。いつでも立てるように、片足を前に出している。
-{ cond("seen eg_luxor_caper_valley"):
+{ cond("seen eg_luxor_caper_terrace"):
     # speaker: eg_harrison
     また会ったな。谷で、ボトルを止めてくれた人だ
     # speaker: heroine
