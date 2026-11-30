@@ -108,6 +108,10 @@
     {
       "id": "eg_cairo_tower_lights_you",
       "noteJa": "カイロタワーのデートの灯りの勝負で、三つとも主人公が先に見つけた（同じデートの中で、彼女の怒り方を変える）"
+    },
+    {
+      "id": "eg_caper_cat_in_bag",
+      "noteJa": "地下鉄のホームで、オットーに呪いの猫の包みを預けられた（呪いの猫の通し線。王家の谷の寄り道と、カイロの宿のロビーの場面が読む）"
     }
   ],
   "people": [
@@ -499,6 +503,37 @@
       "callJa": "茶売りの老人",
       "titleJa": "帳面を持つ茶売り",
       "descriptionJa": "メムノンの巨像の向かいの木の下で、お茶を売る。客に、石の声が聞こえたかどうかを帳面に書かせる。"
+    },
+    {
+      "id": "eg_otto",
+      "cityId": "cairo",
+      "nameJa": "オットー",
+      "callJa": "カーディガンの老人",
+      "titleJa": "怪盗紳士を名乗る人",
+      "descriptionJa": "よその国の美術館の売店で、長いあいだ名品の写しを売っていた。「呪いの猫」を持ち去るたびに、ちょうどの代金と手書きのレシートを置いていく。書いてある字は、そのまま信じる。"
+    },
+    {
+      "id": "eg_margaret",
+      "cityId": "cairo",
+      "nameJa": "マーガレット",
+      "callJa": "鹿撃ち帽の女の人",
+      "titleJa": "損害の調査員を名乗る人",
+      "descriptionJa": "「ドーズ損害調査事務所（ベイカー通り支店）」の、ただ一人の調査員。何にでも請求書を書く。オットーを追い、オットーに回収費を請求し、オットーは必ず払う。"
+    },
+    {
+      "id": "eg_harrison",
+      "cityId": "luxor",
+      "nameJa": "ハリソン",
+      "callJa": "つば広の帽子の男",
+      "titleJa": "冒険家を名乗る測量士",
+      "descriptionJa": "休みの間だけ冒険家。罠を疑って道の石を叩き、転がる水のボトルから一直線に逃げた。絵の蛇がいちばん怖い。墓の入口で、猫一匹も持ちこませなかった。"
+    },
+    {
+      "id": "eg_cairo_caper_driver",
+      "cityId": "cairo",
+      "nameJa": "運転手",
+      "titleJa": "大エジプト博物館へのタクシーの運転手",
+      "descriptionJa": "知らない人が後ろの席に乗りこんできても、黙って自分の道を走った。"
     }
   ],
   "conditions": {
@@ -511,6 +546,22 @@
           "outfit": "eg_galabeya_loose"
         }
       ]
+    },
+    "eg_caper_two_seen": {
+      "atLeast": {
+        "count": 2,
+        "of": [
+          {
+            "encounterSeen": "eg_cairo_caper_metro"
+          },
+          {
+            "encounterSeen": "eg_cairo_caper_taxi"
+          },
+          {
+            "encounterSeen": "eg_luxor_caper_valley"
+          }
+        ]
+      }
     }
   }
 }
