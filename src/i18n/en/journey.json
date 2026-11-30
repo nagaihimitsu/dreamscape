@@ -373,5 +373,17 @@
   "（2人分）": "(for two)",
   "（投稿を見る）": " (see the post)",
   "：": ": ",
-  "？": "?"
+  "？": "?",
+  "札を横に払うと、行き先が変わります。": "Swipe the cards sideways to change where to go.",
+  "札を上へはじくと、出発します。": "Flick a card up to set off.",
+  "行き方は、札の下で選べます。": "Choose how to get there under the card.",
+  "行き先を押すと、その下に行き方と「行く」が出ます。": "Press a place to see how to get there and “Go” under it.",
+  "手がかりや、旅で出会った言葉を見返せます。": "Look back at clues and words from the trip.",
+  "夜になると、SNSに彼女の投稿や、出会った人のコメントが届きます。": "At night, her posts and comments from people you met arrive on the SNS.",
+  "旅の写真や数字を見返せます。": "Look back at the trip's photos and numbers.",
+  "手に入れた品物は、上の帯に出ます。渡したり使ったりするのは、会話の中です。": "Things you get show in the top bar. You give or use them in conversations.",
+  "{page} / {count}": "{page} / {count}",
+  "操作の案内を閉じる": "Close the guide",
+  "行き先を選ぶ": "Choose where to go",
+  "旅の道具": "Travel tools"
 }
