@@ -253,6 +253,7 @@ INCLUDE modules.ink
 # title: らせんの塔と、井戸
 # at: visit cairo_ibn_tulun
 # priority: +1
+# when: battle eg_cairo_special_c_ibn_tulun
 # sources: none
 # background: eg_bg_cairo_ibn_tulun
 # speaker: narrator
