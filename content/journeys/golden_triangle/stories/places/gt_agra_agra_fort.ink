@@ -233,6 +233,8 @@ INCLUDE modules.ink
 }
 # speaker: narrator
 大佐はポケットから生姜の飴を一つ出し、{heroine_name}の手に載せた。監視団への勲章だそうだ。
+# speaker: narrator
+{heroine_name}は、さっそく口に入れた。
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
 # voice: gt_agra_main_agra_fort_006
