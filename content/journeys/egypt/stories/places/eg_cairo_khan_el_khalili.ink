@@ -2,11 +2,12 @@ INCLUDE modules.ink
 -> DONE
 
 // ハーン・ハリーリの場所のファイル（2026-11-29。2026-11-30 に本筋とアフワを作り直した：REWRITE_20261130.md 4章）。
-// 観光案内 → クイズ（香油の店のマフムード）→ 観察 → 観察の後のランタンの屋台（eg_cairo_khan_fanous）→ 本筋の後の路地のアフワ（カリーム）。
+// 観光案内 → クイズ（真鍮の工房のマフムード）→ 観察 → 観察の後のランタンの屋台（eg_cairo_khan_fanous）→ 本筋の後の路地のアフワ（カリーム）。
 // 順は tourism/catalog.json の order（guide・battle・observe）。だから屋台とアフワは、本筋の値切りを見た後に来る。
 // 値切りは当たり前で、言い値の約4割から始める書き手がいる（文化 S58）。
 // 実在のエル・フィシャウィ・カフェの店員・家族は作らない。カリームは一本入った路地の、別の小さなアフワの給仕（架空）。
-// 前の稿の「手首に勝手に香油を付ける出会い」はインド編のジャーマー・マスジドと重なるので使わない。
+// 前の稿の香油の店（手首に香油・老いた香油商・小瓶・同情の金を拒む）は、インド編のジャーマー・マスジドと重なるので使わない。
+// 2026-11-30 の3回目で、店を真鍮の皿を打つ工房に替えた（この辺りに職人の工房が多い：観察 eg_obs_cairo_khan_el_khalili_shops）。
 // マフムードの「一人で店にいる昼は長い」、カリームの「言う相手がいない」も使わない（「実は寂しかった」型を使わない：REWRITE 2章）。
 
 // 観光案内。tourism/catalog.json の guideStoryId がこの knot を指す。
@@ -20,7 +21,7 @@ INCLUDE modules.ink
 # speaker: narrator
 門を建てたのは、五百年ほど前のスルタン、ガウリー。その名を取って、ガウリー門と呼ばれている。
 # speaker: narrator
-屋根の下に、店がすき間なく続く。真鍮の皿、色ガラスのランタン、刺繍の布、細い首のガラスの小瓶。
+屋根の下に、店がすき間なく続く。真鍮の皿、色ガラスのランタン、刺繍の布、細い首のガラスの瓶。
 # speaker: heroine
 # emotion: surprised
 わ……。全部のお店が、こっちを見てる気がする
@@ -46,7 +47,7 @@ INCLUDE modules.ink
 
 // ───── クイズ（本筋）。battles/catalog.json の eg_cairo_main_khan_el_khalili_battle の storyId がこの knot を指す。
 // 題「下がりすぎた値段」。型は REWRITE 3章の 4「正解したせいで困る」（値切りに勝ちすぎる）。
-// 出会い方：彼女が自分で店を選び、自分で見本の瓶の匂いを確かめ、自分で「カーム？」と聞く。マフムードは新聞を読んでいて、売り込まない。
+// 出会い方：彼女が自分で工房を選び、壁に掛かった小皿を自分で一枚選び、自分で「カーム？」と聞く。マフムードは槌を打っていて、売り込まない。
 // マフムードの欲しいもの：四十年、言い値の半分より下げたことがない、という路地での評判を守ること（口上と見栄の人）。
 // 彼女は言い値の約4割（240。文化 S58）を言ったところで、怖くて言葉が出なくなる。マフムードはその沈黙を「手ごわい客」と読み違えて、自分で値を下げる。
 // クイズは、マフムードが値を守るための口上。どれも、話すほど自分の値を下げる話になる（王の墓は捨てられた・昔は誰も入れなかった・考える客の椅子）。
@@ -60,7 +61,8 @@ INCLUDE modules.ink
 //   インド編ジャーマー・マスジドの「同情で買うなら出ていけ」と重ならないよう、施しを断られる形はやめた（2026-11-30 の3回目）
 //   her_call    彼女が決める：客が値を上げ、店が下げる「逆の値切り」。300 で決まる（笑い）。フラグ eg_cairo_haggled_up
 // どの道でも彼女は自分で値切った（eg_cairo_haggled はいつも立つ。布の店とカイロの地点のひと言が読む）。
-// 品物 eg_cairo_perfume_vial は「名前のない、自分の鼻で選んだ香り」のまま（ギザの告白のデートが、断っていなければ香りのひと言を出す：eg_cairo_declined_perfume）。
+// 品物 eg_cairo_brass_dish（誰の注文でもなく主人が勝手に打った模様の、手のひらほどの真鍮の小皿）。前の eg_cairo_brass_dish から替えた。
+// フラグ eg_cairo_declined_perfume は ID のまま「買わずに返した」印（ギザの告白のデートが、持っていれば皿のひと言を出す）。
 === eg_cairo_main_khan_el_khalili_battle ===
 # scene: battle
 # background: eg_bg_cairo_khan_el_khalili
@@ -70,22 +72,23 @@ INCLUDE modules.ink
 # emotion: serious
 決めた。今日は一回だけ、自分で値切ってみる。……止めないでね
 # speaker: narrator
-選んだのは、間口が人ひとり分しかない香油の店だった。棚に、細い首のガラスの小瓶が何十本も並んでいる。
+選んだのは、間口が人ひとり分しかない真鍮の工房だった。壁一面に、手のひらほどの小皿から盆まで、打ち出しの真鍮が掛かっている。
 # speaker: narrator
-店の奥では、白いひげの老人が、丸椅子で新聞を広げていた。客が来ても、顔を上げない。
+# se: impact_thud
+店の奥では、白いひげの老人が、膝の上の盆を小さな槌で打っていた。とん、とん、とん。客が来ても、顔を上げない。
 # speaker: heroine
 # emotion: worried
 ……売り込まれない。それはそれで、困る
 # speaker: narrator
-棚の端に、栓を抜いた見本の瓶が並んでいた。彼女は一つずつ鼻に近づけて、四つ目で手を止めた。
+彼女は壁の小皿を、一枚ずつのぞいていった。どれも、槌の跡で模様が打ってある。四枚目で、手が止まった。
 # speaker: heroine
 # emotion: smile
-これ、好きかも。甘いのに、最後にちょっとだけ苦い
+これ、好きかも。……線が、ちょっとだけ曲がってるところ
 # speaker: eg_mahmoud
 # unnamed
-それには名前がない。わたしが混ぜた
+それは誰の注文でもない。わたしが勝手に打った
 # speaker: narrator
-老人は新聞から目を上げずに言った。彼女は小瓶を両手で包むように持って、息を吸った。
+老人は槌を止めずに言った。彼女は小皿を両手で包むように持って、息を吸った。
 # speaker: heroine
 # local_word: eg_cairo_word_kam
 カ……カーム？
@@ -93,12 +96,12 @@ INCLUDE modules.ink
 # unnamed
 六百
 # speaker: narrator
-新聞が、一枚めくられた。
+とん。槌が、一つ打たれた。
 # speaker: heroine
 # emotion: serious
 に、二百四十
 # speaker: narrator
-新聞が、ゆっくりと畳まれた。
+槌の音が、止まった。
 # speaker: enemy
 # cutin: name
 二百四十。……マフムードだ。この店を四十年やって、言い値の半分より下で売ったことは、一度もない
@@ -131,7 +134,7 @@ INCLUDE modules.ink
 # speaker: enemy
 ……五百五十
 # speaker: narrator
-彼女は何か言おうとして、口を開けた。言葉が、出てこなかった。小瓶を持ったまま、まっすぐマフムードの顔を見ている。
+彼女は何か言おうとして、口を開けた。言葉が、出てこなかった。小皿を持ったまま、まっすぐマフムードの顔を見ている。
 # speaker: narrator
 # pause: 800
 路地の音だけが、しばらく続いた。
@@ -154,15 +157,13 @@ INCLUDE modules.ink
 - else:
     # speaker: enemy
     入れなかったんだよ。宮殿の町だ。ふつうの者は、門の外だった。町が皆に開かれたのは、サラディンの後だ
-    # speaker: eg_cairo_fanous_seller
-    で、今は誰でも入れて、誰でも値切る、と
     # speaker: enemy
-    ……だから困っている。四百五十
+    今は誰でも入れて、誰でも値切る。……だから困っている。四百五十
 }
 # speaker: narrator
 彼女がこちらを見た。目が、どうしよう、と言っている。
 # speaker: narrator
-それから、何を思ったのか、小瓶をそっと棚に戻して、くるりと背を向けた。
+それから、何を思ったのか、小皿をそっと壁の釘に戻して、くるりと背を向けた。
 # speaker: heroine
 # emotion: serious
 ……考えます
@@ -175,8 +176,6 @@ INCLUDE modules.ink
 彼女は振り返らなかった。背中がこわばって、耳まで赤い。
 # speaker: enemy
 三百！
-# speaker: eg_cairo_fanous_seller
-まだ歩くぞ！
 # speaker: narrator
 # se: footsteps_run
 路地の店から、一人、また一人と顔が出る。マフムードは店を空けたまま、彼女の後ろを追いかけてきた。
@@ -202,7 +201,7 @@ INCLUDE modules.ink
 あんたは、ここに来る前から考えすぎだ！　百五十！　ハラース！
 # speaker: narrator
 # local_word: eg_cairo_word_khalas
-路地じゅうに響く声だった。向かいの店の主人まで、手を叩いた。
+路地じゅうに響く声だった。
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
 ひゃ……百五十！？
@@ -224,12 +223,12 @@ INCLUDE modules.ink
 # unnamed
 マフムードおじさん！
 # speaker: narrator
-人の間を縫って、両手に金属の缶を下げた少年が走ってきた。缶の口から、強い花の匂いがする。
+人の間を縫って、真鍮の板の束を肩にかついだ少年が走ってきた。板どうしが触れ合って、しゃらしゃら鳴る。
 # speaker: eg_hamza
 # cutin: name
 ハムザです、卸の店の。……おじさん、先月の分、今日こそ払ってもらうからね
 # speaker: eg_hamza
-で、なに、百五十？　その小瓶、うちから二百で仕入れてるやつだよね
+で、なに、百五十？　その皿、うちの板だけで二百かかってるやつだよね
 # speaker: narrator
 路地が、しんとした。
 # speaker: enemy
@@ -237,9 +236,9 @@ INCLUDE modules.ink
 # speaker: eg_hamza
 僕も商売の話をしてるんだけど
 # speaker: enemy
-ハラースと言った。この路地の全員の前で言った。言った値段を引っこめる男から、誰が香油を買う
+ハラースと言った。この路地の全員の前で言った。言った値段を引っこめる男から、誰が皿を買う
 # speaker: narrator
-マフムードは店から取ってきた小瓶を、彼女の手に押しつけた。指の先が、少し震えていた。走ったせいか、ほかのせいかは、分からない。
+マフムードは工房から取ってきた小皿を、彼女の手に押しつけた。指の先が、少し震えていた。走ったせいか、ほかのせいかは、分からない。
 # speaker: heroine
 # emotion: worried
 ……どうしよう。わたし、こんなに下げたかったわけじゃ……
@@ -247,7 +246,7 @@ INCLUDE modules.ink
 彼女は、こちらを見た。
 * [「言った値段は、言った値段だよ」 # option: keep_price]
     # money: -150
-    # item: eg_cairo_perfume_vial
+    # item: eg_cairo_brass_dish
     # set: eg_cairo_haggled
     # speaker: heroine
     ……うん。マフムードさんが、みんなの前で決めた値段だもんね
@@ -256,15 +255,15 @@ INCLUDE modules.ink
     # speaker: enemy
     ……毎度
     # speaker: narrator
-    # item_show: eg_cairo_perfume_vial
-    マフムードは小瓶を薄い紙で包んだ。そのあいだ、一言も話さなかった。
+    # item_show: eg_cairo_brass_dish
+    マフムードは小皿を薄い紙で包んだ。そのあいだ、一言も話さなかった。
     # speaker: heroine
     # emotion: worried
     あの、こんなに下げるつもりじゃ——
     # speaker: enemy
     言うな。それを言われたら、本当に下げられたことになる
     # speaker: narrator
-    マフムードは自分のポケットから札を出して、ハムザの手に押しつけた。それから丸椅子に戻り、新聞を広げ直した。もう、こちらを見なかった。
+    マフムードは自分のポケットから札を出して、ハムザの手に押しつけた。それから丸椅子に戻り、また盆を打ちはじめた。もう、こちらを見なかった。
     # speaker: eg_hamza
     ……毎度。おじさん、来月はふつうに払ってね
     # speaker: narrator
@@ -279,12 +278,12 @@ INCLUDE modules.ink
     # speaker: heroine
     ……うん。こんな値段で買うの、ずるい気がする
     # speaker: narrator
-    彼女は小瓶を、マフムードの手に、両手でそっと返した。
+    彼女は小皿を、マフムードの手に、両手でそっと返した。
     # speaker: heroine
     # emotion: serious
     やっぱり、今日は買いません。これで帰れば、マフムードさんは損をしないから
     # speaker: narrator
-    路地が、さっきとは別の静けさになった。マフムードは、返された小瓶を見下ろしていた。
+    路地が、さっきとは別の静けさになった。マフムードは、返された小皿を見下ろしていた。
     # speaker: enemy
     ……値切って、四十年の評判を下げさせて、買わない
     # speaker: eg_hamza
@@ -298,19 +297,19 @@ INCLUDE modules.ink
     ……はい
     # speaker: narrator
     # leave: enemy
-    小瓶は、棚の元の場所に戻された。名前のない香りの瓶が、ほかの瓶の列にまぎれて、どれだったか分からなくなった。
+    小皿は、壁の元の釘に戻された。線の少し曲がった一枚は、ほかの皿の列にまぎれて、どれだったか分からなくなった。
     # speaker: heroine
     # emotion: worried
     いちばんずるくないほうを選んだつもりだったのに。……いちばん、あの人を困らせたのかも
 * [「どうしたい？」 # option: her_call]
     # money: -300
-    # item: eg_cairo_perfume_vial
+    # item: eg_cairo_brass_dish
     # set: eg_cairo_haggled
     # set: eg_cairo_haggled_up
     # speaker: heroine
     ……わたし？
     # speaker: narrator
-    彼女は、小瓶とマフムードの顔を何度か見比べた。それから、背筋を伸ばした。
+    彼女は、小皿とマフムードの顔を何度か見比べた。それから、背筋を伸ばした。
     # speaker: heroine
     # emotion: serious
     マフムードさん。三百五十
@@ -342,11 +341,8 @@ INCLUDE modules.ink
     # reaction: heroine,happy,sparkle
     ハラース
     # speaker: narrator
-    # se: applause
-    路地の向かいから、ばらばらと拍手が起きた。
-    # speaker: narrator
-    # item_show: eg_cairo_perfume_vial
-    マフムードは小瓶を紙で包むと、受け取った三百から二百を抜いて、そのままハムザの手に乗せた。
+    # item_show: eg_cairo_brass_dish
+    マフムードは小皿を紙で包むと、受け取った三百から二百を抜いて、そのままハムザの手に乗せた。
     # speaker: eg_hamza
     先月の分の、残り半分ね。毎度
     # speaker: enemy
@@ -359,7 +355,7 @@ INCLUDE modules.ink
     ……そうだ。最後まで、わたしが下げた。次に来たら、六百からだ。最初から
     # speaker: narrator
     # leave: enemy
-    店を離れてから、彼女は包みを鼻に近づけて、小さく笑った。
+    店を離れてから、彼女は包みを少しだけ開いて、曲がった線を指でなぞり、小さく笑った。
     # speaker: heroine
     # emotion: happy
     値段を上げて値切ったの、たぶん、この市場でわたしだけだと思う
@@ -599,7 +595,7 @@ INCLUDE modules.ink
 {
 - cond("flag eg_cairo_declined_perfume"):
     # speaker: eg_cairo_ahwa_regular
-    マフムードを百まで値切って、小瓶を投げ返して帰ったそうだな
+    マフムードを百まで値切って、皿を投げ返して帰ったそうだな
     # speaker: heroine
     # reaction: heroine,exasperated,sweat
     百五十です！　投げてません、両手で返しました！　……買わなかったのは、ほんとですけど
@@ -615,7 +611,7 @@ INCLUDE modules.ink
     つまり、三百で、値を吊り上げた、と
 - else:
     # speaker: eg_cairo_ahwa_regular
-    マフムードが、あの小瓶を百で売ったそうだな
+    マフムードが、あの皿を百で売ったそうだな
     # speaker: heroine
     # reaction: heroine,exasperated,sweat
     百五十です！
