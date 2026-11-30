@@ -74,7 +74,7 @@ INCLUDE modules.ink
 # voice: gt_jaipur_date_johari_bazaar_nasreen_003
 招待客なら、なおさら。結婚式の腕輪は、女の人みんなの楽しみよ
 # speaker: narrator
-ナスリーンは、腕輪をはめながら話してくれた。
+ナスリーンは棚から腕輪を一本取り、彼女の手首に合わせながら話してくれた。
 # speaker: gt_nasreen
 # term: gt_term_parvati
 # term: gt_term_shiva
