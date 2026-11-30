@@ -1,7 +1,7 @@
 INCLUDE modules.ink
 -> DONE
 
-// サッカラ（ジェセル王の階段ピラミッド）の場所のファイル。設計：authoring/journeys/egypt/drafts/STORY_DESIGN.md の3章「サッカラ」・4章・6章。
+// サッカラ（ジェセル王の階段ピラミッド）の場所のファイル（2026-11-30 に作り直した。REWRITE_20261130 4章：型 11「役割の交換」＋ 10「計画が成功しすぎて困る」）。
 // 流れ：（初めてタクシーでサッカラへ向かうとき）運転手アシュラフの昼ごはん → 観光案内 → クイズ（大学院生のハーテム）。
 // 案内では、クイズの答え（本物のイムホテプ・入れない礼拝堂・呪いの文の宛て先）を先に言わない。
 // アシュラフにもらったターメイヤ（品物 eg_cairo_taameya）を持っていれば、クイズの後にハーテムへ渡せる（その品物のただ一つの使い道）。
@@ -9,6 +9,7 @@ INCLUDE modules.ink
 // 土地の事実を言う寄り道は scenes/catalog.json に出典を書く（eg_cairo_trip_saqqara_taxi）。
 
 // 【寄り道】サッカラへのタクシー（初めてタクシーでサッカラへ向かうとき。動く前）
+// 意図：アシュラフの「息子が運転手を継ぎたい」は台詞で白状させない。息子からの電話の道案内に、文句を言いながら従う姿で見せる。
 === eg_cairo_trip_saqqara_taxi ===
 # scene: encounter
 # title: 運転手の昼ごはん
@@ -74,18 +75,20 @@ INCLUDE modules.ink
 # se: phone_ring
 信号で止まったとき、彼の携帯が鳴った。画面に、若い男の写真が出ている。
 # speaker: eg_ashraf
-息子だ。……あとで、かけ直す
+息子だ。十七。……なんだ、今、仕事中だぞ
 # speaker: narrator
-電話を伏せると、アシュラフは少し黙った。乗ってから、初めての沈黙だった。
+電話の向こうの早口が、車の中まで漏れてきた。アシュラフの眉が、だんだん寄っていく。
 # speaker: eg_ashraf
-十七だ。大学へ行けと言ってるのに、運転手になりたいって言うんだ。俺の横に乗って、道を全部覚えちまった
+橋の上で、トラックが止まってる？　……誰に聞いた。……自分で見た？　なんで学校の時間に、橋の上にいるんだ
+# speaker: narrator
+アシュラフは電話を切ると、何も言わずにハンドルを切った。車は、さっき自慢した道とは別の、細い道へ入っていく。
 # speaker: heroine
-反対、してるんですか？
+# emotion: teasing
+今の、息子さんの道ですか
 # speaker: eg_ashraf
-してる。……してるけど、言われるたびに、顔が笑っちまう。困るよ
-# speaker: heroine
-# emotion: smile
-困ってる顔には、見えないです
+俺の道だ。あいつは、俺の横に乗って覚えただけだ
+# speaker: narrator
+言いながら、口の端が、どうしても上がってしまうらしかった。バックミラーの中の顔は、怒っている人の顔ではなかった。
 # speaker: eg_ashraf
 ヤッラ。この話は、ここまでだ
 # speaker: narrator
@@ -125,14 +128,12 @@ INCLUDE modules.ink
 # term: eg_term_serdab
 ピラミッドの北の側に回ると、斜めに傾いた石の箱があった。こちらを向いた壁に、小さな穴が二つ。
 # speaker: narrator
-{heroine_name}が、片方の穴をのぞいた。
+{heroine_name}は背伸びをして、片方の穴に目を当てた。
 # speaker: heroine
 # reaction: heroine,surprised_big,exclamation
 わっ……！　誰か座ってる。目が、合った
 # speaker: narrator
-穴の向こうにいるのは、腰かけた王の像だ。いま置かれているのは、写しだという。
-# speaker: narrator
-王の魂はこの像に宿り、二つの穴から、毎日の儀式や、焚かれる香を見ていたと考えられている。
+穴の向こうで、腰かけた王の像が、まっすぐこちらを見返していた。いま置かれているのは、写しだという。
 # speaker: heroine
 ずっと、ここから外を見てたんだ。……今日は、わたしたちが見られてるね
 # speaker: narrator
@@ -142,154 +143,289 @@ INCLUDE modules.ink
 -> END
 
 // 【クイズ】battles/catalog.json の eg_cairo_main_saqqara_battle の storyId がこの knot を指す。1本の流れ（-> quiz(n) -> でクイズ）。
-// ハーテムは名乗るまで、人物 eg_hatem の呼び名（# unnamed）で話し、名乗ってからは相手（enemy）。
-// 反転：ハーテムがエジプト学を志したきっかけは『ハムナプトラ』だった。スケッチは光に間に合わない（明日もう一度来る）。
+// 場面の意図：
+// - 出会い：周壁の前の砂の上に、うつぶせに倒れている男。駆け寄ると「来ないで、影が」。壁の低い所の彫りを、寝そべって真横から写していた。
+// - 役割の交換：映画『ハムナプトラ』の悪役の墓を聞きに来る団体から、彼のスケッチを守るために、彼女が案内役を買って出る
+//   （旗は水のペットボトル）。クイズの3問は、団体からの質問に彼女が答える形。正解なら客は彼女に夢中になり、不正解ならハーテムが
+//   砂の上から叫んで線を崩す。どちらの道でも、最後には団体を彼の壁の前へ連れ戻してしまう（成功しすぎて、光の真ん中に人が並ぶ）。
+// - 笑いの山：「掃除当番への張り紙」で団体が爆笑し、隣の団体まで寄ってくる。ハーテムは「解釈です」と言うが誰も聞かない。
+//   「助手かい」と聞かれて、彼は「助手、です」と答える。最後は「明日は、あなたは来ないでください」。
+// - 彼女の代償：光を守るはずが、いちばん邪魔をした。案内のお礼のお札を握らされる（選択で、彼の鉛筆の箱へ返すか、持っておく）。
+// - ハーテムのきっかけ（映画）は、本人に白状させない。客の女の子が「映画を見てエジプト学者になる」と言い、彼は鉛筆を一本渡す。
+//   それ以上は書かない（謎として残す）。耳の鉛筆が一本足りない、で終える。
+// - スケッチは光に間に合わない（明日もう一度来る）。ホルエムヘブの話は、彼が客に言わなかった「あなただけの案内」として渡す。
 === eg_cairo_main_saqqara_battle ===
 # scene: battle
 # on_done: clue eg_clue_cairo_saqqara_curse
 # on_done: clue eg_clue_cairo_horemheb
 # background: eg_bg_cairo_saqqara
 # speaker: narrator
-周壁の前で、{heroine_name}が携帯を構えた。斜めの光で、彫った扉の縁がくっきり浮いている。
-# speaker: eg_hatem
-# unnamed
-待って。そこに立たないで
+周壁の前の砂の上に、男が一人、うつぶせに倒れていた。
 # speaker: heroine
-# reaction: heroine,surprised,exclamation
-えっ
-# speaker: eg_hatem
-# unnamed
-……光が、変わるので
+# reaction: heroine,surprised_big,exclamation
+えっ……！　だ、大丈夫ですか！
 # speaker: narrator
-壁の影に、男が一人しゃがんでいた。膝に画板、耳に鉛筆。紙の上で、扉の彫りが半分だけ線になっている。
-# speaker: heroine
-# emotion: worried
-ごめんなさい。影、入っちゃいました？
+# se: footsteps_run
+{heroine_name}が駆け寄ろうとした、そのとき。
 # speaker: eg_hatem
 # unnamed
-少しだけ。まだ大丈夫です。この彫りは、光が斜めのうちしか、深さが見えないんです
+来ないで！　……影が
+# speaker: narrator
+男は倒れたまま、片腕だけを上げてこちらを止めた。顔の前に画板。耳に鉛筆が二本。
+# speaker: narrator
+寝そべって、壁のいちばん低い所の彫りを、真横から見上げていたのだった。
+# speaker: eg_hatem
+# unnamed
+すみません。生きてます。この扉の縁は、光が斜めのうちしか、深さが見えないので
 # speaker: heroine
-写真じゃなくて、描いてるんですね
+# emotion: exasperated
+よかった……。倒れてるのかと思いました
 # speaker: enemy
 # cutin: name
-ハーテムです。大学院で、碑文や壁の彫りを写しています。写真だと平らになる。鉛筆で写すと、手が深さを覚えるんです
+ハーテムです。大学院で、碑文や壁の彫りを写しています。日が回りきる前に、この扉を写し終えたい
+# speaker: enemy
+写真だと平らになる。鉛筆で写すと、手が深さを覚えるんです
 # speaker: narrator
-そこから、説明が止まらなくなった。紙の選び方。鉛筆の硬さ。影が指一本ぶん動くまでに、何本の線を引けるか。
+そこまで言ったとき、ハーテムの顔が、砂地の向こうを見て曇った。
 # speaker: narrator
-通りがかった団体の男が、彼に英語で声をかけた。映画の悪役、イムホテプの墓はどこか、と。
+十人ほどの団体が、話しながらこちらへ歩いてくる。先頭の大柄な男のTシャツには、包帯を巻いたミイラの絵が描いてあった。
 # speaker: enemy
 # reaction: enemy,sigh
-……知りません
+来た。……あの人たちは、必ず聞きます。映画の悪役の墓はどこか、って。そして、必ず、ここに立つ
+# speaker: heroine
+ガイドさんは？
 # speaker: narrator
-男が行ってしまうと、ハーテムは鉛筆を耳に戻した。
+団体のガイドは、入口の小屋で、切符の枚数を数え直しているらしかった。客だけが、ゆるく砂の上に広がってくる。
+# speaker: heroine
+# emotion: serious
+……わたしが、あっちへ連れていきます
 # speaker: enemy
-今日、三人目です。あの映画、撮ったのはモロッコですよ。エジプトじゃない。なのに名前だけ、ここへ探しに来る
+何も知らないでしょう
 # speaker: heroine
 # emotion: teasing
-じゃあ、本物のイムホテプのこと、教えてもらえますか。映画じゃないほう
+知らないけど、案内してる顔なら、できます
+# speaker: narrator
+言うが早いか、{heroine_name}は鞄から水のペットボトルを出して、頭の上に高く掲げた。旗のつもりらしい。
+# speaker: heroine
+はーい、こちらでーす！
+# speaker: narrator
+団体の何人かが、つられるように、ペットボトルのほうへ向きを変えた。先頭のTシャツの男が、ぱっと顔を明るくする。
+# speaker: eg_cairo_saqqara_shirt_man
+ガイドさん？　助かった。イムホテプの墓はどこだい。ほら、映画の、あの悪役の
+# speaker: narrator
+砂の上から、ハーテムの低い声がした。
+# speaker: enemy
+……撮ったのは、モロッコなのに
+# speaker: narrator
+誰にも聞こえていなかった。{heroine_name}はペットボトルを掲げたまま、にっこり笑った。笑顔の下で、目が泳いでいる。
 -> quiz(1) ->
 # background: eg_bg_cairo_saqqara
 { quiz_correct:
-    # speaker: enemy
-    # reaction: enemy,surprised
-    # term: eg_term_djoser
-    # term: eg_term_imhotep
-    ……そうです。石で建てることを始めた、と伝えられる人。映画は、その人の名前を、ミイラにつけたんです
+    # speaker: heroine
+    本物のイムホテプは、悪役じゃないんです。王さまの大臣で、この階段のピラミッドを設計した、って考えられてる人
+    # speaker: narrator
+    団体から、おお、と声が上がった。{heroine_name}の背筋が、少し伸びた。
+    # speaker: heroine
+    # emotion: teasing
+    映画は、石で建てることを始めた人の名前を、ミイラに付けちゃったんです
+    # speaker: eg_cairo_saqqara_shirt_man
+    なんてこった。悪役じゃなくて、建築家か
 - else:
+    # speaker: narrator
+    {heroine_name}が言いかけた答えに、砂の上から、こらえきれない声が飛んだ。
     # speaker: enemy
-    # term: eg_term_djoser
-    # term: eg_term_imhotep
-    本物は、ジェセル王の大臣です。この階段を設計したと、多くの学者が考えている人
+    # reaction: enemy,exclamation
+    大臣です！　ジェセル王の大臣！　この階段を設計した人！
+    # speaker: narrator
+    叫んだ拍子に、ハーテムの鉛筆が、紙の上で大きく滑った。
+    # speaker: enemy
+    # reaction: enemy,sigh
+    ……線が
+    # speaker: eg_cairo_saqqara_shirt_man
+    あっちの人も、ガイドかい
+    # speaker: heroine
+    # reaction: heroine,exasperated,sweat
+    え、ええと……見習いの人です
 }
+# speaker: eg_cairo_saqqara_girl
+# term: eg_term_imhotep
+じゃあ、イムホテプって、いい人？
 # speaker: heroine
-映画のおかげで、名前だけは世界中に知られてるんだ
-# speaker: enemy
-最悪の知られ方です
+# term: eg_term_djoser
+ジェセル王のために、すごくがんばった人。……たぶん、いい人
 # speaker: narrator
-言ってから、ハーテムは少し考える顔をした。
-# speaker: enemy
-……最悪、とまでは、言いませんけど
-# speaker: narrator
-理由は言わなかった。代わりに、空を見上げて、日の高さを確かめた。
-# speaker: enemy
-光が動く。中庭へ行きます。一緒に来るなら、影に気をつけてください
-# speaker: narrator
-ピラミッドの東の中庭に、小さな礼拝堂が並んでいた。どの壁にも扉が彫ってあるのに、入る口が一つもない。
+Tシャツの男の娘らしい、九つか十くらいの女の子だった。帽子のつばの下で、目が光っている。
 # speaker: heroine
-ここも、入れない扉だ
-# speaker: enemy
-入れません。何のための建物だと思います？
+じゃあ、次は中庭へ！　こちらでーす
+# speaker: narrator
+ペットボトルが動くと、団体はちゃんとついてきた。振り返ると、砂の上のハーテムが、画板の陰から親指を一本立てていた。
+# speaker: narrator
+ピラミッドの東の中庭に、小さな礼拝堂が並んでいる。どの壁にも扉が彫ってあるのに、入る口が一つもない。
+# speaker: eg_cairo_saqqara_girl
+ねえ、なんで、開かないドアばっかりなの？
 -> quiz(2) ->
 # background: eg_bg_cairo_saqqara
 { quiz_correct:
+    # speaker: heroine
+    生きてる人のための建物じゃないんだって。王さまが死んだあとも、ずっと、若返りのお祭りをするための……舞台
+    # speaker: heroine
+    # emotion: serious
+    それにね、ここの職人さんは、誰も見に来ない所を、いちばん丁寧に作ったの
+    # speaker: narrator
+    団体が、しんとした。Tシャツの男が、鼻をすすった。
+    # speaker: eg_cairo_saqqara_girl
+    じゃあ、本物の呪いは？　本物の呪いは、どこにあるの？
+    # speaker: heroine
+    # reaction: heroine,surprised,sweat
+    の、呪いは……。ちょっと、確認してきます
+    # speaker: narrator
+    # se: footsteps_run
+    {heroine_name}はペットボトルを掲げたまま、周壁のほうへ小走りに戻った。ハーテムの横にしゃがみこんで、小声で聞く。
     # speaker: enemy
-    そう。……ここの職人は、見せる相手のいない仕事を、いちばん丁寧にやったんです
+    それは、あとで。……いいから、早く戻って。客が、こっちを見てる
 - else:
+    # speaker: eg_cairo_saqqara_girl
+    ……ちがうと思う
+    # speaker: heroine
+    # reaction: heroine,exasperated,sweat
+    ……ちょっと、確認してきます
+    # speaker: narrator
+    # se: footsteps_run
+    {heroine_name}はペットボトルを掲げたまま、周壁のほうへ小走りに戻った。ハーテムの横にしゃがみこんで、小声で聞く。
     # speaker: enemy
-    生きている客のための建物じゃないんです。ここの職人は、見せる相手のいない仕事を、いちばん丁寧にやった
+    見せかけの建物です。死んだ王が、あの世でも祭りをするための。……いいから、早く戻って
 }
-# speaker: enemy
-わたしの論文と同じです。書き上げても、読むのは、たぶん三人
 # speaker: heroine
-# reaction: heroine,surprised,question
-三人しか読まないのに、書くの？
-# speaker: enemy
-三人が読めば、四人目が来るかもしれない
-# speaker: heroine
-# emotion: smile
-四人目、わたしじゃだめですか。日本語に訳してくれたら
-# speaker: enemy
-……訳す方が、論文より時間がかかります
+# reaction: heroine,worried,sweat
+わ、分かった……
 # speaker: narrator
-中庭を出ると、ハーテムは砂地の向こうを鉛筆で指した。低い四角い墓が、いくつも砂に埋もれている。
+立ち上がって、振り返った。
+# speaker: narrator
+# pause: 600
+団体が、ペットボトルの後ろに、ぞろぞろとついてきていた。
+# speaker: narrator
+十人が、周壁の前に半円を作って並ぶ。斜めの光の、ちょうど真ん中に。
 # speaker: enemy
-# term: eg_term_tutankhamun
-呪いの話をしに来る人も多いんです。ツタンカーメンの呪い、ってやつ
+……影
 # speaker: heroine
-あ、聞いたことある。墓に入った人が、次々に……っていう
+# reaction: heroine,surprised_big,sweat
+ご、ごめんなさい……！　連れていくはずが、連れてきちゃった
+# speaker: narrator
+Tシャツの男が、砂の上の画板をのぞきこんだ。それから、寝そべったままのハーテムを見下ろした。
+# speaker: eg_cairo_saqqara_shirt_man
+あんたは、ガイドさんの助手かい
+# speaker: narrator
+ハーテムの鉛筆が、止まった。
 # speaker: enemy
-その話は、ここでは置いておきます。本物の呪いの文なら、あっちにある。古い役人たちの墓に
+……助手、です
+# speaker: eg_cairo_saqqara_girl
+# term: eg_term_tutankhamun
+ねえ、呪い！　ツタンカーメンの呪いみたいな、本物のやつ
+# speaker: narrator
+{heroine_name}が、助けを求めるように砂の上を見た。助手は、画板から目を上げずに言った。
+# speaker: enemy
+……本物の呪いの文は、あっちの、古い役人たちの墓にあります。ツタンカーメンの墓じゃなくて
+# speaker: eg_cairo_saqqara_shirt_man
+泥棒に向けてかい？　入ったら死ぬぞ、ってやつだ
 -> quiz(3) ->
 # background: eg_bg_cairo_saqqara
 { quiz_correct:
-    # speaker: enemy
-    そうです。泥棒より、墓の世話をする神官に。墓を大事にしろ、清らかに保て、と
+    # speaker: heroine
+    泥棒じゃなくて、お墓の世話をする神官さんに、なんだって。墓を大事にして、清らかに保ちなさい、って
 - else:
+    # speaker: narrator
+    砂の上から、ハーテムが、ほとんど唇を動かさずに言った。
     # speaker: enemy
-    泥棒より、墓の世話をする神官に宛てたものらしい。墓を大事にしろ、清らかに保て、と
+    神官です。墓の世話をする神官に。……清らかに保て、と
+    # speaker: heroine
+    神官さんに、なんだって。墓を大事にして、清らかに保ちなさい、って
 }
 # speaker: heroine
 # emotion: teasing
 それって……「ちゃんと掃除しないと、たたります」？
 # speaker: heroine
-掃除当番への張り紙みたい
+掃除当番への、張り紙みたいなものかな
 # speaker: narrator
-ハーテムは、こらえようとして、こらえきれなかった。笑うと、急に子どもっぽい顔になった。
-# speaker: enemy
-# reaction: enemy,smile
-論文に、その一文を書きたい。……書けませんけど
+# pause: 600
+一拍おいて、団体が爆笑した。
+# speaker: eg_cairo_saqqara_girl
+掃除当番！　掃除当番の呪い！
 # speaker: narrator
-笑いがおさまると、彼は画板の端を指でこすった。
+女の子が、跳びはねながら繰り返した。笑い声を聞きつけて、隣の団体まで、こちらへ流れてくる。
 # speaker: enemy
-……白状します。わたしがこの道に来たきっかけ、あの映画なんです。十二のとき、いとこの家のテレビで観た
+……らしい、です。そう考えられている、です。解釈です
+# speaker: narrator
+誰も聞いていなかった。Tシャツの男は周壁の前で、ほうきで掃く真似をしながら、仲間に写真を撮らせている。
+# speaker: narrator
+ハーテムは画板を膝に伏せて、空を見上げた。
 # speaker: enemy
-さっきの人たちに怒る資格は、ないんですよね
+わたしが三年かけて調べた話を、あなたは一行で、わたしより面白くした
+# speaker: narrator
+# se: whistle
+入口のほうで、笛が鳴った。切符を数え終えたガイドが、手を振っている。
+# speaker: narrator
+団体が引き上げていく。Tシャツの男が、すれちがいざまに、{heroine_name}の手に折りたたんだお札を握らせた。
+# speaker: eg_cairo_saqqara_shirt_man
+最高のツアーだったよ
 # speaker: heroine
-# emotion: smile
-わたしも、きっかけは軽いよ。宿で絵はがきを一枚もらっただけで、その続きが気になって仕方ないんだから
-{ cond("city luxor"):
-    # speaker: heroine
-    ……それで、王家の谷まで行っちゃったし
+# reaction: heroine,surprised,exclamation
+え、ちが、わたし、ガイドじゃ……
+# speaker: narrator
+男はもう行ってしまった。最後に、女の子が一人だけ戻ってきて、寝そべったままのハーテムの前にしゃがんだ。
+# speaker: eg_cairo_saqqara_girl
+わたし、エジプト学者になる。映画を見て、決めたの
+# speaker: narrator
+# pause: 800
+ハーテムは、しばらく女の子の顔を見ていた。
+# speaker: narrator
+それから、耳の鉛筆を一本抜いて、女の子の手にのせた。
+# speaker: enemy
+鉛筆は、HB。……名前は、正しく覚えて。イムホテプは、大臣
+# speaker: narrator
+女の子は鉛筆を握りしめて、団体のほうへ走っていった。
+# speaker: narrator
+{heroine_name}は、ハーテムの横顔を見た。ハーテムは、もう壁のほうを向いていた。
+{
+- battle_score == 3:
+    # speaker: enemy
+    あなたの客は、三つとも、正しい話を持って帰りました。……わたしの線は、一本も増えなかったけど
+- battle_score == 2:
+    # speaker: enemy
+    三つのうち二つは、あなたが答えた。一つは、助手が答えました
+- else:
+    # speaker: enemy
+    助手のほうが、よく答えましたね。……助手って、わたしですけど
 }
-# speaker: heroine
-軽くても、ここまで来たのは本当でしょ？
 # speaker: narrator
-ハーテムは答えずに、壁を振り返った。扉の彫りの影は、もう浅くなっていた。
+周壁の彫りの影は、もう浅くなっていた。扉の縁が、平らな石に戻っていく。
 # speaker: enemy
 # reaction: enemy,sigh
 ……間に合わなかった。明日、もう一度来ます
+# speaker: heroine
+# emotion: worried
+ごめんなさい。守るつもりが、いちばん邪魔しちゃった
+# speaker: enemy
+ええ。いちばん
 # speaker: narrator
-彼はポケットから、半分に折ったパンを出した。乾いて、端が丸まっている。それが昼ごはんらしい。
+{heroine_name}の手の中には、折りたたんだお札が残っていた。
+* [お札を、ハーテムの鉛筆の箱に、そっと入れる # option: tip_to_hatem]
+    # speaker: narrator
+    ハーテムが壁を見ているうちに、{heroine_name}はお札を、画板の脇の鉛筆の箱へ滑りこませた。
+    # speaker: heroine
+    # emotion: teasing
+    助手さんの、取り分
+    # speaker: narrator
+    小さな声だった。ハーテムは、気づかなかったふりをした。たぶん、ふりだった。
+* [お札は、彼女に持たせておく # option: tip_keep]
+    # money: +50
+    # speaker: heroine
+    # emotion: shy
+    ……わたしの、初めてのお給料、かな
+    # speaker: narrator
+    彼女は少し困った顔で、お札を財布の奥にしまった。ハーテムは、聞こえないふりをして鉛筆を削っていた。
+-
+# speaker: narrator
+ハーテムがポケットから、半分に折ったパンを出した。乾いて、端が丸まっている。それが昼ごはんらしい。
 { cond("item eg_cairo_taameya held"):
     -> taameya
 }
@@ -311,11 +447,11 @@ INCLUDE modules.ink
     ……ターメイヤ。いいんですか
     # speaker: heroine
     # emotion: happy
-    タクシーの運転手さんの、おすそわけの、おすそわけです
+    タクシーの運転手さんの、おすそわけの、おすそわけです。……光のおわびも、少し
     # speaker: narrator
     ハーテムは乾いたパンをポケットに戻し、画板を膝にのせたまま、ひと口で半分を食べた。
     # speaker: enemy
-    明日は、もう少し早く来ます。……光にも、昼ごはんにも
+    おわびとしては、足りません。……昼ごはんとしては、足ります
 * [包みのことは言わずにおく # option: keep_taameya]
     # speaker: narrator
     彼女も、それ以上は言わなかった。ハーテムは乾いたパンをかじり、また壁を見た。
@@ -323,11 +459,16 @@ INCLUDE modules.ink
 
 = horemheb
 # speaker: enemy
-そうだ。帰る前に、一つだけ。このサッカラには、王になった将軍の墓もあるんです
+……帰る前に、一つだけ。さっきの客には、言わなかった話です
+# speaker: heroine
+# reaction: heroine,surprised,question
+わたしだけの案内？
 # speaker: enemy
-将軍のうちに、ここに立派な墓を造った。ところが本当に王になったので、王家の谷に、王にふさわしい墓を造り直した
+あなたが、今日いちばん質問しなかったので
 # speaker: enemy
-ここの墓は、使われなかった
+このサッカラには、王になった将軍の墓もあるんです。将軍のうちに、ここに立派な墓を造った
+# speaker: enemy
+ところが本当に王になったので、王家の谷に、王にふさわしい墓を造り直した。ここの墓は、使われなかった
 { cond("episode eg_luxor_main_valley_of_kings"):
     # speaker: heroine
     # reaction: heroine,surprised
@@ -340,7 +481,12 @@ INCLUDE modules.ink
 # term: eg_term_horemheb
 ホルエムヘブ。行くなら、名前を覚えておいてください。ここに、空いた墓を残していった人です
 # speaker: narrator
-ハーテムは画板を抱えて、まだ影の残る壁の方へ戻っていった。
+ハーテムは画板を抱えて、壁の前に寝そべり直した。それから、首だけをこちらへ向けた。
+# speaker: enemy
+明日は、もう一度来ます。……あなたは、来ないでください
 # speaker: heroine
-明日は、間に合うといいね
+# reaction: heroine,exasperated,sweat
+……来ないで、って言われちゃった
+# speaker: narrator
+ハーテムは、もう彫りのほうを見ていた。耳の鉛筆が、一本足りなかった。
 -> END

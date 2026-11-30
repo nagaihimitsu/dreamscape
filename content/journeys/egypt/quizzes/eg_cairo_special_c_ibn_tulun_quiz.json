@@ -404,38 +404,42 @@
     },
     {
       "id": "eg_cairo_ibn_tulun_well_legend",
-      "questionEn": "'So this well was made for lovers to see each other's faces, right?' she insists. Put the two stories together. What do they show about the well?",
+      "questionEn": "'This well was made so that lovers could see each other's faces,' she insists. Put the two stories together. What do they say about the well?",
       "options": [
         {
           "id": "A",
-          "textEn": "It was dug only so that young lovers could see their future in it."
+          "textEn": "It was dug for young lovers, and that is the oldest story about it."
         },
         {
           "id": "B",
-          "textEn": "The love story is one of the house's legends, like the flood story."
+          "textEn": "In the house's legends, the well was already here when the great flood ended."
         },
         {
           "id": "C",
-          "textEn": "Noah's ark really did land here, so the well must have real powers."
+          "textEn": "Noah's ark really landed here, so the well must have real powers."
         }
       ],
       "correctOptionId": "B",
       "vocabularyJa": [
         {
-          "word": "well",
-          "meaning": "井戸"
+          "word": "insists",
+          "meaning": "言い張る"
+        },
+        {
+          "word": "put together",
+          "meaning": "合わせる"
+        },
+        {
+          "word": "dug",
+          "meaning": "掘られた（digの過去分詞）"
         },
         {
           "word": "lovers",
           "meaning": "恋人たち"
         },
         {
-          "word": "insists",
-          "meaning": "言い張る"
-        },
-        {
-          "word": "dug",
-          "meaning": "掘られた"
+          "word": "oldest",
+          "meaning": "いちばん古い"
         },
         {
           "word": "legends",
@@ -450,13 +454,17 @@
           "meaning": "ノアの方舟"
         },
         {
+          "word": "landed",
+          "meaning": "着いた"
+        },
+        {
           "word": "powers",
           "meaning": "力"
         }
       ],
-      "hintJa": "二枚の資料は、どちらも「言い伝え」。同じ井戸に、どんな話が重ねて語られてきた？",
-      "correctExplanationJa": "二つの資料を合わせると、この井戸がどんな話の中で語られてきたかが見えます。モスクの建つ丘には「ノアの方舟が流れ着いたのはここ」という言い伝えがあり、隣の家の伝説では、最後の洪水の水は中庭の井戸から引いたとされます。「恋人の顔が映る」も、同じ井戸の不思議を語る家の伝説の一つです。これらの伝説は、1935年からこの家に住んだイギリス人の収集家ガイヤー・アンダーソンが集めて本にしました。家はクレタ出身の女性の持ち物になって「クレタの女の家」と呼ばれた家です。どれも言い伝えで、井戸が恋占いのために作られたというしるしではありません。",
-      "incorrectExplanationJa": "二つの資料はどちらも言い伝えで、方舟が本当に着いた証拠にも、井戸が恋占いのために掘られた証拠にもなりません。恋人の顔が映る話は、洪水の水が引いた井戸、という話と同じく、この家に伝わる伝説の一つです。",
+      "hintJa": "二枚の話を、時の順に並べてみる。この井戸が、言い伝えの中で最初に出てくるのは、どの場面？",
+      "correctExplanationJa": "二つの資料を合わせると、言い伝えの中のこの井戸の姿が見えます。モスクの建つ丘には「ノアの方舟が流れ着いたのはアララト山ではなく、ここ」という言い伝えがあり、隣の家の伝説では、その洪水の最後の水が中庭の井戸から引いていったとされます。言い伝えの中で、この井戸は洪水が終わるときに、もうあるのです。「恋人の顔が映る」も同じ家の伝説の一つですが、井戸が恋人のために掘られたとは語られていません。これらの伝説は、1935年からこの家に住んだイギリス人の収集家ガイヤー・アンダーソンが集めて本にしました。家は、クレタ出身の女性の持ち物になって「クレタの女の家」と呼ばれた家です。どれも言い伝えで、方舟や洪水が本当にここであったという話ではありません。",
+      "incorrectExplanationJa": "言い伝えの中で、この井戸は、方舟が着いた丘の洪水の、最後の水が引いていった所として語られます。恋人のために掘ったという話はありません。恋人の顔が映る話は、その古い井戸について語られる家の伝説の一つです。言い伝えなので、方舟が本当に着いた証拠にもなりません。",
       "sources": [
         {
           "publisher": "Wikipedia",
@@ -470,9 +478,9 @@
           "publisher": "Wikipedia",
           "title": "Gayer-Anderson Museum",
           "url": "https://en.wikipedia.org/wiki/Gayer-Anderson_Museum",
-          "checkedAt": "2026-11-29",
+          "checkedAt": "2026-11-30",
           "claimType": "legend",
-          "claimJa": "『Legends of the House of the Cretan Woman』の伝説：最後の洪水の水が中庭の井戸から引いた（「the last of the floodwater was drained through the well in the courtyard of the house」）。井戸をのぞく恋人には「the face of his or her sweetheart」が映る（この節に要出典の印。本は開いていない）。"
+          "claimJa": "家の伝説（ガイヤー・アンダーソンが集め『Legends of the House of the Cretan Woman』として出た）：家は方舟が着いたというゲベル・ヤシュクルの名残の上に建ち、最後の洪水の水が中庭の井戸から引いた（「the last of the floodwater was drained through the well in the courtyard of the house」）。井戸をのぞく恋人には「the face of his or her sweetheart」が映る（この節に要出典の印。井戸を恋人のために掘ったという話は、この節にない。本は開いていない）。"
         },
         {
           "publisher": "Ministry of Tourism and Antiquities (egymonuments.gov.eg)",
@@ -486,29 +494,33 @@
       "difficulty": "hard",
       "levels": {
         "A2": {
-          "questionEn": "'So this well was made to show lovers' faces, right?' she says. Think about the two stories together. What do they show?",
+          "questionEn": "'This well was made for lovers to see faces,' she says. Think about the two stories together. What do they say about the well?",
           "options": [
             {
               "id": "A",
-              "textEn": "People made it only so that lovers could see their future in it."
+              "textEn": "People dug it for lovers. That is its oldest story."
             },
             {
               "id": "B",
-              "textEn": "The love story is one of the house's old stories, like the flood."
+              "textEn": "In the old stories, the well was already here at the end of the great flood."
             },
             {
               "id": "C",
-              "textEn": "Noah's ark really stopped here, so the well has a real power."
+              "textEn": "Noah's ark really stopped here, so the well has real power."
             }
           ],
           "vocabularyJa": [
             {
-              "word": "well",
-              "meaning": "井戸"
-            },
-            {
               "word": "lovers",
               "meaning": "恋人たち"
+            },
+            {
+              "word": "dug",
+              "meaning": "掘った（digの過去形）"
+            },
+            {
+              "word": "oldest",
+              "meaning": "いちばん古い"
             },
             {
               "word": "flood",
@@ -525,61 +537,53 @@
           ]
         },
         "B2": {
-          "questionEn": "'So the well was made for lovers to glimpse their beloved, wasn't it?' she presses. Taking both stories together, what do they reveal about the well?",
+          "questionEn": "'This well was built so that lovers could glimpse each other's faces,' she insists. Taking both stories together, what do they suggest about the well?",
           "options": [
             {
               "id": "A",
-              "textEn": "That it was dug solely so that lovers could foresee their future in it."
+              "textEn": "That it was dug for lovers, and that this is the oldest tale told of it."
             },
             {
               "id": "B",
-              "textEn": "That the love tale is one of the house's legends, like the flood story."
+              "textEn": "That in the house's own legends, the well already existed as the great flood receded."
             },
             {
               "id": "C",
-              "textEn": "That Noah's ark truly came to rest here, granting the well real powers."
+              "textEn": "That Noah's ark truly came to rest here, so the well must hold real powers."
             }
           ],
           "vocabularyJa": [
-            {
-              "word": "well",
-              "meaning": "井戸"
-            },
             {
               "word": "glimpse",
               "meaning": "ちらりと見る"
             },
             {
-              "word": "beloved",
-              "meaning": "愛する人"
+              "word": "insists",
+              "meaning": "言い張る"
             },
             {
-              "word": "presses",
-              "meaning": "詰め寄る"
+              "word": "suggest",
+              "meaning": "示す"
             },
             {
-              "word": "reveal",
-              "meaning": "明らかにする"
-            },
-            {
-              "word": "solely",
-              "meaning": "〜だけのために"
-            },
-            {
-              "word": "foresee",
-              "meaning": "予見する"
+              "word": "dug",
+              "meaning": "掘られた"
             },
             {
               "word": "tale",
-              "meaning": "話"
+              "meaning": "話、物語"
             },
             {
               "word": "legends",
               "meaning": "言い伝え"
             },
             {
-              "word": "flood",
-              "meaning": "洪水"
+              "word": "existed",
+              "meaning": "存在した"
+            },
+            {
+              "word": "receded",
+              "meaning": "（水が）引いた"
             },
             {
               "word": "Noah's ark",
@@ -587,11 +591,7 @@
             },
             {
               "word": "came to rest",
-              "meaning": "止まった"
-            },
-            {
-              "word": "granting",
-              "meaning": "与えて"
+              "meaning": "とどまった、着いた"
             }
           ]
         }

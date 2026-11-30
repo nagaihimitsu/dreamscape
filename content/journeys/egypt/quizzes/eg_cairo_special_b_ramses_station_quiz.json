@@ -217,7 +217,7 @@
     },
     {
       "id": "eg_cairo_ramses_station_what_harmed",
-      "questionEn": "Mustafa reads the paper twice. 'Protect him? From what?' In the years before 2006, what was harming the statue in the square?",
+      "questionEn": "'Repaired? Then something was hurting him,' Mustafa says, his finger on the paper. In the years before 2006, what was harming the statue in the square?",
       "options": [
         {
           "id": "A",
@@ -235,12 +235,12 @@
       "correctOptionId": "C",
       "vocabularyJa": [
         {
-          "word": "twice",
-          "meaning": "2回"
+          "word": "hurting",
+          "meaning": "傷つけている"
         },
         {
-          "word": "protect",
-          "meaning": "守る"
+          "word": "repaired",
+          "meaning": "直された、修復された"
         },
         {
           "word": "harming",
@@ -291,7 +291,7 @@
           "meaning": "地下鉄"
         }
       ],
-      "hintJa": "いま見せた資料に、移した理由が書いてある。駅前の広場に、いちばん多かったものは？",
+      "hintJa": "駅前の広場に、朝から晩まで、何が集まっていたか。三千年残った石を、五十年で傷めそうなものは？",
       "correctExplanationJa": "ラムセス広場は、像には向かない場所でした。車の排気で汚れた空気と、車や地下鉄の絶え間ない揺れに、像がさらされていたからです。2006年、政府は像をギザへ移すことを決め、8月25日、像は立ったまま一つの塊で、2台の平台の車に載せられ、10時間かけて運ばれました。2018年には、大エジプト博物館の入口の大広間へ移っています。",
       "incorrectExplanationJa": "像を傷めていたのは、噴水の水でも放送の声でもなく、車の排気で汚れた空気と、車や地下鉄の絶え間ない揺れでした。それで2006年、像はギザへ移され、2018年に大エジプト博物館の入口の大広間に入りました。",
       "sources": [
@@ -315,7 +315,7 @@
       "difficulty": "easy",
       "levels": {
         "A2": {
-          "questionEn": "Mustafa reads the paper two times. 'Keep him safe? Safe from what?' Before 2006, what was hurting the statue in the square?",
+          "questionEn": "'They fixed him? Then something hurt him,' Mustafa says. Before 2006, what was hurting the statue in the square?",
           "options": [
             {
               "id": "A",
@@ -332,8 +332,8 @@
           ],
           "vocabularyJa": [
             {
-              "word": "safe",
-              "meaning": "安全な"
+              "word": "fixed",
+              "meaning": "直した"
             },
             {
               "word": "hurting",
@@ -378,7 +378,7 @@
           ]
         },
         "B2": {
-          "questionEn": "Mustafa reads the document a second time. 'Protect him? From what, precisely?' In the years leading up to 2006, what was damaging the statue in the square?",
+          "questionEn": "'Restored? Then something must have been wounding him,' Mustafa murmurs, tracing the lines with a finger. In the years leading up to 2006, what was damaging the statue in the square?",
           "options": [
             {
               "id": "A",
@@ -395,8 +395,20 @@
           ],
           "vocabularyJa": [
             {
-              "word": "precisely",
-              "meaning": "正確には"
+              "word": "tracing",
+              "meaning": "なぞりながら"
+            },
+            {
+              "word": "murmurs",
+              "meaning": "つぶやく"
+            },
+            {
+              "word": "wounding",
+              "meaning": "傷つけている"
+            },
+            {
+              "word": "restored",
+              "meaning": "修復された"
             },
             {
               "word": "leading up to",

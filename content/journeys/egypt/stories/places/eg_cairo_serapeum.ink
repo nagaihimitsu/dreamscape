@@ -4,13 +4,24 @@ INCLUDE modules.ink
 // サッカラのセラペウム（聖なる牛アピスの地下の墓）の場所のファイル（拡張の単位 U3、2026-11-30）。
 // 観光案内・推理クイズC（証拠連結。相手ペトラ）。観察はない（写真が届くまで。tourism/catalog.json の observation: false）。
 // 設計：authoring/journeys/egypt/drafts/EXPANSION_DESIGN.md 2.2（主題「書いたのに、残らなかった記録」）。
-// 事実の元：Wikipedia「Serapeum of Saqqara」「Auguste Mariette」、観光・考古省 egymonuments.gov.eg「Saqqara」（2026-11-30 に開いた）。
+// 2026-11-30 に作り直した（REWRITE_20261130.md 4章。反転の型 13「物の来歴が分かって、意味がひっくり返る」）。
+// 事実の元：Wikipedia「Serapeum of Saqqara」「Auguste Mariette」「Aida」、観光・考古省 egymonuments.gov.eg「Saqqara」（2026-11-30 に開いた）。
 // クイズの出典は quizzes/eg_cairo_special_c_serapeum_quiz.json、ケース資料の出典は tourism/catalog.json の各資料。
 // - 「古代人には作れない謎の箱」の話は持ち込まない。相手の主張は「記録の有無」だけ。
 // - 回廊の長さ・棺の数・マリエットの人物評（「国外に流さず守った」）は言わない。
-// - 場面の芯：「書かなかったことは、なかったのと同じ」に、ヒロインが「わたしは、そう思いたくない」と自分の考えを言い、
-//   言い張るだけでなく確かめに行く（段階2）。絵はがきの余白を見るが、書くとは言わない（ギザまで取っておく）。
-//   ペトラは夫の書類の箱を開けていないと白状し、その場では決めない。マリエットの日誌は今も戻らない（苦い）。
+// - 推理の一段：資料の2枚は、どちらも「書いた」とは書いていない。洪水で「失われた」メモと、人が「借りていった」日誌。
+//   失われる物、借りられる物は、その前にそこにあった——で、「書かなかった」の主張が崩れる（第3問）。ヒントも「借りる」に目を向けさせるだけ。
+// - 反転（物の来歴）：ペトラの手帳に写した、夫の旅の予定表。「セラペウム」に線が三本、理由は書いていない。夫は毎朝ひげを剃りながら、
+//   同じ行進曲を同じ所で外して口笛で吹いた。回廊の奥で、知らない客がその曲を同じ所で外して吹く。アイーダの凱旋の行進曲。
+//   アイーダの短い筋書きを書いたのは、この回廊を見つけたマリエット（異説もある）。最後の幕は、暗い地下の部屋に閉じこめられて終わる。
+//   予定表の線三本の意味がひっくり返る。ペトラは線の横に「理由：アイーダ（推定）」と書く。「夫の箱の打ち明け」はしない。隠していた本音の白状にもしない。
+// - 彼女の代償：夫の理由を、彼女が出典なしに決めつけて慰め（「きっと、見せたかったんですよ」）、ペトラに冷たく退けられる。
+//   取り返せない：本当の理由が分かった後も、ペトラはその話に戻らない。彼女は「言わなきゃよかった」と残す。
+// - 笑い：「何ページ？」、パンを忘れる夫、同じ所で外す口笛、ペトラが口笛の客に「どこで外すのか」を聞きに行く。
+// - マリエットの日誌は、今も戻らない（苦い一行は残す）。
+// アイーダの事実：Wikipedia「Auguste Mariette」（1869年、総督の求めで、オペラの短い筋書きを書いた。ヴェルディがそれを受けて『アイーダ』に。
+//   初演は1871年12月24日）、Wikipedia「Aida」（筋書きは「often attributed to」マリエット、異説あり。カイロの総督の歌劇場で初演。
+//   第4幕の終わりは、ラダメスが暗い地下の部屋に封じられ、そこにアイーダが隠れている。第2幕に行進曲）。夫の口笛・予定表は、ゲームの架空【仮定】。
 
 // ───── 観光案内。tourism/catalog.json の guideStoryId がこの knot を指す。
 // クイズの答え（マリエットが来た目的・砂から出たスフィンクスの頭）を先に言わない。彼女の問い「誰が、どうやって」で止める。
@@ -41,7 +52,7 @@ INCLUDE modules.ink
 // 地図に出る条件は頭の # when:（同じ台地のサッカラの本筋を先に終えた後。設計 2.5）。progression/journey.json の storyBattles に登録。
 // 出会い方は「灯りを貸す」：入口の内側で手帳を読みにくそうにしているペトラに、ヒロインが頼まれる前に携帯の灯りを向ける。
 // 第1問・第2問は入口で、第2問の後に回廊の奥の石の棺の前へ移って、主張と資料と第3問。資料は第2問の後に2枚をつなぐ。
-// 結末の選択（ペトラへ）は効果なし。最後の選択（ヒロインへ）は、どれか1つが得にならないよう別々の軸にした。
+// 途中の選択（夫の予定表の前）は効果なし。最後の選択（ヒロインへ）は、どれか1つが得にならないよう別々の軸にした。
 === eg_cairo_special_c_serapeum ===
 # scene: battle
 # when: episode eg_cairo_main_saqqara
@@ -70,10 +81,15 @@ INCLUDE modules.ink
 # speaker: enemy
 何ページ？
 # speaker: heroine
-# emotion: surprised
+# reaction: heroine,surprised,sweat
 えっ
 # speaker: enemy
 ……ごめんなさい、癖なの。誰かが何か言うと、『その話、どこに書いてあるの？』って聞いてしまう
+# speaker: heroine
+# reaction: heroine,exasperated,sweat
+たしか、百……何ページかでした
+# speaker: enemy
+『たしか』と『何』が入った出典は、初めて聞いたわ
 # speaker: heroine
 何を、探してるんですか
 # speaker: enemy
@@ -94,10 +110,6 @@ INCLUDE modules.ink
 ペトラは手帳を一枚めくり、また一枚戻した。
 # speaker: enemy
 ここに入った日のことは、彼自身の言葉では、どこにもない。三冊読んで、写して、まだ見つからない
-# speaker: heroine
-ずっと、その日誌を探してるんですか
-# speaker: enemy
-探しているのは、夫。……夫が、読みたがっていたの
 # speaker: enemy
 この旅は、夫が決めた旅。去年、夫が亡くなって、わたし一人で来た
 # speaker: heroine
@@ -105,8 +117,43 @@ INCLUDE modules.ink
 ……そうだったんですか
 # speaker: enemy
 お悔やみは、いいの。もう、たくさんもらったから
+# speaker: narrator
+ペトラは手帳の最後の頁を開いて、灯りの下に差し出した。夫の書いた旅の予定表を、そのまま写したものらしい。
+# speaker: narrator
+# letter: note
+ギザ。ルクソール。セラペウム。
+# speaker: narrator
+「セラペウム」の下にだけ、線が三本、引いてあった。ほかには、何も書いていない。
 # speaker: enemy
-それより……あなたたち、この人のこと、どのくらい知ってる？
+理由を書かない人だった。結論だけ書いて、線を引く。図書館の目録なら、落第よ
+# speaker: heroine
+# emotion: smile
+旦那さん、きっと、ペトラさんに見せたかったんですよ。ここを
+# speaker: narrator
+ペトラの目が、灯りの向こうから、こちらへ上がった。
+# speaker: enemy
+あなた、夫に会ったことがある？
+# speaker: heroine
+# emotion: worried
+……ない、です
+# speaker: enemy
+なら、それは出典のない話。……いちばん困るの、そういう慰めが。みんな、それを言うから
+# speaker: narrator
+声は静かだった。灯りを持つ{heroine_name}の手が、少し下がった。
+# speaker: heroine
+# emotion: serious
+ごめんなさい。勝手に、決めました
+# speaker: enemy
+いいの。……灯りは、そのままでお願い
+* [彼女の代わりに、灯りを持つ # option: hold_light]
+    # speaker: narrator
+    携帯を受け取って、手帳の上へ向け直した。{heroine_name}は空いた手を、しばらく握ったり開いたりしていた。
+* [黙って、手帳の字を見る # option: read_note]
+    # speaker: narrator
+    線は三本とも、同じ強さで引いてあった。迷った跡は、どこにもない。
+-
+# speaker: enemy
+……それより。あなたたち、マリエットのこと、どのくらい知ってる？
 # speaker: heroine
 ほとんど、知らないです。……ここを掘りに、エジプトへ来た人なんですか
 # speaker: enemy
@@ -128,9 +175,9 @@ INCLUDE modules.ink
 # emotion: happy
 ふふ。パン、忘れちゃうんだ
 # speaker: enemy
-毎回よ。困った人。……だった
-# speaker: narrator
-言い直して、ペトラは手帳に目を落とした。
+毎回よ。それから、毎朝ひげを剃りながら、同じ行進曲を口笛で吹くの。同じ所で、必ず音を外して
+# speaker: enemy
+四十年、毎朝、同じ所。直してあげようと思ったことは、一度もない
 # speaker: heroine
 でも、本を探してた人が、どうして地面の下に
 # speaker: enemy
@@ -173,9 +220,7 @@ INCLUDE modules.ink
 # speaker: enemy
 思いたくない、では、本にならないわ
 # speaker: heroine
-はい。だから、確かめたい
-# speaker: heroine
-書かなかったのか、書いたのに残らなかったのか。マリエットさんの言葉がどこへ行ったのか、分かれば
+はい。だから、確かめさせてください。今度は、出典つきで
 - (stop)
 -> reasoning ->
 { evidence_result == "failure":
@@ -183,16 +228,18 @@ INCLUDE modules.ink
     # speaker: enemy
     それは、ここに何があるかの話。わたしが知りたいのは、彼の言葉の行き先
     # speaker: heroine
-    言葉の、行き先……。もう一度、並べてみます
+    言葉の、行き先……。どこかへ出ていった跡が、残ってる紙は
     -> stop
 }
 # background: eg_bg_cairo_serapeum
 # speaker: narrator
-ペトラは二枚の資料を受け取ると、灯りの下で、端から端まで読んだ。
+ペトラは二枚を棺の縁に並べ、灯りをもう少し近くへ、と指で示した。{heroine_name}が携帯を傾ける。
 # speaker: enemy
-洪水。……それから、日誌は、借りた人が返さなかった
+洪水で、失われた。……日誌は、借りていかれた
 # speaker: narrator
-彼女は二枚を棺の縁に並べて、しばらく黙っていた。
+ペトラの指が、「借りて」の字の上で止まった。
+# speaker: enemy
+借りられるのは、棚にある本だけ。……四十年、毎日、そう言ってきたのに
 # speaker: enemy
 ……Ach so
 # speaker: enemy
@@ -203,7 +250,7 @@ INCLUDE modules.ink
 # background: eg_bg_cairo_serapeum
 { quiz_correct:
     # speaker: enemy
-    書かなかったんじゃない。書いて、二つの道で、なくなった
+    書かなかったんじゃない。書いて、水と、返さない人の、二つの道でなくなった
 - else:
     # speaker: enemy
     ……書いたのよ、彼は。それが、洪水と、返されなかった日誌の、二つの道でなくなった
@@ -211,56 +258,79 @@ INCLUDE modules.ink
 {
 - battle_score == 3:
     # speaker: enemy
-    三つとも。……あなたたち、いい司書になれるわ
+    三つとも。……あなたたち、閲覧室の机に、一つずつ置いておきたいわ
 - battle_score == 2:
     # speaker: enemy
     二つ。出典を確かめる人の答え方ね
 - else:
     # speaker: enemy
-    結局、わたしの手帳が答えてたわね。……でも、灯りがなければ読めなかった
+    一つ……。いいの。わたしも最初の年は、目録を間違えてばかりだった
 }
+# speaker: enemy
+グレボーさん。……わたしの図書館なら、とうに催促の手紙を三通、出しているわ
 # speaker: narrator
-ペトラは手帳を最初の頁まで戻し、指で一行をなぞった。
-# speaker: enemy
-『メンフィスのセラペウム』。読んだ本の後ろから、写しておいた題
-# speaker: enemy
-彼が亡くなった次の年に出た本。残った原稿を、別の人がまとめた。……ずっと、ここに写してあったのに
+そのとき、回廊のずっと奥から、口笛が聞こえてきた。
 # speaker: narrator
-手帳を閉じて、彼女はしばらく、石の棺の角を見ていた。
-# speaker: enemy
-……うちの机の下に、箱が一つあるの。夫の書類の箱
-# speaker: enemy
-まだ、開けていない。開けて、旅のことが何も書いてなかったら……本気じゃなかったことに、なるでしょう
+どこかの客が、のんきに行進曲を吹いている。石の壁に跳ね返って、音は二重、三重になって届いた。
+# speaker: narrator
+そして、ある所で、ぴょこんと外れた。
 # speaker: heroine
-# emotion: worried
-ペトラさん……
+# reaction: heroine,surprised,question
+……今、外しましたね
 # speaker: enemy
-書いたのに、どこかへ行ったのかもしれない。書いて、箱の中で待っているのかもしれない。どっちも、まだ分からない
-* [「開けてみたら、何か入っているかもしれません」 # option: maybe_inside]
-    # speaker: enemy
-    『かもしれない』。司書が、いちばん信用しない言葉
-    # speaker: enemy
-    ……でも、いちばんよく調べる言葉でもあるわね
-* [「急がなくて、いいと思います」 # option: no_hurry]
-    # speaker: enemy
-    四十年、返却の期限を守らせてきた人に、それを言うの
-    # speaker: narrator
-    ペトラは、ここへ来て初めて、少し笑った。
-* [黙って、うなずく # option: nod]
-    # speaker: narrator
-    ペトラはこちらを見て、それから、同じようにうなずいた。
-    # speaker: enemy
-    ……そうね。ここで決めることじゃない
--
+外したわ
+# speaker: narrator
+ペトラは、口笛の方を向いたまま動かなかった。
 # speaker: enemy
-帰ったら、箱を開ける。……たぶん
+夫と、同じ所で
+# speaker: narrator
+口笛は、もう一度、頭から始まった。また同じ所で外れる。{heroine_name}が、こらえきれずに小さく噴き出し、慌てて口を押さえた。
 # speaker: enemy
-『たぶん』は、出典にならないけれど
+アイーダ。第二幕の、行進曲
+# speaker: narrator
+言ってから、ペトラは手帳の予定表の頁を開いた。それから、目の前の石の棺を見た。それから、また頁を見た。
+# speaker: enemy
+……アイーダの筋書きを、最初に書いたのが誰か、知ってる？
+# speaker: heroine
+# emotion: surprised
+え……
+# speaker: enemy
+マリエット。エジプトの総督に頼まれて、短い筋を書いた。1869年。……そういうことに、なっている。別の人だという説もあるの。出典は二つ見ないと
+# speaker: enemy
+最後の幕はね。暗い地下の部屋に閉じこめられて、終わるの。恋人と、二人で
+# speaker: heroine
+# emotion: serious
+……ここ、みたい
+# speaker: narrator
+ペトラは答えなかった。手帳を棺の縁に置き、ペンのふたを外した。
+# speaker: narrator
+三本の線の横に、小さな字で、一行。
+# speaker: narrator
+# letter: note
+理由：アイーダ（推定）
+# speaker: enemy
+推定。……出典にはならない。でも、目録の備考には書ける
+# speaker: narrator
+奥の口笛が、三度目の頭に戻った。ペトラは小さく息を吸って、同じ曲を、自分でも吹きはじめた。
+# speaker: narrator
+同じ所で、外した。
+# speaker: heroine
+# reaction: heroine,surprised,question
+今のは……
+# speaker: enemy
+わざとよ
+# speaker: enemy
+あの人に、どこで外すのか、聞いてくる。夫と同じ所で外す人は、四十年で初めてだから
 # speaker: narrator
 # leave: enemy
-ペトラは灯りの礼を言って、回廊の奥へ歩いていった。足音が、石の壁に長く残った。
+ペトラは灯りの礼を言って、回廊の奥へ歩いていった。足音と、口笛の主に何か問いかける声が、石の壁に長く残った。
 # speaker: narrator
 マリエットの日誌は、今も戻っていない。
+# speaker: heroine
+# emotion: worried
+……さっきの、旦那さんの話。言わなきゃよかった
+# speaker: heroine
+当たってても、外れてても。わたしが決めることじゃ、なかったね
 # speaker: narrator
 # item_out: eg_cairo_postcard_dream_stele 3
 {heroine_name}が鞄から、宿でもらった絵はがきを出した。表は、砂から顔を出したスフィンクス。
@@ -275,7 +345,7 @@ INCLUDE modules.ink
     # emotion: teasing
     ……まだ、内緒
     # speaker: heroine
-    でも、書かなかったから、なかったことになるのは、いやだなって
+    でも、書くときは、理由も書く。推定でも
 * [「表の顔も、砂から出てきたところだね」 # option: front_sphinx]
     # rel: affection +1
     # speaker: heroine
@@ -290,12 +360,10 @@ INCLUDE modules.ink
 -
 # speaker: narrator
 # ambience: default
-階段を上ると、砂の照り返しが目にしみた。
+階段を上ると、砂の照り返しが目にしみた。回廊の口から、まだかすかに、二人分の口笛が聞こえていた。
 # speaker: heroine
-ねえ。ハーテムさんに話したら、日誌の続き、知りたがりそう
-# speaker: heroine
-# emotion: teasing
-探しに行っちゃいそうだね。論文、そっちのけで
+# reaction: heroine,teasing,music
+ねえ。ハーテムさんに日誌の話をしたら、探しに行っちゃいそうだね。論文、そっちのけで
 -> END
 
 // 主張（手がかり帳の「主張」に出る）。選択肢・クイズ・推理の呼び口は書けない。

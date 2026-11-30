@@ -360,7 +360,7 @@
       "descriptionJa": "マムルーク朝に商いの中心として生まれた市場の地区。路地に土産物や工芸の店が並び、1797年に開いたとされるエル・フィシャウィ・カフェもある。",
       "heroineLinesJa": [
         {
-          "textJa": "値切り、一回できたから、もう怖くない。……たぶん",
+          "textJa": "値切りって、下がりすぎても困るんだね。……次は、ほどほどにする",
           "when": {
             "flag": "eg_cairo_haggled"
           }
@@ -13619,7 +13619,7 @@
       "cityId": "cairo",
       "placeId": "cairo_tower",
       "category": "date",
-      "titleJa": "突き返された塔",
+      "titleJa": "小銭の塔",
       "activityMinutes": 60,
       "admissionCost": 700
     },
@@ -13645,7 +13645,7 @@
       "cityId": "cairo",
       "placeId": "cairo_sound_and_light",
       "category": "date",
-      "titleJa": "スフィンクスが語る夜",
+      "titleJa": "スフィンクスの代役",
       "activityMinutes": 60,
       "admissionCost": 2240
     },

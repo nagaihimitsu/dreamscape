@@ -71,17 +71,17 @@
     },
     {
       "id": "eg_cairo_main_khan_el_khalili_battle",
-      "titleJa": "値切らない客は、話をしない客だ",
-      "descriptionJa": "ハーン・ハリーリの路地で、香油の店の主人に、頼んでもいないのに手首へ香油を付けられる。言い値で買おうとすると、つまらないと言われる。",
+      "titleJa": "下がりすぎた値段",
+      "descriptionJa": "ハーン・ハリーリの香油の店で、初めて自分で値切ってみる。言葉に詰まって黙っただけなのに、主人の値段がどんどん下がっていく。",
       "landmarkId": "cairo_khan_el_khalili",
       "enemyNameJa": "マフムード",
-      "enemyTitleJa": "値切られたい香油の店の主人",
-      "enemyDescriptionJa": "四十年、市場で香油の店をしている。値切ってくる客とだけ話す、と言う。頼まれなくても、通りがかりの手首に香りを付ける。",
+      "enemyTitleJa": "四十年、半値より下げない香油の店の主人",
+      "enemyDescriptionJa": "四十年、市場で香油の店をしている。客を追わずに新聞を読む。値切られても言い値の半分より下では売らないのが、路地での自慢。一度「ハラース」と言った値段は引っこめない。",
       "storyId": "places/eg_cairo_khan_el_khalili.eg_cairo_main_khan_el_khalili_battle",
       "quizId": "eg_cairo_main_khan_el_khalili_quiz",
       "backgroundId": "eg_bg_cairo_khan_el_khalili",
       "portrait": "abstract",
-      "enemyQuoteJa": "「値切らない客は、話をしない客だ」"
+      "enemyQuoteJa": "「言ったら、もう動かない」"
     },
     {
       "id": "eg_cairo_main_coptic_cairo_battle",
@@ -314,11 +314,11 @@
     {
       "id": "eg_cairo_special_b_ramses_station",
       "titleJa": "駅を見捨てた王",
-      "descriptionJa": "南へ発つ夜、上エジプト駅のホームで、元駅員のムスタファが列車を見送っている。ラムセス駅の前に立っていた王は、駅を見捨てた、と言う。",
+      "descriptionJa": "南へ発つ夜、上エジプト駅のホームで、元駅員のムスタファが二人を新聞記者と間違える。ラムセス駅の前に立っていた王は、駅を見捨てた、と言う。",
       "landmarkId": "cairo_ramses_station",
       "enemyNameJa": "ムスタファ",
       "enemyTitleJa": "もう放送しない駅員",
-      "enemyDescriptionJa": "ラムセス駅に四十二年勤めた元駅員。定年の後も、南行きの夜行を見送りにホームへ来る。放送の口調が抜けない。",
+      "enemyDescriptionJa": "ラムセス駅に四十二年勤めた元駅員。王を駅へ返せという手紙を、十一年、新聞に出し続けている。放送の口調が抜けない。",
       "enemyQuoteJa": "「ルクソール行き、まもなく……失礼」",
       "storyId": "places/eg_cairo_depart.eg_cairo_special_b_ramses_station",
       "quizId": "eg_cairo_special_b_ramses_station_quiz",

@@ -1173,7 +1173,7 @@
     },
     "eg_cairo_khan_tombs_below": {
       "source": {
-        "questionEn": "The perfume seller grins. 'Do you know what is under this market?' Before the market was built, what was here?",
+        "questionEn": "'Two hundred and forty?' the perfume seller cries. 'Do you know who once rested under this floor?' Before the market was built, what was here?",
         "options": [
           {
             "id": "A",
@@ -1190,7 +1190,7 @@
         ],
         "correctOptionId": "A"
       },
-      "questionJa": "香油売りがにやりと笑います。「この市場の下に何があるか、知ってるかい？」。市場が建てられる前、ここには何があったのでしょう？",
+      "questionJa": "「二百四十？」と香油売りが声を上げます。「この床の下に、昔、誰が眠っていたか知っているのか？」。市場が建てられる前、ここには何があったのでしょう？",
       "optionsJa": {
         "A": "カイロの昔の支配者、ファーティマ朝のカリフたちの墓。",
         "B": "昔、川の渡り場を守るために築かれた、ローマの砦。",
@@ -1199,7 +1199,7 @@
     },
     "eg_cairo_khan_tombs_below@A2": {
       "source": {
-        "questionEn": "The perfume seller smiles. 'What is under this market?' What was here before the market?",
+        "questionEn": "'Only two hundred and forty?' the perfume seller says. 'Who was under this floor long ago?' What was here before the market?",
         "options": [
           {
             "id": "A",
@@ -1216,7 +1216,7 @@
         ],
         "correctOptionId": "A"
       },
-      "questionJa": "香油売りがほほえみます。「この市場の下には何がある？」。市場の前、ここには何があったのでしょう？",
+      "questionJa": "「たった二百四十？」と香油売りが言います。「ずっと昔、この床の下にいたのは誰だ？」。市場の前、ここには何があったのでしょう？",
       "optionsJa": {
         "A": "カイロの昔のファーティマ朝の支配者たちの墓。",
         "B": "川を見張っていた、古いローマの砦。",
@@ -1225,7 +1225,7 @@
     },
     "eg_cairo_khan_tombs_below@B2": {
       "source": {
-        "questionEn": "The perfume merchant grins: 'Any idea what lies beneath this market?' What occupied the site before the market was built?",
+        "questionEn": "'Two hundred and forty?' the perfume merchant exclaims. 'Have you any idea who once lay beneath this very floor?' What occupied the site before the market was built?",
         "options": [
           {
             "id": "A",
@@ -1242,7 +1242,7 @@
         ],
         "correctOptionId": "A"
       },
-      "questionJa": "香油の商人がにやりと笑います。「この市場の下に何が眠っているか、分かるかい？」。市場が建つ前、この場所には何があったのでしょう？",
+      "questionJa": "「二百四十だと？」と香油商人が声を上げます。「かつて、まさにこの床の下に誰が横たわっていたか、見当がつくかね？」。市場が建てられる前、この場所を占めていたのは何でしょう？",
       "optionsJa": {
         "A": "ファーティマ朝のカリフたちの墓所。",
         "B": "川の渡り場を守るローマの要塞。",
@@ -1251,7 +1251,7 @@
     },
     "eg_cairo_khan_closed_city": {
       "source": {
-        "questionEn": "'A thousand years ago, could you have bargained here?' he asks. In Fatimid times, could ordinary people walk these streets?",
+        "questionEn": "'A thousand years ago, you could not even have walked into this street!' he says. Is he right? In Fatimid times, could ordinary people walk here?",
         "options": [
           {
             "id": "A",
@@ -1268,7 +1268,7 @@
         ],
         "correctOptionId": "C"
       },
-      "questionJa": "「千年前、ここで値切ることができたと思うかい？」と彼は尋ねます。ファーティマ朝のころ、ふつうの人はこの通りを歩けたのでしょうか？",
+      "questionJa": "「千年前なら、あんたはこの通りに足を踏み入れることさえできなかったぞ！」と彼は言います。彼は正しいでしょうか？　ファーティマ朝の時代、ふつうの人々はここを歩けたのでしょうか？",
       "optionsJa": {
         "A": "はい。すでに町でいちばんにぎやかな市場だった。",
         "B": "はい。門で少しの料金を払いさえすれば。",
@@ -1277,7 +1277,7 @@
     },
     "eg_cairo_khan_closed_city@A2": {
       "source": {
-        "questionEn": "'A thousand years ago, could you buy things here?' he asks. Could normal people walk here in Fatimid times?",
+        "questionEn": "'A thousand years ago, you could not come into this street!' he says. Is that true? Could normal people walk here in Fatimid times?",
         "options": [
           {
             "id": "A",
@@ -1294,7 +1294,7 @@
         ],
         "correctOptionId": "C"
       },
-      "questionJa": "「千年前、ここで物が買えたと思うかい？」と彼は尋ねます。ファーティマ朝のころ、ふつうの人はここを歩けたのでしょうか？",
+      "questionJa": "「千年前なら、あんたはこの通りに入れなかったぞ！」と彼は言います。それは本当でしょうか？　ファーティマ朝の時代、ふつうの人はここを歩けたのでしょうか？",
       "optionsJa": {
         "A": "はい。すでに町でいちばん大きな市場だった。",
         "B": "はい。門で少しお金を払えば。",
@@ -1303,7 +1303,7 @@
     },
     "eg_cairo_khan_closed_city@B2": {
       "source": {
-        "questionEn": "'Could you have haggled here a millennium ago?' he asks. In the Fatimid era, were ordinary people free to walk these streets?",
+        "questionEn": "'A millennium ago, you would not even have been allowed into this lane!' he declares. Is he right? In the Fatimid era, were ordinary people free to walk these streets?",
         "options": [
           {
             "id": "A",
@@ -1320,7 +1320,7 @@
         ],
         "correctOptionId": "C"
       },
-      "questionJa": "「千年前、ここで値切れたと思うかい？」と彼は尋ねます。ファーティマ朝の時代、ふつうの人はこの通りを自由に歩けたのでしょうか？",
+      "questionJa": "「千年前なら、あんたはこの路地に入ることさえ許されなかったはずだ！」と彼は言い放ちます。彼は正しいでしょうか？　ファーティマ朝の時代、ふつうの人々はこれらの通りを自由に歩けたのでしょうか？",
       "optionsJa": {
         "A": "はい。すでに町でいちばんにぎやかな市場だった。",
         "B": "はい。門でわずかな料金を払うという条件で。",
@@ -1329,7 +1329,7 @@
     },
     "eg_cairo_khan_fishawy_guests": {
       "source": {
-        "questionEn": "'Tired? Go to that old café,' he says. 'It has been open since 1797.' Who has sat at its tables over the years?",
+        "questionEn": "Out of breath, the perfume seller points at the old café. 'That place has been open since 1797. Do you know who sat in those chairs?' Who has sat at its tables over the years?",
         "options": [
           {
             "id": "A",
@@ -1346,7 +1346,7 @@
         ],
         "correctOptionId": "B"
       },
-      "questionJa": "「疲れたかい？ あの古いカフェへ行くといい」と彼は言います。「1797年から開いているんだ」。長い年月、そのテーブルには誰が座ってきたのでしょう？",
+      "questionJa": "息を切らしながら、香油売りは古いカフェを指さします。「あの店は1797年から開いている。あの椅子に誰が座ってきたか知っているか？」。長年のあいだ、あの店の席に座ってきたのは誰でしょう？",
       "optionsJa": {
         "A": "王とその客だけ。1990年に誰でも入れるようになるまで。",
         "B": "作家や知識人。たとえばノーベル賞を受けたナギーブ・マフフーズ。",
@@ -1355,7 +1355,7 @@
     },
     "eg_cairo_khan_fishawy_guests@A2": {
       "source": {
-        "questionEn": "'Tired? Go to that old café,' he says. 'It opened in 1797.' Who sat there over the years?",
+        "questionEn": "The perfume seller is out of breath. He points at the old café. 'It opened in 1797. Who sat in those chairs?' Who sat there over the years?",
         "options": [
           {
             "id": "A",
@@ -1372,7 +1372,7 @@
         ],
         "correctOptionId": "B"
       },
-      "questionJa": "「疲れたかい？ あの古いカフェへ行くといい」と彼は言います。「1797年に開いたんだ」。長い年月、そこには誰が座ったのでしょう？",
+      "questionJa": "香油売りは息を切らしています。彼は古いカフェを指さします。「あの店は1797年に開いた。あの椅子に座ったのは誰だ？」。長年のあいだ、そこに座ったのは誰でしょう？",
       "optionsJa": {
         "A": "王とその友だちだけ。1990年まで。",
         "B": "作家や知識人。たとえば作家ナギーブ・マフフーズ。",
@@ -1381,7 +1381,7 @@
     },
     "eg_cairo_khan_fishawy_guests@B2": {
       "source": {
-        "questionEn": "'Weary? Try that old café,' he says. 'It has served customers since 1797.' Who has frequented it over the years?",
+        "questionEn": "Breathless, the perfume merchant points at the old café. 'It has served customers since 1797. Do you know who has occupied those chairs?' Who has frequented it over the years?",
         "options": [
           {
             "id": "A",
@@ -1398,7 +1398,7 @@
         ],
         "correctOptionId": "B"
       },
-      "questionJa": "「疲れたかい？ あの古いカフェに行ってごらん」と彼は言います。「1797年から客をもてなしてきたんだ」。長い年月、そこによく通ってきたのは誰でしょう？",
+      "questionJa": "息を切らした香油商人が、古いカフェを指さします。「あの店は1797年から客をもてなしてきた。あの椅子に誰が座ってきたか知っているかね？」。長年のあいだ、あの店に通ってきたのは誰でしょう？",
       "optionsJa": {
         "A": "王族とその客だけ。1990年に一般の人を入れるまで。",
         "B": "作家や知識人。ノーベル賞受賞者のナギーブ・マフフーズもその一人。",
@@ -2421,80 +2421,80 @@
     },
     "eg_cairo_ibn_tulun_well_legend": {
       "source": {
-        "questionEn": "'So this well was made for lovers to see each other's faces, right?' she insists. Put the two stories together. What do they show about the well?",
+        "questionEn": "'This well was made so that lovers could see each other's faces,' she insists. Put the two stories together. What do they say about the well?",
         "options": [
           {
             "id": "A",
-            "textEn": "It was dug only so that young lovers could see their future in it."
+            "textEn": "It was dug for young lovers, and that is the oldest story about it."
           },
           {
             "id": "B",
-            "textEn": "The love story is one of the house's legends, like the flood story."
+            "textEn": "In the house's legends, the well was already here when the great flood ended."
           },
           {
             "id": "C",
-            "textEn": "Noah's ark really did land here, so the well must have real powers."
+            "textEn": "Noah's ark really landed here, so the well must have real powers."
           }
         ],
         "correctOptionId": "B"
       },
-      "questionJa": "「じゃあ、この井戸は、恋人たちがお互いの顔を見るために作られたんでしょ？」と彼女は言い張ります。二つの話を合わせてみましょう。それは井戸について何を示しているでしょう？",
+      "questionJa": "「この井戸は、恋人たちがお互いの顔を見られるように作られたの」と彼女は言い張ります。二つの話を合わせてみましょう。それは井戸について何を語っているでしょう？",
       "optionsJa": {
-        "A": "若い恋人たちがその中に未来を見られるようにするためだけに掘られた。",
-        "B": "恋の話は、洪水の話のように、この家の言い伝えの一つ。",
+        "A": "若い恋人たちのために掘られた。それが、この井戸のいちばん古い話。",
+        "B": "家の言い伝えの中で、この井戸は、大洪水が終わるときにもうここにあった。",
         "C": "ノアの方舟が本当にここに着いたので、井戸には本物の力があるに違いない。"
       }
     },
     "eg_cairo_ibn_tulun_well_legend@A2": {
       "source": {
-        "questionEn": "'So this well was made to show lovers' faces, right?' she says. Think about the two stories together. What do they show?",
+        "questionEn": "'This well was made for lovers to see faces,' she says. Think about the two stories together. What do they say about the well?",
         "options": [
           {
             "id": "A",
-            "textEn": "People made it only so that lovers could see their future in it."
+            "textEn": "People dug it for lovers. That is its oldest story."
           },
           {
             "id": "B",
-            "textEn": "The love story is one of the house's old stories, like the flood."
+            "textEn": "In the old stories, the well was already here at the end of the great flood."
           },
           {
             "id": "C",
-            "textEn": "Noah's ark really stopped here, so the well has a real power."
+            "textEn": "Noah's ark really stopped here, so the well has real power."
           }
         ],
         "correctOptionId": "B"
       },
-      "questionJa": "「じゃあ、この井戸は恋人の顔を見せるために作られたんでしょ？」と彼女は言います。二つの話をいっしょに考えてみましょう。それは何を示しているでしょう？",
+      "questionJa": "「この井戸は、恋人が顔を見るために作られたの」と彼女は言います。二つの話をいっしょに考えてみましょう。それは井戸について何を語っているでしょう？",
       "optionsJa": {
-        "A": "恋人たちがその中に未来を見られるようにするためだけに、人々が作った。",
-        "B": "恋の話は、洪水の話のように、この家の昔話の一つ。",
+        "A": "人々が恋人のために掘った。それが、いちばん古い話。",
+        "B": "昔話の中で、この井戸は、大洪水の終わりのときにもうここにあった。",
         "C": "ノアの方舟が本当にここに止まったので、井戸には本物の力がある。"
       }
     },
     "eg_cairo_ibn_tulun_well_legend@B2": {
       "source": {
-        "questionEn": "'So the well was made for lovers to glimpse their beloved, wasn't it?' she presses. Taking both stories together, what do they reveal about the well?",
+        "questionEn": "'This well was built so that lovers could glimpse each other's faces,' she insists. Taking both stories together, what do they suggest about the well?",
         "options": [
           {
             "id": "A",
-            "textEn": "That it was dug solely so that lovers could foresee their future in it."
+            "textEn": "That it was dug for lovers, and that this is the oldest tale told of it."
           },
           {
             "id": "B",
-            "textEn": "That the love tale is one of the house's legends, like the flood story."
+            "textEn": "That in the house's own legends, the well already existed as the great flood receded."
           },
           {
             "id": "C",
-            "textEn": "That Noah's ark truly came to rest here, granting the well real powers."
+            "textEn": "That Noah's ark truly came to rest here, so the well must hold real powers."
           }
         ],
         "correctOptionId": "B"
       },
-      "questionJa": "「じゃあ、この井戸は、恋人が愛する人の顔をちらりと見るために作られたんでしょ？」と彼女は詰め寄ります。二つの話を合わせると、井戸について何が明らかになるでしょう？",
+      "questionJa": "「この井戸は、恋人たちがお互いの顔をかいま見られるように造られたの」と彼女は言い張ります。二つの話を合わせると、井戸について何が見えてくるでしょう？",
       "optionsJa": {
-        "A": "恋人たちがその中に未来を予見できるようにするためだけに掘られたこと。",
-        "B": "恋の話は、洪水の話のように、この家の言い伝えの一つだということ。",
-        "C": "ノアの方舟が本当にここに止まり、井戸に本物の力を与えたこと。"
+        "A": "恋人のために掘られたこと。そして、それがこの井戸について語られるいちばん古い話であること。",
+        "B": "家自身の言い伝えの中で、この井戸は、大洪水の水が引いていくときにもう存在していたこと。",
+        "C": "ノアの方舟が本当にここにとどまったので、井戸には本物の力が宿っているに違いないこと。"
       }
     },
     "eg_luxor_karnak_scarab_walk": {
@@ -4371,7 +4371,7 @@
     },
     "eg_cairo_ramses_station_what_harmed": {
       "source": {
-        "questionEn": "Mustafa reads the paper twice. 'Protect him? From what?' In the years before 2006, what was harming the statue in the square?",
+        "questionEn": "'Repaired? Then something was hurting him,' Mustafa says, his finger on the paper. In the years before 2006, what was harming the statue in the square?",
         "options": [
           {
             "id": "A",
@@ -4388,7 +4388,7 @@
         ],
         "correctOptionId": "C"
       },
-      "questionJa": "ムスタファは資料を二度読みます。「守る？　何から」。2006年までの間、広場の像を傷つけていたものは何だったでしょう？",
+      "questionJa": "「直した？　では、何かが王を傷めていたのだ」と、ムスタファは紙に指を当てたまま言います。2006年までの間、広場の像を傷つけていたものは何だったでしょう？",
       "optionsJa": {
         "A": "足もとの噴水の水。少しずつ石にひびを入れた。",
         "B": "駅の拡声器。大きな音で、昼も夜も石を揺らした。",
@@ -4397,7 +4397,7 @@
     },
     "eg_cairo_ramses_station_what_harmed@A2": {
       "source": {
-        "questionEn": "Mustafa reads the paper two times. 'Keep him safe? Safe from what?' Before 2006, what was hurting the statue in the square?",
+        "questionEn": "'They fixed him? Then something hurt him,' Mustafa says. Before 2006, what was hurting the statue in the square?",
         "options": [
           {
             "id": "A",
@@ -4414,7 +4414,7 @@
         ],
         "correctOptionId": "C"
       },
-      "questionJa": "ムスタファは資料を2回読みます。「安全に？　何から」。2006年より前、広場の像を傷つけていたものは何でしょう？",
+      "questionJa": "「直したんですか？　じゃあ、何かが王を傷つけたんだ」とムスタファは言います。2006年より前、広場の像を傷つけていたものは何だったでしょう？",
       "optionsJa": {
         "A": "像の下の噴水の水。水が少しずつ石を壊した。",
         "B": "駅の拡声器。音が大きすぎて、一日じゅう石が揺れた。",
@@ -4423,7 +4423,7 @@
     },
     "eg_cairo_ramses_station_what_harmed@B2": {
       "source": {
-        "questionEn": "Mustafa reads the document a second time. 'Protect him? From what, precisely?' In the years leading up to 2006, what was damaging the statue in the square?",
+        "questionEn": "'Restored? Then something must have been wounding him,' Mustafa murmurs, tracing the lines with a finger. In the years leading up to 2006, what was damaging the statue in the square?",
         "options": [
           {
             "id": "A",
@@ -4440,7 +4440,7 @@
         ],
         "correctOptionId": "C"
       },
-      "questionJa": "ムスタファは資料をもう一度読みます。「守る？　正確には、何から」。2006年に至るまでの間、広場の像を傷めていたものは何でしょう？",
+      "questionJa": "「修復された？　では、何かが王を傷つけていたに違いない」と、ムスタファは指で行をなぞりながらつぶやきます。2006年に至るまでの年月、広場の像を傷めていたものは何だったでしょう？",
       "optionsJa": {
         "A": "土台の噴水からしみ出す水。少しずつ花崗岩を割っていった。",
         "B": "駅の拡声器。その音量が、昼も夜も石を震わせた。",

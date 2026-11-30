@@ -1,18 +1,30 @@
 INCLUDE modules.ink
 -> DONE
 
-// ムイッズ通りの場所のファイル（2026-11-29）。夜のデート「二つの誓いの通り」。
-// 小話：カラーウーンの病院の誓い（マクリーズィーの伝え。強制労働の影も：sub Z1）、ムアイヤドの牢の誓いとズワイラ門のミナレット（sub Z1）、
-// 『カイロ三部作』の題は実在の通りの名・「宮殿の間」はこの通りの一部（sub Z2）。
-// 人通りの多い通りなので、手をつながない（設計 0章の5）。恋の段階3以上なら、彼女から誘った冒頭。
-// ルクソールのフィナーレを終えていれば、ユースフの「まだ決めていない約束」の一言。カルカデを知っていれば屋台の前で一言。
+// ムイッズ通りの場所のファイル（2026-11-29。2026-11-30 に作り直した：REWRITE_20261130.md 4章）。夜のデート「通りがかりの運び手」。
+// 前の稿は、彼女が携帯の画面を読み上げて二つの誓いを話していた。読み上げはやめ、夜の通りの第三者と、体を動かす体験に替えた。
+// 第三者：布の店のハナーン（eg_cairo_cloth_shop.ink の人）。甥が来ないと言って、通りがかりの二人に、長い布の筒をズワイラ門の下の仕立て屋まで運ばせる。
+//   仕立て屋（架空）は、ハナーンには甥などおらず、毎晩、手の空いた通りがかりに何か運ばせる、と言う（笑いの芯）。
+// 体験：二人で布の前と後ろを持って、夜の人波の中を南へ歩く。間に一本の布が渡る（人の多い通りなので手はつながない：設計 0章の5。体は布でつながる）。
+//   彼女が自分から前を持つ。子どもが布の下をくぐる。彼女が急に止まると布が張って、こちらがつんのめる。
+// 小話（sub Z1）：カラーウーンの病院の誓い（マクリーズィーの伝え）と、同じ人が書いた強制労働（通りがかりの人・捕虜）。彼女の声で2行だけ。
+//   それを言った直後、自分たちも「通りがかりで働かされている」と気づく、のが1回目の選択の入口。
+//   ムアイヤドの牢の誓いとズワイラ門の二本のミナレットは、門の下の仕立て屋が言う（sub Z1）。
+// 噛み合いの選択は2回：
+//   1回目：病院の前で、彼女「わたしたち、今それだ」：〈ハナーンは病院を建ててくれるかな〉〈嫌なら降りてもいい〉〈これは無理やりじゃない〉
+//   2回目：仕立て屋が、仕上がった服の包みをハナーンへ持って帰れと言う：〈持って帰ろう〉〈どうする？〉〈お茶と引き換えなら〉
+//   〈どうする？〉で彼女は自分で断る（彼女の小さな一歩）。どれも正解ではなく、帰り道の形が変わる。
+// 恋の段階3以上なら、彼女から誘った冒頭。ルクソールのフィナーレを終えていれば、ユースフの「担ぐ」ひと言。カルカデを知っていれば屋台の前でひと言。
+// ハナーンにもう会っていれば（布の店に入った後）、ハナーンは名乗らない。
+// 主題（書いた言葉・自分の言葉）を台詞で言い切らない。時刻を彼女の台詞で言わない。
 
 === eg_cairo_date_muizz_street ===
 # scene: date
-# title: 二つの誓いの通り
+# title: 通りがかりの運び手
 # when: episodes cairo >= 1
 # when: time night
 # hint: カイロの観光を一つ終えて、夜に
+# person: eg_hanan
 # background: eg_bg_cairo_muizz_street
 { cond("stage >= 3"):
     # speaker: heroine
@@ -24,140 +36,208 @@ INCLUDE modules.ink
 }
 # speaker: narrator
 # term: eg_term_minaret
-古い通りの両側に、石の建物が続いている。丸屋根、細いミナレット、格子の窓。
+古い通りの両側に、石の建物が続いている。丸屋根、細いミナレット、格子の窓。壁に当てた灯りで、通りは昼より明るいくらいだった。
 # speaker: narrator
-建物の壁に灯りが当たり、通りを歩く人の影が、石畳に長く伸びていた。
+子どもを肩車した父親。腕を組んで歩く年配の姉妹。灯りの下で、写真を撮り合う学生たち。
+{ cond("seen eg_cairo_cloth_shop_intro"):
+    # speaker: eg_hanan
+    あら、肩に力の入ってた人たち。ちょうどいいわ。手が空いてるわね
+- else:
+    # speaker: eg_hanan
+    # unnamed
+    ちょっと、そこの二人。手が空いてるわね
+    # speaker: eg_hanan
+    # cutin: name
+    ハナーンよ。この脇道で、布の店をやってるの
+}
 # speaker: narrator
-彼女は、ひときわ大きな建物の前で足を止め、携帯の画面とその正面を見比べた。
+脇道の入口に、布を巻いた太い筒が立てかけてあった。大人の背丈より長い。
+# speaker: eg_hanan
+ズワイラ門の下の仕立て屋まで、これを届けてほしいの。甥が来ないのよ。今夜じゅうに届かないと、明日の仕立てに間に合わない
+# speaker: eg_hanan
+まっすぐ南。門が見えたら、門の下。一人で持つと引きずるから、二人で、前と後ろ
 # speaker: heroine
-この建物、病院だったんだって。七百年以上前の
+# reaction: heroine,surprised,question
+え、わたしたちが？
+# speaker: narrator
+返事をする前に、筒の片方の端が、もう彼女の腕の中にあった。
 # speaker: heroine
-建てたスルタンは、よその町の病院で病気になって、治ったら同じ病院を建てるって誓ったんだって。……そう伝わってる、って
+# emotion: teasing
+……持っちゃった。前、わたしが持つね。後ろ、お願い
+# speaker: narrator
+# leave: eg_hanan
+二人で布の両端を抱えて、人の流れに入った。前を彼女が、後ろをこちらが。間に、布が一本、橋のように渡っている。
+# speaker: narrator
+子どもが二人、きゃあきゃあ言いながら布の下をくぐっていった。三人目は、くぐる途中で止まって、布にぶら下がろうとした。
+# speaker: heroine
+# reaction: heroine,surprised_big,exclamation
+だめだめ、それ売り物！　……じゃなかった、預かり物！
+# speaker: narrator
+ひときわ大きな建物の前で、彼女が急に止まった。布がぴんと張って、こちらが一歩つんのめる。
+# speaker: heroine
+ごめん。……ここ、知ってる。昔の病院。病気が治ったら同じ病院を建てる、って誓った王さまが建てたんだって
 # speaker: heroine
 # emotion: worried
-でも、建てるとき、通りがかりの人や捕虜を、無理やり働かせたとも書いてある。誓いの話を伝えたのと、同じ人の本に
+でも、建てるとき、通りがかりの人を無理やり働かせた、とも書いてあった。誓いの話を伝えたのと、同じ人の本に
 # speaker: narrator
-彼女は、灯りに照らされた正面を見上げた。
+彼女は灯りに照らされた正面を見上げ、それから、自分の腕の中の布を見下ろした。
 # speaker: heroine
-約束って、守ればいいってものでもないね
-* [「病院ができたなら、よかったと思う」 # option: first_result]
-    # profile: bold
+# emotion: teasing
+……通りがかりの人を、無理やり働かせる。わたしたち、今それだ
+* [「ハナーンさん、病院を建ててくれるかな」 # option: first_hospital]
+    # profile: playful
+    # memory: eg_cairo_date_muizz_street_memory
+    { romance_result == "negative":
+        # speaker: heroine
+        # reaction: heroine,exasperated,sweat
+        笑わせないで。今、ほんとに落としそう……
+        # speaker: narrator
+        布の真ん中が、石畳すれすれまで垂れた。彼女はあわてて抱え直し、しばらく黙って前だけを見て歩いた。
+    - else:
+        # speaker: narrator
+        前で、布が小刻みに揺れた。彼女が、肩を震わせて笑っている。
+        # speaker: heroine
+        # reaction: heroine,teasing_big,music
+        病院は無理でも、お茶一杯くらいは請求しようね。二人分
+    }
+* [「嫌なら、ここで降りてもいいよ」 # option: first_quit]
+    # profile: attentive
     # memory: eg_cairo_date_muizz_street_memory
     { romance_result == "negative":
         # speaker: heroine
         # emotion: worried
-        ……そうかな。無理に働かされた人は、ここに治しに来られたのかな
+        降りてもいい、って……。わたし、そんなに嫌そうな顔してた？
         # speaker: narrator
-        彼女はそれきり、少し黙って歩いた。
+        首を振ると、彼女は少しだけ唇をとがらせて、前に向き直った。
+        # speaker: heroine
+        降りないよ。……顔、気をつける
     - else:
         # speaker: heroine
-        # emotion: serious
-        うん。治った人は、何百年分もいたんだよね。……それでも、わたしは少し引っかかる。そこは、ちがうままでいい？
+        # emotion: smile
+        降りない。持つって決めたの、わたしだもん。前は、わたしの係
     }
-* [「やり方も、約束のうちだと思う」 # option: first_way]
+* [「これは、無理やりじゃないよ」 # option: first_willing]
     # profile: honest
     # memory: eg_cairo_date_muizz_street_memory
     { romance_result == "negative":
         # speaker: heroine
-        そうだね。……でも、それを言えるのは、わたしたちが七百年後にいるからかも
+        # emotion: serious
+        そうかな。わたし、半分くらいは、断れなかっただけかも
+        # speaker: narrator
+        彼女はそう言って、筒を抱え直した。言ったことを、自分で少し気にしているようだった。
     - else:
         # speaker: heroine
         # emotion: smile
-        うん。わたしも、そう思う。……言ってくれて、ちょっとほっとした
-    }
-* [「まずは、小さい約束からでいいんじゃないかな」 # option: first_small]
-    # profile: playful
-    # memory: eg_cairo_date_muizz_street_memory
-    { romance_result == "negative":
-        # speaker: heroine
-        # emotion: teasing
-        小さい約束……。今、話をそらしたでしょ
-    - else:
-        # speaker: heroine
-        # reaction: heroine,teasing,music
-        ふふ。じゃあ、小さいのを一つ、あとで言うね。覚えておいて
+        うん。持っちゃったの、わたしだし。……昔、ここで働かされた人たちにも、言えたらよかったのにね。これは無理やりじゃない、って
     }
 -
 # speaker: narrator
 # term: eg_term_bab_zuwayla
-通りを南へ歩くと、両脇に塔を一本ずつ載せた、大きな門が見えてきた。ズワイラ門だ。
-{ cond("episode eg_cairo_main_khan_el_khalili"):
-    # speaker: heroine
-    さっきの病院の辺りが「宮殿の間」。マフムードさんが言ってた、カフェに座った作家の小説の題になった所
-- else:
-    # speaker: heroine
-    さっきの病院の辺りが「宮殿の間」。ノーベル賞の作家が書いた小説の、題になった所なんだって
-}
-# speaker: heroine
-三冊の小説の題が、どれもカイロの本当の通りの名前なの。……自分の町の通りの名前で、本が書けるんだね
+人の流れに押されながら、南へ歩いた。やがて通りの先に、両脇に塔を一本ずつ載せた、大きな門が見えてきた。ズワイラ門だ。
 { cond("seen eg_cairo_citadel_karkade"):
     # speaker: narrator
     門の手前に、赤い水の器を据えた屋台があった。
     # speaker: heroine
-    # emotion: shy
-    あ、カルカデ。……今日は、見るだけにしておく
+    # emotion: exasperated
+    あ、カルカデ。……手がふさがってて、飲めない
 }
-# speaker: narrator
-彼女は門の上の、二本のミナレットを見上げた。
-# speaker: heroine
-あの塔も、誓いなんだって。昔、この門の横に牢屋があって、閉じこめられた人が誓ったの
-# speaker: heroine
-王さまになったら、この牢を、祈りと学びの場所にするって
-# speaker: heroine
-……その人、本当に王さまになって、牢を壊して、モスクを建てたの
-# speaker: heroine
-# emotion: smile
-こっちの誓いは、ちょっと好き。自分がいちばんつらかった場所を、別のものに変えたんだもん
 { cond("episode eg_luxor_finale"):
     # speaker: heroine
-    ユースフさん、来年、船を担ぐのかな。……あれも、まだ決まっていない約束だよね
+    ユースフさんも、来年、こうやって何かを担ぐのかな。……向こうは、船だけど
 }
+# speaker: narrator
+門の下の暗がりに、小さな仕立て屋があった。裸電球の下で、老人がミシンを踏んでいる。
+# speaker: eg_cairo_tailor
+遅い
+# speaker: narrator
+老人はミシンから顔も上げずに言った。それから、二人の顔を見て、布を見て、もう一度二人の顔を見た。
+# speaker: eg_cairo_tailor
+……ハナーンだな。また、通りがかりを使ったな
 # speaker: heroine
-# emotion: serious
-ねえ。わたしも一つ、誓ってもいい？　小さいの
+# reaction: heroine,surprised,question
+また？
+# speaker: eg_cairo_tailor
+甥なんか、いない。あの人は毎晩、手の空いた通りがかりに、何か運ばせる
+# speaker: narrator
+彼女は口を開けたまま、しばらく固まっていた。それから、布の筒を台に下ろして、声を出して笑った。
 # speaker: heroine
-明日は、わたしが道を選ぶ。地図を見ないで、気になった方へ
-* [「守れなくても、いいからね」 # option: second_ok]
-    # profile: attentive
-    { romance_result == "negative":
-        # speaker: heroine
-        # emotion: worried
-        守れない前提なの？　……ちょっと、むっとした
-        # speaker: narrator
-        そう言いながら、彼女は門の下の暗がりで、少しだけ笑った。
-    - else:
-        # speaker: heroine
-        # emotion: smile
-        ……ありがと。でも、守るつもりで言ったんだよ。だから、安心して迷わせて
-    }
-* [「迷ったら、一緒に迷うよ」 # option: second_help]
-    # profile: playful
-    { romance_result == "negative":
-        # speaker: heroine
-        # emotion: teasing
-        だめ。今回は、迷うのもわたしの係なの
-    - else:
-        # speaker: heroine
-        # reaction: heroine,happy,music
-        一緒に迷うの、楽しそう。……迷子になっても、わたしのせいにしないでね
-    }
-* [「覚えておく。明日、確かめるから」 # option: second_remember]
+# reaction: heroine,teasing_big,music
+七百年たっても、同じことしてる人がいる……！
+# speaker: eg_cairo_tailor
+門の上を見てみな
+# speaker: narrator
+見上げると、門の上の二本のミナレットが、灯りの上の暗い空に立っていた。
+# speaker: eg_cairo_tailor
+昔、この門の横に牢があった。閉じこめられた男が、王になったら、この牢を祈りと学びの場所にすると誓った
+# speaker: eg_cairo_tailor
+本当に王になって、牢を壊して、モスクを建てた。あの塔は、そのモスクのだ
+# speaker: eg_cairo_tailor
+ハナーンも、あの男くらい約束を守ればいいんだがな。お茶をおごると言って、おごったためしがない
+# speaker: narrator
+老人は棚から、紙に包んだ服の束を下ろした。
+# speaker: eg_cairo_tailor
+ちょうどいい。これは仕上がった分だ。帰りに、ハナーンへ持っていってくれ
+# speaker: heroine
+# emotion: surprised
+帰りも……？
+* [「持って帰ろう」 # option: second_carry]
     # profile: bold
     { romance_result == "negative":
         # speaker: heroine
         # emotion: exasperated
-        確かめる、って……先生みたい。……でも、まあ、いいか
+        ……そう言うと思った。いいけど、帰りは、そっちが前ね
+        # speaker: narrator
+        包みは二つあった。彼女は小さいほうを取って、こちらの少し後ろを歩いた。
     - else:
         # speaker: heroine
-        # emotion: shy
-        確かめられるの、ちょっと緊張する。……でも、覚えててくれるのは、うれしい
+        # emotion: smile
+        うん。行きは、前と後ろだったから……帰りは、横に並べるね
+        # speaker: narrator
+        包みは二つあった。一つずつ抱えて、人の流れの中を並んで歩いた。
+    }
+* [「どうする？」 # option: second_ask]
+    # profile: attentive
+    { romance_result == "negative":
+        # speaker: heroine
+        # emotion: worried
+        え、わたしが決めるの？　……えっと、じゃあ、持って帰ります。……持って帰ります
+        # speaker: narrator
+        二回言ってから、彼女は自分で小さくため息をついた。断りたかった顔だった。
+    - else:
+        # speaker: narrator
+        彼女は包みと老人の顔を見比べて、それから、ゆっくり首を横に振った。
+        # speaker: heroine
+        # emotion: serious
+        ごめんなさい。今日は、持ちません。……ハナーンさんに、自分で取りに来てくださいって、伝えてもらえますか
+        # speaker: eg_cairo_tailor
+        はっ。やっと断る通りがかりが来た
+        # speaker: heroine
+        # reaction: heroine,happy,sparkle
+        ……断れた。断っちゃった
+    }
+* [「お茶と引き換えなら」 # option: second_tea]
+    # profile: playful
+    { romance_result == "negative":
+        # speaker: eg_cairo_tailor
+        お茶なら、ハナーンにつけておく
+        # speaker: heroine
+        # emotion: exasperated
+        それ、ぜったい払ってもらえないやつ……
+    - else:
+        # speaker: narrator
+        老人は鼻を鳴らすと、足もとの魔法瓶から、小さなグラスに二杯、お茶を注いだ。
+        # speaker: eg_cairo_tailor
+        ハナーンのつけだ
+        # speaker: heroine
+        # reaction: heroine,teasing,music
+        つけ、たまる一方ですね。……いただきます
+        # speaker: narrator
+        門の下の段に並んで腰を下ろして、熱いグラスを両手で包んだ。
     }
 -
 # speaker: narrator
-門をくぐる人の流れに押されて、二人は並んだまま、石の下を抜けた。
-# speaker: narrator
-振り返ると、二本のミナレットが、灯りの上の暗い空に立っていた。
+門をくぐる人の流れの中で、振り返ると、二本のミナレットが、灯りの上の暗い空に立っていた。
 # speaker: heroine
 # emotion: smile
-七百年前の約束と、六百年前の約束と、わたしの明日の約束。……いちばん小さいのが、いちばん守りやすいはず
+腕が、まだ布の重さを覚えてる。……明日も、ちょっと残ってそう
 -> END

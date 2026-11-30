@@ -1,11 +1,12 @@
 INCLUDE modules.ink
 -> DONE
 
-// シタデルとムハンマド・アリー・モスクの場所のファイル（2026-11-29）。
+// シタデルとムハンマド・アリー・モスクの場所のファイル（2026-11-30 に作り直した。REWRITE_20261130 4章：型 6「探し物が別物だった」）。
 // 観光案内 → 観察 → クイズ（サイード）→ 本筋の後の寄り道（坂の下のカルカデ売り）。
-// 事実は調査 main C1〜C5 と観察の3点。時計は「長く動かなかった」まで（「一度も動かなかった」は言い切らない：main C3 の注）。
+// 事実は調査 main C1〜C3 と観察の3点。時計は「長く動かなかった」まで（「一度も動かなかった」は言い切らない：main C3 の注）。
 // 時計塔の針が今日動いていないのは、写真の足場から書いた場面の上の仮定（【仮定】）。
-// 1811年の門の話（main C1）は重い話として、冗談や軽口を置かない。
+// 1811年の門の話（main C1）は重い話として、冗談や軽口を置かない（その前後に笑いを置かない）。
+// 案内では、彼女にガイドブックを読み上げさせない。アラバスターの理由とオスマン風の形は、図鑑の言葉と観察に任せる。
 
 // 観光案内。tourism/catalog.json の guideStoryId がこの knot を指す。
 === eg_cairo_citadel_guide ===
@@ -19,24 +20,18 @@ INCLUDE modules.ink
 # emotion: surprised
 塔、鉛筆みたい。……ねえ、来る途中に見たモスクと、形が違わない？
 # speaker: narrator
-彼女がガイドブックを開いた。
-# speaker: heroine
-イスタンブールのモスクを手本にしたんだって。それまでのカイロの形とは、違う形
-# speaker: narrator
-モスクの入口で靴を脱ぎ、手に持って中へ入る。
+入口で靴を脱ぎ、手に持って中へ入る。{heroine_name}は脱いだ靴を胸に抱えて、つま先立ちで敷物の上を進んだ。
 # speaker: narrator
 # term: eg_term_alabaster
 壁も柱も、乳白色の石でできていた。アラバスターだ。
 # speaker: heroine
 # emotion: happy
-石なのに、ろうそくの色みたい。……ここ、「アラバスター・モスク」とも呼ばれるんだって
-# speaker: heroine
-建てた人は、わざとこの石を使わせたの。弱っていた国のアラバスターの仕事を、立て直すために
+石なのに、ろうそくの色みたい。……靴、抱えてるの、わたしだけじゃなくてよかった
 # speaker: narrator
 # term: eg_term_muhammad_ali
 祈りの間の隅に、青銅の透かしの柵がある。奥に眠るのは、このモスクを建てたムハンマド・アリーだ。
-# speaker: heroine
-自分のお墓の建物で、国の仕事まで立て直そうとしたんだ。……欲ばりな人だね
+# speaker: narrator
+柵の前で、年配の男が一人、静かに手を上げて祈っていた。{heroine_name}は声を出さずに、二歩、下がった。
 # speaker: narrator
 外の中庭には、木の屋根をかぶった泉がある。手と足を清めるための泉だ。
 # speaker: narrator
@@ -46,92 +41,155 @@ INCLUDE modules.ink
 あれ、時計だよね。モスクに、時計塔？
 # speaker: narrator
 足場の隙間から、大きな文字盤が見えた。針は、さっきから同じ所を指したままだった。
+# speaker: heroine
+止まってる……。止まってる時計って、どうしてこんなに気になるんだろう
 -> END
 
 // ───── クイズ（本筋）。battles/catalog.json の eg_cairo_main_citadel_battle の storyId がこの knot を指す。
-// 出会い方：試される（「今、何時かね」）。サイードは名乗るまで呼び名「老人」（# unnamed）。
-// 反転：劇的な言い伝えと地味な別の話（main C2）→ 自分の「百年続く店」も盛った話だと白状する。
-// 結末：置き時計は孫娘に譲る（主人公たちには譲らない）。本当の短い歴史を孫娘に言うかは、言わないまま。
+// 場面の意図：
+// - 出会い：「今、何時かね」と聞かれて、彼女はまず時計塔を見上げてしまう。サイードの鉛筆が止まる。「三百十二人目で、初めてだ」。
+//   彼は、時計が長く動いていたなら年寄りは癖で塔を見るはずだと考え、時刻を聞いては人の目を見ている（譲る相手を探しているのではない）。
+//   彼女は観光客なので「数に入れない」。笑いの入口。
+// - 探し物：あの時計が一度でもまともに動いたことがあるか（オベリスクと取り替えた時計が、ただの置物だったのか）。
+//   彼女は自分から聞きこみを手伝い、やり方をまねて、家族連れの目を見すぎて飴をもらう（迷子と思われる）。
+// - 1811年の門（クイズ2）は、見晴らしの台から坂を見下ろして、重い話として置く。笑いを近くに置かない。
+// - 警備の老人は、心づけのために劇的な話をする（鐘がゴーンと鳴っていた、馬ごと跳んだ男）。クイズ3の後、サイードの「劇的な話は、
+//   みんなが覚える。地味な話は、たぶん本当だ」が、老人の「ゴーン」に向く。
+// - 反転（型6）：彼女が老人の古い腕時計に気づく。裏ぶたの内側に、サイードが四十年前に針で刻んだ印がある。探していた「動いた時計」は
+//   見つからず、別の、動き続けた時計が見つかる。サイードは老人に名乗らない（「腕は、よかったらしい」）。白状の型にしない。
+// - 謎として残すもの：塔の時計が動いたことがあるのか。最後まで分からない。「明日も、聞く」。
 === eg_cairo_main_citadel_battle ===
 # scene: battle
 # background: eg_bg_cairo_citadel
 # speaker: narrator
-時計塔の下に、古いベンチが一つある。
+中庭の泉の向こうに、足場に囲まれた時計塔が立っている。
 # speaker: narrator
-灰色の上着の老人が座って、懐中時計のふたを開けたり閉めたりしていた。
+塔の下の日陰に、灰色の上着の老人が腰かけていた。膝の上に、小さな帳面。
+# speaker: narrator
+誰かが前を通るたびに、老人は顔を上げて何か尋ね、帳面に短い線を一本引いていく。
 # speaker: eg_said
 # unnamed
 お嬢さん。今、何時かね
+# speaker: narrator
+{heroine_name}は、ほとんど反射のように、まず時計塔を見上げた。それから、はっとして、携帯を取り出した。
 # speaker: heroine
-# emotion: surprised
-えっ？　あ、ちょっと待ってください
+# reaction: heroine,surprised,sweat
+あっ、ごめんなさい。あれ、止まってるんでした。ええと……
 # speaker: narrator
-彼女は携帯を出して、画面を老人に向けた。
-# speaker: narrator
-老人は画面を一度だけ見て、うなずいた。それから、足場の向こうの文字盤を見上げた。
-# speaker: narrator
-懐中時計のねじを巻き、針を回す。合わせた先は、携帯の時刻ではなかった。動かない、大きな針のほうだった。
-# speaker: heroine
-# emotion: surprised
-……止まってるのに、合わせるんですか
+老人の鉛筆が、帳面の上で止まっていた。
 # speaker: eg_said
 # unnamed
-止まった時計は、一日に二度だけ正しい。その二度のために、合わせてやる
-# speaker: enemy
-# cutin: name
-時計屋の礼儀だよ。……サイードだ。城の坂の下で、時計屋をやっている
-# speaker: enemy
-時刻を聞くと、たいていの人は画面を見せて、行ってしまう。あんたは、わたしの手を見ていた
+……今、塔を見たね
 # speaker: heroine
-え……。見てました。何をするのかなって
-# speaker: enemy
-店を閉めることにした。最後の置き時計を、毎日ねじを巻く人に譲りたくてね
-# speaker: enemy
-だから、ここで人を見ている。時刻を聞いて、その後どうするかを
+え？　はい……見ました
+# speaker: eg_said
+# unnamed
+三百十二人目で、初めてだ
+# speaker: narrator
+老人は立ち上がりかけ、ここがどこかを思い出したように、声を落とした。
+# speaker: eg_said
+# unnamed
+あの時計が、長いこと動いていたなら、ここへ通う年寄りは、癖で塔を見るはずだ。毎日見ていた物は、目が覚えている
+# speaker: eg_said
+# unnamed
+だから、時刻を聞いて、目を見る。手首を見た者、携帯を見た者、太陽を見た者。三百十一人、誰も塔を見なかった
 # speaker: heroine
 # emotion: worried
-譲る人を、ここで探してるんですか。知らない人の中から
-# speaker: enemy
-知っている人は、みんな忙しい
+あの、わたし、さっきから、あの時計が止まってるのが気になってて……それで
+# speaker: eg_said
+# unnamed
+……観光客か
 # speaker: narrator
-サイードは、足場に囲まれた時計塔を顎で示した。
+老人は、引きかけた線を、横線で消した。
+# speaker: eg_said
+# unnamed
+数に入れない
+# speaker: heroine
+# reaction: heroine,exasperated,sweat
+ひどい……
 # speaker: enemy
-あれは、フランスの王さまからの贈り物だ。もらいっぱなし、というわけにはいかない
+# cutin: name
+サイードだ。坂の下で、時計屋をやっている。……今は、時計より、携帯の画面を替える仕事のほうが多いがね
+# speaker: heroine
+# emotion: surprised
+時計が動いてたかどうか、調べてるんですか。ここで、ずっと？
+# speaker: enemy
+あれは、フランスの王さまからの贈り物だ。だが、ただでもらったわけじゃない
+# speaker: enemy
+エジプトは、お返しに何を渡したと思う
 -> quiz(1) ->
 # background: eg_bg_cairo_citadel
 { quiz_correct:
     # speaker: enemy
     # term: eg_term_obelisk
-    そう。ルクソールの神殿の、石の柱だ。今はパリの広場に立っている
-    # speaker: enemy
-    三千年の石と、止まった時計の取り替えっこだ。……時計屋としては、少し胸が痛い
+    そう。ルクソールの神殿の、石の柱だ。今は、パリの広場に立っている
+    # speaker: heroine
+    # emotion: surprised
+    あの大きな石の柱と、この時計を……
 - else:
     # speaker: enemy
     # term: eg_term_obelisk
-    オベリスクだよ。ルクソールの神殿の石の柱を一本、パリへ
-    # speaker: enemy
-    三千年の石と、止まった時計の取り替えっこだ。……時計屋としては、少し胸が痛い
+    オベリスクだよ。ルクソールの神殿の石の柱を一本、パリへ。今も、向こうの広場に立っている
+    # speaker: heroine
+    # emotion: surprised
+    あの大きな石の柱と、この時計を……
 }
 # speaker: enemy
-あの時計は、長いあいだ動かなかったそうだ。着いたときから動かなかった、と言う人もいる
-# speaker: heroine
-それでも、合わせてあげるんですね
+三千年の石と、この時計の取り替えっこだ。向こうの石は、今も立っている。こっちの時計は、動いているのを見た者がいない
 # speaker: enemy
-時計は、合わせる人がいるうちは、時計だ
-# speaker: narrator
-サイードは懐中時計を耳に当て、小さな音を聞いてから、ポケットに戻した。
+長いこと動かなかった、と言う人がいる。着いたときから動かなかった、と言う人もいる。話は山ほどある。見た者がいない
 # speaker: enemy
-わたしの店も、合わせる人がいて、百年続いた。祖父の祖父の代から、この坂の下で
-# speaker: heroine
-# emotion: surprised
-百年……。すごい
+時計屋として、どうしても知りたい。あれが一度でも、まともに動いたことがあるのか。……ないなら、わたしたちは、ずいぶん高い置物をもらったことになる
 # speaker: narrator
-サイードは返事をせず、中庭の外へ下りていく細い道のほうを向いた。声が、低くなった。
+{heroine_name}は、足場の隙間の文字盤を見上げた。それから、サイードの帳面を見た。線が、びっしり並んでいる。
+# speaker: heroine
+# emotion: serious
+手伝わせてください。わたしも、知りたいです
+# speaker: enemy
+いいだろう。ただし、聞きこみは外でやる。ここは祈りの場所だ
+# speaker: narrator
+モスクを出て、城壁の上の見晴らしの台へ回る。眼下に、カイロの屋根が、霞の果てまで続いていた。
+# speaker: narrator
+サイードが帳面を開いて見せた。線の束の横に、小さな字で何か書いてある。
+# speaker: heroine
+手首、百四十。携帯、百六十……。それと、『パリの時刻でなら分かる』って答えた人が、一人
+# speaker: enemy
+フランス人だった
+# speaker: heroine
+# emotion: teasing
+ふふ……。ちょっと、分かる
+# speaker: narrator
+ちょうど、家族連れが一組、見晴らしの台へ上がってきた。{heroine_name}は、すっと前へ出た。
+# speaker: heroine
+すみません。今、何時ですか
+# speaker: narrator
+そして、父親の目を、じっと見た。じいっと。まばたきもせずに。
+# speaker: narrator
+父親が、一歩下がった。母親が、子どもを引き寄せた。
+# speaker: narrator
+いちばん小さな男の子だけが、ポケットから飴を一つ出して、{heroine_name}の手のひらにのせた。
+# speaker: heroine
+# reaction: heroine,exasperated,sweat
+……迷子だと思われた
+# speaker: enemy
+見すぎだ。目は、見ないふりをして見るものだ
+# speaker: narrator
+サイードは、帳面の端に、小さく飴の絵を描いた。笑いをこらえている口だった。
+# speaker: narrator
+城壁沿いに歩いていくと、壁の切れ目から、下へ折れ曲がっていく細い道が見えた。両側を、高い壁にはさまれている。
+# speaker: narrator
+サイードは、そこで足を止めた。帳面を、閉じた。
+# speaker: enemy
+あの下の門へ下りる道で、昔、人が大勢死んだ
+# speaker: enemy
+千八百十一年。祝いの式に、マムルークの長たちが招かれた。コーヒーでもてなされて、列を作って、あの坂を下りていった
+# speaker: enemy
+門に着いたとき、何が起きたと思う
 -> quiz(2) ->
 # background: eg_bg_cairo_citadel
 { quiz_correct:
     # speaker: enemy
-    ……そうだ。門が閉められ、壁の上から撃たれた
+    ……そうだ。門が閉められて、壁と屋根の上から撃たれた
 - else:
     # speaker: enemy
     門が閉められて、壁と屋根の上から撃たれたんだ
@@ -139,75 +197,135 @@ INCLUDE modules.ink
 # speaker: enemy
 逃れた者は、ほとんどいなかった
 # speaker: narrator
-サイードはそれきり黙った。彼女も、何も言わなかった。
+サイードはそれきり黙った。{heroine_name}も、何も言わなかった。
 # speaker: narrator
 # se: pigeon_flutter
-泉の屋根から、鳩が一羽、飛び立った。
+城壁の上から、鳩が一羽、飛び立った。
+# speaker: narrator
+二人はしばらく、細い坂を見下ろしていた。サイードの帳面は、閉じられたままだった。
+# speaker: narrator
+見晴らしの台の端に、紺の制服の老人が、折りたたみの椅子を出して座っていた。足もとに、湯気の立つお茶のコップと、小さなラジオ。
+# speaker: heroine
+# emotion: serious
+あの人、ずっとここにいる感じがします
+# speaker: narrator
+言うが早いか、{heroine_name}は歩きだしていた。今度は、目を見すぎないように、少しだけ横を見ながら。
+# speaker: heroine
+すみません。今、何時ですか
+# speaker: narrator
+警備の老人は、ためらわずに左の手首を見た。古い、銀色の腕時計だった。
+# speaker: eg_cairo_citadel_guard
+ちょうど、お茶のおかわりの時間だ
+# speaker: narrator
+追いついたサイードが、アラビア語で何か尋ねた。時計塔のほうを指さしながら。警備の老人の顔が、ぱっと明るくなった。
+# speaker: eg_cairo_citadel_guard
+あの時計？　鳴ってたとも！　わしが若いころは、毎時、ゴーン、ゴーンと、町じゅうに
+# speaker: narrator
+サイードが、{heroine_name}にだけ聞こえる声で言った。
 # speaker: enemy
-……だがね。一人だけ、助かった男がいると言われている
+わたしは、あれが鳴るのを、一度も聞いたことがない
+# speaker: eg_cairo_citadel_guard
+それより、外国の人。この城には、もっとすごい話がある。あの坂でな、一人だけ、助かった男がいるんだ
+# speaker: narrator
+老人は椅子から立ち上がり、お茶のコップを地面に置いた。両手で、見えない手綱を握る。
+# speaker: eg_cairo_citadel_guard
+どうやって逃げたと思う？
 -> quiz(3) ->
 # background: eg_bg_cairo_citadel
 { quiz_correct:
-    # speaker: enemy
-    馬ごと、城壁から。馬は死んで、男は助かった。そう語られている
+    # speaker: eg_cairo_citadel_guard
+    そのとおり！　馬ごと、この壁から、ひゅうっと！　馬は死んで、男は助かった！
+    # speaker: heroine
+    # reaction: heroine,surprised,exclamation
+    と、飛んだ……
 - else:
-    # speaker: enemy
-    言い伝えではね、馬ごと城壁から跳んだんだ。馬は死んで、男は助かった
+    # speaker: eg_cairo_citadel_guard
+    馬ごとだ！　馬ごと、この壁から、ひゅうっと！　馬は死んで、男は助かった！
+    # speaker: heroine
+    # reaction: heroine,surprised,exclamation
+    と、飛んだ……
 }
+# speaker: narrator
+老人は手綱を放して、得意そうに胸を張った。手のひらが、なんとなく上を向いている。
 # speaker: enemy
 別の話もある。その男は遅れて、門の外で待っていた。様子がおかしいと気づいて、逃げた。シリアまで
-# speaker: heroine
-地味なほうの話ですね
+# speaker: eg_cairo_citadel_guard
+そっちの話じゃ、心づけはもらえんよ
 # speaker: enemy
-ああ。劇的な話は、みんなが覚える。地味な話は、たぶん本当だ
+劇的な話は、みんなが覚える。地味な話は、たぶん本当だ。……ゴーン、ゴーン、もな
 # speaker: narrator
-自分で言った言葉に、サイードは少しのあいだ黙った。
-# speaker: enemy
-……百年続く店、と言ったな。あれは劇的なほうだ
-# speaker: enemy
-店を始めたのは、わたしだよ。二十二の年に。祖父の祖父は、時計を持ったこともない
+警備の老人は、聞こえないふりをして、お茶をすすった。左の手首で、銀の時計が光った。
+# speaker: narrator
+{heroine_name}の目が、そこで止まった。
 # speaker: heroine
 # emotion: surprised
-えっ。じゃあ……
-# speaker: enemy
-五十二年。孫娘には、百年と言ってある。あの子が小さいころから、ずっと
-# speaker: heroine
-# emotion: serious
-責めたいわけじゃないです。……でも、短いほうの話も、聞きたいな
+その時計……ねじを巻くもの、ですか。携帯じゃなくて
+# speaker: eg_cairo_citadel_guard
+そうとも。四十年、一度も止まったことがない。坂の下の時計屋で、直してもらってからな
 # speaker: narrator
-サイードは彼女の顔を見た。それから、懐中時計を手のひらの上で一度だけ転がした。
+# pause: 800
+サイードの手が、止まった。
 # speaker: enemy
-二十二の年に、隣の家の目覚まし時計を直した。直ったのがうれしくて、次の日に看板を出した
-# speaker: enemy
-……それだけだ。百年に比べると、短すぎる
-# speaker: heroine
-# emotion: smile
-わたしは、そっちのほうが好きです。目覚まし時計から始まったお店
+……見せてもらえるか
 # speaker: narrator
-サイードはベンチから立ち上がった。
+老人は、少し得意そうに時計を外して渡した。サイードは上着の内側から細い道具を出し、裏ぶたに当てて、老人の顔を見た。老人がうなずく。
+# speaker: narrator
+ふたが、小さな音を立てて開いた。サイードは片目に拡大鏡をはめて、ふたの内側をのぞきこんだ。
+# speaker: narrator
+銀の地に、針でひっかいたような、小さな字と数字が並んでいた。
 # speaker: enemy
-置き時計は、孫娘に譲ることにする。朝は弱い子だが、ねじを巻くのだけは忘れない
-# speaker: heroine
-目覚まし時計の話も、一緒に？
+……サ。八十三
+# speaker: narrator
+ほとんど、息だけの声だった。{heroine_name}が口を開きかけると、サイードは、唇の前に指を一本立てた。
+# speaker: eg_cairo_citadel_guard
+いい時計屋だったんだろうな。もう、店はないだろうが
 # speaker: enemy
-それは……時計に聞いてくれ
+……腕は、よかったらしい
+# speaker: narrator
+サイードはふたを閉め、時計を耳に当てて、しばらく黙って聞いた。それから、急に時計屋の顔になった。
+# speaker: enemy
+四十秒、進んでいる。坂の下の店へ持っていきなさい。まだ、やっている
+# speaker: eg_cairo_citadel_guard
+まだあるのか、あの店！
+# speaker: enemy
+携帯の画面も、替えてくれるそうだ
 {
 - battle_score == 3:
     # speaker: enemy
-    あんたたちは、時計を見る前に、時計の話を聞いた。いい客だ
+    三つとも、針が合っていた。帳面に、丸を三つ付けておこう
 - battle_score == 2:
     # speaker: enemy
-    三つのうち二つ。上等だよ。止まった時計は、一日に二度しか当たらない
+    二つ、合っていた。わたしの帳面の中では、上等の部類だ
 - else:
     # speaker: enemy
-    当たらなくていい。止まった時計よりは、よく当たった
+    当たりは少なかった。だが、塔を見上げたのは、あんただけだ
 }
 # speaker: narrator
+警備の老人は、腕時計を耳に当てて、満足そうにお茶をすすった。
+# speaker: narrator
+帰りぎわ、サイードは中庭のほうを振り返った。モスクの屋根の向こうに、足場の時計塔の先が、少しだけのぞいている。
+# speaker: enemy
+動いている時計を、一つ見つけた。……探していたのとは、別のだがね
+# speaker: enemy
+あれが動いたことがあるかは、まだ分からん。明日も、聞く
+# speaker: heroine
+# emotion: teasing
+わたし、三百十二人目に、入れてもらえますか
+# speaker: enemy
+入れない。観光客だ
+# speaker: narrator
+そう言いながら、サイードは帳面を開いて、消した線の横に、短い線を半分だけ引いた。
+# speaker: heroine
+# reaction: heroine,happy,music
+半分……
+# speaker: narrator
 # leave: enemy
-サイードは懐中時計の針を、今度は携帯と同じ時刻に戻してから、坂のほうへ歩いていった。
+サイードは帳面を閉じて、坂のほうへ下りていった。閉じる手つきは、さっき時計のふたを閉めたときと同じだった。
+# speaker: narrator
+{heroine_name}は、手のひらの飴を見た。男の子にもらったまま、まだ握っていた。
 # speaker: heroine
 # emotion: smile
-あのお孫さん、いつか本当の話を聞くのかな。……聞けるといいな。目覚まし時計の話
+これ、半分の線の、記念にしよう
 -> END
 
 // ───── 本筋の後の寄り道（城塞の坂の下のカルカデ売り）。

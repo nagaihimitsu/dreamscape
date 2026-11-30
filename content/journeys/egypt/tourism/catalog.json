@@ -457,7 +457,7 @@
       "cityId": "cairo",
       "nameJa": "ハーン・ハリーリ",
       "nameEn": "Khan el-Khalili",
-      "descriptionJa": "屋根のある路地に店が続く古い市場。香油の店の主人に、値切れと言われる。",
+      "descriptionJa": "屋根のある路地に店が続く古い市場。香油の店で、初めて自分で値切ってみる。",
       "imageAssetId": "eg_img_cairo_khan_el_khalili",
       "guideStoryId": "places/eg_cairo_khan_el_khalili.eg_cairo_khan_el_khalili_guide",
       "battleId": "eg_cairo_main_khan_el_khalili_battle",
@@ -2011,7 +2011,7 @@
       "landmarkId": "cairo_serapeum",
       "kind": "document",
       "titleJa": "ブーラークの洪水",
-      "descriptionJa": "マリエットは、記録の多くを本にしないまま残した。その多くは1878年、ナイルの水がブーラークの博物館にあふれたときに失われた。",
+      "descriptionJa": "1878年、ナイルの水が、ブーラークの博物館にあふれた。マリエットがまだ本にしないまま置いていたメモと絵の多くが、そのとき失われた。",
       "factId": "eg_fact_cairo_serapeum_flood",
       "relatedQuestionIds": [
         "eg_cairo_serapeum_lost_notes"
@@ -2033,7 +2033,7 @@
       "landmarkId": "cairo_serapeum",
       "kind": "document",
       "titleJa": "返されなかった日誌",
-      "descriptionJa": "セラペウムの発掘の日誌の原本は、エジプト学者のウジェーヌ・グレボーが借りて、返さなかった。",
+      "descriptionJa": "セラペウムの発掘の日誌の原本は、エジプト学者のウジェーヌ・グレボーが借りていった。返されることは、なかった。",
       "factId": "eg_fact_cairo_serapeum_diary_lent",
       "relatedQuestionIds": [
         "eg_cairo_serapeum_lost_notes"
@@ -2114,8 +2114,8 @@
       "id": "eg_clue_cairo_ramses_moved_to_protect",
       "landmarkId": "cairo_ramses_station",
       "kind": "document",
-      "titleJa": "2006年の決定",
-      "descriptionJa": "2006年、エジプト政府は駅前の像を移すことに決めた。ラムセス広場は像に向かない場所で、像は車の排気で汚れた空気と、車や地下鉄の絶え間ない揺れにさらされていた。像はまずギザの仮の置き場へ運ばれ、2018年に大エジプト博物館の入口の大広間へ移った。",
+      "titleJa": "王の引っ越しの記録",
+      "descriptionJa": "2006年8月25日、駅前の像は、立てたまま一つの塊で、10時間かけてギザの台地の仮の置き場へ運ばれた。像はそこで修復を受け、2018年、400m先の大エジプト博物館の入口の大広間へ移った。",
       "factId": "eg_fact_cairo_ramses_moved_to_protect",
       "relatedQuestionIds": [
         "eg_cairo_ramses_station_what_harmed"
@@ -2128,7 +2128,7 @@
           "url": "https://en.wikipedia.org/wiki/Statue_of_Ramesses_II",
           "checkedAt": "2026-11-30",
           "claimType": "documented_fact",
-          "claimJa": "2006年、ラムセス広場は像に向かない場所だとして、政府は像を移すことに決めた。像は汚染と、車と地下鉄の絶え間ない揺れにさらされていた。まずギザの仮の置き場へ移し、2018年に大エジプト博物館の入口の大広間へ移した。"
+          "claimJa": "2006年8月25日、像は一つの塊のまま、立てた姿勢で2台の平台の車に載せて、10時間かけて「a temporary site on the Giza Plateau」へ運ばれた。仮の置き場で修復を受けたのち、2018年、400m先の大エジプト博物館の入口の大広間（its current location, 400 meters away, in the entrance hall）へ移った。2026-11-30 に開いて確かめた。"
         }
       ]
     },

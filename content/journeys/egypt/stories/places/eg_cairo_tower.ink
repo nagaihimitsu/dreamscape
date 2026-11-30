@@ -61,9 +61,16 @@ INCLUDE modules.ink
 今そこにあるのは、白い口ひげの老紳士が一人でお茶を飲んでいる卓だった。
 # speaker: narrator
 彼女は、その向かいに、すとんと座った。
-# speaker: heroine
-# emotion: serious
-ねえ、さっきの続き。勘定は、絶対わたしが払うからね。もう何も言わせないから
+{
+- relationship_tone == "reserved" || relationship_tone == "strained":
+    # speaker: heroine
+    # emotion: serious
+    あの、さっきの続きですけど。勘定は、やっぱりわたしが払います。何を言われても
+- else:
+    # speaker: heroine
+    # emotion: serious
+    ねえ、さっきの続き。勘定は、絶対わたしが払うからね。もう何も言わせないから
+}
 # speaker: narrator
 老紳士は、グラスを置いた。ゆっくりした英語で、まじめに答える。
 # speaker: eg_munir
@@ -112,7 +119,7 @@ INCLUDE modules.ink
 # reaction: heroine,teasing_big,music
 ふふっ……！　塔、建っちゃった
 # speaker: narrator
-彼女は笑いながら、卓の下で、こちらの膝を軽くつついた。
+彼女は笑いをこらえながら、こちらに向き直った。
 # speaker: heroine
 {player_address}も、何か言って。わたしが払うって、決めてきたんだから
 * [「ムニールさんに、ごちそうになろう」 # option: first_accept]

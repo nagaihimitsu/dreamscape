@@ -1,20 +1,30 @@
 INCLUDE modules.ink
 -> DONE
 
-// 国立エジプト文明博物館のデート（単位3「博物館」。物語の設計 5章「パスポートのないミイラ」）。
-// 開くのは大エジプト博物館（本筋）の後（頭の # when:）。あの大広間の像の「本人」に会いに行く、という入り方。
+// 国立エジプト文明博物館のデート（2026-11-29。2026-11-30 に作り直した：REWRITE_20261130.md 4章）。題「静かな部屋の笑い声」。
+// 開くのは大エジプト博物館（本筋）の後（頭の # when:）。あの大広間の像の「本人」に会いに行く、という入り方は前の稿のまま。
+// 前の稿は、外のベンチで彼女が携帯で調べて、パスポートの話・空港の儀礼・赤い髪・行進を次々に読み上げていた。並べ立てはやめる。
+// 第三者：王のミイラの部屋の番の人、ガマール（50代。架空）。
+//   欲しいもの：部屋を静かに保つこと。それから、一日に何人も聞かれる「パスポートの話」を、もう聞かれないこと。
+//   2021年の行進の夜は、博物館の入口にいた（架空の人の、実在の出来事の場での思い出。礼砲21発と、治めた順の車列は sub N2 の事実）。
+// 体験と彼女の体：ガラスの箱の前で、気づくと小さくお辞儀をしている（彼女の挨拶）。それから、いちばんありふれた質問をしてしまう（九人目）。
+// 揺れ：「三千年たっても、引っ越しは書類なんだね」を、彼女が部屋の中で小声で言う。静けさを守る係のガマールが、吹き出してしまう。
+//   部屋じゅうに見られたガマールは、二人を部屋から出す（笑わせた人は外へ）。外で「笑うところじゃなかったかな」（前の稿から残した揺れ）。
+//   最後に、休憩に出てきたガマールが、同僚に言いたいので、さっきのをもう一度正確に言ってくれと頼む。
+// 小話（sub N1）：パスポートは出ていない。運ぶのに要った山ほどの書類をフランス語でパスポールと呼んだのが元かもしれない。向こうの空港で、王としての軍の儀礼で迎えられた。
 // 噛み合いの選択は2回：
-//   1回目：王のミイラの部屋で。死者を見世物にしない彼女に、どう寄り添うか（静かに／どう感じたか聞く／外で話そう）。
-//   2回目：外で。パスポートの話は誤りだった、と彼女が自分で調べて言い直す。「三千年たっても、引っ越しは書類」の軽口の後に。
-// どの道でも、最後に彼女が「迎えてもらえる」ことの話をする（バイブル1章「いつか自分も誰かの支えになりたい」）。
-// 段階で変わる所：入口の一言と、外での話し始め（段階3以上は彼女から話し出す）、最後の一言。
-// 人前の触れ合いは控えめ（物語の設計 0章の5）。ミイラを笑いや小道具にしない。部屋の作り（暗さ・階段など）は確かめていないので書かない。
-// 事実の元：romance/date_destinations.json の cairo_nmec の facts（sub N1・N2、Wikipedia「Ramesses II」「Pharaohs' Golden Parade」「Egyptian Museum」）。
+//   1回目：九人目と言われて、彼女が小さくなる：〈ぼくも聞きたかった〉〈代わりにガマールに頭を下げる〉〈黙って隣でガラスの箱を見る〉
+//   2回目：外のベンチで「笑うところじゃなかったかな」：〈いちばん笑ってたのはガマールさん〉〈王さまは怒ってないと思う〉〈謝りに戻ろうか〉
+// 段階で変わる所：入口の一言（段階3以上は「袖をつかむかも」）、最後の一言。
+// 人前の触れ合いは控えめ（物語の設計 0章の5）。ミイラを笑いや小道具にしない（笑うのは書類のことで、王のことではない）。
+// 部屋の作り（暗さ・階段など）は確かめていないので書かない。
 
 === eg_cairo_date_nmec ===
 # scene: date
+# title: 静かな部屋の笑い声
 # when: episode eg_cairo_main_gem
 # hint: 大エジプト博物館を見てから
+# person: eg_gamal
 # background: eg_bg_cairo_nmec
 # speaker: narrator
 フスタートの国立エジプト文明博物館。広い展示室のガラスの箱に、壺や小さな像が、ゆったりと並んでいる。
@@ -39,150 +49,187 @@ INCLUDE modules.ink
 # speaker: narrator
 # term: eg_term_ramesses_ii
 名札の一つに、ラムセス2世の名があった。
-# speaker: narrator
-彼女は、声を落とした。
 # speaker: heroine
 # emotion: serious
 思ってたより、ずっと小さい。あの見上げるほどの像と、同じ人なんだよね
 # speaker: narrator
-近くで、子どもが笑い声を上げかけて、母親に肩を抱かれた。部屋じゅうが、息をひそめているようだった。
-* [「静かに」と目で合図する # option: first_quiet]
+彼女はガラスの前で、気づくと、小さくお辞儀をしていた。
+# speaker: heroine
+# reaction: heroine,shy,sweat
+……あ。つい
+# speaker: eg_gamal
+# unnamed
+それは、何の挨拶ですか
+# speaker: narrator
+部屋の隅に立っていた制服の男が、低い声で言った。顔は、少しも笑っていない。
+# speaker: heroine
+# emotion: worried
+す、すみません。日本の……よその家に上がるときの、挨拶みたいなもので
+# speaker: eg_gamal
+# unnamed
+……そうですか。悪くない
+# speaker: narrator
+彼女はほっとして、それから、声をいっそう落とした。
+# speaker: heroine
+あの、一つだけ。この王さまって、パスポートを持って、飛行機でパリへ行ったんですよね
+# speaker: narrator
+男は目を閉じた。長い、長い息を吐いた。
+# speaker: eg_gamal
+# unnamed
+今日、九人目です
+# speaker: heroine
+# reaction: heroine,surprised,sweat
+九人……
+# speaker: eg_gamal
+# cutin: name
+ガマールです。この部屋の番をしています。……パスポートは、出ていません
+# speaker: eg_gamal
+パリへ運ぶのに、書類が山ほど要った。それをフランス語で、パスポールと呼んだそうです。それで、話がふくらんだ
+# speaker: eg_gamal
+本当にあったのは、向こうの空港で、王としての礼で迎えられたことです。兵隊が並んで
+# speaker: heroine
+# emotion: worried
+……九人目、でしたか。ごめんなさい
+* [「ぼくも、聞きたかった」と小声で言う # option: first_me_too]
+    # profile: playful
+    # memory: eg_cairo_date_nmec_memory
+    { romance_result == "negative":
+        # speaker: heroine
+        # reaction: heroine,exasperated,sweat
+        それ、十人目になるだけだから……！
+        # speaker: eg_gamal
+        十人目は、数えないでおきます
+    - else:
+        # speaker: narrator
+        彼女の肩から、少し力が抜けた。
+        # speaker: heroine
+        # emotion: smile
+        じゃあ、二人で九人目。……半分ずつね
+        # speaker: eg_gamal
+        九人目は、九人目です
+    }
+* [代わりに、ガマールさんに頭を下げる # option: first_bow]
+    # profile: bold
+    # memory: eg_cairo_date_nmec_memory
+    { romance_result == "negative":
+        # speaker: heroine
+        # emotion: serious
+        待って。わたしが聞いたんだから、謝るのは、わたし
+        # speaker: narrator
+        彼女はこちらの前に半歩出て、もう一度、自分で頭を下げた。ガマールは、二人の頭を順に見た。
+    - else:
+        # speaker: narrator
+        彼女も慌てて、一緒に頭を下げた。二つ並んだお辞儀に、ガマールの眉が少し上がった。
+        # speaker: eg_gamal
+        日本の挨拶が、二つ。……今日は、多い日だ
+    }
+* [黙って、彼女の隣でガラスの箱を見る # option: first_quiet]
     # profile: attentive
     # memory: eg_cairo_date_nmec_memory
     { romance_result == "negative":
         # speaker: heroine
         # emotion: worried
-        ……うん。わたし、うるさかった？
-        # speaker: narrator
-        首を振ると、彼女はほっとしたように、ガラスの箱へ向き直った。
+        ……何か言ってよ。一人で恥ずかしいの、つらいんだから
     - else:
         # speaker: narrator
-        彼女は小さくうなずいて、こちらと並んだまま、しばらく何も言わずに立っていた。
+        彼女は小さくうなずいて、こちらと並んだまま、しばらく何も言わずに王の箱の前に立っていた。
         # speaker: narrator
         # emotion: smile
-        部屋を出るまで、二人とも一言も話さなかった。それが、少しも気まずくなかった。
-    }
-* [「どう感じた？」と小声で聞く # option: first_ask_feel]
-    # profile: honest
-    # memory: eg_cairo_date_nmec_memory
-    { romance_result == "negative":
-        # speaker: heroine
-        # emotion: worried
-        ごめん、ここじゃ、うまく言えない。……あとで話してもいい？
-    - else:
-        # speaker: heroine
-        # emotion: serious
-        見世物にしちゃいけない、って思った。でも、目をそらすのも、違う気がする
-        # speaker: heroine
-        ちゃんと見て、ちゃんと帰る。……それで、いいのかな
-    }
-* [「外で話そう」と出口を指さす # option: first_go_outside]
-    # profile: bold
-    # memory: eg_cairo_date_nmec_memory
-    { romance_result == "negative":
-        # speaker: heroine
-        # emotion: worried
-        え、もう？　……ううん、わたし、もう少しだけ見ていたい
-        # speaker: narrator
-        彼女はガラスの箱の前に残り、こちらは入口のそばで待った。出てきた彼女は、黙って隣に並んだ。
-    - else:
-        # speaker: heroine
-        # emotion: smile
-        うん。……ありがとう。胸がいっぱいで、ここだと息が詰まりそうだった
+        ガマールも、もう何も言わなかった。部屋の静けさが、少しも気まずくなかった。
     }
 -
+# speaker: eg_gamal
+2021年に、王たちはここへ引っ越してきました。夜の大通りを、金色の車で。治めた順に並んで
+# speaker: eg_gamal
+わたしは、入口にいました。大砲が、二十一発鳴った
 # speaker: narrator
-博物館の外に出ると、光がまぶしかった。並んで、ベンチに腰を下ろす。
-{ cond("stage >= 3"):
-    # speaker: heroine
-    # emotion: smile
-    ねえ、聞いて。中にいる間、ずっと考えてたことがあるの
-- else:
-    # speaker: narrator
-    彼女はしばらく黙って、行き交う人を見ていた。それから、こちらを向いた。
-    # speaker: heroine
-    あの、一つ聞いてもいい？
-}
-# speaker: heroine
-ラムセス2世のミイラって、パスポートを持って、飛行機でパリに行ったんでしょ？　有名な話だよね
+ガマールは、それだけ言うと、また部屋の隅の自分の場所に戻った。
 # speaker: narrator
-彼女は確かめるように携帯で調べはじめ、途中で、指を止めた。
-# speaker: heroine
-# emotion: surprised
-……違うって。パスポートは、出てないんだって
-# speaker: heroine
-運ぶのに書類がたくさん要って、それをフランス語で「パスポール」って呼んだから、話が広まったのかも、って
-# speaker: heroine
-# emotion: smile
-でも、パリの空港では、王さまにふさわしい儀礼で迎えられたんだって。兵隊さんが並んで
-# speaker: heroine
-それと、髪を顕微鏡で調べたら、もとは赤い髪だったって。……知らなかった
-# speaker: narrator
-彼女は画面をこちらに向けた。夜の大通りを、金色の車が列になって走っている。
-# speaker: heroine
-2021年には、ここまで金色の車で行進して、引っ越してきたの。二十二人の王さまと女王さまが、治めた順番に並んで
-# speaker: heroine
-運んだ人たち、きっと手が震えたね。ヤヒヤさんなら、動かした人の手も像の一部です、って言いそう
+彼女は王の箱の前で、さっきの話を、口の中で転がしているようだった。それから、こちらに顔を寄せて、ささやいた。
 # speaker: heroine
 # emotion: teasing
 三千年たっても、引っ越しは書類なんだね
 # speaker: narrator
-言ってから、彼女は少し口をつぐんだ。
+# pause: 600
+部屋の隅で、ぶふっ、と音がした。
+# speaker: narrator
+ガマールだった。口を押さえて、肩を震わせている。部屋じゅうの人が、いっせいに番の人を見た。
+# speaker: eg_gamal
+……っ、失礼。……お二人、外へ。笑わせる人は、外へ
+# speaker: narrator
+博物館の外に出ると、光がまぶしかった。並んで、ベンチに腰を下ろす。
+# speaker: narrator
+彼女はしばらく黙って、行き交う人を見ていた。それから、ぽつりと言った。
 # speaker: heroine
 # emotion: worried
-……ごめん。笑うところじゃなかったかな
-* [「笑っていいと思う」 # option: second_laugh]
+……笑うところじゃなかったかな。王さまの前だったのに
+* [「いちばん笑ってたのは、ガマールさんだよ」 # option: second_he_laughed]
     # profile: playful
     { romance_result == "negative":
         # speaker: heroine
         # emotion: worried
-        そうかな。……わたし、言ったそばから、ちょっと笑えなくなっちゃった
-        # speaker: heroine
-        あの部屋の静かさ、まだ耳に残ってるから
+        それが困るの。あの人、静かにさせる係なのに。……わたしのせいで、みんなに見られてた
     - else:
         # speaker: narrator
         # emotion: happy
         彼女は、こらえていた分を吐き出すように笑った。
         # speaker: heroine
         # emotion: happy
-        よかった。王さまも、書類の山を見たら、笑ったかもね
+        口、押さえてたよね。あんなに真面目な顔の人が
     }
-* [「ちゃんと扱われて、よかった」 # option: second_respect]
+* [「王さまは、怒ってないと思う」 # option: second_king_fine]
     # profile: attentive
     { romance_result == "negative":
         # speaker: heroine
         # emotion: serious
-        うん。……でも、本人は、迎えてほしかったのかな。それは、分からないね
+        そうかな。……王さまに聞けないから、分からないよ。それが、ちょっと引っかかる
     - else:
         # speaker: heroine
         # emotion: smile
-        うん。パリの空港でも、ここの入口でも、ちゃんと迎えてもらってた
+        うん。笑ったのは、書類の山のほう。王さまのことじゃない
         # speaker: heroine
-        王さまの引っ越しとしては、悪くなかったのかも
+        それに、ちゃんとお辞儀はしたし
     }
-* [「自分なら、何を持って行く？」 # option: second_what_bring]
-    # profile: bold
+* [「謝りに、戻ろうか」 # option: second_go_back]
+    # profile: honest
     { romance_result == "negative":
         # speaker: heroine
-        # emotion: teasing
-        えー、急に？　今それ聞くの、ずるいよ。……考えとく
+        # reaction: heroine,exasperated,sweat
+        戻ったら、また笑わせちゃうかもしれないよ。……あの人、たぶん、もう一回は耐えられない
     - else:
         # speaker: heroine
         # emotion: serious
-        わたしなら……あの絵はがき。まだ、余白のままの
-        # speaker: heroine
-        # emotion: smile
-        書類より軽いし。続きを書く前に引っ越すことになったら、困るけど
+        うん。……ううん、ちょっと待って。戻るなら、ちゃんと真面目な顔を作ってからにする
+        # speaker: narrator
+        彼女は両手で頬を軽く叩いた。真面目な顔は、三秒もたなかった。
     }
 -
+# speaker: narrator
+入口のほうから、制服の男が歩いてきた。ガマールだった。手に、紙の杯のお茶を持っている。
+# speaker: eg_gamal
+休憩です
+# speaker: narrator
+ガマールは二人の前で止まると、少し咳払いをした。
+# speaker: eg_gamal
+さっきの、書類の。……もう一度、言ってください。正確に。同僚に言いたいので
+# speaker: heroine
+# reaction: heroine,surprised,question
+え……
+# speaker: narrator
+彼女はこちらを見て、ガマールを見て、それから背筋を伸ばした。
+# speaker: heroine
+# emotion: teasing
+三千年たっても、引っ越しは書類なんですね
+# speaker: eg_gamal
+……三千年たっても。引っ越しは、書類。……ありがとう
+# speaker: narrator
+ガマールは口の中で二回くり返すと、お茶を持ったまま、真面目な顔で建物へ戻っていった。肩が、また少し揺れていた。
 # speaker: heroine
 # emotion: smile
-迎えてもらえるって、いいね。知らない場所に着いたとき、誰かが待っててくれるの
-# speaker: heroine
-わたしも、いつか、誰かを迎える側になれたらいいな
+大砲で迎えられる引っ越し、いいな。わたしの引っ越しは、段ボールとガムテープだった
 { cond("stage >= 3"):
     # speaker: heroine
     # emotion: shy
-    たとえば、旅から帰ってくる人とか。……誰とは、言わないけど
+    ……次に引っ越すときは、大砲はいいから、誰か一人、入口にいてくれたらいいな
 }
 -> END
