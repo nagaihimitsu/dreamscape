@@ -1,208 +1,162 @@
 INCLUDE modules.ink
 -> DONE
 
-// 「呪いの猫」の通し線のルクソールの側（2026-11-30。REWRITE_20261130 8章）。人物と猫の決まりは eg_cairo_inserts_caper.ink の頭のコメント。
-//
-// ハリソン・オコーネル（eg_harrison、39）：冒険家を名乗る。本業は、よその国の小さな町の測量士。初めての長い休みで、冒険家の格好をして来た。
-// - 冒険映画へのオマージュ：名前は二つの冒険映画の、役者と役の名前のもじり。つば広の帽子、腰に巻いた革の上着（暑いので着ない）、
-//   鞭の代わりの鉄の巻き尺、罠を疑って石の継ぎ目を叩く、絵の蛇が怖い、転がってくる物から一直線に逃げる、帽子を落とすと必ず飛びついて拾う。
-// - 欲しいもの：一度でいいから、測る前に飛びこむ冒険。弱さ：どうしても先に測ってしまう（声に出して数字を言う）。絵の蛇が怖い（本物は平気）。
-// - 声：大きな冒険の語りと、測量の細かい数字が、同じ文に入る。「止まれ。罠だ。……排水の溝だ。幅十四センチ」
-// - 本気の場面：オットーが猫を神殿の奥の部屋に「返そう」とするのを、蛇の絵の前で、足を震わせたまま止める。古い物のある所に、自分たちが足していい物は何もない、と。
-//   縄を越えない。古い物に触らない（盗掘の害を笑いにしない。8章）。
+// 通し線「心臓のスカラベ」のルクソールの側（2026-11-30 に作り直した。REWRITE_20261130 8章「役は演じきる。笑いは話から出す」）。
+// 人物・狙う物・筋の骨組みは eg_cairo_inserts_caper.ink の頭のコメント。
 
-// 【寄り道3】ハトシェプスト女王葬祭殿（本筋の推理クイズの後。長い坂の途中）
-// 時点：はじめは王家の谷の本筋の後に置いたが、谷ではエドマンドの場面（-1）と同じ訪問になり、アクの強い人物が続くので、ここへ移した（2026-11-30）。
-// ここの前は、ワーエルとヌールの親子（普通の人）の推理クイズ。後に続く突飛な人物の場面はない。
-// 意図：ハリソンの初めての顔と、オットー。オットーは「呪いの物は、古い所へ返すもの」と本で読んで、猫を神殿のいちばん奥へ置きに来た（書いてある物を信じる）。
-// 笑い：石の継ぎ目を罠だと疑う／オットーが落とした手のひらほどの猫が長い坂を転がってきて、ハリソンが坂を一直線に駆け下りて逃げる。
-// 彼女が足の裏で止める（彼女が体を動かす見せ場）／上の段の入口の、絵の蛇。
-// 選択：オットーをどう止めるか（言葉を札にする／底を見せる／帽子が飛ぶ）。どれでも、オットーは奥へ入らず、猫を抱いて帰っていく。
-// どの順でも：地下鉄で猫を預かっていれば「同じ猫がかばんにもいる」、タクシーでマーガレットに会っていれば、オットーが彼女の請求書の心配をする。
-// 土地の事実は言わない（# sources: none）。蛇の絵は、どの部屋のどの絵とも言わない。
+// 【3】ハトシェプスト女王葬祭殿（本筋の推理クイズの後。長い坂の途中）
+// 時点：王家の谷ではエドマンドの場面と同じ訪問になるので、ここに置いた。前はワーエルとヌールの親子（普通の人）の推理クイズ。
+// 意図：ハリソンの初めての顔（ギザを見ていなければ、オットーの初めての顔でもある）。
+// - オットーは、外国人の団体の添乗員に化けて、小さな旗を持っている（変装は外国人の団体の係。エジプトのガイドに化けさせない）。
+// - ハリソンは崖の側から下りてきて、坂の真ん中でオットーを追いつめる。二人とも、スカラベを持ち主の国へ帰したい。違うのは帰し方。
+//   オットー：自分の名刺を添えて、劇的に。どこから出たかは「帰れば分かる」。
+//   ハリソン：出た穴の記録と一緒に。どこから出たか分からない物は、半分しか帰っていない。穴の底の、棺の胸の上の跡（心臓のスカラベの置き場所）。
+// - 本気どうしの手：オットーは、ハリソンが蛇を嫌うのを知っていて、絹のスカーフを坂に落とす。ハリソンは一拍だけ固まり（逃げない）、鞭で旗を奪う。
+//   オットーは団体の中に消え、旗の柄の中から名刺が出る。「続きは、カイロで。皆さまの宿にて」。オットーは、ここで奪われる物まで用意していた。
+// - 彼女の判断（選択）：オットーが動いた先をハリソンに言う／言わない（フラグ eg_caper_covered_otto）／オットーに「どこから出たかを、この人に」と頼む。
+// - 知識：心臓のスカラベの裏の字。カルナックの屋台で見ていれば彼女が言い、見ていなければハリソンが言う（山場で彼女が偽物を見抜く元になる）。
+// 事実（心臓のスカラベ）は scenes/catalog.json に出典。崖の谷あいの穴は架空（実在の墓・場所とつなげない）。手口は書かない。
 === eg_luxor_caper_terrace ===
 # scene: encounter
-# title: 罠と、転がる猫と、蛇の絵
+# title: 旗とスカーフ
 # at: visit luxor_hatshepsut
 # priority: +2
 # when: battle eg_luxor_special_c_hatshepsut
 # person: eg_harrison
 # person: eg_otto
-# sources: none
 # background: eg_bg_luxor_hatshepsut
 # bgm: eg_expeditionary
 # speaker: narrator
 ヌールの最後の問いを、二人ともまだ口の中で転がしていた。
 # speaker: narrator
-長い坂を下りはじめたとき、坂の真ん中で、誰かがしゃがみこんでいた。
+長い坂を下りはじめると、下から外国人の団体が上ってきた。先頭の男が、小さな黄色い旗を高く掲げている。麻の白い上着に、白いカーネーション。
+{ cond("seen eg_cairo_caper_sphinx"):
+    # speaker: heroine
+    # reaction: heroine,surprised,exclamation
+    ……あの人。ギザの、写真屋さん
+    # speaker: narrator
+    旗の男は、こちらに気づいて、旗をほんの少しだけ傾けた。会釈の代わりだった。
+- else:
+    # speaker: narrator
+    すれ違うとき、旗の男は{heroine_name}に、旗をほんの少しだけ傾けた。会釈の代わりだった。
+}
 # speaker: narrator
-つば広の帽子。腰に巻いた、革の上着。ベルトには、鉄の巻き尺。テントの支柱のような細い棒で、坂の敷石の継ぎ目を、一つずつ叩いている。
+そのとき、坂の横の崖の側から、砂まみれの男が一人、斜面を滑るように下りてきた。
+# speaker: narrator
+つば広の帽子。袖をまくった革の上着。腰に、巻いた鞭。坂の手すりを片手で越えて、旗の男の前に立つ。
 # speaker: eg_harrison
 # unnamed
-止まれ
-# speaker: narrator
-{heroine_name}が、片足を上げたまま固まった。
+ベルク。そこまでだ
+# speaker: eg_otto
+# unnamed
+これは、オコーネルさま。崖から下りてこられるとは。入口からおいでになれば、券もお持ちでしょうに
 # speaker: eg_harrison
 # unnamed
-罠だ。……その石だけ、すき間が広い
+券なら持ってる。近道をしただけだ
 # speaker: narrator
-男は棒の先ですき間をなぞり、巻き尺を引き出して当てた。
-# speaker: eg_harrison
-# unnamed
-……ただの継ぎ目だ。幅二センチ。罠じゃない。よかった。足を下ろしていい
-# speaker: heroine
-# reaction: heroine,exasperated,sweat
-下ろします……。片足で、ずっと待ってました
+団体の客たちは、何かの催しだと思ったのか、二人をよけて、坂を上っていく。
+# speaker: eg_otto
+# cutin: name
+失礼。オットー・ベルクと申します。今日は添乗員を。……お嬢さん、こちらは冒険家の
 # speaker: eg_harrison
 # cutin: name
-おっと、名乗ってなかった。ハリソン・オコーネル。冒険家だ
+ハリソン・オコーネル。測量をしている
 # speaker: heroine
 # reaction: heroine,surprised,question
-ハリソン……オコーネル。……どこかで、聞いたような
+ハリソン……オコーネル……。どこかで、聞いたような
 # speaker: eg_harrison
 よく言われる。誰に似てるのかは、誰も最後まで言わない
 # speaker: eg_harrison
-上着は、暑いので巻いてる。帽子は、日よけだ。巻き尺は……本業が測量なんだ。冒険は、休みの間だけ
-# speaker: narrator
-彼は棒の先で、坂の上を指した。
+……この男が、スカラベを持ってる。緑の石の、心臓のスカラベだ。崖の向こうの谷あいの、新しい穴から出た
 # speaker: eg_harrison
-あの人を追っている。灰色のカーディガン。カイロから、ずっとだ
-# speaker: narrator
-坂の上の段を、膝をかばう早歩きで、老人が一人、奥の入口のほうへ向かっていた。両手で、黒い猫の像を抱いている。片目に、小さな拡大鏡。
-{ cond("seen eg_cairo_caper_metro"):
-    # speaker: heroine
-    # reaction: heroine,surprised,exclamation
-    あっ、地下鉄の……！　あの人、また猫を抱いてる
-}
-# speaker: eg_harrison
-ベルクさん！　止まってくれ！
-# speaker: narrator
-声に驚いた老人の手から、猫が、つるりと抜けた。
-# se: impact_thud
-# speaker: narrator
-猫は上の段の端で一度はずみ、横になって、長い坂をこちらへ転がりはじめた。手のひらほどの、石膏の猫が。
-# speaker: eg_harrison
-来た……！　呪いが、転がってくる！
-# speaker: narrator
-ハリソンは帽子を押さえて、くるりと向きを変え、坂を駆け下りはじめた。猫と同じ道の上を、一直線に。
-# se: footsteps_run
-# speaker: eg_harrison
-転がる物からは、横に逃げるな！　まっすぐだ！　昔から、そう決まってる！
+おとといの夜、ぼくはその穴に下りて、測った。深さ四メートル二十。底に、壊された棺。……蛇が二匹いた
 # speaker: heroine
-# reaction: heroine,surprised_big,sweat
-横に一歩で、よけられますよ！　猫ですよ！
-# speaker: narrator
-猫はころころと、ハリソンの背中を追って坂を下りていく。その間に、{heroine_name}は坂の真ん中へ一歩出て、足の裏をそっと差し出した。
-# speaker: narrator
-こつん、と小さな音がして、猫は彼女の靴の前で止まった。割れていない。ずれた黄色い目が、空を見ている。
-# speaker: heroine
-# emotion: teasing
-……止まりましたよ。呪い
-# speaker: narrator
-坂のずっと下のほうで、ハリソンがふり返り、それから巻き尺を引き出して、彼女との間をはかった。
+# emotion: worried
+蛇がいるのに、下りたんですか
 # speaker: eg_harrison
-二十一メートル。……ぼくは、二十一メートル、猫から逃げたのか
+大嫌いだ。だから、懐中電灯を蛇に向けたまま、片手で測った
 # speaker: narrator
-{heroine_name}は猫を拾い上げて、両手で包んだ。中が空っぽの、軽い猫だった。
-# speaker: narrator
-老人が、坂を早歩きで下りてきた。息を整えて、深々と頭を下げる。
-# speaker: eg_otto
-# cutin: name
-これはこれは。お拾いいただいて。オットー・ベルクと申します。怪盗紳士を、しております
-# speaker: eg_otto
-本に、書いてございました。呪いの物は、古い所へ返すものだと。ですので、この子を、いちばん奥の、いちばん古そうなお部屋へ
-{ cond("flag eg_caper_cat_in_bag"):
-    # speaker: heroine
-    # reaction: heroine,surprised,sweat
-    あの……同じ猫、わたしのかばんにもいるんですけど。地下鉄で、預かった子
-    # speaker: eg_otto
-    それはカイロでお預けした方の。……では、こちらは、二匹目の呪い
-    # speaker: eg_harrison
-    呪いが増えた
-}
-{ cond("seen eg_cairo_caper_taxi"):
-    # speaker: eg_otto
-    ところで、ドーズさまは、お元気でいらっしゃいますか。この三日、請求書が届かないのです。……少し、心配で
-    # speaker: heroine
-    # emotion: teasing
-    請求書が来ないと、心配なんですね
-    # speaker: eg_otto
-    期日のない毎日というのは、落ち着かないものでございます
-}
-# speaker: narrator
-四人で、坂を上の段まで上った。オットーが目指していた、奥の入口の前に着く。
-# speaker: narrator
-ハリソンが、そこで、ぴたりと止まった。入口の奥の壁に、色の残る絵が見えた。長い胴をくねらせた、一匹の蛇。
+ハリソンは方眼紙を一枚、旗の男の鼻先に突きつけた。穴の形の図の真ん中に、鉛筆で囲んだ楕円が一つ。
 # speaker: eg_harrison
-蛇だ
-# speaker: eg_harrison
-……どうして、いつも蛇なんだ
-# speaker: heroine
-# emotion: teasing
-絵ですよ
-# speaker: eg_harrison
-絵の蛇が、いちばん怖い。動かないから、いつ動くのか分からない
-# speaker: narrator
-それでもハリソンは、足を震わせながら一歩ずつ進んで、入口の前の、オットーとの間に立った。棒も巻き尺も、下ろしている。
-# speaker: eg_harrison
-# emotion: serious
-ベルクさん。そこから先は、持ちこむのも、なしだ
-# speaker: eg_harrison
-ぼくの仕事は、地面に杭を一本打つのにも、許可がいる。ここは、その何千倍も、順番どおりに並んでる。……ぼくらが足していい物は、何もない。猫一匹でも
-# speaker: narrator
-声は、さっき罠だと言ったときより、ずっと小さかった。
-# speaker: eg_otto
-……しかし、札がございません。「持ちこみ禁止」の
-* [He just said it. That's your sign. # option: words_are_sign # translation: 今、この人が言いました。それが札です。]
-    # rel: trust +1
-    # speaker: eg_otto
-    口でおっしゃったことも、札でございますか
-    # speaker: eg_harrison
-    今は、ぼくが札だ
-    # speaker: narrator
-    オットーはハリソンの顔を、拡大鏡ごしに、値札を読むように長いあいだ見た。それから、深く頭を下げた。
-    # speaker: eg_otto
-    では、従います。札には、従う主義でございますので
-* [Mr. Berg, look at the bottom. It's a souvenir. # option: look_bottom # translation: ベルクさん、底を見て。お土産ですよ。]
-    # speaker: narrator
-    {heroine_name}は、手の中の猫をひっくり返して、オットーに底を見せた。
-    # speaker: eg_otto
-    はい。「GENUINE」と書いてございます
+棺の胸の上の埃に、親指ほどの跡があった。心臓の上だ。……そいつは、そこにあった
+{ cond("seen eg_luxor_karnak_scarab_stall"):
     # speaker: heroine
     # emotion: serious
-    書いてあるからって、そうとは限らないです。それに、もし本当でも、ここには置いちゃだめです
-    # speaker: narrator
-    オットーは猫の底と、{heroine_name}の顔を、何度か見比べた。
-    # speaker: eg_otto
-    ……お客さまの「だめ」は、書いてありませんが、聞こえました。では、別のお返し先を探しましょう
-* [Harrison, your hat! # option: hat_falls # translation: ハリソンさん、帽子！]
-    # speaker: narrator
-    崖から下りてきた風が、ハリソンの帽子を、ふわりと持ち上げた。
-    # speaker: narrator
-    ハリソンは蛇のことを忘れたように身を投げ出し、敷石すれすれで、帽子のつばをつかんだ。一回転して。
+    心臓のスカラベ。……カルナックの屋台で見ました。裏に字が彫ってあるのが、心臓のスカラベだって
     # speaker: eg_harrison
-    ……取った
-    # speaker: narrator
-    その勢いに驚いたオットーが、三歩、入口から後ろへ下がった。入口と老人の間に、ちょうど、ハリソンが寝転がっている。
-    # speaker: eg_otto
-    これは……入れませんね。お客さまが、通り道をふさいでおいでです
+    そうだ。裏の平らな所に、心臓への頼みごとが彫ってある。量られるときに、持ち主に不利なことを言うな、と。持ち主の名前が彫ってあることもある
+- else:
+    # speaker: eg_harrison
+    心臓のスカラベは、死んだ人の心臓の上に置く石だ。裏の平らな所に、心臓への頼みごとが彫ってある。量られるときに、持ち主に不利なことを言うな、と。持ち主の名前が彫ってあることもある
     # speaker: heroine
-    # emotion: happy
-    帽子のおかげ、ってことにしておきます
--
-# speaker: narrator
-{heroine_name}が猫を返すと、オットーはそれを胸に抱き直し、来た坂を、膝をかばう早歩きで下りていった。
-# speaker: heroine
-追いかけないんですか？
-# speaker: narrator
-ハリソンは立ち上がって砂をはらい、巻き尺を引き出して、遠ざかる背中に向けた。目盛りは届かない。
+    # emotion: surprised
+    自分の心臓に、黙っててって頼むんですか
+}
 # speaker: eg_harrison
-三十二メートル先。あの速さなら、坂の下まで四分。……水を飲んでから追う
+名前が読めれば、あの穴が誰の墓だったか分かる。分かれば、あの穴は守られる。分からなければ、ただの穴だ
+# speaker: eg_otto
+お志は、よく分かります。ですが、物は帰れば、それで分かるものです。わたくしは、わたくしの手で、名刺を添えて返します
+# speaker: eg_harrison
+どこから出たか分からない物は、帰っても、半分しか帰ってない
+# speaker: eg_otto
+半分でも、帰らないよりは。……それに、オコーネルさま。あなたに預ければ、あなたの名前で帰るでしょう
 # speaker: narrator
-彼は水筒の水を一口飲み、帽子をかぶり直し、それから、坂をゆっくり下りはじめた。猫が転がったのと、まったく同じ線の上を。
+ハリソンの口が、一度だけ閉じた。言い返す言葉を、選び損ねた顔だった。
+# speaker: narrator
+旗の男は、首の絹のスカーフを、するりとほどいた。細長い、灰色のまだらの絹。それを、坂の敷石の上に、ふわりと落とす。
+# speaker: narrator
+スカーフは風を受けて、敷石の上を、くねるように滑った。
+# speaker: eg_harrison
+……っ
+# speaker: narrator
+ハリソンが、一拍だけ固まった。その一拍で、旗の男は、団体の客の列の中へ一歩入った。
+# speaker: narrator
+{heroine_name}には、見えていた。旗が、列の右の端から、下へ向かって離れていく。
+* [Harrison, he's going down on the right! # option: tell_harrison # translation: ハリソンさん、右の端から下へ！]
+    # speaker: heroine
+    # emotion: serious
+    右です！　列の右の端から、下へ！
+    # speaker: narrator
+    ハリソンは固まった足を引きはがすように踏み出し、腰の鞭をほどいた。
+* [Say nothing. # option: say_nothing # translation: 何も言わない。]
+    # set: eg_caper_covered_otto
+    # speaker: narrator
+    {heroine_name}は、黙って旗を目で追った。ハリソンが、その目の向きをちらりと見て、舌打ちを一つした。
+    # speaker: eg_harrison
+    ……右か。顔に書いてある
+    # speaker: narrator
+    ハリソンは、腰の鞭をほどいた。
+* [Mr. Berg! Tell him where it came from! # option: ask_otto # translation: ベルクさん！　どこから出たか、この人に教えて！]
+    # rel: trust +1
+    # speaker: heroine
+    # emotion: serious
+    ベルクさん！　名前を、この人に読ませてあげてください！　穴が、ただの穴になっちゃう！
+    # speaker: narrator
+    列の中で、旗が一瞬だけ止まった。それから、また動きだした。
+    # speaker: eg_otto
+    考えておきましょう、お嬢さん。……カイロで
+    # speaker: narrator
+    その一瞬で、ハリソンは腰の鞭をほどいていた。
+-
+# se: cloth_flap
+# speaker: narrator
+鞭が空を切る音がした。鞭の先が、列の頭の上の黄色い旗に巻きつき、旗は柄ごと、ハリソンの手の中へ飛んできた。
+# speaker: narrator
+列の中に、白い上着は、もうなかった。団体の客は、何事もなかったように、旗のないまま坂を上っていく。
+# speaker: eg_harrison
+……くそ。旗だけか
+# speaker: narrator
+ハリソンが旗の柄を握ると、柄の先の栓が外れた。中は空洞で、丸めた名刺が一枚、入っていた。
+# speaker: heroine
+# emotion: serious
+「続きは、カイロで。皆さまの宿にて。——O.B.」
+# speaker: narrator
+ハリソンは名刺を見て、旗を見て、それから坂の敷石の上のスカーフを見た。スカーフは、まだ風に、少しだけくねっていた。
+# speaker: eg_harrison
+奪われる物まで、用意してやがった
 # speaker: heroine
 # emotion: teasing
-……今度また転がってきても、止めてあげませんからね
+スカーフ、拾わないんですか
 # speaker: eg_harrison
-次は、横に逃げる。……たぶん
+拾わない。……分かってる、あれは絹だ。分かってるが、拾わない
 -> END

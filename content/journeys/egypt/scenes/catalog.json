@@ -575,6 +575,32 @@
           "claimJa": "2026年は、アメリカ合衆国の独立宣言（1776年）から250年の年で、各地で250周年が祝われた。（2026-11-30 に記事を開いて確かめた。「アメリカ七つか八つぶん」は、建てた期間をおよそ二千年として、デュークが250年で割った言い方）"
         }
       ]
+    },
+    {
+      "id": "eg_luxor_caper_terrace",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Heart scarab",
+          "url": "https://en.wikipedia.org/wiki/Heart_scarab",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "心臓のスカラベは死者のためのお守りで、ミイラの胸（心臓の上）に置かれ、平らな裏に死者の書の第30B章の呪文が刻まれる。死後に心臓を量られるとき、心臓が持ち主に不利な証言をしないように願うものだった（調査 文化 S56）。"
+        }
+      ]
+    },
+    {
+      "id": "eg_cairo_caper_lobby",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Heart scarab",
+          "url": "https://en.wikipedia.org/wiki/Heart_scarab",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "心臓のスカラベは死者のためのお守りで、ミイラの胸（心臓の上）に置かれ、平らな裏に死者の書の第30B章の呪文が刻まれる。死後に心臓を量られるとき、心臓が持ち主に不利な証言をしないように願うものだった（調査 文化 S56）。"
+        }
+      ]
     }
   ]
 }
