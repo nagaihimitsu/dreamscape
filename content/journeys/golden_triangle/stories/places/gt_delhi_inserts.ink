@@ -256,6 +256,8 @@ INCLUDE modules.ink
 # speaker: narrator
 # quiet: scene
 夜中の二時。宿の廊下の長椅子で、こちらは天井の扇風機を見上げていた。洗面所との往復は、もう三回目になる。
+# speaker: narrator
+お腹が、きりきりと痛む。思い当たるのは、チャンドニー・チョークで食べたゴルガッパだ。
 # se: door_open
 隣の部屋の扉が、そっと開いた。パーカーのフードをかぶった彼女が、顔だけ出す。
 # speaker: heroine
@@ -335,7 +337,7 @@ INCLUDE modules.ink
 # speaker: narrator
 # emotion: worried
 # photo: gt_album_d102 # photo_caption: 膝を抱えた白い顔
-廊下に出ると、彼女が長椅子で膝を抱えていた。顔が白い。
+廊下に出ると、彼女が長椅子で膝を抱えていた。顔が白い。片手で、お腹を押さえている。
 # speaker: heroine
 # emotion: worried
 # voice: gt_delhi_hotel_sick_night_heroine_001
@@ -393,6 +395,11 @@ INCLUDE modules.ink
 { cond("flag gt_delhi_player_sick"):
     # speaker: narrator
     # se: door_knock
+    { not cond("seen gt_delhi_hotel_sick_night_player"):
+        # speaker: narrator
+        明け方から、お腹が痛くて眠れなかった。チャンドニー・チョークで食べたゴルガッパが、あたったらしい。
+    }
+    # speaker: narrator
     朝、こちらの部屋の扉を叩く音がした。
     # speaker: narrator
     開けると、宿のおかみが、湯気の立つ鍋を抱えて立っていた。
@@ -410,6 +417,14 @@ INCLUDE modules.ink
 - else:
     # speaker: narrator
     # se: door_knock
+    { not cond("seen gt_delhi_hotel_sick_night_heroine"):
+        # speaker: narrator
+        明け方、隣の部屋の彼女から、メッセージが来ていた。
+        # speaker: heroine
+        # phone: received
+        お腹いたい。ゴルガッパ、あたったみたい。最後の一個……
+    }
+    # speaker: narrator
     朝、隣の部屋の扉を叩く音がした。
     # speaker: narrator
     廊下に出てみると、宿のおかみが、湯気の立つ鍋を抱えて立っていた。
