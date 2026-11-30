@@ -364,9 +364,15 @@
       "battleId": "eg_cairo_main_great_sphinx_battle",
       "clueIds": [
         "eg_obs_cairo_great_sphinx_nose",
+        "eg_obs_cairo_great_sphinx_beard",
         "eg_obs_cairo_great_sphinx_erosion",
         "eg_obs_cairo_great_sphinx_khafre_casing",
         "eg_clue_cairo_stele_broken"
+      ],
+      "order": [
+        "guide",
+        "battle",
+        "observe"
       ]
     },
     {
@@ -419,6 +425,11 @@
         "eg_obs_cairo_citadel_clock",
         "eg_obs_cairo_citadel_minarets",
         "eg_obs_cairo_citadel_dome"
+      ],
+      "order": [
+        "guide",
+        "battle",
+        "observe"
       ]
     },
     {
@@ -434,6 +445,11 @@
         "eg_obs_cairo_islamic_cairo_minaret",
         "eg_obs_cairo_islamic_cairo_dome",
         "eg_obs_cairo_islamic_cairo_roofline"
+      ],
+      "order": [
+        "guide",
+        "battle",
+        "observe"
       ]
     },
     {
@@ -449,6 +465,11 @@
         "eg_obs_cairo_khan_el_khalili_shops",
         "eg_obs_cairo_khan_el_khalili_roof",
         "eg_obs_cairo_khan_el_khalili_alley"
+      ],
+      "order": [
+        "guide",
+        "battle",
+        "observe"
       ]
     },
     {
@@ -464,6 +485,11 @@
         "eg_obs_cairo_coptic_cairo_bell_towers",
         "eg_obs_cairo_coptic_cairo_stairs",
         "eg_obs_cairo_coptic_cairo_raised_church"
+      ],
+      "order": [
+        "guide",
+        "battle",
+        "observe"
       ]
     },
     {
@@ -512,6 +538,11 @@
         "eg_obs_luxor_valley_of_kings_cliffs",
         "eg_obs_luxor_valley_of_kings_entrance",
         "eg_clue_luxor_carter_diary"
+      ],
+      "order": [
+        "guide",
+        "battle",
+        "observe"
       ]
     },
     {
@@ -523,13 +554,19 @@
       "imageAssetId": "eg_img_cairo_egyptian_museum",
       "guideStoryId": "places/eg_cairo_egyptian_museum.eg_cairo_egyptian_museum_guide",
       "battleId": "eg_cairo_special_b_egyptian_museum",
-      "observation": false,
       "clueIds": [
         "eg_clue_cairo_museum_no_curse_text",
         "eg_clue_cairo_museum_corelli_letter",
         "eg_clue_cairo_museum_canary",
         "eg_clue_cairo_museum_saqqara_curse",
-        "eg_clue_cairo_museum_mariette_grave"
+        "eg_clue_cairo_museum_mariette_grave",
+        "eg_obs_cairo_museum_facade",
+        "eg_obs_cairo_museum_moved_out"
+      ],
+      "order": [
+        "guide",
+        "battle",
+        "observe"
       ]
     },
     {
@@ -558,14 +595,14 @@
       "landmarkId": "cairo_great_sphinx",
       "kind": "hotspot",
       "titleJa": "欠けた鼻",
-      "descriptionJa": "スフィンクスの顔には鼻がない。鼻の付け根と鼻の下に、棒かのみを打ち込んだ跡があり、わざと壊されたと分かる。ナポレオンの砲弾で欠けたという話は俗説で、1737年のノルデンの絵で、もう鼻はない。",
+      "descriptionJa": "スフィンクスの顔には鼻がない。鼻の付け根と鼻の下に、棒かのみを打ち込んだ跡が残る。わざと壊されたらしい。",
       "factId": "eg_fact_cairo_great_sphinx_nose",
       "relatedQuestionIds": [],
       "region": {
-        "x": 0.23,
-        "y": 0.38,
-        "width": 0.14,
-        "height": 0.16
+        "x": 0.25,
+        "y": 0.39,
+        "width": 0.11,
+        "height": 0.1
       },
       "sources": [
         {
@@ -574,7 +611,7 @@
           "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
           "checkedAt": "2026-11-29",
           "claimType": "documented_fact",
-          "claimJa": "顔には鼻の付け根と鼻の下に、長い棒かのみを打ち込んだ跡がある。1737年のノルデンの絵で鼻はすでにない。ナポレオンの砲撃説は俗説（「Contrary to a popular myth」）。"
+          "claimJa": "顔には鼻の付け根と鼻の下に、長い棒かのみを打ち込んだ跡がある（鼻はわざと壊された）。"
         }
       ]
     },
@@ -1244,7 +1281,7 @@
       "landmarkId": "luxor_karnak",
       "kind": "hotspot",
       "titleJa": "門の奥へ続く道",
-      "descriptionJa": "アメン大神殿は東西の軸に建つ。例外的に南北の軸も持ち、南のルクソール神殿の方を向いていた。",
+      "descriptionJa": "アメン大神殿は、東西の軸に沿って建つ。けれど例外的に、南北の軸も持っている。",
       "factId": "eg_fact_luxor_karnak_axis",
       "relatedQuestionIds": [],
       "region": {
@@ -1260,7 +1297,7 @@
           "url": "https://egymonuments.gov.eg/archaeological-sites/karnak/",
           "checkedAt": "2026-11-29",
           "claimType": "documented_fact",
-          "claimJa": "アメン大神殿は東西の軸に建つが、例外的に南北の軸も持ち、ルクソール神殿の方を向く。"
+          "claimJa": "アメン大神殿は東西の軸に建つが、例外的に南北の軸も持つ。"
         }
       ]
     },
@@ -1460,6 +1497,64 @@
       ]
     },
     {
+      "id": "eg_obs_cairo_museum_facade",
+      "landmarkId": "cairo_egyptian_museum",
+      "kind": "hotspot",
+      "titleJa": "赤い壁と入口のアーチ",
+      "descriptionJa": "1895年の国際設計競技で、フランスの建築家マルセル・ドゥルニョンの案が選ばれた。館はアッバース・ヒルミー2世のもとで、1902年に開いた。",
+      "factId": "eg_fact_cairo_museum_design",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.26,
+        "y": 0.21,
+        "width": 0.46,
+        "height": 0.38
+      },
+      "sources": [
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "The Egyptian Museum",
+          "url": "https://egymonuments.gov.eg/en/museums/egyptian-museum",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "1895年の国際設計競技でフランスのマルセル・ドゥルニョンが選ばれ、1902年にアッバース・ヒルミー2世が開館した。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_museum_moved_out",
+      "landmarkId": "cairo_egyptian_museum",
+      "kind": "hotspot",
+      "titleJa": "王たちが出ていった扉",
+      "descriptionJa": "2021年4月3日の夜、王18人と女王4人のミイラが、この館から文明博物館へ移った。金色の車22台が、王の治めた順に並んで、約5kmを走った。",
+      "factId": "eg_fact_cairo_museum_golden_parade",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.44,
+        "y": 0.66,
+        "width": 0.1,
+        "height": 0.2
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Egyptian Museum",
+          "url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "2021年4月3日、王18人・女王4人の22体のミイラが、エジプト博物館からフスタートの国立エジプト文明博物館へ移された。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Pharaohs' Golden Parade",
+          "url": "https://en.wikipedia.org/wiki/Pharaohs%27_Golden_Parade",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ミイラは窒素を満たした容器に入れられ、車列は統治の順に並んで、約5kmの道を移った。"
+        }
+      ]
+    },
+    {
       "id": "eg_clue_cairo_stele_broken",
       "landmarkId": "cairo_great_sphinx",
       "kind": "document",
@@ -1476,6 +1571,31 @@
           "checkedAt": "2026-11-29",
           "claimType": "documented_fact",
           "claimJa": "トトメス4世が前脚の間に立てた夢の碑文の石板。碑文の後半は割れて失われている（記事の本文による。文化の調査 S01）。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_great_sphinx_beard",
+      "landmarkId": "cairo_great_sphinx",
+      "kind": "hotspot",
+      "titleJa": "ひげのないあご",
+      "descriptionJa": "あごの下には、もとはひげが付いていた。前脚の間で見つかったひげのかけらの一部は、いまロンドンの大英博物館にある。",
+      "factId": "eg_fact_cairo_great_sphinx_beard",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.255,
+        "y": 0.495,
+        "width": 0.09,
+        "height": 0.06
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Great Sphinx of Giza",
+          "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "前脚の間で見つかったあごひげのかけらの一部が、大英博物館にある（記事の写真の説明による）。"
         }
       ]
     },
