@@ -117,7 +117,7 @@ INCLUDE modules.ink
 }
 { cond("episode eg_luxor_main_karnak"):
     # speaker: heroine
-    川の向こうの、門がいくつも並んでるの、カルナックだよね。アブドゥさん、もう歩いてるかな
+    川の向こうの、門がいくつも並んでるの、カルナックだよね。アブドゥさん、もう数えてるかな
 }
 # speaker: narrator
 上がってからも、マナールはときどき小さな声で数えていた。燃料の目盛り。風の向き。ほかの気球との間。
