@@ -13,7 +13,9 @@ INCLUDE modules.ink
 # speaker: heroine
 絵のモデルかな
 # speaker: narrator
-子が手を開くと、親指ほどの頭が出てきた。父がくしゃみをした。粘土の鼻も同時にひしゃげた。
+子が手を開くと、粘土で作った親指ほどの頭が出てきた。
+# speaker: narrator
+父がくしゃみをした。驚いた子の指に力が入り、粘土の鼻がひしゃげた。
 # speaker: player
 今のはどっちが謝るんだろう
 # speaker: heroine
@@ -54,7 +56,7 @@ INCLUDE modules.ink
 城と聞くと偉い人ばかり浮かんだけど、ここに寝かされてたのは病気の兵士だった
 }
 # speaker: narrator
-旧病院の天井を見上げてから、娘は彫刻を見た。
+旧病院だった展示室の天井を見上げてから、娘は部屋の中ほどの石の像を見た。
 # speaker: milano_castello_daughter
 寝てたら、天井がいちばんよく見えるね
 # speaker: enemy
@@ -73,7 +75,7 @@ INCLUDE modules.ink
 ひと彫りであの形、じゃなかった。ミケランジェロだって晩年まで変え続けたんだ
 }
 # speaker: narrator
-娘は一歩ずつ像のまわりを歩いた。父は動かない。こちら側の形が気に入ったらしい。
+娘は一歩ずつ像のまわりを歩いた。父は動かない。いま立っている側から見た形が、気に入ったらしい。
 # speaker: heroine
 わたしは、こっちの横顔が好き。そっちからはどうですか？
 # speaker: enemy
@@ -88,7 +90,7 @@ INCLUDE modules.ink
 俺が回れば、あの像の後ろも見えるのか。向きが一つだと思い込んでたよ
 }
 # speaker: narrator
-中庭で娘が粘土を出すと、ダヴィデは携帯を伏せた。
+中庭に戻ると、娘が小箱から粘土を出した。ダヴィデは、見ていた携帯を伏せた。
 # speaker: enemy
 もう一度、俺が座る。次の顔に、親父がいたら教えてくれ
 # speaker: narrator
@@ -98,7 +100,7 @@ INCLUDE modules.ink
 # speaker: enemy
 そこは似せてくれていいんだけど
 # speaker: narrator
-父が笑うたび、娘の作る眉が険しくなった。彼女は二人のそばを、そっと通り過ぎた。
+父が笑うたび、娘の作る眉が険しくなった。{heroine_name}は二人のそばを、そっと通り過ぎた。
 -> END
 
 // 道中交流「弦を一本、余らせて」（knot の名前 castello_pick が交流のID）。

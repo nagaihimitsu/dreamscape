@@ -45,6 +45,8 @@ INCLUDE modules.ink
 何時から待ってるんです？
 # speaker: enemy
 鳩しかいない朝から。あいつらの羽音を消したら、今度は俺の腹が鳴った
+# speaker: narrator
+彼女は、地下へ下りる見学の入口を指さした。
 # speaker: heroine
 わたし、あそこも見てきます。広場って、上だけじゃなさそう
 -> quiz(1) ->
@@ -89,7 +91,9 @@ INCLUDE modules.ink
 石に彫らなくても、名前を残す本があるんだ。今も続いてるのがいいな
 }
 # speaker: narrator
-十秒がそろいかけた時、広場の端で小さな子が手を振った。彼女が先に気づいた。
+十秒がそろいかけた時、広場の端で小さな子が、誰かを探して手を振った。
+# speaker: narrator
+探されている母親は、こちらのすぐ後ろにいた。彼女が先に気づいた。
 # speaker: heroine
 あ、こっちだよ！
 # speaker: enemy
@@ -145,7 +149,7 @@ INCLUDE modules.ink
 
 * [Let me pick up the packet. # option: case # translation: 袋を拾います。]
     # speaker: narrator
-    袋を拾うと、中から青いピックがこぼれた。
+    袋を拾うと、中から青いピックが二枚こぼれた。
     # speaker: narrator
     ノラは新しい弦を一本だけ鳴らしてから、二枚のうち一枚をこちらへ押し戻した。
     -> duomo_string_pick
@@ -186,7 +190,7 @@ INCLUDE modules.ink
 # title: わたしを探す一枚
 # background: milano_walk_landmark
 # speaker: narrator
-ドゥオモ広場でカメラを渡された。彼女はポーズを取らず、広場の人の流れにすっと混じった。
+ドゥオモ広場で、彼女がカメラを差し出した。自分はポーズを取らず、広場の人の流れに混じるつもりらしい。
 # speaker: heroine
 大聖堂を撮って。あとでわたしを探せるくらい、小さく
 足元の地下には昔の礼拝施設の跡もあるんだって。そこまで写るかな
@@ -286,5 +290,5 @@ INCLUDE modules.ink
 小さな画面を一緒に見るために、肩が触れた。
 }
 # speaker: narrator
-二人は画面を縮めた。彼女が街に戻り、それでも今度はすぐ見つかった。
+二人は画面を縮めた。小さくなった彼女は、また人の流れに紛れた。それでも今度は、すぐ見つかった。
 -> END
