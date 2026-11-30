@@ -199,6 +199,8 @@ INCLUDE modules.ink
 それだ。……今度は、本物の「それだ」だ
 # speaker: narrator
 シャッターの音が鳴った。今度の二人は、板ではなかった。
+# speaker: narrator
+シャリーフはカメラを下ろすと、急に口が軽くなった。
 # speaker: eg_sherif
 この公園を造るお金を出した人は、昔この町を造ったカリフたちの子孫なんだそうだ。だから、客には「カリフの丘」と言っている
 { cond("episode eg_cairo_main_khan_el_khalili"):

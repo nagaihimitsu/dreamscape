@@ -176,10 +176,10 @@ INCLUDE modules.ink
 -
 # speaker: eg_munir
 # local_word: eg_cairo_word_khalas
-ハラース。こうしよう。上の展望台で、わたしが灯りを三つ言う。先に見つけたほうが、払う
+ハラース。こうしよう。上の展望台で、わたしが灯りを三つ言う。最初に指さした者が、払う
 # speaker: heroine
 # reaction: heroine,surprised,question
-先に見つけたほうが……払うんですか？　負けたほうじゃなくて？
+最初に指さしたほうが……払うんですか？　負けたほうじゃなくて？
 # speaker: eg_munir
 払えるのは、勝った者だけだ。……今、わたしが決めた
 # speaker: narrator

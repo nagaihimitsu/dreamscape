@@ -18,7 +18,7 @@ INCLUDE modules.ink
 // 反転は使わない（祖父は「知っていた」にならない。寝ていただけ）。
 === eg_cairo_date_sound_and_light ===
 # scene: date
-# title: スフィンクスの代役
+# title: スフィンクスの答え
 # when: time night
 # when: episode eg_cairo_main_great_sphinx
 # person: eg_salma
@@ -63,7 +63,7 @@ INCLUDE modules.ink
 # speaker: narrator
 スフィンクスは答えなかった。光は次のピラミッドへ移り、低い声は、王の話の続きを語りはじめた。
 # speaker: narrator
-女の子はしばらく立ったまま待って、それから、すとんと座った。握っていた手のひらを開く。ペンで、何か書いてあった。
+女の子はしばらく立ったまま待って、それから、椅子に腰を落とした。握っていた手のひらを開く。ペンで、何か書いてあった。
 # speaker: eg_salma
 # cutin: name
 サルマ。七歳。……スフィンクスは夜しゃべる、っておじいちゃんが言った。だから、質問、考えてきたのに
@@ -150,11 +150,11 @@ INCLUDE modules.ink
 # speaker: narrator
 こちらの隣で、彼女の肩が一度ふるえた。笑いをこらえて、声を作り直す。
 # speaker: heroine
-……落とした。ずっと、昔に
+落とした。ずっと、昔に
 # speaker: eg_salma
 さがした？
 # speaker: heroine
-……毎晩。だから、夜になると、光に探してもらっている
+毎晩。だから、夜になると、光に探してもらっている
 # speaker: narrator
 ちょうどそのとき、白い光が、ピラミッドの斜面を端から端へ、なめるように走った。
 # speaker: eg_salma
@@ -164,7 +164,7 @@ INCLUDE modules.ink
 # speaker: eg_salma
 見つかったら、どうするの？
 # speaker: heroine
-……くしゃみを、する。何千年ぶりの
+くしゃみを、する。何千年ぶりの
 # speaker: narrator
 サルマが両手で口を押さえて、声を立てずに笑い転げた。
 # speaker: narrator

@@ -13610,7 +13610,7 @@
       "cityId": "cairo",
       "placeId": "cairo_azhar_park",
       "category": "date",
-      "titleJa": "がれきの丘の夕暮れ",
+      "titleJa": "がれきの丘の代役",
       "activityMinutes": 60,
       "admissionCost": 200
     },
@@ -13628,7 +13628,7 @@
       "cityId": "cairo",
       "placeId": "cairo_muizz_street",
       "category": "date",
-      "titleJa": "二つの誓いの通り",
+      "titleJa": "通りがかりの運び手",
       "activityMinutes": 60
     },
     {
@@ -13636,7 +13636,7 @@
       "cityId": "cairo",
       "placeId": "cairo_nmec",
       "category": "date",
-      "titleJa": "パスポートのないミイラ",
+      "titleJa": "静かな部屋の笑い声",
       "activityMinutes": 90,
       "admissionCost": 1100
     },
@@ -13645,7 +13645,7 @@
       "cityId": "cairo",
       "placeId": "cairo_sound_and_light",
       "category": "date",
-      "titleJa": "スフィンクスの代役",
+      "titleJa": "スフィンクスの答え",
       "activityMinutes": 60,
       "admissionCost": 2240
     },

@@ -377,7 +377,7 @@ INCLUDE modules.ink
 参道に、二人だけが残った。スフィンクスの列が、北へ、どこまでも続いている。
 # speaker: heroine
 # emotion: worried
-……すごく、怒らせちゃった
+すごく、怒らせちゃった
 # speaker: narrator
 彼女は、こちらの手の中の船を見た。それから、自分の手を見た。
 # speaker: heroine

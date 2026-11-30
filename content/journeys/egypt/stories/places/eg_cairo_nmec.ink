@@ -90,7 +90,7 @@ INCLUDE modules.ink
 # speaker: heroine
 # emotion: worried
 ……九人目、でしたか。ごめんなさい
-* [「ぼくも、聞きたかった」と小声で言う # option: first_me_too]
+* [「僕も、聞きたかった」と小声で言う # option: first_me_too]
     # profile: playful
     # memory: eg_cairo_date_nmec_memory
     { romance_result == "negative":

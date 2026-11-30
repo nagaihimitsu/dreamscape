@@ -36,7 +36,7 @@ INCLUDE modules.ink
 }
 # speaker: narrator
 # term: eg_term_minaret
-古い通りの両側に、石の建物が続いている。丸屋根、細いミナレット、格子の窓。壁に当てた灯りで、通りは昼より明るいくらいだった。
+古い通りの両側に、石の建物が続いている。丸屋根、細いミナレット、格子の窓。壁に当てた灯りで、石の面の彫り物が、一つ一つ浮かび上がっている。
 # speaker: narrator
 子どもを肩車した父親。腕を組んで歩く年配の姉妹。灯りの下で、写真を撮り合う学生たち。
 { cond("seen eg_cairo_cloth_shop_intro"):
@@ -235,7 +235,7 @@ INCLUDE modules.ink
     }
 -
 # speaker: narrator
-門をくぐる人の流れの中で、振り返ると、二本のミナレットが、灯りの上の暗い空に立っていた。
+帰り道で一度振り返ると、門の上の二本の塔が、通りの灯りを見下ろしていた。
 # speaker: heroine
 # emotion: smile
 腕が、まだ布の重さを覚えてる。……明日も、ちょっと残ってそう

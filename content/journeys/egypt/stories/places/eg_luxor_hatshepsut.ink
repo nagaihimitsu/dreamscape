@@ -40,7 +40,10 @@ INCLUDE modules.ink
 # speaker: narrator
 坂の下で、{heroine_name}は手で日差しをよけて、上の段を見上げた。白い柱の列が、一本ずつ光っている。
 # speaker: narrator
-坂を上りはじめたとき、上の段から、女の子の怒った声が降ってきた。『パパ、最後まで聞いてってば！』
+坂を上りはじめたとき、上の段から、女の子の怒った声が降ってきた。
+# speaker: eg_nour
+# unnamed
+パパ、最後まで聞いてってば！
 -> END
 
 // ───── 推理クイズC（証拠連結）。battles/catalog.json の eg_luxor_special_c_hatshepsut の storyId がこの knot を指す。
@@ -477,7 +480,7 @@ INCLUDE modules.ink
     坂の下へ戻る途中で、彼女は一度だけ、葬祭殿を振り返った。手の中のひげを、鞄の内ポケットにしまう。
     # speaker: heroine
     # emotion: smile
-    カイロに戻ったら、最初の夕ごはん、わたしが決めてもいい？　……ひげなしで言ってるからね
+    カイロに戻ったら、最初の夕ごはんは、わたしが選ぶね。……ひげなしで言ってるからね
 - else:
     # speaker: narrator
     坂の下へ戻る途中で、彼女は一度だけ、葬祭殿を振り返った。
