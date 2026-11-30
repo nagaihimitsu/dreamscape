@@ -63,7 +63,7 @@
 .debug-sns .debug-sns-city { margin-top: var(--ds-space-2); font-weight: var(--ds-weight-bold); }
 .debug-sns li + li { margin-top: var(--ds-space-2); }
 
-/* Flags, free time's clock and 恋の段階 (DebugStateTools.tsx): in 場面の確認 and in the Debug bar's 「フラグ・時刻・段階・人」. */
+/* Flags, free time's clock and 恋の段階 (DebugStateTools.tsx): in 場面の確認 and in the Debug bar's 「フラグ・時刻・予算・段階・人」. */
 .debug-note { margin: 0; font-size: var(--ds-text-note); line-height: var(--ds-leading-body); }
 .debug-panel .debug-note { font-size: var(--ds-text-note); }
 .debug-clock { display: grid; gap: var(--ds-space-2); min-width: 0; margin: 0; padding: var(--ds-space-2) var(--ds-space-3) var(--ds-space-3); border: var(--ds-edge-thin) solid var(--debug-mode-debug-clock-edge); border-radius: var(--ds-radius-control); }
@@ -95,3 +95,6 @@
 .debug-clock-exact label { display: grid; gap: var(--ds-space-1); font-size: var(--ds-text-note); }
 .debug-clock-exact input { width: 100%; min-width: 0; min-height: var(--ds-press-small); padding: var(--ds-space-2); font-size: var(--ds-text-body); }
 .debug-clock-exact button { grid-column: 1 / -1; min-height: var(--ds-press-small); margin-top: 0; }
+/* 旅行予算 (2026-12-01): one field, so the field takes the row. */
+.debug-budget-exact { grid-template-columns: minmax(0, 1fr); }
+.debug-budget-add { min-height: var(--ds-press-small); margin-top: 0; }

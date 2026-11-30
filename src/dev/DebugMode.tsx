@@ -65,7 +65,7 @@ export default function DebugMode() {
   const personGroups = useMemo(() => debugPersonGroups(cityId), [cityId, dataMode]);
   const cityEpisodes = useMemo(() => debugEpisodes(cityId), [cityId, dataMode]);
   const [session, setSession] = useState<Session | null>(null);
-  // The Debug bar's 「フラグ・時刻・段階・人」 (DebugEditDialog) and its way into the running game (GameApp sets it).
+  // The Debug bar's 「フラグ・時刻・予算・段階・人」 (DebugEditDialog) and its way into the running game (GameApp sets it).
   const [editing, setEditing] = useState(false);
   const [panelsOpen, setPanelsOpen] = useState(false);
   const gameAccess = useRef<DebugGameAccess | null>(null);
@@ -224,7 +224,7 @@ export default function DebugMode() {
       {!shot.on && <header className="debug-session-bar">
         <div><strong>Debug · 通常セーブとは別</strong><span data-testid="debug-place">開始地点: {session.info.location}</span></div>
         <button type="button" aria-expanded={panelsOpen} aria-controls={DEBUG_PANEL_SLOT} onClick={() => setPanelsOpen(!panelsOpen)}><span className="debug-bar-keep">候補</span></button>
-        <button type="button" data-testid="debug-edit-open" onClick={() => setEditing(true)}><span className="debug-bar-keep">フラグ・時刻・</span><wbr /><span className="debug-bar-keep">段階・人</span></button>
+        <button type="button" data-testid="debug-edit-open" onClick={() => setEditing(true)}><span className="debug-bar-keep">フラグ・時刻・</span><wbr /><span className="debug-bar-keep">予算・段階・人</span></button>
         <button type="button" onClick={backToSettings}><span className="debug-bar-keep">場面の選択へ</span><wbr /><span className="debug-bar-keep">戻る</span></button>
       </header>}
       {!shot.on && <div id={DEBUG_PANEL_SLOT} className="debug-panel-sheet" hidden={!panelsOpen} />}
