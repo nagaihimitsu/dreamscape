@@ -96,19 +96,24 @@
   mask-composite: intersect;
   pointer-events: none;
 }
-.play-guide-head {
+.play-guide-head,
+.play-guide-foot {
   display: flex;
   align-items: center;
   gap: var(--ds-space-2);
 }
+.play-guide-head { margin-bottom: var(--ds-space-2); }
+.play-guide-foot { min-height: var(--ds-press-small); margin-top: var(--ds-space-3); }
 .play-guide-step {
-  margin: 0;
+  margin: 0 auto 0 0;
   color: var(--ds-ink-muted);
   font-size: var(--ds-text-small);
   letter-spacing: var(--ds-tracking-2);
 }
 .play-guide-card h2 {
-  margin: var(--ds-space-1) 0 var(--ds-space-2);
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
   font-size: var(--ds-text-large);
   font-weight: var(--ds-weight-bold);
   line-height: var(--ds-leading-tight);
@@ -124,22 +129,31 @@
   font-size: var(--ds-text-note);
   line-height: var(--ds-leading-body);
 }
+/* The header's tools two by two (2026-11-30: seven of them, the header kept in view over a low phone's screen). */
+.play-guide-tools {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ds-space-3) var(--ds-space-4);
+  font-size: var(--ds-text-small);
+}
 .play-guide-tools li {
   display: flex;
   align-items: flex-start;
-  gap: var(--ds-space-3);
+  gap: var(--ds-space-2);
+  min-width: 0;
 }
 .play-guide-tools .icon {
   flex: none;
   width: var(--ds-icon);
   height: var(--ds-icon);
-  margin-top: var(--ds-space-1);
 }
 .play-guide-tools strong {
   display: block;
+  font-size: var(--ds-text-note);
   font-weight: var(--ds-weight-bold);
+  line-height: var(--ds-leading-tight);
 }
-.play-guide-next { margin-top: var(--ds-space-4); }
+/* The way on, its arrow alone, at the foot's right beside the page's count. */
+.play-guide-next { width: auto; min-width: var(--ds-size-5); min-height: var(--ds-press-small); padding: var(--ds-space-2) var(--ds-space-4); }
 .play-guide.is-reduced .play-guide-card { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   .play-guide-card { animation: none; }
