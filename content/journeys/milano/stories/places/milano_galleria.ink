@@ -10,7 +10,7 @@ INCLUDE modules.ink
 # scene: guide
 # background: milano_galleria
 # speaker: narrator
-ガッレリアのガラス屋根に、靴の音がいくつも返る。{heroine_name}が十秒録る間、主人公は息まで止めていた。
+ガッレリアのガラス屋根に、靴の音がいくつも返る。{heroine_name}が十秒録る間、こちらは息まで止めていた。
 # speaker: heroine
 # emotion: smile
 そんなに頑張らなくても。息くらい、入っていいですよ
@@ -607,7 +607,7 @@ INCLUDE modules.ink
 彼女は慌ててこちらの顔色を読もうとして、いったん自分の手を見た。
 - relationship_tone == "romantic_tension" || relationship_tone == "warm":
 # speaker: narrator
-彼女は窓に映る二人を指さし、先に主人公の名を呼んだ。
+彼女は窓に映る二人を指さし、先にこちらの名を呼んだ。
 }
 
 * [「先に、君のを聞かせて」 # option: first_attentive]
