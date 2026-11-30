@@ -457,7 +457,7 @@
       "cityId": "cairo",
       "nameJa": "ハーン・ハリーリ",
       "nameEn": "Khan el-Khalili",
-      "descriptionJa": "屋根のある路地に店が続く古い市場。真鍮の工房で、初めて自分で値切ってみる。",
+      "descriptionJa": "屋根のある路地に店が続く古い市場。真鍮の工房で、自分で値切ってみる。",
       "imageAssetId": "eg_img_cairo_khan_el_khalili",
       "guideStoryId": "places/eg_cairo_khan_el_khalili.eg_cairo_khan_el_khalili_guide",
       "battleId": "eg_cairo_main_khan_el_khalili_battle",

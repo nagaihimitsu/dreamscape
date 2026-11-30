@@ -11,6 +11,7 @@ INCLUDE modules.ink
 //   回る食堂は、どこが回るか（床か窓ぎわか）・一周の時間を確かめていないので書かない。「卓ごとゆっくり回る」「入口は動かない」だけ。
 // 噛み合い1回目：勘定をめぐって彼女に「{player_address}も、何か言って」と振られる。ごちそうになる／自分が払う／彼女の味方をする。
 //   「自分が払う」で噛み合わないと、彼女が決めてきたことを横取りしたことになる（主人公とのぶつかり）。どれも正解にしない。
+//   選んだことはフラグ（eg_cairo_tower_sided_munir・eg_cairo_tower_took_wallet。このデートの中だけで読む）で残し、勘定の後のムニールの一言と彼女の矛先を変える。
 // ミニゲーム（手伝いの knot。噛み合いではない）：ムニールが「先に見つけた者が払う」勝負を言い出し、展望台で彼が言う灯りを
 //   彼女が言い直して、二人で先を争う。入り方も結果の台詞も、気球の「見つけっこ」「半分こ」と重ねない。どの結果でも勝負の間にムニールが払ってしまい、結果は彼女の怒り方を変える。
 // 噛み合い2回目：一周して戻ってきた自分たちの卓（冷めたお茶）で、彼女が自分から「交代で払う」決まりを言い出す。
@@ -124,6 +125,7 @@ INCLUDE modules.ink
 {player_address}も、何か言って。わたしが払うって、言ってあったよね？
 * [「ムニールさんに、ごちそうになろう」 # option: first_accept]
     # profile: attentive
+    # set: eg_cairo_tower_sided_munir
     # memory: eg_cairo_date_tower_memory
     { romance_result == "negative":
         # speaker: heroine
@@ -141,6 +143,7 @@ INCLUDE modules.ink
     }
 * [「ここは自分が払います」と財布を出す # option: first_take_over]
     # profile: bold
+    # set: eg_cairo_tower_took_wallet
     # memory: eg_cairo_date_tower_memory
     { romance_result == "negative":
         # speaker: heroine
@@ -153,7 +156,7 @@ INCLUDE modules.ink
     - else:
         # speaker: heroine
         # reaction: heroine,exasperated,sweat
-        あっ、ずるい。払いたい人が、三人目になっちゃった
+        あっ、そう来る？　払いたい人が、三人目になっちゃった
         # speaker: narrator
         財布が一つ増えて、卓の上は、もう誰が何を払うのか分からなくなった。ムニールが手を叩いて喜んでいる。
     }
@@ -218,7 +221,7 @@ INCLUDE modules.ink
     - else:
         # speaker: heroine
         # emotion: shy
-        ……そう言われると、数えたくなくなるね。ずるい言い方
+        ……そう言われると、数えたくなくなるね。言い方がうまいなあ
         # speaker: heroine
         じゃあ、数えない。そのかわり、わたしが払いたいときは、止めないで
     }
@@ -329,6 +332,28 @@ INCLUDE modules.ink
 }
 # speaker: eg_munir
 灯りは、よく見えたかね？　わたしには、勘定書きがよく見えた
+// 1回目の選択で、ムニールの一言と、彼女の矛先が変わる。
+{
+- cond("flag eg_cairo_tower_sided_munir"):
+    # speaker: eg_munir
+    それに、ごちそうになろう、と言ったのは、そちらの若いのだ。わたしは、言われたとおりにしただけだよ
+    # speaker: heroine
+    # emotion: teasing
+    ……ほら。{player_address}が先に言うから、本当にそうなっちゃった。半分は、{player_address}のせいだからね
+- cond("flag eg_cairo_tower_took_wallet"):
+    # speaker: eg_munir
+    財布を出した若いのも、出しそびれたな。今夜の財布は、わたしのだけだ
+    # speaker: narrator
+    彼女がこちらを見た。怒っているのか笑っているのか、どちらとも言えない顔だった。
+    # speaker: heroine
+    ……二人とも、負けだね。これで、おあいこ
+- else:
+    # speaker: eg_munir
+    証人どのには悪いが、証人がいても、勘定は待ってくれない
+    # speaker: heroine
+    # reaction: heroine,exasperated,sweat
+    証人まで用意したのに……。ムニールさん、手ごわすぎる
+}
 # speaker: narrator
 ムニールはポケットから小銭を一枚出して、彼女の手のひらにのせた。小銭の塔の、いちばん上にあった一枚だという。
 # speaker: eg_munir

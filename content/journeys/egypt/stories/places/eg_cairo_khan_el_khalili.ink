@@ -70,7 +70,7 @@ INCLUDE modules.ink
 路地の途中で、{heroine_name}が急に足を止めた。
 # speaker: heroine
 # emotion: serious
-決めた。今日は一回だけ、自分で値切ってみる。……止めないでね
+決めた。今日は、言われた値段のままじゃ買わない。……止めないでね
 # speaker: narrator
 選んだのは、間口が人ひとり分しかない真鍮の工房だった。壁一面に、手のひらほどの小皿から盆まで、打ち出しの真鍮が掛かっている。
 # speaker: narrator
@@ -276,7 +276,7 @@ INCLUDE modules.ink
     # set: eg_cairo_haggled
     # set: eg_cairo_declined_perfume
     # speaker: heroine
-    ……うん。こんな値段で買うの、ずるい気がする
+    ……うん。こんな値段で買うの、なんだか違う気がする
     # speaker: narrator
     彼女は小皿を、マフムードの手に、両手でそっと返した。
     # speaker: heroine
@@ -300,7 +300,7 @@ INCLUDE modules.ink
     小皿は、壁の元の釘に戻された。線の少し曲がった一枚は、ほかの皿の列にまぎれて、どれだったか分からなくなった。
     # speaker: heroine
     # emotion: worried
-    いちばんずるくないほうを選んだつもりだったのに。……いちばん、あの人を困らせたのかも
+    いちばんきれいなほうを選んだつもりだったのに。……いちばん、あの人を困らせたのかも
 * [「どうしたい？」 # option: her_call]
     # money: -300
     # item: eg_cairo_brass_dish
@@ -479,7 +479,7 @@ INCLUDE modules.ink
     彼女が先に、一つのランタンを指さした。揺れる壁の模様と、同じ動きだった。
     # speaker: heroine
     # emotion: teasing
-    ほら、揺れるのを見てれば分かるよ。……ずるじゃないよ、見てただけ
+    ほら、揺れるのを見てれば分かるよ。……当てずっぽうじゃないよ、見てただけ
 -
 # speaker: eg_cairo_fanous_seller
 その模様が好きなら、同じのが手に入るよ。壁にも、ちゃんと映る

@@ -236,7 +236,7 @@ INCLUDE modules.ink
     { romance_result == "negative":
         # speaker: heroine
         # emotion: worried
-        え、わたしが決めるの？　……そういうの、ずるいよ。今、逃げたでしょ
+        え、わたしが決めるの？　……今、うまく逃げたでしょ
         # speaker: narrator
         それでも彼女はペンを取って、しばらく帳面の上で手を止めていた。結局、一行に二人の名前を並べた。あいだを、少しだけあけて。
     - else:
