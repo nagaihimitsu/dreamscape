@@ -4,11 +4,12 @@
     {
       "id": "eg_cairo_main_great_sphinx_battle",
       "titleJa": "砂を払え",
-      "descriptionJa": "団体への三分の説明に、彼女が台本にない質問をする。",
+      "descriptionJa": "見物の台の壁の陰でまどろむと、声が三つのなぞを出す。",
       "landmarkId": "cairo_great_sphinx",
-      "enemyNameJa": "ダリア",
-      "enemyTitleJa": "ギザの台地のガイド",
-      "enemyDescriptionJa": "早口で正確。案内書どおりの三分の説明を、一度でいいから自分の言葉でしてみたい。",
+      "enemyNameJa": "スフィンクス",
+      "enemyTitleJa": "ギザの台地に横たわる像",
+      "enemyDescriptionJa": "夢の中で、三つのなぞを出す。前脚の間の石の後半に何が書いてあったかは、自分も覚えていない。",
+      "enemyQuoteJa": "「問おう。三つだけ」",
       "storyId": "places/eg_cairo_great_sphinx.eg_cairo_main_great_sphinx_battle",
       "quizId": "eg_cairo_main_great_sphinx_quiz",
       "backgroundId": "eg_bg_cairo_great_sphinx",
@@ -219,6 +220,122 @@
         ],
         "correctClueIds": [
           "eg_clue_cairo_museum_no_curse_text"
+        ]
+      }
+    },
+    {
+      "id": "eg_luxor_special_c_hatshepsut",
+      "titleJa": "割れた女王",
+      "descriptionJa": "ハトシェプスト女王葬祭殿の中段のテラスで、親子の英語のクイズの審判を頼まれる。父親は、女王の像をばらばらにしたのは女王を憎んだ王だと言い切る。",
+      "landmarkId": "luxor_hatshepsut",
+      "enemyNameJa": "ワーエル",
+      "enemyTitleJa": "娘と旅する銀行員",
+      "enemyDescriptionJa": "アレクサンドリアの銀行員。娘と英語のクイズを出し合い、数をよく覚えている。娘の質問に、最後まで聞く前に答えてしまう。",
+      "enemyQuoteJa": "「さて、問題」",
+      "storyId": "places/eg_luxor_hatshepsut.eg_luxor_special_c_hatshepsut",
+      "quizId": "eg_luxor_special_c_hatshepsut_quiz",
+      "format": "C",
+      "backgroundId": "eg_bg_luxor_hatshepsut",
+      "portrait": "abstract",
+      "reasoning": {
+        "kind": "connection",
+        "roundIndex": 2,
+        "caseClueIds": [
+          "eg_clue_luxor_hatshepsut_break_points",
+          "eg_clue_luxor_hatshepsut_ritual",
+          "eg_clue_luxor_hatshepsut_reuse",
+          "eg_clue_luxor_hatshepsut_found_1920s",
+          "eg_clue_luxor_hatshepsut_father_amun"
+        ],
+        "correctClueIds": [
+          "eg_clue_luxor_hatshepsut_break_points",
+          "eg_clue_luxor_hatshepsut_ritual"
+        ]
+      }
+    },
+    {
+      "id": "eg_luxor_special_b_deir_el_medina",
+      "titleJa": "私たちは飢えている",
+      "descriptionJa": "王の墓を造った職人の村の跡で、小学校の先生が子どもたちに劇の稽古をつけている。最後は、みんなで王に頭を下げる場面だ。",
+      "landmarkId": "luxor_deir_el_medina",
+      "enemyNameJa": "ラシャ",
+      "enemyTitleJa": "劇の稽古をつける先生",
+      "enemyDescriptionJa": "西岸の村の小学校の先生。子どもには明るい声で、大人には疲れた声で話す。劇の台本は、波風の立たない話しか書かない。",
+      "enemyQuoteJa": "「はい、そこで一礼！」",
+      "storyId": "places/eg_luxor_deir_el_medina.eg_luxor_special_b_deir_el_medina",
+      "quizId": "eg_luxor_special_b_deir_el_medina_quiz",
+      "format": "B",
+      "backgroundId": "eg_bg_luxor_deir_el_medina",
+      "portrait": "abstract",
+      "reasoning": {
+        "kind": "contradiction",
+        "roundIndex": 1,
+        "caseClueIds": [
+          "eg_clue_luxor_deir_strike_papyrus",
+          "eg_clue_luxor_deir_absence_list",
+          "eg_clue_luxor_deir_village",
+          "eg_clue_luxor_deir_scribe"
+        ],
+        "correctClueIds": [
+          "eg_clue_luxor_deir_strike_papyrus"
+        ]
+      }
+    },
+    {
+      "id": "eg_cairo_special_c_serapeum",
+      "titleJa": "日誌のない回廊",
+      "descriptionJa": "セラペウムの地下の入口で、手帳を読みにくそうにしている女性に灯りを向ける。回廊を見つけた人の日誌を探しているという。",
+      "landmarkId": "cairo_serapeum",
+      "enemyNameJa": "ペトラ",
+      "enemyTitleJa": "元図書館の司書",
+      "enemyDescriptionJa": "ドイツから一人で来た。正確で、出典を聞きたがる。亡くなった夫が計画していた旅を、終えに来たという。",
+      "enemyQuoteJa": "「その話、どこに書いてあるの？」",
+      "storyId": "places/eg_cairo_serapeum.eg_cairo_special_c_serapeum",
+      "quizId": "eg_cairo_special_c_serapeum_quiz",
+      "format": "C",
+      "backgroundId": "eg_bg_cairo_serapeum",
+      "portrait": "abstract",
+      "reasoning": {
+        "kind": "connection",
+        "roundIndex": 2,
+        "caseClueIds": [
+          "eg_clue_cairo_serapeum_flood",
+          "eg_clue_cairo_serapeum_diary_lent",
+          "eg_clue_cairo_serapeum_apis",
+          "eg_clue_cairo_serapeum_coffins",
+          "eg_clue_cairo_serapeum_mariette_grave"
+        ],
+        "correctClueIds": [
+          "eg_clue_cairo_serapeum_flood",
+          "eg_clue_cairo_serapeum_diary_lent"
+        ]
+      }
+    },
+    {
+      "id": "eg_cairo_special_b_ramses_station",
+      "titleJa": "駅を見捨てた王",
+      "descriptionJa": "南へ発つ夜、上エジプト駅のホームで、元駅員のムスタファが列車を見送っている。ラムセス駅の前に立っていた王は、駅を見捨てた、と言う。",
+      "landmarkId": "cairo_ramses_station",
+      "enemyNameJa": "ムスタファ",
+      "enemyTitleJa": "もう放送しない駅員",
+      "enemyDescriptionJa": "ラムセス駅に四十二年勤めた元駅員。定年の後も、南行きの夜行を見送りにホームへ来る。放送の口調が抜けない。",
+      "enemyQuoteJa": "「ルクソール行き、まもなく……失礼」",
+      "storyId": "places/eg_cairo_depart.eg_cairo_special_b_ramses_station",
+      "quizId": "eg_cairo_special_b_ramses_station_quiz",
+      "format": "B",
+      "backgroundId": "eg_bg_cairo_station",
+      "portrait": "abstract",
+      "reasoning": {
+        "kind": "contradiction",
+        "roundIndex": 1,
+        "caseClueIds": [
+          "eg_clue_cairo_ramses_moved_to_protect",
+          "eg_clue_cairo_ramses_found_memphis",
+          "eg_clue_cairo_night_trains_bashtil",
+          "eg_clue_cairo_cairo_station_film"
+        ],
+        "correctClueIds": [
+          "eg_clue_cairo_ramses_moved_to_protect"
         ]
       }
     }

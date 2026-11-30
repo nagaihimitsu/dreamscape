@@ -96,7 +96,8 @@ INCLUDE modules.ink
     # speaker: eg_luxor_cloth_seller
     七百？　……八百五十
     # speaker: narrator
-    こちらが首を振るたびに、数字が下がった。八百。七百五十。主人は天井の反物を見上げて、息を吐いた。
+    彼女は白いのを胸に当てたまま、主人の顔を、横目でじっと見ている。
+    -> eg_luxor_cloth_shop_haggle_play ->
     # speaker: eg_luxor_cloth_seller
     七百。白は売れ残る色だからな
     # speaker: narrator
@@ -133,3 +134,36 @@ INCLUDE modules.ink
 # speaker: narrator
 白いガラベーヤを受け取ると、主人の言ったとおりの重さが、手のひらに残った。
 -> END
+
+// ───── 白いガラベーヤの値切り（2026-11-30）。ミニゲーム「白いガラベーヤの値段」（# minigame: galabeya_haggle）。
+// 上の knot の haggle（Seven hundred?）の選択肢の中から呼ぶ手伝いの knot。払う金額（七百）と品物・関係値は選択肢の札のままで、
+// ゲームの結果では変えない。結果で変わるのは、値切りの運びと主人・彼女の態度の数行だけ。この後は、上の knot の「七百。白は売れ残る色だからな」へ戻る。
+// 彼女が主人の顔を横から見て、主人のため息の前に目配せをする（結果の選択肢に関係値は付けない：docs/13 4.4）。おまかせは clean_deal。
+=== eg_luxor_cloth_shop_haggle_play ===
+# speaker: narrator
+# minigame: galabeya_haggle auto clean_deal
+主人は布の端をつまんだまま、天井の反物を見上げた。数字は、まだ下がらない。
+* [値切り：目配せの後のため息に合わせて、七百まで下がった # option: clean_deal]
+    # speaker: narrator
+    彼女の目配せの、すぐ後だった。主人が小さく息を吐いたところへ「七百」を重ねると、数字は音もなく、八百、七百五十と下がっていった。
+    # speaker: heroine
+    # emotion: teasing
+    ね。息を吐く前に、肩が下がるの。……見てて分かった
+* [値切り：何度か空振りして、粘って七百まで下げた # option: ground_deal]
+    # speaker: narrator
+    何度か、空振りした。たたむ手の動きにつられ、大げさなため息に乗りかけては、主人に首を振られる。それでも粘るうちに、数字は八百、七百五十と下がった。
+    # speaker: heroine
+    # emotion: smile
+    粘ったね。……主人、最初より、ちょっと顔が硬い
+* [値切り：主人が話を聞かなくなり、彼女が代わった # option: she_closed]
+    # speaker: narrator
+    主人の眉が寄って、布をたたむ手が止まった。こちらの声は、もう聞いてもらえない。
+    # speaker: narrator
+    彼女は白いのを抱えたまま、一歩前へ出て、にこっと笑った。
+    # speaker: heroine
+    # emotion: smile
+    七百で、お願いします。……白、大事に着ますから
+    # speaker: narrator
+    主人は肩をすくめて、紙を取った。数字を、七百まで下げながら。
+-
+->->

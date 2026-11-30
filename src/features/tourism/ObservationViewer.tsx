@@ -17,6 +17,9 @@ import {
 import { NotebookCueMarks } from "../../components/notebook-cue";
 import "./observation.css";
 import { served } from "../../components/served";
+import { playSe } from "../../audio/sound-effects";
+import { albumSwipeStep } from "../journey/album-pages";
+import { FLICK_WINDOW_MS, flickSpeed, type SwipeSample } from "../journey/photo-cards";
 
 interface ObservationPoint {
   id: string;
@@ -24,9 +27,22 @@ interface ObservationPoint {
   region: ImageRegion;
 }
 
+/**
+ * The observation's photos (2026-11-30, a landmark's observationImageAssetIds): the one shown (`index`, from 0), how many,
+ * and turning to the one before (-1) or after (+1).
+ */
+export interface ObservationPhotos {
+  index: number;
+  count: number;
+  onTurn: (step: -1 | 1) => void;
+}
+
 interface Props {
+  /** The photo shown; `points`: the hotspots on it. */
   asset: Size & { path: string; altJa: string };
   points: ObservationPoint[];
+  /** More than one photo to look at: ‹ › over the photo, a dot per photo, and a swipe across the whole picture turn them. */
+  photos?: ObservationPhotos;
   discoveredIds: string[];
   selectedId: string | null;
   focusRequest?: number;
@@ -60,6 +76,7 @@ export function ObservationViewer({
   onProceed,
   onReplayGuide,
   onSelect,
+  photos,
 }: Props) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const [viewport, setViewport] = useState<Size>({ width: 0, height: 0 });
@@ -73,7 +90,17 @@ export function ObservationViewer({
     moved: false,
     pinched: false,
     clueId: null as string | null,
+    /** The finger's last moments (a flick's speed) and the zoom it started at: a swipe turns the photo only when whole. */
+    samples: [] as SwipeSample[],
+    startScale: MIN_SCALE,
+    touch: false,
   });
+  /** The way the last turn went (+1: to the next), for the photo turned to to come in from its side (observation.css). */
+  const [turn, setTurn] = useState<-1 | 0 | 1>(0);
+  const prevButton = useRef<HTMLButtonElement>(null);
+  const nextButton = useRef<HTMLButtonElement>(null);
+  const many = !!photos && photos.count > 1;
+  const canTurn = (step: -1 | 1) => many && (step === 1 ? photos!.index < photos!.count - 1 : photos!.index > 0);
   const pointsRef = useRef(points);
   pointsRef.current = points;
   // The clues found before this observation opened: a marker found here pops once (observation.css).
@@ -97,6 +124,11 @@ export function ObservationViewer({
     observer.observe(element);
     return () => observer.disconnect();
   }, [asset.width, asset.height]);
+
+  // Another photo starts whole.
+  useEffect(() => {
+    updateView(INITIAL_VIEW);
+  }, [asset.path]);
 
   useEffect(() => {
     const point = pointsRef.current.find((item) => item.id === selectedId);
@@ -122,6 +154,9 @@ export function ObservationViewer({
         moved: false,
         pinched: false,
         clueId: target?.dataset.clueId ?? null,
+        samples: [{ t: event.timeStamp, ...point }],
+        startScale: currentView.current.scale,
+        touch: event.pointerType !== "mouse",
       };
     } else {
       gesture.current.pinched = true;
@@ -134,6 +169,8 @@ export function ObservationViewer({
     const previousPoint = pointers.current.get(event.pointerId);
     if (!previousPoint) return;
     const point = localPoint(event);
+    const sample = { t: event.timeStamp, ...point };
+    gesture.current.samples = [...gesture.current.samples.filter((earlier) => sample.t - earlier.t <= FLICK_WINDOW_MS), sample];
     const before = [...pointers.current.values()].slice(0, 2);
     pointers.current.set(event.pointerId, point);
     const after = [...pointers.current.values()].slice(0, 2);
@@ -173,11 +210,30 @@ export function ObservationViewer({
     onSelect(id);
   }
 
+  /** Turn to the photo before (-1) or after (+1). A button pressed that goes at the end hands the focus to the other one. */
+  function turnPhoto(step: -1 | 1) {
+    if (!photos || !canTurn(step)) return;
+    const next = photos.index + step;
+    if (next === 0 && document.activeElement === prevButton.current) nextButton.current?.focus({ preventScroll: true });
+    if (next === photos.count - 1 && document.activeElement === nextButton.current) prevButton.current?.focus({ preventScroll: true });
+    playSe("ui_page");
+    setTurn(step);
+    photos.onTurn(step);
+  }
+
   function pointerUp(event: PointerEvent<HTMLDivElement>) {
     if (!pointers.current.has(event.pointerId)) return;
     pointers.current.delete(event.pointerId);
     const session = gesture.current;
-    if (distance(localPoint(event), session.start) > 6) session.moved = true;
+    const end = localPoint(event);
+    if (distance(end, session.start) > 6) session.moved = true;
+    // A finger's sideways swipe or flick across the whole photo (not zoomed in: a drag then moves it) turns to the next one,
+    // as the SNS's cards and 旅の記録's photos turn (albumSwipeStep). A mouse never swipes; it presses ‹ ›.
+    if (!pointers.current.size && !session.pinched && session.touch && session.startScale <= MIN_SCALE && many) {
+      const step = albumSwipeStep(end.x - session.start.x, end.y - session.start.y,
+        flickSpeed([...session.samples, { t: event.timeStamp, ...end }], "x"));
+      if (step) turnPhoto(step);
+    }
     if (
       !pointers.current.size &&
       !session.moved &&
@@ -267,7 +323,10 @@ export function ObservationViewer({
           </button>
         </div>
         <img
+          key={asset.path}
           className="observation-image"
+          data-turn={turn === 1 ? "next" : turn === -1 ? "prev" : undefined}
+          data-testid="observation-image"
           src={served(asset.path)}
           alt={asset.altJa}
           style={{
@@ -307,7 +366,23 @@ export function ObservationViewer({
               </button>
             );
           })}
+        {/* More than one photo (2026-11-30): ‹ › at its sides (none at either end), as the SNS's cards, and a dot per photo. */}
+        {many && <>
+          <button ref={prevButton} type="button" className="observation-turn is-prev" data-testid="observation-photo-prev" hidden={!canTurn(-1)}
+            onPointerDown={(event) => event.stopPropagation()} onClick={() => turnPhoto(-1)}>
+            <span aria-hidden="true">‹</span><span className="sr-only">{t("前の写真")}</span>
+          </button>
+          <button ref={nextButton} type="button" className="observation-turn is-next" data-testid="observation-photo-next" hidden={!canTurn(1)}
+            onPointerDown={(event) => event.stopPropagation()} onClick={() => turnPhoto(1)}>
+            <span aria-hidden="true">›</span><span className="sr-only">{t("次の写真")}</span>
+          </button>
+          <span className="observation-dots" aria-hidden="true">
+            {Array.from({ length: photos!.count }, (_, index) =>
+              <span key={index} className={`observation-dot${index === photos!.index ? " is-on" : ""}`} />)}
+          </span>
+        </>}
       </div>
+      {many && <p className="sr-only" aria-live="polite" data-testid="observation-photo-count">{t("写真 {index} / {count}", { index: photos!.index + 1, count: photos!.count })}</p>}
       <div className="observation-controls" aria-label={t("画像の拡大と縮小")}>
         <button
           type="button"

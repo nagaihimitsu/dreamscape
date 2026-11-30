@@ -115,6 +115,13 @@
 - ファイル：`glossary/terms.json`、`public/assets/tourism/sample_trip/mihon_sanji_pan.png`
 - 項目のID：`smp_term_mihon_sanji_pan`、`smp_img_mihon_sanji_pan`（場所のファイルからは、その ID を書いた行（札）を消す）
 
+### 観察の写真を何枚も
+
+1つの観光地で、写真を何枚も見て観察する例です（2026-11-30）。時計塔の観察は、時計塔の絵（観光地の `imageAssetId`）の次に、文字盤と歯車を近くで描いた2枚目（観光地の `observationImageAssetIds`）を見られ、2枚目の上に観察ポイント「歯の欠けた歯車」（手がかりの `imageAssetId` で2枚目を指す）があります。どの問題にも結び付かない観察だけの手がかりです。書き方は [制作ガイド](../../CONTENT_GUIDE.md#観光データの項目)。
+
+- ファイル：`public/assets/tourism/sample_trip/mihon_clock_tower_face.png`
+- 項目のID：`smp_img_mihon_clock_tower_face`、`smp_obs_mihon_clock_tower_gear`
+
 ### SNS（旅の記録の「SNS」）
 
 旅の記録の「SNS」に届く投稿の例です（2026-11-26。[SNS の仕様](../../SNS_PLAN.md)）。デート「三時までの席」を遊ぶと、その最後の行で時計塔の写真がアルバムに入り、その夜（21時の夜の画面か、ホテルで休んだとき）に、ヒロインの投稿が届きます。投稿は都市ごとのファイル `stories/posts/<都市ID>.ink` の knot に書き、場面としては流れません。投稿には、リリのいいね（`# likes:`）と、リリのコメントとヒロインの返事があります。SNS に出られるのは立ち絵のある人だけなので（立ち絵のない人の投稿・コメント・いいねはビルドが止めます）、見本の街では仮の立ち絵のあるリリだけが書きます。リリは「道中交流・会話と品物」の人なので、その部分を外すと、リリのコメントといいねも消えます。

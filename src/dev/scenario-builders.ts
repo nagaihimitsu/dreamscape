@@ -25,7 +25,7 @@ import {
   advanceEncounter, answerEncounterQuiz, chooseEncounter, continueTourismEncounters, encounterCanFinish, encounterEntryRule, encounterVisitSlot, finishEncounter,
   getEncounterOptionAvailability, leaveBattleToFreeTime, nextObservationScene, proceedFromTourism, startTourismEncounter, visitedLandmarkOfEvent,
 } from "../domain/encounter";
-import { advanceOccasion, closeRomanceEnding, openEpilogue, openOccasion } from "../domain/occasion";
+import { advanceOccasion, closeRomanceEnding, enterShop, openEpilogue, openOccasion } from "../domain/occasion";
 import { sceneById, sceneOption } from "../domain/scene-effects";
 import { isSceneOpen } from "../domain/game-state-schema";
 import { hasObservation, landmarkParts } from "../content/tourism-schemas";
@@ -198,6 +198,16 @@ export function playCityToFinaleResult(initial: GameState, options: CityPlayOpti
     if (count > 50) throw new Error(`${cityId} のフィナーレまで進められませんでした。`);
     const special = getNextStoryBattle(state);
     const episode = special ? null : getNextEpisode(state);
+    // A round trip's hub whose finale waits for its other city (Egypt's Cairo, after Luxor): the round trip there, that
+    // city cleared, and the way back, as a player goes.
+    const away = getCities().find((item) => item.id === cityId)?.roundTripCityId;
+    if (!special && !episode && away && !state.completedCityIds.includes(away)) {
+      const there = settleArrival(settleScenes(advanceOccasion(departToNextCity(state, state.revision), () => 0), 0));
+      if (there.currentCityId !== away) throw new Error(`${cityId} から行き来の都市 ${away} へ出発できませんでした。`);
+      state = departFromClearedCity(clearCity(there, options));
+      if (state.currentCityId !== cityId) throw new Error(`${away} から ${cityId} へ戻れませんでした。`);
+      continue;
+    }
     if (!special && !episode) throw new Error(`${cityId} に次のクイズがありません。`);
     // A battle at a tour-only place is played on its tour, as in play (tour stage 2a): booked, the night, the visit, the way back.
     const tour = tourOf(state, special?.battleId ?? episode!.id);
@@ -654,6 +664,22 @@ function departToLandmark(initial: GameState, landmarkId: string, ticket: number
  *   after the scene the observation goes on.
  * The encounters that run before it in the same moment are played with their first choices. Free time never starts one.
  */
+/**
+ * Debug's 「場面の確認」 of an encounter: startEncounterScene, except that a landmark already visited (Debug's cleared city)
+ * cannot be departed to again, so its visit is opened as 「場面から始める」 opens it (the visit without its map event, played
+ * through to the scene; 2026-11-30, the scenes after a main part). Tests that meet an encounter by its moment keep
+ * startEncounterScene, which refuses it.
+ */
+export function startDebugEncounterScene(state: GameState, encounterId: string, ticket: number): GameState {
+  try {
+    return startEncounterScene(state, encounterId, ticket);
+  } catch (error) {
+    const landmarkId = encounters.encounters.find((item) => item.id === encounterId && item.cityId === state.currentCityId)?.landmarkId;
+    if (!landmarkId || encounterVisitSlot(encounterId) === "observe" || !state.visitedLandmarkIds.includes(landmarkId)) throw error;
+    return startOccasionScene(state, landmarkId, encounterId, [], ticket);
+  }
+}
+
 export function startEncounterScene(state: GameState, encounterId: string, ticket: number): GameState {
   const encounter = encounters.encounters.find((item) => item.id === encounterId && item.cityId === state.currentCityId);
   const slot = encounterVisitSlot(encounterId);
@@ -769,6 +795,32 @@ function playOccasionStep(state: GameState, ticket: number): GameState {
   throw new Error("この時点を進められませんでした。");
 }
 
+/** A scene of the city's shop (`# at: shop …`, gone into from free time; 2026-11-30: a shop scene's mini-game opens through it). */
+export function isShopScene(sceneId: string): boolean {
+  return !!sceneById(sceneId)?.at.some((at) => "shop" in at);
+}
+
+/**
+ * A shop scene as a player meets it: the state meets the scene's own condition (as startHotelInsertScene does), free time's
+ * 「店に入る」 opens the shop's moment, and the scenes before it are played with their first choices until it starts. Stops with
+ * a message when its condition cannot be met or it does not start.
+ */
+export function startShopScene(state: GameState, sceneId: string, ticket: number): GameState {
+  const scene = sceneById(sceneId);
+  if (!scene || !isShopScene(sceneId)) throw new Error(`${sceneId} は店の場面（# at: shop）ではありません。`);
+  if (scene.cityId !== state.currentCityId)
+    throw new Error(`${sceneId} は${getCities().find((city) => city.id === scene.cityId)?.nameJa ?? scene.cityId}の場面です。`);
+  let current = scene.when ? withCondition(state, scene.when) : state;
+  const unmet = scene.when ? unmetConditionLabels(current, scene.when) : [];
+  if (unmet.length) throw new Error(`店の場面 ${sceneId} の条件をDebugでは満たせません：${unmet.join("、")}`);
+  current = enterShop(validateGameState(current), current.revision, () => ticket);
+  for (let step = 0; current.activeEncounter?.encounterId !== sceneId; step++) {
+    if (!isSceneOpen(current) || step > MAX_STEPS) throw new Error(`店の場面 ${sceneId} は店に入った時点で始まりませんでした（条件が合わないか、先の場面が終わらせました）。`);
+    current = playOccasionStep(current, ticket);
+  }
+  return validateGameState(current);
+}
+
 /** A scene of the hotel's moment (`# at: hotel …`: an insert before or after the night, not a landmark visit's scene). */
 export function isHotelInsert(sceneId: string): boolean {
   return !!sceneById(sceneId)?.at.some((at) => "hotel" in at);
@@ -780,6 +832,10 @@ export function isHotelInsert(sceneId: string): boolean {
  * to the morning's 9:00, when it is not day). Any other leaf, and a `not`, is left as it is (the caller names what stays
  * unmet). `any` and `atLeast` take their children in order.
  */
+/** The time-of-day parts of a condition that must all hold (`time day|night`, alone or inside `all`). */
+const timeParts = (condition: Condition): Condition[] =>
+  "all" in condition ? condition.all.flatMap(timeParts) : "time" in condition ? [condition] : [];
+
 function withCondition(state: GameState, condition: Condition): GameState {
   if ("all" in condition) return condition.all.reduce(withCondition, state);
   if ("any" in condition) {
@@ -896,7 +952,9 @@ export function startHotelInsertScene(state: GameState, sceneId: string, ticket:
 export function startDateScene(state: GameState, dateId: string, ticket: number): GameState {
   const definition = dates.find((item) => item.id === dateId);
   const ready = definition?.needsDeferred ? withDeferral(state, definition)
-    : definition?.kind === "confession" ? withConfession(state, definition) : state;
+    : definition?.kind === "confession" ? withConfession(state, definition)
+    // An ordinary date whose when asks for a time of day (Luxor's dawn balloon, set off the night before): the clock there.
+    : definition?.when ? timeParts(definition.when).reduce(withCondition, state) : state;
   const placed = atPlace(ready, scenePlaceId(state.currentCityId, dateId, undefined));
   const next = startDate(placed, dateId, () => ticket);
   if (!next.activeDate) {

@@ -470,6 +470,11 @@ export const battleQuestionSchema = quizQuestionSchema.extend({
     "写真の種明かしの範囲（revealRegion）が写真の外にはみ出しています。x + width と y + height を1以下にしてください" +
     "（Reveal region exceeds image bounds）",
   ).optional(),
+  /**
+   * The photo of the reveal (2026-11-30): one of the battle's landmark's observation photos (its imageAssetId and
+   * observationImageAssetIds; content:build checks it), only with a revealRegion. Without it, the landmark's imageAssetId.
+   */
+  revealImageAssetId: id.optional(),
   /** A one-line caption under the reveal (shown only with a revealRegion). */
   revealCaptionJa: japaneseText.optional(),
   /**

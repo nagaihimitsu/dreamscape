@@ -6,47 +6,63 @@
   "questions": [
     {
       "id": "eg_cairo_great_sphinx_dream_request",
-      "questionEn": "The guide says the god spoke to the sleeping prince and promised him the kingdom. What did the god ask for in return?",
+      "questionEn": "A prince once slept in my shadow at noon. The stone between my paws says a god came to him in a dream, promised him a kingdom, and asked for one favor in return. What was the favor?",
       "options": [
         {
           "id": "A",
-          "textEn": "A golden statue of the prince, placed in front of the god."
+          "textEn": "To bring a golden crown from the far south and put it on my head."
         },
         {
           "id": "B",
-          "textEn": "Help, because the sand of his holy place was pressing in on him."
+          "textEn": "To make my body taller than the pyramids behind me."
         },
         {
           "id": "C",
-          "textEn": "A new temple on the far side of the Nile, built in one year."
+          "textEn": "To clear away the sand that was pressing in on the holy place."
         }
       ],
-      "correctOptionId": "B",
+      "correctOptionId": "C",
       "vocabularyJa": [
+        {
+          "word": "shadow",
+          "meaning": "影"
+        },
+        {
+          "word": "noon",
+          "meaning": "正午"
+        },
+        {
+          "word": "paws",
+          "meaning": "（動物の）足"
+        },
         {
           "word": "promised",
           "meaning": "約束した"
         },
         {
-          "word": "kingdom",
-          "meaning": "王国"
+          "word": "favor",
+          "meaning": "頼みごと"
         },
         {
           "word": "in return",
           "meaning": "見返りに"
         },
         {
-          "word": "holy place",
-          "meaning": "聖域"
+          "word": "crown",
+          "meaning": "冠"
         },
         {
           "word": "pressing in on",
           "meaning": "〜に迫ってくる"
+        },
+        {
+          "word": "holy place",
+          "meaning": "聖域"
         }
       ],
-      "hintJa": "夢に出た神は、このスフィンクスそのもの。ギザの台地で、像を少しずつ埋めていくものは？",
-      "correctExplanationJa": "碑文の神は「わたしは手足が痛む。わたしが身を置く聖域の砂が、わたしに迫っている。わたしの望むことをしに、こちらを向け」と語り、地上の王国を約束しました。王位と引き換えに、迫る砂を払ってほしいという頼みだと読まれています。",
-      "incorrectExplanationJa": "神が求めたのは像や神殿ではなく、迫ってくる聖域の砂のことでした。「わたしの望むことをしに、こちらを向け」。砂を払えば王国を与える、という頼みだと読まれています。",
+      "hintJa": "ギザの台地で、風が運んできて、像を少しずつ埋めていくものは？",
+      "correctExplanationJa": "前脚の間の石（夢の碑文）で、王子の夢に現れた神は「わたしが身を置く聖域の砂が、わたしに迫っている。わたしの望むことをしに、こちらを向け」と語り、地上の王国を約束しました。王位と引き換えに、迫る砂を払ってほしいという頼みだと読まれています。",
+      "incorrectExplanationJa": "冠でも、ピラミッドより高い体でもありません。石が語る神の頼みは、聖域に迫る砂のことでした。「わたしの望むことをしに、こちらを向け」。砂を払えば王国を与える、という頼みだと読まれています。",
       "sources": [
         {
           "publisher": "Wikipedia",
@@ -68,60 +84,76 @@
       "difficulty": "easy",
       "levels": {
         "A2": {
-          "questionEn": "The guide says a god came to the prince in a dream. The god said, 'You will be king.' What did the god want from him?",
+          "questionEn": "A prince slept in my shadow at noon. The stone between my paws says a god came in his dream. The god said, 'You will be king.' Then the god asked for one thing. What was it?",
           "options": [
             {
               "id": "A",
-              "textEn": "A gold statue of the prince in front of the god."
+              "textEn": "A gold crown from the south, for my head."
             },
             {
               "id": "B",
-              "textEn": "Help, because sand was coming over his holy place."
+              "textEn": "A body taller than the pyramids behind me."
             },
             {
               "id": "C",
-              "textEn": "A new temple across the Nile, built in one year."
+              "textEn": "To take away the sand that was covering the holy place."
             }
           ],
           "vocabularyJa": [
             {
-              "word": "dream",
-              "meaning": "夢"
+              "word": "shadow",
+              "meaning": "影"
             },
             {
-              "word": "gold statue",
-              "meaning": "金の像"
+              "word": "noon",
+              "meaning": "正午"
+            },
+            {
+              "word": "paws",
+              "meaning": "（動物の）足"
+            },
+            {
+              "word": "crown",
+              "meaning": "冠"
+            },
+            {
+              "word": "taller",
+              "meaning": "より高い"
+            },
+            {
+              "word": "take away",
+              "meaning": "取りのける"
             },
             {
               "word": "holy place",
               "meaning": "聖域"
-            },
-            {
-              "word": "across",
-              "meaning": "〜の向こう側に"
             }
           ]
         },
         "B2": {
-          "questionEn": "According to the guide, the god addressed the sleeping prince and pledged him the throne. What did the god request in exchange?",
+          "questionEn": "At midday a prince once dozed in my shade. The stone between my paws relates that a god appeared to him in a dream, pledged him the throne, and sought a single favor in return. What was it?",
           "options": [
             {
               "id": "A",
-              "textEn": "A golden likeness of the prince, set up before the god."
+              "textEn": "That a golden crown be fetched from the distant south and placed upon my head."
             },
             {
               "id": "B",
-              "textEn": "Relief, since the sands of his sanctuary were closing in on him."
+              "textEn": "That my body be raised higher than the pyramids looming behind me."
             },
             {
               "id": "C",
-              "textEn": "A fresh temple on the opposite bank of the Nile, completed within a year."
+              "textEn": "That the sand encroaching on the sanctuary be cleared away."
             }
           ],
           "vocabularyJa": [
             {
-              "word": "addressed",
-              "meaning": "語りかけた"
+              "word": "dozed",
+              "meaning": "うたた寝した"
+            },
+            {
+              "word": "relates",
+              "meaning": "語る"
             },
             {
               "word": "pledged",
@@ -132,20 +164,24 @@
               "meaning": "王位"
             },
             {
-              "word": "in exchange",
-              "meaning": "引き換えに"
+              "word": "sought",
+              "meaning": "求めた"
             },
             {
-              "word": "likeness",
-              "meaning": "像、肖像"
+              "word": "fetched",
+              "meaning": "取ってこられる"
+            },
+            {
+              "word": "looming",
+              "meaning": "ぬっとそびえる"
+            },
+            {
+              "word": "encroaching on",
+              "meaning": "〜に迫ってくる"
             },
             {
               "word": "sanctuary",
               "meaning": "聖域"
-            },
-            {
-              "word": "closing in on",
-              "meaning": "〜に迫ってくる"
             }
           ]
         }
@@ -153,47 +189,55 @@
     },
     {
       "id": "eg_cairo_great_sphinx_stele_reused",
-      "questionEn": "The guide checks her notes: the stone is 3.6 meters tall and made of granite. Where did the king get this stone?",
+      "questionEn": "The stone that stands before me tells a dream. Long before that, it had another job. People walked under it, and on its back are holes where something once turned. What was it?",
       "options": [
         {
           "id": "A",
-          "textEn": "It was cut fresh from a quarry, just for the dream."
+          "textEn": "The stone above the door of King Khafre's temple nearby."
         },
         {
           "id": "B",
-          "textEn": "It was a gift from a foreign king who heard the story."
+          "textEn": "A roof stone from a hall where the pyramid workers ate."
         },
         {
           "id": "C",
-          "textEn": "It was an old door stone from King Khafre's temple nearby."
+          "textEn": "A tall stone by the road that showed travelers the way."
         }
       ],
-      "correctOptionId": "C",
+      "correctOptionId": "A",
       "vocabularyJa": [
         {
-          "word": "granite",
-          "meaning": "花崗岩"
+          "word": "job",
+          "meaning": "仕事、役目"
         },
         {
-          "word": "quarry",
-          "meaning": "石切り場"
+          "word": "holes",
+          "meaning": "穴"
         },
         {
-          "word": "foreign",
-          "meaning": "外国の"
-        },
-        {
-          "word": "door stone",
-          "meaning": "扉の石（扉の上に渡す石など）"
+          "word": "turned",
+          "meaning": "回った"
         },
         {
           "word": "Khafre",
           "meaning": "カフラー王"
+        },
+        {
+          "word": "roof stone",
+          "meaning": "屋根の石"
+        },
+        {
+          "word": "hall",
+          "meaning": "広間"
+        },
+        {
+          "word": "travelers",
+          "meaning": "旅人"
         }
       ],
-      "hintJa": "石板の裏には、扉の軸を受ける穴があいている。夢のお告げの石板に、どうして扉の穴が？",
-      "correctExplanationJa": "石板の裏の、扉の軸を受ける穴が、カフラー王の葬祭殿の入口の敷居の穴と合います。もとはその神殿の入口のまぐさ石（扉の上に渡す石）でした。神のお告げは、千年以上前の王の神殿の扉の石に彫られたのです。",
-      "incorrectExplanationJa": "石板は新しく切り出した石でも、外国からの贈り物でもありません。裏の扉の軸受けの穴がカフラー王の葬祭殿の敷居の穴と合うので、その神殿の入口のまぐさ石を使い回したものと分かりました。",
+      "hintJa": "裏の穴の中で回っていたのは、何だろう。人がその下をくぐって、出たり入ったりする所。",
+      "correctExplanationJa": "石板の裏の、扉の軸を受ける穴が、カフラー王の葬祭殿の入口の敷居の穴と合います。もとはその神殿の入口のまぐさ石（扉の上に渡す石）でした。夢のお告げは、千年以上前の王の神殿の扉の石に彫られたのです。",
+      "incorrectExplanationJa": "屋根の石でも、道しるべでもありません。裏の扉の軸受けの穴がカフラー王の葬祭殿の敷居の穴と合うので、その神殿の入口のまぐさ石（扉の上に渡す石）を使い回したものと分かりました。",
       "sources": [
         {
           "publisher": "Wikipedia",
@@ -207,84 +251,96 @@
       "difficulty": "medium",
       "levels": {
         "A2": {
-          "questionEn": "The guide reads her notes: the stone is 3.6 meters tall. Where did the king get it?",
+          "questionEn": "The stone in front of me tells a dream. Before that, it had a different job. People walked under it. On its back there are holes, and something turned in them. What was it?",
           "options": [
             {
               "id": "A",
-              "textEn": "Workers cut a new stone from a quarry for the dream."
+              "textEn": "The stone over the door of King Khafre's temple near here."
             },
             {
               "id": "B",
-              "textEn": "A king from another country sent it to him as a present."
+              "textEn": "A roof stone from a room where pyramid workers ate."
             },
             {
               "id": "C",
-              "textEn": "It was an old door stone from King Khafre's temple."
+              "textEn": "A tall stone by the road that showed people the way."
             }
           ],
           "vocabularyJa": [
             {
-              "word": "quarry",
-              "meaning": "石切り場"
+              "word": "different",
+              "meaning": "別の"
             },
             {
-              "word": "present",
-              "meaning": "贈り物"
+              "word": "holes",
+              "meaning": "穴"
+            },
+            {
+              "word": "turned",
+              "meaning": "回った"
             },
             {
               "word": "Khafre",
               "meaning": "カフラー王"
             },
             {
-              "word": "temple",
-              "meaning": "神殿"
+              "word": "roof stone",
+              "meaning": "屋根の石"
+            },
+            {
+              "word": "workers",
+              "meaning": "働く人たち"
             }
           ]
         },
         "B2": {
-          "questionEn": "Consulting her notes, the guide explains that the slab is 3.6 meters of granite. Where did the king obtain it?",
+          "questionEn": "The slab before me recounts a dream, yet long before that it served another purpose. People walked beneath it, and its back bears sockets in which something once pivoted. What was it?",
           "options": [
             {
               "id": "A",
-              "textEn": "It was freshly quarried, solely in order to record the dream."
+              "textEn": "The lintel over the doorway of King Khafre's nearby temple."
             },
             {
               "id": "B",
-              "textEn": "A foreign ruler sent it as a gift after hearing the tale."
+              "textEn": "A ceiling block from a hall where the pyramid builders took their meals."
             },
             {
               "id": "C",
-              "textEn": "It was recycled from a doorway of King Khafre's temple."
+              "textEn": "A towering wayside stone that guided travelers along the route."
             }
           ],
           "vocabularyJa": [
-            {
-              "word": "consulting",
-              "meaning": "参照して"
-            },
             {
               "word": "slab",
               "meaning": "石板"
             },
             {
-              "word": "obtain",
-              "meaning": "手に入れる"
+              "word": "recounts",
+              "meaning": "物語る"
             },
             {
-              "word": "freshly quarried",
-              "meaning": "新しく切り出された"
+              "word": "purpose",
+              "meaning": "役目"
             },
             {
-              "word": "solely",
-              "meaning": "〜だけのために"
+              "word": "beneath",
+              "meaning": "〜の下を"
             },
             {
-              "word": "recycled",
-              "meaning": "再利用された"
+              "word": "sockets",
+              "meaning": "受け穴"
             },
             {
-              "word": "Khafre",
-              "meaning": "カフラー王"
+              "word": "pivoted",
+              "meaning": "（軸で）回った"
+            },
+            {
+              "word": "lintel",
+              "meaning": "まぐさ石"
+            },
+            {
+              "word": "wayside",
+              "meaning": "道ばたの"
             }
           ]
         }
@@ -292,51 +348,51 @@
     },
     {
       "id": "eg_cairo_great_sphinx_true_heir",
-      "questionEn": "'If he was going to be king anyway, why carve a dream about it?' the guide asks. So, was the prince the true heir?",
+      "questionEn": "The prince slept. The king had it carved. Of everything in this story, one thing can never be checked by anyone, not even by me. What is it?",
       "options": [
         {
           "id": "A",
-          "textEn": "No one knows. There is a clue against him, but it is not proof."
+          "textEn": "Whether the stone between my paws was once part of a temple."
         },
         {
           "id": "B",
-          "textEn": "Yes. The dream proves that the gods chose him, so he must be the heir."
+          "textEn": "Whether the prince really had that dream."
         },
         {
           "id": "C",
-          "textEn": "No. The stone itself says that he pushed his older brothers aside."
+          "textEn": "Whether the sand still blows against me today."
         }
       ],
-      "correctOptionId": "A",
+      "correctOptionId": "B",
       "vocabularyJa": [
         {
-          "word": "anyway",
-          "meaning": "どのみち"
+          "word": "had it carved",
+          "meaning": "それを彫らせた"
         },
         {
-          "word": "carve",
-          "meaning": "彫る"
+          "word": "checked",
+          "meaning": "確かめられる"
         },
         {
-          "word": "true heir",
-          "meaning": "本当の跡継ぎ"
+          "word": "not even",
+          "meaning": "〜でさえない"
         },
         {
-          "word": "clue",
-          "meaning": "手がかり"
+          "word": "whether",
+          "meaning": "〜かどうか"
         },
         {
-          "word": "proof",
-          "meaning": "証拠"
+          "word": "part of",
+          "meaning": "〜の一部"
         },
         {
-          "word": "pushed aside",
-          "meaning": "押しのけた"
+          "word": "blows",
+          "meaning": "吹きつける"
         }
       ],
-      "hintJa": "兄たちの名前が削られた、別の石板がある。でも、神に選ばれて王になる話は、当時の王たちがよく使った型でもある。",
-      "correctExplanationJa": "兄たちがスフィンクスに供え物をする石板（今は失われた）では、兄たちの名が丁寧に削られていました。そこから「兄たちを押しのけて王になり、夢で正しさを飾った」という説が生まれました。けれど、神が王を選ぶ話は第18王朝の王たちがよく使った型で、碑文を王位の正しさの証拠には使えない、という見方もあります。確かなのは、王になった本人がこの夢を彫らせた、ということだけです。",
-      "incorrectExplanationJa": "碑文そのものは、兄たちのことを書いていません。兄たちの名が削られた別の石板から簒奪の説が出ましたが、神に選ばれる話は当時よくある型で、どちらとも言い切れません。分からない、が正直な答えです。",
+      "hintJa": "穴を見れば分かること。風に当たれば分かること。そして、もう一つは――。",
+      "correctExplanationJa": "石の昔は裏の軸受けの穴が語り、砂は今も台地を渡ってきます。けれど王子が本当にその夢を見たのかは、王になった本人が彫らせた言葉しか残っていません。兄たちがスフィンクスに供え物をする別の石板（今は失われた）では兄たちの名が丁寧に削られていて、そこから「兄たちを押しのけて王になり、夢で正しさを飾った」という説も生まれました。ただ、神が王を選ぶ話は第18王朝の王たちがよく使った型で、碑文を王位の正しさの証拠には使えず、簒奪の証拠とまでも言えません。確かなのは、王になった人がこの夢を彫らせた、ということだけです。",
+      "incorrectExplanationJa": "石の出どころは裏の穴で分かり、砂は今も台地を渡ってきます。確かめようがないのは、王子が本当に夢を見たかどうか。残っているのは、王になった本人が彫らせた言葉だけです。兄たちの名が削られた別の石板から簒奪の説も出ましたが、神に選ばれる話は当時よくある型で、どちらとも言い切れません。",
       "sources": [
         {
           "publisher": "Wikipedia",
@@ -345,93 +401,105 @@
           "checkedAt": "2026-11-29",
           "claimType": "interpretation",
           "claimJa": "兄弟の名が削られた石板（今は失われた）から、セリム・ハッサンが簒奪の説を出した。ただし神による王の選びは第18王朝によくある主題（ハトシェプストも使った）で、碑文は王位の正統性の証拠には使えない。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Dream Stele",
+          "url": "https://en.wikipedia.org/wiki/Dream_Stele",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "石板はカフラー王の葬祭殿の入口のまぐさ石の再利用で、裏の軸受けの穴が神殿の敷居のものと合う。トトメス4世が治世1年に前脚の間に立てた。"
         }
       ],
       "difficulty": "hard",
       "levels": {
         "A2": {
-          "questionEn": "'He was going to be king anyway. So why did he write about a dream?' the guide asks. Was the prince the right person to be the next king?",
+          "questionEn": "The prince slept. Later, as king, he had the stone carved. One thing in this story no one can check, not even me. What is it?",
           "options": [
             {
               "id": "A",
-              "textEn": "No one knows. One thing looks bad for him, but it is not proof."
+              "textEn": "If the stone between my paws was once part of a temple."
             },
             {
               "id": "B",
-              "textEn": "Yes. The dream shows the gods chose him, so it must be true."
+              "textEn": "If the prince really had that dream."
             },
             {
               "id": "C",
-              "textEn": "No. The stone says he pushed his brothers away."
+              "textEn": "If sand still blows over me today."
             }
           ],
           "vocabularyJa": [
             {
-              "word": "anyway",
-              "meaning": "どのみち"
+              "word": "later",
+              "meaning": "後に"
             },
             {
-              "word": "right person",
-              "meaning": "ふさわしい人"
+              "word": "had the stone carved",
+              "meaning": "石を彫らせた"
             },
             {
-              "word": "proof",
-              "meaning": "証拠"
+              "word": "check",
+              "meaning": "確かめる"
             },
             {
-              "word": "pushed away",
-              "meaning": "押しのけた"
+              "word": "not even",
+              "meaning": "〜でさえない"
+            },
+            {
+              "word": "part of",
+              "meaning": "〜の一部"
+            },
+            {
+              "word": "blows",
+              "meaning": "吹きつける"
             }
           ]
         },
         "B2": {
-          "questionEn": "'Had he been destined for the throne regardless, why inscribe a dream about it?' the guide wonders. Was the prince, then, the rightful heir?",
+          "questionEn": "The prince slumbered; the king had it carved. In this whole tale, one matter lies beyond anyone's power to verify, mine included. Which is it?",
           "options": [
             {
               "id": "A",
-              "textEn": "It cannot be settled: one clue weighs against him, yet falls short of proof."
+              "textEn": "Whether the slab between my paws once belonged to a temple."
             },
             {
               "id": "B",
-              "textEn": "Certainly; the dream demonstrates divine selection, so he must have been."
+              "textEn": "Whether the prince genuinely experienced that dream."
             },
             {
               "id": "C",
-              "textEn": "No; the stele itself plainly records that he thrust his elder brothers aside."
+              "textEn": "Whether sand continues to drift against me to this day."
             }
           ],
           "vocabularyJa": [
             {
-              "word": "destined",
-              "meaning": "運命づけられた"
+              "word": "slumbered",
+              "meaning": "まどろんだ"
             },
             {
-              "word": "regardless",
-              "meaning": "いずれにせよ"
+              "word": "tale",
+              "meaning": "物語"
             },
             {
-              "word": "inscribe",
-              "meaning": "刻む"
+              "word": "beyond",
+              "meaning": "〜の及ばない"
             },
             {
-              "word": "rightful heir",
-              "meaning": "正統な跡継ぎ"
+              "word": "verify",
+              "meaning": "確かめる"
             },
             {
-              "word": "settled",
-              "meaning": "決着がついた"
+              "word": "mine included",
+              "meaning": "わたしのも含めて"
             },
             {
-              "word": "falls short of",
-              "meaning": "〜に届かない"
+              "word": "genuinely",
+              "meaning": "本当に"
             },
             {
-              "word": "divine",
-              "meaning": "神の"
-            },
-            {
-              "word": "thrust aside",
-              "meaning": "押しのけた"
+              "word": "drift",
+              "meaning": "（風で）流れてくる"
             }
           ]
         }

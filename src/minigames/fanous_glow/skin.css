@@ -1,0 +1,87 @@
+/* The lantern stall's field (Skin.tsx): a lane in Khan el-Khalili. The board wall on top holds the pattern the heroine asks
+   about, thrown by a lit lantern (a pale shape on dim boards); the lanterns hang below on two rails, dark metal with their
+   pattern pierced (pale light through the holes). The lanterns are buttons with a glow behind; the rings say a look
+   (dashed), a find (white) and her find (dotted). A swinging lantern tilts to and fro, and the wall's pattern moves with it. */
+/* The colours of this game's things, named once (docs/14 「デザインの決まり」). */
+:root {
+  --fanous-glow-lane-ground: #2c2d2f;
+  --fanous-glow-lane-ground-2: #1c1d1f;
+  --fanous-glow-veil-ground: rgba(18, 19, 20, 0.55);
+  --fanous-glow-wall-ground: #55575a;
+  --fanous-glow-wall-ground-2: #46484b;
+  --fanous-glow-wall-line: rgba(10, 10, 11, 0.45);
+  --fanous-glow-wall-edge: #2b2c2e;
+  --fanous-glow-pool-ground: rgba(244, 244, 238, 0.28);
+  --fanous-glow-thrown-ground: #f4f4ee;
+  --fanous-glow-rail-ground: #8d9096;
+  --fanous-glow-rail-edge: #2b2c2e;
+  --fanous-glow-metal-ground: #b8bbc0;
+  --fanous-glow-metal-edge: #232426;
+  --fanous-glow-body-ground: #3a3c40;
+  --fanous-glow-hole-ground: #f6f6f1;
+  --fanous-glow-lamp-ground: rgba(246, 246, 240, 0.5);
+}
+.mg-fanous-glow { position: absolute; inset: 0; overflow: hidden; container-type: size; background: var(--ds-night); }
+.mg-fanous-glow-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mg-fanous-glow-backdrop + .mg-fanous-glow-view::before { content: ""; position: absolute; inset: 0; background: var(--fanous-glow-veil-ground); }
+.mg-fanous-glow-lane { position: absolute; inset: 0; background: linear-gradient(to bottom, var(--fanous-glow-lane-ground), var(--fanous-glow-lane-ground-2)); }
+.mg-fanous-glow-view { position: absolute; inset: 0; }
+.mg-fanous-glow-scene { position: absolute; inset: 0; animation: mg-fanous-glow-come 300ms ease-out both; }
+.mg-fanous-glow-scene[data-leaving] { animation: mg-fanous-glow-away 700ms ease-in both; pointer-events: none; }
+@keyframes mg-fanous-glow-come { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mg-fanous-glow-away { from { opacity: 1; } to { opacity: 0; } }
+.mg-fanous-glow[data-still] .mg-fanous-glow-scene { animation: none; }
+/* The board wall: dim boards, the asked-about pattern thrown big in the middle, the other lanterns' smaller and dimmer. */
+.mg-fanous-glow-wall {
+  position: absolute;
+  inset: 3% 6% 52%;
+  overflow: hidden;
+  border-radius: var(--ds-radius-pane);
+  background: repeating-linear-gradient(90deg, var(--fanous-glow-wall-line) 0 1px, transparent 1px 18%), linear-gradient(to bottom, var(--fanous-glow-wall-ground), var(--fanous-glow-wall-ground-2));
+  box-shadow: inset 0 0 0 var(--ds-edge) var(--fanous-glow-wall-edge);
+}
+.mg-fanous-glow-glow { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, var(--fanous-glow-pool-ground), transparent 62%); }
+.mg-fanous-glow-main, .mg-fanous-glow-extra { position: absolute; display: block; }
+.mg-fanous-glow-main { left: 50%; top: 50%; height: 92%; aspect-ratio: 50 / 64; translate: -50% -50%; }
+.mg-fanous-glow-extra { height: 44%; aspect-ratio: 50 / 64; opacity: var(--ds-opacity-faint); }
+.mg-fanous-glow-extra-0 { left: 4%; top: 6%; }
+.mg-fanous-glow-extra-1 { right: 4%; bottom: 6%; }
+.mg-fanous-glow-thrown { display: block; width: 100%; height: 100%; overflow: visible; fill: var(--fanous-glow-thrown-ground); }
+/* The thrown pattern moves with the lantern that casts it (with less motion: it stays shifted for as long as that lantern is tilted). */
+.mg-fanous-glow-main[data-swing] .mg-fanous-glow-thrown { animation: mg-fanous-glow-wall-sway 640ms ease-in-out infinite alternate; }
+@keyframes mg-fanous-glow-wall-sway { from { translate: -7% 0; } to { translate: 7% 0; } }
+.mg-fanous-glow[data-still] .mg-fanous-glow-main[data-swing] .mg-fanous-glow-thrown { animation: none; translate: 7% 0; }
+/* The two rails the lanterns hang from. */
+.mg-fanous-glow-rail { position: absolute; left: 6%; right: 6%; height: 1.4%; border-radius: var(--ds-radius-pill); background: var(--fanous-glow-rail-ground); box-shadow: 0 0 0 var(--ds-edge-thin) var(--fanous-glow-rail-edge); }
+.mg-fanous-glow-rail-0 { top: 53%; }
+.mg-fanous-glow-rail-1 { top: 77%; }
+/* A lantern: a button the size of a thumb or more (17% of the field's width, 44px at the least), hanging from its chain. */
+.mg-fanous-glow-spot {
+  position: absolute;
+  width: max(44px, 17cqw);
+  aspect-ratio: 50 / 64;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-radius-control);
+  background: radial-gradient(ellipse at 50% 55%, var(--fanous-glow-lamp-ground), transparent 70%);
+  transform: translate(-50%, -50%);
+  transform-origin: 50% 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.mg-fanous-glow-spot:focus-visible { outline: var(--ds-edge-thick) solid var(--ds-focus); outline-offset: var(--ds-focus-offset); }
+.mg-fanous-glow-figure { display: block; width: 100%; height: 100%; overflow: visible; }
+.mg-fanous-glow-chain { fill: none; stroke: var(--fanous-glow-metal-ground); stroke-width: 1.4; }
+.mg-fanous-glow-metal { fill: var(--fanous-glow-metal-ground); stroke: var(--fanous-glow-metal-edge); stroke-width: 1.2; stroke-linejoin: round; }
+.mg-fanous-glow-body { fill: var(--fanous-glow-body-ground); stroke: var(--fanous-glow-metal-ground); stroke-width: 1.4; stroke-linejoin: round; }
+.mg-fanous-glow-hole { fill: var(--fanous-glow-hole-ground); }
+/* A swinging lantern tilts from its chain (with less motion: it stays tilted while it is the one swinging). */
+.mg-fanous-glow-spot[data-swing] .mg-fanous-glow-figure { animation: mg-fanous-glow-sway 640ms ease-in-out infinite alternate; transform-origin: 50% 0; }
+@keyframes mg-fanous-glow-sway { from { rotate: -9deg; } to { rotate: 9deg; } }
+.mg-fanous-glow[data-still] .mg-fanous-glow-spot[data-swing] .mg-fanous-glow-figure { animation: none; rotate: 9deg; }
+/* The rings. */
+.mg-fanous-glow-ring { position: absolute; inset: -6%; border-radius: var(--ds-radius-control); pointer-events: none; }
+.mg-fanous-glow-spot[data-ring="wrong"] .mg-fanous-glow-ring { border: var(--ds-edge-thick) dashed var(--ds-on-dark); box-shadow: 0 0 0 var(--ds-edge-thin) var(--ds-shade); }
+.mg-fanous-glow-spot[data-ring="wrong"] .mg-fanous-glow-figure { opacity: var(--ds-opacity-soft); }
+.mg-fanous-glow-spot[data-ring="found"] .mg-fanous-glow-ring { border: var(--ds-edge-heavy) solid var(--ds-game-mark); box-shadow: 0 0 0 var(--ds-edge-thin) var(--ds-shade), 0 0 12px var(--ds-game-mark); }
+.mg-fanous-glow-spot[data-ring="pointed"] .mg-fanous-glow-ring { border: var(--ds-edge-heavy) dotted var(--ds-game-mark); box-shadow: 0 0 0 var(--ds-edge-thin) var(--ds-shade); }

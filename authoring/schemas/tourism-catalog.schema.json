@@ -117,6 +117,13 @@
             "type": "string",
             "pattern": "^[a-z][a-z0-9_]*$"
           },
+          "observationImageAssetIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            }
+          },
           "guideStoryId": {
             "type": "string",
             "pattern": "^[a-z][a-z0-9_]*(?:\\/[a-z][a-z0-9_]*)+(?:\\.[a-z][a-z0-9_]*){0,2}$"
@@ -201,6 +208,10 @@
               "type": "string",
               "pattern": "^[a-z][a-z0-9_]*$"
             }
+          },
+          "imageAssetId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
           },
           "region": {
             "anyOf": [

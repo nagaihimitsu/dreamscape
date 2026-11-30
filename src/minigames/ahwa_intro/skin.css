@@ -1,0 +1,130 @@
+/* The café's field (Skin.tsx): a table in a small alley café, seen from the player's seat. Karim's old radio in the middle, its
+   little screen a row of bars that rise with each beat; Karim on the left, the heroine on the right, the customer at the
+   next table behind her. A hand of each lies on the table's edge and goes up: Karim's with the voice, the heroine's a moment
+   after (half way and down again for her feint), the player's at the tap. */
+/* The colours of this game's things, named once (docs/14 「デザインの決まり」). */
+:root {
+  --ahwa-intro-wall-ground: #6a6c6f;
+  --ahwa-intro-wall-ground-2: #4a4c4f;
+  --ahwa-intro-wall-line: rgba(14, 14, 15, 0.35);
+  --ahwa-intro-radio-ground: #b9bbbe;
+  --ahwa-intro-radio-ground-2: #8e9093;
+  --ahwa-intro-radio-edge: #26272a;
+  --ahwa-intro-grille-line: rgba(30, 31, 33, 0.55);
+  --ahwa-intro-screen-ground: #1d1e20;
+  --ahwa-intro-bar-ground: #f1f1ee;
+  --ahwa-intro-voice-glow: rgba(255, 255, 255, 0.85);
+  --ahwa-intro-knob-ground: #44464a;
+  --ahwa-intro-table-ground: #7a7c80;
+  --ahwa-intro-table-ground-2: #5e6063;
+  --ahwa-intro-table-edge: #2a2b2e;
+  --ahwa-intro-glass-ground: rgba(226, 228, 230, 0.55);
+  --ahwa-intro-glass-edge: rgba(255, 255, 255, 0.8);
+  --ahwa-intro-hand-ground: #c19a80;
+  --ahwa-intro-hand-edge: #3b2c22;
+  --ahwa-intro-customer-body: #7d8084;
+  --ahwa-intro-customer-skin: #b48a70;
+  --ahwa-intro-customer-cap: #d8d9db;
+  --ahwa-intro-pipe-line: #9fa2a6;
+  --ahwa-intro-shadow-ground: rgba(18, 19, 20, 0.5);
+}
+.mg-ahwa-intro { position: absolute; inset: 0; overflow: hidden; container-type: size; background: var(--ahwa-intro-wall-ground-2); }
+.mg-ahwa-intro-backdrop { position: absolute; inset: 0 0 30%; width: 100%; height: 70%; object-fit: cover; }
+.mg-ahwa-intro-wall {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, var(--ahwa-intro-wall-line) 0 1px, transparent 1px 16%), linear-gradient(to bottom, var(--ahwa-intro-wall-ground), var(--ahwa-intro-wall-ground-2));
+}
+/* The customer at the next table: a fist at his mouth for the cough. */
+.mg-ahwa-intro-customer { position: absolute; right: 5%; top: 5%; width: 24%; aspect-ratio: 60 / 70; transform-origin: 50% 100%; }
+.mg-ahwa-intro-customer-figure { display: block; width: 100%; height: 100%; overflow: visible; }
+.mg-ahwa-intro-customer-body { fill: var(--ahwa-intro-customer-body); stroke: var(--ahwa-intro-radio-edge); stroke-width: 1.4; }
+.mg-ahwa-intro-customer-head { fill: var(--ahwa-intro-customer-skin); stroke: var(--ahwa-intro-radio-edge); stroke-width: 1.4; }
+.mg-ahwa-intro-customer-cap { fill: var(--ahwa-intro-customer-cap); stroke: var(--ahwa-intro-radio-edge); stroke-width: 1.2; }
+.mg-ahwa-intro-pipe { fill: none; stroke: var(--ahwa-intro-pipe-line); stroke-width: 2.4; stroke-linecap: round; }
+.mg-ahwa-intro-fist { fill: var(--ahwa-intro-customer-skin); stroke: var(--ahwa-intro-radio-edge); stroke-width: 1.2; opacity: 0; }
+.mg-ahwa-intro-customer[data-state="lift"] .mg-ahwa-intro-fist, .mg-ahwa-intro-customer[data-state="cough"] .mg-ahwa-intro-fist { opacity: 1; }
+.mg-ahwa-intro-customer[data-state="lift"] { rotate: -5deg; }
+.mg-ahwa-intro-customer[data-state="cough"] { animation: mg-ahwa-intro-cough 200ms ease-in-out 3 alternate; }
+@keyframes mg-ahwa-intro-cough { from { translate: 0 0; } to { translate: 0 -4%; } }
+.mg-ahwa-intro[data-still] .mg-ahwa-intro-customer[data-state="cough"] { animation: none; }
+/* His word, in a light glass bubble beside him. */
+.mg-ahwa-intro-say {
+  position: absolute;
+  right: 30%;
+  top: 8%;
+  padding: var(--ds-space-1) var(--ds-space-3);
+  border-radius: var(--ds-radius-pane);
+  background: var(--ds-glass-bg);
+  -webkit-backdrop-filter: var(--ds-glass-blur);
+  backdrop-filter: var(--ds-glass-blur);
+  color: var(--ds-ink);
+  font-size: var(--ds-text-body);
+  line-height: var(--ds-leading-body);
+  font-weight: var(--ds-weight-bold);
+  box-shadow: var(--ds-shadow);
+}
+/* The radio: a grille on the left, the screen on the right, two knobs under it. */
+.mg-ahwa-intro-radio {
+  position: absolute;
+  left: 45%;
+  top: 20%;
+  width: 72%;
+  height: 22%;
+  translate: -50% 0;
+  border-radius: var(--ds-radius-control);
+  background: linear-gradient(to bottom, var(--ahwa-intro-radio-ground), var(--ahwa-intro-radio-ground-2));
+  box-shadow: 0 0 0 var(--ds-edge) var(--ahwa-intro-radio-edge), 0 6px 10px var(--ahwa-intro-shadow-ground);
+}
+.mg-ahwa-intro-grille { position: absolute; left: 5%; top: 14%; width: 30%; height: 72%; border-radius: var(--ds-radius-control); background: repeating-linear-gradient(0deg, var(--ahwa-intro-grille-line) 0 2px, transparent 2px 7px); }
+.mg-ahwa-intro-screen {
+  position: absolute;
+  left: 40%;
+  top: 14%;
+  width: 55%;
+  height: 50%;
+  overflow: hidden;
+  border-radius: var(--ds-radius-control);
+  background: var(--ahwa-intro-screen-ground);
+  box-shadow: inset 0 0 0 var(--ds-edge) var(--ahwa-intro-radio-edge);
+}
+.mg-ahwa-intro-bars { position: absolute; inset: 8% 6%; display: flex; align-items: center; justify-content: space-between; }
+.mg-ahwa-intro-bar { display: block; width: 3.4%; height: 100%; border-radius: var(--ds-radius-pill); background: var(--ahwa-intro-bar-ground); transform: scaleY(0.05); transform-origin: 50% 50%; }
+/* The voice: the bars' last shape, one thin line across the screen (it wavers once the voice is in). */
+.mg-ahwa-intro-voice { position: absolute; left: 4%; right: 4%; top: 50%; height: var(--ds-edge); margin-top: -1px; border-radius: var(--ds-radius-pill); background: var(--ahwa-intro-bar-ground); box-shadow: 0 0 8px var(--ahwa-intro-voice-glow); opacity: 0; }
+.mg-ahwa-intro-radio[data-voiced] .mg-ahwa-intro-voice { height: var(--ds-edge-thick); }
+.mg-ahwa-intro-knob { position: absolute; bottom: 10%; width: 11%; aspect-ratio: 1; border-radius: 50%; background: var(--ahwa-intro-knob-ground); box-shadow: 0 0 0 var(--ds-edge) var(--ahwa-intro-radio-edge); }
+.mg-ahwa-intro-knob-0 { left: 46%; }
+.mg-ahwa-intro-knob-1 { left: 64%; }
+/* Karim on the left, the heroine on the right, both behind the table (the host's standing pictures). */
+.mg-ahwa-intro-karim, .mg-ahwa-intro-heroine { position: absolute; bottom: 24%; height: 38%; aspect-ratio: 2 / 3; pointer-events: none; }
+.mg-ahwa-intro-waiter-hair { fill: var(--ahwa-intro-radio-edge); }
+.mg-ahwa-intro-karim { left: 0; transform-origin: 50% 100%; }
+.mg-ahwa-intro-heroine { right: -4%; }
+.mg-ahwa-intro-karim > *, .mg-ahwa-intro-heroine > * { width: 100%; height: 100%; }
+/* Karim's breath: his shoulders lift (the tell before the voice; with less motion, only a small lift stays). */
+.mg-ahwa-intro-karim[data-breath] { animation: mg-ahwa-intro-breath 640ms ease-out both; }
+@keyframes mg-ahwa-intro-breath { from { translate: 0 0; scale: 1; } to { translate: 0 -3%; scale: 1.04; } }
+.mg-ahwa-intro[data-still] .mg-ahwa-intro-karim[data-breath] { animation: none; translate: 0 -3%; }
+/* The table. */
+.mg-ahwa-intro-table {
+  position: absolute;
+  inset: auto 0 0;
+  height: 26%;
+  border-top: var(--ds-edge-thick) solid var(--ahwa-intro-table-edge);
+  background: linear-gradient(to bottom, var(--ahwa-intro-table-ground), var(--ahwa-intro-table-ground-2));
+  box-shadow: 0 -4px 8px var(--ahwa-intro-shadow-ground);
+}
+.mg-ahwa-intro-glass { position: absolute; bottom: 19%; width: 8%; aspect-ratio: 3 / 4; border-radius: var(--ds-radius-control) var(--ds-radius-control) 0 0; background: var(--ahwa-intro-glass-ground); box-shadow: 0 0 0 var(--ds-edge-thin) var(--ahwa-intro-glass-edge); }
+.mg-ahwa-intro-glass-0 { left: 30%; }
+.mg-ahwa-intro-glass-1 { right: 30%; }
+/* A hand: down on the table, half way up (the heroine's feint), up. The player's is the near one, in the middle. */
+.mg-ahwa-intro-hand { position: absolute; width: 11%; aspect-ratio: 34 / 48; transition: translate var(--motion-instant) var(--ease-out); translate: 0 30%; }
+.mg-ahwa-intro-hand[data-hand="half"] { translate: 0 -14%; }
+.mg-ahwa-intro-hand[data-hand="up"] { translate: 0 -62%; }
+.mg-ahwa-intro-hand-karim { left: 14%; bottom: 14%; }
+.mg-ahwa-intro-hand-heroine { right: 14%; bottom: 14%; }
+.mg-ahwa-intro-hand-you { left: 50%; bottom: 3%; width: 14%; margin-left: -7%; }
+.mg-ahwa-intro[data-still] .mg-ahwa-intro-hand { transition: none; }
+.mg-ahwa-intro-hand-figure { display: block; width: 100%; height: 100%; overflow: visible; }
+.mg-ahwa-intro-hand-shape { fill: var(--ahwa-intro-hand-ground); stroke: var(--ahwa-intro-hand-edge); stroke-width: 1.2; }

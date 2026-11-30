@@ -15,6 +15,7 @@ import { wornCostume } from "../domain/outfits";
 import { sceneConditionReader } from "../domain/scene-conditions";
 import { scenePerson, speakingPerson } from "../domain/scene-person";
 import { activeGuideStoryId } from "../domain/tourism";
+import { observationPhotoIds } from "../content/tourism-schemas";
 import { beginTravelEvent, type TravelMode } from "../domain/travel-game";
 import { miniGameArtPath } from "../minigames/tag";
 import { peekStory, type PeekReach } from "../story/runtime";
@@ -139,14 +140,39 @@ export function freeTimeRequests(cityId: string, priority: PreloadPriority): Pre
 }
 
 /**
+ * A landmark's further observation photos (2026-11-30, observationImageAssetIds; its own photo is the scene's): while its
+ * visit is open, "soon" as it is observed and "idle" while its guide reads; and in a battle, the photos of its questions'
+ * reveals (revealImageAssetId) other than its landmark's, "idle".
+ */
+export function observationRequests(state: GameState): PreloadRequest[] {
+  const paths = (ids: readonly (string | undefined)[], priority: PreloadPriority): PreloadRequest[] => ids.flatMap((id) => {
+    const path = id ? tourismAssets.find((asset) => asset.id === id)?.path : undefined;
+    return path ? [{ kind: "image" as const, key: path, priority }] : [];
+  });
+  const tourism = state.activeTourism;
+  const landmark = tourism && landmarks.find((item) => item.id === tourism.landmarkId);
+  if (tourism && landmark) return paths(observationPhotoIds(landmark).slice(1), tourism.phase === "exploring" ? "soon" : "idle");
+  if (!state.activeBattle) return [];
+  try {
+    const { battle, quiz } = getActiveBattleContent(state.activeBattle);
+    const own = landmarks.find((item) => item.id === battle.landmarkId)?.imageAssetId;
+    return paths([...new Set(quiz.questions.map((question) => question.revealImageAssetId).filter((id) => id !== own))], "idle");
+  } catch {
+    return [];
+  }
+}
+
+/**
  * What the game state on screen is about to need: a story scene's lines ahead (and, quietly, the free time it ends in);
- * free time's photo cards and the heroine as she stands in this city.
+ * free time's photo cards and the heroine as she stands in this city; a visit's further observation photos and a battle's
+ * reveal photos (observationRequests).
  */
 export function gameRequests(state: GameState): PreloadRequest[] {
   const scene = sceneRequests(state);
-  if (scene.length) return [...scene, ...freeTimeRequests(state.currentCityId, "idle")];
+  const photos = observationRequests(state);
+  if (scene.length) return [...scene, ...photos, ...freeTimeRequests(state.currentCityId, "idle")];
   const heroine = characterPicture("heroine", "neutral", { cityId: state.currentCityId, worn: wornCostume(state) });
-  return [...freeTimeRequests(state.currentCityId, "soon"), ...(heroine ? [{ kind: "image" as const, key: heroine, priority: "idle" as const }] : [])];
+  return [...photos, ...freeTimeRequests(state.currentCityId, "soon"), ...(heroine ? [{ kind: "image" as const, key: heroine, priority: "idle" as const }] : [])];
 }
 
 /** The title's: the first lines of the journey's arrival, as a new game would open it (names do not change its files). */

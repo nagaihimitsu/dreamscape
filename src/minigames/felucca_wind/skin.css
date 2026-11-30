@@ -1,0 +1,207 @@
+/* The felucca's field (Skin.tsx): from the boat, looking out across the Nile; the sail on the left, the heroine at the
+   tiller on the right, the rope in the player's hands at the bottom. Over the scene's picture (or the use's art.river,
+   the back layer). What the play judges (the patches on the water, the line by the hull, the sail, the hands) has a dark
+   edge or a white one, so it stands out of a photo. */
+/* The colours of this game's things, named once (docs/14 「デザインの決まり」). */
+:root {
+  --felucca-wind-sky-top: rgba(236, 237, 238, 0.5);
+  --felucca-wind-sky-low: rgba(206, 209, 210, 0.42);
+  --felucca-wind-water-top: rgba(112, 128, 122, 0.88);
+  --felucca-wind-water-mid: rgba(88, 104, 98, 0.92);
+  --felucca-wind-water-low: rgba(66, 80, 75, 0.95);
+  --felucca-wind-water-line: rgba(255, 255, 255, 0.16);
+  --felucca-wind-gust-ground: rgba(26, 34, 32, 0.82);
+  --felucca-wind-gust-ground-2: rgba(36, 46, 43, 0.5);
+  --felucca-wind-gust-edge: rgba(255, 255, 255, 0.55);
+  --felucca-wind-gust-glint: #ffffff;
+  --felucca-wind-puff-ground: rgba(196, 204, 201, 0.75);
+  --felucca-wind-puff-ground-2: rgba(170, 180, 176, 0.3);
+  --felucca-wind-wake-line: #ffffff;
+  --felucca-wind-boat-hull: #6c6f73;
+  --felucca-wind-boat-canopy: #d9dadc;
+  --felucca-wind-boat-edge: #222326;
+  --felucca-wind-wood-ground: #6a4a31;
+  --felucca-wind-wood-ground-2: #4c3322;
+  --felucca-wind-wood-ground-3: #3a271a;
+  --felucca-wind-wood-edge: #241810;
+  --felucca-wind-rail-ground: #8a6544;
+  --felucca-wind-cloth-ground: #f3f3f1;
+  --felucca-wind-cloth-edge: #2b2b2d;
+  --felucca-wind-cloth-line: rgba(110, 110, 114, 0.6);
+  --felucca-wind-pennant-ground: #f6f6f6;
+  --felucca-wind-rope-line: #6f655a;
+  --felucca-wind-rope-edge: #2c2620;
+  --felucca-wind-hand-ground: #efd3bc;
+  --felucca-wind-hand-edge: #6b4630;
+  --felucca-wind-sleeve-ground: #8b8e93;
+  --felucca-wind-sleeve-edge: #2e3034;
+  --felucca-wind-arm-ground: #b47e5a;
+}
+.mg-felucca-wind { position: absolute; inset: 0; overflow: hidden; container-type: size; }
+/* The stage: the whole field; it rocks on the wake and heels when a gust hits a pinned sail. */
+.mg-felucca-wind-stage { position: absolute; inset: 0; transform-origin: 40% 100%; transition: rotate var(--motion-fast) var(--ease-out); }
+.mg-felucca-wind-stage[data-heel="heel"] { rotate: -6deg; }
+.mg-felucca-wind-stage[data-heel="wake"] { animation: mg-felucca-wind-rock 500ms ease-in-out both; }
+@keyframes mg-felucca-wind-rock { 0% { rotate: 0deg; } 30% { rotate: -2deg; } 65% { rotate: 1.4deg; } 100% { rotate: 0deg; } }
+.mg-felucca-wind[data-still] .mg-felucca-wind-stage { rotate: 0deg; animation: none; }
+.mg-felucca-wind-backdrop { position: absolute; inset: 0 0 52%; width: 100%; height: 48%; object-fit: cover; object-position: 50% 60%; pointer-events: none; }
+/* Without a picture: a pale morning sky over the far bank (the scene's picture shows through it). */
+.mg-felucca-wind-sky { position: absolute; inset: 0 0 58%; background: linear-gradient(to bottom, var(--felucca-wind-sky-top), var(--felucca-wind-sky-low)); }
+/* The water from the far bank (42% of the field) down to the hull: grey-green, darker nearer, faint ripples across it. */
+.mg-felucca-wind-water {
+  position: absolute;
+  inset: 42% 0 0;
+  background:
+    repeating-linear-gradient(176deg, transparent 0 14px, var(--felucca-wind-water-line) 14px 16px, transparent 16px 30px),
+    linear-gradient(to bottom, var(--felucca-wind-water-top), var(--felucca-wind-water-mid) 55%, var(--felucca-wind-water-low));
+}
+/* The motor boat far out, crossing from right to left (its place is set by the play). */
+.mg-felucca-wind-boat { position: absolute; top: 43%; left: 92%; width: 12%; height: 4%; opacity: 0; transform: translateX(-50%); }
+.mg-felucca-wind-boat-figure { display: block; width: 100%; height: 100%; overflow: visible; }
+.mg-felucca-wind-boat-hull { fill: var(--felucca-wind-boat-hull); stroke: var(--felucca-wind-boat-edge); stroke-width: 1.6; stroke-linejoin: round; }
+.mg-felucca-wind-boat-canopy { fill: var(--felucca-wind-boat-canopy); stroke: var(--felucca-wind-boat-edge); stroke-width: 1.4; stroke-linejoin: round; }
+/* Its wake: three white crests, rolling down the water to the hull (the play moves them five of their heights down). */
+.mg-felucca-wind-wake { position: absolute; top: 44%; left: 48%; width: 50%; height: 6%; opacity: 0; display: flex; flex-direction: column; justify-content: space-between; }
+.mg-felucca-wind-wake > span {
+  display: block;
+  height: 0;
+  border-top: var(--ds-edge-thick) solid var(--felucca-wind-wake-line);
+  border-radius: var(--ds-radius-pill);
+  box-shadow: 0 1px 0 var(--felucca-wind-boat-edge);
+}
+.mg-felucca-wind-wake > span:nth-child(2) { margin: 0 8%; }
+.mg-felucca-wind-wake > span:nth-child(3) { margin: 0 16%; }
+/* A patch of wind on the water. Its front (left) edge is where it is (the play sets its place, size and fade). */
+.mg-felucca-wind-puff, .mg-felucca-wind-gust { position: absolute; top: 52%; left: 114%; width: 34%; height: 14%; opacity: 0; border-radius: 50%; pointer-events: none; }
+/* The fake: smaller and pale, soft at the edges (it fades short of the boat). */
+.mg-felucca-wind-puff { background: radial-gradient(ellipse at 40% 50%, var(--felucca-wind-puff-ground), var(--felucca-wind-puff-ground-2) 60%, transparent 72%); }
+/* The real gust: a broad dark patch, a white rim on its front; once its front races ahead, white glints on it. */
+.mg-felucca-wind-gust {
+  background:
+    repeating-linear-gradient(100deg, transparent 0 6px, var(--felucca-wind-gust-edge) 6px 7px, transparent 7px 13px),
+    radial-gradient(ellipse at 45% 50%, var(--felucca-wind-gust-ground), var(--felucca-wind-gust-ground-2) 62%, transparent 72%);
+  box-shadow: -3px 0 0 -1px var(--felucca-wind-gust-edge);
+}
+.mg-felucca-wind-gust > span { position: absolute; width: 6%; height: 10%; border-radius: var(--ds-radius-pill); background: var(--felucca-wind-gust-glint); opacity: 0; }
+.mg-felucca-wind-gust > span:nth-child(1) { left: 18%; top: 34%; }
+.mg-felucca-wind-gust > span:nth-child(2) { left: 36%; top: 58%; }
+.mg-felucca-wind-gust > span:nth-child(3) { left: 54%; top: 40%; }
+.mg-felucca-wind-gust[data-surge] > span { animation: mg-felucca-wind-glint 260ms steps(2, jump-none) infinite alternate; }
+.mg-felucca-wind-gust[data-surge] > span:nth-child(2) { animation-delay: 90ms; }
+.mg-felucca-wind-gust[data-surge] > span:nth-child(3) { animation-delay: 170ms; }
+@keyframes mg-felucca-wind-glint { from { opacity: 0.2; } to { opacity: 1; } }
+.mg-felucca-wind[data-still] .mg-felucca-wind-gust[data-surge] > span { animation: none; opacity: var(--ds-opacity-strong); }
+/* Where a patch reaches the boat: a dashed white line on the water by the hull (the play brightens it as one is about to). */
+.mg-felucca-wind-line {
+  position: absolute;
+  top: 44%;
+  bottom: 40%;
+  left: 44%;
+  width: 0;
+  border-left: var(--ds-edge-thick) dashed var(--ds-game-mark);
+  filter: drop-shadow(0 0 1px var(--ds-shade));
+  opacity: var(--ds-opacity-faint);
+}
+/* The felucca's hull across the bottom: its rail, the planks below it. */
+.mg-felucca-wind-hull {
+  position: absolute;
+  inset: auto -4% 0;
+  height: 22%;
+  border-top: var(--ds-edge-thick) solid var(--felucca-wind-rail-ground);
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 18px, var(--felucca-wind-wood-edge) 18px 19px),
+    linear-gradient(to bottom, var(--felucca-wind-wood-ground), var(--felucca-wind-wood-ground-2) 60%, var(--felucca-wind-wood-ground-3));
+  box-shadow: 0 -1px 0 var(--felucca-wind-wood-edge);
+}
+.mg-felucca-wind-mast {
+  position: absolute;
+  left: 20%;
+  bottom: 18%;
+  width: 1.8%;
+  height: 80%;
+  border-radius: var(--ds-radius-pill);
+  background: linear-gradient(to right, var(--felucca-wind-rail-ground), var(--felucca-wind-wood-ground-2));
+  box-shadow: 0 0 0 var(--ds-edge-thin) var(--felucca-wind-wood-edge);
+}
+/* The pennant at the mast head: it hangs in the calm, lifts in the puff, streams (fluttering) in the wind. */
+.mg-felucca-wind-pennant {
+  position: absolute;
+  left: 21%;
+  top: 1.5%;
+  width: 10%;
+  height: 3%;
+  background: var(--felucca-wind-pennant-ground);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  filter: drop-shadow(0 1px 0 var(--felucca-wind-cloth-edge));
+  transform-origin: 0 50%;
+  rotate: 76deg;
+  transition: rotate var(--motion-fast) var(--ease-out);
+}
+.mg-felucca-wind-pennant[data-pennant="lift"] { rotate: 24deg; }
+.mg-felucca-wind-pennant[data-pennant="stream"] { rotate: -4deg; animation: mg-felucca-wind-flutter 180ms ease-in-out infinite alternate; }
+@keyframes mg-felucca-wind-flutter { from { scale: 1 1; } to { scale: 0.92 1.25; } }
+.mg-felucca-wind[data-still] .mg-felucca-wind-pennant { animation: none; transition: none; }
+/* The lateen sail: its yard, the white cloth (its free edge's curve is its shape), creases while slack, a seam when full. */
+.mg-felucca-wind-sail { position: absolute; left: 2%; top: 6%; width: 50%; height: 70%; transform-origin: 20% 90%; }
+.mg-felucca-wind-sail-figure { display: block; width: 100%; height: 100%; overflow: visible; }
+.mg-felucca-wind-yard { fill: none; stroke: var(--felucca-wind-wood-ground-2); stroke-width: 3.2; stroke-linecap: round; }
+.mg-felucca-wind-boom { fill: none; stroke: var(--felucca-wind-wood-ground-2); stroke-width: 2.4; stroke-linecap: round; }
+.mg-felucca-wind-cloth { fill: var(--felucca-wind-cloth-ground); stroke: var(--felucca-wind-cloth-edge); stroke-width: 1.8; stroke-linejoin: round; }
+.mg-felucca-wind-crease, .mg-felucca-wind-seam { fill: none; stroke: var(--felucca-wind-cloth-line); stroke-width: 1.2; stroke-linecap: round; }
+.mg-felucca-wind-sail[data-sail="slack"] { scale: 0.97 1; }
+.mg-felucca-wind-sail[data-sail="flog"] { animation: mg-felucca-wind-flog 120ms linear infinite alternate; }
+@keyframes mg-felucca-wind-flog { from { skew: -3deg 0deg; } to { skew: 3deg 0deg; } }
+.mg-felucca-wind[data-still] .mg-felucca-wind-sail { animation: none; }
+/* The rope from the sail's corner down to the hands (Skin.tsx draws it over the whole field; tight once hauled). */
+.mg-felucca-wind-rope { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.mg-felucca-wind-rope > path { fill: none; stroke: var(--felucca-wind-rope-line); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 0.5px var(--felucca-wind-rope-edge)); }
+/* The heroine at the stern on the right, both hands on the tiller (her standing picture, from the host). */
+.mg-felucca-wind-heroine { position: absolute; right: -4%; bottom: 4%; height: 38%; aspect-ratio: 2 / 3; pointer-events: none; }
+.mg-felucca-wind-heroine > * { width: 100%; height: 100%; }
+.mg-felucca-wind-tiller {
+  position: absolute;
+  right: 10%;
+  bottom: 19%;
+  width: 24%;
+  height: 1.8%;
+  border-radius: var(--ds-radius-pill);
+  background: linear-gradient(to bottom, var(--felucca-wind-rail-ground), var(--felucca-wind-wood-ground-2));
+  box-shadow: 0 0 0 var(--ds-edge-thin) var(--felucca-wind-wood-edge);
+  rotate: -14deg;
+}
+/* The player's hands on the rope, at the bottom (they pull down when hauling). */
+.mg-felucca-wind-hands { position: absolute; left: 54%; bottom: 3%; display: flex; width: 24%; height: 15%; transform: translateX(-50%); transition: translate var(--motion-instant) var(--ease-out); }
+.mg-felucca-wind-hands[data-hauled] { translate: 0 10%; }
+.mg-felucca-wind-hand { display: block; width: 50%; height: 100%; overflow: visible; }
+.mg-felucca-wind-hand-shape { fill: var(--felucca-wind-hand-ground); stroke: var(--felucca-wind-hand-edge); stroke-width: 2.2; stroke-linejoin: round; }
+.mg-felucca-wind-knuckles { fill: none; stroke-width: 1.2; }
+/* Abbas's arm reaching in from the right for the rope (his grey galabeya's sleeve, his hand at its end). */
+.mg-felucca-wind-abbas {
+  position: absolute;
+  right: -2%;
+  bottom: 9%;
+  width: 40%;
+  height: 7%;
+  border-radius: var(--ds-radius-pill) 0 0 var(--ds-radius-pill);
+  background: linear-gradient(to right, var(--felucca-wind-arm-ground) 0 16%, var(--felucca-wind-sleeve-ground) 16%);
+  box-shadow: 0 0 0 var(--ds-edge-thin) var(--felucca-wind-sleeve-edge);
+  animation: mg-felucca-wind-reach 260ms ease-out both;
+}
+@keyframes mg-felucca-wind-reach { from { translate: 60% 0; } to { translate: 0 0; } }
+.mg-felucca-wind[data-still] .mg-felucca-wind-abbas { animation: none; }
+/* His word, in a light glass bubble above his arm. */
+.mg-felucca-wind-say {
+  position: absolute;
+  right: 4%;
+  bottom: 20%;
+  padding: var(--ds-space-1) var(--ds-space-3);
+  border-radius: var(--ds-radius-pane);
+  background: var(--ds-glass-bg);
+  -webkit-backdrop-filter: var(--ds-glass-blur);
+  backdrop-filter: var(--ds-glass-blur);
+  color: var(--ds-ink);
+  font-size: var(--ds-text-body);
+  line-height: var(--ds-leading-body);
+  font-weight: var(--ds-weight-bold);
+  box-shadow: var(--ds-shadow);
+}

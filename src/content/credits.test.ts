@@ -69,6 +69,12 @@ describe("photo credits", () => {
     ]);
   });
 
+  it("lists a landmark's further observation photos as 観光地, under the landmark's name (2026-11-30)", () => {
+    const more = { ...input, landmarks: [{ ...input.landmarks[0], observationImageAssetIds: ["a_gate"] }, input.landmarks[1]] };
+    const tripA = groupPhotoCredits(more).find((group) => group.journeyId === "trip_a")!;
+    expect(tripA.kinds[0].credits.map((credit) => [credit.asset.id, credit.labelJa])).toEqual([["a_tower", "北の塔"], ["a_gate", "北の塔"]]);
+  });
+
   it("names the original image by its Commons file name (the work title of CC 2.0–3.0)", () => {
     expect(commonsFileTitle("https://commons.wikimedia.org/wiki/File:Duomo_di_Milano_%28facciata%29.jpg")).toBe("Duomo di Milano (facciata).jpg");
     expect(commonsFileTitle("https://commons.wikimedia.org/wiki/File:%E3%83%9F%E3%83%A9%E3%83%8E_1.jpg")).toBe("ミラノ 1.jpg");

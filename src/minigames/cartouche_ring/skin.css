@@ -1,0 +1,36 @@
+/* The cartouche ring's field (Skin.tsx): the paper of the stall from above, a pane of faint glass; the name on its plate in
+   the middle, the loop of ink round it, an ink pot in the corner. Shaimaa looks on from the top right. */
+/* The colours of this game's things, named once (docs/14 「デザインの決まり」). */
+:root {
+  --cartouche-ring-paper-ground: rgba(244, 244, 245, 0.72);
+  --cartouche-ring-paper-line: rgba(255, 255, 255, 0.9);
+  --cartouche-ring-fibre-line: rgba(120, 124, 132, 0.2);
+  --cartouche-ring-plate-line: rgba(70, 74, 82, 0.55);
+  --cartouche-ring-plate-line-closed: #ffffff;
+  --cartouche-ring-plate-ground-closed: rgba(255, 255, 255, 0.55);
+  --cartouche-ring-ink: #1c1c1f;
+  --cartouche-ring-poke-line: #c8302a;
+  --cartouche-ring-pot-ground: rgba(210, 212, 216, 0.9);
+  --cartouche-ring-pot-line: #3a3c42;
+  --cartouche-ring-brush-handle-line: #8a8d94;
+  --cartouche-ring-brush-edge: #2c2d31;
+}
+.mg-cartouche-ring-backdrop { position: absolute; inset: 0; pointer-events: none; }
+.mg-cartouche-ring-shaimaa { position: absolute; top: var(--ds-space-2); right: var(--ds-space-2); display: block; width: 26%; height: 30%; opacity: var(--ds-opacity-strong); }
+.mg-cartouche-ring-shaimaa > * { width: 100%; height: 100%; object-fit: contain; object-position: 50% 0; }
+.mg-cartouche-ring { display: block; width: 100%; height: 100%; overflow: visible; }
+.mg-cartouche-ring-paper { fill: var(--cartouche-ring-paper-ground); stroke: var(--cartouche-ring-paper-line); stroke-width: 0.006; }
+.mg-cartouche-ring-fibre { stroke: var(--cartouche-ring-fibre-line); stroke-width: 0.003; }
+/* The plate: a dotted frame; solid and white once the loop has closed round it with air. */
+.mg-cartouche-ring-plate { fill: none; stroke: var(--cartouche-ring-plate-line); stroke-width: 0.005; stroke-dasharray: 0.02 0.014; }
+.mg-cartouche-ring[data-closed] .mg-cartouche-ring-plate { fill: var(--cartouche-ring-plate-ground-closed); stroke: var(--cartouche-ring-plate-line-closed); stroke-dasharray: none; stroke-width: 0.008; }
+.mg-cartouche-ring-name { fill: var(--cartouche-ring-ink); font-weight: var(--ds-weight-bold); pointer-events: none; }
+.mg-cartouche-ring-loop { fill: none; stroke: var(--cartouche-ring-ink); stroke-width: 0.018; stroke-linejoin: round; stroke-linecap: round; transition: stroke-width var(--motion-fast) var(--ease-out); }
+.mg-cartouche-ring[data-outcome="closed_ring"] .mg-cartouche-ring-loop { stroke-width: 0.024; }
+.mg-cartouche-ring-bar { stroke: var(--cartouche-ring-ink); stroke-width: 0.018; stroke-linecap: round; }
+.mg-cartouche-ring-poke { fill: none; stroke: var(--cartouche-ring-poke-line); stroke-width: 0.008; stroke-linecap: round; }
+.mg-cartouche-ring-pot-body { fill: var(--cartouche-ring-pot-ground); stroke: var(--cartouche-ring-pot-line); stroke-width: 0.006; }
+.mg-cartouche-ring-pot-ink { fill: var(--cartouche-ring-ink); transition: height var(--motion-fast) var(--ease-out), y var(--motion-fast) var(--ease-out); }
+.mg-cartouche-ring-brush-handle { stroke: var(--cartouche-ring-brush-handle-line); stroke-width: 0.012; stroke-linecap: round; }
+.mg-cartouche-ring-brush-tip { fill: var(--cartouche-ring-ink); stroke: var(--cartouche-ring-brush-edge); stroke-width: 0.004; }
+.mg-cartouche-ring[data-still] .mg-cartouche-ring-loop, .mg-cartouche-ring[data-still] .mg-cartouche-ring-pot-ink { transition: none; }

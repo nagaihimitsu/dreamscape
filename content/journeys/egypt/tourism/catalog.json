@@ -364,9 +364,15 @@
       "battleId": "eg_cairo_main_great_sphinx_battle",
       "clueIds": [
         "eg_obs_cairo_great_sphinx_nose",
+        "eg_obs_cairo_great_sphinx_beard",
         "eg_obs_cairo_great_sphinx_erosion",
         "eg_obs_cairo_great_sphinx_khafre_casing",
         "eg_clue_cairo_stele_broken"
+      ],
+      "order": [
+        "guide",
+        "battle",
+        "observe"
       ]
     },
     {
@@ -419,6 +425,11 @@
         "eg_obs_cairo_citadel_clock",
         "eg_obs_cairo_citadel_minarets",
         "eg_obs_cairo_citadel_dome"
+      ],
+      "order": [
+        "guide",
+        "battle",
+        "observe"
       ]
     },
     {
@@ -434,6 +445,11 @@
         "eg_obs_cairo_islamic_cairo_minaret",
         "eg_obs_cairo_islamic_cairo_dome",
         "eg_obs_cairo_islamic_cairo_roofline"
+      ],
+      "order": [
+        "guide",
+        "battle",
+        "observe"
       ]
     },
     {
@@ -449,6 +465,11 @@
         "eg_obs_cairo_khan_el_khalili_shops",
         "eg_obs_cairo_khan_el_khalili_roof",
         "eg_obs_cairo_khan_el_khalili_alley"
+      ],
+      "order": [
+        "guide",
+        "battle",
+        "observe"
       ]
     },
     {
@@ -464,6 +485,11 @@
         "eg_obs_cairo_coptic_cairo_bell_towers",
         "eg_obs_cairo_coptic_cairo_stairs",
         "eg_obs_cairo_coptic_cairo_raised_church"
+      ],
+      "order": [
+        "guide",
+        "battle",
+        "observe"
       ]
     },
     {
@@ -512,6 +538,11 @@
         "eg_obs_luxor_valley_of_kings_cliffs",
         "eg_obs_luxor_valley_of_kings_entrance",
         "eg_clue_luxor_carter_diary"
+      ],
+      "order": [
+        "guide",
+        "battle",
+        "observe"
       ]
     },
     {
@@ -523,13 +554,19 @@
       "imageAssetId": "eg_img_cairo_egyptian_museum",
       "guideStoryId": "places/eg_cairo_egyptian_museum.eg_cairo_egyptian_museum_guide",
       "battleId": "eg_cairo_special_b_egyptian_museum",
-      "observation": false,
       "clueIds": [
         "eg_clue_cairo_museum_no_curse_text",
         "eg_clue_cairo_museum_corelli_letter",
         "eg_clue_cairo_museum_canary",
         "eg_clue_cairo_museum_saqqara_curse",
-        "eg_clue_cairo_museum_mariette_grave"
+        "eg_clue_cairo_museum_mariette_grave",
+        "eg_obs_cairo_museum_facade",
+        "eg_obs_cairo_museum_moved_out"
+      ],
+      "order": [
+        "guide",
+        "battle",
+        "observe"
       ]
     },
     {
@@ -550,6 +587,75 @@
         "battle",
         "observe"
       ]
+    },
+    {
+      "id": "luxor_hatshepsut",
+      "cityId": "luxor",
+      "nameJa": "ハトシェプスト女王葬祭殿",
+      "nameEn": "Temple of Hatshepsut",
+      "descriptionJa": "崖の前の段々の葬祭殿。中段のテラスで、九歳の女の子が泣きそうな顔をしている。父親は、壊された女王の像の話をしていた。",
+      "imageAssetId": "eg_img_luxor_hatshepsut",
+      "guideStoryId": "places/eg_luxor_hatshepsut.eg_luxor_hatshepsut_guide",
+      "battleId": "eg_luxor_special_c_hatshepsut",
+      "observation": false,
+      "clueIds": [
+        "eg_clue_luxor_hatshepsut_break_points",
+        "eg_clue_luxor_hatshepsut_ritual",
+        "eg_clue_luxor_hatshepsut_reuse",
+        "eg_clue_luxor_hatshepsut_found_1920s",
+        "eg_clue_luxor_hatshepsut_father_amun"
+      ]
+    },
+    {
+      "id": "luxor_deir_el_medina",
+      "cityId": "luxor",
+      "nameJa": "デイル・エル＝メディーナ",
+      "nameEn": "Deir el-Medina",
+      "descriptionJa": "西岸の丘のあいだに残る、王家の谷の墓を造った職人たちの村の跡。村の跡で、小学校の先生が子どもたちに劇の稽古をつけている。",
+      "imageAssetId": "eg_img_luxor_valley_of_kings",
+      "guideStoryId": "places/eg_luxor_deir_el_medina.eg_luxor_deir_el_medina_guide",
+      "battleId": "eg_luxor_special_b_deir_el_medina",
+      "observation": false,
+      "clueIds": [
+        "eg_clue_luxor_deir_strike_papyrus",
+        "eg_clue_luxor_deir_absence_list",
+        "eg_clue_luxor_deir_village",
+        "eg_clue_luxor_deir_scribe"
+      ]
+    },
+    {
+      "id": "cairo_serapeum",
+      "cityId": "cairo",
+      "nameJa": "セラペウム",
+      "nameEn": "Serapeum of Saqqara",
+      "descriptionJa": "サッカラの砂の下の、聖なる牛アピスの墓の回廊。入口で、ドイツから来た女性が手帳をめくっている。",
+      "imageAssetId": "eg_img_cairo_saqqara",
+      "guideStoryId": "places/eg_cairo_serapeum.eg_cairo_serapeum_guide",
+      "battleId": "eg_cairo_special_c_serapeum",
+      "observation": false,
+      "clueIds": [
+        "eg_clue_cairo_serapeum_flood",
+        "eg_clue_cairo_serapeum_diary_lent",
+        "eg_clue_cairo_serapeum_apis",
+        "eg_clue_cairo_serapeum_coffins",
+        "eg_clue_cairo_serapeum_mariette_grave"
+      ]
+    },
+    {
+      "id": "cairo_ramses_station",
+      "cityId": "cairo",
+      "nameJa": "ラムセス駅とラムセス広場",
+      "nameEn": "Ramses Station and Ramses Square",
+      "descriptionJa": "カイロの中央駅と、駅前の広場。広場には1955年から2006年まで、ラムセス2世の巨像が立っていた。",
+      "imageAssetId": "eg_img_cairo_gem",
+      "battleId": "eg_cairo_special_b_ramses_station",
+      "observation": false,
+      "clueIds": [
+        "eg_clue_cairo_ramses_moved_to_protect",
+        "eg_clue_cairo_ramses_found_memphis",
+        "eg_clue_cairo_night_trains_bashtil",
+        "eg_clue_cairo_cairo_station_film"
+      ]
     }
   ],
   "clues": [
@@ -558,14 +664,14 @@
       "landmarkId": "cairo_great_sphinx",
       "kind": "hotspot",
       "titleJa": "欠けた鼻",
-      "descriptionJa": "スフィンクスの顔には鼻がない。鼻の付け根と鼻の下に、棒かのみを打ち込んだ跡があり、わざと壊されたと分かる。ナポレオンの砲弾で欠けたという話は俗説で、1737年のノルデンの絵で、もう鼻はない。",
+      "descriptionJa": "スフィンクスの顔には鼻がない。鼻の付け根と鼻の下に、棒かのみを打ち込んだ跡が残る。わざと壊されたらしい。",
       "factId": "eg_fact_cairo_great_sphinx_nose",
       "relatedQuestionIds": [],
       "region": {
-        "x": 0.23,
-        "y": 0.38,
-        "width": 0.14,
-        "height": 0.16
+        "x": 0.25,
+        "y": 0.39,
+        "width": 0.11,
+        "height": 0.1
       },
       "sources": [
         {
@@ -574,7 +680,7 @@
           "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
           "checkedAt": "2026-11-29",
           "claimType": "documented_fact",
-          "claimJa": "顔には鼻の付け根と鼻の下に、長い棒かのみを打ち込んだ跡がある。1737年のノルデンの絵で鼻はすでにない。ナポレオンの砲撃説は俗説（「Contrary to a popular myth」）。"
+          "claimJa": "顔には鼻の付け根と鼻の下に、長い棒かのみを打ち込んだ跡がある（鼻はわざと壊された）。"
         }
       ]
     },
@@ -1244,7 +1350,7 @@
       "landmarkId": "luxor_karnak",
       "kind": "hotspot",
       "titleJa": "門の奥へ続く道",
-      "descriptionJa": "アメン大神殿は東西の軸に建つ。例外的に南北の軸も持ち、南のルクソール神殿の方を向いていた。",
+      "descriptionJa": "アメン大神殿は、東西の軸に沿って建つ。けれど例外的に、南北の軸も持っている。",
       "factId": "eg_fact_luxor_karnak_axis",
       "relatedQuestionIds": [],
       "region": {
@@ -1260,7 +1366,7 @@
           "url": "https://egymonuments.gov.eg/archaeological-sites/karnak/",
           "checkedAt": "2026-11-29",
           "claimType": "documented_fact",
-          "claimJa": "アメン大神殿は東西の軸に建つが、例外的に南北の軸も持ち、ルクソール神殿の方を向く。"
+          "claimJa": "アメン大神殿は東西の軸に建つが、例外的に南北の軸も持つ。"
         }
       ]
     },
@@ -1460,6 +1566,64 @@
       ]
     },
     {
+      "id": "eg_obs_cairo_museum_facade",
+      "landmarkId": "cairo_egyptian_museum",
+      "kind": "hotspot",
+      "titleJa": "赤い壁と入口のアーチ",
+      "descriptionJa": "1895年の国際設計競技で、フランスの建築家マルセル・ドゥルニョンの案が選ばれた。館はアッバース・ヒルミー2世のもとで、1902年に開いた。",
+      "factId": "eg_fact_cairo_museum_design",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.26,
+        "y": 0.21,
+        "width": 0.46,
+        "height": 0.38
+      },
+      "sources": [
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "The Egyptian Museum",
+          "url": "https://egymonuments.gov.eg/en/museums/egyptian-museum",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "1895年の国際設計競技でフランスのマルセル・ドゥルニョンが選ばれ、1902年にアッバース・ヒルミー2世が開館した。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_museum_moved_out",
+      "landmarkId": "cairo_egyptian_museum",
+      "kind": "hotspot",
+      "titleJa": "王たちが出ていった扉",
+      "descriptionJa": "2021年4月3日の夜、王18人と女王4人のミイラが、この館から文明博物館へ移った。金色の車22台が、王の治めた順に並んで、約5kmを走った。",
+      "factId": "eg_fact_cairo_museum_golden_parade",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.44,
+        "y": 0.66,
+        "width": 0.1,
+        "height": 0.2
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Egyptian Museum",
+          "url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "2021年4月3日、王18人・女王4人の22体のミイラが、エジプト博物館からフスタートの国立エジプト文明博物館へ移された。"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Pharaohs' Golden Parade",
+          "url": "https://en.wikipedia.org/wiki/Pharaohs%27_Golden_Parade",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "ミイラは窒素を満たした容器に入れられ、車列は統治の順に並んで、約5kmの道を移った。"
+        }
+      ]
+    },
+    {
       "id": "eg_clue_cairo_stele_broken",
       "landmarkId": "cairo_great_sphinx",
       "kind": "document",
@@ -1476,6 +1640,31 @@
           "checkedAt": "2026-11-29",
           "claimType": "documented_fact",
           "claimJa": "トトメス4世が前脚の間に立てた夢の碑文の石板。碑文の後半は割れて失われている（記事の本文による。文化の調査 S01）。"
+        }
+      ]
+    },
+    {
+      "id": "eg_obs_cairo_great_sphinx_beard",
+      "landmarkId": "cairo_great_sphinx",
+      "kind": "hotspot",
+      "titleJa": "ひげのないあご",
+      "descriptionJa": "あごの下には、もとはひげが付いていた。前脚の間で見つかったひげのかけらの一部は、いまロンドンの大英博物館にある。",
+      "factId": "eg_fact_cairo_great_sphinx_beard",
+      "relatedQuestionIds": [],
+      "region": {
+        "x": 0.255,
+        "y": 0.495,
+        "width": 0.09,
+        "height": 0.06
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Great Sphinx of Giza",
+          "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "前脚の間で見つかったあごひげのかけらの一部が、大英博物館にある（記事の写真の説明による）。"
         }
       ]
     },
@@ -1620,6 +1809,396 @@
           "checkedAt": "2026-11-29",
           "claimType": "interpretation",
           "claimJa": "もとの磨いた石灰岩の化粧石が大部分残るのは、エジプトの約118のピラミッドの中で珍しい。古典的なピラミッドでいちばん急なので、石を盗むのが危なすぎたためとされる（「made stone robbery too dangerous」）。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_luxor_hatshepsut_break_points",
+      "landmarkId": "luxor_hatshepsut",
+      "kind": "document",
+      "titleJa": "割れた所",
+      "descriptionJa": "トトメス3世の時代に壊された女王の像は、首・腰・ひざという、折れやすい所で割られている（2025年の研究。1922〜28年の発掘の記録を見直した）。",
+      "factId": "eg_fact_luxor_hatshepsut_break_points",
+      "relatedQuestionIds": [
+        "eg_luxor_hatshepsut_broken_statues"
+      ],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Antiquity",
+          "title": "Reconstructing the shattered visage of Queen Hatshepsut（2025-06-24）",
+          "url": "https://antiquity.ac.uk/news/2025/reconstructing-shattered-visage-queen-hatshepsut",
+          "checkedAt": "2026-11-30",
+          "claimType": "interpretation",
+          "claimJa": "トトメス3世の治世に壊された像は「across their weak points (the neck, waist and knees)」で割られている。1922〜28年のデイル・エル＝バハリの発掘の未刊の記録を見直した研究（ニュースの要約で読んだ。論文は開いていない）。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_luxor_hatshepsut_ritual",
+      "landmarkId": "luxor_hatshepsut",
+      "kind": "document",
+      "titleJa": "像の力を止める扱い",
+      "descriptionJa": "首・腰・ひざで割る壊し方は、エジプト学で像の「不活性化」と呼ばれる。像の力を止める扱いで、エジプトの歴史を通じて、ほかの多くの王の像にも行われた。",
+      "factId": "eg_fact_luxor_hatshepsut_ritual",
+      "relatedQuestionIds": [
+        "eg_luxor_hatshepsut_broken_statues"
+      ],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Antiquity",
+          "title": "Reconstructing the shattered visage of Queen Hatshepsut（2025-06-24）",
+          "url": "https://antiquity.ac.uk/news/2025/reconstructing-shattered-visage-queen-hatshepsut",
+          "checkedAt": "2026-11-30",
+          "claimType": "interpretation",
+          "claimJa": "この壊し方はエジプト学で「deactivation」と呼ばれ、ファラオの歴史を通じて多くの王の像にも行われた。描かれた人への敵意を必ずしも意味しない（ニュースの要約で読んだ。論文は開いていない）。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_luxor_hatshepsut_reuse",
+      "landmarkId": "luxor_hatshepsut",
+      "kind": "document",
+      "titleJa": "後の時代のかけら",
+      "descriptionJa": "後の時代、女王の像の多くは、建材や道具として使われた。そのせいで、さらに壊れた。",
+      "factId": "eg_fact_luxor_hatshepsut_reuse",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Antiquity",
+          "title": "Reconstructing the shattered visage of Queen Hatshepsut（2025-06-24）",
+          "url": "https://antiquity.ac.uk/news/2025/reconstructing-shattered-visage-queen-hatshepsut",
+          "checkedAt": "2026-11-30",
+          "claimType": "interpretation",
+          "claimJa": "像の多くは後の時代に建材や道具として再利用され、それが壊れを増やした（ニュースの要約で読んだ）。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_luxor_hatshepsut_found_1920s",
+      "landmarkId": "luxor_hatshepsut",
+      "kind": "document",
+      "titleJa": "1920年代の発掘",
+      "descriptionJa": "1920年代、この葬祭殿のあるデイル・エル＝バハリの発掘で、ばらばらになった女王の像がたくさん見つかった。",
+      "factId": "eg_fact_luxor_hatshepsut_found_1920s",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Antiquity",
+          "title": "Reconstructing the shattered visage of Queen Hatshepsut（2025-06-24）",
+          "url": "https://antiquity.ac.uk/news/2025/reconstructing-shattered-visage-queen-hatshepsut",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "1920年代のデイル・エル＝バハリの発掘で、ハトシェプストの壊れた像が多く見つかった（ニュースの要約で読んだ）。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_luxor_hatshepsut_father_amun",
+      "landmarkId": "luxor_hatshepsut",
+      "kind": "document",
+      "titleJa": "女王の生まれの壁",
+      "descriptionJa": "中段の柱廊の壁で、女王は、父トトメス1世に跡継ぎに選ばれたうえに、本当の父はアメン神だと語り、自分こそ正しい王だと示している。",
+      "factId": "eg_fact_luxor_hatshepsut_father_amun",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "Hatshepsut Temple",
+          "url": "https://egymonuments.gov.eg/monuments/hatshepsut-temple/",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "プントへの遠征の向かい側で、女王は、父トトメス1世に跡継ぎに選ばれたうえに本当の父はアメン自身だと述べて、自分が正しい王だと語る。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_luxor_deir_strike_papyrus",
+      "landmarkId": "luxor_deir_el_medina",
+      "kind": "document",
+      "titleJa": "墓の書記の記録（トリノのパピルス）",
+      "descriptionJa": "ラムセス3世の29年、職人たちの配給が止まった。墓の書記が書いた記録には、作業班が見張りの所を「私たちは飢えている！」と叫んで通り、トトメス3世の葬祭殿の裏に座り込んだ、とある。今はイタリアのトリノのエジプト博物館にある。",
+      "factId": "eg_fact_luxor_deir_strike_papyrus",
+      "relatedQuestionIds": [
+        "eg_luxor_deir_el_medina_we_are_hungry"
+      ],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Museo Egizio（トリノ・エジプト博物館）",
+          "title": "Highlights: Turin Strike Papyrus",
+          "url": "https://collezionepapiri.museoegizio.it/en-GB/section/Papyrus-Collection/History-and-content/Highlights-Turin-Strike-Papyrus/",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "ストライキ・パピルス（Cat. 1880）は、ラムセス3世の治世のデイル・エル＝メディーナ近くのストライキを伝える神官文字の行政文書で、墓の書記アムンナクトが書いた。配給が止まり、「29年」の日付で、作業班は見張りの所を「we are hungry!」と叫んで通り、トトメス3世の葬祭殿の裏に座り込んだ。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_luxor_deir_absence_list",
+      "landmarkId": "luxor_deir_el_medina",
+      "kind": "document",
+      "titleJa": "休んだ理由の名簿",
+      "descriptionJa": "ラムセス2世の時代の石灰岩のかけら（大英博物館 EA 5634）に、40人の職人の名と、休んだ日の理由が書いてある。目の病。サソリにひどく刺された。妻や娘の月のもの。",
+      "factId": "eg_fact_luxor_deir_absence_list",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Universität Hamburg, Centre for the Study of Manuscript Cultures",
+          "title": "Manuscript of the Month: Stung by a scorpion",
+          "url": "https://www.csmc.uni-hamburg.de/publications/aom/mom/54-en.html",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "大英博物館 EA 5634 は、両面に神官文字が書かれた石灰岩のオストラコンで、職人の休みの記録付きの名簿（第19王朝、ラムセス2世の治世39〜40年、前1250年ごろ）。40人の名があり、2人が目の病、1人がサソリにひどく刺された。10人の記録に、妻か娘の月のものが理由として出る。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_luxor_deir_village",
+      "landmarkId": "luxor_deir_el_medina",
+      "kind": "document",
+      "titleJa": "職人の村",
+      "descriptionJa": "王家の谷の王の墓を掘り、飾った職人たちは、この谷間の村に家族と住んだ。いちばん多いときで家は68軒ほど。細い道が一本、村を貫いていた。",
+      "factId": "eg_fact_luxor_deir_village",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Deir el-Medina",
+          "url": "https://en.wikipedia.org/wiki/Deir_el-Medina",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "王家の谷の墓の職人の村。いちばん多いときで家は68軒ほど、5,600平方メートルに広がり、細い道が村を貫いていた（原文「around 68 houses spread over an area of 5,600 m2 with a narrow road running the length of the village」）。"
+        },
+        {
+          "publisher": "Universität Hamburg, Centre for the Study of Manuscript Cultures",
+          "title": "Manuscript of the Month: Stung by a scorpion",
+          "url": "https://www.csmc.uni-hamburg.de/publications/aom/mom/54-en.html",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "デイル・エル＝メディーナには、新王国の時代、王家の谷の王の墓を造り、飾るために雇われた職人が住んだ。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_luxor_deir_scribe",
+      "landmarkId": "luxor_deir_el_medina",
+      "kind": "document",
+      "titleJa": "墓の書記",
+      "descriptionJa": "職人の仕事場には「墓の書記」がいて、毎日のことを書き留めた。誰が休んだかも、その日のうちに小さなかけらに書いたらしい。ラムセス3世の時代の書記の一人が、アメンナクトという人だった。",
+      "factId": "eg_fact_luxor_deir_scribe",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Museo Egizio（トリノ・エジプト博物館）",
+          "title": "Highlights: Turin Strike Papyrus",
+          "url": "https://collezionepapiri.museoegizio.it/en-GB/section/Papyrus-Collection/History-and-content/Highlights-Turin-Strike-Papyrus/",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "ラムセス3世の時代の行政文書を書いたのは、墓の書記アムンナクト。"
+        },
+        {
+          "publisher": "Universität Hamburg, Centre for the Study of Manuscript Cultures",
+          "title": "Manuscript of the Month: Stung by a scorpion",
+          "url": "https://www.csmc.uni-hamburg.de/publications/aom/mom/54-en.html",
+          "checkedAt": "2026-11-30",
+          "claimType": "interpretation",
+          "claimJa": "仕事場の書記が、職人の休みを毎日、小さなかけらに書き留めていたらしい（原文「A scribe at the worksite most likely jotted down the worker’s absence on smaller fragments on a daily basis」）。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_serapeum_flood",
+      "landmarkId": "cairo_serapeum",
+      "kind": "document",
+      "titleJa": "ブーラークの洪水",
+      "descriptionJa": "マリエットは、記録の多くを本にしないまま残した。その多くは1878年、ナイルの水がブーラークの博物館にあふれたときに失われた。",
+      "factId": "eg_fact_cairo_serapeum_flood",
+      "relatedQuestionIds": [
+        "eg_cairo_serapeum_lost_notes"
+      ],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Serapeum of Saqqara",
+          "url": "https://en.wikipedia.org/wiki/Serapeum_of_Saqqara",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "「Mariette left most of his notes unpublished.」その多くは「got destroyed when the Nile flooded the Museum of Egyptian Antiquities at Boulaq in 1878」。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_serapeum_diary_lent",
+      "landmarkId": "cairo_serapeum",
+      "kind": "document",
+      "titleJa": "返されなかった日誌",
+      "descriptionJa": "セラペウムの発掘の日誌の原本は、エジプト学者のウジェーヌ・グレボーが借りて、返さなかった。",
+      "factId": "eg_fact_cairo_serapeum_diary_lent",
+      "relatedQuestionIds": [
+        "eg_cairo_serapeum_lost_notes"
+      ],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Serapeum of Saqqara",
+          "url": "https://en.wikipedia.org/wiki/Serapeum_of_Saqqara",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "発掘の日誌の原本は、グレボーが借りて返さなかった：「the original diary of the excavations was borrowed by Eugène Grébaut but never returned」。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_serapeum_apis",
+      "landmarkId": "cairo_serapeum",
+      "kind": "document",
+      "titleJa": "アピスの牛",
+      "descriptionJa": "この地下の回廊に葬られたのは、聖なる牛アピス。メンフィスの神プタハの化身とされ、アピスはいつも1頭だけだった。死ぬと手厚く葬られ、次のアピスが探された。",
+      "factId": "eg_fact_cairo_serapeum_apis",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "Saqqara",
+          "url": "https://egymonuments.gov.eg/en/archaeological-sites/saqqara",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "セラペウムは、第18王朝からプトレマイオス朝までアピスの牛を葬った地下の回廊。アピスはプタハの化身とされ「there was only ever one Apis Bull at a time」。死ぬと手厚く葬られ、次のアピスが探された。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_serapeum_coffins",
+      "landmarkId": "cairo_serapeum",
+      "kind": "document",
+      "titleJa": "石の棺",
+      "descriptionJa": "回廊の脇の部屋に置かれた石の棺は、ふたを除いても、一つ約40トンある。",
+      "factId": "eg_fact_cairo_serapeum_coffins",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Serapeum of Saqqara",
+          "url": "https://en.wikipedia.org/wiki/Serapeum_of_Saqqara",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "大回廊の石の棺は「weigh around 40 tonnes (88,000 lb), excluding their lids which are about half as heavy」。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_serapeum_mariette_grave",
+      "landmarkId": "cairo_serapeum",
+      "kind": "document",
+      "titleJa": "マリエットの墓",
+      "descriptionJa": "マリエットは、生涯をかけて集めた品々のそばに葬られることを望んだ。いまはタハリールのエジプト考古学博物館の庭に眠る。",
+      "factId": "eg_fact_cairo_serapeum_mariette_grave",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Egyptian Museum",
+          "url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "1902年に移転が終わり、マリエットの墓は「in accordance with his wish to be buried among the artifacts he had spent much of his life collecting」博物館の庭へ移された。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_ramses_moved_to_protect",
+      "landmarkId": "cairo_ramses_station",
+      "kind": "document",
+      "titleJa": "2006年の決定",
+      "descriptionJa": "2006年、エジプト政府は駅前の像を移すことに決めた。ラムセス広場は像に向かない場所で、像は車の排気で汚れた空気と、車や地下鉄の絶え間ない揺れにさらされていた。像はまずギザの仮の置き場へ運ばれ、2018年に大エジプト博物館の入口の大広間へ移った。",
+      "factId": "eg_fact_cairo_ramses_moved_to_protect",
+      "relatedQuestionIds": [
+        "eg_cairo_ramses_station_what_harmed"
+      ],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Statue of Ramesses II",
+          "url": "https://en.wikipedia.org/wiki/Statue_of_Ramesses_II",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "2006年、ラムセス広場は像に向かない場所だとして、政府は像を移すことに決めた。像は汚染と、車と地下鉄の絶え間ない揺れにさらされていた。まずギザの仮の置き場へ移し、2018年に大エジプト博物館の入口の大広間へ移した。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_ramses_found_memphis",
+      "landmarkId": "cairo_ramses_station",
+      "kind": "document",
+      "titleJa": "メンフィスで見つかった王",
+      "descriptionJa": "像は1820年、古都メンフィスの近くのミト・ラヒーナで、6つに割れて見つかった。それから何十年も、そこに横たわっていた。",
+      "factId": "eg_fact_cairo_ramses_found_memphis",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Statue of Ramesses II",
+          "url": "https://en.wikipedia.org/wiki/Statue_of_Ramesses_II",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "1820年、像は古代のメンフィスに近いミト・ラヒーナで、6つに割れた姿で見つかり、何十年もそこに横たわっていた。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_night_trains_bashtil",
+      "landmarkId": "cairo_ramses_station",
+      "kind": "document",
+      "titleJa": "寝台列車の乗り場",
+      "descriptionJa": "南行きの寝台列車は、もうラムセス駅からは出ない。たいていの人は、新しい上エジプト駅（バシュティール）か、ギザ駅から乗る。寝台列車の切符の窓口は、今もラムセス駅にある。",
+      "factId": "eg_fact_cairo_night_trains_bashtil",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "The Man in Seat 61",
+          "title": "Cairo to Luxor & Aswan by sleeper train",
+          "url": "https://www.seat61.com/cairo-to-luxor-and-aswan-by-sleeper-train.htm",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "Abela の寝台列車は、たいてい新しい上エジプト駅（バシュティール）か、ギザ駅から乗る。カイロ・ラムセス駅からはもう出ない（「the sleeper trains no longer leave from there」）。寝台の切符は、ラムセス駅の Abela Trains の予約窓口でも買える。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_cairo_station_film",
+      "landmarkId": "cairo_ramses_station",
+      "kind": "document",
+      "titleJa": "映画『カイロ駅』",
+      "descriptionJa": "1958年、ユーセフ・シャヒーン監督のエジプト映画。カイロの駅で新聞を売る青年の話で、アラビア語の題は『バーブ・アル＝ハディード（鉄の門）』。",
+      "factId": "eg_fact_cairo_cairo_station_film",
+      "relatedQuestionIds": [
+        "eg_cairo_ramses_station_iron_gate"
+      ],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Cairo Station",
+          "url": "https://en.wikipedia.org/wiki/Cairo_Station",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "『カイロ駅』（The Iron Gate、アラビア語 باب الحديد Bāb al-Ḥadīd）は、ユーセフ・シャヒーン監督の1958年のエジプト映画。カイロの駅で新聞を売る青年キナーウィの話。"
         }
       ]
     }

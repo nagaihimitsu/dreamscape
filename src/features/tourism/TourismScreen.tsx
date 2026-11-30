@@ -12,6 +12,7 @@ import {
 import { resolveDialogueExpression } from "../../content/dialogue-expressions";
 import { resolveDialogueReaction } from "../../content/dialogue-reactions";
 import { activeGuideStoryId, observationHotspots } from "../../domain/tourism";
+import { clueImageAssetId, observationPhotoIds } from "../../content/tourism-schemas";
 import type { GameState } from "../../domain/game";
 import { DIALOGUE_WINDOW_ATTRIBUTE} from "../../components/DialogueText";
 import { LineStage} from "../../components/LineStage";
@@ -98,7 +99,14 @@ export function TourismScreen({
   const clues = landmark.clueIds.map((id) =>
     tourismClues.find((item) => item.id === id)!,
   );
+  // The observation's photos (2026-11-30): the landmark's, then its observationImageAssetIds. The one shown is this visit's
+  // (not saved; a visit opens on the first), and only the hotspots on it are marked.
+  const photoIds = observationPhotoIds(landmark);
+  const [photoAt, setPhotoAt] = useState({ landmarkId: landmark.id, index: 0 });
+  const photoIndex = photoAt.landmarkId === landmark.id ? Math.min(photoAt.index, photoIds.length - 1) : 0;
+  const photo = tourismAssets.find((item) => item.id === photoIds[photoIndex]) ?? asset;
   const points = observationHotspots(landmark.id)
+    .filter((clue) => clueImageAssetId(clue, landmark) === photo.id)
     .map((clue) => ({
       id: clue.id,
       titleJa: clue.titleJa,
@@ -210,7 +218,7 @@ export function TourismScreen({
       {...sceneTap.props}
     >
       {active.phase === "guide" && <SceneHeading label={landmark.nameJa} badge={tourSceneBadge(game)} />}
-      {asset.isPlaceholder && (
+      {(active.phase === "guide" ? asset : photo).isPlaceholder && (
         <p className="image-placeholder-note">
           {t("仮画像です。実物の細部を再現した資料ではありません。")}
         </p>
@@ -300,8 +308,18 @@ export function TourismScreen({
       ) : (
         <div className="tourism-observation">
           <ObservationViewer
-            asset={asset}
+            asset={photo}
             points={points}
+            photos={{
+              index: photoIndex,
+              count: photoIds.length,
+              // Another photo closes the explanation of a point on the one before.
+              onTurn: (step) => {
+                setPhotoAt({ landmarkId: landmark.id, index: Math.max(0, Math.min(photoIds.length - 1, photoIndex + step)) });
+                setDetailOpen(false);
+                setSelectedId(null);
+              },
+            }}
             discoveredIds={game.discoveredClueIds}
             selectedId={selectedId}
             focusRequest={focusRequest}
@@ -331,9 +349,10 @@ export function TourismScreen({
           )}
           <details className="tourism-credits">
             <summary>{t("画像の出典と利用条件")}</summary>
-            <p>{asset.creditJa}</p>
-            <p>{asset.modificationJa}</p>
-            <p><a href={asset.sourceUrl} target="_blank" rel="noreferrer">{t("画像の出典")}</a> · <a href={asset.licenseUrl} target="_blank" rel="noreferrer">{asset.licenseName}</a></p>
+            {/* The photo shown (2026-11-30: one of the observation's photos). */}
+            <p>{photo.creditJa}</p>
+            <p>{photo.modificationJa}</p>
+            <p><a href={photo.sourceUrl} target="_blank" rel="noreferrer">{t("画像の出典")}</a> · <a href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.licenseName}</a></p>
           </details>
         </div>
       )}

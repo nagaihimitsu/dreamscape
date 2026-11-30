@@ -153,7 +153,7 @@ describe("the moment quiz's warnings (4.2)", () => {
 describe("the journey report", () => {
   it("counts the conversation clues, and none of a landmark without an observation as observation-only", () => {
     const line = validateContent(sample).journeyContents.find((item) => item.id === SAMPLE_JOURNEY_ID)!;
-    expect(line.counts).toEqual(expect.arrayContaining([["clues", 11], ["observation-only clues", 4], ["conversation clues", 1]]));
+    expect(line.counts).toEqual(expect.arrayContaining([["clues", 12], ["observation-only clues", 5], ["conversation clues", 1]]));
   });
 });
 

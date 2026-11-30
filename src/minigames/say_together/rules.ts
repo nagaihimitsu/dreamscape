@@ -19,8 +19,11 @@ import { t } from "../../i18n";
 // phrase). Its numbers are SAY_WARMUP_NUMBERS (fixed: Debug's room edits the real play's only).
 
 export type SayTogetherOutcome = "together" | "early" | "late" | "silent";
-/** The game's one key: practice's warm-up (the definition's practice sets it; never in a story's tag). */
-export type SayTogetherParams = { warmup?: "yes" };
+/**
+ * The game's keys: practice's warm-up (the definition's practice sets it; never in a story's tag), and the story's own four
+ * words (`words a/b/c/d`, 2026-11-30: another trip's phrase; without it, the first use's).
+ */
+export type SayTogetherParams = { warmup?: "yes"; words?: string };
 export type SayRecord = RhythmTapRecord;
 
 /** Her count before the words (「せー」「の」), and the words. */

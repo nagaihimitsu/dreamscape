@@ -10,8 +10,8 @@
       "battleId": "eg_cairo_main_great_sphinx_battle",
       "titleJa": "砂を払え",
       "descriptionJa": "見物の台で、ガイドが団体に三分の説明をしている。前脚の間の石板には、王子が見た夢が彫ってあるという。",
-      "clearTitleJa": "砂を払え",
-      "clearDescriptionJa": "夢の碑文の後半は、割れて読めない。ダリアは三分の説明に、一文だけ自分の言葉を足した。"
+      "clearTitleJa": "続きは、わたしのものではない",
+      "clearDescriptionJa": "夢の碑文の後半は、割れて読めない。日陰でまどろんだとき、像は三つのなぞを出し、続きは自分のものではないと言った。"
     },
     {
       "id": "eg_cairo_main_gem",
@@ -155,10 +155,17 @@
       "kind": "city_finale",
       "cityId": "luxor",
       "landmarkId": null,
-      "requiredEpisodeIds": [
-        "eg_luxor_main_karnak",
-        "eg_luxor_main_valley_of_kings"
-      ],
+      "requiredEpisodeIds": [],
+      "when": {
+        "all": [
+          {
+            "episodeCompleted": "eg_luxor_main_karnak"
+          },
+          {
+            "episodeCompleted": "eg_luxor_main_valley_of_kings"
+          }
+        ]
+      },
       "epilogueStoryId": "places/eg_luxor_hotel.eg_luxor_epilogue",
       "battleId": "eg_luxor_finale_battle",
       "titleJa": "神さまに姿を貸した王",
@@ -181,6 +188,27 @@
       "titleJa": "呪いの最終章",
       "descriptionJa": "タハリールの博物館の前庭で、作家のエドマンドが、呪いの本の最終章の証拠を確かめてくれと言う。",
       "actionLabelJa": "エジプト考古学博物館へ行く"
+    },
+    {
+      "battleId": "eg_luxor_special_c_hatshepsut",
+      "requiredEpisodeIds": [],
+      "titleJa": "割れた女王",
+      "descriptionJa": "ハトシェプスト女王葬祭殿で、父と娘が英語のクイズを出し合っている。娘は、壊された女王の像の話で泣きそうになっている。",
+      "actionLabelJa": "ハトシェプスト女王葬祭殿へ行く"
+    },
+    {
+      "battleId": "eg_luxor_special_b_deir_el_medina",
+      "requiredEpisodeIds": [],
+      "titleJa": "私たちは飢えている",
+      "descriptionJa": "王の墓を造った職人の村の跡で、小学校の先生が子どもたちに劇の稽古をつけている。最後は、みんなで王に頭を下げる場面だ。",
+      "actionLabelJa": "デイル・エル＝メディーナへ行く"
+    },
+    {
+      "battleId": "eg_cairo_special_c_serapeum",
+      "requiredEpisodeIds": [],
+      "titleJa": "日誌のない回廊",
+      "descriptionJa": "サッカラの砂の下、聖なる牛の回廊の入口で、ドイツから来た女性が手帳の一節を探している。",
+      "actionLabelJa": "セラペウムへ行く"
     }
   ]
 }
