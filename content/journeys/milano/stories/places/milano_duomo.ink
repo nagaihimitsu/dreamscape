@@ -151,13 +151,15 @@ INCLUDE modules.ink
     # speaker: narrator
     袋を拾うと、中から青いピックが二枚こぼれた。
     # speaker: narrator
-    ノラは新しい弦を一本だけ鳴らしてから、二枚のうち一枚をこちらへ押し戻した。
+    ノラは袋から新しい弦を出して張り替え、一本だけ鳴らした。
+    # speaker: narrator
+    それから、二枚のピックのうち一枚をこちらへ押し戻した。
     -> duomo_string_pick
 
 * [I'll give you some room. # option: leave # translation: 少し場所を空けます。]
     # later
     # speaker: narrator
-    ノラはギターを膝から下ろし、やっと両手を空けた。
+    {heroine_name}がギターを返すと、ノラはそれをケースに寝かせ、やっと両手を空けた。
     # speaker: milano_nora
     場所も助かる。また弾いてるときにね
     # speaker: heroine
@@ -243,6 +245,8 @@ INCLUDE modules.ink
     -> join_1
 
 = join_1
+# speaker: narrator
+彼女が広場の人の流れに紛れてから、こちらは大聖堂ごとシャッターを切った。
 # speaker: narrator
 画面を拡大すると、人の肩と肩の間に彼女がいた。大聖堂を見上げず、こちらを向いて笑っている。
 # speaker: heroine

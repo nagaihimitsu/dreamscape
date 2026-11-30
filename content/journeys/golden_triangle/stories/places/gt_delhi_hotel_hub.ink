@@ -197,7 +197,7 @@ INCLUDE modules.ink
 # speaker: narrator
 翌朝六時、路地。宿の主人と、娘のルーヒーも、眠そうな顔で出てきている。
 # speaker: narrator
-車の窓が下り、カムラが顔を出した。見送りに来た{heroine_name}たちを見ても、表情は変えない。
+路地の口に止まった車の窓が下り、カムラが顔を出した。見送りに来た{heroine_name}たちを見ても、表情は変えない。
 # speaker: gt_kamla
 # voice: gt_delhi_epilogue_kamla_001
 アーグラでも、言いたいことは言いなさい

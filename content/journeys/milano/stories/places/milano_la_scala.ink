@@ -171,6 +171,8 @@ INCLUDE modules.ink
 
 * [No sweets for me, thanks. # option: leave # translation: 飴は遠慮しておきます。]
     # later
+    # speaker: narrator
+    菓子売りは、こちらを指さした。
     # speaker: milano_la_scala_candy_seller
     あんたたちも、たまにはこの人を見習って黙ってみたら
     # speaker: narrator
@@ -285,7 +287,7 @@ INCLUDE modules.ink
 = join_2
 { relationship_tone_after == "romantic_tension" || relationship_tone_after == "guarded_attraction":
 # speaker: narrator
-礼が終わっても、彼女は少しの間こちらを見ていた。
+最後の礼をしたあとも、彼女は少しの間こちらを見ていた。
 }
 # speaker: narrator
 広場の雑踏の中で、二人分だけの公演が終わった。カーテンの代わりに信号がもう一度変わった。

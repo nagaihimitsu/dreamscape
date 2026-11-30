@@ -477,7 +477,7 @@ INCLUDE modules.ink
 
 = join_1
 # speaker: narrator
-閉じた店のガラスに二人の像が並ぶ。彼女は自分の方を向いて、小さく一度うなずいた。
+閉じた店のガラスに二人の像が並ぶ。彼女はガラスの中の自分に、小さく一度うなずいた。
 # speaker: heroine
 旅が終わったら、用事がない日に会ってみたい。ここみたいに、会うためだけに通る場所がほしい
 
@@ -542,7 +542,7 @@ INCLUDE modules.ink
 雨粒が線になる向こうを彼女は眺めた。
 - relationship_tone == "romantic_tension" || relationship_tone == "warm":
 # speaker: narrator
-彼女は畳んだ傘を反対の手に移し、二人の間を空けた。
+彼女は畳んだ傘を、二人から遠いほうの手に持ち替えた。二人の間の手が、空いた。
 }
 
 * [「一分だけ傘を預かる」 # option: first_playful]
@@ -598,6 +598,8 @@ INCLUDE modules.ink
 # background: milano_city_date_landmark
 # speaker: narrator
 ガッレリアの端で彼女が人の流れをよけた。店の窓に、小さな隙間を空けた二人が映っている。
+# speaker: narrator
+ここまで、二人ともほとんど話さずに歩いてきた。
 # speaker: heroine
 # emotion: serious
 今日どうしたいか、片方だけが決めると、もう片方は「いいよ」しか言えなくなるね。ひとつずつ言ってみない？

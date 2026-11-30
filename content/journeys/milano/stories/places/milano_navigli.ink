@@ -220,5 +220,7 @@ INCLUDE modules.ink
 彼女は立つ前に、こちらの膝についた砂を指さした。
 }
 # speaker: narrator
+{heroine_name}が手袋を差し出すと、子どもはその場で片手にはめた。
+# speaker: narrator
 去っていく子どもの両手で、赤い手袋が揺れた。二人は水に近い道を選んだ。
 -> END
