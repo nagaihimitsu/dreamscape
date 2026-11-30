@@ -15,3 +15,4 @@ export { parasolSearch } from "./parasol_search/definition";
 export { rajuHaggle } from "./raju_haggle/definition";
 export { rotiRolling } from "./roti_rolling/definition";
 export { sayTogether } from "./say_together/definition";
+export { towerLights } from "./tower_lights/definition";

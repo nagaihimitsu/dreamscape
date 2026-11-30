@@ -1,0 +1,111 @@
+/* The tower's field (Skin.tsx): looking down from the Cairo Tower's deck at night. The ground is black with the city's lights
+   in dots, the river a darker band; each round another stretch of it. The things are buttons with a pale glow on the dark;
+   the rings say a look (dashed), a find (white) and her find (dotted). A blinking lamp's halo goes on and off with the
+   field's clock; round 2's haze is a pale veil over the hill; round 3's cars are streaks of dashes running along their
+   lines (with less motion the streaks stand: they are still long dashes in two lanes, unlike a train's square windows or
+   a bridge's round lamps). */
+/* The colours of this game's things, named once (docs/14 「デザインの決まり」). */
+:root {
+  --tower-lights-night-ground: #101113;
+  --tower-lights-river-ground: #050506;
+  --tower-lights-hill-ground: #1d1e21;
+  --tower-lights-glint-line: rgba(220, 222, 226, 0.14);
+  --tower-lights-city-ground: rgba(236, 233, 220, 0.62);
+  --tower-lights-edge: #08080a;
+  --tower-lights-hull-ground: #3d3f43;
+  --tower-lights-cabin-ground: #55575c;
+  --tower-lights-window-ground: #f1f0e6;
+  --tower-lights-rail-line: #b4b6ba;
+  --tower-lights-sail-ground: #c9cacd;
+  --tower-lights-wake-line: rgba(235, 237, 240, 0.55);
+  --tower-lights-bulb-ground: #f7f6ec;
+  --tower-lights-bulb-off: #5a5c60;
+  --tower-lights-halo-ground: rgba(247, 246, 236, 0.7);
+  --tower-lights-pole-line: #8a8c90;
+  --tower-lights-tower-ground: #2b2c30;
+  --tower-lights-lit-ground: #cfcdc0;
+  --tower-lights-detail-line: rgba(30, 30, 33, 0.7);
+  --tower-lights-deck-line: rgba(140, 142, 148, 0.7);
+  --tower-lights-cars-line: #f6f5ea;
+  --tower-lights-cars-dim-line: rgba(246, 245, 234, 0.4);
+  --tower-lights-train-line: #d9d8cc;
+  --tower-lights-lamp-line: #f1f0e0;
+  --tower-lights-haze-ground: rgba(204, 207, 212, 0.9);
+  --tower-lights-haze-ground-2: rgba(150, 154, 160, 0.9);
+}
+.mg-tower-lights { position: absolute; inset: 0; overflow: hidden; container-type: size; background: var(--tower-lights-night-ground); }
+.mg-tower-lights-view { position: absolute; inset: 0; overflow: hidden; }
+.mg-tower-lights-scene { position: absolute; inset: 0; animation: mg-tower-lights-come 500ms ease-out both; }
+.mg-tower-lights-scene[data-leaving] { animation: mg-tower-lights-away 700ms ease-in both; pointer-events: none; }
+@keyframes mg-tower-lights-away { from { opacity: 1; } to { opacity: 0; } }
+@keyframes mg-tower-lights-come { from { opacity: 0; } to { opacity: 1; } }
+.mg-tower-lights[data-still] .mg-tower-lights-scene { animation: none; }
+.mg-tower-lights-land { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mg-tower-lights-night { fill: var(--tower-lights-night-ground); }
+.mg-tower-lights-river { fill: var(--tower-lights-river-ground); }
+.mg-tower-lights-hill { fill: var(--tower-lights-hill-ground); }
+.mg-tower-lights-glint { fill: none; stroke: var(--tower-lights-glint-line); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.mg-tower-lights-city { fill: var(--tower-lights-city-ground); }
+/* A thing below: a button the size of a thumb or more (19% of the field's width, 44px at the least). A long line of lights sets its own size. */
+.mg-tower-lights-spot {
+  position: absolute;
+  width: max(44px, 19cqw);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-radius-control);
+  background: transparent;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.mg-tower-lights-spot:focus-visible { outline: var(--ds-edge-thick) solid var(--ds-focus); outline-offset: var(--ds-focus-offset); }
+.mg-tower-lights-figure { display: block; width: 100%; height: 100%; overflow: visible; }
+/* Round 1's boats drifting along the river and back (the wake lines behind them say they move, with less motion too). */
+.mg-tower-lights-spot[data-drift] { animation: mg-tower-lights-drift var(--tower-lights-drift) ease-in-out infinite alternate; }
+.mg-tower-lights-spot[data-spot="ferry"] { animation-direction: alternate-reverse; }
+.mg-tower-lights-spot[data-spot="felucca"] { animation-delay: -3s; }
+@keyframes mg-tower-lights-drift { from { translate: -6cqw 0; } to { translate: 6cqw 0; } }
+.mg-tower-lights[data-still] .mg-tower-lights-spot[data-drift] { animation: none; }
+.mg-tower-lights-hull { fill: var(--tower-lights-hull-ground); stroke: var(--tower-lights-rail-line); stroke-width: 1; stroke-linejoin: round; }
+.mg-tower-lights-cabin { fill: var(--tower-lights-cabin-ground); stroke: var(--tower-lights-edge); stroke-width: 1; }
+.mg-tower-lights-window { fill: var(--tower-lights-window-ground); }
+.mg-tower-lights-rail { fill: none; stroke: var(--tower-lights-rail-line); stroke-width: 1.4; }
+.mg-tower-lights-sail { fill: var(--tower-lights-sail-ground); stroke: var(--tower-lights-edge); stroke-width: 1; stroke-linejoin: round; }
+.mg-tower-lights-wake { fill: none; stroke: var(--tower-lights-wake-line); stroke-width: 1.4; stroke-linecap: round; }
+.mg-tower-lights-pole { fill: none; stroke: var(--tower-lights-pole-line); stroke-width: 2.4; stroke-linecap: round; }
+.mg-tower-lights-bulb { fill: var(--tower-lights-bulb-ground); }
+/* A blinking lamp: dark and a faint halo, then (the field's clock sets data-on) bright with a wide halo. */
+.mg-tower-lights-lamp .mg-tower-lights-bulb { fill: var(--tower-lights-bulb-off); }
+.mg-tower-lights-lamp .mg-tower-lights-halo { fill: var(--tower-lights-halo-ground); opacity: 0; }
+.mg-tower-lights-lamp[data-on] .mg-tower-lights-bulb { fill: var(--tower-lights-bulb-ground); }
+.mg-tower-lights-lamp[data-on] .mg-tower-lights-halo { opacity: 1; }
+/* Round 2's lit buildings: floodlit stone (the mosques, the dome), dark blocks with lit windows (the tower, the hotel). */
+.mg-tower-lights-tower { fill: var(--tower-lights-tower-ground); stroke: var(--tower-lights-rail-line); stroke-width: 1; }
+.mg-tower-lights-lit { fill: var(--tower-lights-lit-ground); stroke: var(--tower-lights-edge); stroke-width: 1.2; stroke-linejoin: round; }
+.mg-tower-lights-detail { fill: none; stroke: var(--tower-lights-detail-line); stroke-width: 1.4; }
+.mg-tower-lights-spot[data-spot^="minaret"] .mg-tower-lights-figure, .mg-tower-lights-spot[data-spot="dome"] .mg-tower-lights-figure,
+.mg-tower-lights-spot[data-spot="block"] .mg-tower-lights-figure, .mg-tower-lights-spot[data-spot="hotel"] .mg-tower-lights-figure { width: 112%; height: 112%; margin: -6%; }
+/* The haze: a pale veil over the hill, thick and thin by the field's clock. */
+.mg-tower-lights-haze { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 55%, var(--tower-lights-haze-ground), var(--tower-lights-haze-ground-2)); opacity: 0; pointer-events: none; }
+/* Round 3's lines of lights: strokes that keep their width however the line is stretched. */
+.mg-tower-lights-line path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: butt; }
+.mg-tower-lights-deck { stroke: var(--tower-lights-deck-line); stroke-width: 2; }
+.mg-tower-lights-cars, .mg-tower-lights-cars-dim { stroke-width: 3; }
+.mg-tower-lights-cars { stroke: var(--tower-lights-cars-line); stroke-dasharray: 12 8; }
+.mg-tower-lights-cars-dim { stroke: var(--tower-lights-cars-dim-line); stroke-dasharray: 6 12; }
+.mg-tower-lights-flow-a { animation: mg-tower-lights-flow-a var(--tower-lights-flow) linear infinite; }
+.mg-tower-lights-flow-b { animation: mg-tower-lights-flow-b var(--tower-lights-flow) linear infinite; }
+@keyframes mg-tower-lights-flow-a { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -20; } }
+@keyframes mg-tower-lights-flow-b { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 18; } }
+.mg-tower-lights[data-still] .mg-tower-lights-flow-a, .mg-tower-lights[data-still] .mg-tower-lights-flow-b { animation: none; }
+/* A train standing lit (square windows in a row), a bridge of round lamps. */
+.mg-tower-lights-train { stroke: var(--tower-lights-train-line); stroke-width: 8; stroke-dasharray: 9 2; }
+.mg-tower-lights-lamplight { stroke: var(--tower-lights-lamp-line); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 0.1 15; }
+.mg-tower-lights-line path.mg-tower-lights-lamplight { stroke-linecap: round; }
+/* The rings. */
+.mg-tower-lights-ring { position: absolute; inset: -6%; border-radius: var(--ds-radius-control); pointer-events: none; }
+.mg-tower-lights-spot[data-ring="wrong"] .mg-tower-lights-ring { border: var(--ds-edge-thick) dashed var(--ds-on-dark); box-shadow: 0 0 0 var(--ds-edge-thin) var(--ds-shade); }
+.mg-tower-lights-spot[data-ring="wrong"] .mg-tower-lights-figure { opacity: var(--ds-opacity-soft); }
+.mg-tower-lights-spot[data-ring="found"] .mg-tower-lights-ring { border: var(--ds-edge-heavy) solid var(--ds-game-mark); box-shadow: 0 0 0 var(--ds-edge-thin) var(--ds-shade), 0 0 12px var(--ds-game-mark); }
+.mg-tower-lights-spot[data-ring="pointed"] .mg-tower-lights-ring { border: var(--ds-edge-heavy) dotted var(--ds-game-mark); box-shadow: 0 0 0 var(--ds-edge-thin) var(--ds-shade); }
