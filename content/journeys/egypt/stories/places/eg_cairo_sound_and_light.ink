@@ -114,7 +114,7 @@ INCLUDE modules.ink
         # reaction: heroine,surprised,question
         嘘……。そっか、そうだよね
         # speaker: heroine
-        じゃあ、本当のことしか言わないスフィンクスにする。……難しそうだけど
+        じゃあ、すぐ嘘だって分かる嘘にする。あの子が笑えるのだけ
     }
 * [両手で筒を作って、彼女の口もとに差し出す # option: first_megaphone]
     # profile: playful
