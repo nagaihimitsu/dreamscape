@@ -260,7 +260,9 @@ INCLUDE modules.ink
         こちらの声と、ぴったりそろった。
     }
     # speaker: narrator
-    屋台の男は肩をすくめ、水をくぐらせない、乾いた一つを代わりにくれた。塩と香辛料だけがまぶしてある。
+    屋台の男は肩をすくめ、{heroine_name}の器から、緑の水の一つを引き取った。
+    # speaker: narrator
+    代わりにくれたのは、水をくぐらせない、乾いた一つ。塩と香辛料だけがまぶしてある。
     # speaker: heroine
     # reaction: heroine,happy,sparkle
     # voice: gt_delhi_date_chandni_chowk_020
