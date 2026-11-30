@@ -77,6 +77,10 @@
       "kind": "rail"
     }
   ],
+  "titleArt": {
+    "imagePath": "assets/tourism/egypt/cairo_giza_pyramids.webp",
+    "captionJa": "ギザ ／ 三大ピラミッド"
+  },
   "openingMovie": {
     "videoPath": "assets/movies/eg_opening.mp4",
     "credits": [

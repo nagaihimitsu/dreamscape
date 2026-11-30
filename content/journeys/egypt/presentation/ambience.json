@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "aporee_13522_rehnig",
+      "titleJa": "Tahrir Square, Al-Qahira, Ägypten - Tahrir Square",
+      "author": "Robert Rehnig",
+      "license": "CC BY 3.0",
+      "checkedAt": "2026-11-29",
+      "url": "https://archive.org/details/aporee_13522_15774",
+      "site": "Internet Archive (radio aporee ::: maps)",
+      "creditJa": "\"Tahrir Square, Al-Qahira, Ägypten - Tahrir Square\" by Robert Rehnig, licensed under Creative Commons Attribution 3.0 (CC BY 3.0) https://creativecommons.org/licenses/by/3.0/, source: radio aporee ::: maps / Internet Archive https://archive.org/details/aporee_13522_15774. Dreamscape では一部を切り出し、ループ化・モノラル化・帯域調整・音量調整して使用。"
+    },
+    {
+      "id": "aporee_13529_rehnig",
+      "titleJa": "Ismailia, Qasr an Nile, Al-Qahira, Ägypten - Tahrir Square Traffic",
+      "author": "Robert Rehnig",
+      "license": "CC BY 3.0",
+      "checkedAt": "2026-11-29",
+      "url": "https://archive.org/details/aporee_13529_15781",
+      "site": "Internet Archive (radio aporee ::: maps)",
+      "creditJa": "\"Ismailia, Qasr an Nile, Al-Qahira, Ägypten - Tahrir Square Traffic\" by Robert Rehnig, licensed under Creative Commons Attribution 3.0 (CC BY 3.0) https://creativecommons.org/licenses/by/3.0/, source: radio aporee ::: maps / Internet Archive https://archive.org/details/aporee_13529_15781. Dreamscape では一部を切り出し、ループ化・モノラル化・帯域調整・音量調整して使用。"
+    },
+    {
+      "id": "aporee_13530_rehnig",
+      "titleJa": "Ghayt Al Adah, Abdeen, Al-Qahira, Ägypten - Kobri Al Azhar Traffic Jam",
+      "author": "Robert Rehnig",
+      "license": "CC BY 3.0",
+      "checkedAt": "2026-11-29",
+      "url": "https://archive.org/details/aporee_13530_15782",
+      "site": "Internet Archive (radio aporee ::: maps)",
+      "creditJa": "\"Ghayt Al Adah, Abdeen, Al-Qahira, Ägypten - Kobri Al Azhar Traffic Jam\" by Robert Rehnig, licensed under Creative Commons Attribution 3.0 (CC BY 3.0) https://creativecommons.org/licenses/by/3.0/, source: radio aporee ::: maps / Internet Archive https://archive.org/details/aporee_13530_15782. Dreamscape では一部を切り出し、ループ化・モノラル化・帯域調整・音量調整して使用。"
+    },
+    {
+      "id": "aporee_12477_arckibuz",
+      "titleJa": "LA BAIGNOIRE DES AGITÉS/Walk sound on Sayeda Zainab Cairo",
+      "author": "arckibuz",
+      "license": "CC BY-SA 3.0",
+      "checkedAt": "2026-11-29",
+      "url": "https://archive.org/details/aporee_12477_14581",
+      "site": "Internet Archive (radio aporee ::: maps)",
+      "creditJa": "\"LA BAIGNOIRE DES AGITÉS/Walk sound on Sayeda Zainab Cairo\" by arckibuz, licensed under Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0) https://creativecommons.org/licenses/by-sa/3.0/, source: radio aporee ::: maps / Internet Archive https://archive.org/details/aporee_12477_14581. Dreamscape では一部を切り出し、ループ化・モノラル化・帯域調整・音量調整して使用。この加工版も CC BY-SA 3.0 で提供します。"
+    },
+    {
+      "id": "aporee_13434_hennig",
+      "titleJa": "Al-Qahira, Ägypten - wind & stones",
+      "author": "ludger hennig, Robert Rehnig and the soundArtWorkShop participants (GUC activityWeek 2012)",
+      "license": "CC BY 3.0",
+      "checkedAt": "2026-11-29",
+      "url": "https://archive.org/details/aporee_13434_15684",
+      "site": "Internet Archive (radio aporee ::: maps)",
+      "creditJa": "\"Al-Qahira, Ägypten - wind & stones\" by ludger hennig, Robert Rehnig and the soundArtWorkShop participants (GUC activityWeek 2012), licensed under Creative Commons Attribution 3.0 (CC BY 3.0) https://creativecommons.org/licenses/by/3.0/, source: radio aporee ::: maps / Internet Archive https://archive.org/details/aporee_13434_15684. Dreamscape では一部を切り出し、ループ化・モノラル化・帯域調整・音量調整して使用。"
+    },
+    {
+      "id": "aporee_26343_manoufaivre",
+      "titleJa": "Al Bab Al Gadid WA Mansha, Qism Moharram Bek, Alexandria Governorate, Égypte - Départ intérieur train",
+      "author": "manoufaivre",
+      "license": "CC BY 3.0",
+      "checkedAt": "2026-11-29",
+      "url": "https://archive.org/details/aporee_26343_30432",
+      "site": "Internet Archive (radio aporee ::: maps)",
+      "creditJa": "\"Al Bab Al Gadid WA Mansha, Qism Moharram Bek, Alexandria Governorate, Égypte - Départ intérieur train\" by manoufaivre, licensed under Creative Commons Attribution 3.0 (CC BY 3.0) https://creativecommons.org/licenses/by/3.0/, source: radio aporee ::: maps / Internet Archive https://archive.org/details/aporee_26343_30432. Dreamscape では一部を切り出し、ループ化・モノラル化・帯域調整・音量調整して使用。"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "eg_amb_tahrir_square",
+      "useJa": "カイロのタハリール広場の夜の人通り（エジプト考古学博物館の前）",
+      "sources": [
+        "aporee_13522_rehnig"
+      ],
+      "fromJa": "カイロのタハリール広場で2012年4月30日の夜（21時30分ごろ）に録った録音の2分6秒から60秒を切り出し、終わりに続く3秒を頭へ等パワーで重ねてつないだ（継ぎ目なしでくり返せる）。モノラル化し、90Hz以下と14kHz以上を弱め、-24 LUFSに整え、大きな音の頭を少し抑えた。1分50秒〜2分ごろの救急車のサイレンと大きな音を避けた区間を選んだ。"
+    },
+    {
+      "id": "eg_amb_tahrir_traffic",
+      "useJa": "カイロの中心街の夜の車の往来とクラクション",
+      "sources": [
+        "aporee_13529_rehnig"
+      ],
+      "fromJa": "カイロのタハリール広場の車の流れを夜（21時15分ごろ）に録った録音の1分26秒から60秒を切り出し、終わりに続く3秒を頭へ等パワーで重ねてつないだ（継ぎ目なしでくり返せる）。モノラル化し、90Hz以下と14kHz以上を弱め、-24 LUFSに整えた。頭の10〜20秒と終わりの大きなクラクションを避けた区間を選んだ。"
+    },
+    {
+      "id": "eg_amb_taxi_traffic",
+      "useJa": "カイロの渋滞の中のタクシーの車内（エンジン・クラクション・すり抜けるバイク）",
+      "sources": [
+        "aporee_13530_rehnig"
+      ],
+      "fromJa": "カイロのアズハル通りの高架（コブリ・アズハル）の渋滞で、タクシーの中から2012年5月1日の昼（13時30分ごろ）に録った録音の1分1秒から60秒を切り出し、終わりに続く3秒を頭へ等パワーで重ねてつないだ（継ぎ目なしでくり返せる）。モノラル化し、90Hz以下と14kHz以上を弱め、-24 LUFSに整え、大きな音の頭を少し抑えた。頭の30秒にある特に大きなクラクションを避けた。"
+    },
+    {
+      "id": "eg_amb_old_street",
+      "useJa": "カイロの旧市街の路地の人の声と物音",
+      "sources": [
+        "aporee_12477_arckibuz"
+      ],
+      "fromJa": "カイロのサイイダ・ザイナブ地区の路地を歩きながら録った録音の37秒から60秒を切り出し、終わりに続く3秒を頭へ等パワーで重ねてつないだ（継ぎ目なしでくり返せる）。モノラル化し、100Hz以下と14kHz以上を弱め、-24 LUFSに整えた。録ったのはハーン・ハリーリやムイッズ通りではなく、その南のサイイダ・ザイナブ地区。持続する歌や呼びかけの声（礼拝の呼びかけを含む）が入っていない区間を、音の高さの分析で選んだ（耳では確かめていない）。"
+    },
+    {
+      "id": "eg_amb_desert_wind",
+      "useJa": "砂漠の縁の乾いた風",
+      "sources": [
+        "aporee_13434_hennig"
+      ],
+      "fromJa": "カイロ東の、砂漠を開いた新しい街ニューカイロ（カイロ・ドイツ大学のあたり。録音の位置は標高約300m）で2012年5月に録った風と石の録音の2分40秒から60秒を切り出し、終わりに続く3秒を頭へ等パワーで重ねてつないだ（継ぎ目なしでくり返せる）。モノラル化し、70Hz以下と14kHz以上を弱め、低い風のうなりを少し抑え（150Hzあたりを約6dB下げた）、-24 LUFSに整え、強い風の頭を少し抑えた。録ったのはギザやルクソールではない。石を打つような鋭い音のない区間を選んだ。"
+    },
+    {
+      "id": "eg_amb_night_train",
+      "useJa": "走るエジプトの列車の車内（レールの継ぎ目・ディーゼルの音）",
+      "sources": [
+        "aporee_26343_manoufaivre"
+      ],
+      "fromJa": "アレクサンドリアを出るディーゼル列車の車内で2001年4月に録った録音の2分55秒から60秒（走り出した後）を切り出し、終わりに続く3秒を頭へ等パワーで重ねてつないだ（継ぎ目なしでくり返せる）。モノラル化し、60Hz以下と14kHz以上を弱め、-24 LUFSに整え、大きな音の頭を少し抑えた。録ったのは昼の列車で、カイロ〜ルクソールの夜行の寝台列車ではない。"
+    }
+  ],
+  "play": {
+    "places": {
+      "cairo_great_sphinx": "eg_amb_desert_wind",
+      "cairo_gem": "amb_crowd_outdoor",
+      "cairo_saqqara": "eg_amb_desert_wind",
+      "cairo_citadel": "amb_wind",
+      "cairo_islamic_cairo": "eg_amb_old_street",
+      "cairo_khan_el_khalili": "eg_amb_old_street",
+      "cairo_coptic_cairo": "amb_birds_park",
+      "cairo_giza_pyramids": "eg_amb_desert_wind",
+      "cairo_nile_felucca": "amb_wind",
+      "cairo_azhar_park": "amb_birds_park",
+      "cairo_tower": "amb_wind",
+      "cairo_muizz_street": "eg_amb_old_street",
+      "cairo_sound_and_light": "eg_amb_desert_wind",
+      "cairo_ibn_tulun": "amb_wind",
+      "cairo_egyptian_museum": "eg_amb_tahrir_square",
+      "cairo_dahshur": "eg_amb_desert_wind",
+      "cairo_memphis": "amb_birds_park",
+      "luxor_karnak": "amb_crowd_outdoor",
+      "luxor_valley_of_kings": "eg_amb_desert_wind",
+      "luxor_temple": "amb_crowd_outdoor",
+      "luxor_hatshepsut": "eg_amb_desert_wind",
+      "luxor_memnon": "amb_wind",
+      "luxor_balloon": "amb_wind"
+    }
+  }
+}
