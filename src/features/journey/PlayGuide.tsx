@@ -9,7 +9,8 @@ import type { GameState } from "../../domain/game";
 import { t } from "../../i18n";
 import { reducedMotionNow } from "./NightRest";
 import {
-  GUIDE_CARD_SELECTOR, GUIDE_CLOCK_SELECTORS, GUIDE_LIST_SELECTOR, PLAY_GUIDE_PAGES, playGuideCardLines, playGuideTools, type PlayGuideCards,
+  GUIDE_LIST_SELECTOR, PLAY_GUIDE_PAGES, playGuideLines, playGuideRings, playGuideTalkTools, playGuideTitle, playGuideTools,
+  type PlayGuideCards, type PlayGuideKind, type PlayGuidePage, type PlayGuideTool,
 } from "./play-guide";
 import "./play-guide.css";
 
@@ -18,71 +19,96 @@ type Hole = { x: number; y: number; width: number; height: number; radius: numbe
 
 /** How far a ring stands off what it rings (pixels: --ds-space-1). */
 const RING_ROOM = 4;
+/** The corner of a ring round what has none of its own (pixels: --ds-radius-control). */
+const ROUND_CORNER = 16;
 
 function holeOf(element: Element | null): Hole | null {
   if (!element) return null;
   const box = element.getBoundingClientRect();
   if (!box.width || !box.height) return null;
-  const radius = Number.parseFloat(getComputedStyle(element).borderTopLeftRadius) || 0;
+  // A pane whose glass is its ::before (the talk's window) has its corner there; a group without one takes a control's.
+  const radius = Number.parseFloat(getComputedStyle(element).borderTopLeftRadius)
+    || Number.parseFloat(getComputedStyle(element, "::before").borderTopLeftRadius) || ROUND_CORNER;
   return { x: box.left - RING_ROOM, y: box.top - RING_ROOM, width: box.width + 2 * RING_ROOM, height: box.height + 2 * RING_ROOM, radius: radius + RING_ROOM };
 }
 
-/** What the guide's page rings now, and how the cards lie. */
+/** What the guide's page rings now, where its words go, and how the cards lie. */
 type Shape = {
-  /** The rings: the chosen card, the place and time and the budget; or the header's tools that are on screen. */
+  /** The rings of what the page names (those on screen). */
   holes: Hole[];
-  /** The chosen card's ring (the finger moves over it), on the first page. */
-  card: Hole | null;
+  /** The ring the finger moves over, when the page has one on screen. */
+  finger: Hole | null;
   /** The tools' selectors on screen now (a tool named only while shown is left out when not). */
   shown: ReadonlySet<string>;
+  /** The page's words go where there is more room: under what it rings, or over it. */
+  place: "top" | "bottom";
   cards: PlayGuideCards;
   width: number; height: number;
 };
-const NO_SHAPE: Shape = { holes: [], card: null, shown: new Set(), cards: "row", width: 0, height: 0 };
+const NO_SHAPE: Shape = { holes: [], finger: null, shown: new Set(), place: "bottom", cards: "row", width: 0, height: 0 };
 
-function measure(page: (typeof PLAY_GUIDE_PAGES)[number], toolSelectors: readonly string[]): Shape {
+function measure(page: PlayGuidePage, toolSelectors: readonly string[]): Shape {
   const cards: PlayGuideCards = document.querySelector(GUIDE_LIST_SELECTOR) ? "list" : "row";
   const ring = (selector: string) => holeOf(document.querySelector(selector));
-  const card = page === "cards" ? ring(GUIDE_CARD_SELECTOR) : null;
-  const tools = toolSelectors.map((selector) => [selector, ring(selector)] as const).filter(([, hole]) => hole);
-  const found = page === "cards" ? [card, ...GUIDE_CLOCK_SELECTORS.map(ring)] : tools.map(([, hole]) => hole);
+  const { rings, finger } = playGuideRings(page, toolSelectors);
+  const found = rings.map((selector) => [selector, ring(selector)] as const).filter((entry): entry is readonly [string, Hole] => !!entry[1]);
+  const holes = found.map(([, hole]) => hole);
+  const height = window.innerHeight;
+  // Room over the rings (under the header's) and under them: the words take the larger.
+  const top = Math.min(...holes.map((hole) => hole.y), height);
+  const bottom = Math.max(...holes.map((hole) => hole.y + hole.height), 0);
+  const header = document.querySelector(".journey-hud")?.getBoundingClientRect().bottom ?? 0;
+  const ringsHeader = holes.some((hole) => hole.y < header);
   return {
-    holes: found.filter((hole): hole is Hole => !!hole), card, shown: new Set(tools.map(([selector]) => selector)), cards,
-    width: window.innerWidth, height: window.innerHeight,
+    holes, finger: finger ? ring(finger.selector) : null, shown: new Set(found.map(([selector]) => selector)),
+    place: !ringsHeader && top - header > height - bottom ? "top" : "bottom", cards,
+    width: window.innerWidth, height,
   };
 }
 
+function ToolList({ tools, className }: { tools: readonly PlayGuideTool[]; className: string }) {
+  return <ul className={className}>
+    {tools.map((tool) => <li key={tool.id}>
+      <Icon name={tool.icon} />
+      <span><strong>{tool.nameJa}</strong>{tool.lineJa}</span>
+    </li>)}
+  </ul>;
+}
+
 /**
- * 操作の案内 over the first free time of a journey started with it (2026-11-30 user decision: for whoever wants it, over in
- * a tap or two; it shows how, it does not make the player do it). Two pages over the real screen, dimmed but for what each
- * page names, ringed:
- * - 行き先を選ぶ: the chosen card, a finger over it swiping sideways and then flicking up (a row; a list is pressed), and
- *   the header's place and time and its 旅行予算, which going changes;
- * - 旅の道具: every tool of the header (play-guide.ts playGuideTools), each with its line.
- * A tap anywhere (or Enter, Space, →) turns to the second page, and on it closes; 「× 閉じる」 or Esc closes at once. Outside
- * the app shell (as 前回までのあらすじ), which is inert meanwhile, so free time's gestures and keys never see it. Shown
- * once; nothing of it is saved.
+ * 操作の案内 (2026-11-30 user decisions: for whoever wants it, over in a tap or two; it shows how, it does not make the
+ * player do it), over the real screen, dimmed but for what each page names, ringed (play-guide.ts):
+ * - 会話を読む (the first talk): the window, a finger tapping on it, and its tools 隠す・ログ・高速送り;
+ * - 行き先を選ぶ (the first free time): the chosen card, a finger over it swiping sideways and then flicking up (a row; a
+ *   list is pressed), and the header's place and time and its 旅行予算; then 旅の道具: every tool of the header;
+ * - クイズに答える (the first quiz in English): the question and the choices, a finger tapping a word.
+ * Its words go on a pane of the light glass over or under what it rings, where there is more room. A tap anywhere (or
+ * Enter, Space, →) turns to the next page, and on the last closes; 「× 閉じる」 or Esc closes at once. Outside the app
+ * shell (as 前回までのあらすじ), which is inert meanwhile, so the screen's gestures and keys never see it; the talk under it
+ * waits (`data-obstructs-dialogue`: no typing, auto-advance or reading on). Nothing of it is saved.
  */
-export function PlayGuide({ game, noteLabel, reduceMotion, onClose }: {
+export function PlayGuide({ kind, game, noteLabel, reduceMotion, onClose }: {
+  kind: PlayGuideKind;
   game: Pick<GameState, "currentCityId">;
   /** 「ノート」's name in the header, or null when the journey has none. */
   noteLabel: string | null;
   reduceMotion: boolean;
   onClose: () => void;
 }) {
+  const pages = PLAY_GUIDE_PAGES[kind];
   const [pageIndex, setPageIndex] = useState(0);
-  const page = PLAY_GUIDE_PAGES[pageIndex];
-  const last = pageIndex === PLAY_GUIDE_PAGES.length - 1;
+  const page = pages[pageIndex];
+  const last = pageIndex === pages.length - 1;
   const [reduced] = useState(() => reducedMotionNow(reduceMotion));
   const tools = playGuideTools(game, noteLabel);
-  const selectors = tools.map((tool) => tool.selector).join("\n");
+  const selectors = tools.flatMap((tool) => (tool.selector ? [tool.selector] : [])).join("\n");
   const [shape, setShape] = useState<Shape>(NO_SHAPE);
   const section = useRef<HTMLElement>(null);
   const maskId = useId();
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
 
-  // The rings follow the screen: as the page turns, as the window changes, and once the cards dealt in have settled.
+  // The rings follow the screen: as the page turns, as the window changes, and once what came in has settled.
   useLayoutEffect(() => {
     const update = () => setShape(measure(page, selectors.split("\n")));
     update();
@@ -111,9 +137,9 @@ export function PlayGuide({ game, noteLabel, reduceMotion, onClose }: {
   };
   const next = () => {
     if (last) return close();
-    // The second page comes under the finger: the second tap of a double tap does not close it.
+    // The next page comes under the finger: the second tap of a double tap does not close it.
     holdTaps();
-    setPageIndex((index) => Math.min(index + 1, PLAY_GUIDE_PAGES.length - 1));
+    setPageIndex((index) => Math.min(index + 1, pages.length - 1));
   };
   const nextRef = useRef(next);
   nextRef.current = next;
@@ -134,15 +160,18 @@ export function PlayGuide({ game, noteLabel, reduceMotion, onClose }: {
     if (event.target instanceof Element && event.target.closest("button")) return;
     next();
   };
-  const card = shape.card;
-  const finger: CSSProperties | undefined = card && shape.cards === "row" ? {
-    left: card.x + card.width / 2, top: card.y + card.height / 2,
-    ["--play-guide-swipe" as string]: `${Math.round(-card.width * 0.6)}px`,
-    ["--play-guide-flick" as string]: `${Math.round(-card.height * 0.45)}px`,
+  const motion = playGuideRings(page, []).finger?.motion;
+  const at = shape.finger;
+  const finger: CSSProperties | undefined = at && motion && !(motion === "swipe" && shape.cards === "list") ? {
+    left: at.x + at.width / 2, top: at.y + at.height / 2,
+    ["--play-guide-swipe" as string]: `${Math.round(-at.width * 0.6)}px`,
+    ["--play-guide-flick" as string]: `${Math.round(-at.height * 0.45)}px`,
   } : undefined;
+  const lines = playGuideLines(page, shape.cards);
   const titleId = `${maskId}-title`;
   return createPortal(<section ref={section} className={`play-guide${reduced ? " is-reduced" : ""}`} role="dialog" aria-modal="true"
-    aria-labelledby={titleId} tabIndex={-1} data-testid="play-guide" data-page={page} onClick={onTap}>
+    aria-labelledby={titleId} tabIndex={-1} data-testid="play-guide" data-page={page} data-place={shape.place} data-obstructs-dialogue=""
+    onClick={onTap}>
     <svg className="play-guide-shade" width={shape.width} height={shape.height} aria-hidden="true">
       <defs>
         <mask id={maskId}>
@@ -153,30 +182,24 @@ export function PlayGuide({ game, noteLabel, reduceMotion, onClose }: {
       <rect className="play-guide-dim" width="100%" height="100%" mask={`url(#${maskId})`} />
       {shape.holes.map((hole, index) => <rect key={index} className="play-guide-ring" x={hole.x} y={hole.y} width={hole.width} height={hole.height} rx={hole.radius} />)}
     </svg>
-    {finger && <span key={page} className="play-guide-finger" style={finger} aria-hidden="true" />}
+    {finger && <span key={page} className="play-guide-finger" data-motion={motion} style={finger} aria-hidden="true" />}
     <div className="play-guide-card">
       <div className="play-guide-head">
-        <h2 id={titleId}>{page === "cards" ? t("行き先を選ぶ") : t("旅の道具")}</h2>
+        <h2 id={titleId}>{playGuideTitle(page)}</h2>
         <CloseButton onClose={close} label={t("操作の案内を閉じる")} className="play-guide-close" testId="play-guide-close" />
       </div>
-      {page === "cards" ? <>
-        <ul className="play-guide-lines">
-          {playGuideCardLines(shape.cards).map((line) => <li key={line}>{line}</li>)}
-        </ul>
-      </> : <>
-        <ul className="play-guide-tools">
-          {tools.filter((tool) => !tool.whenShown || shape.shown.has(tool.selector)).map((tool) => <li key={tool.id}>
-            <Icon name={tool.icon} />
-            <span><strong>{tool.nameJa}</strong>{tool.lineJa}</span>
-          </li>)}
-        </ul>
-      </>}
-      <div className="play-guide-foot">
-        <p className="play-guide-step">{t("{page} / {count}", { page: pageIndex + 1, count: PLAY_GUIDE_PAGES.length })}</p>
+      {lines.length > 0 && <ul className="play-guide-lines">
+        {lines.map((line) => <li key={line}>{line}</li>)}
+      </ul>}
+      {page === "talk" && <ToolList className="play-guide-tools is-row" tools={playGuideTalkTools()} />}
+      {page === "tools" && <ToolList className="play-guide-tools"
+        tools={tools.filter((tool) => !tool.whenShown || (tool.selector !== undefined && shape.shown.has(tool.selector)))} />}
+      {(pages.length > 1 || !last) && <div className="play-guide-foot">
+        {pages.length > 1 && <p className="play-guide-step">{t("{page} / {count}", { page: pageIndex + 1, count: pages.length })}</p>}
         {!last && <button type="button" className="primary arrow-only play-guide-next" data-testid="play-guide-next" aria-label={t("次へ")} onClick={next}>
           <span aria-hidden="true">→</span>
         </button>}
-      </div>
+      </div>}
     </div>
   </section>, document.body);
 }

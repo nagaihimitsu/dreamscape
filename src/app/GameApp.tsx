@@ -534,7 +534,7 @@ export function GameApp({
   // Before paint, so a card or notice of the scene under the title card or the art never shows for a frame (momentCovers).
   const covers = moments.titleHolding || travelEffectPlaying;
   // 操作の案内 over the first free time of a journey started with it, once nothing covers that screen (usePlayGuide).
-  const playGuide = usePlayGuide({ game, screen, noteLabel: note.pages.length ? noteName(note.pages) : null,
+  const playGuide = usePlayGuide({ game, noteLabel: note.pages.length ? noteName(note.pages) : null,
     covered: covers || !!moments.packingScene || !!moments.recapCard || !!opening, reduceMotion: displaySettings.value.reduceMotion });
   useLayoutEffect(() => setMomentCovers(covers), [covers]);
   // ≡メニュー's 「画面の出典」: the photos free time shows (the cards' and a backdrop photo's) and, in free time or on the night
