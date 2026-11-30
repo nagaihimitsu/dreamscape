@@ -107,6 +107,11 @@
       "en": "Only mine. For the person behind me, ask them."
     },
     {
+      "who": "narrator",
+      "ja": "二人は見学の入口から、地下へ下りた。",
+      "en": "The two of you went down under the ground through the visitors' entrance."
+    },
+    {
       "who": "heroine",
       "ja": "あの形で、水に入る人を迎えたんですね",
       "en": "So that shape welcomed people stepping into the water."
@@ -243,13 +248,23 @@
     },
     {
       "who": "narrator",
-      "ja": "ノラは新しい弦を一本だけ鳴らしてから、二枚のうち一枚をこちらへ押し戻した。",
-      "en": "Nora played the new string once, then pushed one of the two picks back to you."
+      "ja": "ピックも拾い集めて、袋ごとノラに渡した。",
+      "en": "You picked up the picks too, and gave the whole bag to Nora."
     },
     {
       "who": "narrator",
-      "ja": "ノラはギターを膝から下ろし、やっと両手を空けた。",
-      "en": "Nora took the guitar off her knee and finally had both hands free."
+      "ja": "ノラは袋から新しい弦を出して張り替え、一本だけ鳴らした。",
+      "en": "Nora took a new string from the bag, put it on, and played it once."
+    },
+    {
+      "who": "narrator",
+      "ja": "それから、二枚のピックのうち一枚をこちらへ押し戻した。",
+      "en": "Then she pushed one of the two picks back to you."
+    },
+    {
+      "who": "narrator",
+      "ja": "{heroine_name}がギターを返すと、ノラはそれをケースに寝かせ、やっと両手を空けた。",
+      "en": "When {heroine_name} gave the guitar back, Nora laid it in its case and finally had both hands free."
     },
     {
       "who": "milano_nora",
@@ -323,7 +338,7 @@
     },
     {
       "who": "narrator",
-      "ja": "カメラを渡すとき、彼女は背伸びして、ファインダー越しの相手をのぞいた。",
+      "ja": "カメラを渡すとき、彼女は背伸びして、ファインダー越しにこちらをのぞいた。",
       "en": "When she gave you the camera, she stood on her toes and peeked at you through the viewfinder."
     },
     {
@@ -370,6 +385,11 @@
       "who": "heroine",
       "ja": "うん。一枚だけね。変でも、あとで二人で見る",
       "en": "Okay. Just one. Even if it's weird, we'll look at it together later."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女が広場の人の流れに紛れてから、こちらは大聖堂ごとシャッターを切った。",
+      "en": "After she disappeared into the crowd in the square, you took the photo with the whole cathedral in it."
     },
     {
       "who": "narrator",

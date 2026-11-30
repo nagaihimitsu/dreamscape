@@ -295,7 +295,7 @@ INCLUDE modules.ink
 ……そこまで念を押さないと、王さまだって認めてもらえなかったのかな
 { cond("episode eg_luxor_main_karnak"):
     # speaker: heroine
-    カルナックのオベリスクの女王さまだよね。アブドゥさんが、声をひそめてた人
+    カルナックのオベリスクの女王さまだよね。池の番人のアブドゥさんが、声をひそめてた人
 }
 # speaker: narrator
 # term: eg_term_false_beard
@@ -345,6 +345,8 @@ INCLUDE modules.ink
 # speaker: narrator
 坂を下りる途中で、彼女が一度、足を止めた。
 { cond("battle eg_luxor_special_c_hatshepsut"):
+    # speaker: narrator
+    中段のテラスで審判をした、親子の英語のクイズ。父親のワーエルは、娘のヌールに「悪い王さま」の話をしていた。
     # speaker: heroine
     ヌールちゃん、まだ考えてるかな
     # speaker: heroine

@@ -292,7 +292,7 @@ INCLUDE modules.ink
 # ambience: default
 階段を上ると、砂の照り返しが目にしみた。
 # speaker: heroine
-ねえ。ハーテムさんに話したら、日誌の続き、知りたがりそう
+ねえ。壁の彫りを写してたハーテムさんに話したら、日誌の続き、知りたがりそう
 # speaker: heroine
 # emotion: teasing
 探しに行っちゃいそうだね。論文、そっちのけで

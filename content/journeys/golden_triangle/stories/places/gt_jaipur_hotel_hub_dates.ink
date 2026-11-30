@@ -46,7 +46,7 @@ INCLUDE modules.ink
     # set: gt_jaipur_confessed
     # speaker: narrator
     # emotion: smile
-    カムラから借りた言葉だ。言った本人も、今はこの町のどこかにいる。彼女は旧市街の方をちらりと見て、ふっと笑った。
+    デリーでカムラから借りた言葉だ。言った本人も、今はこの町のどこかにいる。彼女は旧市街の方をちらりと見て、ふっと笑った。
 * [「……ううん。それより、君の話を聞かせて」 # option: hear_her_out]
     # withhold
     -> listen_to_her
@@ -244,6 +244,10 @@ INCLUDE modules.ink
 # speaker: narrator
 # quiet: scene
 下の通りの店の灯りが、一つ、また一つと消えていく。黙っていても気まずくない、と気づいたのは、どの町でだっただろう。
+{ cond("flag gt_agra_confessed"):
+    # speaker: narrator
+    アーグラの宿の屋上でも、一度、気持ちを伝えていた。
+}
 {
 - confession_result == "accepted":
     {
@@ -303,7 +307,7 @@ INCLUDE modules.ink
     { cond("flag gt_jaipur_mehndi_her_secret") and cond("seen gt_jaipur_hotel_mehndi_morning"):
         # speaker: narrator
         # recall: gt_album_j096
-        彼女は、手のひらを一度開いて、また閉じた。孔雀の羽の付け根に、こちらの名前が、まだ濃く残っている。
+        彼女は、手のひらを一度開いて、また閉じた。孔雀の羽の付け根に、メヘンディで隠したこちらの名前が、まだ濃く残っている。
     }
 - else:
     {
@@ -346,6 +350,8 @@ INCLUDE modules.ink
 # speaker: narrator
 # photo: gt_album_j104 # photo_caption: チャイ、二つ
 宿の屋上に上がると、彼女が素焼きのカップを二つ持って待っていた。橙色の旧市街を背に、湯気が二本、並んで上っている。
+# speaker: narrator
+屋上で気持ちを伝えてから、返事は、まだ聞いていない。
 # speaker: heroine
 # voice: gt_jaipur_date_reassurance_001
 チャイ、二つもらってきた。一つは、そっちの
@@ -443,6 +449,8 @@ INCLUDE modules.ink
 見て。夜と、ぜんぜん色がちがう。……こっちが、この町のふだんの顔なのかな
 # speaker: narrator
 どこかの店のシャッターが上がる音。牛が一頭、ゆっくり通りを渡っていく。楽隊の音は、どこにもしない。
+# speaker: narrator
+屋上で気持ちを伝えた夜から、返事は、まだ聞いていない。
 # speaker: heroine
 # emotion: serious
 # voice: gt_jaipur_date_answer_002
@@ -638,7 +646,7 @@ INCLUDE modules.ink
 { cond("flag gt_jaipur_mehndi_her_secret") and cond("seen gt_jaipur_hotel_mehndi_morning"):
     # speaker: narrator
     # recall: gt_album_j096
-    彼女は、握っていた手のひらを開いた。孔雀の羽の付け根に、こちらの名前が、まだ濃く残っている。
+    彼女は、握っていた手のひらを開いた。孔雀の羽の付け根に、メヘンディで隠したこちらの名前が、まだ濃く残っている。
 }
 # speaker: narrator
 # photo: gt_album_j108 # photo_caption: だから、言うね

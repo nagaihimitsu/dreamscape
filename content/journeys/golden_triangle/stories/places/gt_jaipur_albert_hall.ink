@@ -31,6 +31,8 @@ INCLUDE modules.ink
     # recall: gt_album_d078
     # voice: gt_jaipur_date_albert_hall_001
     鳩……。デリーの階段井戸以来、鳩には、ちょっと思うところがあるんだけど
+    # speaker: narrator
+    デリーの階段井戸では、くぼみから飛び出した鳩に、本物の悲鳴を上げさせられた。
 - else:
     # speaker: heroine
     # reaction: heroine,surprised_big,sweat

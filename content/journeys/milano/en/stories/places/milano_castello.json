@@ -38,8 +38,8 @@
     },
     {
       "who": "narrator",
-      "ja": "娘は粘土の塊に親指を入れ、もう一つ穴を開けた。",
-      "en": "The girl pushed her thumb into the clay and made one more hole."
+      "ja": "娘は、鼻のひしゃげた粘土の頭に親指を入れ、もう一つ穴を開けた。",
+      "en": "The girl pushed her thumb into the clay head with the squashed nose and made one more hole."
     },
     {
       "who": "milano_castello_daughter",
@@ -213,8 +213,8 @@
     },
     {
       "who": "narrator",
-      "ja": "ティノは弦を一本だけ弾いた。",
-      "en": "Tino played just one string."
+      "ja": "ティノはピックを受け取り、弦を一本だけ弾いた。",
+      "en": "Tino took the pick and played just one string."
     },
     {
       "who": "milano_tino",
@@ -238,8 +238,8 @@
     },
     {
       "who": "narrator",
-      "ja": "豪快に隣の弦をはじき、本人がいちばん驚いた。",
-      "en": "He hit the string next to it hard, and he was the most surprised of all."
+      "ja": "ティノはピックを受け取って構え、豪快に隣の弦をはじいた。本人がいちばん驚いた。",
+      "en": "Tino took the pick, got ready, and hit the string next to it hard. He was the most surprised of all."
     },
     {
       "who": "heroine",

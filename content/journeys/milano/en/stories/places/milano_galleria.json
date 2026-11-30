@@ -3,7 +3,7 @@
   "lines": [
     {
       "who": "narrator",
-      "ja": "ガッレリアのガラス屋根に、靴の音がいくつも返る。{heroine_name}が十秒録る間、主人公は息まで止めていた。",
+      "ja": "ガッレリアのガラス屋根に、靴の音がいくつも返る。{heroine_name}が十秒録る間、こちらは息まで止めていた。",
       "en": "Footsteps echoed again and again under the glass roof of the Galleria. While {heroine_name} recorded ten seconds, you even held your breath."
     },
     {
@@ -303,8 +303,8 @@
     },
     {
       "who": "narrator",
-      "ja": "もう一枚の版には、細い線が格子に組まれていた。ガラスの面を、鉄の骨が区切っている。頭の上の屋根と同じ形だ。",
-      "en": "On another plate, thin lines made a grid. Iron ribs divided the glass into squares. It was the same shape as the roof above."
+      "ja": "台の上の版は二つ。雄牛のほかに、細い線を格子に組んだ版がある。ガラスの面を、鉄の骨が区切っている。頭の上の屋根と同じ形だ。",
+      "en": "There were two plates on the table. Next to the bull, there was a plate of thin lines in a grid. Iron ribs divided the glass into squares. It was the same shape as the roof above."
     },
     {
       "who": "heroine",
@@ -492,6 +492,11 @@
       "en": "The crowd in the Galleria opened up, and a space two pillars wide appeared in front of you two. She stopped in the middle of it."
     },
     {
+      "who": "narrator",
+      "ja": "橋の上で告白してから、彼女の返事は「待って」のままだ。",
+      "en": "Since you told her your feelings on the bridge, her answer has still been \"Wait.\""
+    },
+    {
       "who": "heroine",
       "ja": "あの返事、今日はしないって先に言わせて。そうしたら、普通の話をしても逃げてるみたいにならないから",
       "en": "Let me say this first: I won't give you my answer today. Then if we talk about normal things, it won't feel like I'm running away."
@@ -643,8 +648,8 @@
     },
     {
       "who": "narrator",
-      "ja": "閉じた店のガラスに二人の像が並ぶ。彼女は自分の方を向いて、小さく一度うなずいた。",
-      "en": "In the glass of a closed shop, your two reflections stood side by side. She looked at her own and gave one small nod."
+      "ja": "閉じた店のガラスに二人の像が並ぶ。彼女はガラスの中の自分に、小さく一度うなずいた。",
+      "en": "In the glass of a closed shop, your two reflections stood side by side. She gave one small nod to herself in the glass."
     },
     {
       "who": "heroine",
@@ -723,8 +728,8 @@
     },
     {
       "who": "narrator",
-      "ja": "彼女は畳んだ傘を反対の手に移し、二人の間を空けた。",
-      "en": "She moved the closed umbrella to her other hand, so nothing was between you."
+      "ja": "彼女は畳んだ傘を、二人から遠いほうの手に持ち替えた。二人の間の手が、空いた。",
+      "en": "She moved the closed umbrella to her hand farther from you. The hand between you was free now."
     },
     {
       "who": "choice",
@@ -787,6 +792,16 @@
       "en": "At the edge of the Galleria, she stepped out of the flow of people. In a shop window, you two stood with a small gap between you."
     },
     {
+      "who": "narrator",
+      "ja": "告白への彼女の返事は、断りだった。",
+      "en": "When you told her your feelings, her answer was no."
+    },
+    {
+      "who": "narrator",
+      "ja": "ここまで、二人ともほとんど話さずに歩いてきた。",
+      "en": "Until now, you had both walked here almost without talking."
+    },
+    {
       "who": "heroine",
       "ja": "今日どうしたいか、片方だけが決めると、もう片方は「いいよ」しか言えなくなるね。ひとつずつ言ってみない？",
       "en": "If only one of us decides what to do today, the other can only say “okay.” Shall we each say one thing?"
@@ -798,7 +813,7 @@
     },
     {
       "who": "narrator",
-      "ja": "彼女は窓に映る二人を指さし、先に主人公の名を呼んだ。",
+      "ja": "彼女は窓に映る二人を指さし、先にこちらの名を呼んだ。",
       "en": "She pointed at the two of you in the window and called your name first."
     },
     {

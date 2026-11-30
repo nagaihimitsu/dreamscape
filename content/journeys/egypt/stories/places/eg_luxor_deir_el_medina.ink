@@ -310,7 +310,7 @@ INCLUDE modules.ink
 - else:
     # speaker: heroine
     # emotion: smile
-    エドマンドさんに、教えたいな。呪いより、こっちの方がずっといい話だもん
+    呪いの本を書いてるエドマンドさんに、教えたいな。呪いより、こっちの方がずっといい話だもん
 }
 # speaker: heroine
 校長先生、なんて言うんだろう。……見に来たいね、本番

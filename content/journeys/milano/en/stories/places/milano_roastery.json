@@ -33,8 +33,8 @@
     },
     {
       "who": "narrator",
-      "ja": "彼女は二人のカップを並べてから、そっと取っ手をこちらに向けた。",
-      "en": "She set your two cups side by side, then quietly turned the handle toward you."
+      "ja": "こちらのカップも届いた。彼女は二つを並べてから、そっと取っ手をこちらに向けた。",
+      "en": "Your cup came too. She set the two side by side, then quietly turned the handle toward you."
     },
     {
       "who": "choice",
@@ -173,7 +173,7 @@
     },
     {
       "who": "narrator",
-      "ja": "彼女は主人公のポケットまでのぞくふりをした。",
+      "ja": "彼女はこちらのポケットまでのぞくふりをした。",
       "en": "She pretended to look into your pockets, too."
     },
     {

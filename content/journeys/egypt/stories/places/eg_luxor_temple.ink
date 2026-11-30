@@ -137,11 +137,19 @@ INCLUDE modules.ink
     フランスだよ。目の前に立ってるのに、百五十年も、よその国の物だった
 }
 { cond("visited cairo_citadel"):
-    # speaker: heroine
-    # reaction: heroine,surprised,exclamation
-    あっ。カイロのお城の時計。オベリスクのお返しだって、聞きました
-    # speaker: enemy
-    お返しと言われてるね。長いこと止まってたそうじゃないか
+    { cond("episode eg_cairo_main_citadel"):
+        # speaker: heroine
+        # reaction: heroine,surprised,exclamation
+        あっ。カイロのお城の時計。オベリスクのお返しだって、聞きました
+        # speaker: enemy
+        お返しと言われてるね。長いこと止まってたそうじゃないか
+    - else:
+        # speaker: heroine
+        # reaction: heroine,surprised,exclamation
+        あっ。カイロのお城で見た時計……。足場の中で、針が止まってた
+        # speaker: enemy
+        それが、オベリスクのお返しと言われてる時計さ。長いこと止まってたそうじゃないか
+    }
 - else:
     # speaker: enemy
     カイロの城に、そのお返しの時計があるそうだ。お返しと言われてるだけで、長いこと止まってたって話だよ
