@@ -380,7 +380,7 @@
       "cityId": "cairo",
       "nameJa": "大エジプト博物館",
       "nameEn": "Grand Egyptian Museum",
-      "descriptionJa": "ギザのピラミッドの近くの大きな博物館。大階段で、手の絵ばかりの手帳を落とした修復家に会う。",
+      "descriptionJa": "ギザのピラミッドの近くの大きな博物館。大階段で、古い修理の跡をめぐって言い合う修復家二人に、手を一本貸す。",
       "imageAssetId": "eg_img_cairo_gem",
       "guideStoryId": "places/eg_cairo_gem.eg_cairo_gem_guide",
       "battleId": "eg_cairo_main_gem_battle",
@@ -395,7 +395,7 @@
       "cityId": "cairo",
       "nameJa": "サッカラ",
       "nameEn": "Saqqara",
-      "descriptionJa": "階段ピラミッドの周壁の前で、斜めの光が変わる前に、彫られた扉を鉛筆で写している大学院生に止められる。",
+      "descriptionJa": "階段ピラミッドの周壁の前で、寝そべって彫られた扉を写す大学院生に会う。映画の悪役の墓を探す団体が、こちらへ来る。",
       "imageAssetId": "eg_img_cairo_saqqara",
       "guideStoryId": "places/eg_cairo_saqqara.eg_cairo_saqqara_guide",
       "battleId": "eg_cairo_main_saqqara_battle",
@@ -417,7 +417,7 @@
       "cityId": "cairo",
       "nameJa": "シタデルとムハンマド・アリー・モスク",
       "nameEn": "Cairo Citadel and Mosque of Muhammad Ali",
-      "descriptionJa": "丘の上の城塞と、オスマン朝風のモスク。中庭の時計塔の下で、時計屋の老人に時刻を聞かれる。",
+      "descriptionJa": "丘の上の城塞と、オスマン朝風のモスク。中庭の時計塔の下で、時刻を聞いては人の目を見ている時計屋に会う。",
       "imageAssetId": "eg_img_cairo_citadel",
       "guideStoryId": "places/eg_cairo_citadel.eg_cairo_citadel_guide",
       "battleId": "eg_cairo_main_citadel_battle",
@@ -457,7 +457,7 @@
       "cityId": "cairo",
       "nameJa": "ハーン・ハリーリ",
       "nameEn": "Khan el-Khalili",
-      "descriptionJa": "屋根のある路地に店が続く古い市場。香油の店の主人に、値切れと言われる。",
+      "descriptionJa": "屋根のある路地に店が続く古い市場。真鍮の工房で、自分で値切ってみる。",
       "imageAssetId": "eg_img_cairo_khan_el_khalili",
       "guideStoryId": "places/eg_cairo_khan_el_khalili.eg_cairo_khan_el_khalili_guide",
       "battleId": "eg_cairo_main_khan_el_khalili_battle",
@@ -497,7 +497,7 @@
       "cityId": "cairo",
       "nameJa": "イブン・トゥールーン・モスク",
       "nameEn": "Mosque of Ibn Tulun",
-      "descriptionJa": "らせんの塔の下で、婚約したばかりの女性が、隣の家の井戸の言い伝えにこだわっている。",
+      "descriptionJa": "らせんの塔の下で、空港の出発の案内をにらんでいる女性が、隣の家の井戸の言い伝えにこだわっている。",
       "imageAssetId": "eg_img_cairo_ibn_tulun",
       "guideStoryId": "places/eg_cairo_ibn_tulun.eg_cairo_ibn_tulun_guide",
       "battleId": "eg_cairo_special_c_ibn_tulun",
@@ -550,7 +550,7 @@
       "cityId": "cairo",
       "nameJa": "エジプト考古学博物館",
       "nameEn": "Egyptian Museum (Tahrir)",
-      "descriptionJa": "タハリール広場の赤い博物館。前庭のマリエットの墓の前で、呪いの本を書く作家が最終章を広げている。",
+      "descriptionJa": "タハリール広場の赤い博物館。前庭のマリエットの墓の前で、呪いの本を書く作家が、青い顔で最終章を広げている。",
       "imageAssetId": "eg_img_cairo_egyptian_museum",
       "guideStoryId": "places/eg_cairo_egyptian_museum.eg_cairo_egyptian_museum_guide",
       "battleId": "eg_cairo_special_b_egyptian_museum",
@@ -593,7 +593,7 @@
       "cityId": "luxor",
       "nameJa": "ハトシェプスト女王葬祭殿",
       "nameEn": "Temple of Hatshepsut",
-      "descriptionJa": "崖の前の段々の葬祭殿。中段のテラスで、九歳の女の子が泣きそうな顔をしている。父親は、壊された女王の像の話をしていた。",
+      "descriptionJa": "崖の前の段々の葬祭殿。中段のテラスで、九歳の女の子が、女王の像を壊した昔の王さまに怒っている。父親は、本当にそうかな、と言う。",
       "imageAssetId": "eg_img_luxor_hatshepsut",
       "guideStoryId": "places/eg_luxor_hatshepsut.eg_luxor_hatshepsut_guide",
       "battleId": "eg_luxor_special_c_hatshepsut",
@@ -611,7 +611,7 @@
       "cityId": "luxor",
       "nameJa": "デイル・エル＝メディーナ",
       "nameEn": "Deir el-Medina",
-      "descriptionJa": "西岸の丘のあいだに残る、王家の谷の墓を造った職人たちの村の跡。村の跡で、小学校の先生が子どもたちに劇の稽古をつけている。",
+      "descriptionJa": "西岸の丘のあいだに残る、王家の谷の墓を造った職人たちの村の跡。村の跡で、村の素人劇団が劇の稽古をしている。",
       "imageAssetId": "eg_img_luxor_valley_of_kings",
       "guideStoryId": "places/eg_luxor_deir_el_medina.eg_luxor_deir_el_medina_guide",
       "battleId": "eg_luxor_special_b_deir_el_medina",
@@ -1449,8 +1449,8 @@
       "id": "eg_clue_cairo_museum_no_curse_text",
       "landmarkId": "cairo_egyptian_museum",
       "kind": "document",
-      "titleJa": "墓を掘った人の言葉",
-      "descriptionJa": "ツタンカーメンの墓の中に、呪いの文は彫られていなかった。墓を掘ったカーターは、呪いの話を「たわごと（tommy-rot）」と呼び、エジプト学者の気持ちは恐れではなく、敬意と畏れだと言った。",
+      "titleJa": "第一章の年表",
+      "descriptionJa": "エドマンドの原稿の束のいちばん下の一枚。1922年11月29日、ツタンカーメンの墓が開かれる。1923年2月16日、カーターが王の眠る部屋を開ける。卿が亡くなる2週間前、小説家コレッリの手紙が雑誌に載る。その後、「王の墓で呪いが見つかった」と書く新聞が出はじめる。1923年4月5日、卿が亡くなる。",
       "factId": "eg_fact_cairo_museum_no_curse_text",
       "relatedQuestionIds": [
         "eg_cairo_egyptian_museum_tommy_rot"
@@ -1461,17 +1461,9 @@
           "publisher": "Wikipedia",
           "title": "Curse of the pharaohs",
           "url": "https://en.wikipedia.org/wiki/Curse_of_the_pharaohs",
-          "checkedAt": "2026-11-29",
+          "checkedAt": "2026-11-30",
           "claimType": "documented_fact",
-          "claimJa": "よく誤解されるが、ファラオの墓に彫られた呪いの文は見つかっていない（「Despite popular misconceptions, no curse was found inscribed in the Pharaoh's tomb.」）。"
-        },
-        {
-          "publisher": "Wikipedia",
-          "title": "Howard Carter",
-          "url": "https://en.wikipedia.org/wiki/Howard_Carter",
-          "checkedAt": "2026-11-29",
-          "claimType": "documented_fact",
-          "claimJa": "カーターは呪いの話を「tommy-rot」として退け、「the sentiment of the Egyptologist ... is not one of fear, but of respect and awe」と述べた。"
+          "claimJa": "墓が開かれたのは1922年11月29日、カーターが玄室を開けたのは1923年2月16日、カーナーヴォン卿の死は1923年4月5日。卿が亡くなる2週間前にコレッリの手紙が『New York World』に載り、その後「a curse had been found in the King's tomb」という報道が出た（「though this was untrue」）。墓に彫られた呪いの文は見つかっていない（「no curse was found inscribed in the Pharaoh's tomb」）。年表の紙をエドマンドの原稿とするのは、ゲームの架空。"
         }
       ]
     },
@@ -1817,7 +1809,7 @@
       "landmarkId": "luxor_hatshepsut",
       "kind": "document",
       "titleJa": "割れた所",
-      "descriptionJa": "トトメス3世の時代に壊された女王の像は、首・腰・ひざという、折れやすい所で割られている（2025年の研究。1922〜28年の発掘の記録を見直した）。",
+      "descriptionJa": "トトメス3世の時代に壊された女王の像は、首・腰・ひざで割られている（2025年の研究。1922〜28年の発掘の記録を見直した）。",
       "factId": "eg_fact_luxor_hatshepsut_break_points",
       "relatedQuestionIds": [
         "eg_luxor_hatshepsut_broken_statues"
@@ -1839,7 +1831,7 @@
       "landmarkId": "luxor_hatshepsut",
       "kind": "document",
       "titleJa": "像の力を止める扱い",
-      "descriptionJa": "首・腰・ひざで割る壊し方は、エジプト学で像の「不活性化」と呼ばれる。像の力を止める扱いで、エジプトの歴史を通じて、ほかの多くの王の像にも行われた。",
+      "descriptionJa": "エジプト学で、像の「不活性化」と呼ばれる扱いがある。像を、折れやすい所で割って、像の力を止める（働かなくする）。エジプトの歴史を通じて、多くの王の像に行われた。",
       "factId": "eg_fact_luxor_hatshepsut_ritual",
       "relatedQuestionIds": [
         "eg_luxor_hatshepsut_broken_statues"
@@ -1921,7 +1913,7 @@
       "landmarkId": "luxor_deir_el_medina",
       "kind": "document",
       "titleJa": "墓の書記の記録（トリノのパピルス）",
-      "descriptionJa": "ラムセス3世の29年、職人たちの配給が止まった。墓の書記が書いた記録には、作業班が見張りの所を「私たちは飢えている！」と叫んで通り、トトメス3世の葬祭殿の裏に座り込んだ、とある。今はイタリアのトリノのエジプト博物館にある。",
+      "descriptionJa": "ラムセス3世の29年、職人たちの配給が止まった。墓の書記が書いた記録には、作業班が仕事をやめ、見張りの所を叫びながら通り、トトメス3世の葬祭殿の裏に座り込んで、払われていない穀物を求めた、とある。今はイタリアのトリノのエジプト博物館にある。",
       "factId": "eg_fact_luxor_deir_strike_papyrus",
       "relatedQuestionIds": [
         "eg_luxor_deir_el_medina_we_are_hungry"
@@ -2019,7 +2011,7 @@
       "landmarkId": "cairo_serapeum",
       "kind": "document",
       "titleJa": "ブーラークの洪水",
-      "descriptionJa": "マリエットは、記録の多くを本にしないまま残した。その多くは1878年、ナイルの水がブーラークの博物館にあふれたときに失われた。",
+      "descriptionJa": "1878年、ナイルの水が、ブーラークの博物館にあふれた。マリエットがまだ本にしないまま置いていたメモと絵の多くが、そのとき失われた。",
       "factId": "eg_fact_cairo_serapeum_flood",
       "relatedQuestionIds": [
         "eg_cairo_serapeum_lost_notes"
@@ -2041,7 +2033,7 @@
       "landmarkId": "cairo_serapeum",
       "kind": "document",
       "titleJa": "返されなかった日誌",
-      "descriptionJa": "セラペウムの発掘の日誌の原本は、エジプト学者のウジェーヌ・グレボーが借りて、返さなかった。",
+      "descriptionJa": "セラペウムの発掘の日誌の原本は、エジプト学者のウジェーヌ・グレボーが借りていった。返されることは、なかった。",
       "factId": "eg_fact_cairo_serapeum_diary_lent",
       "relatedQuestionIds": [
         "eg_cairo_serapeum_lost_notes"
@@ -2122,8 +2114,8 @@
       "id": "eg_clue_cairo_ramses_moved_to_protect",
       "landmarkId": "cairo_ramses_station",
       "kind": "document",
-      "titleJa": "2006年の決定",
-      "descriptionJa": "2006年、エジプト政府は駅前の像を移すことに決めた。ラムセス広場は像に向かない場所で、像は車の排気で汚れた空気と、車や地下鉄の絶え間ない揺れにさらされていた。像はまずギザの仮の置き場へ運ばれ、2018年に大エジプト博物館の入口の大広間へ移った。",
+      "titleJa": "王の引っ越しの記録",
+      "descriptionJa": "2006年8月25日、駅前の像は、立てたまま一つの塊で、10時間かけてギザの台地の仮の置き場へ運ばれた。像はそこで修復を受け、2018年、400m先の大エジプト博物館の入口の大広間へ移った。",
       "factId": "eg_fact_cairo_ramses_moved_to_protect",
       "relatedQuestionIds": [
         "eg_cairo_ramses_station_what_harmed"
@@ -2136,7 +2128,7 @@
           "url": "https://en.wikipedia.org/wiki/Statue_of_Ramesses_II",
           "checkedAt": "2026-11-30",
           "claimType": "documented_fact",
-          "claimJa": "2006年、ラムセス広場は像に向かない場所だとして、政府は像を移すことに決めた。像は汚染と、車と地下鉄の絶え間ない揺れにさらされていた。まずギザの仮の置き場へ移し、2018年に大エジプト博物館の入口の大広間へ移した。"
+          "claimJa": "2006年8月25日、像は一つの塊のまま、立てた姿勢で2台の平台の車に載せて、10時間かけて「a temporary site on the Giza Plateau」へ運ばれた。仮の置き場で修復を受けたのち、2018年、400m先の大エジプト博物館の入口の大広間（its current location, 400 meters away, in the entrance hall）へ移った。2026-11-30 に開いて確かめた。"
         }
       ]
     },

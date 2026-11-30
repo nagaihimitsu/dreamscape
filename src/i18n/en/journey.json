@@ -389,5 +389,13 @@
   "彼女の服を着替えられます。": "Change her clothes.",
   "手に入れた品物です。使うのは会話の中です。": "Things you got. You use them in conversations.",
   "大きな地図から行き先を選べます。": "Choose where to go on a large map.",
-  "ゲームの設定と画面の出典です。": "Game settings and the screen's sources."
+  "ゲームの設定と画面の出典です。": "Game settings and the screen's sources.",
+  "会話を読む": "Reading a talk",
+  "クイズに答える": "Answering a quiz",
+  "画面のどこを押しても、台詞が進みます。": "Tap anywhere on the screen to read on.",
+  "英単語を押すと意味が、もう一度押すと文の訳が出ます。": "Tap an English word to see its meaning. Tap it again to see the sentence in Japanese.",
+  "答えは選択肢の行を押します。単語を押しても答えにはなりません。": "To answer, tap a choice's row. Tapping a word does not answer.",
+  "窓を隠して、場面の絵を見られます。": "Hide the window to see the picture.",
+  "読んだ台詞を見返せます。": "Look back at the lines you read.",
+  "読んだことのある台詞を速く送ります。": "Skip quickly through lines you have read."
 }

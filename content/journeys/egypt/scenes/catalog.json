@@ -5,12 +5,12 @@
       "id": "eg_cairo_trip_metro",
       "sources": [
         {
-          "publisher": "Wikivoyage",
-          "title": "Cairo",
-          "url": "https://en.wikivoyage.org/wiki/Cairo",
+          "publisher": "Egyptian Streets",
+          "title": "Egypt Raises Train and Metro Ticket Prices Starting Today",
+          "url": "https://egyptianstreets.com/2026/03/27/egypt-raises-train-and-metro-ticket-prices-starting-today/",
           "checkedAt": "2026-11-29",
           "claimType": "documented_fact",
-          "claimJa": "カイロの地下鉄は、中ほどの2両が女性用（1両は21時まで、1両は終日）。"
+          "claimJa": "2026年3月27日から、カイロの地下鉄の運賃は乗る駅の数で決まり、9駅まで EGP 10、16駅まで EGP 12（調査 交通の地下鉄の出典。要約で読んだ）。"
         }
       ]
     },
@@ -528,6 +528,77 @@
           "checkedAt": "2026-11-29",
           "claimType": "documented_fact",
           "claimJa": "新王国の初めから、町は mn-nfr（メン・ネフェル、「永く、美しい」の意）と呼ばれた。Memphis はそのギリシア語の形で、町の名はペピ1世のピラミッドの名と一致する。"
+        }
+      ]
+    },
+    {
+      "id": "eg_luxor_karnak_duke",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Karnak, Illinois",
+          "url": "https://en.wikipedia.org/wiki/Karnak,_Illinois",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "カルナックはアメリカ、イリノイ州プラスキ郡の村で、2020年の国勢調査の人口は430。リトル・エジプトの地方にあり、カルナック神殿にちなんで名づけられた。カルナックという名の郵便局は1905年から開いている。（2026-11-30 に記事の元の文を開いて確かめた。人物デュークとその村の暮らしは架空）"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Southern Illinois",
+          "url": "https://en.wikipedia.org/wiki/Southern_Illinois",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "イリノイ州の南部は「リトル・エジプト」とも呼ばれ、オハイオ川とミシシッピ川の合流点にカイロの町がある。その名の発音は /ˈkɛəroʊ/（ケアロウ。記事 Cairo, Illinois では /ˈkeɪroʊ/ も）。同じ地方にはエジプトやギリシアなどにちなむ名の町がほかにもある。（2026-11-30 に記事の元の文を開いて確かめた）"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Thebes, Illinois",
+          "url": "https://en.wikipedia.org/wiki/Thebes,_Illinois",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "テーベはイリノイ州アレクサンダー郡の村で、同じ郡のカイロと同じく、エジプトの町の名にちなむ。（2026-11-30 に記事の元の文を開いて確かめた）"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "Karnak",
+          "url": "https://en.wikipedia.org/wiki/Karnak",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "神殿のもとの名はイペト・スウト（「最も選ばれた場所」）。今の名「カルナック」は近くのエル＝カルナック村の名から来ていて、その意味は「とりでのある村」。神殿は中王国のころ（前2000〜前1700年ごろ）に建てはじめられ、プトレマイオス朝（前305〜前30年）まで建て続けられ、およそ三十人の王が建物に加わった。（2026-11-30 に記事の元の文を開いて確かめた。村の名の由来は Wilkinson と Peust の本を引く記事の文。ナグワが「学校で習った」と言うのは人物の言い分）"
+        },
+        {
+          "publisher": "Wikipedia",
+          "title": "United States Semiquincentennial",
+          "url": "https://en.wikipedia.org/wiki/United_States_Semiquincentennial",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "2026年は、アメリカ合衆国の独立宣言（1776年）から250年の年で、各地で250周年が祝われた。（2026-11-30 に記事を開いて確かめた。「アメリカ七つか八つぶん」は、建てた期間をおよそ二千年として、デュークが250年で割った言い方）"
+        }
+      ]
+    },
+    {
+      "id": "eg_luxor_caper_terrace",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Heart scarab",
+          "url": "https://en.wikipedia.org/wiki/Heart_scarab",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "心臓のスカラベは死者のためのお守りで、ミイラの胸（心臓の上）に置かれ、平らな裏に死者の書の第30B章の呪文が刻まれる。死後に心臓を量られるとき、心臓が持ち主に不利な証言をしないように願うものだった（調査 文化 S56）。"
+        }
+      ]
+    },
+    {
+      "id": "eg_cairo_caper_lobby",
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Heart scarab",
+          "url": "https://en.wikipedia.org/wiki/Heart_scarab",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "心臓のスカラベは死者のためのお守りで、ミイラの胸（心臓の上）に置かれ、平らな裏に死者の書の第30B章の呪文が刻まれる。死後に心臓を量られるとき、心臓が持ち主に不利な証言をしないように願うものだった（調査 文化 S56）。"
         }
       ]
     }

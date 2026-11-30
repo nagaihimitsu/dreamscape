@@ -212,27 +212,27 @@
   "memories": {
     "eg_cairo_date_nmec_memory": {
       "titleJa": "パスポールの王",
-      "descriptionJa": "王のミイラの部屋で、声を落とした。三千年たっても、引っ越しは書類だった。"
+      "descriptionJa": "王のミイラの部屋で、静けさの番の人を笑わせてしまった。三千年たっても、引っ越しは書類だった。"
     },
     "eg_cairo_date_muizz_street_memory": {
-      "titleJa": "二つの誓いの通り",
-      "descriptionJa": "夜のムイッズ通り。誓いを果たすために人を無理に働かせた話を聞いて、彼女は「約束って、守ればいいってものでもないね」と言った。"
+      "titleJa": "通りがかりの運び手",
+      "descriptionJa": "夜のムイッズ通りを、長い布の両端を持って南の門まで歩いた。誓いで建った病院の前で、自分たちも通りがかりで働かされていると気づいた。"
     },
     "eg_cairo_date_azhar_park_memory": {
-      "titleJa": "がれきの丘",
-      "descriptionJa": "何百年もがれきを捨ててきた丘の公園。掘っていたら、ごみの山の下から、昔の城壁が出てきたという。"
+      "titleJa": "がれきに一本",
+      "descriptionJa": "何百年分のがれきの丘を、庭師の代わりに掘った。穴の底から出た器のかけらと一緒に、苗木を一本植えた。"
     },
     "eg_cairo_date_sound_and_light_memory": {
-      "titleJa": "語らされるスフィンクス",
-      "descriptionJa": "夜の台地で、光に照らされたスフィンクスが三人の王の話を語った。誰かに語らせるより、自分の言葉で、と彼女は言った。"
+      "titleJa": "スフィンクスの答え",
+      "descriptionJa": "夜の台地のショーで、隣の席のサルマがスフィンクスに質問をした。鼻はどこ？　答えたのは、座席の後ろの{heroine_name}だった。"
     },
     "eg_luxor_date_hatshepsut_memory": {
-      "titleJa": "付けひげの女王",
-      "descriptionJa": "王の力の印を着けた女王の像。着けたかったのか、着けなければいけなかったのか。"
+      "titleJa": "付けひげの命令",
+      "descriptionJa": "坂の下の土産物屋の、紐の付いた付けひげ。上の段の女王の像と同じあごで、彼女は一つだけ命令を出した。"
     },
     "eg_luxor_date_memnon_memory": {
-      "titleJa": "石に耳をすます",
-      "descriptionJa": "朝に声を出したという石の前で、二人で黙って耳をすました。聞こえたのは、畑の風の音だけ。"
+      "titleJa": "聞こえなかった、と書いた",
+      "descriptionJa": "メムノンの巨像の前で、茶売りのガマールの帳面に一行書いた。聞こえなかった。スプーンを鳴らしたのは、{heroine_name}だった。"
     },
     "eg_luxor_date_balloon_memory": {
       "titleJa": "死者の岸の上の朝",
@@ -247,8 +247,8 @@
       "descriptionJa": "ナイルのファルーカで、風を受けて上り、流れに任せて戻った。風が止んだとき、{heroine_name}は舵を持ってみたいと自分から言った。"
     },
     "eg_cairo_date_tower_memory": {
-      "titleJa": "突き返された塔",
-      "descriptionJa": "夜のカイロタワーの上で、{heroine_name}が、意地で建てたと伝えられる塔の話をした。下には、川と街の灯りが広がっていた。"
+      "titleJa": "小銭の塔",
+      "descriptionJa": "カイロタワーの回る食堂で、{heroine_name}が知らない老紳士の向かいに座ってしまった夜。勘定を突き返すと、彼は小銭で卓の上に塔を建てた。"
     }
   }
 }

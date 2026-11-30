@@ -117,7 +117,7 @@ INCLUDE modules.ink
 }
 { cond("episode eg_luxor_main_karnak"):
     # speaker: heroine
-    川の向こうの、門がいくつも並んでるの、カルナックだよね。アブドゥさん、もうスカラベのまわりを歩いてるかな
+    川の向こうの、門がいくつも並んでるの、カルナックだよね。アブドゥさん、もう、あの日陰に座ってるかな
 }
 # speaker: narrator
 上がってからも、マナールはときどき小さな声で数えていた。燃料の目盛り。風の向き。ほかの気球との間。
@@ -202,7 +202,7 @@ INCLUDE modules.ink
 * [見つけっこ：三つとも、こちらが先に見つけた # option: all_you]
     # speaker: heroine
     # reaction: heroine,surprised,sweat
-    巨像も、神殿も、手を振ってた子も。……ずるい、全部先に言われた
+    巨像も、神殿も、手を振ってた子も。……もう、全部先に言われた
     # speaker: narrator
     下の子に手を振り返すと、子どもは跳びはねて、もっと大きく手を振った。
 * [見つけっこ：彼女と分けあって見つけた # option: together]

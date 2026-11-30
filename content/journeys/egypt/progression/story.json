@@ -3,7 +3,7 @@
   "flags": [
     {
       "id": "eg_cairo_rana_called",
-      "noteJa": "イブン・トゥールーンの推理クイズCで、ラナが婚約者に自分で電話し「会って話したい」と言った（推理クイズの終わりの選択肢で、どれを選んでも立つ）"
+      "noteJa": "イブン・トゥールーンの推理クイズCで、ラナが、今夜発つ友だちモナに自分から電話をかけた（推理クイズの終わりの選択肢で、どれを選んでも立つ）"
     },
     {
       "id": "eg_luxor_tut_tomb_entered",
@@ -15,7 +15,15 @@
     },
     {
       "id": "eg_luxor_yusuf_returned",
-      "noteJa": "ルクソールのフィナーレで、ユースフが一時間たたずに祖母のところへ走って戻った（いつも立つ。エピローグで読む）"
+      "noteJa": "ルクソールのフィナーレで、ユースフが神殿の前へ馬車で迎えに戻った（いつも立つ）"
+    },
+    {
+      "id": "eg_luxor_temple_stayed",
+      "noteJa": "ルクソールのフィナーレで、彼女が神の誕生の部屋に「あと少し」残り、急いでいたザイナブを遅らせた（ルクソールのエピローグで、彼女がユースフの母に謝る）"
+    },
+    {
+      "id": "eg_luxor_temple_lectured",
+      "noteJa": "ルクソールのフィナーレで、彼女が「あと少し」を頼み、ザイナブが待つ間に神の誕生の壁を最後まで説明した（ルクソールのエピローグで、ザイナブも一緒に謝る）"
     },
     {
       "id": "eg_luxor_train_quarrel",
@@ -27,11 +35,15 @@
     },
     {
       "id": "eg_cairo_haggled",
-      "noteJa": "ハーン・ハリーリの香油の店で、彼女が自分で値段を言って値切った（360で買った）。路地のアフワ・カイロの布の店・SNS・告白のデートで読む"
+      "noteJa": "ハーン・ハリーリの真鍮の工房で、彼女が自分で値段を言って値切った（本筋の終わりの選択のどれでも立つ。買ったか・断られたかは eg_cairo_declined_perfume と eg_cairo_haggled_up で分ける）。路地のアフワ・カイロの布の店・カイロの地点のひと言が読む"
     },
     {
       "id": "eg_cairo_declined_perfume",
-      "noteJa": "ハーン・ハリーリで、香油の小瓶を彼女が「いまはいいです」と断った（単位4が立てる。告白のデートが、香油を持っているかの代わりに読む）"
+      "noteJa": "ハーン・ハリーリの真鍮の工房で、150まで値切ったあと、彼女が買わずに小皿を返した（ID は前の香油の稿のまま。真鍮の小皿 eg_cairo_brass_dish を持っていない印。告白のデートが皿のひと言を出すか、路地のアフワの噂がどれかを決める）"
+    },
+    {
+      "id": "eg_cairo_haggled_up",
+      "noteJa": "ハーン・ハリーリで、下がりすぎた値段を、彼女が自分から上げて値切り直し、300で買った（路地のアフワの噂が読む）"
     },
     {
       "id": "eg_cairo_her_invitation",
@@ -44,6 +56,14 @@
     {
       "id": "eg_luxor_scarab_walked",
       "noteJa": "カルナック神殿で、彼女が聖なる池のスカラベのまわりを自分で七回歩いた（ギザの告白のデートで読む）"
+    },
+    {
+      "id": "eg_luxor_beard_dare",
+      "noteJa": "ハトシェプスト女王葬祭殿のデートで、彼女が言い出した賭け（ひげを着けたまま上まで行って戻る）を続けた（同じデートの帰り道で読む）"
+    },
+    {
+      "id": "eg_luxor_scarab_eight",
+      "noteJa": "カルナック神殿で、七回を数えるミニゲームの数えがずれ、彼女が自分で決めて八回目を歩いた（八回まわる客が増える。出口のスカラベの屋台が読む）"
     },
     {
       "id": "eg_cairo_train_class_elite",
@@ -84,6 +104,50 @@
     {
       "id": "eg_cairo_tarek_told_her",
       "noteJa": "ダハシュールで、ターレクがメンフィスで言い間違えたことを、彼女が自分で、そっと本人に伝えた"
+    },
+    {
+      "id": "eg_cairo_tower_lights_her",
+      "noteJa": "カイロタワーのデートの灯りの勝負で、三つとも彼女が先に見つけた（同じデートの中で、彼女の怒り方を変える）"
+    },
+    {
+      "id": "eg_cairo_tower_lights_you",
+      "noteJa": "カイロタワーのデートの灯りの勝負で、三つとも主人公が先に見つけた（同じデートの中で、彼女の怒り方を変える）"
+    },
+    {
+      "id": "eg_cairo_tower_sided_munir",
+      "noteJa": "カイロタワーのデートで、主人公が「ムニールさんに、ごちそうになろう」と言った（同じデートの中で、勘定の後の一言を変える）"
+    },
+    {
+      "id": "eg_cairo_tower_took_wallet",
+      "noteJa": "カイロタワーのデートで、主人公が「ここは自分が払います」と財布を出した（同じデートの中で、勘定の後の一言を変える）"
+    },
+    {
+      "id": "eg_caper_covered_otto",
+      "noteJa": "心臓のスカラベの通し線で、オットーの行き先を、マーガレットかハリソンに言わなかった（ギザ・ルクソールの宿のテラスで立つ。カイロの宿のロビーが読む）"
+    },
+    {
+      "id": "eg_caper_took_fee",
+      "noteJa": "大エジプト博物館へのタクシーで、マーガレットの前金を受け取った（カイロの宿のロビーが読む）"
+    },
+    {
+      "id": "eg_caper_margaret_doubt",
+      "noteJa": "大エジプト博物館へのタクシーで、書類が嘘だったらとマーガレットに問うた（カイロの宿のロビーが読む）"
+    },
+    {
+      "id": "eg_caper_asked_otto",
+      "noteJa": "ルクソールの宿のテラスで、オットーに「運び屋のことも、この人に教えて」と頼んだ（カイロの宿のロビーで、オットーが写真の裏の追伸で答える）"
+    },
+    {
+      "id": "eg_caper_credited_harrison",
+      "noteJa": "カイロの宿のロビーで、警察に、ハリソンが測った穴のことを話した（同じ場面の後の一言が読む）"
+    },
+    {
+      "id": "eg_caper_credited_margaret",
+      "noteJa": "カイロの宿のロビーで、警察に、書類が嘘だとマーガレットの名前で話した（同じ場面の後の一言が読む）"
+    },
+    {
+      "id": "eg_caper_credited_otto",
+      "noteJa": "カイロの宿のロビーで、警察に、盗まれた物を返す人から来たと話し、オットーの名刺を渡した（同じ場面の後の一言が読む）"
     }
   ],
   "people": [
@@ -92,21 +156,22 @@
       "cityId": "cairo",
       "nameJa": "デミアナ",
       "titleJa": "聖画の店の娘",
-      "descriptionJa": "吊り下げ教会の階段の上で、父の描いた聖画に金を貼っていた。祖母の言い伝えの続きを、自分の言葉で話してくれた。"
+      "descriptionJa": "吊り下げ教会の階段の上で、父の描いた聖画に金を貼っていた。祈る人を撮ってしまった彼女に、言い伝えの続きを、今日は話さなかった。",
+      "callJa": "若い女性"
     },
     {
       "id": "eg_rana",
       "cityId": "cairo",
       "nameJa": "ラナ",
-      "titleJa": "婚約したばかりの人",
-      "descriptionJa": "イブン・トゥールーン・モスクの隣の家の井戸に、婚約者の顔が映らなかったと言っていた。しるしより先に、電話をかけた。"
+      "titleJa": "見送りに行けない人",
+      "descriptionJa": "今夜シドニーへ発つ友だちに「どっちでもいいでしょ」と言ってしまった。搭乗口の友だちに、二十秒で三回、言い直した。"
     },
     {
       "id": "eg_yahya",
       "cityId": "cairo",
       "nameJa": "ヤヒヤ",
-      "titleJa": "跡を消せない修復家",
-      "descriptionJa": "大エジプト博物館で古い物の修理をしている。手帳に描くのは、人の手だけ。"
+      "titleJa": "手の絵を描く修復家",
+      "descriptionJa": "大エジプト博物館で古い物の修理をしている。手帳に描くのは、人の手だけ。像の耳の裏の鉛筆の字も、手として写した。"
     },
     {
       "id": "eg_edmund",
@@ -122,14 +187,14 @@
       "nameJa": "ユースフ",
       "callJa": "御者",
       "titleJa": "馬車の御者",
-      "descriptionJa": "ルクソール駅前の馬車の御者。馬の名前はカーター。約束を重ねてしまう。"
+      "descriptionJa": "ルクソール駅前の馬車の御者。馬の名前はカーター。思いこんだら、聞き返さずに走りだす。姉はルクソール神殿で働いている。"
     },
     {
       "id": "eg_zaynab",
       "cityId": "luxor",
       "nameJa": "ザイナブ",
-      "titleJa": "ユースフの祖母",
-      "descriptionJa": "西の岸に住む、口の悪い祖母。神殿のことは、全部知っている。"
+      "titleJa": "ルクソール神殿の係の人",
+      "descriptionJa": "ユースフの姉。大学でこの神殿のことを習った。話しはじめると止まらないので、急ぐ日は、説明の代わりに問いを出す。"
     },
     {
       "id": "eg_samir",
@@ -143,8 +208,15 @@
       "cityId": "cairo",
       "nameJa": "サイード",
       "callJa": "老人",
-      "titleJa": "店を閉める時計屋",
-      "descriptionJa": "シタデルの時計塔の下で、止まった針に懐中時計を合わせていた老人。城の坂の下の時計屋を、五十二年やってきた。"
+      "titleJa": "聞きこみをする時計屋",
+      "descriptionJa": "シタデルの時計塔の下で、時刻を聞いては人の目を見ていた時計屋。あの塔の時計が動いたことがあるのかを、まだ確かめている。"
+    },
+    {
+      "id": "eg_cairo_citadel_guard",
+      "cityId": "cairo",
+      "nameJa": "警備の老人",
+      "titleJa": "見晴らしの台の警備員",
+      "descriptionJa": "シタデルの城壁の上で、お茶とラジオのそばに座っている。心づけがもらえそうな話ほど、身ぶりが大きい。"
     },
     {
       "id": "eg_amal",
@@ -165,9 +237,9 @@
       "id": "eg_mahmoud",
       "cityId": "cairo",
       "nameJa": "マフムード",
-      "callJa": "香油の店の主人",
-      "titleJa": "値切られたい香油の店の主人",
-      "descriptionJa": "ハーン・ハリーリで四十年、香油の店をしている。値切ってくる客とだけ話す、と言う。"
+      "callJa": "工房の主人",
+      "titleJa": "半値より下げたことのない真鍮の職人",
+      "descriptionJa": "ハーン・ハリーリで、ひげが黒かったころから真鍮の皿を打つ工房をしている。客が来ても槌を止めない。値切られても言い値の半分より下では売らないのが自慢。言った値段は引っこめない。"
     },
     {
       "id": "eg_karim",
@@ -178,12 +250,37 @@
       "descriptionJa": "ハーン・ハリーリの路地の、小さなアフワの給仕。客の話を全部覚えていて、短くまとめて返す。"
     },
     {
+      "id": "eg_hamza",
+      "cityId": "cairo",
+      "nameJa": "ハムザ",
+      "callJa": "板をかついだ少年",
+      "titleJa": "真鍮の板の卸の息子",
+      "descriptionJa": "ハーン・ハリーリの真鍮の板の卸の息子。板の束を肩にかついで路地を走り、先月の分の代金を取り立てる。板の値段を大声で言ってしまう。"
+    },
+    {
+      "id": "eg_cairo_ahwa_regular",
+      "cityId": "cairo",
+      "nameJa": "隣の卓の客"
+    },
+    {
       "id": "eg_hanan",
       "cityId": "cairo",
       "nameJa": "ハナーン",
       "callJa": "布の店の女主人",
       "titleJa": "ムイッズ通りの布の店の主人",
       "descriptionJa": "ムイッズ通りの脇道で、ガラベーヤを売っている。客に、自分の顔ではなく鏡を見なさいと言う。"
+    },
+    {
+      "id": "eg_cairo_tailor",
+      "cityId": "cairo",
+      "nameJa": "仕立て屋",
+      "descriptionJa": "ムイッズ通りの南、ズワイラ門の下の小さな仕立て屋。裸電球の下でミシンを踏む。ハナーンが毎晩、通りがかりに何か運ばせてくるのを知っている。"
+    },
+    {
+      "id": "eg_cairo_azhar_gardener",
+      "cityId": "cairo",
+      "nameJa": "庭師",
+      "descriptionJa": "アズハル公園の年配の庭師。腰が痛い日も、今日じゅうに一本植えると決めたら植える。花壇を掘るたびに出てくるがれきを見て、丘の物は丘に、と言う。"
     },
     {
       "id": "eg_cairo_karkade_seller",
@@ -234,7 +331,7 @@
       "cityId": "luxor",
       "nameJa": "アブドゥ",
       "titleJa": "カルナック神殿の番人",
-      "descriptionJa": "毎朝、聖なる池のスカラベのまわりを七回歩く番人。娘はカイロの病院の看護師。"
+      "descriptionJa": "聖なる池のスカラベの前で、客の七回を大声で数える番人。話を盛る。直されると、もっと盛る。"
     },
     {
       "id": "eg_hasan",
@@ -258,6 +355,27 @@
       "descriptionJa": "カルナック神殿の出口の道ばたで、小さな石のスカラベを売っている。客の指がどれに戻るかを見ている。"
     },
     {
+      "id": "eg_luxor_temple_guard",
+      "cityId": "luxor",
+      "nameJa": "門の係",
+      "titleJa": "ルクソール神殿の門の係",
+      "descriptionJa": "ルクソール神殿の門に立つ年配の係。同僚のザイナブのところへ、弟が客を連れてくるのを、毎日見ている。"
+    },
+    {
+      "id": "eg_luxor_yusuf_mother",
+      "cityId": "luxor",
+      "nameJa": "ユースフの母",
+      "titleJa": "ユースフとザイナブの母",
+      "descriptionJa": "息子が呼んだ客のために、朝から鳩を詰めて待っていた。"
+    },
+    {
+      "id": "eg_luxor_beard_seller",
+      "cityId": "luxor",
+      "nameJa": "土産物屋",
+      "titleJa": "坂の下の土産物屋",
+      "descriptionJa": "ハトシェプスト女王葬祭殿の坂の下で、紐の付いた付けひげを売っている。売り込みの口上が長い。"
+    },
+    {
       "id": "eg_luxor_cloth_seller",
       "cityId": "luxor",
       "nameJa": "布屋の主人",
@@ -275,9 +393,9 @@
       "id": "eg_mustafa",
       "cityId": "cairo",
       "nameJa": "ムスタファ",
-      "callJa": "制服の老人",
-      "titleJa": "元ラムセス駅の駅員",
-      "descriptionJa": "ラムセス駅に四十二年勤めた元駅員。南行きの夜行列車を、新しい上エジプト駅のホームから見送っている。"
+      "callJa": "新聞売りの老人",
+      "titleJa": "駅の新聞売り",
+      "descriptionJa": "子どものころから、ラムセス駅前の王の足もとで新聞を売ってきた。売っている新聞に手紙を出し続けて十一年。ホームで会った二人を、やっと来た記者だと思った。"
     },
     {
       "id": "eg_hatem",
@@ -285,7 +403,21 @@
       "nameJa": "ハーテム",
       "callJa": "青年",
       "titleJa": "碑文を写す大学院生",
-      "descriptionJa": "サッカラの周壁の前で、光が変わる前に、彫られた扉を鉛筆で写していた大学院生。"
+      "descriptionJa": "サッカラの周壁の前で、寝そべって彫られた扉を写していた大学院生。団体の質問への答えを壁の陰からささやき、彼女に伝えさせた。"
+    },
+    {
+      "id": "eg_cairo_saqqara_shirt_man",
+      "cityId": "cairo",
+      "nameJa": "Tシャツの男",
+      "titleJa": "サッカラの団体の客",
+      "descriptionJa": "包帯を巻いたミイラの絵のTシャツで、映画の悪役の墓を探しに来た。ここへ来たのは映画のせいだ、と笑った。"
+    },
+    {
+      "id": "eg_cairo_saqqara_girl",
+      "cityId": "cairo",
+      "nameJa": "女の子",
+      "titleJa": "Tシャツの男の娘",
+      "descriptionJa": "サッカラで、イムホテプはいい人かと、開かない扉のわけを質問した。"
     },
     {
       "id": "eg_ashraf",
@@ -300,7 +432,7 @@
       "cityId": "cairo",
       "nameJa": "ターレク",
       "titleJa": "運転手兼ガイド",
-      "descriptionJa": "ダハシュールとメンフィスへの日帰りツアーの運転手兼ガイド。番号を振った説明のカードを、四十二枚持っている。"
+      "descriptionJa": "ダハシュールとメンフィスへの日帰りツアーの運転手兼ガイド。番号を振った説明のカードを、三十七枚持っている。"
     },
     {
       "id": "eg_abbas",
@@ -315,43 +447,152 @@
       "cityId": "luxor",
       "nameJa": "ワーエル",
       "titleJa": "娘と旅する銀行員",
-      "descriptionJa": "アレクサンドリアの銀行員。ハトシェプスト女王葬祭殿で、娘と英語のクイズを出し合っていた。娘の質問を、初めて最後まで聞いた。"
+      "descriptionJa": "アレクサンドリアの銀行員。娘と英語のクイズを出し合って旅をしている。問題文を二回読んでから答える。娘の四十二問目は、最後まで聞いた。"
     },
     {
       "id": "eg_nour",
       "cityId": "luxor",
       "nameJa": "ヌール",
+      "callJa": "女の子",
       "titleJa": "ワーエルの娘",
-      "descriptionJa": "九歳。父と英語のクイズを出し合いながら旅をしている。女王の像を見上げて「考えとく」と言った。"
+      "descriptionJa": "九歳。父と英語のクイズを出し合いながら旅をしている。問題の途中で答えるので、速いが、よく外す。女王の像を見上げて「考えとく」と言った。"
     },
     {
       "id": "eg_rasha",
       "cityId": "luxor",
       "nameJa": "ラシャ",
-      "titleJa": "西岸の村の小学校の先生",
-      "descriptionJa": "職人の村の跡で、子どもたちに劇の稽古をつけていた先生。子どもに向ける声と、大人に向ける声が違う。",
-      "callJa": "先生らしい女の人"
+      "titleJa": "西岸の村の素人劇団の座長",
+      "descriptionJa": "職人の村の跡で、村の劇団の稽古をつけていた座長。客に向ける声と、役者に向ける声が違う。役者たちに座り込まれた。",
+      "callJa": "座長らしい女の人"
     },
     {
       "id": "eg_khaled",
       "cityId": "luxor",
       "nameJa": "ハーリド",
-      "titleJa": "劇の稽古をしていた男の子",
-      "descriptionJa": "ラシャ先生の学校の男の子。十歳。図書室の本を、先生より先に読んでしまう。",
+      "titleJa": "ラシャの息子",
+      "descriptionJa": "十歳。村の劇団の小道具の係。村の図書室の本を、母より先に読んでしまう。",
       "callJa": "男の子"
     },
     {
       "id": "eg_deir_children",
       "cityId": "luxor",
-      "nameJa": "子どもたち",
-      "titleJa": "ラシャ先生の学校の子どもたち"
+      "nameJa": "役者たち",
+      "titleJa": "村の素人劇団の役者たち"
     },
     {
       "id": "eg_petra",
       "cityId": "cairo",
       "nameJa": "ペトラ",
       "titleJa": "元図書館の司書",
-      "descriptionJa": "セラペウムの入口で、回廊を見つけた人の日誌を探していた。亡くなった夫の書類の箱を、帰ったら開ける。……たぶん、と言った。"
+      "descriptionJa": "セラペウムの入口で、回廊を見つけた人の日誌を探していた。返却本から出た持ち主不明の予定表の「セラペウム」に、理由を一つ、推定で書き足した。"
+    },
+    {
+      "id": "eg_cairo_museum_gardener",
+      "cityId": "cairo",
+      "nameJa": "イドリース",
+      "callJa": "ほうきの男",
+      "titleJa": "博物館の前庭の掃除係",
+      "descriptionJa": "タハリールの博物館の前庭で、マリエットの墓を毎朝掃いている。墓の上に置かれた紙は、ごみとして片づける。呪いの本に名前は載せない。"
+    },
+    {
+      "id": "eg_munir",
+      "cityId": "cairo",
+      "nameJa": "ムニール",
+      "callJa": "老紳士",
+      "titleJa": "勘定を払いたがる老紳士",
+      "descriptionJa": "カイロタワーの回る食堂で、一人でお茶を飲んでいた。突き返された小銭で、卓の上に塔を建てた。"
+    },
+    {
+      "id": "eg_hadeel",
+      "cityId": "cairo",
+      "nameJa": "ハディール",
+      "callJa": "若い修復家",
+      "titleJa": "古い糊を外したい修復家",
+      "descriptionJa": "大エジプト博物館の若い修復家。像の耳の古い糊を外したいと、三週間ヤヒヤと言い合っている。"
+    },
+    {
+      "id": "eg_salma",
+      "cityId": "cairo",
+      "nameJa": "サルマ",
+      "callJa": "女の子",
+      "titleJa": "スフィンクスに質問がある女の子",
+      "descriptionJa": "音と光のショーの隣の席で、手のひらに書いてきた質問を、スフィンクスに向かって叫んだ七歳。"
+    },
+    {
+      "id": "eg_salma_grandfather",
+      "cityId": "cairo",
+      "nameJa": "サルマのおじいさん",
+      "titleJa": "ショーの間ずっと寝ていた人"
+    },
+    {
+      "id": "eg_raafat",
+      "cityId": "cairo",
+      "nameJa": "ラアファト",
+      "callJa": "部屋の番の人",
+      "titleJa": "王のミイラの部屋の番",
+      "descriptionJa": "国立エジプト文明博物館の、王のミイラの部屋の番。静かにしてもらうのが仕事で、パスポートの質問を毎日数えている。"
+    },
+    {
+      "id": "eg_gamal",
+      "cityId": "luxor",
+      "nameJa": "ガマール",
+      "callJa": "茶売りの老人",
+      "titleJa": "帳面を持つ茶売り",
+      "descriptionJa": "メムノンの巨像の向かいの木の下で、お茶を売る。客に、石の声が聞こえたかどうかを帳面に書かせる。"
+    },
+    {
+      "id": "eg_otto",
+      "cityId": "cairo",
+      "nameJa": "オットー",
+      "callJa": "白いカーネーションの男",
+      "titleJa": "怪盗紳士",
+      "descriptionJa": "盗むのは、盗まれた物だけ。返す先は、持ち主の土地。ギザでは写真屋、ルクソールの宿では添乗員だった。「持ち主のもとへ。——O.B.」の名刺を残す。"
+    },
+    {
+      "id": "eg_margaret",
+      "cityId": "cairo",
+      "nameJa": "マーガレット",
+      "callJa": "鹿撃ち帽の女の人",
+      "titleJa": "保険の調査員",
+      "descriptionJa": "依頼ごとに雇われる保険の調査員。かばんの紐の穴一つから、何が起きたかを言い当てる。書類どおりの物を書類どおりの所へ戻せば、報酬が出る。"
+    },
+    {
+      "id": "eg_harrison",
+      "cityId": "luxor",
+      "nameJa": "ハリソン",
+      "callJa": "つば広の帽子の男",
+      "titleJa": "冒険家",
+      "descriptionJa": "調査隊の測量係。崖の谷あいの盗掘の穴に、夜に一人で下りて測った。蛇は大嫌いだが、それでも下りる。物は、出た穴の記録と一緒に帰すものだと言う。"
+    },
+    {
+      "id": "eg_cairo_caper_driver",
+      "cityId": "cairo",
+      "nameJa": "運転手",
+      "titleJa": "大エジプト博物館へのタクシーの運転手",
+      "descriptionJa": "知らない人が後ろの席に乗りこんできても、黙って自分の道を走った。"
+    },
+    {
+      "id": "eg_cairo_caper_officer",
+      "cityId": "cairo",
+      "nameJa": "警察の人",
+      "titleJa": "宿に来た警察の人",
+      "descriptionJa": "夜のカイロの宿に呼ばれて、緑の石のスカラベを受け取った。裏の字を照明にかざしてから、名前の欄を指さした。"
+    },
+    {
+      "id": "eg_luxor_duke",
+      "cityId": "luxor",
+      "nameJa": "デューク",
+      "callJa": "カウボーイの帽子の男",
+      "titleJa": "イリノイ州カルナックの農家",
+      "descriptionJa": "アメリカのカルナック村（人口四百三十）から、名前の親の神殿に、手縫いの横断幕を届けに来た。村の二百五十周年の行進の、正装のまま。"
+    },
+    {
+      "id": "eg_luxor_nagwa",
+      "cityId": "luxor",
+      "nameJa": "ナグワ",
+      "callJa": "飲み物売りの女の人",
+      "titleJa": "カルナックの入口の飲み物売り",
+      "descriptionJa": "カルナック神殿の入口の日陰で、冷たい水と炭酸を売っている。うちのあたりも、カルナック。"
     }
   ],
   "conditions": {
@@ -362,6 +603,33 @@
         },
         {
           "outfit": "eg_galabeya_loose"
+        }
+      ]
+    },
+    "eg_caper_two_seen": {
+      "all": [
+        {
+          "encounterSeen": "eg_cairo_caper_sphinx"
+        },
+        {
+          "any": [
+            {
+              "encounterSeen": "eg_cairo_caper_taxi"
+            },
+            {
+              "encounterSeen": "eg_luxor_caper_terrace"
+            }
+          ]
+        }
+      ]
+    },
+    "eg_caper_knows_belly": {
+      "any": [
+        {
+          "encounterSeen": "eg_luxor_caper_terrace"
+        },
+        {
+          "encounterSeen": "eg_luxor_karnak_scarab_stall"
         }
       ]
     }
