@@ -235,6 +235,7 @@ INCLUDE modules.ink
     # speaker: heroine
     # reaction: heroine,shy,blush
     壁、薄いね。……寝る前に、ノックしてもいい？　二回なら、おやすみの合図
+    -> single_knock ->
 - else:
     # speaker: heroine
     # emotion: smile
@@ -243,6 +244,30 @@ INCLUDE modules.ink
 # speaker: narrator
 しばらくして、壁の向こうから、軽い音が二つ聞こえた。
 -> END
+// ───── 壁ごしのノック（2026-11-30）。ミニゲーム「壁ごしのノック」（# minigame: train_knock）。段階3以上の分かれ道だけ。
+// 彼女が壁をたたき、主人公が同じ数・同じ間で返す。途中でサミールが扉を三回たたく（返さない）。
+// 噛み合いの選択ではない（場面の中の遊び）。結果の選択肢に関係値は付けない（docs/13 4.4）。どの結果でも、サミールの一言の後、「しばらくして、壁の向こうから……」へ戻る。おまかせは answered。
+= single_knock
+# speaker: narrator
+自分の個室に入って、扉を閉める。薄い壁の向こうで、{heroine_name}が荷物を置く音がした。
+# speaker: narrator
+# minigame: train_knock auto answered
+こつ、と壁が鳴った。二回では、終わらなかった。
+* [ノック：彼女のノックを、同じ間で返した # option: answered]
+    # speaker: narrator
+    こちらも壁をたたき返す。同じ数、同じ間で。壁の向こうで、くすっと笑う気配がした。
+* [ノック：間がずれて、うまく返せなかった # option: mixed_up]
+    # speaker: narrator
+    返したつもりの音が、ずれた。壁の向こうで、小さく息をのむ気配がする。
+* [ノック：返さずに、壁の向こうの音を聞いていた # option: silent]
+    # speaker: narrator
+    返さずにいると、壁の向こうは、少しのあいだ静かになった。
+-
+# speaker: eg_samir
+失礼いたしました。三回は、急ぎの用です。……朝食のお時間を、お伝えし忘れておりました
+# speaker: narrator
+サミールの足音が、廊下の向こうへ遠ざかっていった。
+->->
 = seat_night
 # speaker: narrator
 座席の車両は、もう明かりが落とされていた。前の席から、誰かの寝息が聞こえる。
