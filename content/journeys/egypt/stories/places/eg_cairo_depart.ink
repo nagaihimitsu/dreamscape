@@ -477,6 +477,9 @@ INCLUDE modules.ink
     # speaker: narrator
     返さずにいると、壁の向こうは、少しのあいだ静かになった。
 -
+# speaker: narrator
+# se: door_knock
+そのとき、今度は扉が三回たたかれた。
 # speaker: eg_samir
 失礼いたしました。三回は、急ぎの用です。……朝食のお時間を、お伝えし忘れておりました
 # speaker: narrator
