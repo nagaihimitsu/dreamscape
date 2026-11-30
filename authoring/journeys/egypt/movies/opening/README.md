@@ -2,7 +2,7 @@
 
 「旅をはじめる」を押したときに流れる15秒の動画（`content/journeys/egypt/public/assets/movies/eg_opening.mp4`）を作った元のファイルです。ゲームはこのフォルダを読み込みません。
 
-- 2026-11-29 にゲームに入れました（`manifest.json` の `openingMovie`。写真7枚と音楽1曲を `credits` に書いた）。ゲームの動画は、下の「作り直す」の命令で作ったもの（CRF 25、4,268,493 バイト。全編で灯りが動くので、インド編の上限 2.99MB には収めず、`--max-samples 8 --step 3 --crf 24 --max-bytes 4500000` で作った。sha256 は `sources.json` の `movieFile`）。
+- 2026-11-29 にゲームに入れました（`manifest.json` の `openingMovie`。写真7枚と音楽1曲を `credits` に書いた）。ゲームの動画は、下の「作り直す」の命令で作ったもの（CRF 25、4,316,375 バイト。全編で灯りが動くので、インド編の上限 2.99MB には収めず、`--max-samples 8 --step 3 --crf 24 --max-bytes 4500000` で作った。sha256 は `sources.json` の `movieFile`）。
 
 - 案はユーザーと決めた「ナイルをさかのぼる、太陽の一日」（2026-11-29）。
 - 絵は描いていません。実物の写真と文字と、緯度・経度から引いた線を、コードで1枚の canvas に組み立てて動画にします。インド編（[golden_triangle/movies/opening](../../../golden_triangle/movies/opening/README.md)）と同じ作り方で、動画を作る命令（`src/render.mjs`）はインド編のものを元にしています。

@@ -165,8 +165,8 @@
   ],
   "movieFile": {
     "path": "content/journeys/egypt/public/assets/movies/eg_opening.mp4",
-    "sha256": "c360e9eeed1f1a0d76c9a419e42c77c05e33a9ad186a903b6f95725eaff8ab28",
-    "bytes": 4268493,
-    "crf": 25
+    "sha256": "7e2f671ec3be18c0c8c71f90614d05195a2ea0d4670a7538ca0d26fa080ea4a7",
+    "bytes": 4316375,
+    "crf": 25.0
   }
 }
