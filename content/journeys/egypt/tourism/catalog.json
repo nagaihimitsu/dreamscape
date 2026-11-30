@@ -622,6 +622,24 @@
         "eg_clue_luxor_deir_village",
         "eg_clue_luxor_deir_scribe"
       ]
+    },
+    {
+      "id": "cairo_serapeum",
+      "cityId": "cairo",
+      "nameJa": "セラペウム",
+      "nameEn": "Serapeum of Saqqara",
+      "descriptionJa": "サッカラの砂の下の、聖なる牛アピスの墓の回廊。入口で、ドイツから来た女性が手帳をめくっている。",
+      "imageAssetId": "eg_img_cairo_saqqara",
+      "guideStoryId": "places/eg_cairo_serapeum.eg_cairo_serapeum_guide",
+      "battleId": "eg_cairo_special_c_serapeum",
+      "observation": false,
+      "clueIds": [
+        "eg_clue_cairo_serapeum_flood",
+        "eg_clue_cairo_serapeum_diary_lent",
+        "eg_clue_cairo_serapeum_apis",
+        "eg_clue_cairo_serapeum_coffins",
+        "eg_clue_cairo_serapeum_mariette_grave"
+      ]
     }
   ],
   "clues": [
@@ -1977,6 +1995,110 @@
           "checkedAt": "2026-11-30",
           "claimType": "interpretation",
           "claimJa": "仕事場の書記が、職人の休みを毎日、小さなかけらに書き留めていたらしい（原文「A scribe at the worksite most likely jotted down the worker’s absence on smaller fragments on a daily basis」）。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_serapeum_flood",
+      "landmarkId": "cairo_serapeum",
+      "kind": "document",
+      "titleJa": "ブーラークの洪水",
+      "descriptionJa": "マリエットは、記録の多くを本にしないまま残した。その多くは1878年、ナイルの水がブーラークの博物館にあふれたときに失われた。",
+      "factId": "eg_fact_cairo_serapeum_flood",
+      "relatedQuestionIds": [
+        "eg_cairo_serapeum_lost_notes"
+      ],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Serapeum of Saqqara",
+          "url": "https://en.wikipedia.org/wiki/Serapeum_of_Saqqara",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "「Mariette left most of his notes unpublished.」その多くは「got destroyed when the Nile flooded the Museum of Egyptian Antiquities at Boulaq in 1878」。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_serapeum_diary_lent",
+      "landmarkId": "cairo_serapeum",
+      "kind": "document",
+      "titleJa": "返されなかった日誌",
+      "descriptionJa": "セラペウムの発掘の日誌の原本は、エジプト学者のウジェーヌ・グレボーが借りて、返さなかった。",
+      "factId": "eg_fact_cairo_serapeum_diary_lent",
+      "relatedQuestionIds": [
+        "eg_cairo_serapeum_lost_notes"
+      ],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Serapeum of Saqqara",
+          "url": "https://en.wikipedia.org/wiki/Serapeum_of_Saqqara",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "発掘の日誌の原本は、グレボーが借りて返さなかった：「the original diary of the excavations was borrowed by Eugène Grébaut but never returned」。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_serapeum_apis",
+      "landmarkId": "cairo_serapeum",
+      "kind": "document",
+      "titleJa": "アピスの牛",
+      "descriptionJa": "この地下の回廊に葬られたのは、聖なる牛アピス。メンフィスの神プタハの化身とされ、アピスはいつも1頭だけだった。死ぬと手厚く葬られ、次のアピスが探された。",
+      "factId": "eg_fact_cairo_serapeum_apis",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+          "title": "Saqqara",
+          "url": "https://egymonuments.gov.eg/en/archaeological-sites/saqqara",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "セラペウムは、第18王朝からプトレマイオス朝までアピスの牛を葬った地下の回廊。アピスはプタハの化身とされ「there was only ever one Apis Bull at a time」。死ぬと手厚く葬られ、次のアピスが探された。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_serapeum_coffins",
+      "landmarkId": "cairo_serapeum",
+      "kind": "document",
+      "titleJa": "石の棺",
+      "descriptionJa": "回廊の脇の部屋に置かれた石の棺は、ふたを除いても、一つ約40トンある。",
+      "factId": "eg_fact_cairo_serapeum_coffins",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Serapeum of Saqqara",
+          "url": "https://en.wikipedia.org/wiki/Serapeum_of_Saqqara",
+          "checkedAt": "2026-11-30",
+          "claimType": "documented_fact",
+          "claimJa": "大回廊の石の棺は「weigh around 40 tonnes (88,000 lb), excluding their lids which are about half as heavy」。"
+        }
+      ]
+    },
+    {
+      "id": "eg_clue_cairo_serapeum_mariette_grave",
+      "landmarkId": "cairo_serapeum",
+      "kind": "document",
+      "titleJa": "マリエットの墓",
+      "descriptionJa": "マリエットは、生涯をかけて集めた品々のそばに葬られることを望んだ。いまはタハリールのエジプト考古学博物館の庭に眠る。",
+      "factId": "eg_fact_cairo_serapeum_mariette_grave",
+      "relatedQuestionIds": [],
+      "region": null,
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "title": "Egyptian Museum",
+          "url": "https://en.wikipedia.org/wiki/Egyptian_Museum",
+          "checkedAt": "2026-11-29",
+          "claimType": "documented_fact",
+          "claimJa": "1902年に移転が終わり、マリエットの墓は「in accordance with his wish to be buried among the artifacts he had spent much of his life collecting」博物館の庭へ移された。"
         }
       ]
     }

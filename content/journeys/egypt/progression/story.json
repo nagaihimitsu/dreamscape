@@ -341,6 +341,13 @@
       "cityId": "luxor",
       "nameJa": "子どもたち",
       "titleJa": "ラシャ先生の学校の子どもたち"
+    },
+    {
+      "id": "eg_petra",
+      "cityId": "cairo",
+      "nameJa": "ペトラ",
+      "titleJa": "元図書館の司書",
+      "descriptionJa": "セラペウムの入口で、回廊を見つけた人の日誌を探していた。亡くなった夫の書類の箱を、帰ったら開ける。……たぶん、と言った。"
     }
   ],
   "conditions": {

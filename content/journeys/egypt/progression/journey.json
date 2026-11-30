@@ -202,6 +202,13 @@
       "titleJa": "私たちは飢えている",
       "descriptionJa": "王の墓を造った職人の村の跡で、小学校の先生が子どもたちに劇の稽古をつけている。最後は、みんなで王に頭を下げる場面だ。",
       "actionLabelJa": "デイル・エル＝メディーナへ行く"
+    },
+    {
+      "battleId": "eg_cairo_special_c_serapeum",
+      "requiredEpisodeIds": [],
+      "titleJa": "日誌のない回廊",
+      "descriptionJa": "サッカラの砂の下、聖なる牛の回廊の入口で、ドイツから来た女性が手帳の一節を探している。",
+      "actionLabelJa": "セラペウムへ行く"
     }
   ]
 }

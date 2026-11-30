@@ -103,6 +103,12 @@
       "fallback": "neutral",
       "imageAssetId": "eg_img_cairo_egyptian_museum"
     },
+    "eg_bg_cairo_serapeum": {
+      "nameJa": "セラペウム",
+      "captionJa": "カイロ・ギザ ／ サッカラのセラペウム",
+      "fallback": "neutral",
+      "placeJa": "セラペウム"
+    },
     "eg_bg_cairo_dahshur": {
       "nameJa": "ダハシュールの屈折ピラミッド",
       "captionJa": "カイロ・ギザ ／ ダハシュールの屈折ピラミッド",
