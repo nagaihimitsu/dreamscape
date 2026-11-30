@@ -499,6 +499,7 @@ INCLUDE modules.ink
 # photo: gt_album_j132 # photo_caption: 指のすきまから
 プージャーはけらけら笑い、いとこたちを呼びに戻っていった。
 # speaker: narrator
+# emotion: shy
 彼女は両手で顔を覆い、それから、指のすきまからこちらを見た。
 # speaker: heroine
 # emotion: smile

@@ -76,6 +76,8 @@ INCLUDE modules.ink
     スミトラーの店に戻ると、軒の布が、また少し入れ替わっていた。
     # speaker: gt_sumitra
     また来たね。値段は、変わってないよ
+    # speaker: narrator
+    スミトラーは、この前のクルタを、もう一度軒から下ろした。
 - else:
     # speaker: narrator
     # term: gt_term_kurta
