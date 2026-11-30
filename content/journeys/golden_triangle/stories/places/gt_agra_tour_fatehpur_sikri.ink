@@ -106,9 +106,14 @@ INCLUDE modules.ink
         # voice: gt_agra_tour_morning_003
         名前が大事な人も、いると思うけどな
     }
-    # speaker: gt_samir
-    # voice: gt_agra_tour_morning_samir_005
-    お二人きりで。なるほど、ロマンチックです
+    { cond("tour gt_agra_tour_fatehpur_sikri by web"):
+        # speaker: gt_samir
+        車は乗り合いでも、見て回るのは、お二人で。なるほど、ロマンチックです
+    - else:
+        # speaker: gt_samir
+        # voice: gt_agra_tour_morning_samir_005
+        お二人きりで。なるほど、ロマンチックです
+    }
     # speaker: narrator
     帳面の上で、サミールのペンが、妙に楽しそうに動いた。
 }
@@ -178,9 +183,9 @@ INCLUDE modules.ink
     # speaker: narrator
     後ろの席の二人は、チェンナイから来たスンダルとパドマだと名乗った。今日は、同じ車でシークリーを回るのだという。
     # speaker: heroine
-    # reaction: heroine,exasperated,sweat
+    # reaction: heroine,surprised,sweat
     # voice: gt_agra_tour_morning_013
-    ……二人で見て回りたい、って、さっき言ったばかりなのに
+    乗り合いって、もっと黙って乗るものだと思ってた。……中も、ご一緒ですか？
     # speaker: gt_padma
     # cutin: name
     あら、見て回るのは、お二人でどうぞ。車の中だけ、四人なの
@@ -434,7 +439,7 @@ HORN OK PLEASE。
 # speaker: heroine
 # emotion: smile
 # voice: gt_agra_tour_out_shared_006
-二人きりじゃ、なくなっちゃったけど……この車で、よかったかも
+二人きりの車じゃないけど……この車にして、よかったかも
 -> END
 
 // 【ツアー】out の後（+1）：着いた所。ヴィノードは母の家へ。見学の前（観光案内の最初の眺めの前なので、町の様子は書かない）
