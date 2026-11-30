@@ -14,7 +14,7 @@ import { t } from "../i18n";
  * The title screen, shown while there is no game (GameApp's): the journey's title art in the colour of the device's time
  * of day, the lead, a save that cannot be opened (`problem`: what it is, what can be done, its 保存データを消去する and,
  * when the list has something, 古い保存データの整理), the journey's choice and its offline lines (`journeyChoice`), the
- * journey's slots (`saveSlots`), the start (names and difficulty) and 出典・権利の一覧. Display only: GameApp keeps the
+ * journey's slots (`saveSlots`), the start (names, difficulty and 「操作の案内を見る」) and 出典・権利の一覧. Display only: GameApp keeps the
  * state and decides what each press does.
  */
 export function TitleScreen({ art, problem, journeyChoice, saveSlots, start, autoSave, onCredits }: {
@@ -37,6 +37,8 @@ export function TitleScreen({ art, problem, journeyChoice, saveSlots, start, aut
     player: string; heroine: string; onPlayer: (name: string) => void; onHeroine: (name: string) => void;
     playerRef?: Ref<HTMLInputElement>;
     difficulty: Difficulty; onDifficulty: (difficulty: Difficulty) => void; journeyId: string;
+    /** 「操作の案内を見る」 (2026-11-30): the guide over the first free time (usePlayGuide). */
+    guide: boolean; onGuide: (on: boolean) => void;
     onBegin: (event: FormEvent) => void;
   };
   /** 「ゲームの進行を自動保存する」 (the start's words and the problem's advice follow it). */
@@ -93,6 +95,10 @@ export function TitleScreen({ art, problem, journeyChoice, saveSlots, start, aut
         <TitleNameFields player={start.player} heroine={start.heroine} onPlayer={start.onPlayer} onHeroine={start.onHeroine}
           playerRef={start.playerRef} />
         <DifficultyFields value={start.difficulty} onChange={start.onDifficulty} journeyId={start.journeyId} initialOpen={start.difficultyOpen} />
+        <label className="play-guide-choice">
+          <input type="checkbox" name="playGuide" checked={start.guide} onChange={(event) => start.onGuide(event.target.checked)} />
+          {t("操作の案内を見る")}
+        </label>
         <button
           className="primary"
           data-testid="title-start"

@@ -248,6 +248,7 @@
   --ds-layer-cutin: 30; /* (in a quiz) 「Quiz」 and the reasoning cut-ins */
   --ds-layer-map-control: 1000; /* (on a map) its controls, over the map's own panes */
   --ds-layer-map-note: 1001; /* (on a map) the way to a place, over its controls */
+  --ds-layer-guide: 1800; /* 操作の案内 over free time and its top band */
   --ds-layer-arrival: 1900; /* a city's arrival */
   --ds-layer-stamp: 1940; /* a chapter's stamp */
   --ds-layer-title-card: 1950; /* a story's title card, the packing */
@@ -726,6 +727,25 @@ h3 {
   list-style: none;
   font-size: var(--ds-text-note);
   color: var(--ds-ink);
+}
+/* The title's 「操作の案内を見る」 (2026-11-30): a checkbox and its words in one 44-px row, as the fold's summary above it. */
+.name-form .play-guide-choice {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  min-height: var(--ds-press-small);
+  font-size: var(--ds-text-note);
+  letter-spacing: 0;
+  color: var(--ds-ink);
+  cursor: pointer;
+}
+.name-form .play-guide-choice input {
+  flex: none;
+  width: var(--ds-icon);
+  height: var(--ds-icon);
+  min-height: 0;
+  margin: 0;
+  padding: 0;
 }
 .name-form .difficulty-fields > summary::-webkit-details-marker {
   display: none;

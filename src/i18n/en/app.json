@@ -474,5 +474,6 @@
   "乗り物": "Transport",
   "別名：{alias}": "Also called: {alias}",
   "徒歩": "On foot",
-  "歩いて移動中": "Walking"
+  "歩いて移動中": "Walking",
+  "操作の案内を見る": "Show how to play"
 }

@@ -64,6 +64,7 @@ import { useNameReading } from "../features/journey/useNameReading";
 import { nameOrDefault } from "../domain/player-names";
 import { useTravelEffects } from "./useTravelEffects";
 import { useJourneyMoments } from "./useJourneyMoments";
+import { usePlayGuide } from "./usePlayGuide";
 import { useItemShowLeave } from "./useItemShowLeave";
 import { JourneyHud } from "./JourneyHud";
 import { hudView } from "./hud-view";
@@ -336,6 +337,8 @@ export function GameApp({
   const [heroine, setHeroine] = useState(initialTitle?.heroine ?? game?.heroineName ?? "");
   // The title's difficulty for a new journey (2026-11-19).
   const [difficulty, setDifficulty] = useState<Difficulty>(initialTitle?.difficulty ?? DEFAULT_DIFFICULTY);
+  // The title's 「操作の案内を見る」 (2026-11-30): unchecked at first, for whoever wants it.
+  const [guideWanted, setGuideWanted] = useState(initialTitle?.guide ?? false);
   // The reading of the player's name, captured as it is typed in the title's and the settings' forms (nothing shows it).
   const titleReading = useNameReading(initialTitle?.reading);
   const settingsReading = useNameReading(game?.playerNameReading);
@@ -349,6 +352,7 @@ export function GameApp({
     const playerName = nameOrDefault(player, balance.defaultPlayerName);
     const heroineName = nameOrDefault(heroine, balance.defaultHeroineName);
     const reading = titleReading.read(playerName);
+    playGuide.arm(guideWanted);
     // A journey with an opening movie plays it first (not in Debug); the game starts when it ends, so its first scene
     // (the arrival's title, its sounds) is not run under the movie.
     const movie = isDebug ? undefined : getJourney(journeyId)?.openingMovie;
@@ -409,6 +413,7 @@ export function GameApp({
     if (!game) return;
     playSe("ui_confirm");
     setConfirmAgain(null);
+    playGuide.arm(false);
     const movie = isDebug ? undefined : getJourney(journeyId)?.openingMovie;
     introTiming.current = debugOn ? startIntroTiming(performance.now(), !!movie) : null;
     const again = { memory };
@@ -428,6 +433,7 @@ export function GameApp({
     forgetNight();
     // The moments waiting belonged to the play before; the loaded game shows its recap. So did Debug's measure.
     moments.restart(true);
+    playGuide.arm(false);
     introTiming.current = null;
     // A load can bring back the same date run (the same scene key): its earlier change is not shown again, nor its photo card.
     setShownChange(null);
@@ -526,6 +532,9 @@ export function GameApp({
   momentsRef.current = moments.committed;
   // Before paint, so a card or notice of the scene under the title card or the art never shows for a frame (momentCovers).
   const covers = moments.titleHolding || travelEffectPlaying;
+  // 操作の案内 over the first free time of a journey started with it, once nothing covers that screen (usePlayGuide).
+  const playGuide = usePlayGuide({ game, screen, noteLabel: note.pages.length ? noteName(note.pages) : null,
+    covered: covers || !!moments.packingScene || !!moments.recapCard || !!opening, reduceMotion: displaySettings.value.reduceMotion });
   useLayoutEffect(() => setMomentCovers(covers), [covers]);
   // ≡メニュー's 「画面の出典」: the photos free time shows (the cards' and a backdrop photo's) and, in free time or on the night
   // screen, the recap card's place photo while it shows (2026-11-15: the card shows no credit of its own).
@@ -654,6 +663,7 @@ export function GameApp({
           </div>
         )}
         {moments.recapCard}
+        {playGuide.guide}
         {/* Only where a line can take a photo: a story scene of a build with album images. Its status region stays mounted
             through the scene, so a new notice is announced. */}
         {conversationActive && albumImages.length > 0 && (
@@ -678,7 +688,7 @@ export function GameApp({
             // (before, a valid save read as unreadable, and the list reads them once).
             saveSlots={saves && journeyReady && <SaveSlotList saves={saves} onChoose={saveLoad.requestSlotSwitch} />}
             start={{ action: waitingStart ? "disabled" : titleActions.start, waiting: !!waitingStart, player, heroine, onPlayer: setPlayer, onHeroine: setHeroine, playerRef: titleReading.ref,
-              difficulty, onDifficulty: setDifficulty, journeyId, onBegin: begin, difficultyOpen: initialTitle?.difficultyOpen }}
+              difficulty, onDifficulty: setDifficulty, journeyId, guide: guideWanted, onGuide: setGuideWanted, onBegin: begin, difficultyOpen: initialTitle?.difficultyOpen }}
             autoSave={displaySettings.value.autoSave} onCredits={() => setCreditsOpen(true)} />
         ) : moments.packingScene ? moments.packingScene : encounter ? (
           <EncounterScreen
