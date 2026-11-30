@@ -10,12 +10,12 @@ import { defineMiniGame } from "../contract";
  * his big stage sigh with a hand on his chest (no wink came before it), and her wink itself bounce a push; at EGP 750 he turns
  * to the shelf behind as if to check his stock, a bluff which a push calls at once (the price drops to 700). At EGP 700 every
  * push bounces: the player takes it. Three bounces and he turns away from the haggler, and so do a long while of nothing and
- * 「彼女に任せる」: she steps in and closes it with a smile (`she_closed`). Taken at 700 without a bounce is `clean_deal`, after
+ * 「任せる」: she steps in and closes it with a smile (`she_closed`). Taken at 700 without a bounce is `clean_deal`, after
  * a bounce or two `ground_deal`. An attitude, not a skill: no rating, no practice, no finish word; and every outcome pays
  * what the story pays. His moods follow the numbers and what the player did, never the seed (docs/13 2.8).
  *
  * Accessibility: 「七百」と言う (64px, middle, the focus starts there), 「これで決める」 with the price on it (64px, right; its
- * name says the price; it works at EGP 700 only, and says why while it does not) and 「彼女に任せる」 (48px, left) sit at the
+ * name says the price; it works at EGP 700 only, and says why while it does not) and 「任せる」 (48px, left) sit at the
  * bottom in thumb reach, Tab between them and Enter or Space presses. The band shows the counter on show, never his mood; a
  * screen reader hears what is happening (his look, her wink) as a live line, so the cue is not only seen: her badge lights
  * and enlarges, she leans in, and his body and words change with each look. With less motion the poses are still (no bob, nod,
@@ -31,7 +31,7 @@ export const galabeyaHaggle = defineMiniGame({
       reaction: { kind: "tease", linesJa: ["ほらね、息を吐く前に肩が下がるの"] } },
     { id: "ground_deal", labelJa: "粘って、七百まで下げた", noteJa: "効かない「七百」を1〜2回言ったが、700まで下げて決めた", finishJa: null,
       reaction: { kind: "laugh", linesJa: ["ふふ、よく粘ったね"] } },
-    { id: "she_closed", labelJa: "彼女が代わって、七百で決まった", noteJa: "3回効かなかった、「彼女に任せる」を押した、何もしなかった、または700の前に決めた。彼女がにこっと笑って七百にした", finishJa: null,
+    { id: "she_closed", labelJa: "彼女が代わって、七百で決まった", noteJa: "3回効かなかった、「任せる」を押した、何もしなかった、または700の前に決めた。彼女がにこっと笑って七百にした", finishJa: null,
       reaction: { kind: "cheer", linesJa: ["七百で、お願いします"] } },
   ],
   defaultAuto: "clean_deal",

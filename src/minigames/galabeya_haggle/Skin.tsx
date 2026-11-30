@@ -168,7 +168,7 @@ export function galabeyaHaggleSkinFor(game: GalabeyaGame): StepPickSkin<Galabeya
     takeJa: "これで決める",
     takeHintJa: "七百まで下がったら、それで決めます。",
     takeDetailJa: (step) => (step >= lastStep ? "EGP 700" : ""),
-    leaveJa: "彼女に任せる",
+    leaveJa: "任せる",
     leaveHintJa: "値切りをやめて、彼女に代わってもらいます。",
     autoJa: "おまかせで値切っています",
     takeOpen: (step) => step >= lastStep,

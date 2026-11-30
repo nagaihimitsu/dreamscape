@@ -36,7 +36,7 @@
 .mg-galabeya-haggle-tags li[data-state="passed"] { opacity: var(--ds-opacity-soft); }
 .mg-galabeya-haggle-tags li[data-state="passed"] .mg-galabeya-haggle-price { text-decoration: line-through 2px var(--galabeya-haggle-strike-line); }
 .mg-galabeya-haggle-tags li[data-state="coming"] { opacity: var(--ds-opacity-faint); }
-.mg-galabeya-haggle-tags li[data-state="now"] { border-color: var(--ds-on-dark); background: var(--ds-dark); }
+.mg-galabeya-haggle-tags li[data-state="now"] { border-color: var(--ds-on-dark); background: var(--ds-dark); color: var(--ds-on-dark); }
 .mg-galabeya-haggle-tags li[data-state="now"] .mg-galabeya-haggle-price { font-size: var(--ds-text-heading); }
 .mg-galabeya-haggle-tags li[data-deal] { border-style: double; }
 

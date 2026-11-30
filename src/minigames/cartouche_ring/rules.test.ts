@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { centreStroke, shapeDragFairness } from "../engines/shape_drag/engine";
+import { centreStroke, shapeDragFairness, shapeOfRecord } from "../engines/shape_drag/engine";
 import { RING_GAME, RING_NUMBERS, ringAuto, ringClearanceOf, ringGame, ringOutcomeOf, ringRules, type RingOutcome } from "./rules";
 
 const OUTCOMES: RingOutcome[] = ["closed_ring", "wobbly_ring", "open_ring"];
@@ -42,6 +42,19 @@ describe("the cartouche ring's rules", () => {
     expect(ringOutcomeOf(0.05, RING_NUMBERS)).toBe("closed_ring");
     expect(ringOutcomeOf(0.01, RING_NUMBERS)).toBe("wobbly_ring");
     expect(ringOutcomeOf(-0.01, RING_NUMBERS)).toBe("open_ring");
+  });
+
+  it("softens the loop round for the drawing without moving its reach far, and marks its bar at the far end", async () => {
+    const { ringBar, softLoop } = await import("./Skin");
+    const record = [centreStroke(0, 0.5), centreStroke(180, 0.5), centreStroke(270, 0.5), centreStroke(90, 0.5)];
+    const points = shapeOfRecord(record, RING_GAME.tuning, RING_GAME.classifier).points;
+    const soft = softLoop(points);
+    expect(soft.length).toBeGreaterThan(points.length);
+    const reach = (list: readonly { x: number; y: number }[]) => Math.max(...list.map((point) => Math.hypot(point.x, point.y)));
+    expect(reach(soft)).toBeGreaterThan(reach(points) * 0.85);
+    expect(reach(soft)).toBeLessThanOrEqual(reach(points) + 1e-6);
+    expect(ringBar(points)).not.toBeNull();
+    expect(softLoop([])).toEqual([]);
   });
 
   it("is a fair play for the engine", () => {

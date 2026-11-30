@@ -14,7 +14,7 @@ import {
 // (a push lands: his price comes down a step). At EGP 750 he also turns to look at the shelf behind as if to check his
 // stock (a bluff: a push then calls it and the price drops at once). At EGP 700 he has nothing left to give (every push
 // bounces): the player takes it. Three bounces and he turns away from the haggler (the heroine steps in and closes it
-// with a smile), and so does a long while of nothing, or 「彼女に任せる」. Time alone never lowers a price; the heroine's
+// with a smile), and so does a long while of nothing, or 「任せる」. Time alone never lowers a price; the heroine's
 // wink is looks and a cue, never rules (his moods follow the numbers, never the seed: docs/13 2.8). Pure.
 
 export type GalabeyaOutcome = "clean_deal" | "ground_deal" | "she_closed";
@@ -78,7 +78,7 @@ function bouncesOf(record: StepPickRecord, tuning: StepPickTuning): number {
 
 /**
  * The outcome of a record: taken at EGP 700 without a bounce, taken at 700 after a bounce or two, else (his patience gone,
- * 「彼女に任せる」, a long while of nothing, a take before 700) she closes it. The price is the story's whatever the outcome.
+ * 「任せる」, a long while of nothing, a take before 700) she closes it. The price is the story's whatever the outcome.
  */
 export function galabeyaOutcomeOf(record: StepPickRecord, tuning: StepPickTuning): GalabeyaOutcome {
   const ending = stepPickEnding(record, tuning);

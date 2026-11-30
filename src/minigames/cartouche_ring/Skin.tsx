@@ -19,6 +19,45 @@ type FieldProps = ShapeDragFieldProps<RingParams, RingOutcome>;
 const NAME_FIT = 0.88;
 const NAME_SIZE = 0.074;
 
+/** How the loop is softened for the drawing: rays round its middle, and how many are averaged each side, a few times over. */
+const SOFT = { rays: 72, reach: 2, passes: 2 } as const;
+
+/**
+ * The loop as drawn: its radius round the middle, each averaged with its neighbours, so a loop of a few straight sides
+ * reads as a brush stroke's round curve. The drawing only, never the rules (which read the loop's own corners). The shape is
+ * convex and centred, so every ray from the middle meets it once.
+ */
+export function softLoop(points: readonly ShapePoint[]): ShapePoint[] {
+  if (points.length < 3) return [...points];
+  const cross = (a: ShapePoint, b: ShapePoint) => a.x * b.y - a.y * b.x;
+  let radii = Array.from({ length: SOFT.rays }, (_, ray) => {
+    const angle = (ray / SOFT.rays) * Math.PI * 2;
+    const way = { x: Math.cos(angle), y: Math.sin(angle) };
+    let far = 0;
+    points.forEach((a, index) => {
+      const b = points[(index + 1) % points.length];
+      const side = { x: b.x - a.x, y: b.y - a.y };
+      const denominator = cross(way, side);
+      if (Math.abs(denominator) < 1e-12) return;
+      const t = cross(a, side) / denominator;
+      const u = cross(a, way) / denominator;
+      if (t > 0 && u >= -1e-9 && u <= 1 + 1e-9) far = Math.max(far, t);
+    });
+    return far;
+  });
+  for (let pass = 0; pass < SOFT.passes; pass++) {
+    radii = radii.map((_, ray) => {
+      let sum = 0;
+      for (let step = -SOFT.reach; step <= SOFT.reach; step++) sum += radii[(ray + step + SOFT.rays) % SOFT.rays];
+      return sum / (SOFT.reach * 2 + 1);
+    });
+  }
+  return radii.map((radius, ray) => {
+    const angle = (ray / SOFT.rays) * Math.PI * 2;
+    return { x: Math.cos(angle) * radius, y: Math.sin(angle) * radius };
+  });
+}
+
 /** The loop's bar: at its far end from the middle, across the loop (board offsets). */
 export function ringBar(points: readonly ShapePoint[]): { x1: number; y1: number; x2: number; y2: number } | null {
   if (points.length < 3) return null;
@@ -66,7 +105,7 @@ export function ringSkinFor(game: RingGame): ShapeDragSkin<RingParams, RingOutco
     const kit = useMiniGameKit();
     const live = useRef(kit);
     live.current = kit;
-    const path = useMemo(() => shapePath(view.points), [view.points]);
+    const path = useMemo(() => shapePath(softLoop(view.points)), [view.points]);
     const bar = useMemo(() => ringBar(view.points), [view.points]);
     const corners = useMemo(() => ringCornerClearances(view.points, game), [view.points]);
     const decided = view.outcome !== null;
