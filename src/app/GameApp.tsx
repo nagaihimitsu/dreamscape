@@ -13,6 +13,7 @@ import { rentTransport } from "../domain/transport";
 import { bookTour, cancelTourBooking } from "../domain/tour";
 import { buyOutfit, wearOutfit, wornCostume } from "../domain/outfits";
 import { WornCostumeContext } from "../components/worn-costume";
+import { JapaneseTapContext } from "../components/japanese-tap";
 import { getPlayerDeparture, isJourneyComplete } from "../domain/city-travel";
 import { closeRomanceEnding, enterShop, openOccasion } from "../domain/occasion";
 import { resultExitLabel, screenFor } from "../domain/screen";
@@ -130,7 +131,7 @@ import { sceneClueBook } from "./scene-clue-book";
 import { SaveLoadDialogs } from "./SaveLoadDialogs";
 import { served } from "../components/served";
 
-import { t } from "../i18n";
+import { inEnglish, t } from "../i18n";
 /** 最初の3分の計測's note (Debug mode only): its own chunk, loaded when ゲームの設定 shows it (scripts/dist-guard.ts). */
 const IntroTimingNote = lazy(() => import("./IntroTimingNote"));
 /** Debug's 台詞の声の速さ (Debug mode only): its own chunk, loaded when ゲームの設定 shows it (scripts/dist-guard.ts). */
@@ -578,6 +579,7 @@ export function GameApp({
   const { shownPhotoNotice, printFlight } = photos;
   return (
     <WornCostumeContext.Provider value={game ? wornCostume(game) : undefined}>
+    <JapaneseTapContext.Provider value={inEnglish && displaySettings.value.japaneseOnTap}>
     <PhotoShowContext.Provider value={photos.photoShowCue}>
     <LineCardsContext.Provider value={lineCards.cue}>
     <div
@@ -939,6 +941,7 @@ export function GameApp({
     </div>
     </LineCardsContext.Provider>
     </PhotoShowContext.Provider>
+    </JapaneseTapContext.Provider>
     </WornCostumeContext.Provider>
   );
 }

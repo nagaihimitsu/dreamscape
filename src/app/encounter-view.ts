@@ -60,6 +60,7 @@ export function encounterScreenView(game: GameState, encounter: EncounterOnScree
       encounterPerson && { nameJa: encounterPerson.nameJa, ...(encounterPerson.titleJa ? { titleJa: encounterPerson.titleJa } : {}) },
       storyState.people),
     text: activeEncounter.frame.text,
+    ...(activeEncounter.frame.japanese ? { japanese: activeEncounter.frame.japanese } : {}),
     delivery: activeEncounter.frame.delivery,
     voiceId: activeEncounter.frame.voiceId,
     seId: activeEncounter.frame.seId,

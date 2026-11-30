@@ -19,6 +19,8 @@ export const TRANSLATED_TAGS = ["photo_caption", "past", "title", "where", "hint
 /** The tags the English stories leave out: the Japanese under an English line, and the Japanese voices (no voice in English). */
 const DROPPED_TAGS = new Set(["translation", "voice"]);
 const EMPHASIS_TAGS = new Set(["em", "em_shake"]);
+/** The tag the English stories give a translated line: its Japanese (src/content/tags.ts reads it into the frame's `japanese`). */
+export const JAPANESE_TAG = "ja";
 
 const englishLine = z.object({
   /** Who says it (the `# speaker:` before it; npm run english:sync writes it for a story line, content:build does not read it). */
@@ -157,7 +159,7 @@ const formatTags = (tags: readonly { key: string; value: string }[]) =>
 
 /**
  * A story's source with its lines and text tags in English (`table`; a text without English stays Japanese), without
- * `# translation:` and `# voice:`. An `# em:` or `# em_shake:` whose English is not in its line's English is left out
+ * `# translation:` and `# voice:`, each translated line with its Japanese as `# ja:`. An `# em:` or `# em_shake:` whose English is not in its line's English is left out
  * (`droppedEmphasis` counts them): the line is shown without it.
  */
 export function englishInkSource(source: string, table: ReadonlyMap<string, string>): { source: string; droppedEmphasis: number } {
@@ -185,14 +187,22 @@ export function englishInkSource(source: string, table: ReadonlyMap<string, stri
   };
   const out = lines.map((parts, index) => {
     const inner = parts.inner.flatMap(english(index));
-    const tags = parts.tags.flatMap(english(index));
     const words = parts.text ? texts[index] : "";
+    // A line said in English keeps its Japanese as `# ja:` (2026-11-30: 「日本語訳あり」 shows it when the line is tapped).
+    // Not a choice's (its brackets), and not a line whose Japanese holds a `#` (it would read as a tag).
+    const japanese = parts.text && words !== parts.text && !parts.prefix.endsWith("[") && !parts.text.includes("#")
+      ? [{ key: JAPANESE_TAG, value: parts.text }] : [];
+    // After a divert a tag would swallow it: such a line's Japanese goes on a tag line of its own just before it (Ink gives
+    // a tag line to the next line), unless the line opens a gather or has a label (the tag would join the weave before).
+    const diverted = parts.suffix.includes("->");
+    const tags = [...parts.tags.flatMap(english(index)), ...(diverted ? [] : japanese)];
+    const before = diverted && japanese.length && !parts.prefix.trim() ? `${formatTags(japanese)}\n` : "";
     // A choice's own tags stay in its brackets (after its words, as written).
-    const before = `${parts.prefix}${words}`;
-    const innerTags = inner.length ? `${/[\s[]$/u.test(before) ? "" : " "}${formatTags(inner)}` : "";
-    const body = `${before}${innerTags}${parts.suffix}`;
-    if (!tags.length) return body;
-    return body.trim() ? `${body.trimEnd()} ${formatTags(tags)}` : `${body}${formatTags(tags)}`;
+    const said = `${parts.prefix}${words}`;
+    const innerTags = inner.length ? `${/[\s[]$/u.test(said) ? "" : " "}${formatTags(inner)}` : "";
+    const body = `${said}${innerTags}${parts.suffix}`;
+    if (!tags.length) return `${before}${body}`;
+    return `${before}${body.trim() ? `${body.trimEnd()} ${formatTags(tags)}` : `${body}${formatTags(tags)}`}`;
   });
   return { source: out.join("\n"), droppedEmphasis };
 }
