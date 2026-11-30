@@ -139,6 +139,8 @@ const IntroTimingNote = lazy(() => import("./IntroTimingNote"));
 const DebugVoiceRate = lazy(() => import("./DebugVoiceRate"));
 /** Debug's 撮影の形 (Debug mode only): its own chunk, loaded when ゲームの設定 shows it (scripts/dist-guard.ts). */
 const DebugShotSetting = lazy(() => import("./DebugShotSetting"));
+/** Debug's 旅行予算を足す (Debug mode on in normal play only): its own chunk, loaded when ≡メニュー opens it (scripts/dist-guard.ts). */
+const DebugBudgetDialog = lazy(() => import("./DebugBudget"));
 // Dialogs opened from a button, each its own file, loaded when first opened (the title page and the scenes do not need
 // them; LazyDialog shows nothing while one loads and says so if it cannot be loaded). 旅の記録's are in RecordsDialogs.tsx,
 // 「古い保存データの整理」 in SaveLoadDialogs.tsx.
@@ -267,6 +269,7 @@ export function GameApp({
     freeTimeReturn.current = nextFreeTimeReturn(freeTimeReturn.current, game, journeyId, debugOn);
   }, [game, journeyId, debugOn]);
   const [confirmReturn, setConfirmReturn] = useState(false);
+  const [debugBudget, setDebugBudget] = useState(false);
   // The second tap of a double tap that starts or ends a story scene must not press the next
   // screen or read the new scene on (story-scene-change.ts).
   const storyScene = storySceneOnScreen(game);
@@ -640,6 +643,7 @@ export function GameApp({
         }}
         onWearOutfit={wear}
         onReturnToFreeTime={debugMarks && canReturnToFreeTime(freeTimeReturn.current, game, journeyId, debugOn) ? () => setConfirmReturn(true) : undefined}
+        onDebugBudget={debugMarks && !isDebug ? () => setDebugBudget(true) : undefined}
       />}
       {game && <JourneyStage game={game} cityJa={currentCity!.city.nameJa} reasoning={!!reasoningRule} landmarkId={currentLandmarkId}
         idle={!!idle} nextStoryBattle={nextStoryBattle} />}
@@ -913,6 +917,9 @@ export function GameApp({
         action="戻る" settlePresses onCancel={() => setConfirmReturn(false)} onAction={returnToFreeTime}>
         <p>この出来事で変わったことは、すべて元に戻ります。</p>
       </ConfirmDialog>}
+      {debugBudget && game && debugOn && <Suspense fallback={null}>
+        <DebugBudgetDialog game={game} replace={replaceForDebug} onClose={() => setDebugBudget(false)} />
+      </Suspense>}
       {settings && game && <SettingsDialog game={game} display={displaySettings} learning={learning}
         readAloudAvailable={readAloudAvailable} vibrationAvailable={vibrationAvailable}
         names={active || game.activeEncounter || game.activeBattle || game.activeTourism || game.activeEpilogue ? null : {

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createGame } from "../domain/game";
 import { hasActiveScene } from "../domain/game-state-schema";
 import { beginTravelEvent } from "../domain/travel-game";
-import { debugBudgetFloor, debugBudgetStep, setDebugBudget } from "./debug-edits";
+import { debugBudgetFloor, debugBudgetStep, setDebugBudget } from "./debug-budget";
 
 // Debug's 旅行予算 (2026-12-01 「Debugモードで旅行の代金がなくなってもプレイできるようにして欲しい」).
 describe("Debug's 旅行予算", () => {
