@@ -971,12 +971,12 @@ INCLUDE modules.ink
 # images: gt_sns_dubey_microphone gt_sns_dubey_platform
 三十年の放送、本日終了いたします
 
-// ミーナ（同窓会の名簿・淡い色のサリー）。古い集合写真の中の、笑っていない青年は誰とも言わない。
+// ミーナ（同窓会の名簿・淡い色のサリー）。古い集合写真は、四十年前に日本の大学から来た留学生たちと撮ったもの。真ん中で腕を組む、笑っていない青年は誰とも言わない。
 === gt_past_meena_reunion ===
 # post: gt_meena
 # past: 先月
 # images: gt_sns_meena_class_photo gt_sns_meena_address_book
-同窓会の名簿、作っています
+同窓会の名簿、作っています。四十年前、日本から来た留学生の分も
 
 === gt_past_meena_sarees ===
 # post: gt_meena
@@ -1099,7 +1099,7 @@ INCLUDE modules.ink
 # past: 先週
 # images: gt_sns_porter_four_cases
 # where: ニューデリー駅
-仲間が、頭に四つ。負けた
+新入りが、初日からこれ。おれの初日は二つだった
 
 === gt_past_porter_break ===
 # post: gt_delhi_porter
@@ -1160,8 +1160,8 @@ INCLUDE modules.ink
 # post: gt_delhi_scam_young_man
 # past: 先月
 # images: gt_sns_scam_youth_umbrella gt_sns_scam_youth_wet_shoes
-# where: ニューデリー駅前
-雨の日も、同じ角でご案内
+# where: コルカタのハウラー駅前
+デリーに来る前。雨の日も、駅前でご案内
 
 // ベストの男（駅の「係」の名乗りのまま）。
 === gt_past_scam_vest_radio ===
