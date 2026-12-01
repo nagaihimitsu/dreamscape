@@ -62,7 +62,7 @@
 7. **表情は、顔と体の形で書く**。感情の語（surprised など）だけにしない。出にくい表情は、同じ場面の別の瞬間に替える（6.3）。
 8. **画角は人数で決める**。3人以上は全身か膝から上。腰から上は2人まで。`close-up` の語は使わない（6.2）。
 9. **字の出やすい物は、なるべく画面に出さない**。出すときは色・模様・形だけを書く（6.4）。
-10. **1つの文につき種を2つ以上作って選ぶ**（3章）。書き方は1通り（文で書く。09 の A の形）にする。
+10. **種は1つ**（3章）。うまくいかなければ、種を増やさずプロンプトごと書き直す。書き方は1通り（文で書く。09 の A の形）にする。
 
 ## 3. 生成の設定
 
@@ -76,10 +76,10 @@
 | 大きさ | 1344×896（3:2。アルバムも SNS も枠は 3:2） |
 | 負のプロンプト | 空（cfg 1.0 では効かない） |
 | 参照画像 | 使わない（文だけで作る） |
-| 種 | `batch_size` 2。表情が決め手の絵と、3人以上の絵は 4 |
+| 種 | `batch_size` 1（どの項目も。2026-12-01 のユーザー判断「種は1つで良い。うまくいかなければプロンプトごとやり直した方が経済的」） |
 | ファイル名 | SaveImage の `filename_prefix` を、依頼ファイルの「ファイル名」の行にする |
 
-送るとき：zip は1つ25MBくらいまでに分けます（約29MBを超えると途中が切れた）。種を2つ以上作ったときは、良いほうだけを送るか、全部を送って点検でこちらが選びます（依頼ファイルの頭に、どちらにするかを書く）。
+送るとき：zip は1つ25MBくらいまでに分けます（約29MBを超えると途中が切れた）。届いた絵は全部送ります。
 
 ## 4. プロンプトの組み立て
 
@@ -141,6 +141,8 @@ The young woman has chin-length bob hair in one even dark brown color with soft 
 | 手の模様（メヘンディ）・腕輪・裸足 | 服の文は替えず、決め手の文に書く（例 `her palms covered in fresh dark-brown henna patterns`・`barefoot on the marble`） |
 
 - バッグは、この文のほかに書きません（ほかの人物やクオッカに移るため）。
+- 座る絵（2026-12-01）：座ると、胸の高い所に掛けたバッグがお腹の前に下がる。座る絵だけ、外見の文の `a small slim black crossbody sling bag worn high across her chest` を外し、決め手の文に `her small slim black sling bag lies on the seat beside her` と1度だけ書く（置く所は場面に合わせる）。
+- 立った腰から上の絵（2026-12-01）：`worn high across her chest` を `worn high across her chest, its strap crossing her collarbone and the bag resting just below her collar` にする。
 - 立ち絵：`public/assets/characters/heroine/default_01/standing_01/neutral.webp`。
 
 ### 5.3 主人公（クオッカ）
@@ -153,6 +155,7 @@ The quokka is a small anthropomorphic quokka traveler about 95 centimetres tall,
 
 - クオッカの表情が決め手の絵（照れる・固まる・にやりとする）だけ、`, a tiny cat-like smile` を外します。
 - 大きさ：ヒロインの腰まで（2026-11-29 のユーザー判断）。ヒロインの身長は決まっていないので、20代の日本の女性の平均くらいの約158cmと置き、腰の高さ（身長の約6割）から約95cmとした（3歳くらいの子どもの背）。AI は数字だけだと大きさを外しやすいので、数字とヒロインとの比べ方の両方を書く。
+- 大きさを体の関係でも書く（2026-12-01。数字だけでは、彼女の肩から頭まで届く絵が多かった）：決め手の文に、ヒロインがクオッカを見下ろす・話しかけるのにかがむ、など目で分かる形を1つ書く（`she looks down at the quokka`・`she bends down toward the quokka`）。並んで立つときは、クオッカを彼女の半歩前に置く。
 - ヒロインが写らない絵では、`, the top of his head reaching her waist` を `, about the height of a three-year-old child` にします。
 - 持ち物は文に書きません（参考画像のクオッカは何も持たず、リュックも背負っていない）。場面で物を持つときだけ、決め手の文に1度書きます。バッグの話をクオッカの文に書きません（ヒロインのバッグが移る）。
 
@@ -195,6 +198,7 @@ Krea 2 Turbo（cfg 1.0）では、否定の文が効かず、否定した物が�
 - `close-up` の語は、否定でも使いません。顔に寄った絵が要るときは、全身か腰から上で作って、後で切り抜きます（約2/3を切り出して拡大。少しぼやける）。
 - 位置は、人ごとに `On the left, …`・`In the center, …`・`On the right, …` で1度だけ書きます。
 - 群衆や通行人は、`in the background`・`in the distance` と奥にいることを書きます（手前に大きくぼけた人が出た D-053・D-096）。
+- 群衆の服と色を、ヒロインと違うものとして具体的に書きます（2026-12-01。`people` とだけ書くと、白いワンピース・黒いバッグ・ボブの彼女が群衆に並んだ D-091・D-094・J-116・J-128）。例：`local women in bright red and orange saris and men in white kurtas`。人数は書ける数（十人ほど）にし、遠くに置きます。
 
 ### 6.3 表情と動作
 
@@ -223,7 +227,6 @@ Krea 2 Turbo（cfg 1.0）では、否定の文が効かず、否定した物が�
 | お腹を壊した | ベッドの端でお腹を両手で押さえ、前かがみになる／毛布にくるまる |
 | 苦笑い・ため息 | 肩を落とし、片手を額に当てる |
 
-- 表情が大事な絵は、種を4つ作ります。
 - `smile` の語は、笑顔が決め手の絵のほかは使いません（立ち絵の穏やかな微笑みに戻りやすい）。
 
 ### 6.4 字を出さない
@@ -231,33 +234,40 @@ Krea 2 Turbo（cfg 1.0）では、否定の文が効かず、否定した物が�
 - 看板・貼り紙・名札・新聞・地図・封筒・本は、字のような線が出やすい物です。場面に要らなければ書きません。
 - 要るときは、色・模様・形・たたみ方だけを書きます（`brown cardboard boxes`・`a folded newspaper`・`a red and yellow painted board`）。`plain`・`blank` は書きません（字の話題に触れることになる）。
 - 携帯の画面は、写すなら `glowing screen` とだけ書きます。
+- 字の出る面（新聞・暦・帳面・身分証・電池・秤の目盛り・駅の看板・ナンバーの板）は、こちらに向けません（2026-12-01）。たたむ・裏返す・横から見る・遠くに置く、のどれかで書きます（`a newspaper folded in half, seen edge-on`・`an ID card lying face down`）。
 
 ### 6.5 そのほか
 
 - 名所は、名前と、見て分かる形・色・材料を書きます（`the red sandstone Tomb of Mariam-uz-Zamani with its arched entrance`）。名前だけだと別の建物になりやすい（大日時計が黄色い円錐になった J-020）。
 - 物の数が大事なときは、数を1度だけ書きます（`three brown cardboard boxes`）。
+- 古い壁は `smooth` を付けて書きます（2026-12-01。`old plastered walls in faded …` で、壁が絵の具をまだらに置いた質感になった）。例：`smooth pale pink plaster walls`。
 - 1枚を2つ以上のこまに分けたくなる場面（朝ごはんを並べる・見比べる）は、1つの画角の中に並べて書きます（`side by side on the table`）。
 
 ## 7. SNS の写真
 
 SNS の写真は、出会った人が携帯で撮った日常の写真です。画風はアルバムと同じにします（5.1）。
 
-- **写真の文**：画風の文のすぐ後に `Framed like a casual everyday snapshot.` を書きます。手で撮った傾きが要るときは `Framed like a casual everyday snapshot, tilted slightly to the right.`。`smartphone` の語は、携帯が写る絵だけに書きます（携帯そのものが描かれやすい）。
-- **撮った人の目**：視点は、撮った人がどこにいて、どの高さかで書きます（`at a seated person's eye level`・`from about one metre away`）。手だけが写る絵は `First-person view, …`、または「画面の端から腕が入る」（`an arm reaches in from the bottom edge of the frame`）と書きます。
+- **写真の文は書かない**（2026-12-01）：前は画風の文の後に `Framed like a casual everyday snapshot.` を書いていたが、白い縁のプリントを撮った絵（持つ指も写る）が多く出た。`snapshot`・`photo`・`framed`・`print` の語を使わない。手で撮った傾きが要るときは、構図で書く：`The camera is tilted a few degrees to the right.`。`smartphone` の語は、携帯が写る絵だけに書きます（携帯そのものが描かれやすい）。
+- **撮る位置はカメラで書く**（2026-12-01）：前は `at a seated person's eye level`・`Standing at the edge of …` のように人で書いていたが、座った人・立った人の膝や背中・頭が写る絵が多く出た。`person`・`someone`・`seated`・`sitting`・`standing`・`photographer` の語を使わず、カメラの高さ・角度・距離だけを書く（`a low camera angle about seventy centimetres above the ground`・`a high-angle view looking down`・`from about one metre away`）。手だけが写る絵は `First-person view, …`、または「画面の端から腕が入る」（`an arm reaches in from the bottom edge of the frame`）と書きます。
 - **写さないもの**（依頼書の「写さないもの」の行）：文に書きません。顔を枠の外にしたいときは、写る所だけを書きます（`his arm and the chest of his grey shirt reach in from the top edge of the frame`）。撮った本人・ヒロイン・主人公は、項目に写ると書いてあるときだけ書きます。
 - **写る人**：5.4 のとおり 00_characters.txt の en を使います。ふだん着・制服などは服の所だけ替えます。
 - **画面で重なる所**：投稿の写真の左上に顔アイコン、右下に場所の名前が重なります。見どころは真ん中に置き、`in the center of the frame` と書きます。人物ページでは真ん中の約2/3が正方形に切り抜かれます。
 
 ## 8. 依頼ファイルの形
 
-依頼ファイルは、アルバムは `authoring/journeys/<旅行編ID>/album-photos/<番号>_<名前>_krea2.txt`、SNS は `authoring/journeys/<旅行編ID>/art-requests/<日付>-sns-<名前>-krea2.txt` に置きます。頭に次の5行を書き、書き方の説明はこの手引きへのリンクにします（くり返さない）。
+依頼ファイルは、アルバムは `authoring/journeys/<旅行編ID>/album-photos/<番号>_<名前>_krea2.txt`、SNS は `authoring/journeys/<旅行編ID>/art-requests/<日付>-sns-<名前>-krea2.txt` に置きます。頭に次の3行を書きます。
 
 ```text
-<何の写真か>（<枚数>枚）の Krea 2 用プロンプト
-作成: <日付> ／ <都市ごとの枚数>
-書き方: authoring/KREA2_PHOTO_GUIDE.md（<日付>）のとおり。
-生成の設定: 手引きの3章のとおり（1344×896、batch_size 2。★の項目は 4）。filename_prefix は各項目のファイル名。
-送るもの: <良いほうだけ／全部>。zip は25MBくらいまで。
+<何の写真か>（<枚数>枚）
+生成: 1344×896、batch_size 1。filename_prefix は各項目の1行目。
+送るもの: 全部。zip は25MBくらいまで。
+```
+
+- 2026-12-01 のユーザー判断「最重要なのは渡す書類に無駄な言葉が書かれてないか」：作り直しの依頼ファイルは、頭の数行と、各項目の「ファイル名」と「prompt」だけにする（下の短い形）。場面・直す所などの説明は、依頼ファイルに書かず README の結果に書く。
+
+```text
+<ファイル名>
+<英文1つ>
 ```
 
 1項目の形：
@@ -274,7 +284,7 @@ SNS の写真は、出会った人が携帯で撮った日常の写真です。�
   prompt: <英文1つ>
 ```
 
-- 種を4つにする項目は、題の前に ★ を付けます。
+- 種は どの項目も1つ（3章）。★ は付けません。
 - 届いた絵をゲームに入れる手順は、アルバムは [art-requests の README](journeys/golden_triangle/art-requests/README.md) の「アルバムの絵」、SNS は同じ README の SNS の節です（WebP 品質80にして、同じ名前で置く）。
 - 届いたら、結果（直った・一部だけ直った・直っていない）を `album-photos/README.md` に書き足します。
 
