@@ -255,14 +255,12 @@ SNS の写真は、出会った人が携帯で撮った日常の写真です。�
 
 ## 8. 依頼ファイルの形
 
-依頼ファイルは、アルバムは `authoring/journeys/<旅行編ID>/album-photos/<番号>_<名前>_krea2.txt`、SNS は `authoring/journeys/<旅行編ID>/art-requests/<日付>-sns-<名前>-krea2.txt` に置きます。頭に次の5行を書き、書き方の説明はこの手引きへのリンクにします（くり返さない）。
+依頼ファイルは、アルバムは `authoring/journeys/<旅行編ID>/album-photos/<番号>_<名前>_krea2.txt`、SNS は `authoring/journeys/<旅行編ID>/art-requests/<日付>-sns-<名前>-krea2.txt` に置きます。頭に次の3行を書きます。
 
 ```text
-<何の写真か>（<枚数>枚）の Krea 2 用プロンプト
-作成: <日付> ／ <都市ごとの枚数>
-書き方: authoring/KREA2_PHOTO_GUIDE.md（<日付>）のとおり。
-生成の設定: 1344×896、batch_size 2。filename_prefix は各項目のファイル名。
-送るもの: <良いほうだけ／全部>。zip は25MBくらいまで。
+<何の写真か>（<枚数>枚）
+生成: 1344×896、batch_size 2。filename_prefix は各項目の1行目。
+送るもの: 全部。zip は25MBくらいまで。
 ```
 
 - 2026-12-01 のユーザー判断「最重要なのは渡す書類に無駄な言葉が書かれてないか」：作り直しの依頼ファイルは、頭の数行と、各項目の「ファイル名」と「prompt」だけにする（下の短い形）。場面・直す所などの説明は、依頼ファイルに書かず README の結果に書く。
