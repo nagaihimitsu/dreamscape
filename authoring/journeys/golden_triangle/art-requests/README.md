@@ -134,7 +134,7 @@ SNS の写真の Krea 2 の絵が、全部届いた（SNS-01〜36 の36枚と、
 
 ## 2026-12-01-sns-redo-krea2.txt（SNS の写真の作り直し125枚）
 
-上の「SNS の写真：SNS-01〜36 と、過去の投稿208枚」で入れなかった133枚のうち、表情が決め手で出なかった8件（nidhi_bus・kunal_yawn・aman_dawn・sonu_mirror・bride_fiance_swatches・picnic_father_movie・picnic_daughter_lecture・picnic_daughter_grandma。ユーザーが別に作り直す）を除いた125枚。[Krea 2 の手引き](../../../KREA2_PHOTO_GUIDE.md)の 2026-12-01 の決まりで書き直した：写真の文（snapshot）を消した、撮る位置をカメラの高さ・角度で書いた（人の語を使わない）、写る人のいない項目は手前や端を物で埋めた、字の出る面をこちらに向けない、出なかった物の形（釘の本数・国の形のローティー・折れた鼻・割れた腕輪など）を決め手の文の先頭に書いた。ファイルは、頭の3行と各項目のファイル名・英文だけ（ユーザー判断「最重要なのは渡す書類に無駄な言葉が書かれてないか」）。種はどれも2つ。
+上の「SNS の写真：SNS-01〜36 と、過去の投稿208枚」で入れなかった133枚のうち、表情が決め手で出なかった8件（nidhi_bus・kunal_yawn・aman_dawn・sonu_mirror・bride_fiance_swatches・picnic_father_movie・picnic_daughter_lecture・picnic_daughter_grandma。ユーザーが別に作り直す）を除いた125枚。[Krea 2 の手引き](../../../KREA2_PHOTO_GUIDE.md)の 2026-12-01 の決まりで書き直した：写真の文（snapshot）を消した、撮る位置をカメラの高さ・角度で書いた（人の語を使わない）、写る人のいない項目は手前や端を物で埋めた、字の出る面をこちらに向けない、出なかった物の形（釘の本数・国の形のローティー・折れた鼻・割れた腕輪など）を決め手の文の先頭に書いた。ファイルは、頭の3行と各項目のファイル名・英文だけ（ユーザー判断「最重要なのは渡す書類に無駄な言葉が書かれてないか」）。種はどれも1つ。
 
 ## 2026-11-27-sns-delhi.md（SNS の、デリーで出会った人の写真）
 

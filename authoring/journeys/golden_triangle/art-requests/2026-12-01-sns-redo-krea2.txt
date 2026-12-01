@@ -1,5 +1,5 @@
 インド編 SNS の写真の作り直し（125枚）
-生成: 1344×896、batch_size 2。filename_prefix は各項目の1行目。
+生成: 1344×896、batch_size 1。filename_prefix は各項目の1行目。
 送るもの: 全部。zip は25MBくらいまで。
 
 gt_sns_kamla_last_boxes
