@@ -637,7 +637,7 @@ INCLUDE modules.ink
 # past: 去年
 # images: gt_sns_amber_shop_elephants gt_sns_amber_shop_broken_trunk
 # where: jaipur_amber_fort
-象の置物、並べ直した。一頭だけ鼻が折れた
+象の置物、並べ直した。一頭だけ、飾りの房が取れた。こいつは売らない
 
 // 花嫁の祖母（3枚）：窓から見るガンガウルと、向かいの歩道の日傘（ガウラの日傘。名前は知らない）。
 === gt_past_bride_grandmother_gangaur ===
@@ -645,7 +645,7 @@ INCLUDE modules.ink
 # past: 今年の春
 # images: gt_sns_bride_nani_gangaur gt_sns_bride_nani_lattice
 # where: 花嫁の家
-今年のガンガウルも、ここから
+孫と見る、最後のガンガウル。来年は、嫁ぎ先の窓から見るのね
 
 === gt_past_bride_grandmother_parasol ===
 # post: gt_jaipur_bride_grandmother

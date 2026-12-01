@@ -458,7 +458,7 @@ INCLUDE modules.ink
 # post: gt_tanvi
 # past: 去年
 # images: gt_sns_tanvi_green_kurtas gt_sns_tanvi_mirror
-緑のクルタ、三着目。迷わない
+緑のクルタ、三着目。仕立て屋さんが、店の写真を撮るまで渡してくれない
 
 = nikhil
 # speaker: gt_nikhil

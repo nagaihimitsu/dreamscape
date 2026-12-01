@@ -145,6 +145,14 @@ SNS の写真の Krea 2 の絵が、全部届いた（SNS-01〜36 の36枚と、
 
 - 追加（2026-12-01 のユーザー判断）：入れなかった34枚をユーザーが投稿の文と見比べ、28枚を入れた（roohi_metro・suresh_desk・ramkishan_application・monu_zoom_names・nidhi_whistles・suresh_coins・mehr_notes・vimla_full_shade・mukesh_land・student_desk・sweetshop_first_pot・spice_old_print・spice_same_corner・customer_bhature・scam_youth_desk・scam_youth_wet_shoes・scam_vest_radio・bride_umbrellas・gurmeet_third_truck・picnic_daughter_game・sonia_cracked_bat・guard_blackbuck_herd・guard_blackbuck_stare・divya_dome_night・farhana_tired_wrist・shastri_two_phones・nasreen_broken_bangles・pooja_engagement_sweet）。仮の写真のままにしたのは6枚：tanvi_green_kurtas（カメラを構える知らない男）・meena_class_photo（昔のインドの学生に見えない）・porter_four_cases（「頭に四つ」なのに3つ）・scam_youth_umbrella（デリーの駅に見えない）・amber_shop_broken_trunk（鼻が折れていない）・bride_nani_gangaur（知らない若い女性が大きく写る）。
 
+- 追加（2026-12-01 のユーザー判断「文脈自体変えてよね」）：残った6枚は、絵を作り直さず、投稿の文を絵に合わせて書き直して入れた（`stories/posts/<都市>.ink`）。
+  - tanvi_green_kurtas（カメラを構える男）：「緑のクルタ、三着目。仕立て屋さんが、店の写真を撮るまで渡してくれない」。
+  - meena_class_photo（東アジア風の学生と、真ん中で腕を組むインドの青年）：「同窓会の名簿、作っています。四十年前、日本から来た留学生の分も」。腕を組む笑っていない青年は、これまでどおり誰とも言わない（メモに書いた）。
+  - porter_four_cases（荷の数）：「新入りが、初日からこれ。おれの初日は二つだった」。数を言わない。
+  - scam_youth_umbrella（赤い煉瓦の駅と黄色いタクシー）：場所を「コルカタのハウラー駅前」にし、「デリーに来る前。雨の日も、駅前でご案内」。
+  - amber_shop_broken_trunk（鼻が折れていない象と小さな赤い欠片）：「象の置物、並べ直した。一頭だけ、飾りの房が取れた。こいつは売らない」。
+  - bride_nani_gangaur（格子の窓から行列を見る若い女性）：「孫と見る、最後のガンガウル。来年は、嫁ぎ先の窓から見るのね」。若い女性は花嫁（祖母の孫）。
+
 ## 2026-11-27-sns-delhi.md（SNS の、デリーで出会った人の写真）
 
 SNS（[SNS_PLAN.md](../../../SNS_PLAN.md)）の、出会った人の投稿に載せる日常の写真。デリーの常連4人（`stories/posts/delhi.ink` にコメントを書いた人）に1枚ずつ。今あるモヌ・クナールの投稿は、アルバムの絵の使い回し。
