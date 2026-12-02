@@ -4,627 +4,627 @@
     {
       "who": "narrator",
       "ja": "今夜も、彼女が手のひらを差し出してきた。模様は、前に見たときより、ずっと濃くなっている。",
-      "en": ""
+      "en": "Tonight too, she held out her palm. The pattern was much darker than the last time you saw it."
     },
     {
       "who": "heroine",
       "ja": "はい、続き。今夜こそ、見つけてね",
-      "en": ""
+      "en": "Here, the next part. Tonight, you have to find it."
     },
     {
       "who": "narrator",
       "ja": "夜、宿の中庭のランプの下。彼女は、赤茶色に濃く染まった手のひらを、こちらへ差し出した。",
-      "en": ""
+      "en": "Night, under the lamp in the hotel courtyard. She held out her palm, dyed a deep reddish brown."
     },
     {
       "who": "narrator",
       "ja": "夜、宿の中庭のランプの下。乾いたペーストを指でこそげ落とすと、オレンジ色の模様が現れた。",
-      "en": ""
+      "en": "Night, under the lamp in the hotel courtyard. When you scraped off the dried paste with your fingers, an orange pattern appeared."
     },
     {
       "who": "narrator",
       "ja": "ジャル・マハルの遊歩道で、ファルハーナに描いてもらったメヘンディだ。",
-      "en": ""
+      "en": "It was the mehndi Farhana had drawn for her on the Jal Mahal promenade."
     },
     {
       "who": "narrator",
       "ja": "彼女は、その手のひらを、こちらへ差し出した。",
-      "en": ""
+      "en": "She held out that palm to you."
     },
     {
       "who": "heroine",
       "ja": "はい。探して。ちゃんと、隠したものがあるんだから",
-      "en": ""
+      "en": "Here. Look for it. There's something hidden in it, you know."
     },
     {
       "who": "narrator",
       "ja": "花びらと蔓の間を、目でたどる。どこかに、自分の名前があるはずだった。",
-      "en": ""
+      "en": "Your eyes followed the petals and vines. Somewhere, your own name should be."
     },
     {
       "who": "narrator",
       "ja": "何が、どこに書いてあるかは、もう聞いてしまった。それでも、花びらと蔓の間を、自分の目でたどる。",
-      "en": ""
+      "en": "You'd already heard what was written, and where. Even so, your eyes followed the petals and vines by themselves."
     },
     {
       "who": "narrator",
       "ja": "何が隠されているのかも、分からない。花びらと蔓の間を、目でたどる。",
-      "en": ""
+      "en": "You didn't even know what was hidden. Your eyes followed the petals and vines."
     },
     {
       "who": "narrator",
       "ja": "名前は隠していない、はずだった。けれど、手のひらの真ん中の蔓だけ、妙に形がこみいっている。",
-      "en": ""
+      "en": "The name wasn't supposed to be hidden. But only the vine in the middle of her palm was strangely complicated."
     },
     {
       "who": "choice",
       "ja": "模様の中の文字を見つけた",
-      "en": ""
+      "en": "You found the letters in the pattern"
     },
     {
       "who": "choice",
       "ja": "違う所も指してから、模様の中の文字を見つけた",
-      "en": ""
+      "en": "You pointed at some wrong places first, then found the letters in the pattern"
     },
     {
       "who": "narrator",
       "ja": "今朝、フロントの女性が指さした所だったのに。最初に指したのは、まるで違う模様だった。",
-      "en": ""
+      "en": "It was the very spot the woman at the front desk had pointed to this morning. But the first place you pointed to was a completely different pattern."
     },
     {
       "who": "heroine",
       "ja": "今朝、教えてもらったばっかりなのに。……ふふ、忘れっぽいんだから",
-      "en": ""
+      "en": "You were just told this morning! ...Heh, you're so forgetful."
     },
     {
       "who": "narrator",
       "ja": "最初に指したのは、文字ではなく、ただの模様だった。くすっと笑われて、灯りで模様をたどり直した。",
-      "en": ""
+      "en": "What you pointed to first was not letters, just a pattern. She giggled, and you traced the pattern again in the lamplight."
     },
     {
       "who": "heroine",
       "ja": "さっき、自信満々に違う所を指してたでしょ。……ふふ、あの顔、見せてあげたかったな",
-      "en": ""
+      "en": "You were pointing at the wrong place so confidently a minute ago. ...Heh, I wish I could show you that face."
     },
     {
       "who": "choice",
       "ja": "「色が濃くなる明日にする」",
-      "en": ""
+      "en": "“I'll do it tomorrow, when the color is darker.”"
     },
     {
       "who": "heroine",
       "ja": "逃げたね。いいよ。明日の方が、濃くて見つけやすいかも",
-      "en": ""
+      "en": "You're running away. Okay. Maybe tomorrow it'll be darker and easier to find."
     },
     {
       "who": "narrator",
       "ja": "親指の付け根、蔓が三回巻いたところ。模様のふりをした文字が、小さく並んでいた。アルファベットで、{player_name_latin}。",
-      "en": ""
+      "en": "At the base of her thumb, where the vine curled three times. Small letters pretending to be a pattern stood in a row. In the alphabet: {player_name_latin}."
     },
     {
       "who": "narrator",
       "ja": "親指の付け根、蔓が三回巻いたところ。",
-      "en": ""
+      "en": "At the base of her thumb, where the vine curled three times."
     },
     {
       "who": "narrator",
       "ja": "模様のふりをした文字が、小さく並んでいた。",
-      "en": ""
+      "en": "Small letters pretending to be a pattern stood in a row."
     },
     {
       "who": "narrator",
       "ja": "上に一本線の引かれた、ヒンディー語の文字。",
-      "en": ""
+      "en": "Hindi letters, each with a line drawn on top."
     },
     {
       "who": "narrator",
       "ja": "読めない。それでも、自分の名前だと分かった。",
-      "en": ""
+      "en": "You couldn't read them. Even so, you knew it was your own name."
     },
     {
       "who": "heroine",
       "ja": "……見つけた、ね。自分の名前、人の手のひらで見るの、どんな気分？",
-      "en": ""
+      "en": "...You found it. How does it feel to see your own name on someone's palm?"
     },
     {
       "who": "heroine",
       "ja": "わたしは、ちょっと、くすぐったい。ずっと、持って歩いてたんだもん",
-      "en": ""
+      "en": "For me, it's a little ticklish. I've been carrying it around all this time."
     },
     {
       "who": "narrator",
       "ja": "手のひらの真ん中、孔雀の羽の付け根に、小さな文字の列があった。",
-      "en": ""
+      "en": "In the middle of her palm, at the base of the peacock feather, there was a row of small letters."
     },
     {
       "who": "narrator",
       "ja": "上に一本、横線が引かれた文字。ヒンディー語だ。読めない。",
-      "en": ""
+      "en": "Letters with one horizontal line on top. Hindi. You couldn't read them."
     },
     {
       "who": "narrator",
       "ja": "けれど、何と書いてあるかは、もう知っている。",
-      "en": ""
+      "en": "But you already knew what they said."
     },
     {
       "who": "heroine",
       "ja": "見つけたね。もう、フロントの人に読まれちゃったけど。自分で見つけてくれたのは、うれしい",
-      "en": ""
+      "en": "You found it. The front desk person already read it, though. But I'm happy you found it yourself."
     },
     {
       "who": "heroine",
       "ja": "見つけたけど、読めない。ふふ、セーフ。ファルハーナさん、ヒンディー語の文字で書いてくれたんだ",
-      "en": ""
+      "en": "You found it, but you can't read it. Heh, safe. Farhana wrote it in Hindi letters for me."
     },
     {
       "who": "heroine",
       "ja": "何て書いてあるかは、教えない。読めなかったなら、読めないままで",
-      "en": ""
+      "en": "I won't tell you what it says. If you couldn't read it, it stays unread."
     },
     {
       "who": "narrator",
       "ja": "こみいった蔓をほどくように見ていくと、模様のふりをした英語の文字が出てきた。FARHANA。その下に、小さな数字の列。",
-      "en": ""
+      "en": "As you looked, untangling the complicated vines, English letters pretending to be a pattern appeared. FARHANA. Under it, a row of small numbers."
     },
     {
       "who": "heroine",
       "ja": "電話番号！？　隠したの、ファルハーナさん自身の宣伝だった！",
-      "en": ""
+      "en": "A phone number!? What she hid was Farhana's own advertisement!"
     },
     {
       "who": "heroine",
       "ja": "ふふっ、あはは！　すごい、本気だ。自分の店、絶対持てると思う、あの人",
-      "en": ""
+      "en": "Ha ha ha! Wow, she's serious. I bet that girl will definitely have her own shop someday."
     },
     {
       "who": "narrator",
       "ja": "朝、宿の帳場。手のひらの模様は、一晩で、オレンジから赤茶色のほうへ、ぐっと濃くなっていた。",
-      "en": ""
+      "en": "Morning, at the hotel front desk. Overnight, the pattern on her palm had darkened a lot, from orange to reddish brown."
     },
     {
       "who": "narrator",
       "ja": "フロントの女性が、それを見て声を上げた。",
-      "en": ""
+      "en": "The woman at the front desk saw it and cried out."
     },
     {
       "who": "gt_jaipur_hotel_front",
       "ja": "まあ、濃い。いい色。……濃く染まるほど、愛されるって言うのよ",
-      "en": ""
+      "en": "Oh, so dark. A good color. ...They say the darker it gets, the more you're loved."
     },
     {
       "who": "gt_jaipur_hotel_front",
       "ja": "旦那さまに、ってね。お姑さんに、って言う人もいるけど",
-      "en": ""
+      "en": "By your husband, they say. Some say by your mother-in-law."
     },
     {
       "who": "heroine",
       "ja": "だ、旦那さまはいないです！",
-      "en": ""
+      "en": "I h-have no husband!"
     },
     {
       "who": "heroine",
       "ja": "でも、きれいに出てよかった。しばらく、ちゃんと残りそう",
-      "en": ""
+      "en": "But I'm glad it came out so pretty. It looks like it will last a while."
     },
     {
       "who": "narrator",
       "ja": "フロントの女性は、彼女の手のひらをのぞきこみ、孔雀の羽の付け根を指でさした。",
-      "en": ""
+      "en": "The woman at the front desk peered at her palm and pointed a finger at the base of the peacock feather."
     },
     {
       "who": "gt_jaipur_hotel_front",
       "ja": "あら。ここ、名前が書いてある。ヒンディー語で。……『{player_name}』",
-      "en": ""
+      "en": "Oh. There's a name written here. In Hindi. ...“{player_name}.”"
     },
     {
       "who": "narrator",
       "ja": "帳場の前に、短い沈黙が落ちた。彼女は、ゆっくり手のひらを閉じた。",
-      "en": ""
+      "en": "A short silence fell in front of the desk. She slowly closed her palm."
     },
     {
       "who": "heroine",
       "ja": "教えないって、言ったのに。……もう。聞かなかったことに、してくれる？",
-      "en": ""
+      "en": "I told you I wouldn't tell you. ...Honestly. Can you pretend you didn't hear it?"
     },
     {
       "who": "choice",
       "ja": "「聞かなかった」",
-      "en": ""
+      "en": "“I didn't hear it.”"
     },
     {
       "who": "heroine",
       "ja": "うそつき。でも、ありがと",
-      "en": ""
+      "en": "Liar. But thanks."
     },
     {
       "who": "choice",
       "ja": "「聞いた」",
-      "en": ""
+      "en": "“I heard it.”"
     },
     {
       "who": "heroine",
       "ja": "……だよね。うん。隠したのは、わたしだから。わたしが選んだ名前だから",
-      "en": ""
+      "en": "...Right. Yeah. I'm the one who hid it. It's the name I chose."
     },
     {
       "who": "narrator",
       "ja": "宿に戻ると、{heroine_name}は新聞紙の包みを抱えて、まっすぐ帳場へ向かった。",
-      "en": ""
+      "en": "When you got back to the hotel, {heroine_name} went straight to the front desk with a bundle wrapped in newspaper."
     },
     {
       "who": "narrator",
       "ja": "包みの端から、大根の葉がはみ出している。ハワー・マハルの前で、ガウラにもらった一本だ。",
-      "en": ""
+      "en": "Radish leaves stuck out of the end of the bundle. It was the one Gaura gave her in front of the Hawa Mahal."
     },
     {
       "who": "heroine",
       "ja": "あの、これ……台所に渡しなさいって、言われたんです。通りで野菜を売ってる、ガウラさんに",
-      "en": ""
+      "en": "Um, this... I was told to give it to the kitchen. By Gaura, who sells vegetables on the street."
     },
     {
       "who": "gt_jaipur_hotel_front",
       "ja": "あら、大根。……葉っぱが、まだぴんとしてる。朝いちばんの市場で仕入れた顔ね",
-      "en": ""
+      "en": "Oh, a radish. ...The leaves are still crisp. It looks like it came from the first market of the morning."
     },
     {
       "who": "gt_jaipur_hotel_front",
       "ja": "いいわ、料理人に渡しておく。明日の朝ね",
-      "en": ""
+      "en": "All right, I'll give it to the cook. Tomorrow morning."
     },
     {
       "who": "heroine",
       "ja": "本当に、お皿に戻ってくるんだ……。何になるんですか？",
-      "en": ""
+      "en": "It really will come back on the plate... What will it become?"
     },
     {
       "who": "gt_jaipur_hotel_front",
       "ja": "それは、朝のお楽しみ",
-      "en": ""
+      "en": "That's a morning surprise."
     },
     {
       "who": "narrator",
       "ja": "フロントの女性は包みを抱え、帳場の奥の扉へ消えた。",
-      "en": ""
+      "en": "The woman at the front desk took the bundle and disappeared through the door at the back."
     },
     {
       "who": "heroine",
       "ja": "ホテルで大根どうしよう、って思ってたのに。ガウラさん、全部分かってたんだね",
-      "en": ""
+      "en": "I was wondering what to do with a radish at a hotel. Gaura knew everything, didn't she."
     },
     {
       "who": "narrator",
       "ja": "朝、宿の中庭。テーブルに着くと、焼きたての平たいパンが運ばれてきた。",
-      "en": ""
+      "en": "Morning, in the hotel courtyard. When you sat at the table, freshly baked flatbread was brought out."
     },
     {
       "who": "narrator",
       "ja": "こんがりした生地の合わせ目から、白い細切りがのぞいている。",
-      "en": ""
+      "en": "White shreds peeked out from the seam of the golden dough."
     },
     {
       "who": "gt_jaipur_hotel_front",
       "ja": "お待たせ。ゆうべの大根よ。刻んで、香辛料と混ぜて、小麦の生地に包んで焼いたの",
-      "en": ""
+      "en": "Here you go. Last night's radish. Chopped, mixed with spices, wrapped in wheat dough and baked."
     },
     {
       "who": "heroine",
       "ja": "ほんとに戻ってきた……！　ガウラさんの大根が、パンになってる",
-      "en": ""
+      "en": "It really came back...! Gaura's radish turned into bread."
     },
     {
       "who": "gt_jaipur_hotel_front",
       "ja": "大根は、こっちの言葉でムーリー。だから、ムーリー・パラーター。北インドじゃ、大根はよくパラーターに詰めるのよ",
-      "en": ""
+      "en": "Radish is “mooli” in our language. So it's mooli paratha. In North India, we often stuff radish into parathas."
     },
     {
       "who": "gt_jaipur_hotel_front",
       "ja": "ダヒーと、漬物を添えて食べてね。ダヒーは、ヨーグルトのこと",
-      "en": ""
+      "en": "Eat it with dahi and pickles. Dahi is yogurt."
     },
     {
       "who": "narrator",
       "ja": "小さな器の白いダヒーを置いて、フロントの女性は帳場へ戻っていった。{heroine_name}はパラーターの端をちぎって、ダヒーにつけた。",
-      "en": ""
+      "en": "The woman at the front desk set down a small bowl of white dahi and went back to the desk. {heroine_name} tore off the edge of the paratha and dipped it in the dahi."
     },
     {
       "who": "heroine",
       "ja": "……おいしい！　外はぱりっとしてて、中の大根が、ちょっと辛くて、ちょっと甘い",
-      "en": ""
+      "en": "...Delicious! Crispy outside, and the radish inside is a little spicy and a little sweet."
     },
     {
       "who": "heroine",
       "ja": "あ、漬物！　漬物なら、持ってる",
-      "en": ""
+      "en": "Oh, pickles! I have pickles."
     },
     {
       "who": "narrator",
       "ja": "彼女は鞄から小瓶を取り出し、ふたを開けた。",
-      "en": ""
+      "en": "She took a small jar out of her bag and opened the lid."
     },
     {
       "who": "narrator",
       "ja": "シティ・パレスで、スシュマに握らされたライムの漬物だ。",
-      "en": ""
+      "en": "It was the lime pickle Sushma pressed into her hands at the City Palace."
     },
     {
       "who": "narrator",
       "ja": "酸っぱい匂いが、中庭に広がる。",
-      "en": ""
+      "en": "A sour smell spread across the courtyard."
     },
     {
       "who": "heroine",
       "ja": "ガウラさんの大根に、スシュマさんの漬物。この朝ごはん、ジャイプールでもらったものだけで出来てる",
-      "en": ""
+      "en": "Gaura's radish, and Sushma's pickle. This breakfast is made only of things we got in Jaipur."
     },
     {
       "who": "heroine",
       "ja": "ガウラさん、四十年、あの窓の下でこういう大根を売ってきたんだね。毎朝四時に、市場で選んで",
-      "en": ""
+      "en": "Gaura has sold radishes like this under those windows for forty years. Picking them at the market at four every morning."
     },
     {
       "who": "heroine",
       "ja": "今度ハワー・マハルの前を通ったら、ガウラさんに言わなきゃ。おいしかったです、って。……日傘の下で、ちゃんと",
-      "en": ""
+      "en": "Next time we pass the Hawa Mahal, I have to tell Gaura. It was delicious. ...Properly, under her umbrella."
     },
     {
       "who": "narrator",
       "ja": "今朝、宿の中庭のテーブルに、彼女が白い封筒を一枚置いた。",
-      "en": ""
+      "en": "This morning, she placed a white envelope on the courtyard table of the hotel."
     },
     {
       "who": "narrator",
       "ja": "着いた日に、フロントの女性に教わったとおり。",
-      "en": ""
+      "en": "Just as the woman at the front desk had taught her on the day you arrived."
     },
     {
       "who": "narrator",
       "ja": "お祝いは現金で、金額の最後に一ルピーを足す。",
-      "en": ""
+      "en": "A wedding gift is cash, with one rupee added at the end of the amount."
     },
     {
       "who": "heroine",
       "ja": "割り切れない数は、縁起がいい。終わりにしないで、続いていく感じ、だったよね",
-      "en": ""
+      "en": "An amount that doesn't divide evenly is lucky. It means it doesn't end, it keeps going. Right?"
     },
     {
       "who": "heroine",
       "ja": "でも、いくら包めばいいんだろう。少なすぎても失礼だし、多すぎても気をつかわせちゃう",
-      "en": ""
+      "en": "But how much should we put in? Too little is rude, and too much makes them feel awkward."
     },
     {
       "who": "choice",
       "ja": "「気持ちが伝わるくらいにしよう」",
-      "en": ""
+      "en": "“Let's give enough to show our feelings.”"
     },
     {
       "who": "heroine",
       "ja": "うん。気持ちが伝わるくらい。一ルピー玉、ちゃんと持ってる？",
-      "en": ""
+      "en": "Yeah. Enough to show our feelings. Do you have the one-rupee coin?"
     },
     {
       "who": "choice",
       "ja": "「旅の最後だから、思いきって奮発しよう」",
-      "en": ""
+      "en": "“It's the end of the trip, so let's be generous.”"
     },
     {
       "who": "heroine",
       "ja": "奮発、だね。カムラさん、きっと中身を見て、ふんって言う。でも、うれしそうに言う",
-      "en": ""
+      "en": "Generous, huh. Kamla will look inside and say “hmph.” But she'll say it happily."
     },
     {
       "who": "choice",
       "ja": "「お金は一ルピーだけ。あとは手紙を書こう」",
-      "en": ""
+      "en": "“Only one rupee in money. Let's write a letter for the rest.”"
     },
     {
       "who": "heroine",
       "ja": "一ルピーと、手紙。それ、いいかも。割り切れない数の、いちばん小さいやつ",
-      "en": ""
+      "en": "One rupee and a letter. That might be nice. The smallest of the numbers that don't divide evenly."
     },
     {
       "who": "heroine",
       "ja": "アマンさんに、毎日言葉にしてくださいって、書く。カムラさんの言葉の、受け売りだけど",
-      "en": ""
+      "en": "I'll write to Aman, “Please put it into words every day.” I'm just repeating Kamla's words, though."
     },
     {
       "who": "narrator",
       "ja": "デリーの最後の夜にアマンから聞いた、カムラの言いつけだ。",
-      "en": ""
+      "en": "It was what Kamla had told Aman on the last night in Delhi."
     },
     {
       "who": "narrator",
       "ja": "封筒の表に、彼女は自分とこちらの名前を並べて書いた。それから、今夜のための支度を一つずつ確かめていく。",
-      "en": ""
+      "en": "On the front of the envelope, she wrote her name and yours side by side. Then she checked her preparations for tonight, one by one."
     },
     {
       "who": "narrator",
       "ja": "鞄の中には、ジョーハリー・バザールで買った、ラックの腕輪もある。",
-      "en": ""
+      "en": "In her bag there was also the lac bangle she bought at Johari Bazaar."
     },
     {
       "who": "heroine",
       "ja": "腕輪は、出かける直前にはめる。ナスリーンさんに、割れやすいって言われたから。今夜、からんって鳴らすの",
-      "en": ""
+      "en": "I'll put on the bangles right before we leave. Nasreen said they break easily. Tonight, they'll jingle."
     },
     {
       "who": "heroine",
       "ja": "メヘンディも、まだちゃんと残ってる。色、いちばん濃いときに結婚式でよかった",
-      "en": ""
+      "en": "The mehndi is still there, too. I'm glad the wedding is when the color is darkest."
     },
     {
       "who": "narrator",
       "ja": "彼女は鞄から小瓶を取り出し、栓を抜いて、手首にほんの一滴だけのせた。デリーの路地で買った、雨の匂い。",
-      "en": ""
+      "en": "She took a small bottle out of her bag, pulled out the stopper, and put just one drop on her wrist. The smell of rain, bought in an alley in Delhi."
     },
     {
       "who": "heroine",
       "ja": "デリーの雨を、少しだけ、ジャイプールの結婚式に持っていく。全部は使わない。日本の分も、残しておくの",
-      "en": ""
+      "en": "I'll take a little Delhi rain to the wedding in Jaipur. I won't use it all. I'll save some for Japan."
     },
     {
       "who": "narrator",
       "ja": "デリーで買った雨の匂いの小瓶は、もう無い。アーグラの廟で猿に取られ、石の通路で割れてしまった。",
-      "en": ""
+      "en": "The small bottle with the smell of rain bought in Delhi was gone. A monkey took it at the tomb in Agra, and it broke on the stone walkway."
     },
     {
       "who": "heroine",
       "ja": "雨の匂いがあったら、一滴つけたかったな。アーグラの鹿の芝生に、全部降っちゃったけど",
-      "en": ""
+      "en": "If I had the smell of rain, I'd have liked to put on one drop. It all fell on the deer lawn in Agra, though."
     },
     {
       "who": "heroine",
       "ja": "踊りは、要相談、だったよね。相談の余地、たぶん、ないけど",
-      "en": ""
+      "en": "Dancing was “to be discussed,” right? Though I guess there's no room to discuss."
     },
     {
       "who": "narrator",
       "ja": "踊りの輪がひと息ついたころ、彼女は鞄から封筒を取り出して、花婿の祖母のカムラに差し出した。",
-      "en": ""
+      "en": "When the ring of dancers took a breath, she took the envelope out of her bag and held it out to Kamla, the groom's grandmother."
     },
     {
       "who": "heroine",
       "ja": "アマンさんに",
-      "en": ""
+      "en": "For Aman."
     },
     {
       "who": "narrator",
       "ja": "カムラは封筒を光にかざし、中の一ルピー玉を、指で確かめた。",
-      "en": ""
+      "en": "Kamla held the envelope up to the light and felt the one-rupee coin inside with her fingers."
     },
     {
       "who": "enemy",
       "ja": "手紙も入ってるね。……毎日言葉にしなさい、か。わたしの言ったことじゃないか",
-      "en": ""
+      "en": "There's a letter inside too. ...“Put it into words every day,” huh. Isn't that what I said?"
     },
     {
       "who": "enemy",
       "ja": "いいわ。アマンには、わたしが読み上げてやる。花嫁の前でね",
-      "en": ""
+      "en": "Fine. I'll read it out to Aman myself. In front of the bride."
     },
     {
       "who": "enemy",
       "ja": "……ふん。割り切れないね。よろしい",
-      "en": ""
+      "en": "...Hmph. It doesn't divide evenly. Good."
     },
     {
       "who": "heroine",
       "ja": "アマンさんに、おめでとうございますって、伝えてください",
-      "en": ""
+      "en": "Please tell Aman congratulations from us."
     },
     {
       "who": "enemy",
       "ja": "自分で言いなさい。花婿は、逃げやしないよ",
-      "en": ""
+      "en": "Tell him yourself. The groom isn't going to run away."
     },
     {
       "who": "narrator",
       "ja": "カムラは封筒をサリーの胸元にしまい、踊りの輪の方へ戻っていった。足どりが、デリーで見たときより、ずっと軽かった。",
-      "en": ""
+      "en": "Kamla tucked the envelope into the front of her sari and went back toward the dancers. Her steps were much lighter than when you saw her in Delhi."
     },
     {
       "who": "narrator",
       "ja": "踊りの輪がほどけたころ、花嫁のいとこのプージャーが、携帯を握りしめて走ってきた。画面と彼女の顔を、交互に見る。",
-      "en": ""
+      "en": "When the ring of dancers broke up, Pooja, the bride's cousin, came running, clutching her phone. She looked back and forth between the screen and her face."
     },
     {
       "who": "gt_pooja",
       "ja": "やっぱり！　デリーの階段井戸の、『きゃー？』の人でしょ！　いとこ全員で見たの、あの動画！",
-      "en": ""
+      "en": "I knew it! You're the “Eek?” girl from the stepwell in Delhi! All the cousins watched that video!"
     },
     {
       "who": "heroine",
       "ja": "こ、ここまで！？　ジャイプールにまで！",
-      "en": ""
+      "en": "E-even here!? All the way to Jaipur!"
     },
     {
       "who": "narrator",
       "ja": "デリーの階段井戸で、頼まれて出た怖い動画だ。その最後に、鳩に驚く前の彼女の「きゃー？」が、おまけで入っている。",
-      "en": ""
+      "en": "It was the scary video she had been asked to appear in at the stepwell in Delhi. At the very end, her “Eek?” from before she was startled by the pigeon was included as a bonus."
     },
     {
       "who": "gt_pooja",
       "ja": "さっきの問題に答えた声で、分かった。質問みたいな声だったから。……ねえ、もう一回やって。『きゃー？』って",
-      "en": ""
+      "en": "I knew it from the voice you used to answer the question. It sounded like a question. ...Hey, do it one more time. Say “Eek?”"
     },
     {
       "who": "heroine",
       "ja": "や、やりません！　あれは、鳩がいないと出ないの",
-      "en": ""
+      "en": "N-no way! I can only do it when there's a pigeon."
     },
     {
       "who": "narrator",
       "ja": "プージャーはけらけら笑い、いとこたちを呼びに戻っていった。",
-      "en": ""
+      "en": "Pooja laughed out loud and ran back to call the other cousins."
     },
     {
       "who": "narrator",
       "ja": "彼女は両手で顔を覆い、それから、指のすきまからこちらを見た。",
-      "en": ""
+      "en": "She covered her face with both hands, then looked at you through the gaps between her fingers."
     },
     {
       "who": "heroine",
       "ja": "旅の最後の夜に、デリーの階段井戸が追いかけてくるなんて。でも、ちょっと、うれしいかも。全部、つながってる感じがして",
-      "en": ""
+      "en": "On the last night of the trip, the stepwell in Delhi comes chasing after me. But I'm a little happy about it. It feels like everything is connected."
     },
     {
       "ja": "ランプの下、差し出された手のひら",
-      "en": ""
+      "en": "A palm held out under the lamp"
     },
     {
       "ja": "自信満々に、違う所を",
-      "en": ""
+      "en": "Pointing at the wrong place, so confidently"
     },
     {
       "ja": "親指の付け根の、自分の名前",
-      "en": ""
+      "en": "Your own name, at the base of the thumb"
     },
     {
       "ja": "見つけたけど、読めない",
-      "en": ""
+      "en": "Found it, but can't read it"
     },
     {
       "ja": "隠してあったのは、FARHANA",
-      "en": ""
+      "en": "What was hidden was FARHANA"
     },
     {
       "ja": "一晩で濃くなった色",
-      "en": ""
+      "en": "A color that darkened overnight"
     },
     {
       "ja": "読み上げられた名前",
-      "en": ""
+      "en": "The name, read aloud"
     },
     {
       "ja": "わたしが選んだ名前だから",
-      "en": ""
+      "en": "It's the name I chose"
     },
     {
       "ja": "新聞紙の包みを、帳場へ",
-      "en": ""
+      "en": "A bundle in newspaper, to the front desk"
     },
     {
       "ja": "ガウラさんの大根が、パンになった",
-      "en": ""
+      "en": "Gaura's radish turned into bread"
     },
     {
       "ja": "ジャイプールでもらったものだけの朝ごはん",
-      "en": ""
+      "en": "A breakfast made only of things from Jaipur"
     },
     {
       "ja": "白い封筒と、一ルピー",
-      "en": ""
+      "en": "A white envelope and one rupee"
     },
     {
       "ja": "手首に一滴、デリーの雨",
-      "en": ""
+      "en": "One drop on the wrist, Delhi rain"
     },
     {
       "ja": "「きゃー？」の人",
-      "en": ""
+      "en": "The “Eek?” girl"
     },
     {
       "ja": "指のすきまから",
-      "en": ""
+      "en": "Through the gaps between her fingers"
     }
   ]
 }

@@ -4,428 +4,428 @@
     {
       "who": "narrator",
       "ja": "フマユーン廟の庭は、まっすぐな水路で四つに区切られていた。その奥に、赤い石と白い大理石の廟が、ゆったり座っている。",
-      "en": ""
+      "en": "The garden of Humayun's Tomb was divided into four parts by straight water channels. Beyond them, the tomb of red stone and white marble sat calmly."
     },
     {
       "who": "heroine",
       "ja": "静か……。さっきまでの道路の音、どこに行ったの？",
-      "en": ""
+      "en": "So quiet... Where did all the road noise go?"
     },
     {
       "who": "narrator",
       "ja": "クラクションの洪水を抜けてきた耳に、鳥の声がやけに大きく聞こえる。オウムの緑が、木から木へ飛んだ。",
-      "en": ""
+      "en": "After the flood of car horns, the birds sounded very loud in your ears. Green parrots flew from tree to tree."
     },
     {
       "who": "narrator",
       "ja": "{heroine_name}は段ボールの切れ端を開き、三行目を読み上げた。",
-      "en": ""
+      "en": "{heroine_name} opened the scrap of cardboard and read the third line aloud."
     },
     {
       "who": "heroine",
       "ja": "三本目……一、二、三。あの木かな。ベンチがあって、確かに涼しそう",
-      "en": ""
+      "en": "The third tree... one, two, three. Maybe that one. There's a bench, and it does look cool."
     },
     {
       "who": "narrator",
       "ja": "木陰のベンチには、若い男女が座っていた。間に、人ひとり分の隙間を空けて。ほかの木陰にも、似たような二人組がいる。",
-      "en": ""
+      "en": "On the bench in the shade, a young man and woman sat, with a gap big enough for one person between them. In the shade of other trees, there were similar pairs."
     },
     {
       "who": "heroine",
       "ja": "ねえ、気づいた？　家族連れじゃない二人組、すごく多い。しかも、みんな少しだけ離れて座ってる",
-      "en": ""
+      "en": "Hey, did you notice? There are so many pairs that aren't families. And they all sit a little apart."
     },
     {
       "who": "narrator",
       "ja": "彼女はくすっと笑い、それから少し考える顔になった。",
-      "en": ""
+      "en": "She giggled, and then her face turned thoughtful."
     },
     {
       "who": "heroine",
       "ja": "カムラさんの『三本目の木陰』も、もしかして……。いや、勝手に想像するのはやめよう。失礼だよね",
-      "en": ""
+      "en": "Kamla's “shade of the third tree” might be... No, let's not imagine things on our own. That's rude."
     },
     {
       "who": "narrator",
       "ja": "そう言いながら、彼女はもう一度だけ三本目の木を振り返った。",
-      "en": ""
+      "en": "Saying that, she looked back at the third tree once more."
     },
     {
       "who": "heroine",
       "ja": "……でも、ちょっとだけ想像しちゃった。廟の中も見に行こう。水路沿いに歩いたら、正面から見えるはず",
-      "en": ""
+      "en": "...But I imagined it a little. Let's go see inside the tomb. If we walk along the water channel, we should see it from the front."
     },
     {
       "who": "narrator",
       "ja": "水路沿いの木陰で、{heroine_name}が廟のドームを見上げていたとき、誰かに腕をつかまれた。",
-      "en": ""
+      "en": "In the shade of a tree by the water channel, while {heroine_name} was looking up at the tomb's dome, someone grabbed her arm."
     },
     {
       "who": "narrator",
       "ja": "二十歳くらいの女の子だった。隣に、同じくらいの年の青年。二人とも、顔から血の気が引いている。",
-      "en": ""
+      "en": "It was a girl about twenty. Next to her was a young man of the same age. Both of them had gone pale."
     },
     {
       "who": "gt_mehr",
       "ja": "お願い、十分だけ友達になって！",
-      "en": ""
+      "en": "Please, be my friends for ten minutes!"
     },
     {
       "who": "heroine",
       "ja": "と、友達？　今から？",
-      "en": ""
+      "en": "F-friends? Right now?"
     },
     {
       "who": "gt_mehr",
       "ja": "わたし、メヘル。こっちはカビール。大学の同級生なの。今、西門から、わたしの叔父さんが入ってきたの",
-      "en": ""
+      "en": "I'm Mehr. This is Kabir. We're classmates at university. My uncle just came in through the west gate."
     },
     {
       "who": "gt_kabir",
       "ja": "……カビールです",
-      "en": ""
+      "en": "...I'm Kabir."
     },
     {
       "who": "gt_mehr",
       "ja": "二人きりでいるところを見られたら、夕飯の前にお母さんに知れる。お母さんに知れたら、親戚中に知れる！",
-      "en": ""
+      "en": "If he sees us alone together, my mother will know before dinner. If my mother knows, all my relatives will know!"
     },
     {
       "who": "narrator",
       "ja": "早口だった。",
-      "en": ""
+      "en": "She spoke fast."
     },
     {
       "who": "gt_mehr",
       "ja": "カビールは歴史学科だから、外国のお友達を案内してるってことにする。あなたたちは、わたしの文通相手。お願い！",
-      "en": ""
+      "en": "Kabir studies history, so we'll say he's showing foreign friends around. You two are my pen pals. Please!"
     },
     {
       "who": "heroine",
       "ja": "え、でも、わたし、嘘は……",
-      "en": ""
+      "en": "Um, but I don't tell lies..."
     },
     {
       "who": "gt_suresh",
       "ja": "メヘル！",
-      "en": ""
+      "en": "Mehr!"
     },
     {
       "who": "narrator",
       "ja": "返事より先に、太い声が飛んできた。口ひげ、腹の上で張ったクルタ、手にはなぜか新聞。大股で近づいてくる。",
-      "en": ""
+      "en": "A deep voice came before any answer. A mustache, a kurta stretched tight over his belly, and for some reason a newspaper in his hand. He was walking toward you with big steps."
     },
     {
       "who": "gt_suresh",
       "ja": "こんな所で何をしている。……そっちの若いのは誰だ",
-      "en": ""
+      "en": "What are you doing in a place like this? ...Who is that young man?"
     },
     {
       "who": "narrator",
       "ja": "メヘルが、外国の友達とガイド役の同級生だと説明する。{heroine_name}は否定しなかった。否定しそびれた、の方が近い。",
-      "en": ""
+      "en": "Mehr explained that you were foreign friends, and that her classmate was your guide. {heroine_name} didn't deny it. It was closer to saying she missed the chance to deny it."
     },
     {
       "who": "enemy",
       "ja": "スレーシュだ。この子の叔父。所得税の調査官を三十五年やった。話の合わない申告は、匂いで分かる",
-      "en": ""
+      "en": "I'm Suresh. This girl's uncle. I was an income tax inspector for thirty-five years. I can smell a report that doesn't add up."
     },
     {
       "who": "narrator",
       "ja": "スレーシュはこちらに鼻を向け、本当に匂いをかぐ仕草をした。それから新聞を丸め、指揮棒のように振る。",
-      "en": ""
+      "en": "Suresh pointed his nose at you and actually made a sniffing motion. Then he rolled up his newspaper and waved it like a conductor's baton."
     },
     {
       "who": "enemy",
       "ja": "案内してもらったんなら、答えられるな？　ここに眠る皇帝は、どうやって死んだ",
-      "en": ""
+      "en": "If you were shown around, you can answer this, right? How did the emperor who rests here die?"
     },
     {
       "who": "enemy",
       "ja": "……図書室の階段。ほう。ちゃんと聞いていたようだな",
-      "en": ""
+      "en": "...The library stairs. Hm. It seems you really listened."
     },
     {
       "who": "narrator",
       "ja": "カビールの肩が、目に見えて下がった。息を止めていたらしい。",
-      "en": ""
+      "en": "Kabir's shoulders visibly dropped. He seemed to have been holding his breath."
     },
     {
       "who": "enemy",
       "ja": "ガイドがいて、それか？　書庫の階段から落ちたんだ。礼拝の声に振り向いてな",
-      "en": ""
+      "en": "With a guide, that's your answer? He fell down the steps of the library. He turned around at the sound of the call to prayer."
     },
     {
       "who": "narrator",
       "ja": "カビールが慌てて口を挟む。",
-      "en": ""
+      "en": "Kabir quickly cut in."
     },
     {
       "who": "gt_kabir",
       "ja": "説明はしたんです、忘れちゃったんです",
-      "en": ""
+      "en": "I did explain it. They just forgot."
     },
     {
       "who": "narrator",
       "ja": "スレーシュの目が細くなった。",
-      "en": ""
+      "en": "Suresh's eyes narrowed."
     },
     {
       "who": "narrator",
       "ja": "スレーシュが手帳に何か書き込む隙に、メヘルが{heroine_name}の耳元でささやく。",
-      "en": ""
+      "en": "While Suresh wrote something in his notebook, Mehr whispered in {heroine_name}'s ear."
     },
     {
       "who": "gt_mehr",
       "ja": "ありがとう、あと少しだけ",
-      "en": ""
+      "en": "Thank you. Just a little longer."
     },
     {
       "who": "heroine",
       "ja": "……ごめんなさい。黙ってるのも、嘘の一部みたいで、苦しいの",
-      "en": ""
+      "en": "...I'm sorry. Staying quiet feels like part of the lie. It hurts."
     },
     {
       "who": "narrator",
       "ja": "メヘルの目が一瞬揺れた。けれど、叔父が振り返る方が早かった。",
-      "en": ""
+      "en": "Mehr's eyes wavered for a moment. But her uncle turned around faster."
     },
     {
       "who": "enemy",
       "ja": "次の項目。帳簿は入口から見るものだ。入ってすぐ、最初に見た墓。あれは誰の墓だ",
-      "en": ""
+      "en": "Next item. The books are read from the entrance. The first tomb you saw as you came in. Whose tomb is that?"
     },
     {
       "who": "narrator",
       "ja": "新聞の先が、正門の方を指した。カビールが答えかけ、叔父の一睨みで口を閉じる。",
-      "en": ""
+      "en": "The tip of the newspaper pointed toward the main gate. Kabir started to answer, but one glare from his uncle shut his mouth."
     },
     {
       "who": "enemy",
       "ja": "お前には聞いていない。お客さんに聞いている",
-      "en": ""
+      "en": "I'm not asking you. I'm asking our guests."
     },
     {
       "who": "enemy",
       "ja": "イーサー・ハーン。正解だ。……フマユーンの廟の入口で、別の王に仕えた男の墓が出迎える。面白いだろう",
-      "en": ""
+      "en": "Isa Khan. Correct. ...At the entrance of Humayun's Tomb, the tomb of a man who served another king greets you. Interesting, isn't it?"
     },
     {
       "who": "narrator",
       "ja": "スレーシュは問題を出した側なのに、少し得意そうだった。",
-      "en": ""
+      "en": "Suresh was the one who asked the question, yet he looked a little proud."
     },
     {
       "who": "enemy",
       "ja": "違う。イーサー・ハーン、シェール・シャーの宮廷の男だ。フマユーンの廟より古い。入口の申告で、もうつまずいたな",
-      "en": ""
+      "en": "Wrong. Isa Khan, a man of Sher Shah's court. It's older than Humayun's Tomb. You already tripped on the entrance report."
     },
     {
       "who": "narrator",
       "ja": "メヘルの手が、{heroine_name}の袖を強く握った。",
-      "en": ""
+      "en": "Mehr's hand tightly gripped {heroine_name}'s sleeve."
     },
     {
       "who": "narrator",
       "ja": "スレーシュは腕時計を見た。三度目だった。視線が、こちらではなく東の門の方へ流れる。",
-      "en": ""
+      "en": "Suresh looked at his watch. It was the third time. His eyes drifted not toward you, but toward the east gate."
     },
     {
       "who": "narrator",
       "ja": "クルタの胸ポケットから、赤いものが少しのぞいていた。薔薇だ。新聞で隠すように、彼は姿勢を変えた。",
-      "en": ""
+      "en": "Something red peeked out of his kurta's breast pocket. A rose. He changed his posture, as if to hide it with the newspaper."
     },
     {
       "who": "heroine",
       "ja": "……あの、スレーシュさん。どなたかと、待ち合わせですか？",
-      "en": ""
+      "en": "...Um, Suresh. Are you meeting someone?"
     },
     {
       "who": "enemy",
       "ja": "調査官に質問するな。質問するのはわたしだ",
-      "en": ""
+      "en": "Don't question an inspector. I'm the one who asks questions."
     },
     {
       "who": "narrator",
       "ja": "咳払いを一つ。声が、少しだけ大きくなった。",
-      "en": ""
+      "en": "He cleared his throat once. His voice got a little louder."
     },
     {
       "who": "enemy",
       "ja": "最後の項目だ。千八百五十七年の九月、この廟で何があった",
-      "en": ""
+      "en": "Last item. In September 1857, what happened at this tomb?"
     },
     {
       "who": "enemy",
       "ja": "最後の皇帝が、先祖の墓に逃げ込んで、ここで捕まった。……合格だ。申告に誤りなし",
-      "en": ""
+      "en": "The last emperor ran to his ancestors' tomb and was caught here. ...Pass. No errors in your report."
     },
     {
       "who": "enemy",
       "ja": "調査は以上。……さあ、君たちはもう行きなさい。わしは、ここで少し別件がある",
-      "en": ""
+      "en": "That's all for the inspection. ...Now, you young people may go. I have some other business here."
     },
     {
       "who": "enemy",
       "ja": "最後の皇帝が、ここで捕まったんだ。先祖の墓に逃げ込んでな。……まあ、いい。合格にしてやる",
-      "en": ""
+      "en": "The last emperor was caught here. He ran into his ancestors' tomb. ...Well, fine. I'll let you pass."
     },
     {
       "who": "narrator",
       "ja": "そのとき、東の門の方から女性の声がした。",
-      "en": ""
+      "en": "Then a woman's voice came from the east gate."
     },
     {
       "who": "gt_meena",
       "ja": "スレーシュ！",
-      "en": ""
+      "en": "Suresh!"
     },
     {
       "who": "narrator",
       "ja": "淡い色のサリーの女性が、手を振っている。",
-      "en": ""
+      "en": "A woman in a pale-colored sari was waving."
     },
     {
       "who": "narrator",
       "ja": "スレーシュの手から新聞が落ち、胸ポケットの薔薇が、全員の前にあらわになった。",
-      "en": ""
+      "en": "The newspaper fell from Suresh's hand, and the rose in his breast pocket was revealed to everyone."
     },
     {
       "who": "narrator",
       "ja": "メヘルの目が、ゆっくり細くなる。",
-      "en": ""
+      "en": "Mehr's eyes slowly narrowed."
     },
     {
       "who": "gt_mehr",
       "ja": "……叔父さん。その薔薇、誰に？",
-      "en": ""
+      "en": "...Uncle. That rose. Who is it for?"
     },
     {
       "who": "enemy",
       "ja": "大学の同級生だ。四十年ぶりに連絡が来て……いや、違う、これは調査だ",
-      "en": ""
+      "en": "A university classmate. She contacted me for the first time in forty years, and... no, wait, this is an investigation."
     },
     {
       "who": "narrator",
       "ja": "沈黙。庭の水路の上を、風だけが渡っていく。最初に口を開いたのはスレーシュだった。",
-      "en": ""
+      "en": "Silence. Only the wind crossed over the garden's water channel. Suresh was the first to speak."
     },
     {
       "who": "enemy",
       "ja": "提案がある。今日この廟で、誰も、誰にも会わなかった",
-      "en": ""
+      "en": "I have a proposal. Today, in this tomb, nobody met anybody."
     },
     {
       "who": "gt_mehr",
       "ja": "異議なし",
-      "en": ""
+      "en": "No objection."
     },
     {
       "who": "narrator",
       "ja": "メヘルが即答し、カビールが何度もうなずいた。三人の視線が、そろって{heroine_name}に向く。",
-      "en": ""
+      "en": "Mehr answered at once, and Kabir nodded many times. All three pairs of eyes turned to {heroine_name}."
     },
     {
       "who": "heroine",
       "ja": "わたしは、誰にも言いません。言う相手もいないですし",
-      "en": ""
+      "en": "I won't tell anyone. I don't have anyone to tell, anyway."
     },
     {
       "who": "heroine",
       "ja": "……でも、いつかお母さんに、自分の口で言えたらいいなって思います。二人とも",
-      "en": ""
+      "en": "...But I hope that someday you can tell your mother yourselves. Both of you."
     },
     {
       "who": "enemy",
       "ja": "二人とも、とは。……わしも入っているのか",
-      "en": ""
+      "en": "Both of us? ...Am I included?"
     },
     {
       "who": "heroine",
       "ja": "入ってます",
-      "en": ""
+      "en": "You are."
     },
     {
       "who": "narrator",
       "ja": "スレーシュは落ちた新聞を拾い、少し笑った。",
-      "en": ""
+      "en": "Suresh picked up the fallen newspaper and smiled a little."
     },
     {
       "who": "enemy",
       "ja": "税務署に三十五年いて分かったことがある",
-      "en": ""
+      "en": "There's something I learned in thirty-five years at the tax office."
     },
     {
       "who": "enemy",
       "ja": "いちばん申告が合わないのは、家族の帳簿だ",
-      "en": ""
+      "en": "The reports that never add up are the family books."
     },
     {
       "who": "enemy",
       "ja": "わしの頃も、若いのはみんなここで会っていたよ",
-      "en": ""
+      "en": "When I was young, all the young people met here too."
     },
     {
       "who": "enemy",
       "ja": "君の申告は完璧だった。調査官として言う。……完璧すぎて、むしろ怪しかった",
-      "en": ""
+      "en": "Your report was perfect. As an inspector, I'll say this. ...It was so perfect that it was suspicious."
     },
     {
       "who": "enemy",
       "ja": "君の申告には一か所だけ誤りがあった。今日は修正申告で許す",
-      "en": ""
+      "en": "Your report had just one mistake. Today, I'll forgive it with a correction."
     },
     {
       "who": "enemy",
       "ja": "君の申告は穴だらけだ。だが今日、わしは誰にも会っていないから、何も見なかった",
-      "en": ""
+      "en": "Your report is full of holes. But today I met nobody, so I saw nothing."
     },
     {
       "who": "narrator",
       "ja": "叔父は東の門へ、若い二人は西の門へ。互いに振り返らないまま、別々の方向へ歩いていった。",
-      "en": ""
+      "en": "The uncle went to the east gate, and the two young people to the west gate. Without looking back at each other, they walked in different directions."
     },
     {
       "who": "heroine",
       "ja": "……わたし、嘘の友達になって、嘘の共犯者になって、最後は監査に通っちゃった",
-      "en": ""
+      "en": "...I became a fake friend, then a fake partner in crime, and in the end I even passed the audit."
     },
     {
       "ja": "水路で四つに区切られた庭",
-      "en": ""
+      "en": "A garden divided into four by water channels"
     },
     {
       "ja": "三本目の木陰を数える",
-      "en": ""
+      "en": "Counting to the shade of the third tree"
     },
     {
       "ja": "「……でも、ちょっとだけ想像しちゃった」",
-      "en": ""
+      "en": "“...But I imagined it a little.”"
     },
     {
       "ja": "「お願い、十分だけ友達になって！」",
-      "en": ""
+      "en": "“Please, be my friends for ten minutes!”"
     },
     {
       "ja": "新聞を指揮棒にする元調査官",
-      "en": ""
+      "en": "A former inspector using a newspaper as a baton"
     },
     {
       "ja": "胸ポケットからのぞく赤い薔薇",
-      "en": ""
+      "en": "A red rose peeking from his breast pocket"
     },
     {
       "ja": "新聞が落ち、薔薇があらわに",
-      "en": ""
+      "en": "The newspaper falls, the rose is revealed"
     },
     {
       "ja": "「今日この廟で、誰も、誰にも会わなかった」",
-      "en": ""
+      "en": "“Today, in this tomb, nobody met anybody.”"
     },
     {
       "ja": "東の門へ、西の門へ",
-      "en": ""
+      "en": "To the east gate, to the west gate"
     }
   ]
 }
