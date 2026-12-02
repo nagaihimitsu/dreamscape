@@ -115,11 +115,13 @@ function usePainting(params: MehndiParams, latin: string | null, picture: string
       writing: named("--mehndi-hidden-name-writing-fill", "#c24712"),
     };
     const fonts: PalmFonts = { lettering: "\"Fasol SP Demo\", \"Noto Sans JP\", sans-serif", sans: named("--ds-font-sans", "sans-serif") };
-    const loading = document.fonts
-      ? [document.fonts.load(`16px ${fonts.lettering}`, latin ?? "a"), document.fonts.load(`bold 10px ${fonts.sans}`, "FARHANA")]
+    // The page the palm is on (never a global: the story checks read this file through the definition's load()).
+    const page = element.ownerDocument;
+    const loading = page.fonts
+      ? [page.fonts.load(`16px ${fonts.lettering}`, latin ?? "a"), page.fonts.load(`bold 10px ${fonts.sans}`, "FARHANA")]
       : [];
     void Promise.all([Promise.allSettled(loading), picture ? loadPicture(picture) : Promise.resolve(undefined)]).then(([, image]) => {
-      if (!gone) setPainting(paintPalm3d(params, latin, colours, fonts, image));
+      if (!gone) setPainting(paintPalm3d(page, params, latin, colours, fonts, image));
     });
     return () => { gone = true; };
   }, [params.target, params.text, latin, picture]);
@@ -137,14 +139,14 @@ function PalmPicture({ painting, palm, still, ending, glintEveryMs }: {
 }) {
   const holder = useRef<HTMLDivElement>(null);
   const [flat, setFlat] = useState(false);
-  const state = useRef({ still, ending, glintEveryMs, endedAt: 0 });
-  if (state.current.ending !== ending) state.current.endedAt = performance.now();
-  state.current = { ...state.current, still, ending, glintEveryMs };
+  // `endedAt`: the frame's time at which the ending was first drawn (null until then).
+  const state = useRef<{ still: boolean; ending: string | undefined; glintEveryMs: number; endedAt: number | null }>({ still, ending, glintEveryMs, endedAt: null });
+  state.current = { still, ending, glintEveryMs, endedAt: state.current.ending === ending ? state.current.endedAt : null };
   useEffect(() => {
     const box = palm.current;
     if (!holder.current || !box) return;
     // A canvas of its own each time (a context once lost, as the last one's on cleanup, never comes back).
-    const element = holder.current.appendChild(document.createElement("canvas"));
+    const element = holder.current.appendChild(holder.current.ownerDocument.createElement("canvas"));
     element.className = "mg-mehndi-hidden-name-picture";
     const view = createPalm3d(element, painting);
     if (!view) {
@@ -161,6 +163,7 @@ function PalmPicture({ painting, palm, still, ending, glintEveryMs }: {
     let frame = 0;
     const draw = (now: number) => {
       frame = requestAnimationFrame(draw);
+      state.current.endedAt ??= now;
       const { still: calm, ending: end, glintEveryMs: every, endedAt } = state.current;
       const style = getComputedStyle(box);
       const width = box.clientWidth || 1;
@@ -168,7 +171,7 @@ function PalmPicture({ painting, palm, still, ending, glintEveryMs }: {
       const isNear = box.hasAttribute("data-near");
       if (isNear && !near) nearAt = now;
       near = isNear;
-      const out = end === "button" || end === "timeout" || end === "idle" ? Math.max(0, 1 - (now - endedAt) / LAMP_OUT_MS) : 1;
+      const out = end === "button" || end === "timeout" || end === "idle" ? Math.max(0, 1 - (now - (endedAt ?? now)) / LAMP_OUT_MS) : 1;
       view.render({
         x: ((Number.parseFloat(style.getPropertyValue("--mehndi-lamp-x")) || 0) / 100) * W,
         y: ((Number.parseFloat(style.getPropertyValue("--mehndi-lamp-y")) || 0) / 100) * H,

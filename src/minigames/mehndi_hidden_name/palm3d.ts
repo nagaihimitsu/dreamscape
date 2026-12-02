@@ -44,7 +44,7 @@ export interface Palm3d {
  * palm's edges round off, then the palm's mounds and hollow. Pure but for reading the painting.
  */
 function reliefHeights(colour: HTMLCanvasElement, columns: number, rows: number): Float32Array {
-  const small = document.createElement("canvas");
+  const small = colour.ownerDocument.createElement("canvas");
   small.width = columns;
   small.height = rows;
   const ctx = small.getContext("2d", { willReadFrequently: true })!;
@@ -99,7 +99,7 @@ export function createPalm3d(canvas: HTMLCanvasElement, painting: Palm3dPainting
   } catch {
     return null;
   }
-  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  renderer.setPixelRatio(Math.min(2, canvas.ownerDocument.defaultView?.devicePixelRatio || 1));
   renderer.setClearColor(0x000000, 0);
   const scene = new Scene();
   // Looking straight down, the field's units edge to edge (y up: the field's y is minus the world's).

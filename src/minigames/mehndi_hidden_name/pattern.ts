@@ -456,9 +456,9 @@ export function paintWriting(ctx: Ctx, params: MehndiParams, latin: string | nul
   ctx.restore();
 }
 
-/** A canvas of the texture's size, its context in the hand's units. */
-function sheet(): { canvas: HTMLCanvasElement; ctx: Ctx } {
-  const canvas = document.createElement("canvas");
+/** A canvas of the texture's size made by the page it will show on, its context in the hand's units. */
+function sheetOf(page: Document): { canvas: HTMLCanvasElement; ctx: Ctx } {
+  const canvas = page.createElement("canvas");
   canvas.width = PALM_W * PALM_TEXTURE_SCALE;
   canvas.height = PALM_H * PALM_TEXTURE_SCALE;
   const ctx = canvas.getContext("2d")!;
@@ -473,7 +473,8 @@ function sheet(): { canvas: HTMLCanvasElement; ctx: Ctx } {
  * alone in its colour on nothing, and `glow` in white on black (where it glints). With the use's own picture of the palm (`picture`, loaded), that picture
  * in place of the painted hand and henna.
  */
-export function paintPalm3d(params: MehndiParams, latin: string | null, colours: PalmColours, fonts: PalmFonts, picture?: HTMLImageElement) {
+export function paintPalm3d(page: Document, params: MehndiParams, latin: string | null, colours: PalmColours, fonts: PalmFonts, picture?: HTMLImageElement) {
+  const sheet = () => sheetOf(page);
   const colour = sheet();
   const henna = sheet();
   if (picture) colour.ctx.drawImage(picture, 0, 0, PALM_W, PALM_H);
