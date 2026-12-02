@@ -101,6 +101,18 @@ No other people, no scenery, no sweat drops or comic symbols, no text or letters
 1. 元の絵を `authoring/journeys/golden_triangle/characters/gt_raju/<back|peek|boast|wobble>.png` に置く（背景を抜いた 1024×1536 の透明な PNG にする。抜き方は `minigame-parts/cut_sheet.py <絵> <出力のフォルダ> magenta`。いちばん大きい部品が本人。鉛筆や地図の端が別の部品に分かれていないかを `preview.png` で見る）。頭のてっぺんが上から約2%、足の裏が下の端になるように、今の立ち絵と同じ背の高さにそろえる。
 2. WebP にし、`content/journeys/golden_triangle/public/assets/minigames/gt_raju_<back|peek|boast|wobble>.webp` に置き、`presentation/own-artwork.json` に載せる。
 3. ミニゲーム「地図の値段」（`gt_jaipur_jaigarh_fort.ink` の `# minigame: raju_haggle` の行）につなぐ。
-   - ③・④はコードを変えずに入れられる：今の気分の枠 `raju_glad`（胸を張る・戻ってくる様子で出る）に③、`raju_unsure`（目が泳ぐなど迷う様子で出る）に④を入れ、行に `art.raju_glad gt_raju_boast art.raju_unsure gt_raju_wobble` を足す（`src/minigames/raju_haggle/Skin.tsx` の `moodOf`）。`raju_sulky`（すねる）の枠は空いたままで、すねる間は今の立ち絵が出る。
+   - ③・④はコードを変えずに入れられる：今の気分の枠 `raju_glad`（胸を張る・戻ってくる様子で出る）に③、`raju_unsure`（目が泳ぐなど迷う様子で出る）に④を入れ、行に `art.raju_glad gt_mg_raju_boast art.raju_unsure gt_mg_raju_wobble` を足す（`src/minigames/raju_haggle/Skin.tsx` の `moodOf`）。`raju_sulky`（すねる）の枠は空いたままで、すねる間は今の立ち絵が出る。
    - ①・②はコードの作業が要る：様子ごとの枠 `raju_back`（様子 `turn` と、へそを曲げて去るとき）・`raju_peek`（様子 `peek`）を `definition.ts` の `artSlots` に足す。`Skin.tsx` は、様子の絵があればそれ、なければ気分の絵、どちらもなければ立ち絵の順に出す。様子の絵には `skin.css` の左右の反転（`[data-look="turn"]`・`[data-look="peek"]` の `scale(-…)`）をかけない（絵が初めから絵の左の奥へ歩く向きのため）。
 4. デートの場面（`gt_jaipur_date_jaigarh_fort`）で背を向ける行にも①を出したいときは、2026-11-16 の記録（[README](README.md) の「2026-11-16.md」）の「コードを変えずに出す道」（別名の人物で絵を替える）を使う。
+
+## 届いた絵（2026-12-02）
+
+4枚とも届き（1696×2528、マゼンタの背景）、全部使った。作り直しはしていない。
+
+- 切り分け：`cut_sheet.py … magenta` で1枚に1つの部品が出た。髪の毛先に薄い紫が残ったので、紫に寄った色（赤と青が緑より強い所）を、縁の暗い所だけ緑の値まで下げ、背景に近い色はさらに透明にした（鉛筆の桃色の消しゴムは残る）。
+- 大きさ：足もと（絵の下8%）の真ん中を今の立ち絵と同じ横の位置（1024 の約490px）に、頭のてっぺんから足の裏までを今の立ち絵と同じ高さ（1505px、上から約2%）にそろえ、1024×1536 の透明な PNG にした（`characters/gt_raju/back.png`・`peek.png`・`boast.png`・`wobble.png`）。配信は 512×768 の WebP 品質85（`public/assets/minigames/gt_mg_raju_<姿>.webp`、1枚 約45〜50KB）。
+- つないだ所：`gt_jaipur_jaigarh_fort.ink` の `# minigame: raju_haggle` の行に `art.raju_glad gt_mg_raju_boast art.raju_unsure gt_mg_raju_wobble art.raju_back gt_mg_raju_back art.raju_peek gt_mg_raju_peek`。
+- コード：`definition.ts` に枠 `raju_back`・`raju_peek` を足し、`raju_glad`・`raju_unsure` の説明を今の絵に合わせた。`Skin.tsx` は、帰るふり（様子 `turn`）とへそを曲げて去るときは `raju_back`、振り返る（様子 `peek`）ときは `raju_peek` を、気分の絵より先に出す。その絵には左右の反転をかけない（`skin.css` の `[data-pose]`。去るときの動きも反転しない形にした）。
+- 気分の絵の出方：胸を張る（③）は、胸を張る・戻ってくる様子と、₹50・₹40で決まった後。目が泳ぐ（④）は、目が泳ぐ・身構える様子。すねる（`raju_sulky`。誇りが残り1つのとき、₹30の「もう無理！」、₹30で決まった後、買わずに終わった後）は枠が空いたままで、今の立ち絵（地図を差し出して笑う）が出る。
+- 絵の気になる所（作り直すかはユーザーが決める）：②の足は①と同じ形にならなかった（入れ替えると足が少し動いて見える）。鉛筆は①では右の耳、②〜④と今の立ち絵では左の耳にある。④の地図は裏でなく表（赤い×）がこちらを向き、角を丸める指はない。②の地図に赤い×が見えない。
+- 画面では確かめていない（AGENTS.md の「確認は最低限」。型・`content:build`・ミニゲームのテストは通った）。Debug の「ミニゲームの見本」で「地図の値段」を開くと見られる。

@@ -24,7 +24,8 @@ import { t } from "../../i18n";
 // with the map. A price the player cannot pay now shows lowered to the one its outcome falls back to (the host takes that
 // one); with none, the paper says so and only 「やめておく」 is left. The stamp lands with a squash and a small shake. With
 // the use's art (`art.raju_glad`, `art.raju_unsure`, `art.raju_sulky`) his mood's picture stands in place of his standing
-// picture.
+// picture; his back on his fake walk-away and as he stomps off (`art.raju_back`) and his peek (`art.raju_peek`) come
+// before his mood's, drawn facing away already (not flipped as his standing picture is).
 
 type Mood = "glad" | "unsure" | "sulky";
 type Face = "proud" | "wobble" | "peek" | "glad" | "unsure" | "sulky";
@@ -105,6 +106,9 @@ function moodOf(look: RajuLook | null, pride: number, decided: RajuHaggleOutcome
   if (pride <= 1 || look === "turn" || look === "floor") return "sulky";
   return look === "boast" || look === "back" ? "glad" : "unsure";
 }
+/** His back to the player (his fake walk-away, his stomping off) or his peek over his shoulder: a picture of its own if the use has one. */
+type Pose = "back" | "peek";
+const poseOf = (look: RajuLook | null, away: boolean): Pose | null => (away || look === "turn" ? "back" : look === "peek" ? "peek" : null);
 /** His face in the bubble, by his look. */
 function faceOf(look: RajuLook | null, mood: Mood): Face {
   if (look === "boast" || look === "back") return mood === "sulky" ? "sulky" : "proud";
@@ -234,13 +238,16 @@ function RajuHaggleField({ available, still, seed, cast, art, sound, vibrate, vi
     setHolding((current) => (current === held ? current : held));
   }), [frames, view.activeAt, view.ending, view.pushedAt]);
 
-  const picture = art[`raju_${mood}`];
+  const pose = poseOf(look, away);
+  const posed = pose ? art[`raju_${pose}`] : undefined;
+  const picture = posed ?? art[`raju_${mood}`];
   const showBubble = !decided || away;
   const words = rajuCallJa(view, available, waiting, seed, pride, full, holding);
   return (
     <div ref={root} className="mg-raju-haggle" data-mood={mood} data-look={look ?? undefined} data-pride={pride} data-away={away || undefined}
       data-still={still || undefined} data-decided={decided ?? undefined}>
-      <span className="mg-raju-haggle-raju mg-play-object" data-figure={picture ? "art" : cast.person ? "cast" : "drawn"}>
+      <span className="mg-raju-haggle-raju mg-play-object" data-figure={picture ? "art" : cast.person ? "cast" : "drawn"}
+        data-pose={posed ? pose ?? undefined : undefined}>
         {/* Each stare: he flinches (it landed) or glares back (it bounced); the key starts it again. */}
         <span className="mg-raju-haggle-flinch" key={view.pushes} data-stared={view.lastPush ?? undefined}>
           {picture ? <img src={picture} alt="" /> : cast.person ?? <DrawnMap />}

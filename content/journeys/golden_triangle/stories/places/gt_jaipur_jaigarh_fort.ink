@@ -226,7 +226,7 @@ INCLUDE modules.ink
 // （どこまで粘るか）。
 === gt_jaipur_jaigarh_fort_map ===
 # speaker: gt_raju
-# minigame: raju_haggle auto fair_map bg gt_bg_jaipur_jaigarh_fort
+# minigame: raju_haggle auto fair_map bg gt_bg_jaipur_jaigarh_fort art.raju_glad gt_mg_raju_boast art.raju_unsure gt_mg_raju_wobble art.raju_back gt_mg_raju_back art.raju_peek gt_mg_raju_peek
 # voice: gt_jaipur_jaigarh_fort_map_raju_001
 五十ルピー。……でも、じっと見られると、ぼく、ちょっとずつ負けちゃう
 * [地図の値段：言い値の₹50で買った # option: buy_map]
