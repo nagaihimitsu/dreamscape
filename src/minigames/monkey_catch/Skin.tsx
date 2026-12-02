@@ -17,7 +17,9 @@ import { t } from "../../i18n";
 // fall straight; the thing clips the carved ledge half way down (a knock, a puff of dust) and comes on a moment later.
 // The player's hands wait at the bottom with a ring where things meet them: it tightens for whatever is about to arrive
 // (the shells too: the ring says when, the thing's look says what). With the use's art (`art.wall`, `art.monkey`) the
-// drawn wall and monkey give way to those pictures.
+// drawn wall and monkey give way to those pictures; with `art.monkey_open`, `art.monkey_laugh` and `art.monkey_peer` its
+// pose follows the moment, and `art.ledge`, `art.bottle`, `art.glasses`, `art.shell`, `art.hand_left` and `art.hand_right`
+// take the drawn ones' places.
 //
 // The host's flow (docs/13 2.6): the play ends as the field shows the outcome (the thing landing in the hands, bouncing
 // off the fingers, or gone past them), with its juice there and the heroine's face; the monkey reacts after. Hands closed
@@ -317,8 +319,9 @@ function MonkeyFigure({ open }: { open: boolean }) {
   );
 }
 
-/** One of the player's hands, palm toward the coming thing (the right one is the same, mirrored). */
-function Hand({ side }: { side: "left" | "right" }) {
+/** One of the player's hands, palm toward the coming thing (the right one is the same, mirrored), or the use's picture of it. */
+function Hand({ side, art }: { side: "left" | "right"; art?: string }) {
+  if (art) return <img className={`mg-monkey-catch-hand mg-monkey-catch-hand-${side}`} data-art src={art} alt="" />;
   return (
     <svg viewBox="0 0 60 80" className={`mg-monkey-catch-hand mg-monkey-catch-hand-${side}`} aria-hidden="true">
       <g fill="#f3dfcc" stroke="#6b4630" strokeWidth="2.5" strokeLinejoin="round" transform={side === "right" ? "translate(60 0) scale(-1 1)" : undefined}>
@@ -491,25 +494,36 @@ export function monkeyCatchSkinFor(tuning: MonkeyTuning): CueTapSkin<MonkeyCatch
         if (ringElement) ringElement.style.transform = `translate(-50%, -50%) scale(${1 - 0.18 * course.ringAt(ms)})`;
       });
     }, [frames, still, params.thing, course]);
+    // The use's pictures: the monkey's pose for the moment (laughing, peering, the hand open), else its one picture; the
+    // falling thing's.
+    const monkeyPose = react === "cheer" ? art.monkey_laugh : react === "peer" ? art.monkey_peer : grip === "open" ? art.monkey_open : undefined;
+    const monkeyPicture = monkeyPose ?? art.monkey;
+    const thingPicture = params.thing === "glasses" ? art.glasses : art.bottle;
     return (
       <div className="mg-monkey-catch" data-art-wall={art.wall ? true : undefined} data-still={still || undefined}>
         {art.wall && <img className="mg-monkey-catch-backdrop mg-photo" src={art.wall} alt="" />}
         <span className="mg-monkey-catch-wall"><span className="mg-monkey-catch-coping" /><span className="mg-monkey-catch-inlay" /></span>
-        {course.ledge && <span className="mg-monkey-catch-ledge" ref={ledge} style={{ top: `${course.ledge.at.y + 2.4}%` }} />}
-        <span className="mg-monkey-catch-monkey mg-play-object" data-grip={grip} data-react={react ?? undefined}>
+        {course.ledge && <span className="mg-monkey-catch-ledge" ref={ledge} style={{ top: `${course.ledge.at.y + 2.4}%` }} data-art={art.ledge ? true : undefined}>
+          {art.ledge && <img src={art.ledge} alt="" />}
+        </span>}
+        <span className="mg-monkey-catch-monkey mg-play-object" data-grip={grip} data-react={react ?? undefined}
+          data-art={monkeyPicture ? true : undefined} data-art-pose={monkeyPose ? react ?? grip : undefined}>
           <span className="mg-monkey-catch-monkey-lean">
-            {art.monkey ? <img src={art.monkey} alt="" /> : <MonkeyFigure open={grip === "open"} />}
+            {monkeyPicture ? <img src={monkeyPicture} alt="" /> : <MonkeyFigure open={grip === "open"} />}
           </span>
         </span>
         <span className="mg-monkey-catch-ring" ref={ring} data-done={closed || undefined} />
         <span className="mg-monkey-catch-hands mg-play-object" ref={hands} data-closed={closed || undefined} data-holding={holding || undefined}>
-          <Hand side="left" />
-          <Hand side="right" />
+          <Hand side="left" art={art.hand_left} />
+          <Hand side="right" art={art.hand_right} />
         </span>
-        {shells.slice(0, course.shells).map((shellRef, index) => <span key={index} className="mg-monkey-catch-shell mg-play-object" ref={shellRef}><Shell /></span>)}
+        {shells.slice(0, course.shells).map((shellRef, index) => (
+          <span key={index} className="mg-monkey-catch-shell mg-play-object" ref={shellRef}>{art.shell ? <img src={art.shell} alt="" /> : <Shell />}</span>
+        ))}
         <span className="mg-monkey-catch-thing" ref={thing} data-thing={params.thing}>
-          {params.thing === "glasses" ? <span className="mg-monkey-catch-glasses mg-play-object"><span /><span /></span>
-            : <span className="mg-monkey-catch-bottle mg-play-object" />}
+          {thingPicture ? <img className="mg-monkey-catch-thing-picture mg-play-object" data-thing={params.thing} src={thingPicture} alt="" />
+            : params.thing === "glasses" ? <span className="mg-monkey-catch-glasses mg-play-object"><span /><span /></span>
+              : <span className="mg-monkey-catch-bottle mg-play-object" />}
         </span>
       </div>
     );

@@ -87,6 +87,11 @@
 .mg-monkey-catch[data-still] .mg-monkey-catch-monkey-lean { transition: none; animation: none; transform: none; }
 .mg-monkey-catch[data-still] .mg-monkey-catch-monkey[data-grip="snatch"] .mg-monkey-catch-monkey-lean { transform: translateY(4%); }
 .mg-monkey-catch-monkey-figure, .mg-monkey-catch-monkey-lean > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* The use's monkey pictures (art.monkey and its poses): as wide as the frame, the frame their top 100:120, the tail hanging
+   below; they turn about the seat (76% across in the pictures). A pose drawn leaning over needs no lean of its own. */
+.mg-monkey-catch-monkey[data-art] .mg-monkey-catch-monkey-lean { transform-origin: 76% 83%; }
+.mg-monkey-catch-monkey[data-art] .mg-monkey-catch-monkey-lean > img { height: auto; }
+.mg-monkey-catch-monkey[data-art-pose="peer"] .mg-monkey-catch-monkey-lean { transform: none; }
 /* Where the thing meets the hands: a white ring over a dark one (seen on bright stone and dark shade alike), tightening as
    the thing comes (the play's frames scale it), gone once the hands close. */
 .mg-monkey-catch-ring {
@@ -123,6 +128,8 @@
 .mg-monkey-catch-hands[data-closed] .mg-monkey-catch-hand-left { transform: translateX(20%) rotate(6deg); }
 .mg-monkey-catch-hands[data-closed] .mg-monkey-catch-hand-right { transform: translateX(-20%) rotate(-6deg); }
 .mg-monkey-catch[data-still] .mg-monkey-catch-hand { transition: none; }
+/* The use's hands (art.hand_left, art.hand_right): each its own picture, cuff at the bottom. */
+.mg-monkey-catch-hand[data-art] { display: block; object-fit: contain; object-position: 50% 100%; }
 /* The thing that falls (moved by the play's frames, Skin.tsx; it turns about its heavy lower end), with a dark edge and
    a white glow to show on the stone and the photo alike. */
 .mg-monkey-catch-thing {
@@ -201,4 +208,10 @@
   pointer-events: none;
 }
 .mg-monkey-catch-shell { position: absolute; z-index: 5; left: 58%; top: 25%; width: 34px; height: 22px; opacity: 0; pointer-events: none; }
+/* The use's falling thing (art.bottle, art.glasses), its shell (art.shell) and ledge (art.ledge). */
+.mg-monkey-catch-thing-picture { display: block; height: 46px; width: auto; }
+.mg-monkey-catch-thing-picture[data-thing="glasses"] { height: auto; width: 50px; margin-bottom: var(--ds-space-3); }
+.mg-monkey-catch-shell > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.mg-monkey-catch-ledge[data-art] { height: auto; border-radius: 0; background: none; box-shadow: none; }
+.mg-monkey-catch-ledge[data-art] > img { display: block; width: 100%; height: auto; filter: drop-shadow(0 5px 6px color-mix(in srgb, var(--ds-shade) 50%, transparent)); }
 .mg-monkey-catch-shell-figure { display: block; width: 100%; height: 100%; filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--ds-shade) 50%, transparent)); }

@@ -266,7 +266,7 @@ Many handwritten books were collected at his court.
 // おまかせは fumbled：雨の場面（アルバムの写真 a39）へ進む（クリケットのおまかせも、写真のある結末へ進むのと同じ考え）。
 === gt_agra_akbar_tomb_monkey_catch_attar ===
 # speaker: narrator
-# minigame: monkey_catch auto fumbled art.wall gt_img_agra_akbar_tomb_gate
+# minigame: monkey_catch auto fumbled art.wall gt_img_agra_akbar_tomb_gate art.monkey gt_mg_monkey_hold art.monkey_open gt_mg_monkey_open art.monkey_laugh gt_mg_monkey_laugh art.monkey_peer gt_mg_monkey_peer art.ledge gt_mg_monkey_ledge art.bottle gt_mg_monkey_bottle art.glasses gt_mg_monkey_glasses art.shell gt_mg_monkey_shell art.hand_left gt_mg_paw_cup_left art.hand_right gt_mg_paw_cup_right
 小瓶が、壁の上から落ち――かけて、猿の手に戻った。からかっている。考えるより先に、両手が出ていた。
 * [落ちてきた小瓶を、両手で受け止めた # option: caught]
     # speaker: narrator
@@ -362,7 +362,7 @@ Many handwritten books were collected at his court.
 // prefix glasses で。結果の選択肢に関係値は付けない）。どの結果でも、サングラスは無事に戻る。
 === gt_agra_akbar_tomb_monkey_catch_glasses ===
 # speaker: narrator
-# minigame: monkey_catch prefix glasses thing glasses auto caught art.wall gt_img_agra_akbar_tomb_gate
+# minigame: monkey_catch prefix glasses thing glasses auto caught art.wall gt_img_agra_akbar_tomb_gate art.monkey gt_mg_monkey_hold art.monkey_open gt_mg_monkey_open art.monkey_laugh gt_mg_monkey_laugh art.monkey_peer gt_mg_monkey_peer art.ledge gt_mg_monkey_ledge art.bottle gt_mg_monkey_bottle art.glasses gt_mg_monkey_glasses art.shell gt_mg_monkey_shell art.hand_left gt_mg_paw_cup_left art.hand_right gt_mg_paw_cup_right
 サングラスが、壁の上から落ち――かけて、猿の手に戻った。からかっている。考えるより先に、両手が出ていた。
 * [落ちてきたサングラスを、両手で受け止めた # option: glasses_caught]
     # speaker: narrator
