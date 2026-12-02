@@ -289,6 +289,11 @@
 - 声の高さ（`voice:pitch`、人物ごとの中央値）：ラフィーク 約126Hz（目標100〜140Hz）、ゴーヴィンド 約116Hz（目標110〜160Hz）、スンダル 約107Hz（目標90〜120Hz）、入国審査官 約132Hz（目標110〜160Hz）。どれも目標の範囲です。中身（読み）は、まだ耳では確かめていません。
 - この後の `voice:changes`（この依頼の台本と比べる）：まだ録音していない台詞は、台本と同じ88行（ヒロインの新しい行2・VOICEVOX の依頼の86行。まだ届いていない）。録り直しが3行（ヒロイン2行・プージャー1行。この依頼の `india_voice_batch.txt`・`voicevox.txt` にある）。使われなくなった声は130本のまま。
 
+届いた声（ヒロインの4行）：2026-12-02に、zip（`india_heroine_voice_add8_bundle1_0001-0004`。中に `india_heroine_voice_add8_0001-0004.zip`。WAV・48kHz・モノラル・16bit）で届いたが、zip が途中で切れていて、取り出せたのは3本。
+
+- 3本（`gt_agra_date_confession_039`・`_040`・`gt_agra_tour_morning_013`）を MP3（48kHz・モノラル・80kbps、ピークを -1 dB にそろえた）にして `content/journeys/golden_triangle/public/assets/voice/` に置き、`voice:tag` で `# voice:` を付け（2行、1ファイル。`gt_agra_tour_morning_013` は前からの札のまま、声を差し替えた）、`recorded.json` に記録しました（3本）。
+- 付けていない声：`gt_agra_tour_out_shared_006`（4本目。zip が切れていて、最後の約2万3千バイトが足りず取り出せなかった）。もう一度送ってもらったら付けます。`voice:changes` の録り直しに残っています。
+
 ## 名前のために書き直した行
 
 - `gt_agra_date_mariam_tomb_015`（マリアム廟のデート）：遊ぶ人が決める呼び名（`{player_address}`）を言う台詞で、声を付けられなかった行。2026-11-13 は呼び名入りの台本のままにし、2026-11-15 に「ねえ。わたし、いつもの呼び方で呼んでるでしょ。最初に、そう呼んでいいか、ちゃんと聞いたっけ」に書き直して、新しい ID `gt_agra_date_mariam_tomb_023` で 2026-11-15/ の台本に入れました（`_015` は録らなくてよい）。
