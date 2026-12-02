@@ -1,59 +1,46 @@
-import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type FocusEvent, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type FocusEvent, type PointerEvent, type RefObject } from "react";
 import type { SearchFieldProps, SearchSkin } from "../engines/search/EnginePlay";
 import { useMiniGameKit } from "../host/kit";
 import { fieldPoint } from "../host/seed";
 import { MEHNDI_HINT_JA } from "./definition";
 import { LINGER_JA, NEAR_KNOWS_JA, NEAR_WONDERS_JA, mehndiAnswer, mehndiSaidMs } from "./lines";
 import {
-  MEHNDI_HIT, MEHNDI_MARK_PAD, MEHNDI_PLACES, MEHNDI_WRITING, MEHNDI_WRITING_MARK, mehndiDecoyGlyphs, mehndiDecoySize, mehndiDecoysFor, mehndiHintRing, mehndiMarkRing,
-  mehndiMarks, mehndiNear, mehndiPointAt, mehndiPointing, mehndiVineGaps, mehndiWritingRing, mehndiWrongRings, type MehndiDecoy, type MehndiPointed, type MehndiPointedAt,
+  MEHNDI_HIT, MEHNDI_MARK_PAD, MEHNDI_PLACES, MEHNDI_WRITING_MARK, mehndiHintRing, mehndiMarkRing, mehndiMarks, mehndiNear, mehndiPointAt, mehndiPointing,
+  mehndiWritingRing, mehndiWrongRings, type MehndiPointed, type MehndiPointedAt,
 } from "./marks";
+import { createPalm3d } from "./palm3d";
+import { PALM_H, PALM_W, paintPalm3d, type PalmColours, type PalmFonts } from "./pattern";
 import {
-  MEHNDI_SPOTS, MEHNDI_TUNING, mehndiGameFor, mehndiRulesFor, type MehndiOutcome, type MehndiParams, type MehndiSpot, type MehndiTarget, type MehndiTuning,
+  MEHNDI_SPOTS, MEHNDI_TUNING, mehndiGameFor, mehndiRulesFor, type MehndiOutcome, type MehndiParams, type MehndiSpot, type MehndiTuning,
 } from "./rules";
-import { WRITING_BASELINE, writingSize } from "./writing";
 import "./skin.css";
 import { t } from "../../i18n";
 
-// The hidden name's field (a search skin): her right palm held out in the night, the mehndi's broad lines dim; where the
-// lamp is held (a small soft-edged pool of light that flickers a little), the fine lines come out, and at one place,
-// writing that pretends to be pattern. Round 3 (2026-11-14) made the look a hunt: the pool is small, so the palm must be
+// The hidden name's field (a search skin): her right palm held out in the night, in 3D (palm3d.ts, three.js; the user's
+// decision of 2026-12-02), its henna painted after the album's photos of that night (pattern.ts), dim; where the lamp is
+// held (a small soft-edged pool of its own light that flickers a little), the letters come out, and at one place, writing
+// that pretends to be pattern. Round 3 (2026-11-14) made the look a hunt: the pool is small, so the palm must be
 // explored; the real writing catches the light now and then (a glint, the tell); and her hand is the hot and cold: with
 // the lamp near the writing her fingers curl in and she teases once (「ふふ……どうかな」: she knows what is written), or, in
 // the branch where she does not know (FARHANA), she leans in (「ん？　そこ、何か……」); the lamp held long on another
-// place, 「そこ、じっと見すぎ」 once. Round 4 (2026-11-17, the user: 「既存のものではかんたんすぎる」): in place of round 3's
-// curls at the five other places (loops and dots: the name alone was in the thin Fasol SP hand, and showed from afar),
-// runs of decorations that look like letters lie across the fingers, the palm and above the wrist (marks.ts): each mark a
-// Fasol SP letter or two laid over each other, mirrored or turned, drawn as text from the font in the name's colour and at
-// the name's size, lit only, never glinting, read as no word. Pointing at one (a tap on it, or the lamp held still on it)
-// points at the place it belongs to: her word about decorations, a dashed ring round that run, her teasing face (a second
-// run of a place already wrong: the same, though the look does not count the place again). The writing is pointed at on
-// its letters too (its box), not only near its place. Drag to move the lamp (it rides a little above a finger, so the
-// finger does not hide what it lights), tap to point. A wrong thing or place: her word by it, her teasing face and a
-// dashed ring (the look goes on); her words follow the wrong things pointed at (the dashed rings), whichever places they
-// belong to: at the second she warns, and from the third on she only hints the area (a dotted ring round it for a moment,
-// 「このへん、かな」): the find is always the player's. The six places are buttons for Tab and the screen reader (the
-// decorations are part of the picture: a key points at what lies at the place, the run there if there is one); a pointer
+// place, 「そこ、じっと見すぎ」 once. Round 4's letter-like decorations (2026-11-17) were taken out on 2026-12-02 (the
+// user: 「偽の名前は消していいです」): the writing alone is letters, lit only. It is pointed at on its letters too (its box),
+// not only near its place. Drag to move the lamp (it rides a little above a finger, so the
+// finger does not hide what it lights), tap to point. A wrong place: her word by it, her teasing face and a
+// dashed ring (the look goes on); her words follow the wrong places pointed at (the dashed rings): at the second she warns, and from the third on she only hints the area (a dotted ring round it for a moment,
+// 「このへん、かな」): the find is always the player's. The six places are buttons for Tab and the screen reader; a pointer
 // hits them by where it lands. Finding the writing is the one moment of impact: a short stop, the pool
-// opening over the whole palm, the writing swelling, her surprised face, stars from it (the host's juice). With the use's
-// art (`art.palm`, `art.lamp`), those pictures in place of the drawn hand and lamp; the writing and the decorations are
+// opening over the whole palm, the writing aglow, her surprised face, stars from it (the host's juice). With the use's
+// art (`art.palm`, `art.lamp`), those pictures in place of the painted hand and the drawn lamp; the writing is
 // drawn by the game either way.
 
-/** The hand's drawing, in its own units (the field keeps this shape: 5 wide to 7 high). */
-const W = 300;
-const H = 420;
+/** The hand's units (the field keeps this shape: 5 wide to 7 high). */
+const W = PALM_W;
+const H = PALM_H;
 /** On a small palm, a finger's reach is at least this (px): a 44px target, the nearest place taken. */
 const FINGER_HIT_PX = 22;
-/** And a finger is on a decoration (or the writing) this near its box (px): the smallest run about 45px across with it. */
+/** And a finger is on the writing this near its box (px). */
 const MARK_TAP_PX = 16;
-/**
- * Where the peacock feather's point (its base in the palm) breaks behind what is laid there: the writing, or the run of
- * decorations drawn there when the writing is elsewhere (in the frame of the writing at the peacock, which is that run's
- * too; lit only, as the vine's gaps): from below the point up to 2.5 above the tall strokes of the largest size (they
- * reached into it, 2026-11-17). Behind the letterless mark and FARHANA too (2026-11-17 review: the mark's top line lay
- * 1.15 under the uncut point, under a pixel on a small phone, and read as touching it).
- */
-export const MEHNDI_FEATHER_GAP = { x: -8, y: -14, width: 16, height: 8 };
 /** Her hot and cold comes again at most once in this (her lines: lines.ts). */
 const TELL_AGAIN_MS = 3500;
 /** The lamp near the writing this long before her hand tells (a lamp only passing by does not). */
@@ -75,189 +62,147 @@ const AIM_MS = 450;
 const LAMP_SHOW_MS = 120;
 const AIM_JA = t("離すと、ここ");
 const SOUNDS = { found: "clue_new", wrong: "ui_tap" } as const;
+/** Her fingers' twitch as the lamp comes near the writing (ms; skin.css's, before 3D), and how curled they stay with less motion. */
+const TWITCH_MS = 520;
+const STILL_CURL = 0.4;
+/** The lamp going out after 「明日にする」 (ms). */
+const LAMP_OUT_MS = 600;
 
-// The hand's shapes, as data the drawing reads (where the writing and the decorations lie is measured from them).
-/** The four fingers and the thumb: a rounded bar each, turned about a point at its base; `tip`: how far the fingertip is dyed. */
-export const MEHNDI_FINGERS = [
-  { x: 66, y: 118, width: 34, height: 140, rx: 17, rotate: -7, cx: 83, cy: 248, tip: 30 },
-  { x: 103, y: 66, width: 38, height: 190, rx: 19, rotate: -2, cx: 122, cy: 246, tip: 32 },
-  { x: 144, y: 44, width: 40, height: 210, rx: 20, rotate: 0, cx: 0, cy: 0, tip: 34 },
-  { x: 187, y: 70, width: 37, height: 186, rx: 18, rotate: 5, cx: 205, cy: 246, tip: 32 },
-  { x: 214, y: 206, width: 40, height: 114, rx: 20, rotate: 22, cx: 234, cy: 320, tip: 30 },
-] as const;
-/** The palm's outline (the writing's rooms lie inside it). */
-export const MEHNDI_PALM = "M66 214 C60 280 70 350 100 384 L200 384 C232 352 244 300 236 228 C236 214 224 206 212 206 L84 206 C72 206 66 210 66 214 Z";
-export const MEHNDI_WRIST = "M100 380 L200 380 L208 420 L92 420 Z";
-/** The broad lines: a band across each finger, the wave along the fingers' roots, the two lines of the wrist. */
-export const MEHNDI_BANDS = "M70 172 L100 176 M106 140 L140 140 M146 128 L182 128 M190 146 L224 150 M240 258 L270 270";
-export const MEHNDI_WAVE = "M96 210 Q110 202 124 210 Q138 202 152 210 Q166 202 180 210 Q194 202 208 210 Q222 202 234 210";
-export const MEHNDI_WRIST_LINES = "M98 384 L202 384 M96 400 L204 400";
-/** The two flowers (six petals `size` long round the place of that name) and the fine ring round each. */
-export const MEHNDI_FLOWERS = [{ spot: "index", size: 9, ring: 15 }, { spot: "pinky", size: 11, ring: 18 }] as const;
-/** The peacock's feather: from its point at its base in the palm (150, 236) up toward the ring finger; and its eye. */
-export const MEHNDI_FEATHER = "M150 236 C138 214 114 198 114 172 C114 150 138 148 142 168 C146 188 152 208 150 236 Z";
-export const MEHNDI_EYE = { cx: 128, cy: 174, rx: 7, ry: 10 } as const;
-/** The central vine, from the feather's base down to the wrist. */
-export const MEHNDI_VINE = "M150 240 C162 262 128 282 140 304 C150 324 124 346 138 374";
-/** The curls that make the central vine "unusually intricate" where the writing hides in it (the story says so). */
-export const MEHNDI_INTRICATE = "M114 284 c8 -6 16 2 10 8 c-6 6 -14 -2 -8 -8 M152 336 c6 -4 12 2 6 6 M124 334 c-6 -2 -8 6 -2 8";
-/** Three turns of a vine, round the thumb's base (an Archimedean spiral; the same lines every time). */
-export const MEHNDI_SPIRAL = (() => {
-  const points: string[] = [];
-  for (let step = 0; step <= 72; step += 1) {
-    const angle = (step / 72) * Math.PI * 6;
-    const radius = 3 + (17 * step) / 72;
-    points.push(`${(MEHNDI_PLACES.thumb.x + radius * Math.cos(angle)).toFixed(1)} ${(MEHNDI_PLACES.thumb.y - 6 + radius * Math.sin(angle)).toFixed(1)}`);
-  }
-  return `M${points.join(" L")}`;
-})();
-/** The fine lines the lamp brings out: the feather's barbs, the leaves on the vine, and dots (by the flowers, along the wrist, by the thumb's spiral). */
-export const MEHNDI_BARBS = "M128 164 L120 156 M132 182 L122 190 M138 196 L130 204 M142 214 L134 222 M136 168 L144 160 M144 192 L150 186";
-export const MEHNDI_LEAVES = "M138 290 c8 -2 12 6 6 10 M146 340 c-8 0 -8 -8 -2 -10 M132 358 c8 0 8 8 2 10";
-export const MEHNDI_FINE_DOTS: readonly (readonly [number, number])[] = [
-  [196, 120], [212, 120], [204, 132], [76, 222], [100, 222], [88, 232], [110, 392], [124, 392], [138, 392], [162, 392], [176, 392], [190, 392],
-  // By the thumb's spiral, none under it (2026-11-16: one there read as a full stop after the name).
-  [234, 284], [236, 300], [194, 284], [192, 300],
-];
-
-/** A length as drawn: to a hundredth of a unit. */
-const round = (value: number) => Math.round(value * 100) / 100;
-
-/** A finger's bar, or its dyed tip (`height`). */
-const finger = ({ x, y, width, rx, rotate, cx, cy }: (typeof MEHNDI_FINGERS)[number], height: number) => (
-  <rect key={x} x={x} y={y} width={width} height={height} rx={rx} {...(rotate ? { transform: `rotate(${rotate} ${cx} ${cy})` } : {})} />
-);
-
-/** The hand: four fingers, the thumb out to the right, the palm and the wrist. */
-function Hand() {
-  return (
-    <g className="mg-mehndi-hidden-name-skin">
-      {MEHNDI_FINGERS.map((bar) => finger(bar, bar.height))}
-      <path d={MEHNDI_PALM} />
-      <path d={MEHNDI_WRIST} />
-    </g>
-  );
+/** The fingers' curl through a twitch (0 to 1 of TWITCH_MS): in, a little back out, and still. */
+function twitch(at: number): number {
+  if (at <= 0 || at >= 1) return 0;
+  if (at < 0.3) return at / 0.3;
+  if (at < 0.65) return 1 - (1.4 * (at - 0.3)) / 0.35;
+  return -0.4 * (1 - (at - 0.65) / 0.35);
+}
+/**
+ * The writing's glint (the stylesheet's rhythm before 3D: dark through 68% of the beat, brightest at 82%), a faint
+ * steady sheen with less motion, and lit through once found.
+ */
+function glint(ms: number, everyMs: number, still: boolean, found: boolean): number {
+  if (found) return 0.75;
+  if (still) return 0.28;
+  const phase = (ms % everyMs) / everyMs;
+  return phase < 0.68 ? 0 : 0.85 * (phase < 0.82 ? (phase - 0.68) / 0.14 : (1 - phase) / 0.18);
 }
 
-/** A flower of six petals. */
-const flower = (x: number, y: number, size: number) => (
-  <g key={`${x}-${y}`} transform={`translate(${x} ${y})`}>
-    {[0, 60, 120, 180, 240, 300].map((angle) => <ellipse key={angle} cx="0" cy={-size} rx={size * 0.42} ry={size * 0.75} transform={`rotate(${angle})`} />)}
-    <circle r={size * 0.42} className="mg-mehndi-hidden-name-fill" />
-  </g>
-);
+/** A picture loaded (the use's own palm), or nothing if it would not load. */
+const loadPicture = (src: string) => new Promise<HTMLImageElement | undefined>((resolve) => {
+  const image = new Image();
+  image.onload = () => resolve(image);
+  image.onerror = () => resolve(undefined);
+  image.src = src;
+});
 
-/** The mehndi's broad lines (seen in the dark too): fingertips, finger bands, the flowers, the feather, the vines, the wrist. */
-function BroadLines({ target, lit }: { target: MehndiTarget; lit: boolean }) {
-  // Lit, the central vine's line breaks behind what is laid on it (the writing or a run of decorations, at the feather's
-  // base and in the vine's middle: never crossing them), and the feather's point behind what lies at its base (the run of
-  // decorations there when the writing is elsewhere; the writing when it is there). The dark shows no gap.
-  const id = useId().replace(/[^a-zA-Z0-9]/gu, "");
-  const gap = `${id}vinegap`;
-  const tip = `${id}feathergap`;
-  const base = MEHNDI_WRITING.peacock;
-  return (
-    <g className="mg-mehndi-hidden-name-ink">
-      {lit && (
-        <defs>
-          <mask id={gap} maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
-            <rect width={W} height={H} fill="#fff" />
-            {/* No stroke: the ink's stroke, inherited, would leave a pale band of the line at the gap's edge. */}
-            {mehndiVineGaps(target).map(({ x, y, rotate, rect }) => (
-              <rect key={`${x}-${y}`} x={round(rect.x)} y={round(rect.y)} width={round(rect.width)} height={round(rect.height)} rx="4" fill="#000" stroke="none"
-                transform={`translate(${x} ${y}) rotate(${rotate})`} />
-            ))}
-          </mask>
-          <mask id={tip} maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
-            <rect width={W} height={H} fill="#fff" />
-            <rect {...MEHNDI_FEATHER_GAP} rx="4" fill="#000" stroke="none" transform={`translate(${base.x} ${base.y}) rotate(${base.rotate})`} />
-          </mask>
-        </defs>
-      )}
-      <g className="mg-mehndi-hidden-name-fill">
-        {MEHNDI_FINGERS.map((bar) => finger(bar, bar.tip))}
-      </g>
-      <path d={MEHNDI_BANDS} />
-      {MEHNDI_FLOWERS.map(({ spot, size }) => flower(MEHNDI_PLACES[spot].x, MEHNDI_PLACES[spot].y, size))}
-      {/* The peacock's feather: from its base in the palm up toward the ring finger, its eye near the top. */}
-      <path d={MEHNDI_FEATHER} {...(lit ? { mask: `url(#${tip})` } : {})} />
-      <ellipse {...MEHNDI_EYE} />
-      <path d={MEHNDI_VINE} {...(lit ? { mask: `url(#${gap})` } : {})} />
-      <path d={MEHNDI_SPIRAL} />
-      {target === "vine" && <path d={MEHNDI_INTRICATE} />}
-      <path d={MEHNDI_WAVE} />
-      <path d={MEHNDI_WRIST_LINES} />
-    </g>
-  );
-}
-
-/** The fine lines the lamp brings out: dots, the flowers' rings, the feather's barbs, leaves on the vine. */
-function FineLines() {
-  return (
-    <g className="mg-mehndi-hidden-name-ink mg-mehndi-hidden-name-fine">
-      <path d={MEHNDI_BARBS} />
-      <path d={MEHNDI_LEAVES} />
-      {MEHNDI_FINE_DOTS.map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="1.4" className="mg-mehndi-hidden-name-fill" />)}
-      {MEHNDI_FLOWERS.map(({ spot, ring }) => <circle key={spot} cx={MEHNDI_PLACES[spot].x} cy={MEHNDI_PLACES[spot].y} r={ring} />)}
-    </g>
-  );
+/**
+ * Her palm painted for this play (pattern.ts), once the writing's fonts are in: the colours from skin.css's names, the
+ * name in Fasol SP Demo (its @font-face is skin.css's), FARHANA in the game's face.
+ */
+function usePainting(params: MehndiParams, latin: string | null, picture: string | undefined, host: RefObject<HTMLElement | null>) {
+  const [painting, setPainting] = useState<ReturnType<typeof paintPalm3d> | null>(null);
+  useEffect(() => {
+    const element = host.current;
+    if (!element) return;
+    let gone = false;
+    const style = getComputedStyle(element);
+    const named = (name: string, fallback: string) => style.getPropertyValue(name).trim() || fallback;
+    const colours: PalmColours = {
+      skin: named("--mehndi-hidden-name-skin-fill", "#fbe0cc"),
+      outline: named("--mehndi-hidden-name-outline-line", "#6b2413"),
+      crease: named("--mehndi-hidden-name-crease-line", "#d9a587"),
+      henna: named("--mehndi-hidden-name-henna-fill", "#dc5a17"),
+      deep: named("--mehndi-hidden-name-ink-line", "#b93c14"),
+      writing: named("--mehndi-hidden-name-writing-fill", "#c24712"),
+    };
+    const fonts: PalmFonts = { lettering: "\"Fasol SP Demo\", \"Noto Sans JP\", sans-serif", sans: named("--ds-font-sans", "sans-serif") };
+    // The page the palm is on (never a global: the story checks read this file through the definition's load()).
+    const page = element.ownerDocument;
+    const loading = page.fonts
+      ? [page.fonts.load(`16px ${fonts.lettering}`, latin ?? "a"), page.fonts.load(`bold 10px ${fonts.sans}`, "FARHANA")]
+      : [];
+    void Promise.all([Promise.allSettled(loading), picture ? loadPicture(picture) : Promise.resolve(undefined)]).then(([, image]) => {
+      if (!gone) setPainting(paintPalm3d(page, params, latin, colours, fonts, image));
+    });
+    return () => { gone = true; };
+  }, [params.target, params.text, latin, picture]);
+  return painting;
 }
 
 /**
- * The decorations that look like letters (marks.ts; docs/13 2.10): each run a group in its own frame, each glyph one Fasol
- * SP letter as text (one letter a text, so no kerning moves letters laid over each other), its advance centred on its
- * place, mirrored or half-turned about the small letters' middle. The name's colour and font, never its glint (not the
- * writing's class).
+ * Her palm on the page: in 3D (palm3d.ts) where there is WebGL, its light following the lamp the stylesheet places (read
+ * back each frame from the palm's --mehndi-lamp-x, -y, -r and -k), her fingers curling as the palm's data-near comes on,
+ * the writing glinting, the lamp going out after 「明日にする」. Without WebGL, the painting as a picture, dim, and lit in
+ * the lamp's pool (skin.css's masks, as before 3D), the writing over it with its glint.
  */
-function Decoys({ decoys, size }: { decoys: readonly MehndiDecoy[]; size: number }) {
-  return (
+function PalmPicture({ painting, palm, still, ending, glintEveryMs }: {
+  painting: ReturnType<typeof paintPalm3d>; palm: RefObject<HTMLDivElement | null>; still: boolean; ending: string | undefined; glintEveryMs: number;
+}) {
+  const holder = useRef<HTMLDivElement>(null);
+  const [flat, setFlat] = useState(false);
+  // `endedAt`: the frame's time at which the ending was first drawn (null until then).
+  const state = useRef<{ still: boolean; ending: string | undefined; glintEveryMs: number; endedAt: number | null }>({ still, ending, glintEveryMs, endedAt: null });
+  state.current = { still, ending, glintEveryMs, endedAt: state.current.ending === ending ? state.current.endedAt : null };
+  useEffect(() => {
+    const box = palm.current;
+    if (!holder.current || !box) return;
+    // A canvas of its own each time (a context once lost, as the last one's on cleanup, never comes back).
+    const element = holder.current.appendChild(holder.current.ownerDocument.createElement("canvas"));
+    element.className = "mg-mehndi-hidden-name-picture";
+    const view = createPalm3d(element, painting);
+    if (!view) {
+      element.remove();
+      setFlat(true);
+      return;
+    }
+    const size = () => view.resize(box.clientWidth, box.clientHeight);
+    size();
+    const watch = typeof ResizeObserver === "function" ? new ResizeObserver(size) : null;
+    watch?.observe(box);
+    let near = false;
+    let nearAt = Number.NEGATIVE_INFINITY;
+    let frame = 0;
+    const draw = (now: number) => {
+      frame = requestAnimationFrame(draw);
+      state.current.endedAt ??= now;
+      const { still: calm, ending: end, glintEveryMs: every, endedAt } = state.current;
+      const style = getComputedStyle(box);
+      const width = box.clientWidth || 1;
+      const flicker = Number.parseFloat(style.getPropertyValue("--mehndi-lamp-k")) || 1;
+      const isNear = box.hasAttribute("data-near");
+      if (isNear && !near) nearAt = now;
+      near = isNear;
+      const out = end === "button" || end === "timeout" || end === "idle" ? Math.max(0, 1 - (now - (endedAt ?? now)) / LAMP_OUT_MS) : 1;
+      view.render({
+        x: ((Number.parseFloat(style.getPropertyValue("--mehndi-lamp-x")) || 0) / 100) * W,
+        y: ((Number.parseFloat(style.getPropertyValue("--mehndi-lamp-y")) || 0) / 100) * H,
+        r: ((Number.parseFloat(style.getPropertyValue("--mehndi-lamp-r")) || 0) / width) * W * flicker,
+        lamp: out,
+        glint: glint(now, every, calm, end === "found"),
+        curl: calm ? (near ? STILL_CURL : 0) : twitch((now - nearAt) / TWITCH_MS),
+      });
+    };
+    frame = requestAnimationFrame(draw);
+    return () => {
+      cancelAnimationFrame(frame);
+      watch?.disconnect();
+      view.dispose();
+      element.remove();
+    };
+  }, [painting]);
+  const pictures = useMemo(() => (flat
+    ? { colour: painting.colour.toDataURL(), letters: painting.letters.toDataURL(), writing: painting.writing.toDataURL() }
+    : null), [flat, painting]);
+  if (pictures) return (
     <>
-      {decoys.map((decoy) => {
-        const fontSize = round(size * decoy.scale);
-        return (
-          <g key={decoy.id} className="mg-mehndi-hidden-name-decoy" data-decoy={decoy.id} transform={`translate(${decoy.x} ${decoy.y}) rotate(${decoy.rotate})`}
-            fontSize={fontSize}>
-            {mehndiDecoyGlyphs(decoy).map((glyph, index) => {
-              const x = round(glyph.x * fontSize);
-              const turn = glyph.turn === "mirror" ? `matrix(-1 0 0 1 ${2 * x} 0)` : glyph.turn === "half" ? `rotate(180 ${x} 0)` : undefined;
-              return <text key={index} x={x} y={round(fontSize * WRITING_BASELINE)} textAnchor="middle" {...(turn ? { transform: turn } : {})}>{glyph.letter}</text>;
-            })}
-          </g>
-        );
-      })}
+      <div className="mg-mehndi-hidden-name-dark" aria-hidden="true"><img className="mg-mehndi-hidden-name-picture" src={pictures.colour} alt="" /></div>
+      <div className="mg-mehndi-hidden-name-lit" aria-hidden="true">
+        <img className="mg-mehndi-hidden-name-picture" src={pictures.colour} alt="" />
+        <img className="mg-mehndi-hidden-name-picture" src={pictures.letters} alt="" />
+        <img className="mg-mehndi-hidden-name-picture mg-mehndi-hidden-name-writing" src={pictures.writing} alt="" />
+      </div>
     </>
   );
-}
-
-/**
- * The writing at the target (docs/13 2.10): the player's name in Latin letters in the Fasol SP hand (writing.ts; as text,
- * never HTML), or, with no Latin form of it (a name in kanji whose reading was not caught), the illegible mark as for
- * `illegible` (no letters of any script are made up); an illegible mark; or FARHANA over unreadable marks.
- */
-function Writing({ params, latin }: { params: MehndiParams; latin: string | null }) {
-  const place = MEHNDI_WRITING[params.target];
-  const transform = `translate(${place.x} ${place.y}) rotate(${place.rotate})`;
-  if (params.text === "player" && latin) {
-    // The small letters centred on the place (the tall strokes and the tails above and below them).
-    const { fontSize, squeeze } = writingSize(latin, place.width);
-    return (
-      <text className="mg-mehndi-hidden-name-writing mg-mehndi-hidden-name-lettering" transform={transform} fontSize={fontSize} textAnchor="middle"
-        y={fontSize * WRITING_BASELINE} {...(squeeze ? { textLength: place.width, lengthAdjust: "spacingAndGlyphs" } : {})}>{latin}</text>
-    );
-  }
-  if (params.text === "farhana") return (
-    <g className="mg-mehndi-hidden-name-writing" transform={transform}>
-      <text fontSize="9.5" textAnchor="middle" dominantBaseline="central" y="-4" letterSpacing="0.6">FARHANA</text>
-      {Array.from({ length: 9 }, (_, index) => <rect key={index} x={-22 + index * 5} y="5" width="2.6" height="3.6" rx="1" />)}
-    </g>
-  );
-  // A line on top and curls hanging from it: no letters of any script are drawn (the story only says they read as Hindi).
-  return (
-    <g className="mg-mehndi-hidden-name-writing mg-mehndi-hidden-name-mark" transform={transform}>
-      <path d="M-26 -7 H26 M-21 -7 c-5 4 -3 11 3 10 c4 -1 3 -6 -1 -5 M-8 -7 c4 3 5 9 0 11 c-4 2 -6 -3 -2 -4 M5 -7 c-4 4 -2 10 3 9 c4 -1 2 -6 -1 -4 M17 -7 c5 3 4 10 -1 10 c-3 0 -3 -4 0 -4" />
-      <circle cx="-13" cy="6" r="1.2" /><circle cx="11" cy="7" r="1.2" />
-    </g>
-  );
+  return <div ref={holder} className="mg-mehndi-hidden-name-3d" aria-hidden="true" />;
 }
 
 /** What a point points at, as a key: the thing, or the place itself. */
@@ -280,7 +225,7 @@ const mehndiFieldFor = (tuning: MehndiTuning) => function MehndiField({ params, 
     restAt: number; restX: number; restY: number;
   } | null>(null);
   const latin = names.playerLatin ?? null;
-  /** The things that can be pointed at by themselves: the runs of decorations drawn and the writing (for the frames too). */
+  /** The things that can be pointed at by themselves: the writing (for the frames too). */
   const marks = useMemo(() => mehndiMarks(params, latin), [params.target, params.text, latin]);
   const marksRef = useRef(marks);
   marksRef.current = marks;
@@ -300,12 +245,11 @@ const mehndiFieldFor = (tuning: MehndiTuning) => function MehndiField({ params, 
    */
   const [said, setSaid] = useState<{ x: number; y: number; textJa: string; at: number; forMs: number; about: string; hint?: boolean } | null>(null);
   /**
-   * The wrong things and places pointed at by hand (each once: their dashed rings), what the look's latest search pointed
-   * at (the effect below reads it once), and how many words about decorations she has said (they come in turn).
+   * The wrong places pointed at by hand (each once: their dashed rings), and what the look's latest search pointed at (the
+   * effect below reads it once).
    */
   const [pointedAt, setPointedAt] = useState<MehndiPointedAt[]>([]);
   const lastPointed = useRef<MehndiPointed | null>(null);
-  const decoyWords = useRef(0);
   const clockMs = useRef(0);
   /**
    * Her hand's hot and cold: whether the lamp is near the writing and since when, when the lamp last moved, when she last
@@ -357,7 +301,7 @@ const mehndiFieldFor = (tuning: MehndiTuning) => function MehndiField({ params, 
   };
   // The lamp's flame flickers a little (the pool's edge breathes; not with less motion); her word fades on the play's
   // clock; a finger's lamp shows a moment after it goes down, and resting still over a thing or a place it aims there; the
-  // lamp a moment near the writing, or held long on a decoration or another place, brings her hot and cold again and again
+  // lamp a moment near the writing, or held long on another place, brings her hot and cold again and again
   // (TELL_AGAIN_MS apart).
   useEffect(() => frames((ms) => {
     clockMs.current = ms;
@@ -377,14 +321,11 @@ const mehndiFieldFor = (tuning: MehndiTuning) => function MehndiField({ params, 
       if (on && on.spot !== target) tell("linger", ms);
     }
   }), [frames, still]);
-  // Her answer to a wrong thing or place, by it: her word about decorations (in turn) or about the pattern there, her
-  // warning, or her hint (「このへん、かな」 over a dotted ring round the writing's area; the lamp stays where the player
+  // Her answer to a wrong place, by it: her word about the pattern there, her warning, or her hint (「このへん、かな」 over a dotted ring round the writing's area; the lamp stays where the player
   // pointed). Which of them is lines.ts's (mehndiAnswer): by the wrong things pointed at so far (`count`: the dashed
   // rings), and whether this one is new (`fresh`) or one pointed at again.
   const say = (hit: MehndiPointed, pointed: { count: number; fresh: boolean }) => {
-    const decoration = hit.mark !== null && hit.mark.id !== MEHNDI_WRITING_MARK;
-    const answer = mehndiAnswer(MEHNDI_SPOTS[hit.spot], decoration, pointed, tuning.hintAfter, decoyWords.current);
-    if (answer.decoyWord) decoyWords.current += 1;
+    const answer = mehndiAnswer(MEHNDI_SPOTS[hit.spot], pointed, tuning.hintAfter);
     const where = answer.hint ? MEHNDI_PLACES[params.target] : hit.mark ?? MEHNDI_PLACES[MEHNDI_SPOTS[hit.spot]];
     setSaid({
       x: where.x, y: where.y, textJa: answer.textJa, at: clockMs.current, forMs: mehndiSaidMs(answer.textJa), about: pointedKey(hit)!,
@@ -419,10 +360,8 @@ const mehndiFieldFor = (tuning: MehndiTuning) => function MehndiField({ params, 
   }, [searches]); // each place pointed at once
 
   /**
-   * Points at a thing or a place (marks.ts decides what that does: mehndiPointing): the look's search of its place; or,
-   * for a wrong place the look has already counted, a new wrong thing in it (her answer and her teasing face, as for any
-   * wrong thing: a player cannot see which place a decoration belongs to) or one pointed at again (her word again, or her
-   * hint once she has warned: never a dead press). A new wrong thing or place is remembered for its dashed ring. The
+   * Points at the writing or a place (marks.ts decides what that does: mehndiPointing): the look's search of its place;
+   * or, for a wrong place pointed at again, her word again (or her hint once she has warned: never a dead press). A new wrong thing or place is remembered for its dashed ring. The
    * second tap of a double tap (the same thing again while her word about it still shows) changes nothing: her word, or
    * her hint, stays to be read.
    */
@@ -505,17 +444,8 @@ const mehndiFieldFor = (tuning: MehndiTuning) => function MehndiField({ params, 
     if (event.currentTarget.matches(":focus-visible")) place(MEHNDI_PLACES[spot].x / W, MEHNDI_PLACES[spot].y / H, true);
   };
 
-  const drawn = (shown: boolean): ReactNode => art.palm
-    ? <img className="mg-mehndi-hidden-name-picture" src={art.palm} alt="" />
-    : (
-      <svg viewBox={`0 0 ${W} ${H}`} className="mg-mehndi-hidden-name-picture" aria-hidden="true" focusable="false">
-        <Hand />
-        <BroadLines target={params.target} lit={shown} />
-        {shown && <FineLines />}
-      </svg>
-    );
-  // The writing ringed once found; the wrong things and places pointed at, each with a dashed ring (a decoration's round
-  // the decoration); her hint's ring for a moment.
+  const painting = usePainting(params, latin, art.palm, palm);
+  // The writing ringed once found; the wrong places pointed at, each with a dashed ring; her hint's ring for a moment.
   const shownWriting = ending?.kind === "found";
   const wrongs = mehndiWrongRings(params.target, view.searched, pointedAt, marks);
   const ring = mehndiWritingRing(params.target);
@@ -527,15 +457,7 @@ const mehndiFieldFor = (tuning: MehndiTuning) => function MehndiField({ params, 
     <div className="mg-mehndi-hidden-name" data-ending={ending?.kind} data-art-palm={art.palm ? true : undefined}>
       <div className="mg-mehndi-hidden-name-palm" ref={palm} style={pool} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp}
         onPointerCancel={() => { press.current = null; setAim(null); }}>
-        <div className="mg-mehndi-hidden-name-dark" aria-hidden="true">{drawn(false)}</div>
-        <div className="mg-mehndi-hidden-name-lit" aria-hidden="true">
-          {drawn(true)}
-          {/* The decorations and the writing are the game's, over the use's palm picture too. */}
-          <svg viewBox={`0 0 ${W} ${H}`} className="mg-mehndi-hidden-name-picture" focusable="false">
-            <Decoys decoys={mehndiDecoysFor(params.target)} size={mehndiDecoySize(params, latin)} />
-            <Writing params={params} latin={latin} />
-          </svg>
-        </div>
+        {painting && <PalmPicture painting={painting} palm={palm} still={still} ending={ending?.kind} glintEveryMs={Math.max(400, tuning.glintEveryMs)} />}
         <span className="mg-mehndi-hidden-name-glow" aria-hidden="true" />
         <span className="mg-mehndi-hidden-name-lamp mg-play-object" aria-hidden="true">
           {art.lamp ? <img src={art.lamp} alt="" /> : (
@@ -559,7 +481,7 @@ const mehndiFieldFor = (tuning: MehndiTuning) => function MehndiField({ params, 
         )}
         {shownWriting && <span ref={writingRing} className="mg-mehndi-hidden-name-mark-ring" data-writing aria-hidden="true"
           style={{ ...share(ring), width: across(ring.diameter) }} />}
-        {/* Her hint's ring: round the writing's area, as wide as marks.ts says (no decoration inside it). */}
+        {/* Her hint's ring: round the writing's area, as wide as marks.ts says. */}
         {said?.hint && <span key={`hint-${said.at}`} className="mg-mehndi-hidden-name-hint-ring" style={{ ...share(hintRing), width: across(hintRing.diameter) }}
           aria-hidden="true" />}
         {said && (
@@ -573,9 +495,8 @@ const mehndiFieldFor = (tuning: MehndiTuning) => function MehndiField({ params, 
           <button key={spot} type="button" className="mg-mehndi-hidden-name-spot" data-testid={`minigame-spot-${index}`}
             aria-disabled={!live || undefined} aria-label={MEHNDI_PLACES[spot].labelJa} style={share(MEHNDI_PLACES[spot])}
             onFocus={(event) => onFocus(event, spot)} onClick={() => {
-              // Keys point at what lies at the place, where the lamp came by Tab: the run of decorations on it, if one
-              // lies there (her word is then about what the lamp shows; 2026-11-17 review: she said 「孔雀の羽だけ」 with a
-              // run lit under the focus ring), else the place itself. Pointed at again: her word again, never a dead press.
+              // Keys point at the place, where the lamp came by Tab (the writing, if it lies there). Pointed at again: her
+              // word again, never a dead press.
               if (!live) return;
               const at = mehndiPointAt(marks, MEHNDI_PLACES[spot].x, MEHNDI_PLACES[spot].y);
               pointAt(at?.spot === index ? at : { spot: index, mark: null });

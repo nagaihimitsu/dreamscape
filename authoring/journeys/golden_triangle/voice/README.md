@@ -281,6 +281,14 @@
 - プージャーの録り直しの行は、`cast.json` の入力する文（読みを直した文）も今の台詞に直した。
 - 届いたら：新しいモデル（東北イタコ・春歌ナナ・亜空マオ）を `manifest.json` の `voiceCredits` に足し、前からのモデルは `useJa` に人物を書き足す（「2026-11-29_cast2/」と同じ）。
 
+届いた声（AivisSpeech）：2026-12-02に、1つのzip（`india_aivis_voice_batch4_outer01` の中の `india_aivis_voice_batch4_0001-0068`。WAV・44.1kHz・モノラル・16bit）で68本、全部届きました。ID はこの依頼の `Aibishub.txt`（「2026-11-29_cast2/」と同じ68行）と過不足なく一致し、中身の同じファイルはありません。
+
+- 68本を MP3（48kHz・モノラル・80kbps、ピークを -1 dB にそろえた）にして `content/journeys/golden_triangle/public/assets/voice/` に置き、`voice:tag` で `# voice:` を付け（68行、4ファイル。4人：ラフィーク 28・ゴーヴィンド 26・スンダル 10・入国審査官 4）、`recorded.json` に記録しました（68本）。付けなかった声はありません。
+- クレジット：亜空マオ（入国審査官）を `manifest.json` の `voiceCredits` に足しました。前からのモデルは `useJa` に人物を書き足しました（観測症「番人・運転手・ゴーヴィンドの声」、すきやき馬太郎「カビール・ラフィークの声」、akiRAM「宿の主人・スンダルの声」）。
+- 声の長さは1.1〜9.6秒（合わせて約5分）で、台詞の字数に比べて自然です（いちばん短いのはラフィークの「……いい」「……ここだ」）。ラフィークの声は元の音が小さめ（ピーク -3〜-5.6 dB）で、ほかと同じ -1 dB まで上げました。
+- 声の高さ（`voice:pitch`、人物ごとの中央値）：ラフィーク 約126Hz（目標100〜140Hz）、ゴーヴィンド 約116Hz（目標110〜160Hz）、スンダル 約107Hz（目標90〜120Hz）、入国審査官 約132Hz（目標110〜160Hz）。どれも目標の範囲です。中身（読み）は、まだ耳では確かめていません。
+- この後の `voice:changes`（この依頼の台本と比べる）：まだ録音していない台詞は、台本と同じ88行（ヒロインの新しい行2・VOICEVOX の依頼の86行。まだ届いていない）。録り直しが3行（ヒロイン2行・プージャー1行。この依頼の `india_voice_batch.txt`・`voicevox.txt` にある）。使われなくなった声は130本のまま。
+
 届いた声（ヒロインの4行）：2026-12-02に、zip（`india_heroine_voice_add8_bundle1_0001-0004`。中に `india_heroine_voice_add8_0001-0004.zip`。WAV・48kHz・モノラル・16bit）で届いたが、zip が途中で切れていて、取り出せたのは3本。
 
 - 3本（`gt_agra_date_confession_039`・`_040`・`gt_agra_tour_morning_013`）を MP3（48kHz・モノラル・80kbps、ピークを -1 dB にそろえた）にして `content/journeys/golden_triangle/public/assets/voice/` に置き、`voice:tag` で `# voice:` を付け（2行、1ファイル。`gt_agra_tour_morning_013` は前からの札のまま、声を差し替えた）、`recorded.json` に記録しました（3本）。

@@ -36,17 +36,20 @@ INCLUDE modules.ink
 # speaker: narrator
 一軒の奥で、白い口ひげの男が、電話を二台、両方の耳に当てていた。
 # speaker: gt_govind
+# voice: gt_delhi_cloth_shop_intro_govind_001
 四十反、木曜。……そっちは三十反だ。木曜だと言っただろう
 # speaker: narrator
 電話を二台とも置くと、男はこちらを見ないまま、帳面に数字を書きつけた。
 # speaker: gt_govind
 # cutin: name
+# voice: gt_delhi_cloth_shop_intro_govind_002
 ゴーヴィンドだ。ここは問屋でね。布は反物のまま、北の町の店へ卸す。一枚ずつは売らない
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
 # voice: gt_delhi_cloth_shop_intro_001
 入って三秒で、断られちゃった……
 # speaker: gt_govind
+# voice: gt_delhi_cloth_shop_intro_govind_003
 見るだけなら、ただだ
 # speaker: narrator
 彼女は布の山を見上げた。生成りの綿、薄いモスリン、つやのある絹。
@@ -63,40 +66,50 @@ INCLUDE modules.ink
 あの青いのも、反物ですか？
 # speaker: gt_govind
 # term: gt_term_saree
+# voice: gt_delhi_cloth_shop_intro_govind_004
 目がいいな。あれはサリーだ。バナーラスの絹
 # speaker: narrator
 ゴーヴィンドは青い布の端を、指先で少しだけめくった。銀色の小さな花が、点々と光る。
 # speaker: gt_govind
 # em: 織る
+# voice: gt_delhi_cloth_shop_intro_govind_005
 銀の花は、上から縫ったんじゃない。織るときに、銀の糸を一緒に織り込んである。バナーラスの織り方だ
 # speaker: heroine
 # reaction: heroine,happy,sparkle
 # voice: gt_delhi_cloth_shop_intro_004
 織り込んであるんだ……。じゃあ、この花は飾りじゃなくて、布そのものなんだね
 # speaker: gt_govind
+# voice: gt_delhi_cloth_shop_intro_govind_006
 織ったのはイクバール。バナーラスの織り手でね。三十年、あいつの布を仕入れてる
 # speaker: heroine
 # voice: gt_delhi_cloth_shop_intro_005
 三十年も。じゃあ、すごく仲がいいんですね
 # speaker: gt_govind
+# voice: gt_delhi_cloth_shop_intro_govind_007
 声しか知らん。電話だけだ
 # speaker: heroine
 # reaction: heroine,surprised_big,interrobang
 # voice: gt_delhi_cloth_shop_intro_006
 えっ。一度も、会ったことがないんですか
 # speaker: gt_govind
+# voice: gt_delhi_cloth_shop_intro_govind_008
 バナーラスは、ガンガーのほとりの町だそうだ。四十年、布は毎日見てきたが、あの町は見たことがない
 # speaker: gt_govind
+# voice: gt_delhi_cloth_shop_intro_govind_009
 店を閉めたら行く。……そう言い続けて、二十年になる
 # speaker: narrator
 ゴーヴィンドは帳面を閉じ、青い布の端をもう一度だけ撫でた。
 # speaker: gt_govind
+# voice: gt_delhi_cloth_shop_intro_govind_010
 バナーラスの名前には、登録がある
 # speaker: gt_govind
+# voice: gt_delhi_cloth_shop_intro_govind_011
 よそで織った布をバナーラスと呼ぶのは、嘘つきのすることだ
 # speaker: gt_govind
+# voice: gt_delhi_cloth_shop_intro_govind_012
 うちは、イクバールの布しかそう呼ばない
 # speaker: gt_govind
+# voice: gt_delhi_cloth_shop_intro_govind_013
 ……広げてみるか。広げたら、たいてい買うことになるがな
 -> END
 
@@ -123,6 +136,7 @@ INCLUDE modules.ink
 }
 { cond("seen gt_delhi_cloth_shop_haggle"):
     # speaker: gt_govind
+    # voice: gt_delhi_cloth_shop_haggle_govind_001
     また来たか。青いのは、まだ売れてない。……売り急ぐ気も、ないがな
 }
 # speaker: narrator
@@ -134,6 +148,7 @@ INCLUDE modules.ink
 # speaker: narrator
 彼女は布に手を伸ばしかけて、途中で止めた。
 # speaker: gt_govind
+# voice: gt_delhi_cloth_shop_haggle_govind_002
 二千八百
 # speaker: heroine
 # emotion: worried
@@ -149,16 +164,19 @@ INCLUDE modules.ink
 デリーは押しの強い町だよ。欲しいものは、欲しいと言いなさい。黙っていたら、誰も気づかない。
 # speaker: gt_govind
 # term: gt_term_bargaining
+# voice: gt_delhi_cloth_shop_haggle_govind_003
 値段は言った。値切るなら、次はそっちの番だ
 * [Two thousand. That's all we can do. # option: haggle_hard # translation: 二千。それが精いっぱいです。]
     # outfit: gt_saree_blue
     # money: -2000
     # rel: spark +1
     # speaker: gt_govind
+    # voice: gt_delhi_cloth_shop_haggle_govind_004
     二千？　問屋に向かって、問屋の値段を言うやつがあるか。……二千五百
     # speaker: narrator
     こちらが首を横に振るたびに、数字が下がった。二千三百。二千二百。ゴーヴィンドは天井を仰いだ。
     # speaker: gt_govind
+    # voice: gt_delhi_cloth_shop_haggle_govind_005
     ……二千。これ以上は、イクバールに顔向けできん
     # speaker: narrator
     ゴーヴィンドは黙ってサリーを畳み、新聞紙で包んだ。織り手の話の続きは、もう出てこなかった。
@@ -176,6 +194,7 @@ INCLUDE modules.ink
     # rel: affection +1
     # item: gt_delhi_govind_card
     # speaker: gt_govind
+    # voice: gt_delhi_cloth_shop_haggle_govind_006
     値切らない客は、たいてい何か隠してる。何を隠してる
     # speaker: heroine
     # reaction: heroine,surprised,sweat
@@ -184,11 +203,13 @@ INCLUDE modules.ink
     # speaker: narrator
     ゴーヴィンドは鼻を鳴らし、サリーの端を裏返した。織り終わりの所で、銀の糸が一本だけ、小さく結んである。
     # speaker: gt_govind
+    # voice: gt_delhi_cloth_shop_haggle_govind_007
     イクバールの癖だ。最後の一本を、必ずこう結ぶ。三十年、この結び目で、あいつの布だと分かる
     # speaker: narrator
     # item_show: gt_delhi_govind_card
     それから彼は名刺の裏に何か書きつけ、こちらの手に押しつけた。
     # speaker: gt_govind
+    # voice: gt_delhi_cloth_shop_haggle_govind_008
     アーグラへ行くなら、ラフィークの店に寄れ。金の糸の刺繍屋だ。俺の名前を出せば、俺に売る値段で売る
     # speaker: heroine
     # emotion: smile
@@ -215,6 +236,7 @@ INCLUDE modules.ink
     # speaker: narrator
     帳面の上で、ゴーヴィンドのペンが止まった。
     # speaker: gt_govind
+    # voice: gt_delhi_cloth_shop_haggle_govind_009
     欲しい人が着ると、布は長持ちする。……二千四百。好きだと言った分は、引いておく
     # speaker: heroine
     # reaction: heroine,happy,sparkle
@@ -230,16 +252,19 @@ INCLUDE modules.ink
     # outfit: gt_saree_blue
     # money: -1900
     # speaker: gt_govind
+    # voice: gt_delhi_cloth_shop_haggle_govind_010
     二千四百
     # speaker: narrator
     もう一度聞くと、二千二百。三度目を聞いたところで、ゴーヴィンドが初めて声を上げて笑った。
     # speaker: gt_govind
+    # voice: gt_delhi_cloth_shop_haggle_govind_011
     三回聞くのは、旧市街のばあさんぐらいだ。誰に習った
     # speaker: heroine
     # reaction: heroine,teasing,music
     # voice: gt_delhi_cloth_shop_haggle_012
     ジャレビー百グラムで、三回値切った人です
     # speaker: gt_govind
+    # voice: gt_delhi_cloth_shop_haggle_govind_012
     ……千九百。持っていけ。ばあさんが三人に増えたみたいで、くたびれる
     # speaker: heroine
     # emotion: smile
@@ -248,6 +273,7 @@ INCLUDE modules.ink
 * [Let us think about it. # option: think_later # translation: 少し考えさせてください。]
     # later
     # speaker: gt_govind
+    # voice: gt_delhi_cloth_shop_haggle_govind_013
     布は逃げない。俺もだ。……四十年、ここから動いてない
     # speaker: heroine
     # emotion: smile

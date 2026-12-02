@@ -9,8 +9,8 @@ import { searchRules, type SearchGame, type SearchSetup } from "../engines/searc
 // is later. There is no time limit and no idle limit (user decision 2026-11-13: the player looks as long as they like,
 // and 「逃げたね」 follows only their own 「明日にする」). Round 3 (2026-11-14: 「もっと楽しく」) made the look a hunt: a
 // smaller lamp, the real writing's glint, and her hand as the hot and cold (the field's: looks only). Round 4 (2026-11-17:
-// 「かんたんすぎる」): letter-like decorations across the palm, each counting as the place it belongs to (marks.ts: a
-// decoration pointed at is that place pointed at; the rules here are as they were). Nothing is random. Pure.
+// 「かんたんすぎる」) laid letter-like decorations across the palm, taken out again on 2026-12-02 (the user: 「偽の名前は
+// 消していいです」; the rules here were as they are). Nothing is random. Pure.
 
 export type MehndiOutcome = "found" | "wrong_spot" | "later";
 /**
@@ -31,8 +31,7 @@ export type MehndiSpot = (typeof MEHNDI_SPOTS)[number];
 export type MehndiTuning = {
   /**
    * The wrong thing pointed at from which she hints the area instead of naming the pattern (looks only: the field's;
-   * wrong points never end the look). The field counts the wrong things pointed at, each once, places and decorations
-   * alike (not the places the rules count: a second decoration of a place already wrong is another wrong thing to her):
+   * wrong points never end the look). The field counts the wrong places pointed at, each once:
    * the first gets her word, the second her warning, the third and after her 「このへん、かな」 and a ring.
    */
   hintAfter: number;
@@ -45,7 +44,7 @@ export type MehndiTuning = {
   nearUnits: number;
   /** The lamp held still this long on another place: her 「そこ、じっと見すぎ」 (again after the lamp moves on and rests). */
   lingerMs: number;
-  /** The real writing catches the light this often (a glint; the decorations that look like letters never do). */
+  /** The real writing catches the light this often (a glint). */
   glintEveryMs: number;
 };
 export const MEHNDI_TUNING: MehndiTuning = { hintAfter: 3, lampPct: 8, nearUnits: 34, lingerMs: 2500, glintEveryMs: 1600 };
