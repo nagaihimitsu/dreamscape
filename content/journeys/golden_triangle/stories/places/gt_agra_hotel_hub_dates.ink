@@ -160,9 +160,11 @@ INCLUDE modules.ink
     // エピローグでは白鳥が片付けられる（gt_agra_hotel_hub.ink の gt_agra_epilogue）。その後にこのデートを選んだときは、片付いた後の話にする（2026-11-30 のユーザー判断）。
     { cond("epilogue_started agra"):
         # speaker: heroine
+        # voice: gt_agra_date_confession_039
         じゃあ、白鳥の話。サミールさんの白鳥、とうとう片付けられちゃった。部屋に戻ったら、ただの白い寝台になってたの
         # speaker: heroine
         # reaction: heroine,teasing,sweat
+        # voice: gt_agra_date_confession_040
         毎晩こっちを見てて困ってたのに、いなくなったら、ちょっと寂しいの。……笑っていいよ
     - else:
         # speaker: heroine
