@@ -1,5 +1,6 @@
 import type { FormEvent, ReactNode, Ref } from "react";
 import { SceneView } from "../components/SceneView";
+import { titleImageFile } from "../content/code-images";
 import { titleBackdrop } from "../content/title-backdrop";
 import type { TitleArt } from "../content/journey-catalog";
 import type { Difficulty } from "../domain/difficulty-levels";
@@ -48,7 +49,7 @@ export function TitleScreen({ art, problem, journeyChoice, saveSlots, start, aut
   const loaded = problem?.loaded;
   return <>
     <div className="intro-art" data-testid="title-art" data-time-of-day={art.tint.period}>
-      <SceneView compact fallback={titleBackdrop.fallback} image={art.artwork?.imagePath ?? titleBackdrop.imagePath ?? undefined}
+      <SceneView compact fallback={titleBackdrop.fallback} image={art.artwork ? titleImageFile(start.journeyId) : titleBackdrop.imagePath ?? undefined}
         imagePosition={art.artwork ? art.artwork.imagePosition : titleBackdrop.imagePosition}
         caption={art.artwork?.captionJa ?? titleBackdrop.captionJa} tint={art.tint.color ?? undefined} />
     </div>

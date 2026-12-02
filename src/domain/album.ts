@@ -51,12 +51,13 @@ export function lineOnScreen(state: GameState): { frame: RecordedLine; storyId: 
  * the city, the city's day and the minute of the game clock, the place the party is at (as the header shows them) and
  * the line's story. An image already in the album is never added again (the state comes back unchanged), whether the
  * line is read again, reloaded, replayed (a guide read again, a date played again: a line not read before still takes
- * its photo) or resumed from a save. Called on the snapshot an action leaves (no revision of its own).
+ * its photo) or resumed from a save; but a photo kept from an earlier journey (`earlier`) is taken again, in its place. Called on the snapshot an action leaves (no revision of its own).
  */
 export function recordAlbumPhoto(state: GameState): GameState {
   const shown = lineOnScreen(state);
   const photo = shown?.frame.photo;
-  if (!shown || !photo || state.album.some((entry) => entry.imageId === photo.imageId)) return state;
+  const kept = photo && state.album.find((entry) => entry.imageId === photo.imageId);
+  if (!shown || !photo || (kept && !kept.earlier)) return state;
   const entry: AlbumPhoto = {
     imageId: photo.imageId,
     ...(photo.caption === undefined ? {} : { caption: photo.caption }),
@@ -66,6 +67,8 @@ export function recordAlbumPhoto(state: GameState): GameState {
     placeId: state.travel.currentPlaceId,
     storyId: shown.storyId,
   };
+  // A photo kept from an earlier journey, taken again: this journey's now (where and when), in its place in the album.
+  if (kept) return { ...state, album: state.album.map((item) => item === kept ? entry : item) };
   return { ...state, album: [...state.album, entry] };
 }
 

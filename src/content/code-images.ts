@@ -19,7 +19,8 @@ export function reactionMarkImage(mark: ReactionMark): string {
 
 /** The reduced copies of tourism photos that content:build writes (scripts/derived-images.ts). */
 /** `thumb`: a square copy of an album or SNS picture, for the grids of 旅の記録 (2026-11-27). */
-export type DerivedImageKind = "card" | "backdrop" | "recap" | "thumb";
+/** `title`: a lighter copy of a journey's title art (titleImageFile, 2026-12-02). */
+export type DerivedImageKind = "card" | "backdrop" | "recap" | "thumb" | "title";
 
 /**
  * The served file of a tourism photo's reduced copy, written by content:build
@@ -28,6 +29,15 @@ export type DerivedImageKind = "card" | "backdrop" | "recap" | "thumb";
  */
 export function derivedImageFile(journeyId: string, assetId: string, kind: DerivedImageKind): string {
   return `${derivedImageDirectory(journeyId)}${assetId}.${kind}.webp`;
+}
+
+/**
+ * The served file of a journey's title art as the title shows it (2026-12-02 user decision): a lighter copy of its
+ * manifest's `titleArt` image, written by content:build like the other reduced copies (scripts/derived-images.ts), so the
+ * title's picture takes less of the line a first start shares with the game's files.
+ */
+export function titleImageFile(journeyId: string): string {
+  return `${derivedImageDirectory(journeyId)}title.webp`;
 }
 
 /** The served folder (with its trailing slash) of the reduced copies of a journey's photos (derivedImageFile). */

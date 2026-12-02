@@ -1,5 +1,6 @@
 import { appendFileSync } from "node:fs";
 import { allStorage, expect, expectNoDebugCode, generated, imageJourneys, journeyCatalog, ops, test, tier, withheldFiles } from "./helpers";
+import { titleImageFile } from "../../src/content/code-images";
 import { journeyFilesShip } from "../../src/content/journey-catalog";
 
 // AGENTS.md 「データ・セーブ・品質」, docs/07 acceptance 1 and 12: every registered
@@ -39,7 +40,7 @@ test("the title screen opens every registered journey without writing a save, an
       const art = page.getByTestId("title-art");
       await expect(art.getByTestId("scene-stamp")).toHaveText(entry.titleArt?.captionJa ?? "旅の余白 ／ 予定のない午後");
       await expect(art.locator("img")).toHaveCount(entry.titleArt ? 1 : 0);
-      if (entry.titleArt) await expect(art.locator("img")).toHaveAttribute("src", new RegExp(`${entry.titleArt.imagePath}$`));
+      if (entry.titleArt) await expect(art.locator("img")).toHaveAttribute("src", new RegExp(`${titleImageFile(entry.id)}$`));
       else await expect(art.locator("[data-fallback]")).toHaveAttribute("data-fallback", "neutral");
     }
     await expect(selector).toBeFocused();

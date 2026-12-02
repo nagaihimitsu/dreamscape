@@ -95,6 +95,11 @@ describe("the SNS", () => {
     expect(noPhoto.sns?.posts).toEqual([]);
     const night = restore(applyPlayerAction(start, at(1, 21 * 60, datePlayed)));
     expect(deliverSns(night)).toBe(night);
+    // A photo kept from an earlier journey (「もう一度この旅を」) is in the album but brings no post (2026-12-02).
+    const kept = restore(applyPlayerAction(start, at(1, 21 * 60, (state) => ({
+      playedDateIds: [DATE], album: [{ ...photo(state, "smp_album_clock_tower"), earlier: true as const }] }))));
+    expect(kept.sns?.posts).toEqual([]);
+    expect(kept.album).toHaveLength(1);
     // A like of a post that has not come, or with a stale revision, changes nothing.
     expect(toggleSnsLike(noPhoto, P1, noPhoto.revision)).toBe(noPhoto);
     expect(toggleSnsLike(night, P1, night.revision - 1)).toBe(night);
