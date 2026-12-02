@@ -467,6 +467,17 @@
         "assets/minigames/gt_mg_paw_cup_left.webp",
         "assets/minigames/gt_mg_paw_cup_right.webp"
       ]
+    },
+    {
+      "noteJa": "Dreamscape のために作者が作った、ミニゲーム「鳩の役」の部品の絵（広げた・たたんだドゥパッター、布を握る主人公の拳、飛ぶ鳩の2つの羽の形、駆け下りる男の子。1枚の絵から切り抜き、布の色を白に寄せた。自作の絵）",
+      "paths": [
+        "assets/minigames/gt_mg_cloth_spread.webp",
+        "assets/minigames/gt_mg_cloth_folded.webp",
+        "assets/minigames/gt_mg_paw_fist.webp",
+        "assets/minigames/gt_mg_pigeon_up.webp",
+        "assets/minigames/gt_mg_pigeon_down.webp",
+        "assets/minigames/gt_mg_cloth_boy.webp"
+      ]
     }
   ]
 }

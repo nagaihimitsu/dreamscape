@@ -281,7 +281,7 @@ INCLUDE modules.ink
 # speaker: narrator
 ジャスミートが、階段を途中まで上り直した。
 # speaker: narrator
-# minigame: cloth_flap auto perfect art.wall gt_img_delhi_agrasen_baoli_wall
+# minigame: cloth_flap auto perfect art.wall gt_img_delhi_agrasen_baoli_wall art.cloth_spread gt_mg_cloth_spread art.cloth_folded gt_mg_cloth_folded art.fist gt_mg_paw_fist art.pigeon_up gt_mg_pigeon_up art.pigeon_down gt_mg_pigeon_down art.boy gt_mg_cloth_boy
 上から、ジャスミートの足音が下りてくる。一段、また一段。くぼみの前の段まで、あと少し。
 * [布を広げた：ちょうど目の前で # option: perfect]
     # speaker: narrator

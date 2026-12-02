@@ -36,6 +36,13 @@ else:
     out[..., 2] = np.where(spill, np.minimum(b, g + (b - g) * 0.6), b)
 
 solid = alpha > 0.5
+# Inside a part (away from its edge) nothing is keyed out: a purple pigeon's neck on magenta, a green leaf on green.
+# A hole of the pure key colour (the gap between an arm and the body) stays a hole.
+holes = ndimage.binary_fill_holes(solid) & ~solid
+solid = solid | (holes & (keyness < 150))
+inside = ndimage.binary_erosion(solid, iterations=4)
+alpha = np.where(inside, 1.0, alpha)
+out = np.where(inside[..., None], rgb, out)
 # Join close pieces of one part (a ponytail, a strap) before labelling.
 joined = ndimage.binary_dilation(solid, iterations=12)
 labels, count = ndimage.label(joined)
