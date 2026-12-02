@@ -23,8 +23,8 @@
 - 各都市の開始時に短い都市ロゴと到着会話を表示。デリーは旅の始まり、アーグラは到着の喜び、ジャイプールは最後の街への期待を描く。数値や時刻は変わらず、ロゴ完了・会話途中の保存と再開に対応する。
 - 都市内の観光順は自由。任意の主観光1件を終えるとその都市の6件のデートが選べる。デートは本編や次都市への進行条件にしない。
 - 主観光4件を完了すると都市ボスが開く。結果を確認し、エピローグを読み終えるとデリー→アーグラ→ジャイプールへ自動移動する。最終都市はエピローグ後も滞在できる。
-- 既存の観光完了規則に従い、クイズが低得点でも物語は止まらない。高成績のAP報酬は別に判定する。
-- 名前、関係、予算、AP、思い出、履歴を都市間で維持する。都市移動の手動経路、料金、所要時間を追加しない。
+- 既存の観光完了規則に従い、クイズが低得点でも物語は止まらない。高成績のAP報酬は別に判定する（当時。APは2026-11-29になくした）。
+- 名前、関係、予算、AP（当時）、思い出、履歴を都市間で維持する。都市移動の手動経路、料金、所要時間を追加しない。
 - 新規ゲームはミラノと別の保存領域から始める。専用の街の人物立ち絵は未制作のため、既存の抽象表示を使う。
 
 ## 編集元
@@ -44,7 +44,9 @@
 | 対訳・語義 | `content/journeys/golden_triangle/learning/translations.json`、語義はインド編だけで使う語を `content/journeys/golden_triangle/learning/word-meanings.json`、ほかの旅行編とも使う語を共通の `content/learning/word-meanings.json` |
 | 旅行・画像・地点・出典 | 既存の都市bundleおよび `content/journeys/golden_triangle/` の都市・移動・各カタログ（画像は `content/journeys/golden_triangle/public/assets/tourism/india/`）。編集手順は `authoring/CITY_BUNDLES.md` |
 
-## 検証
+## 検証（当時の記録）
+
+> 下書きの台本の点検 `journey:scenario` は 2026-11-29 に消しました（[自動で回す作業の一覧](../../../../AUTO_BACKLOG.md) の「点検を消した（4回目）」）。今の確認は `content:build`（場面・分岐・参照の検査）と探索テスト（`test:walk`）で、選び方は [開発時の確認](../../../../../docs/10_DEVELOPMENT_CHECKS.md)。以下は当時の記録です。
 
 ```sh
 npm run journey:scenario -- --journey golden_triangle --directory authoring/journeys/golden_triangle/drafts/scenario
