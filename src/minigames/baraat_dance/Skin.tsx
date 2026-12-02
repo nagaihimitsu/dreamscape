@@ -19,8 +19,8 @@ import { t } from "../../i18n";
 // silent, its stick up, and the dancers freeze with their arms up (a tap there: 「おっと！」; held: 「ピタッ！」). Mashing
 // shows as it happens (group2 N6): from a beat's second extra tap, a beat met rings and bursts nothing, the hands go
 // askew, and the dancers stagger into each other for a moment with 「もつれそう」 (rules.ts baraatFeet). With the use's art
-// (`art.street`, `art.drummer`, `art.kamla`, `art.heroine`) those pictures take the drawn ones' places (Kamla's falls
-// back to the speaker's figure). Practice's warm-up (rules.ts BARAAT_WARMUP_PHRASES) is the same field over its own beats:
+// (`art.street`, `art.drummer` with `art.drummer_rest` for the rests, `art.kamla`, `art.heroine`, `art.hand`) those
+// pictures take the drawn ones' places (Kamla's falls back to the speaker's figure). Practice's warm-up (rules.ts BARAAT_WARMUP_PHRASES) is the same field over its own beats:
 // the drum's count of two and five even beats, so no phrase's word, no rest, no big beat and no line of hers; its words
 // over the lane say only that.
 
@@ -231,9 +231,14 @@ export function baraatSkinFor(game: BaraatGame, words: { hintJa: string; actionH
         <span className="mg-baraat-dance-dancer mg-baraat-dance-heroine mg-play-object">
           <span>{art.heroine ? <img src={art.heroine} alt="" /> : cast.heroine}</span>
         </span>
-        <span className="mg-baraat-dance-hands" data-hands={hands}><span><Hand /></span><span><Hand /></span></span>
-        <span className="mg-baraat-dance-drummer mg-play-object" ref={drumFace}>
-          {art.drummer ? <img src={art.drummer} alt="" /> : <span className="mg-baraat-dance-drum"><span /></span>}
+        <span className="mg-baraat-dance-hands" data-hands={hands} data-art={art.hand ? true : undefined}>
+          {[0, 1].map((index) => <span key={index}>{art.hand ? <img src={art.hand} alt="" /> : <Hand />}</span>)}
+        </span>
+        <span className="mg-baraat-dance-drummer mg-play-object" ref={drumFace} data-art={art.drummer ? true : undefined}>
+          {art.drummer ? <>
+            <img className="mg-baraat-dance-drummer-beat" src={art.drummer} alt="" />
+            {art.drummer_rest && <img className="mg-baraat-dance-drummer-rest" src={art.drummer_rest} alt="" />}
+          </> : <span className="mg-baraat-dance-drum"><span /></span>}
           {count !== null && <span className="mg-baraat-dance-count" key={count}>{count}</span>}
         </span>
         {grade && (

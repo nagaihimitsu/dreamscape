@@ -260,6 +260,7 @@ SNS の「過去の投稿」（二人に会う前の投稿。夜には届かず�
 - ② 猿の落とし物（2026-12-02）：10個のうち9個を入れた（枠を足した。`gt_agra_akbar_tomb.ink` の269・365行）。閉じた両手は使っていない。
 - ③ 鳩の役（2026-12-02）：6個とも入れた（枠を足した。`gt_delhi_agrasen_baoli.ink` の284行）。布の色は白に寄せた。
 - ④ ローティーとゴルガッパ（2026-12-02）：10個とも入れた（`gt_delhi_bangla_sahib.ink` の68行、`gt_delhi_chandni_chowk.ink` の83行）。鉄板・ハルバンスの手・屋台の男の手は枠を足した。
+- ⑤ ジャイプール（2026-12-02）：7個とも入れた（`gt_jaipur_nahargarh_fort.ink` の59行、`gt_jaipur_inserts.ink` の55・60・64・69行、`gt_jaipur_hawa_mahal.ink` の580行）。上げる手は動物の手の形で届いた。
 
 ## 2026-12-02-minigame-parts.md（ミニゲームの絵の部品。45個を1枚に）
 

@@ -498,6 +498,28 @@
         "assets/minigames/gt_mg_golgappa_hand_hold.webp",
         "assets/minigames/gt_mg_golgappa_hand_open.webp"
       ]
+    },
+    {
+      "noteJa": "Dreamscape のために作者が作った、ミニゲーム「かくれんぼ」の部品の絵（扉の板、扉の縁をつかむ指先、部屋のカーテン。1枚の絵から切り抜いた。自作の絵）",
+      "paths": [
+        "assets/minigames/gt_mg_nahargarh_door.webp",
+        "assets/minigames/gt_mg_nahargarh_fingers.webp",
+        "assets/minigames/gt_mg_nahargarh_curtain.webp"
+      ]
+    },
+    {
+      "noteJa": "Dreamscape のために作者が作った、ミニゲーム「手のひらの模様」の手に持つランプの絵（1枚の絵から切り抜き、ガラスの色を透明に寄せた。自作の絵）",
+      "paths": [
+        "assets/minigames/gt_mg_mehndi_lamp.webp"
+      ]
+    },
+    {
+      "noteJa": "Dreamscape のために作者が作った、ミニゲーム「花婿の行列で踊る」の部品の絵（太鼓打ちの2つの姿、上げる主人公の手。1枚の絵から切り抜いた。自作の絵）",
+      "paths": [
+        "assets/minigames/gt_mg_baraat_drummer.webp",
+        "assets/minigames/gt_mg_baraat_drummer_rest.webp",
+        "assets/minigames/gt_mg_baraat_paw.webp"
+      ]
     }
   ]
 }

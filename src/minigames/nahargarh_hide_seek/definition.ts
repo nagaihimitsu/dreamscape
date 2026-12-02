@@ -61,6 +61,11 @@ export const nahargarhHideSeek = defineMiniGame({
     { id: "bay", kind: "backdrop", labelJa: "廊下の壁の一区画と、その戸口1つ（横に並べるとつながる絵。扉の板は場が上に描いて開ける）" },
     { id: "room", kind: "backdrop", labelJa: "開いた扉の奥に見える、誰もいない部屋（壁の絵と、小さな窓の光）" },
     { id: "peek", kind: "sprite", labelJa: "廊下の角から、そっと顔を出すヒロイン（上半身、立ち絵の画風、背景は透明）" },
+    { id: "door", kind: "sprite", labelJa: "扉の板1枚を正面から、ただの長方形（取っ手の輪は左の縁寄り。右の板に使い、左の板は左右を返す。アーチの形は戸口が切る）" },
+    { id: "fingers", kind: "sprite", labelJa: "扉の縁をつかむ若い女性の指先4本（爪が右、扉の縁の線が絵の左から46%。背景は透明）" },
+    { id: "curtain", kind: "sprite", labelJa: "細い棒に吊るした色あせた木綿のカーテン（正面から、背景は透明）" },
+    { id: "pigeon_up", kind: "sprite", labelJa: "右向きに飛ぶ鳩、羽を上げた形（背景は透明）" },
+    { id: "pigeon_down", kind: "sprite", labelJa: "同じ鳩の、羽を下げた形（pigeon_up と同じ大きさの絵で、くちばしの位置をそろえる）" },
   ],
   load: () => import("./play"),
 });

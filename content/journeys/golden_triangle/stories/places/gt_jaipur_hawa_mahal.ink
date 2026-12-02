@@ -577,7 +577,7 @@ INCLUDE modules.ink
 # speaker: heroine
 # reaction: heroine,happy,sparkle
 # size: large
-# minigame: baraat_dance auto off_beat_together bg gt_bg_jaipur_baraat_night
+# minigame: baraat_dance auto off_beat_together bg gt_bg_jaipur_baraat_night art.drummer gt_mg_baraat_drummer art.drummer_rest gt_mg_baraat_drummer_rest art.hand gt_mg_baraat_paw
 # voice: gt_jaipur_finale_012
 一緒に！　下手なのは、二人とも同じだから！
 // 踊り：選択肢の代わりにミニゲーム「花婿の行列で踊る」。どの結果も同じ結びへ合流し、変わるのは結びの前の数行の色だけ（関係値なし）。
