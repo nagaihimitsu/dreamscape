@@ -296,7 +296,12 @@
 - 87本を MP3（48kHz・モノラル・80kbps、ピークを -1 dB にそろえた）にして `content/journeys/golden_triangle/public/assets/voice/` に置き、`voice:tag` で `# voice:` を付け（86行、3ファイル。プージャーの1行は前からの札のまま、声を差し替えた）、`recorded.json` に記録しました（87本）。付けなかった声はありません。
 - クレジット：新しく使った東北イタコ（パドマ）・春歌ナナ（隣の列の女の子）を `manifest.json` の `voiceCredits` に足し（規約は 2026-12-02 に確かめた：東北イタコは zunko.jp の「音源利用ガイドライン」、春歌ナナは nanahira.jp の「VOICEVOX[春歌ナナ] 利用規約」。どちらもクレジット「VOICEVOX:<名前>」が要る）、前からのモデルは `useJa` に人物を書き足した（ミーナ・ルクサーナ、花嫁の祖母・ヴィノードの母、おかみ・スミトラー）。
 - 声の長さは1.4〜17.6秒（合わせて約10.7分）。パドマ（ピーク -8.5〜-13 dB）とヴィノードの母（-10.6〜-12.9 dB）は元の音が小さく、ほかと同じ -1 dB まで上げました。中身（読み）と、配役の記録の「作者の耳で確かめてほしい組」（パドマの年齢感など）は、まだ耳では確かめていません。
-- この後の `voice:changes`（AivisSpeech の68本と合わせて）：録り直しはヒロインの2行（`gt_agra_tour_morning_013`・`gt_agra_tour_out_shared_006`）、まだ録音していない台詞はヒロインの新しい2行（`gt_agra_date_confession_039`・`_040`）だけ。ほかの人物の台詞は、全部声がある。使われなくなった声は130本のまま。
+- この後の `voice:changes`（AivisSpeech の68本と合わせて。ヒロインの3本が届く前）：録り直しはヒロインの2行（`gt_agra_tour_morning_013`・`gt_agra_tour_out_shared_006`）、まだ録音していない台詞はヒロインの新しい2行（`gt_agra_date_confession_039`・`_040`）だけ。ほかの人物の台詞は、全部声がある。使われなくなった声は130本のまま。
+
+届いた声（ヒロインの4行）：2026-12-02に、zip（`india_heroine_voice_add8_bundle1_0001-0004`。中に `india_heroine_voice_add8_0001-0004.zip`。WAV・48kHz・モノラル・16bit）で届いたが、zip が途中で切れていて、取り出せたのは3本。
+
+- 3本（`gt_agra_date_confession_039`・`_040`・`gt_agra_tour_morning_013`）を MP3（48kHz・モノラル・80kbps、ピークを -1 dB にそろえた）にして `content/journeys/golden_triangle/public/assets/voice/` に置き、`voice:tag` で `# voice:` を付け（2行、1ファイル。`gt_agra_tour_morning_013` は前からの札のまま、声を差し替えた）、`recorded.json` に記録しました（3本）。
+- 付けていない声：`gt_agra_tour_out_shared_006`（4本目。zip が切れていて、最後の約2万3千バイトが足りず取り出せなかった）。もう一度送ってもらったら付けます。`voice:changes` の録り直しに残っています。
 
 ## 名前のために書き直した行
 
