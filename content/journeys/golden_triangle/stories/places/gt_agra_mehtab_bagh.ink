@@ -162,7 +162,7 @@ INCLUDE modules.ink
     # profile: provocative
     # speaker: narrator
     # emotion: serious
-    # photo: gt_album_a119 # photo_caption: 見送った一球、笑っていない彼女 # photo_with: gt_sonia
+    # photo: gt_album_a119 # photo_caption: 見送った一球 # photo_with: gt_sonia
     板きれは、肩の上で止まったままだった。
     # speaker: narrator
     ボールは脇を抜けて、後ろの煉瓦を落とした。子どもたちが歓声を上げる。

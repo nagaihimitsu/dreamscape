@@ -47,11 +47,11 @@ INCLUDE modules.ink
         # speaker: narrator
         一握り撒いた瞬間、灰色の波が、こちらではなく彼女の足もとに押し寄せた。
         # speaker: narrator
+        # photo: gt_album_j042 # photo_caption: 肩に一羽
         そのうちの一羽が、彼女の肩へ飛び乗った。
         # speaker: heroine
         # emotion: surprised_big
         # voice: gt_jaipur_date_albert_hall_003
-        # photo: gt_album_j042 # photo_caption: 「やだ、肩に！」
         やだ、肩に！　は、早く払って！
     - else:
         # speaker: narrator

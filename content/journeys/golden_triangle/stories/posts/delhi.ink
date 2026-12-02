@@ -604,12 +604,12 @@ INCLUDE modules.ink
 # where: ハリヤーナーの村
 うちの水牛、写真ぎらい
 
-// クナール（ジャスミートのあくび・再生数・初めての撮影）。
+// クナール（ジャスミートが台詞を忘れる・再生数・初めての撮影）。
 === gt_past_kunal_yawn ===
 # post: gt_kunal
 # past: 先週
 # images: gt_sns_kunal_yawn
-本番中、ジャスミートがあくび
+本番中、ジャスミートが台詞を忘れた
 
 = jasmeet
 # speaker: gt_jasmeet

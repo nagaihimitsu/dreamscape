@@ -153,6 +153,8 @@ SNS の写真の Krea 2 の絵が、全部届いた（SNS-01〜36 の36枚と、
   - amber_shop_broken_trunk（鼻が折れていない象と小さな赤い欠片）：「象の置物、並べ直した。一頭だけ、飾りの房が取れた。こいつは売らない」。
   - bride_nani_gangaur（格子の窓から行列を見る若い女性）：「孫と見る、最後のガンガウル。来年は、嫁ぎ先の窓から見るのね」。若い女性は花嫁（祖母の孫）。
 
+- 表情の8件（2026-12-02）：絵を作り直さず入れた。nidhi_bus・sonu_mirror・bride_fiance_swatches・picnic_father_movie・picnic_daughter_lecture・picnic_daughter_grandma は文のまま合う。kunal_yawn は投稿を「本番中、ジャスミートが台詞を忘れた」に、aman_dawn はカムラのコメントを「寝てない。座って、聞いてた。」に変えた。
+
 ## 2026-11-27-sns-delhi.md（SNS の、デリーで出会った人の写真）
 
 SNS（[SNS_PLAN.md](../../../SNS_PLAN.md)）の、出会った人の投稿に載せる日常の写真。デリーの常連4人（`stories/posts/delhi.ink` にコメントを書いた人）に1枚ずつ。今あるモヌ・クナールの投稿は、アルバムの絵の使い回し。

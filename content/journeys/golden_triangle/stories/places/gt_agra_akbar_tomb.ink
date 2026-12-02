@@ -226,11 +226,11 @@ Many handwritten books were collected at his court.
 * [「待とう。猿にも、考える時間がいる」 # option: attar_wait]
     # rel: affection +1
     # speaker: narrator
-    # photo: gt_album_a070 # photo_caption: くしゃみをする猿
     待っていると、猿は布袋の口を開け、中の小瓶を取り出した。
     # speaker: narrator
     栓を歯でくわえて、引っぱる。抜けない。
     # speaker: narrator
+    # photo: gt_album_a070 # photo_caption: 宙に飛んだ小瓶
     栓のまわりの匂いを嗅いで――大きなくしゃみを一つ。小瓶が、手から離れた。
     -> gt_agra_akbar_tomb_monkey_catch_attar ->
 -
