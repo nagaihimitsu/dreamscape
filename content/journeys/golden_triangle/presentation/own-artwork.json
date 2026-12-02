@@ -478,6 +478,26 @@
         "assets/minigames/gt_mg_pigeon_down.webp",
         "assets/minigames/gt_mg_cloth_boy.webp"
       ]
+    },
+    {
+      "noteJa": "Dreamscape のために作者が作った、ミニゲーム「ローティー」の部品の絵（丸い木の板、麺棒、生地のきめ、鉄板、ハルバンスの手の2つの形。1枚の絵から切り抜いた。自作の絵）",
+      "paths": [
+        "assets/minigames/gt_mg_roti_board.webp",
+        "assets/minigames/gt_mg_roti_pin.webp",
+        "assets/minigames/gt_mg_roti_dough.webp",
+        "assets/minigames/gt_mg_roti_tava.webp",
+        "assets/minigames/gt_mg_roti_hand_flat.webp",
+        "assets/minigames/gt_mg_roti_hand_pinch.webp"
+      ]
+    },
+    {
+      "noteJa": "Dreamscape のために作者が作った、ミニゲーム「ゴルガッパ」の部品の絵（葉の器、ゴルガッパ、屋台の男の手の2つの形。1枚の絵から切り抜いた。自作の絵）",
+      "paths": [
+        "assets/minigames/gt_mg_golgappa_bowl.webp",
+        "assets/minigames/gt_mg_golgappa_puri.webp",
+        "assets/minigames/gt_mg_golgappa_hand_hold.webp",
+        "assets/minigames/gt_mg_golgappa_hand_open.webp"
+      ]
     }
   ]
 }
