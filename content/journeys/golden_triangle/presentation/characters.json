@@ -479,6 +479,33 @@
       "placement": { "x": 50, "bottom": 0, "width": 80, "height": 62, "scale": 1.4, "originX": 50, "originY": 0 },
       "figureScale": 0.94,
       "variants": []
+    },
+    {
+      "id": "gt_sundar",
+      "imagePath": "assets/characters/gt_sundar/neutral.webp",
+      "placement": { "x": 50, "bottom": 0, "width": 80, "height": 62, "scale": 1.4, "originX": 50, "originY": 0 },
+      "figureScale": 0.98,
+      "variants": []
+    },
+    {
+      "id": "gt_vinod_mother",
+      "imagePath": "assets/characters/gt_vinod_mother/neutral.webp",
+      "placement": { "x": 50, "bottom": 0, "width": 80, "height": 62, "scale": 1.4, "originX": 50, "originY": 0 },
+      "figureScale": 0.88,
+      "variants": []
+    },
+    {
+      "id": "gt_delhi_airport_girl",
+      "imagePath": "assets/characters/gt_delhi_airport_girl/neutral.webp",
+      "placement": { "x": 50, "bottom": 0, "width": 80, "height": 62, "scale": 1.4, "originX": 50, "originY": 0 },
+      "variants": []
+    },
+    {
+      "id": "gt_delhi_immigration_officer",
+      "imagePath": "assets/characters/gt_delhi_immigration_officer/neutral.webp",
+      "placement": { "x": 50, "bottom": 0, "width": 80, "height": 62, "scale": 1.4, "originX": 50, "originY": 0 },
+      "figureScale": 1.04,
+      "variants": []
     }
   ],
   "battleCharacters": {

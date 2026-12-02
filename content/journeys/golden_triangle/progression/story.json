@@ -315,12 +315,14 @@
     {
       "id": "gt_delhi_airport_girl",
       "cityId": "delhi",
-      "nameJa": "隣の列の女の子"
+      "nameJa": "隣の列の女の子",
+      "characterId": "gt_delhi_airport_girl"
     },
     {
       "id": "gt_delhi_immigration_officer",
       "cityId": "delhi",
-      "nameJa": "入国審査官"
+      "nameJa": "入国審査官",
+      "characterId": "gt_delhi_immigration_officer"
     },
     {
       "id": "gt_delhi_red_fort_children",
@@ -838,6 +840,7 @@
       "id": "gt_vinod_mother",
       "cityId": "agra",
       "nameJa": "ヴィノードの母",
+      "characterId": "gt_vinod_mother",
       "descriptionJa": "シークリーの下の町に住む、ヴィノードの母。息子の車のバックミラーに下げるレモンと青唐辛子を、戸口で糸に通していた。"
     },
     {
@@ -860,6 +863,7 @@
       "id": "gt_sundar",
       "cityId": "agra",
       "nameJa": "スンダル",
+      "characterId": "gt_sundar",
       "titleJa": "パドマの夫",
       "descriptionJa": "パドマの夫。四十年前、シークリーで妻のサンダルをなくしたのではなく、妻が預けた場所を間違えたのだと、今も言い張っている。"
     },
