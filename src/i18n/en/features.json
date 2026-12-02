@@ -9,6 +9,7 @@
   "手がかり帳": "Clue book",
   "{title}（発見済み）": "{title} (found)",
   "{title}を調べる": "Look at {title}",
+  "写真 {index} / {count}": "Photo {index} / {count}",
   "画像の拡大と縮小": "Zoom",
   "画像を縮小": "Zoom out",
   "画像の倍率": "Zoom level",

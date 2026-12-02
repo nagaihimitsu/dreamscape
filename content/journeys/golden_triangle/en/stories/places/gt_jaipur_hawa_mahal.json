@@ -1,0 +1,975 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "who": "narrator",
+      "ja": "旧市街の大通りは、車とリキシャと牛と人で、隙間なく埋まっていた。",
+      "en": "The main road of the old city was packed with cars, rickshaws, cows and people."
+    },
+    {
+      "who": "narrator",
+      "ja": "その上に、桃色の壁が、小さな窓をびっしりと並べて立ち上がっている。",
+      "en": "Above it, a pink wall rose up, lined with tiny windows."
+    },
+    {
+      "who": "heroine",
+      "ja": "窓、窓、窓……！　建物というより、窓でできた壁みたい",
+      "en": "Windows, windows, windows...! It's not a building. It's a wall made of windows."
+    },
+    {
+      "who": "narrator",
+      "ja": "小窓の一つひとつに、細かな格子がはまっている。",
+      "en": "Each small window had a fine lattice screen."
+    },
+    {
+      "who": "narrator",
+      "ja": "張り出した出窓が、上へ行くほど少しずつ細くなり、とがった屋根へ集まっていく。",
+      "en": "The bay windows jutted out and grew a little narrower toward the top, gathering under pointed roofs."
+    },
+    {
+      "who": "heroine",
+      "ja": "全部の窓から、誰かがこっちを見てたらって考えると……ちょっと、どきっとするね",
+      "en": "If someone were looking out at us from every window... that would give me a little shiver."
+    },
+    {
+      "who": "narrator",
+      "ja": "正面から写真を撮ろうと、{heroine_name}は道の反対側へ渡った。クラクションが三回鳴り、牛が一頭、悠然と前を横切る。",
+      "en": "To take a photo from the front, {heroine_name} crossed to the other side of the road. Horns honked three times, and a cow strolled calmly past."
+    },
+    {
+      "who": "heroine",
+      "ja": "渡れた……。横断歩道より、牛の方が信号っぽかった",
+      "en": "I made it across... The cow was more like a traffic light than the crosswalk."
+    },
+    {
+      "who": "narrator",
+      "ja": "歩道には、野菜や果物を並べた露店が続いている。古い日傘の下で、女性が大根の土を払っていた。",
+      "en": "Street stalls with vegetables and fruit lined the sidewalk. Under an old sun umbrella, a woman was brushing the dirt off a radish."
+    },
+    {
+      "who": "heroine",
+      "ja": "この通りの人たちは、毎日この窓の下で暮らしてるんだね。見上げもしないで",
+      "en": "The people on this street live under these windows every day. They don't even look up."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女はカメラを構えた。画面の端に、日傘と大根が入り込む。",
+      "en": "She raised her camera. The edge of the frame caught the umbrella and the radish."
+    },
+    {
+      "who": "narrator",
+      "ja": "ハワー・マハルの正面は、通りに向かって無数の小窓を広げていた。{heroine_name}が見上げて立ち止まると、足もとから声が飛んだ。",
+      "en": "The front of the Hawa Mahal opened countless small windows toward the street. When {heroine_name} stopped and looked up, a voice came from near her feet."
+    },
+    {
+      "who": "gt_jaipur_hawa_woman",
+      "ja": "そこ、うちの大根に影が落ちてるよ",
+      "en": "Hey, you're putting a shadow on my radishes."
+    },
+    {
+      "who": "narrator",
+      "ja": "歩道の端に布を敷き、野菜を並べている女性がいた。",
+      "en": "A woman sat at the edge of the sidewalk on a spread cloth, selling vegetables."
+    },
+    {
+      "who": "narrator",
+      "ja": "大根、人参、オクラ、小ぶりのトマト。古い日傘を、竿にくくりつけている。",
+      "en": "Radishes, carrots, okra, small tomatoes. An old sun umbrella was tied to a pole."
+    },
+    {
+      "who": "heroine",
+      "ja": "す、すみません！　……写真を撮ろうとしてて",
+      "en": "S-sorry! I was trying to take a photo..."
+    },
+    {
+      "who": "gt_jaipur_hawa_woman",
+      "ja": "撮るなら、大根も一緒に入れなさい。四十年、あの窓の下にいるのは、こっちなんだから",
+      "en": "If you're taking one, put the radishes in too. I've sat under those windows for forty years, not them."
+    },
+    {
+      "who": "enemy",
+      "ja": "ガウラよ。この歩道で野菜を売って四十年",
+      "en": "I'm Gaura. I've sold vegetables on this sidewalk for forty years."
+    },
+    {
+      "who": "enemy",
+      "ja": "朝四時に卸の市場で仕入れて、昼過ぎまでここに座ってる",
+      "en": "I buy at the wholesale market at four in the morning, and I sit here until past noon."
+    },
+    {
+      "who": "enemy",
+      "ja": "膝が痛いのは、三十年前から",
+      "en": "My knees have hurt for thirty years."
+    },
+    {
+      "who": "heroine",
+      "ja": "四十年……じゃあ、中にも何度も？",
+      "en": "Forty years... Then you've been inside many times?"
+    },
+    {
+      "who": "enemy",
+      "ja": "一度も。入場券の値段で、トマトが何キロ買えると思う。それに、あれは王様の女の人たちの建物。私らのじゃない",
+      "en": "Never. Do you know how many kilos of tomatoes the ticket price buys? Besides, that was a house for the king's women. Not ours."
+    },
+    {
+      "who": "narrator",
+      "ja": "ガウラはトマトを一つ磨きながら、窓を見上げた。四十年見上げてきた人の、慣れた角度だった。",
+      "en": "Gaura polished a tomato and looked up at the windows. It was the practiced angle of someone who had looked up for forty years."
+    },
+    {
+      "who": "enemy",
+      "ja": "ねえ、外国の娘さん。上に行くなら、頼みがあるの",
+      "en": "Hey, foreign girl. If you go up, I have a favor to ask."
+    },
+    {
+      "who": "heroine",
+      "ja": "頼み、ですか？",
+      "en": "A favor?"
+    },
+    {
+      "who": "enemy",
+      "ja": "窓から、私を見て。上からだと、私がどう見えるか。帰りに教えてちょうだい",
+      "en": "Look at me from the windows. Tell me how I look from above. Tell me when you come back."
+    },
+    {
+      "who": "narrator",
+      "ja": "冗談のような口ぶりだった。けれど、トマトを磨く手は止まっていた。",
+      "en": "She said it like a joke. But the hand polishing the tomato had stopped."
+    },
+    {
+      "who": "heroine",
+      "ja": "……はい。ちゃんと見てきます",
+      "en": "...Yes. I'll look carefully."
+    },
+    {
+      "who": "enemy",
+      "ja": "ついでに、あの屋根の形。ガイドが毎日、何かにたとえてるのよ。四十年聞いてるのに、いつも途中で客が来て聞きそびれる",
+      "en": "And that roof shape. The guides compare it to something every day. I've listened for forty years, but a customer always comes halfway through and I miss the end."
+    },
+    {
+      "who": "enemy",
+      "ja": "クリシュナ様の冠！　それそれ。四十年かかって、やっと最後まで聞けた",
+      "en": "Krishna's crown! That's it. It took forty years, but I finally heard the whole thing."
+    },
+    {
+      "who": "narrator",
+      "ja": "すぐ隣で、観光客を連れたガイドが、屋根を指さして何か話していた。",
+      "en": "Right next to them, a guide with a group of tourists was pointing at the roof and saying something."
+    },
+    {
+      "who": "enemy",
+      "ja": "……今、隣のガイドが言ったわ。クリシュナ様の冠だって。あんたのおかげで、四十年ぶりに最後まで聞けた",
+      "en": "...The guide next to us just said it. Krishna's crown. Thanks to you, I heard it to the end for the first time in forty years."
+    },
+    {
+      "who": "narrator",
+      "ja": "ガウラは満足そうに、オクラの山を整え直した。そして、思い出したように付け加える。",
+      "en": "Gaura rearranged her pile of okra, looking pleased. Then she added, as if she'd just remembered."
+    },
+    {
+      "who": "enemy",
+      "ja": "それとね。窓の数も数えたのよ。暇な日に、少しずつ。何度数えても九百五十一。ガイドの言う数と、合わないの",
+      "en": "And one more thing. I counted the windows too. On slow days, a little at a time. Every time I get nine hundred fifty-one. It doesn't match what the guides say."
+    },
+    {
+      "who": "narrator",
+      "ja": "入口は正面ではなく、裏手の路地にあった。",
+      "en": "The entrance was not at the front, but in an alley at the back."
+    },
+    {
+      "who": "narrator",
+      "ja": "券を買って中へ入ると、{heroine_name}は首をかしげた。",
+      "en": "After you bought tickets and went in, {heroine_name} tilted her head."
+    },
+    {
+      "who": "narrator",
+      "ja": "上の階が見えるのに、どこにも階段がない。",
+      "en": "You could see the upper floors, but there were no stairs anywhere."
+    },
+    {
+      "who": "heroine",
+      "ja": "あれ……どうやって上がるの？",
+      "en": "Huh... How do we go up?"
+    },
+    {
+      "who": "heroine",
+      "ja": "坂道だ。階段じゃなくて、ゆるい坂でぐるぐる上がっていくんだ",
+      "en": "It's a slope. Not stairs, a gentle ramp that winds up."
+    },
+    {
+      "who": "narrator",
+      "ja": "係員が指さした先に、ゆるい坂道があった。階段ではなく、傾斜路で上の階へ上がるのだ。",
+      "en": "A staff member pointed to a gentle ramp. You go up to the next floor by a slope, not by stairs."
+    },
+    {
+      "who": "narrator",
+      "ja": "上の階へ行くほど、通路は細くなっていった。小窓の格子に顔を寄せると、通りが真下に広がっていた。",
+      "en": "The higher you went, the narrower the passages became. When you put your face to a small lattice window, the street spread out right below."
+    },
+    {
+      "who": "narrator",
+      "ja": "車、リキシャ、牛、人。そのすべてが、こちらに気づかずに流れていく。",
+      "en": "Cars, rickshaws, cows, people. All of them flowed by without noticing you."
+    },
+    {
+      "who": "narrator",
+      "ja": "通りのあちこちに、傘が開いていた。あの中のどれかが、ガウラの日傘だ。",
+      "en": "Umbrellas were open here and there along the street. One of them was Gaura's."
+    },
+    {
+      "who": "choice",
+      "ja": "日傘：すぐに見つけた",
+      "en": "Umbrella: found it right away"
+    },
+    {
+      "who": "narrator",
+      "ja": "古い日傘はすぐに見つかった。",
+      "en": "You found the old umbrella right away."
+    },
+    {
+      "who": "choice",
+      "ja": "日傘：何度か見間違えてから見つけた",
+      "en": "Umbrella: found it after a few mistakes"
+    },
+    {
+      "who": "narrator",
+      "ja": "上から見ると、傘も人も、どれも同じ丸に見えた。いくつか見間違えてから、やっと全部見つけた。",
+      "en": "From above, umbrellas and people all looked like the same circles. After a few mistakes, you finally found it."
+    },
+    {
+      "who": "choice",
+      "ja": "日傘：彼女と一緒に見つけた",
+      "en": "Umbrella: found it together with her"
+    },
+    {
+      "who": "heroine",
+      "ja": "ほら、あそこ。……ね、見えた？",
+      "en": "Look, over there. ...See it?"
+    },
+    {
+      "who": "narrator",
+      "ja": "ガウラは客と値段で揉めていた。",
+      "en": "Gaura was arguing with a customer about the price."
+    },
+    {
+      "who": "narrator",
+      "ja": "それから、通りがかった子どもに、トマトを一つ黙って渡した。",
+      "en": "Then she quietly handed a tomato to a child passing by."
+    },
+    {
+      "who": "narrator",
+      "ja": "日傘の陰で髪を直し、膝をさすった。",
+      "en": "In the shade of the umbrella, she fixed her hair and rubbed her knee."
+    },
+    {
+      "who": "heroine",
+      "ja": "……ここにいた人たちも、毎日こうやって見てたんだ。下の人は、上に誰がいるか知らないまま",
+      "en": "...The people who lived here must have watched like this every day too. The people below never know who is above."
+    },
+    {
+      "who": "narrator",
+      "ja": "窓の数を数えようとして、{heroine_name}はすぐに諦めた。",
+      "en": "{heroine_name} tried to count the windows, but gave up right away."
+    },
+    {
+      "who": "narrator",
+      "ja": "中からでは、とても数えきれない。ガウラは四十年、外から数え続けてきたのだ。",
+      "en": "You can't possibly count them from inside. Gaura had been counting from outside for forty years."
+    },
+    {
+      "who": "heroine",
+      "ja": "九百五十三、なんだって。ガウラさんの九百五十一、ほとんど合ってます",
+      "en": "It says nine hundred fifty-three. Gaura's nine hundred fifty-one is almost right."
+    },
+    {
+      "who": "narrator",
+      "ja": "出口の案内板に、窓の数が書いてあった。九百五十三。ガウラの数とは、二つしか違わない。",
+      "en": "The sign at the exit gave the number of windows. Nine hundred fifty-three. Only two away from Gaura's number."
+    },
+    {
+      "who": "narrator",
+      "ja": "通りに戻ると、ガウラが待ちかねた顔で手招きした。",
+      "en": "Back on the street, Gaura was waiting impatiently and waved you over."
+    },
+    {
+      "who": "enemy",
+      "ja": "で？　私は、どう見えた",
+      "en": "Well? How did I look?"
+    },
+    {
+      "who": "heroine",
+      "ja": "上から見ると、傘って、みんな同じ丸なんですね",
+      "en": "From above, umbrellas all look like the same circle."
+    },
+    {
+      "who": "enemy",
+      "ja": "下から見たって同じよ。窓なんか、どれも同じ顔して並んでる。それを四十年、一つずつ数えてきたんだから",
+      "en": "They look the same from below too. The windows all stand in a row with the same face. And I've counted them one by one for forty years."
+    },
+    {
+      "who": "heroine",
+      "ja": "ガウラさんは、お客さんと値段で喧嘩してました",
+      "en": "You were arguing with a customer about the price."
+    },
+    {
+      "who": "heroine",
+      "ja": "それから、子どもにトマトを一つあげてました。誰にも見られてないと思って",
+      "en": "And you gave a tomato to a child. You thought no one was watching."
+    },
+    {
+      "who": "heroine",
+      "ja": "……上から見たガウラさんが、通りで一番、生きてるって感じがしました",
+      "en": "...From above, you looked like the most alive person on the street."
+    },
+    {
+      "who": "narrator",
+      "ja": "ガウラは何も言わず、日傘の竿を握り直した。目が、少し赤かった。",
+      "en": "Gaura said nothing and gripped the umbrella pole again. Her eyes were a little red."
+    },
+    {
+      "who": "heroine",
+      "ja": "あの、今度、一緒に上に行きませんか。入場券は、わたしが……",
+      "en": "Um, someday, would you like to go up together? I'll pay for the ticket..."
+    },
+    {
+      "who": "enemy",
+      "ja": "施しはいらないよ",
+      "en": "I don't need charity."
+    },
+    {
+      "who": "narrator",
+      "ja": "ぴしゃりとした声だった。{heroine_name}は、自分の言葉が何をしたのかに気づいた。",
+      "en": "The voice was sharp. {heroine_name} realized what her words had done."
+    },
+    {
+      "who": "heroine",
+      "ja": "……ごめんなさい。聞きもしないで、決めちゃいました",
+      "en": "...I'm sorry. I decided without even asking."
+    },
+    {
+      "who": "enemy",
+      "ja": "行くなら、自分のお金で、自分の足で行く。……今の話を聞いたら、行きたくなったわ。膝が言うことを聞く日にね",
+      "en": "If I go, I go with my own money and my own feet. ...After hearing that story, I want to go. On a day when my knees behave."
+    },
+    {
+      "who": "enemy",
+      "ja": "あんた、全部ちゃんと見てきたね。屋根も、坂も、窓の数も。それに、私も",
+      "en": "You looked at everything properly. The roof, the ramp, the number of windows. And me."
+    },
+    {
+      "who": "enemy",
+      "ja": "一つ取りこぼしたって、いいのよ。私なんか四十年、窓の数を二つ取りこぼしてた",
+      "en": "It's all right to miss one thing. I missed two windows for forty years."
+    },
+    {
+      "who": "enemy",
+      "ja": "答えは、まあ、外れが多かったわね。でも、一番大事な頼みごとは、ちゃんとやってきた",
+      "en": "Your answers were wrong a lot, I'd say. But you did the most important favor."
+    },
+    {
+      "who": "narrator",
+      "ja": "ガウラは大根を一本、新聞紙でくるんで差し出した。報告のお礼だという。",
+      "en": "Gaura wrapped one radish in newspaper and held it out. A thank-you for the report, she said."
+    },
+    {
+      "who": "heroine",
+      "ja": "だ、大根……。ホテルで、どうしよう……",
+      "en": "A r-radish... What do I do with it at the hotel..."
+    },
+    {
+      "who": "enemy",
+      "ja": "宿の台所に渡しなさい。明日の朝、あんたの皿に戻ってくるから",
+      "en": "Give it to the hotel kitchen. Tomorrow morning it'll come back on your plate."
+    },
+    {
+      "who": "narrator",
+      "ja": "旅の最後の日。昼のうちに、二人はハワー・マハルに上り、窓から行列が通る道を確かめておいた。そして、日が暮れた。",
+      "en": "On the last day of the trip, the two of you went up the Hawa Mahal in the daytime and checked the road the procession would pass from the windows. Then the sun set."
+    },
+    {
+      "who": "narrator",
+      "ja": "夜の旧市街。照明に浮かぶハワー・マハルの前を、花婿の行列がゆっくり進んでいた。",
+      "en": "Night in the old city. In front of the Hawa Mahal, lit up by lights, a groom's procession was moving slowly."
+    },
+    {
+      "who": "narrator",
+      "ja": "赤い制服の楽隊。頭に灯りを載せて歩く男たち。",
+      "en": "A marching band in red uniforms. Men walking with lamps on their heads."
+    },
+    {
+      "who": "narrator",
+      "ja": "白い馬の上には、花の房で顔を隠した花婿、アマン。",
+      "en": "On a white horse sat the groom, Aman, his face hidden behind strings of flowers."
+    },
+    {
+      "who": "narrator",
+      "ja": "その前で、親戚たちが道いっぱいに踊っている。",
+      "en": "In front of him, relatives were dancing across the whole road."
+    },
+    {
+      "who": "narrator",
+      "ja": "招待客の二人は、行列の端を歩いていた。踊る人たちの輪から、半歩だけ離れて。",
+      "en": "The two of you, as invited guests, walked at the edge of the procession. Half a step away from the ring of dancers."
+    },
+    {
+      "who": "narrator",
+      "ja": "輪の真ん中で、鮮やかな桃色のサリーが跳ねた。デリーで見た、ショールの小さな老婦人と同じ人だとは思えない。",
+      "en": "In the middle of the ring, a bright pink sari bounced. You couldn't believe she was the same small old lady with a shawl you'd seen in Delhi."
+    },
+    {
+      "who": "enemy",
+      "ja": "そこの二人！　窓際の客みたいに立ってないで！",
+      "en": "You two there! Don't just stand like window customers!"
+    },
+    {
+      "who": "heroine",
+      "ja": "カ、カムラさん！？　踊ってる……！",
+      "en": "K-Kamla! You're dancing...!"
+    },
+    {
+      "who": "enemy",
+      "ja": "踊るわよ。孫の行列だもの。あんたも来なさい",
+      "en": "Of course I'm dancing. It's my grandson's procession. You come too."
+    },
+    {
+      "who": "heroine",
+      "ja": "む、無理です、踊ったことないです！",
+      "en": "I c-can't, I've never danced!"
+    },
+    {
+      "who": "narrator",
+      "ja": "押し問答をしているうちに、行列が止まった。ハワー・マハルの向かいの、古い屋敷の門の前。花嫁の家だ。",
+      "en": "While you argued, the procession stopped. In front of the gate of an old mansion across from the Hawa Mahal. The bride's house."
+    },
+    {
+      "who": "narrator",
+      "ja": "門には赤いリボンが張られ、その前に、花嫁のいとこたちが腕を組んで立ちはだかっていた。先頭の娘が、高らかに宣言する。",
+      "en": "A red ribbon was stretched across the gate, and the bride's cousins stood in front of it, arms linked, blocking the way. The girl at the front announced loudly."
+    },
+    {
+      "who": "gt_pooja",
+      "ja": "花婿さんを通すには、五万一千ルピー！　まけてほしかったら、ジャイプールの問題に答えてもらいます！",
+      "en": "To let the groom through, it's fifty-one thousand rupees! If you want a discount, answer questions about Jaipur!"
+    },
+    {
+      "who": "narrator",
+      "ja": "あちこちから、ブーイングと笑い声が一緒に上がった。本気で怒っている顔は、一つもない。",
+      "en": "Boos and laughter rose together from all around. Not one face looked truly angry."
+    },
+    {
+      "who": "narrator",
+      "ja": "花嫁側が門をふさいで、花婿側に祝儀をねだる。婚礼の、お決まりの遊びらしい。",
+      "en": "The bride's side blocks the gate and begs the groom's side for a gift. It seemed to be a traditional wedding game."
+    },
+    {
+      "who": "narrator",
+      "ja": "デリーから来た花婿側の親戚たちが、顔を見合わせる。",
+      "en": "The groom's relatives from Delhi looked at one another."
+    },
+    {
+      "who": "narrator",
+      "ja": "ジャイプールのことなど、誰も知らない。カムラが、{heroine_name}の背中を押した。",
+      "en": "Nobody knew anything about Jaipur. Kamla pushed {heroine_name} on the back."
+    },
+    {
+      "who": "enemy",
+      "ja": "この子が答える。デリーで、わたしの地図を全部読んだ子よ",
+      "en": "This girl will answer. She's the one who read all my maps in Delhi."
+    },
+    {
+      "who": "heroine",
+      "ja": "え、ええっ！？　こんな大勢の前で……",
+      "en": "Wh-what!? In front of all these people..."
+    },
+    {
+      "who": "enemy",
+      "ja": "答えを言うだけ。言いたいことを言う練習よ。……できるでしょう",
+      "en": "You just say the answer. It's practice for saying what you want to say. ...You can do it."
+    },
+    {
+      "who": "narrator",
+      "ja": "何十人もの目が、こちらを向いた。{heroine_name}は一度だけ深く息を吸い、門の前に進み出た。",
+      "en": "Dozens of eyes turned toward you. {heroine_name} took one deep breath and stepped up to the gate."
+    },
+    {
+      "who": "heroine",
+      "ja": "……やります。わたしが、答えます",
+      "en": "...I'll do it. I'll answer."
+    },
+    {
+      "who": "narrator",
+      "ja": "いとこたちの先頭の娘が、にやりと笑った。",
+      "en": "The girl at the front of the cousins grinned."
+    },
+    {
+      "who": "gt_pooja",
+      "ja": "わたしはプージャー。花嫁のいとこよ。一問目。この町は、どうしてピンク色なのか。わかる？",
+      "en": "I'm Pooja. I'm the bride's cousin. First question. Why is this city pink? Do you know?"
+    },
+    {
+      "who": "narrator",
+      "ja": "プージャーが悔しそうに舌打ちした。",
+      "en": "Pooja clicked her tongue in frustration."
+    },
+    {
+      "who": "gt_pooja",
+      "ja": "……正解。値下げしてあげる",
+      "en": "...Correct. We'll lower the price."
+    },
+    {
+      "who": "narrator",
+      "ja": "花婿側から歓声が上がる。",
+      "en": "Cheers rose from the groom's side."
+    },
+    {
+      "who": "gt_pooja",
+      "ja": "はずれ！　お客さんを迎えるために塗ったのよ。値上げね",
+      "en": "Wrong! It was painted to welcome guests. The price goes up."
+    },
+    {
+      "who": "narrator",
+      "ja": "プージャーの宣言に、花嫁側から歓声が上がった。",
+      "en": "At Pooja's announcement, cheers rose from the bride's side."
+    },
+    {
+      "who": "enemy",
+      "ja": "声が小さい。もっと大きく言いなさい。ここは通りよ",
+      "en": "Your voice is too small. Say it louder. This is a street."
+    },
+    {
+      "who": "heroine",
+      "ja": "こ、これでも精いっぱいです……",
+      "en": "This is... the loudest I can do..."
+    },
+    {
+      "who": "narrator",
+      "ja": "白い馬の上で、アマンが花の房の隙間から片手を上げた。",
+      "en": "On the white horse, Aman raised one hand through a gap in the flowers."
+    },
+    {
+      "who": "narrator",
+      "ja": "ありがとう、という合図らしい。馬は退屈そうに、前脚で地面をかいている。",
+      "en": "It seemed to mean thank you. The horse, bored, scratched the ground with its front hoof."
+    },
+    {
+      "who": "narrator",
+      "ja": "プージャーが、指を二本立てた。二問目。花婿側を、横目で見ながら。",
+      "en": "Pooja held up two fingers. Question two. She glanced sideways at the groom's side."
+    },
+    {
+      "who": "gt_pooja",
+      "ja": "この町の王様の称号、サワーイー。その意味、デリーの人は知らないでしょう？",
+      "en": "The title of this city's king is Sawai. People from Delhi don't know what it means, do they?"
+    },
+    {
+      "who": "heroine",
+      "ja": "一と、四分の一。……です！",
+      "en": "One and a quarter. ...I think!"
+    },
+    {
+      "who": "narrator",
+      "ja": "今度は、さっきより大きな声が出た。プージャーが目を丸くする。",
+      "en": "This time her voice came out louder than before. Pooja's eyes went wide."
+    },
+    {
+      "who": "narrator",
+      "ja": "けれど、すぐに胸を張って、花婿側を横目で見た。",
+      "en": "But she quickly puffed out her chest and glanced sideways at the groom's side."
+    },
+    {
+      "who": "gt_pooja",
+      "ja": "一と四分の一！",
+      "en": "One and a quarter!"
+    },
+    {
+      "who": "narrator",
+      "ja": "プージャーが得意げに笑った。",
+      "en": "Pooja smiled proudly."
+    },
+    {
+      "who": "gt_pooja",
+      "ja": "王さまは、ふつうの人の一と四分の一倍えらいってこと。ジャイプールの人間も、デリーの人よりね",
+      "en": "It means the king is one and a quarter times greater than ordinary people. And the people of Jaipur are too, compared with the people of Delhi."
+    },
+    {
+      "who": "enemy",
+      "ja": "何が一と四分の一よ。わたしはデリーに六十年、ジャイプールにはまだ数日。それでも、あんたたちの誰より長生きしてるわ",
+      "en": "One and a quarter, my foot. I've lived sixty years in Delhi and only a few days in Jaipur. Still, I've lived longer than any of you."
+    },
+    {
+      "who": "narrator",
+      "ja": "カムラの切り返しに、両家から笑いが起きた。いとこたちの腕組みが、少しだけゆるむ。",
+      "en": "Kamla's comeback made both families laugh. The cousins' linked arms loosened a little."
+    },
+    {
+      "who": "heroine",
+      "ja": "カムラさん、来たばかりなのに、もうこっちの人の言い方になってる……",
+      "en": "Kamla, you only just got here, and you already talk like the people here..."
+    },
+    {
+      "who": "narrator",
+      "ja": "プージャーはひるまずに胸を張り、指を三本立てた。",
+      "en": "Pooja did not back down. She puffed out her chest and held up three fingers."
+    },
+    {
+      "who": "gt_pooja",
+      "ja": "三問目。この町はね、きちんと設計して造られたの。誰が、どうやって設計したと思う？",
+      "en": "Question three. This city was carefully designed and built. Who designed it, and how?"
+    },
+    {
+      "who": "heroine",
+      "ja": "ヴィディヤーダルという人が、古い建築の手引きに沿って、線を引いた町、です",
+      "en": "A man named Vidyadhar drew the lines of the city, following an old guide to architecture."
+    },
+    {
+      "who": "narrator",
+      "ja": "いとこたちが、そろって唸った。花婿側の親戚が、なぜか拍手している。",
+      "en": "The cousins groaned together. For some reason, a relative on the groom's side clapped."
+    },
+    {
+      "who": "gt_pooja",
+      "ja": "ヴィディヤーダル！　建築の手引きに沿って、一本ずつ線を引いたの",
+      "en": "Vidyadhar! He drew the lines one by one, following the guide to architecture."
+    },
+    {
+      "who": "gt_pooja",
+      "ja": "デリーみたいに、勝手に増えた町とは違うのよ",
+      "en": "It's not like Delhi, a city that just grew on its own."
+    },
+    {
+      "who": "narrator",
+      "ja": "そのとき、屋敷の二階の格子窓が、かたりと鳴った。窓の奥に、白い髪の老婦人の影がある。",
+      "en": "Just then, a lattice window on the second floor of the mansion rattled. Behind it was the shadow of an old woman with white hair."
+    },
+    {
+      "who": "narrator",
+      "ja": "花嫁の祖母だった。プージャーが小声で言う。",
+      "en": "She was the bride's grandmother. Pooja whispered."
+    },
+    {
+      "who": "gt_pooja",
+      "ja": "おばあちゃん、足が悪いの。行列は、窓から見ることになってる",
+      "en": "My grandma can't walk well. She watches the procession from the window."
+    },
+    {
+      "who": "narrator",
+      "ja": "窓の老婦人が、プージャーに何か伝えた。プージャーがうなずき、声を張る。",
+      "en": "The old woman at the window told Pooja something. Pooja nodded and raised her voice."
+    },
+    {
+      "who": "gt_pooja",
+      "ja": "最後の二問は、ナーニーが出すって！　一問目。春になると、女の人たちの行列がこの通りを通る。何のお祭り？",
+      "en": "She says Nani will ask the last two questions! First one. Every spring, a procession of women passes down this street. What festival is it?"
+    },
+    {
+      "who": "heroine",
+      "ja": "ガンガウル。女神さまを敬う、春のお祭り",
+      "en": "Gangaur. A spring festival to honor the goddess."
+    },
+    {
+      "who": "narrator",
+      "ja": "窓の上から、しわがれた声が答えた。",
+      "en": "A hoarse voice answered from above the window."
+    },
+    {
+      "who": "gt_jaipur_bride_grandmother",
+      "ja": "ガンガウルよ。女神さまの、春のお祭り",
+      "en": "Gangaur. The goddess's spring festival."
+    },
+    {
+      "who": "narrator",
+      "ja": "窓の老婦人は、しばらく黙っていた。それから、窓越しに、ゆっくり話し始めた。プージャーが一言ずつ、こちらへ伝える。",
+      "en": "The old woman at the window was quiet for a while. Then she began to speak slowly through the window. Pooja passed it on to you, one phrase at a time."
+    },
+    {
+      "who": "gt_jaipur_bride_grandmother",
+      "ja": "十六でこの家に来て、六十年。ガンガウルの行列は、毎年この窓から見てきた。一度も、下を歩いたことはない",
+      "en": "I came to this house at sixteen. Sixty years. Every year I watched the Gangaur procession from this window. Not once have I walked in it, down below."
+    },
+    {
+      "who": "narrator",
+      "ja": "足のせいだけでは、ないのだろう。十六の年から、一度も、なのだから。",
+      "en": "It must not be only because of her legs. Not once since she was sixteen."
+    },
+    {
+      "who": "narrator",
+      "ja": "カムラが、窓を見上げた。デリーの暗い城で、亡き夫に話しかけていたときと同じ目だった。",
+      "en": "Kamla looked up at the window. It was the same look she had in the dark fort in Delhi, when she talked to her late husband."
+    },
+    {
+      "who": "narrator",
+      "ja": "六十年前の「好きだ」に、デリーを発つ前の晩、やっと返事をした人だ。",
+      "en": "She was the one who had finally answered a \"I like you\" from sixty years ago, the night before leaving Delhi."
+    },
+    {
+      "who": "enemy",
+      "ja": "六十年見てたなら、もう十分でしょう。……わたしも、六十年黙ってたのよ",
+      "en": "If you've watched for sixty years, that's enough. ...I kept quiet for sixty years too."
+    },
+    {
+      "who": "narrator",
+      "ja": "二人の祖母が、窓の内と外で見つめ合う。通りの喧騒が、一瞬遠のいた。",
+      "en": "The two grandmothers looked at each other, one inside the window and one outside. For a moment, the noise of the street felt far away."
+    },
+    {
+      "who": "narrator",
+      "ja": "窓の奥の声が、最後の問題を告げた。",
+      "en": "The voice behind the window announced the last question."
+    },
+    {
+      "who": "gt_jaipur_bride_grandmother",
+      "ja": "この窓はね、向かいの宮殿の窓と同じ作り。こんな細かな格子は、何のためにあったと思う？",
+      "en": "This window is made like the windows of the palace across the way. What do you think such fine lattices were for?"
+    },
+    {
+      "who": "heroine",
+      "ja": "中の人が、見られずに、外を見るため。……通りも、お祭りも、市場も",
+      "en": "So the people inside can look outside without being seen. The street, the festival, the market..."
+    },
+    {
+      "who": "narrator",
+      "ja": "窓の奥の声が、自分で答えた。",
+      "en": "The voice behind the window answered by itself."
+    },
+    {
+      "who": "gt_jaipur_bride_grandmother",
+      "ja": "見られずに、見るためよ。通りも、お祭りも、市場も",
+      "en": "To look without being seen. The street, the festival, the market."
+    },
+    {
+      "who": "narrator",
+      "ja": "格子の向こうで、老婦人が小さく笑った気配がした。",
+      "en": "Beyond the lattice, you felt the old woman give a small laugh."
+    },
+    {
+      "who": "narrator",
+      "ja": "窓が閉まった。しばらくして、屋敷の門の奥から、杖をついた老婦人が姿を現した。花嫁側から、驚きの声が上がる。",
+      "en": "The window closed. After a while, an old woman with a cane appeared from inside the mansion gate. A cry of surprise rose from the bride's side."
+    },
+    {
+      "who": "gt_jaipur_bride_grandmother",
+      "ja": "見るためには、見られないことが必要だった。……でも、今夜は、見られてもいいわね",
+      "en": "To see, you had to be unseen. ...But tonight, it's all right to be seen."
+    },
+    {
+      "who": "narrator",
+      "ja": "プージャーがリボンを掲げて叫んだ。",
+      "en": "Pooja held up the ribbon and shouted."
+    },
+    {
+      "who": "gt_pooja",
+      "ja": "全問正解！　通行料は、百一ルピーにまけてあげる！",
+      "en": "All correct! We'll cut the toll to a hundred and one rupees!"
+    },
+    {
+      "who": "gt_pooja",
+      "ja": "よく頑張りました！　通行料は、一万一千一ルピーで手を打つ！",
+      "en": "Well done! We'll settle the toll at eleven thousand one rupees!"
+    },
+    {
+      "who": "gt_pooja",
+      "ja": "通行料は満額！　でも答えた勇気に免じて、リボンは切ってあげる！",
+      "en": "Full toll! But for the courage to answer, we'll cut the ribbon!"
+    },
+    {
+      "who": "narrator",
+      "ja": "リボンが切られた。楽隊が一斉に鳴り出し、通りが揺れる。カムラが、{heroine_name}の手首をつかんだ。",
+      "en": "The ribbon was cut. The band started all at once, and the street shook. Kamla grabbed {heroine_name} by the wrist."
+    },
+    {
+      "who": "enemy",
+      "ja": "デリーで、あんたはわたしに言ったね。黙っていなくなるのは、自由とは違うって",
+      "en": "In Delhi, you told me that leaving without a word is not freedom."
+    },
+    {
+      "who": "enemy",
+      "ja": "今夜はわたしが言う。黙って見ているだけなのも、自由とは違うのよ",
+      "en": "Tonight, it's my turn to say it. Just watching in silence is not freedom either."
+    },
+    {
+      "who": "heroine",
+      "ja": "……はい。……怖いけど、踊りたいです",
+      "en": "...Yes. ...I'm scared, but I want to dance."
+    },
+    {
+      "who": "narrator",
+      "ja": "通りの真ん中へ、一歩。手拍子に合わせて、ぎこちなく腕を上げる。",
+      "en": "One step into the middle of the street. Clumsily, she raised her arms to the clapping."
+    },
+    {
+      "who": "narrator",
+      "ja": "誰かが笑い、誰かが真似をし、それがすぐに踊りの輪になった。",
+      "en": "Someone laughed, someone copied her, and soon it became a ring of dancers."
+    },
+    {
+      "who": "narrator",
+      "ja": "{heroine_name}は振り返り、行列の端に残っていたこちらの手を取った。迷いのない手だった。",
+      "en": "{heroine_name} looked back and took your hand, as you had been left at the edge of the procession. Her hand did not hesitate."
+    },
+    {
+      "who": "heroine",
+      "ja": "一緒に！　下手なのは、二人とも同じだから！",
+      "en": "Together! We're both bad at it, so it's the same!"
+    },
+    {
+      "who": "choice",
+      "ja": "踊り：太鼓の拍に乗れた",
+      "en": "Dance: you kept up with the drum beat"
+    },
+    {
+      "who": "narrator",
+      "ja": "太鼓の音に、足が勝手に乗った。カムラが、踊りながら目を丸くする。",
+      "en": "Your feet followed the drum on their own. Kamla, still dancing, opened her eyes wide."
+    },
+    {
+      "who": "enemy",
+      "ja": "なによ。やればできるじゃない",
+      "en": "Well, well. You can do it when you try."
+    },
+    {
+      "who": "heroine",
+      "ja": "下手なの、わたしだけだった……！",
+      "en": "I was the only bad one...!"
+    },
+    {
+      "who": "choice",
+      "ja": "踊り：ずれたまま、二人で踊った",
+      "en": "Dance: you were off the beat, and danced together"
+    },
+    {
+      "who": "narrator",
+      "ja": "太鼓とは、どうしても合わない。それでも、腕を上げるのも下ろすのも、{heroine_name}と同じだった。",
+      "en": "You just couldn't match the drum. Still, raising and lowering your arms, you were the same as {heroine_name}."
+    },
+    {
+      "who": "heroine",
+      "ja": "ずれてる。でも、二人で同じだけずれてる",
+      "en": "We're off the beat. But we're off by exactly the same amount."
+    },
+    {
+      "who": "choice",
+      "ja": "踊り：足がもつれた",
+      "en": "Dance: you tripped over your feet"
+    },
+    {
+      "who": "narrator",
+      "ja": "三歩目で、足がもつれた。肩が{heroine_name}にぶつかり、二人で一緒によろける。",
+      "en": "On the third step, your feet got tangled. Your shoulder bumped {heroine_name}, and the two of you stumbled together."
+    },
+    {
+      "who": "heroine",
+      "ja": "ふふっ。今のも、踊りってことにしよう",
+      "en": "Heh. Let's say that was dancing too."
+    },
+    {
+      "who": "choice",
+      "ja": "踊り：立ったままだった",
+      "en": "Dance: you just stood there"
+    },
+    {
+      "who": "narrator",
+      "ja": "足が、地面に貼りついたように動かなかった。太鼓だけが、どんどん先へ行く。",
+      "en": "Your feet seemed stuck to the ground. Only the drum kept going on ahead."
+    },
+    {
+      "who": "heroine",
+      "ja": "見てるだけは、自由とは違うんでしょ。……ほら",
+      "en": "Just watching isn't freedom, right? ...Come on."
+    },
+    {
+      "who": "narrator",
+      "ja": "つかまれた手ごと、輪の真ん中へ引っぱり込まれた。",
+      "en": "She pulled you, hand and all, into the middle of the ring."
+    },
+    {
+      "who": "narrator",
+      "ja": "杖の老婦人とカムラが、肩を組んで揺れている。馬の上でアマンが笑っている。",
+      "en": "The old woman with the cane and Kamla swayed with their arms around each other's shoulders. On the horse, Aman was laughing."
+    },
+    {
+      "who": "narrator",
+      "ja": "頭上では、ハワー・マハルの九百を超える窓が、灯りに照らされて、ただ通りを見下ろしていた。",
+      "en": "Above, the more than nine hundred windows of the Hawa Mahal, lit by lights, simply looked down on the street."
+    },
+    {
+      "ja": "窓でできた壁",
+      "en": "A wall made of windows"
+    },
+    {
+      "ja": "横断歩道より、牛",
+      "en": "A cow, more than a crosswalk"
+    },
+    {
+      "ja": "画面の端に、日傘と大根",
+      "en": "An umbrella and a radish at the edge of the frame"
+    },
+    {
+      "ja": "「うちの大根に影が落ちてるよ」",
+      "en": "\"You're putting a shadow on my radishes.\""
+    },
+    {
+      "ja": "階段のない宮殿",
+      "en": "A palace without stairs"
+    },
+    {
+      "ja": "格子の小窓から見下ろす、古い日傘",
+      "en": "An old umbrella seen through a lattice window"
+    },
+    {
+      "ja": "通りで一番、生きてる",
+      "en": "The most alive person on the street"
+    },
+    {
+      "ja": "「施しはいらないよ」",
+      "en": "\"I don't need charity.\""
+    },
+    {
+      "ja": "新聞紙にくるんだ大根",
+      "en": "A radish wrapped in newspaper"
+    },
+    {
+      "ja": "桃色のサリーが跳ねた",
+      "en": "A pink sari bounced"
+    },
+    {
+      "ja": "門の赤いリボン",
+      "en": "The red ribbon on the gate"
+    },
+    {
+      "ja": "「わたしが、答えます」",
+      "en": "\"I'll answer.\""
+    },
+    {
+      "ja": "一と、四分の一",
+      "en": "One and a quarter"
+    },
+    {
+      "ja": "見られずに",
+      "en": "without being seen"
+    },
+    {
+      "ja": "杖をついて、門の奥から",
+      "en": "Out through the gate, on a cane"
+    },
+    {
+      "ja": "リボンが切られた",
+      "en": "The ribbon was cut"
+    },
+    {
+      "ja": "怖いけど、踊りたいです",
+      "en": "I'm scared, but I want to dance"
+    },
+    {
+      "ja": "迷いのない手",
+      "en": "A hand that did not hesitate"
+    },
+    {
+      "ja": "下手なの、わたしだけだった",
+      "en": "I was the only bad one"
+    },
+    {
+      "ja": "「一緒に！　下手なのは、二人とも同じだから！」",
+      "en": "\"Together! We're both bad at it, so it's the same!\""
+    }
+  ]
+}

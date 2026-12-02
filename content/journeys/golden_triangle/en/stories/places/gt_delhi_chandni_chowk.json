@@ -1,0 +1,442 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "who": "narrator",
+      "ja": "日が落ちても、チャンドニー・チョークの路地は眠らない。",
+      "en": "Even after sunset, the alleys of Chandni Chowk don't sleep."
+    },
+    {
+      "who": "narrator",
+      "ja": "頭の上で電線が黒い毛糸玉みたいに絡まり、裸電球の下で、大鍋の油がずっと鳴っている。",
+      "en": "Overhead, the wires were tangled like a black ball of yarn. Under bare bulbs, oil in a big pot kept sizzling."
+    },
+    {
+      "who": "narrator",
+      "ja": "チャンドニー・チョークの路地は、昼でも薄暗い。",
+      "en": "The alleys of Chandni Chowk are dim even in the daytime."
+    },
+    {
+      "who": "narrator",
+      "ja": "頭の上で電線が黒い毛糸玉みたいに絡まり、その下で、大鍋の油がずっと鳴っている。",
+      "en": "Overhead, the wires were tangled like a black ball of yarn, and under them, oil in a big pot kept sizzling."
+    },
+    {
+      "who": "narrator",
+      "ja": "人だかりのできた屋台があった。客はみんな、葉っぱを固めた小さな器を手に、屋台の男の前に半円を作っている。",
+      "en": "There was a stall with a crowd. Everyone held a small bowl made of pressed leaves, standing in a half circle in front of the man at the stall."
+    },
+    {
+      "who": "heroine",
+      "ja": "見て。あの人たち、丸いのを一口で食べてる。中に、水が入ってるの？",
+      "en": "Look. Those people eat the round things in one bite. Is there water inside?"
+    },
+    {
+      "who": "narrator",
+      "ja": "ゴルガッパ。男が親指で穴を開け、じゃがいもを少し詰め、酸っぱくて辛い緑の水にくぐらせる。",
+      "en": "Golgappa. The man poked a hole with his thumb, filled it with a little potato, and dipped it in sour, spicy green water."
+    },
+    {
+      "who": "narrator",
+      "ja": "それを、客の器に一つずつ置いていく。",
+      "en": "Then he placed them in the customers' bowls, one by one."
+    },
+    {
+      "who": "heroine",
+      "ja": "やってみたい。一個だけ。ううん、一皿だけ",
+      "en": "I want to try. Just one. No, one plate."
+    },
+    {
+      "who": "narrator",
+      "ja": "器を受け取った瞬間、一つ目が置かれた。彼女は覚悟を決めて、丸ごと口に入れた。",
+      "en": "The moment she got her bowl, the first one was placed in it. She made up her mind and put the whole thing in her mouth."
+    },
+    {
+      "who": "heroine",
+      "ja": "すっぱ、からっ、おいしい！　口の中で、割れた！",
+      "en": "Sour, spicy, yummy! It broke in my mouth!"
+    },
+    {
+      "who": "narrator",
+      "ja": "感想を言い終わる前に、二つ目が来た。飲み込む前に、三つ目。",
+      "en": "Before she finished her comment, the second one came. Before she swallowed, the third."
+    },
+    {
+      "who": "narrator",
+      "ja": "屋台の男は客の顔を見ていない。手だけが、正確に、休まずに動いている。",
+      "en": "The man at the stall wasn't looking at his customers. Only his hands moved, exactly and without a break."
+    },
+    {
+      "who": "narrator",
+      "ja": "四つ目。五つ目。彼女は涙目のまま、律儀に笑ってうなずいている。口がいっぱいで、何も言えない。",
+      "en": "The fourth. The fifth. With teary eyes, she kept nodding and smiling politely. Her mouth was so full she couldn't say anything."
+    },
+    {
+      "who": "narrator",
+      "ja": "隣の男の客が、短く何か言った。",
+      "en": "A man standing next to her said something short."
+    },
+    {
+      "who": "gt_delhi_chandni_customer",
+      "ja": "バス",
+      "en": "Bas."
+    },
+    {
+      "who": "narrator",
+      "ja": "屋台の男の手が、その客の器だけを飛ばした。",
+      "en": "The man's hand skipped only that customer's bowl."
+    },
+    {
+      "who": "narrator",
+      "ja": "男は、隣に立つこちらにも葉の器を持たせた。",
+      "en": "The man also gave you a leaf bowl, since you were standing beside her."
+    },
+    {
+      "who": "narrator",
+      "ja": "それから二人の器に、交互に置き始めた。",
+      "en": "Then he began to place them in your bowls, one by one, taking turns."
+    },
+    {
+      "who": "narrator",
+      "ja": "いつの間にか、どちらが長く食べ続けられるかの勝負になっていた。",
+      "en": "Before you knew it, it had become a contest to see who could keep eating longer."
+    },
+    {
+      "who": "narrator",
+      "ja": "一つ置くごとに、手が速くなる。周りの客が数を数え出す。",
+      "en": "With every one he placed, his hand got faster. The customers around you started counting."
+    },
+    {
+      "who": "choice",
+      "ja": "ゴルガッパの勝負：十四で、二人同時に手を上げた",
+      "en": "Golgappa contest: at fourteen, you both raised your hands at the same time."
+    },
+    {
+      "who": "narrator",
+      "ja": "十四で、二人の手が同時に上がった。",
+      "en": "At fourteen, both of your hands went up at the same time."
+    },
+    {
+      "who": "narrator",
+      "ja": "けれど屋台の男は、手を見ていない。二人の器に、十五個目が置かれた。",
+      "en": "But the man at the stall wasn't looking at hands. A fifteenth was placed in each of your bowls."
+    },
+    {
+      "who": "narrator",
+      "ja": "思わず「バス」と口に出すと、男の手が、こちらの器の上でだけ止まった。",
+      "en": "Without thinking, you said “bas,” and the man's hand stopped, only over your bowl."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は口をいっぱいにしたまま、目だけで「バス？」と聞き返した。",
+      "en": "With her mouth full, she asked with just her eyes, “Bas?”"
+    },
+    {
+      "who": "narrator",
+      "ja": "こちらがうなずく。乗り物の、あのバスだ。彼女は飲み込んで、息を吸って、屋台の男に向かって言う。",
+      "en": "You nodded. It sounds like “bus,” but here it means “enough.” She swallowed, took a breath, and said it to the man at the stall."
+    },
+    {
+      "who": "heroine",
+      "ja": "ば、ばす……",
+      "en": "B-bas..."
+    },
+    {
+      "who": "narrator",
+      "ja": "小さすぎて、もう一つ来た。二回目で、ようやく男の手が止まった。",
+      "en": "It was too small, so another one came. The second time, his hand finally stopped."
+    },
+    {
+      "who": "heroine",
+      "ja": "……言葉は合ってるのに、声が足りなかった",
+      "en": "...I said the right word, but my voice wasn't enough."
+    },
+    {
+      "who": "heroine",
+      "ja": "バ、バス！",
+      "en": "B-Bas!"
+    },
+    {
+      "who": "narrator",
+      "ja": "男の手が、ぴたりと止まった。それから初めて客の顔を見て、にっと笑った。",
+      "en": "The man's hand stopped right away. Then, for the first time, he looked at her face and grinned."
+    },
+    {
+      "who": "heroine",
+      "ja": "止まった！　乗り物の名前で止まった！　これ、日本に持って帰りたい言葉かも",
+      "en": "It stopped! It stopped for a word that sounds like “bus”! Maybe this is a word I want to take back to Japan."
+    },
+    {
+      "who": "choice",
+      "ja": "ゴルガッパの勝負：先に「バス」と言った",
+      "en": "Golgappa contest: you said “bas” first."
+    },
+    {
+      "who": "narrator",
+      "ja": "先に「バス」と言ったのは、こちらだった。",
+      "en": "It was you who said “bas” first."
+    },
+    {
+      "who": "narrator",
+      "ja": "屋台の男の手が止まった。彼女は最後の一つをどうにか飲み込み、水を一口飲んでから、こちらを見た。",
+      "en": "The man's hand stopped. She somehow swallowed the last one, took a sip of water, and looked at you."
+    },
+    {
+      "who": "heroine",
+      "ja": "……今の、わたしが言うところだったのに。止めてもらうの、ちょっと悔しい",
+      "en": "...That was my line. It's a little annoying to be stopped by someone else."
+    },
+    {
+      "who": "heroine",
+      "ja": "助かった。助かったけど。次は、自分で言うからね",
+      "en": "You saved me. You saved me, but. Next time, I'll say it myself."
+    },
+    {
+      "who": "choice",
+      "ja": "ゴルガッパの勝負：器にたまって、むせた",
+      "en": "Golgappa contest: it piled up in your bowl, and you choked."
+    },
+    {
+      "who": "narrator",
+      "ja": "こちらの器の中に、二つたまっていた。慌てて一つ放り込むと、酸っぱい水が喉に飛び込んだ。むせて、声が出ない。",
+      "en": "Two had piled up in your bowl. You rushed to put one in, and the sour water went down your throat the wrong way. You choked and couldn't speak."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女が、慌ててこちらの器の上に手をかざした。",
+      "en": "She quickly held her hand over your bowl."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女が、笑いをこらえながら、こちらの器の上に手をかざした。",
+      "en": "Trying not to laugh, she held her hand over your bowl."
+    },
+    {
+      "who": "heroine",
+      "ja": "バス！　この人の分も、バス！",
+      "en": "Bas! Bas for this person too!"
+    },
+    {
+      "who": "heroine",
+      "ja": "勝負は、わたしの勝ちでいい？　……はい、水。ゆっくり飲んで",
+      "en": "Can I say I won the contest? ...Here, water. Drink slowly."
+    },
+    {
+      "who": "choice",
+      "ja": "ゴルガッパの勝負：彼女より長く食べ続けた",
+      "en": "Golgappa contest: you kept eating longer than she did."
+    },
+    {
+      "who": "narrator",
+      "ja": "十四で、彼女が手を上げた。こちらの手は、上がらなかった。",
+      "en": "At fourteen, she raised her hand. Your hand didn't go up."
+    },
+    {
+      "who": "narrator",
+      "ja": "数える声が、ひときわ大きくなる。",
+      "en": "The counting voices got louder."
+    },
+    {
+      "who": "narrator",
+      "ja": "屋台の男がとうとう笑って手を止めると、周りの客から拍手が起きた。",
+      "en": "At last the man at the stall laughed and stopped his hand, and the customers around you applauded."
+    },
+    {
+      "who": "narrator",
+      "ja": "拍手の中で、彼女だけが手を叩かずに、こちらの赤い顔を見ていた。",
+      "en": "In the middle of the applause, only she didn't clap. She was looking at your red face."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女も、つられて手を叩いていた。",
+      "en": "She clapped too, pulled along by the others."
+    },
+    {
+      "who": "heroine",
+      "ja": "負けた……。でも、勝った人の顔じゃないよ、それ。真っ赤だし、涙まで出てる",
+      "en": "I lost... But that's not the face of a winner. You're all red, and you even have tears."
+    },
+    {
+      "who": "narrator",
+      "ja": "屋台の男が、指を一本立てた。",
+      "en": "The man at the stall held up one finger."
+    },
+    {
+      "who": "gt_delhi_chandni_vendor",
+      "ja": "最後の一つ。おまけだ",
+      "en": "One last one. A bonus."
+    },
+    {
+      "who": "narrator",
+      "ja": "男は最後の一つを、{heroine_name}の器に置いた。",
+      "en": "He put the last one in {heroine_name}'s bowl."
+    },
+    {
+      "who": "narrator",
+      "ja": "緑の水が、今日いちばんたっぷり入っている。",
+      "en": "It had the most green water of the day."
+    },
+    {
+      "who": "heroine",
+      "ja": "……食べたい。食べたいけど、もう入らないかも。でも、せっかくくれたのに",
+      "en": "...I want to eat it. I want to, but I might be full. But he gave it to me."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は器の上の一つと、こちらの顔を、三回ずつ見比べた。",
+      "en": "She looked three times at the one in the bowl, and three times at your face."
+    },
+    {
+      "who": "choice",
+      "ja": "自分が食べる",
+      "en": "You ate it yourself."
+    },
+    {
+      "who": "narrator",
+      "ja": "器を引き寄せ、一口で放り込む。今日いちばんの酸っぱさが、鼻の奥まで駆け上がった。",
+      "en": "You pulled the bowl toward you and popped it in at once. The sourest taste of the day shot up to the back of your nose."
+    },
+    {
+      "who": "heroine",
+      "ja": "あっ。それ、わたしのだったのに。ほんとに食べたかったんだよ",
+      "en": "Ah. That was mine! I really wanted to eat it."
+    },
+    {
+      "who": "heroine",
+      "ja": "あ、ずるい。ふふ、涙出てる。わたしの分まで、ありがとう。たぶん、すごく後悔する味だね、それ",
+      "en": "Hey, that's not fair. Heh, you're crying. Thanks for taking my share. That's probably a taste you'll really regret."
+    },
+    {
+      "who": "choice",
+      "ja": "「食べたいって顔してる」と、彼女に譲る",
+      "en": "“You look like you want it,” you said, letting her have it."
+    },
+    {
+      "who": "heroine",
+      "ja": "顔で決めないで。食べたいけど、言う前に決められると、ちょっと悔しい",
+      "en": "Don't decide by my face. I do want it, but it's a little annoying when you decide before I say it."
+    },
+    {
+      "who": "heroine",
+      "ja": "ばれた？　じゃあ、いただきます。最後の一個って、いちばんおいしい気がするから",
+      "en": "You noticed? Then I'll take it. I think the last one is always the most delicious."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は目を閉じて、最後の一つを丸ごと味わった。それから、勝った人の顔で、空の器を屋台の男に見せた。",
+      "en": "She closed her eyes and enjoyed the last one, whole. Then, with the face of a winner, she showed the empty bowl to the man at the stall."
+    },
+    {
+      "who": "choice",
+      "ja": "「二人で言おう。せーの」",
+      "en": "“Let's say it together. Ready, go.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "バス！",
+      "en": "Bas!"
+    },
+    {
+      "who": "narrator",
+      "ja": "声はそろわなかった。彼女が半拍早く、こちらの声が後から追いかけた。",
+      "en": "Your voices didn't match. She was half a beat early, and your voice chased after."
+    },
+    {
+      "who": "heroine",
+      "ja": "……ずれた。わたし、ちょっと早かったね",
+      "en": "...We were off. I was a little early."
+    },
+    {
+      "who": "narrator",
+      "ja": "こちらの声と、ぴったりそろった。",
+      "en": "Your voice matched hers exactly."
+    },
+    {
+      "who": "narrator",
+      "ja": "屋台の男は肩をすくめ、{heroine_name}の器から、緑の水の一つを引き取った。",
+      "en": "The man at the stall shrugged and took one green-water piece back from {heroine_name}'s bowl."
+    },
+    {
+      "who": "narrator",
+      "ja": "代わりにくれたのは、水をくぐらせない、乾いた一つ。塩と香辛料だけがまぶしてある。",
+      "en": "In its place, he gave her a dry one, not dipped in water. It was only sprinkled with salt and spices."
+    },
+    {
+      "who": "heroine",
+      "ja": "水なしの、おまけのおまけ。断ったのに、もらえちゃった。言ってみるものだね",
+      "en": "A no-water bonus of the bonus. I said no, and I still got something. It pays to speak up."
+    },
+    {
+      "who": "narrator",
+      "ja": "路地を出ると、人の流れに押されて、二人の肩がぶつかった。彼女は口の中の辛さを冷ますように、何度も息を吐いている。",
+      "en": "When you left the alley, the flow of people pushed you, and your shoulders bumped. She kept breathing out, as if to cool the spice in her mouth."
+    },
+    {
+      "who": "heroine",
+      "ja": "この通り、たぶん一日じゃ全部は無理だね。お店の数より、人の数の方が多そう",
+      "en": "I don't think we can do this whole street in one day. There are more people than shops."
+    },
+    {
+      "who": "heroine",
+      "ja": "ねえ。今日覚えた言葉、言ってみて。違う、乗り物じゃないよ。ふふ",
+      "en": "Hey. Say the word we learned today. No, not the vehicle. Heh."
+    },
+    {
+      "who": "narrator",
+      "ja": "このとき二人は、まだ知らなかった。最後の一つが、夜中に何をするのか。",
+      "en": "At that time, the two of you didn't know yet. What that last one would do in the middle of the night."
+    },
+    {
+      "ja": "バス、と言うまで",
+      "en": "Until You Say “Bas”"
+    },
+    {
+      "ja": "デリーの観光を一つ終えてから",
+      "en": "After finishing one sight in Delhi"
+    },
+    {
+      "ja": "電線の毛糸玉の下の路地",
+      "en": "The alley under the ball of yarn wires"
+    },
+    {
+      "ja": "一つ目「口の中で、割れた！」",
+      "en": "The first one: “It broke in my mouth!”"
+    },
+    {
+      "ja": "涙目で、律儀にうなずく",
+      "en": "Teary eyes, politely nodding"
+    },
+    {
+      "ja": "「バス」で止まる手",
+      "en": "A hand that stops at “bas”"
+    },
+    {
+      "ja": "十四で、二人同時に手を上げた",
+      "en": "At fourteen, both hands went up at once"
+    },
+    {
+      "ja": "「この人の分も、バス！」",
+      "en": "“Bas for this person too!”"
+    },
+    {
+      "ja": "長く食べて、拍手",
+      "en": "Eating longer, and applause"
+    },
+    {
+      "ja": "最後の一つを三回ずつ見比べる",
+      "en": "Comparing the last one three times each"
+    },
+    {
+      "ja": "勝った人の顔で、空の器",
+      "en": "The face of a winner, an empty bowl"
+    },
+    {
+      "ja": "水なしの、おまけのおまけ",
+      "en": "A no-water bonus of the bonus"
+    },
+    {
+      "ja": "人の流れで、肩がぶつかる",
+      "en": "Shoulders bump in the flow of people"
+    }
+  ]
+}
