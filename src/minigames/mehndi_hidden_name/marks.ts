@@ -24,22 +24,20 @@ export const MEHNDI_PLACES: Record<MehndiSpot, { x: number; y: number; labelJa: 
 /** A pointer within this of a place points at it (the places are further apart than twice this). */
 export const MEHNDI_HIT = 30;
 /**
- * Where the writing lies at each target: its centre, its slant, the room it has, and whether the central vine's line runs
- * under it. Every room, with the tall strokes and the tails of the largest size, lies inside the palm's outline, and its
- * centre within a point's reach of the place (MEHNDI_HIT). No line of the pattern crosses it: nothing is drawn at the
- * feather's base but the writing or a decoration (the fine curls and the leaf that were there are gone, 2026-11-17: the
- * Fasol SP tails of g, j, p, q and y reached the leaf), the vine's line breaks behind what is laid on it (mehndiVineGaps),
- * and the feather's point behind what is laid at its base (MEHNDI_FEATHER_GAP, Skin.tsx). At the thumb, the name
+ * Where the writing lies at each target: its centre, its slant and the room it has. Every room, with the tall strokes and
+ * the tails of the largest size, lies inside the palm's outline, and its centre within a point's reach of the place
+ * (MEHNDI_HIT). No line of the pattern crosses it: the writing, as every run of decorations, lies on a clear patch of skin
+ * that shows in the lamp's light (pattern.ts; 2026-12-02, in place of the vine's and the feather's gaps). At the thumb, the name
  * lies level under the spiral in a room of 52: its tall strokes anywhere along the room about 2.5 clear of the spiral's
  * lines (past their half width), its tails 2 inside the palm's edge, its centre 28 from the place (2026-11-17: slanted
  * −22° in a room of 54, as measured on 2026-11-16, the tall strokes of a long name ran into the spiral's last turn, and the
  * tails of one ending in g, j, p, q or y out past the palm's edge; level, a short name keeps the largest size).
  * Measured from the shapes drawn.
  */
-export const MEHNDI_WRITING: Record<MehndiTarget, { x: number; y: number; rotate: number; width: number; onVine: boolean }> = {
-  thumb: { x: 201.5, y: 323, rotate: 0, width: 52, onVine: false },
-  peacock: { x: 150, y: 246, rotate: -8, width: 58, onVine: true },
-  vine: { x: 141, y: 316, rotate: -14, width: 62, onVine: true },
+export const MEHNDI_WRITING: Record<MehndiTarget, { x: number; y: number; rotate: number; width: number }> = {
+  thumb: { x: 201.5, y: 323, rotate: 0, width: 52 },
+  peacock: { x: 150, y: 246, rotate: -8, width: 58 },
+  vine: { x: 141, y: 316, rotate: -14, width: 62 },
 };
 /** How far a ring stays out from what it rings (units: its 2 px line and a little air). */
 export const RING_CLEAR = 4;
@@ -110,8 +108,6 @@ export const MEHNDI_DECOY_MIN_SIZE = 9;
 export const MEHNDI_DECOY_PLAIN_SIZE = 14;
 /** A point this near a thing's box is on it (the lamp's aim; a tap first). */
 export const MEHNDI_MARK_PAD = 4;
-/** The central vine's gap behind what is laid on it: that thing's box, grown by this (its corners rounded, Skin.tsx). */
-export const MEHNDI_GAP_AIR = 2.5;
 
 export type MehndiMarkId = "hh" | "kk" | "ky" | "km" | "hz" | "tk" | "mk" | "mh" | "zx" | "vx" | "rv" | "nz" | "mz" | "xz" | "yx";
 /**
@@ -141,7 +137,7 @@ export const MEHNDI_DECOY_MARKS: Readonly<Record<MehndiMarkId, MehndiDecoyMark>>
 
 /**
  * A run of marks: the place it belongs to (the nearest to every point of it), its centre (the small letters' middle), its
- * slant, its size against the decorations' size, its marks, and whether the central vine's line runs under it.
+ * slant, its size against the decorations' size, and its marks.
  */
 export interface MehndiDecoy {
   id: string;
@@ -151,13 +147,12 @@ export interface MehndiDecoy {
   rotate: number;
   scale: number;
   marks: readonly MehndiMarkId[];
-  onVine?: boolean;
 }
 /**
  * The runs (reviewed, 2026-11-17): on the fingers, across the palm and above the wrist, one in each of the writing's three
  * rooms (as long as a name: drawn in the two rooms the writing is not in). Each is drawn only where the writing's place is
  * another (mehndiDecoysFor). measured from the shapes drawn, every run at the largest size lies inside
- * the hand, off the fingertips, clear of every line, nearest its own place, and far from the writing, its place and its ring.
+ * the hand, off the fingertips, on its own clear patch (pattern.ts), nearest its own place, and far from the writing, its place and its ring.
  */
 export const MEHNDI_DECOYS: readonly MehndiDecoy[] = [
   { id: "ring_finger", place: "index", x: 126, y: 117, rotate: -2, scale: 0.85, marks: ["km", "zx"] },
@@ -165,10 +160,10 @@ export const MEHNDI_DECOYS: readonly MehndiDecoy[] = [
   { id: "index_band", place: "index", x: 206, y: 166, rotate: 5, scale: 0.85, marks: ["tk", "mh"] },
   { id: "pinky_finger", place: "pinky", x: 72.4, y: 161.5, rotate: -7, scale: 0.8, marks: ["vx", "km"] },
   { id: "pinky_palm", place: "pinky", x: 83, y: 252, rotate: 4, scale: 0.8, marks: ["rv", "hh", "nz"] },
-  { id: "feather_base", place: "peacock", x: 150, y: 246, rotate: -8, scale: 1, marks: ["rv", "kk", "mh", "nz"], onVine: true },
+  { id: "feather_base", place: "peacock", x: 150, y: 246, rotate: -8, scale: 1, marks: ["rv", "kk", "mh", "nz"] },
   { id: "middle_low", place: "peacock", x: 165, y: 181, rotate: 0, scale: 0.85, marks: ["mk", "xz"] },
   { id: "palm_top", place: "peacock", x: 192, y: 232, rotate: -6, scale: 0.85, marks: ["tk", "zx"] },
-  { id: "vine_room", place: "vine", x: 134, y: 318, rotate: -14, scale: 1, marks: ["nz", "ky", "rv", "hz"], onVine: true },
+  { id: "vine_room", place: "vine", x: 134, y: 318, rotate: -14, scale: 1, marks: ["nz", "ky", "rv", "hz"] },
   { id: "palm_left", place: "vine", x: 94, y: 306, rotate: 6, scale: 0.9, marks: ["nz", "hh", "rv"] },
   { id: "palm_low", place: "vine", x: 104, y: 348, rotate: 10, scale: 0.85, marks: ["ky", "mz"] },
   { id: "thumb_room", place: "thumb", x: 206.5, y: 323, rotate: 0, scale: 1, marks: ["kk", "rv", "hz", "nz"] },
@@ -353,27 +348,4 @@ export function mehndiPointing(target: MehndiTarget, searched: readonly number[]
   if (rings.some((ring) => ring.key === (markId ?? `place-${hit.spot}`))) return { search, ring: null, count: rings.length };
   const ring = { spot: hit.spot, markId };
   return { search, ring, count: mehndiWrongRings(target, search === null ? searched : [...searched, search], [...pointed, ring], marks).length };
-}
-
-/**
- * Where the central vine's line breaks (lit only, so the dark shows no gap to give anything away): behind the writing's
- * room where the writing lies on the vine, and behind each run drawn on it, each a box in that thing's own frame, the
- * room or the run at the largest size grown by MEHNDI_GAP_AIR. Always two (the feather's base and the vine's middle each
- * hold the writing or a run). Before 2026-11-17 one gap of 32 × 25 lay behind the writing: the vine's line came 0.7 into
- * the writing's room in the vine.
- */
-export function mehndiVineGaps(target: MehndiTarget): { x: number; y: number; rotate: number; rect: { x: number; y: number; width: number; height: number } }[] {
-  const grown = (box: MehndiBox) => ({
-    x: box.left - MEHNDI_GAP_AIR, y: box.top - MEHNDI_GAP_AIR, width: box.right - box.left + 2 * MEHNDI_GAP_AIR, height: box.bottom - box.top + 2 * MEHNDI_GAP_AIR,
-  });
-  const writing = MEHNDI_WRITING[target];
-  const room: MehndiBox = {
-    left: -writing.width / 2, right: writing.width / 2,
-    top: (WRITING_BASELINE - WRITING_ASCENT) * WRITING_MAX_SIZE, bottom: (WRITING_BASELINE + WRITING_DESCENT) * WRITING_MAX_SIZE,
-  };
-  return [
-    ...(writing.onVine ? [{ x: writing.x, y: writing.y, rotate: writing.rotate, rect: grown(room) }] : []),
-    ...mehndiDecoysFor(target).filter((decoy) => decoy.onVine)
-      .map((decoy) => ({ x: decoy.x, y: decoy.y, rotate: decoy.rotate, rect: grown(mehndiDecoyBox(decoy, WRITING_MAX_SIZE * decoy.scale)) })),
-  ];
 }

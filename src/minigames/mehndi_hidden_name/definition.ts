@@ -3,8 +3,9 @@ import { defineMiniGame } from "../contract";
 import { t } from "../../i18n";
 
 /**
- * `mehndi_hidden_name` (a skin of `search`): the Jaipur hotel's night, her palm with the mehndi drawn at Jal Mahal. The
- * night is dim; a small lamp brings out the fine lines where it is held. Somewhere in the pattern there is writing that
+ * `mehndi_hidden_name` (a skin of `search`): the Jaipur hotel's night, her palm with the mehndi drawn at Jal Mahal (since
+ * 2026-12-02 in 3D with three.js, its henna after the album's photos of that night: palm3d.ts, pattern.ts). The night is
+ * dim; a small lamp, its light, brings out the letters where it is held. Somewhere in the pattern there is writing that
  * pretends to be pattern (the tag's `target`: the thumb's base, the peacock feather's base, the central vine). Round 3
  * (2026-11-14) made the look a hunt: the lamp's pool is small; the real writing glints now and then; her hand is the
  * hot and cold (her fingers curl in with the lamp near the writing, and she teases 「ふふ……どうかな」 and more, or, where she
