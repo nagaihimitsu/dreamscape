@@ -76,7 +76,11 @@ export const baraatDance = defineMiniGame({
   art: [],
   artSlots: [
     { id: "street", kind: "backdrop", labelJa: "夜の旧市街、照明に浮かぶハワー・マハルの前の通りと行列（遠景）" },
-    { id: "drummer", kind: "sprite", labelJa: "楽隊の太鼓を打つ人（大きな太鼓を体の前に下げた姿、背景は透明）" },
+    // The drummer's pictures: the drumhead's centre at 66% across and 55% down (the count is written there, over the lane's
+    // ring); both on one canvas, feet at the bottom.
+    { id: "drummer", kind: "sprite", labelJa: "楽隊の太鼓を打つ人（大きな太鼓を体の前に下げた姿、背景は透明。太鼓の面の中心が絵の左から66%・上から55%）" },
+    { id: "drummer_rest", kind: "sprite", labelJa: "同じ太鼓打ちが、ばちを頭の上へ上げて待つ姿（休みの間。drummer と同じ大きさの絵）" },
+    { id: "hand", kind: "sprite", labelJa: "主人公の右手を高く上げ、手のひらを手前に向けた形（袖が下。背景は透明。左手は左右を返す）" },
     { id: "kamla", kind: "sprite", labelJa: "桃色のサリーで腕を上げて踊るカムラの全身（立ち絵の画風、背景は透明）" },
     { id: "heroine", kind: "sprite", labelJa: "ぎこちなく腕を上げて踊るヒロインの全身（立ち絵の画風、背景は透明）" },
   ],

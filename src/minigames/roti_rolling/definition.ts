@@ -79,6 +79,9 @@ export const rotiRolling = defineMiniGame({
     { id: "board", kind: "sprite", labelJa: "生地を伸ばす丸い木の板を真上から（背景は透明）" },
     { id: "pin", kind: "sprite", labelJa: "細長い木の麺棒を真上から、横向き（背景は透明）" },
     { id: "dough", kind: "backdrop", labelJa: "伸ばした生地の表面のきめ（継ぎ目のない正方形の模様。生地の形に切り抜いて使う）" },
+    { id: "tava", kind: "sprite", labelJa: "丸い平たい黒い鉄板（タワー）を真上から（背景は透明。熱い時はゲームが色を変える）" },
+    { id: "hand", kind: "sprite", labelJa: "ハルバンスの右手を真上から、指をそろえて平らに、指先が左（袖が右へ続く。背景は透明、指先が左の端）" },
+    { id: "hand_flour", kind: "sprite", labelJa: "同じ手が、指先をつまんで粉をこぼす形（hand と同じ縮尺、袖の右の端と上の端をそろえる）" },
   ],
   load: () => import("./play"),
 });

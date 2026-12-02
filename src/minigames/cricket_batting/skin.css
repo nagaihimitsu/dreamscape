@@ -87,6 +87,11 @@
 .mg-cricket-batting-bricks-near[data-down] > span:nth-child(1) { transform: translate(-46px, 38px) rotate(-38deg); }
 .mg-cricket-batting-bricks-near[data-down] > span:nth-child(2) { transform: translate(40px, 20px) rotate(24deg); }
 .mg-cricket-batting-bricks-near[data-down] > span:nth-child(3) { transform: translate(-6px, 6px) rotate(-8deg); }
+/* The use's brick (art.brick), drawn a little from above: each lies over the top face of the one under it. */
+.mg-cricket-batting-bricks-near[data-art] { gap: 0; }
+.mg-cricket-batting-bricks-near[data-art] > span { width: 56px; height: auto; border-radius: 0; background: none; box-shadow: none; }
+.mg-cricket-batting-bricks-near[data-art] > span + span { margin-top: -12px; }
+.mg-cricket-batting-bricks-near[data-art] img { display: block; width: 100%; height: auto; }
 /* The taped ball and its shadow, moved by the play's frames (Skin.tsx). */
 .mg-cricket-batting-ball, .mg-cricket-batting-shadow { position: absolute; left: 53%; top: 13%; opacity: 0; pointer-events: none; }
 .mg-cricket-batting-ball {
@@ -100,6 +105,9 @@
   /* A faint rim: the pale ball stays clear of a hazy sky in a photo behind it (the use's bg). */
   box-shadow: 0 0 0 var(--ds-edge-thin) var(--cricket-batting-ball-shadow-045), 0 1px 2px color-mix(in srgb, var(--ds-shade) 32%, transparent);
 }
+/* The use's ball (art.ball). */
+.mg-cricket-batting-ball[data-art] { border-radius: 0; background: none; box-shadow: none; }
+.mg-cricket-batting-ball[data-art] > img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .mg-cricket-batting-shadow { z-index: 1; width: 34px; height: 11px; border-radius: 50%; background: color-mix(in srgb, var(--ds-shade) 32%, transparent); }
 /* The plank: its handle at the bottom right, raised; a swing sweeps it across the ball. */
 .mg-cricket-batting-bat {
@@ -126,6 +134,11 @@
   border-radius: var(--ds-radius-pill);
   background: var(--cricket-batting-bat-ground-3);
 }
+/* The use's plank (art.bat): the picture holds the taped handle too, so it reaches below the drawn plank's foot and turns
+   about the grip. */
+.mg-cricket-batting-bat[data-art] { bottom: 4%; width: auto; height: 34%; aspect-ratio: 141 / 770; border-radius: 0; background: none; box-shadow: none; transform-origin: 50% 86%; }
+.mg-cricket-batting-bat[data-art]::after { display: none; }
+.mg-cricket-batting-bat[data-art] > img { display: block; width: 100%; height: 100%; }
 .mg-cricket-batting-bat[data-swung] { transform: rotate(-104deg); }
 /* The children beside the pitch, dark against the light (Skin.tsx Kid): the batter's side on the left, the bowler's on the
    right, on the grass clear of the pitch and the plank. A side cheers: arms up, hopping (with less motion, arms up only). */
@@ -153,6 +166,11 @@
 .mg-cricket-batting-kids[data-cheer] .mg-cricket-batting-kid:nth-child(2) { animation-delay: 70ms; }
 @keyframes mg-cricket-batting-hop { to { transform: translateY(-16%); } }
 .mg-cricket-batting[data-still] .mg-cricket-batting-kid { animation: none; }
+/* The use's pictures of the children (art.kid1…kid4): in their own colours, each pair on one canvas (standing and cheering
+   swap in place), their heights as drawn (the canvas holds the raised arms). */
+.mg-cricket-batting-kid[data-art] { margin: 0 -2px; }
+.mg-cricket-batting-kids:has(> [data-art]) { opacity: 1; }
+.mg-cricket-batting-kid[data-art]:nth-child(2) { height: 100%; }
 
 /* Sonia's call as the bouncer goes over (round 3): a short call by her side of the children, dark ink on a pale chip. */
 .mg-cricket-batting-call {

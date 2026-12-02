@@ -436,6 +436,90 @@
         "assets/items/gt_jaipur_sushma_lime_pickle.webp",
         "assets/items/gt_jaipur_wedding_envelope.webp"
       ]
+    },
+    {
+      "noteJa": "Dreamscape のために作者が作った、ミニゲーム「クリケット」の部品の絵（見物の子ども4人の立つ姿と跳ぶ姿、板きれのバット、テープのボール、煉瓦。1枚の絵から切り抜いた。自作の絵）",
+      "paths": [
+        "assets/minigames/gt_mg_cricket_kid1.webp",
+        "assets/minigames/gt_mg_cricket_kid1_cheer.webp",
+        "assets/minigames/gt_mg_cricket_kid2.webp",
+        "assets/minigames/gt_mg_cricket_kid2_cheer.webp",
+        "assets/minigames/gt_mg_cricket_kid3.webp",
+        "assets/minigames/gt_mg_cricket_kid3_cheer.webp",
+        "assets/minigames/gt_mg_cricket_kid4.webp",
+        "assets/minigames/gt_mg_cricket_kid4_cheer.webp",
+        "assets/minigames/gt_mg_cricket_bat.webp",
+        "assets/minigames/gt_mg_cricket_ball.webp",
+        "assets/minigames/gt_mg_cricket_brick.webp"
+      ]
+    },
+    {
+      "noteJa": "Dreamscape のために作者が作った、ミニゲーム「猿の落とし物」の部品の絵（猿の4つの姿、門の壁の出っ張り、香水の小瓶、サングラス、落花生の殻、受け止める主人公の両手。1枚の絵から切り抜いた。自作の絵）",
+      "paths": [
+        "assets/minigames/gt_mg_monkey_hold.webp",
+        "assets/minigames/gt_mg_monkey_open.webp",
+        "assets/minigames/gt_mg_monkey_laugh.webp",
+        "assets/minigames/gt_mg_monkey_peer.webp",
+        "assets/minigames/gt_mg_monkey_ledge.webp",
+        "assets/minigames/gt_mg_monkey_bottle.webp",
+        "assets/minigames/gt_mg_monkey_glasses.webp",
+        "assets/minigames/gt_mg_monkey_shell.webp",
+        "assets/minigames/gt_mg_paw_cup_left.webp",
+        "assets/minigames/gt_mg_paw_cup_right.webp"
+      ]
+    },
+    {
+      "noteJa": "Dreamscape のために作者が作った、ミニゲーム「鳩の役」の部品の絵（広げた・たたんだドゥパッター、布を握る主人公の拳、飛ぶ鳩の2つの羽の形、駆け下りる男の子。1枚の絵から切り抜き、布の色を白に寄せた。自作の絵）",
+      "paths": [
+        "assets/minigames/gt_mg_cloth_spread.webp",
+        "assets/minigames/gt_mg_cloth_folded.webp",
+        "assets/minigames/gt_mg_paw_fist.webp",
+        "assets/minigames/gt_mg_pigeon_up.webp",
+        "assets/minigames/gt_mg_pigeon_down.webp",
+        "assets/minigames/gt_mg_cloth_boy.webp"
+      ]
+    },
+    {
+      "noteJa": "Dreamscape のために作者が作った、ミニゲーム「ローティー」の部品の絵（丸い木の板、麺棒、生地のきめ、鉄板、ハルバンスの手の2つの形。1枚の絵から切り抜いた。自作の絵）",
+      "paths": [
+        "assets/minigames/gt_mg_roti_board.webp",
+        "assets/minigames/gt_mg_roti_pin.webp",
+        "assets/minigames/gt_mg_roti_dough.webp",
+        "assets/minigames/gt_mg_roti_tava.webp",
+        "assets/minigames/gt_mg_roti_hand_flat.webp",
+        "assets/minigames/gt_mg_roti_hand_pinch.webp"
+      ]
+    },
+    {
+      "noteJa": "Dreamscape のために作者が作った、ミニゲーム「ゴルガッパ」の部品の絵（葉の器、ゴルガッパ、屋台の男の手の2つの形。1枚の絵から切り抜いた。自作の絵）",
+      "paths": [
+        "assets/minigames/gt_mg_golgappa_bowl.webp",
+        "assets/minigames/gt_mg_golgappa_puri.webp",
+        "assets/minigames/gt_mg_golgappa_hand_hold.webp",
+        "assets/minigames/gt_mg_golgappa_hand_open.webp"
+      ]
+    },
+    {
+      "noteJa": "Dreamscape のために作者が作った、ミニゲーム「かくれんぼ」の部品の絵（扉の板、扉の縁をつかむ指先、部屋のカーテン。1枚の絵から切り抜いた。自作の絵）",
+      "paths": [
+        "assets/minigames/gt_mg_nahargarh_door.webp",
+        "assets/minigames/gt_mg_nahargarh_fingers.webp",
+        "assets/minigames/gt_mg_nahargarh_curtain.webp"
+      ]
+    },
+    {
+      "noteJa": "Dreamscape のために作者が作った、ミニゲーム「手のひらの模様」の手に持つランプの絵（1枚の絵から切り抜き、ガラスの色を透明に寄せた。自作の絵）",
+      "paths": [
+        "assets/minigames/gt_mg_mehndi_lamp.webp"
+      ]
+    },
+    {
+      "noteJa": "Dreamscape のために作者が作った、ミニゲーム「花婿の行列で踊る」の部品の絵（太鼓打ちの2つの姿、上げる主人公の手。1枚の絵から切り抜いた。自作の絵）",
+      "paths": [
+        "assets/minigames/gt_mg_baraat_drummer.webp",
+        "assets/minigames/gt_mg_baraat_drummer_rest.webp",
+        "assets/minigames/gt_mg_baraat_paw.webp"
+      ]
     }
   ]
 }

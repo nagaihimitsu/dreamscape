@@ -27,7 +27,8 @@ import { t } from "../../i18n";
 // past open and back, her surprised face (react: in the band and at the door), a large ring and stars at her face. No
 // names on the doors. With the use's art (`art.bay`, `art.room`, `art.peek`), those pictures in place of the drawn wall
 // and doorway (the photos as the back layer, `mg-photo`; its leaves still drawn over it and opened, `mg-play-object`),
-// room and her standing picture.
+// room and her standing picture. The leaves (`art.door`), her fingers (`art.fingers`) and the rooms' curtain
+// (`art.curtain`) and pigeon (`art.pigeon_up`, `art.pigeon_down`) take the drawn ones' places too.
 
 /** How long a call's echo shows over the doors. */
 const ECHO_MS = 1400;
@@ -125,7 +126,7 @@ export function hideSeekStatus(view: SearchView, calls: number): string {
 }
 
 /** What happens in an empty room (drawn over the room's picture, inside the doorway), leaning toward her door or nowhere. */
-function RoomEvent({ kind, toward: leaning }: { kind: HideSeekRoomEvent; toward: "left" | "right" | null }) {
+function RoomEvent({ kind, toward: leaning, art }: { kind: HideSeekRoomEvent; toward: "left" | "right" | null; art: Readonly<Record<string, string>> }) {
   const toward = leaning ?? "none";
   const lean = { "--toward": leaning === "right" ? 1 : leaning === "left" ? -1 : 0 } as CSSProperties;
   switch (kind) {
@@ -133,7 +134,15 @@ function RoomEvent({ kind, toward: leaning }: { kind: HideSeekRoomEvent; toward:
       // Dust lifts in the window's light, drifting toward her door (the draught from it).
       return <span className="mg-nahargarh-hide-seek-event" data-event="dust" data-toward={toward} style={lean}>{[0, 1, 2].map((mote) => <i key={mote} />)}</span>;
     case "pigeon":
-      // A pigeon startled off the floor, away toward her side.
+      // A pigeon startled off the floor, away toward her side (the use's two wing shapes in turn, or drawn).
+      if (art.pigeon_up) return (
+        <span className="mg-nahargarh-hide-seek-event" data-event="pigeon" data-toward={toward} style={lean}>
+          <span className="mg-nahargarh-hide-seek-pigeon" data-art>
+            <img className="mg-nahargarh-hide-seek-pigeon-up" src={art.pigeon_up} alt="" />
+            {art.pigeon_down && <img className="mg-nahargarh-hide-seek-pigeon-down" src={art.pigeon_down} alt="" />}
+          </span>
+        </span>
+      );
       return (
         <span className="mg-nahargarh-hide-seek-event" data-event="pigeon" data-toward={toward} style={lean}>
           <svg viewBox="0 0 32 20" aria-hidden="true" focusable="false">
@@ -144,7 +153,9 @@ function RoomEvent({ kind, toward: leaning }: { kind: HideSeekRoomEvent; toward:
       );
     case "curtain":
       // A thin cloth hung in the inner doorway, blown toward her side.
-      return <span className="mg-nahargarh-hide-seek-event" data-event="curtain" data-toward={toward} style={lean}><i /></span>;
+      return <span className="mg-nahargarh-hide-seek-event" data-event="curtain" data-toward={toward} style={lean}>
+        <i data-art={art.curtain ? true : undefined}>{art.curtain && <img src={art.curtain} alt="" />}</i>
+      </span>;
     case "steps":
       // Small footprints in the dust, going toward her side.
       return (
@@ -351,16 +362,18 @@ const hideSeekFieldFor = (tuning: HideSeekTuning) => function HideSeekField({ se
                   <span className="mg-nahargarh-hide-seek-room">
                     {art.room && <img className="mg-nahargarh-hide-seek-room-photo mg-photo" src={art.room} alt="" />}
                     {open && hers && <span className="mg-nahargarh-hide-seek-her">{cast.heroine}<span className="mg-nahargarh-hide-seek-face" ref={face} /></span>}
-                    {open && !hers && event && <RoomEvent kind={event} toward={lean.toward} />}
+                    {open && !hers && event && <RoomEvent kind={event} toward={lean.toward} art={art} />}
                   </span>
-                  <span className="mg-nahargarh-hide-seek-leaf mg-nahargarh-hide-seek-leaf-left">
-                    <span className="mg-nahargarh-hide-seek-handle" key={hers ? handlesAt : undefined} data-nudge={(hers && handlesAt !== undefined) || undefined} />
-                  </span>
-                  <span className="mg-nahargarh-hide-seek-leaf mg-nahargarh-hide-seek-leaf-right">
-                    <span className="mg-nahargarh-hide-seek-handle" key={hers ? handlesAt : undefined} data-nudge={(hers && handlesAt !== undefined) || undefined} />
-                  </span>
+                  {(["left", "right"] as const).map((side) => (
+                    <span key={side} className={`mg-nahargarh-hide-seek-leaf mg-nahargarh-hide-seek-leaf-${side}`} data-art={art.door ? true : undefined}>
+                      {art.door && <img src={art.door} alt="" />}
+                      <span className="mg-nahargarh-hide-seek-handle" key={hers ? handlesAt : undefined} data-nudge={(hers && handlesAt !== undefined) || undefined} />
+                    </span>
+                  ))}
                   {/* Her fingers round the right leaf's edge as she peeks (shown by the door's data-peek). */}
-                  {hers && !open && <span className="mg-nahargarh-hide-seek-fingers">{[0, 1, 2, 3].map((finger) => <i key={finger} />)}</span>}
+                  {hers && !open && (art.fingers
+                    ? <img className="mg-nahargarh-hide-seek-fingers" data-art src={art.fingers} alt="" />
+                    : <span className="mg-nahargarh-hide-seek-fingers">{[0, 1, 2, 3].map((finger) => <i key={finger} />)}</span>)}
                 </span>
                 {/* The room next to hers: her gasp through the wall on her side. */}
                 {open && !hers && lean.next && gasp !== null && view.searched[view.searched.length - 1] === door && (

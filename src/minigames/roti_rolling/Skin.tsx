@@ -16,7 +16,8 @@ import { t } from "../../i18n";
 // pause takes two). A dotted ring shows how big a good roti is. A stroke presses the dough (a moment's stop, flour where
 // the pin lifts, the dough squashed); a stroke into his hand skids (a lopsided push, a shake, 「おっと、手だ」); near a tear
 // the dough's edge turns to a dark dotted line. In the hot windows at the end the tava in the corner glows. With the use's
-// art (`art.kitchen`, `art.board`, `art.pin`, `art.dough`) those pictures take the place of the drawn ones. The board's
+// art (`art.kitchen`, `art.board`, `art.pin`, `art.dough`, `art.tava`, `art.hand` and `art.hand_flour`) those pictures take
+// the place of the drawn ones. The board's
 // square is 1 across (offsets -0.5 to 0.5 from its centre); the round board fills it.
 
 type FieldProps = ShapeDragFieldProps<RotiParams, RotiOutcome>;
@@ -160,7 +161,9 @@ export function RotiTable({ art, person, still, hot, said }: { art: Art; person:
     <div className="mg-roti-rolling-table" data-art-kitchen={art.kitchen ? true : undefined}>
       {art.kitchen && <img className="mg-roti-rolling-kitchen mg-photo" src={art.kitchen} alt="" />}
       {/* The tava, waiting in the corner: it glows in the hot windows at the end. */}
-      <span className="mg-roti-rolling-tava" data-hot={hot || undefined} data-still={still || undefined} data-testid="roti-tava" />
+      <span className="mg-roti-rolling-tava" data-hot={hot || undefined} data-still={still || undefined} data-art={art.tava ? true : undefined} data-testid="roti-tava">
+        {art.tava && <img src={art.tava} alt="" />}
+      </span>
       {/* Harbans (the scene's speaker), looking on from the table's far corner; a word now and then, from his corner
           even where the scene gives no figure (Debug's room: 2026-11-14 playtest, the twist and the climax went unsaid). */}
       {(person || said) && (
@@ -327,7 +330,18 @@ export function rotiSkinFor(game: RotiGame): ShapeDragSkin<RotiParams, RotiOutco
    * together, the thumb below, in a white kurta's sleeve. Its parts are drawn twice, outlined then filled, so the outline
    * goes round the whole hand (no seams between its parts).
    */
-  function Hand({ flour }: { flour: boolean }) {
+  function Hand({ flour, art }: { flour: boolean; art: Art }) {
+    // The use's pictures: the flat hand, fingertips at its left edge, its sleeve to the right (0.47 long, as drawn); the
+    // pinch on the same scale, its sleeve's right and top edges where the flat one's are.
+    const picture = flour ? art.hand_flour ?? art.hand : art.hand;
+    if (picture) {
+      const pinch = flour && art.hand_flour;
+      return (
+        <g className="mg-roti-rolling-hand" data-flour={flour || undefined}>
+          <image href={picture} x={pinch ? 0.035 : 0} y={-0.082} width={pinch ? 0.435 : 0.47} height={pinch ? 0.199 : 0.164} preserveAspectRatio="xMidYMid meet" />
+        </g>
+      );
+    }
     const parts = (
       <>
         <rect x="0.15" y="-0.062" width="0.32" height="0.124" rx="0.024" className="mg-roti-rolling-sleeve" />
@@ -429,7 +443,7 @@ export function rotiSkinFor(game: RotiGame): ShapeDragSkin<RotiParams, RotiOutco
         {handAt !== null && hand && (
           <g ref={handRef} transform={`rotate(${HAND_FROM_DEG + hand.swing}) translate(${handAt} 0)`} data-testid="roti-hand" data-phase={hand.phase}
             data-feint={hand.deg === 0 || undefined} opacity={hand.phase === "coming" ? 0.55 + 0.45 * hand.progress : 1}>
-            <Hand flour={hand.deg === 0 && hand.phase === "on"} />
+            <Hand flour={hand.deg === 0 && hand.phase === "on"} art={art} />
           </g>
         )}
         {view.pin && <RotiPinRolling art={art} length={pinLength} pin={view.pin} />}

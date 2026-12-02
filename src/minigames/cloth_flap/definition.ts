@@ -74,6 +74,12 @@ export const clothFlap = defineMiniGame({
     { id: "stairs", kind: "backdrop", labelJa: "階段井戸の壁のくぼみの中から見た、左上から右下へ下りる石の階段と向かいの壁（手前にくぼみのアーチの縁）" },
     { id: "wall", kind: "backdrop", labelJa: "階段の向こうの、向かいの壁だけ（くぼみの並ぶ石積み。階段・人・布はゲームが上に描く。縦3:4、上が明るく下ほど暗い）" },
     { id: "walker", kind: "sprite", labelJa: "右へ向かって階段を下りる若い女性の横向きの全身（クルタ姿、背景は透明）" },
+    { id: "cloth_spread", kind: "sprite", labelJa: "上の2つの角を持って広げた白いドゥパッター（正面から、下の縁に房。背景は透明。枠いっぱいに伸ばす）" },
+    { id: "cloth_folded", kind: "sprite", labelJa: "たたんだ白いドゥパッター（両手の幅ほどの包み。背景は透明）" },
+    { id: "fist", kind: "sprite", labelJa: "布の角を握る主人公の左の拳、後ろから見て（布の先が左上へ出る。袖口まで、背景は透明。右は左右を返す）" },
+    { id: "pigeon_up", kind: "sprite", labelJa: "右向きに飛ぶ鳩、羽を上げた形（背景は透明）" },
+    { id: "pigeon_down", kind: "sprite", labelJa: "同じ鳩の、羽を下げた形（pigeon_up と同じ大きさの絵で、くちばしの位置をそろえる）" },
+    { id: "boy", kind: "sprite", labelJa: "右へ坂を駆け下りる男の子の横向きの全身（赤い帽子、青緑のTシャツ。背景は透明、足が下の端）" },
   ],
   load: () => import("./play"),
 });

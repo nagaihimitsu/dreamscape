@@ -52,21 +52,21 @@ INCLUDE modules.ink
 {
 - cond("flag gt_jaipur_mehndi_his_name"):
     # speaker: narrator
-    # minigame: mehndi_hidden_name target thumb text player auto found
+    # minigame: mehndi_hidden_name target thumb text player auto found art.lamp gt_mg_mehndi_lamp
     花びらと蔓の間を、目でたどる。どこかに、自分の名前があるはずだった。
 - cond("flag gt_jaipur_mehndi_her_secret"):
     { cond("seen gt_jaipur_hotel_mehndi_morning"):
         # speaker: narrator
-        # minigame: mehndi_hidden_name target peacock text illegible auto found
+        # minigame: mehndi_hidden_name target peacock text illegible auto found art.lamp gt_mg_mehndi_lamp
         何が、どこに書いてあるかは、もう聞いてしまった。それでも、花びらと蔓の間を、自分の目でたどる。
     - else:
         # speaker: narrator
-        # minigame: mehndi_hidden_name target peacock text illegible auto found
+        # minigame: mehndi_hidden_name target peacock text illegible auto found art.lamp gt_mg_mehndi_lamp
         何が隠されているのかも、分からない。花びらと蔓の間を、目でたどる。
     }
 - else:
     # speaker: narrator
-    # minigame: mehndi_hidden_name target vine text farhana auto found
+    # minigame: mehndi_hidden_name target vine text farhana auto found art.lamp gt_mg_mehndi_lamp
     名前は隠していない、はずだった。けれど、手のひらの真ん中の蔓だけ、妙に形がこみいっている。
 }
 // 選択肢の代わりにミニゲーム。結果の ID の選択肢をゲームが選ぶ。

@@ -76,6 +76,8 @@ export const golgappaDuel = defineMiniGame({
     { id: "heroine", kind: "sprite", labelJa: "葉の器を持って、頬をふくらませたヒロインの上半身（立ち絵の画風、背景は透明）" },
     { id: "bowl", kind: "sprite", labelJa: "葉を固めて作った小さな器（上から少し斜めに見た形、背景は透明）" },
     { id: "puri", kind: "sprite", labelJa: "ゴルガッパ一つ（穴に具と緑の水が入った揚げた玉、背景は透明）" },
+    { id: "hand_hold", kind: "sprite", labelJa: "上から差し入れた屋台の男の右手が、ゴルガッパを一つつまむ形（手の甲が手前、腕が上の端から。背景は透明）" },
+    { id: "hand_open", kind: "sprite", labelJa: "同じ手が、何も持たずに指を開いた形（hand_hold と同じ大きさの絵で、腕の位置をそろえる）" },
   ],
   load: () => import("./play"),
 });

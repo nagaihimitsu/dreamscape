@@ -80,7 +80,7 @@ INCLUDE modules.ink
 # speaker: narrator
 いつの間にか、どちらが長く食べ続けられるかの勝負になっていた。
 # speaker: narrator
-# minigame: golgappa_duel auto together art.stall gt_img_delhi_golgappa_stall
+# minigame: golgappa_duel auto together art.stall gt_img_delhi_golgappa_stall art.bowl gt_mg_golgappa_bowl art.puri gt_mg_golgappa_puri art.hand_hold gt_mg_golgappa_hand_hold art.hand_open gt_mg_golgappa_hand_open
 一つ置くごとに、手が速くなる。周りの客が数を数え出す。
 * [ゴルガッパの勝負：十四で、二人同時に手を上げた # option: together]
     # profile: attentive

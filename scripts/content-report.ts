@@ -3,6 +3,8 @@ import path from "node:path";
 import { CATALOG_RULES, classifyContentFile, type FieldTable, type MergedKind } from "./content-layout";
 import { localIssuePath } from "./catalog-merge";
 import { albumTagsOf } from "./album-images";
+import { miniGameArtIdsNamed } from "./minigame-art";
+import { miniGameArtIdOf } from "../src/minigames/art";
 import { albumImageIdOf } from "../src/content/album-images";
 import { voiceTagsOf } from "./voice-files";
 import { voiceIdOf } from "../src/content/voice-files";
@@ -124,7 +126,7 @@ export function unknownJourneyFiles(sources: ContentSources): ContentWarning[] {
  * a presentation/music.json or presentation/ambience.json registers, every
  * file inside the moving standing picture's folders a pose's `avatar` and
  * `avatarFace` name in presentation/characters.json, which the game reads by
- * the folder) nor the
+ * the folder; the mini-game pictures a `# minigame:` tag's `art.<slot>` names) nor the
  * game's code (CODE_IMAGE_FILES) refers to: every file of a
  * journey's public/ folder and of the root public/assets/. The rest of the
  * root public/ (browser icons, the web app manifest) is linked from
@@ -133,6 +135,8 @@ export function unknownJourneyFiles(sources: ContentSources): ContentWarning[] {
 export function unusedPublicFiles(sources: ContentSources): ContentWarning[] {
   const used = new Set([...imageReferences(sources).map((image) => path.posix.normalize(image.path)), ...CODE_IMAGE_FILES]);
   const namedAlbumIds = new Set(sources.storyFiles.flatMap((story) => albumTagsOf(story.source).map((tag) => tag.id)));
+  // A mini-game picture a `# minigame:` tag names (`art.<slot> <ID>`; minigame-art.ts and the tag reader check the ID).
+  const namedMiniGameArtIds = new Set(sources.storyFiles.flatMap((story) => miniGameArtIdsNamed(story.source)));
   // An empty `# voice:` names no file (content:build stops it).
   const namedVoiceIds = new Set(sources.storyFiles.flatMap((story) => voiceTagsOf(story.source).map((tag) => tag.id)).filter(Boolean));
   // A registered sound is played by a line, a transport mode or the game itself (sound-files.ts checks the list and the files).
@@ -157,7 +161,7 @@ export function unusedPublicFiles(sources: ContentSources): ContentWarning[] {
   // An album image or SNS picture a post's # images: names (sns-posts.ts).
   const namedSnsIds = new Set((sources.postFiles ?? []).flatMap((posts) => [...posts.source.matchAll(/#\s*images\s*:\s*([^#\n]*)/gu)]
     .flatMap((match) => match[1].trim().split(/\s+/u))));
-  const named = (assetPath: string) => namedAlbumIds.has(albumImageIdOf(assetPath) ?? "") || namedSnsIds.has(albumImageIdOf(assetPath) ?? snsImageIdOf(assetPath) ?? "") || namedVoiceIds.has(voiceIdOf(assetPath) ?? "") ||
+  const named = (assetPath: string) => namedAlbumIds.has(albumImageIdOf(assetPath) ?? "") || namedMiniGameArtIds.has(miniGameArtIdOf(assetPath) ?? "") || namedSnsIds.has(albumImageIdOf(assetPath) ?? snsImageIdOf(assetPath) ?? "") || namedVoiceIds.has(voiceIdOf(assetPath) ?? "") ||
     registeredSoundIds.has(soundIdOf(assetPath) ?? "") || registeredTrackIds.has(trackIdOf(assetPath) ?? "") ||
     registeredAmbienceIds.has(ambienceIdOf(assetPath) ?? "") || avatarFolders.some((folder) => assetPath.startsWith(folder));
   const checked = [path.join(sources.root, "public", "assets"), ...sources.layers.filter((layer) => layer.type === "journey")

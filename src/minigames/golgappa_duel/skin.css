@@ -155,6 +155,16 @@
 }
 .mg-golgappa-duel-held > img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .mg-golgappa-duel-hand[data-holding="yes"] .mg-golgappa-duel-held { opacity: 1; }
+/* The use's hand (art.hand_hold, art.hand_open): the forearm from the field's top edge, the golgappa (or the open
+   fingers) where the drawn hand holds it; holding or not shows one picture or the other. */
+.mg-golgappa-duel-hand[data-art] { top: 0; height: min(110px, 32%); aspect-ratio: 200 / 273; border-radius: 0; background: none; box-shadow: none; transform-origin: 50% 0; }
+.mg-golgappa-duel-hand[data-art]::after { display: none; }
+.mg-golgappa-duel-hand[data-art] > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.mg-golgappa-duel-hand-hold { opacity: 0; }
+.mg-golgappa-duel-hand[data-holding="yes"] .mg-golgappa-duel-hand-hold { opacity: 1; }
+.mg-golgappa-duel-hand[data-holding="yes"] .mg-golgappa-duel-hand-open { opacity: 0; }
+/* A feint's white edge follows the drawn hand's outline (not its box). */
+.mg-golgappa-duel-hand[data-art][data-windup="up"] { box-shadow: none; filter: drop-shadow(0 0 var(--ds-edge-thick) var(--ds-game-mark)); }
 /* A feint's wind-up (its tell, with the lane's mark turning into a rest): the hand rises high and shakes; with less motion
    it only rises, with a white edge. After it the hand wags a moment (it gave nothing). */
 .mg-golgappa-duel-hand[data-windup="up"] {
