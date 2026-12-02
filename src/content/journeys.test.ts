@@ -48,6 +48,7 @@ describe("journey catalog", () => {
     expect(journeys.filter((journey) => journey.titleArt).map((journey) => [journey.id, journey.titleArt])).toEqual([
       ["golden_triangle", { imagePath: "assets/tourism/india/agra_taj_mahal.webp", captionJa: "アーグラ ／ タージ・マハル" }],
       ["milano", { imagePath: "assets/tourism/duomo-milano.webp", captionJa: "ミラノ ／ ドゥオモ" }],
+      ["egypt", { imagePath: "assets/tourism/egypt/cairo_giza_pyramids.webp", captionJa: "ギザ ／ 三大ピラミッド" }],
     ]);
     expect(withArt({ imagePath: "assets/title/milano.webp", captionJa: "ミラノ ／ 運河の午後" }).success).toBe(true);
     expect(withArt({ imagePath: "assets/title/milano.jpg", captionJa: "ミラノ", imagePosition: { x: 70, y: 40 } }).success).toBe(true);

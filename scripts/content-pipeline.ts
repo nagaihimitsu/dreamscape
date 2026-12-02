@@ -59,6 +59,11 @@ export async function buildContent(
       content: { assets: content.tourism.assets, landmarks: content.tourism.landmarks, backgrounds: content.photoContent.backgrounds },
       cities: content.photoContent.cities, journeyOf, publicFiles: sources.publicFiles,
       pictures: [...content.albumImages, ...content.sns.images],
+      titles: sources.manifests.flatMap((manifest) => {
+        const art = manifest.data.titleArt;
+        return art && typeof art === "object" && "imagePath" in art && typeof art.imagePath === "string"
+          ? [{ journeyId: manifest.id, path: art.imagePath }] : [];
+      }),
     }));
     writeContentOutputs(root, sources, content, derived.files);
     writeEnglishOutputs(root, english);

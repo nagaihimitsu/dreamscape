@@ -9,6 +9,7 @@ import type { Condition } from "../content/condition-schemas";
 import { SNS_HEROINE, snsCommentId, type SnsComment, type SnsPost } from "../content/sns";
 import { meets } from "../domain/conditions";
 import type { GameState } from "../domain/game";
+import { takenThisJourney } from "../domain/album-state";
 import { arrivedComment, arrivedPost, nightNow, postLikers, sameNight, snsOf, type SnsNight } from "../domain/sns";
 import { withNames } from "../features/romance/names";
 import { snsFace } from "../features/journey/sns";
@@ -69,7 +70,7 @@ function commentRow(state: Readonly<GameState>, post: SnsPost, comment: SnsComme
 }
 
 function postRow(state: Readonly<GameState>, post: SnsPost, reached: boolean): SnsDebugPost {
-  const taken = new Set(state.album.map((photo) => photo.imageId));
+  const taken = takenThisJourney(state);
   const record = arrivedPost(state, post.id);
   const photos = post.author === SNS_HEROINE ? post.imageIds.map((imageId) => ({ imageId, taken: taken.has(imageId) })) : [];
   const base = {
