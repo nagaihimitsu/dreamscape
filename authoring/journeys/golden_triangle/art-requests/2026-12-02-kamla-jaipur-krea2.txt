@@ -1,0 +1,10 @@
+インド編 カムラのジャイプールの立ち絵（桃色のサリー、1枚）
+使う所: ジャイプールのエピローグ（gt_jaipur_hotel_hub.ink の gt_jaipur_epilogue。「降りてきたのは、桃色のサリーのカムラだった。」）。今はデリーの緑のサリーの立ち絵が出る。
+生成: 896×1344（縦長 2:3）、batch_size 1。ほかの設定は Krea 2 の手引きの3章と同じ。filename_prefix は1行目。
+届いたら: 背景を抜いて透明にし、1024×1536 の PNG にする（今の立ち絵と同じ大きさ）。
+参考にする絵: 今のカムラの立ち絵（content/journeys/golden_triangle/public/assets/characters/gt_kamla/neutral.webp）。顔・髪・体つきを合わせ、服だけ替える。
+服: アルバムの絵（J-133・J-135）と行列の夜（gt_mg_baraat_kamla の依頼）に合わせ、鮮やかな桃色のサリー・金の縁・同じ桃色の半袖のブラウス。布の端は左肩にかけ、頭はおおわない。いつものえんじ色のショールは掛けない（桃色を見せるため）。金の腕輪と黒いつっかけはいつものまま。
+しぐさ: 値切ってオートリキシャで乗りつけた朝。あごを上げ、片方の眉を上げた、得意げな半分の笑み。右手にふたをした黒い油性ペン（段ボールの切れ端に六行目を書き足すペン）、左手は腰。
+
+gt_kamla_jaipur_neutral
+Detailed modern anime illustration with rich soft shading, fine detailed hair strands, sparkling eyes with bright highlights. A full-length character portrait of a single standing figure on a flat pure white background, seen straight on at eye level, head to toe, the whole figure filling the height of the frame from the top of the head near the top edge to the soles of the feet at the bottom edge. The grandmother stands facing the viewer with her chin raised, her left fist planted on her hip and a capped black marker pen held loosely in her right hand at her side; one grey eyebrow is lifted and her lips curl into a dry, satisfied half-smile, as if she has just won a haggle and dares anyone to argue. The grandmother is an elderly Indian woman in her late seventies, small and slightly stooped, with grey hair in a small low bun, a small red bindi, deep wrinkles and small gold hoop earrings, wearing a vivid bright pink silk saree with a thin gold border, its loose end draped over her left shoulder and her head left uncovered, a matching pink short-sleeved blouse, a stack of thin gold bangles on each wrist and black flip-flops. Soft even morning daylight falls from the front.
