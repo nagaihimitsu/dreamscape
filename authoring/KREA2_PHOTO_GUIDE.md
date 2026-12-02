@@ -6,8 +6,33 @@
 - 人物の外見の英文は、旅行編ごとの `authoring/journeys/<旅行編ID>/album-photos/00_characters.txt` にあります（インド編は[こちら](journeys/golden_triangle/album-photos/00_characters.txt)）。
 - これまでの生成の記録と原因の調べは [album-photos/README.md](journeys/golden_triangle/album-photos/README.md) と [08_strategy_krea2.md](journeys/golden_triangle/album-photos/08_strategy_krea2.md) です。この手引きと食い違うときは、この手引きに従います。
 
+## 0. 書き方を改める（2026-12-02。ここが優先）
+
+ユーザーの指摘「プロンプトの作り方は相当下手くそ」を受けて、Krea 2 の公式の手引きと、FLUX など同じ型の手引きを調べ直した。これまでの書き方（画風の文を先頭に置き、外見の文を全部貼る、200〜490語）は、調べた手引きの基本から外れていた。**この章が、2〜6章の決まりより優先する。**
+
+調べて分かったこと：
+- 先に書いた語ほど強く効く。主役・動作を最初に、絵柄は最後に短く（[BFL の FLUX.2 の手引き](https://docs.bfl.ai/guides/prompting_guide_flux2)）。
+- ちょうどよい長さは30〜80語、人の多い場面で80〜140語（同じ手引きと [AIReiter](https://aireiter.com/blog/krea-2-prompting-guide)）。長すぎると後ろの文が薄まる。
+- 主役の説明より絵柄・外見の説明が長いと、「きれいだが何も起きていない絵」になる（[非公式の Krea 2 の手引き](https://gist.github.com/cicalooo/6d26f1d4d54f6d05e87e6fde94b703b7)）。表情が立ち絵の微笑みに戻ったのは、このためと見る。
+- `highly detailed` などの質の語は、ほとんど効かない。絵柄は1つに決め、具体的に書く。
+- 複数の人は、1人ずつ位置と動作を書き、関係（誰が誰を見るか、誰が眠っているか）を文で書く。
+- 公式の手引きは自然な文を勧め、否定の文は効かない（6.1 のまま）。
+- 文だけで同じ人物を描き続ける方法は、どの手引きにもない。見た目をそろえるのは LoRA の役目。
+
+決まり：
+1. **順番**：画角と場所の一言 → 主役の動作（人ごとに1文、位置と相手との関係も）→ 見た目（見分けに要る所だけ）→ 場所と光 → 絵柄の1文。
+2. **長さ**：1人で60〜90語、2〜3人で90〜140語。
+3. **絵柄の文は最後に1つ**：`Clean anime illustration, thin line art, soft cel shading, bright natural colors.`（質の語・目や髪の語は足さない）
+4. **ヒロインの見た目**（約27語。5.2 の長い文の代わり）：`The young woman has a chin-length dark brown bob, a light grey cap, a long white dress with a band collar and a small slim black crossbody bag.` 帽子を外す・服を替える場面は、その所だけ替える。
+5. **クオッカ**：LoRA を使う（2026-12-02 のユーザー判断）。クオッカの写る項目は別の依頼ファイルに分け、頭に「トリガー語を各英文の頭に足す」と書く。見た目は LoRA に任せ、服だけ短く書く（`The quokka wears a light grey hoodie.`）、大きさは体の関係で書く（頭が彼女の腰の高さ・彼女が見下ろす）。
+6. **ほかの人物**：00_characters.txt の英文から、見分けに要る所（年・髪・ひげ・服の色）だけを1文にする。
+7. **そのほか**：否定を書かない・字の出る面を向けない・群衆の服を彼女と違えるなど、2026-12-01 までに分かった書き方は続ける。
+
+試していないこと：外見の文を短くしたので、09 のように画風が変わるおそれがある。届いたら、画風（髪・服・バッグの形）を先に点検する。語の強さを指定するノード（`(eyes closed:2)` のような書き方。ComfyUI-KJNodes の Krea2PromptWeight）と、今の絵をもとにした軽い描き直し（denoise 0.2〜0.35）は、ユーザーの ComfyUI で使えるか確かめてから使う。
+
 ## 目次
 
+- [0. 書き方を改める（2026-12-02。ここが優先）](#0-書き方を改める2026-12-02ここが優先)
 - [1. 画風が変わった原因（2026-11-27）](#1-画風が変わった原因2026-11-27)
 - [2. 決まり（10か条）](#2-決まり10か条)
 - [3. 生成の設定](#3-生成の設定)
