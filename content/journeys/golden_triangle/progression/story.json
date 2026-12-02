@@ -844,6 +844,7 @@
       "id": "gt_rukhsana",
       "cityId": "agra",
       "nameJa": "ルクサーナ",
+      "characterId": "gt_rukhsana",
       "titleJa": "シークリーのガイド",
       "descriptionJa": "シークリーに住む、政府の許可を受けたガイド。サミールの叔父アンワルに仕事を仕込まれ、先生の決まりを書いた厚紙を、首の札の後ろに入れている。"
     },
@@ -851,6 +852,7 @@
       "id": "gt_padma",
       "cityId": "agra",
       "nameJa": "パドマ",
+      "characterId": "gt_padma",
       "titleJa": "乗り合いの客",
       "descriptionJa": "チェンナイから来た、結婚四十年目の旅人。夫のスンダルと、新婚旅行と同じ道を同じ順番で回っている。シークリーでなくした赤いサンダルの話を、四十年続けている。"
     },

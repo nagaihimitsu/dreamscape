@@ -465,6 +465,20 @@
       "placement": { "x": 50, "bottom": 0, "width": 80, "height": 62, "scale": 1.4, "originX": 50, "originY": 0 },
       "figureScale": 0.97,
       "variants": []
+    },
+    {
+      "id": "gt_rukhsana",
+      "imagePath": "assets/characters/gt_rukhsana/neutral.webp",
+      "placement": { "x": 50, "bottom": 0, "width": 80, "height": 62, "scale": 1.4, "originX": 50, "originY": 0 },
+      "figureScale": 0.97,
+      "variants": []
+    },
+    {
+      "id": "gt_padma",
+      "imagePath": "assets/characters/gt_padma/neutral.webp",
+      "placement": { "x": 50, "bottom": 0, "width": 80, "height": 62, "scale": 1.4, "originX": 50, "originY": 0 },
+      "figureScale": 0.94,
+      "variants": []
     }
   ],
   "battleCharacters": {
