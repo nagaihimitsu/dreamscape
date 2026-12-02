@@ -259,7 +259,7 @@
     {
       "who": "gt_suresh",
       "ja": "ミーナだ。大学の同級生。……週に二回、ここで笑っている。健康のためだ。あくまで健康の",
-      "en": "This is Meena. A university classmate. ...She laughs here twice a week. For health. Strictly for health."
+      "en": "This is Mina. A university classmate. ...She laughs here twice a week. For health. Strictly for health."
     },
     {
       "who": "gt_meena",
@@ -319,7 +319,7 @@
     {
       "who": "narrator",
       "ja": "スレーシュは胸の薔薇を指で直し、ミーナと並んで東の門へ歩いていった。笑う会の後なのに、背中が少し誇らしげだった。",
-      "en": "Suresh fixed the rose on his chest with his fingers and walked to the east gate beside Meena. Even after the laughing club, his back looked a little proud."
+      "en": "Suresh fixed the rose on his chest with his fingers and walked to the east gate beside Mina. Even after the laughing club, his back looked a little proud."
     },
     {
       "who": "narrator",
@@ -369,7 +369,7 @@
     {
       "who": "choice",
       "ja": "「ミーナさんは、どう思いますか」と聞く",
-      "en": "“What do you think, Meena?” you asked."
+      "en": "“What do you think, Mina?” you asked."
     },
     {
       "who": "gt_meena",
@@ -628,7 +628,7 @@
     },
     {
       "ja": "笑う会の秘密",
-      "en": "The Secret of the Laughing Club"
+      "en": "The Laughing Club's Secret"
     },
     {
       "ja": "デリーの観光を一つ終えてから",
