@@ -10,6 +10,7 @@ import {
   parasolRulesFor, parasolTargets, parasolWarmup,
   type ParasolGesture, type ParasolOutcome, type ParasolParams, type ParasolPlace, type ParasolSpot, type ParasolTuning,
 } from "./rules";
+import type { ParasolChildArt, ParasolCustomerArt, ParasolStallArt } from "./art";
 import "./skin.css";
 import { t } from "../../i18n";
 
@@ -29,6 +30,8 @@ import { t } from "../../i18n";
 // by the seed (looks only: her stall is the tag's `at`; the arguing customer is hers, the tomato child the second). With the use's art (`art.street`), that picture in place of the drawn street, cow
 // and traffic, as the back layer (the host's mg-photo); the umbrellas, stalls and people are drawn by the game either way,
 // as the play layer (mg-play-object: a dark edge and a shadow under them). Each round's find: a ring from it.
+// The use's other pictures (art.ts: the umbrellas, stalls, sellers, customers, children, and the window's lattice, arch and
+// sill) take the drawn ones' places one by one; a slot left empty keeps the drawing.
 // The practice (`warmup`) draws a street of its own: four plain stalls on the far pavement, the blue one to find, and
 // nothing else to press (no old parasols, walkers, customers or children; the near pavement, where the real finds are,
 // empty); the same for every tag and seed, so it never shows where the real look's things are. Her face and words stay
@@ -83,6 +86,8 @@ const GESTURES: Record<ParasolGesture, string> = {
   stretch: t("伸びをしている"),
 };
 const OTHER_GESTURES: readonly ParasolGesture[] = ["ask", "laugh", "wave", "basket", "cheer", "stretch"];
+/** The gestures whose pictures come in two (arms down between, arms up while they do it). */
+const CUSTOMER_ACTS: ReadonlySet<ParasolGesture> = new Set(["argue", "cheer", "stretch", "wave"]);
 /** What each child holds (round 3): the second one the tomato she gave; the others shuffled by the seed (two red things too). */
 export type ParasolHolding = "kite" | "tomato" | "ball" | "red_ball" | "flower";
 const HOLDING_JA: Record<ParasolHolding, string> = {
@@ -418,18 +423,53 @@ function WaresSide({ kind, side }: { kind: ParasolKind; side: 1 | -1 }) {
 /** Which way a stall's cloth lies from its umbrella: toward the road (down across the road from the far pavement, up from the near). */
 const frontOf = (place: Place) => (place.y < ROW.road ? 1 : -1);
 
+/** The use's pictures (`art.<slot>`), by slot; a slot left empty keeps the drawn thing. */
+type Art = Readonly<Record<string, string>>;
+/** Which stall picture each stall shows: the two vegetable stalls one, the two garland stalls one (the decoys). */
+const STALL_ART: Partial<Record<ParasolKind, ParasolStallArt>> = {
+  juice: "juice", chai: "chai", fruit: "fruit", bangles: "bangles", spices: "spices", greens: "greens",
+  old: "vegetables", new_greens: "vegetables", marigold: "garlands", old_garland: "garlands",
+};
+/** Who sits under each stall's umbrella (hers: Gaura); the walkers are standing customers' pictures (seen under round 1's umbrellas only). */
+const UNDER_ART: Record<ParasolKind, string> = {
+  old: "seller", juice: "vendor_man", chai: "vendor_man", spices: "vendor_man", old_garland: "vendor_man",
+  fruit: "vendor_woman", bangles: "vendor_woman", greens: "vendor_woman", marigold: "vendor_woman", new_greens: "vendor_woman",
+  black: "customer_stretch", floral: "customer_cheer", white: "customer_wave",
+};
+/**
+ * A customer's or a child's picture: one canvas for all of a kind (the art request's slots), the body centred across it
+ * and its lowest point a few px above the bottom, drawn at a height of the window's unit with the body's middle on the place.
+ */
+const FIGURE = {
+  customer: { width: 300, height: 250, middle: 146 },
+  child: { width: 180, height: 230, middle: 124 },
+} as const;
+function Figure({ href, kind, height }: { href: string; kind: keyof typeof FIGURE; height: number }) {
+  const box = FIGURE[kind];
+  const width = (height * box.width) / box.height;
+  return <image href={href} x={fixed(-width / 2)} y={fixed((-height * box.middle) / box.height)} width={fixed(width)} height={fixed(height)} />;
+}
+
 /** One umbrella with who is under it and its stall's cloth in front, in its own drawing (units of the window; the button sizes it). */
-function Umbrella({ kind, place, ring, swayRef }: { kind: ParasolKind; place: Place; ring: Ring; swayRef?: (element: SVGGElement | null) => void }) {
+function Umbrella({ kind, place, ring, art, swayRef }: { kind: ParasolKind; place: Place; ring: Ring; art: Art; swayRef?: (element: SVGGElement | null) => void }) {
   const { r } = place;
   const reach = r * 2.4;
   const look = KINDS[kind];
   const at = parasolPosition(place, 0);
   const front = frontOf(place);
   const scale = (0.62 * r) / 16;
+  const stallArt = STALL_ART[kind] ? art[`stall_${STALL_ART[kind]}`] : undefined;
+  const canopyArt = art[`canopy_${kind}`];
+  const under = UNDER_ART[kind];
+  const underArt = art[under];
   return (
     <svg className="mg-parasol-search-unit" viewBox={`${-reach} ${-reach} ${reach * 2} ${reach * 2}`} style={{ "--reach": reach } as CSSProperties}
       aria-hidden="true" focusable="false">
-      {look.stall && (
+      {/* The stall's picture: wider and deeper than the drawn cloth, out from under the umbrella so its wares show. */}
+      {look.stall && stallArt && (
+        <image href={stallArt} x={fixed(-r * 1.1)} y={fixed(front * r * 1.3 - r * 0.8)} width={fixed(r * 2.2)} height={fixed(r * 1.6)} />
+      )}
+      {look.stall && !stallArt && (
         <g transform={`translate(0 ${fixed(front * r * 1.05)})`}>
           <rect x={fixed(-r * 1.15)} y={fixed(-r * 0.5)} width={fixed(r * 2.3)} height={fixed(r)} rx="2" fill={look.stall} stroke={OUTLINE} strokeWidth="0.8" />
           <g transform={`translate(${fixed(-r * 0.55)} 0) scale(${fixed(scale)})`}><WaresSide kind={kind} side={-1} /></g>
@@ -438,9 +478,13 @@ function Umbrella({ kind, place, ring, swayRef }: { kind: ParasolKind; place: Pl
       )}
       {/* The shadow straight under it (the sun is high), then who is under it. */}
       <ellipse cx="0" cy={fixed(r * 0.2)} rx={fixed(r * 1.02)} ry={fixed(r * 0.94)} fill="rgba(30,20,15,0.32)" />
-      <Person body={look.person[0]} head={look.person[1]} r={r} sari={kind === "old"} />
+      {!underArt ? <Person body={look.person[0]} head={look.person[1]} r={r} sari={kind === "old"} />
+        : under.startsWith("customer_") ? <Figure href={underArt} kind="customer" height={r * 2.1} />
+        : <image href={underArt} x={fixed(-r * 0.75)} y={fixed(-r * 0.75)} width={fixed(r * 1.5)} height={fixed(r * 1.5)} />}
       <g ref={swayRef} transform={`rotate(${fixed(at.sway)})`}>
-        <g className="mg-parasol-search-canopy"><Canopy kind={kind} r={r} /></g>
+        <g className="mg-parasol-search-canopy">
+          {canopyArt ? <image href={canopyArt} x={fixed(-r * 1.06)} y={fixed(-r * 1.06)} width={fixed(r * 2.12)} height={fixed(r * 2.12)} /> : <Canopy kind={kind} r={r} />}
+        </g>
       </g>
       <RingMark ring={ring} r={r} />
     </svg>
@@ -456,7 +500,7 @@ function RingMark({ ring, r }: { ring: Ring; r: number }) {
 }
 
 /** A customer at a stall, from above, by what they do (their marks drawn plainly: an argument's jagged burst, a laugh's notes). */
-function Customer({ gesture, place, ring }: { gesture: ParasolGesture; place: Place; ring: Ring }) {
+function Customer({ gesture, place, ring, art }: { gesture: ParasolGesture; place: Place; ring: Ring; art: Art }) {
   const { r } = place;
   const reach = r * 2.4;
   // They face the stall: up from the far lane's edge toward the far pavement, down toward the near one.
@@ -508,6 +552,27 @@ function Customer({ gesture, place, ring }: { gesture: ParasolGesture; place: Pl
       <text y="2.4" textAnchor="middle" fontSize="6.4" fontWeight="700" fill="#a8486a">♪</text>
     </g>
   ) : gesture === "basket" ? <circle r="6.4" fill="#c99a5a" stroke={OUTLINE} strokeWidth="1" strokeDasharray="2 1.2" /> : null;
+  // The pictures: the four who throw their arms up, one with the arms down (shown between) and one with them up (the act);
+  // the calmer three one each, shown all along (the basket is in the picture: no drawn one).
+  const restArt = art[`customer_${gesture}` satisfies `customer_${ParasolCustomerArt}`];
+  const actArt = CUSTOMER_ACTS.has(gesture) ? art[`customer_${gesture}_act`] : undefined;
+  const height = r * 2.1;
+  if (restArt) {
+    return (
+      <svg className="mg-parasol-search-unit" viewBox={`${-reach} ${-reach} ${reach * 2} ${reach * 2}`} style={{ "--reach": reach } as CSSProperties}
+        aria-hidden="true" focusable="false">
+        <ellipse cx="0" cy={fixed(r * 0.55)} rx={fixed(r * 0.75)} ry={fixed(r * 0.4)} fill="rgba(30,20,15,0.3)" />
+        {actArt ? (
+          <>
+            <g className="mg-parasol-search-rest"><Figure href={restArt} kind="customer" height={height} /></g>
+            <g className="mg-parasol-search-act"><Figure href={actArt} kind="customer" height={height} /></g>
+          </>
+        ) : <Figure href={restArt} kind="customer" height={height} />}
+        {gesture !== "basket" && <g className="mg-parasol-search-act">{mark}</g>}
+        <RingMark ring={ring} r={r * 1.25} />
+      </svg>
+    );
+  }
   // The gesture (arms and mark) is its own layer: the field shows it while the customer does it (the argument's bursts,
   // the feints between them; the calmer gestures all along); between, they stand with their arms down.
   return (
@@ -525,9 +590,23 @@ function Customer({ gesture, place, ring }: { gesture: ParasolGesture; place: Pl
 }
 
 /** A child walking by, from above, with what they hold out in front (a tomato's green crown, a kite's tail, a ball's stripe, a flower's stem). */
-function Child({ holding, ring }: { holding: ParasolHolding; ring: Ring }) {
+function Child({ holding, ring, art }: { holding: ParasolHolding; ring: Ring; art: Art }) {
   const r = PARASOL_CHILD_R;
   const reach = r * 2.6;
+  // The pictures: the tomato child's empty hands until the handover, then the tomato; the others with what they hold.
+  const heldArt = art[`child_${holding}` satisfies `child_${ParasolChildArt}`];
+  const emptyArt = holding === "tomato" ? art.child_tomato_empty : undefined;
+  if (heldArt && (holding !== "tomato" || emptyArt)) {
+    return (
+      <svg className="mg-parasol-search-unit" viewBox={`${-reach} ${-reach} ${reach * 2} ${reach * 2}`} style={{ "--reach": reach } as CSSProperties}
+        aria-hidden="true" focusable="false">
+        <ellipse cx="0" cy={fixed(r * 0.5)} rx={fixed(r * 0.75)} ry={fixed(r * 0.5)} fill="rgba(30,20,15,0.3)" />
+        {emptyArt && <g className="mg-parasol-search-empty"><Figure href={emptyArt} kind="child" height={r * 2.8} /></g>}
+        <g className={emptyArt ? "mg-parasol-search-held" : undefined}><Figure href={heldArt} kind="child" height={r * 2.8} /></g>
+        <RingMark ring={ring} r={r * 1.5} />
+      </svg>
+    );
+  }
   const held = holding === "tomato" ? (
     <g transform="translate(0 -11)">
       <circle r="4.4" fill="#d8342c" stroke={OUTLINE} strokeWidth="0.9" />
@@ -656,7 +735,15 @@ const ARCH = (() => {
 })();
 
 /** The lattice's pattern: pierced hexagons in the stone, the light coming through them. */
-function JaliPattern({ id }: { id: string }) {
+function JaliPattern({ id, art }: { id: string; art?: string }) {
+  // The picture: a tile of four holes across and four rows down (the art request's slot), a hole every 14px.
+  if (art) {
+    return (
+      <pattern id={id} width="56" height="46.5" patternUnits="userSpaceOnUse">
+        <image href={art} width="56" height="46.5" preserveAspectRatio="none" />
+      </pattern>
+    );
+  }
   const hex = (cx: number, cy: number) => Array.from({ length: 6 }, (_, index) => {
     const angle = (index / 6) * Math.PI * 2 + Math.PI / 6;
     return `${fixed(cx + 3.3 * Math.cos(angle))} ${fixed(cy + 3.3 * Math.sin(angle))}`;
@@ -859,7 +946,7 @@ const parasolFieldFor = (tuning: ParasolTuning) => function ParasolField({ param
     <div className="mg-parasol-search" ref={fieldRef} data-round={Math.min(round, setup.rounds.length - 1) + 1} data-ending={ending?.kind}
       data-art-street={art.street ? true : undefined} onPointerDown={() => active()}>
       <svg className="mg-parasol-search-wall" aria-hidden="true" focusable="false">
-        <defs><JaliPattern id={jali} /></defs>
+        <defs><JaliPattern id={jali} art={art.jali} /></defs>
         <rect width="100%" height="100%" fill={`url(#${jali})`} />
       </svg>
       <div className="mg-parasol-search-window">
@@ -879,14 +966,14 @@ const parasolFieldFor = (tuning: ParasolTuning) => function ParasolField({ param
           // The practice's four stalls: a looked-at umbrella moves aside as in the real look.
           const kind = PARASOL_WARMUP_KINDS[spot];
           const place = PARASOL_WARMUP_FIELD[spot];
-          return thing(0, index, KINDS[kind].labelJa, place, spot, <Umbrella kind={kind} place={place} ring={ringOf(0, index)} />,
+          return thing(0, index, KINDS[kind].labelJa, place, spot, <Umbrella kind={kind} place={place} ring={ringOf(0, index)} art={art} />,
             { shown: view.searched.includes(index) });
         })}
         {!warmup && PARASOL_SPOTS.map((spot, index) => {
           const kind = kinds[spot];
           const place = PARASOL_FIELD[spot];
           const shown = (round === 0 && view.searched.includes(index)) || (view.done.length > 0 && index === herStall);
-          const drawing = <Umbrella kind={kind} place={place} ring={ringOf(0, index)} swayRef={(element) => { sways.current.set(spot, element); }} />;
+          const drawing = <Umbrella kind={kind} place={place} ring={ringOf(0, index)} art={art} swayRef={(element) => { sways.current.set(spot, element); }} />;
           const first = parasolPosition(place, 0);
           const ref = place.walk ? (element: HTMLElement | null) => { walkers.current.set(spot, element); } : undefined;
           return thing(0, index, KINDS[kind].labelJa, { ...place, x: first.x, y: first.y }, spot, drawing, { shown, ref });
@@ -896,7 +983,7 @@ const parasolFieldFor = (tuning: ParasolTuning) => function ParasolField({ param
           const place = PARASOL_CUSTOMER_FIELD[stall];
           const gesture = gestures[index];
           const labelJa = t("{stall}の前の客、{gesture}", { stall: KINDS[kinds[stall]].stallJa, gesture: GESTURES[gesture] });
-          return thing(1, index, labelJa, place, `customer-${stall}`, <Customer gesture={gesture} place={place} ring={ringOf(1, index)} />, {
+          return thing(1, index, labelJa, place, `customer-${stall}`, <Customer gesture={gesture} place={place} ring={ringOf(1, index)} art={art} />, {
             ref: (element) => { customers.current[index] = element; },
             marks: { "data-active": parasolActive(gesture, 0, tuning) || undefined },
           });
@@ -904,22 +991,26 @@ const parasolFieldFor = (tuning: ParasolTuning) => function ParasolField({ param
         {childrenShown && (
           // Her arm reaching out from under the parasol with the tomato (round 3's first moment).
           <span ref={handover} className="mg-parasol-search-handover" style={{ left: `${stallPlace.x}%` }} aria-hidden="true">
-            <i className="mg-parasol-search-handover-arm" /><i className="mg-parasol-search-handover-tomato" />
+            {art.handover ? <img className="mg-parasol-search-handover-figure" src={art.handover} alt="" />
+              : <><i className="mg-parasol-search-handover-arm" /><i className="mg-parasol-search-handover-tomato" /></>}
           </span>
         )}
         {childrenShown && PARASOL_CHILDREN.map((child, index) => {
           const holding = holdings[index];
           const first = parasolChildAt(index, at, 0, tuning);
           return thing(2, index, t("通りを行く子ども、{holding}", { holding: HOLDING_JA[holding] }), { x: first.x, y: first.y, r: PARASOL_CHILD_R, walk: true }, child,
-            <Child holding={holding} ring={ringOf(2, index)} />, {
+            <Child holding={holding} ring={ringOf(2, index)} art={art} />, {
               ref: (element) => { children.current[index] = element; },
               marks: { "data-tomato": index === PARASOL_TOMATO_CHILD || undefined },
             });
         })}
-        <svg className="mg-parasol-search-arch" viewBox="0 0 240 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <path d={ARCH} fill="#a8625a" stroke="#7d3f37" strokeWidth="2" vectorEffect="non-scaling-stroke" />
-        </svg>
-        <span className="mg-parasol-search-sill" aria-hidden="true" />
+        {art.arch ? <img className="mg-parasol-search-arch" data-art src={art.arch} alt="" /> : (
+          <svg className="mg-parasol-search-arch" viewBox="0 0 240 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d={ARCH} fill="#a8625a" stroke="#7d3f37" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+          </svg>
+        )}
+        <span className="mg-parasol-search-sill" data-art={art.sill ? true : undefined}
+          style={art.sill ? { backgroundImage: `url("${art.sill}")` } : undefined} aria-hidden="true" />
       </div>
     </div>
   );
