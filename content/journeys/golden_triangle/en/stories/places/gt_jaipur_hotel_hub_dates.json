@@ -314,7 +314,7 @@
     {
       "who": "heroine",
       "ja": "あれね、『まだいたい』って書いたの",
-      "en": "They said, \"I want to stay a little longer.\""
+      "en": "They said, “I want to stay a little longer.”"
     },
     {
       "who": "heroine",
@@ -464,7 +464,7 @@
     {
       "who": "narrator",
       "ja": "宿の玄関で、彼女が先に待っていた。「すぐそこだから」とだけ言って、角をひとつ曲がる。",
-      "en": "She was already waiting at the hotel entrance. She said only \"It's just nearby,\" and turned one corner."
+      "en": "She was already waiting at the hotel entrance. She said only “It's just nearby,” and turned one corner."
     },
     {
       "who": "narrator",
@@ -504,379 +504,379 @@
     {
       "who": "heroine",
       "ja": "好き。……付き合いたい。旅が終わっても、一緒にいたい",
-      "en": ""
+      "en": "I like you. ...I want to go out with you. Even after the trip ends, I want to be with you."
     },
     {
       "who": "heroine",
       "ja": "昼間に、牛の横で言ってるんだからね。もう、夜のせいにはできないよ",
-      "en": ""
+      "en": "I'm saying this in the daytime, next to a cow. Now I can't blame it on the night."
     },
     {
       "who": "narrator",
       "ja": "すぐ後ろを、さっきの牛が通っていった。彼女は笑いそうになるのをこらえて、こちらを見たままでいた。",
-      "en": ""
+      "en": "The cow from before passed right behind her. She held back a laugh and kept looking at you."
     },
     {
       "who": "choice",
       "ja": "「僕も、好きだ。昼でも、同じだ」",
-      "en": ""
+      "en": "“I like you too. Even in daylight, it's the same.”"
     },
     {
       "who": "heroine",
       "ja": "知ってた。……うそ。ちょっとだけ、こわかった。今、聞けてよかった",
-      "en": ""
+      "en": "I knew. ...That's a lie. I was a little scared. I'm glad I could hear it now."
     },
     {
       "who": "choice",
       "ja": "「もう一回、言って」",
-      "en": ""
+      "en": "“Say it again.”"
     },
     {
       "who": "heroine",
       "ja": "だめ。一日一回まで。……うそ。好き。はい、二回目。三回目は、夜に取っておく",
-      "en": ""
+      "en": "No. Only once a day. ...Just kidding. I like you. There, that's twice. The third one I'm saving for tonight."
     },
     {
       "who": "choice",
       "ja": "黙って、手を差し出す",
-      "en": ""
+      "en": "Silently hold out your hand"
     },
     {
       "who": "narrator",
       "ja": "彼女は少しだけ迷ってから、自分の手を重ねた。",
-      "en": ""
+      "en": "She hesitated for a moment, then laid her hand over yours."
     },
     {
       "who": "heroine",
       "ja": "……ふふ。窓がこんなにあるのに。まあ、いいか。見られても",
-      "en": ""
+      "en": "...Heh. With so many windows, too. Well, fine. Let them see."
     },
     {
       "who": "heroine",
       "ja": "じゃあ、恋人になって最初の行き先、わたしが決めていい？　……もう、決めてあるんだけど",
-      "en": ""
+      "en": "So, can I decide the first place we go as a couple? ...I've already decided, though."
     },
     {
       "who": "heroine",
       "ja": "ちゃんと考えた。夜の気持ちじゃなくて、昼の明るさで。……それで、決めた",
-      "en": ""
+      "en": "I thought about it properly. Not with the feelings of the night, but in the brightness of day. ...And I decided."
     },
     {
       "who": "heroine",
       "ja": "恋人としては、今は、一緒にいられない。これが、わたしの答え。待たせたのに、ごめんなさい",
-      "en": ""
+      "en": "I can't be with you as a couple right now. That's my answer. I'm sorry I made you wait."
     },
     {
       "who": "narrator",
       "ja": "彼女は目をそらさなかった。たくさんの小さな窓が、上から二人を見下ろしていた。",
-      "en": ""
+      "en": "She did not look away. Many small windows looked down on the two of you from above."
     },
     {
       "who": "heroine",
       "ja": "この旅で隣にいてくれたのは、本当にうれしかった。それは、答えとは別に、ちゃんと本当",
-      "en": ""
+      "en": "I was really happy that you were beside me on this trip. That's true, apart from my answer."
     },
     {
       "who": "choice",
       "ja": "「聞かせてくれて、ありがとう」",
-      "en": ""
+      "en": "“Thank you for telling me.”"
     },
     {
       "who": "heroine",
       "ja": "うん。……言うの、こわかった。でも、黙ったまま旅を終えるほうが、もっといやだった",
-      "en": ""
+      "en": "Yeah. ...I was scared to say it. But ending the trip in silence would have been worse."
     },
     {
       "who": "choice",
       "ja": "「少しだけ、一人で歩いてくる」",
-      "en": ""
+      "en": "“I'll walk by myself for a little while.”"
     },
     {
       "who": "heroine",
       "ja": "うん。宿で待ってる。戻ってきたら、チャイにしよう。今度は、わたしがおごる",
-      "en": ""
+      "en": "Okay. I'll wait at the hotel. When you come back, let's have chai. This time, my treat."
     },
     {
       "who": "choice",
       "ja": "「残りの旅も、いつもどおりで」",
-      "en": ""
+      "en": "“Let's keep the rest of the trip just like always.”"
     },
     {
       "who": "heroine",
       "ja": "それ、わたしが言おうと思ってたのに。……先に言われちゃった",
-      "en": ""
+      "en": "I was going to say that. ...You said it first."
     },
     {
       "who": "narrator",
       "ja": "通りの向こうで、また一枚、シャッターが上がった。町は、いつもどおりに動いていた。",
-      "en": ""
+      "en": "Across the street, another shutter went up. The city was moving as usual."
     },
     {
       "who": "narrator",
       "ja": "夕食のあと、部屋へ戻る階段の前で、袖を引かれた。振り向くと、彼女が上を指さしていた。",
-      "en": ""
+      "en": "After dinner, in front of the stairs to the room, someone tugged your sleeve. When you turned, she was pointing upward."
     },
     {
       "who": "heroine",
       "ja": "屋上、来て。……今夜は、わたしが誘う番",
-      "en": ""
+      "en": "Come to the roof. ...Tonight, it's my turn to ask."
     },
     {
       "who": "narrator",
       "ja": "屋上から見下ろす旧市街は、橙色ににじんでいた。遠くの通りで、今夜もどこかの楽隊が鳴っている。",
-      "en": ""
+      "en": "The old city seen from the roof was blurred in orange. On a far street, some band was playing again tonight."
     },
     {
       "who": "narrator",
       "ja": "彼女は手すりの前で振り返り、こちらが隣に並ぶ前に、正面に立った。",
-      "en": ""
+      "en": "She turned around in front of the railing and stood facing you before you could stand next to her."
     },
     {
       "who": "heroine",
       "ja": "並ばないで。……今夜は、顔を見て言いたいから",
-      "en": ""
+      "en": "Don't stand beside me. ...Tonight I want to say it looking at your face."
     },
     {
       "who": "heroine",
       "ja": "デリーの最後の朝、カムラさんが言ってたでしょ。言いたいことは言いなさいって",
-      "en": ""
+      "en": "On the last morning in Delhi, Kamla said it, remember? Say what you want to say."
     },
     {
       "who": "heroine",
       "ja": "六十年、言わなかった人の言葉だから、重かった",
-      "en": ""
+      "en": "It was heavy, coming from someone who didn't say it for sixty years."
     },
     {
       "who": "heroine",
       "ja": "アーグラで、新婚じゃないって言えなかったときも、ずっと耳の中で鳴ってた",
-      "en": ""
+      "en": "In Agra, when I couldn't say we weren't newlyweds, it kept ringing in my ears."
     },
     {
       "who": "heroine",
       "ja": "でも、タージの前で、人前で、ちゃんと言えた。言えたら、思ってたより、こわくなかった",
-      "en": ""
+      "en": "But in front of the Taj, in front of everyone, I could say it. And when I said it, it was less scary than I thought."
     },
     {
       "who": "heroine",
       "ja": "アーグラの屋上で、何か言いかけてたでしょ。……わたしも、あのとき、言いかけてた",
-      "en": ""
+      "en": "On the roof in Agra, you were about to say something, weren't you? ...I was about to say something then too."
     },
     {
       "who": "heroine",
       "ja": "だから、言うね。……好き",
-      "en": ""
+      "en": "So I'll say it. ...I like you."
     },
     {
       "who": "heroine",
       "ja": "わたしが立ち止まると、何も言わずに待ってくれるところ。決めてって言わないで、どうしたいって聞いてくれるところ",
-      "en": ""
+      "en": "When I stop, you wait without saying anything. You don't tell me to decide, you ask what I want to do."
     },
     {
       "who": "heroine",
       "ja": "……そういうところが、好き",
-      "en": ""
+      "en": "...That's what I like about you."
     },
     {
       "who": "heroine",
       "ja": "付き合ってほしい。旅が終わっても、一緒にいたい。誰かに言われたからじゃなくて、わたしが、そうしたいの",
-      "en": ""
+      "en": "I want you to go out with me. Even after the trip ends, I want to be with you. Not because someone told me to. Because I want to."
     },
     {
       "who": "heroine",
       "ja": "ロータス寺院で、背中に書いた字。読めなかったって言ってたでしょ。あれね、『まだいたい』って書いたの",
-      "en": ""
+      "en": "The characters I wrote on your back at the Lotus Temple. You said you couldn't read them, right? They said, “I want to stay a little longer.”"
     },
     {
       "who": "heroine",
       "ja": "背中じゃなくて、声で言うって約束したから。……今のが、その続き",
-      "en": ""
+      "en": "I promised to say it with my voice, not on your back. ...That was the rest of it."
     },
     {
       "who": "heroine",
       "ja": "ロータス寺院で、最後に背中に書いた字。あれね、『まだいたい』って書いたの",
-      "en": ""
+      "en": "The last characters I wrote on your back at the Lotus Temple. They said, “I want to stay a little longer.”"
     },
     {
       "who": "heroine",
       "ja": "書いたときは、声に出す勇気がなかったの。……今のが、その続き",
-      "en": ""
+      "en": "When I wrote them, I didn't have the courage to say them out loud. ...That was the rest of it."
     },
     {
       "who": "narrator",
       "ja": "彼女は、握っていた手のひらを開いた。孔雀の羽の付け根に、メヘンディで隠したこちらの名前が、まだ濃く残っている。",
-      "en": ""
+      "en": "She opened the palm she had been holding closed. At the base of the peacock feather, your name, hidden in mehndi, was still dark."
     },
     {
       "who": "narrator",
       "ja": "言い終えると、彼女は大きく息を吐いた。耳まで赤いのが、橙色の灯りの中でも分かった。",
-      "en": ""
+      "en": "When she finished, she let out a big breath. Even in the orange light, you could see she was red up to her ears."
     },
     {
       "who": "heroine",
       "ja": "……はい、言った。六十年は、かからなかったよ。次は、そっちの番",
-      "en": ""
+      "en": "...There, I said it. It didn't take sixty years. Now it's your turn."
     },
     {
       "who": "choice",
       "ja": "「僕も、好きだ。……先に言われるとは思わなかった」",
-      "en": ""
+      "en": "“I like you too. ...I didn't think you'd say it first.”"
     },
     {
       "who": "heroine",
       "ja": "ふふ。言ったもの勝ち、ってことで",
-      "en": ""
+      "en": "Heh. Whoever says it first wins, I guess."
     },
     {
       "who": "heroine",
       "ja": "……でも、聞けてよかった。こわかったの、本当だから",
-      "en": ""
+      "en": "...But I'm glad I heard it. I really was scared."
     },
     {
       "who": "choice",
       "ja": "「ずっと、言おうと思ってた。……一緒にいよう」",
-      "en": ""
+      "en": "“I've been wanting to say it for a long time. ...Let's stay together.”"
     },
     {
       "who": "heroine",
       "ja": "知ってた。屋上に来るたび、そういう顔してたもん",
-      "en": ""
+      "en": "I knew. Every time we came up to the roof, you had that face."
     },
     {
       "who": "heroine",
       "ja": "……うん。一緒にいよう",
-      "en": ""
+      "en": "...Yeah. Let's stay together."
     },
     {
       "who": "choice",
       "ja": "「カムラさんに、報告しなきゃね」",
-      "en": ""
+      "en": "“We have to report to Kamla.”"
     },
     {
       "who": "heroine",
       "ja": "……それ、今言う？　返事より先に？",
-      "en": ""
+      "en": "...You're saying that now? Before my answer?"
     },
     {
       "who": "narrator",
       "ja": "好きだ、と短く返すと、彼女は吹き出して、それから、こちらの肩に額を一度だけ押し当てた。",
-      "en": ""
+      "en": "When you answered shortly, “I like you,” she burst out laughing, and then pressed her forehead against your shoulder just once."
     },
     {
       "who": "heroine",
       "ja": "うん。報告しよう。二人で。『言いたいことは、ちゃんと言いました』って",
-      "en": ""
+      "en": "Yeah. Let's report. The two of us. “We said what we wanted to say.”"
     },
     {
       "who": "heroine",
       "ja": "旅が終わったあとのことは、一緒に決めようね。……最初の一個は、わたしが決めちゃったけど",
-      "en": ""
+      "en": "Let's decide what happens after the trip together. ...Though I already decided the first thing."
     },
     {
       "who": "narrator",
       "ja": "遠くの楽隊が、ひときわ大きく鳴った。",
-      "en": ""
+      "en": "In the distance, the band played especially loud."
     },
     {
       "who": "narrator",
       "ja": "よその人のお祝いだと分かっていても、今夜は少しだけ、自分たちのために鳴っている気がした。",
-      "en": ""
+      "en": "Even knowing it was someone else's celebration, tonight it felt a little like it was playing for you two."
     },
     {
       "who": "heroine",
       "ja": "……あのね。……ごめん。やっぱり、今夜はやめておく",
-      "en": ""
+      "en": "Um... I'm sorry. I think I'll skip it tonight after all."
     },
     {
       "who": "heroine",
       "ja": "言おうと思ってたことが、急に、ちゃんとした形にならなくなっちゃった。呼び出しておいて、ごめんね",
-      "en": ""
+      "en": "What I was going to say suddenly won't take a proper shape. I'm sorry for calling you here."
     },
     {
       "who": "choice",
       "ja": "「いつでも聞くよ」",
-      "en": ""
+      "en": "“I'll listen anytime.”"
     },
     {
       "who": "heroine",
       "ja": "……うん。ありがとう。そう言ってくれるの、分かってた",
-      "en": ""
+      "en": "...Yeah. Thank you. I knew you'd say that."
     },
     {
       "who": "narrator",
       "ja": "二人はしばらく、楽隊の音を聞いていた。言いかけたことは、まだ、彼女の手の中にあった。",
-      "en": ""
+      "en": "The two of you listened to the band for a while. What she'd started to say was still in her hands."
     },
     {
       "ja": "屋上の、言いたいこと",
-      "en": ""
+      "en": "What I want to say, on the roof"
     },
     {
       "ja": "楽隊の鳴る、夜の屋上",
-      "en": ""
+      "en": "A rooftop at night, with a band playing"
     },
     {
       "ja": "楽隊の音の屋上の告白",
-      "en": ""
+      "en": "A confession on the roof, to the sound of a band"
     },
     {
       "ja": "袖のはしを、小さく",
-      "en": ""
+      "en": "Pinching the edge of your sleeve, gently"
     },
     {
       "ja": "半音ずれたラッパ",
-      "en": ""
+      "en": "A trumpet a half-tone off"
     },
     {
       "ja": "夜風の感想に、そんな覚悟",
-      "en": ""
+      "en": "So much courage for a comment on the night breeze"
     },
     {
       "ja": "チャイが冷めるまで",
-      "en": ""
+      "en": "Until the chai gets cold"
     },
     {
       "ja": "チャイ、二つ",
-      "en": ""
+      "en": "Two chai"
     },
     {
       "ja": "夜のせいにしない返事",
-      "en": ""
+      "en": "An answer that doesn't blame the night"
     },
     {
       "ja": "昼の桃色の町で",
-      "en": ""
+      "en": "In the pink city by day"
     },
     {
       "ja": "牛の横で言う「好き」",
-      "en": ""
+      "en": "Saying “I like you” next to a cow"
     },
     {
       "ja": "窓がこんなにあるのに",
-      "en": ""
+      "en": "With so many windows"
     },
     {
       "ja": "たくさんの小さな窓の下で",
-      "en": ""
+      "en": "Under many small windows"
     },
     {
       "ja": "先に、言わせて",
-      "en": ""
+      "en": "Let me go first"
     },
     {
       "ja": "「屋上、来て」",
-      "en": ""
+      "en": "“Come to the roof.”"
     },
     {
       "ja": "「並ばないで」",
-      "en": ""
+      "en": "“Don't stand beside me.”"
     },
     {
       "ja": "だから、言うね",
-      "en": ""
+      "en": "So I'll say it"
     },
     {
       "ja": "先に言われた屋上",
-      "en": ""
+      "en": "The roof, where you spoke first"
     }
   ]
 }
