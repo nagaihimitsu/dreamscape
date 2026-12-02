@@ -558,7 +558,7 @@
       "creditJa": "VOICEVOX:暁記ミタマ"
     },
     {
-      "useJa": "番人・運転手の声",
+      "useJa": "番人・運転手・ゴーヴィンドの声",
       "titleJa": "AivisHub のモデル「観測症」（AivisSpeech）",
       "author": "観測症",
       "license": "ACML 1.0",
@@ -630,7 +630,7 @@
       "creditJa": "音声合成モデル『G59』"
     },
     {
-      "useJa": "カビールの声",
+      "useJa": "カビール・ラフィークの声",
       "titleJa": "AivisHub のモデル「すきやき馬太郎」（AivisSpeech）",
       "author": "すきやき馬太郎",
       "license": "CC0 1.0",
@@ -675,7 +675,7 @@
       "creditJa": "AivisSpeech: 蒼月ハヤテ"
     },
     {
-      "useJa": "宿の主人の声",
+      "useJa": "宿の主人・スンダルの声",
       "titleJa": "AivisHub のモデル「akiRAM」（AivisSpeech）",
       "author": "オレンジ",
       "license": "ACML-NC 1.0",
@@ -718,6 +718,15 @@
       "checkedAt": "2026-11-17",
       "url": "https://hub.aivis-project.com/aivm-models/80fe2db4-5891-4550-a3f3-dff9a91c0946",
       "creditJa": "音声合成モデル『ろてじん（匿名インタビュー風）』（AivisSpeech）"
+    },
+    {
+      "useJa": "入国審査官の声",
+      "titleJa": "AivisHub のモデル「亜空マオ」（AivisSpeech）",
+      "author": "天深シノ・亜空マオ",
+      "license": "ACML-NC 1.0",
+      "checkedAt": "2026-11-17",
+      "url": "https://hub.aivis-project.com/aivm-models/9e9f84bd-05cd-4476-b47e-ad34264b2a03",
+      "creditJa": "音声合成モデル『亜空マオ』（AivisSpeech）"
     }
   ],
   "authoring": {

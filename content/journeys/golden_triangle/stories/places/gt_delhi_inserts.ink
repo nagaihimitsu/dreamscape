@@ -70,6 +70,7 @@ INCLUDE modules.ink
 # speaker: narrator
 やがて、こちらの番が来た。係官がパスポートの写真とこちらの顔を見比べ、短く聞く。
 # speaker: gt_delhi_immigration_officer
+# voice: gt_delhi_arrive_hands_delhi_immigration_officer_001
 入国の目的は？
 * [Sightseeing. Delhi, Agra, Jaipur. # option: say_the_route # translation: 観光です。デリー、アーグラ、ジャイプール。]
     # speaker: narrator
@@ -81,6 +82,7 @@ INCLUDE modules.ink
 * [To see the Taj Mahal. # option: say_the_taj # translation: タージ・マハルを見に。]
     # rel: affection +1
     # speaker: gt_delhi_immigration_officer
+    # voice: gt_delhi_arrive_hands_delhi_immigration_officer_002
     タージだけ？　デリーにも、見るものはたくさんありますよ
     # speaker: heroine
     # reaction: heroine,shy,sweat
@@ -91,6 +93,7 @@ INCLUDE modules.ink
     # speaker: narrator
     係官は顔を上げ、こちらを少し眺めてから、パスポートを返した。
     # speaker: gt_delhi_immigration_officer
+    # voice: gt_delhi_arrive_hands_delhi_immigration_officer_003
     分かったら、帰りに教えてください
     # speaker: heroine
     # reaction: heroine,teasing,music
@@ -100,6 +103,7 @@ INCLUDE modules.ink
 # speaker: narrator
 次は、{heroine_name}の番だ。窓口の前に立つと、彼女は一度だけ、先に抜けたこちらを見た。
 # speaker: gt_delhi_immigration_officer
+# voice: gt_delhi_arrive_hands_delhi_immigration_officer_004
 入国の目的は？
 # speaker: heroine
 # emotion: serious
