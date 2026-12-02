@@ -90,7 +90,6 @@ INCLUDE modules.ink
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
 # voice: gt_agra_date_guru_ka_taal_003
-# photo: gt_album_a105 # photo_caption: 一人分の隙間 # photo_with: gt_harbans gt_gurmeet
 ……隣に座ってるのに
 * [「君が決めていいよ」と、目で合図する # option: leave_it_to_her]
     # profile: attentive

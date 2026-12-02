@@ -59,7 +59,6 @@ INCLUDE modules.ink
         一握り撒いた瞬間、灰色の波が足もとに押し寄せた。こちらの肩に一羽、頭に一羽。彼女は、悲鳴の手前で笑い出した。
         # speaker: heroine
         # reaction: heroine,teasing_big,music
-        # photo: gt_album_j041 # photo_caption: 鳩の王さま
         # voice: gt_jaipur_date_albert_hall_004
         頭！　頭に乗ってる！　ふふっ、すごく似合ってるよ、鳩の王さま
     }
@@ -89,7 +88,6 @@ INCLUDE modules.ink
         # speaker: heroine
         # reaction: heroine,shy,blush
         # voice: gt_jaipur_date_albert_hall_008
-        # photo: gt_album_j043 # photo_caption: 鳩よけの背中に、一羽
         守ってくれてる？　鳩から？　……ふふ、ありがと。でも、背中に一羽、乗ってるよ
     }
 -

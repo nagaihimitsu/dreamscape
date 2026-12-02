@@ -80,7 +80,7 @@ INCLUDE modules.ink
 // ラーム・バーグのデート：インドの不満リスト。サミールのコメントは、茶屋で「今のところは」と答えたかで書き分ける（茶屋の主人からの噂）。
 === gt_post_agra_ram_bagh ===
 # post: heroine
-# images: gt_album_a086 gt_album_a087 gt_album_a088 gt_album_a090 gt_album_a091 gt_album_a092 gt_album_a093
+# images: gt_album_a086 gt_album_a087 gt_album_a088 gt_album_a090 gt_album_a091 gt_album_a093
 # when: date gt_agra_date_ram_bagh
 # likes: gt_agra_ram_bagh_tea_master
 インドの不満リスト、作成中

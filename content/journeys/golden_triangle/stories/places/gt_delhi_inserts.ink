@@ -265,7 +265,6 @@ INCLUDE modules.ink
 # voice: gt_delhi_hotel_sick_night_player_001
 やっぱり。扉の音が、三回したから。最後の一個でしょ
 # speaker: narrator
-# photo: gt_album_d100 # photo_caption: 夜中二時、ポーチを持ったフード姿
 彼女は小さなポーチを持って出てきた。中には、薬、絆創膏、使い捨てのカイロ、粉の袋が、きっちり並んでいる。
 # speaker: heroine
 # voice: gt_delhi_hotel_sick_night_player_002
@@ -442,7 +441,6 @@ INCLUDE modules.ink
 キチュリー。うちでは、お腹を壊したら、これ
 # speaker: gt_delhi_hotel_okami
 # voice: gt_delhi_hotel_sick_morning_delhi_hotel_okami_002
-# photo: gt_album_d104 # photo_caption: キチュリーの鍋とクミンの水 # photo_with: gt_delhi_hotel_okami gt_roohi
 ……外国の人は、みんなゴルガッパでやられるの。チャンドニー・チョークでしょ。分かるのよ、顔で
 { cond("seen gt_delhi_hotel_homework"):
     # speaker: enemy
