@@ -4,578 +4,578 @@
     {
       "who": "narrator",
       "ja": "メヘターブ・バーグの庭をひと回りして、塀の外へ出た。そこは、隣の村の空き地だった。",
-      "en": ""
+      "en": "After one walk around Mehtab Bagh garden, you went out through the wall. Outside was an empty lot belonging to the next village."
     },
     {
       "who": "narrator",
       "ja": "乾いた土の上で、子どもたちがクリケットをしている。打席の向こう、川の対岸には、白いドームが浮かんでいた。",
-      "en": ""
+      "en": "On the dry ground, children were playing cricket. Beyond the batter, across the river, a white dome floated."
     },
     {
       "who": "heroine",
       "ja": "見て。タージ・マハルの前で、クリケット。誰もタージの方、見てないね",
-      "en": ""
+      "en": "Look. Cricket in front of the Taj Mahal. Nobody is looking at the Taj."
     },
     {
       "who": "narrator",
       "ja": "クリケットは、投げる側と打つ側に分かれる。打者は、自分の後ろにある的を、バットで守る。",
-      "en": ""
+      "en": "In cricket, there is a side that throws and a side that hits. The batter uses the bat to protect the target behind them."
     },
     {
       "who": "narrator",
       "ja": "ここでは、本当なら三本の棒を立てる的の代わりに、煉瓦が三つ積んである。",
-      "en": ""
+      "en": "Here, instead of the real target of three sticks, three bricks were stacked."
     },
     {
       "who": "narrator",
       "ja": "投げた球が当たって煉瓦が落ちたら、打者はアウト。打ち返して遠くへ飛ばせば、点が入る。",
-      "en": ""
+      "en": "If the thrown ball hits and knocks the bricks down, the batter is out. If the batter hits the ball far away, the side scores points."
     },
     {
       "who": "narrator",
       "ja": "バットは板きれ。一人だけ、髪を後ろで固く結んだ女の子が、全員に指示を飛ばしていた。",
-      "en": ""
+      "en": "The bat was a wooden board. One girl, with her hair tied tightly back, was giving orders to everyone."
     },
     {
       "who": "narrator",
       "ja": "その子が、こちらに気づいて走ってきた。英語は短く、迷いがない。",
-      "en": ""
+      "en": "She noticed you and ran over. Her English was short and sure."
     },
     {
       "who": "gt_sonia",
       "ja": "一人足りない。入って。どっちでもいい。……ううん、やっぱり、投げられる方",
-      "en": ""
+      "en": "We're one short. Join us. Either side. ...No, the throwing side."
     },
     {
       "who": "gt_sonia",
       "ja": "ソニア、十二歳。この空き地のキャプテン。ルールは三つ",
-      "en": ""
+      "en": "I'm Sonia, twelve. Captain of this lot. Three rules."
     },
     {
       "who": "gt_sonia",
       "ja": "川まで飛ばしたら六点。ただし、自分で拾いに行くこと。庭の塀を越えたら、アウト",
-      "en": ""
+      "en": "Hit it to the river, six points. But you go get it yourself. Over the garden wall, you're out."
     },
     {
       "who": "narrator",
       "ja": "指を折りながら、そう教えてくれた。",
-      "en": ""
+      "en": "She counted them on her fingers as she told you."
     },
     {
       "who": "gt_sonia",
       "ja": "塀の向こうは役所の庭だから、ボールを取りに入ると怒られる。だから、越えたらアウト",
-      "en": ""
+      "en": "Behind the wall is the government office garden. If you go in to get the ball, you get yelled at. So over the wall is out."
     },
     {
       "who": "heroine",
       "ja": "……投げられる方、だって",
-      "en": ""
+      "en": "...The throwing side, she says."
     },
     {
       "who": "narrator",
       "ja": "彼女は、ソニアの手の中のボールを見ていた。テープを何重にも巻いた、でこぼこのボールだ。",
-      "en": ""
+      "en": "She was looking at the ball in Sonia's hand. It was a lumpy ball wrapped in many layers of tape."
     },
     {
       "who": "heroine",
       "ja": "わたし、やりたい。投げる方。体育のチーム分けで、いつも最後まで残ってた方なんだけど。それでも",
-      "en": ""
+      "en": "I want to do it. The throwing side. In PE, I was always the last one left when we picked teams. But still."
     },
     {
       "who": "choice",
       "ja": "「いいね。自分は打つ方に入る」",
-      "en": ""
+      "en": "“Nice. I'll be on the hitting side.”"
     },
     {
       "who": "heroine",
       "ja": "敵同士……。ちょっと心細いな。味方、知らない子ばっかりだし",
-      "en": ""
+      "en": "On different teams... That makes me a little nervous. All my teammates are kids I don't know."
     },
     {
       "who": "heroine",
       "ja": "じゃあ、敵同士だね。手加減しないから",
-      "en": ""
+      "en": "Then we're on different teams. I won't go easy on you."
     },
     {
       "who": "choice",
       "ja": "「同じチームがいい」",
-      "en": ""
+      "en": "“I want to be on the same team.”"
     },
     {
       "who": "gt_sonia",
       "ja": "だめ。打つ人が足りない方に入って。キャプテンが決める",
-      "en": ""
+      "en": "No. Join the side that needs batters. The captain decides."
     },
     {
       "who": "heroine",
       "ja": "……子どもの前で、そういうこと言わないで。キャプテンに怒られちゃった",
-      "en": ""
+      "en": "...Don't say that in front of kids. The captain scolded me."
     },
     {
       "who": "heroine",
       "ja": "ふふ、キャプテンには逆らえないね。敵同士になっちゃった",
-      "en": ""
+      "en": "Heh, you can't argue with the captain. So we're on different teams."
     },
     {
       "who": "choice",
       "ja": "「最初の一球、見てていい？」",
-      "en": ""
+      "en": "“Can I watch the first ball?”"
     },
     {
       "who": "heroine",
       "ja": "見られてると、ほんとに投げられないかも……。少しだけ、あっち向いてて",
-      "en": ""
+      "en": "If you watch me, I really might not be able to throw. ...Look away for a little bit."
     },
     {
       "who": "heroine",
       "ja": "見られてると、緊張する。……でも、見てて。あとで笑ったら怒るけど",
-      "en": ""
+      "en": "I get nervous when you watch. ...But watch anyway. If you laugh later, I'll be mad."
     },
     {
       "who": "narrator",
       "ja": "チーム分けで、ソニアが真っ先に指さしたのは、彼女だった。テープのボールが、その手に放られる。",
-      "en": ""
+      "en": "When the teams were picked, Sonia pointed at her first. The taped ball was tossed into her hand."
     },
     {
       "who": "narrator",
       "ja": "彼女の最初の一球は、地面を三回はねて、打者の足もとで止まった。子どもたちが笑い、彼女も笑った。",
-      "en": ""
+      "en": "Her first ball bounced three times on the ground and stopped at the batter's feet. The children laughed, and so did she."
     },
     {
       "who": "narrator",
       "ja": "二球目は、打者の後ろの煉瓦の手前で失速した。",
-      "en": ""
+      "en": "The second ball lost speed just before the bricks behind the batter."
     },
     {
       "who": "narrator",
       "ja": "三球目で、煉瓦が一つ落ちた。アウト。打席の少年が信じられないという顔をして、ソニアが一番大きな声で叫んだ。",
-      "en": ""
+      "en": "On the third ball, one brick fell. Out. The boy at bat looked like he couldn't believe it, and Sonia shouted the loudest."
     },
     {
       "who": "heroine",
       "ja": "当たった！？　今の、わたし！？",
-      "en": ""
+      "en": "I hit it?! Was that me?!"
     },
     {
       "who": "narrator",
       "ja": "それから先は、あっという間だった。ソニアの家の手伝いの時間が来る前に、終わらせなければならないらしい。",
-      "en": ""
+      "en": "After that, it went by in a flash. They seemed to have to finish before Sonia's time to help at home."
     },
     {
       "who": "gt_sonia",
       "ja": "最後の一球。今、同点。あなたが打って。この人が投げる。打てなかったら、わたしたちの勝ち",
-      "en": ""
+      "en": "Last ball. It's tied now. You hit. This one throws. If you can't hit it, we win."
     },
     {
       "who": "narrator",
       "ja": "板きれのバットを渡された。マウンドの代わりの土の盛り上がりに、彼女が立つ。",
-      "en": ""
+      "en": "You were handed the board bat. She stood on a mound of dirt in place of a pitcher's mound."
     },
     {
       "who": "narrator",
       "ja": "こちらの背中の後ろには、あの煉瓦が三つ。球を打ち返せずに崩されたら、こちらのアウトだ。",
-      "en": ""
+      "en": "Behind your back were the three bricks. If you couldn't hit the ball back and it knocked them down, you were out."
     },
     {
       "who": "narrator",
       "ja": "ボールを握り直して、まっすぐこちらを見た。",
-      "en": ""
+      "en": "She gripped the ball again and looked straight at you."
     },
     {
       "who": "heroine",
       "ja": "本気で投げるから。本気で打ってね",
-      "en": ""
+      "en": "I'm throwing for real. Hit it for real."
     },
     {
       "who": "choice",
       "ja": "最後の一球：まっすぐ打ち返した",
-      "en": ""
+      "en": "Last ball: hit it straight back"
     },
     {
       "who": "choice",
       "ja": "最後の一球：横へ高く打ち上げた",
-      "en": ""
+      "en": "Last ball: hit it high to the side"
     },
     {
       "who": "choice",
       "ja": "最後の一球：板の端に当てた",
-      "en": ""
+      "en": "Last ball: touch it with the edge of the board"
     },
     {
       "who": "choice",
       "ja": "最後の一球：空振りした",
-      "en": ""
+      "en": "Last ball: swing and miss"
     },
     {
       "who": "choice",
       "ja": "最後の一球：振らなかった",
-      "en": ""
+      "en": "Last ball: didn't swing"
     },
     {
       "who": "narrator",
       "ja": "板きれは、肩の上で止まったままだった。",
-      "en": ""
+      "en": "The board stayed still on your shoulder."
     },
     {
       "who": "narrator",
       "ja": "ボールは脇を抜けて、後ろの煉瓦を落とした。子どもたちが歓声を上げる。",
-      "en": ""
+      "en": "The ball slipped past your side and knocked down the bricks behind you. The children cheered."
     },
     {
       "who": "narrator",
       "ja": "彼女だけが、笑っていなかった。",
-      "en": ""
+      "en": "Only she wasn't laughing."
     },
     {
       "who": "heroine",
       "ja": "……今の、振らなかったでしょ。それ、一番嫌",
-      "en": ""
+      "en": "...You didn't swing just now, did you? That's the worst."
     },
     {
       "who": "heroine",
       "ja": "本気で投げたのに、振ってももらえなかったら、わたしの一球、なかったことになっちゃう",
-      "en": ""
+      "en": "I threw it for real, and if you don't even swing, it's like my ball never happened."
     },
     {
       "who": "heroine",
       "ja": "今の、見送ったでしょ。勝たせてくれようとしたなら、優しいのは分かる。でも、それはだめ",
-      "en": ""
+      "en": "You let that one go by, didn't you? If you were trying to let me win, I know that's kind. But that's not okay."
     },
     {
       "who": "heroine",
       "ja": "わたしの一球、ちゃんと打ってほしかった",
-      "en": ""
+      "en": "I wanted you to really hit my ball."
     },
     {
       "who": "narrator",
       "ja": "ソニアが二人を見比べて、肩をすくめた。",
-      "en": ""
+      "en": "Sonia looked back and forth between the two of you and shrugged."
     },
     {
       "who": "gt_sonia",
       "ja": "もう一球。今のは数えない。キャプテンが決める",
-      "en": ""
+      "en": "One more ball. That one doesn't count. The captain decides."
     },
     {
       "who": "narrator",
       "ja": "試合が終わると、ソニアは手を差し出した。握手かと思ったら、手のひらは上を向いていた。",
-      "en": ""
+      "en": "When the game ended, Sonia held out her hand. You thought it was a handshake, but her palm was facing up."
     },
     {
       "who": "gt_sonia",
       "ja": "タージと、クリケットと、あなたたち。写真代、ちょうだい。外国の人は、みんな撮りたがるから",
-      "en": ""
+      "en": "The Taj, cricket, and you two. Photo money, please. Foreigners all want to take pictures."
     },
     {
       "who": "heroine",
       "ja": "しっかりしてる！",
-      "en": ""
+      "en": "She's so sharp!"
     },
     {
       "who": "gt_sonia",
       "ja": "本物のバットが欲しいの。ちゃんとした革のボールも。州のチームの選考は、本物で打たないと笑われる",
-      "en": ""
+      "en": "I want a real bat. And a proper leather ball. For the state team tryouts, if you don't hit with the real thing, they laugh at you."
     },
     {
       "who": "narrator",
       "ja": "子どもたちが散っていくと、空き地には土ぼこりと、二人だけが残った。彼女は服の土を払いながら、塀に背中をあずけた。",
-      "en": ""
+      "en": "When the children scattered, only dust and the two of you were left on the lot. She brushed the dirt from her clothes and leaned her back against the wall."
     },
     {
       "who": "heroine",
       "ja": "チーム分けで、最初に選ばれたの、生まれて初めてかも。ソニアさん、わたしが投げたいって顔してたの、分かってたのかな",
-      "en": ""
+      "en": "It might be the first time in my life I was picked first for a team. Did Sonia know I wanted to throw?"
     },
     {
       "who": "heroine",
       "ja": "投げたい、って言ってよかった。言わなかったら、たぶん今日も、見てるだけだった",
-      "en": ""
+      "en": "I'm glad I said I wanted to throw. If I hadn't, I'd probably have just watched again today."
     },
     {
       "who": "narrator",
       "ja": "ソニアがボールを投げ返す。彼女はそれを両手で受け取って、もう一度、土の盛り上がりに立った。",
-      "en": ""
+      "en": "Sonia threw the ball back. She caught it with both hands and stood on the mound of dirt once more."
     },
     {
       "who": "choice",
       "ja": "もう一球：まっすぐ打ち返した",
-      "en": ""
+      "en": "One more ball: hit it straight back"
     },
     {
       "who": "choice",
       "ja": "もう一球：横へ高く打ち上げた",
-      "en": ""
+      "en": "One more ball: hit it high to the side"
     },
     {
       "who": "choice",
       "ja": "もう一球：板の端に当てた",
-      "en": ""
+      "en": "One more ball: touch it with the edge of the board"
     },
     {
       "who": "choice",
       "ja": "もう一球：空振りした",
-      "en": ""
+      "en": "One more ball: swing and miss"
     },
     {
       "who": "choice",
       "ja": "もう一球：また振らなかった",
-      "en": ""
+      "en": "One more ball: didn't swing again"
     },
     {
       "who": "narrator",
       "ja": "板きれは、また動かなかった。",
-      "en": ""
+      "en": "The board didn't move again."
     },
     {
       "who": "narrator",
       "ja": "けれど今度は、少し遅いボールの方が板きれに当たって、ぼてぼてと転がり、彼女の足もとで止まった。",
-      "en": ""
+      "en": "But this time, the slow ball hit the board, rolled limply, and stopped at her feet."
     },
     {
       "who": "gt_sonia",
       "ja": "……当たった。時間。引き分け",
-      "en": ""
+      "en": "...It hit. Time's up. A draw."
     },
     {
       "who": "heroine",
       "ja": "振らなくても、当たっちゃうんだ。……ずるい",
-      "en": ""
+      "en": "It hit even though you didn't swing. ...Not fair."
     },
     {
       "who": "narrator",
       "ja": "彼女はボールを拾って、それから、ようやく笑った。",
-      "en": ""
+      "en": "She picked up the ball, and then, at last, she laughed."
     },
     {
       "who": "heroine",
       "ja": "次にどこかでやるときは、ちゃんと振ってね。かっこよくなくていいから、本気の方がいい",
-      "en": ""
+      "en": "Next time we play somewhere, please really swing. You don't have to look cool. I'd rather you mean it."
     },
     {
       "who": "narrator",
       "ja": "板きれの真ん中で、乾いた音がした。打球は彼女の頭の上を越えて、まっすぐ川の方へ飛んでいった。",
-      "en": ""
+      "en": "There was a dry crack from the middle of the board. The ball flew over her head, straight toward the river."
     },
     {
       "who": "gt_sonia",
       "ja": "六点。……そっちの勝ち。ボールは、あなたが拾ってくること",
-      "en": ""
+      "en": "Six points. ...Your side wins. You go get the ball."
     },
     {
       "who": "heroine",
       "ja": "今の、わたしの頭のすぐ上だったよ。……本気で、とは言ったけど。本気すぎ",
-      "en": ""
+      "en": "That was right over my head. ...I said for real, but that's too real."
     },
     {
       "who": "heroine",
       "ja": "拾いに行くのは、そっちだからね。わたしは、ここで待ってる",
-      "en": ""
+      "en": "You're the one who has to go get it. I'll wait here."
     },
     {
       "who": "heroine",
       "ja": "わ、見た？　わたしの頭の上、まっすぐ越えていった！",
-      "en": ""
+      "en": "Whoa, did you see? It went straight over my head!"
     },
     {
       "who": "heroine",
       "ja": "悔しいのに、ちょっと見とれちゃった。……拾いに行くの、一緒に走ってあげる。投げた責任があるから",
-      "en": ""
+      "en": "I'm annoyed, but I kind of stared at it. ...I'll run with you to get it. I threw it, so it's my job."
     },
     {
       "who": "narrator",
       "ja": "テープのボールは、川べりの草の中ですぐに見つかった。戻ってくると、こちらの組の子どもたちが、まだ跳びはねていた。",
-      "en": ""
+      "en": "The taped ball was found right away in the grass by the river. When you got back, the children on your team were still jumping around."
     },
     {
       "who": "narrator",
       "ja": "振った板きれが、思った以上に大きな音を立てた。彼女が一瞬、肩をすくめる。",
-      "en": ""
+      "en": "The swung board made a louder sound than you expected. She flinched for a moment."
     },
     {
       "who": "narrator",
       "ja": "振った板きれに、手ごたえがあった。",
-      "en": ""
+      "en": "You felt the board connect."
     },
     {
       "who": "narrator",
       "ja": "打球は高く上がり、そのまま――庭の塀を越えていった。一瞬の静けさのあと、ソニアが両手を上げた。",
-      "en": ""
+      "en": "The ball went high and flew right over the garden wall. After a moment of silence, Sonia raised both hands."
     },
     {
       "who": "gt_sonia",
       "ja": "アウト！　塀を越えたらアウト！　わたしたちの勝ち！",
-      "en": ""
+      "en": "Out! Over the wall is out! We win!"
     },
     {
       "who": "heroine",
       "ja": "ふふっ、あははっ！　打てたのに負けてる！　今日いちばんの当たりだったのに！",
-      "en": ""
+      "en": "Ha ha ha! You hit it and still lost! And it was the best hit of the day!"
     },
     {
       "who": "heroine",
       "ja": "でも、ちゃんと本気で打ってくれた。うれしい。勝ったのも、うれしいけど",
-      "en": ""
+      "en": "But you really swung for real. I'm happy. Winning is nice too, but this is better."
     },
     {
       "who": "narrator",
       "ja": "振るのが、ほんの少し遅れた。ボールは板きれの端に当たって、土の上を転がり、彼女の靴の先で止まった。",
-      "en": ""
+      "en": "Your swing was a little late. The ball hit the edge of the board, rolled across the dirt, and stopped at the tip of her shoe."
     },
     {
       "who": "gt_sonia",
       "ja": "当たった。でも、点はなし。……引き分け",
-      "en": ""
+      "en": "It hit. But no points. ...A draw."
     },
     {
       "who": "heroine",
       "ja": "引き分け、か。……今日くらいは、勝ちたかったな",
-      "en": ""
+      "en": "A draw, huh. ...I wanted to win, at least today."
     },
     {
       "who": "heroine",
       "ja": "当てられた。悔しい。次は、ちゃんと煉瓦を落とすから",
-      "en": ""
+      "en": "You hit it. Annoying. Next time I'll knock down the bricks for sure."
     },
     {
       "who": "narrator",
       "ja": "彼女はボールを拾い上げて、手のひらの上で一度だけ転がした。",
-      "en": ""
+      "en": "She picked up the ball and rolled it once in her palm."
     },
     {
       "who": "narrator",
       "ja": "思いきり振った板きれは、空を切った。背中の後ろで、煉瓦の崩れる音がした。",
-      "en": ""
+      "en": "The board you swung with all your strength cut through the air. Behind you, you heard the bricks fall."
     },
     {
       "who": "gt_sonia",
       "ja": "アウト。わたしたちの勝ち",
-      "en": ""
+      "en": "Out. We win."
     },
     {
       "who": "heroine",
       "ja": "落ちた！　二つ目！　わたしの球で、今日、二つ目！",
-      "en": ""
+      "en": "It fell! The second one! My ball, the second one today!"
     },
     {
       "who": "heroine",
       "ja": "……あ。ごめん、喜びすぎた。空振りした人の、目の前で",
-      "en": ""
+      "en": "...Oh. Sorry, I got too excited. In front of the person who just missed."
     },
     {
       "who": "heroine",
       "ja": "また落ちた！　二つ目！　今日、わたし、二つ目だよ！",
-      "en": ""
+      "en": "It fell again! The second one! That's my second one today!"
     },
     {
       "who": "heroine",
       "ja": "ふふっ、今の空振り、すっごく本気だった。風の音、ここまで聞こえたもん",
-      "en": ""
+      "en": "Ha ha, that swing and miss was so serious. I could hear the wind all the way over here."
     },
     {
       "who": "heroine",
       "ja": "本気で振ってくれたから、ちゃんと勝った気がする",
-      "en": ""
+      "en": "Because you swung for real, I feel like I really won."
     },
     {
       "ja": "写真代を払って、みんなで撮る",
-      "en": ""
+      "en": "Pay for the photo, and take it with everyone"
     },
     {
       "who": "narrator",
       "ja": "子どもたちが煉瓦の前に並び、真ん中にソニアが板きれを構えて立った。",
-      "en": ""
+      "en": "The children lined up in front of the bricks, with Sonia in the middle holding the board bat."
     },
     {
       "who": "narrator",
       "ja": "後ろの白いドームは、写真の中で、ちょうど打球の行き先みたいに見えた。",
-      "en": ""
+      "en": "The white dome behind them looked, in the photo, like exactly where the ball was going."
     },
     {
       "who": "choice",
       "ja": "「撮る前に、写真代の使い道を聞いてもいい？」",
-      "en": ""
+      "en": "“Before we take it, can I ask what you'll use the photo money for?”"
     },
     {
       "who": "gt_sonia",
       "ja": "全部バット。……うそ。半分バット、半分は妹のノート",
-      "en": ""
+      "en": "All for a bat. ...Just kidding. Half for a bat, half for my sister's notebooks."
     },
     {
       "who": "heroine",
       "ja": "正直なキャプテン。払う価値、あるね",
-      "en": ""
+      "en": "An honest captain. It's worth paying."
     },
     {
       "who": "narrator",
       "ja": "写真代を渡すと、子どもたちが煉瓦の前に並んだ。",
-      "en": ""
+      "en": "When you paid the photo money, the children lined up in front of the bricks."
     },
     {
       "who": "choice",
       "ja": "「写真はいいから、握手にしよう」",
-      "en": ""
+      "en": "“Forget the photo. Let's shake hands.”"
     },
     {
       "who": "narrator",
       "ja": "ソニアは少しむっとした顔をしてから、差し出された手を、思いきり握り返した。",
-      "en": ""
+      "en": "Sonia looked a little annoyed for a moment, then gripped the hand you offered as hard as she could."
     },
     {
       "who": "gt_sonia",
       "ja": "商売にならない。……でも、いい試合だった",
-      "en": ""
+      "en": "No business in this. ...But it was a good game."
     },
     {
       "ja": "塀を越えたらアウト",
-      "en": ""
+      "en": "Over the Wall Is Out"
     },
     {
       "ja": "アーグラの観光を一つ終えてから",
-      "en": ""
+      "en": "After finishing one sight in Agra"
     },
     {
       "ja": "塀の外のクリケット、対岸のタージ",
-      "en": ""
+      "en": "Cricket outside the wall, the Taj across the river"
     },
     {
       "ja": "空き地のキャプテン、ソニア",
-      "en": ""
+      "en": "Sonia, captain of the empty lot"
     },
     {
       "ja": "「わたし、やりたい。投げる方」",
-      "en": ""
+      "en": "“I want to do it. The throwing side.”"
     },
     {
       "ja": "三球目、煉瓦が一つ落ちた",
-      "en": ""
+      "en": "On the third ball, one brick fell"
     },
     {
       "ja": "「本気で投げるから。本気で打ってね」",
-      "en": ""
+      "en": "“I'm throwing for real. Hit it for real.”"
     },
     {
       "ja": "見送った一球",
-      "en": ""
+      "en": "The ball you let go by"
     },
     {
       "ja": "写真代を請求するキャプテン",
-      "en": ""
+      "en": "The captain who charges photo money"
     },
     {
       "ja": "塀に背中をあずけて",
-      "en": ""
+      "en": "Leaning my back against the wall"
     },
     {
       "ja": "頭の上を越えていく六点",
-      "en": ""
+      "en": "Six points over my head"
     },
     {
       "ja": "最後の一球、塀を越えてアウト",
-      "en": ""
+      "en": "The last ball, over the wall, out"
     },
     {
       "ja": "煉瓦の前の集合写真",
-      "en": ""
+      "en": "Group photo in front of the bricks"
     }
   ]
 }
