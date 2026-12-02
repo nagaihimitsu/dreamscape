@@ -53,6 +53,9 @@ const characterSchema = z.object({
   // smaller, feet where they were (character-portrait.css). Every screen that shows the character follows it.
   figureScale: z.number().min(0.5).max(1.2).optional(),
   variants: z.array(variantSchema),
+  // What someone other than the heroine wears in a scene (2026-12-02): the scene's episode ID → a costume one of their
+  // variants names (Kamla's pink saree in the Jaipur epilogue). Unlisted scenes keep their first picture.
+  sceneCostumes: z.record(id, id).optional(),
   costumes: z.array(costumeSchema).optional(),
   // The basic outfit belongs to the character, not to a geographical region.
   defaultCostume: id.optional(),
@@ -80,6 +83,10 @@ export const characterCatalogSchema = z.object({
       const key = [variant.emotion ?? "", variant.costume ?? "", variant.pose ?? ""].join("/");
       if (selectors.has(key)) context.addIssue({ code: "custom", message: `Duplicate character variant: ${character.id} ${key}` });
       selectors.add(key);
+    }
+    for (const [scene, costume] of Object.entries(character.sceneCostumes ?? {})) {
+      if (!character.variants.some((variant) => variant.costume === costume))
+        context.addIssue({ code: "custom", message: `Unknown scene costume: ${character.id} ${scene}/${costume}` });
     }
     const costumeIds = new Set<string>();
     for (const costume of character.costumes ?? []) {
@@ -147,7 +154,10 @@ export type CostumeContext = {
  * country's, then the region's.
  */
 export function resolveCharacterCostume(character: CharacterAsset, wardrobe: Wardrobe | undefined, context: CostumeContext): CharacterSelection {
-  if (character.id !== "heroine") return { costume: context.costume, pose: context.pose };
+  if (character.id !== "heroine") {
+    const sceneCostume = context.sceneId ? character.sceneCostumes?.[context.sceneId] : undefined;
+    return { costume: context.costume ?? sceneCostume, pose: context.pose };
+  }
   const scene = context.sceneId ? wardrobe?.scenes[context.sceneId] : undefined;
   const city = context.cityId ? wardrobe?.cities[context.cityId] : undefined;
   const countryKey = context.countryId ?? city?.country;
