@@ -172,7 +172,7 @@ export function EpilogueScreen({
           {oppositeFigures(stage, focus).map(({ figure, place, focus: at }) => {
             const personLooks = figureIsEnemy(figure, stageScene);
             return <div key={figure.figure} className={`encounter-character-slot encounter-character-${place === "opposite" ? "enemy" : place}`}>
-              <CharacterPortrait characterId={figure.figure} emotion={personLooks ? personEmotion : "neutral"} focus={at}
+              <CharacterPortrait characterId={figure.figure} sceneId={active.episodeId} emotion={personLooks ? personEmotion : "neutral"} focus={at}
                 leaving={leaving.includes(figure.figure)}>
                 {personLooks && personReaction?.mark && <ComicEffect effect={personReaction.mark} reduceMotion={reduceMotion} cueKey={active.storyState} />}
               </CharacterPortrait>
@@ -222,7 +222,7 @@ export function EpilogueScreen({
             <ChoicePoint minigame={frame.minigame} ready={ready} cast={{
               heroine: { emotion: reaction?.expression ?? resolveDialogueExpression(dialogueExpressions, storyId, frame), sceneId: active.episodeId,
                 cityId: episode?.cityId ?? game.currentCityId },
-              ...(opposite ? { person: <CharacterFigure characterId={opposite} /> } : {}),
+              ...(opposite ? { person: <CharacterFigure characterId={opposite} sceneId={active.episodeId} /> } : {}),
             }}>
               <SceneChoices choices={choices} disabled={!ready} onChoose={onChoose} testId="epilogue-choice" />
             </ChoicePoint>
