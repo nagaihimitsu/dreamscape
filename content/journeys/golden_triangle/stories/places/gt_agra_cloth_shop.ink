@@ -34,22 +34,27 @@ INCLUDE modules.ink
 両手で、布をはさんで縫ってるんだ。下の手、見えてないのに
 # speaker: gt_rafiq
 # cutin: name
+# voice: gt_agra_cloth_shop_intro_rafiq_001
 いらっしゃい。ラフィークだ。……女房は、妹の家へ行ってる。三日、帰らない
 # speaker: heroine
 # reaction: heroine,surprised,question
 # voice: gt_agra_cloth_shop_intro_002
 えっと……それは、つまり？
 # speaker: gt_rafiq
+# voice: gt_agra_cloth_shop_intro_rafiq_002
 つまり、今日は俺が売る。俺は、売るのが下手だ
 # speaker: narrator
 奥の棚には畳んだ服が並び、どれにも小さな値札が下がっていた。丸い、きれいな字。
 # speaker: gt_rafiq
+# voice: gt_agra_cloth_shop_intro_rafiq_003
 札は、女房の字だ
 # speaker: narrator
 ラフィークは顔を上げないまま、針を進めた。
 # speaker: gt_rafiq
+# voice: gt_agra_cloth_shop_intro_rafiq_004
 これはザルドージー。ザルは金、ドージーは縫うこと。ペルシャの言葉だ
 # speaker: gt_rafiq
+# voice: gt_agra_cloth_shop_intro_rafiq_005
 昔は、王さまと妃さまの服にしか刺さなかった。ムガルの皇帝や貴族が好んだそうだ。今は、サリーにも、靴にも刺す
 # speaker: heroine
 # reaction: heroine,happy,sparkle
@@ -61,15 +66,19 @@ INCLUDE modules.ink
 # speaker: narrator
 針が、一瞬だけ止まった。
 # speaker: gt_rafiq
+# voice: gt_agra_cloth_shop_intro_rafiq_006
 みんな、それを聞く
 # speaker: gt_rafiq
+# voice: gt_agra_cloth_shop_intro_rafiq_007
 今の糸は、銅の針金に金や銀の色をかけたものだ。本物の金と銀を使ったのは、昔の話だと聞いてる
 # speaker: gt_rafiq
+# voice: gt_agra_cloth_shop_intro_rafiq_008
 だから、金の値段を聞かれても困る。金は、ほとんど入ってない。入ってるのは、日にちだ
 # speaker: heroine
 # voice: gt_agra_cloth_shop_intro_005
 日にち？
 # speaker: gt_rafiq
+# voice: gt_agra_cloth_shop_intro_rafiq_009
 一枚に、何日かかったか。それなら、言える
 -> END
 
@@ -87,6 +96,7 @@ INCLUDE modules.ink
     # speaker: narrator
     ラフィークの店に戻ると、木の枠の上の花が、前に来たときより一輪増えていた。
     # speaker: gt_rafiq
+    # voice: gt_agra_cloth_shop_haggle_rafiq_001
     ……女房は、まだ帰らない
 - else:
     # speaker: narrator
@@ -125,6 +135,7 @@ INCLUDE modules.ink
 * [Just looking today. # option: just_looking # translation: 今日は見るだけにします。]
     # later
     # speaker: gt_rafiq
+    # voice: gt_agra_cloth_shop_haggle_rafiq_002
     見るのは、ただだ。女房がいたら、そうは言わないが
     -> END
 
@@ -139,6 +150,7 @@ INCLUDE modules.ink
     デリーのサリーの銀は、織り込んであった。こっちの金は、上から縫ってあるんだね。同じように光るのに、作り方が違う
 }
 # speaker: gt_rafiq
+# voice: gt_agra_cloth_shop_haggle_rafiq_003
 札は二千四百。女房の値段だ。……これは、十一日。あとは、あんたが決めてくれ
 * [Fifteen hundred? # option: jade_low # translation: 千五百で、どうですか。]
     # outfit: gt_anarkali_jade
@@ -152,10 +164,12 @@ INCLUDE modules.ink
     -> tag
 * [Show me the first flower you sewed. # option: jade_first_flower # translation: 最初に縫った花を、見せてください。]
     # speaker: gt_rafiq
+    # voice: gt_agra_cloth_shop_haggle_rafiq_004
     ……ここだ
     # speaker: narrator
     ラフィークは裾の端の、小さな一輪を指さした。ほかの花より、ほんの少しだけ糸が太い。
     # speaker: gt_rafiq
+    # voice: gt_agra_cloth_shop_haggle_rafiq_005
     一日目は、手が硬い。十一日目には、手が布に慣れる
     # speaker: heroine
     # emotion: smile
@@ -182,6 +196,7 @@ INCLUDE modules.ink
     デリーのサリーの銀は、織り込んであった。こっちの銀は、上から縫ってあるんだね。同じように光るのに、作り方が違う
 }
 # speaker: gt_rafiq
+# voice: gt_agra_cloth_shop_haggle_rafiq_006
 札は千八百。女房の値段だ。……これは、八日。あとは、あんたが決めてくれ
 * [Eleven hundred? # option: navy_low # translation: 千百で、どうですか。]
     # outfit: gt_salwar_kameez_navy
@@ -195,10 +210,12 @@ INCLUDE modules.ink
     -> tag
 * [Show me the first flower you sewed. # option: navy_first_flower # translation: 最初に縫った花を、見せてください。]
     # speaker: gt_rafiq
+    # voice: gt_agra_cloth_shop_haggle_rafiq_007
     ……襟の、これだ
     # speaker: narrator
     いちばん小さな花だった。花びらの一枚だけが、ほかよりほんの少し長い。
     # speaker: gt_rafiq
+    # voice: gt_agra_cloth_shop_haggle_rafiq_008
     一日目は、糸を引きすぎる。八日目には、引かなくなる
     # speaker: heroine
     # emotion: smile
@@ -218,6 +235,7 @@ INCLUDE modules.ink
 # speaker: narrator
 ラフィークが、初めて顔を上げた。
 # speaker: gt_rafiq
+# voice: gt_agra_cloth_shop_haggle_rafiq_009
 ……二千。俺が決めた。女房には、俺が言う
 * [Two thousand. Thank you. # option: jade_his_price # translation: 二千で。ありがとうございます。]
     # outfit: gt_anarkali_jade
@@ -232,6 +250,7 @@ INCLUDE modules.ink
 # speaker: narrator
 ラフィークが、初めて顔を上げた。
 # speaker: gt_rafiq
+# voice: gt_agra_cloth_shop_haggle_rafiq_010
 ……千五百。俺が決めた。女房には、俺が言う
 * [Fifteen hundred. Thank you. # option: navy_his_price # translation: 千五百で。ありがとうございます。]
     # outfit: gt_salwar_kameez_navy
@@ -244,6 +263,7 @@ INCLUDE modules.ink
 
 = low
 # speaker: gt_rafiq
+# voice: gt_agra_cloth_shop_haggle_rafiq_011
 ……いい
 # speaker: narrator
 ラフィークはそれ以上何も言わず、服を畳んで紙に包んだ。木の枠の前に戻っても、針はしばらく動かなかった。
@@ -255,6 +275,7 @@ INCLUDE modules.ink
 
 = tag
 # speaker: gt_rafiq
+# voice: gt_agra_cloth_shop_haggle_rafiq_012
 助かった。これで、女房に叱られずにすむ
 # speaker: narrator
 ラフィークが、初めて少し笑った。
@@ -276,8 +297,10 @@ INCLUDE modules.ink
 = govind
 # speaker: gt_rafiq
 # item_out: gt_delhi_govind_card
+# voice: gt_agra_cloth_shop_haggle_rafiq_013
 ゴーヴィンドか。あの男は、俺の金糸の縁取りを、デリーで倍の値で売る
 # speaker: gt_rafiq
+# voice: gt_agra_cloth_shop_haggle_rafiq_014
 ……あの男に売る値段なら、俺にも分かる。それでいい
 # speaker: heroine
 # reaction: heroine,happy,sparkle
@@ -291,6 +314,7 @@ INCLUDE modules.ink
     # speaker: narrator
     ラフィークは残りの一着を棚から下ろし、値札を指で叩いた。
     # speaker: gt_rafiq
+    # voice: gt_agra_cloth_shop_haggle_rafiq_015
     今度は、札の値段だ。女房の字は、読めるだろう
     # speaker: narrator
     一着目は、札よりずっと安い値を付けて買った。ラフィークは、あのとき何も言わなかった。
@@ -303,9 +327,11 @@ INCLUDE modules.ink
     ラフィークは残りの一着を棚から下ろした。
     { cond("outfit gt_anarkali_jade"):
         # speaker: gt_rafiq
+        # voice: gt_agra_cloth_shop_haggle_rafiq_016
         二着目は、俺が決める。千五百
     - else:
         # speaker: gt_rafiq
+        # voice: gt_agra_cloth_shop_haggle_rafiq_017
         二着目は、俺が決める。二千
     }
 }
@@ -333,6 +359,7 @@ INCLUDE modules.ink
 
 = second_done
 # speaker: gt_rafiq
+# voice: gt_agra_cloth_shop_haggle_rafiq_018
 二着とも、うちから出ていったか。女房が帰ったら、棚が空いてて驚く
 # speaker: heroine
 # reaction: heroine,happy,music
@@ -347,5 +374,6 @@ INCLUDE modules.ink
 
 = think
 # speaker: gt_rafiq
+# voice: gt_agra_cloth_shop_haggle_rafiq_019
 服は待つ。俺も、ここで縫ってる
 -> END

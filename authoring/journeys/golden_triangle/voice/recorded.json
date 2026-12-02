@@ -8490,6 +8490,278 @@
       "text": "十二時になったら、この日時計が、わたしの正しさを証明しますから",
       "script": "2026-11-29_cast"
     },
+    "gt_delhi_cloth_shop_intro_govind_001": {
+      "text": "四十反、木曜。……そっちは三十反だ。木曜だと言っただろう",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_delhi_cloth_shop_intro_govind_002": {
+      "text": "ゴーヴィンドだ。ここは問屋でね。布は反物のまま、北の町の店へ卸す。一枚ずつは売らない",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_delhi_cloth_shop_intro_govind_003": {
+      "text": "見るだけなら、ただだ",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_delhi_cloth_shop_intro_govind_004": {
+      "text": "目がいいな。あれはサリーだ。バナーラスの絹",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_delhi_cloth_shop_intro_govind_005": {
+      "text": "銀の花は、上から縫ったんじゃない。織るときに、銀の糸を一緒に織り込んである。バナーラスの織り方だ",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_delhi_cloth_shop_intro_govind_006": {
+      "text": "織ったのはイクバール。バナーラスの織り手でね。三十年、あいつの布を仕入れてる",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_delhi_cloth_shop_intro_govind_007": {
+      "text": "声しか知らん。電話だけだ",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_delhi_cloth_shop_intro_govind_008": {
+      "text": "バナーラスは、ガンガーのほとりの町だそうだ。四十年、布は毎日見てきたが、あの町は見たことがない",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_delhi_cloth_shop_intro_govind_009": {
+      "text": "店を閉めたら行く。……そう言い続けて、二十年になる",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_delhi_cloth_shop_intro_govind_010": {
+      "text": "バナーラスの名前には、登録がある",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_delhi_cloth_shop_intro_govind_011": {
+      "text": "よそで織った布をバナーラスと呼ぶのは、嘘つきのすることだ",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_delhi_cloth_shop_intro_govind_012": {
+      "text": "うちは、イクバールの布しかそう呼ばない",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_delhi_cloth_shop_intro_govind_013": {
+      "text": "……広げてみるか。広げたら、たいてい買うことになるがな",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_delhi_cloth_shop_haggle_govind_001": {
+      "text": "また来たか。青いのは、まだ売れてない。……売り急ぐ気も、ないがな",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_delhi_cloth_shop_haggle_govind_002": {
+      "text": "二千八百",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_delhi_cloth_shop_haggle_govind_003": {
+      "text": "値段は言った。値切るなら、次はそっちの番だ",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_delhi_cloth_shop_haggle_govind_004": {
+      "text": "二千？　問屋に向かって、問屋の値段を言うやつがあるか。……二千五百",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_delhi_cloth_shop_haggle_govind_005": {
+      "text": "……二千。これ以上は、イクバールに顔向けできん",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_delhi_cloth_shop_haggle_govind_006": {
+      "text": "値切らない客は、たいてい何か隠してる。何を隠してる",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_delhi_cloth_shop_haggle_govind_007": {
+      "text": "イクバールの癖だ。最後の一本を、必ずこう結ぶ。三十年、この結び目で、あいつの布だと分かる",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_delhi_cloth_shop_haggle_govind_008": {
+      "text": "アーグラへ行くなら、ラフィークの店に寄れ。金の糸の刺繍屋だ。俺の名前を出せば、俺に売る値段で売る",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_delhi_cloth_shop_haggle_govind_009": {
+      "text": "欲しい人が着ると、布は長持ちする。……二千四百。好きだと言った分は、引いておく",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_delhi_cloth_shop_haggle_govind_010": {
+      "text": "二千四百",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_delhi_cloth_shop_haggle_govind_011": {
+      "text": "三回聞くのは、旧市街のばあさんぐらいだ。誰に習った",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_delhi_cloth_shop_haggle_govind_012": {
+      "text": "……千九百。持っていけ。ばあさんが三人に増えたみたいで、くたびれる",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_delhi_cloth_shop_haggle_govind_013": {
+      "text": "布は逃げない。俺もだ。……四十年、ここから動いてない",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_delhi_arrive_hands_delhi_immigration_officer_001": {
+      "text": "入国の目的は？",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_delhi_arrive_hands_delhi_immigration_officer_002": {
+      "text": "タージだけ？　デリーにも、見るものはたくさんありますよ",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_delhi_arrive_hands_delhi_immigration_officer_003": {
+      "text": "分かったら、帰りに教えてください",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_delhi_arrive_hands_delhi_immigration_officer_004": {
+      "text": "入国の目的は？",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_cloth_shop_intro_rafiq_001": {
+      "text": "いらっしゃい。ラフィークだ。……女房は、妹の家へ行ってる。三日、帰らない",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_cloth_shop_intro_rafiq_002": {
+      "text": "つまり、今日は俺が売る。俺は、売るのが下手だ",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_cloth_shop_intro_rafiq_003": {
+      "text": "札は、女房の字だ",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_cloth_shop_intro_rafiq_004": {
+      "text": "これはザルドージー。ザルは金、ドージーは縫うこと。ペルシャの言葉だ",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_cloth_shop_intro_rafiq_005": {
+      "text": "昔は、王さまと妃さまの服にしか刺さなかった。ムガルの皇帝や貴族が好んだそうだ。今は、サリーにも、靴にも刺す",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_cloth_shop_intro_rafiq_006": {
+      "text": "みんな、それを聞く",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_cloth_shop_intro_rafiq_007": {
+      "text": "今の糸は、銅の針金に金や銀の色をかけたものだ。本物の金と銀を使ったのは、昔の話だと聞いてる",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_cloth_shop_intro_rafiq_008": {
+      "text": "だから、金の値段を聞かれても困る。金は、ほとんど入ってない。入ってるのは、日にちだ",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_cloth_shop_intro_rafiq_009": {
+      "text": "一枚に、何日かかったか。それなら、言える",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_cloth_shop_haggle_rafiq_001": {
+      "text": "……女房は、まだ帰らない",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_cloth_shop_haggle_rafiq_002": {
+      "text": "見るのは、ただだ。女房がいたら、そうは言わないが",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_cloth_shop_haggle_rafiq_003": {
+      "text": "札は二千四百。女房の値段だ。……これは、十一日。あとは、あんたが決めてくれ",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_cloth_shop_haggle_rafiq_004": {
+      "text": "……ここだ",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_cloth_shop_haggle_rafiq_005": {
+      "text": "一日目は、手が硬い。十一日目には、手が布に慣れる",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_cloth_shop_haggle_rafiq_006": {
+      "text": "札は千八百。女房の値段だ。……これは、八日。あとは、あんたが決めてくれ",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_cloth_shop_haggle_rafiq_007": {
+      "text": "……襟の、これだ",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_cloth_shop_haggle_rafiq_008": {
+      "text": "一日目は、糸を引きすぎる。八日目には、引かなくなる",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_cloth_shop_haggle_rafiq_009": {
+      "text": "……二千。俺が決めた。女房には、俺が言う",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_cloth_shop_haggle_rafiq_010": {
+      "text": "……千五百。俺が決めた。女房には、俺が言う",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_cloth_shop_haggle_rafiq_011": {
+      "text": "……いい",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_cloth_shop_haggle_rafiq_012": {
+      "text": "助かった。これで、女房に叱られずにすむ",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_cloth_shop_haggle_rafiq_013": {
+      "text": "ゴーヴィンドか。あの男は、俺の金糸の縁取りを、デリーで倍の値で売る",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_cloth_shop_haggle_rafiq_014": {
+      "text": "……あの男に売る値段なら、俺にも分かる。それでいい",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_cloth_shop_haggle_rafiq_015": {
+      "text": "今度は、札の値段だ。女房の字は、読めるだろう",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_cloth_shop_haggle_rafiq_016": {
+      "text": "二着目は、俺が決める。千五百",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_cloth_shop_haggle_rafiq_017": {
+      "text": "二着目は、俺が決める。二千",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_cloth_shop_haggle_rafiq_018": {
+      "text": "二着とも、うちから出ていったか。女房が帰ったら、棚が空いてて驚く",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_cloth_shop_haggle_rafiq_019": {
+      "text": "服は待つ。俺も、ここで縫ってる",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_tour_out_leg_sundar_001": {
+      "text": "わたしは知っていた。君が聞かなかっただけだ",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_tour_out_shared_sundar_001": {
+      "text": "順番を決めたのは、彼女だ。わたしは、四十年前も今日も、ついていくだけ",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_tour_out_shared_sundar_002": {
+      "text": "なくしてはいない。君が、預けた場所を間違えたんだ。わたしは、ちゃんと柱を数えていた",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_tour_out_shared_sundar_003": {
+      "text": "いない。写真もない。フィルムが、あと二枚しか残っていなかった",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_tour_out_shared_sundar_004": {
+      "text": "わたしは裸足で、焼けた石の上を、バスまで。足の裏の皮が、新婚旅行のあいだに、全部むけた",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_tour_out_shared_sundar_005": {
+      "text": "四十年ぶりの、現場検証だ",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_tour_shared_sandals_sundar_001": {
+      "text": "弁償じゃない。記念だ",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_tour_shared_sandals_sundar_002": {
+      "text": "どこから数えはじめたかを、覚えていなかった",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_tour_shared_sandals_sundar_003": {
+      "text": "今日は、靴を二足持ってきた。……結局、要らなかったが",
+      "script": "2026-11-29_cast2"
+    },
+    "gt_agra_tour_mathri_sundar_001": {
+      "text": "四十年ぶりの現場検証は、お腹がすくんだ",
+      "script": "2026-11-29_cast2"
+    },
     "gt_delhi_arrive_hands_delhi_airport_girl_001": {
       "text": "あれ、ムドラーだよ。踊りの手。わたしの習ってる踊りもね、手でお話しするの",
       "script": "2026-12-02"

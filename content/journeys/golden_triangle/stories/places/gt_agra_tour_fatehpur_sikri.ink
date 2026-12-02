@@ -241,6 +241,7 @@ HORN OK PLEASE。
     四十年前のバスにも、書いてあったわ。意味は、あのときも、誰も知らなかった
     # speaker: gt_sundar
     # cutin: name
+    # voice: gt_agra_tour_out_leg_sundar_001
     わたしは知っていた。君が聞かなかっただけだ
 }
 # speaker: heroine
@@ -380,6 +381,7 @@ HORN OK PLEASE。
 # voice: gt_agra_tour_out_shared_padma_001
 わたしたち、結婚して、ちょうど四十年なの。新婚旅行も、この道だった。今日は、あのときと同じ順番で回ってるのよ
 # speaker: gt_sundar
+# voice: gt_agra_tour_out_shared_sundar_001
 順番を決めたのは、彼女だ。わたしは、四十年前も今日も、ついていくだけ
 # speaker: gt_padma
 # voice: gt_agra_tour_out_shared_padma_002
@@ -392,6 +394,7 @@ HORN OK PLEASE。
 # voice: gt_agra_tour_out_shared_padma_003
 結婚式のために買った、赤いの。上のモスクでは、靴を脱いで預けるでしょう。戻ったら、なかった
 # speaker: gt_sundar
+# voice: gt_agra_tour_out_shared_sundar_002
 なくしてはいない。君が、預けた場所を間違えたんだ。わたしは、ちゃんと柱を数えていた
 # speaker: gt_padma
 # voice: gt_agra_tour_out_shared_padma_004
@@ -419,6 +422,7 @@ HORN OK PLEASE。
     # set: gt_agra_tour_shared_witness
     # rel: trust +1
     # speaker: gt_sundar
+    # voice: gt_agra_tour_out_shared_sundar_003
     いない。写真もない。フィルムが、あと二枚しか残っていなかった
     # speaker: gt_padma
     # voice: gt_agra_tour_out_shared_padma_007
@@ -435,6 +439,7 @@ HORN OK PLEASE。
     # voice: gt_agra_tour_out_shared_padma_008
     ……この人のを、履いたの。大きすぎて、一歩ごとに、ぱかぱか鳴るのを
     # speaker: gt_sundar
+    # voice: gt_agra_tour_out_shared_sundar_004
     わたしは裸足で、焼けた石の上を、バスまで。足の裏の皮が、新婚旅行のあいだに、全部むけた
     # speaker: heroine
     # emotion: smile
@@ -445,6 +450,7 @@ HORN OK PLEASE。
 # voice: gt_agra_tour_out_shared_padma_009
 今日は、決着をつけるの。四十年前と同じように預けて、同じように探す
 # speaker: gt_sundar
+# voice: gt_agra_tour_out_shared_sundar_005
 四十年ぶりの、現場検証だ
 # speaker: narrator
 二人は、同時に座席に背中を戻した。それから、窓の外を見ながら、まだ小声で言い合っていた。
@@ -816,6 +822,7 @@ HORN OK PLEASE。
 # voice: gt_agra_tour_shared_sandals_padma_001
 この人が、今、買ったの。四十年分の弁償ですって
 # speaker: gt_sundar
+# voice: gt_agra_tour_shared_sandals_sundar_001
 弁償じゃない。記念だ
 # speaker: gt_padma
 # voice: gt_agra_tour_shared_sandals_padma_002
@@ -824,6 +831,7 @@ HORN OK PLEASE。
 # voice: gt_agra_tour_shared_sandals_padma_003
 柱が、どれも同じに見えるの。わたしは、どの柱か覚えていたつもりだった。この人は、柱を数えていたつもりだった
 # speaker: gt_sundar
+# voice: gt_agra_tour_shared_sandals_sundar_002
 どこから数えはじめたかを、覚えていなかった
 # speaker: gt_padma
 # voice: gt_agra_tour_shared_sandals_padma_004
@@ -831,6 +839,7 @@ HORN OK PLEASE。
 {
 - cond("flag gt_agra_tour_shared_barefoot"):
     # speaker: gt_sundar
+    # voice: gt_agra_tour_shared_sandals_sundar_003
     今日は、靴を二足持ってきた。……結局、要らなかったが
     # speaker: narrator
     スンダルが鞄の口を開けると、古いチャッパルが一足、新聞紙にくるまっていた。四十年前と同じ形だという。
@@ -913,6 +922,7 @@ HORN OK PLEASE。
     # voice: gt_agra_tour_mathri_padma_001
     南の揚げ菓子とは、また違う味ね。……この人、もう三枚目よ
     # speaker: gt_sundar
+    # voice: gt_agra_tour_mathri_sundar_001
     四十年ぶりの現場検証は、お腹がすくんだ
 }
 # speaker: gt_vinod
