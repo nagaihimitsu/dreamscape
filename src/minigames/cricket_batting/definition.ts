@@ -94,6 +94,18 @@ export const cricketBatting = defineMiniGame({
   artSlots: [
     { id: "pitch", kind: "backdrop", labelJa: "打者の目から見た空き地のピッチ（遠くに投げる人の立つ所、手前に煉瓦の三柱門）" },
     { id: "bowler", kind: "sprite", labelJa: "ボールを投げる構えのヒロインの全身（立ち絵の画風、背景は透明）" },
+    // The children beside the pitch, a standing and a cheering picture each (the pair drawn on one canvas, feet at the
+    // bottom, so they swap in place): kid1 and kid2 on the batter's side (left), kid3 and kid4 on the bowler's (right).
+    ...(["kid1", "kid2", "kid3", "kid4"] as const).flatMap((kid, index) => {
+      const side = index < 2 ? "打者の側（左）" : "投げる側（右）";
+      return [
+        { id: kid, kind: "sprite" as const, labelJa: `見物の子ども${index + 1}、${side}。腕を下ろして立つ全身（背景は透明、足が下の端）` },
+        { id: `${kid}_cheer`, kind: "sprite" as const, labelJa: `見物の子ども${index + 1}の、両腕を上げて跳ぶ全身（立つ絵と同じ大きさの絵、背景は透明）` },
+      ];
+    }),
+    { id: "bat", kind: "sprite", labelJa: "板きれのバット、縦に立てて正面から（下の端に持ち手。背景は透明）" },
+    { id: "ball", kind: "sprite", labelJa: "テープを巻いた手作りのボール（背景は透明）" },
+    { id: "brick", kind: "sprite", labelJa: "煉瓦1個、長い側面を手前に（3つ積んで三柱門にする。背景は透明）" },
   ],
   load: () => import("./play"),
 });

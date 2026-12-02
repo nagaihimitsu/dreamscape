@@ -45,6 +45,14 @@ export function miniGameArtOf(sources: Pick<ContentSources, "root" | "layers" | 
 const KNOT_LINE = /^\s*={2,}\s*(?:function\s+)?([A-Za-z_][A-Za-z0-9_]*)/u;
 const MINIGAME_TAG = /#\s*minigame\s*:([^#]*)/gu;
 
+/** The picture IDs a story's `# minigame:` tags name with `art.<slot> <ID>` (every branch, comments left out). */
+export function miniGameArtIdsNamed(source: string): string[] {
+  return [...withoutComments(source).matchAll(MINIGAME_TAG)].flatMap((match) => {
+    const words = match[1].trim().split(/\s+/u);
+    return words.flatMap((word, at) => (at > 0 && at % 2 === 1 && word.startsWith("art.") && words[at + 1] ? [words[at + 1]] : []));
+  });
+}
+
 /**
  * Throws at the first `art.<slot> <ID>` of a story of `journeyId` (read statically, every branch) that names a picture of
  * another journey: a journey folder must stay removable on its own. An unknown ID is the tag reader's error.

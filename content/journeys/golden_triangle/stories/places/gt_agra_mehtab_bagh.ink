@@ -142,7 +142,7 @@ INCLUDE modules.ink
 ボールを握り直して、まっすぐこちらを見た。
 # speaker: heroine
 # emotion: serious
-# minigame: cricket_batting auto over_wall bg gt_bg_agra_mehtab_bagh_lawn
+# minigame: cricket_batting auto over_wall bg gt_bg_agra_mehtab_bagh_lawn art.kid1 gt_mg_cricket_kid1 art.kid1_cheer gt_mg_cricket_kid1_cheer art.kid2 gt_mg_cricket_kid2 art.kid2_cheer gt_mg_cricket_kid2_cheer art.kid3 gt_mg_cricket_kid3 art.kid3_cheer gt_mg_cricket_kid3_cheer art.kid4 gt_mg_cricket_kid4 art.kid4_cheer gt_mg_cricket_kid4_cheer art.bat gt_mg_cricket_bat art.ball gt_mg_cricket_ball art.brick gt_mg_cricket_brick
 # voice: gt_agra_date_mehtab_bagh_011
 本気で投げるから。本気で打ってね
 // 最後の一球：選択肢の代わりにミニゲーム。打った結果の ID の選択肢をゲームが選ぶ（噛み合いはここで1回）。
@@ -224,7 +224,7 @@ INCLUDE modules.ink
 // 場面の中の選択なので噛み合いはない。彼女の声は、一球目の噛み合いの romance_result のまま）
 === gt_agra_mehtab_bagh_another_ball ===
 # speaker: narrator
-# minigame: cricket_batting prefix again ball slower letgo plank auto over_wall bg gt_bg_agra_mehtab_bagh_lawn
+# minigame: cricket_batting prefix again ball slower letgo plank auto over_wall bg gt_bg_agra_mehtab_bagh_lawn art.kid1 gt_mg_cricket_kid1 art.kid1_cheer gt_mg_cricket_kid1_cheer art.kid2 gt_mg_cricket_kid2 art.kid2_cheer gt_mg_cricket_kid2_cheer art.kid3 gt_mg_cricket_kid3 art.kid3_cheer gt_mg_cricket_kid3_cheer art.kid4 gt_mg_cricket_kid4 art.kid4_cheer gt_mg_cricket_kid4_cheer art.bat gt_mg_cricket_bat art.ball gt_mg_cricket_ball art.brick gt_mg_cricket_brick
 ソニアがボールを投げ返す。彼女はそれを両手で受け取って、もう一度、土の盛り上がりに立った。
 * [もう一球：まっすぐ打ち返した # option: again_six]
     -> gt_agra_mehtab_bagh_ball_six ->

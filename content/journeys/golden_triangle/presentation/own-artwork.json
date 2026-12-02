@@ -436,6 +436,22 @@
         "assets/items/gt_jaipur_sushma_lime_pickle.webp",
         "assets/items/gt_jaipur_wedding_envelope.webp"
       ]
+    },
+    {
+      "noteJa": "Dreamscape のために作者が作った、ミニゲーム「クリケット」の部品の絵（見物の子ども4人の立つ姿と跳ぶ姿、板きれのバット、テープのボール、煉瓦。1枚の絵から切り抜いた。自作の絵）",
+      "paths": [
+        "assets/minigames/gt_mg_cricket_kid1.webp",
+        "assets/minigames/gt_mg_cricket_kid1_cheer.webp",
+        "assets/minigames/gt_mg_cricket_kid2.webp",
+        "assets/minigames/gt_mg_cricket_kid2_cheer.webp",
+        "assets/minigames/gt_mg_cricket_kid3.webp",
+        "assets/minigames/gt_mg_cricket_kid3_cheer.webp",
+        "assets/minigames/gt_mg_cricket_kid4.webp",
+        "assets/minigames/gt_mg_cricket_kid4_cheer.webp",
+        "assets/minigames/gt_mg_cricket_bat.webp",
+        "assets/minigames/gt_mg_cricket_ball.webp",
+        "assets/minigames/gt_mg_cricket_brick.webp"
+      ]
     }
   ]
 }
