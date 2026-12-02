@@ -252,6 +252,56 @@ SNS の「過去の投稿」（二人に会う前の投稿。夜には届かず�
 - 元の依頼書と変えた所：P060（サリーの色の並びと「右端が薄荷色」が合わないので、薄荷色を右端にした）、P142（写る人が4人なので、主な人物を3人にするため祖母を奥の木の根もとに置いた）、P005（打つ子を手前、三柱門と投げる2人を奥に置いた）、P058（青年を真ん中に置くため、前の列の左端にした）。
 - 読み方を決めた所：P025 の「少し右に傾いている」はターバンの傾き（カムラのコメント「曲がってる。」）と読み、写真は傾けていない。P177 のプージャーは、元の依頼書のとおり髪の花を外した。P114 のドゥッガルは腕立ての写真なので、en の `standing very upright` を外した。
 
+## 2026-12-02-minigame-parts-krea2.txt（ミニゲームの絵の部品。部品を並べた絵19枚と生地のきめ1枚）
+
+2026-12-02 のユーザーの依頼「インド編のミニゲームの絵の部品を作成します。一枚絵に複数載せて作成したい」で書いた、Krea 2 のプロンプト。今コード（SVG・CSS）で描いている物と、空いている物の絵の枠を、1枚に3〜8個ずつ並べて作り、届いたら1つずつ切り抜く。
+
+- 書き方（[Krea 2 の手引き](../../../KREA2_PHOTO_GUIDE.md)の写真の書き方から変えた所。まだ試していない）：
+  - 画風の文は、5.1 の文から `highly detailed background`（背景を描かせる語）と `warm sunlight` を外し、`clean dark outlines, a sheet of separate illustrated game parts` を足した。顔の写る人のいる絵（子ども・鳩の役の男の子・太鼓打ち）だけ `fine detailed hair strands, sparkling eyes with bright highlights` を残した。
+  - 背景は一色にして、色で切り抜けるようにした。ふだんは緑（chroma-key green）、緑の物がある絵は赤紫（magenta）か青（chroma-key blue）、ガラスの物（小瓶・ランプの火屋）のある絵は薄い灰色（ガラスに背景の色が透けないように）。部品の服や布の色は、背景の色とぶつからない色にした（コードの色と違う所がある：鳩の役の男の子のシャツ、日傘の野菜の布など）。
+  - 否定の語は使っていない（手引きの6.1）。光は「左上から、やわらかく均一に」にそろえた（場に置いたときの影はコードの `mg-play-object` が付ける）。
+  - 1つ目（クリケット）を試しに回し、部品が離れて並ぶか・背景が一色か・字の札が出ないかを見てから残りを回す（依頼ファイルの頭に書いた）。うまくいけば、この書き方を手引きに章として移す。
+- 主人公の手は、クオッカの手（キャラメル色の毛の小さな手と、明るい灰色のパーカーの袖。手引きの5.3）で頼んだ。今のコードの手（猿の落とし物・鳩の役・花婿の行列）は人の肌の色で描いている。
+- 色：金・紺などの昔の色は使っていない（[デザインの決まり](../../../../docs/14_DESIGN_RULES.md)）。ランプは今のコードと同じ銀灰色の金属にした（枠の説明の「真鍮」は使わない）。小瓶は品物の絵（`assets/items/gt_delhi_rain_attar.webp`：コルクの栓、薄い琥珀色の香油）に合わせた（コードは緑がかったガラス）。
+
+| 依頼の名前 | 並べた部品（依頼の順） | 切り抜いた部品の ID（案） | 使う所 |
+| --- | --- | --- | --- |
+| `gt_mgparts_cricket_items` | 板きれのバット、テープを巻いたボール、煉瓦3つ | `gt_mg_cricket_bat`・`_ball`・`_brick_1`〜`3` | クリケット（コードの絵だけ） |
+| `gt_mgparts_cricket_kids` | 子ども4人の立つ姿と、同じ4人の両手を上げて跳ぶ姿（左の2人が打者の側、右の2人がソニアの側。3人目がソニア） | `gt_mg_cricket_kid_<1〜4>_stand`・`_cheer` | クリケットの見物の子ども（コードの絵だけ） |
+| `gt_mgparts_monkey` | 猿が片手を左へ突き出す（手は空）・同じ形で拳を握る・笑う | `gt_mg_monkey_reach`・`_fist`・`_laugh` | 猿の落とし物。`reach` は枠 `monkey` |
+| `gt_mgparts_small_items` | 門の壁の彫った出っ張り、雨の匂いの小瓶、サングラス、落花生の殻2つ、手持ちのランプ | `gt_mg_monkey_ledge`・`_bottle`・`_glasses`・`_shell_1`・`_shell_2`、`gt_mg_mehndi_lamp` | 猿の落とし物（コードの絵だけ）。ランプは手のひらの模様の枠 `lamp` |
+| `gt_mgparts_paws` | 両手をお椀にして開く・閉じる、両手の拳（後ろから）、左手を上げる、右手を上げる | `gt_mg_paws_cup`・`_caught`・`_fists`、`gt_mg_paw_raise_left`・`_right` | 猿の落とし物の受ける手、鳩の役の布を握る拳、花婿の行列の上げる手（どれもコードの絵だけ） |
+| `gt_mgparts_cloth` | 広げたドゥパッター、たたんだドゥパッター、鳩（羽を上げる・下げる）、走る男の子 | `gt_mg_cloth_spread`・`_folded`・`_pigeon_up`・`_pigeon_down`・`_boy` | 鳩の役（コードの絵だけ） |
+| `gt_mgparts_roti` | 丸い板、麺棒、鉄板（冷たい・熱い）、ハルバンスの右手（開く・粉をつまむ） | `gt_mg_roti_board`・`_pin`・`_tava`・`_tava_hot`・`_hand_open`・`_hand_pinch` | ローティー。`board`・`pin` は同じ名前の枠 |
+| `gt_mgparts_roti_dough` | 伸ばした生地の表面（1枚いっぱい） | `gt_mg_roti_dough` | ローティーの枠 `dough`（正方形に切り、継ぎ目を消す） |
+| `gt_mgparts_golgappa` | 葉の器、ゴルガッパ（斜め上から・横から）、屋台の人の手（ゴルガッパを持つ・開いて振る） | `gt_mg_golgappa_bowl`・`_puri`・`_puri_side`・`_hand_hold`・`_hand_open` | ゴルガッパ。`bowl`・`puri` は同じ名前の枠 |
+| `gt_mgparts_nahargarh` | 扉の左右の板、扉の縁をつかむ4本の指先、壁の小さな女の人の絵、上から見た鳩、カーテンの布 | `gt_mg_nahargarh_door_left`・`_door_right`・`_fingers`・`_portrait`・`_pigeon`・`_curtain` | かくれんぼ（コードの絵だけ） |
+| `gt_mgparts_drummer` | 太鼓打ち（打つ・ばちを高く上げて待つ） | `gt_mg_baraat_drummer`・`_drummer_rest` | 花婿の行列。`drummer` は枠 `drummer` |
+| `gt_mgparts_parasol_canopies_a` | 傘を真上から：赤白の縞、青、黄、茶、緑、橙 | `gt_mg_parasol_canopy_juice`・`_fruit`・`_bangles`・`_spices`・`_greens`・`_marigold` | 日傘探し（コードの絵だけ。練習の4本もここから） |
+| `gt_mgparts_parasol_canopies_b` | 古い傘3本（彼女の・チャイの・花輪の。継ぎ当て・ほつれ・曲がった骨）、新しい傘、黒、白い水玉の桃色、白 | `gt_mg_parasol_canopy_old`・`_chai`・`_old_garland`・`_new_greens`・`_black`・`_floral`・`_white` | 日傘探し（黒・水玉・白は歩く人の傘） |
+| `gt_mgparts_parasol_stalls_a` | 店の布と品物を真上から：さとうきび、チャイ、果物、腕輪、香辛料 | `gt_mg_parasol_stall_juice`・`_chai`・`_fruit`・`_bangles`・`_spices` | 日傘探し |
+| `gt_mgparts_parasol_stalls_b` | 店の布と品物：カリフラワーと茄子、彼女の野菜（えんじの布）、そっくりの野菜（濃い灰色の布）、マリーゴールドの花輪2つ | `gt_mg_parasol_stall_greens`・`_old`・`_new_greens`・`_marigold`・`_old_garland` | 日傘探し |
+| `gt_mgparts_parasol_sellers` | 座る売り手を真上から：赤いサリーの野菜売り（彼女）、ほか4人 | `gt_mg_parasol_seller_old`・`_seller_1`〜`4` | 日傘探し（傘をずらすと見える人） |
+| `gt_mgparts_parasol_kids` | 子ども5人を真上から（凧・空の両手・青いボール・赤いボール・花）、トマト | `gt_mg_parasol_kid_kite`・`_tomato`・`_ball`・`_red_ball`・`_flower`、`gt_mg_parasol_tomato` | 日傘探しの3段目 |
+| `gt_mgparts_parasol_customers_a` | 客4人の立つ姿と、身ぶり（言い争う・喜ぶ・伸び・手を振る） | `gt_mg_parasol_customer_<argue・cheer・stretch・wave>_rest`・`_<同じ>` | 日傘探しの2段目 |
+| `gt_mgparts_parasol_customers_b` | 客3人の立つ姿と、身ぶり（指を3本立てる・笑う・頭のかごに手を添える） | `gt_mg_parasol_customer_<ask・laugh・basket>_rest`・`_<同じ>` | 日傘探しの2段目 |
+| `gt_mgparts_parasol_traffic` | 牛、オートリキシャ、サイクルリキシャを真上から | `gt_mg_parasol_cow`・`_auto`・`_cycle` | 日傘探しの通り |
+
+- 頼まなかったもの：
+  - 名前のある人物の全身・上半身（ヒロインの投げる姿・ゴルガッパ・せーの・のぞく・踊る、踊るカムラ、ラージューの3つの気分、鳩の役の階段を下りるジャスミート）。立ち絵の画風と人に合わせる絵なので、部品の絵に並べない（カムラ・ラージューは [2026-11-16.md](2026-11-16.md)）。そのため「一緒に言う」と「地図の値段」には頼む部品がない。
+  - 手のひらの模様の手（枠 `palm`）。模様・文字・飾りの置き場と押す所が、コードの描く手の座標（300×420）に合わせてあるので、描いた手とずれる。
+  - 背景（枠 `pitch`・`wall`・`stairs`・`kitchen`・`stall`・`lawn`・`bay`・`room`・`street`）。今は観光写真か `bg` で埋まっている。
+  - 画面の印（輪・メーター・吹き出し・矢印・値段の紙・はんこ・ボタン）と、効果（土ぼこり・粉の舞い・行列の灯り・足あと）。日傘探しの窓の枠（石の格子・アーチ・窓台）も、場の枠なので部品にしない。
+- 届いたら：
+  - 1つずつ切り抜いて、背景を透明にした PNG にし、WebP にして `content/journeys/golden_triangle/public/assets/minigames/<ID>.webp` に置き、`presentation/own-artwork.json` に載せる（[発注マニュアルの7章](../../../ORDERING_MANUAL.md#7-絵を受け取る)）。切り抜きの縁に背景の色が残っていないかを、明るい場と暗い場の両方で見る。
+  - 今ある枠に入る部品（コードの変更なし。`# minigame:` の行に足す）：
+    - 猿 `art.monkey gt_mg_monkey_reach`（`gt_agra_akbar_tomb.ink` の269・365行）。絵の中で、突き出した手が左から20%・上から50%、座る所が上から約83%に来るように余白を付けて切る（枠の縦横 100:120）。
+    - ローティー `art.board gt_mg_roti_board art.pin gt_mg_roti_pin art.dough gt_mg_roti_dough`（`gt_delhi_bangla_sahib.ink` の68行）。板は円にぴったり正方形に、麺棒は横長（取っ手を入れて約15:1）に切る。
+    - ゴルガッパ `art.bowl gt_mg_golgappa_bowl art.puri gt_mg_golgappa_puri`（`gt_delhi_chandni_chowk.ink` の83行）。器は横2:縦1に切る。
+    - ランプ `art.lamp gt_mg_mehndi_lamp`（`gt_jaipur_inserts.ink` の55・60・64・69行）。
+    - 太鼓打ち `art.drummer gt_mg_baraat_drummer`（`gt_jaipur_hawa_mahal.ink` の580行）。場は正方形で、足もとを下の真ん中に合わせて入る。数を太鼓の面の上に書くので、面が見える絵を選ぶ。
+  - ほかの部品は、ゲームに枠を足すコードの作業が要る（枠の宣言、`Skin.tsx` で絵があれば絵・なければ今の描き方、`# minigame:` の行に `art.<枠>`）。様子で替える絵（猿の拳・笑う、子どもの跳ぶ姿、鳩の羽、客の身ぶり、熱い鉄板、手の形）は、様子ごとに枠を分ける（2026-11-16 のラージューの記録と同じ形）。左右で使う物（扉の板、拳、上げる手、煉瓦）は、コードで左右を反転して1枚で済ませてもよい。
+
 ## 2026-11-16.md
 
 2026-11-16のユーザーの判断（「おすすめで」）で作った依頼書です。ラージューの姿（11-14に「描いていただくもの」として記録した分）、花婿の行列で踊るカムラ、ジャイプールの返事の場面の「はい」の道のアルバムの絵。描く順は1から（ラージューの2枚が先）。5・6は余裕があれば。
