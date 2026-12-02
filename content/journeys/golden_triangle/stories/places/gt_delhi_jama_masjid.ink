@@ -42,7 +42,6 @@ INCLUDE modules.ink
 ニハーリーって、一晩じっくり煮込む朝ごはんなんだって。……朝ごはんの時間、もう過ぎちゃった。完全に出遅れた
 # speaker: narrator
 # emotion: worried
-# photo: gt_album_d034 # photo_caption: 底の見えた鍋を一つずつのぞく
 彼女は本気で悔しがり、通りの鍋を一つずつのぞき込んだ。どの鍋も、もう底が見えている。
 # speaker: heroine
 # voice: gt_delhi_jama_masjid_guide_004

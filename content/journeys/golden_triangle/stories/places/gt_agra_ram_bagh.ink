@@ -190,7 +190,6 @@ INCLUDE modules.ink
         ……そういう冗談、ここで言う？　お店の人、本気にするよ
         # speaker: narrator
         # leave: gt_agra_ram_bagh_tea_master
-        # photo: gt_album_a092 # photo_caption: 頼んでいないゆで卵が二つ # photo_with: gt_agra_ram_bagh_tea_master
         茶屋の主人は本気にしたらしく、頼んでいないゆで卵を二つ置いていった。
     - else:
         # speaker: heroine
@@ -200,7 +199,6 @@ INCLUDE modules.ink
         # speaker: narrator
         # emotion: shy
         # leave: gt_agra_ram_bagh_tea_master
-        # photo: gt_album_a092 # photo_caption: 頼んでいないゆで卵が二つ # photo_with: gt_agra_ram_bagh_tea_master
         茶屋の主人は満足そうにうなずき、頼んでいないゆで卵を二つ置いていった。
         # speaker: narrator
         彼女は麺をすすりながら、しばらくこちらを見なかった。

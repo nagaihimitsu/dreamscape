@@ -339,7 +339,6 @@ INCLUDE modules.ink
     # speaker: heroine
     # reaction: heroine,surprised_big,exclamation
     # voice: gt_agra_mehtab_bagh_ball_bowled_001
-    # photo: gt_album_a118 # photo_caption: 空振りと、二つ目の煉瓦 # photo_with: gt_sonia
     落ちた！　二つ目！　わたしの球で、今日、二つ目！
     # speaker: heroine
     # reaction: heroine,shy,sweat
@@ -349,7 +348,6 @@ INCLUDE modules.ink
     # speaker: heroine
     # reaction: heroine,surprised_big,exclamation
     # voice: gt_agra_mehtab_bagh_ball_bowled_003
-    # photo: gt_album_a118 # photo_caption: 空振りと、二つ目の煉瓦 # photo_with: gt_sonia
     また落ちた！　二つ目！　今日、わたし、二つ目だよ！
     # speaker: heroine
     # reaction: heroine,teasing_big,music

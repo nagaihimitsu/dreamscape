@@ -294,7 +294,6 @@ INCLUDE modules.ink
 # speaker: narrator
 その前で、親戚たちが道いっぱいに踊っている。
 # speaker: narrator
-# photo: gt_album_j116 # photo_caption: 照明に浮かぶハワー・マハルと、花婿の行列 # photo_with: gt_aman
 招待客の二人は、行列の端を歩いていた。踊る人たちの輪から、半歩だけ離れて。
 # speaker: narrator
 # recall: gt_album_d113
@@ -455,7 +454,6 @@ INCLUDE modules.ink
 花嫁の祖母だった。プージャーが小声で言う。
 # speaker: gt_pooja
 # voice: gt_jaipur_finale_battle_pooja_011
-# photo: gt_album_j121 # photo_caption: 格子窓の奥の、白い髪 # photo_with: gt_pooja gt_jaipur_bride_grandmother
 おばあちゃん、足が悪いの。行列は、窓から見ることになってる
 # speaker: narrator
 窓の老婦人が、プージャーに何か伝えた。プージャーがうなずき、声を張る。
@@ -494,7 +492,6 @@ INCLUDE modules.ink
 六十年見てたなら、もう十分でしょう。……わたしも、六十年黙ってたのよ
 # speaker: narrator
 # quiet: line
-# photo: gt_album_j122 # photo_caption: 窓の内と外の、二人の祖母 # photo_with: gt_kamla gt_jaipur_bride_grandmother
 二人の祖母が、窓の内と外で見つめ合う。通りの喧騒が、一瞬遠のいた。
 # speaker: narrator
 窓の奥の声が、最後の問題を告げた。
@@ -601,7 +598,6 @@ INCLUDE modules.ink
     # speaker: heroine
     # reaction: heroine,teasing,music
     # voice: gt_jaipur_finale_battle_002
-    # photo: gt_album_j128 # photo_caption: 輪の真ん中へ、引っぱり込まれる # photo_show: small
     ずれてる。でも、二人で同じだけずれてる
 * [踊り：足がもつれた # option: stumble]
     # speaker: narrator
@@ -609,7 +605,6 @@ INCLUDE modules.ink
     # speaker: heroine
     # reaction: heroine,teasing_big,music
     # voice: gt_jaipur_finale_battle_003
-    # photo: gt_album_j128 # photo_caption: 輪の真ん中へ、引っぱり込まれる # photo_show: small
     ふふっ。今のも、踊りってことにしよう
 * [踊り：立ったままだった # option: stood_still]
     # speaker: narrator
@@ -619,7 +614,6 @@ INCLUDE modules.ink
     # voice: gt_jaipur_finale_battle_004
     見てるだけは、自由とは違うんでしょ。……ほら
     # speaker: narrator
-    # photo: gt_album_j128 # photo_caption: 輪の真ん中へ、引っぱり込まれる # photo_show: small
     つかまれた手ごと、輪の真ん中へ引っぱり込まれた。
 -
 // 踊りの写真は、どの結果の後も、合流したこの行で1回（踊りの前の行に付けると、遊ぶ場の上に写真の札が重なるため）。

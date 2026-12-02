@@ -36,7 +36,6 @@ INCLUDE modules.ink
 * [「この旅が終わっても、一緒にいたい。付き合ってほしい」 # option: stay_together]
     # set: gt_jaipur_confessed
     # speaker: narrator
-    # photo: gt_album_j099 # photo_caption: よその花婿の行列が、角を曲がるまで
     眼下の旧市街を、よその花婿の行列が、ゆっくり横切っていく。彼女は息を止めたまま、それが角を曲がるまで動かなかった。
 * [「好きだ。君は、どう思ってる？」 # option: ask_her_heart]
     # set: gt_jaipur_confessed

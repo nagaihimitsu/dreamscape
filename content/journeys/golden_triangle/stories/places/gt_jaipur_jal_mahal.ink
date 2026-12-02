@@ -186,7 +186,6 @@ INCLUDE modules.ink
         # speaker: heroine
         # emotion: exasperated
         # voice: gt_jaipur_date_jal_mahal_015
-        # photo: gt_album_j063 # photo_caption: 「いじわる！」 # photo_show: small
         今は本当にやめて。手、動かしたら模様がつぶれちゃう
         # speaker: narrator
         # emotion: exasperated
@@ -196,7 +195,6 @@ INCLUDE modules.ink
         # speaker: heroine
         # reaction: heroine,teasing_big,anger
         # voice: gt_jaipur_date_jal_mahal_016
-        # photo: gt_album_j063 # photo_caption: 「いじわる！」 # photo_show: small
         いじわる！　手が乾いたら、覚えてなさいね
         # speaker: narrator
         # emotion: teasing

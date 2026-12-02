@@ -67,7 +67,7 @@ INCLUDE modules.ink
 // 模様だけの道の「真ん中」は、その夜の宿で見つかる FARHANA と電話番号の前振り。
 === gt_post_jaipur_jal_mahal ===
 # post: heroine
-# images: gt_album_j056 gt_album_j057 gt_album_j060 gt_album_j061 gt_album_j062 gt_album_j063 gt_album_j064
+# images: gt_album_j056 gt_album_j057 gt_album_j060 gt_album_j061 gt_album_j062 gt_album_j064
 # when: date gt_jaipur_date_jal_mahal
 乾くまで、両手が使えません
 
@@ -117,7 +117,7 @@ INCLUDE modules.ink
 // カムラのコメントは、祝儀袋を一ルピーと手紙にしたか（gt_jaipur_envelope_letter。フィナーレの前の朝に決まる）で書き分ける。
 === gt_post_jaipur_finale ===
 # post: heroine
-# images: gt_album_j116 gt_album_j118 gt_album_j123 gt_album_j124 gt_album_j125 gt_album_j129
+# images: gt_album_j118 gt_album_j123 gt_album_j124 gt_album_j125 gt_album_j129
 # when: battle gt_jaipur_finale_battle
 # likes: gt_jaipur_bride_grandmother gt_aman
 踊るとは、言ってませんでした
