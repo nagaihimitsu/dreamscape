@@ -1,6 +1,4 @@
-import {
-  MEHNDI_PLACES, MEHNDI_WRITING, mehndiDecoyGlyphs, mehndiDecoySize, mehndiDecoysFor, mehndiMarks, type MehndiDecoy, type MehndiMark,
-} from "./marks";
+import { MEHNDI_PLACES, MEHNDI_WRITING, mehndiDecoyGlyphs, mehndiDecoySize, mehndiDecoysFor, type MehndiDecoy } from "./marks";
 import type { MehndiParams } from "./rules";
 import { WRITING_BASELINE, writingSize } from "./writing";
 
@@ -13,9 +11,9 @@ import { WRITING_BASELINE, writingSize } from "./writing";
 // leaves down to the wrist, the spiral at the thumb's base, flowers, trails of dots, and bands, lattice and fringe round
 // the wrist. The places the look counts (marks.ts) are still these motifs, where they were.
 //
-// The letter-like decorations and the writing are painted on a sheet of their own, each on a clear patch of skin (a blank
-// the artist leaves for them: the old vine and feather gaps, for every run alike), which the 3D palm shows only in the
-// lamp's light: in the dark there is no letter and no blank to see. Nothing is random: the same lines every time. Browser
+// The letter-like decorations and the writing are painted on a sheet of their own, each letter ringed with a thin line of
+// skin (the henna never touches it: in place of the old vine and feather gaps, for every run alike), which the 3D palm
+// shows only in the lamp's light: in the dark there is no letter to see. Nothing is random: the same lines every time. Browser
 // only (a canvas): the story checks never load it.
 
 /** Texture pixels per unit of the hand. */
@@ -38,26 +36,19 @@ export interface PalmFonts { lettering: string; sans: string }
 export interface PalmFinger { x: number; y: number; width: number; height: number; rotate: number; cx: number; cy: number; tip: number }
 /** The four fingers and the thumb, little finger first (the hand's right edge is the thumb). */
 export const PALM_FINGERS: readonly PalmFinger[] = [
-  { x: 66, y: 118, width: 34, height: 140, rotate: -7, cx: 83, cy: 248, tip: 26 },
-  { x: 103, y: 66, width: 38, height: 190, rotate: -2, cx: 122, cy: 246, tip: 30 },
-  { x: 144, y: 44, width: 40, height: 210, rotate: 0, cx: 164, cy: 254, tip: 32 },
+  { x: 66, y: 118, width: 34, height: 140, rotate: -7, cx: 83, cy: 248, tip: 38 },
+  { x: 103, y: 66, width: 38, height: 190, rotate: -2, cx: 122, cy: 246, tip: 46 },
+  { x: 144, y: 44, width: 40, height: 210, rotate: 0, cx: 164, cy: 254, tip: 50 },
   // The index finger's cap stops short of its flower (the place 「人差し指の花」 just under it).
-  { x: 187, y: 70, width: 37, height: 186, rotate: 5, cx: 205, cy: 246, tip: 15 },
-  { x: 214, y: 206, width: 40, height: 114, rotate: 22, cx: 234, cy: 320, tip: 28 },
+  { x: 187, y: 70, width: 37, height: 186, rotate: 5, cx: 205, cy: 246, tip: 16 },
+  { x: 214, y: 206, width: 40, height: 114, rotate: 22, cx: 234, cy: 320, tip: 34 },
 ];
 const THUMB = 4;
 const INDEX = 3;
-const RING = 1;
+const PINKY = 0;
 /** The palm's outline and the wrist (the wrist runs on off the picture's foot). */
 export const PALM_OUTLINE = "M66 214 C60 280 70 350 100 384 L200 384 C232 352 244 300 236 228 C236 214 224 206 212 206 L84 206 C72 206 66 210 66 214 Z";
 export const PALM_WRIST = "M100 376 L200 376 C204 392 206 406 208 420 L92 420 C94 406 96 392 100 376 Z";
-/** The peacock's feather: from its base in the palm (the place 「孔雀の羽の付け根」) up toward the ring finger. */
-const FEATHER = "M150 236 C134 216 106 198 108 166 C110 140 140 138 145 164 C150 190 156 210 150 236 Z";
-const FEATHER_EYE = { x: 127, y: 168 };
-/** The central vine, from the feather's base down to the wrist. */
-const VINE = "M150 240 C162 262 128 282 140 304 C150 324 124 346 138 374";
-/** The curls that make the central vine "unusually intricate" where the writing hides in it (the story says so). */
-const INTRICATE = "M114 284 c8 -6 16 2 10 8 c-6 6 -14 -2 -8 -8 M152 336 c6 -4 12 2 6 6 M124 334 c-6 -2 -8 6 -2 8";
 /** The lines of her palm (her skin, not the henna). */
 const CREASES = [
   "M68 240 C104 252 150 244 206 220",
@@ -130,65 +121,50 @@ function leaf(ctx: Ctx, x: number, y: number, angle: number, length: number, wid
   ctx.rotate(angle);
   ctx.beginPath();
   ctx.moveTo(0, 0);
-  ctx.quadraticCurveTo(length * 0.45, -width, length, 0);
-  ctx.quadraticCurveTo(length * 0.45, width, 0, 0);
+  ctx.quadraticCurveTo(length * 0.4, -width, length, 0);
+  ctx.quadraticCurveTo(length * 0.4, width, 0, 0);
   ctx.fill();
   ctx.restore();
 }
-/** A flower: six petals round (x, y), the inner ones filled, a dot in the heart. */
-function flower(ctx: Ctx, x: number, y: number, size: number) {
+/** A heart, its point toward `angle` (0: down), `size` about its half width. */
+function heart(ctx: Ctx, x: number, y: number, size: number, angle = 0) {
   ctx.save();
   ctx.translate(x, y);
-  line(ctx, 1.3);
-  for (let petal = 0; petal < 6; petal++) {
-    ctx.save();
-    ctx.rotate((petal * TAU) / 6);
-    ctx.beginPath();
-    ctx.ellipse(0, -size, size * 0.42, size * 0.75, 0, 0, TAU);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.ellipse(0, -size * 0.92, size * 0.18, size * 0.42, 0, 0, TAU);
-    ctx.fill();
-    ctx.restore();
-  }
-  dot(ctx, 0, 0, size * 0.36);
+  ctx.rotate(angle);
+  ctx.beginPath();
+  ctx.moveTo(0, size * 0.95);
+  ctx.bezierCurveTo(-size * 1.15, size * 0.1, -size * 0.75, -size * 0.95, 0, -size * 0.35);
+  ctx.bezierCurveTo(size * 0.75, -size * 0.95, size * 1.15, size * 0.1, 0, size * 0.95);
+  ctx.fill();
   ctx.restore();
 }
-/** A row of arches hanging from a line (open side up), a dot under each. */
-function arches(ctx: Ctx, from: number, to: number, y: number, count: number, depth: number) {
-  const step = (to - from) / count;
-  line(ctx, 1.3);
+/** A drop: round at (x, y), drawn out to a point `length` toward `angle`. */
+function drop(ctx: Ctx, x: number, y: number, angle: number, length: number, width: number) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle);
   ctx.beginPath();
-  for (let index = 0; index < count; index++) {
-    const left = from + index * step;
-    ctx.moveTo(left, y);
-    ctx.quadraticCurveTo(left + step / 2, y + depth * 2, left + step, y);
+  ctx.moveTo(length, 0);
+  ctx.bezierCurveTo(length * 0.45, width * 0.95, -width * 1.3, width * 1.3, -width * 1.25, 0);
+  ctx.bezierCurveTo(-width * 1.3, -width * 1.3, length * 0.45, -width * 0.95, length, 0);
+  ctx.fill();
+  ctx.restore();
+}
+/** A flower of hearts round (x, y), their points in, a dot in its middle. */
+function heartFlower(ctx: Ctx, x: number, y: number, size: number, petals: number) {
+  for (let petal = 0; petal < petals; petal++) {
+    const angle = (petal * TAU) / petals;
+    heart(ctx, x + Math.sin(angle) * size * 1.25, y - Math.cos(angle) * size * 1.25, size * 0.72, angle + Math.PI);
   }
-  ctx.stroke();
-  for (let index = 0; index < count; index++) dot(ctx, from + (index + 0.5) * step, y + depth * 0.55, Math.min(1.5, step * 0.12));
+  dot(ctx, x, y, size * 0.32);
 }
-/** Two lines across a band with a row of dots between them. */
-function band(ctx: Ctx, left: number, right: number, y: number, gap: number) {
-  line(ctx, 1.1);
+/** Two lines across a finger or the wrist. */
+function bands(ctx: Ctx, left: number, right: number, ys: readonly number[], width = 1.4) {
+  line(ctx, width);
   ctx.beginPath();
-  ctx.moveTo(left, y);
-  ctx.lineTo(right, y);
-  ctx.moveTo(left, y + gap);
-  ctx.lineTo(right, y + gap);
-  ctx.stroke();
-  const count = Math.max(2, Math.round((right - left) / 6));
-  for (let index = 0; index < count; index++) dot(ctx, left + ((index + 0.5) * (right - left)) / count, y + gap / 2, 0.9);
-}
-/** A criss-cross lattice over a box (drawn where the clip lets it). */
-function lattice(ctx: Ctx, left: number, top: number, right: number, bottom: number, step: number) {
-  line(ctx, 0.8);
-  ctx.beginPath();
-  const span = right - left + bottom - top;
-  for (let offset = -span; offset <= span; offset += step) {
-    ctx.moveTo(left + offset, top);
-    ctx.lineTo(left + offset + (bottom - top), bottom);
-    ctx.moveTo(left + offset, bottom);
-    ctx.lineTo(left + offset + (bottom - top), top);
+  for (const y of ys) {
+    ctx.moveTo(left, y);
+    ctx.lineTo(right, y);
   }
   ctx.stroke();
 }
@@ -196,299 +172,237 @@ function lattice(ctx: Ctx, left: number, top: number, right: number, bottom: num
 function trail(ctx: Ctx, points: readonly (readonly [number, number])[], from: number, to: number) {
   points.forEach(([x, y], index) => dot(ctx, x, y, from + ((to - from) * index) / Math.max(1, points.length - 1)));
 }
-/** Three dots in a little triangle. */
-const triad = (ctx: Ctx, x: number, y: number, r = 1.1) => {
-  dot(ctx, x, y - 2.6, r);
-  dot(ctx, x - 2.4, y + 1.6, r);
-  dot(ctx, x + 2.4, y + 1.6, r);
-};
 
-/** A finger's henna, in its own frame: the dyed cap, bands and a vine or a lattice up it, down to where the palm's motifs start. */
+type Point = readonly [number, number];
+type Cubic = readonly [Point, Point, Point, Point];
+/** A point of a cubic curve, and its direction there (a unit vector). */
+function onCurve(curve: Cubic, t: number): { x: number; y: number; dx: number; dy: number } {
+  const u = 1 - t;
+  const [p0, p1, p2, p3] = curve;
+  const x = u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0];
+  const y = u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1];
+  const dx = 3 * u * u * (p1[0] - p0[0]) + 6 * u * t * (p2[0] - p1[0]) + 3 * t * t * (p3[0] - p2[0]);
+  const dy = 3 * u * u * (p1[1] - p0[1]) + 6 * u * t * (p2[1] - p1[1]) + 3 * t * t * (p3[1] - p2[1]);
+  const length = Math.hypot(dx, dy) || 1;
+  return { x, y, dx: dx / length, dy: dy / length };
+}
+const strokeCurve = (ctx: Ctx, curve: Cubic, width: number) => {
+  line(ctx, width);
+  ctx.beginPath();
+  ctx.moveTo(...curve[0]);
+  ctx.bezierCurveTo(...curve[1], ...curve[2], ...curve[3]);
+  ctx.stroke();
+};
+/**
+ * A fishbone vine (the album's fingers and stems): its stem along the curve and a pair of plump leaves every `step`
+ * (in t), each leaning `sweep` off the way the curve runs (toward its end), as long as `length`.
+ */
+function fishbone(ctx: Ctx, curve: Cubic, { length, width, step, sweep = 0.62, stem = 1.6, from = 0.06, to = 0.94 }: {
+  length: number; width: number; step: number; sweep?: number; stem?: number; from?: number; to?: number;
+}) {
+  strokeCurve(ctx, curve, stem);
+  for (let t = from; t <= to + 1e-6; t += step) {
+    const { x, y, dx, dy } = onCurve(curve, t);
+    const angle = Math.atan2(dy, dx);
+    leaf(ctx, x, y, angle - sweep, length, width);
+    leaf(ctx, x, y, angle + sweep, length, width);
+  }
+}
+
+/**
+ * A finger's henna, in its own frame (the album's fingers): dyed solid from the tip to the first joint, a skin line and
+ * two bands under it, then a fishbone vine up the finger from its root (on the ring finger, a chain of hearts and dots),
+ * broken by a joint's bands, and a heart at its root.
+ */
 function paintFinger(ctx: Ctx, finger: PalmFinger, index: number) {
   const middle = finger.x + finger.width / 2;
   const half = finger.width / 2;
   const top = finger.y;
   const capEnd = top + finger.tip;
+  const left = middle - half;
+  const right = middle + half;
   inFinger(ctx, finger, () => {
     ctx.save();
     ctx.clip(fingerPath(finger));
-    // The cap, its lower edge scalloped.
+    // The cap, its lower edge a shallow curve.
     ctx.beginPath();
-    ctx.rect(finger.x - 2, top - 2, finger.width + 4, finger.tip + 2);
+    ctx.moveTo(left - 2, top - 2);
+    ctx.lineTo(right + 2, top - 2);
+    ctx.lineTo(right + 2, capEnd - 2);
+    ctx.quadraticCurveTo(middle, capEnd + 4, left - 2, capEnd - 2);
+    ctx.closePath();
     ctx.fill();
-    const scallops = 3;
-    for (let scallop = 0; scallop < scallops; scallop++) {
-      const x = finger.x + ((scallop + 0.5) * finger.width) / scallops;
-      ctx.beginPath();
-      ctx.arc(x, capEnd, finger.width / scallops / 2, 0, Math.PI);
-      ctx.fill();
-    }
-    const left = middle - half;
-    const right = middle + half;
-    // The index finger: its flower under the cap (Skin.tsx draws none; the place's motif is here).
-    let y = capEnd + finger.width / scallops / 2 + 4;
+    // The index finger's flower under its short cap (the place 「人差し指の花」).
+    let y = capEnd + 6;
     if (index === INDEX) {
-      y = MEHNDI_PLACES.index.y + 22;
-    } else {
-      for (let row = 0; row < 3; row++) dot(ctx, middle + (row - 1) * half * 0.55, y, 1.1);
-      y += 5;
+      heartFlower(ctx, MEHNDI_PLACES.index.x, MEHNDI_PLACES.index.y, 6, 5);
+      y = MEHNDI_PLACES.index.y + 15;
     }
-    band(ctx, left, right, y, 4);
-    y += 10;
-    // The middle of the finger: a leaf vine, or a lattice (the middle finger and the little finger).
-    // Down to the finger's root (the palm's arches start under it); the ring finger to where the feather rises.
-    const end = index === RING ? 142 : index === THUMB ? y + finger.height * 0.22 : Math.min(y + finger.height * 0.42, 188);
-    if (index === 2 || index === 0) {
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(left, y, finger.width, end - y);
-      ctx.clip();
-      lattice(ctx, left, y, right, end, 6);
-      ctx.restore();
-    } else {
-      line(ctx, 1.1);
-      ctx.beginPath();
-      ctx.moveTo(middle, y);
-      for (let step = y; step <= end; step += 4) ctx.lineTo(middle + Math.sin((step - y) / 7) * 2, step);
-      ctx.stroke();
-      for (let step = y + 5, side = 1; step < end - 3; step += 8, side = -side) {
-        leaf(ctx, middle + Math.sin((step - y) / 7) * 2, step, side > 0 ? -0.5 : Math.PI + 0.5, half * 0.62, half * 0.22);
+    bands(ctx, left, right, [y, y + 3.4]);
+    y += 9;
+    // From the root up to the bands: plump leaves packed up the finger (the little finger, a chain of hearts and dots).
+    const root = index === THUMB ? top + finger.height * 0.82 : Math.min(top + finger.height - 6, 200);
+    if (index === PINKY) {
+      for (let at = y + 4, step = 0; at < root - 3; at += 9, step++) {
+        if (step % 2) {
+          dot(ctx, middle - half * 0.4, at, 1.6);
+          dot(ctx, middle + half * 0.4, at, 1.6);
+        } else heart(ctx, middle, at, 3.8, Math.PI);
       }
-    }
-    // A joint's band under it, and a half flower on the knuckle's crease.
-    if (index !== RING && index !== THUMB) {
-      band(ctx, left, right, end + 3, 3.5);
-      ctx.beginPath();
-      ctx.arc(middle, end + 14, half * 0.45, Math.PI, 0);
-      line(ctx, 1.1);
-      ctx.stroke();
-      dot(ctx, middle, end + 11, 1.6);
-      for (let ray = 1; ray < 6; ray++) dot(ctx, middle + Math.cos(Math.PI + (ray * Math.PI) / 6) * half * 0.72, end + 14 + Math.sin(Math.PI + (ray * Math.PI) / 6) * half * 0.72, 0.9);
+    } else {
+      const leafLength = half * 0.9;
+      fishbone(ctx, [[middle, root], [middle, root - (root - y) / 3], [middle, y + (root - y) / 3], [middle, y]],
+        { length: leafLength, width: leafLength * 0.34, step: Math.min(0.5, 7.2 / Math.max(1, root - y)), sweep: 0.82, stem: 1.6, from: 0.05, to: 0.93 });
     }
     ctx.restore();
   });
 }
 
-/** The peacock's feather: its outline twice, barbs fanning from the shaft, and its eye. */
-function paintFeather(ctx: Ctx) {
-  const path = new Path2D(FEATHER);
+/**
+ * The peacock's feather, the album's: from its base (the place 「孔雀の羽の付け根」, under the fingers' roots) down across
+ * the little finger's half of the palm to its eye above the heel; long thick barbs sweeping back from the shaft out to the
+ * palm's edge (short ones on the other side), packed with thin lines of skin between, wrapping round the eye; the eye a
+ * drop of henna in a ring of skin round a darker heart.
+ */
+const FEATHER: Cubic = [[150, 240], [142, 276], [118, 308], [102, 344]];
+function paintFeather(ctx: Ctx, deep: string) {
   ctx.save();
-  ctx.clip(path);
-  line(ctx, 0.75);
-  ctx.beginPath();
-  // The shaft from the base to the eye, and a barb either side every few units.
-  for (let t = 0.06; t < 0.86; t += 0.045) {
-    const x = 150 + (FEATHER_EYE.x - 150) * t + Math.sin(t * Math.PI) * -4;
-    const y = 236 + (FEATHER_EYE.y - 236) * t;
-    ctx.moveTo(x, y);
-    ctx.lineTo(x - 26, y - 10);
-    ctx.moveTo(x, y);
-    ctx.lineTo(x + 24, y - 14);
+  ctx.clip(new Path2D(PALM_OUTLINE));
+  strokeCurve(ctx, FEATHER, 2.4);
+  line(ctx, 2.5);
+  for (let t = 0.08; t < 1.0; t += 0.033) {
+    const { x, y, dx, dy } = onCurve(FEATHER, t);
+    for (const [side, reach] of [[1, 14 + 50 * t], [-1, 6 + 10 * t]] as const) {
+      const nx = -dy * side;
+      const ny = dx * side;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.quadraticCurveTo(x + nx * reach * 0.62 + dx * reach * 0.12, y + ny * reach * 0.62 + dy * reach * 0.12,
+        x + nx * reach - dx * reach * 0.9, y + ny * reach - dy * reach * 0.9);
+      ctx.stroke();
+    }
   }
-  ctx.stroke();
-  ctx.restore();
-  line(ctx, 1.6);
-  ctx.stroke(path);
-  // A second outline round the first, a little out (the album's feather has a double edge).
+  const eye = onCurve(FEATHER, 1);
+  const angle = Math.atan2(eye.dy, eye.dx) - Math.PI / 2;
   ctx.save();
-  ctx.translate(FEATHER_EYE.x, FEATHER_EYE.y);
-  ctx.scale(1.12, 1.07);
-  ctx.translate(-FEATHER_EYE.x, -FEATHER_EYE.y);
-  line(ctx, 0.9);
-  ctx.stroke(new Path2D("M146 224 C130 208 104 194 106 166 C108 138 140 136 146 162"));
-  ctx.restore();
-  line(ctx, 1.6);
+  ctx.translate(eye.x, eye.y);
+  ctx.rotate(angle);
+  // Skin round the eye, then its rings and its drop.
+  ctx.save();
+  ctx.globalCompositeOperation = "destination-out";
   ctx.beginPath();
-  ctx.moveTo(150, 236);
-  ctx.quadraticCurveTo(138, 204, FEATHER_EYE.x, FEATHER_EYE.y + 9);
-  ctx.stroke();
-  // The eye: a ring, a filled heart, a fleck of skin in it.
-  ctx.beginPath();
-  ctx.ellipse(FEATHER_EYE.x, FEATHER_EYE.y, 11, 14, -0.25, 0, TAU);
-  line(ctx, 1.4);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.ellipse(FEATHER_EYE.x, FEATHER_EYE.y + 1, 6.5, 8.5, -0.25, 0, TAU);
+  ctx.ellipse(0, 0, 24, 28, 0, 0, TAU);
   ctx.fill();
-}
-
-/** The central vine, with leaves either side and dots at its turns. */
-function paintVine(ctx: Ctx, intricate: boolean) {
-  const vine = new Path2D(VINE);
-  line(ctx, 2.2);
-  ctx.stroke(vine);
-  const leaves: readonly [number, number, number][] = [
-    [152, 256, -0.4], [140, 270, Math.PI + 0.5], [134, 290, Math.PI - 0.2], [144, 312, -0.3], [136, 338, Math.PI + 0.3], [134, 360, -0.2],
-  ];
-  for (const [x, y, angle] of leaves) leaf(ctx, x, y, angle, 13, 3.6);
-  trail(ctx, [[158, 286], [161, 292], [163, 298]], 1.4, 0.8);
-  trail(ctx, [[122, 312], [119, 318], [117, 324]], 1.4, 0.8);
-  if (intricate) {
-    line(ctx, 1.3);
-    ctx.stroke(new Path2D(INTRICATE));
-  }
-}
-
-/** The spiral round the thumb's base: three turns of a vine, leaves off its tail, dots by it. */
-function paintSpiral(ctx: Ctx) {
-  const place = MEHNDI_PLACES.thumb;
-  line(ctx, 1.5);
+  ctx.restore();
+  line(ctx, 2.4);
   ctx.beginPath();
-  for (let step = 0; step <= 96; step++) {
-    const angle = (step / 96) * TAU * 3;
-    const radius = 2.5 + (17 * step) / 96;
-    const x = place.x + radius * Math.cos(angle);
-    const y = place.y - 6 + radius * Math.sin(angle);
-    if (step) ctx.lineTo(x, y);
-    else ctx.moveTo(x, y);
-  }
+  ctx.ellipse(0, 0, 21, 25, 0, 0, TAU);
   ctx.stroke();
-  dot(ctx, place.x, place.y - 6, 1.8);
-  leaf(ctx, place.x + 19, place.y - 14, -1.2, 11, 3.2);
-  leaf(ctx, place.x - 18, place.y - 12, Math.PI + 1.0, 11, 3.2);
-  trail(ctx, [[234, 284], [236, 292], [236, 300]], 1.3, 0.8);
-  trail(ctx, [[194, 284], [192, 292]], 1.3, 0.9);
+  ctx.beginPath();
+  ctx.ellipse(0, 1, 15, 18.5, 0, 0, TAU);
+  ctx.fill();
+  ctx.save();
+  ctx.globalCompositeOperation = "destination-out";
+  ctx.beginPath();
+  ctx.ellipse(0, 2, 10, 12.5, 0, 0, TAU);
+  ctx.fill();
+  ctx.restore();
+  ctx.fillStyle = deep;
+  heart(ctx, 0, 3, 7, 0);
+  ctx.restore();
+  ctx.restore();
 }
 
-/** Little triangles of dots between the palm's motifs. */
-const TRIADS = [[118, 236], [214, 252], [92, 330], [118, 372], [190, 352], [176, 292], [106, 280]] as const;
-/** The palm's motifs: the arches along the fingers' roots, the flower by the little finger, a vine down its edge, dots. */
+/** The central vine: a fishbone stem down the middle of the palm to the heel; curled tendrils where it is "unusually intricate". */
+const VINE: readonly Cubic[] = [[[170, 250], [164, 288], [134, 296], [138, 324]], [[138, 324], [142, 350], [162, 358], [152, 384]]];
+function paintVine(ctx: Ctx, intricate: boolean) {
+  for (const curve of VINE) fishbone(ctx, curve, { length: 8, width: 2.6, step: 0.13, sweep: 0.75, stem: 1.9 });
+  if (intricate) {
+    line(ctx, 1.4);
+    ctx.stroke(new Path2D("M114 290 c8 -6 16 2 10 8 c-6 6 -14 -2 -8 -8 M156 338 c6 -4 12 2 6 6 c-4 4 -9 0 -5 -4 M120 334 c-6 -2 -8 6 -2 8"));
+  }
+}
+
+/** The vine round the thumb's root (the place 「親指の付け根の蔓」): a fishbone curving from the thumb into the palm, a curl at its end. */
+const THUMB_VINE: Cubic = [[246, 262], [238, 286], [214, 290], [186, 300]];
+function paintThumbVine(ctx: Ctx) {
+  fishbone(ctx, THUMB_VINE, { length: 7.5, width: 2.5, step: 0.12, sweep: 0.75, stem: 1.8 });
+  line(ctx, 1.8);
+  ctx.beginPath();
+  ctx.moveTo(186, 300);
+  ctx.bezierCurveTo(176, 304, 172, 294, 179, 291);
+  ctx.bezierCurveTo(184, 289, 186, 295, 182, 296);
+  ctx.stroke();
+}
+
+/**
+ * The rest of the palm, the album's: big hearts under the middle and index fingers' roots, a flower of hearts by the
+ * little finger (the place 「小指の側の花」), and the thumb's mound full of hearts and drops.
+ */
 function paintPalm(ctx: Ctx) {
   ctx.save();
   ctx.clip(new Path2D(PALM_OUTLINE));
-  arches(ctx, 100, 236, 214, 8, 4);
-  // Down the little finger's edge of the palm: a leafy vine and a trail of dots.
-  line(ctx, 1.2);
-  ctx.beginPath();
-  ctx.moveTo(72, 232);
-  ctx.bezierCurveTo(66, 280, 72, 330, 96, 372);
-  ctx.stroke();
-  for (const [x, y, angle] of [[70, 262, -0.2], [70, 290, 0.1], [74, 318, 0.3], [84, 346, 0.6]] as const) leaf(ctx, x, y, angle, 10, 3);
-  // The heel of the palm above the wrist: half a flower of arches.
-  ctx.beginPath();
-  for (const radius of [16, 24]) {
-    ctx.moveTo(150 - radius, 384);
-    ctx.arc(150, 384, radius, Math.PI, 0);
+  heartFlower(ctx, MEHNDI_PLACES.pinky.x, MEHNDI_PLACES.pinky.y + 4, 7.5, 5);
+  // Under the roots.
+  for (const [x, y, size, angle] of [[172, 226, 8, 0.15], [193, 221, 7.5, -0.1], [214, 228, 8, -0.3], [118, 224, 5.5, 0.3], [228, 246, 6, -0.6], [186, 240, 5, 0.4]] as const) {
+    heart(ctx, x, y, size, angle);
   }
-  line(ctx, 1.3);
-  ctx.stroke();
-  for (let ray = 1; ray < 8; ray++) {
-    const angle = Math.PI + (ray * Math.PI) / 8;
-    leaf(ctx, 150 + Math.cos(angle) * 24, 384 + Math.sin(angle) * 24, angle, 7, 2.4);
+  // The thumb's mound and the palm's thumb side, full of hearts and drops in turn (staggered rows), clear of the vines.
+  const outline = new Path2D(PALM_OUTLINE);
+  const scale = ctx.getTransform().a;
+  const near = (x: number, y: number) => [THUMB_VINE, ...VINE].some((curve) => {
+    for (let t = 0; t <= 1; t += 0.05) {
+      const point = onCurve(curve, t);
+      if (Math.hypot(point.x - x, point.y - y) < 11) return true;
+    }
+    return false;
+  });
+  for (let row = 0, y = 256; y < 376; row++, y += 12.5) {
+    for (let x = 166 + (row % 2) * 7; x < 246; x += 14) {
+      if (x < 176 && y < 300) continue;
+      if (!ctx.isPointInPath(outline, (x + 6) * scale, y * scale) || !ctx.isPointInPath(outline, (x - 6) * scale, (y + 6) * scale) || near(x, y)) continue;
+      const turn = Math.sin(x * 0.37 + y * 0.23) * 0.6;
+      if ((row + Math.round(x / 14)) % 3 === 0) drop(ctx, x, y, -Math.PI / 2 + turn, 8.5, 2.5);
+      else heart(ctx, x, y, 5.8, turn);
+    }
   }
-  dot(ctx, 150, 380, 3);
-  for (const [x, y] of TRIADS) triad(ctx, x, y);
+  trail(ctx, [[168, 372], [176, 376], [184, 378]], 2.2, 1.2);
   ctx.restore();
 }
 
-/** The wrist: bands of lines and dots, a lattice between them, and a fringe hanging below. */
+/** The wrist: a bracelet of dots hanging in little scallops, large to small (the album's wrist). */
 function paintWrist(ctx: Ctx) {
   ctx.save();
   ctx.clip(new Path2D(PALM_WRIST));
-  band(ctx, 90, 210, 386, 5);
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(90, 395, 120, 9);
-  ctx.clip();
-  lattice(ctx, 90, 395, 210, 404, 5);
-  ctx.restore();
-  line(ctx, 1.1);
-  ctx.beginPath();
-  ctx.moveTo(90, 395);
-  ctx.lineTo(210, 395);
-  ctx.moveTo(90, 404);
-  ctx.lineTo(210, 404);
-  ctx.stroke();
-  for (let x = 98; x <= 202; x += 8) {
-    ctx.beginPath();
-    ctx.moveTo(x - 4, 404);
-    ctx.quadraticCurveTo(x, 413, x + 4, 404);
-    ctx.fill();
-    dot(ctx, x, 416, 0.9);
+  bands(ctx, 96, 204, [382]);
+  for (let x = 104; x <= 196; x += 11.5) {
+    dot(ctx, x, 390, 3);
+    dot(ctx, x - 4, 397, 2);
+    dot(ctx, x + 4, 397, 2);
+    dot(ctx, x, 403, 1.6);
+    dot(ctx, x + 5.75, 386, 1.2);
   }
   ctx.restore();
 }
 
-/** A clearing of skin round a motif, so that it stands out of the net behind it. */
-function clearing(ctx: Ctx, draw: () => void) {
-  ctx.save();
-  ctx.globalCompositeOperation = "destination-out";
-  ctx.fillStyle = "#000";
-  ctx.strokeStyle = "#000";
-  draw();
-  ctx.restore();
-}
-const disc = (ctx: Ctx, x: number, y: number, r: number) => dot(ctx, x, y, r);
-
 /**
- * Every motif of the henna (the clear patches are cut out after): the fingers in the fresh orange; the palm's net of fine
- * diamonds with a dot in each (the album's palm is full: nothing of it bare but the blanks the artist leaves), cleared
- * round each motif, then the motifs in the darker line with their leaves and dots in the orange.
+ * Every motif of the henna, after the album's palm (gt_album_j090): bold shapes of the fresh orange with thin lines of
+ * skin between them (no outline of another colour), the feather's heart a little darker. The skin round the letters is
+ * not cut here: it is the letters' sheet's, shown in the lamp's light only.
  */
 function paintHenna(ctx: Ctx, params: MehndiParams, colours: PalmColours) {
   ctx.fillStyle = colours.henna;
   ctx.strokeStyle = colours.henna;
   PALM_FINGERS.forEach((finger, index) => paintFinger(ctx, finger, index));
-  // The net over the palm (not the fingers: its top under their roots).
-  ctx.save();
-  ctx.clip(new Path2D(PALM_OUTLINE));
-  ctx.beginPath();
-  ctx.rect(60, 222, 190, 170);
-  ctx.clip();
-  ctx.globalAlpha = 0.8;
-  lattice(ctx, 60, 222, 250, 392, 11);
-  for (let row = 0; row * 5.5 < 170; row++) {
-    for (let column = 0; column * 11 < 190; column++) dot(ctx, 60 + column * 11 + (row % 2 ? 5.5 : 0), 222 + row * 5.5 + 2.75, row % 2 ? 0.75 : 0);
-  }
-  ctx.restore();
-  const thumb = MEHNDI_PLACES.thumb;
-  clearing(ctx, () => {
-    ctx.fillRect(60, 204, 180, 22);
-    line(ctx, 12);
-    ctx.beginPath();
-    ctx.moveTo(72, 232);
-    ctx.bezierCurveTo(66, 280, 72, 330, 96, 372);
-    ctx.stroke();
-    disc(ctx, 150, 384, 31);
-    ctx.lineWidth = 8;
-    ctx.stroke(new Path2D(FEATHER));
-    ctx.fill(new Path2D(FEATHER));
-    ctx.lineWidth = 14;
-    ctx.stroke(new Path2D(VINE));
-    disc(ctx, thumb.x, thumb.y - 6, 25);
-    disc(ctx, MEHNDI_PLACES.pinky.x, MEHNDI_PLACES.pinky.y + 4, 21);
-    for (const [x, y] of TRIADS) disc(ctx, x, y, 5.5);
-  });
-  ctx.fillStyle = colours.henna;
-  ctx.strokeStyle = colours.line;
   paintPalm(ctx);
-  paintFeather(ctx);
+  paintFeather(ctx, colours.line);
   paintVine(ctx, params.target === "vine");
-  paintSpiral(ctx);
-  flower(ctx, MEHNDI_PLACES.index.x, MEHNDI_PLACES.index.y, 8);
-  ctx.save();
-  ctx.clip(new Path2D(PALM_OUTLINE));
-  flower(ctx, MEHNDI_PLACES.pinky.x, MEHNDI_PLACES.pinky.y + 4, 9);
-  ctx.restore();
-  line(ctx, 1);
-  ctx.beginPath();
-  ctx.arc(MEHNDI_PLACES.index.x, MEHNDI_PLACES.index.y, 15, 0, TAU);
-  ctx.stroke();
+  paintThumbVine(ctx);
   paintWrist(ctx);
 }
 
-/** A thing's clear patch of skin: its box, grown, in its own frame. */
-const CLEAR_AIR = 3;
-function cutPatch(ctx: Ctx, mark: MehndiMark) {
-  const { left, right, top, bottom } = mark.box;
-  ctx.save();
-  ctx.translate(mark.x, mark.y);
-  ctx.rotate((mark.rotate * Math.PI) / 180);
-  ctx.beginPath();
-  ctx.roundRect(left - CLEAR_AIR, top - CLEAR_AIR, right - left + 2 * CLEAR_AIR, bottom - top + 2 * CLEAR_AIR, 4);
-  ctx.fill();
-  ctx.restore();
-}
+/** How wide the line of skin round each letter is (units). */
+const HALO = 2.2;
 
 /** A run of decorations: each glyph one letter, centred on its place, mirrored or half-turned about the small letters' middle. */
 function paintDecoy(ctx: Ctx, decoy: MehndiDecoy, size: number, font: string) {
@@ -590,16 +504,27 @@ export function paintPalm3d(params: MehndiParams, latin: string | null, colours:
   colour.ctx.globalCompositeOperation = "source-atop";
   colour.ctx.drawImage(henna.canvas, 0, 0);
   colour.ctx.restore();
-  // The letters on a sheet of their own, each run and the writing on its clear patch of skin: they come out only in the
-  // lamp's light (in the dark, too fine to make out; and the dark shows no patch to give a place away).
-  const letters = sheet();
-  letters.ctx.fillStyle = colours.skin;
-  for (const mark of mehndiMarks(params, latin)) cutPatch(letters.ctx, mark);
+  // The letters on a sheet of their own, each ringed with a thin line of skin (the artist draws round them, so the henna
+  // never touches a letter): they come out only in the lamp's light (in the dark, too fine to make out).
+  const ink = sheet();
   const size = mehndiDecoySize(params, latin);
-  letters.ctx.fillStyle = colours.writing;
-  letters.ctx.strokeStyle = colours.writing;
-  for (const decoy of mehndiDecoysFor(params.target)) paintDecoy(letters.ctx, decoy, size, fonts.lettering);
-  paintWriting(letters.ctx, params, latin, fonts);
+  ink.ctx.fillStyle = colours.writing;
+  ink.ctx.strokeStyle = colours.writing;
+  for (const decoy of mehndiDecoysFor(params.target)) paintDecoy(ink.ctx, decoy, size, fonts.lettering);
+  paintWriting(ink.ctx, params, latin, fonts);
+  const letters = sheet();
+  letters.ctx.setTransform(1, 0, 0, 1, 0, 0);
+  for (const radius of [HALO, HALO / 2]) {
+    for (let step = 0; step < 16; step++) {
+      const angle = (step * TAU) / 16;
+      letters.ctx.drawImage(ink.canvas, Math.cos(angle) * radius * PALM_TEXTURE_SCALE, Math.sin(angle) * radius * PALM_TEXTURE_SCALE);
+    }
+  }
+  letters.ctx.globalCompositeOperation = "source-in";
+  letters.ctx.fillStyle = colours.skin;
+  letters.ctx.fillRect(0, 0, letters.canvas.width, letters.canvas.height);
+  letters.ctx.globalCompositeOperation = "source-over";
+  letters.ctx.drawImage(ink.canvas, 0, 0);
 
   // The henna's shape (white on black) for its relief; not the letters', which would show in the dark.
   const relief = sheet();
