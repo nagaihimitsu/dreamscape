@@ -2,6 +2,8 @@
 
 `authoring/journeys/<旅行編ID>/` には、その旅行編だけで使う制作資料を置きます。旅行編IDは `content/journeys/<旅行編ID>/` と同じです。ゲームはこのフォルダを読み込みません。
 
+インド編の資料の目次（今も使うものと当時の記録の見分け）は [golden_triangle/README.md](golden_triangle/README.md) にあります。
+
 - `drafts/`：下書き・観察カードなどの作業資料
 - `research/`：調査記録
 - `terms.json`：用語と表記の台帳（使う言葉・避ける言い方・決めた資料）。書く人が見る台帳（ゲームも道具も読まない）
