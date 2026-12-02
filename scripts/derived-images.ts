@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readdirSync, rmSync, statSync, utimesSync } from
 import { readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
-import { derivedImageFile, type DerivedImageKind } from "../src/content/code-images";
+import { derivedImageFile, titleImageFile, type DerivedImageKind } from "../src/content/code-images";
 import { chooseCardPhotos, chooseCityBackdrop, choosePlacePhoto, type PhotoContent } from "../src/content/photo-choice";
 import type { TourismAsset } from "../src/content/tourism-schemas";
 import type { TravelPlace } from "../src/content/travel-schemas";
@@ -34,6 +34,11 @@ export const DERIVED_IMAGE_SETTINGS = {
   recap: { width: 840, height: 560, fit: "cover", withoutEnlargement: false, quality: 60 },
   /** A 256×256 cover crop: an album or SNS picture in 旅の記録's grids (5 to 7 a row, about 70 px on a phone) at 3× (2026-11-27; target ≤ 16 KiB). */
   thumb: { width: 256, height: 256, fit: "cover", withoutEnlargement: false, quality: 60 },
+  /**
+   * A journey's title art, at most 1080 px high (and 1920 wide), never enlarged (2026-12-02 user decision: lighter title
+   * photos; the title is a full-screen background under its tint. India's 1920×1279 368 KB photo becomes about 170 KB).
+   */
+  title: { width: 1920, height: 1080, fit: "inside", withoutEnlargement: true, quality: 68 },
 } as const satisfies Record<DerivedImageKind, { width: number; height: number; fit: "cover" | "inside"; withoutEnlargement: boolean; quality: number }>;
 
 /** Bump when the way a copy is encoded changes outside the settings. */
@@ -78,6 +83,8 @@ export function derivedImageList(input: {
   publicFiles: ReadonlyMap<string, string>;
   /** The album's and the SNS's pictures (their IDs are one namespace: sns-posts.ts), each made a `thumb`. */
   pictures?: readonly { id: string; path: string; journeyId: string }[];
+  /** Each journey's title art (its manifest's `titleArt.imagePath`), made a `title` (titleImageFile). */
+  titles?: readonly { journeyId: string; path: string }[];
 }): DerivedImage[] {
   const images = new Map<string, DerivedImage>();
   const add = (asset: TourismAsset | null, kind: DerivedImageKind) => {
@@ -98,6 +105,10 @@ export function derivedImageList(input: {
   for (const picture of input.pictures ?? []) {
     const served = derivedImageFile(picture.journeyId, picture.id, "thumb");
     if (!images.has(served)) images.set(served, { path: served, kind: "thumb", assetId: picture.id, source: requireServedFile(input.publicFiles, picture.path) });
+  }
+  for (const title of input.titles ?? []) {
+    const served = titleImageFile(title.journeyId);
+    images.set(served, { path: served, kind: "title", assetId: title.journeyId, source: requireServedFile(input.publicFiles, title.path) });
   }
   return [...images.values()];
 }

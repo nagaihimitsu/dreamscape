@@ -2,6 +2,7 @@ import { snsData, storyState } from "../content";
 import { getJourneyForCity } from "../content/journeys";
 import { SNS_HEROINE, snsCommentId, type SnsPost } from "../content/sns";
 import { meets } from "./conditions";
+import { takenThisJourney } from "./album-state";
 import type { GameState } from "./game-state-schema";
 import { cityReached } from "./round-trip";
 import { EMPTY_SNS, type SnsArrivedComment, type SnsArrivedPost, type SnsState } from "./sns-state";
@@ -9,7 +10,7 @@ import { EMPTY_SNS, type SnsArrivedComment, type SnsArrivedPost, type SnsState }
 // The SNS's rules (2026-11-26 user decisions; authoring/SNS_PLAN.md 「届き方と記録」). Pure functions on the game state: what
 // arrives is checked only at night (deliverSns: the night screen's state at 21:00, a rest at the hotel, leaving a city) and
 // once more as the journey ends, never during the day or in a scene. A post comes on the first such night after its
-// conditions hold (the heroine's, only with at least one of its photos taken); its comments come that same night and close
+// conditions hold (the heroine's, only with at least one of its photos taken in this journey: album-state.ts takenThisJourney); its comments come that same night and close
 // there, but those of `# timing: later`, which may come on any later night. `# one_of:` keeps the first of its comments to
 // come. What came is kept with its night and never changes (src/domain/sns-state.ts). Likes change nothing in the game but
 // what a writer's `liked <post>` reads.
@@ -47,10 +48,10 @@ export const arrivedComment = (state: Pick<GameState, "sns">, commentId: string)
 
 const withSns = (state: GameState, change: (sns: SnsState) => SnsState): GameState => ({ ...state, sns: change(snsOf(state)) });
 
-/** What of `post` arrives now, or null: its conditions, and for the heroine's at least one photo taken. */
+/** What of `post` arrives now, or null: its conditions, and for the heroine's at least one photo taken in this journey. */
 function postArrival(state: GameState, post: SnsPost, night: SnsNight): SnsArrivedPost | null {
   if (!meets(state, post.when)) return null;
-  const taken = new Set(state.album.map((photo) => photo.imageId));
+  const taken = takenThisJourney(state);
   const imageIds = post.author === SNS_HEROINE ? post.imageIds.filter((imageId) => taken.has(imageId)) : post.imageIds;
   if (!imageIds.length) return null;
   const likes = [...new Set(post.likes.filter((like) => meets(state, like.when)).map((like) => like.personId))];
@@ -148,7 +149,7 @@ export function snsShowsPerson(personId: string): boolean {
 export function validateSns(state: GameState): void {
   const sns = snsOf(state);
   const journeyId = getJourneyForCity(state.currentCityId)?.id;
-  const taken = new Set(state.album.map((photo) => photo.imageId));
+  const taken = takenThisJourney(state);
   const fail = () => { throw new Error("SNSの記録の参照先が見つかりません。"); };
   for (const record of sns.posts) {
     const post = snsPost(record.id);
