@@ -4866,8 +4866,8 @@
       "script": "2026-11-17_cast"
     },
     "gt_jaipur_finale_battle_pooja_007": {
-      "text": "つまりジャイプールの人間は、デリーの人の一と四分の一倍ってこと",
-      "script": "2026-11-17_cast"
+      "text": "王さまは、ふつうの人の一と四分の一倍えらいってこと。ジャイプールの人間も、デリーの人よりね",
+      "script": "2026-12-02_cast"
     },
     "gt_jaipur_finale_battle_kamla_006": {
       "text": "何が一と四分の一よ。わたしはデリーに六十年、ジャイプールにはまだ数日。それでも、あんたたちの誰より長生きしてるわ",
@@ -8489,6 +8489,350 @@
     "gt_jaipur_main_jantar_mantar_battle_divya_024": {
       "text": "十二時になったら、この日時計が、わたしの正しさを証明しますから",
       "script": "2026-11-29_cast"
+    },
+    "gt_delhi_arrive_hands_delhi_airport_girl_001": {
+      "text": "あれ、ムドラーだよ。踊りの手。わたしの習ってる踊りもね、手でお話しするの",
+      "script": "2026-12-02_cast"
+    },
+    "gt_delhi_arrive_hands_delhi_airport_girl_002": {
+      "text": "これ、なーんだ",
+      "script": "2026-12-02_cast"
+    },
+    "gt_delhi_arrive_hands_delhi_airport_girl_003": {
+      "text": "ちがうよ。くじゃく！",
+      "script": "2026-12-02_cast"
+    },
+    "gt_delhi_arrive_hands_delhi_airport_girl_004": {
+      "text": "今のは、踊りの手じゃないよ。『早く進みなさい』の手",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_morning_samir_011": {
+      "text": "車は乗り合いでも、見て回るのは、お二人で。なるほど、ロマンチックです",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_morning_padma_001": {
+      "text": "あら、見て回るのは、お二人でどうぞ。車の中だけ、四人なの",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_out_leg_padma_001": {
+      "text": "四十年前のバスにも、書いてあったわ。意味は、あのときも、誰も知らなかった",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_out_shared_padma_001": {
+      "text": "わたしたち、結婚して、ちょうど四十年なの。新婚旅行も、この道だった。今日は、あのときと同じ順番で回ってるのよ",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_out_shared_padma_002": {
+      "text": "ついてきた人がね、シークリーで、わたしのサンダルをなくしたの",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_out_shared_padma_003": {
+      "text": "結婚式のために買った、赤いの。上のモスクでは、靴を脱いで預けるでしょう。戻ったら、なかった",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_out_shared_padma_004": {
+      "text": "この人、四十年、そう言い張ってるの",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_out_shared_padma_005": {
+      "text": "ねえ、あなたたち。どっちの話を信じる？",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_out_shared_padma_006": {
+      "text": "それが、いちばんずるい答え。……でも、この人は四十年、一度もそう言ってくれなかったわ",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_out_shared_padma_007": {
+      "text": "その二枚は、サンダルを預ける前に撮ったの。だから、最後の証拠は、ちゃんと履いてるところ",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_out_shared_padma_008": {
+      "text": "……この人のを、履いたの。大きすぎて、一歩ごとに、ぱかぱか鳴るのを",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_out_shared_padma_009": {
+      "text": "今日は、決着をつけるの。四十年前と同じように預けて、同じように探す",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_gate_rukhsana_001": {
+      "text": "サミールのお客さまですね。ルクサーナです。今日のガイドをします",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_gate_rukhsana_002": {
+      "text": "入口で、ガイドだと名乗る人が来たら、この札を見せてもらってください",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_gate_rukhsana_003": {
+      "text": "見せない人は、ガイドではありません。わたしも含めて",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_gate_rukhsana_004": {
+      "text": "裏まで見るお客さまは、めずらしい。……サミールの紙には、新婚のお二人、とありました",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_gate_rukhsana_005": {
+      "text": "では、紙の中だけ、ということにしておきます",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_gate_rukhsana_006": {
+      "text": "先生の決まりです。サミールの叔父の、アンワル先生。わたしに、この仕事を仕込んだ人",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_gate_rukhsana_007": {
+      "text": "だから、最初は、お二人だけで見てきてください。わたしは、ジョーダー・バーイーの宮殿と呼ばれている所で、待っています",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_gate_rukhsana_008": {
+      "text": "最初の眺めは、お客さまのものです。話は、そのあと。……そのかわり、あとで、ちゃんと泣かせます",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_palace_rukhsana_001": {
+      "text": "おかえりなさい。最初の眺めは、お二人のものでした。……ここからは、わたしの番",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_palace_rukhsana_002": {
+      "text": "石段では、よく誰かが、人生の相談をしています。今日は、お二人が相談される側だったんですね",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_palace_rukhsana_003": {
+      "text": "ジョーダー・バーイーの宮殿、と呼ばれています",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_palace_rukhsana_004": {
+      "text": "アンベールの姫は、皇帝に嫁ぐとき、一つだけ願いました。自分の神さまに、祈り続けたい、と",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_palace_rukhsana_005": {
+      "text": "皇帝は、その願いを守った。宮殿の中に、姫の祈る場所を作らせた。そして、姫が心を開くまで、待ったのです。何年でも",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_palace_rukhsana_006": {
+      "text": "ある夜、刺客に傷を負わされた皇帝を、姫は一晩じゅう看病しました",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_palace_rukhsana_007": {
+      "text": "夜が明けたとき、皇帝は初めて、その名を呼んだ。……ジョーダー、と",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_palace_rukhsana_008": {
+      "text": "知っています。当時の記録に、その名前は出てきません。ガイドの試験にも出ました",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_palace_rukhsana_009": {
+      "text": "どこにも。……ついでに言うと、ジョーダーという名前も、当時の記録には出てきません。ガイドの試験にも出ました",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_palace_rukhsana_010": {
+      "text": "記録では、マリアム・ウッザマーニー。時代のマリアム、という称号で呼ばれています",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_palace_rukhsana_011": {
+      "text": "記録にあるのは、こうです。姫の父の王さまが、皇帝と手を結ぶために、娘を嫁がせた。サーンバルという所の、皇帝の陣で",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_palace_rukhsana_012": {
+      "text": "自分の神さまに祈り続けたのは、本当です。宮殿の中で、自分の信仰を続けることを許された",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_palace_rukhsana_013": {
+      "text": "でも、皇帝が待ったかどうか。二人が好き合っていたかどうか。それは、どこにも書いてありません。映画が、そう作りました",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_palace_rukhsana_014": {
+      "text": "たぶん、です。この中で、誰がどの建物に住んだか、はっきり書いた記録は、あまりありません",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_palace_rukhsana_015": {
+      "text": "名前の多くは、あとの人が付けました",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_palace_rukhsana_016": {
+      "text": "お客さまは、答えにお金を払います",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_palace_rukhsana_017": {
+      "text": "分からない、と言うガイドに、誰が払いますか",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_palace_rukhsana_018": {
+      "text": "……今日のお二人は、いちばん高いツアーを買ってくださったのに",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_palace_rukhsana_019": {
+      "text": "……そういうお客さまのことは、先生の決まりに、書いてありません",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_palace_rukhsana_020": {
+      "text": "伝説として。……それなら、さっきの話は、まるごと本当です。映画の中では",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_palace_rukhsana_021": {
+      "text": "わたしが？　……分かりません",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_palace_rukhsana_022": {
+      "text": "分からないことの代わりに、分かっていることを、一つ。……本当は、わたしは、こっちの方が好きなんです",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_palace_rukhsana_023": {
+      "text": "この人は、自分の名前で、命令書を出せました。自分の船を持っていて、巡礼の人をメッカへ運び、絹や香辛料を商った",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_palace_rukhsana_024": {
+      "text": "その船が、海でポルトガルに奪われたとき、息子の皇帝は怒って、港を止め、ポルトガルの町を囲ませました",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_palace_rukhsana_025": {
+      "text": "記録に、ちゃんと残っています",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_palace_rukhsana_030": {
+      "text": "うちの息子が、学校の劇で、皇帝の役をやるんです。好きだなんて台詞、言えるか、と毎晩怒っていて",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_palace_rukhsana_027": {
+      "text": "今夜は、船の話をしてやります。恋の台詞より、あの子は、こっちを覚えるかもしれない",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_palace_rukhsana_028": {
+      "text": "車は、下の木の陰ですね。わたしは、ここまで。ヴィノードさんのお母さんに、よろしく",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_guide_palace_rukhsana_029": {
+      "text": "シークリーは、狭い町です。皇帝が出ていってから、ずっと",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_shared_sandals_padma_001": {
+      "text": "この人が、今、買ったの。四十年分の弁償ですって",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_shared_sandals_padma_002": {
+      "text": "上で、四十年前と同じように、靴を預けてみたのよ。それで、分かったの",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_shared_sandals_padma_003": {
+      "text": "柱が、どれも同じに見えるの。わたしは、どの柱か覚えていたつもりだった。この人は、柱を数えていたつもりだった",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_shared_sandals_padma_004": {
+      "text": "二人とも、半分ずつ正しくて、半分ずつ間違ってたの。四十年",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_shared_sandals_padma_005": {
+      "text": "四十年かかったけどね",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_shared_sandals_padma_006": {
+      "text": "あなたの言ったとおりだったわ。両方、信じておけばよかったのよ。四十年前から",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_shared_sandals_padma_007": {
+      "text": "決着がついたら、ちょっと、さみしいわね",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_shared_sandals_padma_008": {
+      "text": "あなたたちも、来るといいわ。四十年後に。何か一つ、なくしておきなさい",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_mathri_padma_001": {
+      "text": "南の揚げ菓子とは、また違う味ね。……この人、もう三枚目よ",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_mother_door_vinod_mother_001": {
+      "text": "同じ町を、同じ日に見たかった二人。……顔を見たら、話で聞くより、よく分かった",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_mother_door_vinod_mother_002": {
+      "text": "何でも読む人だね。じゃあ、わたしの顔も、読んでごらん",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_mother_door_vinod_mother_003": {
+      "text": "一緒に旅をしている二人。……一緒に、だね",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_mother_door_vinod_mother_004": {
+      "text": "よく来たね。息子の車は、静かだったでしょう",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_mother_door_vinod_mother_005": {
+      "text": "自分で言いに来る人は、めずらしいね",
+      "script": "2026-12-02_cast"
+    },
+    "gt_agra_tour_mother_door_vinod_mother_006": {
+      "text": "次は、上がっていきなさい。食べきれないほど、食べさせるから",
+      "script": "2026-12-02_cast"
+    },
+    "gt_jaipur_cloth_shop_intro_sumitra_001": {
+      "text": "藍だよ。洗っても、すぐには落ちない。……スミトラー。サーンガーネールから、毎朝バスで布を運んでくる",
+      "script": "2026-12-02_cast"
+    },
+    "gt_jaipur_cloth_shop_intro_sumitra_002": {
+      "text": "ジャイプールのすぐそばの、刷り師の町だ。うちはチッパーの家。チャーパー、押すっていう言葉から来てる",
+      "script": "2026-12-02_cast"
+    },
+    "gt_jaipur_cloth_shop_intro_sumitra_003": {
+      "text": "チークを彫って作る。花も、蔓も、みんな版だ。押して、日に干す",
+      "script": "2026-12-02_cast"
+    },
+    "gt_jaipur_cloth_shop_intro_sumitra_004": {
+      "text": "サーンガーネールの布は、地が白い。白い地に、細かい花。年寄りは、川の水がいいから白が冴えるんだ、って言う",
+      "script": "2026-12-02_cast"
+    },
+    "gt_jaipur_cloth_shop_haggle_sumitra_001": {
+      "text": "また来たね。値段は、変わってないよ",
+      "script": "2026-12-02_cast"
+    },
+    "gt_jaipur_cloth_shop_haggle_sumitra_002": {
+      "text": "千二百。値段は、一度しか言わない",
+      "script": "2026-12-02_cast"
+    },
+    "gt_jaipur_cloth_shop_haggle_sumitra_003": {
+      "text": "版と同じだ。一度押したら、押し直せない。同じ所に二度押すと、にじむ",
+      "script": "2026-12-02_cast"
+    },
+    "gt_jaipur_cloth_shop_haggle_sumitra_004": {
+      "text": "ここは腕輪屋じゃない",
+      "script": "2026-12-02_cast"
+    },
+    "gt_jaipur_cloth_shop_haggle_sumitra_005": {
+      "text": "決まり。一回で決まる客は、気持ちがいい",
+      "script": "2026-12-02_cast"
+    },
+    "gt_jaipur_cloth_shop_haggle_sumitra_006": {
+      "text": "押してみな。一回だけ。まっすぐ",
+      "script": "2026-12-02_cast"
+    },
+    "gt_jaipur_cloth_shop_haggle_sumitra_007": {
+      "text": "傾いた花は、手で押した証拠だ",
+      "script": "2026-12-02_cast"
+    },
+    "gt_jaipur_cloth_shop_haggle_sumitra_008": {
+      "text": "値段は変えない。……安いのが欲しいなら、こっちだ",
+      "script": "2026-12-02_cast"
+    },
+    "gt_jaipur_cloth_shop_haggle_sumitra_009": {
+      "text": "八百。どこが違うか、見つけたら売る",
+      "script": "2026-12-02_cast"
+    },
+    "gt_jaipur_cloth_shop_haggle_sumitra_010": {
+      "text": "息子が、初めて一人で刷った一枚だ。同じ所に二度押した。だから、売り物にはしてない",
+      "script": "2026-12-02_cast"
+    },
+    "gt_jaipur_cloth_shop_haggle_sumitra_011": {
+      "text": "……籠に入れておいただけだ",
+      "script": "2026-12-02_cast"
+    },
+    "gt_jaipur_cloth_shop_haggle_sumitra_012": {
+      "text": "……あいつに言っておく。にじんだのを、わざわざ選んだ客がいたって",
+      "script": "2026-12-02_cast"
+    },
+    "gt_jaipur_cloth_shop_haggle_sumitra_013": {
+      "text": "最初から、そう言えばいい",
+      "script": "2026-12-02_cast"
+    },
+    "gt_jaipur_cloth_shop_haggle_sumitra_014": {
+      "text": "布は吊るしておく。値段も、そのままだ",
+      "script": "2026-12-02_cast"
     }
   }
 }

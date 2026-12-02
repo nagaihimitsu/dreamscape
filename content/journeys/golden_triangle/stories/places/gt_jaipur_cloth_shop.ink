@@ -32,18 +32,22 @@ INCLUDE modules.ink
 その指先が、爪の際まで青かった。
 # speaker: gt_sumitra
 # cutin: name
+# voice: gt_jaipur_cloth_shop_intro_sumitra_001
 藍だよ。洗っても、すぐには落ちない。……スミトラー。サーンガーネールから、毎朝バスで布を運んでくる
 # speaker: heroine
 # reaction: heroine,surprised,question
 # voice: gt_jaipur_cloth_shop_intro_002
 サーンガーネール？
 # speaker: gt_sumitra
+# voice: gt_jaipur_cloth_shop_intro_sumitra_002
 ジャイプールのすぐそばの、刷り師の町だ。うちはチッパーの家。チャーパー、押すっていう言葉から来てる
 # speaker: narrator
 台の上には、彫った木の版が並んでいた。大きな花、小さな花、細い蔓。どれも手のひらに載るほどの大きさだ。
 # speaker: gt_sumitra
+# voice: gt_jaipur_cloth_shop_intro_sumitra_003
 チークを彫って作る。花も、蔓も、みんな版だ。押して、日に干す
 # speaker: gt_sumitra
+# voice: gt_jaipur_cloth_shop_intro_sumitra_004
 サーンガーネールの布は、地が白い。白い地に、細かい花。年寄りは、川の水がいいから白が冴えるんだ、って言う
 # speaker: heroine
 # emotion: smile
@@ -75,6 +79,7 @@ INCLUDE modules.ink
     # speaker: narrator
     スミトラーの店に戻ると、軒の布が、また少し入れ替わっていた。
     # speaker: gt_sumitra
+    # voice: gt_jaipur_cloth_shop_haggle_sumitra_001
     また来たね。値段は、変わってないよ
     # speaker: narrator
     スミトラーは、この前のクルタを、もう一度軒から下ろした。
@@ -99,8 +104,10 @@ INCLUDE modules.ink
     これ、着てみたいな。……花が、ほんの少しずつ傾いてる
 }
 # speaker: gt_sumitra
+# voice: gt_jaipur_cloth_shop_haggle_sumitra_002
 千二百。値段は、一度しか言わない
 # speaker: gt_sumitra
+# voice: gt_jaipur_cloth_shop_haggle_sumitra_003
 版と同じだ。一度押したら、押し直せない。同じ所に二度押すと、にじむ
 { cond("date gt_jaipur_date_johari_bazaar"):
     # speaker: heroine
@@ -108,6 +115,7 @@ INCLUDE modules.ink
     # voice: gt_jaipur_cloth_shop_haggle_003
     宝石街の腕輪屋さんでは、少しだけ値切ってみたんですけど……
     # speaker: gt_sumitra
+    # voice: gt_jaipur_cloth_shop_haggle_sumitra_004
     ここは腕輪屋じゃない
     # speaker: heroine
     # reaction: heroine,exasperated,sweat
@@ -119,10 +127,12 @@ INCLUDE modules.ink
     # money: -1200
     # rel: affection +1
     # speaker: gt_sumitra
+    # voice: gt_jaipur_cloth_shop_haggle_sumitra_005
     決まり。一回で決まる客は、気持ちがいい
     # speaker: narrator
     スミトラーは包む前に、台の上に端切れを一枚広げた。それから花の版を一つ、{heroine_name}の手に載せた。
     # speaker: gt_sumitra
+    # voice: gt_jaipur_cloth_shop_haggle_sumitra_006
     押してみな。一回だけ。まっすぐ
     # speaker: heroine
     # emotion: serious
@@ -137,13 +147,16 @@ INCLUDE modules.ink
     # voice: gt_jaipur_cloth_shop_haggle_006
     咲いた！　……ちょっと、傾いてるけど
     # speaker: gt_sumitra
+    # voice: gt_jaipur_cloth_shop_haggle_sumitra_007
     傾いた花は、手で押した証拠だ
 * [Is there anything a little cheaper? # option: ask_cheaper # translation: もう少し安いものは、ありませんか。]
     # speaker: gt_sumitra
+    # voice: gt_jaipur_cloth_shop_haggle_sumitra_008
     値段は変えない。……安いのが欲しいなら、こっちだ
     # speaker: narrator
     スミトラーは台の下の籠から、同じ柄のクルタを一着出した。
     # speaker: gt_sumitra
+    # voice: gt_jaipur_cloth_shop_haggle_sumitra_009
     八百。どこが違うか、見つけたら売る
     # speaker: narrator
     {heroine_name}は布に顔を近づけ、花の列を、端から一輪ずつ指でたどっていった。
@@ -152,16 +165,19 @@ INCLUDE modules.ink
     # voice: gt_jaipur_cloth_shop_haggle_007
     あった。ここだけ、花がにじんで、二重になってる
     # speaker: gt_sumitra
+    # voice: gt_jaipur_cloth_shop_haggle_sumitra_010
     息子が、初めて一人で刷った一枚だ。同じ所に二度押した。だから、売り物にはしてない
     # speaker: heroine
     # voice: gt_jaipur_cloth_shop_haggle_008
     売り物にしてないのに、捨てなかったんですね
     # speaker: gt_sumitra
+    # voice: gt_jaipur_cloth_shop_haggle_sumitra_011
     ……籠に入れておいただけだ
     * * [We'll take that one. # option: take_son_print # translation: それをください。]
         # outfit: gt_kurta_block_print
         # money: -800
         # speaker: gt_sumitra
+        # voice: gt_jaipur_cloth_shop_haggle_sumitra_012
         ……あいつに言っておく。にじんだのを、わざわざ選んだ客がいたって
         # speaker: heroine
         # emotion: smile
@@ -171,6 +187,7 @@ INCLUDE modules.ink
         # outfit: gt_kurta_block_print
         # money: -1200
         # speaker: gt_sumitra
+        # voice: gt_jaipur_cloth_shop_haggle_sumitra_013
         最初から、そう言えばいい
         # speaker: narrator
         スミトラーは、にじんだ一着を籠に戻した。端切れも版も、台の上に出てこなかった。
@@ -196,5 +213,6 @@ INCLUDE modules.ink
 
 = think
 # speaker: gt_sumitra
+# voice: gt_jaipur_cloth_shop_haggle_sumitra_014
 布は吊るしておく。値段も、そのままだ
 -> END

@@ -513,7 +513,7 @@
       "creditJa": "声は(x.com/dopoiro)のAI"
     },
     {
-      "useJa": "ミーナの声",
+      "useJa": "ミーナ・ルクサーナの声",
       "titleJa": "VOICEVOX の音声ライブラリ「九州そら」",
       "author": "SSS合同会社（東北ずん子・ずんだもんプロジェクト）",
       "license": "VOICEVOX ソフトウェア利用規約 ＋ 九州そら 音声ライブラリ利用規約",
@@ -549,7 +549,7 @@
       "creditJa": "音声合成モデル『natto-z』（AivisSpeech）"
     },
     {
-      "useJa": "花嫁の祖母の声",
+      "useJa": "花嫁の祖母・ヴィノードの母の声",
       "titleJa": "VOICEVOX の音声ライブラリ「暁記ミタマ」",
       "author": "合同会社レース・ノアエ",
       "license": "VOICEVOX ソフトウェア利用規約 ＋ 暁記ミタマ 音声ライブラリ利用規約 ＋ 夜語トバリ・暁記ミタマ利用規約",
@@ -567,7 +567,7 @@
       "creditJa": "音声合成モデル『観測症』（AivisSpeech）"
     },
     {
-      "useJa": "おかみの声",
+      "useJa": "おかみ・スミトラーの声",
       "titleJa": "VOICEVOX の音声ライブラリ「No.7」",
       "author": "No.7製作委員会",
       "license": "VOICEVOX ソフトウェア利用規約 ＋ No.7 音声ライブラリ利用規約 ＋ No.7「イラスト、音声・歌声の利用規約」",
@@ -718,6 +718,24 @@
       "checkedAt": "2026-11-17",
       "url": "https://hub.aivis-project.com/aivm-models/80fe2db4-5891-4550-a3f3-dff9a91c0946",
       "creditJa": "音声合成モデル『ろてじん（匿名インタビュー風）』（AivisSpeech）"
+    },
+    {
+      "useJa": "パドマの声",
+      "titleJa": "VOICEVOX の音声ライブラリ「東北イタコ」",
+      "author": "SSS合同会社（東北ずん子・ずんだもんプロジェクト）",
+      "license": "VOICEVOX ソフトウェア利用規約 ＋ 東北イタコ 音声ライブラリ利用規約",
+      "checkedAt": "2026-12-02",
+      "url": "https://voicevox.hiroshiba.jp/product/tohoku_itako/",
+      "creditJa": "VOICEVOX:東北イタコ"
+    },
+    {
+      "useJa": "隣の列の女の子の声",
+      "titleJa": "VOICEVOX の音声ライブラリ「春歌ナナ」",
+      "author": "春歌ナナ制作チーム",
+      "license": "VOICEVOX ソフトウェア利用規約 ＋ VOICEVOX[春歌ナナ] 利用規約",
+      "checkedAt": "2026-12-02",
+      "url": "https://voicevox.hiroshiba.jp/product/haruka_nana/",
+      "creditJa": "VOICEVOX:春歌ナナ"
     }
   ],
   "authoring": {

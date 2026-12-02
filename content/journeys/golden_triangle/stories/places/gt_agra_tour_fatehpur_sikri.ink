@@ -108,6 +108,7 @@ INCLUDE modules.ink
     }
     { cond("tour gt_agra_tour_fatehpur_sikri by web"):
         # speaker: gt_samir
+        # voice: gt_agra_tour_morning_samir_011
         車は乗り合いでも、見て回るのは、お二人で。なるほど、ロマンチックです
     - else:
         # speaker: gt_samir
@@ -188,6 +189,7 @@ INCLUDE modules.ink
     乗り合いって、もっと黙って乗るものだと思ってた。……中も、ご一緒ですか？
     # speaker: gt_padma
     # cutin: name
+    # voice: gt_agra_tour_morning_padma_001
     あら、見て回るのは、お二人でどうぞ。車の中だけ、四人なの
 }
 -> END
@@ -235,6 +237,7 @@ HORN OK PLEASE。
 その OK は、運転手の数だけ説があります。父の説と、わたしの説も違います
 { cond("tour gt_agra_tour_fatehpur_sikri by web"):
     # speaker: gt_padma
+    # voice: gt_agra_tour_out_leg_padma_001
     四十年前のバスにも、書いてあったわ。意味は、あのときも、誰も知らなかった
     # speaker: gt_sundar
     # cutin: name
@@ -374,24 +377,29 @@ HORN OK PLEASE。
 # speaker: narrator
 畑が続きはじめたころ、後ろの席のパドマが、前の座席の背に身を乗り出した。
 # speaker: gt_padma
+# voice: gt_agra_tour_out_shared_padma_001
 わたしたち、結婚して、ちょうど四十年なの。新婚旅行も、この道だった。今日は、あのときと同じ順番で回ってるのよ
 # speaker: gt_sundar
 順番を決めたのは、彼女だ。わたしは、四十年前も今日も、ついていくだけ
 # speaker: gt_padma
+# voice: gt_agra_tour_out_shared_padma_002
 ついてきた人がね、シークリーで、わたしのサンダルをなくしたの
 # speaker: heroine
 # reaction: heroine,surprised,question
 # voice: gt_agra_tour_out_shared_001
 サンダル、ですか？
 # speaker: gt_padma
+# voice: gt_agra_tour_out_shared_padma_003
 結婚式のために買った、赤いの。上のモスクでは、靴を脱いで預けるでしょう。戻ったら、なかった
 # speaker: gt_sundar
 なくしてはいない。君が、預けた場所を間違えたんだ。わたしは、ちゃんと柱を数えていた
 # speaker: gt_padma
+# voice: gt_agra_tour_out_shared_padma_004
 この人、四十年、そう言い張ってるの
 # speaker: narrator
 スンダルも、負けずに身を乗り出した。前の座席の背に、白髪の頭が二つ並ぶ。
 # speaker: gt_padma
+# voice: gt_agra_tour_out_shared_padma_005
 ねえ、あなたたち。どっちの話を信じる？
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
@@ -401,6 +409,7 @@ HORN OK PLEASE。
     # set: gt_agra_tour_shared_both
     # rel: affection +1
     # speaker: gt_padma
+    # voice: gt_agra_tour_out_shared_padma_006
     それが、いちばんずるい答え。……でも、この人は四十年、一度もそう言ってくれなかったわ
     # speaker: heroine
     # reaction: heroine,teasing,music
@@ -412,6 +421,7 @@ HORN OK PLEASE。
     # speaker: gt_sundar
     いない。写真もない。フィルムが、あと二枚しか残っていなかった
     # speaker: gt_padma
+    # voice: gt_agra_tour_out_shared_padma_007
     その二枚は、サンダルを預ける前に撮ったの。だから、最後の証拠は、ちゃんと履いてるところ
     # speaker: heroine
     # voice: gt_agra_tour_out_shared_004
@@ -422,6 +432,7 @@ HORN OK PLEASE。
     # speaker: narrator
     夫婦が、そろって一瞬だまった。
     # speaker: gt_padma
+    # voice: gt_agra_tour_out_shared_padma_008
     ……この人のを、履いたの。大きすぎて、一歩ごとに、ぱかぱか鳴るのを
     # speaker: gt_sundar
     わたしは裸足で、焼けた石の上を、バスまで。足の裏の皮が、新婚旅行のあいだに、全部むけた
@@ -431,6 +442,7 @@ HORN OK PLEASE。
     なくした話より、そっちの方が、ずっと大事な話に聞こえます
 -
 # speaker: gt_padma
+# voice: gt_agra_tour_out_shared_padma_009
 今日は、決着をつけるの。四十年前と同じように預けて、同じように探す
 # speaker: gt_sundar
 四十年ぶりの、現場検証だ
@@ -523,24 +535,29 @@ HORN OK PLEASE。
 首から下げた札には、写真と、役所の印。
 # speaker: gt_rukhsana
 # cutin: name
+# voice: gt_agra_tour_guide_gate_rukhsana_001
 サミールのお客さまですね。ルクサーナです。今日のガイドをします
 # speaker: narrator
 彼女は首の札を持ち上げて表を見せ、裏返して裏も見せた。政府の許可を受けたガイドの証だという。
 # speaker: gt_rukhsana
+# voice: gt_agra_tour_guide_gate_rukhsana_002
 入口で、ガイドだと名乗る人が来たら、この札を見せてもらってください
 # speaker: gt_rukhsana
+# voice: gt_agra_tour_guide_gate_rukhsana_003
 見せない人は、ガイドではありません。わたしも含めて
 # speaker: heroine
 # reaction: heroine,teasing,music
 # voice: gt_agra_tour_guide_gate_001
 ルクサーナさんは、表も裏も見せてくれましたね
 # speaker: gt_rukhsana
+# voice: gt_agra_tour_guide_gate_rukhsana_004
 裏まで見るお客さまは、めずらしい。……サミールの紙には、新婚のお二人、とありました
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
 # voice: gt_agra_tour_guide_gate_002
 それは、サミールさんの紙の中だけです
 # speaker: gt_rukhsana
+# voice: gt_agra_tour_guide_gate_rukhsana_005
 では、紙の中だけ、ということにしておきます
 # speaker: narrator
 ルクサーナは、首の札の後ろから、もう一枚、角の丸くなった厚紙を抜き出した。
@@ -550,14 +567,17 @@ HORN OK PLEASE。
 # letter: card
 一、最初の眺めに、声を混ぜるな。
 # speaker: gt_rukhsana
+# voice: gt_agra_tour_guide_gate_rukhsana_006
 先生の決まりです。サミールの叔父の、アンワル先生。わたしに、この仕事を仕込んだ人
 # speaker: gt_rukhsana
+# voice: gt_agra_tour_guide_gate_rukhsana_007
 だから、最初は、お二人だけで見てきてください。わたしは、ジョーダー・バーイーの宮殿と呼ばれている所で、待っています
 # speaker: heroine
 # reaction: heroine,surprised,question
 # voice: gt_agra_tour_guide_gate_003
 ガイドさんなのに、最初は、ついてこないんですか？
 # speaker: gt_rukhsana
+# voice: gt_agra_tour_guide_gate_rukhsana_008
 最初の眺めは、お客さまのものです。話は、そのあと。……そのかわり、あとで、ちゃんと泣かせます
 # speaker: heroine
 # emotion: smile
@@ -579,12 +599,14 @@ HORN OK PLEASE。
 # speaker: narrator
 宮殿の並ぶ方へ戻ると、四角い中庭の入口で、ルクサーナが待っていた。
 # speaker: gt_rukhsana
+# voice: gt_agra_tour_guide_palace_rukhsana_001
 おかえりなさい。最初の眺めは、お二人のものでした。……ここからは、わたしの番
 { cond("battle gt_agra_main_fatehpur_sikri_battle"):
     # speaker: heroine
     # voice: gt_agra_tour_guide_palace_001
     町のことより先に、石段で会った人のことを、話したくなっちゃいます。自分の家を建てている人で
     # speaker: gt_rukhsana
+    # voice: gt_agra_tour_guide_palace_rukhsana_002
     石段では、よく誰かが、人生の相談をしています。今日は、お二人が相談される側だったんですね
 }
 # speaker: narrator
@@ -594,6 +616,7 @@ HORN OK PLEASE。
 # speaker: narrator
 この町で、いちばん大きな宮殿だという。
 # speaker: gt_rukhsana
+# voice: gt_agra_tour_guide_palace_rukhsana_003
 ジョーダー・バーイーの宮殿、と呼ばれています
 # speaker: narrator
 壁の一角に、祈りの場所らしい小さな壁龕があった。
@@ -602,12 +625,16 @@ HORN OK PLEASE。
 # speaker: narrator
 話し方が、さっきまでと違う。先生の口調を、そのまま借りてきたような声だった。
 # speaker: gt_rukhsana
+# voice: gt_agra_tour_guide_palace_rukhsana_004
 アンベールの姫は、皇帝に嫁ぐとき、一つだけ願いました。自分の神さまに、祈り続けたい、と
 # speaker: gt_rukhsana
+# voice: gt_agra_tour_guide_palace_rukhsana_005
 皇帝は、その願いを守った。宮殿の中に、姫の祈る場所を作らせた。そして、姫が心を開くまで、待ったのです。何年でも
 # speaker: gt_rukhsana
+# voice: gt_agra_tour_guide_palace_rukhsana_006
 ある夜、刺客に傷を負わされた皇帝を、姫は一晩じゅう看病しました
 # speaker: gt_rukhsana
+# voice: gt_agra_tour_guide_palace_rukhsana_007
 夜が明けたとき、皇帝は初めて、その名を呼んだ。……ジョーダー、と
 # speaker: narrator
 # pause: 700
@@ -633,27 +660,35 @@ HORN OK PLEASE。
 ルクサーナは、目元をショールの端で押さえた。それから、思いがけないほど普通の声で言った。
 { cond("date gt_agra_date_mariam_tomb"):
     # speaker: gt_rukhsana
+    # voice: gt_agra_tour_guide_palace_rukhsana_008
     知っています。当時の記録に、その名前は出てきません。ガイドの試験にも出ました
 - else:
     # speaker: gt_rukhsana
+    # voice: gt_agra_tour_guide_palace_rukhsana_009
     どこにも。……ついでに言うと、ジョーダーという名前も、当時の記録には出てきません。ガイドの試験にも出ました
     # speaker: gt_rukhsana
     # term: gt_term_mariam_uz_zamani
+    # voice: gt_agra_tour_guide_palace_rukhsana_010
     記録では、マリアム・ウッザマーニー。時代のマリアム、という称号で呼ばれています
 }
 # speaker: gt_rukhsana
 # term: gt_term_akbar
+# voice: gt_agra_tour_guide_palace_rukhsana_011
 記録にあるのは、こうです。姫の父の王さまが、皇帝と手を結ぶために、娘を嫁がせた。サーンバルという所の、皇帝の陣で
 # speaker: gt_rukhsana
+# voice: gt_agra_tour_guide_palace_rukhsana_012
 自分の神さまに祈り続けたのは、本当です。宮殿の中で、自分の信仰を続けることを許された
 # speaker: gt_rukhsana
+# voice: gt_agra_tour_guide_palace_rukhsana_013
 でも、皇帝が待ったかどうか。二人が好き合っていたかどうか。それは、どこにも書いてありません。映画が、そう作りました
 # speaker: heroine
 # voice: gt_agra_tour_guide_palace_006
 じゃあ、ここは、ジョーダーさんじゃなくて、マリアムさんの宮殿なんですね
 # speaker: gt_rukhsana
+# voice: gt_agra_tour_guide_palace_rukhsana_014
 たぶん、です。この中で、誰がどの建物に住んだか、はっきり書いた記録は、あまりありません
 # speaker: gt_rukhsana
+# voice: gt_agra_tour_guide_palace_rukhsana_015
 名前の多くは、あとの人が付けました
 # speaker: heroine
 # reaction: heroine,exasperated,sweat
@@ -665,16 +700,20 @@ HORN OK PLEASE。
 # letter: card
 三、分からない、と言うな。
 # speaker: gt_rukhsana
+# voice: gt_agra_tour_guide_palace_rukhsana_016
 お客さまは、答えにお金を払います
 # speaker: gt_rukhsana
+# voice: gt_agra_tour_guide_palace_rukhsana_017
 分からない、と言うガイドに、誰が払いますか
 # speaker: gt_rukhsana
+# voice: gt_agra_tour_guide_palace_rukhsana_018
 ……今日のお二人は、いちばん高いツアーを買ってくださったのに
 # speaker: narrator
 ルクサーナは、こちらを見た。言いにくいことを先に言ってしまった人の顔だった。
 * [We paid for you, not for an answer. # option: paid_for_you # translation: 払ったのは、答えにじゃなくて、あなたにです。]
     # rel: trust +1
     # speaker: gt_rukhsana
+    # voice: gt_agra_tour_guide_palace_rukhsana_019
     ……そういうお客さまのことは、先生の決まりに、書いてありません
     # speaker: heroine
     # reaction: heroine,teasing,music
@@ -683,6 +722,7 @@ HORN OK PLEASE。
 * [Then tell us the legend as a legend. # option: legend_as_legend # translation: それなら、伝説は、伝説として聞かせてください。]
     # rel: affection +1
     # speaker: gt_rukhsana
+    # voice: gt_agra_tour_guide_palace_rukhsana_020
     伝説として。……それなら、さっきの話は、まるごと本当です。映画の中では
     # speaker: heroine
     # emotion: smile
@@ -691,6 +731,7 @@ HORN OK PLEASE。
 * [What do you think she felt? # option: what_she_felt # translation: あなたは、彼女がどう思っていたと思いますか。]
     # rel: trust +1
     # speaker: gt_rukhsana
+    # voice: gt_agra_tour_guide_palace_rukhsana_021
     わたしが？　……分かりません
     # speaker: narrator
     # emotion: surprised
@@ -701,12 +742,16 @@ HORN OK PLEASE。
     今、言いましたね。三行目
 -
 # speaker: gt_rukhsana
+# voice: gt_agra_tour_guide_palace_rukhsana_022
 分からないことの代わりに、分かっていることを、一つ。……本当は、わたしは、こっちの方が好きなんです
 # speaker: gt_rukhsana
+# voice: gt_agra_tour_guide_palace_rukhsana_023
 この人は、自分の名前で、命令書を出せました。自分の船を持っていて、巡礼の人をメッカへ運び、絹や香辛料を商った
 # speaker: gt_rukhsana
+# voice: gt_agra_tour_guide_palace_rukhsana_024
 その船が、海でポルトガルに奪われたとき、息子の皇帝は怒って、港を止め、ポルトガルの町を囲ませました
 # speaker: gt_rukhsana
+# voice: gt_agra_tour_guide_palace_rukhsana_025
 記録に、ちゃんと残っています
 # speaker: heroine
 # reaction: heroine,surprised,sparkle
@@ -719,8 +764,10 @@ HORN OK PLEASE。
     名前は、あとから違うのを付けられちゃったけど、船のことは、本人のまま残ってるんだ
 }
 # speaker: gt_rukhsana
+# voice: gt_agra_tour_guide_palace_rukhsana_030
 うちの息子が、学校の劇で、皇帝の役をやるんです。好きだなんて台詞、言えるか、と毎晩怒っていて
 # speaker: gt_rukhsana
+# voice: gt_agra_tour_guide_palace_rukhsana_027
 今夜は、船の話をしてやります。恋の台詞より、あの子は、こっちを覚えるかもしれない
 # speaker: heroine
 # reaction: heroine,teasing,music
@@ -731,12 +778,14 @@ HORN OK PLEASE。
 # speaker: narrator
 ただ、しまう手つきが、来たときより少しだけ雑だった。
 # speaker: gt_rukhsana
+# voice: gt_agra_tour_guide_palace_rukhsana_028
 車は、下の木の陰ですね。わたしは、ここまで。ヴィノードさんのお母さんに、よろしく
 # speaker: heroine
 # reaction: heroine,surprised,question
 # voice: gt_agra_tour_guide_palace_014
 お知り合いなんですか？
 # speaker: gt_rukhsana
+# voice: gt_agra_tour_guide_palace_rukhsana_029
 シークリーは、狭い町です。皇帝が出ていってから、ずっと
 -> END
 
@@ -764,16 +813,20 @@ HORN OK PLEASE。
 # voice: gt_agra_tour_shared_sandals_001
 あ、赤い！
 # speaker: gt_padma
+# voice: gt_agra_tour_shared_sandals_padma_001
 この人が、今、買ったの。四十年分の弁償ですって
 # speaker: gt_sundar
 弁償じゃない。記念だ
 # speaker: gt_padma
+# voice: gt_agra_tour_shared_sandals_padma_002
 上で、四十年前と同じように、靴を預けてみたのよ。それで、分かったの
 # speaker: gt_padma
+# voice: gt_agra_tour_shared_sandals_padma_003
 柱が、どれも同じに見えるの。わたしは、どの柱か覚えていたつもりだった。この人は、柱を数えていたつもりだった
 # speaker: gt_sundar
 どこから数えはじめたかを、覚えていなかった
 # speaker: gt_padma
+# voice: gt_agra_tour_shared_sandals_padma_004
 二人とも、半分ずつ正しくて、半分ずつ間違ってたの。四十年
 {
 - cond("flag gt_agra_tour_shared_barefoot"):
@@ -790,9 +843,11 @@ HORN OK PLEASE。
     # voice: gt_agra_tour_shared_sandals_003
     見ていた人がいなくても、もう一回、二人で行けば、確かめられるんですね
     # speaker: gt_padma
+    # voice: gt_agra_tour_shared_sandals_padma_005
     四十年かかったけどね
 - cond("flag gt_agra_tour_shared_both"):
     # speaker: gt_padma
+    # voice: gt_agra_tour_shared_sandals_padma_006
     あなたの言ったとおりだったわ。両方、信じておけばよかったのよ。四十年前から
     # speaker: heroine
     # reaction: heroine,teasing,music
@@ -800,6 +855,7 @@ HORN OK PLEASE。
     ずるい答えで、よかった
 - else:
     # speaker: gt_padma
+    # voice: gt_agra_tour_shared_sandals_padma_007
     決着がついたら、ちょっと、さみしいわね
 }
 # speaker: heroine
@@ -808,6 +864,7 @@ HORN OK PLEASE。
 同じけんかの続きを、四十年たって、一緒に確かめに来るの……なんだか、いいな
 # speaker: gt_padma
 # reaction: heroine,shy,blush
+# voice: gt_agra_tour_shared_sandals_padma_008
 あなたたちも、来るといいわ。四十年後に。何か一つ、なくしておきなさい
 # speaker: heroine
 # reaction: heroine,surprised_big,sweat
@@ -853,6 +910,7 @@ HORN OK PLEASE。
 でも、この香り、好き。ちょっと薬草みたいで、口の中がすっとする
 { cond("tour gt_agra_tour_fatehpur_sikri by web"):
     # speaker: gt_padma
+    # voice: gt_agra_tour_mathri_padma_001
     南の揚げ菓子とは、また違う味ね。……この人、もう三枚目よ
     # speaker: gt_sundar
     四十年ぶりの現場検証は、お腹がすくんだ
@@ -938,6 +996,7 @@ HORN OK PLEASE。
 - cond("flag gt_agra_tour_she_answered"):
     # speaker: gt_vinod_mother
     # cutin: name
+    # voice: gt_agra_tour_mother_door_vinod_mother_001
     同じ町を、同じ日に見たかった二人。……顔を見たら、話で聞くより、よく分かった
     # speaker: narrator
     ヴィノードが、少し照れくさそうに訳した。
@@ -948,6 +1007,7 @@ HORN OK PLEASE。
 - cond("flag gt_agra_tour_told_reader"):
     # speaker: gt_vinod_mother
     # cutin: name
+    # voice: gt_agra_tour_mother_door_vinod_mother_002
     何でも読む人だね。じゃあ、わたしの顔も、読んでごらん
     # speaker: narrator
     ヴィノードが、少し照れくさそうに訳した。
@@ -958,6 +1018,7 @@ HORN OK PLEASE。
 - cond("flag gt_agra_tour_told_traveling"):
     # speaker: gt_vinod_mother
     # cutin: name
+    # voice: gt_agra_tour_mother_door_vinod_mother_003
     一緒に旅をしている二人。……一緒に、だね
     # speaker: narrator
     ヴィノードが、少し照れくさそうに訳した。
@@ -968,6 +1029,7 @@ HORN OK PLEASE。
 - else:
     # speaker: gt_vinod_mother
     # cutin: name
+    # voice: gt_agra_tour_mother_door_vinod_mother_004
     よく来たね。息子の車は、静かだったでしょう
     # speaker: narrator
     ヴィノードが、少し照れくさそうに訳した。
@@ -982,6 +1044,7 @@ HORN OK PLEASE。
 # speaker: narrator
 ヴィノードが訳し終える前に、母は笑って、彼女の両手を包んだ。言葉の半分は、もう届いていたらしい。
 # speaker: gt_vinod_mother
+# voice: gt_agra_tour_mother_door_vinod_mother_005
 自分で言いに来る人は、めずらしいね
 # speaker: heroine
 # reaction: heroine,shy,blush
@@ -992,6 +1055,7 @@ HORN OK PLEASE。
 # speaker: narrator
 帰りの車の分だという。それから、こちらに向き直って、もう一言足した。
 # speaker: gt_vinod_mother
+# voice: gt_agra_tour_mother_door_vinod_mother_006
 次は、上がっていきなさい。食べきれないほど、食べさせるから
 # speaker: narrator
 ヴィノードが、肩をすくめた。訳さなくても、分かった。

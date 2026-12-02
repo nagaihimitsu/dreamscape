@@ -37,10 +37,12 @@ INCLUDE modules.ink
 隣の列から、くすっと笑う声がした。仕切りのベルトの向こうで、十歳くらいの女の子がこちらを見上げている。
 # speaker: gt_delhi_airport_girl
 # term: gt_term_mudra
+# voice: gt_delhi_arrive_hands_delhi_airport_girl_001
 あれ、ムドラーだよ。踊りの手。わたしの習ってる踊りもね、手でお話しするの
 # speaker: narrator
 女の子は片手を上げ、親指と薬指の先をくっつけて、ほかの指をまっすぐにそろえた。
 # speaker: gt_delhi_airport_girl
+# voice: gt_delhi_arrive_hands_delhi_airport_girl_002
 これ、なーんだ
 # speaker: heroine
 # reaction: heroine,surprised,sweat
@@ -48,6 +50,7 @@ INCLUDE modules.ink
 えっ。えっと……キツネ？
 # speaker: gt_delhi_airport_girl
 # term: gt_term_peacock
+# voice: gt_delhi_arrive_hands_delhi_airport_girl_003
 ちがうよ。くじゃく！
 # speaker: narrator
 女の子が手首をくるりと返すと、そろえた指が、ふわりと揺れた。
@@ -58,6 +61,7 @@ INCLUDE modules.ink
 # speaker: narrator
 並んでいた祖母らしい人が女の子の肩をたたき、てのひらで小さく前をあおいだ。列が進んでいる。
 # speaker: gt_delhi_airport_girl
+# voice: gt_delhi_arrive_hands_delhi_airport_girl_004
 今のは、踊りの手じゃないよ。『早く進みなさい』の手
 # speaker: narrator
 女の子は手を振って、祖母と窓口のほうへ進んでいった。
