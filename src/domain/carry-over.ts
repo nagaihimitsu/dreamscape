@@ -15,7 +15,7 @@ export const pastBattleIds = (state: Pick<GameState, "pastBattleIds">): readonly
 
 /**
  * The new journey `fresh` with what `finished` collected: its photos first (in the order taken, with where and when they
- * were taken then), then any `fresh` already has; its terms the same way; and the quizzes it and the journeys before it played.
+ * were taken then, marked `earlier`: the heroine's posts of the new journey do not use them), then any `fresh` already has; its terms the same way; and the quizzes it and the journeys before it played.
  */
 export function carryOver(finished: GameState, fresh: GameState): GameState {
   const photos = new Set(finished.album.map((photo) => photo.imageId));
@@ -23,7 +23,7 @@ export function carryOver(finished: GameState, fresh: GameState): GameState {
   const battles = union(pastBattleIds(finished), finished.battleRecords.map((record) => record.battleId), pastBattleIds(fresh));
   return {
     ...fresh,
-    album: [...finished.album, ...fresh.album.filter((photo) => !photos.has(photo.imageId))],
+    album: [...finished.album.map((photo) => ({ ...photo, earlier: true as const })), ...fresh.album.filter((photo) => !photos.has(photo.imageId))],
     ...(glossary.length ? { glossary } : {}),
     ...(battles.length ? { pastBattleIds: battles } : {}),
   };

@@ -5,6 +5,7 @@ import {
   allStorage, expect, expectError, journeyCatalog, ops, playUntil, readOfflineStore, savedGame, test as base, tier,
   type Locator, type Page,
 } from "./helpers";
+import { titleImageFile } from "../../src/content/code-images";
 import { listSha, readOfflineList, type OfflineFile, type OfflineList } from "../../src/offline/list";
 import { formatOfflineSize } from "../../src/offline/sizes";
 import { OFFLINE_CACHE, offlineKey, stateKey } from "../../src/offline/state";
@@ -48,7 +49,7 @@ const downloads = (server: DistServer) => server.requests.filter(isDownload);
 const LIST_ASK: DistRequest = { path: "offline-files.json", search: "?dreamscape-offline=list", range: null };
 /** A photo of Milano's own that the title does not show (a test serves other bytes for it). */
 function milanoPhoto(list: OfflineList): OfflineFile {
-  const shown = journeyCatalog().journeys.flatMap((journey) => journey.titleArt ? [journey.titleArt.imagePath] : []);
+  const shown = journeyCatalog().journeys.flatMap((journey) => journey.titleArt ? [journey.titleArt.imagePath, titleImageFile(journey.id)] : []);
   return list.journeys[MILANO].find(([path]) => path.endsWith(".webp") && !shown.includes(path))!;
 }
 
