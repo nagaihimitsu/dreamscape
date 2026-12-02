@@ -21,7 +21,7 @@ describe("「もう一度この旅を」 keeps what was collected (carry-over.ts
     } as GameState;
     const start = { ...fresh(), album: [{ ...photo, day: 1 }, { ...photo, imageId: "y" }], glossary: ["b", "c"] };
     const next = carryOver(finished, start);
-    expect(next.album.map((item) => [item.imageId, item.day])).toEqual([["x", 3], ["y", 3]]);
+    expect(next.album.map((item) => [item.imageId, item.day, item.earlier])).toEqual([["x", 3, true], ["y", 3, undefined]]);
     expect(next.glossary).toEqual(["a", "b", "c"]);
     expect(pastBattleIds(next)).toEqual([first.id, second.id]);
     expect(next).toMatchObject({ revision: start.revision, completedCityIds: [], battleRecords: [] });

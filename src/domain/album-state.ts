@@ -17,8 +17,17 @@ export const albumPhotoSchema = z.object({
   minute: z.number().int().min(540).max(1980),
   placeId: stableContentId,
   storyId: storyAddressSchema,
+  /**
+   * Taken in an earlier journey and kept by 「もう一度この旅を」 (carry-over.ts, 2026-12-02 user decision): the album shows
+   * it, but the heroine's posts use only the photos of this journey (sns.ts). Taking it again in this journey clears it.
+   */
+  earlier: z.literal(true).optional(),
 }).strict();
 export type AlbumPhoto = z.infer<typeof albumPhotoSchema>;
+
+/** The images of the album taken in this journey (not kept from an earlier one: `earlier`). */
+export const takenThisJourney = (state: { album: readonly AlbumPhoto[] }): Set<string> =>
+  new Set(state.album.filter((photo) => !photo.earlier).map((photo) => photo.imageId));
 
 /** The album in the order the photos were taken; an image is in it once at most. */
 export const albumSchema = z.array(albumPhotoSchema)
