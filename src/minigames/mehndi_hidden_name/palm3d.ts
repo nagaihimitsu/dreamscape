@@ -1,5 +1,5 @@
 import {
-  AmbientLight, CanvasTexture, DirectionalLight, LinearFilter, Mesh, MeshStandardMaterial, OrthographicCamera, PlaneGeometry, Scene, ShaderChunk, SpotLight,
+  AmbientLight, CanvasTexture, DirectionalLight, LinearFilter, Mesh, MeshLambertMaterial, OrthographicCamera, PlaneGeometry, Scene, ShaderChunk, SpotLight,
   SRGBColorSpace, WebGLRenderer, type Texture,
 } from "three";
 import { PALM_H, PALM_W } from "./pattern";
@@ -27,7 +27,7 @@ const KNUCKLE_Y = 214;
 const CURL_MAX = 0.0062;
 /** Light in the dark: the night's (only just shows the broad lines), the lamp's, and how bright the writing's glint goes. */
 const NIGHT = { ambient: 0.16, moon: 0.32 };
-const LAMP_LIGHT = 3.2;
+const LAMP_LIGHT = 3.5;
 
 /** What the 3D palm wears (pattern.ts's painting). */
 export interface Palm3dPainting { colour: HTMLCanvasElement; letters: HTMLCanvasElement; relief: HTMLCanvasElement; glow: HTMLCanvasElement }
@@ -75,7 +75,7 @@ function reliefHeights(colour: HTMLCanvasElement, columns: number, rows: number)
       const x = column * STEP;
       const y = row * STEP;
       const body = Math.sqrt(Math.min(1, field[row * columns + column] * 1.15));
-      const shape = 5 * mound(x, y, 212, 330, 42) ** 2 + 3 * mound(x, y, 86, 318, 34) ** 2 + 2 * mound(x, y, 150, 222, 70) ** 2 - 4.5 * mound(x, y, 148, 292, 52) ** 2;
+      const shape = 3 * mound(x, y, 212, 330, 42) ** 2 + 1.8 * mound(x, y, 86, 318, 34) ** 2 + 1.2 * mound(x, y, 150, 222, 70) ** 2 - 2.2 * mound(x, y, 148, 292, 52) ** 2;
       heights[row * columns + column] = body * (THICKNESS + shape * body);
     }
   }
@@ -126,9 +126,9 @@ export function createPalm3d(canvas: HTMLCanvasElement, painting: Palm3dPainting
     uPool: { value: [20, 35] as [number, number] },
     uCurl: { value: 0 },
   };
-  const material = new MeshStandardMaterial({
-    map, bumpMap: bump, bumpScale: 0.6, emissiveMap: glow, emissive: 0xffffff, emissiveIntensity: 0, roughness: 0.58, metalness: 0,
-    transparent: true, alphaTest: 0.02,
+  // Matt, as the album's flat colours: the lamp adds no white sheen over the henna.
+  const material = new MeshLambertMaterial({
+    map, bumpMap: bump, bumpScale: 0.25, emissiveMap: glow, emissive: 0xffffff, emissiveIntensity: 0, transparent: true, alphaTest: 0.02,
   });
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
@@ -176,9 +176,13 @@ export function createPalm3d(canvas: HTMLCanvasElement, painting: Palm3dPainting
     render({ x, y, r, lamp: on, glint, curl }) {
       // The pool: full within r, fading out to 1.75 times it (the stylesheet's), from a lamp that leans in.
       const reach = Math.max(1, r * 1.75);
-      lamp.position.set(x + reach * LAMP_LEAN.x, -y + reach * LAMP_LEAN.y, LAMP_HEIGHT);
+      // It leans in from the upper right by a little (never more, however wide the pool opens: the find lights the whole palm evenly).
+      const lean = Math.min(reach, 60);
+      // The wider the pool, the higher the lamp: the find lights the whole palm evenly, fingertips and all.
+      const height = Math.max(LAMP_HEIGHT, reach * 1.3);
+      lamp.position.set(x + lean * LAMP_LEAN.x, -y + lean * LAMP_LEAN.y, height);
       lamp.target.position.set(x, -y, 0);
-      lamp.angle = Math.min(Math.PI / 2 - 0.01, Math.atan(reach / LAMP_HEIGHT));
+      lamp.angle = Math.min(Math.PI / 2 - 0.01, Math.atan(reach / height));
       lamp.penumbra = 1 - 1 / 1.75;
       lamp.intensity = LAMP_LIGHT * on;
       material.emissiveIntensity = glint * on;

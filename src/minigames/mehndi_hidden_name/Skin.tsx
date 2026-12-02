@@ -107,11 +107,12 @@ function usePainting(params: MehndiParams, latin: string | null, picture: string
     const style = getComputedStyle(element);
     const named = (name: string, fallback: string) => style.getPropertyValue(name).trim() || fallback;
     const colours: PalmColours = {
-      skin: named("--mehndi-hidden-name-skin-fill", "#efc6a8"),
-      crease: named("--mehndi-hidden-name-crease-line", "#c99677"),
-      henna: named("--mehndi-hidden-name-henna-fill", "#c4541c"),
-      line: named("--mehndi-hidden-name-ink-line", "#8f3f17"),
-      writing: named("--mehndi-hidden-name-writing-fill", "#7a3010"),
+      skin: named("--mehndi-hidden-name-skin-fill", "#fbe0cc"),
+      outline: named("--mehndi-hidden-name-outline-line", "#6b2413"),
+      crease: named("--mehndi-hidden-name-crease-line", "#d9a587"),
+      henna: named("--mehndi-hidden-name-henna-fill", "#dc5a17"),
+      deep: named("--mehndi-hidden-name-ink-line", "#b93c14"),
+      writing: named("--mehndi-hidden-name-writing-fill", "#c24712"),
     };
     const fonts: PalmFonts = { lettering: "\"Fasol SP Demo\", \"Noto Sans JP\", sans-serif", sans: named("--ds-font-sans", "sans-serif") };
     const loading = document.fonts
