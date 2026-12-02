@@ -624,6 +624,15 @@
         "assets/minigames/gt_mg_baraat_drummer_rest.webp",
         "assets/minigames/gt_mg_baraat_paw.webp"
       ]
+    },
+    {
+      "noteJa": "Dreamscape のために作者が作った、ミニゲーム「地図の値段」のラージューの4つの姿（背を向ける・振り返る・胸を張る・目が泳ぐ。Gemini で作った。自作の絵）",
+      "paths": [
+        "assets/minigames/gt_mg_raju_back.webp",
+        "assets/minigames/gt_mg_raju_peek.webp",
+        "assets/minigames/gt_mg_raju_boast.webp",
+        "assets/minigames/gt_mg_raju_wobble.webp"
+      ]
     }
   ]
 }

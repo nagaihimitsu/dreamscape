@@ -34,6 +34,14 @@
   25% { transform: translate(-6%, -2%) scaleX(-1); opacity: 1; }
   100% { transform: translateX(-110%) scaleX(-1); opacity: 0; }
 }
+/* His back and his peek as pictures of their own (art.raju_back, art.raju_peek): drawn facing away already, so not flipped. */
+.mg-raju-haggle[data-look="turn"] .mg-raju-haggle-raju[data-pose] { transform: translateX(-24%) scale(0.88); }
+.mg-raju-haggle[data-look="peek"] .mg-raju-haggle-raju[data-pose] { transform: translateX(-24%) scale(0.88); }
+.mg-raju-haggle[data-away] .mg-raju-haggle-raju[data-pose] { animation-name: mg-raju-haggle-off-drawn-away; }
+@keyframes mg-raju-haggle-off-drawn-away {
+  25% { transform: translate(-6%, -2%); opacity: 1; }
+  100% { transform: translateX(-110%); opacity: 0; }
+}
 @keyframes mg-raju-haggle-boast { from { transform: translateY(0) scale(1.03) rotate(2deg); } to { transform: translateY(-4%) scale(1.05) rotate(3deg); } }
 @keyframes mg-raju-haggle-fidget { from { transform: translateX(-2%) rotate(-5deg); } to { transform: translateX(2%) rotate(-1deg); } }
 @keyframes mg-raju-haggle-hop { from { transform: translateY(0); } to { transform: translateY(-5%); } }
