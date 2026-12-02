@@ -292,7 +292,7 @@
 届いた声（ヒロインの4行）：2026-12-02に、zip（`india_heroine_voice_add8_bundle1_0001-0004`。中に `india_heroine_voice_add8_0001-0004.zip`。WAV・48kHz・モノラル・16bit）で届いたが、zip が途中で切れていて、取り出せたのは3本。
 
 - 3本（`gt_agra_date_confession_039`・`_040`・`gt_agra_tour_morning_013`）を MP3（48kHz・モノラル・80kbps、ピークを -1 dB にそろえた）にして `content/journeys/golden_triangle/public/assets/voice/` に置き、`voice:tag` で `# voice:` を付け（2行、1ファイル。`gt_agra_tour_morning_013` は前からの札のまま、声を差し替えた）、`recorded.json` に記録しました（3本）。
-- 付けていない声：`gt_agra_tour_out_shared_006`（4本目。zip が切れていて、最後の約2万3千バイトが足りず取り出せなかった）。もう一度送ってもらったら付けます。`voice:changes` の録り直しに残っています。
+- 4本目の `gt_agra_tour_out_shared_006` は、zip が切れていて取り出せなかったので、同じ日に送り直してもらった（`india_heroine_voice_add8_bundle1_0001-0004_2`。前の3本は中身が同じ）。同じ形の MP3 にして、前の声と差し替え、`recorded.json` に記録しました（札は前からのまま）。これで4行とも届き、`voice:changes` の録り直しは、VOICEVOX 待ちのプージャーの1行だけです。
 
 ## 名前のために書き直した行
 
