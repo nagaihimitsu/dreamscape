@@ -422,6 +422,60 @@
       ]
     },
     {
+      "noteJa": "Dreamscape のために作者が描いた、ゴーヴィンドの立ち絵（自作の絵）",
+      "paths": [
+        "assets/characters/gt_govind/neutral.webp"
+      ]
+    },
+    {
+      "noteJa": "Dreamscape のために作者が描いた、ラフィークの立ち絵（自作の絵）",
+      "paths": [
+        "assets/characters/gt_rafiq/neutral.webp"
+      ]
+    },
+    {
+      "noteJa": "Dreamscape のために作者が描いた、スミトラーの立ち絵（自作の絵）",
+      "paths": [
+        "assets/characters/gt_sumitra/neutral.webp"
+      ]
+    },
+    {
+      "noteJa": "Dreamscape のために作者が描いた、ルクサーナの立ち絵（自作の絵）",
+      "paths": [
+        "assets/characters/gt_rukhsana/neutral.webp"
+      ]
+    },
+    {
+      "noteJa": "Dreamscape のために作者が描いた、パドマの立ち絵（自作の絵）",
+      "paths": [
+        "assets/characters/gt_padma/neutral.webp"
+      ]
+    },
+    {
+      "noteJa": "Dreamscape のために作者が描いた、スンダルの立ち絵（自作の絵）",
+      "paths": [
+        "assets/characters/gt_sundar/neutral.webp"
+      ]
+    },
+    {
+      "noteJa": "Dreamscape のために作者が描いた、ヴィノードの母の立ち絵（自作の絵）",
+      "paths": [
+        "assets/characters/gt_vinod_mother/neutral.webp"
+      ]
+    },
+    {
+      "noteJa": "Dreamscape のために作者が描いた、隣の列の女の子の立ち絵（自作の絵）",
+      "paths": [
+        "assets/characters/gt_delhi_airport_girl/neutral.webp"
+      ]
+    },
+    {
+      "noteJa": "Dreamscape のために作者が描いた、入国審査官の立ち絵（自作の絵）",
+      "paths": [
+        "assets/characters/gt_delhi_immigration_officer/neutral.webp"
+      ]
+    },
+    {
       "noteJa": "Dreamscape のために作った品物のイラスト（自作の絵）",
       "paths": [
         "assets/items/gt_agra_anwar_petha.webp",
