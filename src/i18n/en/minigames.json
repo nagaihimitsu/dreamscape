@@ -182,9 +182,6 @@
   "ふふ、": "Hehe… ",
   "そこでもないよ。次も外れたら、教えちゃうね": "Not there either. If you miss again, I’ll tell you.",
   "このへん、かな": "Somewhere around here, maybe.",
-  "それは字じゃなくて、飾り。似てるでしょ": "That’s not a letter, it’s a decoration. It looks similar, right?",
-  "字の形をまねた飾り。よく見ると、少し違うの": "A decoration that copies the shape of letters. Look closely, it’s a little different.",
-  "ファルハーナさんの遊び心かな。字みたいな線、あちこちにあるね": "Maybe it’s Farhana’s playfulness. There are letter-like lines all over.",
   "ふふ……どうかな": "Hehe… who knows?",
   "……さあ、どうでしょう": "…Well, I wonder.",
   "あ、そこは……ううん、なんでもない": "Oh, that’s… no, never mind.",
@@ -455,5 +452,5 @@
   "探しに行く": "Go and look for her",
   "扉を押して彼女を探す（名前を呼んでも、待ってもいい）": "Tap doors to look for her (you can call her name, or just wait)",
   "Tab で扉を選び、Enter・Space で開ける": "Tab to pick a door, Enter / Space to open",
-  "指でなぞって灯りを動かし、模様にまぎれた文字を見つけて押す（文字に似せた飾りもある）": "Drag your finger to move the lamp, find the letter hidden in the pattern, and tap it (some decorations look like letters)"
+  "指でなぞって灯りを動かし、模様にまぎれた文字を見つけて押す": "Drag your finger to move the lamp, find the letters hidden in the pattern, and tap them"
 }
