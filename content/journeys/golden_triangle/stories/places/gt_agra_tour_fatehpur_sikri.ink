@@ -1049,14 +1049,16 @@ HORN OK PLEASE。
     # speaker: narrator
     それから、しばらく誰も話さなかった。後ろの席から、寝息が二つ、重なって聞こえはじめた。
 - else:
-    # speaker: narrator
-    それから、しばらく誰も話さなかった。{heroine_name}のまぶたが、ゆっくりと下りてくる。
     { cond("couple"):
         # speaker: narrator
-        # photo: gt_album_a062 # photo_caption: 帰りの車、こつんと落ちる頭
+        # photo: gt_album_a062 # photo_caption: 静かな帰りの車
+        それから、しばらく誰も話さなかった。{heroine_name}のまぶたが、ゆっくりと下りてくる。
+        # speaker: narrator
         # stand: close
         頭が、こちらの肩に、こつんと落ちた。
     - else:
+        # speaker: narrator
+        それから、しばらく誰も話さなかった。{heroine_name}のまぶたが、ゆっくりと下りてくる。
         # speaker: narrator
         # photo: gt_album_a063 # photo_caption: 窓ガラスに、こつん
         頭が、窓ガラスに、こつんと当たった。

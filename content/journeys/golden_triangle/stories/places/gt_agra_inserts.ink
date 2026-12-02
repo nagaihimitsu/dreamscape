@@ -17,11 +17,11 @@ INCLUDE modules.ink
 # speaker: gt_samir
 # recall: gt_album_d078
 # voice: gt_agra_arrive_reel_samir_001
+# photo: gt_album_a006 # photo_caption: 携帯と見比べるサミール # photo_with: gt_samir
 失礼ですが……デリーの階段井戸の動画の方ですよね？　最後の、『きゃー？』の
 # speaker: heroine
 # reaction: heroine,surprised_big,interrobang
 # voice: gt_agra_arrive_reel_001
-# photo: gt_album_a006 # photo_caption: 階段井戸の動画、アーグラまで # photo_with: gt_samir
 な、なんで知ってるんですか！
 # speaker: narrator
 デリーの階段井戸で撮った、怖い動画だ。最後に、彼女の質問みたいな悲鳴が入っている。

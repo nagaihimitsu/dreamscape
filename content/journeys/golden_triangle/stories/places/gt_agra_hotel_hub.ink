@@ -20,10 +20,10 @@ INCLUDE modules.ink
 寝台の上では、タオルで折った白鳥が二羽、くちばしを寄せ合い、首でハートを描いている。
 # speaker: gt_samir
 # cutin: name
-# photo: gt_album_a002 # photo_caption: ハネムーン・スペシャルの白鳥 # photo_with: gt_samir
 # voice: gt_agra_arrival_samir_001
 ハネムーン・スペシャルです！
 # speaker: narrator
+# photo: gt_album_a002 # photo_caption: 胸を張るサミールと、白鳥の寝台 # photo_with: gt_samir
 サミールは胸を張った。
 # speaker: narrator
 # pause: 700

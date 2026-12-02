@@ -309,7 +309,7 @@ INCLUDE modules.ink
 # speaker: heroine
 漬物、無事に飛びますように
 
-// アマン：式の夜明け、片付いた会場の隅で、椅子で眠る祖母。旅を終えたときに届く。
+// アマン：式の夜明け、片付いた会場の隅で、椅子に座る祖母。旅を終えたときに届く。
 === gt_post_jaipur_aman_dawn ===
 # post: gt_aman
 # images: gt_sns_aman_dawn
@@ -319,7 +319,7 @@ INCLUDE modules.ink
 
 = kamla
 # speaker: gt_kamla
-寝てない。目を閉じて、聞いてた。
+寝てない。座って、聞いてた。
 
 = heroine
 # speaker: heroine

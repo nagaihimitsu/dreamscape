@@ -305,10 +305,10 @@ INCLUDE modules.ink
 # speaker: heroine
 # reaction: heroine,surprised_big,interrobang
 # voice: gt_jaipur_finale_001
-# photo: gt_album_j117 # photo_caption: 桃色のサリーが跳ねた # photo_with: gt_kamla
 カ、カムラさん！？　踊ってる……！
 # speaker: enemy
 # voice: gt_jaipur_finale_battle_kamla_002
+# photo: gt_album_j117 # photo_caption: 桃色のサリーが跳ねた # photo_with: gt_kamla
 踊るわよ。孫の行列だもの。あんたも来なさい
 # speaker: heroine
 # reaction: heroine,worried,sweat
