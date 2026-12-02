@@ -23,22 +23,15 @@ import { t } from "../../i18n";
 // explored; the real writing catches the light now and then (a glint, the tell); and her hand is the hot and cold: with
 // the lamp near the writing her fingers curl in and she teases once (「ふふ……どうかな」: she knows what is written), or, in
 // the branch where she does not know (FARHANA), she leans in (「ん？　そこ、何か……」); the lamp held long on another
-// place, 「そこ、じっと見すぎ」 once. Round 4 (2026-11-17, the user: 「既存のものではかんたんすぎる」): in place of round 3's
-// curls at the five other places (loops and dots: the name alone was in the thin Fasol SP hand, and showed from afar),
-// runs of decorations that look like letters lie across the fingers, the palm and above the wrist (marks.ts): each mark a
-// Fasol SP letter or two laid over each other, mirrored or turned, drawn as text from the font in the name's colour and at
-// the name's size, lit only, never glinting, read as no word. Pointing at one (a tap on it, or the lamp held still on it)
-// points at the place it belongs to: her word about decorations, a dashed ring round that run, her teasing face (a second
-// run of a place already wrong: the same, though the look does not count the place again). The writing is pointed at on
-// its letters too (its box), not only near its place. Drag to move the lamp (it rides a little above a finger, so the
-// finger does not hide what it lights), tap to point. A wrong thing or place: her word by it, her teasing face and a
-// dashed ring (the look goes on); her words follow the wrong things pointed at (the dashed rings), whichever places they
-// belong to: at the second she warns, and from the third on she only hints the area (a dotted ring round it for a moment,
-// 「このへん、かな」): the find is always the player's. The six places are buttons for Tab and the screen reader (the
-// decorations are part of the picture: a key points at what lies at the place, the run there if there is one); a pointer
+// place, 「そこ、じっと見すぎ」 once. Round 4's letter-like decorations (2026-11-17) were taken out on 2026-12-02 (the
+// user: 「偽の名前は消していいです」): the writing alone is letters, lit only. It is pointed at on its letters too (its box),
+// not only near its place. Drag to move the lamp (it rides a little above a finger, so the
+// finger does not hide what it lights), tap to point. A wrong place: her word by it, her teasing face and a
+// dashed ring (the look goes on); her words follow the wrong places pointed at (the dashed rings): at the second she warns, and from the third on she only hints the area (a dotted ring round it for a moment,
+// 「このへん、かな」): the find is always the player's. The six places are buttons for Tab and the screen reader; a pointer
 // hits them by where it lands. Finding the writing is the one moment of impact: a short stop, the pool
 // opening over the whole palm, the writing aglow, her surprised face, stars from it (the host's juice). With the use's
-// art (`art.palm`, `art.lamp`), those pictures in place of the painted hand and the drawn lamp; the writing and the decorations are
+// art (`art.palm`, `art.lamp`), those pictures in place of the painted hand and the drawn lamp; the writing is
 // drawn by the game either way.
 
 /** The hand's units (the field keeps this shape: 5 wide to 7 high). */
@@ -46,7 +39,7 @@ const W = PALM_W;
 const H = PALM_H;
 /** On a small palm, a finger's reach is at least this (px): a 44px target, the nearest place taken. */
 const FINGER_HIT_PX = 22;
-/** And a finger is on a decoration (or the writing) this near its box (px): the smallest run about 45px across with it. */
+/** And a finger is on the writing this near its box (px). */
 const MARK_TAP_PX = 16;
 /** Her hot and cold comes again at most once in this (her lines: lines.ts). */
 const TELL_AGAIN_MS = 3500;
@@ -103,7 +96,7 @@ const loadPicture = (src: string) => new Promise<HTMLImageElement | undefined>((
 
 /**
  * Her palm painted for this play (pattern.ts), once the writing's fonts are in: the colours from skin.css's names, the
- * name and the decorations in Fasol SP Demo (its @font-face is skin.css's), FARHANA in the game's face.
+ * name in Fasol SP Demo (its @font-face is skin.css's), FARHANA in the game's face.
  */
 function usePainting(params: MehndiParams, latin: string | null, picture: string | undefined, host: RefObject<HTMLElement | null>) {
   const [painting, setPainting] = useState<ReturnType<typeof paintPalm3d> | null>(null);
@@ -122,7 +115,7 @@ function usePainting(params: MehndiParams, latin: string | null, picture: string
     };
     const fonts: PalmFonts = { lettering: "\"Fasol SP Demo\", \"Noto Sans JP\", sans-serif", sans: named("--ds-font-sans", "sans-serif") };
     const loading = document.fonts
-      ? [document.fonts.load(`16px ${fonts.lettering}`, `abcdefghijklmnopqrstuvwxyz${latin ?? ""}`), document.fonts.load(`bold 10px ${fonts.sans}`, "FARHANA")]
+      ? [document.fonts.load(`16px ${fonts.lettering}`, latin ?? "a"), document.fonts.load(`bold 10px ${fonts.sans}`, "FARHANA")]
       : [];
     void Promise.all([Promise.allSettled(loading), picture ? loadPicture(picture) : Promise.resolve(undefined)]).then(([, image]) => {
       if (!gone) setPainting(paintPalm3d(params, latin, colours, fonts, image));
@@ -228,7 +221,7 @@ const mehndiFieldFor = (tuning: MehndiTuning) => function MehndiField({ params, 
     restAt: number; restX: number; restY: number;
   } | null>(null);
   const latin = names.playerLatin ?? null;
-  /** The things that can be pointed at by themselves: the runs of decorations drawn and the writing (for the frames too). */
+  /** The things that can be pointed at by themselves: the writing (for the frames too). */
   const marks = useMemo(() => mehndiMarks(params, latin), [params.target, params.text, latin]);
   const marksRef = useRef(marks);
   marksRef.current = marks;
@@ -248,12 +241,11 @@ const mehndiFieldFor = (tuning: MehndiTuning) => function MehndiField({ params, 
    */
   const [said, setSaid] = useState<{ x: number; y: number; textJa: string; at: number; forMs: number; about: string; hint?: boolean } | null>(null);
   /**
-   * The wrong things and places pointed at by hand (each once: their dashed rings), what the look's latest search pointed
-   * at (the effect below reads it once), and how many words about decorations she has said (they come in turn).
+   * The wrong places pointed at by hand (each once: their dashed rings), and what the look's latest search pointed at (the
+   * effect below reads it once).
    */
   const [pointedAt, setPointedAt] = useState<MehndiPointedAt[]>([]);
   const lastPointed = useRef<MehndiPointed | null>(null);
-  const decoyWords = useRef(0);
   const clockMs = useRef(0);
   /**
    * Her hand's hot and cold: whether the lamp is near the writing and since when, when the lamp last moved, when she last
@@ -305,7 +297,7 @@ const mehndiFieldFor = (tuning: MehndiTuning) => function MehndiField({ params, 
   };
   // The lamp's flame flickers a little (the pool's edge breathes; not with less motion); her word fades on the play's
   // clock; a finger's lamp shows a moment after it goes down, and resting still over a thing or a place it aims there; the
-  // lamp a moment near the writing, or held long on a decoration or another place, brings her hot and cold again and again
+  // lamp a moment near the writing, or held long on another place, brings her hot and cold again and again
   // (TELL_AGAIN_MS apart).
   useEffect(() => frames((ms) => {
     clockMs.current = ms;
@@ -325,14 +317,11 @@ const mehndiFieldFor = (tuning: MehndiTuning) => function MehndiField({ params, 
       if (on && on.spot !== target) tell("linger", ms);
     }
   }), [frames, still]);
-  // Her answer to a wrong thing or place, by it: her word about decorations (in turn) or about the pattern there, her
-  // warning, or her hint (「このへん、かな」 over a dotted ring round the writing's area; the lamp stays where the player
+  // Her answer to a wrong place, by it: her word about the pattern there, her warning, or her hint (「このへん、かな」 over a dotted ring round the writing's area; the lamp stays where the player
   // pointed). Which of them is lines.ts's (mehndiAnswer): by the wrong things pointed at so far (`count`: the dashed
   // rings), and whether this one is new (`fresh`) or one pointed at again.
   const say = (hit: MehndiPointed, pointed: { count: number; fresh: boolean }) => {
-    const decoration = hit.mark !== null && hit.mark.id !== MEHNDI_WRITING_MARK;
-    const answer = mehndiAnswer(MEHNDI_SPOTS[hit.spot], decoration, pointed, tuning.hintAfter, decoyWords.current);
-    if (answer.decoyWord) decoyWords.current += 1;
+    const answer = mehndiAnswer(MEHNDI_SPOTS[hit.spot], pointed, tuning.hintAfter);
     const where = answer.hint ? MEHNDI_PLACES[params.target] : hit.mark ?? MEHNDI_PLACES[MEHNDI_SPOTS[hit.spot]];
     setSaid({
       x: where.x, y: where.y, textJa: answer.textJa, at: clockMs.current, forMs: mehndiSaidMs(answer.textJa), about: pointedKey(hit)!,
@@ -367,10 +356,8 @@ const mehndiFieldFor = (tuning: MehndiTuning) => function MehndiField({ params, 
   }, [searches]); // each place pointed at once
 
   /**
-   * Points at a thing or a place (marks.ts decides what that does: mehndiPointing): the look's search of its place; or,
-   * for a wrong place the look has already counted, a new wrong thing in it (her answer and her teasing face, as for any
-   * wrong thing: a player cannot see which place a decoration belongs to) or one pointed at again (her word again, or her
-   * hint once she has warned: never a dead press). A new wrong thing or place is remembered for its dashed ring. The
+   * Points at the writing or a place (marks.ts decides what that does: mehndiPointing): the look's search of its place;
+   * or, for a wrong place pointed at again, her word again (or her hint once she has warned: never a dead press). A new wrong thing or place is remembered for its dashed ring. The
    * second tap of a double tap (the same thing again while her word about it still shows) changes nothing: her word, or
    * her hint, stays to be read.
    */
@@ -454,8 +441,7 @@ const mehndiFieldFor = (tuning: MehndiTuning) => function MehndiField({ params, 
   };
 
   const painting = usePainting(params, latin, art.palm, palm);
-  // The writing ringed once found; the wrong things and places pointed at, each with a dashed ring (a decoration's round
-  // the decoration); her hint's ring for a moment.
+  // The writing ringed once found; the wrong places pointed at, each with a dashed ring; her hint's ring for a moment.
   const shownWriting = ending?.kind === "found";
   const wrongs = mehndiWrongRings(params.target, view.searched, pointedAt, marks);
   const ring = mehndiWritingRing(params.target);
@@ -491,7 +477,7 @@ const mehndiFieldFor = (tuning: MehndiTuning) => function MehndiField({ params, 
         )}
         {shownWriting && <span ref={writingRing} className="mg-mehndi-hidden-name-mark-ring" data-writing aria-hidden="true"
           style={{ ...share(ring), width: across(ring.diameter) }} />}
-        {/* Her hint's ring: round the writing's area, as wide as marks.ts says (no decoration inside it). */}
+        {/* Her hint's ring: round the writing's area, as wide as marks.ts says. */}
         {said?.hint && <span key={`hint-${said.at}`} className="mg-mehndi-hidden-name-hint-ring" style={{ ...share(hintRing), width: across(hintRing.diameter) }}
           aria-hidden="true" />}
         {said && (
@@ -505,9 +491,8 @@ const mehndiFieldFor = (tuning: MehndiTuning) => function MehndiField({ params, 
           <button key={spot} type="button" className="mg-mehndi-hidden-name-spot" data-testid={`minigame-spot-${index}`}
             aria-disabled={!live || undefined} aria-label={MEHNDI_PLACES[spot].labelJa} style={share(MEHNDI_PLACES[spot])}
             onFocus={(event) => onFocus(event, spot)} onClick={() => {
-              // Keys point at what lies at the place, where the lamp came by Tab: the run of decorations on it, if one
-              // lies there (her word is then about what the lamp shows; 2026-11-17 review: she said 「孔雀の羽だけ」 with a
-              // run lit under the focus ring), else the place itself. Pointed at again: her word again, never a dead press.
+              // Keys point at the place, where the lamp came by Tab (the writing, if it lies there). Pointed at again: her
+              // word again, never a dead press.
               if (!live) return;
               const at = mehndiPointAt(marks, MEHNDI_PLACES[spot].x, MEHNDI_PLACES[spot].y);
               pointAt(at?.spot === index ? at : { spot: index, mark: null });

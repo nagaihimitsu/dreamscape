@@ -153,7 +153,7 @@ export function createPalm3d(canvas: HTMLCanvasElement, painting: Palm3dPainting
       .replace("#include <common>", "#include <common>\nuniform vec2 uLamp;\nuniform vec2 uPool;\nuniform sampler2D uLetters;\nvarying vec2 vField;\nfloat bumpKeep = 1.0;")
       // The henna's relief stays under the letters' patches of skin (in the dark no patch shows), but flat where they show.
       .replace("#include <bumpmap_pars_fragment>", ShaderChunk.bumpmap_pars_fragment.replace("return vec2( dBx, dBy );", "return vec2( dBx, dBy ) * bumpKeep;"))
-      // The letters over the henna, only in the lamp's pool (the decorations and the writing alike).
+      // The letters over the henna, only in the lamp's pool (the writing).
       .replace("#include <map_fragment>", `#include <map_fragment>
         float pool = 1.0 - smoothstep(uPool.x, uPool.y, distance(vField, uLamp));
         vec4 letter = texture2D(uLetters, vMapUv);

@@ -1,4 +1,4 @@
-import { MEHNDI_PLACES, MEHNDI_WRITING, mehndiDecoyGlyphs, mehndiDecoySize, mehndiDecoysFor, type MehndiDecoy } from "./marks";
+import { MEHNDI_PLACES, MEHNDI_WRITING } from "./marks";
 import type { MehndiParams } from "./rules";
 import { WRITING_BASELINE, writingSize } from "./writing";
 
@@ -11,8 +11,8 @@ import { WRITING_BASELINE, writingSize } from "./writing";
 // leaves down to the wrist, the spiral at the thumb's base, flowers, trails of dots, and bands, lattice and fringe round
 // the wrist. The places the look counts (marks.ts) are still these motifs, where they were.
 //
-// The letter-like decorations and the writing are painted on a sheet of their own, each letter ringed with a thin line of
-// skin (the henna never touches it: in place of the old vine and feather gaps, for every run alike), which the 3D palm
+// The writing is painted on a sheet of its own, each letter ringed with a thin line of
+// skin (the henna never touches it: in place of the old vine and feather gaps, in its rooms), which the 3D palm
 // shows only in the lamp's light: in the dark there is no letter to see. Nothing is random: the same lines every time. Browser
 // only (a canvas): the story checks never load it.
 
@@ -29,7 +29,7 @@ export interface PalmColours {
   line: string;
   writing: string;
 }
-/** The fonts of the writing (Fasol SP Demo for a name and the decorations; the game's face for FARHANA). */
+/** The fonts of the writing (Fasol SP Demo for a name; the game's face for FARHANA). */
 export interface PalmFonts { lettering: string; sans: string }
 
 /** A finger's bar (Skin.tsx's MEHNDI_FINGERS): turned about (cx, cy); `tip`: how far the fingertip is dyed. */
@@ -404,32 +404,6 @@ function paintHenna(ctx: Ctx, params: MehndiParams, colours: PalmColours) {
 /** How wide the line of skin round each letter is (units). */
 const HALO = 2.2;
 
-/** A run of decorations: each glyph one letter, centred on its place, mirrored or half-turned about the small letters' middle. */
-function paintDecoy(ctx: Ctx, decoy: MehndiDecoy, size: number, font: string) {
-  const fontSize = size * decoy.scale;
-  ctx.save();
-  ctx.translate(decoy.x, decoy.y);
-  ctx.rotate((decoy.rotate * Math.PI) / 180);
-  ctx.font = `${fontSize}px ${font}`;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "alphabetic";
-  for (const glyph of mehndiDecoyGlyphs(decoy)) {
-    const x = glyph.x * fontSize;
-    ctx.save();
-    if (glyph.turn === "mirror") {
-      ctx.translate(2 * x, 0);
-      ctx.scale(-1, 1);
-    } else if (glyph.turn === "half") {
-      ctx.translate(x, 0);
-      ctx.rotate(Math.PI);
-      ctx.translate(-x, 0);
-    }
-    ctx.fillText(glyph.letter, x, fontSize * WRITING_BASELINE);
-    ctx.restore();
-  }
-  ctx.restore();
-}
-
 /**
  * The writing at the target (docs/13 2.10): the player's name in Latin letters in the Fasol SP hand (drawn as text, never
  * HTML), squeezed into its room if it must be; or the illegible mark (a top line and curls: no letters of any script are
@@ -480,8 +454,8 @@ function sheet(): { canvas: HTMLCanvasElement; ctx: Ctx } {
 }
 
 /**
- * Her palm, painted: `colour` the hand with its henna (transparent round the hand); `letters` the decorations and the
- * writing on nothing (shown only in the lamp's light);
+ * Her palm, painted: `colour` the hand with its henna (transparent round the hand); `letters` the writing on
+ * nothing (shown only in the lamp's light);
  * `relief` the henna's and the letters' shapes in white on black (they catch the lamp a little); `writing` the writing
  * alone in its colour on nothing, and `glow` in white on black (where it glints). With the use's own picture of the palm (`picture`, loaded), that picture
  * in place of the painted hand and henna.
@@ -507,10 +481,8 @@ export function paintPalm3d(params: MehndiParams, latin: string | null, colours:
   // The letters on a sheet of their own, each ringed with a thin line of skin (the artist draws round them, so the henna
   // never touches a letter): they come out only in the lamp's light (in the dark, too fine to make out).
   const ink = sheet();
-  const size = mehndiDecoySize(params, latin);
   ink.ctx.fillStyle = colours.writing;
   ink.ctx.strokeStyle = colours.writing;
-  for (const decoy of mehndiDecoysFor(params.target)) paintDecoy(ink.ctx, decoy, size, fonts.lettering);
   paintWriting(ink.ctx, params, latin, fonts);
   const letters = sheet();
   letters.ctx.setTransform(1, 0, 0, 1, 0, 0);
