@@ -434,6 +434,12 @@
       ]
     },
     {
+      "noteJa": "Dreamscape のために作者が描いた、スミトラーの立ち絵（自作の絵）",
+      "paths": [
+        "assets/characters/gt_sumitra/neutral.webp"
+      ]
+    },
+    {
       "noteJa": "Dreamscape のために作った品物のイラスト（自作の絵）",
       "paths": [
         "assets/items/gt_agra_anwar_petha.webp",
