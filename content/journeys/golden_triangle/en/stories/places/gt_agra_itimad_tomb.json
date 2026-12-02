@@ -1,0 +1,358 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "who": "narrator",
+      "ja": "電動リキシャでヤムナー川の橋を渡ると、町の音が一段遠くなった。対岸の道は細く、牛がのんびり横切っていく。",
+      "en": "When your electric rickshaw crossed the bridge over the Yamuna, the sounds of the town grew more distant. The road on the far bank was narrow, and a cow crossed it slowly."
+    },
+    {
+      "who": "heroine",
+      "ja": "川を一本越えただけで、急に静か。タージの近くの賑やかさが、うそみたい",
+      "en": "Just across one river, and it's suddenly quiet. The busy streets near the Taj feel like a lie."
+    },
+    {
+      "who": "narrator",
+      "ja": "門の前の露店で、水と、焼いたとうもろこしを売っている。客は、ほとんどいない。",
+      "en": "At a stall in front of the gate, they sold water and roasted corn. There were hardly any customers."
+    },
+    {
+      "who": "narrator",
+      "ja": "門をくぐると、庭の奥に白い墓廟が座っていた。タージよりずっと小さい。",
+      "en": "Through the gate, a white tomb sat at the back of the garden. It was much smaller than the Taj."
+    },
+    {
+      "who": "narrator",
+      "ja": "けれど、壁一面に、色のついた石で模様が描かれている。",
+      "en": "But the walls were covered with patterns drawn in colored stone."
+    },
+    {
+      "who": "heroine",
+      "ja": "あ……模様が、絵の具じゃない。石がはめ込んであるんだ。花も、瓶も、ぜんぶ石",
+      "en": "Oh... the patterns aren't paint. They're stones set into the wall. The flowers, the bottles, all of it is stone."
+    },
+    {
+      "who": "narrator",
+      "ja": "近づくほど細かくなる模様に、{heroine_name}の歩幅が小さくなる。窓には、石の格子がはまっていた。",
+      "en": "The closer you got, the finer the patterns became, and {heroine_name}'s steps grew smaller. In the windows were lattices made of stone."
+    },
+    {
+      "who": "heroine",
+      "ja": "格子を通った光が、床に模様を作ってる。石なのに、レースみたい",
+      "en": "The light through the lattice makes patterns on the floor. It's stone, but it looks like lace."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女はガイドブックを開き、この墓の説明を探した。見出しの横に、小さく通称が書いてある。",
+      "en": "She opened her guidebook and looked for the entry on this tomb. Next to the heading, a nickname was written in small letters."
+    },
+    {
+      "who": "heroine",
+      "ja": "通称、ベビー・タージ、だって。かわいい名前。……確かに、タージを小さくしたみたいだもんね",
+      "en": "The nickname is “Baby Taj.” What a cute name. ...It does look like a small Taj."
+    },
+    {
+      "who": "narrator",
+      "ja": "庭の隅のニームの木の下で、白髪の女性が一人、布の手提げを膝に置いて座っていた。その目が、こちらを向いた気がした。",
+      "en": "Under a neem tree in the corner of the garden, a white-haired woman sat with a cloth bag on her knees. You felt her eyes turn toward you."
+    },
+    {
+      "who": "narrator",
+      "ja": "庭の奥の白い墓廟は、大きくはない。けれど近づくほど、壁一面に色の石の模様が浮かび上がってくる。",
+      "en": "The white tomb at the back of the garden was not big. But the closer you got, the more the patterns of colored stone appeared across the walls."
+    },
+    {
+      "who": "heroine",
+      "ja": "わあ……これが『ベビー・タージ』だね。名前どおり、かわいい",
+      "en": "Wow... So this is the “Baby Taj.” It's cute, just like the name."
+    },
+    {
+      "who": "gt_vimla",
+      "ja": "ベビーではありません！",
+      "en": "It is not a baby!"
+    },
+    {
+      "who": "narrator",
+      "ja": "ニームの木陰から、サリー姿の女性が立ち上がった。",
+      "en": "From the shade of the neem tree, a woman in a sari stood up."
+    },
+    {
+      "who": "narrator",
+      "ja": "白髪をきっちり結い、布の手提げを肩にかけている。",
+      "en": "Her white hair was tied neatly, and a cloth bag hung from her shoulder."
+    },
+    {
+      "who": "narrator",
+      "ja": "手提げから、紙の束がのぞいていた。",
+      "en": "A bundle of papers stuck out of the bag."
+    },
+    {
+      "who": "enemy",
+      "ja": "ヴィムラーです。ヒンディー語の教師を三十八年。今は、この墓の名誉回復をしています",
+      "en": "I'm Vimla. I was a Hindi teacher for thirty-eight years. Now I work to restore the honor of this tomb."
+    },
+    {
+      "who": "heroine",
+      "ja": "め、名誉回復……？",
+      "en": "R-restore its honor...?"
+    },
+    {
+      "who": "enemy",
+      "ja": "この墓は、誰の赤ちゃんでもない。娘が、亡くなった両親のために建てたものです。それを『タージの赤ちゃん』だなんて",
+      "en": "This tomb is nobody's baby. A daughter built it for her dead parents. And people call it “the Taj's baby.”"
+    },
+    {
+      "who": "narrator",
+      "ja": "ヴィムラーは紙の束から一枚を抜き、ペンと一緒に、クリップボードごと差し出した。観光局宛ての請願書。",
+      "en": "Vimla pulled a sheet from the bundle and held it out on a clipboard, with a pen. It was a petition to the tourist office."
+    },
+    {
+      "who": "narrator",
+      "ja": "案内板の「ベビー・タージ」を外してほしい、という内容だった。",
+      "en": "It asked them to take “Baby Taj” off the information sign."
+    },
+    {
+      "who": "enemy",
+      "ja": "署名を。名前と国名だけで結構です",
+      "en": "Please sign. Only your name and country are fine."
+    },
+    {
+      "who": "heroine",
+      "ja": "あの……読んでからでも、いいですか？",
+      "en": "Um... may I read it first?"
+    },
+    {
+      "who": "narrator",
+      "ja": "ヴィムラーの手が止まった。教師の目で、{heroine_name}を上から下まで見る。",
+      "en": "Vimla's hand stopped. With a teacher's eyes, she looked {heroine_name} over from head to toe."
+    },
+    {
+      "who": "enemy",
+      "ja": "署名の前に読む人は、珍しいわね。……どうぞ。三つ、主張を書いてあります",
+      "en": "A person who reads before signing is rare. ...Go ahead. I wrote three claims."
+    },
+    {
+      "who": "narrator",
+      "ja": "一つ目の主張。この墓は、タージ・マハルの赤ちゃんではない。先に建てられたのは、こちらである。",
+      "en": "The first claim: this tomb is not the Taj Mahal's baby. This one was built first."
+    },
+    {
+      "who": "enemy",
+      "ja": "よろしい。先輩を赤ちゃん呼ばわりしていたのは、世間の方なの",
+      "en": "Good. It's the world that called its senior a baby."
+    },
+    {
+      "who": "enemy",
+      "ja": "いいえ、こちらが先。タージの工事が始まる四年前に、もう完成していたの。世間が順番を逆にしているのよ",
+      "en": "No. This tomb came first. It was already finished four years before work on the Taj began. The world has the order backward."
+    },
+    {
+      "who": "narrator",
+      "ja": "二つ目の主張は、ここに眠る人についてだった。",
+      "en": "The second claim was about the person who sleeps here."
+    },
+    {
+      "who": "narrator",
+      "ja": "{heroine_name}が『イティマード……』と読み上げかけると、ヴィムラーが先に言った。",
+      "en": "When {heroine_name} began to read “Itimad...,” Vimla spoke first."
+    },
+    {
+      "who": "enemy",
+      "ja": "イティマード・ウッダウラは名前じゃなくて称号。『国家の柱』という意味。どんな人だったか、分かる？",
+      "en": "Itimad-ud-Daulah is not a name. It's a title. It means “Pillar of the State.” Do you know what kind of man he was?"
+    },
+    {
+      "who": "heroine",
+      "ja": "えっと……偉い人、ですよね",
+      "en": "Um... an important man, right?"
+    },
+    {
+      "who": "enemy",
+      "ja": "偉くなった人、よ。最初から偉かったわけじゃない。そこが大事なの",
+      "en": "A man who became important. He wasn't important from the start. That's what matters."
+    },
+    {
+      "who": "narrator",
+      "ja": "ヴィムラーは墓廟を見上げた。授業中、一番聞いてほしいところで声を落とす先生のように。",
+      "en": "Vimla looked up at the tomb, like a teacher who lowers her voice at the part she most wants you to hear."
+    },
+    {
+      "who": "enemy",
+      "ja": "そう。遠い国から来て、自分の力で上った人。その娘が皇妃になって、両親のためにこれを建てた。いい話でしょう",
+      "en": "That's right. He came from a faraway country and rose by his own strength. His daughter became an empress and built this for her parents. It's a good story, isn't it?"
+    },
+    {
+      "who": "enemy",
+      "ja": "ペルシアから来た貴族よ。宮廷に来て、自分の力で一番上まで上った。その娘が、皇妃ヌール・ジャハーン",
+      "en": "He was a noble from Persia. He came to the court and rose to the very top by his own strength. His daughter was the empress Nur Jahan."
+    },
+    {
+      "who": "heroine",
+      "ja": "建てたのも、建ててもらったのも、自分の足で来た人たちなんですね",
+      "en": "So the ones who built it and the ones it was built for were both people who came here on their own feet."
+    },
+    {
+      "who": "enemy",
+      "ja": "分かってきたじゃない。白い大理石で覆った最初の墓も、石をはめ込む模様も、全部こっちが先",
+      "en": "You're getting it. The first tomb covered in white marble, the patterns of set stone, all of it came first here."
+    },
+    {
+      "who": "enemy",
+      "ja": "タージは、それを大きくしただけ",
+      "en": "The Taj only made it bigger."
+    },
+    {
+      "who": "narrator",
+      "ja": "三つ目の主張は、一番下に、一番大きな字で書いてあった。",
+      "en": "The third claim was at the very bottom, in the biggest letters."
+    },
+    {
+      "who": "narrator",
+      "ja": "この墓を建てた皇妃ヌール・ジャハーンは、タージ・マハルの設計にも関わった",
+      "en": "Empress Nur Jahan, who built this tomb, also took part in designing the Taj Mahal."
+    },
+    {
+      "who": "narrator",
+      "ja": "{heroine_name}のペンが、紙の上で止まった。ヴィムラーがその手元をのぞき込む。",
+      "en": "{heroine_name}'s pen stopped on the paper. Vimla leaned in to look at her hand."
+    },
+    {
+      "who": "enemy",
+      "ja": "どうしたの。三つとも事実よ。署名して",
+      "en": "What's wrong? All three are facts. Sign it."
+    },
+    {
+      "who": "heroine",
+      "ja": "三つ目だけ、資料で確かめられないと思います。タージは、シャー・ジャハーンの建物ですよね",
+      "en": "I think only the third one can't be checked in the sources. The Taj was Shah Jahan's building, right?"
+    },
+    {
+      "who": "narrator",
+      "ja": "{heroine_name}が迷っていると、ヴィムラーは自分から目をそらした。三つ目の行を、指で隠すように。",
+      "en": "While {heroine_name} hesitated, Vimla looked away on her own. She covered the third line with her finger, as if to hide it."
+    },
+    {
+      "who": "enemy",
+      "ja": "……知ってるわよ。盛ったの",
+      "en": "...I know. I exaggerated."
+    },
+    {
+      "who": "enemy",
+      "ja": "本当のことだけ書いても、誰も読まない。三年集めて、署名は四十二人。大きく書いたら、少しは足を止めてくれるかと思って",
+      "en": "Nobody reads it if I write only the truth. I've collected signatures for three years, and I have forty-two. I thought if I wrote it big, a few people might stop."
+    },
+    {
+      "who": "heroine",
+      "ja": "でも、一つ盛ったら、ほかの二つまで疑われちゃいます。せっかく、本当なのに",
+      "en": "But if you exaggerate one thing, people will doubt the other two. And they're true."
+    },
+    {
+      "who": "narrator",
+      "ja": "ヴィムラーは長いこと黙っていた。先生に赤ペンを入れられた生徒みたいな顔だった。",
+      "en": "Vimla stayed silent for a long time. She looked like a student who had been marked with a red pen."
+    },
+    {
+      "who": "heroine",
+      "ja": "この紙には署名できません。……でも、白い紙を一枚もらえますか",
+      "en": "I can't sign this paper. ...But could I have a blank sheet?"
+    },
+    {
+      "who": "narrator",
+      "ja": "{heroine_name}は新しい紙に短く書き、下に自分の名前と国名を添えた。",
+      "en": "{heroine_name} wrote a short line on the new paper and added her own name and country below it."
+    },
+    {
+      "who": "narrator",
+      "ja": "この墓は、娘が両親のために建てた。タージ・マハルより先に。",
+      "en": "A daughter built this tomb for her parents. Before the Taj Mahal."
+    },
+    {
+      "who": "enemy",
+      "ja": "……あなたの文の方が、短くて強いわね。元ヒンディー語教師として、悔しい",
+      "en": "...Your sentence is shorter and stronger. As a former Hindi teacher, it annoys me."
+    },
+    {
+      "who": "enemy",
+      "ja": "満点。うちのクラスにいたら、学級委員にしてたわ。……反論ばかりしてくる学級委員にね",
+      "en": "Full marks. If you were in my class, I'd make you class president. ...The kind who argues with me all the time."
+    },
+    {
+      "who": "enemy",
+      "ja": "三問中二問。悪くない。間違えたところは、署名する前に読んだから気づけたのよ",
+      "en": "Two out of three. Not bad. You noticed the part you got wrong because you read before you signed."
+    },
+    {
+      "who": "enemy",
+      "ja": "点数は低いけれど、署名の前に読んだ。それだけで、この三年で一番の人よ",
+      "en": "Your score is low, but you read before you signed. That alone makes you the best in these three years."
+    },
+    {
+      "who": "narrator",
+      "ja": "ヴィムラーは新しい紙を、請願書の一番上にクリップで留めた。",
+      "en": "Vimla clipped the new paper on top of the petition."
+    },
+    {
+      "who": "narrator",
+      "ja": "一番大きな字の三つ目の行は、ボールペンで一本、線を引かれていた。",
+      "en": "The third line, in the biggest letters, now had one line drawn through it with a ballpoint pen."
+    },
+    {
+      "who": "enemy",
+      "ja": "それから、あなた。さっきの『イティマード』、発音が違います。イッ、ティ、マード。はい、繰り返して",
+      "en": "And you. Your “Itimad” just now was wrong. It-ti-maad. Now, repeat after me."
+    },
+    {
+      "who": "heroine",
+      "ja": "……授業、始まっちゃった",
+      "en": "...The lesson has started."
+    },
+    {
+      "ja": "川を一本越えただけで",
+      "en": "Just across one river"
+    },
+    {
+      "ja": "絵の具じゃない、石の花",
+      "en": "Flowers of stone, not paint"
+    },
+    {
+      "ja": "石なのに、レースみたい",
+      "en": "Stone that looks like lace"
+    },
+    {
+      "ja": "通称、ベビー・タージ",
+      "en": "The nickname “Baby Taj”"
+    },
+    {
+      "ja": "ニームの木の下の白髪の女性",
+      "en": "The white-haired woman under the neem tree"
+    },
+    {
+      "ja": "「ベビーではありません！」",
+      "en": "“It is not a baby!”"
+    },
+    {
+      "ja": "署名の前に読む人",
+      "en": "A person who reads before signing"
+    },
+    {
+      "ja": "先輩",
+      "en": "senior"
+    },
+    {
+      "ja": "こちらが先",
+      "en": "came first"
+    },
+    {
+      "ja": "止まったペン、「盛ったの」",
+      "en": "The pen that stopped, “I exaggerated”"
+    },
+    {
+      "ja": "白い紙の、短くて強い一文",
+      "en": "One short, strong line on a blank sheet"
+    },
+    {
+      "ja": "線を引かれた三つ目の行、そして発音の授業",
+      "en": "The third line crossed out, and a pronunciation lesson"
+    }
+  ]
+}

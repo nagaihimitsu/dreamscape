@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "who": "narrator",
+      "ja": "ジャイプールの宿は、旧市街の城壁の近くにあった。",
+      "en": "The hotel in Jaipur was near the wall of the old city."
+    },
+    {
+      "who": "narrator",
+      "ja": "窓の外の壁も、向かいの家も、通りの門も、くすんだ桃色に塗られている。",
+      "en": "The wall outside the window, the house across the street, the gate on the road were all painted a dull pink."
+    },
+    {
+      "who": "heroine",
+      "ja": "本当に、町じゅうがピンク……。写真より、ちょっと赤っぽいね。夕方の空みたいな色",
+      "en": "The whole city really is pink... A little redder than in the photos. The color of an evening sky."
+    },
+    {
+      "who": "narrator",
+      "ja": "荷物を置くなり、{heroine_name}は携帯を開いた。カムラの孫、アマンからの連絡だ。",
+      "en": "As soon as she put down her bags, {heroine_name} opened her phone. It was a message from Kamla's grandson, Aman."
+    },
+    {
+      "who": "narrator",
+      "ja": "デリーで招かれた結婚式の、花婿その人だ。",
+      "en": "He was the groom of the wedding you'd been invited to in Delhi."
+    },
+    {
+      "who": "gt_aman",
+      "ja": "花婿の行列は、旅の最後の夜、旧市街のハワー・マハルの近くを通ります",
+      "en": "The groom's procession will pass near the Hawa Mahal in the old city on the last night of your trip."
+    },
+    {
+      "who": "gt_aman",
+      "ja": "祖母も、もうジャイプールの叔父の家に移っています。あなたに踊らせると言っています。逃げ道はありません",
+      "en": "My grandmother has already moved to my uncle's house in Jaipur. She says she'll make you dance. There is no escape."
+    },
+    {
+      "who": "heroine",
+      "ja": "お、踊らせる……！？　行くとは言ったけど、踊るとは言ってない……！",
+      "en": "M-make me dance...!? I said I'd go, but I didn't say I'd dance...!"
+    },
+    {
+      "who": "narrator",
+      "ja": "何を着ていくのか、お祝いには何を持っていくのか。帳場で尋ねると、フロントの女性が笑った。",
+      "en": "What should you wear, and what should you bring as a gift? When you asked at the front desk, the woman there laughed."
+    },
+    {
+      "who": "gt_jaipur_hotel_front",
+      "ja": "お祝いはね、封筒に入れた現金。金額の最後に、一ルピー足すの。割り切れない数は、縁起がいいから",
+      "en": "A wedding gift is cash in an envelope. Add one rupee at the end of the amount. A number that doesn't divide evenly is lucky."
+    },
+    {
+      "who": "heroine",
+      "ja": "割り切れない方が、縁起がいいんだ。……いい考え方だね。終わりにしないで、続いていく感じ",
+      "en": "So the number that doesn't divide is luckier. ...That's a nice way to think. It feels like it doesn't end, it keeps going."
+    },
+    {
+      "who": "narrator",
+      "ja": "帳場を離れて、彼女はノートに書き留めた。封筒、一ルピー、踊りは要相談。最後の項目に、二本線が引かれた。",
+      "en": "Away from the desk, she wrote it in her notebook. Envelope, one rupee, dancing to be discussed. Two lines were drawn through the last item."
+    },
+    {
+      "who": "heroine",
+      "ja": "相談の余地、なさそうだもんね。カムラさんだし",
+      "en": "There's probably no room to discuss it. It's Kamla, after all."
+    },
+    {
+      "who": "heroine",
+      "ja": "結婚式は最後の夜。それまでに、この町をちゃんと見ておきたいな。お城も、窓だらけの宮殿も、空を測る道具も",
+      "en": "The wedding is on the last night. Before that, I want to see this city properly. The fort, the palace full of windows, the instruments that measure the sky."
+    },
+    {
+      "who": "heroine",
+      "ja": "……今度は、行きたい所、わたしからも言うね",
+      "en": "...This time, I'll say where I want to go too."
+    },
+    {
+      "who": "narrator",
+      "ja": "翌朝、宿の中庭。荷物をまとめ終えた二人の前に、オートリキシャが止まった。",
+      "en": "The next morning, in the hotel courtyard. In front of the two of you, packed and ready, an auto-rickshaw stopped."
+    },
+    {
+      "who": "narrator",
+      "ja": "降りてきたのは、桃色のサリーのカムラだった。",
+      "en": "The person who got out was Kamla, in a pink sari."
+    },
+    {
+      "who": "narrator",
+      "ja": "デリーでは、二人がカムラを見送った。今朝は、カムラの方から来た。",
+      "en": "In Delhi, you two saw Kamla off. This morning, Kamla came to you."
+    },
+    {
+      "who": "narrator",
+      "ja": "運転手が何か文句を言っている。料金を半分に値切られたらしい。",
+      "en": "The driver was complaining about something. It seemed she had bargained the fare down by half."
+    },
+    {
+      "who": "heroine",
+      "ja": "カムラさん！　昨日の今日なのに、もう値切ってる……",
+      "en": "Kamla! It's only the day after yesterday, and you're already bargaining..."
+    },
+    {
+      "who": "enemy",
+      "ja": "ジャイプールの運転手は、デリーより素直ね。三十秒で折れた",
+      "en": "The drivers in Jaipur are more honest than in Delhi. He gave in after thirty seconds."
+    },
+    {
+      "who": "narrator",
+      "ja": "カムラは中庭の椅子に腰を下ろし、手を差し出した。デリーで渡した、あの段ボールの切れ端を出せ、という仕草だった。",
+      "en": "Kamla sat down on a courtyard chair and held out her hand. It was a gesture that meant, hand over that scrap of cardboard I gave you in Delhi."
+    },
+    {
+      "who": "narrator",
+      "ja": "{heroine_name}がガイドブックから取り出すと、カムラは油性ペンで、五行の下にもう一行を書き足した。",
+      "en": "When {heroine_name} took it out of the guidebook, Kamla added one more line under the five lines with a permanent marker."
+    },
+    {
+      "who": "narrator",
+      "ja": "返ってきた切れ端の、いちばん下。インクがまだ乾いていない。",
+      "en": "At the very bottom of the scrap that came back, the ink was still wet."
+    },
+    {
+      "who": "enemy",
+      "ja": "ジャイプール。通りで踊った夜",
+      "en": "Jaipur. The night we danced in the street."
+    },
+    {
+      "who": "heroine",
+      "ja": "……それ、わたしの、ですか",
+      "en": "...Is that mine?"
+    },
+    {
+      "who": "enemy",
+      "ja": "わたしのよ。でも、あんたにもあげる",
+      "en": "It's mine. But I'll give it to you too."
+    },
+    {
+      "who": "enemy",
+      "ja": "花嫁のおばあさんはね、ゆうべ、嫁いで六十年で初めて、行列と一緒に通りを歩いたの",
+      "en": "Last night, the bride's grandmother walked down the street with the procession for the first time in the sixty years since she married in."
+    },
+    {
+      "who": "enemy",
+      "ja": "来年のガンガウルは、あの人と二人で見に行く。窓じゃなくて、下から",
+      "en": "Next year she'll go to see Gangaur with that woman. Not from a window, from below."
+    },
+    {
+      "who": "narrator",
+      "ja": "カムラはペンのふたを閉め、二人を順に見た。それから、デリーの路地で初めて会ったときと同じ言い方をした。",
+      "en": "Kamla capped the pen and looked at the two of you in turn. Then she spoke the way she had when you first met in an alley in Delhi."
+    },
+    {
+      "who": "enemy",
+      "ja": "あんたの連れ、相変わらず黙ってるね。いい男は黙ってるもんだ",
+      "en": "Your companion is quiet as ever. Good men are quiet."
+    },
+    {
+      "who": "enemy",
+      "ja": "……でも、あんたは黙らないこと。わたしみたいに、六十年も待たないこと",
+      "en": "...But you, don't stay quiet. Don't wait sixty years like me."
+    },
+    {
+      "who": "heroine",
+      "ja": "はい。……もう、言いました。これからも、言いたいときに言います",
+      "en": "Yes. ...I already said it. And from now on I'll say it whenever I want to."
+    },
+    {
+      "who": "enemy",
+      "ja": "よろしい。言い過ぎるくらいで、ちょうどいいのよ",
+      "en": "Good. It's fine to say too much."
+    },
+    {
+      "who": "heroine",
+      "ja": "……まだ、です。でも、六十年は待ちません。約束します",
+      "en": "...Not yet. But I won't wait sixty years. I promise."
+    },
+    {
+      "who": "enemy",
+      "ja": "約束は軽くするもんじゃないわよ。……したなら、守りなさい",
+      "en": "Don't make promises lightly. ...If you make one, keep it."
+    },
+    {
+      "who": "heroine",
+      "ja": "そ、そういうのじゃ……。でも、言いたいことは、ちゃんと言うようにします",
+      "en": "It's n-not like that... But I'll make sure to say what I want to say."
+    },
+    {
+      "who": "enemy",
+      "ja": "『そういうのじゃ』って言う子は、だいたいそういうのよ",
+      "en": "A girl who says “it's not like that” is usually exactly like that."
+    },
+    {
+      "who": "heroine",
+      "ja": "旅の連れ、です。……でも、この旅で一緒にいられてよかったって、それは、ちゃんと言えます",
+      "en": "We're travel companions. ...But I can say clearly that I'm glad we could be together on this trip."
+    },
+    {
+      "who": "enemy",
+      "ja": "それで十分。最初の一言は、それくらいがいい",
+      "en": "That's enough. That's about right for a first word."
+    },
+    {
+      "who": "narrator",
+      "ja": "カムラは立ち上がり、待たせていたオートリキシャに乗り込んだ。",
+      "en": "Kamla stood up and got into the waiting auto-rickshaw."
+    },
+    {
+      "who": "narrator",
+      "ja": "運転手がまた何か言い、カムラが言い返す。",
+      "en": "The driver said something again, and Kamla shot back."
+    },
+    {
+      "who": "narrator",
+      "ja": "笑い声と一緒に、桃色の町の角へ消えていった。",
+      "en": "With laughter, she disappeared around a corner of the pink city."
+    },
+    {
+      "who": "narrator",
+      "ja": "{heroine_name}は段ボールの切れ端を見つめた。デリーの五行と、ジャイプールの一行。",
+      "en": "{heroine_name} looked at the scrap of cardboard. Five lines from Delhi, and one line from Jaipur."
+    },
+    {
+      "who": "narrator",
+      "ja": "アーグラの分は、空いている。",
+      "en": "The line for Agra is empty."
+    },
+    {
+      "who": "narrator",
+      "ja": "アーグラで{heroine_name}は、名物ガイドの伝説の代わりに、人前で本当の話をした。",
+      "en": "In Agra, {heroine_name} told a true story in front of everyone, instead of the famous guide's legend."
+    },
+    {
+      "who": "heroine",
+      "ja": "アーグラは、自分で書かなきゃね。……本当の話の方を、短く",
+      "en": "I have to write the Agra one myself. ...The true story, in short."
+    },
+    {
+      "who": "heroine",
+      "ja": "インドで覚えた一番大事なこと、言うね。……好き。言いたいときに言うって、決めたから",
+      "en": "I'll tell you the most important thing I learned in India. ...I like you. I decided to say it when I want to."
+    },
+    {
+      "who": "heroine",
+      "ja": "ふふ。今のは、六十年待たなかった分",
+      "en": "Heh. That was for not waiting sixty years."
+    },
+    {
+      "who": "heroine",
+      "ja": "次の旅の行き先、今度はわたしから言ってもいい？　……一緒に行きたい所が、もうあるんだ",
+      "en": "Can I say where we go on the next trip this time? ...There's a place I already want to go with you."
+    },
+    {
+      "who": "heroine",
+      "ja": "楽しかった。……あなたと来られて、よかった。これは、勢いじゃないからね",
+      "en": "It was fun. ...I'm glad I came with you. This isn't just the mood of the moment, okay?"
+    },
+    {
+      "who": "heroine",
+      "ja": "ありがとう。一人だったら、きっと窓の内側から、見てるだけだった",
+      "en": "Thank you. If I'd been alone, I'd probably have just watched from inside the window."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は切れ端をガイドブックの一番前に挟み直し、鞄の口を閉めた。",
+      "en": "She tucked the scrap back in the very front of the guidebook and closed her bag."
+    },
+    {
+      "who": "narrator",
+      "ja": "旅の荷物の中で、それが一番軽くて、一番大事なものになっていた。",
+      "en": "Among the things in her travel bag, it had become the lightest and the most important."
+    },
+    {
+      "ja": "町じゅうがピンク",
+      "en": "The whole city is pink"
+    },
+    {
+      "ja": "「お、踊らせる……！？」",
+      "en": "“M-make me dance...!?”"
+    },
+    {
+      "ja": "割り切れない数は、縁起がいい",
+      "en": "A number that doesn't divide is lucky"
+    },
+    {
+      "ja": "「踊りは要相談」に二本線",
+      "en": "Two lines through “dancing to be discussed”"
+    },
+    {
+      "ja": "今度は、わたしからも",
+      "en": "This time, from me too"
+    },
+    {
+      "ja": "オートリキシャで、カムラが来た",
+      "en": "Kamla came by auto-rickshaw"
+    },
+    {
+      "ja": "段ボールの六行目「通りで踊った夜」",
+      "en": "The sixth line on the cardboard: “The night we danced in the street”"
+    },
+    {
+      "ja": "「あんたは黙らないこと」",
+      "en": "“Don't stay quiet.”"
+    },
+    {
+      "ja": "「もう、言いました」",
+      "en": "“I already said it.”"
+    },
+    {
+      "ja": "アーグラの分は、空いている",
+      "en": "The line for Agra is empty"
+    },
+    {
+      "ja": "六十年待たなかった分",
+      "en": "For not waiting sixty years"
+    },
+    {
+      "ja": "一番軽くて、一番大事なもの",
+      "en": "The lightest and most important thing"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "ja": "日時計が知っているのは、頭の上の太陽だけ。",
+      "en": "A sundial knows only the sun above its head."
+    },
+    {
+      "ja": "サムラート・ヤントラの影が示すのは、ジャイプールの太陽の位置で決まる地方時です。国全体で使う標準時とは別のものです。",
+      "en": "The Samrat Yantra's shadow shows local time, which is set by the sun's position over Jaipur. It is different from the standard time the whole country uses."
+    },
+    {
+      "ja": "日時計が示すのは、その土地の太陽による地方時です。携帯の標準時とも、ロンドンの時刻とも違います。",
+      "en": "The sundial shows local time by the sun of this place. It is different from the standard time on a mobile phone and from London time."
+    },
+    {
+      "ja": "晴れた日、日時計の指針の影が四分円の目盛りに落ちて、地方時を示す。",
+      "en": "On a clear day, the shadow of the sundial's pointer falls on the scale of the quadrant and shows the local time."
+    },
+    {
+      "ja": "装置が巨大なのは、目盛りを細かく刻むため。",
+      "en": "The instrument is huge so that its scale can be marked finely."
+    },
+    {
+      "ja": "ジャイプールのサムラート・ヤントラは、時刻を約二秒の精度で測ることができます。巨大な大きさが、細かな目盛りを可能にしました。",
+      "en": "Jaipur's Samrat Yantra can measure time to about two seconds. Its huge size makes the fine scale possible."
+    },
+    {
+      "ja": "精度は約二秒です。大きな日時計ほど影の動きが目に見えやすく、細かく刻めます。",
+      "en": "It is accurate to about two seconds. On a bigger sundial, the movement of the shadow is easier to see, and the scale can be marked more finely."
+    },
+    {
+      "ja": "ジャイプールのサムラート・ヤントラは、時刻を二秒の精度で測ることができる。",
+      "en": "Jaipur's Samrat Yantra can measure time to an accuracy of two seconds."
+    },
+    {
+      "ja": "国中が同じ時計を使っても、太陽が真南に来る時刻は、東と西で違う。",
+      "en": "Even if the whole country uses the same clock, the time when the sun is due south is different in the east and the west."
+    },
+    {
+      "ja": "日時計の地方時を標準時に直すには、経度の差と、季節による日々のずれを補正する式を使います。ジャイプールは標準時の基準より西にあるため、太陽が南中するのは時計の正午より遅くなります。",
+      "en": "To change a sundial's local time into standard time, you use a formula that corrects for the difference in longitude and for the day-to-day shift of the seasons. Jaipur lies west of the standard time's reference line, so the sun is at its highest later than clock noon."
+    },
+    {
+      "ja": "日時計は壊れていません。地方時から標準時を求めるには、経度の差と季節のずれを補正する必要があります。",
+      "en": "The sundial is not broken. To get standard time from local time, you need to correct for the difference in longitude and the shift with the seasons."
+    },
+    {
+      "ja": "標準時を得るには、経度の差と、地球の公転による日々の調整を補う式を用いる。",
+      "en": "To get standard time, you use a formula that corrects for the difference in longitude and for the day-to-day change caused by the Earth's orbit."
+    }
+  ]
+}

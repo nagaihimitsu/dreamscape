@@ -1,0 +1,368 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "who": "narrator",
+      "ja": "日が落ちても、布の市場カトラー・ニールの店は、裸電球の下で開いていた。",
+      "en": "After dark, the shops of Katra Neel, the cloth market, were still open under bare bulbs."
+    },
+    {
+      "who": "narrator",
+      "ja": "間口の狭い店が、どこも天井まで布でふさがっている。",
+      "en": "Every narrow shop was packed with cloth up to the ceiling."
+    },
+    {
+      "who": "narrator",
+      "ja": "チャンドニー・チョークの路地の奥に、布の市場カトラー・ニールがある。",
+      "en": "Deep in the lanes of Chandni Chowk lies Katra Neel, the cloth market."
+    },
+    {
+      "who": "narrator",
+      "ja": "一軒の奥で、白い口ひげの男が、電話を二台、両方の耳に当てていた。",
+      "en": "At the back of one shop, a man with a white mustache held two phones, one on each ear."
+    },
+    {
+      "who": "gt_govind",
+      "ja": "四十反、木曜。……そっちは三十反だ。木曜だと言っただろう",
+      "en": "Forty bolts, Thursday. ...You get thirty. I said Thursday!"
+    },
+    {
+      "who": "narrator",
+      "ja": "電話を二台とも置くと、男はこちらを見ないまま、帳面に数字を書きつけた。",
+      "en": "He put both phones down. Without looking at you, he wrote some numbers in his ledger."
+    },
+    {
+      "who": "gt_govind",
+      "ja": "ゴーヴィンドだ。ここは問屋でね。布は反物のまま、北の町の店へ卸す。一枚ずつは売らない",
+      "en": "I'm Govind. This is a wholesale shop. We sell cloth by the bolt to shops in the northern towns. We don't sell one piece at a time."
+    },
+    {
+      "who": "heroine",
+      "ja": "入って三秒で、断られちゃった……",
+      "en": "Three seconds in, and we got turned down..."
+    },
+    {
+      "who": "gt_govind",
+      "ja": "見るだけなら、ただだ",
+      "en": "Looking is free."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は布の山を見上げた。生成りの綿、薄いモスリン、つやのある絹。",
+      "en": "She looked up at the mountains of cloth. Plain cotton, thin muslin, shiny silk."
+    },
+    {
+      "who": "narrator",
+      "ja": "一つの山の中にも、手ざわりの違う布が何枚も重なっている。",
+      "en": "Even in one pile, many cloths with different feels lay on top of each other."
+    },
+    {
+      "who": "heroine",
+      "ja": "同じ白でも、全部ちがう白なんだ。……あ",
+      "en": "Even white is all different whites. ...Oh."
+    },
+    {
+      "who": "narrator",
+      "ja": "白い山のあいだに、一枚だけ、深い青がはさまっていた。",
+      "en": "Between the white piles, there was just one deep blue."
+    },
+    {
+      "who": "heroine",
+      "ja": "あの青いのも、反物ですか？",
+      "en": "Is that blue one a bolt, too?"
+    },
+    {
+      "who": "gt_govind",
+      "ja": "目がいいな。あれはサリーだ。バナーラスの絹",
+      "en": "Good eyes. That is a sari. Banarasi silk."
+    },
+    {
+      "who": "narrator",
+      "ja": "ゴーヴィンドは青い布の端を、指先で少しだけめくった。銀色の小さな花が、点々と光る。",
+      "en": "Govind lifted the edge of the blue cloth a little with his fingertips. Small silver flowers shone here and there."
+    },
+    {
+      "who": "gt_govind",
+      "ja": "銀の花は、上から縫ったんじゃない。織るときに、銀の糸を一緒に織り込んである。バナーラスの織り方だ",
+      "en": "The silver flowers are not sewn on top. When we weave the cloth, we weave the silver thread in with it. That's the Banarasi way."
+    },
+    {
+      "who": "heroine",
+      "ja": "織り込んであるんだ……。じゃあ、この花は飾りじゃなくて、布そのものなんだね",
+      "en": "They're woven in... So the flowers are not decoration. They are the cloth itself."
+    },
+    {
+      "who": "gt_govind",
+      "ja": "織ったのはイクバール。バナーラスの織り手でね。三十年、あいつの布を仕入れてる",
+      "en": "Iqbal wove it. He's a weaver in Banaras. I've bought his cloth for thirty years."
+    },
+    {
+      "who": "heroine",
+      "ja": "三十年も。じゃあ、すごく仲がいいんですね",
+      "en": "Thirty years. You must be very close."
+    },
+    {
+      "who": "gt_govind",
+      "ja": "声しか知らん。電話だけだ",
+      "en": "I only know his voice. Only by phone."
+    },
+    {
+      "who": "heroine",
+      "ja": "えっ。一度も、会ったことがないんですか",
+      "en": "What? You've never met him, not once?"
+    },
+    {
+      "who": "gt_govind",
+      "ja": "バナーラスは、ガンガーのほとりの町だそうだ。四十年、布は毎日見てきたが、あの町は見たことがない",
+      "en": "They say Banaras is a town on the Ganga. For forty years I've looked at cloth every day, but I've never seen that town."
+    },
+    {
+      "who": "gt_govind",
+      "ja": "店を閉めたら行く。……そう言い続けて、二十年になる",
+      "en": "I'll go when I close the shop. ...I've been saying that for twenty years."
+    },
+    {
+      "who": "narrator",
+      "ja": "ゴーヴィンドは帳面を閉じ、青い布の端をもう一度だけ撫でた。",
+      "en": "Govind closed his ledger and stroked the edge of the blue cloth once more."
+    },
+    {
+      "who": "gt_govind",
+      "ja": "バナーラスの名前には、登録がある",
+      "en": "The name Banaras is registered."
+    },
+    {
+      "who": "gt_govind",
+      "ja": "よそで織った布をバナーラスと呼ぶのは、嘘つきのすることだ",
+      "en": "Calling cloth woven somewhere else Banaras is what a liar does."
+    },
+    {
+      "who": "gt_govind",
+      "ja": "うちは、イクバールの布しかそう呼ばない",
+      "en": "In my shop, I only call Iqbal's cloth that."
+    },
+    {
+      "who": "gt_govind",
+      "ja": "……広げてみるか。広げたら、たいてい買うことになるがな",
+      "en": "...Shall I spread it out? Once I spread it out, people usually buy it."
+    },
+    {
+      "who": "narrator",
+      "ja": "裸電球の下で、ゴーヴィンドが青い一枚を台に広げた。",
+      "en": "Under the bare bulb, Govind spread the blue cloth on the table."
+    },
+    {
+      "who": "narrator",
+      "ja": "ゴーヴィンドが、青い一枚を台に広げた。",
+      "en": "Govind spread the blue cloth on the table."
+    },
+    {
+      "who": "gt_govind",
+      "ja": "また来たか。青いのは、まだ売れてない。……売り急ぐ気も、ないがな",
+      "en": "You again. The blue one hasn't sold yet. ...Not that I'm in a hurry to sell it."
+    },
+    {
+      "who": "narrator",
+      "ja": "深い青の上に、銀の花が散っている。広げると、思っていたよりずっと長い。",
+      "en": "Silver flowers were scattered over the deep blue. Spread out, it was much longer than you expected."
+    },
+    {
+      "who": "heroine",
+      "ja": "わ……。一枚の布なのに、川みたい",
+      "en": "Wow... It's one piece of cloth, but it's like a river."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は布に手を伸ばしかけて、途中で止めた。",
+      "en": "She reached out to the cloth, then stopped halfway."
+    },
+    {
+      "who": "gt_govind",
+      "ja": "二千八百",
+      "en": "Two thousand eight hundred."
+    },
+    {
+      "who": "heroine",
+      "ja": "……二千八百。旅のお金は、二人のお金だし。わたし一人の服に、それは",
+      "en": "...Two thousand eight hundred. The travel money is for both of us. And for just my own clothes, that's..."
+    },
+    {
+      "who": "narrator",
+      "ja": "黙って布を見ている彼女の横で、ふと、路地の老婦人の声を思い出した。",
+      "en": "As she stood silent, looking at the cloth, you suddenly remembered the old woman's voice in the alley."
+    },
+    {
+      "who": "gt_kamla",
+      "ja": "デリーは押しの強い町だよ。欲しいものは、欲しいと言いなさい。黙っていたら、誰も気づかない。",
+      "en": "Delhi is a pushy city. If you want something, say you want it. If you stay quiet, no one notices."
+    },
+    {
+      "who": "gt_govind",
+      "ja": "値段は言った。値切るなら、次はそっちの番だ",
+      "en": "I told you the price. If you want to bargain, it's your turn next."
+    },
+    {
+      "who": "gt_govind",
+      "ja": "二千？　問屋に向かって、問屋の値段を言うやつがあるか。……二千五百",
+      "en": "Two thousand? Who tells a wholesaler the wholesale price? ...Two thousand five hundred."
+    },
+    {
+      "who": "narrator",
+      "ja": "こちらが首を横に振るたびに、数字が下がった。二千三百。二千二百。ゴーヴィンドは天井を仰いだ。",
+      "en": "Each time you shook your head, the number went down. Two thousand three hundred. Two thousand two hundred. Govind looked up at the ceiling."
+    },
+    {
+      "who": "gt_govind",
+      "ja": "……二千。これ以上は、イクバールに顔向けできん",
+      "en": "...Two thousand. Any lower, and I can't face Iqbal."
+    },
+    {
+      "who": "narrator",
+      "ja": "ゴーヴィンドは黙ってサリーを畳み、新聞紙で包んだ。織り手の話の続きは、もう出てこなかった。",
+      "en": "Govind silently folded the sari and wrapped it in newspaper. The rest of the weaver's story did not come."
+    },
+    {
+      "who": "heroine",
+      "ja": "今の、ちょっとカムラさんみたいだった。値段が、目の前でどんどん溶けていくの",
+      "en": "That was a bit like Kamla just now. The price melting away right in front of us."
+    },
+    {
+      "who": "heroine",
+      "ja": "安くなって、うれしい。……でも、イクバールさんの話、もう少し聞きたかったな",
+      "en": "I'm happy it got cheaper. ...But I wanted to hear a little more about Iqbal."
+    },
+    {
+      "who": "gt_govind",
+      "ja": "値切らない客は、たいてい何か隠してる。何を隠してる",
+      "en": "Customers who don't bargain usually hide something. What are you hiding?"
+    },
+    {
+      "who": "heroine",
+      "ja": "な、何も！　……たぶん",
+      "en": "N-nothing! ...Probably."
+    },
+    {
+      "who": "narrator",
+      "ja": "ゴーヴィンドは鼻を鳴らし、サリーの端を裏返した。織り終わりの所で、銀の糸が一本だけ、小さく結んである。",
+      "en": "Govind snorted and turned over the edge of the sari. At the end of the weave, one silver thread was tied in a small knot."
+    },
+    {
+      "who": "gt_govind",
+      "ja": "イクバールの癖だ。最後の一本を、必ずこう結ぶ。三十年、この結び目で、あいつの布だと分かる",
+      "en": "That's Iqbal's habit. He always ties the last thread like this. For thirty years, this knot tells me it's his cloth."
+    },
+    {
+      "who": "narrator",
+      "ja": "それから彼は名刺の裏に何か書きつけ、こちらの手に押しつけた。",
+      "en": "Then he wrote something on the back of a business card and pressed it into your hand."
+    },
+    {
+      "who": "gt_govind",
+      "ja": "アーグラへ行くなら、ラフィークの店に寄れ。金の糸の刺繍屋だ。俺の名前を出せば、俺に売る値段で売る",
+      "en": "If you go to Agra, visit Rafiq's shop. He does gold-thread embroidery. Say my name, and he'll sell to you at the price he gives me."
+    },
+    {
+      "who": "heroine",
+      "ja": "高かったのに、おまけのほうが大きい気がする",
+      "en": "It was expensive, but the extra feels bigger than the sari."
+    },
+    {
+      "who": "heroine",
+      "ja": "……でも、二人のお金なんだから。次は、わたしにも半分、決めさせてね",
+      "en": "...But it's our money. Next time, let me decide half of it, too."
+    },
+    {
+      "who": "heroine",
+      "ja": "えっ、わたし？",
+      "en": "Huh? Me?"
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は布とこちらの顔を見比べ、それからゴーヴィンドに向き直った。",
+      "en": "She looked from the cloth to your face, then turned back to Govind."
+    },
+    {
+      "who": "heroine",
+      "ja": "欲しいです。この青が、すごく好きです",
+      "en": "I want it. I really like this blue."
+    },
+    {
+      "who": "narrator",
+      "ja": "帳面の上で、ゴーヴィンドのペンが止まった。",
+      "en": "On the ledger, Govind's pen stopped."
+    },
+    {
+      "who": "gt_govind",
+      "ja": "欲しい人が着ると、布は長持ちする。……二千四百。好きだと言った分は、引いておく",
+      "en": "Cloth lasts longer on someone who wants it. ...Two thousand four hundred. I'll take off something for saying you like it."
+    },
+    {
+      "who": "heroine",
+      "ja": "値切ってないのに、安くなった……",
+      "en": "I didn't even bargain, and it got cheaper..."
+    },
+    {
+      "who": "heroine",
+      "ja": "言ってよかった。……言わせてくれて、ありがとう",
+      "en": "I'm glad I said it. ...Thank you for letting me say it."
+    },
+    {
+      "who": "gt_govind",
+      "ja": "二千四百",
+      "en": "Two thousand four hundred."
+    },
+    {
+      "who": "narrator",
+      "ja": "もう一度聞くと、二千二百。三度目を聞いたところで、ゴーヴィンドが初めて声を上げて笑った。",
+      "en": "When you asked again, it was two thousand two hundred. The third time, Govind laughed out loud for the first time."
+    },
+    {
+      "who": "gt_govind",
+      "ja": "三回聞くのは、旧市街のばあさんぐらいだ。誰に習った",
+      "en": "Only the old woman in Old Delhi asks three times. Who taught you?"
+    },
+    {
+      "who": "heroine",
+      "ja": "ジャレビー百グラムで、三回値切った人です",
+      "en": "The person who bargained three times for a hundred grams of jalebi."
+    },
+    {
+      "who": "gt_govind",
+      "ja": "……千九百。持っていけ。ばあさんが三人に増えたみたいで、くたびれる",
+      "en": "...One thousand nine hundred. Take it. It's like there are three old women now. I'm tired."
+    },
+    {
+      "who": "heroine",
+      "ja": "ふふ。カムラさん、ジャイプールでも、きっとこうしてるね",
+      "en": "Heh. I bet Kamla is doing just this in Jaipur, too."
+    },
+    {
+      "who": "gt_govind",
+      "ja": "布は逃げない。俺もだ。……四十年、ここから動いてない",
+      "en": "Cloth doesn't run away. Neither do I. ...Forty years, I haven't moved from here."
+    },
+    {
+      "who": "heroine",
+      "ja": "ふふ。じゃあ、また来ます",
+      "en": "Heh. Then we'll come again."
+    },
+    {
+      "who": "narrator",
+      "ja": "包みを受け取ると、思ったより軽かった。一枚の布の重さだった。",
+      "en": "When you took the package, it was lighter than you expected. It was the weight of one piece of cloth."
+    },
+    {
+      "who": "heroine",
+      "ja": "サリーって、どうやって巻くんだろう。……着る前に、だれかに教わらなきゃ",
+      "en": "How do you wear a sari? ...Before I wear it, I have to learn from someone."
+    },
+    {
+      "ja": "織る",
+      "en": "weave"
+    },
+    {
+      "ja": "青いサリーの値段",
+      "en": "The price of the blue sari"
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "who": "narrator",
+      "ja": "アルバート・ホールは、白と薄茶の石でできた、ドームと塔だらけの博物館だった。",
+      "en": "Albert Hall was a museum of pale stone, full of domes and towers."
+    },
+    {
+      "who": "narrator",
+      "ja": "その正面の広場が、灰色に揺れている。鳩だ。",
+      "en": "The square in front of it was rippling gray. Pigeons."
+    },
+    {
+      "who": "narrator",
+      "ja": "何百羽もの鳩が、地面を埋めつくしていた。",
+      "en": "Hundreds of pigeons covered the ground."
+    },
+    {
+      "who": "narrator",
+      "ja": "広場の端で、男が小さな袋に入った穀物を売っている。",
+      "en": "At the edge of the square, a man was selling grain in small bags."
+    },
+    {
+      "who": "narrator",
+      "ja": "買った人が撒くたびに、灰色の波が、ざあっと音を立てて動く。",
+      "en": "Each time a buyer threw some, the gray wave moved with a loud whoosh."
+    },
+    {
+      "who": "heroine",
+      "ja": "鳩……。デリーの階段井戸以来、鳩には、ちょっと思うところがあるんだけど",
+      "en": "Pigeons... After the stepwell in Delhi, I have some feelings about pigeons."
+    },
+    {
+      "who": "narrator",
+      "ja": "デリーの階段井戸では、くぼみから飛び出した鳩に、本物の悲鳴を上げさせられた。",
+      "en": "At the stepwell in Delhi, a pigeon burst out of a hollow and made her scream for real."
+    },
+    {
+      "who": "heroine",
+      "ja": "鳩！　こんなに、いっぺんに。地面が動いてるみたい",
+      "en": "Pigeons! So many at once. It's like the ground is moving."
+    },
+    {
+      "who": "choice",
+      "ja": "穀物を一袋買って、撒いてみる",
+      "en": "Buy a bag of grain and throw some"
+    },
+    {
+      "who": "narrator",
+      "ja": "一握り撒いた瞬間、灰色の波が、こちらではなく彼女の足もとに押し寄せた。",
+      "en": "The moment you threw a handful, the gray wave rushed at her feet, not yours."
+    },
+    {
+      "who": "narrator",
+      "ja": "そのうちの一羽が、彼女の肩へ飛び乗った。",
+      "en": "One of the pigeons jumped up onto her shoulder."
+    },
+    {
+      "who": "heroine",
+      "ja": "やだ、肩に！　は、早く払って！",
+      "en": "Ah, on my shoulder! Get it off, quick!"
+    },
+    {
+      "who": "narrator",
+      "ja": "一握り撒いた瞬間、灰色の波が足もとに押し寄せた。こちらの肩に一羽、頭に一羽。彼女は、悲鳴の手前で笑い出した。",
+      "en": "The moment you threw a handful, the wave rushed at your feet. One pigeon landed on your shoulder, another on your head. She burst out laughing, just before a scream."
+    },
+    {
+      "who": "heroine",
+      "ja": "頭！　頭に乗ってる！　ふふっ、すごく似合ってるよ、鳩の王さま",
+      "en": "On your head! It's on your head! Hehe, it really suits you, King of the Pigeons."
+    },
+    {
+      "who": "choice",
+      "ja": "鳩の群れを、大回りでよける",
+      "en": "Walk around the flock, far away"
+    },
+    {
+      "who": "heroine",
+      "ja": "……ちょっとだけ、鳩とも遊びたかったかも。ううん、いいの。行こう",
+      "en": "...I kind of wanted to play with the pigeons a little. No, it's okay. Let's go."
+    },
+    {
+      "who": "heroine",
+      "ja": "賢い。わたしも、そっちに一票。鳩は、遠くから見るのがいちばん",
+      "en": "Smart. I vote for that too. Pigeons are best from far away."
+    },
+    {
+      "who": "choice",
+      "ja": "彼女の前に立って、鳩よけになる",
+      "en": "Stand in front of her to block the pigeons"
+    },
+    {
+      "who": "heroine",
+      "ja": "鳩から守られるの、ちょっと恥ずかしい……。みんな、普通に歩いてるよ",
+      "en": "Being protected from pigeons is a little embarrassing... Everyone's just walking normally."
+    },
+    {
+      "who": "heroine",
+      "ja": "守ってくれてる？　鳩から？　……ふふ、ありがと。でも、背中に一羽、乗ってるよ",
+      "en": "You're protecting me? From pigeons? ...Hehe, thank you. But there's one sitting on your back."
+    },
+    {
+      "who": "narrator",
+      "ja": "博物館の中は、ひんやりしていた。細密画、絨毯、金属や木の細工。",
+      "en": "Inside the museum, it was cool. Miniature paintings, carpets, metal and wood crafts."
+    },
+    {
+      "who": "narrator",
+      "ja": "ひときわ賑やかなのは、制服の子どもたちの遠足の一団だった。",
+      "en": "The liveliest group was a school trip of children in uniform."
+    },
+    {
+      "who": "narrator",
+      "ja": "先生に連れられて、別の展示室に続く階段へ、列になって向かっていく。",
+      "en": "Led by their teacher, they were heading in a line to the stairs that went to another room."
+    },
+    {
+      "who": "narrator",
+      "ja": "階段の手前の柱の陰に、一人だけ、取り残された女の子がいた。八歳くらい。三つ編みの先を、ぎゅっと握っている。",
+      "en": "Behind a pillar near the stairs, one girl had been left behind. She looked about eight. She was gripping the end of her braid tightly."
+    },
+    {
+      "who": "heroine",
+      "ja": "……あの子、下りられないみたい",
+      "en": "...That girl can't go down, it seems."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は女の子の前にしゃがんで、目の高さを合わせた。女の子は階段の先を指さして、小さな声で言った。",
+      "en": "She crouched in front of the girl to meet her eyes. The girl pointed past the stairs and spoke in a small voice."
+    },
+    {
+      "who": "gt_kavya",
+      "ja": "……わたし、カヴィヤ。あそこに、ミイラがいるの。エジプトの、本物の。……みんな、平気だって。でも、わたし、怖い",
+      "en": "...I'm Kavya. There's a mummy over there. From Egypt. A real one. ...Everyone says it's okay. But I'm scared."
+    },
+    {
+      "who": "heroine",
+      "ja": "そっか。……実はね、わたしも、ちょっと怖い。ミイラって、本物を見たことないから",
+      "en": "I see. ...Actually, I'm a little scared too. I've never seen a real mummy."
+    },
+    {
+      "who": "narrator",
+      "ja": "階段の先で、先生が手を振っていた。ほかの子たちは、もう展示室の前に集まっている。",
+      "en": "At the bottom of the stairs, the teacher was waving. The other children were already gathered in front of the room."
+    },
+    {
+      "who": "heroine",
+      "ja": "先生、あそこで待ってるね。下まで、一緒に行こうか。わたしも怖いから、手、つないでくれる？",
+      "en": "The teacher is waiting down there. Shall we go down together? I'm scared too, so will you hold my hand?"
+    },
+    {
+      "who": "narrator",
+      "ja": "カヴィヤは、少し考えてから、彼女の手を握った。",
+      "en": "Kavya thought for a moment, then took her hand."
+    },
+    {
+      "who": "choice",
+      "ja": "先に立って、二人の前を歩く",
+      "en": "Walk ahead of the two of them"
+    },
+    {
+      "who": "narrator",
+      "ja": "先に歩き出すと、カヴィヤは足を止め、彼女の後ろに隠れてしまった。知らない大人が前にいるのは、かえって怖いらしい。",
+      "en": "When you started walking ahead, Kavya stopped and hid behind her. A stranger in front seemed even scarier."
+    },
+    {
+      "who": "heroine",
+      "ja": "大丈夫。この人、鳩より怖くないから。ね、ゆっくり行こう",
+      "en": "It's okay. This person is less scary than a pigeon. See? Let's go slowly."
+    },
+    {
+      "who": "narrator",
+      "ja": "一段ずつ、先を行く。振り返るたびに、カヴィヤの足が一段ずつついてくる。",
+      "en": "You went ahead, one step at a time. Each time you looked back, Kavya's feet followed one step at a time."
+    },
+    {
+      "who": "choice",
+      "ja": "二人の後ろを、ゆっくりついていく",
+      "en": "Follow slowly behind the two of them"
+    },
+    {
+      "who": "narrator",
+      "ja": "カヴィヤは何度も振り返り、後ろのこちらを確かめた。前を見ていないので、そのたびに足が止まる。",
+      "en": "Kavya kept looking back to check on you behind her. She wasn't looking ahead, so she stopped every time."
+    },
+    {
+      "who": "narrator",
+      "ja": "後ろから見ると、彼女の方が、カヴィヤよりしっかり手を握っていた。",
+      "en": "From behind, she was holding Kavya's hand even more tightly than Kavya was holding hers."
+    },
+    {
+      "who": "choice",
+      "ja": "「怖いときは、数を数えるといい」と教える",
+      "en": "Tell her, “When you're scared, try counting.”"
+    },
+    {
+      "who": "gt_kavya",
+      "ja": "エーク、ドー、ティーン！",
+      "en": "Ek, do, teen!"
+    },
+    {
+      "who": "narrator",
+      "ja": "声が大きすぎて、階段の先で先生が人差し指を口に当てた。カヴィヤは首をすくめ、彼女も一緒に首をすくめた。",
+      "en": "Her voice was so loud that the teacher at the bottom of the stairs put a finger to her lips. Kavya pulled in her neck, and so did she."
+    },
+    {
+      "who": "gt_kavya",
+      "ja": "……エーク、ドー、ティーン",
+      "en": "...Ek, do, teen."
+    },
+    {
+      "who": "heroine",
+      "ja": "いち、に、さん。二つの国の言葉で数えたら、倍、強くなれそう",
+      "en": "One, two, three. If we count in two languages, we'll be twice as strong."
+    },
+    {
+      "who": "narrator",
+      "ja": "展示室の真ん中に、ガラスの箱があった。中に、布にくるまれた細長い姿が横たわっている。",
+      "en": "In the middle of the room, there was a glass case. Inside lay a long shape wrapped in cloth."
+    },
+    {
+      "who": "narrator",
+      "ja": "カヴィヤは彼女の手を握ったまま、案内の字を、指でたどって声に出した。",
+      "en": "Still holding her hand, Kavya traced the sign with her finger and read it out loud."
+    },
+    {
+      "who": "gt_kavya",
+      "ja": "エジプトの、女の人。神官のおうちの人、だったかもって。……二千三百年くらい、前の人",
+      "en": "A woman from Egypt. Maybe from a priest's house. ...She lived about two thousand three hundred years ago."
+    },
+    {
+      "who": "gt_kavya",
+      "ja": "カイロから、ジャイプールまで来たんだって。……トゥトゥ？　名前、あるの？",
+      "en": "She came from Cairo all the way to Jaipur, it says. ...Tutu? Does she have a name?"
+    },
+    {
+      "who": "gt_kavya",
+      "ja": "かわいい名前。……トゥトゥは、遠くから来て、さみしくないのかな",
+      "en": "What a cute name. ...Tutu came from far away. Isn't she lonely?"
+    },
+    {
+      "who": "heroine",
+      "ja": "毎日、こんなにたくさんの子が、会いに来てくれるなら。たぶん、さみしくないと思うよ",
+      "en": "If so many children come to see her every day, I think she's probably not lonely."
+    },
+    {
+      "who": "narrator",
+      "ja": "カヴィヤは、ガラスに額がつくほど近づいた。それから、振り向いて、先生のところへ走っていった。",
+      "en": "Kavya moved so close that her forehead almost touched the glass. Then she turned around and ran to her teacher."
+    },
+    {
+      "who": "gt_kavya",
+      "ja": "先生！　わたし、見た！",
+      "en": "Teacher! I saw it!"
+    },
+    {
+      "who": "narrator",
+      "ja": "自慢しに行ったのだ。",
+      "en": "She had gone to show off."
+    },
+    {
+      "who": "narrator",
+      "ja": "外に出ると、鳩は相変わらず、広場を埋めていた。",
+      "en": "Outside, the pigeons still filled the square."
+    },
+    {
+      "who": "heroine",
+      "ja": "怖いって、ちゃんと言えるの、えらいよね",
+      "en": "It's brave to say you're scared, isn't it?"
+    },
+    {
+      "who": "heroine",
+      "ja": "……わたし、八歳のとき、たぶん言えなかった。平気なふりして、一人で泣いてた気がする",
+      "en": "...When I was eight, I probably couldn't say it. I think I pretended I was fine and cried alone."
+    },
+    {
+      "who": "heroine",
+      "ja": "それにしても、ミイラより、鳩の方がよっぽど元気。わたし、やっぱり鳩の方が怖いかも",
+      "en": "Still, the pigeons are much livelier than the mummy. I think I'm more scared of the pigeons after all."
+    },
+    {
+      "ja": "ミイラより鳩",
+      "en": "Pigeons Over Mummies"
+    },
+    {
+      "ja": "ジャイプールの観光を一つ終えてから",
+      "en": "After finishing one sight in Jaipur"
+    },
+    {
+      "ja": "灰色に揺れる広場",
+      "en": "A Square Rippling Gray"
+    },
+    {
+      "ja": "肩に一羽",
+      "en": "One on the Shoulder"
+    },
+    {
+      "ja": "怖い",
+      "en": "scared"
+    },
+    {
+      "ja": "柱の陰の女の子",
+      "en": "The Girl Behind the Pillar"
+    },
+    {
+      "ja": "エーク、ドー、ティーン",
+      "en": "Ek, Do, Teen"
+    },
+    {
+      "ja": "トゥトゥに会いに",
+      "en": "To Meet Tutu"
+    },
+    {
+      "ja": "「先生！　わたし、見た！」",
+      "en": "“Teacher! I saw it!”"
+    },
+    {
+      "ja": "ミイラより、鳩の方が怖い",
+      "en": "Pigeons Are Scarier Than the Mummy"
+    }
+  ]
+}

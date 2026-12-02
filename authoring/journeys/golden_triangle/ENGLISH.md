@@ -2,7 +2,7 @@
 
 2026-11-29のユーザー判断で、インド編を英語でも遊べるようにする（[AGENTS.md の「英語版」](../../../AGENTS.md)）。仕組みは [技術設計の「英語版」](../../../docs/02_TECH_ARCHITECTURE.md#英語版)、訳し方は [制作の手引きの「英語版の訳」](../../CONTENT_GUIDE.md#英語版の訳2026-11-29)。
 
-今は `manifest.json` の `"english": "preparing"`：開発サーバーと、Debug モードがオンの端末だけが英語で遊べる。全部を訳し、通しで遊んで確かめたら `"available"` にする。
+2026-12-02：全部を訳し（`content:build` の報告で物語 4964/4964・データ 3128/3128、共通データ 197/197）、`manifest.json` を `"english": "available"` にした（だれでも英語で遊べる）。英語でデリーからエピローグまで通して遊ぶ確かめは、ユーザーが行う（2026-12-02のユーザー判断）。
 
 ## 済み（2026-11-29、見本）
 
@@ -12,17 +12,17 @@
 
 決めた訳し方（見本で使ったもの）：地の文の「こちら」は “you”。名前は `{heroine_name}` のまま。ヒロインは柔らかく親しみやすい口調（“Whoa... look.”“Heh. You were trying to sound cool just now, weren't you?”）。
 
-## 残り（訳す順）
+## 済み（2026-12-02、全文）
 
-`content:build` の報告（`English golden_triangle (preparing): stories …/4928, data …/3336`）で数を確かめる。各ファイルは `npm run english:sync -- --journey golden_triangle --only <パスの一部>` で一覧を作ってから訳す。
+デリー・アーグラ・ジャイプールの物語（場所のファイル・SNS の投稿）と、データ（地図・観光・クイズのヒントと解説・用語集・人物・デート・場面・店・ツアー・出典と権利の一覧）を、全部訳した。共通データ（`content/en/presentation/` の音・音楽・環境音・自作の絵の出典）も訳した。
 
-1. デリーの物語：`stories/places/gt_delhi_*.ink` の残り（レッド・フォートのクイズの会話とフィナーレ、ほかの観光地・デート・宿・差し込み）と `stories/posts/delhi.ink`（SNS）。
-2. デリーのデータ：`travel/delhi.json` の残り（地点の紹介・彼女のひと言・あらすじ・夜の一言・乗り換えの説明・出典の主張）、`tourism/catalog.json`・`quizzes/gt_delhi_*`・`glossary/terms.json`・`romance/`・`progression/`・`encounters/`・`shop/`・`scenes/`・`tours/` のデリーの分。
-3. アーグラ（同じ順）。
-4. ジャイプール（同じ順）。
-5. 出典・権利の一覧：`tourism/catalog.json` の画像の説明（`altJa`）と加工の説明（`modificationJa`）、`content/en/presentation/`（音・音楽・自作の絵の出典の説明）。
-6. 通しで遊んで確かめる（英語の設定で、デリーからエピローグまで）。画面の言葉の抜け（`npm run content:build -- --verbose` の「No English」）もここで埋める。
-7. `manifest.json` を `"english": "available"` にする。
+決めた訳し方（全文で使ったもの）：
+- 人物・場所の名前：場所は地図の名前にそろえる（Lodhi Garden・Gurudwara Bangla Sahib・Akbar's Tomb など）。人物は英語でよく使う綴り（Hameed・Ramkishan・Roohi・Duggal など）。デリーのミーナは **Mina**（データの英語の表は日本語の文で引くため、同じ「ミーナ」のミラノ編の Mina と英語をそろえた。違う英語にすると、並びが先のインド編の綴りがミラノ編にも出る）。
+- 「先生」は Ms. ＋名前（Ms. Nidhi・Ms. Vimla）。大佐は Colonel。
+- 通貨の「ルピー」は rupees、乗り物の「オートリキシャ」は Auto-rickshaw。「宿の帳場」「宿の屋上」は Hotel front desk・Hotel roof（「ホテル」は Hotel）。
+- 用語集の読み（ひらがな）は英語で出さない（`"none": true`）。
+- 日本語でしか成り立たない遊びは英語で書き直した（ロータス寺院の背中の字あては英語の字：ひま → “B, O, R, E, D”、ま・じ・め → “S. T. I. F. F.”。チャンドニー・チョークの「バス」は “bas”（もう十分）とバス（乗り物）の掛け合いのまま）。
+- 出典の作品名・著者名・ライセンス名は元のまま（中国語の作品名「草楠, 桃米里Puli Township - Rain」も元の字のまま）。
 
 ## 英語にしていないもの（決めたこと）
 

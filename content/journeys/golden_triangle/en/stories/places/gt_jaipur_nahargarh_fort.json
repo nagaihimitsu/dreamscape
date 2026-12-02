@@ -1,0 +1,364 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "who": "narrator",
+      "ja": "ナハルガル城は、ジャイプールの町を見下ろす尾根の上にあった。",
+      "en": "Nahargarh Fort stood on a ridge above the town of Jaipur."
+    },
+    {
+      "who": "narrator",
+      "ja": "城壁の端に立つと、桃色の旧市街が、碁盤の目のまま足もとに広がっている。",
+      "en": "Standing at the edge of the wall, you saw the pink old city spread at your feet, still in its grid."
+    },
+    {
+      "who": "narrator",
+      "ja": "砦の名には、言い伝えがある。",
+      "en": "There is a legend about the fort's name."
+    },
+    {
+      "who": "narrator",
+      "ja": "この地には、ナハル・シン・ボーミヤーという人の霊がいて、砦の工事を邪魔したのだという。",
+      "en": "They say a spirit named Nahar Singh Bhomia lived here and got in the way of the building work."
+    },
+    {
+      "who": "narrator",
+      "ja": "砦の中に彼のための祠を建てると霊は鎮まり、砦は彼の名で呼ばれるようになった。",
+      "en": "When a shrine was built for him inside the fort, the spirit grew calm, and the fort came to be called by his name."
+    },
+    {
+      "who": "heroine",
+      "ja": "幽霊に、ちゃんとあいさつしたら、工事が進んだんだ。怖い話なのに、ちょっと礼儀正しいね",
+      "en": "So the work went on once they greeted the ghost properly. It's a scary story, but kind of polite."
+    },
+    {
+      "who": "narrator",
+      "ja": "砦の奥に、二階建ての宮殿が建っていた。マーダヴェーンドラ・バワン。",
+      "en": "Deep in the fort stood a two-story palace. Madhavendra Bhawan."
+    },
+    {
+      "who": "narrator",
+      "ja": "王と王妃たちの部屋が、九つの区画に分かれて、中庭を囲んでいる。",
+      "en": "The rooms of the king and queens were divided into nine sections around a courtyard."
+    },
+    {
+      "who": "heroine",
+      "ja": "同じ部屋が、ずらっと……。どこにいるのか、すぐ分からなくなりそう",
+      "en": "The same room, again and again... I think I'd lose track of where I am right away."
+    },
+    {
+      "who": "narrator",
+      "ja": "部屋どうしは、廊下でつながっている。",
+      "en": "The rooms were connected by corridors."
+    },
+    {
+      "who": "narrator",
+      "ja": "王はそこを通って、ほかの王妃に知られずに、誰の部屋にでも行けた、と伝えられている。",
+      "en": "It is said that the king used them to go to any queen's room without the other queens knowing."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は廊下の先を見て、それから、こちらを振り返った。目が、少しいたずらっぽく光っていた。",
+      "en": "She looked down the corridor, then back at you. Her eyes shone a little mischievously."
+    },
+    {
+      "who": "heroine",
+      "ja": "ねえ、かくれんぼしよう。わたしが隠れる。百数えたら、探しに来て。ちゃんと数えてね",
+      "en": "Hey, let's play hide-and-seek. I'll hide. Count to a hundred, then come find me. Count properly!"
+    },
+    {
+      "who": "narrator",
+      "ja": "返事を待たずに、足音が廊下の奥へ消えていった。",
+      "en": "Without waiting for an answer, her footsteps vanished down the corridor."
+    },
+    {
+      "who": "narrator",
+      "ja": "九十八、九十九、百。廊下に出ると、同じ形のアーチ、同じ形の扉、同じ色の壁が、どこまでも続いていた。",
+      "en": "Ninety-eight, ninety-nine, a hundred. When you stepped into the corridor, the same arches, the same doors, and the same colored walls went on and on."
+    },
+    {
+      "who": "narrator",
+      "ja": "自分が今、どの王妃の部屋の前にいるのかも分からない。",
+      "en": "You could not even tell which queen's room you were standing in front of."
+    },
+    {
+      "who": "choice",
+      "ja": "かくれんぼ：名前を呼んで探した",
+      "en": "Hide-and-seek: you searched by calling her name"
+    },
+    {
+      "who": "narrator",
+      "ja": "名前を呼ぶと、声が廊下に跳ね返って、四方から同じ名前が返ってきた。",
+      "en": "When you called her name, your voice bounced off the corridor, and the same name came back from all four sides."
+    },
+    {
+      "who": "narrator",
+      "ja": "こだまにまじって、小さな笑い声がしたきり、返事はない。",
+      "en": "Among the echoes, there was only a small laugh, and no answer."
+    },
+    {
+      "who": "narrator",
+      "ja": "三回目に呼んだとき、ようやく扉の陰から彼女が出てきた。",
+      "en": "The third time you called, she finally came out from behind a door."
+    },
+    {
+      "who": "heroine",
+      "ja": "呼ばれたら、出たら負けな気がして。かくれんぼ、終わっちゃうでしょ",
+      "en": "I felt like if I came out when you called, I'd lose. The game would be over, right?"
+    },
+    {
+      "who": "narrator",
+      "ja": "名前を呼ぶと、声が廊下に跳ね返って、四方から同じ名前が返ってきた。どこから自分の声が戻ってくるのかも分からない。",
+      "en": "When you called her name, your voice bounced off the corridor, and the same name came back from all four sides. You could not tell where your own voice was coming back from."
+    },
+    {
+      "who": "narrator",
+      "ja": "三回目に呼んだとき、すぐ近くの扉が開いて、彼女が笑いながら駆け寄ってきた。",
+      "en": "The third time you called, a door close by opened and she ran to you, laughing."
+    },
+    {
+      "who": "heroine",
+      "ja": "ふふっ、呼ばれたら、出たくなっちゃうでしょ。ずるい探し方。でも、うれしい探し方",
+      "en": "Hehe, when someone calls me, I want to come out. That's a sneaky way to search. But a happy way."
+    },
+    {
+      "who": "choice",
+      "ja": "かくれんぼ：扉を一つずつ開けて見つけた",
+      "en": "Hide-and-seek: you found her by opening the doors one by one"
+    },
+    {
+      "who": "narrator",
+      "ja": "扉を開ける。空っぽの部屋。次の扉。また同じ部屋。",
+      "en": "You opened a door. An empty room. The next door. The same room again."
+    },
+    {
+      "who": "narrator",
+      "ja": "いくつ目かの扉を開けたとき、壁にもたれた彼女が、待ちくたびれた顔をしていた。",
+      "en": "At some door, you found her leaning on the wall, looking tired of waiting."
+    },
+    {
+      "who": "heroine",
+      "ja": "遅い……。ずっと待ってたんだよ。途中で、出ていこうかと思った",
+      "en": "Slow... I've been waiting the whole time. I almost came out halfway."
+    },
+    {
+      "who": "narrator",
+      "ja": "扉を開ける。空っぽの部屋。壁の絵。次の扉。また同じ部屋。",
+      "en": "You opened a door. An empty room. A painting on the wall. The next door. The same room again."
+    },
+    {
+      "who": "narrator",
+      "ja": "いくつ目かの扉を開けたとき、壁の絵を見ていた彼女が、振り向いた。",
+      "en": "At some door, she turned around from looking at a painting on the wall."
+    },
+    {
+      "who": "heroine",
+      "ja": "あ……見つかった。一個ずつ、全部開けてきたの？",
+      "en": "Oh... you found me. Did you open every single door?"
+    },
+    {
+      "who": "heroine",
+      "ja": "ちゃんと探してくれたんだね。時間かかったのに",
+      "en": "You really looked for me. Even though it took so long."
+    },
+    {
+      "who": "choice",
+      "ja": "かくれんぼ：開けてすぐの扉で見つけた",
+      "en": "Hide-and-seek: you found her at the first door you opened"
+    },
+    {
+      "who": "narrator",
+      "ja": "扉を開けると、もう、そこに彼女がいた。壁ぎわにしゃがもうとしたところで、目が合った。",
+      "en": "When you opened the door, she was already there. Just as she was about to crouch by the wall, your eyes met."
+    },
+    {
+      "who": "heroine",
+      "ja": "……早すぎ。ちゃんと百、数えた？",
+      "en": "...Too fast. Did you really count to a hundred?"
+    },
+    {
+      "who": "heroine",
+      "ja": "ちょっと、のぞいてみただけなのに。かくれんぼって、もう少し、探してほしいんだけどな",
+      "en": "I only took a little peek. In hide-and-seek, I'd like you to search a bit more."
+    },
+    {
+      "who": "narrator",
+      "ja": "扉を開けると、もう、そこに彼女がいた。壁の絵の前で、息を止めて立っている。",
+      "en": "When you opened the door, she was already there. She was standing in front of a painting on the wall, holding her breath."
+    },
+    {
+      "who": "heroine",
+      "ja": "えっ、もう？",
+      "en": "What, already?"
+    },
+    {
+      "who": "heroine",
+      "ja": "ずるい。始まったばっかりなのに、かくれんぼ、終わっちゃった。……のぞいたの、見えちゃった？",
+      "en": "Not fair. We just started, and the game is already over. ...Did you see me peek?"
+    },
+    {
+      "who": "heroine",
+      "ja": "次は、わたしが探す番。すぐ見つけてあげるから、覚悟してね",
+      "en": "Next it's my turn to search. I'll find you right away, so get ready."
+    },
+    {
+      "who": "choice",
+      "ja": "かくれんぼ：廊下の真ん中で待った",
+      "en": "Hide-and-seek: you waited in the middle of the corridor"
+    },
+    {
+      "who": "narrator",
+      "ja": "動かずに待った。長い時間がたった。やがて、廊下の角から、彼女がそっと顔を出した。",
+      "en": "You waited without moving. A long time passed. At last, she quietly peeked out from a corner of the corridor."
+    },
+    {
+      "who": "heroine",
+      "ja": "……探してくれないの？　ずっと待ってたのに。……ちょっと、さみしかった",
+      "en": "...You're not going to look for me? I've been waiting all this time. ...I was a little lonely."
+    },
+    {
+      "who": "narrator",
+      "ja": "動かずに待った。長い時間がたった。やがて、廊下の角から、彼女がそっと顔を出した。ちょっと不満そうな顔だった。",
+      "en": "You waited without moving. A long time passed. At last, she quietly peeked out from a corner of the corridor. She looked a little upset."
+    },
+    {
+      "who": "heroine",
+      "ja": "探してくれないの？　かくれんぼってね、隠れるのが楽しいんじゃなくて、見つけてもらうのが楽しいんだよ",
+      "en": "You're not going to look for me? In hide-and-seek, the fun isn't in hiding. It's in being found."
+    },
+    {
+      "who": "heroine",
+      "ja": "今の、ちゃんと覚えておいてね",
+      "en": "Please remember that."
+    },
+    {
+      "who": "narrator",
+      "ja": "並んで廊下を歩いた。どの扉の前を通っても、同じ部屋がある。その一つ一つに、王妃が住んでいたという。",
+      "en": "You walked side by side down the corridor. Behind every door you passed, there was the same room. They say a queen lived in each one."
+    },
+    {
+      "who": "heroine",
+      "ja": "王さまは、ほかの人に知られずに、誰の部屋にでも行けたって、言われてるんだよね。便利だけど、さみしい建物",
+      "en": "They say the king could go to anyone's room without the others knowing. Convenient, but a lonely building."
+    },
+    {
+      "who": "heroine",
+      "ja": "来てもらう方は、廊下の音を聞いて、今夜は自分の扉かなって、待ってるだけだったのかな",
+      "en": "Was the one who was visited just listening to the sounds in the corridor and waiting, thinking, “Is it my door tonight?”"
+    },
+    {
+      "who": "choice",
+      "ja": "「自分なら、廊下は使わない」",
+      "en": "“If it were me, I wouldn't use the corridor.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "……それ、ちゃんと分かって言ってる？　かっこいいこと言うの、簡単だよ",
+      "en": "...Do you really mean that? It's easy to say cool things."
+    },
+    {
+      "who": "heroine",
+      "ja": "……そっか。うん。わたしも、そっちがいい",
+      "en": "...I see. Yes. I'd like that better too."
+    },
+    {
+      "who": "choice",
+      "ja": "「待つ方も、案外楽しんでたかもしれない」",
+      "en": "“Maybe the one waiting enjoyed it, too.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "……そうは、思えないな。待つだけって、けっこう苦しいよ",
+      "en": "...I can't think so. Just waiting is pretty painful."
+    },
+    {
+      "who": "heroine",
+      "ja": "そうかな。……そうだったらいいな。わたしなら、待つだけは、たぶん嫌だけど",
+      "en": "Do you think so? ...I hope so. Me, I'd probably hate just waiting."
+    },
+    {
+      "who": "choice",
+      "ja": "「君なら、どうしてほしい？」",
+      "en": "“What would you want me to do?”"
+    },
+    {
+      "who": "heroine",
+      "ja": "……急に、真面目に聞くね。ちょっと、考えさせて",
+      "en": "...You ask so seriously, all of a sudden. Let me think a little."
+    },
+    {
+      "who": "heroine",
+      "ja": "わたし？",
+      "en": "Me?"
+    },
+    {
+      "who": "heroine",
+      "ja": "わたしは、見られてもいいから、正面から来てほしいな。廊下じゃなくて、中庭を通って",
+      "en": "I'd want you to come from the front, even if people see. Not through the corridor, but through the courtyard."
+    },
+    {
+      "who": "heroine",
+      "ja": "……それから、自分からも、行きたい。待つだけじゃなくて",
+      "en": "...And I want to go to you, too. Not just wait."
+    },
+    {
+      "who": "narrator",
+      "ja": "宮殿の屋上に出ると、町の全部が見えた。桃色の屋根、白い寺院の塔、遠くの湖の光。",
+      "en": "When you came out on the palace roof, you could see the whole town. Pink roofs, white temple towers, the light of the far-off lake."
+    },
+    {
+      "who": "heroine",
+      "ja": "あ、見て。あの辺が、たぶん、わたしたちの宿",
+      "en": "Oh, look. Around there is probably our hotel."
+    },
+    {
+      "who": "heroine",
+      "ja": "この高さから見ると、迷ってばっかりだった道が、ちゃんと碁盤の目になってる",
+      "en": "From this height, the streets where I kept getting lost really are a grid."
+    },
+    {
+      "ja": "同じ形の部屋",
+      "en": "Rooms of the Same Shape"
+    },
+    {
+      "ja": "ジャイプールの観光を一つ終えてから",
+      "en": "After finishing one sight in Jaipur"
+    },
+    {
+      "ja": "碁盤の目の旧市街",
+      "en": "An Old City in a Grid"
+    },
+    {
+      "ja": "同じ部屋が、ずらっと",
+      "en": "The Same Room, Again and Again"
+    },
+    {
+      "ja": "「かくれんぼしよう」",
+      "en": "“Let's play hide-and-seek.”"
+    },
+    {
+      "ja": "同じ形の扉が続く廊下で、かくれんぼ",
+      "en": "Hide-and-Seek in a Corridor of Identical Doors"
+    },
+    {
+      "ja": "壁の絵の前で、振り向く",
+      "en": "Turning Around in Front of the Painting"
+    },
+    {
+      "ja": "息を止めて立っていた",
+      "en": "Standing There, Holding Her Breath"
+    },
+    {
+      "ja": "廊下の角から、そっと",
+      "en": "Quietly, From the Corner of the Corridor"
+    },
+    {
+      "ja": "正面から来てほしい",
+      "en": "I Want You to Come Through the Front"
+    },
+    {
+      "ja": "屋上から、町の全部",
+      "en": "The Whole Town From the Roof"
+    }
+  ]
+}

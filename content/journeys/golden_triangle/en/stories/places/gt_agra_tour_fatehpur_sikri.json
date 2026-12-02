@@ -1,0 +1,1664 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "who": "narrator",
+      "ja": "朝の帳場で、サミールが待ちかまえていた。手には、見覚えのある名刺。",
+      "en": "At the front desk in the morning, Samir was waiting for you. In his hand was a business card you had seen before."
+    },
+    {
+      "who": "narrator",
+      "ja": "着いた日に、部屋に置いていったのと同じ名刺だ。叔父アンワルは、アーグラ一のガイド。",
+      "en": "It was the same card he had left in your room on the day you arrived. His uncle Anwar was the best guide in Agra."
+    },
+    {
+      "who": "gt_samir",
+      "ja": "おはようございます。今日はファテープル・シークリー。ガイドのつく、いちばんいいツアーです",
+      "en": "Good morning. Today is Fatehpur Sikri. It's our best tour, with a guide."
+    },
+    {
+      "who": "gt_samir",
+      "ja": "ガイドは、叔父が仕込んだルクサーナです。シークリーに住んでいるので、向こうでお待ちしています",
+      "en": "The guide is Rukhsana, trained by my uncle. She lives in Sikri, so she will wait for you there."
+    },
+    {
+      "who": "heroine",
+      "ja": "叔父さんの、お弟子さん？",
+      "en": "Your uncle's student?"
+    },
+    {
+      "who": "gt_samir",
+      "ja": "はい。叔父の弟子で、女のガイドは、彼女だけです。皇帝アクバルと、お妃の恋の話なら、ルクサーナも、ちゃんと泣かせます",
+      "en": "Yes. She's my uncle's student, and the only woman guide he has. For the love story of Emperor Akbar and his queen, Rukhsana can make people cry too."
+    },
+    {
+      "who": "heroine",
+      "ja": "そのお妃、ジョーダーって呼ばれるのかな。マリアムさんのお墓で、あとから付いた名前かもしれないって、聞いたんです",
+      "en": "Is that queen called Jodha? At Mariam's tomb, I heard it might be a name that was added later."
+    },
+    {
+      "who": "gt_samir",
+      "ja": "恋の話は、名前より、涙です",
+      "en": "In a love story, tears matter more than names."
+    },
+    {
+      "who": "heroine",
+      "ja": "泣く前に、名前くらいは、ちゃんと呼んであげたいな",
+      "en": "Before I cry, I'd like to at least call her by her right name."
+    },
+    {
+      "who": "heroine",
+      "ja": "泣かせるのは、もう決まってるんだ。……ハンカチ、二枚持っていこうかな",
+      "en": "So it's already decided that she'll make us cry. ...Maybe I should bring two handkerchiefs."
+    },
+    {
+      "who": "narrator",
+      "ja": "サミールの帳面に、また何かが書き足された。新婚のお二人、ガイドつき。逆さまからでも、そう読めた気がした。",
+      "en": "Samir wrote something new in his notebook. Newlyweds, with a guide. Even upside down, you thought you could read it."
+    },
+    {
+      "who": "gt_samir",
+      "ja": "おはようございます。今日はファテープル・シークリーですね。……ただ、このツアーには、ガイドがついておりません",
+      "en": "Good morning. Today is Fatehpur Sikri. ...But this tour has no guide."
+    },
+    {
+      "who": "gt_samir",
+      "ja": "ヴィノードさんに、直接お頼みになったと聞きました。帳場を通さずに。……いえ、よろしいんです。いい運転手ですから",
+      "en": "I heard you asked Vinod directly. Without going through the front desk. ...No, it's fine. He's a good driver."
+    },
+    {
+      "who": "gt_samir",
+      "ja": "今からでも、叔父を呼べます。この町で一番泣かせるガイドです",
+      "en": "I can still call my uncle. He's the guide who makes people cry the most in this town."
+    },
+    {
+      "who": "gt_samir",
+      "ja": "皇帝アクバルと、お妃ジョーダーの恋の話なら、叔父の右に出る者はおりません",
+      "en": "For the love story of Emperor Akbar and Queen Jodha, no one can beat my uncle."
+    },
+    {
+      "who": "heroine",
+      "ja": "ありがとうございます。でも、今日は、二人で見て回りたいんです",
+      "en": "Thank you. But today we want to go around just the two of us."
+    },
+    {
+      "who": "narrator",
+      "ja": "言い終えてから、彼女は自分で少し驚いた顔をした。断る言葉が、思ったより先に出たらしい。",
+      "en": "After she said it, she looked a little surprised at herself. The words of refusal had come out faster than she expected."
+    },
+    {
+      "who": "heroine",
+      "ja": "それに、ジョーダーって名前、あとから広まった呼び名かもしれないって、聞きました",
+      "en": "Also, I heard the name Jodha might have spread later."
+    },
+    {
+      "who": "gt_samir",
+      "ja": "恋の話に、本当の名前は要りません",
+      "en": "A love story doesn't need a real name."
+    },
+    {
+      "who": "heroine",
+      "ja": "名前が大事な人も、いると思うけどな",
+      "en": "I think some people care about names."
+    },
+    {
+      "who": "gt_samir",
+      "ja": "車は乗り合いでも、見て回るのは、お二人で。なるほど、ロマンチックです",
+      "en": "The car is shared, but you walk around just the two of you. I see. How romantic."
+    },
+    {
+      "who": "gt_samir",
+      "ja": "お二人きりで。なるほど、ロマンチックです",
+      "en": "Just the two of you. I see. How romantic."
+    },
+    {
+      "who": "narrator",
+      "ja": "帳面の上で、サミールのペンが、妙に楽しそうに動いた。",
+      "en": "On the notebook, Samir's pen moved in an oddly happy way."
+    },
+    {
+      "who": "narrator",
+      "ja": "路地を抜けた先の大通りに、白い車が停まっていた。",
+      "en": "A white car was parked on the main road beyond the alley."
+    },
+    {
+      "who": "narrator",
+      "ja": "横に、アイロンの効いたシャツの男が立っている。",
+      "en": "A man in a well-ironed shirt stood beside it."
+    },
+    {
+      "who": "narrator",
+      "ja": "胸の前に掲げた紙には、こちらの名前が、整ったアルファベットで書いてあった。",
+      "en": "On the paper he held in front of his chest, your name was written in neat letters."
+    },
+    {
+      "who": "narrator",
+      "ja": "名前の下に、もう一組、知らない名前が並んでいる。車の後ろの席から、白髪の夫婦が、そろってこちらに手を振っていた。",
+      "en": "Under your name, another pair of names he didn't know. From the back seat of the car, a white-haired couple waved at you together."
+    },
+    {
+      "who": "narrator",
+      "ja": "男は紙を胸に掲げたまま、軽く頭を下げた。宿の前で、駅の客を待っていたヴィノードだった。",
+      "en": "The man bowed slightly, still holding the paper to his chest. It was Vinod, who had waited for guests at the station in front of the hotel."
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "おはようございます。顔は知っているから、紙は要らない、と言ったんですが",
+      "en": "Good morning. I told them I know your faces and don't need the paper."
+    },
+    {
+      "who": "heroine",
+      "ja": "運転手つきの車、って聞くと、まだ少し、デリーの駅を思い出しちゃう",
+      "en": "When I hear “a car with a driver,” I still remember the station in Delhi a little."
+    },
+    {
+      "who": "narrator",
+      "ja": "ニューデリー駅の前では、親切そうな青年に、列車は運休だと言われた。嘘だった。",
+      "en": "In front of New Delhi Railway Station, a kind-looking young man had told you the train was cancelled. It was a lie."
+    },
+    {
+      "who": "narrator",
+      "ja": "男は紙を下ろし、軽く頭を下げた。",
+      "en": "The man lowered the paper and bowed slightly."
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "ヴィノードです。運転をします。ガイドではありません。中のことは皇帝の仕事、外のことは、わたしの仕事",
+      "en": "I'm Vinod. I drive. I'm not a guide. What's inside is the emperor's business. What's outside is mine."
+    },
+    {
+      "who": "heroine",
+      "ja": "その字、きれいですね。看板屋さんの字みたい",
+      "en": "Your writing is beautiful. Like a signboard painter's."
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "娘が書きました。わたしの字は、道に迷った牛みたいだそうです",
+      "en": "My daughter wrote it. She says my writing looks like a cow that lost its way."
+    },
+    {
+      "who": "heroine",
+      "ja": "知ってます。駅のお客さんの紙、一文字も読めなかったから",
+      "en": "I know. I couldn't read one letter on the papers at the station."
+    },
+    {
+      "who": "narrator",
+      "ja": "ヴィノードは声を出して笑い、紙をていねいに折って、胸のポケットにしまった。",
+      "en": "Vinod laughed out loud and folded the paper carefully into his chest pocket."
+    },
+    {
+      "who": "heroine",
+      "ja": "知ってる人が、名前の紙を持って待っててくれるの、なんだか、うれしいね",
+      "en": "It's kind of nice to have someone who knows you waiting with your name on a paper."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は吹き出し、それから、こちらにだけ聞こえる声で言った。",
+      "en": "She burst out laughing, and then spoke in a voice only you could hear."
+    },
+    {
+      "who": "heroine",
+      "ja": "名前の紙を、娘さんに書いてもらう人。お芝居なら、そんなところまで作らないと思う",
+      "en": "A man who has his daughter write the name paper. If this were a play, they wouldn't invent that much."
+    },
+    {
+      "who": "narrator",
+      "ja": "後ろの席の二人は、チェンナイから来たスンダルとパドマだと名乗った。今日は、同じ車でシークリーを回るのだという。",
+      "en": "The two in the back seat said they were Sundar and Padma from Chennai. Today they would tour Sikri in the same car."
+    },
+    {
+      "who": "heroine",
+      "ja": "乗り合いって、もっと黙って乗るものだと思ってた。……中も、ご一緒ですか？",
+      "en": "I thought people in a shared car stayed quiet. ...Will you go inside together too?"
+    },
+    {
+      "who": "gt_padma",
+      "ja": "あら、見て回るのは、お二人でどうぞ。車の中だけ、四人なの",
+      "en": "Oh, no. You two go around by yourselves. Only in the car are we four."
+    },
+    {
+      "who": "narrator",
+      "ja": "アーグラの町を抜けるまでが、いちばん長かった。",
+      "en": "Getting out of the city of Agra took the longest."
+    },
+    {
+      "who": "narrator",
+      "ja": "オートリキシャ、自転車、制服の子どもたちを荷台に乗せた三輪。",
+      "en": "Auto-rickshaws, bicycles, three-wheelers with schoolchildren in the back."
+    },
+    {
+      "who": "narrator",
+      "ja": "交差点の真ん中では、牛が一頭、信号のかわりに立ち止まっている。",
+      "en": "In the middle of a crossing, one cow stood still, like a traffic light."
+    },
+    {
+      "who": "narrator",
+      "ja": "ヴィノードは、クラクションを鳴らさなかった。牛の後ろで、ただ待っている。",
+      "en": "Vinod did not honk. He just waited behind the cow."
+    },
+    {
+      "who": "heroine",
+      "ja": "鳴らさないんですね",
+      "en": "You don't honk."
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "牛は、鳴らしても急ぎません。急ぐのは、こっちの心臓だけ",
+      "en": "A cow doesn't hurry even if you honk. Only my heart hurries."
+    },
+    {
+      "who": "narrator",
+      "ja": "やがて道は西へまっすぐ伸び、建物の間に畑がのぞきはじめた。",
+      "en": "Soon the road ran straight to the west, and fields began to show between the buildings."
+    },
+    {
+      "who": "narrator",
+      "ja": "前を走るトラックの荷台の後ろに、色とりどりの文字が描いてある。",
+      "en": "On the back of the truck ahead, colourful letters were painted."
+    },
+    {
+      "who": "heroine",
+      "ja": "ホーン、オーケー、プリーズ……。鳴らして、いいよ、お願い？",
+      "en": "Horn OK Please... Honk, it's okay, please?"
+    },
+    {
+      "who": "heroine",
+      "ja": "どういう意味なんだろう。あ、あっちのトラックにも書いてある",
+      "en": "What does it mean? Oh, that truck has it too."
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "その OK は、運転手の数だけ説があります。父の説と、わたしの説も違います",
+      "en": "That OK has as many theories as there are drivers. My father's theory and mine are different too."
+    },
+    {
+      "who": "gt_padma",
+      "ja": "四十年前のバスにも、書いてあったわ。意味は、あのときも、誰も知らなかった",
+      "en": "There was writing on the bus forty years ago too. Even then, nobody knew what it meant."
+    },
+    {
+      "who": "gt_sundar",
+      "ja": "わたしは知っていた。君が聞かなかっただけだ",
+      "en": "I knew. You just never asked."
+    },
+    {
+      "who": "heroine",
+      "ja": "ヴィノードさんの説は？",
+      "en": "What's your theory, Vinod?"
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "書いてあると、なんだか安心する。それだけです",
+      "en": "When it's written there, somehow I feel safe. That's all."
+    },
+    {
+      "who": "narrator",
+      "ja": "バックミラーの下で、糸に通した小さなレモンと青唐辛子が揺れていた。彼女の視線に気づいて、ヴィノードが顎で示す。",
+      "en": "Under the rear-view mirror, a small lemon and green chilli on a string swung. Noticing her eyes, Vinod pointed with his chin."
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "母が付けます。悪い目よけ。シークリーへ行くたびに、新しいのに替えてくれる",
+      "en": "My mother puts it there. To keep the evil eye away. Every time I go to Sikri, she changes it for a new one."
+    },
+    {
+      "who": "heroine",
+      "ja": "お母さん、シークリーに住んでるんですか？",
+      "en": "Does your mother live in Sikri?"
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "皇帝の所の、すぐ下の町に。お二人が中にいる間、わたしは母の家で昼ごはんです。このツアーは、わたしにも、いいツアー",
+      "en": "In the town just below the emperor's place. While you two are inside, I'll have lunch at my mother's house. This tour is a good tour for me too."
+    },
+    {
+      "who": "narrator",
+      "ja": "窓の外を、畑が流れていく。水路の脇で、子どもが一人、水牛の群れを棒で追っていた。",
+      "en": "Fields flowed by the window. Beside a canal, a child was driving a herd of buffaloes with a stick."
+    },
+    {
+      "who": "narrator",
+      "ja": "しばらく黙って走ってから、ヴィノードがバックミラー越しにこちらを見た。",
+      "en": "After riding in silence for a while, Vinod looked at you in the rear-view mirror."
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "一つ、聞いてもいいですか。母は、わたしが乗せたお客さんの話を、必ず聞きたがります",
+      "en": "May I ask you something? My mother always wants to hear about the guests I drive."
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "どこから来て、何を見て、どういう二人か",
+      "en": "Where they came from, what they saw, what kind of two people they are."
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "母は、シークリーからほとんど出ません。だから、お客さんの話が、母の旅行です",
+      "en": "My mother hardly ever leaves Sikri. So the guests' stories are her trips."
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "サミールさんは、新婚さんだと言っていました",
+      "en": "Samir said you were newlyweds."
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "でも、お二人は、新婚さんの顔には見えない。……母に、何と言えばいいですか",
+      "en": "But you two don't look like newlyweds. ...What should I tell my mother?"
+    },
+    {
+      "who": "heroine",
+      "ja": "サミールさん、運転手さんにまで……",
+      "en": "Samir, even to the driver..."
+    },
+    {
+      "who": "narrator",
+      "ja": "ラーム・バーグの茶屋で新婚かと聞かれて、こちらは『今のところは』と付け足していた。",
+      "en": "At the tea shop in Ram Bagh, someone had asked if you were newlyweds, and you had added, “for now.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "今度は、『今のところは』って言わないでね",
+      "en": "Don't say “for now” this time."
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "一緒に旅をしている二人。分かりました。母は、その先を自分で考えるのが好きです",
+      "en": "Two people travelling together. I understand. My mother likes to think about what comes next by herself."
+    },
+    {
+      "who": "heroine",
+      "ja": "うん。それが、いちばん正確",
+      "en": "Yeah. That's the most accurate."
+    },
+    {
+      "who": "heroine",
+      "ja": "でも、『とだけ』って言われると、ちょっとだけ引っかかるな。ふふ、冗談",
+      "en": "But when you say “just,” it catches me a little. Heh, just kidding."
+    },
+    {
+      "who": "heroine",
+      "ja": "それ、わたしの紹介？　トラックまで読むのは、本当だけど",
+      "en": "Is that how you introduce me? Well, it's true that I read even trucks."
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "いい紹介です。母は、よく見る人が好きです。わたしは、前しか見ないので",
+      "en": "A good introduction. My mother likes people who look closely. I only look ahead."
+    },
+    {
+      "who": "heroine",
+      "ja": "えっ、わたし？",
+      "en": "Me?"
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は少し考えてから、前の座席の背に手をかけた。",
+      "en": "She thought for a moment, then put her hand on the back of the front seat."
+    },
+    {
+      "who": "heroine",
+      "ja": "同じ町を、同じ日に見たかった二人です。……って、伝えてください",
+      "en": "Please tell her we're two people who wanted to see the same town on the same day."
+    },
+    {
+      "who": "heroine",
+      "ja": "新婚では、ないです。……恋人では、ありますけど",
+      "en": "We're not newlyweds. ...But we are a couple."
+    },
+    {
+      "who": "heroine",
+      "ja": "新婚では、ないです。そこは、大事なところなので",
+      "en": "We're not newlyweds. That part is important."
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "同じ町を、同じ日に。いい言葉です。そのまま、母に渡します",
+      "en": "The same town, on the same day. A good phrase. I'll pass it to my mother just as it is."
+    },
+    {
+      "who": "narrator",
+      "ja": "ヴィノードは小さくうなずき、アクセルを少し踏みこんだ。",
+      "en": "Vinod nodded slightly and pressed the accelerator a little more."
+    },
+    {
+      "who": "narrator",
+      "ja": "畑が続きはじめたころ、後ろの席のパドマが、前の座席の背に身を乗り出した。",
+      "en": "When the fields started to go on and on, Padma in the back seat leaned toward the back of the front seat."
+    },
+    {
+      "who": "gt_padma",
+      "ja": "わたしたち、結婚して、ちょうど四十年なの。新婚旅行も、この道だった。今日は、あのときと同じ順番で回ってるのよ",
+      "en": "We've been married exactly forty years. Our honeymoon was on this road too. Today we're going around in the same order as then."
+    },
+    {
+      "who": "gt_sundar",
+      "ja": "順番を決めたのは、彼女だ。わたしは、四十年前も今日も、ついていくだけ",
+      "en": "She decided the order. Forty years ago and today, I just follow."
+    },
+    {
+      "who": "gt_padma",
+      "ja": "ついてきた人がね、シークリーで、わたしのサンダルをなくしたの",
+      "en": "And the man who followed lost my sandals in Sikri."
+    },
+    {
+      "who": "heroine",
+      "ja": "サンダル、ですか？",
+      "en": "Sandals?"
+    },
+    {
+      "who": "gt_padma",
+      "ja": "結婚式のために買った、赤いの。上のモスクでは、靴を脱いで預けるでしょう。戻ったら、なかった",
+      "en": "The red ones I bought for the wedding. At the mosque up there, you take off your shoes and leave them. When I came back, they were gone."
+    },
+    {
+      "who": "gt_sundar",
+      "ja": "なくしてはいない。君が、預けた場所を間違えたんだ。わたしは、ちゃんと柱を数えていた",
+      "en": "I didn't lose them. You left them in the wrong place. I was counting the pillars properly."
+    },
+    {
+      "who": "gt_padma",
+      "ja": "この人、四十年、そう言い張ってるの",
+      "en": "This man has insisted on that for forty years."
+    },
+    {
+      "who": "narrator",
+      "ja": "スンダルも、負けずに身を乗り出した。前の座席の背に、白髪の頭が二つ並ぶ。",
+      "en": "Sundar leaned forward too, not to be beaten. Two white heads lined up at the back of the front seat."
+    },
+    {
+      "who": "gt_padma",
+      "ja": "ねえ、あなたたち。どっちの話を信じる？",
+      "en": "Hey, you two. Whose story do you believe?"
+    },
+    {
+      "who": "heroine",
+      "ja": "えっ、わたしたちが決めるんですか？　四十年分を？",
+      "en": "We decide? Forty years' worth?"
+    },
+    {
+      "who": "gt_padma",
+      "ja": "それが、いちばんずるい答え。……でも、この人は四十年、一度もそう言ってくれなかったわ",
+      "en": "That's the sneakiest answer. ...But this man never once said that to me in forty years."
+    },
+    {
+      "who": "heroine",
+      "ja": "ずるい答え、わたしは好きです。けんかが、どっちも負けないまま続くから",
+      "en": "I like the sneaky answer. Because the fight goes on and neither side loses."
+    },
+    {
+      "who": "gt_sundar",
+      "ja": "いない。写真もない。フィルムが、あと二枚しか残っていなかった",
+      "en": "No. No photos either. There were only two frames left on the film."
+    },
+    {
+      "who": "gt_padma",
+      "ja": "その二枚は、サンダルを預ける前に撮ったの。だから、最後の証拠は、ちゃんと履いてるところ",
+      "en": "Those two I took before leaving the sandals. So the last proof is me wearing them, nicely."
+    },
+    {
+      "who": "heroine",
+      "ja": "記録が、なくなる直前で終わってるんですね。……それは、決着がつかないかも",
+      "en": "So the record ends just before it disappears. ...Then it might never be settled."
+    },
+    {
+      "who": "narrator",
+      "ja": "夫婦が、そろって一瞬だまった。",
+      "en": "The couple went quiet for a moment, both together."
+    },
+    {
+      "who": "gt_padma",
+      "ja": "……この人のを、履いたの。大きすぎて、一歩ごとに、ぱかぱか鳴るのを",
+      "en": "...I wore his. They were too big, and went flap-flap with every step."
+    },
+    {
+      "who": "gt_sundar",
+      "ja": "わたしは裸足で、焼けた石の上を、バスまで。足の裏の皮が、新婚旅行のあいだに、全部むけた",
+      "en": "I walked barefoot on the burning stone to the bus. The skin on the soles of my feet peeled off, all of it, during the honeymoon."
+    },
+    {
+      "who": "heroine",
+      "ja": "なくした話より、そっちの方が、ずっと大事な話に聞こえます",
+      "en": "That sounds like a much more important story than the lost sandals."
+    },
+    {
+      "who": "gt_padma",
+      "ja": "今日は、決着をつけるの。四十年前と同じように預けて、同じように探す",
+      "en": "Today we'll settle it. We'll leave our shoes as we did forty years ago, and look for them the same way."
+    },
+    {
+      "who": "gt_sundar",
+      "ja": "四十年ぶりの、現場検証だ",
+      "en": "A crime scene check after forty years."
+    },
+    {
+      "who": "narrator",
+      "ja": "二人は、同時に座席に背中を戻した。それから、窓の外を見ながら、まだ小声で言い合っていた。",
+      "en": "The two leaned back in their seats at the same time. Then, looking out the window, they kept arguing in low voices."
+    },
+    {
+      "who": "heroine",
+      "ja": "二人きりの車じゃないけど……この車にして、よかったかも",
+      "en": "It's not a car for just the two of us... but I think I'm glad we chose this car."
+    },
+    {
+      "who": "narrator",
+      "ja": "シークリーの下の町に入ると、ヴィノードは大きな木の陰に車を停めた。",
+      "en": "When you entered the town below Sikri, Vinod stopped the car in the shade of a big tree."
+    },
+    {
+      "who": "narrator",
+      "ja": "エンジンを切ると、外の音が急に近くなった。呼び込みの声、バイクの音、どこかで鳴る鈴。",
+      "en": "When the engine went off, the sounds outside suddenly came closer. Sellers calling, motorbikes, a bell ringing somewhere."
+    },
+    {
+      "who": "narrator",
+      "ja": "パドマとスンダルは、車を降りるなり、言い合いながら上の方へ歩いていった。",
+      "en": "As soon as they got out of the car, Padma and Sundar walked up the hill, still arguing."
+    },
+    {
+      "who": "narrator",
+      "ja": "四十年ぶりの現場検証に、遅れるわけにはいかないらしい。",
+      "en": "They seemed not to want to be late for their forty-year crime scene check."
+    },
+    {
+      "who": "narrator",
+      "ja": "ヴィノードは、ダッシュボードから通行料の受け取りをもう一枚取り、裏に電話番号を書いて、こちらに渡した。",
+      "en": "Vinod took another toll receipt from the dashboard, wrote his phone number on the back, and handed it to you."
+    },
+    {
+      "who": "narrator",
+      "ja": "ヴィノードは名前の紙を裏返し、電話番号を書いて、こちらに渡した。",
+      "en": "Vinod turned over the name paper, wrote his phone number on it, and handed it to you."
+    },
+    {
+      "who": "narrator",
+      "ja": "娘さんのきれいな字の裏に、道に迷った牛の字が並んだ。",
+      "en": "On the back of his daughter's neat writing, the writing of a cow that lost its way lined up."
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "ガイドさんは、もうすぐ来ます。ルクサーナさんなら、心配いりません。この町で、いちばん口の休まない人です",
+      "en": "The guide will be here soon. Rukhsana, you needn't worry. She's the person in this town whose mouth never rests."
+    },
+    {
+      "who": "heroine",
+      "ja": "ヴィノードさんと足したら、ちょうどいいくらいですね",
+      "en": "Added to Vinod, that's just about right."
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "入口で、ガイドが要ると言う人がいます。切符だけでは足りない、と言う人も。足ります。お二人の切符で、ちゃんと全部です",
+      "en": "At the entrance, some people say you need a guide. Some say a ticket is not enough. It is enough. Your tickets are everything."
+    },
+    {
+      "who": "heroine",
+      "ja": "大丈夫です。ノー・サンキューは、デリーで練習してきました",
+      "en": "It's okay. I practised “No, thank you” in Delhi."
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "それなら安心です。デリーで練習した人は、どこでも強い",
+      "en": "Then I'm not worried. Someone who practised in Delhi is strong anywhere."
+    },
+    {
+      "who": "heroine",
+      "ja": "お母さんに、よろしく伝えてください。レモン、すてきでしたって",
+      "en": "Please say hello to your mother. Tell her the lemon was lovely."
+    },
+    {
+      "who": "heroine",
+      "ja": "お母さんに、よろしく伝えてください。あ、さっきの話も",
+      "en": "Please say hello to your mother. Oh, and about the story just now too."
+    },
+    {
+      "who": "narrator",
+      "ja": "ヴィノードは笑って、木の下の細い道を、下の町の方へ歩いていった。",
+      "en": "Vinod laughed and walked down the narrow path under the tree toward the lower town."
+    },
+    {
+      "who": "narrator",
+      "ja": "ヴィノードと入れ違いに、下の町の方から、女の人が一人、早足で上がってきた。",
+      "en": "As Vinod left, a woman came up quickly from the lower town."
+    },
+    {
+      "who": "narrator",
+      "ja": "藍色のサリーの肩に、ショールをきっちり留めている。",
+      "en": "She had a shawl pinned tightly on the shoulder of her indigo sari."
+    },
+    {
+      "who": "narrator",
+      "ja": "首から下げた札には、写真と、役所の印。",
+      "en": "The badge hanging from her neck had a photo and an official stamp."
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "サミールのお客さまですね。ルクサーナです。今日のガイドをします",
+      "en": "You're Samir's guests. I'm Rukhsana. I'll be your guide today."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は首の札を持ち上げて表を見せ、裏返して裏も見せた。政府の許可を受けたガイドの証だという。",
+      "en": "She lifted the badge to show the front, then turned it over and showed the back. It was the sign of a guide licensed by the government."
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "入口で、ガイドだと名乗る人が来たら、この札を見せてもらってください",
+      "en": "At the entrance, when someone says they're a guide, please ask to see this badge."
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "見せない人は、ガイドではありません。わたしも含めて",
+      "en": "Anyone who doesn't show it is not a guide. Including me."
+    },
+    {
+      "who": "heroine",
+      "ja": "ルクサーナさんは、表も裏も見せてくれましたね",
+      "en": "Rukhsana, you showed us both the front and the back."
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "裏まで見るお客さまは、めずらしい。……サミールの紙には、新婚のお二人、とありました",
+      "en": "Guests who check the back are rare. ...Samir's paper said, newlyweds."
+    },
+    {
+      "who": "heroine",
+      "ja": "それは、サミールさんの紙の中だけです",
+      "en": "That is only in Samir's paper."
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "では、紙の中だけ、ということにしておきます",
+      "en": "Then let's say it's only in the paper."
+    },
+    {
+      "who": "narrator",
+      "ja": "ルクサーナは、首の札の後ろから、もう一枚、角の丸くなった厚紙を抜き出した。",
+      "en": "From behind her badge, Rukhsana pulled out another piece of card with rounded corners."
+    },
+    {
+      "who": "narrator",
+      "ja": "手書きの字が三行。こちらに見せるでもなく、一行目だけを確かめるように読む。",
+      "en": "Three lines in handwriting. She didn't show it to you, but read only the first line as if checking it."
+    },
+    {
+      "who": "narrator",
+      "ja": "一、最初の眺めに、声を混ぜるな。",
+      "en": "One. Do not mix your voice into the first view."
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "先生の決まりです。サミールの叔父の、アンワル先生。わたしに、この仕事を仕込んだ人",
+      "en": "It's my teacher's rule. Samir's uncle, Teacher Anwar. The man who trained me for this job."
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "だから、最初は、お二人だけで見てきてください。わたしは、ジョーダー・バーイーの宮殿と呼ばれている所で、待っています",
+      "en": "So please go and see it the first time by yourselves. I'll wait at the place called Jodha Bai's palace."
+    },
+    {
+      "who": "heroine",
+      "ja": "ガイドさんなのに、最初は、ついてこないんですか？",
+      "en": "You're a guide, but you don't come along at first?"
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "最初の眺めは、お客さまのものです。話は、そのあと。……そのかわり、あとで、ちゃんと泣かせます",
+      "en": "The first view belongs to the guest. The story comes after. ...In return, later, I'll make you cry properly."
+    },
+    {
+      "who": "heroine",
+      "ja": "泣かせるのは、もう決まってるんだ",
+      "en": "So it's already decided that she'll make us cry."
+    },
+    {
+      "who": "narrator",
+      "ja": "厚紙の二行目には、太い字で何か書いてあった。三行目に指をかけたところで、ルクサーナは厚紙を札の後ろへ戻した。",
+      "en": "On the second line of the card, something was written in bold letters. As she put her finger on the third line, Rukhsana put the card back behind her badge."
+    },
+    {
+      "who": "narrator",
+      "ja": "宮殿の並ぶ方へ戻ると、四角い中庭の入口で、ルクサーナが待っていた。",
+      "en": "When you returned to the palaces, Rukhsana was waiting at the entrance of a square courtyard."
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "おかえりなさい。最初の眺めは、お二人のものでした。……ここからは、わたしの番",
+      "en": "Welcome back. The first view belonged to you two. ...From here, it's my turn."
+    },
+    {
+      "who": "heroine",
+      "ja": "町のことより先に、石段で会った人のことを、話したくなっちゃいます。自分の家を建てている人で",
+      "en": "Before the town, I want to tell you about the man we met on the steps. A man building his own house."
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "石段では、よく誰かが、人生の相談をしています。今日は、お二人が相談される側だったんですね",
+      "en": "On the steps, someone is often asking for life advice. Today, you two were the ones being asked."
+    },
+    {
+      "who": "narrator",
+      "ja": "中庭を、赤い石の建物がぐるりと囲んでいる。",
+      "en": "Red stone buildings surrounded the courtyard all around."
+    },
+    {
+      "who": "narrator",
+      "ja": "上の階の窓の下に、象やオウムの模様が彫ってあった。",
+      "en": "Under the windows of the upper floor, elephants and parrots were carved."
+    },
+    {
+      "who": "narrator",
+      "ja": "この町で、いちばん大きな宮殿だという。",
+      "en": "It was said to be the biggest palace in this town."
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "ジョーダー・バーイーの宮殿、と呼ばれています",
+      "en": "It's called Jodha Bai's palace."
+    },
+    {
+      "who": "narrator",
+      "ja": "壁の一角に、祈りの場所らしい小さな壁龕があった。",
+      "en": "In one corner of the wall there was a small niche that looked like a place for prayer."
+    },
+    {
+      "who": "narrator",
+      "ja": "ルクサーナはその前で立ち止まり、一歩下がって、声を落とした。",
+      "en": "Rukhsana stopped in front of it, stepped back, and lowered her voice."
+    },
+    {
+      "who": "narrator",
+      "ja": "話し方が、さっきまでと違う。先生の口調を、そのまま借りてきたような声だった。",
+      "en": "The way she spoke was different from before. It sounded as if she had borrowed her teacher's way of speaking just as it was."
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "アンベールの姫は、皇帝に嫁ぐとき、一つだけ願いました。自分の神さまに、祈り続けたい、と",
+      "en": "When the princess of Amber married the emperor, she asked for only one thing. To keep praying to her own god."
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "皇帝は、その願いを守った。宮殿の中に、姫の祈る場所を作らせた。そして、姫が心を開くまで、待ったのです。何年でも",
+      "en": "The emperor kept that wish. He had a place for her to pray built inside the palace. And he waited until the princess opened her heart. For years, if needed."
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "ある夜、刺客に傷を負わされた皇帝を、姫は一晩じゅう看病しました",
+      "en": "One night, the emperor was wounded by an assassin, and the princess nursed him all night."
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "夜が明けたとき、皇帝は初めて、その名を呼んだ。……ジョーダー、と",
+      "en": "When the morning came, the emperor called her by name for the first time. ...Jodha."
+    },
+    {
+      "who": "narrator",
+      "ja": "中庭の風が、一瞬止まったような気がした。ルクサーナの目が、少し潤んでいる。話している本人が、いちばん先に。",
+      "en": "The wind in the courtyard seemed to stop for a moment. Rukhsana's eyes were a little wet. The person telling the story was the first to cry."
+    },
+    {
+      "who": "heroine",
+      "ja": "すごく、いい話。……でも、ルクサーナさん。その人、ジョーダーって名前じゃなかったかもしれないんですよね",
+      "en": "That's a wonderful story. ...But, Rukhsana, she might not have been named Jodha, right?"
+    },
+    {
+      "who": "heroine",
+      "ja": "マリアムさんのお墓で、お父さんと娘さんが、それでけんかしてました。映画の名前だ、って",
+      "en": "At Mariam's tomb, a father and his daughter were arguing about that. They said it was the name of a movie."
+    },
+    {
+      "who": "heroine",
+      "ja": "いい話……。わたしまで、泣きそうになりました",
+      "en": "A wonderful story... Even I almost cried."
+    },
+    {
+      "who": "heroine",
+      "ja": "でも、皇帝が何年も待った、っていうのは、どこに書いてあるんですか？",
+      "en": "But where does it say the emperor waited for years?"
+    },
+    {
+      "who": "narrator",
+      "ja": "ルクサーナは、目元をショールの端で押さえた。それから、思いがけないほど普通の声で言った。",
+      "en": "Rukhsana pressed the corner of her shawl to her eyes. Then she spoke in a surprisingly ordinary voice."
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "知っています。当時の記録に、その名前は出てきません。ガイドの試験にも出ました",
+      "en": "I know. That name doesn't appear in the records of that time. It was in my guide exam too."
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "どこにも。……ついでに言うと、ジョーダーという名前も、当時の記録には出てきません。ガイドの試験にも出ました",
+      "en": "Nowhere. ...And, by the way, the name Jodha doesn't appear in the records of that time either. It was in my guide exam too."
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "記録では、マリアム・ウッザマーニー。時代のマリアム、という称号で呼ばれています",
+      "en": "In the records, she is Mariam-uz-Zamani. It's a title that means Mariam of the Age."
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "記録にあるのは、こうです。姫の父の王さまが、皇帝と手を結ぶために、娘を嫁がせた。サーンバルという所の、皇帝の陣で",
+      "en": "What the records say is this. The princess's father, a king, sent his daughter to marry the emperor to make an alliance. It happened at the emperor's camp, in a place called Sambhar."
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "自分の神さまに祈り続けたのは、本当です。宮殿の中で、自分の信仰を続けることを許された",
+      "en": "It is true that she kept praying to her own god. She was allowed to keep her faith inside the palace."
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "でも、皇帝が待ったかどうか。二人が好き合っていたかどうか。それは、どこにも書いてありません。映画が、そう作りました",
+      "en": "But whether the emperor waited, or whether the two loved each other, nothing says so anywhere. The movie made it that way."
+    },
+    {
+      "who": "heroine",
+      "ja": "じゃあ、ここは、ジョーダーさんじゃなくて、マリアムさんの宮殿なんですね",
+      "en": "So this isn't Jodha's palace. It's Mariam's palace."
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "たぶん、です。この中で、誰がどの建物に住んだか、はっきり書いた記録は、あまりありません",
+      "en": "Probably. There are few records that clearly say who lived in which building here."
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "名前の多くは、あとの人が付けました",
+      "en": "Many of the names were given by people later."
+    },
+    {
+      "who": "heroine",
+      "ja": "あ……。わたしも今、決めつけてました。違う名前を、別の名前に貼りかえただけで",
+      "en": "Oh... I was just deciding too. I only swapped one name for another."
+    },
+    {
+      "who": "narrator",
+      "ja": "ルクサーナは、首の札の後ろから、あの厚紙を抜いた。今度は、三行目を指で隠さなかった。",
+      "en": "Rukhsana pulled out the card from behind her badge. This time, she didn't hide the third line with her finger."
+    },
+    {
+      "who": "narrator",
+      "ja": "三、分からない、と言うな。",
+      "en": "Three. Never say “I don't know.”"
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "お客さまは、答えにお金を払います",
+      "en": "Guests pay for answers."
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "分からない、と言うガイドに、誰が払いますか",
+      "en": "Who pays a guide who says “I don't know”?"
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "……今日のお二人は、いちばん高いツアーを買ってくださったのに",
+      "en": "...Even though you two bought the most expensive tour today."
+    },
+    {
+      "who": "narrator",
+      "ja": "ルクサーナは、こちらを見た。言いにくいことを先に言ってしまった人の顔だった。",
+      "en": "Rukhsana looked at you. She had the face of a person who had said the hard thing first."
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "……そういうお客さまのことは、先生の決まりに、書いてありません",
+      "en": "...My teacher's rules don't say anything about guests like that."
+    },
+    {
+      "who": "heroine",
+      "ja": "じゃあ、四行目に、書き足しておいてください",
+      "en": "Then please add it as a fourth line."
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "伝説として。……それなら、さっきの話は、まるごと本当です。映画の中では",
+      "en": "As a legend. ...Then the story from before is entirely true. Inside the movie."
+    },
+    {
+      "who": "heroine",
+      "ja": "ふふ。映画の中のお姫さまには、ちゃんと泣かされました",
+      "en": "Heh. The princess in the movie did make me cry."
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "わたしが？　……分かりません",
+      "en": "Me? ...I don't know."
+    },
+    {
+      "who": "narrator",
+      "ja": "言ってから、ルクサーナは自分で驚いた顔をした。",
+      "en": "After saying it, Rukhsana looked surprised at herself."
+    },
+    {
+      "who": "heroine",
+      "ja": "今、言いましたね。三行目",
+      "en": "You just said it. Line three."
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "分からないことの代わりに、分かっていることを、一つ。……本当は、わたしは、こっちの方が好きなんです",
+      "en": "Instead of what I don't know, one thing I do know. ...Actually, I like this one better."
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "この人は、自分の名前で、命令書を出せました。自分の船を持っていて、巡礼の人をメッカへ運び、絹や香辛料を商った",
+      "en": "This woman could issue orders in her own name. She owned her own ships, carried pilgrims to Mecca, and traded silk and spices."
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "その船が、海でポルトガルに奪われたとき、息子の皇帝は怒って、港を止め、ポルトガルの町を囲ませました",
+      "en": "When the Portuguese took her ship at sea, her son the emperor got angry, stopped the port, and had the Portuguese town surrounded."
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "記録に、ちゃんと残っています",
+      "en": "It's written in the records."
+    },
+    {
+      "who": "heroine",
+      "ja": "船！　お姫さまの話だと思ってたら、船主さんの話だった",
+      "en": "A ship! I thought it was a princess story, but it's a ship owner's story."
+    },
+    {
+      "who": "heroine",
+      "ja": "名前は、あとから違うのを付けられちゃったけど、船のことは、本人のまま残ってるんだ",
+      "en": "Her name was swapped for another one later, but the ships remain as hers."
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "うちの息子が、学校の劇で、皇帝の役をやるんです。好きだなんて台詞、言えるか、と毎晩怒っていて",
+      "en": "My son is playing the emperor in a school play. Every night he's angry. He says, how can I say lines about love?"
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "今夜は、船の話をしてやります。恋の台詞より、あの子は、こっちを覚えるかもしれない",
+      "en": "Tonight I'll tell him the ship story. He might remember this better than the love lines."
+    },
+    {
+      "who": "heroine",
+      "ja": "わたしも、船の話の方を覚えて帰ります。泣いた話も、ちょっとだけ",
+      "en": "I'll remember the ship story too. And the crying story, a little."
+    },
+    {
+      "who": "narrator",
+      "ja": "ルクサーナは、厚紙を札の後ろへ戻した。三行目は、書いてあるままだった。",
+      "en": "Rukhsana put the card back behind her badge. The third line was still there, as written."
+    },
+    {
+      "who": "narrator",
+      "ja": "ただ、しまう手つきが、来たときより少しだけ雑だった。",
+      "en": "Only, her hand was a little rougher when she put it away than when she took it out."
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "車は、下の木の陰ですね。わたしは、ここまで。ヴィノードさんのお母さんに、よろしく",
+      "en": "The car is in the shade below, right? I'll stop here. Please say hello to Vinod's mother."
+    },
+    {
+      "who": "heroine",
+      "ja": "お知り合いなんですか？",
+      "en": "Do you know her?"
+    },
+    {
+      "who": "gt_rukhsana",
+      "ja": "シークリーは、狭い町です。皇帝が出ていってから、ずっと",
+      "en": "Sikri is a small town. It has been, ever since the emperor left."
+    },
+    {
+      "who": "narrator",
+      "ja": "木陰へ下りる道の途中、履物の屋台の前で、パドマとスンダルが言い合っていた。",
+      "en": "On the way down to the shade, in front of a footwear stall, Padma and Sundar were arguing."
+    },
+    {
+      "who": "narrator",
+      "ja": "……いや、よく見ると、二人とも笑っていた。",
+      "en": "...No, looking closely, both of them were laughing."
+    },
+    {
+      "who": "narrator",
+      "ja": "パドマの足もとで、新しい赤いサンダルが光っている。",
+      "en": "New red sandals shone at Padma's feet."
+    },
+    {
+      "who": "narrator",
+      "ja": "スンダルは、屋台の紙の箱を小脇に抱えていた。中は、パドマが履いてきた古い靴だという。",
+      "en": "Sundar held a paper box from the stall under his arm. Inside were the old shoes Padma had worn here."
+    },
+    {
+      "who": "heroine",
+      "ja": "あ、赤い！",
+      "en": "Oh, red!"
+    },
+    {
+      "who": "gt_padma",
+      "ja": "この人が、今、買ったの。四十年分の弁償ですって",
+      "en": "He just bought them. A forty-year apology, he says."
+    },
+    {
+      "who": "gt_sundar",
+      "ja": "弁償じゃない。記念だ",
+      "en": "It's not an apology. It's a souvenir."
+    },
+    {
+      "who": "gt_padma",
+      "ja": "上で、四十年前と同じように、靴を預けてみたのよ。それで、分かったの",
+      "en": "Up there, we left our shoes just as forty years ago. And then we understood."
+    },
+    {
+      "who": "gt_padma",
+      "ja": "柱が、どれも同じに見えるの。わたしは、どの柱か覚えていたつもりだった。この人は、柱を数えていたつもりだった",
+      "en": "The pillars all look the same. I thought I remembered which pillar. This man thought he was counting the pillars."
+    },
+    {
+      "who": "gt_sundar",
+      "ja": "どこから数えはじめたかを、覚えていなかった",
+      "en": "I didn't remember where I started counting."
+    },
+    {
+      "who": "gt_padma",
+      "ja": "二人とも、半分ずつ正しくて、半分ずつ間違ってたの。四十年",
+      "en": "We were both half right and half wrong. For forty years."
+    },
+    {
+      "who": "gt_sundar",
+      "ja": "今日は、靴を二足持ってきた。……結局、要らなかったが",
+      "en": "Today I brought two pairs of shoes. ...In the end, we didn't need them."
+    },
+    {
+      "who": "narrator",
+      "ja": "スンダルが鞄の口を開けると、古いチャッパルが一足、新聞紙にくるまっていた。四十年前と同じ形だという。",
+      "en": "When Sundar opened his bag, an old pair of chappals wrapped in newspaper was inside. They were the same shape as forty years ago."
+    },
+    {
+      "who": "heroine",
+      "ja": "要らなかった靴を持ってくる人、すてきだと思います",
+      "en": "I think a person who brings shoes he didn't need is lovely."
+    },
+    {
+      "who": "heroine",
+      "ja": "見ていた人がいなくても、もう一回、二人で行けば、確かめられるんですね",
+      "en": "Even if no one was watching, if you go there again together, you can check."
+    },
+    {
+      "who": "gt_padma",
+      "ja": "四十年かかったけどね",
+      "en": "It took forty years, though."
+    },
+    {
+      "who": "gt_padma",
+      "ja": "あなたの言ったとおりだったわ。両方、信じておけばよかったのよ。四十年前から",
+      "en": "You were right. We should have believed both. Forty years ago."
+    },
+    {
+      "who": "heroine",
+      "ja": "ずるい答えで、よかった",
+      "en": "I'm glad it was the sneaky answer."
+    },
+    {
+      "who": "gt_padma",
+      "ja": "決着がついたら、ちょっと、さみしいわね",
+      "en": "Now that it's settled, it feels a little lonely."
+    },
+    {
+      "who": "heroine",
+      "ja": "同じけんかの続きを、四十年たって、一緒に確かめに来るの……なんだか、いいな",
+      "en": "To come back together after forty years to check the rest of the same fight... I like that, somehow."
+    },
+    {
+      "who": "gt_padma",
+      "ja": "あなたたちも、来るといいわ。四十年後に。何か一つ、なくしておきなさい",
+      "en": "You two should come too. In forty years. Lose something first."
+    },
+    {
+      "who": "heroine",
+      "ja": "な、なくしておくって……！",
+      "en": "L-lose something...!"
+    },
+    {
+      "who": "narrator",
+      "ja": "スンダルが、古い靴の入った箱を、大事そうに小脇に抱え直した。",
+      "en": "Sundar held the box with the old shoes carefully under his arm again."
+    },
+    {
+      "who": "narrator",
+      "ja": "木陰に戻ると、ヴィノードはもう車の横にいた。ボンネットの上に、新聞紙の包みが一つ。",
+      "en": "Back in the shade, Vinod was already beside the car. On the bonnet was a bundle in newspaper."
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "母からです。皆さんに、と",
+      "en": "From my mother. For everyone."
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "母からです。お二人に、と",
+      "en": "From my mother. For you two."
+    },
+    {
+      "who": "narrator",
+      "ja": "包みの中は、狐色の平たい揚げ菓子だった。マトリーというらしい。",
+      "en": "Inside the bundle were flat, fox-coloured fried snacks. They seemed to be called mathri."
+    },
+    {
+      "who": "narrator",
+      "ja": "ヴィノードの母のは、アジョワンという種が入っている。",
+      "en": "Vinod's mother's has ajwain seeds in it."
+    },
+    {
+      "who": "heroine",
+      "ja": "あ、しょっぱい！　甘いクッキーだと思ってた",
+      "en": "Oh, salty! I thought it was a sweet cookie."
+    },
+    {
+      "who": "heroine",
+      "ja": "でも、この香り、好き。ちょっと薬草みたいで、口の中がすっとする",
+      "en": "But I like this smell. It's a little like herbs, and my mouth feels fresh."
+    },
+    {
+      "who": "gt_padma",
+      "ja": "南の揚げ菓子とは、また違う味ね。……この人、もう三枚目よ",
+      "en": "A different taste from the fried snacks in the south. ...This man is already on his third piece."
+    },
+    {
+      "who": "gt_sundar",
+      "ja": "四十年ぶりの現場検証は、お腹がすくんだ",
+      "en": "A crime scene check after forty years makes you hungry."
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "母は、何にでもアジョワンを入れます。お腹にいい、と言って",
+      "en": "My mother puts ajwain in everything. She says it's good for the stomach."
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "母に、伝えました。同じ町を、同じ日に見たかった二人",
+      "en": "I told my mother. Two people who wanted to see the same town on the same day."
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "母はしばらく黙って、それから言いました",
+      "en": "She was quiet for a while, and then she said:"
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "それはもう、旅の話じゃなくて、二人の話だね、と",
+      "en": "That's not a travel story anymore. That's the story of the two of them."
+    },
+    {
+      "who": "heroine",
+      "ja": "……お母さん、鋭い",
+      "en": "...Your mother is sharp."
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "母に、伝えました。何でも読む人。母は笑って、それなら帰りの道も、ずっと何か読んでいるんだろう、運転は静かにね、と",
+      "en": "I told my mother. A person who reads everything. She laughed and said, then she must be reading something all the way home too. Drive quietly."
+    },
+    {
+      "who": "heroine",
+      "ja": "読みます。トラック、全部",
+      "en": "I do. Every truck."
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "母に、伝えました。一緒に旅をしている二人。母は、『一緒に』のところだけ、二回聞き返しました",
+      "en": "I told my mother. Two people travelling together. She asked me to repeat only the “together” part, twice."
+    },
+    {
+      "who": "heroine",
+      "ja": "に、二回……",
+      "en": "T-twice..."
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "母は、お二人のことを聞きたがっていました。どこから来て、何を見たか。帰りに、また話します",
+      "en": "My mother wanted to hear about you two. Where you came from, what you saw. I'll tell her more on the way back."
+    },
+    {
+      "who": "heroine",
+      "ja": "お母さんに、おいしかったって伝えてください。ほんとは、自分で言えたら、いちばんいいんだけど",
+      "en": "Please tell your mother it was delicious. Really, it would be best if I could say it myself."
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "言えますよ。今日は、会社の時間表がありません。お二人が、わたしに直接頼んだので",
+      "en": "You can. Today we have no company schedule. You two asked me directly."
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "母の家は、この道の先です。ただし、上がったら、夕方まで出てこられません。戸口までにしてください",
+      "en": "My mother's house is at the end of this road. But if you go in, you won't come out until evening. Please stay at the door."
+    },
+    {
+      "who": "narrator",
+      "ja": "下の町の細い路地を、二つ曲がった。",
+      "en": "You turned twice in the narrow alleys of the lower town."
+    },
+    {
+      "who": "narrator",
+      "ja": "突き当たりの青い戸の前に、小柄な女の人が腰かけて、糸に何かを通していた。レモンと、青唐辛子。",
+      "en": "At the end, in front of a blue door, a small woman sat threading something onto a string. Lemons and green chillies."
+    },
+    {
+      "who": "heroine",
+      "ja": "あ……バックミラーの",
+      "en": "Oh... the one in the rear-view mirror."
+    },
+    {
+      "who": "narrator",
+      "ja": "ヴィノードが声をかけると、女の人は顔を上げ、こちらを頭から足もとまで眺めた。",
+      "en": "When Vinod called out, the woman looked up and looked at you from head to toe."
+    },
+    {
+      "who": "narrator",
+      "ja": "それから、糸を膝に置いて、ゆっくり立ち上がった。",
+      "en": "Then she put the string on her knee and slowly stood up."
+    },
+    {
+      "who": "gt_vinod_mother",
+      "ja": "同じ町を、同じ日に見たかった二人。……顔を見たら、話で聞くより、よく分かった",
+      "en": "Two people who wanted to see the same town on the same day. ...Seeing your faces, I understand better than from the story."
+    },
+    {
+      "who": "narrator",
+      "ja": "ヴィノードが、少し照れくさそうに訳した。",
+      "en": "Vinod translated, a little shyly."
+    },
+    {
+      "who": "heroine",
+      "ja": "か、顔に、出てますか",
+      "en": "I-is it written on my face?"
+    },
+    {
+      "who": "gt_vinod_mother",
+      "ja": "何でも読む人だね。じゃあ、わたしの顔も、読んでごらん",
+      "en": "You're a person who reads everything. Then try reading my face."
+    },
+    {
+      "who": "heroine",
+      "ja": "……よく笑う人の、しわです",
+      "en": "...The wrinkles of a person who laughs a lot."
+    },
+    {
+      "who": "gt_vinod_mother",
+      "ja": "一緒に旅をしている二人。……一緒に、だね",
+      "en": "Two people travelling together. ...Together, hm."
+    },
+    {
+      "who": "heroine",
+      "ja": "そ、そこを、三回目……",
+      "en": "Th-that part, a third time..."
+    },
+    {
+      "who": "gt_vinod_mother",
+      "ja": "よく来たね。息子の車は、静かだったでしょう",
+      "en": "Welcome. My son's car was quiet, wasn't it?"
+    },
+    {
+      "who": "heroine",
+      "ja": "はい。牛にも、クラクションを鳴らさなかったです",
+      "en": "Yes. He didn't even honk at the cow."
+    },
+    {
+      "who": "heroine",
+      "ja": "マトリー、ありがとうございました。しょっぱくて、すっとして……とても、おいしかったです",
+      "en": "Thank you for the mathri. It was salty and fresh... very delicious."
+    },
+    {
+      "who": "narrator",
+      "ja": "ヴィノードが訳し終える前に、母は笑って、彼女の両手を包んだ。言葉の半分は、もう届いていたらしい。",
+      "en": "Before Vinod finished translating, his mother laughed and wrapped her hands around hers. Half of the words had already arrived."
+    },
+    {
+      "who": "gt_vinod_mother",
+      "ja": "自分で言いに来る人は、めずらしいね",
+      "en": "It's rare for someone to come and say it themselves."
+    },
+    {
+      "who": "heroine",
+      "ja": "伝えてもらうのも、うれしかったんです。でも、これだけは、自分で言いたくて",
+      "en": "I was happy to have it passed on to you, too. But I wanted to say this one myself."
+    },
+    {
+      "who": "narrator",
+      "ja": "母は、通し終えたばかりのレモンと青唐辛子を、ヴィノードの手に押しつけた。",
+      "en": "His mother pressed the lemons and green chillies she had just finished threading into Vinod's hand."
+    },
+    {
+      "who": "narrator",
+      "ja": "帰りの車の分だという。それから、こちらに向き直って、もう一言足した。",
+      "en": "They were for the car on the way back, she said. Then she turned to you and added one more thing."
+    },
+    {
+      "who": "gt_vinod_mother",
+      "ja": "次は、上がっていきなさい。食べきれないほど、食べさせるから",
+      "en": "Next time, come inside. I'll feed you more than you can eat."
+    },
+    {
+      "who": "narrator",
+      "ja": "ヴィノードが、肩をすくめた。訳さなくても、分かった。",
+      "en": "Vinod shrugged. You understood even without translation."
+    },
+    {
+      "who": "narrator",
+      "ja": "帰りの車の中は、行きより静かだった。日差しが真上から照りつけ、エアコンの風が、やっと追いついてくる。",
+      "en": "The ride back was quieter than the ride there. The sun beat straight down, and the air conditioning finally caught up."
+    },
+    {
+      "who": "heroine",
+      "ja": "ヴィノードさんは、中に入ったこと、ありますか？",
+      "en": "Vinod, have you ever been inside?"
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "一度だけ。学校の遠足で。あとは、ずっと外です。外にも、見るものはあります",
+      "en": "Only once. On a school trip. After that, always outside. There are things to see outside too."
+    },
+    {
+      "who": "narrator",
+      "ja": "道沿いの家の屋上から、鉄の棒が何本も突き出していた。どの家も、まだ上に何かを建てるつもりのように見える。",
+      "en": "From the roofs of the houses along the road, many iron bars stuck out. Every house looked as if it still planned to build something on top."
+    },
+    {
+      "who": "heroine",
+      "ja": "ムケーシュさんの家、今日、屋根ができるんだよね。二階の奥に、本を読む部屋のある家",
+      "en": "Mukesh's house gets its roof today, right? The house with a reading room at the back of the second floor."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は窓に額を寄せて、屋上の鉄の棒を、一軒ずつ目で追っていた。",
+      "en": "She leaned her forehead on the window and followed the iron bars on the roofs, one house at a time."
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "うちの屋上も、ああです。もう一階、建てるつもりで。母の部屋です。母が、来ると言えば",
+      "en": "My roof is like that too. I plan to build one more floor. For my mother's room. If she says she'll come."
+    },
+    {
+      "who": "heroine",
+      "ja": "来てくれないんですか？",
+      "en": "She won't come?"
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "皇帝が出ていった町だから、誰かが残らないといけない、と言います",
+      "en": "She says the emperor left this town, so someone has to stay."
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "それに母は、聖者のお墓の格子に糸を結んで、子どもを願ったそうです。それで授かったのが、わたし",
+      "en": "And she tied a thread on the lattice of the saint's tomb, wishing for a child. That's how she got me."
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "だから、聖者のそばを離れない。皇帝は王子をもらって、母はわたしをもらった。母は、それで十分だと言います",
+      "en": "So she doesn't leave the saint's side. The emperor was given a prince, and my mother was given me. She says that's enough."
+    },
+    {
+      "who": "heroine",
+      "ja": "十分すぎるくらいだと思います",
+      "en": "I think it's more than enough."
+    },
+    {
+      "who": "narrator",
+      "ja": "ヴィノードは返事のかわりに、バックミラーのレモンを指で弾いた。",
+      "en": "Instead of answering, Vinod flicked the lemon under the mirror with his finger."
+    },
+    {
+      "who": "narrator",
+      "ja": "それから、しばらく誰も話さなかった。後ろの席から、寝息が二つ、重なって聞こえはじめた。",
+      "en": "After that, no one spoke for a while. From the back seat, two sleeping breaths began to overlap."
+    },
+    {
+      "who": "narrator",
+      "ja": "それから、しばらく誰も話さなかった。{heroine_name}のまぶたが、ゆっくりと下りてくる。",
+      "en": "After that, no one spoke for a while. {heroine_name}'s eyelids slowly came down."
+    },
+    {
+      "who": "narrator",
+      "ja": "頭が、こちらの肩に、こつんと落ちた。",
+      "en": "Her head dropped onto your shoulder with a thunk."
+    },
+    {
+      "who": "narrator",
+      "ja": "頭が、窓ガラスに、こつんと当たった。",
+      "en": "Her head bumped against the window glass with a thunk."
+    },
+    {
+      "who": "narrator",
+      "ja": "寝息のような音が聞こえはじめたころ、ヴィノードが声を落とした。",
+      "en": "When what sounded like sleeping breath began, Vinod lowered his voice."
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "眠りましたか。……一つ、いいですか。お客さんは、たいてい皇帝のことを聞きます。何年住んだか、妃は何人いたか",
+      "en": "Is she asleep? ...May I say one thing? Guests usually ask about the emperor. How many years he lived here, how many queens he had."
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "でも、この人は、わたしの母のことを聞きました",
+      "en": "But she asked about my mother."
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "レモンのことも、娘の字のことも、トラックの OK のことも。いつも、こうですか",
+      "en": "The lemon, my daughter's writing, the OK on the trucks. Is she always like this?"
+    },
+    {
+      "who": "narrator",
+      "ja": "目を閉じたまま、彼女の口元だけが、ゆっくり笑った。",
+      "en": "With her eyes still closed, only the corner of her mouth slowly smiled."
+    },
+    {
+      "who": "heroine",
+      "ja": "……聞こえてるよ。本人のいる所で、そういうこと言う？",
+      "en": "...I can hear you. You say that with me right here?"
+    },
+    {
+      "who": "narrator",
+      "ja": "目を閉じたまま、彼女が言った。",
+      "en": "With her eyes still closed, she said:"
+    },
+    {
+      "who": "heroine",
+      "ja": "楽しいときだけ？　じゃあ、今日は、ずっと楽しかったってことになるね",
+      "en": "Only when I'm having fun? Then today was fun all the way."
+    },
+    {
+      "who": "narrator",
+      "ja": "すると、閉じていたはずの目が、片方だけ開いた。",
+      "en": "Then one of her eyes, which should have been closed, opened."
+    },
+    {
+      "who": "heroine",
+      "ja": "起きてます。わたしが答えるね。ヴィノードさんの話のほうが、皇帝の話より、近くにあったからです",
+      "en": "I'm awake. I'll answer. It's because Vinod's story was closer to us than the emperor's."
+    },
+    {
+      "who": "narrator",
+      "ja": "ヴィノードが、声を出して笑った。",
+      "en": "Vinod laughed out loud."
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "これは、母が喜びます。今日いちばんの土産話です",
+      "en": "My mother will be happy. This is the best story to bring home today."
+    },
+    {
+      "who": "narrator",
+      "ja": "振り返ると、パドマとスンダルが、同じ向きに首を傾けて眠っていた。古い靴の入った箱が、二人の膝の間に挟まっている。",
+      "en": "When you turned around, Padma and Sundar were asleep, their heads tilted the same way. The box with the old shoes was wedged between their knees."
+    },
+    {
+      "who": "heroine",
+      "ja": "……寝ちゃった。二人とも、同じ方に傾いてる",
+      "en": "...They fell asleep. Both leaning the same way."
+    },
+    {
+      "who": "heroine",
+      "ja": "四十年も一緒にいると、寝る向きまで、そろうのかな",
+      "en": "After forty years together, maybe even the way you sleep matches."
+    },
+    {
+      "who": "heroine",
+      "ja": "ふふ。サンダルのときみたいに？　どっちが折れたのかで、また四十年もめそう",
+      "en": "Heh. Like with the sandals? We'd probably argue another forty years over who gave in."
+    },
+    {
+      "who": "heroine",
+      "ja": "見てみたい、って……四十年後を？　……誰の、とは聞かないでおくね",
+      "en": "I'd like to see... forty years from now? ...I won't ask whose."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は口を押さえてうなずき、座席に深く座り直した。それから、ほとんど声にならない声で言った。",
+      "en": "She covered her mouth, nodded, and sat back deeper in the seat. Then she said, in a voice that was almost no voice:"
+    },
+    {
+      "who": "heroine",
+      "ja": "やっと、二人で話せたね。……小声だけど",
+      "en": "We could finally talk, just the two of us. ...In a whisper, though."
+    },
+    {
+      "who": "narrator",
+      "ja": "前の席で、ヴィノードが、ラジオの音を一つ下げた。",
+      "en": "In the front seat, Vinod turned the radio down one notch."
+    },
+    {
+      "who": "narrator",
+      "ja": "大通りで車を降りると、ヴィノードが運転席の窓を下ろした。",
+      "en": "When you got out of the car on the main road, Vinod rolled down the driver's window."
+    },
+    {
+      "who": "gt_vinod",
+      "ja": "次にシークリーへ来るときは、母の家に寄ってください。食べきれないほど、食べさせられますが",
+      "en": "Next time you come to Sikri, please stop by my mother's house. She'll feed you more than you can eat, though."
+    },
+    {
+      "who": "heroine",
+      "ja": "お母さんと、同じことを言ってる。……はい。次は、戸口の中まで",
+      "en": "You said the same thing as your mother. ...Yes. Next time, inside the door."
+    },
+    {
+      "who": "heroine",
+      "ja": "次は、って言ってくれるんですね。はい。マトリーのお礼、お母さんに、自分で言いたいです",
+      "en": "You said “next time.” Yes. I want to thank your mother for the mathri myself."
+    },
+    {
+      "who": "narrator",
+      "ja": "後ろの窓の向こうで、パドマとスンダルが、そろって手を振っていた。",
+      "en": "Beyond the rear window, Padma and Sundar were waving together."
+    },
+    {
+      "who": "narrator",
+      "ja": "白い車は、大通りの流れに戻っていった。バックミラーの下のレモンと青唐辛子が、最後まで揺れていた。",
+      "en": "The white car went back into the flow of the main road. The lemon and green chilli under the mirror kept swinging to the very end."
+    },
+    {
+      "who": "narrator",
+      "ja": "宿の帳場では、サミールが帳面を開いて待っていた。",
+      "en": "At the hotel front desk, Samir was waiting with his notebook open."
+    },
+    {
+      "who": "gt_samir",
+      "ja": "おかえりなさい。いかがでした？　ルクサーナは、ちゃんと泣かせましたか",
+      "en": "Welcome back. How was it? Did Rukhsana make you cry properly?"
+    },
+    {
+      "who": "heroine",
+      "ja": "泣きそうには、なりました。でも、いちばん覚えてるのは、船の話です",
+      "en": "I almost cried. But what I remember most is the ship story."
+    },
+    {
+      "who": "gt_samir",
+      "ja": "おかえりなさい。いかがでした？　叔父がいなくて、お寂しくはなかったですか",
+      "en": "Welcome back. How was it? Weren't you lonely without my uncle?"
+    },
+    {
+      "who": "heroine",
+      "ja": "ガイドさんがいなくても、話してくれる人は、たくさんいました",
+      "en": "Even without a guide, there were lots of people who talked to us."
+    },
+    {
+      "who": "gt_samir",
+      "ja": "なるほど。お二人の思い出が、たくさん",
+      "en": "I see. Many memories for you two."
+    },
+    {
+      "who": "narrator",
+      "ja": "サミールは、また何かを書き足した。",
+      "en": "Samir wrote something new again."
+    },
+    {
+      "who": "heroine",
+      "ja": "……誤解は、今度、まとめて、ちゃんと解きます",
+      "en": "...I'll clear up the misunderstandings properly, all at once, next time."
+    },
+    {
+      "ja": "叔父を薦めるサミール、自分で断る彼女",
+      "en": "Samir recommending his uncle, her refusing by herself"
+    },
+    {
+      "ja": "娘さんが書いた、名前の紙",
+      "en": "The name paper her daughter wrote"
+    },
+    {
+      "ja": "鳴らさないクラクション、信号のかわりの牛",
+      "en": "A horn not honked, a cow instead of a traffic light"
+    },
+    {
+      "ja": "バックミラーのレモンと青唐辛子",
+      "en": "A lemon and green chilli under the mirror"
+    },
+    {
+      "ja": "母への土産話",
+      "en": "A story to take home to his mother"
+    },
+    {
+      "ja": "四十年前のサンダル",
+      "en": "Sandals from forty years ago"
+    },
+    {
+      "ja": "木陰の車、牛の字の電話番号",
+      "en": "The car in the shade, a phone number in cow handwriting"
+    },
+    {
+      "ja": "しょっぱいマトリー",
+      "en": "Salty mathri"
+    },
+    {
+      "ja": "お母さんの返事",
+      "en": "His mother's answer"
+    },
+    {
+      "ja": "屋上から突き出た鉄の棒",
+      "en": "Iron bars sticking out of the roofs"
+    },
+    {
+      "ja": "静かな帰りの車",
+      "en": "The quiet ride back"
+    },
+    {
+      "ja": "窓ガラスに、こつん",
+      "en": "A thunk on the window glass"
+    },
+    {
+      "ja": "眠ったふり",
+      "en": "Pretending to sleep"
+    },
+    {
+      "ja": "同じ向きの寝顔",
+      "en": "Sleeping faces, same direction"
+    },
+    {
+      "ja": "白い車と、最後まで揺れるレモン",
+      "en": "A white car, and a lemon swinging to the end"
+    },
+    {
+      "ja": "誤解は、今度、まとめて",
+      "en": "The misunderstandings, all at once, next time"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "ja": "\"Saundatti, Main street, Vegetables market\" by François-Emmanuel Fodéré, licensed under Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0) https://creativecommons.org/licenses/by-sa/3.0/, source: radio aporee ::: maps / Internet Archive https://archive.org/details/aporee_12171_14262. Dreamscape では一部を切り出し、ループ化・モノラル化・帯域調整・音量調整して使用。この加工版も CC BY-SA 3.0 で提供します。",
+      "en": "\"Saundatti, Main street, Vegetables market\" by François-Emmanuel Fodéré, licensed under Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0) https://creativecommons.org/licenses/by-sa/3.0/, source: radio aporee ::: maps / Internet Archive https://archive.org/details/aporee_12171_14262. Dreamscape used a part of it, cut out, looped, made mono, filtered and volume-adjusted. This changed version is also provided under CC BY-SA 3.0."
+    },
+    {
+      "ja": "\"Bijapur, Central Market, Above the market\" by François-Emmanuel Fodéré, licensed under Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0) https://creativecommons.org/licenses/by-sa/3.0/, source: radio aporee ::: maps / Internet Archive https://archive.org/details/aporee_12130_14220. Dreamscape では一部を切り出し、ループ化・モノラル化・帯域調整・音量調整して使用。この加工版も CC BY-SA 3.0 で提供します。",
+      "en": "\"Bijapur, Central Market, Above the market\" by François-Emmanuel Fodéré, licensed under Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0) https://creativecommons.org/licenses/by-sa/3.0/, source: radio aporee ::: maps / Internet Archive https://archive.org/details/aporee_12130_14220. Dreamscape used a part of it, cut out, looped, made mono, filtered and volume-adjusted. This changed version is also provided under CC BY-SA 3.0."
+    },
+    {
+      "ja": "\"Bangalore, BANGALORE CY JN railway station, prayer snack & chai\" by François-Emmanuel Fodéré, licensed under Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0) https://creativecommons.org/licenses/by-sa/3.0/, source: radio aporee ::: maps / Internet Archive https://archive.org/details/aporee_9228_11100. Dreamscape では一部を切り出し、ループ化・モノラル化・帯域調整・音量調整して使用。この加工版も CC BY-SA 3.0 で提供します。",
+      "en": "\"Bangalore, BANGALORE CY JN railway station, prayer snack & chai\" by François-Emmanuel Fodéré, licensed under Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0) https://creativecommons.org/licenses/by-sa/3.0/, source: radio aporee ::: maps / Internet Archive https://archive.org/details/aporee_9228_11100. Dreamscape used a part of it, cut out, looped, made mono, filtered and volume-adjusted. This changed version is also provided under CC BY-SA 3.0."
+    },
+    {
+      "ja": "インドの市場・バザールの人混みと売り声",
+      "en": "Crowds and sellers' calls in an Indian market bazaar"
+    },
+    {
+      "ja": "インド・カルナータカ州サウンダッティの野菜市場で録った録音の2分0.1秒から60秒を切り出し、終わりに続く3秒を頭へ等パワーで重ねてつないだ（継ぎ目なしでくり返せる）。モノラル化し、100Hz以下と14kHz以上を弱め、-24 LUFSに整えた。3分6秒ごろの大きなクラクションを避けた区間を選んだ。",
+      "en": "A 60-second part, starting at 2:00.1, of a recording made at a vegetable market in Saundatti, Karnataka, India. The 3 seconds after the end were overlapped onto the start with equal power, so it loops without a seam. Made mono, with sounds below 100 Hz and above 14 kHz reduced, and set to -24 LUFS. The part was chosen to avoid a loud car horn at about 3:06."
+    },
+    {
+      "ja": "インドの通りのクラクションと車・バイクの往来",
+      "en": "Car horns and cars and bikes on an Indian street"
+    },
+    {
+      "ja": "インド・カルナータカ州ビジャープルの中央市場を見下ろす場所で録った録音の48秒から60秒を切り出し、終わりに続く3秒を頭へ等パワーで重ねてつないだ（継ぎ目なしでくり返せる）。モノラル化し、90Hz以下と14kHz以上を弱め、-24 LUFSに整えた。",
+      "en": "A 60-second part, starting at 0:48, of a recording made at a spot above the central market in Bijapur, Karnataka, India. The 3 seconds after the end were overlapped onto the start with equal power, so it loops without a seam. Made mono, with sounds below 90 Hz and above 14 kHz reduced, and set to -24 LUFS."
+    },
+    {
+      "ja": "インドの鉄道駅のホーム（人の声・停車中の機関車）",
+      "en": "An Indian railway platform (voices, a stopped locomotive)"
+    },
+    {
+      "ja": "インド・ベンガルール（バンガロール）の鉄道駅で早朝に録った録音の2分25.3秒から60秒を切り出し、終わりに続く3秒を頭へ等パワーで重ねてつないだ（継ぎ目なしでくり返せる）。モノラル化し、110Hz以下と14kHz以上を弱め、-24 LUFSに整えた。録音に混じる15.7kHzの高い持続音を取り除いた。",
+      "en": "A 60-second part, starting at 2:25.3, of a recording made early in the morning at a railway station in Bengaluru (Bangalore), India. The 3 seconds after the end were overlapped onto the start with equal power, so it loops without a seam. Made mono, with sounds below 110 Hz and above 14 kHz reduced, and set to -24 LUFS. A high steady tone at 15.7 kHz in the recording was removed."
+    }
+  ]
+}

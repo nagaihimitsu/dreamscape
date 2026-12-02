@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "who": "narrator",
+      "ja": "デリーの宿は、住宅街の路地にあった。隣の古い家から、段ボールが次々に運び出されている。",
+      "en": "The Delhi guesthouse was in an alley in a quiet neighborhood. From the old house next door, cardboard boxes were being carried out one after another."
+    },
+    {
+      "who": "narrator",
+      "ja": "路地の真ん中で、ショールの小柄な老婦人が椅子に陣取り、落花生を割りながら運び手に指図している。将軍みたいに。",
+      "en": "In the middle of the alley, a small old woman in a shawl sat on a chair, cracking peanuts and giving orders to the movers. Like a general."
+    },
+    {
+      "who": "enemy",
+      "ja": "カムラ、七十九歳。この家に六十年。夫のプラカーシュは先に逝った。数日のうちに、ジャイプールの息子の家へ移る。",
+      "en": "Kamla, seventy-nine. Sixty years in this house. Her husband, Prakash, went before her. In a few days, she will move to her son's home in Jaipur."
+    },
+    {
+      "who": "narrator",
+      "ja": "そこまでを三十秒で言い切ると、彼女は{heroine_name}のガイドブックを取り上げ、鼻を鳴らした。",
+      "en": "She said all that in thirty seconds. Then she took {heroine_name}'s guidebook and snorted."
+    },
+    {
+      "who": "enemy",
+      "ja": "写真がきれいすぎる。",
+      "en": "The photos are too pretty."
+    },
+    {
+      "who": "heroine",
+      "ja": "わたしのガイドブック、初対面で不合格になった……",
+      "en": "My guidebook failed at first sight..."
+    },
+    {
+      "who": "narrator",
+      "ja": "カムラは段ボールの切れ端に、ヒンディー語で五行書いた。ガイドブックの代わりだという。",
+      "en": "Kamla wrote five lines in Hindi on a scrap of cardboard. She said it was better than the guidebook."
+    },
+    {
+      "who": "narrator",
+      "ja": "一行ずつ、ぶっきらぼうに訳してくれる。{heroine_name}は慌てて、その訳を余白に書きとめていく。",
+      "en": "She translated it line by line, in a blunt voice. {heroine_name} hurried to write the translation in the margin."
+    },
+    {
+      "who": "enemy",
+      "ja": "わたしのデリーの地図だよ。赤い城、暗くなってから。クトゥブ・ミナール、鉄の柱、もう抱けない、腹立たしい。",
+      "en": "This is my map of Delhi. The Red Fort, after dark. Qutb Minar, the iron pillar, I can't hug it anymore, how annoying."
+    },
+    {
+      "who": "enemy",
+      "ja": "フマユーン廟、東の門から三本目の木陰。ジャーマー・マスジド、朝のニハーリー、階段の下の店。",
+      "en": "Humayun's Tomb, the shade of the third tree from the east gate. Jama Masjid, morning nihari, the shop at the bottom of the steps."
+    },
+    {
+      "who": "narrator",
+      "ja": "五行目だけは、場所の名前がなかった。",
+      "en": "Only the fifth line had no place name."
+    },
+    {
+      "who": "enemy",
+      "ja": "月が水に落ちた所で、最後の買い物。",
+      "en": "Your last shopping, where the moon fell into the water."
+    },
+    {
+      "who": "narrator",
+      "ja": "意味を聞いても、返ってくるのは一言だけだ。",
+      "en": "When you asked what it meant, you got only one answer."
+    },
+    {
+      "who": "enemy",
+      "ja": "説明したら、つまらない。",
+      "en": "If I explain it, it's boring."
+    },
+    {
+      "who": "narrator",
+      "ja": "落花生の殻が、また小気味よく割れた。{heroine_name}の目が、ついその手もとを追う。",
+      "en": "Another peanut shell cracked, nice and clean. {heroine_name}'s eyes followed her hands."
+    },
+    {
+      "who": "enemy",
+      "ja": "出かけるなら、地下鉄にしなさい。わたしは女性車両。オートリキシャの運転手とは、値段で喧嘩になるからね。",
+      "en": "If you go out, take the metro. I take the women's car. With auto-rickshaw drivers, I always fight about the price."
+    },
+    {
+      "who": "narrator",
+      "ja": "それから彼女は、{heroine_name}の後ろに立つこちらを顎で示した。",
+      "en": "Then she pointed her chin at you, standing behind {heroine_name}."
+    },
+    {
+      "who": "enemy",
+      "ja": "あんたの連れ、さっきから黙ってるね。いい男は黙ってるもんだ。",
+      "en": "Your friend has been quiet all this time. A good man stays quiet."
+    },
+    {
+      "who": "heroine",
+      "ja": "こ、恋人です。……人に言うの、まだ慣れてなくて",
+      "en": "H-he's my boyfriend. ...I'm not used to saying it to people yet."
+    },
+    {
+      "who": "heroine",
+      "ja": "た、旅の連れです！　……今の、通訳しないでくださいね",
+      "en": "H-he's my travel companion! ...Please don't translate that."
+    },
+    {
+      "who": "narrator",
+      "ja": "カムラは笑わず、落花生を一粒、{heroine_name}の手のひらに載せた。",
+      "en": "Kamla didn't laugh. She put one peanut in {heroine_name}'s palm."
+    },
+    {
+      "who": "enemy",
+      "ja": "デリーは押しの強い町だよ。欲しいものは、欲しいと言いなさい。黙っていたら、誰も気づかない。",
+      "en": "Delhi is a pushy city. If you want something, say you want it. If you stay quiet, no one notices."
+    },
+    {
+      "who": "heroine",
+      "ja": "……はい、覚えておきます。それにしても、地図というより暗号だね",
+      "en": "...Yes, I'll remember. Still, this is more like a code than a map."
+    },
+    {
+      "who": "heroine",
+      "ja": "せっかくなら全部回って、解いてみたいな。……ね、一緒に解いてくれる？",
+      "en": "Since we're here, I want to visit them all and solve it. ...Hey, will you solve it with me?"
+    },
+    {
+      "who": "narrator",
+      "ja": "夜更け、宿の部屋。アーグラ行きの荷造りは半分で止まり、{heroine_name}は段ボールの切れ端を眺めていた。",
+      "en": "Late at night, in the room. Packing for Agra had stopped halfway, and {heroine_name} was looking at the piece of cardboard."
+    },
+    {
+      "who": "narrator",
+      "ja": "五行のデリー。全部、行った。",
+      "en": "Five lines of Delhi. We went to all of them."
+    },
+    {
+      "who": "narrator",
+      "ja": "戸を叩く音。アマンが、素焼きの小さなカップのチャイを三つ、器用に指に挟んで立っていた。",
+      "en": "There was a knock. Aman stood there, holding three small clay cups of chai between his fingers."
+    },
+    {
+      "who": "enemy",
+      "ja": "さっきは、失礼なことを言いました。あなたたちが祖母を連れ出したと決めつけて",
+      "en": "I'm sorry for what I said earlier. I decided you had taken my grandmother out."
+    },
+    {
+      "who": "heroine",
+      "ja": "いえ。……わたしも、アマンさんの立場だったら、同じことを言ったと思います",
+      "en": "No. ...If I were in your place, Aman, I think I would have said the same."
+    },
+    {
+      "who": "narrator",
+      "ja": "アマンはチャイを一つずつ、二人の手に渡した。器が、まだ熱い。",
+      "en": "Aman handed a cup of chai to each of you. The cup was still hot."
+    },
+    {
+      "who": "enemy",
+      "ja": "祖母は、零時まで話しました。祖父が六十年前に何を言ったか。自分が何を言わなかったか",
+      "en": "My grandmother talked until midnight. About what my grandfather said sixty years ago. About what she did not say."
+    },
+    {
+      "who": "enemy",
+      "ja": "あの一覧の注釈は、祖父との思い出だそうです。鉄の柱も、三本目の木陰も、階段の下のニハーリーも",
+      "en": "She says the notes on that list are her memories with my grandfather. The iron pillar, the third tree, the nihari at the bottom of the steps."
+    },
+    {
+      "who": "narrator",
+      "ja": "家族の間では、二人は親の決めた縁談で結婚したことになっていた。本当は、城の暗がりで始まった話だった。",
+      "en": "In the family, the two of them had married through an arrangement by their parents. The truth was, the story began in the dark of the fort."
+    },
+    {
+      "who": "enemy",
+      "ja": "僕の結婚は、親が紹介してくれた相手です。不満はない。でも、どう話せばいいか、まだ分からない",
+      "en": "My own marriage is with someone my parents introduced. I have no complaints. But I still don't know how to talk about it."
+    },
+    {
+      "who": "enemy",
+      "ja": "祖母に言われました。どう出会ったかより、毎日ちゃんと言葉にしなさい、と",
+      "en": "My grandmother told me: more than how you met, say it clearly in words every day."
+    },
+    {
+      "who": "enemy",
+      "ja": "……六十年言わなかった人が、言うんですよ",
+      "en": "...A person who didn't say it for sixty years is telling me this."
+    },
+    {
+      "who": "heroine",
+      "ja": "説得力、ありますね。経験者の言葉だもん",
+      "en": "That's convincing. It's from someone who knows."
+    },
+    {
+      "who": "narrator",
+      "ja": "アマンはチャイを置き、折りたたんだ紙を差し出した。結婚式の案内。",
+      "en": "Aman put down his chai and held out a folded paper. A wedding invitation."
+    },
+    {
+      "who": "narrator",
+      "ja": "場所はジャイプールの旧市街。",
+      "en": "The place was the old city of Jaipur."
+    },
+    {
+      "who": "narrator",
+      "ja": "日付は、ちょうど二人がジャイプールにいるころだった。",
+      "en": "The date was just when the two of you would be in Jaipur."
+    },
+    {
+      "who": "enemy",
+      "ja": "祖母が、あの生意気な娘を呼べと。……『来なくてもいい』とも言ってましたけど。たぶん、来いという意味です",
+      "en": "My grandmother said to call that cheeky girl. ...She also said, \"You don't have to come.\" I think she means come."
+    },
+    {
+      "who": "heroine",
+      "ja": "ありがとうございます。……行くかどうか、少しだけ考えさせてください。自分で決めたいので",
+      "en": "Thank you. ...Please let me think a little about whether to go. I want to decide it myself."
+    },
+    {
+      "who": "enemy",
+      "ja": "祖母が喜びそうな返事だ",
+      "en": "My grandmother will like that answer."
+    },
+    {
+      "who": "narrator",
+      "ja": "アマンが帰ったあと、{heroine_name}はチャイの最後の一口を飲み干し、窓の外を見た。路地のトラックは、もう全部積み終わっている。",
+      "en": "After Aman left, {heroine_name} drank the last sip of chai and looked out the window. The truck in the alley was already fully loaded."
+    },
+    {
+      "who": "heroine",
+      "ja": "ねえ。わたし、言いたいことは、言いたいときに言うね。六十年後じゃなくて",
+      "en": "Hey. I'll say what I want to say, when I want to say it. Not sixty years later."
+    },
+    {
+      "who": "heroine",
+      "ja": "……今も、一つ言いたいけど。それは明日、起きてからにする",
+      "en": "...There's one thing I want to say now, too. But I'll say it tomorrow, after I wake up."
+    },
+    {
+      "who": "heroine",
+      "ja": "六十年って、長いね。……わたしは、そんなに待たせたくないな。誰を、とは言わないけど",
+      "en": "Sixty years is long. ...I don't want to make someone wait that long. I won't say who."
+    },
+    {
+      "who": "heroine",
+      "ja": "言いそびれたことって、あとから重くなるんだね",
+      "en": "Things you didn't say get heavier later, don't they?"
+    },
+    {
+      "who": "heroine",
+      "ja": "わたしも、今日のうちに一つ言っておく。……付き合ってくれて、ありがとう",
+      "en": "I'll say one thing today, too. ...Thank you for coming with me."
+    },
+    {
+      "who": "heroine",
+      "ja": "旅の連れに言うことじゃないかもしれないけど。今日、一人じゃなくてよかった",
+      "en": "Maybe it's not something to say to a travel companion. But today, I'm glad I wasn't alone."
+    },
+    {
+      "who": "narrator",
+      "ja": "翌朝六時、路地。宿の主人と、娘のルーヒーも、眠そうな顔で出てきている。",
+      "en": "Six the next morning, the alley. The landlord and his daughter Roohi came out too, looking sleepy."
+    },
+    {
+      "who": "narrator",
+      "ja": "路地の口に止まった車の窓が下り、カムラが顔を出した。見送りに来た{heroine_name}たちを見ても、表情は変えない。",
+      "en": "The window of the car at the end of the alley came down, and Kamla looked out. Even when she saw {heroine_name} and you there to see her off, her face did not change."
+    },
+    {
+      "who": "gt_kamla",
+      "ja": "アーグラでも、言いたいことは言いなさい",
+      "en": "Say what you want to say in Agra, too."
+    },
+    {
+      "who": "narrator",
+      "ja": "それだけ言って、窓は上がった。車が角を曲がるまで、後ろの窓の小さな手は、ずっと揺れていた。",
+      "en": "That was all she said, and the window went up. Until the car turned the corner, a small hand in the back window kept waving."
+    },
+    {
+      "who": "heroine",
+      "ja": "……『来なくてもいい』って言った人が、一番長く手を振ってた",
+      "en": "...The one who said \"you don't have to come\" waved the longest."
+    },
+    {
+      "ja": "路地の将軍カムラ",
+      "en": "Kamla, the general of the alley"
+    },
+    {
+      "ja": "ガイドブック、初対面で不合格",
+      "en": "My guidebook failed at first sight"
+    },
+    {
+      "ja": "段ボールの切れ端の地図",
+      "en": "A map on a scrap of cardboard"
+    },
+    {
+      "ja": "「た、旅の連れです！」",
+      "en": "“H-he's my travel companion!”"
+    },
+    {
+      "ja": "手のひらに落花生一粒",
+      "en": "One peanut in my palm"
+    },
+    {
+      "ja": "五行のデリー、全部行った",
+      "en": "Five lines of Delhi, all visited"
+    },
+    {
+      "ja": "指に挟んだ素焼きのチャイ三つ",
+      "en": "Three clay cups between his fingers"
+    },
+    {
+      "ja": "結婚式の案内、「自分で決めたいので」",
+      "en": "The wedding invitation, “I want to decide it myself”"
+    },
+    {
+      "ja": "窓の外、積み終わったトラック",
+      "en": "Out the window, the loaded truck"
+    },
+    {
+      "ja": "朝六時、ずっと揺れていた小さな手",
+      "en": "Six in the morning, the small hand that kept waving"
+    }
+  ]
+}

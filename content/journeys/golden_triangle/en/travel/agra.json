@@ -1,0 +1,725 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "ja": "タージ・マハル",
+      "en": "Taj Mahal"
+    },
+    {
+      "ja": "タージ・マハルは、アーグラのヤムナー川右岸に建つ白大理石の墓廟。ムガル皇帝シャー・ジャハーンが妃ムムターズ・マハルをしのんで建て、17年をかけて1648年に完成した。ラージャスターン州マクラーナ産の大理石で覆われたムガル建築の最高峰で、1983年に世界遺産に登録された。",
+      "en": "The Taj Mahal is a white marble tomb on the right bank of the Yamuna in Agra. The Mughal emperor Shah Jahan built it in memory of his wife Mumtaz Mahal. It took 17 years and was finished in 1648. Covered in marble from Makrana in Rajasthan, it is the finest example of Mughal architecture, and it became a World Heritage Site in 1983."
+    },
+    {
+      "ja": "写真で何度も見たのに、本物はどう見えるんだろう。……ちょっと緊張する",
+      "en": "I've seen it in photos so many times, but what will the real one look like? ...I'm a little nervous."
+    },
+    {
+      "ja": "大きいのに、浮いてるみたいだった。思い出すたびに、少しずつ形が変わる気がする",
+      "en": "It was huge, but it looked like it was floating. Every time I remember it, the shape seems to change a little."
+    },
+    {
+      "ja": "座標は地物の代表点であり、入場口の座標や徒歩経路の検証は未完了です。",
+      "en": "The coordinates are a representative point for the place. Checking the entrance coordinates and walking routes is not finished."
+    },
+    {
+      "ja": "Dreamscape 統合調査",
+      "en": "Dreamscape integrated research"
+    },
+    {
+      "ja": "タージ・マハル ゲーム用代表点",
+      "en": "Taj Mahal: representative point for the game"
+    },
+    {
+      "ja": "統合調査台帳に記載されたゲーム用の代表点であり、実際の入口・通行経路・宿泊施設を保証しない。",
+      "en": "A representative point for the game, taken from the integrated research ledger. It does not guarantee a real entrance, walking route or lodging."
+    },
+    {
+      "ja": "2018年の官報には、フマユーン廟、クトゥブ、レッド・フォート、タージ群、アーグラ城、ファテープル・シークリーの対象外国人大人向け基本入場料が、現金600ルピー、キャッシュレス550ルピーと掲載されている。",
+      "en": "The 2018 official gazette lists the basic entry fee for adult foreign visitors to Humayun's Tomb, Qutb, the Red Fort, the Taj group, Agra Fort and Fatehpur Sikri as 600 rupees in cash and 550 rupees cashless."
+    },
+    {
+      "ja": "観光局の表はタージ・マハル1100ルピー、アーグラ城650、ファテープル・シークリー610、イティマード廟310を外国人の金曜以外の料金として掲載し、金曜・タージ訪問後の別料金も示す。",
+      "en": "A tourism office table lists 1100 rupees for the Taj Mahal, 650 for Agra Fort, 610 for Fatehpur Sikri and 310 for Itimad-ud-Daulah's Tomb as foreigner fees for days other than Friday. It also shows separate fees for Fridays and for visits after the Taj."
+    },
+    {
+      "ja": "観光局は外国人一般券1100ルピーと、主廟訪問には別途200ルピーが必要と掲載している。",
+      "en": "The tourism office lists a general foreigner ticket of 1100 rupees, and says another 200 rupees is needed to visit the main tomb."
+    },
+    {
+      "ja": "ASIのアーグラ管区は通常観覧を日の出から日没、金曜休みと案内。",
+      "en": "The ASI Agra Circle says regular viewing is from sunrise to sunset, closed on Fridays."
+    },
+    {
+      "ja": "観光局は金曜日の閉鎖と、窓口の開閉を日の出・日没に関連づけて掲載。",
+      "en": "The tourism office lists the Friday closing, and links the opening and closing of ticket counters to sunrise and sunset."
+    },
+    {
+      "ja": "タージ周囲500mの公害車両規制、東西の駐車場所、門までの電動交通の利用可能性が案内されている。",
+      "en": "The guide covers the ban on polluting vehicles within 500 m of the Taj, the parking places on the east and west, and the availability of electric transport to the gates."
+    },
+    {
+      "ja": "Dreamscape 調査資料",
+      "en": "Dreamscape research material"
+    },
+    {
+      "ja": "タージ・マハル ゲーム用時間枠の候補",
+      "en": "Taj Mahal: candidate time slot for the game"
+    },
+    {
+      "ja": "制作資料に基づくゲーム用時間枠の候補で、現地の営業時間を保証しない。時間枠は毎日同じ。休館の曜日は場所の closedWeekdays で扱い、曜日ごとの時間の違いと祝日などの特別日は扱わない。",
+      "en": "A candidate time slot for the game, based on production material. It does not guarantee the real opening hours. The time slot is the same every day. Closing days are handled by the place's closedWeekdays. Differences by weekday and special days such as holidays are not handled."
+    },
+    {
+      "ja": "Dreamscape ゲーム編集",
+      "en": "Dreamscape (game editing)"
+    },
+    {
+      "ja": "タージ・マハル 2人用入場費の試算",
+      "en": "Taj Mahal: estimated entry fee for two"
+    },
+    {
+      "ja": "二人分の入場費はゲーム内の試算額2200ルピー。現地の実際の券種や料金を保証しない。",
+      "en": "The entry fee for two is an in-game estimate of 2200 rupees. It does not guarantee the real ticket types or prices."
+    },
+    {
+      "ja": "ムガル建築の頂点であるタージ・マハルは、皇帝シャー・ジャハーン（在位1628〜58年）が妃アルジュマンド・バーノー・ベーグム（称号ムムターズ・マハル）をしのんで建てた。建造群の完成には17年かかり、1648年に完成した。",
+      "en": "The Taj Mahal, the peak of Mughal architecture, was built by the emperor Shah Jahan (ruled 1628-58) in memory of his wife Arjumand Banu Begum (title: Mumtaz Mahal). The whole complex took 17 years, and it was finished in 1648."
+    },
+    {
+      "ja": "墓廟はヤムナー川の右岸にあり、外装の白大理石はラージャスターンのマクラーナから運ばれた。ASIアーグラ管区は世界遺産としてTaj Mahal (1983) を挙げる。",
+      "en": "The tomb is on the right bank of the Yamuna, and the white marble of its outer walls was brought from Makrana in Rajasthan. The ASI Agra Circle lists the Taj Mahal (1983) as a World Heritage Site."
+    },
+    {
+      "ja": "アーグラ城",
+      "en": "Agra Fort"
+    },
+    {
+      "ja": "アーグラ城は、ムガル皇帝たちが居城とした城壁都市。1565年からアクバルが赤砂岩で築き直し、のちにシャー・ジャハーンが白大理石で彩りを加えた。全長2.5kmの城壁の内側に、ジャハーンギール宮殿やハース・マハル、謁見の間などが並ぶ世界遺産。",
+      "en": "Agra Fort is a walled city where the Mughal emperors lived. From 1565, Akbar rebuilt it in red sandstone, and later Shah Jahan added touches of white marble. Inside its 2.5 km of walls stand the Jahangiri Mahal, the Khas Mahal, the audience halls and more. It is a World Heritage Site."
+    },
+    {
+      "ja": "城壁が二・五キロも続いてるんだって。全部歩いたら、足がなくなっちゃう",
+      "en": "They say the walls go on for two and a half kilometers. If we walked all of it, our legs would fall off."
+    },
+    {
+      "ja": "あのお城から、タージ・マハルが見えたね。あんなに遠いのに、ちゃんと",
+      "en": "We could see the Taj Mahal from that fort. Even though it's so far away, we really could."
+    },
+    {
+      "ja": "ゲーム内試作用代表点。実際の入口・通行可能経路を保証しない。",
+      "en": "A representative point for the in-game prototype. It does not guarantee a real entrance or a walkable route."
+    },
+    {
+      "ja": "アーグラ城 ゲーム用代表点",
+      "en": "Agra Fort: representative point for the game"
+    },
+    {
+      "ja": "OpenStreetMapのnode 1753920456 はAmar Singh Gateとして記録されている。現地の公開状況・入場権限や正式な門の座標を確認したものではない。",
+      "en": "OpenStreetMap node 1753920456 is recorded as Amar Singh Gate. This does not confirm local public access, entry rights or the official gate coordinates."
+    },
+    {
+      "ja": "アーグラ城 ゲーム用時間枠の候補",
+      "en": "Agra Fort: candidate time slot for the game"
+    },
+    {
+      "ja": "アーグラ城 2人用入場費の試算",
+      "en": "Agra Fort: estimated entry fee for two"
+    },
+    {
+      "ja": "二人分の入場費はゲーム内の試算額1300ルピー。現地の実際の券種や料金を保証しない。",
+      "en": "The entry fee for two is an in-game estimate of 1300 rupees. It does not guarantee the real ticket types or prices."
+    },
+    {
+      "ja": "ムガルの城壁に囲まれた皇帝の都市で、1565年から皇帝アクバルが赤砂岩で再建し、のちにシャー・ジャハーンが白大理石で装飾した。ユネスコ世界遺産。",
+      "en": "An emperor's city inside Mughal walls. From 1565 the emperor Akbar rebuilt it in red sandstone, and later Shah Jahan decorated it with white marble. A UNESCO World Heritage Site."
+    },
+    {
+      "ja": "全長2.5kmの城壁の内側に、ジャハーンギール宮殿、ハース・マハル、ディーワーネ・アーム、ディーワーネ・ハースなどがある。",
+      "en": "Inside the 2.5 km of walls are the Jahangiri Mahal, the Khas Mahal, the Diwan-i-Am, the Diwan-i-Khas and more."
+    },
+    {
+      "ja": "イティマード・ウッダウラ廟",
+      "en": "Itimad-ud-Daulah's Tomb"
+    },
+    {
+      "ja": "イティマード・ウッダウラ廟は、アーグラ城からヤムナー川を渡った対岸、約4kmの所にある川辺の墓廟。白大理石の壁面を宝石のような色石の象嵌が彩り、繊細な透かし彫りの格子窓（ジャーリー）がはめ込まれている。通称「ベビー・タージ」としても知られる。",
+      "en": "Itimad-ud-Daulah's Tomb is a riverside tomb about 4 km from Agra Fort, across the Yamuna. Inlays of jewel-like colored stones decorate its white marble walls, and fine carved lattice windows (jalis) are set into them. It is also known by the nickname \"Baby Taj.\""
+    },
+    {
+      "ja": "ベビー・タージ、って呼ばれてるんだって。かわいい名前。どこが『ベビー』なんだろう",
+      "en": "They call it the \"Baby Taj.\" What a cute name. I wonder what part of it is the \"baby.\""
+    },
+    {
+      "ja": "あの模様、絵の具じゃなくて、ぜんぶ石だったね。近くで見ないと分からないこと、あるんだね",
+      "en": "Those patterns weren't paint. They were all stone. There are things you can't see unless you look up close."
+    },
+    {
+      "ja": "イティマード・ウッダウラ廟 ゲーム用代表点",
+      "en": "Itimad-ud-Daulah's Tomb: representative point for the game"
+    },
+    {
+      "ja": "案内は川向こう、アーグラ城から約4km、オートリキシャまたはタクシーによるアクセスを記載する。",
+      "en": "The guide says it is across the river, about 4 km from Agra Fort, reached by auto-rickshaw or taxi."
+    },
+    {
+      "ja": "イティマード・ウッダウラ廟 ゲーム用時間枠の候補",
+      "en": "Itimad-ud-Daulah's Tomb: candidate time slot for the game"
+    },
+    {
+      "ja": "イティマード・ウッダウラ廟 2人用入場費の試算",
+      "en": "Itimad-ud-Daulah's Tomb: estimated entry fee for two"
+    },
+    {
+      "ja": "二人分の入場費はゲーム内の試算額620ルピー。現地の実際の券種や料金を保証しない。",
+      "en": "The entry fee for two is an in-game estimate of 620 rupees. It does not guarantee the real ticket types or prices."
+    },
+    {
+      "ja": "アーグラ城からヤムナー川を渡った左岸、約4kmにある川辺の墓廟。繊細なジャーリー（透かし彫りの格子）と宝石のような象嵌を持つ。",
+      "en": "A riverside tomb on the left bank, about 4 km from Agra Fort across the Yamuna. It has fine jalis (carved lattices) and jewel-like inlay."
+    },
+    {
+      "ja": "地区政府は「ベビー・タージ」の通称をタージ・マハルの先駆けとして紹介している（本文では通称だけを記した）。",
+      "en": "The district government presents the nickname \"Baby Taj\" as a forerunner of the Taj Mahal (the main text gives only the nickname)."
+    },
+    {
+      "ja": "メヘターブ・バーグ",
+      "en": "Mehtab Bagh"
+    },
+    {
+      "ja": "メヘターブ・バーグは、ヤムナー川の左岸、タージ・マハルの真向かいにある庭園。名は「月光の庭」を意味し、もとは皇帝バーブルが造営し、のちにシャー・ジャハーンが配置を整えたとされる。果樹と小道のある四分割庭園が復元され、川越しにタージを眺め、写真に収める名所となっている。",
+      "en": "Mehtab Bagh is a garden on the left bank of the Yamuna, directly across from the Taj Mahal. Its name means \"Moonlight Garden.\" The emperor Babur first made it, and Shah Jahan is said to have arranged its layout later. A four-part garden with fruit trees and paths has been restored, and it is a famous place to look at the Taj across the river and take photos."
+    },
+    {
+      "ja": "川の向こうから、タージ・マハルを眺められる庭なんだって。『月光の庭』って名前も、すてき",
+      "en": "They say it's a garden where you can see the Taj Mahal from across the river. The name \"Moonlight Garden\" is lovely too."
+    },
+    {
+      "ja": "タージの前でクリケットしたの、たぶん一生自慢できる。……投げる方、楽しかったな",
+      "en": "I think I can brag for the rest of my life that I played cricket in front of the Taj. ...Bowling was fun."
+    },
+    {
+      "ja": "メヘターブ・バーグ ゲーム用代表点",
+      "en": "Mehtab Bagh: representative point for the game"
+    },
+    {
+      "ja": "公式案内はアーグラ城からAmbedkar橋経由約8kmのアクセスを記載する。",
+      "en": "The official guide gives access of about 8 km from Agra Fort via the Ambedkar Bridge."
+    },
+    {
+      "ja": "2026年5月26日の記事はAmbedkar橋の修繕案を当局に提出したと報じた。現在の通行状況を示すものではない。",
+      "en": "An article of 26 May 2026 reported that a plan to repair the Ambedkar Bridge was sent to the authorities. It does not show the current traffic situation."
+    },
+    {
+      "ja": "メヘターブ・バーグ ゲーム用時間枠の候補",
+      "en": "Mehtab Bagh: candidate time slot for the game"
+    },
+    {
+      "ja": "メヘターブ・バーグ 2人用入場費の試算",
+      "en": "Mehtab Bagh: estimated entry fee for two"
+    },
+    {
+      "ja": "二人分の入場費はゲーム内の試算額600ルピー。現地の実際の券種や料金を保証しない。",
+      "en": "The entry fee for two is an in-game estimate of 600 rupees. It does not guarantee the real ticket types or prices."
+    },
+    {
+      "ja": "「月光の庭」。川の左岸でタージ・マハルの真向かいにあり、もとは皇帝バーブルが造営し、のちにシャー・ジャハーンが配置を整えた。果樹と小道のある四分割庭園（チャールバーグ）が復元されている。",
+      "en": "The \"Moonlight Garden.\" It is on the left bank, directly across from the Taj Mahal. The emperor Babur first made it, and later Shah Jahan arranged its layout. A four-part garden (charbagh) with fruit trees and paths has been restored."
+    },
+    {
+      "ja": "とくに夕暮れ時、タージを眺め写真を撮るのに最適な場所と案内されている。",
+      "en": "It is described as an ideal place to look at the Taj and take photos, especially at dusk."
+    },
+    {
+      "ja": "ファテープル・シークリー",
+      "en": "Fatehpur Sikri"
+    },
+    {
+      "ja": "ファテープル・シークリーは、アーグラの西約40kmにある、ムガル皇帝アクバルが16世紀後半に築いた都の跡。宮殿やモスクが赤砂岩の町としてほぼ完全な姿で残り、世界でも屈指の高さを誇る54mの門ブランド・ダルワーザがそびえる。ジャーマー・マスジドやパンチ・マハルなどが並ぶ世界遺産。",
+      "en": "Fatehpur Sikri is the ruin of a capital built by the Mughal emperor Akbar in the late 16th century, about 40 km west of Agra. Palaces and mosques survive almost whole as a red sandstone town. The Buland Darwaza, a gate 54 m high and among the tallest in the world, rises above it. The Jama Masjid, the Panch Mahal and more stand here. It is a World Heritage Site."
+    },
+    {
+      "ja": "町がまるごと残ってるのに、誰も住んでないんだって。……どうしてだろう",
+      "en": "The whole town is still there, but nobody lives in it. ...I wonder why."
+    },
+    {
+      "ja": "門って、くぐるものじゃなくて、登るものだったね。脚が、まだちょっと覚えてる",
+      "en": "A gate is something you walk through, I thought, but this one you climb. My legs still remember it a little."
+    },
+    {
+      "ja": "ファテープル・シークリー ゲーム用代表点",
+      "en": "Fatehpur Sikri: representative point for the game"
+    },
+    {
+      "ja": "ファテープル・シークリー ゲーム用時間枠の候補",
+      "en": "Fatehpur Sikri: candidate time slot for the game"
+    },
+    {
+      "ja": "ファテープル・シークリー 2人用入場費の試算",
+      "en": "Fatehpur Sikri: estimated entry fee for two"
+    },
+    {
+      "ja": "二人分の入場費はゲーム内の試算額1220ルピー。現地の実際の券種や料金を保証しない。",
+      "en": "The entry fee for two is an in-game estimate of 1220 rupees. It does not guarantee the real ticket types or prices."
+    },
+    {
+      "ja": "皇帝アクバルが1571年に建設したムガルの都で、きわめて完全な姿の赤砂岩の町として残る。アーグラ市の西36〜40km。ユネスコ世界遺産。",
+      "en": "A Mughal capital built by the emperor Akbar in 1571. It survives as an extremely complete red sandstone town. It is 36 to 40 km west of Agra. A UNESCO World Heritage Site."
+    },
+    {
+      "ja": "建造物には世界有数の高さの門である54mのブランド・ダルワーザ、ジャーマー・マスジド、パンチ・マハル、ディーワーネ・ハースなどがある（建設年はクイズの1569年と資料で異なるため、本文は「16世紀後半」とした）。",
+      "en": "Its buildings include the Buland Darwaza, a 54 m gate that is among the tallest in the world, the Jama Masjid, the Panch Mahal, the Diwan-i-Khas and more. (The building year differs between the quiz, 1569, and the sources, so the main text says \"the late 16th century.\")"
+    },
+    {
+      "ja": "アクバル廟",
+      "en": "Akbar's Tomb"
+    },
+    {
+      "ja": "アクバル廟は、アーグラ郊外シカンドラにあるムガル皇帝アクバルの墓廟。アクバル自身が建設を始め、1613年に息子ジャハーンギールが完成させた。約119エーカーの広大な四分割庭園の中に、砂岩と大理石でできた5層の廟と、装飾豊かな大門がそびえる。",
+      "en": "Akbar's Tomb is the tomb of the Mughal emperor Akbar, in Sikandra on the edge of Agra. Akbar himself began building it, and his son Jahangir finished it in 1613. In a huge four-part garden of about 119 acres stand a five-story tomb of sandstone and marble and a richly decorated great gate."
+    },
+    {
+      "ja": "すごく広い庭のお墓なんだって。地図で見ると、お墓より庭の方が主役みたい",
+      "en": "They say it's a tomb in a very big garden. On the map, the garden looks more important than the tomb."
+    },
+    {
+      "ja": "猿とは、もう取引しない。待つ方が安いって、覚えたから",
+      "en": "No more deals with the monkeys. I learned that waiting is cheaper."
+    },
+    {
+      "ja": "アクバル廟 ゲーム用代表点",
+      "en": "Akbar's Tomb: representative point for the game"
+    },
+    {
+      "ja": "アクバル廟 ゲーム用時間枠の候補",
+      "en": "Akbar's Tomb: candidate time slot for the game"
+    },
+    {
+      "ja": "アクバル廟 2人用入場費の試算",
+      "en": "Akbar's Tomb: estimated entry fee for two"
+    },
+    {
+      "ja": "アクバル自身が建設を始め、1613年に息子ジャハーンギールが完成させた。アーグラ〜マトゥラー道路沿いのシカンドラにある119エーカーのチャールバーグに建つ。",
+      "en": "Akbar himself began building it, and his son Jahangir finished it in 1613. It stands in a 119-acre charbagh in Sikandra, on the Agra-Mathura road."
+    },
+    {
+      "ja": "5層の砂岩と大理石のピラミッド状の廟と、装飾豊かな大門（ページ上の表記はBuland Darwaza）を持つ。",
+      "en": "It has a pyramid-shaped tomb of five levels in sandstone and marble, and a richly decorated great gate (written Buland Darwaza on the page)."
+    },
+    {
+      "ja": "ラーム・バーグ",
+      "en": "Ram Bagh"
+    },
+    {
+      "ja": "ラーム・バーグは、アーグラのヤムナー川左岸にある庭園で、1528年ごろに皇帝バーブルが造営した。インドに現存する最古のムガル庭園とされ、段になった通路や水路、川を望むあずまやが残る。のちにタージ・マハルの庭へと受け継がれる、四分割庭園の伝統の原型といわれる。",
+      "en": "Ram Bagh is a garden on the left bank of the Yamuna in Agra, made by the emperor Babur around 1528. It is said to be the oldest surviving Mughal garden in India, and it keeps its terraced paths, water channels and a pavilion with a view of the river. It is called the model for the four-part garden tradition that later passed to the Taj Mahal's garden."
+    },
+    {
+      "ja": "インドでいちばん古いムガルの庭なんだって。最初の皇帝は、どんな庭が見たかったのかな",
+      "en": "They say it's the oldest Mughal garden in India. I wonder what kind of garden the first emperor wanted to see."
+    },
+    {
+      "ja": "わたしたちの不満リスト、まだ続きが書けそう。……でも、恋しくなりそうなものも増えてる",
+      "en": "Our list of complaints could probably go on. ...But the things we might miss are growing too."
+    },
+    {
+      "ja": "ラーム・バーグ ゲーム用代表点",
+      "en": "Ram Bagh: representative point for the game"
+    },
+    {
+      "ja": "ラーム・バーグ ゲーム用時間枠の候補",
+      "en": "Ram Bagh: candidate time slot for the game"
+    },
+    {
+      "ja": "ラーム・バーグ 2人用入場費の試算",
+      "en": "Ram Bagh: estimated entry fee for two"
+    },
+    {
+      "ja": "1528年ごろに皇帝バーブルが造営し、インドに現存する最古のムガル庭園とされる。ヤムナー川左岸、イティマード・ウッダウラ廟の北東約3km。",
+      "en": "Made by the emperor Babur around 1528, and said to be the oldest surviving Mughal garden in India. On the left bank of the Yamuna, about 3 km northeast of Itimad-ud-Daulah's Tomb."
+    },
+    {
+      "ja": "段になった通路、水路、ヤムナー川を望むあずまやがあり、タージ・マハルの庭園で頂点に達するチャールバーグの伝統の原型とみなされている。",
+      "en": "It has terraced paths, water channels and a pavilion with a view of the Yamuna. It is seen as the model for the charbagh tradition that reached its peak in the garden of the Taj Mahal."
+    },
+    {
+      "ja": "チーニー・カ・ラウザー",
+      "en": "Chini ka Rauza"
+    },
+    {
+      "ja": "チーニー・カ・ラウザーは、アーグラのヤムナー川左岸にある墓廟。シャー・ジャハーンの宰相を務めた学者・詩人アフザル・ハーンが眠り、1635年ごろに建てられた。全面をペルシア風の彩釉タイル（カーシー／チーニー）で飾った、アーグラでただ一つの建造物とされる。",
+      "en": "Chini ka Rauza is a tomb on the left bank of the Yamuna in Agra. It holds Afzal Khan, a scholar and poet who served as Shah Jahan's prime minister, and it was built around 1635. It is said to be the only building in Agra decorated all over with Persian-style glazed tiles (kashi, or chini)."
+    },
+    {
+      "ja": "壁一面が色のタイルのお墓なんだって。アーグラで、ここにしかないの",
+      "en": "They say it's a tomb whose walls are covered in colored tiles. There's nothing else like it in Agra."
+    },
+    {
+      "ja": "代役、だったけどね。……あの光は、ちゃんと覚えてる",
+      "en": "She was a stand-in, though. ...But I remember that light clearly."
+    },
+    {
+      "ja": "チーニー・カ・ラウザー ゲーム用代表点",
+      "en": "Chini ka Rauza: representative point for the game"
+    },
+    {
+      "ja": "地区政府はチーニー・カ・ラウザーを日の出〜日没、無休、全来訪者無料と掲載し、掲載ページの更新日を2026年7月10日とする。",
+      "en": "The district government lists Chini ka Rauza as open from sunrise to sunset, every day, free for all visitors, and gives the page's update date as 10 July 2026."
+    },
+    {
+      "ja": "チーニー・カ・ラウザー ゲーム用時間枠の候補",
+      "en": "Chini ka Rauza: candidate time slot for the game"
+    },
+    {
+      "ja": "チーニー・カ・ラウザー 2人用入場費の試算",
+      "en": "Chini ka Rauza: estimated entry fee for two"
+    },
+    {
+      "ja": "二人分の入場費はゲーム内の試算額0ルピー。現地の実際の券種や料金を保証しない。",
+      "en": "The entry fee for two is an in-game estimate of 0 rupees. It does not guarantee the real ticket types or prices."
+    },
+    {
+      "ja": "シャー・ジャハーンの宰相で学者・詩人のアッラーマ・アフザル・ハーン（ムッラー・シュクルッラー・シーラーズィー）の墓で、1635年ごろの建造。ヤムナー川左岸にある。",
+      "en": "The tomb of Allama Afzal Khan (Mulla Shukrullah Shirazi), Shah Jahan's prime minister, scholar and poet, built around 1635. It is on the left bank of the Yamuna."
+    },
+    {
+      "ja": "全面をペルシア式の彩釉タイル（カーシー／チーニー）で覆った、アーグラで唯一の建造物。",
+      "en": "The only building in Agra covered all over with Persian-style glazed tiles (kashi, or chini)."
+    },
+    {
+      "ja": "マリアム・ウッザマーニー廟",
+      "en": "Tomb of Mariam-uz-Zamani"
+    },
+    {
+      "ja": "マリアム・ウッザマーニー廟は、アーグラ郊外シカンドラ、アクバル廟から約1kmの所にある墓廟。皇帝アクバルの妃でジャハーンギールの母が眠り、ロディ朝時代のバーラダリー（あずまや建築）を改装して造られた。彫刻を施した砂岩の外観を、塀に囲まれた静かな庭が取り巻く。",
+      "en": "The Tomb of Mariam-uz-Zamani is in Sikandra on the edge of Agra, about 1 km from Akbar's Tomb. It holds the wife of the emperor Akbar and mother of Jahangir, and it was made by rebuilding a baradari (pavilion-style building) from the Lodi period. A quiet walled garden surrounds the carved sandstone building."
+    },
+    {
+      "ja": "アクバルのお妃さまのお墓なんだって。どんな人だったんだろう",
+      "en": "They say it's the tomb of Akbar's queen. I wonder what kind of person she was."
+    },
+    {
+      "ja": "お墓の人の名前、本当の方で覚えておこう。わたしだけでも",
+      "en": "I'll remember the real name of the person in the tomb. Even if it's only me."
+    },
+    {
+      "ja": "マリアム・ウッザマーニー廟 ゲーム用代表点",
+      "en": "Tomb of Mariam-uz-Zamani: representative point for the game"
+    },
+    {
+      "ja": "マリアム・ウッザマーニー廟 ゲーム用時間枠の候補",
+      "en": "Tomb of Mariam-uz-Zamani: candidate time slot for the game"
+    },
+    {
+      "ja": "マリアム・ウッザマーニー廟 2人用入場費の試算",
+      "en": "Tomb of Mariam-uz-Zamani: estimated entry fee for two"
+    },
+    {
+      "ja": "アクバルの皇妃でジャハーンギールの母の墓廟。国道19号沿いのシカンドラ、アクバル廟からアーグラ市街方向へ約1km。",
+      "en": "The tomb of Akbar's queen and Jahangir's mother. It is in Sikandra on National Highway 19, about 1 km from Akbar's Tomb toward the city of Agra."
+    },
+    {
+      "ja": "ロディ朝時代のバーラダリーを改装した建物で、彫刻のある砂岩の外観と、塀に囲まれた静かな庭を持つ。",
+      "en": "A rebuilt Lodi-period baradari, with a carved sandstone outside and a quiet walled garden."
+    },
+    {
+      "ja": "グル・カ・タール",
+      "en": "Guru ka Taal"
+    },
+    {
+      "ja": "グル・カ・タールは、アーグラ郊外シカンドラのデリーへ向かう幹線道路沿いにあるシク教の礼拝所。17世紀の貯水池のそばに建ち、彫刻を施した砂岩の塔が今も残る。シク教第9代グルのテーグ・バハードゥルが、1665年にこの地でアウラングゼーブの前に自ら捕らえられに出たと伝えられる。",
+      "en": "Guru ka Taal is a Sikh place of worship in Sikandra on the edge of Agra, beside the main road to Delhi. It stands by a 17th-century reservoir, and its carved sandstone tower still remains. It is said that the ninth Sikh Guru, Tegh Bahadur, came here in 1665 and gave himself up to Aurangzeb."
+    },
+    {
+      "ja": "道路沿いに、池のそばの礼拝所があるんだって。車の音、すごそうだけど",
+      "en": "They say there's a place of worship by a pond, right beside the road. It must be loud with cars, though."
+    },
+    {
+      "ja": "ハルバンスさん、ちゃんと自分の口で言えたかな",
+      "en": "I wonder if Harbans managed to say it in his own words."
+    },
+    {
+      "ja": "グル・カ・タール ゲーム用代表点",
+      "en": "Guru ka Taal: representative point for the game"
+    },
+    {
+      "ja": "地区政府は頭を覆う必要があり、入口にスカーフ、無料の靴預かりと共同食事があると案内。",
+      "en": "The district government says the head must be covered, and that scarves at the entrance, free shoe storage and a shared meal are available."
+    },
+    {
+      "ja": "グル・カ・タール ゲーム用時間枠の候補",
+      "en": "Guru ka Taal: candidate time slot for the game"
+    },
+    {
+      "ja": "グル・カ・タール 2人用入場費の試算",
+      "en": "Guru ka Taal: estimated entry fee for two"
+    },
+    {
+      "ja": "シカンドラの国道19号沿い、アーグラ〜デリー幹線道路に隣接するシク教の聖地。17世紀の貯水池のそばに建ち、彫刻のある砂岩の塔が今も立つ。ランガル（共同食堂）が毎日無料で出される。",
+      "en": "A Sikh holy place on National Highway 19 in Sikandra, next to the Agra-Delhi main road. It stands by a 17th-century reservoir, and its carved sandstone tower still stands. A langar (shared kitchen) serves free food every day."
+    },
+    {
+      "ja": "第9代グル、テーグ・バハードゥルが1665年にアウラングゼーブの前に自ら捕らえられに出た場所とされる（地区政府ページは史実として記すが、シク教の伝承として「伝えられる」と書いた）。",
+      "en": "The place where the ninth Guru, Tegh Bahadur, is said to have given himself up to Aurangzeb in 1665 (the district government page states it as history, but it is written here as \"is said,\" a Sikh tradition)."
+    },
+    {
+      "ja": "アーグラの架空宿（タージ・マハル南門付近）",
+      "en": "Hotel in Agra (fictional, near the Taj Mahal South Gate)"
+    },
+    {
+      "ja": "タージ・ガンジの行き止まりの路地に置いたゲーム用の代表点。実在の宿ではなく、入口や通行の可否を保証しない。",
+      "en": "A representative point for the game, placed in a dead-end lane in Taj Ganj. It is not a real hotel, and it does not guarantee entry or passage."
+    },
+    {
+      "ja": "OSMはこの建物を South Gate として記録している。代表点はその中心から南西へ直線約210m。",
+      "en": "OSM records this building as South Gate. The representative point is about 210 m in a straight line southwest of its center."
+    },
+    {
+      "ja": "Uttar Pradesh Tourism（タージ・マハル公式サイト）",
+      "en": "Uttar Pradesh Tourism (official Taj Mahal website)"
+    },
+    {
+      "ja": "公式サイトは南門を、旧ムムターザーバード（今のタージ・ガンジ）に面した歩行者用の門とし、現在は入場口として閉じている（Presently Closed for Entry）と掲載する。",
+      "en": "The official site says the South Gate is a pedestrian gate facing the old Mumtazabad (now Taj Ganj), and is currently closed for entry (\"Presently Closed for Entry\")."
+    },
+    {
+      "ja": "同一地点での移動なし",
+      "en": "No movement within the same point"
+    },
+    {
+      "ja": "同一地点での移動を伴わないゲーム内操作。実際の施設内の距離や所要時間ではない。",
+      "en": "An in-game action that does not involve moving within the same point. It is not a real distance or time inside a facility."
+    },
+    {
+      "ja": "直線距離に迂回係数を乗じたゲーム用暫定歩行時間。現地の歩道通行可否を保証しない。",
+      "en": "A provisional walking time for the game, found by multiplying the straight-line distance by a detour factor. It does not guarantee that the sidewalks can be used."
+    },
+    {
+      "ja": "アーグラ・カント駅→タージ・マハル：駅の前払いブースのオートは片道約₹150〜250、乗車20〜30分（著者は「2026年の大まかな幅で、公定運賃ではない」と明記）。車は500m以内に入れず駐車場で降り、オートが止まってから保安検査の列まで15分ほど見ておく、と案内。",
+      "en": "Agra Cantt station to the Taj Mahal: an auto from the prepaid booth at the station is about ₹150 to 250 one way, a 20 to 30 minute ride (the author says this is \"a rough range for 2026, not an official fare\"). Cars cannot come within 500 m, so you get off at a parking area, and the guide says to allow about 15 minutes from when the auto stops to the security line."
+    },
+    {
+      "ja": "Mehtab Bagh（日付なし、©2026）",
+      "en": "Mehtab Bagh (undated, ©2026)"
+    },
+    {
+      "ja": "メヘターブ・バーグへのオート：アーグラ城から₹150〜250、アーグラ・カントから₹200〜300（「Approximate fares may vary」と注記）。時間の記載はない。",
+      "en": "Autos to Mehtab Bagh: ₹150 to 250 from Agra Fort, ₹200 to 300 from Agra Cantt (with the note \"Approximate fares may vary\"). No time is given."
+    },
+    {
+      "ja": "2025年のニューデリー：車で10kmの平均所要24分、朝夕の平均速度は時速20.8km、混雑度60.2%。車全体の統計で、オートの統計ではない。",
+      "en": "New Delhi in 2025: the average time for 10 km by car is 24 minutes, the average speed at morning and evening rush is 20.8 km/h, and congestion is 60.2%. These are statistics for all cars, not for autos."
+    },
+    {
+      "ja": "Project OSRM（デモサーバー）／地図 © OpenStreetMap contributors（ODbL）",
+      "en": "Project OSRM (demo server) / Map © OpenStreetMap contributors (ODbL)"
+    },
+    {
+      "ja": "車の経路計算 table/v1/driving（ゴールデントライアングル3都市の各11地点）",
+      "en": "Car route calculation table/v1/driving (11 points in each of the three Golden Triangle cities)"
+    },
+    {
+      "ja": "地点の代表点どうしの車の道路距離を2026-11-07に計算した値。門の位置やオートの通行規制は考えていない。",
+      "en": "Road distances by car between the representative points, calculated on 2026-11-07. Gate positions and auto traffic limits are not considered."
+    },
+    {
+      "ja": "オートリキシャの所要時間と料金の推定（アーグラ・ジャイプール）",
+      "en": "Estimated auto-rickshaw time and fare (Agra and Jaipur)"
+    },
+    {
+      "ja": "料金は旅行情報の目安に合わせた式（₹60＋道路1kmあたり₹20、₹10単位で切り上げ）の1台（2人）分で、公定運賃ではない。時間はオートを探して料金を決める5分（仮定）＋10kmまでを時速20.8km、10kmを超える部分を時速40km（仮定。資料はない）で計算し、5分単位で切り上げた値。実際の運賃・時間ではない。",
+      "en": "The fare uses a formula matched to travel guide estimates (₹60 plus ₹20 per road km, rounded up to the next ₹10) for one auto (two people). It is not an official fare. The time is 5 minutes (an assumption) to find an auto and agree on the fare, plus 20.8 km/h for up to 10 km and 40 km/h (an assumption, with no source) for the part beyond 10 km, rounded up to 5 minutes. These are not the real fare or time."
+    },
+    {
+      "ja": "タージ・マハルの半径500m以内は汚染車両の乗り入れ禁止。東門はシルプグラム、西門はアムルード・カ・ティーラーに駐車場があり、駐車場から門まで電気バスとゴルフカートがある。",
+      "en": "Polluting vehicles are banned within 500 m of the Taj Mahal. There are parking areas at the East Gate in Shilpgram and at the West Gate in Amrood ka Teela, and electric buses and golf carts run from the parking areas to the gates."
+    },
+    {
+      "ja": "タージ・マハルの駐車場と門のあいだの時間",
+      "en": "Time between the Taj Mahal parking area and the gate"
+    },
+    {
+      "ja": "車は半径500m以内に入れないので、西門側の駐車場で降りて電気バスかゴルフカートで門へ向かう想定。駐車場と門のあいだを10分（仮定）としてオートの時間に足す。",
+      "en": "Cars cannot enter within 500 m, so the plan is to get off at the parking area on the west gate side and go to the gate by electric bus or golf cart. 10 minutes (an assumption) between the parking area and the gate is added to the auto time."
+    },
+    {
+      "ja": "UPMRC（タージ・マハル公式サイト掲載）",
+      "en": "UPMRC (published on the official Taj Mahal website)"
+    },
+    {
+      "ja": "Agra Metro Welcomes You（PDF、2024-05-03更新）",
+      "en": "Agra Metro Welcomes You (PDF, updated 2024-05-03)"
+    },
+    {
+      "ja": "営業中の優先区間6駅：Taj East Gate、Shaheed Captain Shubham Gupta、Fatehabad Road、Taj Mahal（タージ西門・タージガンジ）、Dr. Ambedkar Chowk（アーグラ城）、Mankameshwar。運賃は1駅₹10、2駅₹15、3〜6駅₹20。",
+      "en": "Six stations on the priority section in operation: Taj East Gate, Shaheed Captain Shubham Gupta, Fatehabad Road, Taj Mahal (Taj West Gate, Taj Ganj), Dr. Ambedkar Chowk (Agra Fort), Mankameshwar. The fare is ₹10 for 1 station, ₹15 for 2 stations, ₹20 for 3 to 6 stations."
+    },
+    {
+      "ja": "Agra Metro（2026-10-28編集の版）",
+      "en": "Agra Metro (version edited 2026-10-28)"
+    },
+    {
+      "ja": "優先区間（Taj East Gate〜Mankameshwar、6駅）は2024-03-06開業。シカンドラ、グル・カ・タールの駅は2026年10月時点で工事中。平均速度は時速34km（二次資料）。",
+      "en": "The priority section (Taj East Gate to Mankameshwar, 6 stations) opened on 2024-03-06. The Sikandra and Guru ka Taal stations were still under construction as of October 2026. The average speed is 34 km/h (secondary source)."
+    },
+    {
+      "ja": "FOSSGIS（routing.openstreetmap.de、routed-foot）／地図 © OpenStreetMap contributors（ODbL）",
+      "en": "FOSSGIS (routing.openstreetmap.de, routed-foot) / Map © OpenStreetMap contributors (ODbL)"
+    },
+    {
+      "ja": "地点から地下鉄駅までの歩く経路の計算",
+      "en": "Calculation of walking routes from each point to metro stations"
+    },
+    {
+      "ja": "地点から地下鉄駅までの歩く距離を2026-11-07に計算した値。歩く分は距離÷分速75m（既存の徒歩経路と同じ換算）。",
+      "en": "Walking distances from each point to the metro stations, calculated on 2026-11-07. Walking time is distance divided by 75 m per minute (the same conversion as the existing walking routes)."
+    },
+    {
+      "ja": "地下鉄の所要時間と運賃の推定（アーグラ）",
+      "en": "Estimated metro time and fare (Agra)"
+    },
+    {
+      "ja": "地点と駅のあいだを歩く時間、入場・手荷物検査・待ちの10分（仮定）、1駅2分の乗車（仮定。運転間隔の公式資料は見つからなかった）を足して5分単位で切り上げた値。アーグラ城とDr. Ambedkar Chowk駅のあいだは5分と仮定（報道では約105mで、あいだに道路と交差点がある。渡る時間を含めた安全側のゲームの仮定。2026-11-07の地図の歩く経路の計算で出た約1.7kmは、駅の点が駅の南側の小道に吸着した誤り）。運賃は駅数別運賃×2人。",
+      "en": "The sum of the walking time between the point and the station, 10 minutes (an assumption) for entry, bag check and waiting, and 2 minutes per station of riding (an assumption; no official source on train intervals was found), rounded up to 5 minutes. Between Agra Fort and Dr. Ambedkar Chowk station, 5 minutes is assumed (reports say about 105 m, with a road and an intersection in between. This is a safe game assumption that includes time to cross. The walking route of about 1.7 km from the map calculation of 2026-11-07 was an error, because the station's point snapped to a small lane south of the station). The fare is the per-station fare times 2 people."
+    },
+    {
+      "ja": "国立記念物機関がUPMRCに、Dr. Ambedkar Chowk駅からアーグラ城の門への地下道の許可を出したと報じる。アーグラ城から地下鉄駅までの距離は105mで、あいだに道路と交差点がある（地下道ができれば、渡らずにアマル・シン門の切符売り場へ行ける）。",
+      "en": "A report says the National Monuments Authority gave UPMRC permission for an underpass from Dr. Ambedkar Chowk station to the gate of Agra Fort. The distance from Agra Fort to the metro station is 105 m, with a road and an intersection in between (once the underpass is built, you can go to the Amar Singh Gate ticket counter without crossing)."
+    },
+    {
+      "ja": "車の経路計算 table/v1/driving（アーグラの宿の点とほかの10地点）",
+      "en": "Car route calculation table/v1/driving (the Agra hotel point and the other 10 points)"
+    },
+    {
+      "ja": "宿の代表点（北緯27.16870、東経78.04130）とアーグラのほかの10地点のあいだの車の道路距離を2026-11-09に計算した値。門の位置やオートの通行規制は考えていない。",
+      "en": "Road distances by car between the hotel's representative point (latitude 27.16870 N, longitude 78.04130 E) and the other 10 points in Agra, calculated on 2026-11-09. Gate positions and auto traffic limits are not considered."
+    },
+    {
+      "ja": "国家環境裁判所（NGT）への州運輸局の回答（2024-03-21付）の第11項：TTZ機関の別の指示により、タージ・マハルから500m以内には、その範囲に住む人の自家用車（住所を確かめて発行する許可証つき）だけが入れる。",
+      "en": "Item 11 of the state transport department's reply to the National Green Tribunal (NGT), dated 2024-03-21: by another instruction of the TTZ authority, within 500 m of the Taj Mahal only private cars of people living in that area (with a permit issued after checking their address) may enter."
+    },
+    {
+      "ja": "India Today（Mughal Library の転載）",
+      "en": "India Today (reprinted by Mughal Library)"
+    },
+    {
+      "ja": "India Today の2021-09-20の記事の転載（二次資料。India Today の原文のページは開いていない）。県知事が、タージ・マハルから500m以内では燃料で走る車をすべて止める命令を出した。それまでタージ・ガンジはほぼ除外され、車を止める柵は門から約100mの所にあり、ここの宿へは三輪のオートがいちばん便利だった。命令のあと、タージ・ガンジに住む人と宿の客が困っている。観光業の団体の幹事は、電池式の車は禁止されていないと話した。",
+      "en": "A reprint of an India Today article of 2021-09-20 (a secondary source; the original India Today page was not opened). The district magistrate ordered all fuel-powered vehicles stopped within 500 m of the Taj Mahal. Until then Taj Ganj was mostly left out, the barrier that stops cars was about 100 m from the gate, and three-wheeler autos were the easiest way to reach hotels here. After the order, people who live in Taj Ganj and hotel guests are in trouble. A secretary of a tourism group said battery-powered vehicles are not banned."
+    },
+    {
+      "ja": "タージ・ガンジの商工会が、タージ・マハルの500m圏の車両許可証を作る出張窓口を求めて県知事の事務所で抗議し、要望書を出したと報じる。会長は、500m圏に住む商人は新しい許可証のために地方運輸局（RTO）の事務所へ行かねばならず、細かな不備で何度も通わされると話し、窓口をタージ・ガンジ警察署かシルプグラムに置くよう求めた。",
+      "en": "A report says the Taj Ganj traders' association protested at the district magistrate's office and gave a petition, asking for a camp counter to issue vehicle permits for the 500 m zone around the Taj Mahal. The president said traders living in the 500 m zone must go to the regional transport office (RTO) for a new permit and are sent back many times over small errors, and asked for the counter to be placed at the Taj Ganj police station or Shilpgram."
+    },
+    {
+      "ja": "アーグラの宿とオートの乗り降りの場所のあいだの時間",
+      "en": "Time between the Agra hotel and the auto drop-off point"
+    },
+    {
+      "ja": "宿の代表点（タージ・ガンジ）はタージ・マハルの500m圏の中とみなす。India Today 2021-09-20 の報道（Mughal Library の転載）と Amar Ujala 2025-12-17 の報道が、タージ・ガンジを区域の中として扱うことによる解釈。旅行者が拾うオートは住民の許可証の車ではないので宿の前まで入れないとし、乗り降りの場所まで歩く10分（仮定）をオートの時間に足す。区域の測り方の起点、柵の今の位置、2026年の電動リキシャの通行は資料で確かめられなかった。",
+      "en": "The hotel's representative point (Taj Ganj) is treated as inside the 500 m zone around the Taj Mahal. This is an interpretation based on India Today's report of 2021-09-20 (reprinted by Mughal Library) and Amar Ujala's report of 2025-12-17, which treat Taj Ganj as inside the zone. Autos that travelers take are not residents' permit cars, so they cannot reach the front of the hotel, and 10 minutes (an assumption) of walking to the drop-off point is added to the auto time. The starting point for measuring the zone, the barrier's current position and the 2026 passage of electric rickshaws could not be confirmed from sources."
+    },
+    {
+      "ja": "アーグラの宿から地下鉄 Taj Mahal 駅までの歩く経路の計算",
+      "en": "Calculation of the walking route from the Agra hotel to the Taj Mahal metro station"
+    },
+    {
+      "ja": "宿の代表点から地下鉄 Taj Mahal 駅の出入口まで歩く距離727.5mを2026-11-09に計算した値。歩く分は距離÷分速75mで10分（既存の徒歩経路と同じ換算）。",
+      "en": "The walking distance of 727.5 m from the hotel's representative point to the entrance of the Taj Mahal metro station, calculated on 2026-11-09. Walking time is distance divided by 75 m per minute, which is 10 minutes (the same conversion as the existing walking routes)."
+    },
+    {
+      "ja": "FOSSGIS（valhalla1.openstreetmap.de、Valhalla pedestrian）／地図 © OpenStreetMap contributors（ODbL）",
+      "en": "FOSSGIS (valhalla1.openstreetmap.de, Valhalla pedestrian) / Map © OpenStreetMap contributors (ODbL)"
+    },
+    {
+      "ja": "地点どうしの歩く経路の計算（ラーム・バーグ→チーニー・カ・ラウザー）",
+      "en": "Calculation of walking routes between points (Ram Bagh to Chini ka Rauza)"
+    },
+    {
+      "ja": "2026-11-16 に計算した歩く経路は約1.29km（庭園の小道と入口の道からNH509を南へ約0.53km。行きとはチーニー・カ・ラウザーの敷地の小道の回り方が違う）。地点の代表点から道までの約0.02kmを足した約1.30kmを、分速75m（地下鉄の駅まで歩く分と同じ換算）で割って切り上げ、18分とした。同じ日の OSRM の徒歩の計算（routing.openstreetmap.de の routed-foot）は約2.61km・約35分だが、幹線道路を歩かない設定のため入口に着けず、ヤムナー川の橋を渡って戻る道になるので使わない。入口の門の位置と幹線道路の歩道は確かめていない。現地の歩道の通行可否を保証しない。",
+      "en": "The walking route calculated on 2026-11-16 is about 1.29 km (about 0.53 km south along NH509 from the garden path and the entrance road; the way around the paths of the Chini ka Rauza grounds differs from the way there). Adding about 0.02 km from the point's representative point to the road gives about 1.30 km. Divided by 75 m per minute (the same conversion as walking to a metro station) and rounded up, this is 18 minutes. The OSRM walking calculation of the same day (routed-foot at routing.openstreetmap.de) gives about 2.61 km and about 35 minutes, but it is not used: its setting avoids main roads, so it cannot reach the entrance and goes back across the Yamuna bridge. The position of the entrance gate and the sidewalks on the main road are not checked. It does not guarantee that the local sidewalks can be used."
+    },
+    {
+      "ja": "車の経路計算 table/v1/driving（チーニー・カ・ラウザーとラーム・バーグ）",
+      "en": "Car route calculation table/v1/driving (Chini ka Rauza and Ram Bagh)"
+    },
+    {
+      "ja": "地点の代表点どうしの車の道路距離を2026-11-16に計算した値：チーニー・カ・ラウザー→ラーム・バーグ約2.46km、逆向き約3.14km。同じ日に計算したアーグラの地点どうしの表で、ほかのオートの経路86本も今の時間・料金と同じ値に出た（タージ・マハルと宿を発着する分は、決まりの10分を足して）。門の位置やオートの通行規制は考えていない。",
+      "en": "Road distances by car between the representative points, calculated on 2026-11-16: Chini ka Rauza to Ram Bagh about 2.46 km, the other direction about 3.14 km. In the table of Agra point-to-point distances calculated the same day, the other 86 auto routes also came out the same as the current times and fares (for routes starting or ending at the Taj Mahal and the hotel, with the fixed 10 minutes added). Gate positions and auto traffic limits are not considered."
+    },
+    {
+      "ja": "地点どうしの歩く経路の計算（チーニー・カ・ラウザー→ラーム・バーグ）",
+      "en": "Calculation of walking routes between points (Chini ka Rauza to Ram Bagh)"
+    },
+    {
+      "ja": "2026-11-16 に計算した歩く経路は約1.22km（NH509を北へ約0.53km歩き、ラーム・バーグの入口の道から庭園の小道へ入る）。地点の代表点から道までの約0.02kmを足した約1.24kmを、分速75m（地下鉄の駅まで歩く分と同じ換算）で割って切り上げ、17分とした。同じ日の OSRM の徒歩の計算（routing.openstreetmap.de の routed-foot）は約2.61km・約35分だが、幹線道路を歩かない設定のため入口に着けず、ヤムナー川の橋を渡って戻る道になるので使わない。入口の門の位置と幹線道路の歩道は確かめていない。現地の歩道の通行可否を保証しない。",
+      "en": "The walking route calculated on 2026-11-16 is about 1.22 km (about 0.53 km north along NH509, then from the entrance road of Ram Bagh onto the garden path). Adding about 0.02 km from the point's representative point to the road gives about 1.24 km. Divided by 75 m per minute (the same conversion as walking to a metro station) and rounded up, this is 17 minutes. The OSRM walking calculation of the same day (routed-foot at routing.openstreetmap.de) gives about 2.61 km and about 35 minutes, but it is not used: its setting avoids main roads, so it cannot reach the entrance and goes back across the Yamuna bridge. The position of the entrance gate and the sidewalks on the main road are not checked. It does not guarantee that the local sidewalks can be used."
+    },
+    {
+      "ja": "タージ・マハルを巡る",
+      "en": "Tour the Taj Mahal"
+    },
+    {
+      "ja": "アーグラ城を巡る",
+      "en": "Tour Agra Fort"
+    },
+    {
+      "ja": "イティマード・ウッダウラ廟を巡る",
+      "en": "Tour Itimad-ud-Daulah's Tomb"
+    },
+    {
+      "ja": "メヘターブ・バーグで過ごす",
+      "en": "Spend time at Mehtab Bagh"
+    },
+    {
+      "ja": "ファテープル・シークリーを巡る",
+      "en": "Tour Fatehpur Sikri"
+    },
+    {
+      "ja": "アクバル廟で過ごす",
+      "en": "Spend time at Akbar's Tomb"
+    },
+    {
+      "ja": "ラーム・バーグで過ごす",
+      "en": "Spend time at Ram Bagh"
+    },
+    {
+      "ja": "チーニー・カ・ラウザーで過ごす",
+      "en": "Spend time at Chini ka Rauza"
+    },
+    {
+      "ja": "マリアム・ウッザマーニー廟で過ごす",
+      "en": "Spend time at the Tomb of Mariam-uz-Zamani"
+    },
+    {
+      "ja": "グル・カ・タールで過ごす",
+      "en": "Spend time at Guru ka Taal"
+    },
+    {
+      "ja": "一番いい話",
+      "en": "The Best Story"
+    },
+    {
+      "ja": "屋上の、言いたいこと",
+      "en": "What I Want to Say on the Roof"
+    },
+    {
+      "ja": "チャイが冷めるまで",
+      "en": "Until the Chai Gets Cold"
+    },
+    {
+      "ja": "窓からドームの先が見えるの、夜でもちょっとうれしい。暗くても、あそこにあるってわかるだけで",
+      "en": "I like seeing the tip of the dome from the window, even at night. Even in the dark, just knowing it's there..."
+    },
+    {
+      "ja": "この町、愛の話ばっかり聞かされるね。きれいな話ほど、ほんとはどうだったのか気になっちゃう",
+      "en": "This town only tells us love stories. The prettier the story, the more I wonder what really happened."
+    },
+    {
+      "ja": "白鳥のタオル、崩すのがもったいなくて、まだ椅子の上にいるの。……笑わないでね",
+      "en": "I still haven't had the heart to undo the swan towel, so it's still on the chair. ...Don't laugh."
+    },
+    {
+      "ja": "グラスの花びら、少ししおれてきた。でも、もうちょっとだけ窓辺に置いておくね",
+      "en": "The petals in the glass have started to wilt. But I'll keep them on the windowsill a little longer."
+    }
+  ]
+}

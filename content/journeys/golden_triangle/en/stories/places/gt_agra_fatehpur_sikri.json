@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "who": "narrator",
+      "ja": "アーグラから車で一時間ほど。畑の中の道の先、尾根の上に、赤い石の町が丸ごと載っていた。",
+      "en": "About an hour by car from Agra. Past a road through the fields, a whole red stone town sat on top of a ridge."
+    },
+    {
+      "who": "heroine",
+      "ja": "町が、まるごと？　お城じゃなくて、町なの？",
+      "en": "A whole town? Not a castle, but a town?"
+    },
+    {
+      "who": "narrator",
+      "ja": "宮殿、広場、柱廊。どこまでも赤い砂岩。けれど、洗濯物も、呼び込みの声もない。",
+      "en": "Palaces, squares, columned halls. Red sandstone everywhere. But there was no laundry and no calling of sellers."
+    },
+    {
+      "who": "narrator",
+      "ja": "人の暮らしの音だけが、すっぽり抜けている。",
+      "en": "Only the sounds of daily life were missing."
+    },
+    {
+      "who": "heroine",
+      "ja": "きれいなのに、ちょっと不思議。お店も家もあるのに、誰も住んでないみたい",
+      "en": "It's beautiful, but a little strange. There are shops and houses, but it feels like nobody lives here."
+    },
+    {
+      "who": "narrator",
+      "ja": "町の一角に、巨大な門がそびえていた。見上げるほど高いアーチ。その下へ、急な石段が延々と続く。",
+      "en": "In one corner of the town stood a huge gate. A high arch, so high you had to look up. Beneath it, steep stone steps went on and on."
+    },
+    {
+      "who": "heroine",
+      "ja": "この階段を、上るの……？　門って、くぐるものじゃなくて、登るものだったんだ",
+      "en": "We have to climb these stairs...? I thought you walk through a gate. But this one you climb."
+    },
+    {
+      "who": "narrator",
+      "ja": "途中で三回休み、{heroine_name}はやっとアーチの真下にたどり着いた。",
+      "en": "After three rests, {heroine_name} finally reached the spot right under the arch."
+    },
+    {
+      "who": "narrator",
+      "ja": "見上げると、石の表面に、流れるような文字が帯になって刻まれている。",
+      "en": "Looking up, you saw flowing letters cut into the stone in a band."
+    },
+    {
+      "who": "heroine",
+      "ja": "何て書いてあるんだろう。……文字が読めなくても、何か大事なことが書いてあるのは分かるね",
+      "en": "I wonder what it says. ...Even if I can't read it, I can tell it says something important."
+    },
+    {
+      "who": "narrator",
+      "ja": "同じ段に、男の人が一人座っていた。携帯を碑文に向けたまま、肩を震わせている。笑っているのか、泣いているのか。",
+      "en": "A man sat on the same step. He held his phone up to the writing, and his shoulders were shaking. Was he laughing, or crying?"
+    },
+    {
+      "who": "heroine",
+      "ja": "……あの人、大丈夫かな",
+      "en": "...Is that man okay?"
+    },
+    {
+      "who": "narrator",
+      "ja": "巨大な門へ続く急な石段を上りきって、{heroine_name}はまだ息を整えていた。",
+      "en": "After the steep climb to the huge gate, {heroine_name} was still catching her breath."
+    },
+    {
+      "who": "narrator",
+      "ja": "見上げるアーチの内側に、流れるような文字が刻まれている。",
+      "en": "Inside the arch above you, flowing letters were cut into the stone."
+    },
+    {
+      "who": "narrator",
+      "ja": "同じ段に、男が一人座っていた。五十過ぎ。ヘルメットの跡がついた髪。",
+      "en": "A man sat on the same step. He was over fifty, and his hair still showed the mark of a helmet."
+    },
+    {
+      "who": "narrator",
+      "ja": "携帯の翻訳アプリを碑文に向けたまま、笑っているのか泣いているのか分からない声を出している。",
+      "en": "He held a translation app on his phone up to the writing, making a sound that could be laughing or crying."
+    },
+    {
+      "who": "gt_agra_fatehpur_man",
+      "ja": "家を、建てるな……だと",
+      "en": "Do not build a house... he says."
+    },
+    {
+      "who": "heroine",
+      "ja": "だ、大丈夫ですか？",
+      "en": "A-are you all right?"
+    },
+    {
+      "who": "enemy",
+      "ja": "大丈夫に見えますか。ムケーシュ、建設業です。人の家を三十年建ててきて、三年前から、自分の家を建てている",
+      "en": "Do I look all right? I'm Mukesh. I'm a builder. I've built other people's houses for thirty years, and for three years now I've been building my own."
+    },
+    {
+      "who": "narrator",
+      "ja": "アーグラの郊外。二階建て。貯金と借金で四百万ルピー。",
+      "en": "It was on the edge of Agra. Two floors. Four million rupees, from savings and loans."
+    },
+    {
+      "who": "narrator",
+      "ja": "今日の午後四時に、屋根のコンクリートを流すミキサー車が来るという。",
+      "en": "This afternoon at four, a mixer truck was due to come and pour the concrete for the roof."
+    },
+    {
+      "who": "enemy",
+      "ja": "この町の聖者の墓に、しるしをくださいと頼みに来たんです",
+      "en": "I came to ask the saint in this town's tomb for a sign."
+    },
+    {
+      "who": "enemy",
+      "ja": "そしたら門に、これだ。世界は橋だ、家を建てるな",
+      "en": "And then the gate gave me this. The world is a bridge. Do not build a house on it."
+    },
+    {
+      "who": "enemy",
+      "ja": "……しるし、来ちゃったでしょう",
+      "en": "...The sign came, didn't it?"
+    },
+    {
+      "who": "narrator",
+      "ja": "ムケーシュは携帯を突き出した。現場監督の番号が表示されている。",
+      "en": "Mukesh held out his phone. The site manager's number was on the screen."
+    },
+    {
+      "who": "enemy",
+      "ja": "止めるべきですか、ミキサー車。あなたが決めてください。外国の人は、しがらみがない。正しいことが言える",
+      "en": "Should I stop the mixer truck? You decide. You're a foreigner, so you have no ties here. You can say what's right."
+    },
+    {
+      "who": "heroine",
+      "ja": "えっ、わたしが？　む、無理です。それは、ムケーシュさんが決めることです",
+      "en": "Me? I can't. That's for you to decide, Mukesh."
+    },
+    {
+      "who": "enemy",
+      "ja": "冷たいな。人生相談に来た男に",
+      "en": "How cold. And I came here for life advice."
+    },
+    {
+      "who": "heroine",
+      "ja": "人生相談、されてたんですね……。でも、家のことは、やっぱり",
+      "en": "So you were asking for life advice...? But about your house, I still think it's your choice."
+    },
+    {
+      "who": "narrator",
+      "ja": "ムケーシュは鼻を鳴らし、もう一度アーチを見上げた。翻訳の続きを、指で追う。",
+      "en": "Mukesh snorted and looked up at the arch again. He followed the rest of the translation with his finger."
+    },
+    {
+      "who": "enemy",
+      "ja": "だいたい、誰が言ったんだ、こんなこと。皇帝か？　自分は町ごと建てたくせに",
+      "en": "Anyway, who said this? The emperor? And he built a whole town himself!"
+    },
+    {
+      "who": "enemy",
+      "ja": "イエス……？　キリストの？　イスラームの皇帝の門に？",
+      "en": "Jesus...? The Christian Jesus? On the gate of a Muslim emperor?"
+    },
+    {
+      "who": "heroine",
+      "ja": "はい。マリアの子イエスの言葉、って書いてあるそうです",
+      "en": "Yes. They say it's the words of Jesus, son of Mary."
+    },
+    {
+      "who": "enemy",
+      "ja": "……待て。翻訳の続きに出てる。『マリアの子イエスは言った』。キリストの言葉だ。イスラームの皇帝の門に？",
+      "en": "...Wait. It's in the rest of the translation. “Jesus, son of Mary, said.” The words of Christ. On the gate of a Muslim emperor?"
+    },
+    {
+      "who": "narrator",
+      "ja": "ムケーシュは、しばらく口を開けたままだった。それから、変なところに感心し始めた。",
+      "en": "Mukesh kept his mouth open for a while. Then he started admiring a strange thing."
+    },
+    {
+      "who": "enemy",
+      "ja": "皇帝ってのは、度量が大きいんだな",
+      "en": "An emperor must have a big heart."
+    },
+    {
+      "who": "enemy",
+      "ja": "よその宗教の言葉を、自分の勝ちを祝う門に刻むなんて",
+      "en": "He carved another religion's words on the gate that celebrates his victory."
+    },
+    {
+      "who": "enemy",
+      "ja": "……うちの施主なら、絶対に許さない",
+      "en": "...My client would never allow that."
+    },
+    {
+      "who": "heroine",
+      "ja": "施主さん、厳しいんですね",
+      "en": "Your client must be strict."
+    },
+    {
+      "who": "enemy",
+      "ja": "施主は自分です。だから一番厳しい",
+      "en": "My client is me. That's why he's the strictest."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼は石段の上の、赤い石の町並みを見渡した。宮殿、広場、柱廊。人の住まない町が、どこまでも続いている。",
+      "en": "He looked out over the red stone town beyond the steps. Palaces, squares, columned halls. A town where no one lived went on and on."
+    },
+    {
+      "who": "enemy",
+      "ja": "でも、変じゃないですか。家を建てるなと刻んだ皇帝が、そもそも、なんでこんな所に町を一つ建てたんです",
+      "en": "But isn't it odd? An emperor who carved “do not build a house” built a whole town here in the first place. Why?"
+    },
+    {
+      "who": "enemy",
+      "ja": "跡継ぎが欲しくて、聖者に会いに来た。それで息子が生まれて、町を建てた。……息子のために、町を一つ",
+      "en": "He wanted an heir. He came to see a saint. Then a son was born, and he built a town. ...A whole town, for his son."
+    },
+    {
+      "who": "enemy",
+      "ja": "跡継ぎ、か。聖者に会いに来て、息子が生まれて、それで町を建てた。……息子のために、町を一つ",
+      "en": "An heir, right. He came to see a saint, a son was born, and he built a town. ...A whole town, for his son."
+    },
+    {
+      "who": "narrator",
+      "ja": "ムケーシュの声の調子が変わった。携帯を膝に置き、画面を伏せる。",
+      "en": "The tone of Mukesh's voice changed. He put the phone on his knee, screen down."
+    },
+    {
+      "who": "enemy",
+      "ja": "わたしの家もね、息子のためなんです。二階は全部、息子夫婦の部屋。孫ができたら、屋上で凧を揚げる",
+      "en": "My house is for my son too. The whole second floor is for my son and his wife. When I have grandchildren, we'll fly kites on the roof."
+    },
+    {
+      "who": "enemy",
+      "ja": "先週、息子が言いました。ベンガルールで仕事が決まった。向こうで暮らすって",
+      "en": "Last week my son told me. He got a job in Bengaluru. He'll live there."
+    },
+    {
+      "who": "enemy",
+      "ja": "……誰も住まない二階に、今日、屋根を流すんです",
+      "en": "...Today I pour the roof over a second floor where no one will live."
+    },
+    {
+      "who": "narrator",
+      "ja": "{heroine_name}は何も言えなかった。慰める言葉なら、いくらでも浮かぶ。どれも、この人の四百万ルピーには軽すぎた。",
+      "en": "{heroine_name} could say nothing. She could think of many words of comfort. All of them were too light for this man's four million rupees."
+    },
+    {
+      "who": "heroine",
+      "ja": "……ごめんなさい。気の利いたことが、言えません",
+      "en": "...I'm sorry. I can't say anything clever."
+    },
+    {
+      "who": "enemy",
+      "ja": "いいんです。言われたら、たぶん怒ってた",
+      "en": "It's all right. If you had, I probably would have been angry."
+    },
+    {
+      "who": "narrator",
+      "ja": "ムケーシュは鼻をすすり、町並みを顎で示した。",
+      "en": "Mukesh sniffed and pointed his chin at the town."
+    },
+    {
+      "who": "enemy",
+      "ja": "で、皇帝は、息子のために建てたこの町に、何年住んだんです",
+      "en": "So how many years did the emperor live in this town he built for his son?"
+    },
+    {
+      "who": "enemy",
+      "ja": "十五年……。皇帝でさえ、出ていったのか",
+      "en": "Fifteen years... Even an emperor left."
+    },
+    {
+      "who": "enemy",
+      "ja": "十五年ほど。……皇帝でさえ、出ていったのか",
+      "en": "About fifteen years. ...Even an emperor left."
+    },
+    {
+      "who": "heroine",
+      "ja": "でも、町は残ってます。四百年以上たっても、こうやって人が来て、上まで石段を上って",
+      "en": "But the town is still here. After more than four hundred years, people still come and climb the steps all the way up."
+    },
+    {
+      "who": "heroine",
+      "ja": "この門、家を建てるなとは書いてあるけど、橋を渡るな、とは書いてないです",
+      "en": "This gate says do not build a house, but it doesn't say do not cross the bridge."
+    },
+    {
+      "who": "heroine",
+      "ja": "……ムケーシュさんの家も、誰かが渡ってくる橋みたいなものじゃないかなって",
+      "en": "...I think your house could be like a bridge that someone will cross someday."
+    },
+    {
+      "who": "narrator",
+      "ja": "言ってから、{heroine_name}は赤くなった。",
+      "en": "After saying it, {heroine_name} blushed."
+    },
+    {
+      "who": "heroine",
+      "ja": "い、今のは感想です。決めたわけじゃないです",
+      "en": "T-that was just my opinion. I'm not deciding for you."
+    },
+    {
+      "who": "narrator",
+      "ja": "ムケーシュは長いあいだ黙っていた。それから携帯を表に返し、現場監督の番号を押した。",
+      "en": "Mukesh stayed silent for a long time. Then he turned his phone face up and pressed the site manager's number."
+    },
+    {
+      "who": "enemy",
+      "ja": "わたしだ。四時、予定どおり屋根を流せ。……それと、図面の変更だ",
+      "en": "It's me. Pour the roof at four, as planned. ...And one change to the plans."
+    },
+    {
+      "who": "enemy",
+      "ja": "二階の奥に一部屋、わたしの部屋を作る。本を読む部屋だ",
+      "en": "Make one room at the back of the second floor. My room. A room for reading books."
+    },
+    {
+      "who": "enemy",
+      "ja": "息子が帰ってきたら、そこで一緒に茶を飲む",
+      "en": "When my son comes home, we'll drink tea there together."
+    },
+    {
+      "who": "narrator",
+      "ja": "電話を切ると、彼は立ち上がり、ズボンの埃を払った。",
+      "en": "After the call, he stood up and brushed the dust off his trousers."
+    },
+    {
+      "who": "enemy",
+      "ja": "あなたは全部、正しく読んだ。それなのに、わたしの代わりには決めなかった。……そういう人に、家の鍵を預けたい",
+      "en": "You read everything correctly. And still you didn't decide for me. ...I'd trust the key of my house to a person like that."
+    },
+    {
+      "who": "enemy",
+      "ja": "二つ正解。一つは、この門と同じで、わたしにも読めなかった。おあいこです",
+      "en": "Two right answers. One, like this gate, I couldn't read either. So we're even."
+    },
+    {
+      "who": "enemy",
+      "ja": "あなたもわたしも、碑文は読めなかった。でも、決めることだけは、自分でできた",
+      "en": "Neither of us could read the inscription. But we could still decide for ourselves."
+    },
+    {
+      "who": "enemy",
+      "ja": "あなた、最後まで決めてくれませんでしたね。……ありがとう。人に決めてもらった家には、住めないところでした",
+      "en": "You never decided for me, to the very end. ...Thank you. I almost lived in a house that someone else decided for me."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼は石段を、一段ずつ下りていった。現場の方角へ。四時まで、まだ少し時間がある。",
+      "en": "He went down the steps one at a time, toward the building site. There was still a little time before four."
+    },
+    {
+      "who": "heroine",
+      "ja": "……わたし、何もしてないのに、お礼を言われちゃった",
+      "en": "...I didn't do anything, and he thanked me."
+    },
+    {
+      "ja": "尾根の上に、町が丸ごと",
+      "en": "A whole town on a ridge"
+    },
+    {
+      "ja": "暮らしの音だけが抜けた町",
+      "en": "A town without the sounds of life"
+    },
+    {
+      "ja": "門って、登るものだった",
+      "en": "A gate you climb"
+    },
+    {
+      "ja": "アーチの真下、文字の帯",
+      "en": "Right under the arch, a band of letters"
+    },
+    {
+      "ja": "碑文に携帯を向ける男",
+      "en": "The man holding his phone to the writing"
+    },
+    {
+      "ja": "イエス",
+      "en": "Jesus"
+    },
+    {
+      "ja": "「施主は自分です」",
+      "en": "“My client is me.”"
+    },
+    {
+      "ja": "伏せた携帯、誰も住まない二階",
+      "en": "A phone face down, a second floor no one will live in"
+    },
+    {
+      "ja": "「橋を渡るな、とは書いてないです」",
+      "en": "“It doesn't say do not cross the bridge.”"
+    },
+    {
+      "ja": "「四時、予定どおり屋根を流せ」",
+      "en": "“Pour the roof at four, as planned.”"
+    },
+    {
+      "ja": "現場の方角へ下りていく背中",
+      "en": "His back, going down toward the site"
+    }
+  ]
+}

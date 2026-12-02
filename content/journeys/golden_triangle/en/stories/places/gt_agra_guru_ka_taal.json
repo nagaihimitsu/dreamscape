@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "who": "narrator",
+      "ja": "デリーへ続く幹線道路を、トラックが途切れなく唸りながら走っていく。",
+      "en": "Trucks roared nonstop along the highway to Delhi."
+    },
+    {
+      "who": "narrator",
+      "ja": "その道沿いに、赤い砂岩の塔を残した、古い石の貯水池があった。グル・カ・タール。",
+      "en": "Beside that road stood an old stone reservoir with a red sandstone tower left standing. It was Guru ka Taal."
+    },
+    {
+      "who": "narrator",
+      "ja": "雨水をためる池として、四百年あまり前に造られた。そのそばに、シク教の礼拝所が建っている。",
+      "en": "It was built more than four hundred years ago as a pond to hold rainwater. Next to it stands a Sikh place of worship."
+    },
+    {
+      "who": "narrator",
+      "ja": "九代目のグル、テーグ・バハードゥルには、こんな言い伝えがある。",
+      "en": "There is a story about the ninth Guru, Tegh Bahadur."
+    },
+    {
+      "who": "narrator",
+      "ja": "ここで皇帝アウラングゼーブの前に自ら進み出て、捕らえられたのだという。",
+      "en": "They say he came here, walked up to Emperor Aurangzeb himself, and was arrested."
+    },
+    {
+      "who": "heroine",
+      "ja": "道路の音が、すごい。でも、池の方を向くと、少しだけ静かになるね",
+      "en": "The road noise is loud. But when you face the pond, it gets a little quieter."
+    },
+    {
+      "who": "narrator",
+      "ja": "礼拝所の食堂で、湯気の立つ豆の皿を受け取ったときだった。",
+      "en": "You had just taken a plate of steaming dal in the dining hall of the gurdwara."
+    },
+    {
+      "who": "narrator",
+      "ja": "奥の長い敷物の端から、聞き覚えのある大声が飛んできた。",
+      "en": "From the end of a long mat in the back, a familiar loud voice came flying."
+    },
+    {
+      "who": "gt_harbans",
+      "ja": "世界地図！　世界地図の娘じゃないか！",
+      "en": "World map! Aren't you the world-map girl!"
+    },
+    {
+      "who": "heroine",
+      "ja": "ハルバンスさん！　どうして、アーグラに？",
+      "en": "Harbans! Why are you in Agra?"
+    },
+    {
+      "who": "narrator",
+      "ja": "デリーのバングラー・サーヒブで、ローティーの生地を一緒に丸めた老人だ。",
+      "en": "He was the old man who had rolled roti dough with you at Bangla Sahib in Delhi."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女の丸めた一枚目を見て、これはインドだ、と言った人。",
+      "en": "The one who looked at her first roti and said, “This is India.”"
+    },
+    {
+      "who": "narrator",
+      "ja": "奥の長い敷物の端から、大きな声が飛んできた。",
+      "en": "A big voice came flying from the end of the long mat in the back."
+    },
+    {
+      "who": "narrator",
+      "ja": "白いひげの大柄な老人が、こちらを手招きしていた。",
+      "en": "A large old man with a white beard was waving you over."
+    },
+    {
+      "who": "narrator",
+      "ja": "外国の若い二人が珍しいらしい。",
+      "en": "He seemed to find the two young foreigners interesting."
+    },
+    {
+      "who": "gt_harbans",
+      "ja": "ハルバンス・シンだ。四十年、トラックで国じゅうを走ってきた",
+      "en": "I'm Harbans Singh. Forty years I drove trucks all over this country."
+    },
+    {
+      "who": "narrator",
+      "ja": "ハルバンスの隣には、同じ鼻と同じ肩幅の、四十代くらいの男が座っていた。",
+      "en": "Next to Harbans sat a man in his forties, with the same nose and the same wide shoulders."
+    },
+    {
+      "who": "narrator",
+      "ja": "二人のあいだには、ちょうど一人分の隙間が空いている。",
+      "en": "Between the two of them was a gap, just big enough for one person."
+    },
+    {
+      "who": "gt_harbans",
+      "ja": "息子のグルミートだ。カナダから来た。わしを連れて帰るつもりで",
+      "en": "This is my son, Gurmeet. He came from Canada. He wants to take me back with him."
+    },
+    {
+      "who": "narrator",
+      "ja": "グルミートは、父親の方を見ないまま、軽く頭を下げた。",
+      "en": "Gurmeet gave a small nod, without looking at his father."
+    },
+    {
+      "who": "gt_gurmeet",
+      "ja": "カナダのブランプトンで、トラックの会社をやっています",
+      "en": "I run a trucking company in Brampton, Canada."
+    },
+    {
+      "who": "gt_gurmeet",
+      "ja": "親父が、昔の自分の道を見せると言って聞かなくて。デリーから、ずっとこの街道を。……車の中で、三回喧嘩しました",
+      "en": "My father kept saying he wanted to show me his old road. All the way along this highway from Delhi. ...We argued three times in the car."
+    },
+    {
+      "who": "gt_harbans",
+      "ja": "四回だ",
+      "en": "Four times."
+    },
+    {
+      "who": "narrator",
+      "ja": "それきり、二人とも黙った。豆の皿だけが、ゆっくり冷めていく。",
+      "en": "After that, both of them were quiet. Only the plates of dal slowly grew cold."
+    },
+    {
+      "who": "narrator",
+      "ja": "しばらくすると、ハルバンスが彼女の袖を引いた。",
+      "en": "After a while, Harbans tugged at her sleeve."
+    },
+    {
+      "who": "gt_harbans",
+      "ja": "あいつに言ってくれ。わしは寒い国には行かん、と",
+      "en": "Tell him for me. I'm not going to a cold country."
+    },
+    {
+      "who": "narrator",
+      "ja": "反対側から、グルミートが小声で言う。",
+      "en": "From the other side, Gurmeet spoke in a low voice."
+    },
+    {
+      "who": "gt_gurmeet",
+      "ja": "親父に言ってください。意地を張るのもいい加減にしろ、と",
+      "en": "Tell my father for me. Stop being so stubborn."
+    },
+    {
+      "who": "heroine",
+      "ja": "……隣に座ってるのに",
+      "en": "...They're sitting right next to each other."
+    },
+    {
+      "who": "choice",
+      "ja": "「君が決めていいよ」と、目で合図する",
+      "en": "Signal with your eyes, “You decide.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "えっ、わたし一人で？　……う、うん。やってみる",
+      "en": "Huh, me, alone? ...Okay, I'll try."
+    },
+    {
+      "who": "heroine",
+      "ja": "うん。任せて。わたし、こういうの、ちょっとだけ得意かも",
+      "en": "Okay. Leave it to me. I might be a little good at this."
+    },
+    {
+      "who": "choice",
+      "ja": "グルミートの方に、チャイを持っていく",
+      "en": "Take chai to Gurmeet"
+    },
+    {
+      "who": "narrator",
+      "ja": "湯気の立つ素焼きのカップを置いたが、グルミートは手をつけなかった。父親の方から、鼻を鳴らす音がした。",
+      "en": "You put down the steaming clay cup, but Gurmeet didn't touch it. From his father's side came the sound of a snort."
+    },
+    {
+      "who": "heroine",
+      "ja": "……あ、冷めないうちに、どうぞ",
+      "en": "...Um, please drink it before it gets cold."
+    },
+    {
+      "who": "narrator",
+      "ja": "湯気の立つ素焼きのカップを置くと、グルミートは、少し驚いた顔で受け取った。父親に背を向けたまま、一口飲む。",
+      "en": "When you put down the steaming clay cup, Gurmeet took it, a little surprised. With his back still to his father, he took a sip."
+    },
+    {
+      "who": "choice",
+      "ja": "二人の間の、一人分の隙間に座る",
+      "en": "Sit in the gap between the two of them"
+    },
+    {
+      "who": "narrator",
+      "ja": "敷物の隙間に腰を下ろすと、左右から、同じ大きさの視線が刺さった。しばらく、誰も口をきかなかった。",
+      "en": "When you sat down in the gap on the mat, equally sized stares stabbed at you from left and right. For a while, nobody spoke."
+    },
+    {
+      "who": "narrator",
+      "ja": "敷物の隙間に腰を下ろすと、左右から、同じ大きさのため息が聞こえた。",
+      "en": "When you sat down in the gap on the mat, equally sized sighs came from left and right."
+    },
+    {
+      "who": "heroine",
+      "ja": "ごめんなさい。伝言は、運べません",
+      "en": "I'm sorry. I can't carry messages."
+    },
+    {
+      "who": "heroine",
+      "ja": "わたしが伝えたら、お二人の言葉じゃなくなっちゃうから",
+      "en": "If I tell it, it won't be your own words anymore."
+    },
+    {
+      "who": "heroine",
+      "ja": "……そのかわり、一つずつ聞いてもいいですか。何が、怖いんですか",
+      "en": "...Instead, can I ask each of you one thing? What are you afraid of?"
+    },
+    {
+      "who": "narrator",
+      "ja": "二人とも、同時に彼女を見た。怒っているというより、そんなことを聞かれたのは初めてだ、という顔だった。",
+      "en": "They both looked at her at the same time. They weren't angry. It was more like nobody had ever asked them that before."
+    },
+    {
+      "who": "heroine",
+      "ja": "ハルバンスさん。デリーで話してくれたこと、ご自分で言えますか",
+      "en": "Harbans, can you say what you told me in Delhi by yourself?"
+    },
+    {
+      "who": "narrator",
+      "ja": "ハルバンスは、しばらく豆の皿を見ていた。それから、息子の方を見ないまま、口を開いた。",
+      "en": "Harbans looked at his plate of dal for a while. Then, without looking at his son, he began to speak."
+    },
+    {
+      "who": "gt_harbans",
+      "ja": "……向こうへ行ったら、わしは、何も運ばない人になる",
+      "en": "...If I go there, I'll become a man who carries nothing."
+    },
+    {
+      "who": "gt_harbans",
+      "ja": "四十年、何かを運んできた。運ばないわしを、息子に見せるのが嫌なんだ",
+      "en": "For forty years, I carried things. I don't want my son to see me not carrying."
+    },
+    {
+      "who": "narrator",
+      "ja": "グルミートが、初めて父親の方を向いた。そんな話は、一度も聞いたことがなかったらしい。",
+      "en": "For the first time, Gurmeet turned toward his father. It seemed he had never heard this before."
+    },
+    {
+      "who": "narrator",
+      "ja": "グルミートが、初めて父親の方を向いた。",
+      "en": "For the first time, Gurmeet turned toward his father."
+    },
+    {
+      "who": "gt_gurmeet",
+      "ja": "俺は……電話が鳴るのが怖い。夜中に鳴ったら、親父のことかもしれない。一万キロ先じゃ、何が起きても間に合わない",
+      "en": "I... I'm afraid of the phone ringing. If it rings in the middle of the night, it might be about my father. At ten thousand kilometers away, I can't get there in time, whatever happens."
+    },
+    {
+      "who": "gt_gurmeet",
+      "ja": "運ばなくていいんだ。生きててくれれば、それで",
+      "en": "You don't have to carry anything. If you're alive, that's enough."
+    },
+    {
+      "who": "narrator",
+      "ja": "食堂の窓の外を、トラックが一台、長い警笛を鳴らして通り過ぎた。",
+      "en": "Outside the dining hall window, a truck passed with a long honk."
+    },
+    {
+      "who": "narrator",
+      "ja": "ハルバンスは、その音が遠ざかるまで、黙って聞いていた。",
+      "en": "Harbans listened in silence until the sound faded away."
+    },
+    {
+      "who": "gt_harbans",
+      "ja": "……冬は、だめだ。道が白い",
+      "en": "...Not in winter. The roads are white."
+    },
+    {
+      "who": "gt_gurmeet",
+      "ja": "じゃあ、夏は。夏なら、道は白くない。三か月だけ。うちのトラックの、助手席に乗ればいい",
+      "en": "Then summer. In summer, the roads aren't white. Just three months. You can ride in the passenger seat of my truck."
+    },
+    {
+      "who": "gt_harbans",
+      "ja": "助手席は嫌だ",
+      "en": "I don't like the passenger seat."
+    },
+    {
+      "who": "gt_gurmeet",
+      "ja": "……じゃあ、洗車係",
+      "en": "...Then you can be the car washer."
+    },
+    {
+      "who": "narrator",
+      "ja": "ハルバンスが、鼻を鳴らした。それから、敷物の隙間を、自分から詰めた。",
+      "en": "Harbans snorted. Then he closed the gap on the mat himself."
+    },
+    {
+      "who": "narrator",
+      "ja": "隙間に座っていたこちらが、二人に挟まれて身動きできなくなった。彼女が、それを見て吹き出した。",
+      "en": "You, sitting in the gap, got squeezed between them and couldn't move. She saw that and burst out laughing."
+    },
+    {
+      "who": "gt_harbans",
+      "ja": "夏だけだ。寒い国へは、夏だけ。……それと、向こうのチャイが薄かったら、すぐ帰る",
+      "en": "Only summer. To the cold country, only in summer. ...And if the chai there is weak, I'm coming straight home."
+    },
+    {
+      "who": "gt_gurmeet",
+      "ja": "濃いのを探しておく。ブランプトンには、パンジャーブの店がいくらでもある",
+      "en": "I'll look for strong chai. In Brampton there are plenty of Punjabi shops."
+    },
+    {
+      "who": "gt_harbans",
+      "ja": "世界地図の娘。カナダの地図のローティーを、いつか焼いてやる。……たぶん、また違う国になるがな",
+      "en": "World-map girl. Someday I'll bake you a roti shaped like the map of Canada. ...Probably it'll turn out to be another country again."
+    },
+    {
+      "who": "narrator",
+      "ja": "食堂を出て、古い貯水池のふちに立つ。",
+      "en": "You left the dining hall and stood at the edge of the old reservoir."
+    },
+    {
+      "who": "narrator",
+      "ja": "四百年分の雨を受けとめてきた、深い石の底。道路の向こうでは、相変わらずトラックが走っている。",
+      "en": "The deep stone bottom had held four hundred years of rain. Beyond the road, trucks were still running as always."
+    },
+    {
+      "who": "heroine",
+      "ja": "わたし、どっちの味方もしなかったね。……できなかった、の方が近いかな",
+      "en": "I didn't take either side, did I? ...Maybe I just couldn't."
+    },
+    {
+      "who": "choice",
+      "ja": "「それで、よかったと思う」",
+      "en": "“I think that was fine.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "そうかな。……本当は、何もできなかっただけかも",
+      "en": "You think? ...Maybe the truth is I just couldn't do anything."
+    },
+    {
+      "who": "heroine",
+      "ja": "うん。伝言を運ばなくてよかった。同じことでも、自分の口で言った方が、ちゃんと届くもんね",
+      "en": "Yeah. I'm glad I didn't carry messages. Even if it's the same words, it reaches better when you say it with your own mouth."
+    },
+    {
+      "who": "choice",
+      "ja": "「正直、少し息子さんの味方だった」",
+      "en": "“Honestly, I was a little on his son's side.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "そう？　……わたしは、お父さんの方だったかも。運ばない自分を見せたくないの、分かるから",
+      "en": "Really? ...I think I was on his father's side. I understand not wanting to show yourself as someone who carries nothing."
+    },
+    {
+      "who": "heroine",
+      "ja": "そうなの？　実は、わたしも。電話が鳴るのが怖いって、あれ、ずるいくらい本当だった",
+      "en": "Really? Actually, me too. What he said about being afraid of the phone ringing was almost unfairly true."
+    },
+    {
+      "who": "choice",
+      "ja": "「来年の夏、ブランプトンまで洗車を手伝いに行こう」",
+      "en": "“Next summer, let's go to Brampton and help wash the trucks.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "……今、ちょっと真面目な話してたんだけど",
+      "en": "...I was just having a serious moment."
+    },
+    {
+      "who": "heroine",
+      "ja": "ふふっ、洗車係の、助手の助手？　ハルバンスさん、絶対に口出ししてくるよ。ホースの持ち方から",
+      "en": "Ha ha, the car washer's assistant's assistant? Harbans will definitely butt in. Even about how to hold the hose."
+    },
+    {
+      "who": "heroine",
+      "ja": "隣に座ってるなら、なおさらだね。伝言じゃなくて、自分の口で",
+      "en": "If they're sitting next to each other, even more so. Not by message, but in their own words."
+    },
+    {
+      "ja": "寒い国へは、夏だけ",
+      "en": "To the Cold Country, Only in Summer"
+    },
+    {
+      "ja": "アーグラの観光を一つ終えてから",
+      "en": "After finishing one sight in Agra"
+    },
+    {
+      "ja": "幹線道路のそばの、古い石の池",
+      "en": "An old stone pond by the highway"
+    },
+    {
+      "ja": "「世界地図の娘じゃないか！」",
+      "en": "“Aren't you the world-map girl!”"
+    },
+    {
+      "ja": "「何が、怖いんですか」",
+      "en": "“What are you afraid of?”"
+    },
+    {
+      "ja": "長い警笛、「冬は、だめだ。道が白い」",
+      "en": "A long honk, “Not in winter. The roads are white.”"
+    },
+    {
+      "ja": "隙間に座って、左右から同じため息",
+      "en": "Sitting in the gap, the same sigh from both sides"
+    },
+    {
+      "ja": "四百年分の雨の底",
+      "en": "The bottom of four hundred years of rain"
+    },
+    {
+      "ja": "洗車係の、助手の助手",
+      "en": "The car washer's assistant's assistant"
+    }
+  ]
+}

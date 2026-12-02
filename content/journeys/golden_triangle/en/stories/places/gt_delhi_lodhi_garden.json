@@ -1,0 +1,674 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "who": "narrator",
+      "ja": "ロディ・ガーデンの芝生には、五百年以上前の墓が、まるで大きな置物のように点々と座っている。",
+      "en": "On the lawns of Lodhi Garden, tombs more than five hundred years old sat here and there like big ornaments."
+    },
+    {
+      "who": "narrator",
+      "ja": "散歩の人、走る人、ベンチで新聞を読む人。",
+      "en": "People walking, people running, people reading newspapers on benches."
+    },
+    {
+      "who": "heroine",
+      "ja": "お墓の間を、みんなジョギングしてる。日本だと、ちょっと考えられないね",
+      "en": "Everyone is jogging between the tombs. In Japan, that would be hard to imagine."
+    },
+    {
+      "who": "narrator",
+      "ja": "もっとも、先にいたのは墓の方だ。公園は1930年代に、墓のまわりに後から作られた。",
+      "en": "Still, the tombs were there first. The park was built around them later, in the 1930s."
+    },
+    {
+      "who": "narrator",
+      "ja": "そのとき、芝生の真ん中で、二十人ほどの輪が、いっせいに笑い出した。",
+      "en": "Just then, in the middle of the lawn, a circle of about twenty people burst out laughing all at once."
+    },
+    {
+      "who": "narrator",
+      "ja": "手を叩き、空を仰ぎ、腹を抱えて。冗談を言った人は、どこにもいない。",
+      "en": "Clapping their hands, looking up at the sky, holding their stomachs. Nobody had told a joke."
+    },
+    {
+      "who": "heroine",
+      "ja": "え、なに？　何がおかしかったの？　誰も、何も言ってないよね？",
+      "en": "Huh, what? What was funny? Nobody said anything, right?"
+    },
+    {
+      "who": "narrator",
+      "ja": "輪の中心にいた白い口ひげの老人が、二人に気づいて手招きした。張りのある、よく通る声だった。",
+      "en": "An old man with a white mustache in the middle of the circle noticed the two of you and waved you over. His voice was strong and carried well."
+    },
+    {
+      "who": "gt_dubey",
+      "ja": "乗客の皆さま、ご注意ください。まもなく、新しい笑いが到着いたします",
+      "en": "Attention, passengers. A new laugh will be arriving shortly."
+    },
+    {
+      "who": "gt_dubey",
+      "ja": "ドゥベイと申します。鉄道の駅で、三十年、列車の案内放送をしておりました",
+      "en": "My name is Dubey. For thirty years, I made train announcements at a railway station."
+    },
+    {
+      "who": "gt_dubey",
+      "ja": "ここは、笑うために集まる会。理由がなくても笑う。作り笑いを続けているうちに、本当の笑いに変わっていくんです",
+      "en": "This is a club that meets to laugh. We laugh even without a reason. If you keep up a fake laugh, it turns into a real one."
+    },
+    {
+      "who": "narrator",
+      "ja": "会の人たちは、そう信じている。",
+      "en": "The people in the club believe this."
+    },
+    {
+      "who": "gt_dubey",
+      "ja": "ホー、ホー、ハ、ハ、ハ。手を叩いて。はい、次は電話の笑い。誰かから電話が来たつもりで、受話器に向かって笑うんです",
+      "en": "Ho, ho, ha, ha, ha. Clap your hands. Now, the phone laugh next. Pretend someone is calling you, and laugh into the receiver."
+    },
+    {
+      "who": "heroine",
+      "ja": "理由がないのに笑うの、難しい……。顔が、ひきつってるのが自分で分かる",
+      "en": "It's hard to laugh without a reason... I can feel my face twitching."
+    },
+    {
+      "who": "choice",
+      "ja": "見えない電話を耳に当て、全力で笑う",
+      "en": "You held an invisible phone to your ear and laughed with all your might."
+    },
+    {
+      "who": "heroine",
+      "ja": "ちょ、ちょっと、声が大きい。みんな、こっち見てる……",
+      "en": "H-hey, you're too loud. Everybody is looking at us..."
+    },
+    {
+      "who": "narrator",
+      "ja": "それでも、隣の老人がつられて笑い出し、輪の笑い声が一段大きくなった。彼女は、少し遅れて、小さく笑った。",
+      "en": "Even so, the old man next to you started laughing along, and the laughter of the circle grew louder. After a little while, she laughed too, softly."
+    },
+    {
+      "who": "narrator",
+      "ja": "架空の相手は、よほど面白いことを言ったらしい。こちらが膝を叩いて笑い転げると、彼女が先に吹き出した。",
+      "en": "The person on your imaginary call must have said something very funny. When you slapped your knee and rolled with laughter, she burst out first."
+    },
+    {
+      "who": "heroine",
+      "ja": "誰と話してるの、それ。だめ、止まらない。作り笑いじゃなくなっちゃった",
+      "en": "Who are you talking to? No, I can't stop. It's not a fake laugh anymore."
+    },
+    {
+      "who": "choice",
+      "ja": "輪の外で、見ているだけにする",
+      "en": "You decided to just watch from outside the circle."
+    },
+    {
+      "who": "heroine",
+      "ja": "見てるだけ？　……一人でやるの、恥ずかしいって分かってるのに",
+      "en": "Just watching? ...I know it's embarrassing to do it alone."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は少しだけ肩を落とし、一人で輪に入った。こちらが後から加わると、何も言わずに隣を空けた。",
+      "en": "Her shoulders dropped a little, and she joined the circle alone. When you joined later, she made room next to her without a word."
+    },
+    {
+      "who": "heroine",
+      "ja": "あっ、見てるだけ？　ずるい。わたしだけ変な顔させる気？",
+      "en": "Oh, just watching? That's not fair. Do you want only me to make funny faces?"
+    },
+    {
+      "who": "narrator",
+      "ja": "腕をつかまれ、輪の中へ引っぱり込まれた。",
+      "en": "She grabbed your arm and pulled you into the circle."
+    },
+    {
+      "who": "narrator",
+      "ja": "隣の老人が、こちらの肩を叩いて、頼まれてもいないのに笑い出す。結局、二人とも笑っていた。",
+      "en": "The old man next to you patted your shoulder and started laughing without being asked. In the end, both of you were laughing."
+    },
+    {
+      "who": "choice",
+      "ja": "「一緒に入ろう」と手を差し出す",
+      "en": "“Let's join together,” you said, holding out your hand."
+    },
+    {
+      "who": "heroine",
+      "ja": "あ、手は……ううん、大丈夫。並んでやろう",
+      "en": "Oh, hands... no, it's okay. Let's do it side by side."
+    },
+    {
+      "who": "narrator",
+      "ja": "差し出した手は、見えない電話を持つ手になった。並んで笑ううち、彼女の声も、だんだん本物になっていった。",
+      "en": "The hand you held out became a hand holding the invisible phone. As you laughed side by side, her voice slowly became real too."
+    },
+    {
+      "who": "heroine",
+      "ja": "……うん。一人だと恥ずかしいけど、二人なら、恥ずかしさも半分だね",
+      "en": "Yes. I'm embarrassed alone, but with two of us, it's half the embarrassment."
+    },
+    {
+      "who": "narrator",
+      "ja": "手をつないだまま、二人で見えない電話を耳に当てた。",
+      "en": "Still holding hands, you each put an invisible phone to your ear."
+    },
+    {
+      "who": "narrator",
+      "ja": "相手のいない電話に笑ううち、彼女の笑い声が、だんだん本物になっていった。",
+      "en": "As you laughed at a phone with nobody on it, her laughter slowly became real."
+    },
+    {
+      "who": "narrator",
+      "ja": "笑いがひと区切りすると、ドゥベイが二人のところへ来た。",
+      "en": "When the laughter paused, Dubey came over to the two of you."
+    },
+    {
+      "who": "heroine",
+      "ja": "駅の案内放送をされていたんですよね。ホームに響く、あの声ですか？　わたしたち、今度、列車でアーグラへ行くんです",
+      "en": "You made train announcements at a station, right? Is that the voice that echoes on the platform? We're going to Agra by train soon."
+    },
+    {
+      "who": "gt_dubey",
+      "ja": "さようでございます。では、元・放送係より、お知らせいたします",
+      "en": "That's right. Then, from your former announcer, a notice."
+    },
+    {
+      "who": "gt_dubey",
+      "ja": "運休・遅れのご案内は、駅の構内放送と、駅の掲示板にて行っております",
+      "en": "Announcements about cancellations and delays are made over the station's loudspeakers and on the station's notice boards."
+    },
+    {
+      "who": "gt_dubey",
+      "ja": "駅の外でお客様をお呼び止めし、運休とお伝えする者は――わたしの知るかぎり、駅の者ではございません",
+      "en": "Anyone who stops you outside the station and tells you the train is cancelled — as far as I know, that person is not from the station."
+    },
+    {
+      "who": "gt_dubey",
+      "ja": "ご不明の点は、駅の中の窓口か、お電話の139番にてお確かめください。……以上、お知らせでした",
+      "en": "If you are unsure, please check at a counter inside the station, or call 139. ...That was the announcement."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女が、こちらに小声で言う。",
+      "en": "She whispered to you."
+    },
+    {
+      "who": "heroine",
+      "ja": "放送で言われると、忘れられなさそう",
+      "en": "If it's said in an announcement, I don't think I'll forget it."
+    },
+    {
+      "who": "narrator",
+      "ja": "輪の向こう側で、誰よりも大きな声で笑っている老人がいた。胸ポケットに、赤い薔薇。隣には、淡い色のサリーの女性。",
+      "en": "On the other side of the circle, there was an old man laughing louder than anyone. A red rose in his breast pocket. Next to him, a woman in a pale-colored sari."
+    },
+    {
+      "who": "narrator",
+      "ja": "目が合った。老人の笑いが、途中で止まった。フマユーン廟で、姪とその同級生を問い詰めていた、あの元調査官だった。",
+      "en": "Your eyes met. The old man's laugh stopped halfway. He was the former inspector who had questioned his niece and her classmate at Humayun's Tomb."
+    },
+    {
+      "who": "heroine",
+      "ja": "スレーシュさん！",
+      "en": "Suresh!"
+    },
+    {
+      "who": "gt_dubey",
+      "ja": "はい、次はあいさつの笑い。全員と握手して、言葉のかわりに笑いましょう",
+      "en": "Now, the greeting laugh. Shake hands with everyone, and laugh instead of words."
+    },
+    {
+      "who": "narrator",
+      "ja": "逃げ場はなかった。スレーシュは彼女の手を握り、律儀に笑いながら、早口でささやいた。",
+      "en": "There was no escape. Suresh took her hand, laughing dutifully, and whispered quickly."
+    },
+    {
+      "who": "gt_suresh",
+      "ja": "ハ、ハ、ハ。……今日も、誰も、誰にも会わなかった。ハ、ハ",
+      "en": "Ha, ha, ha. ...Today too, nobody met anybody. Ha, ha."
+    },
+    {
+      "who": "heroine",
+      "ja": "ハ、ハ……はい。ハ",
+      "en": "Ha, ha... Yes. Ha."
+    },
+    {
+      "who": "narrator",
+      "ja": "フマユーン廟で、全員で口裏を合わせた、あの一言だった。",
+      "en": "It was the line they had all agreed on at Humayun's Tomb."
+    },
+    {
+      "who": "narrator",
+      "ja": "会の最後に、ドゥベイが集合写真を撮った。",
+      "en": "At the end of the meeting, Dubey took a group photo."
+    },
+    {
+      "who": "narrator",
+      "ja": "新入りにも送るからと、二人の番号を聞いていく。",
+      "en": "He asked for the two of your numbers, saying he would send it to the new members too."
+    },
+    {
+      "who": "narrator",
+      "ja": "スレーシュは写真の端で、新聞で顔を隠していた。",
+      "en": "At the edge of the photo, Suresh was hiding his face behind a newspaper."
+    },
+    {
+      "who": "narrator",
+      "ja": "それから、観念したように、女性を連れてやってきた。",
+      "en": "Then, as if giving up, he came over with the woman."
+    },
+    {
+      "who": "gt_suresh",
+      "ja": "ミーナだ。大学の同級生。……週に二回、ここで笑っている。健康のためだ。あくまで健康の",
+      "en": "This is Mina. A university classmate. ...She laughs here twice a week. For health. Strictly for health."
+    },
+    {
+      "who": "gt_meena",
+      "ja": "この人、四十年前の教室では一度も笑わなかったのよ。あなたたち、すごいものを見たわね",
+      "en": "This man never laughed once in the classroom forty years ago. You two have seen something amazing."
+    },
+    {
+      "who": "gt_suresh",
+      "ja": "家族に知れたら、夕飯の前に親戚中に知れる。この年で何をしている、と笑われる",
+      "en": "If my family finds out, all my relatives will know before dinner. They'll laugh and say, what are you doing at your age?"
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女が、ほんの一瞬、目を見開いた。廟の庭で、姪のメヘルも、ほとんど同じことを言っていた。",
+      "en": "She widened her eyes for just a moment. In the tomb's garden, his niece Mehr had said almost the same thing."
+    },
+    {
+      "who": "heroine",
+      "ja": "メヘルさんなら、笑わないと思います",
+      "en": "I don't think Mehr would laugh."
+    },
+    {
+      "who": "gt_suresh",
+      "ja": "どうして、そう言い切れる",
+      "en": "Why can you say that so surely?"
+    },
+    {
+      "who": "heroine",
+      "ja": "理由は、言えません。わたしが言っていいことじゃないので。……でも、たぶん、笑いません",
+      "en": "I can't say why. It's not mine to tell. ...But I think she wouldn't laugh."
+    },
+    {
+      "who": "narrator",
+      "ja": "スレーシュは長いこと彼女の顔を見ていた。三十五年、話の合わない申告を見抜いてきた目だった。",
+      "en": "Suresh looked at her face for a long time. They were the eyes that had spotted reports that didn't add up for thirty-five years."
+    },
+    {
+      "who": "choice",
+      "ja": "「自分たちは、今日も誰にも会っていません」",
+      "en": "“We haven't met anyone today either.”"
+    },
+    {
+      "who": "gt_suresh",
+      "ja": "よろしい。申告に誤りなし",
+      "en": "Good. No errors in the report."
+    },
+    {
+      "who": "heroine",
+      "ja": "……それで、いいのかな",
+      "en": "...Is that really okay?"
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女の小さな声は、東の門へ歩いていく二人には届かなかった。",
+      "en": "Her small voice didn't reach the two of them walking toward the east gate."
+    },
+    {
+      "who": "narrator",
+      "ja": "スレーシュは胸の薔薇を指で直し、ミーナと並んで東の門へ歩いていった。笑う会の後なのに、背中が少し誇らしげだった。",
+      "en": "Suresh fixed the rose on his chest with his fingers and walked to the east gate beside Mina. Even after the laughing club, his back looked a little proud."
+    },
+    {
+      "who": "narrator",
+      "ja": "人がいなくなった芝生を、二人で歩いた。大きなドームの墓の階段に腰を下ろすと、日陰の石は、まだ少しひんやりしていた。",
+      "en": "You walked across the empty lawn together. When you sat on the steps of a big domed tomb, the stone in the shade was still a little cool."
+    },
+    {
+      "who": "choice",
+      "ja": "「笑う会の写真、メヘルさんに送ってみたら」",
+      "en": "“Why not send the laughing club photo to Mehr?”"
+    },
+    {
+      "who": "gt_suresh",
+      "ja": "君に申告の指導を受ける覚えはない",
+      "en": "I don't recall asking you for guidance on my reports."
+    },
+    {
+      "who": "gt_meena",
+      "ja": "まあまあ。……いい考えだと、わたしは思うけれど",
+      "en": "Now, now. ...I think it's a good idea."
+    },
+    {
+      "who": "gt_suresh",
+      "ja": "わしが？　自分から？　……それは、自主申告というやつだな",
+      "en": "Me? Of my own accord? ...That is what you call a voluntary disclosure."
+    },
+    {
+      "who": "gt_meena",
+      "ja": "いい考えね。四十年ぶりに会えたのに、隠れてばかりなのは、もう十分",
+      "en": "It's a good idea. We finally met after forty years, and it's enough of hiding."
+    },
+    {
+      "who": "narrator",
+      "ja": "スレーシュは携帯を取り出し、さっきの集合写真を開いたまま、しばらく固まっていた。送ったかどうかは、分からない。",
+      "en": "Suresh took out his phone and froze for a while, with the group photo open. We don't know whether he sent it."
+    },
+    {
+      "who": "gt_suresh",
+      "ja": "結果は、笑う会の連絡で知らせる",
+      "en": "I'll let you know the result through the laughing club."
+    },
+    {
+      "who": "narrator",
+      "ja": "それだけ言って、帰っていった。",
+      "en": "That was all he said, and he went home."
+    },
+    {
+      "who": "choice",
+      "ja": "「ミーナさんは、どう思いますか」と聞く",
+      "en": "“What do you think, Mina?” you asked."
+    },
+    {
+      "who": "gt_meena",
+      "ja": "わたしに決めさせないで。それは、この人の申告だもの",
+      "en": "Don't make me decide. That is his report."
+    },
+    {
+      "who": "narrator",
+      "ja": "スレーシュは返事のかわりに、咳払いを一つした。",
+      "en": "Suresh cleared his throat once instead of answering."
+    },
+    {
+      "who": "gt_meena",
+      "ja": "この人が決めることよ。でも、決めるまでは、一緒に笑っててあげる",
+      "en": "It's for him to decide. But until he decides, I'll laugh with him."
+    },
+    {
+      "who": "narrator",
+      "ja": "スレーシュは返事のかわりに、小さく一回だけ笑った。",
+      "en": "Instead of answering, Suresh laughed once, just a little."
+    },
+    {
+      "who": "gt_suresh",
+      "ja": "……ハ",
+      "en": "...Ha."
+    },
+    {
+      "who": "narrator",
+      "ja": "たぶん、本物の方だった。",
+      "en": "Probably, it was the real one."
+    },
+    {
+      "who": "narrator",
+      "ja": "会が終わると、老人とサリーの女性は、人目を避けるように別々の門から出ていった。",
+      "en": "After the meeting ended, the old man and the woman in the sari left through separate gates, as if avoiding people's eyes."
+    },
+    {
+      "who": "heroine",
+      "ja": "見た？　あのおじいさん、胸に薔薇さしてた。デートかな。別々に帰るところまで、本気だね",
+      "en": "Did you see? That old man had a rose on his chest. A date, maybe. They even go home separately, they're serious."
+    },
+    {
+      "who": "narrator",
+      "ja": "ドゥベイが、二人の前に立った。会の最後に、新入りには、いつも一つ頼むことがあるという。",
+      "en": "Dubey stood in front of the two of you. At the end of the meeting, he said, he always asks the new members for one thing."
+    },
+    {
+      "who": "gt_dubey",
+      "ja": "わたしの決まり文句を、大きな声で。『乗客の皆さま、ご注意ください』",
+      "en": "Say my catchphrase in a loud voice. “Passengers, may I have your attention.”"
+    },
+    {
+      "who": "gt_dubey",
+      "ja": "ヒンディー語でね。ヤートリーガン、クリプヤー、ディヤーン、デーン",
+      "en": "In Hindi, please. Yatrigan, kripya dhyan dein."
+    },
+    {
+      "who": "heroine",
+      "ja": "や、ヤートリーガン、クリプヤー、ディヤーン、デーン",
+      "en": "Y-Yatrigan, kripya dhyan dein."
+    },
+    {
+      "who": "gt_dubey",
+      "ja": "小さい。駅は広いんです。一番奥のホームまで届かせて",
+      "en": "Too small. A station is big. Make it reach the farthest platform."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女が、こちらの袖を引いた。一緒に、と口の形だけで言う。こちらがうなずくと、彼女も小さくうなずき返した。",
+      "en": "She tugged your sleeve. Together, she said, only with her lips. When you nodded, she nodded back a little."
+    },
+    {
+      "who": "heroine",
+      "ja": "うん。じゃあ、『せーの』で。……わたしの声が小さくても、笑わないでね",
+      "en": "Okay. Then on “ready, go.” ...Even if my voice is small, don't laugh."
+    },
+    {
+      "who": "heroine",
+      "ja": "うん、二人なら届きそう。わたしが『せーの』って言うから、その次ね",
+      "en": "Yes, with two of us it might reach. I'll say “ready, go,” and you come in right after."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は小さく息を吸って、こちらを見た。",
+      "en": "She took a small breath and looked at you."
+    },
+    {
+      "who": "choice",
+      "ja": "声を合わせた：「の」の次の拍で、二人の声がそろった",
+      "en": "Voices together: your voices matched on the beat after the count."
+    },
+    {
+      "who": "narrator",
+      "ja": "出だしは、ぴったり重なった。二人の声は、芝生の向こうの墓まで届いた。ただ、届いたのはほとんどこちらの声だった。",
+      "en": "The start matched perfectly. Your voices reached the tomb across the lawn. But most of what reached it was your voice."
+    },
+    {
+      "who": "heroine",
+      "ja": "……今の、九割くらい、そっちの声だったよ",
+      "en": "...About ninety percent of that was your voice."
+    },
+    {
+      "who": "narrator",
+      "ja": "出だしが、ぴたりと重なった。二人の声が、芝生の向こうの墓まで届いた。",
+      "en": "The start matched exactly. Your voices reached the tomb across the lawn."
+    },
+    {
+      "who": "narrator",
+      "ja": "散歩の人が振り返り、ジョギングの若者が、走りながら笑った。",
+      "en": "Walkers turned around, and young joggers laughed as they ran."
+    },
+    {
+      "who": "heroine",
+      "ja": "そろった！　今の、ぴったりだったよね",
+      "en": "Together! That was perfect, wasn't it?"
+    },
+    {
+      "who": "choice",
+      "ja": "声を合わせた：合図より先に、こちらが言った",
+      "en": "Voices together: you spoke before the signal."
+    },
+    {
+      "who": "narrator",
+      "ja": "こちらの声だけが、先に飛び出した。一人分の声が芝生を渡っていき、少し遅れて、彼女の声が追いかけてきた。",
+      "en": "Only your voice jumped out first. One voice crossed the lawn, and hers came chasing a little later."
+    },
+    {
+      "who": "heroine",
+      "ja": "えっ、もう？　……わたし、置いていかれちゃった",
+      "en": "What, already? ...I got left behind."
+    },
+    {
+      "who": "heroine",
+      "ja": "早いよ！　『その次』って言ったのに。ふふ、一人で全部言っちゃうんだもん",
+      "en": "You're early! I said “right after.” Heh, you said it all by yourself."
+    },
+    {
+      "who": "gt_dubey",
+      "ja": "ただいまの列車は、定刻より早く発車いたしました。お乗り遅れのお客様が、お一人",
+      "en": "The train just now left earlier than scheduled. One passenger missed it."
+    },
+    {
+      "who": "choice",
+      "ja": "声を合わせた：彼女が先に言い、こちらは後から続いた",
+      "en": "Voices together: she spoke first, and you followed."
+    },
+    {
+      "who": "narrator",
+      "ja": "「の」の次の一拍で、彼女の声だけが先に出た。こちらの声は、その後から追いかけた。",
+      "en": "On the beat after the count, only her voice came out first. Your voice came chasing after."
+    },
+    {
+      "who": "heroine",
+      "ja": "今の、わたしの声だけ先に出てた。……恥ずかしい",
+      "en": "Just now, only my voice came out first. ...I'm embarrassed."
+    },
+    {
+      "who": "heroine",
+      "ja": "遅いよ！　一瞬、わたし一人で叫んでた",
+      "en": "You're late! For a moment, I was shouting alone."
+    },
+    {
+      "who": "narrator",
+      "ja": "そう言いながら、彼女は笑っていた。",
+      "en": "Even as she said it, she was laughing."
+    },
+    {
+      "who": "gt_dubey",
+      "ja": "後続の列車は、少々遅れての到着となりました",
+      "en": "The following train will arrive a little late."
+    },
+    {
+      "who": "choice",
+      "ja": "声を合わせた：こちらは言わず、彼女が一人で言った",
+      "en": "Voices together: you didn't speak, and she said it alone."
+    },
+    {
+      "who": "narrator",
+      "ja": "「の」の次の一拍で、彼女の声だけが芝生に響いた。こちらの口は、開いたまま動かなかった。",
+      "en": "On the beat after the count, only her voice rang across the lawn. Your mouth stayed open and didn't move."
+    },
+    {
+      "who": "narrator",
+      "ja": "最後の「デーン」は、ほとんど聞こえなかった。彼女は、ゆっくりこちらを向いた。",
+      "en": "The last “dein” was almost impossible to hear. She slowly turned to you."
+    },
+    {
+      "who": "heroine",
+      "ja": "……一緒にって、言ったよね",
+      "en": "...I said together, didn't I?"
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は最後まで言い切ってから、ゆっくりこちらを向いた。",
+      "en": "She finished it to the end, then slowly turned to you."
+    },
+    {
+      "who": "heroine",
+      "ja": "もしかして、わざと黙ってた？",
+      "en": "Were you silent on purpose?"
+    },
+    {
+      "who": "heroine",
+      "ja": "もう。……でも、言えちゃった。一人で、最後まで",
+      "en": "Honestly. ...But I did it. By myself, to the end."
+    },
+    {
+      "who": "gt_dubey",
+      "ja": "お知らせいたします。列車が一本、運休となりました",
+      "en": "Attention, please. One train has been cancelled."
+    },
+    {
+      "who": "gt_dubey",
+      "ja": "合格。退職してから、毎日、誰にも話しかけることがなくなりましてね",
+      "en": "You pass. After I retired, I had nobody to talk to every day."
+    },
+    {
+      "who": "gt_dubey",
+      "ja": "それで、この会を始めたんです。声には、行き先が要る",
+      "en": "So I started this club. A voice needs somewhere to go."
+    },
+    {
+      "who": "heroine",
+      "ja": "ねえ、さっきの、もう一回やってみる。理由のない笑い",
+      "en": "Hey, I'll try that again. A laugh without a reason."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は真顔で言った。",
+      "en": "She said it with a straight face."
+    },
+    {
+      "who": "heroine",
+      "ja": "ハ、ハ、ハ",
+      "en": "Ha, ha, ha."
+    },
+    {
+      "who": "narrator",
+      "ja": "三回目で、自分で吹き出した。",
+      "en": "On the third one, she burst out herself."
+    },
+    {
+      "who": "heroine",
+      "ja": "だめだ、一人だと、ただの変な人だね。理由のない笑いって、誰かと一緒じゃないと、できないのかも",
+      "en": "No good. Alone, I'm just a strange person. Maybe a laugh without a reason can't be done unless you're with someone."
+    },
+    {
+      "who": "heroine",
+      "ja": "理由がなくても笑っていいって言われると、ちょっと楽になるね",
+      "en": "When someone tells me it's okay to laugh without a reason, I feel a little lighter."
+    },
+    {
+      "who": "heroine",
+      "ja": "わたし、いつも、笑っていい理由を探してから笑ってた気がする",
+      "en": "I think I always looked for a reason to laugh before I laughed."
+    },
+    {
+      "ja": "笑う会の秘密",
+      "en": "The Laughing Club's Secret"
+    },
+    {
+      "ja": "デリーの観光を一つ終えてから",
+      "en": "After finishing one sight in Delhi"
+    },
+    {
+      "ja": "五百年前の墓の間をジョギング",
+      "en": "Jogging between tombs five hundred years old"
+    },
+    {
+      "ja": "理由なく笑い出す二十人の輪",
+      "en": "A circle of twenty people laughing for no reason"
+    },
+    {
+      "ja": "見えない電話に向かって笑う",
+      "en": "Laughing into an invisible phone"
+    },
+    {
+      "ja": "元・放送係のお知らせ",
+      "en": "A notice from the former announcer"
+    },
+    {
+      "ja": "握手しながら「誰にも会わなかった。ハ、ハ」",
+      "en": "Shaking hands: “Nobody met anybody. Ha, ha”"
+    },
+    {
+      "ja": "集合写真の端、新聞で顔を隠す人",
+      "en": "At the edge of the group photo, a face behind a newspaper"
+    },
+    {
+      "ja": "胸に薔薇の老人と、別々の門",
+      "en": "An old man with a rose, and separate gates"
+    },
+    {
+      "ja": "「ヤートリーガン、クリプヤー……」せーので言う",
+      "en": "“Yatrigan, kripya...” said on “ready, go”"
+    },
+    {
+      "ja": "ドームの墓の階段で、真顔の「ハ、ハ、ハ」",
+      "en": "On the steps of the domed tomb, a straight-faced “Ha, ha, ha”"
+    }
+  ]
+}

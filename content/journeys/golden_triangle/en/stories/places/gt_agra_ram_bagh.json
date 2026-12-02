@@ -1,0 +1,375 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "who": "narrator",
+      "ja": "ラーム・バーグには、ほとんど人がいなかった。",
+      "en": "There were hardly any people at Ram Bagh."
+    },
+    {
+      "who": "narrator",
+      "ja": "一段高い石の通路が庭を四つに分け、水のない水路が、川の方へまっすぐ下りていく。木の上で、緑のインコが騒いでいた。",
+      "en": "A raised stone path divided the garden into four, and a dry water channel ran straight down toward the river. Green parrots were noisy in the trees."
+    },
+    {
+      "who": "narrator",
+      "ja": "インドでいちばん古いムガル庭園の一つで、帝国を開いたバーブルが造らせたと伝えられている。",
+      "en": "It is one of the oldest Mughal gardens in India. They say Babur, who began the empire, had it made."
+    },
+    {
+      "who": "heroine",
+      "ja": "最初の皇帝の庭なのに、静かだね。タージの十分の一も、人がいない",
+      "en": "It's the first emperor's garden, and it's so quiet. There aren't even a tenth as many people as at the Taj."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女のガイドブックに、バーブルが自伝に書き残した言葉が載っていた。この国にないもの、の一覧だ。",
+      "en": "Her guidebook had words that Babur left in his memoir. It was a list of things this country doesn't have."
+    },
+    {
+      "who": "narrator",
+      "ja": "良い馬がない。良い肉がない。ぶどうも、メロンもない。氷も、冷たい水もない。",
+      "en": "No good horses. No good meat. No grapes or melons. No ice or cold water."
+    },
+    {
+      "who": "narrator",
+      "ja": "市場に、良いパンがない。湯につかる風呂がない。学校がない。ろうそくも、燭台もない。",
+      "en": "No good bread in the markets. No baths to soak in hot water. No schools. No candles or candlesticks."
+    },
+    {
+      "who": "heroine",
+      "ja": "全部、文句！？　国を手に入れた人が書く文章じゃない",
+      "en": "All complaints?! That's not what a man who just won a country should write."
+    },
+    {
+      "who": "narrator",
+      "ja": "カーブルから届いたメロンを切って、泣いたという話も残っている。亡骸は一度この庭に葬られ、のちにカーブルへ運ばれた。",
+      "en": "There is also a story that he cut a melon sent from Kabul and cried. His body was first buried in this garden, and later carried to Kabul."
+    },
+    {
+      "who": "heroine",
+      "ja": "千キロ以上も遠くから来て、着いた国に文句ばっかり。メロンで泣いちゃう皇帝。でも、ちょっとだけ、分かる",
+      "en": "He came from more than a thousand kilometers away and just complained about the country he reached. An emperor who cries over a melon. But I kind of get it."
+    },
+    {
+      "who": "heroine",
+      "ja": "ねえ。わたしたちも、書いてみない？　インドの不満リスト。皇帝の真似して",
+      "en": "Hey. Why don't we write one too? A list of complaints about India. Like the emperor."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女はガイドブックの裏表紙を開いて、ペンのキャップを外した。",
+      "en": "She opened the back cover of the guidebook and took the cap off her pen."
+    },
+    {
+      "who": "heroine",
+      "ja": "わたしのも、いい？　道を聞くと、知らなくても全員が教えてくれる。しかも、全員違う方向",
+      "en": "Can I go first? When you ask for directions, everyone tells you, even if they don't know. And everyone points a different way."
+    },
+    {
+      "who": "heroine",
+      "ja": "それと……",
+      "en": "And also..."
+    },
+    {
+      "who": "narrator",
+      "ja": "そこで、ペンが止まった。彼女は水のない水路の方を見て、少し笑う。",
+      "en": "The pen stopped there. She looked toward the dry channel and smiled a little."
+    },
+    {
+      "who": "heroine",
+      "ja": "実はね、昨日の夜、コンビニのおにぎりの夢を見たの。鮭の。包装、ちゃんと三か所はがすところまで、夢に出てきた",
+      "en": "Actually, last night I dreamed about a convenience store onigiri. Salmon. Even the part where you peel the wrapper in three steps was in the dream."
+    },
+    {
+      "who": "heroine",
+      "ja": "自分で来たかった旅なのに、帰りたいって思っちゃうの、ずるいよね。楽しいのに。すごく楽しいのに",
+      "en": "It's a trip I wanted to take myself, and I still think about going home. That's not fair, is it? I'm having fun. I'm having so much fun."
+    },
+    {
+      "who": "choice",
+      "ja": "「自分も、味噌汁が飲みたい」",
+      "en": "“I want miso soup, too.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "そっちも？　なんだ。わたしだけ泣き言を言ってるみたいで、ちょっと損した気分",
+      "en": "You too? Oh. I feel like I lost a little, as if I was the only one whining."
+    },
+    {
+      "who": "heroine",
+      "ja": "ほんと？　よかった。わたしだけじゃなかった",
+      "en": "Really? Good. It wasn't only me."
+    },
+    {
+      "who": "heroine",
+      "ja": "味噌汁とおにぎりで、帰ったら定食ができるね",
+      "en": "Miso soup and onigiri. When we get home, that's a whole set meal."
+    },
+    {
+      "who": "choice",
+      "ja": "「帰りたいのも、ここにいたいのも、両方本当でいい」",
+      "en": "“Wanting to go home and wanting to be here can both be true.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "……そう言ってくれるのは、うれしいけど。なんだか、きれいにまとめられちゃった気がする",
+      "en": "...I'm happy you say that. But it feels like you tied it up too neatly."
+    },
+    {
+      "who": "heroine",
+      "ja": "……うん。両方、本当。どっちかに決めなくて、いいんだね",
+      "en": "...Yeah. Both are true. I don't have to choose one."
+    },
+    {
+      "who": "choice",
+      "ja": "「じゃあ、そのリスト、裏返してみよう」",
+      "en": "“Then let's flip that list over.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "今、ちょっと真面目に言ったんだけどな。でも、いいよ。裏返そう",
+      "en": "I was being a little serious just now. But okay. Let's flip it."
+    },
+    {
+      "who": "heroine",
+      "ja": "裏返す？　あ、分かった。やってみよう",
+      "en": "Flip it? Oh, I get it. Let's try."
+    },
+    {
+      "who": "narrator",
+      "ja": "それからも二人で書き足して、裏表紙は不満のリストでいっぱいになった。",
+      "en": "After that, you kept adding to it together, and the back cover filled up with complaints."
+    },
+    {
+      "who": "narrator",
+      "ja": "それを、頭から読み返した。今度は一つずつ、帰ったら恋しくなるものに裏返して。",
+      "en": "Then you read it again from the top. This time, you turned each one into something you would miss after going home."
+    },
+    {
+      "who": "heroine",
+      "ja": "クラクションがないと、静かすぎて眠れなくなるかも。チャイは、日本のコンビニには売ってない",
+      "en": "Without the car horns, it might be too quiet to sleep. And chai isn't sold at convenience stores in Japan."
+    },
+    {
+      "who": "heroine",
+      "ja": "道を聞いたら、知らない人が全員で考えてくれる国も、たぶん、ここだけ",
+      "en": "A country where, if you ask for directions, a whole crowd of strangers thinks about it together. Probably only here."
+    },
+    {
+      "who": "heroine",
+      "ja": "不満って、裏返すと、恋しいものになるんだね",
+      "en": "If you flip a complaint over, it becomes something you miss."
+    },
+    {
+      "who": "narrator",
+      "ja": "バーブルにも、この国で褒めたものはあった。そのひとつが、雨の季節の涼しい風だ。",
+      "en": "Even Babur had things he praised in this country. One was the cool wind in the rainy season."
+    },
+    {
+      "who": "heroine",
+      "ja": "雨か。わたしが路地で買ったのも、雨の匂いだった。皇帝と、好みが合うね",
+      "en": "Rain. The thing I bought in the alley was the smell of rain, too. The emperor and I have the same taste."
+    },
+    {
+      "who": "narrator",
+      "ja": "デリーで買った雨の匂いの小瓶は、アクバル廟で猿に盗られ、芝生の上で割れた。",
+      "en": "The little bottle of rain smell you bought in Delhi was stolen by a monkey at Akbar's Tomb and broke on the lawn."
+    },
+    {
+      "who": "heroine",
+      "ja": "雨か。わたしの雨は、猿のせいで、もう鹿の芝生に降っちゃったけど。皇帝と、好みは合ってたんだね",
+      "en": "Rain. My rain already fell on the deer's lawn, thanks to the monkey. But so we did have the same taste as the emperor."
+    },
+    {
+      "who": "heroine",
+      "ja": "文句ばっかりの人が、雨は褒めたんだ。ちょっと、かわいいね",
+      "en": "A man who complained about everything praised the rain. That's kind of cute."
+    },
+    {
+      "who": "narrator",
+      "ja": "庭を出ると、道の向かいに小さな茶屋があった。",
+      "en": "When you left the garden, there was a small tea stall across the road."
+    },
+    {
+      "who": "narrator",
+      "ja": "プラスチックの椅子が三つと、湯気の立つ大鍋。",
+      "en": "Three plastic chairs and a big pot of steam."
+    },
+    {
+      "who": "narrator",
+      "ja": "注文は、インスタントのマギーの麺と、チャイを二つ。",
+      "en": "You ordered instant Maggi noodles and two chai."
+    },
+    {
+      "who": "narrator",
+      "ja": "麺を運んできた主人が、二人を見比べて、にやりとした。",
+      "en": "The owner who brought the noodles looked back and forth between you and grinned."
+    },
+    {
+      "who": "gt_agra_ram_bagh_tea_master",
+      "ja": "サミールのところの客だろう。白鳥の部屋の。この町じゃ、あそこの新婚は有名だ",
+      "en": "You're Samir's guests, aren't you? From the room with the swans. In this town, that honeymoon couple is famous."
+    },
+    {
+      "who": "heroine",
+      "ja": "ど、どうして知ってるんですか！　しかも新婚じゃないです！",
+      "en": "H-how do you know?! And we're not newlyweds!"
+    },
+    {
+      "who": "gt_agra_ram_bagh_tea_master",
+      "ja": "サミールが、会う人ごとに話してるからな。この町じゃ、噂は麺より早く茹で上がる",
+      "en": "Because Samir tells everyone he meets. In this town, gossip boils faster than noodles."
+    },
+    {
+      "who": "choice",
+      "ja": "「新婚じゃありません」",
+      "en": "“We're not newlyweds.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "……そんなに、きっぱり否定しなくても。いや、合ってるんだけど",
+      "en": "...You don't have to deny it that firmly. I mean, it's true."
+    },
+    {
+      "who": "gt_agra_ram_bagh_tea_master",
+      "ja": "皆さん、最初はそう言う",
+      "en": "Everyone says that at first."
+    },
+    {
+      "who": "heroine",
+      "ja": "サミールさんと、同じこと言ってる……。この町、全員つながってるの？",
+      "en": "That's what Samir said... Is everyone in this town connected?"
+    },
+    {
+      "who": "choice",
+      "ja": "「新婚じゃありません。……今のところは」",
+      "en": "“We're not newlyweds. ...Not yet.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "……そういう冗談、ここで言う？　お店の人、本気にするよ",
+      "en": "...You say a joke like that here? The shop owner will take it seriously."
+    },
+    {
+      "who": "narrator",
+      "ja": "茶屋の主人は本気にしたらしく、頼んでいないゆで卵を二つ置いていった。",
+      "en": "The tea stall owner seemed to take it seriously, and put down two boiled eggs you hadn't ordered."
+    },
+    {
+      "who": "heroine",
+      "ja": "……今のところは、って何",
+      "en": "...What does “not yet” mean?"
+    },
+    {
+      "who": "narrator",
+      "ja": "茶屋の主人は満足そうにうなずき、頼んでいないゆで卵を二つ置いていった。",
+      "en": "The tea stall owner nodded in satisfaction and put down two boiled eggs you hadn't ordered."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は麺をすすりながら、しばらくこちらを見なかった。",
+      "en": "She slurped her noodles and didn't look at you for a while."
+    },
+    {
+      "who": "choice",
+      "ja": "笑ってごまかす",
+      "en": "Laugh it off"
+    },
+    {
+      "who": "heroine",
+      "ja": "ごまかさないで。……ちゃんと否定してくれないと、わたしが困るんだから",
+      "en": "Don't brush it off. ...If you don't deny it properly, it's a problem for me."
+    },
+    {
+      "who": "heroine",
+      "ja": "ごまかさないで、ちゃんと否定して。ううん、わたしがする。新婚じゃ、ありません！",
+      "en": "Don't brush it off. Deny it properly. No, I'll do it. We're not newlyweds!"
+    },
+    {
+      "who": "gt_agra_ram_bagh_tea_master",
+      "ja": "はいはい",
+      "en": "Yes, yes."
+    },
+    {
+      "who": "narrator",
+      "ja": "マギーは、日本のどのインスタント麺にも似ていなかった。香辛料が強くて、少しだけ甘い。",
+      "en": "The Maggi was unlike any instant noodles in Japan. The spices were strong, and it was a little sweet."
+    },
+    {
+      "who": "heroine",
+      "ja": "全然、日本の味じゃないのに、なんでだろう。ちょっと、懐かしい",
+      "en": "It's nothing like Japanese food, but somehow, it feels a little nostalgic."
+    },
+    {
+      "who": "heroine",
+      "ja": "帰ったら、きっとこれも恋しくなるんだね。恋しいものが一つ増えるの、ちょっと、うれしい",
+      "en": "When we get home, I'll miss this too, won't I? One more thing to miss. That makes me a little happy."
+    },
+    {
+      "ja": "「クラクション」",
+      "en": "“Car horns.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "一つ目から強い。それと、クラクションに返事するクラクション",
+      "en": "Strong from the first one. And horns that answer horns."
+    },
+    {
+      "who": "choice",
+      "ja": "「何を頼んでも、チャイが甘い」",
+      "en": "“The chai is sweet whatever you order.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "でも、毎回、全部飲んでるよね。わたしも飲んでるけど",
+      "en": "But you drink all of it every time. So do I."
+    },
+    {
+      "who": "choice",
+      "ja": "「時間どおりに来るものが、一つもない」",
+      "en": "“Nothing ever comes on time.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "それ、わたしたちの電車も、オートも、さっき頼んだ水も",
+      "en": "Right. Our train, the autos, even the water we ordered just now."
+    },
+    {
+      "ja": "皇帝の不満リスト",
+      "en": "The Emperor's List of Complaints"
+    },
+    {
+      "ja": "アーグラの観光を一つ終えてから",
+      "en": "After finishing one sight in Agra"
+    },
+    {
+      "ja": "最初の皇帝の、静かな庭",
+      "en": "The first emperor's quiet garden"
+    },
+    {
+      "ja": "「全部、文句！？」",
+      "en": "“All complaints?!”"
+    },
+    {
+      "ja": "裏表紙の不満リスト",
+      "en": "The complaint list on the back cover"
+    },
+    {
+      "ja": "鮭のおにぎりの夢",
+      "en": "A dream about salmon onigiri"
+    },
+    {
+      "ja": "不満を裏返すと",
+      "en": "When you flip the complaints"
+    },
+    {
+      "ja": "噂は麺より早く茹で上がる",
+      "en": "Gossip boils faster than noodles"
+    },
+    {
+      "ja": "日本の味じゃないのに、懐かしい",
+      "en": "Not a Japanese taste, but nostalgic"
+    }
+  ]
+}

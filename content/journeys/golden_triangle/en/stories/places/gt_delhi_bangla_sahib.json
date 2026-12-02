@@ -1,0 +1,492 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "who": "narrator",
+      "ja": "金色の丸屋根の下で、入口の人たちが、次々に頭を布で覆っていた。",
+      "en": "Under the golden dome, people at the entrance were covering their heads with cloth, one after another."
+    },
+    {
+      "who": "narrator",
+      "ja": "グルドワーラー・バングラー・サーヒブ。",
+      "en": "Gurudwara Bangla Sahib."
+    },
+    {
+      "who": "narrator",
+      "ja": "シク教の礼拝所で、ここでは男も女も、頭を覆って入る。",
+      "en": "It is a Sikh place of worship, and here both men and women cover their heads before they go in."
+    },
+    {
+      "who": "narrator",
+      "ja": "入口で配られる橙色の布を、彼女は手際よく結んだ。見よう見まねで巻いたこちらを見て、こらえきれずに笑った。",
+      "en": "She tied the orange cloth, handed out at the entrance, with quick hands. When she saw you wrapping yours in your own way, she couldn't help laughing."
+    },
+    {
+      "who": "heroine",
+      "ja": "待って、それ、ほどけかけてる。じっとして。はい。うん、さっきより、ずっとそれっぽい",
+      "en": "Wait, that's coming loose. Hold still. There. Yes, that looks much better than before."
+    },
+    {
+      "who": "narrator",
+      "ja": "靴を預け、素足で白い石の上を歩く。祈りの歌が、中の広間から流れてくる。",
+      "en": "You left your shoes and walked barefoot on the white stone. A song of prayer drifted from the hall inside."
+    },
+    {
+      "who": "narrator",
+      "ja": "その奥に、大きな台所があった。ランガル。毎日、何千人分。作るのも配るのも、ほとんどが奉仕の人たちだ。",
+      "en": "Beyond it was a huge kitchen. The langar. Every day, it feeds thousands of people. Almost all of the cooking and serving is done by volunteers."
+    },
+    {
+      "who": "narrator",
+      "ja": "巨大な鍋で豆が煮え、長い台の前に何十人もが並んで、黙々と生地を丸めている。",
+      "en": "Beans were boiling in giant pots. In front of long tables, dozens of people stood in rows, silently rolling dough."
+    },
+    {
+      "who": "narrator",
+      "ja": "その一人、白いひげの大柄な老人が、二人を手招きした。",
+      "en": "One of them, a big old man with a white beard, waved the two of you over."
+    },
+    {
+      "who": "gt_harbans",
+      "ja": "見てるだけか。手を洗って、こっちへ来なさい。ローティーは、見るより丸める方がうまい",
+      "en": "Just watching? Wash your hands and come here. You'll be better at rolling roti than watching it."
+    },
+    {
+      "who": "gt_harbans",
+      "ja": "ハルバンス・シンだ。四十年、トラックで国を縦断する大きな街道を走ってきた。降りてからは、毎日ここで生地を丸めている",
+      "en": "I'm Harbans Singh. For forty years I drove a truck on the big highways across the country. Since I stopped, I roll dough here every day."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女が丸めた一枚目は、どこから見ても丸くなかった。ハルバンスはそれを持ち上げて、光にかざした。",
+      "en": "The first one she rolled wasn't round from any side. Harbans lifted it up to the light."
+    },
+    {
+      "who": "gt_harbans",
+      "ja": "ほう。これはインドだ。ここが西のグジャラート、この出っぱりがベンガル。……四十年走ったわしが言うんだ、間違いない",
+      "en": "Hm. This is India. Here is Gujarat in the west, and this bump is Bengal. ...After forty years on the road, I can tell you, I'm right."
+    },
+    {
+      "who": "heroine",
+      "ja": "丸くしようとしたんです……。世界地図を作ろうとしたわけじゃなくて",
+      "en": "I was trying to make it round... I wasn't trying to make a world map."
+    },
+    {
+      "who": "narrator",
+      "ja": "ハルバンスが、新しい生地の玉を一つ、こちらの前に置いた。麺棒を渡される。",
+      "en": "Harbans put a new ball of dough in front of you. He handed you a rolling pin."
+    },
+    {
+      "who": "gt_harbans",
+      "ja": "押して、回す。押して、回す。……あとは、手に聞け",
+      "en": "Press, turn. Press, turn. ...After that, ask your hands."
+    },
+    {
+      "who": "choice",
+      "ja": "ローティー：まん丸に伸ばした",
+      "en": "Roti: you rolled it perfectly round."
+    },
+    {
+      "who": "narrator",
+      "ja": "伸ばした生地は、ほとんど丸かった。ハルバンスはそれを持ち上げて、光にかざした。",
+      "en": "The dough you rolled was almost round. Harbans lifted it up to the light."
+    },
+    {
+      "who": "gt_harbans",
+      "ja": "丸い。……四十年で、いちばんつまらん地図だ",
+      "en": "Round. ...The most boring map in forty years."
+    },
+    {
+      "who": "heroine",
+      "ja": "……ずるい。わたしのは、インドになったのに",
+      "en": "...That's not fair. Mine became India."
+    },
+    {
+      "who": "heroine",
+      "ja": "ふふっ。丸すぎて怒られる人、初めて見た",
+      "en": "Heh. I've never seen anyone get scolded for being too round."
+    },
+    {
+      "who": "choice",
+      "ja": "ローティー：四角くなった",
+      "en": "Roti: it came out square."
+    },
+    {
+      "who": "narrator",
+      "ja": "全力で伸ばした生地は、なぜか四角くなった。",
+      "en": "You rolled it with all your strength, and somehow it came out square."
+    },
+    {
+      "who": "gt_harbans",
+      "ja": "……荷台だな",
+      "en": "...A truck bed."
+    },
+    {
+      "who": "heroine",
+      "ja": "……わたしのより、まとまってる。ちょっと悔しい",
+      "en": "...It's neater than mine. That's a little annoying."
+    },
+    {
+      "who": "narrator",
+      "ja": "全力で伸ばした生地は、なぜか四角くなった。ハルバンスが、しげしげと眺める。",
+      "en": "You rolled it with all your strength, and somehow it came out square. Harbans looked at it closely."
+    },
+    {
+      "who": "gt_harbans",
+      "ja": "トラックの荷台だな。積みやすくていい",
+      "en": "A truck bed. Easy to load. Good."
+    },
+    {
+      "who": "heroine",
+      "ja": "ふふっ。わたしの地図より、ちゃんと役に立ちそう",
+      "en": "Heh. It looks more useful than my map."
+    },
+    {
+      "who": "choice",
+      "ja": "ローティー：地図のような形になった",
+      "en": "Roti: it came out shaped like a map."
+    },
+    {
+      "who": "narrator",
+      "ja": "生地は、思ったようには伸びてくれなかった。ハルバンスが、目を細める。",
+      "en": "The dough didn't stretch the way you wanted. Harbans narrowed his eyes."
+    },
+    {
+      "who": "gt_harbans",
+      "ja": "ほう。……これは、ハートか",
+      "en": "Hm. ...Is this a heart?"
+    },
+    {
+      "who": "heroine",
+      "ja": "こ、ここで、それ？　お祈りの台所なのに。ちょっと恥ずかしいよ",
+      "en": "H-here, of all places? In a kitchen for prayer? That's a little embarrassing."
+    },
+    {
+      "who": "heroine",
+      "ja": "……ねえ、それ、誰にあげるの",
+      "en": "...Hey, who's that one for?"
+    },
+    {
+      "who": "gt_harbans",
+      "ja": "焼いたら、誰の皿に行くかは分からんぞ。ランガルでは、誰が誰に作ったかは、関係ない",
+      "en": "Once it's baked, who gets it on their plate, nobody knows. At the langar, it doesn't matter who made it for whom."
+    },
+    {
+      "who": "heroine",
+      "ja": "そっか。じゃあ、知らない誰かが、ハートを食べるんだ。……それはそれで、いいね",
+      "en": "I see. So some stranger will eat a heart. ...That's nice in its own way."
+    },
+    {
+      "who": "choice",
+      "ja": "ローティー：伸ばしすぎて穴が開いた",
+      "en": "Roti: you rolled too hard and made a hole."
+    },
+    {
+      "who": "narrator",
+      "ja": "もう一押し、と力を込めたところで、生地の真ん中に、ぽっかり穴が開いた。",
+      "en": "You pressed once more with all your strength, and a hole opened right in the middle of the dough."
+    },
+    {
+      "who": "gt_harbans",
+      "ja": "トンネルだな。……丸め直せ。生地は、何度でもやり直せる",
+      "en": "A tunnel. ...Roll it again. You can redo dough as many times as you like."
+    },
+    {
+      "who": "heroine",
+      "ja": "真剣すぎ。……ローティーに、トンネルは要らないと思う",
+      "en": "You're too serious. ...I don't think a roti needs a tunnel."
+    },
+    {
+      "who": "heroine",
+      "ja": "ふふっ。トンネル開通、おめでとう。……次のは、穴なしでね",
+      "en": "Heh. Congratulations, the tunnel is open. ...Next one, no hole, okay?"
+    },
+    {
+      "who": "narrator",
+      "ja": "生地を丸めながら、ハルバンスは街道の話をした。",
+      "en": "While rolling dough, Harbans talked about the highways."
+    },
+    {
+      "who": "narrator",
+      "ja": "どの町の茶屋のチャイが一番濃いか。夜中の検問で、どうやって眠気をこらえたか。",
+      "en": "Which town's tea stall made the strongest chai. How he fought off sleep at the checkpoints in the middle of the night."
+    },
+    {
+      "who": "narrator",
+      "ja": "川が溢れて、三日動けなかった夏のこと。",
+      "en": "The summer when a river flooded and he couldn't move for three days."
+    },
+    {
+      "who": "gt_harbans",
+      "ja": "米も、セメントも、祭りの花も運んだ。荷台が空のまま走った日は、ほとんどない",
+      "en": "I carried rice, cement, and flowers for festivals. There were almost no days I drove with an empty truck bed."
+    },
+    {
+      "who": "gt_harbans",
+      "ja": "息子はカナダだ。向こうでトラックの会社をやっている。三台持っているそうだ。こっちへ来い、来い、と毎週電話してくる",
+      "en": "My son is in Canada. He runs a trucking company there. He says he has three trucks. Every week he calls and says, come, come."
+    },
+    {
+      "who": "gt_harbans",
+      "ja": "寒い国は嫌だ。道が白い。白い道は、走ったことがない",
+      "en": "I don't like cold countries. The roads are white. I've never driven on a white road."
+    },
+    {
+      "who": "heroine",
+      "ja": "毎週、電話してくれるんですね",
+      "en": "He calls you every week, doesn't he?"
+    },
+    {
+      "who": "gt_harbans",
+      "ja": "毎週だ。日曜の朝。向こうは土曜の夜だ",
+      "en": "Every week. Sunday morning. For him it's Saturday night."
+    },
+    {
+      "who": "choice",
+      "ja": "「行ってみたら、案外いいかもしれませんよ」",
+      "en": "“Maybe it would be better than you think if you went.”"
+    },
+    {
+      "who": "narrator",
+      "ja": "ハルバンスの手が止まり、こちらをじろりと見た。生地が一枚、台の上で乾きかける。",
+      "en": "Harbans' hands stopped, and he gave you a hard look. One piece of dough started to dry on the table."
+    },
+    {
+      "who": "heroine",
+      "ja": "あ、えっと……生地、乾いちゃいますよ",
+      "en": "Oh, um... the dough will dry out."
+    },
+    {
+      "who": "gt_harbans",
+      "ja": "皆そう言う。息子も、娘も、隣の家の者も。……皆、行かない者ほど、そう言う",
+      "en": "Everyone says that. My son, my daughter, the neighbors. ...The ones who say it are always the ones who aren't going."
+    },
+    {
+      "who": "heroine",
+      "ja": "そうですよね。わたしたちも、カナダに行くわけじゃないのに、言っちゃいました",
+      "en": "You're right. We're not going to Canada either, and we still said it."
+    },
+    {
+      "who": "choice",
+      "ja": "「寒いのが嫌なだけですか」",
+      "en": "“Is it just that you don't like the cold?”"
+    },
+    {
+      "who": "narrator",
+      "ja": "ハルバンスは長いこと黙り、生地を三枚丸めてから、ぶっきらぼうに言った。",
+      "en": "Harbans was silent for a long time. After he rolled three pieces of dough, he said bluntly."
+    },
+    {
+      "who": "narrator",
+      "ja": "ハルバンスの手が、初めて止まった。",
+      "en": "For the first time, Harbans' hands stopped."
+    },
+    {
+      "who": "gt_harbans",
+      "ja": "向こうへ行ったら、わしは、何も運ばない人になる",
+      "en": "If I go there, I'll become a man who carries nothing."
+    },
+    {
+      "who": "gt_harbans",
+      "ja": "四十年、何かを運んできた。運ばないわしを、息子に見せるのが、嫌なんだ",
+      "en": "For forty years, I carried something. I don't want my son to see me carrying nothing."
+    },
+    {
+      "who": "heroine",
+      "ja": "わたしも、役に立てていないと不安になる方なので……少し、分かります。ちゃんとした答えは、出せないですけど",
+      "en": "I get anxious too when I feel useless... so I understand a little. I can't give you a proper answer, though."
+    },
+    {
+      "who": "gt_harbans",
+      "ja": "答えは要らん。分かると言ってもらえたら、それで十分だ",
+      "en": "I don't need an answer. If someone says they understand, that's enough."
+    },
+    {
+      "who": "choice",
+      "ja": "黙って、生地を丸め続ける",
+      "en": "You kept rolling dough in silence."
+    },
+    {
+      "who": "gt_harbans",
+      "ja": "……黙っているのも、時には寂しいものだ",
+      "en": "...Silence can be lonely, sometimes."
+    },
+    {
+      "who": "heroine",
+      "ja": "あ……すみません。聞いてないわけじゃ、ないんです",
+      "en": "Oh... I'm sorry. It's not that we weren't listening."
+    },
+    {
+      "who": "gt_harbans",
+      "ja": "いい弟子だ。黙って手を動かす者が、いちばん先に上手くなる",
+      "en": "Good students. The ones who keep their hands moving without a word get good first."
+    },
+    {
+      "who": "heroine",
+      "ja": "わたしも黙ってたら、上手くなりますか？",
+      "en": "If I stay quiet too, will I get good?"
+    },
+    {
+      "who": "gt_harbans",
+      "ja": "君は、しゃべりながらでいい。地図が、毎回違う国になるのが面白い",
+      "en": "You can talk while you work. It's fun that your map becomes a different country every time."
+    },
+    {
+      "who": "narrator",
+      "ja": "食事の広間では、細長い敷物が何列も敷かれ、人々が床に並んで座っていた。",
+      "en": "In the dining hall, long mats were laid out in many rows, and people sat in lines on the floor."
+    },
+    {
+      "who": "narrator",
+      "ja": "隣はスーツの男、その隣は裸足の子ども。",
+      "en": "Next to you was a man in a suit, and next to him, a barefoot child."
+    },
+    {
+      "who": "narrator",
+      "ja": "誰がどこに座っても、出てくるものは同じだ。",
+      "en": "No matter who sat where, the food was the same."
+    },
+    {
+      "who": "narrator",
+      "ja": "奉仕の人が籠を持って回ってくる。二人は、裸足の子どもの手つきを真似て、両手をお椀の形にして差し出した。",
+      "en": "Volunteers came around with baskets. The two of you copied the barefoot child and held out both hands, cupped like a bowl."
+    },
+    {
+      "who": "narrator",
+      "ja": "ハルバンスが、わざわざ二枚を選んで、二人の手のひらに落とした。",
+      "en": "Harbans picked two rotis just for you and dropped them in your palms."
+    },
+    {
+      "who": "narrator",
+      "ja": "インドの形と、もう一枚。自分で丸めたものが、自分の手に戻ってきた。",
+      "en": "One in the shape of India, and one more. What you had rolled yourself had come back to your own hands."
+    },
+    {
+      "who": "heroine",
+      "ja": "わたしの地図だ！　焼けると、ちゃんとおいしそうに見える",
+      "en": "It's my map! Once it's baked, it really looks delicious."
+    },
+    {
+      "who": "narrator",
+      "ja": "ほかに丸めた何枚もは、籠に混ざったまま、知らない人たちの皿へ配られていった。",
+      "en": "The other pieces you had rolled stayed mixed in the basket and were handed out to strangers' plates."
+    },
+    {
+      "who": "narrator",
+      "ja": "豆の煮込みを桶から注いで回る人が、彼女の皿の前で止まった。ここでは、食べられる分だけもらって、残さないのが作法だ。",
+      "en": "A man pouring bean stew from a bucket stopped in front of her plate. Here, the custom is to take only what you can eat and leave nothing."
+    },
+    {
+      "who": "narrator",
+      "ja": "チャンドニー・チョークの屋台で、彼女は「もう十分」の一言を覚えていた。",
+      "en": "At a stall in Chandni Chowk, she had learned how to say “that's enough.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "バス。ありがとうございます",
+      "en": "Bas. Thank you."
+    },
+    {
+      "who": "narrator",
+      "ja": "桶を持った人はにっこり笑って、次の人へ移っていった。彼女が、こちらを見て小さく胸を張る。",
+      "en": "The man with the bucket smiled and moved on to the next person. She looked at you and puffed out her chest a little."
+    },
+    {
+      "who": "heroine",
+      "ja": "ね。もう、ちゃんと言えるんだから",
+      "en": "See? I can say it properly now."
+    },
+    {
+      "who": "narrator",
+      "ja": "チャンドニー・チョークの屋台では、「もう十分」の一言を、こちらが代わりに言った。",
+      "en": "At a stall in Chandni Chowk, you were the one who said “that's enough” for her."
+    },
+    {
+      "who": "heroine",
+      "ja": "今度は自分で言う。バス！",
+      "en": "This time I'll say it myself. Bas!"
+    },
+    {
+      "who": "narrator",
+      "ja": "少し声が大きすぎて、列の三人先まで振り返った。それでも桶を持った人は、ちゃんと止まってくれた。",
+      "en": "Her voice was a little too loud, and people three places down the line turned around. Even so, the man with the bucket stopped properly."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は笑顔でうなずいた。二杯目。また、うなずいた。三杯目。",
+      "en": "She nodded with a smile. A second serving. She nodded again. A third serving."
+    },
+    {
+      "who": "heroine",
+      "ja": "残しちゃいけないんだよね。うん。食べる。食べるけど……断り方、誰か教えて",
+      "en": "I can't leave any, right? Yes. I'll eat it. I'll eat it, but... someone, please teach me how to say no."
+    },
+    {
+      "who": "narrator",
+      "ja": "外に出ると、大きな池が、金色の丸屋根を逆さに映していた。この池の水には、病を癒やす力があると信じられている。",
+      "en": "Outside, a big pond reflected the golden dome upside down. People believe the water of this pond can heal illness."
+    },
+    {
+      "who": "narrator",
+      "ja": "ここには、シク教の八代目のグルの話が伝わっている。",
+      "en": "A story is told here about the eighth Sikh Guru."
+    },
+    {
+      "who": "narrator",
+      "ja": "昔ここに滞在し、天然痘やコレラに苦しむ人たちを、井戸の水で助けたという。",
+      "en": "They say he stayed here long ago and helped people suffering from smallpox and cholera with water from the well."
+    },
+    {
+      "who": "narrator",
+      "ja": "二人は池をめぐる白い回廊に腰を下ろした。大理石が、素足にひんやりする。",
+      "en": "The two of you sat down in the white corridor around the pond. The marble felt cool on your bare feet."
+    },
+    {
+      "who": "heroine",
+      "ja": "誰が食べたか分からないけど、わたしのローティー、もう誰かのお腹に入ってるんだよね",
+      "en": "I don't know who ate it, but my roti is already in someone's stomach."
+    },
+    {
+      "who": "heroine",
+      "ja": "なんだか不思議。知らない人に、ちょっとだけ届いた感じ",
+      "en": "It feels strange. Like I reached a stranger, just a little."
+    },
+    {
+      "who": "heroine",
+      "ja": "わたし、今日、何か運べたのかな。世界地図を一枚",
+      "en": "Did I carry something today? One world map."
+    },
+    {
+      "ja": "世界地図のローティー",
+      "en": "The Roti Shaped Like a World Map"
+    },
+    {
+      "ja": "デリーの観光を一つ終えてから",
+      "en": "After finishing one sight in Delhi"
+    },
+    {
+      "ja": "橙色の布、「ずっとそれっぽい」",
+      "en": "The orange cloth: “much better”"
+    },
+    {
+      "ja": "ランガルの大台所に手招き",
+      "en": "Waved into the big langar kitchen"
+    },
+    {
+      "ja": "インドの形のローティー",
+      "en": "A roti shaped like India"
+    },
+    {
+      "ja": "自分の地図が、手のひらに戻る",
+      "en": "My own map comes back to my palm"
+    },
+    {
+      "ja": "「バス。ありがとうございます」",
+      "en": "“Bas. Thank you.”"
+    },
+    {
+      "ja": "金色の丸屋根を映す池",
+      "en": "A pond reflecting the golden dome"
+    }
+  ]
+}

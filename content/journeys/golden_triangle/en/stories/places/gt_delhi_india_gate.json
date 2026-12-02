@@ -1,0 +1,424 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "who": "narrator",
+      "ja": "インド門の前の芝生は、敷物でまだら模様になっていた。風船売り、アイスの屋台、銀の弁当箱を開ける家族。",
+      "en": "The lawn in front of India Gate was dotted with mats. Balloon sellers, ice cream carts, families opening silver lunch boxes."
+    },
+    {
+      "who": "narrator",
+      "ja": "戦没者の記念門の足もとで、デリーの人たちは、日曜の居間みたいにくつろいでいる。",
+      "en": "At the foot of the memorial gate for fallen soldiers, the people of Delhi relaxed as if it were their living room on a Sunday."
+    },
+    {
+      "who": "heroine",
+      "ja": "記念碑の前って、もっと静かな場所だと思ってた。みんな、ピクニックしてる",
+      "en": "I thought a place in front of a memorial would be much quieter. Everyone is having a picnic."
+    },
+    {
+      "who": "narrator",
+      "ja": "敷物の一つから、十六くらいの男の子が走ってきた。携帯を差し出して、英語で一言。",
+      "en": "From one of the mats, a boy about sixteen ran over. He held out his phone and said one thing in English."
+    },
+    {
+      "who": "narrator",
+      "ja": "振り返ると、敷物の上に十二人いた。",
+      "en": "When you looked back, there were twelve people on the mat."
+    },
+    {
+      "who": "narrator",
+      "ja": "腰の曲がった祖母から、よちよち歩きの子まで。",
+      "en": "From a grandmother with a bent back to a toddler just learning to walk."
+    },
+    {
+      "who": "narrator",
+      "ja": "ハリヤーナー州の村から、年に一度のデリー見物に来たのだという。",
+      "en": "They had come from a village in Haryana for their yearly trip to see Delhi."
+    },
+    {
+      "who": "heroine",
+      "ja": "十二人！　ええと、もう少し寄ってください。あ、寄りすぎ。おばあさんが、おじさんの肘で隠れてる",
+      "en": "Twelve people! Um, please move a little closer. Oh, too close. Grandma is hidden behind Uncle's elbow."
+    },
+    {
+      "who": "narrator",
+      "ja": "祖母が、細い手で彼女を招いた。",
+      "en": "The grandmother beckoned to her with a thin hand."
+    },
+    {
+      "who": "narrator",
+      "ja": "男の子が、通訳する。",
+      "en": "The boy translated."
+    },
+    {
+      "who": "gt_monu",
+      "ja": "ぼく、モヌ。ダーディー……おばあちゃんが、あなたも入れって。外国の人と撮ると、村で自慢できるから",
+      "en": "I'm Monu. Dadi... my grandma says you should get in too. If she takes a photo with a foreigner, she can brag in the village."
+    },
+    {
+      "who": "heroine",
+      "ja": "正直！　でも、わたしが入ったら、撮る人がいなくなっちゃう",
+      "en": "So honest! But if I get in, there's nobody to take the photo."
+    },
+    {
+      "who": "choice",
+      "ja": "「自分が撮る。君は入って」",
+      "en": "“I'll take it. You get in.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "わたしだけ？　……一緒に、がよかったな。ううん、いいの。撮って",
+      "en": "Just me? ...I wanted to be in it together. No, it's okay. Take it."
+    },
+    {
+      "who": "heroine",
+      "ja": "じゃあ、お願い。……変な顔してたら、撮り直してね",
+      "en": "Okay, please. ...If I make a funny face, take it again."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は祖母の隣に押し込まれた。祖母はその手を握ったまま離さない。",
+      "en": "She was squeezed in next to the grandmother. The grandmother held her hand and didn't let go."
+    },
+    {
+      "who": "narrator",
+      "ja": "画面の中で、一人だけ顔立ちの違う十三人目が、ちゃっかり家族の顔で座っていた。",
+      "en": "On the screen, a thirteenth person with a different face sat there, looking quite like part of the family."
+    },
+    {
+      "who": "choice",
+      "ja": "写真屋を呼んで、二人とも入る",
+      "en": "You called the photographer and both got in."
+    },
+    {
+      "who": "heroine",
+      "ja": "二人で並ぶの？　家族の人たち、絶対に何か勘違いするよ",
+      "en": "The two of us together? The family will definitely get the wrong idea."
+    },
+    {
+      "who": "heroine",
+      "ja": "二人とも？　うん、それがいい。せっかくだもん",
+      "en": "Both of us? Yes, that's good. Since we're here."
+    },
+    {
+      "who": "narrator",
+      "ja": "芝生を回っていた写真屋が、首から小さな印刷機を下げてやってきた。",
+      "en": "A photographer who had been walking around the lawn came over with a small printer hanging from his neck."
+    },
+    {
+      "who": "narrator",
+      "ja": "その場で刷って、一枚ずつ売っている。",
+      "en": "He printed the photos on the spot and sold them one by one."
+    },
+    {
+      "who": "narrator",
+      "ja": "十四人が並び、誰かの子が泣きだし、もう一枚撮り直した。",
+      "en": "Fourteen people lined up, somebody's child started crying, and they took one more."
+    },
+    {
+      "who": "choice",
+      "ja": "「アイスを人数分、買ってきます」",
+      "en": "“I'll go buy ice cream for everyone.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "えっ、今？　十二人、わたし一人で並べるの？",
+      "en": "What, now? I have to line up for twelve people by myself?"
+    },
+    {
+      "who": "heroine",
+      "ja": "人数分って、十四本だよ？　いってらっしゃい。並べておくね",
+      "en": "Everyone means fourteen, you know? Go on. I'll keep them lined up."
+    },
+    {
+      "who": "narrator",
+      "ja": "十四本のアイスを抱えて戻ると、写真はもう撮り終わっていた。",
+      "en": "When you came back holding fourteen ice creams, the photo was already taken."
+    },
+    {
+      "who": "narrator",
+      "ja": "撮ったのは彼女で、写っていたのは十二人と、両手にアイスを抱えて走ってくる一人だった。",
+      "en": "She had taken it, and in it were twelve people, and one person running toward them with ice cream in both hands."
+    },
+    {
+      "who": "narrator",
+      "ja": "写真のあと、祖母は門を見上げたまま動かなくなった。イギリス軍として戦って亡くなった、インドの兵士たちの記念門だ。",
+      "en": "After the photo, the grandmother looked up at the gate and didn't move. It is a memorial gate for Indian soldiers who fought for the British army and died."
+    },
+    {
+      "who": "narrator",
+      "ja": "モヌが、面倒くさそうに通訳する。",
+      "en": "Monu translated, as if it were a bother."
+    },
+    {
+      "who": "gt_monu",
+      "ja": "ダーディーのおじいさんの名前が、あの門に彫ってあるんだって",
+      "en": "She says Dadi's grandfather's name is carved on that gate."
+    },
+    {
+      "who": "gt_monu",
+      "ja": "最初の世界大戦で、遠い国で死んだ兵士。毎年探して、毎年見つからない",
+      "en": "A soldier who died in a faraway country in the First World War. Every year she looks for it, and every year she can't find it."
+    },
+    {
+      "who": "heroine",
+      "ja": "毎年……。それでも、毎年来てるんだ",
+      "en": "Every year... And still, she comes every year."
+    },
+    {
+      "who": "gt_monu",
+      "ja": "去年も柵の前で一時間。僕は飽きた。名前が一万三千もあって、遠くて読めないんだ",
+      "en": "Last year she stood in front of the fence for an hour. I got bored. There are thirteen thousand names, and they're too far to read."
+    },
+    {
+      "who": "heroine",
+      "ja": "……探したいな。おばあさんが見たいのは、たぶん写真より、そっちだと思う",
+      "en": "...I want to look for it. I think that's what your grandma wants to see, more than a photo."
+    },
+    {
+      "who": "choice",
+      "ja": "「一緒に探そう」",
+      "en": "“Let's look for it together.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "うん。……でも、一時間探して見つからなかったら、おばあさん、もっとがっかりしないかな",
+      "en": "Yes. ...But if we look for an hour and don't find it, won't she be even more disappointed?"
+    },
+    {
+      "who": "heroine",
+      "ja": "うん。目、四つあれば、去年より少しは近づけるかも",
+      "en": "Yes. With four eyes, maybe we can get a little closer than last year."
+    },
+    {
+      "who": "choice",
+      "ja": "「モヌ、その携帯の望遠で読めないかな」",
+      "en": "“Monu, can't you read it with your phone's zoom?”"
+    },
+    {
+      "who": "gt_monu",
+      "ja": "……僕の携帯、電池が残り少ないんだけど",
+      "en": "...My phone's battery is almost dead."
+    },
+    {
+      "who": "heroine",
+      "ja": "あ、ごめん、無理にとは……",
+      "en": "Oh, sorry, I don't mean to force you..."
+    },
+    {
+      "who": "gt_monu",
+      "ja": "望遠？　……ああ、それ、思いつかなかった",
+      "en": "Zoom? ...Oh, I didn't think of that."
+    },
+    {
+      "who": "choice",
+      "ja": "「名前が見つからなくても、今日来たことは残る」",
+      "en": "“Even if we can't find the name, the fact that she came today will stay.”"
+    },
+    {
+      "who": "heroine",
+      "ja": "……それ、わたしたちが決めることじゃないと思う。おばあさんに、聞いてみよう",
+      "en": "...I don't think it's for us to decide. Let's ask your grandma."
+    },
+    {
+      "who": "heroine",
+      "ja": "……うん。それも本当だと思う。でも、それを決めるのは、おばあさんだよね",
+      "en": "...Yes. I think that's true too. But she's the one who decides that, isn't she?"
+    },
+    {
+      "who": "narrator",
+      "ja": "柵の外から見上げる門は、思ったよりずっと高かった。名前は細かい文字で、壁一面に並んでいる。",
+      "en": "Looking up at the gate from outside the fence, it was much taller than you had thought. The names were lined up in tiny letters across the whole wall."
+    },
+    {
+      "who": "narrator",
+      "ja": "モヌが渋々、携帯のカメラを最大まで寄せた。",
+      "en": "Monu reluctantly zoomed his phone's camera all the way in."
+    },
+    {
+      "who": "narrator",
+      "ja": "画面の中で、石の文字が一つずつ大きくなる。",
+      "en": "On the screen, the stone letters got bigger, one by one."
+    },
+    {
+      "who": "narrator",
+      "ja": "気づけば彼は、誰よりも熱心に画面を動かしていた。",
+      "en": "Before he knew it, he was moving the screen with more passion than anyone."
+    },
+    {
+      "who": "gt_monu",
+      "ja": "ダーディー、名前、もう一回言って。……ラーム・シン。待って、今、それっぽいのが",
+      "en": "Dadi, say the name again. ...Ram Singh. Wait, there's something that looks like it."
+    },
+    {
+      "who": "narrator",
+      "ja": "彼女は目を細め、文字の列を指でたどった。",
+      "en": "She narrowed her eyes and followed the rows of letters with her finger."
+    },
+    {
+      "who": "narrator",
+      "ja": "読めるのは、太い見出しの英字だけだ。見かねたモヌが、黙って携帯を差し出した。",
+      "en": "She could only read the big English headings. Unable to watch, Monu quietly held out his phone."
+    },
+    {
+      "who": "narrator",
+      "ja": "望遠にすると、石の文字がぐっと近づく。",
+      "en": "With the zoom, the stone letters came much closer."
+    },
+    {
+      "who": "gt_monu",
+      "ja": "貸すだけだからね。ラーム・シン、だっけ。あ、待って",
+      "en": "I'm only lending it, okay? Ram Singh, right? Oh, wait."
+    },
+    {
+      "who": "narrator",
+      "ja": "画面に、同じ名前がいくつも並んだ。ラーム・シン。ラーム・シン。もう一人、ラーム・シン。",
+      "en": "On the screen, the same name appeared many times. Ram Singh. Ram Singh. Another Ram Singh."
+    },
+    {
+      "who": "heroine",
+      "ja": "同じ名前が、こんなに！　どれがおばあさんのおじいさんなんだろう",
+      "en": "So many of the same name! Which one is your grandma's grandfather?"
+    },
+    {
+      "who": "narrator",
+      "ja": "モヌが画面を見せると、祖母は目を細め、しばらく黙っていた。それから、画面の中の一番近くの一つを指さした。",
+      "en": "When Monu showed her the screen, the grandmother narrowed her eyes and was silent for a while. Then she pointed at the nearest one on the screen."
+    },
+    {
+      "who": "gt_monu",
+      "ja": "……どれでもいいって。全部、誰かのおじいさんだから、どれに手を合わせても怒られないって",
+      "en": "...She says any of them is fine. They are all somebody's grandfather, so nobody will be angry if she prays to any of them."
+    },
+    {
+      "who": "heroine",
+      "ja": "おばあさんの方が、一枚上手だった",
+      "en": "Your grandma is one step ahead."
+    },
+    {
+      "who": "narrator",
+      "ja": "モヌは携帯を見つめたまま、小さく言った。",
+      "en": "Monu said quietly, still looking at the phone."
+    },
+    {
+      "who": "gt_monu",
+      "ja": "来年は、もっと望遠のきく携帯にする",
+      "en": "Next year, I'll get a phone with a better zoom."
+    },
+    {
+      "who": "heroine",
+      "ja": "モヌくん、おばあさんに聞いてもらえる？　名前を、探したいですかって",
+      "en": "Monu, could you ask your grandma something? Ask if she wants to look for the name."
+    },
+    {
+      "who": "narrator",
+      "ja": "モヌが通訳すると、祖母は少し考え、もういいのよ、というように手のひらを小さく振った。",
+      "en": "When Monu translated, the grandmother thought a little, then waved her palm slightly, as if to say, enough now."
+    },
+    {
+      "who": "narrator",
+      "ja": "それから、門ではなく、芝生の方を指さした。",
+      "en": "Then she pointed not at the gate, but at the lawn."
+    },
+    {
+      "who": "gt_monu",
+      "ja": "名前は、去年まででいいって。今年は、ひ孫がここで走ってるのを見に来たんだって。……初耳なんだけど",
+      "en": "She says the name was only for until last year. This year she came to watch her great-grandchild run here. ...That's the first I've heard of it."
+    },
+    {
+      "who": "narrator",
+      "ja": "芝生の上で、よちよち歩きの子が鳩を追いかけていた。祖母はそれを、門を見上げるときと同じ目で見ていた。",
+      "en": "On the lawn, a toddler was chasing a pigeon. The grandmother watched with the same eyes she used to look up at the gate."
+    },
+    {
+      "who": "heroine",
+      "ja": "探すものが、変わってたんだ。名前じゃなくて、続いていく方に",
+      "en": "What she was looking for had changed. Not the name, but what goes on."
+    },
+    {
+      "who": "narrator",
+      "ja": "帰りぎわ、母親たちが弁当箱を差し出した。揚げたパンに、辛い漬物。断ると、もう一つ増えた。",
+      "en": "As you were leaving, the mothers held out their lunch boxes. Fried bread, and spicy pickles. When you said no, one more was added."
+    },
+    {
+      "who": "gt_monu",
+      "ja": "あと、ダーディーが聞いてって。二人はいつ結婚するのかって。……ごめん、うちの村ではこれ、あいさつだから",
+      "en": "Also, Dadi says to ask you two. When are you getting married? ...Sorry, in my village this is a greeting."
+    },
+    {
+      "who": "heroine",
+      "ja": "け、結婚は、まだ。でも、ちゃんと付き合ってます。……それ、通訳しなくていいからね！",
+      "en": "M-marriage? Not yet. But we are really together. ...You don't have to translate that!"
+    },
+    {
+      "who": "narrator",
+      "ja": "モヌは全部訳した。祖母は満足そうにうなずき、二人の頭に順番に手を置いた。",
+      "en": "Monu translated everything. The grandmother nodded with satisfaction and put her hand on each of your heads in turn."
+    },
+    {
+      "who": "heroine",
+      "ja": "それは、わたしにも分からない質問かな。……ね？",
+      "en": "That's a question I don't know the answer to either. ...Right?"
+    },
+    {
+      "who": "narrator",
+      "ja": "最後の「ね」がこちらに向いていたので、祖母がひどく面白そうに笑った。",
+      "en": "The last “right?” was aimed at you, so the grandmother laughed as if it were very funny."
+    },
+    {
+      "who": "heroine",
+      "ja": "しません！　旅の連れです。あいさつに、全力で答えちゃった",
+      "en": "We won't! We're just traveling together. I answered a greeting with everything I had."
+    },
+    {
+      "who": "narrator",
+      "ja": "祖母は聞こえないふりをして、彼女の手に揚げパンをもう一枚のせた。",
+      "en": "The grandmother pretended not to hear and put one more fried bread in her hand."
+    },
+    {
+      "ja": "十三人目",
+      "en": "The Thirteenth Person"
+    },
+    {
+      "ja": "デリーの観光を一つ終えてから",
+      "en": "After finishing one sight in Delhi"
+    },
+    {
+      "ja": "記念門の足もとのピクニック",
+      "en": "A picnic at the foot of the memorial gate"
+    },
+    {
+      "ja": "十二人を撮る「寄りすぎ」",
+      "en": "Taking twelve people: “too close”"
+    },
+    {
+      "ja": "写真屋を呼んで、十四人",
+      "en": "Calling the photographer, fourteen people"
+    },
+    {
+      "ja": "両手にアイスを抱えて走ってくる一人",
+      "en": "One person running with ice cream in both hands"
+    },
+    {
+      "ja": "門を見上げたまま動かない祖母",
+      "en": "Grandma looking up at the gate, not moving"
+    },
+    {
+      "ja": "携帯の望遠で、石の文字を寄せる",
+      "en": "Zooming in on the stone letters with a phone"
+    },
+    {
+      "ja": "「どれでもいい」と指さす祖母",
+      "en": "Grandma pointing: “any of them is fine”"
+    },
+    {
+      "ja": "鳩を追いかけるひ孫",
+      "en": "A great-grandchild chasing a pigeon"
+    },
+    {
+      "ja": "「二人はいつ結婚するのか」",
+      "en": "“When are you two getting married?”"
+    }
+  ]
+}

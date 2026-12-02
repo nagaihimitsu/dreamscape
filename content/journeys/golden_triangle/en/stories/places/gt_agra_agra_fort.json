@@ -1,0 +1,397 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "who": "narrator",
+      "ja": "アーグラ城の赤い城壁は、デリーの赤い城より、さらに分厚く見えた。入口の門へ続く坂道の両側に、高い壁がそびえている。",
+      "en": "The red walls of Agra Fort looked even thicker than those of the Red Fort in Delhi. On both sides of the slope up to the gate, tall walls rose."
+    },
+    {
+      "who": "heroine",
+      "ja": "デリーのお城と、色がそっくり。……兄弟みたいだね",
+      "en": "The colour is just like the fort in Delhi. ...They look like brothers."
+    },
+    {
+      "who": "narrator",
+      "ja": "城壁の上を、猿が一列になって歩いていた。一匹が、観光客の持つ水のボトルをじっと見ている。",
+      "en": "A line of monkeys walked along the top of the wall. One of them stared hard at a tourist's water bottle."
+    },
+    {
+      "who": "heroine",
+      "ja": "あの子、狙ってる。ボトル、しまっておこう。……目、合わせないようにしよう",
+      "en": "That one is aiming for it. Let's put the bottle away. ...And let's not look it in the eye."
+    },
+    {
+      "who": "narrator",
+      "ja": "門の中は、赤い石の宮殿と白い大理石の宮殿が、隣り合って並んでいた。",
+      "en": "Inside the gate, a palace of red stone and a palace of white marble stood side by side."
+    },
+    {
+      "who": "narrator",
+      "ja": "旗を掲げた添乗員のあとを、ツアーの一行が列になって進んでいく。",
+      "en": "A tour group moved in a line behind a guide holding a flag."
+    },
+    {
+      "who": "heroine",
+      "ja": "赤い建物と、白い建物。同じお城の中で、こんなに雰囲気が違うんだ",
+      "en": "A red building and a white building. Inside the same fort, they feel so different."
+    },
+    {
+      "who": "narrator",
+      "ja": "白い建物のテラスに出ると、川の向こうに、小さく白いドームが見えた。",
+      "en": "On the terrace of the white building, a small white dome appeared far across the river."
+    },
+    {
+      "who": "heroine",
+      "ja": "あれ、タージ・マハルだ。こんなに遠くから、ちゃんと見えるんだね",
+      "en": "That's the Taj Mahal. You can see it clearly from this far away."
+    },
+    {
+      "who": "narrator",
+      "ja": "川に面した八角形の塔の欄干から、ツアーの人々が順番にタージを眺めている。誰かが言った。",
+      "en": "From the railing of an octagonal tower facing the river, the tour group took turns looking at the Taj. Someone said:"
+    },
+    {
+      "who": "gt_agra_fort_tourist",
+      "ja": "ここは、ある皇帝が、最後の年月を過ごした場所なんだって",
+      "en": "They say an emperor spent his last years here."
+    },
+    {
+      "who": "heroine",
+      "ja": "最後の年月を、遠くのタージを見ながら……。どんな気持ちだったんだろう",
+      "en": "His last years, looking at the Taj from far away... I wonder how he felt."
+    },
+    {
+      "who": "narrator",
+      "ja": "ツアーの一行が出口へ流れ始める。ただ一人、鳥打ち帽の老人が、塔の床にどっかと腰を下ろした。",
+      "en": "The tour group began to flow toward the exit. Only one old man in a flat cap sat down heavily on the floor of the tower."
+    },
+    {
+      "who": "heroine",
+      "ja": "……あの人、動かないね",
+      "en": "...That man isn't moving."
+    },
+    {
+      "who": "narrator",
+      "ja": "川に面した八角形の塔。白い大理石の欄干の向こうに、遠くタージ・マハルが霞んで見える。",
+      "en": "The octagonal tower faced the river. Past the white marble railing, the Taj Mahal floated far away in the haze."
+    },
+    {
+      "who": "narrator",
+      "ja": "旗を掲げた添乗員の後ろで、ツアーの一行が出口へ流れていく。",
+      "en": "Behind the guide with the flag, the tour group flowed toward the exit."
+    },
+    {
+      "who": "narrator",
+      "ja": "ただ一人、鳥打ち帽の老人だけが、床にあぐらをかいて動かなかった。",
+      "en": "Only the old man in the flat cap sat cross-legged on the floor and did not move."
+    },
+    {
+      "who": "gt_agra_fort_old_man",
+      "ja": "断る",
+      "en": "I refuse."
+    },
+    {
+      "who": "narrator",
+      "ja": "添乗員の若い女性が、携帯を二台握ったまま頭を下げる。胸の名札にはリヤとある。",
+      "en": "The young woman guide bowed, holding two phones. The name tag on her chest said Riya."
+    },
+    {
+      "who": "gt_riya",
+      "ja": "大佐、バスが出ます。ジャイプールまで五時間なんです",
+      "en": "Colonel, the bus is leaving. It's five hours to Jaipur."
+    },
+    {
+      "who": "narrator",
+      "ja": "バス、と聞いたとたん、老人は駐車場の方から顔をそむけた。",
+      "en": "The moment he heard “bus,” the old man turned his face away from the parking lot."
+    },
+    {
+      "who": "gt_agra_fort_old_man",
+      "ja": "タージを建てたシャー・ジャハーンは、この塔に八年座っていた",
+      "en": "Shah Jahan, who built the Taj, sat in this tower for eight years."
+    },
+    {
+      "who": "gt_agra_fort_old_man",
+      "ja": "わしは八十分でいい。これは座り込みだ。平和的な抗議である",
+      "en": "Eighty minutes is enough for me. This is a sit-in. A peaceful protest."
+    },
+    {
+      "who": "narrator",
+      "ja": "老人の視線が、近くにいた{heroine_name}たちを捉えた。背筋がさらに伸びる。",
+      "en": "The old man's eyes caught {heroine_name} and you, standing nearby. His back straightened even more."
+    },
+    {
+      "who": "gt_agra_fort_old_man",
+      "ja": "ちょうどいい。君たちを国際監視団に任命する。この抗議が平和的であることを見届けたまえ",
+      "en": "Just in time. I appoint you the international watch team. Make sure this protest stays peaceful."
+    },
+    {
+      "who": "heroine",
+      "ja": "こ、国際……？　わたしたち、ただの観光客です",
+      "en": "I-international...? We're just tourists."
+    },
+    {
+      "who": "enemy",
+      "ja": "ドゥッガル。退役した陸軍大佐だ。観光客でも、目は二つある。十分だ",
+      "en": "I am Duggal. A retired army colonel. Even tourists have two eyes. That is enough."
+    },
+    {
+      "who": "narrator",
+      "ja": "リヤが、すがるような目でこちらを見た。{heroine_name}は、おそるおそる大佐の隣にしゃがむ。",
+      "en": "Riya looked at you with pleading eyes. {heroine_name} nervously crouched down next to the colonel."
+    },
+    {
+      "who": "heroine",
+      "ja": "あの、大佐。何に抗議されてるんですか？",
+      "en": "Um, Colonel. What are you protesting against?"
+    },
+    {
+      "who": "enemy",
+      "ja": "閉じ込める者すべてにだ。この塔の主を閉じ込めたのが誰だったか、知っているかね",
+      "en": "Against everyone who locks people up. Do you know who locked up the master of this tower?"
+    },
+    {
+      "who": "enemy",
+      "ja": "そう、実の息子だ。……そして今、わしを閉じ込めようとしているのは、旅行会社のバスだ",
+      "en": "Yes. His own son. ...And now, what is trying to lock me up is a tour company bus."
+    },
+    {
+      "who": "enemy",
+      "ja": "実の息子、アウラングゼーブだよ。……そして今、わしを閉じ込めようとしているのは、旅行会社のバスだ",
+      "en": "His own son, Aurangzeb. ...And now, what is trying to lock me up is a tour company bus."
+    },
+    {
+      "who": "narrator",
+      "ja": "リヤの二台の携帯が、同時に鳴った。会社と、バスの運転手らしい。",
+      "en": "Riya's two phones rang at the same time. Probably the company and the bus driver."
+    },
+    {
+      "who": "narrator",
+      "ja": "リヤは片方の電話に謝りながら、旗を振って、大佐に出口を示した。",
+      "en": "Apologizing to one phone, Riya waved her flag and showed the colonel the way to the exit."
+    },
+    {
+      "who": "enemy",
+      "ja": "娘さん、旗を振っていればいいと思うな。わしは命令される側を四十年やってきた",
+      "en": "Young lady, don't think waving a flag is enough. I was the one taking orders for forty years."
+    },
+    {
+      "who": "heroine",
+      "ja": "大佐。……リヤさんに、その言い方はひどいと思います。リヤさんは、ほかの人たちを五時間運ばなきゃいけないんです",
+      "en": "Colonel. ...I think that's a terrible way to talk to Riya. She has to carry everyone else for five hours."
+    },
+    {
+      "who": "narrator",
+      "ja": "大佐の眉が跳ね上がった。監視団が抗議するとは、予定になかったらしい。",
+      "en": "The colonel's eyebrows shot up. A protest from the watch team was not in his plan."
+    },
+    {
+      "who": "enemy",
+      "ja": "……監視団の意見を記録する。リヤ君、今のは失礼した",
+      "en": "...I will record the watch team's opinion. Miss Riya, I was rude just now."
+    },
+    {
+      "who": "narrator",
+      "ja": "大佐はポケットから飴を出して、口に入れた。生姜の匂い。さっきから三つ目だ。顔色が、塔の大理石と同じくらい白い。",
+      "en": "The colonel took a candy from his pocket and put it in his mouth. It smelled of ginger. It was already his third. His face was as white as the marble of the tower."
+    },
+    {
+      "who": "enemy",
+      "ja": "では、監視団に問う。閉じ込められた皇帝の世話を、最後までしたのは誰だったと思う",
+      "en": "Now I ask the watch team. Who do you think took care of the locked-up emperor to the end?"
+    },
+    {
+      "who": "enemy",
+      "ja": "娘だ。ジャハーナーラー。……娘というのは、ありがたいものだ",
+      "en": "His daughter. Jahanara. ...A daughter is a blessing."
+    },
+    {
+      "who": "enemy",
+      "ja": "娘のジャハーナーラーだよ。……娘というのは、ありがたいものだ",
+      "en": "His daughter, Jahanara. ...A daughter is a blessing."
+    },
+    {
+      "who": "enemy",
+      "ja": "うちの娘はな、わしとバスに乗るときだけは、必ず一番前の席を取ってくれた。理由は聞かずに",
+      "en": "My daughter, whenever I ride a bus with her, always takes the front seat for me. Without asking why."
+    },
+    {
+      "who": "narrator",
+      "ja": "生姜の飴。白い顔。駐車場の方を見ようとしない目。一番前の席。{heroine_name}の中で、ばらばらだったものがつながった。",
+      "en": "Ginger candy. A white face. Eyes that wouldn't look at the parking lot. The front seat. Pieces that had been scattered came together in {heroine_name}'s mind."
+    },
+    {
+      "who": "heroine",
+      "ja": "……大佐。もしかして、車、苦手ですか？",
+      "en": "...Colonel. Are you, maybe, not good with cars?"
+    },
+    {
+      "who": "enemy",
+      "ja": "軍人に向かって何を言うか！",
+      "en": "How dare you say that to a soldier!"
+    },
+    {
+      "who": "narrator",
+      "ja": "怒鳴った声は、すぐにしぼんだ。大佐は欄干の向こうのタージを見たまま、小さく言った。",
+      "en": "His angry voice shrank at once. Still looking at the Taj beyond the railing, the colonel said quietly:"
+    },
+    {
+      "who": "enemy",
+      "ja": "……後ろの席だと、十分でだめなんだ。今日の座席表では、わしは最後列だ",
+      "en": "...In a back seat, I can't last ten minutes. On today's seating chart, I'm in the last row."
+    },
+    {
+      "who": "enemy",
+      "ja": "言えるか、そんなこと。若い娘さんの前で、元大佐が",
+      "en": "How could I say that? In front of a young lady, a retired colonel."
+    },
+    {
+      "who": "narrator",
+      "ja": "リヤは電話中で、こちらの話には気づいていない。大佐は咳払いをして、声を大きくした。",
+      "en": "Riya was on the phone and didn't notice. The colonel cleared his throat and raised his voice."
+    },
+    {
+      "who": "enemy",
+      "ja": "それに、わしがここに残る正当な理由はほかにもある。この城には、今も軍がいるのだ",
+      "en": "Besides, I have another good reason to stay here. There is still an army in this fort."
+    },
+    {
+      "who": "heroine",
+      "ja": "はい。城の一部は、今も陸軍の区域ですよね",
+      "en": "Yes. Part of the fort is still army land."
+    },
+    {
+      "who": "heroine",
+      "ja": "……だったら大佐、城の守りは万全です。大佐が座っている必要はないと思います",
+      "en": "...Then, Colonel, the fort is well protected. You don't need to sit here."
+    },
+    {
+      "who": "enemy",
+      "ja": "城の一部は、今も陸軍が使っている。……つまり、わしがいなくても守りは万全ということか。理屈では、ぐうの音も出んな",
+      "en": "Part of the fort is still used by the army. ...So the fort is safe even without me. By logic, I have no answer."
+    },
+    {
+      "who": "narrator",
+      "ja": "大佐が言い返す言葉を探している間に、{heroine_name}はリヤのそばへ行き、小声で何か話した。",
+      "en": "While the colonel looked for words to answer, {heroine_name} went to Riya's side and said something in a low voice."
+    },
+    {
+      "who": "narrator",
+      "ja": "リヤの顔が、ぱっと明るくなる。彼女は旗を下ろし、大佐の前に立った。",
+      "en": "Riya's face suddenly brightened. She lowered her flag and stood in front of the colonel."
+    },
+    {
+      "who": "gt_riya",
+      "ja": "大佐。ジャイプールまでの道中、一番前の席で、窓の外の解説をお願いできませんか",
+      "en": "Colonel. On the way to Jaipur, could you sit in the front seat and explain what we see out the window?"
+    },
+    {
+      "who": "gt_riya",
+      "ja": "皆さん、大佐のお話を聞きたがっています",
+      "en": "Everyone wants to hear the colonel's stories."
+    },
+    {
+      "who": "enemy",
+      "ja": "……任務とあらば",
+      "en": "...If it's a mission."
+    },
+    {
+      "who": "narrator",
+      "ja": "大佐は立ち上がり、帽子をかぶり直した。座り込みは終わった。抗議の成果として、最前列の席と、解説係の肩書きが残った。",
+      "en": "The colonel stood up and fixed his cap. The sit-in was over. As the result of his protest, he kept a front seat and the title of guide."
+    },
+    {
+      "who": "enemy",
+      "ja": "監視団の報告は完璧だった。君は軍でも通用する。……車酔いの件は、報告書から削除するように",
+      "en": "The watch team's report was perfect. You'd do well in the army too. ...Delete the car sickness from the report."
+    },
+    {
+      "who": "enemy",
+      "ja": "二問正解。監視団としては合格だ。……車酔いの件は、報告書から削除するように",
+      "en": "Two right answers. You pass as the watch team. ...Delete the car sickness from the report."
+    },
+    {
+      "who": "enemy",
+      "ja": "歴史の点数はともかく、観察力は一級だった。……車酔いの件は、報告書から削除するように",
+      "en": "Never mind your history score. Your eye for details was first class. ...Delete the car sickness from the report."
+    },
+    {
+      "who": "narrator",
+      "ja": "大佐はポケットから生姜の飴を一つ出し、{heroine_name}の手に載せた。監視団への勲章だそうだ。",
+      "en": "The colonel took a ginger candy from his pocket and placed it in {heroine_name}'s hand. It was a medal for the watch team, he said."
+    },
+    {
+      "who": "narrator",
+      "ja": "{heroine_name}は、さっそく口に入れた。",
+      "en": "{heroine_name} put it in her mouth right away."
+    },
+    {
+      "who": "heroine",
+      "ja": "勲章、ちょっと辛い……",
+      "en": "The medal is a little spicy..."
+    },
+    {
+      "who": "narrator",
+      "ja": "出口へ向かう一行の先頭で、大佐が誰より大きな声で、城の説明を始めていた。",
+      "en": "At the front of the group heading for the exit, the colonel began explaining the fort louder than anyone."
+    },
+    {
+      "who": "narrator",
+      "ja": "リヤが振り返り、こちらに小さく手を合わせた。",
+      "en": "Riya turned around and put her hands together to you in thanks."
+    },
+    {
+      "ja": "兄弟みたいな赤い城壁",
+      "en": "Red walls like brothers"
+    },
+    {
+      "ja": "ボトルを狙う猿",
+      "en": "The monkey eyeing the bottle"
+    },
+    {
+      "ja": "赤い宮殿と白い宮殿",
+      "en": "A red palace and a white palace"
+    },
+    {
+      "ja": "テラスから見える小さなタージ",
+      "en": "A small Taj seen from the terrace"
+    },
+    {
+      "ja": "八角形の塔、皇帝の最後の年月",
+      "en": "The octagonal tower, the emperor's last years"
+    },
+    {
+      "ja": "座り込みの大佐と、頭を下げる添乗員",
+      "en": "The colonel's sit-in, the guide bowing"
+    },
+    {
+      "ja": "国際監視団に任命される",
+      "en": "Appointed to the international watch team"
+    },
+    {
+      "ja": "「その言い方はひどいと思います」",
+      "en": "“I think that's a terrible way to talk.”"
+    },
+    {
+      "ja": "生姜の飴と、白い顔",
+      "en": "Ginger candy and a white face"
+    },
+    {
+      "ja": "何を言うか",
+      "en": "How dare you"
+    },
+    {
+      "ja": "リヤへの耳打ち",
+      "en": "A whisper to Riya"
+    },
+    {
+      "ja": "勲章は、生姜の飴",
+      "en": "The medal is ginger candy"
+    },
+    {
+      "ja": "先頭で解説する大佐、手を合わせるリヤ",
+      "en": "The colonel explaining at the front, Riya with her hands together"
+    }
+  ]
+}
