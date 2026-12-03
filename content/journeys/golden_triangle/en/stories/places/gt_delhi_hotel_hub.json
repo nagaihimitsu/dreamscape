@@ -3,8 +3,8 @@
   "lines": [
     {
       "who": "narrator",
-      "ja": "デリーの宿は、住宅街の路地にあった。隣の古い家から、段ボールが次々に運び出されている。",
-      "en": "The Delhi guesthouse was in an alley in a quiet neighborhood. From the old house next door, cardboard boxes were being carried out one after another."
+      "ja": "空港からの車を降りると、宿は住宅街の細い路地の奥にあった。隣の古い家から、段ボールが次々に運び出されている。",
+      "en": "You got out of the car from the airport. The guesthouse was at the end of a narrow alley in a quiet neighborhood. From the old house next door, cardboard boxes were being carried out one after another."
     },
     {
       "who": "narrator",
@@ -12,14 +12,34 @@
       "en": "In the middle of the alley, a small old woman in a shawl sat on a chair, cracking peanuts and giving orders to the movers. Like a general."
     },
     {
-      "who": "enemy",
-      "ja": "カムラ、七十九歳。この家に六十年。夫のプラカーシュは先に逝った。数日のうちに、ジャイプールの息子の家へ移る。",
-      "en": "Kamla, seventy-nine. Sixty years in this house. Her husband, Prakash, went before her. In a few days, she will move to her son's home in Jaipur."
+      "who": "gt_delhi_hotel_owner",
+      "ja": "ようこそ、長旅でしたね。……ああ、あちらは隣のカムラさん。この路地の主です",
+      "en": "Welcome. That was a long trip. ...Ah, that's Kamla from next door. She's the boss of this alley."
     },
     {
       "who": "narrator",
-      "ja": "そこまでを三十秒で言い切ると、彼女は{heroine_name}のガイドブックを取り上げ、鼻を鳴らした。",
-      "en": "She said all that in thirty seconds. Then she took {heroine_name}'s guidebook and snorted."
+      "ja": "{heroine_name}は胸の前で両手を合わせ、少し緊張した声で挨拶した。",
+      "en": "{heroine_name} put her hands together in front of her chest and said hello in a slightly nervous voice."
+    },
+    {
+      "who": "heroine",
+      "ja": "ナマステ。はじめまして。今日から、お隣の宿に泊まります",
+      "en": "Namaste. Nice to meet you. We're staying at the guesthouse next door from today."
+    },
+    {
+      "who": "narrator",
+      "ja": "老婦人は落花生を割る手を止めずに、二人を上から下まで眺めた。",
+      "en": "The old woman kept cracking peanuts. She looked the two of you up and down."
+    },
+    {
+      "who": "enemy",
+      "ja": "カムラ、七十九歳。この家に六十年。夫のプラカーシュは先に逝った。数日のうちに、ジャイプールの息子の家へ移る。",
+      "en": "Kamla, seventy-nine. Sixty years in this house. My husband, Prakash, went first. In a few days, I move to my son's home in Jaipur."
+    },
+    {
+      "who": "narrator",
+      "ja": "そこまでを一息に言い切ると、彼女は{heroine_name}の腕からガイドブックを抜き取り、ぱらぱらとめくって鼻を鳴らした。",
+      "en": "She said it all in one breath. Then she pulled the guidebook from under {heroine_name}'s arm, flipped through it, and snorted."
     },
     {
       "who": "enemy",
@@ -32,9 +52,24 @@
       "en": "My guidebook failed at first sight..."
     },
     {
+      "who": "enemy",
+      "ja": "こんなデリーは、どこにもないよ。わたしのを書いてやる",
+      "en": "This Delhi doesn't exist anywhere. I'll write you mine."
+    },
+    {
       "who": "narrator",
-      "ja": "カムラは段ボールの切れ端に、ヒンディー語で五行書いた。ガイドブックの代わりだという。",
-      "en": "Kamla wrote five lines in Hindi on a scrap of cardboard. She said it was better than the guidebook."
+      "ja": "カムラは運び手から段ボールを一枚取ると、端を破り、油性ペンで書き始めた。ヒンディー語で、迷いなく五行。",
+      "en": "Kamla took a box from a mover, tore off a corner, and started writing with a marker. Five lines in Hindi, without stopping once."
+    },
+    {
+      "who": "heroine",
+      "ja": "あの……英語で書いていただけると、助かるんですけど",
+      "en": "Um... it would really help if you could write it in English."
+    },
+    {
+      "who": "enemy",
+      "ja": "わたしの町は、わたしの言葉で書く。読んでやるから、写しなさい",
+      "en": "My city, my language. I'll read it to you. Write it down."
     },
     {
       "who": "narrator",
@@ -70,6 +105,21 @@
       "who": "enemy",
       "ja": "説明したら、つまらない。",
       "en": "If I explain it, it's boring."
+    },
+    {
+      "who": "enemy",
+      "ja": "五つ、全部回ってきなさい。写真じゃなく、自分の目で見るんだよ",
+      "en": "Go to all five. Not in photos. See them with your own eyes."
+    },
+    {
+      "who": "narrator",
+      "ja": "カムラが運び手のほうへ向き直ると、宿の主人が、二人の荷物を持ち上げながら小声で言った。",
+      "en": "Kamla turned back to the movers. The guesthouse owner picked up your bags and spoke quietly."
+    },
+    {
+      "who": "gt_delhi_hotel_owner",
+      "ja": "あの人が、客に何か書いてやるのは初めて見ました。この路地に住んで、二十年になりますが",
+      "en": "I've never seen her write anything for a guest. And I've lived in this alley for twenty years."
     },
     {
       "who": "narrator",

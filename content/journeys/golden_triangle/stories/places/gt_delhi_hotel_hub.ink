@@ -8,24 +8,35 @@ INCLUDE modules.ink
 // 旅の最初の場面は、この前の空港の場面（gt_delhi_inserts.ink の gt_delhi_arrive_hands。ロゴの前）。
 // 落花生の前振り（2026-11-23）：彼女が落花生を目で追う → カムラが一粒くれて「欲しいものは、欲しいと言いなさい」。
 // 一粒は、目の前の落花生と、「旅の連れです！」と言ったばかりの連れの両方を指す。
+// 2026-12-03 改稿：宿の主人の出迎えと挨拶を足し、メモを書く理由と「五つ回ってきなさい」を台詞にした。
+// メモがデリー編の行き先の一覧（四つの観光地と、フィナーレの五行目）だと、ここで分かるようにする。
 === gt_delhi_arrival ===
 # scene: arrival
 # person: gt_kamla
 # on_done: item gt_delhi_kamla_memo
 # background: gt_bg_delhi_hotel_alley
 # speaker: narrator
-デリーの宿は、住宅街の路地にあった。隣の古い家から、段ボールが次々に運び出されている。
+空港からの車を降りると、宿は住宅街の細い路地の奥にあった。隣の古い家から、段ボールが次々に運び出されている。
 # speaker: narrator
 # term: gt_term_peanuts
 # photo: gt_album_d001 # photo_caption: 路地の将軍カムラ # photo_with: gt_kamla
 路地の真ん中で、ショールの小柄な老婦人が椅子に陣取り、落花生を割りながら運び手に指図している。将軍みたいに。
+# speaker: gt_delhi_hotel_owner
+ようこそ、長旅でしたね。……ああ、あちらは隣のカムラさん。この路地の主です
+# speaker: narrator
+{heroine_name}は胸の前で両手を合わせ、少し緊張した声で挨拶した。
+# speaker: heroine
+# emotion: smile
+ナマステ。はじめまして。今日から、お隣の宿に泊まります
+# speaker: narrator
+老婦人は落花生を割る手を止めずに、二人を上から下まで眺めた。
 # speaker: enemy
 # cutin: name
 # voice: gt_delhi_arrival_kamla_001
 カムラ、七十九歳。この家に六十年。夫のプラカーシュは先に逝った。数日のうちに、ジャイプールの息子の家へ移る。
 # speaker: narrator
 # photo: gt_album_d002 # photo_caption: ガイドブック、初対面で不合格 # photo_show: small # photo_with: gt_kamla
-そこまでを三十秒で言い切ると、彼女は{heroine_name}のガイドブックを取り上げ、鼻を鳴らした。
+そこまでを一息に言い切ると、彼女は{heroine_name}の腕からガイドブックを抜き取り、ぱらぱらとめくって鼻を鳴らした。
 # speaker: enemy
 # voice: gt_delhi_arrival_kamla_002
 写真がきれいすぎる。
@@ -33,10 +44,17 @@ INCLUDE modules.ink
 # reaction: heroine,exasperated,sweat
 # voice: gt_delhi_arrival_001
 わたしのガイドブック、初対面で不合格になった……
+# speaker: enemy
+こんなデリーは、どこにもないよ。わたしのを書いてやる
 # speaker: narrator
 # term: gt_term_devanagari
 # photo: gt_album_d003 # photo_caption: 段ボールの切れ端の地図 # photo_with: gt_kamla
-カムラは段ボールの切れ端に、ヒンディー語で五行書いた。ガイドブックの代わりだという。
+カムラは運び手から段ボールを一枚取ると、端を破り、油性ペンで書き始めた。ヒンディー語で、迷いなく五行。
+# speaker: heroine
+# reaction: heroine,surprised,sweat
+あの……英語で書いていただけると、助かるんですけど
+# speaker: enemy
+わたしの町は、わたしの言葉で書く。読んでやるから、写しなさい
 # speaker: narrator
 # item_show: gt_delhi_kamla_memo
 一行ずつ、ぶっきらぼうに訳してくれる。{heroine_name}は慌てて、その訳を余白に書きとめていく。
@@ -57,6 +75,13 @@ INCLUDE modules.ink
 # speaker: enemy
 # voice: gt_delhi_arrival_kamla_006
 説明したら、つまらない。
+# speaker: enemy
+五つ、全部回ってきなさい。写真じゃなく、自分の目で見るんだよ
+# speaker: narrator
+カムラが運び手のほうへ向き直ると、宿の主人が、二人の荷物を持ち上げながら小声で言った。
+# speaker: gt_delhi_hotel_owner
+# leave: gt_delhi_hotel_owner
+あの人が、客に何か書いてやるのは初めて見ました。この路地に住んで、二十年になりますが
 # speaker: narrator
 落花生の殻が、また小気味よく割れた。{heroine_name}の目が、ついその手もとを追う。
 # speaker: enemy
