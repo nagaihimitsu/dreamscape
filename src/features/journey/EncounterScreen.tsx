@@ -20,6 +20,7 @@ import { useSceneTap } from "../../components/useSceneTap";
 import { useEstablishingShot } from "../../components/useEstablishingShot";
 import { nameBandAt, speakerSpot } from "../../components/name-band";
 import { CharacterFigure, CharacterPortrait } from "../../components/CharacterPortrait";
+import { SceneDress } from "../../components/scene-dress";
 import { ChoicePoint } from "../../minigames/host/ChoicePoint";
 import { MiniGameSlot } from "../../minigames/host/MiniGameProvider";
 import type { MiniGameTag } from "../../minigames/tag";
@@ -173,87 +174,89 @@ export function EncounterScreen({ view, learning, englishOff = false, speed, red
   const establishing = useEstablishingShot(view.id, view.revision);
   const band = nameBandAt(speakerSpot(stage, focus));
   return (
-    <div className="vn-scene encounter-scene" data-testid="encounter-screen" data-has-choices={!!quiz || view.choices.length > 0} data-dialogue-hidden={windowVisibility.hidden || undefined} data-quiet={staging?.quiet}
-      data-establishing={establishing || undefined} {...sceneTap.props}>
-      <div className="vn-background" data-testid="scene-picture">{view.backgroundAsset ? <img className="encounter-background" src={served(view.backgroundAsset.path)} alt="" decoding="async" fetchPriority="high" /> : <CanalScene backgroundId={view.background} />}
-        <SceneTint color={sceneTimeTint(view.minute, view.staging?.tint === "off")} />
-      </div>
-      {/* The scene's weather stays over its quiz too. */}
-      <SceneOverlays weather={view.staging?.weather} recall={staging?.recall} photo={staging?.photo} nameCut={nameCut} itemShow={staging?.itemShow}
-        aboveHeads={keepsAboveHeads(staging?.speaker)} quiet={!!staging?.quiet} itemOut={quiz ? undefined : view.itemOut} />
-      <SceneHeading label={view.placeJa} badge={view.badgeJa} />
-      {/* Two or three people opposite her (# together:) stand beside each other (stageCast; each keeps its portrait as another goes). */}
-      {!quiz && (stage.heroine || stage.opposite) && <div ref={stageLayer} className="vn-character-layer encounter-character-layer" data-two-characters={cast.two}
-        data-together={cast.together}>
-        {stage.heroine && <div className="encounter-character-slot encounter-character-heroine">
-          <CharacterPortrait characterId="heroine" cityId={view.cityId} sceneId={view.sceneId} emotion={view.stage.heroine.emotion} focus={focus.heroine}
-            stand={view.staging?.stand} leaving={leaving.includes("heroine")}>
-            {view.stage.heroine.mark && <ComicEffect effect={view.stage.heroine.mark} reduceMotion={reduceMotion} cueKey={String(view.revision)} />}
-          </CharacterPortrait>
-        </div>}
-        {oppositeFigures(stage, focus).map(({ figure, place, focus: at }) => {
-          // The enemy's expression and mark on their figure (or the stranger's) wherever it stands.
-          const enemyLook = figureIsEnemy(figure, view.stage.scene) ? view.stage.enemy : undefined;
-          return <div key={figure.figure} className={`encounter-character-slot encounter-character-${place === "opposite" ? "enemy" : place}`}>
-            <CharacterPortrait characterId={figure.figure} cityId={view.cityId} sceneId={view.sceneId} emotion={enemyLook?.emotion ?? "neutral"} focus={at}
-              leaving={leaving.includes(figure.figure)}>
-              {enemyLook?.mark && <ComicEffect effect={enemyLook.mark} reduceMotion={reduceMotion} cueKey={String(view.revision)} />}
-            </CharacterPortrait>
-          </div>;
-        })}
-      </div>}
-      <section className="vn-dialogue paper story-paper encounter-dialogue" {...{ [DIALOGUE_WINDOW_ATTRIBUTE]: "" }} aria-label={t("寄り道の会話")} data-has-choices={!!quiz || view.choices.length > 0} data-remembered={remembered || undefined} inert={windowVisibility.hidden} aria-hidden={windowVisibility.hidden || undefined}>
-        <div className="vn-window">
-          <DialogueWindowHead
-            speaker={showsSpeakerPlate(staging) && view.speaker}
-            narration={view.narration}
-            remembered={remembered}
-            band={band}
-          />
-          <div className="vn-window-body">
-            {quiz ? (
-              <>
-                {/* Its words open their meanings: a tap beside one (or on a meaning shown) does not go on past the result. */}
-                {englishOff && quiz.questionJa ? <p className="encounter-quiz-prompt" lang="ja">{quiz.questionJa}</p> : <>
-                <p className="encounter-quiz-prompt" data-no-advance>
-                  <InteractiveEnglish text={quiz.questionEn} vocabulary={[]} label={t("問題文")} onDoubleTap={() => revealTranslation(learning, quiz.id, "question")} />
-                </p>
-                <TranslationToggle open={visible(learning, quiz.id, "question")} label={t("問題文")} onToggle={() => toggleTranslation(learning, quiz.id, "question")} />
-                {visible(learning, quiz.id, "question") && <p>{quiz.questionJa}</p>}
-                </>}
-                {quiz.result && <><p role="status">{quiz.result}</p><button type="button" className="next" data-testid="encounter-advance" aria-label={t("続きを読む")} onClick={continueFromResult}><span aria-hidden="true">→</span></button></>}
-              </>
-            ) : (
-              <>
-                <LineStage frame={staging ?? { speaker: "narrator" }} names={view.phoneNames ?? {}} compact={view.choices.length > 0}>
-                  <DialogueText key={view.revision} ref={sceneTap.line} text={view.text} japanese={view.japanese} delivery={view.delivery} speed={autoAdvance.fast ? 0 : lineSpeed(speed, staging)}
-                    voiceId={view.voiceId} seId={view.seId} cues={lineCues(staging, !!nameCut)} voice={autoAdvance.voice} onReady={onReady} onAdvance={advance} />
-                </LineStage>
-                {!view.choices.length && view.ended ? (
-                  <button type="button" className="next" data-testid="encounter-advance" disabled={!ready} onClick={advance}
-                    aria-label={view.finishLabel ?? t("街歩きへ")}><span aria-hidden="true">→</span></button>
-                ) : null}
-              </>
-            )}
-          </div>
-          <LineCards />
+    <SceneDress sceneId={view.sceneId} cityId={view.cityId}>
+      <div className="vn-scene encounter-scene" data-testid="encounter-screen" data-has-choices={!!quiz || view.choices.length > 0} data-dialogue-hidden={windowVisibility.hidden || undefined} data-quiet={staging?.quiet}
+        data-establishing={establishing || undefined} {...sceneTap.props}>
+        <div className="vn-background" data-testid="scene-picture">{view.backgroundAsset ? <img className="encounter-background" src={served(view.backgroundAsset.path)} alt="" decoding="async" fetchPriority="high" /> : <CanalScene backgroundId={view.background} />}
+          <SceneTint color={sceneTimeTint(view.minute, view.staging?.tint === "off")} />
         </div>
-        {/* The replies float above the window, which keeps the line or the question they answer (romance-scene.css .vn-choices). */}
-        {quiz ? (!quiz.result && <div className="vn-choices">
-          <EncounterChoices formatMoney={(amount) => formatMoneyForCity(view.cityId, amount)} id={quiz.id} choices={quiz.options} learning={learning} japaneseOnly={englishOff} onChoose={(index) => select(index, onAnswer)} disabled={!choiceReady} />
-        </div>) : (view.choices.length > 0 && <div className="vn-choices">
-          <ChoicePoint minigame={view.minigame} ready={ready} cast={{
-            heroine: { emotion: view.stage.heroine.emotion, cityId: view.cityId, sceneId: view.sceneId },
-            ...(stage.opposite ? { person: <CharacterFigure characterId={stage.opposite.figure} cityId={view.cityId} sceneId={view.sceneId} /> } : {}),
-          }}>
-            <EncounterChoices formatMoney={(amount) => formatMoneyForCity(view.cityId, amount)} id={view.id} choices={view.choices} learning={learning} japaneseOnly={englishOff} onChoose={(index) => select(index, onChoose)} disabled={!ready || !choiceReady} />
-          </ChoicePoint>
-        </div>)}
-      </section>
-      {/* The talk's tools, at the scene's lower left corner (DialogueControls). */}
-      <DialogueControls close={<DialogueWindowHide state={windowVisibility} />} entries={entries} auto={autoAdvance} hidden={windowVisibility.hidden} />
-      <DialogueWindowRestore state={windowVisibility} />
-      <MiniGameSlot />
-    </div>
+        {/* The scene's weather stays over its quiz too. */}
+        <SceneOverlays weather={view.staging?.weather} recall={staging?.recall} photo={staging?.photo} nameCut={nameCut} itemShow={staging?.itemShow}
+          aboveHeads={keepsAboveHeads(staging?.speaker)} quiet={!!staging?.quiet} itemOut={quiz ? undefined : view.itemOut} />
+        <SceneHeading label={view.placeJa} badge={view.badgeJa} />
+        {/* Two or three people opposite her (# together:) stand beside each other (stageCast; each keeps its portrait as another goes). */}
+        {!quiz && (stage.heroine || stage.opposite) && <div ref={stageLayer} className="vn-character-layer encounter-character-layer" data-two-characters={cast.two}
+          data-together={cast.together}>
+          {stage.heroine && <div className="encounter-character-slot encounter-character-heroine">
+            <CharacterPortrait characterId="heroine" emotion={view.stage.heroine.emotion} focus={focus.heroine}
+              stand={view.staging?.stand} leaving={leaving.includes("heroine")}>
+              {view.stage.heroine.mark && <ComicEffect effect={view.stage.heroine.mark} reduceMotion={reduceMotion} cueKey={String(view.revision)} />}
+            </CharacterPortrait>
+          </div>}
+          {oppositeFigures(stage, focus).map(({ figure, place, focus: at }) => {
+            // The enemy's expression and mark on their figure (or the stranger's) wherever it stands.
+            const enemyLook = figureIsEnemy(figure, view.stage.scene) ? view.stage.enemy : undefined;
+            return <div key={figure.figure} className={`encounter-character-slot encounter-character-${place === "opposite" ? "enemy" : place}`}>
+              <CharacterPortrait characterId={figure.figure} emotion={enemyLook?.emotion ?? "neutral"} focus={at}
+                leaving={leaving.includes(figure.figure)}>
+                {enemyLook?.mark && <ComicEffect effect={enemyLook.mark} reduceMotion={reduceMotion} cueKey={String(view.revision)} />}
+              </CharacterPortrait>
+            </div>;
+          })}
+        </div>}
+        <section className="vn-dialogue paper story-paper encounter-dialogue" {...{ [DIALOGUE_WINDOW_ATTRIBUTE]: "" }} aria-label={t("寄り道の会話")} data-has-choices={!!quiz || view.choices.length > 0} data-remembered={remembered || undefined} inert={windowVisibility.hidden} aria-hidden={windowVisibility.hidden || undefined}>
+          <div className="vn-window">
+            <DialogueWindowHead
+              speaker={showsSpeakerPlate(staging) && view.speaker}
+              narration={view.narration}
+              remembered={remembered}
+              band={band}
+            />
+            <div className="vn-window-body">
+              {quiz ? (
+                <>
+                  {/* Its words open their meanings: a tap beside one (or on a meaning shown) does not go on past the result. */}
+                  {englishOff && quiz.questionJa ? <p className="encounter-quiz-prompt" lang="ja">{quiz.questionJa}</p> : <>
+                  <p className="encounter-quiz-prompt" data-no-advance>
+                    <InteractiveEnglish text={quiz.questionEn} vocabulary={[]} label={t("問題文")} onDoubleTap={() => revealTranslation(learning, quiz.id, "question")} />
+                  </p>
+                  <TranslationToggle open={visible(learning, quiz.id, "question")} label={t("問題文")} onToggle={() => toggleTranslation(learning, quiz.id, "question")} />
+                  {visible(learning, quiz.id, "question") && <p>{quiz.questionJa}</p>}
+                  </>}
+                  {quiz.result && <><p role="status">{quiz.result}</p><button type="button" className="next" data-testid="encounter-advance" aria-label={t("続きを読む")} onClick={continueFromResult}><span aria-hidden="true">→</span></button></>}
+                </>
+              ) : (
+                <>
+                  <LineStage frame={staging ?? { speaker: "narrator" }} names={view.phoneNames ?? {}} compact={view.choices.length > 0}>
+                    <DialogueText key={view.revision} ref={sceneTap.line} text={view.text} japanese={view.japanese} delivery={view.delivery} speed={autoAdvance.fast ? 0 : lineSpeed(speed, staging)}
+                      voiceId={view.voiceId} seId={view.seId} cues={lineCues(staging, !!nameCut)} voice={autoAdvance.voice} onReady={onReady} onAdvance={advance} />
+                  </LineStage>
+                  {!view.choices.length && view.ended ? (
+                    <button type="button" className="next" data-testid="encounter-advance" disabled={!ready} onClick={advance}
+                      aria-label={view.finishLabel ?? t("街歩きへ")}><span aria-hidden="true">→</span></button>
+                  ) : null}
+                </>
+              )}
+            </div>
+            <LineCards />
+          </div>
+          {/* The replies float above the window, which keeps the line or the question they answer (romance-scene.css .vn-choices). */}
+          {quiz ? (!quiz.result && <div className="vn-choices">
+            <EncounterChoices formatMoney={(amount) => formatMoneyForCity(view.cityId, amount)} id={quiz.id} choices={quiz.options} learning={learning} japaneseOnly={englishOff} onChoose={(index) => select(index, onAnswer)} disabled={!choiceReady} />
+          </div>) : (view.choices.length > 0 && <div className="vn-choices">
+            <ChoicePoint minigame={view.minigame} ready={ready} cast={{
+              heroineEmotion: view.stage.heroine.emotion,
+              ...(stage.opposite ? { person: <CharacterFigure characterId={stage.opposite.figure} /> } : {}),
+            }}>
+              <EncounterChoices formatMoney={(amount) => formatMoneyForCity(view.cityId, amount)} id={view.id} choices={view.choices} learning={learning} japaneseOnly={englishOff} onChoose={(index) => select(index, onChoose)} disabled={!ready || !choiceReady} />
+            </ChoicePoint>
+          </div>)}
+        </section>
+        {/* The talk's tools, at the scene's lower left corner (DialogueControls). */}
+        <DialogueControls close={<DialogueWindowHide state={windowVisibility} />} entries={entries} auto={autoAdvance} hidden={windowVisibility.hidden} />
+        <DialogueWindowRestore state={windowVisibility} />
+        <MiniGameSlot />
+      </div>
+    </SceneDress>
   );
 }

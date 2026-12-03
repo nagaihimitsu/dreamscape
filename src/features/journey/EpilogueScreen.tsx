@@ -18,6 +18,7 @@ import { sceneTimeTint } from "./time-of-day";
 import { showsSpeakerPlate } from "../../components/line-staging";
 import { CanalScene } from "../../components/CanalScene";
 import { CharacterFigure, CharacterPortrait } from "../../components/CharacterPortrait";
+import { SceneDress } from "../../components/scene-dress";
 import { ChoicePoint } from "../../minigames/host/ChoicePoint";
 import { MiniGameSlot } from "../../minigames/host/MiniGameProvider";
 import { figureIsEnemy, oppositeFigures, sceneStageOf, stageCast, stageLine } from "../../components/scene-stage";
@@ -80,6 +81,7 @@ export function EpilogueScreen({
   const episode = episodes.find((item) => item.id === active.episodeId);
   const storyId = activeEpilogueStoryId(active) ?? episode?.epilogueStoryId ?? "";
   const reaction = resolveDialogueReaction(dialogueReactions, storyId, frame, "heroine");
+  const heroineEmotion = reaction?.expression ?? resolveDialogueExpression(dialogueExpressions, storyId, frame);
   // The scene's person with a portrait (# person:) stands opposite her from their first line or reaction.
   const person = scenePerson(storyState.people, epilogueScene(active)?.people);
   const personReaction = person ? resolveDialogueReaction(dialogueReactions, storyId, frame, "enemy") : undefined;
@@ -141,98 +143,97 @@ export function EpilogueScreen({
   return (
     <div id="city-epilogue-screen" data-testid={label.testId}>
       {showLogo && <CityArrivalLogo nameJa={city.nameJa} reduceMotion={reduceMotion} onEnd={onLogoComplete ?? (() => undefined)} />}
-      <div className="vn-scene" data-dialogue-hidden={windowVisibility.hidden || undefined} data-has-choices={frame.choices.length > 0} data-quiet={frame.quiet}
-        data-establishing={establishing || undefined} {...sceneTap.props}>
-        <div className="vn-background" data-testid="scene-picture">
-          <CanalScene backgroundId={frame.background} />
-          <SceneTint color={sceneTimeTint(game.travel.minute, frame.tint === "off")} />
-        </div>
-        {/* Not under an arrival's title card, which holds the first line. */}
-        <SceneOverlays weather={frame.weather} recall={frame.recall} photo={frame.photo} nameCut={nameCut} itemShow={showLogo ? undefined : frame.itemShow}
-          aboveHeads={keepsAboveHeads(frame.speaker)} quiet={!!frame.quiet} itemOut={showLogo ? undefined : itemOutCard(game, frame.itemOut)} />
-        {/* With the scene's person on stage the two stand side by side (the encounter's slots), the person alone in the
-            middle while she is off stage; her portrait keeps its place in the tree, so it is not drawn again when they
-            come in. Two or three people opposite her (# together:) stand beside each other (stageCast; each keeps its portrait as
-            another goes). */}
-        <div ref={stageLayer} className={`vn-character-layer${opposite ? " encounter-character-layer" : ""}`} data-two-characters={cast.two ? true : undefined}
-          data-together={cast.together}>
-          {stage.heroine && <div className={opposite ? "encounter-character-slot encounter-character-heroine" : "vn-character-slot"}>
-            <CharacterPortrait
-              characterId="heroine"
-              sceneId={active.episodeId}
-              cityId={episode?.cityId ?? game.currentCityId}
-              emotion={reaction?.expression ?? resolveDialogueExpression(dialogueExpressions, storyId, frame)}
-              focus={focus.heroine}
-              stand={frame.stand}
-              leaving={leaving.includes("heroine")}
-            >
-              {reaction?.mark && <ComicEffect effect={reaction.mark} reduceMotion={reduceMotion} cueKey={active.storyState} />}
-            </CharacterPortrait>
-          </div>}
-          {oppositeFigures(stage, focus).map(({ figure, place, focus: at }) => {
-            const personLooks = figureIsEnemy(figure, stageScene);
-            return <div key={figure.figure} className={`encounter-character-slot encounter-character-${place === "opposite" ? "enemy" : place}`}>
-              <CharacterPortrait characterId={figure.figure} sceneId={active.episodeId} emotion={personLooks ? personEmotion : "neutral"} focus={at}
-                leaving={leaving.includes(figure.figure)}>
-                {personLooks && personReaction?.mark && <ComicEffect effect={personReaction.mark} reduceMotion={reduceMotion} cueKey={active.storyState} />}
-              </CharacterPortrait>
-            </div>;
-          })}
-        </div>
-        <section
-          className="paper story-paper vn-dialogue"
-          {...{ [DIALOGUE_WINDOW_ATTRIBUTE]: "" }}
-          aria-label={label.region}
-          data-has-choices={frame.choices.length > 0}
-          data-remembered={remembered}
-          inert={windowVisibility.hidden || showLogo}
-          aria-hidden={windowVisibility.hidden || showLogo || undefined}
-        >
-          <div className="vn-window">
-            <DialogueWindowHead
-              speaker={showsSpeakerPlate(frame) && speaker}
-              narration={narration}
-              remembered={remembered}
-              band={band}
-            />
-            <div ref={dialogueRef} className="vn-window-body">
-              {/* The scene label names the scene (an arrival's city also has its title card): the heading stays for
-                  screen readers and for the focus only, in an arrival, an epilogue and a tour leg (2026-11-11 user decision). */}
-              <p className="eyebrow sr-only">{label.eyebrow}</p>
-              {/* Takes a lost focus when the talk opens (scene-focus.ts); inert under an arrival's title card. */}
-              <h1 className="sr-only" tabIndex={-1}>{label.heading}</h1>
-              <LineStage frame={frame} names={{ heroine: game.heroineName, player: game.playerName, enemy: enemyName }} compact={frame.choices.length > 0}>
-                <SceneLine revision={game.revision} frame={frame} lineRef={sceneTap.line} nameCut={!!nameCut} auto={autoAdvance} speed={speed}
-                  onReady={onReady} onAdvance={advanceSafely} />
-              </LineStage>
-              {frame.ended && <button
-                className="next"
-                disabled={!ready}
-                data-testid={arrival ? "arrival-advance" : "epilogue-advance"}
-                aria-label={label.next}
-                onClick={advanceSafely}
-              >
-                <span aria-hidden="true">→</span>
-              </button>}
-            </div>
-            <LineCards />
+      <SceneDress sceneId={active.episodeId} cityId={episode?.cityId ?? game.currentCityId}>
+        <div className="vn-scene" data-dialogue-hidden={windowVisibility.hidden || undefined} data-has-choices={frame.choices.length > 0} data-quiet={frame.quiet}
+          data-establishing={establishing || undefined} {...sceneTap.props}>
+          <div className="vn-background" data-testid="scene-picture">
+            <CanalScene backgroundId={frame.background} />
+            <SceneTint color={sceneTimeTint(game.travel.minute, frame.tint === "off")} />
           </div>
-          {/* The choices float above the window, which keeps the line they answer (romance-scene.css .vn-choices). */}
-          {frame.choices.length > 0 && onChoose && <div className="vn-choices">
-            <ChoicePoint minigame={frame.minigame} ready={ready} cast={{
-              heroine: { emotion: reaction?.expression ?? resolveDialogueExpression(dialogueExpressions, storyId, frame), sceneId: active.episodeId,
-                cityId: episode?.cityId ?? game.currentCityId },
-              ...(opposite ? { person: <CharacterFigure characterId={opposite} sceneId={active.episodeId} /> } : {}),
-            }}>
-              <SceneChoices choices={choices} disabled={!ready} onChoose={onChoose} testId="epilogue-choice" />
-            </ChoicePoint>
-          </div>}
-        </section>
-        {/* The talk's tools, at the scene's lower left corner (DialogueControls). */}
-        <DialogueControls close={<DialogueWindowHide state={windowVisibility} />} entries={entries} auto={autoAdvance} hidden={windowVisibility.hidden} />
-        <DialogueWindowRestore state={windowVisibility} />
-        <MiniGameSlot />
-      </div>
+          {/* Not under an arrival's title card, which holds the first line. */}
+          <SceneOverlays weather={frame.weather} recall={frame.recall} photo={frame.photo} nameCut={nameCut} itemShow={showLogo ? undefined : frame.itemShow}
+            aboveHeads={keepsAboveHeads(frame.speaker)} quiet={!!frame.quiet} itemOut={showLogo ? undefined : itemOutCard(game, frame.itemOut)} />
+          {/* With the scene's person on stage the two stand side by side (the encounter's slots), the person alone in the
+              middle while she is off stage; her portrait keeps its place in the tree, so it is not drawn again when they
+              come in. Two or three people opposite her (# together:) stand beside each other (stageCast; each keeps its portrait as
+              another goes). */}
+          <div ref={stageLayer} className={`vn-character-layer${opposite ? " encounter-character-layer" : ""}`} data-two-characters={cast.two ? true : undefined}
+            data-together={cast.together}>
+            {stage.heroine && <div className={opposite ? "encounter-character-slot encounter-character-heroine" : "vn-character-slot"}>
+              <CharacterPortrait
+                characterId="heroine"
+                emotion={heroineEmotion}
+                focus={focus.heroine}
+                stand={frame.stand}
+                leaving={leaving.includes("heroine")}
+              >
+                {reaction?.mark && <ComicEffect effect={reaction.mark} reduceMotion={reduceMotion} cueKey={active.storyState} />}
+              </CharacterPortrait>
+            </div>}
+            {oppositeFigures(stage, focus).map(({ figure, place, focus: at }) => {
+              const personLooks = figureIsEnemy(figure, stageScene);
+              return <div key={figure.figure} className={`encounter-character-slot encounter-character-${place === "opposite" ? "enemy" : place}`}>
+                <CharacterPortrait characterId={figure.figure} emotion={personLooks ? personEmotion : "neutral"} focus={at}
+                  leaving={leaving.includes(figure.figure)}>
+                  {personLooks && personReaction?.mark && <ComicEffect effect={personReaction.mark} reduceMotion={reduceMotion} cueKey={active.storyState} />}
+                </CharacterPortrait>
+              </div>;
+            })}
+          </div>
+          <section
+            className="paper story-paper vn-dialogue"
+            {...{ [DIALOGUE_WINDOW_ATTRIBUTE]: "" }}
+            aria-label={label.region}
+            data-has-choices={frame.choices.length > 0}
+            data-remembered={remembered}
+            inert={windowVisibility.hidden || showLogo}
+            aria-hidden={windowVisibility.hidden || showLogo || undefined}
+          >
+            <div className="vn-window">
+              <DialogueWindowHead
+                speaker={showsSpeakerPlate(frame) && speaker}
+                narration={narration}
+                remembered={remembered}
+                band={band}
+              />
+              <div ref={dialogueRef} className="vn-window-body">
+                {/* The scene label names the scene (an arrival's city also has its title card): the heading stays for
+                    screen readers and for the focus only, in an arrival, an epilogue and a tour leg (2026-11-11 user decision). */}
+                <p className="eyebrow sr-only">{label.eyebrow}</p>
+                {/* Takes a lost focus when the talk opens (scene-focus.ts); inert under an arrival's title card. */}
+                <h1 className="sr-only" tabIndex={-1}>{label.heading}</h1>
+                <LineStage frame={frame} names={{ heroine: game.heroineName, player: game.playerName, enemy: enemyName }} compact={frame.choices.length > 0}>
+                  <SceneLine revision={game.revision} frame={frame} lineRef={sceneTap.line} nameCut={!!nameCut} auto={autoAdvance} speed={speed}
+                    onReady={onReady} onAdvance={advanceSafely} />
+                </LineStage>
+                {frame.ended && <button
+                  className="next"
+                  disabled={!ready}
+                  data-testid={arrival ? "arrival-advance" : "epilogue-advance"}
+                  aria-label={label.next}
+                  onClick={advanceSafely}
+                >
+                  <span aria-hidden="true">→</span>
+                </button>}
+              </div>
+              <LineCards />
+            </div>
+            {/* The choices float above the window, which keeps the line they answer (romance-scene.css .vn-choices). */}
+            {frame.choices.length > 0 && onChoose && <div className="vn-choices">
+              <ChoicePoint minigame={frame.minigame} ready={ready} cast={{
+                heroineEmotion,
+                ...(opposite ? { person: <CharacterFigure characterId={opposite} /> } : {}),
+              }}>
+                <SceneChoices choices={choices} disabled={!ready} onChoose={onChoose} testId="epilogue-choice" />
+              </ChoicePoint>
+            </div>}
+          </section>
+          {/* The talk's tools, at the scene's lower left corner (DialogueControls). */}
+          <DialogueControls close={<DialogueWindowHide state={windowVisibility} />} entries={entries} auto={autoAdvance} hidden={windowVisibility.hidden} />
+          <DialogueWindowRestore state={windowVisibility} />
+          <MiniGameSlot />
+        </div>
+      </SceneDress>
     </div>
   );
 }

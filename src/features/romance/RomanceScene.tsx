@@ -9,6 +9,7 @@ import { resolveDialogueReaction } from "../../content/dialogue-reactions";
 import type { GameState } from "../../domain/game";
 import { CanalScene } from "../../components/CanalScene";
 import { CharacterFigure, CharacterPortrait } from "../../components/CharacterPortrait";
+import { SceneDress } from "../../components/scene-dress";
 import { oppositeFigures, sceneStageOf, stageCast, stageLine } from "../../components/scene-stage";
 import { loggedSpeaker, nameCutIn, speakerPlate } from "../../components/speaker-plate";
 import { useNameCutIn } from "../../components/NameCutIn";
@@ -194,114 +195,114 @@ export function RomanceScene({
   const establishing = useEstablishingShot(active.dateId, game.revision);
   const band = nameBandAt(speakerSpot(stage, focus));
   return (
-    <div className="vn-scene romance-scene" data-testid="romance-scene" data-dialogue-hidden={windowVisibility.hidden || undefined} data-has-choices={frame.choices.length > 0} data-quiet={frame.quiet} data-establishing={establishing || undefined} {...sceneTap.props}>
-      <div className="vn-background" data-testid="scene-picture">
-        <CanalScene backgroundId={frame.background} />
-        <SceneTint color={sceneTimeTint(game.travel.minute, frame.tint === "off")} />
-      </div>
-      <SceneOverlays weather={frame.weather} recall={frame.recall} photo={frame.photo} nameCut={nameCut} itemShow={frame.itemShow}
-        aboveHeads={keepsAboveHeads(frame.speaker)} quiet={!!frame.quiet} itemOut={itemOutCard(game, frame.itemOut)} />
-      {/* The date's heading (D4): its destination, or 「デート」 when it has none. */}
-      <SceneHeading label={destination ? `${getCityContent(destination.cityId).city.nameJa} ／ ${destination.nameJa}` : t("デート")} />
-      {/* With a person on stage the two stand side by side (the encounter's slots), the person alone in the middle while
-          she is off stage; her portrait keeps its place in the tree, so it is not drawn again when they come in. Two or
-          three people opposite her (# together:) stand beside each other (stageCast; each keeps its portrait as another goes). */}
-      <div ref={stageLayer} className={`vn-character-layer${personId ? " encounter-character-layer" : ""}`} data-two-characters={cast.two ? true : undefined}
-        data-together={cast.together}>
-        {stage.heroine && <div className={personId ? "encounter-character-slot encounter-character-heroine" : "vn-character-slot"}>
-          <CharacterPortrait
-            characterId="heroine"
-            sceneId={active.dateId}
-            cityId={game.currentCityId}
-            emotion={emotion}
-            focus={focus.heroine}
-            stand={frame.stand}
-            leaving={leaving.includes("heroine")}
-          >
-            {reaction?.mark && <ComicEffect effect={reaction.mark} reduceMotion={reduceMotion} cueKey={active.storyState} />}
-          </CharacterPortrait>
-        </div>}
-        {oppositeFigures(stage, focus).map(({ figure, place, focus: at }) => (
-          <div key={figure.figure} className={`encounter-character-slot encounter-character-${place === "opposite" ? "enemy" : place}`}>
-            <CharacterPortrait characterId={figure.figure} focus={at} leaving={leaving.includes(figure.figure)} />
-          </div>
-        ))}
-      </div>
-      <section
-        className="vn-dialogue paper story-paper"
-        {...{ [DIALOGUE_WINDOW_ATTRIBUTE]: "" }}
-        aria-label={t("デートの会話")}
-        data-has-choices={frame.choices.length > 0}
-        data-remembered={remembered}
-        inert={windowVisibility.hidden}
-        aria-hidden={windowVisibility.hidden || undefined}
-      >
-        {exitingChoice && (
-          <div
-            className="vn-choice-exit"
-            aria-hidden="true"
-            onAnimationEnd={() => setExitingChoice(null)}
-          >
-            {exitingChoice}
-          </div>
-        )}
-        <div className="vn-window">
-          <DialogueWindowHead
-            narration={narration}
-            remembered={remembered}
-            speaker={showsSpeakerPlate(frame) && speaker}
-            band={band}
-          />
-          <div ref={dialogueRef} className="vn-window-body">
-            <LineStage frame={frame} names={{ heroine: game.heroineName, player: game.playerName }} compact={frame.choices.length > 0}>
-              <SceneLine revision={game.revision} frame={frame} lineRef={sceneTap.line} nameCut={!!nameCut} auto={autoAdvance} speed={speed}
-                onReady={onReady} onAdvance={advance} />
-            </LineStage>
-            {!frame.choices.length && frame.ended ? (
-              // The scene's last step: only the right-aligned 「→」, its name for screen readers alone (2026-11-27 user decision: no words).
-              <button disabled={!ready} className="next" data-testid="date-finish" onClick={advance}
-                aria-label={date?.kind === "normal" ? t("デートを終える") : t("この時間を終える")}>
-                <span aria-hidden="true">→</span>
-              </button>
-            ) : null}
-          </div>
-          <LineCards />
+    <SceneDress sceneId={active.dateId} cityId={game.currentCityId}>
+      <div className="vn-scene romance-scene" data-testid="romance-scene" data-dialogue-hidden={windowVisibility.hidden || undefined} data-has-choices={frame.choices.length > 0} data-quiet={frame.quiet} data-establishing={establishing || undefined} {...sceneTap.props}>
+        <div className="vn-background" data-testid="scene-picture">
+          <CanalScene backgroundId={frame.background} />
+          <SceneTint color={sceneTimeTint(game.travel.minute, frame.tint === "off")} />
         </div>
-        {/* The replies float above the window, which keeps the line they answer (romance-scene.css .vn-choices). */}
-        {frame.choices.length ? (
-          <div className="vn-choices">
-            {/* A line's # minigame: plays instead of the choices; its outcome takes its choice (ChoicePoint). */}
-            <ChoicePoint minigame={frame.minigame} ready={ready} cast={{
-              // Her face on the line (it follows her reactions while the game plays), never a fixed one.
-              heroine: { emotion, sceneId: active.dateId, cityId: game.currentCityId },
-              ...(personId ? { person: <CharacterFigure characterId={personId} /> } : {}),
-            }}>
-              <div className="choices">
-                {/* No heading over them (2026-11-25 user decision: 「あなたは、どう返す？」 went, as 「返答を選んでください」 did on
-                    2026-11-11): the replies coming in one after another say it. */}
-                {frame.choices.filter((choice) => choiceDisplay?.(choice.index).show !== "hidden").map((choice, index) => (
-                  <button
-                    disabled={!ready || choiceReadyRevision !== game.revision || choiceDisplay?.(choice.index).show === "grey"}
-                    key={`${game.revision}-${choice.index}`}
-                    className="choice"
-                    data-testid="date-choice"
-                    onClick={() => select(choice.index, choice.text)}
-                  >
-                    <span className="choice-number">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span>{choice.text}</span>
-                  </button>
-                ))}
-              </div>
-            </ChoicePoint>
+        <SceneOverlays weather={frame.weather} recall={frame.recall} photo={frame.photo} nameCut={nameCut} itemShow={frame.itemShow}
+          aboveHeads={keepsAboveHeads(frame.speaker)} quiet={!!frame.quiet} itemOut={itemOutCard(game, frame.itemOut)} />
+        {/* The date's heading (D4): its destination, or 「デート」 when it has none. */}
+        <SceneHeading label={destination ? `${getCityContent(destination.cityId).city.nameJa} ／ ${destination.nameJa}` : t("デート")} />
+        {/* With a person on stage the two stand side by side (the encounter's slots), the person alone in the middle while
+            she is off stage; her portrait keeps its place in the tree, so it is not drawn again when they come in. Two or
+            three people opposite her (# together:) stand beside each other (stageCast; each keeps its portrait as another goes). */}
+        <div ref={stageLayer} className={`vn-character-layer${personId ? " encounter-character-layer" : ""}`} data-two-characters={cast.two ? true : undefined}
+          data-together={cast.together}>
+          {stage.heroine && <div className={personId ? "encounter-character-slot encounter-character-heroine" : "vn-character-slot"}>
+            <CharacterPortrait
+              characterId="heroine"
+              emotion={emotion}
+              focus={focus.heroine}
+              stand={frame.stand}
+              leaving={leaving.includes("heroine")}
+            >
+              {reaction?.mark && <ComicEffect effect={reaction.mark} reduceMotion={reduceMotion} cueKey={active.storyState} />}
+            </CharacterPortrait>
+          </div>}
+          {oppositeFigures(stage, focus).map(({ figure, place, focus: at }) => (
+            <div key={figure.figure} className={`encounter-character-slot encounter-character-${place === "opposite" ? "enemy" : place}`}>
+              <CharacterPortrait characterId={figure.figure} focus={at} leaving={leaving.includes(figure.figure)} />
+            </div>
+          ))}
+        </div>
+        <section
+          className="vn-dialogue paper story-paper"
+          {...{ [DIALOGUE_WINDOW_ATTRIBUTE]: "" }}
+          aria-label={t("デートの会話")}
+          data-has-choices={frame.choices.length > 0}
+          data-remembered={remembered}
+          inert={windowVisibility.hidden}
+          aria-hidden={windowVisibility.hidden || undefined}
+        >
+          {exitingChoice && (
+            <div
+              className="vn-choice-exit"
+              aria-hidden="true"
+              onAnimationEnd={() => setExitingChoice(null)}
+            >
+              {exitingChoice}
+            </div>
+          )}
+          <div className="vn-window">
+            <DialogueWindowHead
+              narration={narration}
+              remembered={remembered}
+              speaker={showsSpeakerPlate(frame) && speaker}
+              band={band}
+            />
+            <div ref={dialogueRef} className="vn-window-body">
+              <LineStage frame={frame} names={{ heroine: game.heroineName, player: game.playerName }} compact={frame.choices.length > 0}>
+                <SceneLine revision={game.revision} frame={frame} lineRef={sceneTap.line} nameCut={!!nameCut} auto={autoAdvance} speed={speed}
+                  onReady={onReady} onAdvance={advance} />
+              </LineStage>
+              {!frame.choices.length && frame.ended ? (
+                // The scene's last step: only the right-aligned 「→」, its name for screen readers alone (2026-11-27 user decision: no words).
+                <button disabled={!ready} className="next" data-testid="date-finish" onClick={advance}
+                  aria-label={date?.kind === "normal" ? t("デートを終える") : t("この時間を終える")}>
+                  <span aria-hidden="true">→</span>
+                </button>
+              ) : null}
+            </div>
+            <LineCards />
           </div>
-        ) : null}
-      </section>
-      {/* The talk's tools, at the scene's lower left corner (DialogueControls). */}
-      <DialogueControls close={<DialogueWindowHide state={windowVisibility} />} entries={entries} auto={autoAdvance} hidden={windowVisibility.hidden} />
-      <DialogueWindowRestore state={windowVisibility} />
-      <MiniGameSlot />
-    </div>
+          {/* The replies float above the window, which keeps the line they answer (romance-scene.css .vn-choices). */}
+          {frame.choices.length ? (
+            <div className="vn-choices">
+              {/* A line's # minigame: plays instead of the choices; its outcome takes its choice (ChoicePoint). */}
+              <ChoicePoint minigame={frame.minigame} ready={ready} cast={{
+                // Her face on the line (it follows her reactions while the game plays), never a fixed one.
+                heroineEmotion: emotion,
+                ...(personId ? { person: <CharacterFigure characterId={personId} /> } : {}),
+              }}>
+                <div className="choices">
+                  {/* No heading over them (2026-11-25 user decision: 「あなたは、どう返す？」 went, as 「返答を選んでください」 did on
+                      2026-11-11): the replies coming in one after another say it. */}
+                  {frame.choices.filter((choice) => choiceDisplay?.(choice.index).show !== "hidden").map((choice, index) => (
+                    <button
+                      disabled={!ready || choiceReadyRevision !== game.revision || choiceDisplay?.(choice.index).show === "grey"}
+                      key={`${game.revision}-${choice.index}`}
+                      className="choice"
+                      data-testid="date-choice"
+                      onClick={() => select(choice.index, choice.text)}
+                    >
+                      <span className="choice-number">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span>{choice.text}</span>
+                    </button>
+                  ))}
+                </div>
+              </ChoicePoint>
+            </div>
+          ) : null}
+        </section>
+        {/* The talk's tools, at the scene's lower left corner (DialogueControls). */}
+        <DialogueControls close={<DialogueWindowHide state={windowVisibility} />} entries={entries} auto={autoAdvance} hidden={windowVisibility.hidden} />
+        <DialogueWindowRestore state={windowVisibility} />
+        <MiniGameSlot />
+      </div>
+    </SceneDress>
   );
 }

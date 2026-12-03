@@ -24,6 +24,7 @@ import { sceneTimeTint } from "../journey/time-of-day";
 import { showsSpeakerPlate } from "../../components/line-staging";
 import { CanalScene } from "../../components/CanalScene";
 import { CharacterFigure, CharacterPortrait } from "../../components/CharacterPortrait";
+import { SceneDress } from "../../components/scene-dress";
 import { ChoicePoint } from "../../minigames/host/ChoicePoint";
 import { MiniGameSlot } from "../../minigames/host/MiniGameProvider";
 import { oppositeFigures, sceneStageOf, stageCast, stageLine } from "../../components/scene-stage";
@@ -224,87 +225,87 @@ export function TourismScreen({
         </p>
       )}
       {active.phase === "guide" && frame ? (
-        <div className="vn-scene tourism-guide-scene" data-dialogue-hidden={windowVisibility.hidden || undefined} data-has-choices={frame.choices.length > 0}
-          data-quiet={frame.quiet} data-establishing={establishing || undefined}>
-          <div className="vn-background" data-testid="scene-picture">
-            <CanalScene backgroundId={frame.background} imageAssetId={landmark.imageAssetId} />
-            <SceneTint color={sceneTimeTint(game.travel.minute, frame.tint === "off")} />
-          </div>
-          <SceneOverlays weather={frame.weather} recall={frame.recall} photo={frame.photo} nameCut={nameCut} itemShow={frame.itemShow}
-            aboveHeads={keepsAboveHeads(frame.speaker)} quiet={!!frame.quiet} itemOut={itemOutCard(game, frame.itemOut)} />
-          <span className="sr-only">{asset.altJa}</span>
-          {/* With a person on stage the two stand side by side (the encounter's slots), the person alone in the middle while
-              she is off stage; her portrait keeps its place in the tree, so it is not drawn again when they come in. Two or
-              three people opposite her (# together:) stand beside each other (stageCast; each keeps its portrait as another goes). */}
-          <div ref={stageLayer} className={`vn-character-layer${personId ? " encounter-character-layer" : ""}`} data-two-characters={cast.two ? true : undefined}
-            data-together={cast.together}>
-            {stage.heroine && <div className={personId ? "encounter-character-slot encounter-character-heroine" : "vn-character-slot"}>
-              <CharacterPortrait
-                characterId="heroine"
-                sceneId={landmark.id}
-                cityId={landmark.cityId}
-                emotion={reaction?.expression ?? resolveDialogueExpression(dialogueExpressions, guideStoryId, frame)}
-                focus={focus.heroine}
-                stand={frame.stand}
-                leaving={leaving.includes("heroine")}
-              >
-                {reaction?.mark && <ComicEffect effect={reaction.mark} reduceMotion={reduceMotion} cueKey={active.storyState ?? undefined} />}
-              </CharacterPortrait>
-            </div>}
-            {oppositeFigures(stage, focus).map(({ figure, place, focus: at }) => (
-              <div key={figure.figure} className={`encounter-character-slot encounter-character-${place === "opposite" ? "enemy" : place}`}>
-                <CharacterPortrait characterId={figure.figure} focus={at} leaving={leaving.includes(figure.figure)} />
-              </div>
-            ))}
-          </div>
-          <div
-            className="tourism-guide paper vn-dialogue"
-            {...{ [DIALOGUE_WINDOW_ATTRIBUTE]: "" }}
-            data-testid="tourism-guide"
-            data-has-choices={frame.choices.length > 0}
-            data-remembered={plate.remembered}
-            inert={windowVisibility.hidden}
-            aria-hidden={windowVisibility.hidden || undefined}
-          >
-            <div className="vn-window">
-              <DialogueWindowHead
-                speaker={showsSpeakerPlate(frame) && speaker}
-                narration={plate.narration}
-                remembered={plate.remembered}
-                band={band}
-              />
-              <div ref={dialogueRef} className="vn-window-body">
-                <LineStage frame={frame} names={{ heroine: game.heroineName, player: game.playerName }} compact={frame.choices.length > 0}>
-                  <SceneLine revision={game.revision} frame={frame} lineRef={sceneTap.line} nameCut={!!nameCut} auto={autoAdvance} speed={speed}
-                    onReady={onReady} onAdvance={advanceSafely} />
-                </LineStage>
-                {frame.ended && <button
-                  className="next"
-                  data-testid="tourism-advance"
-                  disabled={!ready}
-                  aria-label={endLabel}
-                  onClick={advanceSafely}
-                >
-                  <span aria-hidden="true">→</span>
-                </button>}
-              </div>
-              <LineCards />
+        <SceneDress sceneId={landmark.id} cityId={landmark.cityId}>
+          <div className="vn-scene tourism-guide-scene" data-dialogue-hidden={windowVisibility.hidden || undefined} data-has-choices={frame.choices.length > 0}
+            data-quiet={frame.quiet} data-establishing={establishing || undefined}>
+            <div className="vn-background" data-testid="scene-picture">
+              <CanalScene backgroundId={frame.background} imageAssetId={landmark.imageAssetId} />
+              <SceneTint color={sceneTimeTint(game.travel.minute, frame.tint === "off")} />
             </div>
-            {/* The choices float above the window, which keeps the line they answer (romance-scene.css .vn-choices). */}
-            {frame.choices.length > 0 && onChooseGuide && <div className="vn-choices">
-              <ChoicePoint minigame={frame.minigame} ready={ready} cast={{
-                heroine: { emotion: reaction?.expression ?? resolveDialogueExpression(dialogueExpressions, guideStoryId, frame), sceneId: landmark.id, cityId: landmark.cityId },
-                ...(personId ? { person: <CharacterFigure characterId={personId} /> } : {}),
-              }}>
-                <SceneChoices choices={guideChoices} disabled={!ready} onChoose={onChooseGuide} testId="guide-choice" />
-              </ChoicePoint>
-            </div>}
+            <SceneOverlays weather={frame.weather} recall={frame.recall} photo={frame.photo} nameCut={nameCut} itemShow={frame.itemShow}
+              aboveHeads={keepsAboveHeads(frame.speaker)} quiet={!!frame.quiet} itemOut={itemOutCard(game, frame.itemOut)} />
+            <span className="sr-only">{asset.altJa}</span>
+            {/* With a person on stage the two stand side by side (the encounter's slots), the person alone in the middle while
+                she is off stage; her portrait keeps its place in the tree, so it is not drawn again when they come in. Two or
+                three people opposite her (# together:) stand beside each other (stageCast; each keeps its portrait as another goes). */}
+            <div ref={stageLayer} className={`vn-character-layer${personId ? " encounter-character-layer" : ""}`} data-two-characters={cast.two ? true : undefined}
+              data-together={cast.together}>
+              {stage.heroine && <div className={personId ? "encounter-character-slot encounter-character-heroine" : "vn-character-slot"}>
+                <CharacterPortrait
+                  characterId="heroine"
+                  emotion={reaction?.expression ?? resolveDialogueExpression(dialogueExpressions, guideStoryId, frame)}
+                  focus={focus.heroine}
+                  stand={frame.stand}
+                  leaving={leaving.includes("heroine")}
+                >
+                  {reaction?.mark && <ComicEffect effect={reaction.mark} reduceMotion={reduceMotion} cueKey={active.storyState ?? undefined} />}
+                </CharacterPortrait>
+              </div>}
+              {oppositeFigures(stage, focus).map(({ figure, place, focus: at }) => (
+                <div key={figure.figure} className={`encounter-character-slot encounter-character-${place === "opposite" ? "enemy" : place}`}>
+                  <CharacterPortrait characterId={figure.figure} focus={at} leaving={leaving.includes(figure.figure)} />
+                </div>
+              ))}
+            </div>
+            <div
+              className="tourism-guide paper vn-dialogue"
+              {...{ [DIALOGUE_WINDOW_ATTRIBUTE]: "" }}
+              data-testid="tourism-guide"
+              data-has-choices={frame.choices.length > 0}
+              data-remembered={plate.remembered}
+              inert={windowVisibility.hidden}
+              aria-hidden={windowVisibility.hidden || undefined}
+            >
+              <div className="vn-window">
+                <DialogueWindowHead
+                  speaker={showsSpeakerPlate(frame) && speaker}
+                  narration={plate.narration}
+                  remembered={plate.remembered}
+                  band={band}
+                />
+                <div ref={dialogueRef} className="vn-window-body">
+                  <LineStage frame={frame} names={{ heroine: game.heroineName, player: game.playerName }} compact={frame.choices.length > 0}>
+                    <SceneLine revision={game.revision} frame={frame} lineRef={sceneTap.line} nameCut={!!nameCut} auto={autoAdvance} speed={speed}
+                      onReady={onReady} onAdvance={advanceSafely} />
+                  </LineStage>
+                  {frame.ended && <button
+                    className="next"
+                    data-testid="tourism-advance"
+                    disabled={!ready}
+                    aria-label={endLabel}
+                    onClick={advanceSafely}
+                  >
+                    <span aria-hidden="true">→</span>
+                  </button>}
+                </div>
+                <LineCards />
+              </div>
+              {/* The choices float above the window, which keeps the line they answer (romance-scene.css .vn-choices). */}
+              {frame.choices.length > 0 && onChooseGuide && <div className="vn-choices">
+                <ChoicePoint minigame={frame.minigame} ready={ready} cast={{
+                  heroineEmotion: reaction?.expression ?? resolveDialogueExpression(dialogueExpressions, guideStoryId, frame),
+                  ...(personId ? { person: <CharacterFigure characterId={personId} /> } : {}),
+                }}>
+                  <SceneChoices choices={guideChoices} disabled={!ready} onChoose={onChooseGuide} testId="guide-choice" />
+                </ChoicePoint>
+              </div>}
+            </div>
+            {/* The talk's tools, at the scene's lower left corner (DialogueControls). */}
+            <DialogueControls close={<DialogueWindowHide state={windowVisibility} />} entries={entries} auto={autoAdvance} hidden={windowVisibility.hidden} />
+            <DialogueWindowRestore state={windowVisibility} />
+            <MiniGameSlot />
           </div>
-          {/* The talk's tools, at the scene's lower left corner (DialogueControls). */}
-          <DialogueControls close={<DialogueWindowHide state={windowVisibility} />} entries={entries} auto={autoAdvance} hidden={windowVisibility.hidden} />
-          <DialogueWindowRestore state={windowVisibility} />
-          <MiniGameSlot />
-        </div>
+        </SceneDress>
       ) : (
         <div className="tourism-observation">
           <ObservationViewer

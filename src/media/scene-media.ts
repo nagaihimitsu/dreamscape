@@ -1,3 +1,4 @@
+import type { SceneDressing } from "../components/scene-dress";
 import type { ReactionMark } from "../content/dialogue-reactions";
 import type { StoryFrame } from "../story/frame-reader";
 import type { PreloadPriority, PreloadRequest } from "./preload-queue";
@@ -7,11 +8,8 @@ import type { PreloadPriority, PreloadRequest } from "./preload-queue";
 // photo of its 旅の図鑑 card, its mini-game's pictures and its sound effect. Pure: the catalog lookups are given (preload-ahead.ts gives the content's),
 // so a line read ahead (src/story/runtime.ts peekStory) names the same files its screen will load.
 
-/** How the scene on screen dresses its stage, as its screen does. */
-export type SceneLook = {
-  /** The heroine's outfit is chosen by the scene and its city (CharacterPortrait's sceneId and cityId). */
-  sceneId?: string;
-  cityId?: string;
+/** How the scene on screen dresses its stage, as its screen does: the scene and city that dress its figures (SceneDress), and more. */
+export type SceneLook = SceneDressing & {
   /** The costume the player chose for the heroine (the header's 「服」; src/domain/outfits.ts wornCostume), none: 普段の服. */
   worn?: string;
   /** The figure who stands for `# speaker: enemy` (the scene's `# person:` with a figure, a battle's opponent). */

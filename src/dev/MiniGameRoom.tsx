@@ -158,7 +158,7 @@ export function MiniGameRoom({ onClose }: { onClose: () => void }) {
           <div className="vn-background"><CanalScene /></div>
           <div className="minigame-room-window paper">
             <p className="minigame-room-line">（ここまでの台詞のあと、選択肢の代わりにゲームが始まります）</p>
-            <ChoicePoint key={round} minigame={tag} ready cast={{ heroine: { emotion: "neutral" } }} />
+            <ChoicePoint key={round} minigame={tag} ready cast={{ heroineEmotion: "neutral" }} />
           </div>
           <MiniGameSlot />
         </div>

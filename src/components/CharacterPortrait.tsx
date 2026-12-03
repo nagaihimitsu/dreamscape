@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
-import { characterAvatar, characterFaceFrame, characterImage, characterPlacement, faceFrameStyle, resolveCharacterCostume } from "../content/character-assets";
+import {
+  characterAvatar, characterFaceFrame, characterImage, characterPlacement, faceFrameStyle, resolveCharacterCostume,
+  type CharacterAsset, type CharacterSelection,
+} from "../content/character-assets";
 import type { StandPosition } from "../content/tags";
 import { loadPicture, pictureReady } from "../media/preload";
 import { characterCatalog as catalog } from "./character-catalog";
@@ -9,6 +12,7 @@ import type { PortraitFocus } from "./scene-stage";
 import { portraitBreath } from "./scene-atmosphere";
 import { LivePortrait } from "./LivePortrait";
 import { useWornCostume } from "./worn-costume";
+import { useSceneDress } from "./scene-dress";
 import { pictureTopAt, zoomedPlacement } from "./figure-zoom";
 import "./character-portrait.css";
 import { MOTION } from "./motion";
@@ -37,19 +41,32 @@ function useStandStep(stand: StandPosition | undefined): boolean {
   return step.moving;
 }
 
-/** A decorative layer. Position and image are independent of the Ink story, but for a scene's `# stand:` (written by its writer). */
+/**
+ * What a character wears in the scene the picture is drawn in (SceneDress), with the outfit the player chose for the
+ * heroine (the header's 「服」, changed in free time only) unless `fixed`; `costume` and `pose` over both.
+ */
+function useDressing(character: CharacterAsset | undefined, { costume, pose, fixed = false }: { costume?: string; pose?: string; fixed?: boolean }): CharacterSelection {
+  const { sceneId, cityId } = useSceneDress();
+  const wornNow = useWornCostume();
+  const worn = fixed ? undefined : wornNow;
+  return useMemo(
+    () => character ? resolveCharacterCostume(character, catalog.wardrobe, { sceneId, cityId, costume, pose, worn }) : {},
+    [character, sceneId, cityId, costume, pose, worn],
+  );
+}
+
+/**
+ * A decorative layer. Position and image are independent of the Ink story, but for a scene's `# stand:` (written by its
+ * writer). Dressed by the scene it is drawn in (SceneDress), unless `costume` and `pose` name them (Debug's preview).
+ */
 export function CharacterPortrait({
-  characterId, emotion, costume, pose, sceneId, cityId, countryId, regionId,
+  characterId, emotion, costume, pose,
   focus, stand, leaving, fallback, onImageError, children,
 }: {
   characterId: string;
   emotion?: string;
   costume?: string;
   pose?: string;
-  sceneId?: string;
-  cityId?: string;
-  countryId?: string;
-  regionId?: string;
   /** Speaking (slightly forward) or listening (slightly dimmed) while a line is read; none when no one on stage says it (stageFocus). */
   focus?: PortraitFocus;
   /** Where the scene's `# stand:` puts her (line-stage.css); none: her placement as it is. */
@@ -61,16 +78,9 @@ export function CharacterPortrait({
   children?: ReactNode;
 }) {
   const character = characters.find((item) => item.id === characterId);
-  // The outfit the player chose for the heroine (the header's 「服」), changed in free time only.
-  const worn = useWornCostume();
-  // Resolve from the scene context only, never from a changing line or its
+  // Resolve from the scene only, never from a changing line or its
   // emotion. Unavailable expressions therefore cannot change the outfit.
-  const selection = useMemo(
-    () => character
-      ? resolveCharacterCostume(character, catalog.wardrobe, { sceneId, cityId, countryId, regionId, costume, pose, worn })
-      : {},
-    [character, sceneId, cityId, countryId, regionId, costume, pose, worn],
-  );
+  const selection = useDressing(character, { costume, pose });
   // The pose's moving picture (characters.json `avatar`, its shared face `avatarFace`): drawn over the still one once it
   // moves; "failed" keeps the still picture for this outfit (reduced motion, no WebGL, files that cannot load).
   const avatar = character ? characterAvatar(character, selection) : null;
@@ -124,23 +134,16 @@ export function CharacterPortrait({
  * whispered hint, her line on a right answer): the picture of her portrait in the scene's outfit,
  * cropped to the head (character-portrait.css). Decorative: her name is written beside it.
  */
-export function CharacterFace({ characterId, emotion, sceneId, cityId, costume, fixed = false }: {
+export function CharacterFace({ characterId, emotion, costume, fixed = false }: {
   characterId: string;
   emotion?: string;
-  sceneId?: string;
-  cityId?: string;
   /** The outfit to show (the SNS's icon: progression/story.json `iconCostume`), over the scene's and the worn one. */
   costume?: string;
   /** Never the outfit the player chose for her (the SNS's icon is the person's own, fixed: 2026-11-26). */
   fixed?: boolean;
 }) {
   const character = characters.find((item) => item.id === characterId);
-  const wornNow = useWornCostume();
-  const worn = fixed ? undefined : wornNow;
-  const selection = useMemo(
-    () => character ? resolveCharacterCostume(character, catalog.wardrobe, { sceneId, cityId, worn, costume }) : {},
-    [character, sceneId, cityId, worn, costume],
-  );
+  const selection = useDressing(character, { costume, fixed });
   if (!character) return null;
   const image = characterImage(character, { ...selection, emotion });
   const neutral = characterImage(character, { ...selection, emotion: "neutral" });
@@ -158,18 +161,12 @@ export function CharacterFace({ characterId, emotion, sceneId, cityId, costume, 
  * The character's whole standing picture in a box its caller places and sizes (the mini-game's bowler at the far end of
  * the pitch): the scene's outfit, without a placement of its own or breathing. Decorative.
  */
-export function CharacterFigure({ characterId, emotion, sceneId, cityId }: {
+export function CharacterFigure({ characterId, emotion }: {
   characterId: string;
   emotion?: string;
-  sceneId?: string;
-  cityId?: string;
 }) {
   const character = characters.find((item) => item.id === characterId);
-  const worn = useWornCostume();
-  const selection = useMemo(
-    () => character ? resolveCharacterCostume(character, catalog.wardrobe, { sceneId, cityId, worn }) : {},
-    [character, sceneId, cityId, worn],
-  );
+  const selection = useDressing(character, {});
   if (!character) return null;
   const image = characterImage(character, { ...selection, emotion });
   const neutral = characterImage(character, { ...selection, emotion: "neutral" });

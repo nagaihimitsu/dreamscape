@@ -5,6 +5,7 @@ import { getJourneyForCity } from "../../content/journeys";
 import { CanalScene } from "../../components/CanalScene";
 import { CharacterFigure, CharacterPortrait } from "../../components/CharacterPortrait";
 import { Modal, ModalTitle } from "../../components/Modal";
+import { SceneDress } from "../../components/scene-dress";
 import { holdTaps } from "../../components/tap-hold";
 import type { GameState } from "../../domain/game";
 import { playerLatinName } from "../../domain/name-romaji";
@@ -119,33 +120,36 @@ function MiniGameStage({ entry, game, play, onClose }: { entry: Entry; game: Gam
   }), [game.playerName, game.heroineName, game.playerNameReading, play.auto, play.reduceMotion, play.onQuiet, play.onMusic, onClose, revision]);
   const tag = useMemo(() => miniGameUseTag(use), [use]);
   const cast = useMemo<MiniGameStageCast>(() => ({
-    heroine: { emotion: "neutral", sceneId: entry.lookSceneId, cityId: entry.cityId },
+    heroineEmotion: "neutral",
     ...(use.person ? { person: <CharacterFigure characterId={use.person} /> } : {}),
-  }), [entry.lookSceneId, entry.cityId, use.person]);
+  }), [use.person]);
   // Esc in a play is the host's (中断する where it can be left): the stage stays.
   const escape = () => {
     if (!scene.current?.querySelector(".minigame-layer")) onClose();
   };
   // Opened under the finger on the list: a moment with no press (the start waits for its own guard too).
   return <Modal labelledBy={titleId} onClose={escape} className="minigame-collection-stage" settlePresses>
-    <MiniGameProvider value={environment}>
-      <div ref={scene} className="vn-scene minigame-collection-scene" data-testid="minigame-collection-stage" data-game={definition.id}>
-        <div className="vn-background">{use.bg ? <CanalScene backgroundId={use.bg} /> : null}</div>
-        {/* She stands on the stage, and the person opposite her beside her, as in the story before the game (the encounter's
-            two slots). */}
-        <div className={`vn-character-layer${use.person ? " encounter-character-layer" : ""}`} data-two-characters={use.person ? true : undefined}>
-          <div className={use.person ? "encounter-character-slot encounter-character-heroine" : undefined}>
-            <CharacterPortrait characterId="heroine" sceneId={entry.lookSceneId} cityId={entry.cityId} />
+    {/* Dressed as in the scene the game is in (lookSceneId). */}
+    <SceneDress sceneId={entry.lookSceneId} cityId={entry.cityId}>
+      <MiniGameProvider value={environment}>
+        <div ref={scene} className="vn-scene minigame-collection-scene" data-testid="minigame-collection-stage" data-game={definition.id}>
+          <div className="vn-background">{use.bg ? <CanalScene backgroundId={use.bg} /> : null}</div>
+          {/* She stands on the stage, and the person opposite her beside her, as in the story before the game (the encounter's
+              two slots). */}
+          <div className={`vn-character-layer${use.person ? " encounter-character-layer" : ""}`} data-two-characters={use.person ? true : undefined}>
+            <div className={use.person ? "encounter-character-slot encounter-character-heroine" : undefined}>
+              <CharacterPortrait characterId="heroine" />
+            </div>
+            {use.person && <div className="encounter-character-slot encounter-character-enemy"><CharacterPortrait characterId={use.person} /></div>}
           </div>
-          {use.person && <div className="encounter-character-slot encounter-character-enemy"><CharacterPortrait characterId={use.person} /></div>}
+          <ModalTitle id={titleId} onClose={onClose} className="minigame-collection-band">{definition.titleJa}</ModalTitle>
+          <div className="minigame-collection-window">
+            <p className="minigame-collection-from">{entry.whereJa}</p>
+            <ChoicePoint minigame={tag} ready cast={cast} />
+          </div>
+          <MiniGameSlot />
         </div>
-        <ModalTitle id={titleId} onClose={onClose} className="minigame-collection-band">{definition.titleJa}</ModalTitle>
-        <div className="minigame-collection-window">
-          <p className="minigame-collection-from">{entry.whereJa}</p>
-          <ChoicePoint minigame={tag} ready cast={cast} />
-        </div>
-        <MiniGameSlot />
-      </div>
-    </MiniGameProvider>
+      </MiniGameProvider>
+    </SceneDress>
   </Modal>;
 }
