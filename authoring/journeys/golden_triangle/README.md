@@ -8,7 +8,7 @@
 
 | 内容 | 正本 |
 | --- | --- |
-| 旅行編の設定（都市の順・開始資金 ₹38,000・難しさの段階・英語版） | `content/journeys/golden_triangle/manifest.json` |
+| 旅行編の設定（都市の順・開始資金 ₹60,000・難しさの段階・英語版） | `content/journeys/golden_triangle/manifest.json` |
 | 台本（場所のファイル・差し込みの場面・ツアー・SNS の投稿） | `content/journeys/golden_triangle/stories/` |
 | クイズ・都市・地図と移動・観光・デート・場面・店・ツアー | `content/journeys/golden_triangle/` の各フォルダ |
 | 英語版 | `content/journeys/golden_triangle/en/` |

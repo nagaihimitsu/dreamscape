@@ -1,5 +1,5 @@
 {
-  "initialBudget": 60,
+  "initialBudget": 600,
   "hotelPlaceId": "p_hotel",
   "lodgingCost": 10,
   "retryMinutes": 15,
