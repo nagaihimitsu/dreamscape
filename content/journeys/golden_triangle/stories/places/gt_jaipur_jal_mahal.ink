@@ -56,9 +56,11 @@ INCLUDE modules.ink
 { cond("episode gt_jaipur_finale"):
     # speaker: heroine
     # reaction: heroine,surprised,sparkle
+    # voice: gt_jaipur_date_jal_mahal_023
     わ、きれい！　この町の結婚式に出たんです。花嫁さんの手、ずっと見ちゃって。描いてもらっても、いいですか
     # speaker: gt_farhana
     # term: gt_term_mehndi_name
+    # voice: gt_jaipur_date_jal_mahal_farhana_013
     花嫁さんの手を見たなら、話が早いわ。手の甲と手のひら、両方ね
 - else:
     # speaker: heroine

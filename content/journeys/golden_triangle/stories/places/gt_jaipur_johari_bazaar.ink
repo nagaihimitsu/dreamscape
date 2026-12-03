@@ -80,6 +80,7 @@ INCLUDE modules.ink
 }
 { cond("episode gt_jaipur_finale"):
     # speaker: gt_nasreen
+    # voice: gt_jaipur_date_johari_bazaar_nasreen_019
     招待客でも、腕輪は要るのよ。式が済んでも、この町じゃ、次の式がすぐ来るんだから
 - else:
     # speaker: gt_nasreen

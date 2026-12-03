@@ -54,6 +54,7 @@ INCLUDE modules.ink
         # speaker: heroine
         # reaction: heroine,surprised,question
         # photo: gt_album_j090 # photo_caption: ランプの下、差し出された手のひら
+        # voice: gt_jaipur_hotel_mehndi_night_019
         ねえ、見て。模様だけのはずなのに、真ん中のところだけ、なんだか変なの
     }
 }
