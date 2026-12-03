@@ -3831,6 +3831,9 @@
     "gt_agra_main_taj_mahal_battle_nikhil_003": {
       "noteJa": "早口のまま、困りきって。"
     },
+    "gt_agra_hotel_vinod_vinod_003": {
+      "noteJa": "ゆっくり、ていねいに。「あさって」をはっきり。読み：ファテープル・シークリー。"
+    },
     "gt_agra_main_taj_mahal_battle_nikhil_004": {
       "noteJa": "必死に頼みこむ。"
     },
@@ -4565,6 +4568,9 @@
     "gt_jaipur_date_johari_bazaar_nasreen_003": {
       "noteJa": "楽しそうに、たたみかける。"
     },
+    "gt_jaipur_date_johari_bazaar_nasreen_019": {
+      "noteJa": "結婚式の後に来た客に。商売っ気たっぷりに、楽しそうにたたみかける。"
+    },
     "gt_jaipur_date_johari_bazaar_nasreen_005": {
       "noteJa": "軽く付け足す。"
     },
@@ -4939,6 +4945,9 @@
     "gt_jaipur_epilogue_kamla_012": {
       "noteJa": "デリーで初めて会ったときの台詞（gt_delhi_arrival_kamla_008）と同じ言い方で始める（地の文）。『……でも』からは真顔で念を押す。（2026-11-27 に、録音した1行を文の切れ目で2行に分けた2行目。続けて言う調子で。）"
     },
+    "gt_jaipur_epilogue_kamla_013": {
+      "noteJa": "告白を断ったと打ち明けたヒロインに。慰めず、認める。真顔で短く、最後の『ずっといい』だけ少し柔らかく。"
+    },
     "gt_jaipur_hotel_mehndi_morning_jaipur_hotel_front_003": {
       "noteJa": "一晩で濃く染まった手を見て、感嘆から始め、後半はからかい半分に。読み：お姑さん＝おしゅうとめさん。（2026-11-27 に、録音した1行を文の切れ目で2行に分けた1行目。次の行へ続ける調子で。）"
     },
@@ -4959,6 +4968,9 @@
     },
     "gt_jaipur_date_jal_mahal_farhana_010": {
       "noteJa": "ならわしの説明。後半は内緒話のように少し声をひそめて、楽しげに。読み：手の甲＝てのこう、初夜＝しょや。（2026-11-27 に、録音した1行を文の切れ目で3行に分けた1行目。次の行へ続ける調子で。）"
+    },
+    "gt_jaipur_date_jal_mahal_farhana_013": {
+      "noteJa": "結婚式の後に来た客に。花嫁の手を見たと聞いて、話の早い客だと楽しげに。読み：手の甲＝てのこう。"
     },
     "gt_jaipur_date_jal_mahal_farhana_011": {
       "noteJa": "ならわしの説明。後半は内緒話のように少し声をひそめて、楽しげに。読み：手の甲＝てのこう、初夜＝しょや。（2026-11-27 に、録音した1行を文の切れ目で3行に分けた2行目。続けて言う調子で。）"

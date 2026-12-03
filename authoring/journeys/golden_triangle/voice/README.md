@@ -305,13 +305,24 @@
 
 ## 2026-12-03/
 
-2026-12-03に作った、デリー到着の場面（`gt_delhi_arrival`）の書き直し（#564）で増えた7行の依頼です（ユーザーの依頼「voice:changes の「台本にない」7行」）。録り直しはありません（カムラの名乗り `gt_delhi_arrival_kamla_001` は文を変えずに残した）。前からのモデルの人物だけなので、`voiceCredits` に足すモデルはありません。
+2026-12-03に作った、デリー到着の場面（`gt_delhi_arrival`）の書き直し（#564）で増えた7行の依頼です（**下の「2026-12-03_fix/」にまとめ直したので、渡すのはそちら**）（ユーザーの依頼「voice:changes の「台本にない」7行」）。録り直しはありません（カムラの名乗り `gt_delhi_arrival_kamla_001` は文を変えずに残した）。前からのモデルの人物だけなので、`voiceCredits` に足すモデルはありません。
 
 - `india_voice_batch.txt`：ヒロインの台本 **2行**（手で作った）。新しい行2（宿の前での挨拶 `gt_delhi_arrival_007`、英語で書いてと頼む `_008`）。
 - `voicevox.txt`：VOICEVOX の依頼 **3行**。カムラの新しい行3（`gt_delhi_arrival_kamla_010`〜`_012`）。
 - `Aibishub.txt`：AivisSpeech の依頼 **2行**。宿の主人の新しい行2（`gt_delhi_arrival_delhi_hotel_owner_001`・`_002`）。
 - `india_heroine_lines.txt`・`entries.json`：作ったときの全部の台詞（`voice:script` の出力のまま）。この `entries.json` を置いたので、`voice:changes` はこの台本と比べる。
 - `cast.json`：場面の状況（`gt_delhi_arrival`）を書き直した場面に合わせ、新しい5行の注意を足した。カムラの名乗りの注意も「一息に言い切る」に直した。
+
+## 2026-12-03_fix/
+
+2026-12-03に作った、インド編の読みにくい所の直し（#566）で増えた・変わった台詞の依頼です（ユーザーの依頼「声の依頼書を作って」）。「2026-12-03/」の7行はまだ届いていないので、その分もこの依頼にまとめ直した（**「2026-12-03/」の代わり**。まだ録っていなければ、こちらを渡す）。前からのモデルの人物だけなので、`voiceCredits` に足すモデルはありません（`useJa` の書き足しも要らない）。
+
+- `india_voice_batch.txt`：ヒロインの台本 **10行**（手で作った）。新しい行8（デリー到着の2行〈#564〉、ジャイプールのエピローグの4行・ジャル・マハルの1行・メヘンディの夜の1行〈#566〉）と録り直し2（`gt_agra_main_itimad_tomb_001`・`gt_jaipur_finale_007`）。
+- `Aibishub.txt`：AivisSpeech の依頼 **6行**。宿の主人の新しい行2（`gt_delhi_arrival_delhi_hotel_owner_001`・`_002`）、ファルハーナの新しい行1（`gt_jaipur_date_jal_mahal_farhana_013`）、ナスリーンの新しい行1（`gt_jaipur_date_johari_bazaar_nasreen_019`）、録り直し2（ヴィノード `gt_agra_hotel_vinod_vinod_003`、ニキル `gt_agra_main_taj_mahal_battle_nikhil_003`）。
+- `voicevox.txt`：VOICEVOX の依頼 **4行**。カムラの新しい行4（`gt_delhi_arrival_kamla_010`〜`_012`、`gt_jaipur_epilogue_kamla_013`）。
+- `india_heroine_lines.txt`・`entries.json`：作ったときの全部の台詞（`voice:script` の出力のまま）。この `entries.json` を置いたので、`voice:changes` はこの台本と比べる。
+- `cast.json`：新しい3行（カムラ・ファルハーナ・ナスリーン）とヴィノードの録り直しの行に、注意を足した。
+- 録り直しの4行は、文が変わったので同じ ID のまま録り直す（届いたら声を差し替え、`recorded.json` を書き直す）。
 
 ## 名前のために書き直した行
 
