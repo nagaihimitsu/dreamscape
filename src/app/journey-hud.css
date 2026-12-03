@@ -168,6 +168,13 @@
    budget keeps its room, so neither the header nor the scene under it moves when it
    shows at a choice; hidden, it is neither seen nor read. */
 .journey-hud[data-view="talk"] .hud-wallet { visibility: hidden; }
+/* In such a talk the keys stand faint (2026-12-03 user decision: "more transparent, for the immersion; a tap on the top
+   makes them clear"): a tap anywhere on the header (JourneyHud's data-awake, for a while), a mouse over it, a focus in
+   it or an open panel brings them out clear. They can be pressed while faint too. */
+.hud-actions :is(.hud-tool, .held-item-button, .hud-outfits-button) { transition: opacity var(--motion-short) var(--ease-out); }
+.journey-hud[data-view="talk"]:not([data-awake], :hover, :focus-within, :has([aria-expanded="true"])) .hud-actions :is(.hud-tool, .held-item-button, .hud-outfits-button) {
+  opacity: var(--ds-opacity-soft);
+}
 /* In such a talk the header steps back further (2026-11-25 user decision, after comparing the talk with a romance game
    on an iPhone): the place and time show as the talk begins (and when its place changes: the plate's key), then fade
    away after five seconds, keeping their room (still read by screen readers); the keys stay, round marks without their words, as every key (its name for screen readers and voice control). At a choice ("all") the whole header shows

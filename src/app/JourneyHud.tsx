@@ -37,7 +37,7 @@ import type { SessionToast } from "./useGameSession";
 import { useMeasuredHeight } from "../components/useMeasuredHeight";
 import "./journey-hud.css";
 import "./hud-effects.css";
-import { MOTION } from "../components/motion";
+import { MOTION, NOTICE } from "../components/motion";
 import { focusQuietly } from "../components/scene-focus";
 
 import { t } from "../i18n";
@@ -157,6 +157,7 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, scenePlaceJa,
   photoFlight?: PrintFlight | null;
 } & MenuActions) {
   const measured = useMeasuredHeight("--hud-h");
+  const [awake, wake] = useAwake();
   const shownClock = clock ?? game.travel;
   const weekday = getGameWeekday(shownClock.calendar);
   const money = formatMoneyForCity(game.currentCityId, game.travelBudget);
@@ -216,7 +217,8 @@ export function JourneyHud({ game, place, view, sceneBackgroundId, scenePlaceJa,
     backdrop?.placeId ? mapCities() : []);
   return (
     // A landmark of its own (2026-11-29, an axe check: the place and the held items lay outside every landmark).
-    <section className="journey-hud" aria-label={t("旅の状況")} data-testid="journey-bar" data-view={view} ref={measured} onMouseDown={keepFocusOffControls}>
+    <section className="journey-hud" aria-label={t("旅の状況")} data-testid="journey-bar" data-view={view} data-awake={awake || undefined}
+      ref={measured} onMouseDown={keepFocusOffControls} onPointerDown={wake}>
       <div className="hud-status">
         {/* A new place shows its plate again in a talk, where it fades after a while (journey-hud.css). Words only, no
             marks before them (2026-11-25 user decision: the header as blended as it can be). */}
@@ -354,6 +356,22 @@ function HudRecordTools({ onNote, noteLabel = t("ノート"), noteNew, noteGleam
  * is, as on a page's plain text, instead of dropping it to the page: the open
  * ≡メニュー panel then gives it back to its button (HudMenu).
  */
+/**
+ * Over a talk the keys stand faint (journey-hud.css; 2026-12-03 user decision: the immersion first): a tap anywhere on
+ * the header brings them out clear for a while (NOTICE.long), each tap from its start again; then they step back.
+ */
+function useAwake(): [boolean, () => void] {
+  const [taps, setTaps] = useState(0);
+  const [awake, setAwake] = useState(false);
+  useEffect(() => {
+    if (!taps) return;
+    setAwake(true);
+    const timer = window.setTimeout(() => setAwake(false), NOTICE.long);
+    return () => window.clearTimeout(timer);
+  }, [taps]);
+  return [awake, () => setTaps((count) => count + 1)];
+}
+
 function keepFocusOffControls(event: { target: EventTarget; preventDefault: () => void }) {
   if (event.target instanceof Element && !event.target.closest("button, a, input, select, summary, [tabindex]")) event.preventDefault();
 }
