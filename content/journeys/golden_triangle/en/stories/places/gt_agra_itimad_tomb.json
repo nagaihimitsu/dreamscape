@@ -58,13 +58,13 @@
     },
     {
       "who": "narrator",
-      "ja": "庭の奥の白い墓廟は、大きくはない。けれど近づくほど、壁一面に色の石の模様が浮かび上がってくる。",
-      "en": "The white tomb at the back of the garden was not big. But the closer you got, the more the patterns of colored stone appeared across the walls."
+      "ja": "{heroine_name}は墓廟の前で振り返り、白い壁の色の石の模様を、もう一度見上げた。",
+      "en": "In front of the tomb, {heroine_name} turned and looked up again at the colored stone patterns on the white walls."
     },
     {
       "who": "heroine",
-      "ja": "わあ……これが『ベビー・タージ』だね。名前どおり、かわいい",
-      "en": "Wow... So this is the “Baby Taj.” It's cute, just like the name."
+      "ja": "やっぱり、『ベビー・タージ』って感じ。名前どおり、かわいい",
+      "en": "It really does feel like a “Baby Taj.” It's cute, just like the name."
     },
     {
       "who": "gt_vimla",

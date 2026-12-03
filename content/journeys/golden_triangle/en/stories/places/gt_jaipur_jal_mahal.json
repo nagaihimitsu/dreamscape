@@ -58,6 +58,16 @@
     },
     {
       "who": "heroine",
+      "ja": "わ、きれい！　この町の結婚式に出たんです。花嫁さんの手、ずっと見ちゃって。描いてもらっても、いいですか",
+      "en": "Wow, so pretty! I went to a wedding in this city. I couldn't stop looking at the bride's hands. Could you draw some on me?"
+    },
+    {
+      "who": "gt_farhana",
+      "ja": "花嫁さんの手を見たなら、話が早いわ。手の甲と手のひら、両方ね",
+      "en": "If you saw the bride's hands, you know already. The back of the hand and the palm, both."
+    },
+    {
+      "who": "heroine",
       "ja": "わ、きれい！　この町で、結婚式に呼ばれたんです。描いてもらっても、いいですか",
       "en": "Wow, it's beautiful! I've been invited to a wedding in this town. Could you draw one for me?"
     },

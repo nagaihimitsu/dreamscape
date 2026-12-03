@@ -377,6 +377,8 @@ INCLUDE modules.ink
 # reaction: enemy,anger
 # voice: gt_delhi_finale_battle_aman_006
 女性車両？　そんなもの、あるわけない。……ほら。やっぱり、話がおかしいんです
+# speaker: narrator
+毎日車で会社に通うアマンは、もう何年も地下鉄に乗っていないらしい。
 -> quiz(1) ->
 # background: gt_bg_delhi_hotel_alley
 { quiz_correct:
@@ -433,7 +435,7 @@ INCLUDE modules.ink
 }
 # speaker: narrator
 # se: gt_auto_rickshaw_horn
-日が傾くころ、アマンがオートリキシャを止めた。
+すっかり日の落ちた路地の口で、アマンがオートリキシャを止めた。
 # speaker: gt_delhi_auto_driver
 # voice: gt_delhi_finale_battle_delhi_auto_driver_001
 メーターは壊れてるよ

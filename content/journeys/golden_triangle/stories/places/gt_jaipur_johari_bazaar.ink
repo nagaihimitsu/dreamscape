@@ -54,8 +54,14 @@ INCLUDE modules.ink
     # voice: gt_jaipur_date_johari_bazaar_025
     ……カムラさんに、欲しいものは欲しいと言いなさいって、言われたばっかりだったのに
 }
-# speaker: narrator
-この町の結婚式に呼ばれた、と{heroine_name}が話すと、ナスリーンの目が光った。
+// 結婚式（フィナーレ）の後にも選べるので、式の前と後で分ける（2026-12-03）。
+{ cond("episode gt_jaipur_finale"):
+    # speaker: narrator
+    この町の結婚式に出てきた、と{heroine_name}が話すと、ナスリーンの目が光った。
+- else:
+    # speaker: narrator
+    この町の結婚式に呼ばれた、と{heroine_name}が話すと、ナスリーンの目が光った。
+}
 # speaker: gt_nasreen
 # voice: gt_jaipur_date_johari_bazaar_nasreen_002
 結婚式？　あなた、花嫁さん？
@@ -72,9 +78,14 @@ INCLUDE modules.ink
     # voice: gt_jaipur_date_johari_bazaar_005
     そこの『今のところは』の人。今、何か言おうとしたでしょ
 }
-# speaker: gt_nasreen
-# voice: gt_jaipur_date_johari_bazaar_nasreen_003
-招待客なら、なおさら。結婚式の腕輪は、女の人みんなの楽しみよ
+{ cond("episode gt_jaipur_finale"):
+    # speaker: gt_nasreen
+    招待客でも、腕輪は要るのよ。式が済んでも、この町じゃ、次の式がすぐ来るんだから
+- else:
+    # speaker: gt_nasreen
+    # voice: gt_jaipur_date_johari_bazaar_nasreen_003
+    招待客なら、なおさら。結婚式の腕輪は、女の人みんなの楽しみよ
+}
 # speaker: narrator
 ナスリーンは棚から腕輪を一本取り、彼女の手首に合わせながら話してくれた。
 # speaker: gt_nasreen

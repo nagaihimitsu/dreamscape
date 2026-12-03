@@ -3,8 +3,8 @@
   "lines": [
     {
       "who": "narrator",
-      "ja": "アーグラから車で一時間ほど。畑の中の道の先、尾根の上に、赤い石の町が丸ごと載っていた。",
-      "en": "About an hour by car from Agra. Past a road through the fields, a whole red stone town sat on top of a ridge."
+      "ja": "下の町から坂を上りきると、尾根の上に、赤い石の町が丸ごと載っていた。",
+      "en": "You walked up the slope from the town below. On top of the ridge sat a whole town of red stone."
     },
     {
       "who": "heroine",
@@ -63,18 +63,8 @@
     },
     {
       "who": "narrator",
-      "ja": "巨大な門へ続く急な石段を上りきって、{heroine_name}はまだ息を整えていた。",
-      "en": "After the steep climb to the huge gate, {heroine_name} was still catching her breath."
-    },
-    {
-      "who": "narrator",
-      "ja": "見上げるアーチの内側に、流れるような文字が刻まれている。",
-      "en": "Inside the arch above you, flowing letters were cut into the stone."
-    },
-    {
-      "who": "narrator",
-      "ja": "同じ段に、男が一人座っていた。五十過ぎ。ヘルメットの跡がついた髪。",
-      "en": "A man sat on the same step. He was over fifty, and his hair still showed the mark of a helmet."
+      "ja": "{heroine_name}は息を整えながら、同じ段の男の様子をうかがった。五十過ぎ。ヘルメットの跡がついた髪。",
+      "en": "Still catching her breath, {heroine_name} looked at the man on the same step. He was over fifty, and his hair still showed the mark of a helmet."
     },
     {
       "who": "narrator",

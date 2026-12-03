@@ -73,18 +73,13 @@
     },
     {
       "who": "narrator",
-      "ja": "川に面した八角形の塔。白い大理石の欄干の向こうに、遠くタージ・マハルが霞んで見える。",
-      "en": "The octagonal tower faced the river. Past the white marble railing, the Taj Mahal floated far away in the haze."
+      "ja": "出口へ流れていくツアーの一行の先頭で、添乗員が旗を振っている。",
+      "en": "At the front of the tour group moving toward the exit, the guide was waving a flag."
     },
     {
       "who": "narrator",
-      "ja": "旗を掲げた添乗員の後ろで、ツアーの一行が出口へ流れていく。",
-      "en": "Behind the guide with the flag, the tour group flowed toward the exit."
-    },
-    {
-      "who": "narrator",
-      "ja": "ただ一人、鳥打ち帽の老人だけが、床にあぐらをかいて動かなかった。",
-      "en": "Only the old man in the flat cap sat cross-legged on the floor and did not move."
+      "ja": "鳥打ち帽の老人は、塔の床にあぐらをかいたまま、まだ動かなかった。",
+      "en": "The old man in the flat cap still sat cross-legged on the tower floor. He did not move."
     },
     {
       "who": "gt_agra_fort_old_man",

@@ -333,8 +333,8 @@
     },
     {
       "who": "narrator",
-      "ja": "柱時計が、賭けの一時間まであと数分を指している。{heroine_name}はミッティの小瓶を手に取った。",
-      "en": "The clock pointed to a few minutes before the end of the bet's hour. {heroine_name} picked up the small bottle of mitti."
+      "ja": "話し込むうちに、柱時計の長い針はずいぶん回っていた。賭けの一時間まで、あと数分。{heroine_name}はミッティの小瓶を手に取った。",
+      "en": "While they talked, the long hand of the clock had moved a long way. Only a few minutes were left in the bet's hour. {heroine_name} picked up the small bottle of mitti."
     },
     {
       "who": "heroine",

@@ -65,9 +65,9 @@ INCLUDE modules.ink
 # speaker: narrator
 # leave: enemy
 # term: gt_term_diana_bench
-タージ・マハルへ続く長い水路の途中に、白い大理石のベンチがある。記念写真の列が、今日も二十人ほど伸びていた。
+二人は、白い大理石のベンチの前の、記念写真の列に並んでみた。前には、二十人ほど。
 # speaker: narrator
-列に並んでいた{heroine_name}の前に、青年が飛び出してきた。額に汗。胸ポケットを、何度も手で押さえている。
+さっきの青年が、{heroine_name}の前に飛び出してきた。額に汗。胸ポケットを、何度も手で押さえている。
 # speaker: gt_nikhil
 # unnamed
 # voice: gt_agra_main_taj_mahal_battle_nikhil_001
@@ -89,7 +89,7 @@ INCLUDE modules.ink
 戻ってきたら、あのベンチで指輪を出すんです。三か月前から決めてたんです
 # speaker: enemy
 # voice: gt_agra_main_taj_mahal_battle_nikhil_003
-写真を撮るはずだった友達が、来られなくなって。僕が並び直したら、その間に彼女が戻ってきてしまう
+列に並んで、写真も撮ってくれるはずだった友達が、来られなくなって。今から僕が並んだら、その間に彼女が戻ってきてしまう
 # speaker: enemy
 # voice: gt_agra_main_taj_mahal_battle_nikhil_004
 お二人で、恋人同士みたいに、ベンチでゆっくり写真を撮っていてくれませんか。彼女が戻ったら、代わってください
@@ -373,6 +373,9 @@ INCLUDE modules.ink
 # speaker: narrator
 アンワルは杖の先で、足もとの土を軽く突いた。
 -> gt_agra_finale_battle_claim ->
+// 手帳の資料をどこで得たかを一行で（2026-12-03）。推理クイズの資料は見つけていなくても読めるので、ここで手にした形にする。
+# speaker: narrator
+{heroine_name}は手帳を開いた。携帯で探して書き写した、タヴェルニエの旅行記の一節。岸辺の案内板にあった、この庭の調査の話。
 # speaker: heroine
 # emotion: serious
 # voice: gt_agra_finale_battle_004

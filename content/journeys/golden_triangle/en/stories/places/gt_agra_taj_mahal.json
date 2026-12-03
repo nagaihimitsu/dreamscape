@@ -73,13 +73,13 @@
     },
     {
       "who": "narrator",
-      "ja": "タージ・マハルへ続く長い水路の途中に、白い大理石のベンチがある。記念写真の列が、今日も二十人ほど伸びていた。",
-      "en": "Halfway along the long channel to the Taj Mahal, there was a white marble bench. The line for photos stretched about twenty people again today."
+      "ja": "二人は、白い大理石のベンチの前の、記念写真の列に並んでみた。前には、二十人ほど。",
+      "en": "You two joined the line for photos at the white marble bench. About twenty people were ahead of you."
     },
     {
       "who": "narrator",
-      "ja": "列に並んでいた{heroine_name}の前に、青年が飛び出してきた。額に汗。胸ポケットを、何度も手で押さえている。",
-      "en": "A young man jumped out in front of {heroine_name} in the line. Sweat on his forehead. He kept pressing his chest pocket with his hand."
+      "ja": "さっきの青年が、{heroine_name}の前に飛び出してきた。額に汗。胸ポケットを、何度も手で押さえている。",
+      "en": "The young man from before jumped out in front of {heroine_name}. Sweat on his forehead. He kept pressing his chest pocket with his hand."
     },
     {
       "who": "gt_nikhil",
@@ -108,8 +108,8 @@
     },
     {
       "who": "enemy",
-      "ja": "写真を撮るはずだった友達が、来られなくなって。僕が並び直したら、その間に彼女が戻ってきてしまう",
-      "en": "The friend who was going to take our photo couldn't come. If I get back in line, she'll come back before I'm done."
+      "ja": "列に並んで、写真も撮ってくれるはずだった友達が、来られなくなって。今から僕が並んだら、その間に彼女が戻ってきてしまう",
+      "en": "My friend was going to wait in line and take our photo, but he couldn't come. If I get in line now, she'll come back before I reach the bench."
     },
     {
       "who": "enemy",
@@ -515,6 +515,11 @@
       "who": "narrator",
       "ja": "アンワルは杖の先で、足もとの土を軽く突いた。",
       "en": "Anwar tapped the earth at his feet lightly with the tip of his cane."
+    },
+    {
+      "who": "narrator",
+      "ja": "{heroine_name}は手帳を開いた。携帯で探して書き写した、タヴェルニエの旅行記の一節。岸辺の案内板にあった、この庭の調査の話。",
+      "en": "{heroine_name} opened her notebook. In it was a passage from Tavernier's travel book that she had found on her phone and copied, and notes from the riverside sign about the digs in this garden."
     },
     {
       "who": "heroine",

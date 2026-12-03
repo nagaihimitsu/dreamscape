@@ -243,7 +243,7 @@ INCLUDE modules.ink
 うちの親父、その時間にここで毎年、同じ瓶を買ってた
 # speaker: narrator
 # photo: gt_album_d040 # photo_caption: ミッティの小瓶を手に取る
-柱時計が、賭けの一時間まであと数分を指している。{heroine_name}はミッティの小瓶を手に取った。
+話し込むうちに、柱時計の長い針はずいぶん回っていた。賭けの一時間まで、あと数分。{heroine_name}はミッティの小瓶を手に取った。
 # speaker: heroine
 # emotion: serious
 # voice: gt_delhi_main_jama_masjid_006

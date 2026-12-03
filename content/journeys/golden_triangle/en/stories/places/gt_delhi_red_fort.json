@@ -553,6 +553,11 @@
     },
     {
       "who": "narrator",
+      "ja": "毎日車で会社に通うアマンは、もう何年も地下鉄に乗っていないらしい。",
+      "en": "Aman drove to work every day. It seemed he hadn't ridden the metro in years."
+    },
+    {
+      "who": "narrator",
       "ja": "アマンは黙って携帯で調べ、画面を見つめたまま動かなくなった。",
       "en": "Aman checked on his phone in silence, then stared at the screen without moving."
     },
@@ -618,8 +623,8 @@
     },
     {
       "who": "narrator",
-      "ja": "日が傾くころ、アマンがオートリキシャを止めた。",
-      "en": "As the sun went down, Aman stopped an auto-rickshaw."
+      "ja": "すっかり日の落ちた路地の口で、アマンがオートリキシャを止めた。",
+      "en": "The sun had gone down. At the mouth of the alley, Aman stopped an auto-rickshaw."
     },
     {
       "who": "gt_delhi_auto_driver",

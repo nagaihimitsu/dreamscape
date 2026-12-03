@@ -441,6 +441,9 @@ INCLUDE modules.ink
     # emotion: worried
     彼女の部屋の扉が、細く開いた。
 }
+// おかみはここが初登場。誰で、なぜ朝から来たかを一行で（2026-12-03）。
+# speaker: narrator
+宿の主人の奥さんだ。夜中に部屋の明かりが何度もついたり消えたりするのを、帳場から見ていたらしい。
 # speaker: gt_delhi_hotel_okami
 # together: gt_delhi_hotel_okami enemy
 # local_word: gt_delhi_word_khichdi

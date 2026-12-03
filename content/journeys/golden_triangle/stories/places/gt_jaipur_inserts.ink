@@ -43,11 +43,19 @@ INCLUDE modules.ink
         # speaker: narrator
         彼女は、その手のひらを、こちらへ差し出した。
     }
-    # speaker: heroine
-    # emotion: teasing
-    # voice: gt_jaipur_hotel_mehndi_night_002
-    # photo: gt_album_j090 # photo_caption: ランプの下、差し出された手のひら
-    はい。探して。ちゃんと、隠したものがあるんだから
+    // 「模様だけで」を選んだ道では、彼女も何が隠されたか知らない（2026-12-03）。
+    { cond("flag gt_jaipur_mehndi_his_name") or cond("flag gt_jaipur_mehndi_her_secret"):
+        # speaker: heroine
+        # emotion: teasing
+        # voice: gt_jaipur_hotel_mehndi_night_002
+        # photo: gt_album_j090 # photo_caption: ランプの下、差し出された手のひら
+        はい。探して。ちゃんと、隠したものがあるんだから
+    - else:
+        # speaker: heroine
+        # reaction: heroine,surprised,question
+        # photo: gt_album_j090 # photo_caption: ランプの下、差し出された手のひら
+        ねえ、見て。模様だけのはずなのに、真ん中のところだけ、なんだか変なの
+    }
 }
 {
 - cond("flag gt_jaipur_mehndi_his_name"):

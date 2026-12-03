@@ -117,6 +117,11 @@
       "en": "Gaura polished a tomato and looked up at the windows. It was the practiced angle of someone who had looked up for forty years."
     },
     {
+      "who": "narrator",
+      "ja": "それから、{heroine_name}が手にしている入場券に目を留めた。",
+      "en": "Then her eyes stopped on the ticket in {heroine_name}'s hand."
+    },
+    {
       "who": "enemy",
       "ja": "ねえ、外国の娘さん。上に行くなら、頼みがあるの",
       "en": "Hey, foreign girl. If you go up, I have a favor to ask."
@@ -468,8 +473,8 @@
     },
     {
       "who": "narrator",
-      "ja": "ジャイプールのことなど、誰も知らない。カムラが、{heroine_name}の背中を押した。",
-      "en": "Nobody knew anything about Jaipur. Kamla pushed {heroine_name} on the back."
+      "ja": "ジャイプールの門の問いに、答えられそうな顔は一つもない。カムラが、{heroine_name}の背中を押した。",
+      "en": "Not one face looked ready to answer a Jaipur question at the gate. Kamla pushed {heroine_name} on the back."
     },
     {
       "who": "enemy",
@@ -603,8 +608,8 @@
     },
     {
       "who": "heroine",
-      "ja": "カムラさん、来たばかりなのに、もうこっちの人の言い方になってる……",
-      "en": "Kamla, you only just got here, and you already talk like the people here..."
+      "ja": "カムラさん、プージャーさんと本気で張り合ってる……。どっちも、負けず嫌いだ",
+      "en": "Kamla is really competing with Pooja... Neither of them likes to lose."
     },
     {
       "who": "narrator",

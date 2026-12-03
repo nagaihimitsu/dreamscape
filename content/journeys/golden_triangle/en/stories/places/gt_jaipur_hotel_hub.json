@@ -23,8 +23,8 @@
     },
     {
       "who": "narrator",
-      "ja": "デリーで招かれた結婚式の、花婿その人だ。",
-      "en": "He was the groom of the wedding you'd been invited to in Delhi."
+      "ja": "デリーで招かれた結婚式の、花婿その人だ。アーグラの屋上で決めたあと、「行きます」と返事を送ってあった。",
+      "en": "He was the groom of the wedding you'd been invited to in Delhi. After she decided on the roof in Agra, she had written back: \"We'll come.\""
     },
     {
       "who": "gt_aman",
@@ -88,8 +88,8 @@
     },
     {
       "who": "narrator",
-      "ja": "デリーでは、二人がカムラを見送った。今朝は、カムラの方から来た。",
-      "en": "In Delhi, you two saw Kamla off. This morning, Kamla came to you."
+      "ja": "デリーでは、二人がカムラを見送った。今朝は、カムラの方から来た。宿の名前は、アマンから聞き出したらしい。",
+      "en": "In Delhi, you two saw Kamla off. This morning, Kamla came to you. She must have gotten the name of the guesthouse from Aman."
     },
     {
       "who": "narrator",
@@ -173,6 +173,16 @@
     },
     {
       "who": "heroine",
+      "ja": "言いました。恋人には、なれないって。……言いにくいことも、ちゃんと自分で言えました",
+      "en": "I said it. That I can't be his girlfriend. ...Even the hard thing, I said it myself."
+    },
+    {
+      "who": "enemy",
+      "ja": "それも、言うべきことよ。黙って六十年より、ずっといい",
+      "en": "That needed saying too. Much better than sixty years of silence."
+    },
+    {
+      "who": "heroine",
       "ja": "……まだ、です。でも、六十年は待ちません。約束します",
       "en": "...Not yet. But I won't wait sixty years. I promise."
     },
@@ -245,6 +255,21 @@
       "who": "heroine",
       "ja": "ふふ。今のは、六十年待たなかった分",
       "en": "Heh. That was for not waiting sixty years."
+    },
+    {
+      "who": "heroine",
+      "ja": "断ったことは、取り消さないよ。……でも、この旅で一緒にいられてよかったのも、本当だから",
+      "en": "I won't take back my answer. ...But I'm really glad we were together on this trip. That's true too."
+    },
+    {
+      "who": "heroine",
+      "ja": "答えは、わたしから言うって約束したのに、まだだったね",
+      "en": "I promised I'd give you my answer, and I still haven't."
+    },
+    {
+      "who": "heroine",
+      "ja": "旅の終わりのせいには、したくないの。だから、帰ってから、普通の日に言う。……六十年は、待たせないから",
+      "en": "I don't want it to be because the trip is ending. So I'll tell you after we go home, on a normal day. ...I won't make you wait sixty years."
     },
     {
       "who": "heroine",
