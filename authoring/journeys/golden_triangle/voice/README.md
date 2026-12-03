@@ -303,6 +303,16 @@
 - 3本（`gt_agra_date_confession_039`・`_040`・`gt_agra_tour_morning_013`）を MP3（48kHz・モノラル・80kbps、ピークを -1 dB にそろえた）にして `content/journeys/golden_triangle/public/assets/voice/` に置き、`voice:tag` で `# voice:` を付け（2行、1ファイル。`gt_agra_tour_morning_013` は前からの札のまま、声を差し替えた）、`recorded.json` に記録しました（3本）。
 - 4本目の `gt_agra_tour_out_shared_006` は、zip が切れていて取り出せなかったので、同じ日に送り直してもらった（`india_heroine_voice_add8_bundle1_0001-0004_2`。前の3本は中身が同じ）。同じ形の MP3 にして、前の声と差し替え、`recorded.json` に記録しました（札は前からのまま）。これで4行とも届き、`voice:changes` の録り直しは、VOICEVOX 待ちのプージャーの1行だけです。
 
+## 2026-12-03/
+
+2026-12-03に作った、デリー到着の場面（`gt_delhi_arrival`）の書き直し（#564）で増えた7行の依頼です（ユーザーの依頼「voice:changes の「台本にない」7行」）。録り直しはありません（カムラの名乗り `gt_delhi_arrival_kamla_001` は文を変えずに残した）。前からのモデルの人物だけなので、`voiceCredits` に足すモデルはありません。
+
+- `india_voice_batch.txt`：ヒロインの台本 **2行**（手で作った）。新しい行2（宿の前での挨拶 `gt_delhi_arrival_007`、英語で書いてと頼む `_008`）。
+- `voicevox.txt`：VOICEVOX の依頼 **3行**。カムラの新しい行3（`gt_delhi_arrival_kamla_010`〜`_012`）。
+- `Aibishub.txt`：AivisSpeech の依頼 **2行**。宿の主人の新しい行2（`gt_delhi_arrival_delhi_hotel_owner_001`・`_002`）。
+- `india_heroine_lines.txt`・`entries.json`：作ったときの全部の台詞（`voice:script` の出力のまま）。この `entries.json` を置いたので、`voice:changes` はこの台本と比べる。
+- `cast.json`：場面の状況（`gt_delhi_arrival`）を書き直した場面に合わせ、新しい5行の注意を足した。カムラの名乗りの注意も「一息に言い切る」に直した。
+
 ## 名前のために書き直した行
 
 - `gt_agra_date_mariam_tomb_015`（マリアム廟のデート）：遊ぶ人が決める呼び名（`{player_address}`）を言う台詞で、声を付けられなかった行。2026-11-13 は呼び名入りの台本のままにし、2026-11-15 に「ねえ。わたし、いつもの呼び方で呼んでるでしょ。最初に、そう呼んでいいか、ちゃんと聞いたっけ」に書き直して、新しい ID `gt_agra_date_mariam_tomb_023` で 2026-11-15/ の台本に入れました（`_015` は録らなくてよい）。
