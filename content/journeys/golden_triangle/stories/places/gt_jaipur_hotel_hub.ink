@@ -137,8 +137,10 @@ INCLUDE modules.ink
 - cond("rejected"):
     # speaker: heroine
     # emotion: serious
+    # voice: gt_jaipur_epilogue_013
     言いました。恋人には、なれないって。……言いにくいことも、ちゃんと自分で言えました
     # speaker: enemy
+    # voice: gt_jaipur_epilogue_kamla_013
     それも、言うべきことよ。黙って六十年より、ずっといい
 - romance_stage >= 3:
     # speaker: heroine
@@ -197,14 +199,17 @@ INCLUDE modules.ink
 - cond("rejected"):
     # speaker: heroine
     # emotion: smile
+    # voice: gt_jaipur_epilogue_014
     断ったことは、取り消さないよ。……でも、この旅で一緒にいられてよかったのも、本当だから
 // 「待って」の後のデートで「答えは、わたしから言うね」と約束し、返事の場面がないまま旅が終わる道（2026-12-03）。
 - cond("date gt_agra_date_reassurance") or cond("date gt_jaipur_date_reassurance"):
     # speaker: heroine
     # emotion: serious
+    # voice: gt_jaipur_epilogue_015
     答えは、わたしから言うって約束したのに、まだだったね
     # speaker: heroine
     # emotion: smile
+    # voice: gt_jaipur_epilogue_016
     旅の終わりのせいには、したくないの。だから、帰ってから、普通の日に言う。……六十年は、待たせないから
 - romance_stage >= 3:
     # speaker: heroine

@@ -22,11 +22,13 @@ INCLUDE modules.ink
 # photo: gt_album_d001 # photo_caption: 路地の将軍カムラ # photo_with: gt_kamla
 路地の真ん中で、ショールの小柄な老婦人が椅子に陣取り、落花生を割りながら運び手に指図している。将軍みたいに。
 # speaker: gt_delhi_hotel_owner
+# voice: gt_delhi_arrival_delhi_hotel_owner_001
 ようこそ、長旅でしたね。……ああ、あちらは隣のカムラさん。この路地の主です
 # speaker: narrator
 {heroine_name}は胸の前で両手を合わせ、少し緊張した声で挨拶した。
 # speaker: heroine
 # emotion: smile
+# voice: gt_delhi_arrival_007
 ナマステ。はじめまして。今日から、お隣の宿に泊まります
 # speaker: narrator
 老婦人は落花生を割る手を止めずに、二人を上から下まで眺めた。
@@ -45,6 +47,7 @@ INCLUDE modules.ink
 # voice: gt_delhi_arrival_001
 わたしのガイドブック、初対面で不合格になった……
 # speaker: enemy
+# voice: gt_delhi_arrival_kamla_010
 こんなデリーは、どこにもないよ。わたしのを書いてやる
 # speaker: narrator
 # term: gt_term_devanagari
@@ -52,8 +55,10 @@ INCLUDE modules.ink
 カムラは運び手から段ボールを一枚取ると、端を破り、油性ペンで書き始めた。ヒンディー語で、迷いなく五行。
 # speaker: heroine
 # reaction: heroine,surprised,sweat
+# voice: gt_delhi_arrival_008
 あの……英語で書いていただけると、助かるんですけど
 # speaker: enemy
+# voice: gt_delhi_arrival_kamla_011
 わたしの町は、わたしの言葉で書く。読んでやるから、写しなさい
 # speaker: narrator
 # item_show: gt_delhi_kamla_memo
@@ -76,11 +81,13 @@ INCLUDE modules.ink
 # voice: gt_delhi_arrival_kamla_006
 説明したら、つまらない。
 # speaker: enemy
+# voice: gt_delhi_arrival_kamla_012
 五つ、全部回ってきなさい。写真じゃなく、自分の目で見るんだよ
 # speaker: narrator
 カムラが運び手のほうへ向き直ると、宿の主人が、二人の荷物を持ち上げながら小声で言った。
 # speaker: gt_delhi_hotel_owner
 # leave: gt_delhi_hotel_owner
+# voice: gt_delhi_arrival_delhi_hotel_owner_002
 あの人が、客に何か書いてやるのは初めて見ました。この路地に住んで、二十年になりますが
 # speaker: narrator
 落花生の殻が、また小気味よく割れた。{heroine_name}の目が、ついその手もとを追う。
