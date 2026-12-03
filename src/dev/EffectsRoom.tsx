@@ -24,6 +24,7 @@ import { useDebugVoiceRate } from "../app/debug-mode";
 import DebugVoiceRate from "../app/DebugVoiceRate";
 import { CanalScene } from "../components/CanalScene";
 import { CharacterPortrait } from "../components/CharacterPortrait";
+import { SceneDress } from "../components/scene-dress";
 import { SceneTint, WeatherLayer } from "../components/SceneAtmosphere";
 import { ItemShowLayer } from "../components/ItemShow";
 import { ItemOutLayer, itemOutCard } from "../components/ItemOut";
@@ -521,7 +522,7 @@ function EffectsStage({ reduce, systemReduced, onReduce, onRide }: {
           <ItemShowLayer itemId={itemShow} />
           <ItemOutLayer card={game ? itemOutCard(game, itemOut) : undefined} />
           <div className="vn-character-layer">
-            {portrait && <CharacterPortrait characterId="heroine" cityId={cityId} />}
+            {portrait && <SceneDress cityId={cityId}><CharacterPortrait characterId="heroine" /></SceneDress>}
           </div>
           <div className="vn-dialogue effects-room-window" {...{ [DIALOGUE_WINDOW_ATTRIBUTE]: "" }}>
             <div className="vn-window">

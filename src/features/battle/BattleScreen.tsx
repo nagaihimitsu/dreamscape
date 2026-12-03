@@ -27,6 +27,7 @@ import { dialogueObstructed } from "../../components/dialogueObstructed";
 import { CanalScene } from "../../components/CanalScene";
 import { SceneHeading } from "../../components/SceneHeading";
 import { CharacterFigure, CharacterPortrait, characterForBattle } from "../../components/CharacterPortrait";
+import { SceneDress } from "../../components/scene-dress";
 import { ChoicePoint } from "../../minigames/host/ChoicePoint";
 import { MiniGameSlot } from "../../minigames/host/MiniGameProvider";
 import { figureIsEnemy, oppositeFigures, sceneStageOf, stageLine, type PortraitFocus, type StageFigure, type StageLine } from "../../components/scene-stage";
@@ -306,8 +307,9 @@ export function BattleScreen({
   const landmarkAsset = tourismAssets.find((asset) => asset.id === landmark?.imageAssetId);
   // An answer's reveal: the landmark's photo, or another of its observation photos the question names.
   const revealPhoto = (assetId: string | undefined) => assetId ? tourismAssets.find((asset) => asset.id === assetId) : landmarkAsset;
-  // The city whose outfit the heroine wears here (her portrait and her face by the quiz card).
-  const heroineCityId = battle.cityId ?? landmark?.cityId;
+  // The city that dresses the figures here, with the battle (SceneDress: her portrait and her face by the quiz card, the
+  // opponent's portrait, the figures of a mini-game).
+  const cityId = battle.cityId ?? landmark?.cityId;
   const storyId = battle.storyId;
   // Reactions belong to their target, independently of the current speaker.
   // Unannotated frames retain the existing Ink and expression behavior.
@@ -439,315 +441,311 @@ export function BattleScreen({
   );
 
   return (
-    <div
-      className={`battle-screen ${answer && animatedAnswer === answerKey ? "answer-animating" : ""}`}
-      onClickCapture={(event) => {
-        // The second tap of a double tap on an answer is ignored, whatever moved under it.
-        if (answeredAt.current !== null && isSecondTap(performance.now() - answeredAt.current)) {
-          event.preventDefault();
-          event.stopPropagation();
-          // Heard and ignored: a faint ring where it landed (2026-11-13).
-          if (event.detail > 0) showIgnoredTap(event.clientX, event.clientY);
-        }
-      }}
-      data-phase={isDialogue ? "dialogue" : active.phase}
-      data-talk={talk || undefined}
-      data-answer-settling={answerSettling || undefined}
-      // ためと決め: the right answer held still (battle.css keeps the options as they were tapped, the chosen one pressed).
-      data-answer-held={holding || undefined}
-      data-effect-active={active.phase === "feedback" && effectAnswer === answerKey || undefined}
-      // An ordinary quiz's wrong answer, saved in this screen, plays no stamp: the option chosen gives a small shake (battle.css).
-      data-answer-missed={active.phase === "feedback" && !!answer && !answer.correct && !isSpecial && animatedAnswer === answerKey || undefined}
-      data-reduce-motion={reduceMotion || undefined}
-      data-dialogue-hidden={isDialogue && windowVisibility.hidden || undefined}
-      data-establishing={isDialogue && establishing || undefined}
-      data-quiet={staging?.quiet}
-      {...sceneTap.props}
-    >
-      {/* The stamp over the scene: a special battle's answer and the last answer of a full score. An ordinary quiz's
-          right answer has its 「○ 正解！」 on the option itself (QuizChoices; 2026-11-28 user decision). */}
-      {active.phase === "feedback" && answer && effectAnswer === answerKey && (isSpecial || perfectAnswer) && (
-        <div
-          className={`answer-effect ${answer.correct ? "answer-effect-correct" : "answer-effect-incorrect"}${perfectAnswer ? " answer-effect-perfect" : ""}`}
-          data-testid="answer-effect"
-          data-result={answer.correct ? "correct" : "incorrect"}
-          data-perfect={perfectAnswer || undefined}
-          aria-hidden="true"
-        >
-          <div className="answer-effect-rays">
-            {Array.from({ length: 8 }, (_, index) => <i key={index} />)}
-          </div>
-          <div className="answer-effect-stamp">
-            {perfectAnswer ? <><span className="answer-effect-perfect-title">Perfect</span><strong>{t("全問正解")}</strong></> : <>
-              <span className="answer-effect-symbol">{answer.correct ? "○" : "×"}</span>
-              <strong>{answer.correct ? t("正解！") : t("不正解")}</strong>
-            </>}
-          </div>
-        </div>
-      )}
-      <div className="battle-backdrop">
-        <CanalScene backgroundId={backgroundId} imageAssetId={landmarkAsset?.id} />
-        <SceneTint color={sceneTimeTint(game.travel.minute, atmosphere.tint === "off")} />
-      </div>
-      <SceneOverlays weather={atmosphere.weather} recall={staging?.recall} photo={staging?.photo} nameCut={nameCut} itemShow={staging?.itemShow}
-        quiet={!!staging?.quiet} itemOut={itemOutCard(game, staging?.itemOut)} />
-      {/* The battle's heading in every phase (S5): its landmark, or the battle's title for a city
-          finale; 手がかり帳 is in the header, shown at a choice: the talk's choices, a question, the
-          reasoning stop (whose panel also has its own 「手がかり帳を開く」). */}
-      <SceneHeading label={landmark?.nameJa ?? battle.titleJa} badge={tourSceneBadge(game)} />
+    <SceneDress sceneId={battle.id} cityId={cityId}>
       <div
-        className={`battle-stage ${talk ? "" : "battle-stage-compact"} ${battle.scope === "city_finale" ? "finale-stage" : ""}`}
-        data-testid={talk ? "scene-picture" : undefined}
+        className={`battle-screen ${answer && animatedAnswer === answerKey ? "answer-animating" : ""}`}
+        onClickCapture={(event) => {
+          // The second tap of a double tap on an answer is ignored, whatever moved under it.
+          if (answeredAt.current !== null && isSecondTap(performance.now() - answeredAt.current)) {
+            event.preventDefault();
+            event.stopPropagation();
+            // Heard and ignored: a faint ring where it landed (2026-11-13).
+            if (event.detail > 0) showIgnoredTap(event.clientX, event.clientY);
+          }
+        }}
+        data-phase={isDialogue ? "dialogue" : active.phase}
+        data-talk={talk || undefined}
+        data-answer-settling={answerSettling || undefined}
+        // ためと決め: the right answer held still (battle.css keeps the options as they were tapped, the chosen one pressed).
+        data-answer-held={holding || undefined}
+        data-effect-active={active.phase === "feedback" && effectAnswer === answerKey || undefined}
+        // An ordinary quiz's wrong answer, saved in this screen, plays no stamp: the option chosen gives a small shake (battle.css).
+        data-answer-missed={active.phase === "feedback" && !!answer && !answer.correct && !isSpecial && animatedAnswer === answerKey || undefined}
+        data-reduce-motion={reduceMotion || undefined}
+        data-dialogue-hidden={isDialogue && windowVisibility.hidden || undefined}
+        data-establishing={isDialogue && establishing || undefined}
+        data-quiet={staging?.quiet}
+        {...sceneTap.props}
       >
-        {/* The opponent's heading above the reasoning's panel (its name plate in the talk: `# cutin: name`, NameCutIn;
-            over a question, the name band over the window). */}
-        <div className="battle-enemy-info">
-          <p className="eyebrow">{battle.titleJa}</p>
-          <p className="enemy-title">{battle.enemyTitleJa}</p>
-          <h2>{battle.enemyNameJa}</h2>
-          <p className="enemy-detail">{battle.enemyDescriptionJa}</p>
-        </div>
-        <div ref={stageLayer} className="battle-characters" data-together={far ? "four" : beside ? "three" : undefined}>
-          {talk && stage.heroine && (
-            <div className="battle-character-slot battle-heroine">
-              <CharacterPortrait
-                characterId="heroine"
-                sceneId={battle.id}
-                cityId={heroineCityId}
-                emotion={heroineEmotion}
-                focus={focus.heroine}
-                stand={staging?.stand}
-                leaving={leaving.includes("heroine")}
-              >
-                {heroineReaction?.mark && <ComicEffect effect={heroineReaction.mark} reduceMotion={reduceMotion} cueKey={displayedStoryState ?? ""} />}
-              </CharacterPortrait>
+        {/* The stamp over the scene: a special battle's answer and the last answer of a full score. An ordinary quiz's
+            right answer has its 「○ 正解！」 on the option itself (QuizChoices; 2026-11-28 user decision). */}
+        {active.phase === "feedback" && answer && effectAnswer === answerKey && (isSpecial || perfectAnswer) && (
+          <div
+            className={`answer-effect ${answer.correct ? "answer-effect-correct" : "answer-effect-incorrect"}${perfectAnswer ? " answer-effect-perfect" : ""}`}
+            data-testid="answer-effect"
+            data-result={answer.correct ? "correct" : "incorrect"}
+            data-perfect={perfectAnswer || undefined}
+            aria-hidden="true"
+          >
+            <div className="answer-effect-rays">
+              {Array.from({ length: 8 }, (_, index) => <i key={index} />)}
             </div>
-          )}
-          <div className="battle-character-slot battle-enemy">{inPlace && oppositePortrait(inPlace.figure, inPlace.focus)}</div>
-          {beside && <div className="battle-character-slot battle-beside">{oppositePortrait(beside.figure, beside.focus)}</div>}
-          {far && <div className="battle-character-slot battle-far">{oppositePortrait(far.figure, far.focus)}</div>}
-        </div>
-      </div>
-      <div className="battle-paper-shell" {...{ [DIALOGUE_WINDOW_ATTRIBUTE]: "" }} data-remembered={remembered || undefined} aria-hidden={(isDialogue && windowVisibility.hidden) || coveredByCutIn || undefined} inert={(isDialogue && windowVisibility.hidden) || coveredByCutIn || undefined}>
-      {/* The talk's window (battle.css): its head and the reading area; a box of its own only in the talk. */}
-      <div className="battle-window">
-      {isDialogue && <DialogueWindowHead
-        plateClassName="battle-nameplate"
-        narration={!!frame && plate.narration}
-        remembered={remembered}
-        speaker={frame && showsSpeakerPlate(frame) && speaker}
-        band={band}
-      />}
-      {/* Over a question the opponent asks, a small 「Quiz」 by their name (the options above are scored, a talk's
-          choices never are; 2026-11-28 user decision); the explanation is no one's words, with no name over it. */}
-      {quizCard && <DialogueWindowHead
-        plateClassName="battle-nameplate"
-        narration={feedbackShown}
-        speaker={<>{battle.enemyNameJa}<span className="speaker-tag" data-testid="quiz-mark">
-          <span className="sr-only">（</span><span lang="en">Quiz</span><span className="sr-only">）</span>
-        </span></>}
-        band={band}
-      />}
-      <section
-        ref={readingArea}
-        className={`paper battle-paper${talk ? " battle-dialogue" : ""}`}
-        id="battle-content"
-        aria-label={t("クイズ")}
-        data-testid={chrome.rebuttal ? "reasoning-rebuttal" : undefined}
-      >
-        {isResult ? (
-          <BattleResult outcome={outcome} score={active.score} total={quiz.questions.length} clearedEpisode={clearedEpisode}
-            reduceMotion={reduceMotion} ways={resultWays} />
-        ) : isDialogue && frame ? (
-          <>
-            <LineStage frame={frame} names={{ heroine: game.heroineName, player: game.playerName, enemy: battle.enemyNameJa }} compact={choosing}>
-              <SceneLine revision={game.revision} frame={frame} lineRef={sceneTap.line} nameCut={!!nameCut} auto={auto} speed={speed}
-                onReady={onReady} onAdvance={advanceSafely} />
-            </LineStage>
-            {chrome.advance && <button
-              className="next"
-              data-testid={chrome.advance.testId}
-              disabled={!ready}
-              aria-label={chrome.advance.label}
-              onClick={advanceSafely}
-            >
-              <span aria-hidden="true">→</span>
-            </button>}
-          </>
-        ) : active.phase === "reasoning" ? (
-          <ReasoningPanel
-            game={game}
-            onPress={onPress}
-            onSubmit={onSubmitEvidence}
-            onNotebook={onNotebook}
-          />
-        ) : (
-          feedbackShown && answer ? (
-            <div
-              className="quiz-feedback"
-              data-testid="battle-feedback"
-              id="battle-feedback"
-              tabIndex={-1}
-            >
-              <h3 className="sr-only" role="status">{answer.correct ? t("正解") : t("不正解")}</h3>
-              {/* After a wrong answer the right option shows it (its mark and translation, QuizChoices); screen readers
-                  hear it here, read on from the explanation. */}
-              {!answer.correct && (
-                <p className="sr-only" data-testid="correct-answer">
-                  {t("正しい答え：")}
-                  {japaneseOnly ? correctTranslation : <>
-                    <span lang="en">{question.options.find((option) => option.id === question.correctOptionId)?.textEn}</span>
-                    {correctTranslation && <>{t("（{text}）", { text: correctTranslation })}</>}
-                  </>}
-                </p>
-              )}
-              {/* The explanation as the narration (2026-11-28 user decision: no one's words, so she is no teacher). */}
-              <p className="quiz-explanation">{answer.correct ? question.correctExplanationJa : question.incorrectExplanationJa}</p>
-              {/* The reveal on the landmark photo, only where the question has a region (revealRegion); on another of its
-                  observation photos where the question names one (revealImageAssetId, 2026-11-30). */}
-              {question.revealRegion && revealPhoto(question.revealImageAssetId) && (
-                <LandmarkReveal
-                  key={question.id}
-                  asset={revealPhoto(question.revealImageAssetId)!}
-                  region={question.revealRegion}
-                  captionJa={question.revealCaptionJa}
-                />
-              )}
-              {/* Its sources, with the answer chosen, are in ≡メニュー's 「画面の出典」 while it shows (2026-11-20 user decision). */}
-              <div className="quiz-feedback-actions">
-                {!japaneseOnly && onEnglish && <button type="button" className="text-button" onClick={() => onEnglish(question.id)}>
-                  {t("英文を確認する")}
-                </button>}
-                <button
-                  type="button"
-                  className="next"
-                  data-testid="battle-advance"
-                  aria-label={t("相手の反応を見る")}
-                  onClick={advanceSafely}
-                >
-                  <span aria-hidden="true">→</span>
-                </button>
-              </div>
+            <div className="answer-effect-stamp">
+              {perfectAnswer ? <><span className="answer-effect-perfect-title">Perfect</span><strong>{t("全問正解")}</strong></> : <>
+                <span className="answer-effect-symbol">{answer.correct ? "○" : "×"}</span>
+                <strong>{answer.correct ? t("正解！") : t("不正解")}</strong>
+              </>}
             </div>
-          ) : (
-          <div className="question-area" data-testid="battle-question">
-            {/* The battle's progress, for screen readers only (no question count on the screen). */}
-            <p className="sr-only">{t("第{number}問 / 全{total}問", { number: active.roundIndex + 1, total: quiz.questions.length })}</p>
-            {japaneseOnly ? (
-              <h2 className="question-en question-ja" lang="ja">{quizTranslation?.questionJa}</h2>
-            ) : (<>
-            <h2 className="question-en">
-              <InteractiveEnglish
-                key={question.id}
-                text={question.questionEn}
-                vocabulary={question.vocabularyJa}
-                metWords={metWords}
-                label={t("問題文")}
-                onDoubleTap={() =>
-                  revealTranslation(learning, question.textKey, "question")
-                }
-              />
-            </h2>
-            <div className="question-translation-tools">
-              <Translation learning={learning} id={question.textKey} part="question">
-                <ReadAloudButton reader={reader} part="question" text={question.questionEn} />
-              </Translation>
-              <TranslationAll learning={learning} id={question.textKey} />
-            </div>
-            </>)}
           </div>
-          )
         )}
-      </section>
-      <LineCards />
-      </div>
-      {/* The options float above the window, which keeps the question they answer, as the talk's choices do; her whisper
-          (the hint) above them, and after a right answer her line in its place (HeroineNote). */}
-      {quizCard && question && <div className="vn-choices battle-quiz-choices">
-        {/* The hint as the heroine's whisper: her words when the question has them (hintHeroineJa), else its hint
-            (hintJa, plain narration: shown as her note, not quoted as her words). Always shown over the options, with
-            no button to open or close it (user decision 2026-11-11). */}
-        {(active.phase === "question" || holding) && (
-          <HeroineNote
-            className="hint-whisper"
-            label={t("{name}の耳打ち", { name: game.heroineName })}
-            hideLabel
-            text={question.hintHeroineJa ?? question.hintJa}
-            emotion="smile"
-            sceneId={battle.id}
-            cityId={heroineCityId}
+        <div className="battle-backdrop">
+          <CanalScene backgroundId={backgroundId} imageAssetId={landmarkAsset?.id} />
+          <SceneTint color={sceneTimeTint(game.travel.minute, atmosphere.tint === "off")} />
+        </div>
+        <SceneOverlays weather={atmosphere.weather} recall={staging?.recall} photo={staging?.photo} nameCut={nameCut} itemShow={staging?.itemShow}
+          quiet={!!staging?.quiet} itemOut={itemOutCard(game, staging?.itemOut)} />
+        {/* The battle's heading in every phase (S5): its landmark, or the battle's title for a city
+            finale; 手がかり帳 is in the header, shown at a choice: the talk's choices, a question, the
+            reasoning stop (whose panel also has its own 「手がかり帳を開く」). */}
+        <SceneHeading label={landmark?.nameJa ?? battle.titleJa} badge={tourSceneBadge(game)} />
+        <div
+          className={`battle-stage ${talk ? "" : "battle-stage-compact"} ${battle.scope === "city_finale" ? "finale-stage" : ""}`}
+          data-testid={talk ? "scene-picture" : undefined}
+        >
+          {/* The opponent's heading above the reasoning's panel (its name plate in the talk: `# cutin: name`, NameCutIn;
+              over a question, the name band over the window). */}
+          <div className="battle-enemy-info">
+            <p className="eyebrow">{battle.titleJa}</p>
+            <p className="enemy-title">{battle.enemyTitleJa}</p>
+            <h2>{battle.enemyNameJa}</h2>
+            <p className="enemy-detail">{battle.enemyDescriptionJa}</p>
+          </div>
+          <div ref={stageLayer} className="battle-characters" data-together={far ? "four" : beside ? "three" : undefined}>
+            {talk && stage.heroine && (
+              <div className="battle-character-slot battle-heroine">
+                <CharacterPortrait
+                  characterId="heroine"
+                  emotion={heroineEmotion}
+                  focus={focus.heroine}
+                  stand={staging?.stand}
+                  leaving={leaving.includes("heroine")}
+                >
+                  {heroineReaction?.mark && <ComicEffect effect={heroineReaction.mark} reduceMotion={reduceMotion} cueKey={displayedStoryState ?? ""} />}
+                </CharacterPortrait>
+              </div>
+            )}
+            <div className="battle-character-slot battle-enemy">{inPlace && oppositePortrait(inPlace.figure, inPlace.focus)}</div>
+            {beside && <div className="battle-character-slot battle-beside">{oppositePortrait(beside.figure, beside.focus)}</div>}
+            {far && <div className="battle-character-slot battle-far">{oppositePortrait(far.figure, far.focus)}</div>}
+          </div>
+        </div>
+        <div className="battle-paper-shell" {...{ [DIALOGUE_WINDOW_ATTRIBUTE]: "" }} data-remembered={remembered || undefined} aria-hidden={(isDialogue && windowVisibility.hidden) || coveredByCutIn || undefined} inert={(isDialogue && windowVisibility.hidden) || coveredByCutIn || undefined}>
+        {/* The talk's window (battle.css): its head and the reading area; a box of its own only in the talk. */}
+        <div className="battle-window">
+        {isDialogue && <DialogueWindowHead
+          plateClassName="battle-nameplate"
+          narration={!!frame && plate.narration}
+          remembered={remembered}
+          speaker={frame && showsSpeakerPlate(frame) && speaker}
+          band={band}
+        />}
+        {/* Over a question the opponent asks, a small 「Quiz」 by their name (the options above are scored, a talk's
+            choices never are; 2026-11-28 user decision); the explanation is no one's words, with no name over it. */}
+        {quizCard && <DialogueWindowHead
+          plateClassName="battle-nameplate"
+          narration={feedbackShown}
+          speaker={<>{battle.enemyNameJa}<span className="speaker-tag" data-testid="quiz-mark">
+            <span className="sr-only">（</span><span lang="en">Quiz</span><span className="sr-only">）</span>
+          </span></>}
+          band={band}
+        />}
+        <section
+          ref={readingArea}
+          className={`paper battle-paper${talk ? " battle-dialogue" : ""}`}
+          id="battle-content"
+          aria-label={t("クイズ")}
+          data-testid={chrome.rebuttal ? "reasoning-rebuttal" : undefined}
+        >
+          {isResult ? (
+            <BattleResult outcome={outcome} score={active.score} total={quiz.questions.length} clearedEpisode={clearedEpisode}
+              reduceMotion={reduceMotion} ways={resultWays} />
+          ) : isDialogue && frame ? (
+            <>
+              <LineStage frame={frame} names={{ heroine: game.heroineName, player: game.playerName, enemy: battle.enemyNameJa }} compact={choosing}>
+                <SceneLine revision={game.revision} frame={frame} lineRef={sceneTap.line} nameCut={!!nameCut} auto={auto} speed={speed}
+                  onReady={onReady} onAdvance={advanceSafely} />
+              </LineStage>
+              {chrome.advance && <button
+                className="next"
+                data-testid={chrome.advance.testId}
+                disabled={!ready}
+                aria-label={chrome.advance.label}
+                onClick={advanceSafely}
+              >
+                <span aria-hidden="true">→</span>
+              </button>}
+            </>
+          ) : active.phase === "reasoning" ? (
+            <ReasoningPanel
+              game={game}
+              onPress={onPress}
+              onSubmit={onSubmitEvidence}
+              onNotebook={onNotebook}
+            />
+          ) : (
+            feedbackShown && answer ? (
+              <div
+                className="quiz-feedback"
+                data-testid="battle-feedback"
+                id="battle-feedback"
+                tabIndex={-1}
+              >
+                <h3 className="sr-only" role="status">{answer.correct ? t("正解") : t("不正解")}</h3>
+                {/* After a wrong answer the right option shows it (its mark and translation, QuizChoices); screen readers
+                    hear it here, read on from the explanation. */}
+                {!answer.correct && (
+                  <p className="sr-only" data-testid="correct-answer">
+                    {t("正しい答え：")}
+                    {japaneseOnly ? correctTranslation : <>
+                      <span lang="en">{question.options.find((option) => option.id === question.correctOptionId)?.textEn}</span>
+                      {correctTranslation && <>{t("（{text}）", { text: correctTranslation })}</>}
+                    </>}
+                  </p>
+                )}
+                {/* The explanation as the narration (2026-11-28 user decision: no one's words, so she is no teacher). */}
+                <p className="quiz-explanation">{answer.correct ? question.correctExplanationJa : question.incorrectExplanationJa}</p>
+                {/* The reveal on the landmark photo, only where the question has a region (revealRegion); on another of its
+                    observation photos where the question names one (revealImageAssetId, 2026-11-30). */}
+                {question.revealRegion && revealPhoto(question.revealImageAssetId) && (
+                  <LandmarkReveal
+                    key={question.id}
+                    asset={revealPhoto(question.revealImageAssetId)!}
+                    region={question.revealRegion}
+                    captionJa={question.revealCaptionJa}
+                  />
+                )}
+                {/* Its sources, with the answer chosen, are in ≡メニュー's 「画面の出典」 while it shows (2026-11-20 user decision). */}
+                <div className="quiz-feedback-actions">
+                  {!japaneseOnly && onEnglish && <button type="button" className="text-button" onClick={() => onEnglish(question.id)}>
+                    {t("英文を確認する")}
+                  </button>}
+                  <button
+                    type="button"
+                    className="next"
+                    data-testid="battle-advance"
+                    aria-label={t("相手の反応を見る")}
+                    onClick={advanceSafely}
+                  >
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </div>
+            ) : (
+            <div className="question-area" data-testid="battle-question">
+              {/* The battle's progress, for screen readers only (no question count on the screen). */}
+              <p className="sr-only">{t("第{number}問 / 全{total}問", { number: active.roundIndex + 1, total: quiz.questions.length })}</p>
+              {japaneseOnly ? (
+                <h2 className="question-en question-ja" lang="ja">{quizTranslation?.questionJa}</h2>
+              ) : (<>
+              <h2 className="question-en">
+                <InteractiveEnglish
+                  key={question.id}
+                  text={question.questionEn}
+                  vocabulary={question.vocabularyJa}
+                  metWords={metWords}
+                  label={t("問題文")}
+                  onDoubleTap={() =>
+                    revealTranslation(learning, question.textKey, "question")
+                  }
+                />
+              </h2>
+              <div className="question-translation-tools">
+                <Translation learning={learning} id={question.textKey} part="question">
+                  <ReadAloudButton reader={reader} part="question" text={question.questionEn} />
+                </Translation>
+                <TranslationAll learning={learning} id={question.textKey} />
+              </div>
+              </>)}
+            </div>
+            )
+          )}
+        </section>
+        <LineCards />
+        </div>
+        {/* The options float above the window, which keeps the question they answer, as the talk's choices do; her whisper
+            (the hint) above them, and after a right answer her line in its place (HeroineNote). */}
+        {quizCard && question && <div className="vn-choices battle-quiz-choices">
+          {/* The hint as the heroine's whisper: her words when the question has them (hintHeroineJa), else its hint
+              (hintJa, plain narration: shown as her note, not quoted as her words). Always shown over the options, with
+              no button to open or close it (user decision 2026-11-11). */}
+          {(active.phase === "question" || holding) && (
+            <HeroineNote
+              className="hint-whisper"
+              label={t("{name}の耳打ち", { name: game.heroineName })}
+              hideLabel
+              text={question.hintHeroineJa ?? question.hintJa}
+              emotion="smile"
+            />
+          )}
+          {/* Her short line on a right answer, only where the question has one (heroineCorrectJa). */}
+          {feedbackShown && answer?.correct && question.heroineCorrectJa && (
+            <HeroineNote
+              label={game.heroineName}
+              text={question.heroineCorrectJa}
+              emotion="happy"
+              testId="heroine-correct"
+            />
+          )}
+          <QuizChoices
+            question={question}
+            optionsJa={quizTranslation?.optionsJa}
+            learning={learning}
+            reader={reader}
+            japaneseOnly={japaneseOnly}
+            metWords={metWords}
+            answer={shownAnswer}
+            disabled={active.phase !== "question"}
+            chosenId={answer?.optionId}
+            glowing={!holding && active.phase === "feedback" && glowAnswer === answerKey}
+            popping={active.phase === "feedback" && effectAnswer === answerKey}
+            animateLeaving={animatedAnswer === answerKey && !reduceMotion}
+            onAnswer={(optionId) => {
+              if (onAnswer(optionId)) {
+                // The English being read (the automatic reading, or a button's) stops at the answer.
+                reader.stop();
+                answeredAt.current = performance.now();
+                setAnswerSettling(true);
+                const key = `${battle.id}:${active.roundIndex}:${optionId}`;
+                setAnimatedAnswer(key);
+                const moving = !reduceMotion && !document.hidden && !systemMotionReduced();
+                // A right answer: held still first (its pulse, sound, mark and explanation come after); under reduced
+                // motion no hold, its glow at once. A wrong one of a special battle: its stamp.
+                const beat = answerBeat({ right: optionId === question.correctOptionId, moving, special: isSpecial });
+                if (beat === "hold") setHeldAnswer(key);
+                else if (beat === "glow") setGlowAnswer(key);
+                else if (beat === "stamp") setEffectAnswer(key);
+              }
+            }}
           />
-        )}
-        {/* Her short line on a right answer, only where the question has one (heroineCorrectJa). */}
-        {feedbackShown && answer?.correct && question.heroineCorrectJa && (
-          <HeroineNote
-            label={game.heroineName}
-            text={question.heroineCorrectJa}
-            emotion="happy"
-            sceneId={battle.id}
-            cityId={heroineCityId}
-            testId="heroine-correct"
-          />
-        )}
-        <QuizChoices
-          question={question}
-          optionsJa={quizTranslation?.optionsJa}
-          learning={learning}
-          reader={reader}
-          japaneseOnly={japaneseOnly}
-          metWords={metWords}
-          answer={shownAnswer}
-          disabled={active.phase !== "question"}
-          chosenId={answer?.optionId}
-          glowing={!holding && active.phase === "feedback" && glowAnswer === answerKey}
-          popping={active.phase === "feedback" && effectAnswer === answerKey}
-          animateLeaving={animatedAnswer === answerKey && !reduceMotion}
-          onAnswer={(optionId) => {
-            if (onAnswer(optionId)) {
-              // The English being read (the automatic reading, or a button's) stops at the answer.
-              reader.stop();
-              answeredAt.current = performance.now();
-              setAnswerSettling(true);
-              const key = `${battle.id}:${active.roundIndex}:${optionId}`;
-              setAnimatedAnswer(key);
-              const moving = !reduceMotion && !document.hidden && !systemMotionReduced();
-              // A right answer: held still first (its pulse, sound, mark and explanation come after); under reduced
-              // motion no hold, its glow at once. A wrong one of a special battle: its stamp.
-              const beat = answerBeat({ right: optionId === question.correctOptionId, moving, special: isSpecial });
-              if (beat === "hold") setHeldAnswer(key);
-              else if (beat === "glow") setGlowAnswer(key);
-              else if (beat === "stamp") setEffectAnswer(key);
-            }
-          }}
-        />
-      </div>}
-      {/* The talk's choices float above its window, which keeps the line they answer (romance-scene.css .vn-choices). */}
-      {isDialogue && frame && choosing && onChoose && <div className="vn-choices">
-        <ChoicePoint minigame={frame.minigame} ready={ready} cast={{
-          heroine: { emotion: heroineEmotion, sceneId: battle.id, cityId: heroineCityId },
-          ...(stage.opposite ? { person: <CharacterFigure characterId={stage.opposite.figure} /> } : {}),
-        }}>
-          <SceneChoices choices={choices} disabled={!ready} onChoose={onChoose} testId="battle-choice" />
-        </ChoicePoint>
-      </div>}
+        </div>}
+        {/* The talk's choices float above its window, which keeps the line they answer (romance-scene.css .vn-choices). */}
+        {isDialogue && frame && choosing && onChoose && <div className="vn-choices">
+          <ChoicePoint minigame={frame.minigame} ready={ready} cast={{
+            heroineEmotion,
+            ...(stage.opposite ? { person: <CharacterFigure characterId={stage.opposite.figure} /> } : {}),
+          }}>
+            <SceneChoices choices={choices} disabled={!ready} onChoose={onChoose} testId="battle-choice" />
+          </ChoicePoint>
+        </div>}
+        </div>
+        {/* The talk's tools, at the screen's lower left corner (DialogueControls). */}
+        {isDialogue && <DialogueControls close={<DialogueWindowHide state={windowVisibility} />} entries={entries} auto={auto} hidden={windowVisibility.hidden || coveredByCutIn} />}
+        {isDialogue && <DialogueWindowRestore state={windowVisibility} />}
+        <MiniGameSlot />
+        {cutIn && <ReasoningCutIn kind={cutIn} reduceMotion={reduceMotion} onComplete={() => {
+          setCutIn(null);
+          window.requestAnimationFrame(() =>
+            readingArea.current?.querySelector<HTMLButtonElement>('[data-testid="reasoning-notebook"]')?.focus({ preventScroll: true }),
+          );
+        }} />}
+        {quizCutIn && <QuizCutIn reduceMotion={reduceMotion} onComplete={() => {
+          setQuizCutIn(false);
+          // The talk's line or button that had the focus went with the talk: once the question takes it again, a lost
+          // focus goes where a new screen's does (the scene's heading, scene-focus.ts), never left on the page body. A
+          // focus placed meanwhile (the header's ≡メニュー) stays.
+          window.requestAnimationFrame(() => focusSceneHeading(document.getElementById("main")));
+        }} />}
       </div>
-      {/* The talk's tools, at the screen's lower left corner (DialogueControls). */}
-      {isDialogue && <DialogueControls close={<DialogueWindowHide state={windowVisibility} />} entries={entries} auto={auto} hidden={windowVisibility.hidden || coveredByCutIn} />}
-      {isDialogue && <DialogueWindowRestore state={windowVisibility} />}
-      <MiniGameSlot />
-      {cutIn && <ReasoningCutIn kind={cutIn} reduceMotion={reduceMotion} onComplete={() => {
-        setCutIn(null);
-        window.requestAnimationFrame(() =>
-          readingArea.current?.querySelector<HTMLButtonElement>('[data-testid="reasoning-notebook"]')?.focus({ preventScroll: true }),
-        );
-      }} />}
-      {quizCutIn && <QuizCutIn reduceMotion={reduceMotion} onComplete={() => {
-        setQuizCutIn(false);
-        // The talk's line or button that had the focus went with the talk: once the question takes it again, a lost
-        // focus goes where a new screen's does (the scene's heading, scene-focus.ts), never left on the page body. A
-        // focus placed meanwhile (the header's ≡メニュー) stays.
-        window.requestAnimationFrame(() => focusSceneHeading(document.getElementById("main")));
-      }} />}
-    </div>
+    </SceneDress>
   );
 }

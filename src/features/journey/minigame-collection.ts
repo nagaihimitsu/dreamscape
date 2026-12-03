@@ -31,7 +31,7 @@ export function collectionGames(uses: readonly MiniGameUse[], cityOf: (sceneId: 
 }
 
 /**
- * The scene the heroine's look is chosen by (her outfit: CharacterFigure's sceneId), as the scene's screen gives it: a
+ * The scene that dresses the figures of its game (SceneDress: her outfit, the person's), as the scene's screen gives it: a
  * date's ID (RomanceScene), a battle's ID (BattleScreen), a guide's landmark (TourismScreen), else the scene's own
  * (EncounterScreen; an arrival or epilogue, which no game is in yet, by its city alone).
  */
