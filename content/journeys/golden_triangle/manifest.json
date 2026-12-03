@@ -25,7 +25,7 @@
     "unitJa": "ルピー",
     "unit": "whole"
   },
-  "initialBudget": 38000,
+  "initialBudget": 60000,
   "startWeekday": 0,
   "initialState": {
     "affection": 0,

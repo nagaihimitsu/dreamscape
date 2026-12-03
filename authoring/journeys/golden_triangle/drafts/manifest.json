@@ -8,7 +8,7 @@
     "jaipur"
   ],
   "currency": "INR",
-  "initialBudget": 38000,
+  "initialBudget": 60000,
   "cityPlan": {
     "lodgingCost": 0,
     "mainTourismCount": 4,

@@ -41,16 +41,15 @@ describe("Golden Triangle budget", () => {
       `budget ₹${journey.initialBudget}`);
   });
 
-  // The balance pass's rule (user decision 2026-11-13, ₹38,000): played at the cheapest fares, every main part, every date
-  // and every scene payment fit the budget; the dearest way (an auto-rickshaw wherever one runs, every optional payment)
-  // may not, and running short is part of the trip (India has no scene that gives money). The balance report counts it
+  // Clearing does not depend on money (user decision 2026-12-03, ₹60,000 ≈ ¥100,000): even the dearest way (an
+  // auto-rickshaw wherever one runs, every optional payment) fits the standard budget. The balance report counts it
   // (npm run balance:report; a second admission to a place is not counted).
-  it("lets everything be played at the cheapest fares within the budget, and only at those", () => {
+  it("lets everything be played even at the dearest fares within the budget", () => {
     const [input] = balanceInputs(process.cwd(), "golden_triangle");
     const report = journeyBalance(input);
     expect(report.budget).toBe(journey.initialBudget);
     expect(report.spend.min).toBeLessThanOrEqual(journey.initialBudget!);
-    expect(report.spend.max).toBeGreaterThan(journey.initialBudget!);
+    expect(report.spend.max).toBeLessThanOrEqual(journey.initialBudget!);
     console.log(`Golden Triangle full play: ₹${report.spend.min}–₹${report.spend.max}; budget ₹${journey.initialBudget}`);
   });
 });
