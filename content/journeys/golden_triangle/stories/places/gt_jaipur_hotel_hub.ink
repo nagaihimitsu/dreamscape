@@ -20,7 +20,7 @@ INCLUDE modules.ink
 # speaker: narrator
 荷物を置くなり、{heroine_name}は携帯を開いた。カムラの孫、アマンからの連絡だ。
 # speaker: narrator
-デリーで招かれた結婚式の、花婿その人だ。
+デリーで招かれた結婚式の、花婿その人だ。アーグラの屋上で決めたあと、「行きます」と返事を送ってあった。
 # speaker: gt_aman
 # phone: received
 # term: gt_term_baraat
@@ -76,7 +76,7 @@ INCLUDE modules.ink
 # speaker: narrator
 降りてきたのは、桃色のサリーのカムラだった。
 # speaker: narrator
-デリーでは、二人がカムラを見送った。今朝は、カムラの方から来た。
+デリーでは、二人がカムラを見送った。今朝は、カムラの方から来た。宿の名前は、アマンから聞き出したらしい。
 # speaker: narrator
 運転手が何か文句を言っている。料金を半分に値切られたらしい。
 # speaker: heroine
@@ -133,6 +133,13 @@ INCLUDE modules.ink
     # speaker: enemy
     # voice: gt_jaipur_epilogue_kamla_007
     よろしい。言い過ぎるくらいで、ちょうどいいのよ
+// 告白に「恋人にはなれない」と答えた後（2026-12-03）。段階は下がらないので、romance_stage >= 3 より先に分ける。
+- cond("rejected"):
+    # speaker: heroine
+    # emotion: serious
+    言いました。恋人には、なれないって。……言いにくいことも、ちゃんと自分で言えました
+    # speaker: enemy
+    それも、言うべきことよ。黙って六十年より、ずっといい
 - romance_stage >= 3:
     # speaker: heroine
     # reaction: heroine,shy,blush
@@ -187,6 +194,18 @@ INCLUDE modules.ink
     # voice: gt_jaipur_epilogue_009
     # photo: gt_album_j138 # photo_caption: 六十年待たなかった分
     ふふ。今のは、六十年待たなかった分
+- cond("rejected"):
+    # speaker: heroine
+    # emotion: smile
+    断ったことは、取り消さないよ。……でも、この旅で一緒にいられてよかったのも、本当だから
+// 「待って」の後のデートで「答えは、わたしから言うね」と約束し、返事の場面がないまま旅が終わる道（2026-12-03）。
+- cond("date gt_agra_date_reassurance") or cond("date gt_jaipur_date_reassurance"):
+    # speaker: heroine
+    # emotion: serious
+    答えは、わたしから言うって約束したのに、まだだったね
+    # speaker: heroine
+    # emotion: smile
+    旅の終わりのせいには、したくないの。だから、帰ってから、普通の日に言う。……六十年は、待たせないから
 - romance_stage >= 3:
     # speaker: heroine
     # emotion: smile

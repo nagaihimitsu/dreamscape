@@ -62,11 +62,9 @@ INCLUDE modules.ink
 # scene: battle
 # background: gt_bg_agra_agra_fort
 # speaker: narrator
-川に面した八角形の塔。白い大理石の欄干の向こうに、遠くタージ・マハルが霞んで見える。
+出口へ流れていくツアーの一行の先頭で、添乗員が旗を振っている。
 # speaker: narrator
-旗を掲げた添乗員の後ろで、ツアーの一行が出口へ流れていく。
-# speaker: narrator
-ただ一人、鳥打ち帽の老人だけが、床にあぐらをかいて動かなかった。
+鳥打ち帽の老人は、塔の床にあぐらをかいたまま、まだ動かなかった。
 # speaker: gt_agra_fort_old_man
 # unnamed
 # voice: gt_agra_main_agra_fort_battle_duggal_001

@@ -56,11 +56,11 @@ INCLUDE modules.ink
 # background: gt_bg_agra_itimad_tomb
 # speaker: narrator
 # leave: enemy
-庭の奥の白い墓廟は、大きくはない。けれど近づくほど、壁一面に色の石の模様が浮かび上がってくる。
+{heroine_name}は墓廟の前で振り返り、白い壁の色の石の模様を、もう一度見上げた。
 # speaker: heroine
 # reaction: heroine,happy,sparkle
 # voice: gt_agra_main_itimad_tomb_001
-わあ……これが『ベビー・タージ』だね。名前どおり、かわいい
+やっぱり、『ベビー・タージ』って感じ。名前どおり、かわいい
 # speaker: gt_vimla
 # unnamed
 # leave: gt_vimla

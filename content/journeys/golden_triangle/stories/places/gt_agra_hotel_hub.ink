@@ -122,7 +122,7 @@ INCLUDE modules.ink
 読めなかったの、わたしだけじゃなくて、よかった
 # speaker: gt_vinod
 # voice: gt_agra_hotel_vinod_vinod_003
-明日の朝、このお客さんを、シークリーへ乗せていきます。ファテープル・シークリー。……お二人は、もう？
+このお客さんは、あさって、シークリーへ乗せていきます。ファテープル・シークリー。……お二人は、もう？
 # speaker: heroine
 # voice: gt_agra_hotel_vinod_003
 まだです。宿の帳場で、ツアーの紙は見ました

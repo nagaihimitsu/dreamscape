@@ -11,7 +11,7 @@ INCLUDE modules.ink
 # weather: dust
 # speaker: narrator
 # photo: gt_album_a049 # photo_caption: 尾根の上に、町が丸ごと
-アーグラから車で一時間ほど。畑の中の道の先、尾根の上に、赤い石の町が丸ごと載っていた。
+下の町から坂を上りきると、尾根の上に、赤い石の町が丸ごと載っていた。
 # speaker: heroine
 # reaction: heroine,surprised,interrobang
 # voice: gt_agra_fatehpur_sikri_guide_001
@@ -57,11 +57,7 @@ INCLUDE modules.ink
 # photo: gt_album_a052 # photo_caption: アーチの真下、文字の帯
 # term: gt_term_buland_darwaza
 # term: gt_term_calligraphy_band
-巨大な門へ続く急な石段を上りきって、{heroine_name}はまだ息を整えていた。
-# speaker: narrator
-見上げるアーチの内側に、流れるような文字が刻まれている。
-# speaker: narrator
-同じ段に、男が一人座っていた。五十過ぎ。ヘルメットの跡がついた髪。
+{heroine_name}は息を整えながら、同じ段の男の様子をうかがった。五十過ぎ。ヘルメットの跡がついた髪。
 # speaker: narrator
 携帯の翻訳アプリを碑文に向けたまま、笑っているのか泣いているのか分からない声を出している。
 # speaker: gt_agra_fatehpur_man

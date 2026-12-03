@@ -567,6 +567,11 @@
       "en": "The door of her room opened a crack."
     },
     {
+      "who": "narrator",
+      "ja": "宿の主人の奥さんだ。夜中に部屋の明かりが何度もついたり消えたりするのを、帳場から見ていたらしい。",
+      "en": "She was the guesthouse owner's wife. From the front desk, it seemed, she had seen a room light go on and off again and again in the night."
+    },
+    {
       "who": "gt_delhi_hotel_okami",
       "ja": "キチュリー。うちでは、お腹を壊したら、これ",
       "en": "Khichdi. When your stomach is bad, we give this in our house"

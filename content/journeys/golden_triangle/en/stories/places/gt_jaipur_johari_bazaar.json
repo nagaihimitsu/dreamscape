@@ -63,6 +63,11 @@
     },
     {
       "who": "narrator",
+      "ja": "この町の結婚式に出てきた、と{heroine_name}が話すと、ナスリーンの目が光った。",
+      "en": "When {heroine_name} said she had been to a wedding in this city, Nasreen's eyes lit up."
+    },
+    {
+      "who": "narrator",
       "ja": "この町の結婚式に呼ばれた、と{heroine_name}が話すと、ナスリーンの目が光った。",
       "en": "When {heroine_name} said she had been invited to a wedding in this town, Nasreen's eyes lit up."
     },
@@ -85,6 +90,11 @@
       "who": "heroine",
       "ja": "そこの『今のところは』の人。今、何か言おうとしたでしょ",
       "en": "You, the “for now” person. You were about to say something just now, weren't you?"
+    },
+    {
+      "who": "gt_nasreen",
+      "ja": "招待客でも、腕輪は要るのよ。式が済んでも、この町じゃ、次の式がすぐ来るんだから",
+      "en": "Even guests need bangles. In this city, when one wedding is over, the next one comes soon."
     },
     {
       "who": "gt_nasreen",

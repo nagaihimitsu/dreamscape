@@ -52,14 +52,24 @@ INCLUDE modules.ink
 # speaker: gt_farhana
 # voice: gt_jaipur_date_jal_mahal_farhana_009
 いつか、扇風機と鏡のある自分のお店を持つのが夢
-# speaker: heroine
-# reaction: heroine,surprised,sparkle
-# voice: gt_jaipur_date_jal_mahal_021
-わ、きれい！　この町で、結婚式に呼ばれたんです。描いてもらっても、いいですか
-# speaker: gt_farhana
-# term: gt_term_mehndi_name
-# voice: gt_jaipur_date_jal_mahal_farhana_010
-結婚式なら、手の甲と手のひら、両方ね
+// 結婚式（フィナーレ）の後にも選べるので、式の前と後で入りの言葉を分ける（2026-12-03）。
+{ cond("episode gt_jaipur_finale"):
+    # speaker: heroine
+    # reaction: heroine,surprised,sparkle
+    わ、きれい！　この町の結婚式に出たんです。花嫁さんの手、ずっと見ちゃって。描いてもらっても、いいですか
+    # speaker: gt_farhana
+    # term: gt_term_mehndi_name
+    花嫁さんの手を見たなら、話が早いわ。手の甲と手のひら、両方ね
+- else:
+    # speaker: heroine
+    # reaction: heroine,surprised,sparkle
+    # voice: gt_jaipur_date_jal_mahal_021
+    わ、きれい！　この町で、結婚式に呼ばれたんです。描いてもらっても、いいですか
+    # speaker: gt_farhana
+    # term: gt_term_mehndi_name
+    # voice: gt_jaipur_date_jal_mahal_farhana_010
+    結婚式なら、手の甲と手のひら、両方ね
+}
 # speaker: gt_farhana
 # voice: gt_jaipur_date_jal_mahal_farhana_011
 ……花嫁さんの手には、模様の中に花婿の名前を隠すの

@@ -88,6 +88,8 @@ INCLUDE modules.ink
 一度も。入場券の値段で、トマトが何キロ買えると思う。それに、あれは王様の女の人たちの建物。私らのじゃない
 # speaker: narrator
 ガウラはトマトを一つ磨きながら、窓を見上げた。四十年見上げてきた人の、慣れた角度だった。
+# speaker: narrator
+それから、{heroine_name}が手にしている入場券に目を留めた。
 # speaker: enemy
 # voice: gt_jaipur_main_hawa_mahal_battle_gaura_005
 ねえ、外国の娘さん。上に行くなら、頼みがあるの
@@ -331,7 +333,7 @@ INCLUDE modules.ink
 # speaker: narrator
 デリーから来た花婿側の親戚たちが、顔を見合わせる。
 # speaker: narrator
-ジャイプールのことなど、誰も知らない。カムラが、{heroine_name}の背中を押した。
+ジャイプールの門の問いに、答えられそうな顔は一つもない。カムラが、{heroine_name}の背中を押した。
 # speaker: enemy
 # voice: gt_jaipur_finale_battle_kamla_003
 この子が答える。デリーで、わたしの地図を全部読んだ子よ
@@ -421,7 +423,7 @@ INCLUDE modules.ink
 # speaker: heroine
 # reaction: heroine,smile,music
 # voice: gt_jaipur_finale_007
-カムラさん、来たばかりなのに、もうこっちの人の言い方になってる……
+カムラさん、プージャーさんと本気で張り合ってる……。どっちも、負けず嫌いだ
 # speaker: narrator
 プージャーはひるまずに胸を張り、指を三本立てた。
 # speaker: gt_pooja
