@@ -17,7 +17,7 @@ import { difficultySchema } from "./difficulty";
 import { kanaReading, MAX_KANA_PER_CHARACTER } from "./name-romaji";
 
 /** The only saved game format this build reads; older versions are not migrated. */
-export const GAME_STATE_VERSION = 25;
+export const GAME_STATE_VERSION = 26;
 
 const uniqueStrings = z
   .array(z.string().min(1))
@@ -109,9 +109,6 @@ const travelStateSchema = z.object({
   // Today's route (save v21; the night screen's map): the places the party moved to today, in order, written by the
   // moves (travel.ts moveToPlace); the day starts at the hotel. Emptied by the night and on departure.
   todayPlaceIds: z.array(stableContentId).max(TODAY_PLACES_MAX),
-  // Today's headlines (save v23; the night's recap): the episodes completed today, in the order they were completed, written
-  // where episodes are recorded (chapter.ts recordEpisodes). Emptied where todayPlaceIds is: by the night and on departure.
-  todayEpisodeIds: z.array(stableContentId).refine((items) => new Set(items).size === items.length),
 }).strict().superRefine((travel, context) => {
   if (travel.calendar && travel.calendar.journeyDay - travel.calendar.cityStartJourneyDay + 1 !== travel.day)
     context.addIssue({ code: "custom", message: "Travel day and journey calendar disagree", path: ["calendar"] });
@@ -157,9 +154,6 @@ export const gameStateSchema = z.object({
   // 旅の図鑑 (2026-11-13, an optional field of save v23; src/domain/glossary.ts): the terms the lines' # term: named, each
   // once, in the order met. A save written before it has none (nothing met yet); a new game starts it empty.
   glossary: z.array(stableContentId).refine((items) => new Set(items).size === items.length, "同じ言葉が旅の図鑑に2つあります。").optional(),
-  // 「もう一度この旅を」 (2026-11-19, an optional field; src/domain/carry-over.ts): the quizzes the finished journeys before
-  // this one played, whose questions 英語ノート lists besides this journey's. Absent for a journey not begun again.
-  pastBattleIds: z.array(stableContentId).refine((items) => new Set(items).size === items.length, "同じクイズが2つあります。").optional(),
   // 旅の記録's times (2026-11-19, an optional field; src/domain/lived-times.ts): when each episode was completed and each
   // date first finished (the city's day and minute), in that order. Absent in a save written before it.
   livedTimes: livedTimesSchema.optional(),

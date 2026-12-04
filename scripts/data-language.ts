@@ -3,8 +3,8 @@ import { inLanguage, type FieldLanguage } from "../src/content/text-language";
 import type { ContentWarning } from "./content-report";
 
 // The content:build warning `data-language` (decision 32 of the unified event design): a data
-// field marked Japanese (the `…Ja` fields) without Japanese, or a quiz's English field that is
-// not English. Nothing stops: the screens show the text as it is. The fields are the ones the
+// field marked Japanese (the `…Ja` fields) without Japanese, or an English field (a catalog encounter
+// option's `textEn`) that is not English. Nothing stops: the screens show the text as it is. The fields are the ones the
 // schemas mark (src/content/text-language.ts), found by walking a value with its schema, so the
 // list of fields lives only in the schemas. Light module.
 
@@ -61,7 +61,7 @@ export function dataLanguageWarnings(schema: Schema, value: unknown, file: strin
     const where = `${typeof file === "string" ? file : file(path)} の ${path}「${start(text)}」`;
     return { kind: "data-language", message: language === "ja"
       ? `日本語の欄に日本語がありません：${where}。画面はこの欄を日本語の文として出します（止めません）。`
-      : `クイズの英語の欄が英文になっていません：${where}。クイズの画面と英語ノートは、この欄を英文として扱います（止めません）。` };
+      : `英語の欄が英文になっていません：${where}。この欄は英文として扱います（止めません）。` };
   });
 }
 

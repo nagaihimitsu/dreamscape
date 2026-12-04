@@ -47,14 +47,11 @@ describe("sample leftovers", () => {
     ]);
   });
 
-  it("finds the sample's English quiz questions and options, but not an answer as short as a common one", () => {
+  it("finds the sample's quiz questions and options", () => {
     const [question] = sampleData("cities/mihon/mihon.data.json").quizzes.find((quiz: { id: string }) => quiz.id === "smp_mihon_main_clock_tower_quiz").questions;
-    expect(question.options.map((option: { textEn: string }) => option.textEn.split(" ").length >= 3)).toEqual([true, true, true]);
-    expect(sampleLeftovers(files({ [KYOTO_DATA]: json({ quizzes: [{ questions: [{ questionEn: question.questionEn, options: question.options }] }] }) })))
-      .toEqual([{ file: KYOTO_DATA, kind: "text", count: 4 }]);
-    // A two-word option of the sample ("Every hour.") could be any quiz's answer.
-    expect(sampleMarks().texts.has("Every hour.")).toBe(false);
-    expect(sampleMarks().texts.has(question.questionEn)).toBe(true);
+    expect(sampleLeftovers(files({ [KYOTO_DATA]: json({ quizzes: [{ questions: [{ questionJa: question.questionJa }] }] }) })))
+      .toEqual([{ file: KYOTO_DATA, kind: "text", count: 1 }]);
+    expect(sampleMarks().texts.has(question.questionJa)).toBe(true);
   });
 
   it("finds the sample's English Ink lines and choices, compared by their English only", () => {
@@ -79,11 +76,10 @@ describe("sample leftovers", () => {
     expect(sampleLeftovers(files({ "cities/kyoto/kyoto.ink": code.join("\n") }), codeMarks)).toEqual([]);
   });
 
-  it("leaves shared phrasing alone: word meanings and the currency", () => {
-    const words = sampleData("journey.data.json").catalogs["learning/word-meanings.json"];
+  it("leaves shared phrasing alone: the currency", () => {
     const manifest = sampleData("manifest.json");
     expect(sampleLeftovers(files({
-      "journey.data.json": json({ catalogs: { "learning/word-meanings.json": words, "progression/journey.json": { episodes: [] } } }),
+      "journey.data.json": json({ catalogs: { "progression/journey.json": { episodes: [] } } }),
       "manifest.json": json({ id: "kyoto_trip", nameJa: "京都の旅", currency: manifest.currency }),
     }))).toEqual([]);
   });

@@ -16,7 +16,7 @@ import { tourismCatalogSchema } from "./tourism-schemas";
 import { parseStoryTags } from "./tags";
 import { isPlaceStory, splitStoryAddress, storyFileOf } from "./story-address";
 import { RELATIONSHIP_TONES } from "../domain/romance-tone";
-import { changeCatalogEntry, changeMilanEffects, readCatalogPart, writeCatalogPart, ONE_SCENE_CONFESSION_EFFECTS, ONE_SCENE_DATE_EFFECTS, ONE_SCENE_DATE_FILE, oneSceneCafeDate, oneSceneConfession, prepareContentFixture, changeQuiz, registerOwnArtwork, storySourceFile } from "./test-fixtures";
+import { changeCatalogEntry, changeMilanEffects, readCatalogPart, writeCatalogPart, ONE_SCENE_CONFESSION_EFFECTS, ONE_SCENE_DATE_EFFECTS, ONE_SCENE_DATE_FILE, oneSceneCafeDate, oneSceneConfession, prepareContentFixture, registerOwnArtwork, storySourceFile } from "./test-fixtures";
 
 let fixture: string;
 // The checks of a one-scene date (# effect: after each choice) run on Milan's cafe date put back in that form in the
@@ -568,16 +568,6 @@ describe("content build acceptance", () => {
     };
     expect(() => validateStory(compiled, context, { choiceCount: 2, effectCount: 2, kind: "normal" }, {}, all))
       .toThrow("Only confession can apply a confession outcome");
-  });
-
-  it("still validates the example quiz, which is never played", async () => {
-    await changeQuiz(fixture, "milano_last_supper_example_quiz", (quiz) => {
-      expect(quiz.questions[0].correctOptionId).toBe("A");
-      quiz.questions[0].correctOptionId = "D";
-    });
-    await expect(buildContent(fixture, false)).rejects.toThrow(
-      "Invalid correct option",
-    );
   });
 });
 

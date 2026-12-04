@@ -148,15 +148,8 @@ export function readSampleJourney(directory = path.join(repositoryRoot, SAMPLE_J
 const japanese = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u;
 /** The sample labels its fictional names and claims with 見本 (and the English names with Mihon). */
 const sampleLabel = /見本|Mihon/u;
-/** JSON whose Japanese texts are shared phrasing any journey may reuse: word glosses, the currency. */
-const sharedTextFiles = new Set(["learning/word-meanings.json"]);
-/** A data file's catalogs of shared phrasing (sharedTextFiles) are left out of its texts. */
-const withoutSharedCatalogs = (data: unknown) => isObjectValue(data) && isObjectValue(data.catalogs)
-  ? { ...data, catalogs: Object.fromEntries(Object.entries(data.catalogs).filter(([kind]) => !sharedTextFiles.has(kind))) } : data;
-const sharedTextKeys = new Set(["vocabularyJa", "currency"]);
-/** The English quiz texts (question, options): the sample's own unless as short as a common answer ("Every hour."). */
-const englishQuizKeys = new Set(["questionEn", "textEn"]);
-const englishQuizText = (key: string | undefined, value: string) => !!key && englishQuizKeys.has(key) && value.trim().split(/\s+/u).length >= 3;
+/** The keys of shared phrasing any journey may reuse: the currency. */
+const sharedTextKeys = new Set(["currency"]);
 
 /**
  * The English of an Ink line, compared on its own (any language may be written since stage 1 of
@@ -177,8 +170,7 @@ function inkEnglish(line: string): string | undefined {
 /**
  * The texts of a sample file that another journey must not keep: of JSON,
  * every string with Japanese of 8 or more characters or with the sample's
- * label (見本, Mihon), and the English quiz questions and options of 3 or
- * more words, except shared phrasing (sharedTextFiles, sharedTextKeys); of
+ * label (見本, Mihon), except shared phrasing (sharedTextKeys); of
  * Ink, every line with Japanese of 8 or more characters (trimmed) and the
  * English of every line with 3 or more English words (inkEnglish), except
  * `//` comments, which explain the rules of the script and may stay.
@@ -190,15 +182,15 @@ export function sampleTextsOf(file: string, text: string): string[] {
       ...(japanese.test(line) && [...line].length >= 8 ? [line] : []),
       ...(inkEnglish(line) !== undefined ? [inkEnglish(line)!] : []),
     ]);
-  if (!file.endsWith(".json") || sharedTextFiles.has(file)) return [];
+  if (!file.endsWith(".json")) return [];
   const texts: string[] = [];
-  const visit = (value: unknown, key?: string) => {
-    if (typeof value === "string") { if (kept(value) || englishQuizText(key, value)) texts.push(value); }
-    else if (Array.isArray(value)) value.forEach((item) => visit(item, key));
+  const visit = (value: unknown) => {
+    if (typeof value === "string") { if (kept(value)) texts.push(value); }
+    else if (Array.isArray(value)) value.forEach(visit);
     else if (value && typeof value === "object")
-      for (const [name, item] of Object.entries(value)) if (!sharedTextKeys.has(name)) visit(item, name);
+      for (const [name, item] of Object.entries(value)) if (!sharedTextKeys.has(name)) visit(item);
   };
-  visit(withoutSharedCatalogs(JSON.parse(text)));
+  visit(JSON.parse(text));
   return texts;
 }
 

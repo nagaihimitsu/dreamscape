@@ -306,23 +306,3 @@ export function validateStory(
   // and each value of player_name_latin).
   return routes;
 }
-
-/** Check one learning topic without changing the shared story or game state. */
-export function validateLearningTopic(compiled: string, context: TagContext, topicId: string): void {
-  if (compiledConditionTexts(compiled).length)
-    throw new Error(`cond("…") is not available in an English-note topic explanation (it is not a scene)`);
-  const story = storyFrom(compiled);
-  story.variablesState.$("topic", topicId);
-  let lines = 0;
-  while (story.canContinue) {
-    const line = story.Continue()?.trim() ?? "";
-    const tags = parseStoryTags(story.currentTags ?? [], context);
-    // An English-note explanation is no scene: a # photo: there would never reach the album.
-    if (tags.effects.length || (tags.speaker && tags.speaker !== "heroine") || tags.photo)
-      throw new Error(`Invalid learning story tags: ${topicId}`);
-    if (line) lines++;
-    if (lines > 4) throw new Error(`Learning story too long: ${topicId}`);
-  }
-  if (lines < 2 || story.currentChoices.length)
-    throw new Error(`Invalid learning story: ${topicId}`);
-}

@@ -4,7 +4,6 @@ import { CORE_LAYER_KINDS, type MergedKind } from "./content-layout";
 import { localIssuePath } from "./catalog-merge";
 import { servedFile } from "./public-assets";
 import { conditionLeaves, conditionSchema, leafKind, leafReference } from "../src/content/condition-schemas";
-import { normalizeWord, wordPattern } from "../src/content/word-meanings";
 
 // Ownership of content across layers. Every journey folder must stay
 // removable on its own: its entries describe only its own cities, and what
@@ -71,11 +70,9 @@ const ENTRY_REFERENCES: Partial<Record<MergedKind, Record<string, (entry: Entry,
   "encounters/entry-rules.json": {
     entries: (entry) => [...fields(entry, "encounter", ["encounterId"]), ...conditionReferences(entry.when, "when")],
   },
-  "learning/details.json": { questions: (entry, key) => [ref("question", "question ID", key), ...fields(entry, "story", ["storyId"])] },
   "learning/local-words.json": { words: (entry) => fields(entry, "city", ["cityId"]) },
   // A 旅の図鑑 term's picture is a tourism photo of its own journey.
   "glossary/terms.json": { terms: (entry) => fields(entry, "asset", ["imageId"]) },
-  "learning/translations.json": { questions: (_, key) => [ref("question", "question ID", key)] },
   // A shop sells its own journey's outfits in one of its cities; an outfit's 旅の図鑑 term is its own journey's.
   "shop/catalog.json": {
     shops: (entry) => [...fields(entry, "city", ["cityId"]), ...fields(entry, "outfit", ["outfitIds"]), ...fields(entry, "asset", ["photoAssetId"])],
@@ -205,75 +202,6 @@ export function imageReferences(sources: Pick<ContentSources, "catalogs" | "mani
 }
 
 /**
- * The English an encounter story shows as choices: the text of each Ink
- * choice line (`* [Could you play one note? # option: ask]`) without its
- * label, conditions, tags and divert. Narration and tags are Japanese or IDs.
- */
-function inkChoiceTexts(source: string): string[] {
-  return source.split("\n").flatMap((line) => {
-    const choice = /^\s*[*+][\s*+]*(.*)$/u.exec(line);
-    return choice ? [choice[1].replace(/^\([^)]*\)/u, "").replaceAll(/\{[^}]*\}/gu, "").split("#")[0].split("->")[0].replaceAll(/[[\]]/gu, "")] : [];
-  });
-}
-
-/**
- * Each word (normalized like the game's word lookup) of the English shown
- * with word meanings, and the layers whose texts use it, each with the first
- * file that does: questions and options of the quiz files at every English level (samples excluded),
- * and of encounters: their quiz, their catalog option texts and the choices of
- * their Ink story.
- */
-export function wordUses(sources: ContentSources): Map<string, Map<string, string>> {
-  const uses = new Map<string, Map<string, string>>();
-  const use = (text: unknown, layer: string, file: string) => {
-    if (typeof text === "string") for (const word of text.match(wordPattern) ?? []) {
-      const key = normalizeWord(word);
-      const layers = uses.get(key) ?? new Map<string, string>();
-      if (!layers.has(layer)) layers.set(layer, file);
-      uses.set(key, layers);
-    }
-  };
-  const question = (value: unknown, layer: string, file: string) => {
-    if (!isObject(value)) return;
-    use(value.questionEn, layer, file);
-    for (const option of list(value.options)) use(option.textEn, layer, file);
-    // The question's English at the other levels of the difficulty.
-    if (isObject(value.levels)) for (const level of Object.values(value.levels)) question(level, layer, file);
-  };
-  for (const quiz of sources.quizFiles)
-    if (!quiz.example && isObject(quiz.data)) for (const item of list(quiz.data.questions)) question(item, quiz.layer, quiz.file);
-  const layerOf = (file: string) => sources.layers.find((layer) => layer.type === "journey" && file.startsWith(layer.directory + path.sep))?.id ?? "core";
-  const stories = new Map(sources.storyFiles.map((story) => [story.id, story]));
-  const encounters = sources.catalogs["encounters/catalog.json"];
-  const entries = isObject(encounters?.value) && Array.isArray(encounters.value.encounters) ? encounters.value.encounters : [];
-  entries.forEach((encounter: unknown, index: number) => {
-    if (!isObject(encounter)) return;
-    const file = encounters!.provenance.items.encounters[index];
-    if (isObject(encounter.quiz)) question(encounter.quiz.question, layerOf(file), file);
-    for (const option of list(encounter.options)) use(option.textEn, layerOf(file), file);
-    const story = typeof encounter.storyId === "string" ? stories.get(encounter.storyId) : undefined;
-    if (story) for (const text of inkChoiceTexts(story.source)) use(text, story.layer, story.file);
-  });
-  return uses;
-}
-
-/**
- * The files that define each word meaning (learning/word-meanings.json of the
- * core layer and the journey fragments), read from each file itself: the
- * merged catalog keeps one owner per word, and fragments may repeat a word
- * with the same meaning.
- */
-function wordDefinitions(sources: ContentSources): Map<string, string[]> {
-  const definitions = new Map<string, string[]>();
-  for (const file of sources.catalogs["learning/word-meanings.json"]?.provenance.files ?? []) {
-    const data = catalogPartOf(sources, "learning/word-meanings.json", file);
-    for (const word of isObject(data) && isObject(data.words) ? Object.keys(data.words) : [])
-      definitions.set(word, [...(definitions.get(word) ?? []), file]);
-  }
-  return definitions;
-}
-
-/**
  * Check that every layer keeps to its own content (spec: ownership checks).
  * - A city file in a journey folder must be listed in that journey's manifest.
  * - The core layer holds only CORE_LAYER_KINDS catalogs (no cities, travel,
@@ -285,8 +213,6 @@ function wordDefinitions(sources: ContentSources): Map<string, string[]> {
  *   battles, quizzes, backgrounds, images, memories, effects, …) must be
  *   defined in the same layer or in the core layer; the core layer may refer
  *   only to core content.
- * - The English of a journey's quizzes and encounters uses only word
- *   meanings of the core dictionary or of the journey's own fragment.
  * - Images (tourism images, backgrounds, item icons, character images, a
  *   manifest's title art, a city's own-artwork backdrop) are served from the
  *   journey's own public/ folder or the root public/; the core layer uses only
@@ -357,7 +283,7 @@ export function checkContentOwnership(sources: ContentSources): void {
   for (const city of sources.cities)
     if (isObject(city.travel)) for (const place of list(city.travel.places)) define("place", place.id, city.file);
   const quizzes = sources.quizFiles;
-  for (const quiz of quizzes.filter((item) => !item.example && isObject(item.data))) {
+  for (const quiz of quizzes.filter((item) => isObject(item.data))) {
     const data = quiz.data as Entry;
     define("quiz", data.id, quiz.file);
     for (const question of list(data.questions)) define("question", question.id, quiz.file);
@@ -462,18 +388,6 @@ export function checkContentOwnership(sources: ContentSources): void {
       checkReferences(tour.file, "", [...fields(tour.data, "city", ["cityId"]),
         ...list(tour.data.steps).map((step) => ref(EVENT, "steps[].eventId", step.eventId)), ...conditionReferences(tour.data.when, "when"),
         ...list(tour.data.offers).flatMap((offer) => conditionReferences(offer.when, "offers[].when"))]);
-
-  // Word meanings merge into one dictionary, so a journey's English could lean on another journey's fragment and lose its
-  // meanings when that journey is removed. A word with no meaning at all is left to the content pipeline.
-  const wordFiles = wordDefinitions(sources);
-  for (const [word, users] of wordUses(sources)) {
-    const files = wordFiles.get(word);
-    if (!files) continue;
-    for (const [layerId, file] of users)
-      if (!files.some((item) => layerOf(item).type === "core" || layerOf(item).id === layerId))
-        errors.push(`Reference to another layer: ${show(file)} uses the English word "${word}", whose meaning is defined in ${show(files[0])}; ` +
-          "a journey's quizzes and encounters may only use the word meanings of content/learning/word-meanings.json and of their own journey folder.");
-  }
 
   if (errors.length) throw new Error([...new Set(errors)].join("\n"));
 }

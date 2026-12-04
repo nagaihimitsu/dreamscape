@@ -24,4 +24,4 @@ export const PACK_PATH = /^journeys\/[a-z][a-z0-9_]*\/(?:pack|english|credits)-[
  * catalog or of a generated file the parts bring, or of the pack's English or credits. Every pack is then written anew
  * by the next whole publish (npm run site:publish); a journey alone cannot go up over a game of another form.
  */
-export const PACK_FORMAT = 1;
+export const PACK_FORMAT = 2;

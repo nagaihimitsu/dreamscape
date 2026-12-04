@@ -80,7 +80,6 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 | 本筋・フィナーレ | `<旅行編>/progression/journey.json` の `episodes` | 最小 |
 | クイズの相手（対決） | `<旅行編>/battles/catalog.json` | 最小 |
 | クイズ（通常3問・フィナーレ5問） | 同じデータファイルの `quizzes` | 最小 |
-| 和訳・単語の意味 | `<旅行編>/learning/translations.json`・`word-meanings.json` | 最小 |
 | 名前で話す人 | `<旅行編>/progression/story.json` の `people` | 名前で話す人がいれば最小 |
 | 会話（Ink） | `<旅行編>/cities/<都市ID>/<頭>_<場所>.ink` | 対決とエピローグは最小。案内・到着・差し込みは仕上げ |
 | デート・行き先・思い出 | `romance/date_catalog.json`・`date_destinations.json`、`presentation.json` の `memories` | 数は都市の `dateCount`（なければ `cityPlan.dateCount`） |
@@ -113,7 +112,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 | 6 | 都市データを登録する | データ |
 | 7 | 人物を設計する | 脚本 |
 | 8 | 都市の物語を設計する | 脚本 |
-| 9 | クイズを作る（英文・和訳・単語） | 脚本 |
+| 9 | クイズを作る | 脚本 |
 | 10 | シナリオ（Ink）を書く | 脚本 |
 | 10b | 編集者が改稿する（書いた人とは別の人が、初めて遊ぶ人の目で整える） | 脚本 |
 | 11 | 品物・お金の効果を書く | 脚本 |
@@ -279,28 +278,25 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 - 確かめ方と終わりの目安：コマンドはありません。各回について「なぜこの人がここにいるか」「何が変わって終わるか」が書けている。
 - インド編では：[インド編改稿の設計](../journeys/golden_triangle/authoring/drafts/SCENARIO_REWRITE.md)に、旧稿の反省、面白さの条件、3都市の骨格、各回の設計、クイズの型、執筆上の制約をまとめた。
 
-### 手順9. クイズを作る（英文・和訳・単語）
+### 手順9. クイズを作る
 
 - 目的：レイトン式の3択を中心に、見え方が変わる問いを作る。
 - 前に要るもの：手順4（出典）、手順8（どの回でどんな問いか）。推理クイズの証拠は手順6の観察ポイント。
 - 作るもの：
-  - 通常のクイズ：都市のデータファイルの `quizzes` の `<頭>_main_<観光地>_quiz`（`id`＝クイズID）。3問。各問に `id`（`<頭>_<観光地>_<要点>`）・`questionEn`・`options`（A・B・C の `textEn`）・`correctOptionId`・`vocabularyJa`・`hintJa`・`correctExplanationJa`・`incorrectExplanationJa`・`sources`・`difficulty`。クイズに `englishLevel`（`A2`・`B1`・`B2`）。今のクイズはどれも `B1` で、英語は B1 ほどを目安にする。遊ぶ人は英語の難しさ（A2・B1・B2）を選べるので、ほかの段階の英文を問題の `levels` に書く（書き方は[クイズと観光](../docs/04_BATTLE_TOURISM.md#英語難易度)。訳は `learning/translations.json` の `<問題ID>@<段階>`、語の意味も要る）。
+  - 通常のクイズ：都市のデータファイルの `quizzes` の `<頭>_main_<観光地>_quiz`（`id`＝クイズID）。3問。各問に `id`（`<頭>_<観光地>_<要点>`）・`questionJa`・`options`（A・B・C の `textJa`）・`correctOptionId`・`hintJa`・`correctExplanationJa`・`incorrectExplanationJa`・`sources`・`difficulty`。クイズは日本語だけで書く（2026-12-04のユーザー判断。英語版のある旅行編では、英語版の英文を英語の表に書く：[クイズと観光の「英語版のクイズ」](../docs/04_BATTLE_TOURISM.md#英語版のクイズ)）。
   - 任意：`hintHeroineJa`（ヒントを彼女の言葉で）、`heroineCorrectJa`（正解の後の一言）、`revealRegion`・`revealCaptionJa`（答えの後の写真の種明かし）。
   - フィナーレ：`quizzes` の `<頭>_finale_quiz`。5問、`scope: "city_finale"`・`cityId`・`landmarkId: null`。
   - 推理クイズB・C：`battles/catalog.json` の `format`（`"B"`・`"C"`）と `reasoning`（`kind` は `contradiction`・`connection`、`roundIndex`、候補の証拠 `caseClueIds` 3〜5枚、正解 `correctClueIds` はBが1枚・Cが2枚）。`progression/journey.json` の `storyBattles` に対決ID・前提・案内文・ボタン名。
   - 時点に置く推理クイズ（駅前など、地図に出ない所。2026-11-18）：地図の出来事を持たない観光地を `tourism/catalog.json` に足し（案内の `guideStoryId` は書かず `observation: false`。写真の `imageAssetId` と、ケース資料にする手がかりの `clueIds` は書く）、`cities/<都市>.json` の `landmarkIdsPlanned` にも足す（足さないと止まる）。クイズは `battles/catalog.json` に足して `landmarkId` でその観光地を指し、`quizzes` に3問を置く。`progression/journey.json` の `storyBattles`・エピソードにも、travel の出来事にも書かない（書くと止まる）。脚本は手順10の表の「時点に置く推理クイズ」。
-  - 和訳：`learning/translations.json` に問題IDごとに、原文の写し `source` と、公平な `questionJa`・`optionsJa`。
-  - 単語の意味：この旅行編だけの語（地名など）は `learning/word-meanings.json`。複数の旅行編で使う語は共通の `content/learning/word-meanings.json`。
-  - 任意：英語ノートの解説 `learning/details.json` と、その会話（`learning/<頭>_english`）。
 - 守る決まり：
-  - 英文の前に日本語で入口・問い・種明かしを作る。正解は1つ。正解の位置（A・B・C）を偏らせない。解答前の会話や正解の長さで答えを明かさない。
-  - 訳に正解の根拠を足さない。文法の説明はその英文に即す。成績から英語力を推し量らない。
+  - 問題の前に入口・問い・種明かしを作る。正解は1つ。正解の位置（A・B・C）を偏らせない。解答前の会話や正解の長さで答えを明かさない。
+  - 英語版の訳に正解の根拠を足さない。成績から英語力を推し量らない。
   - ヒントで正解そのものを言わない。彼女の言葉はキャラクターバイブルに照らす。
   - 推理クイズは、証拠と結論が理屈で1つに決まるかを出典と脚本で照らす。
 - 確かめ方と終わりの目安：
   - `npm run content:inspect -- --type quiz <ファイル>`（1ファイルの形）。
-  - `npm run content:build`：和訳がない（`Missing translation`）、語の意味がない（`Missing word meaning`）、ファイル名とIDが違う、`revealRegion` が写真の外、などで止まる。どの英文も使わない語の数も出る（一覧は `--verbose`）。
-  - 終わりの目安：全問に出典と和訳があり、英文と事実を人が別々に点検した。
+  - `npm run content:build`：ファイル名とIDが違う、`revealRegion` が写真の外、などで止まる。
+  - 終わりの目安：全問に出典があり、問題文と事実を人が別々に点検した。
 - インド編では：クイズの型（誤解を解く・解読・検証・見方の比較・本物を見分ける）を決め、フィナーレの5問は通常のクイズと同じ事実を問わないようにした（SCENARIO_REWRITE 5章）。
 
 ### 手順10. シナリオ（Ink）を書く
@@ -331,7 +327,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
   - 台詞は「」で囲まない（名札が話し手を示す）。主人公が言う言葉の選択肢だけ「」で囲む。
   - 話し手は `narrator`・`heroine`・`player`・`enemy`・登録した人物ID（登録していないIDは止まる）。
   - 遊ぶ人に見せる文では「クイズ」「推理クイズ」「相手」と呼び、勝ち負けの言葉を使わない。札やファイルの名前（`battles/`・`# speaker: enemy`）はそのまま。
-  - 会話は日本語が基本。英語は主にクイズと、道中交流の返答の選択肢（ふつう3択）。道中の選択肢に正誤を付けない。
+  - 会話もクイズも日本語が基本（クイズは日本語だけ）。道中交流の返答の選択肢（ふつう3択）は、今は英文に訳（`# translation:`）を付けて書き、日本語版では訳を出す。道中の選択肢に正誤を付けない。
   - 案内とバトルに恋愛の効果を置かない。AIで作った文章を無検証で本番に入れない。
   - 台詞を `.tsx` に書かない。
 - 確かめ方と終わりの目安：
@@ -380,7 +376,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
     1. `npm run journey:scaffold -- --requirements --journey <旅行編ID> --city <都市ID>` で、固定のID・Inkの住所・入力の雛形（`narrativeTemplate`）を見る。
     2. 雛形を JSON に保存し、各 `null` を題・紹介・クリアの文・相手の名前・デートの思い出・フィナーレの会場（`placeId`）と所要時間に置き換える。
     3. 下書きの `stories/` の台本を本番の `<旅行編>/cities/<都市ID>/` へ移し（移す。写しを残さない）、クイズを都市のデータファイルの `quizzes` に置く。カタログがまだ指していない場面は `content:build` が「No catalog points at …」で止めるので、`content:build` が通るのは次の `--apply` の後。
-    4. `npm run journey:release -- --check --journey <旅行編ID> --through <都市ID> --narrative <narrative.json> --translations <和訳.json>` で一時領域に統合して検証し、通ったら `--apply` でカタログへ反映する。
+    4. `npm run journey:release -- --check --journey <旅行編ID> --through <都市ID> --narrative <narrative.json>` で一時領域に統合して検証し、通ったら `--apply` でカタログへ反映する。
   - 手で写す道：見本の編の同じ種類の項目を写し、IDと内容を置き換えて、既存のカタログの配列に足す（[CONTENT_GUIDE の「見本の編（雛形）」](CONTENT_GUIDE.md)）。
 - 制作ツールの道の制約：
   - `journey:scaffold` は、本筋の観光地ごとに観察資料（`authoring.observationFile`）の観察ポイントと、仮でない JPEG・WebP 画像の記録（SHA-256）を求めます。観察を入れない都市には使えないので、手で写す道を使います。
@@ -516,7 +512,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 - 前に要るもの：手順22。
 - 作るもの：
   1. `npm run journey:readiness -- --journey <旅行編ID>` で、準備中であること以外の問題がない。
-  2. `npm run journey:release -- --check --journey <旅行編ID> --through <都市ID>`（制作ツールの道では `--narrative`・`--translations` も）。
+  2. `npm run journey:release -- --check --journey <旅行編ID> --through <都市ID>`（制作ツールの道では `--narrative` も）。
   3. 通ったら同じコマンドを `--apply` で実行する。都市が `complete`、旅行編が `available` になる。`complete` の都市には都市フィナーレが要る。
   4. コミットして PR を出す（PR の CI は本番ビルド）。`main` へ入ると `pages.yml` が GitHub Pages へ公開する。
 - 守る決まり：`status` を手で書き換えない。公開後はIDを変えない。料金の出典に有効期限があるものは、公開の前に確かめ直す。
@@ -592,11 +588,10 @@ flowchart TD
 | 先の作業 | 後の作業 | 理由 |
 | --- | --- | --- |
 | 2 観光地 | 4 調査・5 写真 | 調べる対象と写す場所が決まらないと始められない |
-| 4 調査 | 9 クイズの英文・解説 | 確かめた出典のない事実で問題を作らない（AGENTS.md） |
+| 4 調査 | 9 クイズの問題・解説 | 確かめた出典のない事実で問題を作らない（AGENTS.md） |
 | 5 写真 | 6 都市データ | 画像を先に置く。観察の `region`・`revealRegion`・SHA-256 は決まった写真に合わせる |
 | 6 都市データ | 10 シナリオの検査 | `# background:`・地点・出来事のIDがないと、Ink が検査を通らない |
 | 9 クイズ | 10 対決の会話の完成、12 取り込み | `-> quiz(n) ->` の数は問いの数と合わせる。取り込みにはクイズと和訳が要る |
-| 9 クイズの英文 | 和訳 | 和訳の `source` は原文の写し。原文を変えると不一致で止まる |
 | 10 シナリオ | 16 演出の札・15 アルバム・17後半 | 札を付ける行がまだない |
 | 10 シナリオ | 10b 編集者の改稿 | 編集者は書き上がった稿を読む。書く人に書きながら直させると、面白さを考える力が削られる |
 | 10〜12 | 21 バランス | 出入りの表は、書いた場面と札から作る |

@@ -321,23 +321,6 @@ button.night-sns:hover:enabled { background: var(--ds-night-glass-hover); }
 }
 .night-sns-first b { font-weight: var(--ds-weight-bold); }
 .night-sns + .night-recap { margin-top: var(--ds-space-4); }
-/* 今日の一語 (TodayWordLine, 2026-11-13): a small plain line at the night screen's end, its label as the route's title, the
-   English word, its meaning beside it (--ds-on-dark about 16:1, the muted label about 13:1). */
-.today-word {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: baseline;
-  gap: 0 var(--ds-space-2);
-  width: 100%;
-  margin: var(--ds-space-4) 0 0;
-  color: var(--ds-on-dark);
-  line-height: var(--ds-leading-body);
-  text-align: center;
-}
-.today-word-label { flex-basis: 100%; color: var(--ds-on-dark-muted); font-size: var(--ds-text-small); font-weight: var(--ds-weight-bold); letter-spacing: var(--ds-tracking-2); }
-.today-word-en { font-family: var(--ds-font-sans); font-size: var(--ds-text-large); letter-spacing: var(--ds-tracking-1); overflow-wrap: anywhere; }
-.today-word-meaning { font-size: var(--ds-text-note); overflow-wrap: anywhere; }
 /* A short landscape phone: the card (which cannot scroll) leaves its moon out to keep the route and line whole. */
 @media (max-height: 500px) {
   .night-rest.has-recap .night-rest-sky { display: none; }

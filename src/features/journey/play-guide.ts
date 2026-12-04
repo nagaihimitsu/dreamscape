@@ -5,20 +5,20 @@ import { journeyHasSns } from "./sns";
 
 /**
  * 操作の案内 (2026-11-30 user decisions): chosen with a checkbox as a new journey starts. Each guide shows once, the first
- * time its scene is on screen, a tap a page: the first talk (reading on and the window's tools), the first free time (the
- * cards, then the header's tools) and the first quiz in English (a word's meaning, and how to answer). It shows how the
+ * time its scene is on screen, a tap a page: the first talk (reading on and the window's tools) and the first free time
+ * (the cards, then the header's tools; the quiz's, for its English words, went with the Japanese-only quizzes: docs/16
+ * stage 4b). It shows how the
  * screen is used (a finger's way over the real screen, rings round the real parts) and asks nothing of the player: never
  * 「できましたね！」.
  */
-export type PlayGuideKind = "talk" | "free" | "quiz";
+export type PlayGuideKind = "talk" | "free";
 /** The guides in the order a journey meets them. */
-export const PLAY_GUIDE_KINDS: readonly PlayGuideKind[] = ["talk", "free", "quiz"];
+export const PLAY_GUIDE_KINDS: readonly PlayGuideKind[] = ["talk", "free"];
 
-export type PlayGuidePage = "talk" | "cards" | "tools" | "quiz";
+export type PlayGuidePage = "talk" | "cards" | "tools";
 export const PLAY_GUIDE_PAGES: Readonly<Record<PlayGuideKind, readonly PlayGuidePage[]>> = {
   talk: ["talk"],
   free: ["cards", "tools"],
-  quiz: ["quiz"],
 };
 
 /** How the free time's cards are laid out now (PhotoCardFreeTime's arrangement): a row swiped, or a list pressed. */
@@ -31,16 +31,11 @@ export const GUIDE_LIST_SELECTOR = ".photo-cards.is-list";
 /** The talk's window and its tools (隠す・ログ・高速送り), while they show (they are inert while the window is hidden). */
 const TALK_WINDOW = ".vn-window";
 const TALK_TOOLS = ".dialogue-controls:not([inert])";
-/** A quiz's question and its choices in English (none in 「日本語のみ」: that quiz has no word to press). */
-const QUIZ_QUESTION = ".question-area .question-en";
-const QUIZ_CHOICES = ".quiz-choices";
-const QUIZ_WORD = ".quiz-choices .english-word";
 
 /** What on screen says a guide's scene is there to be shown (PlayGuide waits for it, then shows over it). */
 export const PLAY_GUIDE_READY: Readonly<Record<PlayGuideKind, string>> = {
   talk: TALK_TOOLS,
   free: '[data-testid="free-time-hub"]',
-  quiz: QUIZ_WORD,
 };
 
 /** What a page rings (each that is on screen), and the one its finger moves over (`finger`: how). */
@@ -51,7 +46,6 @@ export function playGuideRings(page: PlayGuidePage, toolSelectors: readonly stri
     case "talk": return { rings: [TALK_WINDOW, TALK_TOOLS], finger: { selector: TALK_WINDOW, motion: "tap" } };
     case "cards": return { rings: [CARD, '[data-testid="journey-context"]', ".hud-wallet .travel-budget"], finger: { selector: CARD, motion: "swipe" } };
     case "tools": return { rings: toolSelectors };
-    case "quiz": return { rings: [QUIZ_QUESTION, QUIZ_CHOICES], finger: { selector: QUIZ_WORD, motion: "tap" } };
   }
 }
 
@@ -61,7 +55,6 @@ export function playGuideTitle(page: PlayGuidePage): string {
     case "talk": return t("会話を読む");
     case "cards": return t("行き先を選ぶ");
     case "tools": return t("旅の道具");
-    case "quiz": return t("クイズに答える");
   }
 }
 
@@ -75,7 +68,7 @@ export type PlayGuideTool = {
   icon: IconName; nameJa: string; lineJa: string; selector?: string; whenShown?: boolean;
 };
 
-/** A page's lines: the cards' (a row is swiped and flicked up, a list is pressed; then what going costs), the talk's, the quiz's. */
+/** A page's lines: the cards' (a row is swiped and flicked up, a list is pressed; then what going costs) and the talk's. */
 export function playGuideLines(page: PlayGuidePage, cards: PlayGuideCards): string[] {
   switch (page) {
     case "talk": return [t("画面のどこを押しても、台詞が進みます。")];
@@ -86,10 +79,6 @@ export function playGuideLines(page: PlayGuidePage, cards: PlayGuideCards): stri
       t("移動や観光で時刻が進み、旅行予算が減ります。21:00でその日は終わりです。"),
     ];
     case "tools": return [];
-    case "quiz": return [
-      t("英単語を押すと意味が、もう一度押すと文の訳が出ます。"),
-      t("答えは選択肢の行を押します。単語を押しても答えにはなりません。"),
-    ];
   }
 }
 

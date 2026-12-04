@@ -9,7 +9,7 @@ const screenTaken = () => !!document.querySelector("dialog[open], [data-obstruct
 
 /**
  * 操作の案内 (2026-11-30 user decisions; PlayGuide.tsx): armed by the title's 「操作の案内を見る」 as the journey starts
- * (`arm`). Each guide (the first talk, the first free time, the first quiz in English) shows once, as its scene comes on
+ * (`arm`). Each guide (the first talk, the first free time) shows once, as its scene comes on
  * screen (play-guide.ts PLAY_GUIDE_READY, watched as the page changes) when nothing covers it (`covered`: the opening
  * movie, a title card, a ride's art, the packing, a recap; an open dialog). One at a time. In this tab's memory only, as
  * the journey's moments are: a reload or a load drops what has not shown, and nothing of it is saved.
@@ -25,8 +25,8 @@ export function usePlayGuide({ game, covered, noteLabel, reduceMotion }: {
   const coveredRef = useRef(covered);
   coveredRef.current = covered;
   const hasGame = !!game;
-  // While some guide waits and none shows: after each render and as the page changes (a quiz's choices come in after
-  // its line), the first whose scene is on screen shows.
+  // While some guide waits and none shows: after each render and as the page changes, the first whose scene is on
+  // screen shows.
   useEffect(() => {
     if (!hasGame || shown !== null || !waiting.current.length) return;
     const look = () => {

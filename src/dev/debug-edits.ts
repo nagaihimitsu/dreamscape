@@ -321,5 +321,5 @@ export function withDebugClock(state: GameState, clock: { day?: number; minute?:
   const newDay = day !== travel.day;
   return validateGameState({ ...state, travel: { ...travel, day, minute, returnReserve: fare,
     ...(travel.calendar ? { calendar: { ...travel.calendar, journeyDay: travel.calendar.cityStartJourneyDay + day - 1 } } : {}),
-    ...(newDay ? { todayPlaceIds: [], todayEpisodeIds: [] } : {}) } });
+    ...(newDay ? { todayPlaceIds: [] } : {}) } });
 }

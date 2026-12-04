@@ -3,7 +3,6 @@ import {
   compileInk,
   validateNoInkRandom,
   validateRelationshipToneSource,
-  validateLearningTopic,
 } from "./ink-validation";
 import { unique, withContext } from "./content-validation-utils";
 import { journeyPartForms, withGameForms } from "./game-forms";
@@ -17,7 +16,7 @@ import { DEFAULT_BACKGROUND_ID } from "../src/content/default-background";
 import { authoringProfileOf } from "./journey-authoring";
 import { checkContentOwnership } from "./content-ownership";
 import { checkImageRights, OWN_ARTWORK_KIND, ownArtworkByLayer, servingLayer } from "./image-rights";
-import { contentWarnings, journeyContents, unusedWordMeanings, type ContentWarning } from "./content-report";
+import { contentWarnings, journeyContents, type ContentWarning } from "./content-report";
 import { battleCharacterId, characterCatalogSchema } from "../src/content/character-assets";
 import { scenePerson } from "../src/domain/scene-person";
 import { encounterCatalogInputSchema, normalizeEncounterCatalog } from "../src/content/encounter-schemas";
@@ -53,7 +52,6 @@ import {
   effectCatalogSchema,
   responseProfileCatalogSchema,
   presentationSchema,
-  quizExampleSchema,
   progressionSchema,
 } from "../src/content/schemas";
 import type { TagContext } from "../src/content/tags";
@@ -100,19 +98,6 @@ import { fnvHash } from "../src/content/fingerprint";
 import { parseConditionText, combineWhenUntil } from "../src/content/condition-text";
 import { validateQuizEntries } from "./quiz-validation";
 import { validateCityLinks } from "./city-links";
-import {
-  wordMeaningsSchema,
-  wordPattern,
-  normalizeWord,
-} from "../src/content/word-meanings";
-import {
-  learningDetailsSchema,
-  validateLearningDetails,
-} from "../src/content/learning-details";
-import {
-  learningCatalogSchema,
-  validateLearning,
-} from "../src/content/learning-schema";
 import { localWordsCatalogSchema } from "../src/content/local-words";
 import { glossaryCatalogSchema } from "../src/content/glossary";
 
@@ -815,15 +800,11 @@ export function validateContent(sources: ContentSources,
     Object.keys(stories),
     context.emotionIds.filter((id) => characters.expressionIds?.includes(id) ?? true),
   );
-  const learningDetails = parseCatalog(learningDetailsSchema, "learning/details.json");
-  // Every story an English-note question opens (each question names its own).
-  const learningStoryIds = new Set(Object.values(learningDetails.questions).map((detail) => detail.storyId));
   const reactionCatalog = parseCatalog(dialogueReactionCatalogSchema, "presentation/dialogue-reactions.json");
   const reactionValidator = createDialogueReactionValidator(
     reactionCatalog, storySources, Object.keys(stories),
     context.emotionIds.filter((id) => characters.expressionIds?.includes(id) ?? true),
     characters.characters.map((character) => character.id),
-    [...learningStoryIds],
   );
   const observeForStory = (storyId: string): DialogueObserver =>
     (text, speaker, explicitEmotion) => {
@@ -1411,30 +1392,26 @@ export function validateContent(sources: ContentSources,
     if (!presentation.memories[callback.memoryId])
       throw new Error(`Unknown callback memory: ${callback.memoryId}`);
   }
-  // Example quizzes (*.example.json) are validated but never played. Production quizzes are discovered by data alone.
+  // The quizzes are discovered by data alone.
   const quizzes: Record<string, QuizDefinition> = {};
   const productionQuestionIds: string[] = [];
   const quizFiles = new Map<string, string>();
-  for (const { file, example: isExample, data } of sources.quizFiles) {
+  for (const { file, data } of sources.quizFiles) {
     // The quiz in its city's data file (which holds every quiz of the city).
     const quizId = data && typeof data === "object" && typeof (data as { id?: unknown }).id === "string" ? (data as { id: string }).id : "?";
-    const quizFile = `${displayPath(root, file)} の ${isExample ? "exampleQuizzes" : "quizzes"} の ${quizId}`;
-    const quiz = isExample
-      ? parseSourceFile(quizExampleSchema, quizFile, data)
-      : parseSourceFile(quizSchema, quizFile, data);
-    languageNotes.push(...dataLanguageWarnings(isExample ? quizExampleSchema : quizSchema, data, quizFile));
-    if (!isExample) {
-      if (quizzes[quiz.id]) throw new Error(`Duplicate quizId: "${quiz.id}" (${quizFiles.get(quiz.id)} and ${quizFile})`);
-      quizFiles.set(quiz.id, quizFile);
-      quizzes[quiz.id] = quiz as QuizDefinition;
-      productionQuestionIds.push(
-        ...quiz.questions.map((question) => question.id),
-      );
-      // A question's reveal (revealRegion) needs its battle's landmark photo.
-      const reveal = revealRegionProblem(quiz as QuizDefinition, tourism, quizFile);
-      if (reveal) throw new Error(reveal);
-    }
-    if ("scope" in quiz && quiz.scope === "city_finale") {
+    const quizFile = `${displayPath(root, file)} の quizzes の ${quizId}`;
+    const quiz = parseSourceFile(quizSchema, quizFile, data);
+    languageNotes.push(...dataLanguageWarnings(quizSchema, data, quizFile));
+    if (quizzes[quiz.id]) throw new Error(`Duplicate quizId: "${quiz.id}" (${quizFiles.get(quiz.id)} and ${quizFile})`);
+    quizFiles.set(quiz.id, quizFile);
+    quizzes[quiz.id] = quiz;
+    productionQuestionIds.push(
+      ...quiz.questions.map((question) => question.id),
+    );
+    // A question's reveal (revealRegion) needs its battle's landmark photo.
+    const reveal = revealRegionProblem(quiz, tourism, quizFile);
+    if (reveal) throw new Error(reveal);
+    if (quiz.scope === "city_finale") {
       if (!cities.some((item) => item.id === quiz.cityId))
         throw new Error(`Unknown quiz city: ${quiz.id}`);
     } else if (
@@ -1507,30 +1484,6 @@ export function validateContent(sources: ContentSources,
       stage: { kind: "battle", enemyFigure: battleCharacterId(characters.battleCharacters, battle.id), people: storyStateCatalog.people },
     }));
   }
-  const learning = parseCatalog(learningCatalogSchema, "learning/translations.json");
-  validateLearning(learning, quizzes, [
-    ...new Set(battles.map((battle) => battle.quizId)),
-  ]);
-  const wordMeanings = parseCatalog(wordMeaningsSchema, "learning/word-meanings.json");
-  for (const battle of battles)
-    for (const question of quizzes[battle.quizId].questions) {
-      // The question's English as written and at each other level of the difficulty (english-levels.ts). This check only
-      // matters when a quiz's English is added or changed; it need not be checked on every task.
-      const texts = [question, ...Object.values(question.levels ?? {})].flatMap((asked) => asked
-        ? [asked.questionEn, ...asked.options.map((option) => option.textEn)] : []);
-      for (const text of texts)
-        for (const word of text.match(wordPattern) ?? []) {
-          if (!wordMeanings.words[normalizeWord(word)])
-            throw new Error(`Missing word meaning in ${question.id}: ${word}`);
-        }
-    }
-  validateLearningDetails(learningDetails, quizzes);
-  for (const detail of Object.values(learningDetails.questions)) {
-    const learningStory = stories[detail.storyId];
-    if (!learningStory)
-      throw new Error(`Unknown learning story: ${detail.storyId}`);
-    for (const topic of detail.topics) validateLearningTopic(learningStory, context, topic.id);
-  }
   let tourismGuides = 0;
   // Every tourism image is served (checkTourismImages decodes them after this validation).
   const assetFiles = sources.catalogs["tourism/catalog.json"]?.provenance.items.assets ?? [];
@@ -1574,7 +1527,7 @@ export function validateContent(sources: ContentSources,
         battles.some((battle) => battle.storyId === storyId) ||
         tourism.landmarks.some((landmark) => landmark.guideStoryId === storyId) ||
         journey.episodes.some((episode) => episode.epilogueStoryId === storyId) ||
-        cities.some((city) => city.arrivalStoryId === storyId) || learningStoryIds.has(storyId))
+        cities.some((city) => city.arrivalStoryId === storyId))
       throw new Error(`Encounter story is used by another system: ${storyId}`);
     if (stories[storyId]) validateNoInkRandom(stories[storyId]);
   }
@@ -1848,7 +1801,6 @@ export function validateContent(sources: ContentSources,
   for (const storyId of Object.keys(stories)) {
     if (
       !placeFiles.has(storyId) &&
-      !learningStoryIds.has(storyId) &&
       !dates.some((date) => date.storyId === storyId) &&
       !battles.some((battle) => battle.storyId === storyId) &&
       !encounterStoryIds.includes(storyId) &&
@@ -1953,6 +1905,5 @@ export function validateContent(sources: ContentSources,
     /** Each journey's in-city transport (modes and transit ledger counts), for the build report. */
     transport: journeyCatalog.journeys.map((item) => transportSummary({ journey: item }, transitReviews.get(item.id) ?? [])),
     /** Word meanings no English text uses, for the build report. */
-    unusedWordMeanings: unusedWordMeanings(sources),
   };
 }

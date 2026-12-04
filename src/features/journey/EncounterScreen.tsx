@@ -35,13 +35,9 @@ import type { LineDelivery } from "../../content/tags";
 import type { FrameStaging, Speaker, StoryFrame } from "../../story/frame-reader";
 import type { TourismAsset } from "../../content/tourism-schemas";
 import { formatMoneyForCity } from "../../content/currency";
-import { InteractiveEnglish } from "../learning/InteractiveEnglish";
-import { revealTranslation, toggleTranslation, visible } from "../learning/Translations";
-import type { Learning } from "../learning/useLearning";
 import { EncounterChoices, type EncounterChoiceView } from "./EncounterChoices";
 import "../romance/romance-scene.css";
 import "./encounter.css";
-import { TranslationToggle } from "../../components/TranslationToggle";
 import { served } from "../../components/served";
 import { SceneOverlays } from "../../components/SceneOverlays";
 import { t } from "../../i18n";
@@ -97,7 +93,6 @@ export type EncounterScreenView = {
   sceneId?: string;
   quiz?: {
     id: string;
-    questionEn: string;
     questionJa: string;
     options: EncounterChoiceView[];
     result?: string;
@@ -105,11 +100,8 @@ export type EncounterScreenView = {
 };
 
 /** The view contains no game rules: all changes are committed by the caller. */
-export function EncounterScreen({ view, learning, englishOff = false, speed, reduceMotion, autoAdvanceEnabled = false, readSkip, onAdvance, onChoose, onAnswer, onFinish }: {
+export function EncounterScreen({ view, speed, reduceMotion, autoAdvanceEnabled = false, readSkip, onAdvance, onChoose, onAnswer, onFinish }: {
   view: EncounterScreenView;
-  learning: Learning;
-  /** 「英語オフ」: a quiz's question and options in their Japanese translation only. */
-  englishOff?: boolean;
   speed: number;
   reduceMotion: boolean;
   onSpeed: (value: number) => void;
@@ -215,14 +207,7 @@ export function EncounterScreen({ view, learning, englishOff = false, speed, red
             <div className="vn-window-body">
               {quiz ? (
                 <>
-                  {/* Its words open their meanings: a tap beside one (or on a meaning shown) does not go on past the result. */}
-                  {englishOff && quiz.questionJa ? <p className="encounter-quiz-prompt" lang="ja">{quiz.questionJa}</p> : <>
-                  <p className="encounter-quiz-prompt" data-no-advance>
-                    <InteractiveEnglish text={quiz.questionEn} vocabulary={[]} label={t("問題文")} onDoubleTap={() => revealTranslation(learning, quiz.id, "question")} />
-                  </p>
-                  <TranslationToggle open={visible(learning, quiz.id, "question")} label={t("問題文")} onToggle={() => toggleTranslation(learning, quiz.id, "question")} />
-                  {visible(learning, quiz.id, "question") && <p>{quiz.questionJa}</p>}
-                  </>}
+                  <p className="encounter-quiz-prompt">{quiz.questionJa}</p>
                   {quiz.result && <><p role="status">{quiz.result}</p><button type="button" className="next" data-testid="encounter-advance" aria-label={t("続きを読む")} onClick={continueFromResult}><span aria-hidden="true">→</span></button></>}
                 </>
               ) : (
@@ -242,13 +227,13 @@ export function EncounterScreen({ view, learning, englishOff = false, speed, red
           </div>
           {/* The replies float above the window, which keeps the line or the question they answer (romance-scene.css .vn-choices). */}
           {quiz ? (!quiz.result && <div className="vn-choices">
-            <EncounterChoices formatMoney={(amount) => formatMoneyForCity(view.cityId, amount)} id={quiz.id} choices={quiz.options} learning={learning} japaneseOnly={englishOff} onChoose={(index) => select(index, onAnswer)} disabled={!choiceReady} />
+            <EncounterChoices formatMoney={(amount) => formatMoneyForCity(view.cityId, amount)} id={quiz.id} choices={quiz.options} onChoose={(index) => select(index, onAnswer)} disabled={!choiceReady} />
           </div>) : (view.choices.length > 0 && <div className="vn-choices">
             <ChoicePoint minigame={view.minigame} ready={ready} cast={{
               heroineEmotion: view.stage.heroine.emotion,
               ...(stage.opposite ? { person: <CharacterFigure characterId={stage.opposite.figure} /> } : {}),
             }}>
-              <EncounterChoices formatMoney={(amount) => formatMoneyForCity(view.cityId, amount)} id={view.id} choices={view.choices} learning={learning} japaneseOnly={englishOff} onChoose={(index) => select(index, onChoose)} disabled={!ready || !choiceReady} />
+              <EncounterChoices formatMoney={(amount) => formatMoneyForCity(view.cityId, amount)} id={view.id} choices={view.choices} onChoose={(index) => select(index, onChoose)} disabled={!ready || !choiceReady} />
             </ChoicePoint>
           </div>)}
         </section>

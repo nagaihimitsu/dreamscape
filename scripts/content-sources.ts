@@ -46,8 +46,8 @@ export type CitySource = { id: string; layer: string; file: string; data: unknow
 export type StorySource = { id: string; file: string; layer: string; source: string; cityId?: string };
 /** A file of `en/` (the English of the layer's source file `source`, a path relative to the layer; scripts/english.ts). */
 export type EnglishSource = { file: string; layer: string; source: string; data: unknown };
-/** A quiz of a city's data file (`quizzes`, or `exampleQuizzes` for an example that is never played) and its parsed (unvalidated) JSON. */
-export type QuizSource = { file: string; layer: string; example: boolean; data: unknown };
+/** A quiz of a city's data file (`quizzes`) and its parsed (unvalidated) JSON. */
+export type QuizSource = { file: string; layer: string; data: unknown };
 /** A tour of a city's data file (`tours`; tour design stage 2a), its ID and its parsed (unvalidated) JSON. */
 export type TourSource = { file: string; layer: string; id: string; data: unknown };
 /** A data file of a journey (journey.data.json or a city's), parsed: its sections (DATA_SECTIONS). */
@@ -484,8 +484,7 @@ export function contentSourcesFromTree(tree: ContentTree): ContentSources {
     const { cityId, data, file, layer } = item;
     if (cityId === undefined) continue;
     cities.push({ id: cityId, layer, file, data: data.city, travel: data.travel, settings: data.travelSettings, transit: data.transit });
-    for (const [section, example] of [["quizzes", false], ["exampleQuizzes", true]] as const)
-      for (const quiz of (data[section] as unknown[] | undefined) ?? []) quizFiles.push({ file, layer, example, data: quiz });
+    for (const quiz of (data.quizzes as unknown[] | undefined) ?? []) quizFiles.push({ file, layer, data: quiz });
     for (const tour of (data.tours as unknown[] | undefined) ?? []) {
       const id = isObject(tour) && typeof tour.id === "string" ? tour.id : undefined;
       if (!id) throw new Error(`ツアーに id がありません（Tour without an id）: ${file} の tours`);
@@ -541,7 +540,7 @@ function readDataFile(item: LayerFile, cityId: string | undefined): DataFileSour
       throw new Error(`データファイルに知らない欄 "${key}" があります（Unknown data file section）: ${where}。欄は ${DATA_SECTIONS.join("・")} です。`);
     if (!cityId && CITY_DATA_SECTIONS.has(key as DataSection))
       throw new Error(`"${key}" は都市のデータファイル（cities/<都市>/<都市>.data.json）に書いてください（City section in the journey's data file）: ${where}`);
-    if ((key === "tours" || key === "quizzes" || key === "exampleQuizzes") && !Array.isArray(value))
+    if ((key === "tours" || key === "quizzes") && !Array.isArray(value))
       throw new Error(`データファイルの "${key}" は一覧（[…]）にしてください（Expected a list）: ${where}`);
     if (key === "catalogs") {
       if (!isObject(value)) throw new Error(`データファイルの "catalogs" はオブジェクトにしてください（Expected an object）: ${where}`);

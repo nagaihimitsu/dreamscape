@@ -40,11 +40,8 @@ export const CATALOG_RULES = [
   { kind: "encounters/entry-rules.json", fields: entries, schemaVersion: 2 },
   // 旅の図鑑's terms (optional; src/content/glossary.ts).
   { kind: "glossary/terms.json", fields: { schemaVersion: same, terms: concat } },
-  { kind: "learning/details.json", fields: { schemaVersion: same, questions: record } },
   // The words of the countries visited (optional; src/content/local-words.ts).
   { kind: "learning/local-words.json", fields: { schemaVersion: same, words: concat } },
-  { kind: "learning/translations.json", fields: { schemaVersion: same, questions: record } },
-  { kind: "learning/word-meanings.json", fields: { schemaVersion: same, words: { mode: "record", equalDuplicates: true } } },
   {
     kind: "presentation/characters.json",
     fields: {

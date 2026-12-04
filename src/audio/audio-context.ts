@@ -38,7 +38,7 @@ export function runningAudioContext(): AudioContext | undefined {
   return context?.state === "running" ? context : undefined;
 }
 
-/** The page's AudioContext when it has been made, whatever its state (nothing is made here): speech-audio.ts wakes it. */
+/** The page's AudioContext when it has been made, whatever its state (nothing is made here). */
 export function madeAudioContext(): AudioContext | undefined {
   return context;
 }

@@ -4,8 +4,6 @@ import { isDeepStrictEqual } from "node:util";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { buildContent } from "./content-pipeline";
-import { z } from "zod";
-import { askedLevels, learningCatalogSchema, questionSource, translationSchema } from "../src/content/learning-schema";
 import { inspectJourneyReadiness, loadJourneyReadiness } from "./journey-readiness";
 import { buildJourneyFragments, loadJourneyScaffold } from "./journey-scaffold";
 import { authoringProfileOf, getJourneyAuthoringProfile, journeyAuthoringProfiles, unknownAuthoringJourney } from "./journey-authoring";
@@ -41,7 +39,6 @@ const releaseFiles = (journeyId: string, layer: string, cityIds: readonly string
 const fragmentKinds = {
   journey: "progression/journey.json", battles: "battles/catalog.json", dates: "romance/date_catalog.json",
   tourism: "tourism/catalog.json", effects: "romance/effect_catalog.json", presentation: "romance/presentation.json",
-  translations: "learning/translations.json",
 } as const satisfies Record<string, MergedKind>;
 type FragmentName = keyof typeof fragmentKinds;
 /** The fragments are parts of the journey's data file (its catalogs, by kind). */
@@ -87,7 +84,6 @@ type Fragments = ReturnType<typeof buildJourneyFragments>;
  * any layer (`merged`) must be identical and is not added again.
  */
 export function mergeJourneyReleaseFragments(original: ReleaseFiles, release: Record<string, string>, fragments: Fragments,
-  quizzes: ReturnType<typeof loadJourneyReadiness>["quizzes"] = [], translations?: unknown,
   { layer = CONTENT_DIRECTORY, merged = {} }: { layer?: string; merged?: MergedCatalogValues } = {}): Record<string, string> {
   const result = { ...release };
   const read = (file: string): any => JSON.parse(result[file] ?? original[file] ?? "null");
@@ -152,31 +148,6 @@ export function mergeJourneyReleaseFragments(original: ReleaseFiles, release: Re
     if (previous === undefined || Object.hasOwn(presentation.memories, id)) presentation.memories[id] = memory;
   }
   write("presentation", presentation);
-  const learning = learningCatalogSchema.parse(fragment("translations"));
-  const mergedQuestions: Record<string, z.infer<typeof translationSchema>> = merged[fragmentKinds.translations]?.questions ?? {};
-  const supplied = translations === undefined ? {} : z.object({ schemaVersion: z.literal(1), questions: z.record(z.string(), translationSchema.omit({ source: true })) }).strict().parse(translations).questions;
-  const quizIds = new Set(fragments.battles.map((battle) => battle.quizId));
-  const usedQuestions = new Set<string>();
-  for (const quizId of quizIds) {
-    const quiz = quizzes.find((item) => item.id === quizId);
-    if (!quiz) throw new Error(`クイズがありません: ${quizId}`);
-    // One translation for each English level the question is asked at: its ID, and <ID>@<level> for its other levels.
-    for (const asked of quiz.questions.flatMap((question) => askedLevels(quiz, question))) {
-      const key = asked.textKey;
-      usedQuestions.add(key);
-      const translated = supplied[key];
-      const own = Object.hasOwn(learning.questions, key);
-      const existing = own ? learning.questions[key] : mergedQuestions[key];
-      if (!translated && !existing) throw new Error(`クイズの和訳がありません: ${key}（--translations のファイルに書きます）`);
-      if (translated) {
-        const entry = translationSchema.parse({ source: questionSource(asked), ...translated });
-        if (existing && !isDeepStrictEqual(existing, entry)) throw new Error(`登録済みの和訳と内容が違います: ${key}`);
-        if (own || !existing) learning.questions[key] = entry;
-      } else if (!isDeepStrictEqual(existing.source, questionSource(asked))) throw new Error(`登録済みの和訳の元の英文が、今のクイズと違います: ${key}（和訳を直して --translations で渡します）`);
-    }
-  }
-  if (Object.keys(supplied).some((id) => !usedQuestions.has(id))) throw new Error("和訳のファイルに、知らない問題か、今回公開しない都市の問題があります。");
-  write("translations", learning);
   const cityIds = new Set([...fragments.episodes.map((item) => item.cityId), ...fragments.landmarks.map((item) => item.cityId),
     ...fragments.finaleEvents.map((item) => item.cityId)]);
   for (const cityId of cityIds) {
@@ -328,11 +299,10 @@ export interface JourneyReleaseResult {
 }
 
 /** Preview in a temporary copy; only explicitly apply after full validation. */
-export async function prepareJourneyRelease(root: string, journeyId: string, apply: boolean, through?: string, narrativeFile?: string, translationsFile?: string): Promise<JourneyReleaseResult> {
+export async function prepareJourneyRelease(root: string, journeyId: string, apply: boolean, through?: string, narrativeFile?: string): Promise<JourneyReleaseResult> {
   getJourneyAuthoringProfile(root, journeyId);
-  // The files are read only while a selected city is unpublished; a wrong path is reported also when all are published.
-  for (const [file, label] of [[narrativeFile, "脚本の情報（--narrative）"], [translationsFile, "クイズの和訳（--translations）"]] as const)
-    if (file !== undefined && !existsSync(file)) throw new Error(`${label}のファイルがありません: ${file}`);
+  // The file is read only while a selected city is unpublished; a wrong path is reported also when all are published.
+  if (narrativeFile !== undefined && !existsSync(narrativeFile)) throw new Error(`脚本の情報（--narrative）のファイルがありません: ${narrativeFile}`);
   const before = loadJourneyReadiness(root, journeyId);
   const cityIds = before.trip.cities.map((city) => city.id);
   const report = inspectJourneyReadiness(before);
@@ -358,15 +328,12 @@ export async function prepareJourneyRelease(root: string, journeyId: string, app
   }));
   let next = journeyReleaseChanges(original, journeyId, through, layer);
   let narrativeOriginal: string | undefined;
-  let translationsOriginal: string | undefined;
   if (narrativeFile && includeFragments) {
     narrativeOriginal = readFileSync(narrativeFile, "utf8");
-    if (translationsFile) translationsOriginal = readFileSync(translationsFile, "utf8");
     const scaffold = loadJourneyScaffold(root, journeyId);
     const fragments = buildJourneyFragments(scaffold, JSON.parse(narrativeOriginal), [...unpublished]);
     const merged = Object.fromEntries(Object.entries(sources.catalogs).map(([kind, catalog]) => [kind, catalog.value]));
-    next = mergeJourneyReleaseFragments(original, next, fragments, before.quizzes,
-      translationsOriginal === undefined ? undefined : JSON.parse(translationsOriginal), { layer, merged });
+    next = mergeJourneyReleaseFragments(original, next, fragments, { layer, merged });
   }
   const stage = mkdtempSync(path.join(tmpdir(), "dreamscape-journey-release-"));
   try {
@@ -383,7 +350,6 @@ export async function prepareJourneyRelease(root: string, journeyId: string, app
     await buildContent(stage, false);
     if (journeyInputFingerprint(root) !== fingerprint) throw new Error("検証の途中で content/・journeys/・public/ のどれかが変わりました。公開していません。");
     if (narrativeFile && includeFragments && readFileSync(narrativeFile, "utf8") !== narrativeOriginal) throw new Error("検証の途中で脚本の情報（--narrative）のファイルが変わりました。公開していません。");
-    if (translationsFile && includeFragments && readFileSync(translationsFile, "utf8") !== translationsOriginal) throw new Error("検証の途中でクイズの和訳（--translations）のファイルが変わりました。公開していません。");
     const written = apply ? writeJourneyReleaseFiles(root, original, next, journeyId, renameSync, fingerprint, layer) : changedReleaseFiles(original, next);
     return { journey: { id: journeyId, nameJa: before.trip.nameJa }, lastCity: { id: last.id, nameJa: last.nameJa }, files: written };
   } finally { rmSync(stage, { recursive: true, force: true }); }

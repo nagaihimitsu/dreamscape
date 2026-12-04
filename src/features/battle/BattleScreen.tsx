@@ -2,7 +2,7 @@ import { t } from "../../i18n";
 import { systemMotionReduced } from "../../components/reduced-motion";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { tourSceneBadge } from "../../domain/tour";
-import { dialogueExpressions, dialogueReactions, episodes, landmarks, learningTranslations, storyState, tourismAssets } from "../../content";
+import { dialogueExpressions, dialogueReactions, episodes, landmarks, storyState, tourismAssets } from "../../content";
 import { resolveDialogueExpression } from "../../content/dialogue-expressions";
 import { resolveDialogueReaction } from "../../content/dialogue-reactions";
 import type { GameState } from "../../domain/game";
@@ -51,37 +51,17 @@ import { DOUBLE_TAP_WINDOW_MS, isSecondTap } from "../../components/double-tap";
 import { answerBeat, CORRECT_HOLD_MS } from "./answer-beat";
 import { showIgnoredTap } from "../../components/ignored-tap";
 import { focusSceneHeading } from "../../components/scene-focus";
-import {
-  Translation,
-  TranslationAll,
-  revealTranslation,
-} from "../learning/Translations";
-import { InteractiveEnglish } from "../learning/InteractiveEnglish";
-import { ReadAloudButton, useAutoReadAloud, useReadAloud } from "../learning/ReadAloud";
-import { autoReadKey } from "../learning/read-aloud";
-import { metQuestions } from "../learning/EnglishReview";
-import { metWordKeys } from "../learning/met-words";
-import type { Learning } from "../learning/useLearning";
 import "./battle.css";
 import { SceneOverlays } from "../../components/SceneOverlays";
 import { SceneLine } from "../../components/SceneLine";
 
 interface Props {
-  learning: Learning;
-  /** 英語ノート on a question (none while it is not shown, NoteDialog.tsx's ENGLISH_NOTE_SHOWN: its buttons go too). */
-  onEnglish?: (questionId?: string) => void;
   game: GameState;
   speed: number;
   autoAdvanceEnabled?: boolean;
   /** This device's read lines: 高速送り stops at a line not read before (read-skip.ts). */
   readSkip?: ReadSkip;
   reduceMotion: boolean;
-  /** 「英語を読み上げるボタンを出す」 is on and this browser can read aloud: a speaker button by each English text (ReadAloud.tsx). */
-  readAloud?: boolean;
-  /** 「問題が出たら英語を自動で読み上げる」 is on and this browser can read aloud: the question read as it shows (ReadAloud.tsx). */
-  autoReadAloud?: boolean;
-  /** 「英語オフ」: the question and its options in their Japanese translation only (no English, translation buttons or speaker). */
-  englishOff?: boolean;
   /** An episode's title card waits or shows over the opening (GameApp's useJourneyMoments): a name plate comes after it. */
   introHeld?: boolean;
   onSpeed: (speed: number) => void;
@@ -104,14 +84,9 @@ interface Props {
 }
 
 export function BattleScreen({
-  learning,
-  onEnglish,
   game,
   speed,
   reduceMotion,
-  readAloud = false,
-  autoReadAloud = false,
-  englishOff = false,
   introHeld = false,
   autoAdvanceEnabled = false,
   readSkip,
@@ -136,11 +111,6 @@ export function BattleScreen({
   const answer = active.answers[active.roundIndex];
   const outcome = getBattleOutcome(active.score, quiz.questions.length);
   const clearedEpisode = active.phase === "result" ? clearedEpisodeOf(game) : undefined;
-  // The same translation as the option's 「訳を見る」 (shown after a wrong answer whatever the translation settings).
-  const correctTranslation = question && learningTranslations[question.textKey]?.optionsJa[question.correctOptionId];
-  // 「英語オフ」: the translation shown in the English's place, where the question has one (else its English stays).
-  const quizTranslation = question ? learningTranslations[question.textKey] : undefined;
-  const japaneseOnly = englishOff && !!quizTranslation;
   const perfectAnswer = active.phase === "feedback" && !!answer?.correct &&
     active.answers.length === quiz.questions.length && active.score === quiz.questions.length;
   const record = game.battleRecords.find((item) => item.battleId === battle.id);
@@ -420,25 +390,7 @@ export function BattleScreen({
     ...(onEpilogue ? [{ labelJa: t("エピローグへ進む"), onPress: onEpilogue, testId: "city-epilogue-start" }] : []),
     ...(onLeave ? [{ labelJa: leaveLabel ?? (isSpecial ? t("街歩きへ戻る") : t("街歩きへ進む")), onPress: onLeave }] : []),
     ...(onNextEpisode ? [{ labelJa: nextIsFinale ? t("都市ボスに挑む") : t("次の観光地へ進む"), onPress: onNextEpisode, testId: "next-tourism" }] : []),
-    ...(onEnglish ? [{ labelJa: t("回答した問題を振り返る"), onPress: () => onEnglish() }] : []),
   ] : [];
-  // The quiz's speaker buttons stop reading when it goes or the next question comes.
-  const reader = useReadAloud(readAloud, quizCard ? `${active.roundIndex}:${question?.id}` : "", autoReadAloud);
-  // 「問題が出たら英語を自動で読み上げる」 (2026-11-14): the question read once as it shows; the answer stops it (below).
-  useAutoReadAloud(reader, autoReadKey(autoReadAloud, active.phase, active.runId, active.roundIndex, question?.id), "question",
-    question?.questionEn ?? "");
-  // However the answer came (the answer button stops it in its own press, for iOS's sound; Debug answers too), the English
-  // being read stops as the explanation comes. A button pressed during the explanation reads as before.
-  const stopReading = reader.stop;
-  useEffect(() => {
-    if (active.phase === "feedback") stopReading();
-  }, [active.phase, active.roundIndex]);
-  // 前に出た単語 (met-words.ts): the words of the word book's other questions (this save's battles, this run's earlier
-  // rounds), marked where the question and its options use them again. Read again when an answer or a record changes.
-  const metWords = useMemo(
-    () => metWordKeys(metQuestions(game, learning).map((entry) => entry.question), question?.id),
-    [game.battleRecords, active.battleId, active.contentHash, active.answers, learning.data.records, question?.id],
-  );
 
   return (
     <SceneDress sceneId={battle.id} cityId={cityId}>
@@ -591,15 +543,12 @@ export function BattleScreen({
                 tabIndex={-1}
               >
                 <h3 className="sr-only" role="status">{answer.correct ? t("正解") : t("不正解")}</h3>
-                {/* After a wrong answer the right option shows it (its mark and translation, QuizChoices); screen readers
-                    hear it here, read on from the explanation. */}
+                {/* After a wrong answer the right option shows it (its mark, QuizChoices); screen readers hear it here, read on
+                    from the explanation. */}
                 {!answer.correct && (
                   <p className="sr-only" data-testid="correct-answer">
                     {t("正しい答え：")}
-                    {japaneseOnly ? correctTranslation : <>
-                      <span lang="en">{question.options.find((option) => option.id === question.correctOptionId)?.textEn}</span>
-                      {correctTranslation && <>{t("（{text}）", { text: correctTranslation })}</>}
-                    </>}
+                    {question.options.find((option) => option.id === question.correctOptionId)?.textJa}
                   </p>
                 )}
                 {/* The explanation as the narration (2026-11-28 user decision: no one's words, so she is no teacher). */}
@@ -616,9 +565,6 @@ export function BattleScreen({
                 )}
                 {/* Its sources, with the answer chosen, are in ≡メニュー's 「画面の出典」 while it shows (2026-11-20 user decision). */}
                 <div className="quiz-feedback-actions">
-                  {!japaneseOnly && onEnglish && <button type="button" className="text-button" onClick={() => onEnglish(question.id)}>
-                    {t("英文を確認する")}
-                  </button>}
                   <button
                     type="button"
                     className="next"
@@ -634,28 +580,7 @@ export function BattleScreen({
             <div className="question-area" data-testid="battle-question">
               {/* The battle's progress, for screen readers only (no question count on the screen). */}
               <p className="sr-only">{t("第{number}問 / 全{total}問", { number: active.roundIndex + 1, total: quiz.questions.length })}</p>
-              {japaneseOnly ? (
-                <h2 className="question-en question-ja" lang="ja">{quizTranslation?.questionJa}</h2>
-              ) : (<>
-              <h2 className="question-en">
-                <InteractiveEnglish
-                  key={question.id}
-                  text={question.questionEn}
-                  vocabulary={question.vocabularyJa}
-                  metWords={metWords}
-                  label={t("問題文")}
-                  onDoubleTap={() =>
-                    revealTranslation(learning, question.textKey, "question")
-                  }
-                />
-              </h2>
-              <div className="question-translation-tools">
-                <Translation learning={learning} id={question.textKey} part="question">
-                  <ReadAloudButton reader={reader} part="question" text={question.questionEn} />
-                </Translation>
-                <TranslationAll learning={learning} id={question.textKey} />
-              </div>
-              </>)}
+              <h2 className="question-en question-ja">{question.questionJa}</h2>
             </div>
             )
           )}
@@ -688,11 +613,6 @@ export function BattleScreen({
           )}
           <QuizChoices
             question={question}
-            optionsJa={quizTranslation?.optionsJa}
-            learning={learning}
-            reader={reader}
-            japaneseOnly={japaneseOnly}
-            metWords={metWords}
             answer={shownAnswer}
             disabled={active.phase !== "question"}
             chosenId={answer?.optionId}
@@ -701,8 +621,6 @@ export function BattleScreen({
             animateLeaving={animatedAnswer === answerKey && !reduceMotion}
             onAnswer={(optionId) => {
               if (onAnswer(optionId)) {
-                // The English being read (the automatic reading, or a button's) stops at the answer.
-                reader.stop();
                 answeredAt.current = performance.now();
                 setAnswerSettling(true);
                 const key = `${battle.id}:${active.roundIndex}:${optionId}`;

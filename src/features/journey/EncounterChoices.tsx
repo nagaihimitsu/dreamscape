@@ -1,81 +1,59 @@
-import { InteractiveEnglish } from "../learning/InteractiveEnglish";
-import { choiceMark, revealTranslation, toggleTranslation, visible, TranslationAll } from "../learning/Translations";
-import type { Learning } from "../learning/useLearning";
 import "./encounter.css";
-import { TranslationToggle } from "../../components/TranslationToggle";
 import { t } from "../../i18n";
+
+/** The mark of the choice at `ordinal` (0-based): A, B, C, D, … Z, then 27, 28, … (encounter choices continue after C, decision 41). */
+const choiceMark = (ordinal: number): string => (ordinal < 26 ? String.fromCharCode(65 + ordinal) : String(ordinal + 1));
 
 /** Display-only information; eligibility and payment are decided by the domain. */
 export type EncounterChoiceView = {
   index: number;
-  textEn: string;
-  translationJa: string;
+  /** The words shown: in the game's language (a reply written in English with its translation shows the translation: encounter-view.ts). */
+  text: string;
   cost?: number;
   unavailableReason?: string;
 };
 
 /**
- * An encounter's English replies, laid out as a quiz's three options (2026-11-14, the phone UI audit): 「すべての訳を見る」
- * at the top right, then a row per reply with its words and its 「訳を見る」 on the right, 44 px high; the translation
- * opens under the words. The whole row is its press (2026-11-26 user decision: no A·B·C letter): the select button
- * lies under the row, and only the words' own buttons (a word's meaning, 「訳を見る」) are pressed instead of it.
- * The letter stays as the reply's internal mark (`data-choice`, the translation's part).
+ * An encounter's replies, laid out as a quiz's three options (2026-11-14, the phone UI audit): a row per reply with its
+ * words, 44 px high. The whole row is its press (2026-11-26 user decision: no A·B·C letter): the select button lies under
+ * the row. The letter stays as the reply's internal mark (`data-choice`).
  */
 export function EncounterChoices({
   id,
   choices,
-  learning,
   formatMoney,
   disabled,
-  japaneseOnly = false,
   onChoose,
 }: {
   id: string;
   choices: EncounterChoiceView[];
-  learning: Learning;
   /** The journey's money format (formatMoneyForCity). */
   formatMoney: (amount: number) => string;
   disabled?: boolean;
-  /** 「日本語のみ」 (a quiz's options and an encounter's replies): each option's translation in its English's place, with no 「訳を見る」. */
-  japaneseOnly?: boolean;
   onChoose: (index: number) => void;
 }) {
   const hasPrices = choices.some((choice) => (choice.cost ?? 0) > 0);
   return (
     <div className="encounter-choices" aria-label={t("返答を選ぶ")}>
-      {!japaneseOnly && choices.some((choice) => choice.translationJa) && <div className="encounter-translation-tools">
-        <TranslationAll learning={learning} id={id} parts={["question", ...choices.map((_, ordinal) => choiceMark(ordinal))]} />
-      </div>}
       {choices.map((choice, ordinal) => {
         const part = choiceMark(ordinal);
-        const isOpen = visible(learning, id, part);
-        const jaOnly = japaneseOnly && !!choice.translationJa;
         return (
-          <div className="encounter-choice" key={choice.index} data-translated={choice.translationJa && !jaOnly ? true : undefined}
-            data-unavailable={choice.unavailableReason ? true : undefined}>
+          <div className="encounter-choice" key={choice.index} data-unavailable={choice.unavailableReason ? true : undefined}>
             <button
               type="button"
               className="encounter-choice-select"
               data-choice={part}
-              aria-label={jaOnly ? choice.translationJa : choice.textEn}
+              aria-label={choice.text}
               aria-describedby={choice.unavailableReason ? `${id}-${part}-reason` : undefined}
               disabled={disabled || !!choice.unavailableReason}
               onClick={() => onChoose(choice.index)}
             />
             <div className="encounter-choice-content">
-              {jaOnly ? <span lang="ja">{choice.translationJa}</span> : <InteractiveEnglish
-                text={choice.textEn}
-                vocabulary={[]}
-                label={t("選択肢{part}", { part })}
-                onDoubleTap={() => { if (choice.translationJa) revealTranslation(learning, id, part); }}
-              />}
+              <span>{choice.text}</span>
               {hasPrices && <div className="encounter-choice-meta">
                 <span>{choice.cost ? formatMoney(choice.cost) : t("無料")}</span>
               </div>}
             </div>
-            {choice.translationJa && !jaOnly && <TranslationToggle className="encounter-choice-translate" open={isOpen}
-              label={t("選択肢{part}", { part })} onToggle={() => toggleTranslation(learning, id, part)} />}
-            {isOpen && choice.translationJa && !jaOnly && <p className="encounter-choice-translation" lang="ja">{choice.translationJa}</p>}
             {choice.unavailableReason && <p id={`${id}-${part}-reason`} className="encounter-choice-reason">{choice.unavailableReason}</p>}
           </div>
         );

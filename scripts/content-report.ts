@@ -11,7 +11,7 @@ import { voiceIdOf } from "../src/content/voice-files";
 import { soundIdOf } from "../src/content/sounds";
 import { trackIdOf } from "../src/content/music";
 import { ambienceIdOf } from "../src/content/ambience";
-import { imageReferences, wordUses } from "./content-ownership";
+import { imageReferences } from "./content-ownership";
 import { CODE_IMAGE_FILES } from "../src/content/code-images";
 import { displayPath, journeyFileOf, type ContentSources } from "./content-sources";
 import { isObservationOnlyClue } from "../src/content/tourism-schemas";
@@ -215,12 +215,8 @@ function definitions(sources: ContentSources): Definition[] {
   const presentation = sources.catalogs["romance/presentation.json"];
   for (const key of ["backgrounds", "memories"])
     for (const [id, file] of Object.entries(presentation?.provenance.keys[key] ?? {})) add(id, file, key);
-  const details = sources.catalogs["learning/details.json"];
-  for (const [questionId, detail] of Object.entries(isObject(details?.value) && isObject(details.value.questions) ? details.value.questions : {}))
-    list(isObject(detail) ? detail.topics : undefined).forEach((topic, index) =>
-      add(topic.id, details!.provenance.keys.questions[questionId], `questions.${questionId}.topics[${index}]`));
   for (const story of sources.storyFiles) found.push({ id: story.id, file: story.file, where: show(story.file), rule: "story" });
-  for (const quiz of sources.quizFiles.filter((item) => !item.example && isObject(item.data))) {
+  for (const quiz of sources.quizFiles.filter((item) => isObject(item.data))) {
     const data = quiz.data as Entry;
     add(data.id, quiz.file, "id");
     list(data.questions).forEach((question, index) => add(question.id, quiz.file, `questions[${index}]`));
@@ -282,23 +278,6 @@ export function unprefixedIds(sources: ContentSources, journeyId?: string): Cont
   return warnings;
 }
 
-/** Words of a word-meanings file that no English text uses. */
-export type UnusedWordMeanings = { file: string; words: string[] };
-
-/**
- * Entries of the word meanings (the shared dictionary and journey fragments)
- * that no English text of the content uses (wordUses), per file. They do no
- * harm, so content:build reports them as a count (the list with --verbose)
- * for the authors to decide, not as a warning.
- */
-export function unusedWordMeanings(sources: ContentSources): UnusedWordMeanings[] {
-  const used = wordUses(sources);
-  const byFile = new Map<string, string[]>();
-  for (const [word, file] of Object.entries(sources.catalogs["learning/word-meanings.json"]?.provenance.keys.words ?? {}))
-    if (!used.has(word)) byFile.set(file, [...(byFile.get(file) ?? []), word]);
-  return [...byFile].map(([file, words]) => ({ file: displayPath(sources.root, file), words }));
-}
-
 /** What a journey folder provides: its cities, stories, quizzes and served files, and its entries of each catalog. */
 export type JourneyContents = { id: string; nameJa?: string; status: unknown; counts: [string, number][] };
 
@@ -310,7 +289,6 @@ function entryLabel(kind: MergedKind, key: string): string {
   if (kind === "presentation/sounds.json") return key === "sources" ? "sound sources" : "sounds";
   if (kind === "presentation/music.json") return key === "sources" ? "music sources" : "music tracks";
   if (kind === "presentation/ambience.json") return key === "sources" ? "ambience sources" : "ambience tracks";
-  // Not "words", the word meanings' label.
   if (kind === "learning/local-words.json") return "local words";
   const name = key === "questions" || key === "entries" ? path.posix.basename(kind, ".json").replaceAll("-", " ") : key;
   return name.replaceAll(".", " ").replace(/([a-z])([A-Z])/gu, "$1 $2").toLowerCase();
@@ -352,7 +330,7 @@ export function journeyContents(sources: ContentSources, heard: ReadonlySet<stri
     const counts: [string, number][] = [
       ["cities", sources.cities.filter((city) => city.layer === manifest.id).length],
       ["stories", sources.storyFiles.filter((story) => story.layer === manifest.id).length],
-      ["quizzes", sources.quizFiles.filter((quiz) => quiz.layer === manifest.id && !quiz.example).length],
+      ["quizzes", sources.quizFiles.filter((quiz) => quiz.layer === manifest.id).length],
       ["public files", [...sources.publicFiles.values()].filter(own).length],
     ];
     for (const rule of CATALOG_RULES) {

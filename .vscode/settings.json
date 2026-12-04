@@ -23,12 +23,6 @@
     },
     {
       "fileMatch": [
-        "/content/learning/word-meanings.json"
-      ],
-      "url": "./authoring/schemas/learning-word-meanings.schema.json"
-    },
-    {
-      "fileMatch": [
         "/content/presentation/ambience.json"
       ],
       "url": "./authoring/schemas/presentation-ambience.schema.json"

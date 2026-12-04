@@ -8,7 +8,6 @@ import { readCatalogPart, writeCatalogPart } from "../../src/content/test-fixtur
 import type { EncounterCatalog, EncounterDefinition } from "../../src/content/encounter-schemas";
 import type { EncounterEntryRule } from "../../src/content/encounter-entry-rules";
 import { encounterEntryRuleList } from "../../src/domain/encounter";
-import { addJourneyWordMeanings } from "./word-meanings";
 
 type EncounterItem = EncounterCatalog["items"][number];
 
@@ -48,15 +47,8 @@ export function installCatalogWish(): () => void {
 }
 
 /**
- * The meanings of the words of the wish's choices that the core dictionary lacks: only another journey's dictionary defines
- * them (the Golden Triangle's, Egypt's "peace"), and a Milan encounter may use only the core dictionary and Milan's own
- * (content-ownership.ts). The same word in two dictionaries must have the same meaning: these are theirs, word for word.
- */
-const WISH_WORD_MEANINGS = { count: "数える", luck: "運", my: "私の", peace: "安らぎ（rest in peaceで「安らかに眠る」）" };
-
-/**
  * Add the wish in its catalog form to a content fixture's Milan (prepareContentFixture), for the build tests of a catalog
- * encounter: its entry, item, entry rule, four stories and the word meanings its English needs in Milan's own dictionary.
+ * encounter: its entry, item, entry rule and four stories.
  * Returns the fixture path of the wish's story file.
  */
 export async function addCatalogWishToContent(fixtureRoot: string, change: (wish: EncounterDefinition) => void = () => {}): Promise<string> {
@@ -73,6 +65,5 @@ export async function addCatalogWishToContent(fixtureRoot: string, change: (wish
   await mkdir(path.join(milano, "stories/encounters"), { recursive: true });
   for (const id of [wish.storyId, wish.quiz!.wonStoryId, wish.quiz!.lostStoryId, wish.quiz!.alreadyStoryId])
     await writeFile(path.join(milano, "stories", `${id}.ink`), readFileSync(path.join(FIXTURE, `${id}.ink`), "utf8"));
-  await addJourneyWordMeanings(fixtureRoot, "milano", WISH_WORD_MEANINGS);
   return path.join(milano, "stories", `${wish.storyId}.ink`);
 }

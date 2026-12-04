@@ -24,17 +24,8 @@
         "glossary/terms.json": {
           "$ref": "./glossary-terms.schema.json"
         },
-        "learning/details.json": {
-          "$ref": "./learning-details.schema.json"
-        },
         "learning/local-words.json": {
           "$ref": "./learning-local-words.schema.json"
-        },
-        "learning/translations.json": {
-          "$ref": "./learning-translations.schema.json"
-        },
-        "learning/word-meanings.json": {
-          "$ref": "./learning-word-meanings.schema.json"
         },
         "presentation/ambience.json": {
           "$ref": "./presentation-ambience.schema.json"

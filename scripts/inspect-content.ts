@@ -16,7 +16,6 @@ import {
   presentationSchema,
   progressionSchema,
   quizSchema,
-  quizExampleSchema,
 } from "../src/content/schemas";
 import {
   landmarkSchema,
@@ -41,7 +40,6 @@ import { errorText } from "./cli-error";
 
 const schemas = {
   quiz: quizSchema,
-  "quiz-example": quizExampleSchema,
   battle: battleSchema,
   "battle-catalog": battleCatalogSchema,
   date: dateSchema,
@@ -114,7 +112,6 @@ function inspectDataFile(file: string, data: unknown): void {
   if (sections.travelSettings !== undefined) travelSettingsSchema.parse(sections.travelSettings);
   for (const tour of list(sections.tours)) tourSchema.parse(tour);
   for (const quiz of list(sections.quizzes)) validateQuizEntries(quizSchema.parse(quiz));
-  for (const quiz of list(sections.exampleQuizzes)) validateQuizEntries(quizExampleSchema.parse(quiz));
   const sources = journeySources(file);
   for (const [kind, part] of Object.entries((sections.catalogs ?? {}) as Record<string, unknown>)) {
     const type = CATALOG_TYPES[kind as MergedKind];
@@ -145,7 +142,7 @@ export async function inspectFile(
       const data: unknown = JSON.parse(raw);
       const schema: { parse(value: unknown): unknown } = schemas[selected as keyof typeof schemas];
       const parsed = schema.parse(data);
-      if (selected === "quiz" || selected === "quiz-example") {
+      if (selected === "quiz") {
         validateQuizEntries(
           parsed as Parameters<typeof validateQuizEntries>[0],
         );

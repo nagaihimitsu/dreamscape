@@ -9847,44 +9847,25 @@
       "landmarkId": null,
       "scope": "city_finale",
       "cityId": "jaipur",
-      "englishLevel": "B1",
       "questions": [
         {
           "id": "gt_jaipur_finale_pink_city",
-          "questionEn": "The bride's cousin blocks the door and asks, 'Why is our old city pink?' What is the best answer?",
+          "questionJa": "花嫁のいとこが門をふさいで尋ねます。「私たちの旧市街は、なぜピンクなの？」最も適切な答えはどれですか？",
           "options": [
             {
               "id": "A",
-              "textEn": "Pink stone is found only in the hills around Jaipur."
+              "textJa": "ピンクの石は、ジャイプールの周りの丘でしか採れないから。"
             },
             {
               "id": "B",
-              "textEn": "It is widely said the king had it painted pink, a colour of welcome, for a royal visit in 1876."
+              "textJa": "1876年の王族の訪問に合わせて、王が歓迎の色であるピンクに塗らせたと広く言われているから。"
             },
             {
               "id": "C",
-              "textEn": "A paint company gave the city free paint in the 1950s."
+              "textJa": "1950年代に、塗料会社が町に塗料を無料で配ったから。"
             }
           ],
           "correctOptionId": "B",
-          "vocabularyJa": [
-            {
-              "word": "blocks",
-              "meaning": "ふさぐ"
-            },
-            {
-              "word": "widely said",
-              "meaning": "広く言われている"
-            },
-            {
-              "word": "colour of welcome",
-              "meaning": "歓迎の色"
-            },
-            {
-              "word": "royal visit",
-              "meaning": "王族の訪問"
-            }
-          ],
           "hintJa": "石の色ではない。客を迎えるために、町ごと塗り替えたと言われている。",
           "correctExplanationJa": "1876年の英国皇太子の訪問に合わせ、マハーラージャ・ラーム・シング2世が町をもてなしの色であるピンクに塗らせたと広く言われています。今も旧市街では、ピンクを保つことが決まりになっています。",
           "incorrectExplanationJa": "ピンクは石の色ではなく、塗られた色です。1876年の英国皇太子の訪問を、もてなしの色で迎えたのが始まりと広く言われています。",
@@ -9906,124 +9887,26 @@
               "claimJa": "町はもてなしの色とされるピンクに塗られ、今も旧市街の住民は法によってその色を保つことを求められている。"
             }
           ],
-          "difficulty": "easy",
-          "levels": {
-            "A2": {
-              "questionEn": "The bride's cousin stands in the door and asks, 'Why is our old city pink?' What is the best answer?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "You can find pink stone only in the hills near Jaipur."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Many people say the king painted the city pink for a royal visit in 1876. Pink is a colour of welcome."
-                },
-                {
-                  "id": "C",
-                  "textEn": "A paint company gave the city free paint in the 1950s."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "bride",
-                  "meaning": "花嫁"
-                },
-                {
-                  "word": "cousin",
-                  "meaning": "いとこ"
-                },
-                {
-                  "word": "royal visit",
-                  "meaning": "王族の訪問"
-                },
-                {
-                  "word": "welcome",
-                  "meaning": "歓迎"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "Barring the doorway, the bride's cousin demands, 'Why is our old city pink?' What is the most fitting reply?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "Pink stone occurs exclusively in the hills surrounding Jaipur."
-                },
-                {
-                  "id": "B",
-                  "textEn": "It is commonly held that the king had the city painted pink, a colour symbolising hospitality, for a royal visit in 1876."
-                },
-                {
-                  "id": "C",
-                  "textEn": "A paint manufacturer donated paint to the city free of charge in the 1950s."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "barring",
-                  "meaning": "ふさいで"
-                },
-                {
-                  "word": "fitting",
-                  "meaning": "ふさわしい"
-                },
-                {
-                  "word": "occurs",
-                  "meaning": "産出する"
-                },
-                {
-                  "word": "commonly held",
-                  "meaning": "一般に信じられている"
-                },
-                {
-                  "word": "symbolising",
-                  "meaning": "象徴する"
-                },
-                {
-                  "word": "hospitality",
-                  "meaning": "もてなし"
-                },
-                {
-                  "word": "manufacturer",
-                  "meaning": "製造会社"
-                }
-              ]
-            }
-          }
+          "difficulty": "easy"
         },
         {
           "id": "gt_jaipur_finale_sawai_title",
-          "questionEn": "The kings of Jaipur used the title 'Sawai'. What does it mean?",
+          "questionJa": "ジャイプールの王たちは「サワーイー」という称号を用いました。どういう意味ですか？",
           "options": [
             {
               "id": "A",
-              "textEn": "One and a quarter."
+              "textJa": "一と四分の一。"
             },
             {
               "id": "B",
-              "textEn": "Son of the sun."
+              "textJa": "太陽の子。"
             },
             {
               "id": "C",
-              "textEn": "Keeper of the pink city."
+              "textJa": "ピンクの町の守り手。"
             }
           ],
           "correctOptionId": "A",
-          "vocabularyJa": [
-            {
-              "word": "title",
-              "meaning": "称号"
-            },
-            {
-              "word": "quarter",
-              "meaning": "四分の一"
-            },
-            {
-              "word": "keeper",
-              "meaning": "守り手"
-            }
-          ],
           "hintJa": "数で表すと、一より少しだけ多い。",
           "correctExplanationJa": "「サワーイー」は「一と四分の一」という意味です。皇帝アウラングゼーブがジャイ・シング2世に与えた称号で、その子孫が受け継ぎました。",
           "incorrectExplanationJa": "サワーイーは「一と四分の一」。アウラングゼーブがジャイ・シング2世に贈った称号で、子孫に受け継がれました。",
@@ -10037,124 +9920,26 @@
               "claimJa": "アウラングゼーブは「一と四分の一」を意味するサワーイーの称号を与え、ジャイ・シングの子孫はそれを受け継いだ。"
             }
           ],
-          "difficulty": "medium",
-          "levels": {
-            "A2": {
-              "questionEn": "The kings of Jaipur used the special name 'Sawai'. What does it mean?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "One and a quarter."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Son of the sun."
-                },
-                {
-                  "id": "C",
-                  "textEn": "The one who keeps the pink city safe."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "special",
-                  "meaning": "特別な"
-                },
-                {
-                  "word": "quarter",
-                  "meaning": "四分の一"
-                },
-                {
-                  "word": "safe",
-                  "meaning": "安全な"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "Jaipur's rulers bore the honorific 'Sawai'. What does it signify?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "One and a quarter."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Offspring of the sun."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Guardian of the pink city."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "rulers",
-                  "meaning": "支配者"
-                },
-                {
-                  "word": "bore",
-                  "meaning": "（称号などを）持っていた"
-                },
-                {
-                  "word": "honorific",
-                  "meaning": "敬称"
-                },
-                {
-                  "word": "signify",
-                  "meaning": "意味する"
-                },
-                {
-                  "word": "offspring",
-                  "meaning": "子孫"
-                },
-                {
-                  "word": "guardian",
-                  "meaning": "守護者"
-                }
-              ]
-            }
-          }
+          "difficulty": "medium"
         },
         {
           "id": "gt_jaipur_finale_city_planner",
-          "questionEn": "Who is given much of the credit for planning Jaipur, and how was the city laid out?",
+          "questionJa": "ジャイプールの都市計画の功績の多くは誰のものとされ、町はどのように区画されましたか？",
           "options": [
             {
               "id": "A",
-              "textEn": "A British engineer, who copied the streets of London."
+              "textJa": "ロンドンの街路をまねた、イギリス人の技師。"
             },
             {
               "id": "B",
-              "textEn": "The king's astrologer, who chose each street by the stars alone."
+              "textJa": "星だけを頼りに通りを一本ずつ決めた、王の占星術師。"
             },
             {
               "id": "C",
-              "textEn": "Vidyadhar Bhattacharya, following the Shilpa Shastra, an old Indian manual of architecture."
+              "textJa": "インドの古い建築の手引書シルパ・シャーストラに従った、ヴィディヤーダル・バッターチャーリヤ。"
             }
           ],
           "correctOptionId": "C",
-          "vocabularyJa": [
-            {
-              "word": "credit",
-              "meaning": "功績"
-            },
-            {
-              "word": "laid out",
-              "meaning": "区画された"
-            },
-            {
-              "word": "astrologer",
-              "meaning": "占星術師"
-            },
-            {
-              "word": "manual",
-              "meaning": "手引書"
-            },
-            {
-              "word": "architecture",
-              "meaning": "建築"
-            }
-          ],
           "hintJa": "この町は、インドの古い建築の手引きに沿って、一人の設計者が線を引いた。",
           "correctExplanationJa": "ジャイプールの設計の功績の多くは、ヴィディヤーダル・バッターチャーリヤに帰されます。町は古代インドの建築書シルパ・シャーストラに沿って区画され、インドで最もよく計画された町の一つとされています。",
           "incorrectExplanationJa": "設計者として名が挙がるのはヴィディヤーダル・バッターチャーリヤです。町はシルパ・シャーストラという建築の手引きに沿って区画されました。",
@@ -10168,128 +9953,26 @@
               "claimJa": "ジャイプールの功績の多くはヴィディヤーダル・バッターチャーリヤに帰され、町は古い建築書シルパ・シャーストラに従って区画された。"
             }
           ],
-          "difficulty": "medium",
-          "levels": {
-            "A2": {
-              "questionEn": "Who gets most of the thanks for planning Jaipur? And how did he plan the city?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "A British engineer. He copied the streets of London."
-                },
-                {
-                  "id": "B",
-                  "textEn": "The king's astrologer. He chose each street only by looking at the stars."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Vidyadhar Bhattacharya. He followed the Shilpa Shastra, an old Indian book about building."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "thanks",
-                  "meaning": "感謝"
-                },
-                {
-                  "word": "engineer",
-                  "meaning": "技師"
-                },
-                {
-                  "word": "copied",
-                  "meaning": "まねた"
-                },
-                {
-                  "word": "astrologer",
-                  "meaning": "占星術師"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "To whom is much of the credit for Jaipur's planning attributed, and on what principles was the city laid out?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "A British engineer, who modelled its streets on those of London."
-                },
-                {
-                  "id": "B",
-                  "textEn": "The royal astrologer, who determined each street purely by the stars."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Vidyadhar Bhattacharya, who drew on the Shilpa Shastra, a traditional Indian treatise on architecture."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "credit",
-                  "meaning": "功績"
-                },
-                {
-                  "word": "attributed",
-                  "meaning": "〜のものとされる"
-                },
-                {
-                  "word": "principles",
-                  "meaning": "原理"
-                },
-                {
-                  "word": "laid out",
-                  "meaning": "区画された"
-                },
-                {
-                  "word": "modelled",
-                  "meaning": "手本にして作った"
-                },
-                {
-                  "word": "drew on",
-                  "meaning": "〜に拠った"
-                },
-                {
-                  "word": "treatise",
-                  "meaning": "論書"
-                }
-              ]
-            }
-          }
+          "difficulty": "medium"
         },
         {
           "id": "gt_jaipur_finale_gangaur",
-          "questionEn": "Every spring, a women's festival procession leaves the women's quarters of the City Palace and passes through these streets. Which festival is it?",
+          "questionJa": "毎年春、女性たちの祭りの行列がシティ・パレスの女性の居住区を出て、この通りを進みます。何という祭りですか？",
           "options": [
             {
               "id": "A",
-              "textEn": "Holi, the festival of colours."
+              "textJa": "色の祭り、ホーリー。"
             },
             {
               "id": "B",
-              "textEn": "Gangaur, which honours the goddess Gauri."
+              "textJa": "女神ガウリーをたたえる、ガンガウル。"
             },
             {
               "id": "C",
-              "textEn": "Diwali, the festival of lights."
+              "textJa": "光の祭り、ディーワーリー。"
             }
           ],
           "correctOptionId": "B",
-          "vocabularyJa": [
-            {
-              "word": "procession",
-              "meaning": "行列"
-            },
-            {
-              "word": "women's quarters",
-              "meaning": "女性の居住区"
-            },
-            {
-              "word": "honours",
-              "meaning": "敬う、たたえる"
-            },
-            {
-              "word": "goddess",
-              "meaning": "女神"
-            }
-          ],
           "hintJa": "女性たちが女神に夫婦の幸せを祈る、春の祭り。",
           "correctExplanationJa": "春のチャイトラ月に祝われるガンガウルは、女神ガウリー（パールヴァティー）を敬う祭りで、とくに女性たちが祝います。ジャイプールでは、行列がシティ・パレスの女性の居住区の門から出て、旧市街を進みます。",
           "incorrectExplanationJa": "この行列はガンガウルです。女神ガウリーを敬う春の祭りで、シティ・パレスの女性の居住区から旧市街へと練り歩きます。",
@@ -10303,116 +9986,26 @@
               "claimJa": "ガンガウルはチャイトラ月に女神ガウリーを敬う祭りで、特に女性が祝う。ジャイプールの行列はシティ・パレスのザナーナー・デオリーから出て、トリポリア・バザールなど旧市街を進む。"
             }
           ],
-          "difficulty": "medium",
-          "levels": {
-            "A2": {
-              "questionEn": "Every spring there is a women's festival. Its parade leaves the women's part of the City Palace and goes through these streets. Which festival is it?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "Holi, the festival of colours."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Gangaur. It is for the goddess Gauri."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Diwali, the festival of lights."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "festival",
-                  "meaning": "祭り"
-                },
-                {
-                  "word": "parade",
-                  "meaning": "行列、パレード"
-                },
-                {
-                  "word": "goddess",
-                  "meaning": "女神"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "Each spring, a women's festival procession emerges from the women's quarters of the City Palace and winds its way through these streets. Which festival does it belong to?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "Holi, the festival of colours."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Gangaur, held in honour of the goddess Gauri."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Diwali, the festival of lights."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "procession",
-                  "meaning": "行列"
-                },
-                {
-                  "word": "emerges",
-                  "meaning": "出てくる"
-                },
-                {
-                  "word": "women's quarters",
-                  "meaning": "女性の居住区"
-                },
-                {
-                  "word": "winds its way",
-                  "meaning": "曲がりくねって進む"
-                },
-                {
-                  "word": "in honour of",
-                  "meaning": "〜をたたえて"
-                }
-              ]
-            }
-          }
+          "difficulty": "medium"
         },
         {
           "id": "gt_jaipur_finale_screened_windows",
-          "questionEn": "The bride's grandmother asks why the screened windows of Hawa Mahal were built. What is the answer?",
+          "questionJa": "花嫁の祖母は、ハワー・マハルの格子窓が何のために造られたのかを尋ねます。答えは何ですか？",
           "options": [
             {
               "id": "A",
-              "textEn": "So that royal women could watch the street and the bazaar without being seen."
+              "textJa": "王家の女性たちが、見られることなく通りや市場を眺められるように。"
             },
             {
               "id": "B",
-              "textEn": "So that guards could shoot arrows at enemies in the street."
+              "textJa": "衛兵が、通りの敵に矢を射られるように。"
             },
             {
               "id": "C",
-              "textEn": "So that the king could count the shoppers in the bazaar below."
+              "textJa": "王が、下の市場の買い物客を数えられるように。"
             }
           ],
           "correctOptionId": "A",
-          "vocabularyJa": [
-            {
-              "word": "screened",
-              "meaning": "格子で覆われた"
-            },
-            {
-              "word": "bazaar",
-              "meaning": "市場"
-            },
-            {
-              "word": "without being seen",
-              "meaning": "見られることなく"
-            },
-            {
-              "word": "shoppers",
-              "meaning": "買い物客"
-            }
-          ],
           "hintJa": "窓の内側にいた人たちは、外から姿を見られてはならなかった。",
           "correctExplanationJa": "ハワー・マハルは王家の女性たちの居室を広げた建物で、細かな格子窓から、通りやジョーハリー・バザールの人々を、見られることなく眺められるように造られました。",
           "incorrectExplanationJa": "格子窓は、王家の女性たちが外から見られずに通りと市場を眺めるためのものでした。戦いや人数を数えるための窓ではありません。",
@@ -10426,87 +10019,7 @@
               "claimJa": "ハワー・マハルは王家の女性の居室を広げたもので、格子によって女性たちは通りの人々に見られることなく、ジョーハリー・バザール周辺の人々を眺めることができた。"
             }
           ],
-          "difficulty": "easy",
-          "levels": {
-            "A2": {
-              "questionEn": "The bride's grandmother asks why they built the windows of Hawa Mahal with stone screens. What is the answer?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "So the royal women could watch the street and the market, and nobody could see them."
-                },
-                {
-                  "id": "B",
-                  "textEn": "So the guards could shoot arrows at enemies in the street."
-                },
-                {
-                  "id": "C",
-                  "textEn": "So the king could count the people shopping in the market."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "screens",
-                  "meaning": "格子、仕切り"
-                },
-                {
-                  "word": "royal",
-                  "meaning": "王家の"
-                },
-                {
-                  "word": "arrows",
-                  "meaning": "矢"
-                },
-                {
-                  "word": "enemies",
-                  "meaning": "敵"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "The bride's grandmother enquires what the latticed windows of Hawa Mahal were designed for. What is the answer?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "To enable royal women to observe the street and the bazaar while remaining unseen."
-                },
-                {
-                  "id": "B",
-                  "textEn": "To allow guards to fire arrows down at enemies in the street."
-                },
-                {
-                  "id": "C",
-                  "textEn": "To let the king keep a tally of the shoppers in the bazaar beneath."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "enquires",
-                  "meaning": "尋ねる"
-                },
-                {
-                  "word": "latticed",
-                  "meaning": "格子のついた"
-                },
-                {
-                  "word": "enable",
-                  "meaning": "可能にする"
-                },
-                {
-                  "word": "observe",
-                  "meaning": "見る、観察する"
-                },
-                {
-                  "word": "remaining unseen",
-                  "meaning": "見られないままで"
-                },
-                {
-                  "word": "keep a tally of",
-                  "meaning": "〜を数えておく"
-                }
-              ]
-            }
-          }
+          "difficulty": "easy"
         }
       ]
     },
@@ -10514,44 +10027,25 @@
       "schemaVersion": 1,
       "id": "gt_jaipur_main_amber_fort_quiz",
       "landmarkId": "jaipur_amber_fort",
-      "englishLevel": "B1",
       "questions": [
         {
           "id": "gt_jaipur_amber_ganesh_gate",
-          "questionEn": "One painting shows a peacock above Amber's Ganesh Pol. The other shows a different figure. Which figure is really painted above this gate?",
+          "questionJa": "一方の絵では、アンベール城のガネーシュ・ポールの上に孔雀が描かれています。もう一方の絵には、別の姿が描かれています。この門の上に実際に描かれているのはどれですか？",
           "options": [
             {
               "id": "A",
-              "textEn": "A royal peacock, the symbol of the queen's rooms."
+              "textJa": "王妃の部屋の象徴である、王家の孔雀。"
             },
             {
               "id": "B",
-              "textEn": "An elephant carrying the king to battle."
+              "textJa": "王を戦場へ運ぶ象。"
             },
             {
               "id": "C",
-              "textEn": "Lord Ganesha, a sign of good luck."
+              "textJa": "幸運のしるしである、ガネーシャ神。"
             }
           ],
           "correctOptionId": "C",
-          "vocabularyJa": [
-            {
-              "word": "peacock",
-              "meaning": "孔雀"
-            },
-            {
-              "word": "figure",
-              "meaning": "（描かれた）姿"
-            },
-            {
-              "word": "Lord Ganesha",
-              "meaning": "ガネーシャ神"
-            },
-            {
-              "word": "good luck",
-              "meaning": "幸運"
-            }
-          ],
           "hintJa": "門の名前を、もう一度読んでみよう。",
           "correctExplanationJa": "ガネーシュ・ポールは王たちの私的な宮殿への入口で、門の上には幸運の象徴としてガネーシャが描かれています。門の名前どおりです。",
           "incorrectExplanationJa": "門の上に描かれているのはガネーシャです。ガネーシュ・ポール、つまりガネーシャの門。私的な宮殿へ入る門として、幸運を願う姿が描かれました。",
@@ -10565,128 +10059,26 @@
               "claimJa": "ガネーシュ・ポールはマハーラージャの私的な宮殿への入口で、門の上に幸運を象徴するガネーシャが描かれている。"
             }
           ],
-          "difficulty": "easy",
-          "levels": {
-            "A2": {
-              "questionEn": "In one painting, there is a peacock above Amber's Ganesh Pol. The other painting has a different picture. What is really painted above this gate?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "A royal peacock. It is a sign of the queen's rooms."
-                },
-                {
-                  "id": "B",
-                  "textEn": "An elephant. It is taking the king to a battle."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Lord Ganesha, a sign of good luck."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "painting",
-                  "meaning": "絵"
-                },
-                {
-                  "word": "peacock",
-                  "meaning": "孔雀"
-                },
-                {
-                  "word": "sign",
-                  "meaning": "しるし"
-                },
-                {
-                  "word": "elephant",
-                  "meaning": "象"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "One painting depicts a peacock above Amber's Ganesh Pol, while the other portrays a different figure altogether. Which figure genuinely adorns this gate?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "A royal peacock, emblem of the queen's apartments."
-                },
-                {
-                  "id": "B",
-                  "textEn": "An elephant bearing the king into battle."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Lord Ganesha, an auspicious symbol of good fortune."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "depicts",
-                  "meaning": "描く"
-                },
-                {
-                  "word": "portrays",
-                  "meaning": "描く"
-                },
-                {
-                  "word": "genuinely",
-                  "meaning": "本当に"
-                },
-                {
-                  "word": "adorns",
-                  "meaning": "飾る"
-                },
-                {
-                  "word": "emblem",
-                  "meaning": "象徴"
-                },
-                {
-                  "word": "apartments",
-                  "meaning": "居室"
-                },
-                {
-                  "word": "auspicious",
-                  "meaning": "縁起のよい"
-                }
-              ]
-            }
-          }
+          "difficulty": "easy"
         },
         {
           "id": "gt_jaipur_amber_mirror_hall",
-          "questionEn": "In the copy, the ceiling of the Sheesh Mahal is painted with gold stars. What really covers its walls and ceilings?",
+          "questionJa": "写しの絵では、シーシュ・マハルの天井に金色の星が描かれています。実際にその壁と天井を覆っているのは何ですか？",
           "options": [
             {
               "id": "A",
-              "textEn": "Thousands of tiny mirrors."
+              "textJa": "何千もの小さな鏡。"
             },
             {
               "id": "B",
-              "textEn": "Sheets of real gold from Persia."
+              "textJa": "ペルシアから来た、本物の金の板。"
             },
             {
               "id": "C",
-              "textEn": "Paintings of the night sky made by court astronomers."
+              "textJa": "宮廷の天文学者たちが描いた、夜空の絵。"
             }
           ],
           "correctOptionId": "A",
-          "vocabularyJa": [
-            {
-              "word": "copy",
-              "meaning": "写し、模写"
-            },
-            {
-              "word": "ceiling",
-              "meaning": "天井"
-            },
-            {
-              "word": "tiny",
-              "meaning": "とても小さな"
-            },
-            {
-              "word": "astronomers",
-              "meaning": "天文学者"
-            }
-          ],
           "hintJa": "「シーシュ・マハル」の「シーシュ」は、ガラスや鏡を指す言葉。",
           "correctExplanationJa": "シーシュ・マハル（鏡の間）の壁と天井は、何千もの小さな鏡で飾られています。光が当たると、部屋中がきらめきます。",
           "incorrectExplanationJa": "壁と天井を覆っているのは、何千もの小さな鏡です。金の板でも星の絵でもありません。",
@@ -10700,128 +10092,26 @@
               "claimJa": "シーシュ・マハルの壁と天井は、何千もの小さな鏡で飾られている。"
             }
           ],
-          "difficulty": "easy",
-          "levels": {
-            "A2": {
-              "questionEn": "In the copy, the ceiling of the Sheesh Mahal has gold stars on it. What is really on its walls and ceilings?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "Thousands of very small mirrors."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Pieces of real gold from Persia."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Pictures of the night sky by the court astronomers."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "copy",
-                  "meaning": "写し、模写"
-                },
-                {
-                  "word": "ceiling",
-                  "meaning": "天井"
-                },
-                {
-                  "word": "mirrors",
-                  "meaning": "鏡"
-                },
-                {
-                  "word": "astronomers",
-                  "meaning": "天文学者"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "In the copy, the ceiling of the Sheesh Mahal is decorated with gilded stars. What actually covers its walls and ceilings?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "Thousands upon thousands of minute mirrors."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Sheets of genuine Persian gold."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Depictions of the night sky executed by court astronomers."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "gilded",
-                  "meaning": "金箔を張った"
-                },
-                {
-                  "word": "minute",
-                  "meaning": "ごく小さな"
-                },
-                {
-                  "word": "genuine",
-                  "meaning": "本物の"
-                },
-                {
-                  "word": "depictions",
-                  "meaning": "描いたもの、絵"
-                },
-                {
-                  "word": "executed",
-                  "meaning": "制作された"
-                }
-              ]
-            }
-          }
+          "difficulty": "easy"
         },
         {
           "id": "gt_jaipur_amber_who_built",
-          "questionEn": "The copy's caption says, 'Built by the king who founded Jaipur.' Which caption is accurate?",
+          "questionJa": "写しの説明文には「ジャイプールを築いた王が建てた」とあります。正確な説明文はどれですか？",
           "options": [
             {
               "id": "A",
-              "textEn": "Built in 1727, at the same time as the new city of Jaipur."
+              "textJa": "1727年、新しい町ジャイプールと同時に建てられた。"
             },
             {
               "id": "B",
-              "textEn": "Commissioned by Raja Man Singh I in 1592, long before Jaipur was founded."
+              "textJa": "1592年にラージャ・マーン・シング1世が建造を命じた。ジャイプールが築かれるずっと前のこと。"
             },
             {
               "id": "C",
-              "textEn": "Built by the British as a summer house for officers."
+              "textJa": "イギリスが、将校たちの夏の別邸として建てた。"
             }
           ],
           "correctOptionId": "B",
-          "vocabularyJa": [
-            {
-              "word": "caption",
-              "meaning": "説明文"
-            },
-            {
-              "word": "founded",
-              "meaning": "創設した"
-            },
-            {
-              "word": "accurate",
-              "meaning": "正確な"
-            },
-            {
-              "word": "commissioned",
-              "meaning": "建造を命じた"
-            },
-            {
-              "word": "summer house",
-              "meaning": "夏の別邸"
-            },
-            {
-              "word": "Man Singh I",
-              "meaning": "マーン・シング1世（アンベールの王）"
-            }
-          ],
           "hintJa": "ジャイプールの町を築いたのはジャイ・シング2世。アンベールの城は、それよりずっと前からここにあった。",
           "correctExplanationJa": "アンベール城は1592年、マーン・シング1世の命で築かれました。ジャイ・シング2世が平地に新しい都ジャイプールを築くのは、百年以上あとのことです。",
           "incorrectExplanationJa": "城を築かせたのはマーン・シング1世で、1592年のこと。ジャイプールの町ができるより、ずっと前です。写しの説明文は、二人の王を取り違えていました。",
@@ -10843,83 +10133,7 @@
               "claimJa": "ジャイプールの名は、創設者マハーラージャ・ジャイ・シング2世に由来する。"
             }
           ],
-          "difficulty": "medium",
-          "levels": {
-            "A2": {
-              "questionEn": "The words under the copy say, 'Built by the king who started Jaipur.' Which words are right?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "Built in 1727, at the same time as the new city of Jaipur."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Raja Man Singh I asked for it to be built in 1592, long before Jaipur began."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Built by the British as a summer home for army officers."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "copy",
-                  "meaning": "写し、模写"
-                },
-                {
-                  "word": "Man Singh I",
-                  "meaning": "マーン・シング1世（アンベールの王）"
-                },
-                {
-                  "word": "summer home",
-                  "meaning": "夏の家"
-                },
-                {
-                  "word": "officers",
-                  "meaning": "将校"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "The copy's caption reads, 'Built by the king who founded Jaipur.' Which caption would be historically accurate?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "Erected in 1727, concurrently with the new city of Jaipur."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Commissioned by Raja Man Singh I in 1592, well before Jaipur was founded."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Constructed by the British as a summer retreat for their officers."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "caption",
-                  "meaning": "説明文"
-                },
-                {
-                  "word": "historically",
-                  "meaning": "歴史的に"
-                },
-                {
-                  "word": "concurrently",
-                  "meaning": "同時に"
-                },
-                {
-                  "word": "commissioned",
-                  "meaning": "建造を命じた"
-                },
-                {
-                  "word": "retreat",
-                  "meaning": "保養所"
-                }
-              ]
-            }
-          }
+          "difficulty": "medium"
         }
       ]
     },
@@ -10927,44 +10141,25 @@
       "schemaVersion": 1,
       "id": "gt_jaipur_main_city_palace_quiz",
       "landmarkId": "jaipur_city_palace",
-      "englishLevel": "B1",
       "questions": [
         {
           "id": "gt_jaipur_palace_silver_water_jars",
-          "questionEn": "The mother points to the giant silver jars. Why did a Maharaja of Jaipur take jars like these to England?",
+          "questionJa": "母親が巨大な銀の壺を指さします。ジャイプールのマハラジャは、なぜこのような壺をイギリスへ持っていったのですか？",
           "options": [
             {
               "id": "A",
-              "textEn": "To carry Ganges water for his journey to King Edward VII's coronation."
+              "textJa": "エドワード7世の戴冠式へ向かう旅のために、ガンジス川の水を運ぶため。"
             },
             {
               "id": "B",
-              "textEn": "To give them to the British king as a wedding present."
+              "textJa": "イギリス国王への結婚の贈り物にするため。"
             },
             {
               "id": "C",
-              "textEn": "To bring English tea back to the palace."
+              "textJa": "宮殿へイギリスの紅茶を持ち帰るため。"
             }
           ],
           "correctOptionId": "A",
-          "vocabularyJa": [
-            {
-              "word": "giant",
-              "meaning": "巨大な"
-            },
-            {
-              "word": "jars",
-              "meaning": "壺"
-            },
-            {
-              "word": "Ganges water",
-              "meaning": "ガンジス川の水"
-            },
-            {
-              "word": "coronation",
-              "meaning": "戴冠式"
-            }
-          ],
           "hintJa": "信仰を守るため、王は旅の間、よその国の水を口にしたくなかった。",
           "correctExplanationJa": "マハーラージャ・マドー・シング2世は、英国王エドワード7世の戴冠式に向かう旅に、ガンジス川の水を満たした巨大な銀の壺を持っていきました。英国の水を使わずに済ませるためです。そのうち二つが今も宮殿に展示されています。",
           "incorrectExplanationJa": "壺に入れて運んだのは、ガンジス川の水でした。戴冠式に招かれた王は、旅の間も信仰の決まりを守るため、自分の水を持っていったのです。",
@@ -10986,132 +10181,26 @@
               "claimJa": "宗教上の指導者が英国の水を使わないようガンジスの水を持参するよう求め、銀の壺に水が満たされた。残る二つはシティ・パレスに展示されている。"
             }
           ],
-          "difficulty": "easy",
-          "levels": {
-            "A2": {
-              "questionEn": "The mother points to the very big silver jars. Why did a Maharaja of Jaipur take jars like these to England?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "To take water from the Ganges with him to the crowning of King Edward VII."
-                },
-                {
-                  "id": "B",
-                  "textEn": "To give them to the British king as a wedding present."
-                },
-                {
-                  "id": "C",
-                  "textEn": "To bring English tea back to the palace."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "silver",
-                  "meaning": "銀の"
-                },
-                {
-                  "word": "jars",
-                  "meaning": "壺"
-                },
-                {
-                  "word": "Ganges",
-                  "meaning": "ガンジス川"
-                },
-                {
-                  "word": "crowning",
-                  "meaning": "戴冠式"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "Gesturing at the enormous silver urns, the mother asks why a Maharaja of Jaipur took vessels like these all the way to England. What was the reason?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "To transport Ganges water for his journey to attend King Edward VII's coronation."
-                },
-                {
-                  "id": "B",
-                  "textEn": "To present them to the British monarch as a wedding gift."
-                },
-                {
-                  "id": "C",
-                  "textEn": "To ship English tea back to the palace."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "enormous",
-                  "meaning": "巨大な"
-                },
-                {
-                  "word": "urns",
-                  "meaning": "壺"
-                },
-                {
-                  "word": "vessels",
-                  "meaning": "容器"
-                },
-                {
-                  "word": "transport",
-                  "meaning": "運ぶ"
-                },
-                {
-                  "word": "attend",
-                  "meaning": "出席する"
-                },
-                {
-                  "word": "coronation",
-                  "meaning": "戴冠式"
-                },
-                {
-                  "word": "monarch",
-                  "meaning": "君主"
-                }
-              ]
-            }
-          }
+          "difficulty": "easy"
         },
         {
           "id": "gt_jaipur_palace_four_season_gates",
-          "questionEn": "In one courtyard of the City Palace there are four decorated gates. What do they stand for?",
+          "questionJa": "シティ・パレスのある中庭には、装飾された四つの門があります。それらは何を表していますか？",
           "options": [
             {
               "id": "A",
-              "textEn": "The four wives of the king who built them."
+              "textJa": "それらを建てた王の、四人の妃。"
             },
             {
               "id": "B",
-              "textEn": "The four seasons, each with a Hindu god."
+              "textJa": "四つの季節。それぞれにヒンドゥーの神が結びついている。"
             },
             {
               "id": "C",
-              "textEn": "The four countries that traded with Jaipur."
+              "textJa": "ジャイプールと交易した四つの国。"
             }
           ],
           "correctOptionId": "B",
-          "vocabularyJa": [
-            {
-              "word": "courtyard",
-              "meaning": "中庭"
-            },
-            {
-              "word": "decorated",
-              "meaning": "装飾された"
-            },
-            {
-              "word": "stand for",
-              "meaning": "〜を表す"
-            },
-            {
-              "word": "seasons",
-              "meaning": "季節"
-            },
-            {
-              "word": "traded",
-              "meaning": "交易した"
-            }
-          ],
           "hintJa": "孔雀の門、蓮の門、緑の門、薔薇の門。巡るものと言えば？",
           "correctExplanationJa": "プリタム・ニワス中庭の四つの門は、四つの季節を表し、それぞれヒンドゥーの神にささげられています。孔雀の門は秋、蓮の門は夏、緑の門は春、薔薇の門は冬です。",
           "incorrectExplanationJa": "四つの門が表すのは四季です。孔雀は秋、蓮は夏、緑は春、薔薇は冬。それぞれに神が結び付けられています。",
@@ -11125,120 +10214,26 @@
               "claimJa": "プリタム・ニワス中庭には四つの小さな門があり、それぞれ四季を主題とし、特定のヒンドゥーの神にささげられている。"
             }
           ],
-          "difficulty": "medium",
-          "levels": {
-            "A2": {
-              "questionEn": "In one courtyard of the City Palace, there are four beautiful gates. What does each gate show?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "One of the four wives of the king who built them."
-                },
-                {
-                  "id": "B",
-                  "textEn": "One of the four seasons, with a Hindu god."
-                },
-                {
-                  "id": "C",
-                  "textEn": "One of the four countries that bought and sold things with Jaipur."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "courtyard",
-                  "meaning": "中庭"
-                },
-                {
-                  "word": "gates",
-                  "meaning": "門"
-                },
-                {
-                  "word": "seasons",
-                  "meaning": "季節"
-                },
-                {
-                  "word": "Hindu",
-                  "meaning": "ヒンドゥー教の"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "One of the City Palace's courtyards contains four ornate gateways. What do they symbolise?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "The four wives of the king who had them built."
-                },
-                {
-                  "id": "B",
-                  "textEn": "The four seasons, each associated with a Hindu deity."
-                },
-                {
-                  "id": "C",
-                  "textEn": "The four nations with which Jaipur conducted trade."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "ornate",
-                  "meaning": "装飾の凝った"
-                },
-                {
-                  "word": "gateways",
-                  "meaning": "門"
-                },
-                {
-                  "word": "symbolise",
-                  "meaning": "象徴する"
-                },
-                {
-                  "word": "associated with",
-                  "meaning": "〜と結びついた"
-                },
-                {
-                  "word": "deity",
-                  "meaning": "神"
-                },
-                {
-                  "word": "conducted trade",
-                  "meaning": "交易を行った"
-                }
-              ]
-            }
-          }
+          "difficulty": "medium"
         },
         {
           "id": "gt_jaipur_palace_still_home",
-          "questionEn": "Is the City Palace only a museum today?",
+          "questionJa": "シティ・パレスは、今では博物館でしかないのですか？",
           "options": [
             {
               "id": "A",
-              "textEn": "Yes. The British turned the whole palace into a museum in 1900."
+              "textJa": "はい。1900年に、イギリスが宮殿全体を博物館にした。"
             },
             {
               "id": "B",
-              "textEn": "Yes. Nobody has lived there since Jaipur was founded."
+              "textJa": "はい。ジャイプールが築かれて以来、誰も住んでいない。"
             },
             {
               "id": "C",
-              "textEn": "No. Part of it is still a home for the present-day royal family."
+              "textJa": "いいえ。一部は今も、現在の王家の住まいになっている。"
             }
           ],
           "correctOptionId": "C",
-          "vocabularyJa": [
-            {
-              "word": "museum",
-              "meaning": "博物館"
-            },
-            {
-              "word": "royal family",
-              "meaning": "王家"
-            },
-            {
-              "word": "present-day",
-              "meaning": "現在の"
-            }
-          ],
           "hintJa": "宮殿の奥には、見学者の入れない階がある。",
           "correctExplanationJa": "宮殿の一部、チャンドラ・マハルの一角は、今も王家の人々の住まいです。ほかの部分は博物館として公開されています。",
           "incorrectExplanationJa": "博物館だけではありません。宮殿の一部は、今も現在の王家の住まいとして使われています。",
@@ -11252,83 +10247,7 @@
               "claimJa": "宮殿の一部は、今も現在の王家の住まいとして使われている。"
             }
           ],
-          "difficulty": "medium",
-          "levels": {
-            "A2": {
-              "questionEn": "Is the City Palace only a museum now?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "Yes. The British made the whole palace into a museum in 1900."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Yes. Nobody has lived there since Jaipur began."
-                },
-                {
-                  "id": "C",
-                  "textEn": "No. The royal family of today still lives in part of it."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "museum",
-                  "meaning": "博物館"
-                },
-                {
-                  "word": "whole",
-                  "meaning": "全体の"
-                },
-                {
-                  "word": "royal family",
-                  "meaning": "王家"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "Does the City Palace function solely as a museum nowadays?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "Yes. The British converted the entire palace into a museum in 1900."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Yes. It has stood empty ever since Jaipur was founded."
-                },
-                {
-                  "id": "C",
-                  "textEn": "No. A portion of it remains the residence of the present-day royal family."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "function",
-                  "meaning": "機能する"
-                },
-                {
-                  "word": "nowadays",
-                  "meaning": "今日では"
-                },
-                {
-                  "word": "converted",
-                  "meaning": "作り変えた"
-                },
-                {
-                  "word": "portion",
-                  "meaning": "一部"
-                },
-                {
-                  "word": "residence",
-                  "meaning": "住まい"
-                },
-                {
-                  "word": "present-day",
-                  "meaning": "現在の"
-                }
-              ]
-            }
-          }
+          "difficulty": "medium"
         }
       ]
     },
@@ -11336,48 +10255,25 @@
       "schemaVersion": 1,
       "id": "gt_jaipur_main_hawa_mahal_quiz",
       "landmarkId": "jaipur_hawa_mahal",
-      "englishLevel": "B1",
       "questions": [
         {
           "id": "gt_jaipur_hawa_crown_shape",
-          "questionEn": "The vegetable seller says guides always compare the pointed top of Hawa Mahal to something. What is it said to represent?",
+          "questionJa": "野菜売りの女性は、ガイドたちがいつもハワー・マハルのとがった頂を何かにたとえると言います。それは何を表しているといわれますか？",
           "options": [
             {
               "id": "A",
-              "textEn": "A beehive, because the windows look like small cells."
+              "textJa": "窓が小さな巣房のように見えるので、蜂の巣。"
             },
             {
               "id": "B",
-              "textEn": "The crown of Lord Krishna."
+              "textJa": "クリシュナ神の冠。"
             },
             {
               "id": "C",
-              "textEn": "A ship's sail catching the wind."
+              "textJa": "風を受ける船の帆。"
             }
           ],
           "correctOptionId": "B",
-          "vocabularyJa": [
-            {
-              "word": "compare",
-              "meaning": "たとえる"
-            },
-            {
-              "word": "pointed",
-              "meaning": "先のとがった"
-            },
-            {
-              "word": "beehive",
-              "meaning": "蜂の巣"
-            },
-            {
-              "word": "crown",
-              "meaning": "冠"
-            },
-            {
-              "word": "sail",
-              "meaning": "帆"
-            }
-          ],
           "hintJa": "建てた王は、ある神を深く信仰していた。",
           "correctExplanationJa": "頂上のピラミッドのような形は、クリシュナ神の冠を表すと説明されています。ハワー・マハルは「ジャイプールの冠」とも呼ばれます。",
           "incorrectExplanationJa": "頂上の形は、クリシュナ神の冠を表すと紹介されています。蜂の巣や帆も似て見えますが、案内で語られるのは冠です。",
@@ -11391,132 +10287,26 @@
               "claimJa": "頂上のピラミッド状の構造はクリシュナ神の冠を表すと説明される。1799年にマハーラージャ・サワーイー・プラタープ・シングが建て、ラール・チャンド・ウスタードが設計した。"
             }
           ],
-          "difficulty": "easy",
-          "levels": {
-            "A2": {
-              "questionEn": "The vegetable seller says that guides always say the pointed top of Hawa Mahal looks like something. What is it?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "A beehive. The windows look like its small holes."
-                },
-                {
-                  "id": "B",
-                  "textEn": "The crown of Lord Krishna."
-                },
-                {
-                  "id": "C",
-                  "textEn": "The sail of a ship in the wind."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "vegetable",
-                  "meaning": "野菜"
-                },
-                {
-                  "word": "pointed",
-                  "meaning": "先のとがった"
-                },
-                {
-                  "word": "beehive",
-                  "meaning": "蜂の巣"
-                },
-                {
-                  "word": "crown",
-                  "meaning": "冠"
-                },
-                {
-                  "word": "sail",
-                  "meaning": "帆"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "According to the vegetable vendor, guides invariably liken the tapering summit of Hawa Mahal to something. What is it reputed to represent?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "A beehive, since the windows resemble tiny cells."
-                },
-                {
-                  "id": "B",
-                  "textEn": "The crown of Lord Krishna."
-                },
-                {
-                  "id": "C",
-                  "textEn": "A ship's sail billowing in the wind."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "vendor",
-                  "meaning": "売り手"
-                },
-                {
-                  "word": "invariably",
-                  "meaning": "いつも、きまって"
-                },
-                {
-                  "word": "liken",
-                  "meaning": "たとえる"
-                },
-                {
-                  "word": "tapering",
-                  "meaning": "先細りの"
-                },
-                {
-                  "word": "summit",
-                  "meaning": "頂上"
-                },
-                {
-                  "word": "resemble",
-                  "meaning": "似ている"
-                },
-                {
-                  "word": "billowing",
-                  "meaning": "ふくらんでいる"
-                }
-              ]
-            }
-          }
+          "difficulty": "easy"
         },
         {
           "id": "gt_jaipur_hawa_ramps",
-          "questionEn": "Inside Hawa Mahal, how do visitors go up to the higher floors?",
+          "questionJa": "ハワー・マハルの中では、見学者はどうやって上の階へ上がりますか？",
           "options": [
             {
               "id": "A",
-              "textEn": "By a narrow wooden ladder behind each window."
+              "textJa": "それぞれの窓の裏にある、狭い木のはしごで。"
             },
             {
               "id": "B",
-              "textEn": "By an old lift that was added for the royal family."
+              "textJa": "王家のために後から付けられた、古い昇降機で。"
             },
             {
               "id": "C",
-              "textEn": "By ramps, instead of stairs."
+              "textJa": "階段ではなく、傾斜路（スロープ）で。"
             }
           ],
           "correctOptionId": "C",
-          "vocabularyJa": [
-            {
-              "word": "higher floors",
-              "meaning": "上の階"
-            },
-            {
-              "word": "ladder",
-              "meaning": "はしご"
-            },
-            {
-              "word": "lift",
-              "meaning": "昇降機、エレベーター"
-            },
-            {
-              "word": "ramps",
-              "meaning": "傾斜路、スロープ"
-            }
-          ],
           "hintJa": "中に入って探しても、階段が見つからない。",
           "correctExplanationJa": "ハワー・マハルの上の階へは、階段ではなく傾斜路で上ります。正面には入口がなく、入るのは裏側からです。",
           "incorrectExplanationJa": "上の階へは傾斜路で上ります。はしごや昇降機ではありません。",
@@ -11530,128 +10320,26 @@
               "claimJa": "上の階へは階段ではなく傾斜路で上がる。正面の入口はなく、入口は裏側にある。"
             }
           ],
-          "difficulty": "medium",
-          "levels": {
-            "A2": {
-              "questionEn": "Inside Hawa Mahal, how do visitors go up to the higher floors?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "They climb a small wooden ladder behind each window."
-                },
-                {
-                  "id": "B",
-                  "textEn": "They take an old lift. It was put in for the royal family."
-                },
-                {
-                  "id": "C",
-                  "textEn": "They walk up ramps, not stairs."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "higher floors",
-                  "meaning": "上の階"
-                },
-                {
-                  "word": "ladder",
-                  "meaning": "はしご"
-                },
-                {
-                  "word": "lift",
-                  "meaning": "エレベーター"
-                },
-                {
-                  "word": "ramps",
-                  "meaning": "傾斜路、スロープ"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "Within Hawa Mahal, by what means do visitors ascend to the upper storeys?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "Via a cramped wooden ladder concealed behind each window."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Via a vintage lift installed for the royal household."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Via ramps rather than staircases."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "means",
-                  "meaning": "手段"
-                },
-                {
-                  "word": "ascend",
-                  "meaning": "上がる"
-                },
-                {
-                  "word": "storeys",
-                  "meaning": "階"
-                },
-                {
-                  "word": "cramped",
-                  "meaning": "狭苦しい"
-                },
-                {
-                  "word": "concealed",
-                  "meaning": "隠された"
-                },
-                {
-                  "word": "vintage",
-                  "meaning": "年代物の"
-                },
-                {
-                  "word": "installed",
-                  "meaning": "取り付けられた"
-                }
-              ]
-            }
-          }
+          "difficulty": "medium"
         },
         {
           "id": "gt_jaipur_hawa_window_count",
-          "questionEn": "The seller has counted the windows for forty years and always gets 951. What number is usually given for Hawa Mahal's windows?",
+          "questionJa": "野菜売りの女性は40年間窓を数えてきて、いつも951になります。ハワー・マハルの窓の数として、一般に示されるのはどれですか？",
           "options": [
             {
               "id": "A",
-              "textEn": "There are 953 windows."
+              "textJa": "窓は953ある。"
             },
             {
               "id": "B",
-              "textEn": "There are 365, one for each day of the year."
+              "textJa": "窓は365ある。一年の一日に一つずつ。"
             },
             {
               "id": "C",
-              "textEn": "There are 108, like a string of prayer beads."
+              "textJa": "窓は108ある。数珠の玉のように。"
             }
           ],
           "correctOptionId": "A",
-          "vocabularyJa": [
-            {
-              "word": "counted",
-              "meaning": "数えた"
-            },
-            {
-              "word": "usually given",
-              "meaning": "一般に示される"
-            },
-            {
-              "word": "string",
-              "meaning": "（糸に通した）一連"
-            },
-            {
-              "word": "prayer beads",
-              "meaning": "数珠"
-            }
-          ],
           "hintJa": "四十年数えた数に、とても近い。",
           "correctExplanationJa": "ハワー・マハルの窓（ジャローカー）は953と紹介されています。通りから数えて951なら、ほとんど当たりです。",
           "incorrectExplanationJa": "一般に示される窓の数は953です。年の日数や数珠の玉の数ではありません。",
@@ -11665,87 +10353,7 @@
               "claimJa": "ハワー・マハルの名は953の窓（ジャローカー）に由来すると紹介される。"
             }
           ],
-          "difficulty": "medium",
-          "levels": {
-            "A2": {
-              "questionEn": "The seller has counted the windows for forty years. He always gets 951. What number do most people give for Hawa Mahal's windows?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "There are 953 windows."
-                },
-                {
-                  "id": "B",
-                  "textEn": "There are 365, one for each day of the year."
-                },
-                {
-                  "id": "C",
-                  "textEn": "There are 108, like the number of beads for prayer."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "counted",
-                  "meaning": "数えた"
-                },
-                {
-                  "word": "number",
-                  "meaning": "数"
-                },
-                {
-                  "word": "beads",
-                  "meaning": "玉、数珠玉"
-                },
-                {
-                  "word": "prayer",
-                  "meaning": "祈り"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "For four decades the vendor has tallied the windows and always arrives at 951. What figure is generally quoted for the windows of Hawa Mahal?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "There are 953."
-                },
-                {
-                  "id": "B",
-                  "textEn": "There are 365, one for every day of the year."
-                },
-                {
-                  "id": "C",
-                  "textEn": "There are 108, mirroring a string of prayer beads."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "tallied",
-                  "meaning": "数えた"
-                },
-                {
-                  "word": "arrives at",
-                  "meaning": "〜にたどり着く"
-                },
-                {
-                  "word": "figure",
-                  "meaning": "数字"
-                },
-                {
-                  "word": "quoted",
-                  "meaning": "挙げられる"
-                },
-                {
-                  "word": "mirroring",
-                  "meaning": "〜をなぞって"
-                },
-                {
-                  "word": "prayer beads",
-                  "meaning": "数珠"
-                }
-              ]
-            }
-          }
+          "difficulty": "medium"
         }
       ]
     },
@@ -11753,44 +10361,25 @@
       "schemaVersion": 1,
       "id": "gt_jaipur_main_jantar_mantar_quiz",
       "landmarkId": "jaipur_jantar_mantar",
-      "englishLevel": "B1",
       "questions": [
         {
           "id": "gt_jaipur_jantar_local_time",
-          "questionEn": "What time does the shadow on the giant sundial, the Samrat Yantra, show?",
+          "questionJa": "巨大な日時計サムラート・ヤントラの影は、どんな時刻を示しますか？",
           "options": [
             {
               "id": "A",
-              "textEn": "Indian Standard Time, the same as a mobile phone."
+              "textJa": "携帯電話と同じ、インド標準時。"
             },
             {
               "id": "B",
-              "textEn": "The local time, set by the sun's position over Jaipur."
+              "textJa": "ジャイプールの上空の太陽の位置で決まる、地方時。"
             },
             {
               "id": "C",
-              "textEn": "London time, for the British officials of the past."
+              "textJa": "昔のイギリス人役人のための、ロンドンの時刻。"
             }
           ],
           "correctOptionId": "B",
-          "vocabularyJa": [
-            {
-              "word": "shadow",
-              "meaning": "影"
-            },
-            {
-              "word": "sundial",
-              "meaning": "日時計"
-            },
-            {
-              "word": "local time",
-              "meaning": "地方時（その土地の太陽による時刻）"
-            },
-            {
-              "word": "officials",
-              "meaning": "役人"
-            }
-          ],
           "hintJa": "日時計が知っているのは、頭の上の太陽だけ。",
           "correctExplanationJa": "サムラート・ヤントラの影が示すのは、ジャイプールの太陽の位置で決まる地方時です。国全体で使う標準時とは別のものです。",
           "incorrectExplanationJa": "日時計が示すのは、その土地の太陽による地方時です。携帯の標準時とも、ロンドンの時刻とも違います。",
@@ -11804,124 +10393,26 @@
               "claimJa": "晴れた日、日時計の指針の影が四分円の目盛りに落ちて、地方時を示す。"
             }
           ],
-          "difficulty": "easy",
-          "levels": {
-            "A2": {
-              "questionEn": "What time does the shadow on the very big sundial, the Samrat Yantra, show?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "Indian Standard Time, the same time as on a mobile phone."
-                },
-                {
-                  "id": "B",
-                  "textEn": "The local time. It comes from where the sun is over Jaipur."
-                },
-                {
-                  "id": "C",
-                  "textEn": "London time, for the British officials long ago."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "shadow",
-                  "meaning": "影"
-                },
-                {
-                  "word": "sundial",
-                  "meaning": "日時計"
-                },
-                {
-                  "word": "mobile phone",
-                  "meaning": "携帯電話"
-                },
-                {
-                  "word": "local time",
-                  "meaning": "地方時（その土地の太陽による時刻）"
-                },
-                {
-                  "word": "officials",
-                  "meaning": "役人"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "Which time is indicated by the shadow cast on the giant sundial known as the Samrat Yantra?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "Indian Standard Time, identical to that displayed on a mobile phone."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Local solar time, determined by the sun's position above Jaipur."
-                },
-                {
-                  "id": "C",
-                  "textEn": "London time, for the benefit of British officials in former times."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "indicated",
-                  "meaning": "示される"
-                },
-                {
-                  "word": "cast",
-                  "meaning": "（影を）落とした"
-                },
-                {
-                  "word": "identical",
-                  "meaning": "同一の"
-                },
-                {
-                  "word": "displayed",
-                  "meaning": "表示された"
-                },
-                {
-                  "word": "solar",
-                  "meaning": "太陽の"
-                },
-                {
-                  "word": "for the benefit of",
-                  "meaning": "〜のために"
-                }
-              ]
-            }
-          }
+          "difficulty": "easy"
         },
         {
           "id": "gt_jaipur_jantar_two_seconds",
-          "questionEn": "How precisely can Jaipur's Samrat Yantra measure time?",
+          "questionJa": "ジャイプールのサムラート・ヤントラは、どれくらい精密に時刻を測ることができますか？",
           "options": [
             {
               "id": "A",
-              "textEn": "To about two seconds."
+              "textJa": "約2秒の精度まで。"
             },
             {
               "id": "B",
-              "textEn": "Only to the nearest hour."
+              "textJa": "1時間単位までしか測れない。"
             },
             {
               "id": "C",
-              "textEn": "Only whether it is morning or afternoon."
+              "textJa": "午前か午後かが分かるだけ。"
             }
           ],
           "correctOptionId": "A",
-          "vocabularyJa": [
-            {
-              "word": "precisely",
-              "meaning": "正確に、精密に"
-            },
-            {
-              "word": "measure",
-              "meaning": "測る"
-            },
-            {
-              "word": "nearest hour",
-              "meaning": "時間単位まで"
-            }
-          ],
           "hintJa": "装置が巨大なのは、目盛りを細かく刻むため。",
           "correctExplanationJa": "ジャイプールのサムラート・ヤントラは、時刻を約二秒の精度で測ることができます。巨大な大きさが、細かな目盛りを可能にしました。",
           "incorrectExplanationJa": "精度は約二秒です。大きな日時計ほど影の動きが目に見えやすく、細かく刻めます。",
@@ -11935,120 +10426,26 @@
               "claimJa": "ジャイプールのサムラート・ヤントラは、時刻を二秒の精度で測ることができる。"
             }
           ],
-          "difficulty": "medium",
-          "levels": {
-            "A2": {
-              "questionEn": "How exact is the time on Jaipur's Samrat Yantra?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "To about two seconds."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Only to the nearest hour."
-                },
-                {
-                  "id": "C",
-                  "textEn": "It only tells you if it is morning or afternoon."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "exact",
-                  "meaning": "正確な"
-                },
-                {
-                  "word": "seconds",
-                  "meaning": "秒"
-                },
-                {
-                  "word": "nearest",
-                  "meaning": "いちばん近い"
-                },
-                {
-                  "word": "afternoon",
-                  "meaning": "午後"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "To what degree of precision can Jaipur's Samrat Yantra measure time?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "To within roughly two seconds."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Merely to the nearest hour."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Only well enough to distinguish morning from afternoon."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "degree",
-                  "meaning": "程度"
-                },
-                {
-                  "word": "precision",
-                  "meaning": "精度"
-                },
-                {
-                  "word": "within",
-                  "meaning": "〜以内で"
-                },
-                {
-                  "word": "merely",
-                  "meaning": "〜にすぎない"
-                },
-                {
-                  "word": "distinguish",
-                  "meaning": "見分ける"
-                }
-              ]
-            }
-          }
+          "difficulty": "medium"
         },
         {
           "id": "gt_jaipur_jantar_time_correction",
-          "questionEn": "At twelve o'clock by Divya's phone, the shadow has not reached the noon line. Why?",
+          "questionJa": "ディヴィヤの携帯で12時ちょうどなのに、影は正午の線に届いていません。なぜですか？",
           "options": [
             {
               "id": "A",
-              "textEn": "The sundial has been broken since the early 1900s."
+              "textJa": "日時計は1900年代の初めから壊れているから。"
             },
             {
               "id": "B",
-              "textEn": "The shadow only moves correctly when the moon is up."
+              "textJa": "影は、月が出ているときにしか正しく動かないから。"
             },
             {
               "id": "C",
-              "textEn": "To get standard time, you must correct for the difference in longitude and the time of year."
+              "textJa": "標準時を得るには、経度の差と、一年の中の時期による違いを補正しなければならないから。"
             }
           ],
           "correctOptionId": "C",
-          "vocabularyJa": [
-            {
-              "word": "noon line",
-              "meaning": "正午の線"
-            },
-            {
-              "word": "standard time",
-              "meaning": "標準時"
-            },
-            {
-              "word": "correct for",
-              "meaning": "〜の分を補正する"
-            },
-            {
-              "word": "longitude",
-              "meaning": "経度"
-            }
-          ],
           "hintJa": "国中が同じ時計を使っても、太陽が真南に来る時刻は、東と西で違う。",
           "correctExplanationJa": "日時計の地方時を標準時に直すには、経度の差と、季節による日々のずれを補正する式を使います。ジャイプールは標準時の基準より西にあるため、太陽が南中するのは時計の正午より遅くなります。",
           "incorrectExplanationJa": "日時計は壊れていません。地方時から標準時を求めるには、経度の差と季節のずれを補正する必要があります。",
@@ -12062,87 +10459,7 @@
               "claimJa": "標準時を得るには、経度の差と、地球の公転による日々の調整を補う式を用いる。"
             }
           ],
-          "difficulty": "hard",
-          "levels": {
-            "A2": {
-              "questionEn": "It is twelve o'clock on Divya's phone, but the shadow is not at the noon line yet. Why?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "The sundial has been broken since the early 1900s."
-                },
-                {
-                  "id": "B",
-                  "textEn": "The shadow only moves the right way when the moon is in the sky."
-                },
-                {
-                  "id": "C",
-                  "textEn": "You must change the sundial's time to get the phone's time. The change depends on where Jaipur is and on the time of year."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "noon line",
-                  "meaning": "正午の線"
-                },
-                {
-                  "word": "broken",
-                  "meaning": "壊れた"
-                },
-                {
-                  "word": "sundial",
-                  "meaning": "日時計"
-                },
-                {
-                  "word": "depends on",
-                  "meaning": "〜による"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "Divya's phone reads twelve o'clock, yet the shadow has still not reached the noon line. How can this be explained?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "The sundial has been out of order since the early twentieth century."
-                },
-                {
-                  "id": "B",
-                  "textEn": "The shadow only behaves correctly while the moon is visible."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Converting to standard time requires an adjustment for longitude and for the time of year."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "out of order",
-                  "meaning": "故障して"
-                },
-                {
-                  "word": "behaves",
-                  "meaning": "ふるまう"
-                },
-                {
-                  "word": "visible",
-                  "meaning": "見える"
-                },
-                {
-                  "word": "converting",
-                  "meaning": "換算すること"
-                },
-                {
-                  "word": "adjustment",
-                  "meaning": "補正"
-                },
-                {
-                  "word": "longitude",
-                  "meaning": "経度"
-                }
-              ]
-            }
-          }
+          "difficulty": "hard"
         }
       ]
     }

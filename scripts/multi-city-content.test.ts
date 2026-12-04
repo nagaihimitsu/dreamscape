@@ -72,21 +72,14 @@ async function addSecondCity() {
     await writeFile(path.join(root, mi, "stories/battles", `${prefix(battle.id)}.ink`), `INCLUDE modules.ink\n${oneSceneBody(placeKnot(source, knot!).text)}`);
   }
 
-  const learning = await catalog("learning/translations.json");
   const quizzes = [];
   for (const name of ["milano_main_duomo_quiz", "milano_finale_quiz"]) {
     const quiz = (await citySection("milano", "quizzes")).find((item: { id: string }) => item.id === name);
     const copy = { ...quiz, id: prefix(quiz.id), ...(quiz.cityId ? { cityId: second.id } : {}),
-      landmarkId: quiz.landmarkId && prefix(quiz.landmarkId), questions: quiz.questions.map((question: any) => {
-        // The question's translation and those of its other English levels (<question ID>@<level>).
-        for (const key of Object.keys(learning.questions))
-          if (key === question.id || key.startsWith(`${question.id}@`)) learning.questions[prefix(question.id) + key.slice(question.id.length)] = learning.questions[key];
-        return { ...question, id: prefix(question.id) };
-      }) };
+      landmarkId: quiz.landmarkId && prefix(quiz.landmarkId), questions: quiz.questions.map((question: any) => ({ ...question, id: prefix(question.id) })) };
     quizzes.push(copy);
   }
   await setCitySection(second.id, "quizzes", quizzes);
-  await setCatalog("learning/translations.json", learning);
 
   const tourism = await catalog("tourism/catalog.json");
   const landmark = tourism.landmarks.find((item: any) => item.id === "duomo_milano");

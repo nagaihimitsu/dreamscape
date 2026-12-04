@@ -15,7 +15,7 @@ import { nameCutIn, speakerPlate } from "../components/speaker-plate";
 import type { EncounterScreenView } from "../features/journey/EncounterScreen";
 import type { EncounterOnScreen } from "./scene-on-screen";
 
-import { t } from "../i18n";
+import { inEnglish, t } from "../i18n";
 /** What EncounterScreen shows of the encounter on screen (pure: GameApp reads it from the game at each render). */
 export function encounterScreenView(game: GameState, encounter: EncounterOnScreen): EncounterScreenView {
   const { active: activeEncounter, definition: currentEncounter, person: encounterPerson, landmark: encounterLandmark,
@@ -69,12 +69,13 @@ export function encounterScreenView(game: GameState, encounter: EncounterOnScree
     itemOut: itemOutCard(game, activeEncounter.frame.itemOut),
     minute: game.travel.minute,
     phoneNames: { heroine: game.heroineName, player: game.playerName, enemy: encounterPerson?.nameJa },
-    // Hidden choices (decision 43) are left out; the letters follow the shown ones.
+    // Hidden choices (decision 43) are left out; the letters follow the shown ones. A reply written in English with its
+    // translation shows the translation (English play has none: its words as written).
     choices: activeEncounter.frame.choices.flatMap((choice) => {
       const option = encounterChoiceOption(currentEncounter, choice);
       const shown = encounterChoiceDisplay(game, choice.index);
       if (shown.show === "hidden") return [];
-      return [{ index: choice.index, textEn: choice.text, translationJa: choice.translationJa ?? option?.translationJa ?? "", cost: shown.cost,
+      return [{ index: choice.index, text: (inEnglish ? undefined : choice.translationJa || option?.translationJa) || choice.text, cost: shown.cost,
         unavailableReason: shown.show === "grey" ? shown.reason : undefined }];
     }),
     ...(activeEncounter.frame.minigame ? { minigame: activeEncounter.frame.minigame } : {}),
@@ -88,9 +89,8 @@ export function encounterScreenView(game: GameState, encounter: EncounterOnScree
     badgeJa: tourSceneBadge(game),
     quiz: (activeEncounter.phase === "quiz" || activeEncounter.phase === "feedback") && currentEncounter.quiz ? {
       id: currentEncounter.quiz.question.id,
-      questionEn: currentEncounter.quiz.question.questionEn,
-      questionJa: currentEncounter.quiz.translations.questionJa,
-      options: currentEncounter.quiz.question.options.map((option, index) => ({ index, textEn: option.textEn, translationJa: currentEncounter.quiz!.translations.options[option.id] })),
+      questionJa: currentEncounter.quiz.question.questionJa,
+      options: currentEncounter.quiz.question.options.map((option, index) => ({ index, text: option.textJa })),
       result: encounterFeedback ? (encounterFeedback.correct ? t("正解。{explanation}", { explanation: encounterFeedback.explanationJa }) : t("不正解。{explanation}", { explanation: encounterFeedback.explanationJa })) : undefined,
     } : undefined,
   };

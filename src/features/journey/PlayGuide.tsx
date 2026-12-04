@@ -80,8 +80,7 @@ function ToolList({ tools, className }: { tools: readonly PlayGuideTool[]; class
  * player do it), over the real screen, dimmed but for what each page names, ringed (play-guide.ts):
  * - 会話を読む (the first talk): the window, a finger tapping on it, and its tools 隠す・ログ・高速送り;
  * - 行き先を選ぶ (the first free time): the chosen card, a finger over it swiping sideways and then flicking up (a row; a
- *   list is pressed), and the header's place and time and its 旅行予算; then 旅の道具: every tool of the header;
- * - クイズに答える (the first quiz in English): the question and the choices, a finger tapping a word.
+ *   list is pressed), and the header's place and time and its 旅行予算; then 旅の道具: every tool of the header.
  * Its words go on a pane of the light glass over or under what it rings, where there is more room. A tap anywhere (or
  * Enter, Space, →) turns to the next page, and on the last closes; 「× 閉じる」 or Esc closes at once. Outside the app
  * shell (as 前回までのあらすじ), which is inert meanwhile, so the screen's gestures and keys never see it; the talk under it

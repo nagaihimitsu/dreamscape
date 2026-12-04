@@ -12113,44 +12113,25 @@
       "landmarkId": null,
       "scope": "city_finale",
       "cityId": "delhi",
-      "englishLevel": "B1",
       "questions": [
         {
           "id": "gt_delhi_finale_ladies_coach",
-          "questionEn": "Aman thinks his grandmother is confused because she talked about a 'ladies' coach' on the Delhi Metro. Is she right?",
+          "questionJa": "アマンは、祖母がデリーメトロの「女性車両」の話をしたので、祖母が混乱していると考えています。祖母の言うことは正しいですか？",
           "options": [
             {
               "id": "A",
-              "textEn": "No. Delhi Metro trains have no special coaches at all."
+              "textJa": "いいえ。デリーメトロの列車に、特別な車両は一つもない。"
             },
             {
               "id": "B",
-              "textEn": "Yes. The first coach in the direction of travel is reserved for women."
+              "textJa": "はい。進行方向の先頭車両は、女性専用になっている。"
             },
             {
               "id": "C",
-              "textEn": "Only on Sundays, when one coach is kept for grandparents."
+              "textJa": "日曜日だけ。一両が祖父母のために確保される。"
             }
           ],
           "correctOptionId": "B",
-          "vocabularyJa": [
-            {
-              "word": "confused",
-              "meaning": "混乱している"
-            },
-            {
-              "word": "coach",
-              "meaning": "（鉄道の）車両"
-            },
-            {
-              "word": "direction of travel",
-              "meaning": "進行方向"
-            },
-            {
-              "word": "reserved",
-              "meaning": "専用に確保された"
-            }
-          ],
           "hintJa": "デリーの地下鉄のホームでは、先頭の乗り場に、ある印が描かれている。",
           "correctExplanationJa": "デリー・メトロでは、進行方向の先頭車両が女性専用です。カムラの話は正しく、彼女は一人で地下鉄を使いこなせる人でした。",
           "incorrectExplanationJa": "デリー・メトロには女性専用車両があり、進行方向の先頭車両がそれに当たります。カムラは混乱していたのではなく、事実を話していました。",
@@ -12164,116 +12145,26 @@
               "claimJa": "2019年1月から、デリー・メトロのほぼ全路線で、進行方向の先頭車両が女性専用とされた。"
             }
           ],
-          "difficulty": "easy",
-          "levels": {
-            "A2": {
-              "questionEn": "Aman thinks his grandmother is confused. She talked about a 'ladies' coach' on the Delhi Metro. Is she right?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "No. Delhi Metro trains do not have any special coaches."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Yes. The first coach, at the front of the train, is only for women."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Only on Sundays. Then one coach is for grandparents."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "confused",
-                  "meaning": "混乱している"
-                },
-                {
-                  "word": "coach",
-                  "meaning": "（鉄道の）車両"
-                },
-                {
-                  "word": "front",
-                  "meaning": "前、先頭"
-                },
-                {
-                  "word": "grandparents",
-                  "meaning": "祖父母"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "Aman suspects his grandmother is muddled because she mentioned a 'ladies' coach' on the Delhi Metro. Is she actually correct?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "No. Delhi Metro trains have no designated coaches whatsoever."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Yes. The leading coach in the direction of travel is set aside for women."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Only on Sundays, when a single coach is reserved for grandparents."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "suspects",
-                  "meaning": "〜ではないかと思う"
-                },
-                {
-                  "word": "muddled",
-                  "meaning": "混乱した"
-                },
-                {
-                  "word": "designated",
-                  "meaning": "指定された"
-                },
-                {
-                  "word": "whatsoever",
-                  "meaning": "少しも"
-                },
-                {
-                  "word": "set aside for",
-                  "meaning": "〜のために取っておかれた"
-                }
-              ]
-            }
-          }
+          "difficulty": "easy"
         },
         {
           "id": "gt_delhi_finale_moonlight_square",
-          "questionEn": "Her note says, 'Where the moon fell into the water, my last shopping.' Which place in Old Delhi fits best?",
+          "questionJa": "彼女のメモには「月が水に落ちた所で、最後の買い物」とあります。オールドデリーで最もよく当てはまる場所はどこですか？",
           "options": [
             {
               "id": "A",
-              "textEn": "Chandni Chowk, named for the moon reflected in a pool there."
+              "textJa": "そこの池に映った月にちなんで名付けられた、チャンドニー・チョーク。"
             },
             {
               "id": "B",
-              "textEn": "A riverside market that opens only on full-moon nights."
+              "textJa": "満月の夜にだけ開く、川沿いの市場。"
             },
             {
               "id": "C",
-              "textEn": "The Lotus Temple, whose pools are shaped like a moon."
+              "textJa": "池が月の形をしている、ロータス寺院。"
             }
           ],
           "correctOptionId": "A",
-          "vocabularyJa": [
-            {
-              "word": "reflected",
-              "meaning": "映った"
-            },
-            {
-              "word": "pool",
-              "meaning": "池"
-            },
-            {
-              "word": "full-moon",
-              "meaning": "満月の"
-            }
-          ],
           "hintJa": "旧市街の大通りの名前を訳すと「月光の広場」。昔、そこには池や水路があった。",
           "correctExplanationJa": "チャンドニー・チョークは「月光の広場」という意味です。かつてそこにあった大きな池に月が映ったことに由来すると説明されています。",
           "incorrectExplanationJa": "チャンドニー・チョークは「月光の広場」。昔の池に映る月が名前の由来です。シャー・ジャハーンの娘ジャハーナーラーが造った通りとされています。",
@@ -12287,120 +12178,26 @@
               "claimJa": "チャンドニー・チョークは「月光の広場」を意味し、かつてあった大きな池に映る月にちなむ。1650年にジャハーナーラー皇女が設計したとされる。"
             }
           ],
-          "difficulty": "medium",
-          "levels": {
-            "A2": {
-              "questionEn": "Her note says, 'Where the moon fell into the water, my last shopping.' Which place in Old Delhi is the best answer?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "Chandni Chowk. Its name comes from the moon in a pool there."
-                },
-                {
-                  "id": "B",
-                  "textEn": "A market by the river. It opens only on nights with a full moon."
-                },
-                {
-                  "id": "C",
-                  "textEn": "The Lotus Temple. Its pools have the shape of a moon."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "note",
-                  "meaning": "メモ"
-                },
-                {
-                  "word": "pool",
-                  "meaning": "池"
-                },
-                {
-                  "word": "full moon",
-                  "meaning": "満月"
-                },
-                {
-                  "word": "shape",
-                  "meaning": "形"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "Her note reads, 'Where the moon fell into the water, my last shopping.' Which spot in Old Delhi best matches this description?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "Chandni Chowk, whose name recalls the moonlight reflected in a pool that was once there."
-                },
-                {
-                  "id": "B",
-                  "textEn": "A riverside market that only trades on full-moon nights."
-                },
-                {
-                  "id": "C",
-                  "textEn": "The Lotus Temple, whose pools are moon-shaped."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "description",
-                  "meaning": "描写"
-                },
-                {
-                  "word": "recalls",
-                  "meaning": "思い起こさせる"
-                },
-                {
-                  "word": "reflected",
-                  "meaning": "映った"
-                },
-                {
-                  "word": "trades",
-                  "meaning": "商売をする"
-                },
-                {
-                  "word": "moon-shaped",
-                  "meaning": "月の形の"
-                }
-              ]
-            }
-          }
+          "difficulty": "medium"
         },
         {
           "id": "gt_delhi_finale_spice_market",
-          "questionEn": "A sweet seller says she asked where to buy a whole year of spices. Where would she most likely go?",
+          "questionJa": "菓子屋は、彼女が一年分の香辛料をどこで買えるかを尋ねたと言います。彼女が最も行きそうな場所はどこですか？",
           "options": [
             {
               "id": "A",
-              "textEn": "To the duty-free shop at Delhi airport."
+              "textJa": "デリー空港の免税店。"
             },
             {
               "id": "B",
-              "textEn": "To the covered bazaar inside the Red Fort, which sells only spices."
+              "textJa": "香辛料だけを売る、レッド・フォート内の屋根付き市場。"
             },
             {
               "id": "C",
-              "textEn": "To Khari Baoli, described as Asia's largest wholesale spice market."
+              "textJa": "アジア最大の香辛料の卸売市場といわれる、カーリー・バーオリー。"
             }
           ],
           "correctOptionId": "C",
-          "vocabularyJa": [
-            {
-              "word": "duty-free shop",
-              "meaning": "免税店"
-            },
-            {
-              "word": "covered bazaar",
-              "meaning": "屋根付きの市場"
-            },
-            {
-              "word": "wholesale",
-              "meaning": "卸売りの"
-            },
-            {
-              "word": "spice",
-              "meaning": "香辛料"
-            }
-          ],
           "hintJa": "チャンドニー・チョークを西の端まで行くと、空気だけでくしゃみが出る通りがある。",
           "correctExplanationJa": "チャンドニー・チョークの西にあるカーリー・バーオリーは、アジア最大の香辛料の卸売市場と紹介されています。一年分を買うなら、ここです。",
           "incorrectExplanationJa": "向かう先はカーリー・バーオリー。アジア最大の香辛料卸売市場と紹介される通りで、チャンドニー・チョークの西の端にあります。",
@@ -12414,124 +12211,26 @@
               "claimJa": "カーリー・バーオリーはアジア最大の香辛料卸売市場と紹介されている。"
             }
           ],
-          "difficulty": "medium",
-          "levels": {
-            "A2": {
-              "questionEn": "A sweet seller says she asked where to buy spices for a whole year. Where would she most likely go?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "To the duty-free shop at Delhi airport."
-                },
-                {
-                  "id": "B",
-                  "textEn": "To the market with a roof inside the Red Fort. It sells only spices."
-                },
-                {
-                  "id": "C",
-                  "textEn": "To Khari Baoli. It is called Asia's biggest market for buying spices in large amounts."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "seller",
-                  "meaning": "売る人"
-                },
-                {
-                  "word": "spices",
-                  "meaning": "香辛料"
-                },
-                {
-                  "word": "duty-free shop",
-                  "meaning": "免税店"
-                },
-                {
-                  "word": "roof",
-                  "meaning": "屋根"
-                },
-                {
-                  "word": "large amounts",
-                  "meaning": "大量"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "A sweet seller recalls her asking where she could stock up on a whole year's supply of spices. Where would she most probably have gone?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "To the duty-free outlet at Delhi airport."
-                },
-                {
-                  "id": "B",
-                  "textEn": "To the covered bazaar within the Red Fort, which deals exclusively in spices."
-                },
-                {
-                  "id": "C",
-                  "textEn": "To Khari Baoli, reputed to be Asia's largest wholesale spice market."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "stock up on",
-                  "meaning": "〜を買いだめする"
-                },
-                {
-                  "word": "supply",
-                  "meaning": "蓄え"
-                },
-                {
-                  "word": "outlet",
-                  "meaning": "販売店"
-                },
-                {
-                  "word": "exclusively",
-                  "meaning": "もっぱら"
-                },
-                {
-                  "word": "reputed",
-                  "meaning": "〜と評判の"
-                },
-                {
-                  "word": "wholesale",
-                  "meaning": "卸売りの"
-                }
-              ]
-            }
-          }
+          "difficulty": "medium"
         },
         {
           "id": "gt_delhi_finale_evening_show",
-          "questionEn": "The fort closes to day visitors at sunset. How could someone still be inside at seven in the evening?",
+          "questionJa": "城は日没とともに、昼間の見学者には閉まります。夜7時にまだ城の中にいられるのは、どうしてですか？",
           "options": [
             {
               "id": "A",
-              "textEn": "The guards let older visitors stay after dark."
+              "textJa": "衛兵が、年配の見学者には暗くなってからも残らせてくれるから。"
             },
             {
               "id": "B",
-              "textEn": "An evening sound-and-light show is held inside the fort."
+              "textJa": "夜の光と音のショーが、城の中で開かれるから。"
             },
             {
               "id": "C",
-              "textEn": "A night market opens in the Hall of Public Audience."
+              "textJa": "公謁の間で夜市が開かれるから。"
             }
           ],
           "correctOptionId": "B",
-          "vocabularyJa": [
-            {
-              "word": "sunset",
-              "meaning": "日没"
-            },
-            {
-              "word": "sound-and-light show",
-              "meaning": "光と音のショー"
-            },
-            {
-              "word": "Hall of Public Audience",
-              "meaning": "公謁の間（ディーワーニ・アーム）"
-            }
-          ],
           "hintJa": "メモの最初の行には「暗くなってから」と書いてあった。",
           "correctExplanationJa": "レッド・フォートでは夕方から、城内を歩いて回る光と音のショーが開かれています。現在の公演は2023年に始まり、ディーワーニ・アームやディーワーニ・ハースも会場になります。",
           "incorrectExplanationJa": "日没後も、城内では光と音のショーが開かれます。2023年に始まった現在の公演は、城内の数か所を歩いて回る形です。",
@@ -12545,116 +12244,26 @@
               "claimJa": "2023年1月に始まった光と音のショー「ジャイ・ヒンド」は、火曜から日曜の夕方に上演され、ナウバト・カーナ、ディーワーニ・アーム、ディーワーニ・ハースを巡る。"
             }
           ],
-          "difficulty": "medium",
-          "levels": {
-            "A2": {
-              "questionEn": "Day visitors must leave the fort when the sun goes down. How could someone still be inside at seven in the evening?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "The guards let old visitors stay after dark."
-                },
-                {
-                  "id": "B",
-                  "textEn": "There is a sound-and-light show inside the fort in the evening."
-                },
-                {
-                  "id": "C",
-                  "textEn": "A night market opens in the Hall of Public Audience."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "day visitors",
-                  "meaning": "昼間の来場者"
-                },
-                {
-                  "word": "goes down",
-                  "meaning": "沈む"
-                },
-                {
-                  "word": "after dark",
-                  "meaning": "暗くなってから"
-                },
-                {
-                  "word": "sound-and-light show",
-                  "meaning": "光と音のショー"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "The fort shuts its doors to daytime visitors at sunset. How, then, could anyone still be inside at seven in the evening?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "The guards allow elderly visitors to linger after nightfall."
-                },
-                {
-                  "id": "B",
-                  "textEn": "An evening sound-and-light show is staged within the fort."
-                },
-                {
-                  "id": "C",
-                  "textEn": "A night market sets up in the Hall of Public Audience."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "elderly",
-                  "meaning": "年配の"
-                },
-                {
-                  "word": "linger",
-                  "meaning": "居残る"
-                },
-                {
-                  "word": "nightfall",
-                  "meaning": "日暮れ"
-                },
-                {
-                  "word": "staged",
-                  "meaning": "上演される"
-                },
-                {
-                  "word": "sets up",
-                  "meaning": "店を開く"
-                }
-              ]
-            }
-          }
+          "difficulty": "medium"
         },
         {
           "id": "gt_delhi_finale_first_show",
-          "questionEn": "Aman says there were no light shows at the fort sixty years ago. When did the Red Fort's sound-and-light show begin?",
+          "questionJa": "アマンは、60年前の城に光のショーなどなかったと言います。レッド・フォートの光と音のショーはいつ始まりましたか？",
           "options": [
             {
               "id": "A",
-              "textEn": "In 1965, as one of the first such shows in Asia."
+              "textJa": "1965年。アジアで最初期のこの種のショーの一つとして。"
             },
             {
               "id": "B",
-              "textEn": "In 2023, when the fort first opened after dark."
+              "textJa": "2023年。城が初めて夜間に公開されたとき。"
             },
             {
               "id": "C",
-              "textEn": "In 1997, after the fort was cleaned for a royal birthday."
+              "textJa": "1997年。王族の誕生日に向けて城が清掃されたあと。"
             }
           ],
           "correctOptionId": "A",
-          "vocabularyJa": [
-            {
-              "word": "begin",
-              "meaning": "始まる"
-            },
-            {
-              "word": "such",
-              "meaning": "そのような"
-            },
-            {
-              "word": "royal birthday",
-              "meaning": "王族の誕生日"
-            }
-          ],
           "hintJa": "新しいショーの前に、半世紀続いた古いショーがあった。",
           "correctExplanationJa": "レッド・フォートの光と音のショーは1965年に始まり、アジアで最も早い例の一つとされます。六十年前の夜の城の思い出は、作り話ではありませんでした。",
           "incorrectExplanationJa": "最初のショーは1965年に始まりました。アジアでも最初期の光と音のショーで、2018年の改修まで約半世紀続きました。",
@@ -12676,79 +12285,7 @@
               "claimJa": "レッド・フォートのショーはアジア最古級で、ITDCは50年続いたため改修のため2018年に休止したと述べた。"
             }
           ],
-          "difficulty": "hard",
-          "levels": {
-            "A2": {
-              "questionEn": "Aman says there were no light shows at the fort sixty years ago. When did the Red Fort's sound-and-light show start?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "In 1965. It was one of the first shows like this in Asia."
-                },
-                {
-                  "id": "B",
-                  "textEn": "In 2023, when the fort first opened at night."
-                },
-                {
-                  "id": "C",
-                  "textEn": "In 1997, after people cleaned the fort for a royal birthday."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "light shows",
-                  "meaning": "光のショー"
-                },
-                {
-                  "word": "start",
-                  "meaning": "始まる"
-                },
-                {
-                  "word": "royal",
-                  "meaning": "王族の"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "Aman maintains that the fort had no light shows sixty years ago. When was the Red Fort's sound-and-light show first staged?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "In 1965, making it one of the earliest shows of its kind in Asia."
-                },
-                {
-                  "id": "B",
-                  "textEn": "In 2023, when the fort opened its gates after dark for the first time."
-                },
-                {
-                  "id": "C",
-                  "textEn": "In 1997, following a clean-up of the fort for a royal birthday."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "maintains",
-                  "meaning": "主張する"
-                },
-                {
-                  "word": "staged",
-                  "meaning": "上演された"
-                },
-                {
-                  "word": "earliest",
-                  "meaning": "最も早い"
-                },
-                {
-                  "word": "of its kind",
-                  "meaning": "その種の"
-                },
-                {
-                  "word": "clean-up",
-                  "meaning": "清掃"
-                }
-              ]
-            }
-          }
+          "difficulty": "hard"
         }
       ]
     },
@@ -12756,44 +12293,25 @@
       "schemaVersion": 1,
       "id": "gt_delhi_main_humayun_tomb_quiz",
       "landmarkId": "delhi_humayun_tomb",
-      "englishLevel": "B1",
       "questions": [
         {
           "id": "gt_delhi_humayun_library_stairs",
-          "questionEn": "The uncle tests the 'foreign friends'. How did Emperor Humayun die?",
+          "questionJa": "叔父が「外国の友人たち」を試します。フマユーン帝はどのように亡くなりましたか？",
           "options": [
             {
               "id": "A",
-              "textEn": "He fell down the steep stairs of his library."
+              "textJa": "書庫の急な階段から転落した。"
             },
             {
               "id": "B",
-              "textEn": "He was poisoned at a wedding feast in Agra."
+              "textJa": "アーグラの婚礼の宴で毒を盛られた。"
             },
             {
               "id": "C",
-              "textEn": "He drowned while crossing a river on an elephant."
+              "textJa": "象に乗って川を渡る途中で溺れ死んだ。"
             }
           ],
           "correctOptionId": "A",
-          "vocabularyJa": [
-            {
-              "word": "steep",
-              "meaning": "急な"
-            },
-            {
-              "word": "library",
-              "meaning": "書庫、図書室"
-            },
-            {
-              "word": "poisoned",
-              "meaning": "毒を盛られた"
-            },
-            {
-              "word": "drowned",
-              "meaning": "溺れ死んだ"
-            }
-          ],
           "hintJa": "本の好きな皇帝だった。礼拝を呼びかける声を聞いて、急いで振り向いた場所は？",
           "correctExplanationJa": "1556年、フマユーンは書庫として使っていた建物の急な階段で、礼拝の呼びかけを聞いた拍子に足を滑らせ、数日後に亡くなりました。",
           "incorrectExplanationJa": "毒殺でも溺死でもありません。書庫の急な階段から転げ落ちたのが死因とされています。礼拝の呼びかけを聞いた直後のことでした。",
@@ -12807,116 +12325,26 @@
               "claimJa": "1556年1月、フマユーンは礼拝の呼びかけを聞いて、書庫シェール・マンダルの急な階段から転落し、三日のうちに亡くなった。"
             }
           ],
-          "difficulty": "easy",
-          "levels": {
-            "A2": {
-              "questionEn": "The uncle tests the 'foreign friends'. How did Emperor Humayun die?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "He fell down the stairs in his library."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Someone put poison in his food at a wedding party in Agra."
-                },
-                {
-                  "id": "C",
-                  "textEn": "He died in a river. He was crossing it on an elephant."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "foreign",
-                  "meaning": "外国の"
-                },
-                {
-                  "word": "stairs",
-                  "meaning": "階段"
-                },
-                {
-                  "word": "library",
-                  "meaning": "書庫、図書室"
-                },
-                {
-                  "word": "poison",
-                  "meaning": "毒"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "The uncle decides to put the 'foreign friends' to the test. What was the cause of Emperor Humayun's death?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "He tumbled down the steep staircase of his library."
-                },
-                {
-                  "id": "B",
-                  "textEn": "He was poisoned at a wedding banquet in Agra."
-                },
-                {
-                  "id": "C",
-                  "textEn": "He drowned while crossing a river on elephant-back."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "to the test",
-                  "meaning": "試しに（put A to the testで「Aを試す」）"
-                },
-                {
-                  "word": "tumbled",
-                  "meaning": "転げ落ちた"
-                },
-                {
-                  "word": "staircase",
-                  "meaning": "階段"
-                },
-                {
-                  "word": "banquet",
-                  "meaning": "宴会"
-                },
-                {
-                  "word": "drowned",
-                  "meaning": "溺れ死んだ"
-                }
-              ]
-            }
-          }
+          "difficulty": "easy"
         },
         {
           "id": "gt_delhi_humayun_first_tomb",
-          "questionEn": "'The first tomb you see when you come in. Whose is it?' Which answer is correct?",
+          "questionJa": "「入ってきて最初に見える墓。あれは誰の墓だ？」正しい答えはどれですか？",
           "options": [
             {
               "id": "A",
-              "textEn": "A tomb that the British moved here from Agra in the 1800s."
+              "textJa": "1800年代にイギリスがアーグラからここへ移した墓。"
             },
             {
               "id": "B",
-              "textEn": "Isa Khan's, a noble from the court of Sher Shah Suri, built before Humayun's tomb."
+              "textJa": "シェール・シャー・スーリの宮廷に仕えた貴族、イーサー・ハーンの墓。フマユーン廟より前に建てられた。"
             },
             {
               "id": "C",
-              "textEn": "The tomb of Humayun's royal cook, built by his son Akbar."
+              "textJa": "フマユーンの宮廷料理人の墓。息子のアクバルが建てた。"
             }
           ],
           "correctOptionId": "B",
-          "vocabularyJa": [
-            {
-              "word": "noble",
-              "meaning": "貴族、廷臣"
-            },
-            {
-              "word": "court",
-              "meaning": "宮廷"
-            },
-            {
-              "word": "royal cook",
-              "meaning": "宮廷の料理人"
-            }
-          ],
           "hintJa": "入口で出迎えるのは、フマユーン廟より古い墓。その主は、別の王の宮廷にいた人物だった。",
           "correctExplanationJa": "入口近くのイーサー・ハーンの墓は、碑文から1547〜48年の建造と分かり、フマユーン廟より古い建物です。イーサー・ハーンは、シェール・シャー・スーリーの宮廷の有力者でした。",
           "incorrectExplanationJa": "最初に出会う墓は、シェール・シャー・スーリーの宮廷にいたイーサー・ハーンのものです。碑文によれば1547〜48年の建造で、フマユーン廟より古い建物です。",
@@ -12930,116 +12358,26 @@
               "claimJa": "イーサー・ハーンの墓は碑文によりヒジュラ暦954年（1547〜48年）の建造で、フマユーン廟の敷地で訪問者が最初に出会う歴史的建造物である。"
             }
           ],
-          "difficulty": "medium",
-          "levels": {
-            "A2": {
-              "questionEn": "'The first tomb you see when you come in. Whose is it?' Which answer is right?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "A tomb that the British moved here from Agra in the 1800s."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Isa Khan's. He was an important man at the court of Sher Shah Suri. It was built before Humayun's tomb."
-                },
-                {
-                  "id": "C",
-                  "textEn": "The tomb of Humayun's cook. His son Akbar built it."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "tomb",
-                  "meaning": "墓"
-                },
-                {
-                  "word": "moved",
-                  "meaning": "移した"
-                },
-                {
-                  "word": "court",
-                  "meaning": "宮廷"
-                },
-                {
-                  "word": "cook",
-                  "meaning": "料理人"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "'Whose is the first tomb you encounter on entering?' Which response is correct?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "A tomb relocated here from Agra by the British during the nineteenth century."
-                },
-                {
-                  "id": "B",
-                  "textEn": "That of Isa Khan, a nobleman at the court of Sher Shah Suri, which predates Humayun's tomb."
-                },
-                {
-                  "id": "C",
-                  "textEn": "The resting place of Humayun's royal cook, erected by his son Akbar."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "encounter",
-                  "meaning": "出会う"
-                },
-                {
-                  "word": "relocated",
-                  "meaning": "移設された"
-                },
-                {
-                  "word": "nineteenth century",
-                  "meaning": "19世紀"
-                },
-                {
-                  "word": "predates",
-                  "meaning": "〜より古い"
-                },
-                {
-                  "word": "resting place",
-                  "meaning": "墓所"
-                }
-              ]
-            }
-          }
+          "difficulty": "medium"
         },
         {
           "id": "gt_delhi_humayun_1857_arrest",
-          "questionEn": "Last question: what happened at Humayun's Tomb in September 1857?",
+          "questionJa": "最後の質問です。1857年9月、フマユーン廟で何が起きましたか？",
           "options": [
             {
               "id": "A",
-              "textEn": "The British held a royal wedding in its garden."
+              "textJa": "イギリス側が、その庭で王族の結婚式を挙げた。"
             },
             {
               "id": "B",
-              "textEn": "The tomb was closed for repairs for the first time."
+              "textJa": "廟が初めて修理のために閉鎖された。"
             },
             {
               "id": "C",
-              "textEn": "The last Mughal emperor was arrested there by the British."
+              "textJa": "最後のムガル皇帝が、そこでイギリス側に捕らえられた。"
             }
           ],
           "correctOptionId": "C",
-          "vocabularyJa": [
-            {
-              "word": "royal wedding",
-              "meaning": "王族の結婚式"
-            },
-            {
-              "word": "repairs",
-              "meaning": "修理"
-            },
-            {
-              "word": "arrested",
-              "meaning": "捕らえられた"
-            }
-          ],
           "hintJa": "大反乱が鎮圧されたあと、最後の皇帝は先祖の眠る場所へ逃れた。",
           "correctExplanationJa": "1857年9月19日、最後のムガル皇帝バハードゥル・シャー・ザファルは、先祖フマユーンの廟に身を寄せていたところを英国側に捕らえられました。",
           "incorrectExplanationJa": "1857年9月、最後のムガル皇帝バハードゥル・シャー・ザファルが、この廟で英国側に捕らえられました。先祖の眠る場所に逃れていたのです。",
@@ -13053,79 +12391,7 @@
               "claimJa": "1857年9月19日、皇帝は妃や皇子らとともにフマユーン廟で捕らえられた。"
             }
           ],
-          "difficulty": "medium",
-          "levels": {
-            "A2": {
-              "questionEn": "Last question: what happened at Humayun's Tomb in September 1857?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "The British had a royal wedding in its garden."
-                },
-                {
-                  "id": "B",
-                  "textEn": "The tomb closed for repairs for the first time."
-                },
-                {
-                  "id": "C",
-                  "textEn": "The British caught the last Mughal emperor there."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "royal wedding",
-                  "meaning": "王族の結婚式"
-                },
-                {
-                  "word": "repairs",
-                  "meaning": "修理"
-                },
-                {
-                  "word": "caught",
-                  "meaning": "捕まえた"
-                },
-                {
-                  "word": "emperor",
-                  "meaning": "皇帝"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "Final question: what took place at Humayun's Tomb in September 1857?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "The British staged a royal wedding in its gardens."
-                },
-                {
-                  "id": "B",
-                  "textEn": "The tomb was shut for restoration work for the first time."
-                },
-                {
-                  "id": "C",
-                  "textEn": "The last Mughal emperor was taken prisoner there by the British."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "took place",
-                  "meaning": "起きた"
-                },
-                {
-                  "word": "staged",
-                  "meaning": "催した"
-                },
-                {
-                  "word": "restoration",
-                  "meaning": "修復"
-                },
-                {
-                  "word": "taken prisoner",
-                  "meaning": "捕らえられた"
-                }
-              ]
-            }
-          }
+          "difficulty": "medium"
         }
       ]
     },
@@ -13133,40 +12399,25 @@
       "schemaVersion": 1,
       "id": "gt_delhi_main_jama_masjid_quiz",
       "landmarkId": "delhi_jama_masjid",
-      "englishLevel": "B1",
       "questions": [
         {
           "id": "gt_delhi_jama_world_view_name",
-          "questionEn": "The old perfume seller says the mosque was named Masjid-i-Jahan Numa. What does the name mean?",
+          "questionJa": "年老いた香料売りは、このモスクがマスジド・イ・ジャハーン・ヌマーと名付けられたと言います。その名前はどういう意味ですか？",
           "options": [
             {
               "id": "A",
-              "textEn": "A mosque built beside the river of the moon."
+              "textJa": "月の川のほとりに建てられたモスク。"
             },
             {
               "id": "B",
-              "textEn": "A mosque made only for travellers from far lands."
+              "textJa": "遠い国から来た旅人のためだけに造られたモスク。"
             },
             {
               "id": "C",
-              "textEn": "A mosque that commands a view of the world."
+              "textJa": "世界を見渡すモスク。"
             }
           ],
           "correctOptionId": "C",
-          "vocabularyJa": [
-            {
-              "word": "perfume",
-              "meaning": "香水、香料"
-            },
-            {
-              "word": "commands a view of",
-              "meaning": "〜を見渡す"
-            },
-            {
-              "word": "travellers",
-              "meaning": "旅人"
-            }
-          ],
           "hintJa": "モスクは町の小高い丘の上に建てられた。階段を上りきったら、何が見える？",
           "correctExplanationJa": "シャー・ジャハーンは、城から少し離れた小高い丘にこのモスクを建てました。名前は「世界を見渡すモスク」という意味です。",
           "incorrectExplanationJa": "マスジド・イ・ジャハーン・ヌマーは「世界を見渡すモスク」という意味です。小高い丘の上に建てられ、今も長い階段が通りから続いています。",
@@ -13180,124 +12431,26 @@
               "claimJa": "モスクはパハーリー・ボージャラという小高い丘に建てられ、世界を見渡すモスク（マスジド・エ・ジャハーン・ヌマー）と名付けられた。"
             }
           ],
-          "difficulty": "easy",
-          "levels": {
-            "A2": {
-              "questionEn": "The old perfume seller says the mosque's name was Masjid-i-Jahan Numa. What does the name mean?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "A mosque next to the river of the moon."
-                },
-                {
-                  "id": "B",
-                  "textEn": "A mosque only for travellers from far away."
-                },
-                {
-                  "id": "C",
-                  "textEn": "A mosque that can see the whole world."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "perfume",
-                  "meaning": "香水、香料"
-                },
-                {
-                  "word": "next to",
-                  "meaning": "〜の隣に"
-                },
-                {
-                  "word": "travellers",
-                  "meaning": "旅人"
-                },
-                {
-                  "word": "whole",
-                  "meaning": "全体の"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "The elderly perfume merchant claims the mosque was originally called Masjid-i-Jahan Numa. What is the meaning of this name?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "A mosque erected on the banks of the river of the moon."
-                },
-                {
-                  "id": "B",
-                  "textEn": "A mosque intended solely for travellers from distant lands."
-                },
-                {
-                  "id": "C",
-                  "textEn": "A mosque commanding a view of the world."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "merchant",
-                  "meaning": "商人"
-                },
-                {
-                  "word": "banks",
-                  "meaning": "岸"
-                },
-                {
-                  "word": "solely",
-                  "meaning": "〜だけ"
-                },
-                {
-                  "word": "distant",
-                  "meaning": "遠い"
-                },
-                {
-                  "word": "commanding a view of",
-                  "meaning": "〜を見渡す"
-                }
-              ]
-            }
-          }
+          "difficulty": "easy"
         },
         {
           "id": "gt_delhi_jama_after_1857",
-          "questionEn": "What happened to the Jama Masjid after the uprising of 1857?",
+          "questionJa": "1857年の反乱のあと、ジャーマー・マスジドはどうなりましたか？",
           "options": [
             {
               "id": "A",
-              "textEn": "British troops occupied it, and it was returned only after five years of petitions."
+              "textJa": "イギリス軍が占拠し、5年にわたる請願の末にようやく返還された。"
             },
             {
               "id": "B",
-              "textEn": "It was sold to a rich merchant and turned into a covered market."
+              "textJa": "裕福な商人に売られ、屋根付きの市場に変えられた。"
             },
             {
               "id": "C",
-              "textEn": "It was taken apart and rebuilt on another hill outside the city."
+              "textJa": "解体され、町の外の別の丘に建て直された。"
             }
           ],
           "correctOptionId": "A",
-          "vocabularyJa": [
-            {
-              "word": "uprising",
-              "meaning": "反乱、蜂起"
-            },
-            {
-              "word": "troops",
-              "meaning": "軍隊"
-            },
-            {
-              "word": "occupied",
-              "meaning": "占拠した"
-            },
-            {
-              "word": "petitions",
-              "meaning": "請願"
-            },
-            {
-              "word": "taken apart",
-              "meaning": "解体された"
-            }
-          ],
           "hintJa": "反乱の後、英国軍は礼拝を禁じ、取り壊す案まで出た。それでも、モスクは今ここにある。",
           "correctExplanationJa": "1857年の後、英国軍がモスクを占拠し、礼拝を止めさせました。取り壊しや教会への転用まで議論されましたが、ムスリム住民の度重なる請願の末、1862年11月に返還されました。",
           "incorrectExplanationJa": "売却も移築もされていません。英国軍に占拠されて礼拝が止められ、五年後の1862年、住民の請願が実って返還されました。",
@@ -13311,124 +12464,26 @@
               "claimJa": "1857年後に英国が占拠して礼拝を禁じ、取り壊しや教会への転用も議論されたが、五年後の1862年11月28日、請願を受けて返還された。"
             }
           ],
-          "difficulty": "medium",
-          "levels": {
-            "A2": {
-              "questionEn": "What happened to the Jama Masjid after the fighting of 1857?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "British soldiers took it. People asked for it for five years, and then they got it back."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Someone sold it to a rich trader, and it became a market with a roof."
-                },
-                {
-                  "id": "C",
-                  "textEn": "People took it to pieces and built it again on another hill outside the city."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "soldiers",
-                  "meaning": "兵士"
-                },
-                {
-                  "word": "got it back",
-                  "meaning": "取り戻した"
-                },
-                {
-                  "word": "trader",
-                  "meaning": "商人"
-                },
-                {
-                  "word": "took it to pieces",
-                  "meaning": "ばらばらにした"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "What became of the Jama Masjid in the wake of the 1857 uprising?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "British troops seized it, and it was only handed back after five years of petitioning."
-                },
-                {
-                  "id": "B",
-                  "textEn": "It was sold off to a wealthy merchant and converted into a covered market."
-                },
-                {
-                  "id": "C",
-                  "textEn": "It was dismantled and reconstructed on another hill beyond the city walls."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "in the wake of",
-                  "meaning": "〜の後に"
-                },
-                {
-                  "word": "seized",
-                  "meaning": "奪った"
-                },
-                {
-                  "word": "handed back",
-                  "meaning": "返還された"
-                },
-                {
-                  "word": "petitioning",
-                  "meaning": "請願すること"
-                },
-                {
-                  "word": "converted into",
-                  "meaning": "〜に作り変えられた"
-                },
-                {
-                  "word": "dismantled",
-                  "meaning": "解体された"
-                }
-              ]
-            }
-          }
+          "difficulty": "medium"
         },
         {
           "id": "gt_delhi_jama_ramzan_signal",
-          "questionEn": "During Ramzan, what is announced from one of the mosque's pavilions?",
+          "questionJa": "ラマザーンの間、モスクの楼閣の一つから何が告げられますか？",
           "options": [
             {
               "id": "A",
-              "textEn": "The winners of the lane's yearly perfume contest."
+              "textJa": "路地で毎年開かれる香水コンテストの優勝者。"
             },
             {
               "id": "B",
-              "textEn": "The time to break the day's fast."
+              "textJa": "その日の断食を終える時刻。"
             },
             {
               "id": "C",
-              "textEn": "The names of new shops allowed to open nearby."
+              "textJa": "近くで開店を許された新しい店の名前。"
             }
           ],
           "correctOptionId": "B",
-          "vocabularyJa": [
-            {
-              "word": "Ramzan",
-              "meaning": "ラマザーン（断食月。ラマダーン）"
-            },
-            {
-              "word": "announced",
-              "meaning": "告げられる"
-            },
-            {
-              "word": "pavilions",
-              "meaning": "（屋根のある）楼閣"
-            },
-            {
-              "word": "break the fast",
-              "meaning": "断食を終える"
-            }
-          ],
           "hintJa": "断食月の夕方、通り中が、モスクからの合図を待っている。",
           "correctExplanationJa": "断食月ラマザーンの間、モスクの楼閣の一つから、その日の断食を終える時刻が告げられます。通りの人々は、その合図を待って食事を始めます。",
           "incorrectExplanationJa": "告げられるのは、その日の断食を終える時刻です。断食月の夕方、通りは食事の支度をして合図を待ちます。",
@@ -13442,83 +12497,7 @@
               "claimJa": "ラマザーンの間、断食を終える知らせはモスクの楼閣の一つから告げられる。"
             }
           ],
-          "difficulty": "medium",
-          "levels": {
-            "A2": {
-              "questionEn": "During Ramzan, people hear news from one of the mosque's pavilions. What is the news?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "The winners of the street's perfume contest this year."
-                },
-                {
-                  "id": "B",
-                  "textEn": "The time to stop the fast and eat."
-                },
-                {
-                  "id": "C",
-                  "textEn": "The names of new shops that can open near the mosque."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "Ramzan",
-                  "meaning": "ラマザーン（断食月。ラマダーン）"
-                },
-                {
-                  "word": "pavilions",
-                  "meaning": "（屋根のある）楼閣"
-                },
-                {
-                  "word": "contest",
-                  "meaning": "コンテスト"
-                },
-                {
-                  "word": "fast",
-                  "meaning": "断食"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "Throughout Ramzan, what is proclaimed from one of the mosque's pavilions?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "The winners of the lane's annual perfume competition."
-                },
-                {
-                  "id": "B",
-                  "textEn": "The moment at which the day's fast may be broken."
-                },
-                {
-                  "id": "C",
-                  "textEn": "The names of new shops granted permission to open nearby."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "throughout",
-                  "meaning": "〜の間ずっと"
-                },
-                {
-                  "word": "proclaimed",
-                  "meaning": "告げられる"
-                },
-                {
-                  "word": "annual",
-                  "meaning": "年に一度の"
-                },
-                {
-                  "word": "fast",
-                  "meaning": "断食"
-                },
-                {
-                  "word": "granted permission",
-                  "meaning": "許可を与えられた"
-                }
-              ]
-            }
-          }
+          "difficulty": "medium"
         }
       ]
     },
@@ -13526,44 +12505,25 @@
       "schemaVersion": 1,
       "id": "gt_delhi_main_qutb_minar_quiz",
       "landmarkId": "delhi_qutb_minar",
-      "englishLevel": "B1",
       "questions": [
         {
           "id": "gt_delhi_qutb_iron_pillar_fence",
-          "questionEn": "A man wants to hug the Iron Pillar, but a fence stands in his way. Why was the fence put around its base?",
+          "questionJa": "ある男性が鉄柱を抱きしめたがっていますが、柵が行く手をふさいでいます。なぜ柱の根元の周りに柵が設けられたのですか？",
           "options": [
             {
               "id": "A",
-              "textEn": "Because the pillar is slowly sinking, so nobody may stand near it."
+              "textJa": "柱が少しずつ沈んでいて、誰も近くに立てないから。"
             },
             {
               "id": "B",
-              "textEn": "To protect it from the huge number of visitors who used to touch it."
+              "textJa": "以前は柱に触れていた、非常に多くの見物客から守るため。"
             },
             {
               "id": "C",
-              "textEn": "Because the pillar now belongs to a private collector."
+              "textJa": "柱が今では個人の収集家のものだから。"
             }
           ],
           "correctOptionId": "B",
-          "vocabularyJa": [
-            {
-              "word": "fence",
-              "meaning": "柵"
-            },
-            {
-              "word": "base",
-              "meaning": "根元"
-            },
-            {
-              "word": "used to",
-              "meaning": "以前は〜していた"
-            },
-            {
-              "word": "collector",
-              "meaning": "収集家"
-            }
-          ],
           "hintJa": "背中をつけて両腕を回すと願いがかなう、と言われていた。何千人、何万人が同じことをしたら？",
           "correctExplanationJa": "柱に背をつけて腕を回せると幸運が訪れる、という習わしがありました。訪れる人があまりに多いため、根元を守る柵が設けられています。",
           "incorrectExplanationJa": "沈んでいるわけでも、誰かの持ち物になったわけでもありません。抱きつく習わしで大勢が触れたため、根元を守る柵が作られました。",
@@ -13585,128 +12545,26 @@
               "claimJa": "背を柱につけて腕を回せた人には幸運が訪れると言われ、柵ができるまでは柱に触れることができた。"
             }
           ],
-          "difficulty": "easy",
-          "levels": {
-            "A2": {
-              "questionEn": "A man wants to put his arms around the Iron Pillar, but a fence is in his way. Why did they put the fence around the bottom of the pillar?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "The pillar is slowly going down into the ground, so nobody may stand near it."
-                },
-                {
-                  "id": "B",
-                  "textEn": "To keep it safe from the many, many visitors who touched it before."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Now the pillar belongs to a person who collects old things."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "pillar",
-                  "meaning": "柱"
-                },
-                {
-                  "word": "fence",
-                  "meaning": "柵"
-                },
-                {
-                  "word": "bottom",
-                  "meaning": "下の部分"
-                },
-                {
-                  "word": "ground",
-                  "meaning": "地面"
-                },
-                {
-                  "word": "collects",
-                  "meaning": "集める"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "A man is eager to embrace the Iron Pillar, yet a fence bars his way. What was the reason for enclosing its base?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "The pillar is gradually subsiding, so no one is permitted to stand close to it."
-                },
-                {
-                  "id": "B",
-                  "textEn": "To shield it from the vast numbers of visitors who were once in the habit of touching it."
-                },
-                {
-                  "id": "C",
-                  "textEn": "The pillar has passed into the hands of a private collector."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "embrace",
-                  "meaning": "抱きしめる"
-                },
-                {
-                  "word": "bars",
-                  "meaning": "ふさぐ"
-                },
-                {
-                  "word": "enclosing",
-                  "meaning": "囲うこと"
-                },
-                {
-                  "word": "subsiding",
-                  "meaning": "沈下している"
-                },
-                {
-                  "word": "shield",
-                  "meaning": "守る"
-                },
-                {
-                  "word": "in the habit of",
-                  "meaning": "〜する習慣がある"
-                }
-              ]
-            }
-          }
+          "difficulty": "easy"
         },
         {
           "id": "gt_delhi_qutb_iron_pillar_rust",
-          "questionEn": "The science teacher asks why the Iron Pillar has resisted rust for about 1,600 years. What is the best answer?",
+          "questionJa": "理科の教師が、鉄柱がおよそ1600年も錆びに耐えてきたのはなぜかと尋ねます。最も適切な答えはどれですか？",
           "options": [
             {
               "id": "A",
-              "textEn": "Workers have covered it with a special oil every year since it was made."
+              "textJa": "造られて以来、作業員が毎年特別な油を塗ってきたから。"
             },
             {
               "id": "B",
-              "textEn": "It is made of a modern metal that replaced the old pillar around 1900."
+              "textJa": "1900年ごろに古い柱と取り替えられた、現代の金属でできているから。"
             },
             {
               "id": "C",
-              "textEn": "A thin protective layer forms on its surface, helped by phosphorus in the iron."
+              "textJa": "鉄に含まれるリンの働きもあって、表面に薄い保護膜ができるから。"
             }
           ],
           "correctOptionId": "C",
-          "vocabularyJa": [
-            {
-              "word": "resisted",
-              "meaning": "（〜に）耐えてきた"
-            },
-            {
-              "word": "rust",
-              "meaning": "錆び"
-            },
-            {
-              "word": "protective layer",
-              "meaning": "保護する膜"
-            },
-            {
-              "word": "phosphorus",
-              "meaning": "リン（元素）"
-            }
-          ],
           "hintJa": "誰かが毎年手入れしているのでも、すり替えたのでもない。鉄そのものに秘密がある。",
           "correctExplanationJa": "研究によれば、鉄に含まれるリンが、表面に錆の進行を妨げる薄い膜ができるのを助けています。魔法ではなく、作り方と材料の話です。",
           "incorrectExplanationJa": "毎年の塗装でも、近代の金属への交換でもありません。鉄に含まれるリンの働きで、表面に保護膜ができると考えられています。",
@@ -13720,132 +12578,26 @@
               "claimJa": "耐食性には鉄中のリンが重要で、表面に保護的な不動態膜が形成される、とバラスブラマニアンが説明している。"
             }
           ],
-          "difficulty": "medium",
-          "levels": {
-            "A2": {
-              "questionEn": "The science teacher asks a question. Why has the Iron Pillar not rusted for about 1,600 years? What is the best answer?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "Workers have put a special oil on it every year since it was made."
-                },
-                {
-                  "id": "B",
-                  "textEn": "It is a new metal pillar. It took the place of the old one around 1900."
-                },
-                {
-                  "id": "C",
-                  "textEn": "A very thin layer forms on its surface and protects it. Phosphorus in the iron helps."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "rusted",
-                  "meaning": "錆びた"
-                },
-                {
-                  "word": "took the place of",
-                  "meaning": "〜に取って代わった"
-                },
-                {
-                  "word": "layer",
-                  "meaning": "層、膜"
-                },
-                {
-                  "word": "surface",
-                  "meaning": "表面"
-                },
-                {
-                  "word": "phosphorus",
-                  "meaning": "リン（元素）"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "The science teacher poses a question: how has the Iron Pillar managed to withstand corrosion for some 1,600 years? What is the most convincing explanation?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "Labourers have coated it in a special oil every year since it was forged."
-                },
-                {
-                  "id": "B",
-                  "textEn": "It is made of a modern alloy that superseded the original pillar around 1900."
-                },
-                {
-                  "id": "C",
-                  "textEn": "A thin protective film develops on its surface, aided by the phosphorus content of the iron."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "withstand",
-                  "meaning": "耐える"
-                },
-                {
-                  "word": "corrosion",
-                  "meaning": "腐食"
-                },
-                {
-                  "word": "convincing",
-                  "meaning": "説得力のある"
-                },
-                {
-                  "word": "forged",
-                  "meaning": "鍛造された"
-                },
-                {
-                  "word": "alloy",
-                  "meaning": "合金"
-                },
-                {
-                  "word": "superseded",
-                  "meaning": "取って代わった"
-                },
-                {
-                  "word": "aided",
-                  "meaning": "助けられた"
-                }
-              ]
-            }
-          }
+          "difficulty": "medium"
         },
         {
           "id": "gt_delhi_qutb_iron_pillar_journey",
-          "questionEn": "According to research on the Iron Pillar, where did it first stand?",
+          "questionJa": "鉄柱についての研究によると、この柱は最初どこに立っていましたか？",
           "options": [
             {
               "id": "A",
-              "textEn": "Far away in central India, before it was moved to Delhi."
+              "textJa": "デリーに移される前、遠く離れた中部インドに。"
             },
             {
               "id": "B",
-              "textEn": "In the same spot in Delhi where it stands today."
+              "textJa": "今立っているのと同じ、デリーのこの場所に。"
             },
             {
               "id": "C",
-              "textEn": "In a museum in London until India became independent."
+              "textJa": "インドが独立するまで、ロンドンの博物館に。"
             }
           ],
           "correctOptionId": "A",
-          "vocabularyJa": [
-            {
-              "word": "research",
-              "meaning": "研究"
-            },
-            {
-              "word": "central India",
-              "meaning": "中部インド"
-            },
-            {
-              "word": "spot",
-              "meaning": "地点"
-            },
-            {
-              "word": "independent",
-              "meaning": "独立した"
-            }
-          ],
           "hintJa": "柱の古い碑文には、もとは別の丘の上にあったことが書かれている。",
           "correctExplanationJa": "柱は約1600年前、中部インドで造られ建てられたと研究者は考えています。のちに数百キロ離れたデリーへ運ばれ、今の場所に立てられました。",
           "incorrectExplanationJa": "最初からここにあったわけではありません。研究では、中部インドのウダヤギリ付近に建てられ、のちにデリーへ移されたとされています。",
@@ -13867,83 +12619,7 @@
               "claimJa": "柱の碑文には、もとはヴィシュヌパダの丘の上にあったと記されている。"
             }
           ],
-          "difficulty": "medium",
-          "levels": {
-            "A2": {
-              "questionEn": "Research on the Iron Pillar tells us something. Where did it stand first?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "Far away in the middle of India. Later, people moved it to Delhi."
-                },
-                {
-                  "id": "B",
-                  "textEn": "In the same place in Delhi where it is today."
-                },
-                {
-                  "id": "C",
-                  "textEn": "In a museum in London, until India became free."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "research",
-                  "meaning": "研究"
-                },
-                {
-                  "word": "middle",
-                  "meaning": "真ん中"
-                },
-                {
-                  "word": "moved",
-                  "meaning": "移した"
-                },
-                {
-                  "word": "museum",
-                  "meaning": "博物館"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "What does research suggest about the Iron Pillar's original location?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "It stood far off in central India before being relocated to Delhi."
-                },
-                {
-                  "id": "B",
-                  "textEn": "It has occupied the very same spot in Delhi from the start."
-                },
-                {
-                  "id": "C",
-                  "textEn": "It was housed in a London museum until India gained independence."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "suggest",
-                  "meaning": "示唆する"
-                },
-                {
-                  "word": "location",
-                  "meaning": "場所"
-                },
-                {
-                  "word": "relocated",
-                  "meaning": "移された"
-                },
-                {
-                  "word": "occupied",
-                  "meaning": "占めてきた"
-                },
-                {
-                  "word": "gained independence",
-                  "meaning": "独立を勝ち取った"
-                }
-              ]
-            }
-          }
+          "difficulty": "medium"
         }
       ]
     },
@@ -13951,40 +12627,25 @@
       "schemaVersion": 1,
       "id": "gt_delhi_main_red_fort_quiz",
       "landmarkId": "delhi_red_fort",
-      "englishLevel": "B1",
       "questions": [
         {
           "id": "gt_delhi_red_fort_paradise_line",
-          "questionEn": "A student points to the Hall of Private Audience. Which famous line is carved inside it?",
+          "questionJa": "生徒の一人が内謁の間を指さします。その中に刻まれている有名な言葉はどれですか？",
           "options": [
             {
               "id": "A",
-              "textEn": "The world is a bridge. Pass over it, but build no house on it."
+              "textJa": "世界は橋である。渡りなさい、だがその上に家を建ててはならない。"
             },
             {
               "id": "B",
-              "textEn": "If there is a paradise on earth, it is this, it is this, it is this."
+              "textJa": "地上に楽園があるならば、それはここだ、ここだ、ここだ。"
             },
             {
               "id": "C",
-              "textEn": "Truth alone wins, and every visitor must remember it."
+              "textJa": "真理のみが勝つ。訪れる者はみな、それを忘れてはならない。"
             }
           ],
           "correctOptionId": "B",
-          "vocabularyJa": [
-            {
-              "word": "Hall of Private Audience",
-              "meaning": "内謁の間（ディーワーニ・ハース）"
-            },
-            {
-              "word": "carved",
-              "meaning": "刻まれた"
-            },
-            {
-              "word": "paradise",
-              "meaning": "楽園"
-            }
-          ],
           "hintJa": "皇帝が限られた客と会った、いちばん美しい広間。そこを見た人が思わず口にしそうな言葉は？",
           "correctExplanationJa": "ディーワーニ・ハースの内側のアーチ上部に、ペルシア語の対句「地上に楽園があるなら、それはここ、ここ、ここ」が刻まれています。",
           "incorrectExplanationJa": "刻まれているのは「地上に楽園があるなら、それはここ」という対句です。「世界は橋」はアーグラ近郊ファテープル・シークリーの門の碑文で、別の場所のものです。",
@@ -13998,120 +12659,26 @@
               "claimJa": "この対句はレッド・フォートのディーワーニ・ハースの内側のアーチ上部、南北に刻まれている。"
             }
           ],
-          "difficulty": "easy",
-          "levels": {
-            "A2": {
-              "questionEn": "A student points to the Hall of Private Audience. What famous words are cut into the stone inside?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "The world is a bridge. Pass over it, but build no house on it."
-                },
-                {
-                  "id": "B",
-                  "textEn": "If there is a paradise on earth, it is this, it is this, it is this."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Truth alone wins, and every visitor must remember it."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "Hall of Private Audience",
-                  "meaning": "内謁の間（ディーワーニ・ハース）"
-                },
-                {
-                  "word": "famous",
-                  "meaning": "有名な"
-                },
-                {
-                  "word": "cut into",
-                  "meaning": "〜に刻まれた"
-                },
-                {
-                  "word": "paradise",
-                  "meaning": "楽園"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "A student indicates the Hall of Private Audience. Which celebrated verse is inscribed within it?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "The world is a bridge. Pass over it, but build no house on it."
-                },
-                {
-                  "id": "B",
-                  "textEn": "If there is a paradise on earth, it is this, it is this, it is this."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Truth alone wins, and every visitor must remember it."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "indicates",
-                  "meaning": "指し示す"
-                },
-                {
-                  "word": "celebrated",
-                  "meaning": "名高い"
-                },
-                {
-                  "word": "verse",
-                  "meaning": "詩句"
-                },
-                {
-                  "word": "inscribed",
-                  "meaning": "刻まれた"
-                },
-                {
-                  "word": "paradise",
-                  "meaning": "楽園"
-                }
-              ]
-            }
-          }
+          "difficulty": "easy"
         },
         {
           "id": "gt_delhi_red_fort_august_flag",
-          "questionEn": "A boy salutes and asks what happens at the Red Fort every Independence Day. What is the answer?",
+          "questionJa": "少年が敬礼して、毎年の独立記念日にレッド・フォートで何が行われるかを尋ねます。答えは何ですか？",
           "options": [
             {
               "id": "A",
-              "textEn": "The Prime Minister raises the national flag and speaks to the country from its walls."
+              "textJa": "首相が国旗を掲げ、城壁から国民に向けて演説する。"
             },
             {
               "id": "B",
-              "textEn": "The President opens the old royal treasury to the public for one day."
+              "textJa": "大統領が、古い王家の宝物庫を一日だけ一般に公開する。"
             },
             {
               "id": "C",
-              "textEn": "Every school in Delhi holds its final exams inside the fort."
+              "textJa": "デリーのすべての学校が、城の中で期末試験を行う。"
             }
           ],
           "correctOptionId": "A",
-          "vocabularyJa": [
-            {
-              "word": "salutes",
-              "meaning": "敬礼する"
-            },
-            {
-              "word": "Independence Day",
-              "meaning": "独立記念日（8月15日）"
-            },
-            {
-              "word": "national flag",
-              "meaning": "国旗"
-            },
-            {
-              "word": "treasury",
-              "meaning": "宝物庫"
-            }
-          ],
           "hintJa": "1947年、独立した国の最初の首相がこの城壁で何をしたか。その習わしは今も続いている。",
           "correctExplanationJa": "1947年にネルー首相が城壁の上で国旗を掲げて以来、独立記念日の首相演説はレッド・フォートから行われています。",
           "incorrectExplanationJa": "毎年の独立記念日には、首相がレッド・フォートの城壁で国旗を掲げ、国民に向けて演説します。1947年のネルー首相から続く習わしです。",
@@ -14125,124 +12692,26 @@
               "claimJa": "ネルー首相がレッド・フォートの城壁で国旗を掲げ、以後の首相も独立記念日の演説をここで行っている。"
             }
           ],
-          "difficulty": "easy",
-          "levels": {
-            "A2": {
-              "questionEn": "A boy salutes and asks a question. What happens at the Red Fort every Independence Day?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "The Prime Minister puts up the national flag and talks to the country from its walls."
-                },
-                {
-                  "id": "B",
-                  "textEn": "The President opens the old royal treasure room to everyone for one day."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Every school in Delhi has its last exams inside the fort."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "salutes",
-                  "meaning": "敬礼する"
-                },
-                {
-                  "word": "Independence Day",
-                  "meaning": "独立記念日（8月15日）"
-                },
-                {
-                  "word": "Prime Minister",
-                  "meaning": "首相"
-                },
-                {
-                  "word": "national flag",
-                  "meaning": "国旗"
-                },
-                {
-                  "word": "treasure",
-                  "meaning": "宝物"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "Saluting smartly, a boy asks what takes place at the Red Fort each Independence Day. How would you answer him?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "The Prime Minister hoists the national flag and addresses the nation from its ramparts."
-                },
-                {
-                  "id": "B",
-                  "textEn": "The President throws open the former royal treasury to the public for a single day."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Every school in Delhi holds its end-of-year examinations within the fort."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "smartly",
-                  "meaning": "きびきびと"
-                },
-                {
-                  "word": "hoists",
-                  "meaning": "掲げる"
-                },
-                {
-                  "word": "addresses the nation",
-                  "meaning": "国民に向けて演説する"
-                },
-                {
-                  "word": "ramparts",
-                  "meaning": "城壁"
-                },
-                {
-                  "word": "throws open",
-                  "meaning": "開放する"
-                },
-                {
-                  "word": "treasury",
-                  "meaning": "宝物庫"
-                }
-              ]
-            }
-          }
+          "difficulty": "easy"
         },
         {
           "id": "gt_delhi_red_fort_last_emperor_trial",
-          "questionEn": "A quiet student asks what happened in 1858 to the man who lived in this palace. What happened?",
+          "questionJa": "物静かな生徒が、この宮殿に住んでいた人物に1858年何が起きたのかを尋ねます。何が起きましたか？",
           "options": [
             {
               "id": "A",
-              "textEn": "He moved to a new palace in Agra and never came back."
+              "textJa": "アーグラの新しい宮殿へ移り、二度と戻らなかった。"
             },
             {
               "id": "B",
-              "textEn": "He gave the palace to his poet friends and became a teacher."
+              "textJa": "宮殿を詩人の友人たちに譲り、教師になった。"
             },
             {
               "id": "C",
-              "textEn": "The last Mughal emperor was put on trial by the British in his own palace."
+              "textJa": "最後のムガル皇帝が、自分の宮殿でイギリス側によって裁判にかけられた。"
             }
           ],
           "correctOptionId": "C",
-          "vocabularyJa": [
-            {
-              "word": "put on trial",
-              "meaning": "裁判にかけられた"
-            },
-            {
-              "word": "Mughal emperor",
-              "meaning": "ムガル皇帝"
-            },
-            {
-              "word": "British",
-              "meaning": "イギリス（側）の"
-            }
-          ],
           "hintJa": "1857年の大反乱のあと、この城の主は自分の家で、囚人として裁かれた。",
           "correctExplanationJa": "最後のムガル皇帝バハードゥル・シャー・ザファルは1858年、自分の住まいだったレッド・フォートで英国側の裁判にかけられ、ビルマへ追放されました。詩人としても知られています。",
           "incorrectExplanationJa": "1858年1月、最後のムガル皇帝バハードゥル・シャー・ザファルが、自分の住まいだったレッド・フォートで裁かれました。判決の後、ビルマへ追放されています。",
@@ -14264,87 +12733,7 @@
               "claimJa": "裁判は1858年1月27日から3月9日まで続き、皇帝はビルマへ追放された。"
             }
           ],
-          "difficulty": "medium",
-          "levels": {
-            "A2": {
-              "questionEn": "A quiet student asks a question. What happened in 1858 to the man who lived in this palace?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "He moved to a new palace in Agra and never came back."
-                },
-                {
-                  "id": "B",
-                  "textEn": "He gave the palace to his friends, who were poets, and became a teacher."
-                },
-                {
-                  "id": "C",
-                  "textEn": "The last Mughal emperor had a trial in his own palace. The British judged him."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "quiet",
-                  "meaning": "物静かな"
-                },
-                {
-                  "word": "poets",
-                  "meaning": "詩人"
-                },
-                {
-                  "word": "trial",
-                  "meaning": "裁判"
-                },
-                {
-                  "word": "judged",
-                  "meaning": "裁いた"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "A reserved student wonders what befell the palace's last resident in 1858. What was his fate?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "He withdrew to a new palace in Agra, never to return."
-                },
-                {
-                  "id": "B",
-                  "textEn": "He handed the palace over to his fellow poets and took up teaching."
-                },
-                {
-                  "id": "C",
-                  "textEn": "The British tried the last Mughal emperor in his very own palace."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "reserved",
-                  "meaning": "控えめな"
-                },
-                {
-                  "word": "befell",
-                  "meaning": "〜に降りかかった"
-                },
-                {
-                  "word": "resident",
-                  "meaning": "住人"
-                },
-                {
-                  "word": "fate",
-                  "meaning": "運命"
-                },
-                {
-                  "word": "withdrew",
-                  "meaning": "退いた"
-                },
-                {
-                  "word": "tried",
-                  "meaning": "裁判にかけた"
-                }
-              ]
-            }
-          }
+          "difficulty": "medium"
         }
       ]
     },
@@ -14352,40 +12741,25 @@
       "schemaVersion": 1,
       "id": "gt_delhi_special_station_quiz",
       "landmarkId": "delhi_new_delhi_station",
-      "englishLevel": "B1",
       "questions": [
         {
           "id": "gt_delhi_station_where_he_leads",
-          "questionEn": "The young man says the tourist ticket office inside the station is closed for repairs and a temporary office is across the road. Everything he says points to one action. What is it?",
+          "questionJa": "青年は、駅の中の観光客向けの切符売り場は工事で閉まっていて、臨時の窓口が道の向かいにあると言います。彼の話は、どれも一つの行動を指しています。それは何ですか。",
           "options": [
             {
               "id": "A",
-              "textEn": "Going into the station to check the board."
+              "textJa": "駅の中へ入って、掲示板を確かめる。"
             },
             {
               "id": "B",
-              "textEn": "Walking away from the station with him."
+              "textJa": "彼と一緒に、駅から離れて歩いていく。"
             },
             {
               "id": "C",
-              "textEn": "Calling the railway helpline about the train."
+              "textJa": "鉄道の電話相談に、列車のことを聞く。"
             }
           ],
           "correctOptionId": "B",
-          "vocabularyJa": [
-            {
-              "word": "repairs",
-              "meaning": "修理、工事"
-            },
-            {
-              "word": "temporary",
-              "meaning": "臨時の"
-            },
-            {
-              "word": "points",
-              "meaning": "（〜を）指す、示す"
-            }
-          ],
           "hintJa": "青年の話に出てきた場所を、順に思い出してみよう。",
           "correctExplanationJa": "駅の中の窓口は工事中、臨時の窓口は道の向かい、歩いて五分。青年の話は、どれも「駅を離れて、彼について行く」に行き着く。",
           "incorrectExplanationJa": "掲示板を見に行くことも、鉄道の電話相談に聞くことも、青年は勧めていない。 駅の中の窓口は工事中、臨時の窓口は道の向かい、歩いて五分。青年の話は、どれも「駅を離れて、彼について行く」に行き着く。",
@@ -14407,132 +12781,26 @@
               "claimJa": "ニューデリー駅で「列車は運休、上の階で取り直しを」と声をかけ、近くの路地の私設の旅行会社へ連れて行く手口がある。列車は普通に走っている（旅行ガイドの記述）。"
             }
           ],
-          "difficulty": "easy",
-          "levels": {
-            "A2": {
-              "questionEn": "The young man says the tourist ticket office in the station is closed for repairs. He says there is another office across the road. Everything he says leads to one action. What is it?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "Going into the station to look at the board."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Walking away from the station with him."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Calling the railway helpline about the train."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "repairs",
-                  "meaning": "修理、工事"
-                },
-                {
-                  "word": "across the road",
-                  "meaning": "道の向こうに"
-                },
-                {
-                  "word": "leads to",
-                  "meaning": "〜につながる"
-                },
-                {
-                  "word": "action",
-                  "meaning": "行動"
-                },
-                {
-                  "word": "helpline",
-                  "meaning": "相談電話"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "The young man insists that the tourist ticket office inside the station is shut for repairs and that a temporary office has been set up across the road. Every detail of his story steers you towards a single course of action. Which one?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "Entering the station to consult the departure board."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Leaving the station on foot in his company."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Ringing the railway helpline to enquire about the train."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "temporary",
-                  "meaning": "臨時の"
-                },
-                {
-                  "word": "steers",
-                  "meaning": "導く"
-                },
-                {
-                  "word": "course of action",
-                  "meaning": "行動の方針"
-                },
-                {
-                  "word": "consult",
-                  "meaning": "調べる"
-                },
-                {
-                  "word": "in his company",
-                  "meaning": "彼と一緒に"
-                },
-                {
-                  "word": "enquire",
-                  "meaning": "問い合わせる"
-                }
-              ]
-            }
-          }
+          "difficulty": "easy"
         },
         {
           "id": "gt_delhi_station_who_announces",
-          "questionEn": "Dubey made station announcements for thirty years. According to him, how does a station tell passengers about a cancelled train?",
+          "questionJa": "ドゥベイさんは三十年、駅の案内放送をしていました。彼によると、駅は列車の運休をどうやって乗客に知らせますか。",
           "options": [
             {
               "id": "A",
-              "textEn": "Staff wait outside the station and tell each passenger."
+              "textJa": "職員が駅の外で待ち、乗客一人ずつに知らせる。"
             },
             {
               "id": "B",
-              "textEn": "A travel office across the road keeps a list of cancelled trains."
+              "textJa": "道の向かいの旅行の事務所が、運休の列車の一覧を持っている。"
             },
             {
               "id": "C",
-              "textEn": "It makes announcements and updates the train information boards."
+              "textJa": "放送をして、列車の案内板の表示を更新する。"
             }
           ],
           "correctOptionId": "C",
-          "vocabularyJa": [
-            {
-              "word": "announcements",
-              "meaning": "放送、お知らせ"
-            },
-            {
-              "word": "passengers",
-              "meaning": "乗客"
-            },
-            {
-              "word": "cancelled",
-              "meaning": "運休になった、取り消された"
-            },
-            {
-              "word": "updates",
-              "meaning": "新しくする、更新する"
-            },
-            {
-              "word": "boards",
-              "meaning": "案内板、掲示板"
-            }
-          ],
           "hintJa": "手がかり帳の「元・案内放送係の話」を、もう一度読んでみよう。",
           "correctExplanationJa": "ドゥベイさんは、運休も遅れも、駅の構内放送と駅の掲示板で知らせると話していた。報道によれば、鉄道委員会は2024年、駅の旅客案内の表示板を全国列車照会システム（NTES）とつなぎ、正しい列車情報を出すよう各管区に指示している。ニューデリー駅の待合区画にも、構内放送の設備と電子の列車案内板がある（2026年、鉄道相の答弁）。",
           "incorrectExplanationJa": "ドゥベイさんは、駅の外で呼び止めて運休を告げる者は、自分の知るかぎり駅の者ではないと話していた。道の向かいの事務所も、話には出てこない。 ドゥベイさんは、運休も遅れも、駅の構内放送と駅の掲示板で知らせると話していた。報道によれば、鉄道委員会は2024年、駅の旅客案内の表示板を全国列車照会システム（NTES）とつなぎ、正しい列車情報を出すよう各管区に指示している。ニューデリー駅の待合区画にも、構内放送の設備と電子の列車案内板がある（2026年、鉄道相の答弁）。",
@@ -14554,128 +12822,26 @@
               "claimJa": "ニューデリー駅の待合区画には、構内放送の設備（PAS）と電子の列車案内板などがある（2026年3月、ラージヤ・サバーでの鉄道相の答弁）。"
             }
           ],
-          "difficulty": "easy",
-          "levels": {
-            "A2": {
-              "questionEn": "For thirty years, Dubey made the announcements at the station. He tells you how a station tells passengers about a cancelled train. How does it do it?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "Workers wait outside the station and tell each passenger."
-                },
-                {
-                  "id": "B",
-                  "textEn": "A travel office across the road has a list of cancelled trains."
-                },
-                {
-                  "id": "C",
-                  "textEn": "It makes announcements and changes the train information boards."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "announcements",
-                  "meaning": "放送、お知らせ"
-                },
-                {
-                  "word": "passengers",
-                  "meaning": "乗客"
-                },
-                {
-                  "word": "cancelled",
-                  "meaning": "運休になった"
-                },
-                {
-                  "word": "boards",
-                  "meaning": "案内板、掲示板"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "Dubey spent three decades making announcements at the station. According to him, how are passengers informed when a train has been cancelled?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "Staff are stationed outside the building to inform passengers one by one."
-                },
-                {
-                  "id": "B",
-                  "textEn": "A travel agency across the road maintains a record of cancelled services."
-                },
-                {
-                  "id": "C",
-                  "textEn": "The station broadcasts announcements and updates its train information boards."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "decades",
-                  "meaning": "10年間"
-                },
-                {
-                  "word": "informed",
-                  "meaning": "知らされる"
-                },
-                {
-                  "word": "stationed",
-                  "meaning": "配置された"
-                },
-                {
-                  "word": "maintains",
-                  "meaning": "保っている"
-                },
-                {
-                  "word": "services",
-                  "meaning": "（列車の）便"
-                },
-                {
-                  "word": "broadcasts",
-                  "meaning": "放送する"
-                }
-              ]
-            }
-          }
+          "difficulty": "easy"
         },
         {
           "id": "gt_delhi_station_auto_refund",
-          "questionEn": "The young man says you will not get your money back unless you go to the temporary office across the road. If your train is really cancelled and you have an e-ticket, what happens to the fare?",
+          "questionJa": "青年は、道の向かいの臨時窓口へ行かないとお金は戻らないと言います。e切符を持っていて、列車が本当に運休になったら、運賃はどうなりますか。",
           "options": [
             {
               "id": "A",
-              "textEn": "The railway refunds the fare automatically."
+              "textJa": "鉄道が運賃を自動で払い戻す。"
             },
             {
               "id": "B",
-              "textEn": "The fare is lost unless you rebook today."
+              "textJa": "今日のうちに振り替えないと、運賃はなくなる。"
             },
             {
               "id": "C",
-              "textEn": "Only an office across the road can give the fare back."
+              "textJa": "道の向かいの事務所だけが、運賃を返せる。"
             }
           ],
           "correctOptionId": "A",
-          "vocabularyJa": [
-            {
-              "word": "e-ticket",
-              "meaning": "電子切符（e切符）"
-            },
-            {
-              "word": "fare",
-              "meaning": "運賃"
-            },
-            {
-              "word": "refunds",
-              "meaning": "払い戻す"
-            },
-            {
-              "word": "automatically",
-              "meaning": "自動で"
-            },
-            {
-              "word": "rebook",
-              "meaning": "予約し直す、振り替える"
-            }
-          ],
           "hintJa": "切符を売ったのは鉄道。運休を決めるのも鉄道。",
           "correctExplanationJa": "インド鉄道の払い戻しの決まりでは、列車が運休になると、e切符の運賃は自動で払い戻される（2015年7月から）。払い戻しの申し込み（TDR）もいらない。本当の運休でも、道の向かいの事務所へ行く理由はない。旅行ガイドには、駅前で「窓口は閉まった」「道の向かいに移った」と言って、駅の中の外国人向け窓口へ行かせない手口が書かれている。",
           "incorrectExplanationJa": "運休のe切符は鉄道が自動で払い戻すので、今日のうちに振り替える必要も、駅の外の事務所へ行く必要もない。 インド鉄道の払い戻しの決まりでは、列車が運休になると、e切符の運賃は自動で払い戻される（2015年7月から）。払い戻しの申し込み（TDR）もいらない。本当の運休でも、道の向かいの事務所へ行く理由はない。旅行ガイドには、駅前で「窓口は閉まった」「道の向かいに移った」と言って、駅の中の外国人向け窓口へ行かせない手口が書かれている。",
@@ -14697,91 +12863,7 @@
               "claimJa": "ニューデリー駅では、客引きが上の階の外国人向け窓口へ行かせないよう、窓口は改装中で閉まっている、道の向かいに移った、などと言う（旅行ガイドの記述）。"
             }
           ],
-          "difficulty": "medium",
-          "levels": {
-            "A2": {
-              "questionEn": "The young man says you will not get your money back if you do not go to his office across the road. If your train is really cancelled and you have an e-ticket, what happens to your money?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "The railway gives you the money back. You do not have to do anything."
-                },
-                {
-                  "id": "B",
-                  "textEn": "You lose the money if you do not book again today."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Only an office across the road can give the money back."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "money back",
-                  "meaning": "払い戻し"
-                },
-                {
-                  "word": "e-ticket",
-                  "meaning": "電子切符（e切符）"
-                },
-                {
-                  "word": "railway",
-                  "meaning": "鉄道"
-                },
-                {
-                  "word": "book",
-                  "meaning": "予約する"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "The young man warns that you will forfeit your money unless you visit the temporary office across the road. If your train genuinely has been cancelled and you hold an e-ticket, what becomes of the fare?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "The railway refunds it automatically, with no action required on your part."
-                },
-                {
-                  "id": "B",
-                  "textEn": "It is forfeited unless you rebook on another train today."
-                },
-                {
-                  "id": "C",
-                  "textEn": "It can be recovered only through an office across the road."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "forfeit",
-                  "meaning": "失う、没収される"
-                },
-                {
-                  "word": "genuinely",
-                  "meaning": "本当に"
-                },
-                {
-                  "word": "fare",
-                  "meaning": "運賃"
-                },
-                {
-                  "word": "refunds",
-                  "meaning": "払い戻す"
-                },
-                {
-                  "word": "on your part",
-                  "meaning": "あなたの側で"
-                },
-                {
-                  "word": "rebook",
-                  "meaning": "予約し直す"
-                },
-                {
-                  "word": "recovered",
-                  "meaning": "取り戻される"
-                }
-              ]
-            }
-          }
+          "difficulty": "medium"
         }
       ]
     }

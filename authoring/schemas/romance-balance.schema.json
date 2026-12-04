@@ -24,90 +24,6 @@
     "difficulty": {
       "type": "object",
       "properties": {
-        "english": {
-          "type": "object",
-          "properties": {
-            "japanese": {
-              "type": "object",
-              "properties": {
-                "labelJa": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "descriptionJa": {
-                  "type": "string",
-                  "minLength": 1
-                }
-              },
-              "required": [
-                "labelJa",
-                "descriptionJa"
-              ],
-              "additionalProperties": false
-            },
-            "A2": {
-              "type": "object",
-              "properties": {
-                "labelJa": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "descriptionJa": {
-                  "type": "string",
-                  "minLength": 1
-                }
-              },
-              "required": [
-                "labelJa",
-                "descriptionJa"
-              ],
-              "additionalProperties": false
-            },
-            "B1": {
-              "type": "object",
-              "properties": {
-                "labelJa": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "descriptionJa": {
-                  "type": "string",
-                  "minLength": 1
-                }
-              },
-              "required": [
-                "labelJa",
-                "descriptionJa"
-              ],
-              "additionalProperties": false
-            },
-            "B2": {
-              "type": "object",
-              "properties": {
-                "labelJa": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "descriptionJa": {
-                  "type": "string",
-                  "minLength": 1
-                }
-              },
-              "required": [
-                "labelJa",
-                "descriptionJa"
-              ],
-              "additionalProperties": false
-            }
-          },
-          "required": [
-            "japanese",
-            "A2",
-            "B1",
-            "B2"
-          ],
-          "additionalProperties": false
-        },
         "economy": {
           "type": "object",
           "properties": {
@@ -193,7 +109,6 @@
         }
       },
       "required": [
-        "english",
         "economy"
       ],
       "additionalProperties": false

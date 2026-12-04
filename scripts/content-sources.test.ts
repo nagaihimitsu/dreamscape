@@ -114,7 +114,7 @@ describe("loadContentSources with journey layers", () => {
     journeyData(GT, { "battles/catalog.json": { schemaVersion: 1, battles: [{ id: "gt_battle" }] } });
     // The cities' data files join after the journey's, in the manifest's city order (jaipur before delhi).
     city(GT, "delhi", { catalogs: { "battles/catalog.json": { schemaVersion: 1, battles: [{ id: "delhi_battle" }] } },
-      quizzes: [{ id: "gt_q_b" }], exampleQuizzes: [{ id: "gt_q_a" }], tours: [{ id: "gt_tour" }] });
+      quizzes: [{ id: "gt_q_b" }], tours: [{ id: "gt_tour" }] });
     city(GT, "jaipur", { catalogs: { "battles/catalog.json": { schemaVersion: 1, battles: [{ id: "jaipur_battle" }] } } });
     write(`${GT}/cities/delhi/gt_delhi_fort.ink`, "fort");
     write(`${GT}/cities/delhi/posts.ink`, "posts");
@@ -155,11 +155,10 @@ describe("loadContentSources with journey layers", () => {
     const delhi = requireCity(sources, "delhi");
     expect([delhi.data, delhi.travel, delhi.settings, delhi.transit]).toEqual([{ id: "delhi" }, { cityId: "delhi" }, { hotelPlaceId: "hotel" }, undefined]);
     expect(() => requireCity(sources, "rome")).toThrow("都市 rome のデータファイル cities/rome/rome.data.json がありません");
-    // Quizzes (with the example flag) and tours, listed by ID then layer.
-    expect(sources.quizFiles.map((quiz) => [(quiz.data as { id: string }).id, quiz.example, displayPath(root, quiz.file)])).toEqual([
-      ["gt_q_a", true, `${GT}/cities/delhi/delhi.data.json`],
-      ["gt_q_b", false, `${GT}/cities/delhi/delhi.data.json`],
-      ["milano_q", false, `${MILANO}/cities/milano/milano.data.json`],
+    // Quizzes and tours, listed by ID then layer.
+    expect(sources.quizFiles.map((quiz) => [(quiz.data as { id: string }).id, displayPath(root, quiz.file)])).toEqual([
+      ["gt_q_b", `${GT}/cities/delhi/delhi.data.json`],
+      ["milano_q", `${MILANO}/cities/milano/milano.data.json`],
     ]);
     expect(sources.tourFiles.map((tour) => [tour.id, tour.layer])).toEqual([["gt_tour", "golden_triangle"]]);
     // A scenario's story ID is places/<file name>; a city folder's scenario knows its city, the journey's root scenario none.
@@ -187,7 +186,7 @@ describe("loadContentSources with journey layers", () => {
     expect(sources.catalogs["tourism/catalog.json"]).toEqual({
       value: { schemaVersion: 1, assets: [], landmarks: [], clues: [] }, provenance: { files: [], items: {}, keys: {}, values: {} },
     });
-    expect(sources.catalogs["learning/details.json"]!.value).toEqual({ schemaVersion: 1, questions: {} });
+    expect(sources.catalogs["learning/local-words.json"]!.value).toEqual({ schemaVersion: 1, words: [] });
   });
 
   it("finds the layer that owns a city, or that will hold a journey's new city", () => {

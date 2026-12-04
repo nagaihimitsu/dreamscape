@@ -7,12 +7,9 @@ import {
   quizSchema, responseProfileCatalogSchema,
 } from "../src/content/schemas";
 import { travelCatalogSchema, travelSettingsSchema } from "../src/content/travel-schemas";
-import { learningCatalogSchema } from "../src/content/learning-schema";
 import { albumImageSchema } from "../src/content/album-images";
 import { snsDataSchema } from "../src/content/sns";
 import { tourismCatalogSchema } from "../src/content/tourism-schemas";
-import { wordMeaningsSchema } from "../src/content/word-meanings";
-import { learningDetailsSchema } from "../src/content/learning-details";
 import { localWordsCatalogSchema } from "../src/content/local-words";
 import { journeySchema } from "../src/content/journey-schemas";
 import { shopCatalogSchema } from "../src/content/shop";
@@ -26,11 +23,7 @@ import { dialogueExpressionCatalogSchema } from "../src/content/dialogue-express
  * the title's start).
  */
 export const GAME_CHECKED_CATALOGS = {
-  "learning/word-meanings.json": wordMeaningsSchema,
-  "learning/details.json": learningDetailsSchema,
   "learning/local-words.json": localWordsCatalogSchema,
-  // In the journeys' parts (journeyParts), each question's translation with its journey.
-  "learning/translations.json": learningCatalogSchema,
   "battles/catalog.json": battleCatalogSchema,
   "progression/journey.json": journeySchema,
   "progression/story.json": storyStateCatalogSchema,

@@ -14,8 +14,6 @@ import { encounterEntryRulesSchema } from "../src/content/encounter-entry-rules"
 import { normalizeEncounterCatalog } from "../src/content/encounter-schemas";
 import { journeyCatalogSchema } from "../src/content/journey-catalog";
 import { journeySchema } from "../src/content/journey-schemas";
-import { learningDetailsSchema } from "../src/content/learning-details";
-import { learningCatalogSchema } from "../src/content/learning-schema";
 import { glossaryCatalogSchema } from "../src/content/glossary";
 import { localWordsCatalogSchema } from "../src/content/local-words";
 import { ownArtworkCatalogSchema } from "../src/content/own-artwork-schema";
@@ -27,7 +25,6 @@ import { prepareContentFixture } from "../src/content/test-fixtures";
 import { tourismCatalogSchema } from "../src/content/tourism-schemas";
 import { shopCatalogSchema } from "../src/content/shop";
 import { travelCatalogSchema, travelSettingsSchema } from "../src/content/travel-schemas";
-import { wordMeaningsSchema } from "../src/content/word-meanings";
 import { GENERATED_PUBLIC_DIRECTORY, JOURNEY_DATA_FILE, journeyDirectory, MIRROR_DIRECTORY, SAMPLE_JOURNEY_DIRECTORY, SAMPLE_JOURNEY_ID, type CatalogKind } from "./content-layout";
 import { buildContent } from "./content-pipeline";
 import { journeyCatalogOf, listFiles, loadContentSources, readJourneyManifests } from "./content-sources";
@@ -63,10 +60,7 @@ const runtimeSchemas = {
   // Read by content:build only (scripts/glossary-terms.ts writes what the game reads: generated/glossary.json).
   "glossary/terms.json": glossaryCatalogSchema,
   "journeys/catalog.json": journeyCatalogSchema,
-  "learning/details.json": learningDetailsSchema,
   "learning/local-words.json": localWordsCatalogSchema,
-  "learning/translations.json": learningCatalogSchema,
-  "learning/word-meanings.json": wordMeaningsSchema,
   // Read by content:build only (scripts/ambience-files.ts writes what the game reads: generated/ambience.json); each layer's play by layer.
   "presentation/ambience.json": mergedAmbienceCatalogSchema,
   "presentation/characters.json": characterCatalogSchema,
@@ -145,7 +139,7 @@ describe("journey folders", () => {
 
       const repositorySources = loadContentSources(repository);
       const storyIds = repositorySources.storyFiles.filter((story) => story.layer === "golden_triangle").map((story) => story.id);
-      const quizIds = repositorySources.quizFiles.filter((quiz) => quiz.layer === "golden_triangle" && !quiz.example)
+      const quizIds = repositorySources.quizFiles.filter((quiz) => quiz.layer === "golden_triangle")
         .map((quiz) => (quiz.data as { id: string }).id);
       expect(storyIds.length).toBeGreaterThan(0);
       expect(quizIds.length).toBeGreaterThan(0);
@@ -194,62 +188,8 @@ describe("journey folders", () => {
     }
   });
 
-  it("merges the English-note details of two journey folders, each question opening its own story", async () => {
-    // Test data (never shipped): one Golden Triangle question gets details and a learning story of its own.
-    const folder = journeyDirectory(root, "golden_triangle");
-    const dataFile = path.join(folder, JOURNEY_DATA_FILE);
-    const originalData = readFileSync(dataFile, "utf8");
-    const writeDetails = (details: unknown) => {
-      const data = JSON.parse(originalData);
-      data.catalogs["learning/details.json"] = details;
-      writeFileSync(dataFile, JSON.stringify(data));
-    };
-    const storyFolder = path.join(folder, "stories/learning");
-    mkdirSync(storyFolder, { recursive: true });
-    writeFileSync(path.join(storyFolder, "gt_english.ink"), [
-      'VAR player_name = ""', 'VAR heroine_name = ""', 'VAR topic = ""', "# speaker: heroine", "{",
-      '- topic == "gt_which_subject":', "    「世話をした人、Whoが主語だね。」", "    「だからdidは置かずに、looked afterがすぐ続くよ。」",
-      "- else:", "    「この英文のまとまりを一緒に見よう。」", "}", "-> END", "",
-    ].join("\n"));
-    const details = { schemaVersion: 1, questions: { gt_agra_fort_jahanara_care: {
-      storyId: "learning/gt_english",
-      summaryJa: "主語はWho。主語を尋ねる疑問文なのでdidは置かず、過去形のlooked afterが続く。",
-      segments: [{ textEn: "Who looked after Shah Jahan", meaningJa: "誰がシャー・ジャハーンの世話をしたか" }],
-      topics: [{
-        id: "gt_which_subject", category: "grammar", titleJa: "なぜdidがない？",
-        explanationJa: "主語はWho。主語を尋ねる疑問文なのでdidは置かず、過去形のlooked afterが続く。",
-        targetEn: "Who looked after Shah Jahan", exampleEn: "Who opened the window?", exampleJa: "誰が窓を開けましたか。",
-        sourceUrl: "https://dictionary.cambridge.org/grammar/british-grammar/questions-wh-questions", checkedAt: "2026-11-02",
-      }],
-    } } };
-    writeDetails(details);
-    try {
-      await expect(buildContent(root)).resolves.toBeDefined();
-      const merged = learningDetailsSchema.parse(mirror("learning/details.json"));
-      expect(Object.entries(merged.questions).map(([id, detail]) => [id, detail.storyId])).toEqual([
-        // The journeys in manifest order: India, then Milan.
-        ["gt_agra_fort_jahanara_care", "learning/gt_english"],
-        ["milano_last_supper_q1", "learning/milano_english"],
-        ["milano_last_supper_q2", "learning/milano_english"],
-        ["milano_last_supper_q3", "learning/milano_english"],
-      ]);
-      expect(Object.keys(generated("stories.json"))).toEqual(expect.arrayContaining(["learning/milano_english", "learning/gt_english"]));
-
-      // A question without its story stops the build, naming only that journey's file.
-      delete (details.questions.gt_agra_fort_jahanara_care as { storyId?: string }).storyId;
-      writeDetails(details);
-      const error = await buildContent(root, false).then(() => undefined, (caught: Error) => caught);
-      expect(error?.message.startsWith(`Invalid content in ${path.relative(root, dataFile)}:\n  - questions.gt_agra_fort_jahanara_care.storyId: `)).toBe(true);
-      expect((error?.cause as { issues: { path: PropertyKey[] }[] }).issues.map((issue) => issue.path))
-        .toEqual([["questions", "gt_agra_fort_jahanara_care", "storyId"]]);
-    } finally {
-      writeFileSync(dataFile, originalData);
-      rmSync(storyFolder, { recursive: true, force: true });
-    }
-  });
-
   // Every journey folder can be left out: catalogs only one journey provides
-  // (e.g. Milan's encounters or English-note details) become empty.
+  // (e.g. Milan's encounters) become empty.
   it.each(readJourneyManifests(repository).map((item) => item.id))("still builds and parses without %s", async (journeyId) => {
     const folder = journeyDirectory(root, journeyId);
     const aside = path.join(root, `removed-${journeyId}`);
