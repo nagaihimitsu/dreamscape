@@ -3,7 +3,7 @@ INCLUDE modules.ink
 
 // 宿の場所のファイル：到着とエピローグ（2026-11-10 に新しい書き方へ形を移した）
 
-// 到着。cities/<都市>.json の arrivalStoryId がこの knot を指す。
+// 到着。cities/<都市>/<都市>.data.json の city の arrivalStoryId がこの knot を指す。
 // 【3】足した札：カムラの段ボールのメモを受け取る
 // 旅の最初の場面は、この前の空港の場面（gt_delhi_inserts.ink の gt_delhi_arrive_hands。ロゴの前）。
 // 落花生の前振り（2026-11-23）：彼女が落花生を目で追う → カムラが一粒くれて「欲しいものは、欲しいと言いなさい」。
@@ -127,7 +127,7 @@ INCLUDE modules.ink
 せっかくなら全部回って、解いてみたいな。……ね、一緒に解いてくれる？
 -> END
 
-// エピローグ。progression/journey.json のフィナーレの epilogueStoryId がこの knot を指す。
+// エピローグ。フィナーレのエピソードの欄の epilogue_story がこの knot を指す。
 // 【3】足した札：アマンの結婚式の案内を受け取る
 === gt_delhi_epilogue ===
 # scene: epilogue

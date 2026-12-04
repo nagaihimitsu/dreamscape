@@ -4,7 +4,31 @@ INCLUDE modules.ink
 // レッド・フォートの場所のファイル（2026-11-10 に新しい書き方へ形を移した）。
 // バトル（対決）と都市フィナーレは、このファイルの最後の knot。
 
-// 観光案内。tourism/catalog.json の guideStoryId がこの knot を指す。
+::: landmark delhi_red_fort
+name: レッド・フォート
+description: 城門の奥の古い商店街で、遠足の中学生たちに英語の質問攻めにされる。
+image_asset: gt_img_delhi_red_fort
+battle: gt_delhi_main_red_fort_battle
+observation: false
+clues:
+:::
+
+::: episode gt_delhi_main_red_fort
+kind: episode
+landmark: delhi_red_fort
+battle: gt_delhi_main_red_fort_battle
+title: 質問は英語で
+description: レッド・フォートで、遠足の中学生たちに英語の質問攻めにされる。
+clear_title: 三十九人目の聞き手
+clear_description: 一年話さなかった少年が、最後の皇帝の話をした。引率の先生は、明日になればまた黙ると言った。それでも、聞いていた。
+:::
+
+::: person gt_delhi_red_fort_guide
+name: 案内の係員
+character: gt_delhi_red_fort_guide
+:::
+
+// 観光案内。
 === gt_delhi_red_fort_guide ===
 # scene: guide
 # background: gt_bg_delhi_red_fort
@@ -57,7 +81,19 @@ INCLUDE modules.ink
 ……見るだけ。見るだけです。まだ何も買ってません
 -> END
 
-// ───── バトル（本筋）。battles/catalog.json の gt_delhi_main_red_fort_battle の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
+::: battle gt_delhi_main_red_fort_battle
+title: 質問は英語で
+description: レッド・フォートの商店街で、遠足の中学生三十八人に英語の質問攻めにされる。一人だけ、ノートを開かない少年がいる。
+landmark: delhi_red_fort
+enemy_name: ニディ先生
+enemy_title: 一時間後のバスを守る引率教師
+enemy_description: 遠足の引率の先生。三十八人の生徒と、英語の宿題と、帰りのバスの時刻を背負っている。謝り慣れているが、一年話さない生徒のことも、ちゃんと数に入れている。
+quiz: gt_delhi_main_red_fort_quiz
+background: gt_bg_delhi_red_fort
+portrait: abstract
+:::
+
+// ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_delhi_main_red_fort_battle ===
 # scene: battle
 # background: gt_bg_delhi_red_fort
@@ -331,7 +367,31 @@ wrong: 1858年1月、最後のムガル皇帝バハードゥル・シャー・�
 バスへ向かう列の最後、ファイズがノートを胸に抱えて歩いていく。閉じたノートの端から、さっきの一行がはみ出していた。
 -> END
 
-// ───── 都市フィナーレ。battles/catalog.json の gt_delhi_finale_battle の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
+::: episode gt_delhi_finale
+kind: city_finale
+required_episodes: gt_delhi_main_red_fort gt_delhi_main_qutb_minar gt_delhi_main_humayun_tomb gt_delhi_main_jama_masjid
+epilogue_story: places/gt_delhi_hotel_hub.gt_delhi_epilogue
+battle: gt_delhi_finale_battle
+title: 月が落ちた通り
+description: デリー最後の日、カムラが姿を消した。暗号の地図を手がかりに、孫のアマンと夜の旧市街を捜す。
+clear_title: 六十年目の返事
+clear_description: 暗い城の中で、カムラは亡き夫に返事をした。連れてきたことを怒られたけれど、孫は隣に座り、話の続きを聞いた。
+:::
+
+::: battle gt_delhi_finale_battle
+title: 月が落ちた通り
+description: デリー最後の日、カムラが姿を消した。疑いの目を向ける孫と、彼女の残した暗号の地図を読み解き、夜の旧市街を捜す。
+scope: city_finale
+city: delhi
+enemy_name: アマン
+enemy_title: 祖母を連れ帰りたい孫
+enemy_description: カムラの孫。祖母の引っ越しと、数日後に迫った自分の結婚式の準備で、家族中の頼みごとを引き受けている。何も頼まない祖母の考えだけが、分からない。
+quiz: gt_delhi_finale_quiz
+background: gt_bg_delhi_red_fort
+portrait: abstract
+:::
+
+// ───── 都市フィナーレ。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_delhi_finale_battle ===
 # scene: battle
 # background: gt_bg_delhi_red_fort

@@ -14,6 +14,49 @@
 INCLUDE modules.ink
 -> DONE
 
+::: landmark mihon_coach_stop
+name: 見本の停留所
+description: 時計塔の下にある、乗合馬車の架空の停留所。地図の出来事はなく、街を出る前の推理クイズ（時点のクイズ）だけに使う。
+image_asset: smp_img_mihon_clock_tower
+battle: smp_mihon_special_b_coach
+observation: false
+clues: smp_obs_mihon_coach_bell smp_obs_mihon_coach_timetable smp_obs_mihon_coach_trough
+:::
+
+::: clue smp_obs_mihon_coach_bell
+landmark: mihon_coach_stop
+kind: document
+title: 夕方の鐘の合図
+description: 乗合馬車は塔の時計ではなく、夕方の鐘を合図に出る。（時計塔の鐘の下で、トーマに聞いた）
+:::
+
+::: clue smp_obs_mihon_coach_timetable
+landmark: mihon_coach_stop
+kind: document
+title: 色あせた時刻表
+description: 停留所の時刻表は色あせて、行き先の街の名前しか読めない。
+:::
+
+::: clue smp_obs_mihon_coach_trough
+landmark: mihon_coach_stop
+kind: document
+title: 馬の水桶
+description: 停留所の水桶は、毎朝いっぱいに満たされる。
+:::
+
+::: battle smp_mihon_special_b_coach
+title: 三時に出た馬車
+description: 街を出る前、時計塔の下の停留所で、切符売りのヨナが『馬車はもう出た』と言う。全3問のうち第2問は矛盾追及。地図には出ない時点のクイズ。
+landmark: mihon_coach_stop
+enemy_name: ヨナ
+enemy_title: 停留所の切符売り
+enemy_description: 停留所で馬車の札を出し入れして三十年。三時のまま止まった街を見ないで出ていく旅人を見送るのが、少しさみしい。
+quiz: smp_mihon_special_b_coach_quiz
+format: B
+background: smp_bg_mihon_clock_tower
+portrait: abstract
+:::
+
 === smp_mihon_special_b_coach ===
 # scene: battle
 # at: epilogue mihon

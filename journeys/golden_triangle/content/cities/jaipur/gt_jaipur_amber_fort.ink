@@ -4,7 +4,26 @@ INCLUDE modules.ink
 // アンベール城の場所のファイル（2026-11-10 に新しい書き方へ形を移した）。
 // バトル（対決）は、このファイルの最後の knot。
 
-// 観光案内。tourism/catalog.json の guideStoryId がこの knot を指す。
+::: landmark jaipur_amber_fort
+name: アンベール城
+description: 丘に沿って城壁が続く城。中庭の隅で、若い画家が極細の筆で城を描いている。
+image_asset: gt_img_jaipur_amber_fort
+battle: gt_jaipur_main_amber_fort_battle
+observation: false
+clues:
+:::
+
+::: episode gt_jaipur_main_amber_fort
+kind: episode
+landmark: jaipur_amber_fort
+battle: gt_jaipur_main_amber_fort_battle
+title: 写された絵
+description: アンベール城で買った絵と同じ印刷が、隣の店に並んでいた。
+clear_title: 裏に書かれた名前
+clear_description: 写したのは土産物屋の方だった。人前で疑ったことを、人前で取り消した。初めて自分のために買った絵の裏に、画家の名前が入った。
+:::
+
+// 観光案内。
 === gt_jaipur_amber_fort_guide ===
 # scene: guide
 # background: gt_bg_jaipur_amber_fort
@@ -49,7 +68,19 @@ INCLUDE modules.ink
 包みを大事そうに鞄にしまい、二人は門の方へ歩き出した。門の脇には、大きな土産物屋が口を開けている。
 -> END
 
-// ───── バトル（本筋）。battles/catalog.json の gt_jaipur_main_amber_fort_battle の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
+::: battle gt_jaipur_main_amber_fort_battle
+title: 写された絵
+description: アンベール城で買った細密画と同じ絵が、隣の土産物屋に三十枚並んでいた。疑いを向けた先の画家は、二枚を並べて見ろと言った。
+landmark: jaipur_amber_fort
+enemy_name: サリーム
+enemy_title: 中庭で八年描き続ける画家
+enemy_description: アンベール城の中庭に露店を出す細密画家。描く前に、その場所に何日も座る。説明書きは付けない。付けるなら、正しいことを書く。
+quiz: gt_jaipur_main_amber_fort_quiz
+background: gt_bg_jaipur_amber_fort
+portrait: abstract
+:::
+
+// ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 // 【3】頭の札（結果を初めて記録したとき1回当たる）。足した札：細密画を受け取り、細密画（-900）と印刷の写し（-300）の代金を払う。金額は案
 === gt_jaipur_main_amber_fort_battle ===
 # scene: battle

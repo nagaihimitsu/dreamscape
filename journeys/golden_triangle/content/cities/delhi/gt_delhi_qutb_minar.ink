@@ -4,7 +4,26 @@ INCLUDE modules.ink
 // クトゥブ・ミナールの場所のファイル（2026-11-10 に新しい書き方へ形を移した）。
 // バトル（対決）は、このファイルの最後の knot。
 
-// 観光案内。tourism/catalog.json の guideStoryId がこの knot を指す。
+::: landmark delhi_qutb_minar
+name: クトゥブ・ミナール
+description: 空へ伸びる塔の足もと、柵に囲まれた鉄の柱の前で、一人の父親が柵の高さを測っている。
+image_asset: gt_img_delhi_qutb_minar
+battle: gt_delhi_main_qutb_minar_battle
+observation: false
+clues:
+:::
+
+::: episode gt_delhi_main_qutb_minar
+kind: episode
+landmark: delhi_qutb_minar
+battle: gt_delhi_main_qutb_minar_battle
+title: 抱けない柱
+description: クトゥブ・ミナールの鉄柱の柵を、一人の父親がまたごうとしている。
+clear_title: 抱く代わりの話
+clear_description: 遠くから運ばれても立ち続けた鉄の柱の話を、父親は娘に持ち帰った。止めたのに、なぜか叱られた。
+:::
+
+// 観光案内。
 === gt_delhi_qutb_minar_guide ===
 # scene: guide
 # background: gt_bg_delhi_qutb_minar
@@ -52,7 +71,19 @@ INCLUDE modules.ink
 ……あの人、柵の高さ、測ってない？
 -> END
 
-// ───── バトル（本筋）。battles/catalog.json の gt_delhi_main_qutb_minar_battle の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
+::: battle gt_delhi_main_qutb_minar_battle
+title: 抱けない柱
+description: クトゥブ・ミナールの鉄柱の柵を、一人の父親がまたごうとしている。娘の試験のための、祖父の代からの願掛けだった。
+landmark: delhi_qutb_minar
+enemy_name: ラームキシャン
+enemy_title: 柵を越えたい理科の教師
+enemy_description: ウッタル・プラデーシュ州の町から、夜行バスで来た理科の教師。娘には、柱は魔法じゃないと教えた。それでも、泣いて頼まれた約束だけは、科学では片付けられない。
+quiz: gt_delhi_main_qutb_minar_quiz
+background: gt_bg_delhi_qutb_minar
+portrait: abstract
+:::
+
+// ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_delhi_main_qutb_minar_battle ===
 # scene: battle
 # background: gt_bg_delhi_qutb_minar

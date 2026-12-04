@@ -11,7 +11,7 @@ import { requireServedFile, servedFile } from "./public-assets";
 import path from "node:path";
 import { SAMPLE_JOURNEY_ID, type CatalogKind } from "./content-layout";
 import { exampleUrlCount } from "./sample-journey";
-import { displayPath, journeyFolderPath, parseCatalog as parseSourceCatalog, parseSourceFile, requireJourneyManifests, type ContentSources } from "./content-sources";
+import { displayPath, journeyFolderPath, parseCatalog as parseSourceCatalog, parseSourceFile, requireJourneyManifests, type ContentSources, isBlocksOnly } from "./content-sources";
 import { DEFAULT_BACKGROUND_ID } from "../src/content/default-background";
 import { authoringProfileOf } from "./journey-authoring";
 import { checkContentOwnership } from "./content-ownership";
@@ -850,7 +850,9 @@ export function validateContent(sources: ContentSources,
       dateCity: (dateId) => dates.find((date) => date.id === dateId)?.chapterId, cityExists: (cityId) => cities.some((city) => city.id === cityId),
       tourStep, shopCity: (shopId) => shopCatalog.shops.find((shop) => shop.id === shopId)?.cityId, folderCityId, journeyId: scenarioJourneyId,
     }));
-    if (!read.length) throw new Error(`A place file without scenes: ${storyLabel(file.storyId)} (give a knot the head tag # scene:)`);
+    // A file of registration blocks only (cities/<city>/<city>.ink, journey.ink; docs/16 stage 4c-2) has no scene.
+    if (!read.length && !story?.registrations.length)
+      throw new Error(`A place file without scenes: ${storyLabel(file.storyId)} (give a knot the head tag # scene:)`);
     placeEntries.push(...read.map((item) => item.entry));
     sceneNotes.push(...scenePlacementWarnings(read.map((item) => item.entry), storyLabel(file.storyId), folderCityId));
   }
@@ -1804,6 +1806,12 @@ export function validateContent(sources: ContentSources,
     sns: { schemaVersion: 1 as const, posts: sns.posts, images: sns.images, photoWith: sns.photoWith },
     cities: travels,
   });
+  // A file of registration blocks only is no story of the game: nothing names it, so it is not sent (nor its English version).
+  for (const story of sources.storyFiles)
+    if (isBlocksOnly(story)) {
+      delete stories[story.id];
+      delete storySources[story.id];
+    }
   return {
     stories,
     /** Each story's source as it was compiled (a place file's with its heads blanked) and whether it includes modules.ink: the English version compiles them again (scripts/english-build.ts). */

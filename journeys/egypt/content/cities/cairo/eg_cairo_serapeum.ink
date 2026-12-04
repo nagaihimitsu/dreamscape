@@ -25,7 +25,51 @@ INCLUDE modules.ink
 //   初演は1871年12月24日）、Wikipedia「Aida」（筋書きは「often attributed to」マリエット、異説あり。カイロの総督の歌劇場で初演。
 //   第4幕の終わりは、ラダメスが暗い地下の部屋に封じられ、そこにアイーダが隠れている。第2幕に行進曲）。返却本の箱・予定表・切符は、ゲームの架空【仮定】。
 
-// ───── 観光案内。tourism/catalog.json の guideStoryId がこの knot を指す。
+::: landmark cairo_serapeum
+name: セラペウム
+description: サッカラの砂の下の、聖なる牛アピスの墓の回廊。入口で、ドイツから来た女性が手帳をめくっている。
+image_asset: eg_img_cairo_saqqara
+battle: eg_cairo_special_c_serapeum
+observation: false
+clues: eg_clue_cairo_serapeum_flood eg_clue_cairo_serapeum_diary_lent eg_clue_cairo_serapeum_apis eg_clue_cairo_serapeum_coffins eg_clue_cairo_serapeum_mariette_grave
+:::
+
+::: clue eg_clue_cairo_serapeum_flood
+landmark: cairo_serapeum
+kind: document
+title: ブーラークの洪水
+description: 1878年、ナイルの水が、ブーラークの博物館にあふれた。マリエットがまだ本にしないまま置いていたメモと絵の多くが、そのとき失われた。
+:::
+
+::: clue eg_clue_cairo_serapeum_diary_lent
+landmark: cairo_serapeum
+kind: document
+title: 返されなかった日誌
+description: セラペウムの発掘の日誌の原本は、エジプト学者のウジェーヌ・グレボーが借りていった。返されることは、なかった。
+:::
+
+::: clue eg_clue_cairo_serapeum_apis
+landmark: cairo_serapeum
+kind: document
+title: アピスの牛
+description: この地下の回廊に葬られたのは、聖なる牛アピス。メンフィスの神プタハの化身とされ、アピスはいつも1頭だけだった。死ぬと手厚く葬られ、次のアピスが探された。
+:::
+
+::: clue eg_clue_cairo_serapeum_coffins
+landmark: cairo_serapeum
+kind: document
+title: 石の棺
+description: 回廊の脇の部屋に置かれた石の棺は、ふたを除いても、一つ約40トンある。
+:::
+
+::: clue eg_clue_cairo_serapeum_mariette_grave
+landmark: cairo_serapeum
+kind: document
+title: マリエットの墓
+description: マリエットは、生涯をかけて集めた品々のそばに葬られることを望んだ。いまはタハリールのエジプト考古学博物館の庭に眠る。
+:::
+
+// ───── 観光案内。
 // クイズの答え（マリエットが来た目的・砂から出たスフィンクスの頭）を先に言わない。彼女の問い「誰が、どうやって」で止める。
 === eg_cairo_serapeum_guide ===
 # scene: guide
@@ -50,7 +94,27 @@ INCLUDE modules.ink
 でも、上から見たら、ただの砂だったよね。こんな所、誰が、どうやって見つけたんだろう
 -> END
 
-// ───── 推理クイズC（証拠連結）。battles/catalog.json の eg_cairo_special_c_serapeum の storyId がこの knot を指す。
+::: story_battle eg_cairo_special_c_serapeum
+title: 日誌のない回廊
+description: サッカラの砂の下、聖なる牛の回廊の入口で、ドイツから来た女性が手帳の一節を探している。
+action_label: セラペウムへ行く
+:::
+
+::: battle eg_cairo_special_c_serapeum
+title: 日誌のない回廊
+description: セラペウムの地下の入口で、手帳を読みにくそうにしている女性に灯りを向ける。回廊を見つけた人の日誌を探しているという。
+landmark: cairo_serapeum
+enemy_name: ペトラ
+enemy_title: 元図書館の司書
+enemy_description: ドイツから一人で来た。正確で、出典を聞きたがる。返ってきた本に挟まっていた、知らない人の旅の予定表どおりに旅をしている。
+enemy_quote: 「その話、どこに書いてあるの？」
+quiz: eg_cairo_special_c_serapeum_quiz
+format: C
+background: eg_bg_cairo_serapeum
+portrait: abstract
+:::
+
+// ───── 推理クイズC（証拠連結）。
 // 地図に出る条件は頭の # when:（同じ台地のサッカラの本筋を先に終えた後。設計 2.5）。progression/journey.json の storyBattles に登録。
 // 出会い方は「灯りを貸す」：入口の内側で手帳を読みにくそうにしているペトラに、ヒロインが頼まれる前に携帯の灯りを向ける。
 // 第1問・第2問は入口で、第2問の後に回廊の奥の石の棺の前へ移って、主張と資料と第3問。資料は第2問の後に2枚をつなぐ。

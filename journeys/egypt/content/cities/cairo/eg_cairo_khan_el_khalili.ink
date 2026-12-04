@@ -10,7 +10,47 @@ INCLUDE modules.ink
 // 2026-11-30 の3回目で、店を真鍮の皿を打つ工房に替えた（この辺りに職人の工房が多い：観察 eg_obs_cairo_khan_el_khalili_shops）。
 // マフムードの「一人で店にいる昼は長い」、カリームの「言う相手がいない」も使わない（「実は寂しかった」型を使わない：REWRITE 2章）。
 
-// 観光案内。tourism/catalog.json の guideStoryId がこの knot を指す。
+::: landmark cairo_khan_el_khalili
+name: ハーン・ハリーリ
+description: 屋根のある路地に店が続く古い市場。真鍮の工房で、自分で値切ってみる。
+image_asset: eg_img_cairo_khan_el_khalili
+battle: eg_cairo_main_khan_el_khalili_battle
+clues: eg_obs_cairo_khan_el_khalili_shops eg_obs_cairo_khan_el_khalili_roof eg_obs_cairo_khan_el_khalili_alley
+order: guide battle observe
+:::
+
+::: clue eg_obs_cairo_khan_el_khalili_shops
+landmark: cairo_khan_el_khalili
+kind: hotspot
+title: 店先の飾り
+description: 市場の地区には、伝統工芸や土産物を作る職人と工房が多い。
+:::
+
+::: clue eg_obs_cairo_khan_el_khalili_roof
+landmark: cairo_khan_el_khalili
+kind: hotspot
+title: 屋根のある路地
+description: 16世紀のはじめ、スルタン・ガウリーは最初の隊商宿を壊して1511年に建て直し、そばに石の門を持つ市場を造った。今もその市場と二つの門が残る。
+:::
+
+::: clue eg_obs_cairo_khan_el_khalili_alley
+landmark: cairo_khan_el_khalili
+kind: hotspot
+title: 路地の奥
+description: 市場の名は、1380年代にここに隊商宿を建てたマムルークの厩舎長、ジャハルカス・アル＝ハリーリから。彼はファーティマ朝のカリフたちの墓所を壊して建てた。
+:::
+
+::: episode eg_cairo_main_khan_el_khalili
+kind: episode
+landmark: cairo_khan_el_khalili
+battle: eg_cairo_main_khan_el_khalili_battle
+title: 下がりすぎた値段
+description: ハーン・ハリーリの真鍮の工房で、自分で値切ってみる。
+clear_title: 逆の値切り
+clear_description: {heroine_name}が黙っているあいだに、マフムードの値段は仕入れより下がってしまった。その値で買うか、どうするか。決めたのは、彼女だった。
+:::
+
+// 観光案内。
 // 市場の下の墓（クイズ1）・宮殿の町（クイズ2）・カフェの客（クイズ3）は言わない。
 // 年配の旅行者の「聞いて、歩き去る」値切りを、彼女はここで見て覚える（本筋で、彼女がまねて引き返せなくなる伏線）。
 === eg_cairo_khan_el_khalili_guide ===
@@ -45,7 +85,20 @@ INCLUDE modules.ink
 どこかのアフワから、ラジオの歌が流れてくる。ミントの匂いと、甘い煙。
 -> END
 
-// ───── クイズ（本筋）。battles/catalog.json の eg_cairo_main_khan_el_khalili_battle の storyId がこの knot を指す。
+::: battle eg_cairo_main_khan_el_khalili_battle
+title: 下がりすぎた値段
+description: ハーン・ハリーリの真鍮の工房で、自分で値切ってみる。言葉に詰まって黙っただけなのに、主人の値段がどんどん下がっていく。
+landmark: cairo_khan_el_khalili
+enemy_name: マフムード
+enemy_title: 半値より下げたことのない真鍮の職人
+enemy_description: ひげが黒かったころから、市場で真鍮の皿を打っている。客が来ても槌を止めない。値切られても言い値の半分より下では売らないのが、路地での自慢。一度「ハラース」と言った値段は引っこめない。
+quiz: eg_cairo_main_khan_el_khalili_quiz
+background: eg_bg_cairo_khan_el_khalili
+portrait: abstract
+enemy_quote: 「言ったら、もう動かない」
+:::
+
+// ───── クイズ（本筋）。
 // 題「下がりすぎた値段」。型は REWRITE 3章の 4「正解したせいで困る」（値切りに勝ちすぎる）。
 // 出会い方：彼女が自分で工房を選び、壁に掛かった小皿を自分で一枚選び、自分で「カーム？」と聞く。マフムードは槌を打っていて、売り込まない。
 // マフムードの欲しいもの：若いころから言い値の半分より下げたことがない、という路地での評判を守ること（口上と見栄の人）。

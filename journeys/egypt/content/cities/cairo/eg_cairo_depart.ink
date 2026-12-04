@@ -104,6 +104,57 @@ INCLUDE modules.ink
 ナビールは台帳を閉じ、玄関の扉を、二人が出るまで押さえていた。
 -> END
 
+::: landmark cairo_ramses_station
+name: ラムセス駅とラムセス広場
+description: カイロの中央駅と、駅前の広場。広場には1955年から2006年まで、ラムセス2世の巨像が立っていた。
+image_asset: eg_img_cairo_gem
+battle: eg_cairo_special_b_ramses_station
+observation: false
+clues: eg_clue_cairo_ramses_moved_to_protect eg_clue_cairo_ramses_found_memphis eg_clue_cairo_night_trains_bashtil eg_clue_cairo_cairo_station_film
+:::
+
+::: clue eg_clue_cairo_ramses_moved_to_protect
+landmark: cairo_ramses_station
+kind: document
+title: 王の引っ越しの記録
+description: 2006年8月25日、駅前の像は、立てたまま一つの塊で、10時間かけてギザの台地の仮の置き場へ運ばれた。像はそこで修復を受け、2018年、400m先の大エジプト博物館の入口の大広間へ移った。
+:::
+
+::: clue eg_clue_cairo_ramses_found_memphis
+landmark: cairo_ramses_station
+kind: document
+title: メンフィスで見つかった王
+description: 像は1820年、古都メンフィスの近くのミト・ラヒーナで、6つに割れて見つかった。それから何十年も、そこに横たわっていた。
+:::
+
+::: clue eg_clue_cairo_night_trains_bashtil
+landmark: cairo_ramses_station
+kind: document
+title: 寝台列車の乗り場
+description: 南行きの寝台列車は、もうラムセス駅からは出ない。たいていの人は、新しい上エジプト駅（バシュティール）か、ギザ駅から乗る。寝台列車の切符の窓口は、今もラムセス駅にある。
+:::
+
+::: clue eg_clue_cairo_cairo_station_film
+landmark: cairo_ramses_station
+kind: document
+title: 映画『カイロ駅』
+description: 1958年、ユーセフ・シャヒーン監督のエジプト映画。カイロの駅で新聞を売る青年の話で、アラビア語の題は『バーブ・アル＝ハディード（鉄の門）』。
+:::
+
+::: battle eg_cairo_special_b_ramses_station
+title: 駅を見捨てた王
+description: 南へ発つ夜、上エジプト駅のホームで、新聞売りのムスタファが、二人を新聞記者と間違える。ラムセス駅の前に立っていた王は、駅を見捨てた、と言う。
+landmark: cairo_ramses_station
+enemy_name: ムスタファ
+enemy_title: 王の足もとの新聞売り
+enemy_description: 子どものころから、ラムセス駅前の広場で新聞を売ってきた。夜行が新しい駅へ移ったので、束を抱えてついてきた。王を駅へ返せという手紙を、十一年、自分の売る新聞に出し続けている。
+enemy_quote: 「夕刊、夕刊……」
+quiz: eg_cairo_special_b_ramses_station_quiz
+format: B
+background: eg_bg_cairo_station
+portrait: abstract
+:::
+
 // 【出発・初めて（2）ホーム】時点の推理クイズB「駅を見捨てた王」（拡張の設計 2.1）。題：王の足もとの新聞売り。
 // 4回目の書き直し（2026-11-30）：インド編の元放送係ドゥベイ（gt_delhi_lodhi_garden.ink。元鉄道員が二人のために昔の仕事を一度だけする）と
 //   重ならないよう、ムスタファを、子どものころからラムセス駅前の広場で新聞を売ってきた人にした【仮定】。今も現役で、夜行が新しい駅へ移ったので、

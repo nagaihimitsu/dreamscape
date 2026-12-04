@@ -4,7 +4,26 @@ INCLUDE modules.ink
 // アーグラ城の場所のファイル（2026-11-10 に新しい書き方へ形を移した）。
 // バトル（対決）は、このファイルの最後の knot。
 
-// 観光案内。tourism/catalog.json の guideStoryId がこの knot を指す。
+::: landmark agra_agra_fort
+name: アーグラ城
+description: 赤い城壁の奥に、遠くタージを望む八角形の塔。ツアーの一行から、一人だけ動かない老人がいる。
+image_asset: gt_img_agra_agra_fort
+battle: gt_agra_main_agra_fort_battle
+observation: false
+clues:
+:::
+
+::: episode gt_agra_main_agra_fort
+kind: episode
+landmark: agra_agra_fort
+battle: gt_agra_main_agra_fort_battle
+title: 大佐の座り込み
+description: アーグラ城の塔で、座り込む退役大佐の国際監視団に任命される。
+clear_title: 最前列の解説係
+clear_description: 座り込みの本当の理由は、言えない車酔い。大佐は見栄を守ったまま、最前列で窓の外の解説を引き受けた。
+:::
+
+// 観光案内。
 === gt_agra_agra_fort_guide ===
 # scene: guide
 # background: gt_bg_agra_agra_fort
@@ -57,7 +76,19 @@ INCLUDE modules.ink
 ……あの人、動かないね
 -> END
 
-// ───── バトル（本筋）。battles/catalog.json の gt_agra_main_agra_fort_battle の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
+::: battle gt_agra_main_agra_fort_battle
+title: 大佐の座り込み
+description: アーグラ城の八角形の塔で、ツアーを拒んで座り込む退役大佐の「国際監視団」に任命される。
+landmark: agra_agra_fort
+enemy_name: ドゥッガル大佐
+enemy_title: 塔から動かない元陸軍大佐
+enemy_description: 退役した陸軍大佐。命令される側を四十年やってきた、と言う。抗議の理由は立派に語るが、本当の理由だけは口にしない。
+quiz: gt_agra_main_agra_fort_quiz
+background: gt_bg_agra_agra_fort
+portrait: abstract
+:::
+
+// ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_agra_main_agra_fort_battle ===
 # scene: battle
 # background: gt_bg_agra_agra_fort

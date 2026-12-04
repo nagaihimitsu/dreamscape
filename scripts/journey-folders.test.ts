@@ -27,7 +27,7 @@ import { shopCatalogSchema } from "../src/content/shop";
 import { travelCatalogSchema, travelSettingsSchema } from "../src/content/travel-schemas";
 import { GENERATED_PUBLIC_DIRECTORY, JOURNEY_DATA_FILE, journeyDirectory, MIRROR_DIRECTORY, SAMPLE_JOURNEY_DIRECTORY, SAMPLE_JOURNEY_ID, type CatalogKind } from "./content-layout";
 import { buildContent } from "./content-pipeline";
-import { journeyCatalogOf, listFiles, loadContentSources, readJourneyManifests } from "./content-sources";
+import { journeyCatalogOf, listFiles, loadContentSources, readJourneyManifests, isBlocksOnly } from "./content-sources";
 
 // Acceptance tests of the journey-folder layout: a journey's content is the
 // content/ folder of its folder journeys/<journeyId>/, so adding, renaming or removing a folder is all it takes
@@ -138,7 +138,7 @@ describe("journey folders", () => {
       expect(journeyIds().find((item) => item.id === "gt_clone")?.status).toBe("available");
 
       const repositorySources = loadContentSources(repository);
-      const storyIds = repositorySources.storyFiles.filter((story) => story.layer === "golden_triangle").map((story) => story.id);
+      const storyIds = repositorySources.storyFiles.filter((story) => story.layer === "golden_triangle" && !isBlocksOnly(story)).map((story) => story.id);
       const quizIds = repositorySources.quizFiles.filter((quiz) => quiz.layer === "golden_triangle")
         .map((quiz) => (quiz.data as { id: string }).id);
       expect(storyIds.length).toBeGreaterThan(0);
@@ -170,7 +170,7 @@ describe("journey folders", () => {
         .map((journey) => expect.objectContaining(journey)));
       expect(parseMirror()).toContain("mihon");
       expect(mirror("romance/date_destinations.json").destinations.map((item: { id: string }) => item.id)).toContain("mihon_tower_square");
-      const sampleStories = loadContentSources(root).storyFiles.filter((story) => story.layer === SAMPLE_JOURNEY_ID).map((story) => story.id);
+      const sampleStories = loadContentSources(root).storyFiles.filter((story) => story.layer === SAMPLE_JOURNEY_ID && !isBlocksOnly(story)).map((story) => story.id);
       expect(sampleStories.length).toBeGreaterThan(0);
       expect(Object.keys(generated("stories.json"))).toEqual(expect.arrayContaining(sampleStories));
       expectAssembledImages(target);

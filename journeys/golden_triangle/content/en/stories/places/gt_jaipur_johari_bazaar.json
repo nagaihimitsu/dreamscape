@@ -2,327 +2,262 @@
   "schemaVersion": 1,
   "lines": [
     {
-      "who": "narrator",
       "ja": "ジョーハリー・バザールは、宝石商の通りだった。桃色のアーケードの下に、金と宝石の店が、ガラスの扉を並べている。",
       "en": "Johari Bazaar was a street of jewelers. Under a pink arcade, shops of gold and gems lined up their glass doors."
     },
     {
-      "who": "heroine",
       "ja": "どのお店も、まぶしすぎる……。値札、見るのも怖い",
       "en": "Every shop is too bright... I'm even scared to look at the price tags."
     },
     {
-      "who": "narrator",
       "ja": "アーケードの端に、一軒だけ、まるで色の洪水のような店があった。",
       "en": "At the end of the arcade, one shop looked like a flood of color."
     },
     {
-      "who": "narrator",
       "ja": "天井まで積み上げられた、ラックの腕輪。赤、緑、黄、桃色。",
       "en": "Lac bangles were stacked on racks all the way to the ceiling. Red, green, yellow, pink."
     },
     {
-      "who": "narrator",
       "ja": "小さなガラスや石がはめこまれて、裸電球の下で光っている。",
       "en": "Set with tiny pieces of glass and stone, they sparkled under a bare light bulb."
     },
     {
-      "who": "narrator",
       "ja": "店番の女性が、顔を上げた。",
       "en": "The woman minding the shop looked up."
     },
     {
-      "who": "gt_nasreen",
       "ja": "いらっしゃい。ナスリーンよ",
       "en": "Welcome. I'm Nasreen."
     },
     {
-      "who": "gt_nasreen",
       "ja": "腕輪は、夫と義理の弟が、近くの職人の路地で、小さな炉に向かって作ってるの。売るのは、女の仕事",
       "en": "My husband and his brother make the bangles at small furnaces in the craftsmen's alley nearby. Selling is women's work."
     },
     {
-      "who": "narrator",
       "ja": "彼女の足が、店の前で止まった。棚に伸ばしかけた手が、途中で止まる。",
       "en": "Her feet stopped in front of the shop. Her hand, reaching for a shelf, stopped halfway."
     },
     {
-      "who": "heroine",
       "ja": "デリーの、赤い城の商店街。腕輪の棚に手を伸ばしたとき、生徒さんたちの波が来たの、覚えてる？",
       "en": "At the shopping street by the Red Fort in Delhi. Do you remember when I reached for the bangle shelf and a wave of students came?"
     },
     {
-      "who": "heroine",
       "ja": "あのあと、結局、言いそびれちゃった。欲しいって",
       "en": "After that, I never got to say it. That I wanted them."
     },
     {
-      "who": "heroine",
       "ja": "……カムラさんに、欲しいものは欲しいと言いなさいって、言われたばっかりだったのに",
       "en": "...And Kamla had just told me to say what I want."
     },
     {
-      "who": "narrator",
       "ja": "この町の結婚式に出てきた、と{heroine_name}が話すと、ナスリーンの目が光った。",
       "en": "When {heroine_name} said she had been to a wedding in this city, Nasreen's eyes lit up."
     },
     {
-      "who": "narrator",
       "ja": "この町の結婚式に呼ばれた、と{heroine_name}が話すと、ナスリーンの目が光った。",
       "en": "When {heroine_name} said she had been invited to a wedding in this town, Nasreen's eyes lit up."
     },
     {
-      "who": "gt_nasreen",
       "ja": "結婚式？　あなた、花嫁さん？",
       "en": "A wedding? Are you the bride?"
     },
     {
-      "who": "heroine",
       "ja": "ち、違います！　ただの招待客です！",
       "en": "N-no! I'm only a guest!"
     },
     {
-      "who": "narrator",
       "ja": "アーグラの茶屋で新婚かと聞かれ、「今のところは」と付け足したのは、こちらだった。",
       "en": "At the tea stall in Agra, someone had asked if you two were newlyweds, and it was you who added, “For now.”"
     },
     {
-      "who": "heroine",
       "ja": "そこの『今のところは』の人。今、何か言おうとしたでしょ",
       "en": "You, the “for now” person. You were about to say something just now, weren't you?"
     },
     {
-      "who": "gt_nasreen",
       "ja": "招待客でも、腕輪は要るのよ。式が済んでも、この町じゃ、次の式がすぐ来るんだから",
       "en": "Even guests need bangles. In this city, when one wedding is over, the next one comes soon."
     },
     {
-      "who": "gt_nasreen",
       "ja": "招待客なら、なおさら。結婚式の腕輪は、女の人みんなの楽しみよ",
       "en": "If you're a guest, even more so. Wedding bangles are the joy of all the women."
     },
     {
-      "who": "narrator",
       "ja": "ナスリーンは棚から腕輪を一本取り、彼女の手首に合わせながら話してくれた。",
       "en": "Nasreen took a bangle from the shelf and held it to her wrist as she talked."
     },
     {
-      "who": "gt_nasreen",
       "ja": "昔ね、女神パールヴァティーがシヴァと結婚するとき、腕輪職人たちがラックの腕輪を作ったの",
       "en": "Long ago, when the goddess Parvati married Shiva, the bangle makers made lac bangles."
     },
     {
-      "who": "gt_nasreen",
       "ja": "それからずっと、花嫁や結婚した女の人は、ラックの腕輪で手首を飾るのよ",
       "en": "Ever since, brides and married women decorate their wrists with lac bangles."
     },
     {
-      "who": "gt_nasreen",
       "ja": "……言い伝えだけどね",
       "en": "...It's just a legend, though."
     },
     {
-      "who": "narrator",
       "ja": "腕輪を通すとき、ナスリーンは彼女の手を握り、指の付け根をぎゅっと寄せた。手を細くして、その上を滑らせるのだ。",
       "en": "When she slid the bangle on, Nasreen held her hand and pressed the base of her fingers tightly together. She made the hand thin, then slid the bangle over it."
     },
     {
-      "who": "heroine",
       "ja": "い、いたた……！　あ、入った。手首で、からんって鳴った",
       "en": "Ow, ow, ow...! Oh, it's on. It jingled on my wrist."
     },
     {
-      "who": "choice",
       "ja": "「赤が似合う」",
       "en": "“Red suits you.”"
     },
     {
-      "who": "gt_nasreen",
       "ja": "赤は、花嫁さんがよく選ぶ色ね",
       "en": "Red is the color brides often choose."
     },
     {
-      "who": "heroine",
       "ja": "……今それ、ちょっと困る。ほら、また花嫁さんって言われた",
       "en": "...That's a little hard for me right now. See, she called me a bride again."
     },
     {
-      "who": "heroine",
       "ja": "それ、分かってて言ったでしょ。……でも、似合うって言われたら、ちょっと迷う",
       "en": "You knew that when you said it, didn't you? ...But when you say it suits me, I start to wonder a little."
     },
     {
-      "who": "choice",
       "ja": "「君が選んで」",
       "en": "“You choose.”"
     },
     {
-      "who": "heroine",
       "ja": "……迷ってるの、見て分からない？　一緒に見てほしかったのに",
       "en": "...Can't you see I'm wondering? I wanted you to look with me."
     },
     {
-      "who": "narrator",
       "ja": "それでも彼女は、棚の前で長いこと迷ってから、桃色と橙色がまだらに混ざった一組を、自分で指さした。",
       "en": "Even so, she wondered in front of the shelf for a long time. Then she pointed by herself to a set mixed in patches of pink and orange."
     },
     {
-      "who": "narrator",
       "ja": "彼女は棚の前で、長いこと迷っていた。そして、桃色と橙色がまだらに混ざった一組を、自分で指さした。",
       "en": "She wondered in front of the shelf for a long time. Then she pointed by herself to a set mixed in patches of pink and orange."
     },
     {
-      "who": "heroine",
       "ja": "これ。夕方のジャイプールの色。この町に着いた日、窓から見た色だから",
       "en": "This one. The color of Jaipur in the evening. It's the color I saw from the window the day we arrived in this town."
     },
     {
-      "who": "choice",
       "ja": "「赤い城で買えなかった分、今日は二人で選ぼう」",
       "en": "“Let's choose together today, since we couldn't buy them at the Red Fort.”"
     },
     {
-      "who": "heroine",
       "ja": "……そう言われると、ちょっと恥ずかしい",
       "en": "...When you say it like that, it's a little embarrassing."
     },
     {
-      "who": "heroine",
       "ja": "言ってくれるんだ。あのとき、わたし、何にも言わなかったのに",
       "en": "You remembered. I said nothing at that time."
     },
     {
-      "who": "heroine",
       "ja": "じゃあ、一緒に選んで。でも、最後に決めるのは、わたしね",
       "en": "Then choose with me. But in the end, I decide."
     },
     {
-      "who": "narrator",
       "ja": "ナスリーンが値段を言うと、彼女は息を吸い、ナスリーンの目をまっすぐ見た。値切るのは、生まれて初めてらしい。",
       "en": "When Nasreen named the price, she took a breath and looked straight into Nasreen's eyes. It seemed to be her first time bargaining in her life."
     },
     {
-      "who": "heroine",
       "ja": "欲しいです。すごく、欲しいです。でも、もう少しだけ、安くなりませんか",
       "en": "I want them. I really want them. But could you make them just a little cheaper?"
     },
     {
-      "who": "gt_nasreen",
       "ja": "あはは！　欲しい、を先に言ったら、値切れないのよ",
       "en": "Ha ha! If you say you want them first, you can't bargain!"
     },
     {
-      "who": "heroine",
       "ja": "……カムラさんの教え、値切りには向いてなかった",
       "en": "...Kamla's lesson wasn't good for bargaining."
     },
     {
-      "who": "choice",
       "ja": "黙って、彼女の交渉を見守る",
       "en": "Watch her bargain in silence"
     },
     {
-      "who": "narrator",
       "ja": "彼女は何度か、助けを求めるようにこちらを振り返った。",
       "en": "Several times, she looked back at you as if asking for help."
     },
     {
-      "who": "narrator",
       "ja": "こちらが黙っていると、小さくため息をついて、ナスリーンに向き直った。",
       "en": "When you stayed quiet, she sighed a little and turned back to Nasreen."
     },
     {
-      "who": "gt_nasreen",
       "ja": "正直な人には、少しだけね",
       "en": "For an honest person, a little off."
     },
     {
-      "who": "gt_nasreen",
       "ja": "正直な人には、少しだけまけてあげる。今日だけよ",
       "en": "For an honest person, I'll take a little off. Only today."
     },
     {
-      "who": "heroine",
       "ja": "値切れた！　正直に言ったのに、値切れた",
       "en": "I got a discount! I was honest, and I still got a discount."
     },
     {
-      "who": "choice",
       "ja": "横から口を出して、値切りに加わる",
       "en": "Join in from the side and help bargain"
     },
     {
-      "who": "gt_nasreen",
       "ja": "あら、旦那さんが出てきた",
       "en": "Oh, the husband has appeared."
     },
     {
-      "who": "heroine",
       "ja": "わたしの交渉だったのに……。それに、旦那さんじゃないです",
       "en": "It was my negotiation... And he's not my husband."
     },
     {
-      "who": "gt_nasreen",
       "ja": "あら、旦那さんが出てきた。……いいわ、旦那さんに免じて、少しだけ",
       "en": "Oh, the husband has appeared. ...All right, for the husband's sake, a little off."
     },
     {
-      "who": "heroine",
       "ja": "旦那さんじゃないです……！　この旅で、もう何回目……",
       "en": "He's not my husband...! How many times has this been on this trip..."
     },
     {
-      "who": "choice",
       "ja": "「欲しいなら、値切らなくてもいいよ」",
       "en": "“If you want them, you don't have to bargain.”"
     },
     {
-      "who": "heroine",
       "ja": "……値切るのも、ちょっと楽しみだったのにな",
       "en": "...I was looking forward to bargaining a little, too."
     },
     {
-      "who": "heroine",
       "ja": "ううん。値切るのも、買い物のうちだから。でも、ありがとう",
       "en": "No. Bargaining is part of shopping. But thank you."
     },
     {
-      "who": "narrator",
       "ja": "ナスリーンは笑って、細い腕輪を一本、おまけに足した。",
       "en": "Nasreen laughed and added one thin bangle as a gift."
     },
     {
-      "who": "gt_nasreen",
       "ja": "旦那さんの分よ",
       "en": "That's for your husband."
     },
     {
-      "who": "narrator",
       "ja": "そう言って、こちらの手首にはめてくれた。",
       "en": "She said so and slipped it onto your wrist."
     },
     {
-      "who": "narrator",
       "ja": "代金を払うと、ナスリーンは腕輪を新聞紙で一組ずつ包み、紙袋に入れてくれた。",
       "en": "When you paid, Nasreen wrapped each set of bangles in newspaper and put them in a paper bag."
     },
     {
-      "who": "gt_nasreen",
       "ja": "割れやすいから、はめっぱなしにしない方がいいわ。はめるのは、特別な日だけ",
       "en": "They break easily, so don't leave them on all the time. Wear them only on special days."
     },
     {
-      "who": "narrator",
       "ja": "アーケードの下を歩くと、彼女の手首で、試しにはめたままの一本が小さく鳴った。一歩ごとに、からん、と。",
       "en": "As you walked under the arcade, the one bangle she had left on from the try-on jingled softly on her wrist. With every step, clink."
     },
     {
-      "who": "heroine",
       "ja": "音がする。歩くたびに。自分で選んで、自分で欲しいって言ったものの音",
       "en": "I can hear it. Every time I walk. The sound of something I chose myself and said I wanted myself."
     },
     {
-      "who": "heroine",
       "ja": "次は、値切る前に、欲しいって言わないようにする。ううん、やっぱり言う。言ってから、値切る",
       "en": "Next time, I won't say I want it before I bargain. No, I will say it after all. I'll say it, and then bargain."
     },
@@ -365,6 +300,30 @@
     {
       "ja": "一歩ごとに、からん",
       "en": "Clink, With Every Step"
+    },
+    {
+      "ja": "ジョーハリー・バザール",
+      "en": "Johari Bazaar"
+    },
+    {
+      "ja": "宝飾品や工芸品を扱う市場。",
+      "en": "A market of jewelry and crafts."
+    },
+    {
+      "ja": "宝石街の端の腕輪屋で、初めての値切り。デリーの赤い城で買えなかった腕輪の続き。",
+      "en": "At a bangle shop at the edge of the jewelry street, her first time bargaining. A sequel to the bangles she could not buy at the Red Fort in Delhi."
+    },
+    {
+      "ja": "自分で欲しいと言った音",
+      "en": "The Sound of Wanting It"
+    },
+    {
+      "ja": "宝石街の端の腕輪屋で、{heroine_name}は初めて値切り、欲しいものを欲しいと言った。歩くたびに、手首で小さな音がする。",
+      "en": "At a bangle shop at the edge of the jewelry street, {heroine_name} bargained for the first time and said she wanted what she wanted. With every step, her wrist makes a small sound."
+    },
+    {
+      "ja": "自分で選んで、欲しいと言って買った腕輪の、からんという音。",
+      "en": "The clink of a bangle she chose herself, asked for, and bought."
     }
   ]
 }

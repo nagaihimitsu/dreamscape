@@ -8,7 +8,61 @@ INCLUDE modules.ink
 // ダリアは案内では名前のない「ガイド」（# unnamed）、本筋の冒頭で名乗る脇役（# speaker: eg_dalia）。上司ファトヒは無線の声だけ。
 // スフィンクスの足もとまで近づけるかは未確認（カイロ README）なので、見物の台から石板が見える、までにした。
 
-// 観光案内。tourism/catalog.json の guideStoryId がこの knot を指す。
+::: landmark cairo_great_sphinx
+name: 大スフィンクス
+description: （仮）大スフィンクスを訪ねる。
+image_asset: eg_img_cairo_great_sphinx
+battle: eg_cairo_main_great_sphinx_battle
+clues: eg_obs_cairo_great_sphinx_nose eg_obs_cairo_great_sphinx_beard eg_obs_cairo_great_sphinx_erosion eg_obs_cairo_great_sphinx_khafre_casing eg_clue_cairo_stele_broken
+order: guide battle observe
+:::
+
+::: clue eg_obs_cairo_great_sphinx_nose
+landmark: cairo_great_sphinx
+kind: hotspot
+title: 欠けた鼻
+description: スフィンクスの顔には鼻がない。鼻の付け根と鼻の下に、棒かのみを打ち込んだ跡が残る。わざと壊されたらしい。
+:::
+
+::: clue eg_obs_cairo_great_sphinx_erosion
+landmark: cairo_great_sphinx
+kind: hotspot
+title: 削れた首と胴
+description: 頭は固い石の層から彫られて形が残ったが、胴の中ほどはまわりより柔らかい石なので、風と砂で大きく削れた。同じ一つの岩でも、層ごとに傷み方が違う。
+:::
+
+::: clue eg_obs_cairo_great_sphinx_khafre_casing
+landmark: cairo_great_sphinx
+kind: hotspot
+title: 頂上の白い化粧石
+description: 後ろのカフラー王のピラミッドは、上の三分の一ほどに、表面を覆っていた化粧石が残る。下の化粧石がいつ剥がされたかは分かっていない。
+:::
+
+::: clue eg_clue_cairo_stele_broken
+landmark: cairo_great_sphinx
+kind: document
+title: 割れた後半
+description: スフィンクスの前脚の間に立つ夢の碑文は、後半が割れて失われている。読めるのは、王子の夢に現れた神の言葉の途中まで。――見物の台で、ガイドのダリアに聞いた。
+:::
+
+::: clue eg_obs_cairo_great_sphinx_beard
+landmark: cairo_great_sphinx
+kind: hotspot
+title: ひげのないあご
+description: あごの下には、もとはひげが付いていた。前脚の間で見つかったひげのかけらの一部は、いまロンドンの大英博物館にある。
+:::
+
+::: episode eg_cairo_main_great_sphinx
+kind: episode
+landmark: cairo_great_sphinx
+battle: eg_cairo_main_great_sphinx_battle
+title: 砂を払え
+description: 見物の台で、ガイドが団体に三分の説明をしている。前脚の間の石板には、王子が見た夢が彫ってあるという。
+clear_title: 続きは、わたしのものではない
+clear_description: 夢の碑文の後半は、割れて読めない。日陰でまどろんだとき、像は三つのなぞを出し、続きは自分のものではないと言った。
+:::
+
+// 観光案内。
 // 事実：第18王朝にスフィンクスは地平線のホルス（ホルエムアケト）と見なされた（観光・考古省）。頭と胴の傷み方の違いは観察（eg_obs_cairo_great_sphinx_erosion）に任せ、
 // ここでは彼女の目に入ったこととして言うだけにした。なぞなぞ（神の頼み・石板の前の仕事・誰にも確かめられないこと）の答えは言わない。
 === eg_cairo_great_sphinx_guide ===
@@ -55,7 +109,20 @@ INCLUDE modules.ink
 顔だけ、きれいに残ってるね。……ねえ、あの前の団体。ちょっとだけ、説明を聞いてみない？
 -> END
 
-// ───── 本筋。battles/catalog.json の eg_cairo_main_great_sphinx_battle の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
+::: battle eg_cairo_main_great_sphinx_battle
+title: 砂を払え
+description: 見物の台の壁の陰でまどろむと、声が三つのなぞを出す。
+landmark: cairo_great_sphinx
+enemy_name: スフィンクス
+enemy_title: ギザの台地に横たわる像
+enemy_description: 夢の中で、三つのなぞを出す。前脚の間の石の後半に何が書いてあったかは、自分も覚えていない。
+enemy_quote: 「問おう。三つだけ」
+quiz: eg_cairo_main_great_sphinx_quiz
+background: eg_bg_cairo_great_sphinx
+portrait: abstract
+:::
+
+// ───── 本筋。1本の流れ（「::: quiz」の欄でクイズ）。
 // 1 冒頭（ダリア、脇役）：彼女が「割れた後半には何て書いてあったんですか」と台本にない質問をする。後の場面が頼る3つだけを残す：
 //   上司ファトヒの無線「次の場所まで、あと何分だ」（フィナーレの「あ。あの無線の声」）、
 //   「続きを想像するなら、王家の谷へ」（王家の谷の「ダリアさんが言ってた谷だ」。谷を先に回っていれば、墓が開いていなかった一言）、

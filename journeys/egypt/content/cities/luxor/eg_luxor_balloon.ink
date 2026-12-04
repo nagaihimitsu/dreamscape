@@ -1,6 +1,29 @@
 INCLUDE modules.ink
 -> DONE
 
+::: destination luxor_balloon
+name: 熱気球の発着場
+description: 西岸の発着場から、日の出のころ熱気球が飛び立つ。空から、神殿や王家の谷のある西岸の山並みを見渡せる。
+background: eg_bg_luxor_balloon
+:::
+
+::: date eg_luxor_date_balloon
+kind: normal
+title: 死者の岸の上の朝
+description: まだ暗いうちに西岸へ渡り、夜明けの気球に乗る。操縦士は、確認を声に出して数える人。
+clear_title: 五、全員、無事
+clear_description: 死者の岸の上から、東に日が生まれるのを見た。下に見えた神殿も谷も、指でつまめそうなほど小さかった。
+destination: luxor_balloon
+background: eg_bg_luxor_balloon
+choice_count: 2
+effect_count: 2
+:::
+
+::: memory eg_luxor_date_balloon_memory
+title: 死者の岸の上の朝
+description: まだ暗い原っぱで鳴った火と、数える声。西の岸の上から、東に日が生まれた。
+:::
+
 // 夜明けの熱気球のデート（2026-11-29、単位7b）。噛み合いの選択は2回。
 // ゲームの一日は9:00に始まるので、夜（time night）に始めるデートにし、前の夜の宿から書き出して、夜明けを地の文で書く
 // （上の帯の時計と場面の時刻がずれるのは、2026-11-29 のメインの会話の判断で認めた）。彼女の台詞で時刻を言わない。

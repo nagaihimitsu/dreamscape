@@ -15,6 +15,21 @@ INCLUDE modules.ink
 //   ask_her     800・trust +1（彼女が自分で「白がいい」と言う）
 //   think_later 「また今度」
 
+::: shop eg_luxor_cloth_shop
+name: 市場の布屋
+description: ルクソールの市場の奥の、布の棚でできた細い店。主人は値段より先に、布の重さを言う。
+heroine_line: わたしの背より高い棚に、布がぎっしり。……奥まで、ずっと布だね
+outfits: eg_galabeya_white
+:::
+
+::: outfit eg_galabeya_white
+costume: salwar_kameez_01
+name: 白い綿のガラベーヤ
+description: エジプトの国民服とされる、ゆったりした長い服。白い綿の一着で、首回りに同じ白い糸の細かな刺繍が入っている。
+price: 900
+bought_line: 白って、汚したらどうしようって思っちゃう。……でも、今日は汚してもいい日にする
+:::
+
 // 初めて店に入ったときだけ。この後に、交渉の場面（eg_luxor_cloth_shop_haggle）が続く。
 === eg_luxor_cloth_shop_intro ===
 # scene: talk

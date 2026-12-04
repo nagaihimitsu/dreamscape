@@ -83,7 +83,32 @@ INCLUDE modules.ink
 ね、入ろう。……「姉さん」って、誰のことだろう
 -> END
 
-// ───── ルクソールのフィナーレ。battles/catalog.json の eg_luxor_finale_battle の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
+::: episode eg_luxor_finale
+kind: city_finale
+when: episode eg_luxor_main_karnak
+when: episode eg_luxor_main_valley_of_kings
+epilogue_story: places/eg_luxor_hotel.eg_luxor_epilogue
+battle: eg_luxor_finale_battle
+title: おうちまで
+description: 初めてユースフの馬車に乗って、町の真ん中のルクソール神殿へ。案内は、急いで家に帰りたい彼の姉、ザイナブ。
+clear_title: 鳩が冷めないうちに
+clear_description: 夢の碑文の王は、息子の物語の中で、神さまに姿を貸していた。「おうちまで」は、宿のつもりだった。ユースフの家では、朝から鳩が詰められていた。
+:::
+
+::: battle eg_luxor_finale_battle
+title: おうちまで
+description: 初めてユースフの馬車でルクソール神殿へ。門で、神殿の係をしている彼の姉ザイナブに預けられる。ザイナブは、今日は早く帰りたい。
+scope: city_finale
+city: luxor
+enemy_name: ザイナブ
+enemy_title: ルクソール神殿の係の人
+enemy_description: ユースフの姉。この神殿のことなら、いくらでも話せる。いくらでも話してしまうので、急ぐ日は困る。
+quiz: eg_luxor_finale_quiz
+background: eg_bg_luxor_temple
+portrait: abstract
+:::
+
+// ───── ルクソールのフィナーレ。1本の流れ（「::: quiz」の欄でクイズ）。
 // 題「おうちまで」。相手はユースフの姉ザイナブ（27）。ルクソール神殿の係。脇：門の係（年配の同僚）。
 // 反転の型：18「約束の取り違え」＋ 9「時間切れ」。クイズが動かすのは「時間」。
 // - ザイナブの欲しいもの：今日は早く帰りたい。弟が「外国のお客さん」を家に呼んだと、たった今、母から電話があり、母は鳩を買いに走った（招きは神殿の前で決まったばかり）。

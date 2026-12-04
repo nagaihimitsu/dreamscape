@@ -2,148 +2,136 @@
   "schemaVersion": 1,
   "lines": [
     {
-      "who": "narrator",
       "ja": "サン・サティロ教会。祭壇の奥を見た彼女が「あれ」と言い、すぐ自分の口を押さえた。",
       "en": "San Satiro church. She looked deep behind the altar, said “Huh?”, and quickly covered her mouth."
     },
     {
-      "who": "heroine",
       "ja": "わたし、先に気づいちゃったかも。答えを言うのと、びっくりする顔を見るの、いま迷ってます",
       "en": "I think I noticed it first. Should I tell you the answer, or watch your surprised face? I can't decide."
     },
     {
-      "who": "narrator",
       "ja": "彼女は目だけで、こちらがどこを見たか確かめた。",
       "en": "With just her eyes, she checked where you were looking."
     },
     {
-      "who": "narrator",
       "ja": "彼女は反対側から身を寄せて、同じ見え方になる位置を探った。",
       "en": "She leaned in from the other side, looking for the spot where it would look the same."
     },
     {
-      "who": "choice",
       "ja": "「顔なら見せてあげる」",
       "en": "“I'll show you my surprised face, then.”"
     },
     {
-      "who": "heroine",
       "ja": "演技しなくていいよ。ほんとに驚くところが見たいんだから",
       "en": "You don't have to act. I want to see you really surprised."
     },
     {
-      "who": "heroine",
       "ja": "まだ何も見てないのにその顔は早い。こっち、一歩だけ来て",
       "en": "You haven't seen anything yet. That face is too early. Come here, just one step."
     },
     {
-      "who": "choice",
       "ja": "「気づいた人の声で聞きたい」",
       "en": "“I want to hear it from the one who noticed.”"
     },
     {
-      "who": "heroine",
       "ja": "言うと一瞬で終わっちゃう。わたしに五秒だけ我慢させて",
       "en": "If I say it, it's over in a second. Let me hold it in for just five seconds."
     },
     {
-      "who": "heroine",
       "ja": "えへへ。奥行きがあるように見えて、横に寄ると景色が薄くなるの",
       "en": "Hehe. It looks deep, but when you move to the side, the view goes flat."
     },
     {
-      "who": "choice",
       "ja": "「どこに立てばいい？」",
       "en": "“Where should I stand?”"
     },
     {
-      "who": "heroine",
       "ja": "うーん、案内しすぎたらわたしが答えちゃう。好きに歩いてみて",
       "en": "Hmm, if I guide you too much, I'll give away the answer. Walk around however you like."
     },
     {
-      "who": "heroine",
       "ja": "ここ。靴一足ぶんだけ横へ。あっ、今の眉、ちゃんと見たよ",
       "en": "Here. Just one shoe to the side. Oh, I saw your eyebrows just now."
     },
     {
-      "who": "narrator",
       "ja": "祭壇のすぐ裏は道路で、奥へ広げる場所がなかった。その足りない奥行きを、遠近法が補っている。",
       "en": "Right behind the altar was a street. There was no room to build back. Perspective made up for the missing depth."
     },
     {
-      "who": "narrator",
       "ja": "二人は互いのいた場所を入れ替わった。",
       "en": "The two of you switched places."
     },
     {
-      "who": "heroine",
       "ja": "奥に見える天井、漆喰で作られた見せかけなんだって。正面からだと気づかなかった",
       "en": "They say the ceiling you see in the back is fake, made of plaster. I didn't notice from the front."
     },
     {
-      "who": "heroine",
       "ja": "秘密を知る前に戻れたら、今度は何を見る？",
       "en": "If you could go back to before you knew the secret, what would you look at this time?"
     },
     {
-      "who": "choice",
       "ja": "「最初に君が口を押さえたところ」",
       "en": "“The moment you covered your mouth.”"
     },
     {
-      "who": "heroine",
       "ja": "今日はちゃんと建物も見て。わたし、一緒に見たくて誘ったの",
       "en": "Look at the building properly today, too. I asked you here because I wanted to see it together."
     },
     {
-      "who": "heroine",
       "ja": "そこ見てたの？　教会よりわたしが分かりやすかったの、ちょっと悔しい",
       "en": "You were watching that? It's a little annoying that I was easier to read than the church."
     },
     {
-      "who": "choice",
       "ja": "「正面から、もう一度だまされる」",
       "en": "“Get fooled again, from the front.”"
     },
     {
-      "who": "heroine",
       "ja": "一度知った後の違和感も楽しいよ。そこは残しておきたい",
       "en": "The strange feeling after you know is fun too. I want to keep that."
     },
     {
-      "who": "heroine",
       "ja": "ついてく。二度目もだませたら、向こうの圧勝だね",
       "en": "I'll come with you. If it fools us twice, the church gets the last laugh."
     },
     {
-      "who": "choice",
       "ja": "「別々に見てから話したい」",
       "en": "“Let's look on our own first, then talk.”"
     },
     {
-      "who": "heroine",
       "ja": "次は隣にいてほしいな。今の顔、わたしももう一回見たい",
       "en": "Next time I want you next to me. I want to see that face of yours again, too."
     },
     {
-      "who": "heroine",
       "ja": "それ、やってみよう。わたしが先に答えそうになったら指一本ね",
       "en": "Let's try that. If I start to say the answer first, hold up one finger."
     },
     {
-      "who": "narrator",
       "ja": "靴一足ぶんの距離を、今度は二人とも動かさなかった。",
       "en": "This time, neither of you moved from that one-shoe space."
     },
     {
-      "who": "narrator",
       "ja": "戻った正面には、さっきと同じ奥行きがあった。仕組みを知っても、目は少しだけ言うことをきかない。",
       "en": "Back at the front, the depth was the same as before. Even when you know the trick, your eyes don't quite listen."
     },
     {
       "ja": "一歩ぶんの秘密",
       "en": "A Secret One Step Wide"
+    },
+    {
+      "ja": "サン・サティロ教会",
+      "en": "San Satiro church"
+    },
+    {
+      "ja": "奥行きの不思議な祭壇を、横からも眺める。",
+      "en": "Look at the altar with its strange depth, from the side too."
+    },
+    {
+      "ja": "サン・サティロ教会で、初めて気づく瞬間を誰のものにするか。",
+      "en": "At San Satiro church, who gets the moment of noticing it first?"
+    },
+    {
+      "ja": "二人で立ち位置を取り替えた。",
+      "en": "The two of you swapped places."
     }
   ]
 }

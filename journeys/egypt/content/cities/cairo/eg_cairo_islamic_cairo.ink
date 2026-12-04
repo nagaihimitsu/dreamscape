@@ -64,7 +64,47 @@ INCLUDE modules.ink
 二人は、見上げるほど高い門をくぐった。
 -> END
 
-// 観光案内。tourism/catalog.json の guideStoryId がこの knot を指す。
+::: landmark cairo_islamic_cairo
+name: イスラーム地区
+description: 城塞の真下のスルタン・ハサン・モスクと、千年の学びの場アズハル・モスク。門の前で、学生の電話の祖母と話す。
+image_asset: eg_img_cairo_islamic_cairo
+battle: eg_cairo_main_islamic_cairo_battle
+clues: eg_obs_cairo_islamic_cairo_minaret eg_obs_cairo_islamic_cairo_dome eg_obs_cairo_islamic_cairo_roofline
+order: guide battle observe
+:::
+
+::: clue eg_obs_cairo_islamic_cairo_minaret
+landmark: cairo_islamic_cairo
+kind: hotspot
+title: 高い方のミナレット
+description: ミナレットは4本の計画だった。1361年、工事中の1本が倒れ、下の学校の子どもを含む約300人が亡くなり、残りは建てられなかった。今ある高い方は、マムルーク建築でいちばん高い。
+:::
+
+::: clue eg_obs_cairo_islamic_cairo_dome
+landmark: cairo_islamic_cairo
+kind: hotspot
+title: 霊廟のドーム
+description: ドームの下は霊廟。スルタン・ハサンはモスクの完成前に殺され、遺体は見つからなかった。ここに眠るのは、幼い二人の息子。
+:::
+
+::: clue eg_obs_cairo_islamic_cairo_roofline
+landmark: cairo_islamic_cairo
+kind: hotspot
+title: 屋上の縁
+description: モスクは城塞の真下にある。争いが起きるたび、反乱者は屋上に上がって城塞へ撃ちかけた。1391年には入口の階段が壊され、扉がふさがれた。
+:::
+
+::: episode eg_cairo_main_islamic_cairo
+kind: episode
+landmark: cairo_islamic_cairo
+battle: eg_cairo_main_islamic_cairo_battle
+title: スープの門
+description: アズハル・モスクの門の前で、学生の電話の向こうの祖母に、門の名前を話す。
+clear_title: 教わっていた電話
+clear_description: 孫に教わるはずの祖母は、門の話を孫よりよく知っていた。「今日はよく話したね」。電話は、それだけで切れた。
+:::
+
+// 観光案内。
 // 中では彼女が自分から少し距離をあける（# stand: apart。設計 3章）。棺の主・ミナレットの話はクイズで問うので、ここでは言わない。
 === eg_cairo_islamic_cairo_guide ===
 # scene: guide
@@ -110,7 +150,19 @@ INCLUDE modules.ink
 道の先、アズハル・モスクのほうへ歩き出すと、彼女はまた、隣に並んだ。
 -> END
 
-// ───── クイズ（本筋）。battles/catalog.json の eg_cairo_main_islamic_cairo_battle の storyId がこの knot を指す。
+::: battle eg_cairo_main_islamic_cairo_battle
+title: スープの門
+description: アズハル・モスクの門の前で、村の祖母と電話で話す学生に頼まれる。外国の人に、この門がどう見えるか聞いてほしい、と。
+landmark: cairo_islamic_cairo
+enemy_name: アマル
+enemy_title: 毎晩、祖母に電話する学生
+enemy_description: 地方の村からアズハル大学に来た学生。外の人には硬い丁寧語で、電話の祖母にはやわらかい声で話す。毎晩、カイロの話を一つずつ祖母に聞かせている。
+quiz: eg_cairo_main_islamic_cairo_quiz
+background: eg_bg_cairo_islamic_cairo
+portrait: abstract
+:::
+
+// ───── クイズ（本筋）。
 // 出会い方：電話。アズハル・モスクの「床屋の門」の前の石段。アマルは名乗るまで呼び名「学生」（# unnamed）。
 // アマルは外の人には硬い丁寧語、電話の祖母にはやわらかい口調（なまりのまねはしない）。祖母は声だけ（電話のスピーカー）。
 // 反転：教えるつもりが、教わっていた（祖母の父が昔アズハルで学んだ、という架空の家の話。実在の人とつながない）。

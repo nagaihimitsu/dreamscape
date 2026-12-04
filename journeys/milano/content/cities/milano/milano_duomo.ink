@@ -4,7 +4,67 @@ INCLUDE modules.ink
 // ドゥオモ（ミラノ大聖堂）の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // 観光案内、通常戦、道中交流（バトルの後と散歩のデートの後の「切れた三本目」）とデート。
 
-// 観光案内。tourism/catalog.json の guideStoryId がこの knot を指す。
+::: landmark duomo_milano
+name: ミラノ大聖堂（ドゥオモ）
+description: 広場で録音中の男が、小さな布を頭からかぶった。
+image_asset: duomo_milano_photo
+battle: milano_duomo_01
+clues: duomo_marble_surface duomo_spire_figures duomo_marble_waterway duomo_original_and_copy duomo_buried_baptistery duomo_donor_register
+:::
+
+::: clue duomo_marble_surface
+landmark: duomo_milano
+kind: hotspot
+title: 白一色ではない石の肌
+description: 正面の石を見比べると、明るい部分にも淡い色や筋があります。公式資料によると、建設に使われたのは桃色の筋をもつカンドーリアの大理石。写真から産地を断定するのではなく、見える表面と採石場の記録を結びつける手がかりです。
+:::
+
+::: clue duomo_spire_figures
+landmark: duomo_milano
+kind: hotspot
+title: 尖塔の上にも、人がいる
+description: 尖った輪郭の先を拡大すると、人物像が立っています。建物の屋根をただ尖らせただけではなく、一つずつ彫刻が組み込まれた姿です。写真だけで個々の像の制作年代や、原像か写しかまでは判断できません。
+:::
+
+::: clue duomo_marble_waterway
+landmark: duomo_milano
+kind: document
+title: 石の旅は、水の上を通った
+description: 大理石は船に載せられ、トーチェ川からマッジョーレ湖へ、ティチーノ川とナヴィリオ・グランデを経て街へ運ばれました。大聖堂近くには石材を降ろす船溜まりもありました。広場の写真に水路は写っていませんが、建物の大きさを支えた道です。
+:::
+
+::: clue duomo_original_and_copy
+landmark: duomo_milano
+kind: document
+title: 同じ場所を、別の石が受け継ぐ
+description: カレッリ尖塔の聖ゲオルギウス像は、空襲で損傷した原像を守るため、1950年代に写しへ置き換えられました。修復された原像は大聖堂美術館にあります。この尖塔は正面写真では確認できないため、資料として扱います。写しと原像は、屋外の姿を保つ役割と作品を保存する役割を分けています。
+:::
+
+::: clue duomo_buried_baptistery
+landmark: duomo_milano
+kind: document
+title: 資料：広場の下の洗礼堂
+description: 大聖堂管理財団によると、広場の地下には前の洗礼堂サン・ジョヴァンニ・アッレ・フォンティの跡が残る。新しい大聖堂を建てるために壊され、埋められた。アンブロジウスがアウグスティヌスに洗礼を授けた場所でもある。広場の写真には写っていない。
+:::
+
+::: clue duomo_donor_register
+landmark: duomo_milano
+kind: document
+title: 資料：名前を残す名簿
+description: 大聖堂管理財団によると、寄付をした人は、希望すれば紙とオンラインの名簿に名前を残せる。石や瓦に名前を刻むのではない。
+:::
+
+::: episode milano_duomo_episode
+kind: episode
+landmark: duomo_milano
+battle: milano_duomo_01
+title: 無人の広場、一名追加
+description: 広場で録音中の男が、小さな布を頭からかぶった。
+clear_title: ドゥオモ編 クリア
+clear_description: 袖の音を持って、広場を歩き出す。
+:::
+
+// 観光案内。
 === duomo_milano_guide ===
 # scene: guide
 # background: milano_duomo
@@ -25,7 +85,18 @@ INCLUDE modules.ink
 すぐそばで、もっと大きな布を頭からかぶっている人がいた。
 -> END
 
-// ───── バトル（本筋）。battles/catalog.json の milano_duomo_01 の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
+::: battle milano_duomo_01
+title: 無人の広場、一名追加
+description: 広場で録音中の男が、小さな布を頭からかぶった。
+landmark: duomo_milano
+enemy_name: リヴィオ
+enemy_title: 十秒を売る録音屋
+enemy_description: 広場の音を録って売りたい。失敗した音まで消す癖がある。
+quiz: milano_main_duomo_quiz
+background: milano_duomo
+:::
+
+// ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === milano_duomo_01 ===
 # scene: battle
 # background: milano_duomo
@@ -225,7 +296,35 @@ wrong: 入口の命名と屋根への署名は、公式が案内するこの登�
 張り替えた弦が鳴った。塔の上の客は、今日も一人も帰らなかった。
 -> END
 
-// デート（本筋）。romance/date_catalog.json の milano_walk_01 の storyId がこの knot を指す。
+::: destination milano_duomo_square_walk
+name: ドゥオモ広場の散歩
+description: 大聖堂の尖塔を見上げ、広場を歩く。
+background: milano_walk_landmark
+:::
+
+::: date milano_walk_01
+kind: normal
+title: わたしを探す一枚
+description: ドゥオモ広場で、観光写真の隅に自分から写り込む。
+min_romance_stage: 1
+min_affection: 0
+when: episodes milano >= 1
+reward_only_once: true
+background: milano_walk_landmark
+repeatable: false
+needs_deferred: false
+choice_count: 2
+effect_count: 2
+allow_after_ending: true
+destination: milano_duomo_square_walk
+:::
+
+::: memory sound_memory_walk_01
+title: わたしを探す一枚
+description: 広場を渡って自分から写真に入った。
+:::
+
+// デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_walk_01 ===
 # scene: date

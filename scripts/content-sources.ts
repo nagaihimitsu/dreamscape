@@ -1,5 +1,6 @@
 import type { PostsSource } from "./sns-posts";
-import { readQuizBlocks, type QuizBlock } from "./quiz-blocks";
+import { readScenarioBlocks, type QuizBlock } from "./quiz-blocks";
+import { blockEntry, joinEntry, registrationKind, REGISTRATION_KINDS, type RegistrationKind } from "./registration-blocks";
 import { splitStoryAddress } from "../src/content/story-address";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
@@ -14,9 +15,12 @@ import {
   compareLayerFiles,
   CONTENT_DIRECTORY,
   coreLayerDirectory,
+  defaultSchemaVersion,
   DATA_SECTIONS,
   JOURNEY_AUTHORING_DIRECTORY,
   JOURNEY_CATALOG_KIND,
+  JOURNEY_SCENARIO_FILE,
+  scenarioStoryId,
   JOURNEY_CONTENT_DIRECTORY,
   journeyContentPath,
   JOURNEYS_DIRECTORY,
@@ -45,10 +49,16 @@ export type JourneyManifest = { id: string; order: number; directory: string; fi
  */
 export type CitySource = { id: string; layer: string; file: string; data: unknown; travel: unknown; settings: unknown; transit: unknown };
 /**
- * An Ink file: `text` as written, `source` the Ink of it (its quiz blocks read out: scripts/quiz-blocks.ts) and `quizBlocks`
- * the questions of those blocks; `cityId`: the city whose folder holds it (none: the journey folder's root or the core layer).
+ * An Ink file: `text` as written, `source` the Ink of it (its blocks read out: scripts/quiz-blocks.ts), `quizBlocks`
+ * the questions of its quiz blocks and `registrations` the catalog entries of its registration blocks (only the fields the
+ * blocks write: scripts/registration-blocks.ts); `cityId`: the city whose folder holds it (none: the journey folder's root
+ * or the core layer).
  */
-export type StorySource = { id: string; file: string; layer: string; source: string; text: string; quizBlocks: QuizBlock[]; cityId?: string };
+export type StorySource = {
+  id: string; file: string; layer: string; source: string; text: string; quizBlocks: QuizBlock[]; registrations: RegistrationEntry[]; cityId?: string;
+};
+/** A registration block's entry (its own fields), `line` the block's first line in the story. */
+export type RegistrationEntry = { kind: RegistrationKind; id: string; line: number; entry: Record<string, unknown> };
 /** A file of `en/` (the English of the layer's source file `source`, a path relative to the layer; scripts/english.ts). */
 export type EnglishSource = { file: string; layer: string; source: string; data: unknown };
 /**
@@ -456,12 +466,18 @@ export function contentSourcesFromTree(tree: ContentTree): ContentSources {
     else if (type.type === "english") englishFiles.push({ file: item.file, layer: item.layer.id, source: type.source, data: parseJson(item.file, bytesOf(item)) });
     else if (type.type === "posts") postFiles.push({ cityId: type.cityId, file: item.file, layer: item.layer.id, source: bytesOf(item).toString("utf8") });
     else if (type.type === "story") {
+      // The journey's scenario journey.ink: every journey may have one, so its story ID names the journey (docs/16 stage 4c-2).
+      if (item.layer.type === "journey" && item.relative === JOURNEY_SCENARIO_FILE) type.id = scenarioStoryId(`${item.layer.id}_journey`);
       const previous = storyFileById.get(type.id);
       if (previous) throw new Error(`同じ名前の台本が2つあります（Duplicate story ID ${type.id}）: ${previous} と ${item.file}。台本のファイル名は旅行編の中で1つずつにしてください。`);
       storyFileById.set(type.id, item.file);
       const text = bytesOf(item).toString("utf8");
-      const { source, blocks } = readQuizBlocks(text, displayPath(root, item.file));
-      stories.push({ id: type.id, file: item.file, layer: item.layer.id, source, text, quizBlocks: blocks, ...(type.cityId ? { cityId: type.cityId } : {}) });
+      const shown = displayPath(root, item.file);
+      const { source, blocks, registrations } = readScenarioBlocks(text, shown);
+      const entries = registrations.map((block): RegistrationEntry => ({ kind: registrationKind(block.kind)!, id: block.id, line: block.line,
+        entry: blockEntry(block, shown, { cityId: type.cityId, storyId: type.id }) }));
+      stories.push({ id: type.id, file: item.file, layer: item.layer.id, source, text, quizBlocks: blocks, registrations: entries,
+        ...(type.cityId ? { cityId: type.cityId } : {}) });
     }
   }
   // A layer's data files: the journey's first, then its cities' in its manifest's order (the order their parts of a catalog join in).
@@ -472,20 +488,37 @@ export function contentSourcesFromTree(tree: ContentTree): ContentSources {
     (a.cityId ?? "").localeCompare(b.cityId ?? ""));
 
   const catalogs: Partial<Record<CatalogKind, MergedCatalog>> = { [JOURNEY_CATALOG_KIND]: journeyCatalogFromManifests(manifests) };
+  const blocks = registrationsByLayer(root, stories);
   for (const rule of CATALOG_RULES) {
-    // Layer order (core first), not path order, decides the merge order.
+    // Layer order (core first), not path order, decides the merge order. A journey's registration blocks join its data
+    // files' entries of the same ID; the others follow the data file of their city (the journey's for journey.ink's), story by story.
+    const kinds = REGISTRATION_KINDS.filter((kind) => kind.catalog === rule.kind);
     const sources: CatalogSource[] = [
       ...(catalogFiles.get(rule.kind) ?? []).sort((a, b) => a.layerIndex - b.layerIndex)
         .map((item) => ({ file: item.file, core: item.layer.type === "core", layer: item.layer.id, data: parseJson(item.file, bytesOf(item)) })),
-      ...dataFiles.flatMap((item) => {
+      ...dataFiles.flatMap((item, index) => {
         const part = (item.data.catalogs as Record<string, unknown> | undefined)?.[rule.kind];
-        return part === undefined ? [] : [{ file: item.file, core: false, layer: item.layer, data: part }];
+        const own = part === undefined ? [] : [{ file: item.file, core: false, layer: item.layer, data: joinBlocks(part, kinds, blocks.get(item.layer), item.file) }];
+        // The stories after this data file: those of its city (of the journey's root for the journey's file), and after
+        // the layer's last data file, those of the cities without one.
+        const last = dataFiles[index + 1]?.layer !== item.layer;
+        return [...own, ...storyParts(kinds, item.layer, blocks.get(item.layer), (cityId) => cityId === item.cityId || (last && !dataFiles.some((other) =>
+          other.layer === item.layer && other.cityId === cityId)))];
       }),
+      ...[...blocks.keys()].filter((layer) => !dataFiles.some((item) => item.layer === layer))
+        .flatMap((layer) => storyParts(kinds, layer, blocks.get(layer), () => true)),
     ];
     const absent = sources.length ? undefined : absentCatalog(rule.kind);
     const merged = absent ? { value: absent, provenance: { files: [], items: {}, keys: {}, values: {} } } : mergeCatalog(rule, sources);
+    if (merged && kinds.length && isObject(merged.value) && merged.value.schemaVersion === undefined)
+      merged.value = { schemaVersion: defaultSchemaVersion(rule.kind), ...merged.value };
+    // A catalog made of blocks only has its other lists empty (a journey's items without encounters).
+    if (merged && kinds.length && isObject(merged.value))
+      for (const [key, value] of Object.entries(absentCatalog(rule.kind) ?? {})) if (!(key in merged.value)) merged.value[key] = value;
     if (merged) catalogs[rule.kind] = merged;
   }
+  for (const layerBlocks of blocks.values()) for (const block of layerBlocks) if (!block.used)
+    throw new Error(`Registration block not joined: ${block.kind.name} ${block.id}`);
 
   const cities: CitySource[] = [];
   const tourFiles: TourSource[] = [];
@@ -590,6 +623,75 @@ const SECTION_LABELS: Readonly<Record<string, string>> = { city: "都市", trave
 const CATALOG_KINDS: ReadonlySet<string> = new Set(CATALOG_RULES.map((rule) => rule.kind));
 
 /** Read a data file (docs/16_SCENARIO_FORMAT.md): its sections are checked for their kind (object, list); their contents by the content pipeline. */
+/** A registration block of a layer: its entry, its story's file and city, and whether a catalog part has taken it yet. */
+type LayerBlock = RegistrationEntry & { file: string; cityId?: string; used: boolean };
+
+/**
+ * A file of registration blocks and comments only (cities/<city>/<city>.ink, journey.ink; docs/16 stage 4c-2): it has no
+ * scene, and the game gets no story of it.
+ */
+export const isBlocksOnly = (story: Pick<StorySource, "registrations" | "source">): boolean =>
+  story.registrations.length > 0 && story.source.split("\n").every((line) => !line.trim() || /^\s*\/\//u.test(line));
+
+/** The registration blocks of each journey layer, in story order; stops at an ID written in two blocks of a kind. */
+function registrationsByLayer(root: string, stories: readonly StorySource[]): Map<string, LayerBlock[]> {
+  const found = new Map<string, LayerBlock[]>();
+  const seen = new Map<string, string>();
+  for (const story of stories) for (const item of story.registrations) {
+    const where = `${displayPath(root, story.file)}:${item.line}`;
+    const key = `${story.layer}:${item.kind.name}:${item.id}`;
+    const previous = seen.get(key);
+    if (previous) throw new Error(`同じIDの ${item.kind.name} の欄が2つあります（${item.id}）: ${previous} と ${where}`);
+    seen.set(key, where);
+    found.set(story.layer, [...(found.get(story.layer) ?? []), { ...item, file: story.file, ...(story.cityId ? { cityId: story.cityId } : {}), used: false }]);
+  }
+  return found;
+}
+
+/** A data file's part of a catalog, each entry of a registration kind joined with the block of its ID (if any). */
+function joinBlocks(part: unknown, kinds: readonly RegistrationKind[], blocks: readonly LayerBlock[] | undefined, file: string): unknown {
+  if (!kinds.length || !blocks?.length || !isObject(part)) return part;
+  const joined: Record<string, unknown> = { ...part };
+  for (const kind of kinds) {
+    const value = part[kind.list];
+    const blockOf = (id: string) => {
+      const block = blocks.find((item) => item.kind === kind && item.id === id && !item.used);
+      if (block) block.used = true;
+      return block;
+    };
+    const where = (block: LayerBlock) => `${file} / ${block.file}:${block.line}`;
+    if (kind.record && isObject(value))
+      joined[kind.list] = Object.fromEntries(Object.entries(value).map(([id, entry]) => {
+        const block = blockOf(id);
+        return [id, block ? joinEntry(kind, id, block.entry, isObject(entry) ? entry : {}, where(block)) : entry];
+      }));
+    else if (Array.isArray(value))
+      joined[kind.list] = value.map((entry) => {
+        const id = isObject(entry) ? entry[kind.idKey ?? "id"] : undefined;
+        const block = typeof id === "string" ? blockOf(id) : undefined;
+        return block && isObject(entry) ? joinEntry(kind, block.id, block.entry, entry, where(block)) : entry;
+      });
+  }
+  return joined;
+}
+
+/** The catalog parts of the blocks not joined yet whose story's city `takes` (a story at the journey's root: undefined), one per story. */
+function storyParts(kinds: readonly RegistrationKind[], layer: string, blocks: readonly LayerBlock[] | undefined,
+  takes: (cityId: string | undefined) => boolean): CatalogSource[] {
+  const parts: CatalogSource[] = [];
+  for (const block of blocks ?? []) {
+    if (block.used || !kinds.includes(block.kind) || !takes(block.cityId)) continue;
+    block.used = true;
+    let part = parts.at(-1);
+    if (!part || part.file !== block.file) parts.push(part = { file: block.file, core: false, layer, data: {} });
+    const data = part.data as Record<string, unknown>;
+    const entry = joinEntry(block.kind, block.id, block.entry, undefined, block.file);
+    if (block.kind.record) data[block.kind.list] = { ...(data[block.kind.list] as Record<string, unknown> | undefined), [block.id]: entry };
+    else data[block.kind.list] = [...((data[block.kind.list] as unknown[] | undefined) ?? []), entry];
+  }
+  return parts;
+}
+
 function readDataFile(item: LayerFile, cityId: string | undefined): DataFileSource {
   const data = parseJson(item.file, item.bytes ?? Buffer.alloc(0));
   const where = `${item.file}${cityId ? `（都市 ${cityId} のデータファイル）` : "（旅行編のデータファイル）"}`;

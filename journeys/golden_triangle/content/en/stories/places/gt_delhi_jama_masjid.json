@@ -2,417 +2,334 @@
   "schemaVersion": 1,
   "lines": [
     {
-      "who": "narrator",
       "ja": "ジャーマー・マスジドの門の前で、靴を脱いで預ける。{heroine_name}は門の係から薄い上着を借りて羽織り、袖の長さを確かめた。",
       "en": "In front of the gate of Jama Masjid, you took off your shoes and left them. {heroine_name} borrowed a thin jacket from the gate attendant, put it on, and checked the length of the sleeves."
     },
     {
-      "who": "heroine",
       "ja": "似合ってる？　……あ、そういう場所じゃないね。ちゃんと見てきます",
       "en": "Does it suit me? ...Oh, this isn't that kind of place. I'll go and look properly."
     },
     {
-      "who": "narrator",
       "ja": "裸足の足の裏に、日差しを吸った石の温度が伝わる。広い中庭の向こうで、赤と白の塔が空へ伸びていた。",
       "en": "Under your bare feet, you felt the warmth of stone that had soaked up the sun. Beyond the wide courtyard, red and white towers reached for the sky."
     },
     {
-      "who": "narrator",
       "ja": "中庭の端から見下ろすと、町が足もとにある。屋根、物干しの洗濯物、給水タンク、旋回する鳩の群れ。",
       "en": "Looking down from the edge of the courtyard, the city lay at your feet. Roofs, laundry on drying lines, water tanks, a flock of circling pigeons."
     },
     {
-      "who": "heroine",
       "ja": "階段を上っただけなのに、旧市街が全部見える気がする",
       "en": "We only climbed some steps, but I feel like I can see all of Old Delhi."
     },
     {
-      "who": "narrator",
       "ja": "見学を終えて、また長い階段を下りる。段の下は、もう別の世界だった。焼いた肉の煙、呼び込みの声、自転車リキシャの鈴。",
       "en": "When the visit was over, you went down the long steps again. At the bottom of the steps was a different world. Smoke from grilled meat, the calls of sellers, bells on cycle rickshaws."
     },
     {
-      "who": "narrator",
       "ja": "{heroine_name}は段ボールの切れ端を出した。四行目。",
       "en": "{heroine_name} took out the scrap of cardboard. The fourth line."
     },
     {
-      "who": "heroine",
       "ja": "ニハーリーって、一晩じっくり煮込む朝ごはんなんだって。……朝ごはんの時間、もう過ぎちゃった。完全に出遅れた",
       "en": "They say nihari is a breakfast stewed slowly all night. ...Breakfast time is already over. We're completely late."
     },
     {
-      "who": "narrator",
       "ja": "彼女は本気で悔しがり、通りの鍋を一つずつのぞき込んだ。どの鍋も、もう底が見えている。",
       "en": "She was truly frustrated and peeked into the pots along the street one by one. In every pot, you could already see the bottom."
     },
     {
-      "who": "heroine",
       "ja": "明日の朝、もう一回来る？　……って言いたいけど、明日の朝は別の街かもしれないし",
       "en": "Should we come again tomorrow morning? ...I'd like to say that, but tomorrow morning we might be in another city."
     },
     {
-      "who": "narrator",
       "ja": "そのとき、路地の奥から甘い匂いが流れてきた。料理ではない。花のような、木のような、少し煙たい匂い。",
       "en": "Just then, a sweet smell drifted from the back of an alley. It wasn't food. It was a smell like flowers, like wood, a little smoky."
     },
     {
-      "who": "heroine",
       "ja": "ちょっとだけ寄ってもいい？　ごはんの代わりに、匂いだけでも",
       "en": "Can we stop by for a moment? Instead of food, just for the smell."
     },
     {
-      "who": "narrator",
       "ja": "モスクの長い階段を下りきった先、人ひとりがやっと通れる路地で、{heroine_name}の足が止まった。",
       "en": "At the end of the mosque's long stairs, in an alley just wide enough for one person, {heroine_name} stopped."
     },
     {
-      "who": "narrator",
       "ja": "甘くて、少し煙たい匂い。小さな店の棚に、色の違う液体の小瓶が何十本も並んでいる。",
       "en": "A sweet, slightly smoky smell. On the shelves of a small shop, dozens of small bottles of different-colored liquids were lined up."
     },
     {
-      "who": "gt_delhi_jama_old_man",
       "ja": "アタル。花や木を、油に閉じこめたものだ。手首を",
       "en": "Attar. Flowers and wood, shut inside oil. Your wrist."
     },
     {
-      "who": "narrator",
       "ja": "白い髭の老人が、ガラス棒を瓶に浸し、{heroine_name}の手首にひと筋つけた。",
       "en": "An old man with a white beard dipped a glass rod in a bottle and drew one line on {heroine_name}'s wrist."
     },
     {
-      "who": "enemy",
       "ja": "ハミードだ。この路地で六十年、香油を売っている",
       "en": "I'm Hameed. For sixty years, I have sold perfume oil in this alley."
     },
     {
-      "who": "heroine",
       "ja": "わ……。薔薇なのに、甘すぎない。ずっと嗅いでいられる",
       "en": "Oh... It's rose, but not too sweet. I could smell it forever."
     },
     {
-      "who": "gt_zoheb",
       "ja": "客だ！　時計、スタート！",
       "en": "A customer! Start the clock!"
     },
     {
-      "who": "narrator",
       "ja": "隣の店から若い男が顔を出した。店先には、スマートフォンのケースと充電器がぶら下がっている。",
       "en": "A young man looked out from the next shop. Phone cases and chargers hung in front of his shop."
     },
     {
-      "who": "enemy",
       "ja": "隣のゾヘブだ。気にするな。……いや、気にしてもらうことになるか",
       "en": "That's Zoheb from next door. Don't mind him. ...No, you will have to mind him."
     },
     {
-      "who": "narrator",
       "ja": "店の奥で、古い柱時計の長い針が、かちりと一つ進んだ。ハミードの説明は短かった。",
       "en": "At the back of the shop, the long hand of an old pendulum clock moved forward with a click. Hameed's explanation was short."
     },
     {
-      "who": "enemy",
       "ja": "こいつが、この店を売れと言ってきた。断った。そうしたら、賭けを持ちかけてきた",
       "en": "This one told me to sell the shop. I said no. Then he came to me with a bet."
     },
     {
-      "who": "gt_zoheb",
       "ja": "一時間以内に、外国の観光客がアタルを買えば、俺は一年手を引く",
       "en": "If a foreign tourist buys attar within one hour, I stay away for one year."
     },
     {
-      "who": "gt_zoheb",
       "ja": "買わなきゃ、爺さんは店を売る。観光客が買うのは携帯のケースだけさ",
       "en": "If nobody buys, the old man sells the shop. Tourists only buy phone cases."
     },
     {
-      "who": "heroine",
       "ja": "えっ、じゃあ、わたしが……判定なんですか？",
       "en": "What? So I'm... the judge?"
     },
     {
-      "who": "enemy",
       "ja": "先に言っておく。気の毒だから買う、なら、出ていってくれ。同情で売った香りは、すぐ飛ぶ",
       "en": "I'll say this first. If you buy because you feel sorry for me, please leave. A scent sold out of pity fades fast."
     },
     {
-      "who": "narrator",
       "ja": "退路をふさがれた。気の毒だから買う、が使えない。{heroine_name}は手首の匂いと、老人の顔を交互に見た。",
       "en": "The way out was blocked. “Because I feel sorry for him” was not allowed. {heroine_name} looked back and forth between the smell on her wrist and the old man's face."
     },
     {
-      "who": "enemy",
       "ja": "この店はな、世界を見下ろすモスクの足もとにある。名前からして、そういう意味なんだ",
       "en": "This shop stands at the foot of the mosque that looks over the world. That's what the name means."
     },
     {
-      "who": "gt_zoheb",
       "ja": "また爺さんの作り話だ",
       "en": "That's the old man's made-up story again."
     },
     {
-      "who": "narrator",
       "ja": "ゾヘブが笑う。ハミードは笑わず、こちらの答えを待っていた。",
       "en": "Zoheb laughed. Hameed didn't laugh. He waited for your answer."
     },
     {
-      "who": "narrator",
       "ja": "ゾヘブが目を丸くした。",
       "en": "Zoheb's eyes went wide."
     },
     {
-      "who": "gt_zoheb",
       "ja": "……合ってんのかよ",
       "en": "...Is that right?"
     },
     {
-      "who": "enemy",
       "ja": "六十年ここにいて、作り話はしない。盛るのは香りだけだ",
       "en": "In sixty years here, I have never made up a story. The only thing I make bigger is the scent."
     },
     {
-      "who": "enemy",
       "ja": "世界を見渡すモスク、だ。丘の上に建てたからな。……作り話じゃない",
       "en": "The mosque that looks over the world. Because we built it on a hill. ...It's not a made-up story."
     },
     {
-      "who": "narrator",
       "ja": "ゾヘブは肩をすくめた。",
       "en": "Zoheb shrugged."
     },
     {
-      "who": "gt_zoheb",
       "ja": "名前が立派でも、客は来ないけどね",
       "en": "Even if the name is grand, no customers come."
     },
     {
-      "who": "narrator",
       "ja": "ハミードは別の瓶の栓を抜いた。",
       "en": "Hameed pulled the stopper from another bottle."
     },
     {
-      "who": "narrator",
       "ja": "ガラス棒が、{heroine_name}の手首にもうひと筋。今度の匂いは花ではなかった。",
       "en": "The glass rod drew one more line on {heroine_name}'s wrist. This time, the smell was not a flower."
     },
     {
-      "who": "heroine",
       "ja": "……あれ。これ、雨？　降り始めの、乾いた地面の匂い",
       "en": "...Huh. Is this rain? The smell of dry ground when it starts to fall."
     },
     {
-      "who": "enemy",
       "ja": "ミッティ。土を焼いて閉じこめる。夏の終わりの、最初の雨だ",
       "en": "Mitti. We bake earth and shut it in. The first rain at the end of summer."
     },
     {
-      "who": "narrator",
       "ja": "{heroine_name}は手首を鼻に近づけたまま、しばらく動かなかった。ゾヘブが店先から口を挟む。",
       "en": "{heroine_name} kept her wrist near her nose and didn't move for a while. Zoheb cut in from his shop front."
     },
     {
-      "who": "gt_zoheb",
       "ja": "みんなそう言うんだよ、いい匂いって。で、買わない。この通りは、もう香油じゃなくて充電器の通りなんだ",
       "en": "Everybody says that, that it smells good. And then they don't buy. This street isn't a perfume street anymore. It's a charger street."
     },
     {
-      "who": "enemy",
       "ja": "この通りは、もっと悪い時代を越えてきた。あのモスクだってそうだ",
       "en": "This street has come through worse times. So has that mosque."
     },
     {
-      "who": "gt_zoheb",
       "ja": "出た、昔話",
       "en": "Here it comes, the old story."
     },
     {
-      "who": "narrator",
       "ja": "ハミードは顎で、路地の先の階段を指した。",
       "en": "Hameed pointed with his chin at the stairs at the end of the alley."
     },
     {
-      "who": "enemy",
       "ja": "千八百五十七年の後、あのモスクに何が起きたか。知ってるか",
       "en": "After 1857, what happened to that mosque? Do you know?"
     },
     {
-      "who": "enemy",
       "ja": "そうだ。五年、取り上げられていた。返ってきたのは、町の人間が何度も何度も頼んだからだ。しつこさは、この町の取り柄だ",
       "en": "That's right. It was taken away for five years. It came back because the people of the town asked again and again. Being stubborn is this town's strength."
     },
     {
-      "who": "enemy",
       "ja": "英国の兵隊に五年取り上げられて、町の人間の請願で返ってきたんだ。しつこさは、この町の取り柄だ",
       "en": "British soldiers took it for five years, and it came back because of the townspeople's petition. Being stubborn is this town's strength."
     },
     {
-      "who": "narrator",
       "ja": "そのとき、ゾヘブの電話が鳴った。画面を見て、彼は路地の角まで離れる。",
       "en": "Just then, Zoheb's phone rang. He looked at the screen and moved away to the corner of the alley."
     },
     {
-      "who": "narrator",
       "ja": "声を落としても、狭い路地では全部聞こえた。",
       "en": "Even though he lowered his voice, in the narrow alley you could hear everything."
     },
     {
-      "who": "gt_zoheb",
       "ja": "はい、アサドさん。……まだです。お父さん、頑固で。ええ、ドバイの部屋の話も、まだ",
       "en": "Yes, Asad. ...Not yet. Dad is stubborn. Yes, I haven't talked about the room in Dubai yet either."
     },
     {
-      "who": "heroine",
       "ja": "……アサドさんって",
       "en": "...Asad?"
     },
     {
-      "who": "narrator",
       "ja": "戻ってきたゾヘブは、{heroine_name}の顔を見て観念したように息を吐いた。ハミードには聞こえない声で言う。",
       "en": "When Zoheb came back, he saw {heroine_name}'s face and let out a breath as if giving up. He spoke in a voice Hameed couldn't hear."
     },
     {
-      "who": "gt_zoheb",
       "ja": "爺さんの息子だよ。ドバイにいる",
       "en": "He's the old man's son. He lives in Dubai."
     },
     {
-      "who": "gt_zoheb",
       "ja": "親父を引き取りたいけど、店がある限り動かないって",
       "en": "He wants to take his father to live with him, but he says Dad won't move as long as the shop is here."
     },
     {
-      "who": "gt_zoheb",
       "ja": "だから俺が買う役。賭けも、負けても納得できるようにって、俺が考えた",
       "en": "So I play the buyer. And the bet too, I made it up so that he can accept it even if he loses."
     },
     {
-      "who": "gt_zoheb",
       "ja": "俺は店なんか欲しくない。ガキの頃、冬じゅうここで匂いをかいでたんだ",
       "en": "I don't want the shop. When I was a kid, I spent every winter here, smelling the oils."
     },
     {
-      "who": "heroine",
       "ja": "……ハミードさん本人は、ドバイに行きたいって、言ったんですか？",
       "en": "...Did Hameed himself say he wants to go to Dubai?"
     },
     {
-      "who": "narrator",
       "ja": "ゾヘブは答えなかった。答えを知らない顔だった。",
       "en": "Zoheb didn't answer. He looked like someone who didn't know the answer."
     },
     {
-      "who": "narrator",
       "ja": "店の奥で、ハミードが古い帳面をめくっている。独り言のように、話を続けていた。",
       "en": "At the back of the shop, Hameed was turning the pages of an old ledger. He kept talking, as if to himself."
     },
     {
-      "who": "enemy",
       "ja": "断食月の夕方にはな、通り中がモスクからの合図を待っていた。親父はその直前に、礼拝へ向かう男たちにアタルを売った",
       "en": "In the evening in the month of fasting, the whole street waited for the signal from the mosque. Just before it, my father sold attar to the men going to prayer."
     },
     {
-      "who": "enemy",
       "ja": "そう、断食を終える時刻だ。合図の直前は、通りが一番いい匂いになる。揚げ物と、香油と、人の汗で",
       "en": "Yes, the time to end the fast. Just before the signal, the street smells the best. Fried food, perfume oil, and people's sweat."
     },
     {
-      "who": "enemy",
       "ja": "断食を終える時刻だよ。合図の直前は、通りが一番いい匂いになる。揚げ物と、香油と、人の汗で",
       "en": "The time to end the fast. Just before the signal, the street smells the best. Fried food, perfume oil, and people's sweat."
     },
     {
-      "who": "narrator",
       "ja": "ゾヘブが小さく笑った。",
       "en": "Zoheb gave a small laugh."
     },
     {
-      "who": "gt_zoheb",
       "ja": "うちの親父、その時間にここで毎年、同じ瓶を買ってた",
       "en": "My dad bought the same bottle here every year at that time."
     },
     {
-      "who": "narrator",
       "ja": "話し込むうちに、柱時計の長い針はずいぶん回っていた。賭けの一時間まで、あと数分。{heroine_name}はミッティの小瓶を手に取った。",
       "en": "While they talked, the long hand of the clock had moved a long way. Only a few minutes were left in the bet's hour. {heroine_name} picked up the small bottle of mitti."
     },
     {
-      "who": "heroine",
       "ja": "わたし、これを買います。雨の匂いが欲しいから。……でも、それで勝負に勝ったことにはしないでください",
       "en": "I'll buy this. Because I want the smell of rain. ...But please don't count it as winning the bet."
     },
     {
-      "who": "enemy",
       "ja": "どういう意味だ",
       "en": "What do you mean?"
     },
     {
-      "who": "heroine",
       "ja": "お店のことは、賭けじゃなくて、息子さんと話して決めてほしいんです。ゾヘブさんを通さずに、直接",
       "en": "About the shop, I think you should decide by talking with your son, not by a bet. Directly, without going through Zoheb."
     },
     {
-      "who": "narrator",
       "ja": "老人の目が、隣の若者に向いた。ゾヘブは逃げなかった。",
       "en": "The old man's eyes turned to the young man next to him. Zoheb didn't run away."
     },
     {
-      "who": "gt_zoheb",
       "ja": "……全部、アサドさんに頼まれたことだよ。爺さん",
       "en": "...It was all something Asad asked me to do, old man."
     },
     {
-      "who": "enemy",
       "ja": "……アサドめ。言いたいことがあるなら、自分の口で電話をよこせばいい。隣の若造を使うな",
       "en": "...That Asad. If he has something to say, he can call me himself. Don't use the young punk next door."
     },
     {
-      "who": "narrator",
       "ja": "怒っている。けれど、帳面を閉じる手は、さっきより少しだけ遅かった。",
       "en": "He was angry. But the hand that closed the ledger was a little slower than before."
     },
     {
-      "who": "enemy",
       "ja": "あんたは、香りより先に、この町の話を覚えた。そういう客は、香りを長く持たせる",
       "en": "You learned the story of this town before the scent. A customer like that makes the scent last long."
     },
     {
-      "who": "enemy",
       "ja": "町の話を二つ覚えて帰る客は、上等だ。三つ目は、次に来たときでいい",
       "en": "A customer who goes home remembering two stories of this town is a good one. The third can wait until next time."
     },
     {
-      "who": "enemy",
       "ja": "話はまた覚えればいい。香りの方は、もう覚えたろう",
       "en": "You can learn the stories again. You've already learned the scent, haven't you?"
     },
     {
-      "who": "narrator",
       "ja": "代金を出すと、ハミードは一ルピーもまけなかった。",
       "en": "When you paid, Hameed didn't give a single rupee off."
     },
     {
-      "who": "enemy",
       "ja": "値引きは、同情だからな",
       "en": "A discount would be pity."
     },
     {
-      "who": "narrator",
       "ja": "ハミードは小瓶を小さな布袋に入れ、{heroine_name}の手にのせた。",
       "en": "Hameed put the small bottle in a little cloth bag and placed it in {heroine_name}'s hand."
     },
     {
-      "who": "narrator",
       "ja": "店を出るとき、背中で電話のボタンを押す音がした。ゆっくり、一つずつ。",
       "en": "As you left the shop, behind you came the sound of someone pressing phone buttons. Slowly, one by one."
     },
     {
-      "who": "narrator",
       "ja": "ゾヘブは自分の店に戻り、充電器の列を、意味もなく並べ直していた。",
       "en": "Zoheb went back to his shop and rearranged the rows of chargers for no reason."
     },
     {
-      "who": "heroine",
       "ja": "……雨の匂い、まだしてる。日本で雨が降ったら、たぶん、この路地を思い出すね",
       "en": "...The smell of rain is still here. When it rains in Japan, I think I'll remember this alley."
     },
@@ -539,6 +456,46 @@
     {
       "ja": "告げられるのは、その日の断食を終える時刻です。断食月の夕方、通りは食事の支度をして合図を待ちます。",
       "en": "What is announced is the time to end the day's fast. On an evening in the fasting month, the street gets its meal ready and waits for the signal."
+    },
+    {
+      "ja": "ジャーマー・マスジド",
+      "en": "Jama Masjid"
+    },
+    {
+      "ja": "長い階段の上の大モスク。階段を下りた路地から、香油の匂いが流れてくる。",
+      "en": "The great mosque at the top of a long flight of stairs. The smell of perfume oil drifts from the alley at the bottom of the stairs."
+    },
+    {
+      "ja": "雨の匂い一瓶",
+      "en": "One Bottle of Rain"
+    },
+    {
+      "ja": "ジャーマー・マスジドの下の路地で、香油屋の存続を懸けた賭けの客にされる。",
+      "en": "In a lane below the Jama Masjid, you become the customer in a bet over whether a perfume shop will survive."
+    },
+    {
+      "ja": "賭けではなく、欲しいから",
+      "en": "Not a Bet, Because I Want It"
+    },
+    {
+      "ja": "雨の匂いの小瓶を、定価で買った。店の行方は賭けではなく、遠くの息子との電話で決まる。",
+      "en": "You bought the small bottle of rain scent at the full price. The shop's future will not be decided by a bet, but by a phone call with a son far away."
+    },
+    {
+      "ja": "ジャーマー・マスジドの下の路地で、香油屋の店の存続を懸けた賭けの「客」にされる。同情で買うなら、出ていけと言われて。",
+      "en": "In a lane below Jama Masjid, you are made the \"customer\" in a bet to save a perfume shop. You are told to leave if you buy out of pity."
+    },
+    {
+      "ja": "ハミード",
+      "en": "Hameed"
+    },
+    {
+      "ja": "六十年、路地で香りを売る老人",
+      "en": "Old man selling scents in the lane for sixty years"
+    },
+    {
+      "ja": "モスクの足もとでアタル（香油）を売り続けてきた。値引きは同情だと言って、一ルピーもまけない。隣の若者が、なぜ店を買いたがるのかは知らない。",
+      "en": "He has kept selling attar (perfume oil) at the foot of the mosque. He says a discount is pity, and he will not lower the price by one rupee. He does not know why the young man next door wants to buy his shop."
     }
   ]
 }

@@ -17,7 +17,7 @@ import { SAMPLE_JOURNEY_DIRECTORY } from "../../scripts/content-layout";
 import { compileInk } from "../../scripts/ink-validation";
 import { MODULES_FILE, MODULES_INK } from "../../scripts/modules-ink";
 import { readMainFileHead, readPlaceFile } from "../../scripts/place-files";
-import { readQuizBlocks } from "../../scripts/quiz-blocks";
+import { readScenarioBlocks } from "../../scripts/quiz-blocks";
 
 const TOWER = "smp_mihon_main_clock_tower_battle";
 const MARKET = "smp_mihon_special_b_market";
@@ -202,7 +202,7 @@ afterEach(() => {
 /** A place file of the sample's city (story ID places/<file name>), its quiz blocks read out as content:build does (`-> quiz(n) ->`). */
 const source = (storyId: string) => {
   const file = `${SAMPLE_JOURNEY_DIRECTORY}/cities/mihon/${storyId.replace(/^places\//u, "")}.ink`;
-  return readQuizBlocks(readFileSync(file, "utf8"), file).source;
+  return readScenarioBlocks(readFileSync(file, "utf8"), file).source;
 };
 /** The market's battle knot as a one-scene file: `INCLUDE modules.ink`, the knot's lines (without its # scene:), then its helper knots. */
 const marketAsFile = (change: (text: string) => string) => {

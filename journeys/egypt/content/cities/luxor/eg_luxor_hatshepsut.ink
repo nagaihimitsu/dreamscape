@@ -9,7 +9,51 @@ INCLUDE modules.ink
 // - 「憎しみはなかった」と言い切らない（研究は迫害を否定していない。少なくとも一部は女王の遺したものを傷つけるためだったとも言う）。
 // - 女王の名が削られた話は使わない。ヌールとワーエルは架空の親子（実在の人の家族にしない）。
 
-// ───── 観光案内。tourism/catalog.json の luxor_hatshepsut の guideStoryId がこの knot を指す。
+::: landmark luxor_hatshepsut
+name: ハトシェプスト女王葬祭殿
+description: 崖の前の段々の葬祭殿。中段のテラスで、九歳の女の子が、女王の像を壊した昔の王さまに怒っている。父親は、本当にそうかな、と言う。
+image_asset: eg_img_luxor_hatshepsut
+battle: eg_luxor_special_c_hatshepsut
+observation: false
+clues: eg_clue_luxor_hatshepsut_break_points eg_clue_luxor_hatshepsut_ritual eg_clue_luxor_hatshepsut_reuse eg_clue_luxor_hatshepsut_found_1920s eg_clue_luxor_hatshepsut_father_amun
+:::
+
+::: clue eg_clue_luxor_hatshepsut_break_points
+landmark: luxor_hatshepsut
+kind: document
+title: 割れた所
+description: トトメス3世の時代に壊された女王の像は、首・腰・ひざで割られている（2025年の研究。1922〜28年の発掘の記録を見直した）。
+:::
+
+::: clue eg_clue_luxor_hatshepsut_ritual
+landmark: luxor_hatshepsut
+kind: document
+title: 像の力を止める扱い
+description: エジプト学で、像の「不活性化」と呼ばれる扱いがある。像を、折れやすい所で割って、像の力を止める（働かなくする）。エジプトの歴史を通じて、多くの王の像に行われた。
+:::
+
+::: clue eg_clue_luxor_hatshepsut_reuse
+landmark: luxor_hatshepsut
+kind: document
+title: 後の時代のかけら
+description: 後の時代、女王の像の多くは、建材や道具として使われた。そのせいで、さらに壊れた。
+:::
+
+::: clue eg_clue_luxor_hatshepsut_found_1920s
+landmark: luxor_hatshepsut
+kind: document
+title: 1920年代の発掘
+description: 1920年代、この葬祭殿のあるデイル・エル＝バハリの発掘で、ばらばらになった女王の像がたくさん見つかった。
+:::
+
+::: clue eg_clue_luxor_hatshepsut_father_amun
+landmark: luxor_hatshepsut
+kind: document
+title: 女王の生まれの壁
+description: 中段の柱廊の壁で、女王は、父トトメス1世に跡継ぎに選ばれたうえに、本当の父はアメン神だと語り、自分こそ正しい王だと示している。
+:::
+
+// ───── 観光案内。
 // 推理クイズの答え（設計はセンエンムト・プントへの船旅・割れ方）を先に言わない。
 // 彼女はここで「女王の像は次の王に壊された」というよく聞く話を、自分の知識として持っている（推理クイズで、それが外れる）。
 // 坂の上から、女の子の怒った声がして、対決へ続く。
@@ -46,7 +90,27 @@ INCLUDE modules.ink
 悪いのは、その王さまでしょ！
 -> END
 
-// ───── 推理クイズC（証拠連結）。battles/catalog.json の eg_luxor_special_c_hatshepsut の storyId がこの knot を指す。
+::: story_battle eg_luxor_special_c_hatshepsut
+title: 四十二問目
+description: ハトシェプスト女王葬祭殿で、父と娘が英語のクイズを出し合っている。娘は、壊された女王の像の話で、悪い王さまに怒っている。
+action_label: ハトシェプスト女王葬祭殿へ行く
+:::
+
+::: battle eg_luxor_special_c_hatshepsut
+title: 四十二問目
+description: ハトシェプスト女王葬祭殿の中段のテラスで、親子が英語のクイズを出し合っている。娘は、女王の像をばらばらにしたのは女王を憎んだ王だと言い切る。父は、本当にそうかな、とだけ言う。
+landmark: luxor_hatshepsut
+enemy_name: ワーエル
+enemy_title: 娘と旅する銀行員
+enemy_description: アレクサンドリアの銀行員。娘と英語のクイズを出し合い、数をよく覚えている。問題文は、二回読んでから答える。
+enemy_quote: 「さて、問題」
+quiz: eg_luxor_special_c_hatshepsut_quiz
+format: C
+background: eg_bg_luxor_hatshepsut
+portrait: abstract
+:::
+
+// ───── 推理クイズC（証拠連結）。
 // 地図に出る条件は頭の # when:（デートと同じ）。progression/journey.json の storyBattles に登録。
 // 反転の型（2026-11-30 の4回目）：1「相手の方が正しかった」。正しかったのは、地味で慎重な父ワーエル。
 //   間違っていたのは、分かりやすい悪者の話を持っていた娘ヌールと、彼女（ヒロイン）。
@@ -301,6 +365,29 @@ wrong: 決まった所で割れているのは、憎しみや後の再利用の�
 # speaker: eg_nour
 悪いのは、あの王さま。それで、この話はおしまい
 ->->
+
+::: destination luxor_hatshepsut
+name: ハトシェプスト女王葬祭殿
+description: 西岸の崖の前に、三段のテラスで建てられた女王の葬祭殿。中段の柱廊に、香りの国プントへの船旅が描かれる。
+background: eg_bg_luxor_hatshepsut
+:::
+
+::: date eg_luxor_date_hatshepsut
+kind: normal
+title: 付けひげの命令
+description: 崖の前の段々の葬祭殿。坂の下の土産物屋の主人が、紐の付いた付けひげを売っている。外国の人は、買っても着けない、と笑う。
+clear_title: 王の命令は、冷たいカルカデ
+clear_description: 付けひげを着けた{heroine_name}は、上の段の女王の像の前で、芝居の「王の命令」を一つ出した。ひげを外しても言えるかは、そのあとで決めた。
+destination: luxor_hatshepsut
+background: eg_bg_luxor_hatshepsut
+choice_count: 2
+effect_count: 2
+:::
+
+::: memory eg_luxor_date_hatshepsut_memory
+title: 付けひげの命令
+description: 坂の下の土産物屋の、紐の付いた付けひげ。上の段の女王の像と同じあごで、彼女は一つだけ命令を出した。
+:::
 
 // ───── デート（2026-11-29 単位7b、2026-11-30 の書き直しで一から作り直した。4回目で、隣の店を外して一対一にした）。題「付けひげの命令」。
 // 噛み合いの選択は2回。選択肢の ID・# profile: の組は前のまま使った（first_*：bold・honest・attentive、second_*：provocative・honest・playful）。

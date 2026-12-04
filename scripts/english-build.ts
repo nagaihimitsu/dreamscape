@@ -77,12 +77,14 @@ export function englishUnitFiles(sources: ContentSources, layer: ContentSources[
   // The SNS's posts: read by content:build into the SNS data, so their English joins the table.
   for (const posts of (sources.postFiles ?? []).filter((item) => item.layer === layer.id))
     found.push({ kind: "posts", source: `stories/posts/${posts.cityId}.json`, file: displayPath(sources.root, posts.file), ...inkUnits(posts.source) });
-  // A story: its lines, and its tags' and quiz blocks' texts (read into data: scripts/quiz-blocks.ts).
+  // A story: its lines, and its tags', quiz blocks' and registration blocks' texts (read into data: scripts/quiz-blocks.ts,
+  // scripts/registration-blocks.ts).
   for (const story of sources.storyFiles.filter((item) => item.layer === layer.id)) {
     const units = inkUnits(story.source);
     const quizTexts = story.quizBlocks.flatMap((block) => quizBlockTexts(block.question));
+    const blockTexts = story.registrations.flatMap((item) => jsonUnits(item.entry));
     found.push({ kind: "story", storyId: story.id, source: `stories/${story.id}.json`, file: displayPath(sources.root, story.file),
-      lines: units.lines, tags: [...units.tags, ...quizTexts] });
+      lines: units.lines, tags: [...units.tags, ...quizTexts, ...blockTexts] });
   }
   return found.sort((left, right) => left.source.localeCompare(right.source));
 }

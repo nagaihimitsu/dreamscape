@@ -1,6 +1,29 @@
 INCLUDE modules.ink
 -> DONE
 
+::: destination cairo_tower
+name: カイロタワー
+description: ナイルの中州ゲジーラ島に立つ高さ187mの塔。格子の外壁はハスの花を思わせ、上に展望台と回転レストランがある。
+background: eg_bg_cairo_tower
+:::
+
+::: date eg_cairo_date_tower
+kind: normal
+title: 小銭の塔
+description: 夜のカイロタワーの、回る食堂でお茶を飲む。今日のお茶は自分が払う、と彼女は決めてきたらしい。
+destination: cairo_tower
+background: eg_bg_cairo_tower
+choice_count: 2
+effect_count: 2
+clear_title: 冷めたお茶、二つ
+clear_description: 回る食堂で席に逃げられ、知らない老紳士と勘定を押し合い、払う人は夜の灯りで決めた。一周して戻ってきたお茶は、すっかり冷めていた。
+:::
+
+::: memory eg_cairo_date_tower_memory
+title: 小銭の塔
+description: カイロタワーの回る食堂で、{heroine_name}が知らない老紳士の向かいに座ってしまった夜。勘定を突き返すと、彼は小銭で卓の上に塔を建てた。
+:::
+
 // カイロタワーのデート（2026-11-30 作り直し。W3）。設計：drafts/REWRITE_20261130.md の2章・4章、STORY_DESIGN.md の5章。夜だけ。
 // 芯：彼女が「今日のお茶は、わたしが払う」と決めてくる（バイブル「甘えたい／対等でありたい」）。
 //   回る食堂で、席を立って戻ったら卓が回って行ってしまい、知らない老紳士ムニールの向かいに座って、勘定の決意を本人に宣言してしまう（喜劇）。

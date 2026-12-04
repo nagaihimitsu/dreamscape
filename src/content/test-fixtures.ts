@@ -110,6 +110,10 @@ export async function replaceFixtureFile(file: string, data: string | Uint8Array
  * "battles", "backgrounds") and `id` the entry's ID or record key. Each call
  * starts again from the repository's copy of that file; `fragment` is that
  * whole file, for changes that involve neighbouring entries.
+ *
+ * An entry written as a registration block (docs/16 stage 4c-2) goes whole to a data file (the one with its other
+ * fields, else its city's or the journey's), and its block leaves the fixture's story (blank lines in its place); the
+ * entries of that file whose blocks an earlier call took out are written whole again, as the repository has them.
  */
 export async function changeCatalogEntry<Entry = any>(
   fixture: string,
@@ -119,15 +123,126 @@ export async function changeCatalogEntry<Entry = any>(
   change: (entry: Entry, fragment: any) => void,
 ): Promise<void> {
   const root = path.resolve(".");
-  const merged = loadContentSources(root).catalogs[kind];
-  const items = merged?.provenance.items[key];
-  const index = items ? (merged!.value as Record<string, { id?: string }[]>)[key].findIndex((entry) => entry.id === id) : -1;
-  const file = items ? items[index] : merged?.provenance.keys[key]?.[id];
-  if (!file) throw new Error(`No ${kind} entry ${key}/${id}`);
-  const fragment = await readCatalogPart(file, kind);
-  const entry = Array.isArray(fragment[key]) ? fragment[key].find((item: { id?: string }) => item.id === id) : fragment[key][id];
+  const sources = loadContentSources(root);
+  const merged = sources.catalogs[kind];
+  if (!merged) throw new Error(`No ${kind} entry ${key}/${id}`);
+  const value = merged.value as Record<string, unknown>;
+  const idOf = (entry: Record<string, unknown>) => entry.id ?? entry.battleId;
+  const placeOf = (list: string, entryId: string) => {
+    const items = merged.provenance.items[list];
+    const index = items ? (value[list] as Record<string, unknown>[]).findIndex((entry) => idOf(entry) === entryId) : -1;
+    const provenance = items ? items[index] : merged.provenance.keys[list]?.[entryId];
+    const story = sources.storyFiles.find((item) => item.registrations.some((entry) => entry.kind.catalog === kind && entry.kind.list === list && entry.id === entryId));
+    if (!story) return { file: provenance };
+    const layer = path.dirname(story.cityId ? path.dirname(path.dirname(story.file)) : story.file);
+    const file = provenance && isDataFile(provenance) ? provenance : story.cityId ? cityDataFile(layer, story.cityId) : path.join(layer, JOURNEY_DATA_FILE);
+    const whole = structuredClone(items ? (value[list] as Record<string, unknown>[])[index] : (value[list] as Record<string, Record<string, unknown>>)[entryId]);
+    return { file, story, whole };
+  };
+  const target = placeOf(key, id);
+  if (!target.file) throw new Error(`No ${kind} entry ${key}/${id}`);
+  const inks = new Map<string, string[]>();
+  const inkLines = async (story: string) => {
+    const ink = path.join(fixture, path.relative(root, story));
+    if (!inks.has(ink)) inks.set(ink, (await readFile(ink, "utf8")).split("\n"));
+    return inks.get(ink)!;
+  };
+  const isBlockLine = (line: string | undefined) => /^\s*:::\s*[a-z_]+\s/u.test(line ?? "");
+  const fragment = await readCatalogPart(target.file, kind);
+  const put = (list: string, entryId: string, whole: Record<string, unknown>) => {
+    if (Array.isArray(fragment[list] ?? [])) {
+      const entries: Record<string, unknown>[] = (fragment[list] ??= []);
+      const at = entries.findIndex((item) => idOf(item) === entryId);
+      if (at >= 0) entries[at] = whole; else entries.push(whole);
+    } else fragment[list][entryId] = whole;
+  };
+  for (const story of sources.storyFiles)
+    for (const block of story.registrations) {
+      if (block.kind.catalog !== kind) continue;
+      const own = block.kind.list === key && block.id === id;
+      const place = own ? target : placeOf(block.kind.list, block.id);
+      if (place.file !== target.file || !place.whole) continue;
+      const lines = await inkLines(story.file);
+      // Found by its opening line: an earlier change of the fixture's file (placeKnot) may have moved it.
+      const opening = lines.findIndex((line) => isBlockLine(line) && line.trim().split(/\s+/u).slice(1).join(" ") === `${block.kind.name} ${block.id}`);
+      if (own && opening >= 0)
+        for (let line = opening; line < lines.length; line += 1) {
+          const closing = line > opening && /^\s*:::\s*$/u.test(lines[line]);
+          lines[line] = "";
+          if (closing) break;
+        }
+      // Taken out now or by an earlier call: the whole entry is the data file's.
+      if (own || opening < 0) put(block.kind.list, block.id, place.whole);
+    }
+  for (const [ink, lines] of inks) await writeFile(ink, lines.join("\n"));
+  const entry = Array.isArray(fragment[key]) ? fragment[key].find((item: Record<string, unknown>) => idOf(item) === id) : fragment[key][id];
   change(entry, fragment);
-  await writeCatalogPart(path.join(fixture, path.relative(root, file)), kind, fragment);
+  await writeCatalogPart(path.join(fixture, path.relative(root, target.file)), kind, fragment);
+}
+
+/**
+ * Write a journey's registration blocks into its data files in a fixture made by prepareContentFixture, as before docs/16
+ * stage 4c-2, for a test that reads and changes the catalogs' entries there: each data file's part of a catalog gets the
+ * whole entries of its own and of the blocks of its stories (its city's; journey.ink's for the journey's file), in the
+ * catalog's order, and the blocks leave the stories (blank lines in their place; a file of blocks only goes). `layerDirectory` is the journey's
+ * content folder relative to the fixture (`journeys/milano/content`).
+ */
+export async function blocksToDataFiles(fixture: string, layerDirectory: string): Promise<void> {
+  const sources = loadContentSources(fixture);
+  const layer = path.join(fixture, layerDirectory);
+  const stories = sources.storyFiles.filter((story) => story.file.startsWith(`${layer}${path.sep}`) && story.registrations.length);
+  const dataFileOf = (cityId: string | undefined) => cityId ? cityDataFile(layer, cityId) : path.join(layer, JOURNEY_DATA_FILE);
+  const parts = new Map<string, Map<MergedKind, Record<string, unknown>>>();
+  const partOf = async (file: string, kind: MergedKind) => {
+    const kinds = parts.get(file) ?? new Map<MergedKind, Record<string, unknown>>();
+    parts.set(file, kinds);
+    if (!kinds.has(kind)) kinds.set(kind, await readCatalogPart(file, kind).catch(() => ({})));
+    return kinds.get(kind)!;
+  };
+  for (const story of stories) {
+    for (const block of story.registrations) {
+      const kind = block.kind.catalog as MergedKind;
+      const merged = sources.catalogs[kind]!;
+      const value = merged.value as Record<string, unknown>;
+      const idKey = block.kind.idKey ?? "id";
+      // Where the merged entry comes from: a data file that has the entry's other fields, else the block's story.
+      const file = block.kind.record ? merged.provenance.keys[block.kind.list]?.[block.id]
+        : merged.provenance.items[block.kind.list]?.[(value[block.kind.list] as Record<string, unknown>[]).findIndex((item) => item[idKey] === block.id)];
+      const target = file && isDataFile(file) ? file : dataFileOf(story.cityId);
+      const part = await partOf(target, kind);
+      part.schemaVersion ??= (value.schemaVersion as number | undefined) ?? 1;
+      if (block.kind.record) {
+        part[block.kind.list] = { ...(part[block.kind.list] as Record<string, unknown> | undefined), [block.id]: (value[block.kind.list] as Record<string, unknown>)[block.id] };
+        continue;
+      }
+      const all = value[block.kind.list] as Record<string, unknown>[];
+      const list = ((part[block.kind.list] as Record<string, unknown>[] | undefined) ?? []).filter((item) => item[idKey] !== block.id);
+      // The whole entry, at its place in the catalog's order among the part's entries.
+      const entry = all.find((item) => item[idKey] === block.id)!;
+      const position = (item: Record<string, unknown>) => all.findIndex((other) => other[idKey] === item[idKey]);
+      list.push(entry);
+      part[block.kind.list] = list.sort((left, right) => position(left) - position(right));
+    }
+    const lines = (await readFile(story.file, "utf8")).split("\n");
+    for (const block of story.registrations)
+      for (let line = block.line - 1; line < lines.length; line += 1) {
+        const closing = line > block.line - 1 && /^\s*:::\s*$/u.test(lines[line]);
+        lines[line] = "";
+        if (closing) break;
+      }
+    // A file of blocks only (cities/<city>/<city>.ink, journey.ink) goes: nothing is left in it.
+    if (lines.every((line) => !line.trim() || /^\s*\/\//u.test(line))) await rm(story.file);
+    else await writeFile(story.file, lines.join("\n"));
+  }
+  for (const [file, kinds] of parts) {
+    try {
+      await readFile(file);
+    } catch {
+      await mkdir(path.dirname(file), { recursive: true });
+      await writeFile(file, JSON.stringify({ schemaVersion: 1 }));
+    }
+    for (const [kind, part] of kinds) await writeCatalogPart(file, kind, part);
+  }
 }
 
 /** A data file (`journey.data.json`, `cities/<city>/<city>.data.json`) gives its parts of catalogs in `catalogs`, by kind. */
@@ -191,14 +306,14 @@ export function storySourceFile(id: string): string {
 
 /**
  * One knot of a place file's source (cities/<city>/…): its text from its line `=== <knot> ===` to the
- * blank line before the next knot or comment line (Milan's place files leave a blank line between a knot,
- * its helper knots and the next scene's comments), and the source without that text. Throws when the
- * source has no such knot.
+ * blank line before the next knot, comment line or registration block (Milan's place files leave a blank line
+ * between a knot, its helper knots and the next scene's comments or block), and the source without that text.
+ * Throws when the source has no such knot.
  */
 export function placeKnot(source: string, knot: string): { text: string; without: string } {
   const start = source.indexOf(`=== ${knot} ===\n`);
   if (start < 0 || (start > 0 && source[start - 1] !== "\n")) throw new Error(`No knot ${knot}`);
-  const next = /\n\n(?=\/\/|===)/gu;
+  const next = /\n\n(?=\/\/|===|:::\s*(?!quiz\b)[a-z_]+\s)/gu;
   next.lastIndex = start;
   const blank = next.exec(source)?.index ?? -1;
   const end = blank < 0 ? source.length : blank + 1;

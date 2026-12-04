@@ -20,6 +20,27 @@ INCLUDE modules.ink
 // 人前の触れ合いは控えめ（物語の設計 0章の5）。ミイラを笑いや小道具にしない（笑うのは書類のことで、王のことではない）。
 // 部屋の作り（暗さ・階段など）は確かめていないので書かない。
 
+::: destination cairo_nmec
+name: 国立エジプト文明博物館
+description: フスタートにある博物館。2021年に、王と女王のミイラ22体がタハリールの博物館からここへ移された。
+background: eg_bg_cairo_nmec
+:::
+
+::: date eg_cairo_date_nmec
+kind: normal
+title: 静かな部屋の笑い声
+description: フスタートの国立エジプト文明博物館で、王のミイラの部屋を訪ねる。大広間で見上げた像の、本人に会いに。
+destination: cairo_nmec
+background: eg_bg_cairo_nmec
+choice_count: 2
+effect_count: 2
+:::
+
+::: memory eg_cairo_date_nmec_memory
+title: パスポールの王
+description: 王のミイラの部屋で、静けさの番の人を笑わせてしまった。三千年たっても、引っ越しは書類だった。
+:::
+
 === eg_cairo_date_nmec ===
 # scene: date
 # title: 静かな部屋の笑い声

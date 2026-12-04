@@ -21,6 +21,29 @@ INCLUDE modules.ink
 // 謝る拍は置かない（2026-11-30 の編全体の決まり）。人前の触れ合いは控えめ（設計 0章の5）：土の付いた手を見せ合うだけ。
 // 時間帯は決めていない（夜は、閉まる前の灯りの下で掘る）。
 
+::: destination cairo_azhar_park
+name: アズハル公園
+description: 何百年もがれきを捨てた丘を公園にし、2005年に開いた。丘の上から城塞やモスクのミナレットの並びが見える。
+background: eg_bg_cairo_azhar_park
+:::
+
+::: date eg_cairo_date_azhar_park
+kind: normal
+title: がれきに一本
+description: 何百年もがれきを捨ててきた丘の公園。花壇で、腰を痛めた庭師が、苗木を一本植えあぐねている。
+destination: cairo_azhar_park
+background: eg_bg_cairo_azhar_park
+choice_count: 2
+effect_count: 2
+clear_title: がれきの上の一本
+clear_description: 庭師の代わりに、{heroine_name}がシャベルを持った。掘るたびにがれきが出る丘に、二人で苗木を一本植えた。
+:::
+
+::: memory eg_cairo_date_azhar_park_memory
+title: がれきに一本
+description: 何百年分のがれきの丘を、庭師の代わりに掘った。穴の底から出た器のかけらと一緒に、苗木を一本植えた。
+:::
+
 === eg_cairo_date_azhar_park ===
 # scene: date
 # title: がれきに一本

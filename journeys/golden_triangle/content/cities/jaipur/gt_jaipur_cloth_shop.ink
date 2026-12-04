@@ -11,6 +11,23 @@ INCLUDE modules.ink
 //               → back_to_first  ₹1,200（値切ろうとした分、版は押させてもらえないまま、言い値で買う）
 // ヒロインが自分で値切るのは、ジョーハリー・バザールのデートが初めて。そのデートの後だけ、ここで値切りかけて断られる。
 
+::: shop gt_jaipur_cloth_shop
+name: 木版プリントの店
+description: サーンガーネールの刷り師が、旧市街に出している店。刷った布を店先に吊るし、奥の台では木の版で花を押している。
+heroine_line: 吊るしてある布、どれも小さな花が並んでる。近くで見たら、ひとつずつ違ったりして
+outfits: gt_kurta_block_print
+photo_asset: gt_img_jaipur_cloth_shop
+:::
+
+::: outfit gt_kurta_block_print
+costume: kurta_01
+name: 木版プリントのクルタ
+description: サーンガーネールの刷り師が、彫った木の版に染料をつけ、手で一つずつ押して柄を付けた綿のクルタ（長い上着）に、揃いのゆったりしたズボン。生成りの地に、赤い花の小さな模様が並ぶ。
+price: 1200
+bought_line: よく見ると、花がひとつずつちょっとずつ違うの。手で押したんだって思うと、なんだか愛おしくない？
+terms: gt_term_kurta gt_term_block_print
+:::
+
 // 初めて店に入ったときだけ。この後に、交渉の場面（gt_jaipur_cloth_shop_haggle）が続く。
 === gt_jaipur_cloth_shop_intro ===
 # scene: talk

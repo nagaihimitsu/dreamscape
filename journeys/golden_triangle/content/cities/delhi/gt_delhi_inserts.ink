@@ -580,8 +580,51 @@ Agra? Your train is cancelled today.
     でも……もし本当だったら。乗り遅れたら、アーグラの宿も、全部ずれちゃう
 - -> END
 
+::: landmark delhi_new_delhi_station
+name: ニューデリー駅
+description: アーグラ行きの列車が出る駅。駅前で、親切な人が運休を知らせてくる。
+image_asset: gt_img_delhi_station_front
+battle: gt_delhi_special_station_battle
+observation: false
+clues: gt_delhi_clue_station_vest gt_delhi_clue_dubey_announcement gt_delhi_clue_station_office
+:::
+
+::: clue gt_delhi_clue_station_vest
+landmark: delhi_new_delhi_station
+kind: document
+title: 名札とベストと無線機
+description: 白いシャツに名札を下げた青年と、反射材のベストに無線機の男。どちらも駅の係員らしく見える。2022年には、ニューデリー駅で検札係を装っていた11人が捕まった。多くが偽の採用通知や身分証を持ち、ホームでよく見る検札係と同じ、白いシャツに黒いズボンだった。
+:::
+
+::: clue gt_delhi_clue_dubey_announcement
+landmark: delhi_new_delhi_station
+kind: document
+title: 元・案内放送係の話
+description: 「運休・遅れのご案内は、駅の構内放送と、駅の掲示板にて行っております。駅の外でお客様をお呼び止めし、運休とお伝えする者は――わたしの知るかぎり、駅の者ではございません。ご不明の点は、駅の中の窓口か、お電話の139番にてお確かめください」――ロディ・ガーデンで、駅の案内放送を三十年していたドゥベイさんに聞いた。
+:::
+
+::: clue gt_delhi_clue_station_office
+landmark: delhi_new_delhi_station
+kind: document
+title: 「政府公認」の看板
+description: 道の向かいの路地の入口に、英語の看板。政府公認・観光案内所。矢印は路地の奥を指している。日本の外務省の安全情報によると、インド政府観光局はツアーの手配をしていない。2019年には、デリー警察が私設の旅行会社に、看板に政府のロゴを使わないよう申し渡した。
+:::
+
+::: battle gt_delhi_special_station_battle
+title: 今朝決まった運休
+description: ニューデリー駅の前で、名札の青年が列車の運休を告げる。
+enemy_name: 青年
+enemy_title: 駅前の「案内係」
+enemy_description: 駅前の同じ角に、毎朝立っている。白いシャツに名札を下げ、困った顔の旅行者には、誰よりも先に声をかける。
+quiz: gt_delhi_special_station_quiz
+format: B
+landmark: delhi_new_delhi_station
+background: gt_bg_delhi_station_front
+portrait: abstract
+:::
+
 // 【4】都市の出発：道1（ロディ・ガーデンでドゥベイの話を聞いた人）。推理クイズB（矛盾追及）。
-// battles/catalog.json の gt_delhi_special_station_battle の storyId がこの knot を指す。主張・追及は手伝いの knot _claim・_press。
+// 主張・追及は手伝いの knot _claim・_press。
 // 道を渡る前に見抜くので、案内所の場面 gt_delhi_depart_scam_office（# when: not clue …）は流れない。
 // 会話の選択肢の札（終わりの返事の3択の # rel:）は、このクイズを最初に遊んだときだけ当たる。
 === gt_delhi_depart_scam_quiz ===

@@ -8,7 +8,47 @@ INCLUDE modules.ink
 // - 聖画を値段で語らない。ゲニザの見つかった年・点数・聖画の古さ・柱の数は台詞に使わない。
 // - 祈る人を笑いにしない。笑いは、金箔を追いかける冒頭だけに置く。
 
-// ───── 観光案内。tourism/catalog.json の guideStoryId がこの knot を指す。
+::: landmark cairo_coptic_cairo
+name: オールド・カイロのコプト地区
+description: 吊り下げ教会の階段の上で、若い女性が聖画に金を貼っている。
+image_asset: eg_img_cairo_coptic_cairo
+battle: eg_cairo_main_coptic_cairo_battle
+clues: eg_obs_cairo_coptic_cairo_bell_towers eg_obs_cairo_coptic_cairo_stairs eg_obs_cairo_coptic_cairo_raised_church
+order: guide battle observe
+:::
+
+::: clue eg_obs_cairo_coptic_cairo_bell_towers
+landmark: cairo_coptic_cairo
+kind: hotspot
+title: 二つの鐘楼
+description: 鐘楼が二つ並ぶ正面は19世紀のもの。通りの鉄の門をくぐり、狭い中庭の先に見える。
+:::
+
+::: clue eg_obs_cairo_coptic_cairo_stairs
+landmark: cairo_coptic_cairo
+kind: hotspot
+title: 入口へ上る階段
+description: 教会へは29段の階段を上る。昔の旅人は「階段の教会」と呼んだ。
+:::
+
+::: clue eg_obs_cairo_coptic_cairo_raised_church
+landmark: cairo_coptic_cairo
+kind: hotspot
+title: 高い所の教会
+description: 吊り下げ教会の名は、ローマの要塞バビロンの門の上に建ち、身廊が通路の上に架かっていることから。
+:::
+
+::: episode eg_cairo_main_coptic_cairo
+kind: episode
+landmark: cairo_coptic_cairo
+battle: eg_cairo_main_coptic_cairo_battle
+title: 消した一枚
+description: 吊り下げ教会の階段の上で、若い女性が聖画に金を貼っている。
+clear_title: 今日は、しない
+clear_description: 祈る人を撮ってしまい、写真を消して謝った。言い伝えの結末を、彼女はデミアナの声では聞けなかった。指先の金は、まだ取れない。
+:::
+
+// ───── 観光案内。
 // クイズ1の答え（要塞の門の塔の上）を先に言わない。彼女の「上に答えがある気がする」は、クイズの後の
 // デミアナの「上じゃなくて、足の下」で返す。黒い服の女性（ウンム・ミーナ）は、本筋で祈っている人。
 === eg_cairo_coptic_cairo_guide ===
@@ -41,7 +81,20 @@ INCLUDE modules.ink
 数えながら上ってもいい？　名前の謎、上に答えがある気がする
 -> END
 
-// ───── 本筋。battles/catalog.json の eg_cairo_main_coptic_cairo_battle の storyId がこの knot を指す。
+::: battle eg_cairo_main_coptic_cairo_battle
+title: 消した一枚
+description: 吊り下げ教会の階段の上で、聖画に金を貼るデミアナに会う。中の天井を見上げた彼女は、そのまま、祈る人に携帯を向けてしまう。
+landmark: cairo_coptic_cairo
+enemy_name: デミアナ
+enemy_title: 聖画の店の娘
+enemy_description: 父の描いた聖画に、金を貼っている。父の口まねで、この教会の言い伝えを語る。祈りに来る人の朝を、軽く扱われるのが許せない。
+quiz: eg_cairo_main_coptic_cairo_quiz
+background: eg_bg_cairo_coptic_cairo
+portrait: abstract
+enemy_quote: 「息は、横に向けてください。金は、ため息でも飛ぶので」
+:::
+
+// ───── 本筋。
 // 場面の意図：
 // - 出会い：彼女の感嘆の息で、デミアナの金箔が一枚飛ぶ。彼女は階段を三段駆け下りて追いかけ、人さし指で受け止めてしまう
 //   （指に付いた金は、もう貼れない）。ここだけ笑い。指先の金は、場面の最後まで彼女の指に残る。

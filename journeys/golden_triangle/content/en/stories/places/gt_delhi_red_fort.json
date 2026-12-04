@@ -2,967 +2,774 @@
   "schemaVersion": 1,
   "lines": [
     {
-      "who": "narrator",
       "ja": "赤い城壁は、近づくほど空を削っていった。",
       "en": "The closer you got, the more the red walls cut into the sky."
     },
     {
-      "who": "narrator",
       "ja": "ラホール門の前には、手荷物検査の列が男女別に二本。",
       "en": "In front of Lahori Gate, there were two lines for the bag check: one for men, one for women."
     },
     {
-      "who": "narrator",
       "ja": "{heroine_name}は女性の列に並び、振り返って小さく手を振った。",
       "en": "{heroine_name} joined the women's line, turned around, and gave you a small wave."
     },
     {
-      "who": "heroine",
       "ja": "向こう側で会おうね。……なんだか、国境を越えるみたい",
       "en": "See you on the other side. ...It feels like crossing a border."
     },
     {
-      "who": "narrator",
       "ja": "列の前で、制服の女性係員が{heroine_name}の鞄を開けさせ、中のガイドブックを一瞥して閉じる。",
       "en": "At the front, a woman in uniform had {heroine_name} open her bag, glanced at the guidebook inside, and closed it."
     },
     {
-      "who": "narrator",
       "ja": "挟んであった段ボールの切れ端が、ひらりと落ちた。",
       "en": "A scrap of cardboard tucked inside fluttered to the ground."
     },
     {
-      "who": "heroine",
       "ja": "あっ、カムラさんの暗号！　これは大事なものです、すみません",
       "en": "Oh, Kamla's secret code! Sorry, that's really important!"
     },
     {
-      "who": "narrator",
       "ja": "係員が先に拾い上げ、一行目のヒンディー語を読んで、「暗くなってから、ね」とだけ言って少し笑った。",
       "en": "The guard picked it up first, read the Hindi on the first line, said only \"After dark, hm?\" and smiled a little."
     },
     {
-      "who": "narrator",
       "ja": "次の鞄が、もう台に載っている。",
       "en": "The next bag was already on the table."
     },
     {
-      "who": "narrator",
       "ja": "{heroine_name}は、返ってきた切れ端の一行目を指でなぞった。今は、まだ明るい昼間だ。",
       "en": "{heroine_name} traced the first line of the scrap with her finger. Right now, it was still bright daytime."
     },
     {
-      "who": "heroine",
       "ja": "暗くなってからって、何だろう。夕日がきれい、とか？　カムラさんの言い方だと、もっと何かありそう",
       "en": "\"After dark\"... what does that mean? A pretty sunset? The way Kamla wrote it, I think it's something more."
     },
     {
-      "who": "narrator",
       "ja": "門をくぐると、外の喧騒が一段遠くなった。",
       "en": "Through the gate, the noise outside felt much farther away."
     },
     {
-      "who": "narrator",
       "ja": "天井のある古い商店街が、奥へまっすぐ続いている。",
       "en": "An old covered market ran straight ahead into the fort."
     },
     {
-      "who": "narrator",
       "ja": "両側の小さな店に、腕輪や刺繍の小物がぎっしり並ぶ。",
       "en": "Small shops on both sides were packed with bangles and embroidered goods."
     },
     {
-      "who": "heroine",
       "ja": "お城の中に、商店街？　入ってすぐ買い物から始まるお城、初めて",
       "en": "A shopping street inside a fort? This is my first fort that starts with shopping."
     },
     {
-      "who": "narrator",
       "ja": "腕輪の棚の前で、彼女の足が自然に遅くなる。遠くから、子どもたちの大合唱のようなざわめきが近づいてきた。",
       "en": "In front of the bangle shelves, her steps slowed all by themselves. From far away, a noise like a big children's choir was coming closer."
     },
     {
-      "who": "heroine",
       "ja": "……見るだけ。見るだけです。まだ何も買ってません",
       "en": "...Just looking. I'm just looking. I haven't bought anything yet."
     },
     {
-      "who": "narrator",
       "ja": "城門の奥、天井のある古い商店街チャッタ・チョーク。",
       "en": "Chhatta Chowk, an old covered market just inside the gate."
     },
     {
-      "who": "narrator",
       "ja": "{heroine_name}が腕輪の棚に手を伸ばしたとき、紺のセーターの波が押し寄せた。",
       "en": "Just as {heroine_name} reached for the bangle shelf, a wave of navy sweaters rushed in."
     },
     {
-      "who": "narrator",
       "ja": "十二、三歳の子どもたち。四十人近く。全員がノートを開き、全員が同時に言った。",
       "en": "Children about twelve or thirteen. Nearly forty of them. Every one had a notebook open, and every one said at the same time:"
     },
     {
-      "who": "gt_delhi_red_fort_children",
       "ja": "インタビュー、プリーズ！",
       "en": "Interview, please!"
     },
     {
-      "who": "heroine",
       "ja": "えっ、えっ、わたし？　待って、四十人？",
       "en": "What, what, me? Wait, forty of you?"
     },
     {
-      "who": "enemy",
       "ja": "三十八人です。二人はトイレ。……すみません、引率のニディです",
       "en": "Thirty-eight. Two are in the toilet. ...Sorry, I'm Nidhi, their teacher"
     },
     {
-      "who": "narrator",
       "ja": "ショールを肩に掛け直した女性が、笛を首から下げたまま頭を下げる。下げ方が速い。謝り慣れている。",
       "en": "A woman with her shawl pulled back onto her shoulder bowed, a whistle hanging from her neck. She bowed fast. She was used to saying sorry."
     },
     {
-      "who": "enemy",
       "ja": "英語の宿題なんです。『外国人観光客に遺産について質問する』",
       "en": "It's an English homework. \"Ask a foreign tourist about heritage.\""
     },
     {
-      "who": "enemy",
       "ja": "一時間後にバスが出ます。さっき韓国の団体に逃げられました",
       "en": "The bus leaves in an hour. A Korean group just ran away from us"
     },
     {
-      "who": "heroine",
       "ja": "逃げたくなる気持ちも、ちょっと分かります……",
       "en": "I can kind of understand why they ran..."
     },
     {
-      "who": "enemy",
       "ja": "分かります。わたしも毎日逃げたい。でも、この子たちを手ぶらで帰すと、帰りのバスが地獄になるんです",
       "en": "I understand. I want to run away every day, too. But if I send these kids home empty-handed, the ride back is hell"
     },
     {
-      "who": "narrator",
       "ja": "先生の背後で、子どもたちが押し合う。誰が最初に聞くかで、もう小さな戦争が始まっていた。",
       "en": "Behind the teacher, the children pushed and shoved. A small war had already started over who would ask first."
     },
     {
-      "who": "heroine",
       "ja": "……分かりました。でも一人ずつ、順番に。押さないって約束してくれるなら",
       "en": "...All right. But one at a time, in order. If you promise not to push"
     },
     {
-      "who": "enemy",
       "ja": "聞いた？　一列！　約束を破った人は、バスで歌を歌ってもらいます",
       "en": "Did you hear that? One line! Anyone who breaks the promise sings on the bus"
     },
     {
-      "who": "narrator",
       "ja": "一瞬で列ができた。歌はよほど嫌らしい。先頭は三つ編みの女の子。ノートの文字は几帳面で、質問には番号まで振ってある。",
       "en": "A line formed in a second. They must really hate singing. At the front was a girl with braids. Her notebook was neat, and her questions even had numbers."
     },
     {
-      "who": "gt_anjali",
       "ja": "学級委員のアンジャリです。質問は、番号順にします",
       "en": "I'm Anjali, the class representative. We'll ask in number order"
     },
     {
-      "who": "narrator",
       "ja": "列の最後に、一人だけノートを閉じたままの少年がいる。前の子の背中ばかり見ていた。",
       "en": "At the very end of the line, one boy kept his notebook closed. He only looked at the back of the child in front."
     },
     {
-      "who": "narrator",
       "ja": "アンジャリが胸を張り、宮殿の奥、白い大理石の広間を指さした。外国人がどれくらい知っているか、試す顔だった。",
       "en": "Anjali puffed out her chest and pointed deep into the palace, to a white marble hall. She wanted to test how much a foreigner knew."
     },
     {
-      "who": "narrator",
       "ja": "アンジャリの眉が、少しだけ下がった。外国人が知っていたのが、ほんの少し悔しいらしい。それでもすぐに付け足す。",
       "en": "Anjali's eyebrows dropped a little. She was a bit annoyed that the foreigner knew. Still, she quickly added:"
     },
     {
-      "who": "gt_anjali",
       "ja": "書いたのはアミール・フスローです！",
       "en": "It was written by Amir Khusrau!"
     },
     {
-      "who": "narrator",
       "ja": "アンジャリが胸を張って正解を読み上げる。",
       "en": "Anjali proudly read out the right answer."
     },
     {
-      "who": "gt_anjali",
       "ja": "地上に楽園があるなら、それはここ！　書いたのはアミール・フスローです！",
       "en": "If there is a paradise on earth, it is here! It was written by Amir Khusrau!"
     },
     {
-      "who": "narrator",
       "ja": "列の最後で、閉じたノートの少年が何か言った。声が小さすぎて、隣の子にしか届かない。",
       "en": "At the end of the line, the boy with the closed notebook said something. His voice was so small that only the child next to him heard it."
     },
     {
-      "who": "narrator",
       "ja": "隣の子が大声で通訳した。",
       "en": "The child next to him said it loudly for him."
     },
     {
-      "who": "gt_delhi_red_fort_classmate",
       "ja": "ファイズが、『誰が書いたかは分かってない』って！",
       "en": "Faiz says, \"Nobody knows who wrote it!\""
     },
     {
-      "who": "narrator",
       "ja": "アンジャリが振り返って睨む。少年は首をすくめ、それきり何も言わなかった。何人かが笑った。",
       "en": "Anjali turned and glared. The boy pulled his head in and said nothing more. Some of the children laughed."
     },
     {
-      "who": "heroine",
       "ja": "先生。今の子は……",
       "en": "Teacher. That boy..."
     },
     {
-      "who": "enemy",
       "ja": "ファイズ。話しません。去年の春から、授業で一度も",
       "en": "Faiz. He doesn't speak. Not once in class since last spring"
     },
     {
-      "who": "narrator",
       "ja": "先生は腕時計を見ながら言った。冷たいというより、もう何度も同じ説明をした人の速さだった。",
       "en": "The teacher said it while looking at her watch. It was not cold. It was the speed of someone who had given this same explanation many times."
     },
     {
-      "who": "enemy",
       "ja": "次！　ソーヌー！",
       "en": "Next! Sonu!"
     },
     {
-      "who": "narrator",
       "ja": "二番手の男の子が、敬礼したまま前に出る。敬礼の角度が妙に本格的で、周りがまた笑った。",
       "en": "The second boy stepped forward, still saluting. His salute was oddly serious, and the others laughed again."
     },
     {
-      "who": "gt_sonu",
       "ja": "正解！",
       "en": "Correct!"
     },
     {
-      "who": "narrator",
       "ja": "ソーヌーはそう叫んで、城壁に向かって演説の真似を始めた。",
       "en": "Sonu shouted that, then started to copy a speech toward the fort wall."
     },
     {
-      "who": "narrator",
       "ja": "振り回した手が、通路わきの土産物屋の棚に当たった。",
       "en": "His swinging hand hit a shelf at the souvenir shop by the passage."
     },
     {
-      "who": "narrator",
       "ja": "吊るしてあった鈴が、一斉に鳴った。",
       "en": "The hanging bells all rang at once."
     },
     {
-      "who": "gt_sonu",
       "ja": "ブブー",
       "en": "Buzz!"
     },
     {
-      "who": "narrator",
       "ja": "ソーヌーはそう言って、城壁の上で国旗を掲げる首相の真似を始めた。",
       "en": "Sonu said that, then started to act like the prime minister raising the flag on the wall."
     },
     {
-      "who": "enemy",
       "ja": "ソーヌー！　鈴の代金はお父さんに請求します！　……はい、ここまで。バスに向かいます",
       "en": "Sonu! I'll send the bill for the bells to your father! ...All right, that's it. To the bus"
     },
     {
-      "who": "narrator",
       "ja": "列が崩れて歩き出す。最後の少年もノートを抱えて歩き出した。一度も開かないまま。",
       "en": "The line broke up and began to walk. The last boy walked too, holding his notebook. He never opened it."
     },
     {
-      "who": "heroine",
       "ja": "待ってください。まだ質問していない子がいます",
       "en": "Please wait. There's a child who hasn't asked yet"
     },
     {
-      "who": "enemy",
       "ja": "三十八人と一時間です。話さない子を待つ時間は、わたしにはないんです",
       "en": "I have thirty-eight children and one hour. I don't have time to wait for a child who doesn't speak"
     },
     {
-      "who": "heroine",
       "ja": "じゃあ、わたしの時間を使います。一分だけ。……押したりしません。待つだけです",
       "en": "Then I'll use my time. Just one minute. ...I won't push. I'll only wait"
     },
     {
-      "who": "narrator",
       "ja": "先生は口を開きかけ、閉じた。腕時計を見て、もう一度{heroine_name}を見る。",
       "en": "The teacher opened her mouth and closed it. She looked at her watch, then at {heroine_name} again."
     },
     {
-      "who": "enemy",
       "ja": "……一分です。あなたが無駄にした一分は、あとで生徒に恨まれますよ",
       "en": "...One minute. The children may hold that minute against you later"
     },
     {
-      "who": "narrator",
       "ja": "{heroine_name}は少年の前にしゃがんだ。目の高さが合う。何も聞かず、ただ待つ。",
       "en": "{heroine_name} crouched in front of the boy. Their eyes were level. She asked nothing. She just waited."
     },
     {
-      "who": "narrator",
       "ja": "三十秒。ファイズはノートを開き、一行書いて、こちらへ向けた。それから、かすれた声で読み上げた。",
       "en": "Thirty seconds. Faiz opened his notebook, wrote one line, and turned it toward you. Then he read it aloud in a rough voice."
     },
     {
-      "who": "gt_faiz",
       "ja": "この楽園に住んでいた人は、ここで、どうなったの",
       "en": "What happened to the person who lived in this paradise, here?"
     },
     {
-      "who": "narrator",
       "ja": "騒いでいた子どもたちが、一人ずつ黙っていった。",
       "en": "The noisy children went quiet, one by one."
     },
     {
-      "who": "narrator",
       "ja": "ファイズの目が、初めてまっすぐこちらを見た。そして、続きを自分で話し始めた。",
       "en": "For the first time, Faiz looked straight at you. And then he began to tell the rest himself."
     },
     {
-      "who": "gt_faiz",
       "ja": "最後の皇帝。詩を書く人だった。自分の家で、裁判にかけられて、遠くへ送られた",
       "en": "The last emperor. He was a poet. He was put on trial in his own house, and sent far away"
     },
     {
-      "who": "narrator",
       "ja": "ファイズは小さく首を振り、答えを自分で話し始めた。",
       "en": "Faiz shook his head a little and began to tell the answer himself."
     },
     {
-      "who": "gt_faiz",
       "ja": "最後の皇帝は、自分の家で裁判にかけられた。詩を書く人だった。それから、遠くへ送られた",
       "en": "The last emperor was put on trial in his own house. He was a poet. Then he was sent far away"
     },
     {
-      "who": "narrator",
       "ja": "声は小さい。けれど、もう途切れなかった。",
       "en": "His voice was small. But it did not break again."
     },
     {
-      "who": "narrator",
       "ja": "楽園と書かれた広間の主が、同じ建物で囚人になった話。",
       "en": "The story of the master of the hall called paradise, who became a prisoner in the same building."
     },
     {
-      "who": "narrator",
       "ja": "三十八人が、誰も茶化さずに聞いていた。",
       "en": "Thirty-eight children listened, and no one made fun."
     },
     {
-      "who": "heroine",
       "ja": "すごい。わたし、今の話、一生忘れないと思う",
       "en": "That was amazing. I think I'll remember that story all my life"
     },
     {
-      "who": "narrator",
       "ja": "アンジャリが列から叫ぶ。",
       "en": "Anjali shouted from the line."
     },
     {
-      "who": "gt_anjali",
       "ja": "外国の人、全問正解！　ずるい、来年また来て！　もっと難しいの出すから！",
       "en": "Foreigner, all answers right! No fair, come back next year! I'll ask harder ones!"
     },
     {
-      "who": "narrator",
       "ja": "アンジャリが指を二本立てる。",
       "en": "Anjali held up two fingers."
     },
     {
-      "who": "gt_anjali",
       "ja": "二問正解。外国の人にしては、まあまあです",
       "en": "Two right. Pretty good, for a foreigner."
     },
     {
-      "who": "narrator",
       "ja": "ソーヌーが胸を叩く。",
       "en": "Sonu thumped his chest."
     },
     {
-      "who": "gt_sonu",
       "ja": "大丈夫！　バスで僕がインドの歴史を全部教えるから、乗っていって！",
       "en": "It's okay! I'll teach you all of Indian history on the bus, so come with us!"
     },
     {
-      "who": "enemy",
       "ja": "……あの子、去年から一度も、授業で手を挙げなかったんです",
       "en": "...That boy has never raised his hand in class since last year"
     },
     {
-      "who": "narrator",
       "ja": "先生はノートに何か書きつけ、すぐ顔を上げた。感動した顔ではなかった。",
       "en": "The teacher wrote something in her notebook, then looked up quickly. It wasn't the face of someone moved."
     },
     {
-      "who": "enemy",
       "ja": "でも、明日になったら、また黙りますよ。あなたは明日ここにいない。毎日あの子の隣にいるのは、わたしです",
       "en": "But tomorrow he'll go quiet again. You won't be here tomorrow. The one next to him every day is me"
     },
     {
-      "who": "heroine",
       "ja": "はい。……だから、先生に見ていてほしかったんです。今日、あの子が話したところ",
       "en": "Yes. ...That's why I wanted you to see it. The moment he spoke today"
     },
     {
-      "who": "narrator",
       "ja": "先生は答えず、笛を鳴らした。列が動き出す。歩きながら、一度だけ振り返った。",
       "en": "The teacher didn't answer and blew her whistle. The line began to move. As she walked, she looked back once."
     },
     {
-      "who": "enemy",
       "ja": "さっき三十八人と言いましたけど。聞いていたのは、三十九人でした",
       "en": "I said thirty-eight earlier. But the ones listening were thirty-nine"
     },
     {
-      "who": "narrator",
       "ja": "バスへ向かう列の最後、ファイズがノートを胸に抱えて歩いていく。閉じたノートの端から、さっきの一行がはみ出していた。",
       "en": "At the end of the line heading to the bus, Faiz walked along hugging his notebook. The line he wrote stuck out from the edge of the closed notebook."
     },
     {
-      "who": "narrator",
       "ja": "赤い城、暗くなってから。カムラの一覧の一行目が気になって、二人はもう一度、レッド・フォートの城門の前に来ていた。",
       "en": "The Red Fort, after dark. You couldn't stop thinking about the first line of Kamla's list, and you were back in front of the Red Fort gate."
     },
     {
-      "who": "narrator",
       "ja": "メモを見せると、門の係員は首をかしげた。",
       "en": "When you showed the note, the gate guard tilted his head."
     },
     {
-      "who": "gt_delhi_red_fort_guide",
       "ja": "暗くなってから？　昼の券で入れるのは、日没までですよ",
       "en": "After dark? A daytime ticket is good only until sunset"
     },
     {
-      "who": "narrator",
       "ja": "夜まで待つか、出直すか。二人は顔を見合わせた。",
       "en": "Wait for night, or come back? You looked at each other."
     },
     {
-      "who": "narrator",
       "ja": "そこへ、宿の主人から電話が入った。",
       "en": "Then a call came from the guesthouse owner."
     },
     {
-      "who": "gt_delhi_hotel_owner",
       "ja": "隣のカムラさんのお孫さんが、お二人を探しています",
       "en": "Kamla's grandson next door is looking for you two"
     },
     {
-      "who": "narrator",
       "ja": "急いで宿に戻ると、路地が騒がしかった。半分だけ荷を積んだトラック。",
       "en": "You hurried back to the guesthouse. The alley was noisy. A truck stood half loaded."
     },
     {
-      "who": "narrator",
       "ja": "集まった近所の人たち。段ボールには、どれも「JAIPUR」と書いてある。",
       "en": "Neighbors had gathered. Every cardboard box said \"JAIPUR.\""
     },
     {
-      "who": "narrator",
       "ja": "その真ん中で、しわの寄ったワイシャツの青年が電話に向かって怒鳴っていた。",
       "en": "In the middle, a young man in a wrinkled shirt was shouting into a phone."
     },
     {
-      "who": "narrator",
       "ja": "ヒンディー語と英語が、一文ごとに入れ替わる。",
       "en": "Hindi and English swapped places with every sentence."
     },
     {
-      "who": "narrator",
       "ja": "宿の主人が、こちらを指さした。青年が電話を切り、まっすぐ歩いてくる。",
       "en": "The guesthouse owner pointed at you. The young man hung up and walked straight toward you."
     },
     {
-      "who": "enemy",
       "ja": "アマンです。カムラの孫です。この前、路地で祖母と話していたのは、あなたたちですね",
       "en": "I'm Aman. Kamla's grandson. You were the ones talking with my grandmother in the alley the other day, right?"
     },
     {
-      "who": "heroine",
       "ja": "はい。……カムラさんに、何か？",
       "en": "Yes. ...Is something wrong with Kamla?"
     },
     {
-      "who": "enemy",
       "ja": "朝から、いないんです。携帯は段ボールの上に置きっぱなし。明日の朝六時には、ジャイプールへ発つのに",
       "en": "She's been gone since morning. Her phone is on top of a box. And tomorrow at six in the morning, we leave for Jaipur"
     },
     {
-      "who": "narrator",
       "ja": "アマンの目が、{heroine_name}の鞄に向いた。疑いを隠す余裕もない目だった。",
       "en": "Aman's eyes went to {heroine_name}'s bag. They were eyes with no room left to hide suspicion."
     },
     {
-      "who": "enemy",
       "ja": "祖母に何を言ったんですか。どこかへ連れていく約束でも？　観光客についていく人じゃないんです",
       "en": "What did you say to my grandmother? Did you promise to take her somewhere? She's not someone who follows tourists"
     },
     {
-      "who": "heroine",
       "ja": "何も。……これを、もらっただけです",
       "en": "Nothing. ...She only gave me this"
     },
     {
-      "who": "narrator",
       "ja": "アマンは切れ端を受け取り、祖母の字を読み進めるほど、顔をこわばらせた。",
       "en": "Aman took the scrap, and the more he read his grandmother's handwriting, the more his face stiffened."
     },
     {
-      "who": "enemy",
       "ja": "『鉄の柱、もう抱けない、腹立たしい』『東の門から三本目の木陰』……。誰かに文句を言ってるみたいだ",
       "en": "\"The iron pillar, I can't hug it anymore, how annoying.\" \"The shade of the third tree from the east gate.\"... It sounds like she's complaining to someone"
     },
     {
-      "who": "enemy",
       "ja": "最近の祖母は、亡くなった祖父に話しかけるんです。誰もいない椅子に、『プラカーシュ』って。これも、きっと",
       "en": "Lately my grandmother talks to my late grandfather. To an empty chair, saying \"Prakash.\" This must be the same"
     },
     {
-      "who": "narrator",
       "ja": "彼は警察と病院の番号を探し始めた。指が震えて、二度、画面を押し間違える。",
       "en": "He began to look for the numbers of the police and the hospital. His fingers shook, and twice he pressed the wrong spot on the screen."
     },
     {
-      "who": "heroine",
       "ja": "待ってください。あの日のカムラさん、すごくはっきりしてました",
       "en": "Please wait. Kamla was very clear that day"
     },
     {
-      "who": "heroine",
       "ja": "オートの運転手とはすぐ喧嘩になるから、出かけるときは地下鉄の女性車両に乗るんだって",
       "en": "She said she fights with auto-rickshaw drivers right away, so when she goes out she takes the metro's women's car"
     },
     {
-      "who": "enemy",
       "ja": "女性車両？　そんなもの、あるわけない。……ほら。やっぱり、話がおかしいんです",
       "en": "A women's car? There's no such thing. ...See? What she says is strange after all"
     },
     {
-      "who": "narrator",
       "ja": "毎日車で会社に通うアマンは、もう何年も地下鉄に乗っていないらしい。",
       "en": "Aman drove to work every day. It seemed he hadn't ridden the metro in years."
     },
     {
-      "who": "narrator",
       "ja": "アマンは黙って携帯で調べ、画面を見つめたまま動かなくなった。",
       "en": "Aman checked on his phone in silence, then stared at the screen without moving."
     },
     {
-      "who": "enemy",
       "ja": "……先頭車両。本当だ。知らなかった。祖母は、一人で地下鉄に乗れるんだ",
       "en": "...The front car. It's true. I didn't know. My grandmother can ride the metro by herself"
     },
     {
-      "who": "narrator",
       "ja": "宿の娘が、窓から身を乗り出した。",
       "en": "The guesthouse owner's daughter leaned out of a window."
     },
     {
-      "who": "gt_roohi",
       "ja": "アマン兄さん、女性車両はあるよ。先頭の車両",
       "en": "Brother Aman, there is a women's car. The front one"
     },
     {
-      "who": "enemy",
       "ja": "……知らなかった。祖母は、一人で地下鉄に乗れるんだ",
       "en": "...I didn't know. My grandmother can ride the metro by herself"
     },
     {
-      "who": "narrator",
       "ja": "病院の番号を押しかけていた指が、止まった。アマンは携帯を、ゆっくりポケットに戻した。",
       "en": "His finger, which had been about to press the hospital's number, stopped. Aman slowly put the phone back in his pocket."
     },
     {
-      "who": "heroine",
       "ja": "地下鉄に乗れるなら、どこへだって行けます。……それと、この一覧、最後の行だけ場所の名前がないんです",
       "en": "If she can ride the metro, she can go anywhere. ...And in this list, only the last line has no place name"
     },
     {
-      "who": "narrator",
       "ja": "五行目。カムラの字は、そこだけ大きかった。",
       "en": "The fifth line. Only there, Kamla's writing was big."
     },
     {
-      "who": "enemy",
       "ja": "旧市街の通りに、池なんてない。……祖母は、また昔の話を",
       "en": "There's no pond on any street in Old Delhi. ...She's talking about the old days again"
     },
     {
-      "who": "heroine",
       "ja": "昔の話なら、昔の地図で読めばいいんだと思います",
       "en": "If it's about the old days, I think we should read it with an old map"
     },
     {
-      "who": "heroine",
       "ja": "チャンドニー・チョーク。月光の広場。昔の池に、月が映ったから",
       "en": "Chandni Chowk. The square of moonlight. Because the moon was reflected in the old pond"
     },
     {
-      "who": "enemy",
       "ja": "……月が水に落ちた所。祖母の地図には、まだ池があるんだ",
       "en": "...Where the moon fell into the water. In my grandmother's map, the pond is still there"
     },
     {
-      "who": "enemy",
       "ja": "……チャンドニー・チョーク。月光の広場か。池なんて、とっくにないのに",
       "en": "...Chandni Chowk. The square of moonlight. And there hasn't been a pond for ages"
     },
     {
-      "who": "narrator",
       "ja": "すっかり日の落ちた路地の口で、アマンがオートリキシャを止めた。",
       "en": "The sun had gone down. At the mouth of the alley, Aman stopped an auto-rickshaw."
     },
     {
-      "who": "gt_delhi_auto_driver",
       "ja": "メーターは壊れてるよ",
       "en": "The meter is broken."
     },
     {
-      "who": "narrator",
       "ja": "デリーのオートには、メーターで決まる運賃がある。",
       "en": "In Delhi, an auto's fare is set by the meter."
     },
     {
-      "who": "narrator",
       "ja": "「壊れてる」は、メーターを使わずに、自分の言い値で乗せたいときの決まり文句らしい。",
       "en": "\"It's broken\" seems to be the standard line when a driver wants to carry you at a price he picks himself."
     },
     {
-      "who": "narrator",
       "ja": "運転手は、かなり高い値段を口にした。",
       "en": "The driver named a very high price."
     },
     {
-      "who": "narrator",
       "ja": "アマンは即座に聞き返した。",
       "en": "Aman asked back at once."
     },
     {
-      "who": "enemy",
       "ja": "いつ壊れた。今朝か？　さっきか？",
       "en": "When did it break? This morning? Just now?"
     },
     {
-      "who": "narrator",
       "ja": "値段が半分になるまで、三十秒。{heroine_name}は思わず小さく笑った。言い方が、路地で会ったカムラにそっくりだった。",
       "en": "In thirty seconds, the price was half. {heroine_name} laughed a little. The way he said it was just like Kamla in the alley."
     },
     {
-      "who": "narrator",
       "ja": "夜のチャンドニー・チョークは、昼より人が多い。揚げたてのパラーターの匂い。",
       "en": "Chandni Chowk at night had even more people than by day. The smell of fresh parathas."
     },
     {
-      "who": "narrator",
       "ja": "自転車リキシャの鈴。ショールの老婦人なら、百人はいる。",
       "en": "Bells of cycle rickshaws. There must be a hundred old women in shawls."
     },
     {
-      "who": "narrator",
       "ja": "アマンが祖母の写真を見せて回る。三軒目の揚げ菓子屋で、店主が手を打った。",
       "en": "Aman went around showing his grandmother's photo. At the third sweet shop, the owner clapped his hands."
     },
     {
-      "who": "gt_delhi_sweet_shopkeeper",
       "ja": "ああ、あのばあさんか。ジャレビー百グラムで三回値切った。それから聞かれたよ",
       "en": "Oh, that old woman. She bargained three times for a hundred grams of jalebi. Then she asked me"
     },
     {
-      "who": "gt_delhi_sweet_shopkeeper",
       "ja": "一年分の香辛料を、一番安く買えるのはどこかって",
       "en": "Where is the cheapest place to buy a year's worth of spices?"
     },
     {
-      "who": "enemy",
       "ja": "一年分……？　ジャイプールにも店はあるのに",
       "en": "A year's worth...? There are shops in Jaipur, too"
     },
     {
-      "who": "heroine",
       "ja": "カーリー・バーオリー。通りの西の端の、香辛料の市場です",
       "en": "Khari Baoli. A spice market at the west end of the street"
     },
     {
-      "who": "enemy",
       "ja": "カーリー・バーオリーだ。西の端の、香辛料の卸の通り。……子どもの頃、祖母に連れていかれた",
       "en": "Khari Baoli. The spice wholesale street at the west end. ...My grandmother took me there when I was a child"
     },
     {
-      "who": "narrator",
       "ja": "西へ歩くにつれて、空気が辛くなった。唐辛子の袋の山。三人そろって、くしゃみが止まらない。",
       "en": "As you walked west, the air got spicier. Mountains of chili sacks. All three of you could not stop sneezing."
     },
     {
-      "who": "narrator",
       "ja": "年配の問屋が、目を細めて覚えていた。",
       "en": "An older wholesaler narrowed his eyes and remembered."
     },
     {
-      "who": "gt_delhi_spice_trader",
       "ja": "来たよ。ガラムマサラを一年分。ジャイプールのは甘すぎるんだそうだ",
       "en": "She came. A year's worth of garam masala. She said the one in Jaipur is too sweet"
     },
     {
-      "who": "gt_delhi_spice_trader",
       "ja": "それと、城の灯りは何時から始まるか聞かれた。三十分前に出ていったよ",
       "en": "And she asked what time the lights at the fort start. She left thirty minutes ago"
     },
     {
-      "who": "narrator",
       "ja": "アマンは香辛料の袋に手をつき、深く息を吐いた。",
       "en": "Aman put his hand on a sack of spices and breathed out deeply."
     },
     {
-      "who": "enemy",
       "ja": "祖母は、誰にも何も頼まない人なんです",
       "en": "My grandmother never asks anyone for anything"
     },
     {
-      "who": "enemy",
       "ja": "僕の結婚式の準備で、家族はみんな僕に頼みごとをする",
       "en": "For my wedding, everyone in the family asks me for something"
     },
     {
-      "who": "enemy",
       "ja": "祖母だけは何も言わない。だから、何を考えてるのか分からない",
       "en": "Only my grandmother says nothing. So I don't know what she is thinking"
     },
     {
-      "who": "heroine",
       "ja": "カムラさん、迷子じゃないと思います。行きたい所に、一つずつ行ってるだけ",
       "en": "I don't think Kamla is lost. She's just going to the places she wants to go, one by one"
     },
     {
-      "who": "enemy",
       "ja": "八十近い人が、夜の旧市街で一人ですよ。何かあったら、あなたが責任を取れるんですか",
       "en": "A woman almost eighty, alone in Old Delhi at night. If something happens, can you take responsibility?"
     },
     {
-      "who": "heroine",
       "ja": "……取れません。だから、一緒に探してるんです",
       "en": "...I can't. That's why we're looking for her together"
     },
     {
-      "who": "narrator",
       "ja": "アマンは言い返しかけて、やめた。代わりに、城の方角を見た。",
       "en": "Aman started to answer back, then stopped. Instead, he looked toward the fort."
     },
     {
-      "who": "enemy",
       "ja": "でも、城はもう閉まってる。日が暮れたら入れない",
       "en": "But the fort is closed. You can't go in after dark"
     },
     {
-      "who": "narrator",
       "ja": "{heroine_name}は一覧を開いた。一行目。赤い城、と書いた横の注釈は、最初の日からずっと気になっていた。",
       "en": "{heroine_name} opened the list. The first line. The note next to \"The Red Fort\" had bothered her since the first day."
     },
     {
-      "who": "heroine",
       "ja": "夜の光と音のショー。城の中を歩きながら見るんです。暗くなってから、です",
       "en": "The light and sound show. You walk through the fort and watch. After dark, it says"
     },
     {
-      "who": "enemy",
       "ja": "光と音のショーか。城の中を歩いて回る……。暗くなってから、って、そういうことか",
       "en": "A light and sound show. Walking around inside the fort... So that's what \"after dark\" means"
     },
     {
-      "who": "narrator",
       "ja": "三人は城へ急いだ。昼の見学は、とうに終わっている。ラホール門で、アマンが次の回の券を三枚買った。",
       "en": "The three of you hurried to the fort. The daytime visit was long over. At Lahori Gate, Aman bought three tickets for the next show."
     },
     {
-      "who": "narrator",
       "ja": "中へ入ると、暗い城壁に光が走った。問屋の言っていた『城の灯り』だ。",
       "en": "Inside, light ran across the dark walls. It was the \"lights of the fort\" the wholesaler had mentioned."
     },
     {
-      "who": "narrator",
       "ja": "語り手の姿はどこにもない。どこからか、録音の語りが流れ出した。この城の皇帝たちの時代の話だ。",
       "en": "There was no narrator in sight. From somewhere, a recorded voice began to tell the story of the emperors of this fort."
     },
     {
-      "who": "narrator",
       "ja": "観客の列について歩きながら、アマンが首を振る。",
       "en": "Walking along with the line of visitors, Aman shook his head."
     },
     {
-      "who": "enemy",
       "ja": "祖父は堅物でした。結婚も親の決めた縁談で、映画も見ない人だった。こんなものに、祖母を連れてきたはずがない",
       "en": "My grandfather was a stiff man. His marriage was arranged by his parents, and he didn't watch movies. He would never have brought my grandmother to something like this"
     },
     {
-      "who": "heroine",
       "ja": "でも、一覧の一行目は、ここなんです",
       "en": "But the first line of the list is here"
     },
     {
-      "who": "enemy",
       "ja": "二人が結婚したのは、六十年前ですよ。光のショーなんて、あったはずがない。祖母の思い出は、どこかで混ざってるんです",
       "en": "They married sixty years ago. There can't have been a light show. Her memories must be mixed up somewhere"
     },
     {
-      "who": "narrator",
       "ja": "光が、内謁の間の白いアーチを照らし出した。遠足の子が指さした『楽園』の広間だ。その奥に、まだ人の姿は見えない。",
       "en": "The light picked out the white arches of the Diwan-i-Khas. It was the hall of \"paradise\" that the school children had pointed at. Deep inside, no one was visible yet."
     },
     {
-      "who": "heroine",
       "ja": "一九六五年に始まってます。アジアで最初のころの、光と音のショー。カムラさんの記憶は、混ざってなんかいません",
       "en": "It started in 1965. One of the first light and sound shows in Asia. Kamla's memory isn't mixed up at all"
     },
     {
-      "who": "narrator",
       "ja": "案内の係員が、小声で教えてくれた。",
       "en": "A guide quietly told you."
     },
     {
-      "who": "gt_delhi_red_fort_guide",
       "ja": "最初のショーは一九六五年です。アジアで一番早いころのものですよ",
       "en": "The first show was in 1965. It was one of the earliest in Asia"
     },
     {
-      "who": "enemy",
       "ja": "……六十年前。祖母は、十九だ",
       "en": "...Sixty years ago. My grandmother was nineteen"
     },
     {
-      "who": "narrator",
       "ja": "内謁の間のアーチの下、光の届かない端の段に、ショールの小さな人影が座っていた。膝の上に、香辛料の袋。カムラだ。",
       "en": "Under the arch of the Diwan-i-Khas, on a step at the edge where the light did not reach, a small figure in a shawl sat. A bag of spices lay on her lap. Kamla."
     },
     {
-      "who": "narrator",
       "ja": "すぐ隣は、空いている。カムラはそちらへ顔を向け、誰かと話すように唇を動かしていた。",
       "en": "The seat next to her was empty. Kamla was facing it, her lips moving as if she were talking to someone."
     },
     {
-      "who": "narrator",
       "ja": "駆け出しかけたアマンの前に、{heroine_name}が立った。",
       "en": "{heroine_name} stepped in front of Aman, who had started to run."
     },
     {
-      "who": "heroine",
       "ja": "一分だけ。……待ってください",
       "en": "Just one minute. ...Please wait"
     },
     {
-      "who": "narrator",
       "ja": "録音の語りが途切れた。静かになった広間に、カムラの声が聞こえた。",
       "en": "The recorded voice stopped. In the quiet hall, you could hear Kamla's voice."
     },
     {
-      "who": "gt_kamla",
       "ja": "プラカーシュ。あの冬の夜、ここのショーの暗がりで、言ったでしょう。好きだ、って",
       "en": "Prakash. That winter night, in the dark of the show here, you said it. You said you loved me"
     },
     {
-      "who": "gt_kamla",
       "ja": "暗いから顔が見えない、なんてずるい言い方で。わたしは返事をしなかった。恥ずかしくて。それから六十年、一度も",
       "en": "In that sly way, saying you can't see my face because it's dark. I gave no answer. I was shy. And for sixty years after that, not once"
     },
     {
-      "who": "gt_kamla",
       "ja": "あんたのお母さんが縁談を持ってきた日は、わたし、すぐうなずいたくせにね",
       "en": "And on the day your mother brought the match, I nodded right away, didn't I"
     },
     {
-      "who": "gt_kamla",
       "ja": "……わたしも。わたしも、です。遅くなったけど",
       "en": "...Me too. Me too. It's late, but me too"
     },
     {
-      "who": "narrator",
       "ja": "アマンが、息を止めた。光が移り、三人の姿が照らし出される。カムラが振り向き、孫を見て、それから{heroine_name}を見た。",
       "en": "Aman held his breath. The light moved and lit all three of you. Kamla turned, saw her grandson, and then saw {heroine_name}."
     },
     {
-      "who": "gt_kamla",
       "ja": "……あんたが連れてきたの",
       "en": "...You brought him"
     },
     {
-      "who": "heroine",
       "ja": "はい。黙っていなくなるのは、自由とは違うと思ったから",
       "en": "Yes. I thought leaving without a word is not the same as being free"
     },
     {
-      "who": "heroine",
       "ja": "カムラさんが何を言いに来たのか、アマンさんは知らないままになるところでした",
       "en": "Aman would never have known what you came here to say"
     },
     {
-      "who": "gt_kamla",
       "ja": "生意気な外国の娘だね",
       "en": "You cheeky foreign girl"
     },
     {
-      "who": "narrator",
       "ja": "カムラの声は怒っていた。けれど、空いていた隣に孫が座るのを、止めはしなかった。",
       "en": "Kamla's voice was angry. But she did not stop her grandson from sitting in the empty seat beside her."
     },
     {
-      "who": "enemy",
       "ja": "ダーディー。……最初から教えて。祖父と、ここで何があったのか",
       "en": "Dadi. ...Tell me from the beginning. What happened here with Grandfather?"
     },
     {
-      "who": "narrator",
       "ja": "長い沈黙のあと、カムラは香辛料の袋を膝から下ろした。",
       "en": "After a long silence, Kamla took the bag of spices off her lap."
     },
     {
-      "who": "gt_kamla",
       "ja": "千九百六十六年の、冬。……ここ、もっと暗かったのよ",
       "en": "The winter of 1966. ...It was darker here then"
     },
     {
-      "who": "enemy",
       "ja": "あなたの読み、全部合ってました。孫の僕より、祖母のことを分かってたみたいだ",
       "en": "Everything you read was right. You understood my grandmother better than I, her own grandson"
     },
     {
-      "who": "enemy",
       "ja": "いくつか外したけど、たどり着いた。祖母の地図の読み方は、僕には一行もできなかった",
       "en": "You missed a few, but you got there. I couldn't read one line of my grandmother's map"
     },
     {
-      "who": "enemy",
       "ja": "あなたが間違えたところは、僕が調べて追いついた。……二人で、やっと一人前でしたね",
       "en": "Where you were wrong, I looked it up and caught up. ...Together, we were finally one whole person"
     },
     {
-      "who": "narrator",
       "ja": "二人はそっと、観客の列へ戻った。背中のほうで、カムラの声が、話の続きをしている。",
       "en": "You two quietly went back to the line of visitors. Behind you, Kamla's voice went on with her story."
     },
     {
-      "who": "gt_kamla",
       "ja": "そこの二人。明日の朝六時。見送りに来るなら、遅れないで。……来なくてもいいけど",
       "en": "You two over there. Six tomorrow morning. If you come to see us off, don't be late. ...You don't have to come"
     },
     {
-      "who": "heroine",
       "ja": "……嫌われちゃったかな",
       "en": "...I think she doesn't like me"
     },
     {
-      "who": "heroine",
       "ja": "でも、言ってよかった。たぶん、わたしにも言えることが一つ増えた",
       "en": "But I'm glad I said it. I think I have one more thing I can say now"
     },
@@ -1273,6 +1080,82 @@
     {
       "ja": "最初のショーは1965年に始まりました。アジアでも最初期の光と音のショーで、2018年の改修まで約半世紀続きました。",
       "en": "The first show began in 1965. It was one of the earliest sound-and-light shows in Asia, and it ran for about fifty years, until the 2018 renovation."
+    },
+    {
+      "ja": "レッド・フォート",
+      "en": "Red Fort"
+    },
+    {
+      "ja": "城門の奥の古い商店街で、遠足の中学生たちに英語の質問攻めにされる。",
+      "en": "In the old shopping street inside the gate, you are bombarded with English questions by junior high school students on a field trip."
+    },
+    {
+      "ja": "質問は英語で",
+      "en": "Questions in English"
+    },
+    {
+      "ja": "レッド・フォートで、遠足の中学生たちに英語の質問攻めにされる。",
+      "en": "At the Red Fort, a school trip class fires English questions at you."
+    },
+    {
+      "ja": "三十九人目の聞き手",
+      "en": "The Thirty-Ninth Listener"
+    },
+    {
+      "ja": "一年話さなかった少年が、最後の皇帝の話をした。引率の先生は、明日になればまた黙ると言った。それでも、聞いていた。",
+      "en": "A boy who had not spoken for a year told a story about the last emperor. His teacher said he would be quiet again tomorrow. Still, he had listened."
+    },
+    {
+      "ja": "案内の係員",
+      "en": "Guide staff"
+    },
+    {
+      "ja": "レッド・フォートの商店街で、遠足の中学生三十八人に英語の質問攻めにされる。一人だけ、ノートを開かない少年がいる。",
+      "en": "At the shopping street by the Red Fort, thirty-eight middle school students on a field trip fire English questions at you. One boy does not open his notebook."
+    },
+    {
+      "ja": "ニディ先生",
+      "en": "Ms. Nidhi"
+    },
+    {
+      "ja": "一時間後のバスを守る引率教師",
+      "en": "Teacher guarding the bus an hour from now"
+    },
+    {
+      "ja": "遠足の引率の先生。三十八人の生徒と、英語の宿題と、帰りのバスの時刻を背負っている。謝り慣れているが、一年話さない生徒のことも、ちゃんと数に入れている。",
+      "en": "The teacher in charge of a school trip. She carries thirty-eight students, English homework and the time of the bus home. She is used to saying sorry, but she also counts the student who has not spoken for a year."
+    },
+    {
+      "ja": "月が落ちた通り",
+      "en": "The Street Where the Moon Fell"
+    },
+    {
+      "ja": "デリー最後の日、カムラが姿を消した。暗号の地図を手がかりに、孫のアマンと夜の旧市街を捜す。",
+      "en": "On the last day in Delhi, Kamla disappears. With a coded map as a clue, you search Old Delhi at night with her grandson Aman."
+    },
+    {
+      "ja": "六十年目の返事",
+      "en": "A Reply After Sixty Years"
+    },
+    {
+      "ja": "暗い城の中で、カムラは亡き夫に返事をした。連れてきたことを怒られたけれど、孫は隣に座り、話の続きを聞いた。",
+      "en": "In the dark fort, Kamla answered her late husband. She scolded her grandson for bringing her, but he sat down beside her and listened to the rest of her story."
+    },
+    {
+      "ja": "デリー最後の日、カムラが姿を消した。疑いの目を向ける孫と、彼女の残した暗号の地図を読み解き、夜の旧市街を捜す。",
+      "en": "On the last day in Delhi, Kamla disappears. With her grandson, who looks at you with suspicion, you read the coded map she left and search the old city at night."
+    },
+    {
+      "ja": "アマン",
+      "en": "Aman"
+    },
+    {
+      "ja": "祖母を連れ帰りたい孫",
+      "en": "The grandson who wants to take his grandmother home"
+    },
+    {
+      "ja": "カムラの孫。祖母の引っ越しと、数日後に迫った自分の結婚式の準備で、家族中の頼みごとを引き受けている。何も頼まない祖母の考えだけが、分からない。",
+      "en": "Kamla's grandson. Between his grandmother's move and the preparations for his own wedding in a few days, he has taken on everyone's requests in the family. Only his grandmother, who asks for nothing, is a mystery to him."
     }
   ]
 }

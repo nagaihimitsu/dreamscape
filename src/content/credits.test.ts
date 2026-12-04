@@ -164,9 +164,9 @@ describe("the voices' credits (2026-11-13)", () => {
 
   it("credits each model of the other Golden Triangle characters' voices once (2026-11-17), with the form its terms ask for", () => {
     const others = voiceCredits().filter((item) => item.journeyId === "golden_triangle").slice(1);
-    expect(others).toHaveLength(59);
+    expect(others).toHaveLength(62);
     expect(new Set(others.map((item) => item.url)).size).toBe(others.length);
-    expect(others.filter((item) => item.titleJa.startsWith("VOICEVOX "))).toHaveLength(24);
+    expect(others.filter((item) => item.titleJa.startsWith("VOICEVOX "))).toHaveLength(26);
     for (const item of others.filter((credit) => credit.titleJa.startsWith("VOICEVOX ")))
       expect(item.creditJa).toMatch(/^VOICEVOX[: ]/u);
     expect(others).toContainEqual(expect.objectContaining({ useJa: "カムラの声", titleJa: "VOICEVOX の音声ライブラリ「中部つるぎ」",

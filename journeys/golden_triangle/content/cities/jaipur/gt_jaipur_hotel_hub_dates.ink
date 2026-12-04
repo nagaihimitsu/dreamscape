@@ -11,6 +11,20 @@ INCLUDE modules.ink
 // （告白の記録は前のまま）、このデートは遊んだことになるので、ジャイプールではもう告白できない。告白した選択肢は gt_jaipur_confessed を立てる
 // （「待って」の後の彼女の返事が読む）。前の町で告白したかは、アーグラの告白で立つ gt_agra_confessed で読む（告白しない選択肢では立たない）。
 
+::: date gt_jaipur_date_confession
+kind: confession
+title: 屋上の、言いたいこと
+description: ジャイプールの宿の屋上で、夜。言いかけている顔を、彼女は見逃さない。「先に、聞かせて」
+min_romance_stage: 2
+min_affection: 0
+reward_only_once: true
+background: gt_bg_jaipur_hotel_rooftop_night
+repeatable: false
+needs_deferred: false
+choice_count: 1
+effect_count: 1
+:::
+
 // 【3】
 === gt_jaipur_date_confession ===
 # scene: date
@@ -335,6 +349,20 @@ INCLUDE modules.ink
 }
 - ->->
 
+::: date gt_jaipur_date_reassurance
+kind: reassurance
+title: チャイが冷めるまで
+description: 「待って」と言われた後の屋上。返事の話はしない。チャイが冷めるまで、いつもの、どうでもいい話をする。
+min_romance_stage: 2
+min_affection: 0
+reward_only_once: true
+background: gt_bg_jaipur_hotel_rooftop_night
+repeatable: false
+needs_deferred: true
+choice_count: 1
+effect_count: 1
+:::
+
 // 【3】「待って」と言われた後のデート（kind: reassurance。JSON の needsDeferred で出る。噛み合いの選択は1回）
 === gt_jaipur_date_reassurance ===
 # scene: date
@@ -415,6 +443,25 @@ INCLUDE modules.ink
 # voice: gt_jaipur_date_reassurance_011
 答えは、わたしから言うね。ちゃんと決めたら。それまでは、いつもどおりでいて。いつもどおりが、いちばん助かる
 -> END
+
+::: date gt_jaipur_date_answer
+kind: answer
+title: 夜のせいにしない返事
+description: 「待って」と言った後の、昼。彼女が先に宿を出て、ハワー・マハルの前で振り返る。
+min_romance_stage: 2
+min_affection: 0
+reward_only_once: true
+background: gt_bg_jaipur_hawa_mahal
+repeatable: false
+needs_deferred: true
+choice_count: 1
+effect_count: 1
+:::
+
+::: memory gt_jaipur_date_answer_memory
+title: 夜のせいにしない返事
+description: ハワー・マハルの前で、昼の光の下で聞いた、彼女からの返事。すぐ後ろを通っていった牛。
+:::
 
 // 【3】「待って」の後の、彼女の返事（kind: answer。2026-11-13 のユーザー判断「彼女から返事をする場面を足す」）。
 // ジャイプールは旅の最後の都市なので、ここの告白で「待って」と言われると、後の都市の告白で告白し直せない。そこで、彼女から返事をする。
@@ -543,6 +590,20 @@ INCLUDE modules.ink
 # speaker: narrator
 通りの向こうで、また一枚、シャッターが上がった。町は、いつもどおりに動いていた。
 -> END
+
+::: date gt_jaipur_date_her_confession
+kind: confession
+title: 先に、言わせて
+description: ジャイプールの宿の屋上で、夜。今夜は、彼女のほうから袖を引いた。「屋上、来て。……今夜は、わたしが誘う番」
+min_romance_stage: 2
+min_affection: 0
+reward_only_once: true
+background: gt_bg_jaipur_hotel_rooftop_night
+repeatable: false
+needs_deferred: false
+choice_count: 1
+effect_count: 1
+:::
 
 // 【3】彼女から先に告白するデート（kind: confession。2026-11-20 のユーザー判断「インド編ではヒロインから先に告白される展開も作りたい」）。
 // デリーでカムラに言われた「言いたいことは言いなさい」（デリーのエピローグ）と、アーグラで、人前で自分の言葉で言えたこと（アーグラの

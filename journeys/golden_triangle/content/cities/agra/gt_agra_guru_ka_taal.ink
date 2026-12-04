@@ -4,6 +4,35 @@ INCLUDE modules.ink
 // グル・カ・タールのデート（噛み合いの選択は2回）。
 // デリーのバングラー・サーヒブのデートで会っていれば、ハルバンスとの再会になる。会っていなければ、ここで初めて会う。
 
+::: destination agra_guru_ka_taal
+name: グル・カ・タール
+description: シク教第9代グルの逸話と17世紀の水槽に関わる礼拝所。
+background: gt_bg_agra_guru_ka_taal
+:::
+
+::: date gt_agra_date_guru_ka_taal
+kind: normal
+title: 寒い国へは、夏だけ
+description: 幹線道路沿いの古い貯水池で、カナダへ来いという息子と、行かないという父。二人のあいだで、彼女に伝言役が回ってくる。
+clear_title: 自分の口で
+clear_description: 古い貯水池のそばで、カナダへ来いという息子と、行かないという父に会った。{heroine_name}は伝言を運ばなかった。寒い国へは、夏だけなら行くらしい。
+min_romance_stage: 1
+destination: agra_guru_ka_taal
+reward_only_once: true
+background: gt_bg_agra_guru_ka_taal
+min_affection: 0
+repeatable: false
+needs_deferred: false
+choice_count: 2
+effect_count: 2
+allow_after_ending: true
+:::
+
+::: memory gt_agra_date_guru_ka_taal_memory
+title: 寒い国へは、夏だけ
+description: トラックの音の横で、父と息子のあいだの一人分の隙間が埋まった。伝言ではなく、自分の口で。
+:::
+
 // 【3】
 === gt_agra_date_guru_ka_taal ===
 # scene: date

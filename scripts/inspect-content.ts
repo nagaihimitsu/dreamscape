@@ -33,7 +33,7 @@ import { buildContent } from "./content-pipeline";
 import { compileInk } from "./ink-validation";
 import { includesModules } from "./place-files";
 import { MODULES_FILE, MODULES_INK } from "./modules-ink";
-import { readQuizBlocks } from "./quiz-blocks";
+import { readScenarioBlocks } from "./quiz-blocks";
 import { toPosix, type MergedKind } from "./content-layout";
 import { loadContentSources, parseCatalog } from "./content-sources";
 import { errorText } from "./cli-error";
@@ -137,7 +137,7 @@ export async function inspectFile(
     // A place file (or a one-scene battle) includes the game's modules.ink: compiled with it, as content:build does (its quiz
     // blocks read out first).
     if (selected === "ink") {
-      const { source } = readQuizBlocks(raw, file);
+      const { source } = readScenarioBlocks(raw, file);
       compileInk(source, resolved, includesModules(source) ? { [MODULES_FILE]: MODULES_INK } : {});
     }
     else if (selected === "data") inspectDataFile(resolved, JSON.parse(raw));

@@ -2,827 +2,662 @@
   "schemaVersion": 1,
   "lines": [
     {
-      "who": "narrator",
       "ja": "タージ・マハルの手前で、車は入れない。",
       "en": "Cars can't go in front of the Taj Mahal."
     },
     {
-      "who": "narrator",
       "ja": "二人は電動の小さなバスに乗り換え、手荷物検査の列に並んだ。",
       "en": "You two changed to a small electric bus and joined the line for the bag check."
     },
     {
-      "who": "narrator",
       "ja": "前の家族が、持ち込めないお菓子を慌てて食べている。",
       "en": "The family ahead was quickly eating the sweets they couldn't take inside."
     },
     {
-      "who": "heroine",
       "ja": "ここで全部食べちゃうんだ。わたしも見習って、心の準備を全部しておこう",
       "en": "They're eating it all here! I'll follow their example and get all my feelings ready."
     },
     {
-      "who": "narrator",
       "ja": "赤い砂岩の大きな門をくぐる。暗いアーチの向こうに、白いものが四角く切り取られて見えた。",
       "en": "You passed through the big red sandstone gate. Beyond the dark arch, a square of white showed."
     },
     {
-      "who": "narrator",
       "ja": "一歩進むごとに、白がアーチからはみ出していく。最後の一歩で、全体が現れた。",
       "en": "With every step, the white spilled out past the arch. With the last step, the whole thing appeared."
     },
     {
-      "who": "heroine",
       "ja": "……あ",
       "en": "...Oh."
     },
     {
-      "who": "narrator",
       "ja": "{heroine_name}は足を止めたまま、しばらく何も言わなかった。",
       "en": "{heroine_name} stopped, and for a while she said nothing."
     },
     {
-      "who": "heroine",
       "ja": "写真と、同じ形なのに。全然、同じじゃない。……大きいのに、浮いてるみたい",
       "en": "It's the same shape as in the photos. But it's not the same at all. ...It's huge, but it looks like it's floating."
     },
     {
-      "who": "narrator",
       "ja": "まっすぐな水路が、建物まで続いている。水面に、もう一つのタージが逆さに揺れていた。",
       "en": "A straight channel of water ran all the way to the building. On the water, another Taj trembled upside down."
     },
     {
-      "who": "narrator",
       "ja": "水路の途中に、白い大理石のベンチ。その前に、記念写真の列が長く伸びている。",
       "en": "Halfway along the channel was a white marble bench. A long line for souvenir photos stretched in front of it."
     },
     {
-      "who": "heroine",
       "ja": "あのベンチ、写真でよく見るやつだ。みんな、あそこで撮るんだね。……並んでる人、ほとんど二人組",
       "en": "That's the bench you always see in photos. Everyone takes a picture there. ...Almost everyone in line is a couple."
     },
     {
-      "who": "narrator",
       "ja": "列の脇で、胸ポケットを何度も押さえている青年が、きょろきょろと誰かを探していた。",
       "en": "At the side of the line, a young man kept pressing his chest pocket, looking around for someone."
     },
     {
-      "who": "heroine",
       "ja": "なんだか、あの人の方が、建物より緊張してるみたい",
       "en": "That man looks more nervous than the building."
     },
     {
-      "who": "narrator",
       "ja": "二人は、白い大理石のベンチの前の、記念写真の列に並んでみた。前には、二十人ほど。",
       "en": "You two joined the line for photos at the white marble bench. About twenty people were ahead of you."
     },
     {
-      "who": "narrator",
       "ja": "さっきの青年が、{heroine_name}の前に飛び出してきた。額に汗。胸ポケットを、何度も手で押さえている。",
       "en": "The young man from before jumped out in front of {heroine_name}. Sweat on his forehead. He kept pressing his chest pocket with his hand."
     },
     {
-      "who": "gt_nikhil",
       "ja": "お願いがあります！　あのベンチを、十分だけ確保してください！",
       "en": "Please, I need a favour! Please keep that bench for ten minutes!"
     },
     {
-      "who": "heroine",
       "ja": "か、確保？",
       "en": "K-keep it?"
     },
     {
-      "who": "enemy",
       "ja": "ニキルです。ラクナウで銀行員をしています",
       "en": "I'm Nikhil. I'm a bank clerk in Lucknow."
     },
     {
-      "who": "enemy",
       "ja": "恋人のタンヴィが、今トイレの列に並んでいて",
       "en": "My girlfriend Tanvi is waiting in the toilet line right now."
     },
     {
-      "who": "enemy",
       "ja": "戻ってきたら、あのベンチで指輪を出すんです。三か月前から決めてたんです",
       "en": "When she comes back, I'm going to take out the ring on that bench. I decided three months ago."
     },
     {
-      "who": "enemy",
       "ja": "列に並んで、写真も撮ってくれるはずだった友達が、来られなくなって。今から僕が並んだら、その間に彼女が戻ってきてしまう",
       "en": "My friend was going to wait in line and take our photo, but he couldn't come. If I get in line now, she'll come back before I reach the bench."
     },
     {
-      "who": "enemy",
       "ja": "お二人で、恋人同士みたいに、ベンチでゆっくり写真を撮っていてくれませんか。彼女が戻ったら、代わってください",
       "en": "Could you two sit on the bench and take your time with photos, like a couple? When she comes back, please change places with us."
     },
     {
-      "who": "heroine",
       "ja": "わたしたちが、あそこに？　二人で？　……ゆっくり？",
       "en": "Us? There? Together? ...Take our time?"
     },
     {
-      "who": "narrator",
       "ja": "ニキルは携帯を見せた。プロポーズの手順が三十枚のスライドになっている。七枚目に、ベンチの写真と赤い丸。",
       "en": "Nikhil showed his phone. His proposal plan was thirty slides. On the seventh slide, a photo of the bench with a red circle."
     },
     {
-      "who": "heroine",
       "ja": "スライドまで……。わ、分かりました。ゆっくり、ですね",
       "en": "You even made slides... O-okay. We'll take our time."
     },
     {
-      "who": "narrator",
       "ja": "列の順番が来て、二人はベンチに並んで座った。後ろの視線が痛い。{heroine_name}は、意味もなく三回、髪を直した。",
       "en": "When your turn in line came, you two sat side by side on the bench. The eyes behind you hurt. {heroine_name} fixed her hair three times for no reason."
     },
     {
-      "who": "narrator",
       "ja": "予定より早く、緑のクルタの女性が戻ってきた。タンヴィだ。",
       "en": "Earlier than planned, a woman in a green kurta came back. It was Tanvi."
     },
     {
-      "who": "narrator",
       "ja": "ベンチの二人と、汗だくの恋人と、彼の胸ポケットを順に見て、彼女はすべてを理解した顔になった。",
       "en": "She looked at the two on the bench, at her sweating boyfriend, and at his chest pocket, one by one. Her face said she understood everything."
     },
     {
-      "who": "narrator",
       "ja": "ニキルが、練習どおりの台詞を始める。皇帝が亡き妃のために建てた、この白い墓の話からだ。",
       "en": "Nikhil began his rehearsed speech. It started with the story of this white tomb that an emperor built for his late wife."
     },
     {
-      "who": "enemy",
       "ja": "シャー・ジャハーンは、ムムターズをそれほど愛して……",
       "en": "Shah Jahan loved Mumtaz so much that..."
     },
     {
-      "who": "narrator",
       "ja": "タンヴィが静かに遮った。",
       "en": "Tanvi quietly cut in."
     },
     {
-      "who": "gt_tanvi",
       "ja": "ねえ、ニキル。ムムターズがどこで、どうやって亡くなったか、知ってる？",
       "en": "Hey, Nikhil. Do you know where and how Mumtaz died?"
     },
     {
-      "who": "narrator",
       "ja": "タンヴィはうなずいた。",
       "en": "Tanvi nodded."
     },
     {
-      "who": "gt_tanvi",
       "ja": "そう。戦の旅の途中で、出産で。何人目の子かは、資料でも十三とか十四とか揺れるの。それくらい、何度も",
       "en": "Right. On a war trip, in childbirth. Even the sources can't agree which child it was: thirteenth, fourteenth. That many times."
     },
     {
-      "who": "narrator",
       "ja": "タンヴィは首を振った。",
       "en": "Tanvi shook her head."
     },
     {
-      "who": "gt_tanvi",
       "ja": "ブルハーンプル。夫の遠征についていって、出産の途中で。何人目の子かは、資料でも十三とか十四とか揺れるの",
       "en": "Burhanpur. She followed her husband's campaign, and died in the middle of childbirth. Even the sources can't agree which child it was: thirteenth, fourteenth."
     },
     {
-      "who": "enemy",
       "ja": "で、でも、それだけ愛してたから、こんな建物を、すぐに……",
       "en": "B-but he loved her so much that he built this place right away..."
     },
     {
-      "who": "narrator",
       "ja": "タンヴィは、白いドームを見上げた。声を荒らげはしなかった。ずっと前から、言う順番を決めていたように。",
       "en": "Tanvi looked up at the white dome. She didn't raise her voice. It was as if she had decided the order of what to say long ago."
     },
     {
-      "who": "gt_tanvi",
       "ja": "すぐ、じゃないよ。最初のお墓、どこだったと思う？",
       "en": "It wasn't right away. Where do you think her first tomb was?"
     },
     {
-      "who": "narrator",
       "ja": "ベンチの上で、{heroine_name}は身動きできなかった。立てば、ニキルの計画が終わる。座っていれば、二人の喧嘩の特等席。",
       "en": "On the bench, {heroine_name} could not move. If she stood up, Nikhil's plan would end. If she stayed seated, she had the best seat for their fight."
     },
     {
-      "who": "gt_tanvi",
       "ja": "そう。遠くの庭に仮に埋めて、何か月もたってから、ここへ運ばれたの",
       "en": "Right. They buried her there for a while in a faraway garden, and many months later she was brought here."
     },
     {
-      "who": "gt_tanvi",
       "ja": "ブルハーンプルの庭に、仮に埋められたの。ここへ運ばれたのは、何か月もあと",
       "en": "She was buried for a while in a garden in Burhanpur. She was brought here many months later."
     },
     {
-      "who": "enemy",
       "ja": "タンヴィ……君は、タージが嫌いなの？",
       "en": "Tanvi... do you hate the Taj?"
     },
     {
-      "who": "gt_tanvi",
       "ja": "好きよ。建物としては、世界で一番。でも、ここで求婚されるのは、また別の話",
       "en": "I love it. As a building, it's the best in the world. But being proposed to here is a different story."
     },
     {
-      "who": "heroine",
       "ja": "……わたしも、ちょっと分かります。きれいだからこそ、自分の話と重ねたくないこともあるのかなって",
       "en": "...I understand a little. Because it's so beautiful, maybe there are things you don't want to put your own story next to."
     },
     {
-      "who": "narrator",
       "ja": "言ってから、{heroine_name}ははっとした。ニキルの顔が、さらに一段沈んだ。",
       "en": "After saying it, {heroine_name} gasped. Nikhil's face sank one more step."
     },
     {
-      "who": "heroine",
       "ja": "ご、ごめんなさい。ニキルさんの三か月を、否定したいわけじゃなくて……",
       "en": "S-sorry. I don't mean to say Nikhil's three months were wrong..."
     },
     {
-      "who": "narrator",
       "ja": "タンヴィは、廟の左右に一つずつ建つ、そっくりな赤い建物を指さした。",
       "en": "Tanvi pointed to the two red buildings, one on each side of the tomb, that looked exactly alike."
     },
     {
-      "who": "gt_tanvi",
       "ja": "あっちはモスク。じゃあ、反対側のそっくりな方は、何のために建てたと思う？",
       "en": "That one is the mosque. So what do you think the one on the other side, the identical one, was built for?"
     },
     {
-      "who": "gt_tanvi",
       "ja": "そう。釣り合いのため。片方があるから、もう片方が要る。きれいだけど、それだけの役目",
       "en": "Right. For balance. Because one exists, the other is needed. It's beautiful, but that's its only job."
     },
     {
-      "who": "gt_tanvi",
       "ja": "釣り合いのためよ。モスクの写し。きれいだけど、片方のためだけにある",
       "en": "For balance. A copy of the mosque. It's beautiful, but it exists only for the other one."
     },
     {
-      "who": "narrator",
       "ja": "タンヴィはニキルに向き直った。",
       "en": "Tanvi turned to face Nikhil."
     },
     {
-      "who": "gt_tanvi",
       "ja": "わたし、誰かの設計図の釣り合いのために置かれる方には、なりたくないの",
       "en": "I don't want to be the one placed for the balance of someone else's plan."
     },
     {
-      "who": "enemy",
       "ja": "設計図なんて、僕は……",
       "en": "A plan? I never..."
     },
     {
-      "who": "gt_tanvi",
       "ja": "スライド三十枚。わたしは一枚も見てない。あなたのお母さんは見たのに",
       "en": "Thirty slides. I haven't seen even one. Your mother has."
     },
     {
-      "who": "narrator",
       "ja": "沈黙。{heroine_name}は、ずっと引っかかっていたことを、やっと言葉にした。",
       "en": "Silence. {heroine_name} finally put into words what had been bothering her all along."
     },
     {
-      "who": "heroine",
       "ja": "タンヴィさんが嫌なのは、タージじゃなくて……一度も、聞かれなかったこと、ですよね",
       "en": "What Tanvi hates isn't the Taj... It's that no one ever asked her. Right?"
     },
     {
-      "who": "narrator",
       "ja": "タンヴィは少し驚いた顔をして、それから、ゆっくりうなずいた。",
       "en": "Tanvi looked a little surprised, then slowly nodded."
     },
     {
-      "who": "enemy",
       "ja": "……聞けばよかった。どこで、どうしたいか",
       "en": "...I should have asked. Where she wanted it, and how."
     },
     {
-      "who": "narrator",
       "ja": "ニキルは胸ポケットから手を離した。指輪の箱は、出てこなかった。",
       "en": "Nikhil took his hand off his chest pocket. The ring box did not come out."
     },
     {
-      "who": "gt_tanvi",
       "ja": "次は、場所から一緒に決めて。そうしたら、答えはたぶん同じだから",
       "en": "Next time, decide the place together with me. Then the answer will probably be the same."
     },
     {
-      "who": "enemy",
       "ja": "あなた、三問とも彼女の側の答えでしたね。……僕の味方は、いないのか",
       "en": "You gave Tanvi's answer to all three questions. ...Is no one on my side?"
     },
     {
-      "who": "enemy",
       "ja": "二問は彼女の言うとおりでした。残りの一問で、僕を励ましてください",
       "en": "Two were just as she said. Please cheer me up with the last one."
     },
     {
-      "who": "enemy",
       "ja": "あなたも知らなかったんですね。……よかった。僕だけじゃなかった",
       "en": "You didn't know either. ...Good. I'm not the only one."
     },
     {
-      "who": "narrator",
       "ja": "後ろの列から、拍手とも抗議ともつかない声が上がった。ベンチの番は、とっくに時間切れだった。",
       "en": "From the line behind came a sound that was half applause, half complaint. The bench turn had run out long ago."
     },
     {
-      "who": "narrator",
       "ja": "こちらと{heroine_name}が席を立つと、ニキルとタンヴィは並んで、ベンチではなく出口の方へ歩いていった。",
       "en": "When you and {heroine_name} left the bench, Nikhil and Tanvi walked side by side, not to the bench but toward the exit."
     },
     {
-      "who": "narrator",
       "ja": "さっきより、少しだけ近い距離で。",
       "en": "A little closer than before."
     },
     {
-      "who": "heroine",
       "ja": "……ねえ。わたしたち、世界で一番ロマンチックなベンチに座っちゃったね。ふりで、だけど",
       "en": "...Hey. We sat on the most romantic bench in the world. Just pretending, though."
     },
     {
-      "who": "narrator",
       "ja": "タージ・マハルの正門の近くに、ひときわ大きな人だかりができていた。",
       "en": "Near the main gate of the Taj Mahal, an especially big crowd had gathered."
     },
     {
-      "who": "narrator",
       "ja": "真ん中に、白いクルタに銀の握りの杖を持った老ガイドが立っている。",
       "en": "In the middle stood an old guide in a white kurta, holding a cane with a silver handle."
     },
     {
-      "who": "narrator",
       "ja": "アンワルだ、とツアーの客らしい男が連れにささやいた。この町で一番泣かせるガイドだよ、と。",
       "en": "It's Anwar, a man who seemed to be a tour guest whispered to his companion. The guide who makes people cry the most in this town."
     },
     {
-      "who": "narrator",
       "ja": "名刺にあった名前だ。宿の支配人のサミールが薦めていた、あの叔父。",
       "en": "It was the name on the business card. The uncle that Samir, the hotel manager, had recommended."
     },
     {
-      "who": "enemy",
       "ja": "そして最後の石が置かれた日。皇帝は命じたのです。二度とこれほどのものを造らせぬよう、二万の職人の手を、切り落とせと",
       "en": "And on the day the last stone was laid, the emperor gave an order. So that nothing so great would ever be built again, cut off the hands of twenty thousand craftsmen."
     },
     {
-      "who": "narrator",
       "ja": "観客から、悲鳴に近い溜め息が漏れた。何人かは本当に目を拭っている。",
       "en": "A sigh close to a scream rose from the crowd. A few people were really wiping their eyes."
     },
     {
-      "who": "narrator",
       "ja": "アンワルは満足げに杖を鳴らし、ぐるりと見回して、こちらで目を止めた。",
       "en": "Anwar tapped his cane happily, looked around, and his eyes stopped on you."
     },
     {
-      "who": "enemy",
       "ja": "おお、ご覧なさい！　甥の宿にお泊まりの、日本から来た新婚のお二人です。愛の記念碑に、愛を誓いに来られた",
       "en": "Oh, look! The newlywed couple from Japan, staying at my nephew's hotel. They came to swear their love at the monument of love!"
     },
     {
-      "who": "narrator",
       "ja": "拍手が起きた。サミールが帳面に書き留めていた新婚の話は、叔父の口から、町中のガイドに回っていたらしい。",
       "en": "Applause broke out. The newlywed story that Samir had written in his notebook seemed to have gone through his uncle's mouth to all the guides in town."
     },
     {
-      "who": "heroine",
       "ja": "ち、違います！　わたしたち、新婚じゃ……！",
       "en": "N-no! We're not newlyweds...!"
     },
     {
-      "who": "enemy",
       "ja": "ご覧なさい、この照れよう。タージの前では、誰もが恋に正直になる",
       "en": "Look at her blush. In front of the Taj, everyone is honest about love."
     },
     {
-      "who": "narrator",
       "ja": "笑いと拍手が大きくなる。{heroine_name}の言葉は、そのたびに物語の一部にされていく。",
       "en": "The laughter and applause grew louder. Each time, {heroine_name}'s words became part of the story."
     },
     {
-      "who": "narrator",
       "ja": "彼女は唇を結んだ。デリーの最後の朝、車の窓からカムラが言った言葉が、頭の中で聞こえた。",
       "en": "She pressed her lips together. In her head she heard what Kamla said from the car window on the last morning in Delhi."
     },
     {
-      "who": "gt_kamla",
       "ja": "アーグラでも、言いたいことは言いなさい。",
       "en": "Say what you want to say in Agra too."
     },
     {
-      "who": "heroine",
       "ja": "……アンワルさん。その、職人の手を切ったっていう話。本当なんですか",
       "en": "...Anwar. That story about cutting off the craftsmen's hands. Is it true?"
     },
     {
-      "who": "narrator",
       "ja": "観客が、一斉にこちらを振り向いた。アンワルの笑顔は崩れない。",
       "en": "The crowd turned to look at her all at once. Anwar's smile did not break."
     },
     {
-      "who": "enemy",
       "ja": "お嬢さん。この町では、昔からみんながそう語ってきた。それを違うと言うなら、証明できるかね",
       "en": "Young lady. In this town, everyone has told it this way for a long time. If you say it's wrong, can you prove it?"
     },
     {
-      "who": "heroine",
       "ja": "記録が、ないんです。歴史家の人たちも、根拠のない伝説だって言ってます",
       "en": "There are no records. Historians say it's a legend with no evidence."
     },
     {
-      "who": "narrator",
       "ja": "観客の中の学生らしい青年が、携帯を見ながら言った。",
       "en": "A young man in the crowd, who looked like a student, said, looking at his phone."
     },
     {
-      "who": "gt_agra_finale_student",
       "ja": "歴史家は、記録がない伝説だって言ってますよ",
       "en": "Historians say it's a legend with no records."
     },
     {
-      "who": "narrator",
       "ja": "観客がざわめく。さっき目を拭っていた何人かが、そそくさとハンカチをしまった。",
       "en": "The crowd murmured. A few of the people who had wiped their eyes quickly put their handkerchiefs away."
     },
     {
-      "who": "enemy",
       "ja": "本当のことは、人を泣かせない。泣かない客は、タージを忘れる。わしは四十年、それを見てきた",
       "en": "The truth doesn't make people cry. A guest who doesn't cry forgets the Taj. I have watched that for forty years."
     },
     {
-      "who": "narrator",
       "ja": "アンワルは杖を上げた。",
       "en": "Anwar raised his cane."
     },
     {
-      "who": "enemy",
       "ja": "日が傾いたら、対岸の庭へ参りましょう。今日のツアーの最後の、とっておきの話は、そこでいたします",
       "en": "When the sun goes low, let's go to the garden on the far bank. The best story of today's tour, the last one, I will tell there."
     },
     {
-      "who": "narrator",
       "ja": "杖の先が、二人を指した。新婚のお二人も、ぜひ、と。客たちの笑い声に押されて、断りそびれた。",
       "en": "The tip of the cane pointed at you two. The newlyweds too, of course. Pushed by the guests' laughter, you missed your chance to say no."
     },
     {
-      "who": "narrator",
       "ja": "夕方、一行は川を渡った。メヘターブ・バーグの岸辺。夕日に染まるタージが、川向こうに正面から見えた。",
       "en": "In the evening, the group crossed the river. The bank of Mehtab Bagh. The Taj, dyed by the sunset, stood in front of you across the river."
     },
     {
-      "who": "enemy",
       "ja": "皇帝は、この岸に、自分のための黒いタージを建てるつもりだった",
       "en": "The emperor planned to build a black Taj for himself on this bank."
     },
     {
-      "who": "enemy",
       "ja": "白い妃と、黒い皇帝。川を挟んで、永遠に見つめ合うはずだったのです",
       "en": "A white queen and a black emperor. Across the river, they were to gaze at each other forever."
     },
     {
-      "who": "narrator",
       "ja": "観客がまた息をのむ。アンワルは横目で、{heroine_name}を見た。今度は何と言う、という目で。",
       "en": "The crowd held its breath again. Anwar glanced at {heroine_name}. His eyes asked, What will you say this time?"
     },
     {
-      "who": "heroine",
       "ja": "その黒いタージの話、最初に書いたのは誰なんですか",
       "en": "Who first wrote about that black Taj?"
     },
     {
-      "who": "enemy",
       "ja": "フランスの宝石商、タヴェルニエだよ",
       "en": "The French jeweller, Tavernier."
     },
     {
-      "who": "enemy",
       "ja": "三百六十年前、タージが建っていくのをその目で見た男だ",
       "en": "A man who saw the Taj being built with his own eyes, three hundred and sixty years ago."
     },
     {
-      "who": "enemy",
       "ja": "手を切る話の二万という数も、あの男の旅行記にある",
       "en": "The number twenty thousand in the story of the cut hands is in that man's travel book too."
     },
     {
-      "who": "narrator",
       "ja": "アンワルは杖の先で、足もとの土を軽く突いた。",
       "en": "Anwar tapped the earth at his feet lightly with the tip of his cane."
     },
     {
-      "who": "narrator",
       "ja": "{heroine_name}は手帳を開いた。携帯で探して書き写した、タヴェルニエの旅行記の一節。岸辺の案内板にあった、この庭の調査の話。",
       "en": "{heroine_name} opened her notebook. In it was a passage from Tavernier's travel book that she had found on her phone and copied, and notes from the riverside sign about the digs in this garden."
     },
     {
-      "who": "heroine",
       "ja": "昔の人が書いたことと、この岸から出てきたもの。手帳で、並べてみます",
       "en": "What people long ago wrote, and what came out of this bank. I'll put them side by side in my notebook."
     },
     {
-      "who": "enemy",
       "ja": "それは黒い墓の話ではないね。昔の人が向こう岸について何と書いたか",
       "en": "That's not about a black tomb. What did people long ago write about the far bank?"
     },
     {
-      "who": "enemy",
       "ja": "この岸の土から何が出たか。わしが聞きたいのは、その二つだ",
       "en": "What came out of the soil of this bank? Those are the two things I want to hear."
     },
     {
-      "who": "heroine",
       "ja": "タヴェルニエさんの記録は、川の向こうに自分の墓を建て始めた、とだけ書いてるんです。黒いとは、一言も書いてない",
       "en": "Tavernier's record only says that he began building his own tomb across the river. It never says black, not once."
     },
     {
-      "who": "heroine",
       "ja": "それに、この岸を何年もかけて掘った人たちがいます",
       "en": "And some people dug this bank for many years."
     },
     {
-      "who": "narrator",
       "ja": "アンワルの杖が、土の上で止まった。",
       "en": "Anwar's cane stopped on the earth."
     },
     {
-      "who": "heroine",
       "ja": "調べた人たちが見つけたのは、黒い墓の土台じゃなくて、庭でした。タージと、水に映るタージを眺めるための",
       "en": "What they found wasn't the base of a black tomb. It was a garden, for looking at the Taj and the Taj in the water."
     },
     {
-      "who": "enemy",
       "ja": "……黒、は誰が足したのだろうね。わしの前の、誰かのガイドか。わしの前の前か",
       "en": "...Who added the black, I wonder. A guide before me? Or the one before him?"
     },
     {
-      "who": "narrator",
       "ja": "岸辺の案内板に、調査の結果が書いてあった。見つかったのは墓の土台ではなく、水に映るタージを眺めるための庭だった。",
       "en": "On the sign at the bank, the result of the research was written. What they found was not the base of a tomb but a garden for looking at the Taj in the water."
     },
     {
-      "who": "enemy",
       "ja": "黒いとは書いていない、か。……古い本は、わしの話を半分しか手伝ってくれなかったらしい",
       "en": "It doesn't say black, then. ...It seems the old book helped my story only by half."
     },
     {
-      "who": "narrator",
       "ja": "アンワルは杖をついたまま、しばらく黙った。それから、観客に向かって両手を広げた。",
       "en": "Anwar stayed silent for a while, leaning on his cane. Then he opened both arms to the crowd."
     },
     {
-      "who": "enemy",
       "ja": "皆さん、この若いお嬢さんは、わしの話を二つも壊した。では、お願いしよう",
       "en": "Everyone, this young lady has broken two of my stories. So, I ask you."
     },
     {
-      "who": "enemy",
       "ja": "あなたの本当の話で、この人たちを泣かせてみなさい",
       "en": "With your own true story, make these people cry."
     },
     {
-      "who": "narrator",
       "ja": "観客が、拍手で彼女を前へ押し出した。逃げ場はない。五十人の目が、こちらを見ている。",
       "en": "The crowd pushed her to the front with applause. There was no way out. Fifty pairs of eyes were looking at her."
     },
     {
-      "who": "heroine",
       "ja": "え、わたしが？　む、無理です。人前で話すのは……",
       "en": "Me? I can't. Speaking in front of people..."
     },
     {
-      "who": "narrator",
       "ja": "声が震えた。けれど、一歩下がりはしなかった。",
       "en": "Her voice shook. But she did not step back."
     },
     {
-      "who": "heroine",
       "ja": "……やってみます。下手でも、本当の話をします",
       "en": "...I'll try. Even if I'm bad at it, I'll tell a true story."
     },
     {
-      "who": "enemy",
       "ja": "では、聞こう。手を切られなかったというなら、職人たちはそのあと、どこへ行った",
       "en": "Then I'll listen. If their hands were not cut, where did the craftsmen go after that?"
     },
     {
-      "who": "heroine",
       "ja": "デリーです。皇帝の新しい都。赤いお城と、大きなモスクのある町",
       "en": "To Delhi. The emperor's new capital. A city with a red fort and a big mosque."
     },
     {
-      "who": "heroine",
       "ja": "……わたしたち、デリーで見てきました。あの壁も、同じ人たちの手だったのかもしれない",
       "en": "...We saw it in Delhi. Maybe those walls were made by the same hands."
     },
     {
-      "who": "narrator",
       "ja": "アンワルが代わりに答えた。",
       "en": "Anwar answered for her."
     },
     {
-      "who": "enemy",
       "ja": "デリーの新しい都だ。赤い城と、大きなモスク",
       "en": "The new capital in Delhi. A red fort and a big mosque."
     },
     {
-      "who": "narrator",
       "ja": "答えてから、アンワルは慌てて口をつぐんだ。もう遅い。",
       "en": "Right after answering, Anwar closed his mouth in a hurry. It was too late."
     },
     {
-      "who": "heroine",
       "ja": "……デリーで見てきました。あの壁も、同じ人たちの手だったのかもしれない",
       "en": "...We saw it in Delhi. Maybe those walls were made by the same hands."
     },
     {
-      "who": "narrator",
       "ja": "観客が静かになった。泣いてはいない。けれど、さっきとは違う顔で、川向こうの白い建物を見ている。",
       "en": "The crowd became quiet. They were not crying. But they looked at the white building across the river with different faces than before."
     },
     {
-      "who": "enemy",
       "ja": "名もない手の話では、人は泣かないよ。人は、名前に泣くんだ",
       "en": "People don't cry for the story of nameless hands. People cry for a name."
     },
     {
-      "who": "heroine",
       "ja": "名前、ありますよ。一人だけ、タージに自分の名前を書き残した人がいるんです",
       "en": "There is a name. One person left his own name on the Taj."
     },
     {
-      "who": "narrator",
       "ja": "アンワルの眉が、わずかに上がった。四十年、聞かれたことのない方向からの話だった。",
       "en": "Anwar's eyebrows rose slightly. In forty years, no one had come at the story from this direction."
     },
     {
-      "who": "heroine",
       "ja": "書家のアマーナト・ハーン。壁の文字を書いた人です。一六三八年って、日付まで入れて",
       "en": "The calligrapher Amanat Khan. The man who wrote the letters on the wall. He even wrote the date: 1638."
     },
     {
-      "who": "enemy",
       "ja": "……アマーナト・ハーン。書家だ。知っていたとも。わしは、その話をしたことがないだけだ",
       "en": "...Amanat Khan. A calligrapher. Of course I knew. I just never told that story."
     },
     {
-      "who": "narrator",
       "ja": "観客の何人かが、川向こうのタージを、目を細めて見つめた。あの白い壁のどこかに、一人の名前がある。",
       "en": "A few people in the crowd narrowed their eyes at the Taj across the river. Somewhere on that white wall, there was one person's name."
     },
     {
-      "who": "heroine",
       "ja": "それと、もう一つ、言っておきたいことがあります",
       "en": "And there is one more thing I want to say."
     },
     {
-      "who": "narrator",
       "ja": "{heroine_name}は観客に向き直った。耳が熱い。それでも、声は最初より通っていた。",
       "en": "{heroine_name} turned to face the crowd. Her ears were hot. Even so, her voice carried better than at first."
     },
     {
-      "who": "heroine",
       "ja": "わたしたちは、新婚じゃありません。……でも、二人でここに来たのは、本当です",
       "en": "We are not newlyweds. ...But it is true that we came here together."
     },
     {
-      "who": "heroine",
       "ja": "わたしたちのことは、わたしたちで決めます",
       "en": "We will decide about ourselves, by ourselves."
     },
     {
-      "who": "narrator",
       "ja": "一瞬の静寂。",
       "en": "A moment of silence."
     },
     {
-      "who": "narrator",
       "ja": "それから、どっと拍手が起きた。さっきの拍手より、ずっと温かい音だった。",
       "en": "Then applause burst out. It was a much warmer sound than the earlier applause."
     },
     {
-      "who": "narrator",
       "ja": "アンワルは杖の先で地面を叩き、苦笑いした。",
       "en": "Anwar struck the ground with the tip of his cane and smiled wryly."
     },
     {
-      "who": "enemy",
       "ja": "参った。……では、わしの番だ。わしの家がどこか、お嬢さんは知っているかね",
       "en": "I give up. ...Now it's my turn. Young lady, do you know where my house is?"
     },
     {
-      "who": "enemy",
       "ja": "タージの南門の外、タージ・ガンジだ。七代、あそこに住んでいる",
       "en": "Outside the south gate of the Taj, in Taj Ganj. My family has lived there for seven generations."
     },
     {
-      "who": "heroine",
       "ja": "タージ・ガンジは、市場と隊商宿の町。最初から、タージの計画の一部だったんですよね",
       "en": "Taj Ganj is a town of markets and caravanserais. It was part of the plan for the Taj from the start."
     },
     {
-      "who": "enemy",
       "ja": "市場と隊商宿だよ。タージの南門の外に、最初から造られた町だ。墓と一緒に生まれた町なんだ",
       "en": "Markets and caravanserais. A town built outside the south gate of the Taj from the very beginning. A town born together with the tomb."
     },
     {
-      "who": "narrator",
       "ja": "{heroine_name}は、川向こうの白い墓から、杖を握るアンワルの手に目を移した。",
       "en": "{heroine_name} moved her eyes from the white tomb across the river to Anwar's hand holding the cane."
     },
     {
-      "who": "narrator",
       "ja": "切られたと語られてきた手は、切られずに、次の都を建てに行ったと伝わる。",
       "en": "The hands people said were cut off, it is said, were not cut, and went to build the next capital."
     },
     {
-      "who": "heroine",
       "ja": "アンワルさん。わたし、今日聞いた中で一番泣けるのは、アンワルさんの話だと思います",
       "en": "Anwar. I think the story that would make people cry the most today is yours."
     },
     {
-      "who": "enemy",
       "ja": "わしの？",
       "en": "Mine?"
     },
     {
-      "who": "heroine",
       "ja": "手を切られた人の話じゃなくて、手を受け継いだ人の話。タージと一緒に生まれた町に、七代、住んでる人の話",
       "en": "Not the story of people whose hands were cut, but of people who inherited the hands. The story of a person who has lived seven generations in a town born with the Taj."
     },
     {
-      "who": "narrator",
       "ja": "アンワルは答えなかった。杖を握る指に、少し力が入った。日が沈み、川向こうのタージが、白から灰色へ変わっていく。",
       "en": "Anwar did not answer. His fingers tightened a little on the cane. The sun set, and the Taj across the river turned from white to grey."
     },
     {
-      "who": "enemy",
       "ja": "……明日も、わしは手を切る話をするよ。客はあれで泣く。泣いた客は、また来る",
       "en": "...Tomorrow too, I will tell the story of the cut hands. The guests cry at that. A guest who cries comes back."
     },
     {
-      "who": "heroine",
       "ja": "はい。……そう言うと思ってました",
       "en": "Yes. ...I thought you'd say that."
     },
     {
-      "who": "enemy",
       "ja": "だが、終わりに一つ足そう。壁に名前を残した書家の話と、南門の外の町の話を",
       "en": "But at the end, I will add one thing. The story of the calligrapher who left his name on the wall, and the story of the town outside the south gate."
     },
     {
-      "who": "enemy",
       "ja": "五つとも、あなたの言うとおりだった。四十年で初めて、話を全部取られた。……悔しいが、いい夕方だった",
       "en": "All five were as you said. For the first time in forty years, my whole story was taken. ...It's annoying, but it was a good evening."
     },
     {
-      "who": "enemy",
       "ja": "いくつかは、わしが守った。だが、大事なところは全部あなたに取られた",
       "en": "I defended a few. But all the important parts, you took."
     },
     {
-      "who": "enemy",
       "ja": "答えは半分も合わなかったね。それでも客は、あなたの方を見ていた。話というのは、そういうものだ",
       "en": "Your answers weren't even half right. Still, the guests were looking at you. That's what a story is."
     },
     {
-      "who": "narrator",
       "ja": "帰りぎわ、アンワルは甥のサミールに電話をかけ、何か短く言った。",
       "en": "As they left, Anwar called his nephew Samir and said something short."
     },
     {
-      "who": "narrator",
       "ja": "それから、二人に紙の箱を差し出した。",
       "en": "Then he held out a paper box to the two of you."
     },
     {
-      "who": "enemy",
       "ja": "詫びの印だ。新婚でなくても、甘いものは食べられる",
       "en": "A sign of apology. Even if you're not newlyweds, you can eat sweets."
     },
     {
-      "who": "heroine",
       "ja": "……それは、受け取ります。そこは、譲らないです",
       "en": "...That I'll accept. I won't give in on that."
     },
     {
-      "who": "enemy",
       "ja": "黒い墓は、この岸に建つはずだった",
       "en": "The black tomb was supposed to be built on this bank."
     },
     {
-      "who": "enemy",
       "ja": "違うと言うなら、昔の記録から一つ、この岸の土から一つ",
       "en": "If you say it's wrong, show me one thing from the old records and one thing from the soil of this bank."
     },
     {
-      "who": "enemy",
       "ja": "二つ並べて、わしの話のどこが嘘か見せてみなさい",
       "en": "Put the two side by side and show me where my story is a lie."
     },
@@ -1145,6 +980,110 @@
     {
       "ja": "タージ・ガンジは狩猟場でも古い農村でもなく、南門の外の市場と隊商宿の区画として、タージの複合体の一部でした。",
       "en": "Taj Ganj was not a hunting ground or an old farming village. It was a bazaar and caravanserai area outside the south gate, and part of the Taj complex."
+    },
+    {
+      "ja": "タージ・マハル",
+      "en": "Taj Mahal"
+    },
+    {
+      "ja": "白い墓廟へ続く水路の途中に、記念写真の列ができる大理石のベンチがある。",
+      "en": "On the way along the water channel to the white tomb, there is a marble bench where a line forms for souvenir photos."
+    },
+    {
+      "ja": "いちばん古い記録・タヴェルニエ",
+      "en": "The oldest record: Tavernier"
+    },
+    {
+      "ja": "1665年にアーグラを訪れたフランスの宝石商タヴェルニエは、旅行記にこう書いた。「シャー・ジャハーンは川の向こう岸に自分の墓を建て始めたが、息子たちとの戦いで計画は途切れ、今のアウラングゼーブ帝は完成させる気がない」。黒い墓の話は、この一文が出どころとされる。ただ、この記録には「黒い」という言葉がない。",
+      "en": "Tavernier, a French jeweler who visited Agra in 1665, wrote this in his travel book. “Shah Jahan began to build his own tomb on the other side of the river, but the plan was cut off by the war with his sons, and the present emperor, Aurangzeb, does not intend to finish it.” The story of the black tomb is said to come from this one sentence. But this record does not have the word \"black.\""
+    },
+    {
+      "ja": "この岸の土・メヘターブ・バーグの調査",
+      "en": "The soil on this bank: the Mehtab Bagh survey"
+    },
+    {
+      "ja": "タージの対岸のメヘターブ・バーグ（月光の庭）を、インド考古調査局と米国スミソニアンが七年かけて調べた。出てきたのは墓の土台ではなく、一段高い八角形の池を持つ庭だった。調査は、タージとその水に映る姿を眺めるための庭だった可能性が高いとし、黒大理石の墓の予定地という俗説を退けた。",
+      "en": "The Archaeological Survey of India and the Smithsonian in the USA spent seven years studying Mehtab Bagh (the Moonlight Garden) across from the Taj. What they found was not the foundation of a tomb but a garden with a raised octagonal pool. The survey said it was very likely a garden for viewing the Taj and its reflection in the water, and rejected the popular story that it was the planned site of a black marble tomb."
+    },
+    {
+      "ja": "同じ旅行記・二万人と二十二年",
+      "en": "The same travel book: twenty thousand people and twenty-two years"
+    },
+    {
+      "ja": "タヴェルニエは妃の墓について、工事の始まりと完成を自分の目で見たと書き、二十二年のあいだ二万人が休みなく働いたと記した。アンワルの語る「二万の職人」と同じ数だ。ただし、その手のその後については何も書いていない。",
+      "en": "About the queen's tomb, Tavernier wrote that he saw its construction begin and end with his own eyes, and recorded that twenty thousand people worked without rest for twenty-two years. It is the same number as the \"twenty thousand craftsmen\" Anwar talks about. But he writes nothing about what happened to those hands afterward."
+    },
+    {
+      "ja": "同じ旅行記・庭の小道の大理石",
+      "en": "The same travel book: marble on the garden paths"
+    },
+    {
+      "ja": "タヴェルニエによれば、タージの庭では、ヨーロッパなら砂利を敷くところに白と黒の大理石が敷かれていた。黒い石は、白い墓の庭にも最初から使われていた。",
+      "en": "According to Tavernier, in the garden of the Taj, white and black marble was laid where gravel would be laid in Europe. Black stone was used in the white tomb's garden from the start."
+    },
+    {
+      "ja": "ベンチの番",
+      "en": "Guard of the Bench"
+    },
+    {
+      "ja": "タージ・マハルの名物ベンチで、求婚の場所取りを頼まれる。",
+      "en": "At the famous bench at the Taj Mahal, you are asked to hold a spot for a marriage proposal."
+    },
+    {
+      "ja": "指輪は、また今度",
+      "en": "The Ring, Another Time"
+    },
+    {
+      "ja": "恋人が嫌だったのはタージではなく、一度も聞かれなかったこと。指輪は出てこなかった。名物のベンチに座ったのは、ふりの恋人の二人だけ。",
+      "en": "What the girlfriend disliked was not the Taj, but never being asked. No ring came out. Only the two pretend lovers sat on the famous bench."
+    },
+    {
+      "ja": "タージ・マハルの名物ベンチで、求婚の段取りのために「恋人のふり」で場所を取らされる。",
+      "en": "At the famous bench at the Taj Mahal, you are asked to take a spot by pretending to be a couple, for a proposal plan."
+    },
+    {
+      "ja": "ニキル",
+      "en": "Nikhil"
+    },
+    {
+      "ja": "三十枚のスライドで求婚する銀行員",
+      "en": "The bank worker who proposes with thirty slides"
+    },
+    {
+      "ja": "ラクナウの銀行員。三か月前から決めていた求婚の手順を、三十枚のスライドにした。母親には見せたが、恋人本人には一枚も見せていない。",
+      "en": "A bank worker from Lucknow. He turned the steps of the proposal he decided on three months ago into thirty slides. He showed them to his mother, but not one to his girlfriend."
+    },
+    {
+      "ja": "一番いい話",
+      "en": "The Best Story"
+    },
+    {
+      "ja": "名物ガイドに「新婚さん」として観客に紹介される。泣ける伝説の出どころを、古い記録とこの岸の土で確かめる推理クイズ。",
+      "en": "A famous guide introduces you to the crowd as \"newlyweds.\" A reasoning quiz to check where the tearful legend came from, using old records and the soil of this riverbank."
+    },
+    {
+      "ja": "手を受け継いだ人の話",
+      "en": "The Story of Who Inherited the Hand"
+    },
+    {
+      "ja": "新婚ではないと、人前で言えた。ガイドは明日も古い伝説を話す。ただ、終わりに書家の名前と、南門の外の町の話を足すという。",
+      "en": "You could say in public that you are not newlyweds. The guide will tell the old legend again tomorrow. But at the end, he says he will add the calligrapher's name and the story of the town outside the south gate."
+    },
+    {
+      "ja": "タージ・マハルで、名物ガイドに「日本の新婚さん」として観客に紹介される。泣ける伝説を崩すたび、本当の話で泣かせてみろと迫られる。",
+      "en": "At the Taj Mahal, a famous guide introduces you to the audience as a \"newlywed couple from Japan.\" Each time you break a tearful legend, he challenges you to make people cry with the true story."
+    },
+    {
+      "ja": "アンワル",
+      "en": "Anwar"
+    },
+    {
+      "ja": "アーグラで一番泣かせるガイド",
+      "en": "The guide who makes people cry the most in Agra"
+    },
+    {
+      "ja": "四十年、タージの物語を語ってきた。本当のことは人を泣かせない、が持論。宿の支配人の叔父で、町じゅうのガイドに顔が利く。",
+      "en": "He has told the story of the Taj for forty years. He believes the truth does not make people cry. He is the uncle of the hotel manager and knows guides all over town."
     }
   ]
 }

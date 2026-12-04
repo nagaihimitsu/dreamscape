@@ -9,7 +9,33 @@ INCLUDE modules.ink
 // フィナーレが地図に出るのはルクソールのクリアの後（progression/journey.json）なので、王家の谷（カーターの日誌・職人の出勤簿）と
 // ルクソール神殿は、どの道でも見た後。カイロの本筋は、終えたものだけを cond("episode …") で拾う（どれも偽でも成り立つ）。
 
-// ───── フィナーレ。battles/catalog.json の eg_cairo_finale_battle の storyId がこの knot を指す。5問。
+::: episode eg_cairo_finale
+kind: city_finale
+when: city luxor
+when: episode eg_cairo_main_great_sphinx
+when: episodes cairo >= 4
+epilogue_story: places/eg_cairo_hotel.eg_cairo_epilogue
+battle: eg_cairo_finale_battle
+title: 案内書にないこと
+description: ダリアから宿に伝言が届いた。ギザの台地で、三分ではない案内をするという。
+clear_title: 案内書にないこと
+clear_description: 団体は来ず、上司が客のふりをした五十三分の案内だった。同じ台地の同じ砂を、神は払えと頼み、人は罰だと語った。ダリアは、砂を払う側へ行くと決めた。
+:::
+
+::: battle eg_cairo_finale_battle
+title: 案内書にないこと
+description: 上司の前で、ダリアが三分ではない案内をする。
+scope: city_finale
+city: cairo
+enemy_name: ダリア
+enemy_title: ギザの台地のガイド
+enemy_description: 会社の三分版ではなく、自分の言葉で最後まで案内したい。発掘の季節雇いの返事は、今日まで。
+quiz: eg_cairo_finale_quiz
+background: eg_bg_cairo_giza_pyramids
+portrait: abstract
+:::
+
+// ───── フィナーレ。5問。
 // 2026-11-30（3回目の直し）：インド編のタージ・マハルのフィナーレ（ガイドが客の前で語り、話は一部だけ変わる）と重ならないように作り直した。
 // 出会い方：見送り。スフィンクスの日にダリアが言った「宿に伝言を」のとおり、受付のナビールがメモを渡す。
 // 台地に着くと、予約の団体のバスが環状道路で止まって来られない。客がいないので、上司ファトヒが「俺が客をやる」と、
@@ -391,6 +417,20 @@ wrong: 人々は砂を、川の贈り物や宝の覆いだとは語りません�
     それは、来てからのお楽しみ。……ちょっとだけ、書きたいことがあるの
 -
 -> END
+
+::: date eg_cairo_date_confession
+kind: confession
+title: 割れた石の続き
+description: 「帰る前に、もう一度だけ、ここに来たい」。彼女に誘われて、スフィンクスの見物の台へ。鞄から、あの絵はがきとペンが出てきた。
+min_romance_stage: 1
+min_affection: 0
+reward_only_once: true
+background: eg_bg_cairo_great_sphinx
+repeatable: false
+needs_deferred: false
+choice_count: 2
+effect_count: 1
+:::
 
 // ───── 告白のデート（kind: confession。ヒロインから。設計 5章「告白のデート」）。romance/date_catalog.json の eg_cairo_date_confession。
 // 地図に出るのは、カイロのフィナーレの後、まだ恋人でないとき（頭の # when:）。一度だけ（repeatable: false）。

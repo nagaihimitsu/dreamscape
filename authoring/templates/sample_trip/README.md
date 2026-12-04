@@ -19,7 +19,7 @@
 - リリの立ち絵（`public/assets/characters/smp_mihon_lili/neutral.webp`）は、図形と「見本」「リリ（架空）」「仮の立ち絵」の字だけで描いた自作の仮の絵です（SNS の画面のテストで、コメントといいねを確かめるため。2026-11-27）。`presentation/own-artwork.json` に自作の絵として載せています。
 - 本番の旅行編にこの文章・出典・画像を残さないでください。複製して使うときは、実在の観光地、確認した出典、権利を確認した画像に置き換えます。
 
-## 必須の17項目
+## 必須の14項目
 
 どれか1つを外すと `content:build` が止まります（`tests/sample_trip/sample-journey.test.ts` が、任意の部分を外した最小の構成から1つずつ外して確かめます）。項目はファイルか、データファイルの欄です。`<ファイル>#<欄>` はデータファイルの欄で、`journey.data.json#tourism/catalog.json` のように `/` を含む欄は、`catalogs` の中のその種類のカタログです（[台本の形](../../../docs/16_SCENARIO_FORMAT.md)）。エラーの「…」は省いた部分で、パソコンごとに違う絶対パスを含みます。
 
@@ -31,27 +31,26 @@
 | `cities/mihon/mihon.data.json#travelSettings` | 宿の地点・宿泊費・再挑戦の間隔 | `都市 mihon のデータファイル …mihon.data.json に "travelSettings"（宿の地点・宿泊費・再挑戦の間隔）がありません` |
 | `cities/mihon/mihon.data.json#sources` | クイズの問題の出典（問題IDごと）。問題そのものは、時計塔の場所のファイルの対決の knot にクイズの欄（`::: quiz <問題ID>`）で書く：通常戦の3択3問と都市フィナーレの3択5問。問題は日本語だけ | `問題 smp_mihon_… の出典がありません` |
 | `journey.data.json#romance/presentation.json` | 背景（宿は画像なしの `neutral`、時計塔は画像つき） | `Unknown date destination background` |
-| `cities/mihon/mihon.data.json#romance/date_destinations.json` | デートの行き先（時計塔の広場）と小話 | `Unknown date destination` |
-| `cities/mihon/mihon.data.json#romance/date_catalog.json` | 通常デート1件（2回の3択。Inkの場所のファイルの knot を住所で指す） | `Invalid content in romance/date_catalog.json` |
-| `journey.data.json#tourism/catalog.json` | 画像台帳（写真の出典と権利。旅行編全体のもの） | `assets: Invalid input: expected array, received undefined` |
-| `cities/mihon/mihon.data.json#tourism/catalog.json` | 観光地・観察ポイント（hotspot） | `landmarks: Invalid input: expected array, received undefined` |
-| `cities/mihon/mihon.data.json#progression/journey.json` | 観光エピソードと都市フィナーレ（エピローグつき） | `Complete city has no city finale` |
-| `cities/mihon/mihon.data.json#progression/story.json` | 話し手の人物（通常戦の名乗る前の「青年」と、フィナーレの最後のトーマの `# speaker:`）。任意の部分「道中交流・会話と品物」の人物もここに宣言する | `Undeclared person in # speaker: of the knot smp_mihon_main_clock_tower …: smp_mihon_clock_keeper` |
-| `cities/mihon/mihon.data.json#battles/catalog.json` | 通常戦（3問）と都市フィナーレ（5問）。会話はどちらもInkの1本の流れ（段階5）に書く | `knot smp_mihon_… を指す相手がいません（Quiz block outside a battle）` |
-| `cities/mihon/smp_mihon_clock_tower.ink` | 時計塔の場所のファイル：観光案内・通常戦の会話（1本の流れ。段階5）・都市フィナーレの会話（会場が時計塔なので、ここに書く）・通常デートの会話と、時計塔で起きる差し込みの場面（任意の部分）。通常戦と都市フィナーレのクイズの欄もここ（出典は `mihon.data.json` の `sources`） | `"sources" の smp_mihon_… に当たるクイズの問題` |
+| `cities/mihon/mihon.data.json#romance/date_destinations.json` | デートの行き先（時計塔の広場）の英語の名前と小話（`nameEn`・`facts`。名前などは時計塔の場所のファイルの欄 `::: destination`） | `destinations[0].nameEn: Invalid input: expected string, received undefined` |
+| `journey.data.json#tourism/catalog.json` | 画像台帳（写真の出典と権利。旅行編全体のもの） | `assets: Too small: expected array to have >=1 items` |
+| `cities/mihon/mihon.data.json#tourism/catalog.json` | 観光地の英語の名前と、観察ポイント（hotspot）の位置・出典（`nameEn`・`region`・`sources` など。名前や説明は場所のファイルの欄 `::: landmark`・`::: clue`） | `landmarks[0].nameEn: Invalid input: expected string, received undefined` |
+| `cities/mihon/smp_mihon_clock_tower.ink` | 時計塔の場所のファイル：観光案内・通常戦の会話（1本の流れ。段階5）・都市フィナーレの会話（会場が時計塔なので、ここに書く）・通常デートの会話と、時計塔で起きる差し込みの場面（任意の部分）。通常戦と都市フィナーレのクイズの欄もここ（出典は `mihon.data.json` の `sources`）。観光地・観察の手がかり・観光エピソード・通常戦（3問）・都市フィナーレ（5問。エピローグつき）・デート先・通常デート（2回の3択）の登録の欄（`::: <種類> <ID>`）も、それぞれの場面の knot のすぐ上に書く | `"sources" の smp_mihon_… に当たるクイズの問題` |
+| `cities/mihon/mihon.ink` | 都市の登録の欄のうち、場面の近くに置かないもの：話し手の人物（通常戦の名乗る前の「青年」と、フィナーレの最後のトーマの `# speaker:`）。任意の部分の品物・人物・その国の言葉・用語・フラグの欄もここ | `Undeclared person in # speaker: of the knot smp_mihon_main_clock_tower …: smp_mihon_clock_keeper` |
 | `cities/mihon/smp_mihon_hotel.ink` | 宿の場所のファイル：都市エピローグ（到着の会話を書くときも、宿の場所のファイルに書く） | `Unknown epilogue story: places/smp_mihon_hotel.smp_mihon_epilogue` |
 | `public/assets/tourism/sample_trip/mihon_clock_tower.png` | 時計塔の自作画像（観察・背景） | `Missing public file: assets/tourism/sample_trip/mihon_clock_tower.png (searched public/ and authoring/templates/sample_trip/public/)` |
 | `public/assets/album/smp_album_clock_tower.webp` | 時計塔のアルバムの絵（デートの最後の行の写真の札 `# photo:` と、エピローグの `# recall:`。ファイル名がID） | `アルバムの絵がありません：…smp_album_clock_tower` |
 
-カタログ（`tourism/catalog.json`・`progression/journey.json` など）は、データファイルの `catalogs` に、種類の名前で入っています。都市の項目（観光地・対決・デート・人物・品物など）は都市のデータファイル `cities/mihon/mihon.data.json` に、どの都市にも属さないもの（画像台帳・フラグ・用語・絵など）は旅行編のデータファイル `journey.data.json` にあります（[台本の形](../../../docs/16_SCENARIO_FORMAT.md)の 4c-1）。この文書でカタログの名前を書いた所は、その中のことです。都市（`city`）・地点と経路（`travel`）・宿の設定（`travelSettings`）・交通判断台帳（`transit`）・クイズの問題の出典（`sources`）は、都市のデータファイル `cities/mihon/mihon.data.json` の欄です。
+観光地・対決・デート・人物・品物などの項目は、台本の登録の欄（`::: <種類> <ID>` から `:::` まで）に書いています（[台本の形](../../../docs/16_SCENARIO_FORMAT.md)の 4c-2）。場面のある項目は、その場面の knot のすぐ上に、場面のない項目（人物・品物・言葉など）は `cities/mihon/mihon.ink` に置いています。欄に書けない項目（英語の名前・出典・位置・推理クイズの資料の組みなど）は、データファイルの `catalogs` に、カタログの種類の名前で入っていて、同じIDの欄と合わせて1つの項目になります。都市の項目は都市のデータファイル `cities/mihon/mihon.data.json` に、どの都市にも属さないもの（画像台帳・背景・名前付きの条件・絵など）は旅行編のデータファイル `journey.data.json` にあります（4c-1）。この文書でカタログの名前（`tourism/catalog.json`・`progression/journey.json` など）を書いた所は、そのカタログの項目のことで、欄に書いたものも含みます。都市（`city`）・地点と経路（`travel`）・宿の設定（`travelSettings`）・交通判断台帳（`transit`）・クイズの問題の出典（`sources`）は、都市のデータファイル `cities/mihon/mihon.data.json` の欄です。
 
-各Inkの冒頭の `//` コメントに、その種類の脚本の規則を書いています。場所のファイル（都市のフォルダ `cities/mihon/` の台本）は、1つの場所の場面を knot ごとに1本にまとめる形です（knot の頭の札で種類・時点・順番を決め、カタログは「ストーリーID.knot」の住所で本筋を指す）。見本の Ink は、どれも場所のファイルです。
+各Inkの冒頭の `//` コメントに、その種類の脚本の規則を書いています。場所のファイル（都市のフォルダ `cities/mihon/` の台本）は、1つの場所の場面を knot ごとに1本にまとめる形です（knot の頭の札で種類・時点・順番を決め、カタログは「ストーリーID.knot」の住所で本筋を指す）。見本の Ink は、登録の欄だけを書いた `cities/mihon/mihon.ink` のほかは、どれも場所のファイルです。
 
 4本の対決は、どれも1本の流れ（統一イベント設計の段階5）です。上から流れ、クイズの欄（`::: quiz <問題ID>` から `:::` まで。問題・3つの答え・正解の番号・ヒント・解説）を置いた所でクイズの画面を出し、特殊戦は `-> reasoning ->` で資料を選ぶ画面に止まります（主張は手伝いの knot `<バトル>_claim`、追及は `<バトル>_press`。追及と違う資料の後は `-> stop` で止まる所へ戻る形）。書き方は [制作ガイド](../../CONTENT_GUIDE.md#対決の会話を1本の流れで書く段階5)。
 
 ## 任意の部分
 
-ゲームの仕組みを一通り試せるように、次の部分も入っています。なくても旅行編として成立し、外した最小の構成もビルドが通ります（`tests/sample_trip/sample-journey.test.ts` が確かめます）。外すときは、下の「ファイル」を消し、必須のファイルから下の「項目のID」の項目を消します（そのIDを値に持つ配列の要素、そのIDの文字列、そのIDのキー。例：経路は出発地か到着地が消す地点の要素）。
+ゲームの仕組みを一通り試せるように、次の部分も入っています。なくても旅行編として成立し、外した最小の構成もビルドが通ります（`tests/sample_trip/sample-journey.test.ts` が確かめます）。外すときは、下の「ファイル」を消し、必須のファイルから下の「項目のID」の項目を消します（そのIDを値に持つ配列の要素、そのIDの文字列、そのIDのキー。例：経路は出発地か到着地が消す地点の要素。台本では、そのIDの登録の欄と、1つのIDの名前（`landmark:` など）にそのIDを書いた欄を丸ごと消し、IDを並べた名前（`clues:` など）からはそのIDだけを消す）。
+
+- 任意の部分の項目だけの欄：`cities/mihon/mihon.data.json#battles/catalog.json`（特殊戦B・特殊戦C・停留所の推理クイズの資料の組み `reasoning`。3つの部分がそれぞれ自分の項目を消し、全部を外して空になったら欄ごと消す）
 
 ### 特殊戦B（矛盾追及）
 
@@ -69,10 +68,10 @@
 
 ### 道中交流・会話と品物（場所のファイルの差し込み）
 
-時計塔に着くとすぐ（観光案内の前）、子どもから「三時のしおり」を受け取り（入手）、対決の後の交流でヒロインに渡せます（贈与。その最初の行では、ポケットのしおりを行の札 `# item_out:` で取り出して紙の札で見せます。見せるだけで、品物は動きません）。受け取る交流と渡す交流の2件で1組です（使い道が要るのは、次の都市がある都市の、持ち歩く印のない品物だけです。見本の街は旅の最後の都市ですが、使い道のある形を手本にしています）。観察の後の会話（近道を教わる）と、対決の後の鐘の会話（鐘楼に上がると、ときめきが上がる）、デートの中でしおりを渡すかの「場面の中の選択」もあります。どれも時計塔の場所のファイルの knot で、起きる時と順番は knot の頭の札（`at:`・`priority:`・`when:`）で決めています（`-1` は本筋の前、`after observe` は観察の後、`+1`・`+2` は本筋の後）。品物は `journey.data.json` の `encounters/catalog.json` の `items`、フラグ・人物・名前付きの条件は `progression/story.json` に宣言します（人物の紹介 `descriptionJa` は、出会った後に旅の記録の「出会った人」に出ます）。リリには仮の立ち絵があり（`presentation/characters.json`。人物の `characterId`）、SNS の投稿にコメントといいねをします（下の「SNS」）。
+時計塔に着くとすぐ（観光案内の前）、子どもから「三時のしおり」を受け取り（入手）、対決の後の交流でヒロインに渡せます（贈与。その最初の行では、ポケットのしおりを行の札 `# item_out:` で取り出して紙の札で見せます。見せるだけで、品物は動きません）。受け取る交流と渡す交流の2件で1組です（使い道が要るのは、次の都市がある都市の、持ち歩く印のない品物だけです。見本の街は旅の最後の都市ですが、使い道のある形を手本にしています）。観察の後の会話（近道を教わる）と、対決の後の鐘の会話（鐘楼に上がると、ときめきが上がる）、デートの中でしおりを渡すかの「場面の中の選択」もあります。どれも時計塔の場所のファイルの knot で、起きる時と順番は knot の頭の札（`at:`・`priority:`・`when:`）で決めています（`-1` は本筋の前、`after observe` は観察の後、`+1`・`+2` は本筋の後）。品物・人物・フラグは `cities/mihon/mihon.ink` の登録の欄（`::: item`・`::: person`・`::: flag`）に、名前付きの条件は `journey.data.json` の `progression/story.json` に宣言します（人物の紹介 `description:` は、出会った後に旅の記録の「出会った人」に出ます。リリの SNS の自己紹介 `sns` は、欄に書けないので `mihon.data.json` の `progression/story.json`）。リリには仮の立ち絵があり（`presentation/characters.json`。人物の `characterId`）、SNS の投稿にコメントといいねをします（下の「SNS」）。
 
-- ファイル：`cities/mihon/mihon.data.json#encounters/catalog.json`、`journey.data.json#progression/story.json`（フラグと名前付きの条件）、`journey.data.json#presentation/characters.json`、`journey.data.json#presentation/own-artwork.json`、`public/assets/characters/smp_mihon_lili/neutral.webp`
-- 項目のID：`smp_mihon_bookmark_stall`、`smp_mihon_bookmark_gift`、`smp_mihon_clock_gears`、`smp_mihon_clock_bell`、`smp_mihon_date_bookmark_aside`、`smp_mihon_three_bookmark`、`smp_mihon_lili`、`smp_mihon_lili_told_why`、`smp_mihon_bookmark_to_heroine`、`smp_mihon_bookmark_kept`、`smp_mihon_lili_heard`、`smp_mihon_bookmark_before_leaving`、`smp_mihon_lili_seeoff`（場所のファイルからは、その knot と、その ID を書いた行を消し、投稿のファイルからは、リリの人物IDを名前にしたコメント（stitch）と、その ID を書いた行（`# likes:`）を消し、`progression/story.json` からはリリと3つのフラグと名前付きの条件を消す。最後の2つは下の「ほかの時点の場面と都市の終わり」のエピローグの前の場面で、ここで宣言するリリとフラグを使うので、この部分と一緒に外す）
+- ファイル：`cities/mihon/mihon.data.json#progression/story.json`（リリの SNS の自己紹介）、`journey.data.json#progression/story.json`（名前付きの条件）、`journey.data.json#presentation/characters.json`、`journey.data.json#presentation/own-artwork.json`、`public/assets/characters/smp_mihon_lili/neutral.webp`
+- 項目のID：`smp_mihon_bookmark_stall`、`smp_mihon_bookmark_gift`、`smp_mihon_clock_gears`、`smp_mihon_clock_bell`、`smp_mihon_date_bookmark_aside`、`smp_mihon_three_bookmark`、`smp_mihon_lili`、`smp_mihon_lili_told_why`、`smp_mihon_bookmark_to_heroine`、`smp_mihon_bookmark_kept`、`smp_mihon_lili_heard`、`smp_mihon_bookmark_before_leaving`、`smp_mihon_lili_seeoff`（場所のファイルからは、その knot と、その ID を書いた行を消し、投稿のファイルからは、リリの人物IDを名前にしたコメント（stitch）と、その ID を書いた行（`# likes:`）を消し、`cities/mihon/mihon.ink` からはリリと品物と3つのフラグの欄を、`journey.data.json` からは名前付きの条件を消す。最後の2つは下の「ほかの時点の場面と都市の終わり」のエピローグの前の場面で、ここで宣言するリリとフラグを使うので、この部分と一緒に外す）
 
 ### ほかの時点の場面と都市の終わり（段階4）
 
@@ -103,16 +102,16 @@
 
 ### その国の言葉
 
-訪ねた国の言葉を、台詞の行の札で覚える例です（2026-11-11）。時計塔の観光案内で扉の文字の行が出ると、架空の言葉「Trisól（トリソル）」を覚え、その言葉のカード（「旅のことば」）が台詞と一緒に会話の窓の下に出て、ノートの「旅のことば」に並びます。語の一覧は `learning/local-words.json`（出典つき）、覚える行は場所のファイルの札 # local_word: です。
+訪ねた国の言葉を、台詞の行の札で覚える例です（2026-11-11）。時計塔の観光案内で扉の文字の行が出ると、架空の言葉「Trisól（トリソル）」を覚え、その言葉のカード（「旅のことば」）が台詞と一緒に会話の窓の下に出て、ノートの「旅のことば」に並びます。語は `cities/mihon/mihon.ink` の欄 `::: word`（出典は `mihon.data.json` の `learning/local-words.json`）、覚える行は場所のファイルの札 # local_word: です。
 
 - ファイル：`cities/mihon/mihon.data.json#learning/local-words.json`
 - 項目のID：`smp_mihon_word_trisol`（場所のファイルからは、その ID を書いた行（札とその説明のコメント）を消す）
 
 ### 旅の図鑑
 
-日本の旅行者がすぐには思い浮かべられない言葉に、初めて出会った行で、会話の窓の下に写真と1行の説明のカードを出す例です（2026-11-13）。朝市の観光案内の2行目で架空のパン「三時パン」が出ると、その台詞の下にカードが出て、⚙設定の「旅の図鑑」に入ります（同じセーブでは二度と出ません）。言葉の一覧は `glossary/terms.json`、写真は `tourism/catalog.json` の `assets` に出典つきで登録した自作の絵、カードを出す行は場所のファイルの札 # term: です。朝市の観光案内は特殊戦Bの部分にあるので、特殊戦Bだけを外すと、札のない言葉として `content:build` の注意に出ます（止まりません）。
+日本の旅行者がすぐには思い浮かべられない言葉に、初めて出会った行で、会話の窓の下に写真と1行の説明のカードを出す例です（2026-11-13）。朝市の観光案内の2行目で架空のパン「三時パン」が出ると、その台詞の下にカードが出て、⚙設定の「旅の図鑑」に入ります（同じセーブでは二度と出ません）。言葉は `cities/mihon/mihon.ink` の欄 `::: term`、写真は `tourism/catalog.json` の `assets` に出典つきで登録した自作の絵、カードを出す行は場所のファイルの札 # term: です。朝市の観光案内は特殊戦Bの部分にあるので、特殊戦Bだけを外すと、札のない言葉として `content:build` の注意に出ます（止まりません）。
 
-- ファイル：`journey.data.json#glossary/terms.json`、`public/assets/tourism/sample_trip/mihon_sanji_pan.png`
+- ファイル：`public/assets/tourism/sample_trip/mihon_sanji_pan.png`
 - 項目のID：`smp_term_mihon_sanji_pan`、`smp_img_mihon_sanji_pan`（場所のファイルからは、その ID を書いた行（札）を消す）
 
 ### 観察の写真を何枚も
@@ -133,7 +132,7 @@
 
 1. 宿から時計塔へ移動し、観光「止まった針の理由」を選ぶ。観光案内を読み、観察ポイントを見て、時計番のトーマと通常戦（3問）。
 2. 都市の最初の観光を終えると、デート「三時までの席」を始められる。
-3. （任意）時計塔の道中交流は、手順1で時計塔に着いたとき（観光案内の前）と、対決の後に起きる（観察の後と、対決の後の最後に会話もある）。朝市の特殊戦B・図書室の特殊戦Cは、初めて訪ねると観光案内のあとに始まる。特殊戦がある都市では、都市フィナーレの前に特殊戦を終える（見本のフィナーレは、地図に出る条件 `when`（`progression/journey.json`）に、時計塔・朝市・図書室の3つの対決を全部書いている。`requiredEpisodeIds` は空）。
+3. （任意）時計塔の道中交流は、手順1で時計塔に着いたとき（観光案内の前）と、対決の後に起きる（観察の後と、対決の後の最後に会話もある）。朝市の特殊戦B・図書室の特殊戦Cは、初めて訪ねると観光案内のあとに始まる。特殊戦がある都市では、都市フィナーレの前に特殊戦を終える（見本のフィナーレは、地図に出る条件（時計塔の場所のファイルの欄 `::: episode smp_mihon_finale` の `when:`）に、時計塔・朝市・図書室の3つの対決を全部書いている。先に終える観光 `required_episodes:` は書かない）。
 4. 時計塔で都市フィナーレ「時計を動かす日」（5問）。
 5. エピローグを読んで旅が終わる（2都市目はない）。
 

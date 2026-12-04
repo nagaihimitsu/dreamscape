@@ -3,6 +3,7 @@ import { battles, dates, episodes, landmarks, progression } from "../content";
 import { LEAF_KINDS, type Condition, type Leaf } from "../content/condition-schemas";
 import { battlePlayed, canConfessSuccessfully, completedDateCount, meets } from "./conditions";
 import { createGame, getDateAvailability, type GameState } from "./game";
+import { isMomentQuiz } from "./moments";
 import { sleepAtHotel } from "./travel-game";
 
 const base = createGame();
@@ -55,8 +56,10 @@ const TRUTH: Record<(typeof LEAF_KINDS)[number], [Leaf, GameState, GameState]> =
   // Stage 2a: a city's battles played (won or lost, its finale not counted).
   battlesPlayed: (() => {
     const cityOf = (battle: (typeof battles)[number]) => landmarks.find((landmark) => landmark.id === battle.landmarkId)?.cityId;
-    const city = cityOf(battles.find((battle) => battle.scope !== "city_finale")!)!;
-    const own = battles.filter((battle) => battle.scope !== "city_finale" && cityOf(battle) === city).map((battle) => battle.id);
+    // A map quiz (not a moment quiz, which no map shows), in whatever order the catalog lists them.
+    const mapQuiz = (battle: (typeof battles)[number]) => battle.scope !== "city_finale" && !isMomentQuiz(battle.id);
+    const city = cityOf(battles.find(mapQuiz)!)!;
+    const own = battles.filter((battle) => mapQuiz(battle) && cityOf(battle) === city).map((battle) => battle.id);
     const finale = battles.find((battle) => battle.scope === "city_finale" && battle.cityId === city)!;
     return [{ battlesPlayed: { city, atLeast: 2 } }, { ...base, battleRecords: [record(own[0]), record(own[1], 1)] },
       { ...base, battleRecords: [record(own[0]), record(finale.id), record(own[1], 0)] }];

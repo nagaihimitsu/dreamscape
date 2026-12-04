@@ -4,7 +4,26 @@ INCLUDE modules.ink
 // フマユーン廟の場所のファイル（2026-11-10 に新しい書き方へ形を移した）。
 // バトル（対決）は、このファイルの最後の knot。
 
-// 観光案内。tourism/catalog.json の guideStoryId がこの knot を指す。
+::: landmark delhi_humayun_tomb
+name: フマユーン廟
+description: 水路で四つに区切られた庭。木陰のベンチには、少し離れて座る二人組が多い。
+image_asset: gt_img_delhi_humayun_tomb
+battle: gt_delhi_main_humayun_tomb_battle
+observation: false
+clues:
+:::
+
+::: episode gt_delhi_main_humayun_tomb
+kind: episode
+landmark: delhi_humayun_tomb
+battle: gt_delhi_main_humayun_tomb_battle
+title: 三人目の友達
+description: フマユーン廟で、隠れて会う大学生の二人に「友達のふり」を頼まれる。
+clear_title: 誰も誰にも会わなかった日
+clear_description: 叔父の尋問を切り抜けたら、叔父の胸にも薔薇があった。今日は誰も誰にも会わなかったことにして、三人は東と西の門へ別れていった。
+:::
+
+// 観光案内。
 === gt_delhi_humayun_tomb_guide ===
 # scene: guide
 # background: gt_bg_delhi_humayun_tomb
@@ -48,7 +67,19 @@ INCLUDE modules.ink
 ……でも、ちょっとだけ想像しちゃった。廟の中も見に行こう。水路沿いに歩いたら、正面から見えるはず
 -> END
 
-// ───── バトル（本筋）。battles/catalog.json の gt_delhi_main_humayun_tomb_battle の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
+::: battle gt_delhi_main_humayun_tomb_battle
+title: 三人目の友達
+description: フマユーン廟で、隠れて会っていた大学生の二人に「友達のふり」を頼まれる。現れた叔父は、元税務調査官だった。
+landmark: delhi_humayun_tomb
+enemy_name: スレーシュ
+enemy_title: 申告の嘘を嗅ぎ分ける叔父
+enemy_description: 所得税の調査官を三十五年務めた。姪の連れを帳簿のように問いただす。なぜか胸ポケットに、赤い薔薇を一輪さしている。
+quiz: gt_delhi_main_humayun_tomb_quiz
+background: gt_bg_delhi_humayun_tomb
+portrait: abstract
+:::
+
+// ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_delhi_main_humayun_tomb_battle ===
 # scene: battle
 # background: gt_bg_delhi_humayun_tomb

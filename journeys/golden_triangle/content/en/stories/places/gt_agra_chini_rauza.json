@@ -2,362 +2,290 @@
   "schemaVersion": 1,
   "lines": [
     {
-      "who": "narrator",
       "ja": "ヤムナー川の東岸、細い道の突き当たりに、四角い墓廟がぽつんと建っていた。チーニー・カ・ラウザー。",
       "en": "On the east bank of the Yamuna, at the end of a narrow road, a square tomb stood alone. It was Chini ka Rauza."
     },
     {
-      "who": "narrator",
       "ja": "眠っているのは、アフザル・ハーン・シーラーズィー。学者で詩人で、シャー・ジャハーンの宰相を務めた人だ。",
       "en": "The man who sleeps here is Afzal Khan Shirazi. He was a scholar and a poet, and he served as Shah Jahan's prime minister."
     },
     {
-      "who": "narrator",
       "ja": "壁は一面、色とりどりの釉薬のタイルで覆われていたという。",
       "en": "They say the walls were once covered all over with colorful glazed tiles."
     },
     {
-      "who": "narrator",
       "ja": "今はほとんど剥がれ落ちて、青と緑と黄色が、島のように残っている。",
       "en": "Now most of them have fallen off. Blue, green, and yellow remain like small islands."
     },
     {
-      "who": "heroine",
       "ja": "色が、少しだけ残ってる。全部残ってたら、どんなだったんだろう。目が痛いくらい、きらきらしてたのかな",
       "en": "A little color is still left. What was it like when all of it was there? Maybe it sparkled so much it hurt your eyes."
     },
     {
-      "who": "narrator",
       "ja": "アーチの下で、口ひげの男が、銀色の反射板を抱えて電話に怒鳴っていた。",
       "en": "Under the arch, a man with a mustache was shouting into his phone, holding a silver reflector."
     },
     {
-      "who": "narrator",
       "ja": "電話を切ると、二人を上から下まで眺め、ぱっと顔を明るくした。",
       "en": "When he hung up, he looked the two of you over from head to toe, and his face suddenly lit up."
     },
     {
-      "who": "gt_jagdeep",
       "ja": "お願いがある。カップルが橋の渋滞で遅れてる",
       "en": "I have a favor to ask. A couple is late because of a traffic jam on the bridge."
     },
     {
-      "who": "gt_jagdeep",
       "ja": "光を決めたいのに、立つ人がいない",
       "en": "I want to set the light, but nobody is standing there."
     },
     {
-      "who": "gt_jagdeep",
       "ja": "……二人とも、身長がちょうどいい。代役をやってくれないか",
       "en": "...Your height is just right, both of you. Can you stand in for them?"
     },
     {
-      "who": "gt_jagdeep",
       "ja": "ジャグディープだ。アーグラで、結婚前の二人の写真を撮ってる",
       "en": "I'm Jagdeep. I take pre-wedding photos in Agra."
     },
     {
-      "who": "heroine",
       "ja": "代役……カップルの？",
       "en": "Stand in... for a couple?"
     },
     {
-      "who": "gt_jagdeep",
       "ja": "立ってるだけでいい。台詞はいらない。顔も作らなくていい。光を見るだけだ",
       "en": "Just standing is enough. No lines. You don't even have to make a face. You only look at the light."
     },
     {
-      "who": "gt_jagdeep",
       "ja": "はい、アーチの下で向かい合って。もっと近く。……もっと。おでこがくっつくくらい",
       "en": "Okay, face each other under the arch. Closer. ...Closer. Until your foreheads almost touch."
     },
     {
-      "who": "choice",
       "ja": "指示どおり、近づく",
       "en": "Move closer, as told"
     },
     {
-      "who": "narrator",
       "ja": "一歩近づいたところで、彼女が反射的に半歩下がった。",
       "en": "When you took one step closer, she stepped back half a step, without thinking."
     },
     {
-      "who": "heroine",
       "ja": "ち、近い！　ごめん、反射で。代役なのに",
       "en": "T-too close! Sorry, it was a reflex. And I'm only a stand-in."
     },
     {
-      "who": "narrator",
       "ja": "一歩。もう一歩。彼女の前髪が、こちらの額に触れそうになる。",
       "en": "One step. Another step. Her bangs were about to touch your forehead."
     },
     {
-      "who": "heroine",
       "ja": "……代役、だからね。光を見るための",
       "en": "...I'm a stand-in, okay? It's just for the light."
     },
     {
-      "who": "choice",
       "ja": "「これ以上は、彼女に聞いてから」",
       "en": "“Not any closer, not until I ask her.”"
     },
     {
-      "who": "heroine",
       "ja": "そこで聞かれると、余計に恥ずかしい……。だ、大丈夫だから",
       "en": "If you ask me that now, it's even more embarrassing... I-I'm fine."
     },
     {
-      "who": "heroine",
       "ja": "あ、うん。聞いてくれて、ありがとう。大丈夫。代役だし",
       "en": "Oh, yeah. Thank you for asking. I'm fine. I'm just a stand-in."
     },
     {
-      "who": "narrator",
       "ja": "そう言って、彼女の方から、半歩だけ近づいた。",
       "en": "As she said that, she moved half a step closer on her own."
     },
     {
-      "who": "choice",
       "ja": "冗談で、思いきり遠くに立つ",
       "en": "Stand as far away as you can, as a joke"
     },
     {
-      "who": "heroine",
       "ja": "……そんなに離れなくても、いいのに",
       "en": "...You didn't have to stand that far away."
     },
     {
-      "who": "gt_jagdeep",
       "ja": "遠い！　別れ話の写真か！",
       "en": "Too far! Is this a photo for a breakup?"
     },
     {
-      "who": "heroine",
       "ja": "ふふっ！　だめ、もう、顔が戻らない。代役が笑ってたら、光、決まらないよね",
       "en": "Ha ha! No, stop, my face won't go back. If the stand-in is laughing, the light won't be right, will it?"
     },
     {
-      "who": "gt_jagdeep",
       "ja": "よし。次が本番の構図だ。膝をついて、これを差し出す",
       "en": "Good. Next is the real pose. Kneel down and hold this out."
     },
     {
-      "who": "narrator",
       "ja": "渡されたのは、空っぽの指輪の箱だった。膝をつくと、石の床がひんやりした。",
       "en": "What he handed you was an empty ring box. When you knelt, the stone floor felt cool."
     },
     {
-      "who": "narrator",
       "ja": "見上げると、彼女が、どこを見ればいいのか分からない顔で立っていた。",
       "en": "When you looked up, she was standing there, not sure where to look."
     },
     {
-      "who": "heroine",
       "ja": "こ、これ、代役だよね？　分かってるけど。分かってるんだけど",
       "en": "T-this is just a stand-in, right? I know. I know it is."
     },
     {
-      "who": "choice",
       "ja": "黙って、空の箱を開ける",
       "en": "Quietly open the empty box"
     },
     {
-      "who": "heroine",
       "ja": "開けないでよ……！　心臓に悪い。空っぽなのは分かってるのに",
       "en": "Don't open it...! It's bad for my heart. I know it's empty."
     },
     {
-      "who": "narrator",
       "ja": "中には何もない。彼女はそれを見て、ほっとしたような、拍子抜けしたような顔で笑った。",
       "en": "There was nothing inside. She looked at it, and laughed, half relieved and half let down."
     },
     {
-      "who": "heroine",
       "ja": "空っぽで、よかった。入ってたら、どうしようかと思った",
       "en": "I'm glad it's empty. If there was something in it, I don't know what I'd do."
     },
     {
-      "who": "choice",
       "ja": "「台本どおりに」と言ってみる",
       "en": "Say, “Just follow the script.”"
     },
     {
-      "who": "heroine",
       "ja": "台本、か。……そうだよね。代役だもんね",
       "en": "The script, huh. ...Right. I'm only a stand-in."
     },
     {
-      "who": "heroine",
       "ja": "台本、あるんだ。ふふ、ジャグディープさん、台詞はいらないって",
       "en": "So there's a script. Heh. Jagdeep said no lines."
     },
     {
-      "who": "choice",
       "ja": "「本番のつもりで」と言ってみる",
       "en": "Say, “Let's pretend it's real.”"
     },
     {
-      "who": "heroine",
       "ja": "そういうの、冗談で言わないで。……代役でも、わたし、ちゃんと聞いちゃうから",
       "en": "Don't say that as a joke. ...Even as a stand-in, I really listen."
     },
     {
-      "who": "heroine",
       "ja": "……っ。そういうの、代役でも、ずるい",
       "en": "...Ugh. Even for a stand-in, that's not fair."
     },
     {
-      "who": "narrator",
       "ja": "彼女は顔を手であおぎ、反射板の向こうのジャグディープをにらんだ。シャッターの音が、何度も鳴っていた。",
       "en": "She fanned her face with her hand and glared at Jagdeep behind the reflector. The shutter clicked again and again."
     },
     {
-      "who": "narrator",
       "ja": "車のドアの閉まる音。走ってくる足音が二つ。",
       "en": "A car door shut. Two sets of running footsteps."
     },
     {
-      "who": "narrator",
       "ja": "汗だくの青年と、緑のクルタの女性。青年が、こちらを見て立ち止まった。",
       "en": "A young man dripping with sweat and a woman in a green kurta. The man saw you and stopped."
     },
     {
-      "who": "gt_nikhil",
       "ja": "君たちは……タージの、ベンチの！",
       "en": "You two... the bench at the Taj!"
     },
     {
-      "who": "gt_tanvi",
       "ja": "また会えた。……今日は、ベンチは要らないの。場所は、二人で決めたから",
       "en": "We met again. ...Today we don't need a bench. We chose the place together."
     },
     {
-      "who": "narrator",
       "ja": "ニキルとタンヴィ。タージ・マハルで、指輪を出しそびれた二人だった。",
       "en": "Nikhil and Tanvi. They were the couple who missed their chance to take out the ring at the Taj Mahal."
     },
     {
-      "who": "gt_tanvi",
       "ja": "地図を二人で見て、名前もちゃんと読めない場所を選んだの。誰かの有名な恋の話の、背景にならない所がよかった",
       "en": "We looked at the map together and picked a place we couldn't even read the name of. I wanted a place that isn't the background of someone else's famous love story."
     },
     {
-      "who": "gt_tanvi",
       "ja": "それに、色が少しだけ残ってるでしょう。全部きれいに残ってるより、ちょっとだけ残ってる方が、本当っぽい",
       "en": "And a little color is still left, right? That feels truer than if it were all perfectly kept."
     },
     {
-      "who": "narrator",
       "ja": "ニキルが、折りたたんだ紙をジャグディープに差し出した。",
       "en": "Nikhil held out a folded paper to Jagdeep."
     },
     {
-      "who": "narrator",
       "ja": "撮ってほしい構図の一覧。三十枚。",
       "en": "It was a list of the poses they wanted. Thirty of them."
     },
     {
-      "who": "narrator",
       "ja": "タンヴィが、その紙をそっと取り上げて、自分の鞄にしまった。",
       "en": "Tanvi gently took the paper and put it in her bag."
     },
     {
-      "who": "gt_tanvi",
       "ja": "今日は、一枚も決めないで撮って。……写真屋さんを呼んだのは、この人の、唯一のわがままなの",
       "en": "Today, take the photos without deciding any. ...Calling a photographer was this man's one selfish wish."
     },
     {
-      "who": "narrator",
       "ja": "代役の二人は、柱の陰に隠れた。アーチの下で、ニキルが膝をつく。今度の箱は、空っぽではなかった。",
       "en": "The two stand-ins hid behind a pillar. Under the arch, Nikhil knelt. This time the box was not empty."
     },
     {
-      "who": "narrator",
       "ja": "タンヴィの返事は、柱の陰まで聞こえた。",
       "en": "Tanvi's answer reached all the way behind the pillar."
     },
     {
-      "who": "gt_tanvi",
       "ja": "……ハーン",
       "en": "...Haan."
     },
     {
-      "who": "narrator",
       "ja": "短い、ヒンディー語の、はい、だった。",
       "en": "It was a short “yes” in Hindi."
     },
     {
-      "who": "heroine",
       "ja": "言った。今、ちゃんと言った。場所から、一緒に決めたら、本当に同じ答えになった",
       "en": "She said it. She really said it just now. When they chose the place together, they gave the same answer."
     },
     {
-      "who": "narrator",
       "ja": "プネーから来た二人だった。半年後に式を挙げるという。この場所を選んだのは、花嫁になる方だった。",
       "en": "They had come from Pune. They would marry in six months. It was the bride-to-be who chose this place."
     },
     {
-      "who": "gt_agra_chini_bride",
       "ja": "タージは、みんなが撮るでしょう。わたしたちの写真の後ろに、ほかの人の恋の話が写るのは、ちょっと嫌だったの",
       "en": "Everyone takes photos at the Taj. I didn't want another person's love story in the background of our pictures."
     },
     {
-      "who": "gt_agra_chini_bride",
       "ja": "ここは、色が少しだけ残ってる。全部残ってるより、ちょっとだけ残ってる方が本当っぽくて、わたしたちに似てる気がして",
       "en": "Here, a little color is left. That feels truer than everything being kept, and it seems like us."
     },
     {
-      "who": "narrator",
       "ja": "撮影が始まると、代役の二人は柱の陰に下がった。",
       "en": "When the shoot began, the two stand-ins stepped back behind the pillar."
     },
     {
-      "who": "narrator",
       "ja": "アーチの下で、花婿になる方が、花嫁の髪についた埃を、真剣な顔で取ってやっていた。",
       "en": "Under the arch, the groom-to-be was seriously brushing dust from the bride-to-be's hair."
     },
     {
-      "who": "narrator",
       "ja": "ジャグディープは、構図にない、その一枚を一番長く撮っていた。",
       "en": "Jagdeep shot that moment, which was not in any pose, for the longest time."
     },
     {
-      "who": "heroine",
       "ja": "決めた構図より、決めてない方が、いい写真になるんだね",
       "en": "The photo we didn't plan is better than the poses we did."
     },
     {
-      "who": "narrator",
       "ja": "撮影の終わりに、ジャグディープが携帯を見せてくれた。",
       "en": "At the end of the shoot, Jagdeep showed you his phone."
     },
     {
-      "who": "narrator",
       "ja": "光を決めるための試し撮り。",
       "en": "The test shots for setting the light."
     },
     {
-      "who": "narrator",
       "ja": "アーチの下で膝をつく一人と、どこを見ればいいか分からない顔で立つ一人。",
       "en": "One person kneeling under the arch, and one standing there, not sure where to look."
     },
     {
-      "who": "gt_jagdeep",
       "ja": "代役の写真だ。いらなければ消す。……正直、今日の試し撮りで、一番いい顔をしてる",
       "en": "It's a stand-in photo. I'll delete it if you don't want it. ...Honestly, it's the best face in today's test shots."
     },
     {
-      "who": "narrator",
       "ja": "帰りぎわ、彼女は墓廟の壁に残った青いタイルの前で立ち止まった。",
       "en": "On the way out, she stopped in front of a blue tile left on the tomb's wall."
     },
     {
-      "who": "narrator",
       "ja": "四百年近く、雨と日差しを受けて、それでも落ちなかった一枚。",
       "en": "For almost four hundred years, through rain and sun, this one tile never fell."
     },
     {
-      "who": "heroine",
       "ja": "ちょっとだけ残る方が、本当っぽい、か。なんだか、分かる気がする",
       "en": "A little left feels truer, huh. Somehow, I get it."
     },
@@ -366,37 +294,30 @@
       "en": "“Please keep it.”"
     },
     {
-      "who": "heroine",
       "ja": "じゃあ、わたしの携帯にも送ってもらおう。……代役の記念に",
       "en": "Then send it to my phone too. ...As a souvenir of being stand-ins."
     },
     {
-      "who": "choice",
       "ja": "「消してください」",
       "en": "“Please delete it.”"
     },
     {
-      "who": "heroine",
       "ja": "……うん。そうだね。本物じゃないもんね",
       "en": "...Yeah. Right. It isn't the real thing."
     },
     {
-      "who": "narrator",
       "ja": "ジャグディープが写真を消す間、彼女は画面から目をそらしていた。消えたのを確かめてから、小さく言った。",
       "en": "While Jagdeep deleted the photo, she looked away from the screen. When she saw it was gone, she said quietly:"
     },
     {
-      "who": "heroine",
       "ja": "ちょっとだけ、もったいなかったかな",
       "en": "That was a little bit of a waste."
     },
     {
-      "who": "choice",
       "ja": "「君が決めて」",
       "en": "“You decide.”"
     },
     {
-      "who": "heroine",
       "ja": "わたしが？　……残す。代役だったけど、緊張したのは本物だったから",
       "en": "Me? ...Keep it. I was only a stand-in, but the nerves were real."
     },
@@ -443,6 +364,30 @@
     {
       "ja": "落ちなかった青いタイル",
       "en": "The blue tile that never fell"
+    },
+    {
+      "ja": "チーニー・カ・ラウザー",
+      "en": "Chini ka Rauza"
+    },
+    {
+      "ja": "詩人・高官アフザル・ハーンの墓廟。ペルシア式釉薬タイルに特色がある。",
+      "en": "The tomb of a poet and high official, Afzal Khan. It is known for its Persian-style glazed tiles."
+    },
+    {
+      "ja": "遅れてくるカップルの代わりに、写真家の試し撮りの代役になる。膝をつくポーズまで。",
+      "en": "You stand in for a late couple at a photographer's test shoot. Even a kneeling pose."
+    },
+    {
+      "ja": "少しだけ残る色",
+      "en": "A Little Color Left"
+    },
+    {
+      "ja": "色のタイルが少しだけ残る墓廟で、写真家の試し撮りの代役を務めた。本物の二人の「ハーン（はい）」は、柱の陰まで聞こえた。",
+      "en": "In a tomb where a little of the colored tile remains, you stood in for the photographer's test shoot. The real couple's \"haan (yes)\" could be heard even from behind the pillar."
+    },
+    {
+      "ja": "剥がれたタイルが少しだけ残る墓廟で、代役として膝をついた試し撮り。",
+      "en": "A test shoot, kneeling as stand-ins in a tomb where a little peeled tile remains."
     }
   ]
 }

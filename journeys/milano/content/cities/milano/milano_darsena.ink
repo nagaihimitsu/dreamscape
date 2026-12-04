@@ -48,7 +48,30 @@ INCLUDE modules.ink
     わたしは、渡してもいいと思ったけどな。……決めたなら、旅の終わりまでちゃんと持ってて
     -> END
 
-// ───── 都市フィナーレ。battles/catalog.json の milano_city_boss_01 の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
+::: episode milano_finale
+kind: city_finale
+battle: milano_city_boss_01
+required_episodes: milano_duomo_episode milano_galleria_episode milano_last_supper_episode milano_castello_episode
+epilogue_story: places/milano_darsena.milano_epilogue
+title: この十秒を誰に渡す
+description: ダルセナで小さなラジオが始まる。旅の音を一つだけ選んでほしいという。
+clear_title: ミラノ 都市クリア
+clear_description: 放送は終わった。水辺を離れる時間は、まだ二人で決められる。
+:::
+
+::: battle milano_city_boss_01
+scope: city_finale
+city: milano
+title: この十秒を誰に渡す
+description: ダルセナで小さなラジオが始まる。旅の音を一つだけ選んでほしいという。
+enemy_name: リヴィオ
+enemy_title: 十秒しか持たない放送主
+enemy_description: 自分の移動放送の最後の一枠を編集している。沈黙が放送事故に聞こえるのが怖い。
+quiz: milano_finale_quiz
+background: milano_darsena_finale
+:::
+
+// ───── 都市フィナーレ。1本の流れ（「::: quiz」の欄でクイズ）。
 === milano_city_boss_01 ===
 # scene: battle
 # background: milano_darsena_finale
@@ -228,6 +251,26 @@ wrong: 石材加工台でも乗船券売り場でもない。 洗濯を仕事に
 }
 -> END
 
+::: date milano_confession_01
+kind: confession
+title: 橋の途中で、こちらを向く
+description: ナヴィリオの夜。橋を渡る前に、旅のあとも続けたい関係を言葉にする。
+min_romance_stage: 2
+min_affection: 0
+when: episodes milano >= 1
+reward_only_once: true
+background: milano_night_landmark
+repeatable: false
+needs_deferred: false
+choice_count: 1
+effect_count: 1
+:::
+
+::: memory milano_confession_promise
+title: 橋の途中で
+description: ナヴィリオの橋の途中で、こちらを向いた。渡り切る前に、気持ちを言葉にした。
+:::
+
 // デート（本筋）「橋の途中で、こちらを向く」。romance/date_catalog.json の milano_confession_01 の storyId がこの knot を指す（地図の出来事はダルセナ、場面はナヴィリオの橋）。
 // 2026-11-13 に 1場面1ファイル（stories/dates/milano_date_confession.ink）から移した。
 // 告白のデートでは噛み合いの札（# profile:）と関係値の札を書かない。返事は、デートを始めたときにゲームが関係状態から決めた confession_result で分ける。
@@ -294,6 +337,27 @@ wrong: 石材加工台でも乗船券売り場でもない。 洗濯を仕事に
     すぐ隣にいなくても見えるところで、彼女は運河の方を向いた。
 }
 -> END
+
+::: date milano_answer_01
+kind: answer
+title: 今日は返事をする日
+description: 返事をしないと決めた夜のあと。昼のダルセナで、彼女は通りの名前の話から始める。
+min_romance_stage: 2
+min_affection: 0
+when: date milano_reassurance_01
+when: time day
+reward_only_once: true
+background: milano_darsena_finale
+repeatable: false
+needs_deferred: true
+choice_count: 1
+effect_count: 1
+:::
+
+::: memory milano_answer_memory
+title: 岸から引く綱
+description: ダルセナの通りの標識の前で、彼女が自分の言葉で返事をくれた。
+:::
 
 // デート「今日は返事をする日」：「待って」の後の、彼女の返事（kind: answer。2026-11-13 のユーザー判断「彼女から返事をする場面を足す」）。
 // romance/date_catalog.json の milano_answer_01 の storyId がこの knot を指す（地図の出来事はダルセナ）。
@@ -392,7 +456,7 @@ wrong: 石材加工台でも乗船券売り場でもない。 洗濯を仕事に
 水に映った空が、風で少しだけ揺れて、また元に戻った。
 -> END
 
-// エピローグ。progression/journey.json のフィナーレの epilogueStoryId がこの knot を指す。放送の後のダルセナ。
+// エピローグ。フィナーレのエピソードの欄の epilogue_story がこの knot を指す。放送の後のダルセナ。
 === milano_epilogue ===
 # scene: epilogue
 # background: milano_darsena_finale

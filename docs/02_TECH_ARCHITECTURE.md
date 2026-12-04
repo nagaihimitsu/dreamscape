@@ -78,7 +78,7 @@ tests/sample_trip/            # 見本の編の単体テスト
 
 `npm run content:build` は `scripts/content-sources.ts` で共通データ（`content/`）と各旅行編フォルダの `content/`（`journeys/<旅行編ID>/content/`）を `order` 順に読み、`scripts/content-layout.ts` の `CATALOG_RULES` に従って種類（相対パス）ごとに統合する。読み込んだ内容は、まず `scripts/content-ownership.ts` が所属と参照を検査し、次に統合後のデータを既存のZodスキーマと参照検査で検証する（処理の分担は[実装の責務分担](#実装の責務分担)）。
 
-旅行編のカタログは、データファイルの `catalogs` の中に、種類（相対パス）の名前をキーにして書く（`catalogs` の `tourism/catalog.json` のように。中身は前の1ファイルと同じ形）。1つの都市の項目はその都市のデータファイル（`cities/<都市>/<都市>.data.json`）に、どの都市にも属さない項目は `journey.data.json` に書く（[台本の形](16_SCENARIO_FORMAT.md)の「4c-1 で作ったもの」）。ビルドは `journey.data.json`、都市のデータファイル（マニフェストの都市の順）の順に、下の統合方法でつなぐ。共通データ（`content/`）は今のままファイルで持つ。
+旅行編のカタログは、データファイルの `catalogs` の中に、種類（相対パス）の名前をキーにして書く（`catalogs` の `tourism/catalog.json` のように。中身は前の1ファイルと同じ形）。1つの都市の項目はその都市のデータファイル（`cities/<都市>/<都市>.data.json`）に、どの都市にも属さない項目は `journey.data.json` に書く（[台本の形](16_SCENARIO_FORMAT.md)の「4c-1 で作ったもの」）。ビルドは `journey.data.json`、都市のデータファイル（マニフェストの都市の順）の順に、下の統合方法でつなぐ。観光地・クイズの相手・デート・人物・品物などの項目は、台本の `::: <種類> <ID>` の欄にも書ける（[台本の形](16_SCENARIO_FORMAT.md)の「4c-2 で作ったもの」、`scripts/registration-blocks.ts`）。`scripts/content-sources.ts` が欄を項目にし、データファイルの同じIDの項目と合わせ（同じ項目が両方にあると止める）、残りを、その都市のデータファイルの後（`journey.ink` の欄は旅行編のデータファイルの後）に台本の順でつなぐ。共通データ（`content/`）は今のままファイルで持つ。
 
 | 種類（相対パス） | 統合方法 |
 | --- | --- |

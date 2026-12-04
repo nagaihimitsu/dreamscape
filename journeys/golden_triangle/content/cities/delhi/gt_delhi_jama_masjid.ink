@@ -4,7 +4,26 @@ INCLUDE modules.ink
 // ジャーマー・マスジドの場所のファイル（2026-11-10 に新しい書き方へ形を移した）。
 // バトル（対決）は、このファイルの最後の knot。
 
-// 観光案内。tourism/catalog.json の guideStoryId がこの knot を指す。
+::: landmark delhi_jama_masjid
+name: ジャーマー・マスジド
+description: 長い階段の上の大モスク。階段を下りた路地から、香油の匂いが流れてくる。
+image_asset: gt_img_delhi_jama_masjid
+battle: gt_delhi_main_jama_masjid_battle
+observation: false
+clues:
+:::
+
+::: episode gt_delhi_main_jama_masjid
+kind: episode
+landmark: delhi_jama_masjid
+battle: gt_delhi_main_jama_masjid_battle
+title: 雨の匂い一瓶
+description: ジャーマー・マスジドの下の路地で、香油屋の存続を懸けた賭けの客にされる。
+clear_title: 賭けではなく、欲しいから
+clear_description: 雨の匂いの小瓶を、定価で買った。店の行方は賭けではなく、遠くの息子との電話で決まる。
+:::
+
+// 観光案内。
 === gt_delhi_jama_masjid_guide ===
 # scene: guide
 # background: gt_bg_delhi_jama_masjid
@@ -55,7 +74,19 @@ INCLUDE modules.ink
 ちょっとだけ寄ってもいい？　ごはんの代わりに、匂いだけでも
 -> END
 
-// ───── バトル（本筋）。battles/catalog.json の gt_delhi_main_jama_masjid_battle の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
+::: battle gt_delhi_main_jama_masjid_battle
+title: 雨の匂い一瓶
+description: ジャーマー・マスジドの下の路地で、香油屋の店の存続を懸けた賭けの「客」にされる。同情で買うなら、出ていけと言われて。
+landmark: delhi_jama_masjid
+enemy_name: ハミード
+enemy_title: 六十年、路地で香りを売る老人
+enemy_description: モスクの足もとでアタル（香油）を売り続けてきた。値引きは同情だと言って、一ルピーもまけない。隣の若者が、なぜ店を買いたがるのかは知らない。
+quiz: gt_delhi_main_jama_masjid_quiz
+background: gt_bg_delhi_jama_masjid
+portrait: abstract
+:::
+
+// ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 // 【3】頭の札（結果を初めて記録したとき1回当たる）。足した札：香油（雨の匂いの小瓶）を受け取り、代金を払う。金額は案
 === gt_delhi_main_jama_masjid_battle ===
 # scene: battle

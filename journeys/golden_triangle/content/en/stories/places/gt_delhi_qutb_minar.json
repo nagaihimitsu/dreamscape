@@ -2,312 +2,250 @@
   "schemaVersion": 1,
   "lines": [
     {
-      "who": "narrator",
       "ja": "クトゥブ・ミナールを見上げた{heroine_name}の帽子が、後ろへずり落ちた。押さえ直しても、顔はまだ空を向いている。",
       "en": "{heroine_name} looked up at Qutb Minar, and her hat slipped off backward. She put it back, but her face was still turned to the sky."
     },
     {
-      "who": "heroine",
       "ja": "高い……！　近くで見ると、塔の表面に、文字がびっしり彫ってある",
       "en": "It's so tall...! Up close, the tower's surface is covered with carved letters."
     },
     {
-      "who": "narrator",
       "ja": "赤い砂岩の帯の間を、文字の帯が巻き上がっていく。",
       "en": "Between bands of red sandstone, bands of writing wound upward."
     },
     {
-      "who": "narrator",
       "ja": "家族連れが塔を背に並び、誰かが毎回「もうちょっと下がって」と叫んでいた。",
       "en": "Families lined up with their backs to the tower, and somebody kept shouting every time, “Step back a little more.”"
     },
     {
-      "who": "heroine",
       "ja": "首が痛い。背の高いものって、ずるいね。目を全部持っていく",
       "en": "My neck hurts. Tall things are unfair. They take all of your eyes."
     },
     {
-      "who": "narrator",
       "ja": "彼女はガイドブックから段ボールの切れ端を出した。二行目。",
       "en": "She took the scrap of cardboard out of her guidebook. The second line."
     },
     {
-      "who": "heroine",
       "ja": "鉄の柱……あ、あれかな。塔の近くの、黒い柱",
       "en": "An iron pillar... Oh, maybe that one. The black pillar near the tower."
     },
     {
-      "who": "narrator",
       "ja": "塔の足元の中庭に、黒っぽい鉄の柱が立っていた。人の背丈の何倍か。根元は、低い柵にぐるりと囲まれている。",
       "en": "In the courtyard at the foot of the tower stood a blackish iron pillar. It was several times a person's height. Its base was surrounded by a low fence."
     },
     {
-      "who": "heroine",
       "ja": "『もう抱けない』ってことは、昔は抱けたんだ。……カムラさん、抱いたことあるのかな。誰かと一緒に",
       "en": "“Can't hug it anymore” means that people could hug it long ago. ...I wonder if Kamla ever hugged it. With someone."
     },
     {
-      "who": "narrator",
       "ja": "想像したらしく、彼女は一人で小さく笑った。",
       "en": "She seemed to imagine it, and she laughed a little to herself."
     },
     {
-      "who": "narrator",
       "ja": "それから、柵の前で何かを測るように手を動かしている男の人に気づいて、首をかしげた。",
       "en": "Then she noticed a man in front of the fence, moving his hands as if measuring something, and tilted her head."
     },
     {
-      "who": "heroine",
       "ja": "……あの人、柵の高さ、測ってない？",
       "en": "...Isn't that man measuring the height of the fence?"
     },
     {
-      "who": "narrator",
       "ja": "塔の足元、低い柵に囲まれた黒い鉄の柱の前で、男が一人、柵の高さを手のひらで測っていた。",
       "en": "At the foot of the tower, in front of the black iron pillar inside the low fence, a man was measuring the height of the fence with his palm."
     },
     {
-      "who": "narrator",
       "ja": "アイロンのきいた半袖シャツ。くたびれたリュック。視線は柱と、遠くの警備員を行ったり来たり。",
       "en": "A neatly ironed short-sleeved shirt. A worn-out backpack. His eyes went back and forth between the pillar and a guard far away."
     },
     {
-      "who": "narrator",
       "ja": "次の瞬間、男の片足が柵をまたいだ。",
       "en": "The next moment, one of his legs went over the fence."
     },
     {
-      "who": "narrator",
       "ja": "考えるより先に、{heroine_name}の手がリュックの肩紐をつかんでいた。",
       "en": "Before she could think, {heroine_name}'s hand had grabbed the strap of his backpack."
     },
     {
-      "who": "heroine",
       "ja": "だ、だめです！",
       "en": "N-no, please don't!"
     },
     {
-      "who": "gt_delhi_qutb_man",
       "ja": "放してください。三十秒で済みます。背中をつけて、腕を回すだけです",
       "en": "Please let go. It will take thirty seconds. I just put my back against it and wrap my arms around."
     },
     {
-      "who": "narrator",
       "ja": "男は柵の上で片足立ちのまま、名乗った。",
       "en": "Standing on one leg on the fence, the man said his name."
     },
     {
-      "who": "enemy",
       "ja": "ラームキシャンです。ウッタル・プラデーシュ州の町から、夜行バスで来ました",
       "en": "I'm Ramkishan. I came by night bus from a town in Uttar Pradesh."
     },
     {
-      "who": "enemy",
       "ja": "祖父は結婚の前に、この柱を抱きました。父は就職の面接の前に。来月、娘が高校の卒業試験を受けるんです",
       "en": "My grandfather hugged this pillar before his wedding. My father, before his job interview. Next month, my daughter takes her high school exams."
     },
     {
-      "who": "heroine",
       "ja": "娘さんに、頼まれたんですか？",
       "en": "Did your daughter ask you to?"
     },
     {
-      "who": "enemy",
       "ja": "電話で。『パパ、デリーに行くなら鉄の柱を抱いてきて』と。……約束したんです",
       "en": "On the phone. “Dad, if you go to Delhi, hug the iron pillar for me.” ...I promised."
     },
     {
-      "who": "narrator",
       "ja": "肩紐を握る手に、男の体重がかかる。離せば、彼は柵の内側だ。",
       "en": "The man's weight pulled on the hand holding the strap. If she let go, he would be inside the fence."
     },
     {
-      "who": "heroine",
       "ja": "柵があるのには、理由があると思うんです。追い出されたら、約束どころじゃなくなっちゃう",
       "en": "I think there's a reason for the fence. If you get thrown out, the promise won't matter anymore."
     },
     {
-      "who": "enemy",
       "ja": "理由？　知ってますよ。貧乏人の願いがかなうと困る人がいるんでしょう",
       "en": "A reason? I know it. There are people who don't like it when poor people's wishes come true."
     },
     {
-      "who": "narrator",
       "ja": "冗談の形をしていたが、目は笑っていなかった。",
       "en": "It had the shape of a joke, but his eyes weren't laughing."
     },
     {
-      "who": "narrator",
       "ja": "{heroine_name}の答えを聞くと、ラームキシャンは、ふっと肩の力を抜いた。柵をまたいでいた足が、ゆっくり外側へ戻る。",
       "en": "After hearing {heroine_name}'s answer, Ramkishan let the strength go from his shoulders. The leg over the fence slowly came back to the outside."
     },
     {
-      "who": "enemy",
       "ja": "……知ってます。分かってて、言ってみただけです。触る人が多すぎて、傷むんですよね",
       "en": "...I know. I knew it, and I just said it. Too many people touch it, and it gets damaged."
     },
     {
-      "who": "narrator",
       "ja": "ラームキシャンは首を振り、柵をまたいでいた足を外側へ戻した。",
       "en": "Ramkishan shook his head and brought the leg that was over the fence back outside."
     },
     {
-      "who": "enemy",
       "ja": "いいえ。触る人が多すぎて、傷むからです。……知ってるんです。分かってて、八つ当たりしました",
       "en": "No. It's because too many people touch it, and it gets damaged. ...I know that. I knew it, and I took it out on you."
     },
     {
-      "who": "narrator",
       "ja": "彼は胸ポケットからボールペンを抜き、くるりと回した。癖になった手つきだった。",
       "en": "He pulled a ballpoint pen from his breast pocket and spun it. It was a handy habit."
     },
     {
-      "who": "enemy",
       "ja": "わたし、理科の教師なんです。毎年この柱の話を授業でします。生徒は必ず『魔法？』と聞く",
       "en": "I'm a science teacher. Every year I talk about this pillar in class. The students always ask, “Is it magic?”"
     },
     {
-      "who": "heroine",
       "ja": "先生、だったんですか",
       "en": "You were a teacher?"
     },
     {
-      "who": "enemy",
       "ja": "なので、あなたにも聞きます。千六百年、雨ざらしで、なぜ錆びないのか",
       "en": "So I'll ask you too. After sixteen hundred years in the rain, why doesn't it rust?"
     },
     {
-      "who": "narrator",
       "ja": "ボールペンの先が、こちらに向いた。教室で何百回も繰り返した角度だった。",
       "en": "The tip of the pen pointed at you. It was the angle he had used hundreds of times in the classroom."
     },
     {
-      "who": "enemy",
       "ja": "合格。うちの生徒より速い。……魔法じゃない、材料と作り方の話です",
       "en": "Pass. Faster than my students. ...It's not magic. It's about the material and how it was made."
     },
     {
-      "who": "enemy",
       "ja": "惜しい。答えは鉄の中のリンです。表面に薄い膜ができて、錆を食い止める。魔法じゃないんです",
       "en": "Close. The answer is the phosphorus in the iron. A thin film forms on the surface and stops the rust. It's not magic."
     },
     {
-      "who": "heroine",
       "ja": "じゃあ、どうして抱きたいんですか。願いがかなうって、信じてないのに",
       "en": "Then why do you want to hug it? You don't believe it grants wishes."
     },
     {
-      "who": "narrator",
       "ja": "ラームキシャンはしばらく黙り、ボールペンを胸ポケットに戻した。",
       "en": "Ramkishan was silent for a while and put the pen back in his breast pocket."
     },
     {
-      "who": "enemy",
       "ja": "娘には、魔法じゃないと教えました。九歳のときに",
       "en": "I told my daughter it isn't magic. When she was nine."
     },
     {
-      "who": "enemy",
       "ja": "そしたら先月、あの子が泣きながら電話してきたんです。『パパ、抱いてきて』って",
       "en": "Then last month she called me, crying. “Dad, please hug it for me.”"
     },
     {
-      "who": "enemy",
       "ja": "科学で答えられないことを、頼まれたんですよ。父親は、科学の先生より弱い",
       "en": "She asked me for something science can't answer. A father is weaker than a science teacher."
     },
     {
-      "who": "narrator",
       "ja": "遠くで笛が鳴った。警備員がこちらを見ている。ラームキシャンは柵から一歩下がり、両手を上げてみせた。",
       "en": "A whistle blew in the distance. The guard was looking this way. Ramkishan stepped back from the fence and raised both hands."
     },
     {
-      "who": "heroine",
       "ja": "抱く代わりになるもの、何か……",
       "en": "Isn't there something we can do instead of hugging it..."
     },
     {
-      "who": "narrator",
       "ja": "{heroine_name}は案内板の前へ回り込んだ。小さな文字を、指でたどる。この柱が、どこから来たのか。",
       "en": "{heroine_name} went around to the information board. She followed the small letters with her finger. Where did this pillar come from?"
     },
     {
-      "who": "heroine",
       "ja": "この柱、ここで生まれたんじゃないんですね。ずっと遠くの丘から運ばれてきて、知らない町で、何百年も立ってる",
       "en": "This pillar wasn't born here, was it? It was carried from hills far away, and it has stood for hundreds of years in a town it didn't know."
     },
     {
-      "who": "enemy",
       "ja": "いいえ。もとは中部インドの丘です。何百キロも運ばれて、知らない町に立てられた",
       "en": "No. It first came from hills in central India. It was carried hundreds of kilometers and set up in a strange town."
     },
     {
-      "who": "narrator",
       "ja": "ラームキシャンは柱を見上げた。抱こうとしていたときとは、違う顔だった。",
       "en": "Ramkishan looked up at the pillar. It was a different face from when he had tried to hug it."
     },
     {
-      "who": "enemy",
       "ja": "……娘は、来年デリーの大学を受けたいと言っています。わたしは、反対しているんです。遠すぎるって",
       "en": "...My daughter says she wants to apply to a university in Delhi next year. I'm against it. I say it's too far."
     },
     {
-      "who": "heroine",
       "ja": "試験が怖いのは、娘さんだけじゃなかったんですね",
       "en": "So your daughter isn't the only one who's afraid of exams."
     },
     {
-      "who": "enemy",
       "ja": "ひどいことを言いますね。……当たってるのが、なおひどい",
       "en": "You say terrible things. ...And the worst part is that you're right."
     },
     {
-      "who": "enemy",
       "ja": "三問とも答えられた旅行者は初めてです。来年の授業で、あなたの話をしてもいいですか。名前は伏せます",
       "en": "You're the first traveler to answer all three. Next year, may I tell your story in class? I'll keep your name secret."
     },
     {
-      "who": "enemy",
       "ja": "二問正解。うちの生徒の平均よりは上です。平均は低いですけど",
       "en": "Two right. That's above my students' average. Though the average is low."
     },
     {
-      "who": "enemy",
       "ja": "点数は気にしなくていい。わたしも最初は、この柱を魔法だと思っていました",
       "en": "Don't worry about the score. At first, I thought this pillar was magic too."
     },
     {
-      "who": "narrator",
       "ja": "彼はスマートフォンで柱の碑文を一枚だけ撮った。柵の外から、背中ではなく正面を向けて。",
       "en": "He took one photo of the pillar's inscription with his smartphone. From outside the fence, facing front, not with his back."
     },
     {
-      "who": "enemy",
       "ja": "抱くのはやめます。代わりに、この柱の旅の話を持って帰る。遠くへ運ばれても、ちゃんと立っていられた鉄の話です",
       "en": "I won't hug it. Instead, I'll take home the story of this pillar's journey. The story of iron that was carried far away and could still stand firm."
     },
     {
-      "who": "narrator",
       "ja": "歩き出しかけて、彼は振り返った。教師の顔で、まっすぐ{heroine_name}を指さす。",
       "en": "He started to walk away, then turned back. With a teacher's face, he pointed straight at {heroine_name}."
     },
     {
-      "who": "enemy",
       "ja": "それと。知らない男のリュックをいきなりつかむのは、危ないです。次はやめなさい",
       "en": "And. Suddenly grabbing a stranger's backpack is dangerous. Don't do it next time."
     },
     {
-      "who": "heroine",
       "ja": "止めたのに、叱られた……",
       "en": "I stopped him, and I still got scolded..."
     },
     {
-      "who": "narrator",
       "ja": "男の背中が人混みに消える。{heroine_name}は自分の手のひらを見た。肩紐の重さが、まだ残っている。",
       "en": "The man's back disappeared into the crowd. {heroine_name} looked at her palm. The weight of the strap was still there."
     },
     {
-      "who": "heroine",
       "ja": "……わたし、人の鞄をつかんだの、初めてかも",
       "en": "...I think this is the first time I've ever grabbed someone's bag."
     },
@@ -426,6 +364,46 @@
     {
       "ja": "最初からここにあったわけではありません。研究では、中部インドのウダヤギリ付近に建てられ、のちにデリーへ移されたとされています。",
       "en": "It was not here from the start. Research says it was first set up near Udayagiri in central India and was later moved to Delhi."
+    },
+    {
+      "ja": "クトゥブ・ミナール",
+      "en": "Qutb Minar"
+    },
+    {
+      "ja": "空へ伸びる塔の足もと、柵に囲まれた鉄の柱の前で、一人の父親が柵の高さを測っている。",
+      "en": "At the foot of the tower reaching to the sky, in front of the iron pillar inside a fence, a father is measuring the height of the fence."
+    },
+    {
+      "ja": "抱けない柱",
+      "en": "A Pillar You Can't Hug"
+    },
+    {
+      "ja": "クトゥブ・ミナールの鉄柱の柵を、一人の父親がまたごうとしている。",
+      "en": "A father is about to step over the fence around the iron pillar at the Qutb Minar again."
+    },
+    {
+      "ja": "抱く代わりの話",
+      "en": "A Story Instead of a Hug"
+    },
+    {
+      "ja": "遠くから運ばれても立ち続けた鉄の柱の話を、父親は娘に持ち帰った。止めたのに、なぜか叱られた。",
+      "en": "The father took home to his daughter the story of an iron pillar that kept standing though it was carried from far away. He had stopped himself, but she scolded him anyway."
+    },
+    {
+      "ja": "クトゥブ・ミナールの鉄柱の柵を、一人の父親がまたごうとしている。娘の試験のための、祖父の代からの願掛けだった。",
+      "en": "A father is about to step over the fence around the iron pillar at Qutb Minar. It is a wish his grandfather made, for his daughter's exam."
+    },
+    {
+      "ja": "ラームキシャン",
+      "en": "Ramkishan"
+    },
+    {
+      "ja": "柵を越えたい理科の教師",
+      "en": "Science teacher who wants to climb the fence"
+    },
+    {
+      "ja": "ウッタル・プラデーシュ州の町から、夜行バスで来た理科の教師。娘には、柱は魔法じゃないと教えた。それでも、泣いて頼まれた約束だけは、科学では片付けられない。",
+      "en": "A science teacher who came by night bus from a town in Uttar Pradesh. He taught his daughter that the pillar is not magic. But a promise she asked for in tears is something science cannot settle."
     }
   ]
 }

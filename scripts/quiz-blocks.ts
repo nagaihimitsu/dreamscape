@@ -16,6 +16,8 @@
 //   wrong: エジプトが渡したのは…
 //   :::
 
+import { REGISTRATION_KINDS, registrationKind, type RegistrationBlock } from "./registration-blocks";
+
 /** A question's fields, in the order a block is written (`answer` three times, the options A, B and C). */
 export const QUIZ_BLOCK_FIELDS = [
   { key: "difficulty", required: true },
@@ -55,19 +57,24 @@ export type BlockQuestion = {
 export type QuizBlock = { knot: string | undefined; line: number; question: BlockQuestion };
 
 const OPEN = /^(\s*):::\s*quiz(?:\s+(\S+))?\s*$/u;
+/** Any other block: a registration (`::: <kind> <id>`, scripts/registration-blocks.ts). */
+const OTHER_OPEN = /^\s*:::\s*([a-z_]+)(?:\s+(\S+))?\s*$/u;
+const SCENE_TAG = /#\s*scene:\s*([a-z_]+)/u;
 const CLOSE = /^\s*:::\s*$/u;
 const KNOT = /^\s*={2,}\s*(?:function\s+)?([A-Za-z_][\w]*)/u;
 /** A call of the game's quiz written by hand: the blocks are its only form (docs/16 stage 4b-2). */
 const QUIZ_CALL = /->\s*quiz\s*\(/u;
 
 /**
- * Read a story's quiz blocks: the source with `-> quiz(n) ->` in place of each (n counts the blocks of its knot) and the
- * questions, in order. Stops at a block it cannot read, and at a hand-written `-> quiz(n) ->`.
+ * Read a story's blocks: the source with `-> quiz(n) ->` in place of each quiz block (n counts the blocks of its knot)
+ * and blank lines for each registration block, the questions, in order, and the registrations (read into entries by
+ * scripts/registration-blocks.ts). Stops at a block it cannot read, and at a hand-written `-> quiz(n) ->`.
  */
-export function readQuizBlocks(text: string, file: string): { source: string; blocks: QuizBlock[] } {
+export function readScenarioBlocks(text: string, file: string): { source: string; blocks: QuizBlock[]; registrations: RegistrationBlock[] } {
   const lines = text.split("\n");
   const out: string[] = [];
   const blocks: QuizBlock[] = [];
+  const registrations: { block: RegistrationBlock; end: number }[] = [];
   const counts = new Map<string, number>();
   let knot: string | undefined;
   let inComment = false;
@@ -87,22 +94,23 @@ export function readQuizBlocks(text: string, file: string): { source: string; bl
     if (!open) {
       if (QUIZ_CALL.test(code))
         throw new Error(`クイズは台本の「::: quiz <問題ID>」の欄で書きます。\`-> quiz(n) ->\` は書けません（ビルドが欄から作ります）: ${where}`);
-      if (/^\s*:::/u.test(raw)) throw new Error(`知らない欄です（「::: quiz <問題ID>」だけが書けます）: ${where}`);
-      out.push(raw);
+      const other = OTHER_OPEN.exec(raw);
+      if (/^\s*:::/u.test(raw) && !(other && registrationKind(other[1])))
+        throw new Error(`知らない欄です（書ける欄：${["quiz", ...REGISTRATION_KINDS.map((kind) => kind.name)].join("・")}）: ${where}`);
+      if (!other) {
+        out.push(raw);
+        continue;
+      }
+      if (!other[2]) throw new Error(`欄にIDがありません（::: ${other[1]} <ID>）: ${where}`);
+      const { fields, end } = blockFields(lines, index, file, `${other[1]} ${other[2]}`);
+      registrations.push({ block: { kind: other[1], id: other[2], line: index + 1, fields }, end });
+      for (let blank = index; blank <= end; blank += 1) out.push("");
+      index = end;
       continue;
     }
     const id = open[2];
     if (!id) throw new Error(`クイズの欄に問題IDがありません（::: quiz <問題ID>）: ${where}`);
-    const fields: { key: string; value: string; line: number }[] = [];
-    let end = index + 1;
-    for (; end < lines.length && !CLOSE.test(lines[end]); end += 1) {
-      const body = lines[end];
-      if (!body.trim()) continue;
-      const match = /^\s*([a-z_]+)\s*:\s?(.*)$/u.exec(body);
-      if (!match) throw new Error(`クイズの欄の行は「名前: 中身」で書きます（問題 ${id}）: ${file}:${end + 1}`);
-      fields.push({ key: match[1], value: match[2].trim(), line: end + 1 });
-    }
-    if (end >= lines.length) throw new Error(`クイズの欄が「:::」で閉じていません（問題 ${id}）: ${where}`);
+    const { fields, end } = blockFields(lines, index, file, `問題 ${id}`);
     const count = (counts.get(knot ?? "") ?? 0) + 1;
     counts.set(knot ?? "", count);
     blocks.push({ knot, line: index + 1, question: blockQuestion(id, fields, file) });
@@ -110,7 +118,33 @@ export function readQuizBlocks(text: string, file: string): { source: string; bl
     for (let blank = index + 1; blank <= end; blank += 1) out.push("");
     index = end;
   }
-  return { source: out.join("\n"), blocks };
+  // The knot right below a registration block: only blank lines, comments and other blocks (blank in `out`) between.
+  for (const { block, end } of registrations) {
+    let next = end + 1;
+    while (next < out.length && (!out[next].trim() || out[next].trim().startsWith("//"))) next += 1;
+    const knot = next < out.length ? KNOT.exec(out[next])?.[1] : undefined;
+    if (!knot) continue;
+    let scene: string | undefined;
+    for (let tag = next + 1; tag < out.length && out[tag].trim().startsWith("#") && !scene; tag += 1) scene = SCENE_TAG.exec(out[tag])?.[1];
+    block.below = { knot, ...(scene ? { scene } : {}) };
+  }
+  return { source: out.join("\n"), blocks, registrations: registrations.map((item) => item.block) };
+}
+
+/** A block's `name: value` lines, from the line after its opening line (`start`) to its closing `:::` (`end`). */
+function blockFields(lines: readonly string[], start: number, file: string, label: string): { fields: RegistrationBlock["fields"]; end: number } {
+  const fields: RegistrationBlock["fields"] = [];
+  let end = start + 1;
+  for (; end < lines.length && !CLOSE.test(lines[end]); end += 1) {
+    const body = lines[end];
+    if (!body.trim()) continue;
+    if (OTHER_OPEN.test(body)) break;
+    const match = /^\s*([a-z_]+)\s*:\s?(.*)$/u.exec(body);
+    if (!match) throw new Error(`欄の行は「名前: 中身」で書きます（${label}）: ${file}:${end + 1}`);
+    fields.push({ key: match[1], value: match[2].trim(), line: end + 1 });
+  }
+  if (end >= lines.length || !CLOSE.test(lines[end])) throw new Error(`欄が「:::」で閉じていません（${label}）: ${file}:${start + 1}`);
+  return { fields, end };
 }
 
 function blockQuestion(id: string, fields: { key: string; value: string; line: number }[], file: string): BlockQuestion {
@@ -171,7 +205,7 @@ export function quizBlockTexts(question: BlockQuestion): string[] {
     .filter((text): text is string => text !== undefined);
 }
 
-/** A question written as its block (the form readQuizBlocks reads), each line with `indent` before it. */
+/** A question written as its block (the form readScenarioBlocks reads), each line with `indent` before it. */
 export function quizBlockLines(question: BlockQuestion, indent = ""): string[] {
   const region = question.revealRegion;
   const rows: [string, string | undefined][] = [

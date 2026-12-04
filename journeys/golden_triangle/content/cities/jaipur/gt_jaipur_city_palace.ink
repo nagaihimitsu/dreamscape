@@ -4,7 +4,26 @@ INCLUDE modules.ink
 // シティ・パレスの場所のファイル（2026-11-10 に新しい書き方へ形を移した）。
 // バトル（対決）は、このファイルの最後の knot。
 
-// 観光案内。tourism/catalog.json の guideStoryId がこの knot を指す。
+::: landmark jaipur_city_palace
+name: シティ・パレス
+description: 中庭が連なる王宮。人の背丈ほどの銀の壺の前で、母と息子が言い争っている。
+image_asset: gt_img_jaipur_city_palace
+battle: gt_jaipur_main_city_palace_battle
+observation: false
+clues:
+:::
+
+::: episode gt_jaipur_main_city_palace
+kind: episode
+landmark: jaipur_city_palace
+battle: gt_jaipur_main_city_palace_battle
+title: 漬物五キロ
+description: シティ・パレスで、ドイツへ発つ息子と漬物を持たせたい母の口論の審判にされる。
+clear_title: 二キロと毎週の電話
+clear_description: どちらの味方もせず、二キロと毎週日曜の電話で手を打った。審判の報酬は、二百グラムのライムの漬物。
+:::
+
+// 観光案内。
 === gt_jaipur_city_palace_guide ===
 # scene: guide
 # background: gt_bg_jaipur_city_palace
@@ -45,7 +64,19 @@ INCLUDE modules.ink
 ……あの二人、何か揉めてる。秤と、瓶……？
 -> END
 
-// ───── バトル（本筋）。battles/catalog.json の gt_jaipur_main_city_palace_battle の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
+::: battle gt_jaipur_main_city_palace_battle
+title: 漬物五キロ
+description: シティ・パレスの銀の壺の前で、ドイツへ発つ息子に漬物を持たせたい母と、断る息子の口論の審判にされる。
+landmark: jaipur_city_palace
+enemy_name: スシュマ
+enemy_title: 漬物で息子を引き止める母
+enemy_description: ジャイプールの母親。季節ごとに漬けた瓶を、息子の旅行鞄に詰めたい。王様だって自分の水を持っていった、が切り札。
+quiz: gt_jaipur_main_city_palace_quiz
+background: gt_bg_jaipur_city_palace
+portrait: abstract
+:::
+
+// ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 // 【3】頭の札（結果を初めて記録したとき1回当たる）。足した札：審判の報酬のライムの漬物を受け取る
 === gt_jaipur_main_city_palace_battle ===
 # scene: battle

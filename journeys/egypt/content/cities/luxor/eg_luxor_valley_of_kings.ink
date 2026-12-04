@@ -84,7 +84,54 @@ INCLUDE modules.ink
 ……ついて来るんだ
 -> END
 
-// 観光案内。tourism/catalog.json の guideStoryId がこの knot を指す。
+::: landmark luxor_valley_of_kings
+name: 王家の谷
+description: ナイルの西岸の乾いた谷。新王国の王たちが、ピラミッドではなく、岩を掘った地下の墓に葬られた。
+image_asset: eg_img_luxor_valley_of_kings
+battle: eg_luxor_main_valley_of_kings_battle
+clues: eg_obs_luxor_valley_of_kings_tombs eg_obs_luxor_valley_of_kings_cliffs eg_obs_luxor_valley_of_kings_entrance eg_clue_luxor_carter_diary
+order: guide battle observe
+:::
+
+::: clue eg_obs_luxor_valley_of_kings_tombs
+landmark: luxor_valley_of_kings
+kind: hotspot
+title: 谷の底の墓の入口
+description: 新王国の第18〜20王朝の王たちが、この乾いた谷の地下の墓に葬られた。墓は60を超え、ほかに未完成のものもある。
+:::
+
+::: clue eg_obs_luxor_valley_of_kings_cliffs
+landmark: luxor_valley_of_kings
+kind: hotspot
+title: 人里離れた崖
+description: まわりを崖に囲まれた、人里離れた谷。トトメス1世の墓を掘らせた高官イネニは、その仕事を「誰にも見られず、誰にも聞かれず」と記した。
+:::
+
+::: clue eg_obs_luxor_valley_of_kings_entrance
+landmark: luxor_valley_of_kings
+kind: hotspot
+title: 谷の入口
+description: 谷の入口の券売所には、その日に開いている墓の掲示がある。ふつうの券でいくつかの墓に入れ、特別な墓は別の券が要る。
+:::
+
+::: clue eg_clue_luxor_carter_diary
+landmark: luxor_valley_of_kings
+kind: document
+title: その日の日誌の言葉
+description: 1922年11月26日、扉の穴をのぞいたカーターは「何か見えるか」と聞かれた。その日の日誌に書いた答えは「ええ、素晴らしい」だけ。よく知られた「ええ、素晴らしいものが」は、後に出した本の文。
+:::
+
+::: episode eg_luxor_main_valley_of_kings
+kind: episode
+landmark: luxor_valley_of_kings
+battle: eg_luxor_main_valley_of_kings_battle
+title: 言った言葉、書いた言葉
+description: ピラミッドのない谷。呪いの本を書く作家と、呪いの話をしない墓の番の男。
+clear_title: その日に書いた言葉
+clear_description: カーターのその日の日誌は、本の名文より短かった。墓を掘った職人は、サソリに刺されて休んだ。夢を見た王子の墓は、その日は開いていなかった。
+:::
+
+// 観光案内。
 // 券売所の掲示に、その日は夢を見た王（トトメス4世）の墓の名がない（開いている墓は日ごとの掲示：ルクソール A3 観察3）。
 // ツタンカーメン王墓は別の券（2人で EGP 1,400：ルクソール入場料の表）。入るかは選択肢。入ったらフラグ eg_luxor_tut_tomb_entered。
 // 墓の中は小話 A3-3（小さな王の小さな墓・絵は玄室の壁だけ・約5,000点・歴史の皮肉）。
@@ -159,7 +206,19 @@ INCLUDE modules.ink
 あの山、ピラミッドみたい。……あれも、誰かが作ったのかな
 -> END
 
-// ───── 本筋。battles/catalog.json の eg_luxor_main_valley_of_kings_battle の storyId がこの knot を指す。
+::: battle eg_luxor_main_valley_of_kings_battle
+title: 言った言葉、書いた言葉
+description: 呪いの本を書く作家に付きまとわれて、墓の番の男は黙っている。話すなら、作家ではなく二人に、と言う。
+landmark: luxor_valley_of_kings
+enemy_name: ハサン
+enemy_title: 王家の谷の墓の番
+enemy_description: 西岸の村の人。毎日、同じ墓の同じ数字を帳面に写す。呪いの話はしない。
+quiz: eg_luxor_main_valley_of_kings_quiz
+background: eg_bg_luxor_valley_of_kings
+portrait: abstract
+:::
+
+// ───── 本筋。
 // クイズ1：その日の日誌の言葉／2：なぜ谷か（盗掘と「誰にも見られず、誰にも聞かれず」）／3：職人の出勤簿の休みの理由。
 // 彼女はクイズ1の後に、日誌と本の違いを自分の言葉で受け取る（「言葉が追いつかなくて」）。
 // 頭の # on_done: で、会話の手がかり eg_clue_luxor_carter_diary（推理B・告白のデートで読む）を渡す。
