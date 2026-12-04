@@ -6,6 +6,7 @@ import type { Plugin } from "vite";
 import { LAST_JOURNEY_KEY, RECENT_JOURNEYS_KEY } from "../src/app/last-journey.ts";
 import { KEPT_JOURNEYS_KEY } from "../src/offline/kept-journeys.ts";
 import { JOURNEY_INDEX_FILE, packPath } from "../src/content/pack-paths.ts";
+import { englishTextOf } from "../src/i18n/english-text.ts";
 import { SAVE_KEY } from "../src/persistence/keys.ts";
 import { journeyPhysicalKey, SAVE_SLOTS } from "../src/persistence/journey-storage.ts";
 
@@ -13,6 +14,10 @@ import { journeyPhysicalKey, SAVE_SLOTS } from "../src/persistence/journey-stora
 const PARTS_DIRECTORY = "src/content/generated/journey-parts";
 /** What the credits list shows of each journey, one file per journey (scripts/content-outputs.ts JOURNEY_CREDITS_DIRECTORY). */
 const CREDITS_DIRECTORY = "src/content/generated/journey-credits";
+/** Each journey's English stories, one file per journey with English (scripts/english-build.ts ENGLISH_PARTS_DIRECTORY). */
+const ENGLISH_DIRECTORY = "src/content/generated/english";
+/** The whole table of English (scripts/english-build.ts ENGLISH_TEXT_FILE). */
+const ENGLISH_TEXT_FILE = "src/content/generated/english-text.json";
 /** The generated catalog of the journeys (scripts/content-outputs.ts journeyCatalogOf). */
 const CATALOG_FILE = "src/content/generated/content/journeys/catalog.json";
 /** The music of every journey (scripts/content-outputs.ts MUSIC_FILE). */
@@ -71,39 +76,55 @@ export function playableJourneys(root: string): string[] {
   return readCatalog(root).journeys.filter((journey) => journey.status === "available").map((journey) => journey.id);
 }
 
+/** The files of a journey's pack (src/content/pack-paths.ts): its part of the content, its English and its credits. */
+type PackFileKind = "pack" | "english" | "credits";
+
 /**
  * The name of a file of a pack, after its content (src/content/pack-paths.ts PACK_PATH): `<kind>-<first 16 hex digits of
  * its SHA-256>.json`.
  */
-export function packFileName(content: string | Uint8Array, kind: "pack" | "credits" = "pack"): string {
+export function packFileName(content: string | Uint8Array, kind: PackFileKind = "pack"): string {
   return `${kind}-${createHash("sha256").update(content).digest("hex").slice(0, 16)}.json`;
 }
 
 /**
- * The served files of the journeys in a production build (編パック計画の段階2b): each journey's pack
- * (src/content/pack-paths.ts): its part of the content (`journeys/<journeyId>/pack-<hash>.json`) and what the credits list
- * shows of it (`…/credits-<hash>.json`); and the list of the journeys (JOURNEY_INDEX_FILE): the catalog with each
- * journey's files and title track (titleMusicOf). Every journey of the catalog with a part gets them, a journey players
- * cannot open yet included (Debug opens it in a production build too); the list's order is the catalog's.
+ * The served files of the journeys in a production build (編パック計画の段階2b・2c): each journey's pack
+ * (src/content/pack-paths.ts): its part of the content (`journeys/<journeyId>/pack-<hash>.json`), its English
+ * (`…/english-<hash>.json`, a journey with English only: its stories, and the English of its part's texts) and what the
+ * credits list shows of it (`…/credits-<hash>.json`, with the English of its texts); and the list of the journeys
+ * (JOURNEY_INDEX_FILE): the catalog with each journey's files and title track (titleMusicOf), and the English of its texts.
+ * The game reads only the core layer's English as the page opens (src/content/english-text.ts): each file brings the
+ * English of its own texts (englishTextOf over the whole table, so each reads in English as it did with the whole
+ * table). Every journey of the catalog with a part gets its files, a journey players cannot open yet included (Debug opens
+ * it in a production build too); the list's order is the catalog's.
  */
 export function journeyPackFiles(root: string): { fileName: string; source: string }[] {
   const catalog = readCatalog(root);
+  const textFile = path.join(root, ENGLISH_TEXT_FILE);
+  const englishTable = existsSync(textFile) ? (JSON.parse(readFileSync(textFile, "utf8")) as { text: Record<string, string> }).text : {};
   const files: { fileName: string; source: string }[] = [];
-  const emit = (directory: string, kind: "pack" | "credits") => {
+  /** Each journey's file of `directory` (in catalog order), as `serve` gives it from the file's value and the journey's pack. */
+  const emit = (directory: string, kind: PackFileKind, serve: (value: Record<string, unknown>, id: string) => unknown = (value) => value) => {
     const absolute = path.join(root, directory);
     const present = new Set(existsSync(absolute) ? readdirSync(absolute).filter((file) => file.endsWith(".json")) : []);
     const names: Record<string, string> = {};
     for (const { id } of catalog.journeys) {
       if (!present.has(`${id}.json`)) continue;
-      const source = readFileSync(path.join(absolute, `${id}.json`), "utf8");
+      const source = `${JSON.stringify(serve(JSON.parse(readFileSync(path.join(absolute, `${id}.json`), "utf8")) as Record<string, unknown>, id))}\n`;
       names[id] = packFileName(source, kind);
       files.push({ fileName: packPath(id, names[id]), source });
     }
     return names;
   };
-  const packs = emit(PARTS_DIRECTORY, "pack");
-  const credits = emit(CREDITS_DIRECTORY, "credits");
-  files.push({ fileName: JOURNEY_INDEX_FILE, source: `${JSON.stringify({ ...catalog, packs, credits, titleMusic: titleMusicOf(root, Object.keys(packs)) })}\n` });
+  const partValues = new Map<string, unknown>();
+  const packs = emit(PARTS_DIRECTORY, "pack", (part, id) => {
+    partValues.set(id, part);
+    return part;
+  });
+  const english = emit(ENGLISH_DIRECTORY, "english", (part, id) => ({ ...part, text: englishTextOf(partValues.get(id), englishTable) }));
+  const credits = emit(CREDITS_DIRECTORY, "credits", (part) => ({ ...part, englishText: englishTextOf(part, englishTable) }));
+  const index = { ...catalog, packs, english, credits, titleMusic: titleMusicOf(root, Object.keys(packs)) };
+  files.push({ fileName: JOURNEY_INDEX_FILE, source: `${JSON.stringify({ ...index, englishText: englishTextOf(index, englishTable) })}\n` });
   return files;
 }
 
@@ -127,21 +148,24 @@ export function titleMusicOf(root: string, journeyIds: readonly string[]): Recor
 
 /**
  * Vite plugin (the development server and the unit tests, Vite's "serve"): the game gets the catalog of the journeys and
- * every journey's part and credits with it (src/content/journey-index.all.ts, journey-part-files.all.ts and
- * journey-credits.all.ts in place of journey-index.ts, journey-part-files.ts and journey-credits.ts), so Debug's scenes
- * and the tests' states of any journey read their content at once. A production build reads the list as the page opens,
- * each pack when its journey opens and the credits when the list of them opens.
+ * every journey's part, English and credits with it, and the whole table of English (src/content/journey-index.all.ts,
+ * journey-part-files.all.ts, journey-credits.all.ts and english-text.all.ts in place of journey-index.ts,
+ * journey-part-files.ts, journey-credits.ts and english-text.ts), so Debug's scenes and the tests' states of any journey
+ * read their content at once. A production build reads the list and the core layer's English as the page opens, each
+ * pack (and in English play its English) when its journey opens and the credits when the list of them opens.
  */
 export function allJourneyPartsPlugin(): Plugin {
   const swapped: Readonly<Record<string, string>> = {
     "./journey-part-files": "./journey-part-files.all.ts", "./journey-index": "./journey-index.all.ts", "./journey-credits": "./journey-credits.all.ts",
+    // From src/i18n/page-language.ts.
+    "../content/english-text": "../content/english-text.all.ts",
   };
   return {
     name: "dreamscape-all-journey-parts",
     apply: "serve",
     enforce: "pre",
     resolveId(source, importer, options) {
-      if (!Object.hasOwn(swapped, source) || !importer || !/[\\/]src[\\/]content[\\/][^\\/]+\.ts$/u.test(importer)) return null;
+      if (!Object.hasOwn(swapped, source) || !importer || !/[\\/]src[\\/](?:content|i18n)[\\/][^\\/]+\.ts$/u.test(importer)) return null;
       return this.resolve(swapped[source], importer, { ...options, skipSelf: true });
     },
   };

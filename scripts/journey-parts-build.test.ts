@@ -8,6 +8,7 @@ import { KEPT_JOURNEYS_KEY, readKeptJourneys } from "../src/offline/kept-journey
 import { journeyPackFiles, journeyPackPreloadScript, journeySaveKeys, packFileName } from "./journey-parts-build";
 import { JOURNEY_INDEX_FILE, PACK_PATH, packPath } from "../src/content/pack-paths";
 import { SAVE_KEY } from "../src/persistence/keys";
+import { fnvHash } from "../src/content/fingerprint";
 import { journeyPhysicalKey } from "../src/persistence/journey-storage";
 
 // The page script of index.html that reads the list of the journeys and starts loading the opening journey's pack
@@ -122,10 +123,11 @@ describe("journey part preload", () => {
     expect(packFileName('{"journeyId":"milano "}')).not.toBe(name);
     expect(PACK_PATH.test(packPath("milano", name))).toBe(true);
     expect(PACK_PATH.test(packPath("milano", packFileName("{}", "credits")))).toBe(true);
+    expect(PACK_PATH.test(packPath("milano", packFileName("{}", "english")))).toBe(true);
     expect(PACK_PATH.test("journeys/milano/notes-0123456789abcdef.json")).toBe(false);
   });
 
-  it("writes each journey's pack and credits, and the list of the journeys with their files and title tracks", () => {
+  it("writes each journey's pack, English and credits, and the list of the journeys with their files, title tracks and English", () => {
     const root = mkdtempSync(path.join(tmpdir(), "dreamscape-packs-"));
     const write = (file: string, value: unknown) => {
       mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
@@ -133,22 +135,34 @@ describe("journey part preload", () => {
     };
     try {
       write("src/content/generated/content/journeys/catalog.json", { schemaVersion: 1, journeys: [
-        { id: "milano", status: "available" }, { id: "jaipur", status: "preparing" }, { id: "kyoto", status: "available" }] });
-      write("src/content/generated/journey-parts/milano.json", { journeyId: "milano" });
+        { id: "milano", status: "available", nameJa: "ミラノ編" }, { id: "jaipur", status: "preparing", nameJa: "ジャイプール編" }, { id: "kyoto", status: "available", nameJa: "京都編" }] });
+      write("src/content/generated/journey-parts/milano.json", { journeyId: "milano", place: "ドゥオーモ" });
       write("src/content/generated/journey-parts/jaipur.json", { journeyId: "jaipur" });
-      write("src/content/generated/journey-credits/milano.json", { assets: [] });
+      write("src/content/generated/journey-credits/milano.json", { assets: [], landmarks: [{ nameJa: "ドゥオーモ" }] });
       write("src/content/generated/journey-credits/jaipur.json", { assets: [] });
+      write("src/content/generated/english/milano.json", { journeyId: "milano", stories: {}, sceneFingerprints: {} });
+      write("src/content/generated/english-text.json", { schemaVersion: 1, text: { [fnvHash("ミラノ編")]: "Milan", [fnvHash("ドゥオーモ")]: "Duomo",
+        [fnvHash("京都編")]: "Kyoto", [fnvHash("運河")]: "Canal" } });
       write("src/content/generated/music.json", { tracks: [{ id: "shared_title", volume: 0.5 }, { id: "jaipur_title", volume: 0.8 }],
         root: { title: "shared_title" }, journeys: { jaipur: { title: "jaipur_title" } } });
       const files = new Map(journeyPackFiles(root).map((file) => [file.fileName, file.source]));
-      const index = JSON.parse(files.get(JOURNEY_INDEX_FILE)!) as { packs: Record<string, string>; credits: Record<string, string>; titleMusic: unknown };
+      const index = JSON.parse(files.get(JOURNEY_INDEX_FILE)!) as { packs: Record<string, string>; english: Record<string, string>;
+        credits: Record<string, string>; titleMusic: unknown; englishText: unknown };
+      const read = (journeyId: string, file: string) => JSON.parse(files.get(packPath(journeyId, file))!) as unknown;
       // The catalog's order; a journey without a part (kyoto) has no pack.
       expect(Object.keys(index.packs)).toEqual(["milano", "jaipur"]);
-      expect(index.credits).toEqual({ milano: packFileName(JSON.stringify({ assets: [] }), "credits"), jaipur: packFileName(JSON.stringify({ assets: [] }), "credits") });
-      expect(files.get(packPath("milano", index.packs.milano))).toBe(JSON.stringify({ journeyId: "milano" }));
-      expect(files.get(packPath("jaipur", index.credits.jaipur))).toBe(JSON.stringify({ assets: [] }));
+      expect(read("milano", index.packs.milano)).toEqual({ journeyId: "milano", place: "ドゥオーモ" });
+      expect(index.packs.milano).toBe(packFileName(files.get(packPath("milano", index.packs.milano))!));
+      // Only a journey with English has its English: its stories, and the English of its pack's texts.
+      expect(Object.keys(index.english)).toEqual(["milano"]);
+      expect(read("milano", index.english.milano)).toEqual({ journeyId: "milano", stories: {}, sceneFingerprints: {}, text: { [fnvHash("ドゥオーモ")]: "Duomo" } });
+      // Each journey's credits, with the English of their texts; the list, with the English of its own.
+      expect(Object.keys(index.credits)).toEqual(["milano", "jaipur"]);
+      expect(read("milano", index.credits.milano)).toEqual({ assets: [], landmarks: [{ nameJa: "ドゥオーモ" }], englishText: { [fnvHash("ドゥオーモ")]: "Duomo" } });
+      expect(read("jaipur", index.credits.jaipur)).toEqual({ assets: [], englishText: {} });
+      expect(index.englishText).toEqual({ [fnvHash("ミラノ編")]: "Milan", [fnvHash("京都編")]: "Kyoto" });
       expect(index.titleMusic).toEqual({ milano: { id: "shared_title", volume: 0.5 }, jaipur: { id: "jaipur_title", volume: 0.8 } });
-      expect(files.size).toBe(5);
+      expect(files.size).toBe(6);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }

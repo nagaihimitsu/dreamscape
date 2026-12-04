@@ -6,6 +6,7 @@ import type { ContentWarning } from "./content-report";
 import { displayPath, type ContentSources } from "./content-sources";
 import { toPosix } from "./content-layout";
 import { GENERATED_DIRECTORY } from "./content-outputs";
+import { JOURNEY_PART_MARKER } from "./dist-guard";
 import {
   countEnglish, englishFileSchema, englishInkSource, englishTable, ENGLISH_DIRECTORY, inkUnits, jsonUnits, logicShape, textKey,
   untranslatedDataFile, type EnglishCount, type EnglishFile,
@@ -18,18 +19,31 @@ import { placeFingerprint } from "./scene-table";
 // stories compiled with their English, the scenes' fingerprints of those stories, and one table of English (by the
 // Japanese text's hash) for the data files of those journeys and the core layer, the stories' text tags and the posts.
 
-/** A journey's English part (src/content/generated/english/<journeyId>.json), loaded with its content in English play. */
-export type EnglishPart = { journeyId: string; stories: Record<string, string>; sceneFingerprints: Record<string, string> };
+/**
+ * A journey's English part (src/content/generated/english/<journeyId>.json), loaded with its content in English play.
+ * Its `marker` is its journey part's (scripts/dist-guard.ts JOURNEY_PART_MARKER): a production build serves it as a file
+ * of the journey's pack, never in a script.
+ */
+export type EnglishPart = { marker: string; journeyId: string; stories: Record<string, string>; sceneFingerprints: Record<string, string> };
 export type EnglishBuild = {
   parts: EnglishPart[];
   /** The English of the data and text tags: the Japanese text's hash → its English. */
   text: Record<string, string>;
+  /** The part of `text` the core layer's English files give (the English the game's own files read: ENGLISH_CORE_TEXT_FILE). */
+  coreText: Record<string, string>;
   report: { journeyId: string; status: string; stories: { total: number; translated: number }; data: { total: number; translated: number };
     files: EnglishCount[] }[];
   warnings: ContentWarning[];
 };
 export const ENGLISH_PARTS_DIRECTORY = `${GENERATED_DIRECTORY}/english`;
+/** The whole table of English (the development server, the unit tests and the tools; a production build: its packs' share). */
 export const ENGLISH_TEXT_FILE = `${GENERATED_DIRECTORY}/english-text.json`;
+/**
+ * The English of the core layer's texts alone, which a production build reads as the page opens (src/content/english-text.ts):
+ * the game's own files hold only the core layer's content; each journey's files bring the English of their own texts
+ * (scripts/journey-parts-build.ts).
+ */
+export const ENGLISH_CORE_TEXT_FILE = `${GENERATED_DIRECTORY}/english-core-text.json`;
 
 /** The scene key of the English fingerprints: the story file and the knot (none for a scene of a whole file). */
 export const sceneFingerprintKey = (storyId: string, knot?: string) => (knot ? `${storyId}#${knot}` : storyId);
@@ -89,14 +103,14 @@ export function buildEnglish(sources: ContentSources, content: {
     used.add(key);
     return englishFiles.get(key)?.data;
   };
-  const text = new Map<string, { ja: string; en: string }>();
-  const addText = (table: ReadonlyMap<string, string>, units: readonly string[]) => {
+  const text = new Map<string, { ja: string; en: string; layer: string }>();
+  const addText = (layer: string, table: ReadonlyMap<string, string>, units: readonly string[]) => {
     for (const ja of units) {
       const en = table.get(ja);
       if (en === undefined) continue;
       const key = textKey(ja);
       const known = text.get(key);
-      if (!known) text.set(key, { ja, en });
+      if (!known) text.set(key, { ja, en, layer });
       else if (known.ja !== ja) throw new Error(`英語の表で2つの文の鍵が重なりました：「${known.ja}」と「${ja}」（English text key collision ${key}）。` +
         "片方の日本語を少し変えてください。");
       else if (known.en !== en) warnings.push({ kind: "english", message: `同じ日本語に違う英語があります：「${ja}」は「${known.en}」と「${en}」。` +
@@ -113,7 +127,7 @@ export function buildEnglish(sources: ContentSources, content: {
     return entry;
   };
   for (const layer of englishLayers) {
-    const part: EnglishPart = { journeyId: layer.id, stories: {}, sceneFingerprints: {} };
+    const part: EnglishPart = { marker: `${JOURNEY_PART_MARKER}${layer.id}`, journeyId: layer.id, stories: {}, sceneFingerprints: {} };
     for (const unit of englishUnitFiles(sources, layer)) {
       const english = englishOf(layer.id, unit.source);
       const table = englishTable(english);
@@ -121,7 +135,7 @@ export function buildEnglish(sources: ContentSources, content: {
       (unit.kind === "data" ? entry.data : entry.stories).push(countEnglish(unit.file, [...unit.lines, ...unit.tags], english));
       // The data and posts go to the table whole; a story's text tags (heads' titles and hints, photo captions, …) are
       // read into data too, and its lines are in its English story.
-      addText(table, unit.kind === "story" ? unit.tags : [...unit.lines, ...unit.tags]);
+      addText(layer.id, table, unit.kind === "story" ? unit.tags : [...unit.lines, ...unit.tags]);
       if (unit.kind !== "story") continue;
       const storyId = unit.storyId;
       const compiledFrom = content.storySources[storyId];
@@ -165,17 +179,19 @@ export function buildEnglish(sources: ContentSources, content: {
     report.push({ journeyId: layer, status: layer === "core" ? "core" : statusOf.get(layer) ?? "", stories: sum(entry.stories), data: sum(entry.data),
       files: [...entry.stories, ...entry.data] });
   }
-  return { parts, text: Object.fromEntries([...text].map(([key, item]) => [key, item.en])), report, warnings };
+  return { parts, text: Object.fromEntries([...text].map(([key, item]) => [key, item.en])),
+    coreText: Object.fromEntries([...text].filter(([, item]) => item.layer === "core").map(([key, item]) => [key, item.en])), report, warnings };
 }
 
-/** Write the English parts (one per journey with English; a journey's that is gone is removed) and the table of English. */
-export function writeEnglishOutputs(root: string, build: Pick<EnglishBuild, "parts" | "text">): void {
+/** Write the English parts (one per journey with English; a journey's that is gone is removed), the table of English and its core layer's part. */
+export function writeEnglishOutputs(root: string, build: Pick<EnglishBuild, "parts" | "text" | "coreText">): void {
   const directory = path.join(root, ENGLISH_PARTS_DIRECTORY);
   mkdirSync(directory, { recursive: true });
   const files = new Map(build.parts.map((part) => [`${part.journeyId}.json`, part]));
   for (const file of readdirSync(directory)) if (!files.has(file)) rmSync(path.join(directory, file), { recursive: true, force: true });
   for (const [file, part] of files) writeFileSync(path.join(directory, file), `${JSON.stringify(part)}\n`);
   writeFileSync(path.join(root, ENGLISH_TEXT_FILE), `${JSON.stringify({ schemaVersion: 1, text: build.text })}\n`);
+  writeFileSync(path.join(root, ENGLISH_CORE_TEXT_FILE), `${JSON.stringify({ schemaVersion: 1, text: build.coreText })}\n`);
 }
 
 /** The build report's lines of the English version (each journey with English, and the core layer's data). */

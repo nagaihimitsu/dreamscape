@@ -6,9 +6,9 @@ import { type localWordsCatalogSchema, type LocalWord } from "./local-words";
 import { type journeySchema } from "./journey-schemas";
 import type { TourismCatalog } from "./tourism-schemas";
 import type { travelCatalogSchema, travelSettingsSchema } from "./travel-schemas";
-import { bundledParts, partLoaders } from "./journey-part-files";
+import { bundledParts, englishLoaders, partLoaders } from "./journey-part-files";
 import { addCatalogParts, gameCatalog, sharedPart } from "./game-catalogs";
-import { inEnglish } from "../i18n";
+import { addEnglishText, inEnglish, localizeContent } from "../i18n";
 import { type tourCatalogSchema, type Tour } from "./tour-schemas";
 import { type shopCatalogSchema, type Outfit, type Shop } from "./shop";
 import { type dateDestinationsSchema } from "./date-destinations";
@@ -193,6 +193,9 @@ function addJourneyPart(data: unknown, journeyId?: string): void {
   if (typeof part?.journeyId !== "string" || typeof part.quizzes !== "object") throw new Error(`Invalid journey content: ${journeyId ?? "shared"}`);
   if (journeyId !== undefined && part.journeyId !== journeyId) throw new Error(`Journey content mismatch: ${journeyId}`);
   if (loadedParts.has(part.journeyId)) return;
+  // A journey's part comes as content:build wrote it (scripts/localized-content-plugin.ts leaves it): in English play, its
+  // texts are put in English here, once its journey's English is in (loadJourneyContent).
+  if (data !== sharedPart) localizeContent(part);
   if (inEnglish) withoutJapaneseHelp([part.quizzes, part.sns]);
   // The shared part's catalogs are the catalogs the game holds: a journey's part is added to them.
   if (data !== sharedPart) addCatalogParts(part.catalogs);
@@ -221,17 +224,22 @@ function addBundledParts(): void {
 }
 const pendingParts = new Map<string, Promise<void>>();
 /**
- * A journey's English part (content:build, scripts/english-build.ts): its stories compiled with their English, and the
- * fingerprints of their scenes. In English play it is loaded with the journey's content and takes the Japanese stories'
- * place (a save remembers its language, so it never meets the other language's stories). A journey without English has none.
+ * A journey's English part (content:build, scripts/english-build.ts; journey-part-files.ts englishLoaders): its stories
+ * compiled with their English, the fingerprints of their scenes and, in a production build, the English of its part's
+ * texts (`text`, scripts/journey-parts-build.ts). In English play it is loaded with the journey's content and takes the
+ * Japanese stories' place (a save remembers its language, so it never meets the other language's stories). A journey
+ * without English has none.
  */
-type EnglishPart = { journeyId: string; stories: Record<string, string>; sceneFingerprints: Record<string, string> };
-const englishLoaders: Record<string, () => Promise<unknown>> = import.meta.glob("./generated/english/*.json", { import: "default" });
+type EnglishPart = { journeyId: string; stories: Record<string, string>; sceneFingerprints: Record<string, string>; text?: Record<string, string> };
 const englishLoaded = new Set<string>();
-const englishFile = (journeyId: string) => `./generated/english/${journeyId}.json`;
-function addEnglishPart(data: unknown, journeyId: string): void {
+/** The checked English part of `journeyId` in `data`. */
+function englishPartOf(data: unknown, journeyId: string): EnglishPart {
   const part = data as EnglishPart;
   if (part?.journeyId !== journeyId || typeof part.stories !== "object") throw new Error(`Journey English mismatch: ${journeyId}`);
+  return part;
+}
+/** Take the English stories and fingerprints of the journey (its part is in: the scenes come with it). */
+function addEnglishPart(part: EnglishPart, journeyId: string): void {
   Object.assign(stories, part.stories);
   for (const scene of scenes) {
     const fingerprint = part.sceneFingerprints[scene.story.knot ? `${scene.story.storyId}#${scene.story.knot}` : scene.story.storyId];
@@ -239,7 +247,7 @@ function addEnglishPart(data: unknown, journeyId: string): void {
   }
   englishLoaded.add(journeyId);
 }
-const needsEnglish = (journeyId: string) => inEnglish && !englishLoaded.has(journeyId) && !!englishLoaders[englishFile(journeyId)];
+const needsEnglish = (journeyId: string) => inEnglish && !englishLoaded.has(journeyId) && Object.hasOwn(englishLoaders, journeyId);
 /** Whether the journey's content is loaded: its stories, quizzes and cities can be read (in English play, in English). */
 export function journeyContentLoaded(journeyId: string): boolean {
   return loadedParts.has(journeyId) && !needsEnglish(journeyId);
@@ -254,10 +262,13 @@ export function loadJourneyContent(journeyId: string): Promise<void> {
   if (!load) return Promise.reject(new Error(`Unknown journey content: ${journeyId}`));
   let pending = pendingParts.get(journeyId);
   if (!pending) {
-    const loadEnglish = needsEnglish(journeyId) ? englishLoaders[englishFile(journeyId)]() : Promise.resolve(undefined);
+    const loadEnglish = needsEnglish(journeyId) ? englishLoaders[journeyId]() : Promise.resolve(undefined);
     pending = Promise.all([loadedParts.has(journeyId) ? undefined : load(), loadEnglish]).then(([data, english]) => {
+      const englishPart = english === undefined ? undefined : englishPartOf(english, journeyId);
+      // The English of the part's texts first: the part is put in English as it is added.
+      addEnglishText(englishPart?.text);
       if (data !== undefined) addJourneyPart(data, journeyId);
-      if (english !== undefined) addEnglishPart(english, journeyId);
+      if (englishPart !== undefined) addEnglishPart(englishPart, journeyId);
     }).finally(() => pendingParts.delete(journeyId));
     pendingParts.set(journeyId, pending);
   }

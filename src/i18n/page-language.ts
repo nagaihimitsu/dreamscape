@@ -1,4 +1,5 @@
 import { DEBUG_MODE_KEY } from "../app/debug-mode-key";
+import { loadEnglishText } from "../content/english-text";
 import type { English } from "./index";
 import { readLanguage, type Language } from "./language";
 
@@ -37,7 +38,7 @@ async function loadEnglish(): Promise<English> {
   // No type argument on import.meta.glob (src/content/city-registry.test.ts: Vitest's module cache).
   const uiFiles: Record<string, () => Promise<unknown>> = import.meta.glob("./en/*.json", { import: "default" });
   const [text, ...ui] = await Promise.all([
-    import("../content/generated/english-text.json").then((module) => (module.default as { text: Record<string, string> }).text),
+    loadEnglishText(),
     ...Object.values(uiFiles).map((load) => load() as Promise<Record<string, string>>),
   ]);
   return { text, ui: new Map(ui.flatMap((file) => Object.entries(file).filter(([, en]) => en.trim()))) };

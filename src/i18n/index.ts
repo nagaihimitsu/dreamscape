@@ -1,4 +1,4 @@
-import { fnvHash } from "../content/fingerprint";
+import { englishTextKey } from "./english-text";
 import type { Language } from "./language";
 
 /**
@@ -9,7 +9,8 @@ import type { Language } from "./language";
  * - the screens' own words go through t(ja): the English of src/i18n/en/*.json, by the Japanese as written in the code;
  * - the content's texts are put in English as the game reads its generated files (localizeContent, which every
  *   src/content/generated JSON module calls: scripts/localized-content-plugin.ts), from the table content:build writes
- *   (src/content/generated/english-text.json, by the Japanese text's hash; scripts/english.ts). The stories come in
+ *   (by the Japanese text's hash; scripts/english.ts): the page starts with the game's own (src/content/english-text.ts),
+ *   and each journey's files add the English of their own texts as they come (addEnglishText). The stories come in
  *   English with their journey's content (src/content/index.ts).
  * A text without English stays Japanese. Nothing started (the unit tests, the build's tools): Japanese, and both return
  * their text as it is. This module reads nothing itself (Ink's validation cache requires it of the modules it uses).
@@ -22,14 +23,22 @@ export let inEnglish = false;
 export let englishPreview = false;
 
 export type English = { ui: ReadonlyMap<string, string>; text: Readonly<Record<string, string>> };
-let english: English | null = null;
+let english: { ui: ReadonlyMap<string, string>; text: Record<string, string> } | null = null;
 
 /** Set the language played, its English and whether the English still preparing may be played (src/i18n/page-language.ts). */
 export function startLanguage(options: { language: Language; english: English | null; preview: boolean }): void {
   language = options.language;
   inEnglish = options.language === "en";
-  english = inEnglish ? options.english : null;
+  english = inEnglish && options.english ? { ui: options.english.ui, text: { ...options.english.text } } : null;
   englishPreview = options.preview;
+}
+
+/**
+ * Add to the table the English a journey's file brings of its own texts (the list of the journeys, a journey's English,
+ * its credits: scripts/journey-parts-build.ts), before the file is put in English. Nothing in Japanese play.
+ */
+export function addEnglishText(text: Readonly<Record<string, string>> | undefined): void {
+  if (english && text) Object.assign(english.text, text);
 }
 
 /** Put `{name}` in `text` in place of each `values` key (a key without a value stays as written). */
@@ -45,11 +54,13 @@ export function t(ja: string, values?: Readonly<Record<string, string | number>>
   return fillValues(english?.ui.get(ja) ?? ja, values);
 }
 
-const japanese = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u;
 /** `data` with each of its texts that has English in `table` (by the text's hash) in English; changed in place. */
 export function localizeWith<T>(table: Readonly<Record<string, string>>, data: T): T {
   const walk = (node: unknown): unknown => {
-    if (typeof node === "string") return japanese.test(node) ? table[fnvHash(node)] ?? node : node;
+    if (typeof node === "string") {
+      const key = englishTextKey(node);
+      return key !== undefined && Object.hasOwn(table, key) ? table[key] : node;
+    }
     if (Array.isArray(node)) {
       for (let index = 0; index < node.length; index++) node[index] = walk(node[index]);
     } else if (node && typeof node === "object") {
