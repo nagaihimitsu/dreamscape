@@ -8,7 +8,8 @@ const scope = "https://example.github.io/dreamscape/";
 const sha = (letter: string) => letter.repeat(16);
 const PAGES = "dreamscape-pages";
 const CODE = "dreamscape-code-c1";
-const MEDIA = "dreamscape-media-m1";
+/** The media cache before the worker has read a list of the journeys (which names the version of the journeys' media). */
+const MEDIA = "dreamscape-media-m1-none";
 
 /** A small Cache Storage: caches by name, each a map from address to answer. */
 class FakeCaches {
@@ -210,6 +211,38 @@ describe("a device that keeps nothing: answered as before", () => {
     expect(fetched).toEqual([`${scope}assets/bgm/milano/theme.mp3`, fontsUrl]);
     // Nothing of them is kept: the worker's caches hold no range and no font.
     expect(caches.stores.has(MEDIA)).toBe(false);
+  });
+
+  // 編パック計画の段階2d: a journey published alone changes the list of the journeys' `media`, not the worker.
+  it("caches the pictures by the version the list of the journeys names, and drops them when a newer list names another", async () => {
+    const indexUrl = `${scope}journeys/index.json`;
+    const index = (media: string) => () => served(JSON.stringify({ journeys: [], media }), "application/json");
+    // The last copy of the list read as the worker starts.
+    caches.set(PAGES, indexUrl, index("1111111111111111")());
+    await startWorker();
+    expect(await text(await ask("./assets/tourism/milano/duomo.webp"))).toBe("duomo");
+    expect([...caches.stores.keys()].filter((name) => name.startsWith("dreamscape-media-"))).toEqual(["dreamscape-media-m1-1111111111111111"]);
+    // The same version from the network: the cached picture stays.
+    network.set(indexUrl, index("1111111111111111"));
+    await ask("./journeys/index.json");
+    network.set(`${scope}assets/tourism/milano/duomo.webp`, () => served("duomo, published again", "image/webp"));
+    expect(await text(await ask("./assets/tourism/milano/duomo.webp"))).toBe("duomo");
+    // Another version: the media of the last are dropped and fetched anew.
+    network.set(indexUrl, index("2222222222222222"));
+    await ask("./journeys/index.json");
+    expect([...caches.stores.keys()].filter((name) => name.startsWith("dreamscape-media-"))).toEqual([]);
+    expect(await text(await ask("./assets/tourism/milano/duomo.webp"))).toBe("duomo, published again");
+    expect([...caches.stores.keys()].filter((name) => name.startsWith("dreamscape-media-"))).toEqual(["dreamscape-media-m1-2222222222222222"]);
+  });
+
+  it("keeps the first page's list of the journeys before its pictures, under that list's version", async () => {
+    const indexUrl = `${scope}journeys/index.json`;
+    network.set(indexUrl, () => served(JSON.stringify({ journeys: [], media: "3333333333333333" }), "application/json"));
+    await startWorker();
+    await tell({ type: "keep", urls: [`${scope}assets/tourism/milano/duomo.webp`, indexUrl] });
+    expect(await caches.match(indexUrl, { cacheName: PAGES })).toBeDefined();
+    expect([...caches.stores.keys()].filter((name) => name.startsWith("dreamscape-media-"))).toEqual(["dreamscape-media-m1-3333333333333333"]);
+    expect([...caches.stores.get("dreamscape-media-m1-3333333333333333")!.keys()]).toEqual([`${scope}assets/tourism/milano/duomo.webp`]);
   });
 
   it("never creates or opens the cache of 「オフラインで遊ぶ」", async () => {

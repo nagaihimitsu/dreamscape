@@ -80,9 +80,26 @@ export function cacheKey(request: RequestFacts, scope: string): string {
   return url.href;
 }
 
-/** The caches of a version of the game's files: the pages', the built files' and the media's (each version a hash). */
-export function cacheNames(versions: { code: string; media: string }): Record<Exclude<CacheRule, "pass">, string> {
-  return { "network-first": "dreamscape-pages", code: `dreamscape-code-${versions.code}`, media: `dreamscape-media-${versions.media}` };
+/**
+ * The caches of a version of the game's files: the pages', the built files' and the media's. Each version is a hash:
+ * the code's and the engine's media (`code`, `media`) are the worker's own (the build writes them into sw.js); the
+ * journeys' media (`journeysMedia`) is the list of the journeys' (journeysMediaOf), which a journey published alone
+ * changes without a new worker (編パック計画の段階2d): null until the worker has read it.
+ */
+export function cacheNames(versions: { code: string; media: string; journeysMedia: string | null }): Record<Exclude<CacheRule, "pass">, string> {
+  return {
+    "network-first": "dreamscape-pages",
+    code: `dreamscape-code-${versions.code}`,
+    media: `dreamscape-media-${versions.media}-${versions.journeysMedia ?? "none"}`,
+  };
+}
+
+const VERSION = /^[0-9a-f]{16}$/u;
+
+/** The version of the journeys' media a list of the journeys (parsed JSON) names (its `media`), or null. */
+export function journeysMediaOf(value: unknown): string | null {
+  const media = typeof value === "object" && value !== null ? (value as { media?: unknown }).media : undefined;
+  return typeof media === "string" && VERSION.test(media) ? media : null;
 }
 
 /** Whether a cache is the worker's own but not one of `current` (an older version's, removed when a new worker starts). */

@@ -4,7 +4,7 @@
  * (Debug ships only as lazily loaded files it alone opens), loads a journey's part
  * of the content on the title page or mixes two journeys' parts in a file, holds a
  * served file of a journey players cannot open yet (scripts/withheld-files.ts),
- * has an address that starts at the site's root (the build must work from any folder), has a list for 「オフラインで遊ぶ」 (offline-files.json) that does not match its files, or
+ * has an address that starts at the site's root (the build must work from any folder), has lists for 「オフラインで遊ぶ」 (offline-files.json and the journeys' lists) that do not match its files, or
  * lacks the licence notices of the bundled libraries (see scripts/dist-guard.ts).
  * `npm run build` and `npm run verify` run it after `vite build`. It prints the sizes a
  * device takes in for each journey (scripts/offline-list-build.ts describeOfflineSizes).
@@ -18,8 +18,8 @@ import {
   describeOfflineList, describeWithheld, findSiteRootPaths, isTextAsset, miniGameMarkers,
   THIRD_PARTY_LICENSES_PATH, type DistFile,
 } from "./dist-guard";
-import { builtFile, describeOfflineSizes, type BuiltFile } from "./offline-list-build";
-import { OFFLINE_LIST_FILE, readOfflineList } from "../src/offline/list";
+import { builtFile, describeOfflineSizes, sha256Hex, type BuiltFile } from "./offline-list-build";
+import { OFFLINE_LIST_FILE, readSiteLists } from "../src/offline/list";
 import { readWithheldFiles, WITHHELD_FILES_FILE, withheldPaths } from "./withheld-files";
 import { MINI_GAME_ENGINES, MINI_GAME_IDS } from "../src/minigames/registry";
 import { journeyCatalogSchema, journeyFilesShip } from "../src/content/journey-catalog";
@@ -98,13 +98,16 @@ if (check.withheld.length > 0) {
   console.error(describeWithheld(folder, check.withheld));
   process.exit(1);
 }
-// The list a device that keeps a journey loads by (「オフラインで遊ぶ」): every file of this build, once, as it is here.
-const listText = files.find((file) => file.path === OFFLINE_LIST_FILE)?.text ?? null;
+// The lists a device that keeps a journey loads by (「オフラインで遊ぶ」): every file of this build, once, as it is here.
+const lists = await readSiteLists({
+  read: async (item) => (existsSync(path.join(root, item)) ? new Uint8Array(readFileSync(path.join(root, item))) : undefined),
+  digest: sha256Hex,
+}, { all: true });
 // The sample journey never ships (a build that holds it fails the leak check above), so the list is checked without it
 // even when the generated content was built with the sample, as `npm test` does.
 const playable = catalog.journeys.filter(journeyFilesShip).map((journey) => journey.id).filter((id) => id !== SAMPLE_JOURNEY_ID);
 const listProblems = checkOfflineList({
-  files: built, listText, indexHtml: files.find((file) => file.path === "index.html")?.text ?? "", playable, withheld: withheldPaths(withheld),
+  files: built, lists, indexHtml: files.find((file) => file.path === "index.html")?.text ?? "", playable, withheld: withheldPaths(withheld),
 });
 if (listProblems.length > 0) {
   console.error(describeOfflineList(folder, listProblems));
@@ -123,5 +126,5 @@ console.log(`${folder} の検査: テスト専用のコードとデータは含�
   `ライブラリのライセンス一覧（${THIRD_PARTY_LICENSES_PATH}）に dependencies の ${dependencies.length} 件があります。` +
   `公開中でない旅行編（${notShipped.join("・") || "なし"}）の配信ファイル ${withheldPaths(withheld).size} 件は入っていません`);
 // What a device takes in when a player chooses 「オフラインで遊ぶ」 (the measured sizes; nothing loads unless asked).
-const list = readOfflineList(JSON.parse(listText!));
-if (typeof list !== "string") console.log(`端末に入れるファイルの一覧（${OFFLINE_LIST_FILE}）は、ビルドのファイルと合っています。\n${describeOfflineSizes(list)}`);
+if (lists.kind === "lists")
+  console.log(`端末に入れるファイルの一覧（${OFFLINE_LIST_FILE} と旅行編ごとの一覧）は、ビルドのファイルと合っています。\n${describeOfflineSizes(lists.lists.list)}`);

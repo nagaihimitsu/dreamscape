@@ -71,6 +71,11 @@ function readCatalog(root: string): { journeys: { id: string; status: string }[]
   return JSON.parse(readFileSync(path.join(root, CATALOG_FILE), "utf8")) as { journeys: { id: string; status: string }[] };
 }
 
+/** The journeys of the generated catalog (their IDs), in its order. */
+export function catalogJourneys(root: string): string[] {
+  return readCatalog(root).journeys.map((journey) => journey.id);
+}
+
 /** The playable journeys of the generated catalog, in its order (the first is the default). */
 export function playableJourneys(root: string): string[] {
   return readCatalog(root).journeys.filter((journey) => journey.status === "available").map((journey) => journey.id);
