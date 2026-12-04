@@ -66,7 +66,7 @@ export type VoiceScriptInput = {
   nameJa: string;
   /** The journey's cities in order: the script goes city by city (a file's city is in its name, `gt_delhi_…`). */
   cities: readonly { id: string; nameJa: string }[];
-  /** The journey's stories folder as messages show it (`content/journeys/<id>/stories/`). */
+  /** The journey's stories folder as messages show it (`journeys/<id>/content/stories/`). */
   storiesPath: string;
   /** The journey's Ink files: their story IDs (path below stories/ without `.ink`) and sources. */
   stories: readonly { storyId: string; source: string }[];
@@ -592,7 +592,7 @@ export function voiceScriptInput(sources: ContentSources, journeyId: string,
   const manifest = sources.manifests.find((item) => item.id === journeyId);
   const layer = sources.layers.find((item) => item.type === "journey" && item.id === journeyId);
   if (!manifest || !layer)
-    throw new Error(`旅行編がありません：${journeyId}（content/journeys/ のフォルダ名を書いてください。Unknown journey: ${journeyId}）`);
+    throw new Error(`旅行編がありません：${journeyId}（journeys/ のフォルダ名を書いてください。Unknown journey: ${journeyId}）`);
   const { nameJa, cities } = manifestSchema.parse(manifest.data);
   const stories = sources.storyFiles.filter((story) => story.layer === journeyId).map((story) => ({ storyId: story.id, source: story.source }));
   const people = sources.catalogs["progression/story.json"] ? parseCatalog(sources, peopleSchema, "progression/story.json").people : [];

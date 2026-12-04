@@ -1,7 +1,7 @@
 import { hasJapanese } from "../src/content/text-language";
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { CONTENT_DIRECTORY, JOURNEYS_DIRECTORY, MANIFEST_FILE, SAMPLE_JOURNEY_DIRECTORY, journeyDirectory, journeysDirectory } from "./content-layout";
+import { MANIFEST_FILE, SAMPLE_JOURNEY_DIRECTORY, journeyContentPath, journeyDirectory, journeysDirectory } from "./content-layout";
 import { idWithPrefix } from "./content-report";
 import { contentSourcesFromTree, displayPath, loadContentSources } from "./content-sources";
 import { validateContent } from "./content-validation";
@@ -192,13 +192,15 @@ export function newJourneyNameNotes(options: Pick<NewJourneyOptions, "nameJa" | 
 }
 
 /**
- * Create `content/journeys/<journeyId>/` in `root` from the sample journey of
+ * Create `journeys/<journeyId>/content/` in `root` from the sample journey of
  * `root` (SAMPLE_JOURNEY_DIRECTORY). Refuses an invalid or reserved name, a
  * journey ID or city ID that exists, a prefix another journey declares or
  * that existing IDs already start with (`<prefix>_`), and a
  * result that the content validation (content:build) would not accept, all
  * before anything is written; the folder is written under a dot name (which
- * the loader skips) and then renamed, and removed again on failure.
+ * the loader skips) and then renamed, and removed again on failure. A journey
+ * folder that already holds drafts only (`journeys/<journeyId>/authoring/`,
+ * prepared before the journey) gets its `content/` beside them.
  */
 export function createJourney(root: string, options: NewJourneyOptions, { storyCache }: { storyCache?: StoryValidationCache | null } = {}): CreatedJourney {
   const sample = readSampleJourney(path.join(root, SAMPLE_JOURNEY_DIRECTORY));
@@ -223,7 +225,7 @@ export function createJourney(root: string, options: NewJourneyOptions, { storyC
   const order = nextOrder(sources.manifests.map((manifest) => manifest.order), reserved.order);
   const files = scaffoldJourney(sample, { ...checked, order }, readFileSync(path.join(root, CHECKLIST_TEMPLATE), "utf8"));
   // The same validation as content:build, on the content with the new folder added, before anything is written.
-  const folder = `${CONTENT_DIRECTORY}/${JOURNEYS_DIRECTORY}/${journeyId}`;
+  const folder = journeyContentPath(journeyId);
   try {
     validateContent(contentSourcesFromTree({
       ...sources.tree,
@@ -235,7 +237,8 @@ export function createJourney(root: string, options: NewJourneyOptions, { storyC
     throw new Error(`作った旅行編が内容の検証を通らなかったため、何も書き込んでいません: ${error instanceof Error ? error.message : String(error)}`, { cause: error });
   }
   const staging = path.join(journeysDirectory(root), `.new-${journeyId}-${process.pid}-${Date.now()}`);
-  const created = createParentDirectories(root, [path.relative(root, path.join(staging, MANIFEST_FILE))]);
+  // The staging folder's parent (journeys/) and the journey's folder that receives content/ (journeys/<journeyId>/).
+  const created = createParentDirectories(root, [path.relative(root, path.join(staging, MANIFEST_FILE)), path.relative(root, target)]);
   let done = false;
   try {
     for (const [file, bytes] of files) {

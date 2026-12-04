@@ -43,7 +43,7 @@ export function voiceFilesOf(sources: Pick<ContentSources, "layers" | "publicFil
   });
 }
 
-/** A journey's voice folder as messages show it (`content/journeys/<journeyId>/public/assets/voice`). */
+/** A journey's voice folder as messages show it (`journeys/<journeyId>/content/public/assets/voice`). */
 export function voiceFolderPath(sources: Pick<ContentSources, "root">, layer: ContentLayer): string {
   return displayPath(sources.root, path.join(layer.directory, "public", ...VOICE_FOLDER.split("/")));
 }

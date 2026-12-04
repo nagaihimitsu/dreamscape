@@ -34,7 +34,7 @@
   ],
   "authoring": {
     "eventPrefix": "smp",
-    "observationFile": "authoring/journeys/sample_trip/drafts/observation-cards.json",
+    "observationFile": "journeys/sample_trip/authoring/drafts/observation-cards.json",
     "imageDirectory": "assets/tourism/sample_trip"
   }
 }

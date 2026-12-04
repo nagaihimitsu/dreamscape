@@ -7,7 +7,7 @@
     "content:build": "tsx scripts/build-content.ts",
     "content:check": "npm run content:build",
     "content:watch": "tsx scripts/content-watch.ts",
-    "india:draft": "tsx scripts/journeys/golden_triangle/prepare-india-draft.ts --write",
+    "india:draft": "tsx journeys/golden_triangle/scripts/prepare-india-draft.ts --write",
     "india:readiness": "npm run journey:readiness -- --journey golden_triangle",
     "india:scaffold": "npm run journey:scaffold -- --journey golden_triangle",
     "india:release": "npm run journey:release -- --journey golden_triangle",

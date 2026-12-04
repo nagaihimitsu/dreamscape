@@ -314,7 +314,7 @@ export function checkContentOwnership(sources: ContentSources): void {
       .flatMap(([, merged]) => merged.provenance.files),
   ].filter((file) => layerOf(file).type === "core");
   for (const file of coreFiles)
-    errors.push(`Journey content in the core layer: ${show(file)}; cities, travel, stories, quizzes and journey catalogs belong in content/journeys/<journeyId>/.`);
+    errors.push(`Journey content in the core layer: ${show(file)}; cities, travel, stories, quizzes and journey catalogs belong in journeys/<journeyId>/content/.`);
 
   // Cities: a journey owns the cities its manifest lists (in that order); a
   // city file belongs to the layer that holds it.

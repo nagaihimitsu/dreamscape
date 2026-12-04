@@ -5,7 +5,7 @@ import { citySchema, dateCatalogSchema, presentationSchema } from "../src/conten
 import { travelCatalogSchema, travelSettingsSchema } from "../src/content/travel-schemas";
 import { observationPhotoIds, tourismCatalogSchema } from "../src/content/tourism-schemas";
 import { dateDestinationsSchema } from "../src/content/date-destinations";
-import { loadContentSources, parseCatalog, readJourneyCatalog, requireCity } from "./content-sources";
+import { contentInputFolders, loadContentSources, parseCatalog, readJourneyCatalog, requireCity } from "./content-sources";
 import { buildContent } from "./content-pipeline";
 import { compactTravel, expandTravel } from "./city-bundle-routes";
 import { idSchema, bundleSchema, editableBundleSchema, type CityBundle, type EditableCityBundle } from "./city-bundle-schema";
@@ -75,7 +75,7 @@ export function exportCityBundle(root: string, cityId: string): CityBundle {
     // A journey with transport modes: the city's ledger decisions (none yet without a ledger).
     transitDecisions = files.transit === undefined ? [] : exportTransitDecisions(transitLedgerSchema.parse(files.transit));
   }
-  if (inputFingerprint(root) !== fingerprint) throw new Error("書き出しの途中で content/ か public/ が変わりました。もう一度 export してください。");
+  if (inputFingerprint(root) !== fingerprint) throw new Error("書き出しの途中で content/・journeys/・public/ のどれかが変わりました。もう一度 export してください。");
   return bundleSchema.parse({ schemaVersion: 1, cityId, baseFingerprint: fingerprint, city, travel, travelSettings, backgrounds, assets, dateDestinations, landmarks, clues, transitDecisions });
 }
 
@@ -109,7 +109,7 @@ export async function applyCityBundle(root: string, raw: unknown, apply = false)
   const { cityId } = bundle;
   owner(root, cityId);
   const fingerprint = inputFingerprint(root);
-  if (bundle.baseFingerprint !== fingerprint) throw new Error("作業コピーが古くなっています: 書き出した後に content/ か public/ が変わりました。export し直して、編集を新しいコピーへ移してください。");
+  if (bundle.baseFingerprint !== fingerprint) throw new Error("作業コピーが古くなっています: 書き出した後に content/・journeys/・public/ のどれかが変わりました。export し直して、編集を新しいコピーへ移してください。");
   const sources = loadContentSources(root);
   const isExisting = existing(sources, cityId);
   const baseline = isExisting ? exportCityBundle(root, cityId) : null;
@@ -138,8 +138,7 @@ export async function applyCityBundle(root: string, raw: unknown, apply = false)
   const changedFiles = Object.keys(next).filter((file) => original[file] !== next[file]);
   const stage = mkdtempSync(path.join(tmpdir(), "dreamscape-city-bundle-"));
   try {
-    cpSync(path.join(root, "content"), path.join(stage, "content"), { recursive: true });
-    cpSync(path.join(root, "public"), path.join(stage, "public"), { recursive: true });
+    for (const folder of contentInputFolders(root)) cpSync(path.join(root, folder), path.join(stage, folder), { recursive: true });
     copyVoiceRecords(root, stage);
     for (const [file, value] of Object.entries(next)) {
       const target = path.join(stage, file);
@@ -152,7 +151,7 @@ export async function applyCityBundle(root: string, raw: unknown, apply = false)
         throw new Error(`「特定できず」（inconclusive）の交通の判断が残っています: ${cityId}。反映の前に決めてください。`);
     }
     await buildContent(stage, false);
-    if (inputFingerprint(root) !== fingerprint) throw new Error("検証の途中で content/ か public/ が変わりました。反映していません。");
+    if (inputFingerprint(root) !== fingerprint) throw new Error("検証の途中で content/・journeys/・public/ のどれかが変わりました。反映していません。");
     if (apply && changedFiles.length) writeCityBundleFiles(root, original, Object.fromEntries(changedFiles.map((file) => [file, next[file]])), fingerprint);
     return { changedFiles };
   } finally { rmSync(stage, { recursive: true, force: true }); }

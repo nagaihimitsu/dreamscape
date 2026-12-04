@@ -12,7 +12,7 @@ import { authoringProfileOf, getJourneyAuthoringProfile, journeyAuthoringProfile
 import { namedJa } from "./journey-cli";
 import { jsonTextKeeping } from "./json-text";
 import { CONTENT_DIRECTORY, completeFragment, emptyCatalog, journeyManifestPath, trimFragment, type MergedKind } from "./content-layout";
-import { displayPath, journeyLayer, loadContentSources } from "./content-sources";
+import { contentInputFolders, displayPath, journeyLayer, loadContentSources } from "./content-sources";
 import { createParentDirectories, removeCreatedDirectories } from "./created-directories";
 import { copyVoiceRecords } from "./voice-records";
 
@@ -33,7 +33,7 @@ const prefix = (cityIds: readonly string[], through = cityIds.at(-1)!): readonly
   return cityIds.slice(0, end + 1);
 };
 // `layer` is the root-relative directory of the content layer that owns the
-// journey's cities (`content` or `content/journeys/<journeyId>`); a release
+// journey's cities (`content` or `journeys/<journeyId>/content`); a release
 // writes only there and to the journey's manifest.
 const releaseFiles = (journeyId: string, layer: string, cityIds: readonly string[], through?: string) => [journeyManifestPath(journeyId),
   ...prefix(cityIds, through).flatMap((id) => [`${layer}/cities/${id}.json`, `${layer}/travel/${id}.json`])];
@@ -211,8 +211,7 @@ export function journeyInputFingerprint(root: string, ignore: ReadonlySet<string
       hash.update(content);
     } else throw new Error(`確かめられない種類のファイルです: ${relative}`);
   };
-  walk("content");
-  walk("public");
+  for (const folder of contentInputFolders(root)) walk(folder);
   for (const { observationFile } of journeyAuthoringProfiles(root).values()) {
     if (existsSync(path.join(root, observationFile))) walk(observationFile);
     else hash.update(`missing-observation-cards\0${observationFile}\0`);
@@ -270,7 +269,7 @@ export function writeJourneyReleaseFiles(root: string, original: ReleaseFiles, n
       throw new Error(`検証の途中でファイルが変わりました: ${relative}。書き込んでいません。`);
     const ignored = new Set([...staged.map((file) => path.relative(root, file)), ...created]);
     if (expectedFingerprint && journeyInputFingerprint(root, ignored) !== expectedFingerprint)
-      throw new Error("公開するファイルの準備中に content/ か public/ が変わりました。書き込んでいません。");
+      throw new Error("公開するファイルの準備中に content/・journeys/・public/ のどれかが変わりました。書き込んでいません。");
     for (const relative of files) {
       const target = path.join(root, relative);
       const temporary = `${target}.journey-release-${token}`;
@@ -366,8 +365,7 @@ export async function prepareJourneyRelease(root: string, journeyId: string, app
   }
   const stage = mkdtempSync(path.join(tmpdir(), "dreamscape-journey-release-"));
   try {
-    cpSync(path.join(root, "content"), path.join(stage, "content"), { recursive: true });
-    cpSync(path.join(root, "public"), path.join(stage, "public"), { recursive: true });
+    for (const folder of contentInputFolders(root)) cpSync(path.join(root, folder), path.join(stage, folder), { recursive: true });
     copyVoiceRecords(root, stage);
     for (const [relative, value] of Object.entries(next)) {
       mkdirSync(path.dirname(path.join(stage, relative)), { recursive: true });
@@ -378,7 +376,7 @@ export async function prepareJourneyRelease(root: string, journeyId: string, app
     if (stagedReport.issues.length || stageCities.length !== ids.length || stageCities.some((city) => city.issues.length || city.events.some((event) => event.issues.length)))
       throw new Error(`${namedJa(last)}までに、脚本・クイズ・内容の参照がまだ揃っていません（journey:readiness で確かめられます）。`);
     await buildContent(stage, false);
-    if (journeyInputFingerprint(root) !== fingerprint) throw new Error("検証の途中で content/ か public/ が変わりました。公開していません。");
+    if (journeyInputFingerprint(root) !== fingerprint) throw new Error("検証の途中で content/・journeys/・public/ のどれかが変わりました。公開していません。");
     if (narrativeFile && includeFragments && readFileSync(narrativeFile, "utf8") !== narrativeOriginal) throw new Error("検証の途中で脚本の情報（--narrative）のファイルが変わりました。公開していません。");
     if (translationsFile && includeFragments && readFileSync(translationsFile, "utf8") !== translationsOriginal) throw new Error("検証の途中でクイズの和訳（--translations）のファイルが変わりました。公開していません。");
     const written = apply ? writeJourneyReleaseFiles(root, original, next, journeyId, renameSync, fingerprint, layer) : changedReleaseFiles(original, next);

@@ -3,14 +3,14 @@ import path from "node:path";
 import { duplicatePublicFileError, publicRoots } from "./content-sources";
 
 // Static files (images) live in the root `public/` (shared) and in each
-// journey's `content/journeys/<journeyId>/public/`, under the same relative
+// journey's `journeys/<journeyId>/content/public/`, under the same relative
 // URL paths (`assets/tourism/...`). The content loader lists them
 // (ContentSources.publicFiles) and content:build assembles them into one
 // folder that Vite serves; tools may also look a single file up on disk.
 
 /** `journeyFolder` (repo-relative) is the folder of the journey whose data names the file, when the caller knows it. */
 const missingMessage = (assetPath: string, journeyFolder?: string) =>
-  `Missing public file: ${assetPath} (searched public/ and ${journeyFolder ?? "content/journeys/<journeyId>"}/public/)`;
+  `Missing public file: ${assetPath} (searched public/ and ${journeyFolder ?? "journeys/<journeyId>/content"}/public/)`;
 
 /**
  * The file serving `assetPath` (e.g. `assets/tourism/india/delhi.jpg`), or

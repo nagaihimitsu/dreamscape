@@ -114,7 +114,7 @@ export function unknownJourneyFiles(sources: ContentSources): ContentWarning[] {
     const { journey, relative } = journeyFileOf(sources.tree, treePath) ?? {};
     if (!journey || !journeys.has(journey) || !relative || relative.endsWith(".md") || classifyContentFile(relative, "journey").type !== "other") return [];
     return [{ kind: "unknown-file", message: `Unknown file in a journey folder: ${treePath} (content:build reads only .json and .ink files ` +
-      `and serves public/assets/; keep notes as .md, images in public/assets/, other material in authoring/journeys/${journey}/)` }];
+      `and serves public/assets/; keep notes as .md, images in public/assets/, other material in journeys/${journey}/authoring/)` }];
   });
 }
 

@@ -10,7 +10,7 @@ describe("journey catalog", () => {
     expect(india.cities.map((city) => city.id)).toEqual(["delhi", "agra", "jaipur"]);
     expect(india.currency.code).toBe("INR");
     // The balance pass's amount (user decision 2026-11-13): everything fits at the cheapest fares, not at the dearest
-    // (tests/journeys/golden_triangle/budget.test.ts).
+    // (journeys/golden_triangle/tests/budget.test.ts).
     expect(india.initialBudget).toBe(60_000);
     expect(india.cityPlan).toEqual({ lodgingCost: 0, mainTourismCount: 4, dateCount: 6 });
     expect(india.initialState).toMatchObject({ affection: 0, trust: 0, spark: 0, romanceStage: 1, confessionStatus: "none" });

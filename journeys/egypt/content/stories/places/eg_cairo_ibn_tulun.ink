@@ -1,0 +1,405 @@
+INCLUDE modules.ink
+-> DONE
+
+// イブン・トゥールーン・モスクの場所のファイル（単位5、2026-11-29）。
+// 観光案内・推理クイズC（証拠連結。相手ラナ）・らせんの塔の会話。
+// 設計：journeys/egypt/authoring/drafts/STORY_DESIGN.md 3章「イブン・トゥールーン・モスク」・4章「推理クイズ C」・6章。
+// 推理の資料と問いの順は journeys/egypt/authoring/drafts/quizzes/special-notes.md（第2問の後に2枚をつなぐ）。
+// 2026-11-30 の書き直し（REWRITE_20261130.md 4章「保つ」）：第3問の論理を直した。前は「ほかの言い伝えもある、だから恋の井戸ではない」で、
+//   一段の推理になっていなかった。今は、ラナの主張「恋人が顔を見るために作られた井戸」と、2枚の言い伝え（方舟はこの丘に着いた・
+//   洪水の最後の水はこの井戸から引いた）を比べる：家の言い伝えの中で、この井戸は洪水の終わりのときにもうある。いちばん古い話は恋ではない。
+//   恋人のために掘ったとは、どの言い伝えも言っていない（Wikipedia「Gayer-Anderson Museum」の伝説の節を 2026-11-30 に開いて確かめた）。
+//   言い伝えの中の筋どうしの比べで、方舟や洪水が本当にあったとは言わない。使い回しの文（「もう一度、並べてみます」・点数の一言）も替えた。
+// - 丘の方舟・中庭の井戸・恋人の顔の話は、どれも言い伝え（家の伝説は Wikipedia で要出典の印）。言い伝えとして話す。
+// - 『007』の撮影はこの場面では言わない。モスクの中で人前の触れ合いはしない。
+// - 2回目の書き直し（2026-11-30、点検で B）：推理と決心をつなぎ、彼女の弱点を台詞ではなく行為で見せ、笑いを足した。
+//   * 案内で、彼女は日陰の回廊を回らず、焼けた石の中庭をまっすぐ突っ切る（誰にも聞かずに選ぶ。足の裏が熱くて跳ねる）。
+//   * ラナの早口に押されると、また「どっちでも」が二回出る。5回目の書き直しで、ラナがそれを突く場面を戻し、突かれた後の彼女の行為
+//     （主人公に言い直す・自分で井戸をのぞく）まで書いた。
+//   * 推理で分かること：言い伝えの中で、この井戸は洪水の最後の水が引いた所で、恋人のために作られた井戸ではない。
+//     5回目の書き直しで、ラナは、今夜シドニーへ発つ友だちに「どっちでもいいでしょ」と言ってしまった人にした（推理クイズの knot の頭のコメント）。
+//   * 突かれた後、彼女は自分で井戸をのぞく。映ったのは自分の顔（笑い）。それを見て、ラナは友だちに電話をかける。
+//   * らせんの塔の会話で、彼女が自分で「上ってみたい」と言い、帰りに今度は二人で井戸をのぞく。
+
+// ───── 観光案内。tourism/catalog.json の guideStoryId がこの knot を指す。
+// クイズ1の答え（羊皮紙を指に巻いた言い伝え）を先に言わない。彼女の問い「どうしてこういう形に」で止める。
+=== eg_cairo_ibn_tulun_guide ===
+# scene: guide
+# background: eg_bg_cairo_ibn_tulun
+# speaker: narrator
+入口で靴を脱ぎ、手に提げて中へ入った。
+# speaker: narrator
+足の裏に、日を吸った石の温かさが来る。
+# speaker: narrator
+四方をアーチの回廊が囲む、広い中庭。真ん中に、丸い屋根の建物が一つだけ立っている。
+# speaker: heroine
+# emotion: surprised
+広い……。街の真ん中なのに、外の音が遠いね
+# speaker: narrator
+クラクションの音は、壁の向こうに置いてきたらしい。聞こえるのは、誰かの足が石を踏む音くらいだ。
+# speaker: heroine
+あ、見て。あの塔
+# speaker: narrator
+回廊の屋根の向こうに、塔が一本立っている。その外側を、階段がぐるりと巻いて上っていた。
+# speaker: narrator
+塔は、中庭の向こう側だった。日陰の回廊をぐるりと回るか、日なたの中庭をまっすぐ渡るか。
+# speaker: narrator
+こちらが何か言うより先に、{heroine_name}はもう、日なたへ一歩出ていた。
+# speaker: heroine
+# reaction: heroine,surprised,sweat
+……あつっ
+# speaker: narrator
+日を吸った石は、入口のあたりより、ずっと熱かったらしい。それでも彼女は引き返さず、爪先立ちで、跳ねるように中庭を渡っていく。
+# speaker: heroine
+# reaction: heroine,exasperated,sweat
+近いほうが、いいでしょ。……あつ、あつっ
+# speaker: narrator
+向こうの日陰に着くと、{heroine_name}は柱に手をついて、片足ずつ石から浮かせた。回廊を歩いてきた家族連れの子どもが、それを見て同じように跳ねた。
+# speaker: heroine
+# emotion: teasing
+階段が、外にある。……内側に作り忘れたのかな
+# speaker: narrator
+自分で言って、{heroine_name}は小さく笑った。
+# speaker: heroine
+冗談。でも、どうしてこういう形にしたんだろう。気になる
+-> END
+
+// ───── 推理クイズC（証拠連結）。battles/catalog.json の eg_cairo_special_c_ibn_tulun の storyId がこの knot を指す。
+// 地図に出る条件は頭の # when:（カイロの本筋を2つ終えた後。設計 8章）。progression/journey.json の storyBattles に登録。
+// 第1問・第2問はモスクの塔の下、第2問の後に隣の家（ガイヤー・アンダーソン博物館）の中庭の井戸へ移って、主張と資料と第3問。
+// 5回目の書き直し（2026-11-30）：婚約（インド編アーグラと重なる）も、動画（インド編デリーの階段井戸と重なる）もやめた。
+// - ラナ（26）の賭け金【仮定】：子どものころからの友だちモナが、今夜の飛行機でシドニーへ働きに出る。先週、「行くの？」と聞かれて、
+//   ラナは「行けば？　どっちでもいいでしょ」と言ってしまい、それきり口をきいていない。見送りに空港へ行くか、決められない。
+// - ラナの主張は、言い訳としての「恋人の井戸」：井戸は恋人のために作られた。だから自分がのぞいても何も映らない。友だちのことは、
+//   井戸にも分からない——だから行かない理由になる。推理（言い伝えの中で、この井戸のいちばん古い話は洪水の水が引いたこと。
+//   恋人のために作られたとは、どの言い伝えも言っていない）で、「恋人の井戸だから」という逃げ道がなくなる。
+// - 痛い所：ラナは、モナに言った「どっちでもいいでしょ」を話した後、彼女が二回言った「どっちでも」に気づく。
+//   「言われたほうは、どっちでもよくないのよ」。彼女は言い返せない。突かれた後の行為：彼女は主人公のほうを向き、
+//   さっき本当はどちらがよかったかを自分で言い直し、それから自分で井戸をのぞく（映ったのは自分の顔。笑い）。
+// - 結末（型9「時間切れ」）：ラナは電話をかける。モナはもう搭乗口で、話せるのは二十秒ほど。言えたのは一言。返事は、飛行機の後。
+//   「自分で決める」で締めない。電話の早口の言い直しと、「どっちでもよくない！」の締めで笑いを残す。
+// 終わりの選択肢で、フラグ eg_cairo_rana_called を立てる（SNS の下書きが読む。意味は「ラナが、発つ前の友だちに電話をかけた」）。
+=== eg_cairo_special_c_ibn_tulun ===
+# scene: battle
+# when: episodes cairo >= 2
+# background: eg_bg_cairo_ibn_tulun
+# speaker: narrator
+塔の足もとの日陰に、携帯の画面をにらんでいる女性がいた。
+# speaker: narrator
+画面には、空港の出発の案内が開いている。指で閉じて、また開く。それを三回、くり返した。
+# speaker: enemy
+# cutin: name
+……ねえ。あなたたち、隣の家の井戸、のぞいた？
+# speaker: heroine
+# reaction: heroine,surprised,question
+井戸、ですか？　まだです
+# speaker: enemy
+のぞかなくていい。わたしは、さっきのぞいた。何も映らなかった。水だけ
+# speaker: enemy
+ラナです。……ごめんなさい、いきなり。誰かに言いたかったの。知らない人のほうが、言いやすい
+# speaker: enemy
+あれは、恋人がのぞくと、恋しい人の顔が映るっていう井戸。わたしは恋人じゃないから、映らなくて当然よね
+# speaker: enemy
+で、塔の話と井戸の話、どっちから聞きたい？　この辺の話なら、子どものころから聞かされてるの
+# speaker: heroine
+えっと……どっちでも
+# speaker: narrator
+ラナの眉が、ほんの少しだけ動いた。けれど何も言わずに、塔を見上げた。
+# speaker: enemy
+じゃあ、塔。階段が外にあるでしょう。遠足のたびに聞かされた話があるの。当ててみて
+-> quiz(1) ->
+# background: eg_bg_cairo_ibn_tulun
+{ quiz_correct:
+    # speaker: enemy
+    当たり。照れ隠しの言い訳が、そのまま塔になったの。えらい人も、言い訳が下手よね
+- else:
+    # speaker: enemy
+    答えは、照れ隠し。指に羊皮紙を巻いてて、何してるのって聞かれたのよ
+}
+# speaker: heroine
+# emotion: happy
+ふふ。言い訳から、こんな大きな塔が
+# speaker: enemy
+……まあ、言い伝えだけどね
+-> quiz(2) ->
+# background: eg_bg_cairo_ibn_tulun
+{ quiz_correct:
+    # speaker: enemy
+    そう。遠くの都の塔をまねて、今のは後で建て直したもの。言い伝えより、ずっとつまらない
+- else:
+    # speaker: enemy
+    本当は、遠くの都の塔をまねたの。今のは後で建て直した塔。言い伝えより、ずっとつまらない
+}
+# speaker: enemy
+でも、つまらなくても、本当のほうがいい。わたしは、はっきりしてるほうが好き。……人には、はっきり言えないくせにね
+# speaker: narrator
+ラナの携帯が鳴った。画面を見て、出ないまま、鳴りやむのを待つ。
+# speaker: enemy
+……友だち。モナ。今夜の飛行機で、シドニーへ行くの。向こうで働くって
+# speaker: enemy
+先週、「行くの？」って聞かれて、わたし、「行けば？　どっちでもいいでしょ」って言ったの。……あの子、黙って帰った。それきり
+# speaker: enemy
+見送りに行くか、決められない。だから、井戸に聞いたの。映ったら行こうって。……映るわけ、なかったのに
+# speaker: enemy
+井戸まで、一緒に来る？　来ない？
+# speaker: heroine
+わたしは、どっちでも
+# speaker: narrator
+ラナは、今度ははっきり、{heroine_name}の顔を見た。それから、黙って歩きだした。
+# speaker: narrator
+ラナのあとについてモスクを出る。壁に沿って少し歩くと、古い家の入口があった。
+# speaker: narrator
+中に入ると、急に涼しい。木の格子の窓に囲まれて、石を敷いた小さな中庭がある。
+# speaker: narrator
+その隅に、低い縁の井戸があった。
+# speaker: enemy
+ここ。……わたしが行かない理由を、ちゃんと言っておく
+-> eg_cairo_special_c_ibn_tulun_claim ->
+# speaker: heroine
+# emotion: serious
+待ってください。『作られた』って……この井戸、いちばん最初は、どんな話の中に出てくるんだろう
+# speaker: heroine
+恋の話より前から、ここにあるなら……
+- (stop)
+-> reasoning ->
+{ evidence_result == "failure":
+    # background: eg_bg_cairo_ibn_tulun
+    # speaker: enemy
+    それは塔の話。家の話。わたしが聞いてるのは、この井戸のこと
+    # speaker: heroine
+    # emotion: worried
+    井戸と、この丘の話……。いちばん古い話は、どれだろう
+    -> stop
+}
+# background: eg_bg_cairo_ibn_tulun
+# speaker: narrator
+ラナは二枚をひったくるように取って、井戸の縁に、ぱん、ぱん、と並べた。
+# speaker: enemy
+方舟は、この丘に着いた。……で、最後の洪水の水は、この井戸から引いていった
+# speaker: narrator
+読み上げながら、ラナの声が、だんだん遅くなった。井戸の中を、ちらりとのぞく。
+# speaker: enemy
+……洪水のときに、もうあるじゃない、この井戸
+# speaker: enemy
+で？　それと恋人の顔と、何の関係があるの
+-> quiz(3) ->
+# background: eg_bg_cairo_ibn_tulun
+{ quiz_correct:
+    # speaker: enemy
+    ……言い伝えの中で、この井戸は、世界の洪水が引いた所。恋人の顔の話は、そんな古い井戸について語られる話の一つ
+    # speaker: enemy
+    恋人のために掘った、なんて、どこにも言われてない。わたしが勝手に、そう決めてただけ
+- else:
+    # speaker: enemy
+    ……違う。言い伝えの中じゃ、この井戸は、洪水の最後の水が引いた所。恋人のために掘った井戸、なんて話は、どこにもない
+    # speaker: enemy
+    恋人の顔の話は、そんな古い井戸について語られる話の一つ。わたしが勝手に、作られた理由にしてた
+}
+{
+- battle_score == 3:
+    # speaker: enemy
+    全問。……この家の、前の住人だったりする？
+- battle_score == 2:
+    # speaker: enemy
+    二つ。わたしより、よっぽどちゃんと見てる
+- else:
+    # speaker: enemy
+    ……ほとんど、わたしが答えちゃったじゃない。早口も、たまには役に立つのね
+}
+# speaker: enemy
+見せる井戸じゃなくて、水を流した井戸。……恋人の井戸だから、って言い訳、流されちゃった
+# speaker: narrator
+ラナは井戸の縁に手をついて、しばらく水面を見ていた。
+# speaker: enemy
+じゃあ、映らなかったのは、何でもないってこと。行かない理由にも、行く理由にもならない
+# speaker: enemy
+……それはそれで、困るのよ
+# speaker: narrator
+ラナは顔を上げて、{heroine_name}を見た。
+# speaker: enemy
+あなた、さっきから二回言ったわね。どっちでも、って
+# speaker: heroine
+# emotion: surprised
+え……
+# speaker: enemy
+わたしがモナに言ったのと、同じ言葉。……言われたほうは、どっちでもよくないのよ。あの子の顔を見て、やっと分かった
+# speaker: narrator
+責める声ではなかった。自分に言っているような声だった。そのぶん、まっすぐ届いた。
+# speaker: narrator
+{heroine_name}は何か言いかけて、口を閉じた。指先が、鞄の紐をきつく握っている。
+# speaker: narrator
+それから彼女は、ラナではなく、こちらのほうへ向き直った。
+# speaker: heroine
+# emotion: serious
+……塔の話、ほんとは先に聞きたかった。井戸にも、ほんとは来たかった
+# speaker: heroine
+どっちでも、じゃなかったの。……今さらだけど
+# speaker: narrator
+言い終えると、{heroine_name}は井戸の縁へ二歩進み、両手を縁について、まっすぐ中をのぞきこんだ。
+# speaker: narrator
+暗い水の、ずっと下。丸い空の切れはしと、そこに乗った顔が一つ。
+# speaker: heroine
+# reaction: heroine,exasperated,sweat
+……わたしの顔でした。思ったより、困った顔
+# speaker: enemy
+自分の顔！
+# speaker: narrator
+ラナは噴き出した。中庭の格子窓に、笑い声が跳ね返った。笑いながら、携帯を取り出していた。
+# speaker: enemy
+……わたしがのぞいても、たぶん、同じ顔が映るわね。困った顔
+# speaker: narrator
+画面を押す指は、今度は迷わなかった。呼び出しの音が、二回、三回。
+# speaker: enemy
+モナ？　……うん、わたし。今どこ。……搭乗口？　もう？
+# speaker: enemy
+待って、切らないで、二十秒でいいから。……あのね、先週の、あれ。どっちでもよくなかった。全然、よくなかった
+# speaker: enemy
+行かないでって意味じゃないの。行ってほしいの。でも、どっちでもよくないの。……分かる？　分からないわよね、わたしも今分かったんだから
+# speaker: narrator
+電話の向こうで、何か放送が鳴ったらしい。ラナは早口のまま、もう一度、頭から言い直した。三回目は、さすがに短かった。
+# speaker: enemy
+……どっちでもよくない！　以上！
+# speaker: narrator
+電話が切れた。ラナは画面を見つめて、それから空を見上げた。返事は、たぶん、飛行機が着いてから。
+# speaker: enemy
+二十秒で、三回。……あの子、きっと笑ってる
+# speaker: narrator
+# leave: enemy
+ラナは片手を挙げて、こちらに背を向けた。家の階段を、一段とばしで下りていく。早口は、少しも直っていなかった。
+# speaker: narrator
+中庭に、二人と井戸だけが残った。{heroine_name}は、まだ井戸の縁に手をついている。
+* [「さっきの、言ってくれてよかった」 # option: ask]
+    # set: eg_cairo_rana_called
+    # rel: trust +1
+    # speaker: heroine
+    # emotion: shy
+    ……うん。言ったら、思ったより、すっきりした。ちょっと恥ずかしいけど
+* [「ラナさん、走ってたね」 # option: soothe]
+    # set: eg_cairo_rana_called
+    # speaker: heroine
+    # emotion: smile
+    うん。空港には、もう間に合わないのにね。……でも、走りたくなるの、分かる
+* [「次は、先に聞くよ」 # option: tease]
+    # set: eg_cairo_rana_called
+    # rel: spark +1
+    # speaker: heroine
+    # reaction: heroine,teasing,music
+    聞かなくていい。……今度は、聞かれる前に言うから
+-
+# speaker: narrator
+彼女は井戸の縁から手を離して、一歩さがった。それから、片足ずつ、そっと石から浮かせた。
+# speaker: heroine
+# reaction: heroine,teasing,music
+……足の裏、まだ熱い。さっきの中庭の
+-> END
+
+// 主張（手がかり帳の「主張」に出る）。選択肢・クイズ・推理の呼び口は書けない。
+=== eg_cairo_special_c_ibn_tulun_claim ===
+# background: eg_bg_cairo_ibn_tulun
+# speaker: enemy
+この井戸は、恋人どうしが顔を見るために作られたの。そういう井戸なのよ
+# speaker: enemy
+だから、恋人でもないわたしがのぞいても、何も映らない。友だちのことなんて、井戸にも分からない。……行かない理由は、それで十分
+->->
+
+// ───── 会話（時点：イブン・トゥールーンの訪問の後。設計 6章の eg_cairo_ibn_tulun_minaret）。
+// 推理クイズの後に一度だけ。彼女が自分から「上ってみたい」と言う（推理クイズの「どっちでも」を受ける）。
+// らせんの塔に上り、帰りに隣の家の井戸を二人でのぞく。何が見えたかは書かない。恋の段階で距離の書き方だけ変える。
+// 土地の事実を言わないので # sources: none。効果はない。
+=== eg_cairo_ibn_tulun_minaret ===
+# scene: talk
+# title: らせんの塔と、井戸
+# at: visit cairo_ibn_tulun
+# priority: +1
+# when: battle eg_cairo_special_c_ibn_tulun
+# sources: none
+# background: eg_bg_cairo_ibn_tulun
+# speaker: narrator
+モスクの中庭へ戻ると、塔の外の階段に、まだ日が当たっていた。
+# speaker: heroine
+ねえ。あの塔、上ってみたい
+# speaker: narrator
+# emotion: surprised
+こちらが誘うより先に、{heroine_name}が言った。言ってから、自分で少し驚いた顔をする。
+# speaker: heroine
+# emotion: smile
+……今の、『どっちでも』じゃなかったよね
+# speaker: narrator
+階段は、塔の外を回りながら上へ細くなっていく。
+-> eg_cairo_ibn_tulun_minaret_climb ->
+# speaker: narrator
+# term: eg_term_minaret
+一段ごとに、街が低くなった。屋根と屋根の向こうに、ミナレットがいくつも立っている。
+# speaker: heroine
+# emotion: happy
+わ……。上から見ると、カイロって、塔だらけなんだね
+# speaker: narrator
+上のほうは、風が強い。{heroine_name}は袖を押さえて、しばらく黙って街を見ていた。
+# speaker: heroine
+モナさん、もう飛んだかな
+# speaker: heroine
+# emotion: teasing
+……さっきの井戸。わたしの顔しか映らなかったの、ちょっと悔しい
+# speaker: heroine
+だから、帰りに、もう一回のぞいていかない？　今度は、一人じゃなくて
+* [「一緒にのぞこう」 # option: together]
+    # speaker: heroine
+    # emotion: smile
+    うん。一緒に
+* [「先にのぞいていいよ」 # option: you_first]
+    # speaker: heroine
+    ううん。一人でのぞくのは、もうやったから
+-
+# speaker: narrator
+帰りぎわ、隣の家の中庭に寄った。井戸の縁に、二人で並んで身をかがめる。
+{ cond("stage >= 3"):
+    # speaker: narrator
+    # stand: close
+    肩が、もう少しで触れそうな近さだった。水面が揺れて、二つの影が一つに重なる。
+- else:
+    # speaker: narrator
+    肩と肩のあいだに、こぶし一つ分のすきま。水面に、二つの影が並んだ。
+}
+# speaker: narrator
+# quiet: line
+何が見えたかを、{heroine_name}は言わなかった。こちらも、言わなかった。
+# speaker: heroine
+# emotion: teasing
+……内緒
+-> END
+
+// ───── らせん階段を上る所（2026-11-30）。ミニゲーム「らせん階段を上る」（# minigame: minaret_climb）。
+// 彼女が先に立ち、主人公は一段うしろ。彼女の足どりに合わせて上る。風が来て彼女が壁に手をつくとき、角で止まるときは押さない。
+// 噛み合いの選択ではない（手伝いの knot の、場面の中の遊び）。結果の選択肢に関係値は付けない（docs/13 4.4）。
+// どの結果でも、「一段ごとに、街が低くなった」へ戻る（変わるのは、その前の数行だけ）。おまかせは in_step。
+=== eg_cairo_ibn_tulun_minaret_climb ===
+# speaker: narrator
+{heroine_name}が先に立ち、こちらは一段うしろ。階段の内側は、手すりのない壁だった。
+# speaker: heroine
+# emotion: smile
+先に行くね。……足音、聞いててよ
+# speaker: narrator
+# minigame: minaret_climb auto in_step
+石の段に、{heroine_name}の足が、とん、と着いた。
+* [階段：彼女の足どりに合わせて、一段ずつ上った # option: in_step]
+    # speaker: narrator
+    彼女の足が着くのと同じ拍で、こちらの足も段を踏んだ。二人分の足音が、塔の壁で一つになって返ってくる。
+    # speaker: heroine
+    # emotion: teasing
+    今の、そろってたね。……そろえようとしたの、気づいた？
+* [階段：風に足を止められて、遅れた # option: paused]
+    # speaker: narrator
+    途中で、強い風が壁をなでていった。{heroine_name}は壁に手をつき、こちらも足を止める。
+    # speaker: narrator
+    風が過ぎるのを待って、二人はまた段に足をかけた。
+    # speaker: heroine
+    # emotion: surprised
+    急に来るんだね、風。……手すり、なかったの、忘れてた
+* [階段：遅れて、彼女が先に上で待っていた # option: she_waited]
+    # speaker: narrator
+    風と角で足が遅れた。気づくと、{heroine_name}は上の段で壁にもたれて、こちらを見下ろしていた。
+    # speaker: heroine
+    # emotion: teasing
+    ゆっくりでいいよ。……わたし、先に景色を見ちゃった
+-
+->->

@@ -38,7 +38,7 @@ describe("encounter build integration", () => {
     await changeCatalogEntry(fixture, "encounters/catalog.json", "items", "blue_pick", (item) => {
       item.iconPath = "assets/items/missing.svg";
     });
-    await expect(buildContent(fixture, false)).rejects.toThrow("encounter item blue_pick: Missing public file: assets/items/missing.svg (searched public/ and content/journeys/milano/public/)");
+    await expect(buildContent(fixture, false)).rejects.toThrow("encounter item blue_pick: Missing public file: assets/items/missing.svg (searched public/ and journeys/milano/content/public/)");
   }, 120000);
 
   it("rejects an unknown item referenced in encounter Ink", async () => {
@@ -69,25 +69,25 @@ describe("encounter build integration", () => {
     // Register an actual second city, so this exercises a cross-city item
     // reference rather than merely an unknown-city error. It is still being
     // made (prototype): a complete city would need its own episodes and finale.
-    const cityFile = path.join(fixture, "content/journeys/milano/cities/milano.json");
+    const cityFile = path.join(fixture, "journeys/milano/content/cities/milano.json");
     const city = JSON.parse(await readFile(cityFile, "utf8"));
-    await writeFile(path.join(fixture, "content/journeys/milano/cities/fixture_city.json"), JSON.stringify({
+    await writeFile(path.join(fixture, "journeys/milano/content/cities/fixture_city.json"), JSON.stringify({
       ...city, id: "fixture_city", nameJa: "試験都市", landmarkIdsPlanned: [], productionStatus: "prototype",
     }));
-    const journeyFile = path.join(fixture, "content/journeys/milano/manifest.json");
+    const journeyFile = path.join(fixture, "journeys/milano/content/manifest.json");
     const journeyManifest = JSON.parse(await readFile(journeyFile, "utf8"));
     journeyManifest.cities.push({ id: "fixture_city", nameJa: "試験都市" });
     await writeFile(journeyFile, JSON.stringify(journeyManifest));
-    const travel = JSON.parse(await readFile(path.join(fixture, "content/journeys/milano/travel/milano.json"), "utf8"));
+    const travel = JSON.parse(await readFile(path.join(fixture, "journeys/milano/content/travel/milano.json"), "utf8"));
     const hotel = travel.places.find((place: { id: string }) => place.id === "p_hotel");
     const samePlaceRoute = travel.routes.find((route: { fromPlaceId: string; toPlaceId: string; mode: string }) =>
       route.fromPlaceId === "p_hotel" && route.toPlaceId === "p_hotel" && route.mode === "walk");
-    await writeFile(path.join(fixture, "content/journeys/milano/travel/fixture_city.json"), JSON.stringify({
+    await writeFile(path.join(fixture, "journeys/milano/content/travel/fixture_city.json"), JSON.stringify({
       cityId: "fixture_city", places: [{ ...hotel, id: "fixture_hotel", cityId: "fixture_city", landmarkIds: [], destinationIds: [] }],
       routes: [{ ...samePlaceRoute, fromPlaceId: "fixture_hotel", toPlaceId: "fixture_hotel" }], events: [],
     }));
-    const settings = JSON.parse(await readFile(path.join(fixture, "content/journeys/milano/travel/milano-settings.json"), "utf8"));
-    await writeFile(path.join(fixture, "content/journeys/milano/travel/fixture_city-settings.json"), JSON.stringify({ ...settings, hotelPlaceId: "fixture_hotel" }));
+    const settings = JSON.parse(await readFile(path.join(fixture, "journeys/milano/content/travel/milano-settings.json"), "utf8"));
+    await writeFile(path.join(fixture, "journeys/milano/content/travel/fixture_city-settings.json"), JSON.stringify({ ...settings, hotelPlaceId: "fixture_hotel" }));
     const storyFile = await addCatalogWishToContent(fixture);
     await writeFile(storyFile, withItemQuery(await readFile(storyFile, "utf8"), "foreign_item"));
     await expect(buildContent(fixture, false)).rejects.toThrow(`Encounter story item city mismatch: ${PICK_STORY}/foreign_item`);

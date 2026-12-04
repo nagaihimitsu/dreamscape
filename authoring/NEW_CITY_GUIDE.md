@@ -12,8 +12,8 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 
 | 書き方 | 意味 |
 | --- | --- |
-| `<旅行編>` | `content/journeys/<旅行編ID>/`（ゲームが読むデータ） |
-| `<制作資料>` | `authoring/journeys/<旅行編ID>/`（ゲームは読まない。調査・下書き・元の絵） |
+| `<旅行編>` | `journeys/<旅行編ID>/content/`（ゲームが読むデータ） |
+| `<制作資料>` | `journeys/<旅行編ID>/authoring/`（ゲームは読まない。調査・下書き・元の絵） |
 | `<頭>` | `<接頭辞>_<都市ID>`（例 `gt_delhi`）。会話・クイズの名前の頭（[IDの付け方](../docs/02_TECH_ARCHITECTURE.md#idの付け方)） |
 | 止まる | `npm run content:build` がエラーで生成を止める |
 | 注意 | `npm run content:build` が警告を出す（生成は止めない。一覧は `-- --verbose`） |
@@ -41,11 +41,11 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 - 旅行編の設定は全都市に効きます。次の点に気をつけます。
   - 乗り物：`transportModes` は旅行編ごとに徒歩のほかに2つまでです。新しい都市はその中から使います。インド編ならオートリキシャ（`auto_rickshaw`）と地下鉄（`metro`）です。3つ目を足すと止まります。都市ごとに乗り物を変える仕組みはまだありません。
   - 件数：`cityPlan` の `mainTourismCount`（本筋の観光の数。フィナーレと観光地の推理クイズは数えない）と `dateCount`（行き先のある通常デートの数）は、都市ごとの数を書かない都市の数です。都市ごとに変えるときは、`manifest.json` の `cities` のその都市の行に `mainTourismCount`・`dateCount` を書きます（片方だけでもよい。2026-11-29のユーザー判断。例：`{ "id": "luxor", "nameJa": "ルクソール", "mainTourismCount": 2, "dateCount": 2 }`）。地図の出来事の数がその都市の数と違うと、`journey:readiness` が `event_count_mismatch` を出し、`journey:release` が止まります。インド編はどの都市も本筋4件・デート6件です。`lodgingCost` は全都市で同じです（違うと止まる）。
-  - 予算：`initialBudget` は旅全体の残高です。都市が増えると、いちばん安く回るのに要る額も増えます。インド編は `tests/journeys/golden_triangle/budget.test.ts` が全都市の合計を確かめるので、予算を見直します（手順21）。
+  - 予算：`initialBudget` は旅全体の残高です。都市が増えると、いちばん安く回るのに要る額も増えます。インド編は `journeys/golden_triangle/tests/budget.test.ts` が全都市の合計を確かめるので、予算を見直します（手順21）。
   - 都市の移り方：インド編は `cityTransition: "manual"` です（2026-11-29のユーザー判断）。都市をクリアしてエピローグを読み終えると、街歩きに「…へ出発」が出て、遊ぶ人が押したときに次の都市へ移ります。エピローグを読んだ後も、その都市で残りのデートや観光を続けられます。
   - オープニングムービーとタイトルの絵は旅行編に1つだけです。新しい都市には作りません。代わりに都市の到着（ロゴと到着の会話）を作ります。
 - 公開中の旅行編では、公開済みのIDを変えません。交通費を上げる・経路をなくすときは、セーブの版を上げます（[データ契約のセーブの版](../docs/07_DATA_AND_TESTS.md#セーブの版)）。
-- その旅行編の単体テスト（`tests/journeys/<旅行編ID>/`）と共通のテストが都市の数や都市名・予算を前提にしていれば直します（例：`src/content/journeys.test.ts` はインド編の都市の並び・予算・`cityPlan` を確かめる）。
+- その旅行編の単体テスト（`journeys/<旅行編ID>/tests/`）と共通のテストが都市の数や都市名・予算を前提にしていれば直します（例：`src/content/journeys.test.ts` はインド編の都市の並び・予算・`cityPlan` を確かめる）。
 - 公開は `npm run journey:release -- --check --journey <旅行編ID> --through <新しい都市ID>` からです。公開済みの都市は書き直さず、新しい都市まで順に反映します（手順23）。
 
 ### B. 新しい旅行編の最初の都市（journey:new）
@@ -97,7 +97,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 | BGM・環境音・効果音 | `public/assets/bgm/`・`ambience/`・`se/`、`presentation/music.json`・`ambience.json`・`sounds.json` | 仕上げ |
 | 台詞の声 | `<旅行編>/public/assets/voice/<ID>.mp3`、`manifest.json` の `voiceCredits` | 仕上げ |
 | 地点の紹介文・彼女のひと言・夜の一言 | `travel/<都市ID>.json` の `descriptionJa`・`heroineLinesJa`・`nightLinesJa` | 仕上げ |
-| 旅行編のテスト | `tests/journeys/<旅行編ID>/` | 予算のテストを置くことを勧める（手順21） |
+| 旅行編のテスト | `journeys/<旅行編ID>/tests/` | 予算のテストを置くことを勧める（手順21） |
 
 ## 2. 作る順番
 
@@ -163,7 +163,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 - 守る決まり：
   - 本筋・フィナーレは実在する著名な観光地。推理クイズは観光地の訪問のほか、駅など場面の時点の中にも置ける（[AGENTS.md の「観光と学習」](../AGENTS.md)）。
   - 観察は任意です。観察を入れるか、案内・観察・クイズをどの順にするかは、場所ごとに決めます（`tourism/catalog.json` の `observation: false`・`order`）。
-  - ゲームの行動は9:00〜21:00、夜は18:00からです。フィナーレはその地点の営業時間内に始まります。夜の場面は、物語の中で時間を進めてから描きます（[インド編改稿の設計](journeys/golden_triangle/drafts/SCENARIO_REWRITE.md)の7章）。
+  - ゲームの行動は9:00〜21:00、夜は18:00からです。フィナーレはその地点の営業時間内に始まります。夜の場面は、物語の中で時間を進めてから描きます（[インド編改稿の設計](../journeys/golden_triangle/authoring/drafts/SCENARIO_REWRITE.md)の7章）。
   - ツアーでだけ行く遠い地点（`"access": "tour"`）も作れます（[CONTENT_GUIDE のツアー](CONTENT_GUIDE.md#ツアー決まった行程の日帰り)）。
 - 確かめ方と終わりの目安：一覧のどの行にも役目がある。推理クイズの主舞台が重ならない。この段階を確かめるコマンドはありません（台本の点検で見る）。
 - インド編では：デリーは本筋がレッド・フォート、クトゥブ・ミナール、フマユーン廟、ジャーマー・マスジド。推理クイズBは、デリーを発つ日のニューデリー駅（場面の時点に置いた `gt_delhi_special_station_battle`）。Cはない。アーグラのフィナーレはタージ・マハル、ジャイプールはハワー・マハル（物語に合わせて地点を移した）。観光地に置いた推理クイズの例はミラノ編（Bはスカラ座、Cはブレラ）。
@@ -191,7 +191,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
   - `npm run content:build` の注意：徒歩の経路がなく、ほかの経路もないか逆向きにだけ徒歩がある向き、出典のない経路、どの都市も使わない乗り物（`unusedTransportModes`）。
   - Debug で制作中の都市の地図と交通を見る：`/?debug&city=<都市ID>&scene=map`。
   - 終わりの目安：「特定できず」が0件。どの地点にも徒歩か借りない乗り物で行けて、21時までに宿へ帰れる。
-- インド編では：徒歩・オートリキシャ・地下鉄（2026-11-09 に切り替え。セーブ v15）。デリーのオートの運賃はデリー政府の告示から計算した。調査は [交通の調査記録](journeys/golden_triangle/research/golden-triangle-transport-20261107/README.md)、台帳は `travel/delhi-transit.json`。
+- インド編では：徒歩・オートリキシャ・地下鉄（2026-11-09 に切り替え。セーブ v15）。デリーのオートの運賃はデリー政府の告示から計算した。調査は [交通の調査記録](../journeys/golden_triangle/authoring/research/golden-triangle-transport-20261107/README.md)、台帳は `travel/delhi-transit.json`。
 
 ### 手順4. 調べて出典を記録する
 
@@ -215,7 +215,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 
 - 守る決まり：出典や確認日を捏造しない。未確認なら未確認と書く。事実・解釈・仮説・伝説を分ける。材料・寸法・年号・名前だけの暗記を主題にしない（[AGENTS.md](../AGENTS.md)）。開けなかったページ、検索結果に出ただけの数字は出典にしない（CONTENT_GUIDE のツアーの項）。
 - 確かめ方と終わりの目安：事実の正しさを確かめるコマンドはありません（人が資料の該当箇所を読む）。`content:build` は出典の形と、`claimJa` などの日本語の欄に日本語があるか（注意）を見ます。終わりの目安は、作る予定のクイズ・小話のどれにも、確かめた出典がある。引っかかりやすい所は[調べものの落とし穴集](RESEARCH_PITFALLS.md)。
-- インド編では：最初に地点・交通・入場料・画像の調査をまとめ（[全調査統合版](journeys/golden_triangle/research/golden-triangle-all-research-20261103/README.md)）、出典の優先順位も記録した。
+- インド編では：最初に地点・交通・入場料・画像の調査をまとめ（[全調査統合版](../journeys/golden_triangle/authoring/research/golden-triangle-all-research-20261103/README.md)）、出典の優先順位も記録した。
 
 ### 手順5. 観光写真を選び、権利を確かめる
 
@@ -285,7 +285,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
   - エピローグを始める時を作者が決めるか（どこかに `then: epilogue` を書くと、ゲームは自分ではエピローグを始めない）。
 - 守る決まり：告白の成否は関係の状態で決まり、乱数で変えない。関係の値は遊ぶ人に見せない。物語全体で正解を1つに決めない（[恋愛システム](../docs/03_ROMANCE_SYSTEM.md)）。到着の日とフィナーレの日は別の日になりうるので、「今朝」などで結び付けない。
 - 確かめ方と終わりの目安：コマンドはありません。各回について「なぜこの人がここにいるか」「何が変わって終わるか」が書けている。
-- インド編では：[インド編改稿の設計](journeys/golden_triangle/drafts/SCENARIO_REWRITE.md)に、旧稿の反省、面白さの条件、3都市の骨格、各回の設計、クイズの型、執筆上の制約をまとめた。
+- インド編では：[インド編改稿の設計](../journeys/golden_triangle/authoring/drafts/SCENARIO_REWRITE.md)に、旧稿の反省、面白さの条件、3都市の骨格、各回の設計、クイズの型、執筆上の制約をまとめた。
 
 ### 手順9. クイズを作る（英文・和訳・単語）
 
@@ -397,14 +397,14 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
   - `narrative.json` は初めの登録の入力です。公開後に直しても自動では反映されません。公開後の変更はカタログと都市データを直接直します。
 - 守る決まり：IDに接頭辞を付ける（ないと注意）。公開済みの都市は書き直さない。
 - 確かめ方と終わりの目安：`journey:release --check` が通る。`npm run journey:readiness -- --journey <旅行編ID>` で、この都市の問題がない（準備中であることだけが残る）。
-- インド編では：`india:scaffold`・`india:release` は `--journey golden_triangle` を付けた同じコマンドの別名。デリー、アーグラ、ジャイプールの順に登録した（[制作補助](journeys/golden_triangle/scaffold/README.md)、[完成確認と公開](journeys/golden_triangle/drafts/RELEASE_GATE.md)）。
+- インド編では：`india:scaffold`・`india:release` は `--journey golden_triangle` を付けた同じコマンドの別名。デリー、アーグラ、ジャイプールの順に登録した（[制作補助](../journeys/golden_triangle/authoring/scaffold/README.md)、[完成確認と公開](../journeys/golden_triangle/authoring/drafts/RELEASE_GATE.md)）。
 
 ### 手順13. 背景・移動画面・タイトルの絵
 
 - 目的と前に要るもの：会話の背景、街歩きの背景、地点の写真札、品物のアイコン、タイトルの絵（場合Bだけ）を整える。写真は手順5の後。描いた絵は手順2の後ならいつでも頼める。
 - 作るもの：会話の背景は `romance/presentation.json`（写真 `imageAssetId`、描いた絵 `imagePath`）、街歩きは都市ファイルの `backdropImagePath` か `backdropAssetId`（どちらか一方）、地点の写真札は `travel/<都市ID>.json` の `photoAssetId`（宿はこの欄だけ）、「待機」「ツアー」の札は `travel/<都市ID>-settings.json` の `waitPhotoAssetId`・`tourPhotoAssetId`、店の札は `shop/catalog.json` の `photoAssetId`、品物は `iconPath`、タイトルは `manifest.json` の `titleArt`。
 - 描いた絵の頼み方・大きさ・受け取り方（WebP、自作の絵の一覧 `own-artwork.json`）：[発注マニュアル](ORDERING_MANUAL.md#5-絵の依頼書)の5〜7章。確かめ方：`npm run content:build` と、スマートフォンの幅で街歩きと会話の画面を見る。
-- インド編では：3都市の移動画面の背景を自作の絵にした（#57。元のJPEGは `authoring/journeys/golden_triangle/backdrops/`）。
+- インド編では：3都市の移動画面の背景を自作の絵にした（#57。元のJPEGは `journeys/golden_triangle/authoring/backdrops/`）。
 
 ### 手順14. 立ち絵と大きさ
 
@@ -478,9 +478,9 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 - 動き：「旅をはじめる」で全画面に流れ、終わる（「スキップ」・Esc）と旅が始まる。セーブに何も残さない。Debug では流さない。
 - 守る決まり：映像・音楽の権利を確かめる。ムービーの中の写真・音楽などは、`openingMovie.credits` に1件ずつ書く（何か・作品の名前・作者・ライセンスとそのページ・確かめた日・元の作品のページ・作者が求めるクレジット・ムービーのために変えたところ）。「出典・権利の一覧」の「オープニングムービー」に出る。素材は自作・CC0・パブリックドメイン・CC BY のものを使う（ほかのライセンスは注意が出る）。作り直せるように、元のファイルを `<制作資料>/movies/` に残す。場合A（都市を足す）では作らない。代わりに到着の場面（`# at: arrive <都市ID>` と到着の会話）を作る。
 - 確かめ方と終わりの目安：`npm run content:build`（ファイルがないと止まる。CC BY・CC0・パブリックドメインでないライセンス、名前とページの食い違い、`credits` がないことは注意が出る）。E2E は `ops.beginJourney` がムービーを飛ばす。実機で音が出るか見る（ブラウザが音を拒むと消音で流れ、「音を出す」が出る）。
-- インド編では：`assets/movies/gt_opening.mp4`（15秒。#108）。写真8枚と音楽1曲を `credits` に書いている。コードで作った動画で、元のファイルと作り直し方は [movies/opening/](journeys/golden_triangle/movies/opening/README.md)。
-- エジプト編では：`assets/movies/eg_opening.mp4`（15秒。#490 で元を作り、写真がそろってから入れた）。写真7枚と音楽1曲を `credits` に書いている。インド編と同じくコードで作り、今のデザインの決まり（白と灰色、すりガラス）に合わせた。夜のナイルの灯りは写真ではなく計算で描き、全編を立体のカメラで飛ぶ（光の立体のピラミッドも建つ。4.27MB）。元のファイルは [movies/opening/](journeys/egypt/movies/opening/README.md)。
-- ミラノ編では：`assets/movies/milano_opening.mp4`（15秒）。写真7枚と音楽1曲を `credits` に書いている。インド・エジプト編と同じくコードで作ったが、地図を使わず、全編を1つの透視図（線がすべて『最後の晩餐』の消失点に集まる広間）として描いた。白と灰色だけで、色は写真の色。元のファイルは [movies/opening/](journeys/milano/movies/opening/README.md)。
+- インド編では：`assets/movies/gt_opening.mp4`（15秒。#108）。写真8枚と音楽1曲を `credits` に書いている。コードで作った動画で、元のファイルと作り直し方は [movies/opening/](../journeys/golden_triangle/authoring/movies/opening/README.md)。
+- エジプト編では：`assets/movies/eg_opening.mp4`（15秒。#490 で元を作り、写真がそろってから入れた）。写真7枚と音楽1曲を `credits` に書いている。インド編と同じくコードで作り、今のデザインの決まり（白と灰色、すりガラス）に合わせた。夜のナイルの灯りは写真ではなく計算で描き、全編を立体のカメラで飛ぶ（光の立体のピラミッドも建つ。4.27MB）。元のファイルは [movies/opening/](../journeys/egypt/authoring/movies/opening/README.md)。
+- ミラノ編では：`assets/movies/milano_opening.mp4`（15秒）。写真7枚と音楽1曲を `credits` に書いている。インド・エジプト編と同じくコードで作ったが、地図を使わず、全編を1つの透視図（線がすべて『最後の晩餐』の消失点に集まる広間）として描いた。白と灰色だけで、色は写真の色。元のファイルは [movies/opening/](../journeys/milano/authoring/movies/opening/README.md)。
 
 ### 手順21. バランスを調整する
 
@@ -489,7 +489,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 - 作るもの・見るもの：
   - `npm run balance:report -- --journey <旅行編ID> --out <ファイル>`：都市ごとのお金・関係値の出入りの表（先に `npm run content:build`。何も検査しない）。
   - 直す所：`initialBudget`、出来事の `admissionCost`、経路の `cost`、ツアーの `price`、場面の `# money:`・`# on_done: money`。
-  - 予算のテスト：いちばん安く回れば本筋を最後まで遊べることを、`tests/journeys/<旅行編ID>/budget.test.ts` で確かめる（インド編の `tests/journeys/golden_triangle/budget.test.ts` を手本に）。
+  - 予算のテスト：いちばん安く回れば本筋を最後まで遊べることを、`journeys/<旅行編ID>/tests/budget.test.ts` で確かめる（インド編の `journeys/golden_triangle/tests/budget.test.ts` を手本に）。
 - 数字の出し方（時刻表データと丸め方、運賃の式、資料のない値と期限のある値、予算の案の立て方）は [旅の数字の決め方](NUMBERS_GUIDE.md)。
 - 守る決まり：旅のクリアにお金を関わらせず、お金が足りずに旅を続けられなくなる作りにはしない（2026-12-03 のユーザー判断。開始の旅行予算は日本円で10万円ほど）。いちばん安く回れば本筋を最後まで遊べることはテストで守る（[AGENTS.md の第一原則](../AGENTS.md)）。公開中の旅行編で交通費を上げる・経路をなくすときはセーブの版を上げる。
 - 確かめ方と終わりの目安：予算のテストが通る。`content:build` の「お金で詰むおそれ」の注意を読み、残すかを決める。
@@ -510,7 +510,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 | 交通 | `npm run journey:transit -- --journey <旅行編ID>` | 判断の数、徒歩の経路がない向き |
 | 場面の並び | `npm run journey:readthrough -- --journey <旅行編ID>` | 点検のための読み物 |
 | 探索 | `npm run test:walk` | 公開中の全旅行編を種付きで歩く。`manifest.json` の2つ目からの都市は、制作中でも開始地点になる（場合Aでは、新しい都市が `complete` になるまで止まる。コードから読んだもので、動かしてはまだ確かめていない）。その都市をクリアしてエピローグを読み、都市を出られるか |
-| 単体テスト | `npm run test:quick`、`tests/journeys/<旅行編ID>/` のテスト | 予算のテストなど |
+| 単体テスト | `npm run test:quick`、`journeys/<旅行編ID>/tests/` のテスト | 予算のテストなど |
 | 画面 | Debug 起動URL | 320・360・390px |
 | 通常の保存と再開 | 通常の操作で遊ぶ（Debug は代わりにならない） | 都市の途中でのセーブ・ロード、前の都市からの移り |
 
@@ -529,7 +529,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
   4. コミットして PR を出す（PR の CI は本番ビルド）。`main` へ入ると `pages.yml` が GitHub Pages へ公開する。
 - 守る決まり：`status` を手で書き換えない。公開後はIDを変えない。料金の出典に有効期限があるものは、公開の前に確かめ直す。
 - 確かめ方と終わりの目安：公開版で、新しい旅（場合B）か前の都市からの移り（場合A）を通常の操作で遊べる。
-- インド編では：[完成確認と公開](journeys/golden_triangle/drafts/RELEASE_GATE.md)の手順で、デリー → アーグラ → ジャイプールの順に反映した。
+- インド編では：[完成確認と公開](../journeys/golden_triangle/authoring/drafts/RELEASE_GATE.md)の手順で、デリー → アーグラ → ジャイプールの順に反映した。
 
 ## 3. 同時に進める
 
@@ -689,7 +689,7 @@ Git の履歴（`git log origin/main`）から、ゴールデントライアン�
 ### 調整と確認
 
 - [ ] `balance:report` を見て、予算・運賃を決めた
-- [ ] いちばん安く回れば本筋を最後まで遊べることを、`tests/journeys/<旅行編ID>/` のテストで確かめた
+- [ ] いちばん安く回れば本筋を最後まで遊べることを、`journeys/<旅行編ID>/tests/` のテストで確かめた
 - [ ] `npm run content:build` が通り、注意を読んだ
 - [ ] 公開の状態にした後、`npm run test:walk` で新しい都市をクリアし、エピローグを読み、都市を出られる
 - [ ] 320・360・390px の画面で見た。通常の操作でセーブ・ロードした

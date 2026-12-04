@@ -1,8 +1,8 @@
 import { copyFile, cp, mkdir, readFile, readdir, rm, symlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { ownArtworkCatalogSchema, type OwnArtworkCatalog } from "./own-artwork-schema";
-import type { MergedKind } from "../../scripts/content-layout";
-import { loadContentSources, publicRoots, storyFile } from "../../scripts/content-sources";
+import { journeyDirectory, type MergedKind } from "../../scripts/content-layout";
+import { journeyFolderIds, loadContentSources, publicRoots, storyFile } from "../../scripts/content-sources";
 import { OWN_ARTWORK_KIND } from "../../scripts/image-rights";
 import { copyVoiceRecords } from "../../scripts/voice-records";
 
@@ -10,7 +10,7 @@ import { copyVoiceRecords } from "../../scripts/voice-records";
  * Build an isolated fixture for tests of content.
  * Image-specific tests can register their own images in this fixture.
  *
- * The images of the journeys (`content/journeys/<journeyId>/public/`, most of
+ * The images of the journeys (`journeys/<journeyId>/content/public/`, most of
  * the repository's size) and of the characters (`public/assets/characters/`)
  * are not copied: their folders are real, but each file
  * is a symbolic link to the repository's file (a copy where links cannot be
@@ -19,7 +19,7 @@ import { copyVoiceRecords } from "../../scripts/voice-records";
  * repository; replace it with replaceFixtureFile. The unit test run checks
  * that no linked image changed (scripts/test-image-guard.ts).
  *
- * The sample journey (SAMPLE_JOURNEY_DIRECTORY) lives outside content/ and is
+ * The sample journey (SAMPLE_JOURNEY_DIRECTORY) lives outside content/ and journeys/ and is
  * never copied: a test that needs it copies the folder itself, to the place
  * its check is about.
  */
@@ -27,10 +27,10 @@ export async function prepareContentFixture(fixture: string): Promise<void> {
   const root = path.resolve(".");
   const characterAssets = path.join(root, "public/assets/characters");
   const journeyImages = new Set(publicRoots(root).filter((directory) => directory !== path.join(root, "public")));
-  await cp(path.join(root, "content"), path.join(fixture, "content"), {
-    recursive: true,
-    filter: (source) => !journeyImages.has(source),
-  });
+  // The shared content and each journey's content layer (journeys/<journeyId>/content/; not its drafts, tools or tests).
+  const layers = [path.join(root, "content"), ...journeyFolderIds(root).map((journeyId) => journeyDirectory(root, journeyId))];
+  for (const layer of layers)
+    await cp(layer, path.join(fixture, path.relative(root, layer)), { recursive: true, filter: (source) => !journeyImages.has(source) });
   for (const directory of journeyImages) await linkFiles(directory, path.join(fixture, path.relative(root, directory)));
   await cp(path.join(root, "public"), path.join(fixture, "public"), {
     recursive: true,
@@ -48,7 +48,7 @@ export async function prepareContentFixture(fixture: string): Promise<void> {
  * accepts a served image only when it is a credited tourism image or listed in
  * the own-artwork file of the layer that serves it. `layerDirectory` is the
  * layer's folder relative to the fixture (`content` for the root public/,
- * `content/journeys/<journeyId>` for that journey's public/); its file is
+ * `journeys/<journeyId>/content` for that journey's public/); its file is
  * created when the layer has none.
  */
 export async function registerOwnArtwork(fixture: string, layerDirectory: string, paths: readonly string[]): Promise<void> {
@@ -178,20 +178,20 @@ export const ONE_SCENE_DATE_EFFECTS = [
  * repository's file, so a test changes those in the fixture's files instead.
  */
 export async function oneSceneCafeDate(fixture: string): Promise<string> {
-  const file = "content/journeys/milano/stories/dates/milano_date_cafe.ink";
-  await mkdir(path.join(fixture, "content/journeys/milano/stories/dates"), { recursive: true });
+  const file = "journeys/milano/content/stories/dates/milano_date_cafe.ink";
+  await mkdir(path.join(fixture, "journeys/milano/content/stories/dates"), { recursive: true });
   await writeFile(path.join(fixture, file), await readFile(path.resolve(ONE_SCENE_DATE_FILE), "utf8"));
   await addMilanEffects(fixture, ONE_SCENE_DATE_EFFECTS);
   await changeCatalogEntry(fixture, "romance/date_catalog.json", "dates", "milano_cafe_01", (date: { storyId: string }) => {
     date.storyId = "dates/milano_date_cafe";
   });
-  const place = path.join(fixture, "content/journeys/milano/stories/places/milano_roastery.ink");
+  const place = path.join(fixture, "journeys/milano/content/stories/places/milano_roastery.ink");
   await writeFile(place, placeKnot(await readFile(place, "utf8"), "milano_cafe_01").without);
   return file;
 }
 
-/** Milan's effect catalog in a fixture (`content/journeys/milano/romance/effect_catalog.json`; Milan has none since 2026-11-13). */
-export const MILAN_EFFECTS_FILE = "content/journeys/milano/romance/effect_catalog.json";
+/** Milan's effect catalog in a fixture (`journeys/milano/content/romance/effect_catalog.json`; Milan has none since 2026-11-13). */
+export const MILAN_EFFECTS_FILE = "journeys/milano/content/romance/effect_catalog.json";
 
 /** Add effects to Milan's effect catalog in a fixture, making the file when Milan has none. */
 async function addMilanEffects(fixture: string, added: readonly object[]): Promise<void> {
@@ -226,14 +226,14 @@ export const ONE_SCENE_CONFESSION_EFFECTS = [
  * Returns the file (relative to the fixture). Change the effects in the fixture's MILAN_EFFECTS_FILE (the repository has none).
  */
 export async function oneSceneConfession(fixture: string): Promise<string> {
-  const file = "content/journeys/milano/stories/dates/milano_date_confession.ink";
-  await mkdir(path.join(fixture, "content/journeys/milano/stories/dates"), { recursive: true });
+  const file = "journeys/milano/content/stories/dates/milano_date_confession.ink";
+  await mkdir(path.join(fixture, "journeys/milano/content/stories/dates"), { recursive: true });
   await writeFile(path.join(fixture, file), await readFile(path.resolve(ONE_SCENE_CONFESSION_FILE), "utf8"));
   await addMilanEffects(fixture, ONE_SCENE_CONFESSION_EFFECTS);
   await changeCatalogEntry(fixture, "romance/date_catalog.json", "dates", "milano_confession_01", (date: { storyId: string }) => {
     date.storyId = "dates/milano_date_confession";
   });
-  const place = path.join(fixture, "content/journeys/milano/stories/places/milano_darsena.ink");
+  const place = path.join(fixture, "journeys/milano/content/stories/places/milano_darsena.ink");
   await writeFile(place, placeKnot(await readFile(place, "utf8"), "milano_confession_01").without);
   return file;
 }

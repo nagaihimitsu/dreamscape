@@ -11,9 +11,9 @@ try {
     const [id, filename] = args;
     const target = path.resolve(filename);
     const root = process.cwd();
-    for (const directory of ["content", "public"]) {
+    for (const directory of ["content", "journeys", "public"]) {
       const relative = path.relative(path.join(root, directory), target);
-      if (!relative.startsWith("..") && !path.isAbsolute(relative)) throw new Error("編集ファイルは content/ と public/ の外に保存してください。");
+      if (!relative.startsWith("..") && !path.isAbsolute(relative)) throw new Error("編集ファイルは content/・journeys/・public/ の外に保存してください。");
     }
     const bundle = command === "export" ? exportEditableCityBundle(root, id) : compactCityBundle(newCityBundle(root, id));
     try {

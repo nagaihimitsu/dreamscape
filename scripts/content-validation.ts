@@ -470,7 +470,7 @@ export function validateContent(sources: ContentSources,
   // The first available journey (manifest order) opens the title screen, a new
   // game and Debug; each available journey's starting city is checked below.
   if (!journeyCatalog.journeys.some((item) => item.status === "available"))
-    throw new Error('No available journey: at least one content/journeys/<journeyId>/manifest.json needs "status": "available"');
+    throw new Error('No available journey: at least one journeys/<journeyId>/content/manifest.json needs "status": "available"');
   for (const plannedJourney of journeyCatalog.journeys)
     checkTransportModeCount({ journey: plannedJourney, manifestFile: manifestFiles.get(plannedJourney.id) });
   for (const plannedJourney of journeyCatalog.journeys) {

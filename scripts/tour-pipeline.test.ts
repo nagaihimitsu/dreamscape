@@ -21,7 +21,7 @@ const tour = (id: string) => ({ schemaVersion: 1, id, cityId: "a_city", titleJa:
   offers: [{ id: "web", channel: "web", sellerJa: "予約サイト", price: 10, sources: [source] }] });
 const tree = (extra: Record<string, string | null> = {}) => contentSourcesFromTree(contentTreeFromFiles(root, {
   "content/romance/presentation.json": json({ schemaVersion: 1, backgrounds: { default_scene: {} }, memories: {} }),
-  "content/journeys/trip_a/manifest.json": manifest,
+  "journeys/trip_a/content/manifest.json": manifest,
   ...extra,
 }));
 
@@ -33,18 +33,18 @@ describe("tours in the content pipeline", () => {
   });
 
   it("reads each tour file of the journey folders with its layer and refuses one in the core layer", () => {
-    const sources = tree({ "content/journeys/trip_a/tours/trip_a_tour_fort.json": json(tour("trip_a_tour_fort")) });
-    expect(sources.tourFiles).toEqual([{ file: path.join(root, "content/journeys/trip_a/tours/trip_a_tour_fort.json"), layer: "trip_a",
+    const sources = tree({ "journeys/trip_a/content/tours/trip_a_tour_fort.json": json(tour("trip_a_tour_fort")) });
+    expect(sources.tourFiles).toEqual([{ file: path.join(root, "journeys/trip_a/content/tours/trip_a_tour_fort.json"), layer: "trip_a",
       id: "trip_a_tour_fort", data: tour("trip_a_tour_fort") }]);
     expect(parseTourFiles(sources).map((item) => item.tour)).toEqual([tour("trip_a_tour_fort")]);
     expect(() => tree({ "content/tours/core_tour.json": json(tour("core_tour")) })).toThrow("Unknown content file");
   });
 
   it("refuses a tour file named after another ID, a tour that breaks its schema and an ID used twice", () => {
-    expect(() => parseTourFiles(tree({ "content/journeys/trip_a/tours/other.json": json(tour("trip_a_tour_fort")) })))
-      .toThrow("ツアーのファイル名がツアーIDと違います（Tour file name differs from its id）: content/journeys/trip_a/tours/other.json");
-    expect(() => parseTourFiles(tree({ "content/journeys/trip_a/tours/trip_a_tour_fort.json": json({ ...tour("trip_a_tour_fort"), steps: [] }) })))
-      .toThrow("Invalid tour content/journeys/trip_a/tours/trip_a_tour_fort.json");
+    expect(() => parseTourFiles(tree({ "journeys/trip_a/content/tours/other.json": json(tour("trip_a_tour_fort")) })))
+      .toThrow("ツアーのファイル名がツアーIDと違います（Tour file name differs from its id）: journeys/trip_a/content/tours/other.json");
+    expect(() => parseTourFiles(tree({ "journeys/trip_a/content/tours/trip_a_tour_fort.json": json({ ...tour("trip_a_tour_fort"), steps: [] }) })))
+      .toThrow("Invalid tour journeys/trip_a/content/tours/trip_a_tour_fort.json");
     expect(() => parseTourFiles({ root, tourFiles: [
       { file: path.join(root, "a/x.json"), layer: "trip_a", id: "x", data: tour("x") },
       { file: path.join(root, "b/x.json"), layer: "trip_b", id: "x", data: tour("x") },

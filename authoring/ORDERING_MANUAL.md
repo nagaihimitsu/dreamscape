@@ -4,7 +4,7 @@
 
 - 元にしたのは、インド編（ゴールデントライアングル編）の発注です。声は 2026-11-12・13・15 の3回、絵は 2026-11-13 の依頼書（ミニゲームと会話の背景。リポジトリにはない）と 2026-11-16 の依頼書です。
 - 決まりの元は [AGENTS.md](../AGENTS.md) です。札の正確な書き方は [コンテンツ制作ガイド](CONTENT_GUIDE.md)、作る順番は [新しい都市を1つ足す手引き](NEW_CITY_GUIDE.md)（手順13〜15・18・19）にあります。この手引きと食い違うときは、そちらに従います。
-- 書き方は新しい都市の手引きと同じです：`<旅行編>` は `content/journeys/<旅行編ID>/`（ゲームが読む）、`<制作資料>` は `authoring/journeys/<旅行編ID>/`（ゲームは読まない）。
+- 書き方は新しい都市の手引きと同じです：`<旅行編>` は `journeys/<旅行編ID>/content/`（ゲームが読む）、`<制作資料>` は `journeys/<旅行編ID>/authoring/`（ゲームは読まない）。
 
 ## 目次
 
@@ -40,7 +40,7 @@
 渡した物は、渡したときのまま、旅行編の制作資料に日付で残します。後で台詞や絵を直したとき、何を頼んだかと照らし合わせるためです。
 
 ```text
-authoring/journeys/<旅行編ID>/
+journeys/<旅行編ID>/authoring/
   voice/
     README.md        … このフォルダの記録（渡した台本ごとの中身、届いた本数、付けなかった声）
     <日付>/          … 渡した声の台本（渡したときのまま）
@@ -57,7 +57,7 @@ authoring/journeys/<旅行編ID>/
 - 声のフォルダの名前は `YYYY-MM-DD` か、同じ日に別の台本を渡すときは `YYYY-MM-DD_<英小文字・数字>`（例 `2026-11-17_cast`）です。この形の名前で `entries.json` のあるものだけを、`voice:script`・`voice:changes`・`voice:tag` が「渡した台本」として読みます。名前の順でいちばん後ろが「最新の台本」です（`2026-11-17_cast` は `2026-11-17` より新しい）。`2026-11-15b` のような名前は読まれません。
 - 渡したら、そのフォルダかファイルをコミットします。渡した後は書き換えません。直したくなったら、次の発注に入れます。
 - ゲームと `content:build` は `art-requests/` を読みません。`voice/` は声のツールが読み、`content:build` も `recorded.json` を読みます（4.2）。
-- 例：[インド編の声の記録](journeys/golden_triangle/voice/README.md)、[インド編の絵の依頼の記録](journeys/golden_triangle/art-requests/README.md)。
+- 例：[インド編の声の記録](../journeys/golden_triangle/authoring/voice/README.md)、[インド編の絵の依頼の記録](../journeys/golden_triangle/authoring/art-requests/README.md)。
 
 ## 3. 声を頼む
 
@@ -99,7 +99,7 @@ ID は `voice:script` が付けます。手で付けません。
 - 字数を数える道具は、リポジトリにありません。`voice:script` の後に、まだ録音していない60字を超える行を次で出せます。
 
   ```sh
-  node -e 'const lines = require("./artifacts/voice/<旅行編ID>/entries.json"), rec = require("./authoring/journeys/<旅行編ID>/voice/recorded.json").clips; for (const l of lines) if (!rec[l.id] && [...l.text].length > 60) console.log([...l.text].length, l.id, l.text)'
+  node -e 'const lines = require("./artifacts/voice/<旅行編ID>/entries.json"), rec = require("./journeys/<旅行編ID>/authoring/voice/recorded.json").clips; for (const l of lines) if (!rec[l.id] && [...l.text].length > 60) console.log([...l.text].length, l.id, l.text)'
   ```
 
 - 例（2026-11-15）：前の台本でまだ録音していない、60字を超える15行を、「。」の所で2行ずつに分けて30行として頼みました。言葉は同じです。台本には「前の台本の1行を録るつもりで、2つのファイルに分けて録ってください」と書きました。
@@ -116,9 +116,9 @@ ID は `voice:script` が付けます。手で付けません。
 | `voice_guide.txt` | 声を作る人への説明書 | 最初の発注で作る。次からは「読み方は前の説明書と同じ」と書く |
 | `Aibishub.txt`・`voicevox.txt` | ヒロイン以外の人物の依頼書（依頼先ごと。3.6） | `cast.json` があるとき `voice:script` が書く。手で直さない |
 
-**依頼書には、声を作る人が録るのに要ることだけを書きます**（2026-11-27のユーザー判断：「いらないことばかり書いてる。読みにくい」）。なぜ足したか・ゲームの事情・ツールの話・使わなくなった ID の一覧は書きません（それは `voice/` の記録やコミットに残す）。ただし演技の指示は削りません。表情の名前（「ほほえみ」）だけでは足りないので（同じ日のユーザーの指摘）、前後の台本を読んで、場面を1〜2文と、ファイルごとにどう言うか（→ の行）を書きます。前に録った台詞を分けただけの録り直しは、「元」の声の ID と場面、その下に ID・台詞・演技の指示を並べます（[2026-11-27_split の例](journeys/golden_triangle/voice/2026-11-27_split/india_voice_batch.txt)）。
+**依頼書には、声を作る人が録るのに要ることだけを書きます**（2026-11-27のユーザー判断：「いらないことばかり書いてる。読みにくい」）。なぜ足したか・ゲームの事情・ツールの話・使わなくなった ID の一覧は書きません（それは `voice/` の記録やコミットに残す）。ただし演技の指示は削りません。表情の名前（「ほほえみ」）だけでは足りないので（同じ日のユーザーの指摘）、前後の台本を読んで、場面を1〜2文と、ファイルごとにどう言うか（→ の行）を書きます。前に録った台詞を分けただけの録り直しは、「元」の声の ID と場面、その下に ID・台詞・演技の指示を並べます（[2026-11-27_split の例](../journeys/golden_triangle/authoring/voice/2026-11-27_split/india_voice_batch.txt)）。
 
-新しい台詞を頼むときの台本（[2026-11-15 の例](journeys/golden_triangle/voice/2026-11-15/india_voice_batch.txt)）の形：
+新しい台詞を頼むときの台本（[2026-11-15 の例](../journeys/golden_triangle/authoring/voice/2026-11-15/india_voice_batch.txt)）の形：
 
 - 頭に、作った日、録る行の数と内訳（新しい行・文を直した行・分けた行・録り直し）、部ごとの中身と、なぜ足したか。
 - 読むのは「台詞：」の後ろだけ、ということ。ほかの欄は声の調子の手がかりで、読まない。
@@ -137,7 +137,7 @@ ID は `voice:script` が付けます。手で付けません。
 
 直した行には「前の文」の欄も足します。演出の札がある行には「演出」の欄が付きます。
 
-説明書（[2026-11-12 の例](journeys/golden_triangle/voice/2026-11-12/india_voice_guide.txt)）には、次を書きました。
+説明書（[2026-11-12 の例](../journeys/golden_triangle/authoring/voice/2026-11-12/india_voice_guide.txt)）には、次を書きました。
 
 - 収録する AI にそのまま貼れる、人物と声の指示文。
 - 台本の見方、場面の分かれ道の読み方、演出の札と表情の札の意味。
@@ -237,7 +237,7 @@ ID は `voice:script` が付けます。手で付けません。
 
 - 対になる2枚（同じ部屋の昼と夜、同じ子の後ろ姿と振り返り）は、2枚目に、何が同じで何が変わるかをはっきり書きます。それでも2枚目だけで描けるように、部屋や人の説明もくり返します。例：2026-11-16 のラージューの2枚目「大きさ・位置・足・腰から下の向き・地図は1と同じにし、肩から上だけを変える」。
 - 書いたら、描く人の目で1項目ずつ読み直します。要らない文を消し、描く人が聞き返しそうなことを足します。
-- 例：[2026-11-16 の依頼書](journeys/golden_triangle/art-requests/2026-11-16.md)（6枚）。
+- 例：[2026-11-16 の依頼書](../journeys/golden_triangle/authoring/art-requests/2026-11-16.md)（6枚）。
 
 ### 5.3 開発の記録は別に書く
 
@@ -292,7 +292,7 @@ ID は `voice:script` が付けます。手で付けません。
 
 札と欄は、絵を置いてから書きます。ない絵を指すと `content:build` が止まるからです（声の `# voice:` と同じ）。それまでは、札の案を開発の記録に書いておきます（2026-11-16 のアルバムの絵の `# photo: gt_album_j59` は案のまま）。
 
-**自作の絵の一覧**は、絵を配信する層の `presentation/own-artwork.json` です。旅行編の `public/` の絵は `<旅行編>/presentation/own-artwork.json`（例：[インド編](../content/journeys/golden_triangle/presentation/own-artwork.json)）、リポジトリ直下の `public/` の絵は `content/presentation/own-artwork.json` に、配信時のパスを1行ずつ書きます。
+**自作の絵の一覧**は、絵を配信する層の `presentation/own-artwork.json` です。旅行編の `public/` の絵は `<旅行編>/presentation/own-artwork.json`（例：[インド編](../journeys/golden_triangle/content/presentation/own-artwork.json)）、リポジトリ直下の `public/` の絵は `content/presentation/own-artwork.json` に、配信時のパスを1行ずつ書きます。
 
 ```json
 { "noteJa": "Dreamscape のために作者が描いた、カムラの立ち絵（自作の絵）", "paths": ["assets/characters/gt_kamla/neutral.webp"] }
@@ -333,7 +333,7 @@ ID は `voice:script` が付けます。手で付けません。
 
 ## 9. 参考
 
-- インド編の発注：[声の記録](journeys/golden_triangle/voice/README.md)（`2026-11-12/`・`2026-11-13/`・`2026-11-15/` と `recorded.json`）、[絵の依頼の記録](journeys/golden_triangle/art-requests/README.md)と [2026-11-16 の依頼書](journeys/golden_triangle/art-requests/2026-11-16.md)。
+- インド編の発注：[声の記録](../journeys/golden_triangle/authoring/voice/README.md)（`2026-11-12/`・`2026-11-13/`・`2026-11-15/` と `recorded.json`）、[絵の依頼の記録](../journeys/golden_triangle/authoring/art-requests/README.md)と [2026-11-16 の依頼書](../journeys/golden_triangle/authoring/art-requests/2026-11-16.md)。
 - 声のツール：`scripts/voice-script.ts`（台本と ID）、`scripts/voice-changes.ts`（変わった行）、`scripts/voice-tag.ts`（札と記録）、`scripts/voice-records.ts`（日付のフォルダと `recorded.json`・`cast.json` の読み方）、`scripts/voice-cast.ts`（ほかの人物の配役と依頼書）、`scripts/voice-files.ts`（`content:build` の声の検査）。
 - 札と登録の書き方：[制作ガイドの「台詞の声の台本と、台詞が変わったときの確認」](CONTENT_GUIDE.md#台詞の声の台本と台詞が変わったときの確認2026-11-13)、[「人物の絵と会話の背景」](CONTENT_GUIDE.md#人物の絵と会話の背景)、[13 ミニゲームの仕組みの 2.12](../docs/13_MINIGAMES.md#212-絵と置き場所)。
 - 作る順番：[新しい都市を1つ足す手引き](NEW_CITY_GUIDE.md)の手順13〜15・18・19 と関門D。

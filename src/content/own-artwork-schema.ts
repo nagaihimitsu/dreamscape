@@ -8,7 +8,7 @@ import { japaneseText } from "./schemas";
 // image (tourism/catalog.json `assets`) or listed here, one exact file at a
 // time (scripts/image-rights.ts). Each layer lists the files of its own
 // public/ folder: content/presentation/own-artwork.json those of the root
-// public/, content/journeys/<journeyId>/presentation/own-artwork.json those
+// public/, journeys/<journeyId>/content/presentation/own-artwork.json those
 // of that journey's public/.
 
 /** File extensions content:build treats as images, in any letter case (served files with another extension are not checked). */

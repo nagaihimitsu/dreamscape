@@ -125,7 +125,7 @@ describe("the generated content", () => {
   it("withholds exactly the journeys of the catalog whose files do not ship, each with every file of its public/ folder and its reduced copies", () => {
     expect(Object.keys(withheld.journeys)).toEqual(catalog.journeys.filter((journey) => !journeyFilesShip(journey)).map((journey) => journey.id));
     for (const [journeyId, paths] of Object.entries(withheld.journeys)) {
-      const own = path.join(repository, "content/journeys", journeyId, "public");
+      const own = path.join(repository, "journeys", journeyId, "content", "public");
       const expected = [...(existsSync(own) ? listFiles(own) : []), ...served.filter((file) => file.startsWith(derivedImageDirectory(journeyId)))].sort();
       expect(paths, journeyId).toEqual(expected);
       for (const file of paths) expect(served, file).toContain(file);
@@ -136,8 +136,8 @@ describe("the generated content", () => {
     const owned = readJourneyFiles(repository);
     expect(Object.keys(owned.journeys)).toEqual(catalog.journeys.map((journey) => journey.id));
     for (const [journeyId, paths] of Object.entries(owned.journeys)) {
-      const own = path.join(repository, "content/journeys", journeyId, "public");
-      // (A journey outside content/journeys/, the sample one, serves its files from its own folder: its copies are checked.)
+      const own = path.join(repository, "journeys", journeyId, "content", "public");
+      // (A journey outside journeys/, the sample one, serves its files from its own folder: its copies are checked.)
       const expected = [...(existsSync(own) ? listFiles(own) : paths.filter((file) => !file.startsWith(derivedImageDirectory(journeyId)))),
         ...served.filter((file) => file.startsWith(derivedImageDirectory(journeyId)))].sort();
       expect(paths, journeyId).toEqual(expected);
@@ -153,7 +153,7 @@ describe("the generated content", () => {
   it("withholds no file of a journey players can open, nor of the root public/", () => {
     const shipped = new Set(withheldPaths(withheld).keys());
     for (const journey of catalog.journeys.filter(journeyFilesShip)) {
-      const own = path.join(repository, "content/journeys", journey.id, "public");
+      const own = path.join(repository, "journeys", journey.id, "content", "public");
       for (const file of existsSync(own) ? listFiles(own) : []) expect(shipped.has(file), file).toBe(false);
       expect(served.filter((file) => file.startsWith(derivedImageDirectory(journey.id)) && shipped.has(file))).toEqual([]);
     }

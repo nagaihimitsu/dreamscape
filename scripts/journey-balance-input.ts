@@ -12,7 +12,7 @@ import { optionMatters, walkOptionPaths, type BalanceInput } from "./journey-bal
 /**
  * The balance report's input for each journey of the last content:build (src/content/generated/; the sample after
  * content:build -- --with-sample), or for `journeyId` alone: read by `npm run balance:report` and by the tests that hold a
- * journey's budget to its rule (tests/journeys/golden_triangle/budget.test.ts). Throws a message for the person when the
+ * journey's budget to its rule (journeys/golden_triangle/tests/budget.test.ts). Throws a message for the person when the
  * journey is not in the build.
  */
 export function balanceInputs(root: string, journeyId?: string): BalanceInput[] {

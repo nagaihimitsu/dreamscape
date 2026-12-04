@@ -21,7 +21,7 @@ import { changeCatalogEntry, MILAN_EFFECTS_FILE, ONE_SCENE_CONFESSION_EFFECTS, O
 let fixture: string;
 // The checks of a one-scene date (# effect: after each choice) run on Milan's cafe date put back in that form in the
 // fixture (oneSceneCafeDate); the game's dates are knots of place files.
-const dateFile = "content/journeys/milano/romance/date_catalog.json";
+const dateFile = "journeys/milano/content/romance/date_catalog.json";
 
 beforeEach(async () => {
   fixture = await mkdtemp(path.join(tmpdir(), "dreamscape-content-"));
@@ -50,36 +50,36 @@ describe("content build acceptance", () => {
   }, 120000);
   it("rejects a served file that two public folders provide", async () => {
     // The game serves one assembled folder, so a journey may not shadow a shared file.
-    const copy = path.join(fixture, "content/journeys/milano/public/assets/items/item.svg");
+    const copy = path.join(fixture, "journeys/milano/content/public/assets/items/item.svg");
     await writeFile(copy, await readFile(path.join(fixture, "public/assets/items/item.svg")));
     await expect(buildContent(fixture, false)).rejects.toThrow(
-      "Public file assets/items/item.svg exists in more than one public folder: public/assets/items/item.svg and content/journeys/milano/public/assets/items/item.svg");
+      "Public file assets/items/item.svg exists in more than one public folder: public/assets/items/item.svg and journeys/milano/content/public/assets/items/item.svg");
   });
   it("serves a journey's title art from its public folder and rejects a missing image", async () => {
     // A stray file in the journey folder is a warning: the build goes on and returns it.
-    await writeFile(path.join(fixture, "content/journeys/milano/notes.txt"), "memo\n");
-    const manifestFile = path.join(fixture, "content/journeys/milano/manifest.json");
+    await writeFile(path.join(fixture, "journeys/milano/content/notes.txt"), "memo\n");
+    const manifestFile = path.join(fixture, "journeys/milano/content/manifest.json");
     const manifest = JSON.parse(await readFile(manifestFile, "utf8"));
-    const image = path.join(fixture, "content/journeys/milano/public/assets/title/milano.webp");
+    const image = path.join(fixture, "journeys/milano/content/public/assets/title/milano.webp");
     await mkdir(path.dirname(image), { recursive: true });
     await sharp({ create: { width: 1760, height: 560, channels: 3, background: "#e6d8bb" } }).webp().toFile(image);
     const titleArt = { imagePath: "assets/title/milano.webp", captionJa: "ミラノ ／ 運河の午後" };
     await writeFile(manifestFile, JSON.stringify({ ...manifest, titleArt }));
     // Title art is the author's own illustration: served only once the journey lists it as own artwork.
-    await expect(buildContent(fixture, false)).rejects.toThrow("出典のない画像：content/journeys/milano/public/assets/title/milano.webp。");
-    await registerOwnArtwork(fixture, "content/journeys/milano", [titleArt.imagePath]);
+    await expect(buildContent(fixture, false)).rejects.toThrow("出典のない画像：journeys/milano/content/public/assets/title/milano.webp。");
+    await registerOwnArtwork(fixture, "journeys/milano/content", [titleArt.imagePath]);
     const result = await buildContent(fixture);
     expect(result.warnings).toContainEqual({ kind: "unknown-file",
-      message: expect.stringContaining("Unknown file in a journey folder: content/journeys/milano/notes.txt ") });
+      message: expect.stringContaining("Unknown file in a journey folder: journeys/milano/content/notes.txt ") });
     const catalog = JSON.parse(await readFile(path.join(fixture, "src/content/generated/content/journeys/catalog.json"), "utf8"));
     expect(catalog.journeys.find((journey: { id: string }) => journey.id === "milano").titleArt).toEqual(titleArt);
     expect(await readFile(path.join(fixture, "src/content/generated/public/assets/title/milano.webp"))).toEqual(await readFile(image));
     await writeFile(manifestFile, JSON.stringify({ ...manifest, titleArt: { ...titleArt, imagePath: "assets/title/missing.webp" } }));
-    await expect(buildContent(fixture, false)).rejects.toThrow("Missing title art image: milano/assets/title/missing.webp (place it in content/journeys/milano/public/)");
+    await expect(buildContent(fixture, false)).rejects.toThrow("Missing title art image: milano/assets/title/missing.webp (place it in journeys/milano/content/public/)");
   }, 120000);
   it("checks an opening movie's file and credits: stops without the file, notes a share-alike licence and a movie without credits", async () => {
     // The fixture gives Milan a movie at a path of its own, so the game's movie file does not count (2026-11-17, manifest openingMovie.credits).
-    const manifestFile = path.join(fixture, "content/journeys/milano/manifest.json");
+    const manifestFile = path.join(fixture, "journeys/milano/content/manifest.json");
     const manifest = JSON.parse(await readFile(manifestFile, "utf8"));
     const credit = { useJa: "写真：試験の門", titleJa: "Test gate.jpg", author: "ta", license: "CC BY 4.0",
       licenseUrl: "https://creativecommons.org/licenses/by/4.0/", checkedAt: "2026-11-17", url: "https://commons.wikimedia.org/wiki/File:Test_gate.jpg" };
@@ -88,30 +88,30 @@ describe("content build acceptance", () => {
     // Credits without the movie file: the build stops (the file is missing).
     await withMovie({ videoPath, credits: [credit] });
     await expect(buildContent(fixture, false)).rejects.toThrow(
-      `オープニングムービーのファイルがありません：milano の openingMovie.videoPath "${videoPath}" を content/journeys/milano/public/ に置いてください`);
-    await mkdir(path.join(fixture, "content/journeys/milano/public/assets/movies"), { recursive: true });
-    await writeFile(path.join(fixture, "content/journeys/milano/public", videoPath), "movie");
+      `オープニングムービーのファイルがありません：milano の openingMovie.videoPath "${videoPath}" を journeys/milano/content/public/ に置いてください`);
+    await mkdir(path.join(fixture, "journeys/milano/content/public/assets/movies"), { recursive: true });
+    await writeFile(path.join(fixture, "journeys/milano/content/public", videoPath), "movie");
     // A share-alike work in the movie: a note names it, and the build goes on (a licence breaks neither the game nor a save).
     await withMovie({ videoPath, credits: [credit, { ...credit, license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" }] });
     const shareAlike = await buildContent(fixture, false);
     expect(shareAlike.warnings.filter((warning) => warning.kind === "opening-movie")).toEqual([{ kind: "opening-movie",
-      message: expect.stringContaining("オープニングムービーの素材のライセンスを確かめてください：content/journeys/milano/manifest.json の " +
+      message: expect.stringContaining("オープニングムービーの素材のライセンスを確かめてください：journeys/milano/content/manifest.json の " +
         "openingMovie.credits の2番目（写真：試験の門）。ライセンスのページ（https://creativecommons.org/licenses/by-sa/4.0/）が SA・NC・ND のものです。") }]);
     // No credits: a note, and the build goes on (the India movie has its credits, so it gets none).
     await withMovie({ videoPath });
     const result = await buildContent(fixture, false);
     expect(result.warnings.filter((warning) => warning.kind === "opening-movie")).toEqual([{ kind: "opening-movie",
-      message: expect.stringContaining("オープニングムービーの出典がありません：content/journeys/milano/manifest.json の openingMovie に credits がない") }]);
+      message: expect.stringContaining("オープニングムービーの出典がありません：journeys/milano/content/manifest.json の openingMovie に credits がない") }]);
   }, 120000);
   it("warns about a tourism photo that npm run images:optimize would convert, but not about a placeholder", async () => {
     // A JPEG larger than 1600×1800 px that no landmark zooms: the build goes on and the warning names the command.
     const photo = "assets/tourism/content-test-photo.jpg";
     await sharp({ create: { width: 2000, height: 1000, channels: 3, background: "#7f9fbf" } }).jpeg()
-      .toFile(path.join(fixture, "content/journeys/milano/public", photo));
+      .toFile(path.join(fixture, "journeys/milano/content/public", photo));
     const record = { id: "milano_content_test_photo", path: photo, width: 2000, height: 1000, altJa: "試験用の写真。", isPlaceholder: false,
       sourceUrl: "https://commons.wikimedia.org/wiki/File:Content_test.jpg", licenseName: "CC BY-SA 4.0",
       licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", creditJa: "写真：試験", modificationJa: "試験用の写真。変換版もCC BY-SA 4.0で提供。", checkedAt: "2026-11-08" };
-    const catalogFile = path.join(fixture, "content/journeys/milano/tourism/catalog.json");
+    const catalogFile = path.join(fixture, "journeys/milano/content/tourism/catalog.json");
     const catalog = JSON.parse(await readFile(catalogFile, "utf8"));
     const warningsAbout = async (assets: unknown[], id = record.id) => {
       await writeFile(catalogFile, JSON.stringify({ ...catalog, assets: [...catalog.assets, ...assets] }));
@@ -121,20 +121,20 @@ describe("content build acceptance", () => {
     // cleared: journey:readiness asks to replace it, and neither npm run images:optimize nor this warning names it
     // (markSampleCopies), although it is a PNG. One build reads all three (a build is the slow part).
     const placeholder = "assets/tourism/content-test-placeholder.jpg";
-    await writeFile(path.join(fixture, "content/journeys/milano/public", placeholder),
-      await readFile(path.join(fixture, "content/journeys/milano/public", photo)));
+    await writeFile(path.join(fixture, "journeys/milano/content/public", placeholder),
+      await readFile(path.join(fixture, "journeys/milano/content/public", photo)));
     const placeholderPhoto = { ...record, id: "milano_content_test_placeholder", path: placeholder, isPlaceholder: true };
     const sampleImage = path.resolve("authoring/templates/sample_trip/public/assets/tourism/sample_trip/mihon_clock_tower.png");
     const copy = "assets/tourism/content-test-copy.png";
-    await writeFile(path.join(fixture, "content/journeys/milano/public", copy), await readFile(sampleImage));
+    await writeFile(path.join(fixture, "journeys/milano/content/public", copy), await readFile(sampleImage));
     const { width, height } = await sharp(sampleImage).metadata();
     const copyRecord = { ...record, id: "milano_content_test_copy", path: copy, width: width!, height: height! };
     const warnings = await warningsAbout([record, placeholderPhoto, copyRecord], "milano_content_test_");
-    expect(warnings).toEqual([{ kind: "tourism-photo", message: "観光写真を軽くできます: content/journeys/milano/tourism/catalog.json の " +
+    expect(warnings).toEqual([{ kind: "tourism-photo", message: "観光写真を軽くできます: journeys/milano/content/tourism/catalog.json の " +
       "\"milano_content_test_photo\"（assets/tourism/content-test-photo.jpg、JPEG 2000×1000）。npm run images:optimize -- --journey milano --write で、" +
       "WebPにして1600×1800pxの枠に収めます。" }]);
     // The same picture re-encoded (no longer a byte copy) is a photo like any other.
-    await sharp(sampleImage).png({ compressionLevel: 1 }).toFile(path.join(fixture, "content/journeys/milano/public", copy));
+    await sharp(sampleImage).png({ compressionLevel: 1 }).toFile(path.join(fixture, "journeys/milano/content/public", copy));
     expect((await warningsAbout([record, placeholderPhoto, copyRecord], copyRecord.id)).map((warning) => warning.kind)).toEqual(["tourism-photo"]);
   }, 120000);
   it("rejects a registered but missing background image", async () => {
@@ -182,7 +182,7 @@ describe("content build acceptance", () => {
     // Isolate the required-character check from wardrobe's own references
     // (Milan's fragment holds only its wardrobe city).
     delete data.wardrobe;
-    await rm(path.join(fixture, "content/journeys/milano/presentation/characters.json"));
+    await rm(path.join(fixture, "journeys/milano/content/presentation/characters.json"));
     data.characters[0].id = "unknown";
     await writeFile(file, JSON.stringify(data));
     await expect(buildContent(fixture, false)).rejects.toThrow("Unknown required character ID: heroine");
@@ -282,7 +282,7 @@ describe("content build acceptance", () => {
     // Countries are shared (core); each journey assigns its own cities.
     const file = path.join(fixture, "content/presentation/characters.json");
     const data = JSON.parse(await readFile(file, "utf8"));
-    const milanoFile = path.join(fixture, "content/journeys/milano/presentation/characters.json");
+    const milanoFile = path.join(fixture, "journeys/milano/content/presentation/characters.json");
     const milano = JSON.parse(await readFile(milanoFile, "utf8"));
     milano.wardrobe.cities.missing_city = { country: "IT" };
     await writeFile(milanoFile, JSON.stringify(milano));

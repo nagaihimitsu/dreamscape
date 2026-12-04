@@ -22,7 +22,7 @@ import { buildEnglish, writeEnglishOutputs } from "./english-build";
 // and the sample journey's images, whose copies are left to journey:readiness;
 // the warnings about portraits served lossless read the served WebP files;
 // the warnings about recorded lines that changed read what the clips say
-// (authoring/journeys/<journeyId>/voice/recorded.json, voice-changes.ts), and so
+// (journeys/<journeyId>/authoring/voice/recorded.json, voice-changes.ts), and so
 // does the name rule of `# voice:` for the clips recorded up to a name
 // (recorded.json `spoken`, read with the content tree: content-sources.ts spokenUpToName).
 //
@@ -35,7 +35,7 @@ import { buildEnglish, writeEnglishOutputs } from "./english-build";
  * The full-branch Ink validation uses the validation cache
  * (story-validation-cache.ts) unless `storyCache` is null or
  * DREAMSCAPE_INK_CACHE=off; pass an opened cache to read its statistics.
- * `extraJourneyDirectories` adds journey folders outside content/journeys/
+ * `extraJourneyDirectories` adds journey folders outside journeys/
  * (the sample journey); the outputs record them (build-info.json).
  */
 export async function buildContent(

@@ -178,7 +178,7 @@ CC0 は表記が要りません。それでも、一覧には作者とページ�
 音を使う前に、出典の一覧に書きます。
 
 - 共通の音：`content/presentation/sounds.json`（効果音）・`music.json`（曲）・`ambience.json`（環境音）。
-- 旅行編の音：`content/journeys/<旅行編ID>/presentation/` の同じ名前のファイル。ID は旅行編の頭文字で始めます（例 `gt_`）。
+- 旅行編の音：`journeys/<旅行編ID>/content/presentation/` の同じ名前のファイル。ID は旅行編の頭文字で始めます（例 `gt_`）。
 - `sources` には、作品ごとに `id`・`titleJa`・`author`・`license`・`checkedAt`・`url`・`site`、要れば `creditJa`。`sounds`（曲と環境音は `tracks`）には、`id`・`useJa`（使い道）・`sources`・`fromJa`（どこをどう使ったか）、要れば `volume`。
 
 インド編の実際の一行です。
@@ -203,7 +203,7 @@ CC0 は表記が要りません。それでも、一覧には作者とページ�
 - 開けなかった所と、返った番号（403・429）と日付。
 - 測った値（BPM、大きさ、くり返しの長さ）と、ユーザーが選んだもの。
 
-置き場所：旅行編の音なら、写真と同じく `authoring/journeys/<旅行編ID>/research/<調べの名前>-<日付>/README.md` です（[落とし穴集 5.6](RESEARCH_PITFALLS.md#56-外した候補を書いていない)）。共通の音の記録の置き場所は、まだ決まっていません。決めるときは、ユーザーに聞きます。
+置き場所：旅行編の音なら、写真と同じく `journeys/<旅行編ID>/authoring/research/<調べの名前>-<日付>/README.md` です（[落とし穴集 5.6](RESEARCH_PITFALLS.md#56-外した候補を書いていない)）。共通の音の記録の置き場所は、まだ決まっていません。決めるときは、ユーザーに聞きます。
 
 **教訓**：2026-11-16 の時点で、音の調べの記録はリポジトリに1つもありません。
 
@@ -232,7 +232,7 @@ CC0 は表記が要りません。それでも、一覧には作者とページ�
 
 > 調べる時にインドの宿とかって指定はいらなくて、写真を検索するだけだからね
 
-本文にある物（タオルで折った白鳥、薔薇の花びら）の名前で探しました。英語の towel swan・rose petals heart bed のほか、ドイツ語 Handtuch Schwan、スペイン語 cisnes toalla、フランス語 cygnes serviette でも探しました。採ったのは、アメリカ・ランカスターのホテルの写真です。写真に合わせて、声のない地の文を3行直しました（[宿の部屋の飾りの写真の記録](journeys/golden_triangle/research/golden-triangle-agra-room-photo-20261114/README.md)）。
+本文にある物（タオルで折った白鳥、薔薇の花びら）の名前で探しました。英語の towel swan・rose petals heart bed のほか、ドイツ語 Handtuch Schwan、スペイン語 cisnes toalla、フランス語 cygnes serviette でも探しました。採ったのは、アメリカ・ランカスターのホテルの写真です。写真に合わせて、声のない地の文を3行直しました（[宿の部屋の飾りの写真の記録](../journeys/golden_triangle/authoring/research/golden-triangle-agra-room-photo-20261114/README.md)）。
 
 架空の場所は、場所の名前で探しても出てきません。写っている物で探すと、国を問わず候補が集まります。
 
@@ -279,7 +279,7 @@ CC0 は表記が要りません。それでも、一覧には作者とページ�
 - **言葉が分からない担当でも、語の候補は作れます。** 担当（AI）に「この言葉の、その土地の言葉での言い方を、言語ごとに挙げてから探して」と頼みます。地方ごとに別の言い方がある物（祝い金は、パンジャーブ語・グジャラート語・マラーティー語・タミル語で呼び名が違う）は、言語ごとに探します。
 - **見る所**：Commons の検索（MediaSearch）と分類（カテゴリ）、Flickr の検索（ライセンスを CC BY・BY-SA・CC0・PDM に絞る）。Commons の検索は本文も拾うので、古い本の PDF が多く混じります。分類から入ると速いことがあります（例「Leaf plates in India」「Laughter yoga」）。
 - **出典も同じ**です。その土地の言葉の新聞（Dainik Jagran・Amar Ujala など）も探します。ただし、インド編の 2026-11-25 の調べでは、説明を支える文のあるインドの言葉のページは見つからず、使ったのは英語の新聞・大学・団体のページでした。「探したが見つからなかった」と、探した言語と語を記録に書きます（[落とし穴集 2.6](RESEARCH_PITFALLS.md#26-見つからないをないにする)）。
-- **結果**：英語で「ない」とした5語のうち、3語（葉の器・靴の預かり所・女性車両）は写真が見つかりました。2語（祝い金・笑う会）は、どの言葉でも見つからず、下の 7.9 の順で決めました。記録は [図鑑の調査の記録の「インドの言葉でも探し直した5語」](journeys/golden_triangle/research/golden-triangle-glossary-20261113/README.md)。
+- **結果**：英語で「ない」とした5語のうち、3語（葉の器・靴の預かり所・女性車両）は写真が見つかりました。2語（祝い金・笑う会）は、どの言葉でも見つからず、下の 7.9 の順で決めました。記録は [図鑑の調査の記録の「インドの言葉でも探し直した5語」](../journeys/golden_triangle/authoring/research/golden-triangle-glossary-20261113/README.md)。
 
 ### 7.8 写真を手もとに取る・目で確かめる
 
@@ -354,5 +354,5 @@ CC0 は表記が要りません。それでも、一覧には作者とページ�
 
 - 効果音：#102（2026-11-12。操作・演出・クイズ・旅の音と `# se:`）。窓の音を止めた直し：a54197e（2026-11-14、設定の一覧）、4d8f23d（2026-11-15、すべてのダイアログ。#133）。思い出の絵の音を1回に：e32aaf6（2026-11-16）。
 - 曲：#107（2026-11-13）。ミニゲームの曲：c635e4d（2026-11-13。公開は #128）。環境音：#113。音と演出の見本：#115。
-- 写真：[宿の部屋の飾りの写真の記録（2026-11-14）](journeys/golden_triangle/research/golden-triangle-agra-room-photo-20261114/README.md)、[夜と夕方の写真の記録（2026-11-15）](journeys/golden_triangle/research/golden-triangle-night-photos-20261115/README.md)、[旅の図鑑の言葉の調査の記録](journeys/golden_triangle/research/golden-triangle-glossary-20261113/README.md)（2026-11-23〜25 の探し直し）、[オープニングの空港の場面の記録](journeys/golden_triangle/research/golden-triangle-delhi-opening-20261123/README.md)（自作の図の SVG）、[13 ミニゲームの仕組みの 2.12](../docs/13_MINIGAMES.md#212-絵と置き場所)（写真と描いた絵の重ね方）。
+- 写真：[宿の部屋の飾りの写真の記録（2026-11-14）](../journeys/golden_triangle/authoring/research/golden-triangle-agra-room-photo-20261114/README.md)、[夜と夕方の写真の記録（2026-11-15）](../journeys/golden_triangle/authoring/research/golden-triangle-night-photos-20261115/README.md)、[旅の図鑑の言葉の調査の記録](../journeys/golden_triangle/authoring/research/golden-triangle-glossary-20261113/README.md)（2026-11-23〜25 の探し直し）、[オープニングの空港の場面の記録](../journeys/golden_triangle/authoring/research/golden-triangle-delhi-opening-20261123/README.md)（自作の図の SVG）、[13 ミニゲームの仕組みの 2.12](../docs/13_MINIGAMES.md#212-絵と置き場所)（写真と描いた絵の重ね方）。
 - ほかの手引き：[調べものの落とし穴集](RESEARCH_PITFALLS.md)（写真の基本）、[新しい都市を1つ足す手引き](NEW_CITY_GUIDE.md)（手順5 写真、手順17 音）、[コンテンツ制作ガイド](CONTENT_GUIDE.md)（札と一覧の書き方）、[発注マニュアル](ORDERING_MANUAL.md)（頼むもの・頼まないもの）、[AIと決めごとを進める型](DECISION_GUIDE.md)（聞き方）、[調べて方法を決めて作る進め方](RESEARCH_TO_BUILD_GUIDE.md)。

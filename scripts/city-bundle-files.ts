@@ -7,7 +7,7 @@ import { createParentDirectories, removeCreatedDirectories } from "./created-dir
 
 /** The catalogs a city bundle edits, written to the layer that owns the city. */
 export const bundleCatalogKinds = ["romance/presentation.json", "tourism/catalog.json", "romance/date_destinations.json"] as const satisfies readonly MergedKind[];
-/** Root-relative posix directory of a content layer: `content` or `content/journeys/<journeyId>`. */
+/** Root-relative posix directory of a content layer: `content` or `journeys/<journeyId>/content`. */
 export const layerPath = (root: string, layer: ContentLayer) => displayPath(root, layer.directory);
 /** A city's own files (city, travel, travel settings) in the layer at `layer` (see layerPath). */
 export const cityFiles = (layer: string, id: string) => [`${layer}/cities/${id}.json`, `${layer}/travel/${id}.json`, `${layer}/travel/${id}-settings.json`];
@@ -23,7 +23,7 @@ export function existing(sources: ContentSources, id: string): boolean {
 }
 
 // Files a bundle may write: one city's own files (city, routes, settings, transit ledger) and the bundle catalogs, all in one content layer.
-const layerFile = /^(content(?:\/journeys\/[a-z][a-z0-9_]*)?)\/(?:cities\/([a-z][a-z0-9_]*)\.json|travel\/([a-z][a-z0-9_]*)(?:-settings|-transit)?\.json|romance\/(?:presentation|date_destinations)\.json|tourism\/catalog\.json)$/;
+const layerFile = /^(content|journeys\/[a-z][a-z0-9_]*\/content)\/(?:cities\/([a-z][a-z0-9_]*)\.json|travel\/([a-z][a-z0-9_]*)(?:-settings|-transit)?\.json|romance\/(?:presentation|date_destinations)\.json|tourism\/catalog\.json)$/;
 
 /** True when every content file of a write set belongs to one existing layer, the owner layer of each city of it (see cityLayer). */
 function inOneOwnerLayer(sources: ContentSources, files: readonly string[]): boolean {
@@ -59,7 +59,7 @@ export function writeCityBundleFiles(root: string, original: Record<string, stri
   try { lock = openSync(lockPath, "wx", 0o600); }
   catch (error) { throw new Error("ほかの city:bundle apply が動いています（または、止まった apply のロックファイル .city-bundle.lock が残っています。authoring/CITY_BUNDLES.md）。", { cause: error }); }
   try {
-    if (inputFingerprint(root) !== fingerprint) throw new Error("検証の途中で content/ か public/ が変わりました。反映していません。");
+    if (inputFingerprint(root) !== fingerprint) throw new Error("検証の途中で content/・journeys/・public/ のどれかが変わりました。反映していません。");
     // The owner layer may not have this kind of file yet (e.g. a journey's first tourism catalog).
     created = createParentDirectories(root, files);
     for (const directory of created) ignored.add(directory);
@@ -74,7 +74,7 @@ export function writeCityBundleFiles(root: string, original: Record<string, stri
       const target = path.join(root, file);
       if ((existsSync(target) ? readFileSync(target, "utf8") : null) !== original[file]) throw new Error(`検証の途中でファイルが変わりました: ${file}。反映していません。`);
     }
-    if (inputFingerprint(root, ignored) !== fingerprint) throw new Error("検証の途中で content/ か public/ が変わりました。反映していません。");
+    if (inputFingerprint(root, ignored) !== fingerprint) throw new Error("検証の途中で content/・journeys/・public/ のどれかが変わりました。反映していません。");
     for (const file of files) {
       const target = path.join(root, file), tmp = `${target}.city-bundle-${token}`;
       if (original[file] === null) {

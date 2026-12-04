@@ -2,111 +2,111 @@
   "json.schemas": [
     {
       "fileMatch": [
-        "/content/journeys/*/manifest.json",
+        "/journeys/*/content/manifest.json",
         "/authoring/templates/*/manifest.json"
       ],
       "url": "./authoring/schemas/manifest.schema.json"
     },
     {
       "fileMatch": [
-        "/content/journeys/*/cities/*.json",
+        "/journeys/*/content/cities/*.json",
         "/authoring/templates/*/cities/*.json"
       ],
       "url": "./authoring/schemas/city.schema.json"
     },
     {
       "fileMatch": [
-        "/content/journeys/*/travel/*.json",
+        "/journeys/*/content/travel/*.json",
         "/authoring/templates/*/travel/*.json",
-        "!/content/journeys/*/travel/*-settings.json",
+        "!/journeys/*/content/travel/*-settings.json",
         "!/authoring/templates/*/travel/*-settings.json",
-        "!/content/journeys/*/travel/*-transit.json",
+        "!/journeys/*/content/travel/*-transit.json",
         "!/authoring/templates/*/travel/*-transit.json"
       ],
       "url": "./authoring/schemas/travel.schema.json"
     },
     {
       "fileMatch": [
-        "/content/journeys/*/travel/*-settings.json",
+        "/journeys/*/content/travel/*-settings.json",
         "/authoring/templates/*/travel/*-settings.json"
       ],
       "url": "./authoring/schemas/travel-settings.schema.json"
     },
     {
       "fileMatch": [
-        "/content/journeys/*/travel/*-transit.json",
+        "/journeys/*/content/travel/*-transit.json",
         "/authoring/templates/*/travel/*-transit.json"
       ],
       "url": "./authoring/schemas/transit-ledger.schema.json"
     },
     {
       "fileMatch": [
-        "/content/journeys/*/quizzes/**/*.json",
+        "/journeys/*/content/quizzes/**/*.json",
         "/authoring/templates/*/quizzes/**/*.json",
-        "!/content/journeys/*/quizzes/**/*.example.json",
+        "!/journeys/*/content/quizzes/**/*.example.json",
         "!/authoring/templates/*/quizzes/**/*.example.json"
       ],
       "url": "./authoring/schemas/quiz.schema.json"
     },
     {
       "fileMatch": [
-        "/content/journeys/*/quizzes/**/*.example.json",
+        "/journeys/*/content/quizzes/**/*.example.json",
         "/authoring/templates/*/quizzes/**/*.example.json"
       ],
       "url": "./authoring/schemas/quiz-example.schema.json"
     },
     {
       "fileMatch": [
-        "/content/journeys/*/tours/*.json",
+        "/journeys/*/content/tours/*.json",
         "/authoring/templates/*/tours/*.json"
       ],
       "url": "./authoring/schemas/tour.schema.json"
     },
     {
       "fileMatch": [
-        "/content/journeys/*/battles/catalog.json",
+        "/journeys/*/content/battles/catalog.json",
         "/authoring/templates/*/battles/catalog.json"
       ],
       "url": "./authoring/schemas/battles-catalog.schema.json"
     },
     {
       "fileMatch": [
-        "/content/journeys/*/encounters/catalog.json",
+        "/journeys/*/content/encounters/catalog.json",
         "/authoring/templates/*/encounters/catalog.json"
       ],
       "url": "./authoring/schemas/encounters-catalog.schema.json"
     },
     {
       "fileMatch": [
-        "/content/journeys/*/encounters/entry-rules.json",
+        "/journeys/*/content/encounters/entry-rules.json",
         "/authoring/templates/*/encounters/entry-rules.json"
       ],
       "url": "./authoring/schemas/encounters-entry-rules.schema.json"
     },
     {
       "fileMatch": [
-        "/content/journeys/*/glossary/terms.json",
+        "/journeys/*/content/glossary/terms.json",
         "/authoring/templates/*/glossary/terms.json"
       ],
       "url": "./authoring/schemas/glossary-terms.schema.json"
     },
     {
       "fileMatch": [
-        "/content/journeys/*/learning/details.json",
+        "/journeys/*/content/learning/details.json",
         "/authoring/templates/*/learning/details.json"
       ],
       "url": "./authoring/schemas/learning-details.schema.json"
     },
     {
       "fileMatch": [
-        "/content/journeys/*/learning/local-words.json",
+        "/journeys/*/content/learning/local-words.json",
         "/authoring/templates/*/learning/local-words.json"
       ],
       "url": "./authoring/schemas/learning-local-words.schema.json"
     },
     {
       "fileMatch": [
-        "/content/journeys/*/learning/translations.json",
+        "/journeys/*/content/learning/translations.json",
         "/authoring/templates/*/learning/translations.json"
       ],
       "url": "./authoring/schemas/learning-translations.schema.json"
@@ -114,7 +114,7 @@
     {
       "fileMatch": [
         "/content/learning/word-meanings.json",
-        "/content/journeys/*/learning/word-meanings.json",
+        "/journeys/*/content/learning/word-meanings.json",
         "/authoring/templates/*/learning/word-meanings.json"
       ],
       "url": "./authoring/schemas/learning-word-meanings.schema.json"
@@ -122,7 +122,7 @@
     {
       "fileMatch": [
         "/content/presentation/ambience.json",
-        "/content/journeys/*/presentation/ambience.json",
+        "/journeys/*/content/presentation/ambience.json",
         "/authoring/templates/*/presentation/ambience.json"
       ],
       "url": "./authoring/schemas/presentation-ambience.schema.json"
@@ -130,21 +130,21 @@
     {
       "fileMatch": [
         "/content/presentation/characters.json",
-        "/content/journeys/*/presentation/characters.json",
+        "/journeys/*/content/presentation/characters.json",
         "/authoring/templates/*/presentation/characters.json"
       ],
       "url": "./authoring/schemas/presentation-characters.schema.json"
     },
     {
       "fileMatch": [
-        "/content/journeys/*/presentation/dialogue-expressions.json",
+        "/journeys/*/content/presentation/dialogue-expressions.json",
         "/authoring/templates/*/presentation/dialogue-expressions.json"
       ],
       "url": "./authoring/schemas/presentation-dialogue-expressions.schema.json"
     },
     {
       "fileMatch": [
-        "/content/journeys/*/presentation/dialogue-reactions.json",
+        "/journeys/*/content/presentation/dialogue-reactions.json",
         "/authoring/templates/*/presentation/dialogue-reactions.json"
       ],
       "url": "./authoring/schemas/presentation-dialogue-reactions.schema.json"
@@ -152,7 +152,7 @@
     {
       "fileMatch": [
         "/content/presentation/music.json",
-        "/content/journeys/*/presentation/music.json",
+        "/journeys/*/content/presentation/music.json",
         "/authoring/templates/*/presentation/music.json"
       ],
       "url": "./authoring/schemas/presentation-music.schema.json"
@@ -160,7 +160,7 @@
     {
       "fileMatch": [
         "/content/presentation/own-artwork.json",
-        "/content/journeys/*/presentation/own-artwork.json",
+        "/journeys/*/content/presentation/own-artwork.json",
         "/authoring/templates/*/presentation/own-artwork.json"
       ],
       "url": "./authoring/schemas/presentation-own-artwork.schema.json"
@@ -168,21 +168,21 @@
     {
       "fileMatch": [
         "/content/presentation/sounds.json",
-        "/content/journeys/*/presentation/sounds.json",
+        "/journeys/*/content/presentation/sounds.json",
         "/authoring/templates/*/presentation/sounds.json"
       ],
       "url": "./authoring/schemas/presentation-sounds.schema.json"
     },
     {
       "fileMatch": [
-        "/content/journeys/*/progression/journey.json",
+        "/journeys/*/content/progression/journey.json",
         "/authoring/templates/*/progression/journey.json"
       ],
       "url": "./authoring/schemas/progression-journey.schema.json"
     },
     {
       "fileMatch": [
-        "/content/journeys/*/progression/story.json",
+        "/journeys/*/content/progression/story.json",
         "/authoring/templates/*/progression/story.json"
       ],
       "url": "./authoring/schemas/progression-story.schema.json"
@@ -190,21 +190,21 @@
     {
       "fileMatch": [
         "/content/romance/balance.json",
-        "/content/journeys/*/romance/balance.json",
+        "/journeys/*/content/romance/balance.json",
         "/authoring/templates/*/romance/balance.json"
       ],
       "url": "./authoring/schemas/romance-balance.schema.json"
     },
     {
       "fileMatch": [
-        "/content/journeys/*/romance/date_catalog.json",
+        "/journeys/*/content/romance/date_catalog.json",
         "/authoring/templates/*/romance/date_catalog.json"
       ],
       "url": "./authoring/schemas/romance-date_catalog.schema.json"
     },
     {
       "fileMatch": [
-        "/content/journeys/*/romance/date_destinations.json",
+        "/journeys/*/content/romance/date_destinations.json",
         "/authoring/templates/*/romance/date_destinations.json"
       ],
       "url": "./authoring/schemas/romance-date_destinations.schema.json"
@@ -212,7 +212,7 @@
     {
       "fileMatch": [
         "/content/romance/effect_catalog.json",
-        "/content/journeys/*/romance/effect_catalog.json",
+        "/journeys/*/content/romance/effect_catalog.json",
         "/authoring/templates/*/romance/effect_catalog.json"
       ],
       "url": "./authoring/schemas/romance-effect_catalog.schema.json"
@@ -220,7 +220,7 @@
     {
       "fileMatch": [
         "/content/romance/presentation.json",
-        "/content/journeys/*/romance/presentation.json",
+        "/journeys/*/content/romance/presentation.json",
         "/authoring/templates/*/romance/presentation.json"
       ],
       "url": "./authoring/schemas/romance-presentation.schema.json"
@@ -228,7 +228,7 @@
     {
       "fileMatch": [
         "/content/romance/progression.json",
-        "/content/journeys/*/romance/progression.json",
+        "/journeys/*/content/romance/progression.json",
         "/authoring/templates/*/romance/progression.json"
       ],
       "url": "./authoring/schemas/romance-progression.schema.json"
@@ -236,28 +236,28 @@
     {
       "fileMatch": [
         "/content/romance/response_profiles.json",
-        "/content/journeys/*/romance/response_profiles.json",
+        "/journeys/*/content/romance/response_profiles.json",
         "/authoring/templates/*/romance/response_profiles.json"
       ],
       "url": "./authoring/schemas/romance-response_profiles.schema.json"
     },
     {
       "fileMatch": [
-        "/content/journeys/*/scenes/catalog.json",
+        "/journeys/*/content/scenes/catalog.json",
         "/authoring/templates/*/scenes/catalog.json"
       ],
       "url": "./authoring/schemas/scenes-catalog.schema.json"
     },
     {
       "fileMatch": [
-        "/content/journeys/*/shop/catalog.json",
+        "/journeys/*/content/shop/catalog.json",
         "/authoring/templates/*/shop/catalog.json"
       ],
       "url": "./authoring/schemas/shop-catalog.schema.json"
     },
     {
       "fileMatch": [
-        "/content/journeys/*/tourism/catalog.json",
+        "/journeys/*/content/tourism/catalog.json",
         "/authoring/templates/*/tourism/catalog.json"
       ],
       "url": "./authoring/schemas/tourism-catalog.schema.json"

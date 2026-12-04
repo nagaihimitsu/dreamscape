@@ -11,7 +11,10 @@ import {
   compareLayerFiles,
   CONTENT_DIRECTORY,
   coreLayerDirectory,
+  JOURNEY_AUTHORING_DIRECTORY,
   JOURNEY_CATALOG_KIND,
+  JOURNEY_CONTENT_DIRECTORY,
+  journeyContentPath,
   JOURNEYS_DIRECTORY,
   journeysDirectory,
   MANIFEST_FILE,
@@ -57,7 +60,7 @@ export type TourSource = { file: string; layer: string; id: string; data: unknow
 /**
  * The content files of a repository as read from disk: every file below
  * `content/` and `public/` (dot entries skipped), keyed by its posix path
- * relative to `root` (e.g. `content/journeys/milano/manifest.json`), with the
+ * relative to `root` (e.g. `journeys/milano/content/manifest.json`), with the
  * bytes of each data file (`.json` and `.ink` outside the journeys' `public/`
  * folders) and null for the files that are only listed (images, notes).
  */
@@ -65,18 +68,19 @@ export type ContentTree = {
   root: string;
   /**
    * Journey folder names (= journey IDs), sorted: every folder directly below
-   * `content/journeys/` (dot folders skipped) and every extra journey folder.
+   * `journeys/` that has a `content/` folder (dot folders skipped) and every
+   * extra journey folder.
    */
   journeyFolders: string[];
   /**
-   * Extra journey folders outside `content/journeys/` (ContentLoadOptions):
+   * Extra journey folders outside `journeys/` (ContentLoadOptions):
    * journey ID → the folder's posix path relative to `root`.
    */
   extraJourneyFolders?: Readonly<Record<string, string>>;
   files: ReadonlyMap<string, Buffer | null>;
   /**
    * The voices recorded up to a name the player sets (2026-11-17): voice ID → what each says, from each journey's
-   * authoring/journeys/<journeyId>/voice/recorded.json (`spoken`; spokenUpToName). content:build lets only such a
+   * journeys/<journeyId>/authoring/voice/recorded.json (`spoken`; spokenUpToName). content:build lets only such a
    * voice's `# voice:` stand on a line with a name (voice-files.ts checkVoiceTags). Read with the tree, so a check of
    * the tree (and of a tree changed in memory) has it; a copy of content/ without these files has none.
    */
@@ -87,9 +91,9 @@ export type ContentTree = {
 
 export type ContentLoadOptions = {
   /**
-   * Journey folders outside `content/journeys/` that are loaded as journey
+   * Journey folders outside `journeys/` that are loaded as journey
    * layers too (paths relative to `root`, or absolute, inside `root` but not
-   * inside `content/`; the folder name is the journey ID). Only explicit
+   * inside `content/` or `journeys/`; the folder name is the journey ID). Only explicit
    * callers pass them: `content:build --with-sample` passes the sample journey
    * (SAMPLE_JOURNEY_DIRECTORY); the authoring tools never do.
    */
@@ -126,7 +130,7 @@ export type ContentSources = {
 type LayerFile = { layer: ContentLayer; layerIndex: number; relative: string; file: string; bytes: Buffer | null };
 
 const CONTENT_PREFIX = `${CONTENT_DIRECTORY}/`;
-const JOURNEYS_PREFIX = `${CONTENT_DIRECTORY}/${JOURNEYS_DIRECTORY}/`;
+const JOURNEYS_PREFIX = `${JOURNEYS_DIRECTORY}/`;
 const PUBLIC_PREFIX = "public/";
 
 function parseJson(file: string, bytes: Buffer): unknown {
@@ -150,20 +154,22 @@ export function listFiles(directory: string, skipDirectory: (relative: string) =
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
-/** The posix folder of a journey of `tree`, relative to its root (`content/journeys/<id>` or an extra folder). */
+/** The posix folder of a journey's content layer in `tree`, relative to its root (`journeys/<id>/content` or an extra folder). */
 export function journeyFolderPath(tree: Pick<ContentTree, "extraJourneyFolders">, journeyId: string): string {
-  return tree.extraJourneyFolders?.[journeyId] ?? `${JOURNEYS_PREFIX}${journeyId}`;
+  return tree.extraJourneyFolders?.[journeyId] ?? journeyContentPath(journeyId);
 }
 
 /**
- * The journey folder a tree path lies in (`content/journeys/<id>/…` or an
- * extra journey folder) and the path relative to that folder, if any.
+ * The journey whose content layer a tree path lies in (`journeys/<id>/content/…`
+ * or an extra journey folder) and the path relative to that layer, if any.
  */
 export function journeyFileOf(tree: Pick<ContentTree, "extraJourneyFolders">, treePath: string): { journey: string; relative: string } | undefined {
   if (treePath.startsWith(JOURNEYS_PREFIX)) {
     const rest = treePath.slice(JOURNEYS_PREFIX.length);
     const slash = rest.indexOf("/");
-    return slash > 0 ? { journey: rest.slice(0, slash), relative: rest.slice(slash + 1) } : undefined;
+    const layer = `${JOURNEY_CONTENT_DIRECTORY}/`;
+    return slash > 0 && rest.startsWith(layer, slash + 1) && rest.length > slash + 1 + layer.length
+      ? { journey: rest.slice(0, slash), relative: rest.slice(slash + 1 + layer.length) } : undefined;
   }
   for (const [journey, folder] of Object.entries(tree.extraJourneyFolders ?? {}))
     if (treePath.startsWith(`${folder}/`)) return { journey, relative: treePath.slice(folder.length + 1) };
@@ -179,7 +185,7 @@ function isDataFile(treePath: string, journey: { relative: string } | undefined)
 /**
  * The extra journey folders of `root` (ContentLoadOptions) as journey ID →
  * posix path relative to `root`. Each must be an existing folder inside
- * `root`, outside `content/`, named like no other journey folder.
+ * `root`, outside `content/` and `journeys/`, named like no other journey folder.
  */
 function resolveExtraJourneyFolders(root: string, directories: readonly string[], journeyFolders: readonly string[]): Record<string, string> {
   const folders: Record<string, string> = {};
@@ -187,10 +193,11 @@ function resolveExtraJourneyFolders(root: string, directories: readonly string[]
     const absolute = path.resolve(root, directory);
     const relative = toPosix(path.relative(root, absolute));
     const id = path.basename(absolute);
-    if (!relative || relative.startsWith("../") || relative === ".." || path.isAbsolute(relative) || relative === CONTENT_DIRECTORY || relative.startsWith(CONTENT_PREFIX))
-      throw new Error(`Extra journey folder must lie inside ${root} and outside content/: ${directory}`);
+    if (!relative || relative.startsWith("../") || relative === ".." || path.isAbsolute(relative) || relative === CONTENT_DIRECTORY || relative.startsWith(CONTENT_PREFIX) ||
+      relative === JOURNEYS_DIRECTORY || relative.startsWith(JOURNEYS_PREFIX))
+      throw new Error(`Extra journey folder must lie inside ${root} and outside content/ and journeys/: ${directory}`);
     if (!existsSync(absolute) || !statSync(absolute).isDirectory()) throw new Error(`Missing extra journey folder: ${absolute}`);
-    const other = journeyFolders.includes(id) ? `${JOURNEYS_PREFIX}${id}` : folders[id];
+    const other = journeyFolders.includes(id) ? journeyContentPath(id) : folders[id];
     if (other) throw new Error(`Journey folder ${id} exists twice: ${other} and ${relative}`);
     folders[id] = relative;
   }
@@ -198,18 +205,40 @@ function resolveExtraJourneyFolders(root: string, directories: readonly string[]
 }
 
 /**
- * Read the content of `root` from disk: every file below `content/` and
- * `public/` and in the extra journey folders, data files with their bytes.
+ * The journey folders of `root`, by ID, sorted: the folders below `journeys/`
+ * (dot folders skipped) that have a `content/` folder. One with only drafts
+ * (`authoring/`) is not a journey yet.
+ */
+export function journeyFolderIds(root: string): string[] {
+  const journeys = journeysDirectory(root);
+  if (!existsSync(journeys)) return [];
+  return readdirSync(journeys, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && !entry.name.startsWith(".") &&
+      statSync(path.join(journeys, entry.name, JOURNEY_CONTENT_DIRECTORY), { throwIfNoEntry: false })?.isDirectory())
+    .map((entry) => entry.name)
+    .sort();
+}
+
+/**
+ * What content:build reads below `root`, relative to it: the core layer
+ * (`content`), each journey's content layer (`journeys/<journeyId>/content`)
+ * and the shared `public`. The tools that build in a staging copy
+ * (city:bundle, journey:release) copy these and fingerprint them.
+ */
+export function contentInputFolders(root: string): string[] {
+  return [CONTENT_DIRECTORY, ...journeyFolderIds(root).map(journeyContentPath), "public"];
+}
+
+/**
+ * Read the content of `root` from disk: every file below `content/`, each
+ * journey's `journeys/<id>/content/` and `public/` and in the extra journey
+ * folders, data files with their bytes. The journey folders are those of
+ * journeyFolderIds.
  * With `scope` "manifests" only the journey folders and their manifests are
  * read (for readJourneyManifests).
  */
 export function readContentTree(root: string, scope: "all" | "manifests" = "all", options: ContentLoadOptions = {}): ContentTree {
-  const journeys = journeysDirectory(root);
-  const contentFolders = existsSync(journeys)
-    ? readdirSync(journeys, { withFileTypes: true })
-      .filter((entry) => entry.isDirectory() && !entry.name.startsWith("."))
-      .map((entry) => entry.name)
-    : [];
+  const contentFolders = journeyFolderIds(root);
   const extra = resolveExtraJourneyFolders(root, options.extraJourneyDirectories ?? [], contentFolders);
   const tree = {
     root,
@@ -228,6 +257,7 @@ export function readContentTree(root: string, scope: "all" | "manifests" = "all"
   const voiceRecords = voiceRecordsOf(root, tree.journeyFolders);
   const add = (treePath: string) => files.set(treePath, isDataFile(treePath, journeyFileOf(tree, treePath)) ? readFileSync(path.join(root, treePath)) : null);
   for (const relative of listFiles(coreLayerDirectory(root))) add(`${CONTENT_PREFIX}${relative}`);
+  for (const id of contentFolders) for (const relative of listFiles(path.join(root, journeyContentPath(id)))) add(`${journeyContentPath(id)}/${relative}`);
   for (const folder of Object.values(extra)) for (const relative of listFiles(path.join(root, folder))) add(`${folder}/${relative}`);
   const shared = path.join(root, "public");
   if (existsSync(shared)) for (const relative of listFiles(shared)) files.set(`${PUBLIC_PREFIX}${relative}`, null);
@@ -236,7 +266,7 @@ export function readContentTree(root: string, scope: "all" | "manifests" = "all"
 }
 
 /** A journey's recorded.json (voice-records.ts: voiceRecordsFolder + RECORDED_FILE). */
-export const recordedVoicesFile = (journeyId: string) => `authoring/journeys/${journeyId}/voice/recorded.json`;
+export const recordedVoicesFile = (journeyId: string) => `${JOURNEYS_DIRECTORY}/${journeyId}/${JOURNEY_AUTHORING_DIRECTORY}/voice/recorded.json`;
 
 /**
  * What the journeys' recorded.json files (voice-records.ts) say about the voices recorded up to a name the player sets:
@@ -323,7 +353,7 @@ function manifestsFromTree(tree: ContentTree): JourneyManifest[] {
 }
 
 /**
- * Every journey folder below `content/journeys/` (and every extra journey
+ * Every journey of `journeys/` (its `content/` folder, and every extra journey
  * folder of `options`) with its `manifest.json`, sorted by the manifest
  * `order` (reads only the manifests).
  */
@@ -345,7 +375,7 @@ export function journeyCatalogFromManifests(manifests: readonly JourneyManifest[
 /** Without any journey folder there is nothing to play; name the file that registers one. */
 export function requireJourneyManifests(manifests: readonly JourneyManifest[]): void {
   if (!manifests.length)
-    throw new Error("旅行編が登録されていません: content/journeys/<旅行編ID>/manifest.json を追加してください（No journey folder with a manifest.json below content/journeys/）。");
+    throw new Error("旅行編が登録されていません: journeys/<旅行編ID>/content/manifest.json を追加してください（No journey folder with a content/manifest.json below journeys/）。");
 }
 
 /** The validated journey catalog of loaded sources (generated from the journey manifests). */
@@ -361,8 +391,8 @@ export function readJourneyCatalog(root: string): JourneyCatalog {
 }
 
 /**
- * Content layers: the core layer (`content/` without the journey folders),
- * then every journey folder (below `content/journeys/` and the extra ones)
+ * Content layers: the core layer (`content/`), then every journey's content
+ * layer (`journeys/<journeyId>/content/` and the extra journey folders)
  * in manifest order.
  */
 export function contentLayers(root: string, manifests = readJourneyManifests(root)): ContentLayer[] {
@@ -414,7 +444,7 @@ export function contentSourcesFromTree(tree: ContentTree): ContentSources {
     const type = classifyContentFile(item.relative, item.layer.type);
     if (type.type === "unknown") {
       const hint = item.layer.type === "core" && item.relative === JOURNEY_CATALOG_KIND
-        ? " (journeys are registered by content/journeys/<journeyId>/manifest.json)" : "";
+        ? " (journeys are registered by journeys/<journeyId>/content/manifest.json)" : "";
       throw new Error(`Unknown content file: ${item.file}${hint}`);
     }
     if (type.type === "catalog") catalogFiles.set(type.kind, [...(catalogFiles.get(type.kind) ?? []), item]);
@@ -634,7 +664,7 @@ export function cityLayer(sources: ContentSources, cityId: string): ContentLayer
   return journeyLayer(sources, journeys[0].id);
 }
 
-/** Root-relative posix path for messages, e.g. `content/journeys/milano/stories/dates/milano_date_confession.ink`. */
+/** Root-relative posix path for messages, e.g. `journeys/milano/content/stories/dates/milano_date_confession.ink`. */
 export function displayPath(root: string, file: string): string {
   return toPosix(path.relative(root, file));
 }

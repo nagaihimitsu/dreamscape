@@ -51,7 +51,7 @@ export const MANIFEST_KEY_ORDER: readonly string[] = Object.keys(journeyManifest
 type Target = { file: string; titleJa: string; schema: z.ZodType; patterns: string[]; exclude?: string[];
   /** A catalog merged from layers: its merge table (a layer's file may leave out the keys it lists). */
   fragment?: FieldTable };
-const layers = ["content", "content/journeys/*", "authoring/templates/*"];
+const layers = ["content", "journeys/*/content", "authoring/templates/*"];
 const inLayers = (relative: string) => layers.map((layer) => `/${layer}/${relative}`);
 const inJourneys = (relative: string) => layers.slice(1).map((layer) => `/${layer}/${relative}`);
 

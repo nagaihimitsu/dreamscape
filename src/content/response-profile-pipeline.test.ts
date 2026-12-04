@@ -100,7 +100,7 @@ describe("response profile cross-file validation", () => {
   it("rejects a memoryless effect used by an ordinary date", async () => {
     // An ordinary date written with # effect: (a one-scene file; Milan's dates are knots of place files and name none).
     await oneSceneCafeDate(fixture);
-    await changeJson("content/journeys/milano/romance/effect_catalog.json", (data) => {
+    await changeJson("journeys/milano/content/romance/effect_catalog.json", (data) => {
       delete data.effects.find((effect: { id: string }) => effect.id === "sound_cafe_01_2_1").memoryId;
     });
     await expect(buildContent(fixture, false)).rejects.toThrow(/outside recovery: sound_cafe_01_2_1/);

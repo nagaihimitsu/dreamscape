@@ -8,7 +8,7 @@ import { withheldFilesPlugin } from "./scripts/withheld-files.ts";
 import { localizedContentPlugin } from "./scripts/localized-content-plugin.ts";
 
 // `npm run content:build` assembles the served files (root public/ plus every
-// content/journeys/<journeyId>/public/) into this generated folder.
+// journeys/<journeyId>/content/public/) into this generated folder.
 // Run it before calling vite directly (npm run dev, build and test do it).
 // The development server serves all of them; a production build copies them without
 // those of the journeys players cannot open yet (scripts/withheld-files.ts).
