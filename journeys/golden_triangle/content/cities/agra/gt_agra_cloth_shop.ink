@@ -13,6 +13,32 @@ INCLUDE modules.ink
 // 二着目：札の値段か、ラフィークの値段（₹2,000／₹1,500。一着目を安く付けたときは出ない）。
 // 関係値は服を手に入れる選択肢にだけ付ける（何度でも入れる場面なので、買わずに出る道には付けない）。
 
+::: shop gt_agra_cloth_shop
+name: 金糸刺繍の店
+description: 大通りから路地へ入った、ザルドージー（金や銀の糸の刺繍）の店。店先で、職人が木の枠に張った布に針を刺している。
+heroine_line: あの人、さっきから一度も顔を上げないね。針の音しか聞こえない
+outfits: gt_anarkali_jade gt_salwar_kameez_navy
+photo_asset: gt_img_agra_cloth_shop
+:::
+
+::: outfit gt_salwar_kameez_navy
+costume: salwar_kameez_01
+name: 紺のサルワール・カミーズ
+description: 膝下まである長い上着（カミーズ）に、足首ですぼまるゆったりしたズボン（サルワール）、肩には透ける薄布（ドゥパッタ）を合わせるインドの装い。紺の地に、銀の糸で刺した小さな花（ザルドージー）。
+price: 1800
+bought_line: ズボンなのに、ちゃんとよそ行きなんだね。……これなら、一日じゅう歩いても平気そう
+terms: gt_term_salwar_kameez gt_term_dupatta
+:::
+
+::: outfit gt_anarkali_jade
+costume: anarkali_01
+name: 翡翠色のアナルカリ
+description: 胸の下で切り替えて、裾まで傘のように広がる長い上着に、足首にしわを寄せてはく細身のズボン（チュリダール）と、肩に透ける薄布（ドゥパッター）を合わせるインドの装い。翡翠色の地に、金の糸で縁どった赤い花の刺繍（ザルドージー）。薄布は橙色。
+price: 2400
+bought_line: くるっと回ると、裾がぜんぶ広がるんだって。……一回だけね。笑わないで見てて
+terms: gt_term_anarkali gt_term_churidar gt_term_dupatta
+:::
+
 // 初めて店に入ったときだけ。この後に、交渉の場面（gt_agra_cloth_shop_haggle）が続く。
 === gt_agra_cloth_shop_intro ===
 # scene: talk

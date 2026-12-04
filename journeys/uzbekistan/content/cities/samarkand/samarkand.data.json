@@ -11101,11 +11101,7 @@
       "destinations": [
         {
           "id": "samarkand_siyob_bazaar",
-          "cityId": "samarkand",
-          "nameJa": "シヨブ・バザール",
           "nameEn": "Siyob Bazaar",
-          "descriptionJa": "ビビハニム・モスクに隣接する市場で、パン、ドライフルーツ、香辛料などを扱う。",
-          "backgroundId": "uz_bg_samarkand_siyob_bazaar",
           "facts": [
             {
               "publisher": "sam.uz（独立都市ガイド）",
@@ -11119,11 +11115,7 @@
         },
         {
           "id": "samarkand_ulugh_beg_observatory",
-          "cityId": "samarkand",
-          "nameJa": "ウルグベク天文台",
           "nameEn": "Ulugh Beg Observatory",
-          "descriptionJa": "ウルグベクの天文台では、岩盤を掘った大型観測器の地下部分が残っている。",
-          "backgroundId": "uz_bg_samarkand_ulugh_beg_observatory",
           "facts": [
             {
               "publisher": "sam.uz（独立都市ガイド）",
@@ -11137,11 +11129,7 @@
         },
         {
           "id": "samarkand_afrasiab_museum",
-          "cityId": "samarkand",
-          "nameJa": "アフラシャブ博物館",
           "nameEn": "Afrasiyab Museum",
-          "descriptionJa": "古代サマルカンドの遺跡に隣接し、7世紀の使節を描いた壁画などを収蔵する博物館。",
-          "backgroundId": "uz_bg_samarkand_afrasiab_museum",
           "facts": [
             {
               "publisher": "sam.uz（独立都市ガイド）",
@@ -11155,11 +11143,7 @@
         },
         {
           "id": "samarkand_hazrat_khizr",
-          "cityId": "samarkand",
-          "nameJa": "ハズラティ・ヒズル・モスク前",
           "nameEn": "Hazrat Khizr Mosque Exterior",
-          "descriptionJa": "アフラシャブの南端の丘にあるモスク。現在の建物には19世紀以降の増改築が重なる。",
-          "backgroundId": "uz_bg_samarkand_hazrat_khizr",
           "facts": [
             {
               "publisher": "sam.uz（独立都市ガイド）",
@@ -11173,11 +11157,7 @@
         },
         {
           "id": "samarkand_rukhabad",
-          "cityId": "samarkand",
-          "nameJa": "ルハバード廟前",
           "nameEn": "Rukhabad Mausoleum Exterior",
-          "descriptionJa": "グーリ・アミールの近くにある、華やかな門構えを持たない煉瓦造の霊廟。",
-          "backgroundId": "uz_bg_samarkand_rukhabad",
           "facts": [
             {
               "publisher": "sam.uz（独立都市ガイド）",
@@ -11191,11 +11171,7 @@
         },
         {
           "id": "samarkand_university_boulevard",
-          "cityId": "samarkand",
-          "nameJa": "大学大通り",
           "nameEn": "University Boulevard",
-          "descriptionJa": "旧市街と19世紀以降に発展した市街の間を結ぶ、並木のある大通り。",
-          "backgroundId": "uz_bg_samarkand_university_boulevard",
           "facts": [
             {
               "publisher": "sam.uz（独立都市ガイド）",

@@ -58,23 +58,22 @@ describe("integrated journey content contract", () => {
     const stops = result.journey.episodes.filter(
       (episode) => episode.cityId === cityData.id && episode.kind !== "city_finale",
     );
-    expect(stops.map((episode) => episode.landmarkId)).toEqual([
-      "duomo_milano", "galleria_vittorio_emanuele_ii", "last_supper", "castello_sforzesco",
+    // In the order the entries are written (docs/16 stage 4c-2): the play order is the map's.
+    expect(stops.map((episode) => episode.landmarkId).sort()).toEqual([
+      "castello_sforzesco", "duomo_milano", "galleria_vittorio_emanuele_ii", "last_supper",
     ]);
     // Milan's entries only: other journeys add their own story battles.
     const milanLandmarks = new Set(result.tourism.landmarks.filter((landmark) => landmark.cityId === cityData.id).map((landmark) => landmark.id));
     const milanBattles = new Set(result.battles.filter((battle) => battle.landmarkId ? milanLandmarks.has(battle.landmarkId) : battle.cityId === cityData.id)
       .map((battle) => battle.id));
-    expect(result.journey.storyBattles.map((entry) => entry.battleId).filter((id) => milanBattles.has(id))).toEqual([
-      "milano_la_scala_b01", "milano_brera_c01",
+    expect(result.journey.storyBattles.map((entry) => entry.battleId).filter((id) => milanBattles.has(id)).sort()).toEqual([
+      "milano_brera_c01", "milano_la_scala_b01",
     ]);
     const finale = result.journey.episodes.find(
       (episode) => episode.cityId === cityData.id && episode.kind === "city_finale",
     )!;
     expect(finale.landmarkId).toBeNull();
-    expect(finale.requiredEpisodeIds).toEqual(
-      stops.map((episode) => episode.id),
-    );
+    expect([...finale.requiredEpisodeIds].sort()).toEqual(stops.map((episode) => episode.id).sort());
     expect(finale.epilogueStoryId).toBe("places/milano_darsena.milano_epilogue");
     expect(result.tourismGuides).toBe(result.tourism.landmarks.filter((landmark) => landmark.guideStoryId).length);
     const cityConversations = result.journey.episodes.filter((episode) => episode.epilogueStoryId).length +
@@ -82,9 +81,12 @@ describe("integrated journey content contract", () => {
     expect(result.epilogueScenarios).toBe(8 * cityConversations);
   });
 
-  it("requires a city's first episode to start without prerequisites", () => {
+  it("requires an episode of the city to start without prerequisites", () => {
     expect(() => checkJourney((data) => {
-      data.episodes[0].requiredEpisodeIds = [data.episodes[1].id];
+      data.episodes.forEach((episode, index) => {
+        delete episode.when;
+        episode.requiredEpisodeIds = [data.episodes[(index + 1) % data.episodes.length].id];
+      });
     })).toThrow("Entry episode must begin the route without prerequisites");
   });
 
@@ -158,14 +160,13 @@ describe("the main parts' shape and the progression check in the build (unified 
 
   // The scene items the build passes to the check (sceneItemsOf; the item design §2.5 7): Delhi's Jama Masjid battle scene gives the
   // carried attar (# on_done: item), Delhi's epilogue scene the carried wedding invitation, Agra's finale battle scene the petha.
-  // Each call starts from the repository's file (changeCatalogEntry), so one call writes every finale it changes.
-  const changeGtFinales = (whens: Record<string, (required: string[]) => unknown>) =>
-    changeCatalogEntry(fixture, "progression/journey.json", "episodes", "gt_agra_finale", (_entry: Episode, fragment: { episodes: Episode[] }) => {
-      for (const episode of fragment.episodes) {
-        const when = whens[episode.cityId];
-        if (episode.kind === "city_finale" && when) Object.assign(episode, { when: when(episode.requiredEpisodeIds), requiredEpisodeIds: [] });
-      }
-    });
+  // Each finale is in its city's files: one call each (each starts from the repository's file, changeCatalogEntry).
+  const changeGtFinales = async (whens: Record<string, (required: string[]) => unknown>) => {
+    for (const [cityId, when] of Object.entries(whens))
+      await changeCatalogEntry(fixture, "progression/journey.json", "episodes", `gt_${cityId}_finale`, (episode: Episode) => {
+        Object.assign(episode, { when: when(episode.requiredEpisodeIds), requiredEpisodeIds: [] });
+      });
+  };
   const allOf = (required: string[], ...more: unknown[]) => ({ all: [...required.map((id) => ({ episodeCompleted: id })), ...more] });
 
   it("reads the items the scenes give: a carried item an earlier city's main battle gives is held some day (no stop, no Debug-start warning)", async () => {

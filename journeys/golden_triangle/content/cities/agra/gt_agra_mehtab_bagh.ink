@@ -10,6 +10,35 @@ INCLUDE modules.ink
 // 結果ごとの出来事と彼女の反応は、手伝いの knot（gt_agra_mehtab_bagh_ball_*）にまとめ、一球目と二球目で同じものを使う。
 // 写真代を払うかは、手伝いの knot の選択（払わなくても話は進む）。
 
+::: destination agra_mehtab_bagh
+name: メヘターブ・バーグ
+description: ヤムナー川をはさんでタージ・マハルの向かいにある庭園。
+background: gt_bg_agra_mehtab_bagh
+:::
+
+::: date gt_agra_date_mehtab_bagh
+kind: normal
+title: 塀を越えたらアウト
+description: 庭の塀の外の空き地で、村の子どもたちのクリケットに、一人足りないと呼ばれる。
+clear_title: タージを背に、投げる方
+clear_description: タージ・マハルの見える空き地で、村の子どもたちとクリケットをした。{heroine_name}は投げる方を選び、十二歳のキャプテンには、しっかり写真代を請求された。
+min_romance_stage: 1
+destination: agra_mehtab_bagh
+reward_only_once: true
+background: gt_bg_agra_mehtab_bagh
+min_affection: 0
+repeatable: false
+needs_deferred: false
+choice_count: 2
+effect_count: 2
+allow_after_ending: true
+:::
+
+::: memory gt_agra_date_mehtab_bagh_memory
+title: 塀を越えたらアウト
+description: タージを背にした空き地で、初めて最初に選ばれた日。本気で投げた一球。
+:::
+
 // 【3】
 === gt_agra_date_mehtab_bagh ===
 # scene: date

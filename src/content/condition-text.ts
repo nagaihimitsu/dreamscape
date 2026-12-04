@@ -144,3 +144,52 @@ export function combineWhenUntil(when: readonly Condition[], until: readonly Con
   const parts = [...when, ...(until.length ? [{ not: until.length === 1 ? until[0] : { any: [...until] } }] : [])];
   return parts.length === 0 ? undefined : parts.length === 1 ? parts[0] : { all: parts };
 }
+
+const NAMED: Record<string, string> = {
+  encounterSeen: "seen", encounterCompleted: "done", landmarkVisited: "visited", guideRead: "guide", battlePlayed: "battle",
+  episodeCompleted: "episode", cityCompleted: "city", datePlayed: "date", epilogueViewed: "epilogue", epilogueStarted: "epilogue_started",
+  rented: "rented", time: "time", flag: "flag", met: "met", condition: "condition", clue: "clue", outfit: "outfit", snsComment: "comment",
+  snsLiked: "liked",
+};
+const FLAGS: Record<string, string> = {
+  couple: "couple", dateSinceRejection: "date_since_rejection", rejected: "rejected", confessionReady: "confession_ready",
+  normalDateAvailable: "normal_date_available",
+};
+const RANGES: Record<string, string> = { cityDay: "day", journeyDay: "journey_day", money: "money", romanceStage: "stage", datesCompleted: "dates" };
+const range = (value: { atLeast?: number; atMost?: number }) => (value.atLeast !== undefined ? `>= ${value.atLeast}` : `<= ${value.atMost}`);
+
+/**
+ * The text form of a condition one part (or `not` and one part) is: what parseConditionText reads back into it.
+ * Undefined for any other condition (`all`・`any`, or a form the text does not have).
+ */
+export function conditionText(condition: Condition): string | undefined {
+  const text = (() => {
+    const entries = Object.entries(condition as Record<string, unknown>);
+    if (entries.length !== 1) return undefined;
+    const [[key, value]] = entries;
+    if (key === "not") {
+      const inner = conditionText(value as Condition);
+      return inner && !inner.startsWith("not ") ? `not ${inner}` : undefined;
+    }
+    const object = value as Record<string, unknown>;
+    if (key in NAMED) return typeof value === "string" ? `${NAMED[key]} ${value}` : undefined;
+    if (key in FLAGS) return value === true ? FLAGS[key] : undefined;
+    if (key in RANGES) return `${RANGES[key]} ${range(object)}`;
+    switch (key) {
+      case "item": return `item ${String(object.id)} ${String(object.is)}`;
+      case "episodesCompleted": return `episodes ${String(object.city)} >= ${String(object.atLeast)}`;
+      case "rides": return `rides ${String(object.mode)} >= ${String(object.atLeast)}`;
+      case "battlesPlayed": return `battles ${String(object.city)} >= ${String(object.atLeast)}`;
+      case "relationship": return `rel ${String(object.axis)} ${range(object)}`;
+      case "tourOffer": return `tour ${String(object.tour)} by ${String(object.offer)}`;
+      case "weekday": return Array.isArray(value) ? `weekday ${value.join(",")}` : undefined;
+    }
+    return undefined;
+  })();
+  if (text === undefined) return undefined;
+  try {
+    return JSON.stringify(parseConditionText(text)) === JSON.stringify(condition) ? text : undefined;
+  } catch {
+    return undefined;
+  }
+}

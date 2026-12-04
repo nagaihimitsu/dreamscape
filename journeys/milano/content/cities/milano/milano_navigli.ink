@@ -4,7 +4,35 @@ INCLUDE modules.ink
 // ナヴィリオ地区の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // デート。
 
-// デート（本筋）。romance/date_catalog.json の milano_night_01 の storyId がこの knot を指す。
+::: destination milano_naviglio_night
+name: ナヴィリオの夜景
+description: 運河の橋から、揺れる灯りと街の暮らしを眺める。
+background: milano_night_landmark
+:::
+
+::: date milano_night_01
+kind: normal
+title: 拍を外して歩く
+description: 夜のナヴィリオで歩く速さが合わない。その理由を彼女から話す。
+min_romance_stage: 1
+min_affection: 0
+when: episodes milano >= 1
+reward_only_once: true
+background: milano_night_landmark
+repeatable: false
+needs_deferred: false
+choice_count: 2
+effect_count: 2
+allow_after_ending: true
+destination: milano_naviglio_night
+:::
+
+::: memory sound_memory_night_01
+title: 拍を外して歩く
+description: 橋の手前で足を止め、自分たちの速さを選んだ。
+:::
+
+// デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_night_01 ===
 # scene: date
@@ -114,7 +142,35 @@ INCLUDE modules.ink
 橋を下りて、二人は違う速さで同じ角を曲がった。
 -> END
 
-// デート（本筋）。romance/date_catalog.json の milano_navigli_date_01 の storyId がこの knot を指す。
+::: destination milano_navigli
+name: ナヴィリオ地区
+description: 運河に沿って歩き、洗濯場の残る小さな路地へ寄る。
+background: milano_navigli_date
+:::
+
+::: date milano_navigli_date_01
+kind: normal
+destination: milano_navigli
+title: 片方だけの手袋
+description: 洗濯屋小路で、落とし物をどう待つかで意見が割れる。
+min_romance_stage: 1
+min_affection: 0
+when: episode milano_castello_episode
+allow_after_ending: true
+reward_only_once: true
+background: milano_navigli_date
+repeatable: false
+needs_deferred: false
+choice_count: 2
+effect_count: 2
+:::
+
+::: memory sound_memory_navigli_date_01
+title: 片方だけの手袋
+description: 石の洗い場の前で、持ち主が戻るのを待った。
+:::
+
+// デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_navigli_date_01 ===
 # scene: date

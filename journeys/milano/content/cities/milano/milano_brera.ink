@@ -4,7 +4,78 @@ INCLUDE modules.ink
 // ブレラ絵画館の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // 観光案内、特殊戦C、道中交流とデート。
 
-// 観光案内。tourism/catalog.json の guideStoryId がこの knot を指す。
+::: landmark brera_case
+name: ブレラ絵画館
+description: ブレラで衣装係と演出家が、同じ布の端を持っている。
+image_asset: brera_courtyard_case_photo
+battle: milano_brera_c01
+clues: brera_original_altar brera_collection_transfer brera_distributed_panels brera_collection_origins brera_mantegna_purchase brera_colours brera_show brera_view brera_legacy
+:::
+
+::: clue brera_original_altar
+landmark: brera_case
+kind: document
+title: 記録１：カメリーノの祭壇
+description: クリヴェッリのカメリーノ祭壇画は、もともとカメリーノのサン・ドメニコ教会の主祭壇に置かれていた。ブレラ宮殿中庭の写真に、この絵は写っていない。
+:::
+
+::: clue brera_collection_transfer
+landmark: brera_case
+kind: document
+title: 記録２：ミラノへ届いた箱
+description: 公式の作品解説によると、カメリーノの祭壇画は1811年にブレラへ届いた。ナポレオン政権下、委員は各地の絵を学生が学べる収集を目指し、マルケの教会などから作品を徴発した。
+:::
+
+::: clue brera_distributed_panels
+landmark: brera_case
+kind: document
+title: 別々の場所に残る板絵
+description: 作品解説では、三つの主要画面はブレラに残り、上部の三点は取引を経てフランクフルトとベルンに分かれたと説明される。中庭の写真からは板絵の細部を確かめられない。
+:::
+
+::: clue brera_collection_origins
+landmark: brera_case
+kind: document
+title: 別の収集：絵画館の始まり
+description: ブレラ絵画館は1809年に正式に設立された。その前にも、学校の学生が作品を学べるよう収集があった。この一般的な沿革だけでは、個別の作品の元の場所はわからない。
+:::
+
+::: clue brera_mantegna_purchase
+landmark: brera_case
+kind: document
+title: 別の作品：ローマから来た絵
+description: 公式解説によると、マンテーニャの《死せるキリスト》はボッシがローマの美術商のもとで見つけ、1824年にブレラに入った。カメリーノの祭壇画とは別の作品。
+:::
+
+::: clue brera_colours
+landmark: brera_case
+kind: document
+title: 画面の内側・衣装
+description: 美術館は赤と緑、青と白などの衣装の配色を、イタリアとフランスの旗への暗示と解説している。
+:::
+
+::: clue brera_show
+landmark: brera_case
+kind: document
+title: 画面の外側・最初の観客
+description: 1859年、統一運動の進展を祝うブレラの展覧会で《接吻》が発表された。
+:::
+
+::: clue brera_view
+landmark: brera_case
+kind: document
+title: 別作品の視点
+description: マンテーニャ《死せるキリスト》では身体の短縮表現が鑑賞者を場面に引き込む。
+:::
+
+::: clue brera_legacy
+landmark: brera_case
+kind: document
+title: 収蔵のきっかけ
+description: 《接吻》は発注者の遺贈で1886年に絵画館の所蔵になった。これは公開当時とは別の出来事。
+:::
+
+// 観光案内。
 === brera_case_guide ===
 # scene: guide
 # background: milano_brera_case
@@ -20,7 +91,25 @@ INCLUDE modules.ink
 二人はこちらを見ず、そのまま絵画館へ入った。
 -> END
 
-// ───── 特殊戦C（証拠連結）。battles/catalog.json の milano_brera_c01 の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。主張は手伝いの knot milano_brera_c01_claim（knot の名前＋_claim）。
+::: story_battle milano_brera_c01
+title: 青い布をほどくまで
+description: ブレラで衣装係と演出家が、同じ布の端を持っている。
+action_label: ブレラ絵画館へ行く
+:::
+
+::: battle milano_brera_c01
+title: 青い布をほどくまで
+description: ブレラで衣装係と演出家が、同じ布の端を持っている。
+enemy_name: ミーナ
+enemy_title: 衣装を一色にしたい演出家
+enemy_description: 弟と小劇場を切り盛りする。遠くの客にも別れが伝わる衣装を選びたい。
+quiz: milano_special_c_brera_quiz
+format: C
+landmark: brera_case
+background: milano_brera_date
+:::
+
+// ───── 特殊戦C（証拠連結）。1本の流れ（「::: quiz」の欄でクイズ）。主張は手伝いの knot milano_brera_c01_claim（knot の名前＋_claim）。
 === milano_brera_c01 ===
 # scene: battle
 # background: milano_brera_date
@@ -203,7 +292,35 @@ wrong: 衣装を役者の配役や単一の軍の制服と断定する根拠は�
     断ったあとの足が、いちばん描きたい足だったんだ
     -> END
 
-// デート（本筋）。romance/date_catalog.json の milano_brera_date_01 の storyId がこの knot を指す。
+::: destination milano_brera
+name: ブレラ絵画館
+description: ハイエツの『接吻』の前で、違う細部に目を留める。
+background: milano_brera_date
+:::
+
+::: date milano_brera_date_01
+kind: normal
+destination: milano_brera
+title: 振り返る前のひとこと
+description: ブレラの《接吻》を前に、彼女は別れる側の台詞を自分で選ぶ。
+min_romance_stage: 1
+min_affection: 0
+when: episode milano_last_supper_episode
+allow_after_ending: true
+reward_only_once: true
+background: milano_brera_date
+repeatable: false
+needs_deferred: false
+choice_count: 2
+effect_count: 2
+:::
+
+::: memory sound_memory_brera_date_01
+title: 振り返る前のひとこと
+description: 絵の前で別れの挨拶を考えた。
+:::
+
+// デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_brera_date_01 ===
 # scene: date

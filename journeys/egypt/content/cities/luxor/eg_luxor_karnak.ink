@@ -31,7 +31,46 @@ INCLUDE modules.ink
 // - 遺跡の中では食べない（アブドゥが「外で」と言う）。フールは煮たそら豆（文化 S39）。
 // 歩いたらフラグ eg_luxor_scarab_walked（ギザの告白のデートと、屋台が読む）。歩くかは彼女が決める。
 
-// 観光案内。tourism/catalog.json の guideStoryId がこの knot を指す。
+::: landmark luxor_karnak
+name: カルナック神殿
+description: ナイルの東岸の、アメン神の大神殿。古代の名はイペト・スウト（いちばん選ばれた場所）。奥に聖なる池がある。
+image_asset: eg_img_luxor_karnak
+battle: eg_luxor_main_karnak_battle
+clues: eg_obs_luxor_karnak_rams eg_obs_luxor_karnak_pylon eg_obs_luxor_karnak_axis
+:::
+
+::: clue eg_obs_luxor_karnak_rams
+landmark: luxor_karnak
+kind: hotspot
+title: 羊の頭のスフィンクス
+description: 入口の両側に並ぶ羊の頭のスフィンクスは、もとは船着き場から第2塔門へ続く道に並んでいた。今の第1塔門を建てたときに、脇へ移された。
+:::
+
+::: clue eg_obs_luxor_karnak_pylon
+landmark: luxor_karnak
+kind: hotspot
+title: 未完成の塔門
+description: 今の第1塔門は第30王朝に建て始めたが、最後まで完成しなかった。幅113m、厚さ15m。内側に積まれた日干しれんがが、どう建てたかの手がかりになっている。
+:::
+
+::: clue eg_obs_luxor_karnak_axis
+landmark: luxor_karnak
+kind: hotspot
+title: 門の奥へ続く道
+description: アメン大神殿は、東西の軸に沿って建つ。けれど例外的に、南北の軸も持っている。
+:::
+
+::: episode eg_luxor_main_karnak
+kind: episode
+landmark: luxor_karnak
+battle: eg_luxor_main_karnak_battle
+title: 歩かない賭け
+description: 「いちばん選ばれた場所」と呼ばれた神殿。聖なる池のスカラベのまわりを、人が黙って歩いている。そばの日陰に、番人が一人。
+clear_title: 古い石に、新しい習わし
+clear_description: 番人アブドゥは、三つの場所で、彼女を歩きたくさせようとした。賭けたのは、奥さんのフールのサンドイッチ。何を願うかは、誰も口にしなかった。
+:::
+
+// 観光案内。
 // クイズの答え（習わしの古さ・オベリスクの足もと・中庭の下）を先に言わない。地の文で講義をしない。
 // 聖なる池の身清め（ルクソール A1-2、観光・文化省）は、彼女が一行で言う。
 === eg_luxor_karnak_guide ===
@@ -65,7 +104,19 @@ INCLUDE modules.ink
 ……みんな、同じ向きに回ってる。何かの、おまじない？
 -> END
 
-// ───── 本筋。battles/catalog.json の eg_luxor_main_karnak_battle の storyId がこの knot を指す。
+::: battle eg_luxor_main_karnak_battle
+title: 歩かない賭け
+description: 聖なる池のスカラベのそばで、番人が新聞紙の包みを膝にのせている。七回、願いごとは口に出さずに、と言われて、彼女は断る。
+landmark: luxor_karnak
+enemy_name: アブドゥ
+enemy_title: カルナック神殿の番人
+enemy_description: 聖なる池のスカラベのそばの日陰にいる番人。ここへ来て願いごとのない人はいない、と言い張る。昼は、奥さんのフールのサンドイッチ。
+quiz: eg_luxor_main_karnak_quiz
+background: eg_bg_luxor_karnak
+portrait: abstract
+:::
+
+// ───── 本筋。
 // クイズ1：習わしは新しい／2：女王のオベリスクは倒されず包まれた／3：中庭の下の七百の像（ルグランの日誌は見つかっていない）。
 // アブドゥは話の途中で一度だけ声をひそめる（クイズ2の前）。口ぐせ「ここ、ここを見なさい」。
 // 女王自身が囲った説（Digital Karnak の仮説）は、彼女が遠慮がちに一行で言う。

@@ -55,11 +55,13 @@ export async function addCatalogWishToContent(fixtureRoot: string, change: (wish
   const milano = path.join(fixtureRoot, "journeys/milano/content");
   // Milan's city data file: its parts of the encounter catalog and the entry rules (a city's entries: docs/16 stage 4c-1).
   const dataFile = path.join(milano, "cities/milano/milano.data.json");
-  const catalog = await readCatalogPart(dataFile, "encounters/catalog.json") as { items: EncounterItem[]; encounters: EncounterDefinition[] };
+  const catalog = await readCatalogPart(dataFile, "encounters/catalog.json") as { schemaVersion?: number; items?: EncounterItem[]; encounters?: EncounterDefinition[] };
+  catalog.schemaVersion ??= 1;
   const wish = catalogWish();
   change(wish);
-  catalog.items.push(...structuredClone(fixture.items));
-  catalog.encounters.push(wish);
+  // Milan's items are registration blocks (docs/16 stage 4c-2): its data file may have no list of items.
+  (catalog.items ??= []).push(...structuredClone(fixture.items));
+  (catalog.encounters ??= []).push(wish);
   await writeCatalogPart(dataFile, "encounters/catalog.json", catalog);
   await writeCatalogPart(dataFile, "encounters/entry-rules.json", { schemaVersion: 2, entries: fixture.entryRules });
   await mkdir(path.join(milano, "stories/encounters"), { recursive: true });

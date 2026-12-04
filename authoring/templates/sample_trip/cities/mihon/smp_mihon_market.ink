@@ -8,7 +8,36 @@
 INCLUDE modules.ink
 -> DONE
 
-// ───── 案内（本筋。tourism/catalog.json の guideStoryId がこの住所を指す）。
+::: landmark mihon_market
+name: 見本の朝市
+description: パン屋のサラが、街の人は時間を守らないと怒っている。
+image_asset: smp_img_mihon_market
+battle: smp_mihon_special_b_market
+clues: smp_obs_mihon_market_rain smp_obs_mihon_market_timer smp_obs_mihon_market_rows
+:::
+
+::: clue smp_obs_mihon_market_rain
+landmark: mihon_market
+kind: document
+title: 雨の日の休み
+description: 朝市は雨の日だけ休む。
+:::
+
+::: clue smp_obs_mihon_market_timer
+landmark: mihon_market
+kind: document
+title: パン屋の砂時計
+description: パン屋は焼き時間を砂時計で計り、パンを一度も焦がしたことがないと言われる。
+:::
+
+::: clue smp_obs_mihon_market_rows
+landmark: mihon_market
+kind: document
+title: 店の並び
+description: 朝市の店の並びは、何代も同じ順番のまま。
+:::
+
+// ───── 案内（本筋。すぐ上の欄の場面）。
 // - 規則は通常の観光案内と同じ：# effect は置かない。選択肢は書ける（段階3a。例は時計塔の案内）。日本語が基本。長さの目安は40行以内（ビルドでは確かめない）。
 // - 観光地（tourism/catalog.json の mihon_market）の battleId が特殊戦なので、初めて訪ねるとこの案内の後に特殊戦が始まる。
 // - 最初の行の # photo: は、朝市の絵（public/assets/album/smp_album_market.webp）をアルバムに入れる例（説明の札なし）。
@@ -28,6 +57,25 @@ INCLUDE modules.ink
 # emotion: happy
 わ、三時パンのいい匂い。……でもあの人、なんだか怒ってない？
 -> END
+
+::: story_battle smp_mihon_special_b_market
+title: 誰も時間を守らない？
+description: 朝市で、パン屋のサラの大きすぎる断言に資料を一枚突きつける。
+action_label: 朝市へ行く
+:::
+
+::: battle smp_mihon_special_b_market
+title: 誰も時間を守らない？
+description: 朝市で、パン屋のサラの大きすぎる断言に資料を一枚突きつける。全3問のうち第2問は矛盾追及。
+landmark: mihon_market
+enemy_name: サラ
+enemy_title: 焼き時間にうるさいパン屋
+enemy_description: 焼きたてを食べてほしいのに、客は好きな時間にしか来ない。待たせるのも待つのも苦手。
+quiz: smp_mihon_special_b_market_quiz
+format: B
+background: smp_bg_mihon_market
+portrait: abstract
+:::
 
 // ───── 特殊戦B・矛盾追及（本筋。battles/catalog.json の format: "B"、reasoning.kind: "contradiction"。storyId がこの住所を指す）。
 // - knot の名前はバトルID。1本の流れ（段階5）：クイズの欄（::: quiz）でクイズ、-> reasoning -> が止まる所（資料を選ぶ画面）。reasoning.roundIndex（ここでは1）の

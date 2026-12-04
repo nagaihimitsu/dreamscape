@@ -1,20 +1,6 @@
 {
   "schemaVersion": 1,
   "catalogs": {
-    "glossary/terms.json": {
-      "schemaVersion": 1,
-      "terms": [
-        {
-          "id": "smp_term_mihon_sanji_pan",
-          "nameJa": "三時パン",
-          "readingJa": "さんじパン",
-          "aliasJa": null,
-          "category": "food",
-          "lineJa": "見本の街の朝市で焼く架空の丸パン。表に三時を指す針の模様がある。",
-          "imageId": "smp_img_mihon_sanji_pan"
-        }
-      ]
-    },
     "presentation/characters.json": {
       "schemaVersion": 1,
       "characters": [
@@ -47,20 +33,6 @@
     },
     "progression/story.json": {
       "schemaVersion": 1,
-      "flags": [
-        {
-          "id": "smp_mihon_lili_told_why",
-          "noteJa": "リリが、止まった時計を残したい理由を話した（しおりの露店の「自分で描いたの？」）。"
-        },
-        {
-          "id": "smp_mihon_bookmark_to_heroine",
-          "noteJa": "デートで、三時のしおりをヒロインに渡した。"
-        },
-        {
-          "id": "smp_mihon_bookmark_kept",
-          "noteJa": "デートで、三時のしおりを自分で持っておくと答えた。"
-        }
-      ],
       "conditions": {
         "smp_mihon_lili_heard": {
           "all": [

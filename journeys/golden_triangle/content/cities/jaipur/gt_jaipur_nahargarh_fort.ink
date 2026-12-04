@@ -7,6 +7,35 @@ INCLUDE modules.ink
 // 「名前を呼ぶ」を3回（call_her_name）・何もしないで待つ（just_wait）。結果の選択肢の # profile: で1回目の噛み合いが決まる。
 // 扉には名前を描かない（扉に王妃の名前が書かれていたことは確かめられていないので、地の文でも言わない）。
 
+::: destination jaipur_nahargarh_fort
+name: ナハルガル城
+description: ジャイプール市街を望む丘上の城。
+background: gt_bg_jaipur_nahargarh_fort
+:::
+
+::: date gt_jaipur_date_nahargarh_fort
+kind: normal
+title: 同じ形の部屋
+description: 王妃の部屋が同じ造りで並ぶ宮殿で、かくれんぼ。王が廊下を通って会いに来たと伝わる建物。
+clear_title: 正面から来てほしい
+clear_description: 同じ形の部屋が並ぶ宮殿で、かくれんぼをした。王が廊下から通ったという部屋の前で、{heroine_name}は「待つだけじゃなくて、自分からも行きたい」と言った。
+min_romance_stage: 1
+destination: jaipur_nahargarh_fort
+reward_only_once: true
+background: gt_bg_jaipur_nahargarh_fort
+min_affection: 0
+repeatable: false
+needs_deferred: false
+choice_count: 2
+effect_count: 2
+allow_after_ending: true
+:::
+
+::: memory gt_jaipur_date_nahargarh_fort_memory
+title: 同じ形の部屋
+description: 同じ形の部屋の迷路で探し合ったかくれんぼ。廊下ではなく、正面から。
+:::
+
 // 【3】
 === gt_jaipur_date_nahargarh_fort ===
 # scene: date

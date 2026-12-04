@@ -5,6 +5,35 @@ INCLUDE modules.ink
 // デリーの赤い城（チャッタ・チョーク）で、彼女は腕輪の棚に手を伸ばしたところで生徒たちの波に遮られ、買えずじまいだった。その続き。
 // 腕輪は必ず一組買う（選択のない買い物）。代金と品物は、頭の # on_done: で、デートを終えたときに当たる。
 
+::: destination jaipur_johari_bazaar
+name: ジョーハリー・バザール
+description: 宝飾品や工芸品を扱う市場。
+background: gt_bg_jaipur_johari_bazaar
+:::
+
+::: date gt_jaipur_date_johari_bazaar
+kind: normal
+title: 欲しいものは、欲しいと
+description: 宝石街の端の腕輪屋で、初めての値切り。デリーの赤い城で買えなかった腕輪の続き。
+clear_title: 自分で欲しいと言った音
+clear_description: 宝石街の端の腕輪屋で、{heroine_name}は初めて値切り、欲しいものを欲しいと言った。歩くたびに、手首で小さな音がする。
+min_romance_stage: 1
+destination: jaipur_johari_bazaar
+reward_only_once: true
+background: gt_bg_jaipur_johari_bazaar
+min_affection: 0
+repeatable: false
+needs_deferred: false
+choice_count: 2
+effect_count: 2
+allow_after_ending: true
+:::
+
+::: memory gt_jaipur_date_johari_bazaar_memory
+title: 欲しいものは、欲しいと
+description: 自分で選んで、欲しいと言って買った腕輪の、からんという音。
+:::
+
 // 【3】
 === gt_jaipur_date_johari_bazaar ===
 # scene: date

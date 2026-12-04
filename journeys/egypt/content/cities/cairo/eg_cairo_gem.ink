@@ -27,6 +27,45 @@ INCLUDE modules.ink
 // 事実の元：クイズの出典（main M1・M5・M6、Statue of Ramesses II の「2006年に汚染と振動を避けて移した」）と、
 //   Wikipedia「Grand Egyptian Museum」（ガラスの屋根の大広間、大階段に60を超える展示、大階段の上からピラミッドが見える、正門の吊り下げオベリスク）。
 
+::: landmark cairo_gem
+name: 大エジプト博物館
+description: ギザのピラミッドの近くの大きな博物館。大階段で、古い修理の跡をめぐって言い合う修復家二人に、手を一本貸す。
+image_asset: eg_img_cairo_gem
+battle: eg_cairo_main_gem_battle
+clues: eg_obs_cairo_gem_triangle eg_obs_cairo_gem_alabaster eg_obs_cairo_gem_entrance
+:::
+
+::: clue eg_obs_cairo_gem_triangle
+landmark: cairo_gem
+kind: hotspot
+title: 大きな三角の屋根
+description: 建物の形は角を落とした三角形。国際設計競技で選ばれたアイルランドの建築家ヘネガン・ペンの設計で、賞金は25万ドルだった。
+:::
+
+::: clue eg_obs_cairo_gem_alabaster
+landmark: cairo_gem
+kind: hotspot
+title: 透ける石の壁
+description: 正面の壁は、光を通すアラバスターの石でできている。博物館の前の広場には、ナツメヤシが植えられている。
+:::
+
+::: clue eg_obs_cairo_gem_entrance
+landmark: cairo_gem
+kind: hotspot
+title: 入口の屋根
+description: 大エジプト博物館は2025年11月1日に全面開館し、11月4日から通常の公開を始めた。11月4日は、ツタンカーメン王の墓が見つかった日。
+:::
+
+::: episode eg_cairo_main_gem
+kind: episode
+landmark: cairo_gem
+battle: eg_cairo_main_gem_battle
+title: 明かりを持つ人
+description: 大エジプト博物館の大階段で、像の耳の古い糊を外すか残すか言い合う修復家二人に、手を一本貸す。
+clear_title: 耳を落とすな
+clear_description: 明かりを持つだけのはずが、口を出して人を傷つけた。像の耳の裏には、六十年前の人の鉛筆の字が残っていた。ハディールは、謝っても返事をしなかった。
+:::
+
 // ───── 観光案内（tourism/catalog.json の cairo_gem の guideStoryId）。外の広場。
 === eg_cairo_gem_guide ===
 # scene: guide
@@ -56,6 +95,19 @@ INCLUDE modules.ink
 # emotion: smile
 運んだ人たち、大変だったろうな。……中、早く見たい
 -> END
+
+::: battle eg_cairo_main_gem_battle
+title: 明かりを持つ人
+description: 大エジプト博物館の大階段で、像の耳の古い糊を外すか残すか、三週間言い合っている修復家二人に、手を一本貸す。
+landmark: cairo_gem
+enemy_name: ヤヒヤ
+enemy_title: 手の絵を描く修復家
+enemy_description: 大エジプト博物館で古い物の修理をしている。手帳に描くのは、人の手だけ。六十年前の糊に残った親指の跡を、消したくない。
+quiz: eg_cairo_main_gem_quiz
+background: eg_bg_cairo_gem
+portrait: abstract
+enemy_quote: 「動かした人の手も、像の一部です」
+:::
 
 // ───── クイズ（本筋。battles/catalog.json の eg_cairo_main_gem_battle の storyId）。1本の流れ。
 // ハディールは名乗るまで呼び名（# unnamed）。ヤヒヤが彼女の名を呼んでからは eg_hadeel。

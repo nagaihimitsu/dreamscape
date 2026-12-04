@@ -4,7 +4,26 @@ INCLUDE modules.ink
 // ファテープル・シークリーの場所のファイル（2026-11-10 に新しい書き方へ形を移した）。
 // バトル（対決）は、このファイルの最後の knot。
 
-// 観光案内。tourism/catalog.json の guideStoryId がこの knot を指す。
+::: landmark agra_fatehpur_sikri
+name: ファテープル・シークリー
+description: 尾根の上に残る赤い石の都。巨大な門の石段で、碑文を読んだ男が崩れ落ちている。
+image_asset: gt_img_agra_fatehpur_sikri
+battle: gt_agra_main_fatehpur_sikri_battle
+observation: false
+clues:
+:::
+
+::: episode gt_agra_main_fatehpur_sikri
+kind: episode
+landmark: agra_fatehpur_sikri
+battle: gt_agra_main_fatehpur_sikri_battle
+title: 橋の上の家
+description: 大門の碑文を読んで崩れ落ちた建設業者に、人生の決断を迫られる。
+clear_title: 決めてくれなかった人
+clear_description: 代わりに決めなかったことに、お礼を言われた。四時のミキサー車は予定どおり。二階の奥に、本を読む部屋が増える。
+:::
+
+// 観光案内。
 === gt_agra_fatehpur_sikri_guide ===
 # scene: guide
 # background: gt_bg_agra_fatehpur_sikri
@@ -49,7 +68,19 @@ INCLUDE modules.ink
 ……あの人、大丈夫かな
 -> END
 
-// ───── バトル（本筋）。battles/catalog.json の gt_agra_main_fatehpur_sikri_battle の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
+::: battle gt_agra_main_fatehpur_sikri_battle
+title: 橋の上の家
+description: ファテープル・シークリーの大門の碑文を読んだ建設業者が、石段で崩れ落ちた。午後四時、彼の家の屋根を流すミキサー車が来る。
+landmark: agra_fatehpur_sikri
+enemy_name: ムケーシュ
+enemy_title: 自分の家だけ建てられない建設業者
+enemy_description: 人の家を三十年建ててきた。三年前から、息子夫婦と暮らすための自分の家を建てている。決断を他人に任せたがるのは、自分の現場だけだ。
+quiz: gt_agra_main_fatehpur_sikri_quiz
+background: gt_bg_agra_fatehpur_sikri
+portrait: abstract
+:::
+
+// ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_agra_main_fatehpur_sikri_battle ===
 # scene: battle
 # background: gt_bg_agra_fatehpur_sikri

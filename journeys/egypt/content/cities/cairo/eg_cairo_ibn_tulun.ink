@@ -21,7 +21,50 @@ INCLUDE modules.ink
 //   * 突かれた後、彼女は自分で井戸をのぞく。映ったのは自分の顔（笑い）。それを見て、ラナは友だちに電話をかける。
 //   * らせんの塔の会話で、彼女が自分で「上ってみたい」と言い、帰りに今度は二人で井戸をのぞく。
 
-// ───── 観光案内。tourism/catalog.json の guideStoryId がこの knot を指す。
+::: landmark cairo_ibn_tulun
+name: イブン・トゥールーン・モスク
+description: らせんの塔の下で、空港の出発の案内をにらんでいる女性が、隣の家の井戸の言い伝えにこだわっている。
+image_asset: eg_img_cairo_ibn_tulun
+battle: eg_cairo_special_c_ibn_tulun
+clues: eg_obs_cairo_ibn_tulun_spiral eg_clue_cairo_ibn_tulun_ark_hill eg_clue_cairo_ibn_tulun_flood_well eg_clue_cairo_ibn_tulun_samarra eg_clue_cairo_ibn_tulun_cretan_house
+:::
+
+::: clue eg_obs_cairo_ibn_tulun_spiral
+landmark: cairo_ibn_tulun
+kind: hotspot
+title: 外の螺旋の階段
+description: ミナレットの外側を、階段が螺旋に巻いて上っていく。
+:::
+
+::: clue eg_clue_cairo_ibn_tulun_ark_hill
+landmark: cairo_ibn_tulun
+kind: document
+title: 感謝の丘の言い伝え
+description: モスクは「感謝の丘（ゲベル・ヤシュクル）」に建つ。ノアの方舟が流れ着いたのはアララト山ではなく、この丘だと言い伝えられる。
+:::
+
+::: clue eg_clue_cairo_ibn_tulun_flood_well
+landmark: cairo_ibn_tulun
+kind: document
+title: 中庭の井戸の言い伝え
+description: 隣の家の伝説では、洪水の最後の水は、この家の中庭の井戸から引いていったとされる。
+:::
+
+::: clue eg_clue_cairo_ibn_tulun_samarra
+landmark: cairo_ibn_tulun
+kind: document
+title: サーマッラーの塔
+description: 元のミナレットの外の階段は、イラクのサーマッラーの螺旋のミナレットに倣ったと学者は見る。今の石の塔は、のちの時代の建て直しと考えられている。
+:::
+
+::: clue eg_clue_cairo_ibn_tulun_cretan_house
+landmark: cairo_ibn_tulun
+kind: document
+title: クレタの女の家
+description: 隣の家は1545年と1631年の二つの家からなり、クレタ出身の女性の持ち物になって「クレタの女の家」と呼ばれた。イギリス人の収集家ガイヤー・アンダーソンが1935年から住んだ。
+:::
+
+// ───── 観光案内。
 // クイズ1の答え（羊皮紙を指に巻いた言い伝え）を先に言わない。彼女の問い「どうしてこういう形に」で止める。
 === eg_cairo_ibn_tulun_guide ===
 # scene: guide
@@ -64,7 +107,26 @@ INCLUDE modules.ink
 冗談。でも、どうしてこういう形にしたんだろう。気になる
 -> END
 
-// ───── 推理クイズC（証拠連結）。battles/catalog.json の eg_cairo_special_c_ibn_tulun の storyId がこの knot を指す。
+::: story_battle eg_cairo_special_c_ibn_tulun
+title: 井戸に映らなかった顔
+description: らせんの塔の下で、空港の出発の案内をにらんでいる女性が、隣の家の井戸の言い伝えにこだわっている。
+action_label: イブン・トゥールーンへ行く
+:::
+
+::: battle eg_cairo_special_c_ibn_tulun
+title: 井戸に映らなかった顔
+description: らせんの塔の下で、ラナが空港の出発の案内をにらんでいる。隣の家の井戸をのぞいても、何も映らなかったという。
+landmark: cairo_ibn_tulun
+enemy_name: ラナ
+enemy_title: 見送りに行けない人
+enemy_description: 結論を急ぐ早口。今夜シドニーへ発つ友だちに「どっちでもいいでしょ」と言ってしまい、それきり口をきいていない。
+quiz: eg_cairo_special_c_ibn_tulun_quiz
+format: C
+background: eg_bg_cairo_ibn_tulun
+portrait: abstract
+:::
+
+// ───── 推理クイズC（証拠連結）。
 // 地図に出る条件は頭の # when:（カイロの本筋を2つ終えた後。設計 8章）。progression/journey.json の storyBattles に登録。
 // 第1問・第2問はモスクの塔の下、第2問の後に隣の家（ガイヤー・アンダーソン博物館）の中庭の井戸へ移って、主張と資料と第3問。
 // 5回目の書き直し（2026-11-30）：婚約（インド編アーグラと重なる）も、動画（インド編デリーの階段井戸と重なる）もやめた。

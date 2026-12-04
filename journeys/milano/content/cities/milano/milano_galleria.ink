@@ -5,7 +5,53 @@ INCLUDE modules.ink
 // 観光案内、通常戦、道中交流と会話、デート（告白を除く特別なデートも、地図の出来事がガッレリアにある）。
 // 訪問の流れ：案内 → 観察 → 「回らない願掛け」 → 「券を一枚」 → バトル → 「リナの紋章室」。観察の後の場面は、終わると次の場面か観察へ戻る。
 
-// 観光案内。tourism/catalog.json の guideStoryId がこの knot を指す。
+::: landmark galleria_vittorio_emanuele_ii
+name: ヴィットーリオ・エマヌエーレ2世のガッレリア
+description: 二人の後ろで、見知らぬ人が同じ動きを繰り返している。
+image_asset: galleria_milano_photo
+battle: milano_galleria_01
+clues: galleria_roof_light galleria_bull_card galleria_shopfronts galleria_city_link
+:::
+
+::: clue galleria_roof_light
+landmark: galleria_vittorio_emanuele_ii
+kind: hotspot
+title: 空を区切る細い線
+description: 頭上の明るい面はガラス、それを区切る骨組みは鉄。華やかな壁の装飾から視線を上げると、光を取り込みながら通路を覆う構造が見える。
+:::
+
+::: clue galleria_bull_card
+landmark: galleria_vittorio_emanuele_ii
+kind: document
+title: 資料：雄牛の出身地
+description: 床の雄牛はトリノの紋章。この写真では雄牛の細部は確認できないため、資料カードで紹介する。雄牛の上で回ると幸運が来るという言い伝えもあるが、その効き目が確認された史実ではない。
+:::
+
+::: clue galleria_shopfronts
+landmark: galleria_vittorio_emanuele_ii
+kind: hotspot
+title: 椅子が道へ向く
+description: 通路の両側には店やカフェ。写真の店先には椅子も見える。買い物だけでなく、一杯を飲みながら街を眺める時間も、この通りの風景に加わっている。
+:::
+
+::: clue galleria_city_link
+landmark: galleria_vittorio_emanuele_ii
+kind: hotspot
+title: 店の先にも続く道
+description: 中央の通路は店舗の入口だけで終わらない。ガッレリアはドゥオモ広場とスカラ広場をつなぐ屋根付きの道でもある。写真で見える通路の先を、街の動線としてたどってみよう。
+:::
+
+::: episode milano_galleria_episode
+kind: episode
+landmark: galleria_vittorio_emanuele_ii
+battle: milano_galleria_01
+title: そこ、映っています
+description: 二人の後ろで、見知らぬ人が同じ動きを繰り返している。
+clear_title: ガッレリア編 クリア
+clear_description: 録音を消した広場に、今度は自分の足で戻れる。
+:::
+
+// 観光案内。
 === galleria_vittorio_emanuele_ii_guide ===
 # scene: guide
 # background: milano_galleria
@@ -22,7 +68,18 @@ INCLUDE modules.ink
 今の、巻き戻したのわたしじゃないよね
 -> END
 
-// ───── バトル（本筋）。battles/catalog.json の milano_galleria_01 の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
+::: battle milano_galleria_01
+title: そこ、映っています
+description: 二人の後ろで、見知らぬ人が同じ動きを繰り返している。
+landmark: galleria_vittorio_emanuele_ii
+enemy_name: サンドロ
+enemy_title: 笑顔を借りる広告屋
+enemy_description: ガッレリアを背景に商品の撮影をする。通行人の都合より、次の注文を優先する。
+quiz: milano_main_galleria_quiz
+background: milano_galleria
+:::
+
+// ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === milano_galleria_01 ===
 # scene: battle
 # background: milano_galleria
@@ -321,7 +378,27 @@ wrong: 床がある都市はミラノ。描かれた雄牛が表す都市はト�
     あれで握手してたら、立派なお土産ができてたね
     -> END
 
-// デート（本筋）。romance/date_catalog.json の milano_invitation_01 の storyId がこの knot を指す。
+::: date milano_invitation_01
+kind: special
+title: 片道だけの先導
+description: ガッレリアで、彼女が先に曲がる。
+min_romance_stage: 2
+min_affection: 0
+when: episodes milano >= 1
+reward_only_once: true
+background: milano_city_date_landmark
+repeatable: false
+needs_deferred: false
+choice_count: 1
+effect_count: 1
+:::
+
+::: memory sound_memory_invitation_01
+title: 片道だけの先導
+description: いつもと逆の先導役を選んだ。
+:::
+
+// デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_invitation_01 ===
 # scene: date
@@ -388,7 +465,28 @@ wrong: 床がある都市はミラノ。描かれた雄牛が表す都市はト�
 ここで、今日はわたしが待ってたかったの
 -> END
 
-// デート（本筋）。romance/date_catalog.json の milano_reassurance_01 の storyId がこの knot を指す。
+::: date milano_reassurance_01
+kind: reassurance
+title: 今日は返事をしない日
+description: 保留のあと、ガッレリアで普段の話をするには何が要るかを二人で決める。
+min_romance_stage: 2
+min_affection: 0
+when: episodes milano >= 1
+when: time night
+reward_only_once: true
+background: milano_city_date_landmark
+repeatable: false
+needs_deferred: true
+choice_count: 1
+effect_count: 1
+:::
+
+::: memory sound_memory_reassurance_01
+title: 今日は返事をしない日
+description: 返事を急がずに過ごす時間を選んだ。
+:::
+
+// デート（本筋）。
 // 「待って」の後に、夜だけ出る（JSON の when の time night。2026-11-13）。「今日は返事をしない」と言った日には返事をせず、次の日以降の昼に、
 // ダルセナで彼女から返事をする（milano_darsena.ink の milano_answer_01）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
@@ -456,7 +554,36 @@ wrong: 床がある都市はミラノ。描かれた雄牛が表す都市はト�
 次の柱まで歩いて、彼女から「昨日、何食べた？」と尋ねた。その答えだけを、今日はちゃんと待った。
 -> END
 
-// デート（本筋）。romance/date_catalog.json の milano_city_date_01 の storyId がこの knot を指す。
+::: destination milano_galleria_revisit
+name: ガッレリアの帰り道
+description: 屋根の下の通りで旅の出来事を振り返る。
+background: milano_city_date_landmark
+:::
+
+::: date milano_city_date_01
+kind: normal
+title: 帰り道の予約
+description: ガッレリアの合流点で、旅のあとに会う理由を二人で探す。
+min_romance_stage: 1
+min_affection: 0
+when: episodes milano >= 1
+when: city milano
+allow_after_ending: true
+reward_only_once: true
+background: milano_city_date_landmark
+repeatable: false
+needs_deferred: false
+choice_count: 2
+effect_count: 2
+destination: milano_galleria_revisit
+:::
+
+::: memory sound_memory_city_date_01
+title: 帰り道の予約
+description: 帰り道を少し延ばした。
+:::
+
+// デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_city_date_01 ===
 # scene: date
@@ -564,7 +691,29 @@ wrong: 床がある都市はミラノ。描かれた雄牛が表す都市はト�
 今度こそ帰る方を向いた。ガラスの二人も、ほとんど同時に向きを変えた。
 -> END
 
-// デート（本筋）。romance/date_catalog.json の milano_rain_pause_01 の storyId がこの knot を指す。
+::: date milano_rain_pause_01
+kind: special
+title: 雨が決めた相席
+description: ガッレリアの入口で、傘を開くまでのわずかな時間をどう使うか。
+min_romance_stage: 1
+min_affection: 0
+when: episodes milano >= 1
+when: episode milano_galleria_episode
+until: episode milano_last_supper_episode
+reward_only_once: true
+background: milano_city_date_landmark
+repeatable: false
+needs_deferred: false
+choice_count: 1
+effect_count: 1
+:::
+
+::: memory sound_memory_rain_pause_01
+title: 雨が決めた相席
+description: 屋根の端で雨を待った。
+:::
+
+// デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_rain_pause_01 ===
 # scene: date
@@ -628,7 +777,25 @@ wrong: 床がある都市はミラノ。描かれた雄牛が表す都市はト�
 立ち止まる人と追い越す人が分かれていく。彼女が傘を開いたとき、雨はまだ小降りだった。
 -> END
 
-// デート（本筋）。romance/date_catalog.json の milano_recovery_01 の storyId がこの knot を指す。
+::: date milano_recovery_01
+kind: special
+title: 一言ずつ先に言う
+description: ガッレリアの人波を離れ、今日の希望を一つだけ口にする。
+min_romance_stage: 1
+min_affection: 0
+when: episodes milano >= 1
+when: rejected
+when: date_since_rejection
+reward_only_once: false
+background: milano_city_date_landmark
+repeatable: true
+recovery: true
+needs_deferred: false
+choice_count: 1
+effect_count: 1
+:::
+
+// デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_recovery_01 ===
 # scene: date

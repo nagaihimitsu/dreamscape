@@ -62,7 +62,40 @@ INCLUDE modules.ink
     この街の子だね。言い方が、もう三時
     -> END
 
-// ───── 0：案内（本筋。tourism/catalog.json の guideStoryId がこの住所を指す）。# effect は置かない。
+::: landmark mihon_clock_tower
+name: 見本の時計塔
+description: 針が三時で止まったままの、見本用の架空の時計塔。
+image_asset: smp_img_mihon_clock_tower
+battle: smp_mihon_main_clock_tower_battle
+clues: smp_obs_mihon_clock_tower_hands smp_obs_mihon_clock_tower_gear
+:::
+
+::: clue smp_obs_mihon_clock_tower_hands
+landmark: mihon_clock_tower
+kind: hotspot
+title: 三時で止まった針
+description: 文字盤の針は三時を指したまま動かない。
+:::
+
+::: clue smp_obs_mihon_clock_tower_gear
+landmark: mihon_clock_tower
+kind: hotspot
+image_asset: smp_img_mihon_clock_tower_face
+title: 歯の欠けた歯車
+description: 文字盤の横の小窓から見える歯車は、歯が一つ欠けている。針が三時で止まったのは、この歯のせいだという人もいる。
+:::
+
+::: episode smp_mihon_main_clock_tower
+kind: episode
+landmark: mihon_clock_tower
+battle: smp_mihon_main_clock_tower_battle
+title: 止まった針の理由
+description: 時計塔で、時計を直したい時計番のトーマに会う。
+clear_title: いつ来ても三時
+clear_description: 止まった針が、街の約束になっていたと分かった。
+:::
+
+// ───── 0：案内（本筋。すぐ上の欄の場面）。# effect は置かない。
 // 行の札 # local_word: smp_mihon_word_trisol は、その行が出たときにその国の言葉を1つ覚える（下の扉の文字の行。learning/local-words.json の語で、ノートの「旅のことば」に並ぶ。その行では、語のカードが台詞と一緒に会話の窓の下に出る）。
 // 行の札 # em_shake: <語> は、その行の最初の<語>を小さく震わせる（ヒロインの「三時？」）。# em: <語> は、その行の最初の<語>を
 // 太字と強調の色で見せる（「止まってる」）。語は、その行の字に書いたとおりに書く（名前は {heroine_name} のまま）。
@@ -115,7 +148,20 @@ INCLUDE modules.ink
 近道、教えてもらっちゃった。……ちょっと得した気分
 -> END
 
-// ───── 0：バトル（本筋。battles/catalog.json の storyId がこの住所を指す）。1本の流れ（段階5）：頭の札の後に台詞を書き、
+::: battle smp_mihon_main_clock_tower_battle
+title: 止まった針の理由
+description: 時計塔で、時計を直したい時計番のトーマに会う。
+landmark: mihon_clock_tower
+enemy_name: トーマ
+enemy_title: 時計を直したい時計番
+enemy_description: 祖母から塔の番を継いだ青年。動かない歯車に毎朝油を差し、止まった時計の番人では仕事にならないと思っている。
+enemy_quote: 「動かない歯車にも、毎朝、油は差します」
+quiz: smp_mihon_main_clock_tower_quiz
+background: smp_bg_mihon_clock_tower
+portrait: abstract
+:::
+
+// ───── 0：バトル（本筋。すぐ上の欄の場面）。1本の流れ（段階5）：頭の札の後に台詞を書き、
 // クイズの欄（::: quiz <問題ID> 〜 :::）を置いた所でクイズの画面を出す（書いた順に1問目〜3問目。出典はデータファイルの sources に問題IDで書く）。
 // 戻ると quiz_correct（その問いの正誤）と battle_score（そこまでの正解数）が入る。
 // 呼び口の後の最初の行は、場面の始まりと同じく話し手と背景を書き直す。-> END の後に結果の画面。
@@ -227,6 +273,32 @@ wrong: 鐘は時刻の合図ではなく、街に戻ってきた人がいると�
     わたしも。来られるときに、また聞かせてください
 }
 -> END
+
+::: episode smp_mihon_finale
+kind: city_finale
+when: battle smp_mihon_main_clock_tower_battle
+when: battle smp_mihon_special_b_market
+when: battle smp_mihon_special_c_library
+epilogue_story: places/smp_mihon_hotel.smp_mihon_epilogue
+battle: smp_mihon_finale_battle
+title: 時計を動かす日
+description: 町長のハンナが、時計を動かす図面を広げている。
+clear_title: 三時の約束
+clear_description: 町長のハンナも子どもの頃の『三時に会おう』を思い出し、時計を動かす図面をひとまず丸めた。
+:::
+
+::: battle smp_mihon_finale_battle
+title: 時計を動かす日
+description: 町長のハンナが、時計を動かす図面を広げている。
+scope: city_finale
+city: mihon
+enemy_name: ハンナ
+enemy_title: 時計を動かしたい町長
+enemy_description: 旅人に『時間にいいかげんな街』と言われるのが悔しい。子どもの頃の約束の言葉は、忘れたふりをしている。
+quiz: smp_mihon_finale_quiz
+background: smp_bg_mihon_clock_tower
+portrait: abstract
+:::
 
 // ───── 都市フィナーレ（本筋。battles/catalog.json の scope: "city_finale" の storyId がこの住所を指す）：都市の最後の対決。3択5問。
 // フィナーレの会場（travel/mihon.json の smp_mihon_finale の地点）が時計塔なので、時計塔の場所のファイルに書く。knot の名前はバトルID。
@@ -484,7 +556,23 @@ Come back at three. Any three will do.
     手間賃だって。……三時のお茶代くらいには、なるかな
     -> END
 
-// ───── デート（本筋。romance/date_catalog.json の storyId がこの住所を指す）。地図に出る条件は頭の # when:。
+::: destination mihon_tower_square
+name: 時計塔の広場
+description: ベンチがどれも時計塔を向いている、見本の街の架空の広場。
+background: smp_bg_mihon_clock_tower
+:::
+
+::: date smp_mihon_date_tower_square
+kind: normal
+title: 三時までの席
+description: 時計塔の広場で、塔を向いたベンチに並んで座る。
+destination: mihon_tower_square
+background: smp_bg_mihon_clock_tower
+choice_count: 2
+effect_count: 2
+:::
+
+// ───── デート（本筋。すぐ上の欄の場面）。地図に出る条件は頭の # when:。
 // 頭の # hint: は、# when: がかなうまで街歩きの札の列に鍵のかかった灰色の札として出す一言（書いた言葉だけが出る。任意）。
 // デートの3択（噛み合いの選択）は、このデートの knot の中（stitch を含む）に置き、# option: と # profile: で書く。
 // 手伝いの knot（頭の札なし）の中の選択は「場面の中の選択」：乱数を使わず、札の効果だけが当たる。

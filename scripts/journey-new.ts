@@ -160,6 +160,7 @@ export function scaffoldJourney(
   const roles = new Map([
     ...sample.readme.core.map((item): [string, string] => [rename(item.file), item.role]),
     ...sample.readme.optional.flatMap((part) => part.files.map((file): [string, string] => [rename(file), `任意の部分「${part.title}」`])),
+    ...sample.readme.shared.map((file): [string, string] => [rename(file), "いくつかの任意の部分の項目だけの欄"]),
   ]);
   const list = sampleEntriesOf(files).map((entry) => `- [ ] \`${entry}\`${roles.has(entry) ? ` — ${roles.get(entry)}` : ""}`).join("\n");
   const fields: Record<string, string> = {

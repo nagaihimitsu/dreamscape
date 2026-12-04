@@ -1,6 +1,29 @@
 INCLUDE modules.ink
 -> DONE
 
+::: destination luxor_memnon
+name: メムノンの巨像
+description: 西岸の道ばたに座る、アメンヘテプ3世の2体の巨像。ローマ時代には、夜明けに像が音を出すと言われ、旅人が足に詩を刻んだ。
+background: eg_bg_luxor_memnon
+:::
+
+::: date eg_luxor_date_memnon
+kind: normal
+title: 聞こえた人の帳面
+description: 道ばたに座る二体の巨像。ローマの時代、朝に声を出すと評判になった石。
+clear_title: スプーンは、わたし
+clear_description: 巨像の足には、二千年近く前の旅人の字。道の向かいのガマールの帳面に、{heroine_name}は『聞こえなかった』と書き、行の終わりに一言足した。
+destination: luxor_memnon
+background: eg_bg_luxor_memnon
+choice_count: 2
+effect_count: 2
+:::
+
+::: memory eg_luxor_date_memnon_memory
+title: 聞こえなかった、と書いた
+description: メムノンの巨像の前で、茶売りのガマールの帳面に一行書いた。聞こえなかった。スプーンを鳴らしたのは、{heroine_name}だった。
+:::
+
 // メムノンの巨像のデート（2026-11-30 作り直し。W3）。設計：drafts/REWRITE_20261130.md の2章・4章、STORY_DESIGN.md の5章。
 // 芯：道の向かいの木の下でお茶を売るガマールは、客に「石の声が聞こえたか、聞こえなかったか」を、名前・国・日付と一緒に帳面に書かせる。
 //   巨像の足に旅人が字を刻んだ続きを、紙でやっているつもりの、決まりにうるさい人（自分の欲：帳面を正しく続けること）。

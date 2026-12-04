@@ -4,7 +4,35 @@ INCLUDE modules.ink
 // ノヴェチェント美術館の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // デート。
 
-// デート（本筋）。romance/date_catalog.json の milano_novecento_date_01 の storyId がこの knot を指す。
+::: destination milano_novecento
+name: ノヴェチェント美術館
+description: フォンタナのネオンとドゥオモ広場を同じ窓から眺める。
+background: milano_novecento_date
+:::
+
+::: date milano_novecento_date_01
+kind: normal
+destination: milano_novecento
+title: 空中に書いた名前
+description: ノヴェチェント美術館のネオンの前で、文字になる直前の線を二人で描く。
+min_romance_stage: 1
+min_affection: 0
+when: episode milano_duomo_episode
+allow_after_ending: true
+reward_only_once: true
+background: milano_novecento_date
+repeatable: false
+needs_deferred: false
+choice_count: 2
+effect_count: 2
+:::
+
+::: memory sound_memory_novecento_date_01
+title: 空中に書いた名前
+description: 空中で最後の一画を止めた。
+:::
+
+// デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_novecento_date_01 ===
 # scene: date

@@ -6,6 +6,35 @@ INCLUDE modules.ink
 // gt_<都市>_hotel_hub_dates.ink。2026-11-16 のユーザー判断：「まだいたい」と書いたことは、この場面の中では分からないように）。
 // 「読めなかった」と答えると、彼女は「いつか声で言う」と約束し、告白の夜にその約束どおり言い直す。
 
+::: destination delhi_lotus_temple
+name: ロータス寺院
+description: バハイ信仰の礼拝堂として1986年完成。多様な信仰の来訪者に開かれる。
+background: gt_bg_delhi_lotus_temple
+:::
+
+::: date gt_delhi_date_lotus_temple
+kind: normal
+title: 背中の字あて
+description: 話してはいけない礼拝堂で、彼女が背中に指で字を書いてくる。
+clear_title: 背中に書いた五文字
+clear_description: 話してはいけない礼拝堂で、{heroine_name}は背中に指で字を書いてきた。最後の五文字の正解は、まだ声では聞いていない。
+min_romance_stage: 1
+destination: delhi_lotus_temple
+reward_only_once: true
+background: gt_bg_delhi_lotus_temple
+min_affection: 0
+repeatable: false
+needs_deferred: false
+choice_count: 2
+effect_count: 2
+allow_after_ending: true
+:::
+
+::: memory gt_delhi_date_lotus_temple_memory
+title: 背中の字あて
+description: 白い花びらの静けさの中で、背中に書かれた五文字。点々が二つあったか、なかったか。
+:::
+
 // 【3】
 === gt_delhi_date_lotus_temple ===
 # scene: date

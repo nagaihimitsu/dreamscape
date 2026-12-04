@@ -73,11 +73,10 @@ describe("a moment quiz, as content:build reads it", () => {
     const tower = { [TOWER]: (text: string) => text.replace("=== smp_mihon_main_clock_tower ===\n# scene: battle\n",
       "=== smp_mihon_main_clock_tower ===\n# scene: battle\n# at: epilogue mihon\n# priority: -4\n") };
     expect(() => validateContent(sampleWith(tower))).toThrow(/推理のある形式（B・C）だけです[\s\S]*時点のクイズは地図に置けません：smp_mihon_main_clock_tower_battle/u);
-    // The coach stop's quiz listed as a special battle of the map.
-    const special = { "cities/mihon/mihon.data.json#progression/journey.json": json((value) => {
-      const battles = value.storyBattles as Record<string, unknown>[];
-      battles.push({ ...battles[0], battleId: "smp_mihon_special_b_coach" });
-    }) };
+    // The coach stop's quiz listed as a special battle of the map (a story_battle block: docs/16 stage 4c-2).
+    const special = { [STOP]: (text: string) => text.replace("::: battle smp_mihon_special_b_coach\n",
+      "::: story_battle smp_mihon_special_b_coach\ntitle: 三時に出た馬車\ndescription: 停留所の推理クイズ。\naction_label: 停留所へ行く\n:::\n\n" +
+      "::: battle smp_mihon_special_b_coach\n") };
     expect(() => validateContent(sampleWith(special))).toThrow("時点のクイズは地図に置けません：smp_mihon_special_b_coach");
   });
 
@@ -105,10 +104,7 @@ describe("the moment quiz's warnings (4.2)", () => {
 
   it("warns of its landmark's guide or observation, which never run, and not of the sample's (it has neither)", () => {
     expect(kinds(sample, "moment-quiz-landmark")).toEqual([]);
-    const observed = { "cities/mihon/mihon.data.json#tourism/catalog.json": json((value) => {
-      const stop = (value.landmarks as Record<string, unknown>[]).find((landmark) => landmark.id === "mihon_coach_stop")!;
-      delete stop.observation;
-    }) };
+    const observed = { [STOP]: (text: string) => text.replace("observation: false\n", "") };
     expect(kinds(sampleWith(observed), "moment-quiz-landmark")).toEqual([expect.stringContaining("mihon_coach_stop of the moment quiz smp_mihon_special_b_coach")]);
   });
 
@@ -116,17 +112,13 @@ describe("the moment quiz's warnings (4.2)", () => {
     // The quiz at the market (the special battle B's landmark, with a guide and an observation, visited from the map), its case
     // files moved there with it and the coach stop left out.
     const COACH_CLUES = ["smp_obs_mihon_coach_bell", "smp_obs_mihon_coach_timetable", "smp_obs_mihon_coach_trough"];
+    const MARKET_CLUES = "clues: smp_obs_mihon_market_rain smp_obs_mihon_market_timer smp_obs_mihon_market_rows";
     const atMarket = sampleWith({
+      // The registration blocks (docs/16 stage 4c-2): the stop's landmark block goes, its clues and quiz name the market.
+      [STOP]: (text) => text.replace(/::: landmark mihon_coach_stop\n[\s\S]*?\n:::\n/u, "").replaceAll("landmark: mihon_coach_stop\n", "landmark: mihon_market\n"),
+      "cities/mihon/smp_mihon_market.ink": (text) => text.replace(`${MARKET_CLUES}\n`, `${MARKET_CLUES} ${COACH_CLUES.join(" ")}\n`),
       "cities/mihon/mihon.data.json#tourism/catalog.json": json((value) => {
-        const landmarks = value.landmarks as Record<string, unknown>[];
-        value.landmarks = landmarks.filter((landmark) => landmark.id !== "mihon_coach_stop");
-        const market = landmarks.find((landmark) => landmark.id === "mihon_market")!;
-        market.clueIds = [...(market.clueIds as string[]), ...COACH_CLUES];
-        for (const clue of value.clues as Record<string, unknown>[]) if (COACH_CLUES.includes(clue.id as string)) clue.landmarkId = "mihon_market";
-      }),
-      "cities/mihon/mihon.data.json#battles/catalog.json": json((value) => {
-        const battles = (Array.isArray(value) ? value : value.battles) as Record<string, unknown>[];
-        battles.find((battle) => battle.id === "smp_mihon_special_b_coach")!.landmarkId = "mihon_market";
+        value.landmarks = (value.landmarks as Record<string, unknown>[]).filter((landmark) => landmark.id !== "mihon_coach_stop");
       }),
       "cities/mihon/mihon.data.json#city": json((value) => { value.landmarkIdsPlanned = (value.landmarkIdsPlanned as string[]).filter((id) => id !== "mihon_coach_stop"); }),
     });

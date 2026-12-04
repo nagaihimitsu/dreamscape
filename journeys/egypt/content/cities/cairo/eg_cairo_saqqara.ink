@@ -95,7 +95,61 @@ INCLUDE modules.ink
 窓の外で、建物が少しずつまばらになっていった。
 -> END
 
-// 【観光案内】tourism/catalog.json の cairo_saqqara の guideStoryId がこの knot を指す。クイズの答えは言わない。
+::: landmark cairo_saqqara
+name: サッカラ
+description: 階段ピラミッドの周壁の前で、寝そべって彫られた扉を写す大学院生に会う。映画の悪役の墓を探す団体が、こちらへ来る。
+image_asset: eg_img_cairo_saqqara
+battle: eg_cairo_main_saqqara_battle
+clues: eg_obs_cairo_saqqara_six_steps eg_obs_cairo_saqqara_limestone eg_obs_cairo_saqqara_scaffold eg_clue_cairo_saqqara_curse eg_clue_cairo_horemheb
+order: guide battle observe
+:::
+
+::: clue eg_obs_cairo_saqqara_six_steps
+landmark: cairo_saqqara
+kind: hotspot
+title: 六つの段
+description: 階段ピラミッドは台地から6段で立ち上がる。エジプトで最も古い巨大な石の建物とされる。
+:::
+
+::: clue eg_obs_cairo_saqqara_limestone
+landmark: cairo_saqqara
+kind: hotspot
+title: むき出しの石積み
+description: それまでの墓は日干しれんがで造られていた。ジェセル王の墓は、石灰岩をたくさん使った最初の建物で、かつては磨いた白い石灰岩で覆われていた。
+:::
+
+::: clue eg_obs_cairo_saqqara_scaffold
+landmark: cairo_saqqara
+kind: hotspot
+title: 下の段の足場
+description: この写真の足場は修復のためのもの。修復は2006年に始まり、14年かけて、2020年3月に見学が再開された。
+:::
+
+::: clue eg_clue_cairo_saqqara_curse
+landmark: cairo_saqqara
+kind: document
+title: 本物の呪いの文
+description: サッカラの古い役人の墓には、本物の墓の呪いの文が、まれに残っている。墓を荒らす泥棒より、墓を世話する神官に宛てて、墓を大切に、清らかに保てと求めたものらしい。ツタンカーメンの墓には、呪いの文は彫られていなかった。――サッカラで、碑文を写す大学院生のハーテムに聞いた。
+:::
+
+::: clue eg_clue_cairo_horemheb
+landmark: cairo_saqqara
+kind: document
+title: 使われなかった将軍の墓
+description: 将軍ホルエムヘブは、サッカラに自分の墓を造った。けれど本当に王になると、王家の谷に王の格にふさわしい新しい墓を造り、サッカラの墓には葬られなかった。――サッカラで、ハーテムに聞いた。
+:::
+
+::: episode eg_cairo_main_saqqara
+kind: episode
+landmark: cairo_saqqara
+battle: eg_cairo_main_saqqara_battle
+title: にわか案内人
+description: サッカラの周壁の前で、寝そべって彫りを写す大学院生のために、団体の案内役を買って出る。
+clear_title: 掃除当番への張り紙
+clear_description: 本物の墓の呪いの文は、墓の世話をする神官に宛てたものだったらしい。その一言で団体は大笑いし、光は戻らなかった。ハーテムは「明日は、来ないでください」と言った。
+:::
+
+// 【観光案内】クイズの答えは言わない。
 === eg_cairo_saqqara_guide ===
 # scene: guide
 # background: eg_bg_cairo_saqqara
@@ -144,7 +198,20 @@ INCLUDE modules.ink
 あ、今の光、きれい。帰る前に、あの扉の写真を撮っておきたいな
 -> END
 
-// 【クイズ】battles/catalog.json の eg_cairo_main_saqqara_battle の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
+::: battle eg_cairo_main_saqqara_battle
+title: にわか案内人
+description: サッカラの周壁の前で、寝そべって彫りを写す大学院生を、映画の悪役の墓を探す団体から守るため、案内役を買って出る。
+landmark: cairo_saqqara
+enemy_name: ハーテム
+enemy_title: 碑文を写す大学院生
+enemy_description: サッカラで、壁の彫りや碑文を鉛筆で写している大学院生。説明を始めると止まらない。映画の悪役の墓を聞きに来る観光客に、今日もうんざりしている。
+quiz: eg_cairo_main_saqqara_quiz
+background: eg_bg_cairo_saqqara
+portrait: abstract
+enemy_quote: 「来ないで！　……影が」
+:::
+
+// 【クイズ】1本の流れ（「::: quiz」の欄でクイズ）。
 // 場面の意図：
 // - 出会い：周壁の前の砂の上に、うつぶせに倒れている男。駆け寄ると「来ないで、影が」。壁の低い所の彫りを、寝そべって真横から写していた。
 // - 役割の交換と伝言の笑い（4回目の直し。インド編のレッド・フォートの「団体の質問に彼女が答え、子どもの見せ場、人数で締める」形と

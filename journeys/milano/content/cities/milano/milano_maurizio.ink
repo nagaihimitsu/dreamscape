@@ -4,7 +4,35 @@ INCLUDE modules.ink
 // サン・マウリツィオ教会の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // デート。
 
-// デート（本筋）。romance/date_catalog.json の milano_maurizio_date_sound の storyId がこの knot を指す。
+::: destination milano_san_maurizio
+name: サン・マウリツィオ教会
+description: 仕切りの両側に描かれた壁画を別々に見て、色を持ち寄る。
+background: milano_san_maurizio_sound
+:::
+
+::: date milano_maurizio_date_sound
+kind: normal
+destination: milano_san_maurizio
+title: 別々に見て、ここで会う
+description: サン・マウリツィオ教会の仕切りの両側から、一つずつ色を持ち帰る。
+min_romance_stage: 1
+min_affection: 0
+when: episode milano_castello_episode
+allow_after_ending: true
+reward_only_once: true
+background: milano_san_maurizio_sound
+repeatable: false
+needs_deferred: false
+choice_count: 2
+effect_count: 2
+:::
+
+::: memory sound_memory_maurizio_date_sound
+title: 別々に見て、ここで会う
+description: 仕切りの両側を見て、色を一つずつ持ち寄った。
+:::
+
+// デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_maurizio_date_sound ===
 # scene: date

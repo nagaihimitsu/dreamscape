@@ -55,7 +55,7 @@ describe("special battle content contract", () => {
   it("validates all A/B/C scenes while keeping the normal episode linked only to A", async () => {
     const result = await buildContent(fixture, false);
     const milan = result.battles.filter(inMilan);
-    expect(milan[0].id).toBe(plainA.id);
+    expect(milan.map((battle) => battle.id)).toContain(plainA.id);
     expect(new Set(milan.map((battle) => battle.format ?? "A"))).toEqual(new Set(["A", "B", "C"]));
     // Milan's two special battles are its cases at Scala and Brera (none at the Last Supper, the A battle's stage).
     expect(milan.filter((battle) => battle.reasoning)).toHaveLength(2);
@@ -104,8 +104,8 @@ describe("special battle content contract", () => {
     expect(new Set(newC.reasoning!.correctClueIds)).toEqual(
       new Set(["brera_colours", "brera_show"]),
     );
-    expect(result.journey.storyBattles.map((entry) => entry.battleId).filter((id) => milan.some((battle) => battle.id === id)))
-      .toEqual([newB.id, newC.id]);
+    expect(result.journey.storyBattles.map((entry) => entry.battleId).filter((id) => milan.some((battle) => battle.id === id)).sort())
+      .toEqual([newC.id, newB.id].sort());
   });
 
   it.each(["B", "C"] as const)(

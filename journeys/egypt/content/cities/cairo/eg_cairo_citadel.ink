@@ -8,7 +8,47 @@ INCLUDE modules.ink
 // 1811年の門の話（main C1）は重い話として、冗談や軽口を置かない（その前後に笑いを置かない）。
 // 案内では、彼女にガイドブックを読み上げさせない。アラバスターの理由とオスマン風の形は、図鑑の言葉と観察に任せる。
 
-// 観光案内。tourism/catalog.json の guideStoryId がこの knot を指す。
+::: landmark cairo_citadel
+name: シタデルとムハンマド・アリー・モスク
+description: 丘の上の城塞と、オスマン朝風のモスク。中庭の時計塔の下で、時刻を聞いては人の目を見ている時計屋に会う。
+image_asset: eg_img_cairo_citadel
+battle: eg_cairo_main_citadel_battle
+clues: eg_obs_cairo_citadel_clock eg_obs_cairo_citadel_minarets eg_obs_cairo_citadel_dome
+order: guide battle observe
+:::
+
+::: clue eg_obs_cairo_citadel_clock
+landmark: cairo_citadel
+kind: hotspot
+title: 足場の中の時計塔
+description: 中庭の時計塔の時計は、1846年ごろフランス王ルイ・フィリップが贈ったもの。お返しにエジプトが渡したのは、ルクソール神殿のオベリスクだった。のちにファルーク王が、長く動かなかった時計を直させた。
+:::
+
+::: clue eg_obs_cairo_citadel_minarets
+landmark: cairo_citadel
+kind: hotspot
+title: 細い鉛筆のようなミナレット
+description: モスクはすべてオスマン朝の形で、イスタンブールのシェフザーデ・モスクやスルタン・アフメト・モスクと同じ配置に倣った。それまでのカイロのマムルーク風とは違う。
+:::
+
+::: clue eg_obs_cairo_citadel_dome
+landmark: cairo_citadel
+kind: hotspot
+title: 壁の向こうのドーム
+description: 大きな中央のドームは、重さを支える石が傷んだため、1935年2月に取り壊しが始まり、建て直された。
+:::
+
+::: episode eg_cairo_main_citadel
+kind: episode
+landmark: cairo_citadel
+battle: eg_cairo_main_citadel_battle
+title: 三百十二人目
+description: シタデルの時計塔の下で、時刻を聞いては人の目を見ている時計屋に会う。
+clear_title: 動いていた時計
+clear_description: 塔の時計が動いたことがあるかは、分からないままだった。見つかったのは、長いあいだ動き続けた別の時計。サイードは、持ち主に名乗らなかった。
+:::
+
+// 観光案内。
 === eg_cairo_citadel_guide ===
 # scene: guide
 # background: eg_bg_cairo_citadel
@@ -50,7 +90,20 @@ INCLUDE modules.ink
 止まってる……。いつから、あの時刻のままなんだろう
 -> END
 
-// ───── クイズ（本筋）。battles/catalog.json の eg_cairo_main_citadel_battle の storyId がこの knot を指す。
+::: battle eg_cairo_main_citadel_battle
+title: 三百十二人目
+description: シタデルの時計塔の下で、時刻を聞いては人の目を見ている時計屋に会う。足場の中の時計が、一度でもまともに動いたことがあるのか、確かめたいのだという。
+landmark: cairo_citadel
+enemy_name: サイード
+enemy_title: 聞きこみをする時計屋
+enemy_description: 城の坂の下の時計屋。今は時計より、携帯の画面を替える仕事のほうが多い。フランスから来た時計塔が動いたことがあるのかを、通る人の目で確かめている。
+quiz: eg_cairo_main_citadel_quiz
+background: eg_bg_cairo_citadel
+portrait: abstract
+enemy_quote: 「今、何時かね」
+:::
+
+// ───── クイズ（本筋）。
 // 場面の意図：
 // - 出会い：「今、何時かね」と聞かれて、彼女はまず時計塔を見上げてしまう。サイードの鉛筆が止まる。「三百十二人目で、初めてだ」。
 //   彼は、時計が長く動いていたなら年寄りは癖で塔を見るはずだと考え、時刻を聞いては人の目を見ている（譲る相手を探しているのではない）。

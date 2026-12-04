@@ -3,7 +3,7 @@ INCLUDE modules.ink
 
 // 宿の場所のファイル：到着とエピローグ（新しい書き方への形の移し替え。文は今のまま）と、宿で休む前のヴィノード（ツアーの紹介。2026-11-26）
 
-// 到着。cities/<都市>.json の arrivalStoryId がこの knot を指す。
+// 到着。cities/<都市>/<都市>.data.json の city の arrivalStoryId がこの knot を指す。
 === gt_agra_arrival ===
 # scene: arrival
 # background: gt_bg_agra_hotel_hub
@@ -196,7 +196,7 @@ INCLUDE modules.ink
 ヴィノードの携帯が鳴った。列車が着いたらしい。彼は読めない名前の紙を助手席に置き、駅の方へ車を出した。
 -> END
 
-// エピローグ。progression/journey.json のフィナーレの epilogueStoryId がこの knot を指す。
+// エピローグ。フィナーレのエピソードの欄の epilogue_story がこの knot を指す。
 // 【3】足した札：ペーターを食べ切る
 === gt_agra_epilogue ===
 # scene: epilogue

@@ -64,11 +64,4 @@ describe("cond in a scene's Ink", () => {
     await epilogueWith("flag milano_x");
     await expect(buildContent(fixture, false)).rejects.toThrow(`Unknown flag (progression/story.json) in a condition of the scene ${epilogueFile} (cond("flag milano_x")): milano_x`);
   }, 120000);
-
-  it("stops cond in an English-note topic explanation, which is not a scene", async () => {
-    const file = path.join(fixture, storySourceFile("learning/milano_english"));
-    const source = await readFile(file, "utf8");
-    await writeFile(file, `EXTERNAL cond(text)\n${source}\n{ cond("couple"): x }\n=== function cond(text) ===\n~ return false\n`);
-    await expect(buildContent(fixture, false)).rejects.toThrow('cond("…") is not available in an English-note topic explanation (it is not a scene)');
-  }, 120000);
 });

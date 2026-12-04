@@ -150,7 +150,8 @@ export type ContentFileType =
   | { type: "data"; cityId?: string }
   /**
    * A scenario file: any `.ink` of a city's folder `cities/<city>/` (`cityId`) or of the journey folder's root (the
-   * journey's scenario `journey.ink`). Its story ID is `places/<file name>`, wherever it lies.
+   * journey's scenario `journey.ink`). Its story ID is `places/<file name>`, wherever it lies (`journey.ink`'s:
+   * `places/<journeyId>_journey`, given by content-sources.ts).
    */
   | { type: "story"; id: string; cityId?: string }
   /** `cities/<city>/posts.ink`: the SNS's posts of a city (2026-11-26, scripts/sns-posts.ts). */
@@ -181,6 +182,8 @@ export const cityDataPath = (cityId: string) => `${cityFolderPath(cityId)}/${cit
 export const cityPostsPath = (cityId: string) => `${cityFolderPath(cityId)}/${POSTS_FILE}`;
 /** A scenario file's story ID: `places/<file name>` (`cities/cairo/eg_cairo_citadel.ink` → `places/eg_cairo_citadel`). */
 export const scenarioStoryId = (fileName: string) => `places/${fileName}`;
+/** The journey's scenario at its folder's root: its story ID is `places/<journeyId>_journey` (every journey may have one). */
+export const JOURNEY_SCENARIO_FILE = "journey.ink";
 
 /**
  * The sections of a data file (DataFile). A city's data file has the city (`city`, the former `cities/<city>.json`), its

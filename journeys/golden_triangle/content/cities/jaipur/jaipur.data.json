@@ -10037,128 +10037,11 @@
     ]
   },
   "catalogs": {
-    "battles/catalog.json": {
-      "schemaVersion": 1,
-      "battles": [
-        {
-          "id": "gt_jaipur_main_amber_fort_battle",
-          "titleJa": "写された絵",
-          "descriptionJa": "アンベール城で買った細密画と同じ絵が、隣の土産物屋に三十枚並んでいた。疑いを向けた先の画家は、二枚を並べて見ろと言った。",
-          "landmarkId": "jaipur_amber_fort",
-          "enemyNameJa": "サリーム",
-          "enemyTitleJa": "中庭で八年描き続ける画家",
-          "enemyDescriptionJa": "アンベール城の中庭に露店を出す細密画家。描く前に、その場所に何日も座る。説明書きは付けない。付けるなら、正しいことを書く。",
-          "storyId": "places/gt_jaipur_amber_fort.gt_jaipur_main_amber_fort_battle",
-          "quizId": "gt_jaipur_main_amber_fort_quiz",
-          "backgroundId": "gt_bg_jaipur_amber_fort",
-          "portrait": "abstract"
-        },
-        {
-          "id": "gt_jaipur_main_hawa_mahal_battle",
-          "titleJa": "窓から見た私",
-          "descriptionJa": "ハワー・マハルの下で四十年野菜を売る女性に、頼まれごとをされる。上の窓から、自分がどう見えるか教えてほしい、と。",
-          "landmarkId": "jaipur_hawa_mahal",
-          "enemyNameJa": "ガウラ",
-          "enemyTitleJa": "窓の下の野菜売り",
-          "enemyDescriptionJa": "毎朝四時に卸の市場で仕入れ、昼過ぎまで同じ歩道に座る。窓の数を四十年数え続けたが、宮殿の中には一度も入ったことがない。施しは受けない。",
-          "storyId": "places/gt_jaipur_hawa_mahal.gt_jaipur_main_hawa_mahal_battle",
-          "quizId": "gt_jaipur_main_hawa_mahal_quiz",
-          "backgroundId": "gt_bg_jaipur_hawa_mahal",
-          "portrait": "abstract"
-        },
-        {
-          "id": "gt_jaipur_main_city_palace_battle",
-          "titleJa": "漬物五キロ",
-          "descriptionJa": "シティ・パレスの銀の壺の前で、ドイツへ発つ息子に漬物を持たせたい母と、断る息子の口論の審判にされる。",
-          "landmarkId": "jaipur_city_palace",
-          "enemyNameJa": "スシュマ",
-          "enemyTitleJa": "漬物で息子を引き止める母",
-          "enemyDescriptionJa": "ジャイプールの母親。季節ごとに漬けた瓶を、息子の旅行鞄に詰めたい。王様だって自分の水を持っていった、が切り札。",
-          "storyId": "places/gt_jaipur_city_palace.gt_jaipur_main_city_palace_battle",
-          "quizId": "gt_jaipur_main_city_palace_quiz",
-          "backgroundId": "gt_bg_jaipur_city_palace",
-          "portrait": "abstract"
-        },
-        {
-          "id": "gt_jaipur_main_jantar_mantar_battle",
-          "titleJa": "吉時の計算",
-          "descriptionJa": "ジャンタル・マンタルの大日時計の陰で、天文学者が占星術師に抗議していた。博士論文の提出時刻を、母親が占いで決めたのだという。",
-          "landmarkId": "jaipur_jantar_mantar",
-          "enemyNameJa": "ディヴィヤ",
-          "enemyTitleJa": "時刻に厳しい天文学者",
-          "enemyDescriptionJa": "ベンガルールの研究所で星を研究する博士課程の学生。秒単位の世界に生きている。占いで決めた時刻には、根拠がないと言い切る。",
-          "storyId": "places/gt_jaipur_jantar_mantar.gt_jaipur_main_jantar_mantar_battle",
-          "quizId": "gt_jaipur_main_jantar_mantar_quiz",
-          "backgroundId": "gt_bg_jaipur_jantar_mantar",
-          "portrait": "abstract"
-        },
-        {
-          "id": "gt_jaipur_finale_battle",
-          "titleJa": "窓の外へ",
-          "descriptionJa": "旅の最後の夜、ハワー・マハルの前を進む花婿の行列。花嫁の家の門で、カムラに背中を押され、花婿側の代表として問題に答えることになる。",
-          "landmarkId": null,
-          "scope": "city_finale",
-          "cityId": "jaipur",
-          "enemyNameJa": "カムラ",
-          "enemyTitleJa": "六十年黙っていた祖母",
-          "enemyDescriptionJa": "デリーに六十年、ジャイプールにはまだ数日。言わなかった言葉を、デリーの城でやっと口にした。今度は、黙って見ている側を許さない。",
-          "storyId": "places/gt_jaipur_hawa_mahal.gt_jaipur_finale_battle",
-          "quizId": "gt_jaipur_finale_quiz",
-          "backgroundId": "gt_bg_jaipur_hawa_mahal",
-          "portrait": "abstract"
-        }
-      ]
-    },
-    "encounters/catalog.json": {
-      "schemaVersion": 1,
-      "items": [
-        {
-          "id": "gt_jaipur_salim_miniature",
-          "cityId": "jaipur",
-          "nameJa": "サリームの細密画",
-          "descriptionJa": "裏に名前のある、初めて自分のために買った絵。",
-          "iconPath": "assets/items/gt_jaipur_salim_miniature.webp"
-        },
-        {
-          "id": "gt_jaipur_sushma_lime_pickle",
-          "cityId": "jaipur",
-          "nameJa": "ライムの漬物（二百グラム）",
-          "descriptionJa": "シティ・パレスで、審判の報酬にもらった。",
-          "iconPath": "assets/items/gt_jaipur_sushma_lime_pickle.webp"
-        },
-        {
-          "id": "gt_jaipur_gaura_radish",
-          "cityId": "jaipur",
-          "nameJa": "ガウラの大根",
-          "descriptionJa": "ハワー・マハルの前で、窓から見てきた報告のお礼にもらった一本。新聞紙でくるんである。",
-          "iconPath": "assets/items/gt_jaipur_gaura_radish.webp"
-        },
-        {
-          "id": "gt_jaipur_lac_bangles",
-          "cityId": "jaipur",
-          "nameJa": "ラックの腕輪",
-          "descriptionJa": "ジョーハリー・バザールの腕輪屋で、自分で値切って買った一組。割れやすい。",
-          "iconPath": "assets/items/gt_jaipur_lac_bangles.webp"
-        },
-        {
-          "id": "gt_jaipur_wedding_envelope",
-          "cityId": "jaipur",
-          "nameJa": "祝儀袋",
-          "descriptionJa": "金額の最後に一ルピーを足した、結婚祝いの封筒。",
-          "iconPath": "assets/items/gt_jaipur_wedding_envelope.webp"
-        }
-      ]
-    },
     "learning/local-words.json": {
       "schemaVersion": 1,
       "words": [
         {
           "id": "gt_jaipur_word_mehndi",
-          "cityId": "jaipur",
-          "word": "मेहँदी",
-          "reading": "メヘンディ",
-          "meaningJa": "ヘナ。その葉の粉で手や足を染めること",
-          "noteJa": "花嫁の手足をヘナで染める、結婚の祝いの集まりの名前にもなる。",
           "sources": [
             {
               "publisher": "Digital South Asia Library（シカゴ大学）",
@@ -10172,11 +10055,6 @@
         },
         {
           "id": "gt_jaipur_word_nani",
-          "cityId": "jaipur",
-          "word": "नानी",
-          "reading": "ナーニー",
-          "meaningJa": "母方のおばあさん",
-          "noteJa": "父方のおばあさんは、別の語（ダーディー）で呼ぶ。",
           "sources": [
             {
               "publisher": "Digital South Asia Library（シカゴ大学）",
@@ -10190,11 +10068,6 @@
         },
         {
           "id": "gt_jaipur_word_nana",
-          "cityId": "jaipur",
-          "word": "नाना",
-          "reading": "ナーナー",
-          "meaningJa": "母方のおじいさん",
-          "noteJa": "母方のおばあさんは、ナーニー。",
           "sources": [
             {
               "publisher": "Digital South Asia Library（シカゴ大学）",
@@ -10208,10 +10081,6 @@
         },
         {
           "id": "gt_jaipur_word_sawai",
-          "cityId": "jaipur",
-          "word": "सवाई",
-          "reading": "サワーイー",
-          "meaningJa": "一と四分の一（倍の）",
           "sources": [
             {
               "publisher": "Digital South Asia Library（シカゴ大学）",
@@ -10225,11 +10094,6 @@
         },
         {
           "id": "gt_jaipur_word_mooli",
-          "cityId": "jaipur",
-          "word": "मूली",
-          "reading": "ムーリー",
-          "meaningJa": "大根",
-          "noteJa": "くだけた言い方では「取るに足りないもの」という意味にも使う。",
           "sources": [
             {
               "publisher": "Digital South Asia Library（シカゴ大学）",
@@ -10243,10 +10107,6 @@
         },
         {
           "id": "gt_jaipur_word_dahi",
-          "cityId": "jaipur",
-          "word": "दही",
-          "reading": "ダヒー",
-          "meaningJa": "ヨーグルト（牛乳を固めた、酸味のある凝乳）",
           "sources": [
             {
               "publisher": "Digital South Asia Library（シカゴ大学）",
@@ -10260,87 +10120,11 @@
         }
       ]
     },
-    "progression/journey.json": {
-      "schemaVersion": 1,
-      "episodes": [
-        {
-          "id": "gt_jaipur_main_amber_fort",
-          "kind": "episode",
-          "cityId": "jaipur",
-          "landmarkId": "jaipur_amber_fort",
-          "requiredEpisodeIds": [],
-          "battleId": "gt_jaipur_main_amber_fort_battle",
-          "titleJa": "写された絵",
-          "descriptionJa": "アンベール城で買った絵と同じ印刷が、隣の店に並んでいた。",
-          "clearTitleJa": "裏に書かれた名前",
-          "clearDescriptionJa": "写したのは土産物屋の方だった。人前で疑ったことを、人前で取り消した。初めて自分のために買った絵の裏に、画家の名前が入った。"
-        },
-        {
-          "id": "gt_jaipur_main_hawa_mahal",
-          "kind": "episode",
-          "cityId": "jaipur",
-          "landmarkId": "jaipur_hawa_mahal",
-          "requiredEpisodeIds": [],
-          "battleId": "gt_jaipur_main_hawa_mahal_battle",
-          "titleJa": "窓から見た私",
-          "descriptionJa": "四十年窓の下で野菜を売る女性に、上からの眺めを報告してほしいと頼まれる。",
-          "clearTitleJa": "自分の足で入る日",
-          "clearDescriptionJa": "窓から見た彼女は、通りで一番生きていた。善意の申し出は断られたけれど、いつか自分のお金で上る、と彼女は言った。"
-        },
-        {
-          "id": "gt_jaipur_main_city_palace",
-          "kind": "episode",
-          "cityId": "jaipur",
-          "landmarkId": "jaipur_city_palace",
-          "requiredEpisodeIds": [],
-          "battleId": "gt_jaipur_main_city_palace_battle",
-          "titleJa": "漬物五キロ",
-          "descriptionJa": "シティ・パレスで、ドイツへ発つ息子と漬物を持たせたい母の口論の審判にされる。",
-          "clearTitleJa": "二キロと毎週の電話",
-          "clearDescriptionJa": "どちらの味方もせず、二キロと毎週日曜の電話で手を打った。審判の報酬は、二百グラムのライムの漬物。"
-        },
-        {
-          "id": "gt_jaipur_main_jantar_mantar",
-          "kind": "episode",
-          "cityId": "jaipur",
-          "landmarkId": "jaipur_jantar_mantar",
-          "requiredEpisodeIds": [],
-          "battleId": "gt_jaipur_main_jantar_mantar_battle",
-          "titleJa": "吉時の計算",
-          "descriptionJa": "大日時計の陰で、天文学者が占星術師に抗議していた。",
-          "clearTitleJa": "時刻は母に、中身は自分に",
-          "clearDescriptionJa": "時刻を読み違えていたのは天文学者の方だった。論文は十一時四十三分に出す。中身は、何時に出しても彼女のものだから。"
-        },
-        {
-          "id": "gt_jaipur_finale",
-          "kind": "city_finale",
-          "cityId": "jaipur",
-          "landmarkId": null,
-          "requiredEpisodeIds": [
-            "gt_jaipur_main_amber_fort",
-            "gt_jaipur_main_hawa_mahal",
-            "gt_jaipur_main_city_palace",
-            "gt_jaipur_main_jantar_mantar"
-          ],
-          "epilogueStoryId": "places/gt_jaipur_hotel_hub.gt_jaipur_epilogue",
-          "battleId": "gt_jaipur_finale_battle",
-          "titleJa": "窓の外へ",
-          "descriptionJa": "旅の最後の夜、花婿の行列。花嫁の家の門の前で、花婿側の代表として問題に答える。",
-          "clearTitleJa": "通りで踊った夜",
-          "clearDescriptionJa": "大勢の前で答え、通りの真ん中で踊った。六十年、窓から行列を見てきた花嫁の祖母も、杖をついて通りへ出てきた。"
-        }
-      ]
-    },
     "progression/story.json": {
       "schemaVersion": 1,
       "people": [
         {
           "id": "gt_pooja",
-          "cityId": "jaipur",
-          "nameJa": "プージャー",
-          "callJa": "花嫁のいとこ",
-          "titleJa": "花嫁のいとこ",
-          "characterId": "gt_pooja",
           "sns": {
             "introJa": [
               "花嫁のいとこ。声は大きい方。",
@@ -10351,9 +10135,6 @@
         },
         {
           "id": "gt_jaipur_bride_grandmother",
-          "cityId": "jaipur",
-          "nameJa": "花嫁の祖母",
-          "characterId": "gt_jaipur_bride_grandmother",
           "sns": {
             "introJa": [
               "十六でこの家に来て、六十年。",
@@ -10363,9 +10144,6 @@
         },
         {
           "id": "gt_jaipur_amber_shopkeeper",
-          "cityId": "jaipur",
-          "nameJa": "店主",
-          "characterId": "gt_jaipur_amber_shopkeeper",
           "sns": {
             "introJa": [
               "アンベール城の、門の脇の店。",
@@ -10375,11 +10153,6 @@
         },
         {
           "id": "gt_jaipur_hawa_woman",
-          "cityId": "jaipur",
-          "nameJa": "ガウラ",
-          "callJa": "女性",
-          "titleJa": "窓の下の野菜売り",
-          "characterId": "gt_gaura",
           "sns": {
             "introJa": [
               "ハワー・マハルの下で、四十年。",
@@ -10390,11 +10163,6 @@
         },
         {
           "id": "gt_vishal",
-          "cityId": "jaipur",
-          "nameJa": "ヴィシャール",
-          "callJa": "青年",
-          "titleJa": "来週ドイツへ発つ息子",
-          "characterId": "gt_vishal",
           "sns": {
             "introJa": [
               "来週から、ドイツで働きます。",
@@ -10405,11 +10173,6 @@
         },
         {
           "id": "gt_jaipur_city_palace_woman",
-          "cityId": "jaipur",
-          "nameJa": "スシュマ",
-          "callJa": "女性",
-          "titleJa": "漬物で息子を引き止める母",
-          "characterId": "gt_sushma",
           "sns": {
             "introJa": [
               "ジャイプールの、母です。",
@@ -10420,10 +10183,6 @@
         },
         {
           "id": "gt_shastri",
-          "cityId": "jaipur",
-          "nameJa": "シャーストリー",
-          "titleJa": "町の占星術師",
-          "characterId": "gt_shastri",
           "sns": {
             "introJa": [
               "町の占星術師だよ。",
@@ -10434,11 +10193,6 @@
         },
         {
           "id": "gt_jaipur_jantar_woman",
-          "cityId": "jaipur",
-          "nameJa": "ディヴィヤ",
-          "callJa": "女性",
-          "titleJa": "時刻に厳しい天文学者",
-          "characterId": "gt_divya",
           "sns": {
             "introJa": [
               "ベンガルールの研究所で、星を。",
@@ -10449,9 +10203,6 @@
         },
         {
           "id": "gt_jaipur_hotel_front",
-          "cityId": "jaipur",
-          "nameJa": "フロントの女性",
-          "characterId": "gt_jaipur_hotel_front",
           "sns": {
             "introJa": [
               "旧市街の宿の、帳場にいます。",
@@ -10461,11 +10212,6 @@
         },
         {
           "id": "gt_raju",
-          "cityId": "jaipur",
-          "nameJa": "ラージュー",
-          "callJa": "男の子",
-          "titleJa": "地図を描く男の子",
-          "characterId": "gt_raju",
           "sns": {
             "introJa": [
               "宝の地図、ぼくが描いてる。",
@@ -10476,9 +10222,6 @@
         },
         {
           "id": "gt_jaipur_jaigarh_old_man",
-          "cityId": "jaipur",
-          "nameJa": "老人",
-          "characterId": "gt_jaipur_jaigarh_old_man",
           "sns": {
             "introJa": [
               "ジャイガル城の門の外で、茶屋。",
@@ -10488,11 +10231,6 @@
         },
         {
           "id": "gt_farhana",
-          "cityId": "jaipur",
-          "nameJa": "ファルハーナ",
-          "callJa": "女性",
-          "titleJa": "遊歩道のメヘンディ描き",
-          "characterId": "gt_farhana",
           "sns": {
             "introJa": [
               "湖の遊歩道で、メヘンディ。",
@@ -10503,10 +10241,6 @@
         },
         {
           "id": "gt_nasreen",
-          "cityId": "jaipur",
-          "nameJa": "ナスリーン",
-          "titleJa": "腕輪の店のおかみ",
-          "characterId": "gt_nasreen",
           "sns": {
             "introJa": [
               "宝石街の端の、腕輪の店。",
@@ -10517,10 +10251,6 @@
         },
         {
           "id": "gt_kavya",
-          "cityId": "jaipur",
-          "nameJa": "カヴィヤ",
-          "titleJa": "地下へ下りられない女の子",
-          "characterId": "gt_kavya",
           "sns": {
             "introJa": [
               "カヴィヤ、八さい。",
@@ -10531,10 +10261,6 @@
         },
         {
           "id": "gt_saleem",
-          "cityId": "jaipur",
-          "nameJa": "サリーム",
-          "titleJa": "中庭で八年描き続ける画家",
-          "characterId": "gt_saleem",
           "sns": {
             "introJa": [
               "アンベール城の中庭で、八年。",
@@ -10542,14 +10268,6 @@
               "説明は、書かない。"
             ]
           }
-        },
-        {
-          "id": "gt_sumitra",
-          "cityId": "jaipur",
-          "nameJa": "スミトラー",
-          "titleJa": "木版の刷り師",
-          "characterId": "gt_sumitra",
-          "descriptionJa": "サーンガーネールから毎朝バスで布を運んでくる刷り師。指先が藍で青い。値段は一度しか言わない。"
         }
       ]
     },
@@ -10558,175 +10276,60 @@
       "dates": [
         {
           "id": "gt_jaipur_date_jal_mahal",
-          "kind": "normal",
-          "chapterId": "jaipur",
-          "titleJa": "手のひらに隠した名前",
-          "descriptionJa": "湖の遊歩道で、メヘンディを描いてもらう。模様の中に何を隠すか。乾くまで手が使えない彼女に、焼きとうもろこしを。",
-          "clearTitleJa": "乾くまでの両手",
-          "clearDescriptionJa": "湖の遊歩道でメヘンディを描いてもらい、模様の中に名前を隠した。手が乾くまで、焼きとうもろこしは食べさせてもらうしかなかった。",
-          "minRomanceStage": 1,
-          "storyId": "places/gt_jaipur_jal_mahal.gt_jaipur_date_jal_mahal",
-          "destinationId": "jaipur_jal_mahal",
-          "rewardOnlyOnce": true,
-          "backgroundId": "gt_bg_jaipur_jal_mahal",
-          "minAffection": 0,
-          "repeatable": false,
-          "needsDeferred": false,
-          "choiceCount": 2,
-          "effectCount": 2,
           "validationContexts": [
             {
               "romanceStage": 1,
               "confessionReady": false
             }
-          ],
-          "allowAfterEnding": true
+          ]
         },
         {
           "id": "gt_jaipur_date_nahargarh_fort",
-          "kind": "normal",
-          "chapterId": "jaipur",
-          "titleJa": "同じ形の部屋",
-          "descriptionJa": "王妃の部屋が同じ造りで並ぶ宮殿で、かくれんぼ。王が廊下を通って会いに来たと伝わる建物。",
-          "clearTitleJa": "正面から来てほしい",
-          "clearDescriptionJa": "同じ形の部屋が並ぶ宮殿で、かくれんぼをした。王が廊下から通ったという部屋の前で、{heroine_name}は「待つだけじゃなくて、自分からも行きたい」と言った。",
-          "minRomanceStage": 1,
-          "storyId": "places/gt_jaipur_nahargarh_fort.gt_jaipur_date_nahargarh_fort",
-          "destinationId": "jaipur_nahargarh_fort",
-          "rewardOnlyOnce": true,
-          "backgroundId": "gt_bg_jaipur_nahargarh_fort",
-          "minAffection": 0,
-          "repeatable": false,
-          "needsDeferred": false,
-          "choiceCount": 2,
-          "effectCount": 2,
           "validationContexts": [
             {
               "romanceStage": 1,
               "confessionReady": false
             }
-          ],
-          "allowAfterEnding": true
+          ]
         },
         {
           "id": "gt_jaipur_date_albert_hall",
-          "kind": "normal",
-          "chapterId": "jaipur",
-          "titleJa": "ミイラより鳩",
-          "descriptionJa": "鳩だらけの広場と、博物館のミイラ。遠足で一人取り残された女の子に出会う。",
-          "clearTitleJa": "エーク、ドー、ティーン",
-          "clearDescriptionJa": "鳩だらけの広場で遠足からはぐれた女の子と、三つ数えてミイラの展示室へ入った。怖いと言えた八歳は、先生に「見た！」と自慢しに走っていった。",
-          "minRomanceStage": 1,
-          "storyId": "places/gt_jaipur_albert_hall.gt_jaipur_date_albert_hall",
-          "destinationId": "jaipur_albert_hall",
-          "rewardOnlyOnce": true,
-          "backgroundId": "gt_bg_jaipur_albert_hall",
-          "minAffection": 0,
-          "repeatable": false,
-          "needsDeferred": false,
-          "choiceCount": 2,
-          "effectCount": 2,
           "validationContexts": [
             {
               "romanceStage": 1,
               "confessionReady": false
             }
-          ],
-          "allowAfterEnding": true
+          ]
         },
         {
           "id": "gt_jaipur_date_jaigarh_fort",
-          "kind": "normal",
-          "chapterId": "jaipur",
-          "titleJa": "最後のバツ印",
-          "descriptionJa": "男の子の手描きの宝の地図をたどる。大砲、貯水槽、そして最後のバツ印へ。",
-          "clearTitleJa": "宝物の味",
-          "clearDescriptionJa": "男の子の手描きの宝の地図をたどると、最後のバツ印は祖父の茶屋だった。宝は出てこなかったが、甘くて濃いチャイが出てきた。",
-          "minRomanceStage": 1,
-          "storyId": "places/gt_jaipur_jaigarh_fort.gt_jaipur_date_jaigarh_fort",
-          "destinationId": "jaipur_jaigarh_fort",
-          "rewardOnlyOnce": true,
-          "backgroundId": "gt_bg_jaipur_jaigarh_fort",
-          "minAffection": 0,
-          "repeatable": false,
-          "needsDeferred": false,
-          "choiceCount": 2,
-          "effectCount": 2,
           "validationContexts": [
             {
               "romanceStage": 1,
               "confessionReady": false
             }
-          ],
-          "allowAfterEnding": true
+          ]
         },
         {
           "id": "gt_jaipur_date_johari_bazaar",
-          "kind": "normal",
-          "chapterId": "jaipur",
-          "titleJa": "欲しいものは、欲しいと",
-          "descriptionJa": "宝石街の端の腕輪屋で、初めての値切り。デリーの赤い城で買えなかった腕輪の続き。",
-          "clearTitleJa": "自分で欲しいと言った音",
-          "clearDescriptionJa": "宝石街の端の腕輪屋で、{heroine_name}は初めて値切り、欲しいものを欲しいと言った。歩くたびに、手首で小さな音がする。",
-          "minRomanceStage": 1,
-          "storyId": "places/gt_jaipur_johari_bazaar.gt_jaipur_date_johari_bazaar",
-          "destinationId": "jaipur_johari_bazaar",
-          "rewardOnlyOnce": true,
-          "backgroundId": "gt_bg_jaipur_johari_bazaar",
-          "minAffection": 0,
-          "repeatable": false,
-          "needsDeferred": false,
-          "choiceCount": 2,
-          "effectCount": 2,
           "validationContexts": [
             {
               "romanceStage": 1,
               "confessionReady": false
             }
-          ],
-          "allowAfterEnding": true
+          ]
         },
         {
           "id": "gt_jaipur_date_panna_meena_kund",
-          "kind": "normal",
-          "chapterId": "jaipur",
-          "titleJa": "文字どおりの井戸端会議",
-          "descriptionJa": "交差する階段の井戸のふちで、旅で会った人たちの噂話。",
-          "clearTitleJa": "井戸の底に置いてきた噂",
-          "clearDescriptionJa": "交差する階段の井戸のふちで、旅で会った人たちの噂話をした。最後の噂は、二人自身のことだった。",
-          "minRomanceStage": 1,
-          "storyId": "places/gt_jaipur_panna_meena_kund.gt_jaipur_date_panna_meena_kund",
-          "destinationId": "jaipur_panna_meena_kund",
-          "rewardOnlyOnce": true,
-          "backgroundId": "gt_bg_jaipur_panna_meena_kund",
-          "minAffection": 0,
-          "repeatable": false,
-          "needsDeferred": false,
-          "choiceCount": 2,
-          "effectCount": 2,
           "validationContexts": [
             {
               "romanceStage": 1,
               "confessionReady": false
             }
-          ],
-          "allowAfterEnding": true
+          ]
         },
         {
           "id": "gt_jaipur_date_confession",
-          "kind": "confession",
-          "chapterId": "jaipur",
-          "titleJa": "屋上の、言いたいこと",
-          "descriptionJa": "ジャイプールの宿の屋上で、夜。言いかけている顔を、彼女は見逃さない。「先に、聞かせて」",
-          "minRomanceStage": 2,
-          "minAffection": 0,
-          "storyId": "places/gt_jaipur_hotel_hub_dates.gt_jaipur_date_confession",
-          "rewardOnlyOnce": true,
-          "backgroundId": "gt_bg_jaipur_hotel_rooftop_night",
-          "repeatable": false,
-          "needsDeferred": false,
-          "choiceCount": 1,
-          "effectCount": 1,
           "validationContexts": [
             {
               "romanceStage": 2,
@@ -10762,19 +10365,6 @@
         },
         {
           "id": "gt_jaipur_date_her_confession",
-          "kind": "confession",
-          "chapterId": "jaipur",
-          "titleJa": "先に、言わせて",
-          "descriptionJa": "ジャイプールの宿の屋上で、夜。今夜は、彼女のほうから袖を引いた。「屋上、来て。……今夜は、わたしが誘う番」",
-          "minRomanceStage": 2,
-          "minAffection": 0,
-          "storyId": "places/gt_jaipur_hotel_hub_dates.gt_jaipur_date_her_confession",
-          "rewardOnlyOnce": true,
-          "backgroundId": "gt_bg_jaipur_hotel_rooftop_night",
-          "repeatable": false,
-          "needsDeferred": false,
-          "choiceCount": 1,
-          "effectCount": 1,
           "validationContexts": [
             {
               "romanceStage": 2,
@@ -10810,19 +10400,6 @@
         },
         {
           "id": "gt_jaipur_date_reassurance",
-          "kind": "reassurance",
-          "chapterId": "jaipur",
-          "titleJa": "チャイが冷めるまで",
-          "descriptionJa": "「待って」と言われた後の屋上。返事の話はしない。チャイが冷めるまで、いつもの、どうでもいい話をする。",
-          "minRomanceStage": 2,
-          "minAffection": 0,
-          "storyId": "places/gt_jaipur_hotel_hub_dates.gt_jaipur_date_reassurance",
-          "rewardOnlyOnce": true,
-          "backgroundId": "gt_bg_jaipur_hotel_rooftop_night",
-          "repeatable": false,
-          "needsDeferred": true,
-          "choiceCount": 1,
-          "effectCount": 1,
           "validationContexts": [
             {
               "romanceStage": 1,
@@ -10853,19 +10430,6 @@
         },
         {
           "id": "gt_jaipur_date_answer",
-          "kind": "answer",
-          "chapterId": "jaipur",
-          "titleJa": "夜のせいにしない返事",
-          "descriptionJa": "「待って」と言った後の、昼。彼女が先に宿を出て、ハワー・マハルの前で振り返る。",
-          "minRomanceStage": 2,
-          "minAffection": 0,
-          "storyId": "places/gt_jaipur_hotel_hub_dates.gt_jaipur_date_answer",
-          "rewardOnlyOnce": true,
-          "backgroundId": "gt_bg_jaipur_hawa_mahal",
-          "repeatable": false,
-          "needsDeferred": true,
-          "choiceCount": 1,
-          "effectCount": 1,
           "validationContexts": [
             {
               "romanceStage": 2,
@@ -10906,11 +10470,7 @@
       "destinations": [
         {
           "id": "jaipur_jal_mahal",
-          "cityId": "jaipur",
-          "nameJa": "ジャル・マハル",
           "nameEn": "Jal Mahal",
-          "descriptionJa": "マン・サーガル湖の中央にある宮殿。",
-          "backgroundId": "gt_bg_jaipur_jal_mahal",
           "facts": [
             {
               "publisher": "Rajasthan Tourism",
@@ -10948,11 +10508,7 @@
         },
         {
           "id": "jaipur_nahargarh_fort",
-          "cityId": "jaipur",
-          "nameJa": "ナハルガル城",
           "nameEn": "Nahargarh Fort",
-          "descriptionJa": "ジャイプール市街を望む丘上の城。",
-          "backgroundId": "gt_bg_jaipur_nahargarh_fort",
           "facts": [
             {
               "publisher": "Rajasthan Tourism",
@@ -10998,11 +10554,7 @@
         },
         {
           "id": "jaipur_albert_hall",
-          "cityId": "jaipur",
-          "nameJa": "アルバート・ホール博物館",
           "nameEn": "Albert Hall Museum",
-          "descriptionJa": "ラームニワース庭園内の博物館。",
-          "backgroundId": "gt_bg_jaipur_albert_hall",
           "facts": [
             {
               "publisher": "Rajasthan Tourism",
@@ -11040,11 +10592,7 @@
         },
         {
           "id": "jaipur_jaigarh_fort",
-          "cityId": "jaipur",
-          "nameJa": "ジャイガル城",
           "nameEn": "Jaigarh Fort",
-          "descriptionJa": "ジャイプールの丘陵にある城。",
-          "backgroundId": "gt_bg_jaipur_jaigarh_fort",
           "facts": [
             {
               "publisher": "Rajasthan Tourism",
@@ -11082,11 +10630,7 @@
         },
         {
           "id": "jaipur_johari_bazaar",
-          "cityId": "jaipur",
-          "nameJa": "ジョーハリー・バザール",
           "nameEn": "Johari Bazaar",
-          "descriptionJa": "宝飾品や工芸品を扱う市場。",
-          "backgroundId": "gt_bg_jaipur_johari_bazaar",
           "facts": [
             {
               "publisher": "Jaipur Municipal Corporation",
@@ -11116,11 +10660,7 @@
         },
         {
           "id": "jaipur_panna_meena_kund",
-          "cityId": "jaipur",
-          "nameJa": "パンナ・ミーナー・クンド",
           "nameEn": "Panna Meena ka Kund",
-          "descriptionJa": "アンベールにある階段井戸。",
-          "backgroundId": "gt_bg_jaipur_panna_meena_kund",
           "facts": [
             {
               "publisher": "Incredible India",
@@ -11281,72 +10821,24 @@
         }
       ]
     },
-    "shop/catalog.json": {
-      "schemaVersion": 1,
-      "shops": [
-        {
-          "id": "gt_jaipur_cloth_shop",
-          "cityId": "jaipur",
-          "nameJa": "木版プリントの店",
-          "descriptionJa": "サーンガーネールの刷り師が、旧市街に出している店。刷った布を店先に吊るし、奥の台では木の版で花を押している。",
-          "heroineLineJa": "吊るしてある布、どれも小さな花が並んでる。近くで見たら、ひとつずつ違ったりして",
-          "outfitIds": [
-            "gt_kurta_block_print"
-          ],
-          "photoAssetId": "gt_img_jaipur_cloth_shop"
-        }
-      ]
-    },
     "tourism/catalog.json": {
       "schemaVersion": 1,
       "landmarks": [
         {
           "id": "jaipur_amber_fort",
-          "cityId": "jaipur",
-          "nameJa": "アンベール城",
-          "nameEn": "Amber Fort and Palace",
-          "descriptionJa": "丘に沿って城壁が続く城。中庭の隅で、若い画家が極細の筆で城を描いている。",
-          "imageAssetId": "gt_img_jaipur_amber_fort",
-          "guideStoryId": "places/gt_jaipur_amber_fort.gt_jaipur_amber_fort_guide",
-          "battleId": "gt_jaipur_main_amber_fort_battle",
-          "observation": false,
-          "clueIds": []
+          "nameEn": "Amber Fort and Palace"
         },
         {
           "id": "jaipur_hawa_mahal",
-          "cityId": "jaipur",
-          "nameJa": "ハワー・マハル",
-          "nameEn": "Hawa Mahal",
-          "descriptionJa": "小窓が無数に並ぶ桃色の宮殿。その下の歩道で、四十年野菜を売り続ける女性がいる。",
-          "imageAssetId": "gt_img_jaipur_hawa_mahal",
-          "guideStoryId": "places/gt_jaipur_hawa_mahal.gt_jaipur_hawa_mahal_guide",
-          "battleId": "gt_jaipur_main_hawa_mahal_battle",
-          "observation": false,
-          "clueIds": []
+          "nameEn": "Hawa Mahal"
         },
         {
           "id": "jaipur_city_palace",
-          "cityId": "jaipur",
-          "nameJa": "シティ・パレス",
-          "nameEn": "City Palace Jaipur",
-          "descriptionJa": "中庭が連なる王宮。人の背丈ほどの銀の壺の前で、母と息子が言い争っている。",
-          "imageAssetId": "gt_img_jaipur_city_palace",
-          "guideStoryId": "places/gt_jaipur_city_palace.gt_jaipur_city_palace_guide",
-          "battleId": "gt_jaipur_main_city_palace_battle",
-          "observation": false,
-          "clueIds": []
+          "nameEn": "City Palace Jaipur"
         },
         {
           "id": "jaipur_jantar_mantar",
-          "cityId": "jaipur",
-          "nameJa": "ジャンタル・マンタル",
-          "nameEn": "Jantar Mantar Jaipur",
-          "descriptionJa": "石の巨大な観測器が並ぶ天文台。大日時計の日陰で、天文学者が占星術師に詰め寄っている。",
-          "imageAssetId": "gt_img_jaipur_jantar_mantar",
-          "guideStoryId": "places/gt_jaipur_jantar_mantar.gt_jaipur_jantar_mantar_guide",
-          "battleId": "gt_jaipur_main_jantar_mantar_battle",
-          "observation": false,
-          "clueIds": []
+          "nameEn": "Jantar Mantar Jaipur"
         }
       ]
     }

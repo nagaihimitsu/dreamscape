@@ -6,7 +6,43 @@
 INCLUDE modules.ink
 -> DONE
 
-// ───── 案内（本筋。tourism/catalog.json の guideStoryId がこの住所を指す）。
+::: landmark mihon_library
+name: 見本の図書室
+description: 司書のイオが、記録にない言い伝えは信じないと言う。
+image_asset: smp_img_mihon_library
+battle: smp_mihon_special_c_library
+clues: smp_obs_mihon_library_diary smp_obs_mihon_library_letters smp_obs_mihon_library_weather smp_obs_mihon_library_hours
+:::
+
+::: clue smp_obs_mihon_library_diary
+landmark: mihon_library
+kind: document
+title: 町の日誌
+description: 日誌には鐘の修理が何度も書かれているが、時計を直した記録はない。
+:::
+
+::: clue smp_obs_mihon_library_letters
+landmark: mihon_library
+kind: document
+title: 三時の招待状
+description: 『三時に広場で』と書いた古い招待状が、何通も残っている。
+:::
+
+::: clue smp_obs_mihon_library_weather
+landmark: mihon_library
+kind: document
+title: 天気の記録
+description: 時計が止まった年は、雨の多い年だった。
+:::
+
+::: clue smp_obs_mihon_library_hours
+landmark: mihon_library
+kind: document
+title: 閉館の合図
+description: 図書室は今も、司書が手を三度たたいて閉館を知らせる。
+:::
+
+// ───── 案内（本筋。すぐ上の欄の場面）。
 // - 規則は通常の観光案内と同じ：# effect は置かない。選択肢は書ける（段階3a。例は時計塔の案内）。日本語が基本。長さの目安は40行以内（ビルドでは確かめない）。
 // - 最初の行の # photo: は、図書室の絵（public/assets/album/smp_album_library.webp）をアルバムに入れる例（説明の札なし）。
 === smp_mihon_library_guide ===
@@ -18,6 +54,25 @@ INCLUDE modules.ink
 # speaker: heroine
 時計が止まった年の日誌も、ここにあるのかな
 -> END
+
+::: story_battle smp_mihon_special_c_library
+title: 記録にない約束
+description: 図書室で、二枚の資料を結んで司書のイオに見せる。
+action_label: 図書室へ行く
+:::
+
+::: battle smp_mihon_special_c_library
+title: 記録にない約束
+description: 図書室で、二枚の資料を結んで司書のイオに見せる。全3問のうち第3問は証拠連結。
+landmark: mihon_library
+enemy_name: イオ
+enemy_title: 記録しか信じない司書
+enemy_description: 書かれていないことは起きていない、が口癖。本当は、言い伝えを信じて恥をかいた昔の自分が苦手。
+quiz: smp_mihon_special_c_library_quiz
+format: C
+background: smp_bg_mihon_library
+portrait: abstract
+:::
 
 // ───── 特殊戦C・証拠連結（本筋。battles/catalog.json の format: "C"、reasoning.kind: "connection"。storyId がこの住所を指す）。
 // - knot の名前はバトルID。1本の流れ（段階5）。書き方は朝市の特殊戦Bと同じで、C には追及がない（reasoning_action は

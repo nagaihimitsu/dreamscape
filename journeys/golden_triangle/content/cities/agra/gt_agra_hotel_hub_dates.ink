@@ -11,6 +11,20 @@ INCLUDE modules.ink
 // 告白のデートが出るのは、断られた後に新しい通常デートを1つ終えてから（# when: date_since_rejection。2026-11-15 から書く人が決める）。
 // 旅で最初の告白なので、今は通らない（このデートを繰り返せるように JSON の repeatable にしたときに通る）。
 
+::: date gt_agra_date_confession
+kind: confession
+title: 屋上の、言いたいこと
+description: アーグラの宿の屋上で、夜。言いかけている顔を、彼女は見逃さない。「先に、聞かせて」
+min_romance_stage: 2
+min_affection: 0
+reward_only_once: true
+background: gt_bg_agra_hotel_rooftop_night
+repeatable: false
+needs_deferred: false
+choice_count: 1
+effect_count: 1
+:::
+
 // 【3】
 === gt_agra_date_confession ===
 # scene: date
@@ -314,6 +328,20 @@ INCLUDE modules.ink
     }
 }
 - ->->
+
+::: date gt_agra_date_reassurance
+kind: reassurance
+title: チャイが冷めるまで
+description: 「待って」と言われた後の屋上。返事の話はしない。チャイが冷めるまで、いつもの、どうでもいい話をする。
+min_romance_stage: 2
+min_affection: 0
+reward_only_once: true
+background: gt_bg_agra_hotel_rooftop_night
+repeatable: false
+needs_deferred: true
+choice_count: 1
+effect_count: 1
+:::
 
 // 【3】「待って」と言われた後のデート（kind: reassurance。JSON の needsDeferred で出る。噛み合いの選択は1回）
 === gt_agra_date_reassurance ===

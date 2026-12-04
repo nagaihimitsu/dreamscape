@@ -7,7 +7,7 @@ import { validateCityLinks } from "./city-links";
 import { readJourneyCatalog, readJourneyManifests } from "./content-sources";
 import { citySchema } from "../src/content/schemas";
 import { splitStoryAddress } from "../src/content/story-address";
-import { cityDataFile, oneSceneBody, placeKnot, prepareContentFixture, readCatalogPart, readCitySection, storySourceFile, writeCatalogPart, writeCitySection } from "../src/content/test-fixtures";
+import { blocksToDataFiles, cityDataFile, oneSceneBody, placeKnot, prepareContentFixture, readCatalogPart, readCitySection, storySourceFile, writeCatalogPart, writeCitySection } from "../src/content/test-fixtures";
 
 let root: string;
 const prefix = (id: string) => `test_${id}`;
@@ -108,6 +108,8 @@ async function addSecondCity() {
 beforeEach(async () => {
   root = await mkdtemp(path.join(tmpdir(), "dreamscape-multicity-"));
   await prepareContentFixture(root);
+  // These tests copy and change Milan's entries in its data file: its registration blocks go there first.
+  await blocksToDataFiles(root, mi);
 });
 afterEach(async () => { await rm(root, { recursive: true, force: true }); });
 

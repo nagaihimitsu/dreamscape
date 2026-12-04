@@ -66,10 +66,8 @@ describe("a date's # hint: (2026-11-13)", () => {
 
   it("goes into the date's hintJa, and stops one written in the catalog too", () => {
     expect(validateContent(sample).dates.find((date) => date.id === DATE)?.hintJa).toBe("時計塔の番人と話したあとで");
-    const twice = sampleWith({ "cities/mihon/mihon.data.json#romance/date_catalog.json": (text) => {
-      const catalog = JSON.parse(text) as { dates: Record<string, unknown>[] };
-      return JSON.stringify({ ...catalog, dates: catalog.dates.map((date) => (date.id === DATE ? { ...date, hintJa: "もう一つ" } : date)) });
-    } });
+    // The catalog's entry is the date's registration block (docs/16 stage 4c-2).
+    const twice = sampleWith({ [TOWER]: (text) => text.replace(`::: date ${DATE}\n`, `::: date ${DATE}\nhint: もう一つ\n`) });
     expect(() => validateContent(twice)).toThrow(`The hint of date ${DATE} is written twice`);
   });
 

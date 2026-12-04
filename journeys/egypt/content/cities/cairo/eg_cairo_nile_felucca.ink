@@ -10,6 +10,29 @@ INCLUDE modules.ink
 // 噛み合いは2回。1回目：風が止み、彼女が自分から「舵を持ってみたい」と言う。2回目：流れに任せて戻る間の「任せるのって、楽で、ちょっと怖い」。
 // 昼でも夜でも遊べる（岸の景色だけ cond("time night") で書き分ける）。
 
+::: destination cairo_nile_felucca
+name: ナイルのファルーカ
+description: 一枚か二枚の大きな三角の帆で走る、ナイルの木の帆船。ガーデン・シティの川岸などから乗れる。
+background: eg_bg_cairo_nile_felucca
+:::
+
+::: date eg_cairo_date_nile_felucca
+kind: normal
+title: 行きは風、帰りは川
+description: ナイルの帆船ファルーカで、風を受けて川を上り、帆を下ろして流れで戻る。船頭は、川の上でだけよく話す。
+destination: cairo_nile_felucca
+background: eg_bg_cairo_nile_felucca
+choice_count: 2
+effect_count: 2
+clear_title: 川の上だけの話
+clear_description: 風で川を上り、流れに乗って戻ってきた。船頭のアッバースは、帆と風だけでルクソールまで上ってみたいと、川の上でだけ言った。
+:::
+
+::: memory eg_cairo_date_nile_felucca_memory
+title: 行きは風、帰りは川
+description: ナイルのファルーカで、風を受けて上り、流れに任せて戻った。風が止んだとき、{heroine_name}は舵を持ってみたいと自分から言った。
+:::
+
 === eg_cairo_date_nile_felucca ===
 # scene: date
 # title: 行きは風、帰りは川

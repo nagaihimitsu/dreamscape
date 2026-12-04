@@ -1,6 +1,6 @@
 import { snsImageIdOf } from "../src/content/sns";
 import path from "node:path";
-import { CATALOG_RULES, classifyContentFile, type FieldTable, type MergedKind } from "./content-layout";
+import { CATALOG_RULES, classifyContentFile, JOURNEY_SCENARIO_FILE, type FieldTable, type MergedKind } from "./content-layout";
 import { localIssuePath } from "./catalog-merge";
 import { albumTagsOf } from "./album-images";
 import { miniGameArtIdsNamed } from "./minigame-art";
@@ -215,7 +215,9 @@ function definitions(sources: ContentSources): Definition[] {
   const presentation = sources.catalogs["romance/presentation.json"];
   for (const key of ["backgrounds", "memories"])
     for (const [id, file] of Object.entries(presentation?.provenance.keys[key] ?? {})) add(id, file, key);
-  for (const story of sources.storyFiles) found.push({ id: story.id, file: story.file, where: show(story.file), rule: "story" });
+  // A journey's journey.ink is named by the build (places/<journey>_journey), not by its author.
+  for (const story of sources.storyFiles.filter((item) => item.cityId || path.basename(item.file) !== JOURNEY_SCENARIO_FILE))
+    found.push({ id: story.id, file: story.file, where: show(story.file), rule: "story" });
   for (const quiz of sources.quizFiles.filter((item) => isObject(item.data))) {
     const data = quiz.data as Entry;
     add(data.id, quiz.file, "id");

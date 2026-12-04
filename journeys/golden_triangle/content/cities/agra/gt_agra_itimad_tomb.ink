@@ -4,7 +4,26 @@ INCLUDE modules.ink
 // イティマード・ウッダウラ廟の場所のファイル（2026-11-10 に新しい書き方へ形を移した）。
 // バトル（対決）は、このファイルの最後の knot。
 
-// 観光案内。tourism/catalog.json の guideStoryId がこの knot を指す。
+::: landmark agra_itimad_tomb
+name: イティマード・ウッダウラ廟
+description: 川向こうの静かな岸に建つ、色の石をはめ込んだ白い墓廟。木陰に、請願書を抱えた元教師がいる。
+image_asset: gt_img_agra_itimad_tomb
+battle: gt_agra_main_itimad_tomb_battle
+observation: false
+clues:
+:::
+
+::: episode gt_agra_main_itimad_tomb
+kind: episode
+landmark: agra_itimad_tomb
+battle: gt_agra_main_itimad_tomb_battle
+title: 署名をください
+description: 「ベビー・タージ」と言ったせいで、元教師に請願書への署名を迫られる。
+clear_title: 自分の一文で署名する
+clear_description: 盛られた一行には署名しなかった。代わりに書いた短い一文が、請願書の一番上に留められた。
+:::
+
+// 観光案内。
 === gt_agra_itimad_tomb_guide ===
 # scene: guide
 # background: gt_bg_agra_itimad_tomb
@@ -50,7 +69,19 @@ INCLUDE modules.ink
 庭の隅のニームの木の下で、白髪の女性が一人、布の手提げを膝に置いて座っていた。その目が、こちらを向いた気がした。
 -> END
 
-// ───── バトル（本筋）。battles/catalog.json の gt_agra_main_itimad_tomb_battle の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
+::: battle gt_agra_main_itimad_tomb_battle
+title: 署名をください
+description: イティマード・ウッダウラ廟で「ベビー・タージ」と口にしたら、元教師に請願書への署名を迫られた。三つの主張のうち、一つだけ盛ってある。
+landmark: agra_itimad_tomb
+enemy_name: ヴィムラー先生
+enemy_title: 墓の名誉を回復したい元教師
+enemy_description: ヒンディー語の教師を三十八年。この墓が「タージの赤ちゃん」と呼ばれることに怒っている。三年かけて集めた署名は、四十二人分。
+quiz: gt_agra_main_itimad_tomb_quiz
+background: gt_bg_agra_itimad_tomb
+portrait: abstract
+:::
+
+// ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_agra_main_itimad_tomb_battle ===
 # scene: battle
 # background: gt_bg_agra_itimad_tomb

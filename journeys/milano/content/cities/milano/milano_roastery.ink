@@ -4,7 +4,35 @@ INCLUDE modules.ink
 // スターバックス・ロースタリーの場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // デート。
 
-// デート（本筋）。romance/date_catalog.json の milano_cafe_01 の storyId がこの knot を指す。
+::: destination milano_starbucks_roastery
+name: スターバックス・ロースタリー
+description: かつて郵便局だった建物で、焙煎を眺める。
+background: milano_starbucks_roastery_date
+:::
+
+::: date milano_cafe_01
+title: 冷めてからが本番
+description: ロースタリーで彼女の一杯をうらやんだことから、味見の順番を二人で決める。
+min_romance_stage: 1
+when: episodes milano >= 1
+reward_only_once: true
+background: milano_starbucks_roastery_date
+kind: normal
+min_affection: 0
+repeatable: false
+needs_deferred: false
+choice_count: 2
+effect_count: 2
+allow_after_ending: true
+destination: milano_starbucks_roastery
+:::
+
+::: memory sound_memory_cafe_01
+title: 冷めてからが本番
+description: 焙煎を見ながら、自分が飲みたい一杯を選んだ。
+:::
+
+// デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_cafe_01 ===
 # scene: date
@@ -114,7 +142,29 @@ INCLUDE modules.ink
 帰り際、彼女はカップの底をもう一度のぞいた。残っていた一滴だけ、自分の舌で確かめた。
 -> END
 
-// デート（本筋）。romance/date_catalog.json の milano_starbucks_roastery_date_01 の storyId がこの knot を指す。
+::: date milano_starbucks_roastery_date_01
+kind: normal
+destination: milano_starbucks_roastery
+title: 買わないおみやげ
+description: ロースタリーで、相手の好みを当てる遊びが予想と違う方向へ進む。
+min_romance_stage: 1
+min_affection: 0
+when: episode milano_galleria_episode
+allow_after_ending: true
+reward_only_once: true
+background: milano_starbucks_roastery_date
+repeatable: false
+needs_deferred: false
+choice_count: 2
+effect_count: 2
+:::
+
+::: memory sound_memory_starbucks_roastery_date_01
+title: 買わないおみやげ
+description: 持ち帰りたい香りを選んだ。
+:::
+
+// デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_starbucks_roastery_date_01 ===
 # scene: date

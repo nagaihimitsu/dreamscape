@@ -22300,128 +22300,7 @@
       "schemaVersion": 1,
       "battles": [
         {
-          "id": "eg_cairo_main_great_sphinx_battle",
-          "titleJa": "砂を払え",
-          "descriptionJa": "見物の台の壁の陰でまどろむと、声が三つのなぞを出す。",
-          "landmarkId": "cairo_great_sphinx",
-          "enemyNameJa": "スフィンクス",
-          "enemyTitleJa": "ギザの台地に横たわる像",
-          "enemyDescriptionJa": "夢の中で、三つのなぞを出す。前脚の間の石の後半に何が書いてあったかは、自分も覚えていない。",
-          "enemyQuoteJa": "「問おう。三つだけ」",
-          "storyId": "places/eg_cairo_great_sphinx.eg_cairo_main_great_sphinx_battle",
-          "quizId": "eg_cairo_main_great_sphinx_quiz",
-          "backgroundId": "eg_bg_cairo_great_sphinx",
-          "portrait": "abstract"
-        },
-        {
-          "id": "eg_cairo_main_gem_battle",
-          "titleJa": "明かりを持つ人",
-          "descriptionJa": "大エジプト博物館の大階段で、像の耳の古い糊を外すか残すか、三週間言い合っている修復家二人に、手を一本貸す。",
-          "landmarkId": "cairo_gem",
-          "enemyNameJa": "ヤヒヤ",
-          "enemyTitleJa": "手の絵を描く修復家",
-          "enemyDescriptionJa": "大エジプト博物館で古い物の修理をしている。手帳に描くのは、人の手だけ。六十年前の糊に残った親指の跡を、消したくない。",
-          "storyId": "places/eg_cairo_gem.eg_cairo_main_gem_battle",
-          "quizId": "eg_cairo_main_gem_quiz",
-          "backgroundId": "eg_bg_cairo_gem",
-          "portrait": "abstract",
-          "enemyQuoteJa": "「動かした人の手も、像の一部です」"
-        },
-        {
-          "id": "eg_cairo_main_saqqara_battle",
-          "titleJa": "にわか案内人",
-          "descriptionJa": "サッカラの周壁の前で、寝そべって彫りを写す大学院生を、映画の悪役の墓を探す団体から守るため、案内役を買って出る。",
-          "landmarkId": "cairo_saqqara",
-          "enemyNameJa": "ハーテム",
-          "enemyTitleJa": "碑文を写す大学院生",
-          "enemyDescriptionJa": "サッカラで、壁の彫りや碑文を鉛筆で写している大学院生。説明を始めると止まらない。映画の悪役の墓を聞きに来る観光客に、今日もうんざりしている。",
-          "storyId": "places/eg_cairo_saqqara.eg_cairo_main_saqqara_battle",
-          "quizId": "eg_cairo_main_saqqara_quiz",
-          "backgroundId": "eg_bg_cairo_saqqara",
-          "portrait": "abstract",
-          "enemyQuoteJa": "「来ないで！　……影が」"
-        },
-        {
-          "id": "eg_cairo_main_citadel_battle",
-          "titleJa": "三百十二人目",
-          "descriptionJa": "シタデルの時計塔の下で、時刻を聞いては人の目を見ている時計屋に会う。足場の中の時計が、一度でもまともに動いたことがあるのか、確かめたいのだという。",
-          "landmarkId": "cairo_citadel",
-          "enemyNameJa": "サイード",
-          "enemyTitleJa": "聞きこみをする時計屋",
-          "enemyDescriptionJa": "城の坂の下の時計屋。今は時計より、携帯の画面を替える仕事のほうが多い。フランスから来た時計塔が動いたことがあるのかを、通る人の目で確かめている。",
-          "storyId": "places/eg_cairo_citadel.eg_cairo_main_citadel_battle",
-          "quizId": "eg_cairo_main_citadel_quiz",
-          "backgroundId": "eg_bg_cairo_citadel",
-          "portrait": "abstract",
-          "enemyQuoteJa": "「今、何時かね」"
-        },
-        {
-          "id": "eg_cairo_main_islamic_cairo_battle",
-          "titleJa": "スープの門",
-          "descriptionJa": "アズハル・モスクの門の前で、村の祖母と電話で話す学生に頼まれる。外国の人に、この門がどう見えるか聞いてほしい、と。",
-          "landmarkId": "cairo_islamic_cairo",
-          "enemyNameJa": "アマル",
-          "enemyTitleJa": "毎晩、祖母に電話する学生",
-          "enemyDescriptionJa": "地方の村からアズハル大学に来た学生。外の人には硬い丁寧語で、電話の祖母にはやわらかい声で話す。毎晩、カイロの話を一つずつ祖母に聞かせている。",
-          "storyId": "places/eg_cairo_islamic_cairo.eg_cairo_main_islamic_cairo_battle",
-          "quizId": "eg_cairo_main_islamic_cairo_quiz",
-          "backgroundId": "eg_bg_cairo_islamic_cairo",
-          "portrait": "abstract"
-        },
-        {
-          "id": "eg_cairo_main_khan_el_khalili_battle",
-          "titleJa": "下がりすぎた値段",
-          "descriptionJa": "ハーン・ハリーリの真鍮の工房で、自分で値切ってみる。言葉に詰まって黙っただけなのに、主人の値段がどんどん下がっていく。",
-          "landmarkId": "cairo_khan_el_khalili",
-          "enemyNameJa": "マフムード",
-          "enemyTitleJa": "半値より下げたことのない真鍮の職人",
-          "enemyDescriptionJa": "ひげが黒かったころから、市場で真鍮の皿を打っている。客が来ても槌を止めない。値切られても言い値の半分より下では売らないのが、路地での自慢。一度「ハラース」と言った値段は引っこめない。",
-          "storyId": "places/eg_cairo_khan_el_khalili.eg_cairo_main_khan_el_khalili_battle",
-          "quizId": "eg_cairo_main_khan_el_khalili_quiz",
-          "backgroundId": "eg_bg_cairo_khan_el_khalili",
-          "portrait": "abstract",
-          "enemyQuoteJa": "「言ったら、もう動かない」"
-        },
-        {
-          "id": "eg_cairo_main_coptic_cairo_battle",
-          "titleJa": "消した一枚",
-          "descriptionJa": "吊り下げ教会の階段の上で、聖画に金を貼るデミアナに会う。中の天井を見上げた彼女は、そのまま、祈る人に携帯を向けてしまう。",
-          "landmarkId": "cairo_coptic_cairo",
-          "enemyNameJa": "デミアナ",
-          "enemyTitleJa": "聖画の店の娘",
-          "enemyDescriptionJa": "父の描いた聖画に、金を貼っている。父の口まねで、この教会の言い伝えを語る。祈りに来る人の朝を、軽く扱われるのが許せない。",
-          "storyId": "places/eg_cairo_coptic_cairo.eg_cairo_main_coptic_cairo_battle",
-          "quizId": "eg_cairo_main_coptic_cairo_quiz",
-          "backgroundId": "eg_bg_cairo_coptic_cairo",
-          "portrait": "abstract",
-          "enemyQuoteJa": "「息は、横に向けてください。金は、ため息でも飛ぶので」"
-        },
-        {
-          "id": "eg_cairo_main_dahshur_battle",
-          "titleJa": "途中で角度を変えた王",
-          "descriptionJa": "ダハシュールの屈折ピラミッドの前で、運転手兼ガイドのターレクが、カードの束を扇のように広げる。読む声になると、問題が始まる。",
-          "landmarkId": "cairo_dahshur",
-          "enemyNameJa": "ターレク",
-          "enemyTitleJa": "運転手兼ガイド",
-          "enemyDescriptionJa": "社長の会社で、初めて一人で客を案内する運転手兼ガイド。番号を振った説明のカードを三十七枚持ち、カードを読む声と素の声がはっきり違う。",
-          "storyId": "places/eg_cairo_dahshur.eg_cairo_main_dahshur_battle",
-          "quizId": "eg_cairo_main_dahshur_quiz",
-          "backgroundId": "eg_bg_cairo_dahshur",
-          "portrait": "abstract"
-        },
-        {
           "id": "eg_cairo_special_c_ibn_tulun",
-          "titleJa": "井戸に映らなかった顔",
-          "descriptionJa": "らせんの塔の下で、ラナが空港の出発の案内をにらんでいる。隣の家の井戸をのぞいても、何も映らなかったという。",
-          "landmarkId": "cairo_ibn_tulun",
-          "enemyNameJa": "ラナ",
-          "enemyTitleJa": "見送りに行けない人",
-          "enemyDescriptionJa": "結論を急ぐ早口。今夜シドニーへ発つ友だちに「どっちでもいいでしょ」と言ってしまい、それきり口をきいていない。",
-          "storyId": "places/eg_cairo_ibn_tulun.eg_cairo_special_c_ibn_tulun",
-          "quizId": "eg_cairo_special_c_ibn_tulun_quiz",
-          "format": "C",
-          "backgroundId": "eg_bg_cairo_ibn_tulun",
-          "portrait": "abstract",
           "reasoning": {
             "kind": "connection",
             "roundIndex": 2,
@@ -22439,34 +22318,7 @@
           }
         },
         {
-          "id": "eg_cairo_finale_battle",
-          "titleJa": "案内書にないこと",
-          "descriptionJa": "上司の前で、ダリアが三分ではない案内をする。",
-          "landmarkId": null,
-          "scope": "city_finale",
-          "cityId": "cairo",
-          "enemyNameJa": "ダリア",
-          "enemyTitleJa": "ギザの台地のガイド",
-          "enemyDescriptionJa": "会社の三分版ではなく、自分の言葉で最後まで案内したい。発掘の季節雇いの返事は、今日まで。",
-          "storyId": "places/eg_cairo_giza_pyramids.eg_cairo_finale_battle",
-          "quizId": "eg_cairo_finale_quiz",
-          "backgroundId": "eg_bg_cairo_giza_pyramids",
-          "portrait": "abstract"
-        },
-        {
           "id": "eg_cairo_special_b_egyptian_museum",
-          "titleJa": "呪いの最終章",
-          "descriptionJa": "タハリールの博物館の前庭で、作家のエドマンドが青い顔をしている。墓の縁に置いた最終章が、三日続けて消えたという。",
-          "landmarkId": "cairo_egyptian_museum",
-          "enemyNameJa": "エドマンド",
-          "enemyTitleJa": "呪いの本の作家",
-          "enemyDescriptionJa": "イギリスの作家。『ツタンカーメンの呪い』を三十年書いてきて、初めて呪いが怖くなった。根に持つことは、手帳に書き留める。",
-          "enemyQuoteJa": "「脅かさないでくれたまえ」",
-          "storyId": "places/eg_cairo_egyptian_museum.eg_cairo_special_b_egyptian_museum",
-          "quizId": "eg_cairo_special_b_egyptian_museum_quiz",
-          "format": "B",
-          "backgroundId": "eg_bg_cairo_egyptian_museum",
-          "portrait": "abstract",
           "reasoning": {
             "kind": "contradiction",
             "roundIndex": 1,
@@ -22484,18 +22336,6 @@
         },
         {
           "id": "eg_cairo_special_c_serapeum",
-          "titleJa": "日誌のない回廊",
-          "descriptionJa": "セラペウムの地下の入口で、手帳を読みにくそうにしている女性に灯りを向ける。回廊を見つけた人の日誌を探しているという。",
-          "landmarkId": "cairo_serapeum",
-          "enemyNameJa": "ペトラ",
-          "enemyTitleJa": "元図書館の司書",
-          "enemyDescriptionJa": "ドイツから一人で来た。正確で、出典を聞きたがる。返ってきた本に挟まっていた、知らない人の旅の予定表どおりに旅をしている。",
-          "enemyQuoteJa": "「その話、どこに書いてあるの？」",
-          "storyId": "places/eg_cairo_serapeum.eg_cairo_special_c_serapeum",
-          "quizId": "eg_cairo_special_c_serapeum_quiz",
-          "format": "C",
-          "backgroundId": "eg_bg_cairo_serapeum",
-          "portrait": "abstract",
           "reasoning": {
             "kind": "connection",
             "roundIndex": 2,
@@ -22514,18 +22354,6 @@
         },
         {
           "id": "eg_cairo_special_b_ramses_station",
-          "titleJa": "駅を見捨てた王",
-          "descriptionJa": "南へ発つ夜、上エジプト駅のホームで、新聞売りのムスタファが、二人を新聞記者と間違える。ラムセス駅の前に立っていた王は、駅を見捨てた、と言う。",
-          "landmarkId": "cairo_ramses_station",
-          "enemyNameJa": "ムスタファ",
-          "enemyTitleJa": "王の足もとの新聞売り",
-          "enemyDescriptionJa": "子どものころから、ラムセス駅前の広場で新聞を売ってきた。夜行が新しい駅へ移ったので、束を抱えてついてきた。王を駅へ返せという手紙を、十一年、自分の売る新聞に出し続けている。",
-          "enemyQuoteJa": "「夕刊、夕刊……」",
-          "storyId": "places/eg_cairo_depart.eg_cairo_special_b_ramses_station",
-          "quizId": "eg_cairo_special_b_ramses_station_quiz",
-          "format": "B",
-          "backgroundId": "eg_bg_cairo_station",
-          "portrait": "abstract",
           "reasoning": {
             "kind": "contradiction",
             "roundIndex": 1,
@@ -22546,28 +22374,7 @@
       "schemaVersion": 1,
       "items": [
         {
-          "id": "eg_cairo_brass_dish",
-          "cityId": "cairo",
-          "nameJa": "真鍮の小皿",
-          "descriptionJa": "ハーン・ハリーリの真鍮の工房で、壁の小皿を一枚ずつのぞいて、自分で選んだ一枚。誰の注文でもなく、主人が勝手に打った模様で、線が一か所だけ少し曲がっている。"
-        },
-        {
-          "id": "eg_cairo_fanous",
-          "cityId": "cairo",
-          "nameJa": "小さなファヌース",
-          "descriptionJa": "ハーン・ハリーリの屋台で買った、電池で灯る小さなランタン。灯すと、色ガラスの模様が壁に広がる。"
-        },
-        {
-          "id": "eg_cairo_cartouche",
-          "cityId": "cairo",
-          "nameJa": "名前のカルトゥーシュ",
-          "descriptionJa": "台地の下の町のパピルスの店で、シャイマーが二人の名前を一つずつ、輪の中に絵の字で描いてくれた。輪は、王の名を悪いものから守る印だったという。"
-        },
-        {
           "id": "eg_cairo_postcard_dream_stele",
-          "cityId": "cairo",
-          "nameJa": "夢の碑文の絵はがき",
-          "descriptionJa": "カイロの宿の忘れ物の引き出しにあった、古い絵はがき。表は、砂から顔を出したスフィンクス。",
           "linesJa": [
             "裏に、誰かの鉛筆の英語：The sands of the Sanctuary, upon which I am, have reached me; turn to me in order to do what I desire.",
             "（わたしのいる聖所の砂が、わたしに迫っている。わたしの望むことをしに、こちらを向け）",
@@ -22578,25 +22385,7 @@
                 "flag": "eg_cairo_wrote_stele"
               }
             }
-          ],
-          "carry": "journey"
-        },
-        {
-          "id": "eg_cairo_ticket_stub",
-          "cityId": "cairo",
-          "nameJa": "窓に飛びこんだ夕刊",
-          "descriptionJa": "南へ発つ夜、上エジプト駅で、新聞売りのムスタファが列車の窓へ投げこんだ夕刊。アラビア語で、一字も読めない。王の記事は、載っていない。",
-          "linesJa": [
-            "夕刊。",
-            "お代は、記事で。"
-          ],
-          "carry": "journey"
-        },
-        {
-          "id": "eg_cairo_taameya",
-          "cityId": "cairo",
-          "nameJa": "アシュラフのターメイヤ",
-          "descriptionJa": "サッカラへのタクシーで、運転手のアシュラフが紙に包んで持たせてくれたターメイヤのサンドイッチ。"
+          ]
         }
       ],
       "encounters": []
@@ -22606,11 +22395,6 @@
       "words": [
         {
           "id": "eg_cairo_word_ahlan_wa_sahlan",
-          "cityId": "cairo",
-          "word": "أهلا وسهلا",
-          "reading": "アハラン・ワ・サハラン",
-          "meaningJa": "ようこそ",
-          "noteJa": "字義は「自分の身内に会い、平らな地を踏んだ」の略。客を迎えるときに言う。",
           "sources": [
             {
               "publisher": "Wiktionary（英語版）",
@@ -22624,11 +22408,6 @@
         },
         {
           "id": "eg_cairo_word_sabah_el_kheir",
-          "cityId": "cairo",
-          "word": "صباح الخير",
-          "reading": "サバーフ・イル＝ヘール",
-          "meaningJa": "おはよう",
-          "noteJa": "字義は「よい朝」。カタカナはエジプトの読みとして広く書かれる形で、辞書の音声では確かめていない。",
           "sources": [
             {
               "publisher": "Wiktionary（英語版）",
@@ -22642,11 +22421,6 @@
         },
         {
           "id": "eg_cairo_word_sabah_el_nour",
-          "cityId": "cairo",
-          "word": "صباح النور",
-          "reading": "サバーフ・インヌール",
-          "meaningJa": "（おはように返して）光の朝を",
-          "noteJa": "「おはよう（よい朝）」に、「光の朝」と返す決まった返事。",
           "sources": [
             {
               "publisher": "Wiktionary（英語版）",
@@ -22660,11 +22434,6 @@
         },
         {
           "id": "eg_cairo_word_shukran",
-          "cityId": "cairo",
-          "word": "شكرا",
-          "reading": "シュクラン",
-          "meaningJa": "ありがとう",
-          "noteJa": "エジプトでは、くだけて「メルシー」とも言う。",
           "sources": [
             {
               "publisher": "Wiktionary（英語版）",
@@ -22678,11 +22447,6 @@
         },
         {
           "id": "eg_cairo_word_yalla",
-          "cityId": "cairo",
-          "word": "يلا",
-          "reading": "ヤッラ",
-          "meaningJa": "さあ・行こう・急いで",
-          "noteJa": "出発のときや、人を急かすときに言う。辞書にはエジプト方言としての見出しがなく、アラビア語の広い地域の言葉として載る。",
           "sources": [
             {
               "publisher": "Wiktionary（英語版）",
@@ -22696,11 +22460,6 @@
         },
         {
           "id": "eg_cairo_word_itfaddal",
-          "cityId": "cairo",
-          "word": "اتفضل",
-          "reading": "イトファッダル",
-          "meaningJa": "どうぞ（はい、どうぞ・お先にどうぞ）",
-          "noteJa": "物を差し出すときや、人に道をゆずるときに言う。女性に言う形は、この辞書の見出しでは確かめていない。",
           "sources": [
             {
               "publisher": "Wiktionary（英語版）",
@@ -22714,11 +22473,6 @@
         },
         {
           "id": "eg_cairo_word_kam",
-          "cityId": "cairo",
-          "word": "كام",
-          "reading": "カーム",
-          "meaningJa": "いくら・いくつ",
-          "noteJa": "値段や数を聞くときの言葉。",
           "sources": [
             {
               "publisher": "Wiktionary（英語版）",
@@ -22732,11 +22486,6 @@
         },
         {
           "id": "eg_cairo_word_khalas",
-          "cityId": "cairo",
-          "word": "خلاص",
-          "reading": "ハラース",
-          "meaningJa": "終わり・もういい・決まり",
-          "noteJa": "話や値段が決まったとき、もう動かない、という合図にも使う。方言ごとの区分は、辞書の見出しでは確かめていない。",
           "sources": [
             {
               "publisher": "Wiktionary（英語版）",
@@ -22750,11 +22499,6 @@
         },
         {
           "id": "eg_cairo_word_ahwa",
-          "cityId": "cairo",
-          "word": "قهوة",
-          "reading": "アフワ",
-          "meaningJa": "コーヒー、昔ながらのカフェ",
-          "noteJa": "飲み物のコーヒーと、それを出す街のカフェの、両方を指す同じ言葉。",
           "sources": [
             {
               "publisher": "Wiktionary（英語版）",
@@ -22768,11 +22512,6 @@
         },
         {
           "id": "eg_cairo_word_shai",
-          "cityId": "cairo",
-          "word": "شاي",
-          "reading": "シャイ",
-          "meaningJa": "お茶（紅茶）",
-          "noteJa": "カタカナは台本の書き方に合わせた。辞書の見出しはアラビア語一般で、エジプトの発音は確かめていない。",
           "sources": [
             {
               "publisher": "Wiktionary（英語版）",
@@ -22786,11 +22525,6 @@
         },
         {
           "id": "eg_cairo_word_karkade",
-          "cityId": "cairo",
-          "word": "كركديه",
-          "reading": "カルカデ",
-          "meaningJa": "ハイビスカス（ローゼル）、その花のお茶",
-          "noteJa": "赤いハイビスカスのお茶。温かくも、氷で冷やしても飲む。",
           "sources": [
             {
               "publisher": "Wiktionary（英語版）",
@@ -22812,11 +22546,6 @@
         },
         {
           "id": "eg_cairo_word_taameya",
-          "cityId": "cairo",
-          "word": "طعمية",
-          "reading": "ターメイヤ",
-          "meaningJa": "（エジプトの）ファラフェル。豆の揚げ団子",
-          "noteJa": "語の元は「おいしい」を表す語の、小さいものを言う形。アレクサンドリアと三角州では「ファラフェル」と呼ぶ。",
           "sources": [
             {
               "publisher": "Wiktionary（英語版）",
@@ -22830,11 +22559,6 @@
         },
         {
           "id": "eg_cairo_word_fanous",
-          "cityId": "cairo",
-          "word": "فانوس",
-          "reading": "ファヌース",
-          "meaningJa": "ランタン",
-          "noteJa": "古代ギリシア語の「ランタン」から借りた語。複数はファワーニース。",
           "sources": [
             {
               "publisher": "Wiktionary（英語版）",
@@ -22848,11 +22572,6 @@
         },
         {
           "id": "eg_cairo_word_galabeya",
-          "cityId": "cairo",
-          "word": "جلابية",
-          "reading": "ガラベーヤ",
-          "meaningJa": "ゆったりした長い服",
-          "noteJa": "辞書の書き方は jallābiyya（ジャッラービーヤ）。エジプトでは j を g に近く読み、ガラベーヤと書かれることが多いが、辞書の発音では確かめていない。",
           "sources": [
             {
               "publisher": "Wiktionary（英語版）",
@@ -22874,11 +22593,6 @@
         },
         {
           "id": "eg_cairo_word_mabrouk",
-          "cityId": "cairo",
-          "word": "مبروك",
-          "reading": "マブルーク",
-          "meaningJa": "おめでとう",
-          "noteJa": "結婚や合格など、うれしいことがあった人に言う。",
           "sources": [
             {
               "publisher": "Wiktionary（英語版）",
@@ -22892,567 +22606,11 @@
         }
       ]
     },
-    "progression/journey.json": {
-      "schemaVersion": 1,
-      "episodes": [
-        {
-          "id": "eg_cairo_main_great_sphinx",
-          "kind": "episode",
-          "cityId": "cairo",
-          "landmarkId": "cairo_great_sphinx",
-          "requiredEpisodeIds": [],
-          "battleId": "eg_cairo_main_great_sphinx_battle",
-          "titleJa": "砂を払え",
-          "descriptionJa": "見物の台で、ガイドが団体に三分の説明をしている。前脚の間の石板には、王子が見た夢が彫ってあるという。",
-          "clearTitleJa": "続きは、わたしのものではない",
-          "clearDescriptionJa": "夢の碑文の後半は、割れて読めない。日陰でまどろんだとき、像は三つのなぞを出し、続きは自分のものではないと言った。"
-        },
-        {
-          "id": "eg_cairo_main_gem",
-          "kind": "episode",
-          "cityId": "cairo",
-          "landmarkId": "cairo_gem",
-          "requiredEpisodeIds": [],
-          "battleId": "eg_cairo_main_gem_battle",
-          "titleJa": "明かりを持つ人",
-          "descriptionJa": "大エジプト博物館の大階段で、像の耳の古い糊を外すか残すか言い合う修復家二人に、手を一本貸す。",
-          "clearTitleJa": "耳を落とすな",
-          "clearDescriptionJa": "明かりを持つだけのはずが、口を出して人を傷つけた。像の耳の裏には、六十年前の人の鉛筆の字が残っていた。ハディールは、謝っても返事をしなかった。"
-        },
-        {
-          "id": "eg_cairo_main_saqqara",
-          "kind": "episode",
-          "cityId": "cairo",
-          "landmarkId": "cairo_saqqara",
-          "requiredEpisodeIds": [],
-          "battleId": "eg_cairo_main_saqqara_battle",
-          "titleJa": "にわか案内人",
-          "descriptionJa": "サッカラの周壁の前で、寝そべって彫りを写す大学院生のために、団体の案内役を買って出る。",
-          "clearTitleJa": "掃除当番への張り紙",
-          "clearDescriptionJa": "本物の墓の呪いの文は、墓の世話をする神官に宛てたものだったらしい。その一言で団体は大笑いし、光は戻らなかった。ハーテムは「明日は、来ないでください」と言った。"
-        },
-        {
-          "id": "eg_cairo_main_citadel",
-          "kind": "episode",
-          "cityId": "cairo",
-          "landmarkId": "cairo_citadel",
-          "requiredEpisodeIds": [],
-          "battleId": "eg_cairo_main_citadel_battle",
-          "titleJa": "三百十二人目",
-          "descriptionJa": "シタデルの時計塔の下で、時刻を聞いては人の目を見ている時計屋に会う。",
-          "clearTitleJa": "動いていた時計",
-          "clearDescriptionJa": "塔の時計が動いたことがあるかは、分からないままだった。見つかったのは、長いあいだ動き続けた別の時計。サイードは、持ち主に名乗らなかった。"
-        },
-        {
-          "id": "eg_cairo_main_islamic_cairo",
-          "kind": "episode",
-          "cityId": "cairo",
-          "landmarkId": "cairo_islamic_cairo",
-          "requiredEpisodeIds": [],
-          "battleId": "eg_cairo_main_islamic_cairo_battle",
-          "titleJa": "スープの門",
-          "descriptionJa": "アズハル・モスクの門の前で、学生の電話の向こうの祖母に、門の名前を話す。",
-          "clearTitleJa": "教わっていた電話",
-          "clearDescriptionJa": "孫に教わるはずの祖母は、門の話を孫よりよく知っていた。「今日はよく話したね」。電話は、それだけで切れた。"
-        },
-        {
-          "id": "eg_cairo_main_khan_el_khalili",
-          "kind": "episode",
-          "cityId": "cairo",
-          "landmarkId": "cairo_khan_el_khalili",
-          "requiredEpisodeIds": [],
-          "battleId": "eg_cairo_main_khan_el_khalili_battle",
-          "titleJa": "下がりすぎた値段",
-          "descriptionJa": "ハーン・ハリーリの真鍮の工房で、自分で値切ってみる。",
-          "clearTitleJa": "逆の値切り",
-          "clearDescriptionJa": "{heroine_name}が黙っているあいだに、マフムードの値段は仕入れより下がってしまった。その値で買うか、どうするか。決めたのは、彼女だった。"
-        },
-        {
-          "id": "eg_cairo_main_coptic_cairo",
-          "kind": "episode",
-          "cityId": "cairo",
-          "landmarkId": "cairo_coptic_cairo",
-          "requiredEpisodeIds": [],
-          "battleId": "eg_cairo_main_coptic_cairo_battle",
-          "titleJa": "消した一枚",
-          "descriptionJa": "吊り下げ教会の階段の上で、若い女性が聖画に金を貼っている。",
-          "clearTitleJa": "今日は、しない",
-          "clearDescriptionJa": "祈る人を撮ってしまい、写真を消して謝った。言い伝えの結末を、彼女はデミアナの声では聞けなかった。指先の金は、まだ取れない。"
-        },
-        {
-          "id": "eg_cairo_main_dahshur",
-          "kind": "episode",
-          "cityId": "cairo",
-          "landmarkId": "cairo_dahshur",
-          "requiredEpisodeIds": [],
-          "battleId": "eg_cairo_main_dahshur_battle",
-          "titleJa": "途中で角度を変えた王",
-          "descriptionJa": "日帰りツアーの車で、ダハシュールの屈折ピラミッドへ。運転手兼ガイドのターレクが、番号を振ったカードで問題を出す。",
-          "clearTitleJa": "下書きのピラミッド",
-          "clearDescriptionJa": "折れたピラミッドは、壊されずに残った。王はすぐ近くで造り直し、その先に、息子のギザの大ピラミッドがある。ターレクは、カードの十二番のところで、何度も指を止めていた。"
-        },
-        {
-          "id": "eg_cairo_finale",
-          "kind": "city_finale",
-          "cityId": "cairo",
-          "landmarkId": null,
-          "requiredEpisodeIds": [],
-          "when": {
-            "all": [
-              {
-                "cityCompleted": "luxor"
-              },
-              {
-                "episodeCompleted": "eg_cairo_main_great_sphinx"
-              },
-              {
-                "episodesCompleted": {
-                  "city": "cairo",
-                  "atLeast": 4
-                }
-              }
-            ]
-          },
-          "epilogueStoryId": "places/eg_cairo_hotel.eg_cairo_epilogue",
-          "battleId": "eg_cairo_finale_battle",
-          "titleJa": "案内書にないこと",
-          "descriptionJa": "ダリアから宿に伝言が届いた。ギザの台地で、三分ではない案内をするという。",
-          "clearTitleJa": "案内書にないこと",
-          "clearDescriptionJa": "団体は来ず、上司が客のふりをした五十三分の案内だった。同じ台地の同じ砂を、神は払えと頼み、人は罰だと語った。ダリアは、砂を払う側へ行くと決めた。"
-        }
-      ],
-      "storyBattles": [
-        {
-          "battleId": "eg_cairo_special_c_ibn_tulun",
-          "requiredEpisodeIds": [],
-          "titleJa": "井戸に映らなかった顔",
-          "descriptionJa": "らせんの塔の下で、空港の出発の案内をにらんでいる女性が、隣の家の井戸の言い伝えにこだわっている。",
-          "actionLabelJa": "イブン・トゥールーンへ行く"
-        },
-        {
-          "battleId": "eg_cairo_special_b_egyptian_museum",
-          "requiredEpisodeIds": [],
-          "titleJa": "呪いの最終章",
-          "descriptionJa": "タハリールの博物館の前庭で、作家のエドマンドが青い顔をしている。最終章の原稿が、三日続けて消えたという。",
-          "actionLabelJa": "エジプト考古学博物館へ行く"
-        },
-        {
-          "battleId": "eg_cairo_special_c_serapeum",
-          "requiredEpisodeIds": [],
-          "titleJa": "日誌のない回廊",
-          "descriptionJa": "サッカラの砂の下、聖なる牛の回廊の入口で、ドイツから来た女性が手帳の一節を探している。",
-          "actionLabelJa": "セラペウムへ行く"
-        }
-      ]
-    },
-    "progression/story.json": {
-      "schemaVersion": 1,
-      "people": [
-        {
-          "id": "eg_demiana",
-          "cityId": "cairo",
-          "nameJa": "デミアナ",
-          "titleJa": "聖画の店の娘",
-          "descriptionJa": "吊り下げ教会の階段の上で、父の描いた聖画に金を貼っていた。祈る人を撮ってしまった彼女に、言い伝えの続きを、今日は話さなかった。",
-          "callJa": "若い女性"
-        },
-        {
-          "id": "eg_rana",
-          "cityId": "cairo",
-          "nameJa": "ラナ",
-          "titleJa": "見送りに行けない人",
-          "descriptionJa": "今夜シドニーへ発つ友だちに「どっちでもいいでしょ」と言ってしまった。搭乗口の友だちに、二十秒で三回、言い直した。"
-        },
-        {
-          "id": "eg_yahya",
-          "cityId": "cairo",
-          "nameJa": "ヤヒヤ",
-          "titleJa": "手の絵を描く修復家",
-          "descriptionJa": "大エジプト博物館で古い物の修理をしている。手帳に描くのは、人の手だけ。像の耳の裏の鉛筆の字も、手として写した。"
-        },
-        {
-          "id": "eg_edmund",
-          "cityId": "cairo",
-          "nameJa": "エドマンド",
-          "titleJa": "イギリスの作家",
-          "descriptionJa": "カイロの宿のバーで、『ツタンカーメンの呪い』の新しい本の、最後の章を書きあぐねていた作家。書いた行より、消した線のほうが多い。",
-          "callJa": "白髪まじりの男"
-        },
-        {
-          "id": "eg_samir",
-          "cityId": "cairo",
-          "nameJa": "サミール",
-          "titleJa": "寝台車の乗務員",
-          "descriptionJa": "カイロとルクソールを行き来する寝台車の乗務員。ノックは二回。三回のときは、急ぎの用。"
-        },
-        {
-          "id": "eg_said",
-          "cityId": "cairo",
-          "nameJa": "サイード",
-          "callJa": "老人",
-          "titleJa": "聞きこみをする時計屋",
-          "descriptionJa": "シタデルの時計塔の下で、時刻を聞いては人の目を見ていた時計屋。あの塔の時計が動いたことがあるのかを、まだ確かめている。"
-        },
-        {
-          "id": "eg_cairo_citadel_guard",
-          "cityId": "cairo",
-          "nameJa": "警備の老人",
-          "titleJa": "見晴らしの台の警備員",
-          "descriptionJa": "シタデルの城壁の上で、お茶とラジオのそばに座っている。心づけがもらえそうな話ほど、身ぶりが大きい。"
-        },
-        {
-          "id": "eg_amal",
-          "cityId": "cairo",
-          "nameJa": "アマル",
-          "callJa": "学生",
-          "titleJa": "毎晩、祖母に電話する学生",
-          "descriptionJa": "アズハル大学で学ぶ、地方の村から来た学生。毎晩、村の祖母にカイロの話を一つずつ聞かせている。"
-        },
-        {
-          "id": "eg_amal_grandmother",
-          "cityId": "cairo",
-          "nameJa": "アマルの祖母",
-          "titleJa": "電話の向こうの声",
-          "descriptionJa": "アマルの電話の向こうの、ゆっくりした声。父が若いころ、アズハルで学んだという。"
-        },
-        {
-          "id": "eg_mahmoud",
-          "cityId": "cairo",
-          "nameJa": "マフムード",
-          "callJa": "工房の主人",
-          "titleJa": "半値より下げたことのない真鍮の職人",
-          "descriptionJa": "ハーン・ハリーリで、ひげが黒かったころから真鍮の皿を打つ工房をしている。客が来ても槌を止めない。値切られても言い値の半分より下では売らないのが自慢。言った値段は引っこめない。"
-        },
-        {
-          "id": "eg_karim",
-          "cityId": "cairo",
-          "nameJa": "カリーム",
-          "callJa": "給仕",
-          "titleJa": "路地のアフワの給仕",
-          "descriptionJa": "ハーン・ハリーリの路地の、小さなアフワの給仕。客の話を全部覚えていて、短くまとめて返す。"
-        },
-        {
-          "id": "eg_hamza",
-          "cityId": "cairo",
-          "nameJa": "ハムザ",
-          "callJa": "板をかついだ少年",
-          "titleJa": "真鍮の板の卸の息子",
-          "descriptionJa": "ハーン・ハリーリの真鍮の板の卸の息子。板の束を肩にかついで路地を走り、先月の分の代金を取り立てる。板の値段を大声で言ってしまう。"
-        },
-        {
-          "id": "eg_cairo_ahwa_regular",
-          "cityId": "cairo",
-          "nameJa": "隣の卓の客"
-        },
-        {
-          "id": "eg_hanan",
-          "cityId": "cairo",
-          "nameJa": "ハナーン",
-          "callJa": "布の店の女主人",
-          "titleJa": "ムイッズ通りの布の店の主人",
-          "descriptionJa": "ムイッズ通りの脇道で、ガラベーヤを売っている。客に、自分の顔ではなく鏡を見なさいと言う。"
-        },
-        {
-          "id": "eg_cairo_tailor",
-          "cityId": "cairo",
-          "nameJa": "仕立て屋",
-          "descriptionJa": "ムイッズ通りの南、ズワイラ門の下の小さな仕立て屋。裸電球の下でミシンを踏む。ハナーンが毎晩、通りがかりに何か運ばせてくるのを知っている。"
-        },
-        {
-          "id": "eg_cairo_azhar_gardener",
-          "cityId": "cairo",
-          "nameJa": "庭師",
-          "descriptionJa": "アズハル公園の年配の庭師。腰が痛い日も、今日じゅうに一本植えると決めたら植える。花壇を掘るたびに出てくるがれきを見て、丘の物は丘に、と言う。"
-        },
-        {
-          "id": "eg_cairo_karkade_seller",
-          "cityId": "cairo",
-          "nameJa": "カルカデ売り"
-        },
-        {
-          "id": "eg_cairo_fanous_seller",
-          "cityId": "cairo",
-          "nameJa": "ランタン屋"
-        },
-        {
-          "id": "eg_dalia",
-          "cityId": "cairo",
-          "nameJa": "ダリア",
-          "callJa": "ガイド",
-          "titleJa": "ギザの台地のガイド",
-          "descriptionJa": "大スフィンクスの見物の台で、団体に三分の説明をしていたガイド。台本にない質問には三分では答えられず、今度は三分じゃない案内をしてみたい、と言った。"
-        },
-        {
-          "id": "eg_fathi",
-          "cityId": "cairo",
-          "nameJa": "ファトヒ",
-          "callJa": "無線の声",
-          "titleJa": "ダリアの会社の上司",
-          "descriptionJa": "ダリアの会社の上司。団体を時間どおりに回すことと、案内の長さを気にしている。"
-        },
-        {
-          "id": "eg_shaimaa",
-          "cityId": "cairo",
-          "nameJa": "シャイマー",
-          "callJa": "店の女性",
-          "titleJa": "パピルスの店の職人",
-          "descriptionJa": "台地の下の町のパピルスの店で、茎を切って紙を作っていた職人。店主には「古代と同じ紙」と言えと言われている。"
-        },
-        {
-          "id": "eg_cairo_tour_guest",
-          "cityId": "cairo",
-          "nameJa": "団体の客"
-        },
-        {
-          "id": "eg_cairo_papyrus_owner",
-          "cityId": "cairo",
-          "nameJa": "店主"
-        },
-        {
-          "id": "eg_nabil",
-          "cityId": "cairo",
-          "nameJa": "ナビール",
-          "titleJa": "カイロの宿の受付係",
-          "descriptionJa": "カイロの宿の受付に四十年立つ人。紙の台帳と、忘れ物の引き出しを守っている。もうすぐ、この台を降りる。"
-        },
-        {
-          "id": "eg_mustafa",
-          "cityId": "cairo",
-          "nameJa": "ムスタファ",
-          "callJa": "新聞売りの老人",
-          "titleJa": "駅の新聞売り",
-          "descriptionJa": "子どものころから、ラムセス駅前の王の足もとで新聞を売ってきた。売っている新聞に手紙を出し続けて十一年。ホームで会った二人を、やっと来た記者だと思った。"
-        },
-        {
-          "id": "eg_hatem",
-          "cityId": "cairo",
-          "nameJa": "ハーテム",
-          "callJa": "青年",
-          "titleJa": "碑文を写す大学院生",
-          "descriptionJa": "サッカラの周壁の前で、寝そべって彫られた扉を写していた大学院生。団体の質問への答えを壁の陰からささやき、彼女に伝えさせた。"
-        },
-        {
-          "id": "eg_cairo_saqqara_shirt_man",
-          "cityId": "cairo",
-          "nameJa": "Tシャツの男",
-          "titleJa": "サッカラの団体の客",
-          "descriptionJa": "包帯を巻いたミイラの絵のTシャツで、映画の悪役の墓を探しに来た。ここへ来たのは映画のせいだ、と笑った。"
-        },
-        {
-          "id": "eg_cairo_saqqara_girl",
-          "cityId": "cairo",
-          "nameJa": "女の子",
-          "titleJa": "Tシャツの男の娘",
-          "descriptionJa": "サッカラで、イムホテプはいい人かと、開かない扉のわけを質問した。"
-        },
-        {
-          "id": "eg_ashraf",
-          "cityId": "cairo",
-          "nameJa": "アシュラフ",
-          "callJa": "運転手",
-          "titleJa": "タクシーの運転手",
-          "descriptionJa": "サッカラまで乗せてくれたタクシーの運転手。運転して二十年。昼ごはんのターメイヤを分けてくれる。"
-        },
-        {
-          "id": "eg_tarek",
-          "cityId": "cairo",
-          "nameJa": "ターレク",
-          "titleJa": "運転手兼ガイド",
-          "descriptionJa": "ダハシュールとメンフィスへの日帰りツアーの運転手兼ガイド。番号を振った説明のカードを、三十七枚持っている。"
-        },
-        {
-          "id": "eg_abbas",
-          "cityId": "cairo",
-          "nameJa": "アッバース",
-          "callJa": "船頭",
-          "titleJa": "ファルーカの船頭",
-          "descriptionJa": "父の代からのファルーカを操る、ナイルの船頭。陸では口数が少なく、川の上でだけよく話す。"
-        },
-        {
-          "id": "eg_petra",
-          "cityId": "cairo",
-          "nameJa": "ペトラ",
-          "titleJa": "元図書館の司書",
-          "descriptionJa": "セラペウムの入口で、回廊を見つけた人の日誌を探していた。返却本から出た持ち主不明の予定表の「セラペウム」に、理由を一つ、推定で書き足した。"
-        },
-        {
-          "id": "eg_cairo_museum_gardener",
-          "cityId": "cairo",
-          "nameJa": "イドリース",
-          "callJa": "ほうきの男",
-          "titleJa": "博物館の前庭の掃除係",
-          "descriptionJa": "タハリールの博物館の前庭で、マリエットの墓を毎朝掃いている。墓の上に置かれた紙は、ごみとして片づける。呪いの本に名前は載せない。"
-        },
-        {
-          "id": "eg_munir",
-          "cityId": "cairo",
-          "nameJa": "ムニール",
-          "callJa": "老紳士",
-          "titleJa": "勘定を払いたがる老紳士",
-          "descriptionJa": "カイロタワーの回る食堂で、一人でお茶を飲んでいた。突き返された小銭で、卓の上に塔を建てた。"
-        },
-        {
-          "id": "eg_hadeel",
-          "cityId": "cairo",
-          "nameJa": "ハディール",
-          "callJa": "若い修復家",
-          "titleJa": "古い糊を外したい修復家",
-          "descriptionJa": "大エジプト博物館の若い修復家。像の耳の古い糊を外したいと、三週間ヤヒヤと言い合っている。"
-        },
-        {
-          "id": "eg_salma",
-          "cityId": "cairo",
-          "nameJa": "サルマ",
-          "callJa": "女の子",
-          "titleJa": "スフィンクスに質問がある女の子",
-          "descriptionJa": "音と光のショーの隣の席で、手のひらに書いてきた質問を、スフィンクスに向かって叫んだ七歳。"
-        },
-        {
-          "id": "eg_salma_grandfather",
-          "cityId": "cairo",
-          "nameJa": "サルマのおじいさん",
-          "titleJa": "ショーの間ずっと寝ていた人"
-        },
-        {
-          "id": "eg_raafat",
-          "cityId": "cairo",
-          "nameJa": "ラアファト",
-          "callJa": "部屋の番の人",
-          "titleJa": "王のミイラの部屋の番",
-          "descriptionJa": "国立エジプト文明博物館の、王のミイラの部屋の番。静かにしてもらうのが仕事で、パスポートの質問を毎日数えている。"
-        },
-        {
-          "id": "eg_otto",
-          "cityId": "cairo",
-          "nameJa": "オットー",
-          "callJa": "白いカーネーションの男",
-          "titleJa": "怪盗紳士",
-          "descriptionJa": "盗むのは、盗まれた物だけ。返す先は、持ち主の土地。ギザでは写真屋、ルクソールの宿では添乗員だった。「持ち主のもとへ。——O.B.」の名刺を残す。"
-        },
-        {
-          "id": "eg_margaret",
-          "cityId": "cairo",
-          "nameJa": "マーガレット",
-          "callJa": "鹿撃ち帽の女の人",
-          "titleJa": "保険の調査員",
-          "descriptionJa": "依頼ごとに雇われる保険の調査員。かばんの紐の穴一つから、何が起きたかを言い当てる。書類どおりの物を書類どおりの所へ戻せば、報酬が出る。"
-        },
-        {
-          "id": "eg_cairo_caper_driver",
-          "cityId": "cairo",
-          "nameJa": "運転手",
-          "titleJa": "大エジプト博物館へのタクシーの運転手",
-          "descriptionJa": "知らない人が後ろの席に乗りこんできても、黙って自分の道を走った。"
-        },
-        {
-          "id": "eg_cairo_caper_officer",
-          "cityId": "cairo",
-          "nameJa": "警察の人",
-          "titleJa": "宿に来た警察の人",
-          "descriptionJa": "夜のカイロの宿に呼ばれて、緑の石のスカラベを受け取った。裏の字を照明にかざしてから、名前の欄を指さした。"
-        }
-      ]
-    },
     "romance/date_catalog.json": {
       "schemaVersion": 1,
       "dates": [
         {
-          "id": "eg_cairo_date_nile_felucca",
-          "kind": "normal",
-          "chapterId": "cairo",
-          "titleJa": "行きは風、帰りは川",
-          "descriptionJa": "ナイルの帆船ファルーカで、風を受けて川を上り、帆を下ろして流れで戻る。船頭は、川の上でだけよく話す。",
-          "storyId": "places/eg_cairo_nile_felucca.eg_cairo_date_nile_felucca",
-          "destinationId": "cairo_nile_felucca",
-          "backgroundId": "eg_bg_cairo_nile_felucca",
-          "choiceCount": 2,
-          "effectCount": 2,
-          "clearTitleJa": "川の上だけの話",
-          "clearDescriptionJa": "風で川を上り、流れに乗って戻ってきた。船頭のアッバースは、帆と風だけでルクソールまで上ってみたいと、川の上でだけ言った。"
-        },
-        {
-          "id": "eg_cairo_date_azhar_park",
-          "kind": "normal",
-          "chapterId": "cairo",
-          "titleJa": "がれきに一本",
-          "descriptionJa": "何百年もがれきを捨ててきた丘の公園。花壇で、腰を痛めた庭師が、苗木を一本植えあぐねている。",
-          "storyId": "places/eg_cairo_azhar_park.eg_cairo_date_azhar_park",
-          "destinationId": "cairo_azhar_park",
-          "backgroundId": "eg_bg_cairo_azhar_park",
-          "choiceCount": 2,
-          "effectCount": 2,
-          "clearTitleJa": "がれきの上の一本",
-          "clearDescriptionJa": "庭師の代わりに、{heroine_name}がシャベルを持った。掘るたびにがれきが出る丘に、二人で苗木を一本植えた。"
-        },
-        {
-          "id": "eg_cairo_date_tower",
-          "kind": "normal",
-          "chapterId": "cairo",
-          "titleJa": "小銭の塔",
-          "descriptionJa": "夜のカイロタワーの、回る食堂でお茶を飲む。今日のお茶は自分が払う、と彼女は決めてきたらしい。",
-          "storyId": "places/eg_cairo_tower.eg_cairo_date_tower",
-          "destinationId": "cairo_tower",
-          "backgroundId": "eg_bg_cairo_tower",
-          "choiceCount": 2,
-          "effectCount": 2,
-          "clearTitleJa": "冷めたお茶、二つ",
-          "clearDescriptionJa": "回る食堂で席に逃げられ、知らない老紳士と勘定を押し合い、払う人は夜の灯りで決めた。一周して戻ってきたお茶は、すっかり冷めていた。"
-        },
-        {
-          "id": "eg_cairo_date_muizz_street",
-          "kind": "normal",
-          "chapterId": "cairo",
-          "titleJa": "通りがかりの運び手",
-          "descriptionJa": "灯りに照らされた夜のムイッズ通り。誓いから建った病院の前を通って、南のズワイラ門まで歩く。",
-          "storyId": "places/eg_cairo_muizz_street.eg_cairo_date_muizz_street",
-          "destinationId": "cairo_muizz_street",
-          "backgroundId": "eg_bg_cairo_muizz_street",
-          "choiceCount": 2,
-          "effectCount": 2,
-          "clearTitleJa": "布の前と後ろ",
-          "clearDescriptionJa": "布の店のハナーンに頼まれて、長い布の両端を持ち、夜の通りを南の門まで運んだ。前を持ったのは{heroine_name}だった。"
-        },
-        {
-          "id": "eg_cairo_date_nmec",
-          "kind": "normal",
-          "chapterId": "cairo",
-          "titleJa": "静かな部屋の笑い声",
-          "descriptionJa": "フスタートの国立エジプト文明博物館で、王のミイラの部屋を訪ねる。大広間で見上げた像の、本人に会いに。",
-          "storyId": "places/eg_cairo_nmec.eg_cairo_date_nmec",
-          "destinationId": "cairo_nmec",
-          "backgroundId": "eg_bg_cairo_nmec",
-          "choiceCount": 2,
-          "effectCount": 2
-        },
-        {
-          "id": "eg_cairo_date_sound_and_light",
-          "kind": "normal",
-          "chapterId": "cairo",
-          "titleJa": "スフィンクスの答え",
-          "descriptionJa": "夜の台地のふもとで、光がスフィンクスの顔を照らす。このショーの語り手は、スフィンクスだという。",
-          "clearTitleJa": "鼻をさがす光",
-          "clearDescriptionJa": "ショーのスフィンクスは、隣の席のサルマの質問に答えなかった。代わりに答えたのは、座席の後ろの{heroine_name}だった。",
-          "storyId": "places/eg_cairo_sound_and_light.eg_cairo_date_sound_and_light",
-          "destinationId": "cairo_sound_and_light",
-          "backgroundId": "eg_bg_cairo_sound_and_light",
-          "choiceCount": 2,
-          "effectCount": 2
-        },
-        {
           "id": "eg_cairo_date_confession",
-          "kind": "confession",
-          "chapterId": "cairo",
-          "titleJa": "割れた石の続き",
-          "descriptionJa": "「帰る前に、もう一度だけ、ここに来たい」。彼女に誘われて、スフィンクスの見物の台へ。鞄から、あの絵はがきとペンが出てきた。",
-          "minRomanceStage": 1,
-          "minAffection": 0,
-          "storyId": "places/eg_cairo_giza_pyramids.eg_cairo_date_confession",
-          "rewardOnlyOnce": true,
-          "backgroundId": "eg_bg_cairo_great_sphinx",
-          "repeatable": false,
-          "needsDeferred": false,
-          "choiceCount": 2,
-          "effectCount": 1,
           "validationContexts": [
             {
               "romanceStage": 1,
@@ -23498,19 +22656,6 @@
         },
         {
           "id": "eg_cairo_date_answer",
-          "kind": "answer",
-          "chapterId": "cairo",
-          "titleJa": "光の朝を",
-          "descriptionJa": "「待って」と言った次の朝。宿の屋上で、彼女が先に待っている。",
-          "minRomanceStage": 2,
-          "minAffection": 0,
-          "storyId": "places/eg_cairo_hotel.eg_cairo_date_answer",
-          "rewardOnlyOnce": true,
-          "backgroundId": "eg_bg_cairo_islamic_cairo",
-          "repeatable": false,
-          "needsDeferred": true,
-          "choiceCount": 1,
-          "effectCount": 1,
           "validationContexts": [
             {
               "romanceStage": 2,
@@ -23551,11 +22696,7 @@
       "destinations": [
         {
           "id": "cairo_nile_felucca",
-          "cityId": "cairo",
-          "nameJa": "ナイルのファルーカ",
           "nameEn": "Felucca on the Nile",
-          "descriptionJa": "一枚か二枚の大きな三角の帆で走る、ナイルの木の帆船。ガーデン・シティの川岸などから乗れる。",
-          "backgroundId": "eg_bg_cairo_nile_felucca",
           "facts": [
             {
               "publisher": "The Fitzwilliam Museum, Education Department",
@@ -23577,11 +22718,7 @@
         },
         {
           "id": "cairo_azhar_park",
-          "cityId": "cairo",
-          "nameJa": "アズハル公園",
           "nameEn": "Al-Azhar Park",
-          "descriptionJa": "何百年もがれきを捨てた丘を公園にし、2005年に開いた。丘の上から城塞やモスクのミナレットの並びが見える。",
-          "backgroundId": "eg_bg_cairo_azhar_park",
           "facts": [
             {
               "publisher": "Wikipedia",
@@ -23603,11 +22740,7 @@
         },
         {
           "id": "cairo_tower",
-          "cityId": "cairo",
-          "nameJa": "カイロタワー",
           "nameEn": "Cairo Tower",
-          "descriptionJa": "ナイルの中州ゲジーラ島に立つ高さ187mの塔。格子の外壁はハスの花を思わせ、上に展望台と回転レストランがある。",
-          "backgroundId": "eg_bg_cairo_tower",
           "facts": [
             {
               "publisher": "Wikipedia",
@@ -23629,11 +22762,7 @@
         },
         {
           "id": "cairo_muizz_street",
-          "cityId": "cairo",
-          "nameJa": "ムイッズ通り",
           "nameEn": "Al-Muizz Street",
-          "descriptionJa": "ファーティマ朝のカイロを南北に貫いた古い大通り。マムルーク朝の病院やモスク、学院が通りに並ぶ。",
-          "backgroundId": "eg_bg_cairo_muizz_street",
           "facts": [
             {
               "publisher": "Wikipedia",
@@ -23663,11 +22792,7 @@
         },
         {
           "id": "cairo_nmec",
-          "cityId": "cairo",
-          "nameJa": "国立エジプト文明博物館",
           "nameEn": "National Museum of Egyptian Civilization",
-          "descriptionJa": "フスタートにある博物館。2021年に、王と女王のミイラ22体がタハリールの博物館からここへ移された。",
-          "backgroundId": "eg_bg_cairo_nmec",
           "facts": [
             {
               "publisher": "Wikipedia",
@@ -23713,11 +22838,7 @@
         },
         {
           "id": "cairo_sound_and_light",
-          "cityId": "cairo",
-          "nameJa": "ピラミッドの音と光のショー",
           "nameEn": "Pyramids Sound and Light Show",
-          "descriptionJa": "夜のギザで、ピラミッドとスフィンクスを光で照らすショー。スフィンクスが語り手になり、言葉は10の言語から選べる。",
-          "backgroundId": "eg_bg_cairo_sound_and_light",
           "facts": [
             {
               "publisher": "Misr Company for Sound, Light and Tourism Development",
@@ -24151,267 +23272,61 @@
         }
       ]
     },
-    "shop/catalog.json": {
-      "schemaVersion": 1,
-      "shops": [
-        {
-          "id": "eg_cairo_cloth_shop",
-          "cityId": "cairo",
-          "nameJa": "布の店",
-          "descriptionJa": "ムイッズ通りから一本入った脇道の店。色とりどりの長い服、ガラベーヤが、間口いっぱいに吊るしてある。",
-          "heroineLineJa": "長い服ばっかり。……全部、すそが床に届きそう",
-          "outfitIds": [
-            "eg_galabeya_embroidered",
-            "eg_galabeya_loose"
-          ],
-          "photoAssetId": "eg_img_cairo_muizz_street"
-        }
-      ]
-    },
     "tourism/catalog.json": {
       "schemaVersion": 1,
       "landmarks": [
         {
           "id": "cairo_great_sphinx",
-          "cityId": "cairo",
-          "nameJa": "大スフィンクス",
-          "nameEn": "Great Sphinx of Giza",
-          "descriptionJa": "（仮）大スフィンクスを訪ねる。",
-          "imageAssetId": "eg_img_cairo_great_sphinx",
-          "guideStoryId": "places/eg_cairo_great_sphinx.eg_cairo_great_sphinx_guide",
-          "battleId": "eg_cairo_main_great_sphinx_battle",
-          "clueIds": [
-            "eg_obs_cairo_great_sphinx_nose",
-            "eg_obs_cairo_great_sphinx_beard",
-            "eg_obs_cairo_great_sphinx_erosion",
-            "eg_obs_cairo_great_sphinx_khafre_casing",
-            "eg_clue_cairo_stele_broken"
-          ],
-          "order": [
-            "guide",
-            "battle",
-            "observe"
-          ]
+          "nameEn": "Great Sphinx of Giza"
         },
         {
           "id": "cairo_gem",
-          "cityId": "cairo",
-          "nameJa": "大エジプト博物館",
-          "nameEn": "Grand Egyptian Museum",
-          "descriptionJa": "ギザのピラミッドの近くの大きな博物館。大階段で、古い修理の跡をめぐって言い合う修復家二人に、手を一本貸す。",
-          "imageAssetId": "eg_img_cairo_gem",
-          "guideStoryId": "places/eg_cairo_gem.eg_cairo_gem_guide",
-          "battleId": "eg_cairo_main_gem_battle",
-          "clueIds": [
-            "eg_obs_cairo_gem_triangle",
-            "eg_obs_cairo_gem_alabaster",
-            "eg_obs_cairo_gem_entrance"
-          ]
+          "nameEn": "Grand Egyptian Museum"
         },
         {
           "id": "cairo_saqqara",
-          "cityId": "cairo",
-          "nameJa": "サッカラ",
-          "nameEn": "Saqqara",
-          "descriptionJa": "階段ピラミッドの周壁の前で、寝そべって彫られた扉を写す大学院生に会う。映画の悪役の墓を探す団体が、こちらへ来る。",
-          "imageAssetId": "eg_img_cairo_saqqara",
-          "guideStoryId": "places/eg_cairo_saqqara.eg_cairo_saqqara_guide",
-          "battleId": "eg_cairo_main_saqqara_battle",
-          "clueIds": [
-            "eg_obs_cairo_saqqara_six_steps",
-            "eg_obs_cairo_saqqara_limestone",
-            "eg_obs_cairo_saqqara_scaffold",
-            "eg_clue_cairo_saqqara_curse",
-            "eg_clue_cairo_horemheb"
-          ],
-          "order": [
-            "guide",
-            "battle",
-            "observe"
-          ]
+          "nameEn": "Saqqara"
         },
         {
           "id": "cairo_citadel",
-          "cityId": "cairo",
-          "nameJa": "シタデルとムハンマド・アリー・モスク",
-          "nameEn": "Cairo Citadel and Mosque of Muhammad Ali",
-          "descriptionJa": "丘の上の城塞と、オスマン朝風のモスク。中庭の時計塔の下で、時刻を聞いては人の目を見ている時計屋に会う。",
-          "imageAssetId": "eg_img_cairo_citadel",
-          "guideStoryId": "places/eg_cairo_citadel.eg_cairo_citadel_guide",
-          "battleId": "eg_cairo_main_citadel_battle",
-          "clueIds": [
-            "eg_obs_cairo_citadel_clock",
-            "eg_obs_cairo_citadel_minarets",
-            "eg_obs_cairo_citadel_dome"
-          ],
-          "order": [
-            "guide",
-            "battle",
-            "observe"
-          ]
+          "nameEn": "Cairo Citadel and Mosque of Muhammad Ali"
         },
         {
           "id": "cairo_islamic_cairo",
-          "cityId": "cairo",
-          "nameJa": "イスラーム地区",
-          "nameEn": "Islamic Cairo (Sultan Hasan and Al-Azhar)",
-          "descriptionJa": "城塞の真下のスルタン・ハサン・モスクと、千年の学びの場アズハル・モスク。門の前で、学生の電話の祖母と話す。",
-          "imageAssetId": "eg_img_cairo_islamic_cairo",
-          "guideStoryId": "places/eg_cairo_islamic_cairo.eg_cairo_islamic_cairo_guide",
-          "battleId": "eg_cairo_main_islamic_cairo_battle",
-          "clueIds": [
-            "eg_obs_cairo_islamic_cairo_minaret",
-            "eg_obs_cairo_islamic_cairo_dome",
-            "eg_obs_cairo_islamic_cairo_roofline"
-          ],
-          "order": [
-            "guide",
-            "battle",
-            "observe"
-          ]
+          "nameEn": "Islamic Cairo (Sultan Hasan and Al-Azhar)"
         },
         {
           "id": "cairo_khan_el_khalili",
-          "cityId": "cairo",
-          "nameJa": "ハーン・ハリーリ",
-          "nameEn": "Khan el-Khalili",
-          "descriptionJa": "屋根のある路地に店が続く古い市場。真鍮の工房で、自分で値切ってみる。",
-          "imageAssetId": "eg_img_cairo_khan_el_khalili",
-          "guideStoryId": "places/eg_cairo_khan_el_khalili.eg_cairo_khan_el_khalili_guide",
-          "battleId": "eg_cairo_main_khan_el_khalili_battle",
-          "clueIds": [
-            "eg_obs_cairo_khan_el_khalili_shops",
-            "eg_obs_cairo_khan_el_khalili_roof",
-            "eg_obs_cairo_khan_el_khalili_alley"
-          ],
-          "order": [
-            "guide",
-            "battle",
-            "observe"
-          ]
+          "nameEn": "Khan el-Khalili"
         },
         {
           "id": "cairo_coptic_cairo",
-          "cityId": "cairo",
-          "nameJa": "オールド・カイロのコプト地区",
-          "nameEn": "Coptic Cairo",
-          "descriptionJa": "吊り下げ教会の階段の上で、若い女性が聖画に金を貼っている。",
-          "imageAssetId": "eg_img_cairo_coptic_cairo",
-          "guideStoryId": "places/eg_cairo_coptic_cairo.eg_cairo_coptic_cairo_guide",
-          "battleId": "eg_cairo_main_coptic_cairo_battle",
-          "clueIds": [
-            "eg_obs_cairo_coptic_cairo_bell_towers",
-            "eg_obs_cairo_coptic_cairo_stairs",
-            "eg_obs_cairo_coptic_cairo_raised_church"
-          ],
-          "order": [
-            "guide",
-            "battle",
-            "observe"
-          ]
+          "nameEn": "Coptic Cairo"
         },
         {
           "id": "cairo_ibn_tulun",
-          "cityId": "cairo",
-          "nameJa": "イブン・トゥールーン・モスク",
-          "nameEn": "Mosque of Ibn Tulun",
-          "descriptionJa": "らせんの塔の下で、空港の出発の案内をにらんでいる女性が、隣の家の井戸の言い伝えにこだわっている。",
-          "imageAssetId": "eg_img_cairo_ibn_tulun",
-          "guideStoryId": "places/eg_cairo_ibn_tulun.eg_cairo_ibn_tulun_guide",
-          "battleId": "eg_cairo_special_c_ibn_tulun",
-          "clueIds": [
-            "eg_obs_cairo_ibn_tulun_spiral",
-            "eg_clue_cairo_ibn_tulun_ark_hill",
-            "eg_clue_cairo_ibn_tulun_flood_well",
-            "eg_clue_cairo_ibn_tulun_samarra",
-            "eg_clue_cairo_ibn_tulun_cretan_house"
-          ]
+          "nameEn": "Mosque of Ibn Tulun"
         },
         {
           "id": "cairo_egyptian_museum",
-          "cityId": "cairo",
-          "nameJa": "エジプト考古学博物館",
-          "nameEn": "Egyptian Museum (Tahrir)",
-          "descriptionJa": "タハリール広場の赤い博物館。前庭のマリエットの墓の前で、呪いの本を書く作家が、青い顔で最終章を広げている。",
-          "imageAssetId": "eg_img_cairo_egyptian_museum",
-          "guideStoryId": "places/eg_cairo_egyptian_museum.eg_cairo_egyptian_museum_guide",
-          "battleId": "eg_cairo_special_b_egyptian_museum",
-          "clueIds": [
-            "eg_clue_cairo_museum_no_curse_text",
-            "eg_clue_cairo_museum_corelli_letter",
-            "eg_clue_cairo_museum_canary",
-            "eg_clue_cairo_museum_saqqara_curse",
-            "eg_clue_cairo_museum_mariette_grave",
-            "eg_obs_cairo_museum_facade",
-            "eg_obs_cairo_museum_moved_out"
-          ],
-          "order": [
-            "guide",
-            "battle",
-            "observe"
-          ]
+          "nameEn": "Egyptian Museum (Tahrir)"
         },
         {
           "id": "cairo_dahshur",
-          "cityId": "cairo",
-          "nameJa": "ダハシュールの屈折ピラミッド",
-          "nameEn": "Bent Pyramid, Dahshur",
-          "descriptionJa": "砂の台地に立つ、途中で角度の変わったピラミッド。日帰りツアーの運転手兼ガイドが、番号を振ったカードの束を広げる。",
-          "imageAssetId": "eg_img_cairo_dahshur",
-          "guideStoryId": "places/eg_cairo_dahshur.eg_cairo_dahshur_guide",
-          "battleId": "eg_cairo_main_dahshur_battle",
-          "clueIds": [
-            "eg_obs_cairo_dahshur_bend",
-            "eg_obs_cairo_dahshur_casing"
-          ],
-          "order": [
-            "guide",
-            "battle",
-            "observe"
-          ]
+          "nameEn": "Bent Pyramid, Dahshur"
         },
         {
           "id": "cairo_serapeum",
-          "cityId": "cairo",
-          "nameJa": "セラペウム",
-          "nameEn": "Serapeum of Saqqara",
-          "descriptionJa": "サッカラの砂の下の、聖なる牛アピスの墓の回廊。入口で、ドイツから来た女性が手帳をめくっている。",
-          "imageAssetId": "eg_img_cairo_saqqara",
-          "guideStoryId": "places/eg_cairo_serapeum.eg_cairo_serapeum_guide",
-          "battleId": "eg_cairo_special_c_serapeum",
-          "observation": false,
-          "clueIds": [
-            "eg_clue_cairo_serapeum_flood",
-            "eg_clue_cairo_serapeum_diary_lent",
-            "eg_clue_cairo_serapeum_apis",
-            "eg_clue_cairo_serapeum_coffins",
-            "eg_clue_cairo_serapeum_mariette_grave"
-          ]
+          "nameEn": "Serapeum of Saqqara"
         },
         {
           "id": "cairo_ramses_station",
-          "cityId": "cairo",
-          "nameJa": "ラムセス駅とラムセス広場",
-          "nameEn": "Ramses Station and Ramses Square",
-          "descriptionJa": "カイロの中央駅と、駅前の広場。広場には1955年から2006年まで、ラムセス2世の巨像が立っていた。",
-          "imageAssetId": "eg_img_cairo_gem",
-          "battleId": "eg_cairo_special_b_ramses_station",
-          "observation": false,
-          "clueIds": [
-            "eg_clue_cairo_ramses_moved_to_protect",
-            "eg_clue_cairo_ramses_found_memphis",
-            "eg_clue_cairo_night_trains_bashtil",
-            "eg_clue_cairo_cairo_station_film"
-          ]
+          "nameEn": "Ramses Station and Ramses Square"
         }
       ],
       "clues": [
         {
           "id": "eg_obs_cairo_great_sphinx_nose",
-          "landmarkId": "cairo_great_sphinx",
-          "kind": "hotspot",
-          "titleJa": "欠けた鼻",
-          "descriptionJa": "スフィンクスの顔には鼻がない。鼻の付け根と鼻の下に、棒かのみを打ち込んだ跡が残る。わざと壊されたらしい。",
           "factId": "eg_fact_cairo_great_sphinx_nose",
           "relatedQuestionIds": [],
           "region": {
@@ -24433,10 +23348,6 @@
         },
         {
           "id": "eg_obs_cairo_great_sphinx_erosion",
-          "landmarkId": "cairo_great_sphinx",
-          "kind": "hotspot",
-          "titleJa": "削れた首と胴",
-          "descriptionJa": "頭は固い石の層から彫られて形が残ったが、胴の中ほどはまわりより柔らかい石なので、風と砂で大きく削れた。同じ一つの岩でも、層ごとに傷み方が違う。",
           "factId": "eg_fact_cairo_great_sphinx_erosion",
           "relatedQuestionIds": [],
           "region": {
@@ -24458,10 +23369,6 @@
         },
         {
           "id": "eg_obs_cairo_great_sphinx_khafre_casing",
-          "landmarkId": "cairo_great_sphinx",
-          "kind": "hotspot",
-          "titleJa": "頂上の白い化粧石",
-          "descriptionJa": "後ろのカフラー王のピラミッドは、上の三分の一ほどに、表面を覆っていた化粧石が残る。下の化粧石がいつ剥がされたかは分かっていない。",
           "factId": "eg_fact_cairo_great_sphinx_khafre_casing",
           "relatedQuestionIds": [],
           "region": {
@@ -24483,10 +23390,6 @@
         },
         {
           "id": "eg_obs_cairo_gem_triangle",
-          "landmarkId": "cairo_gem",
-          "kind": "hotspot",
-          "titleJa": "大きな三角の屋根",
-          "descriptionJa": "建物の形は角を落とした三角形。国際設計競技で選ばれたアイルランドの建築家ヘネガン・ペンの設計で、賞金は25万ドルだった。",
           "factId": "eg_fact_cairo_gem_design",
           "relatedQuestionIds": [],
           "region": {
@@ -24508,10 +23411,6 @@
         },
         {
           "id": "eg_obs_cairo_gem_alabaster",
-          "landmarkId": "cairo_gem",
-          "kind": "hotspot",
-          "titleJa": "透ける石の壁",
-          "descriptionJa": "正面の壁は、光を通すアラバスターの石でできている。博物館の前の広場には、ナツメヤシが植えられている。",
           "factId": "eg_fact_cairo_gem_facade",
           "relatedQuestionIds": [],
           "region": {
@@ -24533,10 +23432,6 @@
         },
         {
           "id": "eg_obs_cairo_gem_entrance",
-          "landmarkId": "cairo_gem",
-          "kind": "hotspot",
-          "titleJa": "入口の屋根",
-          "descriptionJa": "大エジプト博物館は2025年11月1日に全面開館し、11月4日から通常の公開を始めた。11月4日は、ツタンカーメン王の墓が見つかった日。",
           "factId": "eg_fact_cairo_gem_opening",
           "relatedQuestionIds": [],
           "region": {
@@ -24558,10 +23453,6 @@
         },
         {
           "id": "eg_obs_cairo_saqqara_six_steps",
-          "landmarkId": "cairo_saqqara",
-          "kind": "hotspot",
-          "titleJa": "六つの段",
-          "descriptionJa": "階段ピラミッドは台地から6段で立ち上がる。エジプトで最も古い巨大な石の建物とされる。",
           "factId": "eg_fact_cairo_saqqara_steps",
           "relatedQuestionIds": [],
           "region": {
@@ -24583,10 +23474,6 @@
         },
         {
           "id": "eg_obs_cairo_saqqara_limestone",
-          "landmarkId": "cairo_saqqara",
-          "kind": "hotspot",
-          "titleJa": "むき出しの石積み",
-          "descriptionJa": "それまでの墓は日干しれんがで造られていた。ジェセル王の墓は、石灰岩をたくさん使った最初の建物で、かつては磨いた白い石灰岩で覆われていた。",
           "factId": "eg_fact_cairo_saqqara_limestone",
           "relatedQuestionIds": [],
           "region": {
@@ -24608,10 +23495,6 @@
         },
         {
           "id": "eg_obs_cairo_saqqara_scaffold",
-          "landmarkId": "cairo_saqqara",
-          "kind": "hotspot",
-          "titleJa": "下の段の足場",
-          "descriptionJa": "この写真の足場は修復のためのもの。修復は2006年に始まり、14年かけて、2020年3月に見学が再開された。",
           "factId": "eg_fact_cairo_saqqara_restoration",
           "relatedQuestionIds": [],
           "region": {
@@ -24633,10 +23516,6 @@
         },
         {
           "id": "eg_obs_cairo_citadel_clock",
-          "landmarkId": "cairo_citadel",
-          "kind": "hotspot",
-          "titleJa": "足場の中の時計塔",
-          "descriptionJa": "中庭の時計塔の時計は、1846年ごろフランス王ルイ・フィリップが贈ったもの。お返しにエジプトが渡したのは、ルクソール神殿のオベリスクだった。のちにファルーク王が、長く動かなかった時計を直させた。",
           "factId": "eg_fact_cairo_citadel_clock",
           "relatedQuestionIds": [],
           "region": {
@@ -24658,10 +23537,6 @@
         },
         {
           "id": "eg_obs_cairo_citadel_minarets",
-          "landmarkId": "cairo_citadel",
-          "kind": "hotspot",
-          "titleJa": "細い鉛筆のようなミナレット",
-          "descriptionJa": "モスクはすべてオスマン朝の形で、イスタンブールのシェフザーデ・モスクやスルタン・アフメト・モスクと同じ配置に倣った。それまでのカイロのマムルーク風とは違う。",
           "factId": "eg_fact_cairo_citadel_ottoman",
           "relatedQuestionIds": [],
           "region": {
@@ -24683,10 +23558,6 @@
         },
         {
           "id": "eg_obs_cairo_citadel_dome",
-          "landmarkId": "cairo_citadel",
-          "kind": "hotspot",
-          "titleJa": "壁の向こうのドーム",
-          "descriptionJa": "大きな中央のドームは、重さを支える石が傷んだため、1935年2月に取り壊しが始まり、建て直された。",
           "factId": "eg_fact_cairo_citadel_dome_rebuilt",
           "relatedQuestionIds": [],
           "region": {
@@ -24708,10 +23579,6 @@
         },
         {
           "id": "eg_obs_cairo_islamic_cairo_minaret",
-          "landmarkId": "cairo_islamic_cairo",
-          "kind": "hotspot",
-          "titleJa": "高い方のミナレット",
-          "descriptionJa": "ミナレットは4本の計画だった。1361年、工事中の1本が倒れ、下の学校の子どもを含む約300人が亡くなり、残りは建てられなかった。今ある高い方は、マムルーク建築でいちばん高い。",
           "factId": "eg_fact_cairo_islamic_cairo_minaret_collapse",
           "relatedQuestionIds": [],
           "region": {
@@ -24733,10 +23600,6 @@
         },
         {
           "id": "eg_obs_cairo_islamic_cairo_dome",
-          "landmarkId": "cairo_islamic_cairo",
-          "kind": "hotspot",
-          "titleJa": "霊廟のドーム",
-          "descriptionJa": "ドームの下は霊廟。スルタン・ハサンはモスクの完成前に殺され、遺体は見つからなかった。ここに眠るのは、幼い二人の息子。",
           "factId": "eg_fact_cairo_islamic_cairo_empty_tomb",
           "relatedQuestionIds": [],
           "region": {
@@ -24758,10 +23621,6 @@
         },
         {
           "id": "eg_obs_cairo_islamic_cairo_roofline",
-          "landmarkId": "cairo_islamic_cairo",
-          "kind": "hotspot",
-          "titleJa": "屋上の縁",
-          "descriptionJa": "モスクは城塞の真下にある。争いが起きるたび、反乱者は屋上に上がって城塞へ撃ちかけた。1391年には入口の階段が壊され、扉がふさがれた。",
           "factId": "eg_fact_cairo_islamic_cairo_citadel_fire",
           "relatedQuestionIds": [],
           "region": {
@@ -24783,10 +23642,6 @@
         },
         {
           "id": "eg_obs_cairo_khan_el_khalili_shops",
-          "landmarkId": "cairo_khan_el_khalili",
-          "kind": "hotspot",
-          "titleJa": "店先の飾り",
-          "descriptionJa": "市場の地区には、伝統工芸や土産物を作る職人と工房が多い。",
           "factId": "eg_fact_cairo_khan_el_khalili_crafts",
           "relatedQuestionIds": [],
           "region": {
@@ -24808,10 +23663,6 @@
         },
         {
           "id": "eg_obs_cairo_khan_el_khalili_roof",
-          "landmarkId": "cairo_khan_el_khalili",
-          "kind": "hotspot",
-          "titleJa": "屋根のある路地",
-          "descriptionJa": "16世紀のはじめ、スルタン・ガウリーは最初の隊商宿を壊して1511年に建て直し、そばに石の門を持つ市場を造った。今もその市場と二つの門が残る。",
           "factId": "eg_fact_cairo_khan_el_khalili_ghuri",
           "relatedQuestionIds": [],
           "region": {
@@ -24833,10 +23684,6 @@
         },
         {
           "id": "eg_obs_cairo_khan_el_khalili_alley",
-          "landmarkId": "cairo_khan_el_khalili",
-          "kind": "hotspot",
-          "titleJa": "路地の奥",
-          "descriptionJa": "市場の名は、1380年代にここに隊商宿を建てたマムルークの厩舎長、ジャハルカス・アル＝ハリーリから。彼はファーティマ朝のカリフたちの墓所を壊して建てた。",
           "factId": "eg_fact_cairo_khan_el_khalili_name",
           "relatedQuestionIds": [],
           "region": {
@@ -24858,10 +23705,6 @@
         },
         {
           "id": "eg_obs_cairo_coptic_cairo_bell_towers",
-          "landmarkId": "cairo_coptic_cairo",
-          "kind": "hotspot",
-          "titleJa": "二つの鐘楼",
-          "descriptionJa": "鐘楼が二つ並ぶ正面は19世紀のもの。通りの鉄の門をくぐり、狭い中庭の先に見える。",
           "factId": "eg_fact_cairo_coptic_cairo_facade",
           "relatedQuestionIds": [],
           "region": {
@@ -24883,10 +23726,6 @@
         },
         {
           "id": "eg_obs_cairo_coptic_cairo_stairs",
-          "landmarkId": "cairo_coptic_cairo",
-          "kind": "hotspot",
-          "titleJa": "入口へ上る階段",
-          "descriptionJa": "教会へは29段の階段を上る。昔の旅人は「階段の教会」と呼んだ。",
           "factId": "eg_fact_cairo_coptic_cairo_staircase",
           "relatedQuestionIds": [],
           "region": {
@@ -24908,10 +23747,6 @@
         },
         {
           "id": "eg_obs_cairo_coptic_cairo_raised_church",
-          "landmarkId": "cairo_coptic_cairo",
-          "kind": "hotspot",
-          "titleJa": "高い所の教会",
-          "descriptionJa": "吊り下げ教会の名は、ローマの要塞バビロンの門の上に建ち、身廊が通路の上に架かっていることから。",
           "factId": "eg_fact_cairo_coptic_cairo_hanging",
           "relatedQuestionIds": [],
           "region": {
@@ -24933,10 +23768,6 @@
         },
         {
           "id": "eg_obs_cairo_ibn_tulun_spiral",
-          "landmarkId": "cairo_ibn_tulun",
-          "kind": "hotspot",
-          "titleJa": "外の螺旋の階段",
-          "descriptionJa": "ミナレットの外側を、階段が螺旋に巻いて上っていく。",
           "factId": "eg_fact_cairo_ibn_tulun_spiral",
           "relatedQuestionIds": [],
           "region": {
@@ -24958,10 +23789,6 @@
         },
         {
           "id": "eg_clue_cairo_ibn_tulun_ark_hill",
-          "landmarkId": "cairo_ibn_tulun",
-          "kind": "document",
-          "titleJa": "感謝の丘の言い伝え",
-          "descriptionJa": "モスクは「感謝の丘（ゲベル・ヤシュクル）」に建つ。ノアの方舟が流れ着いたのはアララト山ではなく、この丘だと言い伝えられる。",
           "factId": "eg_fact_cairo_ibn_tulun_ark_hill",
           "relatedQuestionIds": [
             "eg_cairo_ibn_tulun_well_legend"
@@ -24980,10 +23807,6 @@
         },
         {
           "id": "eg_clue_cairo_ibn_tulun_flood_well",
-          "landmarkId": "cairo_ibn_tulun",
-          "kind": "document",
-          "titleJa": "中庭の井戸の言い伝え",
-          "descriptionJa": "隣の家の伝説では、洪水の最後の水は、この家の中庭の井戸から引いていったとされる。",
           "factId": "eg_fact_cairo_ibn_tulun_flood_well",
           "relatedQuestionIds": [
             "eg_cairo_ibn_tulun_well_legend"
@@ -25002,10 +23825,6 @@
         },
         {
           "id": "eg_clue_cairo_ibn_tulun_samarra",
-          "landmarkId": "cairo_ibn_tulun",
-          "kind": "document",
-          "titleJa": "サーマッラーの塔",
-          "descriptionJa": "元のミナレットの外の階段は、イラクのサーマッラーの螺旋のミナレットに倣ったと学者は見る。今の石の塔は、のちの時代の建て直しと考えられている。",
           "factId": "eg_fact_cairo_ibn_tulun_samarra",
           "relatedQuestionIds": [
             "eg_cairo_ibn_tulun_samarra"
@@ -25024,10 +23843,6 @@
         },
         {
           "id": "eg_clue_cairo_ibn_tulun_cretan_house",
-          "landmarkId": "cairo_ibn_tulun",
-          "kind": "document",
-          "titleJa": "クレタの女の家",
-          "descriptionJa": "隣の家は1545年と1631年の二つの家からなり、クレタ出身の女性の持ち物になって「クレタの女の家」と呼ばれた。イギリス人の収集家ガイヤー・アンダーソンが1935年から住んだ。",
           "factId": "eg_fact_cairo_ibn_tulun_cretan_house",
           "relatedQuestionIds": [],
           "region": null,
@@ -25044,10 +23859,6 @@
         },
         {
           "id": "eg_clue_cairo_museum_no_curse_text",
-          "landmarkId": "cairo_egyptian_museum",
-          "kind": "document",
-          "titleJa": "第一章の年表",
-          "descriptionJa": "エドマンドの原稿の束のいちばん下の一枚。1922年11月29日、ツタンカーメンの墓が開かれる。1923年2月16日、カーターが王の眠る部屋を開ける。卿が亡くなる2週間前、小説家コレッリの手紙が雑誌に載る。その後、「王の墓で呪いが見つかった」と書く新聞が出はじめる。1923年4月5日、卿が亡くなる。",
           "factId": "eg_fact_cairo_museum_no_curse_text",
           "relatedQuestionIds": [
             "eg_cairo_egyptian_museum_tommy_rot"
@@ -25066,10 +23877,6 @@
         },
         {
           "id": "eg_clue_cairo_museum_corelli_letter",
-          "landmarkId": "cairo_egyptian_museum",
-          "kind": "document",
-          "titleJa": "雑誌の切り抜き",
-          "descriptionJa": "卿が亡くなる2週間前、作家マリー・コレッリが、封じられた墓に入る者には「恐ろしい罰」があるとする古い本を引いた手紙を、ニューヨークの雑誌に載せた。",
           "factId": "eg_fact_cairo_museum_corelli_letter",
           "relatedQuestionIds": [
             "eg_cairo_egyptian_museum_corelli_letter"
@@ -25088,10 +23895,6 @@
         },
         {
           "id": "eg_clue_cairo_museum_canary",
-          "landmarkId": "cairo_egyptian_museum",
-          "kind": "document",
-          "titleJa": "カナリアの噂",
-          "descriptionJa": "カーターの家の鳥かごで、カナリアがコブラにやられた。王の額の飾りと同じコブラだと噂になった（1922年12月22日のニューヨーク・タイムズが伝えた話）。",
           "factId": "eg_fact_cairo_museum_canary",
           "relatedQuestionIds": [],
           "region": null,
@@ -25108,10 +23911,6 @@
         },
         {
           "id": "eg_clue_cairo_museum_saqqara_curse",
-          "landmarkId": "cairo_egyptian_museum",
-          "kind": "document",
-          "titleJa": "古い墓の呪いの文",
-          "descriptionJa": "本物の墓の呪いの文は、ごくまれにある。古王国時代の私人の墓（サッカラのケンティカ・イケヒの墓など）にあり、墓を守る神官に向けたものらしい。",
           "factId": "eg_fact_cairo_museum_saqqara_curse",
           "relatedQuestionIds": [],
           "region": null,
@@ -25136,10 +23935,6 @@
         },
         {
           "id": "eg_clue_cairo_museum_mariette_grave",
-          "landmarkId": "cairo_egyptian_museum",
-          "kind": "document",
-          "titleJa": "前庭の墓",
-          "descriptionJa": "博物館の前庭に、博物館のもとを作ったフランス人マリエットの墓がある。生涯をかけて集めた品々のそばに葬られることを望み、1902年に博物館が今の場所へ移ったとき、墓も庭へ移された。",
           "factId": "eg_fact_cairo_museum_mariette_grave",
           "relatedQuestionIds": [],
           "region": null,
@@ -25156,10 +23951,6 @@
         },
         {
           "id": "eg_obs_cairo_museum_facade",
-          "landmarkId": "cairo_egyptian_museum",
-          "kind": "hotspot",
-          "titleJa": "赤い壁と入口のアーチ",
-          "descriptionJa": "1895年の国際設計競技で、フランスの建築家マルセル・ドゥルニョンの案が選ばれた。館はアッバース・ヒルミー2世のもとで、1902年に開いた。",
           "factId": "eg_fact_cairo_museum_design",
           "relatedQuestionIds": [],
           "region": {
@@ -25181,10 +23972,6 @@
         },
         {
           "id": "eg_obs_cairo_museum_moved_out",
-          "landmarkId": "cairo_egyptian_museum",
-          "kind": "hotspot",
-          "titleJa": "王たちが出ていった扉",
-          "descriptionJa": "2021年4月3日の夜、王18人と女王4人のミイラが、この館から文明博物館へ移った。金色の車22台が、王の治めた順に並んで、約5kmを走った。",
           "factId": "eg_fact_cairo_museum_golden_parade",
           "relatedQuestionIds": [],
           "region": {
@@ -25214,10 +24001,6 @@
         },
         {
           "id": "eg_clue_cairo_stele_broken",
-          "landmarkId": "cairo_great_sphinx",
-          "kind": "document",
-          "titleJa": "割れた後半",
-          "descriptionJa": "スフィンクスの前脚の間に立つ夢の碑文は、後半が割れて失われている。読めるのは、王子の夢に現れた神の言葉の途中まで。――見物の台で、ガイドのダリアに聞いた。",
           "factId": "eg_fact_cairo_stele_broken",
           "relatedQuestionIds": [],
           "region": null,
@@ -25234,10 +24017,6 @@
         },
         {
           "id": "eg_obs_cairo_great_sphinx_beard",
-          "landmarkId": "cairo_great_sphinx",
-          "kind": "hotspot",
-          "titleJa": "ひげのないあご",
-          "descriptionJa": "あごの下には、もとはひげが付いていた。前脚の間で見つかったひげのかけらの一部は、いまロンドンの大英博物館にある。",
           "factId": "eg_fact_cairo_great_sphinx_beard",
           "relatedQuestionIds": [],
           "region": {
@@ -25259,10 +24038,6 @@
         },
         {
           "id": "eg_clue_cairo_saqqara_curse",
-          "landmarkId": "cairo_saqqara",
-          "kind": "document",
-          "titleJa": "本物の呪いの文",
-          "descriptionJa": "サッカラの古い役人の墓には、本物の墓の呪いの文が、まれに残っている。墓を荒らす泥棒より、墓を世話する神官に宛てて、墓を大切に、清らかに保てと求めたものらしい。ツタンカーメンの墓には、呪いの文は彫られていなかった。――サッカラで、碑文を写す大学院生のハーテムに聞いた。",
           "factId": "eg_fact_cairo_saqqara_curse_priests",
           "relatedQuestionIds": [],
           "region": null,
@@ -25287,10 +24062,6 @@
         },
         {
           "id": "eg_clue_cairo_horemheb",
-          "landmarkId": "cairo_saqqara",
-          "kind": "document",
-          "titleJa": "使われなかった将軍の墓",
-          "descriptionJa": "将軍ホルエムヘブは、サッカラに自分の墓を造った。けれど本当に王になると、王家の谷に王の格にふさわしい新しい墓を造り、サッカラの墓には葬られなかった。――サッカラで、ハーテムに聞いた。",
           "factId": "eg_fact_cairo_horemheb_tomb",
           "relatedQuestionIds": [],
           "region": null,
@@ -25307,10 +24078,6 @@
         },
         {
           "id": "eg_obs_cairo_dahshur_bend",
-          "landmarkId": "cairo_dahshur",
-          "kind": "hotspot",
-          "titleJa": "折れ目",
-          "descriptionJa": "斜面の途中で、角度がゆるくなる。下は急な角度で積み始め、上は43度。石の重さで不安定になったため、と観光・考古省は書く。王の死が近く急いだ、などのほかの説もある。サッカラの階段ピラミッドと競おうとした王の、ダハシュールでの試み。",
           "factId": "eg_fact_cairo_dahshur_bend",
           "relatedQuestionIds": [],
           "region": {
@@ -25348,10 +24115,6 @@
         },
         {
           "id": "eg_obs_cairo_dahshur_casing",
-          "landmarkId": "cairo_dahshur",
-          "kind": "hotspot",
-          "titleJa": "残った化粧石",
-          "descriptionJa": "下の方の面は、磨いた石灰岩の化粧石が多く残って、なめらかに見える。ほかのピラミッドではほとんど剥がされた石。いちばん急な古典的なピラミッドなので、石を盗みに登るのが危なすぎた、と考えられている。",
           "factId": "eg_fact_cairo_dahshur_casing",
           "relatedQuestionIds": [],
           "region": {
@@ -25373,10 +24136,6 @@
         },
         {
           "id": "eg_clue_cairo_serapeum_flood",
-          "landmarkId": "cairo_serapeum",
-          "kind": "document",
-          "titleJa": "ブーラークの洪水",
-          "descriptionJa": "1878年、ナイルの水が、ブーラークの博物館にあふれた。マリエットがまだ本にしないまま置いていたメモと絵の多くが、そのとき失われた。",
           "factId": "eg_fact_cairo_serapeum_flood",
           "relatedQuestionIds": [
             "eg_cairo_serapeum_lost_notes"
@@ -25395,10 +24154,6 @@
         },
         {
           "id": "eg_clue_cairo_serapeum_diary_lent",
-          "landmarkId": "cairo_serapeum",
-          "kind": "document",
-          "titleJa": "返されなかった日誌",
-          "descriptionJa": "セラペウムの発掘の日誌の原本は、エジプト学者のウジェーヌ・グレボーが借りていった。返されることは、なかった。",
           "factId": "eg_fact_cairo_serapeum_diary_lent",
           "relatedQuestionIds": [
             "eg_cairo_serapeum_lost_notes"
@@ -25417,10 +24172,6 @@
         },
         {
           "id": "eg_clue_cairo_serapeum_apis",
-          "landmarkId": "cairo_serapeum",
-          "kind": "document",
-          "titleJa": "アピスの牛",
-          "descriptionJa": "この地下の回廊に葬られたのは、聖なる牛アピス。メンフィスの神プタハの化身とされ、アピスはいつも1頭だけだった。死ぬと手厚く葬られ、次のアピスが探された。",
           "factId": "eg_fact_cairo_serapeum_apis",
           "relatedQuestionIds": [],
           "region": null,
@@ -25437,10 +24188,6 @@
         },
         {
           "id": "eg_clue_cairo_serapeum_coffins",
-          "landmarkId": "cairo_serapeum",
-          "kind": "document",
-          "titleJa": "石の棺",
-          "descriptionJa": "回廊の脇の部屋に置かれた石の棺は、ふたを除いても、一つ約40トンある。",
           "factId": "eg_fact_cairo_serapeum_coffins",
           "relatedQuestionIds": [],
           "region": null,
@@ -25457,10 +24204,6 @@
         },
         {
           "id": "eg_clue_cairo_serapeum_mariette_grave",
-          "landmarkId": "cairo_serapeum",
-          "kind": "document",
-          "titleJa": "マリエットの墓",
-          "descriptionJa": "マリエットは、生涯をかけて集めた品々のそばに葬られることを望んだ。いまはタハリールのエジプト考古学博物館の庭に眠る。",
           "factId": "eg_fact_cairo_serapeum_mariette_grave",
           "relatedQuestionIds": [],
           "region": null,
@@ -25477,10 +24220,6 @@
         },
         {
           "id": "eg_clue_cairo_ramses_moved_to_protect",
-          "landmarkId": "cairo_ramses_station",
-          "kind": "document",
-          "titleJa": "王の引っ越しの記録",
-          "descriptionJa": "2006年8月25日、駅前の像は、立てたまま一つの塊で、10時間かけてギザの台地の仮の置き場へ運ばれた。像はそこで修復を受け、2018年、400m先の大エジプト博物館の入口の大広間へ移った。",
           "factId": "eg_fact_cairo_ramses_moved_to_protect",
           "relatedQuestionIds": [
             "eg_cairo_ramses_station_what_harmed"
@@ -25499,10 +24238,6 @@
         },
         {
           "id": "eg_clue_cairo_ramses_found_memphis",
-          "landmarkId": "cairo_ramses_station",
-          "kind": "document",
-          "titleJa": "メンフィスで見つかった王",
-          "descriptionJa": "像は1820年、古都メンフィスの近くのミト・ラヒーナで、6つに割れて見つかった。それから何十年も、そこに横たわっていた。",
           "factId": "eg_fact_cairo_ramses_found_memphis",
           "relatedQuestionIds": [],
           "region": null,
@@ -25519,10 +24254,6 @@
         },
         {
           "id": "eg_clue_cairo_night_trains_bashtil",
-          "landmarkId": "cairo_ramses_station",
-          "kind": "document",
-          "titleJa": "寝台列車の乗り場",
-          "descriptionJa": "南行きの寝台列車は、もうラムセス駅からは出ない。たいていの人は、新しい上エジプト駅（バシュティール）か、ギザ駅から乗る。寝台列車の切符の窓口は、今もラムセス駅にある。",
           "factId": "eg_fact_cairo_night_trains_bashtil",
           "relatedQuestionIds": [],
           "region": null,
@@ -25539,10 +24270,6 @@
         },
         {
           "id": "eg_clue_cairo_cairo_station_film",
-          "landmarkId": "cairo_ramses_station",
-          "kind": "document",
-          "titleJa": "映画『カイロ駅』",
-          "descriptionJa": "1958年、ユーセフ・シャヒーン監督のエジプト映画。カイロの駅で新聞を売る青年の話で、アラビア語の題は『バーブ・アル＝ハディード（鉄の門）』。",
           "factId": "eg_fact_cairo_cairo_station_film",
           "relatedQuestionIds": [
             "eg_cairo_ramses_station_iron_gate"

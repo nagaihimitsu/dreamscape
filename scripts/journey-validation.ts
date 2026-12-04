@@ -19,9 +19,10 @@ export function validateJourney(
     "episode battle",
   );
   unique(journey.storyBattles.map((encounter) => encounter.battleId), "story battle");
-  // The city's first episode is where a new arrival begins.
-  if (journey.episodes[0].requiredEpisodeIds.length)
-    throw new Error("Entry episode must begin the route without prerequisites");
+  // A new arrival begins at an episode without prerequisites (any of them: the list is in the order the entries are
+  // written, docs/16 stage 4c-2).
+  if (journey.episodes.every((episode) => episode.requiredEpisodeIds.length))
+    throw new Error("Entry episode must begin the route without prerequisites: no episode of the city is without them");
   const finales = journey.episodes.filter(
     (episode) => episode.kind === "city_finale",
   );
@@ -42,21 +43,25 @@ export function validateJourney(
       !landmarks.some((landmark) => landmark.id === battle.landmarkId && landmark.cityId === city.id))
       throw new Error(`Invalid story battle: ${encounter.battleId}`);
   }
-  for (const [index, episode] of journey.episodes.entries()) {
+  for (const episode of journey.episodes) {
     unique(episode.requiredEpisodeIds, "episode prerequisite");
     // One place for a map condition (check 7): `when` or the prerequisites, not both.
     if (episode.when && episode.requiredEpisodeIds.length)
       throw new Error(`Map condition written twice: episode ${episode.id} has both when and requiredEpisodeIds (keep one; ` +
         `with when, leave requiredEpisodeIds empty)`);
-    for (const required of episode.requiredEpisodeIds) {
-      const prerequisiteIndex = journey.episodes.findIndex(
-        (item) => item.id === required,
-      );
-      if (prerequisiteIndex < 0 || prerequisiteIndex >= index)
+    // The list's order is the order the entries are written (registration blocks: docs/16 stage 4c-2), not the play
+    // order: a prerequisite may come anywhere, but never back to the episode itself.
+    const reaches = (id: string, seen: Set<string>): boolean => {
+      if (id === episode.id) return true;
+      if (seen.has(id)) return false;
+      seen.add(id);
+      return (journey.episodes.find((item) => item.id === id)?.requiredEpisodeIds ?? []).some((next) => reaches(next, seen));
+    };
+    for (const required of episode.requiredEpisodeIds)
+      if (!journey.episodes.some((item) => item.id === required) || reaches(required, new Set()))
         throw new Error(
-          `Unknown or unordered episode prerequisite: ${episode.id}`,
+          `Unknown or circular episode prerequisite: ${episode.id}`,
         );
-    }
     const landmark = landmarks.find((item) => item.id === episode.landmarkId);
     const battle = battles.find((item) => item.id === episode.battleId);
     if (episode.cityId !== city.id) {
@@ -67,7 +72,6 @@ export function validateJourney(
         (item) => item.cityId === episode.cityId && item.kind !== "city_finale",
       );
       if (
-        index !== journey.episodes.length - 1 ||
         !battle ||
         battle.scope !== "city_finale" ||
         battle.cityId !== episode.cityId ||

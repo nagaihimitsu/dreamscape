@@ -11,7 +11,7 @@ import { contentSourcesFromTree, listFiles, loadContentSources, selectJourneys, 
 import { validateContent } from "../../scripts/content-validation";
 import { inspectJourneyReadiness, journeyReadinessInput } from "../../scripts/journey-readiness";
 import { readSampleJourney, sampleEntriesOf, withoutEntries, withoutOptionalParts } from "../../scripts/sample-journey";
-import { readQuizBlocks } from "../../scripts/quiz-blocks";
+import { readScenarioBlocks } from "../../scripts/quiz-blocks";
 
 // The sample journey (authoring/templates/sample_trip/) is the minimum example
 // of a journey folder. Its README lists the required files with the error each
@@ -49,8 +49,8 @@ describe("sample journey", () => {
   });
 
   it("(c) lists every file and data file section of the folder in its README, each once, as required or optional", () => {
-    expect(readme.core).toHaveLength(17);
-    const listed = [...readme.core.map((item) => item.file), ...optionalFiles];
+    expect(readme.core).toHaveLength(14);
+    const listed = [...readme.core.map((item) => item.file), ...optionalFiles, ...readme.shared];
     expect(new Set(listed).size).toBe(listed.length);
     expect(listed.sort()).toEqual(sampleEntriesOf(full));
     // Each Ink file starts with comments that explain the rules of its kind of script.
@@ -107,7 +107,7 @@ describe("sample journey", () => {
     // The questions of the quiz blocks in the Ink files.
     const correctLetters = (files: ReadonlyMap<string, Buffer | null>) => [...files]
       .filter(([file, bytes]) => file.endsWith(".ink") && bytes)
-      .flatMap(([file, bytes]) => readQuizBlocks(bytes!.toString("utf8"), file).blocks)
+      .flatMap(([file, bytes]) => readScenarioBlocks(bytes!.toString("utf8"), file).blocks)
       .map((block) => block.question.correctOptionId);
     for (const [label, files] of [["full", full], ["minimal", minimal]] as const) {
       const letters = correctLetters(files);

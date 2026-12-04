@@ -10,7 +10,40 @@ INCLUDE modules.ink
 // 見学の後の場面（eg_cairo_tour_dahshur.ink の eg_cairo_tour_dahshur_to_car）。
 // 案内とクイズの事実の出典は、クイズ（quizzes/eg_cairo_main_dahshur_quiz.json）と観察（tourism/catalog.json の eg_obs_cairo_dahshur_*）。
 
-// 【観光案内】tourism/catalog.json の cairo_dahshur の guideStoryId がこの knot を指す。
+::: landmark cairo_dahshur
+name: ダハシュールの屈折ピラミッド
+description: 砂の台地に立つ、途中で角度の変わったピラミッド。日帰りツアーの運転手兼ガイドが、番号を振ったカードの束を広げる。
+image_asset: eg_img_cairo_dahshur
+battle: eg_cairo_main_dahshur_battle
+clues: eg_obs_cairo_dahshur_bend eg_obs_cairo_dahshur_casing
+order: guide battle observe
+:::
+
+::: clue eg_obs_cairo_dahshur_bend
+landmark: cairo_dahshur
+kind: hotspot
+title: 折れ目
+description: 斜面の途中で、角度がゆるくなる。下は急な角度で積み始め、上は43度。石の重さで不安定になったため、と観光・考古省は書く。王の死が近く急いだ、などのほかの説もある。サッカラの階段ピラミッドと競おうとした王の、ダハシュールでの試み。
+:::
+
+::: clue eg_obs_cairo_dahshur_casing
+landmark: cairo_dahshur
+kind: hotspot
+title: 残った化粧石
+description: 下の方の面は、磨いた石灰岩の化粧石が多く残って、なめらかに見える。ほかのピラミッドではほとんど剥がされた石。いちばん急な古典的なピラミッドなので、石を盗みに登るのが危なすぎた、と考えられている。
+:::
+
+::: episode eg_cairo_main_dahshur
+kind: episode
+landmark: cairo_dahshur
+battle: eg_cairo_main_dahshur_battle
+title: 途中で角度を変えた王
+description: 日帰りツアーの車で、ダハシュールの屈折ピラミッドへ。運転手兼ガイドのターレクが、番号を振ったカードで問題を出す。
+clear_title: 下書きのピラミッド
+clear_description: 折れたピラミッドは、壊されずに残った。王はすぐ近くで造り直し、その先に、息子のギザの大ピラミッドがある。ターレクは、カードの十二番のところで、何度も指を止めていた。
+:::
+
+// 【観光案内】
 === eg_cairo_dahshur_guide ===
 # scene: guide
 # background: eg_bg_cairo_dahshur
@@ -61,7 +94,19 @@ INCLUDE modules.ink
 でも、どうして途中で折れちゃったんだろう。最初から、この形にしたかったのかな
 -> END
 
-// 【クイズ】battles/catalog.json の eg_cairo_main_dahshur_battle の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
+::: battle eg_cairo_main_dahshur_battle
+title: 途中で角度を変えた王
+description: ダハシュールの屈折ピラミッドの前で、運転手兼ガイドのターレクが、カードの束を扇のように広げる。読む声になると、問題が始まる。
+landmark: cairo_dahshur
+enemy_name: ターレク
+enemy_title: 運転手兼ガイド
+enemy_description: 社長の会社で、初めて一人で客を案内する運転手兼ガイド。番号を振った説明のカードを三十七枚持ち、カードを読む声と素の声がはっきり違う。
+quiz: eg_cairo_main_dahshur_quiz
+background: eg_bg_cairo_dahshur
+portrait: abstract
+:::
+
+// 【クイズ】1本の流れ（「::: quiz」の欄でクイズ）。
 // ターレクがカードを読む声で問題を出す（クイズの英文の「the driver says, holding a little card」）。
 === eg_cairo_main_dahshur_battle ===
 # scene: battle

@@ -8,6 +8,35 @@ INCLUDE modules.ink
 // 小瓶を受け止められなければ（fumbled・missed）瓶が割れて小瓶は「使った」になり、芝生に雨の匂いの場面になる。
 // サングラスは、受け止めても落としても無事に戻る。
 
+::: destination agra_akbar_tomb
+name: アクバル廟
+description: 皇帝アクバル自身が着工し、息子ジャハーンギールが完成させた墓廟。
+background: gt_bg_agra_akbar_tomb
+:::
+
+::: date gt_agra_date_akbar_tomb
+kind: normal
+title: 猿との取引
+description: ブラックバックのいる廟の庭で、猿に持ち物を盗まれる。字の読めなかった皇帝の墓の前で、案内のページを読み上げる係になる。
+clear_title: 鹿と猿が主人の庭
+clear_description: 皇帝の墓の庭で、猿に持ち物を狙われ、ブラックバックに見張られた。字の読めなかった皇帝の代わりに、案内のページを声に出して読んだ。
+min_romance_stage: 1
+destination: agra_akbar_tomb
+reward_only_once: true
+background: gt_bg_agra_akbar_tomb
+min_affection: 0
+repeatable: false
+needs_deferred: false
+choice_count: 2
+effect_count: 2
+allow_after_ending: true
+:::
+
+::: memory gt_agra_date_akbar_tomb_memory
+title: 猿との取引
+description: ブラックバックの芝生と、見習いの猿との一騒動。読んでもらうことは、信じること。
+:::
+
 // 【3】
 === gt_agra_date_akbar_tomb ===
 # scene: date

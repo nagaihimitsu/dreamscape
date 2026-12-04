@@ -4,7 +4,35 @@ INCLUDE modules.ink
 // プラダ財団の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // デート。
 
-// デート（本筋）。romance/date_catalog.json の milano_fondazione_prada_date_01 の storyId がこの knot を指す。
+::: destination milano_fondazione_prada
+name: プラダ財団
+description: 古い蒸留所と現代美術の空間を歩く。
+background: milano_fondazione_prada_date
+:::
+
+::: date milano_fondazione_prada_date_01
+kind: normal
+destination: milano_fondazione_prada
+title: 金色のせいにする
+description: プラダ財団の金色の建物を前に、自分で選んだ派手な服の話になる。
+min_romance_stage: 1
+min_affection: 0
+when: episode milano_last_supper_episode
+allow_after_ending: true
+reward_only_once: true
+background: milano_fondazione_prada_date
+repeatable: false
+needs_deferred: false
+choice_count: 2
+effect_count: 2
+:::
+
+::: memory sound_memory_fondazione_prada_date_01
+title: 金色のせいにする
+description: 金色の外壁の前で、着たい服の話をした。
+:::
+
+// デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_fondazione_prada_date_01 ===
 # scene: date

@@ -2,443 +2,392 @@
   "schemaVersion": 1,
   "lines": [
     {
-      "who": "narrator",
       "ja": "大通りの車の音が、路地へ一本入っただけで遠くなった。",
       "en": "Just one lane off the main road, the sound of cars grew distant."
     },
     {
-      "who": "narrator",
       "ja": "小さな店の入口に、木の枠が据えてある。",
       "en": "At the entrance of a small shop stood a wooden frame."
     },
     {
-      "who": "narrator",
       "ja": "枠に張った布の上に、男が一人かがみこんでいた。",
       "en": "A man was bending over the cloth stretched on the frame."
     },
     {
-      "who": "narrator",
       "ja": "片手は布の上、片手は布の下。上の手が針を刺すと、下の手が受けて、また返す。銀色の糸が、少しずつ花の形になっていく。",
       "en": "One hand was above the cloth, one below. The upper hand pushed the needle in, the lower hand caught it and sent it back. Little by little, the silver thread became the shape of a flower."
     },
     {
-      "who": "heroine",
       "ja": "両手で、布をはさんで縫ってるんだ。下の手、見えてないのに",
       "en": "He sews with both hands, with the cloth between them. And he can't even see the hand underneath."
     },
     {
-      "who": "gt_rafiq",
       "ja": "いらっしゃい。ラフィークだ。……女房は、妹の家へ行ってる。三日、帰らない",
       "en": "Welcome. I'm Rafiq. ...My wife went to her sister's house. She won't be back for three days."
     },
     {
-      "who": "heroine",
       "ja": "えっと……それは、つまり？",
       "en": "Um... what does that mean?"
     },
     {
-      "who": "gt_rafiq",
       "ja": "つまり、今日は俺が売る。俺は、売るのが下手だ",
       "en": "It means I'm the one selling today. And I'm bad at selling."
     },
     {
-      "who": "narrator",
       "ja": "奥の棚には畳んだ服が並び、どれにも小さな値札が下がっていた。丸い、きれいな字。",
       "en": "Folded clothes lined the shelves at the back, each with a small price tag. Round, neat handwriting."
     },
     {
-      "who": "gt_rafiq",
       "ja": "札は、女房の字だ",
       "en": "The tags are in my wife's writing."
     },
     {
-      "who": "narrator",
       "ja": "ラフィークは顔を上げないまま、針を進めた。",
       "en": "Rafiq kept sewing without looking up."
     },
     {
-      "who": "gt_rafiq",
       "ja": "これはザルドージー。ザルは金、ドージーは縫うこと。ペルシャの言葉だ",
       "en": "This is zardozi. Zar is gold, dozi is sewing. They're Persian words."
     },
     {
-      "who": "gt_rafiq",
       "ja": "昔は、王さまと妃さまの服にしか刺さなかった。ムガルの皇帝や貴族が好んだそうだ。今は、サリーにも、靴にも刺す",
       "en": "In the old days, it was only sewn onto the clothes of kings and queens. The Mughal emperors and nobles loved it. Now we sew it on saris and shoes, too."
     },
     {
-      "who": "heroine",
       "ja": "タージ・マハルの町で、ムガルの時代の刺繍……。なんだか、ぴったりだね",
       "en": "Mughal-era embroidery, in the town of the Taj Mahal... That fits so well."
     },
     {
-      "who": "heroine",
       "ja": "……これ、本物の金ですか？",
       "en": "...Is this real gold?"
     },
     {
-      "who": "narrator",
       "ja": "針が、一瞬だけ止まった。",
       "en": "The needle stopped for a moment."
     },
     {
-      "who": "gt_rafiq",
       "ja": "みんな、それを聞く",
       "en": "Everyone asks that."
     },
     {
-      "who": "gt_rafiq",
       "ja": "今の糸は、銅の針金に金や銀の色をかけたものだ。本物の金と銀を使ったのは、昔の話だと聞いてる",
       "en": "Today's thread is copper wire coated in a gold or silver color. I hear real gold and silver were used long ago."
     },
     {
-      "who": "gt_rafiq",
       "ja": "だから、金の値段を聞かれても困る。金は、ほとんど入ってない。入ってるのは、日にちだ",
       "en": "So don't ask me the price of gold. There's almost no gold in it. What's in it is days."
     },
     {
-      "who": "heroine",
       "ja": "日にち？",
       "en": "Days?"
     },
     {
-      "who": "gt_rafiq",
       "ja": "一枚に、何日かかったか。それなら、言える",
       "en": "How many days one piece took. That, I can tell you."
     },
     {
-      "who": "narrator",
       "ja": "ラフィークの店に戻ると、木の枠の上の花が、前に来たときより一輪増えていた。",
       "en": "When you came back to Rafiq's shop, there was one more flower on the wooden frame than before."
     },
     {
-      "who": "gt_rafiq",
       "ja": "……女房は、まだ帰らない",
       "en": "...My wife still isn't back."
     },
     {
-      "who": "narrator",
       "ja": "ラフィークは針を布に刺したまま、棚の二着を顎で示した。",
       "en": "With the needle still in the cloth, Rafiq pointed his chin at two pieces on the shelf."
     },
     {
-      "who": "narrator",
       "ja": "翡翠色の長い上着には、金の糸で縁どった赤い花。紺の上着には、銀の小さな花が並んでいる。",
       "en": "The long jade-green jacket had red flowers edged in gold thread. The navy jacket had small silver flowers in rows."
     },
     {
-      "who": "heroine",
       "ja": "どっちも、きれい……。翡翠色のは、お祝いの日の服みたい。紺のは、毎日でも着られそう",
       "en": "Both are beautiful... The jade one looks like clothes for a celebration. The navy one looks like I could wear it every day."
     },
     {
-      "who": "choice",
       "ja": "翡翠色のほうを。",
       "en": "The jade one."
     },
     {
-      "who": "choice",
       "ja": "紺のほうを。",
       "en": "The navy one."
     },
     {
-      "who": "choice",
       "ja": "どっちが好き？",
       "en": "Which one do you like?"
     },
     {
-      "who": "heroine",
       "ja": "えー、迷う……。両方、少しずつ好き",
       "en": "Ugh, I can't decide... I like both a little."
     },
     {
-      "who": "heroine",
       "ja": "……でも、銀の花はもう、デリーの青いのがあるから。今日は金のほう",
       "en": "...But I already have the blue one with silver from Delhi. Today, the gold one."
     },
     {
-      "who": "heroine",
       "ja": "……毎日着られるほうにする。旅は、まだ続くもんね",
       "en": "...I'll take the one I can wear every day. The trip isn't over yet."
     },
     {
-      "who": "choice",
       "ja": "今日は見るだけにします。",
       "en": "Just looking today."
     },
     {
-      "who": "gt_rafiq",
       "ja": "見るのは、ただだ。女房がいたら、そうは言わないが",
       "en": "Looking is free. If my wife were here, I wouldn't say that."
     },
     {
-      "who": "narrator",
       "ja": "ラフィークが翡翠色の一着を広げた。胸の下から裾まで、傘のように広がる。",
       "en": "Rafiq opened the jade-green one. From under the chest to the hem, it spread like an umbrella."
     },
     {
-      "who": "heroine",
       "ja": "デリーのサリーの銀は、織り込んであった。こっちの金は、上から縫ってあるんだね。同じように光るのに、作り方が違う",
       "en": "The silver on the Delhi sari was woven in. This gold is sewn on top. They shine the same way, but they're made differently."
     },
     {
-      "who": "gt_rafiq",
       "ja": "札は二千四百。女房の値段だ。……これは、十一日。あとは、あんたが決めてくれ",
       "en": "The tag says 2,400 rupees. That's my wife's price. ...This took eleven days. The rest is for you to decide."
     },
     {
-      "who": "choice",
       "ja": "千五百で、どうですか。",
       "en": "Fifteen hundred?"
     },
     {
-      "who": "choice",
       "ja": "奥さんの値段で。二千四百。",
       "en": "Your wife's price. Twenty-four hundred."
     },
     {
-      "who": "choice",
       "ja": "最初に縫った花を、見せてください。",
       "en": "Show me the first flower you sewed."
     },
     {
-      "who": "gt_rafiq",
       "ja": "……ここだ",
       "en": "...Here."
     },
     {
-      "who": "narrator",
       "ja": "ラフィークは裾の端の、小さな一輪を指さした。ほかの花より、ほんの少しだけ糸が太い。",
       "en": "Rafiq pointed at one small flower at the edge of the hem. Its thread was just a little thicker than the others."
     },
     {
-      "who": "gt_rafiq",
       "ja": "一日目は、手が硬い。十一日目には、手が布に慣れる",
       "en": "On the first day, my hands are stiff. By the eleventh day, my hands know the cloth."
     },
     {
-      "who": "heroine",
       "ja": "一日目の花、ちゃんと残ってるんだ。わたし、これがいちばん好きかも",
       "en": "The first day's flower is still there. I think this is my favorite."
     },
     {
-      "who": "choice",
       "ja": "デリーのゴーヴィンドさんの紹介です。",
       "en": "Govind in Delhi sent us."
     },
     {
-      "who": "choice",
       "ja": "少し考えます。",
       "en": "Let me think."
     },
     {
-      "who": "narrator",
       "ja": "紺の一着を広げると、銀の花が、襟から裾まで小さく並んでいた。肩には、透ける薄布がついている。",
       "en": "When you opened the navy one, small silver flowers ran in rows from the collar to the hem. A thin, see-through cloth was attached to the shoulders."
     },
     {
-      "who": "heroine",
       "ja": "デリーのサリーの銀は、織り込んであった。こっちの銀は、上から縫ってあるんだね。同じように光るのに、作り方が違う",
       "en": "The silver on the Delhi sari was woven in. This silver is sewn on top. They shine the same way, but they're made differently."
     },
     {
-      "who": "gt_rafiq",
       "ja": "札は千八百。女房の値段だ。……これは、八日。あとは、あんたが決めてくれ",
       "en": "The tag says 1,800 rupees. That's my wife's price. ...This took eight days. The rest is for you to decide."
     },
     {
-      "who": "choice",
       "ja": "千百で、どうですか。",
       "en": "Eleven hundred?"
     },
     {
-      "who": "choice",
       "ja": "奥さんの値段で。千八百。",
       "en": "Your wife's price. Eighteen hundred."
     },
     {
-      "who": "gt_rafiq",
       "ja": "……襟の、これだ",
       "en": "...This one, on the collar."
     },
     {
-      "who": "narrator",
       "ja": "いちばん小さな花だった。花びらの一枚だけが、ほかよりほんの少し長い。",
       "en": "It was the smallest flower. Only one petal was a little longer than the others."
     },
     {
-      "who": "gt_rafiq",
       "ja": "一日目は、糸を引きすぎる。八日目には、引かなくなる",
       "en": "On the first day, I pull the thread too hard. By the eighth day, I don't pull anymore."
     },
     {
-      "who": "heroine",
       "ja": "長い花びら、ちょっと背伸びしてるみたい。わたし、これがいちばん好きかも",
       "en": "That long petal looks like it's standing on tiptoe. I think this is my favorite."
     },
     {
-      "who": "narrator",
       "ja": "ラフィークが、初めて顔を上げた。",
       "en": "For the first time, Rafiq looked up."
     },
     {
-      "who": "gt_rafiq",
       "ja": "……二千。俺が決めた。女房には、俺が言う",
       "en": "...Two thousand. I decided. I'll tell my wife myself."
     },
     {
-      "who": "choice",
       "ja": "二千で。ありがとうございます。",
       "en": "Two thousand. Thank you."
     },
     {
-      "who": "gt_rafiq",
       "ja": "……千五百。俺が決めた。女房には、俺が言う",
       "en": "...Fifteen hundred. I decided. I'll tell my wife myself."
     },
     {
-      "who": "choice",
       "ja": "千五百で。ありがとうございます。",
       "en": "Fifteen hundred. Thank you."
     },
     {
-      "who": "gt_rafiq",
       "ja": "……いい",
       "en": "...Fine."
     },
     {
-      "who": "narrator",
       "ja": "ラフィークはそれ以上何も言わず、服を畳んで紙に包んだ。木の枠の前に戻っても、針はしばらく動かなかった。",
       "en": "Rafiq said nothing more. He folded the clothes and wrapped them in paper. Back at the wooden frame, his needle didn't move for a while."
     },
     {
-      "who": "heroine",
       "ja": "あっさり決まっちゃった……。安く買えたのに、なんだか悪いことをした気がする",
       "en": "That was decided so fast... It was cheap, but I feel like I did something wrong."
     },
     {
-      "who": "gt_rafiq",
       "ja": "助かった。これで、女房に叱られずにすむ",
       "en": "That helped. Now my wife won't scold me."
     },
     {
-      "who": "narrator",
       "ja": "ラフィークが、初めて少し笑った。",
       "en": "For the first time, Rafiq smiled a little."
     },
     {
-      "who": "heroine",
       "ja": "奥さんの字の値札、強いね。ここにいないのに、ちゃんと値段を守ってる",
       "en": "His wife's handwriting on the tags is strong. She isn't here, but she's still protecting the prices."
     },
     {
-      "who": "narrator",
       "ja": "包みを渡すと、ラフィークは針を取り直した。さっきより、手が速い。",
       "en": "When you handed over the money, Rafiq picked up his needle again. His hands were faster than before."
     },
     {
-      "who": "heroine",
       "ja": "自分で決めた値段、って顔してた。……奥さん、びっくりするだろうな",
       "en": "He looked like it was a price he chose himself. ...His wife will be surprised."
     },
     {
-      "who": "gt_rafiq",
       "ja": "ゴーヴィンドか。あの男は、俺の金糸の縁取りを、デリーで倍の値で売る",
       "en": "Govind? That man sells my gold-thread borders in Delhi for double."
     },
     {
-      "who": "gt_rafiq",
       "ja": "……あの男に売る値段なら、俺にも分かる。それでいい",
       "en": "...If it's the price I'd give that man, I know it. That's fine."
     },
     {
-      "who": "heroine",
       "ja": "名刺一枚で、ほんとに安くなった……。デリーで言い値で払った分、ここで返ってきたね",
       "en": "One business card really made it cheaper... What we paid in Delhi at the asking price came back to us here."
     },
     {
-      "who": "narrator",
       "ja": "ラフィークは残りの一着を棚から下ろし、値札を指で叩いた。",
       "en": "Rafiq took the last piece down from the shelf and tapped the price tag with his finger."
     },
     {
-      "who": "gt_rafiq",
       "ja": "今度は、札の値段だ。女房の字は、読めるだろう",
       "en": "This time, it's the price on the tag. You can read my wife's writing, right?"
     },
     {
-      "who": "narrator",
       "ja": "一着目は、札よりずっと安い値を付けて買った。ラフィークは、あのとき何も言わなかった。",
       "en": "You bought the first piece for much less than the tag. Rafiq said nothing then."
     },
     {
-      "who": "heroine",
       "ja": "……この前の値段、やっぱり覚えてるよね",
       "en": "...He remembers the last price, doesn't he?"
     },
     {
-      "who": "narrator",
       "ja": "ラフィークは残りの一着を棚から下ろした。",
       "en": "Rafiq took the last piece down from the shelf."
     },
     {
-      "who": "gt_rafiq",
       "ja": "二着目は、俺が決める。千五百",
       "en": "I decide the price of the second one. Fifteen hundred."
     },
     {
-      "who": "gt_rafiq",
       "ja": "二着目は、俺が決める。二千",
       "en": "I decide the price of the second one. Two thousand."
     },
     {
-      "who": "choice",
       "ja": "翡翠色のを、札の値段で。",
       "en": "The jade one, at the price on the tag."
     },
     {
-      "who": "choice",
       "ja": "翡翠色のを、あなたの値段で。",
       "en": "The jade one, at your price."
     },
     {
-      "who": "choice",
       "ja": "紺のを、札の値段で。",
       "en": "The navy one, at the price on the tag."
     },
     {
-      "who": "choice",
       "ja": "紺のを、あなたの値段で。",
       "en": "The navy one, at your price."
     },
     {
-      "who": "choice",
       "ja": "今日はやめておきます。",
       "en": "Not today."
     },
     {
-      "who": "gt_rafiq",
       "ja": "二着とも、うちから出ていったか。女房が帰ったら、棚が空いてて驚く",
       "en": "Both pieces left my shop. When my wife comes back, she'll be surprised to see the empty shelf."
     },
     {
-      "who": "heroine",
       "ja": "金の花と、銀の花。……どの日に、どっちを着よう",
       "en": "A gold flower and a silver flower... Which day should I wear which?"
     },
     {
-      "who": "narrator",
       "ja": "受け取った包みは、見た目よりずっと重かった。花の一輪ずつに、金属の糸が入っている。",
       "en": "The package you received was much heavier than it looked. Every flower had metal thread in it."
     },
     {
-      "who": "gt_rafiq",
       "ja": "服は待つ。俺も、ここで縫ってる",
       "en": "The clothes will wait. I'm sewing here, too."
     },
     {
       "ja": "日にちの値段",
       "en": "The Price of Days"
+    },
+    {
+      "ja": "金糸刺繍の店",
+      "en": "Gold thread embroidery shop"
+    },
+    {
+      "ja": "大通りから路地へ入った、ザルドージー（金や銀の糸の刺繍）の店。店先で、職人が木の枠に張った布に針を刺している。",
+      "en": "A zardozi (gold and silver thread embroidery) shop, down a lane off the main street. In front of the shop, a craftsman pushes a needle through cloth stretched on a wooden frame."
+    },
+    {
+      "ja": "あの人、さっきから一度も顔を上げないね。針の音しか聞こえない",
+      "en": "That person hasn't looked up once. All I can hear is the needle."
+    },
+    {
+      "ja": "紺のサルワール・カミーズ",
+      "en": "Navy salwar kameez"
+    },
+    {
+      "ja": "膝下まである長い上着（カミーズ）に、足首ですぼまるゆったりしたズボン（サルワール）、肩には透ける薄布（ドゥパッタ）を合わせるインドの装い。紺の地に、銀の糸で刺した小さな花（ザルドージー）。",
+      "en": "An Indian outfit: a long tunic that reaches below the knee (kameez), loose trousers that narrow at the ankle (salwar), and a thin see-through cloth over the shoulders (dupatta). Small flowers (zardozi) are embroidered in silver thread on navy."
+    },
+    {
+      "ja": "ズボンなのに、ちゃんとよそ行きなんだね。……これなら、一日じゅう歩いても平気そう",
+      "en": "They're trousers, but they're really dressy. And I think I could walk all day in these."
+    },
+    {
+      "ja": "翡翠色のアナルカリ",
+      "en": "Jade-green anarkali"
+    },
+    {
+      "ja": "胸の下で切り替えて、裾まで傘のように広がる長い上着に、足首にしわを寄せてはく細身のズボン（チュリダール）と、肩に透ける薄布（ドゥパッター）を合わせるインドの装い。翡翠色の地に、金の糸で縁どった赤い花の刺繍（ザルドージー）。薄布は橙色。",
+      "en": "An Indian outfit: a long tunic that fits under the chest and flares like an umbrella to the hem, narrow trousers that gather at the ankle (churidar), and a thin see-through cloth over the shoulders (dupatta). On jade green, there are red flowers embroidered (zardozi) with gold edges. The dupatta is orange."
+    },
+    {
+      "ja": "くるっと回ると、裾がぜんぶ広がるんだって。……一回だけね。笑わないで見てて",
+      "en": "They say the skirt opens all the way when you spin. Just once, okay? Don't laugh while you watch."
     }
   ]
 }

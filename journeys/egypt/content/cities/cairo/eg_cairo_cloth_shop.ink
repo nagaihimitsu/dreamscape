@@ -7,6 +7,32 @@ INCLUDE modules.ink
 // 値段（【仮定】）：刺繍の型 1,800・ゆったりした型 1,500。ハーン・ハリーリで彼女が自分で値切った（eg_cairo_haggled）後だけ、
 // 彼女が値段を言う選択肢が出る（1,500・1,250）。
 
+::: shop eg_cairo_cloth_shop
+name: 布の店
+description: ムイッズ通りから一本入った脇道の店。色とりどりの長い服、ガラベーヤが、間口いっぱいに吊るしてある。
+heroine_line: 長い服ばっかり。……全部、すそが床に届きそう
+outfits: eg_galabeya_embroidered eg_galabeya_loose
+photo_asset: eg_img_cairo_muizz_street
+:::
+
+::: outfit eg_galabeya_embroidered
+costume: anarkali_01
+name: 刺繍のガラベーヤ
+description: エジプトの長い服、ガラベーヤ。腰のところで絞る型で、首回りと袖に、手で刺した小さな花の刺繍がある。
+price: 1800
+bought_line: すそが長いから、階段で踏みそう。……踏んだら笑わないでね？
+terms: eg_term_galabeya
+:::
+
+::: outfit eg_galabeya_loose
+costume: kurta_01
+name: ゆったりしたガラベーヤ
+description: 肩から下がまっすぐ落ちる、ゆったりした型のガラベーヤ。どこも締めつけない。袖口にだけ、細い刺繍の線がある。
+price: 1500
+bought_line: これ、すごく楽。……夜行列車で着てたら、寝ちゃいそう
+terms: eg_term_galabeya
+:::
+
 // 初めて店に入ったときだけ。この後に、選ぶ場面（eg_cairo_cloth_shop_mirror）が続く。
 === eg_cairo_cloth_shop_intro ===
 # scene: talk

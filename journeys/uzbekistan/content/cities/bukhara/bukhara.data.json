@@ -9570,11 +9570,7 @@
       "destinations": [
         {
           "id": "bukhara_chor_minor",
-          "cityId": "bukhara",
-          "nameJa": "チョル・ミノル外観",
           "nameEn": "Chor Minor exterior",
-          "descriptionJa": "チョル・ミノルは1807年に建てられたマドラサの門の建物。四隅の塔には青いドームがあり、単純に礼拝を呼びかける四本のミナレットと断定しない。",
-          "backgroundId": "uz_bg_bukhara_chor_minor",
           "facts": [
             {
               "publisher": "Uzbekistan Travel",
@@ -9588,11 +9584,7 @@
         },
         {
           "id": "bukhara_bolo_hauz",
-          "cityId": "bukhara",
-          "nameJa": "ボロ・ハウズ外観",
           "nameEn": "Bolo Hauz exterior",
-          "descriptionJa": "ボロ・ハウズは池と木の柱が並ぶイーワーンを持つモスクで、アルク城近くに位置する。礼拝空間への無条件の立入りを想定せず外観と列柱を対象とする。",
-          "backgroundId": "uz_bg_bukhara_bolo_hauz",
           "facts": [
             {
               "publisher": "Nomadays",
@@ -9606,11 +9598,7 @@
         },
         {
           "id": "bukhara_toki_zargaron",
-          "cityId": "bukhara",
-          "nameJa": "トキ・ザルガロン",
           "nameEn": "Toki Zargaron",
-          "descriptionJa": "リャビ・ハウズからミリ・アラブ方面には交易ドームが続く。トキ・ザルガロンの名は金細工師に由来し、装身具を扱う店が集まっていた。",
-          "backgroundId": "uz_bg_bukhara_toki_zargaron",
           "facts": [
             {
               "publisher": "Advantour",
@@ -9624,11 +9612,7 @@
         },
         {
           "id": "bukhara_abdulaziz_khan",
-          "cityId": "bukhara",
-          "nameJa": "アブドゥルアジズ・ハン・マドラサ",
           "nameEn": "Abdulaziz Khan Madrasa",
-          "descriptionJa": "アブドゥルアジズ・ハン・マドラサは1652年、近くのウルグ・ベク・マドラサは1417年の建築として案内される。向かい合う建物が同時期の作とは限らない。",
-          "backgroundId": "uz_bg_bukhara_abdulaziz_khan",
           "facts": [
             {
               "publisher": "Uzbekistan Travel",
@@ -9642,11 +9626,7 @@
         },
         {
           "id": "bukhara_ulugh_beg",
-          "cityId": "bukhara",
-          "nameJa": "ウルグ・ベク・マドラサ",
           "nameEn": "Ulugh Beg Madrasa",
-          "descriptionJa": "ウルグ・ベクはブハラにもマドラサを建てた。大学の解説は、その建物に知識の探求を勧める碑文があると紹介している。写真から碑文全文が読めるという主張はしない。",
-          "backgroundId": "uz_bg_bukhara_ulugh_beg",
           "facts": [
             {
               "publisher": "Bukhara State University",
@@ -9660,11 +9640,7 @@
         },
         {
           "id": "bukhara_magoki_attori",
-          "cityId": "bukhara",
-          "nameJa": "マゴキ・アッタリ",
           "nameEn": "Magoki Attori",
-          "descriptionJa": "マゴキ・アッタリはリャビ・ハウズの西に位置する。公式解説は繰り返しの再建と、1930年代の発掘で地中に埋もれた装飾や南側門が現れたことを紹介する。",
-          "backgroundId": "uz_bg_bukhara_magoki_attori",
           "facts": [
             {
               "publisher": "Uzbekistan Travel",

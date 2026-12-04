@@ -7444,11 +7444,7 @@
       "destinations": [
         {
           "id": "luang_prabang_ethnology",
-          "cityId": "luang_prabang",
-          "nameJa": "民族学センター",
           "nameEn": "Traditional Arts and Ethnology Centre",
-          "descriptionJa": "ラオスの民族文化を扱う博物館。展示替えなどで休館する場合がある。",
-          "backgroundId": "lpb_bg_ethnology",
           "facts": [
             {
               "publisher": "Wikivoyage / OpenStreetMap",
@@ -7462,11 +7458,7 @@
         },
         {
           "id": "luang_prabang_heuan_chan",
-          "cityId": "luang_prabang",
-          "nameJa": "ヘウアン・チャン文化遺産の家",
           "nameEn": "Heuan Chan Heritage House",
-          "descriptionJa": "伝統的な家屋や手仕事を紹介する施設。",
-          "backgroundId": "lpb_bg_heuan_chan",
           "facts": [
             {
               "publisher": "Wikivoyage / OpenStreetMap",
@@ -7480,11 +7472,7 @@
         },
         {
           "id": "luang_prabang_wat_sen",
-          "cityId": "luang_prabang",
-          "nameJa": "ワット・セーン",
           "nameEn": "Wat Sensoukharam",
-          "descriptionJa": "旧市街の通り沿いにある寺院。",
-          "backgroundId": "lpb_bg_wat_sen",
           "facts": [
             {
               "publisher": "Wikivoyage / OpenStreetMap",
@@ -7498,11 +7486,7 @@
         },
         {
           "id": "luang_prabang_wat_phol_phao",
-          "cityId": "luang_prabang",
-          "nameJa": "ワット・ポンパオ",
           "nameEn": "Wat Phol Phao",
-          "descriptionJa": "ナムカーン川の東側にある寺院。高台へ向かう道路を経由する。",
-          "backgroundId": "lpb_bg_wat_phol_phao",
           "facts": [
             {
               "publisher": "Wikivoyage / OpenStreetMap",
@@ -7516,11 +7500,7 @@
         },
         {
           "id": "luang_prabang_haw_pha_bang",
-          "cityId": "luang_prabang",
-          "nameJa": "ホー・パバーン",
           "nameEn": "Haw Pha Bang",
-          "descriptionJa": "旧王宮の敷地にある礼拝堂。",
-          "backgroundId": "lpb_bg_haw_pha_bang",
           "facts": [
             {
               "publisher": "Wikivoyage / OpenStreetMap",
@@ -7534,11 +7514,7 @@
         },
         {
           "id": "luang_prabang_night_market",
-          "cityId": "luang_prabang",
-          "nameJa": "ルアンパパーン夜市",
           "nameEn": "Luang Prabang Night Market",
-          "descriptionJa": "シーサワーンウォン通り周辺で開かれる夜市。時間帯により歩行者で混雑する。",
-          "backgroundId": "lpb_bg_night_market",
           "facts": [
             {
               "publisher": "Wikivoyage / OpenStreetMap",

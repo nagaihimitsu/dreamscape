@@ -2,337 +2,270 @@
   "schemaVersion": 1,
   "lines": [
     {
-      "who": "narrator",
       "ja": "ジャンタル・マンタルの敷地には、見たことのない形が並んでいた。",
       "en": "In the grounds of Jantar Mantar, there were shapes you had never seen."
     },
     {
-      "who": "narrator",
       "ja": "巨大な階段、半球のくぼみ、空に向かって傾いた三角の壁。",
       "en": "A giant staircase, a half-sphere hollow, triangular walls leaning toward the sky."
     },
     {
-      "who": "heroine",
       "ja": "現代美術の公園……じゃないよね。全部、空を測るための道具なんだって",
       "en": "A modern art park... no, it can't be. They say every one of these is a tool for measuring the sky."
     },
     {
-      "who": "narrator",
       "ja": "十八世紀に、ジャイプールを築いた王が造らせた天文台。",
       "en": "It was an observatory built in the eighteenth century by the king who founded Jaipur."
     },
     {
-      "who": "narrator",
       "ja": "望遠鏡ではなく、肉眼で星や太陽の位置を測るための、石の道具たちだ。",
       "en": "They were stone instruments for measuring the positions of the stars and the sun with the naked eye, not with a telescope."
     },
     {
-      "who": "heroine",
       "ja": "道具の中に、人が歩いて入れるんだ。道具の方が、わたしより大きい",
       "en": "People can walk right inside the tools. The tools are bigger than me."
     },
     {
-      "who": "narrator",
       "ja": "日差しが強い。{heroine_name}は帽子のつばを下げ、地面に落ちた影の濃さに目を細めた。",
       "en": "The sun was strong. {heroine_name} pulled down the brim of her hat and squinted at the dark shadows on the ground."
     },
     {
-      "who": "heroine",
       "ja": "影が、すごくくっきりしてる。……ここだと、影も道具の一部なのかもね",
       "en": "The shadows are so sharp. ...Here, maybe the shadows are part of the instruments."
     },
     {
-      "who": "narrator",
       "ja": "一番大きな三角の壁の日陰で、白い腰布の老人が、古い冊子を膝に広げて座っていた。",
       "en": "In the shade of the biggest triangular wall, an old man in a white waist cloth sat with an old booklet open on his knees."
     },
     {
-      "who": "narrator",
       "ja": "そこへ、眼鏡の若い女性が、まっすぐ歩いていく。",
       "en": "A young woman in glasses was walking straight toward him."
     },
     {
-      "who": "heroine",
       "ja": "……あの人、すごい勢い。何かに怒ってるみたい",
       "en": "...She's so fast. She looks angry about something."
     },
     {
-      "who": "narrator",
       "ja": "巨大な三角の斜面が、空に向かって伸びていた。",
       "en": "The slope of the huge triangle stretched toward the sky."
     },
     {
-      "who": "narrator",
       "ja": "世界でも指折りの大きな日時計、サムラート・ヤントラ。",
       "en": "The Samrat Yantra, one of the biggest sundials in the world."
     },
     {
-      "who": "narrator",
       "ja": "その日陰で、言い争いが始まっていた。",
       "en": "In its shade, an argument had begun."
     },
     {
-      "who": "gt_jaipur_jantar_woman",
       "ja": "十一時四十三分？　天体物理学の博士論文を、占いの時刻に提出しろって言うんですか！",
       "en": "Eleven forty-three? You want me to hand in my astrophysics doctoral thesis at a time from a horoscope?"
     },
     {
-      "who": "narrator",
       "ja": "声の主は、眼鏡の若い女性だった。向かいの石段には、白い腰布の老人が座っている。膝の上に、使い込んだ暦の冊子。",
       "en": "The voice came from the young woman in glasses. On the stone step across from her sat the old man in the white waist cloth, a well-used almanac on his knees."
     },
     {
-      "who": "narrator",
       "ja": "老人は、こちらに軽く会釈した。",
       "en": "The old man gave you a light nod."
     },
     {
-      "who": "gt_shastri",
       "ja": "シャーストリー。毎朝ここで、影を眺めている。町の占星術師だよ",
       "en": "I'm Shastri. Every morning I watch the shadows here. I'm the town's astrologer."
     },
     {
-      "who": "enemy",
       "ja": "ディヴィヤです。ベンガルールの研究所で、星の研究をしています",
       "en": "I'm Divya. I study stars at a research institute in Bengaluru."
     },
     {
-      "who": "enemy",
       "ja": "母が、わたしに黙って、この人に時刻を決めさせたんです",
       "en": "My mother had this man choose the time without telling me."
     },
     {
-      "who": "heroine",
       "ja": "それで、直接、抗議に……？",
       "en": "So you came to protest in person...?"
     },
     {
-      "who": "enemy",
       "ja": "ええ。この人は、太陽で決めた時刻だと言うんです。でも、根拠がない",
       "en": "Yes. He says it's a time chosen by the sun. But there's no basis for it."
     },
     {
-      "who": "enemy",
       "ja": "正午は十二時。太陽が一番高いのも十二時。十一時四十三分なんて、ただの思いつきです",
       "en": "Noon is twelve o'clock. The sun is highest at twelve. Eleven forty-three is just a whim."
     },
     {
-      "who": "narrator",
       "ja": "シャーストリーは何も言わず、日時計の斜面に落ちた影を、杖の先で示した。",
       "en": "Shastri said nothing and pointed with the tip of his cane at the shadow on the slope of the sundial."
     },
     {
-      "who": "enemy",
       "ja": "ちょうどいい。あなた、外国の人ですよね。証人になってください",
       "en": "Perfect. You're from another country, right? Please be my witness."
     },
     {
-      "who": "enemy",
       "ja": "十二時になったら、この日時計が、わたしの正しさを証明しますから",
       "en": "When it's twelve, this sundial will prove I'm right."
     },
     {
-      "who": "narrator",
       "ja": "{heroine_name}は、斜面の影と、女性の自信に満ちた顔を見比べた。ふと、素朴な疑問が浮かぶ。この影は、何の時刻を示しているのだろう。",
       "en": "{heroine_name} compared the shadow on the slope with the woman's confident face. A simple question came to her mind. What time was this shadow showing?"
     },
     {
-      "who": "heroine",
       "ja": "この日時計が示すのは、ジャイプールの太陽で決まる時刻、なんですよね。携帯の時刻とは、別の",
       "en": "What this sundial shows is the time set by Jaipur's sun, right? A different time from the one on a phone."
     },
     {
-      "who": "enemy",
       "ja": "……地方時。もちろん知ってます。天文学の基礎です",
       "en": "...Local time. Of course I know. It's basic astronomy."
     },
     {
-      "who": "narrator",
       "ja": "シャーストリーが、穏やかに口を開いた。",
       "en": "Shastri spoke gently."
     },
     {
-      "who": "gt_shastri",
       "ja": "影が示すのは、この町の太陽の時刻だよ。あんたの携帯とは違う",
       "en": "The shadow shows the time of this town's sun. It's different from your phone."
     },
     {
-      "who": "enemy",
       "ja": "でも、そんなの誤差でしょう。日時計なんて、だいたいの時刻しか分からない。わたしたちの世界は、秒の単位なんです",
       "en": "But that's just an error. A sundial only gives roughly the time. In our world, we count in seconds."
     },
     {
-      "who": "narrator",
       "ja": "老人は、ゆっくり首を振った。そして、斜面の端に刻まれた、細かな目盛りを指さす。",
       "en": "The old man slowly shook his head. Then he pointed to the fine scale carved at the edge of the slope."
     },
     {
-      "who": "gt_shastri",
       "ja": "だいたい、かどうか。この装置がどれだけ細かく時を測れるか、あんたは知っているかね",
       "en": "Roughly, is it? Do you know how finely this instrument can measure time?"
     },
     {
-      "who": "heroine",
       "ja": "わ……目盛りが、すごく細かい。大きいのは、見せびらかすためじゃなかったんだ",
       "en": "Wow... the scale is so fine. It wasn't big just to show off."
     },
     {
-      "who": "enemy",
       "ja": "……二秒。石の装置で、二秒？　三百年近く前に？",
       "en": "...Just two seconds? With a stone instrument? Nearly three hundred years ago?"
     },
     {
-      "who": "narrator",
       "ja": "シャーストリーが言った。",
       "en": "Shastri said,"
     },
     {
-      "who": "gt_shastri",
       "ja": "二秒だよ",
       "en": "It's two seconds."
     },
     {
-      "who": "narrator",
       "ja": "ディヴィヤの口が、半分開いたまま止まった。",
       "en": "Divya's mouth stayed half open."
     },
     {
-      "who": "enemy",
       "ja": "……二秒。石の装置で、三百年近く前に？",
       "en": "...Down to two seconds, with a stone instrument, nearly three hundred years ago?"
     },
     {
-      "who": "narrator",
       "ja": "ディヴィヤの声から、とげが少し抜けた。研究者の顔が、斜面の目盛りを追い始める。",
       "en": "Some of the edge left Divya's voice. A researcher's face began to follow the scale on the slope."
     },
     {
-      "who": "narrator",
       "ja": "正午が近づいた。三人は日陰を出て、影の先端を見守った。ディヴィヤが携帯の画面を掲げる。",
       "en": "Noon came near. The three of you left the shade and watched the tip of the shadow. Divya held up her phone screen."
     },
     {
-      "who": "enemy",
       "ja": "十二時ちょうど。……ほら、影は……",
       "en": "Exactly twelve. ...Look, the shadow..."
     },
     {
-      "who": "narrator",
       "ja": "影は、正午の線に届いていなかった。まだ、目に見えて手前にある。",
       "en": "The shadow had not reached the noon line. It was still clearly short of it."
     },
     {
-      "who": "enemy",
       "ja": "どうして？　太陽が一番高いのは、十二時のはずなのに",
       "en": "Why? The sun should be highest at twelve!"
     },
     {
-      "who": "narrator",
       "ja": "シャーストリーは暦の冊子を閉じ、ようやく立ち上がった。",
       "en": "Shastri closed his almanac and finally stood up."
     },
     {
-      "who": "narrator",
       "ja": "若い天文学者に向ける目は、意地悪ではなかった。孫の宿題を見る目だった。",
       "en": "His look at the young astronomer was not unkind. It was the look you give a grandchild's homework."
     },
     {
-      "who": "heroine",
       "ja": "携帯の時刻は、国の標準時ですよね",
       "en": "The time on a phone is the national standard time, right?"
     },
     {
-      "who": "heroine",
       "ja": "ジャイプールの太陽の時刻にするには、経度の差と、季節のずれを直さないといけないんだと思います",
       "en": "To get Jaipur's sun time, I think you have to correct for the difference in longitude and the shift in the seasons."
     },
     {
-      "who": "narrator",
       "ja": "斜面の脇の案内板に、換算の説明があった。日時計の地方時を標準時に直すには、経度の差と季節のずれを補正する。",
       "en": "The sign beside the slope explained the conversion. To change a sundial's local time into standard time, you correct for the difference in longitude and the shift in the seasons."
     },
     {
-      "who": "enemy",
       "ja": "……ジャイプールは、標準時の基準より西。だから、ここの太陽が南中するのは、十二時より遅い",
       "en": "...Jaipur is west of the standard-time line. So the sun here is at its highest later than twelve."
     },
     {
-      "who": "narrator",
       "ja": "ディヴィヤは自分の額に手を当てた。知っていたはずのことだった。",
       "en": "Divya put a hand on her forehead. It was something she should have known."
     },
     {
-      "who": "narrator",
       "ja": "ただ、目の前の老人が知っているとは、思っていなかった。",
       "en": "It was just that she had never thought the old man in front of her would know it."
     },
     {
-      "who": "narrator",
       "ja": "シャーストリーが暦を開いて見せた。十一時四十三分の横に、細かな数字の換算が書き込まれている。",
       "en": "Shastri opened his almanac and showed it. Next to eleven forty-three, a fine conversion was written in numbers."
     },
     {
-      "who": "gt_shastri",
       "ja": "この町の太陽で計算して、あんたの携帯の時刻に直してある。あんたのお母さんは、携帯の時刻しか見ないからね",
       "en": "I calculated by this town's sun and changed it to your phone's time. Your mother only looks at the time on her phone."
     },
     {
-      "who": "enemy",
       "ja": "……根拠がない、なんて言って。すみませんでした",
       "en": "...And I said there was no basis. I'm sorry."
     },
     {
-      "who": "narrator",
       "ja": "老人は笑って手を振った。",
       "en": "The old man laughed and waved his hand."
     },
     {
-      "who": "gt_shastri",
       "ja": "占いを信じろとは言わないよ。ただ、時計の読み方は、昔からここで教わってきたんだ",
       "en": "I'm not telling you to believe in horoscopes. But we have learned how to read the clock here since long ago."
     },
     {
-      "who": "heroine",
       "ja": "ディヴィヤさん、論文、何時に出すんですか？",
       "en": "Divya, what time will you hand in your thesis?"
     },
     {
-      "who": "enemy",
       "ja": "……十一時四十三分に出します。占いを信じたからじゃない。中身は、何時に出しても、わたしのものだから",
       "en": "...At eleven forty-three. Not because I believe in horoscopes. The contents are mine, whatever time I hand it in."
     },
     {
-      "who": "enemy",
       "ja": "だったら時刻くらい、母にあげてもいい。母が安心して眠れるなら、それも計算のうちです",
       "en": "Then I can give the time to my mother. If she can sleep in peace, that's part of the calculation too."
     },
     {
-      "who": "enemy",
       "ja": "証人さん、全部正解でしたね。……わたしより、先に気づいてた",
       "en": "Witness, you got everything right. ...You noticed before I did."
     },
     {
-      "who": "enemy",
       "ja": "二問正解。証人としては十分です。一問くらい外してくれないと、わたしの立場がなかった",
       "en": "Two right. That's enough for a witness. If you had missed at least one, I would have had no standing."
     },
     {
-      "who": "enemy",
       "ja": "わたしも、あなたも、今日は間違えた。間違えた人が多い日の方が、たくさん学べるんです",
       "en": "Both of us were wrong today. On days when many people are wrong, you learn more."
     },
     {
-      "who": "narrator",
       "ja": "帰りぎわ、ディヴィヤは老人の隣に座り直した。",
       "en": "As she was leaving, Divya sat down again next to the old man."
     },
     {
-      "who": "enemy",
       "ja": "影の読み方を、最初から教えてもらえますか",
       "en": "Could you teach me how to read shadows, from the start?"
     },
     {
-      "who": "heroine",
       "ja": "天文学者と占星術師が、同じ影を見てる。……なんだか、いい眺め",
       "en": "An astronomer and an astrologer, looking at the same shadow. ...Somehow, it's a nice sight."
     },
@@ -447,6 +380,46 @@
     {
       "ja": "日時計は壊れていません。地方時から標準時を求めるには、経度の差と季節のずれを補正する必要があります。",
       "en": "The sundial is not broken. To get standard time from local time, you need to correct for the difference in longitude and the shift with the seasons."
+    },
+    {
+      "ja": "ジャンタル・マンタル",
+      "en": "Jantar Mantar"
+    },
+    {
+      "ja": "石の巨大な観測器が並ぶ天文台。大日時計の日陰で、天文学者が占星術師に詰め寄っている。",
+      "en": "An observatory with huge stone instruments lined up. In the shade of the Great Sundial, an astronomer is pressing an astrologer."
+    },
+    {
+      "ja": "吉時の計算",
+      "en": "Calculating the Lucky Hour"
+    },
+    {
+      "ja": "大日時計の陰で、天文学者が占星術師に抗議していた。",
+      "en": "In the shadow of the great sundial, an astronomer is protesting to an astrologer."
+    },
+    {
+      "ja": "時刻は母に、中身は自分に",
+      "en": "The Time to Mother, the Content to Herself"
+    },
+    {
+      "ja": "時刻を読み違えていたのは天文学者の方だった。論文は十一時四十三分に出す。中身は、何時に出しても彼女のものだから。",
+      "en": "It was the astronomer who had read the time wrong. She will submit her thesis at 11:43. The content is hers whatever time she submits it."
+    },
+    {
+      "ja": "ジャンタル・マンタルの大日時計の陰で、天文学者が占星術師に抗議していた。博士論文の提出時刻を、母親が占いで決めたのだという。",
+      "en": "In the shadow of the great sundial at Jantar Mantar, an astronomer is protesting to an astrologer. His mother chose the time to hand in his doctoral thesis by astrology."
+    },
+    {
+      "ja": "ディヴィヤ",
+      "en": "Divya"
+    },
+    {
+      "ja": "時刻に厳しい天文学者",
+      "en": "Astronomer who is strict about time"
+    },
+    {
+      "ja": "ベンガルールの研究所で星を研究する博士課程の学生。秒単位の世界に生きている。占いで決めた時刻には、根拠がないと言い切る。",
+      "en": "A doctoral student who studies the stars at a research institute in Bengaluru. He lives in a world of seconds. He says plainly that a time picked by astrology has no basis."
     }
   ]
 }

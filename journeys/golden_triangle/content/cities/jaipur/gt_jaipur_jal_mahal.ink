@@ -5,6 +5,35 @@ INCLUDE modules.ink
 // メヘンディと焼きとうもろこしの代金は、頭の # on_done: で払う（選択のない買い物。合わせた額の案）。
 // 模様に隠したものは、その夜と翌朝の宿の差し込み（gt_jaipur_inserts.ink【4】）で見つかる。
 
+::: destination jaipur_jal_mahal
+name: ジャル・マハル
+description: マン・サーガル湖の中央にある宮殿。
+background: gt_bg_jaipur_jal_mahal
+:::
+
+::: date gt_jaipur_date_jal_mahal
+kind: normal
+title: 手のひらに隠した名前
+description: 湖の遊歩道で、メヘンディを描いてもらう。模様の中に何を隠すか。乾くまで手が使えない彼女に、焼きとうもろこしを。
+clear_title: 乾くまでの両手
+clear_description: 湖の遊歩道でメヘンディを描いてもらい、模様の中に名前を隠した。手が乾くまで、焼きとうもろこしは食べさせてもらうしかなかった。
+min_romance_stage: 1
+destination: jaipur_jal_mahal
+reward_only_once: true
+background: gt_bg_jaipur_jal_mahal
+min_affection: 0
+repeatable: false
+needs_deferred: false
+choice_count: 2
+effect_count: 2
+allow_after_ending: true
+:::
+
+::: memory gt_jaipur_date_jal_mahal_memory
+title: 手のひらに隠した名前
+description: 湖の宮殿を眺めながら、手のひらの模様に隠したもの。食べさせてもらった焼きとうもろこし。
+:::
+
 // 【3】
 === gt_jaipur_date_jal_mahal ===
 # scene: date

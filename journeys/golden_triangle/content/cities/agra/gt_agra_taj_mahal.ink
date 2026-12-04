@@ -4,7 +4,54 @@ INCLUDE modules.ink
 // タージ・マハルの場所のファイル（2026-11-10 に新しい書き方へ形を移した）。
 // バトル（対決）と都市フィナーレは、このファイルの最後の knot。
 
-// 観光案内。tourism/catalog.json の guideStoryId がこの knot を指す。
+::: landmark agra_taj_mahal
+name: タージ・マハル
+description: 白い墓廟へ続く水路の途中に、記念写真の列ができる大理石のベンチがある。
+image_asset: gt_img_agra_taj_mahal
+battle: gt_agra_main_taj_mahal_battle
+observation: false
+clues: gt_agra_clue_tavernier_tomb gt_agra_clue_moonlight_garden_dig gt_agra_clue_twenty_thousand gt_agra_clue_garden_marble
+:::
+
+::: clue gt_agra_clue_tavernier_tomb
+landmark: agra_taj_mahal
+kind: document
+title: いちばん古い記録・タヴェルニエ
+description: 1665年にアーグラを訪れたフランスの宝石商タヴェルニエは、旅行記にこう書いた。「シャー・ジャハーンは川の向こう岸に自分の墓を建て始めたが、息子たちとの戦いで計画は途切れ、今のアウラングゼーブ帝は完成させる気がない」。黒い墓の話は、この一文が出どころとされる。ただ、この記録には「黒い」という言葉がない。
+:::
+
+::: clue gt_agra_clue_moonlight_garden_dig
+landmark: agra_taj_mahal
+kind: document
+title: この岸の土・メヘターブ・バーグの調査
+description: タージの対岸のメヘターブ・バーグ（月光の庭）を、インド考古調査局と米国スミソニアンが七年かけて調べた。出てきたのは墓の土台ではなく、一段高い八角形の池を持つ庭だった。調査は、タージとその水に映る姿を眺めるための庭だった可能性が高いとし、黒大理石の墓の予定地という俗説を退けた。
+:::
+
+::: clue gt_agra_clue_twenty_thousand
+landmark: agra_taj_mahal
+kind: document
+title: 同じ旅行記・二万人と二十二年
+description: タヴェルニエは妃の墓について、工事の始まりと完成を自分の目で見たと書き、二十二年のあいだ二万人が休みなく働いたと記した。アンワルの語る「二万の職人」と同じ数だ。ただし、その手のその後については何も書いていない。
+:::
+
+::: clue gt_agra_clue_garden_marble
+landmark: agra_taj_mahal
+kind: document
+title: 同じ旅行記・庭の小道の大理石
+description: タヴェルニエによれば、タージの庭では、ヨーロッパなら砂利を敷くところに白と黒の大理石が敷かれていた。黒い石は、白い墓の庭にも最初から使われていた。
+:::
+
+::: episode gt_agra_main_taj_mahal
+kind: episode
+landmark: agra_taj_mahal
+battle: gt_agra_main_taj_mahal_battle
+title: ベンチの番
+description: タージ・マハルの名物ベンチで、求婚の場所取りを頼まれる。
+clear_title: 指輪は、また今度
+clear_description: 恋人が嫌だったのはタージではなく、一度も聞かれなかったこと。指輪は出てこなかった。名物のベンチに座ったのは、ふりの恋人の二人だけ。
+:::
+
+// 観光案内。
 === gt_agra_taj_mahal_guide ===
 # scene: guide
 # background: gt_bg_agra_taj_mahal
@@ -58,7 +105,19 @@ INCLUDE modules.ink
 なんだか、あの人の方が、建物より緊張してるみたい
 -> END
 
-// ───── バトル（本筋）。battles/catalog.json の gt_agra_main_taj_mahal_battle の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
+::: battle gt_agra_main_taj_mahal_battle
+title: ベンチの番
+description: タージ・マハルの名物ベンチで、求婚の段取りのために「恋人のふり」で場所を取らされる。
+landmark: agra_taj_mahal
+enemy_name: ニキル
+enemy_title: 三十枚のスライドで求婚する銀行員
+enemy_description: ラクナウの銀行員。三か月前から決めていた求婚の手順を、三十枚のスライドにした。母親には見せたが、恋人本人には一枚も見せていない。
+quiz: gt_agra_main_taj_mahal_quiz
+background: gt_bg_agra_taj_mahal
+portrait: abstract
+:::
+
+// ───── バトル（本筋）。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_agra_main_taj_mahal_battle ===
 # scene: battle
 # background: gt_bg_agra_taj_mahal
@@ -293,7 +352,32 @@ wrong: 東の建物はモスクの写しで、全体の左右の釣り合いを�
 ……ねえ。わたしたち、世界で一番ロマンチックなベンチに座っちゃったね。ふりで、だけど
 -> END
 
-// ───── 都市フィナーレ。battles/catalog.json の gt_agra_finale_battle の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
+::: episode gt_agra_finale
+kind: city_finale
+required_episodes: gt_agra_main_taj_mahal gt_agra_main_agra_fort gt_agra_main_itimad_tomb gt_agra_main_fatehpur_sikri
+epilogue_story: places/gt_agra_hotel_hub.gt_agra_epilogue
+battle: gt_agra_finale_battle
+title: 一番いい話
+description: 名物ガイドに「新婚さん」として観客に紹介される。泣ける伝説の出どころを、古い記録とこの岸の土で確かめる推理クイズ。
+clear_title: 手を受け継いだ人の話
+clear_description: 新婚ではないと、人前で言えた。ガイドは明日も古い伝説を話す。ただ、終わりに書家の名前と、南門の外の町の話を足すという。
+:::
+
+::: battle gt_agra_finale_battle
+title: 一番いい話
+description: タージ・マハルで、名物ガイドに「日本の新婚さん」として観客に紹介される。泣ける伝説を崩すたび、本当の話で泣かせてみろと迫られる。
+scope: city_finale
+city: agra
+enemy_name: アンワル
+enemy_title: アーグラで一番泣かせるガイド
+enemy_description: 四十年、タージの物語を語ってきた。本当のことは人を泣かせない、が持論。宿の支配人の叔父で、町じゅうのガイドに顔が利く。
+quiz: gt_agra_finale_quiz
+background: gt_bg_agra_taj_mahal
+portrait: abstract
+format: C
+:::
+
+// ───── 都市フィナーレ。1本の流れ（「::: quiz」の欄でクイズ）。
 // 【3】頭の札（結果を初めて記録したとき1回当たる）。足した札：アンワルの詫びのペーターを受け取る（アーグラのエピローグで食べ切る）
 === gt_agra_finale_battle ===
 # scene: battle

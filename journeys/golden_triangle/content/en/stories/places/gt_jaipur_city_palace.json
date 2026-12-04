@@ -2,327 +2,262 @@
   "schemaVersion": 1,
   "lines": [
     {
-      "who": "narrator",
       "ja": "シティ・パレスの門の前に、赤いターバンと白い制服の門番が立っていた。",
       "en": "In front of the City Palace gate stood a guard in a red turban and white uniform."
     },
     {
-      "who": "narrator",
       "ja": "立派な口ひげが、左右にくるりと巻き上がっている。",
       "en": "His fine mustache curled up in a swirl on each side."
     },
     {
-      "who": "heroine",
       "ja": "ひげ、すごい……。あの形、毎朝どうやって作ってるんだろう",
       "en": "That mustache is amazing... How does he shape it every morning?"
     },
     {
-      "who": "narrator",
       "ja": "観光客が次々と門番と並んで写真を撮っていく。門番は表情を変えず、ひげの角度だけを完璧に保っていた。",
       "en": "One tourist after another had a photo taken next to the guard. His face never changed. Only the angle of his mustache stayed perfect."
     },
     {
-      "who": "narrator",
       "ja": "門をくぐると、中庭がいくつも連なっていた。白と桃色の建物、細かな彫刻の柱。",
       "en": "Past the gate, courtyards followed one after another. White and pink buildings, pillars with fine carving."
     },
     {
-      "who": "narrator",
       "ja": "奥の方の建物には、見学者の入れない階もある。",
       "en": "In the buildings at the back, some floors were closed to visitors."
     },
     {
-      "who": "heroine",
       "ja": "お城っていうより、町の中に、もう一つ町があるみたい",
       "en": "It feels less like a palace and more like another town inside the town."
     },
     {
-      "who": "narrator",
       "ja": "ある中庭の真ん中で、{heroine_name}の足が止まった。人の背丈ほどもある銀の壺が、二つ並んでいる。",
       "en": "In the middle of one courtyard, {heroine_name} stopped. Two silver jars as tall as a person stood side by side."
     },
     {
-      "who": "heroine",
       "ja": "なに、これ……！　お風呂？　……じゃないよね。何を入れるための壺なんだろう",
       "en": "What are these?! A bath? ...No, it can't be. What were these jars made to hold?"
     },
     {
-      "who": "narrator",
       "ja": "壺の陰で、サリー姿の女性と青年が、何やら言い合いをしていた。",
       "en": "Behind the jars, a woman in a sari and a young man were arguing about something."
     },
     {
-      "who": "narrator",
       "ja": "青年の手には、小さな秤。女性の手提げからは、ガラス瓶がのぞいている。",
       "en": "The young man held a small scale. A glass jar peeked out of the woman's bag."
     },
     {
-      "who": "heroine",
       "ja": "……あの二人、何か揉めてる。秤と、瓶……？",
       "en": "...Those two are fighting about something. A scale and a jar...?"
     },
     {
-      "who": "narrator",
       "ja": "人の背丈ほどもある銀の壺の陰で、言い合いは近づくほど大きくなった。",
       "en": "Behind the person-sized silver jars, the argument got louder as you came closer."
     },
     {
-      "who": "narrator",
       "ja": "{heroine_name}がそばまで来たところで、女性の声が跳ね上がった。",
       "en": "Just as {heroine_name} reached them, the woman's voice shot up."
     },
     {
-      "who": "gt_jaipur_city_palace_woman",
       "ja": "五キロ！　五キロのどこが多いの！",
       "en": "Five kilos! What is too much about five kilos!"
     },
     {
-      "who": "narrator",
       "ja": "サリー姿の女性と、二十代半ばの青年。青年が女性の手提げを荷物用の秤に吊るすと、中の瓶が鳴り、針が大きく振れた。",
       "en": "A woman in a sari and a man in his mid-twenties. When he hung her bag on the luggage scale, the jars inside clinked and the needle swung wide."
     },
     {
-      "who": "gt_vishal",
       "ja": "母さん、預け荷物は二十三キロまでなんだ。漬物だけで五キロは無理だって",
       "en": "Mom, checked bags can only be twenty-three kilos. Five kilos of pickles alone is impossible."
     },
     {
-      "who": "gt_vishal",
       "ja": "すみません、騒がしくて。ヴィシャールです。来週、仕事でドイツに発つんです",
       "en": "Sorry for the noise. I'm Vishal. Next week I leave for Germany for work."
     },
     {
-      "who": "gt_vishal",
       "ja": "最後の週末だから、家族で宮殿を見に来たんですけど",
       "en": "It's the last weekend, so we came to see the palace as a family."
     },
     {
-      "who": "enemy",
       "ja": "ちょっと、そこの旅行者さん。あなた、外国から来たのよね",
       "en": "Excuse me, traveler. You're from another country, right?"
     },
     {
-      "who": "heroine",
       "ja": "は、はい。日本から……",
       "en": "Y-yes. From Japan..."
     },
     {
-      "who": "enemy",
       "ja": "この子ったら、向こうで漬物の匂いがしたら恥ずかしいって言うの。あなた、審判をしてちょうだい",
       "en": "This boy says he'd be embarrassed if his room abroad smelled of pickles. Please be the judge."
     },
     {
-      "who": "enemy",
       "ja": "教えて。外国に家の味を持っていくのは、恥ずかしいこと？",
       "en": "Tell me. Is it embarrassing to take the taste of home to another country?"
     },
     {
-      "who": "narrator",
       "ja": "二組の目が、同時に{heroine_name}を見た。母親の目と、息子の目。どちらに答えても、片方が傷つく。",
       "en": "Two pairs of eyes turned to {heroine_name} at the same time. A mother's eyes and a son's eyes. Whichever she answered, one of them would be hurt."
     },
     {
-      "who": "heroine",
       "ja": "え、ええと……それは……",
       "en": "Um, well... that's..."
     },
     {
-      "who": "narrator",
       "ja": "スシュマは返事を待たず、銀の壺を指さした。最後の証拠を出す弁護士のような手つきだった。",
       "en": "Sushma did not wait for an answer. She pointed at the silver jars, like a lawyer presenting the final proof."
     },
     {
-      "who": "enemy",
       "ja": "この壺はね、昔の王様が外国へ持っていったのよ。中に何を入れていったと思う？",
       "en": "A king of long ago took these jars abroad. What do you think he carried in them?"
     },
     {
-      "who": "enemy",
       "ja": "そう！　ガンジスの水！　王様だって、自分の家の水を持っていったのよ。漬物五キロくらい、何よ",
       "en": "That's right! Ganges water! Even a king took the water of his own home. What are five kilos of pickles?"
     },
     {
-      "who": "enemy",
       "ja": "ガンジスの水よ！　王様だって、自分の家の水を壺に詰めて持っていったの。漬物五キロくらい、何よ",
       "en": "Ganges water! Even a king packed the water of his own home in jars and took it. What are five kilos of pickles?"
     },
     {
-      "who": "gt_vishal",
       "ja": "王様には、荷物の重量制限がなかったんだよ、母さん",
       "en": "The king had no weight limit on his baggage, Mom."
     },
     {
-      "who": "narrator",
       "ja": "ヴィシャールの切り返しに、{heroine_name}は思わず吹き出した。慌てて口を押さえたが、もう遅い。",
       "en": "At Vishal's comeback, {heroine_name} burst out laughing. She covered her mouth in a hurry, but it was too late."
     },
     {
-      "who": "enemy",
       "ja": "笑ったわね。審判が笑うなんて",
       "en": "You laughed. A judge who laughs!"
     },
     {
-      "who": "heroine",
       "ja": "す、すみません！　……でも、どっちの言い分も、ちょっと分かるんです",
       "en": "I'm sorry! ...But I can understand a little of what both of you say."
     },
     {
-      "who": "narrator",
       "ja": "ヴィシャールが小声で言った。",
       "en": "Vishal spoke in a low voice."
     },
     {
-      "who": "gt_vishal",
       "ja": "向こうの新しい同僚に、漬物の匂いのする部屋だと思われたくないんです。最初くらい、身軽に始めたくて",
       "en": "I don't want my new coworkers there to think my room smells of pickles. At least at the start, I want to begin light."
     },
     {
-      "who": "narrator",
       "ja": "スシュマは聞こえないふりをして、二人を隣の中庭へ引っぱっていった。四方に、色の違う四つの門が並んでいる。",
       "en": "Sushma pretended not to hear and pulled the two of them into the next courtyard. Four gates of different colors stood on four sides."
     },
     {
-      "who": "enemy",
       "ja": "ほら、この門。何を表してるか、あんたは知ってる？　小さい頃に連れてきたのに、どうせ覚えてないでしょう",
       "en": "Look, these gates. Do you know what they stand for? I brought you here when you were small, but you've surely forgotten."
     },
     {
-      "who": "enemy",
       "ja": "四つの季節。春も、夏も、秋も、冬も",
       "en": "Four seasons. Spring, summer, autumn and winter."
     },
     {
-      "who": "enemy",
       "ja": "……うちの台所には、季節ごとの漬物があったの。あんたが忘れても、瓶は覚えてる",
       "en": "...In our kitchen, we had pickles for every season. Even if you forget, the jars remember."
     },
     {
-      "who": "enemy",
       "ja": "四季よ。孔雀が秋で、蓮が夏。……うちの台所にも、季節ごとの漬物があったの。あんたが忘れても、瓶は覚えてる",
       "en": "The four seasons. The peacock is autumn, the lotus is summer. ...In our kitchen, we had pickles for every season. Even if you forget, the jars remember."
     },
     {
-      "who": "narrator",
       "ja": "ヴィシャールは、緑の門を見上げたまま黙った。それから、母親に聞こえないくらいの声で言った。",
       "en": "Vishal looked up at the green gate and said nothing. Then he spoke, too quietly for his mother to hear."
     },
     {
-      "who": "gt_vishal",
       "ja": "……持っていったら、向こうで毎日食べる。そしたら毎日、帰りたくなる。だから、持っていきたくないんだ",
       "en": "...If I take them, I'll eat them every day there. Then every day, I'll want to come home. That's why I don't want to take them."
     },
     {
-      "who": "narrator",
       "ja": "{heroine_name}は少し考えてから、口を開いた。",
       "en": "{heroine_name} thought for a moment, then spoke."
     },
     {
-      "who": "heroine",
       "ja": "わたし、旅の途中で、家のお味噌汁が恋しくなることがあります。我慢したら、もっと恋しくなりました",
       "en": "On my trip, sometimes I miss the miso soup from home. When I tried to hold it in, I missed it even more."
     },
     {
-      "who": "heroine",
       "ja": "恋しくなるのは、帰る場所があるってことだと思います。……恥ずかしいことじゃ、ないです",
       "en": "I think missing something means you have a place to return to. ...It's not embarrassing."
     },
     {
-      "who": "narrator",
       "ja": "スシュマが、こちらを見た。得意げな顔ではなかった。それから、隣に立つ息子を、黙って見上げた。",
       "en": "Sushma looked at you. It was not a proud face. Then she looked up at her son beside her, without a word."
     },
     {
-      "who": "enemy",
       "ja": "……ねえ、上を見て。この宮殿の奥には、今も住んでる人がいるのよ。出ていかずに。知ってた？",
       "en": "...Hey, look up. Deep in this palace, people still live. They never moved out. Did you know?"
     },
     {
-      "who": "heroine",
       "ja": "はい。宮殿の一部は、今も王家の方の住まいなんですよね",
       "en": "Yes. Part of the palace is still the home of the royal family, isn't it?"
     },
     {
-      "who": "narrator",
       "ja": "案内板には、宮殿の一部が今も王家の住まいだと書いてあった。博物館だけの建物ではないのだ。",
       "en": "The sign said that part of the palace is still the royal family's home. It is not only a museum."
     },
     {
-      "who": "enemy",
       "ja": "王様の家族は、まだここに住んでる。……でも、うちの息子は出ていくの",
       "en": "The king's family still lives here. ...But my son is leaving."
     },
     {
-      "who": "narrator",
       "ja": "冗談めかした声が、途中でかすれた。ヴィシャールが母親の肩に手を置く。",
       "en": "Her joking voice cracked halfway. Vishal put a hand on his mother's shoulder."
     },
     {
-      "who": "narrator",
       "ja": "審判の答えを、二人が待っていた。{heroine_name}は、ヴィシャールが提げた秤を指さした。",
       "en": "The two were waiting for the judge's answer. {heroine_name} pointed at the scale Vishal was holding."
     },
     {
-      "who": "heroine",
       "ja": "五キロは無理でも、二キロなら入りますよね",
       "en": "If five kilos is too much, two kilos would fit, right?"
     },
     {
-      "who": "heroine",
       "ja": "……それで、漬物がなくなったら、電話してください",
       "en": "...And when the pickles run out, please call."
     },
     {
-      "who": "heroine",
       "ja": "お母さんに、次の分を頼むって",
       "en": "Tell your mother to send the next batch."
     },
     {
-      "who": "heroine",
       "ja": "なくなるたびに、電話する理由ができます",
       "en": "Every time they run out, you'll have a reason to call."
     },
     {
-      "who": "narrator",
       "ja": "スシュマとヴィシャールが、同時に黙った。先に口を開いたのは、母親の方だった。",
       "en": "Sushma and Vishal fell silent at the same time. The mother spoke first."
     },
     {
-      "who": "enemy",
       "ja": "……毎週よ。日曜の朝。時差があるなら、そっちに合わせてあげる",
       "en": "...Every week. Sunday morning. If there's a time difference, I'll match yours."
     },
     {
-      "who": "gt_vishal",
       "ja": "二キロと、毎週の電話。……分かった",
       "en": "Two kilos and a weekly call. ...All right."
     },
     {
-      "who": "enemy",
       "ja": "審判さん、全問正解ね。うちの息子より、この宮殿に詳しいじゃない",
       "en": "Judge, every answer right! You know this palace better than my son."
     },
     {
-      "who": "enemy",
       "ja": "二問正解。審判としては合格。笑ったのは減点だけど",
       "en": "Two answers right. As a judge, you pass. Though laughing costs you points."
     },
     {
-      "who": "enemy",
       "ja": "答えは、まあまあね。でも、判定は一番いいのを出してくれた",
       "en": "Your answer was so-so. But your judgment was the best one."
     },
     {
-      "who": "narrator",
       "ja": "スシュマは手提げから小瓶を一つ取り出し、{heroine_name}の手に握らせた。ライムの漬物。審判の報酬だという。",
       "en": "Sushma took a small jar from her bag and put it in {heroine_name}'s hand. Lime pickle. She said it was the judge's reward."
     },
     {
-      "who": "heroine",
       "ja": "あ、ありがとうございます。……わたしにも、重量制限が……",
       "en": "Oh, thank you. ...I have a weight limit too..."
     },
     {
-      "who": "enemy",
       "ja": "二百グラムよ。文句があるなら、電話してちょうだい",
       "en": "Two hundred grams. If you have a complaint, call me."
     },
@@ -445,6 +380,46 @@
     {
       "ja": "博物館だけではありません。宮殿の一部は、今も現在の王家の住まいとして使われています。",
       "en": "It is not only a museum. Part of the palace is still used as the home of the present-day royal family."
+    },
+    {
+      "ja": "シティ・パレス",
+      "en": "City Palace"
+    },
+    {
+      "ja": "中庭が連なる王宮。人の背丈ほどの銀の壺の前で、母と息子が言い争っている。",
+      "en": "A royal palace with connected courtyards. In front of a silver jar as tall as a person, a mother and son are arguing."
+    },
+    {
+      "ja": "漬物五キロ",
+      "en": "Five Kilos of Pickles"
+    },
+    {
+      "ja": "シティ・パレスで、ドイツへ発つ息子と漬物を持たせたい母の口論の審判にされる。",
+      "en": "At the City Palace, you are made the referee in an argument between a son leaving for Germany and a mother who wants to send him with pickles."
+    },
+    {
+      "ja": "二キロと毎週の電話",
+      "en": "Two Kilos and a Weekly Call"
+    },
+    {
+      "ja": "どちらの味方もせず、二キロと毎週日曜の電話で手を打った。審判の報酬は、二百グラムのライムの漬物。",
+      "en": "You took neither side, and settled on two kilos and a call every Sunday. Your pay as referee: two hundred grams of lime pickle."
+    },
+    {
+      "ja": "シティ・パレスの銀の壺の前で、ドイツへ発つ息子に漬物を持たせたい母と、断る息子の口論の審判にされる。",
+      "en": "In front of the silver jars at the City Palace, you are made the judge of an argument between a mother who wants her son to take pickle to Germany and the son who refuses."
+    },
+    {
+      "ja": "スシュマ",
+      "en": "Sushma"
+    },
+    {
+      "ja": "漬物で息子を引き止める母",
+      "en": "Mother who tries to keep her son with pickles"
+    },
+    {
+      "ja": "ジャイプールの母親。季節ごとに漬けた瓶を、息子の旅行鞄に詰めたい。王様だって自分の水を持っていった、が切り札。",
+      "en": "A mother in Jaipur. She wants to pack her son's travel bag with jars she made in each season. Her trump card is that even a king took his own water."
     }
   ]
 }

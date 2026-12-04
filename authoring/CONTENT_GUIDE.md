@@ -8,7 +8,7 @@ Dreamscapeの正式データは `content/` です（全旅行編で共有する�
 
 会話の編集元は、各旅行編フォルダの都市のフォルダ `journeys/<旅行編ID>/content/cities/<都市>/` の `.ink` ファイルです（都市を名指さない場面は、旅行編の台本 `content/journey.ink` に書けます。旅行編のどの都市でも、その時点が来れば起きます。`# then:` と品物を渡すことは書けず、贈る・使う品物は旅の間持ち歩く品物だけです。[シナリオの書き方の「4a-2 で作ったもの」](../docs/16_SCENARIO_FORMAT.md#4a-2-で作ったもの2026-12-04)）。場所のファイルのストーリーIDは `places/<ファイル名>` です（都市のフォルダ名は入りません）。札が名指す都市と違うフォルダに書いた場面は、`content:build` が注意（`scene-placement`）で知らせます。台詞と選択肢は React に埋め込まず、Ink に置きます。たとえばミラノのデートは [`places/milano_roastery.ink`](../journeys/milano/content/cities/milano/milano_roastery.ink) の knot `milano_cafe_01` にあります（告白のデートは [`places/milano_darsena.ink`](../journeys/milano/content/cities/milano/milano_darsena.ink) の knot `milano_confession_01`）。インド編の置き場所は[制作記録の編集元一覧](../journeys/golden_triangle/authoring/drafts/scenario/README.md#編集元)にあります。
 
-下の表の `<旅行編>` は `journeys/<旅行編ID>/content/`（例：`journeys/milano/content/`）、`<共通>` は `content/` 直下の共通データです。`<旅行編>/romance/date_catalog.json` のように書いたカタログは、データファイルの `catalogs` の中に、この名前をキーにして書きます（中身の形は同じ）。1つの都市の項目（観光地・クイズの相手・デート・エピソード・品物など）はその都市のデータファイル `cities/<都市ID>/<都市ID>.data.json` に、どの都市にも属さない項目（人物の絵・写真の台帳・音・旅のことば・フラグなど）は旅行編の `journey.data.json` に書きます（2026-12-04、[台本の形](../docs/16_SCENARIO_FORMAT.md)の「4c-1 で作ったもの」。どちらに書いても読めます）。都市のデータ（都市・地点と移動・ツアー・クイズ）は、都市のフォルダの `cities/<都市ID>/<都市ID>.data.json` に書きます（欄の決まりは[台本の形](../docs/16_SCENARIO_FORMAT.md)の「4a で作ったもの」）。どのファイルを共通データと旅行編のどちらに置けるか、どう統合するかは[技術設計の「統合の規則」](../docs/02_TECH_ARCHITECTURE.md#統合の規則)にあります。
+下の表の `<旅行編>` は `journeys/<旅行編ID>/content/`（例：`journeys/milano/content/`）、`<共通>` は `content/` 直下の共通データです。`<旅行編>/romance/date_catalog.json` のように書いたカタログは、データファイルの `catalogs` の中に、この名前をキーにして書きます（中身の形は同じ）。1つの都市の項目（観光地・クイズの相手・デート・エピソード・品物など）はその都市のデータファイル `cities/<都市ID>/<都市ID>.data.json` に、どの都市にも属さない項目（人物の絵・写真の台帳・音・旅のことば・フラグなど）は旅行編の `journey.data.json` に書きます（2026-12-04、[台本の形](../docs/16_SCENARIO_FORMAT.md)の「4c-1 で作ったもの」。どちらに書いても読めます）。観光地・クイズの相手・デート・人物・品物・旅のことばなど、上の「登録の欄」の種類の項目は、台本の `::: <種類> <ID>` の欄に書きます（出典などの欄に書けない項目だけ、データファイルの同じIDの項目に）。都市のデータ（都市・地点と移動・ツアー・クイズ）は、都市のフォルダの `cities/<都市ID>/<都市ID>.data.json` に書きます（欄の決まりは[台本の形](../docs/16_SCENARIO_FORMAT.md)の「4a で作ったもの」）。どのファイルを共通データと旅行編のどちらに置けるか、どう統合するかは[技術設計の「統合の規則」](../docs/02_TECH_ARCHITECTURE.md#統合の規則)にあります。
 
 | 編集するファイル | 内容 |
 | --- | --- |
@@ -35,6 +35,50 @@ Dreamscapeの正式データは `content/` です（全旅行編で共有する�
 | `<旅行編>/presentation/` | 人物の絵（`characters.json`）、BGM・環境音・効果音（`music.json`・`ambience.json`・`sounds.json`。共通の分は `<共通>/presentation/`）、自作の絵の一覧（`own-artwork.json`） |
 | 同じデータファイルの `tours` | 日帰りツアー（任意。下の「ツアー」） |
 | `<旅行編>/shop/catalog.json` | 街歩きのお店と、そこで売るヒロインの服（任意。下の「お店と服」） |
+
+## 登録の欄（2026-12-04）
+
+観光地・クイズの相手・デート・人物・品物などの登録（カタログの項目）は、台本の中に `::: <種類> <ID>` の欄で書きます（[台本の形](../docs/16_SCENARIO_FORMAT.md)の段階4c-2）。欄は `:::` だけの行で閉じ、中は1行に1つ「名前: 値」。ビルドが欄を取り出してカタログの項目にし、Ink としては読みません（クイズの欄 `::: quiz` と同じ）。
+
+```
+::: landmark cairo_citadel
+name: シタデルとムハンマド・アリー・モスク
+description: 丘の上の城塞と、オスマン朝風のモスク。
+image_asset: eg_img_cairo_citadel
+battle: eg_cairo_main_citadel_battle
+clues: eg_obs_cairo_citadel_clock eg_obs_cairo_citadel_minarets
+order: guide battle observe
+:::
+
+=== eg_cairo_citadel_guide ===
+# scene: guide
+…
+```
+
+- **置く所**：その場面の knot のすぐ上（観光地は案内の knot、クイズの相手とデートはその knot）。場面のない登録（人物・品物・現地の言葉など）は、都市の台本 `cities/<都市>/<都市>.ink` に、どの都市にも属さない登録（旅のことば・フラグなど）は `journey.ink` に書きます（都市の台本に書いてもよい）。欄とコメントだけの台本は、場所のファイルの最初の2行（`INCLUDE modules.ink`・`-> DONE`）を書きません。
+- **名前**：JSON の項目名から `Ja` と `Id` を落とし（`Ids` は `s`）、小文字と `_` にしたもの（`enemyNameJa` → `enemy_name`、`requiredEpisodeIds` → `required_episodes`）。
+- **値**：文は1行。文の並び（`lines`・`mentions`）は1行ずつ同じ名前をくり返す（名前だけの1行は空の並び）。IDの並び（`clues`・`order`・`required_episodes` など）は空白で区切って1行（名前だけなら空の並び）。数、`true`・`false`。条件（`when`・`until`）は `# when:` と同じ書き方で1行ずつ（`when` はすべて、`until` はどれか）。
+- **書かなくてよいもの**：都市のフォルダの台本の欄の都市（`city`、デートの `chapter`）と、すぐ下の knot の場面（間は空の行・コメント・ほかの欄だけ）：観光地の案内（`guide_story`。`# scene: guide`）、クイズの相手（`story`。`# scene: battle`）、デート（`story`。`# scene: date`）。
+- **データファイルに書くもの**：欄に書けない項目（下の表の右の列：出典・写真の上の範囲・英語の名前・推理クイズの資料など）は、データファイルの `catalogs` の同じIDの項目に書きます。2つで1つの項目になり、同じ項目を両方に書くと `content:build` が止まります。条件つきの行（`linesJa` の `{ "textJa", "when" }`）や、条件の `any` のように欄で書けない値も、データファイルに書きます。
+- **並び**：項目は、データファイルの項目、続いて台本に書いた順（都市ごと、ファイル名の順）に並びます。データファイルにもある項目は、データファイルの場所です。
+
+| 欄 | カタログ | 欄に書ける名前 | 書かなくてよいもの | データファイルに書く項目 |
+| --- | --- | --- | --- | --- |
+| `landmark` | `tourism/catalog.json` の `landmarks` | `city`・`name`・`description`・`image_asset`・`guide_story`・`battle`・`clues`・`order`・`observation` | city（都市のフォルダから）、guide_story（すぐ下の # scene: guide の knot から） | `nameEn`・`observationImageAssetIds` |
+| `clue` | `tourism/catalog.json` の `clues` | `landmark`・`kind`・`image_asset`・`title`・`description` | — | `factId`・`relatedQuestionIds`・`region`・`sources` |
+| `battle` | `battles/catalog.json` の `battles` | `title`・`description`・`landmark`・`scope`・`city`・`enemy_name`・`enemy_title`・`enemy_description`・`enemy_quote`・`story`・`quiz`・`format`・`background`・`portrait` | story（すぐ下の # scene: battle の knot から） | `reasoning` |
+| `episode` | `progression/journey.json` の `episodes` | `kind`・`city`・`landmark`・`required_episodes`・`when`・`epilogue_story`・`battle`・`title`・`description`・`clear_title`・`clear_description` | city（都市のフォルダから） | — |
+| `story_battle` | `progression/journey.json` の `storyBattles`（ID は `battleId`） | `required_episodes`・`when`・`title`・`description`・`action_label` | — | — |
+| `person` | `progression/story.json` の `people` | `city`・`name`・`character`・`call`・`title`・`description` | city（都市のフォルダから） | `sns` |
+| `flag` | `progression/story.json` の `flags` | `note` | — | — |
+| `date` | `romance/date_catalog.json` の `dates` | `kind`・`chapter`・`title`・`description`・`clear_title`・`clear_description`・`min_romance_stage`・`story`・`when`・`until`・`hint`・`destination`・`reward_only_once`・`background`・`min_affection`・`repeatable`・`recovery`・`needs_deferred`・`choice_count`・`effect_count`・`allow_after_ending` | chapter（都市のフォルダから）、story（すぐ下の # scene: date の knot から） | `validationContexts` |
+| `destination` | `romance/date_destinations.json` の `destinations` | `city`・`name`・`description`・`background` | city（都市のフォルダから） | `nameEn`・`facts` |
+| `memory` | `romance/presentation.json` の `memories` | `title`・`description` | — | — |
+| `item` | `encounters/catalog.json` の `items` | `city`・`name`・`description`・`icon_path`・`lines`・`carry` | city（都市のフォルダから） | — |
+| `shop` | `shop/catalog.json` の `shops` | `city`・`name`・`description`・`heroine_line`・`outfits`・`photo_asset` | city（都市のフォルダから） | — |
+| `outfit` | `shop/catalog.json` の `outfits` | `costume`・`name`・`description`・`price`・`bought_line`・`terms` | — | — |
+| `word` | `learning/local-words.json` の `words` | `city`・`mentions`・`word`・`reading`・`meaning`・`note` | city（都市のフォルダから） | `sources` |
+| `term` | `glossary/terms.json` の `terms` | `name`・`reading`・`alias`・`category`・`line`・`photo_note`・`image`・`mentions` | — | — |
 
 ## Inkで会話と演出を作る
 
@@ -312,6 +356,16 @@ Dreamscapeの正式データは `content/` です（全旅行編で共有する�
 デートの会話は、デートで行く場所の場所のファイルに knot を1つ足して書きます。knot の名前はデートID（`<頭>_date_<行き先・出来事>`）です。例は、見本の編の時計塔広場のデート（`cities/mihon/smp_mihon_clock_tower.ink` の `smp_mihon_date_tower_square`）を短くしたものです。
 
 ```ink
+::: date smp_mihon_date_tower_square
+kind: normal
+title: 三時までの席
+description: 時計塔の広場で、塔を向いたベンチに並んで座る。
+destination: mihon_tower_square
+background: smp_bg_mihon_clock_tower
+choice_count: 2
+effect_count: 2
+:::
+
 === smp_mihon_date_tower_square ===
 # scene: date
 # when: episodes mihon >= 1
@@ -338,12 +392,13 @@ Dreamscapeの正式データは `content/` です（全旅行編で共有する�
 -> END
 ```
 
-- 頭の札：`# scene: date`。地図に出る条件は頭の `# when:` か、デートのカタログの `when` のどちらか一方に書きます（両方に書くと止まります）。任意で `# hint:`（Debugモードで、鍵のかかった札に出す一言）。
+- 登録：knot のすぐ上の `::: date <デートID>` の欄（上の「登録の欄」。都市と場面は書かない）。
+- 頭の札：`# scene: date`。地図に出る条件は頭の `# when:` か、デートの欄の `when:` のどちらか一方に書きます（両方に書くと止まります）。任意で `# hint:`（Debugモードで、鍵のかかった札に出す一言）。
 - 選択：デートの定義の `choiceCount` の回数（ふつう2回）、選択肢（ふつう3つ。数は自由）を書きます。噛み合いの選択には `# option:` と `# profile:`（`content/romance/response_profiles.json` の `attentive`・`playful`・`honest`・`bold`・`provocative`）を付け、返事を `romance_result` の `positive`・`negative` で書き分けます。決まった増減は `# rel:` です。書き方は下の「[恋愛とInk](#恋愛とink)」にあります。
 - 登録するもの：
-  - `<旅行編>/romance/date_catalog.json` の `dates`：`id`（knot の名前と同じ）、`kind: "normal"`、`chapterId`（都市ID）、`titleJa`、`descriptionJa`、`storyId`（`places/<場所のファイル>.<knot>`）、`destinationId`、`backgroundId`、`choiceCount`・`effectCount`（[通常デートのデータ](#通常デートのデータ)）。
+  - デートの欄（上の例）：`kind: normal`、`title`、`description`、`destination`、`background`、`choice_count`・`effect_count`（[通常デートのデータ](#通常デートのデータ)）。ID は knot の名前と同じにします。
   - 都市のデータファイルの `travel` の `events`：同じIDで、`placeId`（行く地点）、`category: "date"`、`titleJa`、`activityMinutes`。
-  - 行き先 `<旅行編>/romance/date_destinations.json` と背景・思い出 `<旅行編>/romance/presentation.json`（[デートで訪れる観光地](#デートで訪れる観光地)）。
+  - 行き先（`::: destination` の欄と、データファイルの `romance/date_destinations.json` の英語の名前と事実）と、背景 `<旅行編>/journey.data.json` の `romance/presentation.json`・思い出（`::: memory` の欄）（[デートで訪れる観光地](#デートで訪れる観光地)）。
 - 実在の旅行編の例：ミラノ編の `places/milano_roastery.ink` の `milano_cafe_01`、インド編の `places/gt_delhi_lodhi_garden.ink`。
 
 公開済みInkを編集・差し替えると途中セーブの指紋が変わり、過去のセーブや途中の会話が再開できなくなる場合があります。開発中は誤字修正や改稿のたびに旧セーブ再開用の旧稿を保存する必要はありません。現在のゲームが使っている脚本・データは誤って削除しないでください。安全に読めないデータは勝手に消さず、利用者が案内に従って消去し、最初から始められます。古い外部演出の行や脚本がなくなった場合は警告されます。`npm run content:check` は差分だけでなく全コンテンツの参照と分岐を検証し、ゲーム用データを生成します。
@@ -356,15 +411,15 @@ Dreamscapeの正式データは `content/` です（全旅行編で共有する�
 
 | 作るもの                       | 見本の例（`templates/sample_trip/` の中）                                                        | 正式な配置先                                              |
 | ------------------------------ | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
-| 観光地・画像・発見・資料       | `cities/mihon/mihon.data.json` の `tourism/catalog.json`（観光地・発見）, `journey.data.json` の `tourism/catalog.json`（画像） | `<旅行編>/cities/<都市>/<都市>.data.json` の `tourism/catalog.json` の `landmarks`・`clues`, `<旅行編>/journey.data.json` の `assets` |
+| 観光地・画像・発見・資料       | `cities/mihon/smp_mihon_clock_tower.ink` の `::: landmark`・`::: clue` の欄（案内の knot のすぐ上）, `cities/mihon/mihon.data.json` の `tourism/catalog.json`（英語の名前・発見の範囲と出典）, `journey.data.json` の `tourism/catalog.json`（画像） | 場面の knot のすぐ上の欄と、`<旅行編>/cities/<都市>/<都市>.data.json` の `tourism/catalog.json`（欄に書けない項目）、`<旅行編>/journey.data.json` の `assets` |
 | 3択（通常戦3問・フィナーレ5問。日本語だけ） | `cities/mihon/smp_mihon_clock_tower.ink` の対決の knot のクイズの欄（`::: quiz smp_mihon_clock_tower_q1` など）と、`cities/mihon/mihon.data.json` の `sources` | 対決の knot のクイズの欄と、`<旅行編>/cities/<都市>/<都市>.data.json`（か `journey.data.json`）の `sources`（問題IDごと） |
-| 敵と通常戦、矛盾追及、証拠連結 | `cities/mihon/mihon.data.json` の `battles/catalog.json`（特殊戦のクイズは `smp_mihon_market.ink`・`smp_mihon_library.ink` の対決の knot のクイズの欄に） | `<旅行編>/cities/<都市>/<都市>.data.json` の `battles/catalog.json` の `battles` |
+| 敵と通常戦、矛盾追及、証拠連結 | 対決の knot のすぐ上の `::: battle` の欄（特殊戦は `smp_mihon_market.ink`・`smp_mihon_library.ink`・`smp_mihon_coach_stop.ink`）, `cities/mihon/mihon.data.json` の `battles/catalog.json`（推理クイズの資料 `reasoning`） | 対決の knot のすぐ上の欄と、`<旅行編>/cities/<都市>/<都市>.data.json` の `battles/catalog.json`（`reasoning`） |
 | 敵の会話                       | `cities/mihon/smp_mihon_clock_tower.ink` の `smp_mihon_main_clock_tower`・`smp_mihon_finale_battle`, `cities/mihon/smp_mihon_market.ink` の `smp_mihon_special_b_market`, `cities/mihon/smp_mihon_library.ink` の `smp_mihon_special_c_library`（場所のファイルの knot） | `<旅行編>/cities/<都市>/`（1場面1ファイルの `stories/battles/` も使える） |
-| デート、行き先、背景           | `cities/mihon/mihon.data.json` の `romance/date_catalog.json`, `romance/date_destinations.json`, `journey.data.json` の `romance/presentation.json` | `<旅行編>/cities/<都市>/<都市>.data.json`（デートと行き先）と `<旅行編>/journey.data.json`（背景）の `romance/` の対応するカタログ |
+| デート、行き先、背景           | `cities/mihon/smp_mihon_clock_tower.ink` の `::: destination`・`::: date` の欄（デートの knot のすぐ上）, `cities/mihon/mihon.data.json` の `romance/date_destinations.json`（英語の名前と事実）, `journey.data.json` の `romance/presentation.json`（背景） | デートの knot のすぐ上の欄と、`<旅行編>/cities/<都市>/<都市>.data.json`（行き先の `nameEn`・`facts`）、`<旅行編>/journey.data.json` の `romance/presentation.json`（背景） |
 | デートの会話                   | `cities/mihon/smp_mihon_clock_tower.ink` の `smp_mihon_date_tower_square`（場所のファイルの knot） | `<旅行編>/cities/<都市>/`（1場面1ファイルの `stories/dates/` も使える） |
 | 観光案内                       | `cities/mihon/smp_mihon_clock_tower.ink` の `smp_mihon_clock_tower_guide`、`cities/mihon/smp_mihon_market.ink` の `smp_mihon_market_guide` | `<旅行編>/cities/<都市>/`（1場面1ファイルの `stories/tourism/` も使える） |
-| 都市・順路                     | `cities/mihon/mihon.data.json` の `city` と `progression/journey.json`      | `<旅行編>/cities/<都市>/<都市>.data.json` の `city` と `progression/journey.json` |
-| 道中交流と品物                 | `cities/mihon/mihon.data.json` の `encounters/catalog.json`（品物）, `cities/mihon/smp_mihon_clock_tower.ink` の `smp_mihon_bookmark_stall` | `<旅行編>/cities/<都市>/<都市>.data.json` の `encounters/catalog.json`, `<旅行編>/cities/<都市>/`（1場面1ファイルの `stories/encounters/` も使える） |
+| 都市・順路                     | `cities/mihon/mihon.data.json` の `city`, 観光地の欄の隣の `::: episode`、対決の欄の隣の `::: story_battle` | `<旅行編>/cities/<都市>/<都市>.data.json` の `city` と、台本の `::: episode`・`::: story_battle` の欄 |
+| 道中交流と品物                 | `cities/mihon/mihon.ink` の `::: item`・`::: person`・`::: word` の欄, `cities/mihon/smp_mihon_clock_tower.ink` の `smp_mihon_bookmark_stall` | 都市の台本 `<旅行編>/cities/<都市>/<都市>.ink` の欄, `<旅行編>/cities/<都市>/`（1場面1ファイルの `stories/encounters/` も使える） |
 
 デート専用の効果と思い出（`romance/effect_catalog.json` の固有effect、`romance/presentation.json` の `memories`）は見本にありません。効果の項目は共通の `content/romance/effect_catalog.json` と、テストの元データの告白が使う効果（`src/content/test-fixtures.ts` の `ONE_SCENE_CONFESSION_EFFECTS`）を参考にします。選択肢の札（`# profile:`・`# memory:`）で書くデートは、インド編の `romance/presentation.json` の `memories` と場所のファイル（例：`cities/delhi/gt_delhi_lodhi_garden.ink`）を参考にします（インド編に `effect_catalog.json` はありません）。
 

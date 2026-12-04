@@ -4,7 +4,57 @@ INCLUDE modules.ink
 // スカラ座の場所のファイル（2026-11-13 に1場面1ファイルから移した）。
 // 観光案内、特殊戦B、道中交流（推理クイズの後とデートの後の「喉飴を噛む人」）とデート。
 
-// 観光案内。tourism/catalog.json の guideStoryId がこの knot を指す。
+::: landmark la_scala_case
+name: スカラ座
+description: スカラ座の前に、売り物でも腰掛けでもない椅子が一脚ある。
+image_asset: la_scala_date_photo
+battle: milano_la_scala_b01
+clues: scala_ducal_fire scala_air_raid scala_reopening scala_mobile scala_box scala_light
+:::
+
+::: clue scala_ducal_fire
+landmark: la_scala_case
+kind: document
+title: 先代劇場の火災
+description: 1776年、火災で失われたのはスカラ座ではなく、その前にあったドゥカーレ劇場。スカラ座はその後に建設された。この写真に火災の様子は写っていない。
+:::
+
+::: clue scala_air_raid
+landmark: la_scala_case
+kind: document
+title: 空襲で傷ついた劇場
+description: 公式の劇場史には、1943年8月の空襲でスカラ座が大きな被害を受けたとある。現在の外観の写真は当時の被害を示すものではない。
+:::
+
+::: clue scala_reopening
+landmark: la_scala_case
+kind: document
+title: 再開の前と、再開の日
+description: 記録によると、スカラ座は1946年5月に演奏会とともに再開した。その正式な再開より前、戦災を受けた劇場での演奏では、観客が普通の椅子に座ったという。再開の記念公演とは別の出来事として読み分けたい。日付だけでは、建物が閉じた原因までは特定できない。
+:::
+
+::: clue scala_mobile
+landmark: la_scala_case
+kind: document
+title: 平土間の椅子
+description: 初期には平土間の椅子を動かせた。座りたい客は椅子を借り、床は舞踏会など別の用途にも使われた。
+:::
+
+::: clue scala_box
+landmark: la_scala_case
+kind: document
+title: 桟敷の内装
+description: 桟敷を所有する家族は、各々の好みで内装を選ぶことができた。
+:::
+
+::: clue scala_light
+landmark: la_scala_case
+kind: document
+title: 客席を照らす灯り
+description: 電灯の導入によって客席は明るく照らされた。資料は椅子の固定方法には触れない。
+:::
+
+// 観光案内。
 === la_scala_case_guide ===
 # scene: guide
 # background: milano_la_scala_date
@@ -16,7 +66,25 @@ INCLUDE modules.ink
 座らせてもらえない椅子。劇場の外にもあるんですね
 -> END
 
-// ───── 特殊戦B（矛盾追及）。battles/catalog.json の milano_la_scala_b01 の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。主張・追及は手伝いの knot milano_la_scala_b01_claim、milano_la_scala_b01_press（knot の名前＋_claim・_press）。
+::: story_battle milano_la_scala_b01
+title: 椅子にも身元がある
+description: スカラ座の前に、売り物でも腰掛けでもない椅子が一脚ある。
+action_label: スカラ座へ行く
+:::
+
+::: battle milano_la_scala_b01
+title: 椅子にも身元がある
+description: スカラ座の前に、売り物でも腰掛けでもない椅子が一脚ある。
+enemy_name: アダ
+enemy_title: 捨てる日の椅子職人
+enemy_description: 修理工房を閉じる朝、祖母の椅子を一脚だけ残したい。来歴より、決める理由が欲しい。
+quiz: milano_special_b_la_scala_quiz
+format: B
+landmark: la_scala_case
+background: milano_la_scala_date
+:::
+
+// ───── 特殊戦B（矛盾追及）。1本の流れ（「::: quiz」の欄でクイズ）。主張・追及は手伝いの knot milano_la_scala_b01_claim、milano_la_scala_b01_press（knot の名前＋_claim・_press）。
 === milano_la_scala_b01 ===
 # scene: battle
 # background: milano_la_scala_date
@@ -215,7 +283,35 @@ wrong: 桟敷の競売や別の稽古場の建設は、この演奏に関する�
     二人は同時に抗議した。飴が頬の同じ側でふくらんだ。
     -> END
 
-// デート（本筋）。romance/date_catalog.json の milano_la_scala_date_01 の storyId がこの knot を指す。
+::: destination milano_la_scala
+name: スカラ座
+description: 開演を待つ人の流れを見ながら、舞台に立つことや言葉を交わす。
+background: milano_la_scala_date
+:::
+
+::: date milano_la_scala_date_01
+kind: normal
+destination: milano_la_scala
+title: 故意のアンコール
+description: スカラ座前で、彼女は子供の頃に言えなかった台詞を練習する。
+min_romance_stage: 1
+min_affection: 0
+when: episode milano_galleria_episode
+allow_after_ending: true
+reward_only_once: true
+background: milano_la_scala_date
+repeatable: false
+needs_deferred: false
+choice_count: 2
+effect_count: 2
+:::
+
+::: memory sound_memory_la_scala_date_01
+title: 故意のアンコール
+description: 自分の番を最後まで待った。
+:::
+
+// デート（本筋）。
 // 恋愛の選択は、選択肢のすぐ下の # profile:（と # memory:）。もとの 1場面1ファイルの # effect: と同じ噛み合いと思い出。
 === milano_la_scala_date_01 ===
 # scene: date

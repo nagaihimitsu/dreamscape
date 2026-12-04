@@ -78,7 +78,8 @@ function condTexts(line: string): string[] {
 
 /**
  * Read a place file: its top, its knots with their heads, choices, targets and conds. Returns the
- * source with the head tags blanked (what content:build compiles). Throws, with the line, for a
+ * source with the head tags blanked (what content:build compiles); a file with nothing but comments (and registration
+ * blocks, blanked before) has no knot. Throws, with the line, for a
  * file that does not start with the two lines, a VAR, a head tag outside a head (`# then:` may
  * also follow a choice), an effect tag on a line that does not follow a choice (A7), and a
  * stitch right after a head.
@@ -88,6 +89,8 @@ export function readPlaceFile(storyId: string, raw: string): PlaceFile {
   const code = withoutComments(raw).split("\n");
   const at = (index: number) => `line ${index + 1}`;
   const meaningful = code.map((line, index) => ({ line: line.trim(), index })).filter((item) => item.line);
+  // A file of registration blocks only (cities/<city>/<city>.ink, journey.ink; docs/16 stage 4c-2): no scene, no top.
+  if (!meaningful.length) return { storyId, knots: [], source: raw };
   if (meaningful[0]?.line !== PLACE_TOP[0] || meaningful[1]?.line !== PLACE_TOP[1])
     throw new Error(`A place file starts with the two lines "${PLACE_TOP[0]}" and "${PLACE_TOP[1]}" (the game starts each scene's knot by name; ` +
       `to preview one in Inky, change -> DONE to -> <knot> for a moment)`);

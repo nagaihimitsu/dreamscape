@@ -5,6 +5,35 @@ INCLUDE modules.ink
 // 遠足の子は、展示室の前で先生とクラスが待っている所まで付き添うだけにする（知らない子を連れ回さない）。
 // ミイラの展示室が何階にあるかは書かない（2017年に地下の展示室へ移ったが、2020年8月の浸水で上の階へ移され、今の階は確かめられていない。2026-11-15）。
 
+::: destination jaipur_albert_hall
+name: アルバート・ホール博物館
+description: ラームニワース庭園内の博物館。
+background: gt_bg_jaipur_albert_hall
+:::
+
+::: date gt_jaipur_date_albert_hall
+kind: normal
+title: ミイラより鳩
+description: 鳩だらけの広場と、博物館のミイラ。遠足で一人取り残された女の子に出会う。
+clear_title: エーク、ドー、ティーン
+clear_description: 鳩だらけの広場で遠足からはぐれた女の子と、三つ数えてミイラの展示室へ入った。怖いと言えた八歳は、先生に「見た！」と自慢しに走っていった。
+min_romance_stage: 1
+destination: jaipur_albert_hall
+reward_only_once: true
+background: gt_bg_jaipur_albert_hall
+min_affection: 0
+repeatable: false
+needs_deferred: false
+choice_count: 2
+effect_count: 2
+allow_after_ending: true
+:::
+
+::: memory gt_jaipur_date_albert_hall_memory
+title: ミイラより鳩
+description: トゥトゥに会いに行った階段と、怖いと言えた女の子。広場を埋める鳩。
+:::
+
 // 【3】
 === gt_jaipur_date_albert_hall ===
 # scene: date

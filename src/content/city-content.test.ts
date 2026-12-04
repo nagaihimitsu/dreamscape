@@ -49,8 +49,9 @@ describe("Milan city content", () => {
       (episode) => episode.cityId === cityData.id && episode.kind !== "city_finale",
     );
     expect(stops).toHaveLength(4);
-    expect(stops.map((episode) => episode.landmarkId)).toEqual([
-      "duomo_milano", "galleria_vittorio_emanuele_ii", "last_supper", "castello_sforzesco",
+    // In the order the entries are written (docs/16 stage 4c-2).
+    expect(stops.map((episode) => episode.landmarkId).sort()).toEqual([
+      "castello_sforzesco", "duomo_milano", "galleria_vittorio_emanuele_ii", "last_supper",
     ]);
     // Milan's special battles only: other journeys (e.g. one made by journey:new --with-optional) have their own.
     const specialStops = result.journey.storyBattles.flatMap((entry) => {
@@ -60,7 +61,7 @@ describe("Milan city content", () => {
       expect(result.quizzes[battle.quizId].questions).toHaveLength(3);
       return battle.landmarkId;
     });
-    expect(specialStops).toEqual(["la_scala_case", "brera_case"]);
+    expect(specialStops.sort()).toEqual(["brera_case", "la_scala_case"]);
     expect(new Set([...stops.map((episode) => episode.landmarkId), ...specialStops]).size).toBe(6);
     const normalQuestions = stops.flatMap((episode) => {
       const battle = result.battles.find(
@@ -132,19 +133,21 @@ describe("Milan city content", () => {
     expect(stops.every((episode) => episode.requiredEpisodeIds.length === 0)).toBe(true);
     expect(() => check(journey)).not.toThrow();
     const valid = milanJourney();
-    valid.episodes.at(-1)!.requiredEpisodeIds = [valid.episodes.at(-2)!.id];
+    valid.episodes.find((episode) => episode.kind === "city_finale")!.requiredEpisodeIds = [stops[0].id];
     expect(() => check(valid)).toThrow(
       "require every sightseeing episode",
     );
   });
 
-  it("rejects a circular route", async () => {
-    await changeCatalogEntry(fixture, "progression/journey.json", "episodes", "milano_galleria_episode", (episode: { requiredEpisodeIds: string[] }) => {
-      episode.requiredEpisodeIds = ["milano_last_supper_episode"];
-    });
-    await expect(buildContent(fixture, false)).rejects.toThrow(
-      "unordered episode prerequisite",
-    );
+  it("rejects a circular route", () => {
+    // Two stops that wait for each other (the order the episodes are written in is no route). A build meets the city's
+    // clear check first ("No way to clear city"), so the route check is called here by itself.
+    const journey = milanJourney();
+    const [first, second] = journey.episodes.filter((episode) => episode.kind !== "city_finale");
+    first.requiredEpisodeIds = [second.id];
+    second.requiredEpisodeIds = [first.id];
+    expect(() => validateJourney(journey, cityData, tourismCatalogSchema.parse(tourismData).landmarks,
+      battleCatalogSchema.parse(battleData).battles)).toThrow("Unknown or circular episode prerequisite");
   });
 
   it("validates different relationship-aware epilogues without making anyone a couple", async () => {

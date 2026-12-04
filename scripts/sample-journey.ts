@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { SAMPLE_JOURNEY_DIRECTORY } from "./content-layout";
 import { listFiles } from "./content-sources";
+import { blockFieldName, registrationKind, type RegistrationKind } from "./registration-blocks";
 
 // The sample journey (authoring/templates/sample_trip/) as data: its README's
 // lists (required files, optional parts), the minimal subset without the
@@ -24,6 +25,11 @@ export type SampleReadme = {
   /** The required files and data file sections, their role and the error without them. */
   core: { file: string; role: string; error: string }[];
   optional: SampleOptionalPart[];
+  /**
+   * The data file sections that hold only entries of optional parts, of more than one part (the special battles' `reasoning`):
+   * each part takes out its own entries, and the section goes when nothing is left (withoutOptionalParts).
+   */
+  shared: string[];
 };
 
 /** A README entry as a file and, for a data file's section, the section (a catalog kind for a part of `catalogs`). */
@@ -79,7 +85,9 @@ export function parseSampleReadme(text: string): SampleReadme {
   const ticks = (line: string) => [...line.matchAll(/`([^`]+)`/gu)].map((match) => match[1]);
   const core: SampleReadme["core"] = [];
   const optional: SampleOptionalPart[] = [];
+  const shared: string[] = [];
   for (const line of text.split("\n")) {
+    if (line.startsWith("- 任意の部分の項目だけの欄：")) shared.push(...ticks(line).filter((tick) => tick.includes("#")));
     const row = /^\| `([^`]+)` \| (.+?) \| `([^`]+)` \|$/u.exec(line);
     if (row) core.push({ file: row[1], role: row[2], error: row[3] });
     const heading = /^### (.+)$/u.exec(line);
@@ -88,7 +96,7 @@ export function parseSampleReadme(text: string): SampleReadme {
     // Only IDs: the notes after the list quote tags and file names too (`# likes:`, `progression/story.json`).
     if (line.startsWith("- 項目のID：")) optional.at(-1)?.ids.push(...ticks(line).filter((tick) => /^[a-z][a-z0-9_]*$/u.test(tick)));
   }
-  return { core, optional: optional.filter((part) => part.files.length) };
+  return { core, optional: optional.filter((part) => part.files.length), shared };
 }
 
 /** Remove an optional part's entries from a JSON value: array elements naming one of `ids`, those strings, and those record keys. */
@@ -107,32 +115,79 @@ export const jsonText = (value: unknown) => `${JSON.stringify(value, null, 2)}\n
 /**
  * The sample without its optional parts: their files left out, their entries
  * removed from the other JSON files (rewritten as jsonText; other files keep
- * their bytes). Files are keyed by their path inside the sample folder.
+ * their bytes) and from the Ink files (withoutKnots), and the shared sections (SampleReadme.shared) left with nothing
+ * removed. Files are keyed by their path inside the sample folder.
  */
 export function withoutOptionalParts<T extends Buffer | null>(files: ReadonlyMap<string, T>, readme: SampleReadme): Map<string, T> {
   const ids = new Set(readme.optional.flatMap((part) => part.ids));
-  return new Map([...withoutEntries(files, readme.optional.flatMap((part) => part.files))].map(([file, bytes]): [string, T] =>
+  const kept = new Map([...withoutEntries(files, readme.optional.flatMap((part) => part.files))].map(([file, bytes]): [string, T] =>
     [file, (bytes && file.endsWith(".json") ? Buffer.from(jsonText(withoutIds(JSON.parse(bytes.toString("utf8")), ids)))
       : bytes && file.endsWith(".ink") ? Buffer.from(withoutKnots(bytes.toString("utf8"), ids)) : bytes) as T]));
+  const empty = (value: unknown) => isObjectValue(value) && Object.entries(value).every(([key, item]) =>
+    key === "schemaVersion" || (Array.isArray(item) ? !item.length : isObjectValue(item) && !Object.keys(item).length));
+  const left = readme.shared.filter((entry) => {
+    const { file, section } = sampleEntry(entry);
+    const bytes = kept.get(file);
+    if (!bytes || section === undefined) return false;
+    const data = JSON.parse(bytes.toString("utf8")) as Record<string, unknown>;
+    return empty(section.includes("/") && isObjectValue(data.catalogs) ? data.catalogs[section] : data[section]);
+  });
+  return withoutEntries(kept, left);
 }
 
 /**
  * A place file or a posts file without the knots and stitches an optional part names (a posts file's comment is a stitch
  * named by the person who writes it), and without the lines that name them (their calls, `# speaker:`, `# likes:`).
+ * A registration block (`::: <kind> <ID>` to `:::`) loses what a JSON entry loses in withoutIds: the block goes whole
+ * when its ID or a one-ID field names one, a list of IDs loses the named IDs, and a condition line naming one goes.
  */
 function withoutKnots(source: string, ids: ReadonlySet<string>): string {
   const kept: string[] = [];
   let knotDropped = false;
   let stitchDropped = false;
+  const names = (line: string) => [...ids].some((id) => new RegExp(`\\b${id}\\b`, "u").test(line));
+  // The registration block being read: its kind and lines.
+  let block: { kind: RegistrationKind; id: string; lines: string[] } | undefined;
   for (const line of source.split("\n")) {
+    const opening = /^\s*:::\s*([a-z_]+)\s+(\S+)\s*$/u.exec(line);
+    const kind = opening && !block ? registrationKind(opening[1]) : undefined;
+    if (kind) {
+      // A block is written between knots, above its scene's: the knot before it (dropped or not) has ended.
+      [knotDropped, stitchDropped] = [false, false];
+      block = { kind, id: opening![2], lines: [line] };
+      continue;
+    }
+    if (block) {
+      block.lines.push(line);
+      if (!/^\s*:::\s*$/u.test(line)) continue;
+      if (!knotDropped && !stitchDropped) kept.push(...withoutBlockIds(block, ids));
+      block = undefined;
+      continue;
+    }
     const knot = /^\s*={2,}\s*([A-Za-z_][A-Za-z0-9_]*)/u.exec(line);
     const stitch = knot ? null : /^\s*=(?!=)\s*([A-Za-z_][A-Za-z0-9_]*)\s*$/u.exec(line);
     if (knot) [knotDropped, stitchDropped] = [ids.has(knot[1]), false];
     else if (stitch) stitchDropped = ids.has(stitch[1]);
-    if (knotDropped || stitchDropped || [...ids].some((id) => new RegExp(`\\b${id}\\b`, "u").test(line))) continue;
+    if (knotDropped || stitchDropped || names(line)) continue;
     kept.push(line);
   }
   return kept.join("\n");
+}
+
+/** A registration block's lines without the IDs (see withoutKnots); none when the block goes. */
+function withoutBlockIds(block: { kind: RegistrationKind; id: string; lines: string[] }, ids: ReadonlySet<string>): string[] {
+  if (ids.has(block.id)) return [];
+  const lines: string[] = [];
+  for (const line of block.lines) {
+    const field = /^(\s*)([a-z_]+):\s*(.*)$/u.exec(line);
+    const type = field && block.kind.fields.find((item) => blockFieldName(item.key) === field[2])?.type;
+    const value = field?.[3].trim() ?? "";
+    if (type === "ids") lines.push(`${field![1]}${field![2]}: ${value.split(/\s+/u).filter((id) => id && !ids.has(id)).join(" ")}`.trimEnd());
+    else if (type === "text" && ids.has(value)) return [];
+    else if ((type === "when" || type === "until") && [...ids].some((id) => new RegExp(`\\b${id}\\b`, "u").test(value))) continue;
+    else lines.push(line);
+  }
+  return lines;
 }
 
 /** The sample folder's files (path inside it → bytes) without its README, and the README's lists. */
@@ -178,18 +233,32 @@ function inkEnglish(line: string): string | undefined {
  * label (見本, Mihon), except shared phrasing (sharedTextKeys); of
  * Ink, every line with Japanese of 8 or more characters (trimmed; of a choice, its words) and the
  * English of every line with 3 or more English words (inkEnglish), except
- * `//` comments, which explain the rules of the script and may stay.
+ * `//` comments, which explain the rules of the script and may stay; of a registration block in Ink, its values as the
+ * strings of JSON.
  */
 export function sampleTextsOf(file: string, text: string): string[] {
   const kept = (value: string) => sampleLabel.test(value) || (japanese.test(value) && [...value].length >= 8);
-  if (file.endsWith(".ink"))
+  if (file.endsWith(".ink")) {
+    // A registration block's values are read as a JSON entry's strings (its names and IDs are no text).
+    let inBlock = false;
     return text.split("\n").map((line) => line.trim()).filter((line) => !line.startsWith("//")).flatMap((line) => {
+      const opening = /^:::\s*([a-z_]+)\s+\S+$/u.exec(line);
+      if (!inBlock && opening && registrationKind(opening[1])) {
+        inBlock = true;
+        return [];
+      }
+      if (inBlock) {
+        if (/^:::$/u.test(line)) inBlock = false;
+        const value = /^[a-z_]+:\s*(.*)$/u.exec(line)?.[1] ?? "";
+        return kept(value) ? [value] : [];
+      }
       const words = choiceWords(line) ?? line;
       return [
         ...(japanese.test(words) && [...words].length >= 8 ? [words] : []),
         ...(inkEnglish(line) !== undefined ? [inkEnglish(line)!] : []),
       ];
     });
+  }
   if (!file.endsWith(".json")) return [];
   const texts: string[] = [];
   const visit = (value: unknown) => {

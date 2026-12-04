@@ -1,6 +1,29 @@
 INCLUDE modules.ink
 -> DONE
 
+::: destination cairo_sound_and_light
+name: ピラミッドの音と光のショー
+description: 夜のギザで、ピラミッドとスフィンクスを光で照らすショー。スフィンクスが語り手になり、言葉は10の言語から選べる。
+background: eg_bg_cairo_sound_and_light
+:::
+
+::: date eg_cairo_date_sound_and_light
+kind: normal
+title: スフィンクスの答え
+description: 夜の台地のふもとで、光がスフィンクスの顔を照らす。このショーの語り手は、スフィンクスだという。
+clear_title: 鼻をさがす光
+clear_description: ショーのスフィンクスは、隣の席のサルマの質問に答えなかった。代わりに答えたのは、座席の後ろの{heroine_name}だった。
+destination: cairo_sound_and_light
+background: eg_bg_cairo_sound_and_light
+choice_count: 2
+effect_count: 2
+:::
+
+::: memory eg_cairo_date_sound_and_light_memory
+title: スフィンクスの答え
+description: 夜の台地のショーで、隣の席のサルマがスフィンクスに質問をした。鼻はどこ？　答えたのは、座席の後ろの{heroine_name}だった。
+:::
+
 // ピラミッドの音と光のショーのデート（2026-11-30 作り直し。W3）。地図にない場所 cairo_sound_and_light は、このデートだけ（設計 5章）。
 // 地図に出るのは夜、スフィンクスの本筋を終えた後（頭の # when:）。昼のまどろみで声を聞いた後の夜、という前提で書く（夢だったかは言わない）。
 // 芯：ショーそのものを体験として書く（冷えた客席・台地に響く低い声・光がピラミッドをなめる・後ろの列の別の言葉のささやき・隣の客）。

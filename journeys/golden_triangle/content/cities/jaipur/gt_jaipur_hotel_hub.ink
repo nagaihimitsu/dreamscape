@@ -3,7 +3,7 @@ INCLUDE modules.ink
 
 // 宿の場所のファイル：到着とエピローグ（2026-11-10 に新しい書き方へ形を移した）
 
-// 到着。cities/<都市>.json の arrivalStoryId がこの knot を指す。
+// 到着。cities/<都市>/<都市>.data.json の city の arrivalStoryId がこの knot を指す。
 === gt_jaipur_arrival ===
 # scene: arrival
 # background: gt_bg_jaipur_hotel_window
@@ -64,7 +64,7 @@ INCLUDE modules.ink
 ……今度は、行きたい所、わたしからも言うね
 -> END
 
-// エピローグ。progression/journey.json のフィナーレの epilogueStoryId がこの knot を指す。
+// エピローグ。フィナーレのエピソードの欄の epilogue_story がこの knot を指す。
 === gt_jaipur_epilogue ===
 # scene: epilogue
 # person: gt_kamla

@@ -2,312 +2,250 @@
   "schemaVersion": 1,
   "lines": [
     {
-      "who": "narrator",
       "ja": "アクバル廟から少し離れた所に、赤い砂岩の四角い建物が、芝生の真ん中に静かに建っていた。",
       "en": "A little way from Akbar's Tomb, a square red sandstone building stood quietly in the middle of a lawn."
     },
     {
-      "who": "narrator",
       "ja": "マリアム・ウッザマーニーの墓廟。訪れる人は、ずっと少ない。",
       "en": "It was the Tomb of Mariam-uz-Zamani. Far fewer people visit it."
     },
     {
-      "who": "narrator",
       "ja": "木陰で、ピクニックの家族が弁当を広げていた。父親が、子どもたちに得意げに説明している。",
       "en": "In the shade, a family was having a picnic and opening their lunch boxes. The father was proudly explaining things to his children."
     },
     {
-      "who": "gt_agra_mariam_father",
       "ja": "ここはな、ジョーダー・バーイーの墓だ。映画で見ただろう。アクバルの、いちばん有名な妃だ",
       "en": "This is the tomb of Jodha Bai. You saw it in the movie, right? She was Akbar's most famous queen."
     },
     {
-      "who": "gt_agra_mariam_daughter",
       "ja": "パパ、違う。ジョーダー・バーイーって名前、当時の記録には出てこないんだって。ほら、ここに書いてある",
       "en": "Dad, no. They say the name Jodha Bai doesn't appear in the records of that time. Look, it says so right here."
     },
     {
-      "who": "narrator",
       "ja": "十五、六の娘が携帯を突きつける。父親は画面を見ようともしない。",
       "en": "The daughter, fifteen or sixteen, thrust her phone forward. Her father didn't even try to look at the screen."
     },
     {
-      "who": "gt_agra_mariam_father",
       "ja": "映画の方が正しいんだ",
       "en": "The movie is more right."
     },
     {
-      "who": "narrator",
       "ja": "母親は笑って、揚げ菓子を配っている。祖母は黙って、それを受け取った。",
       "en": "Her mother laughed and passed around fried sweets. Her grandmother took one without a word."
     },
     {
-      "who": "heroine",
       "ja": "名前が、違うの？　お墓の人の？",
       "en": "The name is different? The name of the person in the tomb?"
     },
     {
-      "who": "gt_agra_mariam_daughter",
       "ja": "そう。ここに眠ってるのは、アンベールの王さまの娘なの。ジャイプールのそばの、山の上のお城",
       "en": "Yes. The person sleeping here was the daughter of the king of Amber. Amber is a fort on a hill near Jaipur."
     },
     {
-      "who": "gt_agra_mariam_daughter",
       "ja": "アクバルと結婚して、跡継ぎの皇子を産んで、『時代のマリアム』って称号をもらった人",
       "en": "She married Akbar, gave birth to the prince who would be the heir, and was given the title “Mariam of the Age.”"
     },
     {
-      "who": "narrator",
       "ja": "娘は、画面を父親の方へ向け直した。",
       "en": "The daughter turned the screen back toward her father."
     },
     {
-      "who": "heroine",
       "ja": "アンベール……。わたしたち、これから行く所だ。この人の、生まれた所なんだね",
       "en": "Amber... That's where we're going next. So it's where she was born."
     },
     {
-      "who": "heroine",
       "ja": "ねえ。もし死んだ後で、自分が違う名前で呼ばれるようになって、みんながそっちの名前で覚えちゃったら、どうする？",
       "en": "Hey. If after you died, people started calling you by a different name, and everyone remembered you by that name, what would you do?"
     },
     {
-      "who": "choice",
       "ja": "「訂正して回る」",
       "en": "“I'd go around correcting people.”"
     },
     {
-      "who": "heroine",
       "ja": "みんなに、訂正して回るの？　それは、さすがに疲れそう",
       "en": "Go around correcting everyone? That sounds really tiring."
     },
     {
-      "who": "heroine",
       "ja": "一人ずつ？　世界中の人に？　でも、ちょっと分かる。わたしも、たぶん回る",
       "en": "One by one? People all over the world? But I kind of get it. I'd probably go around too."
     },
     {
-      "who": "choice",
       "ja": "「新しい名前の方が、気に入るかもしれない」",
       "en": "“Maybe I'd like the new name better.”"
     },
     {
-      "who": "heroine",
       "ja": "それは、本人が言うことだと思う。……本人は、もう何も言えないのに",
       "en": "I think that's for the person to say. ...And she can't say anything anymore."
     },
     {
-      "who": "heroine",
       "ja": "気に入る？　そっか、そういう人もいるかもね。映画の名前、きれいだし",
       "en": "Like it? I guess some people might. The movie's name is pretty."
     },
     {
-      "who": "choice",
       "ja": "「呼ぶ人が覚えていれば、それでいい」",
       "en": "“It's fine if the people who call you remember.”"
     },
     {
-      "who": "heroine",
       "ja": "……それ、ちょっとさみしくない？　覚えてる人が、いなくなったら",
       "en": "...Isn't that a little sad? What if the people who remember are gone?"
     },
     {
-      "who": "heroine",
       "ja": "呼ぶ人、か。うん。ちゃんと呼んでくれる人が一人いたら、それでいいのかも",
       "en": "The people who call you. Yeah. Maybe it's enough if there's one person who calls you properly."
     },
     {
-      "who": "narrator",
       "ja": "墓廟の入口に、見覚えのあるクリップボードがあった。",
       "en": "At the entrance of the tomb, there was a clipboard you recognized."
     },
     {
-      "who": "narrator",
       "ja": "白髪をきっちりまとめた女性が、ピクニックの父親に、静かに一枚の紙を差し出している。",
       "en": "A woman with neatly tied white hair was quietly handing a sheet of paper to the picnic father."
     },
     {
-      "who": "heroine",
       "ja": "ヴィムラー先生！",
       "en": "Ms. Vimla!"
     },
     {
-      "who": "narrator",
       "ja": "イティマード・ウッダウラ廟で、盛った請願書に署名を集めていた、元ヒンディー語の教師だ。",
       "en": "She was the former Hindi teacher who had been collecting signatures at Itimad-ud-Daulah's Tomb for a petition that exaggerated."
     },
     {
-      "who": "gt_vimla",
       "ja": "あら。署名の前に読む人ね。……今度の請願書は、これ",
       "en": "Oh. The person who reads before signing. ...This time, the petition is this one."
     },
     {
-      "who": "gt_vimla",
       "ja": "案内やガイドの説明で、この方を正しい名前で呼んでほしい、という内容",
       "en": "It asks that guides and information signs call this lady by her proper name."
     },
     {
-      "who": "narrator",
       "ja": "紙には、小さな字で、三行だけ書いてあった。確かめられることだけを、確かめられる言葉で。大きな字は、どこにもない。",
       "en": "On the paper, only three lines were written, in small letters. Only things that can be checked, in words that can be checked. There were no big letters anywhere."
     },
     {
-      "who": "gt_vimla",
       "ja": "あなたに赤ペンを入れられてから、大きな字はやめたの。……署名は、まだ七人だけど",
       "en": "Since you marked me with a red pen, I stopped using big letters. ...I only have seven signatures so far."
     },
     {
-      "who": "narrator",
       "ja": "署名を終えた父親が、ばつが悪そうに家族の方へ戻っていった。娘が、勝ち誇った顔をしている。",
       "en": "The father, done signing, went back to his family looking embarrassed. His daughter had a triumphant look."
     },
     {
-      "who": "heroine",
       "ja": "先生は、どうして、お墓の名前にこだわるんですか？",
       "en": "Ms. Vimla, why do you care so much about the name on the tomb?"
     },
     {
-      "who": "narrator",
       "ja": "ヴィムラーは、少しのあいだ、墓廟の赤い壁を見上げていた。",
       "en": "Vimla looked up at the red wall of the tomb for a moment."
     },
     {
-      "who": "gt_vimla",
       "ja": "嫁いだ家で、三十年、『バフー』と呼ばれたの。嫁、という意味",
       "en": "In the house I married into, for thirty years, I was called “Bahu.” It means daughter-in-law."
     },
     {
-      "who": "gt_vimla",
       "ja": "夫の母も、夫の弟も、近所の人も。わたしの名前を呼んだのは、学校の書類と、夫のお葬式の日の役所の人だけ",
       "en": "My husband's mother, my husband's brother, the neighbors. The only people who said my name were the school papers and the officer on the day of my husband's funeral."
     },
     {
-      "who": "gt_vimla",
       "ja": "死んだ後に付いた名前で、今も呼ばれ続けるのは、かわいそうでしょう。……せめて、お墓くらいは",
       "en": "It's sad to be called by a name given after you die, even now. ...At least at her grave, let it be right."
     },
     {
-      "who": "heroine",
       "ja": "名前って、呼んでもらえないと、なくなっちゃうみたいですね。……ヴィムラー先生。ヴィムラー先生",
       "en": "A name seems to disappear if no one calls it. ...Ms. Vimla. Ms. Vimla."
     },
     {
-      "who": "gt_vimla",
       "ja": "二回も呼ばなくていいの",
       "en": "You don't need to say it twice."
     },
     {
-      "who": "narrator",
       "ja": "そう言いながら、ヴィムラーは、少しも嫌そうではなかった。",
       "en": "Even as she said it, Vimla didn't seem bothered at all."
     },
     {
-      "who": "narrator",
       "ja": "ヴィムラーはクリップボードを抱え直して、次に来る人を待ちに、入口へ戻っていった。",
       "en": "Vimla held the clipboard again and went back to the entrance to wait for the next visitor."
     },
     {
-      "who": "narrator",
       "ja": "言い合う父と娘の横で、それまで黙っていた祖母が、ゆっくり口を開いた。娘が英語に訳してくれる。",
       "en": "Beside the arguing father and daughter, the grandmother, who had been silent, slowly began to speak. The daughter translated into English."
     },
     {
-      "who": "gt_agra_mariam_daughter",
       "ja": "おばあちゃんが言ってる",
       "en": "Grandma says this."
     },
     {
-      "who": "gt_agra_mariam_daughter",
       "ja": "名前なんてどうでもいい、って男の人は言うけど、それは、ずっと自分の名前で呼ばれてきた人の言い方だって",
       "en": "Men say a name doesn't matter, but that's what you say when you've always been called by your own name."
     },
     {
-      "who": "gt_agra_mariam_daughter",
       "ja": "おばあちゃんは、結婚してから、ずっと『誰々の嫁』『誰々の母』だったから。……初めて聞いた、そんな話",
       "en": "Since she married, Grandma has always been “someone's wife” or “someone's mother.” ...I never heard this before."
     },
     {
-      "who": "narrator",
       "ja": "父親が、弁当箱のふたを持ったまま、黙りこんだ。祖母は涼しい顔で、揚げ菓子をもう一つ取った。",
       "en": "The father went quiet, still holding the lid of the lunch box. The grandmother calmly took another fried sweet."
     },
     {
-      "who": "heroine",
       "ja": "死んだ後に付いた名前で、ずっと呼ばれるのって、どんな気持ちなんだろう。本人は、もう何も言えないのに",
       "en": "What does it feel like to be called by a name given after you die? And she can't say anything anymore."
     },
     {
-      "who": "narrator",
       "ja": "墓廟の裏手は、ひっそりしていた。この建物は、イギリスの時代には、政府の印刷所として使われていたこともあるという。",
       "en": "It was quiet behind the tomb. They say this building was once used as a government printing press in British times."
     },
     {
-      "who": "heroine",
       "ja": "お墓で、印刷。この人、本当にいろんな呼ばれ方と、使われ方をしてきたんだね",
       "en": "A printing press in a tomb. This lady has been called so many names and used in so many ways."
     },
     {
-      "who": "narrator",
       "ja": "彼女は芝生の端で立ち止まり、少し迷うように、こちらを見た。",
       "en": "She stopped at the edge of the lawn and looked at you, as if unsure."
     },
     {
-      "who": "heroine",
       "ja": "ねえ。わたし、いつもの呼び方で呼んでるでしょ。最初に、そう呼んでいいか、ちゃんと聞いたっけ",
       "en": "Hey. I always call you the way I do, right? Did I ever ask first if I could?"
     },
     {
-      "who": "choice",
       "ja": "「そのままがいい」",
       "en": "“Keep it as it is.”"
     },
     {
-      "who": "heroine",
       "ja": "……そっか。うん、そのままにするね",
       "en": "...Okay. Yeah, I'll keep it as it is."
     },
     {
-      "who": "narrator",
       "ja": "彼女はうなずいたが、ほんの少しだけ、何か言い足りない顔をしていた。",
       "en": "She nodded, but she looked like she wanted to say a little more."
     },
     {
-      "who": "heroine",
       "ja": "よかった。わたしも、気に入ってるから。呼ぶたびに、ちょっとだけ",
       "en": "Good. I like it too. A little, every time I say it."
     },
     {
-      "who": "choice",
       "ja": "「好きに呼んで」",
       "en": "“Call me whatever you like.”"
     },
     {
-      "who": "heroine",
       "ja": "好きに、が一番困るんだけど。本当に困る。ちゃんと答えてほしかったな",
       "en": "“Whatever you like” is the hardest one. It really is. I wish you'd given me a real answer."
     },
     {
-      "who": "heroine",
       "ja": "好きに、が一番困るんだよ。じゃあ、そのままにする。好きで、呼んでるから",
       "en": "“Whatever you like” is the hardest one. Okay, then I'll keep it as it is. I call you that because I like it."
     },
     {
-      "who": "choice",
       "ja": "「君は、どう呼ばれたい？」",
       "en": "“How do you want to be called?”"
     },
     {
-      "who": "heroine",
       "ja": "え……わたし？　急に聞かれても。考えとく",
       "en": "Eh... me? You ask so suddenly. I'll think about it."
     },
     {
-      "who": "heroine",
       "ja": "わたし？　聞かれると思わなかった",
       "en": "Me? I didn't think you'd ask."
     },
     {
-      "who": "heroine",
       "ja": "名前で。今みたいに。それで十分。ちゃんと、わたしの名前だから",
       "en": "By my name. Like now. That's enough. It's really my name."
     },
@@ -316,32 +254,26 @@
       "en": "Read everything first, then sign"
     },
     {
-      "who": "gt_vimla",
       "ja": "あなたも読むのね。二人そろって。……いい旅の仕方だわ",
       "en": "You read too. Both of you. ...That's a good way to travel."
     },
     {
-      "who": "choice",
       "ja": "すぐに署名する",
       "en": "Sign right away"
     },
     {
-      "who": "gt_vimla",
       "ja": "読みなさい。署名は、読んでから",
       "en": "Read it. Sign after you read."
     },
     {
-      "who": "narrator",
       "ja": "ペンを取り上げられた。三行を読み終えるまで、返してもらえなかった。",
       "en": "She took the pen away. You didn't get it back until you finished the three lines."
     },
     {
-      "who": "choice",
       "ja": "「君に、先に読んでもらおう」",
       "en": "“Let's have you read it first.”"
     },
     {
-      "who": "heroine",
       "ja": "うん。読む。三行とも、本当のことだけ。今度は、線を引くところがない",
       "en": "Yeah. I'll read it. All three lines are only true things. This time, there's nothing to cross out."
     },
@@ -376,6 +308,30 @@
     {
       "ja": "「名前で。今みたいに」",
       "en": "“By my name. Like now.”"
+    },
+    {
+      "ja": "マリアム・ウッザマーニー廟",
+      "en": "Tomb of Mariam-uz-Zamani"
+    },
+    {
+      "ja": "アクバルの王妃、ジャハーンギールの母とされる女性の墓廟。",
+      "en": "The tomb of a woman who was a queen of Akbar and is said to be the mother of Jahangir."
+    },
+    {
+      "ja": "死んだ後に付いた名前で、今も呼ばれる妃の墓を歩く。",
+      "en": "You walk through the tomb of a queen who is still called by a name given after her death."
+    },
+    {
+      "ja": "呼び方の話",
+      "en": "About What You Call Each Other"
+    },
+    {
+      "ja": "死んだ後に付いた名前で呼ばれてきた妃の墓を歩いた。帰り道、二人がお互いをどう呼ぶかの話になった。",
+      "en": "You walked through the tomb of a queen who has been called by a name given after her death. On the way back, you talked about what the two of you call each other."
+    },
+    {
+      "ja": "違う名前で呼ばれ続けた人の墓の前で、お互いの呼び方を確かめた。",
+      "en": "In front of the grave of someone who was called by other names, you checked what you call each other."
     }
   ]
 }

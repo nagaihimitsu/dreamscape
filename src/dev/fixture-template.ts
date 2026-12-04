@@ -107,13 +107,14 @@ function templateOf(content: DebugTemplateContent, journey: Journey, cityId: str
   const battleOf = (id: string) => content.battles.find((item) => item.id === id);
   const walkRoute = travel.routes.find((item) => item.mode === "walk" && item.fromPlaceId !== item.toPlaceId) ??
     travel.routes.find((item) => item.mode === "walk");
-  const normal = content.episodes.flatMap((episode) => {
-    const battle = episode.kind === "episode" && episode.cityId === cityId ? battleOf(episode.battleId) : undefined;
+  // The first in the order of the city's map events (the episodes' catalog lists them in the order they are written: docs/16 stage 4c-2).
+  const normal = travel.events.flatMap((event) => {
+    const episode = content.episodes.find((item) => item.id === event.id && item.kind === "episode" && item.cityId === cityId);
+    const battle = episode && battleOf(episode.battleId);
     const landmark = battle && landmarkOf(battle);
-    const event = landmark && episode.landmarkId === landmark.id ? travel.events.find((item) => item.id === episode.id) : undefined;
-    const place = event && travel.places.find((item) => item.id === event.placeId);
+    const place = landmark && episode.landmarkId === landmark.id ? travel.places.find((item) => item.id === event.placeId) : undefined;
     // A tour-only place (tour stage 2a) is reached only on a tour: the copies need a place the map reaches.
-    return battle && landmark && event && place && !isTourOnlyPlace(place) ? [{ episode, battle, landmark, place, event }] : [];
+    return episode && battle && landmark && place && !isTourOnlyPlace(place) ? [{ episode, battle, landmark, place, event }] : [];
   })[0];
   const finale = content.episodes.flatMap((episode) => {
     const battle = episode.kind === "city_finale" && episode.cityId === cityId && episode.epilogueStoryId ? battleOf(episode.battleId) : undefined;

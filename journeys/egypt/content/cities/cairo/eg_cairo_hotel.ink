@@ -6,7 +6,7 @@ INCLUDE modules.ink
 // 設計：journeys/egypt/authoring/drafts/STORY_DESIGN.md の3章「カイロ到着」「宿の場面」「カイロのエピローグ」と5章「彼女の返事」。
 // 宿は架空（travel/cairo-settings.json）。受付のナビールも架空の人。
 
-// 到着。cities/cairo.json の arrivalStoryId がこの knot を指す。旅の最初の場面で、必ず通る。
+// 到着。cities/cairo/cairo.data.json の city の arrivalStoryId がこの knot を指す。旅の最初の場面で、必ず通る。
 // 意図：ルクソールへ行く理由をここで渡す。絵はがきの裏の英文は、夢の碑文の英訳（Wikipedia「Dream Stele」の訳文のとおり）。
 // 後半が割れて読めないこと、夢を見た王子の墓が王家の谷にあること（カーターが1902年ごろ見つけた）を、ナビールの言い伝えの口ぶりで渡す。
 // 彼女の見せ場は段階1の「どこでもいい」：続きが気になるのに、行き先を主人公に預けてしまう。言葉と指の動きが食い違う。
@@ -496,6 +496,25 @@ The sands of the Sanctuary, upon which I am, have reached me; turn to me in orde
 # se: car_horn
 窓の下では、来た夜と同じように、クラクションが鳴っていた。
 -> END
+
+::: date eg_cairo_date_answer
+kind: answer
+title: 光の朝を
+description: 「待って」と言った次の朝。宿の屋上で、彼女が先に待っている。
+min_romance_stage: 2
+min_affection: 0
+reward_only_once: true
+background: eg_bg_cairo_islamic_cairo
+repeatable: false
+needs_deferred: true
+choice_count: 1
+effect_count: 1
+:::
+
+::: memory eg_cairo_date_answer_memory
+title: 光の朝を
+description: カイロの宿の屋上で、朝。絵はがきに足した一行を読んでから、彼女が声で言った返事。
+:::
 
 // 彼女の返事（kind: answer。needsDeferred）。告白のデート（ギザの担当、eg_cairo_giza_pyramids.ink の eg_cairo_date_confession）で
 // 「待って」と言われ、宿で一度眠った朝から（eg_cairo_slept_after_deferral）、昼のうち。場所は宿の屋上。

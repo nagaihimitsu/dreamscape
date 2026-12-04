@@ -2,272 +2,218 @@
   "schemaVersion": 1,
   "lines": [
     {
-      "who": "narrator",
       "ja": "アンベールの町はずれに、四角い穴が、地面に深く口を開けていた。",
       "en": "On the edge of the town of Amber, a square hole opened deep in the ground."
     },
     {
-      "who": "narrator",
       "ja": "パンナー・ミーナー・カ・クンド。雨水をためるための、十六世紀の階段井戸だ。",
       "en": "Panna Meena ka Kund. A sixteenth-century stepwell for collecting rainwater."
     },
     {
-      "who": "narrator",
       "ja": "三方の壁を、細かな階段が、斜めに交差しながら埋めつくしている。",
       "en": "Fine stairs crossed each other at angles and filled the walls on three sides."
     },
     {
-      "who": "narrator",
       "ja": "上から見ると、模様のように整っていて、どの段がどこへつながっているのか、目で追うほど分からなくなる。",
       "en": "From above, it was as neat as a pattern, and the more you followed it with your eyes, the less you knew which step went where."
     },
     {
-      "who": "heroine",
       "ja": "目が回る。全部、同じ階段に見える。どこから下りて、どこへ着くの、これ",
       "en": "My head is spinning. They all look like the same stairs. Where do you go down, and where do you end up?"
     },
     {
-      "who": "narrator",
       "ja": "この井戸には、言い伝えがある。下りたときと同じ階段で、上ってくることはできない、と。",
       "en": "There is a legend about this well. You cannot climb back up by the same stairs you went down."
     },
     {
-      "who": "heroine",
       "ja": "ほんとだ。目で一段ずつ追いかけても、さっきの段に戻れない。一回下りたら、違う道で帰るしかないんだ",
       "en": "It's true. Even if I follow it one step at a time with my eyes, I can't get back to the first step. Once you go down, you have to come back by another way."
     },
     {
-      "who": "narrator",
       "ja": "二人は、井戸のふちの日陰に腰を下ろした。",
       "en": "The two of you sat down in the shade at the edge of the well."
     },
     {
-      "who": "narrator",
       "ja": "昔、ここには村の女たちが水をくみに集まり、そのついでに、家の話や町の噂を交わしていたのだという。",
       "en": "Long ago, the women of the village gathered here to draw water, and while they did, they shared stories of their homes and rumors of the town."
     },
     {
-      "who": "heroine",
       "ja": "それって、文字どおりの井戸端会議だね。日本語の『井戸端会議』って、本当に井戸の端でしてたんだもんね",
       "en": "So it was literally a chat by the well. In Japanese we say “idobata kaigi,” a meeting at the edge of the well, and here they really did it."
     },
     {
-      "who": "heroine",
       "ja": "ねえ、しよう。井戸端会議。この旅で会った人たちの噂話。悪口じゃなくて、勝手な想像だけ",
       "en": "Hey, let's do it. Gossip by the well. Rumors about the people we met on this trip. Not mean ones, just wild guesses."
     },
     {
-      "who": "choice",
       "ja": "「サミールさんから」",
       "en": "“Start with Samir.”"
     },
     {
-      "who": "heroine",
       "ja": "サミールさん……。思い出すと、また誤解が増えそう。白鳥の折り方、毎晩練習してると思う",
       "en": "Samir... If I remember him, there will be more misunderstandings. I bet he practices folding swans every night."
     },
     {
-      "who": "heroine",
       "ja": "絶対、毎晩、白鳥の折り方を練習してる。新しいお客さんが来るたびに、首の角度を変えてると思う",
       "en": "I'm sure he practices folding swans every night. I bet he changes the angle of the neck for every new guest."
     },
     {
-      "who": "narrator",
       "ja": "アーグラの宿で、『ハネムーン・スペシャル』の白鳥を飾った支配人のことだ。",
       "en": "He was the manager who had put out a “Honeymoon Special” swan at the inn in Agra."
     },
     {
-      "who": "choice",
       "ja": "「カムラさんから」",
       "en": "“Next, Kamla.”"
     },
     {
-      "who": "heroine",
       "ja": "カムラさんの噂は、ちょっと怖いな。……本人に聞こえてそう",
       "en": "Gossip about Kamla is a little scary. ...I feel like she can hear it."
     },
     {
-      "who": "heroine",
       "ja": "ジャイプールに着いたその日に、もう誰かを値切ってると思う。運転手さんとか。三十秒で",
       "en": "I bet that on the very day she arrived in Jaipur, she was already bargaining with someone. Like a driver. In thirty seconds."
     },
     {
-      "who": "narrator",
       "ja": "デリーの路地で会ったカムラは、もう、ジャイプールの息子の家に越している。",
       "en": "Kamla, whom you met in an alley in Delhi, had already moved to her son's house in Jaipur."
     },
     {
-      "who": "choice",
       "ja": "「君から、どうぞ」",
       "en": "“You go first.”"
     },
     {
-      "who": "heroine",
       "ja": "わたしから？　……言い出したの、わたしだもんね。えっと",
       "en": "Me? ...Well, I'm the one who started it. Um..."
     },
     {
-      "who": "heroine",
       "ja": "わたしから？　じゃあ……",
       "en": "Me? Then..."
     },
     {
-      "who": "heroine",
       "ja": "アマンさん。毎晩、花嫁さんに言う言葉を、鏡の前で三十回は練習してる",
       "en": "Aman. Every night he practices the words he'll say to his bride, in front of a mirror, thirty times."
     },
     {
-      "who": "heroine",
       "ja": "カムラさんに『毎日言葉にしなさい』って言われたから",
       "en": "Because Kamla told him, “Say it in words every day.”"
     },
     {
-      "who": "narrator",
       "ja": "カムラの孫で、二人を結婚式に招いてくれた花婿のことだ。",
       "en": "He was Kamla's grandson, the groom who had invited you to his wedding."
     },
     {
-      "who": "heroine",
       "ja": "それから……",
       "en": "And then..."
     },
     {
-      "who": "heroine",
       "ja": "スレーシュさんとミーナさん。もう、笑う会の外でも会ってるよね。絶対。薔薇、毎回違う色にしてる",
       "en": "Suresh and Mina. I'm sure they meet outside the laughing club now too. I bet he picks a different color of rose every time."
     },
     {
-      "who": "narrator",
       "ja": "フマユーン廟で会った元調査官と、笑う会で隣にいた、彼の大学の同級生だ。",
       "en": "They were the former inspector you met at Humayun's Tomb, and his college classmate who sat next to him at the laughing club."
     },
     {
-      "who": "heroine",
       "ja": "スレーシュさん。今ごろ、胸ポケットの薔薇を、新聞で隠しながら歩いてる",
       "en": "Suresh. Right about now, he's walking with the rose in his breast pocket, hiding it behind a newspaper."
     },
     {
-      "who": "narrator",
       "ja": "フマユーン廟で、姪とその同級生を問い詰めていた元調査官だ。",
       "en": "He was the former inspector who had been questioning his niece and her classmate at Humayun's Tomb."
     },
     {
-      "who": "heroine",
       "ja": "ニキルさんは、結婚式の段取りも三十枚のスライドにしてる",
       "en": "Nikhil turns even the wedding plans into thirty slides."
     },
     {
-      "who": "heroine",
       "ja": "それで、タンヴィさんに『次は、場所から一緒に決めて』って言われてる",
       "en": "And Tanvi is telling him, “Next time, let's decide the place together, from the start.”"
     },
     {
-      "who": "narrator",
       "ja": "タージ・マハルのベンチで、指輪を出しそびれた二人。",
       "en": "The two who missed their chance to bring out the ring on the bench at the Taj Mahal."
     },
     {
-      "who": "heroine",
       "ja": "ハルバンスさんは、カナダで絶対、洗車係じゃ終わらない。三日目には、息子さんの会社の配車表を書き直してると思う",
       "en": "Harbans will never stay a car washer in Canada. By the third day, I bet he's rewriting the dispatch table of his son's company."
     },
     {
-      "who": "narrator",
       "ja": "グル・カ・タールの食堂で会った、四十年トラックを走らせてきた人だ。",
       "en": "He was the man you met at the diner at Guru ka Taal, who had driven a truck for forty years."
     },
     {
-      "who": "heroine",
       "ja": "ソニアさんは、十年後に州の代表。写真代も、ずっと高くなってるね",
       "en": "Sonia will be a state representative in ten years. And her photo fee will be much higher."
     },
     {
-      "who": "narrator",
       "ja": "メヘターブ・バーグの外の空き地の、十二歳のキャプテン。",
       "en": "The twelve-year-old captain on the empty lot outside Mehtab Bagh."
     },
     {
-      "who": "heroine",
       "ja": "道を教えてくれた人たち。全員、違う方向を指さした人たち。今ごろ、次の旅行者にも、自信満々で違う方向を教えてる",
       "en": "The people who gave us directions. All of them pointing in different directions. Right now, I bet they're confidently sending the next tourists the wrong way too."
     },
     {
-      "who": "narrator",
       "ja": "井戸の底の方から、鳩が一羽、斜めの階段を伝って飛び上がっていった。",
       "en": "From the bottom of the well, one pigeon flew up along the slanting stairs."
     },
     {
-      "who": "heroine",
       "ja": "じゃあ、最後の噂。わたしたちのことは、みんな、何て言ってると思う？",
       "en": "Then, the last rumor. What do you think everyone says about us?"
     },
     {
-      "who": "choice",
       "ja": "「サミールさんの帳面には、また何か書いてある」",
       "en": "“Samir's notebook has something new written in it again.”"
     },
     {
-      "who": "heroine",
       "ja": "その話は、もういい……。ここまで追いかけてこないで",
       "en": "Enough about that... Don't chase me all the way here."
     },
     {
-      "who": "heroine",
       "ja": "あれは、もう諦めた。訂正したら、訂正した分だけ、話が増える気がする",
       "en": "I gave up on that. It feels like every time I correct it, the story only gets bigger."
     },
     {
-      "who": "choice",
       "ja": "「カムラさんは、『いい男は黙ってる』って言ってた」",
       "en": "“Kamla said, ‘A good man stays quiet.’”"
     },
     {
-      "who": "heroine",
       "ja": "……それ、褒めてたのかな。わたし、ずっと分からないままなんだけど",
       "en": "...Was that a compliment? I still don't know."
     },
     {
-      "who": "heroine",
       "ja": "あれ、褒めてたんだよ、たぶん。カムラさんの褒め方、分かりにくいから",
       "en": "I think that was a compliment, probably. Kamla's compliments are hard to understand."
     },
     {
-      "who": "choice",
       "ja": "「みんな、もう二人で一組だと思ってる」",
       "en": "“Everyone already thinks we're a pair.”"
     },
     {
-      "who": "heroine",
       "ja": "そ、そう見えてるのかな。噂って、勝手に先に進むから、困る",
       "en": "D-do we look like that? Rumors go ahead on their own, and that's a problem."
     },
     {
-      "who": "heroine",
       "ja": "……一組だもん。噂じゃなくて、本当のこと",
       "en": "...We are a pair. It's not a rumor. It's the truth."
     },
     {
-      "who": "heroine",
       "ja": "……ふふ。わたしも、ちょっと、そう思ってた。噂のほうが、先を歩いてるね",
       "en": "...Hehe. I thought so a little too. The rumor is walking ahead of us."
     },
     {
-      "who": "heroine",
       "ja": "そう見えてるのかな。一緒にいる時間、長いもんね。噂って、早いなあ",
       "en": "Do we look like that? We've spent so much time together. Rumors are fast."
     },
     {
-      "who": "heroine",
       "ja": "噂って、外から見た本当、なのかもね。わたしたちが言葉にする前に、まわりの方が、先に言葉にしてる",
       "en": "Maybe a rumor is the truth seen from outside. Before we put it into words, the people around us already did."
     },
     {
-      "who": "narrator",
       "ja": "彼女は、交差する階段をもう一度見下ろした。下りた道とは違う道でしか、上ってこられない井戸。",
       "en": "She looked down once more at the crossing stairs. A well you can only climb out of by a different way than you came down."
     },
     {
-      "who": "heroine",
       "ja": "ここで聞いた噂話も、全部、井戸の底に置いていこう。わたしたちの分だけ、持って帰って",
       "en": "Let's leave all the gossip we heard here at the bottom of the well. And take home only our own."
     },
@@ -298,6 +244,30 @@
     {
       "ja": "井戸の底に置いていこう",
       "en": "Let's Leave It at the Bottom of the Well"
+    },
+    {
+      "ja": "パンナ・ミーナー・クンド",
+      "en": "Panna Meena ka Kund"
+    },
+    {
+      "ja": "アンベールにある階段井戸。",
+      "en": "A stepwell in Amber."
+    },
+    {
+      "ja": "交差する階段の井戸のふちで、旅で会った人たちの噂話。",
+      "en": "At the edge of a stepwell with crossing stairs, you gossip about the people you met on the trip."
+    },
+    {
+      "ja": "井戸の底に置いてきた噂",
+      "en": "The Gossip Left at the Bottom of the Well"
+    },
+    {
+      "ja": "交差する階段の井戸のふちで、旅で会った人たちの噂話をした。最後の噂は、二人自身のことだった。",
+      "en": "At the edge of a stepwell with crossing stairs, you gossiped about the people you met on the trip. The last gossip was about the two of you."
+    },
+    {
+      "ja": "同じ階段では戻れない井戸のふちで、旅の噂話。最後の噂は、二人のこと。",
+      "en": "At the edge of a well you can't climb back from by the same steps, the trip's gossip. The last gossip was about the two of you."
     }
   ]
 }

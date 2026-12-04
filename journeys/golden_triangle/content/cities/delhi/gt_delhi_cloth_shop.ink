@@ -13,6 +13,23 @@ INCLUDE modules.ink
 //   kamla_way   ₹1,900（デリーのフィナーレで、ジャレビーを三回値切った話を聞いた後だけ。いちばん安い）
 //   think_later 「また今度」
 
+::: shop gt_delhi_cloth_shop
+name: 布の問屋
+description: 旧市街の布の市場カトラー・ニールの、間口の狭い問屋。よその土地から届いた布が、天井近くまで積み上がっている。
+heroine_line: お店というより、布の倉庫みたい。……あの山の向こうに、人がいる？
+outfits: gt_saree_blue
+photo_asset: gt_img_delhi_cloth_shop
+:::
+
+::: outfit gt_saree_blue
+costume: saree_01
+name: 青いサリー
+description: バナーラス（ヴァーラーナシー）で織られた絹のサリー。縫い目のない一枚の長い布を、体に巻きつけて着る。深い青の地に、銀の糸を織り込んだ花が散っている。
+price: 2800
+bought_line: ……ほんとに買っちゃった。似合わなかったら、ちゃんと言ってね？ 言わなくても、顔でわかるけど
+terms: gt_term_saree
+:::
+
 // 初めて店に入ったときだけ。この後に、交渉の場面（gt_delhi_cloth_shop_haggle）が続く。
 === gt_delhi_cloth_shop_intro ===
 # scene: talk

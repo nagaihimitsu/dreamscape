@@ -29,6 +29,43 @@ INCLUDE modules.ink
 //   Wikipedia「Deir el-Medina」）、地点の出典（travel/luxor.json の luxor_deir_el_medina）。
 // タハリールの推理クイズB（eg_cairo_egyptian_museum.ink）が、このバトルを遊んだかで「村の劇団が声をそろえて言った」を読む。
 
+::: landmark luxor_deir_el_medina
+name: デイル・エル＝メディーナ
+description: 西岸の丘のあいだに残る、王家の谷の墓を造った職人たちの村の跡。村の跡で、村の素人劇団が劇の稽古をしている。
+image_asset: eg_img_luxor_valley_of_kings
+battle: eg_luxor_special_b_deir_el_medina
+observation: false
+clues: eg_clue_luxor_deir_strike_papyrus eg_clue_luxor_deir_absence_list eg_clue_luxor_deir_village eg_clue_luxor_deir_scribe
+:::
+
+::: clue eg_clue_luxor_deir_strike_papyrus
+landmark: luxor_deir_el_medina
+kind: document
+title: 墓の書記の記録（トリノのパピルス）
+description: ラムセス3世の29年、職人たちの配給が止まった。墓の書記が書いた記録には、作業班が仕事をやめ、見張りの所を叫びながら通り、トトメス3世の葬祭殿の裏に座り込んで、払われていない穀物を求めた、とある。今はイタリアのトリノのエジプト博物館にある。
+:::
+
+::: clue eg_clue_luxor_deir_absence_list
+landmark: luxor_deir_el_medina
+kind: document
+title: 休んだ理由の名簿
+description: ラムセス2世の時代の石灰岩のかけら（大英博物館 EA 5634）に、40人の職人の名と、休んだ日の理由が書いてある。目の病。サソリにひどく刺された。妻や娘の月のもの。
+:::
+
+::: clue eg_clue_luxor_deir_village
+landmark: luxor_deir_el_medina
+kind: document
+title: 職人の村
+description: 王家の谷の王の墓を掘り、飾った職人たちは、この谷間の村に家族と住んだ。いちばん多いときで家は68軒ほど。細い道が一本、村を貫いていた。
+:::
+
+::: clue eg_clue_luxor_deir_scribe
+landmark: luxor_deir_el_medina
+kind: document
+title: 墓の書記
+description: 職人の仕事場には「墓の書記」がいて、毎日のことを書き留めた。誰が休んだかも、その日のうちに小さなかけらに書いたらしい。ラムセス3世の時代の書記の一人が、アメンナクトという人だった。
+:::
+
 // ───── 観光案内（tourism/catalog.json の luxor_deir_el_medina の guideStoryId）。村の跡。
 === eg_luxor_deir_el_medina_guide ===
 # scene: guide
@@ -81,6 +118,26 @@ INCLUDE modules.ink
 # emotion: surprised
 座り込んだ……？
 -> END
+
+::: story_battle eg_luxor_special_b_deir_el_medina
+title: 一礼で終わる劇
+description: 王の墓を造った職人の村の跡で、村の素人劇団が劇の稽古をしている。最後は、みんなで王に頭を下げる場面だ。
+action_label: デイル・エル＝メディーナへ行く
+:::
+
+::: battle eg_luxor_special_b_deir_el_medina
+title: 一礼で終わる劇
+description: 王の墓を造った職人の村の跡で、村の素人劇団が劇の稽古をしている。最後は、みんなで王に頭を下げる場面だ。
+landmark: luxor_deir_el_medina
+enemy_name: ラシャ
+enemy_title: 村の劇団の座長
+enemy_description: 西岸の村の素人劇団の座長。客には明るい声で、役者には疲れた声で話す。長老の書いた台本の劇を、きれいに一礼で終わらせたい。
+enemy_quote: 「はい、そこで一礼！」
+quiz: eg_luxor_special_b_deir_el_medina_quiz
+format: B
+background: eg_bg_luxor_deir_el_medina
+portrait: abstract
+:::
 
 // ───── 推理クイズB・矛盾追及（battles/catalog.json の format: "B"、reasoning.roundIndex: 1）。knot の名前＝バトルID。
 // 第1問（給料は穀物の配給）→ 主張と資料 → 第2問（見張りの所で叫んだ言葉。資料の「求めた物」から一段で届く）→ ミニゲーム → 第3問（払われた後）。
