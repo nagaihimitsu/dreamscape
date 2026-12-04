@@ -40,7 +40,7 @@
 - 同じ機械、同じコア数で計る。ほかの重い仕事は止める（[AIに仕事を分けて頼む手引き 6章](AI_DELEGATION_GUIDE.md#6-ディスクポート重いコマンド)）。混み具合で数字は変わります。E2E の開発サーバーの段は、ほかの作業がほとんどない4コアで44件が約3分20秒、負荷の高い4コアでは38件でも3分〜3分50秒でした（[開発時の確認](../docs/10_DEVELOPMENT_CHECKS.md) の E2E の表）。
 - 「前」は、直す前のコミットのきれいな作業木で計る。2026-11-06 は 560bbdc で計りました。
 - 同じものを3回ずつ計り、幅で書く（例：`content:build` 15.3〜15.6秒）。
-- キャッシュの有無を書く。会話の検査のキャッシュ、ブラウザのキャッシュ、サービスワーカーで、数字は大きく変わります。「オフラインで遊ぶ」で旅行編を端末に入れたブラウザかどうかも書きます（入れた端末は、ページもファイルも端末の中から開くので、別の数字になります）。
+- キャッシュの有無を書く。生成の置き場（`node_modules/.cache/dreamscape/` の、人物の絵の検査と写真の縮小版）、ブラウザのキャッシュ、サービスワーカーで、数字は大きく変わります。「オフラインで遊ぶ」で旅行編を端末に入れたブラウザかどうかも書きます（入れた端末は、ページもファイルも端末の中から開くので、別の数字になります）。
 
 ### 2.2 読み込みの計り方
 
@@ -71,7 +71,7 @@ await cdp.send("Network.emulateNetworkConditions", { offline: false, latency: 15
 - どこが遅いかは、CPU の記録で見ます。方法の一つ：`npx tsx --cpu-prof --cpu-prof-dir=<リポジトリの外のフォルダ> scripts/build-content.ts`。できた `.cpuprofile` を Chrome の開発ツールで開きます。
 - 単体テストのファイルごとの時間：`npx vitest run --reporter=dot --reporter=json --outputFile.json=<出力先>.json`（先に `content:build`）。JSON の各ファイルの `startTime`・`endTime` を比べます（[開発時の確認](../docs/10_DEVELOPMENT_CHECKS.md#単体テストの組と所要時間)）。
 - 見本の編を読むテストも入れて計るときは、先に見本を含めて生成し、終わったら見本なしで生成し直します。`npm run test:with-sample -- <vitest の引数>` なら、それ1つで済みます（2026-11-16 から）。
-- `npm run content:build` は「`Ink validation cache: 212 reused, 0 run`」のように、検査を使い回した数と流した数を出します。計る前に、この行でキャッシュの状態を確かめます。
+- `npm run content:build` は「`Derived photo copies: …`」の行に、写真の縮小版を作り直した数を出します。計る前に、この行で置き場の状態を確かめます。
 
 ### 2.4 記録の形
 
@@ -129,8 +129,8 @@ await cdp.send("Network.emulateNetworkConditions", { offline: false, latency: 15
 
 速くしても、結果は変えません。
 
-- `npm run content:build -- --no-cache` と、ふつうの `content:build` が同じ結果になることを、`scripts/story-validation-cache-content.test.ts` が確かめます。
-- `npm run verify` の最初の生成はキャッシュを使いません。PR の CI はキャッシュを持ち越さず、空から始めます（[会話の全分岐検査のキャッシュ](../docs/10_DEVELOPMENT_CHECKS.md#会話の全分岐検査のキャッシュ)）。
+- キャッシュなしの生成と、ふつうの生成が同じ結果になることを、テストで確かめていました。`npm run verify` の最初の生成と PR の CI は、キャッシュを使わずに検査していました。
+- このキャッシュは、検査していた1つの場面だけのファイルのデートとあわせて、[台本の形](../docs/16_SCENARIO_FORMAT.md#4c-5-で作ったもの2026-12-04)の4c-5（2026-12-04）でなくしました。
 
 ## 5. 画質は、数値と目の両方で決める
 
@@ -222,7 +222,7 @@ diff /tmp/dist-before.txt /tmp/dist-after.txt
 | --- | --- |
 | タイトル画面までの読み込み量 | `tests/e2e/boot.spec.ts` の報告（`npm run test:e2e:prod`）。種類ごとの表と `title-transfer.json`・`title-transfer.md` を出す。CI では実行のまとめに書く |
 | 最初の3分 | Debug の「導入の計測」（`src/app/intro-timing.ts`）。最初の選択・最初のクイズの答え・最初の街歩き・最初のデートまでの時間と行数 |
-| 生成の検査 | `content:build` の「Ink validation cache」の行と `--no-cache` |
+| 生成 | CPU の記録（2.3）と、`content:build` の「Derived photo copies」の行（写真の縮小版を作り直した数） |
 | テストのファイルごとの時間 | vitest の JSON の報告（2.3） |
 | 本番に入る物 | `npm run dist:check` の最後の1行と `withheld-files.json` |
 | 立ち絵の設定 | `PORTRAIT_WEBP` と `npm run images:optimize` |
@@ -243,7 +243,7 @@ diff /tmp/dist-before.txt /tmp/dist-after.txt
 旅行編が増えると、時間も量も増えます。足した後に、同じ条件で計り直します。
 
 1. 生成とテスト
-   - `content:build` を、キャッシュが空のときと保存済みのときで計る。会話の検査は、デートが増えるほど長くなります。
+   - `content:build` を、置き場（`node_modules/.cache/dreamscape/`）が空のときと保存済みのときで計る。会話の全分岐の歩みは、場面が増えるほど長くなります。
    - `scripts/journey-folders.test.ts` は約1分で、旅行編が増えるほど長くなります。`npm run test:walk` は約22秒で、開始地点が1つ増えるごとに約4秒長くなります（[開発時の確認](../docs/10_DEVELOPMENT_CHECKS.md)）。
    - 1つのファイルだけが飛び抜けて長くなったら、分けます（4章）。
 2. 本番に入る物
@@ -286,7 +286,7 @@ diff /tmp/dist-before.txt /tmp/dist-after.txt
 ## 10. 参考
 
 - 設計：[技術設計の「読み込みを速くする工夫」](../docs/02_TECH_ARCHITECTURE.md#読み込みを速くする工夫)、[共通データと旅行編フォルダ](../docs/02_TECH_ARCHITECTURE.md#共通データと旅行編フォルダ)（立ち絵の軽い版、準備中の旅行編のファイル）
-- 時間と検査：[単体テストの組と所要時間](../docs/10_DEVELOPMENT_CHECKS.md#単体テストの組と所要時間)、[会話の全分岐検査のキャッシュ](../docs/10_DEVELOPMENT_CHECKS.md#会話の全分岐検査のキャッシュ)、[本番ビルドの検査](../docs/10_DEVELOPMENT_CHECKS.md#本番ビルドの検査)
-- コード：`src/media/`（先読み）、`src/sw/cache-rules.ts`、`scripts/journey-parts-build.ts`、`scripts/story-validation-cache.ts`、`scripts/image-optimization.ts`（`PORTRAIT_WEBP`）、`scripts/withheld-files.ts`、`scripts/check-dist.ts`、`scripts/dist-guard.ts`、`tests/e2e/boot.spec.ts`、`src/app/intro-timing.ts`
+- 時間と検査：[単体テストの組と所要時間](../docs/10_DEVELOPMENT_CHECKS.md#単体テストの組と所要時間)、[本番ビルドの検査](../docs/10_DEVELOPMENT_CHECKS.md#本番ビルドの検査)
+- コード：`src/media/`（先読み）、`src/sw/cache-rules.ts`、`scripts/journey-parts-build.ts`、`scripts/image-optimization.ts`（`PORTRAIT_WEBP`）、`scripts/withheld-files.ts`、`scripts/check-dist.ts`、`scripts/dist-guard.ts`、`tests/e2e/boot.spec.ts`、`src/app/intro-timing.ts`
 - コミット：32da75a・69fd147・a399028（2026-11-06 テストと生成）、#126（bbabf77・6ce8614・3b51f2e・19b300c・658695b 読み込み）、53f7bfa（表情が変わるときの立ち絵）、#127（cbd2e1f 立ち絵の軽い版）、#139（80ceb4d 準備中の旅行編のファイル）
 - ほかの手引き：[調べて → 方法を決めて → 作る](RESEARCH_TO_BUILD_GUIDE.md)、[AIに仕事を分けて頼む手引き](AI_DELEGATION_GUIDE.md)、[AIと決めごとを進める型](DECISION_GUIDE.md)、[旅の数字の決め方](NUMBERS_GUIDE.md)

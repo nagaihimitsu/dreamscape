@@ -64,7 +64,7 @@ npm run journey:release -- --check --journey uzbekistan --through tashkent --nar
 
 ## 都市に到着したときの会話
 
-都市の欄（`journeys/<旅行編ID>/content/cities/<city>/<city>.data.json` の `city`）の任意項目 `arrivalStoryId` に、宿の場所のファイルの knot の住所（例：`places/gt_delhi_hotel_hub.gt_delhi_arrival`。頭の札は `# scene: arrival`）を指定します。1場面1ファイル（`arrivals/<city>`、本文は `stories/arrivals/`）も使えます。都市bundleにもこの参照は含まれます。登録された都市フィナーレと、その都市の背景が必要です。
+都市の欄（`journeys/<旅行編ID>/content/cities/<city>/<city>.data.json` の `city`）の任意項目 `arrivalStoryId` に、宿の場所のファイルの knot の住所（例：`places/gt_delhi_hotel_hub.gt_delhi_arrival`。頭の札は `# scene: arrival`）を指定します。登録された都市フィナーレと、その都市の背景が必要です。
 
 会話として検証します（話者は、ヒロインとナレーションのほか、主人公と、その都市のフィナーレの対戦相手（`enemy`）と、`progression/story.json` の `people` に宣言した人も使えます。日本語の選択肢と効果の札も書けます。お金を減らす `on_done:` は書けません。会話の後の行き先 `then:` も書けます）。旅行編の開始時と次都市への出発時に、都市名のロゴから会話へ進みます。通常のロードで再開以外の新規会話は始めません。既存の都市会話の保存処理を使い、札を書かないかぎり、関係値、予算を変えません。時刻と思い出は変えません。
 
