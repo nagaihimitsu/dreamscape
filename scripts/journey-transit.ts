@@ -1,10 +1,11 @@
 import { travelCatalogSchema } from "../src/content/travel-schemas";
 import { cityLayer, displayPath, journeyCatalogOf, loadContentSources, requireCity, type ContentSources } from "./content-sources";
 import { inspectCityTransit, unsupportedTransitRoutes, type CityTransitReview } from "./transit-ledger";
+import { cityDataPath } from "./content-layout";
 
 // The authoring tools' view of a journey's in-city transport: which modes its
 // per-city transit ledgers cover, where a city's ledger is, and the review of
-// every city (journey:transit, city:bundle, journey:readiness).
+// every city (journey:transit, journey:readiness).
 
 /** A journey's declared transport modes (non-walk IDs). */
 export type JourneyTransitPlan = { journeyId: string; modes: string[] };
@@ -24,14 +25,14 @@ export function cityTransitPlan(sources: ContentSources, cityId: string): Journe
 }
 
 /**
- * The root-relative path of a city's per-city transit ledger
- * (`<journey folder>/travel/<cityId>-transit.json`, also for a city that does
- * not exist yet), or undefined when its journey keeps none (walk only).
+ * Where a city's transit ledger is written, for messages: the `transit` section of the city's data file
+ * (`<journey folder>/cities/<cityId>/<cityId>.data.json の transit`, also for a city that does not exist yet), or
+ * undefined when its journey keeps none (walk only).
  */
 export function cityTransitPath(sources: ContentSources, cityId: string): string | undefined {
   const plan = cityTransitPlan(sources, cityId);
   if (!plan.modes.length) return undefined;
-  return `${displayPath(sources.root, cityLayer(sources, cityId).directory)}/travel/${cityId}-transit.json`;
+  return `${displayPath(sources.root, cityLayer(sources, cityId).directory)}/${cityDataPath(cityId)} の transit`;
 }
 
 export type CityTransitReport = CityTransitReview & {
@@ -50,7 +51,7 @@ export function inspectJourneyTransit(root: string, journeyId: string, sources =
     const files = requireCity(sources, cityId);
     const file = cityTransitPath(sources, cityId)!;
     if (files.transit === undefined)
-      throw new Error(`都市「${cityId}」の交通判断台帳がありません: ${file}。乗り物を宣言した旅行編では、都市ごとに台帳を置きます（authoring/JOURNEY_AUTHORING.md）。`);
+      throw new Error(`都市「${cityId}」の交通判断台帳がありません: ${file}。乗り物を宣言した旅行編では、都市ごとに台帳を書きます（authoring/JOURNEY_AUTHORING.md）。`);
     const travel = travelCatalogSchema.parse(files.travel);
     return { ...inspectCityTransit(travel, files.transit, plan.modes, file), file,
       unsupportedRoutes: unsupportedTransitRoutes(travel, plan.modes).map((route) => `${route.fromPlaceId} → ${route.toPlaceId}（${route.mode}）`) };

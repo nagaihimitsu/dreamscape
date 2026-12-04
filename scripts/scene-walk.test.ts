@@ -145,8 +145,9 @@ describe("the moments of stage 4 in the scene table (2.3)", () => {
     expect(() => scenesAt("date smp_y_date")).toThrow("Unknown date in # at: date smp_y_date");
     expect(() => scenesAt("ticket y_gate")).toThrow("Unknown place in # at: ticket y_gate");
     expect(() => scenesAt("depart y")).toThrow("Unknown city in # at: depart y");
-    // A bare hotel or a trip without places names no city: the city of the file's other scenes; alone, it stops.
-    expect(() => scenesAt("hotel")).toThrow("which names no city");
+    // A bare hotel or a trip without places names no city: the city of the folder that holds the file; outside a city folder, it stops.
+    expect(scenesAt("hotel", "-1", { folderCityId: "x" })[0].cityId).toBe("x");
+    expect(() => scenesAt("hotel")).toThrow("A scene that names no city belongs to the city of its folder");
   });
 
   it("stops an epilogue's scene that reopens the epilogue by its head's then:, repeated always without a condition (the 3.3 example)", () => {

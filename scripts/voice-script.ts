@@ -66,10 +66,10 @@ export type VoiceScriptInput = {
   nameJa: string;
   /** The journey's cities in order: the script goes city by city (a file's city is in its name, `gt_delhi_…`). */
   cities: readonly { id: string; nameJa: string }[];
-  /** The journey's stories folder as messages show it (`journeys/<id>/content/stories/`). */
+  /** The journey's content folder as messages show it (`journeys/<id>/content/`): its scenarios are below it. */
   storiesPath: string;
-  /** The journey's Ink files: their story IDs (path below stories/ without `.ink`) and sources. */
-  stories: readonly { storyId: string; source: string }[];
+  /** The journey's Ink files: their story IDs (`places/<file name>`), sources and paths as messages show them. */
+  stories: readonly { storyId: string; source: string; path?: string }[];
   /** Person ID → name and character (progression/story.json people). */
   people: ReadonlyMap<string, { nameJa: string; characterId?: string }>;
   /**
@@ -223,7 +223,7 @@ function knotScenes(source: string): Map<string, { persons: string[]; scene?: st
 }
 
 /** The spoken lines of one Ink file, in written order, and the lines left out per voice. */
-function readStory(storyId: string, source: string, input: VoiceScriptInput): { drafts: Draft[]; skipped: Map<string, number> } {
+function readStory(storyId: string, source: string, input: VoiceScriptInput, shown = `${input.storiesPath}${storyId}.ink`): { drafts: Draft[]; skipped: Map<string, number> } {
   const file = `${storyId}.ink`;
   // The `# voice:` of each line of text (line-tag-text.ts: on its line, or on a line of its own before it).
   const voiced = new Map<number, string>();
@@ -354,7 +354,7 @@ function readStory(storyId: string, source: string, input: VoiceScriptInput): { 
     if (speaker !== "narrator" && speaker !== "player") {
       const who = whoSpeaks(speaker);
       if (tags.has("phone") || tags.has("letter")) skipped.set(who?.voice ?? speaker, (skipped.get(who?.voice ?? speaker) ?? 0) + 1);
-      else if (!who) throw new Error(`「# speaker: enemy」の声の主が分かりません：${input.storiesPath}${file} の${index + 1}行目（knot ${knot}）。` +
+      else if (!who) throw new Error(`「# speaker: enemy」の声の主が分かりません：${shown} の${index + 1}行目（knot ${knot}）。` +
         "バトルの場面ではなく、場面の頭に # person: もありません。場面の頭に # person: <人物ID> を書いてください" +
         `（Cannot tell who voices # speaker: enemy at ${file}:${index + 1}: not a battle's scene and no # person:）。`);
       else {
@@ -493,7 +493,7 @@ export function voiceScript(input: VoiceScriptInput): VoiceScript {
     const [nameA, nameB] = [`${path.posix.basename(left.storyId)}.ink`, `${path.posix.basename(right.storyId)}.ink`];
     return a[0] - b[0] || a[1] - b[1] || (nameA < nameB ? -1 : nameA > nameB ? 1 : left.storyId < right.storyId ? -1 : 1);
   });
-  const read = stories.map((story) => readStory(story.storyId, story.source, input));
+  const read = stories.map((story) => readStory(story.storyId, story.source, input, story.path));
   const drafts = read.flatMap((item) => item.drafts);
   const ids = settleIds(drafts, input);
   const skipped = new Map<string, number>();
@@ -594,7 +594,8 @@ export function voiceScriptInput(sources: ContentSources, journeyId: string,
   if (!manifest || !layer)
     throw new Error(`旅行編がありません：${journeyId}（journeys/ のフォルダ名を書いてください。Unknown journey: ${journeyId}）`);
   const { nameJa, cities } = manifestSchema.parse(manifest.data);
-  const stories = sources.storyFiles.filter((story) => story.layer === journeyId).map((story) => ({ storyId: story.id, source: story.source }));
+  const stories = sources.storyFiles.filter((story) => story.layer === journeyId)
+    .map((story) => ({ storyId: story.id, source: story.source, path: displayPath(sources.root, story.file) }));
   const people = sources.catalogs["progression/story.json"] ? parseCatalog(sources, peopleSchema, "progression/story.json").people : [];
   const battles = sources.catalogs["battles/catalog.json"] ? parseCatalog(sources, battlesSchema, "battles/catalog.json").battles : [];
   const battleCharacters = sources.catalogs["presentation/characters.json"]
@@ -602,7 +603,7 @@ export function voiceScriptInput(sources: ContentSources, journeyId: string,
   const cityIds = cities.map((city) => city.id);
   return {
     journeyId, nameJa, cities, stories,
-    storiesPath: `${displayPath(sources.root, path.join(layer.directory, "stories"))}/`,
+    storiesPath: `${displayPath(sources.root, layer.directory)}/`,
     people: new Map(people.map(({ id, nameJa: name, characterId }) => [id, { nameJa: name, ...(characterId ? { characterId } : {}) }])),
     battles: new Map(battles.map((battle) => {
       const { id, storyId, titleJa, enemyNameJa } = battle;

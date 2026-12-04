@@ -27,7 +27,7 @@ type CityTravel = z.infer<typeof travelCatalogSchema>;
 export type JourneyScaffoldInput = {
   cities: CityTravel[];
   eventPrefix: string;
-  /** Each city's hotel place (travel/<city>-settings.json hotelPlaceId): its place file holds the city's epilogue. */
+  /** Each city's hotel place (the data file's travelSettings hotelPlaceId): its place file holds the city's epilogue. */
   hotelPlaceIds: Record<string, string>;
   imageAssetIds: Record<string, string>;
   plannedLandmarks: Record<string, string[]>;
@@ -63,7 +63,7 @@ export function journeyRequirements(input: JourneyScaffoldInput, selectedCityIds
     const finale = { eventId: `${head}_finale`, battleId: `${head}_finale_battle`, quizId: `${head}_finale_quiz` };
     const finalePlaceId = finalePlaceIds[travel.cityId] ?? travel.events.find((event) => event.id === finale.eventId)?.placeId;
     const hotelPlaceId = input.hotelPlaceIds[travel.cityId];
-    if (!hotelPlaceId) throw new Error(`journey:scaffold: 都市 ${travel.cityId} の宿の地点（travel/${travel.cityId}-settings.json の hotelPlaceId）がありません。`);
+    if (!hotelPlaceId) throw new Error(`journey:scaffold: 都市 ${travel.cityId} の宿の地点（cities/${travel.cityId}/${travel.cityId}.data.json の travelSettings の hotelPlaceId）がありません。`);
     return { cityId: travel.cityId,
       // IDs come from the registered main-event namespace, excluding a later
       // finale or special battle even when it shares an attraction.

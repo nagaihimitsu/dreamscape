@@ -1,0 +1,333 @@
+{
+  "schemaVersion": 1,
+  "catalogs": {
+    "romance/date_destinations.json": {
+      "schemaVersion": 1,
+      "destinations": [
+        {
+          "id": "luang_prabang_ethnology",
+          "cityId": "luang_prabang",
+          "nameJa": "民族学センター",
+          "nameEn": "Traditional Arts and Ethnology Centre",
+          "descriptionJa": "ラオスの民族文化を扱う博物館。展示替えなどで休館する場合がある。",
+          "backgroundId": "lpb_bg_ethnology",
+          "facts": [
+            {
+              "publisher": "Wikivoyage / OpenStreetMap",
+              "title": "Luang Prabang: Traditional Arts and Ethnology Centre",
+              "url": "https://en.wikivoyage.org/wiki/Luang_Prabang",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "ラオスの民族文化を扱う博物館。展示替えなどで休館する場合がある。"
+            }
+          ]
+        },
+        {
+          "id": "luang_prabang_heuan_chan",
+          "cityId": "luang_prabang",
+          "nameJa": "ヘウアン・チャン文化遺産の家",
+          "nameEn": "Heuan Chan Heritage House",
+          "descriptionJa": "伝統的な家屋や手仕事を紹介する施設。",
+          "backgroundId": "lpb_bg_heuan_chan",
+          "facts": [
+            {
+              "publisher": "Wikivoyage / OpenStreetMap",
+              "title": "Luang Prabang: Heuan Chan Heritage House",
+              "url": "https://en.wikivoyage.org/wiki/Luang_Prabang",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "伝統的な家屋や手仕事を紹介する施設。"
+            }
+          ]
+        },
+        {
+          "id": "luang_prabang_wat_sen",
+          "cityId": "luang_prabang",
+          "nameJa": "ワット・セーン",
+          "nameEn": "Wat Sensoukharam",
+          "descriptionJa": "旧市街の通り沿いにある寺院。",
+          "backgroundId": "lpb_bg_wat_sen",
+          "facts": [
+            {
+              "publisher": "Wikivoyage / OpenStreetMap",
+              "title": "Luang Prabang: Wat Sensoukharam",
+              "url": "https://en.wikivoyage.org/wiki/Luang_Prabang",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "旧市街の通り沿いにある寺院。"
+            }
+          ]
+        },
+        {
+          "id": "luang_prabang_wat_phol_phao",
+          "cityId": "luang_prabang",
+          "nameJa": "ワット・ポンパオ",
+          "nameEn": "Wat Phol Phao",
+          "descriptionJa": "ナムカーン川の東側にある寺院。高台へ向かう道路を経由する。",
+          "backgroundId": "lpb_bg_wat_phol_phao",
+          "facts": [
+            {
+              "publisher": "Wikivoyage / OpenStreetMap",
+              "title": "Luang Prabang: Wat Phol Phao",
+              "url": "https://en.wikivoyage.org/wiki/Luang_Prabang",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "ナムカーン川の東側にある寺院。高台へ向かう道路を経由する。"
+            }
+          ]
+        },
+        {
+          "id": "luang_prabang_haw_pha_bang",
+          "cityId": "luang_prabang",
+          "nameJa": "ホー・パバーン",
+          "nameEn": "Haw Pha Bang",
+          "descriptionJa": "旧王宮の敷地にある礼拝堂。",
+          "backgroundId": "lpb_bg_haw_pha_bang",
+          "facts": [
+            {
+              "publisher": "Wikivoyage / OpenStreetMap",
+              "title": "Luang Prabang: Haw Pha Bang",
+              "url": "https://en.wikivoyage.org/wiki/Luang_Prabang",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "旧王宮の敷地にある礼拝堂。"
+            }
+          ]
+        },
+        {
+          "id": "luang_prabang_night_market",
+          "cityId": "luang_prabang",
+          "nameJa": "ルアンパパーン夜市",
+          "nameEn": "Luang Prabang Night Market",
+          "descriptionJa": "シーサワーンウォン通り周辺で開かれる夜市。時間帯により歩行者で混雑する。",
+          "backgroundId": "lpb_bg_night_market",
+          "facts": [
+            {
+              "publisher": "Wikivoyage / OpenStreetMap",
+              "title": "Luang Prabang: Luang Prabang Night Market",
+              "url": "https://en.wikivoyage.org/wiki/Luang_Prabang",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "シーサワーンウォン通り周辺で開かれる夜市。時間帯により歩行者で混雑する。"
+            }
+          ]
+        }
+      ]
+    },
+    "romance/presentation.json": {
+      "schemaVersion": 1,
+      "backgrounds": {
+        "lpb_bg_xieng_thong": {
+          "nameJa": "ワット・シェントーン",
+          "captionJa": "ルアンパパーン ／ ワット・シェントーン",
+          "fallback": "neutral",
+          "imageAssetId": "lpb_image_xieng_thong"
+        },
+        "lpb_bg_royal_palace": {
+          "nameJa": "旧王宮・国立博物館",
+          "captionJa": "ルアンパパーン ／ 旧王宮・国立博物館",
+          "fallback": "neutral",
+          "imageAssetId": "lpb_image_royal_palace"
+        },
+        "lpb_bg_phousi": {
+          "nameJa": "プーシーの丘",
+          "captionJa": "ルアンパパーン ／ プーシーの丘",
+          "fallback": "neutral",
+          "imageAssetId": "lpb_image_phousi"
+        },
+        "lpb_bg_wat_mai": {
+          "nameJa": "ワット・マイ",
+          "captionJa": "ルアンパパーン ／ ワット・マイ",
+          "fallback": "neutral",
+          "imageAssetId": "lpb_image_wat_mai"
+        },
+        "lpb_bg_ethnology": {
+          "nameJa": "民族学センター",
+          "captionJa": "ルアンパパーン ／ 民族学センター",
+          "fallback": "neutral",
+          "imageAssetId": "lpb_image_ethnology"
+        },
+        "lpb_bg_heuan_chan": {
+          "nameJa": "ヘウアン・チャン文化遺産の家",
+          "captionJa": "ルアンパパーン ／ ヘウアン・チャン文化遺産の家",
+          "fallback": "neutral",
+          "imageAssetId": "lpb_image_heuan_chan"
+        },
+        "lpb_bg_wat_sen": {
+          "nameJa": "ワット・セーン",
+          "captionJa": "ルアンパパーン ／ ワット・セーン",
+          "fallback": "neutral",
+          "imageAssetId": "lpb_image_wat_sen"
+        },
+        "lpb_bg_wat_phol_phao": {
+          "nameJa": "ワット・ポンパオ",
+          "captionJa": "ルアンパパーン ／ ワット・ポンパオ",
+          "fallback": "neutral",
+          "imageAssetId": "lpb_image_wat_phol_phao"
+        },
+        "lpb_bg_haw_pha_bang": {
+          "nameJa": "ホー・パバーン",
+          "captionJa": "ルアンパパーン ／ ホー・パバーン",
+          "fallback": "neutral",
+          "imageAssetId": "lpb_image_haw_pha_bang"
+        },
+        "lpb_bg_night_market": {
+          "nameJa": "ルアンパパーン夜市",
+          "captionJa": "ルアンパパーン ／ ルアンパパーン夜市",
+          "fallback": "neutral",
+          "imageAssetId": "lpb_image_night_market"
+        },
+        "luang_prabang_hotel_bg": {
+          "nameJa": "ルアンパパーンの滞在先",
+          "captionJa": "ルアンパパーン ／ 架空の宿",
+          "fallback": "neutral"
+        }
+      }
+    },
+    "tourism/catalog.json": {
+      "schemaVersion": 1,
+      "assets": [
+        {
+          "id": "lpb_image_xieng_thong",
+          "path": "assets/tourism/luang_prabang/lpb_xieng_thong.webp",
+          "width": 1920,
+          "height": 1143,
+          "altJa": "ワット・シェントーンの写真。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Temple_Wat_Xieng_Thong_-_Luang_Prabang_-_Laos.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "creditJa": "写真：Basile Morin／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Commons配信の1920×1143ピクセル版を使用。描き足し・色変更なし。表示時は端が切れる場合がある。さらに同じ寸法のままWebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "lpb_image_royal_palace",
+          "path": "assets/tourism/luang_prabang/lpb_royal_palace.webp",
+          "width": 1920,
+          "height": 1278,
+          "altJa": "旧王宮・国立博物館の写真。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haw_Kham_palace_(August_2009).jpg",
+          "licenseName": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "creditJa": "写真：Allie Caulfield／Wikimedia Commons／CC BY 2.0",
+          "modificationJa": "Commons配信の1920×1278ピクセル版を使用。描き足し・色変更なし。表示時は端が切れる場合がある。さらに同じ寸法のままWebP形式（品質80）に変換。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "lpb_image_phousi",
+          "path": "assets/tourism/luang_prabang/lpb_phousi.webp",
+          "width": 1920,
+          "height": 1280,
+          "altJa": "プーシーの丘の写真。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_from_Mount_Phou_Si_with_the_old_French_bridge_over_the_Nam_Khan_river_in_Luang_Prabang_Laos.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "creditJa": "写真：Basile Morin／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Commons配信の1920×1280ピクセル版を使用。描き足し・色変更なし。表示時は端が切れる場合がある。さらに同じ寸法のままWebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "lpb_image_wat_mai",
+          "path": "assets/tourism/luang_prabang/lpb_wat_mai.webp",
+          "width": 1920,
+          "height": 1080,
+          "altJa": "ワット・マイの写真。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Front_view_of_Wat_Mai_Suwannaphumaham_Buddhist_temple_at_blue_hour_in_Luang_Prabang_Laos.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "creditJa": "写真：Basile Morin／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Commons配信の1920×1080ピクセル版を使用。描き足し・色変更なし。表示時は端が切れる場合がある。さらに同じ寸法のままWebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "lpb_image_ethnology",
+          "path": "assets/tourism/luang_prabang/lpb_ethnology.webp",
+          "width": 1350,
+          "height": 1800,
+          "altJa": "民族学センターの写真。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Traditional_Arts_and_Ethnology_Centre_Luang_Prabang.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "creditJa": "写真：Christophe95／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Commons配信の1920×2560ピクセル版を使用。描き足し・色変更なし。表示時は端が切れる場合がある。さらに縦横比を保って1350×1800pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "lpb_image_heuan_chan",
+          "path": "assets/tourism/luang_prabang/lpb_heuan_chan.webp",
+          "width": 1600,
+          "height": 1600,
+          "altJa": "ヘウアン・チャン文化遺産の家の写真。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carved_wooden_bench_furniture_and_crafts_at_Heuan_Chan_heritage_house_in_Luang_Prabang_Laos.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "creditJa": "写真：Basile Morin／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Commons配信の1920×1920ピクセル版を使用。描き足し・色変更なし。表示時は端が切れる場合がある。さらに縦横比を保って1600×1600pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "lpb_image_wat_sen",
+          "path": "assets/tourism/luang_prabang/lpb_wat_sen.webp",
+          "width": 1600,
+          "height": 1067,
+          "altJa": "ワット・セーンの写真。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Luang_Prabang_Views..._(LAOS)_(6689975279).jpg",
+          "licenseName": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "creditJa": "写真：Chi King／Wikimedia Commons／CC BY 2.0",
+          "modificationJa": "Commons配信の1920×1280ピクセル版を使用。描き足し・色変更なし。表示時は端が切れる場合がある。さらに縦横比を保って1600×1067pxに縮小し、WebP形式（品質80）に変換。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "lpb_image_wat_phol_phao",
+          "path": "assets/tourism/luang_prabang/lpb_wat_phol_phao.webp",
+          "width": 1395,
+          "height": 1800,
+          "altJa": "ワット・ポンパオの写真。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Luang_Prabang-Wat_Phol_Phao-Santi_Chedi-02-gje.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "creditJa": "写真：Gerd Eichmann／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Commons配信の1920×2478ピクセル版を使用。描き足し・色変更なし。表示時は端が切れる場合がある。さらに縦横比を保って1395×1800pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "lpb_image_haw_pha_bang",
+          "path": "assets/tourism/luang_prabang/lpb_haw_pha_bang.webp",
+          "width": 1200,
+          "height": 1800,
+          "altJa": "ホー・パバーンの写真。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Luang_Prabang_Haw_Pha_Bang.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "creditJa": "写真：Ekrem Canli／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Commons配信の1920×2880ピクセル版を使用。描き足し・色変更なし。表示時は端が切れる場合がある。さらに縦横比を保って1200×1800pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "lpb_image_night_market",
+          "path": "assets/tourism/luang_prabang/lpb_night_market.webp",
+          "width": 1350,
+          "height": 1800,
+          "altJa": "ルアンパパーン夜市の写真。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haw_Pha_Bang_and_Night_Market.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "creditJa": "写真：Christophe95／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Commons配信の1920×2560ピクセル版を使用。描き足し・色変更なし。表示時は端が切れる場合がある。さらに縦横比を保って1350×1800pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-04"
+        }
+      ]
+    }
+  }
+}

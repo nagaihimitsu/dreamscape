@@ -159,7 +159,7 @@ export function buildIndiaDraft(): Record<string, unknown> {
       "候補イベント・背景IDは実コンテンツ未接続。クリア条件として使わない。",
       "座標は入口の実測ではない。営業時間はゲーム試作で現地開館時刻ではない。",
       "タクシーは2人分のゲーム推定。異地点の徒歩は未検証のため出力しない。",
-      "この制作ドラフトには画像を含みません。登録済み画像の出典と利用条件は journeys/golden_triangle/content/tourism/catalog.json を確認してください。"
+      "この制作ドラフトには画像を含みません。登録済み画像の出典と利用条件は journeys/golden_triangle/content/journey.data.json の tourism/catalog.json を確認してください。"
     ]
   };
   return files;

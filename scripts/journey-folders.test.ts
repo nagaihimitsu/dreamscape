@@ -28,7 +28,7 @@ import { tourismCatalogSchema } from "../src/content/tourism-schemas";
 import { shopCatalogSchema } from "../src/content/shop";
 import { travelCatalogSchema, travelSettingsSchema } from "../src/content/travel-schemas";
 import { wordMeaningsSchema } from "../src/content/word-meanings";
-import { GENERATED_PUBLIC_DIRECTORY, journeyDirectory, MIRROR_DIRECTORY, SAMPLE_JOURNEY_DIRECTORY, SAMPLE_JOURNEY_ID, type CatalogKind } from "./content-layout";
+import { GENERATED_PUBLIC_DIRECTORY, JOURNEY_DATA_FILE, journeyDirectory, MIRROR_DIRECTORY, SAMPLE_JOURNEY_DIRECTORY, SAMPLE_JOURNEY_ID, type CatalogKind } from "./content-layout";
 import { buildContent } from "./content-pipeline";
 import { journeyCatalogOf, listFiles, loadContentSources, readJourneyManifests } from "./content-sources";
 
@@ -120,8 +120,9 @@ describe("journey folders", () => {
     const clone = journeyDirectory(root, "gt_clone");
     const manifestFile = path.join(source, "manifest.json");
     const original = readFileSync(manifestFile, "utf8");
-    const originalStory = readFileSync(path.join(source, "progression/story.json"), "utf8");
-    const storyFile = path.join(clone, "progression/story.json");
+    // The journey's flags, people and heroine's SNS: the progression/story.json part of its data file.
+    const originalStory = readFileSync(path.join(source, JOURNEY_DATA_FILE), "utf8");
+    const storyFile = path.join(clone, JOURNEY_DATA_FILE);
     // The folder name and the manifest ID are the journey's identity; its authoring files move with the folder.
     renameSync(path.dirname(source), path.dirname(clone));
     try {
@@ -130,10 +131,11 @@ describe("journey folders", () => {
       await expect(buildContent(root)).rejects.toThrow("Keep the authoring files of gt_clone below journeys/gt_clone/authoring/");
       writeFileSync(path.join(clone, "manifest.json"), renamed.replaceAll("journeys/golden_triangle/authoring/", "journeys/gt_clone/authoring/"));
       // The heroine's SNS (progression/story.json heroineSns) is written under its journey's ID too.
-      const story = JSON.parse(originalStory);
-      if (story.heroineSns?.golden_triangle) {
+      const data = JSON.parse(originalStory);
+      const story = data.catalogs?.["progression/story.json"];
+      if (story?.heroineSns?.golden_triangle) {
         story.heroineSns = { gt_clone: story.heroineSns.golden_triangle };
-        writeFileSync(storyFile, JSON.stringify(story, null, 2));
+        writeFileSync(storyFile, JSON.stringify(data, null, 2));
       }
       await expect(buildContent(root)).resolves.toBeDefined();
 
@@ -144,7 +146,7 @@ describe("journey folders", () => {
       const repositorySources = loadContentSources(repository);
       const storyIds = repositorySources.storyFiles.filter((story) => story.layer === "golden_triangle").map((story) => story.id);
       const quizIds = repositorySources.quizFiles.filter((quiz) => quiz.layer === "golden_triangle" && !quiz.example)
-        .map((quiz) => readJson(quiz.file).id as string);
+        .map((quiz) => (quiz.data as { id: string }).id);
       expect(storyIds.length).toBeGreaterThan(0);
       expect(quizIds.length).toBeGreaterThan(0);
       expect(Object.keys(generated("stories.json"))).toEqual(expect.arrayContaining(storyIds));
@@ -195,9 +197,15 @@ describe("journey folders", () => {
   it("merges the English-note details of two journey folders, each question opening its own story", async () => {
     // Test data (never shipped): one Golden Triangle question gets details and a learning story of its own.
     const folder = journeyDirectory(root, "golden_triangle");
-    const detailsFile = path.join(folder, "learning/details.json");
+    const dataFile = path.join(folder, JOURNEY_DATA_FILE);
+    const originalData = readFileSync(dataFile, "utf8");
+    const writeDetails = (details: unknown) => {
+      const data = JSON.parse(originalData);
+      data.catalogs["learning/details.json"] = details;
+      writeFileSync(dataFile, JSON.stringify(data));
+    };
     const storyFolder = path.join(folder, "stories/learning");
-    mkdirSync(storyFolder);
+    mkdirSync(storyFolder, { recursive: true });
     writeFileSync(path.join(storyFolder, "gt_english.ink"), [
       'VAR player_name = ""', 'VAR heroine_name = ""', 'VAR topic = ""', "# speaker: heroine", "{",
       '- topic == "gt_which_subject":', "    「世話をした人、Whoが主語だね。」", "    「だからdidは置かずに、looked afterがすぐ続くよ。」",
@@ -214,7 +222,7 @@ describe("journey folders", () => {
         sourceUrl: "https://dictionary.cambridge.org/grammar/british-grammar/questions-wh-questions", checkedAt: "2026-11-02",
       }],
     } } };
-    writeFileSync(detailsFile, JSON.stringify(details));
+    writeDetails(details);
     try {
       await expect(buildContent(root)).resolves.toBeDefined();
       const merged = learningDetailsSchema.parse(mirror("learning/details.json"));
@@ -229,13 +237,13 @@ describe("journey folders", () => {
 
       // A question without its story stops the build, naming only that journey's file.
       delete (details.questions.gt_agra_fort_jahanara_care as { storyId?: string }).storyId;
-      writeFileSync(detailsFile, JSON.stringify(details));
+      writeDetails(details);
       const error = await buildContent(root, false).then(() => undefined, (caught: Error) => caught);
-      expect(error?.message.startsWith(`Invalid content in ${path.relative(root, detailsFile)}:\n  - questions.gt_agra_fort_jahanara_care.storyId: `)).toBe(true);
+      expect(error?.message.startsWith(`Invalid content in ${path.relative(root, dataFile)}:\n  - questions.gt_agra_fort_jahanara_care.storyId: `)).toBe(true);
       expect((error?.cause as { issues: { path: PropertyKey[] }[] }).issues.map((issue) => issue.path))
         .toEqual([["questions", "gt_agra_fort_jahanara_care", "storyId"]]);
     } finally {
-      rmSync(detailsFile, { force: true });
+      writeFileSync(dataFile, originalData);
       rmSync(storyFolder, { recursive: true, force: true });
     }
   });

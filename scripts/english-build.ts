@@ -4,12 +4,12 @@ import type { GeneratedScenes } from "../src/content/scene-schemas";
 import { fnvHash } from "../src/content/fingerprint";
 import type { ContentWarning } from "./content-report";
 import { displayPath, type ContentSources } from "./content-sources";
-import { toPosix } from "./content-layout";
+import { classifyContentFile, toPosix } from "./content-layout";
 import { GENERATED_DIRECTORY } from "./content-outputs";
 import { JOURNEY_PART_MARKER } from "./dist-guard";
 import {
   countEnglish, englishFileSchema, englishInkSource, englishTable, ENGLISH_DIRECTORY, inkUnits, jsonUnits, logicShape, textKey,
-  untranslatedDataFile, type EnglishCount, type EnglishFile,
+  translatedSections, untranslatedDataFile, type EnglishCount, type EnglishFile,
 } from "./english";
 import { compileInk } from "./ink-validation";
 import { MODULES_FILE, MODULES_INK } from "./modules-ink";
@@ -69,7 +69,8 @@ export function englishUnitFiles(sources: ContentSources, layer: ContentSources[
     const relative = treePath.slice(prefix.length + 1);
     if (relative.startsWith(`${ENGLISH_DIRECTORY}/`) || relative.startsWith("public/") ||
       relative.split("/").some((segment) => segment.startsWith(".")) || untranslatedDataFile(relative)) continue;
-    const lines = jsonUnits(JSON.parse(bytes.toString("utf8")) as unknown);
+    const data = JSON.parse(bytes.toString("utf8")) as Record<string, unknown>;
+    const lines = jsonUnits(classifyContentFile(relative, layer.type).type === "data" ? translatedSections(data) : data);
     if (lines.length) found.push({ kind: "data", source: relative, file: treePath, lines, tags: [] });
   }
   // The SNS's posts: read by content:build into the SNS data, so their English joins the table.

@@ -198,7 +198,8 @@ afterEach(() => {
   marketBattle.storyId = kept.marketStoryId;
   (scenes as SceneEntry[]).splice(0, scenes.length, ...kept.scenes);
 });
-const source = (storyId: string) => readFileSync(`${SAMPLE_JOURNEY_DIRECTORY}/stories/${storyId}.ink`, "utf8");
+/** A place file of the sample's city (story ID places/<file name>). */
+const source = (storyId: string) => readFileSync(`${SAMPLE_JOURNEY_DIRECTORY}/cities/mihon/${storyId.replace(/^places\//u, "")}.ink`, "utf8");
 /** The market's battle knot as a one-scene file: `INCLUDE modules.ink`, the knot's lines (without its # scene:), then its helper knots. */
 const marketAsFile = (change: (text: string) => string) => {
   const text = source(marketStory);

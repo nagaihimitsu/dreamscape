@@ -59,7 +59,7 @@ export const rootMusicPlaySchema = z.object({
 
 /**
  * A journey's `play` (every key optional): each key it sets replaces the shared one (`freeTime` as a whole), and
- * `places` gives a place of its cities (a `places[].id` of its travel/<city>.json) its own track.
+ * `places` gives a place of its cities (a `places[].id` of its cities' travel) its own track.
  */
 export const journeyMusicPlaySchema = rootMusicPlaySchema.partial().extend({
   places: z.record(z.string().min(1), trackRef).optional(),

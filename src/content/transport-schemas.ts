@@ -29,7 +29,7 @@ export const transportModeSchema = z.object({
   kind: z.enum(transportKinds),
   /**
    * The mode is ridden only after renting it in the city (an offer in
-   * `travel/<city>-settings.json` `rentals`); the rental lasts until the
+   * the city data file's travelSettings `rentals`); the rental lasts until the
    * party leaves the city. A placeholder until the common condition system.
    */
   rental: z.literal(true).optional(),

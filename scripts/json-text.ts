@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from "node:util";
 
-// How the authoring tools write a JSON file an author also edits (city:bundle apply, journey:release),
+// How the authoring tools write a JSON file an author also edits (journey:release),
 // so that a diff shows only what changed: an unchanged document keeps its exact text, and a changed one
 // keeps the file's own key order (a schema's parse returns its keys in the schema's order instead).
 

@@ -11,7 +11,7 @@ import { buildJourneyFragments, loadJourneyScaffold } from "./journey-scaffold";
 import { authoringProfileOf, getJourneyAuthoringProfile, journeyAuthoringProfiles, unknownAuthoringJourney } from "./journey-authoring";
 import { namedJa } from "./journey-cli";
 import { jsonTextKeeping } from "./json-text";
-import { CONTENT_DIRECTORY, completeFragment, emptyCatalog, journeyManifestPath, trimFragment, type MergedKind } from "./content-layout";
+import { CONTENT_DIRECTORY, JOURNEY_DATA_FILE, cityDataPath, completeFragment, emptyCatalog, journeyManifestPath, trimFragment, type MergedKind } from "./content-layout";
 import { contentInputFolders, displayPath, journeyLayer, loadContentSources } from "./content-sources";
 import { createParentDirectories, removeCreatedDirectories } from "./created-directories";
 import { copyVoiceRecords } from "./voice-records";
@@ -36,7 +36,7 @@ const prefix = (cityIds: readonly string[], through = cityIds.at(-1)!): readonly
 // journey's cities (`content` or `journeys/<journeyId>/content`); a release
 // writes only there and to the journey's manifest.
 const releaseFiles = (journeyId: string, layer: string, cityIds: readonly string[], through?: string) => [journeyManifestPath(journeyId),
-  ...prefix(cityIds, through).flatMap((id) => [`${layer}/cities/${id}.json`, `${layer}/travel/${id}.json`])];
+  ...prefix(cityIds, through).map((id) => `${layer}/${cityDataPath(id)}`)];
 /** Catalogs that receive generated definitions, addressed by kind (not by position). */
 const fragmentKinds = {
   journey: "progression/journey.json", battles: "battles/catalog.json", dates: "romance/date_catalog.json",
@@ -44,8 +44,9 @@ const fragmentKinds = {
   translations: "learning/translations.json",
 } as const satisfies Record<string, MergedKind>;
 type FragmentName = keyof typeof fragmentKinds;
-const fragmentFile = (layer: string, name: FragmentName) => `${layer}/${fragmentKinds[name]}`;
-const fragmentFiles = (layer: string) => (Object.keys(fragmentKinds) as FragmentName[]).map((name) => fragmentFile(layer, name));
+/** The fragments are parts of the journey's data file (its catalogs, by kind). */
+const fragmentFile = (layer: string) => `${layer}/${JOURNEY_DATA_FILE}`;
+const fragmentFiles = (layer: string) => [fragmentFile(layer)];
 // An unchanged file keeps its exact text, a changed one its own key order (json-text.ts).
 const textKeeping = jsonTextKeeping;
 /** Original file contents for a release; null marks a fragment the layer does not have yet. */
@@ -62,19 +63,18 @@ export function journeyReleaseChanges(original: ReleaseFiles, journeyId: string,
   manifest.status = "available";
   result[files[0]] = textKeeping(original[files[0]], manifest);
   for (const id of prefix(cityIds, through)) {
-    const cityFile = `${layer}/cities/${id}.json`;
-    const travelFile = `${layer}/travel/${id}.json`;
-    if (typeof original[cityFile] !== "string" || typeof original[travelFile] !== "string") throw new Error(`都市 ${id} の都市ファイルか travel ファイルがないか、中の都市IDが違います。`);
-    const city = JSON.parse(original[cityFile]);
-    const travel = JSON.parse(original[travelFile]);
-    if (city.id !== id || travel.cityId !== id || !Array.isArray(travel.events)) throw new Error(`都市 ${id} の都市ファイルか travel ファイルがないか、中の都市IDが違います。`);
+    const dataFile = `${layer}/${cityDataPath(id)}`;
+    const missing = `都市 ${id} のデータファイル（${cityDataPath(id)}）がないか、その city・travel がないか、中の都市IDが違います。`;
+    if (typeof original[dataFile] !== "string") throw new Error(missing);
+    const data = JSON.parse(original[dataFile]);
+    const { city, travel } = data;
+    if (city?.id !== id || travel?.cityId !== id || !Array.isArray(travel.events)) throw new Error(missing);
     city.productionStatus = "complete";
     travel.events = travel.events.map(({ contentStatus, ...event }: { contentStatus?: string; [key: string]: unknown }) => {
       if (contentStatus !== undefined && contentStatus !== "pending_content") throw new Error(`都市 ${id} の地図の出来事に、知らない公開状態（contentStatus）があります（"pending_content" にするか、書きません）。`);
       return event;
     });
-    result[cityFile] = textKeeping(original[cityFile], city);
-    result[travelFile] = textKeeping(original[travelFile], travel);
+    result[dataFile] = textKeeping(original[dataFile], data);
   }
   return result;
 }
@@ -91,21 +91,25 @@ export function mergeJourneyReleaseFragments(original: ReleaseFiles, release: Re
   { layer = CONTENT_DIRECTORY, merged = {} }: { layer?: string; merged?: MergedCatalogValues } = {}): Record<string, string> {
   const result = { ...release };
   const read = (file: string): any => JSON.parse(result[file] ?? original[file] ?? "null");
+  // The journey's data file, whose catalogs get the fragments (one the layer does not have yet starts empty).
+  const journeyFile = fragmentFile(layer);
+  const journeyData = read(journeyFile) ?? { schemaVersion: 1 };
+  const catalogs: Record<string, unknown> = journeyData.catalogs ?? {};
   // Keys an existing fragment leaves out are added for editing and trimmed again when they stay empty.
   const added = new Map<FragmentName, ReadonlyMap<string, unknown>>();
   const fragment = (name: FragmentName): any => {
-    const file = fragmentFile(layer, name);
     const schemaVersion = merged[fragmentKinds[name]]?.schemaVersion;
-    if (!(result[file] ?? original[file])) return emptyCatalog(fragmentKinds[name], schemaVersion);
-    const data = read(file);
+    const data = catalogs[fragmentKinds[name]] as Record<string, unknown> | undefined;
+    if (!data) return emptyCatalog(fragmentKinds[name], schemaVersion);
     added.set(name, completeFragment(fragmentKinds[name], data, schemaVersion));
     return data;
   };
   const write = (name: FragmentName, value: Record<string, unknown>) => {
-    const file = fragmentFile(layer, name);
-    // A fragment (or a key of it) the layer does not have yet is created only when it gains entries.
-    if (typeof original[file] !== "string" && isDeepStrictEqual(value, emptyCatalog(fragmentKinds[name], value.schemaVersion))) return;
-    result[file] = textKeeping(original[file], trimFragment(value, added.get(name) ?? new Map()));
+    // A fragment (or a key of it) the journey does not have yet is created only when it gains entries.
+    if (catalogs[fragmentKinds[name]] === undefined && isDeepStrictEqual(value, emptyCatalog(fragmentKinds[name], value.schemaVersion))) return;
+    catalogs[fragmentKinds[name]] = trimFragment(value, added.get(name) ?? new Map());
+    journeyData.catalogs = catalogs;
+    result[journeyFile] = textKeeping(original[journeyFile], journeyData);
   };
   const others = (name: FragmentName, key: string): any[] => merged[fragmentKinds[name]]?.[key] ?? [];
   const merge = (existing: any[], incoming: readonly any[], label: string, all: readonly any[] = []) => {
@@ -176,12 +180,13 @@ export function mergeJourneyReleaseFragments(original: ReleaseFiles, release: Re
   const cityIds = new Set([...fragments.episodes.map((item) => item.cityId), ...fragments.landmarks.map((item) => item.cityId),
     ...fragments.finaleEvents.map((item) => item.cityId)]);
   for (const cityId of cityIds) {
-    const travelFile = `${layer}/travel/${cityId}.json`;
-    if (!(travelFile in release)) throw new Error(`作った断片に、今回公開しない都市があります: ${cityId}`);
+    const dataFile = `${layer}/${cityDataPath(cityId)}`;
+    if (!(dataFile in release)) throw new Error(`作った断片に、今回公開しない都市があります: ${cityId}`);
     const cityLandmarks = fragments.landmarks.filter((item) => item.cityId === cityId);
     const finales = fragments.finaleEvents.filter((item) => item.cityId === cityId).map(({ contentStatus: _pending, ...event }) => event);
     if (!cityLandmarks.length && !finales.length) continue;
-    const travel = read(travelFile);
+    const data = read(dataFile);
+    const { travel } = data;
     for (const landmark of cityLandmarks) {
       const place = travel.places.find((item: { id: string }) => item.id === landmark.id);
       if (!place) throw new Error(`作った断片の観光地 ${landmark.id} の地点が、都市の travel にありません。`);
@@ -189,7 +194,7 @@ export function mergeJourneyReleaseFragments(original: ReleaseFiles, release: Re
       if (!place.landmarkIds.includes(landmark.id)) place.landmarkIds.push(landmark.id);
     }
     merge(travel.events, finales, "フィナーレの地図の出来事");
-    result[travelFile] = textKeeping(original[travelFile], travel);
+    result[dataFile] = textKeeping(original[dataFile], data);
   }
   return result;
 }
@@ -242,7 +247,7 @@ export function writeJourneyReleaseFiles(root: string, original: ReleaseFiles, n
   });
   if (!validSet || requested.some((file) => !Object.hasOwn(original, file) || typeof next[file] !== "string" ||
     (typeof original[file] !== "string" && !(original[file] === null && fragments.has(file)))))
-    throw new Error("書き込むファイルの組が正しくありません（旅行編の登録・都市・travel・断片のファイルだけを書きます）。");
+    throw new Error("書き込むファイルの組が正しくありません（旅行編の登録・都市のデータファイル・旅行編のデータファイルだけを書きます）。");
   const files = changedReleaseFiles(original, next);
   const current = (relative: string) => {
     const target = path.join(root, relative);

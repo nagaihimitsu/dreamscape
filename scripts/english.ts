@@ -141,12 +141,19 @@ export function jsonUnits(value: unknown, skipped: ReadonlySet<string> = SKIPPED
  */
 export const SKIPPED_KEYS: ReadonlySet<string> = new Set(["authoring", "vocabularyJa", "voiceCredits"]);
 /**
- * The data files the English version does not translate: the Japanese of the quizzes' English (translations, word
- * meanings, the English notes' explanations, which English play does not show) and the transit ledgers (never shipped).
+ * The catalogs the English version does not translate (a core layer's file at that path, a journey's data file's part
+ * of it): the Japanese of the quizzes' English (translations, word meanings, the English notes' explanations, which
+ * English play does not show).
  */
 export function untranslatedDataFile(relative: string): boolean {
-  return relative === "learning/translations.json" || relative === "learning/word-meanings.json" ||
-    relative === "learning/details.json" || /^travel\/[^/]+-transit\.json$/u.test(relative);
+  return relative === "learning/translations.json" || relative === "learning/word-meanings.json" || relative === "learning/details.json";
+}
+
+/** What of a journey's data file the English version translates: all but its transit ledger (never shipped) and the untranslated catalogs. */
+export function translatedSections(data: Record<string, unknown>): Record<string, unknown> {
+  const { transit: _transit, catalogs, ...rest } = data;
+  if (!catalogs || typeof catalogs !== "object" || Array.isArray(catalogs)) return rest;
+  return { ...rest, catalogs: Object.fromEntries(Object.entries(catalogs).filter(([kind]) => !untranslatedDataFile(kind))) };
 }
 
 /** The English of a file's texts: Japanese → English, the translated ones only. */

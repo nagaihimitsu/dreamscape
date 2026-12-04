@@ -47,12 +47,16 @@ export const journeyManifestSchema = z.object({
 /** The key order of every manifest (the schema's): the tools and journey:new keep it, so manifests read alike. */
 export const MANIFEST_KEY_ORDER: readonly string[] = Object.keys(journeyManifestSchema.shape);
 
-/** Where a kind of file lives: below every content layer (the core `content/`, each journey folder and the sample journey). */
-type Target = { file: string; titleJa: string; schema: z.ZodType; patterns: string[]; exclude?: string[];
+/**
+ * A schema file and where its kind of file lives: below every content layer (the core `content/`, each journey folder and
+ * the sample journey). A target without patterns is a part another schema refers to (a data file's section).
+ */
+type Target = { file: string; titleJa: string; schema: z.ZodType | DataSchema; patterns: string[]; exclude?: string[];
   /** A catalog merged from layers: its merge table (a layer's file may leave out the keys it lists). */
   fragment?: FieldTable };
+/** A data file's schema: its sections, each another schema file (by its `file`), a list of one for a list section. */
+type DataSchema = { sections: Record<string, { file: string; list?: boolean }>; required: string[] };
 const layers = ["content", "journeys/*/content", "authoring/templates/*"];
-const inLayers = (relative: string) => layers.map((layer) => `/${layer}/${relative}`);
 const inJourneys = (relative: string) => layers.slice(1).map((layer) => `/${layer}/${relative}`);
 
 /** The catalogs merged from layers, by file (CATALOG_RULES). A layer's file may leave out keys, so no top-level key is required. */
@@ -86,21 +90,30 @@ export const CATALOG_SCHEMAS: Record<MergedKind, { titleJa: string; schema: z.Zo
   "tourism/catalog.json": { titleJa: "観光地・手がかり・画像", schema: tourismCatalogSchema },
 };
 
+const catalogFile = (kind: string) => kind.replace(".json", "").replace("/", "-");
+/** A data file's `catalogs`: each catalog's part, by its kind (content-layout.ts DATA_SECTIONS). */
+const catalogSections = { catalogs: { file: "catalogs" } };
+
 export const SCHEMA_TARGETS: readonly Target[] = [
   { file: "manifest", titleJa: "旅行編の登録（manifest.json）", schema: journeyManifestSchema, patterns: inJourneys("manifest.json") },
-  { file: "city", titleJa: "都市（cities/<都市ID>.json）", schema: content.citySchema, patterns: inJourneys("cities/*.json") },
-  { file: "travel", titleJa: "都市の地点・経路・出来事（travel/<都市ID>.json）", schema: travelCatalogSchema, patterns: inJourneys("travel/*.json"),
-    exclude: [...inJourneys("travel/*-settings.json"), ...inJourneys("travel/*-transit.json")] },
-  { file: "travel-settings", titleJa: "都市の旅行設定（travel/<都市ID>-settings.json）", schema: travelSettingsSchema, patterns: inJourneys("travel/*-settings.json") },
-  { file: "transit-ledger", titleJa: "交通判断台帳（travel/<都市ID>-transit.json）", schema: transitLedgerSchema, patterns: inJourneys("travel/*-transit.json") },
-  // A quiz may sit in a folder below quizzes/ (content-layout.ts; docs/02 `quizzes/**/*.json`).
-  { file: "quiz", titleJa: "クイズ（quizzes/**/*.json）", schema: content.quizSchema, patterns: inJourneys("quizzes/**/*.json"),
-    exclude: inJourneys("quizzes/**/*.example.json") },
-  { file: "quiz-example", titleJa: "例のクイズ（quizzes/**/*.example.json）", schema: content.quizExampleSchema, patterns: inJourneys("quizzes/**/*.example.json") },
-  { file: "tour", titleJa: "ツアー（tours/<ツアーID>.json）", schema: tourSchema, patterns: inJourneys("tours/*.json") },
+  // The data files (docs/16_SCENARIO_FORMAT.md) and their sections.
+  { file: "journey-data", titleJa: "旅行編のデータファイル（journey.data.json）", patterns: inJourneys("journey.data.json"),
+    schema: { sections: catalogSections, required: ["schemaVersion"] } },
+  { file: "city-data", titleJa: "都市のデータファイル（cities/<都市ID>/<都市ID>.data.json）", patterns: inJourneys("cities/*/*.data.json"),
+    schema: { sections: { city: { file: "city" }, travel: { file: "travel" }, travelSettings: { file: "travel-settings" }, transit: { file: "transit-ledger" },
+      tours: { file: "tour", list: true }, quizzes: { file: "quiz", list: true }, exampleQuizzes: { file: "quiz-example", list: true }, ...catalogSections },
+    required: ["schemaVersion", "city", "travel", "travelSettings"] } },
+  { file: "city", titleJa: "都市（データファイルの city）", schema: content.citySchema, patterns: [] },
+  { file: "travel", titleJa: "都市の地点・経路・出来事（データファイルの travel）", schema: travelCatalogSchema, patterns: [] },
+  { file: "travel-settings", titleJa: "都市の旅行設定（データファイルの travelSettings）", schema: travelSettingsSchema, patterns: [] },
+  { file: "transit-ledger", titleJa: "交通判断台帳（データファイルの transit）", schema: transitLedgerSchema, patterns: [] },
+  { file: "quiz", titleJa: "クイズ（データファイルの quizzes）", schema: content.quizSchema, patterns: [] },
+  { file: "quiz-example", titleJa: "例のクイズ（データファイルの exampleQuizzes）", schema: content.quizExampleSchema, patterns: [] },
+  { file: "tour", titleJa: "ツアー（データファイルの tours）", schema: tourSchema, patterns: [] },
+  // The catalogs: a core layer's file at its kind's path, a journey's part in its data files' `catalogs`.
   ...Object.entries(CATALOG_SCHEMAS).map(([kind, { titleJa, schema }]) => ({
-    file: kind.replace(".json", "").replace("/", "-"), titleJa: `${titleJa}（${kind}）`, schema,
-    patterns: CORE_LAYER_KINDS.has(kind as MergedKind) ? inLayers(kind) : inJourneys(kind), fragment: catalogFields(kind as MergedKind) })),
+    file: catalogFile(kind), titleJa: `${titleJa}（${kind}）`, schema,
+    patterns: CORE_LAYER_KINDS.has(kind as MergedKind) ? [`/content/${kind}`] : [], fragment: catalogFields(kind as MergedKind) })),
 ];
 
 /** The merge table of a catalog kind (CATALOG_RULES): which keys, at every depth, a layer's file may leave out. */
@@ -121,9 +134,21 @@ function withoutMergedRequired(schema: Record<string, unknown>, fields: FieldTab
     }))]));
 }
 
+/** A data file's JSON Schema: its sections refer to their schema files; `catalogs` to each catalog kind's. */
+function dataJsonSchema(schema: DataSchema): Record<string, unknown> {
+  const ref = (file: string) => ({ $ref: `./${file}.schema.json` });
+  const catalogs = { type: "object", additionalProperties: false,
+    properties: Object.fromEntries(Object.keys(CATALOG_SCHEMAS).map((kind) => [kind, ref(catalogFile(kind))])) };
+  return { $schema: "https://json-schema.org/draft/2020-12/schema", type: "object", additionalProperties: false,
+    properties: { schemaVersion: { const: 1 }, ...Object.fromEntries(Object.entries(schema.sections).map(([name, section]) =>
+      [name, section.file === "catalogs" ? catalogs : section.list ? { type: "array", items: ref(section.file) } : ref(section.file)])) },
+    required: schema.required };
+}
+
 /** The JSON Schema of a target: zod's input form; conditions and other custom parts accept any value. */
 function jsonSchemaOf(target: Target): Record<string, unknown> {
-  const generated = z.toJSONSchema(target.schema, { io: "input", unrepresentable: "any" }) as Record<string, unknown>;
+  const generated = "sections" in target.schema ? dataJsonSchema(target.schema)
+    : z.toJSONSchema(target.schema, { io: "input", unrepresentable: "any" }) as Record<string, unknown>;
   // A catalog of a layer may leave out the keys the merge table lists (the merged catalog has them all; content:build checks it).
   const { $schema, required, ...body } = target.fragment ? withoutMergedRequired(generated, target.fragment) : generated;
   return { $schema, title: `Dreamscape: ${target.titleJa}`,
@@ -152,8 +177,8 @@ export function readEditorSettings(content: string): Record<string, unknown> {
 export function generatedSchemaFiles(currentSettings: Record<string, unknown> = {}): Map<string, string> {
   const files = new Map<string, string>();
   for (const target of SCHEMA_TARGETS) files.set(`${SCHEMA_DIRECTORY}/${target.file}.schema.json`, text(jsonSchemaOf(target)));
-  const schemas = SCHEMA_TARGETS.map((target) => ({ fileMatch: [...target.patterns, ...(target.exclude ?? []).map((pattern) => `!${pattern}`)],
-    url: `./${SCHEMA_DIRECTORY}/${target.file}.schema.json` }));
+  const schemas = SCHEMA_TARGETS.filter((target) => target.patterns.length).map((target) => ({
+    fileMatch: [...target.patterns, ...(target.exclude ?? []).map((pattern) => `!${pattern}`)], url: `./${SCHEMA_DIRECTORY}/${target.file}.schema.json` }));
   files.set(EDITOR_SETTINGS_FILE, text({ ...currentSettings, "json.schemas": schemas }));
   return files;
 }

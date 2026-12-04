@@ -43,6 +43,6 @@
 
 ## 正本と今後の編集
 
-実行時の正本は `content/cities/`、`content/travel/` と既存の画像・背景・行き先カタログです。都市単位の編集には [city:bundle](../../../../../authoring/CITY_BUNDLES.md) を使ってください。調査フォルダの `catalog-fragments.json` や組み立てスクリプトは初回取り込み記録であり、正本を継続的に上書きする同期元ではありません。交通判断台帳と `authoring/drafts/uzbekistan/observation-cards.json` は編集・検証時に参照する現行の資料です。
+実行時の正本は `content/cities/<都市>/<都市>.data.json` と、`content/journey.data.json` の既存の画像・背景・行き先カタログです。都市のデータは、この都市のデータファイルを直接編集してください。調査フォルダの `catalog-fragments.json` や組み立てスクリプトは初回取り込み記録であり、正本を継続的に上書きする同期元ではありません。交通判断台帳と `authoring/drafts/uzbekistan/observation-cards.json` は編集・検証時に参照する現行の資料です。
 
 残る制作物と取り込みコマンドは [共通のシナリオ取り込み手順](../../../../../authoring/JOURNEY_AUTHORING.md) にまとめています。シナリオ制作には案内・対決・デート・フィナーレ・エピローグのInkと題名・紹介・人物・思い出のメタデータを含み、クイズには和訳も含みます。B/Cは舞台と問いをこの段階で決めます。

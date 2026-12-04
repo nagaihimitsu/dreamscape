@@ -10,7 +10,7 @@ import { buildContent } from "../../scripts/content-pipeline";
 import { contentSourcesFromTree, listFiles, loadContentSources, selectJourneys, type ContentSources } from "../../scripts/content-sources";
 import { validateContent } from "../../scripts/content-validation";
 import { inspectJourneyReadiness, journeyReadinessInput } from "../../scripts/journey-readiness";
-import { readSampleJourney, withoutOptionalParts } from "../../scripts/sample-journey";
+import { readSampleJourney, sampleEntriesOf, withoutEntries, withoutOptionalParts } from "../../scripts/sample-journey";
 
 // The sample journey (authoring/templates/sample_trip/) is the minimum example
 // of a journey folder. Its README lists the required files with the error each
@@ -47,11 +47,11 @@ describe("sample journey", () => {
     minimal = withoutOptionalParts(full, readme);
   });
 
-  it("(c) lists every file of the folder in its README, each once, as required or optional", () => {
-    expect(readme.core).toHaveLength(19);
+  it("(c) lists every file and data file section of the folder in its README, each once, as required or optional", () => {
+    expect(readme.core).toHaveLength(18);
     const listed = [...readme.core.map((item) => item.file), ...optionalFiles];
     expect(new Set(listed).size).toBe(listed.length);
-    expect(listed.sort()).toEqual(sampleFiles);
+    expect(listed.sort()).toEqual(sampleEntriesOf(full));
     // Each Ink file starts with comments that explain the rules of its kind of script.
     for (const file of sampleFiles.filter((name) => name.endsWith(".ink")))
       expect(readFileSync(path.join(folder, file), "utf8"), file).toMatch(/^\/\/ \S/u);
@@ -79,14 +79,13 @@ describe("sample journey", () => {
 
   it("(b) still builds without its optional parts, and stops without any one required file", () => {
     expect(() => validateContent(sourcesWith(full))).not.toThrow();
-    expect([...minimal.keys()].sort()).toEqual(readme.core.map((item) => item.file).sort());
+    expect(sampleEntriesOf(minimal)).toEqual(readme.core.map((item) => item.file).sort());
     expect(() => validateContent(sourcesWith(minimal))).not.toThrow();
     // Nothing of the optional parts is left in the minimal subset.
     for (const [file, bytes] of minimal)
       if (bytes) for (const id of optionalIds) expect(bytes.toString("utf8"), `${file}: ${id}`).not.toContain(`"${id}"`);
     for (const { file, error } of readme.core) {
-      const files = new Map(minimal);
-      files.delete(file);
+      const files = withoutEntries(minimal, [file]);
       // "…" in the README stands for the part of the message that differs by machine (the absolute folder).
       const message = new RegExp(error.split("…").map((part) => part.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")).join(".*"), "u");
       expect(() => validateContent(sourcesWith(files)), file).toThrow(message);
@@ -105,8 +104,9 @@ describe("sample journey", () => {
 
   it("spreads its correct answers over the options, also without the optional parts (journey:new copies them)", () => {
     const correctLetters = (files: ReadonlyMap<string, Buffer | null>) => [...files]
-      .filter(([file, bytes]) => file.startsWith("quizzes/") && bytes)
-      .flatMap(([, bytes]) => (JSON.parse(bytes!.toString("utf8")) as { questions: { options: { id: string }[]; correctOptionId: string }[] }).questions)
+      .filter(([file, bytes]) => file.endsWith(".data.json") && bytes)
+      .flatMap(([, bytes]) => ((JSON.parse(bytes!.toString("utf8")) as { quizzes?: { questions: { options: { id: string }[]; correctOptionId: string }[] }[] }).quizzes ?? [])
+        .flatMap((quiz) => quiz.questions))
       .map((question) => {
         expect(question.options.map((option) => option.id)).toEqual(["A", "B", "C"]);
         return question.correctOptionId;

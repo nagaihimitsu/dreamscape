@@ -33,7 +33,7 @@ export function ambienceIdOf(assetPath: string): string | undefined {
 const trackRef = z.string().regex(SOUND_ID, "Expected a track ID of a-z, 0-9 and _");
 
 /**
- * Where a list's tracks play: `places`, a place of the journey's cities (a `places[].id` of its travel/<city>.json) with
+ * Where a list's tracks play: `places`, a place of the journey's cities (a `places[].id` of its cities' travel) with
  * its own track (only a journey's list may give one; content:build checks it).
  */
 export const ambiencePlaySchema = z.object({

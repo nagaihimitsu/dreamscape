@@ -1,12 +1,11 @@
 import { dataLanguageWarnings } from "../../scripts/data-language";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
-import { readFileSync } from "node:fs";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { Story } from "inkjs";
 import { buildContent } from "../../scripts/content-pipeline";
-import { changeCatalogEntry, prepareContentFixture, quizSourceFile, storySourceFile } from "./test-fixtures";
+import { changeCatalogEntry, changeQuiz as changeQuizIn, prepareContentFixture, quizSource, storySourceFile } from "./test-fixtures";
 import battleData from "./generated/content/battles/catalog.json";
 import { quizSchema, type BattleDefinition } from "./schemas";
 import { splitStoryAddress, storyFileOf } from "./story-address";
@@ -16,10 +15,9 @@ let fixture: string;
 /** The Last Supper battle; its quiz and Ink (a knot of its place file), edited below, are found by their IDs. */
 const battleId = "milano_last_supper_01";
 const battle = battleData.battles.find((entry) => entry.id === battleId)!;
-const quizPath = quizSourceFile(battle.quizId);
 const inkPath = storySourceFile(storyFileOf(battle.storyId));
-// The quiz as written in its file; the tests below write invalid values into it on purpose.
-const quizData: Record<string, any> = JSON.parse(readFileSync(quizPath, "utf8"));
+// The quiz as written in its city's data file; the tests below write invalid values into it on purpose.
+const quizData: Record<string, any> = quizSource(battle.quizId).quiz;
 
 beforeEach(async () => {
   fixture = await mkdtemp(path.join(tmpdir(), "dreamscape-battle-content-"));
@@ -30,9 +28,7 @@ afterEach(async () => {
 });
 
 async function changeQuiz(change: (quiz: typeof quizData) => void) {
-  const quiz = structuredClone(quizData);
-  change(quiz);
-  await writeFile(path.join(fixture, quizPath), JSON.stringify(quiz));
+  await changeQuizIn(fixture, battle.quizId, change);
 }
 async function changeBattle(change: (battle: BattleDefinition, catalog: { battles: BattleDefinition[] }) => void) {
   await changeCatalogEntry(fixture, "battles/catalog.json", "battles", battleId, change);
@@ -201,13 +197,8 @@ describe("battle content contract", () => {
     expect(japanese[0].message).toMatch(/^日本語の欄に日本語がありません：.+ の questions\[0\]\.correctExplanationJa「He sits in the cente…」/u);
   });
 
-  it("rejects duplicate production quiz IDs across files", async () => {
-    // A quiz file is named after its ID, so the second file with the same ID sits in a subfolder.
-    await mkdir(path.join(fixture, path.dirname(quizPath), "copy"), { recursive: true });
-    await writeFile(
-      path.join(fixture, path.dirname(quizPath), "copy", path.basename(quizPath)),
-      JSON.stringify(quizData),
-    );
+  it("rejects duplicate production quiz IDs", async () => {
+    await changeQuizIn(fixture, battle.quizId, (quiz, list) => list.push(structuredClone(quiz)));
     await expect(buildContent(fixture, false)).rejects.toThrow(
       "Duplicate quizId",
     );

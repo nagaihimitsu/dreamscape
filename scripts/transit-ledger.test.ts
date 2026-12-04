@@ -34,7 +34,7 @@ const counts = (taxi: Partial<Record<string, number>>, tram: Partial<Record<stri
   tram: { available: 0, not_suitable: 0, not_applicable: 0, inconclusive: 0, ...tram },
   taxi: { available: 0, not_suitable: 0, not_applicable: 0, inconclusive: 0, ...taxi },
 });
-const FILE = "journeys/test_trip/content/travel/test_city-transit.json";
+const FILE = "journeys/test_trip/content/cities/test_city/test_city.data.json の transit";
 
 describe("per-city transit ledger", () => {
   it("has one decision per ordered pair and declared mode, counted per mode and status", () => {

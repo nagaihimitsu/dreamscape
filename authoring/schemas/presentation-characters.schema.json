@@ -119,6 +119,17 @@
               "additionalProperties": false
             }
           },
+          "sceneCostumes": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "additionalProperties": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            }
+          },
           "costumes": {
             "type": "array",
             "items": {

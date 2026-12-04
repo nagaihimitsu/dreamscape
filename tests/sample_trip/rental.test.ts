@@ -1,6 +1,6 @@
 // Rentals on the sample journey's optional part 「乗り物（貸し自転車）」: the
 // rental bicycle is declared with `"rental": true`, rented at the hotel
-// (travel/mihon-settings.json rentals) and ridden until the party leaves
+// (the travelSettings rentals of cities/mihon/mihon.data.json) and ridden until the party leaves
 // the city. Without it every place is reached on foot.
 import { describe, expect, it } from "vitest";
 import { cityContents, getCityContent } from "../../src/content";

@@ -560,7 +560,7 @@ export function parseStoryTags(
         throw new Error(`# minigame: ${value}: no mini-game in a confession date or her answer to a deferral: her answer must never look decided by skill or luck ` +
           "(docs/13 1.4); write it in a scene before or after it (# at: date <the confession>)");
       if (context.miniGames === false)
-        throw new Error(`# minigame: ${value}: a mini-game runs at a choice set of a scene written in a place file (stories/places/: a date, ` +
+        throw new Error(`# minigame: ${value}: a mini-game runs at a choice set of a scene written in a place file (a scenario of cities/<city>/ or journey.ink: a date, ` +
           "a talk or encounter, a guide, an arrival, an epilogue, a tour leg or a battle's talk, in its knot or a helper knot it calls), " +
           "not in a catalog encounter, a one-scene date, a scene without choices or a quiz's or reasoning's call (docs/13 1.3)");
       if (result.minigame) throw new Error("Duplicate minigame tag");

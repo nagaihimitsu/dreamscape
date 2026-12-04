@@ -111,6 +111,8 @@ function mergeFields(
       const owners: Record<string, string> = Object.create(null);
       for (const source of present) {
         const layer = source.core ? "core" : source.layer ?? source.file;
+        // A layer gives one value: two files of a journey (its data files) cannot both set it.
+        if (Object.hasOwn(owners, layer)) throw new Error(`"${name}" of ${kind} is set twice in one layer: ${owners[layer]} and ${source.file}`);
         byLayer[layer] = source.data[key];
         owners[layer] = source.file;
       }

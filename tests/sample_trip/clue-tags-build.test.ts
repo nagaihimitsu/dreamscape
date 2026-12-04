@@ -11,7 +11,7 @@ import { validateContent } from "../../scripts/content-validation";
 
 const repository = path.resolve(".");
 const prefix = `${SAMPLE_JOURNEY_DIRECTORY}/`;
-const TOWER = "stories/places/smp_mihon_clock_tower.ink";
+const TOWER = "cities/mihon/smp_mihon_clock_tower.ink";
 const RAIN = "smp_obs_mihon_market_rain";
 const HANDS = "smp_obs_mihon_clock_tower_hands";
 // The bell talk's 「下から見上げておく」 records the coach stop's clue already (the sample's optional part, 2026-11-18).

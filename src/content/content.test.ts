@@ -16,12 +16,13 @@ import { tourismCatalogSchema } from "./tourism-schemas";
 import { parseStoryTags } from "./tags";
 import { isPlaceStory, splitStoryAddress, storyFileOf } from "./story-address";
 import { RELATIONSHIP_TONES } from "../domain/romance-tone";
-import { changeCatalogEntry, MILAN_EFFECTS_FILE, ONE_SCENE_CONFESSION_EFFECTS, ONE_SCENE_DATE_EFFECTS, ONE_SCENE_DATE_FILE, oneSceneCafeDate, oneSceneConfession, prepareContentFixture, quizSourceFile, registerOwnArtwork, storySourceFile } from "./test-fixtures";
+import { changeCatalogEntry, changeMilanEffects, readCatalogPart, writeCatalogPart, ONE_SCENE_CONFESSION_EFFECTS, ONE_SCENE_DATE_EFFECTS, ONE_SCENE_DATE_FILE, oneSceneCafeDate, oneSceneConfession, prepareContentFixture, changeQuiz, registerOwnArtwork, storySourceFile } from "./test-fixtures";
 
 let fixture: string;
 // The checks of a one-scene date (# effect: after each choice) run on Milan's cafe date put back in that form in the
 // fixture (oneSceneCafeDate); the game's dates are knots of place files.
-const dateFile = "journeys/milano/content/romance/date_catalog.json";
+/** Milan's data file: its catalogs (the date catalog, the tourism catalog, its characters' part…). */
+const milanData = "journeys/milano/content/journey.data.json";
 
 beforeEach(async () => {
   fixture = await mkdtemp(path.join(tmpdir(), "dreamscape-content-"));
@@ -111,10 +112,10 @@ describe("content build acceptance", () => {
     const record = { id: "milano_content_test_photo", path: photo, width: 2000, height: 1000, altJa: "試験用の写真。", isPlaceholder: false,
       sourceUrl: "https://commons.wikimedia.org/wiki/File:Content_test.jpg", licenseName: "CC BY-SA 4.0",
       licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0", creditJa: "写真：試験", modificationJa: "試験用の写真。変換版もCC BY-SA 4.0で提供。", checkedAt: "2026-11-08" };
-    const catalogFile = path.join(fixture, "journeys/milano/content/tourism/catalog.json");
-    const catalog = JSON.parse(await readFile(catalogFile, "utf8"));
+    const catalogFile = path.join(fixture, milanData);
+    const catalog = await readCatalogPart(catalogFile, "tourism/catalog.json");
     const warningsAbout = async (assets: unknown[], id = record.id) => {
-      await writeFile(catalogFile, JSON.stringify({ ...catalog, assets: [...catalog.assets, ...assets] }));
+      await writeCatalogPart(catalogFile, "tourism/catalog.json", { ...catalog, assets: [...catalog.assets, ...assets] });
       return (await buildContent(fixture, false)).warnings.filter((warning) => warning.message.includes(id));
     };
     // A placeholder of the same size, and a byte copy of a sample image (what journey:new copies) whose isPlaceholder was
@@ -130,7 +131,7 @@ describe("content build acceptance", () => {
     const { width, height } = await sharp(sampleImage).metadata();
     const copyRecord = { ...record, id: "milano_content_test_copy", path: copy, width: width!, height: height! };
     const warnings = await warningsAbout([record, placeholderPhoto, copyRecord], "milano_content_test_");
-    expect(warnings).toEqual([{ kind: "tourism-photo", message: "観光写真を軽くできます: journeys/milano/content/tourism/catalog.json の " +
+    expect(warnings).toEqual([{ kind: "tourism-photo", message: "観光写真を軽くできます: journeys/milano/content/journey.data.json の " +
       "\"milano_content_test_photo\"（assets/tourism/content-test-photo.jpg、JPEG 2000×1000）。npm run images:optimize -- --journey milano --write で、" +
       "WebPにして1600×1800pxの枠に収めます。" }]);
     // The same picture re-encoded (no longer a byte copy) is a photo like any other.
@@ -182,7 +183,7 @@ describe("content build acceptance", () => {
     // Isolate the required-character check from wardrobe's own references
     // (Milan's fragment holds only its wardrobe city).
     delete data.wardrobe;
-    await rm(path.join(fixture, "journeys/milano/content/presentation/characters.json"));
+    await writeCatalogPart(path.join(fixture, milanData), "presentation/characters.json", undefined);
     data.characters[0].id = "unknown";
     await writeFile(file, JSON.stringify(data));
     await expect(buildContent(fixture, false)).rejects.toThrow("Unknown required character ID: heroine");
@@ -282,16 +283,16 @@ describe("content build acceptance", () => {
     // Countries are shared (core); each journey assigns its own cities.
     const file = path.join(fixture, "content/presentation/characters.json");
     const data = JSON.parse(await readFile(file, "utf8"));
-    const milanoFile = path.join(fixture, "journeys/milano/content/presentation/characters.json");
-    const milano = JSON.parse(await readFile(milanoFile, "utf8"));
+    const milanoFile = path.join(fixture, milanData);
+    const milano = await readCatalogPart(milanoFile, "presentation/characters.json");
     milano.wardrobe.cities.missing_city = { country: "IT" };
-    await writeFile(milanoFile, JSON.stringify(milano));
+    await writeCatalogPart(milanoFile, "presentation/characters.json", milano);
     await expect(buildContent(fixture, false)).rejects.toThrow("Unknown city in character wardrobe: missing_city");
     delete milano.wardrobe.cities.missing_city;
     data.wardrobe.countries.FR = { region: "south_europe" };
     milano.wardrobe.cities.milano.country = "FR";
     await writeFile(file, JSON.stringify(data));
-    await writeFile(milanoFile, JSON.stringify(milano));
+    await writeCatalogPart(milanoFile, "presentation/characters.json", milano);
     await expect(buildContent(fixture, false)).rejects.toThrow("Character wardrobe country mismatch: milano/FR (expected IT)");
   });
   it("rejects a wardrobe scene assignment that no playable scene uses", async () => {
@@ -457,7 +458,7 @@ describe("content build acceptance", () => {
   });
 
   it("rejects malformed JSON syntax", async () => {
-    await writeFile(path.join(fixture, dateFile), '{"dates":');
+    await writeFile(path.join(fixture, milanData), '{"catalogs":');
     await expect(buildContent(fixture, false)).rejects.toThrow(
       "Cannot read JSON",
     );
@@ -485,13 +486,13 @@ describe("content build acceptance", () => {
   it("rejects relationship rewards attached to confession outcomes", async () => {
     // The one-scene confession's outcome effects (Milan's confession is a place file's knot without them since 2026-11-13).
     await oneSceneConfession(fixture);
-    const effectsFile = path.join(fixture, MILAN_EFFECTS_FILE);
-    const original = await readFile(effectsFile, "utf8");
     for (const field of ["affectionDelta", "trustDelta", "sparkDelta"]) {
-      // One field at a time, from the catalog as the fixture wrote it.
-      const catalog = JSON.parse(original) as { effects: Record<string, unknown>[] };
-      catalog.effects.find((effect) => effect.id === "milano_confession_accepted")![field] = 1;
-      await writeFile(effectsFile, JSON.stringify(catalog));
+      // One field at a time, the others as the fixture wrote them.
+      await changeMilanEffects(fixture, (catalog) => {
+        const accepted = catalog.effects.find((effect) => effect.id === "milano_confession_accepted");
+        for (const other of ["affectionDelta", "trustDelta", "sparkDelta"]) if (other in accepted) accepted[other] = 0;
+        accepted[field] = 1;
+      });
       await expect(buildContent(fixture, false)).rejects.toThrow(
         "Confession outcome cannot award relationship points",
       );
@@ -570,11 +571,10 @@ describe("content build acceptance", () => {
   });
 
   it("still validates the example quiz, which is never played", async () => {
-    await replace(
-      quizSourceFile("milano_last_supper_example_quiz"),
-      '"correctOptionId": "A"',
-      '"correctOptionId": "D"',
-    );
+    await changeQuiz(fixture, "milano_last_supper_example_quiz", (quiz) => {
+      expect(quiz.questions[0].correctOptionId).toBe("A");
+      quiz.questions[0].correctOptionId = "D";
+    });
     await expect(buildContent(fixture, false)).rejects.toThrow(
       "Invalid correct option",
     );

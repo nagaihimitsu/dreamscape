@@ -5,9 +5,11 @@ import { isDeepStrictEqual } from "node:util";
 //
 // Layers: the core layer is `content/`; the `content/` folder of every journey
 // folder `journeys/<journeyId>/` (2026-12-04: one folder holds all of a journey's
-// files) is a journey layer with the same relative layout, registered by its
-// `manifest.json`.
-// Catalog files of all layers are merged key by key (see CATALOG_RULES) and
+// files) is a journey layer, registered by its `manifest.json`, with its scenarios
+// and data files by city (`cities/<city>/`) and for the whole journey (its root;
+// docs/16_SCENARIO_FORMAT.md). The core layer keeps its catalogs at their kinds' paths.
+// Catalogs of all layers (the core layer's files, the journeys' data files' parts)
+// are merged key by key (see CATALOG_RULES) and
 // written, validated, to the generated mirror `src/content/generated/content/`
 // which the game imports. The journey catalog is generated from the manifests.
 // Static files (images) of the root `public/` and of every journey's `public/`
@@ -142,15 +144,18 @@ export type LayerType = "core" | "journey";
 export type ContentFileType =
   | { type: "catalog"; kind: MergedKind }
   | { type: "manifest" }
-  | { type: "city"; id: string }
-  /** `travel/<city>.json` (routes), `-settings.json` (settings) or `-transit.json` (the per-city transit ledger). */
-  | { type: "travel"; cityId: string; part: "routes" | "settings" | "transit" }
-  | { type: "story"; id: string }
-  /** `stories/posts/<city>.ink`: the SNS's posts of a city (a journey layer only; 2026-11-26, scripts/sns-posts.ts). */
+  /**
+   * A data file of a journey (docs/16_SCENARIO_FORMAT.md): `journey.data.json` (no `cityId`) or a city's
+   * `cities/<city>/<city>.data.json`. It holds the journey's or the city's numbers and records by section (DATA_SECTIONS).
+   */
+  | { type: "data"; cityId?: string }
+  /**
+   * A scenario file: any `.ink` of a city's folder `cities/<city>/` (`cityId`) or of the journey folder's root (the
+   * journey's scenario `journey.ink`). Its story ID is `places/<file name>`, wherever it lies.
+   */
+  | { type: "story"; id: string; cityId?: string }
+  /** `cities/<city>/posts.ink`: the SNS's posts of a city (2026-11-26, scripts/sns-posts.ts). */
   | { type: "posts"; cityId: string }
-  | { type: "quiz"; example: boolean }
-  /** `tours/<tourId>.json` (a journey layer only; tour design stage 2a). */
-  | { type: "tour"; id: string }
   /**
    * `en/<path>.json`: the English of a source file of the same layer (`en/stories/<storyId>.json` for a story or posts
    * file, `en/<file>.json` for a data file; the English version, scripts/english.ts). `source` is the path it translates.
@@ -160,44 +165,75 @@ export type ContentFileType =
   | { type: "other" }
   | { type: "unknown" };
 
+/** A journey's data file (the journey's numbers and records that are not in its scenarios; docs/16_SCENARIO_FORMAT.md). */
+export const JOURNEY_DATA_FILE = "journey.data.json";
+/** The folder of a journey's cities: one folder per city, `cities/<city>/`, with its scenarios and its data file. */
+export const CITIES_DIRECTORY = "cities";
+/** The SNS's posts of a city, in the city's folder. */
+export const POSTS_FILE = "posts.ink";
+/** A copy of the game's modules.ink next to the scenarios is for Inky's preview only (content:build uses src/story/modules.ink). */
+const MODULES_COPY = "modules.ink";
+
+/** `cities/<city>`: a city's folder, relative to its journey's content layer. */
+export const cityFolderPath = (cityId: string) => `${CITIES_DIRECTORY}/${cityId}`;
+/** `cities/<city>/<city>.data.json`: a city's data file, relative to its journey's content layer. */
+export const cityDataPath = (cityId: string) => `${cityFolderPath(cityId)}/${cityId}.data.json`;
+/** `cities/<city>/posts.ink`: a city's SNS posts, relative to its journey's content layer. */
+export const cityPostsPath = (cityId: string) => `${cityFolderPath(cityId)}/${POSTS_FILE}`;
+/** A scenario file's story ID: `places/<file name>` (`cities/cairo/eg_cairo_citadel.ink` → `places/eg_cairo_citadel`). */
+export const scenarioStoryId = (fileName: string) => `places/${fileName}`;
+
+/**
+ * The sections of a data file (DataFile). A city's data file has the city (`city`, the former `cities/<city>.json`), its
+ * map (`travel`), its hotel and budget settings (`travelSettings`) and, in a journey with vehicles, its transit ledger
+ * (`transit`); its tours, its quizzes and example quizzes. Either file may give parts of catalogs (`catalogs`, by the
+ * catalog's kind, merged like the layers: the journey's data file first, then the cities' in the manifest's order).
+ */
+export const DATA_SECTIONS = ["schemaVersion", "city", "travel", "travelSettings", "transit", "tours", "quizzes", "exampleQuizzes", "catalogs"] as const;
+export type DataSection = (typeof DATA_SECTIONS)[number];
+/** The sections only a city's data file has. */
+export const CITY_DATA_SECTIONS: ReadonlySet<DataSection> = new Set<DataSection>(["city", "travel", "travelSettings", "transit", "tours", "quizzes", "exampleQuizzes"]);
+
 /**
  * Classify a file by its path relative to its layer (posix separators).
  * Only `.json` and `.ink` files are data; notes such as `*.md` or research
  * tables are ignored. A data file outside the known layout is `unknown`.
- * Journey layers keep their images under `public/assets/` and are registered
- * by `manifest.json` at their root.
+ * The core layer (`content/`) keeps its catalogs at their kinds' paths. A journey layer has its manifest, its scenario and
+ * data file at its root, a folder per city in `cities/` and its images and sounds in `public/assets/`
+ * (docs/16_SCENARIO_FORMAT.md).
  */
 export function classifyContentFile(relative: string, layer: LayerType): ContentFileType {
   if (relative.split("/").some((segment) => segment.startsWith("."))) return { type: "other" };
   if (layer === "journey" && relative.startsWith("public/"))
     return relative.startsWith("public/assets/") ? { type: "public" } : { type: "unknown" };
   if (!relative.endsWith(".json") && !relative.endsWith(".ink")) return { type: "other" };
-  if (layer === "journey" && relative === MANIFEST_FILE) return { type: "manifest" };
   const english = /^en\/(.+\.json)$/u.exec(relative);
   if (english) return { type: "english", source: english[1] };
-  const rule = catalogRules.get(relative);
-  if (rule) return { type: "catalog", kind: rule.kind as MergedKind };
-  const city = /^cities\/([^/]+)\.json$/u.exec(relative);
-  if (city) return { type: "city", id: city[1] };
-  const travel = /^travel\/([^/]+?)(?:-(settings|transit))?\.json$/u.exec(relative);
-  if (travel) return { type: "travel", cityId: travel[1], part: travel[2] === "settings" ? "settings" : travel[2] === "transit" ? "transit" : "routes" };
-  // A copy of the game's modules.ink next to a place file is for Inky's preview only (content:build uses src/story/modules.ink).
-  if (relative === "stories/places/modules.ink" || relative === "stories/posts/modules.ink") return { type: "other" };
-  // The SNS's posts are read apart from the stories: never played as scenes.
-  const posts = /^stories\/posts\/([^/]+)\.ink$/u.exec(relative);
-  if (posts) return layer === "journey" ? { type: "posts", cityId: posts[1] } : { type: "unknown" };
-  const story = storyIdFromPath(relative);
-  if (story !== undefined) return { type: "story", id: story };
-  if (/^quizzes\/.+\.json$/u.test(relative)) return { type: "quiz", example: relative.endsWith(".example.json") };
-  // A tour belongs to a journey's city (the core layer describes no city).
-  const tour = /^tours\/([^/]+)\.json$/u.exec(relative);
-  if (tour && layer === "journey") return { type: "tour", id: tour[1] };
+  if (layer === "core") {
+    const rule = catalogRules.get(relative);
+    return rule ? { type: "catalog", kind: rule.kind as MergedKind } : { type: "unknown" };
+  }
+  if (relative === MANIFEST_FILE) return { type: "manifest" };
+  if (relative === JOURNEY_DATA_FILE) return { type: "data" };
+  if (relative === MODULES_COPY) return { type: "other" };
+  const root = /^([^/.]+)\.ink$/u.exec(relative);
+  if (root) return { type: "story", id: scenarioStoryId(root[1]) };
+  const inCity = /^cities\/([^/]+)\/([^/]+)$/u.exec(relative);
+  if (inCity) {
+    const [, cityId, name] = inCity;
+    if (name === `${cityId}.data.json`) return { type: "data", cityId };
+    // The SNS's posts are read apart from the stories: never played as scenes.
+    if (name === POSTS_FILE) return { type: "posts", cityId };
+    if (name === MODULES_COPY) return { type: "other" };
+    const story = /^([^/.]+)\.ink$/u.exec(name);
+    if (story) return { type: "story", id: scenarioStoryId(story[1]), cityId };
+  }
+  // Until stage 4c (docs/16_SCENARIO_FORMAT.md): Milano's English notes (stories/learning/, the English notebook's; gone in
+  // 4b) and a story of one scene in its own file (stories/<folder>/<name>.ink, story ID <folder>/<name>; no journey has one,
+  // the checks of that form still use it). Place files and posts are only in cities/ and at the layer's root.
+  const oneScene = /^stories\/((?!places\/|posts\/)[^/.]+\/[^/.]+)\.ink$/u.exec(relative);
+  if (oneScene) return { type: "story", id: oneScene[1] };
   return { type: "unknown" };
-}
-
-/** `stories/dates/milano_date_confession.ink` (relative to its layer) → `dates/milano_date_confession`. */
-export function storyIdFromPath(relative: string): string | undefined {
-  return /^stories\/(.+)\.ink$/u.exec(relative)?.[1];
 }
 
 export function coreLayerDirectory(root: string): string {

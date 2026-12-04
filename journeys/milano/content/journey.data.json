@@ -1,0 +1,5111 @@
+{
+  "schemaVersion": 1,
+  "catalogs": {
+    "battles/catalog.json": {
+      "schemaVersion": 1,
+      "battles": [
+        {
+          "id": "milano_last_supper_01",
+          "titleJa": "五本の指で話す人",
+          "descriptionJa": "旧食堂で声を出さない兄と、その手を見て席を立つ妹がいる。",
+          "landmarkId": "last_supper",
+          "enemyNameJa": "イーダ",
+          "enemyTitleJa": "兄の声を預かった付き人",
+          "enemyDescriptionJa": "今日だけ兄の付き人を買って出た。兄妹の合図を、世間の常識のように使う。",
+          "storyId": "places/milano_last_supper.milano_last_supper_01",
+          "quizId": "milano_main_last_supper_quiz",
+          "backgroundId": "milano_refectory"
+        },
+        {
+          "id": "milano_duomo_01",
+          "titleJa": "無人の広場、一名追加",
+          "descriptionJa": "広場で録音中の男が、小さな布を頭からかぶった。",
+          "landmarkId": "duomo_milano",
+          "enemyNameJa": "リヴィオ",
+          "enemyTitleJa": "十秒を売る録音屋",
+          "enemyDescriptionJa": "広場の音を録って売りたい。失敗した音まで消す癖がある。",
+          "storyId": "places/milano_duomo.milano_duomo_01",
+          "quizId": "milano_main_duomo_quiz",
+          "backgroundId": "milano_duomo"
+        },
+        {
+          "id": "milano_galleria_01",
+          "titleJa": "そこ、映っています",
+          "descriptionJa": "二人の後ろで、見知らぬ人が同じ動きを繰り返している。",
+          "landmarkId": "galleria_vittorio_emanuele_ii",
+          "enemyNameJa": "サンドロ",
+          "enemyTitleJa": "笑顔を借りる広告屋",
+          "enemyDescriptionJa": "ガッレリアを背景に商品の撮影をする。通行人の都合より、次の注文を優先する。",
+          "storyId": "places/milano_galleria.milano_galleria_01",
+          "quizId": "milano_main_galleria_quiz",
+          "backgroundId": "milano_galleria"
+        },
+        {
+          "id": "milano_castello_01",
+          "titleJa": "鼻がなくなる前に",
+          "descriptionJa": "城の中庭で、父親が自分の鼻をかばっている。",
+          "landmarkId": "castello_sforzesco",
+          "enemyNameJa": "ダヴィデ",
+          "enemyTitleJa": "顔を取り戻したい父",
+          "enemyDescriptionJa": "娘の作る粘土の自分が妙に気に入った。娘は飽きて次の顔を作りたい。",
+          "storyId": "places/milano_castello.milano_castello_01",
+          "quizId": "milano_main_castello_quiz",
+          "backgroundId": "milano_castello"
+        },
+        {
+          "id": "milano_city_boss_01",
+          "scope": "city_finale",
+          "cityId": "milano",
+          "landmarkId": null,
+          "titleJa": "この十秒を誰に渡す",
+          "descriptionJa": "ダルセナで小さなラジオが始まる。旅の音を一つだけ選んでほしいという。",
+          "enemyNameJa": "リヴィオ",
+          "enemyTitleJa": "十秒しか持たない放送主",
+          "enemyDescriptionJa": "自分の移動放送の最後の一枠を編集している。沈黙が放送事故に聞こえるのが怖い。",
+          "storyId": "places/milano_darsena.milano_city_boss_01",
+          "quizId": "milano_finale_quiz",
+          "backgroundId": "milano_darsena_finale"
+        },
+        {
+          "id": "milano_la_scala_b01",
+          "titleJa": "椅子にも身元がある",
+          "descriptionJa": "スカラ座の前に、売り物でも腰掛けでもない椅子が一脚ある。",
+          "enemyNameJa": "アダ",
+          "enemyTitleJa": "捨てる日の椅子職人",
+          "enemyDescriptionJa": "修理工房を閉じる朝、祖母の椅子を一脚だけ残したい。来歴より、決める理由が欲しい。",
+          "storyId": "places/milano_la_scala.milano_la_scala_b01",
+          "quizId": "milano_special_b_la_scala_quiz",
+          "format": "B",
+          "landmarkId": "la_scala_case",
+          "backgroundId": "milano_la_scala_date",
+          "reasoning": {
+            "kind": "contradiction",
+            "roundIndex": 1,
+            "caseClueIds": [
+              "scala_mobile",
+              "scala_box",
+              "scala_light"
+            ],
+            "correctClueIds": [
+              "scala_mobile"
+            ]
+          }
+        },
+        {
+          "id": "milano_brera_c01",
+          "titleJa": "青い布をほどくまで",
+          "descriptionJa": "ブレラで衣装係と演出家が、同じ布の端を持っている。",
+          "enemyNameJa": "ミーナ",
+          "enemyTitleJa": "衣装を一色にしたい演出家",
+          "enemyDescriptionJa": "弟と小劇場を切り盛りする。遠くの客にも別れが伝わる衣装を選びたい。",
+          "storyId": "places/milano_brera.milano_brera_c01",
+          "quizId": "milano_special_c_brera_quiz",
+          "format": "C",
+          "landmarkId": "brera_case",
+          "backgroundId": "milano_brera_date",
+          "reasoning": {
+            "kind": "connection",
+            "roundIndex": 2,
+            "caseClueIds": [
+              "brera_colours",
+              "brera_show",
+              "brera_view",
+              "brera_legacy"
+            ],
+            "correctClueIds": [
+              "brera_colours",
+              "brera_show"
+            ]
+          }
+        }
+      ]
+    },
+    "encounters/catalog.json": {
+      "schemaVersion": 1,
+      "items": [
+        {
+          "id": "galleria_ticket",
+          "cityId": "milano",
+          "nameJa": "ガッレリアの展示券",
+          "descriptionJa": "ガッレリアの手回しの版画の出店『リナの紋章室』で使える券。",
+          "iconPath": "assets/items/galleria_ticket.webp"
+        },
+        {
+          "id": "blue_pick",
+          "cityId": "milano",
+          "nameJa": "青いピック",
+          "descriptionJa": "ドゥオモ広場の演奏者からもらった予備の一枚。城で弦を弾く人に渡せる。",
+          "iconPath": "assets/items/blue_pick.webp"
+        }
+      ],
+      "encounters": []
+    },
+    "learning/details.json": {
+      "schemaVersion": 1,
+      "questions": {
+        "milano_last_supper_q1": {
+          "storyId": "learning/milano_english",
+          "summaryJa": "主語は単数のthe painted room。現在の疑問文ではdoesに単数の印が移り、動詞は原形になる。",
+          "segments": [
+            {
+              "textEn": "Why does the painted room seem",
+              "meaningJa": "絵の部屋はなぜ～のように見えるのか"
+            }
+          ],
+          "topics": [
+            {
+              "id": "sound_why",
+              "category": "grammar",
+              "titleJa": "なぜdoesのあとがseem？",
+              "explanationJa": "主語は単数のthe painted room。現在の疑問文ではdoesに単数の印が移り、動詞は原形になる。",
+              "targetEn": "Why does the painted room seem",
+              "exampleEn": "Why does this room feel warm?",
+              "exampleJa": "この部屋はなぜ暖かく感じますか。",
+              "sourceUrl": "https://dictionary.cambridge.org/grammar/british-grammar/questions-wh-questions",
+              "checkedAt": "2026-11-02"
+            }
+          ]
+        },
+        "milano_last_supper_q2": {
+          "storyId": "learning/milano_english",
+          "summaryJa": "showするのはthis。whatは、何を示すかを尋ねる目的語なのでdoesを置く。",
+          "segments": [
+            {
+              "textEn": "What does this show",
+              "meaningJa": "これは何を示すのか"
+            }
+          ],
+          "topics": [
+            {
+              "id": "sound_show",
+              "category": "grammar",
+              "titleJa": "whatは主語？",
+              "explanationJa": "showするのはthis。whatは、何を示すかを尋ねる目的語なのでdoesを置く。",
+              "targetEn": "What does this show",
+              "exampleEn": "What does this sign mean?",
+              "exampleJa": "この標識はどういう意味ですか。",
+              "sourceUrl": "https://dictionary.cambridge.org/grammar/british-grammar/questions-wh-questions",
+              "checkedAt": "2026-11-02"
+            }
+          ]
+        },
+        "milano_last_supper_q3": {
+          "storyId": "learning/milano_english",
+          "summaryJa": "didの後のpainting on dry plaster全体が主語。giveは過去の疑問文なので原形。What freedomは与えられたものを尋ねる。",
+          "segments": [
+            {
+              "textEn": "What freedom did painting on dry plaster give Leonardo",
+              "meaningJa": "乾いた漆喰に描くことは彼にどんな自由を与えたか"
+            }
+          ],
+          "topics": [
+            {
+              "id": "sound_freedom",
+              "category": "grammar",
+              "titleJa": "長い主語はどこまで？",
+              "explanationJa": "didの後のpainting on dry plaster全体が主語。giveは過去の疑問文なので原形。What freedomは与えられたものを尋ねる。",
+              "targetEn": "What freedom did painting on dry plaster give Leonardo",
+              "exampleEn": "What choice did the trip give you?",
+              "exampleJa": "その旅はあなたにどんな選択肢を与えましたか。",
+              "sourceUrl": "https://dictionary.cambridge.org/grammar/british-grammar/questions-wh-questions",
+              "checkedAt": "2026-11-02"
+            }
+          ]
+        }
+      }
+    },
+    "learning/translations.json": {
+      "schemaVersion": 1,
+      "questions": {
+        "milano_duomo_q1": {
+          "source": {
+            "questionEn": "Why were earlier places of worship buried here?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "To protect them from winter floods."
+              },
+              {
+                "id": "B",
+                "textEn": "To make room for the new cathedral."
+              },
+              {
+                "id": "C",
+                "textEn": "To build a square for a weekly market."
+              }
+            ],
+            "correctOptionId": "B"
+          },
+          "questionJa": "以前この場所にあった礼拝施設は、なぜ埋められましたか。",
+          "optionsJa": {
+            "A": "冬の洪水から守るため。",
+            "B": "新しい大聖堂の場所を確保するため。",
+            "C": "週に一度の市場を開く広場を造るため。"
+          }
+        },
+        "milano_duomo_q1@A2": {
+          "source": {
+            "questionEn": "Why did people put the older church buildings here under the ground?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "To keep them safe from water in winter."
+              },
+              {
+                "id": "B",
+                "textEn": "To make space for the new cathedral."
+              },
+              {
+                "id": "C",
+                "textEn": "To make a square for a market every week."
+              }
+            ],
+            "correctOptionId": "B"
+          },
+          "questionJa": "人々は、ここにあった古い教会の建物を、なぜ地下に埋めたのですか？",
+          "optionsJa": {
+            "A": "冬の水から守るため。",
+            "B": "新しい大聖堂の場所を作るため。",
+            "C": "毎週の市場のための広場を作るため。"
+          }
+        },
+        "milano_duomo_q1@B2": {
+          "source": {
+            "questionEn": "For what reason were the earlier places of worship on this site demolished and buried?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "To shield them from winter floodwaters."
+              },
+              {
+                "id": "B",
+                "textEn": "To clear space for the new cathedral."
+              },
+              {
+                "id": "C",
+                "textEn": "To create a square for a weekly market."
+              }
+            ],
+            "correctOptionId": "B"
+          },
+          "questionJa": "この敷地にあった以前の礼拝施設は、どんな理由で取り壊され、埋められたのですか？",
+          "optionsJa": {
+            "A": "冬の洪水の水から守るため。",
+            "B": "新しい大聖堂のために場所を空けるため。",
+            "C": "毎週の市場のための広場を作るため。"
+          }
+        },
+        "milano_duomo_q2": {
+          "source": {
+            "questionEn": "What once happened in the pool below the square?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "People received baptism."
+              },
+              {
+                "id": "B",
+                "textEn": "Visitors washed their clothes."
+              },
+              {
+                "id": "C",
+                "textEn": "Builders tested stone for cracks."
+              }
+            ],
+            "correctOptionId": "A"
+          },
+          "questionJa": "広場の下に残る水盤では、かつて何が行われましたか。",
+          "optionsJa": {
+            "A": "人々が洗礼を受けた。",
+            "B": "訪れた人が衣服を洗った。",
+            "C": "建設職人が石のひびを調べた。"
+          }
+        },
+        "milano_duomo_q2@A2": {
+          "source": {
+            "questionEn": "What did people do long ago in the pool under the square?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "People were baptised there."
+              },
+              {
+                "id": "B",
+                "textEn": "Visitors washed their clothes."
+              },
+              {
+                "id": "C",
+                "textEn": "Builders checked stone for cracks."
+              }
+            ],
+            "correctOptionId": "A"
+          },
+          "questionJa": "昔、広場の下の水盤で人々は何をしていましたか？",
+          "optionsJa": {
+            "A": "そこで洗礼を受けた。",
+            "B": "訪れた人が服を洗った。",
+            "C": "建設者が石にひびがないか調べた。"
+          }
+        },
+        "milano_duomo_q2@B2": {
+          "source": {
+            "questionEn": "What took place in the basin beneath the square in former times?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "People underwent baptism there."
+              },
+              {
+                "id": "B",
+                "textEn": "Visitors laundered their garments."
+              },
+              {
+                "id": "C",
+                "textEn": "Builders inspected stone for flaws."
+              }
+            ],
+            "correctOptionId": "A"
+          },
+          "questionJa": "昔、広場の下の水盤では何が行われていましたか？",
+          "optionsJa": {
+            "A": "人々がそこで洗礼を受けた。",
+            "B": "訪れた人が衣服を洗濯した。",
+            "C": "建設者が石に欠陥がないか調べた。"
+          }
+        },
+        "milano_duomo_q3": {
+          "source": {
+            "questionEn": "How can a donor leave a name in the history of the Duomo today?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "By naming a new entrance."
+              },
+              {
+                "id": "B",
+                "textEn": "By signing a roof tile."
+              },
+              {
+                "id": "C",
+                "textEn": "By joining the donor register."
+              }
+            ],
+            "correctOptionId": "C"
+          },
+          "questionJa": "現在、寄付者がドゥオモの歴史に名前を残せる方法はどれですか。",
+          "optionsJa": {
+            "A": "新しい入口に名を付ける。",
+            "B": "屋根のタイルに署名する。",
+            "C": "寄付者名簿に名前を載せる。"
+          }
+        },
+        "milano_duomo_q3@A2": {
+          "source": {
+            "questionEn": "Today, how can a person who gives money put their name in the history of the Duomo?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "By giving a name to a new door."
+              },
+              {
+                "id": "B",
+                "textEn": "By writing their name on a roof tile."
+              },
+              {
+                "id": "C",
+                "textEn": "By putting their name on the list of people who give money."
+              }
+            ],
+            "correctOptionId": "C"
+          },
+          "questionJa": "今日、お金を出した人は、どうやってドゥオーモの歴史に名前を残せますか？",
+          "optionsJa": {
+            "A": "新しい扉に名前をつけることで。",
+            "B": "屋根瓦に名前を書くことで。",
+            "C": "お金を出した人の名簿に名前を載せることで。"
+          }
+        },
+        "milano_duomo_q3@B2": {
+          "source": {
+            "questionEn": "In what way can benefactors have their names recorded in the Duomo's history today?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "By having a new entrance named after them."
+              },
+              {
+                "id": "B",
+                "textEn": "By inscribing their signature on a roof tile."
+              },
+              {
+                "id": "C",
+                "textEn": "By being entered in the register of donors."
+              }
+            ],
+            "correctOptionId": "C"
+          },
+          "questionJa": "今日、寄付者はどのようにして、自分の名前をドゥオーモの歴史に記録してもらえますか？",
+          "optionsJa": {
+            "A": "新しい入口に自分の名前をつけてもらうことで。",
+            "B": "屋根瓦に署名を刻むことで。",
+            "C": "寄付者名簿に登録されることで。"
+          }
+        },
+        "milano_galleria_q1": {
+          "source": {
+            "questionEn": "Which walk does the covered arcade make possible?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "From the castle to the old port."
+              },
+              {
+                "id": "B",
+                "textEn": "From the Duomo to La Scala."
+              },
+              {
+                "id": "C",
+                "textEn": "From Brera to the old refectory."
+              }
+            ],
+            "correctOptionId": "B"
+          },
+          "questionJa": "この屋根付き通路では、どの場所の間を歩けますか。",
+          "optionsJa": {
+            "A": "城から旧港まで。",
+            "B": "ドゥオモからスカラ座まで。",
+            "C": "ブレラから旧食堂まで。"
+          }
+        },
+        "milano_galleria_q1@A2": {
+          "source": {
+            "questionEn": "You can walk under the roof of the arcade. From where to where?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "From the castle to the old port."
+              },
+              {
+                "id": "B",
+                "textEn": "From the Duomo to La Scala."
+              },
+              {
+                "id": "C",
+                "textEn": "From Brera to the old dining hall."
+              }
+            ],
+            "correctOptionId": "B"
+          },
+          "questionJa": "アーケードの屋根の下を歩いて行けます。どこからどこまでですか？",
+          "optionsJa": {
+            "A": "城から古い港まで。",
+            "B": "ドゥオーモからスカラ座まで。",
+            "C": "ブレラから古い食堂まで。"
+          }
+        },
+        "milano_galleria_q1@B2": {
+          "source": {
+            "questionEn": "The covered arcade provides a sheltered passage between which two places?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "The castle and the old harbour."
+              },
+              {
+                "id": "B",
+                "textEn": "The Duomo and La Scala."
+              },
+              {
+                "id": "C",
+                "textEn": "Brera and the former refectory."
+              }
+            ],
+            "correctOptionId": "B"
+          },
+          "questionJa": "屋根付きのアーケードは、どの2か所の間に雨風をしのげる通り道をつくっていますか？",
+          "optionsJa": {
+            "A": "城と古い港。",
+            "B": "ドゥオーモとスカラ座。",
+            "C": "ブレラとかつての食堂。"
+          }
+        },
+        "milano_galleria_q2": {
+          "source": {
+            "questionEn": "Why call the Galleria the city's drawing room?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "People meet and spend time there."
+              },
+              {
+                "id": "B",
+                "textEn": "Artists rent it to draw portraits."
+              },
+              {
+                "id": "C",
+                "textEn": "Its shops once sold only furniture."
+              }
+            ],
+            "correctOptionId": "A"
+          },
+          "questionJa": "なぜガッレリアを街の客間と呼ぶのでしょう。",
+          "optionsJa": {
+            "A": "人々がそこで会い、時間を過ごすから。",
+            "B": "画家が肖像を描くために借りるから。",
+            "C": "かつて家具だけを売っていたから。"
+          }
+        },
+        "milano_galleria_q2@A2": {
+          "source": {
+            "questionEn": "Why do people say the Galleria is the city's living room?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "People meet and spend time there."
+              },
+              {
+                "id": "B",
+                "textEn": "Artists pay to use it and draw people's faces."
+              },
+              {
+                "id": "C",
+                "textEn": "Long ago, its shops sold only tables and chairs."
+              }
+            ],
+            "correctOptionId": "A"
+          },
+          "questionJa": "ガッレリアが街の居間と言われるのはなぜですか？",
+          "optionsJa": {
+            "A": "人々がそこで会い、時間を過ごすから。",
+            "B": "芸術家がお金を払って使い、人の顔を描くから。",
+            "C": "昔、そこの店はテーブルと椅子だけを売っていたから。"
+          }
+        },
+        "milano_galleria_q2@B2": {
+          "source": {
+            "questionEn": "What lies behind the Galleria's nickname, 'the city's drawing room'?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "It is where people gather and socialise."
+              },
+              {
+                "id": "B",
+                "textEn": "Painters hire it to sketch portraits."
+              },
+              {
+                "id": "C",
+                "textEn": "Its shops once dealt exclusively in furniture."
+              }
+            ],
+            "correctOptionId": "A"
+          },
+          "questionJa": "ガッレリアの「街の客間」という愛称の背景には何がありますか？",
+          "optionsJa": {
+            "A": "人々が集まり、交流する場所だから。",
+            "B": "画家がそこを借りて肖像画をスケッチするから。",
+            "C": "そこの店はかつて家具だけを扱っていたから。"
+          }
+        },
+        "milano_galleria_bull_city": {
+          "source": {
+            "questionEn": "Which city does the bull mosaic in the Galleria represent?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "Milan."
+              },
+              {
+                "id": "B",
+                "textEn": "Venice."
+              },
+              {
+                "id": "C",
+                "textEn": "Turin."
+              }
+            ],
+            "correctOptionId": "C"
+          },
+          "questionJa": "ガッレリアの雄牛のモザイクが表す都市はどこ？",
+          "optionsJa": {
+            "A": "ミラノ。",
+            "B": "ヴェネツィア。",
+            "C": "トリノ。"
+          }
+        },
+        "milano_galleria_bull_city@A2": {
+          "source": {
+            "questionEn": "The Galleria has a mosaic of a bull on the floor. Which city does the bull show?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "Milan."
+              },
+              {
+                "id": "B",
+                "textEn": "Venice."
+              },
+              {
+                "id": "C",
+                "textEn": "Turin."
+              }
+            ],
+            "correctOptionId": "C"
+          },
+          "questionJa": "ガッレリアの床には雄牛のモザイクがあります。その雄牛はどの都市を表していますか？",
+          "optionsJa": {
+            "A": "ミラノ。",
+            "B": "ヴェネツィア。",
+            "C": "トリノ。"
+          }
+        },
+        "milano_galleria_bull_city@B2": {
+          "source": {
+            "questionEn": "Which city is symbolised by the bull depicted in the Galleria's floor mosaic?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "Milan."
+              },
+              {
+                "id": "B",
+                "textEn": "Venice."
+              },
+              {
+                "id": "C",
+                "textEn": "Turin."
+              }
+            ],
+            "correctOptionId": "C"
+          },
+          "questionJa": "ガッレリアの床のモザイクに描かれた雄牛は、どの都市を象徴していますか？",
+          "optionsJa": {
+            "A": "ミラノ。",
+            "B": "ヴェネツィア。",
+            "C": "トリノ。"
+          }
+        },
+        "milano_last_supper_q1": {
+          "source": {
+            "questionEn": "Why does the painted room seem to share the friars' light?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "Painted lamps match the lamps on the table."
+              },
+              {
+                "id": "B",
+                "textEn": "The wall lets real daylight through the figures."
+              },
+              {
+                "id": "C",
+                "textEn": "Light in the scene matches light from the real windows."
+              }
+            ],
+            "correctOptionId": "C"
+          },
+          "questionJa": "絵の部屋と修道士の部屋に、同じ光が差すように見えるのはなぜですか。",
+          "optionsJa": {
+            "A": "絵のランプと実物の食卓のランプが対応するから。",
+            "B": "壁が人物像を通して日光を透かすから。",
+            "C": "絵の中の光が実際の窓からの光と対応するから。"
+          }
+        },
+        "milano_last_supper_q1@A2": {
+          "source": {
+            "questionEn": "Why does the room in the painting seem to have the same light as the friars' room?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "The painted lamps look the same as the lamps on the table."
+              },
+              {
+                "id": "B",
+                "textEn": "Real daylight comes through the wall and the people in the painting."
+              },
+              {
+                "id": "C",
+                "textEn": "The light in the painting goes the same way as the light from the real windows."
+              }
+            ],
+            "correctOptionId": "C"
+          },
+          "questionJa": "絵の中の部屋は、なぜ修道士たちの部屋と同じ光を持っているように見えるのですか？",
+          "optionsJa": {
+            "A": "描かれたランプが、テーブルの上のランプと同じに見える。",
+            "B": "本物の日光が、壁と絵の人物を通り抜けてくる。",
+            "C": "絵の中の光が、本物の窓から入る光と同じ向きになっている。"
+          }
+        },
+        "milano_last_supper_q1@B2": {
+          "source": {
+            "questionEn": "What makes the painted room appear to be lit by the very same light as the friars' refectory?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "The lamps depicted in the scene correspond to the lamps set on the table."
+              },
+              {
+                "id": "B",
+                "textEn": "The wall allows genuine daylight to filter through the figures."
+              },
+              {
+                "id": "C",
+                "textEn": "The illumination within the scene is consistent with the light entering through the actual windows."
+              }
+            ],
+            "correctOptionId": "C"
+          },
+          "questionJa": "描かれた部屋が、修道士たちの食堂とまったく同じ光に照らされているように見えるのはなぜですか？",
+          "optionsJa": {
+            "A": "場面に描かれたランプが、テーブルに置かれたランプに対応している。",
+            "B": "壁が本物の日光を人物の間から透けさせている。",
+            "C": "場面の中の光が、実際の窓から差し込む光と一致している。"
+          }
+        },
+        "milano_last_supper_q2": {
+          "source": {
+            "questionEn": "Matthew reaches toward Jesus but looks away. What does this show?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "He is asking others to notice what Jesus said."
+              },
+              {
+                "id": "B",
+                "textEn": "He is calling a servant to clear the table."
+              },
+              {
+                "id": "C",
+                "textEn": "He is turning to see who entered the room."
+              }
+            ],
+            "correctOptionId": "A"
+          },
+          "questionJa": "マタイはイエスの方に両腕を伸ばし、別の方を向いています。この動きは何を示しますか。",
+          "optionsJa": {
+            "A": "ほかの人にイエスの言葉へ注意を向けるよう促している。",
+            "B": "食卓を片づけるよう召使いを呼んでいる。",
+            "C": "部屋に入ってきた人を見ようとしている。"
+          }
+        },
+        "milano_last_supper_q2@A2": {
+          "source": {
+            "questionEn": "Matthew puts his hands out toward Jesus, but he looks the other way. What does this show?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "He is asking the others, 'Did you hear what Jesus said?'"
+              },
+              {
+                "id": "B",
+                "textEn": "He is calling a servant to take the plates away."
+              },
+              {
+                "id": "C",
+                "textEn": "He is turning to see who came into the room."
+              }
+            ],
+            "correctOptionId": "A"
+          },
+          "questionJa": "マタイはイエスのほうへ手を差し出していますが、反対の方を見ています。これは何を示していますか？",
+          "optionsJa": {
+            "A": "ほかの人たちに「イエスの言ったことを聞いたか」と問いかけている。",
+            "B": "召使いを呼んで皿を片づけさせている。",
+            "C": "振り向いて、誰が部屋に入ってきたかを見ている。"
+          }
+        },
+        "milano_last_supper_q2@B2": {
+          "source": {
+            "questionEn": "Matthew stretches out his arms towards Jesus while turning his gaze elsewhere. What does this gesture convey?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "He is urging the others to take note of what Jesus has just said."
+              },
+              {
+                "id": "B",
+                "textEn": "He is summoning a servant to clear the table."
+              },
+              {
+                "id": "C",
+                "textEn": "He is turning round to see who has come into the room."
+              }
+            ],
+            "correctOptionId": "A"
+          },
+          "questionJa": "マタイはイエスのほうへ腕を伸ばしながら、視線は別の方へ向けています。この身ぶりは何を伝えていますか？",
+          "optionsJa": {
+            "A": "イエスが今言ったことに注意を向けるよう、ほかの人たちを促している。",
+            "B": "召使いを呼び寄せてテーブルを片づけさせている。",
+            "C": "振り向いて、誰が部屋に入ってきたかを見ている。"
+          }
+        },
+        "milano_last_supper_q3": {
+          "source": {
+            "questionEn": "What freedom did painting on dry plaster give Leonardo?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "He could move the wall after painting."
+              },
+              {
+                "id": "B",
+                "textEn": "He could work slowly and revise his work."
+              },
+              {
+                "id": "C",
+                "textEn": "He could paint the picture without light."
+              }
+            ],
+            "correctOptionId": "B"
+          },
+          "questionJa": "乾いた漆喰に描く方法は、レオナルドにどんな自由を与えましたか。",
+          "optionsJa": {
+            "A": "描いたあとに壁を移動できた。",
+            "B": "時間をかけて描き直せた。",
+            "C": "明かりがなくても絵を描けた。"
+          }
+        },
+        "milano_last_supper_q3@A2": {
+          "source": {
+            "questionEn": "Leonardo painted on dry plaster. What did this let him do?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "He could move the wall after he painted it."
+              },
+              {
+                "id": "B",
+                "textEn": "He could work slowly and change his work."
+              },
+              {
+                "id": "C",
+                "textEn": "He could paint the picture with no light."
+              }
+            ],
+            "correctOptionId": "B"
+          },
+          "questionJa": "レオナルドは乾いたしっくいの上に描きました。そのおかげで、彼は何ができましたか？",
+          "optionsJa": {
+            "A": "描いた後に壁を動かせた。",
+            "B": "ゆっくり作業し、作品を変えられた。",
+            "C": "光なしで絵を描けた。"
+          }
+        },
+        "milano_last_supper_q3@B2": {
+          "source": {
+            "questionEn": "Working on dry plaster, rather than wet, afforded Leonardo what kind of freedom?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "The freedom to relocate the wall once it had been painted."
+              },
+              {
+                "id": "B",
+                "textEn": "The freedom to proceed at a leisurely pace and revise as he went."
+              },
+              {
+                "id": "C",
+                "textEn": "The freedom to paint without any light whatsoever."
+              }
+            ],
+            "correctOptionId": "B"
+          },
+          "questionJa": "湿ったしっくいではなく乾いたしっくいに描くことは、レオナルドにどんな自由を与えましたか？",
+          "optionsJa": {
+            "A": "描き終えた壁を移す自由。",
+            "B": "ゆったりした速さで進め、描きながら修正する自由。",
+            "C": "まったく光のない中で描く自由。"
+          }
+        },
+        "milano_la_scala_b_q1": {
+          "source": {
+            "questionEn": "What could a family do with its theatre box in early La Scala?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "Decorate it to suit their taste."
+              },
+              {
+                "id": "B",
+                "textEn": "Choose the conductor for each show."
+              },
+              {
+                "id": "C",
+                "textEn": "Decide who could use the stage door."
+              }
+            ],
+            "correctOptionId": "A"
+          },
+          "questionJa": "初期のスカラ座で、家族は所有する桟敷席をどう扱えましたか。",
+          "optionsJa": {
+            "A": "好みに合わせて飾る。",
+            "B": "公演ごとに指揮者を選ぶ。",
+            "C": "楽屋口を使える人を決める。"
+          }
+        },
+        "milano_la_scala_b_q1@A2": {
+          "source": {
+            "questionEn": "In the early years of La Scala, what could a family do with its box in the theatre?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "Make it beautiful in the way they liked."
+              },
+              {
+                "id": "B",
+                "textEn": "Choose the conductor for each show."
+              },
+              {
+                "id": "C",
+                "textEn": "Decide who could use the door to the stage."
+              }
+            ],
+            "correctOptionId": "A"
+          },
+          "questionJa": "スカラ座の初めのころ、家族は劇場の自分たちの桟敷席で何ができましたか？",
+          "optionsJa": {
+            "A": "好きなように美しく飾る。",
+            "B": "公演ごとに指揮者を選ぶ。",
+            "C": "舞台への扉を誰が使えるかを決める。"
+          }
+        },
+        "milano_la_scala_b_q1@B2": {
+          "source": {
+            "questionEn": "In La Scala's early days, what were families entitled to do with the boxes they held?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "Decorate them in accordance with their own taste."
+              },
+              {
+                "id": "B",
+                "textEn": "Select the conductor for every performance."
+              },
+              {
+                "id": "C",
+                "textEn": "Determine who might use the stage door."
+              }
+            ],
+            "correctOptionId": "A"
+          },
+          "questionJa": "初期のスカラ座で、家族は所有する桟敷席について何をする権利がありましたか？",
+          "optionsJa": {
+            "A": "自分たちの好みに合わせて飾ること。",
+            "B": "公演ごとに指揮者を選ぶこと。",
+            "C": "楽屋口を誰が使ってよいかを決めること。"
+          }
+        },
+        "milano_la_scala_b_q2": {
+          "source": {
+            "questionEn": "Which record challenges the claim that the stalls always had fixed seats?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "Families decorated their own boxes."
+              },
+              {
+                "id": "B",
+                "textEn": "Visitors hired movable seats in the stalls."
+              },
+              {
+                "id": "C",
+                "textEn": "Electric light filled the auditorium."
+              }
+            ],
+            "correctOptionId": "B"
+          },
+          "questionJa": "平土間の席はいつも固定されていた、という主張を疑わせる記録はどれですか。",
+          "optionsJa": {
+            "A": "家族が各自の桟敷を飾った。",
+            "B": "客が平土間で動かせる椅子を借りた。",
+            "C": "電灯が客席全体を照らした。"
+          }
+        },
+        "milano_la_scala_b_q2@A2": {
+          "source": {
+            "questionEn": "Someone says the seats on the main floor were always fixed in place. Which record shows this is not right?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "Families made their own boxes beautiful."
+              },
+              {
+                "id": "B",
+                "textEn": "Visitors paid to use seats on the main floor that could be moved."
+              },
+              {
+                "id": "C",
+                "textEn": "Electric light filled the theatre."
+              }
+            ],
+            "correctOptionId": "B"
+          },
+          "questionJa": "平土間の座席はいつも固定されていた、と言う人がいます。それが正しくないことを示す記録はどれですか？",
+          "optionsJa": {
+            "A": "家族が自分たちの桟敷席を美しく飾った。",
+            "B": "来場者が、平土間の動かせる座席をお金を払って使った。",
+            "C": "電気の明かりが劇場を満たした。"
+          }
+        },
+        "milano_la_scala_b_q2@B2": {
+          "source": {
+            "questionEn": "Which piece of documentary evidence undermines the assertion that the stalls were always equipped with fixed seating?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "Families decorated boxes of their own."
+              },
+              {
+                "id": "B",
+                "textEn": "Patrons rented movable chairs in the stalls."
+              },
+              {
+                "id": "C",
+                "textEn": "Electric lighting flooded the auditorium."
+              }
+            ],
+            "correctOptionId": "B"
+          },
+          "questionJa": "平土間には常に固定席が備わっていた、という主張を揺るがす文書の証拠はどれですか？",
+          "optionsJa": {
+            "A": "家族がそれぞれ自分の桟敷席を飾った。",
+            "B": "観客が平土間の動かせる椅子を借りた。",
+            "C": "電気の照明が客席にあふれた。"
+          }
+        },
+        "milano_la_scala_b_q3": {
+          "source": {
+            "questionEn": "What did people do among the ruins before the theatre fully reopened?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "They sold the boxes at an auction."
+              },
+              {
+                "id": "B",
+                "textEn": "They built a second stage for rehearsals."
+              },
+              {
+                "id": "C",
+                "textEn": "They held a concert with ordinary chairs for the audience."
+              }
+            ],
+            "correctOptionId": "C"
+          },
+          "questionJa": "劇場が本格的に再開する前、人々は廃墟で何をしましたか。",
+          "optionsJa": {
+            "A": "桟敷を競売にかけた。",
+            "B": "稽古用の第二舞台を建てた。",
+            "C": "普通の椅子を客席にして演奏会を開いた。"
+          }
+        },
+        "milano_la_scala_b_q3@A2": {
+          "source": {
+            "questionEn": "Before the theatre was fully open again, what did people do in its ruins?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "They sold the boxes to the people who paid the most."
+              },
+              {
+                "id": "B",
+                "textEn": "They built a second stage for practice."
+              },
+              {
+                "id": "C",
+                "textEn": "They had a concert. The audience sat on ordinary chairs."
+              }
+            ],
+            "correctOptionId": "C"
+          },
+          "questionJa": "劇場が完全に再開する前、人々はその廃墟の中で何をしましたか？",
+          "optionsJa": {
+            "A": "いちばん高く払う人に桟敷席を売った。",
+            "B": "練習用の二つ目の舞台を造った。",
+            "C": "演奏会を開いた。観客は普通の椅子に座った。"
+          }
+        },
+        "milano_la_scala_b_q3@B2": {
+          "source": {
+            "questionEn": "Prior to the theatre's full reopening, what took place amid the ruins?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "The boxes were auctioned off."
+              },
+              {
+                "id": "B",
+                "textEn": "A second stage was constructed for rehearsals."
+              },
+              {
+                "id": "C",
+                "textEn": "A concert was staged, with the audience seated on ordinary chairs."
+              }
+            ],
+            "correctOptionId": "C"
+          },
+          "questionJa": "劇場が完全に再開する前、廃墟の中で何が行われましたか？",
+          "optionsJa": {
+            "A": "桟敷席が競売にかけられた。",
+            "B": "リハーサル用に二つ目の舞台が造られた。",
+            "C": "観客を普通の椅子に座らせて、演奏会が開かれた。"
+          }
+        },
+        "milano_castello_q1": {
+          "source": {
+            "questionEn": "Who once needed the room that now holds the Rondanini Pietà?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "Musicians waiting for a court concert."
+              },
+              {
+                "id": "B",
+                "textEn": "Soldiers who needed care."
+              },
+              {
+                "id": "C",
+                "textEn": "Sculptors learning to carve stone."
+              }
+            ],
+            "correctOptionId": "B"
+          },
+          "questionJa": "現在《ロンダニーニのピエタ》がある部屋を、かつて必要としたのは誰ですか。",
+          "optionsJa": {
+            "A": "宮廷演奏会を待つ楽師。",
+            "B": "手当てが必要な兵士。",
+            "C": "石の彫り方を学ぶ彫刻家。"
+          }
+        },
+        "milano_castello_q1@A2": {
+          "source": {
+            "questionEn": "The Rondanini Pietà is in this room now. Who needed this room in the past?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "Musicians who were waiting to play for the court."
+              },
+              {
+                "id": "B",
+                "textEn": "Soldiers who needed help because they were sick or hurt."
+              },
+              {
+                "id": "C",
+                "textEn": "Artists who were learning to cut stone."
+              }
+            ],
+            "correctOptionId": "B"
+          },
+          "questionJa": "ロンダニーニのピエタは今この部屋にあります。昔、この部屋を必要としたのは誰ですか？",
+          "optionsJa": {
+            "A": "宮廷のために演奏するのを待っていた音楽家たち。",
+            "B": "病気やけがで助けが必要だった兵士たち。",
+            "C": "石を彫ることを学んでいた芸術家たち。"
+          }
+        },
+        "milano_castello_q1@B2": {
+          "source": {
+            "questionEn": "Before it housed the Rondanini Pietà, whose needs did this room once serve?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "Those of musicians waiting to perform at a court concert."
+              },
+              {
+                "id": "B",
+                "textEn": "Those of soldiers in need of medical care."
+              },
+              {
+                "id": "C",
+                "textEn": "Those of sculptors being trained in stone carving."
+              }
+            ],
+            "correctOptionId": "B"
+          },
+          "questionJa": "ロンダニーニのピエタを収める前、この部屋はかつて誰の必要に応えていましたか？",
+          "optionsJa": {
+            "A": "宮廷の演奏会で演奏するのを待つ音楽家たち。",
+            "B": "医療を必要とする兵士たち。",
+            "C": "石の彫刻の訓練を受けている彫刻家たち。"
+          }
+        },
+        "milano_castello_q2": {
+          "source": {
+            "questionEn": "What marked Michelangelo's work on his last Pietà?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "He kept changing it over years."
+              },
+              {
+                "id": "B",
+                "textEn": "He copied a finished model without changes."
+              },
+              {
+                "id": "C",
+                "textEn": "He cut a new figure for each hospital bed."
+              }
+            ],
+            "correctOptionId": "A"
+          },
+          "questionJa": "ミケランジェロが最後のピエタを制作する過程には、どんな特徴がありましたか。",
+          "optionsJa": {
+            "A": "何年もかけて形を変え続けた。",
+            "B": "完成模型を変えずに写した。",
+            "C": "病院のベッドごとに新しい像を彫った。"
+          }
+        },
+        "milano_castello_q2@A2": {
+          "source": {
+            "questionEn": "What was special about how Michelangelo worked on his last Pietà?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "He changed it again and again for years."
+              },
+              {
+                "id": "B",
+                "textEn": "He copied a finished model and did not change anything."
+              },
+              {
+                "id": "C",
+                "textEn": "He cut a new figure for each bed in the hospital."
+              }
+            ],
+            "correctOptionId": "A"
+          },
+          "questionJa": "ミケランジェロが最後のピエタに取り組んだやり方で、特別だったことは何ですか？",
+          "optionsJa": {
+            "A": "何年も、何度も何度も作り変えた。",
+            "B": "完成した模型を写し、何も変えなかった。",
+            "C": "病院のベッドごとに新しい像を彫った。"
+          }
+        },
+        "milano_castello_q2@B2": {
+          "source": {
+            "questionEn": "What characterised Michelangelo's approach to his final Pietà?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "He went on reworking it over a period of years."
+              },
+              {
+                "id": "B",
+                "textEn": "He reproduced a completed model without any alterations."
+              },
+              {
+                "id": "C",
+                "textEn": "He carved a fresh figure for every hospital bed."
+              }
+            ],
+            "correctOptionId": "A"
+          },
+          "questionJa": "ミケランジェロの最後のピエタへの取り組み方の特徴は何でしたか？",
+          "optionsJa": {
+            "A": "何年にもわたって作り直し続けた。",
+            "B": "完成した模型を、少しも変えずに複製した。",
+            "C": "病院のベッド一つごとに新しい像を彫った。"
+          }
+        },
+        "milano_castello_q3": {
+          "source": {
+            "questionEn": "What can a visitor do in the present display of the Pietà?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "Handle a piece of its original stone."
+              },
+              {
+                "id": "B",
+                "textEn": "Watch the statue turn above the beds."
+              },
+              {
+                "id": "C",
+                "textEn": "See the sculpture from all sides."
+              }
+            ],
+            "correctOptionId": "C"
+          },
+          "questionJa": "現在のピエタの展示で、来館者にできることはどれですか。",
+          "optionsJa": {
+            "A": "作品本来の石の一部を手に取る。",
+            "B": "ベッドの上で像が回るのを見る。",
+            "C": "さまざまな方向から像を見る。"
+          }
+        },
+        "milano_castello_q3@A2": {
+          "source": {
+            "questionEn": "In the room today, what can a visitor do with the Pietà?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "Hold a piece of the stone it was cut from."
+              },
+              {
+                "id": "B",
+                "textEn": "Watch the statue go around above the beds."
+              },
+              {
+                "id": "C",
+                "textEn": "Look at the statue from every side."
+              }
+            ],
+            "correctOptionId": "C"
+          },
+          "questionJa": "今の部屋で、来場者はピエタについて何ができますか？",
+          "optionsJa": {
+            "A": "それが彫られた石のかけらを手に持つ。",
+            "B": "像がベッドの上で回るのを見る。",
+            "C": "あらゆる方向から像を見る。"
+          }
+        },
+        "milano_castello_q3@B2": {
+          "source": {
+            "questionEn": "What does the current presentation of the Pietà allow visitors to do?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "Handle a fragment of the original block of marble."
+              },
+              {
+                "id": "B",
+                "textEn": "Observe the statue rotating above the beds."
+              },
+              {
+                "id": "C",
+                "textEn": "View the sculpture in the round, from every angle."
+              }
+            ],
+            "correctOptionId": "C"
+          },
+          "questionJa": "現在のピエタの展示では、来場者は何ができますか？",
+          "optionsJa": {
+            "A": "元の大理石の塊のかけらに手で触れる。",
+            "B": "像がベッドの上で回転するのを眺める。",
+            "C": "彫刻をぐるりと、あらゆる角度から見る。"
+          }
+        },
+        "milano_brera_c_q1": {
+          "source": {
+            "questionEn": "What draws viewers so close to Mantegna's Dead Christ?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "A long procession leading into the distance."
+              },
+              {
+                "id": "B",
+                "textEn": "An extreme view along the length of the body."
+              },
+              {
+                "id": "C",
+                "textEn": "A portrait of the viewer beside the mourners."
+              }
+            ],
+            "correctOptionId": "B"
+          },
+          "questionJa": "マンテーニャの《死せるキリスト》で、見る人を近くへ引き込む表現は何ですか。",
+          "optionsJa": {
+            "A": "遠くまで続く長い行列。",
+            "B": "身体の長さに沿って見通す極端な構図。",
+            "C": "嘆く人々の隣に描かれた鑑賞者の肖像。"
+          }
+        },
+        "milano_brera_c_q1@A2": {
+          "source": {
+            "questionEn": "What makes people feel very close to Mantegna's Dead Christ?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "A long line of people going far away into the picture."
+              },
+              {
+                "id": "B",
+                "textEn": "A very unusual view: we look along the body from its feet."
+              },
+              {
+                "id": "C",
+                "textEn": "A picture of the person who is looking, next to the people who are crying."
+              }
+            ],
+            "correctOptionId": "B"
+          },
+          "questionJa": "マンテーニャの《死せるキリスト》に、人々がとても近く感じるのはなぜですか？",
+          "optionsJa": {
+            "A": "絵の奥へ遠くまで続く人々の長い列。",
+            "B": "とても珍しい見え方。足のほうから体に沿って見る。",
+            "C": "泣いている人たちの隣にある、見ている人自身の絵。"
+          }
+        },
+        "milano_brera_c_q1@B2": {
+          "source": {
+            "questionEn": "What pulls viewers into such intimate proximity with Mantegna's Dead Christ?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "A lengthy procession receding into the distance."
+              },
+              {
+                "id": "B",
+                "textEn": "A radically foreshortened view along the length of the body."
+              },
+              {
+                "id": "C",
+                "textEn": "A portrait of the onlooker positioned beside the mourners."
+              }
+            ],
+            "correctOptionId": "B"
+          },
+          "questionJa": "マンテーニャの《死せるキリスト》に、鑑賞者がこれほど間近に引き寄せられるのはなぜですか？",
+          "optionsJa": {
+            "A": "遠くへ遠ざかっていく長い行列。",
+            "B": "体の長さに沿って見る、極端に短縮された視点。",
+            "C": "嘆く人々の傍らに置かれた、見る人の肖像。"
+          }
+        },
+        "milano_brera_c_q2": {
+          "source": {
+            "questionEn": "What did the public show at Brera in 1859 celebrate?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "A royal wedding in medieval Milan."
+              },
+              {
+                "id": "B",
+                "textEn": "The opening of the opera season."
+              },
+              {
+                "id": "C",
+                "textEn": "Progress in the struggle for Italian unity."
+              }
+            ],
+            "correctOptionId": "C"
+          },
+          "questionJa": "1859年のブレラの展覧会は何を祝うものでしたか。",
+          "optionsJa": {
+            "A": "中世ミラノの王家の結婚。",
+            "B": "オペラシーズンの開幕。",
+            "C": "イタリア統一をめぐる闘いの進展。"
+          }
+        },
+        "milano_brera_c_q2@A2": {
+          "source": {
+            "questionEn": "In 1859, Brera had a show for everyone. What did it celebrate?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "A royal wedding in Milan in the Middle Ages."
+              },
+              {
+                "id": "B",
+                "textEn": "The start of the opera season."
+              },
+              {
+                "id": "C",
+                "textEn": "Steps forward in the fight to make Italy one country."
+              }
+            ],
+            "correctOptionId": "C"
+          },
+          "questionJa": "1859年、ブレラでみんなに向けた展示がありました。それは何を祝いましたか？",
+          "optionsJa": {
+            "A": "中世のミラノの王族の結婚式。",
+            "B": "オペラのシーズンの始まり。",
+            "C": "イタリアを一つの国にする戦いが前に進んだこと。"
+          }
+        },
+        "milano_brera_c_q2@B2": {
+          "source": {
+            "questionEn": "What did the 1859 public exhibition at Brera commemorate?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "A royal marriage in medieval Milan."
+              },
+              {
+                "id": "B",
+                "textEn": "The inauguration of the opera season."
+              },
+              {
+                "id": "C",
+                "textEn": "Advances in the campaign for Italian unification."
+              }
+            ],
+            "correctOptionId": "C"
+          },
+          "questionJa": "1859年のブレラでの公開展覧会は、何を記念するものでしたか？",
+          "optionsJa": {
+            "A": "中世ミラノの王族の婚姻。",
+            "B": "オペラシーズンの開幕。",
+            "C": "イタリア統一運動の前進。"
+          }
+        },
+        "milano_brera_c_q3": {
+          "source": {
+            "questionEn": "What reading links the clothes in The Kiss with its first public show?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "Love between two people also carries a patriotic message."
+              },
+              {
+                "id": "B",
+                "textEn": "The couple are singers wearing costumes from an opera."
+              },
+              {
+                "id": "C",
+                "textEn": "The lovers are showing the uniform of a single army."
+              }
+            ],
+            "correctOptionId": "A"
+          },
+          "questionJa": "《接吻》の衣装と最初の公開時の事情を結び付けると、どんな読みができますか。",
+          "optionsJa": {
+            "A": "二人の恋に愛国的な意味も重なっている。",
+            "B": "二人はオペラ衣装を着た歌手である。",
+            "C": "恋人たちは一つの軍隊の制服を示している。"
+          }
+        },
+        "milano_brera_c_q3@A2": {
+          "source": {
+            "questionEn": "Think about the clothes in The Kiss and the time when people first saw it. What can the painting mean?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "The love of two people also has a message of love for their country."
+              },
+              {
+                "id": "B",
+                "textEn": "The two people are singers in opera clothes."
+              },
+              {
+                "id": "C",
+                "textEn": "The lovers are showing the clothes of one army."
+              }
+            ],
+            "correctOptionId": "A"
+          },
+          "questionJa": "《接吻》の服と、人々が初めてそれを見た時期を考えてみましょう。この絵はどんな意味を持ちえますか？",
+          "optionsJa": {
+            "A": "二人の愛は、国への愛のメッセージも持っている。",
+            "B": "二人はオペラの衣装を着た歌手だ。",
+            "C": "恋人たちは一つの軍隊の服を見せている。"
+          }
+        },
+        "milano_brera_c_q3@B2": {
+          "source": {
+            "questionEn": "Which interpretation ties the costumes in The Kiss to the circumstances of its first public exhibition?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "A private love between two people simultaneously conveys a patriotic message."
+              },
+              {
+                "id": "B",
+                "textEn": "The couple are performers dressed in operatic costumes."
+              },
+              {
+                "id": "C",
+                "textEn": "The lovers are displaying the uniform of a single army."
+              }
+            ],
+            "correctOptionId": "A"
+          },
+          "questionJa": "《接吻》の衣装と、その最初の公開展示の事情を結び付けるのはどの解釈ですか？",
+          "optionsJa": {
+            "A": "二人の間の私的な愛が、同時に愛国的なメッセージも伝えている。",
+            "B": "二人はオペラの衣装を着た演者である。",
+            "C": "恋人たちは一つの軍隊の制服を見せている。"
+          }
+        },
+        "milano_finale_q1": {
+          "source": {
+            "questionEn": "What did the Darsena offer Milan before it became a meeting place for evening walks?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "A stage for outdoor opera."
+              },
+              {
+                "id": "B",
+                "textEn": "A port where canals meet."
+              },
+              {
+                "id": "C",
+                "textEn": "A pool for public baptism."
+              }
+            ],
+            "correctOptionId": "B"
+          },
+          "questionJa": "夕方の散歩で人々が集まるようになる前、ダルセナは街に何を提供していましたか。",
+          "optionsJa": {
+            "A": "屋外オペラ用の舞台。",
+            "B": "運河が合流する港。",
+            "C": "共同洗礼用の水盤。"
+          }
+        },
+        "milano_finale_q1@A2": {
+          "source": {
+            "questionEn": "What did the Darsena give Milan before people started to go there for evening walks?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "A place for opera outside."
+              },
+              {
+                "id": "B",
+                "textEn": "A port where canals meet."
+              },
+              {
+                "id": "C",
+                "textEn": "A pool for baptism."
+              }
+            ],
+            "correctOptionId": "B"
+          },
+          "questionJa": "ダルセナは、人々が夕方の散歩に行くようになる前、ミラノに何をもたらしていましたか？",
+          "optionsJa": {
+            "A": "屋外でオペラをする場所。",
+            "B": "運河が集まる港。",
+            "C": "洗礼のための池。"
+          }
+        },
+        "milano_finale_q1@B2": {
+          "source": {
+            "questionEn": "Before it became a favourite spot for evening strolls, what function did the Darsena fulfil for Milan?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "It served as a venue for open-air opera."
+              },
+              {
+                "id": "B",
+                "textEn": "It was a harbour where several canals converged."
+              },
+              {
+                "id": "C",
+                "textEn": "It was a basin used for public baptisms."
+              }
+            ],
+            "correctOptionId": "B"
+          },
+          "questionJa": "夕方の散歩の人気の場所になる前、ダルセナはミラノのためにどんな役目を果たしていましたか？",
+          "optionsJa": {
+            "A": "屋外オペラの会場だった。",
+            "B": "いくつもの運河が合流する港だった。",
+            "C": "公の洗礼に使われる水槽だった。"
+          }
+        },
+        "milano_finale_q2": {
+          "source": {
+            "questionEn": "Which load linked the waterways to the Duomo building site?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "Marble for the cathedral."
+              },
+              {
+                "id": "B",
+                "textEn": "Frames for the glass arcade."
+              },
+              {
+                "id": "C",
+                "textEn": "Seats for the theatre boxes."
+              }
+            ],
+            "correctOptionId": "A"
+          },
+          "questionJa": "運河とドゥオモの建設現場を結んだ積み荷は何ですか。",
+          "optionsJa": {
+            "A": "大聖堂のための大理石。",
+            "B": "ガラスの通路の骨組み。",
+            "C": "劇場の桟敷の椅子。"
+          }
+        },
+        "milano_finale_q2@A2": {
+          "source": {
+            "questionEn": "What did boats carry on the canals to the place where they built the Duomo?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "Marble for the cathedral."
+              },
+              {
+                "id": "B",
+                "textEn": "Frames for the glass arcade."
+              },
+              {
+                "id": "C",
+                "textEn": "Seats for the boxes of the theatre."
+              }
+            ],
+            "correctOptionId": "A"
+          },
+          "questionJa": "船は運河で、ドゥオーモを建てている場所へ何を運びましたか？",
+          "optionsJa": {
+            "A": "大聖堂のための大理石。",
+            "B": "ガラスのアーケードの骨組み。",
+            "C": "劇場の桟敷席の椅子。"
+          }
+        },
+        "milano_finale_q2@B2": {
+          "source": {
+            "questionEn": "Which cargo connected the city's waterways with the construction site of the Duomo?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "Marble destined for the cathedral."
+              },
+              {
+                "id": "B",
+                "textEn": "Frameworks for the glass-roofed arcade."
+              },
+              {
+                "id": "C",
+                "textEn": "Seating for the theatre's private boxes."
+              }
+            ],
+            "correctOptionId": "A"
+          },
+          "questionJa": "街の水路とドゥオーモの建設現場を結び付けていた積み荷はどれですか？",
+          "optionsJa": {
+            "A": "大聖堂に運ばれる大理石。",
+            "B": "ガラス屋根のアーケードの骨組み。",
+            "C": "劇場の桟敷席の座席。"
+          }
+        },
+        "milano_finale_q3": {
+          "source": {
+            "questionEn": "Why limit the number of people in the old refectory?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "To leave room for the friars' meals today."
+              },
+              {
+                "id": "B",
+                "textEn": "To keep the painted figures hidden from the street."
+              },
+              {
+                "id": "C",
+                "textEn": "To help protect a fragile wall painting."
+              }
+            ],
+            "correctOptionId": "C"
+          },
+          "questionJa": "旧食堂に入る人数を制限するのはなぜですか。",
+          "optionsJa": {
+            "A": "現在の修道士の食事の席を空けるため。",
+            "B": "絵の人物を通りから見えなくするため。",
+            "C": "傷みやすい壁画を守るため。"
+          }
+        },
+        "milano_finale_q3@A2": {
+          "source": {
+            "questionEn": "Why can only a small number of people go into the old dining hall at one time?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "So there is space for the friars to eat there today."
+              },
+              {
+                "id": "B",
+                "textEn": "So people in the street cannot see the painted figures."
+              },
+              {
+                "id": "C",
+                "textEn": "To help protect a wall painting that is easily damaged."
+              }
+            ],
+            "correctOptionId": "C"
+          },
+          "questionJa": "古い食堂に一度に入れる人数が少ないのはなぜですか？",
+          "optionsJa": {
+            "A": "今も修道士たちがそこで食事をする場所を残すため。",
+            "B": "通りの人から、描かれた人物を見えなくするため。",
+            "C": "傷みやすい壁画を守る助けにするため。"
+          }
+        },
+        "milano_finale_q3@B2": {
+          "source": {
+            "questionEn": "What is the purpose of restricting visitor numbers in the former refectory?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "To keep space free for the friars to take their meals there today."
+              },
+              {
+                "id": "B",
+                "textEn": "To conceal the painted figures from passers-by in the street."
+              },
+              {
+                "id": "C",
+                "textEn": "To help preserve a delicate mural."
+              }
+            ],
+            "correctOptionId": "C"
+          },
+          "questionJa": "かつての食堂で来場者の人数を制限する目的は何ですか？",
+          "optionsJa": {
+            "A": "今も修道士たちがそこで食事をとれるよう、場所を空けておくため。",
+            "B": "描かれた人物を通りの通行人から隠すため。",
+            "C": "傷みやすい壁画の保存を助けるため。"
+          }
+        },
+        "milano_finale_q4": {
+          "source": {
+            "questionEn": "Why could the stalls at early La Scala serve as a dance floor?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "The boxes could be lowered onto the stage."
+              },
+              {
+                "id": "B",
+                "textEn": "The seats could be taken away."
+              },
+              {
+                "id": "C",
+                "textEn": "The orchestra played outside the building."
+              }
+            ],
+            "correctOptionId": "B"
+          },
+          "questionJa": "初期のスカラ座の平土間をダンスの場にできたのはなぜですか。",
+          "optionsJa": {
+            "A": "桟敷を舞台に降ろせたから。",
+            "B": "椅子を取り払えたから。",
+            "C": "楽団が建物の外で演奏したから。"
+          }
+        },
+        "milano_finale_q4@A2": {
+          "source": {
+            "questionEn": "In the early years of La Scala, why could people dance on the floor in front of the stage?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "The boxes could go down onto the stage."
+              },
+              {
+                "id": "B",
+                "textEn": "People could take the seats away."
+              },
+              {
+                "id": "C",
+                "textEn": "The orchestra played outside the building."
+              }
+            ],
+            "correctOptionId": "B"
+          },
+          "questionJa": "スカラ座の初めのころ、舞台の前の床でなぜ人々は踊れたのですか？",
+          "optionsJa": {
+            "A": "桟敷席が舞台の上まで下りてこられた。",
+            "B": "座席を取り除くことができた。",
+            "C": "オーケストラが建物の外で演奏した。"
+          }
+        },
+        "milano_finale_q4@B2": {
+          "source": {
+            "questionEn": "How was it possible for the stalls of the early La Scala to double as a dance floor?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "The boxes could be lowered onto the stage."
+              },
+              {
+                "id": "B",
+                "textEn": "The seating was removable."
+              },
+              {
+                "id": "C",
+                "textEn": "The orchestra performed outside the building."
+              }
+            ],
+            "correctOptionId": "B"
+          },
+          "questionJa": "初期のスカラ座の平土間席が、ダンスフロアとしても使えたのはなぜですか？",
+          "optionsJa": {
+            "A": "桟敷席を舞台の上へ下ろすことができた。",
+            "B": "座席が取り外せた。",
+            "C": "オーケストラが建物の外で演奏した。"
+          }
+        },
+        "milano_finale_q5": {
+          "source": {
+            "questionEn": "Which trace of work can you still find in Vicolo dei Lavandai?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "A stone basin for washing clothes."
+              },
+              {
+                "id": "B",
+                "textEn": "A stone table for cutting marble."
+              },
+              {
+                "id": "C",
+                "textEn": "A stone counter for selling tickets."
+              }
+            ],
+            "correctOptionId": "A"
+          },
+          "questionJa": "洗濯屋小路には今も、どんな仕事の跡が残っていますか。",
+          "optionsJa": {
+            "A": "洗濯に使う石の洗い場。",
+            "B": "大理石を切る石の作業台。",
+            "C": "切符を売る石のカウンター。"
+          }
+        },
+        "milano_finale_q5@A2": {
+          "source": {
+            "questionEn": "In Vicolo dei Lavandai, what can you still see from the work people did there?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "A stone tub for washing clothes."
+              },
+              {
+                "id": "B",
+                "textEn": "A stone table for cutting marble."
+              },
+              {
+                "id": "C",
+                "textEn": "A stone counter for selling tickets."
+              }
+            ],
+            "correctOptionId": "A"
+          },
+          "questionJa": "ヴィコロ・デイ・ラヴァンダイで、人々がしていた仕事の跡として今も見られるものは何ですか？",
+          "optionsJa": {
+            "A": "服を洗うための石の洗い場。",
+            "B": "大理石を切るための石の台。",
+            "C": "切符を売るための石のカウンター。"
+          }
+        },
+        "milano_finale_q5@B2": {
+          "source": {
+            "questionEn": "Which vestige of former labour can still be seen in Vicolo dei Lavandai?",
+            "options": [
+              {
+                "id": "A",
+                "textEn": "A stone trough once used for laundering clothes."
+              },
+              {
+                "id": "B",
+                "textEn": "A stone slab used for cutting marble."
+              },
+              {
+                "id": "C",
+                "textEn": "A stone counter where tickets were sold."
+              }
+            ],
+            "correctOptionId": "A"
+          },
+          "questionJa": "ヴィコロ・デイ・ラヴァンダイで今も見られる、かつての労働の名残はどれですか？",
+          "optionsJa": {
+            "A": "かつて服の洗濯に使われた石の水槽。",
+            "B": "大理石を切るのに使われた石の厚板。",
+            "C": "切符が売られていた石のカウンター。"
+          }
+        }
+      }
+    },
+    "presentation/characters.json": {
+      "schemaVersion": 1,
+      "wardrobe": {
+        "cities": {
+          "milano": {
+            "country": "IT"
+          }
+        }
+      }
+    },
+    "presentation/own-artwork.json": {
+      "schemaVersion": 1,
+      "artworks": [
+        {
+          "noteJa": "Dreamscape のために作った品物のイラスト（自作の絵）",
+          "paths": [
+            "assets/items/blue_pick.webp",
+            "assets/items/galleria_ticket.webp"
+          ]
+        }
+      ]
+    },
+    "progression/journey.json": {
+      "schemaVersion": 1,
+      "episodes": [
+        {
+          "id": "milano_duomo_episode",
+          "kind": "episode",
+          "cityId": "milano",
+          "landmarkId": "duomo_milano",
+          "battleId": "milano_duomo_01",
+          "requiredEpisodeIds": [],
+          "titleJa": "無人の広場、一名追加",
+          "descriptionJa": "広場で録音中の男が、小さな布を頭からかぶった。",
+          "clearTitleJa": "ドゥオモ編 クリア",
+          "clearDescriptionJa": "袖の音を持って、広場を歩き出す。"
+        },
+        {
+          "id": "milano_galleria_episode",
+          "kind": "episode",
+          "cityId": "milano",
+          "landmarkId": "galleria_vittorio_emanuele_ii",
+          "battleId": "milano_galleria_01",
+          "requiredEpisodeIds": [],
+          "titleJa": "そこ、映っています",
+          "descriptionJa": "二人の後ろで、見知らぬ人が同じ動きを繰り返している。",
+          "clearTitleJa": "ガッレリア編 クリア",
+          "clearDescriptionJa": "録音を消した広場に、今度は自分の足で戻れる。"
+        },
+        {
+          "id": "milano_last_supper_episode",
+          "kind": "episode",
+          "cityId": "milano",
+          "landmarkId": "last_supper",
+          "battleId": "milano_last_supper_01",
+          "titleJa": "五本の指で話す人",
+          "descriptionJa": "旧食堂で声を出さない兄と、その手を見て席を立つ妹がいる。",
+          "clearTitleJa": "最後の晩餐編 クリア",
+          "clearDescriptionJa": "三秒のままの録音をしまい、旧食堂を出る。",
+          "requiredEpisodeIds": []
+        },
+        {
+          "id": "milano_castello_episode",
+          "kind": "episode",
+          "cityId": "milano",
+          "landmarkId": "castello_sforzesco",
+          "battleId": "milano_castello_01",
+          "requiredEpisodeIds": [],
+          "titleJa": "鼻がなくなる前に",
+          "descriptionJa": "城の中庭で、父親が自分の鼻をかばっている。",
+          "clearTitleJa": "スフォルツェスコ城編 クリア",
+          "clearDescriptionJa": "笑った顔のまま、中庭に人を残して歩き出す。"
+        },
+        {
+          "id": "milano_finale",
+          "kind": "city_finale",
+          "cityId": "milano",
+          "landmarkId": null,
+          "battleId": "milano_city_boss_01",
+          "requiredEpisodeIds": [
+            "milano_duomo_episode",
+            "milano_galleria_episode",
+            "milano_last_supper_episode",
+            "milano_castello_episode"
+          ],
+          "epilogueStoryId": "places/milano_darsena.milano_epilogue",
+          "titleJa": "この十秒を誰に渡す",
+          "descriptionJa": "ダルセナで小さなラジオが始まる。旅の音を一つだけ選んでほしいという。",
+          "clearTitleJa": "ミラノ 都市クリア",
+          "clearDescriptionJa": "放送は終わった。水辺を離れる時間は、まだ二人で決められる。"
+        }
+      ],
+      "storyBattles": [
+        {
+          "battleId": "milano_la_scala_b01",
+          "requiredEpisodeIds": [],
+          "titleJa": "椅子にも身元がある",
+          "descriptionJa": "スカラ座の前に、売り物でも腰掛けでもない椅子が一脚ある。",
+          "actionLabelJa": "スカラ座へ行く"
+        },
+        {
+          "battleId": "milano_brera_c01",
+          "requiredEpisodeIds": [],
+          "titleJa": "青い布をほどくまで",
+          "descriptionJa": "ブレラで衣装係と演出家が、同じ布の端を持っている。",
+          "actionLabelJa": "ブレラ絵画館へ行く"
+        }
+      ]
+    },
+    "progression/story.json": {
+      "schemaVersion": 1,
+      "flags": [
+        {
+          "id": "milano_tino_needs_pick",
+          "noteJa": "城の中庭で、青いピックを持たずにティノに会った（フィナーレの前の「ダルセナの一音」の条件）。"
+        }
+      ],
+      "people": [
+        {
+          "id": "milano_galleria_boy",
+          "cityId": "milano",
+          "nameJa": "少年",
+          "descriptionJa": "ガッレリアの雄牛のモザイクの前で、買ったばかりの靴を脱いでいた男の子。"
+        },
+        {
+          "id": "milano_galleria_mother",
+          "cityId": "milano",
+          "nameJa": "母親",
+          "descriptionJa": "少年の母親。ガッレリアの出店の券を、何枚か預かっていた。"
+        },
+        {
+          "id": "milano_galleria_bag_woman",
+          "cityId": "milano",
+          "nameJa": "鞄の女"
+        },
+        {
+          "id": "milano_rina",
+          "cityId": "milano",
+          "nameJa": "リナ",
+          "descriptionJa": "ガッレリアの柱の陰で、手回しのプレス機で紋章を刷っていた出店の主。"
+        },
+        {
+          "id": "milano_brera_woman",
+          "cityId": "milano",
+          "nameJa": "女"
+        },
+        {
+          "id": "milano_brera_brother",
+          "cityId": "milano",
+          "nameJa": "弟"
+        },
+        {
+          "id": "milano_brera_student",
+          "cityId": "milano",
+          "nameJa": "学生",
+          "descriptionJa": "ブレラの中庭で素描をしていた学生。動き出す直前の膝が描けずにいた。"
+        },
+        {
+          "id": "milano_castello_daughter",
+          "cityId": "milano",
+          "nameJa": "娘"
+        },
+        {
+          "id": "milano_tino",
+          "cityId": "milano",
+          "nameJa": "ティノ",
+          "descriptionJa": "城の中庭で、小さなギターを親指で弾いていた少年。"
+        },
+        {
+          "id": "milano_nora",
+          "cityId": "milano",
+          "nameJa": "ノラ",
+          "descriptionJa": "ドゥオモの前で、尖塔の上の像に向かってギターを弾いていた人。"
+        },
+        {
+          "id": "milano_la_scala_candy_seller",
+          "cityId": "milano",
+          "nameJa": "菓子売り",
+          "descriptionJa": "スカラ座の前で喉飴を売っていた人。常連の口論が長いほど、よく売れるという。"
+        },
+        {
+          "id": "milano_la_scala_regular_man",
+          "cityId": "milano",
+          "nameJa": "常連の男"
+        },
+        {
+          "id": "milano_la_scala_regular_woman",
+          "cityId": "milano",
+          "nameJa": "常連の女"
+        },
+        {
+          "id": "milano_ida",
+          "cityId": "milano",
+          "nameJa": "イーダ",
+          "descriptionJa": "声を休める兄に付き添っていた妹。兄の身振りを読む係。"
+        },
+        {
+          "id": "milano_last_supper_brother",
+          "cityId": "milano",
+          "nameJa": "兄",
+          "descriptionJa": "夕方の舞台のために、声を休めていた兄。夕食の注文も手でする。"
+        }
+      ]
+    },
+    "romance/date_catalog.json": {
+      "schemaVersion": 1,
+      "dates": [
+        {
+          "id": "milano_cafe_01",
+          "chapterId": "milano",
+          "titleJa": "冷めてからが本番",
+          "descriptionJa": "ロースタリーで彼女の一杯をうらやんだことから、味見の順番を二人で決める。",
+          "minRomanceStage": 1,
+          "storyId": "places/milano_roastery.milano_cafe_01",
+          "when": {
+            "episodesCompleted": {
+              "city": "milano",
+              "atLeast": 1
+            }
+          },
+          "rewardOnlyOnce": true,
+          "backgroundId": "milano_starbucks_roastery_date",
+          "kind": "normal",
+          "minAffection": 0,
+          "repeatable": false,
+          "needsDeferred": false,
+          "choiceCount": 2,
+          "effectCount": 2,
+          "validationContexts": [
+            {
+              "romanceStage": 1,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 2,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 3,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": true,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": true,
+              "endingReached": true
+            }
+          ],
+          "allowAfterEnding": true,
+          "destinationId": "milano_starbucks_roastery"
+        },
+        {
+          "id": "milano_walk_01",
+          "kind": "normal",
+          "chapterId": "milano",
+          "titleJa": "わたしを探す一枚",
+          "descriptionJa": "ドゥオモ広場で、観光写真の隅に自分から写り込む。",
+          "minRomanceStage": 1,
+          "minAffection": 0,
+          "storyId": "places/milano_duomo.milano_walk_01",
+          "when": {
+            "episodesCompleted": {
+              "city": "milano",
+              "atLeast": 1
+            }
+          },
+          "rewardOnlyOnce": true,
+          "backgroundId": "milano_walk_landmark",
+          "repeatable": false,
+          "needsDeferred": false,
+          "choiceCount": 2,
+          "effectCount": 2,
+          "validationContexts": [
+            {
+              "romanceStage": 1,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 2,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 3,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": true,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": true,
+              "endingReached": true
+            }
+          ],
+          "allowAfterEnding": true,
+          "destinationId": "milano_duomo_square_walk"
+        },
+        {
+          "id": "milano_invitation_01",
+          "kind": "special",
+          "chapterId": "milano",
+          "titleJa": "片道だけの先導",
+          "descriptionJa": "ガッレリアで、彼女が先に曲がる。",
+          "minRomanceStage": 2,
+          "minAffection": 0,
+          "storyId": "places/milano_galleria.milano_invitation_01",
+          "when": {
+            "episodesCompleted": {
+              "city": "milano",
+              "atLeast": 1
+            }
+          },
+          "rewardOnlyOnce": true,
+          "backgroundId": "milano_city_date_landmark",
+          "repeatable": false,
+          "needsDeferred": false,
+          "choiceCount": 1,
+          "effectCount": 1,
+          "validationContexts": [
+            {
+              "romanceStage": 1,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 2,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 3,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": true,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": true,
+              "endingReached": true
+            }
+          ]
+        },
+        {
+          "id": "milano_night_01",
+          "kind": "normal",
+          "chapterId": "milano",
+          "titleJa": "拍を外して歩く",
+          "descriptionJa": "夜のナヴィリオで歩く速さが合わない。その理由を彼女から話す。",
+          "minRomanceStage": 1,
+          "minAffection": 0,
+          "storyId": "places/milano_navigli.milano_night_01",
+          "when": {
+            "episodesCompleted": {
+              "city": "milano",
+              "atLeast": 1
+            }
+          },
+          "rewardOnlyOnce": true,
+          "backgroundId": "milano_night_landmark",
+          "repeatable": false,
+          "needsDeferred": false,
+          "choiceCount": 2,
+          "effectCount": 2,
+          "validationContexts": [
+            {
+              "romanceStage": 1,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 2,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 3,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": true,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": true,
+              "endingReached": true
+            }
+          ],
+          "allowAfterEnding": true,
+          "destinationId": "milano_naviglio_night"
+        },
+        {
+          "id": "milano_confession_01",
+          "kind": "confession",
+          "chapterId": "milano",
+          "titleJa": "橋の途中で、こちらを向く",
+          "descriptionJa": "ナヴィリオの夜。橋を渡る前に、旅のあとも続けたい関係を言葉にする。",
+          "minRomanceStage": 2,
+          "minAffection": 0,
+          "storyId": "places/milano_darsena.milano_confession_01",
+          "when": {
+            "episodesCompleted": {
+              "city": "milano",
+              "atLeast": 1
+            }
+          },
+          "rewardOnlyOnce": true,
+          "backgroundId": "milano_night_landmark",
+          "repeatable": false,
+          "needsDeferred": false,
+          "choiceCount": 1,
+          "effectCount": 1,
+          "validationContexts": [
+            {
+              "romanceStage": 2,
+              "confessionReady": false,
+              "confessionResult": "rejected",
+              "memoryIds": []
+            },
+            {
+              "romanceStage": 2,
+              "confessionReady": false,
+              "confessionResult": "deferred",
+              "memoryIds": []
+            },
+            {
+              "romanceStage": 3,
+              "confessionReady": true,
+              "confessionResult": "accepted",
+              "memoryIds": []
+            },
+            {
+              "romanceStage": 3,
+              "confessionReady": false,
+              "confessionResult": "rejected",
+              "memoryIds": []
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": false,
+              "confessionResult": "deferred",
+              "memoryIds": []
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": true,
+              "confessionResult": "accepted",
+              "memoryIds": []
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": true,
+              "endingReached": false,
+              "memoryIds": []
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": true,
+              "confessionResult": "accepted",
+              "endingReached": false,
+              "memoryIds": [
+                "sound_memory_maurizio_date_sound"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "milano_reassurance_01",
+          "kind": "reassurance",
+          "chapterId": "milano",
+          "titleJa": "今日は返事をしない日",
+          "descriptionJa": "保留のあと、ガッレリアで普段の話をするには何が要るかを二人で決める。",
+          "minRomanceStage": 2,
+          "minAffection": 0,
+          "storyId": "places/milano_galleria.milano_reassurance_01",
+          "when": {
+            "all": [
+              {
+                "episodesCompleted": {
+                  "city": "milano",
+                  "atLeast": 1
+                }
+              },
+              {
+                "time": "night"
+              }
+            ]
+          },
+          "rewardOnlyOnce": true,
+          "backgroundId": "milano_city_date_landmark",
+          "repeatable": false,
+          "needsDeferred": true,
+          "choiceCount": 1,
+          "effectCount": 1,
+          "validationContexts": [
+            {
+              "romanceStage": 1,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 2,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 3,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": true,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": true,
+              "endingReached": true
+            }
+          ]
+        },
+        {
+          "id": "milano_answer_01",
+          "kind": "answer",
+          "chapterId": "milano",
+          "titleJa": "今日は返事をする日",
+          "descriptionJa": "返事をしないと決めた夜のあと。昼のダルセナで、彼女は通りの名前の話から始める。",
+          "minRomanceStage": 2,
+          "minAffection": 0,
+          "storyId": "places/milano_darsena.milano_answer_01",
+          "when": {
+            "all": [
+              {
+                "datePlayed": "milano_reassurance_01"
+              },
+              {
+                "time": "day"
+              }
+            ]
+          },
+          "rewardOnlyOnce": true,
+          "backgroundId": "milano_darsena_finale",
+          "repeatable": false,
+          "needsDeferred": true,
+          "choiceCount": 1,
+          "effectCount": 1,
+          "validationContexts": [
+            {
+              "romanceStage": 2,
+              "confessionReady": false,
+              "confessionResult": "rejected",
+              "endingReached": false
+            },
+            {
+              "romanceStage": 3,
+              "confessionReady": true,
+              "confessionResult": "accepted",
+              "endingReached": false
+            },
+            {
+              "romanceStage": 3,
+              "confessionReady": false,
+              "confessionResult": "rejected",
+              "endingReached": false
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": true,
+              "confessionResult": "accepted",
+              "endingReached": false
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": false,
+              "confessionResult": "rejected",
+              "endingReached": false
+            }
+          ]
+        },
+        {
+          "id": "milano_city_date_01",
+          "kind": "normal",
+          "chapterId": "milano",
+          "titleJa": "帰り道の予約",
+          "descriptionJa": "ガッレリアの合流点で、旅のあとに会う理由を二人で探す。",
+          "minRomanceStage": 1,
+          "minAffection": 0,
+          "storyId": "places/milano_galleria.milano_city_date_01",
+          "when": {
+            "all": [
+              {
+                "episodesCompleted": {
+                  "city": "milano",
+                  "atLeast": 1
+                }
+              },
+              {
+                "cityCompleted": "milano"
+              }
+            ]
+          },
+          "allowAfterEnding": true,
+          "rewardOnlyOnce": true,
+          "backgroundId": "milano_city_date_landmark",
+          "repeatable": false,
+          "needsDeferred": false,
+          "choiceCount": 2,
+          "effectCount": 2,
+          "validationContexts": [
+            {
+              "romanceStage": 1,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 2,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 3,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": true,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": true,
+              "endingReached": true
+            }
+          ],
+          "destinationId": "milano_galleria_revisit"
+        },
+        {
+          "id": "milano_la_scala_date_01",
+          "kind": "normal",
+          "chapterId": "milano",
+          "destinationId": "milano_la_scala",
+          "titleJa": "故意のアンコール",
+          "descriptionJa": "スカラ座前で、彼女は子供の頃に言えなかった台詞を練習する。",
+          "minRomanceStage": 1,
+          "minAffection": 0,
+          "storyId": "places/milano_la_scala.milano_la_scala_date_01",
+          "when": {
+            "episodeCompleted": "milano_galleria_episode"
+          },
+          "allowAfterEnding": true,
+          "rewardOnlyOnce": true,
+          "backgroundId": "milano_la_scala_date",
+          "repeatable": false,
+          "needsDeferred": false,
+          "choiceCount": 2,
+          "effectCount": 2,
+          "validationContexts": [
+            {
+              "romanceStage": 1,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 2,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 3,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": true,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": true,
+              "endingReached": true
+            }
+          ]
+        },
+        {
+          "id": "milano_brera_date_01",
+          "kind": "normal",
+          "chapterId": "milano",
+          "destinationId": "milano_brera",
+          "titleJa": "振り返る前のひとこと",
+          "descriptionJa": "ブレラの《接吻》を前に、彼女は別れる側の台詞を自分で選ぶ。",
+          "minRomanceStage": 1,
+          "minAffection": 0,
+          "storyId": "places/milano_brera.milano_brera_date_01",
+          "when": {
+            "episodeCompleted": "milano_last_supper_episode"
+          },
+          "allowAfterEnding": true,
+          "rewardOnlyOnce": true,
+          "backgroundId": "milano_brera_date",
+          "repeatable": false,
+          "needsDeferred": false,
+          "choiceCount": 2,
+          "effectCount": 2,
+          "validationContexts": [
+            {
+              "romanceStage": 1,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 2,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 3,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": true,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": true,
+              "endingReached": true
+            }
+          ]
+        },
+        {
+          "id": "milano_navigli_date_01",
+          "kind": "normal",
+          "chapterId": "milano",
+          "destinationId": "milano_navigli",
+          "titleJa": "片方だけの手袋",
+          "descriptionJa": "洗濯屋小路で、落とし物をどう待つかで意見が割れる。",
+          "minRomanceStage": 1,
+          "minAffection": 0,
+          "storyId": "places/milano_navigli.milano_navigli_date_01",
+          "when": {
+            "episodeCompleted": "milano_castello_episode"
+          },
+          "allowAfterEnding": true,
+          "rewardOnlyOnce": true,
+          "backgroundId": "milano_navigli_date",
+          "repeatable": false,
+          "needsDeferred": false,
+          "choiceCount": 2,
+          "effectCount": 2,
+          "validationContexts": [
+            {
+              "romanceStage": 1,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 2,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 3,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": true,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": true,
+              "endingReached": true
+            }
+          ]
+        },
+        {
+          "id": "milano_san_satiro_date_01",
+          "kind": "normal",
+          "chapterId": "milano",
+          "destinationId": "milano_san_satiro",
+          "titleJa": "一歩ぶんの秘密",
+          "descriptionJa": "サン・サティロ教会で、初めて気づく瞬間を誰のものにするか。",
+          "minRomanceStage": 1,
+          "minAffection": 0,
+          "storyId": "places/milano_satiro.milano_san_satiro_date_01",
+          "when": {
+            "episodeCompleted": "milano_duomo_episode"
+          },
+          "allowAfterEnding": true,
+          "rewardOnlyOnce": true,
+          "backgroundId": "milano_san_satiro_date",
+          "repeatable": false,
+          "needsDeferred": false,
+          "choiceCount": 2,
+          "effectCount": 2,
+          "validationContexts": [
+            {
+              "romanceStage": 1,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 2,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 3,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": true,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": true,
+              "endingReached": true
+            }
+          ]
+        },
+        {
+          "id": "milano_starbucks_roastery_date_01",
+          "kind": "normal",
+          "chapterId": "milano",
+          "destinationId": "milano_starbucks_roastery",
+          "titleJa": "買わないおみやげ",
+          "descriptionJa": "ロースタリーで、相手の好みを当てる遊びが予想と違う方向へ進む。",
+          "minRomanceStage": 1,
+          "minAffection": 0,
+          "storyId": "places/milano_roastery.milano_starbucks_roastery_date_01",
+          "when": {
+            "episodeCompleted": "milano_galleria_episode"
+          },
+          "allowAfterEnding": true,
+          "rewardOnlyOnce": true,
+          "backgroundId": "milano_starbucks_roastery_date",
+          "repeatable": false,
+          "needsDeferred": false,
+          "choiceCount": 2,
+          "effectCount": 2,
+          "validationContexts": [
+            {
+              "romanceStage": 1,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 2,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 3,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": true,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": true,
+              "endingReached": true
+            }
+          ]
+        },
+        {
+          "id": "milano_fondazione_prada_date_01",
+          "kind": "normal",
+          "chapterId": "milano",
+          "destinationId": "milano_fondazione_prada",
+          "titleJa": "金色のせいにする",
+          "descriptionJa": "プラダ財団の金色の建物を前に、自分で選んだ派手な服の話になる。",
+          "minRomanceStage": 1,
+          "minAffection": 0,
+          "storyId": "places/milano_prada.milano_fondazione_prada_date_01",
+          "when": {
+            "episodeCompleted": "milano_last_supper_episode"
+          },
+          "allowAfterEnding": true,
+          "rewardOnlyOnce": true,
+          "backgroundId": "milano_fondazione_prada_date",
+          "repeatable": false,
+          "needsDeferred": false,
+          "choiceCount": 2,
+          "effectCount": 2,
+          "validationContexts": [
+            {
+              "romanceStage": 1,
+              "confessionReady": false,
+              "endingReached": false,
+              "memoryIds": []
+            },
+            {
+              "romanceStage": 2,
+              "confessionReady": false,
+              "endingReached": false,
+              "memoryIds": []
+            },
+            {
+              "romanceStage": 3,
+              "confessionReady": false,
+              "endingReached": false,
+              "memoryIds": []
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": true,
+              "endingReached": false,
+              "memoryIds": []
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": true,
+              "endingReached": true,
+              "memoryIds": []
+            }
+          ]
+        },
+        {
+          "id": "milano_rain_pause_01",
+          "kind": "special",
+          "chapterId": "milano",
+          "titleJa": "雨が決めた相席",
+          "descriptionJa": "ガッレリアの入口で、傘を開くまでのわずかな時間をどう使うか。",
+          "minRomanceStage": 1,
+          "minAffection": 0,
+          "storyId": "places/milano_galleria.milano_rain_pause_01",
+          "when": {
+            "all": [
+              {
+                "episodesCompleted": {
+                  "city": "milano",
+                  "atLeast": 1
+                }
+              },
+              {
+                "episodeCompleted": "milano_galleria_episode"
+              }
+            ]
+          },
+          "until": {
+            "episodeCompleted": "milano_last_supper_episode"
+          },
+          "rewardOnlyOnce": true,
+          "backgroundId": "milano_city_date_landmark",
+          "repeatable": false,
+          "needsDeferred": false,
+          "choiceCount": 1,
+          "effectCount": 1,
+          "validationContexts": [
+            {
+              "romanceStage": 1,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 2,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 3,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": false,
+              "endingReached": true
+            }
+          ]
+        },
+        {
+          "id": "milano_recovery_01",
+          "kind": "special",
+          "chapterId": "milano",
+          "titleJa": "一言ずつ先に言う",
+          "descriptionJa": "ガッレリアの人波を離れ、今日の希望を一つだけ口にする。",
+          "minRomanceStage": 1,
+          "minAffection": 0,
+          "storyId": "places/milano_galleria.milano_recovery_01",
+          "when": {
+            "all": [
+              {
+                "episodesCompleted": {
+                  "city": "milano",
+                  "atLeast": 1
+                }
+              },
+              {
+                "rejected": true
+              },
+              {
+                "dateSinceRejection": true
+              }
+            ]
+          },
+          "rewardOnlyOnce": false,
+          "backgroundId": "milano_city_date_landmark",
+          "repeatable": true,
+          "recovery": true,
+          "needsDeferred": false,
+          "choiceCount": 1,
+          "effectCount": 1,
+          "validationContexts": [
+            {
+              "romanceStage": 1,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 2,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 3,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": false,
+              "endingReached": false
+            }
+          ]
+        },
+        {
+          "id": "milano_novecento_date_01",
+          "kind": "normal",
+          "chapterId": "milano",
+          "destinationId": "milano_novecento",
+          "titleJa": "空中に書いた名前",
+          "descriptionJa": "ノヴェチェント美術館のネオンの前で、文字になる直前の線を二人で描く。",
+          "minRomanceStage": 1,
+          "minAffection": 0,
+          "storyId": "places/milano_novecento.milano_novecento_date_01",
+          "when": {
+            "episodeCompleted": "milano_duomo_episode"
+          },
+          "allowAfterEnding": true,
+          "rewardOnlyOnce": true,
+          "backgroundId": "milano_novecento_date",
+          "repeatable": false,
+          "needsDeferred": false,
+          "choiceCount": 2,
+          "effectCount": 2,
+          "validationContexts": [
+            {
+              "romanceStage": 1,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 2,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 3,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": true,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": true,
+              "endingReached": true
+            }
+          ]
+        },
+        {
+          "id": "milano_maurizio_date_sound",
+          "kind": "normal",
+          "chapterId": "milano",
+          "destinationId": "milano_san_maurizio",
+          "titleJa": "別々に見て、ここで会う",
+          "descriptionJa": "サン・マウリツィオ教会の仕切りの両側から、一つずつ色を持ち帰る。",
+          "minRomanceStage": 1,
+          "minAffection": 0,
+          "storyId": "places/milano_maurizio.milano_maurizio_date_sound",
+          "when": {
+            "episodeCompleted": "milano_castello_episode"
+          },
+          "allowAfterEnding": true,
+          "rewardOnlyOnce": true,
+          "backgroundId": "milano_san_maurizio_sound",
+          "repeatable": false,
+          "needsDeferred": false,
+          "choiceCount": 2,
+          "effectCount": 2,
+          "validationContexts": [
+            {
+              "romanceStage": 1,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 2,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 3,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": true,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": true,
+              "endingReached": true
+            }
+          ]
+        }
+      ]
+    },
+    "romance/date_destinations.json": {
+      "schemaVersion": 1,
+      "destinations": [
+        {
+          "id": "milano_la_scala",
+          "cityId": "milano",
+          "nameJa": "スカラ座",
+          "nameEn": "Teatro alla Scala",
+          "descriptionJa": "開演を待つ人の流れを見ながら、舞台に立つことや言葉を交わす。",
+          "backgroundId": "milano_la_scala_date",
+          "facts": [
+            {
+              "publisher": "Teatro alla Scala（公式）",
+              "title": "History — 1776",
+              "url": "https://www.teatroallascala.org/en/the-theater/history.html",
+              "checkedAt": "2026-10-31",
+              "claimType": "documented_fact",
+              "claimJa": "公式年表によれば、旧ドゥカーレ劇場が1776年の火災で失われ、その桟敷席の所有者たちが新劇場の建設費を負担し、スカラ座は1778年に開場した。"
+            },
+            {
+              "publisher": "Museo Teatrale alla Scala",
+              "title": "Curios at La Scala",
+              "url": "https://www.museoscala.org/en/history/theatre/curios-at-la-scala.html",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "初期の劇場では桟敷を持つ家族が内装を選んだ。"
+            }
+          ]
+        },
+        {
+          "id": "milano_brera",
+          "cityId": "milano",
+          "nameJa": "ブレラ絵画館",
+          "nameEn": "Pinacoteca di Brera",
+          "descriptionJa": "ハイエツの『接吻』の前で、違う細部に目を留める。",
+          "backgroundId": "milano_brera_date",
+          "facts": [
+            {
+              "publisher": "Pinacoteca di Brera（公式）",
+              "title": "10 Masterpieces for you — The kiss by Francesco Hayez",
+              "url": "https://pinacotecabrera.org/en/educazione/audio-guide/10-masterpieces-for-you/",
+              "checkedAt": "2026-10-31",
+              "claimType": "interpretation",
+              "claimJa": "公式音声ガイドは、男性が片足を階段にかけているため別れの接吻のように見えると解説し、左側の壁には人物の影が見えると記している。別れであることや影の正体は確定していない。"
+            },
+            {
+              "publisher": "Pinacoteca di Brera（公式）",
+              "title": "The Kiss",
+              "url": "https://pinacotecabrera.org/en/collezioni/collezione-on-line/the-kiss/",
+              "checkedAt": "2026-10-31",
+              "claimType": "documented_fact",
+              "claimJa": "公式作品情報は『接吻』の作者をフランチェスコ・ハイエツ、制作年を1859年と記載している。"
+            },
+            {
+              "publisher": "Pinacoteca di Brera",
+              "title": "The Kiss",
+              "url": "https://pinacotecabrera.org/en/collezioni/collezione-on-line/the-kiss/",
+              "checkedAt": "2026-11-02",
+              "claimType": "interpretation",
+              "claimJa": "当館は衣装の色が両国の国旗をほのめかすと解釈する。"
+            }
+          ]
+        },
+        {
+          "id": "milano_navigli",
+          "cityId": "milano",
+          "nameJa": "ナヴィリオ地区",
+          "nameEn": "Navigli District",
+          "descriptionJa": "運河に沿って歩き、洗濯場の残る小さな路地へ寄る。",
+          "backgroundId": "milano_navigli_date",
+          "facts": [
+            {
+              "publisher": "inLOMBARDIA（ロンバルディア州観光情報）",
+              "title": "Vicolo dei Lavandai",
+              "url": "https://www.in-lombardia.it/en/vicolo-dei-lavandai",
+              "checkedAt": "2026-10-31",
+              "claimType": "documented_fact",
+              "claimJa": "州観光情報は、この路地がナヴィリオ・グランデ沿いにあり、洗濯に使われた石が残ると説明する。水路は運河の水を引いていた。"
+            },
+            {
+              "publisher": "YesMilano",
+              "title": "A Walk on the Navigli",
+              "url": "https://www.yesmilano.it/en/neighborhoods/navigli-see-and-do",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "旧港と水辺は市民の散策の場。洗濯屋小路には石の洗い場が残る。"
+            }
+          ]
+        },
+        {
+          "id": "milano_san_satiro",
+          "cityId": "milano",
+          "nameJa": "サン・サティロ教会",
+          "nameEn": "Santa Maria presso San Satiro",
+          "descriptionJa": "奥行きの不思議な祭壇を、横からも眺める。",
+          "backgroundId": "milano_san_satiro_date",
+          "facts": [
+            {
+              "publisher": "Pinacoteca di Brera（公式）",
+              "title": "Cristo alla colonna",
+              "url": "https://pinacotecabrera.org/collezioni/collezione-on-line/cristo-alla-colonna/",
+              "checkedAt": "2026-10-31",
+              "claimType": "documented_fact",
+              "claimJa": "ブレラ絵画館の作品解説によれば、ブラマンテは聖歌隊席のための空間が足りなかったサン・サティロ教会で、漆喰の偽のヴォールトによって空間が広がるように見せた。"
+            },
+            {
+              "publisher": "YesMilano",
+              "title": "Chiesa di Santa Maria presso San Satiro: accessibility",
+              "url": "https://www.yesmilano.it/en/accessibility-venues/chiesa-di-santa-maria-presso-san-satiro-accessibility",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "背後の道路による空間の制約を見せかけの奥行きで補った。"
+            }
+          ]
+        },
+        {
+          "id": "milano_starbucks_roastery",
+          "cityId": "milano",
+          "nameJa": "スターバックス・ロースタリー",
+          "nameEn": "Starbucks Reserve Roastery Milano",
+          "descriptionJa": "かつて郵便局だった建物で、焙煎を眺める。",
+          "backgroundId": "milano_starbucks_roastery_date",
+          "facts": [
+            {
+              "publisher": "Starbucks Stories EMEA",
+              "title": "The historic, weird and wonderful former lives of Starbucks stores across EMEA",
+              "url": "https://stories.starbucks.com/emea/stories/2024/the-historic-weird-and-wonderful-former-lives-of-starbucks-stores-across-emea/",
+              "checkedAt": "2026-10-31",
+              "claimType": "documented_fact",
+              "claimJa": "コルドゥージオ広場にあるミラノのロースタリーは、かつて郵便局として使われた建物に2018年開業した。"
+            },
+            {
+              "publisher": "Starbucks Reserve Roastery Milano（公式）",
+              "title": "Explore by Bar",
+              "url": "https://www.roastery.starbucks.it/explorebybar",
+              "checkedAt": "2026-10-31",
+              "claimType": "documented_fact",
+              "claimJa": "施設公式の案内は、ミラノのロースタリーで焙煎工程を周囲から見られるようにしていると説明する。"
+            },
+            {
+              "publisher": "Starbucks",
+              "title": "Milan Roastery Factsheet — Design and Experience",
+              "url": "https://stories.starbucks.com/uploads/2018/09/Milan_Roastery_Factsheet_-_Design_and_Experience_ENG-1.pdf",
+              "checkedAt": "2026-11-01",
+              "claimType": "documented_fact",
+              "claimJa": "豆は透明な管で焙煎機へ、焙煎後は銅管でコーヒーバーへ運ばれる。"
+            },
+            {
+              "publisher": "Starbucks",
+              "title": "9 beautiful Starbucks patios around the world",
+              "url": "https://about.starbucks.com/stories/2025/9-beautiful-starbucks-patios-around-the-world/",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "小規模な焙煎の様子を見たり豆を選んだりできる。"
+            }
+          ]
+        },
+        {
+          "id": "milano_fondazione_prada",
+          "cityId": "milano",
+          "nameJa": "プラダ財団",
+          "nameEn": "Fondazione Prada",
+          "descriptionJa": "古い蒸留所と現代美術の空間を歩く。",
+          "backgroundId": "milano_fondazione_prada_date",
+          "facts": [
+            {
+              "publisher": "Fondazione Prada",
+              "title": "Milan",
+              "url": "https://www.fondazioneprada.org/visit/visit-milan/?lang=en",
+              "checkedAt": "2026-10-31",
+              "claimType": "documented_fact",
+              "claimJa": "ミラノの財団施設は1910年代の旧蒸留所を転用し、既存の7棟と新築3棟を組み合わせている。"
+            },
+            {
+              "publisher": "Fondazione Prada",
+              "title": "Robert Gober / Louise Bourgeois",
+              "url": "https://www.fondazioneprada.org/project/louise-bourgeois/%3Flang%3Den",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "元蒸留所の形を生かし、建物の外側を金色にした。"
+            }
+          ]
+        },
+        {
+          "id": "milano_cafe_naviglio",
+          "cityId": "milano",
+          "nameJa": "ナヴィリオ運河のカフェ",
+          "nameEn": "Naviglio Grande",
+          "descriptionJa": "運河沿いで、水路と大聖堂にまつわる小話を聞きながら過ごす。",
+          "backgroundId": "milano_cafe_landmark",
+          "facts": [
+            {
+              "publisher": "Veneranda Fabbrica del Duomo di Milano（大聖堂管理財団）",
+              "title": "Techbau joins the Adopt a Statue project",
+              "url": "https://www.duomomilano.it/en/techbau-joins-the-adopt-a-statue-project/",
+              "checkedAt": "2026-10-31",
+              "claimType": "documented_fact",
+              "claimJa": "大聖堂用の石材は水路で運ばれ、AUFの印は関税免除を意味した。"
+            }
+          ]
+        },
+        {
+          "id": "milano_duomo_square_walk",
+          "cityId": "milano",
+          "nameJa": "ドゥオモ広場の散歩",
+          "nameEn": "Piazza del Duomo",
+          "descriptionJa": "大聖堂の尖塔を見上げ、広場を歩く。",
+          "backgroundId": "milano_walk_landmark",
+          "facts": [
+            {
+              "publisher": "Veneranda Fabbrica del Duomo di Milano（大聖堂管理財団）",
+              "title": "Madonnina Main Spire",
+              "url": "https://www.duomomilano.it/en/spire/madonnina-main-spire/?id_guglia=135",
+              "checkedAt": "2026-10-31",
+              "claimType": "documented_fact",
+              "claimJa": "聖母像より高いピレッリ・ビルが建設された際、像の写しがその屋上に置かれた。"
+            },
+            {
+              "publisher": "Veneranda Fabbrica del Duomo",
+              "title": "Archaeological Area",
+              "url": "https://www.duomomilano.it/en/art-and-culture/archaeological-area/",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "広場の下に以前の礼拝施設の遺構が残る。"
+            }
+          ]
+        },
+        {
+          "id": "milano_naviglio_night",
+          "cityId": "milano",
+          "nameJa": "ナヴィリオの夜景",
+          "nameEn": "Naviglio Grande at night",
+          "descriptionJa": "運河の橋から、揺れる灯りと街の暮らしを眺める。",
+          "backgroundId": "milano_night_landmark",
+          "facts": [
+            {
+              "publisher": "inLombardia（ロンバルディア州観光局）",
+              "title": "La Milano dei ballatoi",
+              "url": "https://www.in-lombardia.it/en/tourism-in-lombardy/tourism-milan/la-milano-dei-ballatoi",
+              "checkedAt": "2026-10-31",
+              "claimType": "documented_fact",
+              "claimJa": "ミラノの伝統的なカーザ・ディ・リンギエーラには、住居の入口をつなぐ共同の廊下がある。"
+            },
+            {
+              "publisher": "YesMilano",
+              "title": "A Walk on the Navigli",
+              "url": "https://www.yesmilano.it/en/neighborhoods/navigli-see-and-do",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "旧港と水辺は市民の散策の場。洗濯屋小路には石の洗い場が残る。"
+            }
+          ]
+        },
+        {
+          "id": "milano_galleria_revisit",
+          "cityId": "milano",
+          "nameJa": "ガッレリアの帰り道",
+          "nameEn": "Galleria Vittorio Emanuele II",
+          "descriptionJa": "屋根の下の通りで旅の出来事を振り返る。",
+          "backgroundId": "milano_city_date_landmark",
+          "facts": [
+            {
+              "publisher": "Lombardia Beni Culturali（ロンバルディア州文化財ポータル）",
+              "title": "Galleria Vittorio Emanuele II — SIRBeC LMD80-00142",
+              "url": "https://www.lombardiabeniculturali.it/architetture/schede/LMD80-00142/",
+              "checkedAt": "2026-10-30",
+              "claimType": "documented_fact",
+              "claimJa": "州文化財ポータルは、ドゥオモ広場とスカラ広場をつなぐ屋根付き通路の計画を説明している。"
+            },
+            {
+              "publisher": "inLombardia（ロンバルディア州観光局）",
+              "title": "Vittorio Emanuele Gallery",
+              "url": "https://www.in-lombardia.it/en/tourism-in-lombardy/tourism-milan/monuments-milan/vittorio-emanuele-gallery",
+              "checkedAt": "2026-10-31",
+              "claimType": "documented_fact",
+              "claimJa": "ガッレリアは「ミラノの居間」とも呼ばれ、ガラスと鉄の屋根を持つ。"
+            },
+            {
+              "publisher": "YesMilano",
+              "title": "Galleria Vittorio Emanuele II",
+              "url": "https://www.yesmilano.it/en/see-and-do/venues/galleria-vittorio-emanuele-ii",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "二つの広場を結ぶ通路は街の社交の場。"
+            }
+          ]
+        },
+        {
+          "id": "milano_novecento",
+          "cityId": "milano",
+          "nameJa": "ノヴェチェント美術館",
+          "nameEn": "Museo del Novecento",
+          "descriptionJa": "フォンタナのネオンとドゥオモ広場を同じ窓から眺める。",
+          "backgroundId": "milano_novecento_date",
+          "facts": [
+            {
+              "publisher": "Museo del Novecento",
+              "title": "Sala Fontana",
+              "url": "https://www.museodelnovecento.org/percorsi/sala-fontana",
+              "checkedAt": "2026-11-01",
+              "claimType": "documented_fact",
+              "claimJa": "フォンタナ室にはルーチョ・フォンタナの曲げた管によるネオン作品がある。"
+            },
+            {
+              "publisher": "YesMilano",
+              "title": "Museo del Novecento",
+              "url": "https://www.yesmilano.it/en/see-and-do/venues/museo-del-novecento",
+              "checkedAt": "2026-11-01",
+              "claimType": "documented_fact",
+              "claimJa": "フォンタナ室からドゥオモを望める。"
+            },
+            {
+              "publisher": "Comune di Milano",
+              "title": "Sala Fontana",
+              "url": "https://www.museodelnovecento.org/percorsi/sala-fontana",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "フォンタナのネオン作品は手で曲げた管から成る。"
+            }
+          ]
+        },
+        {
+          "id": "milano_san_maurizio",
+          "cityId": "milano",
+          "nameJa": "サン・マウリツィオ教会",
+          "nameEn": "San Maurizio al Monastero Maggiore",
+          "descriptionJa": "仕切りの両側に描かれた壁画を別々に見て、色を持ち寄る。",
+          "backgroundId": "milano_san_maurizio_sound",
+          "facts": [
+            {
+              "publisher": "YesMilano",
+              "title": "Let’s visit San Maurizio church",
+              "url": "https://www.yesmilano.it/en/whats-on/all-events/lets-visit-san-maurizio-church",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "長方形の身廊を壁が二分し、かつて一般信徒と修道女が異なる側からミサに参加した。"
+            },
+            {
+              "publisher": "YesMilano",
+              "title": "Let’s visit San Maurizio church",
+              "url": "https://www.yesmilano.it/en/whats-on/all-events/lets-visit-san-maurizio-church",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "身廊を壁で二分し、修道女と一般信徒は別の空間でミサに参加した。"
+            },
+            {
+              "publisher": "Comune di Milano（ミラノ市公式）",
+              "title": "Culture. From Friday 9th the church of San Maurizio al Monastero Maggiore in Corso Magenta will reopen to the public",
+              "url": "https://www2.comune.milano.it/en/-/cultura.-da-venerdi-9-riapre-al-pubblico-la-chiesa-di-san-maurizio-al-monastero-maggiore-in-corso-magenta",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "信徒側の広間と修道女の聖歌隊席の両方に、壁画などの装飾が残る。"
+            }
+          ]
+        }
+      ]
+    },
+    "romance/presentation.json": {
+      "schemaVersion": 1,
+      "backgrounds": {
+        "milano_cafe": {
+          "nameJa": "運河沿いのカフェ",
+          "captionJa": "ミラノ ／ 予定のない午後"
+        },
+        "milano_walk": {
+          "nameJa": "夕暮れの散歩道",
+          "captionJa": "ミラノ ／ 日暮れの寄り道"
+        },
+        "milano_night": {
+          "nameJa": "灯りの見える岸辺",
+          "captionJa": "ミラノ ／ 窓に灯りがともる頃"
+        },
+        "milano_refectory": {
+          "nameJa": "『最後の晩餐』のある食堂",
+          "captionJa": "ミラノ ／ サンタ・マリア・デッレ・グラツィエ"
+        },
+        "milano_duomo": {
+          "nameJa": "ドゥオモの広場",
+          "captionJa": "ミラノ ／ 石の輪郭を見上げて"
+        },
+        "milano_galleria": {
+          "nameJa": "ガッレリアの通り",
+          "captionJa": "ミラノ ／ 屋根の下の街角"
+        },
+        "milano_castello": {
+          "nameJa": "スフォルツェスコ城の中庭",
+          "captionJa": "ミラノ ／ 壁の内側に残る時間"
+        },
+        "milano_finale": {
+          "nameJa": "ミラノの街角",
+          "captionJa": "ミラノ ／ 四つの場所を巡ったあと"
+        },
+        "milano_city_date": {
+          "nameJa": "ガッレリアからの帰り道",
+          "captionJa": "ミラノ ／ メモに残した余白"
+        },
+        "milano_la_scala_date": {
+          "nameJa": "開演前のことば",
+          "captionJa": "ミラノ ／ 開演前のことば",
+          "fallback": "neutral",
+          "imageAssetId": "la_scala_date_photo"
+        },
+        "milano_brera_date": {
+          "nameJa": "一枚の絵、違う視線",
+          "captionJa": "ミラノ ／ 一枚の絵、違う視線",
+          "fallback": "neutral",
+          "imageAssetId": "brera_date_photo"
+        },
+        "milano_navigli_date": {
+          "nameJa": "決めない寄り道",
+          "captionJa": "ミラノ ／ 決めない寄り道",
+          "fallback": "neutral",
+          "imageAssetId": "navigli_date_photo"
+        },
+        "milano_san_satiro_date": {
+          "nameJa": "見える距離",
+          "captionJa": "ミラノ ／ 見える距離",
+          "fallback": "neutral",
+          "imageAssetId": "san_satiro_date_photo"
+        },
+        "milano_starbucks_roastery_date": {
+          "nameJa": "遠くまで届く香り",
+          "captionJa": "ミラノ ／ 遠くまで届く香り",
+          "fallback": "neutral",
+          "imageAssetId": "roastery_exterior_date_photo"
+        },
+        "milano_fondazione_prada_date": {
+          "nameJa": "古い建物、新しい見方",
+          "captionJa": "ミラノ ／ 古い建物、新しい見方",
+          "fallback": "neutral"
+        },
+        "milano_rain_pause": {
+          "nameJa": "ガッレリアの雨宿り",
+          "captionJa": "ミラノ ／ 雨が通り過ぎるまで",
+          "fallback": "neutral",
+          "imageAssetId": "galleria_milano_photo"
+        },
+        "milano_cafe_landmark": {
+          "nameJa": "ナヴィリオ運河のカフェ",
+          "captionJa": "ミラノ ／ ナヴィリオ・グランデ",
+          "fallback": "neutral",
+          "imageAssetId": "navigli_date_photo"
+        },
+        "milano_walk_landmark": {
+          "nameJa": "ドゥオモ広場",
+          "captionJa": "ミラノ ／ 大聖堂の広場",
+          "fallback": "neutral",
+          "imageAssetId": "duomo_milano_photo"
+        },
+        "milano_night_landmark": {
+          "nameJa": "ナヴィリオの夜景",
+          "captionJa": "ミラノ ／ 運河の灯り",
+          "fallback": "neutral",
+          "imageAssetId": "navigli_night_date_photo"
+        },
+        "milano_city_date_landmark": {
+          "nameJa": "ガッレリアの帰り道",
+          "captionJa": "ミラノ ／ 屋根の下の通り",
+          "fallback": "neutral",
+          "imageAssetId": "galleria_milano_photo"
+        },
+        "milano_brera_case": {
+          "nameJa": "ブレラ宮殿の中庭",
+          "captionJa": "ミラノ ／ ブレラ絵画館",
+          "fallback": "neutral",
+          "imageAssetId": "brera_courtyard_case_photo"
+        },
+        "milano_novecento_date": {
+          "nameJa": "ノヴェチェント美術館",
+          "captionJa": "ミラノ ／ ノヴェチェント美術館",
+          "fallback": "neutral",
+          "imageAssetId": "novecento_window_photo"
+        },
+        "milano_darsena_finale": {
+          "nameJa": "ダルセナ",
+          "captionJa": "ミラノ ／ ナヴィリオ地区・ダルセナ",
+          "fallback": "neutral",
+          "imageAssetId": "darsena_finale_photo"
+        },
+        "milano_san_maurizio_sound": {
+          "nameJa": "サン・マウリツィオ教会",
+          "captionJa": "ミラノ ／ サン・マウリツィオ教会",
+          "fallback": "neutral"
+        }
+      },
+      "memories": {
+        "milano_confession_promise": {
+          "titleJa": "橋の途中で",
+          "descriptionJa": "ナヴィリオの橋の途中で、こちらを向いた。渡り切る前に、気持ちを言葉にした。"
+        },
+        "sound_memory_cafe_01": {
+          "titleJa": "冷めてからが本番",
+          "descriptionJa": "焙煎を見ながら、自分が飲みたい一杯を選んだ。"
+        },
+        "sound_memory_walk_01": {
+          "titleJa": "わたしを探す一枚",
+          "descriptionJa": "広場を渡って自分から写真に入った。"
+        },
+        "sound_memory_night_01": {
+          "titleJa": "拍を外して歩く",
+          "descriptionJa": "橋の手前で足を止め、自分たちの速さを選んだ。"
+        },
+        "sound_memory_city_date_01": {
+          "titleJa": "帰り道の予約",
+          "descriptionJa": "帰り道を少し延ばした。"
+        },
+        "sound_memory_la_scala_date_01": {
+          "titleJa": "故意のアンコール",
+          "descriptionJa": "自分の番を最後まで待った。"
+        },
+        "sound_memory_brera_date_01": {
+          "titleJa": "振り返る前のひとこと",
+          "descriptionJa": "絵の前で別れの挨拶を考えた。"
+        },
+        "sound_memory_navigli_date_01": {
+          "titleJa": "片方だけの手袋",
+          "descriptionJa": "石の洗い場の前で、持ち主が戻るのを待った。"
+        },
+        "sound_memory_san_satiro_date_01": {
+          "titleJa": "一歩ぶんの秘密",
+          "descriptionJa": "二人で立ち位置を取り替えた。"
+        },
+        "sound_memory_starbucks_roastery_date_01": {
+          "titleJa": "買わないおみやげ",
+          "descriptionJa": "持ち帰りたい香りを選んだ。"
+        },
+        "sound_memory_fondazione_prada_date_01": {
+          "titleJa": "金色のせいにする",
+          "descriptionJa": "金色の外壁の前で、着たい服の話をした。"
+        },
+        "sound_memory_novecento_date_01": {
+          "titleJa": "空中に書いた名前",
+          "descriptionJa": "空中で最後の一画を止めた。"
+        },
+        "sound_memory_maurizio_date_sound": {
+          "titleJa": "別々に見て、ここで会う",
+          "descriptionJa": "仕切りの両側を見て、色を一つずつ持ち寄った。"
+        },
+        "sound_memory_invitation_01": {
+          "titleJa": "片道だけの先導",
+          "descriptionJa": "いつもと逆の先導役を選んだ。"
+        },
+        "sound_memory_rain_pause_01": {
+          "titleJa": "雨が決めた相席",
+          "descriptionJa": "屋根の端で雨を待った。"
+        },
+        "sound_memory_reassurance_01": {
+          "titleJa": "今日は返事をしない日",
+          "descriptionJa": "返事を急がずに過ごす時間を選んだ。"
+        },
+        "milano_answer_memory": {
+          "titleJa": "岸から引く綱",
+          "descriptionJa": "ダルセナの通りの標識の前で、彼女が自分の言葉で返事をくれた。"
+        }
+      }
+    },
+    "romance/progression.json": {
+      "schemaVersion": 1,
+      "memoryCallbacks": [
+        {
+          "memoryId": "sound_memory_cafe_01",
+          "textJa": "焙煎を見ながら、自分が飲みたい一杯を選んだ"
+        },
+        {
+          "memoryId": "sound_memory_walk_01",
+          "textJa": "広場を渡って自分から写真に入った"
+        },
+        {
+          "memoryId": "sound_memory_night_01",
+          "textJa": "橋の手前で足を止め、自分たちの速さを選んだ"
+        },
+        {
+          "memoryId": "sound_memory_city_date_01",
+          "textJa": "帰り道を少し延ばした"
+        },
+        {
+          "memoryId": "sound_memory_la_scala_date_01",
+          "textJa": "自分の番を最後まで待った"
+        },
+        {
+          "memoryId": "sound_memory_brera_date_01",
+          "textJa": "絵の前で別れの挨拶を考えた"
+        },
+        {
+          "memoryId": "sound_memory_navigli_date_01",
+          "textJa": "石の洗い場の前で、持ち主が戻るのを待った"
+        },
+        {
+          "memoryId": "sound_memory_san_satiro_date_01",
+          "textJa": "二人で立ち位置を取り替えた"
+        },
+        {
+          "memoryId": "sound_memory_starbucks_roastery_date_01",
+          "textJa": "持ち帰りたい香りを選んだ"
+        },
+        {
+          "memoryId": "sound_memory_fondazione_prada_date_01",
+          "textJa": "金色の外壁の前で、着たい服の話をした"
+        },
+        {
+          "memoryId": "sound_memory_novecento_date_01",
+          "textJa": "空中で最後の一画を止めた"
+        },
+        {
+          "memoryId": "sound_memory_maurizio_date_sound",
+          "textJa": "仕切りの両側を見て、色を一つずつ持ち寄った"
+        },
+        {
+          "memoryId": "sound_memory_invitation_01",
+          "textJa": "いつもと逆の先導役を選んだ"
+        },
+        {
+          "memoryId": "sound_memory_rain_pause_01",
+          "textJa": "屋根の端で雨を待った"
+        },
+        {
+          "memoryId": "sound_memory_reassurance_01",
+          "textJa": "返事を急がずに過ごす時間を選んだ"
+        }
+      ]
+    },
+    "scenes/catalog.json": {
+      "schemaVersion": 1,
+      "scenes": [
+        {
+          "id": "galleria_fortune",
+          "sources": [
+            {
+              "publisher": "YesMilano",
+              "title": "Galleria Vittorio Emanuele II",
+              "url": "https://www.yesmilano.it/en/see-and-do/venues/galleria-vittorio-emanuele-ii",
+              "checkedAt": "2026-11-02",
+              "claimType": "legend",
+              "claimJa": "雄牛の上でかかとを回すと幸運を招く、という願掛けの風習がある。"
+            }
+          ]
+        },
+        {
+          "id": "duomo_string",
+          "sources": [
+            {
+              "publisher": "Veneranda Fabbrica del Duomo di Milano（公式）",
+              "title": "Adopt a Spire — statues and façade spires",
+              "url": "https://www.duomomilano.it/en/support/adopt-a-spire/",
+              "checkedAt": "2026-10-30",
+              "claimType": "documented_fact",
+              "claimJa": "公式の尖塔一覧は、正面の尖塔上に立つ聖アグリコラや聖ジェネシウスなどの像を紹介している。尖塔と、その頂上の人物像を別の要素として確認できる。"
+            }
+          ]
+        },
+        {
+          "id": "supper_pantomime",
+          "sources": [
+            {
+              "publisher": "Museo del Cenacolo Vinciano",
+              "title": "A powerful theatrical machine",
+              "url": "https://cenacolovinciano.org/en/story/a-powerful-theatrical-machine/",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "旧食堂の絵では人物の手や顔の向きが感情を伝える。"
+            }
+          ]
+        },
+        {
+          "id": "galleria_print",
+          "sources": [
+            {
+              "publisher": "Comune di Milano（ミラノ市公式）",
+              "title": "Galleria Vittorio Emanuele II. Restoration of the Bull mosaic completed.",
+              "url": "https://www.comune.milano.it/en/w/galleria-vittorio-emanuele-ii.-completato-il-restauro-del-mosaico-del-toro",
+              "checkedAt": "2026-10-30",
+              "claimType": "documented_fact",
+              "claimJa": "ミラノ市の修復案内は、雄牛をトリノの紋章と説明している。"
+            },
+            {
+              "publisher": "Comune di Milano（ミラノ市公式）",
+              "title": "Galleria Vittorio Emanuele II. Project approved for roof consolidation and restoration work.",
+              "url": "https://www.comune.milano.it/en/w/galleria-vittorio-emanuele-ii.-approvato-il-progetto-per-gli-interventi-di-consolidamento-e-restauro-della-copertura",
+              "checkedAt": "2026-10-30",
+              "claimType": "documented_fact",
+              "claimJa": "ミラノ市の屋根修復計画は、ガッレリアの屋根を鉄とガラスによる構造と明記している。"
+            }
+          ]
+        },
+        {
+          "id": "scala_mint",
+          "sources": [
+            {
+              "publisher": "Teatro alla Scala（公式）",
+              "title": "History — 1776",
+              "url": "https://www.teatroallascala.org/en/the-theater/history.html",
+              "checkedAt": "2026-10-31",
+              "claimType": "documented_fact",
+              "claimJa": "公式年表によれば、旧ドゥカーレ劇場が1776年の火災で失われ、その桟敷席の所有者たちが新劇場の建設費を負担し、スカラ座は1778年に開場した。"
+            }
+          ]
+        },
+        {
+          "id": "castello_pick",
+          "sources": [
+            {
+              "publisher": "Comune di Milano（ミラノ市公式）",
+              "title": "Carta dei Servizi dei Musei del Castello Sforzesco, p. 3",
+              "url": "https://www.comune.milano.it/documents/20118/3102963/21dicembre2022CARTA%2BDEI%2BSERVIZI%2BDEL%2BSERVIZIO%2BMUSEI%2BCASTELLO_2022.pdf/e05d9e1b-754d-97af-7b5b-5952df8331e4?download=true&t=1763981294913&version=1.0",
+              "checkedAt": "2026-10-30",
+              "claimType": "documented_fact",
+              "claimJa": "防御のための要塞から宮廷の住まいへ変化し、修復・再建を経て博物館や図書館を収める公共の文化施設となったことを説明している。"
+            }
+          ]
+        },
+        {
+          "id": "brera_sitter",
+          "sources": [
+            {
+              "publisher": "Pinacoteca di Brera（公式）",
+              "title": "History",
+              "url": "https://pinacotecabrera.org/en/about-us/history/",
+              "checkedAt": "2026-11-01",
+              "claimType": "documented_fact",
+              "claimJa": "ブレラ絵画館は1809年に正式に設立されたが、それ以前から美術学校の学生のための収集があった。"
+            },
+            {
+              "publisher": "Pinacoteca di Brera（公式）",
+              "title": "30 minutes with Carlo Crivelli — The story of this painting",
+              "url": "https://pinacotecabrera.org/en/educazione/audio-guide/30-minutes-with-carlo-crivelli/",
+              "checkedAt": "2026-11-01",
+              "claimType": "documented_fact",
+              "claimJa": "カメリーノのサン・ドメニコ教会の祭壇画は、マルケ地方の教会・修道院から徴発された作品とともに1811年にブレラへ届いた。委員は美術学校の学生が多様な画派を学べる収集を目指した。三つの主要画面はブレラに残り、上部の三点は別々の場所へ移った。"
+            }
+          ]
+        }
+      ]
+    },
+    "tourism/catalog.json": {
+      "schemaVersion": 1,
+      "assets": [
+        {
+          "id": "darsena_finale_photo",
+          "path": "assets/tourism/dates/darsena.webp",
+          "width": 1600,
+          "height": 1200,
+          "altJa": "ミラノのダルセナの水辺。岸辺の建物と、空や建物を映す水面が見える。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Milano_-_Darsena_-_vista_panoramica.jpg",
+          "licenseName": "CC BY-SA 3.0（写真および縮小・WebP変換版）",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "creditJa": "写真：Jwslubbock／Wikimedia Commons／CC BY-SA 3.0",
+          "modificationJa": "原画像4032×3024pxを構図と縦横比を保って1600×1200pxに縮小しWebP変換。切り抜き、反転、描き足し、生成AI加工なし。変換版もCC BY-SA 3.0で提供。",
+          "checkedAt": "2026-11-01"
+        },
+        {
+          "id": "novecento_window_photo",
+          "path": "assets/tourism/dates/novecento.webp",
+          "width": 1600,
+          "height": 1067,
+          "altJa": "ミラノのノヴェチェント美術館フォンタナ室の窓から見るドゥオモ。手前にピアノがあり、ネオン作品そのものは写っていない。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Milano_-_Museo_del_Novecento_affacciato_sul_Duomo.JPG",
+          "licenseName": "CC BY-SA 4.0（写真および縮小・WebP変換版）",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Monica Rondoni（2024年1月2日）／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "原画像3408×2272pxを構図・縦横比を保って1600×1067pxに縮小しWebP変換。切り抜き、反転、描き足し、生成AI加工なし。変換版もCC BY-SA 4.0で提供。写真にネオン作品は写っていません。",
+          "checkedAt": "2026-11-01"
+        },
+        {
+          "id": "last_supper_photo",
+          "path": "assets/tourism/last-supper.webp",
+          "width": 2560,
+          "height": 1422,
+          "altJa": "レオナルド・ダ・ヴィンチ『最後の晩餐』。中央のキリストを囲んで十二使徒が食卓につき、上には奥行きのある天井、下部中央には後世の出入口の跡が見える。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Last_Supper_by_Leonardo_da_Vinci.jpg",
+          "licenseName": "Public Domain Mark 1.0 / PD-Art（PD-old-100-expired）",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "creditJa": "レオナルド・ダ・ヴィンチ『最後の晩餐』／写真：Paris Orlando（2019）、Wikimedia Commons",
+          "modificationJa": "Commonsの3840px版から、全体の縦横比を保って2560px幅へ縮小しWebP圧縮。切り抜き、描き足し、左右反転、生成AIによる補完は行っていません。",
+          "checkedAt": "2026-10-30"
+        },
+        {
+          "id": "duomo_milano_photo",
+          "path": "assets/tourism/duomo-milano.webp",
+          "width": 2560,
+          "height": 2224,
+          "altJa": "ミラノ大聖堂の正面。淡い大理石の壁、尖塔の上の人物像、中央の大窓と入口が、広場から見える。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:20110724_Milan_Cathedral_5260.jpg",
+          "licenseName": "CC BY-SA 4.0（写真および縮小・WebP変換版）",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Jakub Hałun（2011年7月24日）／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "原画像3140×2728pxを全体の構図を保って2560×2224pxへ縮小しWebP変換。切り抜き、反転、描き足し、生成AI加工なし。変換画像もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-10-30"
+        },
+        {
+          "id": "galleria_milano_photo",
+          "path": "assets/tourism/galleria-milano.webp",
+          "width": 2200,
+          "height": 1641,
+          "altJa": "ガッレリア・ヴィットーリオ・エマヌエーレ2世の内部。鉄の線で区切られたガラス屋根の下を通路が伸び、両側に店舗やカフェの席が並ぶ。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Galleria_Vittorio_Emanuele_II,_Milan,_interior.jpg",
+          "licenseName": "CC0 1.0 Universal Public Domain Dedication",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "creditJa": "写真：Gerda Arendt（2025年10月30日撮影）／Wikimedia Commons、CC0 1.0",
+          "modificationJa": "オリジナルの3515×2622px写真を縦横比を保って2200×1641pxへ縮小しWebP圧縮。切り抜き、描き足し、左右反転、生成AIによる補完は行っていません。",
+          "checkedAt": "2026-10-30"
+        },
+        {
+          "id": "castello_courtyard_photo",
+          "path": "assets/tourism/castello-sforzesco.webp",
+          "width": 2400,
+          "height": 1539,
+          "altJa": "スフォルツェスコ城の主中庭。煉瓦の高い壁とボーナ・ディ・サヴォイアの塔に囲まれ、人々が歩いている。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Main_courtyard_of_Castello_Sforzesco,_Milan.jpg",
+          "licenseName": "CC BY-SA 3.0（このWebPも同条件）",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "creditJa": "写真：Daniel Case（2016年6月21日）、Wikimedia Commons／CC BY-SA 3.0",
+          "modificationJa": "Commonsの3840px版を全体の縦横比を保って2400×1539pxへ縮小しWebP圧縮。切り抜き・描き足し・左右反転・AI補完はしていません。この変換版もCC BY-SA 3.0で提供します。",
+          "checkedAt": "2026-10-30"
+        },
+        {
+          "id": "la_scala_date_photo",
+          "path": "assets/tourism/dates/la_scala.webp",
+          "width": 1600,
+          "height": 1025,
+          "altJa": "スカラ座の歴史ある建物の外観",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Exterior_Teatro_Alla_Scala_high_quality_01.jpg",
+          "licenseName": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "creditJa": "写真：John Picken／Wikimedia Commons／CC BY 2.0",
+          "modificationJa": "縦横比を保ち1600px幅へ縮小しWebP変換。画面表示時は比率に応じて端が切れます。",
+          "checkedAt": "2026-10-31"
+        },
+        {
+          "id": "navigli_date_photo",
+          "path": "assets/tourism/dates/navigli.webp",
+          "width": 1600,
+          "height": 1066,
+          "altJa": "夕暮れのナヴィリオ・グランデと運河沿いの街並み",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sunset_On_Naviglio_Grande_(248958685).jpeg",
+          "licenseName": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "creditJa": "写真：Marco Montagna／Wikimedia Commons／CC BY-SA 3.0",
+          "modificationJa": "縦横比を保ち1600px幅へ縮小しWebP変換。画面表示時は比率に応じて端が切れます。変換画像もCC BY-SA 3.0。",
+          "checkedAt": "2026-10-31"
+        },
+        {
+          "id": "san_satiro_date_photo",
+          "path": "assets/tourism/dates/san_satiro.webp",
+          "width": 1600,
+          "height": 1066,
+          "altJa": "サン・サティロ教会内部のブラマンテによる遠近法の偽後陣",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Milano_-_Santa_Maria_presso_San_Satiro_-_Interno_e_finto_coro_del_Bramante.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Angels1964／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "縦横比を保ち1600px幅へ縮小しWebP変換。画面表示時は比率に応じて端が切れます。変換画像もCC BY-SA 4.0。",
+          "checkedAt": "2026-10-31"
+        },
+        {
+          "id": "navigli_night_date_photo",
+          "path": "assets/tourism/dates/navigli_night.webp",
+          "width": 1600,
+          "height": 911,
+          "altJa": "夜のナヴィリオ・グランデの運河と灯り",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Milano_Naviglio_Grande_bei_Nacht_1.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Zairon／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "縦横比を保ち1600px幅へ縮小しWebP変換。画面表示時は比率に応じて端が切れます。変換画像もCC BY-SA 4.0。",
+          "checkedAt": "2026-10-31"
+        },
+        {
+          "id": "brera_date_photo",
+          "path": "assets/tourism/dates/brera.webp",
+          "width": 1242,
+          "height": 1600,
+          "altJa": "ブレラ絵画館に展示されたフランチェスコ・アイエツ《接吻》",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pinacoteca_di_Brera_0100_22.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：FrDr／Wikimedia Commons／CC BY-SA 4.0。原作品：フランチェスコ・アイエツ《接吻》（パブリックドメイン）。",
+          "modificationJa": "写真下部の説明板をトリミングし、縦横比を維持して縮小・WebP変換。表示時は画面比率により端が切れます。変換画像もCC BY-SA 4.0。",
+          "checkedAt": "2026-10-31"
+        },
+        {
+          "id": "roastery_exterior_date_photo",
+          "path": "assets/tourism/dates/palazzo_broggi.webp",
+          "width": 1600,
+          "height": 1200,
+          "altJa": "ロースタリーが入るパラッツォ・ブロッジの外観。店内ではありません。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palazzo_Broggi_-_ora_sede_di_Starbuck%27s_Reserve_Roastery.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Vincenzo Paolella／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "縦横比を維持して縮小・WebP変換。表示時は画面比率により端が切れます。変換画像もCC BY-SA 4.0。",
+          "checkedAt": "2026-10-31"
+        },
+        {
+          "id": "brera_courtyard_case_photo",
+          "path": "assets/tourism/brera-courtyard.webp",
+          "width": 1920,
+          "height": 1440,
+          "altJa": "ブレラ宮殿の中庭。回廊と柱、中央に白い像が見える。カメリーノの祭壇画は写っていない。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Brera,_Milan,_courtyard.jpg",
+          "licenseName": "CC0 1.0 Universal",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "creditJa": "写真：Gerda Arendt（2025年10月29日）、Wikimedia Commons／CC0 1.0",
+          "modificationJa": "Commonsの1920×1440px縮小版を同寸法のWebPに変換。切り抜き、反転、描き足しなし。",
+          "checkedAt": "2026-11-01"
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "last_supper",
+          "cityId": "milano",
+          "nameJa": "最後の晩餐",
+          "nameEn": "The Last Supper",
+          "descriptionJa": "旧食堂で声を出さない兄と、その手を見て席を立つ妹がいる。",
+          "imageAssetId": "last_supper_photo",
+          "guideStoryId": "places/milano_last_supper.last_supper_guide",
+          "battleId": "milano_last_supper_01",
+          "clueIds": [
+            "last_supper_perspective",
+            "last_supper_apostle_groups",
+            "last_supper_light",
+            "last_supper_doorway",
+            "last_supper_technique_card",
+            "last_supper_real_windows",
+            "last_supper_matthew"
+          ]
+        },
+        {
+          "id": "duomo_milano",
+          "cityId": "milano",
+          "nameJa": "ミラノ大聖堂（ドゥオモ）",
+          "nameEn": "Milan Cathedral (Duomo di Milano)",
+          "descriptionJa": "広場で録音中の男が、小さな布を頭からかぶった。",
+          "imageAssetId": "duomo_milano_photo",
+          "guideStoryId": "places/milano_duomo.duomo_milano_guide",
+          "battleId": "milano_duomo_01",
+          "clueIds": [
+            "duomo_marble_surface",
+            "duomo_spire_figures",
+            "duomo_marble_waterway",
+            "duomo_original_and_copy",
+            "duomo_buried_baptistery",
+            "duomo_donor_register"
+          ]
+        },
+        {
+          "id": "galleria_vittorio_emanuele_ii",
+          "cityId": "milano",
+          "nameJa": "ヴィットーリオ・エマヌエーレ2世のガッレリア",
+          "nameEn": "Galleria Vittorio Emanuele II",
+          "descriptionJa": "二人の後ろで、見知らぬ人が同じ動きを繰り返している。",
+          "imageAssetId": "galleria_milano_photo",
+          "guideStoryId": "places/milano_galleria.galleria_vittorio_emanuele_ii_guide",
+          "battleId": "milano_galleria_01",
+          "clueIds": [
+            "galleria_roof_light",
+            "galleria_bull_card",
+            "galleria_shopfronts",
+            "galleria_city_link"
+          ]
+        },
+        {
+          "id": "castello_sforzesco",
+          "cityId": "milano",
+          "nameJa": "スフォルツェスコ城",
+          "nameEn": "Castello Sforzesco",
+          "descriptionJa": "城の中庭で、父親が自分の鼻をかばっている。",
+          "imageAssetId": "castello_courtyard_photo",
+          "guideStoryId": "places/milano_castello.castello_sforzesco_guide",
+          "battleId": "milano_castello_01",
+          "clueIds": [
+            "castello_bona_tower",
+            "castello_public_courtyard",
+            "castello_sala_asse",
+            "castello_court_reception",
+            "castello_pieta_hospital",
+            "castello_pieta_rework"
+          ]
+        },
+        {
+          "id": "la_scala_case",
+          "cityId": "milano",
+          "nameJa": "スカラ座",
+          "nameEn": "Teatro alla Scala",
+          "descriptionJa": "スカラ座の前に、売り物でも腰掛けでもない椅子が一脚ある。",
+          "imageAssetId": "la_scala_date_photo",
+          "guideStoryId": "places/milano_la_scala.la_scala_case_guide",
+          "battleId": "milano_la_scala_b01",
+          "clueIds": [
+            "scala_ducal_fire",
+            "scala_air_raid",
+            "scala_reopening",
+            "scala_mobile",
+            "scala_box",
+            "scala_light"
+          ]
+        },
+        {
+          "id": "brera_case",
+          "cityId": "milano",
+          "nameJa": "ブレラ絵画館",
+          "nameEn": "Pinacoteca di Brera",
+          "descriptionJa": "ブレラで衣装係と演出家が、同じ布の端を持っている。",
+          "imageAssetId": "brera_courtyard_case_photo",
+          "guideStoryId": "places/milano_brera.brera_case_guide",
+          "battleId": "milano_brera_c01",
+          "clueIds": [
+            "brera_original_altar",
+            "brera_collection_transfer",
+            "brera_distributed_panels",
+            "brera_collection_origins",
+            "brera_mantegna_purchase",
+            "brera_colours",
+            "brera_show",
+            "brera_view",
+            "brera_legacy"
+          ]
+        }
+      ],
+      "clues": [
+        {
+          "id": "last_supper_perspective",
+          "landmarkId": "last_supper",
+          "kind": "hotspot",
+          "titleJa": "天井の線をたどる",
+          "descriptionJa": "天井の奥行きの線を、中央へ延ばしてみよう。遠近法の消失点は、キリスト本人の右のこめかみ付近にある。絵の中の部屋も、その頭部へ視線を集めている。",
+          "factId": "fact_last_supper_vanishing_point",
+          "relatedQuestionIds": [],
+          "region": {
+            "x": 0.28,
+            "y": 0.08,
+            "width": 0.42,
+            "height": 0.2
+          },
+          "sources": [
+            {
+              "publisher": "Museo del Cenacolo Vinciano（公式）",
+              "title": "A powerful theatrical machine — The perspective box",
+              "url": "https://cenacolovinciano.org/en/story/a-powerful-theatrical-machine/",
+              "checkedAt": "2026-10-30",
+              "claimType": "documented_fact",
+              "claimJa": "公式解説は消失点をキリストの右のこめかみ付近と記載する。観察範囲は、その点へ向かう天井の線。右はキリスト本人の右側。"
+            }
+          ]
+        },
+        {
+          "id": "last_supper_apostle_groups",
+          "landmarkId": "last_supper",
+          "kind": "hotspot",
+          "titleJa": "三人ずつのざわめき",
+          "descriptionJa": "左端にも三人、その隣にも三人。十二使徒は三人ずつ四組に分かれ、身振りで応じ合う。中央のキリストは両隣から離れて座る。にぎやかな周囲と、静かな中央を見比べてみよう。",
+          "factId": "fact_last_supper_four_groups",
+          "relatedQuestionIds": [],
+          "region": {
+            "x": 0.06,
+            "y": 0.46,
+            "width": 0.22,
+            "height": 0.26
+          },
+          "sources": [
+            {
+              "publisher": "Museo del Cenacolo Vinciano／DescriVedendo（公式掲載資料）",
+              "title": "DescriVedendo — Il Cenacolo Vinciano, pp. 2–3",
+              "url": "https://cenacolovinciano.org/wp-content/uploads/2019/07/DescriVedendo-Cenacolo.pdf",
+              "checkedAt": "2026-10-30",
+              "claimType": "documented_fact",
+              "claimJa": "十二使徒がキリストの左右で三人ずつ二組、合計四組に分かれる配置を説明している。画像ではまず左端の一組を示す。"
+            }
+          ]
+        },
+        {
+          "id": "last_supper_light",
+          "landmarkId": "last_supper",
+          "kind": "hotspot",
+          "titleJa": "光輪のかわりに",
+          "descriptionJa": "キリストの頭の後ろに、くっきりした輪はない。あるのは中央の窓と明るい空。美術館の解説では、この自然の光が従来の光輪に代わる表現として読まれている。",
+          "factId": "fact_last_supper_window_light",
+          "relatedQuestionIds": [],
+          "region": {
+            "x": 0.46,
+            "y": 0.42,
+            "width": 0.08,
+            "height": 0.17
+          },
+          "sources": [
+            {
+              "publisher": "Museo del Cenacolo Vinciano（公式）",
+              "title": "Last Supper Museum and Santa Maria delle Grazie — museum leaflet, p. 4",
+              "url": "https://cenacolovinciano.org/wp-content/uploads/2024/11/Depliant-Cenacolo-ENG.pdf",
+              "checkedAt": "2026-10-30",
+              "claimType": "interpretation",
+              "claimJa": "窓の空の明るさが伝統的な光輪に代わるとする美術館の象徴的な読み取り。作者自身の発言として断定しない。"
+            }
+          ]
+        },
+        {
+          "id": "last_supper_doorway",
+          "landmarkId": "last_supper",
+          "kind": "hotspot",
+          "titleJa": "食卓の下に残る切れ目",
+          "descriptionJa": "中央の下部は、絵が弧を描いて途切れている。これは十七世紀に厨房へ通じる出入口を広げた跡で、キリストの足元が失われた部分。絵の傷みが、すべて同じ理由で起きたわけではない。",
+          "factId": "fact_last_supper_doorway_loss",
+          "relatedQuestionIds": [],
+          "region": {
+            "x": 0.37,
+            "y": 0.79,
+            "width": 0.26,
+            "height": 0.2
+          },
+          "sources": [
+            {
+              "publisher": "Museo del Cenacolo Vinciano／DescriVedendo（公式掲載資料）",
+              "title": "DescriVedendo — Il Cenacolo Vinciano, p. 4, La tavola",
+              "url": "https://cenacolovinciano.org/wp-content/uploads/2019/07/DescriVedendo-Cenacolo.pdf",
+              "checkedAt": "2026-10-30",
+              "claimType": "documented_fact",
+              "claimJa": "足元の灰色のアーチ形部分は、十七世紀に厨房へ通じる扉を拡張した結果と説明される。この箇所を顔料の自然劣化とは混同しない。"
+            }
+          ]
+        },
+        {
+          "id": "last_supper_technique_card",
+          "landmarkId": "last_supper",
+          "kind": "document",
+          "titleJa": "資料：ゆっくり描くための選択",
+          "descriptionJa": "画像だけでは判別できない制作技法の話。乾いた下地に描く方法なら、時間をかけて細部を直せる。一方、顔料は湿った漆喰に取り込まれず、傷みやすかった。劣化には室内環境も関わる。現在の保存は、空気の管理にも及んでいる。",
+          "factId": "fact_last_supper_dry_technique",
+          "relatedQuestionIds": [
+            "milano_last_supper_q3"
+          ],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Museo del Cenacolo Vinciano（公式）",
+              "title": "Backstage — Conservation / The state of conservation",
+              "url": "https://cenacolovinciano.org/en/museum/backstage/",
+              "checkedAt": "2026-10-30",
+              "claimType": "documented_fact",
+              "claimJa": "乾いた下地への制作は遅い作業と修正を可能にする一方、顔料層が脆弱で環境条件とともに劣化に関与した。1999年までの大修復後は空気や入場者数の管理も行われる。"
+            }
+          ]
+        },
+        {
+          "id": "duomo_marble_surface",
+          "landmarkId": "duomo_milano",
+          "kind": "hotspot",
+          "titleJa": "白一色ではない石の肌",
+          "descriptionJa": "正面の石を見比べると、明るい部分にも淡い色や筋があります。公式資料によると、建設に使われたのは桃色の筋をもつカンドーリアの大理石。写真から産地を断定するのではなく、見える表面と採石場の記録を結びつける手がかりです。",
+          "factId": "duomo_candoglia_material",
+          "relatedQuestionIds": [],
+          "region": {
+            "x": 0.375,
+            "y": 0.31,
+            "width": 0.09,
+            "height": 0.27
+          },
+          "sources": [
+            {
+              "publisher": "Veneranda Fabbrica del Duomo di Milano（公式）",
+              "title": "The Candoglia Quarry: at the Duomo’s Roots",
+              "url": "https://www.duomomilano.it/en/about-us/the-candoglia-quarry/",
+              "checkedAt": "2026-10-30",
+              "claimType": "documented_fact",
+              "claimJa": "大聖堂に使う大理石はピエモンテ州カンドーリアの採石場に由来し、桃色の筋をもつと説明している。計画当初の煉瓦から大理石へ変更した経緯も記載されている。"
+            }
+          ]
+        },
+        {
+          "id": "duomo_spire_figures",
+          "landmarkId": "duomo_milano",
+          "kind": "hotspot",
+          "titleJa": "尖塔の上にも、人がいる",
+          "descriptionJa": "尖った輪郭の先を拡大すると、人物像が立っています。建物の屋根をただ尖らせただけではなく、一つずつ彫刻が組み込まれた姿です。写真だけで個々の像の制作年代や、原像か写しかまでは判断できません。",
+          "factId": "duomo_spire_sculpture",
+          "relatedQuestionIds": [],
+          "region": {
+            "x": 0.545,
+            "y": 0.04,
+            "width": 0.09,
+            "height": 0.27
+          },
+          "sources": [
+            {
+              "publisher": "Veneranda Fabbrica del Duomo di Milano（公式）",
+              "title": "Adopt a Spire — statues and façade spires",
+              "url": "https://www.duomomilano.it/en/support/adopt-a-spire/",
+              "checkedAt": "2026-10-30",
+              "claimType": "documented_fact",
+              "claimJa": "公式の尖塔一覧は、正面の尖塔上に立つ聖アグリコラや聖ジェネシウスなどの像を紹介している。尖塔と、その頂上の人物像を別の要素として確認できる。"
+            }
+          ]
+        },
+        {
+          "id": "duomo_marble_waterway",
+          "landmarkId": "duomo_milano",
+          "kind": "document",
+          "titleJa": "石の旅は、水の上を通った",
+          "descriptionJa": "大理石は船に載せられ、トーチェ川からマッジョーレ湖へ、ティチーノ川とナヴィリオ・グランデを経て街へ運ばれました。大聖堂近くには石材を降ろす船溜まりもありました。広場の写真に水路は写っていませんが、建物の大きさを支えた道です。",
+          "factId": "duomo_transport_network",
+          "relatedQuestionIds": [],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Veneranda Fabbrica del Duomo di Milano（公式）",
+              "title": "The Candoglia Quarry: at the Duomo’s Roots — transport route",
+              "url": "https://www.duomomilano.it/en/about-us/the-candoglia-quarry/",
+              "checkedAt": "2026-10-30",
+              "claimType": "documented_fact",
+              "claimJa": "石材はトーチェ川、マッジョーレ湖、ティチーノ川、ナヴィリオ・グランデを通り、閘門を経て大聖堂近くの小さな船溜まりへ運ばれた。水運は1920年まで続いたと記載されている。"
+            }
+          ]
+        },
+        {
+          "id": "duomo_original_and_copy",
+          "landmarkId": "duomo_milano",
+          "kind": "document",
+          "titleJa": "同じ場所を、別の石が受け継ぐ",
+          "descriptionJa": "カレッリ尖塔の聖ゲオルギウス像は、空襲で損傷した原像を守るため、1950年代に写しへ置き換えられました。修復された原像は大聖堂美術館にあります。この尖塔は正面写真では確認できないため、資料として扱います。写しと原像は、屋外の姿を保つ役割と作品を保存する役割を分けています。",
+          "factId": "duomo_carelli_copy_conservation",
+          "relatedQuestionIds": [],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Veneranda Fabbrica del Duomo di Milano（公式）",
+              "title": "Adopt a Spire — G6, St. George (Carelli Spire)",
+              "url": "https://www.duomomilano.it/en/support/adopt-a-spire/",
+              "checkedAt": "2026-10-30",
+              "claimType": "documented_fact",
+              "claimJa": "カレッリ尖塔の聖ゲオルギウス像は、1943年の空襲で損傷した1403年の原像を保存するため、1950年代にマリオ・バセッティが制作した写し。修復された原像は大聖堂美術館に展示されていると説明している。"
+            }
+          ]
+        },
+        {
+          "id": "galleria_roof_light",
+          "landmarkId": "galleria_vittorio_emanuele_ii",
+          "kind": "hotspot",
+          "titleJa": "空を区切る細い線",
+          "descriptionJa": "頭上の明るい面はガラス、それを区切る骨組みは鉄。華やかな壁の装飾から視線を上げると、光を取り込みながら通路を覆う構造が見える。",
+          "factId": "fact_galleria_iron_glass",
+          "relatedQuestionIds": [],
+          "region": {
+            "x": 0.32,
+            "y": 0.015,
+            "width": 0.36,
+            "height": 0.36
+          },
+          "sources": [
+            {
+              "publisher": "Comune di Milano（ミラノ市公式）",
+              "title": "Galleria Vittorio Emanuele II. Project approved for roof consolidation and restoration work.",
+              "url": "https://www.comune.milano.it/en/w/galleria-vittorio-emanuele-ii.-approvato-il-progetto-per-gli-interventi-di-consolidamento-e-restauro-della-copertura",
+              "checkedAt": "2026-10-30",
+              "claimType": "documented_fact",
+              "claimJa": "ミラノ市の屋根修復計画は、ガッレリアの屋根を鉄とガラスによる構造と明記している。"
+            }
+          ]
+        },
+        {
+          "id": "galleria_bull_card",
+          "landmarkId": "galleria_vittorio_emanuele_ii",
+          "kind": "document",
+          "titleJa": "資料：雄牛の出身地",
+          "descriptionJa": "床の雄牛はトリノの紋章。この写真では雄牛の細部は確認できないため、資料カードで紹介する。雄牛の上で回ると幸運が来るという言い伝えもあるが、その効き目が確認された史実ではない。",
+          "factId": "fact_galleria_turin_bull",
+          "relatedQuestionIds": [
+            "milano_galleria_bull_city"
+          ],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Comune di Milano（ミラノ市公式）",
+              "title": "Galleria Vittorio Emanuele II. Restoration of the Bull mosaic completed.",
+              "url": "https://www.comune.milano.it/en/w/galleria-vittorio-emanuele-ii.-completato-il-restauro-del-mosaico-del-toro",
+              "checkedAt": "2026-10-30",
+              "claimType": "documented_fact",
+              "claimJa": "ミラノ市の修復案内は、雄牛をトリノの紋章と説明している。"
+            },
+            {
+              "publisher": "YesMilano（ミラノ公式観光サイト）",
+              "title": "Galleria Vittorio Emanuele II — The Legend of the Bull",
+              "url": "https://www.yesmilano.it/en/see-and-do/venues/galleria-vittorio-emanuele-ii",
+              "checkedAt": "2026-10-30",
+              "claimType": "legend",
+              "claimJa": "雄牛の上で回って幸運を願う行為は言い伝えとして紹介される。幸運が生じるという因果関係が証明された事実ではない。"
+            }
+          ]
+        },
+        {
+          "id": "galleria_shopfronts",
+          "landmarkId": "galleria_vittorio_emanuele_ii",
+          "kind": "hotspot",
+          "titleJa": "椅子が道へ向く",
+          "descriptionJa": "通路の両側には店やカフェ。写真の店先には椅子も見える。買い物だけでなく、一杯を飲みながら街を眺める時間も、この通りの風景に加わっている。",
+          "factId": "fact_galleria_cafes_shops",
+          "relatedQuestionIds": [
+            "milano_galleria_q2"
+          ],
+          "region": {
+            "x": 0.59,
+            "y": 0.65,
+            "width": 0.25,
+            "height": 0.235
+          },
+          "sources": [
+            {
+              "publisher": "YesMilano（ミラノ公式観光サイト）",
+              "title": "Grab a coffee and explore the city neighborhoods",
+              "url": "https://www.yesmilano.it/en/see-and-do/itineraries/grab-coffee-and-explore-city-neighborhoods",
+              "checkedAt": "2026-10-30",
+              "claimType": "documented_fact",
+              "claimJa": "公式観光案内は、カフェや店舗の並ぶ歴史的な商業アーケードを通ってスカラ広場へ至る経路を紹介している。"
+            }
+          ]
+        },
+        {
+          "id": "galleria_city_link",
+          "landmarkId": "galleria_vittorio_emanuele_ii",
+          "kind": "hotspot",
+          "titleJa": "店の先にも続く道",
+          "descriptionJa": "中央の通路は店舗の入口だけで終わらない。ガッレリアはドゥオモ広場とスカラ広場をつなぐ屋根付きの道でもある。写真で見える通路の先を、街の動線としてたどってみよう。",
+          "factId": "fact_galleria_square_link",
+          "relatedQuestionIds": [
+            "milano_galleria_q1"
+          ],
+          "region": {
+            "x": 0.43,
+            "y": 0.66,
+            "width": 0.145,
+            "height": 0.25
+          },
+          "sources": [
+            {
+              "publisher": "Lombardia Beni Culturali（ロンバルディア州文化財ポータル）",
+              "title": "Galleria Vittorio Emanuele II — SIRBeC LMD80-00142",
+              "url": "https://www.lombardiabeniculturali.it/architetture/schede/LMD80-00142/",
+              "checkedAt": "2026-10-30",
+              "claimType": "documented_fact",
+              "claimJa": "州文化財ポータルは、ドゥオモ広場とスカラ広場をつなぐ屋根付き通路の計画を説明している。"
+            }
+          ]
+        },
+        {
+          "id": "castello_bona_tower",
+          "landmarkId": "castello_sforzesco",
+          "kind": "hotspot",
+          "titleJa": "中庭に立つ高い塔",
+          "descriptionJa": "中庭の写真では、煉瓦の壁から高い塔が突き出している。これはボーナ・ディ・サヴォイアの塔。防御を思わせる姿だけで城の歴史を決めつけず、宮廷の住まいや、後の博物館としての役割も合わせて考えたい。",
+          "factId": "castello_fortress_and_residence",
+          "relatedQuestionIds": [],
+          "region": {
+            "x": 0.74,
+            "y": 0.07,
+            "width": 0.15,
+            "height": 0.56
+          },
+          "sources": [
+            {
+              "publisher": "Comune di Milano（ミラノ市公式）",
+              "title": "Carta dei Servizi dei Musei del Castello Sforzesco, p. 3",
+              "url": "https://www.comune.milano.it/documents/20118/3102963/21dicembre2022CARTA%2BDEI%2BSERVIZI%2BDEL%2BSERVIZIO%2BMUSEI%2BCASTELLO_2022.pdf/e05d9e1b-754d-97af-7b5b-5952df8331e4?download=true&t=1763981294913&version=1.0",
+              "checkedAt": "2026-10-30",
+              "claimType": "documented_fact",
+              "claimJa": "防御のための要塞から宮廷の住まいへ変化し、修復・再建を経て博物館や図書館を収める公共の文化施設となったことを説明している。"
+            },
+            {
+              "publisher": "Wikimedia Commons／Daniel Case",
+              "title": "Main courtyard of Castello Sforzesco, Milan",
+              "url": "https://commons.wikimedia.org/wiki/File:Main_courtyard_of_Castello_Sforzesco,_Milan.jpg",
+              "checkedAt": "2026-10-30",
+              "claimType": "documented_fact",
+              "claimJa": "写真の説明は、ボーナ・ディ・サヴォイアの塔を含む城の主中庭と特定している。"
+            }
+          ]
+        },
+        {
+          "id": "castello_public_courtyard",
+          "landmarkId": "castello_sforzesco",
+          "kind": "hotspot",
+          "titleJa": "壁の内側を歩く人たち",
+          "descriptionJa": "写真の中庭では、人が門や案内表示の間を行き交っている。かつての城は、現在は博物館や文化施設を収める場所でもある。建物の外形が残っていても、訪れる理由や使い方は変わってきた。",
+          "factId": "castello_public_cultural_use",
+          "relatedQuestionIds": [],
+          "region": {
+            "x": 0.53,
+            "y": 0.56,
+            "width": 0.18,
+            "height": 0.17
+          },
+          "sources": [
+            {
+              "publisher": "Comune di Milano（ミラノ市公式）",
+              "title": "Carta dei Servizi dei Musei del Castello Sforzesco, p. 3",
+              "url": "https://www.comune.milano.it/documents/20118/3102963/21dicembre2022CARTA%2BDEI%2BSERVIZI%2BDEL%2BSERVIZIO%2BMUSEI%2BCASTELLO_2022.pdf/e05d9e1b-754d-97af-7b5b-5952df8331e4?download=true&t=1763981294913&version=1.0",
+              "checkedAt": "2026-10-30",
+              "claimType": "documented_fact",
+              "claimJa": "防御のための要塞から宮廷の住まいへ変化し、修復・再建を経て博物館や図書館を収める公共の文化施設となったことを説明している。"
+            }
+          ]
+        },
+        {
+          "id": "castello_sala_asse",
+          "landmarkId": "castello_sforzesco",
+          "kind": "document",
+          "titleJa": "壁から天井へ広がる木陰",
+          "descriptionJa": "アッセの間には、レオナルドによる枝や結び紐のあずまやのような装飾が、壁から天井へ広がる。本物の木を植えたのではなく、描かれた空間だ。この室内は中庭の写真には写っていないため、公式資料をもとにしたカードで確認する。",
+          "factId": "castello_sala_painted_arbor",
+          "relatedQuestionIds": [],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Art Bonus／Comune di Milano（公式）",
+              "title": "Sala delle Asse di Leonardo al Castello Sforzesco",
+              "url": "https://artbonus.gov.it/la-sala-delle-asse-di-leonardo-da-vinci-al-castello-sforzesco-di-milano.html",
+              "checkedAt": "2026-10-30",
+              "claimType": "documented_fact",
+              "claimJa": "レオナルドによる樹木のあずまやを表す装飾が、壁から天井全体へ広がる。スフォルツァ家に仕えていたミラノ滞在期の仕事と記されている。"
+            },
+            {
+              "publisher": "Ministero della Cultura（イタリア文化省）",
+              "title": "Castello Sforzesco, Milano: Sala delle Asse. Il restauro",
+              "url": "https://cultura.gov.it/comunicato/castello-sforzesco-milano-sala-delle-asse-il-restauro-1",
+              "checkedAt": "2026-10-30",
+              "claimType": "documented_fact",
+              "claimJa": "スフォルツァ家が客や大使を迎える重要な部屋だったと説明し、ルドヴィーコに招かれたレオナルドが装飾したこと、枝と結び紐の架空のあずまやを描いたことを記している。"
+            }
+          ]
+        },
+        {
+          "id": "castello_court_reception",
+          "landmarkId": "castello_sforzesco",
+          "kind": "document",
+          "titleJa": "客を迎えるための絵",
+          "descriptionJa": "アッセの間は、スフォルツァ家が客や大使を迎える場だった。ルドヴィーコに招かれたレオナルドが装飾した部屋で、人と人が会っていた。絵の題材に加えて部屋の用途を見ると、宮廷と芸術のつながりがわかる。",
+          "factId": "castello_sforza_guests",
+          "relatedQuestionIds": [],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Ministero della Cultura（イタリア文化省）",
+              "title": "Castello Sforzesco, Milano: Sala delle Asse. Il restauro",
+              "url": "https://cultura.gov.it/comunicato/castello-sforzesco-milano-sala-delle-asse-il-restauro-1",
+              "checkedAt": "2026-10-30",
+              "claimType": "documented_fact",
+              "claimJa": "スフォルツァ家が客や大使を迎える重要な部屋だったと説明し、ルドヴィーコに招かれたレオナルドが装飾したこと、枝と結び紐の架空のあずまやを描いたことを記している。"
+            }
+          ]
+        },
+        {
+          "id": "scala_ducal_fire",
+          "landmarkId": "la_scala_case",
+          "kind": "document",
+          "titleJa": "先代劇場の火災",
+          "descriptionJa": "1776年、火災で失われたのはスカラ座ではなく、その前にあったドゥカーレ劇場。スカラ座はその後に建設された。この写真に火災の様子は写っていない。",
+          "factId": "scala_previous_theatre_fire",
+          "relatedQuestionIds": [],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Museo Teatrale alla Scala（公式）",
+              "title": "History of the Theatre",
+              "url": "https://www.museoscala.org/en/history/theatre/history-of-the-theatre.html",
+              "checkedAt": "2026-11-01",
+              "claimType": "documented_fact",
+              "claimJa": "1776年に先代のドゥカーレ劇場が火災で失われ、1778年にスカラ座が完成。1943年の空襲で大きな被害を受け、再建後1946年に再開した。"
+            }
+          ]
+        },
+        {
+          "id": "scala_air_raid",
+          "landmarkId": "la_scala_case",
+          "kind": "document",
+          "titleJa": "空襲で傷ついた劇場",
+          "descriptionJa": "公式の劇場史には、1943年8月の空襲でスカラ座が大きな被害を受けたとある。現在の外観の写真は当時の被害を示すものではない。",
+          "factId": "scala_1943_air_raid",
+          "relatedQuestionIds": [
+            "milano_la_scala_b_q3"
+          ],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Museo Teatrale alla Scala（公式）",
+              "title": "History of the Theatre",
+              "url": "https://www.museoscala.org/en/history/theatre/history-of-the-theatre.html",
+              "checkedAt": "2026-11-01",
+              "claimType": "documented_fact",
+              "claimJa": "1776年に先代のドゥカーレ劇場が火災で失われ、1778年にスカラ座が完成。1943年の空襲で大きな被害を受け、再建後1946年に再開した。"
+            }
+          ]
+        },
+        {
+          "id": "scala_reopening",
+          "landmarkId": "la_scala_case",
+          "kind": "document",
+          "titleJa": "再開の前と、再開の日",
+          "descriptionJa": "記録によると、スカラ座は1946年5月に演奏会とともに再開した。その正式な再開より前、戦災を受けた劇場での演奏では、観客が普通の椅子に座ったという。再開の記念公演とは別の出来事として読み分けたい。日付だけでは、建物が閉じた原因までは特定できない。",
+          "factId": "scala_reopening_concert",
+          "relatedQuestionIds": [
+            "milano_la_scala_b_q3"
+          ],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Museo Teatrale alla Scala（公式）",
+              "title": "History of the Theatre",
+              "url": "https://www.museoscala.org/en/history/theatre/history-of-the-theatre.html",
+              "checkedAt": "2026-11-01",
+              "claimType": "documented_fact",
+              "claimJa": "1776年に先代のドゥカーレ劇場が火災で失われ、1778年にスカラ座が完成。1943年の空襲で大きな被害を受け、再建後1946年に再開した。"
+            },
+            {
+              "publisher": "Museo Teatrale alla Scala",
+              "title": "History of the Theatre",
+              "url": "https://www.museoscala.org/en/history/theatre/history-of-the-theatre.html",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "戦災後、正式再開に先立つ演奏では、観客が普通の椅子に座った。再開記念公演と区別しよう。"
+            }
+          ]
+        },
+        {
+          "id": "brera_original_altar",
+          "landmarkId": "brera_case",
+          "kind": "document",
+          "titleJa": "記録１：カメリーノの祭壇",
+          "descriptionJa": "クリヴェッリのカメリーノ祭壇画は、もともとカメリーノのサン・ドメニコ教会の主祭壇に置かれていた。ブレラ宮殿中庭の写真に、この絵は写っていない。",
+          "factId": "brera_camerino_original_altar",
+          "relatedQuestionIds": [],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Pinacoteca di Brera（公式）",
+              "title": "30 minutes with Carlo Crivelli — The story of this painting",
+              "url": "https://pinacotecabrera.org/en/educazione/audio-guide/30-minutes-with-carlo-crivelli/",
+              "checkedAt": "2026-11-01",
+              "claimType": "documented_fact",
+              "claimJa": "カメリーノのサン・ドメニコ教会の祭壇画は、マルケ地方の教会・修道院から徴発された作品とともに1811年にブレラへ届いた。委員は美術学校の学生が多様な画派を学べる収集を目指した。三つの主要画面はブレラに残り、上部の三点は別々の場所へ移った。"
+            }
+          ]
+        },
+        {
+          "id": "brera_collection_transfer",
+          "landmarkId": "brera_case",
+          "kind": "document",
+          "titleJa": "記録２：ミラノへ届いた箱",
+          "descriptionJa": "公式の作品解説によると、カメリーノの祭壇画は1811年にブレラへ届いた。ナポレオン政権下、委員は各地の絵を学生が学べる収集を目指し、マルケの教会などから作品を徴発した。",
+          "factId": "brera_camerino_transfer",
+          "relatedQuestionIds": [],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Pinacoteca di Brera（公式）",
+              "title": "30 minutes with Carlo Crivelli — The story of this painting",
+              "url": "https://pinacotecabrera.org/en/educazione/audio-guide/30-minutes-with-carlo-crivelli/",
+              "checkedAt": "2026-11-01",
+              "claimType": "documented_fact",
+              "claimJa": "カメリーノのサン・ドメニコ教会の祭壇画は、マルケ地方の教会・修道院から徴発された作品とともに1811年にブレラへ届いた。委員は美術学校の学生が多様な画派を学べる収集を目指した。三つの主要画面はブレラに残り、上部の三点は別々の場所へ移った。"
+            }
+          ]
+        },
+        {
+          "id": "brera_distributed_panels",
+          "landmarkId": "brera_case",
+          "kind": "document",
+          "titleJa": "別々の場所に残る板絵",
+          "descriptionJa": "作品解説では、三つの主要画面はブレラに残り、上部の三点は取引を経てフランクフルトとベルンに分かれたと説明される。中庭の写真からは板絵の細部を確かめられない。",
+          "factId": "brera_camerino_panels",
+          "relatedQuestionIds": [],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Pinacoteca di Brera（公式）",
+              "title": "30 minutes with Carlo Crivelli — The story of this painting",
+              "url": "https://pinacotecabrera.org/en/educazione/audio-guide/30-minutes-with-carlo-crivelli/",
+              "checkedAt": "2026-11-01",
+              "claimType": "documented_fact",
+              "claimJa": "カメリーノのサン・ドメニコ教会の祭壇画は、マルケ地方の教会・修道院から徴発された作品とともに1811年にブレラへ届いた。委員は美術学校の学生が多様な画派を学べる収集を目指した。三つの主要画面はブレラに残り、上部の三点は別々の場所へ移った。"
+            }
+          ]
+        },
+        {
+          "id": "brera_collection_origins",
+          "landmarkId": "brera_case",
+          "kind": "document",
+          "titleJa": "別の収集：絵画館の始まり",
+          "descriptionJa": "ブレラ絵画館は1809年に正式に設立された。その前にも、学校の学生が作品を学べるよう収集があった。この一般的な沿革だけでは、個別の作品の元の場所はわからない。",
+          "factId": "brera_collection_history",
+          "relatedQuestionIds": [],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Pinacoteca di Brera（公式）",
+              "title": "History",
+              "url": "https://pinacotecabrera.org/en/about-us/history/",
+              "checkedAt": "2026-11-01",
+              "claimType": "documented_fact",
+              "claimJa": "ブレラ絵画館は1809年に正式に設立されたが、それ以前から美術学校の学生のための収集があった。"
+            }
+          ]
+        },
+        {
+          "id": "brera_mantegna_purchase",
+          "landmarkId": "brera_case",
+          "kind": "document",
+          "titleJa": "別の作品：ローマから来た絵",
+          "descriptionJa": "公式解説によると、マンテーニャの《死せるキリスト》はボッシがローマの美術商のもとで見つけ、1824年にブレラに入った。カメリーノの祭壇画とは別の作品。",
+          "factId": "brera_mantegna_route",
+          "relatedQuestionIds": [],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Pinacoteca di Brera（公式）",
+              "title": "10 Masterpieces for you — Lamentation over the Dead Christ",
+              "url": "https://pinacotecabrera.org/en/educazione/audio-guide/10-masterpieces-for-you/",
+              "checkedAt": "2026-11-01",
+              "claimType": "documented_fact",
+              "claimJa": "マンテーニャの《死せるキリスト》は、ボッシがローマの美術商のもとで見つけ、1824年にブレラの所蔵となった。"
+            }
+          ]
+        },
+        {
+          "id": "scala_mobile",
+          "landmarkId": "la_scala_case",
+          "kind": "document",
+          "titleJa": "平土間の椅子",
+          "descriptionJa": "初期には平土間の椅子を動かせた。座りたい客は椅子を借り、床は舞踏会など別の用途にも使われた。",
+          "factId": "scala_mobile_fact",
+          "relatedQuestionIds": [
+            "milano_la_scala_b_q2"
+          ],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Museo Teatrale alla Scala",
+              "title": "Curios at La Scala",
+              "url": "https://www.museoscala.org/en/history/theatre/curios-at-la-scala.html",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "初期には平土間の椅子を動かせた。座りたい客は椅子を借り、床は舞踏会など別の用途にも使われた。"
+            }
+          ]
+        },
+        {
+          "id": "scala_box",
+          "landmarkId": "la_scala_case",
+          "kind": "document",
+          "titleJa": "桟敷の内装",
+          "descriptionJa": "桟敷を所有する家族は、各々の好みで内装を選ぶことができた。",
+          "factId": "scala_box_fact",
+          "relatedQuestionIds": [
+            "milano_la_scala_b_q1"
+          ],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Museo Teatrale alla Scala",
+              "title": "Curios at La Scala",
+              "url": "https://www.museoscala.org/en/history/theatre/curios-at-la-scala.html",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "桟敷を所有する家族は、各々の好みで内装を選ぶことができた。"
+            }
+          ]
+        },
+        {
+          "id": "scala_light",
+          "landmarkId": "la_scala_case",
+          "kind": "document",
+          "titleJa": "客席を照らす灯り",
+          "descriptionJa": "電灯の導入によって客席は明るく照らされた。資料は椅子の固定方法には触れない。",
+          "factId": "scala_light_fact",
+          "relatedQuestionIds": [
+            "milano_la_scala_b_q2"
+          ],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Museo Teatrale alla Scala",
+              "title": "Curios at La Scala",
+              "url": "https://www.museoscala.org/en/history/theatre/curios-at-la-scala.html",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "電灯の導入によって客席は明るく照らされた。資料は椅子の固定方法には触れない。"
+            }
+          ]
+        },
+        {
+          "id": "brera_colours",
+          "landmarkId": "brera_case",
+          "kind": "document",
+          "titleJa": "画面の内側・衣装",
+          "descriptionJa": "美術館は赤と緑、青と白などの衣装の配色を、イタリアとフランスの旗への暗示と解説している。",
+          "factId": "brera_colours_fact",
+          "relatedQuestionIds": [
+            "milano_brera_c_q3"
+          ],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Pinacoteca di Brera",
+              "title": "The Kiss",
+              "url": "https://pinacotecabrera.org/en/collezioni/collezione-on-line/the-kiss/",
+              "checkedAt": "2026-11-02",
+              "claimType": "interpretation",
+              "claimJa": "美術館は赤と緑、青と白などの衣装の配色を、イタリアとフランスの旗への暗示と解説している。"
+            }
+          ]
+        },
+        {
+          "id": "brera_show",
+          "landmarkId": "brera_case",
+          "kind": "document",
+          "titleJa": "画面の外側・最初の観客",
+          "descriptionJa": "1859年、統一運動の進展を祝うブレラの展覧会で《接吻》が発表された。",
+          "factId": "brera_show_fact",
+          "relatedQuestionIds": [
+            "milano_brera_c_q2",
+            "milano_brera_c_q3"
+          ],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Pinacoteca di Brera",
+              "title": "The Kiss",
+              "url": "https://pinacotecabrera.org/en/collezioni/collezione-on-line/the-kiss/",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "1859年、統一運動の進展を祝うブレラの展覧会で《接吻》が発表された。"
+            }
+          ]
+        },
+        {
+          "id": "brera_view",
+          "landmarkId": "brera_case",
+          "kind": "document",
+          "titleJa": "別作品の視点",
+          "descriptionJa": "マンテーニャ《死せるキリスト》では身体の短縮表現が鑑賞者を場面に引き込む。",
+          "factId": "brera_view_fact",
+          "relatedQuestionIds": [
+            "milano_brera_c_q1"
+          ],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Pinacoteca di Brera",
+              "title": "Lamentation over the Dead Christ",
+              "url": "https://pinacotecabrera.org/en/collezioni/collezione-on-line/lamentation-over-the-dead-christ/",
+              "checkedAt": "2026-11-02",
+              "claimType": "interpretation",
+              "claimJa": "マンテーニャ《死せるキリスト》では身体の短縮表現が鑑賞者を場面に引き込む。"
+            }
+          ]
+        },
+        {
+          "id": "brera_legacy",
+          "landmarkId": "brera_case",
+          "kind": "document",
+          "titleJa": "収蔵のきっかけ",
+          "descriptionJa": "《接吻》は発注者の遺贈で1886年に絵画館の所蔵になった。これは公開当時とは別の出来事。",
+          "factId": "brera_legacy_fact",
+          "relatedQuestionIds": [
+            "milano_brera_c_q2"
+          ],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Pinacoteca di Brera",
+              "title": "The Kiss",
+              "url": "https://pinacotecabrera.org/en/collezioni/collezione-on-line/the-kiss/",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "《接吻》は発注者の遺贈で1886年に絵画館の所蔵になった。これは公開当時とは別の出来事。"
+            }
+          ]
+        },
+        {
+          "id": "last_supper_real_windows",
+          "landmarkId": "last_supper",
+          "kind": "document",
+          "titleJa": "資料：絵の光は、部屋の窓から",
+          "descriptionJa": "美術館の解説によると、絵の中の光は、旧食堂の左側にある本物の窓からの光とそろえて描かれている。そのため、絵の食卓が部屋の続きに見える。写真では窓と絵の向きを確かめにくいので、資料で紹介する。",
+          "factId": "fact_last_supper_real_windows",
+          "relatedQuestionIds": [
+            "milano_last_supper_q1"
+          ],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Museo del Cenacolo Vinciano",
+              "title": "A powerful theatrical machine",
+              "url": "https://cenacolovinciano.org/en/story/a-powerful-theatrical-machine/",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "絵の主光源は旧食堂の左側からの採光とそろう。それで絵の食卓と実際の部屋が地続きに見える。"
+            }
+          ]
+        },
+        {
+          "id": "last_supper_matthew",
+          "landmarkId": "last_supper",
+          "kind": "document",
+          "titleJa": "資料：腕と顔が、別々の相手へ",
+          "descriptionJa": "美術館の解説では、マタイは腕をキリストのほうへ伸ばしながら、顔は隣の使徒たちへ向けている。いま聞いた言葉に気づかせようとする姿だと読まれている。作者が書き残した意図ではなく、館の解釈。",
+          "factId": "fact_last_supper_matthew_gesture",
+          "relatedQuestionIds": [
+            "milano_last_supper_q2"
+          ],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Museo del Cenacolo Vinciano",
+              "title": "A powerful theatrical machine",
+              "url": "https://cenacolovinciano.org/en/story/a-powerful-theatrical-machine/",
+              "checkedAt": "2026-11-02",
+              "claimType": "interpretation",
+              "claimJa": "館はマタイが隣の使徒たちに、いま聞いた言葉への注意を促す姿と解説する。腕と顔が別々の相手を結ぶ。"
+            }
+          ]
+        },
+        {
+          "id": "duomo_buried_baptistery",
+          "landmarkId": "duomo_milano",
+          "kind": "document",
+          "titleJa": "資料：広場の下の洗礼堂",
+          "descriptionJa": "大聖堂管理財団によると、広場の地下には前の洗礼堂サン・ジョヴァンニ・アッレ・フォンティの跡が残る。新しい大聖堂を建てるために壊され、埋められた。アンブロジウスがアウグスティヌスに洗礼を授けた場所でもある。広場の写真には写っていない。",
+          "factId": "duomo_buried_baptistery_fact",
+          "relatedQuestionIds": [
+            "milano_duomo_q1",
+            "milano_duomo_q2"
+          ],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Veneranda Fabbrica del Duomo",
+              "title": "Archaeological Area",
+              "url": "https://www.duomomilano.it/en/art-and-culture/archaeological-area/",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "広場の地下の洗礼堂は、新しい大聖堂を建てるために取り壊され、埋められた。"
+            },
+            {
+              "publisher": "Veneranda Fabbrica del Duomo",
+              "title": "Archaeological Area",
+              "url": "https://www.duomomilano.it/en/art-and-culture/archaeological-area/",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "サン・ジョヴァンニ・アッレ・フォンティは洗礼堂。アンブロジウスがアウグスティヌスに洗礼を授けた場所でもある。"
+            }
+          ]
+        },
+        {
+          "id": "duomo_donor_register",
+          "landmarkId": "duomo_milano",
+          "kind": "document",
+          "titleJa": "資料：名前を残す名簿",
+          "descriptionJa": "大聖堂管理財団によると、寄付をした人は、希望すれば紙とオンラインの名簿に名前を残せる。石や瓦に名前を刻むのではない。",
+          "factId": "duomo_donor_register_fact",
+          "relatedQuestionIds": [
+            "milano_duomo_q3"
+          ],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Veneranda Fabbrica del Duomo",
+              "title": "Support us",
+              "url": "https://www.duomomilano.it/en/support/support-us/",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "寄付者は希望すれば、紙とオンラインの名簿に名前を載せられる。"
+            }
+          ]
+        },
+        {
+          "id": "castello_pieta_hospital",
+          "landmarkId": "castello_sforzesco",
+          "kind": "document",
+          "titleJa": "資料：ピエタの部屋の、前の姿",
+          "descriptionJa": "城の美術館によると、ロンダニーニのピエタが置かれた展示室は、もとはスペイン病院で、病気の兵士もここで療養した。中庭の写真には写っていない。",
+          "factId": "castello_pieta_hospital_fact",
+          "relatedQuestionIds": [
+            "milano_castello_q1"
+          ],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Comune di Milano",
+              "title": "Museo Pietà Rondanini Michelangelo",
+              "url": "https://www.milanocastello.it/i-musei/museo-pieta-rondanini-michelangelo",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "現在の展示室は旧スペイン病院で、病気の兵士もここで療養した。"
+            }
+          ]
+        },
+        {
+          "id": "castello_pieta_rework",
+          "landmarkId": "castello_sforzesco",
+          "kind": "document",
+          "titleJa": "資料：作り変え続けた像",
+          "descriptionJa": "城の美術館によると、ミケランジェロは晩年の約十年、この像を繰り返し作り変えた。今の展示では、像の周りを歩いて多方向から見られる。",
+          "factId": "castello_pieta_rework_fact",
+          "relatedQuestionIds": [
+            "milano_castello_q2",
+            "milano_castello_q3"
+          ],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Comune di Milano",
+              "title": "Museo Pietà Rondanini Michelangelo",
+              "url": "https://www.milanocastello.it/i-musei/museo-pieta-rondanini-michelangelo",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "晩年の約十年間に繰り返し作り変えた彫刻だと城の美術館は説明する。"
+            },
+            {
+              "publisher": "Comune di Milano",
+              "title": "Museo Pietà Rondanini Michelangelo",
+              "url": "https://www.milanocastello.it/i-musei/museo-pieta-rondanini-michelangelo",
+              "checkedAt": "2026-11-02",
+              "claimType": "documented_fact",
+              "claimJa": "現展示では像の周囲から多方向で見られる。正面の写真一枚だけがその姿とは限らない。"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

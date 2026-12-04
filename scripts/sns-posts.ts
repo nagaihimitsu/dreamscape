@@ -10,13 +10,13 @@ import { displayPath, type ContentLayer, type ContentSources } from "./content-s
 import { withoutComments } from "./place-files";
 
 // content:build's SNS (2026-11-26 user decisions; authoring/SNS_PLAN.md 「札（書き方）」): each journey's
-// `stories/posts/<city>.ink`, read statically into the posts of src/content/generated/sns.json (src/content/sns.ts). A knot
+// `cities/<city>/posts.ink`, read statically into the posts of src/content/generated/sns.json (src/content/sns.ts). A knot
 // is a post, a stitch a comment; nothing is played, so a posts file holds only knots, stitches, tags and lines. The build
 // stops what would break the SNS (a missing photo, picture or person, a post ID twice, a choice, a `cond(…)`, an effect
 // tag, a tag it does not know) and warns, without stopping, where reading would tire (4 comments or more on a post, 2 or
 // more `# timing: later` comments on one). Light module (no content loading): unit tests call it directly.
 
-/** A posts file as content-sources.ts lists it: `stories/posts/<city>.ink` of a journey folder. */
+/** A posts file as content-sources.ts lists it: `cities/<city>/posts.ink` of a journey folder. */
 export type PostsSource = { cityId: string; file: string; layer: string; source: string };
 
 /** The tags of a post's head, of a comment's head, and of a line. */
@@ -236,7 +236,7 @@ export function checkPost(read: ReadPost, context: PostsContext): SnsPost {
   let where: SnsPost["where"];
   if (whereTag) {
     if (CONTENT_ID_PATTERN.test(whereTag.value) && !context.placeIds.has(whereTag.value))
-      throw new Error(`${whereTag.line}行目：# where: ${whereTag.value} は、この都市の地点（travel/${context.cityId}.json の places）にありません。` +
+      throw new Error(`${whereTag.line}行目：# where: ${whereTag.value} は、この都市の地点（cities/${context.cityId}/${context.cityId}.data.json の travel の places）にありません。` +
         "地点のIDか、場所の名前（日本語）を書きます（Unknown post place）。");
     where = context.placeIds.has(whereTag.value) ? { placeId: whereTag.value } : { nameJa: whereTag.value };
   }
@@ -424,7 +424,7 @@ export function validateSns(content: SnsContent): { posts: SnsPost[]; images: Sn
     const file = show(posted.file);
     const journey = content.journeys.find((item) => item.id === posted.layer);
     if (!journey?.cities.some((city) => city.id === posted.cityId))
-      throw new Error(`${file}：投稿のファイルの名前は、この旅行編の都市のID にします（stories/posts/<都市>.ink。Unknown posts city: ${posted.cityId}）。`);
+      throw new Error(`${file}：投稿のファイルの名前は、この旅行編の都市のID にします（cities/<都市>/posts.ink。Unknown posts city: ${posted.cityId}）。`);
     const context: PostsContext = {
       journeyId: journey.id, cityId: posted.cityId, people: content.people,
       albumImageIds: new Set(content.albumImages.filter((image) => image.journeyId === journey.id).map((image) => image.id)),

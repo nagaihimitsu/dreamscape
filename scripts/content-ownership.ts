@@ -1,5 +1,5 @@
 import path from "node:path";
-import { displayPath, type ContentLayer, type ContentSources } from "./content-sources";
+import { catalogPartOf, displayPath, type ContentLayer, type ContentSources } from "./content-sources";
 import { CORE_LAYER_KINDS, type MergedKind } from "./content-layout";
 import { localIssuePath } from "./catalog-merge";
 import { servedFile } from "./public-assets";
@@ -266,9 +266,7 @@ export function wordUses(sources: ContentSources): Map<string, Map<string, strin
 function wordDefinitions(sources: ContentSources): Map<string, string[]> {
   const definitions = new Map<string, string[]>();
   for (const file of sources.catalogs["learning/word-meanings.json"]?.provenance.files ?? []) {
-    const bytes = sources.tree.files.get(path.relative(sources.root, file).split(path.sep).join("/"));
-    // The merge has already read every file as JSON.
-    const data: unknown = bytes ? JSON.parse(bytes.toString("utf8")) : undefined;
+    const data = catalogPartOf(sources, "learning/word-meanings.json", file);
     for (const word of isObject(data) && isObject(data.words) ? Object.keys(data.words) : [])
       definitions.set(word, [...(definitions.get(word) ?? []), file]);
   }
@@ -306,15 +304,12 @@ export function checkContentOwnership(sources: ContentSources): void {
 
   // The core layer is the shared base system.
   const coreFiles = [
-    ...sources.cities.flatMap((city) => [city.file, city.travelFile, city.settingsFile]),
-    ...sources.storyFiles.map((story) => story.file),
-    ...sources.quizFiles.map((quiz) => quiz.file),
     ...Object.entries(sources.catalogs)
       .filter(([kind]) => !CORE_LAYER_KINDS.has(kind as MergedKind))
       .flatMap(([, merged]) => merged.provenance.files),
   ].filter((file) => layerOf(file).type === "core");
   for (const file of coreFiles)
-    errors.push(`Journey content in the core layer: ${show(file)}; cities, travel, stories, quizzes and journey catalogs belong in journeys/<journeyId>/content/.`);
+    errors.push(`Journey content in the core layer: ${show(file)}; journey catalogs belong in a journey's data file (journeys/<journeyId>/content/journey.data.json).`);
 
   // Cities: a journey owns the cities its manifest lists (in that order); a
   // city file belongs to the layer that holds it.
@@ -360,7 +355,7 @@ export function checkContentOwnership(sources: ContentSources): void {
   for (const story of sources.storyFiles) define("story", story.id, story.file);
   // A city map's places (a background names where it is by one: placeId).
   for (const city of sources.cities)
-    if (isObject(city.travel)) for (const place of list(city.travel.places)) define("place", place.id, city.travelFile);
+    if (isObject(city.travel)) for (const place of list(city.travel.places)) define("place", place.id, city.file);
   const quizzes = sources.quizFiles;
   for (const quiz of quizzes.filter((item) => !item.example && isObject(item.data))) {
     const data = quiz.data as Entry;
@@ -425,24 +420,24 @@ export function checkContentOwnership(sources: ContentSources): void {
   for (const city of sources.cities) {
     const { data, settings, travel } = city;
     if (isObject(data))
-      checkReferences(city.file, "", [
+      checkReferences(city.file, "city", [
         ref("city", "nextCityId", data.nextCityId), ref("city", "roundTripCityId", data.roundTripCityId), ref("story", "arrivalStoryId", data.arrivalStoryId),
         ref("landmark", "landmarkIdsPlanned", data.landmarkIdsPlanned), ref("asset", "backdropAssetId", data.backdropAssetId),
       ]);
     if (isObject(settings))
-      checkReferences(city.settingsFile, "", [...fields(settings, "background", ["storyBackgroundId"]),
+      checkReferences(city.file, "travelSettings", [...fields(settings, "background", ["storyBackgroundId"]),
         ...fields(settings, "asset", ["waitPhotoAssetId", "tourPhotoAssetId"])]);
     if (!isObject(travel)) continue;
-    checkReferences(city.travelFile, "", fields(travel, "city", ["cityId"]));
+    checkReferences(city.file, "travel", fields(travel, "city", ["cityId"]));
     for (const place of list(travel.places))
-      checkReferences(city.travelFile, `places["${String(place.id)}"]`, [
+      checkReferences(city.file, `travel.places["${String(place.id)}"]`, [
         ...fields(place, "city", ["cityId"]), ...fields(place, "background", ["backgroundId"]), ...fields(place, "asset", ["photoAssetId"]),
         ...fields(place, "landmark", ["landmarkIds"]), ...fields(place, "destination", ["destinationIds"]),
         ...list(place.heroineLinesJa).flatMap((line) => conditionReferences(line.when, "heroineLinesJa[].when")),
         ...list(place.recapLinesJa).flatMap((line) => conditionReferences(line.when, "recapLinesJa[].when")),
       ]);
     for (const event of list(travel.events))
-      checkReferences(city.travelFile, `events["${String(event.id)}"]`, [...fields(event, "city", ["cityId"]), ref(EVENT, "id", event.id)]);
+      checkReferences(city.file, `travel.events["${String(event.id)}"]`, [...fields(event, "city", ["cityId"]), ref(EVENT, "id", event.id)]);
   }
   // Images are served from the data's own journey public/ folder or the root public/ (core data: the root one only).
   const servedOwner = (file: string) =>

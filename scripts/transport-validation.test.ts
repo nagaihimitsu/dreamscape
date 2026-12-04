@@ -12,28 +12,28 @@ const tram = { id: "tram", nameJa: "路面電車", movingJa: "路面電車で移
 describe("route modes", () => {
   it("accepts walking and the declared modes", () => {
     expect(() => checkRouteModes(travel([route("a", "a", "walk", 0), route("a", "b", "walk"), route("a", "b", "tram", 5, 2)]),
-      "journeys/test_trip/content/travel/test_city.json", journey([tram]))).not.toThrow();
+      "journeys/test_trip/content/cities/test_city/test_city.data.json の travel", journey([tram]))).not.toThrow();
   });
 
   it("refuses a route whose mode the journey does not declare, naming the file, the pair and the manifest", () => {
     expect(() => checkRouteModes(travel([route("a", "b", "walk"), route("a", "b", "bus", 5, 2)]),
-      "journeys/test_trip/content/travel/test_city.json", journey([tram]))).toThrow(
-      '乗り物 "bus" は journeys/test_trip/content/manifest.json の transportModes に宣言されていません: journeys/test_trip/content/travel/test_city.json の a → b。' +
-      "manifest.json に宣言するか、経路の mode を直してください（Undeclared transport mode: journeys/test_trip/content/travel/test_city.json a → b uses \"bus\"; " +
+      "journeys/test_trip/content/cities/test_city/test_city.data.json の travel", journey([tram]))).toThrow(
+      '乗り物 "bus" は journeys/test_trip/content/manifest.json の transportModes に宣言されていません: journeys/test_trip/content/cities/test_city/test_city.data.json の travel の a → b。' +
+      "manifest.json に宣言するか、経路の mode を直してください（Undeclared transport mode: journeys/test_trip/content/cities/test_city/test_city.data.json の travel a → b uses \"bus\"; " +
       "declare it in journeys/test_trip/content/manifest.json transportModes）。");
   });
 
   it("refuses a vehicle route from a place to the same place, naming the file, the place and the mode", () => {
     expect(() => checkRouteModes(travel([route("a", "a", "walk", 0), route("a", "a", "tram", 0, 2)]),
-      "journeys/test_trip/content/travel/test_city.json", journey([tram]))).toThrow(
-      '同じ地点への経路は徒歩だけです: journeys/test_trip/content/travel/test_city.json の a → a が "tram" です。' +
-      "その地点の徒歩0分の経路だけを残してください（Same-place route of a vehicle: journeys/test_trip/content/travel/test_city.json a uses \"tram\"）。");
+      "journeys/test_trip/content/cities/test_city/test_city.data.json の travel", journey([tram]))).toThrow(
+      '同じ地点への経路は徒歩だけです: journeys/test_trip/content/cities/test_city/test_city.data.json の travel の a → a が "tram" です。' +
+      "その地点の徒歩0分の経路だけを残してください（Same-place route of a vehicle: journeys/test_trip/content/cities/test_city/test_city.data.json の travel a uses \"tram\"）。");
   });
 });
 
 describe("per-city transit ledgers in content:build", () => {
   const taxi = { id: "taxi", nameJa: "タクシー", movingJa: "タクシーで移動中", kind: "car" as const };
-  const files = (transit: unknown) => ({ travel: travel([route("a", "a", "walk", 0), route("a", "b", "walk"), route("b", "b", "walk", 0), route("b", "a", "walk")]), transit, transitFile: "journeys/test_trip/content/travel/test_city-transit.json" });
+  const files = (transit: unknown) => ({ travel: travel([route("a", "a", "walk", 0), route("a", "b", "walk"), route("b", "b", "walk", 0), route("b", "a", "walk")]), transit, transitFile: "journeys/test_trip/content/cities/test_city/test_city.data.json の transit" });
   const ledger = { schemaVersion: 2, cityId: "test_city", sourceRefs: { fact: { ...source[0], claimType: "documented_fact" } }, decisions: [
     { fromPlaceId: "a", toPlaceId: "b", mode: "taxi", status: "not_suitable", checkedAt: "2026-11-07", reasonJa: "歩いてすぐです。", sourceRefs: ["fact"] },
     { fromPlaceId: "b", toPlaceId: "a", mode: "taxi", status: "not_suitable", checkedAt: "2026-11-07", reasonJa: "歩いてすぐです。", sourceRefs: ["fact"] },
@@ -45,10 +45,10 @@ describe("per-city transit ledgers in content:build", () => {
 
   it("requires a ledger once the journey declares a mode, and only then", () => {
     expect(() => checkCityTransit(files(undefined), journey([taxi])))
-      .toThrow("交通判断台帳 journeys/test_trip/content/travel/test_city-transit.json がありません。乗り物を宣言した旅行編では、都市ごとに台帳が要ります（Missing transit ledger）。");
+      .toThrow("交通判断台帳 journeys/test_trip/content/cities/test_city/test_city.data.json の transit がありません。乗り物を宣言した旅行編では、都市ごとに台帳が要ります（Missing transit ledger）。");
     expect(checkCityTransit(files(undefined), journey([]))).toBeUndefined();
     expect(() => checkCityTransit(files(ledger), journey([])))
-      .toThrow("journeys/test_trip/content/travel/test_city-transit.json は要りません。test_trip は徒歩だけの旅行編です（Transit ledger in a walk-only journey）。");
+      .toThrow("journeys/test_trip/content/cities/test_city/test_city.data.json の transit は要りません。test_trip は徒歩だけの旅行編です（Transit ledger in a walk-only journey）。");
   });
 
   it("reports the modes and the ledger counts per journey", () => {
@@ -63,7 +63,7 @@ describe("rentals in content:build", () => {
   const bike = { id: "rental_bicycle", nameJa: "貸し自転車", movingJa: "貸し自転車で移動中", kind: "bicycle" as const, rental: true as const };
   const withBike = travel([route("a", "a", "walk", 0), route("a", "b", "walk"), route("a", "b", "rental_bicycle", 5)]);
   const offer = (changes: Partial<{ modeId: string; placeIds: string[] }> = {}) => ({ modeId: "rental_bicycle", placeIds: ["a"], cost: 6, sources: source, ...changes });
-  const FILE = "journeys/test_trip/content/travel/test_city-settings.json";
+  const FILE = "journeys/test_trip/content/cities/test_city/test_city.data.json の travelSettings";
 
   it("accepts an offer of a declared rental mode with routes here, at places of the city", () => {
     expect(() => checkCityRentals(withBike, [offer()], FILE, journey([bike]))).not.toThrow();
@@ -103,14 +103,14 @@ describe("the transport limits", () => {
     ] });
     const supported = { ...route("a", "b", "taxi", 5, 3), estimation: "game_model" as const, sources: [...source, fact] };
     const files = (taxiRoute: TravelCatalog["routes"][number]) => ({ travel: travel([route("a", "a", "walk", 0), route("a", "b", "walk"), route("b", "b", "walk", 0), route("b", "a", "walk"), taxiRoute]),
-      transit: ledger("available"), transitFile: "x-transit.json", travelFile: "journeys/test_trip/content/travel/test_city.json" });
+      transit: ledger("available"), transitFile: "x-transit.json", travelFile: "journeys/test_trip/content/cities/test_city/test_city.data.json の travel" });
     expect(checkCityTransit(files(supported), journey([taxi]))).toMatchObject({ ready: true, unsupportedRoutes: [] });
     expect(cityTransitWarnings(checkCityTransit(files(supported), journey([taxi]))!, files(supported))).toEqual([]);
     for (const weak of [{ ...supported, sources: source }, { ...supported, estimation: undefined }]) {
       const check = checkCityTransit(files(weak), journey([taxi]))!;
       expect(check).toMatchObject({ ready: true, unsupportedRoutes: [weak] });
       expect(cityTransitWarnings(check, files(weak))).toEqual([{ kind: "transit-route-unsourced", message:
-        'Vehicle routes without a game-model estimate or a documented fact: journeys/test_trip/content/travel/test_city.json has 1 "taxi" route(s) ' +
+        'Vehicle routes without a game-model estimate or a documented fact: journeys/test_trip/content/cities/test_city/test_city.data.json の travel has 1 "taxi" route(s) ' +
         'without "estimation": "game_model" or a documented_fact source, first a → b (say in the ledger reason that the value is provisional and has no source; authoring/CONTENT_GUIDE.md)' }]);
     }
   });
@@ -122,7 +122,7 @@ describe("the transport limits", () => {
     const decision = (from: string, to: string) => ({ fromPlaceId: from, toPlaceId: to, mode: "taxi", status: "available", checkedAt: "2026-11-07", reasonJa: "試験の判断です。", sourceRefs: ["fact"] });
     const city = (routes: Parameters<typeof travel>[0]) => ({ travel: travel([route("a", "a", "walk", 0), route("b", "b", "walk", 0), ...routes]),
       transit: { schemaVersion: 2, cityId: "test_city", sourceRefs: { fact }, decisions: [decision("a", "b"), decision("b", "a")] },
-      transitFile: "journeys/test_trip/content/travel/test_city-transit.json", travelFile: "journeys/test_trip/content/travel/test_city.json" });
+      transitFile: "journeys/test_trip/content/cities/test_city/test_city.data.json の transit", travelFile: "journeys/test_trip/content/cities/test_city/test_city.data.json の travel" });
     // A far pair that the taxi serves both ways and nobody walks: listed, not warned.
     const far = city([taxiRoute("a", "b"), taxiRoute("b", "a")]);
     const farCheck = checkCityTransit(far, journey([taxi]))!;
@@ -133,8 +133,8 @@ describe("the transport limits", () => {
     const check = checkCityTransit(oneWay, journey([taxi]))!;
     expect(check).toMatchObject({ missingWalks: ["b → a"], walkGaps: ["b → a"] });
     expect(cityTransitWarnings(check, oneWay)).toEqual([{ kind: "transit-walk-missing", message:
-      "Directions without a walking route: journeys/test_trip/content/travel/test_city.json has no walk route for 1 direction(s) that no route serves " +
-      "or whose way back is walked, first b → a (the city has a transit ledger, journeys/test_trip/content/travel/test_city-transit.json: a ledger reason " +
+      "Directions without a walking route: journeys/test_trip/content/cities/test_city/test_city.data.json の travel has no walk route for 1 direction(s) that no route serves " +
+      "or whose way back is walked, first b → a (the city has a transit ledger, journeys/test_trip/content/cities/test_city/test_city.data.json の transit: a ledger reason " +
       "that weighs a vehicle against walking needs that walk; every place must still be reachable by some route)" }]);
   });
 });
