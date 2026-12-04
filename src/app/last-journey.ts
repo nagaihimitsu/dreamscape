@@ -34,7 +34,7 @@ export function openingJourneyId(remembered: string | null, journeys: readonly J
  * keeps journeys: the journey openingJourneyId gives when it is kept; else the kept journey opened most recently
  * (`recent`); else the first kept journey in the catalog's order. Only journeys this version can play count. The
  * remembered journey is not changed by it: a page opened with a network opens that one again. index.html's preload
- * script picks the same journey (scripts/journey-parts-build.ts journeyPartPreloadScript; its test runs both).
+ * script picks the same journey (scripts/journey-parts-build.ts journeyPackPreloadScript; its test runs both).
  */
 export function titleJourneyId(
   facts: { remembered: string | null; recent: readonly string[]; kept: readonly string[] | null; online: boolean },

@@ -2,20 +2,24 @@ import { runInNewContext } from "node:vm";
 import { describe, expect, it } from "vitest";
 import { LAST_JOURNEY_KEY, readLastJourney, readRecentJourneys, RECENT_JOURNEYS_KEY, titleJourneyId } from "../src/app/last-journey";
 import { KEPT_JOURNEYS_KEY, readKeptJourneys } from "../src/offline/kept-journeys";
-import { journeyPartPreloadScript, journeySaveKeys } from "./journey-parts-build";
+import { journeyPackPreloadScript, journeySaveKeys, packFileName } from "./journey-parts-build";
+import { JOURNEY_INDEX_FILE, PACK_PATH, packPath } from "../src/content/pack-paths";
 import { SAVE_KEY } from "../src/persistence/keys";
 import { journeyPhysicalKey } from "../src/persistence/journey-storage";
 
-// The page script of index.html that starts loading the opening journey's part (scripts/journey-parts-build.ts):
-// run in a small page of its own, it must pick the journey the title opens (titleJourneyId), with a network and
-// without one (user decision 2026-11-17, 「A」: a kept journey), on the same storage.
+// The page script of index.html that reads the list of the journeys and starts loading the opening journey's pack
+// (scripts/journey-parts-build.ts): run in a small page of its own, it must pick the journey the title opens
+// (titleJourneyId), with a network and without one (user decision 2026-11-17, 「A」: a kept journey), on the same storage.
 const journeys = [
   { id: "milano", status: "available" },
   { id: "golden_triangle", status: "available" },
   { id: "uzbekistan", status: "preparing" },
   { id: "jaipur", status: "available" },
 ];
-const parts = { milano: "./assets/milano-m1.js", golden_triangle: "./assets/golden_triangle-g1.js", jaipur: "./assets/jaipur-j1.js" };
+// Every journey has a pack, the preparing one too (Debug opens it); only the playable ones are fetched ahead.
+const packs = { milano: "pack-1111111111111111.json", golden_triangle: "pack-2222222222222222.json", uzbekistan: "pack-3333333333333333.json", jaipur: "pack-4444444444444444.json" };
+const playable = ["milano", "golden_triangle", "jaipur"];
+const packHref = (journeyId: string) => `./${packPath(journeyId, packs[journeyId as keyof typeof packs])}`;
 
 type Stored = Partial<Record<string, string | null>>;
 const storageOf = (stored: Stored | "refusing") => ({
@@ -25,17 +29,29 @@ const storageOf = (stored: Stored | "refusing") => ({
   },
 });
 
-/** The links the script adds for this storage and network. */
-function preloads(stored: Stored | "refusing", online: boolean): { rel: string; href: string; crossOrigin: string | null }[] {
-  const added: { rel: string; href: string; crossOrigin: string | null }[] = [];
-  runInNewContext(journeyPartPreloadScript(parts, "milano"), {
+type Link = { rel: string; as: string; href: string; crossOrigin: string | null };
+/** The links the script adds for this storage and network, once the list (`index`, else a failed fetch) is in; and what it fetched. */
+async function preloads(stored: Stored | "refusing", online: boolean, index: unknown = { schemaVersion: 1, journeys, packs }): Promise<Link[]> {
+  const added: Link[] = [];
+  const fetched: string[] = [];
+  const page = {
     localStorage: storageOf(stored),
     navigator: { onLine: online },
-    document: {
-      createElement: () => ({ rel: "", href: "", crossOrigin: null }),
-      head: { appendChild: (link: { rel: string; href: string; crossOrigin: string | null }) => added.push(link) },
+    window: {} as { __dreamscapeJourneyIndex?: Promise<unknown> },
+    fetch: (url: string) => {
+      fetched.push(url);
+      return Promise.resolve(index === null ? { ok: false, status: 404 } : { ok: true, json: () => Promise.resolve(index) });
     },
-  });
+    document: {
+      createElement: () => ({ rel: "", as: "", href: "", crossOrigin: null }),
+      head: { appendChild: (link: Link) => added.push(link) },
+    },
+  };
+  runInNewContext(journeyPackPreloadScript(), page);
+  // The game takes the same fetch of the list.
+  expect(fetched).toEqual([`./${JOURNEY_INDEX_FILE}`]);
+  await page.window.__dreamscapeJourneyIndex?.catch(() => undefined);
+  await new Promise((resolve) => setTimeout(resolve, 0));
   return added;
 }
 /** A save in slot `slot` of each journey. */
@@ -51,17 +67,17 @@ describe("journey part preload", () => {
   const recents = [null, '["jaipur","milano"]', '["golden_triangle","jaipur"]', '["uzbekistan",3,"__proto__"]', "jaipur", "{}"];
   const kepts = [null, "[]", '["milano"]', '["jaipur"]', '["jaipur","golden_triangle"]', '["uzbekistan"]', '["toString",1]', "milano", "{]"];
 
-  it("preloads the part of the journey the title opens, for every remembered journey, recent list, kept list and network", () => {
+  it("preloads the pack of the journey the title opens, for every remembered journey, recent list, kept list and network", async () => {
     let offlineOtherThanRemembered = 0;
     for (const online of [true, false]) {
       for (const last of remembered) {
         for (const recent of recents) {
           for (const kept of kepts) {
             // A save of every journey (in slot 2): the part of the journey the title opens is fetched.
-            const stored = { [LAST_JOURNEY_KEY]: last, [RECENT_JOURNEYS_KEY]: recent, [KEPT_JOURNEYS_KEY]: kept, ...savesOf(Object.keys(parts), 2) };
+            const stored = { [LAST_JOURNEY_KEY]: last, [RECENT_JOURNEYS_KEY]: recent, [KEPT_JOURNEYS_KEY]: kept, ...savesOf(playable, 2) };
             const opening = titleOpens(stored, online);
             if (!online && opening !== titleOpens(stored, true)) offlineOtherThanRemembered += 1;
-            expect(preloads(stored, online), JSON.stringify({ online, ...stored })).toEqual([{ rel: "modulepreload", href: parts[opening as keyof typeof parts], crossOrigin: "" }]);
+            expect(await preloads(stored, online), JSON.stringify({ online, ...stored })).toEqual([{ rel: "preload", as: "fetch", href: packHref(opening), crossOrigin: "anonymous" }]);
           }
         }
       }
@@ -70,20 +86,37 @@ describe("journey part preload", () => {
     expect(offlineOtherThanRemembered).toBeGreaterThan(50);
   });
 
-  it("fetches no part for a journey this device has no save of (its title shows without it)", () => {
-    expect(preloads({}, true)).toEqual([]);
-    expect(preloads({ [LAST_JOURNEY_KEY]: "jaipur", ...savesOf(["milano"], 1) }, true)).toEqual([]);
-    expect(preloads({ [LAST_JOURNEY_KEY]: "jaipur", ...savesOf(["jaipur"], 3) }, true).map((link) => link.href)).toEqual(["./assets/jaipur-j1.js"]);
+  it("fetches no pack for a journey this device has no save of (its title shows without it)", async () => {
+    expect(await preloads({}, true)).toEqual([]);
+    expect(await preloads({ [LAST_JOURNEY_KEY]: "jaipur", ...savesOf(["milano"], 1) }, true)).toEqual([]);
+    expect((await preloads({ [LAST_JOURNEY_KEY]: "jaipur", ...savesOf(["jaipur"], 3) }, true)).map((link) => link.href)).toEqual([packHref("jaipur")]);
   });
 
   it("knows the save keys the game writes, for every slot", () => {
-    expect(journeySaveKeys(["milano"])).toEqual({ milano: [1, 2, 3].map((slot) => journeyPhysicalKey("milano", SAVE_KEY, slot as 1 | 2 | 3)) });
+    expect(journeySaveKeys("milano")).toEqual([1, 2, 3].map((slot) => journeyPhysicalKey("milano", SAVE_KEY, slot as 1 | 2 | 3)));
   });
 
-  it("falls back to the default journey when the storage cannot be read", () => {
+  it("falls back to the default journey when the storage cannot be read", async () => {
     for (const online of [true, false]) {
-      expect(preloads("refusing", online).map((link) => link.href)).toEqual(["./assets/milano-m1.js"]);
+      expect((await preloads("refusing", online)).map((link) => link.href)).toEqual([packHref("milano")]);
       expect(titleOpens("refusing", online)).toBe("milano");
     }
+  });
+
+  it("fetches nothing more when the list does not come or names no playable journey with a pack", async () => {
+    const saved = { [LAST_JOURNEY_KEY]: "milano", ...savesOf(playable, 1) };
+    expect(await preloads(saved, true, null)).toEqual([]);
+    expect(await preloads(saved, true, { schemaVersion: 1, journeys, packs: { uzbekistan: packs.uzbekistan } })).toEqual([]);
+    // The first playable journey with a pack stands in for one without.
+    expect((await preloads({ [LAST_JOURNEY_KEY]: "milano", ...savesOf(playable, 1) }, true, { schemaVersion: 1, journeys, packs: { jaipur: packs.jaipur } }))
+      .map((link) => link.href)).toEqual([packHref("jaipur")]);
+  });
+
+  it("names a pack after its content, as the service worker's rule for a file that never changes reads it", () => {
+    const name = packFileName('{"journeyId":"milano"}');
+    expect(name).toMatch(/^pack-[0-9a-f]{16}\.json$/u);
+    expect(packFileName('{"journeyId":"milano"}')).toBe(name);
+    expect(packFileName('{"journeyId":"milano "}')).not.toBe(name);
+    expect(PACK_PATH.test(packPath("milano", name))).toBe(true);
   });
 });

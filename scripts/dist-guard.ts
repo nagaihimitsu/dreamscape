@@ -285,8 +285,9 @@ export function gameFiles(files: readonly DistFile[], titleFiles: readonly strin
 
 /**
  * The start of the `marker` of each journey's part of the content (content:build writes it, scripts/content-outputs.ts;
- * no game code contains it): `<marker><journeyId>`. A production build makes each part a file of its own, which the
- * page loads when that journey opens: none may be in a title file, and no file may hold two journeys' parts.
+ * no game code contains it): `<marker><journeyId>`. A production build serves each part as a plain file of its own,
+ * its pack (`journeys/<journeyId>/pack-<hash>.json`, scripts/journey-parts-build.ts), which the page reads when that
+ * journey opens: none may be in a built script (a title file above all), and no file may hold two journeys' parts.
  */
 export const JOURNEY_PART_MARKER = "dreamscape-journey-part:";
 
@@ -313,6 +314,8 @@ export interface DistCheck {
   miniGamesOnTitle: DebugOnTitleFinding[];
   /** A journey's part of the content in a title file (journeyPartsIn). */
   journeyPartsOnTitle: { path: string; journeyIds: string[] }[];
+  /** A journey's part of the content in a built script (not in its pack). */
+  journeyPartsInCode: { path: string; journeyIds: string[] }[];
   /** A file that holds the parts of more than one journey. */
   mixedJourneyParts: { path: string; journeyIds: string[] }[];
   /** A served file of a journey that players cannot open yet (scripts/withheld-files.ts), with that journey. */
@@ -341,6 +344,7 @@ export function checkDist(files: readonly DistFile[], miniGames: readonly DevOnl
     inGame: findDebugCodeOnTitle(files, game.filter((path) => !titleFiles.includes(path))),
     miniGamesOnTitle: findDebugCodeOnTitle(files, titleFiles, miniGames),
     journeyPartsOnTitle: parts.filter((file) => titleFiles.includes(file.path)),
+    journeyPartsInCode: parts.filter((file) => file.path.endsWith(".js") && !titleFiles.includes(file.path)),
     mixedJourneyParts: parts.filter((file) => file.journeyIds.length > 1),
     withheld: files.filter((file) => withheld.has(file.path)).map((file) => ({ path: file.path, journeyId: withheld.get(file.path)! })),
   };
@@ -370,13 +374,15 @@ export function describeDebugInGame(folder: string, findings: readonly DebugOnTi
 }
 
 /** A report of journeys' parts of the content on the title page or together in a file. */
-export function describeJourneyParts(folder: string, check: Pick<DistCheck, "journeyPartsOnTitle" | "mixedJourneyParts">): string {
+export function describeJourneyParts(folder: string, check: Pick<DistCheck, "journeyPartsOnTitle" | "journeyPartsInCode" | "mixedJourneyParts">): string {
   return [
     `本番ビルド（${folder}）で、旅行編ごとのデータ（src/content/generated/journey-parts/）が分かれていません。`,
     ...check.journeyPartsOnTitle.map(({ path, journeyIds }) => `- タイトル画面で読み込む ${path} に ${journeyIds.join("・")} のデータ`),
+    ...check.journeyPartsInCode.map(({ path, journeyIds }) => `- ゲームのスクリプト ${path} に ${journeyIds.join("・")} のデータ`),
     ...check.mixedJourneyParts.map(({ path, journeyIds }) => `- ${path} に複数の旅行編（${journeyIds.join("・")}）のデータ`),
-    "旅行編のデータは src/content/index.ts の loadJourneyContent が、その旅行編を開くときに import.meta.glob で1つずつ読み込みます。",
-    "ゲームのコードから generated/journey-parts/ のファイルを静的な import で読み込んでいないかを確認してください。",
+    "旅行編のデータは、本番ビルドでは旅行編ごとのパック（journeys/<旅行編ID>/pack-<印>.json。scripts/journey-parts-build.ts）にし、",
+    "src/content/index.ts の loadJourneyContent が、その旅行編を開くときに読み込みます。",
+    "ゲームのコードから generated/journey-parts/ のファイルを import で読み込んでいないかを確認してください。",
   ].join("\n");
 }
 

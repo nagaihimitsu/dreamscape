@@ -20,6 +20,8 @@ describe("service worker cache rules", () => {
     expect(get("./assets/leaflet-library-9SJOxb-Y.js")).toBe("code");
     expect(get("./assets/index-iQZgONSX.css")).toBe("code");
     expect(get("./assets/milano-CIROYwq3.js")).toBe("code");
+    // A journey's pack (編パック計画の段階2b): named after its content.
+    expect(get("./journeys/milano/pack-0123456789abcdef.json")).toBe("code");
     expect(get("./assets/derived/milano/duomo_milano_photo.card.webp")).toBe("media");
     expect(get("./assets/tourism/india/agra_taj_mahal.webp")).toBe("media");
     expect(get("./assets/voice/golden_triangle/gt_line_001.mp3")).toBe("media");
@@ -30,8 +32,10 @@ describe("service worker cache rules", () => {
   });
 
   it("asks the network first for the other files of the site (an update shows at once)", () => {
-    for (const file of ["manifest.webmanifest", "third-party-licenses.json", "favicon-32.png", "icon-192.png", "sw.js"])
+    for (const file of ["manifest.webmanifest", "third-party-licenses.json", "favicon-32.png", "icon-192.png", "sw.js", "journeys/index.json"])
       expect(get(`./${file}`), file).toBe("network-first");
+    // A file of a journey's folder that is not a pack named after its content.
+    expect(get("./journeys/milano/pack.json")).toBe("network-first");
   });
 
   it("leaves to the browser what it must not keep: other sites, other paths, writes, ranges and movies", () => {
@@ -60,6 +64,7 @@ describe("service worker cache rules", () => {
     expect(get("./manifest.webmanifest", { mode: "navigate" })).toBe("pass");
     expect(ownPath("assets/se/ui_tap.mp3")).toBe(true);
     expect(ownPath("icon-192.png")).toBe(true);
+    expect(ownPath("journeys/index.json")).toBe(true);
     expect(ownPath("blog/index.html")).toBe(false);
   });
 

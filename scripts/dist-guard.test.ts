@@ -178,8 +178,8 @@ describe("production build guard", () => {
   it("checks every built file for test-only code and the title page's files for Debug code", () => {
     expect(checkDist(checkedBuild)).toEqual({
       devOnly: [], titleFiles: ["index.html", "assets/index-abc.js", "assets/index-abc.css"], missing: [], onTitle: [], miniGamesOnTitle: [],
-      gameFiles: ["index.html", "assets/index-abc.js", "assets/index-abc.css"], inGame: [], journeyPartsOnTitle: [], mixedJourneyParts: [],
-      withheld: [],
+      gameFiles: ["index.html", "assets/index-abc.js", "assets/index-abc.css"], inGame: [], journeyPartsOnTitle: [], journeyPartsInCode: [],
+      mixedJourneyParts: [], withheld: [],
     });
     // The lazy Debug chunk is searched for the test hook and the sample journey like every other file.
     expect(checkDist(hookAndSampleInDebug).devOnly.map(({ path, marker }) => [path, marker.text])).toEqual([
@@ -195,21 +195,22 @@ describe("production build guard", () => {
     expect(checkDist(checkedBuild.filter((file) => file.path !== "index.html")).missing).toEqual(["index.html"]);
   });
 
-  // A build split as the real one: the entry imports a shared chunk, loads a journey's part, a dialog and Debug lazily;
-  // the dialog imports a chunk of its own, and Debug a chunk only it uses.
+  // A build split as the real one: the entry imports a shared chunk, loads a chunk, a dialog and Debug lazily; the dialog
+  // imports a chunk of its own, and Debug a chunk only it uses. A journey's part is its pack, a plain file.
   const splitHtml = '<script type="module" src="./assets/index-abc.js"></script><link rel="modulepreload" href="./assets/shared-s1.js"><link rel="stylesheet" href="./assets/index-abc.css">';
   const splitBuild: DistFile[] = [
     { path: "index.html", text: splitHtml },
     { path: "assets/index-abc.js", text: 'import{a}from"./shared-s1.js";const m=()=>import(`./milano-m1.js`),c=()=>import("./CreditsDialog-c1.js"),d=()=>Y(()=>import("./DebugMode-x1.js"),__vite__mapDeps([0,1]));const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./DebugMode-x1.js","./debug-only-o1.js"])))=>i.map(i=>d[i])' },
     { path: "assets/index-abc.css", text: ".travel-menu{display:grid}" },
     { path: "assets/shared-s1.js", text: "export const a=1" },
-    { path: "assets/milano-m1.js", text: 'var e={marker:"dreamscape-journey-part:milano",journeyId:"milano",stories:{}};export{e as default}' },
+    { path: "assets/milano-m1.js", text: "export const m=1" },
     { path: "assets/CreditsDialog-c1.js", text: 'import "./credits-data-k1.js";export const C=1' },
     { path: "assets/CreditsDialog-c2.css", text: ".credits{display:grid}" },
     { path: "assets/credits-data-k1.js", text: "export const k=1" },
     { path: "assets/DebugMode-x1.js", text: 'import"./debug-only-o1.js";jsx("main",{className:"debug-panel"})' },
     { path: "assets/DebugMode-x2.css", text: ".debug-panel{display:grid}" },
     { path: "assets/debug-only-o1.js", text: 'throw Error("仮の場面の元になる都市がありません。")' },
+    { path: "journeys/milano/pack-0123456789abcdef.json", text: '{"marker":"dreamscape-journey-part:milano","journeyId":"milano","stories":{}}' },
   ];
 
   it("follows the title's imports to every file the game loads with Debug mode off, stopping at Debug's own modules", () => {
@@ -328,17 +329,22 @@ describe("production build guard", () => {
     });
   });
 
-  it("keeps each journey's part of the content in a file of its own, off the title page", () => {
+  it("keeps each journey's part of the content in its pack, a file of its own, out of the game's scripts", () => {
+    const pack = "journeys/milano/pack-0123456789abcdef.json";
     expect(journeyPartsIn('{marker:"dreamscape-journey-part:milano"}')).toEqual(["milano"]);
     expect(journeyPartsIn('{marker:"dreamscape-core-part"}')).toEqual([]);
     expect(checkDist(splitBuild).journeyPartsOnTitle).toEqual([]);
+    expect(checkDist(splitBuild).journeyPartsInCode).toEqual([]);
     expect(checkDist(splitBuild).mixedJourneyParts).toEqual([]);
-    // A part imported statically by the title, and two parts in one file.
+    // A part imported statically by the title, one imported by a later script, and two parts in one file.
     const onTitle = withText(splitBuild, "assets/shared-s1.js", 'var g={marker:"dreamscape-journey-part:golden_triangle"}');
     expect(checkDist(onTitle).journeyPartsOnTitle).toEqual([{ path: "assets/shared-s1.js", journeyIds: ["golden_triangle"] }]);
-    const mixed = withText(splitBuild, "assets/milano-m1.js", 'var g={marker:"dreamscape-journey-part:golden_triangle"}');
-    expect(checkDist(mixed).mixedJourneyParts).toEqual([{ path: "assets/milano-m1.js", journeyIds: ["milano", "golden_triangle"] }]);
+    const inCode = withText(splitBuild, "assets/milano-m1.js", 'var e={marker:"dreamscape-journey-part:milano"}');
+    expect(checkDist(inCode).journeyPartsInCode).toEqual([{ path: "assets/milano-m1.js", journeyIds: ["milano"] }]);
+    const mixed = withText(splitBuild, pack, '{"marker":"dreamscape-journey-part:golden_triangle"}');
+    expect(checkDist(mixed).mixedJourneyParts).toEqual([{ path: pack, journeyIds: ["milano", "golden_triangle"] }]);
     expect(describeJourneyParts("dist", checkDist(onTitle))).toContain("- タイトル画面で読み込む assets/shared-s1.js に golden_triangle のデータ");
+    expect(describeJourneyParts("dist", checkDist(inCode))).toContain("- ゲームのスクリプト assets/milano-m1.js に milano のデータ");
     // content:build writes the marker into every journey's part, and the game's code never names it.
     expect(read("scripts/content-outputs.ts")).toContain("`${JOURNEY_PART_MARKER}${journeyId}`");
     expect(productionSources().filter((file) => read(file).includes(JOURNEY_PART_MARKER))).toEqual([]);

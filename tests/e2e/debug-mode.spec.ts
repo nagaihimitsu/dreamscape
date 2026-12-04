@@ -1,7 +1,7 @@
 import { DEBUG_MODE_KEY } from "../../src/app/debug-mode";
 import { journeyFilesShip } from "../../src/content/journey-catalog";
 import { debugQueryString } from "../../src/dev/debug-query";
-import { allStorage, bothStorages, expect, expectNoDebugCode, generated, journeyCatalog, ops, test, tier, type Page } from "./helpers";
+import { allStorage, bothStorages, expect, expectNoDebugCode, generated, isPackPath, journeyCatalog, ops, test, tier, type Page } from "./helpers";
 
 // User decision 2026-11-08: anyone can turn Debug mode on in ゲームの設定 (≡メニュー) with the password 「adminmode」
 // (not a secret: anyone may see it; it only prevents turning it on by accident). While it is on,
@@ -35,7 +35,9 @@ test("Debug mode: the password in ゲームの設定 turns it on for this device
   const requested: string[] = [];
   page.on("request", (request) => {
     const url = new URL(request.url());
-    if (url.origin === new URL(baseURL!).origin && ["script", "stylesheet"].includes(request.resourceType())) requested.push(url.pathname);
+    // The game's scripts and stylesheets, and the journeys' packs (plain files it fetches).
+    if (url.origin === new URL(baseURL!).origin && (["script", "stylesheet"].includes(request.resourceType()) || isPackPath(url.pathname)))
+      requested.push(url.pathname);
   });
   await ops.startJourney(page);
   // (The game's own セーブ・ロード has the way into 「オフラインで遊ぶ」; Debug's has none: below.)

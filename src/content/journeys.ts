@@ -1,13 +1,14 @@
-import data from "./generated/content/journeys/catalog.json";
 import type { JourneyCatalog } from "./journey-catalog";
+import { journeyIndex } from "./journey-index";
 import { englishPreview, inEnglish } from "../i18n";
 
 /**
- * The journeys (each journey's manifest.json, in manifest order). content:build checks the catalog against
- * journeyCatalogSchema as it writes it (scripts/content-outputs.ts journeyCatalogOf), and the schema fills nothing in: the
- * game does not check it again (2026-11-29: the title's first file then does without the schemas' code before it shows).
+ * The journeys (each journey's manifest.json, in manifest order), from the list of the journeys the page reads first
+ * (src/content/journey-index.ts). content:build checks the catalog against journeyCatalogSchema as it writes it
+ * (scripts/content-outputs.ts journeyCatalogOf), and the schema fills nothing in: the game does not check it again
+ * (2026-11-29: the title's first file then does without the schemas' code before it shows).
  */
-const catalog = (data as unknown as JourneyCatalog).journeys;
+const catalog = journeyIndex.journeys;
 /**
  * Whether a journey can be played in English (its manifest's `english`): "available" for everyone, "preparing" only on
  * the development server and while Debug mode is on (2026-11-29 user decision; docs/02 「英語版」).
