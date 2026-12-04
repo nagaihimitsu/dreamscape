@@ -932,6 +932,982 @@
     {
       "ja": "ミフマーン・ハーナはモスクとの釣り合いを取るためだけに複製として造られ、本来はムムターズの命日に訪れる客を泊めるためのものだった。",
       "en": "The Mihman Khana was built as a copy only to balance the mosque. It was first meant to house guests who came on Mumtaz's death anniversary."
+    },
+    {
+      "ja": "ベンチの番",
+      "en": "Guard of the Bench"
+    },
+    {
+      "ja": "タージ・マハルの名物ベンチで、求婚の段取りのために「恋人のふり」で場所を取らされる。",
+      "en": "At the famous bench at the Taj Mahal, you are asked to take a spot by pretending to be a couple, for a proposal plan."
+    },
+    {
+      "ja": "ニキル",
+      "en": "Nikhil"
+    },
+    {
+      "ja": "三十枚のスライドで求婚する銀行員",
+      "en": "The bank worker who proposes with thirty slides"
+    },
+    {
+      "ja": "ラクナウの銀行員。三か月前から決めていた求婚の手順を、三十枚のスライドにした。母親には見せたが、恋人本人には一枚も見せていない。",
+      "en": "A bank worker from Lucknow. He turned the steps of the proposal he decided on three months ago into thirty slides. He showed them to his mother, but not one to his girlfriend."
+    },
+    {
+      "ja": "大佐の座り込み",
+      "en": "The Sit-In Colonel"
+    },
+    {
+      "ja": "アーグラ城の八角形の塔で、ツアーを拒んで座り込む退役大佐の「国際監視団」に任命される。",
+      "en": "On the octagonal tower of Agra Fort, you are made a member of the \"international observers\" for a retired colonel who refuses to leave and sits in protest of the tour."
+    },
+    {
+      "ja": "ドゥッガル大佐",
+      "en": "Colonel Duggal"
+    },
+    {
+      "ja": "塔から動かない元陸軍大佐",
+      "en": "Retired army colonel who won't leave the tower"
+    },
+    {
+      "ja": "退役した陸軍大佐。命令される側を四十年やってきた、と言う。抗議の理由は立派に語るが、本当の理由だけは口にしない。",
+      "en": "A retired army colonel. He says he spent forty years being the one who takes orders. He explains his reasons for protest grandly, but he does not say the real one."
+    },
+    {
+      "ja": "署名をください",
+      "en": "Please Sign"
+    },
+    {
+      "ja": "イティマード・ウッダウラ廟で「ベビー・タージ」と口にしたら、元教師に請願書への署名を迫られた。三つの主張のうち、一つだけ盛ってある。",
+      "en": "At Itimad-ud-Daulah's Tomb, you said \"Baby Taj,\" and a former teacher pushes you to sign her petition. Of its three claims, only one is exaggerated."
+    },
+    {
+      "ja": "ヴィムラー先生",
+      "en": "Ms. Vimla"
+    },
+    {
+      "ja": "墓の名誉を回復したい元教師",
+      "en": "The former teacher who wants to restore the tomb's honour"
+    },
+    {
+      "ja": "ヒンディー語の教師を三十八年。この墓が「タージの赤ちゃん」と呼ばれることに怒っている。三年かけて集めた署名は、四十二人分。",
+      "en": "She taught Hindi for thirty-eight years. She is angry that this tomb is called \"the Taj's baby.\" She has collected forty-two signatures over three years."
+    },
+    {
+      "ja": "橋の上の家",
+      "en": "A House on the Bridge"
+    },
+    {
+      "ja": "ファテープル・シークリーの大門の碑文を読んだ建設業者が、石段で崩れ落ちた。午後四時、彼の家の屋根を流すミキサー車が来る。",
+      "en": "A builder who read the inscription on the great gate of Fatehpur Sikri has fallen onto the stone steps. At four in the afternoon, a mixer truck will come to pour the roof of his house."
+    },
+    {
+      "ja": "ムケーシュ",
+      "en": "Mukesh"
+    },
+    {
+      "ja": "自分の家だけ建てられない建設業者",
+      "en": "Builder who can't build only his own house"
+    },
+    {
+      "ja": "人の家を三十年建ててきた。三年前から、息子夫婦と暮らすための自分の家を建てている。決断を他人に任せたがるのは、自分の現場だけだ。",
+      "en": "He has built other people's houses for thirty years. For three years, he has been building his own house, to live with his son and his wife. He wants to leave decisions to others only at his own site."
+    },
+    {
+      "ja": "タージ・マハルで、名物ガイドに「日本の新婚さん」として観客に紹介される。泣ける伝説を崩すたび、本当の話で泣かせてみろと迫られる。",
+      "en": "At the Taj Mahal, a famous guide introduces you to the audience as a \"newlywed couple from Japan.\" Each time you break a tearful legend, he challenges you to make people cry with the true story."
+    },
+    {
+      "ja": "アンワル",
+      "en": "Anwar"
+    },
+    {
+      "ja": "アーグラで一番泣かせるガイド",
+      "en": "The guide who makes people cry the most in Agra"
+    },
+    {
+      "ja": "四十年、タージの物語を語ってきた。本当のことは人を泣かせない、が持論。宿の支配人の叔父で、町じゅうのガイドに顔が利く。",
+      "en": "He has told the story of the Taj for forty years. He believes the truth does not make people cry. He is the uncle of the hotel manager and knows guides all over town."
+    },
+    {
+      "ja": "ペーター",
+      "en": "Petha"
+    },
+    {
+      "ja": "アンワルの詫びの印の砂糖漬け。",
+      "en": "Candied sweets as Anwar's sign of apology."
+    },
+    {
+      "ja": "ハーン",
+      "en": "Haan"
+    },
+    {
+      "ja": "はい",
+      "en": "Yes"
+    },
+    {
+      "ja": "Digital South Asia Library（シカゴ大学）",
+      "en": "Digital South Asia Library (University of Chicago)"
+    },
+    {
+      "ja": "हाँ（hāṁ）の項：間投詞「はい」。",
+      "en": "Entry for हाँ (hāṁ): interjection \"yes.\""
+    },
+    {
+      "ja": "バフー",
+      "en": "Bahu"
+    },
+    {
+      "ja": "息子の妻（嫁）、花嫁",
+      "en": "A son's wife (daughter-in-law); a bride"
+    },
+    {
+      "ja": "बहू（bahū）の項：「息子の妻」「若い妻、花嫁」。",
+      "en": "Entry for बहू (bahū): \"a son's wife\"; \"a young wife, a bride.\""
+    },
+    {
+      "ja": "冬瓜（とうがん）。その砂糖漬けの菓子",
+      "en": "Ash gourd, and the candy made from it"
+    },
+    {
+      "ja": "पेठा（peṭhā）の項：「トウガン（Benincasa cerifera）」「砂糖漬けにしたペーターの切り身」。",
+      "en": "Entry for पेठा (peṭhā): \"ash gourd (Benincasa cerifera)\"; \"candied pieces of petha.\""
+    },
+    {
+      "ja": "タージ・マハルの名物ベンチで、求婚の場所取りを頼まれる。",
+      "en": "At the famous bench at the Taj Mahal, you are asked to hold a spot for a marriage proposal."
+    },
+    {
+      "ja": "指輪は、また今度",
+      "en": "The Ring, Another Time"
+    },
+    {
+      "ja": "恋人が嫌だったのはタージではなく、一度も聞かれなかったこと。指輪は出てこなかった。名物のベンチに座ったのは、ふりの恋人の二人だけ。",
+      "en": "What the girlfriend disliked was not the Taj, but never being asked. No ring came out. Only the two pretend lovers sat on the famous bench."
+    },
+    {
+      "ja": "アーグラ城の塔で、座り込む退役大佐の国際監視団に任命される。",
+      "en": "In a tower of Agra Fort, you are named the international observer of a retired colonel's sit-in."
+    },
+    {
+      "ja": "最前列の解説係",
+      "en": "Front-Row Guide"
+    },
+    {
+      "ja": "座り込みの本当の理由は、言えない車酔い。大佐は見栄を守ったまま、最前列で窓の外の解説を引き受けた。",
+      "en": "The real reason for the sit-in was a car sickness he could not admit. Keeping his pride, the colonel took the front row and explained the view from the window."
+    },
+    {
+      "ja": "「ベビー・タージ」と言ったせいで、元教師に請願書への署名を迫られる。",
+      "en": "Because you said \"Baby Taj,\" a retired teacher presses you to sign her petition."
+    },
+    {
+      "ja": "自分の一文で署名する",
+      "en": "Signing With Your Own Sentence"
+    },
+    {
+      "ja": "盛られた一行には署名しなかった。代わりに書いた短い一文が、請願書の一番上に留められた。",
+      "en": "You did not sign the exaggerated line. The short sentence you wrote instead was pinned at the top of the petition."
+    },
+    {
+      "ja": "大門の碑文を読んで崩れ落ちた建設業者に、人生の決断を迫られる。",
+      "en": "A builder collapses after reading the inscription on the great gate, and pushes you to decide his life for him."
+    },
+    {
+      "ja": "決めてくれなかった人",
+      "en": "The One Who Didn't Decide"
+    },
+    {
+      "ja": "代わりに決めなかったことに、お礼を言われた。四時のミキサー車は予定どおり。二階の奥に、本を読む部屋が増える。",
+      "en": "He thanked you for not deciding for him. The four o'clock cement mixer came as planned. A reading room will be added at the back of the second floor."
+    },
+    {
+      "ja": "名物ガイドに「新婚さん」として観客に紹介される。泣ける伝説の出どころを、古い記録とこの岸の土で確かめる推理クイズ。",
+      "en": "A famous guide introduces you to the crowd as \"newlyweds.\" A reasoning quiz to check where the tearful legend came from, using old records and the soil of this riverbank."
+    },
+    {
+      "ja": "手を受け継いだ人の話",
+      "en": "The Story of Who Inherited the Hand"
+    },
+    {
+      "ja": "新婚ではないと、人前で言えた。ガイドは明日も古い伝説を話す。ただ、終わりに書家の名前と、南門の外の町の話を足すという。",
+      "en": "You could say in public that you are not newlyweds. The guide will tell the old legend again tomorrow. But at the end, he says he will add the calligrapher's name and the story of the town outside the south gate."
+    },
+    {
+      "ja": "タンヴィ",
+      "en": "Tanvi"
+    },
+    {
+      "ja": "ニキルの恋人",
+      "en": "Nikhil's girlfriend"
+    },
+    {
+      "ja": "建物なら、タージが世界一。",
+      "en": "For buildings, the Taj is number one in the world."
+    },
+    {
+      "ja": "伝記は、寝る前に一冊ずつ。",
+      "en": "One biography each night before bed."
+    },
+    {
+      "ja": "青年",
+      "en": "Young man"
+    },
+    {
+      "ja": "ラクナウで、銀行員。",
+      "en": "Banker in Lucknow"
+    },
+    {
+      "ja": "段取りは、スライドで組む。",
+      "en": "I plan things with slides."
+    },
+    {
+      "ja": "汗かきです。",
+      "en": "I sweat a lot."
+    },
+    {
+      "ja": "リヤ",
+      "en": "Riya"
+    },
+    {
+      "ja": "ツアーの添乗員",
+      "en": "Tour guide"
+    },
+    {
+      "ja": "旗を振る仕事。",
+      "en": "My job is waving a flag."
+    },
+    {
+      "ja": "携帯は、いつも二台。",
+      "en": "I always carry two phones."
+    },
+    {
+      "ja": "バスは、定刻に出したい。",
+      "en": "I want the bus to leave on time."
+    },
+    {
+      "ja": "ドゥッガル",
+      "en": "Duggal"
+    },
+    {
+      "ja": "老人",
+      "en": "Old man"
+    },
+    {
+      "ja": "退役陸軍大佐。",
+      "en": "Retired army colonel."
+    },
+    {
+      "ja": "鳥打ち帽は、四十年もの。",
+      "en": "My flat cap is forty years old."
+    },
+    {
+      "ja": "座る場所には、こだわる。",
+      "en": "I care about where I sit."
+    },
+    {
+      "ja": "調べるのは、速い方。",
+      "en": "I'm fast at looking things up."
+    },
+    {
+      "ja": "ツアーは、学割で参加。",
+      "en": "I joined the tour with the student discount."
+    },
+    {
+      "ja": "ジャグディープ",
+      "en": "Jagdeep"
+    },
+    {
+      "ja": "男",
+      "en": "Man"
+    },
+    {
+      "ja": "結婚前の二人を撮る写真家",
+      "en": "Photographer who shoots couples before their wedding"
+    },
+    {
+      "ja": "結婚前の二人を撮ってます。",
+      "en": "I shoot couples before their weddings."
+    },
+    {
+      "ja": "反射板が相棒。",
+      "en": "My partner is the reflector."
+    },
+    {
+      "ja": "遅刻には、もう慣れた。",
+      "en": "I'm used to people being late."
+    },
+    {
+      "ja": "花嫁になる人",
+      "en": "Bride-to-be"
+    },
+    {
+      "ja": "プネーから。式は半年後。",
+      "en": "From Pune. The wedding is in six months."
+    },
+    {
+      "ja": "背景は、自分たちで選ぶ。",
+      "en": "We choose the background ourselves."
+    },
+    {
+      "ja": "グルミート",
+      "en": "Gurmeet"
+    },
+    {
+      "ja": "ハルバンスの息子",
+      "en": "Harbans's son"
+    },
+    {
+      "ja": "カナダのブランプトンから。",
+      "en": "From Brampton, Canada."
+    },
+    {
+      "ja": "トラックの会社をやってます。",
+      "en": "I run a trucking company."
+    },
+    {
+      "ja": "鼻と肩幅は、親父ゆずり。",
+      "en": "The nose and shoulders are from my dad."
+    },
+    {
+      "ja": "アーグラ一のガイド（甥いわく）。",
+      "en": "The best guide in Agra (says his nephew)."
+    },
+    {
+      "ja": "ガイドして、四十年。",
+      "en": "Forty years as a guide."
+    },
+    {
+      "ja": "泣かない客は、帰さない。",
+      "en": "No customer goes home without crying."
+    },
+    {
+      "ja": "サミール",
+      "en": "Samir"
+    },
+    {
+      "ja": "宿の若い支配人",
+      "en": "Young hotel manager"
+    },
+    {
+      "ja": "南門近くの宿の、支配人です。",
+      "en": "I'm the manager of a hotel near the South Gate."
+    },
+    {
+      "ja": "白鳥のタオル、折れます。",
+      "en": "I can fold a swan towel."
+    },
+    {
+      "ja": "叔父は、アーグラ一のガイド。",
+      "en": "My uncle is the best guide in Agra."
+    },
+    {
+      "ja": "ヴィムラー",
+      "en": "Vimla"
+    },
+    {
+      "ja": "女性",
+      "en": "Woman"
+    },
+    {
+      "ja": "ヒンディー語の教師を、三十八年。",
+      "en": "Thirty-eight years teaching Hindi."
+    },
+    {
+      "ja": "ある墓の名誉回復をしています。",
+      "en": "I'm clearing the name of a certain tomb."
+    },
+    {
+      "ja": "発音には、うるさいです。",
+      "en": "I'm strict about pronunciation."
+    },
+    {
+      "ja": "建設業、三十年。",
+      "en": "Thirty years in construction."
+    },
+    {
+      "ja": "人の家は、たくさん建てた。",
+      "en": "I've built many people's houses."
+    },
+    {
+      "ja": "自分の家は、ただいま建設中。",
+      "en": "My own house is under construction now."
+    },
+    {
+      "ja": "父親",
+      "en": "Father"
+    },
+    {
+      "ja": "家族でピクニック中。",
+      "en": "Family picnic."
+    },
+    {
+      "ja": "歴史は、映画で覚えた派。",
+      "en": "I learned history from movies."
+    },
+    {
+      "ja": "娘",
+      "en": "Daughter"
+    },
+    {
+      "ja": "パパの説明を、訂正する係。",
+      "en": "I correct Dad's explanations."
+    },
+    {
+      "ja": "根拠は、携帯に。",
+      "en": "The proof is on my phone."
+    },
+    {
+      "ja": "ソニア",
+      "en": "Sonia"
+    },
+    {
+      "ja": "女の子",
+      "en": "Girl"
+    },
+    {
+      "ja": "空き地のキャプテン",
+      "en": "Captain of the empty lot"
+    },
+    {
+      "ja": "空き地のキャプテン、十二歳。",
+      "en": "Captain of the empty lot, twelve years old."
+    },
+    {
+      "ja": "目標は、州のチーム。",
+      "en": "My goal is the state team."
+    },
+    {
+      "ja": "本物のバット、貯金中。",
+      "en": "Saving up for a real bat."
+    },
+    {
+      "ja": "茶屋の主人",
+      "en": "Tea stall owner"
+    },
+    {
+      "ja": "ラーム・バーグの向かいの茶屋。",
+      "en": "The tea stall across from Ram Bagh."
+    },
+    {
+      "ja": "噂は、麺より早く茹で上がる。",
+      "en": "Rumors boil faster than noodles."
+    },
+    {
+      "ja": "ヴィノード",
+      "en": "Vinod"
+    },
+    {
+      "ja": "ツアーの運転手",
+      "en": "Tour driver"
+    },
+    {
+      "ja": "運転手。ガイドではありません。",
+      "en": "I'm a driver. Not a guide."
+    },
+    {
+      "ja": "白い車で、シークリーまで。",
+      "en": "White car, all the way to Sikri."
+    },
+    {
+      "ja": "字は、娘の方がきれい。",
+      "en": "My daughter's handwriting is nicer than mine."
+    },
+    {
+      "ja": "ヴィノードの母",
+      "en": "Vinod's mother"
+    },
+    {
+      "ja": "シークリーの下の町に住む、ヴィノードの母。息子の車のバックミラーに下げるレモンと青唐辛子を、戸口で糸に通していた。",
+      "en": "Vinod's mother, who lives in the town below Sikri. At her door, she was threading a lemon and green chilies onto string to hang from her son's car mirror."
+    },
+    {
+      "ja": "ルクサーナ",
+      "en": "Rukhsana"
+    },
+    {
+      "ja": "シークリーのガイド",
+      "en": "Guide at Sikri"
+    },
+    {
+      "ja": "シークリーに住む、政府の許可を受けたガイド。サミールの叔父アンワルに仕事を仕込まれ、先生の決まりを書いた厚紙を、首の札の後ろに入れている。",
+      "en": "A government-licensed guide who lives in Sikri. Samir's uncle Anwar trained her, and she keeps a card with her teacher's rules behind her neck badge."
+    },
+    {
+      "ja": "パドマ",
+      "en": "Padma"
+    },
+    {
+      "ja": "乗り合いの客",
+      "en": "Shared-car passenger"
+    },
+    {
+      "ja": "チェンナイから来た、結婚四十年目の旅人。夫のスンダルと、新婚旅行と同じ道を同じ順番で回っている。シークリーでなくした赤いサンダルの話を、四十年続けている。",
+      "en": "A traveler from Chennai in her fortieth year of marriage. With her husband Sundar, she is going around the same route in the same order as their honeymoon. For forty years she has been telling the story of the red sandal she lost at Sikri."
+    },
+    {
+      "ja": "スンダル",
+      "en": "Sundar"
+    },
+    {
+      "ja": "パドマの夫",
+      "en": "Padma's husband"
+    },
+    {
+      "ja": "パドマの夫。四十年前、シークリーで妻のサンダルをなくしたのではなく、妻が預けた場所を間違えたのだと、今も言い張っている。",
+      "en": "Padma's husband. He still insists that forty years ago at Sikri he did not lose his wife's sandal—she left it in the wrong place."
+    },
+    {
+      "ja": "番人",
+      "en": "Guard"
+    },
+    {
+      "ja": "シカンドラの番人。",
+      "en": "Guard at Sikandra."
+    },
+    {
+      "ja": "猿とは、交渉で。",
+      "en": "I deal with the monkeys by negotiating."
+    },
+    {
+      "ja": "ツアーの客",
+      "en": "Tour visitor"
+    },
+    {
+      "ja": "ツアーで、アーグラ城。",
+      "en": "On a tour, Agra Fort."
+    },
+    {
+      "ja": "聞いた話は、すぐ言いたい。",
+      "en": "When I hear a story, I want to tell it right away."
+    },
+    {
+      "ja": "ラフィーク",
+      "en": "Rafiq"
+    },
+    {
+      "ja": "金糸刺繍の職人",
+      "en": "Gold-thread embroidery craftsman"
+    },
+    {
+      "ja": "路地の店先で、木の枠に張った布に金や銀の糸を刺す職人。何日かかったかは言えても、値段は言えない。値札は奥さんの字。",
+      "en": "A craftsman at his shop front in the lane, who stitches gold and silver thread onto cloth stretched on a wooden frame. He can say how many days it took, but he can't say the price. The price tag is in his wife's handwriting."
+    },
+    {
+      "ja": "塀を越えたらアウト",
+      "en": "Over the Wall Is Out"
+    },
+    {
+      "ja": "庭の塀の外の空き地で、村の子どもたちのクリケットに、一人足りないと呼ばれる。",
+      "en": "In an empty lot outside the garden wall, village kids call you in for cricket because they are one short."
+    },
+    {
+      "ja": "タージを背に、投げる方",
+      "en": "With the Taj Behind You, Bowling"
+    },
+    {
+      "ja": "タージ・マハルの見える空き地で、村の子どもたちとクリケットをした。{heroine_name}は投げる方を選び、十二歳のキャプテンには、しっかり写真代を請求された。",
+      "en": "In an empty lot with a view of the Taj Mahal, you played cricket with village kids. {heroine_name} chose to bowl, and the twelve-year-old captain firmly charged you a fee for the photo."
+    },
+    {
+      "ja": "猿との取引",
+      "en": "A Deal With a Monkey"
+    },
+    {
+      "ja": "ブラックバックのいる廟の庭で、猿に持ち物を盗まれる。字の読めなかった皇帝の墓の前で、案内のページを読み上げる係になる。",
+      "en": "In a tomb garden with blackbuck, a monkey steals your things. In front of the grave of an emperor who could not read, you become the one who reads the guide pages aloud."
+    },
+    {
+      "ja": "鹿と猿が主人の庭",
+      "en": "A Garden Ruled by Deer and Monkeys"
+    },
+    {
+      "ja": "皇帝の墓の庭で、猿に持ち物を狙われ、ブラックバックに見張られた。字の読めなかった皇帝の代わりに、案内のページを声に出して読んだ。",
+      "en": "In the garden of an emperor's tomb, monkeys went after your things and blackbuck kept watch. In place of the emperor who could not read, you read the guide pages out loud."
+    },
+    {
+      "ja": "皇帝の不満リスト",
+      "en": "The Emperor's List of Complaints"
+    },
+    {
+      "ja": "インドへの文句を書き残した初代皇帝の庭で、二人もインドの不満リストを作る。",
+      "en": "In the garden of the first emperor, who wrote down his complaints about India, you two make a list of complaints about India too."
+    },
+    {
+      "ja": "不満リストの裏側",
+      "en": "The Other Side of the List"
+    },
+    {
+      "ja": "初代皇帝にならって、インドの不満リストを作った。裏返すと、帰ったら恋しくなるもののリストになっていた。",
+      "en": "Following the first emperor, you made a list of complaints about India. Turned over, it was a list of things you will miss when you go home."
+    },
+    {
+      "ja": "代役の二人",
+      "en": "The Two Stand-Ins"
+    },
+    {
+      "ja": "遅れてくるカップルの代わりに、写真家の試し撮りの代役になる。膝をつくポーズまで。",
+      "en": "You stand in for a late couple at a photographer's test shoot. Even a kneeling pose."
+    },
+    {
+      "ja": "少しだけ残る色",
+      "en": "A Little Color Left"
+    },
+    {
+      "ja": "色のタイルが少しだけ残る墓廟で、写真家の試し撮りの代役を務めた。本物の二人の「ハーン（はい）」は、柱の陰まで聞こえた。",
+      "en": "In a tomb where a little of the colored tile remains, you stood in for the photographer's test shoot. The real couple's \"haan (yes)\" could be heard even from behind the pillar."
+    },
+    {
+      "ja": "本当の名前",
+      "en": "A Real Name"
+    },
+    {
+      "ja": "死んだ後に付いた名前で、今も呼ばれる妃の墓を歩く。",
+      "en": "You walk through the tomb of a queen who is still called by a name given after her death."
+    },
+    {
+      "ja": "呼び方の話",
+      "en": "About What You Call Each Other"
+    },
+    {
+      "ja": "死んだ後に付いた名前で呼ばれてきた妃の墓を歩いた。帰り道、二人がお互いをどう呼ぶかの話になった。",
+      "en": "You walked through the tomb of a queen who has been called by a name given after her death. On the way back, you talked about what the two of you call each other."
+    },
+    {
+      "ja": "寒い国へは、夏だけ",
+      "en": "To the Cold Country, Only in Summer"
+    },
+    {
+      "ja": "幹線道路沿いの古い貯水池で、カナダへ来いという息子と、行かないという父。二人のあいだで、彼女に伝言役が回ってくる。",
+      "en": "At an old reservoir by the highway, a son says \"Come to Canada\" and his father says \"I won't go.\" She is made the messenger between them."
+    },
+    {
+      "ja": "自分の口で",
+      "en": "In His Own Words"
+    },
+    {
+      "ja": "古い貯水池のそばで、カナダへ来いという息子と、行かないという父に会った。{heroine_name}は伝言を運ばなかった。寒い国へは、夏だけなら行くらしい。",
+      "en": "By an old reservoir, you met a son who says \"Come to Canada\" and a father who says he won't go. {heroine_name} did not carry the message. It seems he will go to the cold country, but only in summer."
+    },
+    {
+      "ja": "アーグラの宿の屋上で、夜。言いかけている顔を、彼女は見逃さない。「先に、聞かせて」",
+      "en": "At night on the roof of the hotel in Agra. She doesn't miss the look of someone about to say something. \"You first. Tell me.\""
+    },
+    {
+      "ja": "「待って」と言われた後の屋上。返事の話はしない。チャイが冷めるまで、いつもの、どうでもいい話をする。",
+      "en": "On the roof after she said \"Wait.\" You don't talk about the answer. Until the chai gets cold, you talk about the usual, silly things."
+    },
+    {
+      "ja": "ヤムナー川をはさんでタージ・マハルの向かいにある庭園。",
+      "en": "A garden across the Yamuna river from the Taj Mahal."
+    },
+    {
+      "ja": "庭園はタージとヤムナー川を挟んで正面に対応する。",
+      "en": "The garden faces the Taj straight across the Yamuna river."
+    },
+    {
+      "ja": "皇帝アクバル自身が着工し、息子ジャハーンギールが完成させた墓廟。",
+      "en": "A tomb that Emperor Akbar himself began and his son Jahangir finished."
+    },
+    {
+      "ja": "アクバルが墓の建設を始め、息子ジャハーンギールが完成させた。",
+      "en": "Akbar began building the tomb, and his son Jahangir completed it."
+    },
+    {
+      "ja": "アクバル廟の庭では、ブラックバックが草を食む。",
+      "en": "In the garden of Akbar's tomb, blackbuck graze on the grass."
+    },
+    {
+      "ja": "アクバルは文字を読めなかったと伝えられ、本を人に読み上げさせ、写本を集めた。記事によれば、『アーイーニ・アクバリー』に、毎晩本を読み上げさせたとある（原典は開いていない）。",
+      "en": "Akbar is said to have been unable to read, and had books read to him and collected manuscripts. According to an article, the Ain-i-Akbari says he had books read aloud every night (the original was not opened)."
+    },
+    {
+      "ja": "アクバルは自分では読み書きができなかった。記事はアブル・ファズルの文として、経験のある者が毎日本を持ってきて読み上げ、アクバルは初めから終わりまで聞いた、と引く（出典の書名は記事になく、原典は開いていない）。",
+      "en": "Akbar could not read or write himself. The article quotes a sentence by Abu'l-Fazl saying that an experienced person brought a book every day and read it aloud, and Akbar listened from beginning to end (the article does not give the title of the source, and the original was not opened)."
+    },
+    {
+      "ja": "ヴリンダーヴァンの猿は、眼鏡を盗んで果物の飲み物と交換することで知られる。",
+      "en": "The monkeys of Vrindavan are known for stealing glasses and trading them for fruit drinks."
+    },
+    {
+      "ja": "ミッティの香油は、焼いた土の匂いを閉じこめた、雨の匂いの香油。",
+      "en": "Mitti attar is a perfume oil that holds the smell of baked earth, the smell of rain."
+    },
+    {
+      "ja": "バーブル期に造営された、インドに残る初期ムガル庭園の一つ。",
+      "en": "One of the early Mughal gardens remaining in India, laid out in the time of Babur."
+    },
+    {
+      "ja": "バーブルが1528年頃に造営した早期のムガル式庭園。",
+      "en": "An early Mughal-style garden laid out by Babur around 1528."
+    },
+    {
+      "ja": "ラーム・バーグは最古のムガル庭園の一つで、バーブルが造らせたと伝えられる。",
+      "en": "Ram Bagh is said to be one of the oldest Mughal gardens, made by order of Babur."
+    },
+    {
+      "ja": "バーブルは自伝に、この国にないもの（良い馬・肉・ぶどう・メロン・氷・パン・風呂・学校・ろうそく）を書き、雨の季節は褒めた。いったんこの庭に葬られ、のちにカーブルへ運ばれた。",
+      "en": "In his memoirs, Babur wrote about things this country does not have (good horses, meat, grapes, melons, ice, bread, baths, schools, candles) and praised the rainy season. He was first buried in this garden and later moved to Kabul."
+    },
+    {
+      "ja": "バーブルは、カーブルから届いたメロンを切って泣いたと手紙に書いている。",
+      "en": "Babur wrote in a letter that he cut a melon that came from Kabul and cried."
+    },
+    {
+      "ja": "詩人・高官アフザル・ハーンの墓廟。ペルシア式釉薬タイルに特色がある。",
+      "en": "The tomb of a poet and high official, Afzal Khan. It is known for its Persian-style glazed tiles."
+    },
+    {
+      "ja": "シャー・ジャハーンの重臣で学者・詩人のアフザル・ハーンの廟。",
+      "en": "The tomb of Afzal Khan, a scholar and poet and a trusted minister of Shah Jahan."
+    },
+    {
+      "ja": "チーニー・カ・ラウザーは、シャー・ジャハーンの宰相で学者・詩人のアフザル・ハーン・シーラーズィーの墓で、釉薬のタイルで覆われていた。",
+      "en": "Chini ka Rauza is the tomb of Afzal Khan Shirazi, a scholar, poet, and prime minister of Shah Jahan, and it was covered with glazed tiles."
+    },
+    {
+      "ja": "アクバルの王妃、ジャハーンギールの母とされる女性の墓廟。",
+      "en": "The tomb of a woman who was a queen of Akbar and is said to be the mother of Jahangir."
+    },
+    {
+      "ja": "マリアム・ウッザマーニーはジャハーンギールの母とされる。",
+      "en": "Mariam-uz-Zamani is said to be the mother of Jahangir."
+    },
+    {
+      "ja": "マリアム・ウッザマーニーはアンベールの王の娘で、アクバルの跡継ぎを産み称号を受けた。墓廟はイギリス時代に政府の印刷所として使われた。",
+      "en": "Mariam-uz-Zamani was the daughter of the king of Amber. She gave birth to Akbar's heir and received a title. In British times, her tomb was used as a government printing office."
+    },
+    {
+      "ja": "「ジョーダー・バーイー」という呼び名は、後の時代に広まったものと考えられている。",
+      "en": "The name \"Jodha Bai\" is thought to have become common in a later period."
+    },
+    {
+      "ja": "「バフー（bahu）」は、息子の妻（嫁）・花嫁を指す言葉。",
+      "en": "\"Bahu\" is a word for a son's wife (daughter-in-law) or a bride."
+    },
+    {
+      "ja": "シク教第9代グルの逸話と17世紀の水槽に関わる礼拝所。",
+      "en": "A house of worship linked to a story of the ninth Sikh Guru and a 17th-century water tank."
+    },
+    {
+      "ja": "17世紀の貯水施設と彫刻砂岩の塔が境内に残る。",
+      "en": "A 17th-century water tank and towers of carved sandstone remain in the grounds."
+    },
+    {
+      "ja": "グル・カ・タールは1610年に造られた雨水の貯水池で、十二本あった塔のうち八本が残る。",
+      "en": "Guru ka Taal is a rainwater reservoir built in 1610. Of the twelve towers, eight remain."
+    },
+    {
+      "ja": "九代目のグル、テーグ・バハードゥルがここで自ら捕らえられに出たと伝えられる。",
+      "en": "It is said that the ninth Guru, Tegh Bahadur, gave himself up to be arrested here."
+    },
+    {
+      "ja": "「HORN OK PLEASE」は、インドのトラック・バス・タクシーなどの商用車によく描かれている言葉。",
+      "en": "\"HORN OK PLEASE\" is a phrase often painted on commercial vehicles in India, such as trucks, buses and taxis."
+    },
+    {
+      "ja": "「OK」の由来には、追い越すときの合図、戦時中の灯油の注意書き、洗剤の広告など、いくつもの説があり、どれが本当かは決まっていない。",
+      "en": "There are many theories about where \"OK\" came from, such as a signal for overtaking, a warning label for wartime kerosene, or a detergent advertisement. Which one is true has not been decided."
+    },
+    {
+      "ja": "レモンと青唐辛子を交互に糸に通したお守りは、トラックの下や車のバックミラー、家の入口に下げられ、悪い目（ナザル）よけとされる（2021年の聞き取りの記録）。",
+      "en": "A charm of lemon and green chilli strung alternately on a thread is hung under trucks, on car rear-view mirrors and at house entrances. It is said to keep away the evil eye (nazar) (from a 2021 interview record)."
+    },
+    {
+      "ja": "ファテープル・シークリーはアーグラ県の町で、2011年の国勢調査の人口は32,905人。",
+      "en": "Fatehpur Sikri is a town in Agra district. Its population in the 2011 census was 32,905."
+    },
+    {
+      "ja": "無許可のガイド（地元で「ラプカ」と呼ばれる）が、アーグラの名所の駐車場やファテープル・シークリーに多く集まっていると報じられた（2024年2月）。",
+      "en": "Unlicensed guides (called \"lapka\" locally) were reported to gather in large numbers at car parks at Agra's sights and at Fatehpur Sikri (February 2024)."
+    },
+    {
+      "ja": "Mumbai tourist exposes fraudulent tour guides at Fatehpur Sikri in Agra（見出しの一部）",
+      "en": "Mumbai tourist exposes fraudulent tour guides at Fatehpur Sikri in Agra (part of the headline)"
+    },
+    {
+      "ja": "2025年12月、ファテープル・シークリーで、ガイドを名乗る二人が入場料を偽って観光客から多く取ったとして、警察に逮捕されたと報じられた（観光客の側の話）。",
+      "en": "In December 2025, it was reported that two men who called themselves guides were arrested by police at Fatehpur Sikri for charging a tourist more than the real entry fee (the tourist's account)."
+    },
+    {
+      "ja": "アクバルは1585年、パンジャーブへの遠征に出るときにファテープル・シークリーを離れた。",
+      "en": "Akbar left Fatehpur Sikri in 1585 when he went on a campaign to the Punjab."
+    },
+    {
+      "ja": "アクバルには1569年まで跡継ぎがなく、聖者のシャイフ・サリームが誕生を予言した。皇子（のちのジャハーンギール）はシークリーの村で生まれた。",
+      "en": "Akbar had no heir until 1569, and the saint Shaikh Salim predicted the birth. The prince (later Jahangir) was born in the village of Sikri."
+    },
+    {
+      "ja": "サリーム・チシュティの墓には、子どもを望む女性が、格子（ジャーリー）に糸を結びに来る。",
+      "en": "Women who want a child come to Salim Chishti's tomb and tie threads to the lattice screen (jali)."
+    },
+    {
+      "ja": "youngintach.org（発行者の記載なし）",
+      "en": "youngintach.org (no publisher listed)"
+    },
+    {
+      "ja": "伝説では、この聖者の墓で祈った人の願いがかなうとされ、廟の大理石の窓に糸を結ぶ習わしがよく知られている。",
+      "en": "According to legend, a person who prays at this saint's tomb has their wish granted, and the custom of tying threads to the marble windows of the shrine is well known."
+    },
+    {
+      "ja": "配車会社の旅行案内（記事の日付は2026年11月10日）では、モスクでは靴を脱いで置いていき、中庭の石は春から先はとても熱くなる。",
+      "en": "A ride-hailing company's travel guide (article dated 10 November 2026) says you take off your shoes and leave them at the mosque, and the stones of the courtyard get very hot from spring on."
+    },
+    {
+      "ja": "旅行記（2019年9月更新）では、モスクの一角に入る前に靴を脱ぐ必要があり、決まった靴置き場はなく、座っている人たちが少しのお金で靴を見ていてくれた。",
+      "en": "A travel diary (updated September 2019) says you must take off your shoes before entering part of the mosque. There was no fixed shoe stand, and people sitting there looked after the shoes for a little money."
+    },
+    {
+      "ja": "配車会社の案内では、ファテープル・シークリーのガイドは観光省の許可を持つ地域ガイド（Regional Level Tourist Guide）で、許可の証を予約の確認のときに送るとある。",
+      "en": "A ride-hailing company's page says the guides at Fatehpur Sikri are regional guides licensed by the Ministry of Tourism (Regional Level Tourist Guide), and that proof of the licence is sent when the booking is confirmed."
+    },
+    {
+      "ja": "Jodha Bai Mahal（版 1365598923）",
+      "en": "Jodha Bai Mahal (version 1365598923)"
+    },
+    {
+      "ja": "ファテープル・シークリーで最も大きな宮殿で、赤い砂岩で造られ、白鳥・象・オウムなどの模様が彫られている。",
+      "en": "It is the biggest palace in Fatehpur Sikri. It is built of red sandstone and carved with patterns such as swans, elephants and parrots."
+    },
+    {
+      "ja": "宮殿の中の寺院とトゥルシー（聖なるバジル）の台は、ヒンドゥーの女性が住んでいたしるしとされる。「ジョード・バーイーの宮殿」という呼び名は正しくないとされる。",
+      "en": "The temple and the tulsi (holy basil) platform inside the palace are said to show that a Hindu woman lived there. The name \"Jodha Bai's palace\" is said to be wrong."
+    },
+    {
+      "ja": "ファテープル・シークリーの後宮の建物の多くは、誰の住まいだったかが推測で、住む人は建物を分け合っていた。ジョーダー・バーイーの家の飾りのある壁龕は、祈りに使われたのかもしれない。",
+      "en": "For many buildings in the women's quarters at Fatehpur Sikri, who lived there is a guess, and the residents shared the buildings. The decorated niches in Jodha Bai's house may have been used for prayer."
+    },
+    {
+      "ja": "Mariam-uz-Zamani（版 1380057125）",
+      "en": "Mariam-uz-Zamani (version 1380057125)"
+    },
+    {
+      "ja": "アンベールの王バールマルの娘で、1562年、サーンバルのアクバルの陣で結婚した。ムガル帝国とアンベールの政治的な同盟の一部だった。結婚の後も、宮殿の中でヒンドゥーの信仰と儀式を続けることを許された。",
+      "en": "She was the daughter of Bharmal, the king of Amber, and married Akbar in 1562 at his camp in Sambhar. She was part of a political alliance between the Mughal empire and Amber. Even after the marriage, she was allowed to keep her Hindu faith and rituals inside the palace."
+    },
+    {
+      "ja": "「ジョーダー・バーイー」という呼び名は、同時代のムガルの年代記には出てこない誤りとされ、19世紀のジェームズ・トッドの著作にさかのぼるとされる。皇子サリーム（のちのジャハーンギール）が生まれた後、「時代のマリアム」を意味する称号を受けた。",
+      "en": "The name \"Jodha Bai\" does not appear in Mughal chronicles of her time. It is said to be a mistake that goes back to the work of James Tod in the 19th century. After Prince Salim (later Jahangir) was born, she received a title meaning \"Mariam of the Age.\""
+    },
+    {
+      "ja": "自分の名で勅令（ファルマーン）を出す権限を持った。船を持ち、メッカへの巡礼者を運び、絹や香辛料を商った。1613年9月、巡礼船ラヒーミー号がポルトガルに奪われると、ジャハーンギールは主な港の海上交易を止め、ポルトガルの町ダマンを囲ませた。",
+      "en": "She had the power to issue royal orders (farmans) in her own name. She owned ships, carried pilgrims to Mecca, and traded silk and spices. In September 1613, when the pilgrim ship Rahimi was taken by the Portuguese, Jahangir stopped sea trade at the main ports and had the Portuguese town of Daman besieged."
+    },
+    {
+      "ja": "Jodhaa Akbar（版 1376672435）",
+      "en": "Jodhaa Akbar (version 1376672435)"
+    },
+    {
+      "ja": "2008年の映画『ジョーダー・アクバル』は、政治的な結婚から始まり、姫が信仰を続けることと祠を願い、刺客に傷を負った皇帝を看病して愛が育つ筋。物語の多くは創作で、「ジョーダー」という名も争われている。",
+      "en": "The 2008 film Jodhaa Akbar begins with a political marriage. The princess hopes to keep her faith and have a shrine, and love grows as she nurses the emperor, who is hurt by an assassin. Much of the story is invented, and even the name \"Jodhaa\" is disputed."
+    },
+    {
+      "ja": "配車会社の旅行案内（記事の日付は2026年11月10日）では、モスクでは靴を脱いで置いていく。",
+      "en": "A ride-hailing company's travel guide (article dated 10 November 2026) says you take off your shoes and leave them at the mosque."
+    },
+    {
+      "ja": "Incredible India（インド政府観光省）",
+      "en": "Incredible India (Ministry of Tourism, Government of India)"
+    },
+    {
+      "ja": "アーグラでは、金属の糸で刺す刺繍ザルドージーに出会える。かつては王と王妃の衣装のためのものだったが、今はレヘンガやサリー、靴などにも使われる。店の主人ラフィークとその奥さんは、物語のために作った人物。",
+      "en": "In Agra, you can see zardozi, an embroidery done with metal thread. It was once made for the clothes of kings and queens, but today it is also used on lehengas, saris and shoes. The shop owner Rafiq and his wife are characters made for the story."
+    },
+    {
+      "ja": "ザルドージーは、金や銀の糸と宝石・半貴石で布を飾る金属の刺繍。技はムガル時代のインドにさかのぼり、皇帝や貴族に好まれた。",
+      "en": "Zardozi is metal embroidery that decorates cloth with gold and silver thread and with gems and semi-precious stones. The craft goes back to Mughal India and was loved by emperors and nobles."
+    },
+    {
+      "ja": "ザルドージーの名は、ペルシャ語の zar（金）と dozi（縫うこと）から。今の職人は、金や銀の色をかけた銅の針金と絹糸を組み合わせて使う。アーグラは、ザルドージーの小さな中心地の一つに挙げられている。",
+      "en": "The name zardozi comes from the Persian words zar (gold) and dozi (sewing). Today's craftsmen use copper wire plated in gold or silver colour together with silk thread. Agra is listed as one of the small centres of zardozi."
+    },
+    {
+      "ja": "刺繍する布は「アッダ」と呼ぶ木の枠に張って、ぴんと伸ばす。職人は両手を使い、布の下で糸を導き、布の上で図柄を作る。昔は本物の金と銀の針金が使われたが、今は安い代用品に代わった。",
+      "en": "The cloth to be embroidered is stretched tight on a wooden frame called an \"adda.\" The craftsman uses both hands, guiding the thread under the cloth and making the pattern on top. In the past, real gold and silver wire was used, but today it has been replaced by cheaper substitutes."
+    },
+    {
+      "ja": "バナーラスの錦織とサリーは、金や銀の金属の糸を布に織り込んで模様を作る（デリーのサリーの銀の花は、織り込み）。",
+      "en": "Banaras brocades and saris make patterns by weaving gold or silver metal thread into the cloth (the silver flowers of the Delhi sari are woven in)."
+    },
+    {
+      "ja": "ザルドージーは、職人が金や銀の糸で布に図柄を縫い付ける刺繍（アーグラの服の花は、上から縫ったもの）。日数や値段、最初に縫った花の話は、物語のための設定。",
+      "en": "Zardozi is embroidery in which the craftsman sews patterns onto cloth with gold or silver thread (the flowers on the clothes in Agra are sewn on top). The number of days, the price and the story of the first flower sewn are settings made for the story."
+    },
+    {
+      "ja": "金糸刺繍の店",
+      "en": "Gold thread embroidery shop"
+    },
+    {
+      "ja": "大通りから路地へ入った、ザルドージー（金や銀の糸の刺繍）の店。店先で、職人が木の枠に張った布に針を刺している。",
+      "en": "A zardozi (gold and silver thread embroidery) shop, down a lane off the main street. In front of the shop, a craftsman pushes a needle through cloth stretched on a wooden frame."
+    },
+    {
+      "ja": "あの人、さっきから一度も顔を上げないね。針の音しか聞こえない",
+      "en": "That person hasn't looked up once. All I can hear is the needle."
+    },
+    {
+      "ja": "白い墓廟へ続く水路の途中に、記念写真の列ができる大理石のベンチがある。",
+      "en": "On the way along the water channel to the white tomb, there is a marble bench where a line forms for souvenir photos."
+    },
+    {
+      "ja": "赤い城壁の奥に、遠くタージを望む八角形の塔。ツアーの一行から、一人だけ動かない老人がいる。",
+      "en": "Behind the red walls is an octagonal tower with a view of the Taj in the distance. In a tour group, there is one old man who does not move."
+    },
+    {
+      "ja": "川向こうの静かな岸に建つ、色の石をはめ込んだ白い墓廟。木陰に、請願書を抱えた元教師がいる。",
+      "en": "A white tomb with colored stones set into it, standing on the quiet bank across the river. In the shade of a tree is a former teacher holding a petition."
+    },
+    {
+      "ja": "尾根の上に残る赤い石の都。巨大な門の石段で、碑文を読んだ男が崩れ落ちている。",
+      "en": "A red stone city left on a ridge. On the stone steps of the huge gate, a man who read the inscription has collapsed."
+    },
+    {
+      "ja": "いちばん古い記録・タヴェルニエ",
+      "en": "The oldest record: Tavernier"
+    },
+    {
+      "ja": "1665年にアーグラを訪れたフランスの宝石商タヴェルニエは、旅行記にこう書いた。「シャー・ジャハーンは川の向こう岸に自分の墓を建て始めたが、息子たちとの戦いで計画は途切れ、今のアウラングゼーブ帝は完成させる気がない」。黒い墓の話は、この一文が出どころとされる。ただ、この記録には「黒い」という言葉がない。",
+      "en": "Tavernier, a French jeweler who visited Agra in 1665, wrote this in his travel book. “Shah Jahan began to build his own tomb on the other side of the river, but the plan was cut off by the war with his sons, and the present emperor, Aurangzeb, does not intend to finish it.” The story of the black tomb is said to come from this one sentence. But this record does not have the word \"black.\""
+    },
+    {
+      "ja": "タヴェルニエの旅行記（第1部第7章）は、シャー・ジャハーンが川の向こう岸に自分の墓を建て始めたが、息子たちとの戦いで中断し、アウラングゼーブは完成させる気がないと書く。この箇所に、墓が黒いという記述はない。",
+      "en": "Tavernier's travel book (Part 1, Chapter 7) says that Shah Jahan began to build his own tomb on the other side of the river, that it was stopped by the war with his sons, and that Aurangzeb does not intend to finish it. This passage does not say that the tomb is black."
+    },
+    {
+      "ja": "この岸の土・メヘターブ・バーグの調査",
+      "en": "The soil on this bank: the Mehtab Bagh survey"
+    },
+    {
+      "ja": "タージの対岸のメヘターブ・バーグ（月光の庭）を、インド考古調査局と米国スミソニアンが七年かけて調べた。出てきたのは墓の土台ではなく、一段高い八角形の池を持つ庭だった。調査は、タージとその水に映る姿を眺めるための庭だった可能性が高いとし、黒大理石の墓の予定地という俗説を退けた。",
+      "en": "The Archaeological Survey of India and the Smithsonian in the USA spent seven years studying Mehtab Bagh (the Moonlight Garden) across from the Taj. What they found was not the foundation of a tomb but a garden with a raised octagonal pool. The survey said it was very likely a garden for viewing the Taj and its reflection in the water, and rejected the popular story that it was the planned site of a black marble tomb."
+    },
+    {
+      "ja": "インド考古調査局と共同の七年間の調査は、庭がタージとその八角形の池に映る姿を眺めるために設計された可能性が高いとし、シャー・ジャハーンの黒大理石の墓のための場所という俗説を退けた。",
+      "en": "The seven-year survey with the Archaeological Survey of India said the garden was very likely designed for viewing the Taj and its reflection in its octagonal pool, and rejected the popular story that it was the site for Shah Jahan's black marble tomb."
+    },
+    {
+      "ja": "同じ旅行記・二万人と二十二年",
+      "en": "The same travel book: twenty thousand people and twenty-two years"
+    },
+    {
+      "ja": "タヴェルニエは妃の墓について、工事の始まりと完成を自分の目で見たと書き、二十二年のあいだ二万人が休みなく働いたと記した。アンワルの語る「二万の職人」と同じ数だ。ただし、その手のその後については何も書いていない。",
+      "en": "About the queen's tomb, Tavernier wrote that he saw its construction begin and end with his own eyes, and recorded that twenty thousand people worked without rest for twenty-two years. It is the same number as the \"twenty thousand craftsmen\" Anwar talks about. But he writes nothing about what happened to those hands afterward."
+    },
+    {
+      "ja": "タヴェルニエは妃の墓の工事の始まりと完成を見たと書き、二十二年のあいだ二万人が休みなく働いたと記す。",
+      "en": "Tavernier writes that he saw the construction of the queen's tomb begin and end, and records that twenty thousand people worked without rest for twenty-two years."
+    },
+    {
+      "ja": "同じ旅行記・庭の小道の大理石",
+      "en": "The same travel book: marble on the garden paths"
+    },
+    {
+      "ja": "タヴェルニエによれば、タージの庭では、ヨーロッパなら砂利を敷くところに白と黒の大理石が敷かれていた。黒い石は、白い墓の庭にも最初から使われていた。",
+      "en": "According to Tavernier, in the garden of the Taj, white and black marble was laid where gravel would be laid in Europe. Black stone was used in the white tomb's garden from the start."
+    },
+    {
+      "ja": "タヴェルニエは、墓の庭ではヨーロッパで砂利を敷くところに白と黒の大理石が敷かれていると書く。",
+      "en": "Tavernier writes that in the tomb's garden, white and black marble is laid where gravel would be laid in Europe."
     }
   ]
 }

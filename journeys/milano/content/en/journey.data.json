@@ -2,688 +2,12 @@
   "schemaVersion": 1,
   "lines": [
     {
-      "ja": "五本の指で話す人",
-      "en": "Talking with Five Fingers"
-    },
-    {
-      "ja": "旧食堂で声を出さない兄と、その手を見て席を立つ妹がいる。",
-      "en": "In the old refectory, a brother won't speak, and his sister stands up when she sees his hand."
-    },
-    {
-      "ja": "イーダ",
-      "en": "Ida"
-    },
-    {
-      "ja": "兄の声を預かった付き人",
-      "en": "Keeper of Her Brother's Voice"
-    },
-    {
-      "ja": "今日だけ兄の付き人を買って出た。兄妹の合図を、世間の常識のように使う。",
-      "en": "Just for today, she offered to be her brother's helper. She uses their brother-and-sister signs as if everyone knows them."
-    },
-    {
-      "ja": "無人の広場、一名追加",
-      "en": "An Empty Square, Plus One"
-    },
-    {
-      "ja": "広場で録音中の男が、小さな布を頭からかぶった。",
-      "en": "In the square, a man making a recording puts a small cloth over his head."
-    },
-    {
-      "ja": "リヴィオ",
-      "en": "Livio"
-    },
-    {
-      "ja": "十秒を売る録音屋",
-      "en": "Seller of Ten-Second Sounds"
-    },
-    {
-      "ja": "広場の音を録って売りたい。失敗した音まで消す癖がある。",
-      "en": "He wants to record the sounds of the square and sell them. He has a habit of deleting even the sounds that went wrong."
-    },
-    {
-      "ja": "そこ、映っています",
-      "en": "Excuse Me, You're in the Shot"
-    },
-    {
-      "ja": "二人の後ろで、見知らぬ人が同じ動きを繰り返している。",
-      "en": "Behind you two, a stranger keeps doing the same movement again and again."
-    },
-    {
-      "ja": "サンドロ",
-      "en": "Sandro"
-    },
-    {
-      "ja": "笑顔を借りる広告屋",
-      "en": "Ad Man Who Borrows Smiles"
-    },
-    {
-      "ja": "ガッレリアを背景に商品の撮影をする。通行人の都合より、次の注文を優先する。",
-      "en": "He takes product photos with the Galleria behind them. He puts his next order before the people walking by."
-    },
-    {
-      "ja": "鼻がなくなる前に",
-      "en": "Before the Nose Is Gone"
-    },
-    {
-      "ja": "城の中庭で、父親が自分の鼻をかばっている。",
-      "en": "In the castle courtyard, a father is protecting his own nose."
-    },
-    {
-      "ja": "ダヴィデ",
-      "en": "Davide"
-    },
-    {
-      "ja": "顔を取り戻したい父",
-      "en": "A Father Who Wants His Face Back"
-    },
-    {
-      "ja": "娘の作る粘土の自分が妙に気に入った。娘は飽きて次の顔を作りたい。",
-      "en": "He really likes the clay version of himself that his daughter made. His daughter is bored and wants to make the next face."
-    },
-    {
-      "ja": "この十秒を誰に渡す",
-      "en": "Who Gets These Ten Seconds?"
-    },
-    {
-      "ja": "ダルセナで小さなラジオが始まる。旅の音を一つだけ選んでほしいという。",
-      "en": "A little radio show starts at the Darsena. He asks you to choose just one sound from your trip."
-    },
-    {
-      "ja": "十秒しか持たない放送主",
-      "en": "A Broadcaster with Only Ten Seconds"
-    },
-    {
-      "ja": "自分の移動放送の最後の一枠を編集している。沈黙が放送事故に聞こえるのが怖い。",
-      "en": "He is editing the last part of his traveling radio show. He's afraid silence will sound like a broadcasting mistake."
-    },
-    {
-      "ja": "椅子にも身元がある",
-      "en": "Even a Chair Has a Story"
-    },
-    {
-      "ja": "スカラ座の前に、売り物でも腰掛けでもない椅子が一脚ある。",
-      "en": "In front of La Scala, there is a chair. It's not for sale, and it's not for sitting."
-    },
-    {
-      "ja": "アダ",
-      "en": "Ada"
-    },
-    {
-      "ja": "捨てる日の椅子職人",
-      "en": "Chair Maker on Clearing-Out Day"
-    },
-    {
-      "ja": "修理工房を閉じる朝、祖母の椅子を一脚だけ残したい。来歴より、決める理由が欲しい。",
-      "en": "On the morning she closes her repair workshop, she wants to keep just one chair, her grandmother's. More than its history, she wants a reason to decide."
-    },
-    {
-      "ja": "青い布をほどくまで",
-      "en": "Untying the Blue Cloth"
-    },
-    {
-      "ja": "ブレラで衣装係と演出家が、同じ布の端を持っている。",
-      "en": "At Brera, a costume person and a director are holding the two ends of the same cloth."
-    },
-    {
-      "ja": "ミーナ",
-      "en": "Mina"
-    },
-    {
-      "ja": "衣装を一色にしたい演出家",
-      "en": "A Director Who Wants One-Color Costumes"
-    },
-    {
-      "ja": "弟と小劇場を切り盛りする。遠くの客にも別れが伝わる衣装を選びたい。",
-      "en": "She runs a small theatre with her younger brother. She wants costumes that show a goodbye even to people far away in the audience."
-    },
-    {
-      "ja": "ガッレリアの展示券",
-      "en": "Galleria exhibit ticket"
-    },
-    {
-      "ja": "ガッレリアの手回しの版画の出店『リナの紋章室』で使える券。",
-      "en": "A ticket for \"Lina's Crest Room,\" a hand-cranked print stall in the Galleria."
-    },
-    {
-      "ja": "青いピック",
-      "en": "Blue pick"
-    },
-    {
-      "ja": "ドゥオモ広場の演奏者からもらった予備の一枚。城で弦を弾く人に渡せる。",
-      "en": "A spare pick from the musician in Piazza del Duomo. You can give it to the person playing strings at the castle."
-    },
-    {
       "ja": "Dreamscape のために作った品物のイラスト（自作の絵）",
       "en": "Item illustrations made for Dreamscape (our own artwork)"
     },
     {
-      "ja": "ドゥオモ編 クリア",
-      "en": "The Duomo: Clear"
-    },
-    {
-      "ja": "袖の音を持って、広場を歩き出す。",
-      "en": "With the sound of a sleeve, you set off across the square."
-    },
-    {
-      "ja": "ガッレリア編 クリア",
-      "en": "The Galleria: Clear"
-    },
-    {
-      "ja": "録音を消した広場に、今度は自分の足で戻れる。",
-      "en": "The recording of the square is gone. Now you can go back there on your own feet."
-    },
-    {
-      "ja": "最後の晩餐編 クリア",
-      "en": "The Last Supper: Clear"
-    },
-    {
-      "ja": "三秒のままの録音をしまい、旧食堂を出る。",
-      "en": "You put away the three-second recording as it is and leave the old refectory."
-    },
-    {
-      "ja": "スフォルツェスコ城編 クリア",
-      "en": "Sforza Castle: Clear"
-    },
-    {
-      "ja": "笑った顔のまま、中庭に人を残して歩き出す。",
-      "en": "Still smiling, you walk on and leave the people in the courtyard."
-    },
-    {
-      "ja": "ミラノ 都市クリア",
-      "en": "Milan: City Clear"
-    },
-    {
-      "ja": "放送は終わった。水辺を離れる時間は、まだ二人で決められる。",
-      "en": "The show is over. The two of you can still decide when to leave the water."
-    },
-    {
-      "ja": "スカラ座へ行く",
-      "en": "Go to La Scala"
-    },
-    {
-      "ja": "ブレラ絵画館へ行く",
-      "en": "Go to the Pinacoteca di Brera"
-    },
-    {
       "ja": "城の中庭で、青いピックを持たずにティノに会った（フィナーレの前の「ダルセナの一音」の条件）。",
       "en": "You met Tino in the castle courtyard without the blue pick (the condition for \"One Note at the Darsena\" before the finale)."
-    },
-    {
-      "ja": "少年",
-      "en": "Boy"
-    },
-    {
-      "ja": "ガッレリアの雄牛のモザイクの前で、買ったばかりの靴を脱いでいた男の子。",
-      "en": "A boy who took off his brand-new shoes in front of the bull mosaic in the Galleria."
-    },
-    {
-      "ja": "母親",
-      "en": "Mother"
-    },
-    {
-      "ja": "少年の母親。ガッレリアの出店の券を、何枚か預かっていた。",
-      "en": "The boy's mother. She was keeping a few tickets for a stall in the Galleria."
-    },
-    {
-      "ja": "鞄の女",
-      "en": "Woman with a bag"
-    },
-    {
-      "ja": "リナ",
-      "en": "Lina"
-    },
-    {
-      "ja": "ガッレリアの柱の陰で、手回しのプレス機で紋章を刷っていた出店の主。",
-      "en": "The owner of a stall behind a pillar in the Galleria. She printed crests with a hand-cranked press."
-    },
-    {
-      "ja": "女",
-      "en": "Woman"
-    },
-    {
-      "ja": "弟",
-      "en": "Younger brother"
-    },
-    {
-      "ja": "学生",
-      "en": "Student"
-    },
-    {
-      "ja": "ブレラの中庭で素描をしていた学生。動き出す直前の膝が描けずにいた。",
-      "en": "A student drawing in the Brera courtyard. A knee just before it starts to move was too hard to draw."
-    },
-    {
-      "ja": "娘",
-      "en": "Daughter"
-    },
-    {
-      "ja": "ティノ",
-      "en": "Tino"
-    },
-    {
-      "ja": "城の中庭で、小さなギターを親指で弾いていた少年。",
-      "en": "A boy playing a small guitar with his thumb in the castle courtyard."
-    },
-    {
-      "ja": "ノラ",
-      "en": "Nora"
-    },
-    {
-      "ja": "ドゥオモの前で、尖塔の上の像に向かってギターを弾いていた人。",
-      "en": "A woman playing guitar in front of the Duomo, for the statues on top of the spires."
-    },
-    {
-      "ja": "菓子売り",
-      "en": "Sweets seller"
-    },
-    {
-      "ja": "スカラ座の前で喉飴を売っていた人。常連の口論が長いほど、よく売れるという。",
-      "en": "A person selling throat drops in front of La Scala. The longer the regulars argue, the better they sell."
-    },
-    {
-      "ja": "常連の男",
-      "en": "Regular (man)"
-    },
-    {
-      "ja": "常連の女",
-      "en": "Regular (woman)"
-    },
-    {
-      "ja": "声を休める兄に付き添っていた妹。兄の身振りを読む係。",
-      "en": "A younger sister staying with her brother while he rests his voice. She reads his gestures for him."
-    },
-    {
-      "ja": "兄",
-      "en": "Brother"
-    },
-    {
-      "ja": "夕方の舞台のために、声を休めていた兄。夕食の注文も手でする。",
-      "en": "An older brother resting his voice for an evening show. He even orders dinner with his hands."
-    },
-    {
-      "ja": "冷めてからが本番",
-      "en": "It Gets Good When It Cools"
-    },
-    {
-      "ja": "ロースタリーで彼女の一杯をうらやんだことから、味見の順番を二人で決める。",
-      "en": "At the Roastery, you envy her cup, so the two of you decide the order of tasting together."
-    },
-    {
-      "ja": "わたしを探す一枚",
-      "en": "A Photo to Find Me In"
-    },
-    {
-      "ja": "ドゥオモ広場で、観光写真の隅に自分から写り込む。",
-      "en": "In Piazza del Duomo, she steps into the corner of a tourist photo on her own."
-    },
-    {
-      "ja": "片道だけの先導",
-      "en": "Leading the Way, One Way Only"
-    },
-    {
-      "ja": "ガッレリアで、彼女が先に曲がる。",
-      "en": "In the Galleria, she turns the corner first."
-    },
-    {
-      "ja": "拍を外して歩く",
-      "en": "Walking Off the Beat"
-    },
-    {
-      "ja": "夜のナヴィリオで歩く速さが合わない。その理由を彼女から話す。",
-      "en": "At night in the Navigli, your walking speeds don't match. She tells you why."
-    },
-    {
-      "ja": "橋の途中で、こちらを向く",
-      "en": "Halfway Across, She Turns to You"
-    },
-    {
-      "ja": "ナヴィリオの夜。橋を渡る前に、旅のあとも続けたい関係を言葉にする。",
-      "en": "A night in the Navigli. Before crossing the bridge, you put into words the relationship you want to keep after the trip."
-    },
-    {
-      "ja": "今日は返事をしない日",
-      "en": "A Day Without an Answer"
-    },
-    {
-      "ja": "保留のあと、ガッレリアで普段の話をするには何が要るかを二人で決める。",
-      "en": "After she asks to wait, the two of you decide what you need to talk normally in the Galleria."
-    },
-    {
-      "ja": "今日は返事をする日",
-      "en": "The Day for an Answer"
-    },
-    {
-      "ja": "返事をしないと決めた夜のあと。昼のダルセナで、彼女は通りの名前の話から始める。",
-      "en": "After the night you decided not to answer. At the Darsena by day, she begins by talking about a street name."
-    },
-    {
-      "ja": "帰り道の予約",
-      "en": "Booking the Way Back"
-    },
-    {
-      "ja": "ガッレリアの合流点で、旅のあとに会う理由を二人で探す。",
-      "en": "At the crossing in the middle of the Galleria, the two of you look for a reason to meet after the trip."
-    },
-    {
-      "ja": "故意のアンコール",
-      "en": "An Encore on Purpose"
-    },
-    {
-      "ja": "スカラ座前で、彼女は子供の頃に言えなかった台詞を練習する。",
-      "en": "In front of La Scala, she practices a line she could not say as a child."
-    },
-    {
-      "ja": "振り返る前のひとこと",
-      "en": "One Word Before Looking Back"
-    },
-    {
-      "ja": "ブレラの《接吻》を前に、彼女は別れる側の台詞を自分で選ぶ。",
-      "en": "In front of Hayez's The Kiss at Brera, she chooses for herself the words of the one who says goodbye."
-    },
-    {
-      "ja": "片方だけの手袋",
-      "en": "Just One Glove"
-    },
-    {
-      "ja": "洗濯屋小路で、落とし物をどう待つかで意見が割れる。",
-      "en": "On Vicolo dei Lavandai, you don't agree on how to wait for someone's lost glove."
-    },
-    {
-      "ja": "一歩ぶんの秘密",
-      "en": "A Secret One Step Wide"
-    },
-    {
-      "ja": "サン・サティロ教会で、初めて気づく瞬間を誰のものにするか。",
-      "en": "At San Satiro church, who gets the moment of noticing it first?"
-    },
-    {
-      "ja": "買わないおみやげ",
-      "en": "The Souvenir We Didn't Buy"
-    },
-    {
-      "ja": "ロースタリーで、相手の好みを当てる遊びが予想と違う方向へ進む。",
-      "en": "At the Roastery, a game of guessing each other's taste goes in a direction no one expected."
-    },
-    {
-      "ja": "金色のせいにする",
-      "en": "Blame It on the Gold"
-    },
-    {
-      "ja": "プラダ財団の金色の建物を前に、自分で選んだ派手な服の話になる。",
-      "en": "In front of the golden building at Fondazione Prada, you start talking about a bright outfit she once chose herself."
-    },
-    {
-      "ja": "雨が決めた相席",
-      "en": "Sheltered Together by the Rain"
-    },
-    {
-      "ja": "ガッレリアの入口で、傘を開くまでのわずかな時間をどう使うか。",
-      "en": "At the Galleria entrance, how will you spend the short time before the umbrella opens?"
-    },
-    {
-      "ja": "一言ずつ先に言う",
-      "en": "Taking Turns to Speak"
-    },
-    {
-      "ja": "ガッレリアの人波を離れ、今日の希望を一つだけ口にする。",
-      "en": "Away from the crowds in the Galleria, each of you says just one wish for today."
-    },
-    {
-      "ja": "空中に書いた名前",
-      "en": "A Name Written in the Air"
-    },
-    {
-      "ja": "ノヴェチェント美術館のネオンの前で、文字になる直前の線を二人で描く。",
-      "en": "In front of the neon at Museo del Novecento, the two of you draw a line just before it becomes a letter."
-    },
-    {
-      "ja": "別々に見て、ここで会う",
-      "en": "Look Apart, Meet Here"
-    },
-    {
-      "ja": "サン・マウリツィオ教会の仕切りの両側から、一つずつ色を持ち帰る。",
-      "en": "From the two sides of the wall in San Maurizio church, you each bring back one color."
-    },
-    {
-      "ja": "スカラ座",
-      "en": "La Scala"
-    },
-    {
-      "ja": "開演を待つ人の流れを見ながら、舞台に立つことや言葉を交わす。",
-      "en": "Watch the people waiting for the show to start, and talk about being on stage."
-    },
-    {
-      "ja": "Teatro alla Scala（公式）",
-      "en": "Teatro alla Scala (official)"
-    },
-    {
-      "ja": "公式年表によれば、旧ドゥカーレ劇場が1776年の火災で失われ、その桟敷席の所有者たちが新劇場の建設費を負担し、スカラ座は1778年に開場した。",
-      "en": "According to the official timeline, the old Teatro Ducale was lost in a fire in 1776. The owners of its boxes paid to build the new theater, and La Scala opened in 1778."
-    },
-    {
-      "ja": "初期の劇場では桟敷を持つ家族が内装を選んだ。",
-      "en": "In the early theater, the families who owned boxes chose the interior decoration."
-    },
-    {
-      "ja": "ブレラ絵画館",
-      "en": "Pinacoteca di Brera"
-    },
-    {
-      "ja": "ハイエツの『接吻』の前で、違う細部に目を留める。",
-      "en": "In front of Hayez's The Kiss, you each notice a different detail."
-    },
-    {
-      "ja": "Pinacoteca di Brera（公式）",
-      "en": "Pinacoteca di Brera (official)"
-    },
-    {
-      "ja": "公式音声ガイドは、男性が片足を階段にかけているため別れの接吻のように見えると解説し、左側の壁には人物の影が見えると記している。別れであることや影の正体は確定していない。",
-      "en": "The official audio guide explains that it looks like a goodbye kiss because the man has one foot on a step. It also says the shadow of a person can be seen on the wall on the left. It is not certain that it is a goodbye, or whose shadow it is."
-    },
-    {
-      "ja": "公式作品情報は『接吻』の作者をフランチェスコ・ハイエツ、制作年を1859年と記載している。",
-      "en": "The official artwork page says The Kiss is by Francesco Hayez and was made in 1859."
-    },
-    {
-      "ja": "当館は衣装の色が両国の国旗をほのめかすと解釈する。",
-      "en": "The museum reads the colors of the clothes as a hint of the two countries' flags."
-    },
-    {
-      "ja": "ナヴィリオ地区",
-      "en": "The Navigli"
-    },
-    {
-      "ja": "運河に沿って歩き、洗濯場の残る小さな路地へ寄る。",
-      "en": "Walk along the canal and stop by a small lane where old washing places remain."
-    },
-    {
-      "ja": "inLOMBARDIA（ロンバルディア州観光情報）",
-      "en": "inLOMBARDIA (Lombardy Region tourist information)"
-    },
-    {
-      "ja": "州観光情報は、この路地がナヴィリオ・グランデ沿いにあり、洗濯に使われた石が残ると説明する。水路は運河の水を引いていた。",
-      "en": "The regional tourist information says this lane is along the Naviglio Grande and that stones used for washing are still there. The water channel took its water from the canal."
-    },
-    {
-      "ja": "旧港と水辺は市民の散策の場。洗濯屋小路には石の洗い場が残る。",
-      "en": "The old port and the waterside are places where people of the city take walks. Stone washing places remain on Vicolo dei Lavandai."
-    },
-    {
-      "ja": "サン・サティロ教会",
-      "en": "San Satiro church"
-    },
-    {
-      "ja": "奥行きの不思議な祭壇を、横からも眺める。",
-      "en": "Look at the altar with its strange depth, from the side too."
-    },
-    {
-      "ja": "ブレラ絵画館の作品解説によれば、ブラマンテは聖歌隊席のための空間が足りなかったサン・サティロ教会で、漆喰の偽のヴォールトによって空間が広がるように見せた。",
-      "en": "According to the Pinacoteca di Brera's notes on an artwork, San Satiro church did not have enough space for a choir, so Bramante made the space look bigger with a fake vault made of stucco."
-    },
-    {
-      "ja": "背後の道路による空間の制約を見せかけの奥行きで補った。",
-      "en": "False depth made up for the lack of space caused by the road behind it."
-    },
-    {
-      "ja": "スターバックス・ロースタリー",
-      "en": "Starbucks Reserve Roastery"
-    },
-    {
-      "ja": "かつて郵便局だった建物で、焙煎を眺める。",
-      "en": "Watch the roasting in a building that was once a post office."
-    },
-    {
-      "ja": "コルドゥージオ広場にあるミラノのロースタリーは、かつて郵便局として使われた建物に2018年開業した。",
-      "en": "Milan's Roastery, in Piazza Cordusio, opened in 2018 in a building that was once used as a post office."
-    },
-    {
-      "ja": "Starbucks Reserve Roastery Milano（公式）",
-      "en": "Starbucks Reserve Roastery Milano (official)"
-    },
-    {
-      "ja": "施設公式の案内は、ミラノのロースタリーで焙煎工程を周囲から見られるようにしていると説明する。",
-      "en": "The official guide says that at the Milan Roastery, you can watch the roasting process from all around."
-    },
-    {
-      "ja": "豆は透明な管で焙煎機へ、焙煎後は銅管でコーヒーバーへ運ばれる。",
-      "en": "The beans go to the roaster through clear tubes, and after roasting, they go to the coffee bar through copper tubes."
-    },
-    {
-      "ja": "小規模な焙煎の様子を見たり豆を選んだりできる。",
-      "en": "You can watch small-batch roasting and choose beans."
-    },
-    {
-      "ja": "プラダ財団",
-      "en": "Fondazione Prada"
-    },
-    {
-      "ja": "古い蒸留所と現代美術の空間を歩く。",
-      "en": "Walk through an old distillery and spaces for contemporary art."
-    },
-    {
-      "ja": "ミラノの財団施設は1910年代の旧蒸留所を転用し、既存の7棟と新築3棟を組み合わせている。",
-      "en": "The foundation's Milan site reuses a former distillery from the 1910s, combining seven existing buildings with three new ones."
-    },
-    {
-      "ja": "元蒸留所の形を生かし、建物の外側を金色にした。",
-      "en": "They kept the shape of the old distillery and made the outside of the building gold."
-    },
-    {
-      "ja": "ナヴィリオ運河のカフェ",
-      "en": "Café on the Naviglio canal"
-    },
-    {
-      "ja": "運河沿いで、水路と大聖堂にまつわる小話を聞きながら過ごす。",
-      "en": "Spend time by the canal, hearing small stories about the waterways and the cathedral."
-    },
-    {
-      "ja": "Veneranda Fabbrica del Duomo di Milano（大聖堂管理財団）",
-      "en": "Veneranda Fabbrica del Duomo di Milano (the foundation that runs the cathedral)"
-    },
-    {
-      "ja": "大聖堂用の石材は水路で運ばれ、AUFの印は関税免除を意味した。",
-      "en": "Stone for the cathedral was carried on the waterways, and the mark AUF meant it was free from customs duties."
-    },
-    {
-      "ja": "ドゥオモ広場の散歩",
-      "en": "A walk in Piazza del Duomo"
-    },
-    {
-      "ja": "大聖堂の尖塔を見上げ、広場を歩く。",
-      "en": "Look up at the cathedral's spires and walk around the square."
-    },
-    {
-      "ja": "聖母像より高いピレッリ・ビルが建設された際、像の写しがその屋上に置かれた。",
-      "en": "When the Pirelli Tower was built taller than the statue of the Virgin Mary, a copy of the statue was put on its roof."
-    },
-    {
-      "ja": "広場の下に以前の礼拝施設の遺構が残る。",
-      "en": "Remains of earlier places of worship are still under the square."
-    },
-    {
-      "ja": "ナヴィリオの夜景",
-      "en": "The Navigli at night"
-    },
-    {
-      "ja": "運河の橋から、揺れる灯りと街の暮らしを眺める。",
-      "en": "From a bridge over the canal, watch the moving lights and the life of the city."
-    },
-    {
-      "ja": "inLombardia（ロンバルディア州観光局）",
-      "en": "inLombardia (Lombardy Region tourist board)"
-    },
-    {
-      "ja": "ミラノの伝統的なカーザ・ディ・リンギエーラには、住居の入口をつなぐ共同の廊下がある。",
-      "en": "A traditional Milan casa di ringhiera has a shared walkway that connects the doors of the homes."
-    },
-    {
-      "ja": "ガッレリアの帰り道",
-      "en": "The way back through the Galleria"
-    },
-    {
-      "ja": "屋根の下の通りで旅の出来事を振り返る。",
-      "en": "Look back on your trip, walking down the street under the roof."
-    },
-    {
-      "ja": "Lombardia Beni Culturali（ロンバルディア州文化財ポータル）",
-      "en": "Lombardia Beni Culturali (Lombardy Region cultural heritage portal)"
-    },
-    {
-      "ja": "州文化財ポータルは、ドゥオモ広場とスカラ広場をつなぐ屋根付き通路の計画を説明している。",
-      "en": "The region's cultural heritage portal explains the plan for a covered walkway that connects Piazza del Duomo and Piazza della Scala."
-    },
-    {
-      "ja": "ガッレリアは「ミラノの居間」とも呼ばれ、ガラスと鉄の屋根を持つ。",
-      "en": "The Galleria is also called \"Milan's living room,\" and it has a glass and iron roof."
-    },
-    {
-      "ja": "二つの広場を結ぶ通路は街の社交の場。",
-      "en": "The passage that connects the two squares is a social place for the city."
-    },
-    {
-      "ja": "ノヴェチェント美術館",
-      "en": "Museo del Novecento"
-    },
-    {
-      "ja": "フォンタナのネオンとドゥオモ広場を同じ窓から眺める。",
-      "en": "See Fontana's neon and Piazza del Duomo through the same window."
-    },
-    {
-      "ja": "フォンタナ室にはルーチョ・フォンタナの曲げた管によるネオン作品がある。",
-      "en": "The Fontana Room has a neon work by Lucio Fontana made of bent tubes."
-    },
-    {
-      "ja": "フォンタナ室からドゥオモを望める。",
-      "en": "You can see the Duomo from the Fontana Room."
-    },
-    {
-      "ja": "フォンタナのネオン作品は手で曲げた管から成る。",
-      "en": "Fontana's neon work is made of tubes bent by hand."
-    },
-    {
-      "ja": "サン・マウリツィオ教会",
-      "en": "San Maurizio church"
-    },
-    {
-      "ja": "仕切りの両側に描かれた壁画を別々に見て、色を持ち寄る。",
-      "en": "Look at the wall paintings on each side of the dividing wall on your own, then bring your colors together."
-    },
-    {
-      "ja": "長方形の身廊を壁が二分し、かつて一般信徒と修道女が異なる側からミサに参加した。",
-      "en": "A wall divides the long, rectangular nave in two. In the past, ordinary worshippers and nuns took part in Mass from different sides."
-    },
-    {
-      "ja": "身廊を壁で二分し、修道女と一般信徒は別の空間でミサに参加した。",
-      "en": "A wall divides the nave in two, and nuns and ordinary worshippers took part in Mass in separate spaces."
-    },
-    {
-      "ja": "Comune di Milano（ミラノ市公式）",
-      "en": "Comune di Milano (City of Milan, official)"
-    },
-    {
-      "ja": "信徒側の広間と修道女の聖歌隊席の両方に、壁画などの装飾が残る。",
-      "en": "Wall paintings and other decoration remain both in the worshippers' hall and in the nuns' choir."
     },
     {
       "ja": "運河沿いのカフェ",
@@ -814,6 +138,10 @@
       "en": "Milan / Until the rain passes"
     },
     {
+      "ja": "ナヴィリオ運河のカフェ",
+      "en": "Café on the Naviglio canal"
+    },
+    {
       "ja": "ミラノ ／ ナヴィリオ・グランデ",
       "en": "Milan / Naviglio Grande"
     },
@@ -826,8 +154,16 @@
       "en": "Milan / The cathedral square"
     },
     {
+      "ja": "ナヴィリオの夜景",
+      "en": "The Navigli at night"
+    },
+    {
       "ja": "ミラノ ／ 運河の灯り",
       "en": "Milan / Lights on the canal"
+    },
+    {
+      "ja": "ガッレリアの帰り道",
+      "en": "The way back through the Galleria"
     },
     {
       "ja": "ミラノ ／ 屋根の下の通り",
@@ -842,6 +178,10 @@
       "en": "Milan / Pinacoteca di Brera"
     },
     {
+      "ja": "ノヴェチェント美術館",
+      "en": "Museo del Novecento"
+    },
+    {
       "ja": "ミラノ ／ ノヴェチェント美術館",
       "en": "Milan / Museo del Novecento"
     },
@@ -852,6 +192,10 @@
     {
       "ja": "ミラノ ／ ナヴィリオ地区・ダルセナ",
       "en": "Milan / The Navigli and the Darsena"
+    },
+    {
+      "ja": "サン・マウリツィオ教会",
+      "en": "San Maurizio church"
     },
     {
       "ja": "ミラノ ／ サン・マウリツィオ教会",
@@ -866,60 +210,120 @@
       "en": "Halfway across a bridge in the Navigli, she turned to you. Before you reached the other side, you put your feelings into words."
     },
     {
+      "ja": "冷めてからが本番",
+      "en": "It Gets Good When It Cools"
+    },
+    {
       "ja": "焙煎を見ながら、自分が飲みたい一杯を選んだ。",
       "en": "Watching the roast, you each chose the cup you wanted to drink."
+    },
+    {
+      "ja": "わたしを探す一枚",
+      "en": "A Photo to Find Me In"
     },
     {
       "ja": "広場を渡って自分から写真に入った。",
       "en": "She crossed the square and stepped into the photo on her own."
     },
     {
+      "ja": "拍を外して歩く",
+      "en": "Walking Off the Beat"
+    },
+    {
       "ja": "橋の手前で足を止め、自分たちの速さを選んだ。",
       "en": "You stopped before the bridge and chose a pace of your own."
+    },
+    {
+      "ja": "帰り道の予約",
+      "en": "Booking the Way Back"
     },
     {
       "ja": "帰り道を少し延ばした。",
       "en": "You made the way back a little longer."
     },
     {
+      "ja": "故意のアンコール",
+      "en": "An Encore on Purpose"
+    },
+    {
       "ja": "自分の番を最後まで待った。",
       "en": "She waited for her turn until the very end."
+    },
+    {
+      "ja": "振り返る前のひとこと",
+      "en": "One Word Before Looking Back"
     },
     {
       "ja": "絵の前で別れの挨拶を考えた。",
       "en": "In front of the painting, you thought about how to say goodbye."
     },
     {
+      "ja": "片方だけの手袋",
+      "en": "Just One Glove"
+    },
+    {
       "ja": "石の洗い場の前で、持ち主が戻るのを待った。",
       "en": "By the stone washing place, you waited for the owner to come back."
+    },
+    {
+      "ja": "一歩ぶんの秘密",
+      "en": "A Secret One Step Wide"
     },
     {
       "ja": "二人で立ち位置を取り替えた。",
       "en": "The two of you swapped places."
     },
     {
+      "ja": "買わないおみやげ",
+      "en": "The Souvenir We Didn't Buy"
+    },
+    {
       "ja": "持ち帰りたい香りを選んだ。",
       "en": "You chose a scent you wanted to take home."
+    },
+    {
+      "ja": "金色のせいにする",
+      "en": "Blame It on the Gold"
     },
     {
       "ja": "金色の外壁の前で、着たい服の話をした。",
       "en": "In front of the golden walls, you talked about the clothes she wants to wear."
     },
     {
+      "ja": "空中に書いた名前",
+      "en": "A Name Written in the Air"
+    },
+    {
       "ja": "空中で最後の一画を止めた。",
       "en": "The last stroke stopped in midair."
+    },
+    {
+      "ja": "別々に見て、ここで会う",
+      "en": "Look Apart, Meet Here"
     },
     {
       "ja": "仕切りの両側を見て、色を一つずつ持ち寄った。",
       "en": "You looked at both sides of the wall and each brought back one color."
     },
     {
+      "ja": "片道だけの先導",
+      "en": "Leading the Way, One Way Only"
+    },
+    {
       "ja": "いつもと逆の先導役を選んだ。",
       "en": "She chose to lead the way, the opposite of usual."
     },
     {
+      "ja": "雨が決めた相席",
+      "en": "Sheltered Together by the Rain"
+    },
+    {
       "ja": "屋根の端で雨を待った。",
       "en": "You waited for the rain at the edge of the roof."
+    },
+    {
+      "ja": "今日は返事をしない日",
+      "en": "A Day Without an Answer"
     },
     {
       "ja": "返事を急がずに過ごす時間を選んだ。",
@@ -992,42 +396,6 @@
     {
       "ja": "返事を急がずに過ごす時間を選んだ",
       "en": "We chose time together without rushing an answer"
-    },
-    {
-      "ja": "雄牛の上でかかとを回すと幸運を招く、という願掛けの風習がある。",
-      "en": "There is a custom of spinning on your heel on the bull, said to bring good luck."
-    },
-    {
-      "ja": "Veneranda Fabbrica del Duomo di Milano（公式）",
-      "en": "Veneranda Fabbrica del Duomo di Milano (official)"
-    },
-    {
-      "ja": "公式の尖塔一覧は、正面の尖塔上に立つ聖アグリコラや聖ジェネシウスなどの像を紹介している。尖塔と、その頂上の人物像を別の要素として確認できる。",
-      "en": "The official list of spires introduces statues such as Saint Agricola and Saint Genesius standing on the spires on the front. You can see the spires and the statues on top of them as separate parts."
-    },
-    {
-      "ja": "旧食堂の絵では人物の手や顔の向きが感情を伝える。",
-      "en": "In the painting in the old refectory, the figures' hands and the way their faces turn show their feelings."
-    },
-    {
-      "ja": "ミラノ市の修復案内は、雄牛をトリノの紋章と説明している。",
-      "en": "The City of Milan's restoration notice explains that the bull is the coat of arms of Turin."
-    },
-    {
-      "ja": "ミラノ市の屋根修復計画は、ガッレリアの屋根を鉄とガラスによる構造と明記している。",
-      "en": "The City of Milan's roof restoration plan clearly says that the Galleria's roof is a structure of iron and glass."
-    },
-    {
-      "ja": "防御のための要塞から宮廷の住まいへ変化し、修復・再建を経て博物館や図書館を収める公共の文化施設となったことを説明している。",
-      "en": "It explains that the castle changed from a fortress for defense into a home for the court, and after restoration and rebuilding, became a public cultural place with museums and libraries."
-    },
-    {
-      "ja": "ブレラ絵画館は1809年に正式に設立されたが、それ以前から美術学校の学生のための収集があった。",
-      "en": "The Pinacoteca di Brera was officially founded in 1809, but even before that there was a collection for the art school's students."
-    },
-    {
-      "ja": "カメリーノのサン・ドメニコ教会の祭壇画は、マルケ地方の教会・修道院から徴発された作品とともに1811年にブレラへ届いた。委員は美術学校の学生が多様な画派を学べる収集を目指した。三つの主要画面はブレラに残り、上部の三点は別々の場所へ移った。",
-      "en": "The altarpiece of the church of San Domenico in Camerino arrived at Brera in 1811, together with works taken from churches and monasteries in the Marche region. The officials wanted a collection where art school students could study many different schools of painting. The three main panels stayed at Brera, and the three upper pieces went to different places."
     },
     {
       "ja": "ミラノのダルセナの水辺。岸辺の建物と、空や建物を映す水面が見える。",
@@ -1192,446 +560,6 @@
     {
       "ja": "Commonsの1920×1440px縮小版を同寸法のWebPに変換。切り抜き、反転、描き足しなし。",
       "en": "The 1920×1440px reduced version on Commons was converted to WebP at the same size. No cropping, flipping or added drawing."
-    },
-    {
-      "ja": "最後の晩餐",
-      "en": "The Last Supper"
-    },
-    {
-      "ja": "ミラノ大聖堂（ドゥオモ）",
-      "en": "Milan Cathedral (the Duomo)"
-    },
-    {
-      "ja": "ヴィットーリオ・エマヌエーレ2世のガッレリア",
-      "en": "Galleria Vittorio Emanuele II"
-    },
-    {
-      "ja": "スフォルツェスコ城",
-      "en": "Sforza Castle"
-    },
-    {
-      "ja": "天井の線をたどる",
-      "en": "Follow the ceiling lines"
-    },
-    {
-      "ja": "天井の奥行きの線を、中央へ延ばしてみよう。遠近法の消失点は、キリスト本人の右のこめかみ付近にある。絵の中の部屋も、その頭部へ視線を集めている。",
-      "en": "Follow the depth lines of the ceiling toward the center. The vanishing point of the perspective is near Christ's own right temple. The room in the painting also pulls your eyes to his head."
-    },
-    {
-      "ja": "Museo del Cenacolo Vinciano（公式）",
-      "en": "Museo del Cenacolo Vinciano (official)"
-    },
-    {
-      "ja": "公式解説は消失点をキリストの右のこめかみ付近と記載する。観察範囲は、その点へ向かう天井の線。右はキリスト本人の右側。",
-      "en": "The official guide puts the vanishing point near Christ's right temple. The area to look at is the ceiling lines that go toward that point. Right here means Christ's own right side."
-    },
-    {
-      "ja": "三人ずつのざわめき",
-      "en": "A stir in groups of three"
-    },
-    {
-      "ja": "左端にも三人、その隣にも三人。十二使徒は三人ずつ四組に分かれ、身振りで応じ合う。中央のキリストは両隣から離れて座る。にぎやかな周囲と、静かな中央を見比べてみよう。",
-      "en": "Three at the far left, and three more next to them. The twelve apostles are split into four groups of three, and they answer each other with gestures. Christ in the center sits apart from the people on both sides. Compare the busy people around him with the quiet center."
-    },
-    {
-      "ja": "Museo del Cenacolo Vinciano／DescriVedendo（公式掲載資料）",
-      "en": "Museo del Cenacolo Vinciano / DescriVedendo (material on the official site)"
-    },
-    {
-      "ja": "十二使徒がキリストの左右で三人ずつ二組、合計四組に分かれる配置を説明している。画像ではまず左端の一組を示す。",
-      "en": "It explains how the twelve apostles are split into two groups of three on each side of Christ, four groups in all. The image first shows the group at the far left."
-    },
-    {
-      "ja": "光輪のかわりに",
-      "en": "Instead of a halo"
-    },
-    {
-      "ja": "キリストの頭の後ろに、くっきりした輪はない。あるのは中央の窓と明るい空。美術館の解説では、この自然の光が従来の光輪に代わる表現として読まれている。",
-      "en": "There is no clear ring behind Christ's head. There is only the central window and the bright sky. In the museum's guide, this natural light is read as taking the place of the usual halo."
-    },
-    {
-      "ja": "窓の空の明るさが伝統的な光輪に代わるとする美術館の象徴的な読み取り。作者自身の発言として断定しない。",
-      "en": "The museum's symbolic reading that the bright sky in the window takes the place of a traditional halo. It is not presented as the artist's own words."
-    },
-    {
-      "ja": "食卓の下に残る切れ目",
-      "en": "The gap left under the table"
-    },
-    {
-      "ja": "中央の下部は、絵が弧を描いて途切れている。これは十七世紀に厨房へ通じる出入口を広げた跡で、キリストの足元が失われた部分。絵の傷みが、すべて同じ理由で起きたわけではない。",
-      "en": "At the bottom center, the painting stops in an arch shape. This is where a doorway to the kitchen was made bigger in the 17th century, and Christ's feet were lost there. Not all the damage to the painting happened for the same reason."
-    },
-    {
-      "ja": "足元の灰色のアーチ形部分は、十七世紀に厨房へ通じる扉を拡張した結果と説明される。この箇所を顔料の自然劣化とは混同しない。",
-      "en": "The gray arch-shaped part at the feet is explained as the result of making the door to the kitchen bigger in the 17th century. Do not confuse this part with natural damage to the paint."
-    },
-    {
-      "ja": "資料：ゆっくり描くための選択",
-      "en": "Source: Choosing to paint slowly"
-    },
-    {
-      "ja": "画像だけでは判別できない制作技法の話。乾いた下地に描く方法なら、時間をかけて細部を直せる。一方、顔料は湿った漆喰に取り込まれず、傷みやすかった。劣化には室内環境も関わる。現在の保存は、空気の管理にも及んでいる。",
-      "en": "A story about the painting method that you cannot tell from the image alone. Painting on a dry surface lets the artist take time and fix small details. But the paint did not become part of wet plaster, so it was easily damaged. The conditions in the room also played a part in the damage. Today, protecting the painting also includes controlling the air."
-    },
-    {
-      "ja": "乾いた下地への制作は遅い作業と修正を可能にする一方、顔料層が脆弱で環境条件とともに劣化に関与した。1999年までの大修復後は空気や入場者数の管理も行われる。",
-      "en": "Working on a dry surface allowed slow work and changes, but the paint layer was weak and, together with the room's conditions, played a part in the damage. After the big restoration that lasted until 1999, the air and the number of visitors are also controlled."
-    },
-    {
-      "ja": "白一色ではない石の肌",
-      "en": "Stone that is not just white"
-    },
-    {
-      "ja": "正面の石を見比べると、明るい部分にも淡い色や筋があります。公式資料によると、建設に使われたのは桃色の筋をもつカンドーリアの大理石。写真から産地を断定するのではなく、見える表面と採石場の記録を結びつける手がかりです。",
-      "en": "If you compare the stones on the front, even the bright parts have pale colors and lines. Official sources say the cathedral was built with Candoglia marble, which has pink lines. You cannot tell where the stone came from just by looking at the photo, but this is a clue that links the surface you see with the records of the quarry."
-    },
-    {
-      "ja": "大聖堂に使う大理石はピエモンテ州カンドーリアの採石場に由来し、桃色の筋をもつと説明している。計画当初の煉瓦から大理石へ変更した経緯も記載されている。",
-      "en": "It explains that the marble used for the cathedral comes from the Candoglia quarry in Piedmont and has pink lines. It also says that the first plan used brick, and then changed to marble."
-    },
-    {
-      "ja": "尖塔の上にも、人がいる",
-      "en": "There are people on the spires, too"
-    },
-    {
-      "ja": "尖った輪郭の先を拡大すると、人物像が立っています。建物の屋根をただ尖らせただけではなく、一つずつ彫刻が組み込まれた姿です。写真だけで個々の像の制作年代や、原像か写しかまでは判断できません。",
-      "en": "If you zoom in on the tips of the pointed shapes, you can see statues of people standing there. The roof is not just made pointed; each spire has a sculpture built into it. The photo alone cannot tell you when each statue was made, or whether it is the original or a copy."
-    },
-    {
-      "ja": "石の旅は、水の上を通った",
-      "en": "The stone traveled over water"
-    },
-    {
-      "ja": "大理石は船に載せられ、トーチェ川からマッジョーレ湖へ、ティチーノ川とナヴィリオ・グランデを経て街へ運ばれました。大聖堂近くには石材を降ろす船溜まりもありました。広場の写真に水路は写っていませんが、建物の大きさを支えた道です。",
-      "en": "The marble was put on boats and carried from the Toce River to Lake Maggiore, then along the Ticino River and the Naviglio Grande into the city. Near the cathedral, there was also a small harbor where the stone was unloaded. The photo of the square does not show any canal, but this was the route that made such a big building possible."
-    },
-    {
-      "ja": "石材はトーチェ川、マッジョーレ湖、ティチーノ川、ナヴィリオ・グランデを通り、閘門を経て大聖堂近くの小さな船溜まりへ運ばれた。水運は1920年まで続いたと記載されている。",
-      "en": "The stone went along the Toce River, Lake Maggiore, the Ticino River and the Naviglio Grande, through locks, to a small harbor near the cathedral. It says this water transport went on until 1920."
-    },
-    {
-      "ja": "同じ場所を、別の石が受け継ぐ",
-      "en": "Another stone takes the same place"
-    },
-    {
-      "ja": "カレッリ尖塔の聖ゲオルギウス像は、空襲で損傷した原像を守るため、1950年代に写しへ置き換えられました。修復された原像は大聖堂美術館にあります。この尖塔は正面写真では確認できないため、資料として扱います。写しと原像は、屋外の姿を保つ役割と作品を保存する役割を分けています。",
-      "en": "The statue of Saint George on the Carelli Spire was replaced with a copy in the 1950s to protect the original, which was damaged in an air raid. The restored original is in the Duomo Museum. You cannot see this spire in the photo of the front, so it is treated as a source. The copy and the original have different jobs: one keeps the look outside, and the other keeps the artwork safe."
-    },
-    {
-      "ja": "カレッリ尖塔の聖ゲオルギウス像は、1943年の空襲で損傷した1403年の原像を保存するため、1950年代にマリオ・バセッティが制作した写し。修復された原像は大聖堂美術館に展示されていると説明している。",
-      "en": "The statue of Saint George on the Carelli Spire is a copy made by Mario Bassetti in the 1950s to protect the 1403 original, which was damaged in an air raid in 1943. It says the restored original is on display in the Duomo Museum."
-    },
-    {
-      "ja": "空を区切る細い線",
-      "en": "Thin lines that divide the sky"
-    },
-    {
-      "ja": "頭上の明るい面はガラス、それを区切る骨組みは鉄。華やかな壁の装飾から視線を上げると、光を取り込みながら通路を覆う構造が見える。",
-      "en": "The bright surface above is glass, and the frame that divides it is iron. If you look up from the fancy wall decorations, you can see a structure that covers the walkway while letting light in."
-    },
-    {
-      "ja": "資料：雄牛の出身地",
-      "en": "Source: Where the bull comes from"
-    },
-    {
-      "ja": "床の雄牛はトリノの紋章。この写真では雄牛の細部は確認できないため、資料カードで紹介する。雄牛の上で回ると幸運が来るという言い伝えもあるが、その効き目が確認された史実ではない。",
-      "en": "The bull on the floor is the coat of arms of Turin. You cannot see the bull's details in this photo, so it is shown on a source card. There is also a legend that spinning on the bull brings good luck, but it is not a proven fact that it works."
-    },
-    {
-      "ja": "YesMilano（ミラノ公式観光サイト）",
-      "en": "YesMilano (official Milan tourism site)"
-    },
-    {
-      "ja": "雄牛の上で回って幸運を願う行為は言い伝えとして紹介される。幸運が生じるという因果関係が証明された事実ではない。",
-      "en": "Spinning on the bull to wish for good luck is introduced as a legend. It is not a proven fact that it causes good luck."
-    },
-    {
-      "ja": "椅子が道へ向く",
-      "en": "Chairs face the street"
-    },
-    {
-      "ja": "通路の両側には店やカフェ。写真の店先には椅子も見える。買い物だけでなく、一杯を飲みながら街を眺める時間も、この通りの風景に加わっている。",
-      "en": "There are shops and cafés on both sides of the walkway. You can also see chairs in front of the shops in the photo. Not only shopping, but also time spent watching the city over a drink is part of this street's scenery."
-    },
-    {
-      "ja": "公式観光案内は、カフェや店舗の並ぶ歴史的な商業アーケードを通ってスカラ広場へ至る経路を紹介している。",
-      "en": "The official tourism guide introduces a route to Piazza della Scala through a historic shopping arcade with cafés and shops."
-    },
-    {
-      "ja": "店の先にも続く道",
-      "en": "A path that goes on past the shops"
-    },
-    {
-      "ja": "中央の通路は店舗の入口だけで終わらない。ガッレリアはドゥオモ広場とスカラ広場をつなぐ屋根付きの道でもある。写真で見える通路の先を、街の動線としてたどってみよう。",
-      "en": "The central walkway does not end at the shop doors. The Galleria is also a covered street that connects Piazza del Duomo and Piazza della Scala. Follow the walkway you see in the photo as a route through the city."
-    },
-    {
-      "ja": "中庭に立つ高い塔",
-      "en": "A tall tower in the courtyard"
-    },
-    {
-      "ja": "中庭の写真では、煉瓦の壁から高い塔が突き出している。これはボーナ・ディ・サヴォイアの塔。防御を思わせる姿だけで城の歴史を決めつけず、宮廷の住まいや、後の博物館としての役割も合わせて考えたい。",
-      "en": "In the courtyard photo, a tall tower rises from the brick walls. This is the Tower of Bona of Savoy. Do not judge the castle's history only by its defensive look; think also about its role as a home for the court and, later, as a museum."
-    },
-    {
-      "ja": "写真の説明は、ボーナ・ディ・サヴォイアの塔を含む城の主中庭と特定している。",
-      "en": "The photo's description identifies it as the castle's main courtyard, including the Tower of Bona of Savoy."
-    },
-    {
-      "ja": "壁の内側を歩く人たち",
-      "en": "People walking inside the walls"
-    },
-    {
-      "ja": "写真の中庭では、人が門や案内表示の間を行き交っている。かつての城は、現在は博物館や文化施設を収める場所でもある。建物の外形が残っていても、訪れる理由や使い方は変わってきた。",
-      "en": "In the courtyard in the photo, people come and go between the gates and signs. The old castle is now also a place with museums and cultural spaces. Even if the building's outer shape remains, the reasons people visit and the way it is used have changed."
-    },
-    {
-      "ja": "壁から天井へ広がる木陰",
-      "en": "Tree shade spreading from the walls to the ceiling"
-    },
-    {
-      "ja": "アッセの間には、レオナルドによる枝や結び紐のあずまやのような装飾が、壁から天井へ広がる。本物の木を植えたのではなく、描かれた空間だ。この室内は中庭の写真には写っていないため、公式資料をもとにしたカードで確認する。",
-      "en": "In the Sala delle Asse, a decoration by Leonardo, like an arbor of branches and knotted cords, spreads from the walls to the ceiling. No real trees were planted; it is a painted space. This room is not in the courtyard photo, so you check it on a card based on official sources."
-    },
-    {
-      "ja": "Art Bonus／Comune di Milano（公式）",
-      "en": "Art Bonus / Comune di Milano (official)"
-    },
-    {
-      "ja": "レオナルドによる樹木のあずまやを表す装飾が、壁から天井全体へ広がる。スフォルツァ家に仕えていたミラノ滞在期の仕事と記されている。",
-      "en": "A decoration by Leonardo showing an arbor of trees spreads from the walls over the whole ceiling. It is described as work from his time in Milan, when he served the Sforza family."
-    },
-    {
-      "ja": "Ministero della Cultura（イタリア文化省）",
-      "en": "Ministero della Cultura (Italian Ministry of Culture)"
-    },
-    {
-      "ja": "スフォルツァ家が客や大使を迎える重要な部屋だったと説明し、ルドヴィーコに招かれたレオナルドが装飾したこと、枝と結び紐の架空のあずまやを描いたことを記している。",
-      "en": "It explains that this was an important room where the Sforza family welcomed guests and ambassadors, and says that Leonardo, invited by Ludovico, decorated it and painted an imaginary arbor of branches and knotted cords."
-    },
-    {
-      "ja": "客を迎えるための絵",
-      "en": "A painting for welcoming guests"
-    },
-    {
-      "ja": "アッセの間は、スフォルツァ家が客や大使を迎える場だった。ルドヴィーコに招かれたレオナルドが装飾した部屋で、人と人が会っていた。絵の題材に加えて部屋の用途を見ると、宮廷と芸術のつながりがわかる。",
-      "en": "The Sala delle Asse was where the Sforza family welcomed guests and ambassadors. Leonardo, invited by Ludovico, decorated this room, and people met each other here. If you look at what the room was used for, not only what is painted, you can see the link between the court and art."
-    },
-    {
-      "ja": "先代劇場の火災",
-      "en": "The fire at the theater before it"
-    },
-    {
-      "ja": "1776年、火災で失われたのはスカラ座ではなく、その前にあったドゥカーレ劇場。スカラ座はその後に建設された。この写真に火災の様子は写っていない。",
-      "en": "In 1776, the building lost in a fire was not La Scala but the Teatro Ducale that stood before it. La Scala was built after that. This photo does not show the fire."
-    },
-    {
-      "ja": "Museo Teatrale alla Scala（公式）",
-      "en": "Museo Teatrale alla Scala (official)"
-    },
-    {
-      "ja": "1776年に先代のドゥカーレ劇場が火災で失われ、1778年にスカラ座が完成。1943年の空襲で大きな被害を受け、再建後1946年に再開した。",
-      "en": "In 1776, the earlier Teatro Ducale was lost in a fire, and La Scala was finished in 1778. It was badly damaged in an air raid in 1943, and after rebuilding it opened again in 1946."
-    },
-    {
-      "ja": "空襲で傷ついた劇場",
-      "en": "A theater hurt in an air raid"
-    },
-    {
-      "ja": "公式の劇場史には、1943年8月の空襲でスカラ座が大きな被害を受けたとある。現在の外観の写真は当時の被害を示すものではない。",
-      "en": "The official theater history says La Scala was badly damaged in an air raid in August 1943. The photo of the building today does not show that damage."
-    },
-    {
-      "ja": "再開の前と、再開の日",
-      "en": "Before the reopening, and the day it reopened"
-    },
-    {
-      "ja": "記録によると、スカラ座は1946年5月に演奏会とともに再開した。その正式な再開より前、戦災を受けた劇場での演奏では、観客が普通の椅子に座ったという。再開の記念公演とは別の出来事として読み分けたい。日付だけでは、建物が閉じた原因までは特定できない。",
-      "en": "The records say La Scala reopened in May 1946 with a concert. Before that official reopening, at concerts in the war-damaged theater, the audience is said to have sat on ordinary chairs. Read this as a different event from the reopening concert. The date alone cannot tell you why the building had closed."
-    },
-    {
-      "ja": "戦災後、正式再開に先立つ演奏では、観客が普通の椅子に座った。再開記念公演と区別しよう。",
-      "en": "After the war damage, at a concert before the official reopening, the audience sat on ordinary chairs. Don't mix it up with the reopening concert."
-    },
-    {
-      "ja": "記録１：カメリーノの祭壇",
-      "en": "Record 1: The Camerino altar"
-    },
-    {
-      "ja": "クリヴェッリのカメリーノ祭壇画は、もともとカメリーノのサン・ドメニコ教会の主祭壇に置かれていた。ブレラ宮殿中庭の写真に、この絵は写っていない。",
-      "en": "Crivelli's Camerino Altarpiece was first placed on the main altar of the church of San Domenico in Camerino. This painting is not in the photo of the Brera Palace courtyard."
-    },
-    {
-      "ja": "記録２：ミラノへ届いた箱",
-      "en": "Record 2: The boxes that came to Milan"
-    },
-    {
-      "ja": "公式の作品解説によると、カメリーノの祭壇画は1811年にブレラへ届いた。ナポレオン政権下、委員は各地の絵を学生が学べる収集を目指し、マルケの教会などから作品を徴発した。",
-      "en": "The official guide to the work says the Camerino altarpiece arrived at Brera in 1811. Under Napoleon's government, officials wanted a collection where students could study paintings from many places, and they took works from churches and other places in the Marche."
-    },
-    {
-      "ja": "別々の場所に残る板絵",
-      "en": "Panels that stayed in different places"
-    },
-    {
-      "ja": "作品解説では、三つの主要画面はブレラに残り、上部の三点は取引を経てフランクフルトとベルンに分かれたと説明される。中庭の写真からは板絵の細部を確かめられない。",
-      "en": "The guide to the work explains that the three main panels stayed at Brera, and the three upper pieces changed hands and ended up split between Frankfurt and Bern. You cannot check the details of the panels in the courtyard photo."
-    },
-    {
-      "ja": "別の収集：絵画館の始まり",
-      "en": "Another collection: How the Pinacoteca began"
-    },
-    {
-      "ja": "ブレラ絵画館は1809年に正式に設立された。その前にも、学校の学生が作品を学べるよう収集があった。この一般的な沿革だけでは、個別の作品の元の場所はわからない。",
-      "en": "The Pinacoteca di Brera was officially founded in 1809. Even before that, there was a collection so that the school's students could study artworks. This general history alone does not tell you where each work was first kept."
-    },
-    {
-      "ja": "別の作品：ローマから来た絵",
-      "en": "Another work: A painting from Rome"
-    },
-    {
-      "ja": "公式解説によると、マンテーニャの《死せるキリスト》はボッシがローマの美術商のもとで見つけ、1824年にブレラに入った。カメリーノの祭壇画とは別の作品。",
-      "en": "The official guide says Bossi found Mantegna's The Dead Christ at an art dealer in Rome, and it came to Brera in 1824. It is a different work from the Camerino altarpiece."
-    },
-    {
-      "ja": "マンテーニャの《死せるキリスト》は、ボッシがローマの美術商のもとで見つけ、1824年にブレラの所蔵となった。",
-      "en": "Bossi found Mantegna's The Dead Christ at an art dealer in Rome, and it joined the Brera collection in 1824."
-    },
-    {
-      "ja": "平土間の椅子",
-      "en": "The chairs on the main floor"
-    },
-    {
-      "ja": "初期には平土間の椅子を動かせた。座りたい客は椅子を借り、床は舞踏会など別の用途にも使われた。",
-      "en": "In the early days, the chairs on the main floor could be moved. Guests who wanted to sit rented a chair, and the floor was also used for other things, such as balls."
-    },
-    {
-      "ja": "桟敷の内装",
-      "en": "Inside the boxes"
-    },
-    {
-      "ja": "桟敷を所有する家族は、各々の好みで内装を選ぶことができた。",
-      "en": "The families who owned the boxes could each choose the decoration inside as they liked."
-    },
-    {
-      "ja": "客席を照らす灯り",
-      "en": "Lights for the seats"
-    },
-    {
-      "ja": "電灯の導入によって客席は明るく照らされた。資料は椅子の固定方法には触れない。",
-      "en": "With electric lights, the seating area became brightly lit. The source does not say how the chairs were fixed."
-    },
-    {
-      "ja": "画面の内側・衣装",
-      "en": "Inside the painting: the clothes"
-    },
-    {
-      "ja": "美術館は赤と緑、青と白などの衣装の配色を、イタリアとフランスの旗への暗示と解説している。",
-      "en": "The museum explains that the colors of the clothes, such as red and green, or blue and white, hint at the flags of Italy and France."
-    },
-    {
-      "ja": "画面の外側・最初の観客",
-      "en": "Outside the painting: the first viewers"
-    },
-    {
-      "ja": "1859年、統一運動の進展を祝うブレラの展覧会で《接吻》が発表された。",
-      "en": "In 1859, The Kiss was first shown at a Brera exhibition that celebrated the progress of the movement to unite Italy."
-    },
-    {
-      "ja": "別作品の視点",
-      "en": "A view from another work"
-    },
-    {
-      "ja": "マンテーニャ《死せるキリスト》では身体の短縮表現が鑑賞者を場面に引き込む。",
-      "en": "In Mantegna's The Dead Christ, the shortened view of the body pulls viewers into the scene."
-    },
-    {
-      "ja": "収蔵のきっかけ",
-      "en": "How it joined the collection"
-    },
-    {
-      "ja": "《接吻》は発注者の遺贈で1886年に絵画館の所蔵になった。これは公開当時とは別の出来事。",
-      "en": "The Kiss became part of the Pinacoteca's collection in 1886, left in the will of the person who ordered it. This is a different event from when it was first shown."
-    },
-    {
-      "ja": "資料：絵の光は、部屋の窓から",
-      "en": "Source: The light in the painting comes from the room's windows"
-    },
-    {
-      "ja": "美術館の解説によると、絵の中の光は、旧食堂の左側にある本物の窓からの光とそろえて描かれている。そのため、絵の食卓が部屋の続きに見える。写真では窓と絵の向きを確かめにくいので、資料で紹介する。",
-      "en": "The museum's guide says the light in the painting was painted to match the light from the real windows on the left side of the old refectory. Because of this, the table in the painting looks like part of the room. In the photo it is hard to check which way the windows and the painting face, so it is shown as a source."
-    },
-    {
-      "ja": "絵の主光源は旧食堂の左側からの採光とそろう。それで絵の食卓と実際の部屋が地続きに見える。",
-      "en": "The main light in the painting matches the light from the windows on the left side of the old refectory. So the table in the painting and the real room look like one space."
-    },
-    {
-      "ja": "資料：腕と顔が、別々の相手へ",
-      "en": "Source: Arms and face, toward different people"
-    },
-    {
-      "ja": "美術館の解説では、マタイは腕をキリストのほうへ伸ばしながら、顔は隣の使徒たちへ向けている。いま聞いた言葉に気づかせようとする姿だと読まれている。作者が書き残した意図ではなく、館の解釈。",
-      "en": "In the museum's guide, Matthew reaches his arms toward Christ, but turns his face to the apostles next to him. This is read as him trying to make them notice the words they just heard. This is the museum's reading, not an intention the artist wrote down."
-    },
-    {
-      "ja": "館はマタイが隣の使徒たちに、いま聞いた言葉への注意を促す姿と解説する。腕と顔が別々の相手を結ぶ。",
-      "en": "The museum explains that Matthew is asking the apostles next to him to notice the words they just heard. His arms and his face connect him to different people."
-    },
-    {
-      "ja": "資料：広場の下の洗礼堂",
-      "en": "Source: The baptistery under the square"
-    },
-    {
-      "ja": "大聖堂管理財団によると、広場の地下には前の洗礼堂サン・ジョヴァンニ・アッレ・フォンティの跡が残る。新しい大聖堂を建てるために壊され、埋められた。アンブロジウスがアウグスティヌスに洗礼を授けた場所でもある。広場の写真には写っていない。",
-      "en": "According to the foundation that runs the cathedral, the remains of an earlier baptistery, San Giovanni alle Fonti, are under the square. It was torn down and buried to build the new cathedral. It is also the place where Ambrose baptized Augustine. It is not in the photo of the square."
-    },
-    {
-      "ja": "広場の地下の洗礼堂は、新しい大聖堂を建てるために取り壊され、埋められた。",
-      "en": "The baptistery under the square was pulled down and buried to build the new cathedral."
-    },
-    {
-      "ja": "サン・ジョヴァンニ・アッレ・フォンティは洗礼堂。アンブロジウスがアウグスティヌスに洗礼を授けた場所でもある。",
-      "en": "San Giovanni alle Fonti is a baptistery. It is also where Ambrose baptised Augustine."
-    },
-    {
-      "ja": "資料：名前を残す名簿",
-      "en": "Source: A list that keeps names"
-    },
-    {
-      "ja": "大聖堂管理財団によると、寄付をした人は、希望すれば紙とオンラインの名簿に名前を残せる。石や瓦に名前を刻むのではない。",
-      "en": "According to the foundation that runs the cathedral, people who give money can leave their names in a paper list and an online list if they wish. Names are not carved into stone or tiles."
-    },
-    {
-      "ja": "寄付者は希望すれば、紙とオンラインの名簿に名前を載せられる。",
-      "en": "If they want, people who give money can have their names put on a list, on paper and online."
-    },
-    {
-      "ja": "資料：ピエタの部屋の、前の姿",
-      "en": "Source: What the Pietà room used to be"
-    },
-    {
-      "ja": "城の美術館によると、ロンダニーニのピエタが置かれた展示室は、もとはスペイン病院で、病気の兵士もここで療養した。中庭の写真には写っていない。",
-      "en": "According to the castle museum, the room where the Rondanini Pietà is shown was once the Spanish Hospital, and sick soldiers were also cared for there. It is not in the courtyard photo."
-    },
-    {
-      "ja": "現在の展示室は旧スペイン病院で、病気の兵士もここで療養した。",
-      "en": "The museum room today was once the Spanish Hospital. Sick soldiers also stayed here to get better."
-    },
-    {
-      "ja": "資料：作り変え続けた像",
-      "en": "Source: A statue he kept changing"
-    },
-    {
-      "ja": "城の美術館によると、ミケランジェロは晩年の約十年、この像を繰り返し作り変えた。今の展示では、像の周りを歩いて多方向から見られる。",
-      "en": "According to the castle museum, Michelangelo reworked this statue again and again for about the last ten years of his life. In today's display, you can walk around the statue and see it from many sides."
-    },
-    {
-      "ja": "晩年の約十年間に繰り返し作り変えた彫刻だと城の美術館は説明する。",
-      "en": "The castle's museum explains that he changed this sculpture again and again for about ten years, late in his life."
-    },
-    {
-      "ja": "現展示では像の周囲から多方向で見られる。正面の写真一枚だけがその姿とは限らない。",
-      "en": "In the room today, you can walk around the statue and see it from many sides. One photo from the front doesn't show all of it."
     }
   ]
 }

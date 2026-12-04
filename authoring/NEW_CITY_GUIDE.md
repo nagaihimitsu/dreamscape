@@ -36,7 +36,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 
 - 専用のブランチで作業します。`manifest.json` に都市IDを足すと、都市のデータファイル `cities/<都市ID>/<都市ID>.data.json` を置くまで `journey:readiness`・`journey:transit` が止まります（「都市 <都市ID> のデータファイル cities/<都市ID>/<都市ID>.data.json がありません」）。
 - `<旅行編>/manifest.json` の `cities` に `{ "id": "<都市ID>", "nameJa": "<都市名>" }` を、旅の順の位置に足します。`nameJa` は都市の欄（`city`）の `nameJa` と同じにします（違うと止まる）。
-- 都市のデータは、都市のフォルダ `cities/<都市ID>/` の1つのデータファイル `<都市ID>.data.json` に書きます（手順6）。旅行編のカタログは `journey.data.json` に書きます。どちらも直接編集します。
+- 都市のデータは、都市のフォルダ `cities/<都市ID>/` の1つのデータファイル `<都市ID>.data.json` に書きます（手順6）。カタログは、その都市の項目（観光地・クイズの相手・デート・エピソード・品物など）をそのデータファイルの `catalogs` に、どの都市にも属さない項目（写真の台帳・背景・人物の絵など）を `journey.data.json` の `catalogs` に書きます。どちらも直接編集します。
 - 前の都市のデータファイルの `city` の `nextCityId` に新しい都市を書きます。書けるのは `manifest.json` で次の順にある都市だけです。新しい都市が制作中（`productionStatus: "prototype"`）でも書けます。次の都市が公開されるまで、遊ぶ人は前の都市にとどまります（[FUTURE_CITIES](FUTURE_CITIES.md)）。
 - 旅行編の設定は全都市に効きます。次の点に気をつけます。
   - 乗り物：`transportModes` は旅行編ごとに徒歩のほかに2つまでです。新しい都市はその中から使います。インド編ならオートリキシャ（`auto_rickshaw`）と地下鉄（`metro`）です。3つ目を足すと止まります。都市ごとに乗り物を変える仕組みはまだありません。
@@ -238,7 +238,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 - 作るもの：
   - 場合A：`manifest.json` の `cities` に都市を足し、都市のフォルダ `cities/<都市ID>/` に `<都市ID>.data.json`（欄 `city`・`travel`・`travelSettings`、乗り物を宣言した旅行編では `transit` も）を作る。既にある都市（例：`cities/milano/milano.data.json`）を参考にし、`npm run content:inspect -- <データファイル>` で1ファイルを確かめ、`npm run content:build` で全体を検査する。
   - 場合B：`journey:new` が作った都市のデータファイルを、実在のデータに直接置き換える。
-  - 旅行編のカタログ（デートの行き先・観光地・観察ポイント・背景・画像など）は `journey.data.json` の `catalogs` の中に書く。経路の出典は `routeSources` と `sourceRef`。
+  - カタログは、都市の項目（デートの行き先・観光地・観察ポイントなど）を都市のデータファイルの `catalogs` に、どの都市にも属さない項目（背景・画像など）を `journey.data.json` の `catalogs` に書く。経路の出典は `routeSources` と `sourceRef`。
   - 都市の欄（`city`）：`countryCode`・`nameJa`・`themeJa`・`landmarkIdsPlanned`・`productionStatus`（制作中は `prototype`）、任意の `nextCityId`・`arrivalStoryId`・`backdropImagePath` か `backdropAssetId`。
   - 場合A：前の都市の `nextCityId`。
 - 守る決まり：作業用JSONは編集用の写しで、正本は `content/` です。書き出しは `content/`・`public/` の外へ。`baseFingerprint` は手で変えない。地点・出来事のIDは都市をまたいで重ねない。

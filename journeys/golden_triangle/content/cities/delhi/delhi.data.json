@@ -12363,5 +12363,1756 @@
         "claimJa": "ニューデリー駅では、客引きが上の階の外国人向け窓口へ行かせないよう、窓口は改装中で閉まっている、道の向かいに移った、などと言う（旅行ガイドの記述）。"
       }
     ]
+  },
+  "catalogs": {
+    "battles/catalog.json": {
+      "schemaVersion": 1,
+      "battles": [
+        {
+          "id": "gt_delhi_main_red_fort_battle",
+          "titleJa": "質問は英語で",
+          "descriptionJa": "レッド・フォートの商店街で、遠足の中学生三十八人に英語の質問攻めにされる。一人だけ、ノートを開かない少年がいる。",
+          "landmarkId": "delhi_red_fort",
+          "enemyNameJa": "ニディ先生",
+          "enemyTitleJa": "一時間後のバスを守る引率教師",
+          "enemyDescriptionJa": "遠足の引率の先生。三十八人の生徒と、英語の宿題と、帰りのバスの時刻を背負っている。謝り慣れているが、一年話さない生徒のことも、ちゃんと数に入れている。",
+          "storyId": "places/gt_delhi_red_fort.gt_delhi_main_red_fort_battle",
+          "quizId": "gt_delhi_main_red_fort_quiz",
+          "backgroundId": "gt_bg_delhi_red_fort",
+          "portrait": "abstract"
+        },
+        {
+          "id": "gt_delhi_main_qutb_minar_battle",
+          "titleJa": "抱けない柱",
+          "descriptionJa": "クトゥブ・ミナールの鉄柱の柵を、一人の父親がまたごうとしている。娘の試験のための、祖父の代からの願掛けだった。",
+          "landmarkId": "delhi_qutb_minar",
+          "enemyNameJa": "ラームキシャン",
+          "enemyTitleJa": "柵を越えたい理科の教師",
+          "enemyDescriptionJa": "ウッタル・プラデーシュ州の町から、夜行バスで来た理科の教師。娘には、柱は魔法じゃないと教えた。それでも、泣いて頼まれた約束だけは、科学では片付けられない。",
+          "storyId": "places/gt_delhi_qutb_minar.gt_delhi_main_qutb_minar_battle",
+          "quizId": "gt_delhi_main_qutb_minar_quiz",
+          "backgroundId": "gt_bg_delhi_qutb_minar",
+          "portrait": "abstract"
+        },
+        {
+          "id": "gt_delhi_main_humayun_tomb_battle",
+          "titleJa": "三人目の友達",
+          "descriptionJa": "フマユーン廟で、隠れて会っていた大学生の二人に「友達のふり」を頼まれる。現れた叔父は、元税務調査官だった。",
+          "landmarkId": "delhi_humayun_tomb",
+          "enemyNameJa": "スレーシュ",
+          "enemyTitleJa": "申告の嘘を嗅ぎ分ける叔父",
+          "enemyDescriptionJa": "所得税の調査官を三十五年務めた。姪の連れを帳簿のように問いただす。なぜか胸ポケットに、赤い薔薇を一輪さしている。",
+          "storyId": "places/gt_delhi_humayun_tomb.gt_delhi_main_humayun_tomb_battle",
+          "quizId": "gt_delhi_main_humayun_tomb_quiz",
+          "backgroundId": "gt_bg_delhi_humayun_tomb",
+          "portrait": "abstract"
+        },
+        {
+          "id": "gt_delhi_main_jama_masjid_battle",
+          "titleJa": "雨の匂い一瓶",
+          "descriptionJa": "ジャーマー・マスジドの下の路地で、香油屋の店の存続を懸けた賭けの「客」にされる。同情で買うなら、出ていけと言われて。",
+          "landmarkId": "delhi_jama_masjid",
+          "enemyNameJa": "ハミード",
+          "enemyTitleJa": "六十年、路地で香りを売る老人",
+          "enemyDescriptionJa": "モスクの足もとでアタル（香油）を売り続けてきた。値引きは同情だと言って、一ルピーもまけない。隣の若者が、なぜ店を買いたがるのかは知らない。",
+          "storyId": "places/gt_delhi_jama_masjid.gt_delhi_main_jama_masjid_battle",
+          "quizId": "gt_delhi_main_jama_masjid_quiz",
+          "backgroundId": "gt_bg_delhi_jama_masjid",
+          "portrait": "abstract"
+        },
+        {
+          "id": "gt_delhi_finale_battle",
+          "titleJa": "月が落ちた通り",
+          "descriptionJa": "デリー最後の日、カムラが姿を消した。疑いの目を向ける孫と、彼女の残した暗号の地図を読み解き、夜の旧市街を捜す。",
+          "landmarkId": null,
+          "scope": "city_finale",
+          "cityId": "delhi",
+          "enemyNameJa": "アマン",
+          "enemyTitleJa": "祖母を連れ帰りたい孫",
+          "enemyDescriptionJa": "カムラの孫。祖母の引っ越しと、数日後に迫った自分の結婚式の準備で、家族中の頼みごとを引き受けている。何も頼まない祖母の考えだけが、分からない。",
+          "storyId": "places/gt_delhi_red_fort.gt_delhi_finale_battle",
+          "quizId": "gt_delhi_finale_quiz",
+          "backgroundId": "gt_bg_delhi_red_fort",
+          "portrait": "abstract"
+        },
+        {
+          "id": "gt_delhi_special_station_battle",
+          "titleJa": "今朝決まった運休",
+          "descriptionJa": "ニューデリー駅の前で、名札の青年が列車の運休を告げる。",
+          "enemyNameJa": "青年",
+          "enemyTitleJa": "駅前の「案内係」",
+          "enemyDescriptionJa": "駅前の同じ角に、毎朝立っている。白いシャツに名札を下げ、困った顔の旅行者には、誰よりも先に声をかける。",
+          "storyId": "places/gt_delhi_inserts.gt_delhi_depart_scam_quiz",
+          "quizId": "gt_delhi_special_station_quiz",
+          "format": "B",
+          "landmarkId": "delhi_new_delhi_station",
+          "backgroundId": "gt_bg_delhi_station_front",
+          "portrait": "abstract",
+          "reasoning": {
+            "kind": "contradiction",
+            "roundIndex": 1,
+            "caseClueIds": [
+              "gt_delhi_clue_station_vest",
+              "gt_delhi_clue_dubey_announcement",
+              "gt_delhi_clue_station_office"
+            ],
+            "correctClueIds": [
+              "gt_delhi_clue_dubey_announcement"
+            ]
+          }
+        }
+      ]
+    },
+    "encounters/catalog.json": {
+      "schemaVersion": 1,
+      "items": [
+        {
+          "id": "gt_delhi_kamla_memo",
+          "cityId": "delhi",
+          "nameJa": "カムラの段ボールのメモ",
+          "descriptionJa": "カムラが段ボールの切れ端に書いてくれた、デリーの五つの行き先。",
+          "iconPath": "assets/items/gt_delhi_kamla_memo.webp",
+          "linesJa": [
+            "赤い城、暗くなってから。",
+            "クトゥブ・ミナール、鉄の柱、もう抱けない、腹立たしい。",
+            "フマユーン廟、東の門から三本目の木陰。",
+            "ジャーマー・マスジド、朝のニハーリー、階段の下の店。",
+            "月が水に落ちた所で、最後の買い物。",
+            {
+              "textJa": "ジャイプール。通りで踊った夜",
+              "when": {
+                "epilogueStarted": "jaipur"
+              }
+            }
+          ],
+          "carry": "journey"
+        },
+        {
+          "id": "gt_delhi_rain_attar",
+          "cityId": "delhi",
+          "nameJa": "雨の匂いの小瓶",
+          "descriptionJa": "ジャーマー・マスジドの路地で、自分で買った香油。夏の終わりの、最初の雨の匂い。",
+          "iconPath": "assets/items/gt_delhi_rain_attar.webp",
+          "carry": "journey"
+        },
+        {
+          "id": "gt_delhi_aman_wedding_invitation",
+          "cityId": "delhi",
+          "nameJa": "アマンの結婚式の案内",
+          "descriptionJa": "ジャイプールの旧市街での結婚式の知らせ。",
+          "iconPath": "assets/items/gt_delhi_aman_wedding_invitation.webp",
+          "carry": "journey"
+        },
+        {
+          "id": "gt_delhi_family_photo",
+          "cityId": "delhi",
+          "nameJa": "十四人の写真",
+          "descriptionJa": "インド門で、写真屋がその場で刷った写真。知らない家族と、二人。",
+          "iconPath": "assets/items/gt_delhi_family_photo.webp",
+          "carry": "journey"
+        },
+        {
+          "id": "gt_delhi_govind_card",
+          "cityId": "delhi",
+          "nameJa": "ゴーヴィンドの名刺",
+          "descriptionJa": "カトラー・ニールの布の問屋、ゴーヴィンドの名刺。裏に、アーグラの刺繍屋ラフィークへの走り書きがある。名前を出せば、問屋の値段で売ってもらえる。",
+          "iconPath": "assets/items/gt_delhi_govind_card.webp",
+          "carry": "journey"
+        }
+      ],
+      "encounters": []
+    },
+    "learning/local-words.json": {
+      "schemaVersion": 1,
+      "words": [
+        {
+          "id": "gt_delhi_word_bas",
+          "cityId": "delhi",
+          "mentionsJa": [],
+          "word": "बस",
+          "reading": "バス",
+          "meaningJa": "もういい、そこまで（十分だ）",
+          "noteJa": "「十分な」という意味の語で、「もういい！　やめて！」と言うときにも使う。英語の bus から来た同じ音の語（バス）とは別の語。",
+          "sources": [
+            {
+              "publisher": "Digital South Asia Library（シカゴ大学）",
+              "title": "R. S. McGregor, The Oxford Hindi-English Dictionary（बस、p. 713）",
+              "url": "https://dsal.uchicago.edu/cgi-bin/app/mcgregor_query.py?qs=%E0%A4%AC%E0%A4%B8&searchhws=yes",
+              "checkedAt": "2026-11-12",
+              "claimType": "documented_fact",
+              "claimJa": "बस（bas）の項：形容詞「十分な」、間投詞「もういい！　やめて！」。別の項に、英語の bus から来た「バス（乗り物）」がある。"
+            }
+          ]
+        },
+        {
+          "id": "gt_delhi_word_dadi",
+          "cityId": "delhi",
+          "word": "दादी",
+          "reading": "ダーディー",
+          "meaningJa": "父方のおばあさん",
+          "noteJa": "母方のおばあさんは、別の語（ナーニー）で呼ぶ。",
+          "sources": [
+            {
+              "publisher": "Digital South Asia Library（シカゴ大学）",
+              "title": "R. S. McGregor, The Oxford Hindi-English Dictionary（दादी、p. 489）",
+              "url": "https://dsal.uchicago.edu/cgi-bin/app/mcgregor_query.py?qs=%E0%A4%A6%E0%A4%BE%E0%A4%A6%E0%A5%80&searchhws=yes",
+              "checkedAt": "2026-11-12",
+              "claimType": "documented_fact",
+              "claimJa": "दादी（dādī）の項：「父方の祖母」。"
+            }
+          ]
+        },
+        {
+          "id": "gt_delhi_word_nihari",
+          "cityId": "delhi",
+          "word": "निहारी",
+          "reading": "ニハーリー",
+          "meaningJa": "朝ごはん（軽い朝の食事）",
+          "noteJa": "辞書では、नहारी（ナハーリー、軽い朝食）と同じ語の、地方の言い方とされている。",
+          "sources": [
+            {
+              "publisher": "Digital South Asia Library（シカゴ大学）",
+              "title": "R. S. McGregor, The Oxford Hindi-English Dictionary（निहारी、p. 576）",
+              "url": "https://dsal.uchicago.edu/cgi-bin/app/mcgregor_query.py?qs=%E0%A4%A8%E0%A4%BF%E0%A4%B9%E0%A4%BE%E0%A4%B0%E0%A5%80&searchhws=yes",
+              "checkedAt": "2026-11-12",
+              "claimType": "documented_fact",
+              "claimJa": "निहारी（nihārī）の項：नहारी と同じ語の地方の形。"
+            },
+            {
+              "publisher": "Digital South Asia Library（シカゴ大学）",
+              "title": "R. S. McGregor, The Oxford Hindi-English Dictionary（नहारी、p. 548）",
+              "url": "https://dsal.uchicago.edu/cgi-bin/app/mcgregor_query.py?qs=%E0%A4%A8%E0%A4%B9%E0%A4%BE%E0%A4%B0%E0%A5%80&searchhws=yes",
+              "checkedAt": "2026-11-12",
+              "claimType": "documented_fact",
+              "claimJa": "नहारी（nahārī）の項：「軽い朝食」。"
+            }
+          ]
+        },
+        {
+          "id": "gt_delhi_word_mitti",
+          "cityId": "delhi",
+          "word": "मिट्टी",
+          "reading": "ミッティ",
+          "meaningJa": "土、土壌、粘土",
+          "sources": [
+            {
+              "publisher": "Digital South Asia Library（シカゴ大学）",
+              "title": "R. S. McGregor, The Oxford Hindi-English Dictionary（मिट्टी、p. 811）",
+              "url": "https://dsal.uchicago.edu/cgi-bin/app/mcgregor_query.py?qs=%E0%A4%AE%E0%A4%BF%E0%A4%9F%E0%A5%8D%E0%A4%9F%E0%A5%80&searchhws=yes",
+              "checkedAt": "2026-11-12",
+              "claimType": "documented_fact",
+              "claimJa": "मिट्टी（miṭṭī）の項：「土、土壌、粘土」「ほこり」。"
+            }
+          ]
+        },
+        {
+          "id": "gt_delhi_word_gurdwara",
+          "cityId": "delhi",
+          "word": "गुरुद्वारा",
+          "reading": "グルドワーラー",
+          "meaningJa": "シク教の礼拝所",
+          "noteJa": "もとの意味は「グル（師）の住まい」。",
+          "sources": [
+            {
+              "publisher": "Digital South Asia Library（シカゴ大学）",
+              "title": "R. S. McGregor, The Oxford Hindi-English Dictionary（गुरु、p. 271）",
+              "url": "https://dsal.uchicago.edu/cgi-bin/app/mcgregor_query.py?qs=%E0%A4%97%E0%A5%81%E0%A4%B0%E0%A5%81&searchhws=yes",
+              "checkedAt": "2026-11-12",
+              "claimType": "documented_fact",
+              "claimJa": "गुरु（guru）の項の中の गुरुद्वारा：「グルの住まい、シク教の寺院」。"
+            }
+          ]
+        },
+        {
+          "id": "gt_delhi_word_langar",
+          "cityId": "delhi",
+          "word": "लंगर",
+          "reading": "ランガル",
+          "meaningJa": "誰でも食事ができる、無料の台所（施しの食事）",
+          "noteJa": "同じ語に「錨（いかり）」という意味もある。",
+          "sources": [
+            {
+              "publisher": "Digital South Asia Library（シカゴ大学）",
+              "title": "R. S. McGregor, The Oxford Hindi-English Dictionary（लंगर、p. 876）",
+              "url": "https://dsal.uchicago.edu/cgi-bin/app/mcgregor_query.py?qs=%E0%A4%B2%E0%A4%82%E0%A4%97%E0%A4%B0&searchhws=yes",
+              "checkedAt": "2026-11-12",
+              "claimType": "documented_fact",
+              "claimJa": "लंगर（laṅgar）の項：「錨」のほか、「公共の台所、施しの家、困っている人に配る食べ物」。"
+            }
+          ]
+        },
+        {
+          "id": "gt_delhi_word_khichdi",
+          "cityId": "delhi",
+          "word": "खिचड़ी",
+          "reading": "キチュリー",
+          "meaningJa": "米と豆をいっしょに煮た料理",
+          "noteJa": "「ごちゃまぜ」という意味でも使う。",
+          "sources": [
+            {
+              "publisher": "Digital South Asia Library（シカゴ大学）",
+              "title": "R. S. McGregor, The Oxford Hindi-English Dictionary（खिचड़ी、p. 237）",
+              "url": "https://dsal.uchicago.edu/cgi-bin/app/mcgregor_query.py?qs=%E0%A4%96%E0%A4%BF%E0%A4%9A%E0%A4%A1%E0%A4%BC%E0%A5%80&searchhws=yes",
+              "checkedAt": "2026-11-12",
+              "claimType": "documented_fact",
+              "claimJa": "खिचड़ी（khicṛī）の項：「米と豆を、ギーと香辛料でいっしょに煮た料理」「混ぜこぜ」。"
+            }
+          ]
+        },
+        {
+          "id": "gt_delhi_word_sahayak",
+          "cityId": "delhi",
+          "word": "सहायक",
+          "reading": "サハーヤク",
+          "meaningJa": "助ける人、助手",
+          "sources": [
+            {
+              "publisher": "Digital South Asia Library（シカゴ大学）",
+              "title": "R. S. McGregor, The Oxford Hindi-English Dictionary（सहायक、p. 998）",
+              "url": "https://dsal.uchicago.edu/cgi-bin/app/mcgregor_query.py?qs=%E0%A4%B8%E0%A4%B9%E0%A4%BE%E0%A4%AF%E0%A4%95&searchhws=yes",
+              "checkedAt": "2026-11-12",
+              "claimType": "documented_fact",
+              "claimJa": "सहायक（sahāyak）の項：形容詞「助ける、補助の」、名詞「助手、仲間」。"
+            }
+          ]
+        },
+        {
+          "id": "gt_delhi_word_chandni",
+          "cityId": "delhi",
+          "word": "चाँदनी",
+          "reading": "チャンドニー",
+          "meaningJa": "月の光",
+          "noteJa": "チャンドニー・チョーク（月光の広場）の「チャンドニー」。",
+          "sources": [
+            {
+              "publisher": "Digital South Asia Library（シカゴ大学）",
+              "title": "R. S. McGregor, The Oxford Hindi-English Dictionary（चाँदनी、p. 309）",
+              "url": "https://dsal.uchicago.edu/cgi-bin/app/mcgregor_query.py?qs=%E0%A4%9A%E0%A4%BE%E0%A4%81%E0%A4%A6%E0%A4%A8%E0%A5%80&searchhws=yes",
+              "checkedAt": "2026-11-12",
+              "claimType": "documented_fact",
+              "claimJa": "चाँदनी（cāṁdnī）の項：「月光、月の光」。"
+            }
+          ]
+        },
+        {
+          "id": "gt_delhi_word_yatrigan",
+          "cityId": "delhi",
+          "word": "यात्रीगण",
+          "reading": "ヤートリーガン",
+          "meaningJa": "乗客の皆さま、旅の皆さま",
+          "noteJa": "यात्री（ヤートリー、旅人・乗客）に、人の集まりを表す गण（ガン）が付いた形。",
+          "sources": [
+            {
+              "publisher": "Digital South Asia Library（シカゴ大学）",
+              "title": "R. S. McGregor, The Oxford Hindi-English Dictionary（यात्री、p. 843）",
+              "url": "https://dsal.uchicago.edu/cgi-bin/app/mcgregor_query.py?qs=%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A5%80&searchhws=yes",
+              "checkedAt": "2026-11-21",
+              "claimType": "documented_fact",
+              "claimJa": "यात्री（yātrī）の項：「旅人、巡礼者」「乗客」「旅行者」。"
+            },
+            {
+              "publisher": "Digital South Asia Library（シカゴ大学）",
+              "title": "R. S. McGregor, The Oxford Hindi-English Dictionary（गण、p. 253）",
+              "url": "https://dsal.uchicago.edu/cgi-bin/app/mcgregor_query.py?qs=%E0%A4%97%E0%A4%A3&searchhws=yes",
+              "checkedAt": "2026-11-21",
+              "claimType": "documented_fact",
+              "claimJa": "गण（gaṇ）の項：「集団、一団」。文法では、まとめて複数を表す語。"
+            }
+          ]
+        },
+        {
+          "id": "gt_delhi_word_kripya",
+          "cityId": "delhi",
+          "word": "कृपया",
+          "reading": "クリプヤー",
+          "meaningJa": "どうぞ、どうか（ていねいにお願いする言葉）",
+          "sources": [
+            {
+              "publisher": "Digital South Asia Library（シカゴ大学）",
+              "title": "R. S. McGregor, The Oxford Hindi-English Dictionary（कृपया、p. 212）",
+              "url": "https://dsal.uchicago.edu/cgi-bin/app/mcgregor_query.py?qs=%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE&searchhws=yes",
+              "checkedAt": "2026-11-21",
+              "claimType": "documented_fact",
+              "claimJa": "कृपया（kr̥payā）の項：副詞。कृपा करके（ご親切に、どうか）と同じ。"
+            }
+          ]
+        },
+        {
+          "id": "gt_delhi_word_dhyan",
+          "cityId": "delhi",
+          "word": "ध्यान",
+          "reading": "ディヤーン",
+          "meaningJa": "注意、心を向けること",
+          "noteJa": "ध्यान देना（ディヤーン・デーナー）で「注意を向ける」。「瞑想」という意味もある。",
+          "sources": [
+            {
+              "publisher": "Digital South Asia Library（シカゴ大学）",
+              "title": "R. S. McGregor, The Oxford Hindi-English Dictionary（ध्यान、p. 536）",
+              "url": "https://dsal.uchicago.edu/cgi-bin/app/mcgregor_query.py?qs=%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%A8&searchhws=yes",
+              "checkedAt": "2026-11-21",
+              "claimType": "documented_fact",
+              "claimJa": "ध्यान（dhyān）の項：「瞑想」「熟慮」「注意、心」。ध्यान देना で「注意を向ける」。"
+            }
+          ]
+        }
+      ]
+    },
+    "progression/journey.json": {
+      "schemaVersion": 1,
+      "episodes": [
+        {
+          "id": "gt_delhi_main_red_fort",
+          "kind": "episode",
+          "cityId": "delhi",
+          "landmarkId": "delhi_red_fort",
+          "requiredEpisodeIds": [],
+          "battleId": "gt_delhi_main_red_fort_battle",
+          "titleJa": "質問は英語で",
+          "descriptionJa": "レッド・フォートで、遠足の中学生たちに英語の質問攻めにされる。",
+          "clearTitleJa": "三十九人目の聞き手",
+          "clearDescriptionJa": "一年話さなかった少年が、最後の皇帝の話をした。引率の先生は、明日になればまた黙ると言った。それでも、聞いていた。"
+        },
+        {
+          "id": "gt_delhi_main_qutb_minar",
+          "kind": "episode",
+          "cityId": "delhi",
+          "landmarkId": "delhi_qutb_minar",
+          "requiredEpisodeIds": [],
+          "battleId": "gt_delhi_main_qutb_minar_battle",
+          "titleJa": "抱けない柱",
+          "descriptionJa": "クトゥブ・ミナールの鉄柱の柵を、一人の父親がまたごうとしている。",
+          "clearTitleJa": "抱く代わりの話",
+          "clearDescriptionJa": "遠くから運ばれても立ち続けた鉄の柱の話を、父親は娘に持ち帰った。止めたのに、なぜか叱られた。"
+        },
+        {
+          "id": "gt_delhi_main_humayun_tomb",
+          "kind": "episode",
+          "cityId": "delhi",
+          "landmarkId": "delhi_humayun_tomb",
+          "requiredEpisodeIds": [],
+          "battleId": "gt_delhi_main_humayun_tomb_battle",
+          "titleJa": "三人目の友達",
+          "descriptionJa": "フマユーン廟で、隠れて会う大学生の二人に「友達のふり」を頼まれる。",
+          "clearTitleJa": "誰も誰にも会わなかった日",
+          "clearDescriptionJa": "叔父の尋問を切り抜けたら、叔父の胸にも薔薇があった。今日は誰も誰にも会わなかったことにして、三人は東と西の門へ別れていった。"
+        },
+        {
+          "id": "gt_delhi_main_jama_masjid",
+          "kind": "episode",
+          "cityId": "delhi",
+          "landmarkId": "delhi_jama_masjid",
+          "requiredEpisodeIds": [],
+          "battleId": "gt_delhi_main_jama_masjid_battle",
+          "titleJa": "雨の匂い一瓶",
+          "descriptionJa": "ジャーマー・マスジドの下の路地で、香油屋の存続を懸けた賭けの客にされる。",
+          "clearTitleJa": "賭けではなく、欲しいから",
+          "clearDescriptionJa": "雨の匂いの小瓶を、定価で買った。店の行方は賭けではなく、遠くの息子との電話で決まる。"
+        },
+        {
+          "id": "gt_delhi_finale",
+          "kind": "city_finale",
+          "cityId": "delhi",
+          "landmarkId": null,
+          "requiredEpisodeIds": [
+            "gt_delhi_main_red_fort",
+            "gt_delhi_main_qutb_minar",
+            "gt_delhi_main_humayun_tomb",
+            "gt_delhi_main_jama_masjid"
+          ],
+          "epilogueStoryId": "places/gt_delhi_hotel_hub.gt_delhi_epilogue",
+          "battleId": "gt_delhi_finale_battle",
+          "titleJa": "月が落ちた通り",
+          "descriptionJa": "デリー最後の日、カムラが姿を消した。暗号の地図を手がかりに、孫のアマンと夜の旧市街を捜す。",
+          "clearTitleJa": "六十年目の返事",
+          "clearDescriptionJa": "暗い城の中で、カムラは亡き夫に返事をした。連れてきたことを怒られたけれど、孫は隣に座り、話の続きを聞いた。"
+        }
+      ]
+    },
+    "progression/story.json": {
+      "schemaVersion": 1,
+      "people": [
+        {
+          "id": "gt_aman",
+          "cityId": "delhi",
+          "nameJa": "アマン",
+          "characterId": "gt_aman",
+          "sns": {
+            "introJa": [
+              "カムラの孫です。",
+              "もうすぐ、結婚します。",
+              "家族の頼みごと、受付中。"
+            ]
+          }
+        },
+        {
+          "id": "gt_kamla",
+          "cityId": "delhi",
+          "nameJa": "カムラ",
+          "titleJa": "宿の隣の家を引き払う人",
+          "characterId": "gt_kamla",
+          "sns": {
+            "introJa": [
+              "この路地に、六十年。",
+              "地下鉄は、女性車両。",
+              "説明したら、つまらない。"
+            ]
+          }
+        },
+        {
+          "id": "gt_harbans",
+          "cityId": "delhi",
+          "nameJa": "ハルバンス",
+          "callJa": "老人",
+          "titleJa": "ローティーを丸める元トラック運転手",
+          "characterId": "gt_harbans",
+          "sns": {
+            "introJa": [
+              "四十年、トラックで街道を。",
+              "降りてからは、生地を丸める。",
+              "濃いチャイの店なら、聞け。"
+            ]
+          }
+        },
+        {
+          "id": "gt_suresh",
+          "cityId": "delhi",
+          "nameJa": "スレーシュ",
+          "callJa": "男",
+          "characterId": "gt_suresh",
+          "sns": {
+            "introJa": [
+              "元・所得税調査官。三十五年。",
+              "合わない申告は、匂いで分かる。",
+              "新聞は、毎朝三紙。"
+            ]
+          }
+        },
+        {
+          "id": "gt_mehr",
+          "cityId": "delhi",
+          "nameJa": "メヘル",
+          "callJa": "女の子",
+          "titleJa": "叔父さんに見つかりたくない大学生",
+          "characterId": "gt_mehr",
+          "sns": {
+            "introJa": [
+              "大学生。よく早口って言われる。",
+              "うちの親戚、連絡網が速すぎる。"
+            ]
+          }
+        },
+        {
+          "id": "gt_kabir",
+          "cityId": "delhi",
+          "nameJa": "カビール",
+          "titleJa": "メヘルの同級生",
+          "characterId": "gt_kabir",
+          "sns": {
+            "introJa": [
+              "……カビールです。",
+              "歴史学科。廟の案内ならできます。"
+            ]
+          }
+        },
+        {
+          "id": "gt_zoheb",
+          "cityId": "delhi",
+          "nameJa": "ゾヘブ",
+          "callJa": "若い男",
+          "titleJa": "隣の店で携帯ケースを売る若者",
+          "characterId": "gt_zoheb",
+          "sns": {
+            "introJa": [
+              "携帯ケースと充電器の店。",
+              "隣の香油屋より、客は多い。",
+              "この路地で育った。"
+            ]
+          }
+        },
+        {
+          "id": "gt_delhi_jama_old_man",
+          "cityId": "delhi",
+          "nameJa": "ハミード",
+          "callJa": "老人",
+          "titleJa": "六十年、路地で香りを売る老人",
+          "characterId": "gt_hamid",
+          "sns": {
+            "introJa": [
+              "階段の下で六十年、香油屋。",
+              "値引きは、しない。",
+              "香りは、店で嗅げ。"
+            ]
+          }
+        },
+        {
+          "id": "gt_delhi_qutb_man",
+          "cityId": "delhi",
+          "nameJa": "ラームキシャン",
+          "callJa": "男",
+          "titleJa": "柵を越えたい理科の教師",
+          "characterId": "gt_ramkishan",
+          "sns": {
+            "introJa": [
+              "理科の教師です。",
+              "鉄の柱の授業は、毎年やります。",
+              "娘は、受験生です。"
+            ]
+          }
+        },
+        {
+          "id": "gt_anjali",
+          "cityId": "delhi",
+          "nameJa": "アンジャリ",
+          "titleJa": "遠足の学級委員",
+          "characterId": "gt_anjali",
+          "sns": {
+            "introJa": [
+              "学級委員です。",
+              "質問には、番号を振ります。",
+              "来年は、もっと難しいのを。"
+            ]
+          }
+        },
+        {
+          "id": "gt_sonu",
+          "cityId": "delhi",
+          "nameJa": "ソーヌー",
+          "titleJa": "敬礼が本格的な生徒",
+          "characterId": "gt_sonu",
+          "sns": {
+            "introJa": [
+              "敬礼の角度には、自信あり。",
+              "将来は、首相の予定。",
+              "鈴が鳴ったのは、事故です。"
+            ]
+          }
+        },
+        {
+          "id": "gt_faiz",
+          "cityId": "delhi",
+          "nameJa": "ファイズ",
+          "titleJa": "ノートを閉じたままの生徒",
+          "characterId": "gt_faiz",
+          "sns": {
+            "introJa": [
+              "話すのは、苦手。",
+              "書くのは、少しだけ好き。"
+            ]
+          }
+        },
+        {
+          "id": "gt_delhi_airport_girl",
+          "cityId": "delhi",
+          "nameJa": "隣の列の女の子",
+          "characterId": "gt_delhi_airport_girl"
+        },
+        {
+          "id": "gt_delhi_immigration_officer",
+          "cityId": "delhi",
+          "nameJa": "入国審査官",
+          "characterId": "gt_delhi_immigration_officer"
+        },
+        {
+          "id": "gt_delhi_red_fort_children",
+          "cityId": "delhi",
+          "nameJa": "子どもたち"
+        },
+        {
+          "id": "gt_delhi_red_fort_classmate",
+          "cityId": "delhi",
+          "nameJa": "隣の子",
+          "characterId": "gt_delhi_red_fort_classmate",
+          "sns": {
+            "introJa": [
+              "声の大きさなら、学年一。",
+              "ファイズの通訳、たまに。"
+            ]
+          }
+        },
+        {
+          "id": "gt_delhi_sweet_shopkeeper",
+          "cityId": "delhi",
+          "nameJa": "店主",
+          "characterId": "gt_delhi_sweet_shopkeeper",
+          "sns": {
+            "introJa": [
+              "揚げたてのジャレビーの店。",
+              "値切った客は、忘れない。"
+            ]
+          }
+        },
+        {
+          "id": "gt_delhi_spice_trader",
+          "cityId": "delhi",
+          "nameJa": "問屋",
+          "characterId": "gt_delhi_spice_trader",
+          "sns": {
+            "introJa": [
+              "香辛料の卸です。",
+              "くしゃみは、店の名物。"
+            ]
+          }
+        },
+        {
+          "id": "gt_roohi",
+          "cityId": "delhi",
+          "nameJa": "ルーヒー",
+          "callJa": "宿の娘",
+          "titleJa": "宿の娘",
+          "characterId": "gt_roohi",
+          "sns": {
+            "introJa": [
+              "宿の娘、十三歳。",
+              "家では「あれ持ってきて」係。",
+              "英語の作文、ただいま格闘中。"
+            ]
+          }
+        },
+        {
+          "id": "gt_delhi_hotel_okami",
+          "cityId": "delhi",
+          "nameJa": "おかみ",
+          "characterId": "gt_delhi_hotel_okami",
+          "sns": {
+            "introJa": [
+              "宿のおかみです。",
+              "お腹を壊したら、キチュリー。"
+            ]
+          }
+        },
+        {
+          "id": "gt_delhi_hotel_owner",
+          "cityId": "delhi",
+          "nameJa": "宿の主人",
+          "characterId": "gt_delhi_hotel_owner",
+          "sns": {
+            "introJa": [
+              "宿の主人です。",
+              "駅まで、車でお送りします。"
+            ]
+          }
+        },
+        {
+          "id": "gt_kunal",
+          "cityId": "delhi",
+          "nameJa": "クナール",
+          "callJa": "青年",
+          "titleJa": "怖い動画を撮る大学生",
+          "characterId": "gt_kunal",
+          "sns": {
+            "introJa": [
+              "怖い動画を撮っています。",
+              "叫ぶ役は、いつもジャスミート。",
+              "あくびは、悲鳴に数えません。"
+            ]
+          }
+        },
+        {
+          "id": "gt_jasmeet",
+          "cityId": "delhi",
+          "nameJa": "ジャスミート",
+          "titleJa": "クナールの撮影仲間",
+          "characterId": "gt_jasmeet",
+          "sns": {
+            "introJa": [
+              "クナールの動画の、叫ぶ係。",
+              "怖いのは、わりと平気。",
+              "ドゥパッター、貸し出し中。"
+            ]
+          }
+        },
+        {
+          "id": "gt_monu",
+          "cityId": "delhi",
+          "nameJa": "モヌ",
+          "callJa": "男の子",
+          "titleJa": "村から来た男の子",
+          "characterId": "gt_monu",
+          "sns": {
+            "introJa": [
+              "ハリヤーナーの村から。",
+              "ダーディーの通訳係（無給）。",
+              "携帯の望遠を研究中。"
+            ]
+          }
+        },
+        {
+          "id": "gt_dubey",
+          "cityId": "delhi",
+          "nameJa": "ドゥベイ",
+          "callJa": "老人",
+          "titleJa": "元・駅の案内放送係",
+          "characterId": "gt_dubey",
+          "sns": {
+            "introJa": [
+              "元・駅の案内放送係です。",
+              "笑う会を、主宰しております。",
+              "まもなく、新しい笑いが到着。"
+            ]
+          }
+        },
+        {
+          "id": "gt_meena",
+          "cityId": "delhi",
+          "nameJa": "ミーナ",
+          "callJa": "女性",
+          "titleJa": "スレーシュの大学の同級生",
+          "characterId": "gt_meena",
+          "sns": {
+            "introJa": [
+              "週に二回、公園で笑ってます。",
+              "淡い色のサリーが好き。"
+            ]
+          }
+        },
+        {
+          "id": "gt_delhi_scam_young_man",
+          "cityId": "delhi",
+          "nameJa": "青年",
+          "characterId": "gt_delhi_scam_young_man",
+          "sns": {
+            "introJa": [
+              "ニューデリー駅の案内係です。",
+              "今朝の運休も、お知らせします。",
+              "臨時の窓口まで、徒歩五分。"
+            ]
+          }
+        },
+        {
+          "id": "gt_delhi_scam_vest_man",
+          "cityId": "delhi",
+          "nameJa": "ベストの男",
+          "characterId": "gt_delhi_scam_vest_man",
+          "sns": {
+            "introJa": [
+              "駅の係の者です。",
+              "無線で、最新の運休情報を。"
+            ]
+          }
+        },
+        {
+          "id": "gt_delhi_scam_suit_man",
+          "cityId": "delhi",
+          "nameJa": "背広の男",
+          "characterId": "gt_delhi_scam_suit_man",
+          "sns": {
+            "introJa": [
+              "政府公認・観光案内所。",
+              "車とホテル、特別価格で。",
+              "まずは、チャイをどうぞ。"
+            ]
+          }
+        },
+        {
+          "id": "gt_delhi_porter",
+          "cityId": "delhi",
+          "nameJa": "荷運びの男",
+          "characterId": "gt_delhi_porter",
+          "sns": {
+            "introJa": [
+              "駅の荷運び、サハーヤク。",
+              "スーツケースなら、頭に三つ。"
+            ]
+          }
+        },
+        {
+          "id": "gt_delhi_ticket_checker",
+          "cityId": "delhi",
+          "nameJa": "検札係",
+          "characterId": "gt_delhi_ticket_checker",
+          "sns": {
+            "introJa": [
+              "ホームの検札係です。",
+              "切符は、お手元に。"
+            ]
+          }
+        },
+        {
+          "id": "gt_delhi_chandni_vendor",
+          "cityId": "delhi",
+          "nameJa": "屋台の男",
+          "characterId": "gt_delhi_chandni_vendor",
+          "sns": {
+            "introJa": [
+              "ゴルガッパの屋台。",
+              "最後の一つは、おまけだ。"
+            ]
+          }
+        },
+        {
+          "id": "gt_delhi_chandni_customer",
+          "cityId": "delhi",
+          "nameJa": "隣の客",
+          "characterId": "gt_delhi_chandni_customer",
+          "sns": {
+            "introJa": [
+              "この屋台の常連。",
+              "断るときは、一言。"
+            ]
+          }
+        },
+        {
+          "id": "gt_delhi_auto_driver",
+          "cityId": "delhi",
+          "nameJa": "運転手",
+          "characterId": "gt_delhi_auto_driver",
+          "sns": {
+            "introJa": [
+              "オートリキシャの運転手。",
+              "メーターは、調子が悪い。"
+            ]
+          }
+        },
+        {
+          "id": "gt_delhi_scam_phone_voice",
+          "cityId": "delhi",
+          "nameJa": "電話の声"
+        },
+        {
+          "id": "gt_delhi_red_fort_guide",
+          "cityId": "delhi",
+          "nameJa": "案内の係員",
+          "characterId": "gt_delhi_red_fort_guide",
+          "sns": {
+            "introJa": [
+              "レッド・フォートの係員です。",
+              "昼の券は、日没までです。"
+            ]
+          }
+        },
+        {
+          "id": "gt_nidhi",
+          "cityId": "delhi",
+          "nameJa": "ニディ",
+          "titleJa": "一時間後のバスを守る引率教師",
+          "characterId": "gt_nidhi",
+          "sns": {
+            "introJa": [
+              "中学校の教師です。",
+              "遠足の引率、三十八人。",
+              "バスの時刻は、守ります。"
+            ]
+          }
+        },
+        {
+          "id": "gt_govind",
+          "cityId": "delhi",
+          "nameJa": "ゴーヴィンド",
+          "titleJa": "布の問屋の主人",
+          "characterId": "gt_govind",
+          "descriptionJa": "旧市街の布の市場カトラー・ニールの問屋。電話を二台使い分けて、北の町の店に布を卸す。バナーラスの絹を三十年仕入れているが、バナーラスへは行ったことがない。"
+        }
+      ]
+    },
+    "romance/date_catalog.json": {
+      "schemaVersion": 1,
+      "dates": [
+        {
+          "id": "gt_delhi_date_india_gate",
+          "kind": "normal",
+          "chapterId": "delhi",
+          "titleJa": "十三人目",
+          "descriptionJa": "戦没者の門の前の芝生で、ハリヤーナーから来た十二人の家族に、写真を頼まれる。",
+          "clearTitleJa": "揚げパンと、気の早い質問",
+          "clearDescriptionJa": "戦没者の門の前の芝生で、ハリヤーナーから来た十二人の家族の写真を撮り、刻まれた名前を一緒に探した。帰りぎわ、揚げパンと、祖母からの気の早い質問をもらった。",
+          "minRomanceStage": 1,
+          "storyId": "places/gt_delhi_india_gate.gt_delhi_date_india_gate",
+          "destinationId": "delhi_india_gate",
+          "rewardOnlyOnce": true,
+          "backgroundId": "gt_bg_delhi_india_gate",
+          "minAffection": 0,
+          "repeatable": false,
+          "needsDeferred": false,
+          "choiceCount": 2,
+          "effectCount": 2,
+          "validationContexts": [
+            {
+              "romanceStage": 1,
+              "confessionReady": false
+            }
+          ],
+          "allowAfterEnding": true
+        },
+        {
+          "id": "gt_delhi_date_chandni_chowk",
+          "kind": "normal",
+          "chapterId": "delhi",
+          "titleJa": "バス、と言うまで",
+          "descriptionJa": "ゴルガッパの屋台で、売り手の手が止まらない。彼女は「もう十分」が言えない。",
+          "clearTitleJa": "最後の一つ",
+          "clearDescriptionJa": "屋台でゴルガッパを食べ比べ、「バス（もう十分）」を二人で覚えた。最後の一つの行方は、夜になってから分かる。",
+          "minRomanceStage": 1,
+          "storyId": "places/gt_delhi_chandni_chowk.gt_delhi_date_chandni_chowk",
+          "destinationId": "delhi_chandni_chowk",
+          "rewardOnlyOnce": true,
+          "backgroundId": "gt_bg_delhi_chandni_chowk",
+          "minAffection": 0,
+          "repeatable": false,
+          "needsDeferred": false,
+          "choiceCount": 2,
+          "effectCount": 2,
+          "validationContexts": [
+            {
+              "romanceStage": 1,
+              "confessionReady": false
+            }
+          ],
+          "allowAfterEnding": true
+        },
+        {
+          "id": "gt_delhi_date_lodhi_garden",
+          "kind": "normal",
+          "chapterId": "delhi",
+          "titleJa": "笑う会の秘密",
+          "descriptionJa": "墓の間の芝生で、元駅の案内放送係が率いる「笑う会」に入る。理由のない笑いの輪の向こうに、胸に薔薇をさした老人がいる。",
+          "clearTitleJa": "理由のない笑い",
+          "clearDescriptionJa": "墓の間の芝生で、元駅の案内放送係が率いる「笑う会」に混ざった。理由がなくても笑っていいと言われて、{heroine_name}は少し楽になったらしい。",
+          "minRomanceStage": 1,
+          "storyId": "places/gt_delhi_lodhi_garden.gt_delhi_date_lodhi_garden",
+          "destinationId": "delhi_lodhi_garden",
+          "rewardOnlyOnce": true,
+          "backgroundId": "gt_bg_delhi_lodhi_garden",
+          "minAffection": 0,
+          "repeatable": false,
+          "needsDeferred": false,
+          "choiceCount": 2,
+          "effectCount": 2,
+          "validationContexts": [
+            {
+              "romanceStage": 1,
+              "confessionReady": false
+            }
+          ],
+          "allowAfterEnding": true
+        },
+        {
+          "id": "gt_delhi_date_agrasen_baoli",
+          "kind": "normal",
+          "chapterId": "delhi",
+          "titleJa": "本物の悲鳴",
+          "descriptionJa": "階段井戸で、大学生の怖い動画の撮影に巻き込まれる。彼女の悲鳴は、なぜか「質問」にしかならない。",
+          "clearTitleJa": "質問みたいな悲鳴",
+          "clearDescriptionJa": "階段井戸で、大学生の怖い動画の撮影を手伝った。{heroine_name}の悲鳴は、最後まで少し質問の形をしていた。",
+          "minRomanceStage": 1,
+          "storyId": "places/gt_delhi_agrasen_baoli.gt_delhi_date_agrasen_baoli",
+          "destinationId": "delhi_agrasen_baoli",
+          "rewardOnlyOnce": true,
+          "backgroundId": "gt_bg_delhi_agrasen_baoli",
+          "minAffection": 0,
+          "repeatable": false,
+          "needsDeferred": false,
+          "choiceCount": 2,
+          "effectCount": 2,
+          "validationContexts": [
+            {
+              "romanceStage": 1,
+              "confessionReady": false
+            }
+          ],
+          "allowAfterEnding": true
+        },
+        {
+          "id": "gt_delhi_date_lotus_temple",
+          "kind": "normal",
+          "chapterId": "delhi",
+          "titleJa": "背中の字あて",
+          "descriptionJa": "話してはいけない礼拝堂で、彼女が背中に指で字を書いてくる。",
+          "clearTitleJa": "背中に書いた五文字",
+          "clearDescriptionJa": "話してはいけない礼拝堂で、{heroine_name}は背中に指で字を書いてきた。最後の五文字の正解は、まだ声では聞いていない。",
+          "minRomanceStage": 1,
+          "storyId": "places/gt_delhi_lotus_temple.gt_delhi_date_lotus_temple",
+          "destinationId": "delhi_lotus_temple",
+          "rewardOnlyOnce": true,
+          "backgroundId": "gt_bg_delhi_lotus_temple",
+          "minAffection": 0,
+          "repeatable": false,
+          "needsDeferred": false,
+          "choiceCount": 2,
+          "effectCount": 2,
+          "validationContexts": [
+            {
+              "romanceStage": 1,
+              "confessionReady": false
+            }
+          ],
+          "allowAfterEnding": true
+        },
+        {
+          "id": "gt_delhi_date_bangla_sahib",
+          "kind": "normal",
+          "chapterId": "delhi",
+          "titleJa": "世界地図のローティー",
+          "descriptionJa": "無料の食堂の台所で、元トラック運転手とローティーを丸める。",
+          "clearTitleJa": "自分で言えた「バス」",
+          "clearDescriptionJa": "無料の食堂の台所で、ローティーを丸めた。{heroine_name}の一枚はインドの形に焼け、豆の煮込みのおかわりには、自分で「バス」と言えた。",
+          "minRomanceStage": 1,
+          "storyId": "places/gt_delhi_bangla_sahib.gt_delhi_date_bangla_sahib",
+          "destinationId": "delhi_bangla_sahib",
+          "rewardOnlyOnce": true,
+          "backgroundId": "gt_bg_delhi_bangla_sahib",
+          "minAffection": 0,
+          "repeatable": false,
+          "needsDeferred": false,
+          "choiceCount": 2,
+          "effectCount": 2,
+          "validationContexts": [
+            {
+              "romanceStage": 1,
+              "confessionReady": false
+            }
+          ],
+          "allowAfterEnding": true
+        }
+      ]
+    },
+    "romance/date_destinations.json": {
+      "schemaVersion": 1,
+      "destinations": [
+        {
+          "id": "delhi_india_gate",
+          "cityId": "delhi",
+          "nameJa": "インド門",
+          "nameEn": "India Gate",
+          "descriptionJa": "植民地期に造られた戦没者記念門。現在は首都の公共空間として親しまれる。",
+          "backgroundId": "gt_bg_delhi_india_gate",
+          "facts": [
+            {
+              "publisher": "Delhi Tourism",
+              "title": "India Gate",
+              "url": "https://delhitourism.gov.in/tourist_place/india_gate.html",
+              "checkedAt": "2026-11-03",
+              "claimType": "documented_fact",
+              "claimJa": "インド門は第一次世界大戦などの戦没者の記憶を刻む戦争記念碑。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "India Gate",
+              "url": "https://en.wikipedia.org/wiki/India_Gate",
+              "checkedAt": "2026-11-08",
+              "claimType": "documented_fact",
+              "claimJa": "インド門には、第一次世界大戦などで亡くなった兵士の名前が13,313刻まれている。"
+            }
+          ]
+        },
+        {
+          "id": "delhi_chandni_chowk",
+          "cityId": "delhi",
+          "nameJa": "チャンドニー・チョーク",
+          "nameEn": "Chandni Chowk",
+          "descriptionJa": "17世紀のシャージャハーナーバードに由来し、再整備された現代の歩行者商業空間。",
+          "backgroundId": "gt_bg_delhi_chandni_chowk",
+          "facts": [
+            {
+              "publisher": "Delhi Tourism",
+              "title": "Chandni Chowk",
+              "url": "https://delhitourism.gov.in/dt/delhi_delicacies/chandni_chowk.html",
+              "checkedAt": "2026-11-03",
+              "claimType": "documented_fact",
+              "claimJa": "シャージャハーナーバードの17世紀の市場・通りが現在も商業の中心。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Panipuri",
+              "url": "https://en.wikipedia.org/wiki/Panipuri",
+              "checkedAt": "2026-11-09",
+              "claimType": "documented_fact",
+              "claimJa": "パーニープーリーは、デリーと北インドではゴルガッパと呼ばれる。揚げた空洞の玉に指で穴を開け、じゃがいもなどを詰め、味をつけた水にくぐらせ、一つずつ出す。葉の皿を使う売り手もいる。"
+            },
+            {
+              "publisher": "Rekhta Dictionary",
+              "title": "Meaning of bas",
+              "url": "https://rekhtadictionary.com/meaning-of-bas",
+              "checkedAt": "2026-11-09",
+              "claimType": "documented_fact",
+              "claimJa": "「バス（bas）」は「もう十分」「やめて」「それだけ」の意味の言葉。"
+            }
+          ]
+        },
+        {
+          "id": "delhi_lodhi_garden",
+          "cityId": "delhi",
+          "nameJa": "ロディ・ガーデン",
+          "nameEn": "Lodhi Gardens",
+          "descriptionJa": "サイイド朝・ロディ朝の廟やモスクを含む近代都市の緑地。",
+          "backgroundId": "gt_bg_delhi_lodhi_garden",
+          "facts": [
+            {
+              "publisher": "Delhi Tourism",
+              "title": "Lodi Tomb",
+              "url": "https://delhitourism.gov.in/tourist_place/lodi_tomb.html",
+              "checkedAt": "2026-11-03",
+              "claimType": "documented_fact",
+              "claimJa": "ロディ・ガーデンにサイイド朝とロディ朝の廟やモスクがある。"
+            },
+            {
+              "publisher": "HistoryHit",
+              "title": "Lodi Gardens",
+              "url": "https://www.historyhit.com/locations/lodi-gardens/",
+              "checkedAt": "2026-11-08",
+              "claimType": "documented_fact",
+              "claimJa": "ロディ・ガーデンは1930年代に、それ以前からあった墓のまわりに造られた公園。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Laughter yoga",
+              "url": "https://en.wikipedia.org/wiki/Laughter_yoga",
+              "checkedAt": "2026-11-08",
+              "claimType": "documented_fact",
+              "claimJa": "笑いヨガは、理由なく笑う運動として1995年にムンバイの公園で始まった。"
+            },
+            {
+              "publisher": "Active.com",
+              "title": "20 Laughter Yoga Exercises",
+              "url": "https://www.active.com/health/articles/20-laughter-yoga-exercises",
+              "checkedAt": "2026-11-08",
+              "claimType": "documented_fact",
+              "claimJa": "笑いヨガには、あいさつの笑い、電話の笑いなどの体操がある。"
+            },
+            {
+              "publisher": "Laughter Yoga International",
+              "title": "Ten Questions Answered on Laughter Yoga and Mental Health by Dr. Madan Kataria",
+              "url": "https://www.laughteryoga.org/newsroom/detail=ten-questions-answered-on-laughter-yoga-and-mental-health-by-dr-madan-kataria",
+              "checkedAt": "2026-11-09",
+              "claimType": "documented_fact",
+              "claimJa": "笑いヨガは手を叩くことから始まり、「ホー、ホー、ハ、ハ、ハ」と声を合わせる。"
+            },
+            {
+              "publisher": "DNA India",
+              "title": "Meet Sarla Chaudhary, the voice behind 'yatrigan kripya dhyan de' announcement on railway stations",
+              "url": "https://dnaindia.com/india/report-meet-sarla-chaudhary-the-voice-behind-yatrigan-kripya-dhyan-de-announcement-on-railway-stations-3014997",
+              "checkedAt": "2026-11-09",
+              "claimType": "documented_fact",
+              "claimJa": "インドの鉄道駅の案内放送は「ヤートリーガン、クリプヤー、ディヤーン、デーン（乗客の皆さま、ご注意ください）」で始まる。"
+            }
+          ]
+        },
+        {
+          "id": "delhi_agrasen_baoli",
+          "cityId": "delhi",
+          "nameJa": "アグラセン・キ・バオリ",
+          "nameEn": "Agrasen ki Baoli",
+          "descriptionJa": "階段井戸の機能を持つ遺構。由来に関する伝承と立証された歴史を区別する必要がある。",
+          "backgroundId": "gt_bg_delhi_agrasen_baoli",
+          "facts": [
+            {
+              "publisher": "Delhi Tourism",
+              "title": "Agrasen ki Baoli",
+              "url": "https://www.delhitourism.gov.in/dt/explore_the_city/agrasen_ki_baoli.html",
+              "checkedAt": "2026-11-03",
+              "claimType": "documented_fact",
+              "claimJa": "デリー観光局は階段井戸に103段の踏段があると案内。"
+            },
+            {
+              "publisher": "Incredible India",
+              "title": "Agrasen Ki Baoli",
+              "url": "https://www.incredibleindia.gov.in/en/delhi/delhi/agrasen-ki-baoli",
+              "checkedAt": "2026-11-08",
+              "claimType": "documented_fact",
+              "claimJa": "インド政府観光局のサイト（Incredible India）は、アグラセン・キ・バオリの階段を108段と案内している。"
+            },
+            {
+              "publisher": "Incredible India",
+              "title": "Agrasen Ki Baoli",
+              "url": "https://www.incredibleindia.gov.in/en/delhi/delhi/agrasen-ki-baoli",
+              "checkedAt": "2026-11-08",
+              "claimType": "legend",
+              "claimJa": "底の黒い水が人を呼び寄せたという言い伝えがある。"
+            }
+          ]
+        },
+        {
+          "id": "delhi_lotus_temple",
+          "cityId": "delhi",
+          "nameJa": "ロータス寺院",
+          "nameEn": "Lotus Temple",
+          "descriptionJa": "バハイ信仰の礼拝堂として1986年完成。多様な信仰の来訪者に開かれる。",
+          "backgroundId": "gt_bg_delhi_lotus_temple",
+          "facts": [
+            {
+              "publisher": "Delhi Tourism",
+              "title": "Lotus Temple",
+              "url": "https://delhitourism.gov.in/tourist_place/bahai_temple.html",
+              "checkedAt": "2026-11-03",
+              "claimType": "documented_fact",
+              "claimJa": "バハイ礼拝堂は信仰を問わず祈り・瞑想のために訪ねられる。"
+            },
+            {
+              "publisher": "Culture and Heritage",
+              "title": "The Lotus Temple, New Delhi",
+              "url": "https://cultureandheritage.org/the-lotus-temple-new-delhi-indias-iconic-baha%CA%BCi-house-of-worship",
+              "checkedAt": "2026-11-08",
+              "claimType": "documented_fact",
+              "claimJa": "ロータス寺院の花びらは27枚で、三枚ずつ組になって九つの面をつくる。どの宗教の人も入れ、決まった儀式・説教・楽器の演奏はなく、中では静かにする。"
+            },
+            {
+              "publisher": "Incredible India",
+              "title": "Lotus Temple",
+              "url": "https://incredibleindia.gov.in/en/delhi/delhi/lotus-temple",
+              "checkedAt": "2026-11-09",
+              "claimType": "documented_fact",
+              "claimJa": "ロータス寺院のまわりを、九つの池が囲む。"
+            }
+          ]
+        },
+        {
+          "id": "delhi_bangla_sahib",
+          "cityId": "delhi",
+          "nameJa": "グルドワーラ・バングラ・サーヒブ",
+          "nameEn": "Gurdwara Bangla Sahib",
+          "descriptionJa": "第8代シク教グルが滞在した地と伝えられるシク教の礼拝所。",
+          "backgroundId": "gt_bg_delhi_bangla_sahib",
+          "facts": [
+            {
+              "publisher": "Delhi Tourism",
+              "title": "Spiritual Delhi: Bangla Sahib",
+              "url": "https://delhitourism.gov.in/tourist_place/spritual_delhi.html",
+              "checkedAt": "2026-11-03",
+              "claimType": "documented_fact",
+              "claimJa": "第8代シク教グルが1664年に滞在した屋敷が礼拝所の由来とされる。"
+            },
+            {
+              "publisher": "Incredible India",
+              "title": "Gurudwara Bangla Sahib",
+              "url": "https://www.incredibleindia.gov.in/en/delhi/delhi/gurudwara-bangla-sahib",
+              "checkedAt": "2026-11-08",
+              "claimType": "documented_fact",
+              "claimJa": "バングラー・サーヒブのランガル（無料の食堂）は、毎日何千人分の食事を出す。"
+            },
+            {
+              "publisher": "Incredible India",
+              "title": "Gurudwara Bangla Sahib",
+              "url": "https://www.incredibleindia.gov.in/en/delhi/delhi/gurudwara-bangla-sahib",
+              "checkedAt": "2026-11-08",
+              "claimType": "legend",
+              "claimJa": "八代目のグルが、天然痘やコレラに苦しむ人を井戸の水で助けたと伝えられ、池の水には癒やす力があると信じられている。"
+            },
+            {
+              "publisher": "Travel2Next",
+              "title": "Langar Etiquette in India – 10 tips to visit like a local",
+              "url": "https://travel2next.com/langar-etiquette-in-india-10-tips/",
+              "checkedAt": "2026-11-08",
+              "claimType": "documented_fact",
+              "claimJa": "ランガルでは頭を覆い、床に並んで座り、ローティーは両手を椀の形にして受け取る。残さずに食べる。"
+            },
+            {
+              "publisher": "Sikh Missionary Society (UK)",
+              "title": "Gurdwara, The Sikh House of Worship - Discipline and Procedures (Dr. Kulwant Singh Khokhar)",
+              "url": "https://www.sikhmissionarysociety.org/sms/smspublications/Gurdwara%20-%20Discipline%20and%20Procedures.pdf",
+              "checkedAt": "2026-11-15",
+              "claimType": "documented_fact",
+              "claimJa": "ランガルの広間の作法として、残さずに食べられる分だけもらい、食べ残しを出さないようにと書いている。（皿を床に置いたまま持ち上げないという作法は、この本にも政府観光局の案内にも見つからず、皿を差し出して受け取ると書く案内もあったので、脚本では言わない。2026-11-15）"
+            }
+          ]
+        }
+      ]
+    },
+    "scenes/catalog.json": {
+      "schemaVersion": 1,
+      "scenes": [
+        {
+          "id": "gt_delhi_arrive_hands",
+          "sources": [
+            {
+              "publisher": "India Empire",
+              "title": "Delhi Airport Makes Every Overseas Indian Proud（Kul Bhushan、2010年8月号）",
+              "url": "https://www.indiaempire.com/v1/2010/August/DELHI_AIRPORT.asp",
+              "checkedAt": "2026-11-23",
+              "claimType": "documented_fact",
+              "claimJa": "第3ターミナルに着いた人は、動く歩道で入国審査の広間へ進む。広間には金色の円盤の上に女性の手の「ムドラー」の大きな彫刻が並び、その下に入国審査の窓口がある（2010年の記事。窓口の数はその後変わっている）。"
+            },
+            {
+              "publisher": "Wikimedia Commons（Krokodyl）",
+              "title": "File:Mudras at Indira Gandhi Delhi 1007.jpg",
+              "url": "https://commons.wikimedia.org/wiki/File:Mudras_at_Indira_Gandhi_Delhi_1007.jpg",
+              "checkedAt": "2026-11-23",
+              "claimType": "documented_fact",
+              "claimJa": "2011年の写真の説明に「第3ターミナルの到着の広間のムドラー」とある（撮影者の説明）。"
+            },
+            {
+              "publisher": "The Tribune",
+              "title": "Visual symphony at T3（2010-07-17）",
+              "url": "https://tribuneindia.com/2010/20100717/saturday/main2.htm",
+              "checkedAt": "2026-11-23",
+              "claimType": "documented_fact",
+              "claimJa": "彫刻は踊りのムドラー（手のしぐさ）を円盤と組み合わせたもので、インドのあらゆる踊りの手を含む。円盤はモラーダーバードの工場で手で絞ったアルミニウム。デザインを手がけた人は、ムドラーを「平和な意図を表す、宗派によらない印」として選んだと話している。"
+            },
+            {
+              "publisher": "Art@Site（The Wall Street Journal, India Real Time の記事を引用）",
+              "title": "Ayush Kasliwal, Mudra Sculptures, New Delhi",
+              "url": "https://www.artatsite.com/Delhi/details/Kasliwal-Ayush-Mudra-Indira-Gandhi-Airport-statue-sculpture-art-at-site-New-Delhi.html",
+              "checkedAt": "2026-11-23",
+              "claimType": "documented_fact",
+              "claimJa": "手の彫刻はジャイプールのデザイナー、アーユシュ・カースリーワールが作って据えた（2010年）。インドの古典の踊りはどれもムドラーを使い、共通の語彙になっている、とデザインの担当者が話している。"
+            },
+            {
+              "publisher": "Natyasutra Online",
+              "title": "Mayura Hasta Mudra | Single-Hand Gesture | Bharatanatyam",
+              "url": "https://www.natyasutraonline.com/picture-gallery/asamyuta-hasta-bharatanatyam/Mayura-Hasta",
+              "checkedAt": "2026-11-23",
+              "claimType": "documented_fact",
+              "claimJa": "バラタナーティヤムの片手のしぐさ「マユーラ」は、薬指の先と親指の先を合わせ、ほかの指をまっすぐそろえる。孔雀の頭や首、鳥などを表す。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "List of mudras (dance)",
+              "url": "https://en.wikipedia.org/wiki/List_of_mudras_(dance)",
+              "checkedAt": "2026-11-23",
+              "claimType": "documented_fact",
+              "claimJa": "インドの古典舞踊の手のしぐさの一覧で、マユーラ（Mayura）の意味は「孔雀、または孔雀のくちばし」。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Head bobble",
+              "url": "https://en.wikipedia.org/wiki/Head_bobble",
+              "checkedAt": "2026-11-23",
+              "claimType": "documented_fact",
+              "claimJa": "首を左右に小さく揺らすしぐさは、南アジア、とくにインドでよく見られる。場面によって「はい」「いいよ」「分かった」などを表し、いちばん多いのは「はい」か、分かったという合図。"
+            }
+          ]
+        },
+        {
+          "id": "gt_delhi_hotel_homework",
+          "sources": [
+            {
+              "publisher": "India TV News",
+              "title": "DMRC extends first coach 'Women Only' regulation to all routes from today; Red line exempted",
+              "url": "https://www.indiatvnews.com/news/india-dmrc-extends-first-coach-woman-only-regulation-to-all-routes-red-line-exempted-496528",
+              "checkedAt": "2026-11-09",
+              "claimType": "documented_fact",
+              "claimJa": "デリー・メトロでは、進行方向の先頭の車両が女性専用（2019年1月から、レッドライン以外の全線）。"
+            },
+            {
+              "publisher": "Deccan Herald (PTI)",
+              "title": "DMRC fines 32 male passengers for travelling in women coaches under special drive",
+              "url": "https://www.deccanherald.com/india/delhi/dmrc-fines-32-male-passengers-for-travelling-in-women-coaches-under-special-drive-3167306",
+              "checkedAt": "2026-11-09",
+              "claimType": "documented_fact",
+              "claimJa": "2024年8月、DMRCの担当者が、すべての列車で進行方向の先頭の車両は女性専用だと、あらためて説明した（PTI配信）。"
+            }
+          ]
+        },
+        {
+          "id": "gt_delhi_hotel_sick_morning",
+          "sources": [
+            {
+              "publisher": "Gulf News",
+              "title": "India's comfort food in a bowl: Khichdi",
+              "url": "https://gulfnews.com/food/indias-comfort-food-in-a-bowl-khichdi-1.1668672572023",
+              "checkedAt": "2026-11-09",
+              "claimType": "documented_fact",
+              "claimJa": "キチュリーは米と豆（ムング豆）を煮た料理で、お腹にやさしく、病人の食べ物とも呼ばれる。"
+            }
+          ]
+        },
+        {
+          "id": "gt_delhi_depart_scam",
+          "sources": [
+            {
+              "publisher": "Travel India Smart",
+              "title": "India Travel Scams in 2026 and How to Spot Them",
+              "url": "https://www.travelindiasmart.com/trip-planning/india-travel-scams-2026",
+              "checkedAt": "2026-11-18",
+              "claimType": "documented_fact",
+              "claimJa": "ニューデリー駅では「列車は運休、振り替えは上の階で」と声をかけ、近くの路地の私設の旅行会社へ連れて行く手口がある。対策は電光掲示板と IRCTC のアプリで確かめ、黒い上着の検札係や駅長に聞くこと。"
+            },
+            {
+              "publisher": "Bennion Kearny",
+              "title": "Delhi Indian Railway Ticket Scam",
+              "url": "https://www.bennionkearny.com/?p=554",
+              "checkedAt": "2026-11-18",
+              "claimType": "documented_fact",
+              "claimJa": "客引きが「外国人向けの窓口は改装中で閉まっている」「道の向かいに移った」などと言い、上の階の外国人向け窓口へ行かせない手口がある（旅行ガイドの記述、2017年）。"
+            },
+            {
+              "publisher": "Indian Railways",
+              "title": "Facilities for International Tourist",
+              "url": "https://www.indianrail.gov.in/international_Tourist.html",
+              "checkedAt": "2026-11-18",
+              "claimType": "documented_fact",
+              "claimJa": "外国人旅行者向けの窓口（International Tourist Bureau）は、ニューデリー駅の駅舎の First Floor（日本式の2階）にある（公式ページの記述）。"
+            }
+          ]
+        },
+        {
+          "id": "gt_delhi_depart_scam_office",
+          "sources": [
+            {
+              "publisher": "外務省 海外安全ホームページ",
+              "title": "安全対策基礎データ（インド）",
+              "url": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_001.html",
+              "checkedAt": "2026-11-18",
+              "claimType": "documented_fact",
+              "claimJa": "鉄道駅などで政府観光局の職員を装って声をかけ、悪質な旅行会社へ連れて行くのが典型的な手口。ニューデリー駅近くのパハールガンジなどの小規模の旅行会社は、空港や鉄道駅の悪質な客引きと結託している可能性が高い。"
+            },
+            {
+              "publisher": "Business Standard (PTI)",
+              "title": "Delhi Police to raid unauthorised tour operators",
+              "url": "https://www.business-standard.com/amp/article/pti-stories/delhi-police-to-raid-unauthorised-tour-operators-116082401665_1.html",
+              "checkedAt": "2026-11-18",
+              "claimType": "documented_fact",
+              "claimJa": "2016年、デリー警察が、Incredible India・India Tourism を名乗る無許可の事務所の強制捜査と、鉄道駅などへの警察のブースの設置を予定していると報じられた。"
+            },
+            {
+              "publisher": "Millennium Post",
+              "title": "Don't use govt logos to misguide passengers: Delhi Police to private travel agents",
+              "url": "https://www.millenniumpost.in/delhi/dont-use-govt-logos-to-misguide-passengers-delhi-police-to-private-travel-agents-355608",
+              "checkedAt": "2026-11-18",
+              "claimType": "documented_fact",
+              "claimJa": "2019年、デリー警察は私設の旅行会社に、看板に政府のロゴを使って客を惑わさないこと、正規の代理店になりすまさないことを申し渡した。"
+            },
+            {
+              "publisher": "Travel India Smart",
+              "title": "India Travel Scams in 2026 and How to Spot Them",
+              "url": "https://www.travelindiasmart.com/trip-planning/india-travel-scams-2026",
+              "checkedAt": "2026-11-18",
+              "claimType": "documented_fact",
+              "claimJa": "オートリキシャの運転手が「Government of India Tourist Office」などの看板の小さな事務所へ連れて行き、列車は満席・運休・危険だと言って、5〜10倍の私設ツアーを売る手口がある（旅行ガイドの記述）。"
+            },
+            {
+              "publisher": "Indian Railways",
+              "title": "Facilities for International Tourist",
+              "url": "https://www.indianrail.gov.in/international_Tourist.html",
+              "checkedAt": "2026-11-18",
+              "claimType": "documented_fact",
+              "claimJa": "ニューデリー駅の International Tourist Bureau は、駅舎の First Floor（日本式の2階）にある（公式ページの記述）。"
+            }
+          ]
+        },
+        {
+          "id": "gt_delhi_depart_station",
+          "sources": [
+            {
+              "publisher": "The Goan",
+              "title": "No more 'Coolie', they are now 'Sahayaks'",
+              "url": "https://www.thegoan.net/goa-news/no-more-coolie-they-are-now-sahayaks/11901.html",
+              "checkedAt": "2026-11-08",
+              "claimType": "documented_fact",
+              "claimJa": "鉄道の荷運びの呼び名は「クーリー」から「サハーヤク」に変わった。"
+            }
+          ]
+        },
+        {
+          "id": "gt_delhi_cloth_shop_intro",
+          "sources": [
+            {
+              "publisher": "Delhi Tourism（デリー観光局）",
+              "title": "Old Delhi Shopping（Chandni Chowk）",
+              "url": "https://delhitourism.gov.in/shopping/chandni_chowk.html",
+              "checkedAt": "2026-11-26",
+              "claimType": "documented_fact",
+              "claimJa": "チャンドニー・チョークの布の市場カトラー・ニールでは、絹・サテン・クレープ・綿・モスリンなど、あらゆる布が売られている。店の主人ゴーヴィンドと織り手イクバールは、物語のために作った人物。"
+            },
+            {
+              "publisher": "Incredible India（インド政府観光省）",
+              "title": "Banaras Brocades and Sarees- Weaving Timeless Stories in Silk",
+              "url": "https://www.incredibleindia.gov.in/en/uttar-pradesh/banaras-brocades-and-sarees",
+              "checkedAt": "2026-11-26",
+              "claimType": "documented_fact",
+              "claimJa": "バナーラスの錦織とサリーの特徴は「ザリー」と呼ぶ緯糸の技法で、ふつう金か銀の金属の糸を布に織り込んで、模様や縁を作る。上質の絹糸を染めて使う。バナーラス（ヴァーラーナシー）はガンガー（ガンジス川）沿いの町。"
+            },
+            {
+              "publisher": "Intellectual Property India（インド知的財産庁）地理的表示登録簿",
+              "title": "Application Details: Banaras Brocades and Sarees（Application Number 99）",
+              "url": "https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/99",
+              "checkedAt": "2026-11-26",
+              "claimType": "documented_fact",
+              "claimJa": "「バナーラスの錦織とサリー」（Banaras Brocades and Sarees）は、ウッタル・プラデーシュ州の地理的表示として登録されている（出願2007年7月4日、登録証2009年9月4日、状態は Registered）。よそで織った布を「バナーラス」と呼ぶのは嘘だ、という言い方はゴーヴィンドの考え。"
+            }
+          ]
+        }
+      ]
+    },
+    "shop/catalog.json": {
+      "schemaVersion": 1,
+      "shops": [
+        {
+          "id": "gt_delhi_cloth_shop",
+          "cityId": "delhi",
+          "nameJa": "布の問屋",
+          "descriptionJa": "旧市街の布の市場カトラー・ニールの、間口の狭い問屋。よその土地から届いた布が、天井近くまで積み上がっている。",
+          "heroineLineJa": "お店というより、布の倉庫みたい。……あの山の向こうに、人がいる？",
+          "outfitIds": [
+            "gt_saree_blue"
+          ],
+          "photoAssetId": "gt_img_delhi_cloth_shop"
+        }
+      ]
+    },
+    "tourism/catalog.json": {
+      "schemaVersion": 1,
+      "landmarks": [
+        {
+          "id": "delhi_red_fort",
+          "cityId": "delhi",
+          "nameJa": "レッド・フォート",
+          "nameEn": "Red Fort",
+          "descriptionJa": "城門の奥の古い商店街で、遠足の中学生たちに英語の質問攻めにされる。",
+          "imageAssetId": "gt_img_delhi_red_fort",
+          "guideStoryId": "places/gt_delhi_red_fort.gt_delhi_red_fort_guide",
+          "battleId": "gt_delhi_main_red_fort_battle",
+          "observation": false,
+          "clueIds": []
+        },
+        {
+          "id": "delhi_qutb_minar",
+          "cityId": "delhi",
+          "nameJa": "クトゥブ・ミナール",
+          "nameEn": "Qutb Minar",
+          "descriptionJa": "空へ伸びる塔の足もと、柵に囲まれた鉄の柱の前で、一人の父親が柵の高さを測っている。",
+          "imageAssetId": "gt_img_delhi_qutb_minar",
+          "guideStoryId": "places/gt_delhi_qutb_minar.gt_delhi_qutb_minar_guide",
+          "battleId": "gt_delhi_main_qutb_minar_battle",
+          "observation": false,
+          "clueIds": []
+        },
+        {
+          "id": "delhi_humayun_tomb",
+          "cityId": "delhi",
+          "nameJa": "フマユーン廟",
+          "nameEn": "Humayun’s Tomb",
+          "descriptionJa": "水路で四つに区切られた庭。木陰のベンチには、少し離れて座る二人組が多い。",
+          "imageAssetId": "gt_img_delhi_humayun_tomb",
+          "guideStoryId": "places/gt_delhi_humayun_tomb.gt_delhi_humayun_tomb_guide",
+          "battleId": "gt_delhi_main_humayun_tomb_battle",
+          "observation": false,
+          "clueIds": []
+        },
+        {
+          "id": "delhi_jama_masjid",
+          "cityId": "delhi",
+          "nameJa": "ジャーマー・マスジド",
+          "nameEn": "Jama Masjid",
+          "descriptionJa": "長い階段の上の大モスク。階段を下りた路地から、香油の匂いが流れてくる。",
+          "imageAssetId": "gt_img_delhi_jama_masjid",
+          "guideStoryId": "places/gt_delhi_jama_masjid.gt_delhi_jama_masjid_guide",
+          "battleId": "gt_delhi_main_jama_masjid_battle",
+          "observation": false,
+          "clueIds": []
+        },
+        {
+          "id": "delhi_new_delhi_station",
+          "cityId": "delhi",
+          "nameJa": "ニューデリー駅",
+          "nameEn": "New Delhi Railway Station",
+          "descriptionJa": "アーグラ行きの列車が出る駅。駅前で、親切な人が運休を知らせてくる。",
+          "imageAssetId": "gt_img_delhi_station_front",
+          "battleId": "gt_delhi_special_station_battle",
+          "observation": false,
+          "clueIds": [
+            "gt_delhi_clue_station_vest",
+            "gt_delhi_clue_dubey_announcement",
+            "gt_delhi_clue_station_office"
+          ]
+        }
+      ],
+      "clues": [
+        {
+          "id": "gt_delhi_clue_station_vest",
+          "landmarkId": "delhi_new_delhi_station",
+          "kind": "document",
+          "titleJa": "名札とベストと無線機",
+          "descriptionJa": "白いシャツに名札を下げた青年と、反射材のベストに無線機の男。どちらも駅の係員らしく見える。2022年には、ニューデリー駅で検札係を装っていた11人が捕まった。多くが偽の採用通知や身分証を持ち、ホームでよく見る検札係と同じ、白いシャツに黒いズボンだった。",
+          "factId": "gt_delhi_fact_station_lookalike_staff",
+          "relatedQuestionIds": [
+            "gt_delhi_station_who_announces"
+          ],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "ThePrint (PTI)",
+              "title": "Fake TTEs operating at New Delhi Rly Station arrested: Northern Railways",
+              "url": "https://theprint.in/india/fake-ttes-operating-at-new-delhi-rly-station-arrested-northern-railways/1113210",
+              "checkedAt": "2026-11-18",
+              "claimType": "documented_fact",
+              "claimJa": "2022年、ニューデリー駅で検札係を装って15日間活動していた11人が逮捕された。鉄道保安隊（RPF）と営業部門の合同の摘発で、多くが偽の採用通知と身分証を持ち、検札係のいつもの身なりの白いシャツに黒いズボンだった。"
+            }
+          ]
+        },
+        {
+          "id": "gt_delhi_clue_dubey_announcement",
+          "landmarkId": "delhi_new_delhi_station",
+          "kind": "document",
+          "titleJa": "元・案内放送係の話",
+          "descriptionJa": "「運休・遅れのご案内は、駅の構内放送と、駅の掲示板にて行っております。駅の外でお客様をお呼び止めし、運休とお伝えする者は――わたしの知るかぎり、駅の者ではございません。ご不明の点は、駅の中の窓口か、お電話の139番にてお確かめください」――ロディ・ガーデンで、駅の案内放送を三十年していたドゥベイさんに聞いた。",
+          "factId": "gt_delhi_fact_station_cancellation_notice",
+          "relatedQuestionIds": [
+            "gt_delhi_station_who_announces"
+          ],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "ThePrint (PTI)",
+              "title": "Act against officials for wrong train data in passenger information systems: Railway Board to zones",
+              "url": "https://theprint.in/india/act-against-officials-for-wrong-train-data-in-passenger-information-systems-railway-board-to-zones/2299836",
+              "checkedAt": "2026-11-18",
+              "claimType": "documented_fact",
+              "claimJa": "鉄道委員会は2024年、駅に置いた旅客案内の表示板を全国列車照会システム（NTES）とつなぎ、正しい列車情報を出すよう各管区に指示した。ホームの列車案内板は、列車番号・列車名・運行状況を出す。"
+            },
+            {
+              "publisher": "Press Information Bureau (Ministry of Railways)",
+              "title": "To Make Train Journey Comfortable & Safe During Rush Hours, Besides Holding Areas, 76 Stations Across India are Being Equipped with All Latest Amenities",
+              "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2246448",
+              "checkedAt": "2026-11-18",
+              "claimType": "documented_fact",
+              "claimJa": "ニューデリー駅の待合区画には、構内放送の設備（PAS）と電子の列車案内板などがある（2026年3月、ラージヤ・サバーでの鉄道相の答弁）。"
+            },
+            {
+              "publisher": "Press Information Bureau (Ministry of Railways)",
+              "title": "Indian Railway announces integrated Rail Madad Helpline number “139” for all type of queries/complaints/assistance during travel",
+              "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1703201",
+              "checkedAt": "2026-11-18",
+              "claimType": "documented_fact",
+              "claimJa": "鉄道の問い合わせは電話139にまとめられ、列車の到着・発車の情報も聞ける（2021年の発表）。"
+            },
+            {
+              "publisher": "Indian Railways",
+              "title": "Facilities for International Tourist",
+              "url": "https://www.indianrail.gov.in/international_Tourist.html",
+              "checkedAt": "2026-11-18",
+              "claimType": "documented_fact",
+              "claimJa": "ニューデリー駅の International Tourist Bureau は駅舎の First Floor にあり、外国人旅行者の問い合わせ・予約・旅の計画を手伝う。"
+            },
+            {
+              "publisher": "GOV.UK (Foreign, Commonwealth & Development Office)",
+              "title": "Safety and security - India travel advice",
+              "url": "https://www.gov.uk/foreign-travel-advice/india/safety-and-security",
+              "checkedAt": "2026-11-18",
+              "claimType": "documented_fact",
+              "claimJa": "英国政府は、鉄道駅で切符やツアーを持ちかけてくる人を避けるよう旅行者に勧めている。"
+            }
+          ]
+        },
+        {
+          "id": "gt_delhi_clue_station_office",
+          "landmarkId": "delhi_new_delhi_station",
+          "kind": "document",
+          "titleJa": "「政府公認」の看板",
+          "descriptionJa": "道の向かいの路地の入口に、英語の看板。政府公認・観光案内所。矢印は路地の奥を指している。日本の外務省の安全情報によると、インド政府観光局はツアーの手配をしていない。2019年には、デリー警察が私設の旅行会社に、看板に政府のロゴを使わないよう申し渡した。",
+          "factId": "gt_delhi_fact_station_govt_sign",
+          "relatedQuestionIds": [
+            "gt_delhi_station_who_announces"
+          ],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "外務省 海外安全ホームページ",
+              "title": "安全対策基礎データ（インド）",
+              "url": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_001.html",
+              "checkedAt": "2026-11-18",
+              "claimType": "documented_fact",
+              "claimJa": "鉄道駅などで政府観光局の職員を装って声をかけ、悪質な旅行会社へ連れて行くのが典型的な手口。インド政府観光局はツアー等の手配をしていない。"
+            },
+            {
+              "publisher": "Millennium Post",
+              "title": "Don't use govt logos to misguide passengers: Delhi Police to private travel agents",
+              "url": "https://www.millenniumpost.in/delhi/dont-use-govt-logos-to-misguide-passengers-delhi-police-to-private-travel-agents-355608",
+              "checkedAt": "2026-11-18",
+              "claimType": "documented_fact",
+              "claimJa": "2019年、デリー警察は私設の旅行会社に、看板に政府のロゴを使って客を惑わさないこと、正規の代理店になりすまさないことを申し渡した。"
+            }
+          ]
+        }
+      ]
+    }
   }
 }

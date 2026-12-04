@@ -74,7 +74,7 @@ describe("a moment quiz, as content:build reads it", () => {
       "=== smp_mihon_main_clock_tower ===\n# scene: battle\n# at: epilogue mihon\n# priority: -4\n") };
     expect(() => validateContent(sampleWith(tower))).toThrow(/推理のある形式（B・C）だけです[\s\S]*時点のクイズは地図に置けません：smp_mihon_main_clock_tower_battle/u);
     // The coach stop's quiz listed as a special battle of the map.
-    const special = { "journey.data.json#progression/journey.json": json((value) => {
+    const special = { "cities/mihon/mihon.data.json#progression/journey.json": json((value) => {
       const battles = value.storyBattles as Record<string, unknown>[];
       battles.push({ ...battles[0], battleId: "smp_mihon_special_b_coach" });
     }) };
@@ -105,7 +105,7 @@ describe("the moment quiz's warnings (4.2)", () => {
 
   it("warns of its landmark's guide or observation, which never run, and not of the sample's (it has neither)", () => {
     expect(kinds(sample, "moment-quiz-landmark")).toEqual([]);
-    const observed = { "journey.data.json#tourism/catalog.json": json((value) => {
+    const observed = { "cities/mihon/mihon.data.json#tourism/catalog.json": json((value) => {
       const stop = (value.landmarks as Record<string, unknown>[]).find((landmark) => landmark.id === "mihon_coach_stop")!;
       delete stop.observation;
     }) };
@@ -117,14 +117,14 @@ describe("the moment quiz's warnings (4.2)", () => {
     // files moved there with it and the coach stop left out.
     const COACH_CLUES = ["smp_obs_mihon_coach_bell", "smp_obs_mihon_coach_timetable", "smp_obs_mihon_coach_trough"];
     const atMarket = sampleWith({
-      "journey.data.json#tourism/catalog.json": json((value) => {
+      "cities/mihon/mihon.data.json#tourism/catalog.json": json((value) => {
         const landmarks = value.landmarks as Record<string, unknown>[];
         value.landmarks = landmarks.filter((landmark) => landmark.id !== "mihon_coach_stop");
         const market = landmarks.find((landmark) => landmark.id === "mihon_market")!;
         market.clueIds = [...(market.clueIds as string[]), ...COACH_CLUES];
         for (const clue of value.clues as Record<string, unknown>[]) if (COACH_CLUES.includes(clue.id as string)) clue.landmarkId = "mihon_market";
       }),
-      "journey.data.json#battles/catalog.json": json((value) => {
+      "cities/mihon/mihon.data.json#battles/catalog.json": json((value) => {
         const battles = (Array.isArray(value) ? value : value.battles) as Record<string, unknown>[];
         battles.find((battle) => battle.id === "smp_mihon_special_b_coach")!.landmarkId = "mihon_market";
       }),

@@ -39,8 +39,8 @@ content/                      # 共通データ（全旅行編で共有：恋の
 journeys/<journeyId>/         # 旅行編フォルダ（フォルダ名＝旅行編ID）。1つの旅行編のファイルはすべてここ
   content/                    # ゲームが読むもの（旅行編の層）
     manifest.json             # 登録（名前・並び順 order・公開状態・都市の順序・通貨・初期値・任意のタイトルの絵）
-    journey.data.json         # 旅行編のカタログ（battles・progression・romance・tourism・encounters・learning・presentation・scenes・glossary・shop などの種類を `catalogs` の中に、必要なものだけ）
-    cities/<都市>/            # 都市のフォルダ。台本 *.ink（場所ごと）・posts.ink（SNSの投稿）と、<都市>.data.json（都市・地点と移動・交通・ツアー・クイズ）
+    journey.data.json         # どの都市にも属さないカタログの項目（presentation・glossary・写真の台帳・音・フラグなどの種類を `catalogs` の中に、必要なものだけ）
+    cities/<都市>/            # 都市のフォルダ。台本 *.ink（場所ごと）・posts.ink（SNSの投稿）と、<都市>.data.json（都市・地点と移動・交通・ツアー・出典と、その都市のカタログの項目）
     *.ink                     # 旅行編の台本（都市を名指さない場面。旅行編のどの都市でも起きる）
     en/                       # 英語版（下の「英語版」）
     public/assets/            # その旅行編だけが使う画像・音・声
@@ -78,7 +78,7 @@ tests/sample_trip/            # 見本の編の単体テスト
 
 `npm run content:build` は `scripts/content-sources.ts` で共通データ（`content/`）と各旅行編フォルダの `content/`（`journeys/<旅行編ID>/content/`）を `order` 順に読み、`scripts/content-layout.ts` の `CATALOG_RULES` に従って種類（相対パス）ごとに統合する。読み込んだ内容は、まず `scripts/content-ownership.ts` が所属と参照を検査し、次に統合後のデータを既存のZodスキーマと参照検査で検証する（処理の分担は[実装の責務分担](#実装の責務分担)）。
 
-旅行編のカタログは `journey.data.json` の `catalogs` の中に、種類（相対パス）の名前をキーにして書く（`catalogs` の `tourism/catalog.json` のように。中身は前の1ファイルと同じ形）。共通データ（`content/`）は今のままファイルで持つ。
+旅行編のカタログは、データファイルの `catalogs` の中に、種類（相対パス）の名前をキーにして書く（`catalogs` の `tourism/catalog.json` のように。中身は前の1ファイルと同じ形）。1つの都市の項目はその都市のデータファイル（`cities/<都市>/<都市>.data.json`）に、どの都市にも属さない項目は `journey.data.json` に書く（[台本の形](16_SCENARIO_FORMAT.md)の「4c-1 で作ったもの」）。ビルドは `journey.data.json`、都市のデータファイル（マニフェストの都市の順）の順に、下の統合方法でつなぐ。共通データ（`content/`）は今のままファイルで持つ。
 
 | 種類（相対パス） | 統合方法 |
 | --- | --- |
@@ -291,8 +291,8 @@ tests/sample_trip/            # 見本の編の単体テスト
 2. `npm run content:build` を実行し、`npm run dev` のタイトル画面に旅行編が「準備中」として並ぶこと、`?debug` で都市が「制作中」として選べることを確認する。`npm run journey:readiness -- --journey <旅行編ID>` で、残っている見本の内容と未完成の項目（仮の画像など）を確かめる。
 3. `CHECKLIST.md` に沿って、実在する著名な観光地、実際に確認した出典、権利を確認した画像、新しい文章に置き換える（AGENTS.md、[CONTENT_GUIDE](../authoring/CONTENT_GUIDE.md)。ヒロインの台詞は [キャラクターバイブル](09_HEROINE_CHARACTER_BIBLE.md) を読んでから書く）。旅行編の `currency`・`initialBudget`・`cityPlan` なども決める。タイトルの絵は任意の `titleArt` で後から付けられる（下の「既定背景とタイトルの絵」）。見本の出典（`https://example.com/` のURL）、見本と同じ画像、見本の文章が残っているうちは、readiness が `sample_content_left` として一覧し、`journey:release` は公開を止める（下の「見本の編」）。
 4. 都市を増やすときは（いつでも行き来できる都市は、都市データの `roundTripCityId`。[都市の追加手順](../authoring/FUTURE_CITIES.md#行き来できる都市2026-11-29)）、都市ごとに、都市のフォルダ `cities/<都市ID>/` に `<都市ID>.data.json` を置き、欄 `city`（最初は `productionStatus: "prototype"`。`nameJa` は `manifest.json` の `cities[].nameJa` と同じにする）・`travel`・`travelSettings`（旅行編が乗り物を宣言していれば `transit` も。上の「乗り物と交通判断台帳」）を書く。このファイルを直接編集する（`npm run content:inspect -- <データファイル>` で1ファイルを確かめられる）。複数の都市を回る旅行編では、各都市の `nextCityId` で同じ旅行編の次の都市をつなぐ（[FUTURE_CITIES](../authoring/FUTURE_CITIES.md) の手順5）。観察資料と画像を用意した後は、観光地・デートの登録に `journey:scaffold`（[JOURNEY_AUTHORING](../authoring/JOURNEY_AUTHORING.md)。手順1の注意）も使える。
-5. 背景・行き先・観光画像など、その旅行編が使う項目は、旅行編の `journey.data.json` の `catalogs` の中の、共通データと同じ名前のカタログ（`romance/presentation.json`、`romance/date_destinations.json`、`tourism/catalog.json` など）に書く。必要なキーだけでよい。その旅行編だけが使う画像は `journeys/<旅行編ID>/content/public/assets/…` に置き、データには配信時のパス（`assets/tourism/<フォルダ>/<ファイル>`）を書く。全旅行編で共有する画像だけを直下の `public/assets/` に置く。
-6. 会話・クイズを登録するときは都市のフォルダの `.ink`（クイズは対決の knot の `::: quiz` の欄）、データファイルの `sources`（クイズの出典）と、`journey.data.json` の `progression/journey.json`・`battles/catalog.json`・`romance/date_catalog.json` などの該当カタログに追加する（[JOURNEY_AUTHORING](../authoring/JOURNEY_AUTHORING.md)、[CONTENT_GUIDE](../authoring/CONTENT_GUIDE.md)）。
+5. 背景・行き先・観光画像など、その旅行編が使う項目は、旅行編のデータファイル（都市の項目は都市のデータファイル、ほかは `journey.data.json`）の `catalogs` の中の、共通データと同じ名前のカタログ（`romance/presentation.json`、`romance/date_destinations.json`、`tourism/catalog.json` など）に書く。必要なキーだけでよい。その旅行編だけが使う画像は `journeys/<旅行編ID>/content/public/assets/…` に置き、データには配信時のパス（`assets/tourism/<フォルダ>/<ファイル>`）を書く。全旅行編で共有する画像だけを直下の `public/assets/` に置く。
+6. 会話・クイズを登録するときは都市のフォルダの `.ink`（クイズは対決の knot の `::: quiz` の欄）、データファイルの `sources`（クイズの出典）と、都市のデータファイルの `progression/journey.json`・`battles/catalog.json`・`romance/date_catalog.json` などの該当カタログに追加する（[JOURNEY_AUTHORING](../authoring/JOURNEY_AUTHORING.md)、[CONTENT_GUIDE](../authoring/CONTENT_GUIDE.md)）。
 7. 下書き・調査記録は `journeys/<旅行編ID>/authoring/`、その旅行編だけで使う制作ツールは `journeys/<旅行編ID>/scripts/`、その旅行編の内容・経路・制作ツールを確かめる単体テストは `journeys/<旅行編ID>/tests/` に置く（共通コード・共通ツール・共通のテストからは読み込まない）。テストはフォルダに置くだけで単体テストに加わり、共通のテストや設定は変えない（[旅行編ごとのテスト](10_DEVELOPMENT_CHECKS.md#旅行編ごとのテスト)）。
 8. `npm run content:build` を実行し、エラーと警告を直す。最後に出る旅行編ごとの1行で、置いたデータが数えられているかを確かめる。
 9. 公開するときは `npm run journey:readiness -- --journey <旅行編ID>` で準備中であること（「旅行編は準備中です。」）以外の問題がなくなってから、`npm run journey:release -- --check --journey <旅行編ID>`、続けて `--apply` で開始都市を `complete`、`status` を `available` にする。`complete` の都市には都市フィナーレが必要。公開前に `npm run verify` とE2E一式を実行する（`boot.spec.ts` は登録済みのすべての旅行編の開始画面を開く）。

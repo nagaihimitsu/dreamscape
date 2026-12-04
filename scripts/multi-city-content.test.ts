@@ -7,7 +7,7 @@ import { validateCityLinks } from "./city-links";
 import { readJourneyCatalog, readJourneyManifests } from "./content-sources";
 import { citySchema } from "../src/content/schemas";
 import { splitStoryAddress } from "../src/content/story-address";
-import { oneSceneBody, placeKnot, prepareContentFixture, readCatalogPart, readCitySection, storySourceFile, writeCatalogPart, writeCitySection } from "../src/content/test-fixtures";
+import { cityDataFile, oneSceneBody, placeKnot, prepareContentFixture, readCatalogPart, readCitySection, storySourceFile, writeCatalogPart, writeCitySection } from "../src/content/test-fixtures";
 
 let root: string;
 const prefix = (id: string) => `test_${id}`;
@@ -24,9 +24,9 @@ const mi = "journeys/milano/content";
 /** A section of a city's data file in Milan's folder (a fictional city's file is made when written). */
 const citySection = (cityId: string, section: string) => readCitySection(path.join(root, mi), cityId, section);
 const setCitySection = (cityId: string, section: string, value: unknown) => writeCitySection(path.join(root, mi), cityId, section, value);
-/** Milan's part of a catalog (Milan's journey.data.json). */
-const catalog = (kind: Parameters<typeof readCatalogPart>[1]) => readCatalogPart(path.join(root, mi, "journey.data.json"), kind);
-const setCatalog = (kind: Parameters<typeof readCatalogPart>[1], value: unknown) => writeCatalogPart(path.join(root, mi, "journey.data.json"), kind, value);
+/** Milan's part of a catalog in its city's data file (a city's entries are there: docs/16 stage 4c-1). */
+const catalog = (kind: Parameters<typeof readCatalogPart>[1]) => readCatalogPart(cityDataFile(path.join(root, mi), "milano"), kind);
+const setCatalog = (kind: Parameters<typeof readCatalogPart>[1], value: unknown) => writeCatalogPart(cityDataFile(path.join(root, mi), "milano"), kind, value);
 
 /**
  * Milan's transit ledger for a fictional city of Milan's journey: Milan declares its modes,
