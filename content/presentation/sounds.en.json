@@ -1,0 +1,774 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "antumdeluge_bell",
+      "titleJa": "Rotating Bicycle Bell",
+      "author": "AntumDeluge",
+      "license": "CC0 1.0",
+      "checkedAt": "2026-11-12",
+      "url": "https://opengameart.org/content/rotating-bicycle-bell",
+      "site": "OpenGameArt.org"
+    },
+    {
+      "id": "antumdeluge_horn",
+      "titleJa": "Bicycle Horn",
+      "author": "AntumDeluge",
+      "license": "CC0 1.0",
+      "checkedAt": "2026-11-12",
+      "url": "https://opengameart.org/content/bicycle-horn",
+      "site": "OpenGameArt.org"
+    },
+    {
+      "id": "antumdeluge_wings",
+      "titleJa": "Large Wings Flap",
+      "author": "AntumDeluge",
+      "license": "CC0 1.0",
+      "checkedAt": "2026-11-12",
+      "url": "https://opengameart.org/content/large-wings-flap",
+      "site": "OpenGameArt.org"
+    },
+    {
+      "id": "blender_applause",
+      "titleJa": "Applause (from Yo Frankie!)",
+      "author": "Blender Foundation",
+      "license": "CC BY 3.0",
+      "checkedAt": "2026-11-12",
+      "url": "https://opengameart.org/content/applause",
+      "site": "OpenGameArt.org"
+    },
+    {
+      "id": "blender_bird_flap",
+      "titleJa": "Flap, Splat, Poo (Yo Frankie!)",
+      "author": "Blender Foundation",
+      "license": "CC BY 3.0",
+      "checkedAt": "2026-11-12",
+      "url": "https://opengameart.org/content/flap-splat-poo-yo-frankie",
+      "site": "OpenGameArt.org"
+    },
+    {
+      "id": "dreamscape_synth",
+      "titleJa": "A sound synthesized for Dreamscape",
+      "author": "Dreamscape",
+      "license": "own",
+      "checkedAt": "2026-11-12"
+    },
+    {
+      "id": "dub_doorbell",
+      "titleJa": "Doorbell ring",
+      "author": "Dub",
+      "license": "CC0 1.0",
+      "checkedAt": "2026-11-12",
+      "url": "https://opengameart.org/content/doorbell-ring",
+      "site": "OpenGameArt.org"
+    },
+    {
+      "id": "kenney_casino",
+      "titleJa": "54 Casino sound effects (cards, dice, chips)",
+      "author": "Kenney (www.kenney.nl)",
+      "license": "CC0 1.0",
+      "checkedAt": "2026-11-13",
+      "url": "https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips",
+      "site": "OpenGameArt.org"
+    },
+    {
+      "id": "kenney_interface",
+      "titleJa": "Interface Sounds",
+      "author": "Kenney (www.kenney.nl)",
+      "license": "CC0 1.0",
+      "checkedAt": "2026-11-12",
+      "url": "https://opengameart.org/content/interface-sounds",
+      "site": "OpenGameArt.org"
+    },
+    {
+      "id": "kenney_jingles",
+      "titleJa": "85 Short music jingles",
+      "author": "Kenney (www.kenney.nl)",
+      "license": "CC0 1.0",
+      "checkedAt": "2026-11-12",
+      "url": "https://opengameart.org/content/85-short-music-jingles",
+      "site": "OpenGameArt.org"
+    },
+    {
+      "id": "kenney_rpg",
+      "titleJa": "50 RPG sound effects",
+      "author": "Kenney (www.kenney.nl)",
+      "license": "CC0 1.0",
+      "checkedAt": "2026-11-12",
+      "url": "https://opengameart.org/content/50-rpg-sound-effects",
+      "site": "OpenGameArt.org"
+    },
+    {
+      "id": "looneybits_car_start",
+      "titleJa": "Car engine start 01",
+      "author": "looneybits",
+      "license": "CC0 1.0",
+      "checkedAt": "2026-11-12",
+      "url": "https://opengameart.org/content/car-engine-start-01",
+      "site": "OpenGameArt.org"
+    },
+    {
+      "id": "looneybits_car_start_2",
+      "titleJa": "Car engine Start Up 02",
+      "author": "looneybits",
+      "license": "CC0 1.0",
+      "checkedAt": "2026-11-12",
+      "url": "https://opengameart.org/content/car-engine-start-up-02",
+      "site": "OpenGameArt.org"
+    },
+    {
+      "id": "nicole_pen_click",
+      "titleJa": "Pen Click Sfx Sound Effect",
+      "author": "Nicole Marie T",
+      "license": "CC BY 4.0",
+      "checkedAt": "2026-11-12",
+      "url": "https://opengameart.org/content/pen-click-sfx-sound-effect",
+      "site": "OpenGameArt.org",
+      "creditJa": "Sound Effect By Nicole Marie T"
+    },
+    {
+      "id": "rubberduck_100",
+      "titleJa": "100 CC0 SFX",
+      "author": "rubberduck",
+      "license": "CC0 1.0",
+      "checkedAt": "2026-11-12",
+      "url": "https://opengameart.org/content/100-cc0-sfx",
+      "site": "OpenGameArt.org"
+    },
+    {
+      "id": "rubberduck_breaking",
+      "titleJa": "75 CC0 breaking / falling / hit sfx",
+      "author": "rubberduck",
+      "license": "CC0 1.0",
+      "checkedAt": "2026-11-12",
+      "url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+      "site": "OpenGameArt.org"
+    },
+    {
+      "id": "rubberduck_wood_metal",
+      "titleJa": "100 CC0 metal and wood SFX",
+      "author": "rubberduck",
+      "license": "CC0 1.0",
+      "checkedAt": "2026-11-12",
+      "url": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+      "site": "OpenGameArt.org"
+    },
+    {
+      "id": "sinny_scissors",
+      "titleJa": "various scissors",
+      "author": "sinny",
+      "license": "CC0 1.0",
+      "checkedAt": "2026-11-12",
+      "url": "https://opengameart.org/content/various-scissors",
+      "site": "OpenGameArt.org"
+    },
+    {
+      "id": "zane_ringtone",
+      "titleJa": "Modern Ringtone [Chirptone]",
+      "author": "Zane Little Music",
+      "license": "CC0 1.0",
+      "checkedAt": "2026-11-12",
+      "url": "https://opengameart.org/content/modern-ringtone-chirptone",
+      "site": "OpenGameArt.org"
+    }
+  ],
+  "sounds": [
+    {
+      "id": "ui_tap",
+      "useJa": "When you pick a choice or similar",
+      "sources": [
+        "kenney_interface"
+      ],
+      "fromJa": "select_002"
+    },
+    {
+      "id": "ui_confirm",
+      "useJa": "When you confirm a choice or start",
+      "sources": [
+        "kenney_interface"
+      ],
+      "fromJa": "confirmation_001"
+    },
+    {
+      "id": "ui_open",
+      "useJa": "When a screen or list opens",
+      "sources": [
+        "kenney_interface"
+      ],
+      "fromJa": "open_002"
+    },
+    {
+      "id": "ui_close",
+      "useJa": "When a screen or list closes",
+      "sources": [
+        "kenney_interface"
+      ],
+      "fromJa": "close_002"
+    },
+    {
+      "id": "ui_page",
+      "useJa": "When you turn a page",
+      "sources": [
+        "kenney_rpg"
+      ],
+      "fromJa": "bookFlip2"
+    },
+    {
+      "id": "ui_denied",
+      "useJa": "When you press a choice that cannot be chosen",
+      "sources": [
+        "kenney_interface"
+      ],
+      "fromJa": "error_008"
+    },
+    {
+      "id": "save",
+      "useJa": "When you save by hand",
+      "sources": [
+        "kenney_interface"
+      ],
+      "fromJa": "glass_001"
+    },
+    {
+      "id": "phone_receive",
+      "useJa": "A line where a phone message arrives",
+      "sources": [
+        "kenney_interface"
+      ],
+      "fromJa": "pluck_002 and pluck_001"
+    },
+    {
+      "id": "phone_send",
+      "useJa": "A line where you send a phone message",
+      "sources": [
+        "kenney_interface"
+      ],
+      "fromJa": "maximize_003"
+    },
+    {
+      "id": "letter_open",
+      "useJa": "When a letter or note appears",
+      "sources": [
+        "kenney_rpg"
+      ],
+      "fromJa": "bookOpen"
+    },
+    {
+      "id": "name_cutin",
+      "useJa": "When a name tag appears",
+      "sources": [
+        "kenney_interface"
+      ],
+      "fromJa": "maximize_004"
+    },
+    {
+      "id": "recall",
+      "useJa": "When a memory picture overlaps",
+      "sources": [
+        "kenney_interface"
+      ],
+      "fromJa": "glass_004"
+    },
+    {
+      "id": "local_word",
+      "useJa": "When you learn a word of the country's language",
+      "sources": [
+        "kenney_interface"
+      ],
+      "fromJa": "glass_002"
+    },
+    {
+      "id": "quiz_correct",
+      "useJa": "Correct answer in a quiz",
+      "sources": [
+        "kenney_interface"
+      ],
+      "fromJa": "confirmation_004"
+    },
+    {
+      "id": "quiz_incorrect",
+      "useJa": "Wrong answer in a quiz",
+      "sources": [
+        "kenney_interface"
+      ],
+      "fromJa": "question_004"
+    },
+    {
+      "id": "quiz_perfect",
+      "useJa": "All answers correct in a quiz",
+      "sources": [
+        "kenney_jingles"
+      ],
+      "fromJa": "jingles_PIZZA03"
+    },
+    {
+      "id": "quiz_reasoning",
+      "useJa": "The cut-in in a reasoning quiz",
+      "sources": [
+        "kenney_jingles"
+      ],
+      "fromJa": "jingles_HIT00"
+    },
+    {
+      "id": "quiz_result",
+      "useJa": "Quiz result",
+      "sources": [
+        "kenney_jingles"
+      ],
+      "fromJa": "jingles_PIZZA04"
+    },
+    {
+      "id": "item_get",
+      "useJa": "When you get an item",
+      "sources": [
+        "kenney_jingles"
+      ],
+      "fromJa": "jingles_PIZZA05"
+    },
+    {
+      "id": "album_photo",
+      "useJa": "When a photo goes into the album",
+      "sources": [
+        "kenney_rpg"
+      ],
+      "fromJa": "bookFlip3"
+    },
+    {
+      "id": "card_new",
+      "useJa": "When a new destination card is added during a city walk",
+      "sources": [
+        "kenney_casino",
+        "kenney_interface"
+      ],
+      "fromJa": "card-slide-1 with glass_005 layered on it"
+    },
+    {
+      "id": "item_pouch",
+      "useJa": "When you get an item and put it in your bag",
+      "sources": [
+        "kenney_rpg",
+        "kenney_interface"
+      ],
+      "fromJa": "handleSmallLeather with glass_006 layered on it"
+    },
+    {
+      "id": "item_give",
+      "useJa": "When you give or use an item",
+      "sources": [
+        "kenney_rpg",
+        "kenney_interface"
+      ],
+      "fromJa": "handleSmallLeather2 with minimize_003 layered on it, quietly"
+    },
+    {
+      "id": "clue_new",
+      "useJa": "When a clue is added to the clue notebook",
+      "sources": [
+        "kenney_interface"
+      ],
+      "fromJa": "drop_002 with glass_005 layered on it, quietly"
+    },
+    {
+      "id": "stamp",
+      "useJa": "When a chapter ends and the stamp is pressed",
+      "sources": [
+        "kenney_rpg"
+      ],
+      "fromJa": "bookPlace2"
+    },
+    {
+      "id": "money",
+      "useJa": "When you pay or receive money",
+      "sources": [
+        "kenney_rpg"
+      ],
+      "fromJa": "handleCoins2"
+    },
+    {
+      "id": "travel_walk",
+      "useJa": "Travel on foot",
+      "sources": [
+        "kenney_rpg"
+      ],
+      "fromJa": "footstep00, 02, 04 and 06 lined up"
+    },
+    {
+      "id": "city_arrive",
+      "useJa": "When you arrive in a city",
+      "sources": [
+        "kenney_jingles"
+      ],
+      "fromJa": "jingles_PIZZA02"
+    },
+    {
+      "id": "city_clear",
+      "useJa": "City cleared",
+      "sources": [
+        "kenney_jingles"
+      ],
+      "fromJa": "jingles_PIZZA07"
+    },
+    {
+      "id": "time_passage",
+      "useJa": "When time passes",
+      "sources": [
+        "kenney_interface"
+      ],
+      "fromJa": "tick_002 four times"
+    },
+    {
+      "id": "night_rest",
+      "useJa": "When you rest at night",
+      "sources": [
+        "kenney_jingles"
+      ],
+      "fromJa": "jingles_STEEL13"
+    },
+    {
+      "id": "episode_title",
+      "useJa": "Scene title card",
+      "sources": [
+        "kenney_rpg"
+      ],
+      "fromJa": "bookFlip1"
+    },
+    {
+      "id": "travel_bicycle",
+      "useJa": "Travel by bicycle",
+      "sources": [
+        "antumdeluge_bell"
+      ],
+      "fromJa": "bicycle-1"
+    },
+    {
+      "id": "travel_rail",
+      "useJa": "Travel by train or subway",
+      "sources": [
+        "dreamscape_synth"
+      ],
+      "fromJa": "Rail joint sounds, synthesized"
+    },
+    {
+      "id": "travel_car",
+      "useJa": "Travel by car",
+      "sources": [
+        "looneybits_car_start"
+      ],
+      "fromJa": "generic_car_startengine"
+    },
+    {
+      "id": "travel_bus",
+      "useJa": "Travel by bus",
+      "sources": [
+        "looneybits_car_start_2"
+      ],
+      "fromJa": "engine_start_up_01"
+    },
+    {
+      "id": "travel_tram",
+      "useJa": "Travel by tram",
+      "sources": [
+        "rubberduck_100"
+      ],
+      "fromJa": "bell_02 twice"
+    },
+    {
+      "id": "travel_three_wheeler",
+      "useJa": "Travel by three-wheeler",
+      "sources": [
+        "antumdeluge_horn"
+      ],
+      "fromJa": "bicycle-horn-1 twice"
+    },
+    {
+      "id": "door_knock",
+      "useJa": "Knocking on a door",
+      "sources": [
+        "rubberduck_100"
+      ],
+      "fromJa": "wooden_01 three times"
+    },
+    {
+      "id": "door_open",
+      "useJa": "Opening a door",
+      "sources": [
+        "kenney_rpg"
+      ],
+      "fromJa": "doorOpen_1"
+    },
+    {
+      "id": "door_creak",
+      "useJa": "An old door creaks",
+      "sources": [
+        "kenney_rpg"
+      ],
+      "fromJa": "doorOpen_2"
+    },
+    {
+      "id": "phone_ring",
+      "useJa": "Phone ringtone",
+      "sources": [
+        "zane_ringtone"
+      ],
+      "fromJa": "The first 2 seconds of chirptone"
+    },
+    {
+      "id": "phone_vibrate",
+      "useJa": "Phone vibrates",
+      "sources": [
+        "dreamscape_synth"
+      ],
+      "fromJa": "Vibration, synthesized"
+    },
+    {
+      "id": "phone_keypad",
+      "useJa": "Pressing phone buttons",
+      "sources": [
+        "dreamscape_synth"
+      ],
+      "fromJa": "Keypad tones, synthesized"
+    },
+    {
+      "id": "applause",
+      "useJa": "Applause",
+      "sources": [
+        "blender_applause"
+      ],
+      "fromJa": "The first 3.5 seconds"
+    },
+    {
+      "id": "pigeon_flutter",
+      "useJa": "One pigeon flaps its wings",
+      "sources": [
+        "blender_bird_flap"
+      ],
+      "fromJa": "bird_flap"
+    },
+    {
+      "id": "pigeons_takeoff",
+      "useJa": "A flock of pigeons takes off",
+      "sources": [
+        "antumdeluge_wings",
+        "blender_bird_flap"
+      ],
+      "fromJa": "wings_flap_large with bird_flap layered on it"
+    },
+    {
+      "id": "whistle",
+      "useJa": "Whistle",
+      "sources": [
+        "dreamscape_synth"
+      ],
+      "fromJa": "Whistle, synthesized"
+    },
+    {
+      "id": "glass_break_small",
+      "useJa": "A small bottle breaks",
+      "sources": [
+        "rubberduck_breaking"
+      ],
+      "fromJa": "bfh1_glass_breaking_02"
+    },
+    {
+      "id": "bat_hit",
+      "useJa": "Hitting a ball with a board",
+      "sources": [
+        "rubberduck_100"
+      ],
+      "fromJa": "wooden_02"
+    },
+    {
+      "id": "bricks_fall",
+      "useJa": "A pile of bricks falls down",
+      "sources": [
+        "rubberduck_breaking"
+      ],
+      "fromJa": "bfh1_rock_falling_01"
+    },
+    {
+      "id": "car_door",
+      "useJa": "A car stops and its door closes",
+      "sources": [
+        "rubberduck_100"
+      ],
+      "fromJa": "slam_04"
+    },
+    {
+      "id": "car_horn",
+      "useJa": "Car horn (3 times)",
+      "sources": [
+        "dreamscape_synth"
+      ],
+      "fromJa": "Car horn, synthesized"
+    },
+    {
+      "id": "truck_horn",
+      "useJa": "A truck horn comes near and goes away",
+      "sources": [
+        "dreamscape_synth"
+      ],
+      "fromJa": "Horn, synthesized"
+    },
+    {
+      "id": "bicycle_bell",
+      "useJa": "Bicycle bell",
+      "sources": [
+        "antumdeluge_bell"
+      ],
+      "fromJa": "bicycle-1"
+    },
+    {
+      "id": "old_bell",
+      "useJa": "Old electric bell (station departure bell)",
+      "sources": [
+        "dub_doorbell"
+      ],
+      "fromJa": "The first 2 seconds of doorbell-old-tring"
+    },
+    {
+      "id": "bangles_clink",
+      "useJa": "Bangles jingle",
+      "sources": [
+        "rubberduck_100"
+      ],
+      "fromJa": "glass_02 and glass_01"
+    },
+    {
+      "id": "pen_click",
+      "useJa": "Closing a pen cap",
+      "sources": [
+        "nicole_pen_click"
+      ],
+      "fromJa": "Pen Click Sfx"
+    },
+    {
+      "id": "cloth_flap",
+      "useJa": "Cloth spreads out",
+      "sources": [
+        "kenney_rpg"
+      ],
+      "fromJa": "cloth1"
+    },
+    {
+      "id": "cloth_grab",
+      "useJa": "Grabbing cloth",
+      "sources": [
+        "kenney_rpg"
+      ],
+      "fromJa": "cloth3"
+    },
+    {
+      "id": "wooden_window",
+      "useJa": "A wooden window rattles",
+      "sources": [
+        "rubberduck_wood_metal"
+      ],
+      "fromJa": "wood_close_01"
+    },
+    {
+      "id": "box_open",
+      "useJa": "Opening a small box",
+      "sources": [
+        "rubberduck_100"
+      ],
+      "fromJa": "wooded_box_open"
+    },
+    {
+      "id": "cork_pop",
+      "useJa": "Pulling the stopper from a small bottle",
+      "sources": [
+        "rubberduck_100"
+      ],
+      "fromJa": "plop_02"
+    },
+    {
+      "id": "paper_drop",
+      "useJa": "A newspaper falls",
+      "sources": [
+        "rubberduck_100"
+      ],
+      "fromJa": "paper_02"
+    },
+    {
+      "id": "book_close",
+      "useJa": "Closing a notebook",
+      "sources": [
+        "kenney_rpg"
+      ],
+      "fromJa": "bookClose"
+    },
+    {
+      "id": "switch_clunk",
+      "useJa": "Lights come on",
+      "sources": [
+        "rubberduck_100"
+      ],
+      "fromJa": "switch_02"
+    },
+    {
+      "id": "footsteps_run",
+      "useJa": "Footsteps running away",
+      "sources": [
+        "kenney_rpg"
+      ],
+      "fromJa": "footstep00 to 06 lined up"
+    },
+    {
+      "id": "footstep",
+      "useJa": "A single footstep (mini-game)",
+      "sources": [
+        "kenney_rpg"
+      ],
+      "fromJa": "One step of footstep00 (the first 0.23 seconds of travel_walk, cut out)"
+    },
+    {
+      "id": "scissors_snip",
+      "useJa": "Cutting with scissors",
+      "sources": [
+        "sinny_scissors"
+      ],
+      "fromJa": "hair_scissors_01"
+    },
+    {
+      "id": "impact_thud",
+      "useJa": "A surprising “thump”",
+      "sources": [
+        "rubberduck_100"
+      ],
+      "fromJa": "hit_03"
+    },
+    {
+      "id": "shop_bells",
+      "useJa": "Bells all ring at once",
+      "sources": [
+        "rubberduck_100"
+      ],
+      "fromJa": "bell_01 to 03 layered"
+    },
+    {
+      "id": "snatch",
+      "useJa": "Snatching quickly",
+      "sources": [
+        "kenney_interface",
+        "kenney_rpg"
+      ],
+      "fromJa": "maximize_004 and cloth3"
+    },
+    {
+      "id": "puri_crunch",
+      "useJa": "Biting a thin fried ball (mini-game)",
+      "sources": [
+        "dreamscape_synth"
+      ],
+      "fromJa": "Biting sound, synthesized"
+    },
+    {
+      "id": "drum_beat",
+      "useJa": "One hit on a band's big drum (mini-game)",
+      "sources": [
+        "dreamscape_synth"
+      ],
+      "fromJa": "Drum, synthesized"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "stages": [
+    {
+      "stage": 1,
+      "minAffection": 0,
+      "minTrust": 0,
+      "minSpark": 0,
+      "minCompletedDates": 0,
+      "playerSuffix": ""
+    },
+    {
+      "stage": 2,
+      "minAffection": 3,
+      "minTrust": 2,
+      "minSpark": 1,
+      "minCompletedDates": 1,
+      "playerSuffix": ""
+    },
+    {
+      "stage": 3,
+      "minAffection": 7,
+      "minTrust": 8,
+      "minSpark": 6,
+      "minCompletedDates": 2,
+      "playerSuffix": ""
+    },
+    {
+      "stage": 4,
+      "minAffection": 12,
+      "minTrust": 14,
+      "minSpark": 12,
+      "minCompletedDates": 3,
+      "playerSuffix": ""
+    }
+  ],
+  "confession": {
+    "minAffection": 14,
+    "minTrust": 16,
+    "minSpark": 14,
+    "minCompletedDates": 3
+  },
+  "memoryCallbacks": [],
+  "fallbackMemoryCallbackJa": "The time we walked and talked together"
+}

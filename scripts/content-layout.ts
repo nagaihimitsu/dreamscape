@@ -159,8 +159,8 @@ export type ContentFileType =
   /** `cities/<city>/posts.ink`: the SNS's posts of a city (2026-11-26, scripts/sns-posts.ts). */
   | { type: "posts"; cityId: string }
   /**
-   * `en/<path>.json`: the English of a source file of the same layer (`en/stories/<storyId>.json` for a story or posts
-   * file, `en/<file>.json` for a data file; the English version, scripts/english.ts). `source` is the path it translates.
+   * `<name>.en.ink`, `<name>.en.json`: the English of the source file beside it (`<name>.ink`, `<name>.json`; the English
+   * version, docs/16 stage 4d, scripts/english.ts). `source` is the path it translates.
    */
   | { type: "english"; source: string }
   /** A sound, voice or video of a journey's `public/assets/` (no image: those are in the photos folders). Served at its path below `public/`. */
@@ -200,6 +200,14 @@ export const PHOTO_FOLDERS_EN = "the journey's photos/ or a city's cities/<city>
 export const isImageFile = (file: string) => IMAGE_EXTENSIONS.includes(path.posix.extname(file).toLowerCase());
 /** Whether a journey's file (posix, relative to its layer) is served as it is: a file of its `public/` or of a photos folder. */
 export const isServedJourneyFile = (relative: string) => relative.startsWith("public/") || photoServedPath(relative) !== undefined;
+
+/** The English file of a source file (a path): its name with `.en` before its extension (`cairo.ink` → `cairo.en.ink`; docs/16 stage 4d). */
+export const englishFilePath = (file: string) => file.replace(/\.(ink|json)$/u, ".en.$1");
+/** The source file an English file translates (`cairo.en.ink` → `cairo.ink`); undefined for any other file. */
+export function englishSourcePath(file: string): string | undefined {
+  const match = /^(.+)\.en\.(ink|json)$/u.exec(file);
+  return match ? `${match[1]}.${match[2]}` : undefined;
+}
 
 /** `cities/<city>`: a city's folder, relative to its journey's content layer. */
 export const cityFolderPath = (cityId: string) => `${CITIES_DIRECTORY}/${cityId}`;
@@ -246,8 +254,8 @@ export function classifyContentFile(relative: string, layer: LayerType): Content
       return relative.startsWith("public/assets/") && !isImageFile(relative) ? { type: "public" } : { type: "unknown" };
   }
   if (!relative.endsWith(".json") && !relative.endsWith(".ink")) return { type: "other" };
-  const english = /^en\/(.+\.json)$/u.exec(relative);
-  if (english) return { type: "english", source: english[1] };
+  const english = englishSourcePath(relative);
+  if (english) return { type: "english", source: english };
   if (layer === "core") {
     const rule = catalogRules.get(relative);
     return rule ? { type: "catalog", kind: rule.kind as MergedKind } : { type: "unknown" };

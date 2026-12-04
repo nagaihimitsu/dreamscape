@@ -283,7 +283,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 - 目的：レイトン式の3択を中心に、見え方が変わる問いを作る。
 - 前に要るもの：手順4（出典）、手順8（どの回でどんな問いか）。推理クイズの証拠は手順6の観察ポイント。
 - 作るもの：
-  - 通常のクイズ：対決の knot（手順10）の中に、3つのクイズの欄（`::: quiz <頭>_<観光地>_<要点>` 〜 `:::`。中に `difficulty`・`question`・`answer` 3つ・`correct`（正しい答えの番号）・`hint`・`right`・`wrong`。[CONTENT_GUIDE の「クイズの欄」](CONTENT_GUIDE.md#クイズの欄)）。出典は都市のデータファイルの `sources` に問題IDで書く。クイズのID（`<頭>_main_<観光地>_quiz`）は対決の `quizId`。クイズは日本語だけで書く（2026-12-04のユーザー判断。英語版のある旅行編では、英語版の英文を英語の表に書く：[クイズと観光の「英語版のクイズ」](../docs/04_BATTLE_TOURISM.md#英語版のクイズ)）。
+  - 通常のクイズ：対決の knot（手順10）の中に、3つのクイズの欄（`::: quiz <頭>_<観光地>_<要点>` 〜 `:::`。中に `difficulty`・`question`・`answer` 3つ・`correct`（正しい答えの番号）・`hint`・`right`・`wrong`。[CONTENT_GUIDE の「クイズの欄」](CONTENT_GUIDE.md#クイズの欄)）。出典は都市のデータファイルの `sources` に問題IDで書く。クイズのID（`<頭>_main_<観光地>_quiz`）は対決の `quizId`。クイズは日本語だけで書く（2026-12-04のユーザー判断。英語版のある旅行編では、英語版の英文を英語の台本（`.en.ink`）のクイズの欄に書く：[クイズと観光の「英語版のクイズ」](../docs/04_BATTLE_TOURISM.md#英語版のクイズ)）。
   - 任意：`heroine_hint`（ヒントを彼女の言葉で）、`heroine_right`（正解の後の一言）、`reveal`・`reveal_caption`（答えの後の写真の種明かし）。
   - フィナーレ：フィナーレの対決の knot に5つのクイズの欄（対決は `scope: "city_finale"`・`cityId`・`landmarkId: null`、`quizId` は `<頭>_finale_quiz`）。
   - 推理クイズB・C：`battles/catalog.json` の `format`（`"B"`・`"C"`）と `reasoning`（`kind` は `contradiction`・`connection`、`roundIndex`、候補の証拠 `caseClueIds` 3〜5枚、正解 `correctClueIds` はBが1枚・Cが2枚）。`progression/journey.json` の `storyBattles` に対決ID・前提・案内文・ボタン名。
@@ -327,7 +327,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
   - 台詞は「」で囲まない（名札が話し手を示す）。主人公が言う言葉の選択肢だけ「」で囲む。
   - 話し手は `narrator`・`heroine`・`player`・`enemy`・登録した人物ID（登録していないIDは止まる）。
   - 遊ぶ人に見せる文では「クイズ」「推理クイズ」「相手」と呼び、勝ち負けの言葉を使わない。札やファイルの名前（`battles/`・`# speaker: enemy`）はそのまま。
-  - 会話もクイズも日本語が基本（クイズは日本語だけ）。道中交流の返答の選択肢（ふつう3択）も日本語で書く（英語版の英語は台本の英語の表）。道中の選択肢に正誤を付けない。
+  - 会話もクイズも日本語が基本（クイズは日本語だけ）。道中交流の返答の選択肢（ふつう3択）も日本語で書く（英語版の英語は英語の台本 `.en.ink`）。道中の選択肢に正誤を付けない。
   - 案内とバトルに恋愛の効果を置かない。AIで作った文章を無検証で本番に入れない。
   - 台詞を `.tsx` に書かない。
 - 確かめ方と終わりの目安：

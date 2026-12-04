@@ -44,7 +44,6 @@
     "journey:pack": "tsx scripts/journey-pack-cli.ts",
     "journey:transit": "tsx scripts/inspect-journey-transit.ts",
     "balance:report": "tsx scripts/inspect-journey-balance.ts",
-    "english:sync": "tsx scripts/english-sync-cli.ts",
     "voice:script": "tsx scripts/voice-script-cli.ts",
     "voice:changes": "tsx scripts/voice-changes-cli.ts",
     "voice:tag": "tsx scripts/voice-tag-cli.ts",
