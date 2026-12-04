@@ -57,7 +57,8 @@ describe("tours in the content pipeline", () => {
       const sources = tree();
       writeContentOutputs(output, sources, { stories: {}, quizzes: {} });
       expect(JSON.parse(readFileSync(path.join(output, "src/content/generated/tours.json"), "utf8"))).toEqual([]);
-      writeContentOutputs(output, sources, { stories: {}, quizzes: {}, tours: [tour("trip_a_tour_fort")] });
+      writeContentOutputs(output, tree({ "journeys/trip_a/content/tours/trip_a_tour_fort.json": json(tour("trip_a_tour_fort")) }),
+        { stories: {}, quizzes: {}, tours: [tour("trip_a_tour_fort")] });
       expect(JSON.parse(readFileSync(path.join(output, "src/content/generated/tours.json"), "utf8"))).toEqual([tour("trip_a_tour_fort")]);
     } finally {
       rmSync(output, { recursive: true, force: true });

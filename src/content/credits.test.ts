@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { THIRD_PARTY_LICENSES_PATH } from "../../scripts/dist-guard";
 import imageJourneyData from "./generated/image-journeys.json";
-import creditsJson from "./generated/credits.json";
+import { loadCreditsData } from "./credits-data";
 import {
   commonsFileTitle,
   FONT_CREDIT,
@@ -16,7 +16,8 @@ import {
   photoCredits,
   THIRD_PARTY_LICENSES_FILE,
   voiceCredits,
-  type CreditsData,
+  musicCredits,
+  soundCredits,
 } from "./credits";
 import { tourismAssets } from "./index";
 import { journeys } from "./journeys";
@@ -223,8 +224,8 @@ describe("the opening movies' credits (2026-11-17)", () => {
 });
 
 describe("the generated content", () => {
-  const data = creditsJson as unknown as CreditsData;
-  it("credits every served tourism photo once, under the journey that provides it", () => {
+  it("credits every served tourism photo once, under the journey that provides it", async () => {
+    const data = await loadCreditsData();
     const index = imageJourneyIndexSchema.parse(imageJourneyData).journeys;
     const groups = photoCredits(data);
     const listed = groups.flatMap((group) => group.kinds.flatMap((kind) => kind.credits.map((credit) => credit.asset.id)));
@@ -240,7 +241,8 @@ describe("the generated content", () => {
       expect(credit.sourceLinkJa, credit.asset.id).toMatch(/^元の画像：\S/u);
   });
 
-  it("lists in a production build only the photos it serves: none of a journey players cannot open yet (2026-11-16)", () => {
+  it("lists in a production build only the photos it serves: none of a journey players cannot open yet (2026-11-16)", async () => {
+    const data = await loadCreditsData();
     const development = photoCredits(data, false);
     const production = photoCredits(data, true);
     expect(production.map((group) => group.journeyId))
@@ -248,5 +250,15 @@ describe("the generated content", () => {
     expect(production.some((group) => group.preparing)).toBe(false);
     // The vitest run is not a production build: the list there is the development server's.
     expect(photoCredits(data)).toEqual(development);
+  });
+
+  it("lists the sources of the core layer and of every journey's part, and fetches a production build's only of the journeys it serves", async () => {
+    const all = await loadCreditsData(false);
+    expect(Object.keys(all.journeys)).toEqual(journeys.map((journey) => journey.id));
+    expect(Object.keys((await loadCreditsData(true)).journeys)).toEqual(journeys.filter(journeyFilesShip).map((journey) => journey.id));
+    // A source in two layers is the same work: listed once.
+    for (const credits of [soundCredits(all), musicCredits(all)])
+      expect(new Set(credits.map((credit) => credit.source.id)).size).toBe(credits.length);
+    expect(musicCredits(all).length).toBeGreaterThan(0);
   });
 });

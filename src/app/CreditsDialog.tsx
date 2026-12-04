@@ -17,11 +17,10 @@ import {
   type JourneyMovieCredits,
   type JourneyPhotoCredits,
   type SoundCredit,
-  type CreditsData,
   type ThirdPartyLicense,
   type VoiceCredit,
 } from "../content/credits";
-import creditsJson from "../content/generated/credits.json";
+import { loadCreditsData } from "../content/credits-data";
 import "./credits.css";
 import { served } from "../components/served";
 
@@ -123,16 +122,19 @@ function MovieCredits({ movies }: { movies: readonly JourneyMovieCredits[] }) {
  * marked, D1: on the development server only, as a production build serves none of their photos), the sound effects', the music's and the ambience's sources, the voices' (by journey: only the
  * journeys with voices; 2026-11-13), the works inside the opening movies (by journey; 2026-11-17), the map, the fonts
  * (D4), the libraries (D7) and the note that artwork made for Dreamscape is not listed (D5). Each journey's photos and
- * movie works, the sounds' and the music's sources and each licence text open on demand.
+ * movie works, the sounds' and the music's sources and each licence text open on demand. While the photos' and the
+ * sounds' credits are still coming, or could not come (`pending`), the photos' section says so.
  */
-export function CreditsList({ photos, sounds = [], music = [], ambience = [], voices = [], movies = [], licences }: {
+export function CreditsList({ photos, sounds = [], music = [], ambience = [], voices = [], movies = [], licences, pending }: {
   photos: readonly JourneyPhotoCredits[]; sounds?: readonly SoundCredit[]; music?: readonly SoundCredit[]; ambience?: readonly SoundCredit[];
-  voices?: readonly VoiceCredit[]; movies?: readonly JourneyMovieCredits[]; licences: LicenceListState;
+  voices?: readonly VoiceCredit[]; movies?: readonly JourneyMovieCredits[]; licences: LicenceListState; pending?: "loading" | "failed";
 }) {
   return <div className="credits-list">
     <section aria-labelledby="credits-photos-title">
       <h3 id="credits-photos-title">{t("写真")}</h3>
       <p className="fine-print">{t("観光地と背景の写真です。旅行編ごとに開いて、作者・元の画像・ライセンスを確かめられます。")}</p>
+      {pending === "loading" && <p role="status">{t("読み込み中…")}</p>}
+      {pending === "failed" && <p role="status">{t("写真と音の出典を読み込めませんでした。通信を確かめて、ページを読み込み直してください。")}</p>}
       {photos.map((journey) => <details key={journey.journeyId} className="credits-journey" data-testid={`credits-journey-${journey.journeyId}`}>
         <summary>{journey.headingJa}</summary>
         {journey.kinds.map((group) => <section key={group.kind}>
@@ -212,23 +214,44 @@ export function CreditsList({ photos, sounds = [], music = [], ambience = [], vo
   </div>;
 }
 
-const creditsData = creditsJson as unknown as CreditsData;
+/** The photos' and the sounds' credits of the list (src/content/credits-data.ts loadCreditsData), once they are in. */
+type SourceCreditsState =
+  | { status: "loading" | "failed" }
+  | { status: "ready"; photos: JourneyPhotoCredits[]; sounds: SoundCredit[]; music: SoundCredit[]; ambience: SoundCredit[] };
+
+function useSourceCredits(): SourceCreditsState {
+  const [state, setState] = useState<SourceCreditsState>({ status: "loading" });
+  useEffect(() => {
+    let live = true;
+    loadCreditsData()
+      .then((data) => {
+        if (live) setState({ status: "ready", photos: photoCredits(data), sounds: soundCredits(data), music: musicCredits(data), ambience: ambienceCredits(data) });
+      })
+      .catch(() => {
+        if (live) setState({ status: "failed" });
+      });
+    return () => {
+      live = false;
+    };
+  }, []);
+  return state;
+}
 
 /**
  * 「出典・権利の一覧」 (WP20b), opened from the title screen and from ≡メニュー → 「画面の出典」 (ゲームの設定 until 2026-11-20).
- * It lists every journey's photos and sounds, whichever is open (src/content/generated/credits.json, which this file alone imports).
+ * It lists every journey's photos and sounds, whichever is open (src/content/credits-data.ts, which this file alone imports:
+ * a production build fetches each journey's from its pack as the list opens).
  */
 export function CreditsDialog({ onClose }: { onClose: () => void }) {
-  const [photos] = useState(() => photoCredits(creditsData));
-  const [sounds] = useState(() => soundCredits(creditsData));
-  const [music] = useState(musicCredits);
-  const [ambience] = useState(ambienceCredits);
+  const sources = useSourceCredits();
   // English play has no voices (2026-11-29): nor their credits.
   const [voices] = useState(() => (inEnglish ? [] : voiceCredits()));
   const [movies] = useState(movieCredits);
   const licences = useThirdPartyLicenses();
+  const ready = sources.status === "ready" ? sources : null;
   return <Modal labelledBy="credits-title" className="credits-modal" onClose={onClose} settlePresses closeOnBackdrop>
     <ModalTitle id="credits-title" onClose={onClose} closeTestId="credits-close">{t("出典・権利の一覧")}</ModalTitle>
-    <CreditsList photos={photos} sounds={sounds} music={music} ambience={ambience} voices={voices} movies={movies} licences={licences} />
+    <CreditsList photos={ready?.photos ?? []} sounds={ready?.sounds} music={ready?.music} ambience={ready?.ambience} voices={voices} movies={movies}
+      licences={licences} pending={sources.status === "ready" ? undefined : sources.status} />
   </Modal>;
 }

@@ -11,8 +11,12 @@ import { journeyPhysicalKey, SAVE_SLOTS } from "../src/persistence/journey-stora
 
 /** The parts content:build writes, one per journey (scripts/content-outputs.ts JOURNEY_PARTS_DIRECTORY). */
 const PARTS_DIRECTORY = "src/content/generated/journey-parts";
+/** What the credits list shows of each journey, one file per journey (scripts/content-outputs.ts JOURNEY_CREDITS_DIRECTORY). */
+const CREDITS_DIRECTORY = "src/content/generated/journey-credits";
 /** The generated catalog of the journeys (scripts/content-outputs.ts journeyCatalogOf). */
 const CATALOG_FILE = "src/content/generated/content/journeys/catalog.json";
+/** The music of every journey (scripts/content-outputs.ts MUSIC_FILE). */
+const MUSIC_FILE = "src/content/generated/music.json";
 
 /**
  * The page script that starts reading the list of the journeys (src/content/pack-paths.ts JOURNEY_INDEX_FILE; the game
@@ -67,41 +71,71 @@ export function playableJourneys(root: string): string[] {
   return readCatalog(root).journeys.filter((journey) => journey.status === "available").map((journey) => journey.id);
 }
 
-/** A pack's file name, after its content (src/content/pack-paths.ts PACK_PATH): `pack-<first 16 hex digits of its SHA-256>.json`. */
-export function packFileName(content: string | Uint8Array): string {
-  return `pack-${createHash("sha256").update(content).digest("hex").slice(0, 16)}.json`;
+/**
+ * The name of a file of a pack, after its content (src/content/pack-paths.ts PACK_PATH): `<kind>-<first 16 hex digits of
+ * its SHA-256>.json`.
+ */
+export function packFileName(content: string | Uint8Array, kind: "pack" | "credits" = "pack"): string {
+  return `${kind}-${createHash("sha256").update(content).digest("hex").slice(0, 16)}.json`;
 }
 
 /**
- * The served files of the journeys in a production build (編パック計画の段階2b): each journey's part of the content as
- * its pack (`journeys/<journeyId>/pack-<hash>.json`, src/content/pack-paths.ts), and the list of the journeys
- * (JOURNEY_INDEX_FILE): the catalog with each journey's pack. Every journey of the catalog with a part gets one, a
- * journey players cannot open yet included (Debug opens it in a production build too); the list's order is the catalog's.
+ * The served files of the journeys in a production build (編パック計画の段階2b): each journey's pack
+ * (src/content/pack-paths.ts): its part of the content (`journeys/<journeyId>/pack-<hash>.json`) and what the credits list
+ * shows of it (`…/credits-<hash>.json`); and the list of the journeys (JOURNEY_INDEX_FILE): the catalog with each
+ * journey's files and title track (titleMusicOf). Every journey of the catalog with a part gets them, a journey players
+ * cannot open yet included (Debug opens it in a production build too); the list's order is the catalog's.
  */
 export function journeyPackFiles(root: string): { fileName: string; source: string }[] {
   const catalog = readCatalog(root);
-  const directory = path.join(root, PARTS_DIRECTORY);
-  const parts = new Set(existsSync(directory) ? readdirSync(directory).filter((file) => file.endsWith(".json")) : []);
-  const packs: Record<string, string> = {};
   const files: { fileName: string; source: string }[] = [];
-  for (const { id } of catalog.journeys) {
-    if (!parts.has(`${id}.json`)) continue;
-    const source = readFileSync(path.join(directory, `${id}.json`), "utf8");
-    packs[id] = packFileName(source);
-    files.push({ fileName: packPath(id, packs[id]), source });
-  }
-  files.push({ fileName: JOURNEY_INDEX_FILE, source: `${JSON.stringify({ ...catalog, packs })}\n` });
+  const emit = (directory: string, kind: "pack" | "credits") => {
+    const absolute = path.join(root, directory);
+    const present = new Set(existsSync(absolute) ? readdirSync(absolute).filter((file) => file.endsWith(".json")) : []);
+    const names: Record<string, string> = {};
+    for (const { id } of catalog.journeys) {
+      if (!present.has(`${id}.json`)) continue;
+      const source = readFileSync(path.join(absolute, `${id}.json`), "utf8");
+      names[id] = packFileName(source, kind);
+      files.push({ fileName: packPath(id, names[id]), source });
+    }
+    return names;
+  };
+  const packs = emit(PARTS_DIRECTORY, "pack");
+  const credits = emit(CREDITS_DIRECTORY, "credits");
+  files.push({ fileName: JOURNEY_INDEX_FILE, source: `${JSON.stringify({ ...catalog, packs, credits, titleMusic: titleMusicOf(root, Object.keys(packs)) })}\n` });
   return files;
 }
 
 /**
+ * Each journey's title track and its volume (src/content/journey-catalog.ts JourneyIndex titleMusic): its music's
+ * `play.title`, else the shared one's; none without music.
+ */
+export function titleMusicOf(root: string, journeyIds: readonly string[]): Record<string, { id: string; volume: number }> {
+  const file = path.join(root, MUSIC_FILE);
+  if (!existsSync(file)) return {};
+  const music = JSON.parse(readFileSync(file, "utf8")) as {
+    tracks: { id: string; volume: number }[]; root: { title: string } | null; journeys: Record<string, { title: string }>;
+  };
+  const titles: Record<string, { id: string; volume: number }> = {};
+  for (const journeyId of journeyIds) {
+    const id = (Object.hasOwn(music.journeys, journeyId) ? music.journeys[journeyId] : music.root)?.title;
+    if (id) titles[journeyId] = { id, volume: music.tracks.find((track) => track.id === id)?.volume ?? 1 };
+  }
+  return titles;
+}
+
+/**
  * Vite plugin (the development server and the unit tests, Vite's "serve"): the game gets the catalog of the journeys and
- * every journey's part with it (src/content/journey-index.all.ts and journey-part-files.all.ts in place of
- * journey-index.ts and journey-part-files.ts), so Debug's scenes and the tests' states of any journey read their content
- * at once. A production build reads the list as the page opens and each pack when its journey opens.
+ * every journey's part and credits with it (src/content/journey-index.all.ts, journey-part-files.all.ts and
+ * journey-credits.all.ts in place of journey-index.ts, journey-part-files.ts and journey-credits.ts), so Debug's scenes
+ * and the tests' states of any journey read their content at once. A production build reads the list as the page opens,
+ * each pack when its journey opens and the credits when the list of them opens.
  */
 export function allJourneyPartsPlugin(): Plugin {
-  const swapped: Readonly<Record<string, string>> = { "./journey-part-files": "./journey-part-files.all.ts", "./journey-index": "./journey-index.all.ts" };
+  const swapped: Readonly<Record<string, string>> = {
+    "./journey-part-files": "./journey-part-files.all.ts", "./journey-index": "./journey-index.all.ts", "./journey-credits": "./journey-credits.all.ts",
+  };
   return {
     name: "dreamscape-all-journey-parts",
     apply: "serve",

@@ -19,8 +19,8 @@ export type LoopPlayerOptions = {
   part: string;
   /** The served path of a track. */
   pathOf: (trackId: string) => string;
-  /** Every registered track's volume against the others (1 when absent). */
-  volumes: ReadonlyMap<string, number>;
+  /** A registered track's volume against the others (1 when undefined), read as it plays (the tracks grow as journeys open). */
+  volumeOf: (trackId: string) => number | undefined;
   /** The level of each lowering. */
   duckLevels: Readonly<Record<MusicDuck, number>>;
   /** Its name in a development build's warnings (BGM, 環境音): 「…を流す準備ができませんでした」, 「…を再生できませんでした」. */
@@ -117,7 +117,7 @@ export function playElement(element: HTMLAudioElement): Promise<void> {
 }
 
 /** A looping player (one per part of the page's sound: the music, the ambience). Nothing is made until it is used. */
-export function createLoopPlayer({ part, pathOf, volumes, duckLevels, labelJa }: LoopPlayerOptions): LoopPlayer {
+export function createLoopPlayer({ part, pathOf, volumeOf, duckLevels, labelJa }: LoopPlayerOptions): LoopPlayer {
   /** The player's setting and volume (GameApp). Off until the settings are read. */
   const settings = { enabled: false, volume: 0.4 };
   /** The track the screen asks for (null: silence), how it is lowered, and whether a line's voice plays or English is read aloud. */
@@ -271,7 +271,7 @@ export function createLoopPlayer({ part, pathOf, volumes, duckLevels, labelJa }:
 
   function fadeIn(deck: Deck, seconds: number, from?: number) {
     window.clearTimeout(deck.pauseTimer);
-    if (deck.gain && deck.track) ramp(deck.gain.gain, volumes.get(deck.track) ?? 1, seconds, from);
+    if (deck.gain && deck.track) ramp(deck.gain.gain, volumeOf(deck.track) ?? 1, seconds, from);
   }
 
   /** Fades the deck out and pauses it, keeping its position, unless it is the active deck again by then. */

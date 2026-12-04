@@ -25,6 +25,8 @@ import { soundCatalogSchema } from "../src/content/sounds";
 import { storyFileOf } from "../src/content/story-address";
 import { miniGameUseListSchema } from "../src/minigames/uses";
 import { sceneAudioSchema } from "../src/content/scene-audio";
+import { musicDataSchema } from "../src/content/music";
+import { ambienceDataSchema } from "../src/content/ambience";
 import type { GENERATED_FILE_RULES } from "../src/content/catalog-rules";
 
 // The outputs of content:build, written after the content was validated:
@@ -67,10 +69,16 @@ export const AUDIO_LAYERS_FILE = `${GENERATED_DIRECTORY}/audio-layers.json`;
 /** Each scene's voiced lines and # bgm: tracks (scene-audio.ts sceneAudioOf; the music room, src/features/journey/music-room.ts). */
 export const SCENE_AUDIO_FILE = `${GENERATED_DIRECTORY}/scene-audio.json`;
 /**
- * What 「出典・権利の一覧」 lists of every journey, whichever is open (creditsData; src/content/credits.ts CreditsData): the
- * photos, the names of the places they show and the sound effects' sources. Only the list's own file imports it.
+ * What 「出典・権利の一覧」 lists of the core layer (creditsData; src/content/credits.ts CreditsPart): the sound effects',
+ * the music's and the ambience's sources it gives. Only src/content/credits-data.ts imports it.
  */
 export const CREDITS_FILE = `${GENERATED_DIRECTORY}/credits.json`;
+/**
+ * What the list shows of each journey, one file per journey (creditsData): its photos, the names of the places they
+ * show, and its sounds', music's and ambience's sources. A production build serves each as a file of the journey's pack
+ * (scripts/journey-parts-build.ts), fetched when the list opens.
+ */
+export const JOURNEY_CREDITS_DIRECTORY = `${GENERATED_DIRECTORY}/journey-credits`;
 
 /**
  * Write every output of a validated build into `root`. `derivedFiles` (served
@@ -116,6 +124,10 @@ export function writeContentOutputs(
     "scene-audio.json": gameForm(sceneAudioSchema, validated.sceneAudio ?? { schemaVersion: 1, stories: {} }, "scene-audio.json"),
     // The sounds the game may play and their volumes (src/audio/sound-effects.ts).
     "sound-volumes.json": validated.soundVolumes ?? {},
+    // The music: every track's volume and credit, and where each journey plays them (src/audio/bgm.ts).
+    "music.json": gameForm(musicDataSchema, validated.music ?? NO_MUSIC, "music.json"),
+    // The ambience: every track's volume and credit, and each journey's places' own (src/audio/ambience.ts).
+    "ambience.json": gameForm(ambienceDataSchema, validated.ambience ?? NO_AMBIENCE, "ambience.json"),
   };
   writeFileSync(path.join(directory, "tours.json"), `${JSON.stringify(partFiles["tours.json"], null, 2)}\n`);
   writeFileSync(path.join(directory, "stories.json"), `${JSON.stringify(validated.stories, null, 2)}\n`);
@@ -124,7 +136,6 @@ export function writeContentOutputs(
   const catalogs = partCatalogValues(sources, validated.catalogOverrides ?? {});
   writeJourneyParts(root, journeyParts(sources, validated.stories, validated.quizzes, { albumImages: validated.albumImages, sns: validated.sns,
     cityForms: validated.cityForms, translations: validated.catalogOverrides?.["learning/translations.json"], catalogs, files: partFiles }));
-  writeFileSync(path.join(root, CREDITS_FILE), `${JSON.stringify(creditsData(catalogs, partFiles["image-journeys.json"]))}\n`);
   writeFileSync(path.join(directory, "scene-conditions.json"), `${JSON.stringify(partFiles["scene-conditions.json"], null, 2)}\n`);
   writeFileSync(path.join(directory, "scenes.json"), `${JSON.stringify(partFiles["scenes.json"], null, 2)}\n`);
   writeFileSync(path.join(root, IMAGE_JOURNEYS_FILE), `${JSON.stringify(partFiles["image-journeys.json"], null, 2)}\n`);
@@ -137,10 +148,9 @@ export function writeContentOutputs(
   // The mini-game uses (Debug's room imports the file, so it is written even with none: `[]`).
   writeFileSync(path.join(root, MINI_GAME_USES_FILE), `${JSON.stringify(validated.miniGameUses ?? [], null, 2)}\n`);
   writeFileSync(path.join(root, SOUND_VOLUMES_FILE), `${JSON.stringify(partFiles["sound-volumes.json"], null, 2)}\n`);
-  // The music (src/audio/bgm.ts and the credits list import the file, so it is written even with none).
-  writeFileSync(path.join(root, MUSIC_FILE), `${JSON.stringify(validated.music ?? NO_MUSIC, null, 2)}\n`);
-  // The ambience (src/audio/ambience.ts and the credits list import the file, so it is written even with none).
-  writeFileSync(path.join(root, AMBIENCE_FILE), `${JSON.stringify(validated.ambience ?? NO_AMBIENCE, null, 2)}\n`);
+  // The music and the ambience of every journey, for the tools, the tests and Debug's 音と演出の見本 (the game reads each journey's from its part).
+  writeFileSync(path.join(root, MUSIC_FILE), `${JSON.stringify(partFiles["music.json"], null, 2)}\n`);
+  writeFileSync(path.join(root, AMBIENCE_FILE), `${JSON.stringify(partFiles["ambience.json"], null, 2)}\n`);
   // The audio by layer (src/dev/EffectsRoom.tsx imports the file, so it is written even with no audio).
   writeFileSync(path.join(root, AUDIO_LAYERS_FILE), `${JSON.stringify(validated.audioLayers ?? { schemaVersion: 1, layers: [] }, null, 2)}\n`);
   writeFileSync(path.join(root, SCENE_AUDIO_FILE), `${JSON.stringify(validated.sceneAudio ?? { schemaVersion: 1, stories: {} }, null, 2)}\n`);
@@ -241,7 +251,7 @@ export const SHARED_PART_FILE = `${GENERATED_DIRECTORY}/shared-part.json`;
  * journey's: it comes with the game).
  */
 export function journeyParts(
-  sources: Pick<ContentSources, "layers" | "storyFiles" | "quizFiles" | "cities"> & Partial<Pick<ContentSources, "catalogs">>,
+  sources: Pick<ContentSources, "layers" | "storyFiles" | "quizFiles" | "cities"> & Partial<Pick<ContentSources, "catalogs" | "tourFiles">>,
   stories: Readonly<Record<string, string>>, quizzes: Readonly<Record<string, unknown>>,
   extras: { albumImages?: readonly unknown[]; sns?: unknown; cityForms?: Readonly<Record<string, CityForm>>; translations?: unknown;
     /** The catalogs to split (partCatalogValues), by catalog. */
@@ -319,6 +329,7 @@ export function journeyParts(
   }
   // The generated files, each item and key with the layer of what it comes from.
   const cityLayer = new Map(sources.cities.map((city) => [city.id, city.layer]));
+  const tourLayer = new Map((sources.tourFiles ?? []).map((tour) => [tour.id, tour.layer]));
   const field = (item: unknown, key: string) => (item as Record<string, unknown>)[key];
   const journeyField = (item: unknown) => (typeof field(item, "journeyId") === "string" ? String(field(item, "journeyId")) : CORE_LAYER);
   const soundCatalog = sources.catalogs?.["presentation/sounds.json"];
@@ -329,8 +340,23 @@ export function journeyParts(
   for (const [storyId, texts] of Object.entries(conditionTexts))
     for (const text of texts) conditionLayers.set(text, (conditionLayers.get(text) ?? new Set()).add(storyLayerOf(storyId)));
   const unplaced = (file: string, at: string): never => { throw new Error(`${file}: cannot tell which layer gives ${at}`); };
+  // The music's and the ambience's sources (the merged catalog's, in its order) and tracks (by ID) with their layers.
+  const audioOwners = (file: PartFile, kind: MergedKind): Owners => {
+    const catalog = sources.catalogs?.[kind];
+    const listed = (name: string) => catalog?.provenance.items[name] ?? [];
+    const tracks = ((catalog?.value as { tracks?: { id: string }[] } | undefined)?.tracks ?? []);
+    const trackLayers = new Map(tracks.map((track, index) => [track.id, layerOfFile(listed("tracks")[index])]));
+    return {
+      item: (name, index, item) => {
+        if (name === "sources" && listed("sources")[index] !== undefined) return layerOfFile(listed("sources")[index]);
+        return (name === "tracks" ? trackLayers.get(String(field(item, "id"))) : undefined) ?? unplaced(file, `${name}[${index}]`);
+      },
+      key: (name, key) => (name === "journeys" ? [key] : unplaced(file, `${name}.${key}`)),
+    };
+  };
   const fileOwners: Record<PartFile, Owners> = {
-    "tours.json": { item: (_name, _index, item) => cityLayer.get(String(field(item, "cityId"))) ?? unplaced("tours.json", String(field(item, "id"))), key: () => unplaced("tours.json", "a key") },
+    "tours.json": { item: (_name, _index, item) => tourLayer.get(String(field(item, "id"))) ?? cityLayer.get(String(field(item, "cityId"))) ??
+      unplaced("tours.json", String(field(item, "id"))), key: () => unplaced("tours.json", "a key") },
     "scene-conditions.json": { item: () => unplaced("scene-conditions.json", "an item"), key: (name, key) =>
       name === "stories" ? [storyLayerOf(key)] : [...(conditionLayers.get(key) ?? [CORE_LAYER])] },
     "scenes.json": { item: (_name, _index, item) => storyLayerOf((field(item, "story") as { storyId: string }).storyId), key: () => unplaced("scenes.json", "a key") },
@@ -340,6 +366,8 @@ export function journeyParts(
     "minigame-uses.json": { item: (_name, _index, item) => storyLayerOf(field(item, "storyId")), key: () => unplaced("minigame-uses.json", "a key") },
     "scene-audio.json": { item: () => unplaced("scene-audio.json", "an item"), key: (_name, key) => [storyLayerOf(key)] },
     "sound-volumes.json": { item: () => unplaced("sound-volumes.json", "an item"), key: (_name, key) => [soundLayers.get(key) ?? unplaced("sound-volumes.json", key)] },
+    "music.json": audioOwners("music.json", "presentation/music.json"),
+    "ambience.json": audioOwners("ambience.json", "presentation/ambience.json"),
   };
   for (const [name, value] of Object.entries(extras.files ?? {}) as [PartFile, unknown][]) {
     const split = splitValue(value, partRule(name)!, fileOwners[name]);
@@ -351,8 +379,8 @@ export function journeyParts(
 
 /**
  * The generated files the game reads through the parts, by name in src/content/generated/ (src/content/catalog-rules.ts
- * GENERATED_FILE_RULES): split by journey as the catalogs are (journeyParts). The music and the ambience stay whole
- * for now: the title plays its journey's own music before the journey's part comes (docs/15_JOURNEY_PACKS.md stage 2b).
+ * GENERATED_FILE_RULES): split by journey as the catalogs are (journeyParts). The title plays its journey's own track
+ * before the journey's part comes: the list of the journeys gives it (scripts/journey-parts-build.ts titleMusicOf).
  */
 export type PartFile = keyof typeof GENERATED_FILE_RULES;
 
@@ -405,32 +433,48 @@ export function partCatalogValues(sources: Pick<ContentSources, "catalogs">, ove
 }
 
 /**
- * What the credits list reads of every journey (CREDITS_FILE), from the catalogs as the game reads them: the photos and
- * the journeys that give them, the names of the landmarks and backgrounds they show, and the sound effects' sources with
- * what their sounds are for. The list shows every journey's whichever one is open, so it does not read them from the parts.
+ * What the credits list reads of one part (CREDITS_FILE, JOURNEY_CREDITS_DIRECTORY), from its catalogs as the game reads
+ * them: the photos and the journey that gives them, the names of the landmarks and backgrounds they show, the sound
+ * effects' sources with what their sounds are for, and the music's and the ambience's with what their tracks are for.
  */
-export function creditsData(catalogs: Partial<Record<MergedKind, unknown>>, imageJourneys: unknown): unknown {
+export function creditsData(catalogs: Readonly<Partial<Record<string, unknown>>>): unknown {
   type Landmark = { nameJa: string; imageAssetId: string; observationImageAssetIds?: string[] };
+  type Uses = { sources?: unknown[]; useJa?: string };
   const tourism = (catalogs["tourism/catalog.json"] ?? {}) as { assets?: unknown[]; landmarks?: Landmark[] };
   const backgrounds = ((catalogs["romance/presentation.json"] ?? {}) as { backgrounds?: Record<string, { nameJa: string; imageAssetId?: string }> }).backgrounds ?? {};
-  const sounds = (catalogs["presentation/sounds.json"] ?? { sources: [], sounds: [] }) as { sources: unknown[]; sounds: { useJa: string; sources: string[] }[] };
+  const imageJourneys = ((catalogs["image-journeys.json"] ?? {}) as { journeys?: Record<string, string[]> }).journeys ?? {};
+  // The sources, and what the sounds or tracks made from them are for.
+  const uses = (file: unknown, list: "sounds" | "tracks") => {
+    const value = (file ?? {}) as { sources?: unknown[] } & Partial<Record<typeof list, Uses[]>>;
+    return { sources: value.sources ?? [], sounds: (value[list] ?? []).map(({ useJa, sources }) => ({ useJa, sources })) };
+  };
   return {
     assets: tourism.assets ?? [],
     landmarks: (tourism.landmarks ?? []).map(({ nameJa, imageAssetId, observationImageAssetIds }) => ({ nameJa, imageAssetId, observationImageAssetIds })),
     backgrounds: Object.fromEntries(Object.entries(backgrounds).map(([id, { nameJa, imageAssetId }]) => [id, { nameJa, imageAssetId }])),
-    imageJourneys: (imageJourneys as { journeys: Record<string, string[]> }).journeys,
-    sounds: { sources: sounds.sources, sounds: sounds.sounds.map(({ useJa, sources: ids }) => ({ useJa, sources: ids })) },
+    imageJourneys,
+    sounds: uses(catalogs["presentation/sounds.json"], "sounds"),
+    music: uses(catalogs["music.json"], "tracks"),
+    ambience: uses(catalogs["ambience.json"], "tracks"),
   };
 }
 
-/** Write the parts (journeyParts): each journey's in JOURNEY_PARTS_DIRECTORY (removing a journey's that is gone), the core layer's to SHARED_PART_FILE. */
+/**
+ * Write the parts (journeyParts) and what the credits list reads of them (creditsData): each journey's in
+ * JOURNEY_PARTS_DIRECTORY and JOURNEY_CREDITS_DIRECTORY (removing a journey's that is gone), the core layer's to
+ * SHARED_PART_FILE and CREDITS_FILE.
+ */
 function writeJourneyParts(root: string, parts: ReturnType<typeof journeyParts>): void {
-  const directory = path.join(root, JOURNEY_PARTS_DIRECTORY);
-  mkdirSync(directory, { recursive: true });
-  const files = new Map(parts.journeys.map((part) => [`${part.journeyId}.json`, part]));
-  for (const file of readdirSync(directory)) if (!files.has(file)) rmSync(path.join(directory, file), { recursive: true, force: true });
-  for (const [file, part] of files) writeFileSync(path.join(directory, file), `${JSON.stringify(part)}\n`);
+  const write = (directory: string, value: (part: JourneyPart) => unknown) => {
+    mkdirSync(path.join(root, directory), { recursive: true });
+    const files = new Map(parts.journeys.map((part) => [`${part.journeyId}.json`, part]));
+    for (const file of readdirSync(path.join(root, directory))) if (!files.has(file)) rmSync(path.join(root, directory, file), { recursive: true, force: true });
+    for (const [file, part] of files) writeFileSync(path.join(root, directory, file), `${JSON.stringify(value(part))}\n`);
+  };
+  write(JOURNEY_PARTS_DIRECTORY, (part) => part);
+  write(JOURNEY_CREDITS_DIRECTORY, (part) => creditsData(part.catalogs));
   writeFileSync(path.join(root, SHARED_PART_FILE), `${JSON.stringify(parts.shared)}\n`);
+  writeFileSync(path.join(root, CREDITS_FILE), `${JSON.stringify(creditsData(parts.shared.catalogs))}\n`);
 }
 
 /**

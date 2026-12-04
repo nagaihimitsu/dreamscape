@@ -1,6 +1,6 @@
 import { useEffect } from "react";
-import ambienceJson from "../content/generated/ambience.json";
-import { ambienceDataSchema, ambiencePath, type AmbienceData, type AmbienceJourneyPlay } from "../content/ambience";
+import { gameCatalog } from "../content/game-catalogs";
+import { ambiencePath, type AmbienceData, type AmbienceJourneyPlay } from "../content/ambience";
 import { createLoopPlayer } from "./loop-player";
 import type { MusicDuck, SceneMusic } from "./scene-music";
 
@@ -10,15 +10,11 @@ import type { MusicDuck, SceneMusic } from "./scene-music";
 // 「BGMの大きさ」; ≡メニュー's 「環境音を流す」 turns it off. Nothing plays while the page is hidden or its audio is suspended,
 // and nothing is fetched while it is off. Presentation only: a track that cannot load or play is skipped in silence.
 
-const EMPTY_DATA: AmbienceData = { schemaVersion: 1, sources: [], tracks: [], journeys: {} };
-
-/** The tracks and the places' own (content:build writes the file, scripts/ambience-files.ts); unreadable, nothing plays. */
-function readAmbienceData(): AmbienceData {
-  const parsed = ambienceDataSchema.safeParse(ambienceJson as unknown);
-  if (!parsed.success && import.meta.env.DEV) console.warn("環境音の一覧を読めませんでした", parsed.error);
-  return parsed.success ? parsed.data : EMPTY_DATA;
-}
-const data = readAmbienceData();
+/**
+ * The tracks and the places' own (content:build writes them, scripts/ambience-files.ts): the shared ones, and those of
+ * each journey opened so far (its part: src/content/game-catalogs.ts), in their schema's form.
+ */
+const data = gameCatalog<AmbienceData>("ambience.json");
 
 /** No place with a track of its own. */
 const NO_PLACES: AmbienceJourneyPlay = { places: {} };
@@ -36,7 +32,7 @@ const DUCK_LEVELS: Readonly<Record<MusicDuck, number>> = { none: 1, quiz: 0.35, 
 const player = createLoopPlayer({
   part: "ambience",
   pathOf: ambiencePath,
-  volumes: new Map(data.tracks.map((track) => [track.id, track.volume])),
+  volumeOf: (trackId) => data.tracks.find((track) => track.id === trackId)?.volume,
   duckLevels: DUCK_LEVELS,
   labelJa: "環境音",
 });

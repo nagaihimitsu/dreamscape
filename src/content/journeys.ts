@@ -34,6 +34,12 @@ export const firstJourneyId = (journeys.find((journey) => journey.status === "av
  * it is available; else the title's first. The title's order does not move it (the E2E helpers also default to milano).
  */
 export const defaultJourneyId = journeys.find((journey) => journey.id === "milano" && journey.status === "available")?.id ?? firstJourneyId;
+/** The track the title plays for the journey before its part is in, from the list of the journeys (JourneyIndex titleMusic). */
+export function journeyTitleMusic(id: string): { id: string; volume: number } | undefined {
+  return journeyIndex.titleMusic?.[id];
+}
+/** Every title track of the list of the journeys (JourneyIndex titleMusic), with its volume. */
+export const titleTracks: readonly { id: string; volume: number }[] = Object.values(journeyIndex.titleMusic ?? {});
 export function getJourney(id: string) {
   return journeys.find((journey) => journey.id === id);
 }

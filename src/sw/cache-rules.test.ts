@@ -20,8 +20,9 @@ describe("service worker cache rules", () => {
     expect(get("./assets/leaflet-library-9SJOxb-Y.js")).toBe("code");
     expect(get("./assets/index-iQZgONSX.css")).toBe("code");
     expect(get("./assets/milano-CIROYwq3.js")).toBe("code");
-    // A journey's pack (編パック計画の段階2b): named after its content.
+    // A journey's pack and its credits (編パック計画の段階2b): named after their content.
     expect(get("./journeys/milano/pack-0123456789abcdef.json")).toBe("code");
+    expect(get("./journeys/milano/credits-0123456789abcdef.json")).toBe("code");
     expect(get("./assets/derived/milano/duomo_milano_photo.card.webp")).toBe("media");
     expect(get("./assets/tourism/india/agra_taj_mahal.webp")).toBe("media");
     expect(get("./assets/voice/golden_triangle/gt_line_001.mp3")).toBe("media");

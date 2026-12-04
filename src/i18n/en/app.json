@@ -319,6 +319,7 @@
   "ミニゲームをおまかせにする": "Let mini-games play themselves",
   "開発用のサーバーでは表示しません。公開版（本番ビルド）では、ここに一覧が出ます。": "This list is not shown on the development server. It appears here in the released version.",
   "ライブラリのライセンス一覧を読み込めませんでした。ページを開き直してください。": "The list of library licenses could not be loaded. Reload the page.",
+  "写真と音の出典を読み込めませんでした。通信を確かめて、ページを読み込み直してください。": "The photo and sound credits could not be loaded. Check your connection and reload the page.",
   "使っている音": "Sounds used",
   "作者：{author}": "Author: {author}",
   "ライセンス：": "License: ",
