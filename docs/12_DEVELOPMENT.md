@@ -131,7 +131,7 @@ Dreamscapeを開発・制作する人の入口です。起動とコマンド、�
 | `SITE_FTP_USER`・`SITE_FTP_PASSWORD` | FTP のユーザー名とパスワード |
 | `SITE_FTP_DIR` | `index.html` を置くサーバーのフォルダ（`/` から。例：`/example.com/public_html/dreamscape`）。なければ作ります |
 | `SITE_FTP_PORT` | 任意。ふつうは21（既定） |
-| `SITE_FTP_TLS` | 任意。`explicit`（FTPS。既定）、`implicit`（990番などの FTPS）、`off`（暗号化しない FTP。パスワードがそのまま流れるので、使わないでください） |
+| `SITE_FTP_TLS` | 任意。`explicit`（FTPS。既定）、`implicit`（990番などの FTPS）、`off`（暗号化しない FTP。パスワードがそのまま流れるので、サーバーが FTPS を使えないときだけにします。FTPS を使えないサーバーでは、命令がそう知らせます） |
 | `SITE_URL` | 任意。ゲームのアドレス（`https://` から）。書くと、上げた後にサイトを確かめます（下） |
 | `SITE_HTACCESS` | 任意。`off` にすると、サーバーの設定ファイル `.htaccess` を上げません |
 

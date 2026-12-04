@@ -38,11 +38,15 @@ const CERTIFICATE_CODES = new Set(["ERR_TLS_CERT_ALTNAME_INVALID", "DEPTH_ZERO_S
   "UNABLE_TO_VERIFY_LEAF_SIGNATURE", "UNABLE_TO_GET_ISSUER_CERT_LOCALLY", "CERT_HAS_EXPIRED"]);
 
 /**
- * What the person can do when the server refused for good (a wrong password, a certificate for another name, no such
- * folder or no permission), where a retry would only repeat it; undefined for a failure on the way (worth another try).
+ * What the person can do when the server refused for good (a wrong password, no FTPS, a certificate for another name,
+ * no such folder or no permission), where a retry would only repeat it; undefined for a failure on the way (worth
+ * another try). `startingTls`: the refusal came while connecting with FTPS, before the login.
  */
-function refusal(error: unknown): string | undefined {
+function refusal(error: unknown, startingTls: boolean): string | undefined {
   if (error instanceof FTPError && error.code === 530) return "ユーザー名かパスワードが違います（SITE_FTP_USER・SITE_FTP_PASSWORD）。";
+  if (error instanceof FTPError && error.code >= 500 && startingTls)
+    return "サーバーが FTPS（暗号化した FTP）に答えません。管理画面で FTPS（FTP over TLS・SSL/TLS）を使えるようにできるか確かめてください。" +
+      "どうしても使えないときだけ、SITE_FTP_TLS=off にします（パスワードとファイルが暗号化されずに送られます）。";
   if (error instanceof FTPError && error.code >= 500) return "サーバーが断りました。SITE_FTP_DIR の場所と、書き込みの権限を確かめてください。";
   const code = error instanceof Error ? (error as NodeJS.ErrnoException).code : undefined;
   if (code !== undefined && CERTIFICATE_CODES.has(code))
@@ -64,17 +68,20 @@ class Session {
 
   async run<T>(what: string, task: (client: Client) => Promise<T>): Promise<T> {
     for (let attempt = 1; ; attempt++) {
+      let connecting = false;
       try {
         if (!this.client) {
+          connecting = true;
           // Kept before it logs in, so that a refused login closes it too (an open connection would keep the command running).
           this.client = new Client(60_000);
           const { host, port, user, password, secure } = this.settings;
           await this.client.access({ host, port, user, password, secure });
+          connecting = false;
         }
         return await task(this.client);
       } catch (error) {
         this.close();
-        const hint = refusal(error);
+        const hint = refusal(error, connecting && this.settings.secure !== false);
         if (hint !== undefined || attempt >= 3) throw new Error(`${what}ができませんでした。${hint ?? ""}`, { cause: error });
         console.log(`  つながりが切れました。もう一度試します（${attempt}回目）…`);
         await sleep(2000 * attempt);
