@@ -172,6 +172,11 @@
       "en": "Her brother shook his head and drew a square with his fingers."
     },
     {
+      "who": "choice",
+      "ja": "身振りを一つ試してもいい？",
+      "en": "May I try a gesture?"
+    },
+    {
       "who": "narrator",
       "ja": "こちらが指を一本立て、くるくる回すと、兄はフォークを巻き取る真似で応じた。",
       "en": "You held up one finger and turned it around and around. He answered by acting out rolling pasta on a fork."
@@ -180,6 +185,11 @@
       "who": "heroine",
       "ja": "通じた。食べたいものの話になると、みんな役者なんですね",
       "en": "It worked. When it's about food, everyone's an actor."
+    },
+    {
+      "who": "choice",
+      "ja": "本当は夕食に何が食べたいの？",
+      "en": "What do you actually want for dinner?"
     },
     {
       "who": "narrator",
@@ -195,6 +205,11 @@
       "who": "heroine",
       "ja": "当てるより、聞いたほうが早かったね。……わたしも、さっきの手、聞けばよかったんだ",
       "en": "Asking was faster than guessing. ...I should have asked about that hand earlier too."
+    },
+    {
+      "who": "choice",
+      "ja": "二人で夕食を楽しんで。",
+      "en": "Enjoy your dinner together."
     },
     {
       "who": "narrator",

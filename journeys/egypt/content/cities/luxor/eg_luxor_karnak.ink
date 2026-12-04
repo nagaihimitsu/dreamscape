@@ -400,7 +400,7 @@ wrong: 中庭の下から出たのは、石の像700体あまりと青銅の物1
 # speaker: eg_luxor_scarab_seller
 # term: eg_term_heart_scarab
 字のあるのは、心臓のスカラベ。昔は、死んだ人のためのお守りだった
-* [What does it mean? # option: ask_meaning # translation: どういう意味があるんですか？]
+* [どういう意味があるんですか？ # option: ask_meaning]
     # money: -150
     # item: eg_luxor_scarab_amulet
     # speaker: eg_luxor_scarab_seller
@@ -417,7 +417,7 @@ wrong: 中庭の下から出たのは、石の像700体あまりと青銅の物1
     彼女は灰色のひとつを手に取り、裏の字を指でなぞってから、台の上の値札を指さした。
     # speaker: heroine
     これにします。……わたしが選んだの、これ
-* [We'll take one. # option: buy_now # translation: ひとつください。]
+* [ひとつください。 # option: buy_now]
     # money: -150
     # item: eg_luxor_scarab_amulet
     # speaker: narrator
@@ -433,7 +433,7 @@ wrong: 中庭の下から出たのは、石の像700体あまりと青銅の物1
     # speaker: heroine
     # emotion: smile
     知らないうちに、黙っていての石を選んでたんだ。……大事にするね
-* [No, thank you. # option: no_thanks # translation: いえ、けっこうです。]
+* [いえ、けっこうです。 # option: no_thanks]
     # speaker: eg_luxor_scarab_seller
     いいよ。心臓は、自分でしゃべらせるのがいちばんだ
     # speaker: heroine

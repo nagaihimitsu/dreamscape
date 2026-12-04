@@ -395,7 +395,7 @@ wrong: よく語られる言い伝えでは、彼は馬ごと城壁から跳び�
 # speaker: heroine
 # emotion: surprised
 すごい色……。赤いジュース？
-* [Two, please. # option: two # translation: 二つください。]
+* [二つください。 # option: two]
     # money: -40
     # speaker: narrator
     売り子は器の口をひねり、氷の入ったコップに赤い水を注いだ。
@@ -406,7 +406,7 @@ wrong: よく語られる言い伝えでは、彼は馬ごと城壁から跳び�
     ハイビスカスの花だよ。暑い日は冷たく、寒い日は温かく
     # speaker: eg_cairo_karkade_seller
     それにね、結婚のお祝いのときは、これで乾杯するんだ
-* [What's it made of? # option: made_of # translation: 何でできているんですか。]
+* [何でできているんですか。 # option: made_of]
     # speaker: eg_cairo_karkade_seller
     ハイビスカスの花から作るんだ。氷で冷やしてね
     # speaker: narrator
@@ -416,7 +416,7 @@ wrong: よく語られる言い伝えでは、彼は馬ごと城壁から跳び�
     いいんですか？　……甘くて、少し酸っぱい
     # speaker: eg_cairo_karkade_seller
     うまいだろう。結婚のお祝いのときは、みんなでこれを乾杯するんだよ
-* [Is it for celebrations? # option: celebrations # translation: お祝いの飲み物ですか。]
+* [お祝いの飲み物ですか。 # option: celebrations]
     # money: -40
     # speaker: heroine
     お祭りの飲み物みたいな色だもんね

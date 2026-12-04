@@ -237,9 +237,19 @@
       "en": "I'll hold the guitar. ...It's not as light as I thought."
     },
     {
+      "who": "choice",
+      "ja": "ほどけた弦を押さえます。",
+      "en": "I'll hold the loose string."
+    },
+    {
       "who": "narrator",
       "ja": "丸まる弦を押さえると、ノラの両手が空いた。新しい弦を張り終えると、ケースの隅から青いピックを二枚出した。",
       "en": "When you held down the curling string, Nora had both hands free. She put on the new string, then took two blue picks from the corner of her case."
+    },
+    {
+      "who": "choice",
+      "ja": "袋を拾います。",
+      "en": "Let me pick up the packet."
     },
     {
       "who": "narrator",
@@ -260,6 +270,11 @@
       "who": "narrator",
       "ja": "それから、二枚のピックのうち一枚をこちらへ押し戻した。",
       "en": "Then she pushed one of the two picks back to you."
+    },
+    {
+      "who": "choice",
+      "ja": "少し場所を空けます。",
+      "en": "I'll give you some room."
     },
     {
       "who": "narrator",

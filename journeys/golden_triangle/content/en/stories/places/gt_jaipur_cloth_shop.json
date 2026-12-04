@@ -132,6 +132,11 @@
       "en": "...That ended in one sentence."
     },
     {
+      "who": "choice",
+      "ja": "千二百。決まりです。",
+      "en": "Twelve hundred. Done."
+    },
+    {
       "who": "gt_sumitra",
       "ja": "決まり。一回で決まる客は、気持ちがいい",
       "en": "Settled. A customer who decides in one go is a pleasure."
@@ -170,6 +175,11 @@
       "who": "gt_sumitra",
       "ja": "傾いた花は、手で押した証拠だ",
       "en": "A tilted flower is proof it was pressed by hand."
+    },
+    {
+      "who": "choice",
+      "ja": "もう少し安いものは、ありませんか。",
+      "en": "Is there anything a little cheaper?"
     },
     {
       "who": "gt_sumitra",
@@ -212,6 +222,11 @@
       "en": "...I just left it in the basket."
     },
     {
+      "who": "choice",
+      "ja": "それをください。",
+      "en": "We'll take that one."
+    },
+    {
       "who": "gt_sumitra",
       "ja": "……あいつに言っておく。にじんだのを、わざわざ選んだ客がいたって",
       "en": "...I'll tell him. That a customer chose the smudged one on purpose."
@@ -220,6 +235,11 @@
       "who": "heroine",
       "ja": "にじんだ花、なんだか照れてるみたいに見える",
       "en": "The smudged flower looks a little shy."
+    },
+    {
+      "who": "choice",
+      "ja": "やっぱり最初のを、言い値で。",
+      "en": "No, the first one. At your price."
     },
     {
       "who": "gt_sumitra",
@@ -235,6 +255,11 @@
       "who": "heroine",
       "ja": "一度しか言わないって、こういうことなんだね……",
       "en": "So this is what it means to say the price only once..."
+    },
+    {
+      "who": "choice",
+      "ja": "少し考えさせてください。",
+      "en": "Let us think about it."
     },
     {
       "who": "narrator",

@@ -13,7 +13,7 @@ VAR player_address = ""
 # speaker: heroine
 それで靴を脱ぐんだ。でも、靴下で回るの、怖くない？
 
-* [I'll keep count for you. # option: believe # translation: 回数を数えるよ。]
+* [回数を数えるよ。 # option: believe]
     # speaker: narrator
     少年は靴を履き直し、一周だけして自分で拍手した。
     # speaker: milano_galleria_boy
@@ -22,14 +22,14 @@ VAR player_address = ""
     いいね。使い切らない運
     -> END
 
-* [I'd rather make my own luck. # option: doubt # translation: 運は自分で作りたいな。]
+* [運は自分で作りたいな。 # option: doubt]
     # speaker: milano_galleria_mother
     なら、その子が転ばないように一歩あけて。いいこと一個、もうできた
     # speaker: heroine
     いまの一歩、けっこういいご利益ですね
     -> END
 
-* [I'll leave the bull in peace. # option: leave # translation: 雄牛はそっとしておくよ。]
+* [雄牛はそっとしておくよ。 # option: leave]
     # speaker: milano_galleria_boy
     牛にも休み時間いるもんね
     # speaker: narrator

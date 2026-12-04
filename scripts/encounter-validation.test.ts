@@ -271,21 +271,18 @@ describe("encounter content validation", () => {
     expect(encounterCatalogSchema.safeParse(reward).success).toBe(false);
   });
 
-  it("takes English choices from Ink, rejects an option textEn that differs from its Ink choice, and rejects Ink effects", () => {
+  it("takes the choices' words from Ink and rejects Ink effects", () => {
     const data = input();
     const event = data.catalog.encounters.find((item) => item.id === "galleria_print")!;
     const source = sources[event.storyId];
-    expect(source).toContain("Show us a fresh print, please.");
-    data.stories[event.storyId] = compileInk(source.replace("Show us a fresh print, please.", "Something else, please."));
+    expect(source).toContain("刷りたてを見せてください。");
+    data.stories[event.storyId] = compileInk(source.replace("刷りたてを見せてください。", "ほかのものを見せてください。"));
     expect(() => validateEncounterContent(data)).not.toThrow();
-    event.options[0].textEn = "Show us a fresh print, please.";
-    expect(() => validateEncounterContent(data)).toThrow("Encounter choice does not match data");
-    delete event.options[0].textEn;
     data.stories[event.storyId] = compileInk(source.replace("# speaker: narrator", `# effect: ${data.context.effectIds[0]}\n# speaker: narrator`));
     expect(() => validateEncounterContent(data)).toThrow("Encounter story cannot apply Ink effects");
   });
 
-  it("accepts English-only lines and any number of choices (decisions 28 and 41), and warns once about a translation without Japanese", () => {
+  it("accepts English-only lines and any number of choices (decisions 28 and 41)", () => {
     const data = input();
     const event = data.catalog.encounters.find((item) => item.id === "galleria_print")!;
     const source = sources[event.storyId];
@@ -294,19 +291,13 @@ describe("encounter content validation", () => {
     data.stories[event.storyId] = compileInk(english);
     expect(() => validateEncounterContent(data)).not.toThrow();
     // Two choices in the story and two options in the catalog (the sample choice left out).
-    const two = source.replace(/\* \[Can we look at the sample\?[\s\S]*?-> END\n/u, "");
+    const two = source.replace(/\* \[見本を見てもいい？[\s\S]*?-> END\n/u, "");
     data.stories[event.storyId] = compileInk(two);
     event.options = event.options.filter((option) => option.id !== "sample");
     expect(() => validateEncounterContent(data)).not.toThrow();
     // Story and catalog must still name the same choices.
     data.stories[event.storyId] = compileInk(source);
     expect(() => validateEncounterContent(data)).toThrow("Encounter choices differ from its catalog options: 3 in the story, 2 in the catalog");
-    // A translation without Japanese is reported once (data-language), however many contexts the check walks.
-    const warnings: { kind: string; message: string }[] = [];
-    data.stories[event.storyId] = compileInk(two.replace("# translation: 刷りたてを見せてください。", "# translation: A fresh print, please."));
-    expect(() => validateEncounterContent({ ...data, onWarning: (warning) => warnings.push(warning) })).not.toThrow();
-    expect(warnings).toEqual([{ kind: "data-language",
-      message: "`# translation:` に日本語がありません：encounters/milano_galleria_print の選択肢「Show us a fresh prin…」。選択肢の訳として、そのまま出ます（止めません）。" }]);
   });
 
   it("rejects dynamic or unknown item queries and unrecognised statuses", () => {

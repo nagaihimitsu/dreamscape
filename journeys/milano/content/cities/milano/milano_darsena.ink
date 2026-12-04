@@ -31,7 +31,7 @@ INCLUDE modules.ink
 # item_out: blue_pick
 ねえ、これ。あのケースの跡と、同じ形
 
-* [Here, this is yours. # option: give # translation: はい、これはきみの。]
+* [はい、これはきみの。 # option: give]
     # give: blue_pick milano_tino
     # speaker: narrator
     ティノはピックを指先でつまみ、弦を一本だけ弾いた。音は、水の上を渡っていった。
@@ -41,7 +41,7 @@ INCLUDE modules.ink
     一音目、聴けてよかった
     -> END
 
-* [I'll keep it a little longer. # option: keep # translation: もう少し持っておくね。]
+* [もう少し持っておくね。 # option: keep]
     # speaker: narrator
     ピックはポケットに戻った。ティノは気にしたふうもなく、また親指で弦をはじいた。
     # speaker: heroine

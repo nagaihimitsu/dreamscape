@@ -350,19 +350,19 @@ INCLUDE modules.ink
 最後に一つだけ、英語で聞いてもいいですか。社長に、必ず聞けと言われています
 # speaker: eg_tarek
 How was my tour?
-* [You fixed your own mistake. That's what I'll remember. # option: fixed_it # translation: 自分の間違いを、自分で直した。そこを覚えていると思う。]
+* [自分の間違いを、自分で直した。そこを覚えていると思う。 # option: fixed_it]
     # speaker: eg_tarek
     ……間違えたところを、覚えられるんですか
     # speaker: heroine
     # emotion: smile
     間違えたところと、直したところ。二つで一組です
-* [Honestly? Fewer cards, more of you. # option: fewer_cards # translation: 正直に言うと？　カードは少なめで、あなたの話をもっと。]
+* [正直に言うと？　カードは少なめで、あなたの話をもっと。 # option: fewer_cards]
     # speaker: eg_tarek
     カードにないことを話すと、また間違えるかもしれません
     # speaker: heroine
     # reaction: heroine,smile,music
     間違えたら、また直せばいいと思う。今日みたいに
-* [We'll give you five stars. # option: five_stars # translation: 星を五つ、つけます。]
+* [星を五つ、つけます。 # option: five_stars]
     # speaker: eg_tarek
     ……まだ、つけないでください。宿に着くまでが、ツアーです
     # speaker: heroine

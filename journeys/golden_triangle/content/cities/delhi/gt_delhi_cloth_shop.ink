@@ -166,7 +166,7 @@ INCLUDE modules.ink
 # term: gt_term_bargaining
 # voice: gt_delhi_cloth_shop_haggle_govind_003
 値段は言った。値切るなら、次はそっちの番だ
-* [Two thousand. That's all we can do. # option: haggle_hard # translation: 二千。それが精いっぱいです。]
+* [二千。それが精いっぱいです。 # option: haggle_hard]
     # outfit: gt_saree_blue
     # money: -2000
     # rel: spark +1
@@ -188,7 +188,7 @@ INCLUDE modules.ink
     # emotion: worried
     # voice: gt_delhi_cloth_shop_haggle_004
     安くなって、うれしい。……でも、イクバールさんの話、もう少し聞きたかったな
-* [It's worth it. We'll pay your price. # option: pay_asking # translation: それだけの値打ちがあります。言い値で払います。]
+* [それだけの値打ちがあります。言い値で払います。 # option: pay_asking]
     # outfit: gt_saree_blue
     # money: -2800
     # rel: affection +1
@@ -219,7 +219,7 @@ INCLUDE modules.ink
     # emotion: serious
     # voice: gt_delhi_cloth_shop_haggle_007
     ……でも、二人のお金なんだから。次は、わたしにも半分、決めさせてね
-* [Tell him yourself. Do you want it? # option: ask_her # translation: 自分で言ってみて。欲しい？]
+* [自分で言ってみて。欲しい？ # option: ask_her]
     # outfit: gt_saree_blue
     # money: -2400
     # rel: trust +1
@@ -247,7 +247,7 @@ INCLUDE modules.ink
     # voice: gt_delhi_cloth_shop_haggle_011
     言ってよかった。……言わせてくれて、ありがとう
 // デリーのフィナーレで、揚げ菓子屋から「ジャレビー百グラムで三回値切った」と聞いた後だけ。
-* [Your best price? ... Your real best? ... One more time? # option: kamla_way # translation: いちばん安くて、いくら？　……本当のいちばんは？　……もう一回だけ。]
+* [いちばん安くて、いくら？　……本当のいちばんは？　……もう一回だけ。 # option: kamla_way]
     # requires: battle gt_delhi_finale_battle
     # outfit: gt_saree_blue
     # money: -1900
@@ -270,7 +270,7 @@ INCLUDE modules.ink
     # emotion: smile
     # voice: gt_delhi_cloth_shop_haggle_013
     ふふ。カムラさん、ジャイプールでも、きっとこうしてるね
-* [Let us think about it. # option: think_later # translation: 少し考えさせてください。]
+* [少し考えさせてください。 # option: think_later]
     # later
     # speaker: gt_govind
     # voice: gt_delhi_cloth_shop_haggle_govind_013

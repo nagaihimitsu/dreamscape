@@ -263,7 +263,6 @@ export function catalogScenes(encounters: readonly EncounterDefinition[], rules:
         ...(option.cost ? { money: -option.cost } : {}),
         ...(option.responseProfileId ? { profile: option.responseProfileId } : {}),
         ...(option.deferCompletion ? { later: true as const } : {}),
-        ...(option.translationJa ? { translated: true as const } : {}),
       })),
       done, conds: [], knots: [], fingerprint: fingerprint(event.storyId), origin: "catalog",
     };
@@ -283,8 +282,7 @@ export function mergeCatalogChoiceTags(scene: SceneEntry, tagged: readonly Scene
     return { ...option, ...(tags.requires ? { requires: [...(option.requires ?? []), ...tags.requires] } : {}),
       ...(tags.rel ? { rel: tags.rel } : {}), ...(money ? { money } : {}),
       ...(tags.set ? { set: tags.set } : {}), ...(tags.clues ? { clues: tags.clues } : {}), ...(tags.memory ? { memory: tags.memory } : {}),
-      ...(tags.then ? { then: tags.then } : {}),
-      ...(tags.translated ? { translated: true as const } : {}) };
+      ...(tags.then ? { then: tags.then } : {}) };
   });
   for (const tags of tagged) if (!scene.options.some((option) => option.id === tags.id))
     throw new Error(`# option: ${tags.id} in ${scene.story.storyId} is no option of the encounter ${scene.id} in encounters/catalog.json`);

@@ -4,7 +4,6 @@ import {
   encounterChoiceDisplay,
   encounterCityId,
   getEncounterQuizFeedback,
-  encounterChoiceOption,
   encounterCanFinish,
   encounterLeadsOnward,
 } from "../domain/encounter";
@@ -15,7 +14,7 @@ import { nameCutIn, speakerPlate } from "../components/speaker-plate";
 import type { EncounterScreenView } from "../features/journey/EncounterScreen";
 import type { EncounterOnScreen } from "./scene-on-screen";
 
-import { inEnglish, t } from "../i18n";
+import { t } from "../i18n";
 /** What EncounterScreen shows of the encounter on screen (pure: GameApp reads it from the game at each render). */
 export function encounterScreenView(game: GameState, encounter: EncounterOnScreen): EncounterScreenView {
   const { active: activeEncounter, definition: currentEncounter, person: encounterPerson, landmark: encounterLandmark,
@@ -69,13 +68,11 @@ export function encounterScreenView(game: GameState, encounter: EncounterOnScree
     itemOut: itemOutCard(game, activeEncounter.frame.itemOut),
     minute: game.travel.minute,
     phoneNames: { heroine: game.heroineName, player: game.playerName, enemy: encounterPerson?.nameJa },
-    // Hidden choices (decision 43) are left out; the letters follow the shown ones. A reply written in English with its
-    // translation shows the translation (English play has none: its words as written).
+    // Hidden choices (decision 43) are left out; the letters follow the shown ones.
     choices: activeEncounter.frame.choices.flatMap((choice) => {
-      const option = encounterChoiceOption(currentEncounter, choice);
       const shown = encounterChoiceDisplay(game, choice.index);
       if (shown.show === "hidden") return [];
-      return [{ index: choice.index, text: (inEnglish ? undefined : choice.translationJa || option?.translationJa) || choice.text, cost: shown.cost,
+      return [{ index: choice.index, text: choice.text, cost: shown.cost,
         unavailableReason: shown.show === "grey" ? shown.reason : undefined }];
     }),
     ...(activeEncounter.frame.minigame ? { minigame: activeEncounter.frame.minigame } : {}),

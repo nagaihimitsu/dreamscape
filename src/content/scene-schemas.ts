@@ -117,8 +117,6 @@ export const sceneOptionSchema = z.object({
    */
   withhold: z.literal(true).optional(),
   then: sceneThenSchema.optional(),
-  /** The choice has a `# translation:` (the player can open it). */
-  translated: z.literal(true).optional(),
 }).strict();
 export type SceneOption = z.infer<typeof sceneOptionSchema>;
 

@@ -10,19 +10,20 @@ const story = `VAR heroine_name = ""
 # speaker: heroine
 # voice: k_001
 こんにちは、{heroine_name}。 # photo_caption: 門の前
-* [「はい」 # option: yes # translation: はい]
+* [「はい」 # option: yes]
   よし -> END
-* [Not yet. # option: no # translation: まだ]
+* [まだ # option: no]
   -> END
+To the gate. # letter: card # translation: 門へ。
 `;
 
 describe("the English version's stories", () => {
   it("reads a story's lines and text tags, a choice's words in its brackets", () => {
-    expect(inkUnits(story)).toEqual({ lines: ["こんにちは、{heroine_name}。", "「はい」", "よし"], tags: ["門の前"] });
+    expect(inkUnits(story)).toEqual({ lines: ["こんにちは、{heroine_name}。", "「はい」", "よし", "まだ"], tags: ["門の前"] });
   });
 
   it("puts the English in place, leaves out the translations and voices, and keeps the story's shape", () => {
-    const table = new Map([["こんにちは、{heroine_name}。", "Hello, {heroine_name}."], ["「はい」", "\"Yes.\""], ["門の前", "At the gate"]]);
+    const table = new Map([["こんにちは、{heroine_name}。", "Hello, {heroine_name}."], ["「はい」", "\"Yes.\""], ["まだ", "Not yet."], ["門の前", "At the gate"]]);
     const { source } = englishInkSource(story, table);
     // A translated line keeps its Japanese as `# ja:` (「日本語訳あり」), a choice does not.
     expect(source).toContain("Hello, {heroine_name}. # photo_caption: At the gate # ja: こんにちは、{heroine_name}。");

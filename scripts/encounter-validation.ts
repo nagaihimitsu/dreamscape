@@ -6,7 +6,6 @@ import type { QuizDefinition, QuizQuestion } from "../src/content/schemas";
 import type { LandmarkDefinition } from "../src/content/tourism-schemas";
 import { checkLinesWithoutChoice, latinNameValues } from "./ink-validation";
 import { forEachCondAssignment } from "./scene-conditions";
-import { translationLanguageWarning } from "./data-language";
 import type { ContentWarning } from "./content-report";
 import { parseStoryTags, type TagContext } from "../src/content/tags";
 import { bindItemReader, type ItemStatus } from "../src/story/items";
@@ -24,8 +23,6 @@ export function validateEncounterStory(
   itemIds: string[],
   memoryIds: string[],
   requireChoiceIds = false,
-  /** Called with each choice's text and its `# translation:` (for the data-language warning). */
-  onTranslation?: (choiceText: string, translation: string) => void,
   /** A choice's two reactions that read the same (a warning; decision 39). */
   onReactionWarning?: (message: string) => void,
 ): void {
@@ -85,7 +82,7 @@ export function validateEncounterStory(
         const id = optionTags[0]?.slice(optionTags[0].indexOf(":") + 1).trim();
         const option = id === undefined ? options[index] : options.find((item) => item.id === id);
         if (!option) throw new Error(`Unknown encounter choice ID: ${id}`);
-        if (choice.index !== index || (option.textEn !== undefined && choice.text.trim() !== option.textEn))
+        if (choice.index !== index)
           throw new Error(`Encounter choice does not match data: ${option.id}`);
         return option;
       });
@@ -95,7 +92,6 @@ export function validateEncounterStory(
         const choiceTags = parseStoryTags(choice.tags ?? [], context);
         if (choiceTags.effects.length)
           throw new Error("Encounter story cannot apply Ink effects");
-        if (choiceTags.translationJa) onTranslation?.(choice.text.trim(), choiceTags.translationJa);
         const branch = storyFrom(compiled);
         bind(branch);
         const branchInventory: Record<string, ItemStatus> = { ...inventory };
@@ -136,7 +132,7 @@ export function validateEncounterContent({
   memoryIds: string[];
   context: TagContext;
   validateQuiz: (quiz: { questions: QuizQuestion[] }) => void;
-  /** Receives the warnings that do not stop the build (a `# translation:` without Japanese), once each. */
+  /** Receives the warnings that do not stop the build (two reactions of a choice that read the same). */
   onWarning?: (warning: ContentWarning) => void;
   /** The items the tagged scenes use (# give:, # use:, # on_done: use) and give (# on_done: item; stage 3a). */
   sceneItems?: { uses: readonly string[]; sources: readonly string[] };
@@ -145,7 +141,6 @@ export function validateEncounterContent({
   /** The city has a next city: its own items that are not carried need a use in it (else they are left behind unused). */
   hasNextCity?: boolean;
 }): void {
-  const reported = new Set<string>();
   unique(catalog.items.map((item) => item.id), "encounter item ID");
   unique(catalog.encounters.map((event) => event.id), "encounter ID");
   const itemIds = new Set([...catalog.items, ...carriedItems].map((item) => item.id));
@@ -199,14 +194,7 @@ export function validateEncounterContent({
       const compiled = stories[scene.id];
       if (!compiled) throw new Error(`Unknown encounter story: ${event.id}/${scene.id}`);
       const choiceHasRules = !!scene.options?.some((option) => option.cost || option.requiresItemId || option.consumeItemId || option.giftItemId || option.responseProfileId || option.deferCompletion);
-      const onTranslation = (choiceText: string, translation: string) => {
-        const warning = translationLanguageWarning(scene.id, choiceText, translation);
-        if (warning && !reported.has(warning.message)) {
-          reported.add(warning.message);
-          onWarning?.(warning);
-        }
-      };
-      try { validateEncounterStory(compiled, context, scene.options, catalog.items.filter((item) => item.cityId === event.cityId).map((item) => item.id), memoryIds, choiceHasRules, onTranslation,
+      try { validateEncounterStory(compiled, context, scene.options, catalog.items.filter((item) => item.cityId === event.cityId).map((item) => item.id), memoryIds, choiceHasRules,
         (message) => onWarning?.({ kind: "scene-tag", message: `${event.id}: ${message}` })); }
       catch (error) {
         throw new Error(`Invalid encounter story: ${event.id}/${scene.id}: ${error instanceof Error ? error.message : String(error)}`, { cause: error });

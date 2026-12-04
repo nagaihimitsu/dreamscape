@@ -46,14 +46,14 @@ INCLUDE modules.ink
 あの……話したくないなら、無理に聞かなくても
 # speaker: eg_edmund
 黙っている人ほど、話を持っているものだ。君たちからも、一言
-* [Let's ask him about the workers. # option: workers # translation: 職人のことを聞いてみましょう。]
+* [職人のことを聞いてみましょう。 # option: workers]
     # speaker: eg_edmund
     職人？　墓を掘った人たちか。……あれは売れんよ。知っているさ
     # speaker: narrator
     ハサンが、初めて帳面から顔を上げた。エドマンドではなく、こちらを見ている。
     # speaker: eg_hasan
     今、職人と言ったな
-* [He doesn't want to talk. # option: no_talk # translation: この人は、話したくないんです。]
+* [この人は、話したくないんです。 # option: no_talk]
     # speaker: eg_edmund
     話したくない人などいない。話す相手を選んでいるだけだ
     # speaker: heroine
@@ -61,7 +61,7 @@ INCLUDE modules.ink
     それなら、選ぶのはハサンさんだと思います
     # speaker: narrator
     帳面の上で、ハサンの鉛筆が止まった。
-* [Why curses? # option: why_curses # translation: どうして呪いなんですか？]
+* [どうして呪いなんですか？ # option: why_curses]
     # speaker: eg_edmund
     呪いは売れる。この谷に来る客の半分は、呪いの話を聞きに来るのだから
     # speaker: eg_hasan

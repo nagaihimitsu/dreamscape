@@ -176,7 +176,7 @@ wrong: 衣装を役者の配役や単一の軍の制服と断定する根拠は�
 # speaker: heroine
 五秒なら。……あ、わたし、もう動くつもりで膝を固めちゃった
 
-* [I'll be the one about to leave. # option: pose # translation: 出ていく直前の役をやるよ。]
+* [出ていく直前の役をやるよ。 # option: pose]
     # speaker: narrator
     こちらが一歩を宙に止めると、学生は鉛筆を下ろした。
     # speaker: milano_brera_student
@@ -185,7 +185,7 @@ wrong: 衣装を役者の配役や単一の軍の制服と断定する根拠は�
     歩き出した瞬間だけ、鉛筆が動いた。
     -> END
 
-* [I'll count to five. # option: count # translation: 五秒数えるよ。]
+* [五秒数えるよ。 # option: count]
     # speaker: narrator
     五、と言ったところで、彼女は肩を下ろした。
     # speaker: milano_brera_student
@@ -194,7 +194,7 @@ wrong: 衣装を役者の配役や単一の軍の制服と断定する根拠は�
     延長は一度だけですよ
     -> END
 
-* [I'd rather stay out of the sketch. # option: decline # translation: 絵には入らないでおきます。]
+* [絵には入らないでおきます。 # option: decline]
     # speaker: narrator
     学生はすぐ画板を閉じた。
     # speaker: milano_brera_student

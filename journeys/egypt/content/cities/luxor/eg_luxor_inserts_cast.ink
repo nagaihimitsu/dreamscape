@@ -96,19 +96,19 @@ KARNAK, ILL. SAYS HOWDY TO KARNAK — POP. 430
 アメリカ七つぶんの、工事……
 # speaker: eg_luxor_duke
 Is this the biggest thing you ever saw, or what?
-* [It's big. But you came a long way to say hello. # option: long_way # translation: 大きいです。でも、あいさつのために、ずいぶん遠くから来ましたね。]
+* [大きいです。でも、あいさつのために、ずいぶん遠くから来ましたね。 # option: long_way]
     # speaker: eg_luxor_duke
     遠い？　ハッ。地図の上じゃ、指二本ぶんだ
     # speaker: heroine
     # emotion: smile
     指二本ぶんで、アメリカ七つぶん
-* [Bigger than your village? # option: bigger_village # translation: あなたの村より、大きいですか？]
+* [あなたの村より、大きいですか？ # option: bigger_village]
     # speaker: eg_luxor_duke
     うちの村より？　……面積なら、いい勝負かもしれん。人の数なら、こっちの勝ちだ。今、ここに並んでる人だけで、村が二つできる
     # speaker: heroine
     # reaction: heroine,exasperated,sweat
     勝ち負け、なんですね
-* [Can I see the banner up close? # option: banner # translation: その幕、近くで見てもいいですか？]
+* [その幕、近くで見てもいいですか？ # option: banner]
     # speaker: eg_luxor_duke
     いいとも。この星の縫い目は、村の婆さんたちが、三晩でやった。こっちのPの字は、俺だ
     # speaker: heroine

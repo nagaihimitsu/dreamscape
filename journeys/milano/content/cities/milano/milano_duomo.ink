@@ -180,12 +180,12 @@ wrong: 入口の命名と屋根への署名は、公式が案内するこの登�
 # speaker: heroine
 わたし、ギターのほうを持ちます。……思ったより、軽くない
 
-* [I'll hold the loose string. # option: coil # translation: ほどけた弦を押さえます。]
+* [ほどけた弦を押さえます。 # option: coil]
     # speaker: narrator
     丸まる弦を押さえると、ノラの両手が空いた。新しい弦を張り終えると、ケースの隅から青いピックを二枚出した。
     -> duomo_string_pick
 
-* [Let me pick up the packet. # option: case # translation: 袋を拾います。]
+* [袋を拾います。 # option: case]
     # speaker: narrator
     袋を拾うと、中から青いピックが二枚こぼれた。
     # speaker: narrator
@@ -196,7 +196,7 @@ wrong: 入口の命名と屋根への署名は、公式が案内するこの登�
     それから、二枚のピックのうち一枚をこちらへ押し戻した。
     -> duomo_string_pick
 
-* [I'll give you some room. # option: leave # translation: 少し場所を空けます。]
+* [少し場所を空けます。 # option: leave]
     # later
     # speaker: narrator
     {heroine_name}がギターを返すと、ノラはそれをケースに寝かせ、やっと両手を空けた。

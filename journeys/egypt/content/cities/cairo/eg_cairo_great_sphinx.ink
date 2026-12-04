@@ -344,7 +344,7 @@ wrong: 石の出どころは裏の穴で分かり、砂は今も台地を渡っ�
 いらっしゃい。見ていって。……古代と同じ紙です
 # speaker: narrator
 言い終わるとき、女性は一度だけ、店の奥をちらりと見た。
-* [Is it the same as ancient paper? # option: same_as_ancient # translation: 古代の紙と、同じなんですか。]
+* [古代の紙と、同じなんですか。 # option: same_as_ancient]
     # rel: trust +1
     # speaker: narrator
     女性の手が止まった。刃物を置いて、声を落とす。
@@ -362,7 +362,7 @@ wrong: 石の出どころは裏の穴で分かり、砂は今も台地を渡っ�
     取り戻された……。受け継がれた、じゃなくて
     # speaker: eg_shaimaa
     そう。わたしは、そっちのほうが好き。……店主には、内緒ね
-* [Can you show us how? # option: show_us # translation: 作り方を見せてもらえますか。]
+* [作り方を見せてもらえますか。 # option: show_us]
     # rel: affection +1
     # speaker: eg_shaimaa
     # cutin: name
@@ -382,7 +382,7 @@ wrong: 石の出どころは裏の穴で分かり、砂は今も台地を渡っ�
     ずっと、じゃないの。エジプトでは一度、作る人がいなくなった。1962年に、一人の技師が作り直したの
     # speaker: eg_shaimaa
     だから、これは取り戻された紙。……店主には、古代と同じって言えって言われてるけど
-* [We'll just watch. # option: just_watch # translation: 見ているだけにします。]
+* [見ているだけにします。 # option: just_watch]
     # speaker: narrator
     女性は肩の力を抜いて、作業に戻った。売り込みの言葉は、もう出てこなかった。
     # speaker: narrator

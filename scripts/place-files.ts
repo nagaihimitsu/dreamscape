@@ -32,10 +32,6 @@ export type PlaceChoice = {
   line: number;
   knot: string;
   optionId?: string;
-  translated: boolean;
-  /** The choice's text before its tags and its `# translation:` (for the data-language warning). */
-  text?: string;
-  translation?: string;
   /** The effect tags on the tag lines right after the choice. */
   tags: Tag[];
 };
@@ -164,7 +160,7 @@ export function readPlaceFile(storyId: string, raw: string): PlaceFile {
       const option = /#\s*option\s*:\s*([^#\]]+)/u.exec(bracket)?.[1].trim();
       if (bracket.includes("#")) for (const tag of tagsOf(`#${bracket.slice(bracket.indexOf("#") + 1)}`, index + 1))
         if (isEffectKey(tag.key)) throw new Error(`Write a choice's effect tags on the line after the choice, not inside [ ] (${at(index)}): # ${tag.key}`);
-      openChoice = { line: index + 1, knot: current.name, ...(option ? { optionId: option } : {}), translated: /#\s*translation\s*:/u.test(bracket), ...choiceTexts(bracket), tags: [] };
+      openChoice = { line: index + 1, knot: current.name, ...(option ? { optionId: option } : {}), tags: [] };
       current.choices.push(openChoice);
     }
   }
@@ -246,12 +242,6 @@ export function parseRelationship(value: string, into: RelationshipDelta = {}): 
 }
 
 /** `move <place> [by <mode>]` or `epilogue`. */
-/** A choice's English text and its `# translation:`, from its bracket. */
-function choiceTexts(bracket: string): { text?: string; translation?: string } {
-  const translation = /#\s*translation\s*:\s*([^#]+)/u.exec(bracket)?.[1].trim();
-  return translation ? { text: bracket.split("#")[0].trim(), translation } : {};
-}
-
 export function parseThen(value: string): SceneThen {
   const words = value.trim().split(/\s+/u);
   if (words.length === 1 && words[0] === "epilogue") return { epilogue: true };
@@ -271,7 +261,7 @@ const ident = (value: string, what: string) => {
 
 /** The effects of one choice's tags (3.1 「選択肢の札」). */
 export function choiceOption(choice: PlaceChoice): SceneOption | undefined {
-  const option: SceneOption = { id: choice.optionId ?? "", knot: choice.knot, ...(choice.translated ? { translated: true as const } : {}) };
+  const option: SceneOption = { id: choice.optionId ?? "", knot: choice.knot };
   for (const tag of choice.tags) {
     const where = `(line ${tag.line})`;
     switch (tag.key) {
@@ -516,7 +506,7 @@ export function readFileChoices(storyId: string, source: string): PlaceChoice[] 
     if (CHOICE_LINE.test(line) && !/^\s*-/u.test(line)) {
       const bracket = /\[([^\]]*)\]/u.exec(line)?.[1] ?? "";
       const option = /#\s*option\s*:\s*([^#\]]+)/u.exec(bracket)?.[1].trim();
-      open = { line: index + 1, knot, ...(option ? { optionId: option } : {}), translated: /#\s*translation\s*:/u.test(bracket), ...choiceTexts(bracket), tags: [] };
+      open = { line: index + 1, knot, ...(option ? { optionId: option } : {}), tags: [] };
       choices.push(open);
     }
   });

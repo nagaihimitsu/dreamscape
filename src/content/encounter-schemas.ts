@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { contentId as id } from "./content-id";
-import { englishText, japaneseText, quizQuestionSchema } from "./schemas";
+import { japaneseText, quizQuestionSchema } from "./schemas";
 import { storyAddressSchema } from "./story-address";
 import { conditionSchema } from "./condition-schemas";
 
@@ -8,10 +8,6 @@ const storyId = storyAddressSchema;
 const money = z.number().int().nonnegative().safe();
 const optionSchema = z.object({
   id,
-  // Older saves still refer to catalogs containing choice text. New catalogs
-  // take the displayed English from Ink instead.
-  textEn: englishText.optional(),
-  translationJa: japaneseText.optional(),
   /** In whole units of the journey's currency (manifest currency). */
   cost: money.optional(),
   requiresItemId: id.optional(),
