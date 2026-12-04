@@ -14,21 +14,21 @@ VAR player_address = ""
 # speaker: narrator
 兄「今日の声は店じまい。あとは妹が代わりに晩ご飯を注文する」。どうやら、見本を見せるために一言だけ解禁したらしい。
 
-* [May I try a gesture? # option: act # translation: 身振りを一つ試してもいい？]
+* [身振りを一つ試してもいい？ # option: act]
     # speaker: narrator
     指を一本立て、くるくる回した。兄はフォークを巻き取る真似で応じた。
     # speaker: heroine
     「通じた。食べたいものの話になると、みんな役者なんですね。」
     -> END
 
-* [What do you actually want for dinner? # option: ask # translation: 本当は夕食に何が食べたいの？]
+* [本当は夕食に何が食べたいの？ # option: ask]
     # speaker: narrator
     兄は両手で丸を作った。イーダ「……ピザ？　さっき魚じゃないって言ってたから、私が勝手にパスタにした」
     # speaker: heroine
     「当てるのが上手な人ほど、聞くのを忘れるのかも。」
     -> END
 
-* [Enjoy your dinner together. # option: leave # translation: 二人で夕食を楽しんで。]
+* [二人で夕食を楽しんで。 # option: leave]
     # speaker: narrator
     兄は指にキスをして、こちらへ小さく投げた。イーダ「それだけは通訳がいらないね」。
     # speaker: heroine

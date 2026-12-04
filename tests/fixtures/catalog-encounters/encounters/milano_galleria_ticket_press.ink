@@ -14,21 +14,21 @@ VAR player_address = ""
 # speaker: narrator
 リナ「これ、当たりの人用。今日は押す係も頼めるよ。ふちを押さえるか、持ち手を握るか」
 
-* [I'll turn the handle. # option: press # translation: 私がハンドルを回します。]
+* [私がハンドルを回します。 # option: press]
     # speaker: narrator
     半回転で腕が重くなった。紙を持ち上げると、雄牛の腹がいちばん濃い。
     # speaker: heroine
     「そのへんで頑張ったの、見てて知ってた。」
     -> END
 
-* [Please make one for us. # option: watch # translation: 一枚、刷ってください。]
+* [一枚、刷ってください。 # option: watch]
     # speaker: narrator
     リナが版を押し、彼女がそっと紙をはがした。リナ「そこが一番いい役。譲ったの、ちゃんと覚えといて」
     # speaker: heroine
     「はい。はがすときの音まで、たぶん覚えてます。」
     -> END
 
-* [I'll keep my ticket for later. # option: later # translation: 券はまた今度使います。]
+* [券はまた今度使います。 # option: later]
     # speaker: narrator
     リナは切れ込みに指を置いたまま、券をそのまま返した。「まだ切ってない。またおいで」
     -> END

@@ -14,21 +14,21 @@ VAR player_address = ""
 # speaker: narrator
 架空の菓子売り「この二人、毎回これで開演前の時間をつぶすのよ。小袋なら二ユーロ」
 
-* [A small bag, please. # option: buy # translation: 小袋を一つください。]
+* [小袋を一つください。 # option: buy]
     # speaker: narrator
     受け取った彼女が一粒を口に入れた。かり、と音がして、二人の客が同時に振り向いた。
     # speaker: heroine
     「……三秒、もたなかったです。」
     -> END
 
-* [Who won last time? # option: ask # translation: 前はどっちが勝ったの？]
+* [前はどっちが勝ったの？ # option: ask]
     # speaker: narrator
     菓子売り「私。口論が長いと、開演前にもう一袋売れるの」。客がそろって袋を握りしめた。
     # speaker: heroine
     「今日の勝負は長くなりそう。」
     -> END
 
-* [No sweets for me, thanks. # option: leave # translation: 私は飴は遠慮します。]
+* [私は飴は遠慮します。 # option: leave]
     # speaker: narrator
     菓子売りは袋をしまい、二人の客に目をやった。「あんたたちも、たまにはこの人を見習って黙ってみたら」
     # speaker: narrator

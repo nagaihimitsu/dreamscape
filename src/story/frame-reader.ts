@@ -131,7 +131,7 @@ export interface StoryFrame {
    */
   minigame?: MiniGameTag;
   /** A battle's call (`# call:`, stage 5) is a choice the game takes itself: its screen shows no choice. */
-  choices: { index: number; text: string; optionId?: string; translationJa?: string; call?: StoryCall }[];
+  choices: { index: number; text: string; optionId?: string; call?: StoryCall }[];
   ended: boolean;
 }
 export interface StoryStep {
@@ -213,7 +213,7 @@ function readTags(
     delete frame.letter;
   }
   if (parsed.letter) {
-    // A letter's line may carry its translation (`# translation:`; a choice's is storyChoicesOf's).
+    // A letter's line may carry its translation (`# translation:`; a choice has none: docs/16 stage 4b-3).
     frame.letter = { kind: parsed.letter, ...(parsed.translationJa ? { translationJa: parsed.translationJa } : {}) };
     delete frame.phone;
   }
@@ -390,7 +390,6 @@ export function storyChoicesOf(story: Story, context: TagContext): StoryFrame["c
       index,
       text: text.trim(),
       ...(parsed.optionId ? { optionId: parsed.optionId } : {}),
-      ...(parsed.translationJa ? { translationJa: parsed.translationJa } : {}),
       ...(parsed.call ? { call: parsed.call } : {}),
     };
   });

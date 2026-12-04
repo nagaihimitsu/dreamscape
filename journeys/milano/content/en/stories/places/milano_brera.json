@@ -207,6 +207,11 @@
       "en": "Five seconds is fine. ...Oh no, I already froze my knees, ready to move."
     },
     {
+      "who": "choice",
+      "ja": "出ていく直前の役をやるよ。",
+      "en": "I'll be the one about to leave."
+    },
+    {
       "who": "narrator",
       "ja": "こちらが一歩を宙に止めると、学生は鉛筆を下ろした。",
       "en": "You held one step in the air, and the student put his pencil down."
@@ -222,6 +227,11 @@
       "en": "His pencil moved only at the moment you started walking."
     },
     {
+      "who": "choice",
+      "ja": "五秒数えるよ。",
+      "en": "I'll count to five."
+    },
+    {
       "who": "narrator",
       "ja": "五、と言ったところで、彼女は肩を下ろした。",
       "en": "When you said “five,” she let her shoulders drop."
@@ -235,6 +245,11 @@
       "who": "heroine",
       "ja": "延長は一度だけですよ",
       "en": "One extra round. Just one, okay?"
+    },
+    {
+      "who": "choice",
+      "ja": "絵には入らないでおきます。",
+      "en": "I'd rather stay out of the sketch."
     },
     {
       "who": "narrator",

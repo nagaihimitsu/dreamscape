@@ -34,11 +34,11 @@ describe("place files", () => {
 
   it("reads the effect tags on the lines right after a choice, keyed by # option:", () => {
     const file = readPlaceFile("places/smp_x_tower", talk("# at: visit x\n# priority: +1\n",
-      "* [Here. # option: give # translation: どうぞ]\n    # give: smp_x_card heroine\n    # rel: affection +1, trust -1\n    # rel: affection +1\n" +
+      "* [どうぞ # option: give]\n    # give: smp_x_card heroine\n    # rel: affection +1, trust -1\n    # rel: affection +1\n" +
       "    # money: -300\n    # money: +100\n    # set: smp_x_flag\n    # speaker: heroine\n    「ありがとう」\n    -> END\n" +
       "* [Later. # option: later]\n    # later\n    -> END\n* [Just look.]\n    -> END\n"));
     const [give, later, plain] = file.knots[0].choices.map((choice) => choiceOption(choice));
-    expect(give).toEqual({ id: "give", knot: "smp_x_talk", translated: true, give: { item: "smp_x_card", to: "heroine" },
+    expect(give).toEqual({ id: "give", knot: "smp_x_talk", give: { item: "smp_x_card", to: "heroine" },
       rel: { affection: 2, trust: -1 }, money: -200, set: ["smp_x_flag"] });
     expect(later).toEqual({ id: "later", knot: "smp_x_talk", later: true });
     expect(plain).toBeUndefined();

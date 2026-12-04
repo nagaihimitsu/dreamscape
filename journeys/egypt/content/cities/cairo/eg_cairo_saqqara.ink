@@ -38,7 +38,7 @@ INCLUDE modules.ink
 # local_word: eg_cairo_word_itfaddal
 # local_word: eg_cairo_word_taameya
 俺の昼めしだ。ターメイヤ。……食べるか？　イトファッダル
-* [Thank you. I'd love some. # option: taameya_yes # translation: ありがとう。ぜひ。]
+* [ありがとう。ぜひ。 # option: taameya_yes]
     # item: eg_cairo_taameya
     # speaker: narrator
     薄いパンに、揚げた豆の団子と野菜がはさんである。{heroine_name}は両手で受け取って、ひと口かじった。
@@ -49,7 +49,7 @@ INCLUDE modules.ink
     だろう。もう一つ、包んでおく。腹が減ったら食べな
     # speaker: narrator
     断る間もなく、紙に包んだもう一つが、こちらの膝にのった。
-* [No thanks, we just ate. # option: taameya_no # translation: いえ、さっき食べたので。]
+* [いえ、さっき食べたので。 # option: taameya_no]
     # speaker: eg_ashraf
     そうか。じゃあ、俺が食べる
     # speaker: narrator
@@ -59,7 +59,7 @@ INCLUDE modules.ink
     あの、前……前、見てください
     # speaker: eg_ashraf
     見てる見てる。二十年、こうして食べてる
-* [What is it made of? # option: taameya_what # translation: 何でできているんですか？]
+* [何でできているんですか？ # option: taameya_what]
     # item: eg_cairo_taameya
     # speaker: eg_ashraf
     そら豆だ。よその国の豆の揚げ団子は、ひよこ豆が多いだろう。エジプトのターメイヤは、たいていそら豆

@@ -207,6 +207,11 @@
       "en": "Oops. I just added fuel to the fire."
     },
     {
+      "who": "choice",
+      "ja": "小袋を一つください。",
+      "en": "A small bag, please."
+    },
+    {
       "who": "narrator",
       "ja": "受け取った彼女が一粒を口に入れた。かり、と音がして、二人の客が同時に振り向いた。",
       "en": "She took the bag and put one sweet in her mouth. It went crunch, and the two theatregoers turned around together."
@@ -215,6 +220,11 @@
       "who": "heroine",
       "ja": "……三秒、もたなかったです",
       "en": "...I didn't even last three seconds."
+    },
+    {
+      "who": "choice",
+      "ja": "いつもは、どっちが最後に言い返すの？",
+      "en": "Who usually gets the last word?"
     },
     {
       "who": "milano_la_scala_candy_seller",
@@ -230,6 +240,11 @@
       "who": "heroine",
       "ja": "今日は長くなりそう",
       "en": "Today's going to be a long one."
+    },
+    {
+      "who": "choice",
+      "ja": "飴は遠慮しておきます。",
+      "en": "No sweets for me, thanks."
     },
     {
       "who": "narrator",

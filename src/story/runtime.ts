@@ -117,7 +117,6 @@ export const storyFrameSchema = z
             index: z.number().int().nonnegative(),
             text: z.string().min(1),
             optionId: z.string().regex(/^[a-z][a-z0-9_]*$/u).optional(),
-            translationJa: z.string().min(1).optional(),
             call: z.enum(STORY_CALLS).optional(),
           })
           .strict(),

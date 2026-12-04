@@ -124,7 +124,7 @@ INCLUDE modules.ink
 二十人ほどの客が、椅子を引く音と一緒に、どっとこちらへ流れてきた。ハリソンの手と、オットーの手首の間を、人の肩が通っていく。
 # speaker: narrator
 {heroine_name}には、見えていた。白い上着が、客の流れの中で、階段のほうではなく、厨房へ続く細い戸口のほうへ曲がっていく。
-* [Harrison, the kitchen door! # option: tell_harrison # translation: ハリソンさん、厨房の戸口！]
+* [ハリソンさん、厨房の戸口！ # option: tell_harrison]
     # speaker: heroine
     # emotion: serious
     厨房の戸口です！　階段じゃない！
@@ -132,13 +132,13 @@ INCLUDE modules.ink
     ハリソンは客の間を抜けて、戸口まで三歩で行った。開けると、湯気と、皿を洗う音と、驚いた顔の料理人が二人。白い上着は、なかった。
     # speaker: narrator
     ハリソンは帽子のつばに指を当てて料理人に合図し、戸を閉めて戻ってきた。
-* [Say nothing. # option: say_nothing # translation: 何も言わない。]
+* [何も言わない。 # option: say_nothing]
     # set: eg_caper_covered_otto
     # speaker: narrator
     {heroine_name}は、黙って戸口を目で追った。ハリソンが、その目の向きをちらりと見て、息を一つ吐いた。
     # speaker: eg_harrison
     ……厨房か。顔に書いてある。でも、今からじゃ間に合わない
-* [Mr. Berg! Tell him where it came from! # option: ask_otto # translation: ベルクさん！　どこから出たか、この人に教えて！]
+* [ベルクさん！　どこから出たか、この人に教えて！ # option: ask_otto]
     # set: eg_caper_asked_otto
     # rel: trust +1
     # speaker: heroine

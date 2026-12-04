@@ -102,6 +102,11 @@
       "en": "Purpose of your visit?"
     },
     {
+      "who": "choice",
+      "ja": "観光です。デリー、アーグラ、ジャイプール。",
+      "en": "Sightseeing. Delhi, Agra, Jaipur."
+    },
+    {
       "who": "narrator",
       "ja": "係官はうなずき、何も聞き返さずにパスポートを返した。",
       "en": "The officer nodded and gave your passport back without another question."
@@ -112,6 +117,11 @@
       "en": "One line, and you were through... I practiced three different answers."
     },
     {
+      "who": "choice",
+      "ja": "タージ・マハルを見に。",
+      "en": "To see the Taj Mahal."
+    },
+    {
       "who": "gt_delhi_immigration_officer",
       "ja": "タージだけ？　デリーにも、見るものはたくさんありますよ",
       "en": "Only the Taj? There's a lot to see in Delhi too."
@@ -120,6 +130,11 @@
       "who": "heroine",
       "ja": "ですよね！　……あ、すみません。今のは、わたしの番じゃなかった",
       "en": "Right?! ...Oh, sorry. It wasn't my turn yet."
+    },
+    {
+      "who": "choice",
+      "ja": "まだ分かりません。だから来ました。",
+      "en": "I don't know yet. That's why I came."
     },
     {
       "who": "narrator",

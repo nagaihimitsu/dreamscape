@@ -362,6 +362,11 @@
       "en": "Don't say “for now” this time."
     },
     {
+      "who": "choice",
+      "ja": "一緒に旅をしている二人だ、とだけ伝えてください。",
+      "en": "Tell her we're traveling together. That's all."
+    },
+    {
       "who": "gt_vinod",
       "ja": "一緒に旅をしている二人。分かりました。母は、その先を自分で考えるのが好きです",
       "en": "Two people travelling together. I understand. My mother likes to think about what comes next by herself."
@@ -377,6 +382,11 @@
       "en": "But when you say “just,” it catches me a little. Heh, just kidding."
     },
     {
+      "who": "choice",
+      "ja": "何でも読む人だ、と。看板も、トラックも、壁も。",
+      "en": "Tell her she reads everything. Signs, trucks, walls."
+    },
+    {
       "who": "heroine",
       "ja": "それ、わたしの紹介？　トラックまで読むのは、本当だけど",
       "en": "Is that how you introduce me? Well, it's true that I read even trucks."
@@ -385,6 +395,11 @@
       "who": "gt_vinod",
       "ja": "いい紹介です。母は、よく見る人が好きです。わたしは、前しか見ないので",
       "en": "A good introduction. My mother likes people who look closely. I only look ahead."
+    },
+    {
+      "who": "choice",
+      "ja": "それは、彼女が自分で答えられます。",
+      "en": "She can answer that herself."
     },
     {
       "who": "heroine",
@@ -477,6 +492,11 @@
       "en": "We decide? Forty years' worth?"
     },
     {
+      "who": "choice",
+      "ja": "お二人とも、信じます。",
+      "en": "I believe both of you."
+    },
+    {
       "who": "gt_padma",
       "ja": "それが、いちばんずるい答え。……でも、この人は四十年、一度もそう言ってくれなかったわ",
       "en": "That's the sneakiest answer. ...But this man never once said that to me in forty years."
@@ -485,6 +505,11 @@
       "who": "heroine",
       "ja": "ずるい答え、わたしは好きです。けんかが、どっちも負けないまま続くから",
       "en": "I like the sneaky answer. Because the fight goes on and neither side loses."
+    },
+    {
+      "who": "choice",
+      "ja": "ほかに、見ていた人はいましたか。",
+      "en": "Was anyone else there to see it?"
     },
     {
       "who": "gt_sundar",
@@ -500,6 +525,11 @@
       "who": "heroine",
       "ja": "記録が、なくなる直前で終わってるんですね。……それは、決着がつかないかも",
       "en": "So the record ends just before it disappears. ...Then it might never be settled."
+    },
+    {
+      "who": "choice",
+      "ja": "靴なしで、どうやって戻ったんですか。",
+      "en": "How did you get back without shoes?"
     },
     {
       "who": "narrator",
@@ -902,6 +932,11 @@
       "en": "Rukhsana looked at you. She had the face of a person who had said the hard thing first."
     },
     {
+      "who": "choice",
+      "ja": "払ったのは、答えにじゃなくて、あなたにです。",
+      "en": "We paid for you, not for an answer."
+    },
+    {
       "who": "gt_rukhsana",
       "ja": "……そういうお客さまのことは、先生の決まりに、書いてありません",
       "en": "...My teacher's rules don't say anything about guests like that."
@@ -912,6 +947,11 @@
       "en": "Then please add it as a fourth line."
     },
     {
+      "who": "choice",
+      "ja": "それなら、伝説は、伝説として聞かせてください。",
+      "en": "Then tell us the legend as a legend."
+    },
+    {
       "who": "gt_rukhsana",
       "ja": "伝説として。……それなら、さっきの話は、まるごと本当です。映画の中では",
       "en": "As a legend. ...Then the story from before is entirely true. Inside the movie."
@@ -920,6 +960,11 @@
       "who": "heroine",
       "ja": "ふふ。映画の中のお姫さまには、ちゃんと泣かされました",
       "en": "Heh. The princess in the movie did make me cry."
+    },
+    {
+      "who": "choice",
+      "ja": "あなたは、彼女がどう思っていたと思いますか。",
+      "en": "What do you think she felt?"
     },
     {
       "who": "gt_rukhsana",
@@ -1447,6 +1492,11 @@
       "en": "The lemon, my daughter's writing, the OK on the trucks. Is she always like this?"
     },
     {
+      "who": "choice",
+      "ja": "いつもです。自分が見落とすものに、気づく人です。",
+      "en": "Always. She notices what I miss."
+    },
+    {
       "who": "narrator",
       "ja": "目を閉じたまま、彼女の口元だけが、ゆっくり笑った。",
       "en": "With her eyes still closed, only the corner of her mouth slowly smiled."
@@ -1457,6 +1507,11 @@
       "en": "...I can hear you. You say that with me right here?"
     },
     {
+      "who": "choice",
+      "ja": "楽しいときだけです。",
+      "en": "Only when she's having fun."
+    },
+    {
       "who": "narrator",
       "ja": "目を閉じたまま、彼女が言った。",
       "en": "With her eyes still closed, she said:"
@@ -1465,6 +1520,11 @@
       "who": "heroine",
       "ja": "楽しいときだけ？　じゃあ、今日は、ずっと楽しかったってことになるね",
       "en": "Only when I'm having fun? Then today was fun all the way."
+    },
+    {
+      "who": "choice",
+      "ja": "起きたら、本人に聞いてください。",
+      "en": "Ask her when she wakes up."
     },
     {
       "who": "narrator",
@@ -1502,14 +1562,29 @@
       "en": "After forty years together, maybe even the way you sleep matches."
     },
     {
+      "who": "choice",
+      "ja": "それか、どちらかが、ずっと前に折れたのかも。",
+      "en": "Or one of them gave in, a long time ago."
+    },
+    {
       "who": "heroine",
       "ja": "ふふ。サンダルのときみたいに？　どっちが折れたのかで、また四十年もめそう",
       "en": "Heh. Like with the sandals? We'd probably argue another forty years over who gave in."
     },
     {
+      "who": "choice",
+      "ja": "いつか、そういうのを見てみたい。",
+      "en": "I'd like to see that someday."
+    },
+    {
       "who": "heroine",
       "ja": "見てみたい、って……四十年後を？　……誰の、とは聞かないでおくね",
       "en": "I'd like to see... forty years from now? ...I won't ask whose."
+    },
+    {
+      "who": "choice",
+      "ja": "しっ。寝かせておこう。",
+      "en": "Shh. Let them sleep."
     },
     {
       "who": "narrator",

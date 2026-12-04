@@ -7,7 +7,7 @@ const choiceMark = (ordinal: number): string => (ordinal < 26 ? String.fromCharC
 /** Display-only information; eligibility and payment are decided by the domain. */
 export type EncounterChoiceView = {
   index: number;
-  /** The words shown: in the game's language (a reply written in English with its translation shows the translation: encounter-view.ts). */
+  /** The words shown (in the game's language: English play's are the story's English). */
   text: string;
   cost?: number;
   unavailableReason?: string;

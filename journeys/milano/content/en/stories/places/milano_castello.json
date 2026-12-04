@@ -212,6 +212,10 @@
       "en": "I wonder what used to be in that spot. ...Am I asking too much?"
     },
     {
+      "ja": "このピック、手に合いそう？",
+      "en": "Would this pick fit your hand?"
+    },
+    {
       "who": "narrator",
       "ja": "ティノはピックを受け取り、弦を一本だけ弾いた。",
       "en": "Tino took the pick and played just one string."
@@ -230,6 +234,11 @@
       "who": "heroine",
       "ja": "最初に鳴らしたのが一音なの、いいね",
       "en": "I love that the first sound was just one note."
+    },
+    {
+      "who": "choice",
+      "ja": "これで一音弾いてくれる？",
+      "en": "Could you play one note with this?"
     },
     {
       "who": "milano_tino",
@@ -252,6 +261,11 @@
       "en": "The pick stayed in Tino's fingers."
     },
     {
+      "who": "choice",
+      "ja": "今は自分で持っておくよ。",
+      "en": "I'll hold on to it for now."
+    },
+    {
       "who": "narrator",
       "ja": "彼女はケースの青い跡に落ちた葉を払い、ティノに目で挨拶した。ピックは、まだ手元にある。",
       "en": "She brushed a leaf off the blue mark in the case and said hello to Tino with her eyes. The pick was still with you."
@@ -260,6 +274,10 @@
       "who": "heroine",
       "ja": "渡すなら、あの子が欲しいって言ってからでもいいよね",
       "en": "If we give it to him, it can wait until he says he wants it, right?"
+    },
+    {
+      "ja": "しばらく聴いていてもいい？",
+      "en": "Can I listen for a while?"
     },
     {
       "who": "narrator",
@@ -277,6 +295,11 @@
       "en": "I heard it. ...So the wall is your partner."
     },
     {
+      "who": "choice",
+      "ja": "そのケース、何か入ってたの？",
+      "en": "Did something use to sit in that case?"
+    },
+    {
       "who": "milano_tino",
       "ja": "青いピック。ドゥオモの前で弾いてる人にもらったんだけど、どこかに落とした。親指でも弾けるし",
       "en": "A blue pick. Someone who plays in front of the Duomo gave it to me, but I dropped it somewhere. I can play with my thumb anyway."
@@ -290,6 +313,11 @@
       "who": "heroine",
       "ja": "……そっか。見かけたら、覚えておくね",
       "en": "...I see. If I see it, I'll remember."
+    },
+    {
+      "who": "choice",
+      "ja": "邪魔しないでおこう。",
+      "en": "Let's not interrupt him."
     },
     {
       "who": "narrator",

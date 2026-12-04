@@ -151,14 +151,14 @@ wrong: 壁を移動したり、光なしで描いたりするための選択で�
 # speaker: narrator
 兄が首を振り、今度は指で四角を描いた。
 
-* [May I try a gesture? # option: act # translation: 身振りを一つ試してもいい？]
+* [身振りを一つ試してもいい？ # option: act]
     # speaker: narrator
     こちらが指を一本立て、くるくる回すと、兄はフォークを巻き取る真似で応じた。
     # speaker: heroine
     通じた。食べたいものの話になると、みんな役者なんですね
     -> END
 
-* [What do you actually want for dinner? # option: ask # translation: 本当は夕食に何が食べたいの？]
+* [本当は夕食に何が食べたいの？ # option: ask]
     # speaker: narrator
     兄は少し考えてから、両手で丸を作った。
     # speaker: milano_ida
@@ -167,7 +167,7 @@ wrong: 壁を移動したり、光なしで描いたりするための選択で�
     当てるより、聞いたほうが早かったね。……わたしも、さっきの手、聞けばよかったんだ
     -> END
 
-* [Enjoy your dinner together. # option: leave # translation: 二人で夕食を楽しんで。]
+* [二人で夕食を楽しんで。 # option: leave]
     # speaker: narrator
     兄は指にキスをして、こちらへ小さく投げた。
     # speaker: milano_ida

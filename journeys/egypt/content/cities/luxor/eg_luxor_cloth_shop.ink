@@ -77,7 +77,7 @@ INCLUDE modules.ink
 九百……。きれいだけど、白は汚しそうで、ちょっとこわい
 # speaker: eg_luxor_cloth_seller
 値切るなら、そっちの番だ
-* [It's worth it. We'll pay nine hundred. # option: pay_asking # translation: それだけの値打ちがあります。九百払います。]
+* [それだけの値打ちがあります。九百払います。 # option: pay_asking]
     # outfit: eg_galabeya_white
     # money: -900
     # speaker: eg_luxor_cloth_seller
@@ -89,7 +89,7 @@ INCLUDE modules.ink
     # speaker: heroine
     # emotion: smile
     見せるために縫ったものは、見えるように。……覚えておきます
-* [Seven hundred? # option: haggle # translation: 七百では？]
+* [七百では？ # option: haggle]
     # outfit: eg_galabeya_white
     # money: -700
     # rel: spark +1
@@ -105,7 +105,7 @@ INCLUDE modules.ink
     # speaker: heroine
     # emotion: worried
     安くなって、うれしい。……でも、布の話、もう少し聞きたかったかも
-* [You decide. Do you want the white one? # option: ask_her # translation: 君が決めて。白いのがいい？]
+* [君が決めて。白いのがいい？ # option: ask_her]
     # outfit: eg_galabeya_white
     # money: -800
     # rel: trust +1
@@ -122,7 +122,7 @@ INCLUDE modules.ink
     # speaker: heroine
     # emotion: happy
     迷ったの、ばれてた
-* [Let us think about it. # option: think_later # translation: 少し考えさせてください。]
+* [少し考えさせてください。 # option: think_later]
     # later
     # speaker: eg_luxor_cloth_seller
     白は逃げない。売れ残る色だからね

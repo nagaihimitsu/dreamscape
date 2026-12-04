@@ -122,7 +122,7 @@ INCLUDE modules.ink
     # voice: gt_jaipur_cloth_shop_haggle_004
     ……一言で終わっちゃった
 }
-* [Twelve hundred. Done. # option: pay_once # translation: 千二百。決まりです。]
+* [千二百。決まりです。 # option: pay_once]
     # outfit: gt_kurta_block_print
     # money: -1200
     # rel: affection +1
@@ -149,7 +149,7 @@ INCLUDE modules.ink
     # speaker: gt_sumitra
     # voice: gt_jaipur_cloth_shop_haggle_sumitra_007
     傾いた花は、手で押した証拠だ
-* [Is there anything a little cheaper? # option: ask_cheaper # translation: もう少し安いものは、ありませんか。]
+* [もう少し安いものは、ありませんか。 # option: ask_cheaper]
     # speaker: gt_sumitra
     # voice: gt_jaipur_cloth_shop_haggle_sumitra_008
     値段は変えない。……安いのが欲しいなら、こっちだ
@@ -173,7 +173,7 @@ INCLUDE modules.ink
     # speaker: gt_sumitra
     # voice: gt_jaipur_cloth_shop_haggle_sumitra_011
     ……籠に入れておいただけだ
-    * * [We'll take that one. # option: take_son_print # translation: それをください。]
+    * * [それをください。 # option: take_son_print]
         # outfit: gt_kurta_block_print
         # money: -800
         # speaker: gt_sumitra
@@ -183,7 +183,7 @@ INCLUDE modules.ink
         # emotion: smile
         # voice: gt_jaipur_cloth_shop_haggle_009
         にじんだ花、なんだか照れてるみたいに見える
-    * * [No, the first one. At your price. # option: back_to_first # translation: やっぱり最初のを、言い値で。]
+    * * [やっぱり最初のを、言い値で。 # option: back_to_first]
         # outfit: gt_kurta_block_print
         # money: -1200
         # speaker: gt_sumitra
@@ -195,11 +195,11 @@ INCLUDE modules.ink
         # emotion: worried
         # voice: gt_jaipur_cloth_shop_haggle_010
         一度しか言わないって、こういうことなんだね……
-    * * [Let us think about it. # option: cheaper_later # translation: 少し考えさせてください。]
+    * * [少し考えさせてください。 # option: cheaper_later]
         # later
         -> think
     - -
-* [Let us think about it. # option: think_later # translation: 少し考えさせてください。]
+* [少し考えさせてください。 # option: think_later]
     # later
     -> think
 -

@@ -212,6 +212,11 @@
       "en": "I kind of want to try spinning... But isn't spinning in socks scary?"
     },
     {
+      "who": "choice",
+      "ja": "回数を数えるよ。",
+      "en": "I'll keep count for you."
+    },
+    {
       "who": "narrator",
       "ja": "少年は靴を履き直し、かかとで一周だけして、自分で拍手した。",
       "en": "The boy put his shoes back on, spun just once on his heel, and clapped for himself."
@@ -227,6 +232,11 @@
       "en": "Nice. Luck you don't use up all at once."
     },
     {
+      "who": "choice",
+      "ja": "運は自分で作りたいな。",
+      "en": "I'd rather make my own luck."
+    },
+    {
       "who": "milano_galleria_mother",
       "ja": "なら、この子が転ばないように一歩あけて。いいこと一個、もうできた",
       "en": "Then step back one step, so he doesn't fall. There, one good thing done already."
@@ -235,6 +245,11 @@
       "who": "heroine",
       "ja": "いまの一歩、けっこういいご利益ですね",
       "en": "That one step was some pretty good luck."
+    },
+    {
+      "who": "choice",
+      "ja": "雄牛はそっとしておくよ。",
+      "en": "I'll leave the bull in peace."
     },
     {
       "who": "milano_galleria_boy",
@@ -327,6 +342,11 @@
       "en": "Looking at the samples is free. A live print is four euros. Until the paper comes out, don't make a face like you already know what I printed."
     },
     {
+      "who": "choice",
+      "ja": "雄牛でお願いします。",
+      "en": "The bull, please."
+    },
+    {
       "who": "narrator",
       "ja": "ハンドルを半回転。紙をはがすと、雄牛の腹がいちばん濃く出ていた。",
       "en": "Half a turn of the handle. When the paper came off, the bull's belly was the darkest part."
@@ -337,6 +357,11 @@
       "en": "On the floor, people step on this bull. On paper, it stands proud. ...Yeah, I like this one too."
     },
     {
+      "who": "choice",
+      "ja": "屋根でお願いします。",
+      "en": "The roof, please."
+    },
+    {
       "who": "narrator",
       "ja": "刷り上がった紙の上で、細い線が交差していた。リナが光にかざすと、線の間だけが白く抜ける。",
       "en": "Thin lines crossed on the fresh print. When Lina held it up to the light, only the spaces between the lines shone white."
@@ -345,6 +370,11 @@
       "who": "heroine",
       "ja": "わたしの言ったの、聞いてたんだ。……これなら、見上げなくても持って帰れるね",
       "en": "You were listening to what I said. ...With this, I can take the roof home without looking up."
+    },
+    {
+      "who": "choice",
+      "ja": "あの子に自分で刷らせてあげて。",
+      "en": "Let the boy print his own."
     },
     {
       "who": "narrator",
@@ -362,6 +392,11 @@
       "en": "I wanted one too... but you can't print a face like that, right?"
     },
     {
+      "who": "choice",
+      "ja": "見本を見てもいい？",
+      "en": "Can we look at the sample?"
+    },
+    {
       "who": "narrator",
       "ja": "見本には同じ牛が三頭並ぶ。端の一頭だけに、リナの指の跡がついていた。",
       "en": "The sample showed three of the same bull in a row. Only the one at the end had Lina's fingerprint on it."
@@ -375,6 +410,11 @@
       "who": "heroine",
       "ja": "わたしも、その一頭から見ました",
       "en": "I looked at that one first too."
+    },
+    {
+      "who": "choice",
+      "ja": "刷りたてを見せてください。",
+      "en": "Show us a fresh print, please."
     },
     {
       "who": "narrator",
@@ -395,6 +435,11 @@
       "who": "heroine",
       "ja": "二頭目を見ると、一頭目がかわいくなってきた",
       "en": "Now that I see the second one, the first one is starting to look cute."
+    },
+    {
+      "who": "choice",
+      "ja": "また別のときに来ます。",
+      "en": "We'll come back another time."
     },
     {
       "who": "narrator",

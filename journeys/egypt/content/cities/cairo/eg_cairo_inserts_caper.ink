@@ -106,7 +106,7 @@ INCLUDE modules.ink
 石のスカラベが一つ。わたしの依頼人が、その輸送に保険をかけています
 # speaker: narrator
 {heroine_name}は、写真屋が入っていった団体客の流れを見た。赤い旗の団体が、バスの列のほうへ向かっている。白いカーネーションが一つ、その中で揺れていた。
-* [She's looking at the red-flag group. # option: tell_margaret # translation: 彼女、赤い旗の団体のほうを見てます。]
+* [彼女、赤い旗の団体のほうを見てます。 # option: tell_margaret]
     # speaker: heroine
     # emotion: serious
     ……赤い旗の団体です。カーネーションの人、あの中に
@@ -116,7 +116,7 @@ INCLUDE modules.ink
     マーガレットは帽子を押さえ、バスの列へ走った。バスが一台、出ていく。彼女はその前で止まり、ナンバーを手帳に書きつけて、戻ってこなかった。
     # speaker: heroine
     一台、間に合わなかった……
-* [We didn't see where he went. # option: cover_otto # translation: どっちへ行ったか、見てません。]
+* [どっちへ行ったか、見てません。 # option: cover_otto]
     # set: eg_caper_covered_otto
     # speaker: narrator
     {heroine_name}は、赤い旗から目を離さないまま、何も言わなかった。
@@ -127,7 +127,7 @@ INCLUDE modules.ink
     # speaker: heroine
     # reaction: heroine,exasperated,sweat
     見られた。……言わなくても、見てる方向で分かっちゃうんだ
-* [Who does it really belong to? # option: whose_is_it # translation: 本当は、誰の物なんですか。]
+* [本当は、誰の物なんですか。 # option: whose_is_it]
     # speaker: eg_margaret
     書類の上では、買い手の物です
     # speaker: heroine
@@ -199,7 +199,7 @@ INCLUDE modules.ink
 怪盗は、必ずあなたがたに連絡してくる。写真を届けると言ったでしょう。あの男は、約束は守る。……連絡が来たら、わたしに知らせてください。前金を、二百ポンド
 # speaker: narrator
 マーガレットは、紙幣を二枚、書類の上に重ねた。
-* [All right. We'll let you know. # option: take_fee # translation: 分かりました。知らせます。]
+* [分かりました。知らせます。 # option: take_fee]
     # money: +200
     # set: eg_caper_took_fee
     # speaker: narrator
@@ -209,13 +209,13 @@ INCLUDE modules.ink
     ……受け取っちゃったね。これで、わたしたち、あの人の側なんだ
     # speaker: eg_margaret
     書類の上では、そうです
-* [No. We won't sell anyone out. # option: refuse_fee # translation: いいえ。誰かを売るようなことはしません。]
+* [いいえ。誰かを売るようなことはしません。 # option: refuse_fee]
     # speaker: heroine
     # emotion: serious
     お断りします。あの写真屋さんが何をしたにしても、わたしたちが売る話じゃないです
     # speaker: eg_margaret
     売る、ではなく、知らせる、です。……でも、いいでしょう。断る人の顔は、覚えておきます。後で役に立つので
-* [What if the papers are lying? # option: papers_lie # translation: もし、書類が嘘だったら？]
+* [もし、書類が嘘だったら？ # option: papers_lie]
     # set: eg_caper_margaret_doubt
     # speaker: narrator
     マーガレットの指が、紙幣の上で止まった。
@@ -368,7 +368,7 @@ INCLUDE modules.ink
 二つ、穴がずれていた。
 # speaker: narrator
 彼女は、何も言わなかった。代わりに、こちらの袖を、指で二度、軽く引いた。……合図だった。
-* [Yawn, and say we're going to bed. # option: play_sleepy # translation: あくびをして、もう寝ますと言う。]
+* [あくびをして、もう寝ますと言う。 # option: play_sleepy]
     # speaker: narrator
     大きなあくびを一つした。{heroine_name}も、つられたように目をこする。
     # speaker: heroine
@@ -376,7 +376,7 @@ INCLUDE modules.ink
     ……わたしも、もう限界。明日、朝が早いんですよね。おやすみなさい
     # speaker: narrator
     三人は、こちらに軽くうなずいただけだった。旅の疲れた客を、本気で見る人はいない。
-* [Ask Ms. Dawes how much her fee will be. # option: ask_fee # translation: マーガレットさんに、報酬はいくらになるのか聞く。]
+* [マーガレットさんに、報酬はいくらになるのか聞く。 # option: ask_fee]
     # speaker: eg_margaret
     払わずに済む保険金が、書類の額のとおりなら……
     # speaker: narrator
@@ -388,7 +388,7 @@ INCLUDE modules.ink
     すごい。……その数字、わたしが見ても大丈夫ですか
     # speaker: eg_margaret
     見るだけなら、無料です
-* [Tip Mr. Berg for the photo. # option: tip_otto # translation: オットーさんに、写真のお代を渡す。]
+* [オットーさんに、写真のお代を渡す。 # option: tip_otto]
     # speaker: narrator
     財布から紙幣を一枚出して、オットーに差し出した。
     # speaker: eg_otto
@@ -457,19 +457,19 @@ INCLUDE modules.ink
 ……わたしの名前、ここに残るんだね。ちょっと怖い。でも、書く
 # speaker: narrator
 彼女は、大きな字で名前を書いた。それから、どこから来た物かを話しはじめた。
-* [Tell them about the pit Mr. O'Connell measured. # option: credit_harrison # translation: オコーネルさんが測った穴のことを話す。]
+* [オコーネルさんが測った穴のことを話す。 # option: credit_harrison]
     # set: eg_caper_credited_harrison
     # speaker: heroine
     崖の向こうの谷あいに、新しい盗掘の穴があります。ハリソン・オコーネルさんという人が、測って、記録を持っています。この石は、棺の胸の上にあったそうです
     # speaker: narrator
     警察の人は、その名前を書きとめ、穴の話の所に線を引いた。
-* [Tell them the papers that came with it are false. # option: credit_margaret # translation: いっしょにあった書類が嘘だと話す。]
+* [いっしょにあった書類が嘘だと話す。 # option: credit_margaret]
     # set: eg_caper_credited_margaret
     # speaker: heroine
     これを国の外へ運ぶための書類には、「無地の石の写し」と書いてありました。保険の調査員のマーガレット・ドーズさんが、その書類の写しを持っています
     # speaker: narrator
     警察の人は、その名前を書きとめ、書類の話の所に線を引いた。
-* [Tell them it came from someone who returns stolen things. # option: credit_otto # translation: 盗まれた物を返す人から来た、と話す。]
+* [盗まれた物を返す人から来た、と話す。 # option: credit_otto]
     # set: eg_caper_credited_otto
     # speaker: heroine
     盗まれた物しか盗まない人が、運び屋から取り返して、わたしのかばんに入れました。名前は、名刺に。……これです

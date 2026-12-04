@@ -132,6 +132,21 @@
       "en": "Both are beautiful... The jade one looks like clothes for a celebration. The navy one looks like I could wear it every day."
     },
     {
+      "who": "choice",
+      "ja": "翡翠色のほうを。",
+      "en": "The jade one."
+    },
+    {
+      "who": "choice",
+      "ja": "紺のほうを。",
+      "en": "The navy one."
+    },
+    {
+      "who": "choice",
+      "ja": "どっちが好き？",
+      "en": "Which one do you like?"
+    },
+    {
       "who": "heroine",
       "ja": "えー、迷う……。両方、少しずつ好き",
       "en": "Ugh, I can't decide... I like both a little."
@@ -145,6 +160,11 @@
       "who": "heroine",
       "ja": "……毎日着られるほうにする。旅は、まだ続くもんね",
       "en": "...I'll take the one I can wear every day. The trip isn't over yet."
+    },
+    {
+      "who": "choice",
+      "ja": "今日は見るだけにします。",
+      "en": "Just looking today."
     },
     {
       "who": "gt_rafiq",
@@ -167,6 +187,21 @@
       "en": "The tag says 2,400 rupees. That's my wife's price. ...This took eleven days. The rest is for you to decide."
     },
     {
+      "who": "choice",
+      "ja": "千五百で、どうですか。",
+      "en": "Fifteen hundred?"
+    },
+    {
+      "who": "choice",
+      "ja": "奥さんの値段で。二千四百。",
+      "en": "Your wife's price. Twenty-four hundred."
+    },
+    {
+      "who": "choice",
+      "ja": "最初に縫った花を、見せてください。",
+      "en": "Show me the first flower you sewed."
+    },
+    {
       "who": "gt_rafiq",
       "ja": "……ここだ",
       "en": "...Here."
@@ -187,6 +222,16 @@
       "en": "The first day's flower is still there. I think this is my favorite."
     },
     {
+      "who": "choice",
+      "ja": "デリーのゴーヴィンドさんの紹介です。",
+      "en": "Govind in Delhi sent us."
+    },
+    {
+      "who": "choice",
+      "ja": "少し考えます。",
+      "en": "Let me think."
+    },
+    {
       "who": "narrator",
       "ja": "紺の一着を広げると、銀の花が、襟から裾まで小さく並んでいた。肩には、透ける薄布がついている。",
       "en": "When you opened the navy one, small silver flowers ran in rows from the collar to the hem. A thin, see-through cloth was attached to the shoulders."
@@ -200,6 +245,16 @@
       "who": "gt_rafiq",
       "ja": "札は千八百。女房の値段だ。……これは、八日。あとは、あんたが決めてくれ",
       "en": "The tag says 1,800 rupees. That's my wife's price. ...This took eight days. The rest is for you to decide."
+    },
+    {
+      "who": "choice",
+      "ja": "千百で、どうですか。",
+      "en": "Eleven hundred?"
+    },
+    {
+      "who": "choice",
+      "ja": "奥さんの値段で。千八百。",
+      "en": "Your wife's price. Eighteen hundred."
     },
     {
       "who": "gt_rafiq",
@@ -232,9 +287,19 @@
       "en": "...Two thousand. I decided. I'll tell my wife myself."
     },
     {
+      "who": "choice",
+      "ja": "二千で。ありがとうございます。",
+      "en": "Two thousand. Thank you."
+    },
+    {
       "who": "gt_rafiq",
       "ja": "……千五百。俺が決めた。女房には、俺が言う",
       "en": "...Fifteen hundred. I decided. I'll tell my wife myself."
+    },
+    {
+      "who": "choice",
+      "ja": "千五百で。ありがとうございます。",
+      "en": "Fifteen hundred. Thank you."
     },
     {
       "who": "gt_rafiq",
@@ -325,6 +390,31 @@
       "who": "gt_rafiq",
       "ja": "二着目は、俺が決める。二千",
       "en": "I decide the price of the second one. Two thousand."
+    },
+    {
+      "who": "choice",
+      "ja": "翡翠色のを、札の値段で。",
+      "en": "The jade one, at the price on the tag."
+    },
+    {
+      "who": "choice",
+      "ja": "翡翠色のを、あなたの値段で。",
+      "en": "The jade one, at your price."
+    },
+    {
+      "who": "choice",
+      "ja": "紺のを、札の値段で。",
+      "en": "The navy one, at the price on the tag."
+    },
+    {
+      "who": "choice",
+      "ja": "紺のを、あなたの値段で。",
+      "en": "The navy one, at your price."
+    },
+    {
+      "who": "choice",
+      "ja": "今日はやめておきます。",
+      "en": "Not today."
     },
     {
       "who": "gt_rafiq",

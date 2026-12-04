@@ -273,7 +273,7 @@ export const progressionSchema = z
   .strict();
 
 // The language of these fields is a content:build warning, not a schema rule (text-language.ts).
-export { englishText, japaneseText } from "./text-language";
+export { japaneseText } from "./text-language";
 import { japaneseText } from "./text-language";
 
 const uniqueEvidenceIds = z

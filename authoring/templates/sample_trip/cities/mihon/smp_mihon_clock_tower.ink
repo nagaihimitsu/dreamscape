@@ -35,7 +35,7 @@ INCLUDE modules.ink
 # speaker: smp_mihon_lili
 # cutin: name
 リリっていうの。トーマの妹。一枚ずつ、おまけでどうぞ
-* [Could I have one, please? # option: ask # translation: 一枚もらえますか。]
+* [一枚もらえますか。 # option: ask]
     # speaker: narrator
     # item_show: smp_mihon_three_bookmark
     リリはいちばん針のまっすぐな一枚を選んで、こちらの手のひらにのせた。
@@ -43,7 +43,7 @@ INCLUDE modules.ink
     # emotion: smile
     いちばんまっすぐなのを選んでくれたね。わたしが描いたら、絶対曲がる
     -> END
-* [Did you draw these yourself? # option: drawn # translation: これ、自分で描いたの？]
+* [これ、自分で描いたの？ # option: drawn]
     # set: smp_mihon_lili_told_why
     # speaker: smp_mihon_lili
     うん。兄ちゃんが直す前に、止まった時計を残しておきたくて
@@ -52,7 +52,7 @@ INCLUDE modules.ink
     # speaker: heroine
     残しておきたい、か。……その気持ち、わかる気がする
     -> END
-* [Maybe next time. # option: later # translation: また今度にします。]
+* [また今度にします。 # option: later]
     # later
     # speaker: narrator
     リリは怒らずに、しおりを一枚だけ取り分けた。
@@ -392,19 +392,19 @@ wrong: この街では「三時に会おう」と誘う。来られるときに�
 # speaker: narrator
 # item_out: smp_mihon_three_bookmark
 時計塔を見上げる{heroine_name}の横で、ポケットの中の三時のしおりに指が触れた。
-* [This is for you. # option: give # translation: これ、あなたに。]
+* [これ、あなたに。 # option: give]
     # give: smp_mihon_three_bookmark heroine
     # speaker: heroine
     # reaction: heroine,surprised,exclamation
     え、いいの？　……ありがとう。旅の日記に挟んでおくね
     -> END
-* [Shall we keep it in your guidebook? # option: guidebook # translation: あなたのガイドブックに挟もうか。]
+* [あなたのガイドブックに挟もうか。 # option: guidebook]
     # give: smp_mihon_three_bookmark heroine
     # speaker: heroine
     # emotion: happy
     いいね。三時のページに挟もう。……あ、この本、三時のページなんてないや
     -> END
-* [I'll keep the bookmark a little longer. # option: later # translation: しおりは、もう少し持っておきます。]
+* [しおりは、もう少し持っておきます。 # option: later]
     # later
     # speaker: heroine
     うん、持ってて。リリちゃんが選んでくれた一枚だもんね
@@ -464,17 +464,17 @@ Come back at three. Any three will do.
 広場のベンチの一つに「ぬりたて」の札が下がっている。刷毛を持った男の人が、こちらに気づいて手を止めた。
 # speaker: smp_mihon_bench_painter
 すみませんね。塔のほうを向いたベンチは、毎年この時期に塗り直すんです
-* [Which bench is dry? # option: dry # translation: どのベンチなら乾いていますか。]
+* [どのベンチなら乾いていますか。 # option: dry]
     # speaker: smp_mihon_bench_painter
     端の一つだけ。……三時を待つ人の席は、いつも空けておくんですよ
     -> END
-* [Why do they all face the tower? # option: why # translation: どうしてみんな塔を向いているんですか。]
+* [どうしてみんな塔を向いているんですか。 # option: why]
     # speaker: smp_mihon_bench_painter
     それは、座ってみれば分かります
     # speaker: heroine
     座ってみれば、か。じゃあ、確かめてみよう
     -> END
-* [Can I help you paint? # option: help # translation: 塗るのを手伝いましょうか。]
+* [塗るのを手伝いましょうか。 # option: help]
     # money: +20
     # speaker: smp_mihon_bench_painter
     助かります。端の一本だけ、お願いできますか

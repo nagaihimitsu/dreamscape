@@ -15,7 +15,7 @@ VAR player_address = ""
 # speaker: narrator
 リナ「見本はそこに。実演一回は四ユーロ。紙が出るまで、私が何を刷ったか当てた顔をしないでね」
 
-* [Show us a fresh print, please. # option: pay # translation: 刷りたてを見せてください。]
+* [刷りたてを見せてください。 # option: pay]
     # speaker: narrator
     リナは版に薄く色を引いた。出てきた牛の片角だけ、インクが足りない。
     # speaker: narrator
@@ -24,7 +24,7 @@ VAR player_address = ""
     「二頭目を見ると、一頭目がかわいくなってきた。」
     -> END
 
-* [Can we look at the sample? # option: sample # translation: 見本を見てもいい？]
+* [見本を見てもいい？ # option: sample]
     # speaker: narrator
     見本には同じ牛が三つ並ぶ。端の一頭だけにリナの指紋がついていた。
     # speaker: narrator
@@ -33,7 +33,7 @@ VAR player_address = ""
     「私も、そっちから見ました。」
     -> END
 
-* [We'll come back another time. # option: leave # translation: また別のときに来ます。]
+* [また別のときに来ます。 # option: leave]
     # speaker: narrator
     リナは手の甲で挨拶した。掌は真っ青だった。
     # speaker: heroine

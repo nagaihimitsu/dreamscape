@@ -17,7 +17,7 @@ VAR player_address = ""
 # speaker: heroine
 「ギターのほう、持ちたいです。……思ったより、軽くない。」
 
-* [I'll hold the loose string. # option: coil # translation: ほどけた弦を押さえます。]
+* [ほどけた弦を押さえます。 # option: coil]
     # speaker: narrator
     丸まる弦を押さえると、ノラの両手が空いた。足元のケースから、青いピックを二枚出す。
     # speaker: narrator
@@ -26,14 +26,14 @@ VAR player_address = ""
     「直接渡すかは、会ってから決めようか。」
     -> END
 
-* [Let me pick up the packet. # option: case # translation: 袋を拾います。]
+* [袋を拾います。 # option: case]
     # speaker: narrator
     袋を拾うと、中から青いピックがこぼれた。ノラは一本だけ音を鳴らしてから、二枚のうち一枚を押し戻した。
     # speaker: narrator
     ノラ「予備が誰かの本番になる日もあるよ。城で弾いてる子が見えたら、よろしく」
     -> END
 
-* [I'll give you some room. # option: leave # translation: 少し場所を空けます。]
+* [少し場所を空けます。 # option: leave]
     # speaker: narrator
     ノラはギターを膝から下ろし、やっと両手を空けた。「場所も助かる。また弾いてるときにね」
     # speaker: heroine

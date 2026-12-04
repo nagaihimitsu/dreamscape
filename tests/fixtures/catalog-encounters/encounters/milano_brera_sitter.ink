@@ -14,19 +14,19 @@ VAR player_address = ""
 # speaker: heroine
 「五秒なら。あ、私、もう動くつもりで膝を固めちゃった。」
 
-* [I'll be the one about to leave. # option: pose # translation: 出ていく直前の役をやるよ。]
+* [出ていく直前の役をやるよ。 # option: pose]
     # speaker: narrator
     一歩を宙に止めると、学生は鉛筆を下ろした。「もう残る人の膝です。帰っていいですよ」。歩き出した瞬間だけ、鉛筆が動いた。
     -> END
 
-* [I'll count to five. # option: count # translation: 五秒数えるよ。]
+* [五秒数えるよ。 # option: count]
     # speaker: narrator
     五、と言ったところで、彼女は肩を下ろした。学生「その後の六秒目、いまの膝です」。
     # speaker: heroine
     「契約延長は、一度だけですよ。」
     -> END
 
-* [I'd rather stay out of the sketch. # option: decline # translation: 私は絵の外にいたいです。]
+* [私は絵の外にいたいです。 # option: decline]
     # speaker: narrator
     学生はすぐスケッチ帳を閉じた。「了解。今日いちばん早く立ち去れそうな膝だったから惜しいけど」。
     # speaker: heroine

@@ -398,7 +398,6 @@ export function chooseEncounter(state: GameState, index: number, expectedRevisio
   }
   const choice = active.frame.choices.find((item) => item.index === index)!;
   const option = encounterChoiceOption(event, choice)!;
-  if (option.textEn !== undefined && choice.text !== option.textEn) throw new Error("交流の選択肢が一致しません。");
   const cost = option.cost ?? 0;
   if (state.travelBudget - cost < state.travel.returnReserve) return state;
   let next = { ...state, travelBudget: state.travelBudget - cost, inventory: { ...state.inventory }, itemUses: { ...state.itemUses } };

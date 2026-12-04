@@ -15,7 +15,7 @@ const top = "INCLUDE modules.ink\n-> DONE\n";
 const tourStep = (tourId: string, stepId: string) => tourId !== "smp_x_tour_fort" ? undefined
   : stepId === "out" || stepId === "back" ? { cityId: "x", kind: "leg" as const } : stepId === "visit" ? { cityId: "x", kind: "event" as const } : undefined;
 const at = (step: string) => `# at: tour smp_x_tour_fort ${step}\n`;
-const choice = (id: string, tags = "") => `* [Yes. # option: ${id} # translation: はい。]\n${tags}    y\n    -> END\n`;
+const choice = (id: string, tags = "") => `* [はい。 # option: ${id}]\n${tags}    y\n    -> END\n`;
 
 /** The scene entries of one place file whose knots are [name, head, body]. */
 function scenesOf(...knots: [name: string, head: string, body?: string][]): SceneEntry[] {
@@ -40,7 +40,7 @@ describe("a tour's steps in the scene table (tour stages 2b, 3)", () => {
       { id: "smp_x_after_visit", kind: "talk", cityId: "x", at: [{ tour: "smp_x_tour_fort", step: "visit" }], priority: 1 },
       { id: "smp_x_home", kind: "talk", cityId: "x", at: [{ tour: "smp_x_tour_fort", step: "back" }], priority: 1 },
     ]);
-    expect(scenes[2].options).toEqual([{ id: "yes", knot: "smp_x_out_car", translated: true, rel: { trust: 1 }, set: ["smp_x_flag"] }]);
+    expect(scenes[2].options).toEqual([{ id: "yes", knot: "smp_x_out_car", rel: { trust: 1 }, set: ["smp_x_flag"] }]);
     // A narration may read cond("…") (the walk sets each both ways) and spend nothing.
     expect(scenesOf(["smp_x_out_leg", narration("out"), '{ cond("couple"): a | b }\n-> END\n'])[0].conds).toEqual(["couple"]);
     expect(tourMomentErrors(scenes)).toEqual([]);

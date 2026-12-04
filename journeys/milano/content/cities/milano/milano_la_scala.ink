@@ -188,7 +188,7 @@ wrong: 桟敷の競売や別の稽古場の建設は、この演奏に関する�
 # emotion: teasing
 あ。火に油、注いじゃった
 
-* [A small bag, please. # option: buy # translation: 小袋を一つください。]
+* [小袋を一つください。 # option: buy]
     # money: -2
     # speaker: narrator
     受け取った彼女が一粒を口に入れた。かり、と音がして、二人の客が同時に振り向いた。
@@ -196,7 +196,7 @@ wrong: 桟敷の競売や別の稽古場の建設は、この演奏に関する�
     ……三秒、もたなかったです
     -> END
 
-* [Who usually gets the last word? # option: ask # translation: いつもは、どっちが最後に言い返すの？]
+* [いつもは、どっちが最後に言い返すの？ # option: ask]
     # speaker: milano_la_scala_candy_seller
     私。口論が長いと、開演前にもう一袋売れるの
     # speaker: narrator
@@ -205,7 +205,7 @@ wrong: 桟敷の競売や別の稽古場の建設は、この演奏に関する�
     今日は長くなりそう
     -> END
 
-* [No sweets for me, thanks. # option: leave # translation: 飴は遠慮しておきます。]
+* [飴は遠慮しておきます。 # option: leave]
     # later
     # speaker: narrator
     菓子売りは、こちらを指さした。

@@ -110,11 +110,11 @@ INCLUDE modules.ink
 # speaker: heroine
 # voice: gt_agra_cloth_shop_haggle_001
 どっちも、きれい……。翡翠色のは、お祝いの日の服みたい。紺のは、毎日でも着られそう
-* [The jade one. # option: look_jade # translation: 翡翠色のほうを。]
+* [翡翠色のほうを。 # option: look_jade]
     -> jade
-* [The navy one. # option: look_navy # translation: 紺のほうを。]
+* [紺のほうを。 # option: look_navy]
     -> navy
-* [Which one do you like? # option: ask_which # translation: どっちが好き？]
+* [どっちが好き？ # option: ask_which]
     # speaker: heroine
     # emotion: worried
     # voice: gt_agra_cloth_shop_haggle_002
@@ -132,7 +132,7 @@ INCLUDE modules.ink
         ……毎日着られるほうにする。旅は、まだ続くもんね
         -> navy
     }
-* [Just looking today. # option: just_looking # translation: 今日は見るだけにします。]
+* [今日は見るだけにします。 # option: just_looking]
     # later
     # speaker: gt_rafiq
     # voice: gt_agra_cloth_shop_haggle_rafiq_002
@@ -152,17 +152,17 @@ INCLUDE modules.ink
 # speaker: gt_rafiq
 # voice: gt_agra_cloth_shop_haggle_rafiq_003
 札は二千四百。女房の値段だ。……これは、十一日。あとは、あんたが決めてくれ
-* [Fifteen hundred? # option: jade_low # translation: 千五百で、どうですか。]
+* [千五百で、どうですか。 # option: jade_low]
     # outfit: gt_anarkali_jade
     # money: -1500
     # set: gt_agra_rafiq_low
     -> low
-* [Your wife's price. Twenty-four hundred. # option: jade_tag # translation: 奥さんの値段で。二千四百。]
+* [奥さんの値段で。二千四百。 # option: jade_tag]
     # outfit: gt_anarkali_jade
     # money: -2400
     # rel: affection +1
     -> tag
-* [Show me the first flower you sewed. # option: jade_first_flower # translation: 最初に縫った花を、見せてください。]
+* [最初に縫った花を、見せてください。 # option: jade_first_flower]
     # speaker: gt_rafiq
     # voice: gt_agra_cloth_shop_haggle_rafiq_004
     ……ここだ
@@ -176,12 +176,12 @@ INCLUDE modules.ink
     # voice: gt_agra_cloth_shop_haggle_006
     一日目の花、ちゃんと残ってるんだ。わたし、これがいちばん好きかも
     -> his_price_jade
-* [Govind in Delhi sent us. # option: jade_govind # translation: デリーのゴーヴィンドさんの紹介です。]
+* [デリーのゴーヴィンドさんの紹介です。 # option: jade_govind]
     # requires: item gt_delhi_govind_card held
     # outfit: gt_anarkali_jade
     # money: -1800
     -> govind
-* [Let me think. # option: jade_later # translation: 少し考えます。]
+* [少し考えます。 # option: jade_later]
     # later
     -> think
 
@@ -198,17 +198,17 @@ INCLUDE modules.ink
 # speaker: gt_rafiq
 # voice: gt_agra_cloth_shop_haggle_rafiq_006
 札は千八百。女房の値段だ。……これは、八日。あとは、あんたが決めてくれ
-* [Eleven hundred? # option: navy_low # translation: 千百で、どうですか。]
+* [千百で、どうですか。 # option: navy_low]
     # outfit: gt_salwar_kameez_navy
     # money: -1100
     # set: gt_agra_rafiq_low
     -> low
-* [Your wife's price. Eighteen hundred. # option: navy_tag # translation: 奥さんの値段で。千八百。]
+* [奥さんの値段で。千八百。 # option: navy_tag]
     # outfit: gt_salwar_kameez_navy
     # money: -1800
     # rel: affection +1
     -> tag
-* [Show me the first flower you sewed. # option: navy_first_flower # translation: 最初に縫った花を、見せてください。]
+* [最初に縫った花を、見せてください。 # option: navy_first_flower]
     # speaker: gt_rafiq
     # voice: gt_agra_cloth_shop_haggle_rafiq_007
     ……襟の、これだ
@@ -222,12 +222,12 @@ INCLUDE modules.ink
     # voice: gt_agra_cloth_shop_haggle_008
     長い花びら、ちょっと背伸びしてるみたい。わたし、これがいちばん好きかも
     -> his_price_navy
-* [Govind in Delhi sent us. # option: navy_govind # translation: デリーのゴーヴィンドさんの紹介です。]
+* [デリーのゴーヴィンドさんの紹介です。 # option: navy_govind]
     # requires: item gt_delhi_govind_card held
     # outfit: gt_salwar_kameez_navy
     # money: -1300
     -> govind
-* [Let me think. # option: navy_later # translation: 少し考えます。]
+* [少し考えます。 # option: navy_later]
     # later
     -> think
 
@@ -237,12 +237,12 @@ INCLUDE modules.ink
 # speaker: gt_rafiq
 # voice: gt_agra_cloth_shop_haggle_rafiq_009
 ……二千。俺が決めた。女房には、俺が言う
-* [Two thousand. Thank you. # option: jade_his_price # translation: 二千で。ありがとうございます。]
+* [二千で。ありがとうございます。 # option: jade_his_price]
     # outfit: gt_anarkali_jade
     # money: -2000
     # rel: trust +1
     -> named
-* [Let me think. # option: jade_flower_later # translation: 少し考えます。]
+* [少し考えます。 # option: jade_flower_later]
     # later
     -> think
 
@@ -252,12 +252,12 @@ INCLUDE modules.ink
 # speaker: gt_rafiq
 # voice: gt_agra_cloth_shop_haggle_rafiq_010
 ……千五百。俺が決めた。女房には、俺が言う
-* [Fifteen hundred. Thank you. # option: navy_his_price # translation: 千五百で。ありがとうございます。]
+* [千五百で。ありがとうございます。 # option: navy_his_price]
     # outfit: gt_salwar_kameez_navy
     # money: -1500
     # rel: trust +1
     -> named
-* [Let me think. # option: navy_flower_later # translation: 少し考えます。]
+* [少し考えます。 # option: navy_flower_later]
     # later
     -> think
 
@@ -335,25 +335,25 @@ INCLUDE modules.ink
         二着目は、俺が決める。二千
     }
 }
-* [The jade one, at the price on the tag. # option: second_jade_tag # translation: 翡翠色のを、札の値段で。]
+* [翡翠色のを、札の値段で。 # option: second_jade_tag]
     # outfit: gt_anarkali_jade
     # money: -2400
     -> second_done
-* [The jade one, at your price. # option: second_jade_his # translation: 翡翠色のを、あなたの値段で。]
+* [翡翠色のを、あなたの値段で。 # option: second_jade_his]
     # requires: not flag gt_agra_rafiq_low
     # outfit: gt_anarkali_jade
     # money: -2000
     -> second_done
-* [The navy one, at the price on the tag. # option: second_navy_tag # translation: 紺のを、札の値段で。]
+* [紺のを、札の値段で。 # option: second_navy_tag]
     # outfit: gt_salwar_kameez_navy
     # money: -1800
     -> second_done
-* [The navy one, at your price. # option: second_navy_his # translation: 紺のを、あなたの値段で。]
+* [紺のを、あなたの値段で。 # option: second_navy_his]
     # requires: not flag gt_agra_rafiq_low
     # outfit: gt_salwar_kameez_navy
     # money: -1500
     -> second_done
-* [Not today. # option: second_later # translation: 今日はやめておきます。]
+* [今日はやめておきます。 # option: second_later]
     # later
     -> think
 

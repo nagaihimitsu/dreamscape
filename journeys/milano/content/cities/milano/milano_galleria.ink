@@ -173,7 +173,7 @@ wrong: 床がある都市はミラノ。描かれた雄牛が表す都市はト�
 # speaker: heroine
 ちょっと回ってみたいな……。でも、靴下で回るの、怖くない？
 
-* [I'll keep count for you. # option: believe # translation: 回数を数えるよ。]
+* [回数を数えるよ。 # option: believe]
     # speaker: narrator
     少年は靴を履き直し、かかとで一周だけして、自分で拍手した。
     # speaker: milano_galleria_boy
@@ -182,14 +182,14 @@ wrong: 床がある都市はミラノ。描かれた雄牛が表す都市はト�
     いいね。使い切らない運
     -> END
 
-* [I'd rather make my own luck. # option: doubt # translation: 運は自分で作りたいな。]
+* [運は自分で作りたいな。 # option: doubt]
     # speaker: milano_galleria_mother
     なら、この子が転ばないように一歩あけて。いいこと一個、もうできた
     # speaker: heroine
     いまの一歩、けっこういいご利益ですね
     -> END
 
-* [I'll leave the bull in peace. # option: leave # translation: 雄牛はそっとしておくよ。]
+* [雄牛はそっとしておくよ。 # option: leave]
     # speaker: milano_galleria_boy
     牛にも休み時間いるもんね
     # speaker: narrator
@@ -263,7 +263,7 @@ wrong: 床がある都市はミラノ。描かれた雄牛が表す都市はト�
     見本はただ。実演は一回四ユーロ。紙が出るまで、私が何を刷ったか当てた顔をしないでね
 }
 
-* [The bull, please. # option: bull # translation: 雄牛でお願いします。]
+* [雄牛でお願いします。 # option: bull]
     # use: galleria_ticket
     # speaker: narrator
     ハンドルを半回転。紙をはがすと、雄牛の腹がいちばん濃く出ていた。
@@ -271,7 +271,7 @@ wrong: 床がある都市はミラノ。描かれた雄牛が表す都市はト�
     床では踏まれてる牛が、紙の上だと胸を張ってる。……うん、こっちも好き
     -> END
 
-* [The roof, please. # option: roof # translation: 屋根でお願いします。]
+* [屋根でお願いします。 # option: roof]
     # use: galleria_ticket
     # speaker: narrator
     刷り上がった紙の上で、細い線が交差していた。リナが光にかざすと、線の間だけが白く抜ける。
@@ -280,7 +280,7 @@ wrong: 床がある都市はミラノ。描かれた雄牛が表す都市はト�
     わたしの言ったの、聞いてたんだ。……これなら、見上げなくても持って帰れるね
     -> END
 
-* [Let the boy print his own. # option: boy # translation: あの子に自分で刷らせてあげて。]
+* [あの子に自分で刷らせてあげて。 # option: boy]
     # give: galleria_ticket milano_galleria_boy
     # speaker: narrator
     少年は券を両手で受け取り、ハンドルに体ごとぶら下がった。出てきた雄牛は、角が片方かすれていた。
@@ -290,7 +290,7 @@ wrong: 床がある都市はミラノ。描かれた雄牛が表す都市はト�
     わたしも一枚ほしかったけど……あの顔は、刷っても出ないもんね
     -> END
 
-* [Can we look at the sample? # option: sample # translation: 見本を見てもいい？]
+* [見本を見てもいい？ # option: sample]
     # requires: not item galleria_ticket held
     # speaker: narrator
     見本には同じ牛が三頭並ぶ。端の一頭だけに、リナの指の跡がついていた。
@@ -300,7 +300,7 @@ wrong: 床がある都市はミラノ。描かれた雄牛が表す都市はト�
     わたしも、その一頭から見ました
     -> END
 
-* [Show us a fresh print, please. # option: pay # translation: 刷りたてを見せてください。]
+* [刷りたてを見せてください。 # option: pay]
     # requires: not item galleria_ticket held
     # money: -4
     # speaker: narrator
@@ -313,7 +313,7 @@ wrong: 床がある都市はミラノ。描かれた雄牛が表す都市はト�
     二頭目を見ると、一頭目がかわいくなってきた
     -> END
 
-* [We'll come back another time. # option: leave # translation: また別のときに来ます。]
+* [また別のときに来ます。 # option: leave]
     # later
     # speaker: narrator
     リナは手の甲で挨拶した。掌は真っ青だった。

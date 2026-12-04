@@ -15,21 +15,21 @@ VAR player_address = ""
 # speaker: heroine
 「ノラさんのピック、あそこの形と同じですね。」
 
-* [Would this pick fit your hand? # option: give # translation: このピック、手に合いそう？]
+* [このピック、手に合いそう？ # option: give]
     # speaker: narrator
     ティノは弦を一本だけ弾いた。「うわ。自分の指だと、こんなに強く弾けなかった」。中庭の壁から細く音が返る。
     # speaker: heroine
     「最初に鳴らしたのが一音なの、いいね。」
     -> END
 
-* [Could you play one note with this? # option: ask # translation: これで一音弾いてくれる？]
+* [これで一音弾いてくれる？ # option: ask]
     # speaker: narrator
     ティノ「曲じゃなくて一音なら、外しようがないね」。豪快に隣の弦をはじき、本人が一番驚いた。
     # speaker: heroine
     「いまのでお願いします。二回目は、違う音になっちゃうから。」
     -> END
 
-* [I'll hold on to it for now. # option: later # translation: 今は自分で持っておくよ。]
+* [今は自分で持っておくよ。 # option: later]
     # speaker: narrator
     彼女はケースの青い跡の上に落ちた葉を取り、ティノに目で挨拶した。ピックはまだ手元にある。
     -> END

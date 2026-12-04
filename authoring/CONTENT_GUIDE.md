@@ -285,24 +285,24 @@ Dreamscapeの正式データは `content/` です（全旅行編で共有する�
 # background: milano_duomo
 # speaker: narrator
 広場で声をかけられた。
-* [Look closer. # option: look # translation: 近くで見てみる。]
+* [近くで見てみる。 # option: look]
     # rel: trust +1
     # speaker: heroine
     # reaction: heroine,smile,sparkle
     一緒に見てみよう
     -> END
-* [Ask a question. # option: ask # translation: 質問する。]
+* [質問する。 # option: ask]
     # speaker: heroine
     何を聞くの？
     -> END
-* [Maybe next time. # option: later # translation: また今度にします。]
+* [また今度にします。 # option: later]
     # later
     -> END
 ```
 
 - 頭の札：`# scene: encounter`、`# title:`（日本語の題）、`# at:`（いつ起きるか。`visit <観光地>`・`place <場所>` など）、`# priority:`（本筋の前の負の数・`after observe`・本筋の後の正の数）は必須です。出会える条件は `# when:`・`# until:`、繰り返しは `# repeat:` で書きます（[場面の時点と順番](../docs/02_TECH_ARCHITECTURE.md#場面の時点と順番)、下の「[道中の交流](#道中の交流)」）。
 - 出典：本当の土地の事実を言う場面は、場面のIDで `<旅行編>/scenes/catalog.json` の `scenes` に出典を書きます。事実を言わない場面だけ、頭に `# sources: none` を書きます。
-- 英語の選択（ふつうは3択。数は自由）には正誤を付けません。英文はInkを正とし、訳は選択肢の角括弧の中の `# translation:` に書きます。
+- 返答の選択（ふつうは3択。数は自由）には正誤を付けません。選択肢は日本語で書きます（2026-12-04の台本の形の4b-3から。選択肢に `# translation:` は書けず、`content:build` が止めます）。英語版の英語は、ほかの台詞と同じく台本の英語の表（`en/stories/places/<ファイル名>.json`）に書きます。
 - 効果は、選択肢のすぐ次の行の札（品物を渡す・使う `# give:`・`# use:`、品物をもらう `# item: <品物ID>`（2026-11-27）、お金の `# money: -300`、関係値の `# rel:`、フラグの `# set:`、手がかりの `# clue: <手がかりID>`、服の `# outfit: <服ID>`（2026-11-26。下の「お店と服」）、「また今度」の `# later`、告白のデートで告白しない `# withhold` など）と、頭の `# on_done:`（`# on_done: clue <手がかりID>` も）に書きます。`# item:` は、その選択肢を選んだときに品物を手に入れます（場面の `# on_done: item` と同じく、その場面の都市の品物だけ。もう手に入れたことのある品物は、そのままです。「…を手に入れました」が出ます。手渡される行に `# item_show:` を書くと、品物の札も見せられます。例：インド編のデリーの布の店で、言い値で払うとゴーヴィンドの名刺をもらう `gt_delhi_cloth_shop.ink`）。手がかりの札は、会話で聞いたことを手がかり帳に記録します（観察で見つけた手がかりと同じ記録。推理クイズの証拠になり、条件 `clue <手がかりID>` で読めます。手がかり帳では「会話で聞いた」と出て、記録したときは短い知らせが出ます。2026-11-18）。手がかりは `tourism/catalog.json` の `clues` に登録します（知らないIDやほかの旅行編の手がかりは止まります）。効果のある選択肢には、角括弧の中に `# option: <ID>` が要ります（保存に入るので、公開した後は変えません）。
 - 品物は `encounters/catalog.json` の `items` に登録し、くれる場面（`# on_done: item <品物>` など）を書きます。手本は見本の編のしおりの露店と、しおりを渡す場面（`cities/mihon/smp_mihon_clock_tower.ink` の `smp_mihon_bookmark_stall`・`smp_mihon_bookmark_gift`）です。
 - クイズとくじのある道中交流だけは、カタログの形（1場面1ファイルの `stories/encounters/<頭>_<交流>.ink` と、`encounters/catalog.json` の `encounters` の項目）で書きます（今はどの旅行編も使っておらず、テストの元データ `tests/fixtures/catalog-encounters/` が手本です）。この形では、選択肢ごとの費用をカタログの `options`（`{ "id": "tea", "cost": 4 }`。IDはInkの `# option:` と同じ）、終えたときに受け取る金額を `completionMoney` に書きます（旅行編の通貨の整数）。

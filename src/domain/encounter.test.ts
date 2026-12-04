@@ -181,19 +181,19 @@ function testEncounter(id: string, options: EncounterDefinition["options"], extr
 }
 const testEncounters = (): EncounterDefinition[] => [
   testEncounter(CAFE, [
-    { id: "coffee", translationJa: "コーヒーを二杯ください。", cost: 4 },
-    { id: "coffee_pastry", translationJa: "カプチーノとお菓子を一つずつください。", cost: 8 },
-    { id: "nothing", translationJa: "今は何もいりません、ありがとう。", cost: 0 },
+    { id: "coffee", cost: 4 },
+    { id: "coffee_pastry", cost: 8 },
+    { id: "nothing", cost: 0 },
   ], { completionMoney: 2, completionItemId: SOUVENIR }),
   testEncounter(GIFT, [
-    { id: "offer", translationJa: "このしおり、いりますか？", cost: 0, requiresItemId: SOUVENIR, giftItemId: SOUVENIR, responseProfileId: "attentive" },
-    { id: "thought", translationJa: "このしおりを見て、あなたを思い出しました。", cost: 0, requiresItemId: SOUVENIR, giftItemId: SOUVENIR, responseProfileId: "honest" },
-    { id: "later", translationJa: "今は自分で持っておく。", cost: 0, deferCompletion: true },
+    { id: "offer", cost: 0, requiresItemId: SOUVENIR, giftItemId: SOUVENIR, responseProfileId: "attentive" },
+    { id: "thought", cost: 0, requiresItemId: SOUVENIR, giftItemId: SOUVENIR, responseProfileId: "honest" },
+    { id: "later", cost: 0, deferCompletion: true },
   ]),
   testEncounter(OUTING, [
-    { id: "ticket", translationJa: "展示券を使う。", cost: 0, requiresItemId: WISH_TICKET, consumeItemId: WISH_TICKET },
-    { id: "buy", translationJa: "入場券を買う。", cost: 4 },
-    { id: "later", translationJa: "今はやめておく。", cost: 0, deferCompletion: true },
+    { id: "ticket", cost: 0, requiresItemId: WISH_TICKET, consumeItemId: WISH_TICKET },
+    { id: "buy", cost: 4 },
+    { id: "later", cost: 0, deferCompletion: true },
   ]),
 ];
 const testEncounterIn = (id: string) => encounters.encounters.find((event) => event.id === id)!;

@@ -22,7 +22,7 @@ import { scenePerson } from "../src/domain/scene-person";
 import { encounterCatalogInputSchema, normalizeEncounterCatalog } from "../src/content/encounter-schemas";
 import { encounterEntryRulesSchema, validateEncounterEntryRules } from "../src/content/encounter-entry-rules";
 import { validateEncounterContent } from "./encounter-validation";
-import { dataLanguageWarnings, translationLanguageWarning } from "./data-language";
+import { dataLanguageWarnings } from "./data-language";
 import { transitLedgerSchema } from "./transit-ledger";
 import type { z } from "zod";
 import { headEntryRule, HEAD_TAGS, readEncounterHead, type EncounterHead } from "./encounter-head";
@@ -760,7 +760,7 @@ export function validateContent(sources: ContentSources,
     withContext(file, () => checkTermTags(authored, storyLayer, termJourneys));
     // A line's # em: and # em_shake: name a word of its own text (2026-11-13).
     withContext(file, () => checkEmphasisTags(authored));
-    // A line's # translation: is written in a choice's brackets or on a # letter: line (2026-11-15).
+    // A line's # translation: is written on a # letter: line (2026-11-15; a choice has none: docs/16 stage 4b-3).
     withContext(file, () => checkTranslationTags(authored));
     const place = placeFiles.get(id);
     const main = !place && mains.some((item) => item.address === id);
@@ -840,11 +840,6 @@ export function validateContent(sources: ContentSources,
   const datesAtPlace = (placeId: string) => eventsAtPlace(placeId).filter((event) => dates.some((date) => date.id === event.id));
   const finalesAtPlace = (placeId: string) => eventsAtPlace(placeId).filter((event) => journey.episodes.some((episode) => episode.id === event.id && episode.kind === "city_finale"));
   const placeEntries: SceneEntry[] = [];
-  // The data-language warning of a place file's `# translation:` (as for today's encounters).
-  for (const file of placeFiles.values()) for (const knot of file.knots) for (const choice of knot.choices) if (choice.translation) {
-    const warning = translationLanguageWarning(file.storyId, choice.text ?? "", choice.translation);
-    if (warning) languageNotes.push(warning);
-  }
   for (const file of placeFiles.values()) {
     const story = sources.storyFiles.find((item) => item.id === file.storyId);
     const folderCityId = story?.cityId;

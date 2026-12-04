@@ -57,16 +57,15 @@ describe("sample leftovers", () => {
 
   it("finds the sample's English Ink lines and choices, compared by their English only", () => {
     // A copied English line of the sample (any language may be written since stage 1 of the unified event design).
-    // The bookmark gift is a knot of the clock tower's place file (stage 3a): its three English choices.
+    // The bookmark gift is a knot of the clock tower's place file (stage 3a): its three choices.
     const gift = placeFile.slice(placeFile.indexOf("=== smp_mihon_bookmark_gift ==="), placeFile.indexOf("=== smp_mihon_clock_bell ==="));
-    expect(sampleMarks().texts.has("Shall we keep it in your guidebook?")).toBe(true);
+    expect(sampleMarks().texts.has("あなたのガイドブックに挟もうか。")).toBe(true);
     const line = "Come back at three. Any three will do.";
     const marks = { texts: new Set([...sampleMarks().texts, line]), imageHashes: sampleMarks().imageHashes };
     expect(sampleLeftovers(files({ "cities/kyoto/kyoto_b.ink": `# speaker: enemy\n${line} # speaker: enemy\n` }), marks))
       .toEqual([{ file: "cities/kyoto/kyoto_b.ink", kind: "text", count: 1 }]);
-    // A choice copied with only its # translation: (or # option:) changed is still the sample's choice.
-    const changed = gift.split("\n").filter((row) => row.startsWith("* [")).map((row) =>
-      row.replace(/# option: \w+/u, "# option: kept").replace(/# translation: [^\]]+/u, "# translation: 新しい訳"));
+    // A choice copied with only its # option: changed is still the sample's choice.
+    const changed = gift.split("\n").filter((row) => row.startsWith("* [")).map((row) => row.replace(/# option: \w+/u, "# option: kept"));
     expect(changed).toHaveLength(3);
     expect(sampleLeftovers(files({ "cities/kyoto/kyoto_gift.ink": changed.join("\n") })))
       .toEqual([{ file: "cities/kyoto/kyoto_gift.ink", kind: "text", count: 3 }]);

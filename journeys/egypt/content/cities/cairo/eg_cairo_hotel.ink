@@ -113,7 +113,7 @@ The sands of the Sanctuary, upon which I am, have reached me; turn to me in orde
 エドマンド・ヘイル。物書きだ。『ツタンカーメンの呪い』の、新しい本を書いている
 # speaker: eg_edmund
 さて、ここからが呪いの話だ……と言いたいところだが、最後の章が書けなくてね
-* [Is it a ghost story? # option: ghost_story # translation: それって、怪談ですか？]
+* [それって、怪談ですか？ # option: ghost_story]
     # rel: spark +1
     # speaker: eg_edmund
     怪談！　いいね。売れる本は、たいてい怪談だ
@@ -127,7 +127,7 @@ The sands of the Sanctuary, upon which I am, have reached me; turn to me in orde
     # speaker: heroine
     # reaction: heroine,exasperated,sweat
     決めるものなんだ……
-* [It's a dream, not a curse. # option: dream_not_curse # translation: 呪いじゃなくて、夢ですよ。]
+* [呪いじゃなくて、夢ですよ。 # option: dream_not_curse]
     # rel: trust +1
     # speaker: eg_edmund
     ほう。夢と呪いは、別の棚かね
@@ -142,7 +142,7 @@ The sands of the Sanctuary, upon which I am, have reached me; turn to me in orde
     # speaker: heroine
     # reaction: heroine,surprised,question
     使える？
-* [Who wrote this? # option: who_wrote # translation: これ、誰が書いたんでしょう？]
+* [これ、誰が書いたんでしょう？ # option: who_wrote]
     # rel: affection +1
     # speaker: eg_edmund
     碑の文かね。それとも、裏の鉛筆か

@@ -202,6 +202,11 @@
       "en": "I told you the price. If you want to bargain, it's your turn next."
     },
     {
+      "who": "choice",
+      "ja": "二千。それが精いっぱいです。",
+      "en": "Two thousand. That's all we can do."
+    },
+    {
       "who": "gt_govind",
       "ja": "二千？　問屋に向かって、問屋の値段を言うやつがあるか。……二千五百",
       "en": "Two thousand? Who tells a wholesaler the wholesale price? ...Two thousand five hundred."
@@ -230,6 +235,11 @@
       "who": "heroine",
       "ja": "安くなって、うれしい。……でも、イクバールさんの話、もう少し聞きたかったな",
       "en": "I'm happy it got cheaper. ...But I wanted to hear a little more about Iqbal."
+    },
+    {
+      "who": "choice",
+      "ja": "それだけの値打ちがあります。言い値で払います。",
+      "en": "It's worth it. We'll pay your price."
     },
     {
       "who": "gt_govind",
@@ -272,6 +282,11 @@
       "en": "...But it's our money. Next time, let me decide half of it, too."
     },
     {
+      "who": "choice",
+      "ja": "自分で言ってみて。欲しい？",
+      "en": "Tell him yourself. Do you want it?"
+    },
+    {
       "who": "heroine",
       "ja": "えっ、わたし？",
       "en": "Huh? Me?"
@@ -307,6 +322,11 @@
       "en": "I'm glad I said it. ...Thank you for letting me say it."
     },
     {
+      "who": "choice",
+      "ja": "いちばん安くて、いくら？　……本当のいちばんは？　……もう一回だけ。",
+      "en": "Your best price? ... Your real best? ... One more time?"
+    },
+    {
       "who": "gt_govind",
       "ja": "二千四百",
       "en": "Two thousand four hundred."
@@ -335,6 +355,11 @@
       "who": "heroine",
       "ja": "ふふ。カムラさん、ジャイプールでも、きっとこうしてるね",
       "en": "Heh. I bet Kamla is doing just this in Jaipur, too."
+    },
+    {
+      "who": "choice",
+      "ja": "少し考えさせてください。",
+      "en": "Let us think about it."
     },
     {
       "who": "gt_govind",

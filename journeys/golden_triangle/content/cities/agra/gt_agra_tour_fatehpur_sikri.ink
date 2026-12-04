@@ -308,7 +308,7 @@ HORN OK PLEASE。
     # voice: gt_agra_tour_out_mother_002
     今度は、『今のところは』って言わないでね
 }
-* [Tell her we're traveling together. That's all. # option: just_traveling # translation: 一緒に旅をしている二人だ、とだけ伝えてください。]
+* [一緒に旅をしている二人だ、とだけ伝えてください。 # option: just_traveling]
     # set: gt_agra_tour_told_traveling
     # rel: trust +1
     # speaker: gt_vinod
@@ -322,7 +322,7 @@ HORN OK PLEASE。
     # reaction: heroine,teasing,question
     # voice: gt_agra_tour_out_mother_004
     でも、『とだけ』って言われると、ちょっとだけ引っかかるな。ふふ、冗談
-* [Tell her she reads everything. Signs, trucks, walls. # option: she_reads # translation: 何でも読む人だ、と。看板も、トラックも、壁も。]
+* [何でも読む人だ、と。看板も、トラックも、壁も。 # option: she_reads]
     # set: gt_agra_tour_told_reader
     # rel: affection +1
     # speaker: heroine
@@ -332,7 +332,7 @@ HORN OK PLEASE。
     # speaker: gt_vinod
     # voice: gt_agra_tour_out_mother_vinod_005
     いい紹介です。母は、よく見る人が好きです。わたしは、前しか見ないので
-* [She can answer that herself. # option: ask_her # translation: それは、彼女が自分で答えられます。]
+* [それは、彼女が自分で答えられます。 # option: ask_her]
     # set: gt_agra_tour_she_answered
     # rel: trust +1
     # speaker: heroine
@@ -408,7 +408,7 @@ HORN OK PLEASE。
 # reaction: heroine,exasperated,sweat
 # voice: gt_agra_tour_out_shared_002
 えっ、わたしたちが決めるんですか？　四十年分を？
-* [I believe both of you. # option: believe_both # translation: お二人とも、信じます。]
+* [お二人とも、信じます。 # option: believe_both]
     # set: gt_agra_tour_shared_both
     # rel: affection +1
     # speaker: gt_padma
@@ -418,7 +418,7 @@ HORN OK PLEASE。
     # reaction: heroine,teasing,music
     # voice: gt_agra_tour_out_shared_003
     ずるい答え、わたしは好きです。けんかが、どっちも負けないまま続くから
-* [Was anyone else there to see it? # option: any_witness # translation: ほかに、見ていた人はいましたか。]
+* [ほかに、見ていた人はいましたか。 # option: any_witness]
     # set: gt_agra_tour_shared_witness
     # rel: trust +1
     # speaker: gt_sundar
@@ -430,7 +430,7 @@ HORN OK PLEASE。
     # speaker: heroine
     # voice: gt_agra_tour_out_shared_004
     記録が、なくなる直前で終わってるんですね。……それは、決着がつかないかも
-* [How did you get back without shoes? # option: back_barefoot # translation: 靴なしで、どうやって戻ったんですか。]
+* [靴なしで、どうやって戻ったんですか。 # option: back_barefoot]
     # set: gt_agra_tour_shared_barefoot
     # rel: spark +1
     # speaker: narrator
@@ -716,7 +716,7 @@ HORN OK PLEASE。
 ……今日のお二人は、いちばん高いツアーを買ってくださったのに
 # speaker: narrator
 ルクサーナは、こちらを見た。言いにくいことを先に言ってしまった人の顔だった。
-* [We paid for you, not for an answer. # option: paid_for_you # translation: 払ったのは、答えにじゃなくて、あなたにです。]
+* [払ったのは、答えにじゃなくて、あなたにです。 # option: paid_for_you]
     # rel: trust +1
     # speaker: gt_rukhsana
     # voice: gt_agra_tour_guide_palace_rukhsana_019
@@ -725,7 +725,7 @@ HORN OK PLEASE。
     # reaction: heroine,teasing,music
     # voice: gt_agra_tour_guide_palace_008
     じゃあ、四行目に、書き足しておいてください
-* [Then tell us the legend as a legend. # option: legend_as_legend # translation: それなら、伝説は、伝説として聞かせてください。]
+* [それなら、伝説は、伝説として聞かせてください。 # option: legend_as_legend]
     # rel: affection +1
     # speaker: gt_rukhsana
     # voice: gt_agra_tour_guide_palace_rukhsana_020
@@ -734,7 +734,7 @@ HORN OK PLEASE。
     # emotion: smile
     # voice: gt_agra_tour_guide_palace_009
     ふふ。映画の中のお姫さまには、ちゃんと泣かされました
-* [What do you think she felt? # option: what_she_felt # translation: あなたは、彼女がどう思っていたと思いますか。]
+* [あなたは、彼女がどう思っていたと思いますか。 # option: what_she_felt]
     # rel: trust +1
     # speaker: gt_rukhsana
     # voice: gt_agra_tour_guide_palace_rukhsana_021
@@ -1162,7 +1162,7 @@ HORN OK PLEASE。
 # speaker: gt_vinod
 # voice: gt_agra_tour_back_awake_vinod_005
 レモンのことも、娘の字のことも、トラックの OK のことも。いつも、こうですか
-* [Always. She notices what I miss. # option: notices_more # translation: いつもです。自分が見落とすものに、気づく人です。]
+* [いつもです。自分が見落とすものに、気づく人です。 # option: notices_more]
     # rel: affection +1
     # speaker: narrator
     # photo: gt_album_a064 # photo_caption: 眠ったふり # photo_with: gt_vinod
@@ -1171,7 +1171,7 @@ HORN OK PLEASE。
     # reaction: heroine,shy,blush
     # voice: gt_agra_tour_back_awake_001
     ……聞こえてるよ。本人のいる所で、そういうこと言う？
-* [Only when she's having fun. # option: when_happy # translation: 楽しいときだけです。]
+* [楽しいときだけです。 # option: when_happy]
     # rel: spark +1
     # speaker: narrator
     # photo: gt_album_a064 # photo_caption: 眠ったふり # photo_with: gt_vinod
@@ -1180,7 +1180,7 @@ HORN OK PLEASE。
     # reaction: heroine,teasing,music
     # voice: gt_agra_tour_back_awake_002
     楽しいときだけ？　じゃあ、今日は、ずっと楽しかったってことになるね
-* [Ask her when she wakes up. # option: ask_when_awake # translation: 起きたら、本人に聞いてください。]
+* [起きたら、本人に聞いてください。 # option: ask_when_awake]
     # rel: trust +1
     # speaker: narrator
     # photo: gt_album_a064 # photo_caption: 眠ったふり # photo_with: gt_vinod
@@ -1217,19 +1217,19 @@ HORN OK PLEASE。
 # speaker: heroine
 # voice: gt_agra_tour_back_shared_002
 四十年も一緒にいると、寝る向きまで、そろうのかな
-* [Or one of them gave in, a long time ago. # option: one_gave_in # translation: それか、どちらかが、ずっと前に折れたのかも。]
+* [それか、どちらかが、ずっと前に折れたのかも。 # option: one_gave_in]
     # rel: trust +1
     # speaker: heroine
     # reaction: heroine,teasing,music
     # voice: gt_agra_tour_back_shared_003
     ふふ。サンダルのときみたいに？　どっちが折れたのかで、また四十年もめそう
-* [I'd like to see that someday. # option: like_to_see # translation: いつか、そういうのを見てみたい。]
+* [いつか、そういうのを見てみたい。 # option: like_to_see]
     # rel: spark +1
     # speaker: heroine
     # reaction: heroine,surprised,blush
     # voice: gt_agra_tour_back_shared_004
     見てみたい、って……四十年後を？　……誰の、とは聞かないでおくね
-* [Shh. Let them sleep. # option: let_them_sleep # translation: しっ。寝かせておこう。]
+* [しっ。寝かせておこう。 # option: let_them_sleep]
     # rel: affection +1
     # speaker: narrator
     彼女は口を押さえてうなずき、座席に深く座り直した。それから、ほとんど声にならない声で言った。

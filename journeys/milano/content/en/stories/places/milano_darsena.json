@@ -27,6 +27,11 @@
       "en": "Hey, look at this. It's the same shape as the mark in that case."
     },
     {
+      "who": "choice",
+      "ja": "はい、これはきみの。",
+      "en": "Here, this is yours."
+    },
+    {
       "who": "narrator",
       "ja": "ティノはピックを指先でつまみ、弦を一本だけ弾いた。音は、水の上を渡っていった。",
       "en": "Tino held the pick in his fingertips and played just one string. The sound went out across the water."
@@ -40,6 +45,11 @@
       "who": "heroine",
       "ja": "一音目、聴けてよかった",
       "en": "I'm so glad we got to hear that first note."
+    },
+    {
+      "who": "choice",
+      "ja": "もう少し持っておくね。",
+      "en": "I'll keep it a little longer."
     },
     {
       "who": "narrator",

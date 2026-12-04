@@ -435,7 +435,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 # speaker: eg_cairo_fanous_seller
 ファヌースって言葉は、ギリシアの「ランタン」から来たそうだ。遠くから来た言葉だよ。あんたたちみたいに
 -> eg_cairo_khan_fanous_glow ->
-* [This small one. # option: small # translation: この小さいのを。]
+* [この小さいのを。 # option: small]
     # money: -250
     # item: eg_cairo_fanous
     # speaker: narrator
@@ -445,7 +445,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
     色ガラスの模様が、屋台の板壁と、彼女の頬にまで広がった。
     # speaker: eg_cairo_fanous_seller
     電池だから、火は使わない。どこで灯しても大丈夫だ
-* [The colorful one. # option: colorful # translation: 色のきれいなのを。]
+* [色のきれいなのを。 # option: colorful]
     # money: -250
     # item: eg_cairo_fanous
     # speaker: narrator
@@ -460,7 +460,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
     # speaker: heroine
     # emotion: smile
     同じ色だ。……小さいのに、ちゃんと全部ある
-* [Just looking. # option: just_looking # translation: 見ているだけです。]
+* [見ているだけです。 # option: just_looking]
     # speaker: eg_cairo_fanous_seller
     見るだけでも、灯してあげるよ
     # speaker: narrator
@@ -553,19 +553,19 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
 # cutin: name
 # local_word: eg_cairo_word_karkade
 カリームです。お茶も、カルカデもあります。ご注文は
-* [Shai, please. # option: shai # translation: シャイ（お茶）をください。]
+* [シャイ（お茶）をください。 # option: shai]
     # money: -150
     # speaker: narrator
     # local_word: eg_cairo_word_shai
     細いグラスのお茶が二つ来た。グラスの向こうの路地が、少し赤く見える。
-* [Ahwa, please. # option: ahwa # translation: アフワ（コーヒー）をください。]
+* [アフワ（コーヒー）をください。 # option: ahwa]
     # money: -150
     # speaker: narrator
     小さなカップのコーヒーが二つ来た。
     # speaker: heroine
     # emotion: smile
     お店の名前を注文したみたいで、ちょっと楽しい
-* [Karkade, please. # option: karkade # translation: カルカデをください。]
+* [カルカデをください。 # option: karkade]
     # money: -150
     # speaker: narrator
     赤いカルカデが二つ来た。
@@ -574,7 +574,7 @@ wrong: このカフェに集まったのは、王族や船乗りではなく、�
         # emotion: shy
         お城の坂の下で飲んだのと、同じ色。……乾杯は、しないけど
     }
-* [Just some water, please. # option: water # translation: お水だけ、お願いします。]
+* [お水だけ、お願いします。 # option: water]
     # speaker: eg_karim
     水は、ただです。ラジオも、ただです
     # speaker: narrator

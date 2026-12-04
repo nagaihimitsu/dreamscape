@@ -76,14 +76,14 @@ INCLUDE modules.ink
 # speaker: gt_delhi_immigration_officer
 # voice: gt_delhi_arrive_hands_delhi_immigration_officer_001
 入国の目的は？
-* [Sightseeing. Delhi, Agra, Jaipur. # option: say_the_route # translation: 観光です。デリー、アーグラ、ジャイプール。]
+* [観光です。デリー、アーグラ、ジャイプール。 # option: say_the_route]
     # speaker: narrator
     係官はうなずき、何も聞き返さずにパスポートを返した。
     # speaker: heroine
     # reaction: heroine,exasperated,sweat
     # voice: gt_delhi_arrive_hands_007
     一行で通った……。わたし、答えを三通りも練習してきたのに
-* [To see the Taj Mahal. # option: say_the_taj # translation: タージ・マハルを見に。]
+* [タージ・マハルを見に。 # option: say_the_taj]
     # rel: affection +1
     # speaker: gt_delhi_immigration_officer
     # voice: gt_delhi_arrive_hands_delhi_immigration_officer_002
@@ -92,7 +92,7 @@ INCLUDE modules.ink
     # reaction: heroine,shy,sweat
     # voice: gt_delhi_arrive_hands_008
     ですよね！　……あ、すみません。今のは、わたしの番じゃなかった
-* [I don't know yet. That's why I came. # option: say_not_yet # translation: まだ分かりません。だから来ました。]
+* [まだ分かりません。だから来ました。 # option: say_not_yet]
     # rel: spark +1
     # speaker: narrator
     係官は顔を上げ、こちらを少し眺めてから、パスポートを返した。

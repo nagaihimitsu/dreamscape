@@ -177,7 +177,7 @@ wrong: 原石に触れたり病床上で回転展示したりする説明はな�
 
 // ピックを持っているとき（渡す・一音を頼む・持っておく）。
 === castello_pick_with_pick ===
-* [Would this pick fit your hand? # option: give # translation: このピック、手に合いそう？]
+* [このピック、手に合いそう？ # option: give]
     # give: blue_pick milano_tino
     # speaker: narrator
     ティノはピックを受け取り、弦を一本だけ弾いた。
@@ -189,7 +189,7 @@ wrong: 原石に触れたり病床上で回転展示したりする説明はな�
     最初に鳴らしたのが一音なの、いいね
     -> END
 
-* [Could you play one note with this? # option: ask # translation: これで一音弾いてくれる？]
+* [これで一音弾いてくれる？ # option: ask]
     # give: blue_pick milano_tino
     # speaker: milano_tino
     曲じゃなくて一音なら、外しようがないね
@@ -201,7 +201,7 @@ wrong: 原石に触れたり病床上で回転展示したりする説明はな�
     ピックは、そのままティノの指に残った。
     -> END
 
-* [I'll hold on to it for now. # option: keep # translation: 今は自分で持っておくよ。]
+* [今は自分で持っておくよ。 # option: keep]
     # speaker: narrator
     彼女はケースの青い跡に落ちた葉を払い、ティノに目で挨拶した。ピックは、まだ手元にある。
     # speaker: heroine
@@ -210,7 +210,7 @@ wrong: 原石に触れたり病床上で回転展示したりする説明はな�
 
 // ピックを持っていないとき（聴く・尋ねる・通り過ぎる）。どれも、後でダルセナで渡せるようにフラグを立てる。
 === castello_pick_without_pick ===
-* [Can I listen for a while? # option: listen # translation: しばらく聴いていてもいい？]
+* [しばらく聴いていてもいい？ # option: listen]
     # set: milano_tino_needs_pick
     # speaker: narrator
     少年は同じ和音を三回弾いた。三回目だけ、壁からの返事が少し遅れた。
@@ -220,7 +220,7 @@ wrong: 原石に触れたり病床上で回転展示したりする説明はな�
     聞こえた。……壁が相棒なんだね
     -> END
 
-* [Did something use to sit in that case? # option: wonder # translation: そのケース、何か入ってたの？]
+* [そのケース、何か入ってたの？ # option: wonder]
     # set: milano_tino_needs_pick
     # speaker: milano_tino
     青いピック。ドゥオモの前で弾いてる人にもらったんだけど、どこかに落とした。親指でも弾けるし
@@ -230,7 +230,7 @@ wrong: 原石に触れたり病床上で回転展示したりする説明はな�
     ……そっか。見かけたら、覚えておくね
     -> END
 
-* [Let's not interrupt him. # option: pass # translation: 邪魔しないでおこう。]
+* [邪魔しないでおこう。 # option: pass]
     # set: milano_tino_needs_pick
     # speaker: narrator
     二人は中庭の反対側を回った。背中のほうで、和音が一つ、壁に当たって返ってきた。
