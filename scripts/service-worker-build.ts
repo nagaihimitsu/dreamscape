@@ -8,7 +8,7 @@ import { JOURNEYS_LIST_FILE, OFFLINE_LIST_FILE } from "../src/offline/list.ts";
 import { entryScript } from "./dist-guard.ts";
 import { readJourneyFiles } from "./journey-files.ts";
 import { catalogJourneys, playableJourneys } from "./journey-parts-build.ts";
-import { builtFile, offlineLists, releaseNumber, withOfflineLists, type BuiltFile } from "./offline-list-build.ts";
+import { builtFile, journeysMediaVersion, offlineLists, releaseNumber, withOfflineLists, type BuiltFile } from "./offline-list-build.ts";
 
 export { entryScript };
 
@@ -19,9 +19,9 @@ const SOURCE = "src/sw/service-worker.ts";
 /**
  * The versions of the worker's caches (src/sw/cache-rules.ts cacheNames): a hash of the path and content (its
  * SHA-256, in hex) of every file of `files` its rule keeps, per cache. The build gives the engine's files (the worker's
- * own versions) and, apart, the journeys' (the media version the list of the journeys names: 編パック計画の段階2d). A
- * build that changes no picture or sound keeps the media version, so a player's cached pictures and sounds stay; any
- * change of one makes the worker drop them and fetch them anew.
+ * own versions); the journeys' media version, which the list of the journeys names (編パック計画の段階2d), comes from
+ * their lists (scripts/offline-list-build.ts journeysMediaVersion). A build that changes no picture or sound keeps the
+ * media version, so a player's cached pictures and sounds stay; any change of one makes the worker drop them and fetch them anew.
  */
 export function cacheVersions(files: readonly Pick<BuiltFile, "path" | "sha256">[]): { code: string; media: string } {
   const hashes = { code: createHash("sha256"), media: createHash("sha256") };
@@ -69,7 +69,7 @@ export function serviceWorkerPlugin(): Plugin {
       const versions = cacheVersions(files.filter((file) => engine.has(file.path)));
       for (const { path: file, text } of Object.values(lists.journeys)) writeFileSync(path.join(outDir, file), text);
       const journeysFile = path.join(outDir, JOURNEYS_LIST_FILE);
-      const journeysMedia = cacheVersions(files.filter((file) => !engine.has(file.path))).media;
+      const journeysMedia = journeysMediaVersion(Object.values(lists.journeys).flatMap(({ list }) => [...list.files, ...list.shared]));
       writeFileSync(journeysFile, withOfflineLists(readFileSync(journeysFile, "utf8"), lists, journeysMedia));
       writeFileSync(path.join(outDir, OFFLINE_LIST_FILE), `${JSON.stringify(lists.engine)}\n`);
       const output = await build({

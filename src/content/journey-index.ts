@@ -1,5 +1,5 @@
 import { addEnglishText, localizeContent } from "../i18n";
-import type { JourneyIndex } from "./journey-catalog";
+import { readableJourneys, type JourneyIndex } from "./journey-catalog";
 import { JOURNEY_INDEX_FILE } from "./pack-paths";
 
 declare global {
@@ -30,7 +30,7 @@ async function readJourneyIndex(): Promise<JourneyIndex> {
     // index.html's fetch did not come (a connection lost as the page opened): once more.
     data = await fetchIndex();
   }
-  const index = data as JourneyIndex;
+  const index = readableJourneys(data as JourneyIndex);
   addEnglishText(index.englishText);
   return localizeContent(index);
 }

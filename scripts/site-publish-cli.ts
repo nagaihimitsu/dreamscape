@@ -1,21 +1,25 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { Writable } from "node:stream";
+import { Readable, Writable } from "node:stream";
 import { setTimeout as sleep } from "node:timers/promises";
 import { Client, FTPError } from "basic-ftp";
 import { errorText } from "./cli-error.ts";
 import { builtFile, sha256Hex, type BuiltFile } from "./offline-list-build.ts";
 import {
-  describePlan, EXPECTED_TYPES, megabytes, ownServerSettings, PUBLISH_SETTINGS_FILE, publishPlan, publishRelease, publishSettings, SERVER_SETTINGS_FILE,
-  typeSamples, type PublishPlan, type PublishSettings,
+  describePlan, EXPECTED_TYPES, journeyPublishPlan, megabytes, ownServerSettings, PUBLISH_SETTINGS_FILE, publishPlan, publishRelease, publishSettings,
+  SERVER_SETTINGS_FILE, typeSamples, type JourneyPublishPlan, type PublishPlan, type PublishSettings,
 } from "./site-publish.ts";
-import { OFFLINE_LIST_FILE, readEngineList, readSiteLists, type ListProblem, type SiteLists } from "../src/offline/list.ts";
+import { packJourney } from "./journey-pack-build.ts";
+import { JOURNEYS_LIST_FILE, OFFLINE_LIST_FILE, readEngineList, readSiteLists, type ListProblem, type SiteLists } from "../src/offline/list.ts";
 
-// npm run site:publish [-- --dry-run] [-- --no-build] [-- --all]
+// npm run site:publish [-- --journey <journeyId>] [-- --dry-run] [-- --no-build] [-- --all]
 // Builds the game (npm run build, with a new DREAMSCAPE_RELEASE) and uploads it to the rental server by FTPS: only the
 // files that differ from the server's build, the page, the list and the worker last, then removes the files the new
 // build no longer has. The settings are in site-publish.env (site-publish.example.env). The rules: scripts/site-publish.ts.
+//   --journey   publishes that journey alone (編パック計画の段階2e): makes its pack (npm run journey:pack: the checks, the
+//               build and its tests), uploads its files and the list of the journeys, and leaves the game and the other
+//               journeys as the server has them; only while the build's game is the server's, byte for byte
 //   --dry-run   reads the server's build and prints what a publish of the present dist/ would do; changes nothing
 //   --no-build  uploads the present dist/ (from an earlier site:publish that stopped while uploading)
 //   --all       uploads every file, whatever the server's lists say (when files on the server were changed by hand)
@@ -174,22 +178,11 @@ function build(release: number): void {
   if (result.status !== 0) throw new Error("ビルドが止まりました。上のメッセージを見て直してください（サーバーには何も上げていません）。");
 }
 
-/** Uploads the plan: the server's settings file, the new and changed files, the last files, then removes the old ones. */
-async function upload(session: Session, settings: PublishSettings, plan: PublishPlan): Promise<void> {
-  const sent = [...plan.upload, ...plan.last];
+/** Uploads files of dist/ in their order, with the progress every 100 files. */
+async function sendFiles(session: Session, settings: PublishSettings, sent: readonly BuiltFile[]): Promise<void> {
   const total = sent.reduce((sum, file) => sum + file.bytes, 0);
   let done = 0;
   let bytes = 0;
-  if (settings.serverSettings) {
-    // A .htaccess the game did not write (the site's own, e.g. the control panel's HTTPS redirect) stays as it is.
-    const present = await serverText(session, settings, SERVER_SETTINGS_FILE, `${SERVER_SETTINGS_FILE} を確かめること`);
-    if (present === undefined || ownServerSettings(present))
-      await session.run(`${SERVER_SETTINGS_FILE} を上げること`, async (client) => {
-        await session.folder(client, settings.directory);
-        await client.uploadFrom(SERVER_SETTINGS_SOURCE, remotePath(settings, SERVER_SETTINGS_FILE));
-      });
-    else console.log(`注意: ${settings.directory} にサイトの ${SERVER_SETTINGS_FILE} があるので、変えずに残します（ゲームの設定 scripts/site.htaccess は入れていません）。`);
-  }
   for (const file of sent) {
     const target = remotePath(settings, file.path);
     await session.run(`${file.path} を上げること`, async (client) => {
@@ -200,25 +193,56 @@ async function upload(session: Session, settings: PublishSettings, plan: Publish
     bytes += file.bytes;
     if (done % 100 === 0 || done === sent.length) console.log(`  上げました ${done}/${sent.length}（${megabytes(bytes)} / ${megabytes(total)}）`);
   }
-  for (const [index, file] of plan.remove.entries()) {
+}
+
+/** Removes files of the server's folder, with the progress every 100 files. */
+async function removeFiles(session: Session, settings: PublishSettings, files: readonly string[]): Promise<void> {
+  for (const [index, file] of files.entries()) {
     await session.run(`${file} を消すこと`, (client) => client.remove(remotePath(settings, file), true));
-    if ((index + 1) % 100 === 0 || index + 1 === plan.remove.length) console.log(`  消しました ${index + 1}/${plan.remove.length}`);
+    if ((index + 1) % 100 === 0 || index + 1 === files.length) console.log(`  消しました ${index + 1}/${files.length}`);
   }
+}
+
+/** Uploads the plan: the server's settings file, the new and changed files, the last files, then removes the old ones. */
+async function upload(session: Session, settings: PublishSettings, plan: PublishPlan): Promise<void> {
+  if (settings.serverSettings) {
+    // A .htaccess the game did not write (the site's own, e.g. the control panel's HTTPS redirect) stays as it is.
+    const present = await serverText(session, settings, SERVER_SETTINGS_FILE, `${SERVER_SETTINGS_FILE} を確かめること`);
+    if (present === undefined || ownServerSettings(present))
+      await session.run(`${SERVER_SETTINGS_FILE} を上げること`, async (client) => {
+        await session.folder(client, settings.directory);
+        await client.uploadFrom(SERVER_SETTINGS_SOURCE, remotePath(settings, SERVER_SETTINGS_FILE));
+      });
+    else console.log(`注意: ${settings.directory} にサイトの ${SERVER_SETTINGS_FILE} があるので、変えずに残します（ゲームの設定 scripts/site.htaccess は入れていません）。`);
+  }
+  await sendFiles(session, settings, [...plan.upload, ...plan.last]);
+  await removeFiles(session, settings, plan.remove);
+}
+
+/** Uploads a publish of one journey: its new and changed files, then the new list of the journeys, then removes its old files. */
+async function uploadJourney(session: Session, settings: PublishSettings, plan: JourneyPublishPlan): Promise<void> {
+  await sendFiles(session, settings, plan.upload);
+  await session.run(`${JOURNEYS_LIST_FILE} を上げること`, async (client) => {
+    const target = remotePath(settings, JOURNEYS_LIST_FILE);
+    await session.folder(client, path.posix.dirname(target));
+    await client.uploadFrom(Readable.from([Buffer.from(plan.index)]), target);
+  });
+  console.log(`  上げました ${JOURNEYS_LIST_FILE}`);
+  await removeFiles(session, settings, plan.remove);
 }
 
 /**
  * Asks the published site, as a browser would, for the new list and one file of each kind: whether the address answers
  * over HTTPS with this build, and with the types the game needs. Prints what to fix; the publish itself is done.
  */
-async function checkSite(siteUrl: string, lists: SiteLists, paths: readonly string[]): Promise<void> {
+async function checkSite(siteUrl: string, latest: { file: string; current: (answer: unknown) => boolean }, paths: readonly string[]): Promise<void> {
   console.log(`\n公開したサイト（${siteUrl}）を確かめます…`);
   const problems: string[] = [];
   try {
-    const response = await fetch(new URL(`${OFFLINE_LIST_FILE}?publish-check=${lists.list.build}`, siteUrl), { cache: "no-store" });
-    const answer = response.ok ? readEngineList(await response.json()) : undefined;
-    if (!response.ok) problems.push(`${OFFLINE_LIST_FILE} が開けません（${response.status}）。SITE_URL と SITE_FTP_DIR が同じ場所か確かめてください。`);
-    else if (typeof answer === "string" || answer?.build !== lists.engine)
-      problems.push(`サイトが今上げた版を返していません（${OFFLINE_LIST_FILE} が前のまま）。サーバーのキャッシュなら少し待って開き直してください。`);
+    const response = await fetch(new URL(`${latest.file}?publish-check=${Date.now()}`, siteUrl), { cache: "no-store" });
+    if (!response.ok) problems.push(`${latest.file} が開けません（${response.status}）。SITE_URL と SITE_FTP_DIR が同じ場所か確かめてください。`);
+    else if (!latest.current(await response.json()))
+      problems.push(`サイトが今上げた版を返していません（${latest.file} が前のまま）。サーバーのキャッシュなら少し待って開き直してください。`);
     for (const sample of typeSamples(paths)) {
       const extension = Object.keys(EXPECTED_TYPES).find((kind) => sample.endsWith(kind))!;
       const file = await fetch(new URL(sample, siteUrl), { cache: "no-store" });
@@ -233,10 +257,48 @@ async function checkSite(siteUrl: string, lists: SiteLists, paths: readonly stri
   console.log(problems.length ? `直すこと:\n${problems.map((line) => `  - ${line}`).join("\n")}` : "サイトは今上げた版を、ゲームに要る種類で返しています。");
 }
 
+/**
+ * A publish of one journey (--journey): its pack made and checked (packJourney) against the server's build, then its
+ * files and the list of the journeys up (scripts/site-publish.ts journeyPublishPlan).
+ */
+async function publishJourney(session: Session, settings: PublishSettings, server: SiteLists | undefined, journeyId: string,
+  options: { dryRun: boolean; build: boolean; all: boolean }): Promise<void> {
+  if (!server) throw new Error("サーバーに公開中の版がありません。はじめては全体を公開してください（npm run site:publish）。");
+  const release = publishRelease(new Date(), server.list.release);
+  if (!options.dryRun && options.build) {
+    session.close(); // The build and the tests take minutes; a new connection follows them.
+    await packJourney(root, journeyId, release);
+  }
+  const lists = await builtLists();
+  if (!lists) throw new Error("dist/ にビルドがありません。--dry-run と --no-build を外して実行すると、パックを作ってから上げます。");
+  const serverIndex = await serverText(session, settings, JOURNEYS_LIST_FILE, `公開中の版の旅行編の一覧（${JOURNEYS_LIST_FILE}）を読むこと`);
+  if (serverIndex === undefined) throw new Error(`サーバーに ${JOURNEYS_LIST_FILE} がありません。全体を公開してください（npm run site:publish）。`);
+  const plan = journeyPublishPlan({
+    journeyId, built: builtFiles(DIST), local: lists, localIndex: JSON.parse(readFileSync(path.join(DIST, JOURNEYS_LIST_FILE), "utf8")) as Record<string, unknown>,
+    server, serverIndex: JSON.parse(serverIndex) as Record<string, unknown>, release, all: options.all,
+  });
+  const bytes = plan.upload.reduce((sum, file) => sum + file.bytes, 0) + Buffer.byteLength(plan.index);
+  console.log(`\n${journeyId} だけを公開します（ゲームの本体とほかの旅行編は、サーバーのまま）。\n` +
+    `上げるファイル: ${plan.upload.length + 1}（${megabytes(bytes)}。旅行編の一覧を含む）\n消すファイル: ${plan.remove.length}\nそのままのファイル: ${plan.unchanged}`);
+  if (options.dryRun) {
+    console.log("\n--dry-run: サーバーは何も変えていません。");
+    return;
+  }
+  await uploadJourney(session, settings, plan);
+  console.log(`\n${journeyId} を公開しました（公開の番号 ${release}）。`);
+  if (settings.siteUrl)
+    await checkSite(settings.siteUrl, { file: JOURNEYS_LIST_FILE, current: (answer) => (answer as { release?: unknown } | null)?.release === release },
+      plan.upload.map((file) => file.path));
+}
+
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
+  const journeyAt = args.indexOf("--journey");
+  const journeyId = journeyAt < 0 ? undefined : args[journeyAt + 1];
+  if (journeyAt >= 0) args.splice(journeyAt, 2);
   const unknown = args.filter((arg) => !["--dry-run", "--no-build", "--all"].includes(arg));
-  if (unknown.length) throw new Error(`使い方: npm run site:publish [-- --dry-run] [-- --no-build] [-- --all]（分からない指定: ${unknown.join(" ")}）`);
+  if (unknown.length || (journeyAt >= 0 && (!journeyId || journeyId.startsWith("-"))))
+    throw new Error(`使い方: npm run site:publish [-- --journey 旅行編ID] [-- --dry-run] [-- --no-build] [-- --all]（分からない指定: ${unknown.join(" ") || "--journey の後の旅行編ID がありません"}）`);
   const dryRun = args.includes("--dry-run");
   const settingsFile = path.join(root, PUBLISH_SETTINGS_FILE);
   const settings = publishSettings(existsSync(settingsFile) ? readFileSync(settingsFile, "utf8") : undefined, process.env);
@@ -247,6 +309,10 @@ async function main(): Promise<void> {
     const server = await serverLists(session, settings);
     const serverRelease = server?.list.release ?? 0;
     console.log(server ? `公開中の版: 公開の番号 ${serverRelease}` : "公開中の版はありません（はじめての公開。すべてのファイルを上げます）。");
+    if (journeyId !== undefined) {
+      await publishJourney(session, settings, server, journeyId, { dryRun, build: !args.includes("--no-build"), all: args.includes("--all") });
+      return;
+    }
     if (!dryRun && !args.includes("--no-build")) {
       session.close(); // The build takes minutes; a new connection follows it.
       build(publishRelease(new Date(), serverRelease));
@@ -265,7 +331,13 @@ async function main(): Promise<void> {
     }
     await upload(session, settings, plan);
     console.log(`\n公開しました（公開の番号 ${release}）。`);
-    if (settings.siteUrl) await checkSite(settings.siteUrl, lists, built.map((file) => file.path));
+    if (settings.siteUrl) {
+      const current = (answer: unknown) => {
+        const list = readEngineList(answer);
+        return typeof list !== "string" && list.build === lists.engine;
+      };
+      await checkSite(settings.siteUrl, { file: OFFLINE_LIST_FILE, current }, built.map((file) => file.path));
+    }
   } finally {
     session.close();
   }

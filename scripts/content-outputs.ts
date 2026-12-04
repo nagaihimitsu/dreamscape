@@ -27,6 +27,7 @@ import { miniGameUseListSchema } from "../src/minigames/uses";
 import { sceneAudioSchema } from "../src/content/scene-audio";
 import { musicDataSchema } from "../src/content/music";
 import { ambienceDataSchema } from "../src/content/ambience";
+import { audioLayersSchema } from "../src/content/audio-layers";
 import type { GENERATED_FILE_RULES } from "../src/content/catalog-rules";
 
 // The outputs of content:build, written after the content was validated:
@@ -128,6 +129,9 @@ export function writeContentOutputs(
     "music.json": gameForm(musicDataSchema, validated.music ?? NO_MUSIC, "music.json"),
     // The ambience: every track's volume and credit, and each journey's places' own (src/audio/ambience.ts).
     "ambience.json": gameForm(ambienceDataSchema, validated.ambience ?? NO_AMBIENCE, "ambience.json"),
+    // Which layer gives each sound, track and ambience track, and each journey's voices (Debug's 音と演出の見本 only): each
+    // journey's pack brings its own, so that the game's files name no journey (編パック計画の段階2e).
+    "audio-layers.json": gameForm(audioLayersSchema, validated.audioLayers ?? { schemaVersion: 1, layers: [] }, "audio-layers.json"),
   };
   writeFileSync(path.join(directory, "tours.json"), `${JSON.stringify(partFiles["tours.json"], null, 2)}\n`);
   writeFileSync(path.join(directory, "stories.json"), `${JSON.stringify(validated.stories, null, 2)}\n`);
@@ -151,8 +155,8 @@ export function writeContentOutputs(
   // The music and the ambience of every journey, for the tools, the tests and Debug's 音と演出の見本 (the game reads each journey's from its part).
   writeFileSync(path.join(root, MUSIC_FILE), `${JSON.stringify(partFiles["music.json"], null, 2)}\n`);
   writeFileSync(path.join(root, AMBIENCE_FILE), `${JSON.stringify(partFiles["ambience.json"], null, 2)}\n`);
-  // The audio by layer (src/dev/EffectsRoom.tsx imports the file, so it is written even with no audio).
-  writeFileSync(path.join(root, AUDIO_LAYERS_FILE), `${JSON.stringify(validated.audioLayers ?? { schemaVersion: 1, layers: [] }, null, 2)}\n`);
+  // The audio by layer, every journey together, for the tools and the tests (Debug reads each journey's from its part).
+  writeFileSync(path.join(root, AUDIO_LAYERS_FILE), `${JSON.stringify(partFiles["audio-layers.json"], null, 2)}\n`);
   writeFileSync(path.join(root, SCENE_AUDIO_FILE), `${JSON.stringify(validated.sceneAudio ?? { schemaVersion: 1, stories: {} }, null, 2)}\n`);
   // The game imports the validated, merged catalogs only from this mirror.
   // The catalogs the game reads at its start come in their schemas' form (content-validation.ts, game-forms.ts).
@@ -237,8 +241,6 @@ export type JourneyPart = {
    * The shared part holds each whole but for the journeys' parts (every list and record, empty when the core layer gives none of it).
    */
   catalogs: Record<string, unknown>;
-  /** The shared part only: the journeys' IDs in layer order (the development server and the unit tests add every part in it). */
-  journeyOrder?: string[];
 };
 /** Where the game's journey parts are: `<journeyId>.json` each (production builds load each when its journey opens). */
 export const JOURNEY_PARTS_DIRECTORY = `${GENERATED_DIRECTORY}/journey-parts`;
@@ -264,7 +266,6 @@ export function journeyParts(
       cities: {}, settings: {}, catalogs: {} });
   const shared = part(CORE_LAYER, "dreamscape-core-part");
   const journeys = new Map(sources.layers.filter((layer) => layer.type === "journey").map((layer) => [layer.id, part(layer.id)]));
-  shared.journeyOrder = [...journeys.keys()];
   const of = (layer: string) => journeys.get(layer) ?? shared;
   const storyLayer = new Map(sources.storyFiles.map((story) => [story.id, story.layer]));
   for (const [id, compiled] of Object.entries(stories)) of(storyLayer.get(id) ?? CORE_LAYER).stories[id] = compiled;
@@ -368,6 +369,7 @@ export function journeyParts(
     "sound-volumes.json": { item: () => unplaced("sound-volumes.json", "an item"), key: (_name, key) => [soundLayers.get(key) ?? unplaced("sound-volumes.json", key)] },
     "music.json": audioOwners("music.json", "presentation/music.json"),
     "ambience.json": audioOwners("ambience.json", "presentation/ambience.json"),
+    "audio-layers.json": { item: (_name, _index, item) => String(field(item, "id")), key: () => unplaced("audio-layers.json", "a key") },
   };
   for (const [name, value] of Object.entries(extras.files ?? {}) as [PartFile, unknown][]) {
     const split = splitValue(value, partRule(name)!, fileOwners[name]);

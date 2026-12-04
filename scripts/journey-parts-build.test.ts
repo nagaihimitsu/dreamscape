@@ -6,7 +6,8 @@ import { describe, expect, it } from "vitest";
 import { LAST_JOURNEY_KEY, readLastJourney, readRecentJourneys, RECENT_JOURNEYS_KEY, titleJourneyId } from "../src/app/last-journey";
 import { KEPT_JOURNEYS_KEY, readKeptJourneys } from "../src/offline/kept-journeys";
 import { journeyPackFiles, journeyPackPreloadScript, journeySaveKeys, packFileName } from "./journey-parts-build";
-import { JOURNEY_INDEX_FILE, PACK_PATH, packPath } from "../src/content/pack-paths";
+import { JOURNEY_INDEX_FILE, PACK_FORMAT, PACK_PATH, packPath } from "../src/content/pack-paths";
+import { readableJourneys, type JourneyIndex } from "../src/content/journey-catalog";
 import { SAVE_KEY } from "../src/persistence/keys";
 import { fnvHash } from "../src/content/fingerprint";
 import { journeyPhysicalKey } from "../src/persistence/journey-storage";
@@ -23,6 +24,8 @@ const journeys = [
 // Every journey has a pack, the preparing one too (Debug opens it); only the playable ones are fetched ahead.
 const packs = { milano: "pack-1111111111111111.json", golden_triangle: "pack-2222222222222222.json", uzbekistan: "pack-3333333333333333.json", jaipur: "pack-4444444444444444.json" };
 const playable = ["milano", "golden_triangle", "jaipur"];
+/** The form of each of `files`' packs: this game's (src/content/pack-paths.ts PACK_FORMAT). */
+const formatsOf = (files: Readonly<Record<string, string>>) => Object.fromEntries(Object.keys(files).map((id) => [id, PACK_FORMAT]));
 const packHref = (journeyId: string) => `./${packPath(journeyId, packs[journeyId as keyof typeof packs])}`;
 
 type Stored = Partial<Record<string, string | null>>;
@@ -35,7 +38,7 @@ const storageOf = (stored: Stored | "refusing") => ({
 
 type Link = { rel: string; as: string; href: string; crossOrigin: string | null };
 /** The links the script adds for this storage and network, once the list (`index`, else a failed fetch) is in; and what it fetched. */
-async function preloads(stored: Stored | "refusing", online: boolean, index: unknown = { schemaVersion: 1, journeys, packs }): Promise<Link[]> {
+async function preloads(stored: Stored | "refusing", online: boolean, index: unknown = { schemaVersion: 1, journeys, packs, formats: formatsOf(packs) }): Promise<Link[]> {
   const added: Link[] = [];
   const fetched: string[] = [];
   const page = {
@@ -110,10 +113,25 @@ describe("journey part preload", () => {
   it("fetches nothing more when the list does not come or names no playable journey with a pack", async () => {
     const saved = { [LAST_JOURNEY_KEY]: "milano", ...savesOf(playable, 1) };
     expect(await preloads(saved, true, null)).toEqual([]);
-    expect(await preloads(saved, true, { schemaVersion: 1, journeys, packs: { uzbekistan: packs.uzbekistan } })).toEqual([]);
+    expect(await preloads(saved, true, { schemaVersion: 1, journeys, packs: { uzbekistan: packs.uzbekistan }, formats: formatsOf(packs) })).toEqual([]);
     // The first playable journey with a pack stands in for one without.
-    expect((await preloads({ [LAST_JOURNEY_KEY]: "milano", ...savesOf(playable, 1) }, true, { schemaVersion: 1, journeys, packs: { jaipur: packs.jaipur } }))
+    const jaipurOnly = { jaipur: packs.jaipur };
+    expect((await preloads({ [LAST_JOURNEY_KEY]: "milano", ...savesOf(playable, 1) }, true, { schemaVersion: 1, journeys, packs: jaipurOnly, formats: formatsOf(jaipurOnly) }))
       .map((link) => link.href)).toEqual([packHref("jaipur")]);
+  });
+
+  it("takes a pack of another form than the game reads for none, as the game does (readableJourneys)", async () => {
+    const saved = { [LAST_JOURNEY_KEY]: "milano", ...savesOf(playable, 1) };
+    const index = { schemaVersion: 1, journeys, packs, formats: { ...formatsOf(packs), milano: PACK_FORMAT + 1 } };
+    expect((await preloads(saved, true, index)).map((link) => link.href)).toEqual([packHref("golden_triangle")]);
+    expect((await preloads(saved, true, { schemaVersion: 1, journeys, packs })).map((link) => link.href)).toEqual([]);
+    // The game: that journey counts as one players cannot open yet, and none of its files is named.
+    const read = readableJourneys({ ...index, english: { milano: "english-1111111111111111.json" }, credits: { milano: "credits-1111111111111111.json", jaipur: "credits-4444444444444444.json" },
+      titleMusic: { milano: { id: "title", volume: 1 } } } as unknown as JourneyIndex);
+    expect(read.journeys.map((journey) => [journey.id, journey.status])).toEqual([["milano", "preparing"], ["golden_triangle", "available"], ["uzbekistan", "preparing"], ["jaipur", "available"]]);
+    expect([Object.keys(read.packs), read.english, Object.keys(read.credits!), read.titleMusic]).toEqual([["golden_triangle", "uzbekistan", "jaipur"], {}, ["jaipur"], {}]);
+    const same = { ...index, formats: formatsOf(packs) } as unknown as JourneyIndex;
+    expect(readableJourneys(same)).toBe(same);
   });
 
   it("names a pack after its content, as the service worker's rule for a file that never changes reads it", () => {
@@ -146,11 +164,12 @@ describe("journey part preload", () => {
       write("src/content/generated/music.json", { tracks: [{ id: "shared_title", volume: 0.5 }, { id: "jaipur_title", volume: 0.8 }],
         root: { title: "shared_title" }, journeys: { jaipur: { title: "jaipur_title" } } });
       const files = new Map(journeyPackFiles(root).map((file) => [file.fileName, file.source]));
-      const index = JSON.parse(files.get(JOURNEY_INDEX_FILE)!) as { packs: Record<string, string>; english: Record<string, string>;
+      const index = JSON.parse(files.get(JOURNEY_INDEX_FILE)!) as { packs: Record<string, string>; formats: unknown; english: Record<string, string>;
         credits: Record<string, string>; titleMusic: unknown; englishText: unknown };
       const read = (journeyId: string, file: string) => JSON.parse(files.get(packPath(journeyId, file))!) as unknown;
       // The catalog's order; a journey without a part (kyoto) has no pack.
       expect(Object.keys(index.packs)).toEqual(["milano", "jaipur"]);
+      expect(index.formats).toEqual({ milano: PACK_FORMAT, jaipur: PACK_FORMAT });
       expect(read("milano", index.packs.milano)).toEqual({ journeyId: "milano", place: "ドゥオーモ" });
       expect(index.packs.milano).toBe(packFileName(files.get(packPath("milano", index.packs.milano))!));
       // Only a journey with English has its English: its stories, and the English of its pack's texts.

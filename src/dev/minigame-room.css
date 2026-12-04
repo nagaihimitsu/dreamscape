@@ -19,7 +19,6 @@
   font-size: var(--ds-text-note);
 }
 .minigame-room-note { padding: var(--ds-space-2) var(--ds-space-3); border: var(--ds-edge-thin) solid var(--ds-line); border-radius: var(--ds-radius-control); background: var(--ds-surface); }
-.minigame-room p.minigame-room-off { padding: var(--ds-space-2) var(--ds-space-2); border-radius: var(--ds-radius-control); background: var(--ds-smoke); }
 .minigame-room-game { margin-top: var(--ds-space-4); padding: var(--ds-space-3); border: var(--ds-edge-thin) solid var(--ds-line); border-radius: var(--ds-radius-control); background: var(--ds-surface); }
 .minigame-room-id { color: var(--ds-ink-muted, inherit); font-size: var(--ds-text-note); font-weight: var(--ds-weight-regular); }
 .minigame-room-facts { display: grid; grid-template-columns: max-content 1fr; gap: var(--ds-space-1) var(--ds-space-2); margin: var(--ds-space-2) 0 0; font-size: var(--ds-text-note); }

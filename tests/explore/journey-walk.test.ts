@@ -27,7 +27,8 @@
 // asserted: it shows content that normal play cannot reach (e.g. most Milano place encounters,
 // ideas2 [WP06a]) without failing.
 // `npm test`, `npm run verify` and `npm run test:walk`: the fixed run. DREAMSCAPE_WALK_SEEDS (comma-separated) and
-// DREAMSCAPE_WALK_STEPS (steps per seed) widen it.
+// DREAMSCAPE_WALK_STEPS (steps per seed) widen it. DREAMSCAPE_JOURNEYS (journey IDs, comma-separated) walks only those
+// journeys (`npm run journey:pack` walks the journey it packs: scripts/journey-pack.ts).
 import { screenFor } from "../../src/domain/screen";
 import { itemHeldIn } from "../../src/domain/item-cities";
 import { usableMoney } from "../../src/domain/reservations";
@@ -44,6 +45,7 @@ import {
 import { encounters } from "../../src/content/encounters";
 import { journeys } from "../../src/content/journeys";
 import { cityStart } from "../../src/dev/scenario-builders";
+import { onlyJourneys } from "../../scripts/journey-pack";
 import { getActiveBattleContent } from "../../src/domain/battle";
 import { storyBattlesForCity } from "../../src/domain/chapter";
 import { getRoundTripCity, isJourneyComplete } from "../../src/domain/city-travel";
@@ -77,7 +79,7 @@ function random(seed: number): () => number {
   };
 }
 
-const playable = journeys.filter((journey) => journey.status === "available");
+const playable = onlyJourneys(journeys.filter((journey) => journey.status === "available"));
 type Start = { journeyId: string; label: string; build: () => GameState };
 // The title (createGame + startCityArrival, as useGameSession.begin) and the start of every later
 // city, made with the real game functions (src/dev/scenario-builders.ts).

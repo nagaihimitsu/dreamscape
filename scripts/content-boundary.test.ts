@@ -27,15 +27,21 @@ function codeFiles(directory: string): string[] {
   });
 }
 
-/** String literals in `text` (the source of `file`) that point into the root content/ tree or the journeys' folders. */
+/**
+ * String literals in `text` (the source of `file`; not its comment lines) that point into the root content/ tree or the
+ * journeys' folders. A path of the built site (`journeys/<journeyId>/pack-<hash>.json`: a journey's pack beside the
+ * game, scripts/journey-parts-build.ts) is not a journey's folder: only its authored folders are (content/, authoring/,
+ * scripts/, tests/).
+ */
 export function rootContentReferences(file: string, text: string): string[] {
   const within = (resolved: string, folder: string) => resolved === folder || resolved.startsWith(`${folder}${path.sep}`);
+  const code = text.split("\n").filter((line) => !/^\s*(\/\/|\/\*|\*)/u.test(line)).join("\n");
   // Each quote style is scanned separately so a stray apostrophe cannot hide a literal.
-  return literalPatterns.flatMap((pattern) => [...text.matchAll(pattern)].map((match) => match[1])).filter((literal) => {
+  return literalPatterns.flatMap((pattern) => [...code.matchAll(pattern)].map((match) => match[1])).filter((literal) => {
     const target = literal.split("?")[0];
     const resolved = target.startsWith(".")
       ? path.resolve(path.dirname(file), target)
-      : /^\/?(content(\/|$)|journeys\/[^/]+\/)/u.test(target) ? path.join(root, target) : undefined;
+      : /^\/?(content(\/|$)|journeys\/[^/]+\/(content|authoring|scripts|tests)(\/|$))/u.test(target) ? path.join(root, target) : undefined;
     return resolved !== undefined && (within(resolved, contentRoot) || within(resolved, journeysRoot));
   });
 }
@@ -57,6 +63,9 @@ describe("content boundary", () => {
       'import { journeys } from "../content/journeys";',
       'const label = "contents";',
       'const mirror = generated("journeys/catalog.json");',
+      'const pack = `journeys/${journeyId}/${file}`;',
+      'fetch("./journeys/trip/pack-0123456789abcdef.json");',
+      "// The core layer `content/` and each journey's `journeys/<journeyId>/content/`.",
     ].join("\n"))).toEqual([
       "../../content/battles/catalog.json",
       "content",
@@ -77,6 +86,44 @@ describe("content boundary", () => {
     const violations = files.flatMap((file) =>
       rootContentReferences(file, readFileSync(file, "utf8")).map((literal) => `${path.relative(root, file)}: ${literal}`));
     expect(violations).toEqual([]);
+  });
+});
+
+describe("the game's own files", () => {
+  // 編パック計画の段階2e (docs/15_JOURNEY_PACKS.md): the game's own files (what a production build serves beside the
+  // packs) hold no journey's data, so that adding, changing or removing a journey leaves them byte for byte, and a
+  // publish uploads only that journey's files and the list of the journeys. The game modules (not the tests, and not the
+  // `.all.ts` modules the development server and the unit tests use in place of the pack readers) import from
+  // src/content/generated/ only what the core layer gives alone; each journey's data comes from its pack.
+  const generated = path.join(root, "src/content/generated");
+  const CORE_ONLY = [
+    "shared-part.json", "credits.json", "title-backdrop.json", "english-core-text.json",
+    "content/romance/balance.json", "content/romance/response_profiles.json",
+  ].map((file) => path.join(generated, file));
+  const specifiers = (text: string) => [...text.matchAll(/(?:\bfrom|\bimport)\s*\(?\s*["']([^"']+)["']|import\.meta\.glob\(\s*["'`]([^"'`]+)["'`]/gu)]
+    .map((match) => match[1] ?? match[2]);
+  /** The generated files `file` imports that a journey can change. */
+  const journeyData = (file: string, text: string) => specifiers(text).filter((specifier) => specifier.startsWith(".")).map((specifier) =>
+    path.resolve(path.dirname(file), specifier)).filter((target) => target.startsWith(`${generated}${path.sep}`) && !CORE_ONLY.includes(target))
+    .map((target) => path.relative(root, target));
+
+  it("detects a game module's import of data a journey gives", () => {
+    const file = path.join(root, "src/dev/EffectsRoom.tsx");
+    expect(journeyData(file, [
+      'import a from "../content/generated/music.json";',
+      'import b from "../content/generated/content/presentation/sounds.json";',
+      'const c = import.meta.glob("../content/generated/journey-parts/*.json");',
+      'import d from "../content/generated/shared-part.json";',
+      'import { gameCatalog } from "../content/game-catalogs";',
+    ].join("\n"))).toEqual([
+      "src/content/generated/music.json", "src/content/generated/content/presentation/sounds.json", "src/content/generated/journey-parts/*.json",
+    ]);
+  });
+
+  it("keep the game modules on the core layer's generated files", () => {
+    const files = codeFiles(path.join(root, "src")).filter((file) => !testCode(file) && !file.endsWith(".all.ts"));
+    expect(files).toContain(path.join(root, "src/dev/EffectsRoom.tsx"));
+    expect(files.flatMap((file) => journeyData(file, readFileSync(file, "utf8")).map((target) => `${path.relative(root, file)}: ${target}`))).toEqual([]);
   });
 });
 

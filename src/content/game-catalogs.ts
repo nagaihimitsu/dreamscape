@@ -3,15 +3,13 @@ import { addCatalogPart, partRule } from "./catalog-rules";
 
 /**
  * The shared part of the content (content:build, scripts/content-outputs.ts journeyParts; the core layer's), which comes
- * with the game: its stories and quizzes (normally none), the catalogs the game reads through the parts, and the
- * journeys' order.
+ * with the game: its stories and quizzes (normally none) and the catalogs the game reads through the parts. It names no
+ * journey, so that adding or changing one leaves the game's own files as they are (編パック計画の段階2e).
  */
 export const sharedPart = sharedPartData as unknown as {
   journeyId: string;
   /** Each catalog and generated file of scripts/content-outputs.ts PART_CATALOGS and PART_FILES, whole but for the journeys' parts, in its schema's form. */
   catalogs: Record<string, unknown>;
-  /** The journeys' IDs in the order of their layers (the development server and the unit tests add every part in it). */
-  journeyOrder: string[];
 };
 
 /**

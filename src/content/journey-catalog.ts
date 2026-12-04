@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { contentId as id } from "./content-id";
 import { transportModeSchema } from "./transport-schemas";
+import { PACK_FORMAT } from "./pack-paths";
 
 const text = z.string().trim().min(1);
 const plannedCount = z.number().int().nonnegative();
@@ -151,6 +152,8 @@ export type JourneyCatalog = z.infer<typeof journeyCatalogSchema>;
  */
 export type JourneyIndex = JourneyCatalog & {
   packs: Record<string, string>;
+  /** The form of each journey's pack (src/content/pack-paths.ts PACK_FORMAT). Absent where the parts come with the game. */
+  formats?: Record<string, number>;
   /** The file of each journey's credits (src/content/journey-credits.ts), beside its pack. Absent where the parts come with the game. */
   credits?: Record<string, string>;
   /** The file of each journey's English (src/content/journey-part-files.ts englishLoaders), beside its pack: only a journey with English has one. */
@@ -163,6 +166,21 @@ export type JourneyIndex = JourneyCatalog & {
    */
   titleMusic?: Record<string, { id: string; volume: number }>;
 };
+/**
+ * The list as this game reads it (編パック計画の段階2e): a journey whose pack is of another form than the game reads
+ * (PACK_FORMAT; a list of another build, read while a publish is under way or by a page left open) counts as one players
+ * cannot open yet, and its files are not named, so neither the title nor Debug reads them.
+ */
+export function readableJourneys(index: JourneyIndex): JourneyIndex {
+  const other = new Set(Object.keys(index.packs).filter((journeyId) => index.formats?.[journeyId] !== PACK_FORMAT));
+  if (other.size === 0) return index;
+  const without = <T>(files: Record<string, T> | undefined) => files && Object.fromEntries(Object.entries(files).filter(([journeyId]) => !other.has(journeyId)));
+  return {
+    ...index,
+    journeys: index.journeys.map((journey) => (other.has(journey.id) ? { ...journey, status: "preparing" as const } : journey)),
+    packs: without(index.packs)!, english: without(index.english), credits: without(index.credits), titleMusic: without(index.titleMusic),
+  };
+}
 export type Journey = JourneyCatalog["journeys"][number];
 export type TitleArt = NonNullable<Journey["titleArt"]>;
 export type OpeningMovie = NonNullable<Journey["openingMovie"]>;

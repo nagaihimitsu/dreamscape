@@ -250,12 +250,13 @@ export function idWithPrefix(sources: ContentSources, prefix: string): { id: str
  * destination, travel place) starts with one of the journey's city IDs and
  * `_`; a story's file name starts with `<prefix>_` or is a city ID (one story
  * per city, e.g. `arrivals/delhi`). UNPREFIXED_ID_EXCEPTIONS lists the
- * existing exceptions. Journeys without a prefix (Milano) are not checked.
+ * existing exceptions. Journeys without a prefix (Milano) are not checked. With `journeyId`, only that journey's IDs
+ * (npm run journey:pack, which stops on them: scripts/journey-pack.ts).
  */
-export function unprefixedIds(sources: ContentSources): ContentWarning[] {
+export function unprefixedIds(sources: ContentSources, journeyId?: string): ContentWarning[] {
   const rules = new Map(sources.manifests.flatMap((manifest) => {
     const prefix = isObject(manifest.data.authoring) ? manifest.data.authoring.eventPrefix : undefined;
-    if (typeof prefix !== "string") return [];
+    if (typeof prefix !== "string" || (journeyId !== undefined && manifest.id !== journeyId)) return [];
     const cities = list(manifest.data.cities).map((city) => city.id).filter((id): id is string => typeof id === "string");
     return [[manifest.directory + path.sep, { journey: manifest.id, prefix, cities }]];
   }));
