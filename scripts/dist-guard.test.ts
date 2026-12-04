@@ -494,9 +494,9 @@ describe("Debug's code in the game's sources", () => {
   });
 
   it("shipped as Debug, imports no tests and no in-memory test fixtures", () => {
-    // src/dev/ ships as Debug's lazy chunks (not its unit tests). The dist markers tests/fixtures/ and
-    // tests/journeys/ only match source-map paths, which the build does not write, so this scan is what
-    // keeps such an import out.
+    // src/dev/ ships as Debug's lazy chunks (not its unit tests). The dist marker tests/fixtures/ only
+    // matches source-map paths, which the build does not write (and a journey's own tests/ folder has no
+    // marker), so this scan is what keeps such an import out.
     // Every file of src/dev/ and its subfolders, as productionSources() reads src/.
     const shipped = readdirSync(path.join(root, "src/dev"), { recursive: true, encoding: "utf8" })
       .map((file) => `src/dev/${file.split(path.sep).join("/")}`)

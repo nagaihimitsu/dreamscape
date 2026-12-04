@@ -92,7 +92,7 @@ export function inferContentType(file: string): ContentType | undefined {
  * catalog; it is checked as part of the merged catalog of its project.
  */
 function journeyCatalogFragment(file: string): { root: string; kind: MergedKind } | undefined {
-  const match = /^(.*)\/content\/journeys\/[^/]+\/(.+)$/u.exec(toPosix(file));
+  const match = /^(.*)\/journeys\/[^/]+\/content\/(.+)$/u.exec(toPosix(file));
   const type = match && classifyContentFile(match[2], "journey");
   return type?.type === "catalog" ? { root: match![1], kind: type.kind } : undefined;
 }

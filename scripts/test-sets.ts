@@ -5,10 +5,11 @@ import path from "node:path";
  * The unit test files, relative to the repository root. Every one of them runs
  * in `npm test`; `npm run test:quick` runs only the quick set (splitTestFiles).
  * Tests of shared code sit next to it in src/ and scripts/; the tests of one
- * journey's own content, route and tools sit in tests/journeys/<journeyId>/, so
- * a new journey's folder there is found without editing this list.
+ * journey's own content, route and tools sit in its folder's tests/
+ * (journeys/<journeyId>/tests/), so a new journey's folder is found without
+ * editing this list; those of the sample journey sit in tests/sample_trip/.
  */
-export const testFilePatterns = ["src/**/*.test.ts", "scripts/**/*.test.ts", "tests/journeys/**/*.test.ts", "tests/explore/**/*.test.ts"];
+export const testFilePatterns = ["src/**/*.test.ts", "scripts/**/*.test.ts", "journeys/*/tests/**/*.test.ts", "tests/sample_trip/**/*.test.ts", "tests/explore/**/*.test.ts"];
 
 /**
  * Long seeded explorations over every journey (tests/explore/, e.g. the random walk through

@@ -58,7 +58,7 @@ const WISH_WORD_MEANINGS = { count: "数える", luck: "運", my: "私の" };
  * Returns the fixture path of the wish's story file.
  */
 export async function addCatalogWishToContent(fixtureRoot: string, change: (wish: EncounterDefinition) => void = () => {}): Promise<string> {
-  const milano = path.join(fixtureRoot, "content/journeys/milano");
+  const milano = path.join(fixtureRoot, "journeys/milano/content");
   const catalogFile = path.join(milano, "encounters/catalog.json");
   const catalog = JSON.parse(await readFile(catalogFile, "utf8")) as { items: EncounterItem[]; encounters: EncounterDefinition[] };
   const wish = catalogWish();

@@ -36,6 +36,7 @@
 - [10 開発時の確認](docs/10_DEVELOPMENT_CHECKS.md)：変更ごとの確認、テストの組、E2E、探索テスト、Debug起動URL、CI。
 - [13 ミニゲームの仕組み](docs/13_MINIGAMES.md)：ミニゲームの仕組みと、ゲームを足す人のチェックリスト。
 - [14 デザインの決まり](docs/14_DESIGN_RULES.md)：見た目（形・色・字・数値）の決まりと、ユーザーの判断の記録。画面を変える前に読む。
+- [15 編パックとサイトの移行](docs/15_JOURNEY_PACKS.md)：旅行編を1つのフォルダで足せるようにし、サイトをレンタルサーバーへ移す計画と進み具合。
 - [08 公式資料](docs/08_REFERENCES.md)：使っている版と公式資料、史実の確かめ先。
 - [UI_RULES.md](UI_RULES.md)：画面の作り方。
 - [UI監査記録](docs/UI_AUDIT_2026_10.md)：2026年10月の画面の点検の記録。
@@ -68,7 +69,7 @@
 - [SNSの仕様](authoring/SNS_PLAN.md)：旅の記録の「SNS」の欄（出会った人の投稿・コメントとヒロインの返事）の決めた形。まだ作っていない。
 - [見本の編](authoring/templates/sample_trip/README.md)：遊べる最小の旅行編（開発・テスト専用の架空の街）。
 - [新しい旅行編のチェックリストの元](authoring/templates/journey-new-checklist.md)：`journey:new` が書く `CHECKLIST.md` の元。
-- [旅行編ごとの制作資料](authoring/journeys/README.md)：旅行編ごとの下書き・調査記録。
+- [旅行編のフォルダ](journeys/README.md)：1つの旅行編のファイル（ゲームが読むもの・下書き・調査記録・その編だけの道具とテスト）をまとめるフォルダの決まり。
 
 ## 起動
 

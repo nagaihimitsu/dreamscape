@@ -8,7 +8,7 @@ import path from "node:path";
  * journey brings the meanings only another journey defines. A word another dictionary also defines keeps its meaning.
  */
 export async function addJourneyWordMeanings(fixtureRoot: string, journeyId: string, words: Record<string, string>): Promise<void> {
-  const file = path.join(fixtureRoot, "content/journeys", journeyId, "learning/word-meanings.json");
+  const file = path.join(fixtureRoot, "journeys", journeyId, "content", "learning/word-meanings.json");
   let dictionary: { schemaVersion: number; words: Record<string, string> } = { schemaVersion: 1, words: {} };
   try {
     dictionary = JSON.parse(await readFile(file, "utf8"));

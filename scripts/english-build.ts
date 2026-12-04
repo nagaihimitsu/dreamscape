@@ -49,11 +49,11 @@ export type EnglishUnitFile = { source: string; file: string; lines: string[]; t
 export function englishUnitFiles(sources: ContentSources, layer: ContentSources["layers"][number]): EnglishUnitFile[] {
   const found: EnglishUnitFile[] = [];
   const prefix = toPosix(path.relative(sources.root, layer.directory));
-  // The data files: every JSON file of the layer outside en/ and the journey folders (the core layer's content/ has them inside).
+  // The data files: every JSON file of the layer outside en/ and public/.
   for (const [treePath, bytes] of sources.tree.files) {
     if (!bytes || !treePath.endsWith(".json") || !treePath.startsWith(`${prefix}/`)) continue;
     const relative = treePath.slice(prefix.length + 1);
-    if (relative.startsWith(`${ENGLISH_DIRECTORY}/`) || relative.startsWith("journeys/") || relative.startsWith("public/") ||
+    if (relative.startsWith(`${ENGLISH_DIRECTORY}/`) || relative.startsWith("public/") ||
       relative.split("/").some((segment) => segment.startsWith(".")) || untranslatedDataFile(relative)) continue;
     const lines = jsonUnits(JSON.parse(bytes.toString("utf8")) as unknown);
     if (lines.length) found.push({ kind: "data", source: relative, file: treePath, lines, tags: [] });

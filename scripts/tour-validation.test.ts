@@ -36,7 +36,7 @@ const travel = (extra: Partial<TravelCatalog> = {}): TravelCatalog => ({
 });
 const content = (tours: Tour[] = [tour()], patch: Partial<TourCheckContent> = {}): TourCheckContent => ({
   root,
-  tours: tours.map((item) => ({ file: path.join(root, `content/journeys/trip/tours/${item.id}.json`), layer: "trip", tour: item })),
+  tours: tours.map((item) => ({ file: path.join(root, `journeys/trip/content/tours/${item.id}.json`), layer: "trip", tour: item })),
   cities: [{ id: "tst_city", journeyId: "trip", travel: travel(), hotelPlaceId: "tst_hotel" }],
   episodes: [
     { id: "tst_fort_episode", kind: "episode", cityId: "tst_city", landmarkId: "tst_fort_lm", battleId: "tst_fort_battle" },
@@ -47,7 +47,7 @@ const content = (tours: Tour[] = [tour()], patch: Partial<TourCheckContent> = {}
   ...patch,
 });
 const notes = (input: TourCheckContent) => validateTours(input).map((warning) => warning.message);
-const shown = "content/journeys/trip/tours/tst_tour_fort.json";
+const shown = "journeys/trip/content/tours/tst_tour_fort.json";
 
 describe("tour checks of content:build (tour stage 2a)", () => {
   it("passes a tour from the hotel to the fort and back, with no warning", () => {

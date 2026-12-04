@@ -18,9 +18,9 @@ async function write(relative: string, value: unknown): Promise<void> {
   await writeFile(path.join(root, relative), JSON.stringify(value));
 }
 /** Each journey registers its cities in its own manifest. */
-const manifest = (journeyId: string) => `content/journeys/${journeyId}/manifest.json`;
+const manifest = (journeyId: string) => `journeys/${journeyId}/content/manifest.json`;
 /** Milan's folder; the fictional cities below join Milan's journey and live there too. */
-const mi = "content/journeys/milano";
+const mi = "journeys/milano/content";
 
 /**
  * Milan's transit ledger for a fictional city of Milan's journey: Milan declares its modes,
@@ -164,7 +164,7 @@ describe("multi-city content build", () => {
     await write(manifest("golden_triangle"), india);
     // The city's files stay in Milan's folder, so the ownership check stops the build first …
     await expect(buildContent(root, false)).rejects.toThrow(
-      "City file outside its journey: content/journeys/milano/cities/test_city.json (test_city is not listed in content/journeys/milano/manifest.json)");
+      "City file outside its journey: journeys/milano/content/cities/test_city.json (test_city is not listed in journeys/milano/content/manifest.json)");
     // … and the city links reject the departure to another journey on their own as well.
     const cities = [await read(`${mi}/cities/milano.json`), await read(`${mi}/cities/test_city.json`)].map((city) => citySchema.parse(city));
     expect(() => validateCityLinks(cities, readJourneyCatalog(root))).toThrow("Next city is outside the journey order: milano/test_city");
@@ -184,7 +184,7 @@ describe("multi-city content build", () => {
     const available = readJourneyManifests(root).filter((item) => item.data.status === "available");
     for (const item of available) await writeFile(item.file, JSON.stringify({ ...item.data, status: "preparing" }));
     await expect(buildContent(root, false)).rejects.toThrow(
-      'No available journey: at least one content/journeys/<journeyId>/manifest.json needs "status": "available"');
+      'No available journey: at least one journeys/<journeyId>/content/manifest.json needs "status": "available"');
   }, 60000);
 
   it("checks the city's lodging setting against the journey plan", async () => {

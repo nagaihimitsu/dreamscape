@@ -9,7 +9,7 @@ import { checkSourceDates, validateContent } from "./content-validation";
 
 const root = path.join(path.sep, "virtual", "dreamscape");
 const json = (value: unknown) => JSON.stringify(value);
-const journeyFolder = (id: string) => `content/journeys/${id}`;
+const journeyFolder = (id: string) => `journeys/${id}/content`;
 const manifest = (id: string, order: number, status: "available" | "preparing", cityId: string) => json({
   schemaVersion: 1, order, id, nameJa: "テスト編", status, cities: [{ id: cityId, nameJa: "テスト市" }],
   currency: { code: "EUR", symbol: "€", unitJa: "ユーロ", unit: "whole" }, initialBudget: 100, intercityModes: [], transportModes: [],
@@ -56,7 +56,7 @@ const badProgression = (tree: Record<string, string | null>) => {
 
 describe("validateContent on sources in memory", () => {
   it("asks for a journey folder when there is none", () => {
-    const core = Object.fromEntries(Object.entries(files()).filter(([file]) => !file.startsWith("content/journeys/")));
+    const core = Object.fromEntries(Object.entries(files()).filter(([file]) => !file.startsWith("journeys/")));
     expect(() => validateContent(load(core))).toThrow("旅行編が登録されていません");
   });
 
@@ -72,7 +72,7 @@ describe("validateContent on sources in memory", () => {
   it("rejects a reference to another journey's content, naming both files", () => {
     const tree = { ...files(), [`${journeyFolder("trip_b")}/travel/b_city-settings.json`]: json({ storyBackgroundId: "trip_a_bg" }) };
     expect(() => validateContent(load(tree))).toThrow(
-      'Reference to another layer: content/journeys/trip_b/travel/b_city-settings.json storyBackgroundId "trip_a_bg" is the background defined in content/journeys/trip_a/romance/presentation.json; a journey folder may only refer to its own content and the core layer.',
+      'Reference to another layer: journeys/trip_b/content/travel/b_city-settings.json storyBackgroundId "trip_a_bg" is the background defined in journeys/trip_a/content/romance/presentation.json; a journey folder may only refer to its own content and the core layer.',
     );
   });
 
@@ -84,7 +84,7 @@ describe("validateContent on sources in memory", () => {
       [cityFile]: json({ ...JSON.parse(city("b_city")), backdropAssetId: "trip_a_photo" }),
     };
     expect(() => validateContent(load(tree))).toThrow(
-      'Reference to another layer: content/journeys/trip_b/cities/b_city.json backdropAssetId "trip_a_photo" is the asset defined in content/journeys/trip_a/tourism/catalog.json',
+      'Reference to another layer: journeys/trip_b/content/cities/b_city.json backdropAssetId "trip_a_photo" is the asset defined in journeys/trip_a/content/tourism/catalog.json',
     );
   });
 
@@ -96,10 +96,10 @@ describe("validateContent on sources in memory", () => {
     });
     expect(() => validateContent(load(trip({ landmarks: [{ id: "trip_b_landmark", cityId: "b_city", imageAssetId: "trip_b_photo",
       observationImageAssetIds: ["trip_a_photo"] }] })))).toThrow(
-      'Reference to another layer: content/journeys/trip_b/tourism/catalog.json landmarks["trip_b_landmark"] observationImageAssetIds "trip_a_photo" is the asset defined in content/journeys/trip_a/tourism/catalog.json',
+      'Reference to another layer: journeys/trip_b/content/tourism/catalog.json landmarks["trip_b_landmark"] observationImageAssetIds "trip_a_photo" is the asset defined in journeys/trip_a/content/tourism/catalog.json',
     );
     expect(() => validateContent(load(trip({ clues: [{ id: "trip_b_clue", imageAssetId: "trip_a_photo" }] })))).toThrow(
-      'Reference to another layer: content/journeys/trip_b/tourism/catalog.json clues["trip_b_clue"] imageAssetId "trip_a_photo" is the asset defined in content/journeys/trip_a/tourism/catalog.json',
+      'Reference to another layer: journeys/trip_b/content/tourism/catalog.json clues["trip_b_clue"] imageAssetId "trip_a_photo" is the asset defined in journeys/trip_a/content/tourism/catalog.json',
     );
   });
 
@@ -117,15 +117,15 @@ describe("validateContent on sources in memory", () => {
     const tree = { ...files(), [`${journeyFolder("trip_b")}/cities/c_city.json`]: city("c_city"),
       [`${journeyFolder("trip_b")}/travel/c_city.json`]: json({ cityId: "c_city" }), [`${journeyFolder("trip_b")}/travel/c_city-settings.json`]: json({}) };
     expect(() => validateContent(load(tree)))
-      .toThrow("City file outside its journey: content/journeys/trip_b/cities/c_city.json (c_city is not listed in content/journeys/trip_b/manifest.json)");
+      .toThrow("City file outside its journey: journeys/trip_b/content/cities/c_city.json (c_city is not listed in journeys/trip_b/content/manifest.json)");
   });
 
   it("requires the manifest's city name to equal the city file's", () => {
     const file = `${journeyFolder("trip_b")}/cities/b_city.json`;
     const tree = { ...files(), [file]: json({ ...JSON.parse(city("b_city")), nameJa: "別の市" }) };
     expect(() => validateContent(load(tree))).toThrow(
-      'City name differs from the manifest: content/journeys/trip_b/manifest.json cities[0] has nameJa "テスト市", ' +
-      'content/journeys/trip_b/cities/b_city.json has "別の市"; use the same name in both files',
+      'City name differs from the manifest: journeys/trip_b/content/manifest.json cities[0] has nameJa "テスト市", ' +
+      'journeys/trip_b/content/cities/b_city.json has "別の市"; use the same name in both files',
     );
   });
 
@@ -133,7 +133,7 @@ describe("validateContent on sources in memory", () => {
     const file = `${journeyFolder("trip_a")}/cities/a_city.json`;
     const complete = { ...files(), [file]: json({ ...JSON.parse(city("a_city")), productionStatus: "complete" }) };
     expect(() => validateContent(load(complete))).toThrow(
-      'Complete city has no city finale: content/journeys/trip_a/cities/a_city.json is "complete", but no episode of ' +
+      'Complete city has no city finale: journeys/trip_a/content/cities/a_city.json is "complete", but no episode of ' +
       'progression/journey.json has "kind": "city_finale" and "cityId": "a_city"; add the finale or keep the city "prototype"',
     );
     // A finale of another city does not count; the city's own one does.
@@ -153,7 +153,7 @@ describe("validateContent on sources in memory", () => {
     const withSources = (id: string, cityId: string) => ({ ...files(), [`${journeyFolder(id)}/travel/${cityId}-settings.json`]:
       json({ sources: [{ url: "https://example.com/dreamscape-sample" }, { url: "https://www.example.com/a" }, { url: "https://example.com.evil.jp/" }] }) });
     expect(() => validateContent(load(withSources("trip_a", "a_city")))).toThrow(
-      '見本の出典が残っている旅行編は公開（status "available"）にできません: content/journeys/trip_a/travel/a_city-settings.json に' +
+      '見本の出典が残っている旅行編は公開（status "available"）にできません: journeys/trip_a/content/travel/a_city-settings.json に' +
       '見本の出典（example.com のURL）が2件あります（Available journey with sample sources）。実際に確認した出典に置き換えるか、' +
       'manifest.json の status を "preparing" に戻し、npm run journey:readiness -- --journey trip_a で残っている見本の内容を確かめてください。',
     );
@@ -164,11 +164,11 @@ describe("validateContent on sources in memory", () => {
     const quizzes = (entries: Record<string, unknown>) => ({ ...files(),
       ...Object.fromEntries(Object.entries(entries).map(([file, data]) => [`${journeyFolder("trip_b")}/quizzes/${file}`, json(data)])) });
     expect(() => validateContent(load(quizzes({ "tb_main_tower_B1.json": { id: "tb_main_tower_quiz" } })))).toThrow(
-      'クイズのファイル名がクイズIDと違います（Quiz file name differs from its id）: content/journeys/trip_b/quizzes/tb_main_tower_B1.json のIDは ' +
+      'クイズのファイル名がクイズIDと違います（Quiz file name differs from its id）: journeys/trip_b/content/quizzes/tb_main_tower_B1.json のIDは ' +
       '"tb_main_tower_quiz" です。ファイル名を tb_main_tower_quiz.json にしてください（クイズのファイル名は <ID>.json）。',
     );
     expect(() => validateContent(load(quizzes({ "tb_tower.example.json": { id: "tb_tower_example_quiz" } })))).toThrow(
-      'クイズのファイル名がクイズIDと違います（Quiz file name differs from its id）: content/journeys/trip_b/quizzes/tb_tower.example.json のIDは ' +
+      'クイズのファイル名がクイズIDと違います（Quiz file name differs from its id）: journeys/trip_b/content/quizzes/tb_tower.example.json のIDは ' +
       '"tb_tower_example_quiz" です。ファイル名を tb_tower_example_quiz.example.json にしてください（例のクイズは <ID>.example.json）。',
     );
     // Named after their IDs, the quizzes pass this check (and stop at the missing tourism catalog); an ID that is not a string is left to the schema.
@@ -193,7 +193,7 @@ describe("one journey layer with the core layer (selectJourneys)", () => {
 
   it("reports only the selected layers' problems", () => {
     const sources = load(badProgression(files()));
-    expect(() => validateContent(selectJourneys(sources, ["trip_a"]))).toThrow("trip_a/progression/journey.json");
+    expect(() => validateContent(selectJourneys(sources, ["trip_a"]))).toThrow("trip_a/content/progression/journey.json");
     expect(() => validateContent(selectJourneys(sources, ["trip_b"]))).toThrow(NO_TOURISM);
   });
 
@@ -208,12 +208,12 @@ describe("one journey layer with the core layer (selectJourneys)", () => {
 // AGENTS.md 「出典や確認日を捏造しない」 (2026-11-30): a source is never checked on a day still to come; a writer a day
 // ahead of the build's UTC day passes.
 describe("source dates", () => {
-  const files = (checkedAt: string) => new Map([["content/journeys/trip/tourism/catalog.json",
+  const files = (checkedAt: string) => new Map([["journeys/trip/content/tourism/catalog.json",
     Buffer.from(json({ assets: [{ id: "photo", checkedAt }] }))]]);
   it("stops a checkedAt after tomorrow, and lets today and tomorrow pass", () => {
     expect(() => checkSourceDates(files("2026-11-30"), "2026-11-30")).not.toThrow();
     expect(() => checkSourceDates(files("2026-12-01"), "2026-11-30")).not.toThrow();
     expect(() => checkSourceDates(files("2026-12-02"), "2026-11-30")).toThrow("Source checked in the future");
-    expect(() => checkSourceDates(files("2099-12-31"), "2026-11-30")).toThrow("content/journeys/trip/tourism/catalog.json");
+    expect(() => checkSourceDates(files("2099-12-31"), "2026-11-30")).toThrow("journeys/trip/content/tourism/catalog.json");
   });
 });

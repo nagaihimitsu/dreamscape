@@ -3,8 +3,8 @@
 アルバムの写真と SNS の写真を、画像を作る AI（Krea 2）で作るときの、プロンプト（英文）の書き方と、頼み方・受け取り方の手引きです。インド編の作り直し（02〜09）で分かったことを、2026-11-27 にまとめ直しました。アルバムと SNS の Krea 2 の依頼は、この手引きに従って書きます。
 
 - 人に描いてもらう絵（立ち絵・ミニゲームの絵など）の依頼書は [発注マニュアルの5章](ORDERING_MANUAL.md#5-絵の依頼書) です。この手引きは、ユーザーが ComfyUI で Krea 2 を回して作る写真だけを扱います。
-- 人物の外見の英文は、旅行編ごとの `authoring/journeys/<旅行編ID>/album-photos/00_characters.txt` にあります（インド編は[こちら](journeys/golden_triangle/album-photos/00_characters.txt)）。
-- これまでの生成の記録と原因の調べは [album-photos/README.md](journeys/golden_triangle/album-photos/README.md) と [08_strategy_krea2.md](journeys/golden_triangle/album-photos/08_strategy_krea2.md) です。この手引きと食い違うときは、この手引きに従います。
+- 人物の外見の英文は、旅行編ごとの `journeys/<旅行編ID>/authoring/album-photos/00_characters.txt` にあります（インド編は[こちら](../journeys/golden_triangle/authoring/album-photos/00_characters.txt)）。
+- これまでの生成の記録と原因の調べは [album-photos/README.md](../journeys/golden_triangle/authoring/album-photos/README.md) と [08_strategy_krea2.md](../journeys/golden_triangle/authoring/album-photos/08_strategy_krea2.md) です。この手引きと食い違うときは、この手引きに従います。
 
 ## 0. 外見の文と絵柄の文を縮めない（2026-12-02 の失敗）
 
@@ -53,13 +53,13 @@
 | 1件の長さ（平均） | 172語 | 334語 | 149語 |
 
 - **原因は、決まった文を短くしたこと**です。`wavy brown bob` が巻き毛に、`long white dress` が丸首のワンピースに、`black crossbody bag` が肩掛けのバッグになりました。`sparkling eyes` を外したことで、目と顔の描き方も変わりました。
-- 短くしたのは、同じ人物が2人出る絵を減らすため（[08 の作戦1](journeys/golden_triangle/album-photos/08_strategy_krea2.md#作戦1書き方を変える費用なし全部の作り直しに使う)）でした。けれども、重なりが直ったのは主に「否定の文を消した」ほうの効き目で、09 でも重なりは残りました（J-091・J-097 など）。
+- 短くしたのは、同じ人物が2人出る絵を減らすため（[08 の作戦1](../journeys/golden_triangle/authoring/album-photos/08_strategy_krea2.md#作戦1書き方を変える費用なし全部の作り直しに使う)）でした。けれども、重なりが直ったのは主に「否定の文を消した」ほうの効き目で、09 でも重なりは残りました（J-091・J-097 など）。
 - `sparkling eyes` を外したのは、目を閉じる絵（眠る・くしゃみ）とぶつかると考えたからでした。けれども、外しても A-062（眠る）・D-111・A-070（くしゃみ）は出ませんでした。外した得はなく、画風が変わっただけでした。
 - 05 は長い文のままで、画風は 02 とそろっています。決め手の文を外見の文より前に置いても、画風は変わっていません。
 
 **結論：画風の文と、ヒロイン・クオッカ・ほかの人物の外見文は、決まった文を全件そのまま使い、絵ごとに縮めたり言い換えたりしない。** 否定の文を書かないこと、表情を体の形で書くことなど、09 で効いた書き方は続けます。
 
-> 2026-11-29：10章の試作で、決まった文をそのまま使っても画風は戻らなかった（髪が長く波打つ・バッグが腰の横・塗りが濃い・クオッカが本物の動物寄り）。上の見立てだけでは足りず、原因はまだ分かっていない（[album-photos/README.md の「10 の結果」](journeys/golden_triangle/album-photos/README.md#10-の結果試作3件2026-11-29)）。
+> 2026-11-29：10章の試作で、決まった文をそのまま使っても画風は戻らなかった（髪が長く波打つ・バッグが腰の横・塗りが濃い・クオッカが本物の動物寄り）。上の見立てだけでは足りず、原因はまだ分かっていない（[album-photos/README.md の「10 の結果」](../journeys/golden_triangle/authoring/album-photos/README.md#10-の結果試作3件2026-11-29)）。
 
 ## 2. 決まり（10か条）
 
@@ -123,7 +123,7 @@
 
 ### 5.2 ヒロイン
 
-> 2026-11-29：髪とバッグの所を、ユーザーが送った立ち絵に合わせて直した。前の文の `shoulder-length … bob hair with slightly wavy tips`（肩までの長さ・毛先が波打つ）と `with the bag resting at her front hip`（バッグが腰の前）が、髪が長く波打つ絵とバッグが腰に下がる絵（[12 の一覧](journeys/golden_triangle/album-photos/12_heroine_redo_list.md)）のもとになっていたと見て、立ち絵のとおり「あごまでの長さ・一色の焦げ茶・前髪・毛先が少し内に巻く」「細い黒いボディバッグを胸の高い所に」にした。服の文は変えていない。11 の対照の試作は、前の文のまま（見本の絵を作ったときと同じ文で比べるため）。
+> 2026-11-29：髪とバッグの所を、ユーザーが送った立ち絵に合わせて直した。前の文の `shoulder-length … bob hair with slightly wavy tips`（肩までの長さ・毛先が波打つ）と `with the bag resting at her front hip`（バッグが腰の前）が、髪が長く波打つ絵とバッグが腰に下がる絵（[12 の一覧](../journeys/golden_triangle/authoring/album-photos/12_heroine_redo_list.md)）のもとになっていたと見て、立ち絵のとおり「あごまでの長さ・一色の焦げ茶・前髪・毛先が少し内に巻く」「細い黒いボディバッグを胸の高い所に」にした。服の文は変えていない。11 の対照の試作は、前の文のまま（見本の絵を作ったときと同じ文で比べるため）。
 
 いつもの服・全身（足もとまで写る絵）：
 
@@ -147,7 +147,7 @@ The young woman has chin-length bob hair in one even dark brown color with soft 
 | --- | --- |
 | 夜のパーカー | `a light grey hoodie over her long white A-line dress with a band collar, and a light grey pleated underskirt peeking out below the hem`（フードをかぶるなら `a light grey hoodie with the hood up over …`） |
 | 帽子を外す | 全身か腰から上の文から `a light grey baseball cap, ` だけを外す |
-| 店で買った服 | 旅行編の服の英文（インド編は [02 の頭](journeys/golden_triangle/album-photos/02_heroine_only_krea2.txt)：青いサリー・紺のサルワール・カミーズ・木版プリントのクルタ・翡翠色のアナルカリ） |
+| 店で買った服 | 旅行編の服の英文（インド編は [02 の頭](../journeys/golden_triangle/authoring/album-photos/02_heroine_only_krea2.txt)：青いサリー・紺のサルワール・カミーズ・木版プリントのクルタ・翡翠色のアナルカリ） |
 | 手の模様（メヘンディ）・腕輪・裸足 | 服の文は替えず、決め手の文に書く（例 `her palms covered in fresh dark-brown henna patterns`・`barefoot on the marble`） |
 
 - バッグは、この文のほかに書きません（ほかの人物やクオッカに移るため）。
@@ -184,7 +184,7 @@ The <呼び名> is <00_characters.txt の en>.
 
 ### 6.1 否定を書かない（言い換え）
 
-Krea 2 Turbo（cfg 1.0）では、否定の文が効かず、否定した物がかえって出ます（[08 の 2-1](journeys/golden_triangle/album-photos/08_strategy_krea2.md#2-1-禁止の文が禁じたものを呼んでいるいちばん大きい)）。
+Krea 2 Turbo（cfg 1.0）では、否定の文が効かず、否定した物がかえって出ます（[08 の 2-1](../journeys/golden_triangle/authoring/album-photos/08_strategy_krea2.md#2-1-禁止の文が禁じたものを呼んでいるいちばん大きい)）。
 
 | 書きたくなる文 | 代わりにする |
 | --- | --- |
@@ -265,7 +265,7 @@ SNS の写真は、出会った人が携帯で撮った日常の写真です。�
 
 ## 8. 依頼ファイルの形
 
-依頼ファイルは、アルバムは `authoring/journeys/<旅行編ID>/album-photos/<番号>_<名前>_krea2.txt`、SNS は `authoring/journeys/<旅行編ID>/art-requests/<日付>-sns-<名前>-krea2.txt` に置きます。頭に次の3行を書きます。
+依頼ファイルは、アルバムは `journeys/<旅行編ID>/authoring/album-photos/<番号>_<名前>_krea2.txt`、SNS は `journeys/<旅行編ID>/authoring/art-requests/<日付>-sns-<名前>-krea2.txt` に置きます。頭に次の3行を書きます。
 
 ```text
 <何の写真か>（<枚数>枚）
@@ -295,14 +295,14 @@ SNS の写真は、出会った人が携帯で撮った日常の写真です。�
 ```
 
 - 種は どの項目も1つ（3章）。★ は付けません。
-- 届いた絵をゲームに入れる手順は、アルバムは [art-requests の README](journeys/golden_triangle/art-requests/README.md) の「アルバムの絵」、SNS は同じ README の SNS の節です（WebP 品質80にして、同じ名前で置く）。
+- 届いた絵をゲームに入れる手順は、アルバムは [art-requests の README](../journeys/golden_triangle/authoring/art-requests/README.md) の「アルバムの絵」、SNS は同じ README の SNS の節です（WebP 品質80にして、同じ名前で置く）。
 - 届いたら、結果（直った・一部だけ直った・直っていない）を `album-photos/README.md` に書き足します。
 
 ## 9. 届いたら点検すること
 
 見本の絵と並べて見ます。
 
-- 見本の絵：立ち絵（5.2）と、`content/journeys/golden_triangle/public/assets/album/` の `gt_album_d054.webp`・`gt_album_j056.webp`（02。ヒロイン1人）、`gt_album_d123.webp`（05。2人）、`gt_album_a091.webp`（05。ヒロイン・クオッカ・ほかの人）。
+- 見本の絵：立ち絵（5.2）と、`journeys/golden_triangle/content/public/assets/album/` の `gt_album_d054.webp`・`gt_album_j056.webp`（02。ヒロイン1人）、`gt_album_d123.webp`（05。2人）、`gt_album_a091.webp`（05。ヒロイン・クオッカ・ほかの人）。
 
 **画風（全件）**
 
@@ -333,7 +333,7 @@ SNS の写真は、出会った人が携帯で撮った日常の写真です。�
 
 - 見るもの：試作1・2は、今の絵（09）と見本の絵（9章）を並べ、9章の「画風」の7つがそろっているか。試作3は、眠っているように見えるか（6.3 の替え方が効くか）。試作1・3は、新しいクオッカの文（5.3、2026-11-29）で参考画像の姿に見えるかも見る。
 - 良い絵は、そのまま今の絵と差し替えます。
-- 貼って使う形のファイル：[album-photos/10_trial_krea2.txt](journeys/golden_triangle/album-photos/10_trial_krea2.txt)（下の3件と同じプロンプト。8章の形）。
+- 貼って使う形のファイル：[album-photos/10_trial_krea2.txt](../journeys/golden_triangle/authoring/album-photos/10_trial_krea2.txt)（下の3件と同じプロンプト。8章の形）。
 
 ### 試作1 J-063「いじわる！」（ヒロインとクオッカ。今の `gt_album_j063` は髪・襟が変わった絵）
 

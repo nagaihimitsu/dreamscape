@@ -17,7 +17,7 @@ const write = (relative: string, data: unknown) => {
 };
 /** Register a journey folder with a manifest (extra keys follow the required ones). */
 const manifest = (id: string, order: number, extra: Record<string, unknown> = {}) =>
-  write(`content/journeys/${id}/manifest.json`, { schemaVersion: 1, order, id, ...extra });
+  write(`journeys/${id}/content/manifest.json`, { schemaVersion: 1, order, id, ...extra });
 const city = (layer: string, id: string) => {
   write(`${layer}/cities/${id}.json`, { id });
   write(`${layer}/travel/${id}.json`, { cityId: id });
@@ -27,7 +27,7 @@ const city = (layer: string, id: string) => {
 beforeEach(() => {
   root = mkdtempSync(path.join(tmpdir(), "dreamscape-sources-"));
   write("content/battles/catalog.json", { schemaVersion: 1, battles: [{ id: "core_battle" }] });
-  write("content/journeys/README.md", "notes");
+  write("journeys/README.md", "notes");
   write("content/travel/research/ROUTES.csv", "a,b");
   write("content/stories/milano/cafe.ink", "core story");
   write("content/quizzes/duomo.json", {});
@@ -36,14 +36,16 @@ beforeEach(() => {
 afterEach(() => rmSync(root, { recursive: true, force: true }));
 
 describe("content layers", () => {
-  it("finds the core layer and every journey folder in manifest order, skipping dot folders", () => {
+  it("finds the core layer and every journey folder in manifest order, skipping dot folders and folders without content/", () => {
     manifest("uzbekistan", 10);
     manifest("golden_triangle", 20);
     mkdirSync(journeyDirectory(root, ".draft"), { recursive: true });
+    // A journey being prepared: its drafts only, no content yet.
+    write("journeys/kyoto/authoring/drafts/PLAN.md", "plan");
     expect(contentLayers(root).map(({ id, type, directory }) => [id, type, displayPath(root, directory)])).toEqual([
       ["core", "core", "content"],
-      ["uzbekistan", "journey", "content/journeys/uzbekistan"],
-      ["golden_triangle", "journey", "content/journeys/golden_triangle"],
+      ["uzbekistan", "journey", "journeys/uzbekistan/content"],
+      ["golden_triangle", "journey", "journeys/golden_triangle/content"],
     ]);
   });
 
@@ -51,14 +53,14 @@ describe("content layers", () => {
     mkdirSync(journeyDirectory(root, "uzbekistan"), { recursive: true });
     expect(() => contentLayers(root)).toThrow(`Missing journey manifest: ${path.join(journeyDirectory(root, "uzbekistan"), "manifest.json")}`);
     manifest("uzbekistan", 10, { id: "samarkand" });
-    expect(() => contentLayers(root)).toThrow(/Journey folder name must equal the manifest id: .*uzbekistan\/manifest\.json has id "samarkand"/);
+    expect(() => contentLayers(root)).toThrow(/Journey folder name must equal the manifest id: .*uzbekistan\/content\/manifest\.json has id "samarkand"/);
     manifest("uzbekistan", 1.5);
     expect(() => contentLayers(root)).toThrow(/Journey manifest order must be an integer: .*uzbekistan/);
     manifest("uzbekistan", 10, { schemaVersion: 2 });
-    expect(() => contentLayers(root)).toThrow(/Unsupported journey manifest schemaVersion in .*uzbekistan\/manifest\.json: 2/);
+    expect(() => contentLayers(root)).toThrow(/Unsupported journey manifest schemaVersion in .*uzbekistan\/content\/manifest\.json: 2/);
     manifest("uzbekistan", 10);
     manifest("golden_triangle", 10);
-    expect(() => contentLayers(root)).toThrow(/Duplicate journey order 10: .*golden_triangle\/manifest\.json and .*uzbekistan\/manifest\.json/);
+    expect(() => contentLayers(root)).toThrow(/Duplicate journey order 10: .*golden_triangle\/content\/manifest\.json and .*uzbekistan\/content\/manifest\.json/);
   });
 
   it("generates the journey catalog from the manifests without manifest-only keys", () => {
@@ -72,20 +74,20 @@ describe("content layers", () => {
       { id: "uzbekistan", nameJa: "ウズベキスタン編", status: "preparing" },
     ] }));
     expect(catalog.provenance.items.journeys.map((file) => displayPath(root, file)))
-      .toEqual(["content/journeys/milano/manifest.json", "content/journeys/uzbekistan/manifest.json"]);
+      .toEqual(["journeys/milano/content/manifest.json", "journeys/uzbekistan/content/manifest.json"]);
     expect(readJourneyManifests(root).map((item) => item.id)).toEqual(["milano", "uzbekistan"]);
     // The generated catalog is validated like the former central file.
     expect(() => readJourneyCatalog(root)).toThrow(/"cities"[\s\S]*Invalid input: expected array, received undefined/);
   });
 
   it("explains how to register a journey when there is none", () => {
-    expect(() => readJourneyCatalog(root)).toThrow("旅行編が登録されていません: content/journeys/<旅行編ID>/manifest.json を追加してください");
+    expect(() => readJourneyCatalog(root)).toThrow("旅行編が登録されていません: journeys/<旅行編ID>/content/manifest.json を追加してください");
     expect(loadContentSources(root).manifests).toEqual([]);
   });
 
   it("rejects a leftover central journey catalog", () => {
     write("content/journeys/catalog.json", { schemaVersion: 1, journeys: [] });
-    expect(() => loadContentSources(root)).toThrow(/Unknown content file: .*content\/journeys\/catalog\.json \(journeys are registered by content\/journeys\/<journeyId>\/manifest\.json\)/);
+    expect(() => loadContentSources(root)).toThrow(/Unknown content file: .*content\/journeys\/catalog\.json \(journeys are registered by journeys\/<journeyId>\/content\/manifest\.json\)/);
   });
 
   it("reads content with only the core layer as it is", () => {
@@ -114,14 +116,14 @@ describe("loadContentSources with journey layers", () => {
     // Manifest order (not folder name) decides the layer order.
     manifest("golden_triangle", 20);
     manifest("milano", 30);
-    write("content/journeys/golden_triangle/battles/catalog.json", { schemaVersion: 1, battles: [{ id: "gt_battle" }] });
-    write("content/journeys/golden_triangle/stories/battles/gt.ink", "gt");
-    write("content/journeys/golden_triangle/stories/milano/cafe-2.ink", "gt");
-    write("content/journeys/golden_triangle/quizzes/duomo.json", {});
-    write("content/journeys/golden_triangle/public/assets/tourism/india/a.webp", "image");
-    write("content/journeys/golden_triangle/README.md", "notes");
-    city("content/journeys/golden_triangle", "delhi");
-    write("content/journeys/milano/stories/milano/cafe_03.ink", "milano");
+    write("journeys/golden_triangle/content/battles/catalog.json", { schemaVersion: 1, battles: [{ id: "gt_battle" }] });
+    write("journeys/golden_triangle/content/stories/battles/gt.ink", "gt");
+    write("journeys/golden_triangle/content/stories/milano/cafe-2.ink", "gt");
+    write("journeys/golden_triangle/content/quizzes/duomo.json", {});
+    write("journeys/golden_triangle/content/public/assets/tourism/india/a.webp", "image");
+    write("journeys/golden_triangle/content/README.md", "notes");
+    city("journeys/golden_triangle/content", "delhi");
+    write("journeys/milano/content/stories/milano/cafe_03.ink", "milano");
   });
 
   it("merges catalogs in layer order with the real file of every entry", () => {
@@ -130,7 +132,7 @@ describe("loadContentSources with journey layers", () => {
     const battles = sources.catalogs["battles/catalog.json"]!;
     expect(battles.value).toEqual({ schemaVersion: 1, battles: [{ id: "core_battle" }, { id: "gt_battle" }] });
     expect(battles.provenance.items.battles.map((file) => displayPath(root, file))).toEqual([
-      "content/battles/catalog.json", "content/journeys/golden_triangle/battles/catalog.json",
+      "content/battles/catalog.json", "journeys/golden_triangle/content/battles/catalog.json",
     ]);
     expect(sources.catalogs["journeys/catalog.json"]!.value).toEqual({ schemaVersion: 1, journeys: [{ id: "golden_triangle" }, { id: "milano" }] });
   });
@@ -147,13 +149,13 @@ describe("loadContentSources with journey layers", () => {
     // The same quiz file name in two layers is allowed (quiz IDs are checked by the pipeline).
     expect(sources.quizFiles.map((quiz) => [displayPath(root, quiz.file), quiz.layer])).toEqual([
       ["content/quizzes/duomo.json", "core"],
-      ["content/journeys/golden_triangle/quizzes/duomo.json", "golden_triangle"],
+      ["journeys/golden_triangle/content/quizzes/duomo.json", "golden_triangle"],
     ]);
     expect(sources.cities.map((item) => [item.id, item.layer, displayPath(root, item.travelFile)])).toEqual([
-      ["delhi", "golden_triangle", "content/journeys/golden_triangle/travel/delhi.json"],
+      ["delhi", "golden_triangle", "journeys/golden_triangle/content/travel/delhi.json"],
       ["milano", "core", "content/travel/milano.json"],
     ]);
-    expect(sources.publicRoots).toEqual([path.join(root, "public"), path.join(root, "content/journeys/golden_triangle/public")]);
+    expect(sources.publicRoots).toEqual([path.join(root, "public"), path.join(root, "journeys/golden_triangle/content/public")]);
   });
 
   it("parses a merged catalog naming the layer file of a bad entry, and finds cities and stories", () => {
@@ -163,7 +165,7 @@ describe("loadContentSources with journey layers", () => {
     // The second (journey layer) entry becomes invalid.
     sources.catalogs["battles/catalog.json"]!.value = { schemaVersion: 1, battles: [{ id: "core_battle" }, { id: "Bad ID" }] };
     expect(() => parseCatalog(sources, schema, "battles/catalog.json"))
-      .toThrow("Invalid content in content/journeys/golden_triangle/battles/catalog.json:\n  - battles[0].id: ");
+      .toThrow("Invalid content in journeys/golden_triangle/content/battles/catalog.json:\n  - battles[0].id: ");
     // Positions are those inside each file; every file with a bad entry is named on its own line, each problem on a short line.
     sources.catalogs["battles/catalog.json"]!.value = { schemaVersion: 1, battles: [{ id: "Core" }, { id: "Bad ID" }] };
     const message = (() => {
@@ -176,7 +178,7 @@ describe("loadContentSources with journey layers", () => {
     expect(message.split("\n").map((line) => line.replace(/^( {2}- [^:]+: ).*$/u, "$1…"))).toEqual([
       "Invalid content in content/battles/catalog.json:",
       "  - battles[0].id: …",
-      "Invalid content in content/journeys/golden_triangle/battles/catalog.json:",
+      "Invalid content in journeys/golden_triangle/content/battles/catalog.json:",
       "  - battles[0].id: …",
     ]);
     // A core-layer kind no layer provides is missing; a journey kind is empty (see absentCatalog).
@@ -188,9 +190,9 @@ describe("loadContentSources with journey layers", () => {
     expect(sources.catalogs["learning/details.json"]!.value).toEqual({ schemaVersion: 1, questions: {} });
     expect(() => parseCatalog(sources, z.object({ assets: z.array(z.unknown()).min(1) }).strip(), "tourism/catalog.json"))
       .toThrow("Invalid content in tourism/catalog.json (no content layer provides it):\n  - assets: ");
-    expect(displayPath(root, requireCity(sources, "delhi").settingsFile)).toBe("content/journeys/golden_triangle/travel/delhi-settings.json");
+    expect(displayPath(root, requireCity(sources, "delhi").settingsFile)).toBe("journeys/golden_triangle/content/travel/delhi-settings.json");
     expect(() => requireCity(sources, "rome")).toThrow("Missing content file: cities/rome.json (no content layer provides it)");
-    expect(storyFile(sources, "milano/cafe_03")).toBe(path.join(root, "content/journeys/milano/stories/milano/cafe_03.ink"));
+    expect(storyFile(sources, "milano/cafe_03")).toBe(path.join(root, "journeys/milano/content/stories/milano/cafe_03.ink"));
     expect(storyFile(sources, "milano/missing")).toBeUndefined();
   });
 
@@ -213,36 +215,36 @@ describe("loadContentSources with journey layers", () => {
   });
 
   it("rejects a story ID or a city defined by two layers", () => {
-    write("content/journeys/milano/stories/battles/gt.ink", "again");
+    write("journeys/milano/content/stories/battles/gt.ink", "again");
     expect(() => loadContentSources(root)).toThrow(
-      `Duplicate story ID battles/gt: ${path.join(root, "content/journeys/golden_triangle/stories/battles/gt.ink")} and ${path.join(root, "content/journeys/milano/stories/battles/gt.ink")}`,
+      `Duplicate story ID battles/gt: ${path.join(root, "journeys/golden_triangle/content/stories/battles/gt.ink")} and ${path.join(root, "journeys/milano/content/stories/battles/gt.ink")}`,
     );
-    rmSync(path.join(root, "content/journeys/milano/stories/battles/gt.ink"));
-    city("content/journeys/milano", "delhi");
-    expect(() => loadContentSources(root)).toThrow(/Duplicate city file: .*golden_triangle\/cities\/delhi\.json and .*milano\/cities\/delhi\.json/);
+    rmSync(path.join(root, "journeys/milano/content/stories/battles/gt.ink"));
+    city("journeys/milano/content", "delhi");
+    expect(() => loadContentSources(root)).toThrow(/Duplicate city file: .*golden_triangle\/content\/cities\/delhi\.json and .*milano\/content\/cities\/delhi\.json/);
   });
 
   it("requires travel files to sit next to their city, naming the file to add or move", () => {
-    const folder = (journey: string) => path.join(root, "content/journeys", journey);
-    write("content/journeys/milano/travel/delhi.json", {});
+    const folder = (journey: string) => path.join(root, "journeys", journey, "content");
+    write("journeys/milano/content/travel/delhi.json", {});
     expect(() => loadContentSources(root)).toThrow(
       `都市 delhi の移動データ ${folder("milano")}/travel/delhi.json は、都市ファイル ${folder("golden_triangle")}/cities/delhi.json と同じ旅行編フォルダの travel/ に置いてください` +
       "（Travel file without a city in the same layer）。",
     );
     rmSync(path.join(folder("milano"), "travel/delhi.json"));
-    write("content/journeys/milano/travel/rome-settings.json", {});
+    write("journeys/milano/content/travel/rome-settings.json", {});
     expect(() => loadContentSources(root)).toThrow(
       `都市ファイル ${folder("milano")}/cities/rome.json がありません。${folder("milano")}/travel/rome-settings.json は都市 rome の移動の設定です。` +
       "都市ファイルを追加するか、この移動の設定を消してください（Travel file without a city in the same layer）。",
     );
     rmSync(path.join(folder("milano"), "travel/rome-settings.json"));
-    write("content/journeys/milano/travel/rome.json", {});
+    write("journeys/milano/content/travel/rome.json", {});
     expect(() => loadContentSources(root)).toThrow(
       `都市ファイル ${folder("milano")}/cities/rome.json がありません。${folder("milano")}/travel/rome.json は都市 rome の移動データです。` +
       "都市ファイルを追加するか、この移動データを消してください（Travel file without a city in the same layer）。",
     );
     rmSync(path.join(folder("milano"), "travel/rome.json"));
-    write("content/journeys/milano/travel/delhi-settings.json", {});
+    write("journeys/milano/content/travel/delhi-settings.json", {});
     expect(() => loadContentSources(root)).toThrow(
       `都市 delhi の移動の設定 ${folder("milano")}/travel/delhi-settings.json は、都市ファイル ${folder("golden_triangle")}/cities/delhi.json と同じ旅行編フォルダの travel/ に置いてください` +
       "（Travel file without a city in the same layer）。",
@@ -254,7 +256,7 @@ describe("loadContentSources with journey layers", () => {
       `移動の設定 ${folder("golden_triangle")}/travel/delhi-settings.json がありません。都市 delhi（${folder("golden_triangle")}/cities/delhi.json）の` +
       "宿の地点・宿泊費・再挑戦の間隔を書くファイルです（Missing travel settings file of city delhi）。",
     );
-    city("content/journeys/golden_triangle", "delhi");
+    city("journeys/golden_triangle/content", "delhi");
     rmSync(path.join(folder("golden_triangle"), "travel/delhi.json"));
     expect(() => loadContentSources(root)).toThrow(
       `移動データ ${folder("golden_triangle")}/travel/delhi.json がありません。都市 delhi（${folder("golden_triangle")}/cities/delhi.json）の` +
@@ -263,23 +265,23 @@ describe("loadContentSources with journey layers", () => {
   });
 
   it("rejects data files outside the layout and images outside public/assets", () => {
-    write("content/journeys/milano/battles/extra.json", {});
-    expect(() => loadContentSources(root)).toThrow(/Unknown content file: .*milano\/battles\/extra\.json/);
-    rmSync(path.join(root, "content/journeys/milano/battles"), { recursive: true });
-    write("content/journeys/milano/journeys/catalog.json", {});
-    expect(() => loadContentSources(root)).toThrow(/Unknown content file: .*milano\/journeys\/catalog\.json/);
-    rmSync(path.join(root, "content/journeys/milano/journeys"), { recursive: true });
-    write("content/journeys/milano/public/logo.svg", "<svg/>");
-    expect(() => loadContentSources(root)).toThrow(/Unknown content file: .*milano\/public\/logo\.svg/);
+    write("journeys/milano/content/battles/extra.json", {});
+    expect(() => loadContentSources(root)).toThrow(/Unknown content file: .*milano\/content\/battles\/extra\.json/);
+    rmSync(path.join(root, "journeys/milano/content/battles"), { recursive: true });
+    write("journeys/milano/content/journeys/catalog.json", {});
+    expect(() => loadContentSources(root)).toThrow(/Unknown content file: .*milano\/content\/journeys\/catalog\.json/);
+    rmSync(path.join(root, "journeys/milano/content/journeys"), { recursive: true });
+    write("journeys/milano/content/public/logo.svg", "<svg/>");
+    expect(() => loadContentSources(root)).toThrow(/Unknown content file: .*milano\/content\/public\/logo\.svg/);
   });
 
   it("reports merge conflicts and unreadable JSON with the file", () => {
-    write("content/journeys/milano/battles/catalog.json", { schemaVersion: 2, battles: [] });
+    write("journeys/milano/content/battles/catalog.json", { schemaVersion: 2, battles: [] });
     expect(() => loadContentSources(root)).toThrow(/Mismatched "schemaVersion" in battles\/catalog\.json/);
-    write("content/journeys/milano/battles/catalog.json", '{"battles":');
-    expect(() => loadContentSources(root)).toThrow(`Cannot read JSON ${path.join(root, "content/journeys/milano/battles/catalog.json")}`);
-    write("content/journeys/milano/battles/catalog.json", { schemaVersion: 1, battles: [] });
-    write("content/journeys/milano/romance/balance.json", {});
+    write("journeys/milano/content/battles/catalog.json", '{"battles":');
+    expect(() => loadContentSources(root)).toThrow(`Cannot read JSON ${path.join(root, "journeys/milano/content/battles/catalog.json")}`);
+    write("journeys/milano/content/battles/catalog.json", { schemaVersion: 1, battles: [] });
+    write("journeys/milano/content/romance/balance.json", {});
     expect(() => loadContentSources(root)).toThrow(/Only the core layer may provide romance\/balance\.json/);
   });
 });
@@ -311,7 +313,7 @@ describe("writeContentMirror", () => {
 });
 
 describe("extra journey folders", () => {
-  /** A journey folder outside content/journeys/, like the sample journey. */
+  /** A journey folder outside journeys/, like the sample journey. */
   const extra = (id: string, order: number) => {
     write(`authoring/templates/${id}/manifest.json`, { schemaVersion: 1, order, id });
     write(`authoring/templates/${id}/battles/catalog.json`, { schemaVersion: 1, battles: [{ id: `${id}_battle` }] });
@@ -320,7 +322,7 @@ describe("extra journey folders", () => {
     write(`authoring/templates/${id}/README.md`, "notes");
   };
 
-  it("loads a folder outside content/journeys/ as one more journey layer, only when asked", () => {
+  it("loads a folder outside journeys/ as one more journey layer, only when asked", () => {
     manifest("milan", 10);
     extra("sample", 9000);
     const options = { extraJourneyDirectories: ["authoring/templates/sample"] };
@@ -329,7 +331,7 @@ describe("extra journey folders", () => {
     const sources = loadContentSources(root, options);
     expect(sources.tree.extraJourneyFolders).toEqual({ sample: "authoring/templates/sample" });
     expect(sources.layers.map(({ id, directory }) => [id, displayPath(root, directory)])).toEqual([
-      ["core", "content"], ["milan", "content/journeys/milan"], ["sample", "authoring/templates/sample"],
+      ["core", "content"], ["milan", "journeys/milan/content"], ["sample", "authoring/templates/sample"],
     ]);
     expect(sources.catalogs["battles/catalog.json"]!.provenance.items.battles.map((file) => displayPath(root, file)))
       .toEqual(["content/battles/catalog.json", "authoring/templates/sample/battles/catalog.json"]);
@@ -349,7 +351,7 @@ describe("extra journey folders", () => {
     manifest("sample", 10);
     extra("sample", 9000);
     expect(() => loadContentSources(root, { extraJourneyDirectories: ["authoring/templates/sample"] }))
-      .toThrow("Journey folder sample exists twice: content/journeys/sample and authoring/templates/sample");
+      .toThrow("Journey folder sample exists twice: journeys/sample/content and authoring/templates/sample");
     expect(() => readJourneyManifests(root, { extraJourneyDirectories: ["authoring/templates/missing"] })).toThrow("Missing extra journey folder");
     expect(() => loadContentSources(root, { extraJourneyDirectories: ["content/extra"] })).toThrow("outside content/");
     expect(() => loadContentSources(root, { extraJourneyDirectories: ["../elsewhere"] })).toThrow("must lie inside");

@@ -102,7 +102,7 @@ Debug は、遊びではそうは届かない状態（フラグだけ立てた�
 
 - **旅の最初の都市の到着**は、Debug では開けません（「旅の開始時」は到着を読んだ後から始まるため）。タイトル画面から新しい旅を始めて読みます。
 - ツアーでしか行けない場所（インド編のファテープル・シークリー）の場面は、一覧で灰色になり「ツアーの場面（scene=tour）から開けます」と出ます。ツアーから開きます。
-- **観光地の時点（`scene=occasion`）**は、観光地の訪問を本物の規則で進め、`from=` の場面が始まる所で止めます。`prep=` には、先に流しておく同じ都市の場面を書きます（その場面がくれる品物を持たせるため）。例（`npm run dev:sample` で。見本の編のテスト `tests/journeys/sample_trip/occasion.test.ts` が確かめている設定をURLにしたもの）：`/?debug&city=mihon&scene=occasion&target=mihon_clock_tower&progress=initial&from=smp_mihon_clock_gears`
+- **観光地の時点（`scene=occasion`）**は、観光地の訪問を本物の規則で進め、`from=` の場面が始まる所で止めます。`prep=` には、先に流しておく同じ都市の場面を書きます（その場面がくれる品物を持たせるため）。例（`npm run dev:sample` で。見本の編のテスト `tests/sample_trip/occasion.test.ts` が確かめている設定をURLにしたもの）：`/?debug&city=mihon&scene=occasion&target=mihon_clock_tower&progress=initial&from=smp_mihon_clock_gears`
 
 **告白・夜の書き出し・宿の場面を、URL一つで開く（2026-11-16）。** 画面を撮るためにコードを一時的に書き換えていた場面です。
 

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "order": 30,
+  "id": "uzbekistan",
+  "nameJa": "ウズベキスタン編",
+  "status": "preparing",
+  "cities": [
+    {
+      "id": "tashkent",
+      "nameJa": "タシュケント"
+    },
+    {
+      "id": "samarkand",
+      "nameJa": "サマルカンド"
+    },
+    {
+      "id": "bukhara",
+      "nameJa": "ブハラ"
+    },
+    {
+      "id": "khiva",
+      "nameJa": "ヒヴァ"
+    }
+  ],
+  "currency": {
+    "code": "UZS",
+    "symbol": "soʻm ",
+    "unitJa": "スム",
+    "unit": "whole"
+  },
+  "initialBudget": 8000000,
+  "startWeekday": 0,
+  "initialState": {
+    "affection": 0,
+    "trust": 0,
+    "spark": 0,
+    "romanceStage": 1,
+    "confessionStatus": "none"
+  },
+  "cityPlan": {
+    "lodgingCost": 0,
+    "mainTourismCount": 4,
+    "dateCount": 6
+  },
+  "cityTransition": "after_epilogue",
+  "farePartySize": 2,
+  "intercityModes": [],
+  "transportModes": [
+    {
+      "id": "metro",
+      "nameJa": "地下鉄",
+      "movingJa": "地下鉄で移動中",
+      "kind": "rail"
+    },
+    {
+      "id": "taxi",
+      "nameJa": "タクシー",
+      "movingJa": "タクシーで移動中",
+      "kind": "car"
+    }
+  ],
+  "authoring": {
+    "eventPrefix": "uz",
+    "observationFile": "journeys/uzbekistan/authoring/drafts/observation-cards.json",
+    "imageDirectory": "assets/tourism/uzbekistan"
+  }
+}

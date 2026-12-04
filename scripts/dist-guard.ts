@@ -33,11 +33,14 @@ const SAMPLE_JOURNEY = "sample_trip";
 export const devOnlyMarkers: readonly DevOnlyMarker[] = [
   // The read-only test hook (development server only: DebugMode installs it under import.meta.env.DEV).
   { text: "__dreamscapeDebug", source: "src/dev/debug-hook.ts" },
-  // A journey's own test helpers (tests/journeys/<journeyId>/) have no marker of
-  // their own, so removing a journey's test folder needs no change here: their
-  // paths carry the "tests/journeys/" marker below, they build on
-  // src/dev/test-cities.ts, and scripts/dist-guard.test.ts checks that neither the
-  // game's sources nor the shipped Debug files import tests/.
+  // A journey's own test helpers (journeys/<journeyId>/tests/) have no marker of
+  // their own, so removing a journey's folder needs no change here: they build on
+  // src/dev/test-cities.ts (the "src/dev/" marker below), scripts/dist-guard.test.ts
+  // checks that neither the game's sources nor the shipped Debug files import a
+  // tests/ folder, and scripts/content-boundary.test.ts that shared code imports no
+  // journey's folder. (Their paths, journeys/<journeyId>/tests/, have no text in
+  // common that names nothing else; those of the sample journey's tests,
+  // tests/sample_trip/, carry the sample journey's ID below.)
   // The journey for development and tests only (npm run dev:sample, unit tests);
   // its ID also names its image folder. Debug's 仮の場面 uses the ID only under
   // import.meta.env.DEV (src/dev/fixture-template.ts), so it stays out of the build.
@@ -48,7 +51,6 @@ export const devOnlyMarkers: readonly DevOnlyMarker[] = [
   { text: "src/dev/", source: "src/dev/" },
   { text: "test-fixture", source: "src/content/test-fixtures.ts" },
   { text: "tests/fixtures/", source: "tests/fixtures/" },
-  { text: "tests/journeys/", source: "tests/journeys/" },
 ];
 
 /** Debug and the asset preview: in a production build only in files the title page does not load. */

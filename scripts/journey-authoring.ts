@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { contentId as id } from "../src/content/content-id";
 import { readJourneyManifests } from "./content-sources";
+import { JOURNEY_AUTHORING_DIRECTORY, JOURNEYS_DIRECTORY } from "./content-layout";
 import { schemaIssueLines } from "./content-validation-utils";
 
 /** A relative posix path: no absolute path, drive letter or backslash, and no empty, "." or ".." segment. */
@@ -9,8 +10,8 @@ export function isRelativePath(value: string): boolean {
     value.split("/").every((segment) => segment !== "" && segment !== "." && segment !== "..");
 }
 const relativePath = z.string().min(1).refine(isRelativePath, "Use a relative path with / separators, without .. or an absolute path");
-/** The folder of a journey's authoring files (drafts, research, ledgers): `authoring/journeys/<journeyId>/`. */
-export const authoringFolder = (journeyId: string) => `authoring/journeys/${journeyId}/`;
+/** The folder of a journey's authoring files (drafts, research, ledgers): `journeys/<journeyId>/authoring/`. */
+export const authoringFolder = (journeyId: string) => `${JOURNEYS_DIRECTORY}/${journeyId}/${JOURNEY_AUTHORING_DIRECTORY}/`;
 /**
  * Editing conventions of the authoring tools, set by the optional `authoring`
  * key of a journey's `manifest.json`; city order and gameplay belong to the

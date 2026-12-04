@@ -218,12 +218,12 @@
 
 ### 5.6 外した候補を書いていない
 
-**起きたこと**：夜の写真の調べ（2026-11-15）は、選んだ理由と外した候補を作業の報告にだけ書き、調査の記録を作らなかった。次の日に [夜と夕方の写真の記録](journeys/golden_triangle/research/golden-triangle-night-photos-20261115/README.md) を作り、7つのページをもう一度開いて確かめてから移した。
+**起きたこと**：夜の写真の調べ（2026-11-15）は、選んだ理由と外した候補を作業の報告にだけ書き、調査の記録を作らなかった。次の日に [夜と夕方の写真の記録](../journeys/golden_triangle/authoring/research/golden-triangle-night-photos-20261115/README.md) を作り、7つのページをもう一度開いて確かめてから移した。
 
 **遊ぶ人にとって**：次の人が同じ候補をもう一度探し、同じ理由で外すことになります。「もっと良い写真はないの」と聞かれても、答えられません。
 
 **防ぐ習慣**
-- 調査の記録（`authoring/journeys/<旅行編ID>/research/<調べの名前>-<日付>/README.md`）に、探した所と検索の語、外した候補と理由、文と写真の小さな食い違いを書く。手本は [宿の部屋の飾りの写真の記録](journeys/golden_triangle/research/golden-triangle-agra-room-photo-20261114/README.md)。
+- 調査の記録（`journeys/<旅行編ID>/authoring/research/<調べの名前>-<日付>/README.md`）に、探した所と検索の語、外した候補と理由、文と写真の小さな食い違いを書く。手本は [宿の部屋の飾りの写真の記録](../journeys/golden_triangle/authoring/research/golden-triangle-agra-room-photo-20261114/README.md)。
 - 混んでいて（429）返らなかった検索の語も書く。
 - 作業の報告や一時フォルダは消えます。残すものは、リポジトリの調査の記録へ。
 
@@ -269,13 +269,13 @@
 
 ## 8. 参考
 
-- インド編の調査の記録（`authoring/journeys/golden_triangle/research/`）：
-  - [ニューデリー駅「運休です」の詐欺と推理クイズ（2026-11-18）](journeys/golden_triangle/research/golden-triangle-station-scam-20261118/README.md)（公的資料・報道・旅行ガイドの区別と、確かめられなかったことの書き方の例）
-  - [夜と夕方の写真（2026-11-15）](journeys/golden_triangle/research/golden-triangle-night-photos-20261115/README.md)
-  - [宿の部屋の飾りの写真（2026-11-14）](journeys/golden_triangle/research/golden-triangle-agra-room-photo-20261114/README.md)
-  - [都市内の交通（2026-11-07〜）](journeys/golden_triangle/research/golden-triangle-transport-20261107/README.md)（3.1〜3.3 の例。チーニー・カ・ラウザーとラーム・バーグ、デリー地下鉄の見直しも）
-  - [旅の図鑑の言葉（2026-11-13）](journeys/golden_triangle/research/golden-triangle-glossary-20261113/README.md)（5.2 のセーラーの写真）
-  - [公共交通（2026-11-03）](journeys/golden_triangle/research/golden-triangle-transit-20261103/README.md)、[全調査統合版（2026-11-03）](journeys/golden_triangle/research/golden-triangle-all-research-20261103/README.md)（最初の調べ。未確認のことの書き方の例）
+- インド編の調査の記録（`journeys/golden_triangle/authoring/research/`）：
+  - [ニューデリー駅「運休です」の詐欺と推理クイズ（2026-11-18）](../journeys/golden_triangle/authoring/research/golden-triangle-station-scam-20261118/README.md)（公的資料・報道・旅行ガイドの区別と、確かめられなかったことの書き方の例）
+  - [夜と夕方の写真（2026-11-15）](../journeys/golden_triangle/authoring/research/golden-triangle-night-photos-20261115/README.md)
+  - [宿の部屋の飾りの写真（2026-11-14）](../journeys/golden_triangle/authoring/research/golden-triangle-agra-room-photo-20261114/README.md)
+  - [都市内の交通（2026-11-07〜）](../journeys/golden_triangle/authoring/research/golden-triangle-transport-20261107/README.md)（3.1〜3.3 の例。チーニー・カ・ラウザーとラーム・バーグ、デリー地下鉄の見直しも）
+  - [旅の図鑑の言葉（2026-11-13）](../journeys/golden_triangle/authoring/research/golden-triangle-glossary-20261113/README.md)（5.2 のセーラーの写真）
+  - [公共交通（2026-11-03）](../journeys/golden_triangle/authoring/research/golden-triangle-transit-20261103/README.md)、[全調査統合版（2026-11-03）](../journeys/golden_triangle/authoring/research/golden-triangle-all-research-20261103/README.md)（最初の調べ。未確認のことの書き方の例）
 - コミット：#129（セーラーの写真の差し替え）、#130（宿の部屋の飾りの写真の記録）、#137（事実の出典と言い伝え、地名の表記、夜の写真）、#138（デリーの宿の夜の帳場、メヘターブ・バーグの夕方）、#139（チーニー・カ・ラウザー ↔ ラーム・バーグの徒歩、デリー地下鉄の見直し、アクバルのカードの出典、夜の写真の記録、ラーム・バーグの表記）。
 - 決まりと書き方：[AGENTS.md](../AGENTS.md)、[06 文章の規格](../docs/06_WRITING_STANDARDS.md)、[コンテンツ制作ガイドの「題材を選ぶ」](CONTENT_GUIDE.md#題材を選ぶ)、[新しい都市を1つ足す手引き](NEW_CITY_GUIDE.md)、[シナリオ改稿のポイント](SCENARIO_EDITING_GUIDE.md)。
 - ほかの手引き：食い違いや足りない資料をユーザーに決めてもらうときは [AIと決めごとを進める型](DECISION_GUIDE.md)、調べを AI に分けて頼むときは [AIに仕事を分けて頼む手引き](AI_DELEGATION_GUIDE.md)。

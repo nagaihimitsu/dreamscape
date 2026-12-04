@@ -3,9 +3,10 @@ import { isDeepStrictEqual } from "node:util";
 
 // Layout of the content layers and the rules that merge them.
 //
-// Layers: the core layer is `content/` without the journey folders below
-// `content/journeys/`; every subdirectory of `content/journeys/` is a journey
-// layer with the same relative layout, registered by its `manifest.json`.
+// Layers: the core layer is `content/`; the `content/` folder of every journey
+// folder `journeys/<journeyId>/` (2026-12-04: one folder holds all of a journey's
+// files) is a journey layer with the same relative layout, registered by its
+// `manifest.json`.
 // Catalog files of all layers are merged key by key (see CATALOG_RULES) and
 // written, validated, to the generated mirror `src/content/generated/content/`
 // which the game imports. The journey catalog is generated from the manifests.
@@ -13,7 +14,16 @@ import { isDeepStrictEqual } from "node:util";
 // are assembled into `src/content/generated/public/`, which Vite serves.
 
 export const CONTENT_DIRECTORY = "content";
+/**
+ * The journeys, at the repository's root: one folder per journey, `journeys/<journeyId>/`, that holds all of its files
+ * (2026-12-04 user decision: what the game reads in `content/`, the drafts and records in `authoring/`, the journey's own
+ * tools in `scripts/` and tests in `tests/`). Copying, handing over or removing a journey is this one folder.
+ */
 export const JOURNEYS_DIRECTORY = "journeys";
+/** Inside a journey's folder: what the game reads (its content layer). The other folders are the authors' and the tools'. */
+export const JOURNEY_CONTENT_DIRECTORY = "content";
+/** Inside a journey's folder: its drafts, research, ledgers and records (the game never reads them). */
+export const JOURNEY_AUTHORING_DIRECTORY = "authoring";
 export const MIRROR_DIRECTORY = "src/content/generated/content";
 /** The served static files, assembled by content:build (`publicDir` in vite.config.ts). */
 export const GENERATED_PUBLIC_DIRECTORY = "src/content/generated/public";
@@ -25,7 +35,7 @@ export const MANIFEST_ONLY_KEYS: readonly string[] = ["schemaVersion", "order", 
 export const JOURNEY_CATALOG_KIND = "journeys/catalog.json";
 /**
  * The sample journey ("見本の旅"): a playable minimal journey folder for
- * development and tests only. It lives outside content/journeys/, so the game
+ * development and tests only. It lives outside journeys/, so the game
  * and production builds never contain it; `npm run content:build -- --with-sample`
  * (used by the unit tests and `npm run dev:sample`) loads it as an extra journey folder.
  */
@@ -276,18 +286,29 @@ export function coreLayerDirectory(root: string): string {
   return path.join(root, CONTENT_DIRECTORY);
 }
 
+/** `journeys/`: every journey's folder. */
 export function journeysDirectory(root: string): string {
-  return path.join(root, CONTENT_DIRECTORY, JOURNEYS_DIRECTORY);
+  return path.join(root, JOURNEYS_DIRECTORY);
 }
 
-/** `content/journeys/<journeyId>/` */
-export function journeyDirectory(root: string, journeyId: string): string {
+/** `journeys/<journeyId>/`: all of a journey's files. */
+export function journeyFolder(root: string, journeyId: string): string {
   return path.join(journeysDirectory(root), journeyId);
 }
 
-/** Root-relative posix path of a journey's manifest, e.g. `content/journeys/milano/manifest.json`. */
+/** `journeys/<journeyId>/content/`: what the game reads of a journey (its content layer). */
+export function journeyDirectory(root: string, journeyId: string): string {
+  return path.join(journeyFolder(root, journeyId), JOURNEY_CONTENT_DIRECTORY);
+}
+
+/** Root-relative posix path of a journey's content layer, e.g. `journeys/milano/content`. */
+export function journeyContentPath(journeyId: string): string {
+  return `${JOURNEYS_DIRECTORY}/${journeyId}/${JOURNEY_CONTENT_DIRECTORY}`;
+}
+
+/** Root-relative posix path of a journey's manifest, e.g. `journeys/milano/content/manifest.json`. */
 export function journeyManifestPath(journeyId: string): string {
-  return `${CONTENT_DIRECTORY}/${JOURNEYS_DIRECTORY}/${journeyId}/${MANIFEST_FILE}`;
+  return `${journeyContentPath(journeyId)}/${MANIFEST_FILE}`;
 }
 
 export function mirrorDirectory(root: string): string {

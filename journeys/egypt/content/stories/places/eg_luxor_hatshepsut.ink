@@ -1,0 +1,540 @@
+INCLUDE modules.ink
+-> DONE
+
+// ハトシェプスト女王葬祭殿の場所のファイル。観光案内・推理クイズC「四十二問目」（相手ワーエル、娘ヌール）・デート「付けひげの命令」。
+// 設計：journeys/egypt/authoring/drafts/EXPANSION_DESIGN.md 2.3（推理クイズC）、STORY_DESIGN.md 5章（デート）、
+// drafts/REWRITE_20261130.md（2026-11-30 の書き直し。推理クイズもデートも一から作り直した。同日の4回目で、推理クイズの型を替えた）。
+// プントへの船旅と、像の壊され方の2025年の研究（ルクソール A4-1【解釈】）は推理クイズの答えなので、デートでは言わない。
+// デートの芯は「付けひげ」（文化 S16）と「自分こそ正しい王だと語る壁」（A4-2 の後半）。
+// - 「憎しみはなかった」と言い切らない（研究は迫害を否定していない。少なくとも一部は女王の遺したものを傷つけるためだったとも言う）。
+// - 女王の名が削られた話は使わない。ヌールとワーエルは架空の親子（実在の人の家族にしない）。
+
+// ───── 観光案内。tourism/catalog.json の luxor_hatshepsut の guideStoryId がこの knot を指す。
+// 推理クイズの答え（設計はセンエンムト・プントへの船旅・割れ方）を先に言わない。
+// 彼女はここで「女王の像は次の王に壊された」というよく聞く話を、自分の知識として持っている（推理クイズで、それが外れる）。
+// 坂の上から、女の子の怒った声がして、対決へ続く。
+=== eg_luxor_hatshepsut_guide ===
+# scene: guide
+# background: eg_bg_luxor_hatshepsut
+# speaker: narrator
+西岸の乾いた平地を進むと、道が崖に突き当たった。
+# speaker: narrator
+切り立った茶色の崖の前に、白い神殿が段になって重なっている。真ん中を、長い坂がまっすぐ上っていく。
+# speaker: heroine
+# emotion: surprised
+わ……。崖まで、神殿の一部みたい
+{ cond("date eg_luxor_date_hatshepsut"):
+    # speaker: heroine
+    # emotion: smile
+    二回目なのに、また「わ」って言っちゃった
+}
+# speaker: narrator
+ハトシェプスト女王葬祭殿。女王でありながら、ファラオになった人の神殿だ。
+# speaker: heroine
+王さまになった、女王さま。……次の王さまに、像を壊されちゃった人だよね
+{ cond("episode eg_luxor_main_karnak"):
+    # speaker: heroine
+    # emotion: teasing
+    アブドゥさんも、そこだけ声をひそめて言ってた
+}
+# speaker: narrator
+坂の下で、{heroine_name}は手で日差しをよけて、上の段を見上げた。白い柱の列が、一本ずつ光っている。
+# speaker: narrator
+坂を上りはじめたとき、上の段から、女の子の怒った声が降ってきた。
+# speaker: eg_nour
+# unnamed
+悪いのは、その王さまでしょ！
+-> END
+
+// ───── 推理クイズC（証拠連結）。battles/catalog.json の eg_luxor_special_c_hatshepsut の storyId がこの knot を指す。
+// 地図に出る条件は頭の # when:（デートと同じ）。progression/journey.json の storyBattles に登録。
+// 反転の型（2026-11-30 の4回目）：1「相手の方が正しかった」。正しかったのは、地味で慎重な父ワーエル。
+//   間違っていたのは、分かりやすい悪者の話を持っていた娘ヌールと、彼女（ヒロイン）。
+//   （インド編のマリアム廟「自信満々の父が間違え、娘が正しい」、メヘターブ・バーグの仕切り屋の女の子、
+//    エジプト編のデイル「大人の話を子どもが正す」と重ならないように、向きを逆にした）
+// - 人物：ワーエルは数の好きな銀行員で、問題文を二回読んでから答える。ヌールは九歳で、最後まで聞く前に答える（速いが、よく外す）。
+// - 主張はヌールのもの（「首も腰もひざもばらばら。次の王さまが憎んでいた証拠」）。ワーエルは「本当に、そうかな」とだけ言う。
+//   ヌールは彼女に「お姉さんも、そう思うでしょ？」と味方を求める。彼女はカルナックでも聞いた話で、しかも女の子が女王のために
+//   怒っているので、つい「わたしも、そう聞いてる」と言ってしまう（父の側に付く理由ではなく、娘の側に付く理由）。
+// - 資料2枚（割れた所＋力を止める扱い）を合わせると、ワーエルが正しい。彼女は短く認める（謝る拍は長くしない）。
+//   ワーエルは勝ち誇らず、研究も迫害は否定していないと添える。「悪いやつがいたせい、なら、話に終わりがあるから」は、
+//   悪者を欲しがる娘（と、子どものころの自分）を見て、父が言う。
+// - 四十二問目は、答えの頁のないヌール自身の問題「女の子は、王さまになれる？」。今度は父が最後まで待って聞く。答えは書かない。
+//   彼女は「なれるよ」と言いそうになって、言わない（「あの子の答えを、わたしが先に書いちゃう気がして」）。
+// - 使わないこと：「……知ってた」（相手が最初から知っていた型）、先生からの電話の白状（隠していた本音の型）、審判・助手などの役を振られる入り方。
+=== eg_luxor_special_c_hatshepsut ===
+# scene: battle
+# when: episodes luxor >= 1
+# person: eg_nour
+# background: eg_bg_luxor_hatshepsut
+# bgm: eg_expeditionary
+# speaker: narrator
+中段のテラスに着くと、柱の陰で、女の子が腕を組んで立っていた。その前で、ポロシャツの男の人が、案内書を両手で持っている。
+# speaker: eg_nour
+だから、悪いのは次の王さま。女王さまの像を、ばらばらにしたんだから
+# speaker: enemy
+# cutin: name
+……ばらばら、だったね。でも、それで憎んでたことになるかは、パパには、まだ分からない
+# speaker: eg_nour
+なるよ！
+# speaker: narrator
+女の子の声が、柱廊に跳ね返った。男の人はこちらに気づいて、困ったように笑った。
+# speaker: enemy
+すみません、にぎやかで。ワーエルです。アレクサンドリアから。こっちは娘のヌール、九歳
+# speaker: enemy
+旅の間、二人で英語のクイズを出し合ってるんです。今日までで四十一問。娘が二十一、わたしが二十
+# speaker: eg_nour
+パパは、問題を二回読むから遅いの
+# speaker: enemy
+ヌールは、一回目の途中で答えるから、よく外す。……よかったら、一緒にどうぞ。この案内書の後ろの三問です
+# speaker: heroine
+# emotion: smile
+いいんですか？　じゃあ、少しだけ
+# speaker: narrator
+ワーエルは案内書を裏返し、最後の頁を指でたどった。一文目を読み、もう一度、頭から読み直す。
+# speaker: enemy
+さて、問題。この神殿を、設計したのは——
+# speaker: eg_nour
+女王！
+# speaker: enemy
+……まだ、半分なんだけどね
+-> quiz(1) ->
+# background: eg_bg_luxor_hatshepsut
+# speaker: narrator
+ワーエルが、答えの頁を指でたどった。
+{ quiz_correct:
+    # speaker: enemy
+    正解。センエンムト。……女王さまじゃなく、女王さまに仕えた人だ
+- else:
+    # speaker: enemy
+    答えは、センエンムト。アメンの家令。……女王さまに仕えた人だ
+}
+# speaker: eg_nour
+……今のは、なし
+# speaker: enemy
+今のは、ありだよ。二十一対二十一
+# speaker: eg_nour
+次は、わたしが読む。パパより速く読む
+# speaker: narrator
+ヌールが案内書を取り上げた。速く読もうとして、二回つかえて、結局、父と同じ速さになった。
+-> quiz(2) ->
+# background: eg_bg_luxor_hatshepsut
+{ quiz_correct:
+    # speaker: eg_nour
+    ……正解。プント
+- else:
+    # speaker: eg_nour
+    答えは、プント。……すごく遠いところ
+}
+# speaker: narrator
+# term: eg_term_punt
+ヌールが柱廊の壁へ駆けていった。舟と、見たことのない家と、人と動物が彫られている。
+# speaker: eg_nour
+こんな遠くまで船を出した女王さまを、次の王さまは、ばらばらにしたんだよ
+-> eg_luxor_special_c_hatshepsut_claim ->
+# speaker: eg_nour
+お姉さんも、そう思うでしょ？　女の人なら
+# speaker: narrator
+まっすぐな目だった。女王のために怒っている九歳の目だ。
+# speaker: heroine
+# emotion: serious
+……うん。わたしも、そう聞いてる
+{ cond("episode eg_luxor_main_karnak"):
+    # speaker: heroine
+    カルナックの番人さんも、次の王さまが女王さまを消そうとしたって、言ってたし
+}
+# speaker: narrator
+ワーエルは、娘を見て、それから{heroine_name}を見た。反対はしなかった。ただ、案内書を閉じて、こちらに差し出した。
+# speaker: enemy
+割れ方の話なら、この神殿の近くで見つかった像の記録があるはずです。……確かめてから、決めませんか
+- (stop)
+-> reasoning ->
+{ evidence_result == "failure":
+    # background: eg_bg_luxor_hatshepsut
+    # speaker: enemy
+    それも面白い。でも、ヌールが言ったのは三か所です。首、腰、ひざ。その三か所の話を
+    # speaker: heroine
+    どこで割ったかと、なんでそこで割ったか。……二つ、そろえないと
+    -> stop
+}
+# background: eg_bg_luxor_hatshepsut
+# speaker: narrator
+二枚の資料を柱の台に並べると、ヌールが背伸びをして、のぞきこんだ。
+# speaker: eg_nour
+首と、腰と、ひざ。……折れやすい所？
+# speaker: enemy
+像を、働かなくする扱い。ほかの王さまの像にも
+# speaker: narrator
+ヌールの組んでいた腕が、少しほどけた。
+# speaker: enemy
+じゃあ、ヌール。……どうして、そんな割り方をしたんだと思う
+-> quiz(3) ->
+# background: eg_bg_luxor_hatshepsut
+{ quiz_correct:
+    # speaker: enemy
+    ……像の力を止めるため。ほかの王さまの像にも、同じことをした。憎かったから、とは限らない
+- else:
+    # speaker: enemy
+    像の力を止める割り方。ほかの王さまの像にも、同じことをしたそうだ。……憎かったから、とは限らない
+}
+# speaker: heroine
+# emotion: serious
+……ワーエルさんの方が、合ってました
+# speaker: enemy
+合ってた、というほどじゃないです。研究も、女王さまがひどい扱いを受けたことは、否定していないそうだから。割れ方だけでは、決められない、というだけで
+# speaker: eg_nour
+じゃあ、悪い人は、いないの
+# speaker: enemy
+いたかもしれない。いなかったかもしれない
+# speaker: narrator
+ヌールは口をとがらせた。答えが、半分しか手に入らなかった顔だった。
+# speaker: enemy
+……悪いやつがいたせい、なら、話に終わりがあるからね。パパも、子どものころは、そういう話が好きだった
+{ cond("episode eg_luxor_main_karnak"):
+    # speaker: heroine
+    カルナックでも、女王さまのオベリスクは、倒されないで、囲まれて残ってました
+    # speaker: enemy
+    消したいなら、倒せばいいのに。……割り切れないな
+}
+{
+- battle_score == 3:
+    # speaker: enemy
+    三問とも。……二十一対二十一のまま、お客さんがいちばん、という日ですね
+- battle_score == 2:
+    # speaker: enemy
+    二問。……わたしの二回読みより、速くて正確だ
+- else:
+    # speaker: enemy
+    答えの頁がなかったら、わたしも同じでした
+}
+# speaker: narrator
+ヌールが、案内書を父の手から取った。開かずに、表紙を胸に当てる。
+# speaker: eg_nour
+四十二問目。……答えの頁、ない問題
+# speaker: enemy
+いいよ。最後まで、聞く
+# speaker: eg_nour
+女の子は、王さまに、なれる？
+# speaker: narrator
+柱廊を、風が一度だけ通った。
+# speaker: eg_nour
+クラスの子が、なれないって言った。女王さまも、こうやって消されたからって
+# speaker: narrator
+ワーエルは、すぐには答えなかった。二回読むときの顔で、娘の問題を、頭の中でもう一度読んでいるようだった。
+# speaker: narrator
+{heroine_name}の口が、一度だけ動いた。けれど、声にはしなかった。
+# speaker: enemy
+……その答えは、パパにも、まだ分からない。ヌールは、どう思う？
+# speaker: narrator
+ヌールは、上の段を見上げた。柱の前に、女王の像が並んでいる。
+# speaker: eg_nour
+……考えとく
+# speaker: enemy
+じゃあ、四十二問目は、まだ途中。答えは、急がない
+# speaker: narrator
+# leave: enemy
+二人の声が、坂の下へ遠ざかっていった。今度は、ヌールが父に合わせて、ゆっくり歩いていた。
+# speaker: heroine
+……わたし、さっき「なれるよ」って言いそうになった
+* [「言わなかったね」 # option: held_back]
+    # rel: trust +1
+    # speaker: heroine
+    うん。言ったら、あの子の答えを、わたしが先に書いちゃう気がして
+* [「言ってもよかったのに」 # option: could_have]
+    # rel: affection +1
+    # speaker: heroine
+    # emotion: serious
+    そうかな。……さっき、あの子の悪い王さまの話に、すぐ乗っちゃったばかりだもん。今日は、言わないでよかったと思う
+* [「何て言いたかった？」 # option: ask_what]
+    # rel: spark +1
+    # speaker: heroine
+    # emotion: teasing
+    それは、内緒。あの子が自分で答えを出したら、そのとき教える
+-
+# speaker: narrator
+{heroine_name}は、上の段の女王の像を、もう一度だけ見上げた。
+# speaker: heroine
+四十二問目、答えの頁がなくて、よかったね
+-> END
+
+// 主張（手がかり帳の「主張」に出る）。選択肢・クイズ・推理の呼び口は書けない。主張はヌールの言い分（相手のワーエルのほうが正しい）。
+=== eg_luxor_special_c_hatshepsut_claim ===
+# background: eg_bg_luxor_hatshepsut
+# speaker: eg_nour
+見つかった女王さまの像は、首も、腰も、ひざも、ばらばらだった。次の王さまが、女王さまを憎んでた証拠だよ
+# speaker: eg_nour
+悪いのは、あの王さま。それで、この話はおしまい
+->->
+
+// ───── デート（2026-11-29 単位7b、2026-11-30 の書き直しで一から作り直した。4回目で、隣の店を外して一対一にした）。題「付けひげの命令」。
+// 噛み合いの選択は2回。選択肢の ID・# profile: の組は前のまま使った（first_*：bold・honest・attentive、second_*：provocative・honest・playful）。
+// 第三者：坂の下の土産物屋の主人（ひげを売りたい。「外国の人は、買っても着けない。着けても上に着く前に外す」と笑う）。
+//   主人の「着けても、上に着く前に外す」に、彼女が自分から言い返す（「わたしが、その初めての人になる」）。賞品はない（意地だけ）。
+//   主人はひげを一本、ただで貸す。（インド編のジャーマー・マスジドの「店どうしの賭けに客が使われる」と重ならないように、隣の店を外し、
+//   主人との一対一にした。2026-11-30 の5回目で、カルナックのアブドゥの賭けと続けて読んで同じに見えないよう、賭けと賞品をやめた。
+//   着けたまま下りた道では、主人が自分の売り込みのためにひげを持たせる。年配の人が決まりで小さな物を渡す形にはしない）
+//   小話（付けひげは王の力の印・文化 S16）は主人の売り込みから。壁の中身（父に選ばれ、本当の父はアメン：A4-2）は、彼女が壁の前で一行だけ言う。
+// 1回目の選択が後に効く：彼女が言い出したとおり着けたまま上る（フラグ eg_luxor_beard_dare）か、やめてひげを買うか。
+// 2回目の選択（ひげのまま／ひげなしで言う／主人公に着けさせる）と組み合わせて、帰り道の主人とのやりとりが変わる。
+// 「王の命令」（冷たいカルカデ）は、帰り道の売店で、2回目の選択ごとに違う形でかなう。最後に彼女が「二つ目の命令」を予告して、命令を後に残す。
+// 体の動き：彼女が自分でひげの紐を耳にかける。長い坂を上り、上の段の女王の像の前で、像と同じに腕を組む。
+//   「わたしも付けひげを着けてた」とは言わない。意味は、行為で見せる。
+// 推理クイズを遊んでいれば、ヌールの一言から一つ足す。カルナックを遊んでいれば、アブドゥの一言。どの選択も正解にしない。
+=== eg_luxor_date_hatshepsut ===
+# scene: date
+# when: episodes luxor >= 1
+# hint: ルクソールの観光を一つ終えてから
+# background: eg_bg_luxor_hatshepsut
+# speaker: narrator
+坂の下に、土産物の店が並んでいた。いちばん手前の店先に、籠が一つ。紐の付いた、細く編んだ黒いひげが、何本も入っている。
+# speaker: eg_luxor_beard_seller
+ファラオのひげ、どう。着ければ、十秒で王さま
+# speaker: heroine
+# reaction: heroine,surprised,question
+ひげ……？
+# speaker: eg_luxor_beard_seller
+# term: eg_term_false_beard
+女王さまも、着けてた。上の段の像を見てきな。ちゃんと、あごに着けてる
+# speaker: heroine
+# emotion: teasing
+売り込み、上手ですね
+# speaker: eg_luxor_beard_seller
+上の女王さまには、かなわないよ。自分の売り込みを、壁いっぱいに彫らせた人だ
+{ cond("episode eg_luxor_main_karnak"):
+    # speaker: heroine
+    # emotion: teasing
+    アブドゥさんなら、「着けたら、もう王さまの顔だ」って言いそう
+}
+# speaker: eg_luxor_beard_seller
+まあ、外国の人は、買っても着けないけどね。着けても、上に着く前に外す
+# speaker: narrator
+彼女は、籠のひげと、長い坂を順番に見た。口もとが、もう半分笑っている。
+# speaker: heroine
+# emotion: teasing
+……じゃあ、わたしが、その初めての人になる。着けたまま上まで行って、着けたまま戻ってくる
+# speaker: eg_luxor_beard_seller
+おもしろい。貸してやるよ、一本。……どうせ、坂の途中で返しに来る
+{ romance_stage >= 3:
+    # speaker: heroine
+    # reaction: heroine,shy,sweat
+    言っちゃった。……止めないの？
+- else:
+    # speaker: heroine
+    # reaction: heroine,shy,sweat
+    言っちゃった……。ほんとに、やる？
+}
+* [「言ったなら、やろう」 # option: first_wanted]
+    # profile: bold
+    # set: eg_luxor_beard_dare
+    # memory: eg_luxor_date_hatshepsut_memory
+    { romance_result == "negative":
+        # speaker: heroine
+        # reaction: heroine,exasperated,sweat
+        押すんだ……。押されると、逆に照れちゃうんだけど
+        # speaker: narrator
+        そう言いながら、彼女はひげの紐を耳にかけた。少し、曲がった。
+        # speaker: eg_luxor_beard_seller
+        いい！　曲がってるのが、本物っぽい
+    - else:
+        # speaker: heroine
+        # emotion: happy
+        言ったね？　じゃあ、やる。言い出したの、わたしだし
+        # speaker: narrator
+        彼女はひげの紐を自分で耳にかけ、あごの下で、きゅっと位置を直した。
+    }
+* [「着けて上るのはやめて、ひげは買おう」 # option: first_made]
+    # profile: honest
+    # money: -50
+    # memory: eg_luxor_date_hatshepsut_memory
+    { romance_result == "negative":
+        # speaker: heroine
+        # emotion: worried
+        やめるの？　……言い出したの、わたしなのに。五十ポンドのひげ、旅の後、どこに飾るんだろう
+        # speaker: narrator
+        それでも彼女は、受け取ったひげを、そっとあごに当ててみた。
+    - else:
+        # speaker: heroine
+        # emotion: smile
+        うん、それがいい。言ってはみたけど、上まで着けっぱなしは、ちょっと荷が重いもん
+        # speaker: narrator
+        彼女はひげを受け取って、鞄の口からのぞくように差しこんだ。
+    }
+    # speaker: eg_luxor_beard_seller
+    買う人は、たいてい着けない。……まあ、いい
+* [「本当に、やりたい？」 # option: first_ask]
+    # profile: attentive
+    # set: eg_luxor_beard_dare
+    # memory: eg_luxor_date_hatshepsut_memory
+    { romance_result == "negative":
+        # speaker: heroine
+        # reaction: heroine,exasperated,sweat
+        聞かれると、迷う……。止めてくれるかと思ったのに
+        # speaker: narrator
+        そう言いながら、彼女はひげの紐を耳にかけた。言ってしまった分は、引っこめないらしい。主人が、指を一本立てて笑った。
+    - else:
+        # speaker: heroine
+        やりたい。……着けたまま、上まで
+        # speaker: heroine
+        # reaction: heroine,shy,blush
+        言っちゃった
+        # speaker: narrator
+        彼女は自分でひげの紐を耳にかけた。主人が、指を一本立てて笑った。
+    }
+-
+# speaker: narrator
+坂を上る。長い、まっすぐな坂だ。崖に照り返した日差しが、横からも来る。
+{ cond("flag eg_luxor_beard_dare"):
+    # speaker: narrator
+    すれ違う団体の何人かが、彼女のあごを二度見した。彼女はひげを押さえて、まっすぐ前を見て上っていく。
+    # speaker: heroine
+    これ、編んだ毛のところが、ちくちくする。……でも、外したら、言い出したわたしが格好悪いもん
+- else:
+    # speaker: narrator
+    彼女は鞄からひげを出して、手に持ったまま上っていた。ときどき、あごに当てては、また外す。
+    # speaker: heroine
+    これ、編んだ毛のところが、ちくちくする。……女王さまのも、ちくちくしたのかな
+}
+# speaker: narrator
+中段の柱廊の壁に、人の姿と文字が、びっしり彫られていた。
+# speaker: heroine
+# emotion: teasing
+# term: eg_term_amun
+あれが、売り込みの壁。お父さんに跡継ぎに選ばれて、そのうえ本当のお父さんは神さま、って書いてあるんだって。……念には念を、だ
+# speaker: narrator
+いちばん上の段まで上ると、柱の前に、女王の像が並んでいた。腕を胸の前で組み、あごの先に、細く長いひげ。
+# speaker: heroine
+# reaction: heroine,surprised,exclamation
+ほんとだ。着けてる
+{ cond("flag eg_luxor_beard_dare"):
+    # speaker: narrator
+    彼女は、ひげを着けたまま、像と同じように腕を組んだ。
+- else:
+    # speaker: narrator
+    彼女は、像と同じように腕を組み、手の中のひげを、そっとあごに当てた。
+}
+# speaker: narrator
+通りかかった年配の女の人が、それを見て、声を出して笑った。それから自分のあごを指でつまんで、大きくうなずいてみせた。
+{ cond("battle eg_luxor_special_c_hatshepsut"):
+    # speaker: narrator
+    中段のテラスで審判をした、親子の英語のクイズ。父親のワーエルは、娘のヌールに「悪い王さま」の話をしていた。
+    # speaker: heroine
+    # emotion: teasing
+    ヌールちゃんに見られたら、四十三問目にされそう
+}
+# speaker: heroine
+# emotion: teasing
+# local_word: eg_cairo_word_karkade
+……こほん。王の命令です。帰りに、冷たいカルカデを飲みます
+# speaker: narrator
+言ってから、彼女は腕をほどいた。耳が、少し赤い。
+# speaker: heroine
+ねえ。今の、ひげを外しても、言ったほうがいい？
+* [「ひげのままでいい」 # option: second_decide]
+    # profile: provocative
+    { romance_result == "negative":
+        # speaker: heroine
+        # emotion: serious
+        それだと、ずっと、ひげに言わせることになっちゃう。……ひげのせいにしてるみたい
+        # speaker: narrator
+        そう言いながらも、彼女はひげを外さなかった。
+    - else:
+        # speaker: heroine
+        # emotion: teasing
+        じゃあ、今日は一日、王さま。命令がたまっても、知らないよ
+    }
+    { cond("flag eg_luxor_beard_dare"):
+        # speaker: narrator
+        坂の下に戻ると、土産物屋の主人が、彼女のあごを見て、両手を空へ突き上げた。
+        # speaker: eg_luxor_beard_seller
+        着けたまま！　……外国の人で、初めてだ。返さなくていい。その顔で町を歩いてもらうほうが、うちの売り込みになる
+    - else:
+        # speaker: narrator
+        坂の下に戻ると、土産物屋の主人が、ひげのあごを見て目を丸くした。
+        # speaker: eg_luxor_beard_seller
+        買った人が、本当に着けて下りてきた。……初めてだ
+    }
+    # speaker: narrator
+    角の売店で、冷たいカルカデを二つ買った。彼女はひげのまま飲もうとして、ひげの先をグラスに浸した。
+    # speaker: heroine
+    # reaction: heroine,exasperated,sweat
+    ……王さまって、不便
+* [「ひげなしで聞きたい」 # option: second_unknown]
+    # profile: honest
+    { romance_result == "negative":
+        # speaker: heroine
+        # reaction: heroine,shy,sweat
+        ……今それ言われると、言いにくいな
+        # speaker: narrator
+        彼女はひげをあごから離して、手の中に握った。
+        # speaker: heroine
+        冷たいの。……飲みたい。小さい声だけど、ひげなし
+    - else:
+        # speaker: narrator
+        彼女はひげをあごから離して、手の中に握った。
+        # speaker: heroine
+        # emotion: smile
+        冷たいカルカデ、飲みたい。……あなたと
+        # speaker: heroine
+        # reaction: heroine,shy,blush
+        ひげなしだと、最後の一言が、勝手に増えちゃった
+    }
+    { cond("flag eg_luxor_beard_dare"):
+        # speaker: narrator
+        坂の下に戻ると、主人が、彼女のあごを見るなり、にやりとした。手のひらを上にして、差し出してくる。
+        # speaker: eg_luxor_beard_seller
+        上で外したな。ひげは、返してもらう
+        # speaker: heroine
+        # emotion: teasing
+        はい。言い出したのは、わたしですから
+        # speaker: narrator
+        ひげを返すと、彼女は角の売店の前に立ち、自分から指を二本立てて、冷たいカルカデを頼んだ。
+    - else:
+        # speaker: narrator
+        坂の下の角の売店で、彼女は自分から指を二本立てて、冷たいカルカデを頼んだ。
+    }
+* [「僕にも、何か命令して」 # option: second_doubt]
+    # profile: playful
+    { romance_result == "negative":
+        # speaker: heroine
+        # reaction: heroine,exasperated,sweat
+        命令されたいの？　……変なの。じゃあ、帰りの坂は、このひげを着けて
+    - else:
+        # speaker: heroine
+        # emotion: happy
+        じゃあ、命令。帰りの坂は、あなたがこのひげを着けて。……わたし、後ろから見てる
+    }
+    # speaker: narrator
+    彼女は、自分のあごから外したひげの紐を、こちらの耳にかけた。
+    { cond("flag eg_luxor_beard_dare"):
+        # speaker: narrator
+        坂の下に戻ると、主人が、こちらのあごを指さして、しばらく考えこんだ。
+        # speaker: eg_luxor_beard_seller
+        着けたまま戻った。……人は替わってるけど。こういうときは、どうなるんだ
+        # speaker: heroine
+        # reaction: heroine,teasing,music
+        王さまの命令で、家来が着けたんです。だから、王さまが着けたのと同じ
+        # speaker: eg_luxor_beard_seller
+        ……口のうまい王さまだ。そのまま家来に着けさせて、町を歩いてくれ。うちの売り込みになる
+    - else:
+        # speaker: narrator
+        坂の下に戻ると、主人が、こちらのあごを見て、腹を抱えた。
+        # speaker: eg_luxor_beard_seller
+        女の人が買ったひげを、男の人が着けて下りてくるとはね
+    }
+    # speaker: narrator
+    角の売店で、彼女が冷たいカルカデを二つ頼んだ。一つは、ひげのこちらの前に置かれた。家来の分らしい。
+-
+{ romance_stage >= 3:
+    # speaker: narrator
+    冷たいグラスを手に、彼女は一度だけ、葬祭殿を振り返った。
+    # speaker: heroine
+    # emotion: smile
+    王の命令、一つ目は、かなった。……二つ目は、まだ考えてない。ひげなしでも言えるようなのにする
+- else:
+    # speaker: narrator
+    冷たいグラスを手に、彼女は一度だけ、葬祭殿を振り返った。
+    # speaker: heroine
+    # emotion: smile
+    王の命令、一つ目は、かなった。……二つ目は、何にしようかな
+}
+-> END

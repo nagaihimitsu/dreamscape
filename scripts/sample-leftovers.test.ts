@@ -1,6 +1,6 @@
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { journeysDirectory } from "./content-layout";
+import { journeyDirectory } from "./content-layout";
 import {
   describeSampleLeftovers, journeyFolderFiles, readSampleJourney, SAMPLE_SETTINGS, sampleLeftovers, sampleMarks, SAMPLE_SOURCE_URL,
 } from "./sample-journey";
@@ -22,7 +22,7 @@ describe("sample leftovers", () => {
     expect([...kinds].sort()).toEqual(["image", "source", "text"]);
     expect(sampleMarks().imageHashes.size).toBe([...sample.files.keys()].filter((file) => file.startsWith("public/")).length);
     for (const id of ["milano", "golden_triangle", "uzbekistan", "luang_prabang"])
-      expect(sampleLeftovers(journeyFolderFiles(path.join(journeysDirectory(path.resolve(".")), id))), id).toEqual([]);
+      expect(sampleLeftovers(journeyFolderFiles(journeyDirectory(path.resolve("."), id))), id).toEqual([]);
   });
 
   it("counts example.com sources, sample images and whole sample texts per file", () => {
@@ -87,15 +87,15 @@ describe("sample leftovers", () => {
   });
 
   it("describes the leftovers in one line per kind, with the files inside the journey folder", () => {
-    expect(describeSampleLeftovers("content/journeys/kyoto_trip", [
+    expect(describeSampleLeftovers("journeys/kyoto_trip/content", [
       { file: "public/assets/tourism/kyoto_trip/tower.png", kind: "image", count: 1 },
       { file: "quizzes/q.json", kind: "source", count: 3 },
       { file: "quizzes/q.json", kind: "text", count: 32 },
       { file: "travel/kyoto.json", kind: "source", count: 6 },
     ])).toEqual([
-      "見本の出典（example.com）が残っています（2ファイル・計9件）: content/journeys/kyoto_trip/ の quizzes/q.json（3）、travel/kyoto.json（6）",
-      "見本の画像のままです（1ファイル）: content/journeys/kyoto_trip/ の public/assets/tourism/kyoto_trip/tower.png",
-      "見本の文章が残っています（1ファイル・計32か所）: content/journeys/kyoto_trip/ の quizzes/q.json（32）",
+      "見本の出典（example.com）が残っています（2ファイル・計9件）: journeys/kyoto_trip/content/ の quizzes/q.json（3）、travel/kyoto.json（6）",
+      "見本の画像のままです（1ファイル）: journeys/kyoto_trip/content/ の public/assets/tourism/kyoto_trip/tower.png",
+      "見本の文章が残っています（1ファイル・計32か所）: journeys/kyoto_trip/content/ の quizzes/q.json（32）",
     ]);
   });
 

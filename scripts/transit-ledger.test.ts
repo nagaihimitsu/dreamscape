@@ -34,7 +34,7 @@ const counts = (taxi: Partial<Record<string, number>>, tram: Partial<Record<stri
   tram: { available: 0, not_suitable: 0, not_applicable: 0, inconclusive: 0, ...tram },
   taxi: { available: 0, not_suitable: 0, not_applicable: 0, inconclusive: 0, ...taxi },
 });
-const FILE = "content/journeys/test_trip/travel/test_city-transit.json";
+const FILE = "journeys/test_trip/content/travel/test_city-transit.json";
 
 describe("per-city transit ledger", () => {
   it("has one decision per ordered pair and declared mode, counted per mode and status", () => {
@@ -106,7 +106,7 @@ describe("per-city transit ledger", () => {
     expect(isFactSource(model)).toBe(false);
     expect(isFactSource(sample)).toBe(true);
     // A field note committed to the repository is cited like any documented source.
-    expect(isFactSource({ claimType: "documented_fact", url: "https://github.com/nagaihimitsu/dreamscape/blob/main/authoring/journeys/x/research/field-note.md" })).toBe(true);
+    expect(isFactSource({ claimType: "documented_fact", url: "https://github.com/nagaihimitsu/dreamscape/blob/main/journeys/x/authoring/research/field-note.md" })).toBe(true);
   });
 
   it("refuses a bad date, an unknown status and the old format; a non-Japanese reason is only a warning", () => {

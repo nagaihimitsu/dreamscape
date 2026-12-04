@@ -2,10 +2,10 @@
 
 ヒロイン以外の人物の台詞に声を付けるときの手順です。人物ごとに声のモデルを選び（配役）、声を作る人に渡す依頼書を作り、届いた声をゲームに入れるまでを書きます。
 
-- 元にしたのは、インド編（`golden_triangle`）の 2026-11-17 の配役です。69人・703行を配役し、依頼書を2つ作りました（[声の記録の「2026-11-17_cast/」](journeys/golden_triangle/voice/README.md#2026-11-17_cast)）。
+- 元にしたのは、インド編（`golden_triangle`）の 2026-11-17 の配役です。69人・703行を配役し、依頼書を2つ作りました（[声の記録の「2026-11-17_cast/」](../journeys/golden_triangle/authoring/voice/README.md#2026-11-17_cast)）。
 - ヒロインの声の頼み方・受け取り方と、道具の細かい決まりは [発注マニュアル](ORDERING_MANUAL.md) の3〜4章にあります（ヒロイン以外の人物は [3.6](ORDERING_MANUAL.md#36-ヒロイン以外の人物の声配役と依頼書)）。
 - 決まりの元は [AGENTS.md](../AGENTS.md) です。この手引きと食い違うときは、そちらに従います。
-- 書き方は発注マニュアルと同じです：`<旅行編>` は `content/journeys/<旅行編ID>/`、`<制作資料>` は `authoring/journeys/<旅行編ID>/`。
+- 書き方は発注マニュアルと同じです：`<旅行編>` は `journeys/<旅行編ID>/content/`、`<制作資料>` は `journeys/<旅行編ID>/authoring/`。
 
 ## 目次
 
@@ -60,7 +60,7 @@
 
 - **根拠を書きます。** 台本（台詞・地の文）、立ち絵、データ（`progression/story.json` の人物、`battles/catalog.json`）から決めます。根拠がない所は「推定」「未確認」と書きます。作らないことです。
 - 配役に使うものも一緒に決めます：目標の高さ（Hz の範囲）、必要なこと（例：「老女らしい年齢感」）、避けること（例：「ヒロインに近い高さ」）、同じ場面に出る人物（聞き分けのため）、作る人への読み方の注意。
-- インド編の例：[profiles/](journeys/golden_triangle/voice/casting-2026-11-17/profiles/)（69人の10の特徴・配役に使うもの・根拠）。
+- インド編の例：[profiles/](../journeys/golden_triangle/authoring/voice/casting-2026-11-17/profiles/)（69人の10の特徴・配役に使うもの・根拠）。
 
 ## 3. ① モデルを選ぶ
 
@@ -94,7 +94,7 @@
   - RakumaYue（楽間勇笑。作った声を、素材として使える形で公開できない）
   - JVNV M1/M2/F1/F2（CC BY-SA）は、ほかに合う声がない時だけ。使うときは印を付けて、作者に知らせます。
 - リダは、クレジットと URL を書けば使えます（性的・暴力的な使い方はしない）。
-- **営利にするなら**、非営利だけのモデルの声は録り直しになります。問い合わせが要るモデルもあります（インド編の一覧は [casting.md](journeys/golden_triangle/voice/casting-2026-11-17/casting.md) の「決めてほしいこと・確かめてほしいこと」）。
+- **営利にするなら**、非営利だけのモデルの声は録り直しになります。問い合わせが要るモデルもあります（インド編の一覧は [casting.md](../journeys/golden_triangle/authoring/voice/casting-2026-11-17/casting.md) の「決めてほしいこと・確かめてほしいこと」）。
 
 モデルごとに、規約の本文で次を確かめます。
 
@@ -144,14 +144,14 @@ npm run voice:pitch -- 見本1.wav 見本2.mp3
 
 ### 3.7 記録を残す
 
-- 配役の記録（なぜそのモデルか、測った高さ、合い具合、権利の印、代わりの候補、試聴する組）を `<制作資料>/voice/casting-<日付>/` に残します。インド編：[casting-2026-11-17/](journeys/golden_triangle/voice/casting-2026-11-17/casting.md)。
+- 配役の記録（なぜそのモデルか、測った高さ、合い具合、権利の印、代わりの候補、試聴する組）を `<制作資料>/voice/casting-<日付>/` に残します。インド編：[casting-2026-11-17/](../journeys/golden_triangle/authoring/voice/casting-2026-11-17/casting.md)。
 - **声の印象・年齢感は、カタログの説明と高さの測定から推した推定です。** 聞いて確かめていないことを、記録と依頼書に書きます。
 
 ## 4. ② 依頼書を書く
 
 ### 4.1 cast.json
 
-配役を `<制作資料>/voice/cast.json` に書きます（ゲームは読みません）。形は `scripts/voice-cast.ts`、例はインド編の [cast.json](journeys/golden_triangle/voice/cast.json)。
+配役を `<制作資料>/voice/cast.json` に書きます（ゲームは読みません）。形は `scripts/voice-cast.ts`、例はインド編の [cast.json](../journeys/golden_triangle/authoring/voice/cast.json)。
 
 ```json
 {
@@ -242,7 +242,7 @@ D3「「……」まで録る」：名前の手前まで録って、名前は字
    - 人数が多いと「声」の欄が長くなるので、出典・権利の一覧では「声の出典（○件）」を開いて見る形にしてあります。
    - `creditJa`：`cast.json` の `model.creditJa` の、規約が求める書き方。クレジットが任意のモデルも、声の出所として載せます。実在の人の声から作ったモデルは「音声合成モデル『○○』」の形にし、「CV:○○」のように本人が演じたと読める書き方をしません。
 5. **聞いて確かめる。**
-   - 配役の記録の「作者の耳で確かめてほしい組」を、続けて聞きます（インド編：[casting.md](journeys/golden_triangle/voice/casting-2026-11-17/casting.md) の「2. 作者の耳で確かめてほしい組」）。同じモデルを使う2人が別の人に聞こえるか、年齢感、同じ場面の人と聞き分けられるか。
+   - 配役の記録の「作者の耳で確かめてほしい組」を、続けて聞きます（インド編：[casting.md](../journeys/golden_triangle/authoring/voice/casting-2026-11-17/casting.md) の「2. 作者の耳で確かめてほしい組」）。同じモデルを使う2人が別の人に聞こえるか、年齢感、同じ場面の人と聞き分けられるか。
    - 届いた声の高さを測ります：`npm run voice:pitch -- <旅行編>/public/assets/voice/<ID>.mp3`。配役の目標の範囲に入るか。
    - 数字と漢字の読み、辞書に入れた語、「読み（仮）」の語を聞きます。
    - `npm run content:build` が通るか。ゲームの設定「台詞の声を出す」で、場面の中で聞きます。

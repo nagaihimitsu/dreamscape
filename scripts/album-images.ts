@@ -17,7 +17,7 @@ export function albumFolderLayer(sources: Pick<ContentSources, "layers">, file: 
     file.startsWith(path.join(layer.directory, "public", ...ALBUM_IMAGE_FOLDER.split("/")) + path.sep));
 }
 
-/** A journey's album folder as messages show it (`content/journeys/<journeyId>/public/assets/album`). */
+/** A journey's album folder as messages show it (`journeys/<journeyId>/content/public/assets/album`). */
 export function albumFolderPath(sources: Pick<ContentSources, "root">, layer: ContentLayer): string {
   return displayPath(sources.root, path.join(layer.directory, "public", ...ALBUM_IMAGE_FOLDER.split("/")));
 }

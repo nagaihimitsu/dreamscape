@@ -98,7 +98,7 @@ uv run --with pillow --with numpy --with opencv-python-headless python \
 
 ## 7. 着る場面を書く
 
-`characters.json` の `wardrobe` に書きます。優先の順は、**場面 → 都市 → 国 → 地域の標準の衣装 → 基本の衣装**です。旅行編の場面・都市は、その旅行編の `content/journeys/<旅行編ID>/presentation/characters.json` に書けます（ミラノ編はここに `wardrobe.cities` がある）。
+`characters.json` の `wardrobe` に書きます。優先の順は、**場面 → 都市 → 国 → 地域の標準の衣装 → 基本の衣装**です。旅行編の場面・都市は、その旅行編の `journeys/<旅行編ID>/content/presentation/characters.json` に書けます（ミラノ編はここに `wardrobe.cities` がある）。
 
 ```json
 "wardrobe": {

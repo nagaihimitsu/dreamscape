@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { SAMPLE_JOURNEY_DIRECTORY, SAMPLE_JOURNEY_ID } from "./content-layout";
+import { journeyContentPath, SAMPLE_JOURNEY_DIRECTORY, SAMPLE_JOURNEY_ID } from "./content-layout";
 
 // npm run story:move-memos -- --journey <journeyId> --from <storyId> --to <storyId> [--write]
 // When a scene moves into a place file (the unified event design, stage 3a), its lines' expression and
@@ -27,7 +27,7 @@ if (isMain) {
   const value = (name: string) => { const index = args.indexOf(name); return index >= 0 ? args[index + 1] : undefined; };
   const [journeyId, from, to] = [value("--journey"), value("--from"), value("--to")];
   if (!journeyId || !from || !to) throw new Error("Usage: npm run story:move-memos -- --journey <journeyId> --from <storyId> --to <storyId> [--write]");
-  const folder = journeyId === SAMPLE_JOURNEY_ID ? SAMPLE_JOURNEY_DIRECTORY : path.join("content", "journeys", journeyId);
+  const folder = journeyId === SAMPLE_JOURNEY_ID ? SAMPLE_JOURNEY_DIRECTORY : journeyContentPath(journeyId);
   for (const relative of MEMO_FILES) {
     const file = path.join(process.cwd(), folder, relative);
     if (!existsSync(file)) continue;

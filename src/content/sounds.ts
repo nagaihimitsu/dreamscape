@@ -5,7 +5,7 @@ import { japaneseText } from "./text-language";
 // shared sounds, a journey's public/ for that journey's own), served at `assets/se/<ID>.mp3` (all public/ folders are
 // served as one, so an ID names one file in the whole build). Each layer lists its sounds and where they come from in
 // its presentation/sounds.json (content/presentation/sounds.json for the root public/,
-// content/journeys/<journeyId>/presentation/sounds.json for that journey's). A line's `# se: <ID>` (src/content/tags.ts)
+// journeys/<journeyId>/content/presentation/sounds.json for that journey's). A line's `# se: <ID>` (src/content/tags.ts)
 // plays one; the game plays the system sounds below by itself (src/audio/sound-effects.ts). content:build checks the
 // lists, the files and the tags (scripts/sound-files.ts) and writes each sound's volume to
 // src/content/generated/sound-volumes.json; ≡メニュー's 「出典・権利の一覧」 lists the sources (src/content/credits.ts).

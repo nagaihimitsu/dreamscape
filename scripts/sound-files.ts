@@ -40,7 +40,7 @@ export const SOUND_FILES: ListedAudio = {
   kind: SOUNDS_KIND, key: "sounds", folder: SOUND_FOLDER, pathOf: soundPath, idOf: soundIdOf, ja: "効果音", jaShort: "音", en: "sound",
 };
 
-/** A layer's folder of a kind of audio file as messages show it (`public/assets/se`, `content/journeys/<journeyId>/public/assets/se`). */
+/** A layer's folder of a kind of audio file as messages show it (`public/assets/se`, `journeys/<journeyId>/content/public/assets/se`). */
 export function audioFolderPath(sources: Pick<ContentSources, "root">, layer: ContentLayer, folder: string): string {
   const publicFolder = layer.type === "core" ? path.join(sources.root, "public") : path.join(layer.directory, "public");
   return displayPath(sources.root, path.join(publicFolder, ...folder.split("/")));

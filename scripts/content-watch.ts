@@ -2,12 +2,12 @@ import { spawn, type ChildProcess } from "node:child_process";
 import { existsSync, readdirSync, statSync, watch, type FSWatcher } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { SAMPLE_JOURNEY_DIRECTORY } from "./content-layout";
+import { JOURNEY_CONTENT_DIRECTORY, JOURNEYS_DIRECTORY, SAMPLE_JOURNEY_DIRECTORY } from "./content-layout";
 
 // npm run content:watch [-- --with-sample]   /   npm run dev:watch [-- --with-sample]
 // Generates the content (npm run content:build) once, then again whenever a
-// file below content/ or public/ (and the sample journey with --with-sample)
-// changes, so that a running dev server shows edited Ink, JSON and images.
+// file below content/, public/ or a journey's content/ (journeys/<journeyId>/content/;
+// and the sample journey with --with-sample) changes, so that a running dev server shows edited Ink, JSON and images.
 // dev:watch (--dev) also starts the dev server (vite) after the first build that
 // succeeds (as `npm run dev` does not start it when its content:build fails) and
 // stops it together with the watcher. A failed build leaves the previous
@@ -20,7 +20,7 @@ const toolTemporaryFile = /\.(?:journey-release|journey-rollback|city-bundle|cit
 /**
  * Whether a changed path (relative to a watched folder) should start a build:
  * not editor swap or backup files, the tools' temporary files, or anything in a
- * dot folder (journey:new prepares a journey in content/journeys/.new-…).
+ * dot folder (journey:new prepares a journey in journeys/.new-…).
  */
 export function triggersRebuild(relative: string): boolean {
   const parts = relative.split(/[\\/]/u).filter(Boolean);
@@ -28,6 +28,16 @@ export function triggersRebuild(relative: string): boolean {
   const name = parts.at(-1);
   if (!name) return true;
   return !(name.endsWith("~") || name.startsWith("#") || /\.(?:swp|swx|tmp)$/u.test(name) || toolTemporaryFile.test(name));
+}
+
+/**
+ * Whether a changed path below journeys/ (relative to it) is one that content:build
+ * reads: a journey's content/, or a journey folder itself (added, renamed or
+ * removed). A journey's drafts, tools and tests (authoring/, scripts/, tests/) are not.
+ */
+export function journeyChangeTriggersRebuild(relative: string): boolean {
+  const parts = relative.split(/[\\/]/u).filter(Boolean);
+  return parts.length <= 1 || parts[1] === JOURNEY_CONTENT_DIRECTORY;
 }
 
 /**
@@ -170,7 +180,7 @@ export function devServerExitCode(code: number | null, signal: NodeJS.Signals | 
 }
 
 function watchContent(root: string, withSample: boolean, dev: boolean): void {
-  const folders = ["content", "public", ...(withSample ? [SAMPLE_JOURNEY_DIRECTORY] : [])];
+  const folders = ["content", JOURNEYS_DIRECTORY, "public", ...(withSample ? [SAMPLE_JOURNEY_DIRECTORY] : [])];
   const missing = folders.filter((folder) => !existsSync(path.join(root, folder)));
   if (missing.length) throw new Error(`監視するフォルダがありません: ${missing.join("、")}（リポジトリの最上位で実行してください）`);
   const changed = new Set<string>();
@@ -223,7 +233,7 @@ function watchContent(root: string, withSample: boolean, dev: boolean): void {
     setTimeout(() => process.exit(exitCode), 5000).unref();
   };
   for (const folder of folders) watchers.push(watchFolderTree(path.join(root, folder), (file) => {
-    if (file !== null && !triggersRebuild(file)) return;
+    if (file !== null && (!triggersRebuild(file) || (folder === JOURNEYS_DIRECTORY && !journeyChangeTriggersRebuild(file)))) return;
     changed.add(file === null ? `${folder}/` : `${folder}/${file}`);
     scheduler.notify();
   }, (error) => {

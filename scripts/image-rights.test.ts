@@ -12,7 +12,7 @@ import { checkImageRights, imageJourneyIndex, isImagePath, OWN_ARTWORK_KIND, own
 
 const root = path.join(path.sep, "virtual", "dreamscape");
 const json = (value: unknown) => JSON.stringify(value);
-const trip = "content/journeys/trip_a";
+const trip = "journeys/trip_a/content";
 const own = (...groups: string[][]) => json({ schemaVersion: 1, artworks: groups.map((paths) => ({ noteJa: "テスト用の自作の絵", paths })) });
 const asset = (assetPath: string, licenseName = "CC BY 4.0", modificationJa = "改変なし。") =>
   ({ id: path.posix.basename(assetPath, path.posix.extname(assetPath)), path: assetPath, licenseName, modificationJa });
@@ -147,13 +147,13 @@ describe("image rights", () => {
 
 describe("image journey index", () => {
   it("records which journey's tourism catalog registers each photo, in manifest and catalog order", () => {
-    const tripB = "content/journeys/trip_b";
+    const tripB = "journeys/trip_b/content";
     const sources = load({
       ...files(),
       [`${trip}/tourism/catalog.json`]: json({ schemaVersion: 1, assets: [{ id: "a_spot" }, { id: "a_square" }] }),
       [`${tripB}/manifest.json`]: json({ schemaVersion: 1, order: 5, id: "trip_b", status: "preparing", cities: [] }),
       [`${tripB}/tourism/catalog.json`]: json({ schemaVersion: 1, assets: [{ id: "b_harbour" }] }),
-      "content/journeys/trip_c/manifest.json": json({ schemaVersion: 1, order: 20, id: "trip_c", status: "preparing", cities: [] }),
+      "journeys/trip_c/content/manifest.json": json({ schemaVersion: 1, order: 20, id: "trip_c", status: "preparing", cities: [] }),
     });
     expect(imageJourneyIndex(sources)).toEqual({ schemaVersion: 1, journeys: { trip_b: ["b_harbour"], trip_a: ["a_spot", "a_square"], trip_c: [] } });
     expect(Object.keys(imageJourneyIndex(sources).journeys)).toEqual(["trip_b", "trip_a", "trip_c"]);

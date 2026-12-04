@@ -2,7 +2,7 @@ import { z } from "zod";
 import { saysPlayerSetName } from "./voice-files";
 import { cityOfFile, HEROINE_VOICE, voiceNameJa, type VoiceLine, type VoiceScript } from "./voice-script";
 
-// The cast of a journey's voices other than the heroine's (2026-11-17 user request): authoring/journeys/<journeyId>/
+// The cast of a journey's voices other than the heroine's (2026-11-17 user request): journeys/<journeyId>/authoring/
 // voice/cast.json (optional; the game never reads it) says, for each voice of voice:script (a character), who they are
 // (ten attributes the author decides from), which model of which engine voices them (an AivisHub model for
 // AivisSpeech, or a VOICEVOX character), its style and settings, and why. One model is one voice of the journey, but

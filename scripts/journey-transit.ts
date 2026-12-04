@@ -11,7 +11,7 @@ export type JourneyTransitPlan = { journeyId: string; modes: string[] };
 
 export function journeyTransitPlan(sources: ContentSources, journeyId: string): JourneyTransitPlan {
   const journey = journeyCatalogOf(sources).journeys.find((entry) => entry.id === journeyId);
-  if (!journey) throw new Error(`旅行編「${journeyId}」は登録されていません（content/journeys/<旅行編ID>/manifest.json）。` +
+  if (!journey) throw new Error(`旅行編「${journeyId}」は登録されていません（journeys/<旅行編ID>/content/manifest.json）。` +
     `登録されている旅行編: ${journeyCatalogOf(sources).journeys.map((entry) => entry.id).join(", ") || "なし"}`);
   return { journeyId, modes: journey.transportModes.map((mode) => mode.id) };
 }

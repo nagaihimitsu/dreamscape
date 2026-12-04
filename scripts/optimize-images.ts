@@ -183,7 +183,7 @@ export async function applyPortraitSteps(steps: readonly PortraitStep[]): Promis
 function loadSources(root: string, journeyId?: string): ContentSources {
   const sources = loadContentSources(root);
   if (journeyId && !sources.manifests.some((manifest) => manifest.id === journeyId))
-    throw new Error(`旅行編「${journeyId}」がありません（content/journeys/<旅行編ID>/manifest.json）。`);
+    throw new Error(`旅行編「${journeyId}」がありません（journeys/<旅行編ID>/content/manifest.json）。`);
   return sources;
 }
 

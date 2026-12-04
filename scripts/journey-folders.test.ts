@@ -32,8 +32,8 @@ import { GENERATED_PUBLIC_DIRECTORY, journeyDirectory, MIRROR_DIRECTORY, SAMPLE_
 import { buildContent } from "./content-pipeline";
 import { journeyCatalogOf, listFiles, loadContentSources, readJourneyManifests } from "./content-sources";
 
-// Acceptance tests of the journey-folder layout: a journey is one folder below
-// content/journeys/, so adding, renaming or removing a folder is all it takes
+// Acceptance tests of the journey-folder layout: a journey's content is the
+// content/ folder of its folder journeys/<journeyId>/, so adding, renaming or removing a folder is all it takes
 // (plus `npm run content:build`). Every test works on a temporary copy of the
 // repository's content of its own, so a test that times out halfway (under a
 // heavy load) cannot leave the next test a half-changed copy.
@@ -122,14 +122,13 @@ describe("journey folders", () => {
     const original = readFileSync(manifestFile, "utf8");
     const originalStory = readFileSync(path.join(source, "progression/story.json"), "utf8");
     const storyFile = path.join(clone, "progression/story.json");
-    // The folder name and the manifest ID are the journey's identity; its authoring files move with it.
-    renameSync(source, clone);
-    renameSync(path.join(root, "authoring/journeys/golden_triangle"), path.join(root, "authoring/journeys/gt_clone"));
+    // The folder name and the manifest ID are the journey's identity; its authoring files move with the folder.
+    renameSync(path.dirname(source), path.dirname(clone));
     try {
       const renamed = original.replace('"id": "golden_triangle"', '"id": "gt_clone"');
       writeFileSync(path.join(clone, "manifest.json"), renamed);
-      await expect(buildContent(root)).rejects.toThrow("Keep the authoring files of gt_clone below authoring/journeys/gt_clone/");
-      writeFileSync(path.join(clone, "manifest.json"), renamed.replaceAll("authoring/journeys/golden_triangle/", "authoring/journeys/gt_clone/"));
+      await expect(buildContent(root)).rejects.toThrow("Keep the authoring files of gt_clone below journeys/gt_clone/authoring/");
+      writeFileSync(path.join(clone, "manifest.json"), renamed.replaceAll("journeys/golden_triangle/authoring/", "journeys/gt_clone/authoring/"));
       // The heroine's SNS (progression/story.json heroineSns) is written under its journey's ID too.
       const story = JSON.parse(originalStory);
       if (story.heroineSns?.golden_triangle) {
@@ -158,8 +157,7 @@ describe("journey folders", () => {
     } finally {
       writeFileSync(path.join(clone, "manifest.json"), original);
       writeFileSync(storyFile, originalStory);
-      renameSync(clone, source);
-      renameSync(path.join(root, "authoring/journeys/gt_clone"), path.join(root, "authoring/journeys/golden_triangle"));
+      renameSync(path.dirname(clone), path.dirname(source));
     }
   });
 
