@@ -14,12 +14,12 @@ const story = `VAR heroine_name = ""
   よし -> END
 * [まだ # option: no]
   -> END
-これは英語です。 # letter: card # translation: これは英語です。
+To the gate. # letter: card # translation: 門へ。
 `;
 
 describe("the English version's stories", () => {
   it("reads a story's lines and text tags, a choice's words in its brackets", () => {
-    expect(inkUnits(story)).toEqual({ lines: ["こんにちは、{heroine_name}。", "「はい」", "まだ", "よし", "これは英語です。"], tags: ["門の前"] });
+    expect(inkUnits(story)).toEqual({ lines: ["こんにちは、{heroine_name}。", "「はい」", "よし", "まだ"], tags: ["門の前"] });
   });
 
   it("puts the English in place, leaves out the translations and voices, and keeps the story's shape", () => {
