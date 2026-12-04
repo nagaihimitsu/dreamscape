@@ -242,6 +242,11 @@ export type SiteLists = {
   engine: string;
   /** Every file the lists name, once: the whole list's, the lists of the journeys and, when read with `all`, the files of the journeys players cannot open yet. */
   files: OfflineFile[];
+  /**
+   * The parts the whole list is made of (a build of 編パック計画の段階2d and later; none before): the engine's files, and
+   * each journey's list read (its served path and what it names), by journey.
+   */
+  parts?: { engine: OfflineFile[]; journeys: Record<string, { path: string; list: JourneyList }> };
 };
 
 /** Why a build's parts do not make a list: which part, and what is wrong with it. */
@@ -291,6 +296,7 @@ export async function readSiteLists(reader: ListReader, { all = false, mixed = f
   if (offline.engine !== engine.build && !mixed) return malformed(JOURNEYS_LIST_FILE, "other-engine");
   const indexFile: OfflineFile = [JOURNEYS_LIST_FILE, indexBytes.byteLength, listSha(await reader.digest(indexBytes))];
   const journeys: Record<string, JourneyList> = {};
+  const parts: NonNullable<SiteLists["parts"]> = { engine: engine.files, journeys: {} };
   const files: OfflineFile[] = [...engine.files, indexFile];
   for (const [journeyId, file] of Object.entries(offline.lists)) {
     if (!all && !offline.playable.includes(journeyId)) continue;
@@ -302,6 +308,7 @@ export async function readSiteLists(reader: ListReader, { all = false, mixed = f
     const list = readJourneyList(parsed(bytes));
     if (typeof list === "string") return malformed(path, "unreadable");
     journeys[journeyId] = list;
+    parts.journeys[journeyId] = { path, list };
     files.push([path, bytes.byteLength, sha], ...list.files, ...list.shared);
   }
   const seen = new Set<string>();
@@ -311,5 +318,5 @@ export async function readSiteLists(reader: ListReader, { all = false, mixed = f
   }
   const list = joinOfflineLists(engine, { file: indexFile, offline }, journeys);
   if (list === "malformed") return malformed(OFFLINE_LIST_FILE, "join");
-  return { kind: "lists", lists: { list, engine: engine.build, files } };
+  return { kind: "lists", lists: { list, engine: engine.build, files, parts } };
 }

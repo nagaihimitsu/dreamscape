@@ -1,18 +1,14 @@
 import { useState } from "react";
-import characterData from "../content/generated/content/presentation/characters.json";
 import { CharacterPortrait } from "../components/CharacterPortrait";
 import { CanalScene } from "../components/CanalScene";
 import { presentation } from "../content";
-import {
-  characterCatalogSchema,
-  characterImage,
-  resolveCharacterCostume,
-} from "../content/character-assets";
+import { characterImage, resolveCharacterCostume } from "../content/character-assets";
+import { characterCatalog } from "../components/character-catalog";
 import "../features/romance/romance-scene.css";
 import "./character-preview.css";
 
-const catalog = characterCatalogSchema.parse(characterData);
-const heroine = catalog.characters.find((character) => character.id === "heroine")!;
+// The game's catalog, once every journey is loaded (src/main.tsx): the heroine is the shared part's.
+const heroine = characterCatalog.characters.find((character) => character.id === "heroine")!;
 const expressionLabels: Record<string, string> = {
   neutral: "通常",
   smile: "微笑み",
@@ -40,7 +36,7 @@ export default function CharacterPreview() {
   const [layout, setLayout] = useState("fit");
   const [showDialogue, setShowDialogue] = useState(true);
   const [failedPath, setFailedPath] = useState<string | null>(null);
-  const resolved = resolveCharacterCostume(heroine, catalog.wardrobe, {
+  const resolved = resolveCharacterCostume(heroine, characterCatalog.wardrobe, {
     costume: costumeId || undefined,
     pose: poseId || undefined,
   });
@@ -99,7 +95,7 @@ export default function CharacterPreview() {
             setEmotion(event.target.value);
             setFailedPath(null);
           }}>
-            {(catalog.expressionIds ?? ["neutral", "shy"]).map((id) => (
+            {(characterCatalog.expressionIds ?? ["neutral", "shy"]).map((id) => (
               <option key={id} value={id}>{expressionLabels[id] ?? id} ({id})</option>
             ))}
           </select>

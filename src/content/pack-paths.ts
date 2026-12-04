@@ -14,3 +14,14 @@ export function packPath(journeyId: string, file: string): string {
 
 /** The served path of a file of a pack: it never changes once written, as its name follows its content. */
 export const PACK_PATH = /^journeys\/[a-z][a-z0-9_]*\/(?:pack|english|credits)-[0-9a-f]{16}\.json$/u;
+
+/**
+ * The form of the packs this game reads (編パック計画の段階2e): the list of the journeys names each journey's
+ * (`formats`), and the game opens only a journey whose pack is of this form (src/content/journey-index.ts); any other
+ * counts as one players cannot open yet, so a page of another build never meets a pack it cannot read (while a publish
+ * is under way, or a page left open). Raise it whenever a pack written by this source would not read right in the game
+ * of the published build: a new or changed key of a journey's part (scripts/content-outputs.ts JourneyPart), of a
+ * catalog or of a generated file the parts bring, or of the pack's English or credits. Every pack is then written anew
+ * by the next whole publish (npm run site:publish); a journey alone cannot go up over a game of another form.
+ */
+export const PACK_FORMAT = 1;

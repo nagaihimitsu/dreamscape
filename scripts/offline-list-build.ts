@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 // With their extensions: vite.config.ts loads this module through scripts/service-worker-build.ts (Vite's native config loader asks for them).
 import { entryScript } from "./dist-guard.ts";
 import type { JourneyFiles } from "./journey-files.ts";
+import { fileRule } from "../src/sw/cache-rules.ts";
 import {
   JOURNEYS_LIST_FILE, journeyListPath, listSha, OFFLINE_LIST_FILE, readEngineList, UNLISTED_FILES, type EngineList, type JourneyList, type OfflineFile, type OfflineList,
 } from "../src/offline/list.ts";
@@ -111,6 +112,19 @@ export function offlineLists(input: {
     journeys[journeyId] = { list, path: journeyListPath(journeyId, `offline-${listSha(createHash("sha256").update(text).digest("hex"))}.json`), text };
   }
   return { engine, journeys };
+}
+
+/**
+ * The version of the journeys' pictures and sounds, which the list of the journeys names (`media`; the worker's media
+ * cache, src/sw/cache-rules.ts cacheNames): a hash of each media file's path and listed hash in the journeys' lists. It
+ * is read from the lists alone, so that a publish of one journey (scripts/site-publish.ts journeyPublish) names the
+ * version a whole build of the same files would.
+ */
+export function journeysMediaVersion(files: readonly OfflineFile[]): string {
+  const hash = createHash("sha256");
+  const media = new Map(files.filter(([file]) => fileRule(file) === "media").map(([file, , sha]) => [file, sha]));
+  for (const file of [...media.keys()].sort()) hash.update(`${file}\0${media.get(file)}\n`);
+  return hash.digest("hex").slice(0, 16);
 }
 
 /**

@@ -1,15 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import audioLayersJson from "../content/generated/audio-layers.json";
-import soundCatalogJson from "../content/generated/content/presentation/sounds.json";
-import musicJson from "../content/generated/music.json";
-import ambienceJson from "../content/generated/ambience.json";
-import { audioLayersSchema } from "../content/audio-layers";
+import { gameCatalog } from "../content/game-catalogs";
+import { audioLayersSchema, CORE_LAYER_ID } from "../content/audio-layers";
 import { soundCatalogSchema } from "../content/sounds";
 import { musicDataSchema } from "../content/music";
 import { ambienceDataSchema } from "../content/ambience";
 import { albumImages, cityContents, episodes, getCities, getCityContent, getCityStoryBackground, presentation } from "../content";
 import { encounters } from "../content/encounters";
-import { getJourney, getJourneyForCity } from "../content/journeys";
+import { getJourney, getJourneyForCity, journeys } from "../content/journeys";
 import { getTransportModes, type TransportMode } from "../content/transport";
 import { SCENE_SHAKE_SIZES, WEATHER_KINDS, type ItemOutTag, type SceneShakeSize, type WeatherKind } from "../content/tags";
 import { holdSceneCues, playSe, playSound, useSoundEffectSettings } from "../audio/sound-effects";
@@ -56,11 +53,15 @@ import "./effects-room.css";
 // by the scene builders and never saved. Everything it plays stops as it closes. Only Debug's speed of the voices is
 // this device's (src/app/debug-mode.ts, the same value as ≡メニュー's Debug part), as the voices are auditioned here.
 
-const parsedLayers = audioLayersSchema.safeParse(audioLayersJson);
-const LAYERS = parsedLayers.success ? parsedLayers.data.layers : [];
-const parsedSounds = soundCatalogSchema.safeParse(soundCatalogJson);
-const parsedMusic = musicDataSchema.safeParse(musicJson);
-const parsedAmbience = ambienceDataSchema.safeParse(ambienceJson);
+// The lists as the game holds them once Debug has loaded every journey (src/main.tsx loadAllJourneyContent): the shared
+// part's with every journey's part added, so the game's own files name no journey (編パック計画の段階2e).
+const parsedLayers = audioLayersSchema.safeParse(gameCatalog("audio-layers.json"));
+/** The journeys' parts come in as they load: the layers in their order again, the shared one first. */
+const layerRank = (layerId: string) => (layerId === CORE_LAYER_ID ? -1 : journeys.findIndex((journey) => journey.id === layerId));
+const LAYERS = parsedLayers.success ? [...parsedLayers.data.layers].sort((left, right) => layerRank(left.id) - layerRank(right.id)) : [];
+const parsedSounds = soundCatalogSchema.safeParse(gameCatalog("presentation/sounds.json"));
+const parsedMusic = musicDataSchema.safeParse(gameCatalog("music.json"));
+const parsedAmbience = ambienceDataSchema.safeParse(gameCatalog("ambience.json"));
 /** Which list could not be read (the room then lists what it can). */
 const LIST_PROBLEMS = [
   !parsedLayers.success && "音の層の一覧（audio-layers.json）",

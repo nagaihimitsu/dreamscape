@@ -7,6 +7,7 @@ import { type journeySchema } from "./journey-schemas";
 import type { TourismCatalog } from "./tourism-schemas";
 import type { travelCatalogSchema, travelSettingsSchema } from "./travel-schemas";
 import { bundledParts, englishLoaders, partLoaders } from "./journey-part-files";
+import { journeyIndex } from "./journey-index";
 import { addCatalogParts, gameCatalog, sharedPart } from "./game-catalogs";
 import { addEnglishText, inEnglish, localizeContent } from "../i18n";
 import { type tourCatalogSchema, type Tour } from "./tour-schemas";
@@ -215,11 +216,12 @@ function addJourneyPart(data: unknown, journeyId?: string): void {
 }
 // The parts that come with the game: none in a production build, every one on the development server and in the unit
 // tests (journey-part-files.ts), which then read any journey's content at once (in the journeys' order, as content:build
-// merged them).
+// merged them: the catalog's, which is the manifests' order).
 function addBundledParts(): void {
   addJourneyPart(sharedPart);
-  const ordered = [...sharedPart.journeyOrder.filter((journeyId) => Object.hasOwn(bundledParts, journeyId)),
-    ...Object.keys(bundledParts).filter((journeyId) => !sharedPart.journeyOrder.includes(journeyId))];
+  const order = journeyIndex.journeys.map((journey) => journey.id);
+  const ordered = [...order.filter((journeyId) => Object.hasOwn(bundledParts, journeyId)),
+    ...Object.keys(bundledParts).filter((journeyId) => !order.includes(journeyId))];
   for (const journeyId of ordered) addJourneyPart(bundledParts[journeyId]);
 }
 const pendingParts = new Map<string, Promise<void>>();

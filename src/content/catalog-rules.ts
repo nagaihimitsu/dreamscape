@@ -119,6 +119,8 @@ export const GENERATED_FILE_RULES = {
   "music.json": { mode: "nested", fields: { schemaVersion: same, sources: concat, tracks: concat, root: core, journeys: record } },
   // The ambience: every layer's sources and tracks, and each journey's places' own tracks.
   "ambience.json": { mode: "nested", fields: { schemaVersion: same, sources: concat, tracks: concat, journeys: record } },
+  // Which layer gives each sound, track, ambience track and voice (Debug's 音と演出の見本): one entry per layer.
+  "audio-layers.json": { mode: "nested", fields: { schemaVersion: same, layers: concat } },
 } as const satisfies Readonly<Record<string, FieldRule>>;
 
 /** The rule a value of the parts comes together by: a catalog's (by its kind) or a generated file's (by its name). */

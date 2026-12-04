@@ -5,7 +5,7 @@ import type { Plugin } from "vite";
 // With their extensions: vite.config.ts imports this module (Vite's native config loader asks for them).
 import { LAST_JOURNEY_KEY, RECENT_JOURNEYS_KEY } from "../src/app/last-journey.ts";
 import { KEPT_JOURNEYS_KEY } from "../src/offline/kept-journeys.ts";
-import { JOURNEY_INDEX_FILE, packPath } from "../src/content/pack-paths.ts";
+import { JOURNEY_INDEX_FILE, PACK_FORMAT, packPath } from "../src/content/pack-paths.ts";
 import { englishTextOf } from "../src/i18n/english-text.ts";
 import { SAVE_KEY } from "../src/persistence/keys.ts";
 import { journeyPhysicalKey, SAVE_SLOTS } from "../src/persistence/journey-storage.ts";
@@ -43,7 +43,9 @@ export function journeyPackPreloadScript(saveKeys: readonly string[] = journeySa
     `.then(function(r){if(!r.ok)throw new Error(r.status);return r.json()});window.__dreamscapeJourneyIndex=x;` +
     `x.then(function(d){var p={},f=null,j=null,r=[],k=[],w=true,i,s;` +
     // The playable journeys and their packs, in the list's order.
-    `for(i=0;i<d.journeys.length;i++){s=d.journeys[i];if(s.status==="available"&&o.call(d.packs,s.id)){p[s.id]=d.packs[s.id];if(f===null)f=s.id}}` +
+    // (A pack of another form than the game reads counts as none: src/content/journey-index.ts readableJourneys.)
+    `for(i=0;i<d.journeys.length;i++){s=d.journeys[i];if(s.status==="available"&&o.call(d.packs,s.id)&&d.formats&&d.formats[s.id]===${PACK_FORMAT})` +
+    `{p[s.id]=d.packs[s.id];if(f===null)f=s.id}}` +
     `if(f===null)return;` +
     // A stored list: the playable journeys it names (anything else counts as none).
     `function a(v){try{v=JSON.parse(v)}catch(e){return[]}return Array.isArray(v)?v.filter(function(x){return typeof x==="string"&&o.call(p,x)}):[]}` +
@@ -128,7 +130,8 @@ export function journeyPackFiles(root: string): { fileName: string; source: stri
   });
   const english = emit(ENGLISH_DIRECTORY, "english", (part, id) => ({ ...part, text: englishTextOf(partValues.get(id), englishTable) }));
   const credits = emit(CREDITS_DIRECTORY, "credits", (part) => ({ ...part, englishText: englishTextOf(part, englishTable) }));
-  const index = { ...catalog, packs, english, credits, titleMusic: titleMusicOf(root, Object.keys(packs)) };
+  const formats = Object.fromEntries(Object.keys(packs).map((id) => [id, PACK_FORMAT]));
+  const index = { ...catalog, packs, formats, english, credits, titleMusic: titleMusicOf(root, Object.keys(packs)) };
   files.push({ fileName: JOURNEY_INDEX_FILE, source: `${JSON.stringify({ ...index, englishText: englishTextOf(index, englishTable) })}\n` });
   return files;
 }

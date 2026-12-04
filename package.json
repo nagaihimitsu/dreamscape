@@ -42,6 +42,7 @@
     "journey:readthrough": "tsx scripts/inspect-journey-readthrough.ts",
     "journey:readiness": "tsx scripts/inspect-journey-readiness.ts",
     "journey:release": "tsx scripts/release-journey.ts",
+    "journey:pack": "tsx scripts/journey-pack-cli.ts",
     "journey:transit": "tsx scripts/inspect-journey-transit.ts",
     "balance:report": "tsx scripts/inspect-journey-balance.ts",
     "english:sync": "tsx scripts/english-sync-cli.ts",

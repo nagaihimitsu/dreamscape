@@ -1,6 +1,6 @@
 import { parseEnv } from "node:util";
 import { OFFLINE_LIST_FILE, PAGE_FILE, listSha, type SiteLists } from "../src/offline/list.ts";
-import type { BuiltFile } from "./offline-list-build.ts";
+import { journeysMediaVersion, type BuiltFile } from "./offline-list-build.ts";
 import { JOURNEY_INDEX_FILE } from "../src/content/pack-paths.ts";
 
 // Publishing the built game to a rental server (2026-12-04 user decision: the site moves from GitHub Pages to a rental
@@ -125,12 +125,95 @@ export function publishPlan(built: readonly BuiltFile[], server: SiteLists | und
   const known = new Map((server?.files ?? []).map(([path, , sha]) => [path, sha]));
   const same = (file: BuiltFile) => !all && known.get(file.path) === listSha(file.sha256);
   const byPath = new Map(built.map((file) => [file.path, file]));
-  const upload = built.filter((file) => !LAST_FILES.includes(file.path) && !same(file))
-    .sort((left, right) => (folderKey(left.path) < folderKey(right.path) ? -1 : folderKey(left.path) > folderKey(right.path) ? 1 : 0));
+  const upload = built.filter((file) => !LAST_FILES.includes(file.path) && !same(file)).sort(byFolder);
   const last = LAST_FILES.map((path) => byPath.get(path))
     .filter((file): file is BuiltFile => file !== undefined && !(LAST_WHEN_CHANGED.includes(file.path) && same(file)));
   const remove = [...known.keys()].filter((path) => !byPath.has(path)).sort();
   return { upload, last, remove, unchanged: built.length - upload.length - last.length };
+}
+
+/** The keys of the list of the journeys that name each journey's files and facts, by journey (scripts/journey-parts-build.ts, scripts/offline-list-build.ts withOfflineLists). */
+const JOURNEY_KEYS = ["packs", "formats", "english", "credits", "titleMusic", "offline"] as const;
+
+export type JourneyPublishPlan = {
+  /** The journey's new and changed files (its list, its pack and the files its list names), uploaded first, sorted by folder. */
+  upload: BuiltFile[];
+  /** The new list of the journeys (its text): the server's, with this journey's entry and files from the build. Uploaded after `upload`. */
+  index: string;
+  /** The journey's files on the server that its new list no longer names (its old list among them), removed after the list of the journeys. */
+  remove: string[];
+  /** The journey's files the server already has with the same bytes. */
+  unchanged: number;
+};
+
+/**
+ * What a publish of one journey does (npm run site:publish -- --journey; 編パック計画の段階2e): the journey's files of the
+ * build (`built`, `local`: dist/ and its lists) that the server (`server`, its lists) lacks or has with other bytes go
+ * up, then the server's list of the journeys (`serverIndex`) with this journey's entry and files from the build's
+ * (`localIndex`), a new deploy's number (`release`) and the journeys' media version of the result; then the journey's
+ * files the new list no longer names are removed. The game's own files and the other journeys stay as the server has
+ * them, so the build's game must be the server's, byte for byte (the engine's build): a pack goes up only beside the
+ * game it was made with. With `all`, every file of the journey goes up whatever the server has. Throws a message for the
+ * person when it cannot be done.
+ */
+export function journeyPublishPlan(input: {
+  journeyId: string;
+  built: readonly BuiltFile[];
+  local: SiteLists;
+  localIndex: Record<string, unknown>;
+  server: SiteLists;
+  serverIndex: Record<string, unknown>;
+  release: number;
+  all?: boolean;
+}): JourneyPublishPlan {
+  const { journeyId, local, server, localIndex, serverIndex } = input;
+  const whole = "全体を公開してください（npm run site:publish）。";
+  if (!server.parts) throw new Error(`サーバーの版は、旅行編ごとの一覧のない前の形です。${whole}`);
+  if (serverIndex.engine !== server.engine) throw new Error(`サーバーの前の公開が途中で止まっています（${JOURNEY_INDEX_FILE} と ${OFFLINE_LIST_FILE} が別の公開のもの）。${whole}`);
+  if (local.engine !== server.engine)
+    throw new Error(`サーバーのゲームの本体（ページ・プログラム・共通のデータ）が、このソースのビルドと違います。旅行編だけを上げると、その旅行編が本体と合わなくなるかもしれません。${whole}`);
+  const part = local.parts?.journeys[journeyId];
+  const entries = (index: Record<string, unknown>) => (Array.isArray(index.journeys) ? index.journeys as { id: string }[] : []);
+  const entry = entries(localIndex).find((journey) => journey.id === journeyId);
+  if (!part || !entry) throw new Error(`dist/ のビルドに ${journeyId} の一覧がありません。`);
+  const byPath = new Map(input.built.map((file) => [file.path, file]));
+  const paths = [part.path, ...[...part.list.files, ...part.list.shared].map(([file]) => file)];
+  const sent = paths.map((file) => {
+    const built = byPath.get(file);
+    if (!built) throw new Error(`dist/ に ${file} がありません（${journeyId} の一覧が挙げるファイル）。npm run site:publish -- --journey ${journeyId} でビルドからやり直してください。`);
+    return built;
+  });
+  const known = new Map(server.files.map(([file, , sha]) => [file, sha]));
+  const upload = sent.filter((file) => input.all || known.get(file.path) !== listSha(file.sha256)).sort(byFolder);
+  // The journeys in the build's order (this one's entry from the build, the others' from the server), then those only the server has.
+  const localOrder = entries(localIndex).map((journey) => journey.id);
+  const serverEntries = new Map(entries(serverIndex).map((journey) => [journey.id, journey]));
+  const journeys = [...localOrder.flatMap((id) => (id === journeyId ? [entry] : serverEntries.has(id) ? [serverEntries.get(id)!] : [])),
+    ...entries(serverIndex).filter((journey) => !localOrder.includes(journey.id))];
+  const ids = journeys.map((journey) => journey.id);
+  const keyed = Object.fromEntries(JOURNEY_KEYS.map((key) => {
+    const value = { ...(serverIndex[key] as Record<string, unknown> | undefined) };
+    delete value[journeyId];
+    const own = (localIndex[key] as Record<string, unknown> | undefined)?.[journeyId];
+    if (own !== undefined) value[journeyId] = own;
+    return [key, Object.fromEntries([...ids.filter((id) => Object.hasOwn(value, id)), ...Object.keys(value).filter((id) => !ids.includes(id))]
+      .map((id) => [id, value[id]]))];
+  }));
+  const lists = { ...server.parts.journeys, [journeyId]: part };
+  const media = journeysMediaVersion(Object.keys(keyed.offline).flatMap((id) => (lists[id] ? [...lists[id].list.files, ...lists[id].list.shared] : [])));
+  const englishText = { ...(serverIndex.englishText as Record<string, unknown> | undefined), ...(localIndex.englishText as Record<string, unknown> | undefined) };
+  const index = `${JSON.stringify({ ...serverIndex, journeys, ...keyed, englishText, release: input.release, engine: server.engine, media })}\n`;
+  // The journey's old files that its new list does not name, unless the game or another journey still names them.
+  const kept = new Set([...paths, ...server.parts.engine.map(([file]) => file), ...Object.entries(server.parts.journeys).filter(([id]) => id !== journeyId)
+    .flatMap(([, other]) => [other.path, ...[...other.list.files, ...other.list.shared].map(([file]) => file)])]);
+  const old = server.parts.journeys[journeyId];
+  const remove = old ? [old.path, ...[...old.list.files, ...old.list.shared].map(([file]) => file)].filter((file) => !kept.has(file)).sort() : [];
+  return { upload, index, remove, unchanged: sent.length - upload.length };
+}
+
+/** Sorts files by folder (folderKey). */
+function byFolder(left: BuiltFile, right: BuiltFile): number {
+  return folderKey(left.path) < folderKey(right.path) ? -1 : folderKey(left.path) > folderKey(right.path) ? 1 : 0;
 }
 
 /** Sorts a path by its folder first, so that one folder's files go up together (one change of folder on the server). */

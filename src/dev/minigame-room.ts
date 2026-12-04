@@ -1,4 +1,4 @@
-import usesJson from "../content/generated/minigame-uses.json";
+import { gameCatalog } from "../content/game-catalogs";
 import { episodes, sceneConditions, scenes } from "../content";
 import type { GameState } from "../domain/game";
 import { openMiniGame } from "../domain/minigame";
@@ -9,15 +9,17 @@ import { createDebugState, debugCityState, debugTargets, defaultDebugSettings, t
 import { isHotelInsert, isShopScene, rollTickets, startHotelInsertScene, startShopScene, withRelationship } from "./scenario-builders";
 import { usableMoney } from "../domain/reservations";
 import { miniGameOptionId, miniGameOutcomeIds, miniGameTagText } from "../minigames/tag";
-import { miniGameUseKey, miniGameUseListSchema, miniGameUseTag, type MiniGameUse } from "../minigames/uses";
+import { miniGameUseKey, miniGameUseTag, type MiniGameUse } from "../minigames/uses";
 
 // Debug's 「ミニゲームの見本」 (docs/13 6.6) and the content-driven test of every use (src/minigames/minigame-uses.test.ts):
-// where the stories use each game (content:build's generated/minigame-uses.json) and how Debug opens each use's scene.
+// where the stories use each game (content:build's generated/minigame-uses.json, which each journey's part brings its
+// share of) and how Debug opens each use's scene.
 
-const parsedUses = miniGameUseListSchema.safeParse(usesJson);
-/** Every use the build's walk met (empty when the generated list cannot be read: usesProblem). */
-export const miniGameUses: readonly MiniGameUse[] = parsedUses.success ? parsedUses.data : [];
-export const usesProblem = !parsedUses.success;
+/**
+ * Every use the build's walk met, as the game holds them once Debug has loaded every journey (src/main.tsx
+ * loadAllJourneyContent; the unit tests bring every part): the game's own files name no journey (編パック計画の段階2e).
+ */
+export const miniGameUses: readonly MiniGameUse[] = gameCatalog<readonly MiniGameUse[]>("minigame-uses.json");
 
 /** The Debug scene each scene kind opens through (an arrival and a tour leg open with their city's start). */
 const DEBUG_SCENE: Partial<Record<MiniGameUse["kind"], DebugScene>> = {
