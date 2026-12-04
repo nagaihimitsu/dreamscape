@@ -58,7 +58,7 @@ export function ambienceUseProblem(id: string, layerId: string, tracks: readonly
       `音を public/${AMBIENCE_FOLDER}/<ID>.mp3 に置いて一覧に登録してください（Unknown ambience track: ${id}）。`;
 }
 
-/** The place IDs of a journey's cities (`places[].id` of its travel/<city>.json files). */
+/** The place IDs of a journey's cities (`places[].id` of its cities' travel). */
 function journeyPlaceIds(sources: Pick<ContentSources, "cities">, journeyId: string): Set<string> {
   return new Set(sources.cities.filter((city) => city.layer === journeyId)
     .flatMap((city) => list(isObject(city.travel) ? city.travel.places : undefined).map((place) => place.id))
@@ -118,7 +118,7 @@ export function ambienceRegistry(sources: Pick<ContentSources, "root" | "layers"
     const placeIds = journeyPlaceIds(sources, layer.id);
     for (const [placeId, id] of Object.entries(parsed.data.places ?? {})) {
       if (!placeIds.has(placeId))
-        errors.push(`地点がありません：${show(file)} の play.places "${placeId}" は、旅行編 ${layer.id} の都市の travel/<都市ID>.json の places にありません` +
+        errors.push(`地点がありません：${show(file)} の play.places "${placeId}" は、旅行編 ${layer.id} の都市のデータファイルの travel の places にありません` +
           `（Unknown place in play.places: ${placeId}）。`);
       const problem = ambienceUseProblem(id, layer.id, tracks, `${show(file)} の play.places.${placeId} "${id}"`);
       if (problem) errors.push(problem);

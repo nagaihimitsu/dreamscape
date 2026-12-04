@@ -38,15 +38,15 @@
 
 | 数字 | 書く所 | メモ |
 | --- | --- | --- |
-| 旅の予算 | `manifest.json` の `initialBudget` と、最初の都市の `travel/<都市ID>-settings.json` の `initialBudget` | 旅全体で1つの残高。インド編は2か所とも `38000`、ほかの都市の設定は `0`（ミラノは都市の設定 `milano-settings.json` だけ） |
+| 旅の予算 | `manifest.json` の `initialBudget` と、最初の都市のデータファイルの `travelSettings` の `initialBudget` | 旅全体で1つの残高。インド編は2か所とも `38000`、ほかの都市の設定は `0`（ミラノは都市の設定 `travelSettings` だけ） |
 | 宿泊費 | `manifest.json` の `cityPlan.lodgingCost` と、都市の設定の `lodgingCost` | 2つは同じ値にする |
 | 運賃の人数 | `manifest.json` の `farePartySize` | インド編・ウズベキスタン編は2 |
 | 乗り物 | `manifest.json` の `transportModes` | 徒歩のほかに2つまで |
-| 移動の分と運賃 | `travel/<都市ID>.json` の `routes` の `minutes`・`cost` | 片道。運賃は `farePartySize` 人分 |
+| 移動の分と運賃 | 都市のデータファイルの `travel` の `routes` の `minutes`・`cost` | 片道。運賃は `farePartySize` 人分 |
 | 入場料 | 同じファイルの `events` の `admissionCost` | 2人分 |
-| 判断と出典 | `travel/<都市ID>-transit.json`（交通判断台帳） | 地点の組×乗り物ごとに、状態・確認日・理由 |
+| 判断と出典 | 都市のデータファイルの `transit`（交通判断台帳） | 地点の組×乗り物ごとに、状態・確認日・理由 |
 | 借りる乗り物の料金 | 都市の設定の `rentals` | 滞在中の分の目安 |
-| ツアーの値段 | `tours/<ツアーID>.json` の `offers[].price` | 全員分。入場料を含む |
+| ツアーの値段 | 都市のデータファイルの `tours` の `offers[].price` | 全員分。入場料を含む |
 | 場面のお金 | Ink の `# money:`・`# on_done: money` | |
 | 計算のもと | `journeys/<旅行編ID>/authoring/research/` | 式・道具・元の表 |
 
@@ -268,7 +268,7 @@ Yandex Go の「スタート」料金（タシュケント。2026-11-07 に読�
 
 **起きたこと**：ウズベキスタンの予算を 4,000,000 から 3,000,000 にしたとき（2026-11-08）、`4000000`・`4_000_000`・`4,000,000`・`400万` を探しました（`node_modules`・`dist`・生成物を除く）。8ファイルの10か所が見つかり、全部直しました（データの2ファイル。都市の設定は `initialBudget` と注記（今は「旅行開始資金300万スム」）の2か所。テスト3ファイル、README、調査の記録2ファイル）。
 
-インド編の ₹38,000 は、今（2026-11-16）、データ4つ（`manifest.json`、`travel/delhi-settings.json`、下書きの2つ）、文書（`docs/11_HOW_TO_PLAY.md`、`authoring/FUTURE_CITIES.md`、この手引き、新しい都市の手引き、下書きの README）、テストのコメント2つにあります。
+インド編の ₹38,000 は、今（2026-11-16）、データ4つ（`manifest.json`、デリーの `travelSettings`、下書きの2つ）、文書（`docs/11_HOW_TO_PLAY.md`、`authoring/FUTURE_CITIES.md`、この手引き、新しい都市の手引き、下書きの README）、テストのコメント2つにあります。
 
 ```sh
 grep -rn --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=generated --exclude-dir=.git \
@@ -321,7 +321,7 @@ grep -rn --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=generated -
 
 ## 9. 参考
 
-- データ：`journeys/<旅行編ID>/content/manifest.json`、`travel/`、`tours/`
+- データ：`journeys/<旅行編ID>/content/manifest.json`、都市のデータファイル（`travel`・`tours`）
 - テスト：`scripts/journey-budget.test.ts`、`journeys/golden_triangle/tests/budget.test.ts`
 - 道具：`scripts/inspect-journey-balance.ts`（`npm run balance:report`）、`scripts/journey-balance.ts`、`npm run journey:transit -- --journey <旅行編ID>`
 - 調査の記録：[インド編の都市内の交通](../journeys/golden_triangle/authoring/research/golden-triangle-transport-20261107/README.md)、[ミラノの交通](../journeys/milano/authoring/research/travel/README.md)、[ミラノの徒歩経路の計算](../journeys/milano/authoring/research/travel/MILANO_ROUTE_METHOD.md)、[ルアンパパーンの確認メモ](../journeys/luang_prabang/authoring/research/field-check-2026-07/README.md)、[ウズベキスタンの調査](../journeys/uzbekistan/authoring/research/uzbekistan-20261104/README.md)

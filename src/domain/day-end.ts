@@ -58,7 +58,7 @@ export function todayRoute(state: Pick<GameState, "travel">): string[] {
 }
 
 /**
- * The heroine's line under the night's map: one of the city's optional `nightLinesJa` (travel/<city>.json), chosen by
+ * The heroine's line under the night's map: one of the city's optional `nightLinesJa` (the city's travel), chosen by
  * the day (day 1 the first line, then each in turn, round again after the last). Null when the city has none.
  */
 export function nightLineJa(lines: readonly string[] | undefined, day: number): string | null {

@@ -26,7 +26,7 @@
 - 手がかりの `imageAssetId`（任意）：その手がかりがある写真。観光地の `imageAssetId` か `observationImageAssetIds` のどれか。書かなければ観光地の `imageAssetId`。hotspot の印はその写真の上に出て、`region` はその写真の中の範囲（割合）。手がかり帳・推理クイズのケース資料とその拡大も、この写真で出す。`kind: "document"` に書くと、手がかり帳で出す写真を選べる。
 - クイズの問いの `revealImageAssetId`（任意）：答えの後の写真の種明かしに使う写真。対決の観光地の観察の写真のどれか。`revealRegion` と一緒に書く。書かなければ観光地の `imageAssetId`。
 - `content:build` が止めるもの：`assets` にない写真、`observationImageAssetIds` に観光地の `imageAssetId` をもう一度書く、観察のない観光地（`observation: false`）の写真、観光地の観察の写真でない手がかりの写真・種明かしの写真、`revealRegion` のない `revealImageAssetId`、ほかの旅行編の写真。
-- そのほか：`journey:readiness` は写真ごとに仮の画像・ファイルのない画像を知らせる。`images:optimize` は観察の写真を元の大きさのまま WebP にする。出典・権利の一覧では観光地の名前の下に並ぶ。都市の書き出し（`city-bundle`）にも入る。
+- そのほか：`journey:readiness` は写真ごとに仮の画像・ファイルのない画像を知らせる。`images:optimize` は観察の写真を元の大きさのまま WebP にする。出典・権利の一覧では観光地の名前の下に並ぶ。
 - 書き方の元：`docs/02_TECH_ARCHITECTURE.md` の「観察の写真を何枚も」、`docs/04_BATTLE_TOURISM.md` の観光、`authoring/CONTENT_GUIDE.md` の「観光データの項目」と写真の種明かし。見本は `authoring/templates/sample_trip/`（任意の部分「観察の写真を何枚も」：時計塔の2枚目と、その上の「歯の欠けた歯車」）。
 
 ## 画面

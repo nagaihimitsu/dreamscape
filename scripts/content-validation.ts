@@ -94,7 +94,7 @@ import { includesModules, readFileChoices, readMainFileHead, readPlaceFile, choi
 import { checkSpeakerPeople } from "./speaker-people";
 import { MODULES_FILE, MODULES_INK } from "./modules-ink";
 import { walkScene } from "./scene-walk";
-import { catalogScenes, checkSceneReferences, insertedSceneEncounter, mainFileSceneId, mergeCatalogChoiceTags, momentQuizErrors, momentQuizWarnings, placeScenes, sceneConditionsOf, thenLoopErrors, thenLoopWarnings, momentText, momentWarnings, tourMomentErrors, type MainAddresses, type MomentQuizContext, type ThenLoopContext } from "./scene-table";
+import { catalogScenes, checkSceneReferences, insertedSceneEncounter, mainFileSceneId, mergeCatalogChoiceTags, momentQuizErrors, momentQuizWarnings, placeScenes, sceneConditionsOf, scenePlacementWarnings, thenLoopErrors, thenLoopWarnings, momentText, momentWarnings, tourMomentErrors, type MainAddresses, type MomentQuizContext, type ThenLoopContext } from "./scene-table";
 import { momentQuizBattle, sceneDataCatalogSchema, sceneGivenClues, storyStateCatalogSchema, type SceneEntry } from "../src/content/scene-schemas";
 import { fnvHash } from "../src/content/fingerprint";
 import { parseConditionText, combineWhenUntil } from "../src/content/condition-text";
@@ -200,23 +200,6 @@ export function checkSourceDates(files: ReadonlyMap<string, Buffer | null>, toda
 }
 
 /**
- * A quiz file is named after its quiz ID: `quizzes/<id>.json`, an example
- * quiz `quizzes/<id>.example.json` (docs/02 「IDの付け方」). Checked on the
- * loaded data, before the schemas, so the message names the file even when
- * the quiz is otherwise unfinished (an `id` that is not a string is left to
- * the schema).
- */
-function checkQuizFileNames(sources: ContentSources): void {
-  for (const { file, example, data } of sources.quizFiles) {
-    if (!isObject(data) || typeof data.id !== "string") continue;
-    const expected = `${data.id}${example ? ".example.json" : ".json"}`;
-    if (path.basename(file) !== expected)
-      throw new Error(`クイズのファイル名がクイズIDと違います（Quiz file name differs from its id）: ${displayPath(sources.root, file)} のIDは ` +
-        `${JSON.stringify(data.id)} です。ファイル名を ${expected} にしてください（${example ? "例のクイズは <ID>.example.json" : "クイズのファイル名は <ID>.json"}）。`);
-  }
-}
-
-/**
  * The head of every encounter story that has head tags (by story ID). A head tag in any other
  * story stops the build, as do a malformed head, a head naming another landmark than the
  * catalog's, and a priority `after observe` at a landmark without an observation.
@@ -231,7 +214,7 @@ function readEncounterHeads(sources: ContentSources, encounters: readonly { id: 
     const event = encounters.find((item) => item.storyId === id);
     if (!event) {
       if (headTag.test(source))
-        throw new Error(`Head tags (# at:, # priority:, # when:, # until:, # repeat:) are written in a place file's knot (stories/places/) or a catalog encounter's story: ${storyLabel(id)}`);
+        throw new Error(`Head tags (# at:, # priority:, # when:, # until:, # repeat:) are written in a place file's knot (a scenario of cities/<city>/ or journey.ink) or a catalog encounter's story: ${storyLabel(id)}`);
       continue;
     }
     const { head } = withContext(storyLabel(id), () => readEncounterHead(source));
@@ -276,7 +259,6 @@ export function validateContent(sources: ContentSources,
   checkJourneyCities(sources);
   checkPublishedSources(sources);
   checkSourceDates(sources.tree.files);
-  checkQuizFileNames(sources);
   // The game's static files (root public/ plus every journey's public/), listed by the loader.
   const { publicFiles } = sources;
   // A missing image is named with the public/ folder of the journey whose data file names it.
@@ -455,10 +437,11 @@ export function validateContent(sources: ContentSources,
   const responseProfiles = parseCatalog(responseProfileCatalogSchema, "romance/response_profiles.json").profiles;
   unique(responseProfiles.map((profile) => profile.id), "response profile ID");
   const cityFiles = sources.cities.map(({ file }) => displayPath(root, file));
-  const cities = sources.cities.map(({ file, data }, index) => {
-    const city = parseSourceFile(citySchema, cityFiles[index], data);
-    if (path.basename(file) !== `${city.id}.json`)
-      throw new Error(`City file ID mismatch: ${cityFiles[index]} has the id "${city.id}" (name the file <id>.json)`);
+  const cities = sources.cities.map(({ id, data }, index) => {
+    const city = parseSourceFile(citySchema, `${cityFiles[index]} の city`, data);
+    if (city.id !== id)
+      throw new Error(`都市のIDがフォルダの名前と違います（City ID mismatch）: ${cityFiles[index]} の city の id は "${city.id}" です。` +
+        `フォルダを cities/${city.id}/、データファイルを ${city.id}.data.json にしてください。`);
     return city;
   });
   unique(cities.map((city) => city.id), "city ID", cityFiles);
@@ -499,10 +482,12 @@ export function validateContent(sources: ContentSources,
   const presentation = parseCatalog(presentationSchema, "romance/presentation.json");
   const travels = cities.map((item, index) => {
     const files = sources.cities[index];
-    const travelFile = displayPath(root, files.travelFile);
-    const settingsFile = displayPath(root, files.settingsFile);
+    // The city's data file, by section (cities/<city>/<city>.data.json の travel など).
+    const dataFile = displayPath(root, files.file);
+    const travelFile = `${dataFile} の travel`;
+    const settingsFile = `${dataFile} の travelSettings`;
     const travel = parseSourceFile(travelCatalogSchema, travelFile, files.travel);
-    return { city: item, travel, travelFile, settingsFile, transit: files.transit, transitFile: displayPath(root, files.transitFile),
+    return { city: item, travel, travelFile, settingsFile, transit: files.transit, transitFile: `${dataFile} の transit`,
       settings: parseSourceFile(travelSettingsSchema, settingsFile, files.settings) };
   });
   for (const { city: registeredCity, settings } of travels) {
@@ -758,7 +743,7 @@ export function validateContent(sources: ContentSources,
   for (const main of mains) {
     const { storyId, path: knot } = splitStoryAddress(main.address);
     if (knot !== undefined && (!isPlaceStory(storyId) || knot.includes(".")))
-      throw new Error(`A catalog names a knot only in a place file (stories/places/…): ${main.address} (${JSON.stringify(main.main)})`);
+      throw new Error(`A catalog names a knot only in a place file (a scenario of cities/<city>/ or journey.ink): ${main.address} (${JSON.stringify(main.main)})`);
   }
   // The one-scene files of main parts: their head # on_done: / # then: (read and blanked) and their choices.
   const mainFileHeads = new Map<string, { onDone: string[]; then?: string }>();
@@ -878,13 +863,15 @@ export function validateContent(sources: ContentSources,
     if (warning) languageNotes.push(warning);
   }
   for (const file of placeFiles.values()) {
+    const folderCityId = sources.storyFiles.find((story) => story.id === file.storyId)?.cityId;
     const read = withContext(storyLabel(file.storyId), () => placeScenes({
       file, compiled: stories[file.storyId], mains, landmarkCity, placeCity,
       dateCity: (dateId) => dates.find((date) => date.id === dateId)?.chapterId, cityExists: (cityId) => cities.some((city) => city.id === cityId),
-      tourStep, shopCity: (shopId) => shopCatalog.shops.find((shop) => shop.id === shopId)?.cityId,
+      tourStep, shopCity: (shopId) => shopCatalog.shops.find((shop) => shop.id === shopId)?.cityId, folderCityId,
     }));
     if (!read.length) throw new Error(`A place file without scenes: ${storyLabel(file.storyId)} (give a knot the head tag # scene:)`);
     placeEntries.push(...read.map((item) => item.entry));
+    sceneNotes.push(...scenePlacementWarnings(read.map((item) => item.entry), storyLabel(file.storyId), folderCityId));
   }
   // A tour's steps across the files (tour stages 2b, 3): one narration and one in-car encounter per leg, and what that encounter takes.
   const tourProblems = tourMomentErrors(placeEntries);
@@ -906,7 +893,7 @@ export function validateContent(sources: ContentSources,
       if (episode) return `the episode ${episode.id} of progression/journey.json`;
       if (journey.storyBattles.some((item) => item.battleId === battleId)) return "storyBattles of progression/journey.json";
       const mapped = travels.find(({ travel }) => travel.events.some((event) => event.id === battleId));
-      return mapped ? `a map event of travel/${mapped.city.id}.json` : undefined;
+      return mapped ? `a map event of cities/${mapped.city.id}/${mapped.city.id}.data.json (travel)` : undefined;
     },
     landmark: (landmarkId) => {
       const landmark = tourism.landmarks.find((item) => item.id === landmarkId);
@@ -1417,7 +1404,9 @@ export function validateContent(sources: ContentSources,
   const productionQuestionIds: string[] = [];
   const quizFiles = new Map<string, string>();
   for (const { file, example: isExample, data } of sources.quizFiles) {
-    const quizFile = displayPath(root, file);
+    // The quiz in its city's data file (which holds every quiz of the city).
+    const quizId = data && typeof data === "object" && typeof (data as { id?: unknown }).id === "string" ? (data as { id: string }).id : "?";
+    const quizFile = `${displayPath(root, file)} の ${isExample ? "exampleQuizzes" : "quizzes"} の ${quizId}`;
     const quiz = isExample
       ? parseSourceFile(quizExampleSchema, quizFile, data)
       : parseSourceFile(quizSchema, quizFile, data);
@@ -1445,7 +1434,7 @@ export function validateContent(sources: ContentSources,
       validateQuizEntries(quiz);
     } catch (error) {
       throw new Error(
-        `Invalid quiz in ${file}: ${error instanceof Error ? error.message : String(error)}`,
+        `Invalid quiz in ${quizFile}: ${error instanceof Error ? error.message : String(error)}`,
         { cause: error },
       );
     }
@@ -1604,7 +1593,7 @@ export function validateContent(sources: ContentSources,
     returningScenes: new Set(placeEntries.filter((scene) => scene.at.some((moment) => !("visit" in moment) &&
       (!("place" in moment) || datesAtPlace(moment.place).length > 0 || finalesAtPlace(moment.place).length > 0))).map((scene) => scene.id)),
   };
-  // The SNS (2026-11-26; sns-posts.ts): each journey's stories/posts/<city>.ink, its pictures and the photos' # photo_with:.
+  // The SNS (2026-11-26; sns-posts.ts): each journey's cities/<city>/posts.ink, its pictures and the photos' # photo_with:.
   const sns = validateSnsPosts({
     root, layers: sources.layers, postFiles: sources.postFiles ?? [], storyFiles: sources.storyFiles, publicFiles,
     journeys: journeyCatalog.journeys, people: storyStateCatalog.people, heroineSns: storyStateCatalog.heroineSns,

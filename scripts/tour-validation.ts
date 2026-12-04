@@ -24,18 +24,15 @@ const LAST_EVENT_END = 1320;
 export type TourFile = { file: string; layer: string; tour: Tour };
 
 /**
- * Every tour file, parsed strictly (`schemaVersion: 1`), named after its ID (`tours/<id>.json`),
+ * Every tour (a city data file's `tours`), parsed strictly (`schemaVersion: 1`),
  * each ID once across the journeys. Throws the first problem, naming the file.
  */
 export function parseTourFiles(sources: Pick<ContentSources, "root" | "tourFiles">): TourFile[] {
   const seen = new Map<string, string>();
   return sources.tourFiles.map(({ file, layer, id, data }) => {
     const shown = displayPath(sources.root, file);
-    if (isObject(data) && typeof data.id === "string" && data.id !== id)
-      throw new Error(`ツアーのファイル名がツアーIDと違います（Tour file name differs from its id）: ${shown} のIDは ${JSON.stringify(data.id)} です。` +
-        `ファイル名を ${data.id}.json にしてください。`);
     const parsed = tourSchema.safeParse(data);
-    if (!parsed.success) throw new Error(`Invalid tour ${shown}:\n${schemaIssueLines(parsed.error.issues)}`, { cause: parsed.error });
+    if (!parsed.success) throw new Error(`Invalid tour ${id} in ${shown}:\n${schemaIssueLines(parsed.error.issues)}`, { cause: parsed.error });
     const previous = seen.get(parsed.data.id);
     if (previous) throw new Error(`Duplicate tour ID ${parsed.data.id}: ${previous} and ${shown}`);
     seen.set(parsed.data.id, shown);
@@ -93,7 +90,8 @@ export function validateTours(content: TourCheckContent): ContentWarning[] {
   /** The places a tour's leg goes to (a tour-only place may be a stop on the way, told by its legs' scenes; 2026-11-29). */
   const legPlaces = new Set(content.tours.flatMap(({ tour }) => tour.steps.flatMap((step) => (step.kind === "leg" ? [`${tour.cityId}/${step.toPlaceId}`] : []))));
   for (const { file, layer, tour } of content.tours) {
-    const shown = displayPath(content.root, file);
+    // The tour and its data file (a city's data file holds all its tours).
+    const shown = `${tour.id}（${displayPath(content.root, file)} の tours）`;
     const fail = (message: string) => errors.push(`${message}: ${shown}`);
     const city = content.cities.find((item) => item.id === tour.cityId);
     if (!city) { fail(`ツアーの都市 ${tour.cityId} がありません（Unknown tour city）`); continue; }

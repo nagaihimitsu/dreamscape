@@ -178,7 +178,7 @@ CC0 は表記が要りません。それでも、一覧には作者とページ�
 音を使う前に、出典の一覧に書きます。
 
 - 共通の音：`content/presentation/sounds.json`（効果音）・`music.json`（曲）・`ambience.json`（環境音）。
-- 旅行編の音：`journeys/<旅行編ID>/content/presentation/` の同じ名前のファイル。ID は旅行編の頭文字で始めます（例 `gt_`）。
+- 旅行編の音：`journeys/<旅行編ID>/content/journey.data.json` の `catalogs` の同じ名前の種類（`presentation/music.json` など）。ID は旅行編の頭文字で始めます（例 `gt_`）。
 - `sources` には、作品ごとに `id`・`titleJa`・`author`・`license`・`checkedAt`・`url`・`site`、要れば `creditJa`。`sounds`（曲と環境音は `tracks`）には、`id`・`useJa`（使い道）・`sources`・`fromJa`（どこをどう使ったか）、要れば `volume`。
 
 インド編の実際の一行です。
@@ -297,7 +297,7 @@ CC0 は表記が要りません。それでも、一覧には作者とページ�
 3. **ゆかりのある人・場所・場面の写真**：その物の写真の代わりなので、`photoNoteJa` に何の写真かを書きます（例：インドの写真がない「笑う会」に、始めた医師がフィンランドの講習で笑っている写真。肖像のない人物に、本人が建てた建物の写真）。場面の背景と同じ見え方の写真は避けます。
 4. **自作の図**：図形と文字だけで、言葉の形や動きを描きます（例：首を揺らすしぐさ、祝い金の封筒と一ルピー硬貨）。
    - 元の SVG を制作資料（その調べの記録のフォルダ）に置き、PNG に書き出してから `images:optimize` で WebP にします。
-   - 写真の台帳（`tourism/catalog.json`）には、`sourceUrl` に GitHub の元の SVG のページ、ライセンスに `CC0 1.0`、`creditJa` に「図：Dreamscape のための自作の図（写真ではありません）」、`modificationJa` に元のファイルの場所と「写真や他人の作品はもとにしていない」と書きます。旅の図鑑の `photoNoteJa` に「画像は、〜を表した図」と書きます。
+   - 写真の台帳（旅行編の `journey.data.json` の `tourism/catalog.json`）には、`sourceUrl` に GitHub の元の SVG のページ、ライセンスに `CC0 1.0`、`creditJa` に「図：Dreamscape のための自作の図（写真ではありません）」、`modificationJa` に元のファイルの場所と「写真や他人の作品はもとにしていない」と書きます。旅の図鑑の `photoNoteJa` に「画像は、〜を表した図」と書きます。
    - **出典が言っていないことを描きません。** 祝い金の図では、硬貨を封筒に貼る形にしませんでした（貼ると書いた資料が見つからなかったため。手前に置く形にした）。
    - 実在の紙幣・会社の印・人の顔の写しは描きません。文字はこの環境にあるフォント（デーヴァナーガリーは FreeSerif）で描き、使ったフォントを `modificationJa` に書きます。
 5. **それでもなければ入れない**：見送った理由と、探した語・言語・場所を記録に書きます。

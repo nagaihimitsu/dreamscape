@@ -1,0 +1,1272 @@
+{
+  "schemaVersion": 1,
+  "catalogs": {
+    "romance/date_destinations.json": {
+      "schemaVersion": 1,
+      "destinations": [
+        {
+          "id": "tashkent_anhor_canal",
+          "cityId": "tashkent",
+          "nameJa": "ミノール周辺のアンホール運河",
+          "nameEn": "Anhor Canal near Minor",
+          "descriptionJa": "ミノール周辺で、タシュケントの街を流れるアンホール運河沿いを歩く候補。背景は同じ運河の参考写真で、代表点そのものの撮影位置と断定しない。",
+          "backgroundId": "uz_bg_tashkent_anhor_canal",
+          "facts": [
+            {
+              "publisher": "Uzbekistan Travel",
+              "title": "The Minor Mosque",
+              "url": "https://uzbekistan.travel/en/o/the-minor-mosque/",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "ミノール・モスクはAnkhor運河の岸辺にある。2014年に開かれた白い大理石のモスク。"
+            }
+          ]
+        },
+        {
+          "id": "tashkent_japanese_garden",
+          "cityId": "tashkent",
+          "nameJa": "日本庭園",
+          "nameEn": "Japanese Garden",
+          "descriptionJa": "池、石、木々を組み合わせたタシュケントの日本庭園。入場料は二人分のゲーム設定。",
+          "backgroundId": "uz_bg_tashkent_japanese_garden",
+          "facts": [
+            {
+              "publisher": "Uzbekistan Travel",
+              "title": "Japanese garden",
+              "url": "https://uzbekistan.travel/en/o/japanese-garden/",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "タシュケントの日本庭園は自然を小さな景観にまとめた庭園で、Amir Temur通りのUzexpocentre付近に位置する。"
+            }
+          ]
+        },
+        {
+          "id": "tashkent_navoi_theatre",
+          "cityId": "tashkent",
+          "nameJa": "ナヴォイ劇場（外観）",
+          "nameEn": "Navoi Theatre exterior",
+          "descriptionJa": "オペラとバレエの劇場を、外観と前庭から眺める場所。公演鑑賞は含まない。",
+          "backgroundId": "uz_bg_tashkent_navoi_theatre",
+          "facts": [
+            {
+              "publisher": "Uzbekistan Travel",
+              "title": "Grand theatre named after Alisher Navoi",
+              "url": "https://uzbekistan.travel/en/o/grand-theatre-named-after-alisher-navoi/",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "タシュケントのオペラ・バレエ劇場。ゲーム候補は外観と前庭のみで、公演の鑑賞・有料入場は含まない。"
+            }
+          ]
+        },
+        {
+          "id": "tashkent_independence_square",
+          "cityId": "tashkent",
+          "nameJa": "独立広場の庭園",
+          "nameEn": "Independence Square gardens",
+          "descriptionJa": "タシュケント中心部の独立広場で、噴水や緑のある公共空間を歩く候補。政府施設の内部には入らない。",
+          "backgroundId": "uz_bg_tashkent_independence_square",
+          "facts": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Mustaqillik Maydoni",
+              "url": "https://en.wikipedia.org/wiki/Mustaqillik_Maydoni",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "タシュケント中心部の独立広場。公共の庭園・散策空間を候補とし、記念彫刻の拡大複製や政府施設への立入りを含まない。"
+            }
+          ]
+        },
+        {
+          "id": "tashkent_abulkasym",
+          "cityId": "tashkent",
+          "nameJa": "アブルカシム・マドラサ",
+          "nameEn": "Abulkasym Madrasah",
+          "descriptionJa": "19世紀のマドラサにある工芸の作業空間。背景は工房入口の部分写真で、建物全景や扉の建造年代を示すものではない。",
+          "backgroundId": "uz_bg_tashkent_abulkasym",
+          "facts": [
+            {
+              "publisher": "Uzbekistan Travel",
+              "title": "Abulkasym Sheikh Madrasah",
+              "url": "https://uzbekistan.travel/en/o/tourist-route-through-the-main-zierat-objects-of-tashkent/",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "アブルカシム・シェイフのマドラサは19世紀に建てられた旧市街の建築。候補は外観と工芸の作業空間で、公演や礼拝への参加を含まない。"
+            }
+          ]
+        },
+        {
+          "id": "tashkent_navoi_park",
+          "cityId": "tashkent",
+          "nameJa": "アリシェル・ナヴォイ公園",
+          "nameEn": "Alisher Navoi National Park",
+          "descriptionJa": "湖と緑の散策空間を持つ公園。背景は改修前の2016年の参考写真で、現在の施設配置を示すものではない。",
+          "backgroundId": "uz_bg_tashkent_navoi_park",
+          "facts": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Alisher Navoi National Park",
+              "url": "https://en.wikipedia.org/wiki/Alisher_Navoi_National_Park",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "タシュケントの国立公園はMilliy Bog駅付近にあり、湖を含む。2017年からの改修後2022年に再開したと記載される。古い写真は現在の景観を保証しない。"
+            }
+          ]
+        },
+        {
+          "id": "samarkand_siyob_bazaar",
+          "cityId": "samarkand",
+          "nameJa": "シヨブ・バザール",
+          "nameEn": "Siyob Bazaar",
+          "descriptionJa": "ビビハニム・モスクに隣接する市場で、パン、ドライフルーツ、香辛料などを扱う。",
+          "backgroundId": "uz_bg_samarkand_siyob_bazaar",
+          "facts": [
+            {
+              "publisher": "sam.uz（独立都市ガイド）",
+              "title": "Siyob Bazaar",
+              "url": "https://sam.uz/en/places/siyob-bozori",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "ビビハニム・モスクに隣接する市場で、パン、ドライフルーツ、香辛料などを扱う。"
+            }
+          ]
+        },
+        {
+          "id": "samarkand_ulugh_beg_observatory",
+          "cityId": "samarkand",
+          "nameJa": "ウルグベク天文台",
+          "nameEn": "Ulugh Beg Observatory",
+          "descriptionJa": "ウルグベクの天文台では、岩盤を掘った大型観測器の地下部分が残っている。",
+          "backgroundId": "uz_bg_samarkand_ulugh_beg_observatory",
+          "facts": [
+            {
+              "publisher": "sam.uz（独立都市ガイド）",
+              "title": "Ulugh Beg Observatory",
+              "url": "https://sam.uz/en/places/ulugbek-rasadxonasi",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "ウルグベクの天文台では、岩盤を掘った大型観測器の地下部分が残っている。"
+            }
+          ]
+        },
+        {
+          "id": "samarkand_afrasiab_museum",
+          "cityId": "samarkand",
+          "nameJa": "アフラシャブ博物館",
+          "nameEn": "Afrasiyab Museum",
+          "descriptionJa": "古代サマルカンドの遺跡に隣接し、7世紀の使節を描いた壁画などを収蔵する博物館。",
+          "backgroundId": "uz_bg_samarkand_afrasiab_museum",
+          "facts": [
+            {
+              "publisher": "sam.uz（独立都市ガイド）",
+              "title": "Afrasiyab Museum",
+              "url": "https://sam.uz/en/places/afrosiyob-muzeyi",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "古代サマルカンドの遺跡に隣接し、7世紀の使節を描いた壁画などを収蔵する博物館。"
+            }
+          ]
+        },
+        {
+          "id": "samarkand_hazrat_khizr",
+          "cityId": "samarkand",
+          "nameJa": "ハズラティ・ヒズル・モスク前",
+          "nameEn": "Hazrat Khizr Mosque Exterior",
+          "descriptionJa": "アフラシャブの南端の丘にあるモスク。現在の建物には19世紀以降の増改築が重なる。",
+          "backgroundId": "uz_bg_samarkand_hazrat_khizr",
+          "facts": [
+            {
+              "publisher": "sam.uz（独立都市ガイド）",
+              "title": "Hazrat Khizr Mosque Exterior",
+              "url": "https://sam.uz/en/places/hazrati-xizr",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "アフラシャブの南端の丘にあるモスク。現在の建物には19世紀以降の増改築が重なる。"
+            }
+          ]
+        },
+        {
+          "id": "samarkand_rukhabad",
+          "cityId": "samarkand",
+          "nameJa": "ルハバード廟前",
+          "nameEn": "Rukhabad Mausoleum Exterior",
+          "descriptionJa": "グーリ・アミールの近くにある、華やかな門構えを持たない煉瓦造の霊廟。",
+          "backgroundId": "uz_bg_samarkand_rukhabad",
+          "facts": [
+            {
+              "publisher": "sam.uz（独立都市ガイド）",
+              "title": "Rukhabad Mausoleum Exterior",
+              "url": "https://sam.uz/en/places/ruhobod",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "グーリ・アミールの近くにある、華やかな門構えを持たない煉瓦造の霊廟。"
+            }
+          ]
+        },
+        {
+          "id": "samarkand_university_boulevard",
+          "cityId": "samarkand",
+          "nameJa": "大学大通り",
+          "nameEn": "University Boulevard",
+          "descriptionJa": "旧市街と19世紀以降に発展した市街の間を結ぶ、並木のある大通り。",
+          "backgroundId": "uz_bg_samarkand_university_boulevard",
+          "facts": [
+            {
+              "publisher": "sam.uz（独立都市ガイド）",
+              "title": "University Boulevard",
+              "url": "https://sam.uz/en/places/universitet-xiyoboni",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "旧市街と19世紀以降に発展した市街の間を結ぶ、並木のある大通り。"
+            }
+          ]
+        },
+        {
+          "id": "bukhara_chor_minor",
+          "cityId": "bukhara",
+          "nameJa": "チョル・ミノル外観",
+          "nameEn": "Chor Minor exterior",
+          "descriptionJa": "チョル・ミノルは1807年に建てられたマドラサの門の建物。四隅の塔には青いドームがあり、単純に礼拝を呼びかける四本のミナレットと断定しない。",
+          "backgroundId": "uz_bg_bukhara_chor_minor",
+          "facts": [
+            {
+              "publisher": "Uzbekistan Travel",
+              "title": "Chor Minor",
+              "url": "https://uzbekistan.travel/en/o/chor-minor/",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "チョル・ミノルは1807年に建てられたマドラサの門の建物。四隅の塔には青いドームがあり、単純に礼拝を呼びかける四本のミナレットと断定しない。"
+            }
+          ]
+        },
+        {
+          "id": "bukhara_bolo_hauz",
+          "cityId": "bukhara",
+          "nameJa": "ボロ・ハウズ外観",
+          "nameEn": "Bolo Hauz exterior",
+          "descriptionJa": "ボロ・ハウズは池と木の柱が並ぶイーワーンを持つモスクで、アルク城近くに位置する。礼拝空間への無条件の立入りを想定せず外観と列柱を対象とする。",
+          "backgroundId": "uz_bg_bukhara_bolo_hauz",
+          "facts": [
+            {
+              "publisher": "Nomadays",
+              "title": "Bolo Haouz Mosque Bukhara: practical guide",
+              "url": "https://www.uzbekistan-travel.com/guide-uzbekistan/attraction/bolo-haouz-mosque",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "ボロ・ハウズは池と木の柱が並ぶイーワーンを持つモスクで、アルク城近くに位置する。礼拝空間への無条件の立入りを想定せず外観と列柱を対象とする。"
+            }
+          ]
+        },
+        {
+          "id": "bukhara_toki_zargaron",
+          "cityId": "bukhara",
+          "nameJa": "トキ・ザルガロン",
+          "nameEn": "Toki Zargaron",
+          "descriptionJa": "リャビ・ハウズからミリ・アラブ方面には交易ドームが続く。トキ・ザルガロンの名は金細工師に由来し、装身具を扱う店が集まっていた。",
+          "backgroundId": "uz_bg_bukhara_toki_zargaron",
+          "facts": [
+            {
+              "publisher": "Advantour",
+              "title": "Trading Domes, Bukhara",
+              "url": "https://www.advantour.com/uzbekistan/bukhara/trading-domes.htm",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "リャビ・ハウズからミリ・アラブ方面には交易ドームが続く。トキ・ザルガロンの名は金細工師に由来し、装身具を扱う店が集まっていた。"
+            }
+          ]
+        },
+        {
+          "id": "bukhara_abdulaziz_khan",
+          "cityId": "bukhara",
+          "nameJa": "アブドゥルアジズ・ハン・マドラサ",
+          "nameEn": "Abdulaziz Khan Madrasa",
+          "descriptionJa": "アブドゥルアジズ・ハン・マドラサは1652年、近くのウルグ・ベク・マドラサは1417年の建築として案内される。向かい合う建物が同時期の作とは限らない。",
+          "backgroundId": "uz_bg_bukhara_abdulaziz_khan",
+          "facts": [
+            {
+              "publisher": "Uzbekistan Travel",
+              "title": "Abdulaziz Khan Madrasah in Bukhara",
+              "url": "https://uzbekistan.travel/en/o/abdulaziz-khan-madrasah-bukhara/",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "アブドゥルアジズ・ハン・マドラサは1652年、近くのウルグ・ベク・マドラサは1417年の建築として案内される。向かい合う建物が同時期の作とは限らない。"
+            }
+          ]
+        },
+        {
+          "id": "bukhara_ulugh_beg",
+          "cityId": "bukhara",
+          "nameJa": "ウルグ・ベク・マドラサ",
+          "nameEn": "Ulugh Beg Madrasa",
+          "descriptionJa": "ウルグ・ベクはブハラにもマドラサを建てた。大学の解説は、その建物に知識の探求を勧める碑文があると紹介している。写真から碑文全文が読めるという主張はしない。",
+          "backgroundId": "uz_bg_bukhara_ulugh_beg",
+          "facts": [
+            {
+              "publisher": "Bukhara State University",
+              "title": "Mirzo Ulugbek",
+              "url": "https://buxdu.uz/en/114-scholars/4517/4517-mirzo-ulugbek/",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "ウルグ・ベクはブハラにもマドラサを建てた。大学の解説は、その建物に知識の探求を勧める碑文があると紹介している。写真から碑文全文が読めるという主張はしない。"
+            }
+          ]
+        },
+        {
+          "id": "bukhara_magoki_attori",
+          "cityId": "bukhara",
+          "nameJa": "マゴキ・アッタリ",
+          "nameEn": "Magoki Attori",
+          "descriptionJa": "マゴキ・アッタリはリャビ・ハウズの西に位置する。公式解説は繰り返しの再建と、1930年代の発掘で地中に埋もれた装飾や南側門が現れたことを紹介する。",
+          "backgroundId": "uz_bg_bukhara_magoki_attori",
+          "facts": [
+            {
+              "publisher": "Uzbekistan Travel",
+              "title": "Magoki Attori mosque – an ancient mosque of Bukhara",
+              "url": "https://uzbekistan.travel/en/o/magoki-attori-mosque/",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "マゴキ・アッタリはリャビ・ハウズの西に位置する。公式解説は繰り返しの再建と、1930年代の発掘で地中に埋もれた装飾や南側門が現れたことを紹介する。"
+            }
+          ]
+        },
+        {
+          "id": "khiva_kalta_minor",
+          "cityId": "khiva",
+          "nameJa": "カルタ・ミノル外観",
+          "nameEn": "Kalta Minor exterior",
+          "descriptionJa": "青緑のタイルに覆われた、未完のミナレットを外から眺める場所。",
+          "backgroundId": "uz_bg_khiva_kalta_minor",
+          "facts": [
+            {
+              "publisher": "Uzbekistan Travel",
+              "title": "Kalta Minor exterior",
+              "url": "https://uzbekistan.travel/en/o/kalta-minor-khiva/",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "青緑のタイルに覆われた、未完のミナレットを外から眺める場所。"
+            }
+          ]
+        },
+        {
+          "id": "khiva_pahlavan_mahmud",
+          "cityId": "khiva",
+          "nameJa": "パフラヴァン・マフムド廟前",
+          "nameEn": "Pahlavan Mahmud Mausoleum exterior",
+          "descriptionJa": "詩人・力士として知られる人物をまつる廟。ここでは路地からドームを見上げる外観の訪問を扱う。",
+          "backgroundId": "uz_bg_khiva_pahlavan_mahmud",
+          "facts": [
+            {
+              "publisher": "Advantour",
+              "title": "Pahlavan Mahmud Mausoleum exterior",
+              "url": "https://www.advantour.com/uzbekistan/khiva.htm",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "詩人・力士として知られる人物をまつる廟。ここでは路地からドームを見上げる外観の訪問を扱う。"
+            }
+          ]
+        },
+        {
+          "id": "khiva_muhammad_amin_khan",
+          "cityId": "khiva",
+          "nameJa": "ムハンマド・アミン・ハン・マドラサ外観",
+          "nameEn": "Muhammad Amin Khan Madrasa exterior",
+          "descriptionJa": "カルタ・ミノルに隣接するマドラサ。二階の居室や装飾された正面を外から見る。",
+          "backgroundId": "uz_bg_khiva_muhammad_amin_khan",
+          "facts": [
+            {
+              "publisher": "Uzbekistan Travel",
+              "title": "Muhammad Amin Khan Madrasa exterior",
+              "url": "https://uzbekistan.travel/en/o/the-madrasah-of-muhammad-amin-khan/",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "カルタ・ミノルに隣接するマドラサ。二階の居室や装飾された正面を外から見る。"
+            }
+          ]
+        },
+        {
+          "id": "khiva_ota_darvoza",
+          "cityId": "khiva",
+          "nameJa": "オタ門",
+          "nameEn": "Ota Darvoza (West Gate)",
+          "descriptionJa": "イチャン・カラの西門。旧市街と城壁の外をつなぐ入口。",
+          "backgroundId": "uz_bg_khiva_ota_darvoza",
+          "facts": [
+            {
+              "publisher": "Khiva Guide",
+              "title": "Ota Darvoza (West Gate)",
+              "url": "https://khivaguide.uz/places/ota-darvoza",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "イチャン・カラの西門。旧市街と城壁の外をつなぐ入口。"
+            }
+          ]
+        },
+        {
+          "id": "khiva_palvan_darvoza",
+          "cityId": "khiva",
+          "nameJa": "パルヴァン門",
+          "nameEn": "Palvan Darvoza (East Gate)",
+          "descriptionJa": "イチャン・カラの東門。通路を抜けると城壁の厚みを感じられる。",
+          "backgroundId": "uz_bg_khiva_palvan_darvoza",
+          "facts": [
+            {
+              "publisher": "Khiva Guide",
+              "title": "Palvan Darvoza (East Gate)",
+              "url": "https://khivaguide.uz/places/polvon-gate",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "イチャン・カラの東門。通路を抜けると城壁の厚みを感じられる。"
+            }
+          ]
+        },
+        {
+          "id": "khiva_bogcha_darvoza",
+          "cityId": "khiva",
+          "nameJa": "バグチャ門・北側城壁",
+          "nameEn": "Bogcha Darvoza (North Gate)",
+          "descriptionJa": "イチャン・カラ北側の城門。城壁の外から内城の囲いを見渡す。",
+          "backgroundId": "uz_bg_khiva_bogcha_darvoza",
+          "facts": [
+            {
+              "publisher": "Wikimedia Commons",
+              "title": "Bogcha Darvoza (North Gate)",
+              "url": "https://commons.wikimedia.org/wiki/Category:Itchan_Kala_north_gate",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "イチャン・カラ北側の城門。城壁の外から内城の囲いを見渡す。"
+            }
+          ]
+        }
+      ]
+    },
+    "romance/presentation.json": {
+      "schemaVersion": 1,
+      "backgrounds": {
+        "uz_bg_samarkand_registan": {
+          "nameJa": "レギスタン広場",
+          "captionJa": "サマルカンド ／ レギスタン広場",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_samarkand_registan"
+        },
+        "uz_bg_samarkand_shah_i_zinda": {
+          "nameJa": "シャーヒ・ズィンダ廟群",
+          "captionJa": "サマルカンド ／ シャーヒ・ズィンダ廟群",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_samarkand_shah_i_zinda"
+        },
+        "uz_bg_samarkand_gur_e_amir": {
+          "nameJa": "グーリ・アミール廟",
+          "captionJa": "サマルカンド ／ グーリ・アミール廟",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_samarkand_gur_e_amir"
+        },
+        "uz_bg_samarkand_bibi_khanym": {
+          "nameJa": "ビビハニム・モスク",
+          "captionJa": "サマルカンド ／ ビビハニム・モスク",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_samarkand_bibi_khanym"
+        },
+        "uz_bg_samarkand_siyob_bazaar": {
+          "nameJa": "シヨブ・バザール",
+          "captionJa": "サマルカンド ／ シヨブ・バザール",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_samarkand_siyob_bazaar"
+        },
+        "uz_bg_samarkand_ulugh_beg_observatory": {
+          "nameJa": "ウルグベク天文台",
+          "captionJa": "サマルカンド ／ ウルグベク天文台の観測遺構",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_samarkand_ulugh_beg_observatory"
+        },
+        "uz_bg_samarkand_afrasiab_museum": {
+          "nameJa": "アフラシャブ博物館",
+          "captionJa": "サマルカンド ／ アフラシャブ博物館の所蔵壁画",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_samarkand_afrasiab_museum"
+        },
+        "uz_bg_samarkand_hazrat_khizr": {
+          "nameJa": "ハズラティ・ヒズル・モスク前",
+          "captionJa": "サマルカンド ／ ハズラティ・ヒズル・モスク前",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_samarkand_hazrat_khizr"
+        },
+        "uz_bg_samarkand_rukhabad": {
+          "nameJa": "ルハバード廟前",
+          "captionJa": "サマルカンド ／ ルハバード廟前",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_samarkand_rukhabad"
+        },
+        "uz_bg_samarkand_university_boulevard": {
+          "nameJa": "大学大通り",
+          "captionJa": "サマルカンド ／ 大学大通り",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_samarkand_university_boulevard"
+        },
+        "uz_bg_samarkand_hotel_hub": {
+          "nameJa": "サマルカンドの滞在先",
+          "captionJa": "サマルカンド ／ 架空の滞在先",
+          "fallback": "neutral"
+        },
+        "uz_bg_khiva_kunya_ark": {
+          "nameJa": "クフナ・アルク",
+          "captionJa": "ヒヴァ ／ クフナ・アルク（夜景の参考写真）",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_khiva_kunya_ark"
+        },
+        "uz_bg_khiva_juma_mosque": {
+          "nameJa": "ジュマ・モスク",
+          "captionJa": "ヒヴァ ／ ジュマ・モスク",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_khiva_juma_mosque"
+        },
+        "uz_bg_khiva_tash_hauli": {
+          "nameJa": "タシュ・ハウリ宮殿",
+          "captionJa": "ヒヴァ ／ タシュ・ハウリ宮殿",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_khiva_tash_hauli"
+        },
+        "uz_bg_khiva_islam_khoja": {
+          "nameJa": "イスラム・ホジャ複合体",
+          "captionJa": "ヒヴァ ／ イスラム・ホジャ複合体",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_khiva_islam_khoja"
+        },
+        "uz_bg_khiva_kalta_minor": {
+          "nameJa": "カルタ・ミノル外観",
+          "captionJa": "ヒヴァ ／ カルタ・ミノル外観",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_khiva_kalta_minor"
+        },
+        "uz_bg_khiva_pahlavan_mahmud": {
+          "nameJa": "パフラヴァン・マフムド廟前",
+          "captionJa": "ヒヴァ ／ パフラヴァン・マフムド廟前",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_khiva_pahlavan_mahmud"
+        },
+        "uz_bg_khiva_muhammad_amin_khan": {
+          "nameJa": "ムハンマド・アミン・ハン・マドラサ外観",
+          "captionJa": "ヒヴァ ／ ムハンマド・アミン・ハン・マドラサ外観",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_khiva_muhammad_amin_khan"
+        },
+        "uz_bg_khiva_ota_darvoza": {
+          "nameJa": "オタ門",
+          "captionJa": "ヒヴァ ／ オタ門",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_khiva_ota_darvoza"
+        },
+        "uz_bg_khiva_palvan_darvoza": {
+          "nameJa": "パルヴァン門",
+          "captionJa": "ヒヴァ ／ パルヴァン門",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_khiva_palvan_darvoza"
+        },
+        "uz_bg_khiva_bogcha_darvoza": {
+          "nameJa": "バグチャ門・北側城壁",
+          "captionJa": "ヒヴァ ／ バグチャ門・北側城壁",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_khiva_bogcha_darvoza"
+        },
+        "uz_bg_khiva_hotel_hub": {
+          "nameJa": "ヒヴァの滞在先",
+          "captionJa": "ヒヴァ ／ 西門外の架空宿",
+          "fallback": "neutral"
+        },
+        "uz_bg_bukhara_ark": {
+          "nameJa": "アルク城",
+          "captionJa": "ブハラ ／ アルク城",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_bukhara_ark"
+        },
+        "uz_bg_bukhara_poi_kalyan": {
+          "nameJa": "ポイ・カリヤン",
+          "captionJa": "ブハラ ／ ポイ・カリヤン（モスク中庭）",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_bukhara_poi_kalyan"
+        },
+        "uz_bg_bukhara_samanid_mausoleum": {
+          "nameJa": "サーマーン朝廟",
+          "captionJa": "ブハラ ／ サーマーン朝廟",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_bukhara_samanid_mausoleum"
+        },
+        "uz_bg_bukhara_lyabi_hauz": {
+          "nameJa": "リャビ・ハウズ",
+          "captionJa": "ブハラ ／ リャビ・ハウズ",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_bukhara_lyabi_hauz"
+        },
+        "uz_bg_bukhara_chor_minor": {
+          "nameJa": "チョル・ミノル外観",
+          "captionJa": "ブハラ ／ チョル・ミノル外観",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_bukhara_chor_minor"
+        },
+        "uz_bg_bukhara_bolo_hauz": {
+          "nameJa": "ボロ・ハウズ外観",
+          "captionJa": "ブハラ ／ ボロ・ハウズ外観",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_bukhara_bolo_hauz"
+        },
+        "uz_bg_bukhara_toki_zargaron": {
+          "nameJa": "トキ・ザルガロン",
+          "captionJa": "ブハラ ／ トキ・ザルガロン",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_bukhara_toki_zargaron"
+        },
+        "uz_bg_bukhara_abdulaziz_khan": {
+          "nameJa": "アブドゥルアジズ・ハン・マドラサ",
+          "captionJa": "ブハラ ／ アブドゥルアジズ・ハン・マドラサ",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_bukhara_abdulaziz_khan"
+        },
+        "uz_bg_bukhara_ulugh_beg": {
+          "nameJa": "ウルグ・ベク・マドラサ",
+          "captionJa": "ブハラ ／ ウルグ・ベク・マドラサ",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_bukhara_ulugh_beg"
+        },
+        "uz_bg_bukhara_magoki_attori": {
+          "nameJa": "マゴキ・アッタリ",
+          "captionJa": "ブハラ ／ マゴキ・アッタリ",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_bukhara_magoki_attori"
+        },
+        "uz_bg_bukhara_hotel_hub": {
+          "nameJa": "ブハラの滞在先",
+          "captionJa": "ブハラ ／ 滞在先（架空の拠点）",
+          "fallback": "neutral"
+        },
+        "uz_bg_tashkent_khast_imam": {
+          "nameJa": "ハスト・イマーム複合体",
+          "captionJa": "タシュケント ／ ハスト・イマーム複合体（バラク・ハン／2023年の写真）",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_tashkent_khast_imam"
+        },
+        "uz_bg_tashkent_chorsu_bazaar": {
+          "nameJa": "チョルスー・バザール",
+          "captionJa": "タシュケント ／ チョルスー・バザール（乾物売り場／2024年の写真）",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_tashkent_chorsu_bazaar"
+        },
+        "uz_bg_tashkent_kukeldash": {
+          "nameJa": "クカルダシュ・マドラサ",
+          "captionJa": "タシュケント ／ クカルダシュ・マドラサ（2018年の写真）",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_tashkent_kukeldash"
+        },
+        "uz_bg_tashkent_amir_temur_square": {
+          "nameJa": "アミール・ティムール広場",
+          "captionJa": "タシュケント ／ アミール・ティムール広場（公園全景／2023年の写真）",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_tashkent_amir_temur_square"
+        },
+        "uz_bg_tashkent_anhor_canal": {
+          "nameJa": "ミノール周辺のアンホール運河",
+          "captionJa": "タシュケント ／ ミノール周辺のアンホール運河（運河の参考写真／2015年夕景）",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_tashkent_anhor_canal"
+        },
+        "uz_bg_tashkent_japanese_garden": {
+          "nameJa": "日本庭園",
+          "captionJa": "タシュケント ／ 日本庭園（2017年の写真）",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_tashkent_japanese_garden"
+        },
+        "uz_bg_tashkent_navoi_theatre": {
+          "nameJa": "ナヴォイ劇場（外観）",
+          "captionJa": "タシュケント ／ ナヴォイ劇場（外観）（2005年の外観写真）",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_tashkent_navoi_theatre"
+        },
+        "uz_bg_tashkent_independence_square": {
+          "nameJa": "独立広場の庭園",
+          "captionJa": "タシュケント ／ 独立広場の庭園（噴水広場／2016年の写真）",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_tashkent_independence_square"
+        },
+        "uz_bg_tashkent_abulkasym": {
+          "nameJa": "アブルカシム・マドラサ",
+          "captionJa": "タシュケント ／ アブルカシム・マドラサ（工房入口の細部／2026年の写真）",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_tashkent_abulkasym"
+        },
+        "uz_bg_tashkent_navoi_park": {
+          "nameJa": "アリシェル・ナヴォイ公園",
+          "captionJa": "タシュケント ／ アリシェル・ナヴォイ公園（湖の参考写真／2016年）",
+          "fallback": "neutral",
+          "imageAssetId": "uz_img_tashkent_navoi_park"
+        },
+        "uz_bg_tashkent_hotel_hub": {
+          "nameJa": "タシュケントの滞在先",
+          "captionJa": "タシュケント ／ 架空の滞在先",
+          "fallback": "neutral"
+        }
+      }
+    },
+    "tourism/catalog.json": {
+      "schemaVersion": 1,
+      "assets": [
+        {
+          "id": "uz_img_tashkent_khast_imam",
+          "path": "assets/tourism/uzbekistan/tashkent_khast_imam.webp",
+          "width": 1600,
+          "height": 978,
+          "altJa": "ハスト・イマーム内のバラク・ハン・マドラサ。中央の装飾門と左右の青いドーム。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Barak-Khan_Madrasa.jpg",
+          "licenseName": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "creditJa": "写真：Bgag／Wikimedia Commons／CC0 1.0",
+          "modificationJa": "原本のEXIF方向を正し、横1600px以内へ縮小・JPEG再圧縮。描き足し・AI生成なし。画面表示では端が切れる場合がある。縮小版も原本と同じライセンスで提供。さらに同じ寸法のままWebP形式（品質80）に変換。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_tashkent_chorsu_bazaar",
+          "path": "assets/tourism/uzbekistan/tashkent_chorsu_bazaar.webp",
+          "width": 1600,
+          "height": 1595,
+          "altJa": "チョルスー市場の乾物売り場。ナッツや乾燥果実が袋ごと並ぶ。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Quritilgan_mevalar_va_gazaklar.jpg",
+          "licenseName": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "creditJa": "写真：Xkmvch／Wikimedia Commons／CC0 1.0",
+          "modificationJa": "原本のEXIF方向を正し、横1600px以内へ縮小・JPEG再圧縮。描き足し・AI生成なし。画面表示では端が切れる場合がある。縮小版も原本と同じライセンスで提供。さらに同じ寸法のままWebP形式（品質80）に変換。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_tashkent_kukeldash",
+          "path": "assets/tourism/uzbekistan/tashkent_kukeldash.webp",
+          "width": 1600,
+          "height": 1066,
+          "altJa": "クカルダシュ・マドラサの中庭。正面の装飾門と両側の部屋が並ぶ。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kukeldash_Madrasah_in_Tashkent.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Adam Harangozó／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "原本のEXIF方向を正し、横1600px以内へ縮小・JPEG再圧縮。描き足し・AI生成なし。画面表示では端が切れる場合がある。縮小版も原本と同じライセンスで提供。さらに同じ寸法のままWebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_tashkent_amir_temur_square",
+          "path": "assets/tourism/uzbekistan/tashkent_amir_temur_square.webp",
+          "width": 1600,
+          "height": 1200,
+          "altJa": "樹木と散策路が広がるアミール・ティムール広場の全景。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:A._Temur_xiyoboni.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Diloromkhan／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "原本のEXIF方向を正し、横1600px以内へ縮小・JPEG再圧縮。描き足し・AI生成なし。画面表示では端が切れる場合がある。縮小版も原本と同じライセンスで提供。さらに同じ寸法のままWebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_tashkent_anhor_canal",
+          "path": "assets/tourism/uzbekistan/tashkent_anhor_canal.webp",
+          "width": 1600,
+          "height": 1067,
+          "altJa": "アンホール運河の水面と川沿いの散策路。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anhor_River.JPG",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Bekhruzbek Ochilov／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "原本のEXIF方向を正し、横1600px以内へ縮小・JPEG再圧縮。描き足し・AI生成なし。画面表示では端が切れる場合がある。縮小版も原本と同じライセンスで提供。さらに同じ寸法のままWebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_tashkent_japanese_garden",
+          "path": "assets/tourism/uzbekistan/tashkent_japanese_garden.webp",
+          "width": 1600,
+          "height": 1200,
+          "altJa": "日本庭園の池と石、木々。左奥に小さな東屋が見える。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Japanese_garden_Tashkent_01.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Davide Mauro／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "原本のEXIF方向を正し、横1600px以内へ縮小・JPEG再圧縮。描き足し・AI生成なし。画面表示では端が切れる場合がある。縮小版も原本と同じライセンスで提供。さらに同じ寸法のままWebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_tashkent_navoi_theatre",
+          "path": "assets/tourism/uzbekistan/tashkent_navoi_theatre.webp",
+          "width": 1600,
+          "height": 1200,
+          "altJa": "ナヴォイ劇場のアーチが並ぶ正面外観。手前には木の葉がかかる。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Navoi_Theater_-_Tashkent.jpg",
+          "licenseName": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "creditJa": "写真：Atilin／Wikimedia Commons／CC BY-SA 3.0／Bogomolov.PL（Commons原本の色調整）",
+          "modificationJa": "原本のEXIF方向を正し、横1600px以内へ縮小・JPEG再圧縮。描き足し・AI生成なし。画面表示では端が切れる場合がある。縮小版も原本と同じライセンスで提供。さらに同じ寸法のままWebP形式（品質80）に変換。変換版もCC BY-SA 3.0で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_tashkent_independence_square",
+          "path": "assets/tourism/uzbekistan/tashkent_independence_square.webp",
+          "width": 960,
+          "height": 640,
+          "altJa": "独立広場の噴水と水面、その脇を歩く人々。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Independence_square_in_Tashkent.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Yunuskhuja Tuygunkhujaev／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "原本のEXIF方向を正し、横1600px以内へ縮小・JPEG再圧縮。描き足し・AI生成なし。画面表示では端が切れる場合がある。縮小版も原本と同じライセンスで提供。さらに同じ寸法のままWebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_tashkent_abulkasym",
+          "path": "assets/tourism/uzbekistan/tashkent_abulkasym.webp",
+          "width": 1350,
+          "height": 1800,
+          "altJa": "アブルカシム・マドラサにある工房の入口。木製の格子とガラスを組み合わせた扉の部分写真。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Abulkasym_Madrasseh.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Zolfeqar Fatihzadeh／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "原本のEXIF方向を正し、横1600px以内へ縮小・JPEG再圧縮。描き足し・AI生成なし。画面表示では端が切れる場合がある。縮小版も原本と同じライセンスで提供。さらに縦横比を保って1350×1800pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_tashkent_navoi_park",
+          "path": "assets/tourism/uzbekistan/tashkent_navoi_park.webp",
+          "width": 1600,
+          "height": 1200,
+          "altJa": "ナヴォイ公園の湖と、対岸の木々。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Water_reservoir_in_National_park_of_Uzbekistan.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Carpodacus／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "原本のEXIF方向を正し、横1600px以内へ縮小・JPEG再圧縮。描き足し・AI生成なし。画面表示では端が切れる場合がある。縮小版も原本と同じライセンスで提供。さらに同じ寸法のままWebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_samarkand_registan",
+          "path": "assets/tourism/uzbekistan/samarkand_registan.webp",
+          "width": 1600,
+          "height": 1200,
+          "altJa": "レギスタン広場の現地写真。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Registan_-_Gusjer.jpg",
+          "licenseName": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "creditJa": "写真：Gustavo Jeronimo from Aranjuez, Spain／Wikimedia Commons／CC BY 2.0",
+          "modificationJa": "Wikimedia Commons配信の1600×1200px画像を保存。原画像は1600×1200px。描き足し・AI生成・色変更なし。画面表示では端が切れる場合がある。さらに同じ寸法のままWebP形式（品質80）に変換。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_samarkand_shah_i_zinda",
+          "path": "assets/tourism/uzbekistan/samarkand_shah_i_zinda.webp",
+          "width": 1920,
+          "height": 1440,
+          "altJa": "シャーヒ・ズィンダ廟群の現地写真。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shah-i-Zinda_(Avenue_of_Mausoleums)_-_Samarkand_-_Uzbekistan_(7488684498).jpg",
+          "licenseName": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+          "creditJa": "写真：Adam Jones from Kelowna, BC, Canada／Wikimedia Commons／CC BY-SA 2.0",
+          "modificationJa": "Wikimedia Commons配信の1920×1440px画像を保存。原画像は3648×2736px。描き足し・AI生成・色変更なし。画面表示では端が切れる場合がある。この縮小版もCC BY-SA 2.0で提供する。さらに同じ寸法のままWebP形式（品質80）に変換。変換版もCC BY-SA 2.0で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_samarkand_gur_e_amir",
+          "path": "assets/tourism/uzbekistan/samarkand_gur_e_amir.webp",
+          "width": 1920,
+          "height": 1440,
+          "altJa": "グーリ・アミール廟の現地写真。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mausoleum_of_Amir_Temur_(1).JPG",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "creditJa": "写真：Bobyrr／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons配信の1920×1440px画像を保存。原画像は2048×1536px。描き足し・AI生成・色変更なし。画面表示では端が切れる場合がある。この縮小版もCC BY-SA 4.0で提供する。さらに同じ寸法のままWebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_samarkand_bibi_khanym",
+          "path": "assets/tourism/uzbekistan/samarkand_bibi_khanym.webp",
+          "width": 1920,
+          "height": 1440,
+          "altJa": "ビビハニム・モスクの現地写真。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bibi-Khanym_mosque_complex_186.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "creditJa": "写真：BeshevI／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons配信の1920×1440px画像を保存。原画像は4608×3456px。描き足し・AI生成・色変更なし。画面表示では端が切れる場合がある。この縮小版もCC BY-SA 4.0で提供する。さらに同じ寸法のままWebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_samarkand_siyob_bazaar",
+          "path": "assets/tourism/uzbekistan/samarkand_siyob_bazaar.webp",
+          "width": 1600,
+          "height": 1067,
+          "altJa": "シヨブ・バザールの現地写真。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Siyob_Bazaar_in_Samarkand_4.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "creditJa": "写真：Adam Harangozó／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons配信の1920×1280px画像を保存。原画像は5892×3929px。描き足し・AI生成・色変更なし。画面表示では端が切れる場合がある。この縮小版もCC BY-SA 4.0で提供する。さらに縦横比を保って1600×1067pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_samarkand_ulugh_beg_observatory",
+          "path": "assets/tourism/uzbekistan/samarkand_ulugh_beg_observatory.webp",
+          "width": 1600,
+          "height": 1198,
+          "altJa": "ウルグベク天文台に残る観測装置の遺構。地下へ続く二本の曲線状の石造物と、その両側の階段が見える。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ulugh_Beg_observatory.JPG",
+          "licenseName": "CC BY-SA 2.5",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+          "creditJa": "写真：Alaexis／Wikimedia Commons／CC BY-SA 2.5",
+          "modificationJa": "原画像2288×1712pxからEXIF方向を反映し、長辺1920px、JPEG品質89で1920×1437pxへ縮小保存。切り抜き・描き足し・AI生成・色変更なし。画面表示では端が切れる場合がある。この縮小版もCC BY-SA 2.5で提供する。さらに縦横比を保って1600×1198pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 2.5で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_samarkand_afrasiab_museum",
+          "path": "assets/tourism/uzbekistan/samarkand_afrasiab_museum.webp",
+          "width": 1600,
+          "height": 1067,
+          "altJa": "アフラシャブ博物館に保存された7世紀の壁画。色の残る人物像と欠損部分が見える。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Afrasiab_murals_Afrasiab_Museum_Samarkand_Uzbekistan_May_2026_Ph_Khusen_Rustamov-_07.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Khusen Rustamov (Koshkinhome)／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "原画像7008×4672pxからEXIF方向を反映し、長辺1920px、JPEG品質89で1920×1280pxへ縮小保存。切り抜き・描き足し・AI生成・色変更なし。画面表示では端が切れる場合がある。この縮小版もCC BY-SA 4.0で提供する。さらに縦横比を保って1600×1067pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_samarkand_hazrat_khizr",
+          "path": "assets/tourism/uzbekistan/samarkand_hazrat_khizr.webp",
+          "width": 1600,
+          "height": 903,
+          "altJa": "ハズラティ・ヒズル・モスク前の現地写真。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hazret-Khizr_Mosque_top.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "creditJa": "写真：MiklyxoMaklai／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons配信の1920×1083px画像を保存。原画像は4000×2256px。描き足し・AI生成・色変更なし。画面表示では端が切れる場合がある。この縮小版もCC BY-SA 4.0で提供する。さらに縦横比を保って1600×903pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_samarkand_rukhabad",
+          "path": "assets/tourism/uzbekistan/samarkand_rukhabad.webp",
+          "width": 1600,
+          "height": 1198,
+          "altJa": "ルハバード廟前の現地写真。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ruhabad.JPG",
+          "licenseName": "CC BY-SA 2.5",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+          "creditJa": "写真：Alaexis／Wikimedia Commons／CC BY-SA 2.5",
+          "modificationJa": "Wikimedia Commons配信の1920×1437px画像を保存。原画像は2288×1712px。描き足し・AI生成・色変更なし。画面表示では端が切れる場合がある。この縮小版もCC BY-SA 2.5で提供する。さらに縦横比を保って1600×1198pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 2.5で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_samarkand_university_boulevard",
+          "path": "assets/tourism/uzbekistan/samarkand_university_boulevard.webp",
+          "width": 1600,
+          "height": 1200,
+          "altJa": "大学大通りの現地写真。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%BA%D0%B0%D0%BD%D0%B4,_%D0%A3%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%82%D0%B5%D1%82%D1%81%D0%BA%D0%B8%D0%B9_%D0%B1%D1%83%D0%BB%D1%8C%D0%B2%D0%B0%D1%80.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "creditJa": "写真：Nikolai Bulykin／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia Commons配信の1920×1440px画像を保存。原画像は4608×3456px。描き足し・AI生成・色変更なし。画面表示では端が切れる場合がある。この縮小版もCC BY-SA 4.0で提供する。さらに縦横比を保って1600×1200pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_bukhara_ark",
+          "path": "assets/tourism/uzbekistan/bukhara_ark.webp",
+          "width": 1920,
+          "height": 1280,
+          "altJa": "アルク城の大きく張り出した城壁と上部の凹凸。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ark_fortress_in_Bukhara.jpg",
+          "licenseName": "CC BY-SA 2.0 fr",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en",
+          "creditJa": "写真：Stomac／Wikimedia Commons／CC BY-SA 2.0 fr",
+          "modificationJa": "Wikimedia提供の縮小版（1920×1280px）を取得。切抜き・描き足しなし。画面上では端が切れる場合がある。ライセンスは元画像と同じ。さらに同じ寸法のままWebP形式（品質80）に変換。変換版もCC BY-SA 2.0 frで提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_bukhara_poi_kalyan",
+          "path": "assets/tourism/uzbekistan/bukhara_poi_kalyan.webp",
+          "width": 1920,
+          "height": 1273,
+          "altJa": "カリヤン・モスクの中庭、門状の正面と奥に立つミナレット。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Po-i-Kalyan_in_Bukhara.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "creditJa": "写真：Maksimsokolov／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia提供の縮小版（1920×1273px）を取得。切抜き・描き足しなし。画面上では端が切れる場合がある。ライセンスは元画像と同じ。さらに同じ寸法のままWebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_bukhara_samanid_mausoleum",
+          "path": "assets/tourism/uzbekistan/bukhara_samanid_mausoleum.webp",
+          "width": 1920,
+          "height": 1280,
+          "altJa": "公園の中に建つ、煉瓦の壁と丸いドームを持つサーマーン朝廟。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Samanid_Mausoleum_and_surroundings.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "creditJa": "写真：Adam Harangozó／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia提供の縮小版（1920×1280px）を取得。切抜き・描き足しなし。画面上では端が切れる場合がある。ライセンスは元画像と同じ。さらに同じ寸法のままWebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_bukhara_lyabi_hauz",
+          "path": "assets/tourism/uzbekistan/bukhara_lyabi_hauz.webp",
+          "width": 1920,
+          "height": 1440,
+          "altJa": "リャビ・ハウズの池と樹木、対岸の建物。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lyabi-Hovuz_and_Nadir_Divanbegi_Khanqah.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "creditJa": "写真：Ymblanter／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia提供の縮小版（1920×1440px）を取得。切抜き・描き足しなし。画面上では端が切れる場合がある。ライセンスは元画像と同じ。さらに同じ寸法のままWebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_bukhara_chor_minor",
+          "path": "assets/tourism/uzbekistan/bukhara_chor_minor.webp",
+          "width": 1350,
+          "height": 1800,
+          "altJa": "青いドームを持つ四隅の塔と、チョル・ミノルの門の建物。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chor_minor_from_southwest.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "creditJa": "写真：Ymblanter／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia提供の縮小版（1920×2560px）を取得。切抜き・描き足しなし。画面上では端が切れる場合がある。ライセンスは元画像と同じ。さらに縦横比を保って1350×1800pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_bukhara_bolo_hauz",
+          "path": "assets/tourism/uzbekistan/bukhara_bolo_hauz.webp",
+          "width": 1600,
+          "height": 1164,
+          "altJa": "池越しに見たボロ・ハウズの木の列柱と装飾された軒。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bujar%C3%A1,_Bolo_Hauz_1.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "creditJa": "写真：LBM1948／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia提供の縮小版（1920×1397px）を取得。切抜き・描き足しなし。画面上では端が切れる場合がある。ライセンスは元画像と同じ。さらに縦横比を保って1600×1164pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_bukhara_toki_zargaron",
+          "path": "assets/tourism/uzbekistan/bukhara_toki_zargaron.webp",
+          "width": 1350,
+          "height": 1800,
+          "altJa": "トキ・ザルガロンの大きなドームと市場の入口、手前の歩行広場。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Toqi_Zargaron.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "creditJa": "写真：Viaggiamocela／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia提供の縮小版（1920×2560px）を取得。切抜き・描き足しなし。画面上では端が切れる場合がある。ライセンスは元画像と同じ。さらに縦横比を保って1350×1800pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_bukhara_abdulaziz_khan",
+          "path": "assets/tourism/uzbekistan/bukhara_abdulaziz_khan.webp",
+          "width": 1350,
+          "height": 1800,
+          "altJa": "アブドゥルアジズ・ハン・マドラサの彩色装飾と段状の門の天井。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Madrasah_of_Abdulaziz_Khan.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "creditJa": "写真：Umid1108／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia提供の縮小版（1920×2560px）を取得。切抜き・描き足しなし。画面上では端が切れる場合がある。ライセンスは元画像と同じ。さらに縦横比を保って1350×1800pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_bukhara_ulugh_beg",
+          "path": "assets/tourism/uzbekistan/bukhara_ulugh_beg.webp",
+          "width": 1600,
+          "height": 1067,
+          "altJa": "ウルグ・ベク・マドラサ正面の大きな門と左右に並ぶアーチ。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ulugh_Beg_madrasa_(Bukhara).jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "creditJa": "写真：Adam Harangozó／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "Wikimedia提供の縮小版（1920×1280px）を取得。切抜き・描き足しなし。画面上では端が切れる場合がある。ライセンスは元画像と同じ。さらに縦横比を保って1600×1067pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_bukhara_magoki_attori",
+          "path": "assets/tourism/uzbekistan/bukhara_magoki_attori.webp",
+          "width": 1600,
+          "height": 1200,
+          "altJa": "地面を掘り下げた広場から見るマゴキ・アッタリの南側正面。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Magoki-Attari.JPG",
+          "licenseName": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+          "creditJa": "写真：Stanislav Kozlovskiy／Wikimedia Commons／CC BY 3.0",
+          "modificationJa": "Wikimedia提供の縮小版（1920×1440px）を取得。切抜き・描き足しなし。画面上では端が切れる場合がある。ライセンスは元画像と同じ。さらに縦横比を保って1600×1200pxに縮小し、WebP形式（品質80）に変換。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_khiva_kunya_ark",
+          "path": "assets/tourism/uzbekistan/khiva_kunya_ark.webp",
+          "width": 1920,
+          "height": 1209,
+          "altJa": "クフナ・アルクの写真。夜間にライトアップされた居城の門と周辺の建物。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Konya_Ark_gate.jpg",
+          "licenseName": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "creditJa": "写真：Bgag／Wikimedia Commons／CC0 1.0",
+          "modificationJa": "原画像3601×2268pxを縦横比を保って1920×1209pxへ縮小しJPEG再圧縮。描き足し・AI生成なし。表示時は端が切れる場合があります。縮小版もCC0 1.0で提供します。さらに同じ寸法のままWebP形式（品質80）に変換。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_khiva_juma_mosque",
+          "path": "assets/tourism/uzbekistan/khiva_juma_mosque.webp",
+          "width": 1920,
+          "height": 1280,
+          "altJa": "ジュマ・モスクの写真。現地の建築と周辺の様子。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Juma_Masjid_Khiva.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Nassima Chahboun／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "原画像5184×3456pxを縦横比を保って1920×1280pxへ縮小しJPEG再圧縮。描き足し・AI生成なし。表示時は端が切れる場合があります。縮小版もCC BY-SA 4.0で提供します。さらに同じ寸法のままWebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_khiva_tash_hauli",
+          "path": "assets/tourism/uzbekistan/khiva_tash_hauli.webp",
+          "width": 1920,
+          "height": 1149,
+          "altJa": "タシュ・ハウリ宮殿の写真。現地の建築と周辺の様子。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Court_of_Justice_in_Tach_Khaouli_01.jpg",
+          "licenseName": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "creditJa": "写真：Bgag／Wikimedia Commons／CC0 1.0",
+          "modificationJa": "原画像3666×2194pxを縦横比を保って1920×1149pxへ縮小しJPEG再圧縮。描き足し・AI生成なし。表示時は端が切れる場合があります。縮小版もCC0 1.0で提供します。さらに同じ寸法のままWebP形式（品質80）に変換。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_khiva_islam_khoja",
+          "path": "assets/tourism/uzbekistan/khiva_islam_khoja.webp",
+          "width": 1920,
+          "height": 1280,
+          "altJa": "イスラム・ホジャ複合体の写真。現地の建築と周辺の様子。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Islam_Khodja_Minaret,_Khiva.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Adam Harangozó／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "原画像5700×3800pxを縦横比を保って1920×1280pxへ縮小しJPEG再圧縮。描き足し・AI生成なし。表示時は端が切れる場合があります。縮小版もCC BY-SA 4.0で提供します。さらに同じ寸法のままWebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_khiva_kalta_minor",
+          "path": "assets/tourism/uzbekistan/khiva_kalta_minor.webp",
+          "width": 1200,
+          "height": 1800,
+          "altJa": "カルタ・ミノル外観の写真。現地の建築と周辺の様子。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kalta_Minor,_Khiva.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Adam Harangozó／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "原画像3932×5898pxを縦横比を保って1280×1920pxへ縮小しJPEG再圧縮。描き足し・AI生成なし。表示時は端が切れる場合があります。縮小版もCC BY-SA 4.0で提供します。さらに縦横比を保って1200×1800pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_khiva_pahlavan_mahmud",
+          "path": "assets/tourism/uzbekistan/khiva_pahlavan_mahmud.webp",
+          "width": 1600,
+          "height": 1067,
+          "altJa": "パフラヴァン・マフムド廟前の写真。現地の建築と周辺の様子。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pahlavan_Mahmud_mausoleum.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Nassima Chahboun／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "原画像5184×3456pxを縦横比を保って1920×1280pxへ縮小しJPEG再圧縮。描き足し・AI生成なし。表示時は端が切れる場合があります。縮小版もCC BY-SA 4.0で提供します。さらに縦横比を保って1600×1067pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_khiva_muhammad_amin_khan",
+          "path": "assets/tourism/uzbekistan/khiva_muhammad_amin_khan.webp",
+          "width": 1600,
+          "height": 985,
+          "altJa": "ムハンマド・アミン・ハン・マドラサ外観の写真。現地の建築と周辺の様子。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Muhammad_Aminkhan_Madrasa_01.jpg",
+          "licenseName": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "creditJa": "写真：Bernard Gagnon／Wikimedia Commons／CC0 1.0",
+          "modificationJa": "原画像4381×2698pxを縦横比を保って1920×1182pxへ縮小しJPEG再圧縮。描き足し・AI生成なし。表示時は端が切れる場合があります。縮小版もCC0 1.0で提供します。さらに縦横比を保って1600×985pxに縮小し、WebP形式（品質80）に変換。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_khiva_ota_darvoza",
+          "path": "assets/tourism/uzbekistan/khiva_ota_darvoza.webp",
+          "width": 1200,
+          "height": 1800,
+          "altJa": "オタ門の写真。現地の建築と周辺の様子。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ota_Darvaza_1.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "写真：Nassima Chahboun／Wikimedia Commons／CC BY-SA 4.0",
+          "modificationJa": "原画像3456×5184pxを縦横比を保って1280×1920pxへ縮小しJPEG再圧縮。描き足し・AI生成なし。表示時は端が切れる場合があります。縮小版もCC BY-SA 4.0で提供します。さらに縦横比を保って1200×1800pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 4.0で提供。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_khiva_palvan_darvoza",
+          "path": "assets/tourism/uzbekistan/khiva_palvan_darvoza.webp",
+          "width": 1600,
+          "height": 956,
+          "altJa": "パルヴァン門の写真。現地の建築と周辺の様子。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palvan_Darvoza_01.jpg",
+          "licenseName": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "creditJa": "写真：Bgag／Wikimedia Commons／CC0 1.0",
+          "modificationJa": "原画像3680×2198pxを縦横比を保って1920×1147pxへ縮小しJPEG再圧縮。描き足し・AI生成なし。表示時は端が切れる場合があります。縮小版もCC0 1.0で提供します。さらに縦横比を保って1600×956pxに縮小し、WebP形式（品質80）に変換。",
+          "checkedAt": "2026-11-04"
+        },
+        {
+          "id": "uz_img_khiva_bogcha_darvoza",
+          "path": "assets/tourism/uzbekistan/khiva_bogcha_darvoza.webp",
+          "width": 1600,
+          "height": 1067,
+          "altJa": "バグチャ門・北側城壁の写真。現地の建築と周辺の様子。",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Porte_Nord_Baktcha_Darvoza_Khiva.JPG",
+          "licenseName": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "creditJa": "写真：Faqscl／Wikimedia Commons／CC BY-SA 3.0",
+          "modificationJa": "原画像4752×3168pxを縦横比を保って1920×1280pxへ縮小しJPEG再圧縮。描き足し・AI生成なし。表示時は端が切れる場合があります。縮小版もCC BY-SA 3.0で提供します。さらに縦横比を保って1600×1067pxに縮小し、WebP形式（品質80）に変換。変換版もCC BY-SA 3.0で提供。",
+          "checkedAt": "2026-11-04"
+        }
+      ]
+    }
+  }
+}

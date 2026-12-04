@@ -1,7 +1,7 @@
 import { copyFile, cp, mkdir, readFile, readdir, rm, symlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { ownArtworkCatalogSchema, type OwnArtworkCatalog } from "./own-artwork-schema";
-import { journeyDirectory, type MergedKind } from "../../scripts/content-layout";
+import { CONTENT_DIRECTORY, JOURNEY_DATA_FILE, journeyDirectory, type MergedKind } from "../../scripts/content-layout";
 import { journeyFolderIds, loadContentSources, publicRoots, storyFile } from "../../scripts/content-sources";
 import { OWN_ARTWORK_KIND } from "../../scripts/image-rights";
 import { copyVoiceRecords } from "../../scripts/voice-records";
@@ -52,16 +52,20 @@ export async function prepareContentFixture(fixture: string): Promise<void> {
  * created when the layer has none.
  */
 export async function registerOwnArtwork(fixture: string, layerDirectory: string, paths: readonly string[]): Promise<void> {
-  const file = path.join(fixture, layerDirectory, OWN_ARTWORK_KIND);
+  // A journey layer's catalogs are in its data file (journey.data.json), made when the layer has none.
+  const journeyLayer = layerDirectory !== CONTENT_DIRECTORY;
+  const file = path.join(fixture, layerDirectory, journeyLayer ? JOURNEY_DATA_FILE : OWN_ARTWORK_KIND);
   let catalog: OwnArtworkCatalog = { schemaVersion: 1, artworks: [] };
   try {
-    catalog = ownArtworkCatalogSchema.parse(JSON.parse(await readFile(file, "utf8")));
+    const part = await readCatalogPart(file, OWN_ARTWORK_KIND);
+    if (Object.keys(part).length) catalog = ownArtworkCatalogSchema.parse(part);
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
     await mkdir(path.dirname(file), { recursive: true });
+    if (journeyLayer) await writeFile(file, JSON.stringify({ schemaVersion: 1, catalogs: {} }));
   }
   catalog.artworks.push({ noteJa: "テストで追加した絵", paths: [...paths] });
-  await writeFile(file, JSON.stringify(catalog));
+  await writeCatalogPart(file, OWN_ARTWORK_KIND, catalog);
 }
 
 /**
@@ -119,10 +123,56 @@ export async function changeCatalogEntry<Entry = any>(
   const index = items ? (merged!.value as Record<string, { id?: string }[]>)[key].findIndex((entry) => entry.id === id) : -1;
   const file = items ? items[index] : merged?.provenance.keys[key]?.[id];
   if (!file) throw new Error(`No ${kind} entry ${key}/${id}`);
-  const fragment = JSON.parse(await readFile(file, "utf8"));
+  const fragment = await readCatalogPart(file, kind);
   const entry = Array.isArray(fragment[key]) ? fragment[key].find((item: { id?: string }) => item.id === id) : fragment[key][id];
   change(entry, fragment);
-  await writeFile(path.join(fixture, path.relative(root, file)), JSON.stringify(fragment));
+  await writeCatalogPart(path.join(fixture, path.relative(root, file)), kind, fragment);
+}
+
+/** A data file (`journey.data.json`, `cities/<city>/<city>.data.json`) gives its parts of catalogs in `catalogs`, by kind. */
+const isDataFile = (file: string): boolean => file.endsWith(".data.json");
+
+/**
+ * A layer file's part of catalog `kind`: a core catalog file's whole JSON, or a data file's `catalogs[kind]` (an empty
+ * object when the data file has none).
+ */
+export async function readCatalogPart(file: string, kind: MergedKind): Promise<any> {
+  const data = JSON.parse(await readFile(file, "utf8"));
+  return isDataFile(file) ? structuredClone(data.catalogs?.[kind] ?? {}) : data;
+}
+
+/** Write a layer file's part of catalog `kind` (see readCatalogPart), keeping the rest of a data file. */
+export async function writeCatalogPart(file: string, kind: MergedKind, fragment: unknown): Promise<void> {
+  if (!isDataFile(file)) return writeFile(file, JSON.stringify(fragment));
+  const data = JSON.parse(await readFile(file, "utf8"));
+  data.catalogs = { ...data.catalogs, [kind]: fragment };
+  await writeFile(file, JSON.stringify(data));
+}
+
+/** A city's data file (`cities/<city>/<city>.data.json`) in a journey layer folder (absolute, or relative to the fixture). */
+export const cityDataFile = (layer: string, cityId: string): string => path.join(layer, "cities", cityId, `${cityId}.data.json`);
+
+/** A section of a city's data file in a journey layer (`city`, `travel`, `travelSettings`, `transit`, `tours`, `quizzes`, …). */
+export async function readCitySection(layer: string, cityId: string, section: string): Promise<any> {
+  return structuredClone(JSON.parse(await readFile(cityDataFile(layer, cityId), "utf8"))[section]);
+}
+
+/**
+ * Write a section of a city's data file in a journey layer, keeping its other sections; makes the file (and its folder)
+ * when the city has none. `undefined` removes the section.
+ */
+export async function writeCitySection(layer: string, cityId: string, section: string, value: unknown): Promise<void> {
+  const file = cityDataFile(layer, cityId);
+  let data: Record<string, unknown> = { schemaVersion: 1 };
+  try {
+    data = JSON.parse(await readFile(file, "utf8"));
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+    await mkdir(path.dirname(file), { recursive: true });
+  }
+  if (value === undefined) delete data[section];
+  else data[section] = value;
+  await writeFile(file, JSON.stringify(data));
 }
 
 /**
@@ -139,7 +189,7 @@ export function storySourceFile(id: string): string {
 }
 
 /**
- * One knot of a place file's source (stories/places/…): its text from its line `=== <knot> ===` to the
+ * One knot of a place file's source (cities/<city>/…): its text from its line `=== <knot> ===` to the
  * blank line before the next knot or comment line (Milan's place files leave a blank line between a knot,
  * its helper knots and the next scene's comments), and the source without that text. Throws when the
  * source has no such knot.
@@ -185,25 +235,28 @@ export async function oneSceneCafeDate(fixture: string): Promise<string> {
   await changeCatalogEntry(fixture, "romance/date_catalog.json", "dates", "milano_cafe_01", (date: { storyId: string }) => {
     date.storyId = "dates/milano_date_cafe";
   });
-  const place = path.join(fixture, "journeys/milano/content/stories/places/milano_roastery.ink");
+  const place = path.join(fixture, "journeys/milano/content/cities/milano/milano_roastery.ink");
   await writeFile(place, placeKnot(await readFile(place, "utf8"), "milano_cafe_01").without);
   return file;
 }
 
-/** Milan's effect catalog in a fixture (`journeys/milano/content/romance/effect_catalog.json`; Milan has none since 2026-11-13). */
-export const MILAN_EFFECTS_FILE = "journeys/milano/content/romance/effect_catalog.json";
+/** Milan's data file in a fixture, whose `catalogs` may give Milan's effects (`romance/effect_catalog.json`; Milan has none since 2026-11-13). */
+export const MILAN_EFFECTS_FILE = "journeys/milano/content/journey.data.json";
+const EFFECTS_KIND = "romance/effect_catalog.json";
 
-/** Add effects to Milan's effect catalog in a fixture, making the file when Milan has none. */
-async function addMilanEffects(fixture: string, added: readonly object[]): Promise<void> {
+/** Change Milan's effects in a fixture (an empty catalog when Milan has none). */
+export async function changeMilanEffects(fixture: string, change: (catalog: { schemaVersion: number; effects: any[] }) => void): Promise<void> {
   const file = path.join(fixture, MILAN_EFFECTS_FILE);
-  let catalog: { schemaVersion: number; effects: object[] } = { schemaVersion: 1, effects: [] };
-  try {
-    catalog = JSON.parse(await readFile(file, "utf8")) as typeof catalog;
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
-  }
-  catalog.effects.push(...added.map((effect) => ({ ...effect })));
-  await writeFile(file, JSON.stringify(catalog));
+  const catalog = await readCatalogPart(file, EFFECTS_KIND);
+  catalog.schemaVersion ??= 1;
+  catalog.effects ??= [];
+  change(catalog);
+  await writeCatalogPart(file, EFFECTS_KIND, catalog);
+}
+
+/** Add effects to Milan's effect catalog in a fixture, making it when Milan has none. */
+async function addMilanEffects(fixture: string, added: readonly object[]): Promise<void> {
+  await changeMilanEffects(fixture, (catalog) => catalog.effects.push(...added.map((effect) => ({ ...effect }))));
 }
 
 /**
@@ -223,7 +276,7 @@ export const ONE_SCENE_CONFESSION_EFFECTS = [
  * Put Milan's confession (milano_confession_01) in the one-scene form into a fixture made by prepareContentFixture:
  * ONE_SCENE_CONFESSION_FILE as stories/dates/milano_date_confession.ink, its outcome effects in Milan's effect catalog
  * (MILAN_EFFECTS_FILE), the date catalog's storyId pointing at it, and its knot taken out of the Darsena's place file.
- * Returns the file (relative to the fixture). Change the effects in the fixture's MILAN_EFFECTS_FILE (the repository has none).
+ * Returns the file (relative to the fixture). Change the effects with changeMilanEffects (the repository has none).
  */
 export async function oneSceneConfession(fixture: string): Promise<string> {
   const file = "journeys/milano/content/stories/dates/milano_date_confession.ink";
@@ -233,15 +286,30 @@ export async function oneSceneConfession(fixture: string): Promise<string> {
   await changeCatalogEntry(fixture, "romance/date_catalog.json", "dates", "milano_confession_01", (date: { storyId: string }) => {
     date.storyId = "dates/milano_date_confession";
   });
-  const place = path.join(fixture, "journeys/milano/content/stories/places/milano_darsena.ink");
+  const place = path.join(fixture, "journeys/milano/content/cities/milano/milano_darsena.ink");
   await writeFile(place, placeKnot(await readFile(place, "utf8"), "milano_confession_01").without);
   return file;
 }
 
-/** The file (relative to the repository root) that defines the quiz with this `id`; see storySourceFile. */
-export function quizSourceFile(id: string): string {
+/**
+ * Where the quiz with this `id` is written: its city's data file (relative to the repository root), the list that holds it
+ * (`quizzes`, or `exampleQuizzes` for an example quiz) and a copy of the quiz.
+ */
+export function quizSource(id: string): { file: string; section: "quizzes" | "exampleQuizzes"; quiz: any } {
   const root = path.resolve(".");
   const quiz = loadContentSources(root).quizFiles.find((item) => (item.data as { id?: unknown }).id === id);
   if (!quiz) throw new Error(`No quiz ${id}`);
-  return path.relative(root, quiz.file);
+  return { file: path.relative(root, quiz.file), section: quiz.example ? "exampleQuizzes" : "quizzes", quiz: structuredClone(quiz.data) };
+}
+
+/**
+ * Change the quiz with this `id` in a fixture made by prepareContentFixture, in its city's data file. Each call starts again
+ * from the repository's copy of that file; `list` is the quiz's list there (quizzes or exampleQuizzes), for changes beside it.
+ */
+export async function changeQuiz(fixture: string, id: string, change: (quiz: any, list: any[]) => void): Promise<void> {
+  const { file, section } = quizSource(id);
+  const data = JSON.parse(await readFile(path.resolve(file), "utf8"));
+  const list = data[section] as { id: string }[];
+  change(list.find((quiz) => quiz.id === id), list);
+  await writeFile(path.join(fixture, file), JSON.stringify(data));
 }

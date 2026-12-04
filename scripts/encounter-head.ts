@@ -44,7 +44,7 @@ function parsePriority(value: string): VisitPriority {
     return number;
   }
   if (/^after\s/u.test(value))
-    throw new Error(`# priority: ${value} is written in a place file's scene (stories/places/); a catalog encounter's head takes a negative number, after observe or a positive number`);
+    throw new Error(`# priority: ${value} is written in a place file's scene (a scenario of cities/<city>/ or journey.ink); a catalog encounter's head takes a negative number, after observe or a positive number`);
   throw new Error(`Unknown # priority: ${value} (write -1, after observe or +1)`);
 }
 
@@ -90,7 +90,7 @@ export function readEncounterHead(source: string): { source: string; head?: Enco
   if (at.length !== 1) throw new Error(at.length ? "A catalog encounter's head takes one # at: (visit <landmark>)" : "An encounter's head needs # at: visit <landmark>");
   const visit = /^visit\s+([a-z][a-z0-9_]*)$/u.exec(at[0]);
   if (!visit || visit[1] === "any")
-    throw new Error(`# at: ${at[0]} is written in a place file's scene (stories/places/); a catalog encounter's head takes # at: visit <landmark>`);
+    throw new Error(`# at: ${at[0]} is written in a place file's scene (a scenario of cities/<city>/ or journey.ink); a catalog encounter's head takes # at: visit <landmark>`);
   const priority = single("priority");
   if (priority === undefined) throw new Error("An encounter's head needs # priority: (-1, after observe or +1)");
   const condition = (text: string, key: string) => {

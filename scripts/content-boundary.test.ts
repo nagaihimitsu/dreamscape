@@ -149,7 +149,7 @@ describe("journey folders", () => {
   // The examples use made-up journeys (trip_a, trip_b): this file names no journey of the
   // repository, so removing any journey leaves it unchanged.
   it("detects imports of a journey's folder from shared code", () => {
-    expect(imports(path.join(root, "scripts/city-bundle.ts"), [
+    expect(imports(path.join(root, "scripts/journey-new.ts"), [
       'import { a } from "../journeys/trip_a/scripts/draft";',
       'const b = await import("../journeys/trip_a/scripts/followup");',
       'import { c } from "./journey-transit";',
@@ -195,7 +195,7 @@ describe("journey folders", () => {
     // This file's own examples above are not imports.
     const files = ["src", "scripts", "tests", "journeys"].flatMap((folder) => codeFiles(path.join(root, folder)))
       .filter((file) => file !== fileURLToPath(import.meta.url));
-    expect(files).toContain(path.join(root, "scripts/city-bundle.ts"));
+    expect(files).toContain(path.join(root, "scripts/journey-new.ts"));
     expect(files).toContain(path.join(root, "tests/e2e/helpers.ts"));
     // Journey folders are scanned too (no journey named here: removing one must not fail this test).
     expect(files.some((file) => journeyOf(file) !== undefined)).toBe(true);

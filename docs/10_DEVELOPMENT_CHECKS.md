@@ -21,7 +21,7 @@
 | Debug・場面の組み立て部品・Debug起動URL（`src/dev/`）、Debugモード（`src/app/debug-mode.ts`・`src/app/DebugModeSetting.tsx`・`src/main.tsx`）、関係の変化の表示（`src/domain/relationship-change.ts`・`src/components/RelationshipChangeNote.tsx`） | `npx vitest run src/app/debug-mode.test.ts scripts/dist-guard.test.ts`（先に `npm run content:build -- --with-sample`）、`npm run build`（`dist/` の検査）、`npm run test:e2e:prod`（`debug-mode.spec.ts`。Debugモードは本番ビルドでだけ意味が変わる）。部品・仮の場面（`test-cities.ts`・`fixture-template.ts`）を変えたら、それを使う単体テスト（`npm run test:quick`。`src/domain` と各旅行編の `tests/` の試験用の都市を使うテストを含む）と `inter-city.spec.ts` も実行する。Debug画面・設定のDebugモードの欄・関係の変化の表示の変更は320・360・390px幅の実画面（[Debug起動URL](#debug起動url)） |
 | 会話の全分岐検査とそのキャッシュ（`scripts/ink-validation.ts`・`scripts/story-validation-cache.ts`） | `npx vitest run scripts/story-validation-cache.test.ts scripts/story-validation-cache-content.test.ts`（先に `content:build`）、`npm run content:build -- --no-cache` と通常の `npm run content:build` が同じ結果になること。検査コードを変えると指紋が変わり、次の生成はすべて検査する（[キャッシュ](#会話の全分岐検査のキャッシュ)） |
 | お金・関係値のまとめ `balance:report`（`scripts/journey-balance.ts`・`scripts/inspect-journey-balance.ts`） | `npm run content:build` の後に `npm run balance:report -- --journey <旅行編ID>` が表を出すこと（[お金・関係値のまとめ](#お金関係値のまとめ)） |
-| 旅行の予算・運賃・入場料・ツアーの料金・本筋の場面の支払い（`initialBudget`・`travel/`・`tours/`・`# on_done: money`） | `npx vitest run scripts/journey-budget.test.ts`（先に `content:build`。速い組）。公開中の全旅行編（見本を含めて生成したときは見本も）で、いちばん安く回れば本筋を最後まで遊べること（各都市のフィナーレに要る本筋の、いちばん安い運賃・入場料・ツアーの料金・`# on_done: money` の合計が予算以下）を確かめる。いちばん高く遊ぶと足りなくなるのは遊びの結果で、検査しない（[お金・関係値のまとめ](#お金関係値のまとめ)で見る） |
+| 旅行の予算・運賃・入場料・ツアーの料金・本筋の場面の支払い（`initialBudget`・都市のデータファイルの `travel`・`tours`・`# on_done: money`） | `npx vitest run scripts/journey-budget.test.ts`（先に `content:build`。速い組）。公開中の全旅行編（見本を含めて生成したときは見本も）で、いちばん安く回れば本筋を最後まで遊べること（各都市のフィナーレに要る本筋の、いちばん安い運賃・入場料・ツアーの料金・`# on_done: money` の合計が予算以下）を確かめる。いちばん高く遊ぶと足りなくなるのは遊びの結果で、検査しない（[お金・関係値のまとめ](#お金関係値のまとめ)で見る） |
 | 大きな変更・公開前 | `npm run verify`、E2E一式（`npm run test:e2e`）、本番ビルドの段（`npm run test:e2e:prod`）、影響範囲に応じた実画面確認 |
 
 `npm run content:check` は差分検証ではなく全コンテンツを検証・生成する。対象テストを絞る場合、例えば `npm test -- src/domain/encounter.test.ts` は通常どおり `pretest` でコンテンツを生成してから、そのテストだけを実行する。Playwrightの `webServer` は、開発サーバーの段では `npm run dev` を実行してその `predev` がコンテンツを生成し、本番ビルドの段では `npm run build` の後に `vite preview` を起動し、見本の編の段では `npm run dev:sample`（見本を含めた生成と開発サーバー）を別のポートで起動する。既に起動したサーバーを再利用する場合は、対象の変更が反映され、生成物が最新であることを確認する。自動テストの通過だけを写真の切れ方や操作性の目視確認の代わりにはしない。
@@ -47,7 +47,7 @@
 | 組 | 内容 | 実行 |
 | --- | --- | --- |
 | `quick` | ゲームルール、保存、画面部品、生成物を読むだけのテスト、制作ツールの純粋関数など | `npm run test:quick`（生成してから、この組だけ）。日常の確認用 |
-| `content` | コンテンツ全体の生成と検証（`buildContent`）や一時コピーの準備（`prepareContentFixture`）を使うテストと、それらを使う制作ツール（`city-bundle`・`promote-journey`・`inspect-content` など）を読み込むテスト。長い探索（`tests/explore/`。[探索テスト](#探索テスト)） | `npx vitest run --project content`（先に `content:build`） |
+| `content` | コンテンツ全体の生成と検証（`buildContent`）や一時コピーの準備（`prepareContentFixture`）を使うテストと、それらを使う制作ツール（`promote-journey`・`inspect-content` など）を読み込むテスト。長い探索（`tests/explore/`。[探索テスト](#探索テスト)） | `npx vitest run --project content`（先に `content:build`） |
 
 `npm test` と `npm run verify`、手動で動かすCIの単体テストは両方の組を実行する。どちらの組に入るかは一覧で管理せず、`scripts/test-sets.ts` がテストファイルの `import` から自動で決める。テストファイル自身の相対 `import` を何段でもたどり、`scripts/content-pipeline.ts`（`buildContent`）か `src/content/test-fixtures.ts`（`prepareContentFixture`）に届くファイルが `content`、それ以外が `quick` になる（型だけの `import type` は数えない）。`tests/explore/` のファイルは、読み込むものに関係なく `content` に入る（全旅行編を種付きで長く歩く探索で、数十秒かかる。`scripts/test-sets.ts` の `longTestFolders`）。新しいテストもこの規則で自動的にどちらかに入り、どちらにも入らないテストはない。ファイルを指定した `npx vitest run <ファイル>` は組に関係なく実行できる。
 
@@ -85,9 +85,9 @@
 - キャッシュが空でも全単体テストが速いのは、同じ内容の生成を繰り返すテストが、同じ実行の中で先に計算された結果を使うため（1回の実行で約2,700項目・約14MBが保存される）。2回目以降は、テストが一時コピーで作る内容の変化も保存済みになる。単体テストの組を分ける前（ワーカー数の調整も前）は約610秒だった。
 - 時間の長いファイル（保存済みのキャッシュで）は `content` の組にある：`src/content/content.test.ts`（約50秒）、`scripts/story-validation-cache-content.test.ts`（約42秒。比較のためキャッシュなしの生成を含む）。`quick` の組の長いファイルは数秒。
 - 1回の生成（約15秒）のうち約12秒はデートの会話の全分岐の検査（`validateStory`。1回の生成で212回）で、キャッシュはこの部分を省く。残りの約3.4秒は、Inkのコンパイル（約1秒）、画像の中身の検査（約1.3秒）、ほかの検証、起動など。キャッシュ導入前の単体テスト一式では `validateStory` が約18,000回呼ばれ、全ワーカーの作業時間の約7割を占めていた。
-- ワーカーはCPUのコア数だけ使う（`vite.config.ts` の `maxWorkers`）。1つのファイルの中のテストは順に実行されるため、極端に長いファイルは分けて、別々のワーカーで並列に動くようにする（`scripts/city-bundle*.test.ts` は1つのファイルだったときに約610秒かかり、全体の待ち時間を決めていたため4つに分けた）。
+- ワーカーはCPUのコア数だけ使う（`vite.config.ts` の `maxWorkers`）。1つのファイルの中のテストは順に実行されるため、極端に長いファイルは分けて、別々のワーカーで並列に動くようにする（過去には1つのファイルが約610秒かかり、全体の待ち時間を決めていたため分けたことがある）。
 - 計測は `npx vitest run --reporter=dot --reporter=json --outputFile.json=<出力先>.json`（先に `content:build`）で、JSONの各ファイルの `startTime`・`endTime` を比べる。
-- 制作ツール（`city:bundle`・`journey:release`）は、検証中に入力が変わっていないことを確かめるため、`content/` と `public/` の全ファイルの指紋（`journeyInputFingerprint`）を取る。1回約80〜110ミリ秒（約73MBを読む）で、ツールの実行時間に比べて小さい。生成と検証は全旅行編を統合した結果に対して行うため、指紋を対象の旅行編だけに絞ると、別の旅行編での同時編集（IDの重複など）を見逃す。このため絞り込みは行わない（2026年11月に判断）。画像を内容ではなくパス・大きさ・更新時刻で比べて読む量を減らす案は、制作ツールの手直しの際に検討する。
+- 制作ツール（`journey:release` など）は、検証中に入力が変わっていないことを確かめるため、`content/` と `public/` の全ファイルの指紋（`journeyInputFingerprint`）を取る。1回約80〜110ミリ秒（約73MBを読む）で、ツールの実行時間に比べて小さい。生成と検証は全旅行編を統合した結果に対して行うため、指紋を対象の旅行編だけに絞ると、別の旅行編での同時編集（IDの重複など）を見逃す。このため絞り込みは行わない（2026年11月に判断）。画像を内容ではなくパス・大きさ・更新時刻で比べて読む量を減らす案は、制作ツールの手直しの際に検討する。
 
 ### 会話の全分岐検査のキャッシュ
 

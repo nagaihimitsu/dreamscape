@@ -4,7 +4,7 @@
 
 | フォルダ | 中身 | 読むもの |
 | --- | --- | --- |
-| `content/` | ゲームが読むもの：`manifest.json`（登録）、都市・移動・Ink・クイズ・各カタログ、英語版 `en/`、配信する絵・音・声 `public/assets/` | `npm run content:build` が検査して生成物にし、ゲームは生成物を読む |
+| `content/` | ゲームが読むもの：`manifest.json`（登録）、`journey.data.json`（各カタログ）、`cities/<都市>/`（都市の台本のInkと、都市・移動・クイズのデータファイル）、英語版 `en/`、配信する絵・音・声 `public/assets/` | `npm run content:build` が検査して生成物にし、ゲームは生成物を読む |
 | `authoring/` | 下書き・調査・台帳・声の記録・配信しない元の絵（下の「制作資料」） | ゲームは読まない（声の記録 `voice/recorded.json` だけ `content:build` も読む） |
 | `scripts/` | その旅行編だけの制作ツール | 共通のコード・ツールからは読み込まない |
 | `tests/` | その旅行編だけの内容・経路・制作ツールの単体テスト（置けば `npm test` に加わる） | 共通のテストからは読み込まない |
@@ -44,7 +44,7 @@
 | `authoring/research/<調査名>/` | `journeys/<旅行編ID>/authoring/research/<調査名>/` |
 | `authoring/drafts/<旅行編>/`（例：`golden-triangle`） | `journeys/<旅行編ID>/authoring/drafts/` |
 | `authoring/india-scaffold/` | `journeys/golden_triangle/authoring/scaffold/` |
-| `content/cities/`・`content/travel/`・`content/stories/`・`content/quizzes/` と、各カタログ（`content/tourism/catalog.json`・`content/progression/journey.json` など）の旅行編の項目 | `journeys/<旅行編ID>/content/` の同じ相対パス |
+| `content/cities/`・`content/travel/`・`content/stories/`・`content/quizzes/` と、各カタログ（`content/tourism/catalog.json`・`content/progression/journey.json` など）の旅行編の項目（2026-12-04の4aまで） | `journeys/<旅行編ID>/content/` の `cities/<都市>/`（台本の `.ink`、`posts.ink`、データファイル `<都市>.data.json`）と、`journey.data.json` の `catalogs`（カタログ。種類の名前がキー）。[台本の形](../docs/16_SCENARIO_FORMAT.md)の「4a で作ったもの」 |
 | `content/journeys/catalog.json`（旅行編の一覧） | 各旅行編の `journeys/<旅行編ID>/content/manifest.json` |
 | `content/travel/research/`（ミラノの交通調査） | `journeys/milano/authoring/research/travel/` |
 | `public/assets/tourism/<旅行編>/` などの旅行編の画像 | `journeys/<旅行編ID>/content/public/assets/` |

@@ -3,6 +3,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { SAMPLE_JOURNEY_DIRECTORY, SAMPLE_JOURNEY_ID } from "../../scripts/content-layout";
 import { contentSourcesFromTree, loadContentSources, selectJourneys, type ContentSources } from "../../scripts/content-sources";
 import { validateContent } from "../../scripts/content-validation";
+import { changeEntryText, sampleEntry } from "../../scripts/sample-journey";
 
 // content:build's checks of the stage-4 moments on the sample journey (fictional), with its files changed in memory:
 // check 9's author-started epilogue (3.3, 3.9 (d)) reaches a then: epilogue at a moment only by that moment's real
@@ -10,17 +11,20 @@ import { validateContent } from "../../scripts/content-validation";
 
 const repository = path.resolve(".");
 const prefix = `${SAMPLE_JOURNEY_DIRECTORY}/`;
-const CITY_END = "stories/places/smp_mihon_city_end.ink";
+const CITY_END = "cities/mihon/smp_mihon_city_end.ink";
 let sample: ContentSources;
 
 beforeAll(() => {
   sample = selectJourneys(loadContentSources(repository, { extraJourneyDirectories: [SAMPLE_JOURNEY_DIRECTORY] }), [SAMPLE_JOURNEY_ID]);
 });
 
-/** The sample's sources with some of its files changed (path inside the sample folder → new text, null: removed). */
+/** The sample's sources with some of its parts changed (a file inside the sample folder, or a data file's section `<file>#<section>`). */
 function sampleWith(changes: Record<string, (text: string) => string>, added: Record<string, string> = {}): ContentSources {
   const files = new Map(sample.tree.files);
-  for (const [file, change] of Object.entries(changes)) files.set(`${prefix}${file}`, Buffer.from(change(files.get(`${prefix}${file}`)!.toString("utf8"))));
+  for (const [entry, change] of Object.entries(changes)) {
+    const { file, section } = sampleEntry(entry);
+    files.set(`${prefix}${file}`, Buffer.from(changeEntryText(files.get(`${prefix}${file}`)!.toString("utf8"), section, change)));
+  }
   for (const [file, text] of Object.entries(added)) files.set(`${prefix}${file}`, Buffer.from(text));
   return contentSourcesFromTree({ ...sample.tree, files });
 }
@@ -30,7 +34,7 @@ const talk = (at: string, extra = "") => `\n=== smp_mihon_zz_starter ===\n# scen
 const NO_WAY = /No way to start the epilogue of city mihon/u;
 /** A city arrival for mihon (the sample has none), its conversation's head given. */
 const arrival = (head: string) => ({
-  "cities/mihon.json": (text: string) => JSON.stringify({ ...JSON.parse(text), arrivalStoryId: "arrivals/mihon" }),
+  "cities/mihon/mihon.data.json#city": (text: string) => JSON.stringify({ ...JSON.parse(text), arrivalStoryId: "arrivals/mihon" }),
   added: { "stories/arrivals/mihon.ink": "// 見本の到着（架空）。\nVAR player_name = \"\"\nVAR heroine_name = \"\"\nVAR player_address = \"\"\n" +
     `VAR romance_stage = 1\nVAR ending_reached = false\n\n${head}# background: smp_bg_mihon_hotel\n# speaker: heroine\n「着いたね」\n-> END\n` },
 });
@@ -49,20 +53,20 @@ describe("check 9: a then: epilogue at a stage-4 moment (3.3, 3.9 (d))", () => {
     const { added, ...city } = arrival("# then: epilogue\n");
     expect(() => validateContent(sampleWith({ ...city, [CITY_END]: onlyStarter("") }, added))).not.toThrow();
     const plain = arrival("");
-    expect(() => validateContent(sampleWith({ "cities/mihon.json": plain["cities/mihon.json"], [CITY_END]: onlyStarter(talk("arrive mihon")) }, plain.added))).not.toThrow();
+    expect(() => validateContent(sampleWith({ "cities/mihon/mihon.data.json#city": plain["cities/mihon/mihon.data.json#city"], [CITY_END]: onlyStarter(talk("arrive mihon")) }, plain.added))).not.toThrow();
     // The arrival comes once, as the city starts: a condition that only later play makes true never holds there.
-    expect(() => validateContent(sampleWith({ "cities/mihon.json": plain["cities/mihon.json"],
+    expect(() => validateContent(sampleWith({ "cities/mihon/mihon.data.json#city": plain["cities/mihon/mihon.data.json#city"],
       [CITY_END]: onlyStarter(talk("arrive mihon", "# when: visited mihon_clock_tower\n")) }, plain.added))).toThrow(NO_WAY);
   });
 });
 
 describe("a date's # hint: (2026-11-13)", () => {
-  const TOWER = "stories/places/smp_mihon_clock_tower.ink";
+  const TOWER = "cities/mihon/smp_mihon_clock_tower.ink";
   const DATE = "smp_mihon_date_tower_square";
 
   it("goes into the date's hintJa, and stops one written in the catalog too", () => {
     expect(validateContent(sample).dates.find((date) => date.id === DATE)?.hintJa).toBe("時計塔の番人と話したあとで");
-    const twice = sampleWith({ "romance/date_catalog.json": (text) => {
+    const twice = sampleWith({ "journey.data.json#romance/date_catalog.json": (text) => {
       const catalog = JSON.parse(text) as { dates: Record<string, unknown>[] };
       return JSON.stringify({ ...catalog, dates: catalog.dates.map((date) => (date.id === DATE ? { ...date, hintJa: "もう一つ" } : date)) });
     } });
@@ -70,7 +74,7 @@ describe("a date's # hint: (2026-11-13)", () => {
   });
 
   it("stops a hint at the head of a scene that is not a date (a place file's knot, a one-scene file), and warns for a date without a when", () => {
-    expect(() => validateContent(sampleWith({ "stories/places/smp_mihon_market.ink": (text) =>
+    expect(() => validateContent(sampleWith({ "cities/mihon/smp_mihon_market.ink": (text) =>
       text.replace("=== smp_mihon_market_guide ===\n# scene: guide\n", "=== smp_mihon_market_guide ===\n# scene: guide\n# hint: 朝市のあとで\n") })))
       .toThrow("# hint: is a date's head tag; smp_mihon_market_guide is a guide");
     // The sample has no one-scene file of its own: an arrival (a one-scene file) is added for this.
@@ -121,7 +125,7 @@ describe("check 10: a scene that always moves elsewhere before a step the game n
 });
 
 describe("A10 after a then: (3.3 check 6, 2.3)", () => {
-  const TOWER_FILE = "stories/places/smp_mihon_clock_tower.ink";
+  const TOWER_FILE = "cities/mihon/smp_mihon_clock_tower.ink";
   /** The first ride's scene with a head `# when: money >= 8`, both choices spending (「このままで行こう」 -8), and a head then: or not. */
   const ride = (head: string) => (text: string) => text
     .replace("# when: not rides rental_bicycle >= 1\n", `# when: money >= 8\n${head}`)
@@ -135,7 +139,7 @@ describe("A10 after a then: (3.3 check 6, 2.3)", () => {
 });
 
 describe("an epilogue's spending # on_done: (A21)", () => {
-  const EPILOGUE = "stories/places/smp_mihon_hotel.ink";
+  const EPILOGUE = "cities/mihon/smp_mihon_hotel.ink";
   const spends = (text: string) => text.replace("# background: smp_bg_mihon_hotel\n", "# on_done: money -5\n# background: smp_bg_mihon_hotel\n");
   const STOP = /An arrival or an epilogue the game starts by itself takes no # on_done: that spends money/u;
 
@@ -150,7 +154,7 @@ describe("an epilogue's spending # on_done: (A21)", () => {
 
 describe("A10 and a then: move (3.3 check 6, 2.3, 4.2)", () => {
   it("stops a choice point whose only free choice is a then: move (it greys when no way home gets back in time)", () => {
-    const TOWER_FILE = "stories/places/smp_mihon_clock_tower.ink";
+    const TOWER_FILE = "cities/mihon/smp_mihon_clock_tower.ink";
     // The first ride's scene on the way home of 「休む」 on foot: 「直してもらおうか」 costs 50, 「このままで行こう」 moves on to the library.
     const ride = (then: string) => (text: string) => text
       .replace("# at: trip rental_bicycle from mihon_hotel\n", "# at: trip walk to mihon_hotel\n")
@@ -163,18 +167,18 @@ describe("A10 and a then: move (3.3 check 6, 2.3, 4.2)", () => {
 });
 
 describe("a question's reveal on its battle's landmark photo (revealRegion, 2026-11-11)", () => {
-  const FINALE_QUIZ = "quizzes/smp_mihon_finale_quiz.json";
-  const TOWER_QUIZ = "quizzes/smp_mihon_main_clock_tower_quiz.json";
-  const withRegion = (index: number, region: unknown) => (text: string) => {
-    const quiz = JSON.parse(text);
-    quiz.questions[index].revealRegion = region;
-    return JSON.stringify(quiz);
+  /** The quizzes of the sample's city (its data file's quizzes). */
+  const QUIZZES = "cities/mihon/mihon.data.json#quizzes";
+  const withRegion = (quizId: string, index: number, region: unknown) => (text: string) => {
+    const quizzes = JSON.parse(text);
+    quizzes.find((quiz: { id: string }) => quiz.id === quizId).questions[index].revealRegion = region;
+    return JSON.stringify(quizzes);
   };
 
   it("stops one on a city finale's question (no landmark photo) and one outside the photo, naming the file", () => {
-    expect(() => validateContent(sampleWith({ [FINALE_QUIZ]: withRegion(0, { x: 0.1, y: 0.1, width: 0.2, height: 0.2 }) })))
-      .toThrow(/写真の種明かし（revealRegion）は、対決の観光地の写真に重ねて出します：.*smp_mihon_finale_quiz\.json の問い smp_mihon_finale_q1 は都市フィナーレの問い/u);
-    expect(() => validateContent(sampleWith({ [TOWER_QUIZ]: withRegion(2, { x: 0.5, y: 0.5, width: 0.6, height: 0.2 }) })))
-      .toThrow(/smp_mihon_main_clock_tower_quiz\.json[\s\S]*写真の種明かしの範囲（revealRegion）が写真の外にはみ出しています/u);
+    expect(() => validateContent(sampleWith({ [QUIZZES]: withRegion("smp_mihon_finale_quiz", 0, { x: 0.1, y: 0.1, width: 0.2, height: 0.2 }) })))
+      .toThrow(/写真の種明かし（revealRegion）は、対決の観光地の写真に重ねて出します：.*mihon\.data\.json の quizzes の smp_mihon_finale_quiz の問い smp_mihon_finale_q1 は都市フィナーレの問い/u);
+    expect(() => validateContent(sampleWith({ [QUIZZES]: withRegion("smp_mihon_main_clock_tower_quiz", 2, { x: 0.5, y: 0.5, width: 0.6, height: 0.2 }) })))
+      .toThrow(/mihon\.data\.json の quizzes の smp_mihon_main_clock_tower_quiz[\s\S]*写真の種明かしの範囲（revealRegion）が写真の外にはみ出しています/u);
   });
 });

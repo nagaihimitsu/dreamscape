@@ -15,12 +15,64 @@ export const SAMPLE_README = "README.md";
 /** The source URL of every fictional claim of the sample. */
 export const SAMPLE_SOURCE_URL = "https://example.com/dreamscape-sample";
 
+/**
+ * The parts of the sample the README lists: a file (its path inside the sample folder), or a section of a data file written
+ * `<file>#<section>` (`cities/mihon/mihon.data.json#travel`; a catalog's part by its kind, `journey.data.json#tourism/catalog.json`).
+ */
 export type SampleOptionalPart = { title: string; files: string[]; ids: string[] };
 export type SampleReadme = {
-  /** The required files (paths inside the sample folder), their role and the error without them. */
+  /** The required files and data file sections, their role and the error without them. */
   core: { file: string; role: string; error: string }[];
   optional: SampleOptionalPart[];
 };
+
+/** A README entry as a file and, for a data file's section, the section (a catalog kind for a part of `catalogs`). */
+export function sampleEntry(entry: string): { file: string; section?: string } {
+  const hash = entry.indexOf("#");
+  return hash < 0 ? { file: entry } : { file: entry.slice(0, hash), section: entry.slice(hash + 1) };
+}
+
+const isDataFile = (file: string) => file.endsWith(".data.json");
+const isObjectValue = (value: unknown): value is Record<string, unknown> => !!value && typeof value === "object" && !Array.isArray(value);
+
+/** The README entries a folder's files make: every section of each data file (each catalog's part by its kind), every other file whole. */
+export function sampleEntriesOf(files: ReadonlyMap<string, Buffer | null>): string[] {
+  return [...files].flatMap(([file, bytes]) => {
+    if (!isDataFile(file) || !bytes) return [file];
+    const data = JSON.parse(bytes.toString("utf8")) as Record<string, unknown>;
+    return Object.keys(data).filter((key) => key !== "schemaVersion").flatMap((key) => key === "catalogs" && isObjectValue(data.catalogs)
+      ? Object.keys(data.catalogs).map((kind) => `${file}#${kind}`) : [`${file}#${key}`]);
+  }).sort();
+}
+
+/**
+ * A file's text with the part an entry names changed (`change` gets and returns JSON text): a whole file, or one section of
+ * a data file (`<file>#<section>`; a catalog kind for its part of `catalogs`, made when the file has none).
+ */
+export function changeEntryText(text: string, section: string | undefined, change: (text: string) => string): string {
+  if (section === undefined) return change(text);
+  const data = JSON.parse(text) as Record<string, unknown>;
+  if (section.includes("/")) {
+    const catalogs = isObjectValue(data.catalogs) ? data.catalogs : {};
+    data.catalogs = { ...catalogs, [section]: JSON.parse(change(JSON.stringify(catalogs[section] ?? {}))) as unknown };
+  } else data[section] = JSON.parse(change(JSON.stringify(data[section] ?? null))) as unknown;
+  return JSON.stringify(data);
+}
+
+/** The files without the given README entries: a file left out, a data file's section removed from it (rewritten as jsonText). */
+export function withoutEntries<T extends Buffer | null>(files: ReadonlyMap<string, T>, entries: readonly string[]): Map<string, T> {
+  const parsed = entries.map(sampleEntry);
+  const result = new Map([...files].filter(([file]) => !parsed.some((entry) => entry.file === file && entry.section === undefined)));
+  for (const { file, section } of parsed) {
+    const bytes = result.get(file);
+    if (section === undefined || !bytes) continue;
+    const data = JSON.parse(bytes.toString("utf8")) as Record<string, unknown>;
+    if (section.includes("/") && isObjectValue(data.catalogs)) delete data.catalogs[section];
+    else delete data[section];
+    result.set(file, Buffer.from(jsonText(data)) as T);
+  }
+  return result;
+}
 
 /** The lists of the sample README: the required-file table and each optional part (### heading) with its files and entry IDs. */
 export function parseSampleReadme(text: string): SampleReadme {
@@ -33,7 +85,8 @@ export function parseSampleReadme(text: string): SampleReadme {
     const heading = /^### (.+)$/u.exec(line);
     if (heading) optional.push({ title: heading[1], files: [], ids: [] });
     if (line.startsWith("- ファイル：")) optional.at(-1)?.files.push(...ticks(line));
-    if (line.startsWith("- 項目のID：")) optional.at(-1)?.ids.push(...ticks(line));
+    // Only IDs: the notes after the list quote tags and file names too (`# likes:`, `progression/story.json`).
+    if (line.startsWith("- 項目のID：")) optional.at(-1)?.ids.push(...ticks(line).filter((tick) => /^[a-z][a-z0-9_]*$/u.test(tick)));
   }
   return { core, optional: optional.filter((part) => part.files.length) };
 }
@@ -57,11 +110,10 @@ export const jsonText = (value: unknown) => `${JSON.stringify(value, null, 2)}\n
  * their bytes). Files are keyed by their path inside the sample folder.
  */
 export function withoutOptionalParts<T extends Buffer | null>(files: ReadonlyMap<string, T>, readme: SampleReadme): Map<string, T> {
-  const optionalFiles = new Set(readme.optional.flatMap((part) => part.files));
   const ids = new Set(readme.optional.flatMap((part) => part.ids));
-  return new Map([...files].filter(([file]) => !optionalFiles.has(file)).map(([file, bytes]): [string, T] =>
+  return new Map([...withoutEntries(files, readme.optional.flatMap((part) => part.files))].map(([file, bytes]): [string, T] =>
     [file, (bytes && file.endsWith(".json") ? Buffer.from(jsonText(withoutIds(JSON.parse(bytes.toString("utf8")), ids)))
-      : bytes && /^stories\/(?:places|posts)\//u.test(file) ? Buffer.from(withoutKnots(bytes.toString("utf8"), ids)) : bytes) as T]));
+      : bytes && file.endsWith(".ink") ? Buffer.from(withoutKnots(bytes.toString("utf8"), ids)) : bytes) as T]));
 }
 
 /**
@@ -98,6 +150,9 @@ const japanese = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u;
 const sampleLabel = /見本|Mihon/u;
 /** JSON whose Japanese texts are shared phrasing any journey may reuse: word glosses, the currency. */
 const sharedTextFiles = new Set(["learning/word-meanings.json"]);
+/** A data file's catalogs of shared phrasing (sharedTextFiles) are left out of its texts. */
+const withoutSharedCatalogs = (data: unknown) => isObjectValue(data) && isObjectValue(data.catalogs)
+  ? { ...data, catalogs: Object.fromEntries(Object.entries(data.catalogs).filter(([kind]) => !sharedTextFiles.has(kind))) } : data;
 const sharedTextKeys = new Set(["vocabularyJa", "currency"]);
 /** The English quiz texts (question, options): the sample's own unless as short as a common answer ("Every hour."). */
 const englishQuizKeys = new Set(["questionEn", "textEn"]);
@@ -143,7 +198,7 @@ export function sampleTextsOf(file: string, text: string): string[] {
     else if (value && typeof value === "object")
       for (const [name, item] of Object.entries(value)) if (!sharedTextKeys.has(name)) visit(item, name);
   };
-  visit(JSON.parse(text));
+  visit(withoutSharedCatalogs(JSON.parse(text)));
   return texts;
 }
 

@@ -232,7 +232,7 @@ export type JourneyPart = {
   albumImages: unknown[];
   /** The journey's SNS: its posts and pictures, and who the album's photos of this journey show (generated/sns.json's). */
   sns: { posts: unknown[]; images: unknown[]; photoWith: Record<string, unknown> };
-  /** Each city of the journey's folder (cities/<city>.json) and its travel settings (travel/<city>-settings.json), by city ID. */
+  /** Each city of the journey's folder (its data file's city) and its travel settings (travelSettings), by city ID. */
   cities: Record<string, unknown>;
   settings: Record<string, unknown>;
   /**
@@ -493,11 +493,13 @@ export function writeContentMirror(sources: ContentSources, directory: string, o
     outputs.set(kind, Buffer.from(`${JSON.stringify(merged.value, null, 2)}\n`));
   for (const [kind, value] of Object.entries(overrides))
     outputs.set(kind, Buffer.from(`${JSON.stringify(value, null, 2)}\n`));
+  const json = (value: unknown) => Buffer.from(`${JSON.stringify(value, null, 2)}\n`);
+  // Each city's sections of its data file, at the paths the game reads them from.
   for (const city of sources.cities) {
     const form = cityForms[city.id];
-    outputs.set(`cities/${city.id}.json`, form ? Buffer.from(`${JSON.stringify(form.city, null, 2)}\n`) : city.bytes.city);
-    outputs.set(`travel/${city.id}.json`, city.bytes.travel);
-    outputs.set(`travel/${city.id}-settings.json`, form ? Buffer.from(`${JSON.stringify(form.settings, null, 2)}\n`) : city.bytes.settings);
+    outputs.set(`cities/${city.id}.json`, json(form ? form.city : city.data));
+    outputs.set(`travel/${city.id}.json`, json(city.travel));
+    outputs.set(`travel/${city.id}-settings.json`, json(form ? form.settings : city.settings));
   }
   const existing = existsSync(directory) ? listFiles(directory) : [];
   for (const relative of existing)

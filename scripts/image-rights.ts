@@ -3,18 +3,25 @@ import { IMAGE_EXTENSIONS, ownArtworkCatalogSchema } from "../src/content/own-ar
 import type { TourismAsset } from "../src/content/tourism-schemas";
 import { albumFolderLayer } from "./album-images";
 import { snsFolderLayer } from "./sns-posts";
+import { JOURNEY_DATA_FILE } from "./content-layout";
 import { displayPath, parseCatalog, type ContentLayer, type ContentSources } from "./content-sources";
 
 // Rights of the served images (docs/02 「画像の出典と自作の絵」): every image
 // the game serves is either a credited tourism image (tourism/catalog.json
 // `assets`, with author, source, licence and modification) or artwork made
 // for Dreamscape, listed one file at a time in its layer's
-// presentation/own-artwork.json, which the credits list leaves out. The album
+// presentation/own-artwork.json (content/presentation/own-artwork.json, or the
+// `catalogs` of a journey's data file), which the credits list leaves out. The album
 // images (a journey's public/assets/album/, album-images.ts) are Dreamscape's
 // own artwork by their folder and need no list. A pure check of the loaded
 // sources (no file is read).
 
 export const OWN_ARTWORK_KIND = "presentation/own-artwork.json";
+
+/** Where a catalog part is written, for messages: a core catalog file, or `<data file> の <kind>` (the `catalogs` of a journey's data file). */
+function catalogPlace(root: string, file: string, kind: string): string {
+  return file.endsWith(".data.json") ? `${displayPath(root, file)} の ${kind}` : displayPath(root, file);
+}
 
 /** Whether a served path (`assets/effects/heart.svg`) is an image file. */
 export function isImagePath(assetPath: string): boolean {
@@ -54,7 +61,7 @@ export function ownArtworkByLayer(sources: Pick<ContentSources, "root" | "layers
     byLayer.set(layer.id, listed);
     for (const assetPath of group.paths) {
       if (listed.has(assetPath))
-        duplicates.push(`自作の絵の一覧で同じファイルが2回あります：${displayPath(sources.root, files[index])} の "${assetPath}"。` +
+        duplicates.push(`自作の絵の一覧で同じファイルが2回あります：${catalogPlace(sources.root, files[index], OWN_ARTWORK_KIND)} の "${assetPath}"。` +
           `1か所にまとめてください（Duplicate own artwork path: ${assetPath}）。`);
       listed.set(assetPath, files[index]);
     }
@@ -67,7 +74,7 @@ export function ownArtworkByLayer(sources: Pick<ContentSources, "root" | "layers
  * problem; Japanese first, English after):
  * 1. a served image that is neither a tourism asset nor listed as own artwork
  *    by the layer that serves it (root public/ ↔ content/presentation/own-artwork.json,
- *    a journey's public/ ↔ that journey's presentation/own-artwork.json);
+ *    a journey's public/ ↔ the presentation/own-artwork.json of that journey's journey.data.json);
  * 2. an image that is both;
  * 3. a listed own-artwork path that its layer does not serve (a stale line
  *    must not cover a later file of the same name);
@@ -91,7 +98,9 @@ export function checkImageRights(
 ): void {
   const { root } = sources;
   const show = (file: string) => displayPath(root, file);
-  const ownFile = (layer: ContentLayer) => show(path.join(layer.directory, OWN_ARTWORK_KIND));
+  const listFile = (file: string) => catalogPlace(root, file, OWN_ARTWORK_KIND);
+  const ownFile = (layer: ContentLayer) => layer.type === "core" ? show(path.join(layer.directory, OWN_ARTWORK_KIND))
+    : listFile(path.join(layer.directory, JOURNEY_DATA_FILE));
   const publicFolder = (layer: ContentLayer) => layer.type === "core" ? "public" : show(path.join(layer.directory, "public"));
   const { byLayer: own, duplicates } = ownArtworkByLayer(sources);
   const credited = new Set(tourismAssets.map((asset) => path.posix.normalize(asset.path)));
@@ -109,14 +118,14 @@ export function checkImageRights(
     const layer = servingLayer(sources, file);
     const listedBy = own.get(layer.id)?.get(assetPath);
     if (credited.has(assetPath) && listedBy)
-      errors.push(`画像の扱いが二重です：${show(file)} は出典つきの観光画像（tourism/catalog.json の assets）で、${show(listedBy)} にも自作の絵として載っています。` +
+      errors.push(`画像の扱いが二重です：${show(file)} は出典つきの観光画像（tourism/catalog.json の assets）で、${listFile(listedBy)} にも自作の絵として載っています。` +
         `どちらか一方にしてください（Image both credited and listed as own artwork: ${assetPath}）。`);
     else if (!credited.has(assetPath) && !listedBy)
       errors.push(layer.type === "core"
         ? `出典のない画像：${show(file)}。共通の public/ には Dreamscape のために作った絵だけを置き、${ownFile(layer)} に登録してください。` +
           `出典のある写真なら、旅行編の public/ に置いて tourism/catalog.json の assets に出典つきで登録します` +
           `（Image without credit: ${assetPath} is not listed as own artwork）。`
-        : `出典のない画像：${show(file)}。出典のある写真なら ${show(path.join(layer.directory, "tourism/catalog.json"))} の assets に出典つきで登録し、` +
+        : `出典のない画像：${show(file)}。出典のある写真なら ${catalogPlace(root, path.join(layer.directory, JOURNEY_DATA_FILE), "tourism/catalog.json")} の assets に出典つきで登録し、` +
           `Dreamscape のために作った絵なら ${ownFile(layer)} に登録してください` +
           `（Image without credit: ${assetPath} is neither a tourism asset nor listed as own artwork）。`);
   }
@@ -125,7 +134,7 @@ export function checkImageRights(
     for (const [assetPath, listedBy] of own.get(layer.id) ?? []) {
       const file = sources.publicFiles.get(assetPath);
       if (file && servingLayer(sources, file) === layer) continue;
-      errors.push(`自作の絵の一覧にあるファイルがありません：${show(listedBy)} の "${assetPath}" は ${publicFolder(layer)}/${assetPath} にありません。` +
+      errors.push(`自作の絵の一覧にあるファイルがありません：${listFile(listedBy)} の "${assetPath}" は ${publicFolder(layer)}/${assetPath} にありません。` +
         `ファイルを消したり移したりしたなら、この行も直してください（Own artwork not served by its layer: ${assetPath}）。`);
     }
 
@@ -135,7 +144,7 @@ export function checkImageRights(
 /**
  * The generated index of which journey provides each tourism image
  * (`src/content/generated/image-journeys.json`): journey ID → the IDs of the
- * assets its layer's tourism/catalog.json registers, in manifest and catalog
+ * assets its layer's tourism/catalog.json part registers, in manifest and catalog
  * order. The merged runtime catalog does not record an asset's journey
  * (backgrounds name no city), and the credits list groups photos by journey.
  */

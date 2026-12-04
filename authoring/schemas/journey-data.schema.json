@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Dreamscape: 旅行編のデータファイル（journey.data.json）",
+  "$comment": "npm run schemas:build が zod のスキーマから作ります。手で直さないでください。入力の補助だけで、検査は npm run content:build です。",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "catalogs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "battles/catalog.json": {
+          "$ref": "./battles-catalog.schema.json"
+        },
+        "encounters/catalog.json": {
+          "$ref": "./encounters-catalog.schema.json"
+        },
+        "encounters/entry-rules.json": {
+          "$ref": "./encounters-entry-rules.schema.json"
+        },
+        "glossary/terms.json": {
+          "$ref": "./glossary-terms.schema.json"
+        },
+        "learning/details.json": {
+          "$ref": "./learning-details.schema.json"
+        },
+        "learning/local-words.json": {
+          "$ref": "./learning-local-words.schema.json"
+        },
+        "learning/translations.json": {
+          "$ref": "./learning-translations.schema.json"
+        },
+        "learning/word-meanings.json": {
+          "$ref": "./learning-word-meanings.schema.json"
+        },
+        "presentation/ambience.json": {
+          "$ref": "./presentation-ambience.schema.json"
+        },
+        "presentation/characters.json": {
+          "$ref": "./presentation-characters.schema.json"
+        },
+        "presentation/dialogue-expressions.json": {
+          "$ref": "./presentation-dialogue-expressions.schema.json"
+        },
+        "presentation/dialogue-reactions.json": {
+          "$ref": "./presentation-dialogue-reactions.schema.json"
+        },
+        "presentation/music.json": {
+          "$ref": "./presentation-music.schema.json"
+        },
+        "presentation/own-artwork.json": {
+          "$ref": "./presentation-own-artwork.schema.json"
+        },
+        "presentation/sounds.json": {
+          "$ref": "./presentation-sounds.schema.json"
+        },
+        "progression/journey.json": {
+          "$ref": "./progression-journey.schema.json"
+        },
+        "progression/story.json": {
+          "$ref": "./progression-story.schema.json"
+        },
+        "romance/balance.json": {
+          "$ref": "./romance-balance.schema.json"
+        },
+        "romance/date_catalog.json": {
+          "$ref": "./romance-date_catalog.schema.json"
+        },
+        "romance/date_destinations.json": {
+          "$ref": "./romance-date_destinations.schema.json"
+        },
+        "romance/effect_catalog.json": {
+          "$ref": "./romance-effect_catalog.schema.json"
+        },
+        "romance/presentation.json": {
+          "$ref": "./romance-presentation.schema.json"
+        },
+        "romance/progression.json": {
+          "$ref": "./romance-progression.schema.json"
+        },
+        "romance/response_profiles.json": {
+          "$ref": "./romance-response_profiles.schema.json"
+        },
+        "scenes/catalog.json": {
+          "$ref": "./scenes-catalog.schema.json"
+        },
+        "shop/catalog.json": {
+          "$ref": "./shop-catalog.schema.json"
+        },
+        "tourism/catalog.json": {
+          "$ref": "./tourism-catalog.schema.json"
+        }
+      }
+    }
+  },
+  "required": [
+    "schemaVersion"
+  ]
+}

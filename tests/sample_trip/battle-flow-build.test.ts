@@ -3,6 +3,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { SAMPLE_JOURNEY_DIRECTORY, SAMPLE_JOURNEY_ID } from "../../scripts/content-layout";
 import { contentSourcesFromTree, loadContentSources, selectJourneys, type ContentSources } from "../../scripts/content-sources";
 import { validateContent } from "../../scripts/content-validation";
+import { changeEntryText, sampleEntry } from "../../scripts/sample-journey";
 
 // content:build's checks of a battle's one flow (the unified event design, stage 5, 3.3), on the sample journey's
 // battles (fictional) changed in memory: every path calls quiz 1..n once in order (A16), a special battle stops at
@@ -11,23 +12,25 @@ import { validateContent } from "../../scripts/content-validation";
 
 const repository = path.resolve(".");
 const prefix = `${SAMPLE_JOURNEY_DIRECTORY}/`;
-const TOWER = "stories/places/smp_mihon_clock_tower.ink";
-const MARKET = "stories/places/smp_mihon_market.ink";
+const TOWER = "cities/mihon/smp_mihon_clock_tower.ink";
+const MARKET = "cities/mihon/smp_mihon_market.ink";
 /** The market's special battle as a one-scene file (a form content:build still accepts), made in memory by oneSceneMarket. */
 const MARKET_FILE = "stories/battles/smp_mihon_special_b_market.ink";
-const CATALOG = "battles/catalog.json";
+const CATALOG = "journey.data.json#battles/catalog.json";
 let sample: ContentSources;
 
 beforeAll(() => {
   sample = selectJourneys(loadContentSources(repository, { extraJourneyDirectories: [SAMPLE_JOURNEY_DIRECTORY] }), [SAMPLE_JOURNEY_ID]);
 });
 
+/** The sample's sources with some of its parts changed (a file inside the sample folder, or a data file's section `<file>#<section>`). */
 function sampleWith(changes: Record<string, (text: string) => string>, added: Record<string, string> = {}): ContentSources {
   const files = new Map(sample.tree.files);
-  for (const [file, change] of Object.entries(changes)) {
+  for (const [entry, change] of Object.entries(changes)) {
+    const { file, section } = sampleEntry(entry);
     const before = files.get(`${prefix}${file}`)!.toString("utf8");
-    const after = change(before);
-    expect(after, `${file} unchanged`).not.toBe(before);
+    const after = changeEntryText(before, section, change);
+    expect(after, `${entry} unchanged`).not.toBe(before);
     files.set(`${prefix}${file}`, Buffer.from(after));
   }
   for (const [file, text] of Object.entries(added)) files.set(`${prefix}${file}`, Buffer.from(text));
@@ -150,7 +153,7 @@ describe("a battle's one flow (stage 5)", () => {
     expect(() => validateContent(sampleWith({ [MARKET]: (text) => swap(claimLine, `${claimLine}{ battle_score >= 1: -> smp_market_more -> }\n`)(text) + more() })))
       .toThrow(/The helper knot smp_mihon_special_b_market_claim reaches a choice \("「そうかも」"\)/u);
     // has_memory read as in the game: in the flow and in the claim it builds; a choice reached only with the memory stops.
-    const memory = { "romance/presentation.json": (text: string) => {
+    const memory = { "journey.data.json#romance/presentation.json": (text: string) => {
       const presentation = JSON.parse(text) as { memories?: Record<string, unknown> };
       presentation.memories = { ...presentation.memories, smp_mihon_test_memory: { titleJa: "検証の思い出", descriptionJa: "検証専用" } };
       return JSON.stringify(presentation);

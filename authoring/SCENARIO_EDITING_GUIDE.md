@@ -350,7 +350,7 @@ AI が編集者を務めるときは、都市や場面のまとまりごとに�
 
 - **場面の並び**：`npm run content:build` の後に、`npm run journey:readthrough -- --journey <旅行編ID>` を実行します（何も検査しない読み物）。ファイルに書き出すと読みやすくなります（例：`mkdir -p artifacts && npm run --silent journey:readthrough -- --journey <旅行編ID> > artifacts/readthrough-<旅行編ID>.txt`。`artifacts/` は Git に入りません）。インド編の2回の改稿で使った `gt_readthrough.txt` は、この出力です（`--journey golden_triangle`）。
   - 入っているもの：観光地の訪問ごと・時点ごと（デート・フィナーレ・エピローグ・宿・出発・ツアーなど）の場面の並び（`when:`・`then:` つき）と、`# at:` で置いた場面（道中交流・差し込みの場面・ツアーの語りなど）の行を、選択肢と `cond(...)` の道ごとに。話し手は ID で出ます（地の文は印なし。名札の名前ではありません）。1場面の道の数は `--max-paths N`（ふだんは12）。
-  - 入っていないもの：観光案内・クイズの会話・デート・フィナーレ・到着・エピローグの行は、並びに名前が出るだけです。これらは場所のファイル（`journeys/<旅行編ID>/content/stories/places/*.ink`）を読むか、Debug で開いて読みます。
+  - 入っていないもの：観光案内・クイズの会話・デート・フィナーレ・到着・エピローグの行は、並びに名前が出るだけです。これらは場所のファイル（`journeys/<旅行編ID>/content/cities/<都市>/*.ink`）を読むか、Debug で開いて読みます。
 - **ヒロインの台詞を前後の行と一緒に**：`npm run voice:script -- --journey <旅行編ID>` が、台詞ごとに前の行・分かれ道・表情・演出を付けた `artifacts/voice/<旅行編ID>/heroine_lines.txt` を書きます。
 - **一行の字数や札の数**を数える道具は、リポジトリにありません。インド編の2回は、使い捨てのスクリプトで数えました（リポジトリには入れていません）。要るときは、その都度作ります。
 - **遊ぶ人と同じ画面で**：Debug 起動URL で場面を直接開きます（例 `/?debug&city=<都市ID>&scene=battle&target=<バトルID>&progress=initial`。[Debug起動URL](../docs/10_DEVELOPMENT_CHECKS.md#debug起動url)）。スマートフォンの幅（390×844 など）で、効果音をオフにしても、高速送りでも、字だけで筋が分かるか読みます。

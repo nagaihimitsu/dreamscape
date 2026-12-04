@@ -315,7 +315,7 @@ export function formatJourneyBalance(input: BalanceInput, report: JourneyBalance
 
   for (const city of report.cities) {
     out.push(`## ${city.nameJa}（${city.cityId}）`, "");
-    out.push(`### 訪問（travel/${city.cityId}.json、tours/）`, "");
+    out.push(`### 訪問（cities/${city.cityId}/${city.cityId}.data.json の travel・tours）`, "");
     table(["イベント", "種類", "入場料", "往復の運賃", "ツアー", "訪問の計"], city.events.map((event) => [
       `${event.titleJa}（${event.id}）`, event.category === "main" ? "本筋" : event.dateKind ? `デート（${event.dateKind}）` : "デート",
       money(event.admission), event.tour ? "（ツアー）" : event.trip ? moneyRange(event.trip) : "経路なし",

@@ -1,9 +1,10 @@
 import { readFileSync } from "node:fs";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { compileInk } from "../../scripts/ink-validation";
 import { stories } from "../../src/content";
 import { encounters } from "../../src/content/encounters";
+import { readCatalogPart, writeCatalogPart } from "../../src/content/test-fixtures";
 import type { EncounterCatalog, EncounterDefinition } from "../../src/content/encounter-schemas";
 import type { EncounterEntryRule } from "../../src/content/encounter-entry-rules";
 import { encounterEntryRuleList } from "../../src/domain/encounter";
@@ -47,10 +48,11 @@ export function installCatalogWish(): () => void {
 }
 
 /**
- * The meanings of the words of the wish's choices that the core dictionary lacks: only the Golden Triangle's defines them
- * (these meanings), and a Milan encounter may use only the core dictionary and Milan's own (content-ownership.ts).
+ * The meanings of the words of the wish's choices that the core dictionary lacks: only another journey's dictionary defines
+ * them (the Golden Triangle's, Egypt's "peace"), and a Milan encounter may use only the core dictionary and Milan's own
+ * (content-ownership.ts). The same word in two dictionaries must have the same meaning: these are theirs, word for word.
  */
-const WISH_WORD_MEANINGS = { count: "数える", luck: "運", my: "私の" };
+const WISH_WORD_MEANINGS = { count: "数える", luck: "運", my: "私の", peace: "安らぎ（rest in peaceで「安らかに眠る」）" };
 
 /**
  * Add the wish in its catalog form to a content fixture's Milan (prepareContentFixture), for the build tests of a catalog
@@ -59,14 +61,15 @@ const WISH_WORD_MEANINGS = { count: "数える", luck: "運", my: "私の" };
  */
 export async function addCatalogWishToContent(fixtureRoot: string, change: (wish: EncounterDefinition) => void = () => {}): Promise<string> {
   const milano = path.join(fixtureRoot, "journeys/milano/content");
-  const catalogFile = path.join(milano, "encounters/catalog.json");
-  const catalog = JSON.parse(await readFile(catalogFile, "utf8")) as { items: EncounterItem[]; encounters: EncounterDefinition[] };
+  // Milan's data file: its parts of the encounter catalog and the entry rules.
+  const dataFile = path.join(milano, "journey.data.json");
+  const catalog = await readCatalogPart(dataFile, "encounters/catalog.json") as { items: EncounterItem[]; encounters: EncounterDefinition[] };
   const wish = catalogWish();
   change(wish);
   catalog.items.push(...structuredClone(fixture.items));
   catalog.encounters.push(wish);
-  await writeFile(catalogFile, JSON.stringify(catalog, null, 2));
-  await writeFile(path.join(milano, "encounters/entry-rules.json"), JSON.stringify({ schemaVersion: 2, entries: fixture.entryRules }, null, 2));
+  await writeCatalogPart(dataFile, "encounters/catalog.json", catalog);
+  await writeCatalogPart(dataFile, "encounters/entry-rules.json", { schemaVersion: 2, entries: fixture.entryRules });
   await mkdir(path.join(milano, "stories/encounters"), { recursive: true });
   for (const id of [wish.storyId, wish.quiz!.wonStoryId, wish.quiz!.lostStoryId, wish.quiz!.alreadyStoryId])
     await writeFile(path.join(milano, "stories", `${id}.ink`), readFileSync(path.join(FIXTURE, `${id}.ink`), "utf8"));

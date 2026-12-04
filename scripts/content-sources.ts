@@ -7,10 +7,12 @@ import { schemaIssueLines, schemaIssues, type SchemaIssue } from "./content-vali
 import {
   absentCatalog,
   CATALOG_RULES,
+  CITY_DATA_SECTIONS,
   classifyContentFile,
   compareLayerFiles,
   CONTENT_DIRECTORY,
   coreLayerDirectory,
+  DATA_SECTIONS,
   JOURNEY_AUTHORING_DIRECTORY,
   JOURNEY_CATALOG_KIND,
   JOURNEY_CONTENT_DIRECTORY,
@@ -21,6 +23,7 @@ import {
   MANIFEST_ONLY_KEYS,
   toPosix,
   type CatalogKind,
+  type DataSection,
   type LayerType,
 } from "./content-layout";
 
@@ -34,28 +37,21 @@ export type ContentLayer = { id: string; type: LayerType; directory: string };
 /** A journey folder's `manifest.json` (unvalidated apart from id, order and schemaVersion). */
 export type JourneyManifest = { id: string; order: number; directory: string; file: string; data: Record<string, unknown> };
 /**
- * A city file and the travel files next to it in the same layer: their paths,
- * their parsed (unvalidated) JSON and their bytes, which the generated mirror
- * copies unchanged.
+ * A city of a journey: its data file (`cities/<city>/<city>.data.json`) and the parsed (unvalidated) sections of it the
+ * city needs: the city (`city`), its map (`travel`), its hotel and budget settings (`travelSettings`) and its transit ledger
+ * (`transit`, undefined when the city has none; it never reaches the game).
  */
-export type CitySource = {
-  id: string; layer: string;
-  file: string; travelFile: string; settingsFile: string;
-  /** Where the city's transit ledger is (or belongs): `travel/<city>-transit.json` of its layer. */
-  transitFile: string;
-  data: unknown; travel: unknown; settings: unknown;
-  /** The parsed transit ledger, or undefined when the city has none (it never reaches the game). */
-  transit: unknown;
-  bytes: { city: Buffer; travel: Buffer; settings: Buffer };
-};
-/** An Ink file and its text. */
-export type StorySource = { id: string; file: string; layer: string; source: string };
-/** A quiz file and its parsed (unvalidated) JSON. */
+export type CitySource = { id: string; layer: string; file: string; data: unknown; travel: unknown; settings: unknown; transit: unknown };
+/** An Ink file and its text; `cityId`: the city whose folder holds it (none: the journey folder's root or the core layer). */
+export type StorySource = { id: string; file: string; layer: string; source: string; cityId?: string };
 /** A file of `en/` (the English of the layer's source file `source`, a path relative to the layer; scripts/english.ts). */
 export type EnglishSource = { file: string; layer: string; source: string; data: unknown };
+/** A quiz of a city's data file (`quizzes`, or `exampleQuizzes` for an example that is never played) and its parsed (unvalidated) JSON. */
 export type QuizSource = { file: string; layer: string; example: boolean; data: unknown };
-/** A tour file (`tours/<id>.json` of a journey folder; tour design stage 2a), its file name's ID and its parsed (unvalidated) JSON. */
+/** A tour of a city's data file (`tours`; tour design stage 2a), its ID and its parsed (unvalidated) JSON. */
 export type TourSource = { file: string; layer: string; id: string; data: unknown };
+/** A data file of a journey (journey.data.json or a city's), parsed: its sections (DATA_SECTIONS). */
+export type DataFileSource = { file: string; layer: string; cityId?: string; data: Record<string, unknown> };
 
 /**
  * The content files of a repository as read from disk: every file below
@@ -113,12 +109,14 @@ export type ContentSources = {
   catalogs: Partial<Record<CatalogKind, MergedCatalog>>;
   cities: CitySource[];
   storyFiles: StorySource[];
-  /** The SNS's posts files (`stories/posts/<city>.ink` of a journey folder; scripts/sns-posts.ts). Absent: none. */
+  /** The SNS's posts files (`cities/<city>/posts.ink` of a journey folder; scripts/sns-posts.ts). Absent: none. */
   postFiles?: PostsSource[];
   quizFiles: QuizSource[];
   tourFiles: TourSource[];
   /** The English files (`en/**` of each layer; scripts/english.ts). Absent: none. */
   englishFiles?: EnglishSource[];
+  /** The journeys' data files, in the order their parts of a catalog join (layer, then the journey's before its cities' in manifest order). */
+  dataFiles: DataFileSource[];
   /** Static file roots served by the game: root `public/`, then each journey's `public/` that has files. */
   publicRoots: string[];
   /** Every served file: URL path (posix, e.g. `assets/items/item.svg`) → its file, in root order. */
@@ -223,7 +221,7 @@ export function journeyFolderIds(root: string): string[] {
  * What content:build reads below `root`, relative to it: the core layer
  * (`content`), each journey's content layer (`journeys/<journeyId>/content`)
  * and the shared `public`. The tools that build in a staging copy
- * (city:bundle, journey:release) copy these and fingerprint them.
+ * (journey:release) copy these and fingerprint them.
  */
 export function contentInputFolders(root: string): string[] {
   return [CONTENT_DIRECTORY, ...journeyFolderIds(root).map(journeyContentPath), "public"];
@@ -432,98 +430,78 @@ export function contentSourcesFromTree(tree: ContentTree): ContentSources {
   const bytesOf = (item: LayerFile): Buffer => item.bytes ?? Buffer.alloc(0);
 
   const catalogFiles = new Map<CatalogKind, LayerFile[]>();
-  const cityFiles: (LayerFile & { id: string })[] = [];
-  const travelFiles: (LayerFile & { cityId: string })[] = [];
+  const dataFiles: DataFileSource[] = [];
   const stories: StorySource[] = [];
   const postFiles: PostsSource[] = [];
   const storyFileById = new Map<string, string>();
-  const quizzes: (LayerFile & { example: boolean })[] = [];
-  const tours: (LayerFile & { id: string })[] = [];
   const englishFiles: EnglishSource[] = [];
   for (const item of files) {
     const type = classifyContentFile(item.relative, item.layer.type);
     if (type.type === "unknown") {
       const hint = item.layer.type === "core" && item.relative === JOURNEY_CATALOG_KIND
-        ? " (journeys are registered by journeys/<journeyId>/content/manifest.json)" : "";
+        ? " (journeys are registered by journeys/<journeyId>/content/manifest.json)"
+        : item.layer.type === "journey" ? `（旅行編のファイルの置き場は docs/16_SCENARIO_FORMAT.md の「フォルダ」。Not a file of a journey's layout）` : "";
       throw new Error(`Unknown content file: ${item.file}${hint}`);
     }
     if (type.type === "catalog") catalogFiles.set(type.kind, [...(catalogFiles.get(type.kind) ?? []), item]);
-    else if (type.type === "city") cityFiles.push({ ...item, id: type.id });
-    else if (type.type === "travel") travelFiles.push({ ...item, cityId: type.cityId });
-    else if (type.type === "quiz") quizzes.push({ ...item, example: type.example });
-    else if (type.type === "tour") tours.push({ ...item, id: type.id });
+    else if (type.type === "data") dataFiles.push(readDataFile(item, type.cityId));
     else if (type.type === "english") englishFiles.push({ file: item.file, layer: item.layer.id, source: type.source, data: parseJson(item.file, bytesOf(item)) });
     else if (type.type === "posts") postFiles.push({ cityId: type.cityId, file: item.file, layer: item.layer.id, source: bytesOf(item).toString("utf8") });
     else if (type.type === "story") {
       const previous = storyFileById.get(type.id);
-      if (previous) throw new Error(`Duplicate story ID ${type.id}: ${previous} and ${item.file}`);
+      if (previous) throw new Error(`同じ名前の台本が2つあります（Duplicate story ID ${type.id}）: ${previous} と ${item.file}。台本のファイル名は旅行編の中で1つずつにしてください。`);
       storyFileById.set(type.id, item.file);
-      stories.push({ id: type.id, file: item.file, layer: item.layer.id, source: bytesOf(item).toString("utf8") });
+      stories.push({ id: type.id, file: item.file, layer: item.layer.id, source: bytesOf(item).toString("utf8"), ...(type.cityId ? { cityId: type.cityId } : {}) });
     }
   }
+  // A layer's data files: the journey's first, then its cities' in its manifest's order (the order their parts of a catalog join in).
+  const cityOrder = new Map(manifests.flatMap((manifest) =>
+    (Array.isArray(manifest.data.cities) ? manifest.data.cities as { id?: unknown }[] : []).map((city, index) => [`${manifest.id}:${String(city.id)}`, index] as const)));
+  const dataOrder = (item: DataFileSource) => item.cityId === undefined ? -1 : cityOrder.get(`${item.layer}:${item.cityId}`) ?? Number.MAX_SAFE_INTEGER;
+  dataFiles.sort((a, b) => layerIndex.get(a.layer)! - layerIndex.get(b.layer)! || dataOrder(a) - dataOrder(b) ||
+    (a.cityId ?? "").localeCompare(b.cityId ?? ""));
 
   const catalogs: Partial<Record<CatalogKind, MergedCatalog>> = { [JOURNEY_CATALOG_KIND]: journeyCatalogFromManifests(manifests) };
   for (const rule of CATALOG_RULES) {
     // Layer order (core first), not path order, decides the merge order.
-    const sources: CatalogSource[] = (catalogFiles.get(rule.kind) ?? [])
-      .sort((a, b) => a.layerIndex - b.layerIndex)
-      .map((item) => ({ file: item.file, core: item.layer.type === "core", layer: item.layer.id, data: parseJson(item.file, bytesOf(item)) }));
+    const sources: CatalogSource[] = [
+      ...(catalogFiles.get(rule.kind) ?? []).sort((a, b) => a.layerIndex - b.layerIndex)
+        .map((item) => ({ file: item.file, core: item.layer.type === "core", layer: item.layer.id, data: parseJson(item.file, bytesOf(item)) })),
+      ...dataFiles.flatMap((item) => {
+        const part = (item.data.catalogs as Record<string, unknown> | undefined)?.[rule.kind];
+        return part === undefined ? [] : [{ file: item.file, core: false, layer: item.layer, data: part }];
+      }),
+    ];
     const absent = sources.length ? undefined : absentCatalog(rule.kind);
     const merged = absent ? { value: absent, provenance: { files: [], items: {}, keys: {}, values: {} } } : mergeCatalog(rule, sources);
     if (merged) catalogs[rule.kind] = merged;
   }
 
-  const cityLayers = new Map<string, LayerFile>();
-  for (const item of cityFiles) {
-    const previous = cityLayers.get(item.id);
-    if (previous) throw new Error(`Duplicate city file: ${previous.file} and ${item.file}`);
-    cityLayers.set(item.id, item);
+  const cities: CitySource[] = [];
+  const quizFiles: QuizSource[] = [];
+  const tourFiles: TourSource[] = [];
+  for (const item of dataFiles) {
+    const { cityId, data, file, layer } = item;
+    if (cityId === undefined) continue;
+    cities.push({ id: cityId, layer, file, data: data.city, travel: data.travel, settings: data.travelSettings, transit: data.transit });
+    for (const [section, example] of [["quizzes", false], ["exampleQuizzes", true]] as const)
+      for (const quiz of (data[section] as unknown[] | undefined) ?? []) quizFiles.push({ file, layer, example, data: quiz });
+    for (const tour of (data.tours as unknown[] | undefined) ?? []) {
+      const id = isObject(tour) && typeof tour.id === "string" ? tour.id : undefined;
+      if (!id) throw new Error(`ツアーに id がありません（Tour without an id）: ${file} の tours`);
+      tourFiles.push({ file, layer, id, data: tour });
+    }
   }
-  // Missing files are named with what to add (Japanese first, like the missing-manifest message).
-  // travel/<city>.json is the city's 移動データ, travel/<city>-settings.json its 移動の設定, in every message.
-  const travelLabel = (file: string) => file.endsWith("-settings.json") ? "移動の設定" : file.endsWith("-transit.json") ? "交通判断台帳" : "移動データ";
-  for (const item of travelFiles) {
-    const city = cityLayers.get(item.cityId);
-    if (city?.layer === item.layer) continue;
-    const label = travelLabel(item.file);
-    throw new Error(city
-      ? `都市 ${item.cityId} の${label} ${item.file} は、都市ファイル ${city.file} と同じ旅行編フォルダの travel/ に置いてください` +
-        "（Travel file without a city in the same layer）。"
-      : `都市ファイル ${path.join(item.layer.directory, "cities", `${item.cityId}.json`)} がありません。${item.file} は都市 ${item.cityId} の${label}です。` +
-        `都市ファイルを追加するか、この${label}を消してください（Travel file without a city in the same layer）。`);
-  }
-
-  // JSON of quizzes, then of every city with its travel settings and travel files.
-  const quizFiles = quizzes.map((item): QuizSource =>
-    ({ file: item.file, layer: item.layer.id, example: item.example, data: parseJson(item.file, bytesOf(item)) }));
-  const tourFiles = tours.map((item): TourSource => ({ file: item.file, layer: item.layer.id, id: item.id, data: parseJson(item.file, bytesOf(item)) }));
-  /** A travel file every city file needs next to it; missing, the error says which file to add and what it holds. */
-  const readTravel = (city: LayerFile & { id: string }, file: string, settings: boolean): Buffer => {
-    const bytes = tree.files.get(toPosix(path.relative(root, file)));
-    if (bytes) return bytes;
-    const [holds, english] = settings
-      ? ["宿の地点・宿泊費・再挑戦の間隔", "Missing travel settings file"]
-      : ["地点・経路・地図のイベント", "Missing travel file"];
-    throw new Error(`${travelLabel(file)} ${file} がありません。都市 ${city.id}（${city.file}）の${holds}を書くファイルです（${english} of city ${city.id}）。`);
-  };
-  const cities = cityFiles.map((item): CitySource => {
-    const travel = path.join(item.layer.directory, "travel");
-    const travelFile = path.join(travel, `${item.id}.json`);
-    const settingsFile = path.join(travel, `${item.id}-settings.json`);
-    const city = bytesOf(item);
-    const data = parseJson(item.file, city);
-    const settingsBytes = readTravel(item, settingsFile, true);
-    const settings = parseJson(settingsFile, settingsBytes);
-    const travelBytes = readTravel(item, travelFile, false);
-    const transitFile = path.join(travel, `${item.id}-transit.json`);
-    const transitBytes = tree.files.get(toPosix(path.relative(root, transitFile)));
-    return {
-      id: item.id, layer: item.layer.id, file: item.file, travelFile, settingsFile, transitFile,
-      data, travel: parseJson(travelFile, travelBytes), settings,
-      transit: transitBytes ? parseJson(transitFile, transitBytes) : undefined,
-      bytes: { city, travel: travelBytes, settings: settingsBytes },
-    };
-  });
+  // Whichever file holds them, the stories, cities, quizzes and tours are listed by ID (then layer).
+  const byId = <T,>(idOf: (item: T) => string, layerOf: (item: T) => string) => (a: T, b: T) =>
+    idOf(a) < idOf(b) ? -1 : idOf(a) > idOf(b) ? 1 : layerIndex.get(layerOf(a))! - layerIndex.get(layerOf(b))!;
+  stories.sort(byId((item) => item.id, (item) => item.layer));
+  cities.sort(byId((item) => item.id, (item) => item.layer));
+  for (const [index, city] of cities.entries()) if (index && cities[index - 1].id === city.id)
+    throw new Error(`同じ都市の都市フォルダが2つあります（Duplicate city ${city.id}）: ${cities[index - 1].file} と ${city.file}。都市は1つの旅行編にだけ置いてください。`);
+  tourFiles.sort(byId((item) => item.id, (item) => item.layer));
+  const quizId = (item: QuizSource) => isObject(item.data) && typeof item.data.id === "string" ? item.data.id : "";
+  quizFiles.sort(byId(quizId, (item) => item.layer));
 
   const publicDirectories = [path.join(root, "public"), ...layers
     .filter((layer) => layer.type === "journey")
@@ -544,9 +522,38 @@ export function contentSourcesFromTree(tree: ContentTree): ContentSources {
   }
 
   return {
-    root, layers, manifests, catalogs, cities, storyFiles: stories, postFiles, quizFiles, tourFiles, englishFiles,
+    root, layers, manifests, catalogs, cities, storyFiles: stories, postFiles, quizFiles, tourFiles, englishFiles, dataFiles,
     publicRoots: publicDirectories.filter((directory) => servedRoots.has(directory)), publicFiles, tree,
   };
+}
+
+const SECTION_LABELS: Readonly<Record<string, string>> = { city: "都市", travel: "地点・経路・地図のイベント", travelSettings: "宿の地点・宿泊費・再挑戦の間隔" };
+const CATALOG_KINDS: ReadonlySet<string> = new Set(CATALOG_RULES.map((rule) => rule.kind));
+
+/** Read a data file (docs/16_SCENARIO_FORMAT.md): its sections are checked for their kind (object, list); their contents by the content pipeline. */
+function readDataFile(item: LayerFile, cityId: string | undefined): DataFileSource {
+  const data = parseJson(item.file, item.bytes ?? Buffer.alloc(0));
+  const where = `${item.file}${cityId ? `（都市 ${cityId} のデータファイル）` : "（旅行編のデータファイル）"}`;
+  if (!isObject(data)) throw new Error(`Expected a JSON object in ${item.file}`);
+  if (data.schemaVersion !== 1) throw new Error(`データファイルの schemaVersion は 1 にしてください（Unsupported data file schemaVersion）: ${where}`);
+  for (const [key, value] of Object.entries(data)) {
+    if (!(DATA_SECTIONS as readonly string[]).includes(key))
+      throw new Error(`データファイルに知らない欄 "${key}" があります（Unknown data file section）: ${where}。欄は ${DATA_SECTIONS.join("・")} です。`);
+    if (!cityId && CITY_DATA_SECTIONS.has(key as DataSection))
+      throw new Error(`"${key}" は都市のデータファイル（cities/<都市>/<都市>.data.json）に書いてください（City section in the journey's data file）: ${where}`);
+    if ((key === "tours" || key === "quizzes" || key === "exampleQuizzes") && !Array.isArray(value))
+      throw new Error(`データファイルの "${key}" は一覧（[…]）にしてください（Expected a list）: ${where}`);
+    if (key === "catalogs") {
+      if (!isObject(value)) throw new Error(`データファイルの "catalogs" はオブジェクトにしてください（Expected an object）: ${where}`);
+      for (const kind of Object.keys(value))
+        if (!CATALOG_KINDS.has(kind)) throw new Error(`データファイルの catalogs に知らない種類 "${kind}" があります（Unknown catalog kind）: ${where}`);
+    }
+  }
+  if (cityId) for (const section of ["city", "travel", "travelSettings"] as const)
+    if (!isObject(data[section]))
+      throw new Error(`都市 ${cityId} のデータファイル ${item.file} に "${section}"（${SECTION_LABELS[section]}）がありません` +
+        `（Missing ${section} in the city's data file）。`);
+  return { file: item.file, layer: item.layer.id, ...(cityId ? { cityId } : {}), data };
 }
 
 /**
@@ -628,10 +635,21 @@ function invalidContent(label: string, issues: readonly SchemaIssue[], error: un
     : `Invalid content in ${label}: ${error instanceof Error ? error.message : String(error)}`;
 }
 
-/** The city's files (city plus travel files in the same layer), or a clear error when no layer has them. */
+/**
+ * The part of the catalog `kind` that `file` gives (a file of the merged catalog's provenance): the core layer's catalog
+ * file, or the `catalogs` part of a journey's data file. Undefined when the file gives none.
+ */
+export function catalogPartOf(sources: Pick<ContentSources, "root" | "tree" | "dataFiles">, kind: CatalogKind, file: string): unknown {
+  const dataFile = sources.dataFiles.find((item) => item.file === file);
+  if (dataFile) return (dataFile.data.catalogs as Record<string, unknown> | undefined)?.[kind];
+  const bytes = sources.tree.files.get(toPosix(path.relative(sources.root, file)));
+  return bytes ? JSON.parse(bytes.toString("utf8")) as unknown : undefined;
+}
+
+/** The city's data file, or a clear error when no journey has it. */
 export function requireCity(sources: ContentSources, cityId: string): CitySource {
   const city = sources.cities.find((item) => item.id === cityId);
-  if (!city) throw new Error(`Missing content file: cities/${cityId}.json (no content layer provides it)`);
+  if (!city) throw new Error(`都市 ${cityId} のデータファイル cities/${cityId}/${cityId}.data.json がありません（Missing city data file; no journey provides it）。`);
   return city;
 }
 

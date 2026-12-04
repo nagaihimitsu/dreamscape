@@ -242,10 +242,10 @@ function sampleSettingNotes(input: JourneyReadinessInput): JourneyReadinessIssue
   const nearZero = (value: number) => Math.abs(value) < SAMPLE_SETTINGS.maxCoordinate;
   for (const { city, travel } of input.cities) {
     if (city.countryCode === SAMPLE_SETTINGS.countryCode)
-      notes.push({ code: "sample_country_code", detail: `国コードが見本のまま（${SAMPLE_SETTINGS.countryCode}）です: 都市 ${city.id} の cities/${city.id}.json の countryCode` });
+      notes.push({ code: "sample_country_code", detail: `国コードが見本のまま（${SAMPLE_SETTINGS.countryCode}）です: 都市 ${city.id} の cities/${city.id}/${city.id}.data.json の city の countryCode` });
     const atSea = travel.places.filter((place) => nearZero(place.latitude) && nearZero(place.longitude)).length;
     if (atSea)
-      notes.push({ code: "sample_coordinates", detail: `座標が見本のまま（海上の 0,0 付近）です: 都市 ${city.id} の${atSea}地点（travel/${city.id}.json の latitude・longitude）` });
+      notes.push({ code: "sample_coordinates", detail: `座標が見本のまま（海上の 0,0 付近）です: 都市 ${city.id} の${atSea}地点（cities/${city.id}/${city.id}.data.json の travel の latitude・longitude）` });
   }
   if (input.trip.currency.code === SAMPLE_SETTINGS.currencyCode && input.trip.initialBudget === SAMPLE_SETTINGS.initialBudget)
     notes.push({ code: "sample_money", detail: `通貨と開始資金が見本のまま（${SAMPLE_SETTINGS.currencyCode}・${SAMPLE_SETTINGS.initialBudget}）です: ` +

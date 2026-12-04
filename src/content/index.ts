@@ -287,7 +287,7 @@ export function getAlbumImage(imageId: string): AlbumImage | undefined {
   return albumImages.find((image) => image.id === imageId);
 }
 /**
- * The SNS (content:build reads each journey's stories/posts/<city>.ink; src/content/sns.ts) of the journeys loaded: the
+ * The SNS (content:build reads each journey's cities/<city>/posts.ink; src/content/sns.ts) of the journeys loaded: the
  * posts in file order, the SNS pictures and the people the album's photos show (`# photo_with:`).
  */
 /** The SNS's own picture (a journey's public/assets/sns/), by its ID. */

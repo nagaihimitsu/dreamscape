@@ -42,7 +42,7 @@
 | ファテープル・シークリーの日帰りツアー | 行程は `journeys/golden_triangle/content/tours/gt_agra_tour_fatehpur_sikri.json`、行程の場面（区間の語り・車の中の交流・前後の会話）は `journeys/golden_triangle/content/stories/places/gt_agra_tour_fatehpur_sikri.ink` の knot |
 | クイズ | `journeys/golden_triangle/content/quizzes/gt_*_quiz.json` |
 | 対訳・語義 | `journeys/golden_triangle/content/learning/translations.json`、語義はインド編だけで使う語を `journeys/golden_triangle/content/learning/word-meanings.json`、ほかの旅行編とも使う語を共通の `content/learning/word-meanings.json` |
-| 旅行・画像・地点・出典 | 既存の都市bundleおよび `journeys/golden_triangle/content/` の都市・移動・各カタログ（画像は `journeys/golden_triangle/content/public/assets/tourism/india/`）。編集手順は `authoring/CITY_BUNDLES.md` |
+| 旅行・画像・地点・出典 | `journeys/golden_triangle/content/` の都市のデータファイル（`cities/<都市>/<都市>.data.json`）と `journey.data.json` のカタログ（画像は `journeys/golden_triangle/content/public/assets/tourism/india/`） |
 
 ## 検証（当時の記録）
 

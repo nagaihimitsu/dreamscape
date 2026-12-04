@@ -34,7 +34,7 @@ export function validateBackgroundAssets(
 export function validateBackgroundPlaces(backgrounds: Presentation["backgrounds"], placeIds: ReadonlySet<string>): void {
   for (const [backgroundId, background] of Object.entries(backgrounds))
     if (background.placeId && !placeIds.has(background.placeId))
-      throw new Error(`Unknown background place: ${backgroundId}/${background.placeId} (placeId names a place of travel/<cityId>.json; ` +
+      throw new Error(`Unknown background place: ${backgroundId}/${background.placeId} (placeId names a place of a city's travel, cities/<cityId>/<cityId>.data.json; ` +
         "for a place not on the map write placeJa)");
 }
 

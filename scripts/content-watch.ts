@@ -14,8 +14,8 @@ import { JOURNEY_CONTENT_DIRECTORY, JOURNEYS_DIRECTORY, SAMPLE_JOURNEY_DIRECTORY
 // generated files in place (content:build validates before it writes) and the
 // watcher keeps waiting for the next change.
 
-/** Temporary files that journey:release and city:bundle write next to their targets before renaming them. */
-const toolTemporaryFile = /\.(?:journey-release|journey-rollback|city-bundle|city-rollback)-/u;
+/** Temporary files that journey:release writes next to its targets before renaming them. */
+const toolTemporaryFile = /\.(?:journey-release|journey-rollback)-/u;
 
 /**
  * Whether a changed path (relative to a watched folder) should start a build:
@@ -103,7 +103,7 @@ const isFolder = (file: string) => statSync(file, { throwIfNoEntry: false })?.is
  * On Linux this uses one non-recursive watcher per folder (dot folders left
  * out) and adds watchers for folders that appear later. Node's recursive
  * watcher there watches each file's inode, so after a file was replaced by a
- * rename (city:bundle and journey:release write a temporary file and rename
+ * rename (journey:release writes a temporary file and renames
  * it, and so do `sed -i` and editors that save safely) it reports no more saves
  * of that file; a folder's own watcher reports every write by the file's name.
  * Elsewhere Node's recursive watcher uses the system's own (macOS FSEvents,

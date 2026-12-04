@@ -56,7 +56,7 @@
 
 ### 地点と役目
 
-ID は地点＝観光地。出来事は `eg_<都市>_main_<地点の後ろ>`・`eg_<都市>_date_<…>`・`eg_<都市>_finale`。バトルは出来事のIDに `_battle`、クイズは `_quiz`、場所のファイルは `stories/places/eg_<地点>.ink`（例 `eg_cairo_citadel.ink`）。
+ID は地点＝観光地。出来事は `eg_<都市>_main_<地点の後ろ>`・`eg_<都市>_date_<…>`・`eg_<都市>_finale`。バトルは出来事のIDに `_battle`、クイズは `_quiz`、場所のファイルは `cities/<都市>/eg_<地点>.ink`（例 `cities/cairo/eg_cairo_citadel.ink`）。
 
 | 都市 | 役目 | 地点ID |
 | --- | --- | --- |
@@ -76,7 +76,7 @@ ID は地点＝観光地。出来事は `eg_<都市>_main_<地点の後ろ>`・`
 
 台本・クイズ・都市データ・周り（旅の図鑑・旅のことば・地点のひと言）まで本番の場所にある。2026-11-29 に公開した（`status: "available"`、都市は `complete`）。
 
-- 台本：場所のファイル32本ほど（`journeys/egypt/content/stories/places/`）。書いた担当の記録は `drafts/writers/`、編集の記録は `drafts/editors/`。
+- 台本：場所のファイル32本ほど（`journeys/egypt/content/cities/<都市>/`）。書いた担当の記録は `drafts/writers/`、編集の記録は `drafts/editors/`。
 - クイズ：14本（カイロの本筋8・フィナーレ・推理クイズB・C、ルクソールの本筋2・フィナーレ）。下書きと記録は `drafts/quizzes/`・`drafts/quizzes-luxor/`。
 - 件数：カイロ 本筋8（ダハシュールはツアーの見学）・デート6、ルクソール 本筋2・デート3。告白と彼女の返事のデートはカイロ。
 - 決めたこと：
@@ -109,7 +109,7 @@ ID は地点＝観光地。出来事は `eg_<都市>_main_<地点の後ろ>`・`
 ## 公開の前に残っていること
 
 - 絵：人物の立ち絵、エジプトの服（今の服のお店はインド編の衣装を仮に借りている）、アルバムの絵（`# photo:` はまだ付けていない）、SNS の絵。依頼書は `art-requests/`。
-- SNS の投稿は下書き（`drafts/posts/`）。絵が届いてから `stories/posts/` に置く。
+- SNS の投稿は下書き（`drafts/posts/`）。絵が届いてから `cities/<都市>/posts.ink` に置く。
 - 声：依頼書は `voice/`。届いたら `voice:tag`。
 - 出典：Wikipedia だけの所、記事の住所でなくサイトの入口の住所にした所（`drafts/DATA_REPORT.md`）、要出典の言い伝え（ガイヤー・アンダーソンの家など）を、公開の前に確かめ直す。開始資金 EGP 75,000（公開のときに 60,000 から上げた。寝台列車の往復が1回で EGP 16,000〜32,000 かかるため）と運賃・入場料は、バランス調整（手順21）で決め直す。
 - 2026-11-29 に公開した（`journey:release -- --apply`）。探索テストの手数を2,400にし、行き来の出発の重みを変えた（docs/10）。

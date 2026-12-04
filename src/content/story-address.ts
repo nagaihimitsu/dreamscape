@@ -22,5 +22,5 @@ export function splitStoryAddress(address: string): { storyId: string; path?: st
 export const storyFileOf = (address: string) => splitStoryAddress(address).storyId;
 /** The address of a knot of a story file. */
 export const knotAddress = (storyId: string, knot: string) => `${storyId}.${knot}`;
-/** A place file (stories/places/…): its scenes are knots with head tags. */
+/** A place file (a scenario of cities/<city>/ or journey.ink; story ID places/<file name>): its scenes are knots with head tags. */
 export const isPlaceStory = (storyId: string) => storyId.startsWith(`${PLACE_FOLDER}/`);

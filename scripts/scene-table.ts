@@ -5,6 +5,7 @@ import { fnvHash } from "../src/content/fingerprint";
 import { INSERTED_KINDS, MOMENT_QUIZ_MOMENTS, momentQuizBattle, runsAtMoment, type SceneAt, type SceneDone, type SceneEntry, type SceneKind, type SceneMain, type SceneOption } from "../src/content/scene-schemas";
 import { knotAddress } from "../src/content/story-address";
 import { choiceOption, moduleCalls, readHead, reachableKnots, type PlaceFile, type PlaceHead } from "./place-files";
+import type { ContentWarning } from "./content-report";
 
 // The scene table of content:build (the unified event design, stage 3a, 3.3): the scenes of the
 // place files with their option tables, the head `# on_done:` of one-scene main files, and
@@ -39,6 +40,11 @@ export type PlaceTableInput = {
   tourStep?: (tourId: string, stepId: string) => { cityId: string; kind: "leg" | "event" } | undefined;
   /** The city of a shop (shop/catalog.json; `# at: shop <shop>`, 2026-11-26). */
   shopCity?: (shopId: string) => string | undefined;
+  /**
+   * The city whose folder holds the file (`cities/<city>/`; none for the journey's own scenario at its root): the city of
+   * its scenes that name none (`visit any`, a bare `hotel`, a trip without places; docs/16_SCENARIO_FORMAT.md).
+   */
+  folderCityId?: string;
 };
 
 /** Every scene of one place file, with its head read and its options gathered (its knot and the helper knots it calls). */
@@ -133,13 +139,27 @@ export function placeScenes(input: PlaceTableInput): { entry: SceneEntry; head: 
       conds, knots, fingerprint: placeFingerprint(input.compiled, knots, data), origin: "place",
     } });
   });
-  // `visit any`, a bare `hotel` or a trip without places names no city: the scene is of the city of the file's other scenes.
-  const fileCity = result.find((item) => item.entry.cityId)?.entry.cityId;
+  // `visit any`, a bare `hotel` or a trip without places names no city: the scene is of the city whose folder holds its file.
   for (const item of result) if (!item.entry.cityId) {
-    if (!fileCity) throw new Error(`The scene ${file.storyId} (${item.entry.id}) says # at: ${item.entry.at.map(momentText).join(", ")}, which names no city, and no scene of its file names a landmark, place, date or city: put it in a place file of its city`);
-    item.entry.cityId = fileCity;
+    if (!input.folderCityId)
+      throw new Error(`都市を名指さない場面は、都市のフォルダ（cities/<都市>/）の台本に書いてください：${file.storyId} の ${item.entry.id} は ` +
+        `# at: ${item.entry.at.map(momentText).join(", ")} で、どの都市の場面か決まりません（A scene that names no city belongs to the city of its folder）。`);
+    item.entry.cityId = input.folderCityId;
   }
   return result;
+}
+
+/**
+ * content:build's notes for scenes written where the placement rule does not put them (docs/16_SCENARIO_FORMAT.md): a scene
+ * is written in the folder of the city its head names (`folderCityId`), and only a scene that names no city in the journey's
+ * own scenario at the folder's root. Not stopped: where a scene is written never changes when it runs.
+ */
+export function scenePlacementWarnings(entries: readonly SceneEntry[], file: string, folderCityId: string | undefined): ContentWarning[] {
+  return entries.filter((entry) => entry.cityId !== folderCityId).map((entry) => ({ kind: "scene-placement", message: folderCityId
+    ? `場面 ${entry.id} は都市 ${entry.cityId} の場面ですが、都市 ${folderCityId} のフォルダの ${file} に書かれています。` +
+      `cities/${entry.cityId}/ の台本に移してください（止めません。A scene of another city's folder）。`
+    : `場面 ${entry.id} は都市 ${entry.cityId} の場面ですが、旅行編の台本 ${file} に書かれています。cities/${entry.cityId}/ の台本に移してください` +
+      "（止めません。旅行編の台本には、どの都市も名指さない場面だけを書きます。A city's scene in the journey's scenario）。" }));
 }
 
 /**

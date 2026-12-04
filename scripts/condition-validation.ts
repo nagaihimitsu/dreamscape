@@ -42,7 +42,7 @@ export type ConditionContent = {
   tours?: readonly { id: string; cityId: string; offers: readonly { id: string }[] }[];
   /** The outfits of the shops (shop/catalog.json), read by `outfit <outfit>` (2026-11-26). */
   outfits?: readonly string[];
-  /** The SNS posts (stories/posts/; 2026-11-26) and their comments' IDs, read by `liked <post>` and `comment <post>.<comment>`. */
+  /** The SNS posts (cities/<city>/posts.ink; 2026-11-26) and their comments' IDs, read by `liked <post>` and `comment <post>.<comment>`. */
   snsPosts?: readonly { id: string; cityId: string; commentIds: readonly string[] }[];
   /** Scenes that also run at other moments than their landmark's visit (stage 4: a `place` with a date or a finale): 「また今度」 brings them back there. */
   returningScenes?: ReadonlySet<string>;
@@ -54,7 +54,7 @@ const KIND_LABELS: Record<LeafReference["kind"], string> = {
   episode: "episode", city: "city", battle: "battle", landmark: "landmark", encounter: "encounter", date: "date", item: "item", mode: "transport mode",
   flag: "flag (progression/story.json)", person: "person (progression/story.json)", condition: "named condition (progression/story.json)",
   clue: "clue (tourism/catalog.json)", tour: "tour or its offer (tours/)", outfit: "outfit (shop/catalog.json)",
-  post: "SNS post (stories/posts/)", comment: "SNS comment (stories/posts/)",
+  post: "SNS post (cities/<city>/posts.ink)", comment: "SNS comment (cities/<city>/posts.ink)",
 };
 
 /** The dates' `when` and `until`, checked in each date's city (its chapterId). */

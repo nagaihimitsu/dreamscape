@@ -16,7 +16,8 @@ const guidePath = storySourceFile("places/milano_last_supper");
 const guideKnot = "last_supper_guide";
 // The guide written as a one-scene file (the form the sample journey's guides keep) for the checks of that form.
 const oneSceneId = "tourism/milano_last_supper_guide";
-const oneScenePath = path.join(path.dirname(path.dirname(guidePath)), `${oneSceneId}.ink`);
+// A story of one scene in its own file (until stage 4c, docs/16): stories/<folder>/<name>.ink of Milan's layer.
+const oneScenePath = `journeys/milano/content/stories/${oneSceneId}.ink`;
 // The Last Supper landmark, its first clues and an image asset.
 const assetId = "darsena_finale_photo";
 const landmarkId = "last_supper";

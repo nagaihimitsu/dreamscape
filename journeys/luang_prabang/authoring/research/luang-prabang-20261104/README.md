@@ -33,7 +33,7 @@
 
 ## 編集と次の制作
 
-- 実行データの正本：`content/cities/luang_prabang.json`、`content/travel/luang_prabang*.json`、画像・背景・デート先の既存カタログ。都市別の編集には `npm run city:bundle -- export luang_prabang <出力先>` を使う。
+- 実行データの正本：`content/cities/luang_prabang/luang_prabang.data.json`（都市・地点・移動）、画像・背景・デート先の既存カタログ（`journey.data.json`）。都市のデータは、このデータファイルを直接編集する。
 - 調査台帳と経路計算の原本はこのディレクトリ。生成時の記録でありゲームデータの自動上書き元ではない。
 - `npm run journey:scaffold -- --requirements --journey luang_prabang` で必要なInk・クイズ・対訳・題名・人物・思い出のIDを確認できる。`npm run journey:readiness -- --journey luang_prabang` は未完成項目を示す。
 - 完成には脚本・クイズ・和訳に加え、それらに付随する戦闘・デート・フィナーレのメタデータの作成と登録が必要。特殊戦B/Cの舞台や問題は後で決める。[共通手順](../../../../../authoring/JOURNEY_AUTHORING.md)を参照。

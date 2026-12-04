@@ -112,7 +112,7 @@ export type LeafValues = {
   tourOffer: { tour: string; offer: string };
   /** The party owns the outfit (shop/catalog.json; bought at a shop or got in a scene's `# outfit:`; 2026-11-26). */
   outfit: string;
-  /** The SNS comment `<post>.<comment>` (stories/posts/; 2026-11-26) has arrived. Arrived comments stay. */
+  /** The SNS comment `<post>.<comment>` (cities/<city>/posts.ink; 2026-11-26) has arrived. Arrived comments stay. */
   snsComment: string;
   /** The player likes the SNS post now (2026-11-26): read when the condition is read; a like taken back later changes nothing already done. */
   snsLiked: string;

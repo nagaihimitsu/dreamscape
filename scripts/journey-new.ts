@@ -1,12 +1,12 @@
 import { hasJapanese } from "../src/content/text-language";
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { MANIFEST_FILE, SAMPLE_JOURNEY_DIRECTORY, journeyContentPath, journeyDirectory, journeysDirectory } from "./content-layout";
+import { JOURNEY_DATA_FILE, MANIFEST_FILE, SAMPLE_JOURNEY_DIRECTORY, cityDataPath, journeyContentPath, journeyDirectory, journeysDirectory } from "./content-layout";
 import { idWithPrefix } from "./content-report";
 import { contentSourcesFromTree, displayPath, loadContentSources } from "./content-sources";
 import { validateContent } from "./content-validation";
 import { createParentDirectories, removeCreatedDirectories } from "./created-directories";
-import { jsonText, readSampleJourney, withoutOptionalParts, type SampleReadme } from "./sample-journey";
+import { jsonText, readSampleJourney, sampleEntriesOf, withoutOptionalParts, type SampleReadme } from "./sample-journey";
 import { chooseStoryCache, type StoryValidationCache } from "./story-validation-cache";
 
 // `npm run journey:new`: a new journey folder copied from the sample journey
@@ -150,18 +150,18 @@ export function scaffoldJourney(
     manifest.status = "preparing";
     manifest.cities[0].nameJa = options.cityNameJa;
   });
-  edit(`cities/${options.cityId}.json`, (city) => {
-    city.nameJa = options.cityNameJa;
-    city.productionStatus = "prototype";
+  edit(cityDataPath(options.cityId), (data) => {
+    data.city.nameJa = options.cityNameJa;
+    data.city.productionStatus = "prototype";
   });
-  edit("tourism/catalog.json", (tourism) => {
-    for (const asset of tourism.assets) asset.isPlaceholder = true;
+  edit(JOURNEY_DATA_FILE, (data) => {
+    for (const asset of data.catalogs["tourism/catalog.json"].assets) asset.isPlaceholder = true;
   });
   const roles = new Map([
     ...sample.readme.core.map((item): [string, string] => [rename(item.file), item.role]),
     ...sample.readme.optional.flatMap((part) => part.files.map((file): [string, string] => [rename(file), `任意の部分「${part.title}」`])),
   ]);
-  const list = [...files.keys()].sort().map((file) => `- [ ] \`${file}\`${roles.has(file) ? ` — ${roles.get(file)}` : ""}`).join("\n");
+  const list = sampleEntriesOf(files).map((entry) => `- [ ] \`${entry}\`${roles.has(entry) ? ` — ${roles.get(entry)}` : ""}`).join("\n");
   const fields: Record<string, string> = {
     journeyId: options.journeyId, nameJa: options.nameJa, cityId: options.cityId, cityNameJa: options.cityNameJa,
     prefix: options.prefix, order: String(options.order), files: list,

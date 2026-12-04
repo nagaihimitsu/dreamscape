@@ -6,7 +6,7 @@ import { validateCityLinks } from "./city-links";
 
 // The round trip's links (roundTripCityId, 行き来できる都市, 2026-11-29), on copies of Milan's city file in a fictional journey.
 
-const milan = citySchema.parse(JSON.parse(readFileSync("journeys/milano/content/cities/milano.json", "utf8")));
+const milan = citySchema.parse(JSON.parse(readFileSync("journeys/milano/content/cities/milano/milano.data.json", "utf8")).city);
 const city = (id: string, extra: Partial<typeof milan> = {}) => ({ ...milan, id, nextCityId: undefined, ...extra });
 const catalog = (ids: string[]) => journeyCatalogSchema.parse({ schemaVersion: 1, journeys: [{
   id: "trip", nameJa: "旅", status: "preparing", cities: ids.map((id) => ({ id, nameJa: id })),

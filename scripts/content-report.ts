@@ -27,7 +27,7 @@ export type ContentWarningKind = "sns-reading" | "sns-night" | "unknown-file" | 
   | "never-met-again" | "romance-only-city" | "unfindable-clue" | "battle-after-epilogue" | "money-shortfall"
   | "scene-tag" | "recovery-date" | "epilogue-unreachable" | "then-loop" | "earlier-item-start" | "tour-note" | "sound" | "music"
   | "ambience" | "voice-changed" | "glossary" | "opening-movie" | "moment-quiz-landmark" | "moment-quiz-repeat-tags"
-  | "english";
+  | "english" | "scene-placement";
 export type ContentWarning = { kind: ContentWarningKind; message: string };
 /** How content:build counts each kind of warning. */
 export const CONTENT_WARNING_LABELS: Record<ContentWarningKind, string> = {
@@ -35,6 +35,7 @@ export const CONTENT_WARNING_LABELS: Record<ContentWarningKind, string> = {
   "sns-night": "SNS post(s), comment(s) or like(s) whose condition never holds at night, when the SNS arrives (time day)",
   "tour-note": "tour note(s) (schedule windows, offer places, sources, then: on a tour day)",
   "scene-tag": "scene tag note(s) (place files and choice tags)",
+  "scene-placement": "scene(s) written in another city's folder or in the journey's scenario (docs/16_SCENARIO_FORMAT.md)",
   "recovery-date": "relationship repair date(s) whose repeats cannot rebuild the relationship (not repeatable, or rewardOnlyOnce)",
   "epilogue-unreachable": "city(ies) whose author-started epilogue may never start (then: epilogue out of reach in some or all plays)",
   "then-loop": "then: loop(s) left only when a condition turns false",
@@ -227,8 +228,8 @@ function definitions(sources: ContentSources): Definition[] {
   for (const tour of sources.tourFiles) if (isObject(tour.data)) add(tour.data.id, tour.file, "id");
   for (const city of sources.cities) {
     if (!isObject(city.travel)) continue;
-    list(city.travel.places).forEach((place, index) => add(place.id, city.travelFile, `places[${index}]`, "place"));
-    list(city.travel.events).forEach((event, index) => add(event.id, city.travelFile, `events[${index}]`));
+    list(city.travel.places).forEach((place, index) => add(place.id, city.file, `travel.places[${index}]`, "place"));
+    list(city.travel.events).forEach((event, index) => add(event.id, city.file, `travel.events[${index}]`));
   }
   return found;
 }

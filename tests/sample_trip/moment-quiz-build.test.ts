@@ -5,6 +5,7 @@ import { contentSourcesFromTree, loadContentSources, selectJourneys, type Conten
 import { validateContent } from "../../scripts/content-validation";
 import { inspectJourneyReadiness, journeyReadinessInput } from "../../scripts/journey-readiness";
 import { momentQuizBattleIds } from "../../scripts/place-files";
+import { changeEntryText, sampleEntry } from "../../scripts/sample-journey";
 
 // content:build's checks of a reasoning quiz placed at a moment (時点のクイズ, 2026-11-18; 4.1, 4.2) on the sample journey
 // (fictional), with its files changed in memory: what breaks play or a save stops (a moment other than the departure and the
@@ -14,8 +15,8 @@ import { momentQuizBattleIds } from "../../scripts/place-files";
 
 const repository = path.resolve(".");
 const prefix = `${SAMPLE_JOURNEY_DIRECTORY}/`;
-const STOP = "stories/places/smp_mihon_coach_stop.ink";
-const TOWER = "stories/places/smp_mihon_clock_tower.ink";
+const STOP = "cities/mihon/smp_mihon_coach_stop.ink";
+const TOWER = "cities/mihon/smp_mihon_clock_tower.ink";
 const BELL = "smp_obs_mihon_coach_bell";
 const HEAD = "=== smp_mihon_special_b_coach ===\n# scene: battle\n# at: epilogue mihon\n# priority: -3\n";
 let sample: ContentSources;
@@ -24,13 +25,14 @@ beforeAll(() => {
   sample = selectJourneys(loadContentSources(repository, { extraJourneyDirectories: [SAMPLE_JOURNEY_DIRECTORY] }), [SAMPLE_JOURNEY_ID]);
 });
 
-/** The sample's sources with some of its files changed (path inside the sample folder → change of its text). */
+/** The sample's sources with some of its parts changed (a file inside the sample folder, or a data file's section `<file>#<section>`). */
 function sampleWith(changes: Record<string, (text: string) => string>): ContentSources {
   const files = new Map(sample.tree.files);
-  for (const [file, change] of Object.entries(changes)) {
+  for (const [entry, change] of Object.entries(changes)) {
+    const { file, section } = sampleEntry(entry);
     const text = files.get(`${prefix}${file}`)!.toString("utf8");
-    const changed = change(text);
-    expect(changed, `${file} did not change`).not.toBe(text);
+    const changed = changeEntryText(text, section, change);
+    expect(changed, `${entry} did not change`).not.toBe(text);
     files.set(`${prefix}${file}`, Buffer.from(changed));
   }
   return contentSourcesFromTree({ ...sample.tree, files });
@@ -48,8 +50,11 @@ describe("a moment quiz, as content:build reads it", () => {
     const quiz = validateContent(sample).scenes.scenes.find((scene) => scene.id === "smp_mihon_special_b_coach")!;
     expect(quiz).toMatchObject({ kind: "battle", main: { battle: "smp_mihon_special_b_coach" }, at: [{ epilogue: "mihon" }], priority: -3,
       repeat: "once", when: { clue: BELL } });
-    // Its # when: is not a map condition: no episode or special battle takes it.
-    expect(validateContent(sample).catalogOverrides["progression/journey.json"]).toBeUndefined();
+    // Its # when: is not a map condition: no episode or special battle takes it (the mirror's catalogs are their game forms).
+    const overrides = validateContent(sample).catalogOverrides;
+    expect(JSON.stringify(overrides["progression/journey.json"])).not.toContain(BELL);
+    const battles = (overrides["battles/catalog.json"] as { battles: { id: string; when?: unknown }[] }).battles;
+    expect(battles.find((battle) => battle.id === "smp_mihon_special_b_coach")!.when).toBeUndefined();
   });
 
   it("stops a moment other than the departure and the epilogue, a missing # priority:, and a head # then:", () => {
@@ -69,7 +74,7 @@ describe("a moment quiz, as content:build reads it", () => {
       "=== smp_mihon_main_clock_tower ===\n# scene: battle\n# at: epilogue mihon\n# priority: -4\n") };
     expect(() => validateContent(sampleWith(tower))).toThrow(/推理のある形式（B・C）だけです[\s\S]*時点のクイズは地図に置けません：smp_mihon_main_clock_tower_battle/u);
     // The coach stop's quiz listed as a special battle of the map.
-    const special = { "progression/journey.json": json((value) => {
+    const special = { "journey.data.json#progression/journey.json": json((value) => {
       const battles = value.storyBattles as Record<string, unknown>[];
       battles.push({ ...battles[0], battleId: "smp_mihon_special_b_coach" });
     }) };
@@ -100,7 +105,7 @@ describe("the moment quiz's warnings (4.2)", () => {
 
   it("warns of its landmark's guide or observation, which never run, and not of the sample's (it has neither)", () => {
     expect(kinds(sample, "moment-quiz-landmark")).toEqual([]);
-    const observed = { "tourism/catalog.json": json((value) => {
+    const observed = { "journey.data.json#tourism/catalog.json": json((value) => {
       const stop = (value.landmarks as Record<string, unknown>[]).find((landmark) => landmark.id === "mihon_coach_stop")!;
       delete stop.observation;
     }) };
@@ -112,19 +117,20 @@ describe("the moment quiz's warnings (4.2)", () => {
     // files moved there with it and the coach stop left out.
     const COACH_CLUES = ["smp_obs_mihon_coach_bell", "smp_obs_mihon_coach_timetable", "smp_obs_mihon_coach_trough"];
     const atMarket = sampleWith({
-      "tourism/catalog.json": json((value) => {
+      "journey.data.json#tourism/catalog.json": json((value) => {
         const landmarks = value.landmarks as Record<string, unknown>[];
         value.landmarks = landmarks.filter((landmark) => landmark.id !== "mihon_coach_stop");
         const market = landmarks.find((landmark) => landmark.id === "mihon_market")!;
         market.clueIds = [...(market.clueIds as string[]), ...COACH_CLUES];
         for (const clue of value.clues as Record<string, unknown>[]) if (COACH_CLUES.includes(clue.id as string)) clue.landmarkId = "mihon_market";
       }),
-      "battles/catalog.json": json((value) => {
+      "journey.data.json#battles/catalog.json": json((value) => {
         const battles = (Array.isArray(value) ? value : value.battles) as Record<string, unknown>[];
         battles.find((battle) => battle.id === "smp_mihon_special_b_coach")!.landmarkId = "mihon_market";
       }),
-      "quizzes/smp_mihon_special_b_coach_quiz.json": json((value) => { value.landmarkId = "mihon_market"; }),
-      "cities/mihon.json": json((value) => { value.landmarkIdsPlanned = (value.landmarkIdsPlanned as string[]).filter((id) => id !== "mihon_coach_stop"); }),
+      "cities/mihon/mihon.data.json#quizzes": (text) => JSON.stringify((JSON.parse(text) as Record<string, unknown>[])
+        .map((quiz) => quiz.id === "smp_mihon_special_b_coach_quiz" ? { ...quiz, landmarkId: "mihon_market" } : quiz)),
+      "cities/mihon/mihon.data.json#city": json((value) => { value.landmarkIdsPlanned = (value.landmarkIdsPlanned as string[]).filter((id) => id !== "mihon_coach_stop"); }),
     });
     expect(kinds(atMarket, "moment-quiz-landmark")).toEqual([]);
   });
