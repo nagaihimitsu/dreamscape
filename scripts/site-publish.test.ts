@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { builtFile } from "./offline-list-build";
 import { ownServerSettings, publishPlan, publishRelease, publishSettings, typeSamples } from "./site-publish";
-import { listSha, type OfflineList } from "../src/offline/list";
+import { listSha, type SiteLists } from "../src/offline/list";
 
 const SETTINGS = [
   "SITE_FTP_HOST=sv1.example.ne.jp",
@@ -57,8 +57,12 @@ const listed = (path: string, text: string): [string, number, string] => {
   const built = file(path, text);
   return [built.path, built.bytes, listSha(built.sha256)];
 };
-const server = (shared: [string, number, string][], journeys: Record<string, [string, number, string][]> = {}): OfflineList =>
-  ({ schemaVersion: 1, build: "0123456789abcdef", release: 1, entry: "assets/index.js", shared, journeys });
+/** The server's lists, as readSiteLists reads them: every file they name (the journeys' lists included). */
+const server = (shared: [string, number, string][], journeys: Record<string, [string, number, string][]> = {}): SiteLists => ({
+  list: { schemaVersion: 1, build: "0123456789abcdef", release: 1, entry: "assets/index.js", shared, journeys },
+  engine: "0123456789abcdef",
+  files: [...shared, ...Object.values(journeys).flat()],
+});
 
 describe("what a publish uploads and removes", () => {
   const built = [
@@ -67,6 +71,7 @@ describe("what a publish uploads and removes", () => {
     file("index.html", "page"),
     file("journeys/index.json", "journeys 2"),
     file("journeys/milano/pack-2222222222222222.json", "pack 2"),
+    file("journeys/milano/offline-2222222222222222.json", "milano's list 2"),
     file("assets/index-new.js", "code 2"),
     file("assets/journeys/milano/a.webp", "picture"),
     file("assets/journeys/milano/b.webp", "picture b 2"),
@@ -76,7 +81,7 @@ describe("what a publish uploads and removes", () => {
   it("uploads everything to a server without a build, the list of the journeys, the page, the list and the worker last", () => {
     const plan = publishPlan(built, undefined);
     expect(plan.upload.map((item) => item.path)).toEqual(["favicon.svg", "assets/index-new.js", "assets/journeys/milano/a.webp", "assets/journeys/milano/b.webp",
-      "journeys/milano/pack-2222222222222222.json"]);
+      "journeys/milano/offline-2222222222222222.json", "journeys/milano/pack-2222222222222222.json"]);
     expect(plan.last.map((item) => item.path)).toEqual(["journeys/index.json", "index.html", "offline-files.json", "sw.js"]);
     expect(plan).toMatchObject({ remove: [], unchanged: 0 });
   });
@@ -84,17 +89,19 @@ describe("what a publish uploads and removes", () => {
   it("uploads only new and changed files, and removes those the new build no longer has", () => {
     const plan = publishPlan(built, server(
       [listed("index.html", "page"), listed("journeys/index.json", "journeys 1"), listed("journeys/milano/pack-1111111111111111.json", "pack 1"),
-        listed("assets/index-old.js", "code 1"), listed("favicon.svg", "icon")],
+        listed("journeys/milano/offline-1111111111111111.json", "milano's list 1"), listed("assets/index-old.js", "code 1"), listed("favicon.svg", "icon")],
       { milano: [listed("assets/journeys/milano/a.webp", "picture"), listed("assets/journeys/milano/b.webp", "picture b 1")] },
     ));
-    expect(plan.upload.map((item) => item.path)).toEqual(["assets/index-new.js", "assets/journeys/milano/b.webp", "journeys/milano/pack-2222222222222222.json"]);
-    // The page has not changed; the list of the journeys has (after its new pack); the list and the worker (never in the list) always go up.
+    expect(plan.upload.map((item) => item.path)).toEqual(["assets/index-new.js", "assets/journeys/milano/b.webp", "journeys/milano/offline-2222222222222222.json",
+      "journeys/milano/pack-2222222222222222.json"]);
+    // The page has not changed; the list of the journeys has (after its new pack and list); the engine's list and the worker (in no list) always go up.
     expect(plan.last.map((item) => item.path)).toEqual(["journeys/index.json", "offline-files.json", "sw.js"]);
-    expect(plan.remove).toEqual(["assets/index-old.js", "journeys/milano/pack-1111111111111111.json"]);
+    // The journeys' lists of the server's build are among its files: the old one goes with its pack.
+    expect(plan.remove).toEqual(["assets/index-old.js", "journeys/milano/offline-1111111111111111.json", "journeys/milano/pack-1111111111111111.json"]);
     expect(plan.unchanged).toBe(3);
   });
 
-  it("uploads every file with --all, and never removes a file the server's list does not name", () => {
+  it("uploads every file with --all, and never removes a file the server's lists do not name", () => {
     const plan = publishPlan(built, server([listed("index.html", "page"), listed("favicon.svg", "icon")]), true);
     expect(plan.upload.length + plan.last.length).toBe(built.length);
     expect(plan.remove).toEqual([]);

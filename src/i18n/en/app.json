@@ -97,7 +97,7 @@
   "新しい版あり": "New version",
   "足りない分あり": "Files missing",
   "入っています": "Kept",
-  "この旅行編は端末に入っていないため、通信がないと絵や音が出ません。": "This journey is not on this device, so pictures and sounds will not appear without a connection.",
+  "この旅行編は端末に入っていないため、通信がないと遊べません。": "This journey is not on this device, so it cannot be played without a connection.",
   "{name}を、この端末に入れ終えました。": "{name} is now on this device.",
   "空きが足りないため、{name}を入れるのを止めました。": "Not enough space, so downloading {name} stopped.",
   "通信が切れたため、{name}を入れるのを止めました。": "The connection was lost, so downloading {name} stopped.",

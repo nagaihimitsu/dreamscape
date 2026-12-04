@@ -12,11 +12,14 @@
  * - A page of the first visit sends what it has already loaded, which the worker copies from the browser's HTTP cache.
  * - A new version waits until a page of that version starts (it asks, with its entry script): never in the middle of
  *   play. Its start removes the caches of older versions (never what 「オフラインで遊ぶ」 keeps).
+ * - The journeys' pictures and sounds are cached by the version the list of the journeys names (journeys/index.json
+ *   `media`; 編パック計画の段階2d): a journey published alone changes it without a new worker, and the worker, which
+ *   reads every copy of that list it fetches, then drops the media it cached and fetches them anew.
  * - Saves, settings and English notes are in localStorage: no request holds them, and nothing here touches them.
  */
-import { cacheKey, cacheNames, cacheRule, staleCache, type CacheRule, type RequestFacts } from "./cache-rules";
+import { cacheKey, cacheNames, cacheRule, journeysMediaOf, staleCache, type CacheRule, type RequestFacts } from "./cache-rules";
 import { keptOf, offlineRoute, parseRange, rangeHeaders, storeTarget, unsatisfiableHeaders, wholeHeaders, type Kept, type Known } from "./offline-rules";
-import { PAGE_FILE, readOfflineList, type OfflineList } from "../offline/list";
+import { JOURNEYS_LIST_FILE, PAGE_FILE, readOfflineList, type OfflineList } from "../offline/list";
 import { fileType, listKey, OFFLINE_CACHE, readOfflineState, stateKey } from "../offline/state";
 
 declare const __SW_CODE_VERSION__: string;
@@ -38,10 +41,27 @@ type WorkerScope = {
 
 const worker = self as unknown as WorkerScope;
 const scope = worker.registration.scope;
-const names = cacheNames({ code: __SW_CODE_VERSION__, media: __SW_MEDIA_VERSION__ });
+let names = cacheNames({ code: __SW_CODE_VERSION__, media: __SW_MEDIA_VERSION__, journeysMedia: null });
+
+/** The address of the list of the journeys, whose `media` versions the journeys' media cache. */
+const journeysList = new URL(JOURNEYS_LIST_FILE, scope).href;
+/** Take the journeys' media version of a list of the journeys (parsed JSON): another one drops the media cached by the last. */
+async function readJourneysMedia(value: unknown): Promise<void> {
+  const next = cacheNames({ code: __SW_CODE_VERSION__, media: __SW_MEDIA_VERSION__, journeysMedia: journeysMediaOf(value) });
+  if (next.media === names.media) return;
+  const old = names.media;
+  names = next;
+  await caches.delete(old);
+}
+/** The version of the last copy of the list of the journeys, read as the worker starts (the media wait for it). */
+const mediaRead = (async () => {
+  const copy = await caches.match(journeysList, { cacheName: names["network-first"], ignoreVary: true });
+  if (copy) await readJourneysMedia(await copy.json().catch(() => null));
+})().catch(() => undefined);
 
 worker.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
+    await mediaRead;
     const current = Object.values(names);
     for (const name of await caches.keys()) if (staleCache(name, current)) await caches.delete(name);
     // What this worker read of the store when it was installed may be old by now (it waited while the page loaded a
@@ -95,9 +115,12 @@ worker.addEventListener("message", (event) => {
     event.ports?.[0]?.postMessage({ type: "activating" });
     event.waitUntil(worker.skipWaiting());
   }
-  // What the first page loaded before this worker served it.
-  if (data?.type === "keep" && Array.isArray(data.urls))
-    event.waitUntil(Promise.all(data.urls.filter((url): url is string => typeof url === "string").map(keep)));
+  // What the first page loaded before this worker served it (the list of the journeys first: the media it then
+  // keeps are of the version that list names).
+  if (data?.type === "keep" && Array.isArray(data.urls)) {
+    const urls = data.urls.filter((url): url is string => typeof url === "string");
+    event.waitUntil(keepJourneysList(urls).then(() => Promise.all(urls.map(keep))));
+  }
   // The page changed what 「オフラインで遊ぶ」 keeps (a journey complete, a new build, one removed): read it anew, and say
   // so on the port the page sent, if any (a worker of before 「オフラインで遊ぶ」 never answers: the page then knows that
   // the worker serving it does not open what is kept yet).
@@ -187,6 +210,11 @@ async function networkFirst(event: FetchEvent, request: Request, key: string, fa
     if (keepable(response)) {
       const copy = response.clone();
       event.waitUntil(caches.open(names["network-first"]).then((cache) => cache.put(key, copy)).catch(() => undefined));
+      // A newer list of the journeys may name another version of their media.
+      if (key === journeysList) {
+        const read = response.clone();
+        event.waitUntil(mediaRead.then(() => read.json()).then(readJourneysMedia).catch(() => undefined));
+      }
     }
     return response;
   } catch (error) {
@@ -197,6 +225,7 @@ async function networkFirst(event: FetchEvent, request: Request, key: string, fa
 }
 
 async function cacheFirst(event: FetchEvent, request: Request, key: string, rule: Exclude<CacheRule, "pass" | "network-first">): Promise<Response> {
+  if (rule === "media") await mediaRead;
   const cache = await caches.open(names[rule]);
   const kept = await cache.match(key, { ignoreVary: true });
   if (kept) return kept;
@@ -206,6 +235,21 @@ async function cacheFirst(event: FetchEvent, request: Request, key: string, rule
     event.waitUntil(cache.put(key, copy).catch(() => undefined));
   }
   return response;
+}
+
+/** Keep the first page's list of the journeys (from the browser's HTTP cache), as the network-first rule would, and take its media version. */
+async function keepJourneysList(urls: readonly string[]): Promise<void> {
+  const url = urls.find((item) => cacheKey({ url: item, method: "GET" }, scope) === journeysList);
+  if (url === undefined) return;
+  await mediaRead;
+  try {
+    const response = await fetch(url);
+    if (!keepable(response)) return;
+    await (await caches.open(names["network-first"])).put(journeysList, response.clone());
+    await readJourneysMedia(await response.json());
+  } catch {
+    // Offline or gone: the next start reads it.
+  }
 }
 
 /**
@@ -218,6 +262,7 @@ async function keep(url: string): Promise<void> {
   const target = storeTarget({ url, method: "GET" }, scope);
   if (target?.kind === "file" && (await kept)?.files.has(target.path)) return;
   const key = cacheKey({ url, method: "GET" }, scope);
+  if (rule === "media") await mediaRead;
   const cache = await caches.open(names[rule]);
   if (await cache.match(key, { ignoreVary: true })) return;
   try {

@@ -16,7 +16,7 @@
  * journey loads) against the build's files, and the licence notices.
  */
 // With their extensions: vite.config.ts imports this module (Vite's native config loader asks for them).
-import { listSha, OFFLINE_LIST_FILE, readOfflineList, UNLISTED_FILES, type OfflineFile } from "../src/offline/list.ts";
+import { listSha, OFFLINE_LIST_FILE, UNLISTED_FILES, type SiteListsRead } from "../src/offline/list.ts";
 import type { BuiltFile } from "./offline-list-build.ts";
 
 export interface DevOnlyMarker {
@@ -407,52 +407,51 @@ export function describeDebugOnTitle(folder: string, findings: readonly DebugOnT
 }
 
 /**
- * Problems of the build's list for 「オフラインで遊ぶ」 (src/offline/list.ts; `listText` is the content of
- * offline-files.json, or null when the build has none), for the person who ran the build: a device that keeps a
- * journey loads exactly the listed files and checks each one's size and hash, so the list must name every file of the
- * build once (all but the worker and the list itself) with the size and hash it has, name the page's entry script,
- * group exactly the journeys players can open (`playable`, in the catalog's order), and hold no file of a journey that
- * does not ship (`withheld`: served path → journey) nor of the sample journey.
+ * Problems of the build's lists for 「オフラインで遊ぶ」 (src/offline/list.ts; `lists`: as readSiteLists read them from the
+ * build, every journey's included), for the person who ran the build: a device that keeps a journey loads exactly the
+ * listed files and checks each one's size and hash, and the publishing script replaces what they name, so the lists
+ * must name every file of the build once (all but the worker and the engine's list) with the size and hash it has,
+ * name the page's entry script, group exactly the journeys players can open (`playable`, in the catalog's order), and
+ * hold no file of a journey that does not ship (`withheld`: served path → journey) nor of the sample journey.
  */
 export function checkOfflineList(input: {
   files: readonly BuiltFile[];
-  listText: string | null;
+  lists: SiteListsRead;
   indexHtml: string;
   playable: readonly string[];
   withheld?: ReadonlyMap<string, string>;
 }): string[] {
-  if (input.listText === null) return [`${OFFLINE_LIST_FILE} がありません。vite.config.ts の plugins に serviceWorkerPlugin があるかを確認してください（scripts/service-worker-build.ts が書き出します）。`];
-  let data: unknown;
-  try {
-    data = JSON.parse(input.listText);
-  } catch {
-    return [`${OFFLINE_LIST_FILE} を JSON として読めません。`];
+  const read = input.lists;
+  if (read.kind === "none") return [`${OFFLINE_LIST_FILE} がありません。vite.config.ts の plugins に serviceWorkerPlugin があるかを確認してください（scripts/service-worker-build.ts が書き出します）。`];
+  if (read.kind === "newer") return [`${OFFLINE_LIST_FILE} の形が、このソースの読める形より新しくなっています。`];
+  if (read.kind === "malformed") {
+    const { path, reason } = read.problem;
+    return [{
+      missing: `${path} がありません。`,
+      unreadable: `${path} の形が違います（ページとサービスワーカーが読める一覧ではありません）。`,
+      hash: `${path} の中身が、名前のハッシュと違います。`,
+      "other-engine": `${path} が、${OFFLINE_LIST_FILE} と別のビルドのものです。`,
+      twice: `一覧に同じファイルが2回あります: ${path}`,
+      join: `${OFFLINE_LIST_FILE} と旅行編ごとの一覧から、端末に入れる一覧を作れません（遊べる旅行編の一覧が足りません）。`,
+    }[reason]];
   }
-  const list = readOfflineList(data);
-  if (typeof list === "string") {
-    // The reader refuses a file listed twice: name it, as the likeliest fault of a list that is otherwise one.
-    const groups = (data as { shared?: unknown; journeys?: unknown } | null) ?? {};
-    const paths = [groups.shared, ...Object.values(typeof groups.journeys === "object" && groups.journeys !== null ? groups.journeys : {})]
-      .flatMap((group) => Array.isArray(group) ? group.map((file: unknown) => Array.isArray(file) ? file[0] : undefined) : []);
-    const twice = [...new Set(paths.filter((item, index) => typeof item === "string" && paths.indexOf(item) !== index))];
-    return [twice.length ? `${OFFLINE_LIST_FILE} に同じファイルが2回あります: ${twice.slice(0, 5).join("、")}`
-      : `${OFFLINE_LIST_FILE} の形が違います（ページとサービスワーカーが読める一覧ではありません）。`];
-  }
+  const { list, files } = read.lists;
   const problems: string[] = [];
   const built = new Map(input.files.map((file) => [file.path, file]));
-  const groups: [string, OfflineFile[]][] = [["共通", list.shared], ...Object.entries(list.journeys)];
   const listed = new Set<string>();
-  for (const [group, files] of groups) for (const [path, bytes, sha] of files) {
+  for (const [path, bytes, sha] of files) {
     listed.add(path);
     const file = built.get(path);
-    if (!file) problems.push(`${path}（${group}）がビルドにありません。`);
-    else if (file.bytes !== bytes || listSha(file.sha256) !== sha) problems.push(`${path}（${group}）の大きさかハッシュが、ビルドのファイルと違います。`);
+    if (!file) problems.push(`${path} がビルドにありません。`);
+    else if (file.bytes !== bytes || listSha(file.sha256) !== sha) problems.push(`${path} の大きさかハッシュが、ビルドのファイルと違います。`);
+  }
+  for (const path of [...list.shared, ...Object.values(list.journeys).flat()].map(([path]) => path)) {
     const journeyId = input.withheld?.get(path);
     if (journeyId !== undefined) problems.push(`${path} は、まだ遊べない旅行編（${journeyId}）の配信ファイルです。`);
-    if (path.includes(SAMPLE_JOURNEY)) problems.push(`${path} は、見本の旅行編（${SAMPLE_JOURNEY}）のファイルです。`);
   }
+  for (const path of listed) if (path.includes(SAMPLE_JOURNEY)) problems.push(`${path} は、見本の旅行編（${SAMPLE_JOURNEY}）のファイルです。`);
   for (const file of input.files)
-    if (!listed.has(file.path) && !UNLISTED_FILES.includes(file.path)) problems.push(`${file.path} がどの組にも入っていません。`);
+    if (!listed.has(file.path) && !UNLISTED_FILES.includes(file.path)) problems.push(`${file.path} がどの一覧にも入っていません。`);
   for (const file of UNLISTED_FILES) if (listed.has(file)) problems.push(`${file} は一覧に入れないファイルです。`);
   let entry: string | undefined;
   try {
@@ -473,7 +472,7 @@ export function describeOfflineList(folder: string, problems: readonly string[])
     `本番ビルド（${folder}）の、端末に入れるファイルの一覧（${OFFLINE_LIST_FILE}。「オフラインで遊ぶ」が読みます）に問題があります。`,
     ...shown.map((problem) => `- ${problem}`),
     ...(problems.length > shown.length ? [`- ほか ${problems.length - shown.length} 件`] : []),
-    "一覧は vite build の最後に scripts/service-worker-build.ts が、ビルドの全ファイルと src/content/generated/journey-files.json から作ります。",
+    "一覧（本体の分と、旅行編ごとの journeys/<旅行編>/offline-<ハッシュ>.json）は vite build の最後に scripts/service-worker-build.ts が、ビルドの全ファイルと src/content/generated/journey-files.json から作ります。",
     "ビルドの後で dist/ のファイルを変えていないか、vite build の前に npm run content:build を実行したかを確認してください。",
   ].join("\n");
 }

@@ -5,12 +5,12 @@ import { Writable } from "node:stream";
 import { setTimeout as sleep } from "node:timers/promises";
 import { Client, FTPError } from "basic-ftp";
 import { errorText } from "./cli-error.ts";
-import { builtFile, type BuiltFile } from "./offline-list-build.ts";
+import { builtFile, sha256Hex, type BuiltFile } from "./offline-list-build.ts";
 import {
   describePlan, EXPECTED_TYPES, megabytes, ownServerSettings, PUBLISH_SETTINGS_FILE, publishPlan, publishRelease, publishSettings, SERVER_SETTINGS_FILE,
   typeSamples, type PublishPlan, type PublishSettings,
 } from "./site-publish.ts";
-import { OFFLINE_LIST_FILE, readOfflineList, type OfflineList } from "../src/offline/list.ts";
+import { OFFLINE_LIST_FILE, readEngineList, readSiteLists, type ListProblem, type SiteLists } from "../src/offline/list.ts";
 
 // npm run site:publish [-- --dry-run] [-- --no-build] [-- --all]
 // Builds the game (npm run build, with a new DREAMSCAPE_RELEASE) and uploads it to the rental server by FTPS: only the
@@ -18,7 +18,7 @@ import { OFFLINE_LIST_FILE, readOfflineList, type OfflineList } from "../src/off
 // build no longer has. The settings are in site-publish.env (site-publish.example.env). The rules: scripts/site-publish.ts.
 //   --dry-run   reads the server's build and prints what a publish of the present dist/ would do; changes nothing
 //   --no-build  uploads the present dist/ (from an earlier site:publish that stopped while uploading)
-//   --all       uploads every file, whatever the server's list says (when files on the server were changed by hand)
+//   --all       uploads every file, whatever the server's lists say (when files on the server were changed by hand)
 
 const root = process.cwd();
 const DIST = path.join(root, "dist");
@@ -106,8 +106,8 @@ class Session {
 /** The server's path of a file of the build. */
 const remotePath = (settings: PublishSettings, relative: string) => path.posix.join(settings.directory, relative);
 
-/** A text file of the server's folder (undefined when it has none). */
-function serverText(session: Session, settings: PublishSettings, relative: string, what: string): Promise<string | undefined> {
+/** A file of the server's folder (undefined when it has none). */
+function serverBytes(session: Session, settings: PublishSettings, relative: string, what: string): Promise<Buffer | undefined> {
   return session.run(what, async (client) => {
     const chunks: Buffer[] = [];
     const sink = new Writable({ write(chunk: Buffer, _encoding, done) { chunks.push(chunk); done(); } });
@@ -117,34 +117,54 @@ function serverText(session: Session, settings: PublishSettings, relative: strin
       if (error instanceof FTPError && error.code === 550) return undefined;
       throw error;
     }
-    return Buffer.concat(chunks).toString("utf8");
+    return Buffer.concat(chunks);
   });
 }
 
-/** The list of the build on the server (undefined when it has none). Stops when the server's list cannot be read as one. */
-async function serverList(session: Session, settings: PublishSettings): Promise<OfflineList | undefined> {
-  const text = await serverText(session, settings, OFFLINE_LIST_FILE, "公開中の版の一覧を読むこと");
-  if (text === undefined) return undefined;
-  let value: unknown;
-  try {
-    value = JSON.parse(text);
-  } catch {
-    value = undefined;
-  }
-  const list = readOfflineList(value);
-  if (typeof list === "string")
-    throw new Error(`サーバーの ${OFFLINE_LIST_FILE} を一覧として読めません（${list === "newer" ? "このソースより新しい形" : "壊れている"}）。` +
-      "全部を上げ直すときは --all を付けてください。");
-  return list;
+/** A text file of the server's folder (undefined when it has none). */
+async function serverText(session: Session, settings: PublishSettings, relative: string, what: string): Promise<string | undefined> {
+  return (await serverBytes(session, settings, relative, what))?.toString("utf8");
 }
 
-/** The list of the present dist/ (undefined without a build). */
-function builtList(): OfflineList | undefined {
-  const file = path.join(DIST, OFFLINE_LIST_FILE);
-  if (!existsSync(file)) return undefined;
-  const list = readOfflineList(JSON.parse(readFileSync(file, "utf8")));
-  if (typeof list === "string") throw new Error(`dist/${OFFLINE_LIST_FILE} を読めません。npm run site:publish でビルドからやり直してください。`);
-  return list;
+/** What a list problem (src/offline/list.ts ListProblem) means, for the person. */
+function listProblemText({ path: file, reason }: ListProblem): string {
+  return {
+    missing: `${file} がありません`,
+    unreadable: `${file} を一覧として読めません`,
+    hash: `${file} の中身が名前のハッシュと違います`,
+    "other-engine": `${file} が ${OFFLINE_LIST_FILE} と別の公開のものです`,
+    twice: `一覧に同じファイルが2回あります（${file}）`,
+    join: `${OFFLINE_LIST_FILE} と旅行編ごとの一覧が合いません`,
+  }[reason];
+}
+
+/**
+ * The lists of the build on the server (undefined when it has none): the engine's and every journey's (src/offline/list.ts
+ * readSiteLists), so that every file of the build is known. Stops when they cannot be read as one.
+ */
+async function serverLists(session: Session, settings: PublishSettings): Promise<SiteLists | undefined> {
+  const read = await readSiteLists({
+    read: async (file) => {
+      const bytes = await serverBytes(session, settings, file, `公開中の版の一覧（${file}）を読むこと`);
+      return bytes === undefined ? undefined : new Uint8Array(bytes);
+    },
+    digest: sha256Hex,
+  }, { all: true, mixed: true });
+  if (read.kind === "none") return undefined;
+  if (read.kind === "lists") return read.lists;
+  throw new Error(`サーバーの版の一覧を読めません（${read.kind === "newer" ? `${OFFLINE_LIST_FILE} がこのソースより新しい形` : listProblemText(read.problem)}）。` +
+    "全部を上げ直すときは --all を付けてください。");
+}
+
+/** The lists of the present dist/ (undefined without a build). */
+async function builtLists(): Promise<SiteLists | undefined> {
+  const read = await readSiteLists({
+    read: async (file) => (existsSync(path.join(DIST, file)) ? new Uint8Array(readFileSync(path.join(DIST, file))) : undefined),
+    digest: sha256Hex,
+  }, { all: true });
+  if (read.kind === "none") return undefined;
+  if (read.kind === "lists") return read.lists;
+  throw new Error(`dist/ の版の一覧を読めません（${read.kind === "newer" ? "新しい形" : listProblemText(read.problem)}）。npm run site:publish でビルドからやり直してください。`);
 }
 
 function build(release: number): void {
@@ -190,14 +210,14 @@ async function upload(session: Session, settings: PublishSettings, plan: Publish
  * Asks the published site, as a browser would, for the new list and one file of each kind: whether the address answers
  * over HTTPS with this build, and with the types the game needs. Prints what to fix; the publish itself is done.
  */
-async function checkSite(siteUrl: string, list: OfflineList, paths: readonly string[]): Promise<void> {
+async function checkSite(siteUrl: string, lists: SiteLists, paths: readonly string[]): Promise<void> {
   console.log(`\n公開したサイト（${siteUrl}）を確かめます…`);
   const problems: string[] = [];
   try {
-    const response = await fetch(new URL(`${OFFLINE_LIST_FILE}?publish-check=${list.build}`, siteUrl), { cache: "no-store" });
-    const answer = response.ok ? readOfflineList(await response.json()) : undefined;
+    const response = await fetch(new URL(`${OFFLINE_LIST_FILE}?publish-check=${lists.list.build}`, siteUrl), { cache: "no-store" });
+    const answer = response.ok ? readEngineList(await response.json()) : undefined;
     if (!response.ok) problems.push(`${OFFLINE_LIST_FILE} が開けません（${response.status}）。SITE_URL と SITE_FTP_DIR が同じ場所か確かめてください。`);
-    else if (typeof answer === "string" || answer?.build !== list.build)
+    else if (typeof answer === "string" || answer?.build !== lists.engine)
       problems.push(`サイトが今上げた版を返していません（${OFFLINE_LIST_FILE} が前のまま）。サーバーのキャッシュなら少し待って開き直してください。`);
     for (const sample of typeSamples(paths)) {
       const extension = Object.keys(EXPECTED_TYPES).find((kind) => sample.endsWith(kind))!;
@@ -224,17 +244,18 @@ async function main(): Promise<void> {
   const session = new Session(settings);
   try {
     console.log(`サーバー（${settings.host}）の ${settings.directory} を確かめます…`);
-    const server = await serverList(session, settings);
-    const serverRelease = server?.release ?? 0;
-    console.log(server ? `公開中の版: 公開の番号 ${server.release}` : "公開中の版はありません（はじめての公開。すべてのファイルを上げます）。");
+    const server = await serverLists(session, settings);
+    const serverRelease = server?.list.release ?? 0;
+    console.log(server ? `公開中の版: 公開の番号 ${serverRelease}` : "公開中の版はありません（はじめての公開。すべてのファイルを上げます）。");
     if (!dryRun && !args.includes("--no-build")) {
       session.close(); // The build takes minutes; a new connection follows it.
       build(publishRelease(new Date(), serverRelease));
     }
-    const list = builtList();
-    if (!list) throw new Error("dist/ にビルドがありません。--dry-run と --no-build を外して実行すると、ビルドしてから上げます。");
-    if (!dryRun && list.release <= serverRelease)
-      throw new Error(`dist/ の公開の番号（${list.release}）が、公開中の版の番号（${serverRelease}）より大きくありません。--no-build を外して、ビルドからやり直してください。`);
+    const lists = await builtLists();
+    if (!lists) throw new Error("dist/ にビルドがありません。--dry-run と --no-build を外して実行すると、ビルドしてから上げます。");
+    const release = lists.list.release;
+    if (!dryRun && release <= serverRelease)
+      throw new Error(`dist/ の公開の番号（${release}）が、公開中の版の番号（${serverRelease}）より大きくありません。--no-build を外して、ビルドからやり直してください。`);
     const built = builtFiles(DIST);
     const plan = publishPlan(built, server, args.includes("--all"));
     console.log(`\n${describePlan(plan)}`);
@@ -243,8 +264,8 @@ async function main(): Promise<void> {
       return;
     }
     await upload(session, settings, plan);
-    console.log(`\n公開しました（公開の番号 ${list.release}）。`);
-    if (settings.siteUrl) await checkSite(settings.siteUrl, list, built.map((file) => file.path));
+    console.log(`\n公開しました（公開の番号 ${release}）。`);
+    if (settings.siteUrl) await checkSite(settings.siteUrl, lists, built.map((file) => file.path));
   } finally {
     session.close();
   }

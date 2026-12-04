@@ -6,7 +6,10 @@ import {
   type Locator, type Page,
 } from "./helpers";
 import { titleImageFile } from "../../src/content/code-images";
-import { listSha, readOfflineList, type OfflineFile, type OfflineList } from "../../src/offline/list";
+import {
+  joinOfflineLists, JOURNEYS_LIST_FILE, journeyListPath, listSha, readEngineList, readIndexOffline, readJourneyList, type EngineList, type JourneyList,
+  type OfflineFile, type OfflineList,
+} from "../../src/offline/list";
 import { formatOfflineSize } from "../../src/offline/sizes";
 import { OFFLINE_CACHE, offlineKey, stateKey } from "../../src/offline/state";
 
@@ -35,18 +38,76 @@ const test = base.extend<{ server: DistServer }>({
 const MILANO = "milano";
 const INDIA = "golden_triangle";
 
-/** The list of the build under test, read when a test runs (the tier's own server builds dist/ before the tests). */
-function builtList(): OfflineList {
-  const list = readOfflineList(JSON.parse(readFileSync("dist/offline-files.json", "utf8")));
-  if (typeof list === "string") throw new Error(`dist/offline-files.json is not a list the page reads (${list})`);
+const sha16 = (data: Buffer | string) => listSha(createHash("sha256").update(data).digest("hex"));
+const byPath = (left: OfflineFile, right: OfflineFile) => (left[0] < right[0] ? -1 : left[0] > right[0] ? 1 : 0);
+/** The build under test's lists (編パック計画の段階2d): the engine's, the list of the journeys and each playable journey's. */
+function builtParts(): { engine: EngineList; index: Record<string, unknown>; journeys: Record<string, JourneyList> } {
+  const engine = readEngineList(JSON.parse(readFileSync("dist/offline-files.json", "utf8")));
+  if (typeof engine === "string" || engine.schemaVersion !== 2) throw new Error("dist/offline-files.json is not an engine's list");
+  const index = JSON.parse(readFileSync(`dist/${JOURNEYS_LIST_FILE}`, "utf8")) as Record<string, unknown>;
+  const offline = readIndexOffline(index);
+  if (offline === "malformed") throw new Error(`dist/${JOURNEYS_LIST_FILE} names no lists`);
+  const journeys = Object.fromEntries(offline.playable.map((journeyId) => {
+    const list = readJourneyList(JSON.parse(readFileSync(`dist/${journeyListPath(journeyId, offline.lists[journeyId])}`, "utf8")));
+    if (typeof list === "string") throw new Error(`${journeyId}'s list is not one`);
+    return [journeyId, list];
+  }));
+  return { engine, index, journeys };
+}
+/** The whole list a page joins of the parts (`indexText`: the list of the journeys as served). */
+function joined(engine: EngineList, indexText: string, journeys: Record<string, JourneyList>): OfflineList {
+  const offline = readIndexOffline(JSON.parse(indexText));
+  if (offline === "malformed") throw new Error("the list of the journeys names no lists");
+  const list = joinOfflineLists(engine, { file: [JOURNEYS_LIST_FILE, Buffer.byteLength(indexText), sha16(indexText)], offline }, journeys);
+  if (list === "malformed") throw new Error("the lists do not join");
   return list;
+}
+/** The whole list of the build under test, read when a test runs (the tier's own server builds dist/ before the tests). */
+function builtList(): OfflineList {
+  const { engine, journeys } = builtParts();
+  return joined(engine, readFileSync(`dist/${JOURNEYS_LIST_FILE}`, "utf8"), journeys);
+}
+/** The page's asks for the site's list: the engine's, the list of the journeys and the lists of the playable journeys it names (`index`: as served). */
+function listAsks(index: unknown = JSON.parse(readFileSync(`dist/${JOURNEYS_LIST_FILE}`, "utf8"))): DistRequest[] {
+  const offline = readIndexOffline(index);
+  if (offline === "malformed") throw new Error("the list of the journeys names no lists");
+  const lists = Object.entries(offline.lists).filter(([journeyId]) => offline.playable.includes(journeyId)).map(([journeyId, file]) => journeyListPath(journeyId, file));
+  return ["offline-files.json", JOURNEYS_LIST_FILE, ...lists].map((path) => ({ path, search: "?dreamscape-offline=list", range: null }));
+}
+/**
+ * Serve a deploy's lists as a build writes them: the build under test's, each listed file through `swap`, `added`
+ * among the engine's files, its page's entry script `entry`, a higher release. The engine's build is another when its
+ * files change; a journey whose files change has its list under its new name, which the list of the journeys names.
+ * Returns the whole list the page joins of them, and the list of the journeys as served.
+ */
+function serveDeploy(server: DistServer, { swap, added = [], entry }: { swap: (file: OfflineFile) => OfflineFile; added?: OfflineFile[]; entry?: string }) {
+  const parts = builtParts();
+  const release = (parts.index.release as number) + 1;
+  const files = [...parts.engine.files.map(swap), ...added].sort(byPath);
+  const engine: EngineList = {
+    ...parts.engine, release, entry: entry ?? parts.engine.entry, files,
+    build: JSON.stringify(files) === JSON.stringify(parts.engine.files) ? parts.engine.build : "0123456789abcdef",
+  };
+  const offline = { ...(parts.index.offline as Record<string, string>) };
+  const journeys: Record<string, JourneyList> = {};
+  for (const [journeyId, list] of Object.entries(parts.journeys)) {
+    journeys[journeyId] = { schemaVersion: 1, files: list.files.map(swap), shared: list.shared.map(swap) };
+    const text = `${JSON.stringify(journeys[journeyId])}\n`;
+    if (JSON.stringify(journeys[journeyId]) === JSON.stringify(list)) continue;
+    offline[journeyId] = `offline-${sha16(text)}.json`;
+    server.replace(journeyListPath(journeyId, offline[journeyId]), text, "application/json");
+  }
+  const index = { ...parts.index, release, engine: engine.build, offline };
+  const indexText = `${JSON.stringify(index)}\n`;
+  server.replace(JOURNEYS_LIST_FILE, indexText, "application/json");
+  server.replace("offline-files.json", JSON.stringify(engine), "application/json");
+  return { newer: joined(engine, indexText, journeys), index };
 }
 const bytes = (files: readonly OfflineFile[]) => files.reduce((sum, [, size]) => sum + size, 0);
 const nameOf = (journeyId: string) => journeyCatalog().journeys.find((journey) => journey.id === journeyId)!.nameJa;
 /** What the server was asked for 「オフラインで遊ぶ」: the list, and the files a device keeps (`downloads`: only those). */
 const offlineAsks = (server: DistServer) => server.requests.filter((request) => request.search.includes("dreamscape-offline=") || request.path === "offline-files.json");
 const downloads = (server: DistServer) => server.requests.filter(isDownload);
-const LIST_ASK: DistRequest = { path: "offline-files.json", search: "?dreamscape-offline=list", range: null };
 /** A photo of Milano's own that the title does not show (a test serves other bytes for it). */
 function milanoPhoto(list: OfflineList): OfflineFile {
   const shown = journeyCatalog().journeys.flatMap((journey) => journey.titleArt ? [journey.titleArt.imagePath, titleImageFile(journey.id)] : []);
@@ -106,7 +167,6 @@ async function expectNoCopies(page: Page) {
  * the build under test).
  */
 function deployNewer(page: Page, server: DistServer, list: OfflineList, { code = false } = {}) {
-  const sha = (data: Buffer) => listSha(createHash("sha256").update(data).digest("hex"));
   const entry = code ? "assets/index-testnewer.js" : list.entry;
   const script = Buffer.from(`import "./${list.entry.split("/").at(-1)}";\n`);
   const page0 = readFileSync("dist/index.html", "utf8");
@@ -114,19 +174,16 @@ function deployNewer(page: Page, server: DistServer, list: OfflineList, { code =
   const html = Buffer.from(page0.replace(`src="./${list.entry}"`, `src="./${entry}"`).replace("</head>", '<meta name="dreamscape-test-build" content="newer" /></head>'));
   const photo = milanoPhoto(list);
   const picture = Buffer.from(`a newer picture of ${photo[0]}`);
-  const changed: OfflineFile[] = [["index.html", html.byteLength, sha(html)], [photo[0], picture.byteLength, sha(picture)]];
-  const swap = (files: OfflineFile[]) => files.map((file) => changed.find(([path]) => path === file[0]) ?? file);
-  const added: OfflineFile[] = code ? [[entry, script.byteLength, sha(script)]] : [];
-  const newer: OfflineList = {
-    ...list, build: "0123456789abcdef", release: list.release + 1, entry,
-    shared: [...swap(list.shared), ...added].sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0)),
-    journeys: { ...list.journeys, [MILANO]: swap(list.journeys[MILANO]) },
-  };
-  server.replace("offline-files.json", JSON.stringify(newer), "application/json");
+  const swapped: OfflineFile[] = [["index.html", html.byteLength, sha16(html)], [photo[0], picture.byteLength, sha16(picture)]];
+  const added: OfflineFile[] = code ? [[entry, script.byteLength, sha16(script)]] : [];
+  const { newer, index } = serveDeploy(server, { swap: (file) => swapped.find(([path]) => path === file[0]) ?? file, added, entry });
   for (const path of ["", "index.html"]) server.replace(path, html, "text/html");
   server.replace(photo[0], picture, "image/webp");
   if (code) server.replace(entry, script, "text/javascript");
-  return { newer, changed, photo, picture, mark: page.locator('meta[name="dreamscape-test-build"]') };
+  // What a device that keeps Milano lacks of the newer build: the files it changed, the list of the journeys among them.
+  const before = new Set([...list.shared, ...list.journeys[MILANO]].map((file) => file.join("\0")));
+  const changed = [...newer.shared, ...newer.journeys[MILANO]].filter((file) => !before.has(file.join("\0")));
+  return { newer, index, changed, photo, picture, mark: page.locator('meta[name="dreamscape-test-build"]') };
 }
 
 // A stand-in for the two font hosts (cut off in every other test): a stylesheet that names three font files.
@@ -163,6 +220,34 @@ test("nothing is loaded for 「オフラインで遊ぶ」 until the player asks
   expect(server.requests.some((request) => request.path === list.entry), "the log holds the page's own files").toBe(true);
 });
 
+// 編パック計画の段階2d: a journey published alone changes the list of the journeys (its `media`) and not the worker.
+test("the worker caches the journeys' pictures by the version the list of the journeys names: a new version there has them fetched anew, with the same worker", { tag: tier.prod }, async ({ page, server }) => {
+  const media = (JSON.parse(readFileSync(`dist/${JOURNEYS_LIST_FILE}`, "utf8")) as { media: string }).media;
+  expect(media).toMatch(/^[0-9a-f]{16}$/u);
+  const mediaCaches = () => page.evaluate(async () => (await caches.keys()).filter((name) => name.startsWith("dreamscape-media-")));
+  const photo = milanoPhoto(builtList())[0];
+  const seen = () => page.evaluate(async (path) => (await (await fetch(`./${path}`)).arrayBuffer()).byteLength, photo);
+  await openTitle(page);
+  // The first page's copies are kept by the version of the list of the journeys it loaded.
+  await expect.poll(mediaCaches, { timeout: 30_000 }).toEqual([expect.stringMatching(new RegExp(`^dreamscape-media-[0-9a-f]{16}-${media}$`, "u"))]);
+  const [first] = await mediaCaches();
+  const size = await seen();
+  // New bytes under the same address: the cache answers as long as the version is the same.
+  const picture = Buffer.from(`a picture published with its journey alone: ${photo}`);
+  server.replace(photo, picture, "image/webp");
+  await page.reload();
+  await expect(ops.startButton(page)).toBeVisible();
+  expect(await seen()).toBe(size);
+  // The journey's publish: the list of the journeys names another version of their media. The worker reads it as the
+  // page loads it, drops the media it cached and fetches them anew.
+  const index = JSON.parse(readFileSync(`dist/${JOURNEYS_LIST_FILE}`, "utf8")) as Record<string, unknown>;
+  server.replace(JOURNEYS_LIST_FILE, JSON.stringify({ ...index, media: "fedcba9876543210" }), "application/json");
+  await page.reload();
+  await expect(ops.startButton(page)).toBeVisible();
+  await expect.poll(mediaCaches, { timeout: 30_000 }).toEqual([first.replace(media, "fedcba9876543210")]);
+  expect(await seen()).toBe(picture.byteLength);
+});
+
 test("Milano kept from the title plays with the server stopped: the page, the pictures, a part of a tune, the fonts, the licence list and a dialog loaded later", { tag: tier.prod }, async ({ page, context, server }) => {
   test.setTimeout(240_000);
   const list = builtList();
@@ -179,7 +264,7 @@ test("Milano kept from the title plays with the server stopped: the page, the pi
   const dialog = await ops.openOfflinePlay(page, "title");
   const row = ops.offlineRow(page, MILANO);
   await expect(row).toContainText(`この端末には入っていません。入れると${size}です。`);
-  expect(offlineAsks(server)).toEqual([LIST_ASK]);
+  expect(offlineAsks(server)).toEqual(listAsks());
   expect(await readOfflineStore(page)).toBeNull();
   // The confirmation says the size before anything loads; 「やめる」 loads nothing and gives the focus back.
   const keep = row.getByRole("button", { name: "この端末に入れる", exact: true });
@@ -282,7 +367,7 @@ test("without a network the title opens a journey the device keeps, and index.ht
   // With a network a start opens the remembered journey, as before.
   const settled = async () => {
     // The start's look at the site's list is over before the network goes (it would fail as a lost connection).
-    await expect.poll(() => offlineAsks(server), { timeout: 30_000 }).toEqual([LIST_ASK]);
+    await expect.poll(() => offlineAsks(server), { timeout: 30_000 }).toEqual(listAsks());
     await expect(page.getByTestId("offline-title-status")).toHaveText(`この端末に入っています：${nameOf(MILANO)}`);
   };
   server.requests.length = 0;
@@ -430,7 +515,7 @@ test("a run stopped with 「止める」 keeps what it loaded, loads nothing by 
   server.requests.length = 0;
   await page.reload();
   await expect(ops.startButton(page)).toBeVisible();
-  await expect.poll(() => offlineAsks(server), { timeout: 30_000 }).toEqual([LIST_ASK]);
+  await expect.poll(() => offlineAsks(server), { timeout: 30_000 }).toEqual(listAsks());
   await page.waitForTimeout(3_000);
   expect(downloads(server)).toEqual([]);
   // The title says so without the dialog: the way in carries a mark.
@@ -443,10 +528,9 @@ test("a run stopped with 「止める」 keeps what it loaded, loads nothing by 
   const kept = new Set((await readOfflineStore(page))!.keys);
   const old = list.journeys[MILANO].concat(list.shared).find(([path, , hash]) => path.endsWith(".mp3") && kept.has(offlineKey(server.url, path, hash)))!;
   const tune = Buffer.from(`a newer tune at ${old[0]}`);
-  const changed: OfflineFile = [old[0], tune.byteLength, listSha(createHash("sha256").update(tune).digest("hex"))];
-  const swap = (group: OfflineFile[]) => group.map((file) => (file[0] === old[0] ? changed : file));
-  const newer: OfflineList = { ...list, build: "fedcba9876543210", release: list.release + 1, shared: swap(list.shared), journeys: { ...list.journeys, [MILANO]: swap(list.journeys[MILANO]) } };
-  server.replace("offline-files.json", JSON.stringify(newer), "application/json");
+  const changed: OfflineFile = [old[0], tune.byteLength, sha16(tune)];
+  const { newer } = serveDeploy(server, { swap: (file) => (file[0] === old[0] ? changed : file) });
+  expect(newer.build).not.toBe(list.build);
   server.replace(old[0], tune, "audio/mpeg");
   const heard = () => page.evaluate(async (path) => (await (await fetch(`./${path}`)).arrayBuffer()).byteLength, old[0]);
   expect(await heard(), "before the page starts anew, the copy on the device answers").toBe(old[1]);
@@ -467,13 +551,13 @@ test("a run stopped with 「止める」 keeps what it loaded, loads nothing by 
   const whole = [...newer.shared, ...newer.journeys[MILANO]];
   expectStored((await readOfflineStore(page))!.keys, server.url, whole);
   expect((await readOfflineStore(page))!.state?.installed?.build).toBe(newer.build);
-  // Only what was missing is loaded: no file twice, but the two at most that were on their way at the stop and the
-  // one whose bytes the deploy changed.
+  // Only what was missing is loaded: no file twice, but the two at most that were on their way at the stop and those
+  // whose bytes the deploy changed (the tune, and the list of the journeys, which names the journeys' new lists).
   const rest = downloads(server).map((request) => request.path);
   expect(rest.length).toBeGreaterThan(0);
   expect([new Set(first).size, new Set(rest).size]).toEqual([first.length, rest.length]);
-  // (That one comes from the network or from the worker's cache, where the page's own request for it just put it.)
-  expect(rest.filter((path) => first.includes(path) && path !== old[0]).length).toBeLessThanOrEqual(2);
+  // (The tune comes from the network or from the worker's cache, where the page's own request for it just put it.)
+  expect(rest.filter((path) => first.includes(path) && path !== old[0] && path !== JOURNEYS_LIST_FILE).length).toBeLessThanOrEqual(2);
 });
 
 test("a connection lost while a journey loads stops the run with a word, and it continues by itself in the same page once the connection is back", { tag: tier.prod }, async ({ page, context, server }) => {
@@ -529,13 +613,13 @@ test("after a deploy a kept journey loads only the changed files by itself, and 
   await ops.closeDialog(dialog);
 
   // The deploy: the page with a mark in it and one of Milano's photos with new bytes.
-  const { newer, changed, photo, picture, mark } = deployNewer(page, server, list);
+  const { newer, index, changed, photo, picture, mark } = deployNewer(page, server, list);
   server.requests.length = 0;
 
   // The next start opens the kept build from the store: the old page, though the server now has the new one (the
   // browser may still ask the server for the page when it has to start the worker first; that answer is not used).
-  // Then the page looks at the list and loads the two changed files. The switch is one write: the newer build is
-  // installed, the old one stays for this page.
+  // Then the page looks at the lists and loads the changed files (the page, the photo, the list of the journeys). The
+  // switch is one write: the newer build is installed, the old one stays for this page.
   expect((await page.reload())?.fromServiceWorker()).toBe(true);
   await expect(ops.startButton(page)).toBeVisible();
   await expect(mark).toHaveCount(0);
@@ -543,7 +627,9 @@ test("after a deploy a kept journey loads only the changed files by itself, and 
   expect((await readOfflineStore(page))!.state).toMatchObject({
     installed: { build: newer.build, release: newer.release, journeys: [MILANO] }, previous: { build: list.build, journeys: [MILANO] }, target: null, pin: true,
   });
-  expect(downloads(server)).toEqual(changed.map(([path, , hash]) => ({ path, search: `?dreamscape-offline=${hash}`, range: null })));
+  expect(changed.map(([path]) => path).sort()).toEqual(["index.html", JOURNEYS_LIST_FILE, photo[0]].sort());
+  expect(downloads(server).sort((left, right) => (left.path < right.path ? -1 : 1)))
+    .toEqual(changed.sort(byPath).map(([path, , hash]) => ({ path, search: `?dreamscape-offline=${hash}`, range: null })));
   // The dialog says so (the result of a run that went by itself, shown once).
   await ops.openOfflinePlay(page, "title");
   await expect(ops.offlinePlay(page).getByRole("status").filter({ hasText: "新しい版" })).toHaveText("新しい版の分を入れ終えました。");
@@ -556,7 +642,7 @@ test("after a deploy a kept journey loads only the changed files by itself, and 
   await expect(ops.startButton(page)).toBeVisible();
   await expect(mark).toHaveCount(1);
   expect(await page.evaluate(async (path) => (await fetch(`./${path}`)).text(), photo[0])).toBe(picture.toString());
-  await expect.poll(() => offlineAsks(server), { timeout: 30_000 }).toEqual([LIST_ASK]);
+  await expect.poll(() => offlineAsks(server), { timeout: 30_000 }).toEqual(listAsks(index));
   await page.waitForTimeout(2_000);
   expect(downloads(server)).toEqual([]);
 });
@@ -783,7 +869,7 @@ test("after a deploy with a new worker, its page's first start sees the takeover
   // Six devices in turn, each with the build under test's worker before the deploy (the takeover stays pending only on
   // some starts, about one in five here without the fix; together they mostly reach it).
   for (let device = 1; device <= 6; device += 1) {
-    for (const path of ["", "index.html", "offline-files.json", photo, newerEntry, "sw.js"]) server.restore(path);
+    for (const path of ["", "index.html", "offline-files.json", JOURNEYS_LIST_FILE, photo, newerEntry, "sw.js"]) server.restore(path);
     const context = await browser.newContext({ baseURL: server.url, viewport: { width: 390, height: 844 } });
     await context.route((url) => url.origin !== origin, (route) => route.abort("blockedbyclient"));
     const page = await context.newPage();
@@ -821,7 +907,7 @@ test("a site that has no list any more: starts stop opening the kept build (it o
   await ops.keepJourney(page, MILANO);
   await ops.waitKept(page, MILANO);
   await ops.closeDialog(dialog);
-  const listAsks = () => server.requests.filter((request) => request.path === "offline-files.json");
+  const engineAsks = () => server.requests.filter((request) => request.path === "offline-files.json");
   const state = async () => (await readOfflineStore(page))?.state;
 
   // The site's page gets a mark (the kept one has none), and the site drops its list: the way of keeping files has
@@ -836,7 +922,7 @@ test("a site that has no list any more: starts stop opening the kept build (it o
   await expect(ops.startButton(page)).toBeVisible();
   await expect(mark).toHaveCount(0);
   await expect.poll(async () => (await state())?.pin, { timeout: 30_000 }).toBe(false);
-  expect(listAsks()).toHaveLength(2);
+  expect(engineAsks()).toHaveLength(2);
   expect(await state()).toMatchObject({ installed: { build: list.build, journeys: [MILANO] }, target: null });
 
   // From the next start the page is the site's; without a network, the kept build opens (and plays).

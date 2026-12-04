@@ -689,7 +689,7 @@ describe("the site's list", () => {
     expect(w.requests).toEqual([`${scope}offline-files.json?dreamscape-offline=list`]);
     w.state.answer = () => new Response("not found", { status: 404 });
     expect(await fetchList(w.env, scope)).toEqual({ kind: "gone" });
-    w.state.answer = () => new Response(JSON.stringify({ ...c.list, schemaVersion: 2 }));
+    w.state.answer = () => new Response(JSON.stringify({ ...c.list, schemaVersion: 3 }));
     expect(await fetchList(w.env, scope)).toEqual({ kind: "gone" });
     w.state.answer = () => new Response("<html>sign in</html>");
     expect(await fetchList(w.env, scope)).toEqual({ kind: "unknown" });
@@ -697,6 +697,62 @@ describe("the site's list", () => {
     expect(await fetchList(w.env, scope)).toEqual({ kind: "unknown" });
     w.state.answer = () => { throw new TypeError("Failed to fetch"); };
     expect(await fetchList(w.env, scope)).toEqual({ kind: "offline" });
+  });
+
+  // 編パック計画の段階2d: the engine's list, the list of the journeys and the playable journeys' lists, joined.
+  it("joins the site's parts into the whole list, and waits when they do not go together", async () => {
+    const c = site("c", 5);
+    const engine = { schemaVersion: 2, build: c.list.build, release: 5, entry: c.list.entry, files: c.list.shared };
+    const journeyList = (journeyId: string) => `${JSON.stringify({ schemaVersion: 1, files: c.list.journeys[journeyId], shared: [] })}\n`;
+    const listName = (content: string) => `offline-${listSha(digest(text(content)))}.json`;
+    const parts = (change: { engine?: string; index?: (index: Record<string, unknown>) => unknown } = {}) => {
+      const offline = { milano: listName(journeyList("milano")), golden_triangle: listName(journeyList("golden_triangle")), trip_b: listName("{}") };
+      const index = { journeys: [{ id: "milano", status: "available" }, { id: "trip_b", status: "preparing" }, { id: "golden_triangle", status: "available" }],
+        release: 6, engine: change.engine ?? c.list.build, offline };
+      return new Map([
+        ["offline-files.json", JSON.stringify(engine)],
+        ["journeys/index.json", JSON.stringify(change.index ? change.index(index) : index)],
+        [`journeys/milano/${offline.milano}`, journeyList("milano")],
+        [`journeys/golden_triangle/${offline.golden_triangle}`, journeyList("golden_triangle")],
+      ]);
+    };
+    const w = world(c);
+    const serve = (served: Map<string, string>) => {
+      w.requests.length = 0;
+      w.state.answer = (url) => {
+        const path = new URL(url).pathname.slice(new URL(scope).pathname.length);
+        return served.has(path) ? new Response(text(served.get(path)!)) : new Response("not found", { status: 404 });
+      };
+    };
+    serve(parts());
+    const index = parts().get("journeys/index.json")!;
+    const answer = await fetchList(w.env, scope);
+    expect(answer).toEqual({ kind: "list", list: {
+      schemaVersion: 1, build: `${c.list.build.slice(0, 8)}${digest(text(index)).slice(0, 8)}`, release: 6, entry: c.list.entry,
+      shared: [...c.list.shared, fileOf("journeys/index.json", index)].sort((left, right) => (left[0] < right[0] ? -1 : 1)),
+      // The catalog's order; a journey players cannot open yet is not asked for.
+      journeys: { milano: c.list.journeys.milano, golden_triangle: c.list.journeys.golden_triangle },
+    } });
+    expect(Object.keys((answer as { list: OfflineList }).list.journeys)).toEqual(["milano", "golden_triangle"]);
+    expect(w.requests.map((url) => url.slice(scope.length))).toEqual([
+      "offline-files.json?dreamscape-offline=list", "journeys/index.json?dreamscape-offline=list",
+      `journeys/milano/${listName(journeyList("milano"))}?dreamscape-offline=list`, `journeys/golden_triangle/${listName(journeyList("golden_triangle"))}?dreamscape-offline=list`,
+    ]);
+    // A publish half done (the list of the journeys of another engine), a part missing or not what its name says: nothing can be said yet.
+    serve(parts({ engine: "0".repeat(16) }));
+    expect(await fetchList(w.env, scope)).toEqual({ kind: "unknown" });
+    const withoutIndex = parts();
+    withoutIndex.delete("journeys/index.json");
+    serve(withoutIndex);
+    expect(await fetchList(w.env, scope)).toEqual({ kind: "unknown" });
+    const changed = parts();
+    changed.set(`journeys/milano/${listName(journeyList("milano"))}`, journeyList("golden_triangle"));
+    serve(changed);
+    expect(await fetchList(w.env, scope)).toEqual({ kind: "unknown" });
+    serve(parts({ index: (value) => ({ ...value, offline: { milano: "offline-0000000000000000.json" } }) }));
+    expect(await fetchList(w.env, scope)).toEqual({ kind: "unknown" });
+    serve(parts({ index: () => ({ journeys: [] }) }));
+    expect(await fetchList(w.env, scope)).toEqual({ kind: "unknown" });
   });
 
   it("gives up a list that does not come", async () => {

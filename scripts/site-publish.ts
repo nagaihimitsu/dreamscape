@@ -1,5 +1,5 @@
 import { parseEnv } from "node:util";
-import { OFFLINE_LIST_FILE, PAGE_FILE, listSha, type OfflineList } from "../src/offline/list.ts";
+import { OFFLINE_LIST_FILE, PAGE_FILE, listSha, type SiteLists } from "../src/offline/list.ts";
 import type { BuiltFile } from "./offline-list-build.ts";
 import { JOURNEY_INDEX_FILE } from "../src/content/pack-paths.ts";
 
@@ -8,9 +8,11 @@ import { JOURNEY_INDEX_FILE } from "../src/content/pack-paths.ts";
 // uploads only what changed. This module holds its rules, without the network: the settings, the deploy's number and
 // which files to upload and remove.
 //
-// What the server holds is read from its own offline-files.json (every file of the last published build, with its size
-// and hash; src/offline/list.ts): nothing is recorded on the publishing computer. That list goes up after every other
-// file, so a publish that stops halfway leaves the old list, and the next publish uploads what still differs from it.
+// What the server holds is read from its own lists (every file of the last published build, with its size and hash:
+// offline-files.json, journeys/index.json and the lists of the journeys it names; src/offline/list.ts readSiteLists):
+// nothing is recorded on the publishing computer. The engine's list goes up after every other file but the worker, so a
+// publish that stops halfway leaves the old one (beside the new list of the journeys, if that went up: both are read),
+// and the next publish uploads what still differs from them.
 
 /** The settings file beside package.json (not in Git: .gitignore). site-publish.example.env shows its keys. */
 export const PUBLISH_SETTINGS_FILE = "site-publish.env";
@@ -113,19 +115,14 @@ export type PublishPlan = {
   unchanged: number;
 };
 
-/** Every file of an OfflineList by path, with its hash (listSha). */
-function listedFiles(list: OfflineList): Map<string, string> {
-  return new Map([...list.shared, ...Object.values(list.journeys).flat()].map(([path, , sha]) => [path, sha]));
-}
-
 /**
- * What a publish does: `built` is every file of the new build (dist/), `server` the list of the build on the server
+ * What a publish does: `built` is every file of the new build (dist/), `server` the lists of the build on the server
  * (undefined when it has none: everything goes up). With `all`, every file goes up whatever the server has. A file the
- * server list does not name (the worker, the list itself) always goes up; files on the server that its list does not
+ * server's lists do not name (the worker, the engine's list) always goes up; files on the server that its lists do not
  * name (other pages of the site) are never touched.
  */
-export function publishPlan(built: readonly BuiltFile[], server: OfflineList | undefined, all = false): PublishPlan {
-  const known = server === undefined ? new Map<string, string>() : listedFiles(server);
+export function publishPlan(built: readonly BuiltFile[], server: SiteLists | undefined, all = false): PublishPlan {
+  const known = new Map((server?.files ?? []).map(([path, , sha]) => [path, sha]));
   const same = (file: BuiltFile) => !all && known.get(file.path) === listSha(file.sha256);
   const byPath = new Map(built.map((file) => [file.path, file]));
   const upload = built.filter((file) => !LAST_FILES.includes(file.path) && !same(file))

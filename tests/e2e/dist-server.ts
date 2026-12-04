@@ -82,9 +82,9 @@ function distRequest(url: string, range: string | undefined): DistRequest {
   return { path: path.startsWith(DIST_BASE) ? path.slice(DIST_BASE.length) : path, search: parsed.search, range: range ?? null };
 }
 
-/** Whether a request is the page's download of a file it keeps (never the list, which is asked for with `=list`). */
+/** Whether a request is the page's download of a file it keeps (never a list, which is asked for with `=list`). */
 export const isDownload = (request: DistRequest): boolean =>
-  request.search.startsWith("?dreamscape-offline=") && request.path !== "offline-files.json";
+  request.search.startsWith("?dreamscape-offline=") && request.search !== "?dreamscape-offline=list";
 
 /** Start a server for `root`'s `dist/`. */
 export async function startDistServer(root = process.cwd()): Promise<DistServer> {
