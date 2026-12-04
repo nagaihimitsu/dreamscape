@@ -1,0 +1,21 @@
+# Dreamscape: the server's settings for the game's folder (Apache and servers that read .htaccess).
+# npm run site:publish uploads this file as .htaccess beside index.html (scripts/site-publish.ts; SITE_HTACCESS=off
+# leaves it out). Every part only applies where the server has the module, so a server without it ignores that part.
+
+# The types the game's files must be served with (module scripts, pictures, sounds, the video, the font, the app's manifest).
+<IfModule mod_mime.c>
+  AddType text/javascript .js
+  AddType application/manifest+json .webmanifest
+  AddType image/webp .webp
+  AddType image/svg+xml .svg
+  AddType audio/mpeg .mp3
+  AddType video/mp4 .mp4
+  AddType font/otf .otf
+</IfModule>
+
+# The page, the list of the build and the service worker are asked again on every visit, so a new version shows at once.
+<IfModule mod_headers.c>
+  <FilesMatch "^(index\.html|offline-files\.json|sw\.js)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

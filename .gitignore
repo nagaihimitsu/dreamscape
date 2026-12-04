@@ -7,3 +7,5 @@ test-results/
 artifacts/
 *.tsbuildinfo
 __pycache__/
+# The rental server's address and password (npm run site:publish; site-publish.example.env shows the keys).
+site-publish.env
