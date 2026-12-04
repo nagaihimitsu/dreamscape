@@ -128,8 +128,6 @@ describe("the moment quiz's warnings (4.2)", () => {
         const battles = (Array.isArray(value) ? value : value.battles) as Record<string, unknown>[];
         battles.find((battle) => battle.id === "smp_mihon_special_b_coach")!.landmarkId = "mihon_market";
       }),
-      "cities/mihon/mihon.data.json#quizzes": (text) => JSON.stringify((JSON.parse(text) as Record<string, unknown>[])
-        .map((quiz) => quiz.id === "smp_mihon_special_b_coach_quiz" ? { ...quiz, landmarkId: "mihon_market" } : quiz)),
       "cities/mihon/mihon.data.json#city": json((value) => { value.landmarkIdsPlanned = (value.landmarkIdsPlanned as string[]).filter((id) => id !== "mihon_coach_stop"); }),
     });
     expect(kinds(atMarket, "moment-quiz-landmark")).toEqual([]);

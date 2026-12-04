@@ -36,7 +36,19 @@ INCLUDE modules.ink
 記録なら、ここにたくさんありますよね。一緒に読んでもいいですか
 # speaker: enemy
 どうぞ。読めば分かります。言い伝えなんて、あとから付けた飾りだって
--> quiz(1) ->
+
+::: quiz smp_mihon_library_c_q1
+difficulty: easy
+question: 町の日誌に何度も書かれているのは？
+answer: 時計の修理。
+answer: 町長の訪問。
+answer: 鐘の修理。
+correct: 3
+hint: 時計を直した記録は見つからない。
+right: 日誌には鐘の修理が何度も書かれている。
+wrong: 時計を直した記録はない。何度も書かれているのは鐘の修理。
+:::
+
 # background: smp_bg_mihon_library
 { quiz_correct:
     # speaker: enemy
@@ -45,7 +57,19 @@ INCLUDE modules.ink
     # speaker: enemy
     日誌に何度も出てくるのは、鐘の修理です。時計の修理は……見当たりません
 }
--> quiz(2) ->
+
+::: quiz smp_mihon_library_c_q2
+difficulty: easy
+question: 古い招待状には何と書いてある？
+answer: 三時に、広場で。
+answer: 正午に、駅で。
+answer: いつでも、家で。
+correct: 1
+hint: この街の誘いの言葉を思い出す。
+right: 招待状には『三時に広場で』と書いてある。
+wrong: 古い招待状には『三時に広場で』と書いてある。
+:::
+
 # background: smp_bg_mihon_library
 { quiz_correct:
     # speaker: enemy
@@ -70,7 +94,19 @@ INCLUDE modules.ink
 イオは二枚の資料を並べ、しばらく黙って見比べた。
 # speaker: enemy
 ……一枚ずつなら、どちらも偶然で片付けられたのに。では、二枚から何が言えますか
--> quiz(3) ->
+
+::: quiz smp_mihon_library_c_q3
+difficulty: medium
+question: 日誌と招待状を合わせると、何が分かる？
+answer: 時計は直すには高すぎた。
+answer: 街はわざと時計を三時のままにしておいた。
+answer: 誰も時計に気づかなかった。
+correct: 2
+hint: 鐘は直していたのに、時計は直していない。
+right: 鐘は直したのに時計は直さず、止まった三時を誘いに使った。わざと残したと考えられる。
+wrong: 鐘を直せたのに時計の修理はなく、三時の招待状が残る。わざと止めたままにしたと考えられる。
+:::
+
 # background: smp_bg_mihon_library
 { quiz_correct:
     # speaker: enemy

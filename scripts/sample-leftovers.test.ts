@@ -47,11 +47,12 @@ describe("sample leftovers", () => {
     ]);
   });
 
-  it("finds the sample's quiz questions and options", () => {
-    const [question] = sampleData("cities/mihon/mihon.data.json").quizzes.find((quiz: { id: string }) => quiz.id === "smp_mihon_main_clock_tower_quiz").questions;
-    expect(sampleLeftovers(files({ [KYOTO_DATA]: json({ quizzes: [{ questions: [{ questionJa: question.questionJa }] }] }) })))
-      .toEqual([{ file: KYOTO_DATA, kind: "text", count: 1 }]);
-    expect(sampleMarks().texts.has(question.questionJa)).toBe(true);
+  it("finds the sample's quiz questions and options (lines of its quiz blocks)", () => {
+    const question = placeFile.split("\n").find((line) => line.startsWith("question: "))!;
+    const answer = placeFile.split("\n").find((line) => line.startsWith("answer: ") && [...line].length >= 16)!;
+    expect(sampleLeftovers(files({ "cities/kyoto/kyoto_guide.ink": `::: quiz kyoto_q\n${question}\n${answer}\n:::\n` })))
+      .toEqual([{ file: "cities/kyoto/kyoto_guide.ink", kind: "text", count: 2 }]);
+    expect(sampleMarks().texts.has(question)).toBe(true);
   });
 
   it("finds the sample's English Ink lines and choices, compared by their English only", () => {

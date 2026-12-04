@@ -106,7 +106,7 @@ tests/sample_trip/            # 見本の編の単体テスト
 - 連結は共通データが先、続いて旅行編を `order` 順に並べ、ファイル内の順序を保つ。キーごとの統合で同じキーを二つの層が定義するとエラー（両方のファイル名を表示）。`schemaVersion` はファイルを持つすべての層で同じ値にする。表にないキー、共通データ専用のキーを旅行編が設定することはエラー。
 - 旅行編のファイルは、自分が使うキーだけを書いてよい（例：`{ "schemaVersion": 1, "backgrounds": { … } }`）。ファイルがない層は何も加えない。共通データ専用の種類（`CORE_LAYER_KINDS`）をどの層も持たない場合は「Missing content file」で失敗する。
 - 都市は、都市のデータファイル `cities/<cityId>/<cityId>.data.json` の欄で書く：`city`（都市）、`travel`（地点・経路・地図の出来事）、`travelSettings`（宿・予算・再挑戦の間隔など）、乗り物を宣言した旅行編では交通判断台帳 `transit`（下の「乗り物と交通判断台帳」。生成物には写さない）。同じ都市のファイルを二つの層に置くこと、`manifest.json` に登録していない都市を旅行編フォルダに置くことはエラー。置き場と欄の決まりは[台本の形](16_SCENARIO_FORMAT.md)の「4a で作ったもの」。
-- Inkは各層の `cities/<都市>/*.ink`（都市の台本。SNSの投稿は `posts.ink`）と根元の `*.ink`、クイズは都市のデータファイルの `quizzes`（日本語だけ。2026-12-04 に例のクイズ `exampleQuizzes` はなくした）。ストーリーIDは今までどおり `places/<ファイル名>`。札が名指す都市と違うフォルダに書いた場面は `content:build` が注意（`scene-placement`）で知らせる。ストーリーIDは全体で一意で、同じ相対パスのInkを二つの層に置くとエラー。クイズIDは全体で一意で、同じIDのクイズが2つあると重複したIDとして止まる。
+- Inkは各層の `cities/<都市>/*.ink`（都市の台本。SNSの投稿は `posts.ink`）と根元の `*.ink`、クイズの問題は台本の `::: quiz <問題ID>` の欄（日本語だけ。出典はデータファイルの `sources` に問題IDで。[台本の形](16_SCENARIO_FORMAT.md#クイズの欄)）。ストーリーIDは今までどおり `places/<ファイル名>`。札が名指す都市と違うフォルダに書いた場面は `content:build` が注意（`scene-placement`）で知らせる。ストーリーIDは全体で一意で、同じ相対パスのInkを二つの層に置くとエラー。クイズIDは全体で一意で、同じIDのクイズが2つあると重複したIDとして止まる。
 - ツアーは都市のデータファイルの `tours`（1件に1つ。共通データには置けない。下の「ツアー」）。統合はせず、すべての旅行編のツアーを生成物 `src/content/generated/tours.json` に並べる（ツアーのない編だけでも `[]` を書く。ゲームはこのファイルを読む）。
 - `*.md` とドットで始まるファイル・フォルダは読み込まない。それ以外の未知の `.json`・`.ink` はエラー。旅行編フォルダの `public/` に置けるのは `public/assets/**` だけ。旅行編フォルダのそれ以外のファイル（`public/assets/` の外に置いた画像、`.txt` のメモなど）は読み込まれも配信されもしないため、`content:build` が警告する（下の「生成時の検査と報告」）。
 
@@ -242,7 +242,7 @@ tests/sample_trip/            # 見本の編の単体テスト
 
 会話（ストーリー）・クイズ・問題の名前は、すべての旅行編で「頭 ＋ 役割 ＋ 場所・話題」の形にする。頭は `<接頭辞>_<都市ID>`（例：`gt_delhi`、`smp_mihon`）。接頭辞を持たないミラノ編は、都市ID `milano` を頭にする。同じ文を見本の編の [README](../authoring/templates/sample_trip/README.md#idの付け方) にも置いている。
 
-| 種類 | ストーリーID（場所のファイルは `cities/<都市>/` の `.ink` のファイル名） | クイズID（都市のデータファイルの `quizzes` の `id`） |
+| 種類 | ストーリーID（場所のファイルは `cities/<都市>/` の `.ink` のファイル名） | クイズID（クイズの相手の `quizId`） |
 | --- | --- | --- |
 | 通常戦 | `places/<頭>_<観光地>.<バトルID>`（観光地の場所のファイルの knot。knot の名前はバトルID） | `<頭>_main_<観光地>_quiz` |
 | 特殊戦B・C | `places/<頭>_<観光地>.<バトルID>`（バトルIDは `<頭>_special_b_<観光地>`、Cは `special_c`。手伝いの knot は `<バトルID>_claim`・`_press`） | `<頭>_special_b_<観光地>_quiz` |
@@ -257,7 +257,7 @@ tests/sample_trip/            # 見本の編の単体テスト
 - 使う文字は英小文字・数字・`_` だけ。英語のレベル（`B1`）や連番（`_01`）は名前に入れない。番号で区別せず、違いを表す語を選ぶ。
 - 会話の名前の「観光地」は、観光地IDから都市名を除いた名前（`delhi_red_fort` → `red_fort`）。ミラノは対決IDで使っている短い名前（`duomo`、`galleria`、`last_supper`、`castello`、`la_scala`、`brera`）。デートの「行き先・出来事」は、行き先IDから都市名を除いた名前。2つのデートが同じ行き先を使うときや行き先がないときは、出来事を表す語（`milano_date_confession`）。
 - 通常戦の knot の名前はバトルID（`journey:scaffold` もこの名前を作る。その観光の出来事・エピソードのIDでもよい。1場面1ファイルなら、ファイルの名前を出来事のIDと同じにする）。
-- クイズは都市のデータファイルの `quizzes` の1件で、`id` がクイズID。
+- クイズは、クイズの相手（`battles/catalog.json` の1件）の `storyId` が指す knot の中の `::: quiz` の欄から、ビルドが作る。クイズIDはクイズの相手の `quizId`、問題IDは欄の `::: quiz` の後の名前。
 
 問題ID ＝ `<頭>_<観光地>_<要点>`。対決のクイズ・道中交流のクイズに使う。
 
@@ -292,7 +292,7 @@ tests/sample_trip/            # 見本の編の単体テスト
 3. `CHECKLIST.md` に沿って、実在する著名な観光地、実際に確認した出典、権利を確認した画像、新しい文章に置き換える（AGENTS.md、[CONTENT_GUIDE](../authoring/CONTENT_GUIDE.md)。ヒロインの台詞は [キャラクターバイブル](09_HEROINE_CHARACTER_BIBLE.md) を読んでから書く）。旅行編の `currency`・`initialBudget`・`cityPlan` なども決める。タイトルの絵は任意の `titleArt` で後から付けられる（下の「既定背景とタイトルの絵」）。見本の出典（`https://example.com/` のURL）、見本と同じ画像、見本の文章が残っているうちは、readiness が `sample_content_left` として一覧し、`journey:release` は公開を止める（下の「見本の編」）。
 4. 都市を増やすときは（いつでも行き来できる都市は、都市データの `roundTripCityId`。[都市の追加手順](../authoring/FUTURE_CITIES.md#行き来できる都市2026-11-29)）、都市ごとに、都市のフォルダ `cities/<都市ID>/` に `<都市ID>.data.json` を置き、欄 `city`（最初は `productionStatus: "prototype"`。`nameJa` は `manifest.json` の `cities[].nameJa` と同じにする）・`travel`・`travelSettings`（旅行編が乗り物を宣言していれば `transit` も。上の「乗り物と交通判断台帳」）を書く。このファイルを直接編集する（`npm run content:inspect -- <データファイル>` で1ファイルを確かめられる）。複数の都市を回る旅行編では、各都市の `nextCityId` で同じ旅行編の次の都市をつなぐ（[FUTURE_CITIES](../authoring/FUTURE_CITIES.md) の手順5）。観察資料と画像を用意した後は、観光地・デートの登録に `journey:scaffold`（[JOURNEY_AUTHORING](../authoring/JOURNEY_AUTHORING.md)。手順1の注意）も使える。
 5. 背景・行き先・観光画像など、その旅行編が使う項目は、旅行編の `journey.data.json` の `catalogs` の中の、共通データと同じ名前のカタログ（`romance/presentation.json`、`romance/date_destinations.json`、`tourism/catalog.json` など）に書く。必要なキーだけでよい。その旅行編だけが使う画像は `journeys/<旅行編ID>/content/public/assets/…` に置き、データには配信時のパス（`assets/tourism/<フォルダ>/<ファイル>`）を書く。全旅行編で共有する画像だけを直下の `public/assets/` に置く。
-6. 会話・クイズを登録するときは都市のフォルダの `.ink`、都市のデータファイルの `quizzes` と、`journey.data.json` の `progression/journey.json`・`battles/catalog.json`・`romance/date_catalog.json` などの該当カタログに追加する（[JOURNEY_AUTHORING](../authoring/JOURNEY_AUTHORING.md)、[CONTENT_GUIDE](../authoring/CONTENT_GUIDE.md)）。
+6. 会話・クイズを登録するときは都市のフォルダの `.ink`（クイズは対決の knot の `::: quiz` の欄）、データファイルの `sources`（クイズの出典）と、`journey.data.json` の `progression/journey.json`・`battles/catalog.json`・`romance/date_catalog.json` などの該当カタログに追加する（[JOURNEY_AUTHORING](../authoring/JOURNEY_AUTHORING.md)、[CONTENT_GUIDE](../authoring/CONTENT_GUIDE.md)）。
 7. 下書き・調査記録は `journeys/<旅行編ID>/authoring/`、その旅行編だけで使う制作ツールは `journeys/<旅行編ID>/scripts/`、その旅行編の内容・経路・制作ツールを確かめる単体テストは `journeys/<旅行編ID>/tests/` に置く（共通コード・共通ツール・共通のテストからは読み込まない）。テストはフォルダに置くだけで単体テストに加わり、共通のテストや設定は変えない（[旅行編ごとのテスト](10_DEVELOPMENT_CHECKS.md#旅行編ごとのテスト)）。
 8. `npm run content:build` を実行し、エラーと警告を直す。最後に出る旅行編ごとの1行で、置いたデータが数えられているかを確かめる。
 9. 公開するときは `npm run journey:readiness -- --journey <旅行編ID>` で準備中であること（「旅行編は準備中です。」）以外の問題がなくなってから、`npm run journey:release -- --check --journey <旅行編ID>`、続けて `--apply` で開始都市を `complete`、`status` を `available` にする。`complete` の都市には都市フィナーレが必要。公開前に `npm run verify` とE2E一式を実行する（`boot.spec.ts` は登録済みのすべての旅行編の開始画面を開く）。
@@ -398,8 +398,8 @@ tests/sample_trip/            # 見本の編の単体テスト
 
 対決は1本の流れ（統一イベント設計の段階5）で書く。
 
-- **1本の流れ**：対決の Ink は、場所のファイルの knot（`places/<頭>_<場所>.<knot>`）か、1行目が `INCLUDE modules.ink` の1場面1ファイル（`battles/<頭>_…`。VAR は書かない）で、上から1本に流れる。`-> quiz(1) ->` で、ゲームがクイズの画面（ヒント・答え・正誤と解説）を出し、正誤の画面から進むときに `quiz_correct`（その問いの正誤）と `battle_score`（そこまでの正解数）を入れて Ink を進める。クイズは第1問から順に1回ずつ呼ぶ。`-> END` に着くと結果を記録し（`# on_done:` は今と同じく一度だけ）、結果の画面を出す。
-  - 特殊戦B・Cは、`-> reasoning ->` が止まる所（資料を選ぶ画面）。`reasoning.roundIndex` のとおり、`quiz(roundIndex)` の後・`quiz(roundIndex+1)` の前に置く。戻ると `reasoning_action` が `"press"`（B の追及）か `"evidence"`（資料）で、資料なら `evidence_result` が `"success"` か `"failure"`。止まる所はラベルつきの集まり `- (stop)` の後に書き、追及や外れた資料の後に `-> stop` と書けば戻る（決定35。書かなければ次へ進む）。資料は得点を変えない。
+- **1本の流れ**：対決の Ink は、場所のファイルの knot（`places/<頭>_<場所>.<knot>`）か、1行目が `INCLUDE modules.ink` の1場面1ファイル（`battles/<頭>_…`。VAR は書かない）で、上から1本に流れる。クイズの欄（`::: quiz <問題ID>` … `:::`。ビルドが欄を `-> quiz(n) ->`（その knot の n 番目の欄）に置き換える）の所で、ゲームがクイズの画面（ヒント・答え・正誤と解説）を出し、正誤の画面から進むときに `quiz_correct`（その問いの正誤）と `battle_score`（そこまでの正解数）を入れて Ink を進める。どの道でも、欄を上から順に1回ずつ通る。`-> END` に着くと結果を記録し（`# on_done:` は今と同じく一度だけ）、結果の画面を出す。
+  - 特殊戦B・Cは、`-> reasoning ->` が止まる所（資料を選ぶ画面）。`reasoning.roundIndex` のとおり、第 roundIndex 問の欄の後・次の問いの欄の前に置く。戻ると `reasoning_action` が `"press"`（B の追及）か `"evidence"`（資料）で、資料なら `evidence_result` が `"success"` か `"failure"`。止まる所はラベルつきの集まり `- (stop)` の後に書き、追及や外れた資料の後に `-> stop` と書けば戻る（決定35。書かなければ次へ進む）。資料は得点を変えない。
   - 主張の文は手伝いの knot `<バトル>_claim`（`… ->->`）に書いて止まる所の前に流し、手がかり帳の「主張」はゲームがその knot を別に読んで出す。追及の文を手伝いの knot `<バトル>_press` に書くと、手がかり帳の「追及で聞いたこと」にも出る。`<バトル>` は場所のファイルの knot の名前か、1場面1ファイルの名前。
   - 特殊戦の反論は、主張の後に流れる流れの中の台詞で、ほかの台詞と同じく1行ごとに保存される（決定1）。カットインは、流れが初めて止まる所に着いたときに出る（読み込み直しでは出ない）。
   - クイズの始まりの「Quiz」（2026-11-18のユーザー判断。`src/features/battle/QuizCutIn.tsx`、出す決まりは `quiz-cutin.ts` の `shouldShowQuizCutIn`）：流れが会話からその回の最初の問題（第1問）へ進んだときに一度だけ、バトルの上に短く出す（0.9秒。動きを減らす設定では動かず0.5秒）。読み込み直し・後の問題・推理の止まる所（特殊戦は上のカットイン）では出さない。特殊戦にふつうの3択があれば、その最初の問題でも出す（推理の止まる所が第1問の前にあり、推理の後の会話から第1問へ進むときも）。出ている間は答えの上を覆ってバトルは押せず、どこかのタップ（出た直後の二度押しの2回目は受けない）・Esc・ページが裏に回ると消え、フォーカスはバトルの見出しへ移る（その間に上の帯から手がかり帳などを開いたときは、Escはまずそれを閉じ、カットインはその下でひとりでに消え、置かれたフォーカスはそのまま）。見せるだけで、保存は変えない。

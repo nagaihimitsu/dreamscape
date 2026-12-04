@@ -1,4 +1,6 @@
 import type { PostsSource } from "./sns-posts";
+import { readQuizBlocks, type QuizBlock } from "./quiz-blocks";
+import { splitStoryAddress } from "../src/content/story-address";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { journeyCatalogSchema, type JourneyCatalog } from "../src/content/journey-catalog";
@@ -42,11 +44,17 @@ export type JourneyManifest = { id: string; order: number; directory: string; fi
  * (`transit`, undefined when the city has none; it never reaches the game).
  */
 export type CitySource = { id: string; layer: string; file: string; data: unknown; travel: unknown; settings: unknown; transit: unknown };
-/** An Ink file and its text; `cityId`: the city whose folder holds it (none: the journey folder's root or the core layer). */
-export type StorySource = { id: string; file: string; layer: string; source: string; cityId?: string };
+/**
+ * An Ink file: `text` as written, `source` the Ink of it (its quiz blocks read out: scripts/quiz-blocks.ts) and `quizBlocks`
+ * the questions of those blocks; `cityId`: the city whose folder holds it (none: the journey folder's root or the core layer).
+ */
+export type StorySource = { id: string; file: string; layer: string; source: string; text: string; quizBlocks: QuizBlock[]; cityId?: string };
 /** A file of `en/` (the English of the layer's source file `source`, a path relative to the layer; scripts/english.ts). */
 export type EnglishSource = { file: string; layer: string; source: string; data: unknown };
-/** A quiz of a city's data file (`quizzes`) and its parsed (unvalidated) JSON. */
+/**
+ * A battle's quiz (docs/16 stage 4b-2), made from the quiz blocks of the battle's knot (`file`: its Ink file) and the sources
+ * of its questions (the data files' `sources`): parsed, unvalidated JSON of the quiz schema.
+ */
 export type QuizSource = { file: string; layer: string; data: unknown };
 /** A tour of a city's data file (`tours`; tour design stage 2a), its ID and its parsed (unvalidated) JSON. */
 export type TourSource = { file: string; layer: string; id: string; data: unknown };
@@ -451,7 +459,9 @@ export function contentSourcesFromTree(tree: ContentTree): ContentSources {
       const previous = storyFileById.get(type.id);
       if (previous) throw new Error(`同じ名前の台本が2つあります（Duplicate story ID ${type.id}）: ${previous} と ${item.file}。台本のファイル名は旅行編の中で1つずつにしてください。`);
       storyFileById.set(type.id, item.file);
-      stories.push({ id: type.id, file: item.file, layer: item.layer.id, source: bytesOf(item).toString("utf8"), ...(type.cityId ? { cityId: type.cityId } : {}) });
+      const text = bytesOf(item).toString("utf8");
+      const { source, blocks } = readQuizBlocks(text, displayPath(root, item.file));
+      stories.push({ id: type.id, file: item.file, layer: item.layer.id, source, text, quizBlocks: blocks, ...(type.cityId ? { cityId: type.cityId } : {}) });
     }
   }
   // A layer's data files: the journey's first, then its cities' in its manifest's order (the order their parts of a catalog join in).
@@ -478,19 +488,18 @@ export function contentSourcesFromTree(tree: ContentTree): ContentSources {
   }
 
   const cities: CitySource[] = [];
-  const quizFiles: QuizSource[] = [];
   const tourFiles: TourSource[] = [];
   for (const item of dataFiles) {
     const { cityId, data, file, layer } = item;
     if (cityId === undefined) continue;
     cities.push({ id: cityId, layer, file, data: data.city, travel: data.travel, settings: data.travelSettings, transit: data.transit });
-    for (const quiz of (data.quizzes as unknown[] | undefined) ?? []) quizFiles.push({ file, layer, data: quiz });
     for (const tour of (data.tours as unknown[] | undefined) ?? []) {
       const id = isObject(tour) && typeof tour.id === "string" ? tour.id : undefined;
       if (!id) throw new Error(`ツアーに id がありません（Tour without an id）: ${file} の tours`);
       tourFiles.push({ file, layer, id, data: tour });
     }
   }
+  const quizFiles = battleQuizzes(root, catalogs, stories, dataFiles);
   // Whichever file holds them, the stories, cities, quizzes and tours are listed by ID (then layer).
   const byId = <T,>(idOf: (item: T) => string, layerOf: (item: T) => string) => (a: T, b: T) =>
     idOf(a) < idOf(b) ? -1 : idOf(a) > idOf(b) ? 1 : layerIndex.get(layerOf(a))! - layerIndex.get(layerOf(b))!;
@@ -526,6 +535,57 @@ export function contentSourcesFromTree(tree: ContentTree): ContentSources {
   };
 }
 
+/**
+ * The battles' quizzes (docs/16 stage 4b-2). A battle's knot (its `storyId`; a one-scene file: the file's top) gives its quiz's
+ * questions, its quiz blocks in order, each with the sources a data file of its journey gives under the question's ID
+ * (`sources`). The quiz's ID is the battle's `quizId`, its landmark, scope and city the battle's. Stops at a quiz block in a
+ * knot no battle points at, a question without sources, sources of no question and a question's sources given twice.
+ */
+function battleQuizzes(root: string, catalogs: Partial<Record<CatalogKind, MergedCatalog>>, stories: readonly StorySource[],
+  dataFiles: readonly DataFileSource[]): QuizSource[] {
+  const sources = new Map<string, { file: string; questionId: string; list: unknown }>();
+  for (const item of dataFiles)
+    for (const [questionId, list] of Object.entries((item.data.sources as Record<string, unknown> | undefined) ?? {})) {
+      const key = `${item.layer}:${questionId}`;
+      const previous = sources.get(key);
+      if (previous) throw new Error(`問題 ${questionId} の出典が2か所にあります（Duplicate sources）: ${displayPath(root, previous.file)} と ${displayPath(root, item.file)} の "sources"`);
+      sources.set(key, { file: item.file, questionId, list });
+    }
+  const battles = (catalogs["battles/catalog.json"]?.value as { battles?: unknown } | undefined)?.battles;
+  const storyById = new Map(stories.map((story) => [story.id, story]));
+  const asked = new Set<QuizBlock>();
+  const sourced = new Set<string>();
+  const quizzes: QuizSource[] = [];
+  for (const battle of Array.isArray(battles) ? battles : []) {
+    if (!isObject(battle) || typeof battle.storyId !== "string") continue;
+    const address = splitStoryAddress(battle.storyId);
+    const story = storyById.get(address.storyId);
+    const knot = address.path?.split(".")[0];
+    const blocks = story?.quizBlocks.filter((block) => block.knot === knot) ?? [];
+    if (!story || !blocks.length) continue;
+    const questions = blocks.map((block) => {
+      const { question, line } = block;
+      asked.add(block);
+      const key = `${story.layer}:${question.id}`;
+      const found = sources.get(key);
+      if (!found) throw new Error(`問題 ${question.id} の出典がありません。旅行編か都市のデータファイルの "sources" に、問題IDで書いてください` +
+        `（Missing sources）: ${displayPath(root, story.file)}:${line}`);
+      sourced.add(key);
+      return { ...question, sources: found.list };
+    });
+    quizzes.push({ file: story.file, layer: story.layer, data: {
+      schemaVersion: 1, id: battle.quizId, landmarkId: battle.landmarkId,
+      ...(battle.scope !== undefined ? { scope: battle.scope } : {}), ...(battle.cityId !== undefined ? { cityId: battle.cityId } : {}), questions,
+    } });
+  }
+  for (const story of stories) for (const block of story.quizBlocks) if (!asked.has(block))
+    throw new Error(`クイズの欄は、クイズの相手（battles）の storyId が指す knot の中に書きます。${block.knot ? `knot ${block.knot}` : "この台本の頭"} を指す相手がいません` +
+      `（Quiz block outside a battle）: ${displayPath(root, story.file)}:${block.line}`);
+  for (const [key, found] of sources) if (!sourced.has(key))
+    throw new Error(`"sources" の ${found.questionId} に当たるクイズの問題（::: quiz ${found.questionId}）がありません（Sources of no question）: ${displayPath(root, found.file)}`);
+  return quizzes;
+}
+
 const SECTION_LABELS: Readonly<Record<string, string>> = { city: "都市", travel: "地点・経路・地図のイベント", travelSettings: "宿の地点・宿泊費・再挑戦の間隔" };
 const CATALOG_KINDS: ReadonlySet<string> = new Set(CATALOG_RULES.map((rule) => rule.kind));
 
@@ -540,8 +600,10 @@ function readDataFile(item: LayerFile, cityId: string | undefined): DataFileSour
       throw new Error(`データファイルに知らない欄 "${key}" があります（Unknown data file section）: ${where}。欄は ${DATA_SECTIONS.join("・")} です。`);
     if (!cityId && CITY_DATA_SECTIONS.has(key as DataSection))
       throw new Error(`"${key}" は都市のデータファイル（cities/<都市>/<都市>.data.json）に書いてください（City section in the journey's data file）: ${where}`);
-    if ((key === "tours" || key === "quizzes") && !Array.isArray(value))
+    if (key === "tours" && !Array.isArray(value))
       throw new Error(`データファイルの "${key}" は一覧（[…]）にしてください（Expected a list）: ${where}`);
+    if (key === "sources" && (!isObject(value) || Object.values(value).some((list) => !Array.isArray(list))))
+      throw new Error(`データファイルの "sources" は、問題IDごとの出典の一覧（{ "<問題ID>": [ … ] }）にしてください（Expected sources by question ID）: ${where}`);
     if (key === "catalogs") {
       if (!isObject(value)) throw new Error(`データファイルの "catalogs" はオブジェクトにしてください（Expected an object）: ${where}`);
       for (const kind of Object.keys(value))

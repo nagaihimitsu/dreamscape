@@ -38,7 +38,19 @@ INCLUDE modules.ink
 -
 # speaker: enemy
 まずは、この停留所のことから
--> quiz(1) ->
+
+::: quiz smp_mihon_coach_b_q1
+difficulty: easy
+question: この街の乗合馬車は、どこに止まる？
+answer: 時計塔の下。
+answer: 朝市。
+answer: 図書室の前。
+correct: 1
+hint: 停留所の上を見上げる。
+right: 乗合馬車は、時計塔の下の停留所に止まる。
+wrong: 朝市や図書室ではない。停留所は時計塔の下にある。
+:::
+
 # background: smp_bg_mihon_clock_tower
 { quiz_correct:
     # speaker: enemy
@@ -69,7 +81,19 @@ INCLUDE modules.ink
 切符売りは塔を見上げた。鐘は、まだ鳴っていない。
 # speaker: enemy
 ……聞いていましたか。でも、答えはまだですよ
--> quiz(2) ->
+
+::: quiz smp_mihon_coach_b_q2
+difficulty: easy
+question: 御者に出発を知らせるのは何？
+answer: 時計の針。
+answer: 夕方の鐘。
+answer: 町長の笛。
+correct: 2
+hint: 塔の時計は止まっている。
+right: 御者は夕方の鐘を合図に馬車を出す。
+wrong: 塔の時計の針は三時で止まっていて、合図にならない。馬車は夕方の鐘で出る。
+:::
+
 # background: smp_bg_mihon_clock_tower
 { quiz_correct:
     # speaker: enemy
@@ -80,7 +104,19 @@ INCLUDE modules.ink
 }
 # speaker: heroine
 じゃあ、どうして、もう出たなんて
--> quiz(3) ->
+
+::: quiz smp_mihon_coach_b_q3
+difficulty: easy
+question: 切符売りは、なぜ馬車がもう出たと言った？
+answer: 時刻表をなくした。
+answer: 馬が疲れていた。
+answer: わたしたちにもう一晩泊まってほしかった。
+correct: 3
+hint: ヨナが最後に話したことを思い出す。
+right: ヨナは、三時の街をもう一晩見てほしくて、馬車はもう出たと言った。
+wrong: 時刻表をなくしたのでも、馬が疲れたのでもない。ヨナは、もう一晩泊まってほしかった。
+:::
+
 # background: smp_bg_mihon_clock_tower
 { quiz_correct:
     # speaker: enemy

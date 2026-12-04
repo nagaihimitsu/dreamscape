@@ -49,7 +49,7 @@ INCLUDE modules.ink
 ……あの人、大丈夫かな
 -> END
 
-// ───── バトル（本筋）。battles/catalog.json の gt_agra_main_fatehpur_sikri_battle の storyId がこの knot を指す。1本の流れ（-> quiz(n) -> でクイズ）。
+// ───── バトル（本筋）。battles/catalog.json の gt_agra_main_fatehpur_sikri_battle の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_agra_main_fatehpur_sikri_battle ===
 # scene: battle
 # background: gt_bg_agra_fatehpur_sikri
@@ -108,7 +108,19 @@ INCLUDE modules.ink
 # speaker: enemy
 # voice: gt_agra_main_fatehpur_sikri_battle_mukesh_006
 だいたい、誰が言ったんだ、こんなこと。皇帝か？　自分は町ごと建てたくせに
--> quiz(1) ->
+
+::: quiz gt_agra_fatehpur_bridge_words
+difficulty: medium
+question: 大門の碑文には「世界は橋である。渡りなさい、だがその上に家を建ててはならない」とあります。これは誰の言葉の引用ですか？
+answer: マリアの子、イエス。
+answer: 結婚式の日に書かれた、アクバル帝の言葉。
+answer: 門を建てた人が、後の世の建設者への冗談として書いた言葉。
+correct: 1
+hint: イスラームの皇帝の門に刻まれたのは、別の宗教でも大切にされる人物の言葉だった。
+right: 門のアーチの碑文には「マリアの子イエス（彼に平安あれ）は言った。世界は橋である。渡りなさい、だがその上に家を建ててはならない」とあります。イスラームでもイエスは預言者イーサーとして敬われています。
+wrong: 碑文が引用しているのは、マリアの子イエスの言葉です。皇帝の冗談でも、職人の落書きでもありません。
+:::
+
 # background: gt_bg_agra_fatehpur_sikri
 { quiz_correct:
     # speaker: enemy
@@ -148,7 +160,19 @@ INCLUDE modules.ink
 # speaker: enemy
 # voice: gt_agra_main_fatehpur_sikri_battle_mukesh_011
 でも、変じゃないですか。家を建てるなと刻んだ皇帝が、そもそも、なんでこんな所に町を一つ建てたんです
--> quiz(2) ->
+
+::: quiz gt_agra_fatehpur_saint_for_heir
+difficulty: easy
+question: アクバル帝が初めてシークリーの村を訪れたのは、なぜですか？
+answer: 湖の周りの森で虎を狩るため。
+answer: アーグラの宮殿を焼いた火事から逃れるため。
+answer: 跡継ぎを授かるよう、スーフィーの聖者シャイフ・サリーム・チシュティーの祝福を求めるため。
+correct: 3
+hint: 皇帝には、まだ跡継ぎがいなかった。生まれた皇子は、ある人の名前をもらっている。
+right: 跡継ぎのいなかったアクバルは、シークリー村の聖者シャイフ・サリーム・チシュティーに助言を求めました。1569年、皇子が生まれ、聖者の名を取ってサリームと名付けられます。後の皇帝ジャハーンギールです。
+wrong: アクバルが訪ねたのは、跡継ぎを願って聖者サリーム・チシュティーに会うためでした。生まれた皇子サリームの名は、この聖者にちなみます。
+:::
+
 # background: gt_bg_agra_fatehpur_sikri
 { quiz_correct:
     # speaker: enemy
@@ -187,7 +211,19 @@ INCLUDE modules.ink
 # speaker: enemy
 # voice: gt_agra_main_fatehpur_sikri_battle_mukesh_017
 で、皇帝は、息子のために建てたこの町に、何年住んだんです
--> quiz(3) ->
+
+::: quiz gt_agra_fatehpur_short_capital
+difficulty: medium
+question: ファテープル・シークリーは、どれくらいの期間ムガルの都でしたか？
+answer: 200年以上。
+answer: 1585年まで。築かれてからおよそ15年だけ。
+answer: 一度もない。建物が一つも完成しないうちに、宮廷は去った。
+correct: 2
+hint: 壮大な町を築いた皇帝は、意外なほど早く、ここを後にした。
+right: 1569年に築かれたこの町は1585年まで首都の役目を果たし、その後宮廷は去りました。十五年ほどで主を失った町が、今もほぼそのまま残っています。
+wrong: 首都だったのは1585年までの十五年ほどです。建物は完成し、宮廷も暮らしましたが、皇帝はやがてこの町を後にしました。
+:::
+
 # background: gt_bg_agra_fatehpur_sikri
 { quiz_correct:
     # speaker: enemy

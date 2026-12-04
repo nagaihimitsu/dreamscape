@@ -29,24 +29,24 @@
 | `cities/mihon/mihon.data.json#city` | 都市。制作の状態 `productionStatus`（見本は `"complete"`）、予定の観光地 | `都市 mihon のデータファイル …mihon.data.json に "city"（都市）がありません` |
 | `cities/mihon/mihon.data.json#travel` | 地点（宿・時計塔）、全地点間の経路、地図のイベント、夜の画面の彼女の一言と、時計塔の写真札を選んだときの彼女のひと言（どちらも任意の項目） | `都市 mihon のデータファイル …mihon.data.json に "travel"（地点・経路・地図のイベント）がありません` |
 | `cities/mihon/mihon.data.json#travelSettings` | 宿の地点・宿泊費・再挑戦の間隔 | `都市 mihon のデータファイル …mihon.data.json に "travelSettings"（宿の地点・宿泊費・再挑戦の間隔）がありません` |
-| `cities/mihon/mihon.data.json#quizzes` | 通常戦の3択3問（`smp_mihon_main_clock_tower_quiz`）と都市フィナーレの3択5問（`smp_mihon_finale_quiz`）。問題は日本語だけ | `Unknown battle quizId: smp_mihon_…` |
+| `cities/mihon/mihon.data.json#sources` | クイズの問題の出典（問題IDごと）。問題そのものは、時計塔の場所のファイルの対決の knot にクイズの欄（`::: quiz <問題ID>`）で書く：通常戦の3択3問と都市フィナーレの3択5問。問題は日本語だけ | `問題 smp_mihon_… の出典がありません` |
 | `journey.data.json#romance/presentation.json` | 背景（宿は画像なしの `neutral`、時計塔は画像つき） | `Unknown date destination background` |
 | `journey.data.json#romance/date_destinations.json` | デートの行き先（時計塔の広場）と小話 | `Unknown date destination` |
 | `journey.data.json#romance/date_catalog.json` | 通常デート1件（2回の3択。Inkの場所のファイルの knot を住所で指す） | `Invalid content in romance/date_catalog.json` |
 | `journey.data.json#tourism/catalog.json` | 画像台帳・観光地・観察ポイント（hotspot） | `Invalid content in tourism/catalog.json` |
 | `journey.data.json#progression/journey.json` | 観光エピソードと都市フィナーレ（エピローグつき） | `Complete city has no city finale` |
 | `journey.data.json#progression/story.json` | 話し手の人物（通常戦の名乗る前の「青年」と、フィナーレの最後のトーマの `# speaker:`）。任意の部分「道中交流・会話と品物」のフラグ・人物・名前付きの条件もここに宣言する | `Undeclared person in # speaker: of the knot smp_mihon_main_clock_tower …: smp_mihon_clock_keeper` |
-| `journey.data.json#battles/catalog.json` | 通常戦（3問）と都市フィナーレ（5問）。会話はどちらもInkの1本の流れ（段階5）に書く | `Invalid content in battles/catalog.json` |
-| `cities/mihon/smp_mihon_clock_tower.ink` | 時計塔の場所のファイル：観光案内・通常戦の会話（1本の流れ。段階5）・都市フィナーレの会話（会場が時計塔なので、ここに書く）・通常デートの会話と、時計塔で起きる差し込みの場面（任意の部分） | `Unknown storyId: places/smp_mihon_clock_tower.smp_mihon_date_tower_square` |
+| `journey.data.json#battles/catalog.json` | 通常戦（3問）と都市フィナーレ（5問）。会話はどちらもInkの1本の流れ（段階5）に書く | `knot smp_mihon_… を指す相手がいません（Quiz block outside a battle）` |
+| `cities/mihon/smp_mihon_clock_tower.ink` | 時計塔の場所のファイル：観光案内・通常戦の会話（1本の流れ。段階5）・都市フィナーレの会話（会場が時計塔なので、ここに書く）・通常デートの会話と、時計塔で起きる差し込みの場面（任意の部分）。通常戦と都市フィナーレのクイズの欄もここ（出典は `mihon.data.json` の `sources`） | `"sources" の smp_mihon_… に当たるクイズの問題` |
 | `cities/mihon/smp_mihon_hotel.ink` | 宿の場所のファイル：都市エピローグ（到着の会話を書くときも、宿の場所のファイルに書く） | `Unknown epilogue story: places/smp_mihon_hotel.smp_mihon_epilogue` |
 | `public/assets/tourism/sample_trip/mihon_clock_tower.png` | 時計塔の自作画像（観察・背景） | `Missing public file: assets/tourism/sample_trip/mihon_clock_tower.png (searched public/ and authoring/templates/sample_trip/public/)` |
 | `public/assets/album/smp_album_clock_tower.webp` | 時計塔のアルバムの絵（デートの最後の行の写真の札 `# photo:` と、エピローグの `# recall:`。ファイル名がID） | `アルバムの絵がありません：…smp_album_clock_tower` |
 
-カタログ（`tourism/catalog.json`・`progression/journey.json` など）は、旅行編のデータファイル `journey.data.json` の `catalogs` に、種類の名前で入っています。この文書でカタログの名前を書いた所は、その中のことです。都市（`city`）・地点と経路（`travel`）・宿の設定（`travelSettings`）・交通判断台帳（`transit`）・クイズ（`quizzes`）は、都市のデータファイル `cities/mihon/mihon.data.json` の欄です。
+カタログ（`tourism/catalog.json`・`progression/journey.json` など）は、旅行編のデータファイル `journey.data.json` の `catalogs` に、種類の名前で入っています。この文書でカタログの名前を書いた所は、その中のことです。都市（`city`）・地点と経路（`travel`）・宿の設定（`travelSettings`）・交通判断台帳（`transit`）・クイズの問題の出典（`sources`）は、都市のデータファイル `cities/mihon/mihon.data.json` の欄です。
 
 各Inkの冒頭の `//` コメントに、その種類の脚本の規則を書いています。場所のファイル（都市のフォルダ `cities/mihon/` の台本）は、1つの場所の場面を knot ごとに1本にまとめる形です（knot の頭の札で種類・時点・順番を決め、カタログは「ストーリーID.knot」の住所で本筋を指す）。見本の Ink は、どれも場所のファイルです。
 
-4本の対決は、どれも1本の流れ（統一イベント設計の段階5）です。上から流れ、`-> quiz(1) ->` などでクイズの画面を出し、特殊戦は `-> reasoning ->` で資料を選ぶ画面に止まります（主張は手伝いの knot `<バトル>_claim`、追及は `<バトル>_press`。追及と違う資料の後は `-> stop` で止まる所へ戻る形）。書き方は [制作ガイド](../../CONTENT_GUIDE.md#対決の会話を1本の流れで書く段階5)。
+4本の対決は、どれも1本の流れ（統一イベント設計の段階5）です。上から流れ、クイズの欄（`::: quiz <問題ID>` から `:::` まで。問題・3つの答え・正解の番号・ヒント・解説）を置いた所でクイズの画面を出し、特殊戦は `-> reasoning ->` で資料を選ぶ画面に止まります（主張は手伝いの knot `<バトル>_claim`、追及は `<バトル>_press`。追及と違う資料の後は `-> stop` で止まる所へ戻る形）。書き方は [制作ガイド](../../CONTENT_GUIDE.md#対決の会話を1本の流れで書く段階5)。
 
 ## 任意の部分
 

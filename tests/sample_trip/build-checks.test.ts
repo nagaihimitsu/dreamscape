@@ -166,19 +166,22 @@ describe("A10 and a then: move (3.3 check 6, 2.3, 4.2)", () => {
   });
 });
 
-describe("a question's reveal on its battle's landmark photo (revealRegion, 2026-11-11)", () => {
-  /** The quizzes of the sample's city (its data file's quizzes). */
-  const QUIZZES = "cities/mihon/mihon.data.json#quizzes";
-  const withRegion = (quizId: string, index: number, region: unknown) => (text: string) => {
-    const quizzes = JSON.parse(text);
-    quizzes.find((quiz: { id: string }) => quiz.id === quizId).questions[index].revealRegion = region;
-    return JSON.stringify(quizzes);
+describe("a question's reveal on its battle's landmark photo (reveal:, 2026-11-11)", () => {
+  /** The clock tower's place file, with the main battle's and the finale's quiz blocks. */
+  const TOWER = "cities/mihon/smp_mihon_clock_tower.ink";
+  /** The question's quiz block with this `reveal:` line first (an existing one replaced). */
+  const withReveal = (questionId: string, reveal: string) => (text: string) => {
+    const open = `::: quiz ${questionId}\n`;
+    const start = text.indexOf(open) + open.length;
+    const end = text.indexOf("\n:::\n", start);
+    const body = text.slice(start, end).split("\n").filter((line) => !line.startsWith("reveal:")).join("\n");
+    return `${text.slice(0, start)}reveal: ${reveal}\n${body}${text.slice(end)}`;
   };
 
   it("stops one on a city finale's question (no landmark photo) and one outside the photo, naming the file", () => {
-    expect(() => validateContent(sampleWith({ [QUIZZES]: withRegion("smp_mihon_finale_quiz", 0, { x: 0.1, y: 0.1, width: 0.2, height: 0.2 }) })))
-      .toThrow(/写真の種明かし（revealRegion）は、対決の観光地の写真に重ねて出します：.*mihon\.data\.json の quizzes の smp_mihon_finale_quiz の問い smp_mihon_finale_q1 は都市フィナーレの問い/u);
-    expect(() => validateContent(sampleWith({ [QUIZZES]: withRegion("smp_mihon_main_clock_tower_quiz", 2, { x: 0.5, y: 0.5, width: 0.6, height: 0.2 }) })))
-      .toThrow(/mihon\.data\.json の quizzes の smp_mihon_main_clock_tower_quiz[\s\S]*写真の種明かしの範囲（revealRegion）が写真の外にはみ出しています/u);
+    expect(() => validateContent(sampleWith({ [TOWER]: withReveal("smp_mihon_finale_q1", "0.1 0.1 0.2 0.2") })))
+      .toThrow(/写真の種明かし（reveal:）は、対決の観光地の写真に重ねて出します：.*smp_mihon_clock_tower\.ink のクイズの欄（クイズ smp_mihon_finale_quiz） の問い smp_mihon_finale_q1 は都市フィナーレの問い/u);
+    expect(() => validateContent(sampleWith({ [TOWER]: withReveal("smp_mihon_clock_tower_q3", "0.5 0.5 0.6 0.2") })))
+      .toThrow(/smp_mihon_clock_tower\.ink のクイズの欄（クイズ smp_mihon_main_clock_tower_quiz）[\s\S]*写真の種明かしの範囲（クイズの欄の reveal: x y 幅 高さ）が写真の外にはみ出しています/u);
   });
 });

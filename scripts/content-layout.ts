@@ -185,13 +185,14 @@ export const scenarioStoryId = (fileName: string) => `places/${fileName}`;
 /**
  * The sections of a data file (DataFile). A city's data file has the city (`city`, the former `cities/<city>.json`), its
  * map (`travel`), its hotel and budget settings (`travelSettings`) and, in a journey with vehicles, its transit ledger
- * (`transit`); its tours, its quizzes and example quizzes. Either file may give parts of catalogs (`catalogs`, by the
- * catalog's kind, merged like the layers: the journey's data file first, then the cities' in the manifest's order).
+ * (`transit`) and its tours. Either file may give the sources of quiz questions (`sources`, by the question's ID; the
+ * questions are the scenario's quiz blocks, docs/16 stage 4b-2) and parts of catalogs (`catalogs`, by the catalog's kind,
+ * merged like the layers: the journey's data file first, then the cities' in the manifest's order).
  */
-export const DATA_SECTIONS = ["schemaVersion", "city", "travel", "travelSettings", "transit", "tours", "quizzes", "catalogs"] as const;
+export const DATA_SECTIONS = ["schemaVersion", "city", "travel", "travelSettings", "transit", "tours", "sources", "catalogs"] as const;
 export type DataSection = (typeof DATA_SECTIONS)[number];
 /** The sections only a city's data file has. */
-export const CITY_DATA_SECTIONS: ReadonlySet<DataSection> = new Set<DataSection>(["city", "travel", "travelSettings", "transit", "tours", "quizzes"]);
+export const CITY_DATA_SECTIONS: ReadonlySet<DataSection> = new Set<DataSection>(["city", "travel", "travelSettings", "transit", "tours"]);
 
 /**
  * Classify a file by its path relative to its layer (posix separators).

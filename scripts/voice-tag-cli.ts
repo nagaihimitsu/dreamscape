@@ -33,7 +33,7 @@ try {
   const files = [...new Set(plan.tag.map((line) => line.file))];
   for (const file of files) {
     const story = sources.storyFiles.find((item) => item.layer === journeyId && `${item.id}.ink` === file)!;
-    writeFileSync(story.file, insertVoiceTags(story.source, plan.tag.filter((line) => line.file === file)));
+    writeFileSync(story.file, insertVoiceTags(story.text, plan.tag.filter((line) => line.file === file)));
   }
   const recordedFile = plan.record.length ? writeRecordedClips(root, journeyId, new Map([...history.recorded, ...plan.record])) : undefined;
   const refused = [...delivered.refused, ...plan.refused];

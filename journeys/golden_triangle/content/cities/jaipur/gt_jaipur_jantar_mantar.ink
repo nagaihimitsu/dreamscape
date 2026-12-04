@@ -44,7 +44,7 @@ INCLUDE modules.ink
 ……あの人、すごい勢い。何かに怒ってるみたい
 -> END
 
-// ───── バトル（本筋）。battles/catalog.json の gt_jaipur_main_jantar_mantar_battle の storyId がこの knot を指す。1本の流れ（-> quiz(n) -> でクイズ）。
+// ───── バトル（本筋）。battles/catalog.json の gt_jaipur_main_jantar_mantar_battle の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_jaipur_main_jantar_mantar_battle ===
 # scene: battle
 # background: gt_bg_jaipur_jantar_mantar
@@ -97,7 +97,19 @@ INCLUDE modules.ink
 十二時になったら、この日時計が、わたしの正しさを証明しますから
 # speaker: narrator
 {heroine_name}は、斜面の影と、女性の自信に満ちた顔を見比べた。ふと、素朴な疑問が浮かぶ。この影は、何の時刻を示しているのだろう。
--> quiz(1) ->
+
+::: quiz gt_jaipur_jantar_local_time
+difficulty: easy
+question: 巨大な日時計サムラート・ヤントラの影は、どんな時刻を示しますか？
+answer: 携帯電話と同じ、インド標準時。
+answer: ジャイプールの上空の太陽の位置で決まる、地方時。
+answer: 昔のイギリス人役人のための、ロンドンの時刻。
+correct: 2
+hint: 日時計が知っているのは、頭の上の太陽だけ。
+right: サムラート・ヤントラの影が示すのは、ジャイプールの太陽の位置で決まる地方時です。国全体で使う標準時とは別のものです。
+wrong: 日時計が示すのは、その土地の太陽による地方時です。携帯の標準時とも、ロンドンの時刻とも違います。
+:::
+
 # background: gt_bg_jaipur_jantar_mantar
 { quiz_correct:
     # speaker: heroine
@@ -129,7 +141,19 @@ INCLUDE modules.ink
 # voice: gt_jaipur_main_jantar_mantar_003
 # photo: gt_album_j019 # photo_caption: 目盛りが、すごく細かい
 わ……目盛りが、すごく細かい。大きいのは、見せびらかすためじゃなかったんだ
--> quiz(2) ->
+
+::: quiz gt_jaipur_jantar_two_seconds
+difficulty: medium
+question: ジャイプールのサムラート・ヤントラは、どれくらい精密に時刻を測ることができますか？
+answer: 約2秒の精度まで。
+answer: 1時間単位までしか測れない。
+answer: 午前か午後かが分かるだけ。
+correct: 1
+hint: 装置が巨大なのは、目盛りを細かく刻むため。
+right: ジャイプールのサムラート・ヤントラは、時刻を約二秒の精度で測ることができます。巨大な大きさが、細かな目盛りを可能にしました。
+wrong: 精度は約二秒です。大きな日時計ほど影の動きが目に見えやすく、細かく刻めます。
+:::
+
 # background: gt_bg_jaipur_jantar_mantar
 { quiz_correct:
     # speaker: enemy
@@ -168,7 +192,19 @@ INCLUDE modules.ink
 シャーストリーは暦の冊子を閉じ、ようやく立ち上がった。
 # speaker: narrator
 若い天文学者に向ける目は、意地悪ではなかった。孫の宿題を見る目だった。
--> quiz(3) ->
+
+::: quiz gt_jaipur_jantar_time_correction
+difficulty: hard
+question: ディヴィヤの携帯で12時ちょうどなのに、影は正午の線に届いていません。なぜですか？
+answer: 日時計は1900年代の初めから壊れているから。
+answer: 影は、月が出ているときにしか正しく動かないから。
+answer: 標準時を得るには、経度の差と、一年の中の時期による違いを補正しなければならないから。
+correct: 3
+hint: 国中が同じ時計を使っても、太陽が真南に来る時刻は、東と西で違う。
+right: 日時計の地方時を標準時に直すには、経度の差と、季節による日々のずれを補正する式を使います。ジャイプールは標準時の基準より西にあるため、太陽が南中するのは時計の正午より遅くなります。
+wrong: 日時計は壊れていません。地方時から標準時を求めるには、経度の差と季節のずれを補正する必要があります。
+:::
+
 # background: gt_bg_jaipur_jantar_mantar
 { quiz_correct:
     # speaker: heroine

@@ -30,14 +30,14 @@ INCLUDE modules.ink
 -> END
 
 // ───── 特殊戦B・矛盾追及（本筋。battles/catalog.json の format: "B"、reasoning.kind: "contradiction"。storyId がこの住所を指す）。
-// - knot の名前はバトルID。1本の流れ（段階5）：-> quiz(n) -> でクイズ、-> reasoning -> が止まる所（資料を選ぶ画面）。reasoning.roundIndex（ここでは1）の
+// - knot の名前はバトルID。1本の流れ（段階5）：クイズの欄（::: quiz）でクイズ、-> reasoning -> が止まる所（資料を選ぶ画面）。reasoning.roundIndex（ここでは1）の
 //   とおり、第1問の後・第2問の前に止まる。主張は手伝いの knot <バトル>_claim に書き、止まる所の前に -> <バトル>_claim -> で流す
 //   （手がかり帳の「主張」も、ゲームがこの knot を読んで出す）。追及（ゆさぶり）の文は <バトル>_press（手がかり帳の「追及で聞いたこと」）。
 //   <バトル> は、この knot の名前（smp_mihon_special_b_market）。
 // - 止まる所から戻ると reasoning_action が "press"（追及）か "evidence"（資料）で、資料なら evidence_result が "success" か "failure"。
 //   追及と違う資料の後に -> stop と書くと、止まる所（- (stop)）へ戻って選び直せる（決定35。書かなければ次へ進む）。
 //   正しい資料の後は -> stop と書かずに次の問いへ進む（戻ってばかりの流れはビルドが止める）。資料は得点を変えない。
-// - 正しい資料（correctClueIds）は1つ。どの資料が正しいかは台詞で明かさない。証拠の判定と英語3択はゲーム側。
+// - 正しい資料（correctClueIds）は1つ。どの資料が正しいかは台詞で明かさない。証拠の判定と3択はゲーム側。
 // - 主張は大きすぎる断言にし、資料1枚で崩れるようにする。
 === smp_mihon_special_b_market ===
 # scene: battle
@@ -50,7 +50,19 @@ INCLUDE modules.ink
 みんな、来られるときに来るんですよね。三時に会おう、って
 # speaker: enemy
 それよ。あの時計のせいで、街じゅうがのんびりになったの。朝市の始まり方から教えてあげる
--> quiz(1) ->
+
+::: quiz smp_mihon_market_b_q1
+difficulty: easy
+question: 朝市はどうやって始まる？
+answer: 塔の鐘が鳴る。
+answer: 店主たちが手をたたく。
+answer: ラジオが時刻を知らせる。
+correct: 2
+hint: 塔の鐘は時刻を知らせない。
+right: 店主たちが手をたたいた合図で、朝市は一斉に始まる。
+wrong: 塔の鐘は時刻の合図ではない。朝市は店主たちが手をたたいて始める。
+:::
+
 # background: smp_bg_mihon_market
 { quiz_correct:
     # speaker: enemy
@@ -79,7 +91,19 @@ INCLUDE modules.ink
 サラは資料を読むと、自分の店の棚をふり返った。砂時計が、ちょうど落ちきるところだった。
 # speaker: enemy
 ……これ、わたしのことじゃない。でも、まだ答えは聞いてないわよ
--> quiz(2) ->
+
+::: quiz smp_mihon_market_b_q2
+difficulty: easy
+question: パン屋はパンの焼き時間をどう計る？
+answer: 塔の時計で。
+answer: 隣の人に聞いて。
+answer: 砂時計で。
+correct: 3
+hint: 塔の時計は止まっている。
+right: パン屋は砂時計で焼き時間を計っている。
+wrong: 塔の時計は止まっているので使えない。パン屋は砂時計で計る。
+:::
+
 # background: smp_bg_mihon_market
 { quiz_correct:
     # speaker: enemy
@@ -90,7 +114,19 @@ INCLUDE modules.ink
 }
 # speaker: heroine
 塔の時計がなくても、時間の計り方はあるんですね
--> quiz(3) ->
+
+::: quiz smp_mihon_market_b_q3
+difficulty: easy
+question: では、この街の人は時間を守る？
+answer: 守る。それぞれのやり方で。
+answer: 守らない。誰も。
+answer: 町長だけが守る。
+correct: 1
+hint: 朝市の合図とパンの焼き時間を思い出す。
+right: 手の合図や砂時計など、それぞれのやり方で時間を守っている。
+wrong: 誰も守らないわけではない。朝市の合図や砂時計のように、それぞれのやり方で守っている。
+:::
+
 # background: smp_bg_mihon_market
 { quiz_correct:
     # speaker: enemy

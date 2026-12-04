@@ -22,7 +22,7 @@ INCLUDE modules.ink
 今の、巻き戻したのわたしじゃないよね
 -> END
 
-// ───── バトル（本筋）。battles/catalog.json の milano_galleria_01 の storyId がこの knot を指す。1本の流れ（-> quiz(n) -> でクイズ）。
+// ───── バトル（本筋）。battles/catalog.json の milano_galleria_01 の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
 === milano_galleria_01 ===
 # scene: battle
 # background: milano_galleria
@@ -42,7 +42,19 @@ INCLUDE modules.ink
 誰が撮っていいって？
 # speaker: enemy
 ガッレリアを歩いてて、背景になるなって方が難しいよ
--> quiz(1) ->
+
+::: quiz milano_galleria_q1
+difficulty: easy
+question: この屋根付き通路では、どの場所の間を歩けますか。
+answer: 城から旧港まで。
+answer: ドゥオモからスカラ座まで。
+answer: ブレラから旧食堂まで。
+correct: 2
+hint: 一方の出口では教会に、もう一方では舞台芸術に出合う。
+right: ガッレリアは大聖堂側とスカラ座側をつなぐ。店に用がなくても、人がここを通る理由がある。
+wrong: 城と港、ブレラと旧食堂はこの通路の両端ではない。 ガッレリアは大聖堂側とスカラ座側をつなぐ。店に用がなくても、人がここを通る理由がある。
+:::
+
 # background: milano_galleria
 { quiz_correct:
 # speaker: heroine
@@ -61,7 +73,19 @@ INCLUDE modules.ink
 # speaker: heroine
 # emotion: serious
 ……ほんとだ。これはわたしが消します
--> quiz(2) ->
+
+::: quiz milano_galleria_q2
+difficulty: medium
+question: なぜガッレリアを街の客間と呼ぶのでしょう。
+answer: 人々がそこで会い、時間を過ごすから。
+answer: 画家が肖像を描くために借りるから。
+answer: かつて家具だけを売っていたから。
+correct: 1
+hint: drawing room は家の中で人を迎える部屋。
+right: 立ち話や散策、食事を楽しむ場所として街の暮らしに組み込まれている。
+wrong: drawing の一語から画室を連想する読みや、家具販売に限定する説明では、愛称を説明できない。 立ち話や散策、食事を楽しむ場所として街の暮らしに組み込まれている。
+:::
+
 # background: milano_galleria
 { quiz_correct:
 # speaker: heroine
@@ -82,7 +106,19 @@ INCLUDE modules.ink
 次はあれだ。「ミラノの幸運の香り」。回る人と、この街の牛。説明いらずだろ
 # speaker: milano_galleria_bag_woman
 その牛、ほんとにミラノの牛？
--> quiz(3) ->
+
+::: quiz milano_galleria_bull_city
+difficulty: easy
+question: ガッレリアの雄牛のモザイクが表す都市はどこ？
+answer: ミラノ。
+answer: ヴェネツィア。
+answer: トリノ。
+correct: 3
+hint: 観察の資料『雄牛の出身地』を思い出そう。
+right: 雄牛はトリノの紋章。ミラノの床で、別の街の印の上に人が集まっている。
+wrong: 床がある都市はミラノ。描かれた雄牛が表す都市はトリノで、ヴェネツィアでもない。
+:::
+
 # background: milano_galleria
 { quiz_correct:
 # speaker: heroine

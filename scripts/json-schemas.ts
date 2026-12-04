@@ -52,7 +52,7 @@ type Target = { file: string; titleJa: string; schema: z.ZodType | DataSchema; p
   /** A catalog merged from layers: its merge table (a layer's file may leave out the keys it lists). */
   fragment?: FieldTable };
 /** A data file's schema: its sections, each another schema file (by its `file`), a list of one for a list section. */
-type DataSchema = { sections: Record<string, { file: string; list?: boolean }>; required: string[] };
+type DataSchema = { sections: Record<string, { file: string; list?: boolean; byId?: boolean }>; required: string[] };
 const layers = ["content", "journeys/*/content", "authoring/templates/*"];
 const inJourneys = (relative: string) => layers.slice(1).map((layer) => `/${layer}/${relative}`);
 
@@ -85,8 +85,8 @@ export const CATALOG_SCHEMAS: Record<MergedKind, { titleJa: string; schema: z.Zo
 };
 
 const catalogFile = (kind: string) => kind.replace(".json", "").replace("/", "-");
-/** A data file's `catalogs`: each catalog's part, by its kind (content-layout.ts DATA_SECTIONS). */
-const catalogSections = { catalogs: { file: "catalogs" } };
+/** A data file's `sources` (quiz questions' sources, by question ID) and `catalogs` (each catalog's part, by its kind): content-layout.ts DATA_SECTIONS. */
+const catalogSections = { sources: { file: "quiz-source", byId: true }, catalogs: { file: "catalogs" } };
 
 export const SCHEMA_TARGETS: readonly Target[] = [
   { file: "manifest", titleJa: "旅行編の登録（manifest.json）", schema: journeyManifestSchema, patterns: inJourneys("manifest.json") },
@@ -95,13 +95,13 @@ export const SCHEMA_TARGETS: readonly Target[] = [
     schema: { sections: catalogSections, required: ["schemaVersion"] } },
   { file: "city-data", titleJa: "都市のデータファイル（cities/<都市ID>/<都市ID>.data.json）", patterns: inJourneys("cities/*/*.data.json"),
     schema: { sections: { city: { file: "city" }, travel: { file: "travel" }, travelSettings: { file: "travel-settings" }, transit: { file: "transit-ledger" },
-      tours: { file: "tour", list: true }, quizzes: { file: "quiz", list: true }, ...catalogSections },
+      tours: { file: "tour", list: true }, ...catalogSections },
     required: ["schemaVersion", "city", "travel", "travelSettings"] } },
   { file: "city", titleJa: "都市（データファイルの city）", schema: content.citySchema, patterns: [] },
   { file: "travel", titleJa: "都市の地点・経路・出来事（データファイルの travel）", schema: travelCatalogSchema, patterns: [] },
   { file: "travel-settings", titleJa: "都市の旅行設定（データファイルの travelSettings）", schema: travelSettingsSchema, patterns: [] },
   { file: "transit-ledger", titleJa: "交通判断台帳（データファイルの transit）", schema: transitLedgerSchema, patterns: [] },
-  { file: "quiz", titleJa: "クイズ（データファイルの quizzes）", schema: content.quizSchema, patterns: [] },
+  { file: "quiz-source", titleJa: "クイズの問題の出典（データファイルの sources の、問題IDごとの一覧の1つ）", schema: content.quizSourceSchema, patterns: [] },
   { file: "tour", titleJa: "ツアー（データファイルの tours）", schema: tourSchema, patterns: [] },
   // The catalogs: a core layer's file at its kind's path, a journey's part in its data files' `catalogs`.
   ...Object.entries(CATALOG_SCHEMAS).map(([kind, { titleJa, schema }]) => ({
@@ -134,7 +134,8 @@ function dataJsonSchema(schema: DataSchema): Record<string, unknown> {
     properties: Object.fromEntries(Object.keys(CATALOG_SCHEMAS).map((kind) => [kind, ref(catalogFile(kind))])) };
   return { $schema: "https://json-schema.org/draft/2020-12/schema", type: "object", additionalProperties: false,
     properties: { schemaVersion: { const: 1 }, ...Object.fromEntries(Object.entries(schema.sections).map(([name, section]) =>
-      [name, section.file === "catalogs" ? catalogs : section.list ? { type: "array", items: ref(section.file) } : ref(section.file)])) },
+      [name, section.file === "catalogs" ? catalogs : section.list ? { type: "array", items: ref(section.file) }
+        : section.byId ? { type: "object", additionalProperties: { type: "array", minItems: 1, items: ref(section.file) } } : ref(section.file)])) },
     required: schema.required };
 }
 

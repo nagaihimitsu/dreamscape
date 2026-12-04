@@ -82,13 +82,13 @@ export function revealRegionProblem(quiz: Pick<QuizDefinition, "landmarkId" | "q
   tourism: Pick<TourismCatalog, "landmarks" | "assets">, file: string): string | undefined {
   const lone = quiz.questions.find((item) => item.revealImageAssetId !== undefined && !item.revealRegion);
   if (lone)
-    return `写真の種明かしの写真（revealImageAssetId）は、範囲（revealRegion）と一緒に書きます：${file} の問い ${lone.id}` +
+    return `写真の種明かしの写真（reveal_photo:）は、範囲（reveal:）と一緒に書きます：${file} の問い ${lone.id}` +
       `（A revealImageAssetId without a revealRegion: ${lone.id}）`;
   const question = quiz.questions.find((item) => item.revealRegion);
   if (!question) return undefined;
-  const head = `写真の種明かし（revealRegion）は、対決の観光地の写真に重ねて出します：${file} の問い ${question.id} は`;
+  const head = `写真の種明かし（reveal:）は、対決の観光地の写真に重ねて出します：${file} の問い ${question.id} は`;
   if (quiz.landmarkId === null)
-    return `${head}都市フィナーレの問いなので、写真がありません。revealRegion（と revealCaptionJa）を消してください` +
+    return `${head}都市フィナーレの問いなので、写真がありません。reveal:（と reveal_caption:）を消してください` +
       `（A city finale's question has no landmark photo for its revealRegion: ${question.id}）`;
   const landmark = tourism.landmarks.find((item) => item.id === quiz.landmarkId);
   if (!landmark || !tourism.assets.some((asset) => asset.id === landmark.imageAssetId))
@@ -98,7 +98,7 @@ export function revealRegionProblem(quiz: Pick<QuizDefinition, "landmarkId" | "q
   const photos = observationPhotoIds(landmark);
   const elsewhere = quiz.questions.find((item) => item.revealImageAssetId !== undefined && !photos.includes(item.revealImageAssetId));
   if (elsewhere)
-    return `写真の種明かしの写真（revealImageAssetId: ${elsewhere.revealImageAssetId}）は、観光地 ${landmark.id} の観察の写真` +
+    return `写真の種明かしの写真（reveal_photo: ${elsewhere.revealImageAssetId}）は、観光地 ${landmark.id} の観察の写真` +
       `（imageAssetId と observationImageAssetIds）のどれかにしてください：${file} の問い ${elsewhere.id}` +
       `（A reveal's photo is one of its landmark's observation photos: ${elsewhere.id}）`;
   return undefined;

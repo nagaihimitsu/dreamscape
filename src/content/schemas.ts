@@ -367,6 +367,20 @@ export const battleCatalogSchema = z
  * A quiz's question (docs/16 stage 4b, 2026-12-04 user decision): in Japanese only. The English version shows its English
  * (the journey's English table, en/; a question without it shows in Japanese).
  */
+/** A source of a quiz question's explanation (a data file's `sources` lists a question's under its ID; docs/16 stage 4b-2). */
+export const quizSourceSchema = z
+  .object({
+    publisher: text,
+    title: text,
+    url: z.url({ protocol: /^https$/ }),
+    checkedAt: z.iso.date(),
+    claimType: z.enum(["documented_fact", "interpretation", "legend"]),
+    claimJa: japaneseText,
+  })
+  .strict();
+/** A question's sources: one or more. */
+export const quizSourcesSchema = z.array(quizSourceSchema).min(1);
+
 export const quizQuestionSchema = z
   .object({
     id,
@@ -385,20 +399,7 @@ export const quizQuestionSchema = z
     hintJa: japaneseText,
     correctExplanationJa: japaneseText,
     incorrectExplanationJa: japaneseText,
-    sources: z
-      .array(
-        z
-          .object({
-            publisher: text,
-            title: text,
-            url: z.url({ protocol: /^https$/ }),
-            checkedAt: z.iso.date(),
-            claimType: z.enum(["documented_fact", "interpretation", "legend"]),
-            claimJa: japaneseText,
-          })
-          .strict(),
-      )
-      .min(1),
+    sources: quizSourcesSchema,
     difficulty: z.enum(["easy", "medium", "hard"]),
   })
   .strict();
@@ -418,7 +419,7 @@ export const battleQuestionSchema = quizQuestionSchema.extend({
    * photo, as an observation hotspot's region). content:build checks that the battle has a landmark photo.
    */
   revealRegion: imageRegionSchema(
-    "写真の種明かしの範囲（revealRegion）が写真の外にはみ出しています。x + width と y + height を1以下にしてください" +
+    "写真の種明かしの範囲（クイズの欄の reveal: x y 幅 高さ）が写真の外にはみ出しています。x + 幅 と y + 高さ を1以下にしてください" +
     "（Reveal region exceeds image bounds）",
   ).optional(),
   /**

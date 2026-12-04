@@ -44,7 +44,7 @@ INCLUDE modules.ink
 彼女はカメラを構えた。画面の端に、日傘と大根が入り込む。
 -> END
 
-// ───── バトル（本筋）。battles/catalog.json の gt_jaipur_main_hawa_mahal_battle の storyId がこの knot を指す。1本の流れ（-> quiz(n) -> でクイズ）。
+// ───── バトル（本筋）。battles/catalog.json の gt_jaipur_main_hawa_mahal_battle の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
 // 頭の札（結果を初めて記録したとき1回当たる）：報告のお礼のガウラの大根を受け取る。宿で休むと、眠る前に宿の台所へ渡り（持ち物から消える）、
 // 起きた後の朝食に戻ってくる（gt_jaipur_inserts.ink の gt_jaipur_hotel_radish_night・gt_jaipur_hotel_radish_morning）。
 === gt_jaipur_main_hawa_mahal_battle ===
@@ -108,7 +108,19 @@ INCLUDE modules.ink
 # speaker: enemy
 # voice: gt_jaipur_main_hawa_mahal_battle_gaura_007
 ついでに、あの屋根の形。ガイドが毎日、何かにたとえてるのよ。四十年聞いてるのに、いつも途中で客が来て聞きそびれる
--> quiz(1) ->
+
+::: quiz gt_jaipur_hawa_crown_shape
+difficulty: easy
+question: 野菜売りの女性は、ガイドたちがいつもハワー・マハルのとがった頂を何かにたとえると言います。それは何を表しているといわれますか？
+answer: 窓が小さな巣房のように見えるので、蜂の巣。
+answer: クリシュナ神の冠。
+answer: 風を受ける船の帆。
+correct: 2
+hint: 建てた王は、ある神を深く信仰していた。
+right: 頂上のピラミッドのような形は、クリシュナ神の冠を表すと説明されています。ハワー・マハルは「ジャイプールの冠」とも呼ばれます。
+wrong: 頂上の形は、クリシュナ神の冠を表すと紹介されています。蜂の巣や帆も似て見えますが、案内で語られるのは冠です。
+:::
+
 # background: gt_bg_jaipur_hawa_mahal
 { quiz_correct:
     # speaker: enemy
@@ -138,7 +150,19 @@ INCLUDE modules.ink
 # reaction: heroine,surprised,question
 # voice: gt_jaipur_main_hawa_mahal_005
 あれ……どうやって上がるの？
--> quiz(2) ->
+
+::: quiz gt_jaipur_hawa_ramps
+difficulty: medium
+question: ハワー・マハルの中では、見学者はどうやって上の階へ上がりますか？
+answer: それぞれの窓の裏にある、狭い木のはしごで。
+answer: 王家のために後から付けられた、古い昇降機で。
+answer: 階段ではなく、傾斜路（スロープ）で。
+correct: 3
+hint: 中に入って探しても、階段が見つからない。
+right: ハワー・マハルの上の階へは、階段ではなく傾斜路で上ります。正面には入口がなく、入るのは裏側からです。
+wrong: 上の階へは傾斜路で上ります。はしごや昇降機ではありません。
+:::
+
 # background: gt_bg_jaipur_hawa_mahal
 { quiz_correct:
     # speaker: heroine
@@ -190,7 +214,19 @@ INCLUDE modules.ink
 窓の数を数えようとして、{heroine_name}はすぐに諦めた。
 # speaker: narrator
 中からでは、とても数えきれない。ガウラは四十年、外から数え続けてきたのだ。
--> quiz(3) ->
+
+::: quiz gt_jaipur_hawa_window_count
+difficulty: medium
+question: 野菜売りの女性は40年間窓を数えてきて、いつも951になります。ハワー・マハルの窓の数として、一般に示されるのはどれですか？
+answer: 窓は953ある。
+answer: 窓は365ある。一年の一日に一つずつ。
+answer: 窓は108ある。数珠の玉のように。
+correct: 1
+hint: 四十年数えた数に、とても近い。
+right: ハワー・マハルの窓（ジャローカー）は953と紹介されています。通りから数えて951なら、ほとんど当たりです。
+wrong: 一般に示される窓の数は953です。年の日数や数珠の玉の数ではありません。
+:::
+
 # background: gt_bg_jaipur_hawa_mahal
 { quiz_correct:
     # speaker: heroine
@@ -272,7 +308,7 @@ INCLUDE modules.ink
 宿の台所に渡しなさい。明日の朝、あんたの皿に戻ってくるから
 -> END
 
-// ───── 都市フィナーレ。battles/catalog.json の gt_jaipur_finale_battle の storyId がこの knot を指す。1本の流れ（-> quiz(n) -> でクイズ）。
+// ───── 都市フィナーレ。battles/catalog.json の gt_jaipur_finale_battle の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
 // 最後の踊りはミニゲーム「花婿の行列で踊る」（# minigame: baraat_dance）。結果で変わるのは結びの前の数行だけ。
 === gt_jaipur_finale_battle ===
 # scene: battle
@@ -357,7 +393,19 @@ INCLUDE modules.ink
 # cutin: name
 # voice: gt_jaipur_finale_battle_pooja_002
 わたしはプージャー。花嫁のいとこよ。一問目。この町は、どうしてピンク色なのか。わかる？
--> quiz(1) ->
+
+::: quiz gt_jaipur_finale_pink_city
+difficulty: easy
+question: 花嫁のいとこが門をふさいで尋ねます。「私たちの旧市街は、なぜピンクなの？」最も適切な答えはどれですか？
+answer: ピンクの石は、ジャイプールの周りの丘でしか採れないから。
+answer: 1876年の王族の訪問に合わせて、王が歓迎の色であるピンクに塗らせたと広く言われているから。
+answer: 1950年代に、塗料会社が町に塗料を無料で配ったから。
+correct: 2
+hint: 石の色ではない。客を迎えるために、町ごと塗り替えたと言われている。
+right: 1876年の英国皇太子の訪問に合わせ、マハーラージャ・ラーム・シング2世が町をもてなしの色であるピンクに塗らせたと広く言われています。今も旧市街では、ピンクを保つことが決まりになっています。
+wrong: ピンクは石の色ではなく、塗られた色です。1876年の英国皇太子の訪問を、もてなしの色で迎えたのが始まりと広く言われています。
+:::
+
 # background: gt_bg_jaipur_hawa_mahal_night
 { quiz_correct:
     # speaker: narrator
@@ -391,7 +439,19 @@ INCLUDE modules.ink
 # speaker: gt_pooja
 # voice: gt_jaipur_finale_battle_pooja_005
 この町の王様の称号、サワーイー。その意味、デリーの人は知らないでしょう？
--> quiz(2) ->
+
+::: quiz gt_jaipur_finale_sawai_title
+difficulty: medium
+question: ジャイプールの王たちは「サワーイー」という称号を用いました。どういう意味ですか？
+answer: 一と四分の一。
+answer: 太陽の子。
+answer: ピンクの町の守り手。
+correct: 1
+hint: 数で表すと、一より少しだけ多い。
+right: 「サワーイー」は「一と四分の一」という意味です。皇帝アウラングゼーブがジャイ・シング2世に与えた称号で、その子孫が受け継ぎました。
+wrong: サワーイーは「一と四分の一」。アウラングゼーブがジャイ・シング2世に贈った称号で、子孫に受け継がれました。
+:::
+
 # background: gt_bg_jaipur_hawa_mahal_night
 { quiz_correct:
     # speaker: heroine
@@ -429,7 +489,19 @@ INCLUDE modules.ink
 # speaker: gt_pooja
 # voice: gt_jaipur_finale_battle_pooja_008
 三問目。この町はね、きちんと設計して造られたの。誰が、どうやって設計したと思う？
--> quiz(3) ->
+
+::: quiz gt_jaipur_finale_city_planner
+difficulty: medium
+question: ジャイプールの都市計画の功績の多くは誰のものとされ、町はどのように区画されましたか？
+answer: ロンドンの街路をまねた、イギリス人の技師。
+answer: 星だけを頼りに通りを一本ずつ決めた、王の占星術師。
+answer: インドの古い建築の手引書シルパ・シャーストラに従った、ヴィディヤーダル・バッターチャーリヤ。
+correct: 3
+hint: この町は、インドの古い建築の手引きに沿って、一人の設計者が線を引いた。
+right: ジャイプールの設計の功績の多くは、ヴィディヤーダル・バッターチャーリヤに帰されます。町は古代インドの建築書シルパ・シャーストラに沿って区画され、インドで最もよく計画された町の一つとされています。
+wrong: 設計者として名が挙がるのはヴィディヤーダル・バッターチャーリヤです。町はシルパ・シャーストラという建築の手引きに沿って区画されました。
+:::
+
 # background: gt_bg_jaipur_hawa_mahal_night
 { quiz_correct:
     # speaker: heroine
@@ -463,7 +535,19 @@ INCLUDE modules.ink
 # local_word: gt_jaipur_word_nani
 # voice: gt_jaipur_finale_battle_pooja_012
 最後の二問は、ナーニーが出すって！　一問目。春になると、女の人たちの行列がこの通りを通る。何のお祭り？
--> quiz(4) ->
+
+::: quiz gt_jaipur_finale_gangaur
+difficulty: medium
+question: 毎年春、女性たちの祭りの行列がシティ・パレスの女性の居住区を出て、この通りを進みます。何という祭りですか？
+answer: 色の祭り、ホーリー。
+answer: 女神ガウリーをたたえる、ガンガウル。
+answer: 光の祭り、ディーワーリー。
+correct: 2
+hint: 女性たちが女神に夫婦の幸せを祈る、春の祭り。
+right: 春のチャイトラ月に祝われるガンガウルは、女神ガウリー（パールヴァティー）を敬う祭りで、とくに女性たちが祝います。ジャイプールでは、行列がシティ・パレスの女性の居住区の門から出て、旧市街を進みます。
+wrong: この行列はガンガウルです。女神ガウリーを敬う春の祭りで、シティ・パレスの女性の居住区から旧市街へと練り歩きます。
+:::
+
 # background: gt_bg_jaipur_hawa_mahal_night
 { quiz_correct:
     # speaker: heroine
@@ -500,7 +584,19 @@ INCLUDE modules.ink
 # speaker: gt_jaipur_bride_grandmother
 # voice: gt_jaipur_finale_battle_jaipur_bride_grandmother_003
 この窓はね、向かいの宮殿の窓と同じ作り。こんな細かな格子は、何のためにあったと思う？
--> quiz(5) ->
+
+::: quiz gt_jaipur_finale_screened_windows
+difficulty: easy
+question: 花嫁の祖母は、ハワー・マハルの格子窓が何のために造られたのかを尋ねます。答えは何ですか？
+answer: 王家の女性たちが、見られることなく通りや市場を眺められるように。
+answer: 衛兵が、通りの敵に矢を射られるように。
+answer: 王が、下の市場の買い物客を数えられるように。
+correct: 1
+hint: 窓の内側にいた人たちは、外から姿を見られてはならなかった。
+right: ハワー・マハルは王家の女性たちの居室を広げた建物で、細かな格子窓から、通りやジョーハリー・バザールの人々を、見られることなく眺められるように造られました。
+wrong: 格子窓は、王家の女性たちが外から見られずに通りと市場を眺めるためのものでした。戦いや人数を数えるための窓ではありません。
+:::
+
 # background: gt_bg_jaipur_hawa_mahal_night
 { quiz_correct:
     # speaker: heroine

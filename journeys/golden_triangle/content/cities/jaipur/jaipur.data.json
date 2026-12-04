@@ -9840,628 +9840,200 @@
       }
     ]
   },
-  "quizzes": [
-    {
-      "schemaVersion": 1,
-      "id": "gt_jaipur_finale_quiz",
-      "landmarkId": null,
-      "scope": "city_finale",
-      "cityId": "jaipur",
-      "questions": [
-        {
-          "id": "gt_jaipur_finale_pink_city",
-          "questionJa": "花嫁のいとこが門をふさいで尋ねます。「私たちの旧市街は、なぜピンクなの？」最も適切な答えはどれですか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "ピンクの石は、ジャイプールの周りの丘でしか採れないから。"
-            },
-            {
-              "id": "B",
-              "textJa": "1876年の王族の訪問に合わせて、王が歓迎の色であるピンクに塗らせたと広く言われているから。"
-            },
-            {
-              "id": "C",
-              "textJa": "1950年代に、塗料会社が町に塗料を無料で配ったから。"
-            }
-          ],
-          "correctOptionId": "B",
-          "hintJa": "石の色ではない。客を迎えるために、町ごと塗り替えたと言われている。",
-          "correctExplanationJa": "1876年の英国皇太子の訪問に合わせ、マハーラージャ・ラーム・シング2世が町をもてなしの色であるピンクに塗らせたと広く言われています。今も旧市街では、ピンクを保つことが決まりになっています。",
-          "incorrectExplanationJa": "ピンクは石の色ではなく、塗られた色です。1876年の英国皇太子の訪問を、もてなしの色で迎えたのが始まりと広く言われています。",
-          "sources": [
-            {
-              "publisher": "Mental Floss",
-              "title": "Why Jaipur's King Painted His City Pink to Impress the Prince of Wales",
-              "url": "https://mentalfloss.com/article/542269/why-jaipurs-king-painted-his-city-pink-impress-prince-wales",
-              "checkedAt": "2026-11-07",
-              "claimType": "interpretation",
-              "claimJa": "1876年の英国皇太子の訪問に際し、ラーム・シング2世がもてなしを象徴するピンクに町を塗らせたと広く信じられている。1877年にはピンクを保つ法が定められた。"
-            },
-            {
-              "publisher": "Jaipur Municipal Corporation",
-              "title": "History of Jaipur",
-              "url": "https://jaipurmc.org/Presentation/AboutJaipur/HistoryOfJaipur.aspx",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "町はもてなしの色とされるピンクに塗られ、今も旧市街の住民は法によってその色を保つことを求められている。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "gt_jaipur_finale_sawai_title",
-          "questionJa": "ジャイプールの王たちは「サワーイー」という称号を用いました。どういう意味ですか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "一と四分の一。"
-            },
-            {
-              "id": "B",
-              "textJa": "太陽の子。"
-            },
-            {
-              "id": "C",
-              "textJa": "ピンクの町の守り手。"
-            }
-          ],
-          "correctOptionId": "A",
-          "hintJa": "数で表すと、一より少しだけ多い。",
-          "correctExplanationJa": "「サワーイー」は「一と四分の一」という意味です。皇帝アウラングゼーブがジャイ・シング2世に与えた称号で、その子孫が受け継ぎました。",
-          "incorrectExplanationJa": "サワーイーは「一と四分の一」。アウラングゼーブがジャイ・シング2世に贈った称号で、子孫に受け継がれました。",
-          "sources": [
-            {
-              "publisher": "Jaipur Municipal Corporation",
-              "title": "History of Jaipur",
-              "url": "https://jaipurmc.org/Presentation/AboutJaipur/HistoryOfJaipur.aspx",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "アウラングゼーブは「一と四分の一」を意味するサワーイーの称号を与え、ジャイ・シングの子孫はそれを受け継いだ。"
-            }
-          ],
-          "difficulty": "medium"
-        },
-        {
-          "id": "gt_jaipur_finale_city_planner",
-          "questionJa": "ジャイプールの都市計画の功績の多くは誰のものとされ、町はどのように区画されましたか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "ロンドンの街路をまねた、イギリス人の技師。"
-            },
-            {
-              "id": "B",
-              "textJa": "星だけを頼りに通りを一本ずつ決めた、王の占星術師。"
-            },
-            {
-              "id": "C",
-              "textJa": "インドの古い建築の手引書シルパ・シャーストラに従った、ヴィディヤーダル・バッターチャーリヤ。"
-            }
-          ],
-          "correctOptionId": "C",
-          "hintJa": "この町は、インドの古い建築の手引きに沿って、一人の設計者が線を引いた。",
-          "correctExplanationJa": "ジャイプールの設計の功績の多くは、ヴィディヤーダル・バッターチャーリヤに帰されます。町は古代インドの建築書シルパ・シャーストラに沿って区画され、インドで最もよく計画された町の一つとされています。",
-          "incorrectExplanationJa": "設計者として名が挙がるのはヴィディヤーダル・バッターチャーリヤです。町はシルパ・シャーストラという建築の手引きに沿って区画されました。",
-          "sources": [
-            {
-              "publisher": "Jaipur Municipal Corporation",
-              "title": "History of Jaipur",
-              "url": "https://jaipurmc.org/Presentation/AboutJaipur/HistoryOfJaipur.aspx",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "ジャイプールの功績の多くはヴィディヤーダル・バッターチャーリヤに帰され、町は古い建築書シルパ・シャーストラに従って区画された。"
-            }
-          ],
-          "difficulty": "medium"
-        },
-        {
-          "id": "gt_jaipur_finale_gangaur",
-          "questionJa": "毎年春、女性たちの祭りの行列がシティ・パレスの女性の居住区を出て、この通りを進みます。何という祭りですか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "色の祭り、ホーリー。"
-            },
-            {
-              "id": "B",
-              "textJa": "女神ガウリーをたたえる、ガンガウル。"
-            },
-            {
-              "id": "C",
-              "textJa": "光の祭り、ディーワーリー。"
-            }
-          ],
-          "correctOptionId": "B",
-          "hintJa": "女性たちが女神に夫婦の幸せを祈る、春の祭り。",
-          "correctExplanationJa": "春のチャイトラ月に祝われるガンガウルは、女神ガウリー（パールヴァティー）を敬う祭りで、とくに女性たちが祝います。ジャイプールでは、行列がシティ・パレスの女性の居住区の門から出て、旧市街を進みます。",
-          "incorrectExplanationJa": "この行列はガンガウルです。女神ガウリーを敬う春の祭りで、シティ・パレスの女性の居住区から旧市街へと練り歩きます。",
-          "sources": [
-            {
-              "publisher": "Utsav (Ministry of Tourism, Government of India)",
-              "title": "Gangaur Festival",
-              "url": "https://utsav.gov.in/view-event/gangaur-festival",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "ガンガウルはチャイトラ月に女神ガウリーを敬う祭りで、特に女性が祝う。ジャイプールの行列はシティ・パレスのザナーナー・デオリーから出て、トリポリア・バザールなど旧市街を進む。"
-            }
-          ],
-          "difficulty": "medium"
-        },
-        {
-          "id": "gt_jaipur_finale_screened_windows",
-          "questionJa": "花嫁の祖母は、ハワー・マハルの格子窓が何のために造られたのかを尋ねます。答えは何ですか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "王家の女性たちが、見られることなく通りや市場を眺められるように。"
-            },
-            {
-              "id": "B",
-              "textJa": "衛兵が、通りの敵に矢を射られるように。"
-            },
-            {
-              "id": "C",
-              "textJa": "王が、下の市場の買い物客を数えられるように。"
-            }
-          ],
-          "correctOptionId": "A",
-          "hintJa": "窓の内側にいた人たちは、外から姿を見られてはならなかった。",
-          "correctExplanationJa": "ハワー・マハルは王家の女性たちの居室を広げた建物で、細かな格子窓から、通りやジョーハリー・バザールの人々を、見られることなく眺められるように造られました。",
-          "incorrectExplanationJa": "格子窓は、王家の女性たちが外から見られずに通りと市場を眺めるためのものでした。戦いや人数を数えるための窓ではありません。",
-          "sources": [
-            {
-              "publisher": "Incredible India (Ministry of Tourism, Government of India)",
-              "title": "Hawa Mahal",
-              "url": "https://www.incredibleindia.gov.in/en/rajasthan/jaipur/hawa-mahal",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "ハワー・マハルは王家の女性の居室を広げたもので、格子によって女性たちは通りの人々に見られることなく、ジョーハリー・バザール周辺の人々を眺めることができた。"
-            }
-          ],
-          "difficulty": "easy"
-        }
-      ]
-    },
-    {
-      "schemaVersion": 1,
-      "id": "gt_jaipur_main_amber_fort_quiz",
-      "landmarkId": "jaipur_amber_fort",
-      "questions": [
-        {
-          "id": "gt_jaipur_amber_ganesh_gate",
-          "questionJa": "一方の絵では、アンベール城のガネーシュ・ポールの上に孔雀が描かれています。もう一方の絵には、別の姿が描かれています。この門の上に実際に描かれているのはどれですか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "王妃の部屋の象徴である、王家の孔雀。"
-            },
-            {
-              "id": "B",
-              "textJa": "王を戦場へ運ぶ象。"
-            },
-            {
-              "id": "C",
-              "textJa": "幸運のしるしである、ガネーシャ神。"
-            }
-          ],
-          "correctOptionId": "C",
-          "hintJa": "門の名前を、もう一度読んでみよう。",
-          "correctExplanationJa": "ガネーシュ・ポールは王たちの私的な宮殿への入口で、門の上には幸運の象徴としてガネーシャが描かれています。門の名前どおりです。",
-          "incorrectExplanationJa": "門の上に描かれているのはガネーシャです。ガネーシュ・ポール、つまりガネーシャの門。私的な宮殿へ入る門として、幸運を願う姿が描かれました。",
-          "sources": [
-            {
-              "publisher": "The Better India",
-              "title": "These 9 Marvellous Doorways in Amer Fort & City Palace Offer a Glimpse of Jaipur's History",
-              "url": "https://www.thebetterindia.com/68039/doorways-jaipur-amer-fort-city-palace/",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "ガネーシュ・ポールはマハーラージャの私的な宮殿への入口で、門の上に幸運を象徴するガネーシャが描かれている。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "gt_jaipur_amber_mirror_hall",
-          "questionJa": "写しの絵では、シーシュ・マハルの天井に金色の星が描かれています。実際にその壁と天井を覆っているのは何ですか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "何千もの小さな鏡。"
-            },
-            {
-              "id": "B",
-              "textJa": "ペルシアから来た、本物の金の板。"
-            },
-            {
-              "id": "C",
-              "textJa": "宮廷の天文学者たちが描いた、夜空の絵。"
-            }
-          ],
-          "correctOptionId": "A",
-          "hintJa": "「シーシュ・マハル」の「シーシュ」は、ガラスや鏡を指す言葉。",
-          "correctExplanationJa": "シーシュ・マハル（鏡の間）の壁と天井は、何千もの小さな鏡で飾られています。光が当たると、部屋中がきらめきます。",
-          "incorrectExplanationJa": "壁と天井を覆っているのは、何千もの小さな鏡です。金の板でも星の絵でもありません。",
-          "sources": [
-            {
-              "publisher": "Incredible India (Ministry of Tourism, Government of India)",
-              "title": "Amber Fort",
-              "url": "https://www.incredibleindia.gov.in/en/rajasthan/jaipur/amber-fort",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "シーシュ・マハルの壁と天井は、何千もの小さな鏡で飾られている。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "gt_jaipur_amber_who_built",
-          "questionJa": "写しの説明文には「ジャイプールを築いた王が建てた」とあります。正確な説明文はどれですか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "1727年、新しい町ジャイプールと同時に建てられた。"
-            },
-            {
-              "id": "B",
-              "textJa": "1592年にラージャ・マーン・シング1世が建造を命じた。ジャイプールが築かれるずっと前のこと。"
-            },
-            {
-              "id": "C",
-              "textJa": "イギリスが、将校たちの夏の別邸として建てた。"
-            }
-          ],
-          "correctOptionId": "B",
-          "hintJa": "ジャイプールの町を築いたのはジャイ・シング2世。アンベールの城は、それよりずっと前からここにあった。",
-          "correctExplanationJa": "アンベール城は1592年、マーン・シング1世の命で築かれました。ジャイ・シング2世が平地に新しい都ジャイプールを築くのは、百年以上あとのことです。",
-          "incorrectExplanationJa": "城を築かせたのはマーン・シング1世で、1592年のこと。ジャイプールの町ができるより、ずっと前です。写しの説明文は、二人の王を取り違えていました。",
-          "sources": [
-            {
-              "publisher": "Incredible India (Ministry of Tourism, Government of India)",
-              "title": "Amber Fort",
-              "url": "https://www.incredibleindia.gov.in/en/rajasthan/jaipur/amber-fort",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "アンベール城は1592年にマハーラージャ・マーン・シング1世の命で築かれた。"
-            },
-            {
-              "publisher": "Jaipur Municipal Corporation",
-              "title": "History of Jaipur",
-              "url": "https://jaipurmc.org/Presentation/AboutJaipur/HistoryOfJaipur.aspx",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "ジャイプールの名は、創設者マハーラージャ・ジャイ・シング2世に由来する。"
-            }
-          ],
-          "difficulty": "medium"
-        }
-      ]
-    },
-    {
-      "schemaVersion": 1,
-      "id": "gt_jaipur_main_city_palace_quiz",
-      "landmarkId": "jaipur_city_palace",
-      "questions": [
-        {
-          "id": "gt_jaipur_palace_silver_water_jars",
-          "questionJa": "母親が巨大な銀の壺を指さします。ジャイプールのマハラジャは、なぜこのような壺をイギリスへ持っていったのですか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "エドワード7世の戴冠式へ向かう旅のために、ガンジス川の水を運ぶため。"
-            },
-            {
-              "id": "B",
-              "textJa": "イギリス国王への結婚の贈り物にするため。"
-            },
-            {
-              "id": "C",
-              "textJa": "宮殿へイギリスの紅茶を持ち帰るため。"
-            }
-          ],
-          "correctOptionId": "A",
-          "hintJa": "信仰を守るため、王は旅の間、よその国の水を口にしたくなかった。",
-          "correctExplanationJa": "マハーラージャ・マドー・シング2世は、英国王エドワード7世の戴冠式に向かう旅に、ガンジス川の水を満たした巨大な銀の壺を持っていきました。英国の水を使わずに済ませるためです。そのうち二つが今も宮殿に展示されています。",
-          "incorrectExplanationJa": "壺に入れて運んだのは、ガンジス川の水でした。戴冠式に招かれた王は、旅の間も信仰の決まりを守るため、自分の水を持っていったのです。",
-          "sources": [
-            {
-              "publisher": "Michael Backman Ltd",
-              "title": "Massive Silver Gangajali",
-              "url": "https://www.michaelbackmanltd.com/archived_objects/massive-silver-gangajali/",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "マドー・シング2世はエドワード7世の戴冠式に出席し、ガンジス川の水を満たした大きな銀の壺を持参した。二つの巨大な壺がジャイプールのシティ・パレスに展示されている。"
-            },
-            {
-              "publisher": "Current",
-              "title": "Column: Jaipur's giant silver jars",
-              "url": "https://youarecurrent.com/2018/06/19/column-jaipurs-giant-silver-jars/",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "宗教上の指導者が英国の水を使わないようガンジスの水を持参するよう求め、銀の壺に水が満たされた。残る二つはシティ・パレスに展示されている。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "gt_jaipur_palace_four_season_gates",
-          "questionJa": "シティ・パレスのある中庭には、装飾された四つの門があります。それらは何を表していますか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "それらを建てた王の、四人の妃。"
-            },
-            {
-              "id": "B",
-              "textJa": "四つの季節。それぞれにヒンドゥーの神が結びついている。"
-            },
-            {
-              "id": "C",
-              "textJa": "ジャイプールと交易した四つの国。"
-            }
-          ],
-          "correctOptionId": "B",
-          "hintJa": "孔雀の門、蓮の門、緑の門、薔薇の門。巡るものと言えば？",
-          "correctExplanationJa": "プリタム・ニワス中庭の四つの門は、四つの季節を表し、それぞれヒンドゥーの神にささげられています。孔雀の門は秋、蓮の門は夏、緑の門は春、薔薇の門は冬です。",
-          "incorrectExplanationJa": "四つの門が表すのは四季です。孔雀は秋、蓮は夏、緑は春、薔薇は冬。それぞれに神が結び付けられています。",
-          "sources": [
-            {
-              "publisher": "The Better India",
-              "title": "These 9 Marvellous Doorways in Amer Fort & City Palace Offer a Glimpse of Jaipur's History",
-              "url": "https://www.thebetterindia.com/68039/doorways-jaipur-amer-fort-city-palace/",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "プリタム・ニワス中庭には四つの小さな門があり、それぞれ四季を主題とし、特定のヒンドゥーの神にささげられている。"
-            }
-          ],
-          "difficulty": "medium"
-        },
-        {
-          "id": "gt_jaipur_palace_still_home",
-          "questionJa": "シティ・パレスは、今では博物館でしかないのですか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "はい。1900年に、イギリスが宮殿全体を博物館にした。"
-            },
-            {
-              "id": "B",
-              "textJa": "はい。ジャイプールが築かれて以来、誰も住んでいない。"
-            },
-            {
-              "id": "C",
-              "textJa": "いいえ。一部は今も、現在の王家の住まいになっている。"
-            }
-          ],
-          "correctOptionId": "C",
-          "hintJa": "宮殿の奥には、見学者の入れない階がある。",
-          "correctExplanationJa": "宮殿の一部、チャンドラ・マハルの一角は、今も王家の人々の住まいです。ほかの部分は博物館として公開されています。",
-          "incorrectExplanationJa": "博物館だけではありません。宮殿の一部は、今も現在の王家の住まいとして使われています。",
-          "sources": [
-            {
-              "publisher": "Incredible India (Ministry of Tourism, Government of India)",
-              "title": "City Palace",
-              "url": "https://www.incredibleindia.gov.in/en/rajasthan/jaipur/city-palace",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "宮殿の一部は、今も現在の王家の住まいとして使われている。"
-            }
-          ],
-          "difficulty": "medium"
-        }
-      ]
-    },
-    {
-      "schemaVersion": 1,
-      "id": "gt_jaipur_main_hawa_mahal_quiz",
-      "landmarkId": "jaipur_hawa_mahal",
-      "questions": [
-        {
-          "id": "gt_jaipur_hawa_crown_shape",
-          "questionJa": "野菜売りの女性は、ガイドたちがいつもハワー・マハルのとがった頂を何かにたとえると言います。それは何を表しているといわれますか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "窓が小さな巣房のように見えるので、蜂の巣。"
-            },
-            {
-              "id": "B",
-              "textJa": "クリシュナ神の冠。"
-            },
-            {
-              "id": "C",
-              "textJa": "風を受ける船の帆。"
-            }
-          ],
-          "correctOptionId": "B",
-          "hintJa": "建てた王は、ある神を深く信仰していた。",
-          "correctExplanationJa": "頂上のピラミッドのような形は、クリシュナ神の冠を表すと説明されています。ハワー・マハルは「ジャイプールの冠」とも呼ばれます。",
-          "incorrectExplanationJa": "頂上の形は、クリシュナ神の冠を表すと紹介されています。蜂の巣や帆も似て見えますが、案内で語られるのは冠です。",
-          "sources": [
-            {
-              "publisher": "Incredible India (Ministry of Tourism, Government of India)",
-              "title": "Hawa Mahal",
-              "url": "https://www.incredibleindia.gov.in/en/rajasthan/jaipur/hawa-mahal",
-              "checkedAt": "2026-11-07",
-              "claimType": "interpretation",
-              "claimJa": "頂上のピラミッド状の構造はクリシュナ神の冠を表すと説明される。1799年にマハーラージャ・サワーイー・プラタープ・シングが建て、ラール・チャンド・ウスタードが設計した。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "gt_jaipur_hawa_ramps",
-          "questionJa": "ハワー・マハルの中では、見学者はどうやって上の階へ上がりますか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "それぞれの窓の裏にある、狭い木のはしごで。"
-            },
-            {
-              "id": "B",
-              "textJa": "王家のために後から付けられた、古い昇降機で。"
-            },
-            {
-              "id": "C",
-              "textJa": "階段ではなく、傾斜路（スロープ）で。"
-            }
-          ],
-          "correctOptionId": "C",
-          "hintJa": "中に入って探しても、階段が見つからない。",
-          "correctExplanationJa": "ハワー・マハルの上の階へは、階段ではなく傾斜路で上ります。正面には入口がなく、入るのは裏側からです。",
-          "incorrectExplanationJa": "上の階へは傾斜路で上ります。はしごや昇降機ではありません。",
-          "sources": [
-            {
-              "publisher": "Incredible India (Ministry of Tourism, Government of India)",
-              "title": "Hawa Mahal",
-              "url": "https://www.incredibleindia.gov.in/en/rajasthan/jaipur/hawa-mahal",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "上の階へは階段ではなく傾斜路で上がる。正面の入口はなく、入口は裏側にある。"
-            }
-          ],
-          "difficulty": "medium"
-        },
-        {
-          "id": "gt_jaipur_hawa_window_count",
-          "questionJa": "野菜売りの女性は40年間窓を数えてきて、いつも951になります。ハワー・マハルの窓の数として、一般に示されるのはどれですか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "窓は953ある。"
-            },
-            {
-              "id": "B",
-              "textJa": "窓は365ある。一年の一日に一つずつ。"
-            },
-            {
-              "id": "C",
-              "textJa": "窓は108ある。数珠の玉のように。"
-            }
-          ],
-          "correctOptionId": "A",
-          "hintJa": "四十年数えた数に、とても近い。",
-          "correctExplanationJa": "ハワー・マハルの窓（ジャローカー）は953と紹介されています。通りから数えて951なら、ほとんど当たりです。",
-          "incorrectExplanationJa": "一般に示される窓の数は953です。年の日数や数珠の玉の数ではありません。",
-          "sources": [
-            {
-              "publisher": "Incredible India (Ministry of Tourism, Government of India)",
-              "title": "Hawa Mahal",
-              "url": "https://www.incredibleindia.gov.in/en/rajasthan/jaipur/hawa-mahal",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "ハワー・マハルの名は953の窓（ジャローカー）に由来すると紹介される。"
-            }
-          ],
-          "difficulty": "medium"
-        }
-      ]
-    },
-    {
-      "schemaVersion": 1,
-      "id": "gt_jaipur_main_jantar_mantar_quiz",
-      "landmarkId": "jaipur_jantar_mantar",
-      "questions": [
-        {
-          "id": "gt_jaipur_jantar_local_time",
-          "questionJa": "巨大な日時計サムラート・ヤントラの影は、どんな時刻を示しますか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "携帯電話と同じ、インド標準時。"
-            },
-            {
-              "id": "B",
-              "textJa": "ジャイプールの上空の太陽の位置で決まる、地方時。"
-            },
-            {
-              "id": "C",
-              "textJa": "昔のイギリス人役人のための、ロンドンの時刻。"
-            }
-          ],
-          "correctOptionId": "B",
-          "hintJa": "日時計が知っているのは、頭の上の太陽だけ。",
-          "correctExplanationJa": "サムラート・ヤントラの影が示すのは、ジャイプールの太陽の位置で決まる地方時です。国全体で使う標準時とは別のものです。",
-          "incorrectExplanationJa": "日時計が示すのは、その土地の太陽による地方時です。携帯の標準時とも、ロンドンの時刻とも違います。",
-          "sources": [
-            {
-              "publisher": "Jantar Mantar Project (Barry Perlus)",
-              "title": "Samrat Yantra",
-              "url": "https://jantarmantar.org/learn/observatories/instruments/samrat/index.html",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "晴れた日、日時計の指針の影が四分円の目盛りに落ちて、地方時を示す。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "gt_jaipur_jantar_two_seconds",
-          "questionJa": "ジャイプールのサムラート・ヤントラは、どれくらい精密に時刻を測ることができますか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "約2秒の精度まで。"
-            },
-            {
-              "id": "B",
-              "textJa": "1時間単位までしか測れない。"
-            },
-            {
-              "id": "C",
-              "textJa": "午前か午後かが分かるだけ。"
-            }
-          ],
-          "correctOptionId": "A",
-          "hintJa": "装置が巨大なのは、目盛りを細かく刻むため。",
-          "correctExplanationJa": "ジャイプールのサムラート・ヤントラは、時刻を約二秒の精度で測ることができます。巨大な大きさが、細かな目盛りを可能にしました。",
-          "incorrectExplanationJa": "精度は約二秒です。大きな日時計ほど影の動きが目に見えやすく、細かく刻めます。",
-          "sources": [
-            {
-              "publisher": "Jantar Mantar Project (Barry Perlus)",
-              "title": "Samrat Yantra",
-              "url": "https://jantarmantar.org/learn/observatories/instruments/samrat/index.html",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "ジャイプールのサムラート・ヤントラは、時刻を二秒の精度で測ることができる。"
-            }
-          ],
-          "difficulty": "medium"
-        },
-        {
-          "id": "gt_jaipur_jantar_time_correction",
-          "questionJa": "ディヴィヤの携帯で12時ちょうどなのに、影は正午の線に届いていません。なぜですか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "日時計は1900年代の初めから壊れているから。"
-            },
-            {
-              "id": "B",
-              "textJa": "影は、月が出ているときにしか正しく動かないから。"
-            },
-            {
-              "id": "C",
-              "textJa": "標準時を得るには、経度の差と、一年の中の時期による違いを補正しなければならないから。"
-            }
-          ],
-          "correctOptionId": "C",
-          "hintJa": "国中が同じ時計を使っても、太陽が真南に来る時刻は、東と西で違う。",
-          "correctExplanationJa": "日時計の地方時を標準時に直すには、経度の差と、季節による日々のずれを補正する式を使います。ジャイプールは標準時の基準より西にあるため、太陽が南中するのは時計の正午より遅くなります。",
-          "incorrectExplanationJa": "日時計は壊れていません。地方時から標準時を求めるには、経度の差と季節のずれを補正する必要があります。",
-          "sources": [
-            {
-              "publisher": "Jantar Mantar Project (Barry Perlus)",
-              "title": "Samrat Yantra",
-              "url": "https://jantarmantar.org/learn/observatories/instruments/samrat/index.html",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "標準時を得るには、経度の差と、地球の公転による日々の調整を補う式を用いる。"
-            }
-          ],
-          "difficulty": "hard"
-        }
-      ]
-    }
-  ]
+  "sources": {
+    "gt_jaipur_finale_pink_city": [
+      {
+        "publisher": "Mental Floss",
+        "title": "Why Jaipur's King Painted His City Pink to Impress the Prince of Wales",
+        "url": "https://mentalfloss.com/article/542269/why-jaipurs-king-painted-his-city-pink-impress-prince-wales",
+        "checkedAt": "2026-11-07",
+        "claimType": "interpretation",
+        "claimJa": "1876年の英国皇太子の訪問に際し、ラーム・シング2世がもてなしを象徴するピンクに町を塗らせたと広く信じられている。1877年にはピンクを保つ法が定められた。"
+      },
+      {
+        "publisher": "Jaipur Municipal Corporation",
+        "title": "History of Jaipur",
+        "url": "https://jaipurmc.org/Presentation/AboutJaipur/HistoryOfJaipur.aspx",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "町はもてなしの色とされるピンクに塗られ、今も旧市街の住民は法によってその色を保つことを求められている。"
+      }
+    ],
+    "gt_jaipur_finale_sawai_title": [
+      {
+        "publisher": "Jaipur Municipal Corporation",
+        "title": "History of Jaipur",
+        "url": "https://jaipurmc.org/Presentation/AboutJaipur/HistoryOfJaipur.aspx",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "アウラングゼーブは「一と四分の一」を意味するサワーイーの称号を与え、ジャイ・シングの子孫はそれを受け継いだ。"
+      }
+    ],
+    "gt_jaipur_finale_city_planner": [
+      {
+        "publisher": "Jaipur Municipal Corporation",
+        "title": "History of Jaipur",
+        "url": "https://jaipurmc.org/Presentation/AboutJaipur/HistoryOfJaipur.aspx",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "ジャイプールの功績の多くはヴィディヤーダル・バッターチャーリヤに帰され、町は古い建築書シルパ・シャーストラに従って区画された。"
+      }
+    ],
+    "gt_jaipur_finale_gangaur": [
+      {
+        "publisher": "Utsav (Ministry of Tourism, Government of India)",
+        "title": "Gangaur Festival",
+        "url": "https://utsav.gov.in/view-event/gangaur-festival",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "ガンガウルはチャイトラ月に女神ガウリーを敬う祭りで、特に女性が祝う。ジャイプールの行列はシティ・パレスのザナーナー・デオリーから出て、トリポリア・バザールなど旧市街を進む。"
+      }
+    ],
+    "gt_jaipur_finale_screened_windows": [
+      {
+        "publisher": "Incredible India (Ministry of Tourism, Government of India)",
+        "title": "Hawa Mahal",
+        "url": "https://www.incredibleindia.gov.in/en/rajasthan/jaipur/hawa-mahal",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "ハワー・マハルは王家の女性の居室を広げたもので、格子によって女性たちは通りの人々に見られることなく、ジョーハリー・バザール周辺の人々を眺めることができた。"
+      }
+    ],
+    "gt_jaipur_amber_ganesh_gate": [
+      {
+        "publisher": "The Better India",
+        "title": "These 9 Marvellous Doorways in Amer Fort & City Palace Offer a Glimpse of Jaipur's History",
+        "url": "https://www.thebetterindia.com/68039/doorways-jaipur-amer-fort-city-palace/",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "ガネーシュ・ポールはマハーラージャの私的な宮殿への入口で、門の上に幸運を象徴するガネーシャが描かれている。"
+      }
+    ],
+    "gt_jaipur_amber_mirror_hall": [
+      {
+        "publisher": "Incredible India (Ministry of Tourism, Government of India)",
+        "title": "Amber Fort",
+        "url": "https://www.incredibleindia.gov.in/en/rajasthan/jaipur/amber-fort",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "シーシュ・マハルの壁と天井は、何千もの小さな鏡で飾られている。"
+      }
+    ],
+    "gt_jaipur_amber_who_built": [
+      {
+        "publisher": "Incredible India (Ministry of Tourism, Government of India)",
+        "title": "Amber Fort",
+        "url": "https://www.incredibleindia.gov.in/en/rajasthan/jaipur/amber-fort",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "アンベール城は1592年にマハーラージャ・マーン・シング1世の命で築かれた。"
+      },
+      {
+        "publisher": "Jaipur Municipal Corporation",
+        "title": "History of Jaipur",
+        "url": "https://jaipurmc.org/Presentation/AboutJaipur/HistoryOfJaipur.aspx",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "ジャイプールの名は、創設者マハーラージャ・ジャイ・シング2世に由来する。"
+      }
+    ],
+    "gt_jaipur_palace_silver_water_jars": [
+      {
+        "publisher": "Michael Backman Ltd",
+        "title": "Massive Silver Gangajali",
+        "url": "https://www.michaelbackmanltd.com/archived_objects/massive-silver-gangajali/",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "マドー・シング2世はエドワード7世の戴冠式に出席し、ガンジス川の水を満たした大きな銀の壺を持参した。二つの巨大な壺がジャイプールのシティ・パレスに展示されている。"
+      },
+      {
+        "publisher": "Current",
+        "title": "Column: Jaipur's giant silver jars",
+        "url": "https://youarecurrent.com/2018/06/19/column-jaipurs-giant-silver-jars/",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "宗教上の指導者が英国の水を使わないようガンジスの水を持参するよう求め、銀の壺に水が満たされた。残る二つはシティ・パレスに展示されている。"
+      }
+    ],
+    "gt_jaipur_palace_four_season_gates": [
+      {
+        "publisher": "The Better India",
+        "title": "These 9 Marvellous Doorways in Amer Fort & City Palace Offer a Glimpse of Jaipur's History",
+        "url": "https://www.thebetterindia.com/68039/doorways-jaipur-amer-fort-city-palace/",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "プリタム・ニワス中庭には四つの小さな門があり、それぞれ四季を主題とし、特定のヒンドゥーの神にささげられている。"
+      }
+    ],
+    "gt_jaipur_palace_still_home": [
+      {
+        "publisher": "Incredible India (Ministry of Tourism, Government of India)",
+        "title": "City Palace",
+        "url": "https://www.incredibleindia.gov.in/en/rajasthan/jaipur/city-palace",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "宮殿の一部は、今も現在の王家の住まいとして使われている。"
+      }
+    ],
+    "gt_jaipur_hawa_crown_shape": [
+      {
+        "publisher": "Incredible India (Ministry of Tourism, Government of India)",
+        "title": "Hawa Mahal",
+        "url": "https://www.incredibleindia.gov.in/en/rajasthan/jaipur/hawa-mahal",
+        "checkedAt": "2026-11-07",
+        "claimType": "interpretation",
+        "claimJa": "頂上のピラミッド状の構造はクリシュナ神の冠を表すと説明される。1799年にマハーラージャ・サワーイー・プラタープ・シングが建て、ラール・チャンド・ウスタードが設計した。"
+      }
+    ],
+    "gt_jaipur_hawa_ramps": [
+      {
+        "publisher": "Incredible India (Ministry of Tourism, Government of India)",
+        "title": "Hawa Mahal",
+        "url": "https://www.incredibleindia.gov.in/en/rajasthan/jaipur/hawa-mahal",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "上の階へは階段ではなく傾斜路で上がる。正面の入口はなく、入口は裏側にある。"
+      }
+    ],
+    "gt_jaipur_hawa_window_count": [
+      {
+        "publisher": "Incredible India (Ministry of Tourism, Government of India)",
+        "title": "Hawa Mahal",
+        "url": "https://www.incredibleindia.gov.in/en/rajasthan/jaipur/hawa-mahal",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "ハワー・マハルの名は953の窓（ジャローカー）に由来すると紹介される。"
+      }
+    ],
+    "gt_jaipur_jantar_local_time": [
+      {
+        "publisher": "Jantar Mantar Project (Barry Perlus)",
+        "title": "Samrat Yantra",
+        "url": "https://jantarmantar.org/learn/observatories/instruments/samrat/index.html",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "晴れた日、日時計の指針の影が四分円の目盛りに落ちて、地方時を示す。"
+      }
+    ],
+    "gt_jaipur_jantar_two_seconds": [
+      {
+        "publisher": "Jantar Mantar Project (Barry Perlus)",
+        "title": "Samrat Yantra",
+        "url": "https://jantarmantar.org/learn/observatories/instruments/samrat/index.html",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "ジャイプールのサムラート・ヤントラは、時刻を二秒の精度で測ることができる。"
+      }
+    ],
+    "gt_jaipur_jantar_time_correction": [
+      {
+        "publisher": "Jantar Mantar Project (Barry Perlus)",
+        "title": "Samrat Yantra",
+        "url": "https://jantarmantar.org/learn/observatories/instruments/samrat/index.html",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "標準時を得るには、経度の差と、地球の公転による日々の調整を補う式を用いる。"
+      }
+    ]
+  }
 }

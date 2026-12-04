@@ -116,7 +116,8 @@ INCLUDE modules.ink
 -> END
 
 // ───── 0：バトル（本筋。battles/catalog.json の storyId がこの住所を指す）。1本の流れ（段階5）：頭の札の後に台詞を書き、
-// -> quiz(1) -> 〜 -> quiz(3) -> でクイズの画面を出す。戻ると quiz_correct（その問いの正誤）と battle_score（そこまでの正解数）が入る。
+// クイズの欄（::: quiz <問題ID> 〜 :::）を置いた所でクイズの画面を出す（書いた順に1問目〜3問目。出典はデータファイルの sources に問題IDで書く）。
+// 戻ると quiz_correct（その問いの正誤）と battle_score（そこまでの正解数）が入る。
 // 呼び口の後の最初の行は、場面の始まりと同じく話し手と背景を書き直す。-> END の後に結果の画面。
 // 行の札 # pause: 600 は、その行の字が出る前に0.6秒の間を置く（タップで飛ばせる。下のヒロインの問いかけの前）。
 // 行の札 # voice: <ID> は、その行の字が出始めるときに public/assets/voice/<ID>.mp3 を流す（見本の編には声のファイルがないので、書き方の例だけ）。
@@ -138,7 +139,22 @@ INCLUDE modules.ink
 直す前に、止まった理由を聞いてもいいですか
 # speaker: enemy
 古いから止まった。それだけ……のはずです。じゃあ、街の言い伝えで確かめましょうか
--> quiz(1) ->
+
+::: quiz smp_mihon_clock_tower_q1
+difficulty: easy
+question: 時計はずっと前に壊れた。街はどうした？
+answer: 新しい塔を建てた。
+answer: 時計を市場へ移した。
+answer: 三時のままにしておいた。
+correct: 3
+hint: 塔の針は今も止まったまま。
+heroine_hint: ねえ、塔の針を見て。三時のまま、今も動いてないよ。
+right: 街の人は時計を直さず、三時のまま残した。
+wrong: 街の人は時計を直さず、三時のまま残した。新しい塔は建てていない。
+reveal: 0.41 0.23 0.18 0.26
+reveal_caption: 見本の時計塔の針は、今も三時を指したまま（架空の見本）。
+:::
+
 # background: smp_bg_mihon_clock_tower
 { quiz_correct:
     # speaker: enemy
@@ -149,7 +165,20 @@ INCLUDE modules.ink
 }
 # speaker: heroine
 お金の話なら、言い伝えにまではならない気がする。三時に何か意味があったのかな
--> quiz(2) ->
+
+::: quiz smp_mihon_clock_tower_q2
+difficulty: easy
+question: この街で「三時に会おう」はどういう意味？
+answer: ちょうど三時に来て。
+answer: 来られるときに来て。
+answer: 今日は来ないで。
+correct: 2
+hint: 止まった時計は、いつ見ても三時を指している。
+right: いつ見ても三時なので、「来られるときに来て」という誘いの言葉になった。
+heroine_right: 止まった時計のおかげで、約束がやさしくなったんだね。
+wrong: 時計がいつも三時なので、時刻の約束ではなく「来られるときに来て」という意味になった。
+:::
+
 # background: smp_bg_mihon_clock_tower
 { quiz_correct:
     # speaker: enemy
@@ -161,7 +190,19 @@ INCLUDE modules.ink
 # speaker: heroine
 # reaction: heroine,smile,sparkle
 いつ来ても三時なら、待ち合わせに遅刻がないね
--> quiz(3) ->
+
+::: quiz smp_mihon_clock_tower_q3
+difficulty: easy
+question: 時計番は今も手で鐘を鳴らす。いつ？
+answer: 誰かが街に戻ってきたとき。
+answer: 一時間ごと。
+answer: 夜だけ。
+correct: 1
+hint: 時計が止まっているので、時刻の合図ではない。
+right: 鐘は、街に戻ってきた人がいるときに鳴らす。
+wrong: 鐘は時刻の合図ではなく、街に戻ってきた人がいるときに手で鳴らす。
+:::
+
 # background: smp_bg_mihon_clock_tower
 { quiz_correct:
     # speaker: enemy
@@ -187,9 +228,9 @@ INCLUDE modules.ink
 }
 -> END
 
-// ───── 都市フィナーレ（本筋。battles/catalog.json の scope: "city_finale" の storyId がこの住所を指す）：都市の最後の対決。英語3択5問。
+// ───── 都市フィナーレ（本筋。battles/catalog.json の scope: "city_finale" の storyId がこの住所を指す）：都市の最後の対決。3択5問。
 // フィナーレの会場（travel/mihon.json の smp_mihon_finale の地点）が時計塔なので、時計塔の場所のファイルに書く。knot の名前はバトルID。
-// - 1本の流れ（段階5）：上から流れ、-> quiz(1) -> 〜 -> quiz(5) -> でクイズの画面を出す。戻ると quiz_correct（その問いの正誤）と
+// - 1本の流れ（段階5）：上から流れ、5つのクイズの欄（::: quiz）を置いた所でクイズの画面を出す。戻ると quiz_correct（その問いの正誤）と
 //   battle_score（そこまでの正解数、0〜5）が入る。最後の -> END の後に結果の画面。
 // - 呼び口の後の最初の行は、場面の始まりと同じく話し手と背景を書き直す（ゲームは呼び口の後を新しい場面として出す）。
 // - quiz_correct と battle_score のどの組合せでも日本語の台詞が出るようにする。
@@ -207,7 +248,19 @@ INCLUDE modules.ink
 動かしたら、三時の約束はどうなるんですか
 # speaker: enemy
 約束？　時計番から聞いたのね。いいわ、この街のことをどれだけ知ったか、聞かせて
--> quiz(1) ->
+
+::: quiz smp_mihon_finale_q1
+difficulty: easy
+question: なぜ街は昔、時計を直さなかった？
+answer: 誰も塔に登れなかったから。
+answer: 三時という時刻が約束になったから。
+answer: 部品が古すぎたから。
+correct: 2
+hint: 「三時に会おう」の意味を思い出す。
+right: 止まった三時が「来られるときに来て」という約束になった。
+wrong: 止まった三時が、街の人の約束の言葉になったから。
+:::
+
 # background: smp_bg_mihon_clock_tower
 { quiz_correct:
     # speaker: enemy
@@ -216,7 +269,19 @@ INCLUDE modules.ink
     # speaker: enemy
     昔の人は、止まった三時を約束の言葉にしたの。ただ、今の旅人には伝わらない
 }
--> quiz(2) ->
+
+::: quiz smp_mihon_finale_q2
+difficulty: easy
+question: 旅人は時計を見て、よく何と思う？
+answer: 新しい。
+answer: 進みすぎている。
+answer: 壊れている。
+correct: 3
+hint: 針はいつ見ても三時を指している。
+right: 旅人は、針が動かないので壊れていると思う。
+wrong: 針が動かないので、旅人はまず壊れていると思う。
+:::
+
 # background: smp_bg_mihon_clock_tower
 { quiz_correct:
     # speaker: enemy
@@ -227,7 +292,19 @@ INCLUDE modules.ink
 }
 # speaker: heroine
 壊れてると思われるのが嫌なら、止まってる理由を伝える方法もありそうですね
--> quiz(3) ->
+
+::: quiz smp_mihon_finale_q3
+difficulty: easy
+question: 広場のベンチが塔を向いているのはなぜ？
+answer: 待つ人が時計を見られるように。
+answer: 日差しがまぶしくないように。
+answer: 市場の場所を空けるために。
+correct: 1
+hint: 広場は待ち合わせの場所。
+right: 待つ人が文字盤の三時を見られるように、ベンチは塔を向いている。
+wrong: ベンチは、待っている人が文字盤を見られるように塔を向いている。
+:::
+
 # background: smp_bg_mihon_clock_tower
 { quiz_correct:
     # speaker: enemy
@@ -236,7 +313,19 @@ INCLUDE modules.ink
     # speaker: enemy
     ベンチは、待っている人が文字盤を見られるように塔を向いているの。今朝、わたしも座ってみたわ
 }
--> quiz(4) ->
+
+::: quiz smp_mihon_finale_q4
+difficulty: easy
+question: 時計番はいつ鐘を手で鳴らす？
+answer: 毎朝六時。
+answer: 町長に頼まれたとき。
+answer: 誰かが街に戻ってきたとき。
+correct: 3
+hint: 鐘は時刻の合図ではない。
+right: 街に戻ってきた人がいるときに鳴らす。
+wrong: 鐘は、街に戻ってきた人がいるときに手で鳴らす。
+:::
+
 # background: smp_bg_mihon_clock_tower
 { quiz_correct:
     # speaker: enemy
@@ -247,7 +336,19 @@ INCLUDE modules.ink
 }
 # speaker: heroine
 動かすか残すか、街の人にも聞いてみませんか。トーマさんも、話したそうでした
--> quiz(5) ->
+
+::: quiz smp_mihon_finale_q5
+difficulty: easy
+question: この街らしく友達を誘うには？
+answer: 「正午に会おう」と言う。
+answer: 「三時に会おう」と言う。
+answer: 「五時ちょうどに来て」と言う。
+correct: 2
+hint: この街の誘いの言葉は、時計と関係がある。
+right: 「三時に会おう」が、この街の誘いの言葉。
+wrong: この街では「三時に会おう」と誘う。来られるときに来て、という意味。
+:::
+
 # background: smp_bg_mihon_clock_tower
 { quiz_correct:
     # speaker: enemy

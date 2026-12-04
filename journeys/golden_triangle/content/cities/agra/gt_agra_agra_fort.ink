@@ -57,7 +57,7 @@ INCLUDE modules.ink
 ……あの人、動かないね
 -> END
 
-// ───── バトル（本筋）。battles/catalog.json の gt_agra_main_agra_fort_battle の storyId がこの knot を指す。1本の流れ（-> quiz(n) -> でクイズ）。
+// ───── バトル（本筋）。battles/catalog.json の gt_agra_main_agra_fort_battle の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_agra_main_agra_fort_battle ===
 # scene: battle
 # background: gt_bg_agra_agra_fort
@@ -110,7 +110,19 @@ INCLUDE modules.ink
 # speaker: enemy
 # voice: gt_agra_main_agra_fort_battle_duggal_005
 閉じ込める者すべてにだ。この塔の主を閉じ込めたのが誰だったか、知っているかね
--> quiz(1) ->
+
+::: quiz gt_agra_fort_who_confined
+difficulty: easy
+question: 大佐は、シャー・ジャハーンをアーグラ城に閉じ込めたのは誰かと尋ねます。それは誰でしたか？
+answer: 1857年の反乱のあとの、イギリス軍。
+answer: デリーに侵攻したペルシアの王。
+answer: 王位を手にした、実の息子のアウラングゼーブ。
+correct: 3
+hint: 皇帝が病に倒れると、息子たちが跡目を争った。勝った者が、父をこの城に置いた。
+right: 帝位を得た息子アウラングゼーブが、父シャー・ジャハーンをアーグラ城に幽閉しました。シャー・ジャハーンは1666年に亡くなるまで、ここで暮らしました。
+wrong: 閉じ込めたのは英国でもペルシアの王でもなく、実の息子アウラングゼーブでした。帝位を争って勝った息子が、父をアーグラ城に置いたのです。
+:::
+
 # background: gt_bg_agra_agra_fort
 { quiz_correct:
     # speaker: enemy
@@ -146,7 +158,19 @@ INCLUDE modules.ink
 # speaker: enemy
 # voice: gt_agra_main_agra_fort_battle_duggal_010
 では、監視団に問う。閉じ込められた皇帝の世話を、最後までしたのは誰だったと思う
--> quiz(2) ->
+
+::: quiz gt_agra_fort_jahanara_care
+difficulty: medium
+question: 1666年に亡くなるまで、城でシャー・ジャハーンの世話をしたのは誰ですか？
+answer: のちに彼について有名な本を書いた、宮殿の衛兵。
+answer: 娘のジャハーナーラー。
+answer: ムムターズ・マハルの妹。
+correct: 2
+hint: デリーの大通りを造ったと伝えられる、皇帝の娘。
+right: シャー・ジャハーンの娘ジャハーナーラーが、1666年に父が亡くなるまで世話を続けました。デリーのチャンドニー・チョークを造ったことで知られる皇女です。
+wrong: 最期まで父の世話をしたのは、娘のジャハーナーラーでした。デリーのチャンドニー・チョークを造ったことでも知られています。
+:::
+
 # background: gt_bg_agra_agra_fort
 { quiz_correct:
     # speaker: enemy
@@ -187,7 +211,19 @@ INCLUDE modules.ink
 # speaker: enemy
 # voice: gt_agra_main_agra_fort_battle_duggal_016
 それに、わしがここに残る正当な理由はほかにもある。この城には、今も軍がいるのだ
--> quiz(3) ->
+
+::: quiz gt_agra_fort_army_today
+difficulty: medium
+question: 大佐は、今も城には兵士がいると言います。彼の言うことは正しいですか？
+answer: はい。城の一部はインド陸軍が使っていて、一般には公開されていない。
+answer: いいえ。軍は1858年に城を離れ、二度と戻らなかった。
+answer: 年に一度、祝日に兵士が中を行進するときだけ。
+correct: 1
+hint: 城の地図を見ると、入れない区域がある。
+right: アーグラ城の一部は今もインド陸軍が使っており、その区域には一般の人は入れません。見学できるのは城の一部です。
+wrong: 大佐の言うとおりです。城の一部はインド陸軍が使っていて、一般公開されていません。
+:::
+
 # background: gt_bg_agra_agra_fort
 { quiz_correct:
     # speaker: heroine

@@ -26,10 +26,14 @@
         "$ref": "./tour.schema.json"
       }
     },
-    "quizzes": {
-      "type": "array",
-      "items": {
-        "$ref": "./quiz.schema.json"
+    "sources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "$ref": "./quiz-source.schema.json"
+        }
       }
     },
     "catalogs": {

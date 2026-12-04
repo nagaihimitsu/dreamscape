@@ -25,6 +25,13 @@ const city = (layer: string, id: string, extra: Record<string, unknown> = {}) =>
 const journeyData = (layer: string, catalogs: Record<string, unknown>) => write(`${layer}/journey.data.json`, { schemaVersion: 1, catalogs });
 const MILANO = "journeys/milano/content";
 const GT = "journeys/golden_triangle/content";
+/** A battle's knot with one quiz block (question `questionId`), and that question as the build reads it (its sources: `[source]`). */
+const quizKnot = (knot: string, questionId: string) =>
+  `=== ${knot} ===\n::: quiz ${questionId}\ndifficulty: easy\nquestion: 問い\nanswer: 一\nanswer: 二\nanswer: 三\ncorrect: 2\n` +
+  "hint: ヒント\nright: 正しい\nwrong: 違う\n:::\n-> END\n";
+const source = { title: "出典" };
+const question = (id: string) => ({ id, questionJa: "問い", options: [{ id: "A", textJa: "一" }, { id: "B", textJa: "二" }, { id: "C", textJa: "三" }],
+  correctOptionId: "B", hintJa: "ヒント", correctExplanationJa: "正しい", incorrectExplanationJa: "違う", difficulty: "easy", sources: [source] });
 
 beforeEach(() => {
   root = mkdtempSync(path.join(tmpdir(), "dreamscape-sources-"));
@@ -113,24 +120,28 @@ describe("loadContentSources with journey layers", () => {
     manifest("milano", 30, { cities: [{ id: "milano" }] });
     journeyData(GT, { "battles/catalog.json": { schemaVersion: 1, battles: [{ id: "gt_battle" }] } });
     // The cities' data files join after the journey's, in the manifest's city order (jaipur before delhi).
-    city(GT, "delhi", { catalogs: { "battles/catalog.json": { schemaVersion: 1, battles: [{ id: "delhi_battle" }] } },
-      quizzes: [{ id: "gt_q_b" }], tours: [{ id: "gt_tour" }] });
-    city(GT, "jaipur", { catalogs: { "battles/catalog.json": { schemaVersion: 1, battles: [{ id: "jaipur_battle" }] } } });
-    write(`${GT}/cities/delhi/gt_delhi_fort.ink`, "fort");
+    city(GT, "delhi", { catalogs: { "battles/catalog.json": { schemaVersion: 1, battles: [DELHI_BATTLE] } },
+      sources: { gt_q_b_1: [source] }, tours: [{ id: "gt_tour" }] });
+    city(GT, "jaipur", { catalogs: { "battles/catalog.json": { schemaVersion: 1, battles: [JAIPUR_BATTLE] } }, sources: { gt_q_j_1: [source] } });
+    write(`${GT}/cities/jaipur/gt_jaipur_palace.ink`, quizKnot("gt_jaipur_finale", "gt_q_j_1"));
+    write(`${GT}/cities/delhi/gt_delhi_fort.ink`, `fort\n${quizKnot("gt_delhi_fort_battle", "gt_q_b_1")}`);
     write(`${GT}/cities/delhi/posts.ink`, "posts");
     write(`${GT}/cities/delhi/notes.md`, "notes");
     write(`${GT}/gt_opening.ink`, "opening");
     write(`${GT}/public/assets/tourism/india/a.webp`, "image");
     write(`${GT}/README.md`, "notes");
-    city(MILANO, "milano", { quizzes: [{ id: "milano_q" }] });
+    city(MILANO, "milano");
     write(`${MILANO}/cities/milano/milano_cafe.ink`, "cafe");
   });
+  const JAIPUR_BATTLE = { id: "jaipur_battle", quizId: "gt_q_j", storyId: "places/gt_jaipur_palace.gt_jaipur_finale", landmarkId: null,
+    scope: "city_finale", cityId: "jaipur" };
+  const DELHI_BATTLE = { id: "delhi_battle", quizId: "gt_q_b", storyId: "places/gt_delhi_fort.gt_delhi_fort_battle", landmarkId: "red_fort" };
 
   it("merges catalogs in layer order, a journey's data file before its cities' in the manifest's order, with the file of every entry", () => {
     const sources = loadContentSources(root);
     expect(sources.layers.map((layer) => layer.id)).toEqual(["core", "golden_triangle", "milano"]);
     const battles = sources.catalogs["battles/catalog.json"]!;
-    expect(battles.value).toEqual({ schemaVersion: 1, battles: [{ id: "core_battle" }, { id: "gt_battle" }, { id: "jaipur_battle" }, { id: "delhi_battle" }] });
+    expect(battles.value).toEqual({ schemaVersion: 1, battles: [{ id: "core_battle" }, { id: "gt_battle" }, JAIPUR_BATTLE, DELHI_BATTLE] });
     expect(battles.provenance.items.battles.map((file) => displayPath(root, file))).toEqual([
       "content/battles/catalog.json", `${GT}/journey.data.json`, `${GT}/cities/jaipur/jaipur.data.json`, `${GT}/cities/delhi/delhi.data.json`,
     ]);
@@ -139,13 +150,13 @@ describe("loadContentSources with journey layers", () => {
     ] });
     // A file's own part of a catalog: a core file's JSON, a data file's catalogs[kind].
     expect(catalogPartOf(sources, "battles/catalog.json", path.join(root, `${GT}/cities/jaipur/jaipur.data.json`)))
-      .toEqual({ schemaVersion: 1, battles: [{ id: "jaipur_battle" }] });
+      .toEqual({ schemaVersion: 1, battles: [JAIPUR_BATTLE] });
     expect(catalogPartOf(sources, "battles/catalog.json", path.join(root, "content/battles/catalog.json")))
       .toEqual({ schemaVersion: 1, battles: [{ id: "core_battle" }] });
     expect(catalogPartOf(sources, "battles/catalog.json", path.join(root, `${MILANO}/cities/milano/milano.data.json`))).toBeUndefined();
   });
 
-  it("reads the cities, quizzes and tours of the data files, and the scenarios with their city folder", () => {
+  it("reads the cities and tours of the data files, the scenarios with their city folder and the battles' quizzes of their quiz blocks", () => {
     const sources = loadContentSources(root);
     expect(sources.cities.map((item) => [item.id, item.layer, displayPath(root, item.file)])).toEqual([
       ["delhi", "golden_triangle", `${GT}/cities/delhi/delhi.data.json`],
@@ -155,15 +166,21 @@ describe("loadContentSources with journey layers", () => {
     const delhi = requireCity(sources, "delhi");
     expect([delhi.data, delhi.travel, delhi.settings, delhi.transit]).toEqual([{ id: "delhi" }, { cityId: "delhi" }, { hotelPlaceId: "hotel" }, undefined]);
     expect(() => requireCity(sources, "rome")).toThrow("都市 rome のデータファイル cities/rome/rome.data.json がありません");
-    // Quizzes and tours, listed by ID then layer.
-    expect(sources.quizFiles.map((quiz) => [(quiz.data as { id: string }).id, displayPath(root, quiz.file)])).toEqual([
-      ["gt_q_b", `${GT}/cities/delhi/delhi.data.json`],
-      ["milano_q", `${MILANO}/cities/milano/milano.data.json`],
+    // A battle's quiz: the quiz blocks of its knot with their sources, its landmark, scope and city the battle's; listed by ID then layer.
+    expect(sources.quizFiles.map((quiz) => [quiz.data, displayPath(root, quiz.file)])).toEqual([
+      [{ schemaVersion: 1, id: "gt_q_b", landmarkId: "red_fort", questions: [question("gt_q_b_1")] }, `${GT}/cities/delhi/gt_delhi_fort.ink`],
+      [{ schemaVersion: 1, id: "gt_q_j", landmarkId: null, scope: "city_finale", cityId: "jaipur", questions: [question("gt_q_j_1")] },
+        `${GT}/cities/jaipur/gt_jaipur_palace.ink`],
     ]);
+    // The Ink of a story calls the quiz where its block stood; its lines keep their numbers.
+    const fort = sources.storyFiles.find((story) => story.id === "places/gt_delhi_fort")!;
+    expect(fort.source.split("\n")).toEqual(["fort", "=== gt_delhi_fort_battle ===", "-> quiz(1) ->", ...Array(10).fill(""), "-> END", ""]);
+    expect(fort.text.split("\n")).toHaveLength(fort.source.split("\n").length);
     expect(sources.tourFiles.map((tour) => [tour.id, tour.layer])).toEqual([["gt_tour", "golden_triangle"]]);
     // A scenario's story ID is places/<file name>; a city folder's scenario knows its city, the journey's root scenario none.
     expect(sources.storyFiles.map((story) => [story.id, story.layer, story.cityId])).toEqual([
       ["places/gt_delhi_fort", "golden_triangle", "delhi"],
+      ["places/gt_jaipur_palace", "golden_triangle", "jaipur"],
       ["places/gt_opening", "golden_triangle", undefined],
       ["places/milano_cafe", "milano", "milano"],
     ]);
@@ -222,16 +239,23 @@ describe("loadContentSources with journey layers", () => {
     journeyData(MILANO, {});
     write(`${MILANO}/journey.data.json`, { schemaVersion: 1, catalog: {} });
     expect(() => loadContentSources(root)).toThrow(`データファイルに知らない欄 "catalog" があります（Unknown data file section）: ${journeyWhere}`);
-    write(`${MILANO}/journey.data.json`, { schemaVersion: 1, quizzes: [] });
-    expect(() => loadContentSources(root)).toThrow(`"quizzes" は都市のデータファイル（cities/<都市>/<都市>.data.json）に書いてください（City section in the journey's data file）: ${journeyWhere}`);
+    write(`${MILANO}/journey.data.json`, { schemaVersion: 1, tours: [] });
+    expect(() => loadContentSources(root)).toThrow(`"tours" は都市のデータファイル（cities/<都市>/<都市>.data.json）に書いてください（City section in the journey's data file）: ${journeyWhere}`);
+    write(`${MILANO}/journey.data.json`, { schemaVersion: 1, sources: [] });
+    expect(() => loadContentSources(root)).toThrow(`データファイルの "sources" は、問題IDごとの出典の一覧（{ "<問題ID>": [ … ] }）にしてください（Expected sources by question ID）: ${journeyWhere}`);
+    // A question's sources in the journey's data file and its city's: given twice.
+    write(`${MILANO}/journey.data.json`, { schemaVersion: 1, sources: { milano_q_1: [source] } });
+    city(MILANO, "milano", { sources: { milano_q_1: [source] } });
+    expect(() => loadContentSources(root)).toThrow(`問題 milano_q_1 の出典が2か所にあります（Duplicate sources）: ${MILANO}/journey.data.json と ${MILANO}/cities/milano/milano.data.json の "sources"`);
+    city(MILANO, "milano");
     write(`${MILANO}/journey.data.json`, { schemaVersion: 1, catalogs: [] });
     expect(() => loadContentSources(root)).toThrow(`データファイルの "catalogs" はオブジェクトにしてください（Expected an object）: ${journeyWhere}`);
     journeyData(MILANO, { "battles/list.json": {} });
     expect(() => loadContentSources(root)).toThrow(`データファイルの catalogs に知らない種類 "battles/list.json" があります（Unknown catalog kind）: ${journeyWhere}`);
     rmSync(file);
     const cityFile = path.join(root, `${MILANO}/cities/milano/milano.data.json`);
-    city(MILANO, "milano", { quizzes: {} });
-    expect(() => loadContentSources(root)).toThrow(`データファイルの "quizzes" は一覧（[…]）にしてください（Expected a list）: ${cityFile}（都市 milano のデータファイル）`);
+    city(MILANO, "milano", { tours: {} });
+    expect(() => loadContentSources(root)).toThrow(`データファイルの "tours" は一覧（[…]）にしてください（Expected a list）: ${cityFile}（都市 milano のデータファイル）`);
     city(MILANO, "milano", { travelSettings: undefined });
     expect(() => loadContentSources(root)).toThrow(
       `都市 milano のデータファイル ${cityFile} に "travelSettings"（宿の地点・宿泊費・再挑戦の間隔）がありません（Missing travelSettings in the city's data file）。`,

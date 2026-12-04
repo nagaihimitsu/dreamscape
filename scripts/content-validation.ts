@@ -1397,9 +1397,9 @@ export function validateContent(sources: ContentSources,
   const productionQuestionIds: string[] = [];
   const quizFiles = new Map<string, string>();
   for (const { file, data } of sources.quizFiles) {
-    // The quiz in its city's data file (which holds every quiz of the city).
+    // A battle's quiz: the quiz blocks of its knot (scripts/quiz-blocks.ts), with their sources.
     const quizId = data && typeof data === "object" && typeof (data as { id?: unknown }).id === "string" ? (data as { id: string }).id : "?";
-    const quizFile = `${displayPath(root, file)} の quizzes の ${quizId}`;
+    const quizFile = `${displayPath(root, file)} のクイズの欄（クイズ ${quizId}）`;
     const quiz = parseSourceFile(quizSchema, quizFile, data);
     languageNotes.push(...dataLanguageWarnings(quizSchema, data, quizFile));
     if (quizzes[quiz.id]) throw new Error(`Duplicate quizId: "${quiz.id}" (${quizFiles.get(quiz.id)} and ${quizFile})`);
@@ -1431,22 +1431,9 @@ export function validateContent(sources: ContentSources,
   unique(productionQuestionIds, "production quiz question ID");
   let battleScenarios = 0;
   for (const battle of battles) {
+    // Its quiz is made from the quiz blocks of its knot, with the battle's landmark, scope and city (content-sources.ts).
     const quiz = quizzes[battle.quizId];
-    if (!quiz) throw new Error(`Unknown battle quizId: ${battle.quizId}`);
-    if (battle.scope === "city_finale") {
-      if (
-        !cities.some((item) => item.id === battle.cityId) ||
-        quiz.scope !== "city_finale" ||
-        quiz.cityId !== battle.cityId
-      )
-        throw new Error(`City finale quiz mismatch: ${battle.id}`);
-    } else if (
-      battle.landmarkId === null ||
-      !cities.some((item) => item.landmarkIdsPlanned.includes(battle.landmarkId!)) ||
-      battle.landmarkId !== quiz.landmarkId ||
-      quiz.scope
-    )
-      throw new Error(`Battle landmark mismatch: ${battle.id}`);
+    if (!quiz) throw new Error(`クイズの相手 ${battle.id} の場面（${battle.storyId}）に、クイズの欄（::: quiz <問題ID>）がありません（Battle without quiz blocks）`);
     if (battle.reasoning && battle.reasoning.roundIndex >= quiz.questions.length)
       throw new Error(`Reasoning round past the quiz: ${battle.id} has roundIndex ${battle.reasoning.roundIndex}, ` +
         `but ${battle.quizId} has ${quiz.questions.length} questions (the proof leads to question roundIndex + 1)`);

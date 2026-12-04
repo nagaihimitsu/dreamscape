@@ -15,7 +15,7 @@ import {
   responseProfileCatalogSchema,
   presentationSchema,
   progressionSchema,
-  quizSchema,
+  quizSourcesSchema,
 } from "../src/content/schemas";
 import {
   landmarkSchema,
@@ -33,13 +33,12 @@ import { buildContent } from "./content-pipeline";
 import { compileInk } from "./ink-validation";
 import { includesModules } from "./place-files";
 import { MODULES_FILE, MODULES_INK } from "./modules-ink";
-import { validateQuizEntries } from "./quiz-validation";
+import { readQuizBlocks } from "./quiz-blocks";
 import { toPosix, type MergedKind } from "./content-layout";
 import { loadContentSources, parseCatalog } from "./content-sources";
 import { errorText } from "./cli-error";
 
 const schemas = {
-  quiz: quizSchema,
   battle: battleSchema,
   "battle-catalog": battleCatalogSchema,
   date: dateSchema,
@@ -111,7 +110,7 @@ function inspectDataFile(file: string, data: unknown): void {
   if (sections.travel !== undefined) travelCatalogSchema.parse(sections.travel);
   if (sections.travelSettings !== undefined) travelSettingsSchema.parse(sections.travelSettings);
   for (const tour of list(sections.tours)) tourSchema.parse(tour);
-  for (const quiz of list(sections.quizzes)) validateQuizEntries(quizSchema.parse(quiz));
+  for (const sourceList of Object.values((sections.sources ?? {}) as Record<string, unknown>)) quizSourcesSchema.parse(sourceList);
   const sources = journeySources(file);
   for (const [kind, part] of Object.entries((sections.catalogs ?? {}) as Record<string, unknown>)) {
     const type = CATALOG_TYPES[kind as MergedKind];
@@ -135,18 +134,17 @@ export async function inspectFile(
   }
   try {
     const raw = await readFile(resolved, "utf8");
-    // A place file (or a one-scene battle) includes the game's modules.ink: compiled with it, as content:build does.
-    if (selected === "ink") compileInk(raw, resolved, includesModules(raw) ? { [MODULES_FILE]: MODULES_INK } : {});
+    // A place file (or a one-scene battle) includes the game's modules.ink: compiled with it, as content:build does (its quiz
+    // blocks read out first).
+    if (selected === "ink") {
+      const { source } = readQuizBlocks(raw, file);
+      compileInk(source, resolved, includesModules(source) ? { [MODULES_FILE]: MODULES_INK } : {});
+    }
     else if (selected === "data") inspectDataFile(resolved, JSON.parse(raw));
     else {
       const data: unknown = JSON.parse(raw);
       const schema: { parse(value: unknown): unknown } = schemas[selected as keyof typeof schemas];
-      const parsed = schema.parse(data);
-      if (selected === "quiz") {
-        validateQuizEntries(
-          parsed as Parameters<typeof validateQuizEntries>[0],
-        );
-      }
+      schema.parse(data);
     }
     return selected as ContentType;
   } catch (error) {

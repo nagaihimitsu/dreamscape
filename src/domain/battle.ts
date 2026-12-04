@@ -322,7 +322,7 @@ function enterFlowCall(state: GameState, active: ActiveBattle): GameState {
   if (!at) throw new Error("バトルの呼び口が見つかりません。");
   const rest = { ...withoutLinePart(keepingBgm(active)), frame: null, hintOpen: false, hintUsed: false };
   if (at.call === "quiz") {
-    // content:build checks that every path calls quiz 1..n once, in order (A16).
+    // content:build checks that every path asks the knot's quiz blocks 1..n once, in order (A16).
     if (at.arg !== active.answers.length + 1 || at.arg > quiz.questions.length)
       throw new Error("クイズの呼び出しの順が一致しません。");
     return { ...state, activeBattle: { ...rest, phase: "question", roundIndex: active.answers.length } };

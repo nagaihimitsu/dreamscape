@@ -57,7 +57,7 @@ journeys/egypt/
 
 ### クイズの欄
 
-今は台本の `-> quiz(1) ->` が、別のファイル（`quizzes/<クイズID>.json`）の1問目を出しています。これを、その場所に問題そのものを書く形にします。
+クイズの問題は、台本の中の出す所に、欄で書きます（4b-2 から。前は台本の `-> quiz(1) ->` が、都市のデータファイルの `quizzes` の1問目を出していた）。
 
 ```
 # speaker: eg_said
@@ -80,10 +80,11 @@ wrong: エジプトが渡したのは馬でも玉座でもなく、ルクソー�
 }
 ```
 
-- 欄を置いた所でクイズが出る。後の `quiz_correct` は今のまま。
-- 選択肢は `answer:` を出す順に3つ（数は今の決まりのまま）、正解は番号。
-- 解説の出典は、データファイルにクイズのIDで書く（下）。
-- 推理クイズ（B・C）・都市フィナーレ・時点のクイズも、同じ欄に形式の名前を足して書く（細かい名前は 4b で決める）。
+- 欄を置いた所でクイズが出る。後の `quiz_correct` は前のまま。欄は、クイズの相手（`battles/catalog.json` の1件）の `storyId` が指す knot の中に、出す順に書く（その knot の欄が第1問・第2問…になる）。`-> quiz(n) ->` は手で書かない（ビルドが欄から作る）。
+- 選択肢は `answer:` を出す順に3つ、正解は番号（`correct: 1`〜`3`）。
+- 欄の名前：`difficulty`（easy・medium・hard）・`question`・`answer`×3・`correct`・`hint`・`right`（正解の解説）・`wrong`（不正解の解説）。任意で `heroine_hint`・`heroine_right`（ヒロインの言葉）・`reveal`（写真の種明かしの範囲「x y 幅 高さ」）・`reveal_photo`・`reveal_caption`。
+- 解説の出典は、データファイルの `sources` に問題IDで書く（下）。
+- 推理クイズ（B・C）・都市フィナーレ・時点のクイズも同じ欄で書く。形式・観光地・クイズIDは、クイズの相手の登録（`format`・`landmarkId`・`quizId`）から決まる。
 
 ### 登録の欄
 
@@ -162,7 +163,7 @@ portrait: abstract
 | 4a 置き場 | 都市のフォルダと `journey.ink`、データファイル、置き場の注意。今の場所ごとの台本は都市のフォルダへ移す（分けたままでよい）。city:bundle をなくす | 作った（下の「4a で作ったもの」） |
 | 4a-2 旅行編の場面 | `journey.ink` の、どの都市も名指さない場面（旅行編のどの都市でも起きる） | 作った（下の「4a-2 で作ったもの」） |
 | 4b-1 日本語のクイズ | クイズを日本語だけにする。英語の段階と英語学習の仕組みをなくす（クイズはまだデータファイルの `quizzes`） | 作った（下の「4b-1 で作ったもの」） |
-| 4b-2 クイズの欄 | クイズを台本の `::: quiz` の欄へ（`-> quiz(1) ->` の代わり） | これから |
+| 4b-2 クイズの欄 | クイズを台本の `::: quiz` の欄へ（`-> quiz(1) ->` の代わり） | 作った（下の「4b-2 で作ったもの」） |
 | 4b-3 道中交流の選択肢 | 道中交流の英語の選択肢を日本語だけにする（英語は英語版の表へ） | これから |
 | 4c 登録の欄 | カタログの登録を台本の欄へ（旅行編のカタログを都市ごとに分ける）。場面のIDを knot の名前に。写真の置き場（`photos/`）。1つの場面だけのファイルの形をなくす | これから |
 | 4d 英語の台本 | `en/` を `.en.ink` へ | これから |
@@ -177,7 +178,7 @@ AGENTS.md・制作の手引き・技術設計・新しい旅行編を作る `jou
 | --- | --- | --- |
 | `manifest.json` | 旅行編の登録（今のまま） | 同じ |
 | `journey.data.json` | `{ "schemaVersion": 1, "catalogs": { "<種類>": <今のカタログの形> } }`。4a では、旅行編のカタログ（観光地・クイズの相手・デート・品物・人物など）を全部ここに入れた | `tourism/catalog.json`・`battles/catalog.json` など、種類ごとのファイル |
-| `cities/<都市>/<都市>.data.json` | 欄 `city`（都市）・`travel`（地点・経路・地図の出来事）・`travelSettings`（宿・予算・再挑戦の間隔）・`transit`（乗り物の記録）・`tours`・`quizzes`（4b-1 までは見本のクイズの `exampleQuizzes` もあった）。`catalogs` も書ける（旅行編のデータファイルの後に、manifest の都市の順でつながる） | `cities/<都市>.json`・`travel/<都市>.json`・`travel/<都市>-settings.json`・`travel/<都市>-transit.json`・`tours/`・`quizzes/` |
+| `cities/<都市>/<都市>.data.json` | 欄 `city`（都市）・`travel`（地点・経路・地図の出来事）・`travelSettings`（宿・予算・再挑戦の間隔）・`transit`（乗り物の記録）・`tours`・`quizzes`（4b-2 で台本のクイズの欄と、出典の `sources` になった。4b-1 までは見本のクイズの `exampleQuizzes` もあった）。`catalogs` も書ける（旅行編のデータファイルの後に、manifest の都市の順でつながる） | `cities/<都市>.json`・`travel/<都市>.json`・`travel/<都市>-settings.json`・`travel/<都市>-transit.json`・`tours/`・`quizzes/` |
 | `cities/<都市>/*.ink` | その都市の台本（場所ごとのファイルのまま。台本のIDは `places/<ファイル名>`） | `stories/places/*.ink` |
 | `cities/<都市>/posts.ink` | その都市の SNS の投稿 | `stories/posts/<都市>.ink` |
 | `*.ink`（根元） | 旅行編の台本（`journey.ink`。4a-2 から使える。どの旅行編もまだ置いていない） | — |
@@ -221,3 +222,14 @@ AGENTS.md・制作の手引き・技術設計・新しい旅行編を作る `jou
   - 遊び方の説明の、クイズの英語の頁。
 - **セーブ**：版 26。`difficulty.english`・`activeBattle.englishLevel`・`travel.todayEpisodeIds`・`pastBattleIds` をなくした。版 25 以前のセーブは古い版として案内する（移さない）。
 - 道中交流の選択肢は、まだ英語で書いてある（訳の札 `# translation:` のある選択肢は、日本語版では訳を選択肢として出す）。日本語だけにするのは 4b-3。
+
+### 4b-2 で作ったもの（2026-12-04）
+
+クイズの問題を、都市のデータファイルの `quizzes` から、台本の `::: quiz <問題ID>` の欄へ移しました（ゲームが読むクイズは前と同じことを確かめた）。
+
+- **欄の置き場**：クイズの相手の `storyId` が指す knot の中の、前に `-> quiz(n) ->` があった所。ビルドは欄を `-> quiz(n) ->`（その knot の n 番目の欄）に置き換えて Ink にし、行の番号は台本のまま（欄の残りの行は空の行にする）。
+- **クイズの組み立て**：クイズID・観光地・都市・形式は、クイズの相手の登録（`battles/catalog.json` の `quizId`・`landmarkId`・`cityId`・`format`）から。問題は欄から、その出典は旅行編か都市のデータファイルの `sources`（`{ "<問題ID>": [出典…] }`）から。スキーマは `authoring/schemas/quiz-source.schema.json`（前の `quiz.schema.json` はなくした）。
+- **ビルドが止めるもの**：手で書いた `-> quiz(n) ->`、知らない欄（`:::` で始まる行）、欄の名前の誤り・抜け・重なり、`answer:` が3つでない、`correct:` が1〜3でない、クイズの相手のいない knot の欄、出典のない問題、問題のない出典、同じ問題の出典が2か所、欄のないクイズの相手。
+- **前の検査でなくしたもの**：クイズとクイズの相手の観光地・都市の食い違い（同じ登録から作るので食い違わない）。
+- **英語版**：クイズの文の英語は、その台本の英語の表（`en/stories/places/<ファイル名>.json`）に、台詞と同じく日本語と英語の対で書く（前は都市のデータファイルの英語の表）。
+- **道具**：`npm run voice:tag` は欄のある台本でも、欄の外の台詞に札を付ける。

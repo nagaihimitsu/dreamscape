@@ -23,7 +23,7 @@ INCLUDE modules.ink
 わたしなら、くしゃみした顔のほうが欲しいです
 -> END
 
-// ───── バトル（本筋）。battles/catalog.json の milano_castello_01 の storyId がこの knot を指す。1本の流れ（-> quiz(n) -> でクイズ）。
+// ───── バトル（本筋）。battles/catalog.json の milano_castello_01 の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
 === milano_castello_01 ===
 # scene: battle
 # background: milano_castello
@@ -46,7 +46,19 @@ INCLUDE modules.ink
 写真、一枚でよかったんだ。新しい顔を作るのは待ってくれよ
 # speaker: narrator
 城の展示に入るため、粘土は小箱にしまわれた。父だけが、閉じたふたを見ていた。
--> quiz(1) ->
+
+::: quiz milano_castello_q1
+difficulty: easy
+question: 現在《ロンダニーニのピエタ》がある部屋を、かつて必要としたのは誰ですか。
+answer: 宮廷演奏会を待つ楽師。
+answer: 手当てが必要な兵士。
+answer: 石の彫り方を学ぶ彫刻家。
+correct: 2
+hint: 今の展示室になる前の用途を考えよう。
+right: 現在の展示室は旧スペイン病院で、病気の兵士もここで療養した。
+wrong: ここで示されるかつての使用者は演奏者や彫刻学生ではない。 現在の展示室は旧スペイン病院で、病気の兵士もここで療養した。
+:::
+
 # background: milano_castello
 { quiz_correct:
 # speaker: enemy
@@ -65,7 +77,19 @@ INCLUDE modules.ink
 しみの形、聞いたことあります？
 # speaker: enemy
 ……聞けばよかったな
--> quiz(2) ->
+
+::: quiz milano_castello_q2
+difficulty: medium
+question: ミケランジェロが最後のピエタを制作する過程には、どんな特徴がありましたか。
+answer: 何年もかけて形を変え続けた。
+answer: 完成模型を変えずに写した。
+answer: 病院のベッドごとに新しい像を彫った。
+correct: 1
+hint: 最終形の前にはどんな時間があっただろう。
+right: 晩年の約十年間に繰り返し作り変えた彫刻だと城の美術館は説明する。
+wrong: 固定模型の忠実な複製でも、病床ごとの連作でもない。 晩年の約十年間に繰り返し作り変えた彫刻だと城の美術館は説明する。
+:::
+
 # background: milano_castello
 { quiz_correct:
 # speaker: enemy
@@ -80,7 +104,19 @@ INCLUDE modules.ink
 わたしは、こっちの横顔が好き。そっちからはどうですか？
 # speaker: enemy
 ここから動いたら、好きだった形を忘れそうでね
--> quiz(3) ->
+
+::: quiz milano_castello_q3
+difficulty: easy
+question: 現在のピエタの展示で、来館者にできることはどれですか。
+answer: 作品本来の石の一部を手に取る。
+answer: ベッドの上で像が回るのを見る。
+answer: さまざまな方向から像を見る。
+correct: 3
+hint: 展示台の仕掛けより、見る人の位置に注目。
+right: 現展示では像の周囲から多方向で見られる。正面の写真一枚だけがその姿とは限らない。
+wrong: 原石に触れたり病床上で回転展示したりする説明はない。 現展示では像の周囲から多方向で見られる。正面の写真一枚だけがその姿とは限らない。
+:::
+
 # background: milano_castello
 { quiz_correct:
 # speaker: enemy

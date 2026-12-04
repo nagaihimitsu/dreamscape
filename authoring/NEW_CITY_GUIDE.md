@@ -79,7 +79,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 | 会話の背景 | `<旅行編>/romance/presentation.json` の `backgrounds` | 最小 |
 | 本筋・フィナーレ | `<旅行編>/progression/journey.json` の `episodes` | 最小 |
 | クイズの相手（対決） | `<旅行編>/battles/catalog.json` | 最小 |
-| クイズ（通常3問・フィナーレ5問） | 同じデータファイルの `quizzes` | 最小 |
+| クイズ（通常3問・フィナーレ5問） | 対決の knot のクイズの欄（`::: quiz <問題ID>`）、出典は同じデータファイルの `sources` | 最小 |
 | 名前で話す人 | `<旅行編>/progression/story.json` の `people` | 名前で話す人がいれば最小 |
 | 会話（Ink） | `<旅行編>/cities/<都市ID>/<頭>_<場所>.ink` | 対決とエピローグは最小。案内・到着・差し込みは仕上げ |
 | デート・行き先・思い出 | `romance/date_catalog.json`・`date_destinations.json`、`presentation.json` の `memories` | 数は都市の `dateCount`（なければ `cityPlan.dateCount`） |
@@ -205,7 +205,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 | 何の出典か | 書く所 |
 | --- | --- |
 | 観察ポイント | `tourism/catalog.json` の `clues[].sources` |
-| クイズの問い | 都市のデータファイルの `quizzes` の各問の `sources` |
+| クイズの問い | 都市のデータファイルの `sources`（問題IDごと） |
 | デートの行き先の小話 | `romance/date_destinations.json` の `facts` |
 | 会話・道中交流・ツアーの語り（`# scene: talk`・`encounter`・`tour_leg`） | `scenes/catalog.json`（場面のID）。土地の事実を言わない場面は knot の頭に `# sources: none`。どちらもないと止まる |
 | 地点・経路 | 都市のデータファイルの `travel` の `sources` |
@@ -228,7 +228,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
   - 写真家の権利と、写っているもの（被写体）の権利を確かめる。AIで作った図を、実物の細部の根拠にしない。
   - 配信する写真は WebP（品質80）。JPEG・PNG は `npm run images:optimize -- --journey <旅行編ID>` で確かめ、`--write` で変換する（`path`・寸法・`modificationJa` も書き換わる）。
   - 配信する画像は、出典つきの観光画像か、自作の絵の一覧（`presentation/own-artwork.json`）のどちらか一方（どちらでもないと「出典のない画像」で止まる）。
-- 確かめ方と終わりの目安：`npm run content:build` が通る。変換できる写真が残ると注意が出る。写真を差し替えたら、観察の `region`・問いの `revealRegion`・観察資料の SHA-256 も見直す。写真の権利・時刻・場所の落とし穴は[調べものの落とし穴集の5章](RESEARCH_PITFALLS.md)。
+- 確かめ方と終わりの目安：`npm run content:build` が通る。変換できる写真が残ると注意が出る。写真を差し替えたら、観察の `region`・クイズの欄の `reveal`・観察資料の SHA-256 も見直す。写真の権利・時刻・場所の落とし穴は[調べものの落とし穴集の5章](RESEARCH_PITFALLS.md)。
 - インド編では：Wikimedia Commons などの写真を、作者・ライセンス・加工を書いて使った（例 `gt_img_agra_agra_fort`）。画像のなかった所に後から写真を入れた（#54）。
 
 ### 手順6. 都市データを登録する
@@ -283,19 +283,19 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 - 目的：レイトン式の3択を中心に、見え方が変わる問いを作る。
 - 前に要るもの：手順4（出典）、手順8（どの回でどんな問いか）。推理クイズの証拠は手順6の観察ポイント。
 - 作るもの：
-  - 通常のクイズ：都市のデータファイルの `quizzes` の `<頭>_main_<観光地>_quiz`（`id`＝クイズID）。3問。各問に `id`（`<頭>_<観光地>_<要点>`）・`questionJa`・`options`（A・B・C の `textJa`）・`correctOptionId`・`hintJa`・`correctExplanationJa`・`incorrectExplanationJa`・`sources`・`difficulty`。クイズは日本語だけで書く（2026-12-04のユーザー判断。英語版のある旅行編では、英語版の英文を英語の表に書く：[クイズと観光の「英語版のクイズ」](../docs/04_BATTLE_TOURISM.md#英語版のクイズ)）。
-  - 任意：`hintHeroineJa`（ヒントを彼女の言葉で）、`heroineCorrectJa`（正解の後の一言）、`revealRegion`・`revealCaptionJa`（答えの後の写真の種明かし）。
-  - フィナーレ：`quizzes` の `<頭>_finale_quiz`。5問、`scope: "city_finale"`・`cityId`・`landmarkId: null`。
+  - 通常のクイズ：対決の knot（手順10）の中に、3つのクイズの欄（`::: quiz <頭>_<観光地>_<要点>` 〜 `:::`。中に `difficulty`・`question`・`answer` 3つ・`correct`（正しい答えの番号）・`hint`・`right`・`wrong`。[CONTENT_GUIDE の「クイズの欄」](CONTENT_GUIDE.md#クイズの欄)）。出典は都市のデータファイルの `sources` に問題IDで書く。クイズのID（`<頭>_main_<観光地>_quiz`）は対決の `quizId`。クイズは日本語だけで書く（2026-12-04のユーザー判断。英語版のある旅行編では、英語版の英文を英語の表に書く：[クイズと観光の「英語版のクイズ」](../docs/04_BATTLE_TOURISM.md#英語版のクイズ)）。
+  - 任意：`heroine_hint`（ヒントを彼女の言葉で）、`heroine_right`（正解の後の一言）、`reveal`・`reveal_caption`（答えの後の写真の種明かし）。
+  - フィナーレ：フィナーレの対決の knot に5つのクイズの欄（対決は `scope: "city_finale"`・`cityId`・`landmarkId: null`、`quizId` は `<頭>_finale_quiz`）。
   - 推理クイズB・C：`battles/catalog.json` の `format`（`"B"`・`"C"`）と `reasoning`（`kind` は `contradiction`・`connection`、`roundIndex`、候補の証拠 `caseClueIds` 3〜5枚、正解 `correctClueIds` はBが1枚・Cが2枚）。`progression/journey.json` の `storyBattles` に対決ID・前提・案内文・ボタン名。
-  - 時点に置く推理クイズ（駅前など、地図に出ない所。2026-11-18）：地図の出来事を持たない観光地を `tourism/catalog.json` に足し（案内の `guideStoryId` は書かず `observation: false`。写真の `imageAssetId` と、ケース資料にする手がかりの `clueIds` は書く）、`cities/<都市>.json` の `landmarkIdsPlanned` にも足す（足さないと止まる）。クイズは `battles/catalog.json` に足して `landmarkId` でその観光地を指し、`quizzes` に3問を置く。`progression/journey.json` の `storyBattles`・エピソードにも、travel の出来事にも書かない（書くと止まる）。脚本は手順10の表の「時点に置く推理クイズ」。
+  - 時点に置く推理クイズ（駅前など、地図に出ない所。2026-11-18）：地図の出来事を持たない観光地を `tourism/catalog.json` に足し（案内の `guideStoryId` は書かず `observation: false`。写真の `imageAssetId` と、ケース資料にする手がかりの `clueIds` は書く）、`cities/<都市>.json` の `landmarkIdsPlanned` にも足す（足さないと止まる）。クイズは `battles/catalog.json` に足して `landmarkId` でその観光地を指し、その knot に3つのクイズの欄を書く。`progression/journey.json` の `storyBattles`・エピソードにも、travel の出来事にも書かない（書くと止まる）。脚本は手順10の表の「時点に置く推理クイズ」。
 - 守る決まり：
   - 問題の前に入口・問い・種明かしを作る。正解は1つ。正解の位置（A・B・C）を偏らせない。解答前の会話や正解の長さで答えを明かさない。
   - 英語版の訳に正解の根拠を足さない。成績から英語力を推し量らない。
   - ヒントで正解そのものを言わない。彼女の言葉はキャラクターバイブルに照らす。
   - 推理クイズは、証拠と結論が理屈で1つに決まるかを出典と脚本で照らす。
 - 確かめ方と終わりの目安：
-  - `npm run content:inspect -- --type quiz <ファイル>`（1ファイルの形）。
-  - `npm run content:build`：ファイル名とIDが違う、`revealRegion` が写真の外、などで止まる。
+  - `npm run content:inspect -- <台本のファイル>`（欄の形と Ink）。
+  - `npm run content:build`：欄の名前の書き違い・答えが3つでない・出典がない、`reveal` が写真の外、などで止まる。
   - 終わりの目安：全問に出典があり、問題文と事実を人が別々に点検した。
 - インド編では：クイズの型（誤解を解く・解読・検証・見方の比較・本物を見分ける）を決め、フィナーレの5問は通常のクイズと同じ事実を問わないようにした（SCENARIO_REWRITE 5章）。
 
@@ -309,10 +309,10 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 | --- | --- | --- |
 | 到着 | 宿（`places/<頭>_<宿>.<頭>_arrival`） | `# scene: arrival`。都市の `arrivalStoryId` で指す |
 | 観光案内 | その観光地（`<頭>_<観光地>_guide`） | `# scene: guide`。観光地の `guideStoryId` で指す。要らない場所は書かない |
-| 通常のクイズ | その観光地（knot はバトルID） | `# scene: battle`。`-> quiz(1) ->`〜`-> quiz(3) ->` を順に1回ずつ。戻ると `quiz_correct`・`battle_score`。正解の枝に余韻の1行 |
+| 通常のクイズ | その観光地（knot はバトルID） | `# scene: battle`。クイズの欄を3つ、どの道でも順に1回ずつ通るように置く。戻ると `quiz_correct`・`battle_score`。正解の枝に余韻の1行 |
 | 推理クイズB・C | その観光地 | 主張は `<バトル>_claim`、追及は `<バトル>_press`。`- (stop)` の次に `-> reasoning ->`。戻ると `reasoning_action`・`evidence_result` |
 | 時点に置く推理クイズ（B・C） | 時点の場所（駅前など） | 同じ書き方の knot の頭に `# at: depart <都市>` か `# at: epilogue <都市>` と `# priority:`（必須）、任意の `# when:`・`# until:`・`# repeat:`。`# when:` は番が来たときの条件（`# at:` のないクイズでは地図に出る条件）。頭に `# then:` は書けない。結果の画面の出口は「先へ進む」で、時点の次の手番へ続く（[CONTENT_GUIDE の「推理クイズを時点に置く」](CONTENT_GUIDE.md#推理クイズを時点に置く)） |
-| フィナーレ | 会場の地点 | `-> quiz(1) ->`〜`-> quiz(5) ->` |
+| フィナーレ | 会場の地点 | クイズの欄を5つ |
 | デート | その地点（宿の屋上の告白などは `places/<頭>_<宿>_dates` も可） | `# scene: date`。選択の回数はデートの `choiceCount`（ふつう2回）。選択肢に `# profile:`・`# memory:`。`romance_result` の `positive`・`negative` で反応を変える。場所のファイルでは `# effect:` を書かない。任意で `# when:`・`# hint:` |
 | 告白のデート | 同上 | `# profile:` も結果の `# effect:` も書かない。ゲームが関係の状態から決めた `confession_result` で返事を分ける |
 | 彼女の返事（`kind: answer`） | 同上 | 保留の後に告白し直せない都市に置く。告白と同じく `# profile:` を書かず、`confession_result`（`accepted` か `rejected`）で分ける。カタログで `needsDeferred: true`、`# when:` で保留の後の一緒の時間（[CONTENT_GUIDE](CONTENT_GUIDE.md)の「彼女の返事」） |
@@ -375,7 +375,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
   - 制作ツールの道（`manifest.json` に `authoring` がある旅行編）：
     1. `npm run journey:scaffold -- --requirements --journey <旅行編ID> --city <都市ID>` で、固定のID・Inkの住所・入力の雛形（`narrativeTemplate`）を見る。
     2. 雛形を JSON に保存し、各 `null` を題・紹介・クリアの文・相手の名前・デートの思い出・フィナーレの会場（`placeId`）と所要時間に置き換える。
-    3. 下書きの `stories/` の台本を本番の `<旅行編>/cities/<都市ID>/` へ移し（移す。写しを残さない）、クイズを都市のデータファイルの `quizzes` に置く。カタログがまだ指していない場面は `content:build` が「No catalog points at …」で止めるので、`content:build` が通るのは次の `--apply` の後。
+    3. 下書きの `stories/` の台本を本番の `<旅行編>/cities/<都市ID>/` へ移し（移す。写しを残さない）、クイズの出典を都市のデータファイルの `sources` に置く。カタログがまだ指していない場面は `content:build` が「No catalog points at …」で止めるので、`content:build` が通るのは次の `--apply` の後。
     4. `npm run journey:release -- --check --journey <旅行編ID> --through <都市ID> --narrative <narrative.json>` で一時領域に統合して検証し、通ったら `--apply` でカタログへ反映する。
   - 手で写す道：見本の編の同じ種類の項目を写し、IDと内容を置き換えて、既存のカタログの配列に足す（[CONTENT_GUIDE の「見本の編（雛形）」](CONTENT_GUIDE.md)）。
 - 制作ツールの道の制約：
@@ -589,9 +589,9 @@ flowchart TD
 | --- | --- | --- |
 | 2 観光地 | 4 調査・5 写真 | 調べる対象と写す場所が決まらないと始められない |
 | 4 調査 | 9 クイズの問題・解説 | 確かめた出典のない事実で問題を作らない（AGENTS.md） |
-| 5 写真 | 6 都市データ | 画像を先に置く。観察の `region`・`revealRegion`・SHA-256 は決まった写真に合わせる |
+| 5 写真 | 6 都市データ | 画像を先に置く。観察の `region`・クイズの欄の `reveal`・SHA-256 は決まった写真に合わせる |
 | 6 都市データ | 10 シナリオの検査 | `# background:`・地点・出来事のIDがないと、Ink が検査を通らない |
-| 9 クイズ | 10 対決の会話の完成、12 取り込み | `-> quiz(n) ->` の数は問いの数と合わせる。取り込みにはクイズと和訳が要る |
+| 9 クイズ | 10 対決の会話の完成、12 取り込み | クイズの欄は対決の knot に書く。取り込みにはクイズと出典が要る |
 | 10 シナリオ | 16 演出の札・15 アルバム・17後半 | 札を付ける行がまだない |
 | 10 シナリオ | 10b 編集者の改稿 | 編集者は書き上がった稿を読む。書く人に書きながら直させると、面白さを考える力が削られる |
 | 10〜12 | 21 バランス | 出入りの表は、書いた場面と札から作る |

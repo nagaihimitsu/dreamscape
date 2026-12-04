@@ -4982,708 +4982,280 @@
       }
     ]
   },
-  "quizzes": [
-    {
-      "schemaVersion": 1,
-      "id": "eg_luxor_finale_quiz",
-      "landmarkId": null,
-      "scope": "city_finale",
-      "cityId": "luxor",
-      "questions": [
-        {
-          "id": "eg_luxor_temple_mosque_door",
-          "questionJa": "「見上げなさい」とザイナブが言います。彼女は、神殿の床よりずっと高い所にあるモスクの扉を指さします。なぜ、その古い扉はあんなに高いのでしょうか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "毎年のナイルの増水が決してモスクに届かないように、建てた人たちがわざと高い所に付けた。"
-            },
-            {
-              "id": "B",
-              "textJa": "モスクは、神殿を覆っていた土と瓦礫の上に建てられた。神殿は1800年代に掘り出された。"
-            },
-            {
-              "id": "C",
-              "textJa": "見張り場として作られ、番人がそこに立って川の船を見張れるようにした。"
-            }
-          ],
-          "correctOptionId": "B",
-          "hintJa": "動いたのは扉のほうではなく、まわりのほうかもしれない。",
-          "correctExplanationJa": "神殿が瓦礫と土に埋もれていたころ、その上にモスクが建てられました。19世紀にマスペロが神殿を掘り出すと、モスクだけが高い所に残ったのです。今の入口の反対側にある古い木の扉は、神殿を掘り出すのにどれほど深く掘ったかを物語っている、と記事は書きます。",
-          "incorrectExplanationJa": "扉が高いのは、モスクが神殿を埋めていた土と瓦礫の上に建ったからです。19世紀に神殿が掘り出され、モスクだけが元の高さに残りました。",
-          "sources": [
-            {
-              "publisher": "Egyptian Streets",
-              "title": "Islam Meets Ancient Egypt: The Mosque Located Inside Luxor's Iconic Temple",
-              "url": "https://egyptianstreets.com/2020/01/27/islam-meets-ancient-egypt-the-mosque-located-inside-luxors-iconic-temple/",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "モスクの元の木の扉は今の入口の反対側にあり、モスクの高さを物語る。神殿が瓦礫の山から掘り出される前に、どれほど深く掘る必要があったか。マスペロが19世紀に発掘を始めた。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "eg_luxor_temple_obelisk_owner",
-          "questionJa": "「2本あったんだよ」とザイナブが言います。「もう1本は1836年からパリに立っている」。今もここにあるこのオベリスクの、1981年までの正式な持ち主は誰だったでしょうか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "イギリス。1880年代に町から買い取った。"
-            },
-            {
-              "id": "B",
-              "textJa": "モスク。昔、エジプトの支配者から贈り物として受け取った。"
-            },
-            {
-              "id": "C",
-              "textJa": "フランス。1981年に、フランスの大統領がついにその権利の主張を手放した。"
-            }
-          ],
-          "correctOptionId": "C",
-          "hintJa": "ここに残った1本も、長いあいだ「旅の途中」だったのかもしれない。",
-          "correctExplanationJa": "ラムセス2世が塔門の前に立てた2本のオベリスクのうち、1本は1836年からパリのコンコルド広場に立っています。1830年にムハンマド・アリーがフランスへ贈ったものです。ここに残った1本についても、1981年にミッテラン大統領が、フランスの所有を最終的に放棄しました。目の前の1本も、長いあいだ、よその国の物とされていたのです。お返しにフランスは時計を贈ったと伝えられ、その時計は今、カイロのシタデルにあります（この「お返し」の位置づけには異論もあります）。",
-          "incorrectExplanationJa": "この1本の所有を正式に手放したのはフランスでした。1981年、ミッテラン大統領が最終的に放棄しています。もう1本は1836年からパリのコンコルド広場に立っています。",
-          "sources": [
-            {
-              "publisher": "Ministry of Tourism and Antiquities",
-              "title": "Luxor Temple - Discover Egypt's Monuments",
-              "url": "https://egymonuments.gov.eg/monuments/luxor-temple/",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "ラムセス2世は塔門の前に高さ25mのオベリスクを2本立てたが、その場に残るのは1本で、もう1本は1836年からパリのコンコルド広場にある。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Luxor Obelisks",
-              "url": "https://en.wikipedia.org/wiki/Luxor_Obelisks",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "ムハンマド・アリーが1830年11月にフランスへ正式に贈った。1833年にパリに着き、1836年に立てられた。1981年、ミッテランが2本目（ルクソールに残る方）の所有を最終的に放棄した。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Luxor Obelisks",
-              "url": "https://en.wikipedia.org/wiki/Luxor_Obelisks",
-              "checkedAt": "2026-11-29",
-              "claimType": "interpretation",
-              "claimJa": "お返しは1840年代の時計で、今はカイロのシタデルの時計（ムハンマド・アリー・モスクの外）。時計の贈り物の位置づけには異論がある。"
-            }
-          ],
-          "difficulty": "hard"
-        },
-        {
-          "id": "eg_luxor_temple_roman_emperors",
-          "questionJa": "奥の部屋で、ザイナブはローマの服を着た男たちの色あせた絵を見せます。なぜ、エジプトの神殿の壁にローマの皇帝がいるのでしょうか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "3世紀の終わりに、ローマ人が神殿のまわりに砦を築き、この部屋を自分たちの聖所にした。"
-            },
-            {
-              "id": "B",
-              "textJa": "1800年代に、イタリアの画家が訪れる人のために部屋を面白くしようと描いた。"
-            },
-            {
-              "id": "C",
-              "textJa": "ファラオたちがローマの王をルクソールに招き、客として壁に描いた。"
-            }
-          ],
-          "correctOptionId": "A",
-          "hintJa": "絵の下には、もっと古いエジプトの浮彫が隠れている。上から描いたのは、いつの、誰だろう。",
-          "correctExplanationJa": "3世紀の終わり、ローマ人は神殿のまわりに砦を築き、アメンヘテプ3世の多柱室の先の部屋を自分たちの聖所にしました。元の浮彫を漆喰で覆い、ディオクレティアヌス帝（在位284〜305年）と3人の共同統治者を、ギリシア・ローマ風に描いたのです。大部分は消えていましたが、今、修復が進んでいます。この神殿は、何度も別の人たちの祈りの場になってきました。",
-          "incorrectExplanationJa": "ローマの皇帝の絵は、3世紀の終わりにローマ人自身が描かせたものです。神殿のまわりに砦を築き、この部屋を自分たちの聖所にしました。",
-          "sources": [
-            {
-              "publisher": "Ministry of Tourism and Antiquities",
-              "title": "Luxor Temple - Discover Egypt's Monuments",
-              "url": "https://egymonuments.gov.eg/monuments/luxor-temple/",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "3世紀後半、ローマ人が神殿のまわりに砦を作り、アメンヘテプ3世の多柱室の先の最初の部屋を聖所にした。元の浮彫を漆喰で覆い、ディオクレティアヌス帝（284〜305年）と3人の共同統治者をギリシア・ローマ風に描いた。大部分は消えていたが、修復が進んでいる。"
-            }
-          ],
-          "difficulty": "medium"
-        },
-        {
-          "id": "eg_luxor_temple_divine_birth",
-          "questionJa": "「これは、ある王の誕生の物語だよ」と、アメンヘテプ3世の絵の前でザイナブが言います。絵によれば、彼の本当の父は誰だったでしょうか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "夢の中で彼を選んだ、ギザの大スフィンクス。"
-            },
-            {
-              "id": "B",
-              "textJa": "彼の父トトメス4世の姿をとった、アメン・ラー神。"
-            },
-            {
-              "id": "C",
-              "textJa": "トトメス4世だけ。神ではなく、ふつうの人として描かれている。"
-            }
-          ],
-          "correctOptionId": "B",
-          "hintJa": "夢の碑文の王子トトメス4世が、息子の物語の中でどんな役をしているかを考えて。",
-          "correctExplanationJa": "奥の部屋の「神の誕生」と呼ばれる場面は、アメンヘテプ3世の本当の父は、父トトメス4世の姿に化けたアメン・ラー神だった、という話を語っています。王は、神の子であることで自分の正しさを示しました。トトメス4世は、スフィンクスの陰で眠ると神が王国を与えると語りかけた、という夢の碑文を立てた王です。その王が、息子の物語では、神さまに姿を貸しているのです。",
-          "incorrectExplanationJa": "浮彫が語る本当の父は、トトメス4世の姿に化けたアメン・ラー神です。王は神の子として生まれた、という物語で、自分の正しさを示しました。",
-          "sources": [
-            {
-              "publisher": "Ministry of Tourism and Antiquities",
-              "title": "Luxor Temple - Discover Egypt's Monuments",
-              "url": "https://egymonuments.gov.eg/monuments/luxor-temple/",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "奥の部屋の一つに「神の誕生」と呼ばれる場面があり、王の本当の父はトトメス4世に化けたアメン・ラー神だという話を語る。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Dream Stele",
-              "url": "https://en.wikipedia.org/wiki/Dream_Stele",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "トトメス4世が治世1年に大スフィンクスの前足の間に立てた花崗岩の碑。王子がスフィンクスの影で眠ると、神が王国を与えると語りかけた夢を記す。神に選ばれて生まれる王という主題は第18王朝によくある。"
-            }
-          ],
-          "difficulty": "medium"
-        },
-        {
-          "id": "eg_luxor_temple_opet_axis",
-          "questionJa": "「この神殿は、北の大きな神殿とつながっていた」とザイナブが言います。カルナックの大神殿は東と西を向いていますが、南北の線も持っています。なぜでしょうか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "この神殿の方を向くため。毎年、オペト祭のときに、神々の像がカルナックからここへ運ばれた。"
-            },
-            {
-              "id": "B",
-              "textJa": "ナイルの流れに沿わせ、船が重い石を建設の現場までまっすぐ運べるようにするため。"
-            },
-            {
-              "id": "C",
-              "textJa": "神官たちが暦のために毎晩見ていた明るい星を指すため。"
-            }
-          ],
-          "correctOptionId": "A",
-          "hintJa": "二つの神殿を「つないでいた」のは、石の道だけだっただろうか。",
-          "correctExplanationJa": "観光・文化省は、カルナックのアメン大神殿は東西の軸に建つが、例外的に南北の軸も持ち、ルクソール神殿の方を向く、と書いています。年に一度のオペト祭では、アメン・ムト・コンスの神像がカルナックから行列で運ばれ、この神殿に住む別の姿のアメン（アメンエムオペト）を訪ねました。約3km離れた二つの神殿は、スフィンクスの並ぶ参道で結ばれていたのです。神さまも、行き来していました。",
-          "incorrectExplanationJa": "南北の軸は、南のルクソール神殿の方を向いています。オペト祭のたびに、神像がカルナックから運ばれ、この神殿のアメンを訪ねたからです。",
-          "sources": [
-            {
-              "publisher": "Ministry of Tourism and Antiquities",
-              "title": "Karnak - Discover Egypt's Monuments",
-              "url": "https://egymonuments.gov.eg/archaeological-sites/karnak/",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "アメン大神殿は東西の軸に建つが、例外的に南北の軸も持ち、ルクソール神殿の方を向く。二つの神殿はスフィンクスの並ぶ参道で結ばれ、オペト祭に使われた。"
-            },
-            {
-              "publisher": "Ministry of Tourism and Antiquities",
-              "title": "Luxor Temple - Discover Egypt's Monuments",
-              "url": "https://egymonuments.gov.eg/monuments/luxor-temple/",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "ルクソール神殿はカルナックの南約3km。オペト祭では、アメン・ムト・コンスの神像がカルナックから行列で運ばれ、ルクソール神殿のアメンエムオペトを訪ねた。"
-            }
-          ],
-          "difficulty": "hard"
-        }
-      ]
-    },
-    {
-      "schemaVersion": 1,
-      "id": "eg_luxor_main_karnak_quiz",
-      "landmarkId": "luxor_karnak",
-      "questions": [
-        {
-          "id": "eg_luxor_karnak_scarab_walk",
-          "questionJa": "「さあ、スカラベのまわりを7回歩きなさい。願いごとは口に出さずに」とアブドゥが言います。この習わしは、石のスカラベと同じくらい古いのでしょうか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "はい。ファラオの時代の神官たちは、祭りのたびにその前で、まわりを7回歩いた。"
-            },
-            {
-              "id": "B",
-              "textJa": "いいえ。習わしは新しいが、像はアメンヘテプ3世の時代の本物である。"
-            },
-            {
-              "id": "C",
-              "textJa": "いいえ。習わしも像も、20世紀に訪れる人のために作られた。"
-            }
-          ],
-          "correctOptionId": "B",
-          "hintJa": "台座の王さまは、ひざまずいている。まわりを歩く人の姿は、どこかに彫られているだろうか。",
-          "correctExplanationJa": "7回まわって願う習わしは新しいものだと、ルクソールの観光案内のサイトは書いています。一方、像は本物の古代の物で、台座にはケプリ神に捧げ物をする、ひざまずいたアメンヘテプ3世が彫られています。もとは西岸の王の葬祭殿にあり、のちに（おそらくタハルカ王の時代に）聖なる池のそばへ移されました。三千年前の像のまわりで、今の人が自分の願いを重ねています。",
-          "incorrectExplanationJa": "観光案内のサイトは、この習わしを新しいものだと書いています。ただし像のほうは本物で、アメンヘテプ3世の時代に作られ、西岸の葬祭殿から運ばれてきた物です。",
-          "sources": [
-            {
-              "publisher": "exploreluxor.org",
-              "title": "The Sacred Lake of Karnak",
-              "url": "https://exploreluxor.org/the-sacred-lake-of-karnak",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "像のまわりを願いごとをしながら7回歩く習わしは新しい（\"The tradition of walking around it seven times while making a wish is modern.\"）。今もよく見られる。観光案内のサイトで、公的な資料ではない。"
-            },
-            {
-              "publisher": "UC Santa Cruz, Digital Karnak",
-              "title": "Scarab of Amenhotep III",
-              "url": "https://digitalkarnak.ucsc.edu/Scarab-of-Amenhotep-III",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "台座の浮彫は、ひざまずいたアメンヘテプ3世が、低い玉座に座るケプリ神に捧げ物をする場面。もとは西岸のアメンヘテプ3世の葬祭殿にあり、のちに（おそらくタハルカ、前690〜664年）聖なる池の北西の角の近くへ移された。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "eg_luxor_karnak_hatshepsut_obelisk",
-          "questionJa": "アブドゥが声をひそめます。「次の王は、女王の記憶を消し去ろうとしたと言われている」。では、なぜハトシェプスト女王の高いオベリスクは今も立っているのでしょうか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "一度も引き倒されなかった。下の部分は後の門の石の中に収まることになり、トトメス3世がそこに自分の言葉を書き足した。"
-            },
-            {
-              "id": "B",
-              "textJa": "女王の神官たちが砂の奥深くに埋め、王の死後になってやっと再び掘り出された。"
-            },
-            {
-              "id": "C",
-              "textJa": "昔に倒れ、20世紀に考古学者たちが立て直した。"
-            }
-          ],
-          "correctOptionId": "A",
-          "hintJa": "「消す」には、倒す以外のやり方もある。",
-          "correctExplanationJa": "トトメス3世はオベリスクを倒さず、新しい門を建てて、その石の柱の中に足もとを包み込みました。見えている上の部分には、女王の文の横に自分の文を書き足しています。なぜそうしたのかは分かっていません。新しい研究には、囲ったのは女王自身だったかもしれない、という仮説もあります。消すつもりが、守ることになったのかもしれません。",
-          "incorrectExplanationJa": "このオベリスクは倒されていません。足もとが後の門の石の柱に包まれ、上の部分にトトメス3世の文が足されました。倒れたのは対になるもう1本で、その先の部分は聖なる池の近くに置かれています。",
-          "sources": [
-            {
-              "publisher": "UC Santa Cruz, Digital Karnak",
-              "title": "Obelisks of Wadjet Hall",
-              "url": "https://digitalkarnak.ucsc.edu/?p=3882",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "トトメス3世が広間の中に新しい門を立て、オベリスクの足もとを門の石の柱の中に包んだ。見えている部分に、女王の文の横へ新しい文を足した。南のオベリスクは倒れ、その上の部分は聖なる池の近くに展示されている。"
-            },
-            {
-              "publisher": "UC Santa Cruz, Digital Karnak",
-              "title": "Obelisks of Wadjet Hall",
-              "url": "https://digitalkarnak.ucsc.edu/?p=3882",
-              "checkedAt": "2026-11-29",
-              "claimType": "interpretation",
-              "claimJa": "ワジェトの広間の年代の新しい分析は、女王自身がオベリスクを囲ったかもしれないという仮説を出している（誰が・なぜ囲ったかは説が分かれる）。"
-            }
-          ],
-          "difficulty": "medium"
-        },
-        {
-          "id": "eg_luxor_karnak_cachette",
-          "questionJa": "アブドゥは広くて何もない中庭を指さします。「ここには何も見えないだろう」と彼は言います。1903年、この地面の下から何が見つかったのでしょうか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "王の死後の暮らしのための、金で満たされた秘密の部屋。"
-            },
-            {
-              "id": "B",
-              "textJa": "閉じられたままの、大神官とその家族全員の墓。"
-            },
-            {
-              "id": "C",
-              "textJa": "700体を超える石の像と、およそ1万7千の青銅の品。"
-            }
-          ],
-          "correctOptionId": "C",
-          "hintJa": "この中庭の発掘は、1903年から1907年まで続いた。一つの部屋や一つの墓なら、そんなにかかるだろうか。",
-          "correctExplanationJa": "1903年、フランスのルグランが第7塔門の前の中庭で、石の像を700体あまり、青銅の物を1万7千ほど掘り出しました。新王国からプトレマイオス朝の終わりまでの、神官たちを表す像です。作業は1907年まで続き、像の多くはカイロの博物館へ運ばれました。出土品の一覧を書いた発掘日誌は、今も見つかっていません。何もないように見える広場の下に、いちばんたくさんの物が眠っていたのです。",
-          "incorrectExplanationJa": "中庭の下から出たのは、石の像700体あまりと青銅の物1万7千ほどでした。神官たちを表す像で、のちに「カルナックの隠し場所」と呼ばれます。",
-          "sources": [
-            {
-              "publisher": "Institut français d'archéologie orientale (IFAO)",
-              "title": "Cachette de Karnak — introduction",
-              "url": "https://www.ifao.egnet.net/bases/cachette/about",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "ルグランが1903年に第7塔門の前の中庭の北西の部分で見つけた。石の像700体超、青銅1万7千などが出た。作業は1907年まで。像の多くはカイロの博物館へ。像は新王国からプトレマイオス朝の終わりまでのもので神官を表す。出土品の一覧を含む発掘日誌は見つかっていない。"
-            }
-          ],
-          "difficulty": "medium"
-        }
-      ]
-    },
-    {
-      "schemaVersion": 1,
-      "id": "eg_luxor_main_valley_of_kings_quiz",
-      "landmarkId": "luxor_valley_of_kings",
-      "questions": [
-        {
-          "id": "eg_luxor_valley_of_kings_carter_diary",
-          "questionJa": "ハサンが言います。「1922年11月26日、カーターはろうそくの明かりで墓の中をのぞいた。カーナヴォン卿が『何か見えるか』と聞いた」。その日、カーターは日誌にどんな答えを書いたでしょうか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "ええ、すばらしい物が。"
-            },
-            {
-              "id": "B",
-              "textJa": "まだです。ほこりと割れた石だけです。"
-            },
-            {
-              "id": "C",
-              "textJa": "ええ、すばらしい。"
-            }
-          ],
-          "correctOptionId": "C",
-          "hintJa": "よく知られた一言と、その日の日誌に書いた言葉が、同じだとは限らない。",
-          "correctExplanationJa": "グリフィス研究所が公開しているカーターの発掘日誌の翻字では、11月26日の答えは「Yes, it is wonderful」です。有名な「Yes, wonderful things」は、カーターが後に出した本『ツタンカーメンの墓』の文でした。日誌には、熱い空気が逃げてろうそくの火が揺れ、目が慣れると不思議で美しい品々が積み重なって見えてきた、とも書かれています。その日に書いた言葉のほうが、短いのです。",
-          "incorrectExplanationJa": "その日の日誌に書かれたのは「Yes, it is wonderful」でした。よく知られた「Yes, wonderful things」は、後に出した本の文です。",
-          "sources": [
-            {
-              "publisher": "Griffith Institute, University of Oxford",
-              "title": "TAA i.2.1 Carter Season 1 transcription",
-              "url": "https://tutankhamun.griffith.ox.ac.uk/sites/default/files/2026-07/TAA%20i.2.1.001%2C%20025-055%20Carter%20Season%201%20transcription.pdf",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "11月26日：熱い空気が逃げてろうそくが揺れた。目が慣れると不思議で素晴らしい品々が積み重なって見えた。カーナヴォン卿が 'Can you see anything' と聞き、私は Yes, it is wonderful と答えた。"
-            },
-            {
-              "publisher": "Griffith Institute, University of Oxford",
-              "title": "Carter, The Tomb of Tut.ankh.Amen, Volume I",
-              "url": "https://tutankhamun.griffith.ox.ac.uk/sites/default/files/2026-03/Carter_The%20Tomb%20of%20Tut.ankh_.Amen_Volume%20I.pdf",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "本の文：\"Can you see anything?\" it was all I could do to get out the words, \"Yes, wonderful things.\"（刊行年は本の扉で確かめていない）"
-            }
-          ],
-          "difficulty": "medium"
-        },
-        {
-          "id": "eg_luxor_valley_of_kings_hidden_tombs",
-          "questionJa": "「この谷にピラミッドは一つもない」とハサンが言います。この時代の王たちは、なぜピラミッドの下ではなく、人けのない谷に葬られたのでしょうか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "カルナックの神官たちが、川の近くに新しいピラミッドを造ることを許さなかった。"
-            },
-            {
-              "id": "B",
-              "textJa": "古いピラミッドが盗みに入られたのを知っていたので、墓を岩の中に隠した。"
-            },
-            {
-              "id": "C",
-              "textJa": "ここは地面がやわらかく、造るより掘るほうが早かった。"
-            }
-          ],
-          "correctOptionId": "B",
-          "hintJa": "ピラミッドは、遠くからでもよく見える。それは王にとって、いいことばかりだっただろうか。",
-          "correctExplanationJa": "観光・文化省の解説は、王たちは古いピラミッドが盗掘されたのを知っていたので、人里離れた谷の地下の墓を選んだ、と書いています。トトメス1世の墓を掘らせた高官イネニは「誰にも見られず、誰にも聞かれず」掘ったと記しました。それでも谷の上には、ピラミッドの形をした自然の峰がそびえ、神のしるしと見られていた、と同じ解説は書きます。王たちは、神が作ったピラミッドの下に眠ったのかもしれません。",
-          "incorrectExplanationJa": "省の解説によれば、王たちは盗掘を知っていて、目立たない谷の地下に墓を隠しました。高官イネニは、墓を「誰にも見られず、誰にも聞かれず」掘ったと書き残しています。",
-          "sources": [
-            {
-              "publisher": "Ministry of Tourism and Antiquities",
-              "title": "Valley of the Kings - Discover Egypt's Monuments",
-              "url": "https://egymonuments.gov.eg/archaeological-sites/valley-of-the-kings/",
-              "checkedAt": "2026-11-29",
-              "claimType": "interpretation",
-              "claimJa": "王たちは古王国・中王国のピラミッドの盗掘を知っていたので、人里離れた谷の地下の墓を選んだ。谷の崖から立ち上がるピラミッド形の峰の陰に葬られ、自然のピラミッドは神のしるしと見られた（省の解説）。"
-            },
-            {
-              "publisher": "Ministry of Tourism and Antiquities",
-              "title": "Valley of the Kings - Discover Egypt's Monuments",
-              "url": "https://egymonuments.gov.eg/archaeological-sites/valley-of-the-kings/",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "トトメス1世の墓を掘らせた高官イネニの言葉：「I oversaw the excavation of the cliff-tomb of his Person in privacy; none seeing, none hearing.」"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "eg_luxor_valley_of_kings_scorpion_sting",
-          "questionJa": "「この墓を掘った男たちは、近くの村に住んでいた」とハサンが言います。3000年以上前の、40人の職人の石の名簿には、彼らの休みの日が記されています。それについて何が書かれているでしょうか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "休みの理由が書かれている。サソリに刺された、目が悪い、といった日々の暮らしの理由だ。"
-            },
-            {
-              "id": "B",
-              "textJa": "どの休みの日にも同じ一つの理由が書かれている。墓の呪いへの恐れだ。"
-            },
-            {
-              "id": "C",
-              "textJa": "誰が仕事に来たかしか示していない。なぜ誰かが家にいたのかは、一度も書かれていない。"
-            }
-          ],
-          "correctOptionId": "A",
-          "hintJa": "王の永遠の墓を作ったのも、毎日の暮らしを持つ人たちだった。",
-          "correctExplanationJa": "大英博物館にある石灰岩のかけら（EA 5634）は、40人の職人の出勤簿です。ラムセス2世の治世39〜40年、前1250年ごろのもので、休んだ日に理由が書き込まれています。「目の病」が2人、「サソリにひどく刺された」が1人。家族の女性の月のものも、何人もの記録に繰り返し出てきます。紹介の記事は「ビールを造っていた」などの理由も挙げています。王の永遠の墓は、ふつうの暮らしを持つ人たちが作りました。",
-          "incorrectExplanationJa": "出勤簿には、休んだ日の理由が書かれています。サソリにひどく刺された、目の病、家族の事情など、毎日の暮らしの理由です。",
-          "sources": [
-            {
-              "publisher": "Universität Hamburg, Centre for the Study of Manuscript Cultures",
-              "title": "Manuscript of the Month: Stung by a scorpion",
-              "url": "https://www.csmc.uni-hamburg.de/publications/aom/mom/54-en.html",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "大英博物館 EA 5634 は、両面に神官文字が書かれた石灰岩のオストラコンで、職人の休みの記録付きの名簿。第19王朝、前1250年ごろ、ラムセス2世の治世39〜40年。40人の名がある。2人が目の病、1人がサソリにひどく刺された。「娘が月のもの」などが10人の記録に繰り返し出る。"
-            },
-            {
-              "publisher": "Open Culture",
-              "title": "3,200-Year-Old Egyptian Tablet Records Excuses for Why People Missed Work",
-              "url": "https://openculture.com/2022/02/3200-year-old-egyptian-tablet-shows-why-people-missed-work-the-scorpion-bit-him-brewing-beer-more.html",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "休みの理由に「ビールを造る」「妻が出血していた」、宴、兄弟のミイラ作り、神への捧げ物などがある。記事は大英博物館の収蔵品のページに拠る（紹介記事）。"
-            }
-          ],
-          "difficulty": "medium"
-        }
-      ]
-    },
-    {
-      "schemaVersion": 1,
-      "id": "eg_luxor_special_b_deir_el_medina_quiz",
-      "landmarkId": "luxor_deir_el_medina",
-      "questions": [
-        {
-          "id": "eg_luxor_deir_el_medina_grain_pay",
-          "questionJa": "「わたしたちのお話では、王さまの家来が、職人たちに賃金を届けます」とラシャは子どもたちに言います。「職人たちが何をもらったか、覚えている人は？」。王の墓を造った人たちは、何で給料を払われたでしょう？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "金の指輪。王さま自らが手渡した。"
-            },
-            {
-              "id": "B",
-              "textJa": "穀物の配給。役人が配った。"
-            },
-            {
-              "id": "C",
-              "textJa": "ナイルのほとりの畑。家族が耕すためのもの。"
-            }
-          ],
-          "correctOptionId": "B",
-          "hintJa": "給料は、いつも「お金」で払われたとは限らない。",
-          "correctExplanationJa": "王の墓を造った職人たちの給料は、穀物などの配給でした。多いときは、畑で働く人の3倍ほどになったといいます。ところがラムセス3世の時代、その配給が遅れるようになりました。",
-          "incorrectExplanationJa": "給料は金や土地ではなく、穀物などの配給でした。多いときは、畑で働く人の3倍ほどになったといいます。",
-          "sources": [
-            {
-              "publisher": "Wikipedia",
-              "title": "Deir el-Medina",
-              "url": "https://en.wikipedia.org/wiki/Deir_el-Medina",
-              "checkedAt": "2026-11-30",
-              "claimType": "documented_fact",
-              "claimJa": "村の職人は配給で給料を受け取り、その量は畑で働く人の3倍ほどになることもあった（原文「they were paid in rations at up to three times the rate of agricultural labourers」）。ラムセス3世の29年ごろ、配給の遅れに怒った職人たちが仕事をやめた。"
-            },
-            {
-              "publisher": "Museo Egizio（トリノ・エジプト博物館）",
-              "title": "Highlights: Turin Strike Papyrus",
-              "url": "https://collezionepapiri.museoegizio.it/en-GB/section/Papyrus-Collection/History-and-content/Highlights-Turin-Strike-Papyrus/",
-              "checkedAt": "2026-11-30",
-              "claimType": "documented_fact",
-              "claimJa": "ストライキ・パピルスは、配給が止まって起きた争いを伝える。役人は、払うべき穀物を払った。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "eg_luxor_deir_el_medina_we_are_hungry",
-          "questionJa": "ラシャはパピルスを2回読みます。「じゃあ、仕事はやめたのね」と静かに言います。「でも、きっと礼儀正しくやったはず」。見張りの所を通るとき、職人たちは何と叫んだでしょう？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "「王さま万歳！」。まだ忠実だと示すため。"
-            },
-            {
-              "id": "B",
-              "textJa": "「私たちは飢えている！」。穀物が届いていなかったから。"
-            },
-            {
-              "id": "C",
-              "textJa": "「墓ができた！」。早く家に帰れるように。"
-            }
-          ],
-          "correctOptionId": "B",
-          "hintJa": "職人たちが座り込んで求めていた物を、資料で確かめて。",
-          "correctExplanationJa": "墓の書記の記録には、「29年……今日、作業班は見張りの所を『私たちは飢えている！』と叫んで通った」とあります。職人たちはトトメス3世の葬祭殿の裏に座り込み、払われていない穀物を求めました。三千年前のストライキの記録です。",
-          "incorrectExplanationJa": "職人たちが叫んだのは「私たちは飢えている！」でした。配給の穀物が届かず、仕事をやめて、トトメス3世の葬祭殿の裏に座り込みました。",
-          "sources": [
-            {
-              "publisher": "Museo Egizio（トリノ・エジプト博物館）",
-              "title": "Highlights: Turin Strike Papyrus",
-              "url": "https://collezionepapiri.museoegizio.it/en-GB/section/Papyrus-Collection/History-and-content/Highlights-Turin-Strike-Papyrus/",
-              "checkedAt": "2026-11-30",
-              "claimType": "documented_fact",
-              "claimJa": "ラムセス3世の治世のストライキ・パピルス（Cat. 1880）は、墓の書記アムンナクトが書いた。「29年、増水季の第2月、10日」に、作業班は見張りの所を「we are hungry!」と叫んで通り、トトメス3世の葬祭殿の裏に座り込んだ。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "eg_luxor_deir_el_medina_to_pharaoh",
-          "questionJa": "「それから役人が穀物を払って、みんな仕事に戻りました」とラシャは言います。「わたしたちのお話は、そこで終わります」。穀物が払われた後、本当は何が起きたでしょう？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "職人たちは墓に戻り、二度と仕事をやめなかった。"
-            },
-            {
-              "id": "B",
-              "textJa": "数日後にまた座り込み、家に帰るのを拒み、ファラオ本人に訴えたいと言った。"
-            },
-            {
-              "id": "C",
-              "textJa": "王が兵士を送り、北から新しい職人が連れてこられた。"
-            }
-          ],
-          "correctOptionId": "B",
-          "hintJa": "穀物が一度払われても、記録はそこで終わっていない。",
-          "correctExplanationJa": "穀物は払われましたが、数日後、職人たちはまたセティ1世の神殿に立てこもりました。村へ戻れと命じられても断り、ファラオに直に訴えたいと言いました。「私たちがここにいるのは、飢えと渇きのためだ」。争いは、翌年まで続きました。",
-          "incorrectExplanationJa": "職人たちは仕事に戻ったのではありません。数日後にまた神殿に立てこもり、村へ戻れと言われても断って、ファラオに直に訴えたいと言いました。",
-          "sources": [
-            {
-              "publisher": "Museo Egizio（トリノ・エジプト博物館）",
-              "title": "Highlights: Turin Strike Papyrus",
-              "url": "https://collezionepapiri.museoegizio.it/en-GB/section/Papyrus-Collection/History-and-content/Highlights-Turin-Strike-Papyrus/",
-              "checkedAt": "2026-11-30",
-              "claimType": "documented_fact",
-              "claimJa": "役人は払うべき穀物を払ったが、数日後、職人たちはまた仕事をやめ、セティ1世の神殿に立てこもった。村へ戻れと命じられても拒み、働く条件をファラオに直に訴えたいと言った（「We are here because of the hunger and thirst」）。最後の座り込みは翌年の1月。"
-            }
-          ],
-          "difficulty": "medium"
-        }
-      ]
-    },
-    {
-      "schemaVersion": 1,
-      "id": "eg_luxor_special_c_hatshepsut_quiz",
-      "landmarkId": "luxor_hatshepsut",
-      "questions": [
-        {
-          "id": "eg_luxor_hatshepsut_senenmut",
-          "questionJa": "「第1問！」ワーエルが案内書の後ろの頁を読みます。「この神殿は、崖を背に広いテラスを重ねて立っている。設計したのは誰？」",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "女王の父トトメス1世。女王が王座に就くずっと前に。"
-            },
-            {
-              "id": "B",
-              "textJa": "センエンムト。アメン神の家令を務めた、位の高い役人。"
-            },
-            {
-              "id": "C",
-              "textJa": "女王自身。設計図の線を、全部ひとりで引いた。"
-            }
-          ],
-          "correctOptionId": "B",
-          "hintJa": "建てさせた人と、図面を引いた人は、同じとは限らない。女王のまわりで仕事を支えた人を思い浮かべて。",
-          "correctExplanationJa": "観光・考古省は、この葬祭殿を設計したのを、アメンの家令（神の財産を預かって管理する役）センエンムトとしています。女王のいちばん高い位の役人で、いちばん近い支え手だったとされる人です。",
-          "incorrectExplanationJa": "女王の父トトメス1世でも、女王ひとりでもありません。観光・考古省によれば、設計したのはアメンの家令センエンムト。王ではなく、女王に仕えた役人でした。",
-          "sources": [
-            {
-              "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
-              "title": "Hatshepsut Temple",
-              "url": "https://egymonuments.gov.eg/monuments/hatshepsut-temple/",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "ファラオになった女王ハトシェプストの葬祭殿で、カルナック神殿のちょうど川向こうにある。設計はアメンの家令センエンムト。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Hatshepsut",
-              "url": "https://en.wikipedia.org/wiki/Hatshepsut",
-              "checkedAt": "2026-11-30",
-              "claimType": "documented_fact",
-              "claimJa": "センエンムトは「Hatshepsut's highest official and closest supporter」と書かれる。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "eg_luxor_hatshepsut_punt",
-          "questionJa": "ヌールが案内書を受け取って、ゆっくり読みます。「第2問。中段のテラスの壁で、女王の船が遠い国へ向かっている。それは、どの国？」",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "クレタ。北の海をはるかに越えた島。"
-            },
-            {
-              "id": "B",
-              "textJa": "ペルシャ。東の砂漠のはるか向こうの王国。"
-            },
-            {
-              "id": "C",
-              "textJa": "プント。今のエリトリアのあたりにあったかもしれない国。"
-            }
-          ],
-          "correctOptionId": "C",
-          "hintJa": "壁には、見たことのない家と動物が彫られている。エジプトの人にとって、それが珍しかったのはどこだろう。",
-          "correctExplanationJa": "中段の柱廊の左側の壁に、プントへの遠征が描かれています。プントは今のエリトリアのあたりと考えられている国で、場所ははっきりしていません。壁には、その土地の人々と住まい、景色、持ち帰った宝と珍しい動物が記録されています。遠征は女王の治世9年（紀元前1471年ごろ）とされ、生きたままの没薬（もつやく）の木を31本持ち帰ったといいます。",
-          "incorrectExplanationJa": "クレタやペルシャではありません。中段の柱廊の壁に描かれた船旅の行き先はプント。今のエリトリアのあたりと考えられていますが、場所ははっきりしていません。",
-          "sources": [
-            {
-              "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
-              "title": "Hatshepsut Temple",
-              "url": "https://egymonuments.gov.eg/monuments/hatshepsut-temple/",
-              "checkedAt": "2026-11-29",
-              "claimType": "documented_fact",
-              "claimJa": "中段の柱廊の左側に、今のエリトリア近くと考えられるプントへの遠征が描かれ、住民・住まい・景色、持ち帰った宝と珍しい動物が記録されている。"
-            },
-            {
-              "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
-              "title": "Hatshepsut Temple",
-              "url": "https://egymonuments.gov.eg/monuments/hatshepsut-temple/",
-              "checkedAt": "2026-11-29",
-              "claimType": "interpretation",
-              "claimJa": "プントの場所は、今のエリトリアの近くと「考えられている」。"
-            },
-            {
-              "publisher": "Wikipedia",
-              "title": "Hatshepsut",
-              "url": "https://en.wikipedia.org/wiki/Hatshepsut",
-              "checkedAt": "2026-11-30",
-              "claimType": "documented_fact",
-              "claimJa": "「She was certainly pharaoh by Year 9, the date of the Punt expedition, c. 1471 BC」。遠征の一行は「bearing 31 live myrrh trees」で戻った。"
-            }
-          ],
-          "difficulty": "medium"
-        },
-        {
-          "id": "eg_luxor_hatshepsut_broken_statues",
-          "questionJa": "ワーエルは、二枚の資料を長いあいだ見つめています。「じゃあ、どうして女王の像の多くは、首と腰とひざで割られていたんだ？」",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "像の力を止める古い儀式だった。ほかの王の像にもされた。"
-            },
-            {
-              "id": "B",
-              "textJa": "次の王が女王をひどく憎み、体のどこもかも粉々にしたかった。"
-            },
-            {
-              "id": "C",
-              "textJa": "後の時代に人々が、建物に使う石を運ぶため、そこで切った。"
-            }
-          ],
-          "correctOptionId": "A",
-          "hintJa": "二枚の資料を重ねて読んで。割れた三か所に、共通することは何だろう。",
-          "correctExplanationJa": "2025年に発表された研究（トロント大学のジュン・イー・ウォン）は、1922〜28年の発掘の記録を見直しました。トトメス3世の時代に壊された像は、首・腰・ひざという折れやすい所で割られていました。これはエジプト学で像の「不活性化」と呼ばれる扱いで、歴史を通じてほかの多くの王の像にもされたものです。描かれた人への敵意を必ずしも意味しない、と研究は言います。顔がほとんど無傷の像も多く、後の時代に建材や道具に使われて、さらに壊れた像もあります。ただし、女王が迫害を受けたことは研究も否定しておらず、壊し方の少なくとも一部は、女王の残したものを傷つけるためだったともいいます。割れ方だけでは、憎しみの証拠にならない、ということです。",
-          "incorrectExplanationJa": "決まった所で割れているのは、憎しみや後の再利用のせいとは限りません。2025年の研究は、トトメス3世の時代の首・腰・ひざの割り方を、像の力を止める古代の儀式（ほかの王の像にもされた）と考えています。再利用で、さらに砕けた像もあります。",
-          "sources": [
-            {
-              "publisher": "Antiquity",
-              "title": "Reconstructing the shattered visage of Queen Hatshepsut（2025-06-24）",
-              "url": "https://antiquity.ac.uk/news/2025/reconstructing-shattered-visage-queen-hatshepsut",
-              "checkedAt": "2026-11-30",
-              "claimType": "interpretation",
-              "claimJa": "トロント大学のジュン・イー・ウォンは、1922〜28年の発掘の未刊の記録を見直した。トトメス3世の治世に壊された像は「across their weak points (the neck, waist and knees)」で割られ、エジプト学で「deactivation」と呼ばれる扱いで、歴代の多くの王の像にも行われた。描かれた人への敵意を必ずしも意味しない。多くの像は顔がほぼ無傷。後の建材・道具としての再利用が壊れを増やした。女王が迫害を受けたことは否定せず、少なくとも一部の破壊は女王の遺したものを傷つけるためだったとする。（ニュースの要約で読んだ。論文 https://doi.org/10.15184/aqy.2025.64 は開いていない）"
-            }
-          ],
-          "difficulty": "hard"
-        }
-      ]
-    }
-  ]
+  "sources": {
+    "eg_luxor_temple_mosque_door": [
+      {
+        "publisher": "Egyptian Streets",
+        "title": "Islam Meets Ancient Egypt: The Mosque Located Inside Luxor's Iconic Temple",
+        "url": "https://egyptianstreets.com/2020/01/27/islam-meets-ancient-egypt-the-mosque-located-inside-luxors-iconic-temple/",
+        "checkedAt": "2026-11-29",
+        "claimType": "documented_fact",
+        "claimJa": "モスクの元の木の扉は今の入口の反対側にあり、モスクの高さを物語る。神殿が瓦礫の山から掘り出される前に、どれほど深く掘る必要があったか。マスペロが19世紀に発掘を始めた。"
+      }
+    ],
+    "eg_luxor_temple_obelisk_owner": [
+      {
+        "publisher": "Ministry of Tourism and Antiquities",
+        "title": "Luxor Temple - Discover Egypt's Monuments",
+        "url": "https://egymonuments.gov.eg/monuments/luxor-temple/",
+        "checkedAt": "2026-11-29",
+        "claimType": "documented_fact",
+        "claimJa": "ラムセス2世は塔門の前に高さ25mのオベリスクを2本立てたが、その場に残るのは1本で、もう1本は1836年からパリのコンコルド広場にある。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Luxor Obelisks",
+        "url": "https://en.wikipedia.org/wiki/Luxor_Obelisks",
+        "checkedAt": "2026-11-29",
+        "claimType": "documented_fact",
+        "claimJa": "ムハンマド・アリーが1830年11月にフランスへ正式に贈った。1833年にパリに着き、1836年に立てられた。1981年、ミッテランが2本目（ルクソールに残る方）の所有を最終的に放棄した。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Luxor Obelisks",
+        "url": "https://en.wikipedia.org/wiki/Luxor_Obelisks",
+        "checkedAt": "2026-11-29",
+        "claimType": "interpretation",
+        "claimJa": "お返しは1840年代の時計で、今はカイロのシタデルの時計（ムハンマド・アリー・モスクの外）。時計の贈り物の位置づけには異論がある。"
+      }
+    ],
+    "eg_luxor_temple_roman_emperors": [
+      {
+        "publisher": "Ministry of Tourism and Antiquities",
+        "title": "Luxor Temple - Discover Egypt's Monuments",
+        "url": "https://egymonuments.gov.eg/monuments/luxor-temple/",
+        "checkedAt": "2026-11-29",
+        "claimType": "documented_fact",
+        "claimJa": "3世紀後半、ローマ人が神殿のまわりに砦を作り、アメンヘテプ3世の多柱室の先の最初の部屋を聖所にした。元の浮彫を漆喰で覆い、ディオクレティアヌス帝（284〜305年）と3人の共同統治者をギリシア・ローマ風に描いた。大部分は消えていたが、修復が進んでいる。"
+      }
+    ],
+    "eg_luxor_temple_divine_birth": [
+      {
+        "publisher": "Ministry of Tourism and Antiquities",
+        "title": "Luxor Temple - Discover Egypt's Monuments",
+        "url": "https://egymonuments.gov.eg/monuments/luxor-temple/",
+        "checkedAt": "2026-11-29",
+        "claimType": "documented_fact",
+        "claimJa": "奥の部屋の一つに「神の誕生」と呼ばれる場面があり、王の本当の父はトトメス4世に化けたアメン・ラー神だという話を語る。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Dream Stele",
+        "url": "https://en.wikipedia.org/wiki/Dream_Stele",
+        "checkedAt": "2026-11-29",
+        "claimType": "documented_fact",
+        "claimJa": "トトメス4世が治世1年に大スフィンクスの前足の間に立てた花崗岩の碑。王子がスフィンクスの影で眠ると、神が王国を与えると語りかけた夢を記す。神に選ばれて生まれる王という主題は第18王朝によくある。"
+      }
+    ],
+    "eg_luxor_temple_opet_axis": [
+      {
+        "publisher": "Ministry of Tourism and Antiquities",
+        "title": "Karnak - Discover Egypt's Monuments",
+        "url": "https://egymonuments.gov.eg/archaeological-sites/karnak/",
+        "checkedAt": "2026-11-29",
+        "claimType": "documented_fact",
+        "claimJa": "アメン大神殿は東西の軸に建つが、例外的に南北の軸も持ち、ルクソール神殿の方を向く。二つの神殿はスフィンクスの並ぶ参道で結ばれ、オペト祭に使われた。"
+      },
+      {
+        "publisher": "Ministry of Tourism and Antiquities",
+        "title": "Luxor Temple - Discover Egypt's Monuments",
+        "url": "https://egymonuments.gov.eg/monuments/luxor-temple/",
+        "checkedAt": "2026-11-29",
+        "claimType": "documented_fact",
+        "claimJa": "ルクソール神殿はカルナックの南約3km。オペト祭では、アメン・ムト・コンスの神像がカルナックから行列で運ばれ、ルクソール神殿のアメンエムオペトを訪ねた。"
+      }
+    ],
+    "eg_luxor_karnak_scarab_walk": [
+      {
+        "publisher": "exploreluxor.org",
+        "title": "The Sacred Lake of Karnak",
+        "url": "https://exploreluxor.org/the-sacred-lake-of-karnak",
+        "checkedAt": "2026-11-29",
+        "claimType": "documented_fact",
+        "claimJa": "像のまわりを願いごとをしながら7回歩く習わしは新しい（\"The tradition of walking around it seven times while making a wish is modern.\"）。今もよく見られる。観光案内のサイトで、公的な資料ではない。"
+      },
+      {
+        "publisher": "UC Santa Cruz, Digital Karnak",
+        "title": "Scarab of Amenhotep III",
+        "url": "https://digitalkarnak.ucsc.edu/Scarab-of-Amenhotep-III",
+        "checkedAt": "2026-11-29",
+        "claimType": "documented_fact",
+        "claimJa": "台座の浮彫は、ひざまずいたアメンヘテプ3世が、低い玉座に座るケプリ神に捧げ物をする場面。もとは西岸のアメンヘテプ3世の葬祭殿にあり、のちに（おそらくタハルカ、前690〜664年）聖なる池の北西の角の近くへ移された。"
+      }
+    ],
+    "eg_luxor_karnak_hatshepsut_obelisk": [
+      {
+        "publisher": "UC Santa Cruz, Digital Karnak",
+        "title": "Obelisks of Wadjet Hall",
+        "url": "https://digitalkarnak.ucsc.edu/?p=3882",
+        "checkedAt": "2026-11-29",
+        "claimType": "documented_fact",
+        "claimJa": "トトメス3世が広間の中に新しい門を立て、オベリスクの足もとを門の石の柱の中に包んだ。見えている部分に、女王の文の横へ新しい文を足した。南のオベリスクは倒れ、その上の部分は聖なる池の近くに展示されている。"
+      },
+      {
+        "publisher": "UC Santa Cruz, Digital Karnak",
+        "title": "Obelisks of Wadjet Hall",
+        "url": "https://digitalkarnak.ucsc.edu/?p=3882",
+        "checkedAt": "2026-11-29",
+        "claimType": "interpretation",
+        "claimJa": "ワジェトの広間の年代の新しい分析は、女王自身がオベリスクを囲ったかもしれないという仮説を出している（誰が・なぜ囲ったかは説が分かれる）。"
+      }
+    ],
+    "eg_luxor_karnak_cachette": [
+      {
+        "publisher": "Institut français d'archéologie orientale (IFAO)",
+        "title": "Cachette de Karnak — introduction",
+        "url": "https://www.ifao.egnet.net/bases/cachette/about",
+        "checkedAt": "2026-11-29",
+        "claimType": "documented_fact",
+        "claimJa": "ルグランが1903年に第7塔門の前の中庭の北西の部分で見つけた。石の像700体超、青銅1万7千などが出た。作業は1907年まで。像の多くはカイロの博物館へ。像は新王国からプトレマイオス朝の終わりまでのもので神官を表す。出土品の一覧を含む発掘日誌は見つかっていない。"
+      }
+    ],
+    "eg_luxor_valley_of_kings_carter_diary": [
+      {
+        "publisher": "Griffith Institute, University of Oxford",
+        "title": "TAA i.2.1 Carter Season 1 transcription",
+        "url": "https://tutankhamun.griffith.ox.ac.uk/sites/default/files/2026-07/TAA%20i.2.1.001%2C%20025-055%20Carter%20Season%201%20transcription.pdf",
+        "checkedAt": "2026-11-29",
+        "claimType": "documented_fact",
+        "claimJa": "11月26日：熱い空気が逃げてろうそくが揺れた。目が慣れると不思議で素晴らしい品々が積み重なって見えた。カーナヴォン卿が 'Can you see anything' と聞き、私は Yes, it is wonderful と答えた。"
+      },
+      {
+        "publisher": "Griffith Institute, University of Oxford",
+        "title": "Carter, The Tomb of Tut.ankh.Amen, Volume I",
+        "url": "https://tutankhamun.griffith.ox.ac.uk/sites/default/files/2026-03/Carter_The%20Tomb%20of%20Tut.ankh_.Amen_Volume%20I.pdf",
+        "checkedAt": "2026-11-29",
+        "claimType": "documented_fact",
+        "claimJa": "本の文：\"Can you see anything?\" it was all I could do to get out the words, \"Yes, wonderful things.\"（刊行年は本の扉で確かめていない）"
+      }
+    ],
+    "eg_luxor_valley_of_kings_hidden_tombs": [
+      {
+        "publisher": "Ministry of Tourism and Antiquities",
+        "title": "Valley of the Kings - Discover Egypt's Monuments",
+        "url": "https://egymonuments.gov.eg/archaeological-sites/valley-of-the-kings/",
+        "checkedAt": "2026-11-29",
+        "claimType": "interpretation",
+        "claimJa": "王たちは古王国・中王国のピラミッドの盗掘を知っていたので、人里離れた谷の地下の墓を選んだ。谷の崖から立ち上がるピラミッド形の峰の陰に葬られ、自然のピラミッドは神のしるしと見られた（省の解説）。"
+      },
+      {
+        "publisher": "Ministry of Tourism and Antiquities",
+        "title": "Valley of the Kings - Discover Egypt's Monuments",
+        "url": "https://egymonuments.gov.eg/archaeological-sites/valley-of-the-kings/",
+        "checkedAt": "2026-11-29",
+        "claimType": "documented_fact",
+        "claimJa": "トトメス1世の墓を掘らせた高官イネニの言葉：「I oversaw the excavation of the cliff-tomb of his Person in privacy; none seeing, none hearing.」"
+      }
+    ],
+    "eg_luxor_valley_of_kings_scorpion_sting": [
+      {
+        "publisher": "Universität Hamburg, Centre for the Study of Manuscript Cultures",
+        "title": "Manuscript of the Month: Stung by a scorpion",
+        "url": "https://www.csmc.uni-hamburg.de/publications/aom/mom/54-en.html",
+        "checkedAt": "2026-11-29",
+        "claimType": "documented_fact",
+        "claimJa": "大英博物館 EA 5634 は、両面に神官文字が書かれた石灰岩のオストラコンで、職人の休みの記録付きの名簿。第19王朝、前1250年ごろ、ラムセス2世の治世39〜40年。40人の名がある。2人が目の病、1人がサソリにひどく刺された。「娘が月のもの」などが10人の記録に繰り返し出る。"
+      },
+      {
+        "publisher": "Open Culture",
+        "title": "3,200-Year-Old Egyptian Tablet Records Excuses for Why People Missed Work",
+        "url": "https://openculture.com/2022/02/3200-year-old-egyptian-tablet-shows-why-people-missed-work-the-scorpion-bit-him-brewing-beer-more.html",
+        "checkedAt": "2026-11-29",
+        "claimType": "documented_fact",
+        "claimJa": "休みの理由に「ビールを造る」「妻が出血していた」、宴、兄弟のミイラ作り、神への捧げ物などがある。記事は大英博物館の収蔵品のページに拠る（紹介記事）。"
+      }
+    ],
+    "eg_luxor_deir_el_medina_grain_pay": [
+      {
+        "publisher": "Wikipedia",
+        "title": "Deir el-Medina",
+        "url": "https://en.wikipedia.org/wiki/Deir_el-Medina",
+        "checkedAt": "2026-11-30",
+        "claimType": "documented_fact",
+        "claimJa": "村の職人は配給で給料を受け取り、その量は畑で働く人の3倍ほどになることもあった（原文「they were paid in rations at up to three times the rate of agricultural labourers」）。ラムセス3世の29年ごろ、配給の遅れに怒った職人たちが仕事をやめた。"
+      },
+      {
+        "publisher": "Museo Egizio（トリノ・エジプト博物館）",
+        "title": "Highlights: Turin Strike Papyrus",
+        "url": "https://collezionepapiri.museoegizio.it/en-GB/section/Papyrus-Collection/History-and-content/Highlights-Turin-Strike-Papyrus/",
+        "checkedAt": "2026-11-30",
+        "claimType": "documented_fact",
+        "claimJa": "ストライキ・パピルスは、配給が止まって起きた争いを伝える。役人は、払うべき穀物を払った。"
+      }
+    ],
+    "eg_luxor_deir_el_medina_we_are_hungry": [
+      {
+        "publisher": "Museo Egizio（トリノ・エジプト博物館）",
+        "title": "Highlights: Turin Strike Papyrus",
+        "url": "https://collezionepapiri.museoegizio.it/en-GB/section/Papyrus-Collection/History-and-content/Highlights-Turin-Strike-Papyrus/",
+        "checkedAt": "2026-11-30",
+        "claimType": "documented_fact",
+        "claimJa": "ラムセス3世の治世のストライキ・パピルス（Cat. 1880）は、墓の書記アムンナクトが書いた。「29年、増水季の第2月、10日」に、作業班は見張りの所を「we are hungry!」と叫んで通り、トトメス3世の葬祭殿の裏に座り込んだ。"
+      }
+    ],
+    "eg_luxor_deir_el_medina_to_pharaoh": [
+      {
+        "publisher": "Museo Egizio（トリノ・エジプト博物館）",
+        "title": "Highlights: Turin Strike Papyrus",
+        "url": "https://collezionepapiri.museoegizio.it/en-GB/section/Papyrus-Collection/History-and-content/Highlights-Turin-Strike-Papyrus/",
+        "checkedAt": "2026-11-30",
+        "claimType": "documented_fact",
+        "claimJa": "役人は払うべき穀物を払ったが、数日後、職人たちはまた仕事をやめ、セティ1世の神殿に立てこもった。村へ戻れと命じられても拒み、働く条件をファラオに直に訴えたいと言った（「We are here because of the hunger and thirst」）。最後の座り込みは翌年の1月。"
+      }
+    ],
+    "eg_luxor_hatshepsut_senenmut": [
+      {
+        "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+        "title": "Hatshepsut Temple",
+        "url": "https://egymonuments.gov.eg/monuments/hatshepsut-temple/",
+        "checkedAt": "2026-11-29",
+        "claimType": "documented_fact",
+        "claimJa": "ファラオになった女王ハトシェプストの葬祭殿で、カルナック神殿のちょうど川向こうにある。設計はアメンの家令センエンムト。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Hatshepsut",
+        "url": "https://en.wikipedia.org/wiki/Hatshepsut",
+        "checkedAt": "2026-11-30",
+        "claimType": "documented_fact",
+        "claimJa": "センエンムトは「Hatshepsut's highest official and closest supporter」と書かれる。"
+      }
+    ],
+    "eg_luxor_hatshepsut_punt": [
+      {
+        "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+        "title": "Hatshepsut Temple",
+        "url": "https://egymonuments.gov.eg/monuments/hatshepsut-temple/",
+        "checkedAt": "2026-11-29",
+        "claimType": "documented_fact",
+        "claimJa": "中段の柱廊の左側に、今のエリトリア近くと考えられるプントへの遠征が描かれ、住民・住まい・景色、持ち帰った宝と珍しい動物が記録されている。"
+      },
+      {
+        "publisher": "Ministry of Tourism and Antiquities（egymonuments.gov.eg）",
+        "title": "Hatshepsut Temple",
+        "url": "https://egymonuments.gov.eg/monuments/hatshepsut-temple/",
+        "checkedAt": "2026-11-29",
+        "claimType": "interpretation",
+        "claimJa": "プントの場所は、今のエリトリアの近くと「考えられている」。"
+      },
+      {
+        "publisher": "Wikipedia",
+        "title": "Hatshepsut",
+        "url": "https://en.wikipedia.org/wiki/Hatshepsut",
+        "checkedAt": "2026-11-30",
+        "claimType": "documented_fact",
+        "claimJa": "「She was certainly pharaoh by Year 9, the date of the Punt expedition, c. 1471 BC」。遠征の一行は「bearing 31 live myrrh trees」で戻った。"
+      }
+    ],
+    "eg_luxor_hatshepsut_broken_statues": [
+      {
+        "publisher": "Antiquity",
+        "title": "Reconstructing the shattered visage of Queen Hatshepsut（2025-06-24）",
+        "url": "https://antiquity.ac.uk/news/2025/reconstructing-shattered-visage-queen-hatshepsut",
+        "checkedAt": "2026-11-30",
+        "claimType": "interpretation",
+        "claimJa": "トロント大学のジュン・イー・ウォンは、1922〜28年の発掘の未刊の記録を見直した。トトメス3世の治世に壊された像は「across their weak points (the neck, waist and knees)」で割られ、エジプト学で「deactivation」と呼ばれる扱いで、歴代の多くの王の像にも行われた。描かれた人への敵意を必ずしも意味しない。多くの像は顔がほぼ無傷。後の建材・道具としての再利用が壊れを増やした。女王が迫害を受けたことは否定せず、少なくとも一部の破壊は女王の遺したものを傷つけるためだったとする。（ニュースの要約で読んだ。論文 https://doi.org/10.15184/aqy.2025.64 は開いていない）"
+      }
+    ]
+  }
 }

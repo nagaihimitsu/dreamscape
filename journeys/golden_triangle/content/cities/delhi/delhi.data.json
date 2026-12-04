@@ -12106,766 +12106,262 @@
       }
     ]
   },
-  "quizzes": [
-    {
-      "schemaVersion": 1,
-      "id": "gt_delhi_finale_quiz",
-      "landmarkId": null,
-      "scope": "city_finale",
-      "cityId": "delhi",
-      "questions": [
-        {
-          "id": "gt_delhi_finale_ladies_coach",
-          "questionJa": "アマンは、祖母がデリーメトロの「女性車両」の話をしたので、祖母が混乱していると考えています。祖母の言うことは正しいですか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "いいえ。デリーメトロの列車に、特別な車両は一つもない。"
-            },
-            {
-              "id": "B",
-              "textJa": "はい。進行方向の先頭車両は、女性専用になっている。"
-            },
-            {
-              "id": "C",
-              "textJa": "日曜日だけ。一両が祖父母のために確保される。"
-            }
-          ],
-          "correctOptionId": "B",
-          "hintJa": "デリーの地下鉄のホームでは、先頭の乗り場に、ある印が描かれている。",
-          "correctExplanationJa": "デリー・メトロでは、進行方向の先頭車両が女性専用です。カムラの話は正しく、彼女は一人で地下鉄を使いこなせる人でした。",
-          "incorrectExplanationJa": "デリー・メトロには女性専用車両があり、進行方向の先頭車両がそれに当たります。カムラは混乱していたのではなく、事実を話していました。",
-          "sources": [
-            {
-              "publisher": "Business Standard",
-              "title": "From New Year, first metro coach to be reserved for women across all corridors except Red Line",
-              "url": "https://business-standard.com/article/pti-stories/from-new-year-first-metro-coach-to-be-reserved-for-women-across-all-corridors-except-red-line-118123100920_1.html",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "2019年1月から、デリー・メトロのほぼ全路線で、進行方向の先頭車両が女性専用とされた。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "gt_delhi_finale_moonlight_square",
-          "questionJa": "彼女のメモには「月が水に落ちた所で、最後の買い物」とあります。オールドデリーで最もよく当てはまる場所はどこですか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "そこの池に映った月にちなんで名付けられた、チャンドニー・チョーク。"
-            },
-            {
-              "id": "B",
-              "textJa": "満月の夜にだけ開く、川沿いの市場。"
-            },
-            {
-              "id": "C",
-              "textJa": "池が月の形をしている、ロータス寺院。"
-            }
-          ],
-          "correctOptionId": "A",
-          "hintJa": "旧市街の大通りの名前を訳すと「月光の広場」。昔、そこには池や水路があった。",
-          "correctExplanationJa": "チャンドニー・チョークは「月光の広場」という意味です。かつてそこにあった大きな池に月が映ったことに由来すると説明されています。",
-          "incorrectExplanationJa": "チャンドニー・チョークは「月光の広場」。昔の池に映る月が名前の由来です。シャー・ジャハーンの娘ジャハーナーラーが造った通りとされています。",
-          "sources": [
-            {
-              "publisher": "Incredible India (Ministry of Tourism, Government of India)",
-              "title": "Chandni Chowk",
-              "url": "https://www.incredibleindia.gov.in/en/delhi/delhi/chandni-chowk",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "チャンドニー・チョークは「月光の広場」を意味し、かつてあった大きな池に映る月にちなむ。1650年にジャハーナーラー皇女が設計したとされる。"
-            }
-          ],
-          "difficulty": "medium"
-        },
-        {
-          "id": "gt_delhi_finale_spice_market",
-          "questionJa": "菓子屋は、彼女が一年分の香辛料をどこで買えるかを尋ねたと言います。彼女が最も行きそうな場所はどこですか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "デリー空港の免税店。"
-            },
-            {
-              "id": "B",
-              "textJa": "香辛料だけを売る、レッド・フォート内の屋根付き市場。"
-            },
-            {
-              "id": "C",
-              "textJa": "アジア最大の香辛料の卸売市場といわれる、カーリー・バーオリー。"
-            }
-          ],
-          "correctOptionId": "C",
-          "hintJa": "チャンドニー・チョークを西の端まで行くと、空気だけでくしゃみが出る通りがある。",
-          "correctExplanationJa": "チャンドニー・チョークの西にあるカーリー・バーオリーは、アジア最大の香辛料の卸売市場と紹介されています。一年分を買うなら、ここです。",
-          "incorrectExplanationJa": "向かう先はカーリー・バーオリー。アジア最大の香辛料卸売市場と紹介される通りで、チャンドニー・チョークの西の端にあります。",
-          "sources": [
-            {
-              "publisher": "Incredible India (Ministry of Tourism, Government of India)",
-              "title": "Chandni Chowk",
-              "url": "https://www.incredibleindia.gov.in/en/delhi/delhi/chandni-chowk",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "カーリー・バーオリーはアジア最大の香辛料卸売市場と紹介されている。"
-            }
-          ],
-          "difficulty": "medium"
-        },
-        {
-          "id": "gt_delhi_finale_evening_show",
-          "questionJa": "城は日没とともに、昼間の見学者には閉まります。夜7時にまだ城の中にいられるのは、どうしてですか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "衛兵が、年配の見学者には暗くなってからも残らせてくれるから。"
-            },
-            {
-              "id": "B",
-              "textJa": "夜の光と音のショーが、城の中で開かれるから。"
-            },
-            {
-              "id": "C",
-              "textJa": "公謁の間で夜市が開かれるから。"
-            }
-          ],
-          "correctOptionId": "B",
-          "hintJa": "メモの最初の行には「暗くなってから」と書いてあった。",
-          "correctExplanationJa": "レッド・フォートでは夕方から、城内を歩いて回る光と音のショーが開かれています。現在の公演は2023年に始まり、ディーワーニ・アームやディーワーニ・ハースも会場になります。",
-          "incorrectExplanationJa": "日没後も、城内では光と音のショーが開かれます。2023年に始まった現在の公演は、城内の数か所を歩いて回る形です。",
-          "sources": [
-            {
-              "publisher": "ThePrint (ANI press release)",
-              "title": "Jai Hind - Red Fort Sound and Light Show to be open to public from January 17",
-              "url": "https://theprint.in/ani-press-releases/jai-hind-red-fort-sound-and-light-show-to-be-open-to-public-from-january-17/1309247",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "2023年1月に始まった光と音のショー「ジャイ・ヒンド」は、火曜から日曜の夕方に上演され、ナウバト・カーナ、ディーワーニ・アーム、ディーワーニ・ハースを巡る。"
-            }
-          ],
-          "difficulty": "medium"
-        },
-        {
-          "id": "gt_delhi_finale_first_show",
-          "questionJa": "アマンは、60年前の城に光のショーなどなかったと言います。レッド・フォートの光と音のショーはいつ始まりましたか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "1965年。アジアで最初期のこの種のショーの一つとして。"
-            },
-            {
-              "id": "B",
-              "textJa": "2023年。城が初めて夜間に公開されたとき。"
-            },
-            {
-              "id": "C",
-              "textJa": "1997年。王族の誕生日に向けて城が清掃されたあと。"
-            }
-          ],
-          "correctOptionId": "A",
-          "hintJa": "新しいショーの前に、半世紀続いた古いショーがあった。",
-          "correctExplanationJa": "レッド・フォートの光と音のショーは1965年に始まり、アジアで最も早い例の一つとされます。六十年前の夜の城の思い出は、作り話ではありませんでした。",
-          "incorrectExplanationJa": "最初のショーは1965年に始まりました。アジアでも最初期の光と音のショーで、2018年の改修まで約半世紀続きました。",
-          "sources": [
-            {
-              "publisher": "Enroute Indian History",
-              "title": "Legacy of Light and Sound Shows in Delhi",
-              "url": "https://enrouteindianhistory.com/legacy-of-light-and-sound-shows-in-delhi",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "インドは1965年、レッド・フォートでアジア初の光と音のショーを行った。"
-            },
-            {
-              "publisher": "The Patriot",
-              "title": "Fading footsteps",
-              "url": "https://thepatriot.in/reports/fading-footsteps-12338/amp",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "レッド・フォートのショーはアジア最古級で、ITDCは50年続いたため改修のため2018年に休止したと述べた。"
-            }
-          ],
-          "difficulty": "hard"
-        }
-      ]
-    },
-    {
-      "schemaVersion": 1,
-      "id": "gt_delhi_main_humayun_tomb_quiz",
-      "landmarkId": "delhi_humayun_tomb",
-      "questions": [
-        {
-          "id": "gt_delhi_humayun_library_stairs",
-          "questionJa": "叔父が「外国の友人たち」を試します。フマユーン帝はどのように亡くなりましたか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "書庫の急な階段から転落した。"
-            },
-            {
-              "id": "B",
-              "textJa": "アーグラの婚礼の宴で毒を盛られた。"
-            },
-            {
-              "id": "C",
-              "textJa": "象に乗って川を渡る途中で溺れ死んだ。"
-            }
-          ],
-          "correctOptionId": "A",
-          "hintJa": "本の好きな皇帝だった。礼拝を呼びかける声を聞いて、急いで振り向いた場所は？",
-          "correctExplanationJa": "1556年、フマユーンは書庫として使っていた建物の急な階段で、礼拝の呼びかけを聞いた拍子に足を滑らせ、数日後に亡くなりました。",
-          "incorrectExplanationJa": "毒殺でも溺死でもありません。書庫の急な階段から転げ落ちたのが死因とされています。礼拝の呼びかけを聞いた直後のことでした。",
-          "sources": [
-            {
-              "publisher": "Deccan Herald",
-              "title": "A monument of beauty, learning and tragedy",
-              "url": "https://www.deccanherald.com/content/395985/a-monument-beauty-learning-tragedy.html",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "1556年1月、フマユーンは礼拝の呼びかけを聞いて、書庫シェール・マンダルの急な階段から転落し、三日のうちに亡くなった。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "gt_delhi_humayun_first_tomb",
-          "questionJa": "「入ってきて最初に見える墓。あれは誰の墓だ？」正しい答えはどれですか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "1800年代にイギリスがアーグラからここへ移した墓。"
-            },
-            {
-              "id": "B",
-              "textJa": "シェール・シャー・スーリの宮廷に仕えた貴族、イーサー・ハーンの墓。フマユーン廟より前に建てられた。"
-            },
-            {
-              "id": "C",
-              "textJa": "フマユーンの宮廷料理人の墓。息子のアクバルが建てた。"
-            }
-          ],
-          "correctOptionId": "B",
-          "hintJa": "入口で出迎えるのは、フマユーン廟より古い墓。その主は、別の王の宮廷にいた人物だった。",
-          "correctExplanationJa": "入口近くのイーサー・ハーンの墓は、碑文から1547〜48年の建造と分かり、フマユーン廟より古い建物です。イーサー・ハーンは、シェール・シャー・スーリーの宮廷の有力者でした。",
-          "incorrectExplanationJa": "最初に出会う墓は、シェール・シャー・スーリーの宮廷にいたイーサー・ハーンのものです。碑文によれば1547〜48年の建造で、フマユーン廟より古い建物です。",
-          "sources": [
-            {
-              "publisher": "World Monuments Fund",
-              "title": "Isa Khan's Complex At Humayun's Tomb",
-              "url": "https://wmf.org/node/13826",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "イーサー・ハーンの墓は碑文によりヒジュラ暦954年（1547〜48年）の建造で、フマユーン廟の敷地で訪問者が最初に出会う歴史的建造物である。"
-            }
-          ],
-          "difficulty": "medium"
-        },
-        {
-          "id": "gt_delhi_humayun_1857_arrest",
-          "questionJa": "最後の質問です。1857年9月、フマユーン廟で何が起きましたか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "イギリス側が、その庭で王族の結婚式を挙げた。"
-            },
-            {
-              "id": "B",
-              "textJa": "廟が初めて修理のために閉鎖された。"
-            },
-            {
-              "id": "C",
-              "textJa": "最後のムガル皇帝が、そこでイギリス側に捕らえられた。"
-            }
-          ],
-          "correctOptionId": "C",
-          "hintJa": "大反乱が鎮圧されたあと、最後の皇帝は先祖の眠る場所へ逃れた。",
-          "correctExplanationJa": "1857年9月19日、最後のムガル皇帝バハードゥル・シャー・ザファルは、先祖フマユーンの廟に身を寄せていたところを英国側に捕らえられました。",
-          "incorrectExplanationJa": "1857年9月、最後のムガル皇帝バハードゥル・シャー・ザファルが、この廟で英国側に捕らえられました。先祖の眠る場所に逃れていたのです。",
-          "sources": [
-            {
-              "publisher": "ThePrint",
-              "title": "Bahadur Shah Zafar, the last Mughal who would rather have been a poet",
-              "url": "https://theprint.in/theprint-profile/bahadur-shah-zafar-the-last-mughal-who-would-rather-have-been-a-poet/316114",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "1857年9月19日、皇帝は妃や皇子らとともにフマユーン廟で捕らえられた。"
-            }
-          ],
-          "difficulty": "medium"
-        }
-      ]
-    },
-    {
-      "schemaVersion": 1,
-      "id": "gt_delhi_main_jama_masjid_quiz",
-      "landmarkId": "delhi_jama_masjid",
-      "questions": [
-        {
-          "id": "gt_delhi_jama_world_view_name",
-          "questionJa": "年老いた香料売りは、このモスクがマスジド・イ・ジャハーン・ヌマーと名付けられたと言います。その名前はどういう意味ですか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "月の川のほとりに建てられたモスク。"
-            },
-            {
-              "id": "B",
-              "textJa": "遠い国から来た旅人のためだけに造られたモスク。"
-            },
-            {
-              "id": "C",
-              "textJa": "世界を見渡すモスク。"
-            }
-          ],
-          "correctOptionId": "C",
-          "hintJa": "モスクは町の小高い丘の上に建てられた。階段を上りきったら、何が見える？",
-          "correctExplanationJa": "シャー・ジャハーンは、城から少し離れた小高い丘にこのモスクを建てました。名前は「世界を見渡すモスク」という意味です。",
-          "incorrectExplanationJa": "マスジド・イ・ジャハーン・ヌマーは「世界を見渡すモスク」という意味です。小高い丘の上に建てられ、今も長い階段が通りから続いています。",
-          "sources": [
-            {
-              "publisher": "Rana Safvi",
-              "title": "Glorious history of Delhi's Jama Masjid — the mosque that promised a view of the world",
-              "url": "https://ranasafvi.com/glorious-history-of-delhis-jama-masjid-the-mosque-that-promised-a-view-of-the-world/amp/",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "モスクはパハーリー・ボージャラという小高い丘に建てられ、世界を見渡すモスク（マスジド・エ・ジャハーン・ヌマー）と名付けられた。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "gt_delhi_jama_after_1857",
-          "questionJa": "1857年の反乱のあと、ジャーマー・マスジドはどうなりましたか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "イギリス軍が占拠し、5年にわたる請願の末にようやく返還された。"
-            },
-            {
-              "id": "B",
-              "textJa": "裕福な商人に売られ、屋根付きの市場に変えられた。"
-            },
-            {
-              "id": "C",
-              "textJa": "解体され、町の外の別の丘に建て直された。"
-            }
-          ],
-          "correctOptionId": "A",
-          "hintJa": "反乱の後、英国軍は礼拝を禁じ、取り壊す案まで出た。それでも、モスクは今ここにある。",
-          "correctExplanationJa": "1857年の後、英国軍がモスクを占拠し、礼拝を止めさせました。取り壊しや教会への転用まで議論されましたが、ムスリム住民の度重なる請願の末、1862年11月に返還されました。",
-          "incorrectExplanationJa": "売却も移築もされていません。英国軍に占拠されて礼拝が止められ、五年後の1862年、住民の請願が実って返還されました。",
-          "sources": [
-            {
-              "publisher": "Rana Safvi",
-              "title": "Glorious history of Delhi's Jama Masjid — the mosque that promised a view of the world",
-              "url": "https://ranasafvi.com/glorious-history-of-delhis-jama-masjid-the-mosque-that-promised-a-view-of-the-world/amp/",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "1857年後に英国が占拠して礼拝を禁じ、取り壊しや教会への転用も議論されたが、五年後の1862年11月28日、請願を受けて返還された。"
-            }
-          ],
-          "difficulty": "medium"
-        },
-        {
-          "id": "gt_delhi_jama_ramzan_signal",
-          "questionJa": "ラマザーンの間、モスクの楼閣の一つから何が告げられますか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "路地で毎年開かれる香水コンテストの優勝者。"
-            },
-            {
-              "id": "B",
-              "textJa": "その日の断食を終える時刻。"
-            },
-            {
-              "id": "C",
-              "textJa": "近くで開店を許された新しい店の名前。"
-            }
-          ],
-          "correctOptionId": "B",
-          "hintJa": "断食月の夕方、通り中が、モスクからの合図を待っている。",
-          "correctExplanationJa": "断食月ラマザーンの間、モスクの楼閣の一つから、その日の断食を終える時刻が告げられます。通りの人々は、その合図を待って食事を始めます。",
-          "incorrectExplanationJa": "告げられるのは、その日の断食を終える時刻です。断食月の夕方、通りは食事の支度をして合図を待ちます。",
-          "sources": [
-            {
-              "publisher": "Rana Safvi",
-              "title": "Glorious history of Delhi's Jama Masjid — the mosque that promised a view of the world",
-              "url": "https://ranasafvi.com/glorious-history-of-delhis-jama-masjid-the-mosque-that-promised-a-view-of-the-world/amp/",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "ラマザーンの間、断食を終える知らせはモスクの楼閣の一つから告げられる。"
-            }
-          ],
-          "difficulty": "medium"
-        }
-      ]
-    },
-    {
-      "schemaVersion": 1,
-      "id": "gt_delhi_main_qutb_minar_quiz",
-      "landmarkId": "delhi_qutb_minar",
-      "questions": [
-        {
-          "id": "gt_delhi_qutb_iron_pillar_fence",
-          "questionJa": "ある男性が鉄柱を抱きしめたがっていますが、柵が行く手をふさいでいます。なぜ柱の根元の周りに柵が設けられたのですか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "柱が少しずつ沈んでいて、誰も近くに立てないから。"
-            },
-            {
-              "id": "B",
-              "textJa": "以前は柱に触れていた、非常に多くの見物客から守るため。"
-            },
-            {
-              "id": "C",
-              "textJa": "柱が今では個人の収集家のものだから。"
-            }
-          ],
-          "correctOptionId": "B",
-          "hintJa": "背中をつけて両腕を回すと願いがかなう、と言われていた。何千人、何万人が同じことをしたら？",
-          "correctExplanationJa": "柱に背をつけて腕を回せると幸運が訪れる、という習わしがありました。訪れる人があまりに多いため、根元を守る柵が設けられています。",
-          "incorrectExplanationJa": "沈んでいるわけでも、誰かの持ち物になったわけでもありません。抱きつく習わしで大勢が触れたため、根元を守る柵が作られました。",
-          "sources": [
-            {
-              "publisher": "IUPAC Chemistry International",
-              "title": "600 Years Young",
-              "url": "https://list.iupac.org/publications/ci/2005/2706/3_veazey.html",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "新しい柵が、大勢の訪問者から柱の根元を守っている。"
-            },
-            {
-              "publisher": "Onmanorama",
-              "title": "The story of the iron pillar in Delhi that refuses to rust",
-              "url": "https://www.onmanorama.com/travel/outside-kerala/2024/03/15/iron-pillar-qutub-minar-no-rust-delhi.amp.html",
-              "checkedAt": "2026-11-07",
-              "claimType": "legend",
-              "claimJa": "背を柱につけて腕を回せた人には幸運が訪れると言われ、柵ができるまでは柱に触れることができた。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "gt_delhi_qutb_iron_pillar_rust",
-          "questionJa": "理科の教師が、鉄柱がおよそ1600年も錆びに耐えてきたのはなぜかと尋ねます。最も適切な答えはどれですか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "造られて以来、作業員が毎年特別な油を塗ってきたから。"
-            },
-            {
-              "id": "B",
-              "textJa": "1900年ごろに古い柱と取り替えられた、現代の金属でできているから。"
-            },
-            {
-              "id": "C",
-              "textJa": "鉄に含まれるリンの働きもあって、表面に薄い保護膜ができるから。"
-            }
-          ],
-          "correctOptionId": "C",
-          "hintJa": "誰かが毎年手入れしているのでも、すり替えたのでもない。鉄そのものに秘密がある。",
-          "correctExplanationJa": "研究によれば、鉄に含まれるリンが、表面に錆の進行を妨げる薄い膜ができるのを助けています。魔法ではなく、作り方と材料の話です。",
-          "incorrectExplanationJa": "毎年の塗装でも、近代の金属への交換でもありません。鉄に含まれるリンの働きで、表面に保護膜ができると考えられています。",
-          "sources": [
-            {
-              "publisher": "IUPAC Chemistry International",
-              "title": "600 Years Young",
-              "url": "https://list.iupac.org/publications/ci/2005/2706/3_veazey.html",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "耐食性には鉄中のリンが重要で、表面に保護的な不動態膜が形成される、とバラスブラマニアンが説明している。"
-            }
-          ],
-          "difficulty": "medium"
-        },
-        {
-          "id": "gt_delhi_qutb_iron_pillar_journey",
-          "questionJa": "鉄柱についての研究によると、この柱は最初どこに立っていましたか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "デリーに移される前、遠く離れた中部インドに。"
-            },
-            {
-              "id": "B",
-              "textJa": "今立っているのと同じ、デリーのこの場所に。"
-            },
-            {
-              "id": "C",
-              "textJa": "インドが独立するまで、ロンドンの博物館に。"
-            }
-          ],
-          "correctOptionId": "A",
-          "hintJa": "柱の古い碑文には、もとは別の丘の上にあったことが書かれている。",
-          "correctExplanationJa": "柱は約1600年前、中部インドで造られ建てられたと研究者は考えています。のちに数百キロ離れたデリーへ運ばれ、今の場所に立てられました。",
-          "incorrectExplanationJa": "最初からここにあったわけではありません。研究では、中部インドのウダヤギリ付近に建てられ、のちにデリーへ移されたとされています。",
-          "sources": [
-            {
-              "publisher": "IUPAC Chemistry International",
-              "title": "600 Years Young",
-              "url": "https://list.iupac.org/publications/ci/2005/2706/3_veazey.html",
-              "checkedAt": "2026-11-07",
-              "claimType": "interpretation",
-              "claimJa": "研究者は、柱が約1600年前に中部インドのボーパール近郊ウダヤギリで造られ、約七世紀前にデリーのクトゥブ複合遺跡へ移されたとする。"
-            },
-            {
-              "publisher": "Onmanorama",
-              "title": "The story of the iron pillar in Delhi that refuses to rust",
-              "url": "https://www.onmanorama.com/travel/outside-kerala/2024/03/15/iron-pillar-qutub-minar-no-rust-delhi.amp.html",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "柱の碑文には、もとはヴィシュヌパダの丘の上にあったと記されている。"
-            }
-          ],
-          "difficulty": "medium"
-        }
-      ]
-    },
-    {
-      "schemaVersion": 1,
-      "id": "gt_delhi_main_red_fort_quiz",
-      "landmarkId": "delhi_red_fort",
-      "questions": [
-        {
-          "id": "gt_delhi_red_fort_paradise_line",
-          "questionJa": "生徒の一人が内謁の間を指さします。その中に刻まれている有名な言葉はどれですか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "世界は橋である。渡りなさい、だがその上に家を建ててはならない。"
-            },
-            {
-              "id": "B",
-              "textJa": "地上に楽園があるならば、それはここだ、ここだ、ここだ。"
-            },
-            {
-              "id": "C",
-              "textJa": "真理のみが勝つ。訪れる者はみな、それを忘れてはならない。"
-            }
-          ],
-          "correctOptionId": "B",
-          "hintJa": "皇帝が限られた客と会った、いちばん美しい広間。そこを見た人が思わず口にしそうな言葉は？",
-          "correctExplanationJa": "ディーワーニ・ハースの内側のアーチ上部に、ペルシア語の対句「地上に楽園があるなら、それはここ、ここ、ここ」が刻まれています。",
-          "incorrectExplanationJa": "刻まれているのは「地上に楽園があるなら、それはここ」という対句です。「世界は橋」はアーグラ近郊ファテープル・シークリーの門の碑文で、別の場所のものです。",
-          "sources": [
-            {
-              "publisher": "Scroll.in",
-              "title": "Who really wrote the lines 'If there is Paradise on earth, it is this, it is this, it is this'?",
-              "url": "https://scroll.in/article/942273/who-really-wrote-the-lines-if-there-is-paradise-on-earth-it-is-this-it-is-this-it-is-this",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "この対句はレッド・フォートのディーワーニ・ハースの内側のアーチ上部、南北に刻まれている。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "gt_delhi_red_fort_august_flag",
-          "questionJa": "少年が敬礼して、毎年の独立記念日にレッド・フォートで何が行われるかを尋ねます。答えは何ですか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "首相が国旗を掲げ、城壁から国民に向けて演説する。"
-            },
-            {
-              "id": "B",
-              "textJa": "大統領が、古い王家の宝物庫を一日だけ一般に公開する。"
-            },
-            {
-              "id": "C",
-              "textJa": "デリーのすべての学校が、城の中で期末試験を行う。"
-            }
-          ],
-          "correctOptionId": "A",
-          "hintJa": "1947年、独立した国の最初の首相がこの城壁で何をしたか。その習わしは今も続いている。",
-          "correctExplanationJa": "1947年にネルー首相が城壁の上で国旗を掲げて以来、独立記念日の首相演説はレッド・フォートから行われています。",
-          "incorrectExplanationJa": "毎年の独立記念日には、首相がレッド・フォートの城壁で国旗を掲げ、国民に向けて演説します。1947年のネルー首相から続く習わしです。",
-          "sources": [
-            {
-              "publisher": "Deccan Herald",
-              "title": "Here's why PM delivers Independence Day speech from the ramparts of Red Fort",
-              "url": "https://www.deccanherald.com/national/north-and-central/heres-why-pm-delivers-independence-day-speech-from-the-ramparts-of-red-fort-1135825.html",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "ネルー首相がレッド・フォートの城壁で国旗を掲げ、以後の首相も独立記念日の演説をここで行っている。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "gt_delhi_red_fort_last_emperor_trial",
-          "questionJa": "物静かな生徒が、この宮殿に住んでいた人物に1858年何が起きたのかを尋ねます。何が起きましたか？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "アーグラの新しい宮殿へ移り、二度と戻らなかった。"
-            },
-            {
-              "id": "B",
-              "textJa": "宮殿を詩人の友人たちに譲り、教師になった。"
-            },
-            {
-              "id": "C",
-              "textJa": "最後のムガル皇帝が、自分の宮殿でイギリス側によって裁判にかけられた。"
-            }
-          ],
-          "correctOptionId": "C",
-          "hintJa": "1857年の大反乱のあと、この城の主は自分の家で、囚人として裁かれた。",
-          "correctExplanationJa": "最後のムガル皇帝バハードゥル・シャー・ザファルは1858年、自分の住まいだったレッド・フォートで英国側の裁判にかけられ、ビルマへ追放されました。詩人としても知られています。",
-          "incorrectExplanationJa": "1858年1月、最後のムガル皇帝バハードゥル・シャー・ザファルが、自分の住まいだったレッド・フォートで裁かれました。判決の後、ビルマへ追放されています。",
-          "sources": [
-            {
-              "publisher": "ThePrint",
-              "title": "Bahadur Shah Zafar, the last Mughal who would rather have been a poet",
-              "url": "https://theprint.in/theprint-profile/bahadur-shah-zafar-the-last-mughal-who-would-rather-have-been-a-poet/316114",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "ザファルの裁判は1858年1月27日に始まり、彼の住まいであったレッド・フォートで行われた。"
-            },
-            {
-              "publisher": "LiveLaw",
-              "title": "Two Monumental Red Fort Trials - Bahadur Shah Zafar To INA",
-              "url": "https://livelaw.in/articles/two-monumental-red-fort-trials-bahadur-shah-zafar-ina-301090",
-              "checkedAt": "2026-11-07",
-              "claimType": "documented_fact",
-              "claimJa": "裁判は1858年1月27日から3月9日まで続き、皇帝はビルマへ追放された。"
-            }
-          ],
-          "difficulty": "medium"
-        }
-      ]
-    },
-    {
-      "schemaVersion": 1,
-      "id": "gt_delhi_special_station_quiz",
-      "landmarkId": "delhi_new_delhi_station",
-      "questions": [
-        {
-          "id": "gt_delhi_station_where_he_leads",
-          "questionJa": "青年は、駅の中の観光客向けの切符売り場は工事で閉まっていて、臨時の窓口が道の向かいにあると言います。彼の話は、どれも一つの行動を指しています。それは何ですか。",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "駅の中へ入って、掲示板を確かめる。"
-            },
-            {
-              "id": "B",
-              "textJa": "彼と一緒に、駅から離れて歩いていく。"
-            },
-            {
-              "id": "C",
-              "textJa": "鉄道の電話相談に、列車のことを聞く。"
-            }
-          ],
-          "correctOptionId": "B",
-          "hintJa": "青年の話に出てきた場所を、順に思い出してみよう。",
-          "correctExplanationJa": "駅の中の窓口は工事中、臨時の窓口は道の向かい、歩いて五分。青年の話は、どれも「駅を離れて、彼について行く」に行き着く。",
-          "incorrectExplanationJa": "掲示板を見に行くことも、鉄道の電話相談に聞くことも、青年は勧めていない。 駅の中の窓口は工事中、臨時の窓口は道の向かい、歩いて五分。青年の話は、どれも「駅を離れて、彼について行く」に行き着く。",
-          "sources": [
-            {
-              "publisher": "Bennion Kearny",
-              "title": "Delhi Indian Railway Ticket Scam",
-              "url": "https://www.bennionkearny.com/?p=554",
-              "checkedAt": "2026-11-18",
-              "claimType": "documented_fact",
-              "claimJa": "ニューデリー駅では、客引きが上の階の外国人向け窓口へ行かせないよう、窓口は改装中で閉まっている、道の向かいに移った、などと言う（旅行ガイドの記述）。"
-            },
-            {
-              "publisher": "Travel India Smart",
-              "title": "India Travel Scams in 2026 and How to Spot Them",
-              "url": "https://www.travelindiasmart.com/trip-planning/india-travel-scams-2026",
-              "checkedAt": "2026-11-18",
-              "claimType": "documented_fact",
-              "claimJa": "ニューデリー駅で「列車は運休、上の階で取り直しを」と声をかけ、近くの路地の私設の旅行会社へ連れて行く手口がある。列車は普通に走っている（旅行ガイドの記述）。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "gt_delhi_station_who_announces",
-          "questionJa": "ドゥベイさんは三十年、駅の案内放送をしていました。彼によると、駅は列車の運休をどうやって乗客に知らせますか。",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "職員が駅の外で待ち、乗客一人ずつに知らせる。"
-            },
-            {
-              "id": "B",
-              "textJa": "道の向かいの旅行の事務所が、運休の列車の一覧を持っている。"
-            },
-            {
-              "id": "C",
-              "textJa": "放送をして、列車の案内板の表示を更新する。"
-            }
-          ],
-          "correctOptionId": "C",
-          "hintJa": "手がかり帳の「元・案内放送係の話」を、もう一度読んでみよう。",
-          "correctExplanationJa": "ドゥベイさんは、運休も遅れも、駅の構内放送と駅の掲示板で知らせると話していた。報道によれば、鉄道委員会は2024年、駅の旅客案内の表示板を全国列車照会システム（NTES）とつなぎ、正しい列車情報を出すよう各管区に指示している。ニューデリー駅の待合区画にも、構内放送の設備と電子の列車案内板がある（2026年、鉄道相の答弁）。",
-          "incorrectExplanationJa": "ドゥベイさんは、駅の外で呼び止めて運休を告げる者は、自分の知るかぎり駅の者ではないと話していた。道の向かいの事務所も、話には出てこない。 ドゥベイさんは、運休も遅れも、駅の構内放送と駅の掲示板で知らせると話していた。報道によれば、鉄道委員会は2024年、駅の旅客案内の表示板を全国列車照会システム（NTES）とつなぎ、正しい列車情報を出すよう各管区に指示している。ニューデリー駅の待合区画にも、構内放送の設備と電子の列車案内板がある（2026年、鉄道相の答弁）。",
-          "sources": [
-            {
-              "publisher": "ThePrint (PTI)",
-              "title": "Act against officials for wrong train data in passenger information systems: Railway Board to zones",
-              "url": "https://theprint.in/india/act-against-officials-for-wrong-train-data-in-passenger-information-systems-railway-board-to-zones/2299836",
-              "checkedAt": "2026-11-18",
-              "claimType": "documented_fact",
-              "claimJa": "鉄道委員会は2024年、駅に置いた旅客案内の表示板を全国列車照会システム（NTES）とつなぎ、正しい列車情報を出すよう各管区に指示した。ホームの列車案内板は、列車番号・列車名・運行状況を出す。"
-            },
-            {
-              "publisher": "Press Information Bureau (Ministry of Railways)",
-              "title": "To Make Train Journey Comfortable & Safe During Rush Hours, Besides Holding Areas, 76 Stations Across India are Being Equipped with All Latest Amenities",
-              "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2246448",
-              "checkedAt": "2026-11-18",
-              "claimType": "documented_fact",
-              "claimJa": "ニューデリー駅の待合区画には、構内放送の設備（PAS）と電子の列車案内板などがある（2026年3月、ラージヤ・サバーでの鉄道相の答弁）。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "gt_delhi_station_auto_refund",
-          "questionJa": "青年は、道の向かいの臨時窓口へ行かないとお金は戻らないと言います。e切符を持っていて、列車が本当に運休になったら、運賃はどうなりますか。",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "鉄道が運賃を自動で払い戻す。"
-            },
-            {
-              "id": "B",
-              "textJa": "今日のうちに振り替えないと、運賃はなくなる。"
-            },
-            {
-              "id": "C",
-              "textJa": "道の向かいの事務所だけが、運賃を返せる。"
-            }
-          ],
-          "correctOptionId": "A",
-          "hintJa": "切符を売ったのは鉄道。運休を決めるのも鉄道。",
-          "correctExplanationJa": "インド鉄道の払い戻しの決まりでは、列車が運休になると、e切符の運賃は自動で払い戻される（2015年7月から）。払い戻しの申し込み（TDR）もいらない。本当の運休でも、道の向かいの事務所へ行く理由はない。旅行ガイドには、駅前で「窓口は閉まった」「道の向かいに移った」と言って、駅の中の外国人向け窓口へ行かせない手口が書かれている。",
-          "incorrectExplanationJa": "運休のe切符は鉄道が自動で払い戻すので、今日のうちに振り替える必要も、駅の外の事務所へ行く必要もない。 インド鉄道の払い戻しの決まりでは、列車が運休になると、e切符の運賃は自動で払い戻される（2015年7月から）。払い戻しの申し込み（TDR）もいらない。本当の運休でも、道の向かいの事務所へ行く理由はない。旅行ガイドには、駅前で「窓口は閉まった」「道の向かいに移った」と言って、駅の中の外国人向け窓口へ行かせない手口が書かれている。",
-          "sources": [
-            {
-              "publisher": "Indian Railways",
-              "title": "Revised Refund Rules w.e.f. 12.11.2015",
-              "url": "https://www.indianrail.gov.in/refund_Rules.html",
-              "checkedAt": "2026-11-18",
-              "claimType": "documented_fact",
-              "claimJa": "列車が運休になると、e切符の運賃は自動で払い戻される（2015年7月から）。この場合、払い戻しの申請（TDR）は要らない。"
-            },
-            {
-              "publisher": "Bennion Kearny",
-              "title": "Delhi Indian Railway Ticket Scam",
-              "url": "https://www.bennionkearny.com/?p=554",
-              "checkedAt": "2026-11-18",
-              "claimType": "documented_fact",
-              "claimJa": "ニューデリー駅では、客引きが上の階の外国人向け窓口へ行かせないよう、窓口は改装中で閉まっている、道の向かいに移った、などと言う（旅行ガイドの記述）。"
-            }
-          ],
-          "difficulty": "medium"
-        }
-      ]
-    }
-  ]
+  "sources": {
+    "gt_delhi_finale_ladies_coach": [
+      {
+        "publisher": "Business Standard",
+        "title": "From New Year, first metro coach to be reserved for women across all corridors except Red Line",
+        "url": "https://business-standard.com/article/pti-stories/from-new-year-first-metro-coach-to-be-reserved-for-women-across-all-corridors-except-red-line-118123100920_1.html",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "2019年1月から、デリー・メトロのほぼ全路線で、進行方向の先頭車両が女性専用とされた。"
+      }
+    ],
+    "gt_delhi_finale_moonlight_square": [
+      {
+        "publisher": "Incredible India (Ministry of Tourism, Government of India)",
+        "title": "Chandni Chowk",
+        "url": "https://www.incredibleindia.gov.in/en/delhi/delhi/chandni-chowk",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "チャンドニー・チョークは「月光の広場」を意味し、かつてあった大きな池に映る月にちなむ。1650年にジャハーナーラー皇女が設計したとされる。"
+      }
+    ],
+    "gt_delhi_finale_spice_market": [
+      {
+        "publisher": "Incredible India (Ministry of Tourism, Government of India)",
+        "title": "Chandni Chowk",
+        "url": "https://www.incredibleindia.gov.in/en/delhi/delhi/chandni-chowk",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "カーリー・バーオリーはアジア最大の香辛料卸売市場と紹介されている。"
+      }
+    ],
+    "gt_delhi_finale_evening_show": [
+      {
+        "publisher": "ThePrint (ANI press release)",
+        "title": "Jai Hind - Red Fort Sound and Light Show to be open to public from January 17",
+        "url": "https://theprint.in/ani-press-releases/jai-hind-red-fort-sound-and-light-show-to-be-open-to-public-from-january-17/1309247",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "2023年1月に始まった光と音のショー「ジャイ・ヒンド」は、火曜から日曜の夕方に上演され、ナウバト・カーナ、ディーワーニ・アーム、ディーワーニ・ハースを巡る。"
+      }
+    ],
+    "gt_delhi_finale_first_show": [
+      {
+        "publisher": "Enroute Indian History",
+        "title": "Legacy of Light and Sound Shows in Delhi",
+        "url": "https://enrouteindianhistory.com/legacy-of-light-and-sound-shows-in-delhi",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "インドは1965年、レッド・フォートでアジア初の光と音のショーを行った。"
+      },
+      {
+        "publisher": "The Patriot",
+        "title": "Fading footsteps",
+        "url": "https://thepatriot.in/reports/fading-footsteps-12338/amp",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "レッド・フォートのショーはアジア最古級で、ITDCは50年続いたため改修のため2018年に休止したと述べた。"
+      }
+    ],
+    "gt_delhi_humayun_library_stairs": [
+      {
+        "publisher": "Deccan Herald",
+        "title": "A monument of beauty, learning and tragedy",
+        "url": "https://www.deccanherald.com/content/395985/a-monument-beauty-learning-tragedy.html",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "1556年1月、フマユーンは礼拝の呼びかけを聞いて、書庫シェール・マンダルの急な階段から転落し、三日のうちに亡くなった。"
+      }
+    ],
+    "gt_delhi_humayun_first_tomb": [
+      {
+        "publisher": "World Monuments Fund",
+        "title": "Isa Khan's Complex At Humayun's Tomb",
+        "url": "https://wmf.org/node/13826",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "イーサー・ハーンの墓は碑文によりヒジュラ暦954年（1547〜48年）の建造で、フマユーン廟の敷地で訪問者が最初に出会う歴史的建造物である。"
+      }
+    ],
+    "gt_delhi_humayun_1857_arrest": [
+      {
+        "publisher": "ThePrint",
+        "title": "Bahadur Shah Zafar, the last Mughal who would rather have been a poet",
+        "url": "https://theprint.in/theprint-profile/bahadur-shah-zafar-the-last-mughal-who-would-rather-have-been-a-poet/316114",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "1857年9月19日、皇帝は妃や皇子らとともにフマユーン廟で捕らえられた。"
+      }
+    ],
+    "gt_delhi_jama_world_view_name": [
+      {
+        "publisher": "Rana Safvi",
+        "title": "Glorious history of Delhi's Jama Masjid — the mosque that promised a view of the world",
+        "url": "https://ranasafvi.com/glorious-history-of-delhis-jama-masjid-the-mosque-that-promised-a-view-of-the-world/amp/",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "モスクはパハーリー・ボージャラという小高い丘に建てられ、世界を見渡すモスク（マスジド・エ・ジャハーン・ヌマー）と名付けられた。"
+      }
+    ],
+    "gt_delhi_jama_after_1857": [
+      {
+        "publisher": "Rana Safvi",
+        "title": "Glorious history of Delhi's Jama Masjid — the mosque that promised a view of the world",
+        "url": "https://ranasafvi.com/glorious-history-of-delhis-jama-masjid-the-mosque-that-promised-a-view-of-the-world/amp/",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "1857年後に英国が占拠して礼拝を禁じ、取り壊しや教会への転用も議論されたが、五年後の1862年11月28日、請願を受けて返還された。"
+      }
+    ],
+    "gt_delhi_jama_ramzan_signal": [
+      {
+        "publisher": "Rana Safvi",
+        "title": "Glorious history of Delhi's Jama Masjid — the mosque that promised a view of the world",
+        "url": "https://ranasafvi.com/glorious-history-of-delhis-jama-masjid-the-mosque-that-promised-a-view-of-the-world/amp/",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "ラマザーンの間、断食を終える知らせはモスクの楼閣の一つから告げられる。"
+      }
+    ],
+    "gt_delhi_qutb_iron_pillar_fence": [
+      {
+        "publisher": "IUPAC Chemistry International",
+        "title": "600 Years Young",
+        "url": "https://list.iupac.org/publications/ci/2005/2706/3_veazey.html",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "新しい柵が、大勢の訪問者から柱の根元を守っている。"
+      },
+      {
+        "publisher": "Onmanorama",
+        "title": "The story of the iron pillar in Delhi that refuses to rust",
+        "url": "https://www.onmanorama.com/travel/outside-kerala/2024/03/15/iron-pillar-qutub-minar-no-rust-delhi.amp.html",
+        "checkedAt": "2026-11-07",
+        "claimType": "legend",
+        "claimJa": "背を柱につけて腕を回せた人には幸運が訪れると言われ、柵ができるまでは柱に触れることができた。"
+      }
+    ],
+    "gt_delhi_qutb_iron_pillar_rust": [
+      {
+        "publisher": "IUPAC Chemistry International",
+        "title": "600 Years Young",
+        "url": "https://list.iupac.org/publications/ci/2005/2706/3_veazey.html",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "耐食性には鉄中のリンが重要で、表面に保護的な不動態膜が形成される、とバラスブラマニアンが説明している。"
+      }
+    ],
+    "gt_delhi_qutb_iron_pillar_journey": [
+      {
+        "publisher": "IUPAC Chemistry International",
+        "title": "600 Years Young",
+        "url": "https://list.iupac.org/publications/ci/2005/2706/3_veazey.html",
+        "checkedAt": "2026-11-07",
+        "claimType": "interpretation",
+        "claimJa": "研究者は、柱が約1600年前に中部インドのボーパール近郊ウダヤギリで造られ、約七世紀前にデリーのクトゥブ複合遺跡へ移されたとする。"
+      },
+      {
+        "publisher": "Onmanorama",
+        "title": "The story of the iron pillar in Delhi that refuses to rust",
+        "url": "https://www.onmanorama.com/travel/outside-kerala/2024/03/15/iron-pillar-qutub-minar-no-rust-delhi.amp.html",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "柱の碑文には、もとはヴィシュヌパダの丘の上にあったと記されている。"
+      }
+    ],
+    "gt_delhi_red_fort_paradise_line": [
+      {
+        "publisher": "Scroll.in",
+        "title": "Who really wrote the lines 'If there is Paradise on earth, it is this, it is this, it is this'?",
+        "url": "https://scroll.in/article/942273/who-really-wrote-the-lines-if-there-is-paradise-on-earth-it-is-this-it-is-this-it-is-this",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "この対句はレッド・フォートのディーワーニ・ハースの内側のアーチ上部、南北に刻まれている。"
+      }
+    ],
+    "gt_delhi_red_fort_august_flag": [
+      {
+        "publisher": "Deccan Herald",
+        "title": "Here's why PM delivers Independence Day speech from the ramparts of Red Fort",
+        "url": "https://www.deccanherald.com/national/north-and-central/heres-why-pm-delivers-independence-day-speech-from-the-ramparts-of-red-fort-1135825.html",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "ネルー首相がレッド・フォートの城壁で国旗を掲げ、以後の首相も独立記念日の演説をここで行っている。"
+      }
+    ],
+    "gt_delhi_red_fort_last_emperor_trial": [
+      {
+        "publisher": "ThePrint",
+        "title": "Bahadur Shah Zafar, the last Mughal who would rather have been a poet",
+        "url": "https://theprint.in/theprint-profile/bahadur-shah-zafar-the-last-mughal-who-would-rather-have-been-a-poet/316114",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "ザファルの裁判は1858年1月27日に始まり、彼の住まいであったレッド・フォートで行われた。"
+      },
+      {
+        "publisher": "LiveLaw",
+        "title": "Two Monumental Red Fort Trials - Bahadur Shah Zafar To INA",
+        "url": "https://livelaw.in/articles/two-monumental-red-fort-trials-bahadur-shah-zafar-ina-301090",
+        "checkedAt": "2026-11-07",
+        "claimType": "documented_fact",
+        "claimJa": "裁判は1858年1月27日から3月9日まで続き、皇帝はビルマへ追放された。"
+      }
+    ],
+    "gt_delhi_station_where_he_leads": [
+      {
+        "publisher": "Bennion Kearny",
+        "title": "Delhi Indian Railway Ticket Scam",
+        "url": "https://www.bennionkearny.com/?p=554",
+        "checkedAt": "2026-11-18",
+        "claimType": "documented_fact",
+        "claimJa": "ニューデリー駅では、客引きが上の階の外国人向け窓口へ行かせないよう、窓口は改装中で閉まっている、道の向かいに移った、などと言う（旅行ガイドの記述）。"
+      },
+      {
+        "publisher": "Travel India Smart",
+        "title": "India Travel Scams in 2026 and How to Spot Them",
+        "url": "https://www.travelindiasmart.com/trip-planning/india-travel-scams-2026",
+        "checkedAt": "2026-11-18",
+        "claimType": "documented_fact",
+        "claimJa": "ニューデリー駅で「列車は運休、上の階で取り直しを」と声をかけ、近くの路地の私設の旅行会社へ連れて行く手口がある。列車は普通に走っている（旅行ガイドの記述）。"
+      }
+    ],
+    "gt_delhi_station_who_announces": [
+      {
+        "publisher": "ThePrint (PTI)",
+        "title": "Act against officials for wrong train data in passenger information systems: Railway Board to zones",
+        "url": "https://theprint.in/india/act-against-officials-for-wrong-train-data-in-passenger-information-systems-railway-board-to-zones/2299836",
+        "checkedAt": "2026-11-18",
+        "claimType": "documented_fact",
+        "claimJa": "鉄道委員会は2024年、駅に置いた旅客案内の表示板を全国列車照会システム（NTES）とつなぎ、正しい列車情報を出すよう各管区に指示した。ホームの列車案内板は、列車番号・列車名・運行状況を出す。"
+      },
+      {
+        "publisher": "Press Information Bureau (Ministry of Railways)",
+        "title": "To Make Train Journey Comfortable & Safe During Rush Hours, Besides Holding Areas, 76 Stations Across India are Being Equipped with All Latest Amenities",
+        "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2246448",
+        "checkedAt": "2026-11-18",
+        "claimType": "documented_fact",
+        "claimJa": "ニューデリー駅の待合区画には、構内放送の設備（PAS）と電子の列車案内板などがある（2026年3月、ラージヤ・サバーでの鉄道相の答弁）。"
+      }
+    ],
+    "gt_delhi_station_auto_refund": [
+      {
+        "publisher": "Indian Railways",
+        "title": "Revised Refund Rules w.e.f. 12.11.2015",
+        "url": "https://www.indianrail.gov.in/refund_Rules.html",
+        "checkedAt": "2026-11-18",
+        "claimType": "documented_fact",
+        "claimJa": "列車が運休になると、e切符の運賃は自動で払い戻される（2015年7月から）。この場合、払い戻しの申請（TDR）は要らない。"
+      },
+      {
+        "publisher": "Bennion Kearny",
+        "title": "Delhi Indian Railway Ticket Scam",
+        "url": "https://www.bennionkearny.com/?p=554",
+        "checkedAt": "2026-11-18",
+        "claimType": "documented_fact",
+        "claimJa": "ニューデリー駅では、客引きが上の階の外国人向け窓口へ行かせないよう、窓口は改装中で閉まっている、道の向かいに移った、などと言う（旅行ガイドの記述）。"
+      }
+    ]
+  }
 }
