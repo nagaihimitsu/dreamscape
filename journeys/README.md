@@ -47,7 +47,7 @@
 | `content/cities/`・`content/travel/`・`content/stories/`・`content/quizzes/` と、各カタログ（`content/tourism/catalog.json`・`content/progression/journey.json` など）の旅行編の項目（2026-12-04の4aまで） | `journeys/<旅行編ID>/content/` の `cities/<都市>/`（台本の `.ink`、`posts.ink`、データファイル `<都市>.data.json`）と、`journey.data.json` の `catalogs`（カタログ。種類の名前がキー）。[台本の形](../docs/16_SCENARIO_FORMAT.md)の「4a で作ったもの」 |
 | `content/journeys/catalog.json`（旅行編の一覧） | 各旅行編の `journeys/<旅行編ID>/content/manifest.json` |
 | `content/travel/research/`（ミラノの交通調査） | `journeys/milano/authoring/research/travel/` |
-| `public/assets/tourism/<旅行編>/` などの旅行編の画像 | `journeys/<旅行編ID>/content/public/assets/` |
+| `public/assets/tourism/<旅行編>/` などの旅行編の画像 | `journeys/<旅行編ID>/content/photos/` と `cities/<都市>/photos/`（2026-12-04 の段階4c-4 から。それまでは `content/public/assets/`） |
 | インド編専用の `scripts/*.ts`（`prepare-india-draft.ts` など） | `journeys/golden_triangle/scripts/` |
 | 旅行編だけを確かめる単体テスト（`src/domain/golden-triangle-*.test.ts`・`src/content/india-*.test.ts`・`src/domain/milano-*.test.ts`、`scripts/journeys/golden_triangle/*.test.ts` など） | `journeys/<旅行編ID>/tests/`（ファイル名から旅行編名を除いたもの。例：`golden-triangle-scenario.test.ts` → `journeys/golden_triangle/tests/scenario.test.ts`） |
 | 削除したE2E（`tests/e2e/city-arrival.spec.ts` など） | 現在のE2Eは [開発時の確認](../docs/10_DEVELOPMENT_CHECKS.md#e2eテスト) を参照 |

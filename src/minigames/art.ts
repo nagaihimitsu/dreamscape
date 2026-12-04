@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 // The pictures a use gives a skin from its journey (`art.<slot> <imageId>`; 2026-11-13 user decision: 「クリケットとか、背景は
-// あった方が盛り上がると思う」): one file each at a journey's (or the root's) `public/assets/minigames/<ID>.<webp|png|jpg|jpeg>`,
+// あった方が盛り上がると思う」): one file each at a journey's `photos/minigames/<ID>.<webp|png|jpg|jpeg>` (or its city's, or the root's `public/assets/minigames/`),
 // served at `assets/minigames/<file>`. The file name without its extension is the ID. Like every served image that is no
 // tourism photo, it is listed in its layer's presentation/own-artwork.json (scripts/image-rights.ts). content:build lists
 // them (scripts/minigame-art.ts) into src/content/generated/minigame-art.json, which src/content/index.ts reads.

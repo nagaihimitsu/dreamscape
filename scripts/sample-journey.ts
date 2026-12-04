@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { SAMPLE_JOURNEY_DIRECTORY } from "./content-layout";
+import { isServedJourneyFile, SAMPLE_JOURNEY_DIRECTORY } from "./content-layout";
 import { listFiles } from "./content-sources";
 import { blockFieldName, registrationKind, type RegistrationKind } from "./registration-blocks";
 
@@ -294,7 +294,7 @@ export function sampleMarksOf(files: ReadonlyMap<string, Buffer>): SampleMarks {
   const texts = new Set<string>();
   const imageHashes = new Set<string>();
   for (const [file, bytes] of files) {
-    if (file.startsWith("public/")) imageHashes.add(sha256(bytes));
+    if (isServedJourneyFile(file)) imageHashes.add(sha256(bytes));
     else for (const text of sampleTextsOf(file, bytes.toString("utf8"))) texts.add(text);
   }
   return { texts, imageHashes };
@@ -320,7 +320,7 @@ export function sampleLeftovers(files: ReadonlyMap<string, Buffer | null>, marks
   const found: SampleLeftover[] = [];
   for (const [file, bytes] of [...files].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
     if (!bytes) continue;
-    if (file.startsWith("public/")) {
+    if (isServedJourneyFile(file)) {
       if (marks.imageHashes.has(sha256(bytes))) found.push({ file, kind: "image", count: 1 });
       continue;
     }

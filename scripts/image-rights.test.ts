@@ -30,8 +30,8 @@ function files(): Record<string, string | null> {
   return {
     [`${trip}/manifest.json`]: json({ schemaVersion: 1, order: 10, id: "trip_a", status: "preparing", cities: [] }),
     [tripFile]: tripOwn(["assets/items/ticket.svg"]),
-    [`${trip}/public/assets/tourism/trip_a/spot.webp`]: null,
-    [`${trip}/public/assets/items/ticket.svg`]: null,
+    [`${trip}/photos/tourism/trip_a/spot.webp`]: null,
+    [`${trip}/photos/items/ticket.svg`]: null,
     [`content/${OWN_ARTWORK_KIND}`]: own(["assets/effects/heart.svg"], ["favicon-16.png"]),
     "public/assets/effects/heart.svg": null,
     "public/favicon-16.png": null,
@@ -46,8 +46,8 @@ describe("image rights", () => {
   it("accepts credited tourism images and listed own artwork, and ignores served files that are not images", () => {
     expect(check(files())).not.toThrow();
     // An upper-case extension is an image too, and can be listed as such.
-    expect(check({ ...files(), [`${trip}/public/assets/items/Bag.PNG`]: null })).toThrow("出典のない画像");
-    expect(check({ ...files(), [`${trip}/public/assets/items/Bag.PNG`]: null,
+    expect(check({ ...files(), [`${trip}/photos/items/Bag.PNG`]: null })).toThrow("出典のない画像");
+    expect(check({ ...files(), [`${trip}/photos/items/Bag.PNG`]: null,
       [tripFile]: tripOwn(["assets/items/ticket.svg", "assets/items/Bag.PNG"]) })).not.toThrow();
     expect(isImagePath("manifest.webmanifest")).toBe(false);
     expect(isImagePath("assets/tourism/x.JPG")).toBe(true);
@@ -56,18 +56,18 @@ describe("image rights", () => {
   it("names an unlisted image in the root public/ and in a journey's public/, with the file to list it in", () => {
     expect(check({ ...files(), "public/assets/items/new.png": null })).toThrow(
       "出典のない画像：public/assets/items/new.png。共通の public/ には Dreamscape のために作った絵だけを置き、content/presentation/own-artwork.json に登録してください。" +
-      "出典のある写真なら、旅行編の public/ に置いて tourism/catalog.json の assets に出典つきで登録します" +
+      "出典のある写真なら、旅行編の photos/ に置いて tourism/catalog.json の assets に出典つきで登録します" +
       "（Image without credit: assets/items/new.png is not listed as own artwork）。");
-    expect(check({ ...files(), [`${trip}/public/assets/title/trip_a.webp`]: null })).toThrow(
-      `出典のない画像：${trip}/public/assets/title/trip_a.webp。出典のある写真なら ${tripFile} の tourism/catalog.json の assets に出典つきで登録し、` +
+    expect(check({ ...files(), [`${trip}/photos/title/trip_a.webp`]: null })).toThrow(
+      `出典のない画像：${trip}/photos/title/trip_a.webp。出典のある写真なら ${tripFile} の tourism/catalog.json の assets に出典つきで登録し、` +
       `Dreamscape のために作った絵なら ${tripList} に登録してください` +
       "（Image without credit: assets/title/trip_a.webp is neither a tourism asset nor listed as own artwork）。");
     // A journey without its own list: its images need one too.
     const withoutList = files();
     delete withoutList[tripFile];
-    expect(check(withoutList)).toThrow(`出典のない画像：${trip}/public/assets/items/ticket.svg。`);
+    expect(check(withoutList)).toThrow(`出典のない画像：${trip}/photos/items/ticket.svg。`);
     // An uncredited photo: the tourism catalog does not list it.
-    expect(check(files(), [])).toThrow(`出典のない画像：${trip}/public/assets/tourism/trip_a/spot.webp。`);
+    expect(check(files(), [])).toThrow(`出典のない画像：${trip}/photos/tourism/trip_a/spot.webp。`);
   });
 
   it("accepts a layer's own artwork only from its own list", () => {
@@ -77,7 +77,7 @@ describe("image rights", () => {
     let message = "";
     try { checkImageRights(load(tree), tourism); } catch (error) { message = (error as Error).message; }
     expect(message.split("\n")).toEqual([
-      `出典のない画像：${trip}/public/assets/items/ticket.svg。出典のある写真なら ${tripFile} の tourism/catalog.json の assets に出典つきで登録し、` +
+      `出典のない画像：${trip}/photos/items/ticket.svg。出典のある写真なら ${tripFile} の tourism/catalog.json の assets に出典つきで登録し、` +
       `Dreamscape のために作った絵なら ${tripList} に登録してください` +
       "（Image without credit: assets/items/ticket.svg is neither a tourism asset nor listed as own artwork）。",
       "自作の絵の一覧にあるファイルがありません：content/presentation/own-artwork.json の \"assets/items/ticket.svg\" は public/assets/items/ticket.svg にありません。" +
@@ -94,7 +94,7 @@ describe("image rights", () => {
       "自作の絵の一覧にあるファイルがありません：content/presentation/own-artwork.json の \"assets/effects/heart.svg\" は public/assets/effects/heart.svg にありません。");
     const both = { ...files(), [tripFile]: tripOwn(["assets/items/ticket.svg", "assets/tourism/trip_a/spot.webp"]) };
     expect(check(both)).toThrow(
-      `画像の扱いが二重です：${trip}/public/assets/tourism/trip_a/spot.webp は出典つきの観光画像（tourism/catalog.json の assets）で、` +
+      `画像の扱いが二重です：${trip}/photos/tourism/trip_a/spot.webp は出典つきの観光画像（tourism/catalog.json の assets）で、` +
       `${tripList} にも自作の絵として載っています。どちらか一方にしてください` +
       "（Image both credited and listed as own artwork: assets/tourism/trip_a/spot.webp）。");
     const twice = { ...files(), [`content/${OWN_ARTWORK_KIND}`]: own(["assets/effects/heart.svg"], ["favicon-16.png", "assets/effects/heart.svg"]) };
@@ -114,15 +114,15 @@ describe("image rights", () => {
     expect(check(files(), [asset(spot, "CC BY-SA 4.0", converted)])).not.toThrow();
   });
 
-  it("asks nothing for a journey's album images (public/assets/album/), and refuses a credit for one", () => {
+  it("asks nothing for a journey's album images (photos/album/), and refuses a credit for one", () => {
     // Dreamscape's own artwork by their folder (2026-11-11): no tourism entry, no own-artwork line.
-    const withAlbum = { ...files(), [`${trip}/public/assets/album/a_tower.webp`]: null, [`${trip}/public/assets/album/01_square.png`]: null };
+    const withAlbum = { ...files(), [`${trip}/photos/album/a_tower.webp`]: null, [`${trip}/photos/album/01_square.png`]: null };
     expect(check(withAlbum)).not.toThrow();
     // The root public/ has no album: an image there is listed as own artwork as any other.
     expect(check({ ...files(), "public/assets/album/shared.webp": null })).toThrow("出典のない画像：public/assets/album/shared.webp。");
     // An album image never shows a credit, so the tourism catalog may not register one.
     expect(check(withAlbum, [...tourism, asset("assets/album/a_tower.webp")])).toThrow(
-      `アルバムの絵に出典は付けません：${trip}/public/assets/album/a_tower.webp が tourism/catalog.json の assets に載っています。` +
+      `アルバムの絵に出典は付けません：${trip}/photos/album/a_tower.webp が tourism/catalog.json の assets に載っています。` +
       "アルバムには Dreamscape のために作った絵だけを置き、出典のある写真は assets/album/ の外に置いてください" +
       "（Album image registered as a credited tourism image: assets/album/a_tower.webp）。");
   });

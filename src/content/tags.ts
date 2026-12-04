@@ -242,7 +242,7 @@ function readSceneTag(key: SceneTagKey, value: string, result: StoryTags): void 
 
 /**
  * The photo a line takes into the album when it is read (src/domain/album.ts): `# photo: <imageId>`, an album image
- * (the author's illustration at a journey's public/assets/album/<imageId>.<ext>, album-images.ts; never credited),
+ * (the author's illustration at a journey's photos/album/<imageId>.<ext>, album-images.ts; never credited),
  * with an optional `# photo_caption: <text>` among the same line's tags. The picture shows large over the scene while
  * the line is on screen (LineStage's PhotoShowLayer; the default since 2026-11-25, `# photo_show: large` says the same);
  * `# photo_show: small` keeps it to the small card under the header, the writer's choice for a line that should not
@@ -481,7 +481,7 @@ export function parseStoryTags(
       result.delivery = readDelivery(key, value, result.delivery ?? {});
     } else if (key === "photo") {
       if (!context.photoIds?.includes(value))
-        throw new Error(`Unknown photo image: ${value} (name an album image: the file name of public/assets/album/<ID>.webp, .png, .jpg or .jpeg of the story's journey)`);
+        throw new Error(`Unknown photo image: ${value} (name an album image: the file name of photos/album/<ID>.webp, .png, .jpg or .jpeg of the story's journey)`);
       if (result.photo) throw new Error("Duplicate photo tag");
       result.photo = { imageId: value };
     } else if (key === "photo_caption") {
@@ -500,7 +500,7 @@ export function parseStoryTags(
           throw new Error(`Unknown person in photo_with: ${personId} (a person of progression/story.json people)`);
     } else if (key === "recall") {
       if (!context.photoIds?.includes(value))
-        throw new Error(`Unknown recall image: ${value} (name an album image, as # photo: does: the file name of public/assets/album/<ID>.webp, .png, .jpg or .jpeg)`);
+        throw new Error(`Unknown recall image: ${value} (name an album image, as # photo: does: the file name of photos/album/<ID>.webp, .png, .jpg or .jpeg)`);
       if (result.recall) throw new Error("Duplicate recall tag");
       result.recall = value;
     } else if (key === "voice") {

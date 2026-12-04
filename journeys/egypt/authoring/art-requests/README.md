@@ -24,11 +24,11 @@
 | --- | --- |
 | インド編の立ち絵（香油屋の老人の全身の絵） | `journeys/golden_triangle/authoring/characters/gt_hamid/neutral.png` |
 | 今の彼女の立ち絵 | `authoring/characters/heroine/default_01/standing_01/neutral.png`（2048×3072） |
-| インド編のアルバムの絵 | `journeys/golden_triangle/content/public/assets/album/gt_album_d054.webp`・`gt_album_j056.webp`（[Krea 2 の手引きの9章](../../../../authoring/KREA2_PHOTO_GUIDE.md)の見本と同じ）を JPEG にしたもの |
+| インド編のアルバムの絵 | `journeys/golden_triangle/content/cities/<都市>/photos/album/gt_album_d054.webp`・`gt_album_j056.webp`（[Krea 2 の手引きの9章](../../../../authoring/KREA2_PHOTO_GUIDE.md)の見本と同じ）を JPEG にしたもの |
 | インド編の街歩きの背景 | `journeys/golden_triangle/authoring/backdrops/delhi-free-time.jpg` |
 | 「〜の写真（添える）」と書いた実在の場所 | 次の観光写真（出典は `journeys/egypt/content/tourism/catalog.json`）。足りない場所（ズワイラ門の夜・GEM の大階段の窓・時計塔・床屋の門・聖なる池のスカラベ・ハトシェプストのオベリスク・エル＝クルン・アブ・ル＝ハッガーグ・モスク・ルクソールのコルニーシュ・メンフィスの巨像）は Commons で探して URL を渡す |
 
-観光写真の対応：スフィンクス・夢の碑文（C-2・C-28・D-1）→ `cairo_great_sphinx.webp`、GEM（C-4）→ `cairo_gem.webp`、サッカラ（C-5・D-3）→ `cairo_saqqara.webp`、シタデル（C-7・C-19・E-1）→ `cairo_citadel.webp`、アズハル（C-9）→ `cairo_islamic_cairo.webp`、ハーン・ハリーリ（C-10）→ `cairo_khan_el_khalili.webp`、吊り下げ教会（C-13）→ `cairo_coptic_cairo.webp`、イブン・トゥールーン（C-15）→ `cairo_ibn_tulun.webp`、ズワイラ門（C-17）→ `cairo_muizz_street.webp`、ファルーカ（C-18・D-7）→ `cairo_nile_felucca.webp`、アズハル公園（C-19）→ `cairo_azhar_park.webp`、カイロタワー（C-20）→ `cairo_tower.webp`、音と光（C-21）→ `cairo_sound_and_light.webp`、屈折ピラミッド（C-25）→ `cairo_dahshur.webp`、メンフィス（C-26）→ `cairo_memphis.webp`、クフ王のピラミッド（C-27）→ `cairo_giza_pyramids.webp`、考古学博物館（D-8）→ `cairo_egyptian_museum.webp`、カルナック（C-34・C-35）→ `luxor_karnak.webp`、王家の谷（C-37・D-11）→ `luxor_valley_of_kings.webp`、ルクソール神殿（C-38〜C-40）→ `luxor_temple.webp`、熱気球（C-41・D-12）→ `luxor_balloon.webp`、ハトシェプスト（C-42）→ `luxor_hatshepsut.webp`、メムノン（C-43）→ `luxor_memnon.webp`（どれも `journeys/egypt/content/public/assets/tourism/egypt/`）。
+観光写真の対応：スフィンクス・夢の碑文（C-2・C-28・D-1）→ `cairo_great_sphinx.webp`、GEM（C-4）→ `cairo_gem.webp`、サッカラ（C-5・D-3）→ `cairo_saqqara.webp`、シタデル（C-7・C-19・E-1）→ `cairo_citadel.webp`、アズハル（C-9）→ `cairo_islamic_cairo.webp`、ハーン・ハリーリ（C-10）→ `cairo_khan_el_khalili.webp`、吊り下げ教会（C-13）→ `cairo_coptic_cairo.webp`、イブン・トゥールーン（C-15）→ `cairo_ibn_tulun.webp`、ズワイラ門（C-17）→ `cairo_muizz_street.webp`、ファルーカ（C-18・D-7）→ `cairo_nile_felucca.webp`、アズハル公園（C-19）→ `cairo_azhar_park.webp`、カイロタワー（C-20）→ `cairo_tower.webp`、音と光（C-21）→ `cairo_sound_and_light.webp`、屈折ピラミッド（C-25）→ `cairo_dahshur.webp`、メンフィス（C-26）→ `cairo_memphis.webp`、クフ王のピラミッド（C-27）→ `cairo_giza_pyramids.webp`、考古学博物館（D-8）→ `cairo_egyptian_museum.webp`、カルナック（C-34・C-35）→ `luxor_karnak.webp`、王家の谷（C-37・D-11）→ `luxor_valley_of_kings.webp`、ルクソール神殿（C-38〜C-40）→ `luxor_temple.webp`、熱気球（C-41・D-12）→ `luxor_balloon.webp`、ハトシェプスト（C-42）→ `luxor_hatshepsut.webp`、メムノン（C-43）→ `luxor_memnon.webp`（どれも `journeys/egypt/content/cities/<都市>/photos/tourism/egypt/`）。
 
 ### 決めたことと、元の資料との違い
 
@@ -50,7 +50,7 @@
 
 ### A 立ち絵：届いたら
 
-- 置く所：元の PNG を `journeys/egypt/authoring/characters/<人物ID>/neutral.png`（ハーテムの表情は同じフォルダの `surprised.png`・`smile.png`）。配信は `journeys/egypt/content/public/assets/characters/<人物ID>/neutral.webp`。
+- 置く所：元の PNG を `journeys/egypt/authoring/characters/<人物ID>/neutral.png`（ハーテムの表情は同じフォルダの `surprised.png`・`smile.png`）。配信は `journeys/egypt/content/photos/characters/<人物ID>/neutral.webp`。
 - エジプト編にはまだ `journeys/egypt/content/presentation/` がない。インド編の `presentation/characters.json`・`own-artwork.json` と同じ形で作る。
   1. `presentation/characters.json` の `characters` に人物ごとの `id`・`imagePath`（`.webp`）・`placement`（インド編と同じ `{ "x": 50, "bottom": 0, "width": 80, "height": 62, "scale": 1.4, "originX": 50, "originY": 0 }`）・`variants` を書く。
   2. `npm run images:optimize -- --journey egypt --write` で WebP を作る（`characters.json` に書いたパスの絵を作る。[制作ガイドの「基本の衣装・表情の画像を足す」](../../../../authoring/CONTENT_GUIDE.md#基本の衣装表情の画像を足す)）。
@@ -83,7 +83,7 @@
 
 ### C アルバムの絵：届いたら
 
-- WebP（品質80。インド編と同じ）にして `journeys/egypt/content/public/assets/album/<ID>.webp` に置く。登録も出典も要らない（`own-artwork.json` にも載せない）。1536×1024 で頼んだが、Krea 2 で作るなら 1344×896 でもよい（3:2 ならどちらも枠に合う）。
+- WebP（品質80。インド編と同じ）にして `journeys/egypt/content/cities/<都市>/photos/album/<ID>.webp` に置く。登録も出典も要らない（`own-artwork.json` にも載せない）。1536×1024 で頼んだが、Krea 2 で作るなら 1344×896 でもよい（3:2 ならどちらも枠に合う）。
 - 札：[札の一覧](../drafts/periphery-tags.md)の3章の表の行に `# photo: <ID>` と `# photo_caption:`（表の「説明」の案）を書く。行番号はコミット `23d2391` のときのものなので、引用の文で探す。絵を置いてから書く（ない絵を指すと `content:build` が止まる）。
   - `eg_album_c06` は `# photo_show: small`（Thank you の道だけ）。
   - `eg_album_c03` は買う道の `written` の中だけ。`c11` は買う2つの道の両方。`c16` は `cond("stage >= 3")` の両方の道。`c24` は寝台の個室の道だけ（上の「決めたこと」）。
@@ -92,13 +92,13 @@
 
 ### D SNS の写真：届いたら
 
-- WebP（品質80）にして `journeys/egypt/content/public/assets/sns/<ID>.webp` に置く（自作の絵なので、登録も出典も要らない）。
+- WebP（品質80）にして `journeys/egypt/content/cities/<都市>/photos/sns/<ID>.webp` に置く（自作の絵なので、登録も出典も要らない）。
 - 投稿の下書き `journeys/egypt/authoring/drafts/posts/cairo.ink`・`luxor.ink` は、`journeys/egypt/content/stories/posts/` へ移すと使える。移す前にそろえるもの（下書きの頭のとおり）：ヒロインの投稿の `# images:` のアルバムの絵（C）とその `# photo:` の札、出会った人の SNS の写真（D）、書く人・コメントする人・いいねする人の立ち絵（A の `characterId`）と `sns.introJa`。アマルの祖母のコメントは上の A の「絵を付けると困る所」。
 - 点検は [Krea 2 の手引きの9章](../../../../authoring/KREA2_PHOTO_GUIDE.md)の SNS の所（左上の顔アイコンと右下の場所の名前の角、撮った本人・ヒロイン・主人公が写っていないか）。
 
 ### E 街歩きの背景：届いたら
 
-- インド編と同じく、元の絵を `journeys/egypt/authoring/backdrops/` に置き（配信しない）、1080×1920 の枠に収めた WebP（品質70）を `journeys/egypt/content/public/assets/backdrops/cairo-free-time.webp`・`luxor-free-time.webp` に置く。
+- インド編と同じく、元の絵を `journeys/egypt/authoring/backdrops/` に置き（配信しない）、1080×1920 の枠に収めた WebP（品質70）を `journeys/egypt/content/cities/<都市>/photos/backdrops/cairo-free-time.webp`・`luxor-free-time.webp` に置く。
 - `journeys/egypt/content/cities/cairo.json`・`luxor.json` に `backdropImagePath`、`presentation/own-artwork.json` にパス。今はどちらの都市も背景がなく、街歩きと夜の画面（休んだ後など）が無地になっている。頼んだ理由はこれ。
 - 動く背景にするなら、インド編の [backdrops/README.md](../../../golden_triangle/authoring/backdrops/README.md) の手順（作者の絵から動画を作り、`make_loop.py` で輪にして `backdropVideoPath`）。今回は頼んでいない。
 
@@ -110,5 +110,5 @@
 
 ### F 品物のアイコン：届いたら（2026-11-30 に足した）
 
-- WebP にして `journeys/egypt/content/public/assets/items/<品物ID>.webp` に置き、`presentation/own-artwork.json` にパスを足し、`encounters/catalog.json` のその品物に `iconPath` を書く（インド編の品物と同じ）。
+- WebP にして `journeys/egypt/content/cities/<都市>/photos/items/<品物ID>.webp` に置き、`presentation/own-artwork.json` にパスを足し、`encounters/catalog.json` のその品物に `iconPath` を書く（インド編の品物と同じ）。
 - 9品物：`eg_luxor_boat_model`・`eg_luxor_ticket_stub`・`eg_cairo_perfume_vial`・`eg_cairo_fanous`・`eg_cairo_cartouche`・`eg_luxor_scarab_amulet`・`eg_cairo_postcard_dream_stele`・`eg_cairo_ticket_stub`・`eg_cairo_taameya`。

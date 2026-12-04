@@ -73,7 +73,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 | 地点・地図の出来事・経路 | `<旅行編>/cities/<都市ID>/<都市ID>.data.json` の `travel`（`places`・`events`・`routes`） | 最小 |
 | 宿と都市の設定 | 同じデータファイルの `travelSettings` | 最小 |
 | 交通判断台帳 | 同じデータファイルの `transit` | 乗り物を宣言した旅行編では最小 |
-| 観光写真と権利 | `<旅行編>/public/assets/tourism/…`、`<旅行編>/tourism/catalog.json` の `assets` | 最小 |
+| 観光写真と権利 | `<旅行編>/cities/<都市>/photos/tourism/…`（どの都市とも決めない写真は `<旅行編>/photos/tourism/…`）、`<旅行編>/tourism/catalog.json` の `assets` | 最小 |
 | 観光地 | `tourism/catalog.json` の `landmarks` | 最小 |
 | 観察ポイント | `tourism/catalog.json` の `clues` | 観察を入れる観光地（`observation: false` を書かない観光地）では最小（ないと `journey:readiness` が `observations_missing`）。推理クイズの証拠にも要る |
 | 会話の背景 | `<旅行編>/romance/presentation.json` の `backgrounds` | 最小 |
@@ -89,9 +89,9 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 | ツアー | 同じデータファイルの `tours` | 仕上げ |
 | その国の言葉 | `<旅行編>/learning/local-words.json` | 仕上げ |
 | 旅の図鑑の言葉 | `<旅行編>/glossary/terms.json`、写真は `tourism/catalog.json` の `assets`、行の `# term:` | 仕上げ（耳慣れない言葉があるとき） |
-| 立ち絵 | `<旅行編>/presentation/characters.json`、`public/assets/characters/` | 仕上げ（ないと抽象の表示） |
+| 立ち絵 | `<旅行編>/presentation/characters.json`、`<旅行編>/photos/characters/` | 仕上げ（ないと抽象の表示） |
 | 街歩き（2026-11-16 までの資料では「自由時間」）の背景 | 都市の `backdropImagePath` か `backdropAssetId` | 仕上げ |
-| アルバムの絵 | `<旅行編>/public/assets/album/<ID>.webp` | 仕上げ |
+| アルバムの絵 | `<旅行編>/cities/<都市>/photos/album/<ID>.webp` | 仕上げ |
 | 自作の絵の一覧 | `<旅行編>/presentation/own-artwork.json` | 自作の絵を配信するなら必須 |
 | BGM・環境音・効果音 | `public/assets/bgm/`・`ambience/`・`se/`、`presentation/music.json`・`ambience.json`・`sounds.json` | 仕上げ |
 | 台詞の声 | `<旅行編>/public/assets/voice/<ID>.mp3`、`manifest.json` の `voiceCredits` | 仕上げ |
@@ -221,7 +221,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 - 目的：観光地とデートの背景、観察、答えの後の写真の種明かしに使う写真をそろえる。
 - 前に要るもの：手順2。都市データの登録（手順6）より先に要る（画像を先に置いてから都市のデータを書く）。
 - 作るもの：
-  - 写真のファイル：`<旅行編>/public/assets/tourism/<フォルダ>/<名前>.webp`（インド編のフォルダは `manifest.json` の `authoring.imageDirectory` の `assets/tourism/india`）。
+  - 写真のファイル：`<旅行編>/cities/<都市>/photos/tourism/<フォルダ>/<名前>.webp`（配信時は `assets/tourism/<フォルダ>/<名前>.webp`。インド編のフォルダは `manifest.json` の `authoring.imageDirectory` の `assets/tourism/india`）。
   - 画像の台帳：`tourism/catalog.json` の `assets` に、`id`・`path`（`public/` を除いた配信時のパス）・`width`・`height`・`altJa`・`isPlaceholder: false`・`sourceUrl`・`licenseName`・`licenseUrl`・`creditJa`・`modificationJa`・`checkedAt`。
   - 背景：`romance/presentation.json` の `backgrounds` に `imageAssetId`（任意で `imagePosition`）。写真がない背景は `fallback: "neutral"`。
 - 守る決まり：
@@ -397,14 +397,14 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 ### 手順14. 立ち絵と大きさ
 
 - 目的と前に要るもの：クイズの相手や出会う人に、全身の絵（1024×1536px・透明）を付ける。手順7（人物の設計）の後。台本の完成は待たなくてよい。
-- 作るもの：元の絵は `<制作資料>/characters/<人物ID>/neutral.png`、配信するのは `npm run images:optimize -- --journey <旅行編ID> --write` が作る `<旅行編>/public/assets/characters/<人物ID>/neutral.webp`。登録は `<旅行編>/presentation/characters.json`（`characters`・`battleCharacters`）、`people` の `characterId`、`own-artwork.json`。大きく見える人は `figureScale`（0.5〜1.2）。会話の名前札の色は書かない（どの人物も同じ灰色。2026-11-29）。
+- 作るもの：元の絵は `<制作資料>/characters/<人物ID>/neutral.png`、配信するのは `npm run images:optimize -- --journey <旅行編ID> --write` が作る `<旅行編>/photos/characters/<人物ID>/neutral.webp`。登録は `<旅行編>/presentation/characters.json`（`characters`・`battleCharacters`）、`people` の `characterId`、`own-artwork.json`。大きく見える人は `figureScale`（0.5〜1.2）。会話の名前札の色は書かない（どの人物も同じ灰色。2026-11-29）。
 - 頼み方・参考の絵・受け取り方と決まり：[発注マニュアル](ORDERING_MANUAL.md#6-絵の大きさと参考の絵)の5〜7章。確かめ方：`npm run content:build` と、`npm run dev` の URL に `?character-preview` を付けて大きさと透過の縁を見る。
 - インド編では：登場人物67人の立ち絵（#88）。年齢・体格・姿勢に合わせて `figureScale` を付けた（#103・#104。例 `gt_mehr`）。
 
 ### 手順15. アルバムの絵
 
 - 目的と前に要るもの：思い出の場面を、アルバムに残る1枚の絵（横長 3:2）にする。手順10の初稿（どの行で撮るか）の後。
-- 作るもの：`<旅行編>/public/assets/album/<ID>.webp`（登録も出典も要らない）と、行の `# photo: <ID>`（任意で `# photo_caption:`・小さく見せるだけの `# photo_show: small`。呼び戻しは `# recall: <ID>`）。札は絵を置いてから書く。
+- 作るもの：`<旅行編>/cities/<都市>/photos/album/<ID>.webp`（登録も出典も要らない）と、行の `# photo: <ID>`（任意で `# photo_caption:`・小さく見せるだけの `# photo_show: small`。呼び戻しは `# recall: <ID>`）。札は絵を置いてから書く。
 - 頼み方・受け取り方と決まり：[発注マニュアル](ORDERING_MANUAL.md#5-絵の依頼書)の5〜7章。確かめ方：`npm run content:build`（ない ID、ID にならないファイル名、重なる ID で止まる。どの札も使わない絵は注意）。
 - インド編では：アルバムに25枚（#99）。
 
@@ -452,7 +452,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 
 - 目的：場面の山場で、選択肢の代わりに短いミニゲームを遊んでもらい、その結果で選択肢を選ぶ。
 - 前に要るもの：その場面の初稿（デートなら手順10）。
-- 作るもの：選択肢のすぐ前の行に `# minigame: <ゲーム>`（任意で `auto <結果>`・`prefix <語>`・`bg <背景>`・`art.<名前> <絵>`・ゲームの引数）、すぐ後に結果ごとに1つずつ選択肢（`# option:` は結果のID）。ゲームの一覧は Debug の「ミニゲームの見本」にある（[CONTENT_GUIDE の「ミニゲーム」](CONTENT_GUIDE.md#ミニゲーム任意2026-11-13)）。旅行編の絵を使うときは `public/assets/minigames/` に置き、`presentation/own-artwork.json` に載せる（絵の頼み方・大きさ・受け取り方は[発注マニュアル](ORDERING_MANUAL.md#5-絵の依頼書)の5〜7章）。
+- 作るもの：選択肢のすぐ前の行に `# minigame: <ゲーム>`（任意で `auto <結果>`・`prefix <語>`・`bg <背景>`・`art.<名前> <絵>`・ゲームの引数）、すぐ後に結果ごとに1つずつ選択肢（`# option:` は結果のID）。ゲームの一覧は Debug の「ミニゲームの見本」にある（[CONTENT_GUIDE の「ミニゲーム」](CONTENT_GUIDE.md#ミニゲーム任意2026-11-13)）。旅行編の絵を使うときは都市（か旅行編）の `photos/minigames/` に置き、`presentation/own-artwork.json` に載せる（絵の頼み方・大きさ・受け取り方は[発注マニュアル](ORDERING_MANUAL.md#5-絵の依頼書)の5〜7章）。
 - 手応え：どの瞬間を遊びにするか、到達の基準、試遊とボットでの確かめ方は [ミニゲームの手応えの作り方と確かめ方](MINIGAME_FEEL_GUIDE.md)。
 - 守る決まり：場所のファイルの場面ならどこでも書けるが、告白のデートには書かない。結果は遊び方だけで決まり、乱数は使わない。結果の選択肢の支払い・品物は、場面の頭か道の上の条件で保証する。関係値は作者の札だけで動く。
 - 確かめ方と終わりの目安：`npm run content:build`（書き方の誤り、結果と選択肢が1つずつ合わない、選べないことがある結果の選択肢、書けない所、おまかせで抜けられない輪で止まる）。Debug の「ミニゲームの見本」の「Debugで開く」でその場面を開き、Debugモードの結果のボタンで各結果の後を読む。

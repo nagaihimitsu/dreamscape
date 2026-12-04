@@ -8,7 +8,7 @@ import { unique, withContext } from "./content-validation-utils";
 import { journeyPartForms, withGameForms } from "./game-forms";
 import { requireServedFile, servedFile } from "./public-assets";
 import path from "node:path";
-import { SAMPLE_JOURNEY_ID, type CatalogKind } from "./content-layout";
+import { CITIES_DIRECTORY, photoPlaceOf, SAMPLE_JOURNEY_ID, type CatalogKind } from "./content-layout";
 import { exampleUrlCount } from "./sample-journey";
 import { displayPath, journeyFolderPath, parseCatalog as parseSourceCatalog, parseSourceFile, requireJourneyManifests, type ContentSources, isBlocksOnly } from "./content-sources";
 import { DEFAULT_BACKGROUND_ID } from "../src/content/default-background";
@@ -207,7 +207,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   checkJourneyCities(sources);
   checkPublishedSources(sources);
   checkSourceDates(sources.tree.files);
-  // The game's static files (root public/ plus every journey's public/), listed by the loader.
+  // The game's static files (root public/ plus every journey's public/ and photos folders), listed by the loader.
   const { publicFiles } = sources;
   // A missing image is named with the public/ folder of the journey whose data file names it.
   const journeyFolderOf = (file: string | undefined) => {
@@ -384,7 +384,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   for (const plannedJourney of journeyCatalog.journeys) {
     const art = plannedJourney.titleArt;
     if (art && !servedFile(publicFiles, art.imagePath))
-      throw new Error(`Missing title art image: ${plannedJourney.id}/${art.imagePath} (place it in ${journeyFolderPath(sources.tree, plannedJourney.id)}/public/)`);
+      throw new Error(`Missing title art image: ${plannedJourney.id}/${art.imagePath} (place it in ${journeyFolderPath(sources.tree, plannedJourney.id)}/${photoPlaceOf(art.imagePath)})`);
     const movie = plannedJourney.openingMovie;
     if (movie && !servedFile(publicFiles, movie.videoPath))
       throw new Error(`オープニングムービーのファイルがありません：${plannedJourney.id} の openingMovie.videoPath "${movie.videoPath}" を ` +
@@ -506,7 +506,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
         `"${item.backdropAssetId}" is not an asset of tourism/catalog.json; use the ID of a registered tourism photo or remove the field`);
   });
   // Or the backdrop is artwork made for Dreamscape (backdropImagePath): an image the city's own journey serves from its
-  // public/ folder and lists in its presentation/own-artwork.json (never credited, so never a tourism photo). One backdrop a city.
+  // photos folders and lists in its presentation/own-artwork.json (never credited, so never a tourism photo). One backdrop a city.
   const ownArtwork = ownArtworkByLayer(sources).byLayer;
   cities.forEach((item, index) => {
     const imagePath = item.backdropImagePath;
@@ -519,10 +519,10 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
       throw new Error(`都市の背景が2つあります：${cityFile} に backdropAssetId と backdropImagePath の両方があります。どちらか一方にしてください` +
         `（City backdrop named twice: ${cityFile} sets both backdropAssetId and backdropImagePath）`);
     const served = servedFile(publicFiles, imagePath);
-    const publicFolder = displayPath(root, path.join(layer.directory, "public"));
+    const photoFolder = `${displayPath(root, path.join(layer.directory, CITIES_DIRECTORY, source.id))}/${photoPlaceOf(imagePath)}`;
     if (!served || servingLayer(sources, served) !== layer)
-      throw new Error(`都市の背景の絵がありません：${where} は ${publicFolder}/ にありません。同じ旅行編の public/ に置いてください` +
-        `（Missing city backdrop image: ${imagePath} is not served by ${publicFolder}/）`);
+      throw new Error(`都市の背景の絵がありません：${where} は、この旅行編の写真にありません。${photoFolder} に置いてください` +
+        `（Missing city backdrop image: ${imagePath} is not served by its journey's photos folders）`);
     if (!ownArtwork.get(layer.id)?.has(path.posix.normalize(imagePath)))
       throw new Error(`都市の背景の絵が自作の絵の一覧にありません：${where} を ${displayPath(root, path.join(layer.directory, OWN_ARTWORK_KIND))} に登録してください。` +
         `出典のある写真なら、tourism/catalog.json に登録して backdropAssetId で指定します` +
@@ -573,7 +573,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   for (const word of localWords)
     if (word.cityId !== undefined && !cities.some((item) => item.id === word.cityId))
       throw new Error(`Unknown local word city: ${word.id}/${word.cityId}`);
-  // The album's illustrations (2026-11-11): the files of each journey's public/assets/album/, the ID their file name.
+  // The album's illustrations (2026-11-11): the files of each journey's photos/album/ (or its cities'), the ID their file name.
   const albumImages = albumImagesOf(sources);
   // 旅の図鑑's terms (optional; 2026-11-13): a line's # term: names one of its journey's (checkTermTags below).
   const glossaryTerms = glossaryTermsOf(sources, parseCatalog(glossaryCatalogSchema, "glossary/terms.json").terms,
@@ -586,7 +586,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
       if (!termJourneys.has(termId))
         throw new Error(`服の旅の図鑑の言葉がありません：shop/catalog.json の outfits "${outfit.id}" の termIds の "${termId}" が、` +
           `この旅行編の glossary/terms.json にありません。先に terms に書いてください（Unknown outfit term: ${outfit.id}/${termId}）`);
-  // The mini-games' pictures (2026-11-13): the files of each layer's public/assets/minigames/, the ID their file name; an art
+  // The mini-games' pictures (2026-11-13): the files each layer serves at assets/minigames/, the ID their file name; an art
   // slot names one of them or a tourism photo by its ID, so no ID is both.
   const miniGameArt = miniGameArtOf(sources);
   for (const image of miniGameArt)

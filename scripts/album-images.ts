@@ -1,29 +1,28 @@
-import path from "node:path";
 import { ALBUM_IMAGE_FOLDER, albumImageIdOf, type AlbumImage } from "../src/content/album-images";
-import { displayPath, type ContentLayer, type ContentSources } from "./content-sources";
+import { photoPlaceOf } from "./content-layout";
+import { displayPath, servingJourney, type ContentLayer, type ContentSources } from "./content-sources";
 import { taggedLines, type TaggedLine } from "./line-tag-text";
 import { withoutComments } from "./place-files";
 
 // content:build's album images (2026-11-11 user decision; src/content/album-images.ts): the files of each journey's
-// public/assets/album/, listed with their IDs, and the album tags (`# photo:`, `# recall:`) of the journeys' stories.
+// photos/album/ (or a city's cities/<city>/photos/album/; docs/16 stage 4c-4), listed with their IDs, and the album tags (`# photo:`, `# recall:`) of the journeys' stories.
 // The files are Dreamscape's own artwork by their folder: nothing registers them and the image-rights check asks
 // nothing for them (image-rights.ts). Pure checks of the loaded sources (no file is read). Light module (no content
 // loading): unit tests use it directly.
 
-/** The journey layer whose public/assets/album/ holds `file` (absolute, from ContentSources.publicFiles), if any. */
-export function albumFolderLayer(sources: Pick<ContentSources, "layers">, file: string): ContentLayer | undefined {
-  return sources.layers.find((layer) => layer.type === "journey" &&
-    file.startsWith(path.join(layer.directory, "public", ...ALBUM_IMAGE_FOLDER.split("/")) + path.sep));
+/** The journey layer that serves the album image `file` at `assetPath` (from ContentSources.publicFiles: `assets/album/…`), if any. */
+export function albumFolderLayer(sources: Pick<ContentSources, "layers">, assetPath: string, file: string): ContentLayer | undefined {
+  return assetPath.startsWith(`${ALBUM_IMAGE_FOLDER}/`) ? servingJourney(sources, file) : undefined;
 }
 
-/** A journey's album folder as messages show it (`journeys/<journeyId>/content/public/assets/album`). */
+/** A journey's album folders as messages show them (`journeys/<journeyId>/content の photos/album/` and its cities'). */
 export function albumFolderPath(sources: Pick<ContentSources, "root">, layer: ContentLayer): string {
-  return displayPath(sources.root, path.join(layer.directory, "public", ...ALBUM_IMAGE_FOLDER.split("/")));
+  return `${displayPath(sources.root, layer.directory)} の ${photoPlaceOf(ALBUM_IMAGE_FOLDER)}/（その都市だけの絵なら cities/<都市>/${photoPlaceOf(ALBUM_IMAGE_FOLDER)}/）`;
 }
 
 /**
  * Every album image of the journeys, in the order of the served files. Throws one error listing every problem
- * (Japanese first, English after): a file in a journey's public/assets/album/ whose name is not
+ * (Japanese first, English after): a file in a journey's photos/album/ whose name is not
  * `<ID>.<webp|png|jpg|jpeg>` directly in the folder (an ID of a-z, 0-9 and _), and a second file of an ID already
  * taken, in the same journey (`x.webp` and `x.png`) or in another one: an ID names one image in the whole build.
  */
@@ -33,11 +32,11 @@ export function albumImagesOf(sources: Pick<ContentSources, "root" | "layers" | 
   const fileOf = new Map<string, string>();
   const errors: string[] = [];
   for (const [assetPath, file] of sources.publicFiles) {
-    const layer = albumFolderLayer(sources, file);
+    const layer = albumFolderLayer(sources, assetPath, file);
     if (!layer) continue;
     const id = albumImageIdOf(assetPath);
     if (id === undefined) {
-      errors.push(`アルバムの絵のファイル名が使えません：${show(file)}。アルバムの絵は ${albumFolderPath(sources, layer)}/ の直下に「ID.webp」の名前で置きます。` +
+      errors.push(`アルバムの絵のファイル名が使えません：${show(file)}。アルバムの絵は ${albumFolderPath(sources, layer)} の直下に「ID.webp」の名前で置きます。` +
         "ID は英小文字・数字・_ だけで、拡張子は webp・png・jpg・jpeg のどれかです" +
         `（Invalid album image file: ${assetPath}; name it ${ALBUM_IMAGE_FOLDER}/<ID>.<webp|png|jpg|jpeg> with an ID of a-z, 0-9 and _）。`);
       continue;
@@ -85,10 +84,10 @@ export function checkAlbumTags(source: string, journeyId: string, images: readon
     if (image?.journeyId === journeyId) continue;
     const where = `${knot ? `knot ${knot} の` : ""}${line}行目の # ${tag}: ${id}`;
     throw new Error(image
-      ? `ほかの旅行編のアルバムの絵です：${where} は、旅行編 ${image.journeyId} の絵です。この旅行編の ${albumFolder}/ に置いた絵の ID を書いてください` +
+      ? `ほかの旅行編のアルバムの絵です：${where} は、旅行編 ${image.journeyId} の絵です。この旅行編の ${albumFolder} に置いた絵の ID を書いてください` +
         `（Album image of another journey: # ${tag}: ${id} is an image of ${image.journeyId}）。`
-      : `アルバムの絵がありません：${where} の絵が ${albumFolder}/ にありません。${id}.webp（または .png・.jpg・.jpeg）をそこに置いてください` +
-        `（Unknown album image: # ${tag}: ${id} is not a file of ${albumFolder}/）。`);
+      : `アルバムの絵がありません：${where} の絵が ${albumFolder} にありません。${id}.webp（または .png・.jpg・.jpeg）をそこに置いてください` +
+        `（Unknown album image: # ${tag}: ${id} is not an album image of this journey）。`);
   }
 }
 

@@ -6,7 +6,8 @@ import {
   SNS_HEROINE, SNS_IMAGE_FOLDER, snsImageIdOf, type SnsComment, type SnsImage, type SnsLine, type SnsPost,
 } from "../src/content/sns";
 import type { ContentWarning } from "./content-report";
-import { displayPath, type ContentLayer, type ContentSources } from "./content-sources";
+import { photoPlaceOf } from "./content-layout";
+import { displayPath, servingJourney, type ContentLayer, type ContentSources } from "./content-sources";
 import { withoutComments } from "./place-files";
 
 // content:build's SNS (2026-11-26 user decisions; authoring/SNS_PLAN.md 「札（書き方）」): each journey's
@@ -226,8 +227,8 @@ export function checkPost(read: ReadPost, context: PostsContext): SnsPost {
     const known = context.albumImageIds.has(imageId) || (author.value !== SNS_HEROINE && context.snsImageIds.has(imageId));
     if (!known)
       throw new Error(`${images.line}行目：# images: ${imageId}：${author.value === SNS_HEROINE
-        ? "この旅行編のアルバムの絵（public/assets/album/）にありません。ヒロインの投稿にはアルバムの写真を載せます"
-        : `この旅行編のアルバムの絵（public/assets/album/）にも SNS の絵（public/${SNS_IMAGE_FOLDER}/）にもありません`}（Unknown post image: ${imageId}）。`);
+        ? "この旅行編のアルバムの絵（photos/album/）にありません。ヒロインの投稿にはアルバムの写真を載せます"
+        : `この旅行編のアルバムの絵（photos/album/）にも SNS の絵（${photoPlaceOf(SNS_IMAGE_FOLDER)}/）にもありません`}（Unknown post image: ${imageId}）。`);
   }
   if (new Set(imageIds).size !== imageIds.length) throw new Error(`${images.line}行目：# images: に同じ絵を2回書いています（Duplicate post image）。`);
   const whereTag = single(read.head, "where");
@@ -322,14 +323,13 @@ export function postWarnings(posts: readonly (SnsPost & { file: string })[]): Co
   ]);
 }
 
-/** The journey layer whose public/assets/sns/ holds `file`, if any. */
-export function snsFolderLayer(sources: Pick<ContentSources, "layers">, file: string): ContentLayer | undefined {
-  return sources.layers.find((layer) => layer.type === "journey" &&
-    file.startsWith(path.join(layer.directory, "public", ...SNS_IMAGE_FOLDER.split("/")) + path.sep));
+/** The journey layer that serves the SNS picture `file` at `assetPath` (`assets/sns/…`: its photos/sns/ or a city's), if any. */
+export function snsFolderLayer(sources: Pick<ContentSources, "layers">, assetPath: string, file: string): ContentLayer | undefined {
+  return assetPath.startsWith(`${SNS_IMAGE_FOLDER}/`) ? servingJourney(sources, file) : undefined;
 }
 
 /**
- * Every SNS picture of the journeys (a journey's public/assets/sns/<ID>.<webp|png|jpg|jpeg>): Dreamscape's own artwork, as
+ * Every SNS picture of the journeys (a journey's photos/sns/<ID>.<webp|png|jpg|jpeg>, or a city's): Dreamscape's own artwork, as
  * the album's (image-rights.ts asks nothing for them). Throws for a file named otherwise, an ID twice, or an ID of an album
  * image (a post's `# images:` names both kinds by their IDs).
  */
@@ -337,10 +337,10 @@ export function snsImagesOf(sources: Pick<ContentSources, "root" | "layers" | "p
   const images: SnsImage[] = [];
   const errors: string[] = [];
   for (const [assetPath, file] of sources.publicFiles) {
-    const layer = snsFolderLayer(sources, file);
+    const layer = snsFolderLayer(sources, assetPath, file);
     if (!layer) continue;
     const id = snsImageIdOf(assetPath);
-    if (id === undefined) errors.push(`SNS の絵のファイル名が使えません：${displayPath(sources.root, file)}。public/${SNS_IMAGE_FOLDER}/ の直下に「ID.webp」の名前で置きます` +
+    if (id === undefined) errors.push(`SNS の絵のファイル名が使えません：${displayPath(sources.root, file)}。${photoPlaceOf(SNS_IMAGE_FOLDER)}/ の直下に「ID.webp」の名前で置きます` +
       `（ID は英小文字・数字・_。Invalid SNS image file: ${assetPath}）。`);
     else if (images.some((image) => image.id === id) || albumImageIds.has(id))
       errors.push(`SNS の絵のIDが、ほかの SNS の絵かアルバムの絵と同じです：${displayPath(sources.root, file)}（Duplicate SNS image ID: ${id}）。`);

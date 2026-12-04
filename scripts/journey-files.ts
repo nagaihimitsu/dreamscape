@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
-// Which journey each served file belongs to: every file a journey serves from its public/ folder and the reduced
+// Which journey each served file belongs to: every file a journey serves from its public/ and photos folders and the reduced
 // copies of its photos. content:build writes the list (scripts/content-outputs.ts journeyFiles); the production build
 // sorts its files by it for 「オフラインで遊ぶ」 (scripts/offline-list-build.ts: a journey's own files, and what every
 // journey shares). The files a production build leaves out are the same list's journeys players cannot open yet

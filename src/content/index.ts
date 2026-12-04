@@ -275,7 +275,7 @@ export async function loadAllJourneyContent(): Promise<void> {
   await Promise.all(Object.keys(partLoaders).map((journeyId) => loadJourneyContent(journeyId)));
 }
 
-/** The album's illustrations (content:build lists each journey's public/assets/album/; album-images.ts) of the journeys loaded. */
+/** The album's illustrations (content:build lists each journey's photos/album/; album-images.ts) of the journeys loaded. */
 /** The album image a line's `# photo:` or `# recall:` names, by its ID. */
 export function getAlbumImage(imageId: string): AlbumImage | undefined {
   return albumImages.find((image) => image.id === imageId);
@@ -284,7 +284,7 @@ export function getAlbumImage(imageId: string): AlbumImage | undefined {
  * The SNS (content:build reads each journey's cities/<city>/posts.ink; src/content/sns.ts) of the journeys loaded: the
  * posts in file order, the SNS pictures and the people the album's photos show (`# photo_with:`).
  */
-/** The SNS's own picture (a journey's public/assets/sns/), by its ID. */
+/** The SNS's own picture (a journey's photos/sns/), by its ID. */
 export function getSnsImage(imageId: string): SnsData["images"][number] | undefined {
   return snsData.images.find((image) => image.id === imageId);
 }
@@ -296,7 +296,7 @@ export function journeyTerms(journeyId: string): ListedTerm[] {
 }
 /** The scenes' `cond("…")` texts (per story) and the condition each text stands for (content:build, scripts/scene-conditions.ts). */
 export const sceneConditions = trusted<typeof sceneConditionsSchema>("scene-conditions.json");
-/** The mini-games' pictures of every layer (content:build lists each public/assets/minigames/; src/minigames/art.ts). */
+/** The mini-games' pictures of every layer (content:build lists each layer's served assets/minigames/; src/minigames/art.ts). */
 export const miniGameArt: readonly MiniGameArt[] = trusted<typeof miniGameArtListSchema>("minigame-art.json");
 /**
  * What a line's tags may name, of the content loaded: worked out again each time a journey's part is added

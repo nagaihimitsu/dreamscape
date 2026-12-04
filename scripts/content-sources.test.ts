@@ -106,7 +106,6 @@ describe("content layers", () => {
     expect(Object.keys(sources.catalogs)).not.toContain("romance/balance.json");
     expect(sources.catalogs["battles/catalog.json"]!.value).toEqual({ schemaVersion: 1, battles: [{ id: "core_battle" }] });
     expect([sources.cities, sources.storyFiles, sources.quizFiles, sources.dataFiles]).toEqual([[], [], [], []]);
-    expect(sources.publicRoots).toEqual([path.join(root, "public")]);
     // The core layer has no cities or scenarios.
     write("content/cities/milano/milano.data.json", {});
     expect(() => loadContentSources(root)).toThrow(/Unknown content file: .*content\/cities\/milano\/milano\.data\.json/);
@@ -128,7 +127,10 @@ describe("loadContentSources with journey layers", () => {
     write(`${GT}/cities/delhi/posts.ink`, "posts");
     write(`${GT}/cities/delhi/notes.md`, "notes");
     write(`${GT}/gt_opening.ink`, "opening");
-    write(`${GT}/public/assets/tourism/india/a.webp`, "image");
+    write(`${GT}/photos/tourism/india/a.webp`, "image");
+    write(`${GT}/cities/delhi/photos/album/gt_fort.webp`, "image");
+    write(`${GT}/cities/delhi/photos/notes.md`, "notes");
+    write(`${GT}/public/assets/se/gt_bell.mp3`, "sound");
     write(`${GT}/README.md`, "notes");
     city(MILANO, "milano");
     write(`${MILANO}/cities/milano/milano_cafe.ink`, "cafe");
@@ -187,7 +189,27 @@ describe("loadContentSources with journey layers", () => {
     expect(storyFile(sources, "places/milano_cafe")).toBe(path.join(root, `${MILANO}/cities/milano/milano_cafe.ink`));
     expect(storyFile(sources, "places/missing")).toBeUndefined();
     expect(sources.postFiles!.map((posts) => [posts.cityId, posts.source])).toEqual([["delhi", "posts"]]);
-    expect(sources.publicRoots).toEqual([path.join(root, "public"), path.join(root, `${GT}/public`)]);
+    // A journey's images are served from its photos folders at assets/<path inside>, its sounds from its public/ (docs/16 stage 4c-4).
+    expect([...sources.publicFiles].map(([assetPath, file]) => [assetPath, displayPath(root, file)])).toEqual([
+      ["assets/album/gt_fort.webp", `${GT}/cities/delhi/photos/album/gt_fort.webp`],
+      ["assets/se/gt_bell.mp3", `${GT}/public/assets/se/gt_bell.mp3`],
+      ["assets/tourism/india/a.webp", `${GT}/photos/tourism/india/a.webp`],
+    ]);
+  });
+
+  it("stops an image in a journey's public/ and anything but an image in a photos folder, and one served path given twice", () => {
+    write(`${MILANO}/public/assets/tourism/milano/duomo.webp`, "image");
+    expect(() => loadContentSources(root)).toThrow(`Unknown content file: ${path.join(root, `${MILANO}/public/assets/tourism/milano/duomo.webp`)}` +
+      "（旅行編の画像は 旅行編の photos/ か、その都市だけの写真なら cities/<都市>/photos/ に置きます（docs/16_SCENARIO_FORMAT.md の段階4c-4）。" +
+      "public/assets/tourism/milano/duomo.webp なら photos/tourism/milano/duomo.webp に。");
+    rmSync(path.join(root, `${MILANO}/public`), { recursive: true });
+    write(`${MILANO}/cities/milano/photos/bgm/theme.mp3`, "sound");
+    expect(() => loadContentSources(root)).toThrow("（photos/ には画像だけを置きます。音・声・動画は public/assets/ に置いてください。Only images go in a photos folder）");
+    rmSync(path.join(root, `${MILANO}/cities/milano/photos/bgm`), { recursive: true });
+    write(`${MILANO}/cities/milano/photos/tourism/a.webp`, "image");
+    write(`${MILANO}/photos/tourism/a.webp`, "image");
+    expect(() => loadContentSources(root)).toThrow(`同じアドレス assets/tourism/a.webp で出すファイルが2つあります：${MILANO}/cities/milano/photos/tourism/a.webp と ` +
+      `${MILANO}/photos/tourism/a.webp。`);
   });
 
   it("parses a merged catalog naming the data file of a bad entry", () => {
@@ -325,7 +347,7 @@ describe("extra journey folders", () => {
     write(`authoring/templates/${id}/manifest.json`, { schemaVersion: 1, order, id });
     journeyData(`authoring/templates/${id}`, { "battles/catalog.json": { schemaVersion: 1, battles: [{ id: `${id}_battle` }] } });
     write(`authoring/templates/${id}/${id}_opening.ink`, "story");
-    write(`authoring/templates/${id}/public/assets/tourism/${id}/spot.png`, "png");
+    write(`authoring/templates/${id}/photos/tourism/${id}/spot.png`, "png");
     write(`authoring/templates/${id}/README.md`, "notes");
   };
 
@@ -344,7 +366,7 @@ describe("extra journey folders", () => {
       .toEqual(["content/battles/catalog.json", "authoring/templates/sample/journey.data.json"]);
     expect(storyFile(sources, "places/sample_opening")).toBe(path.join(root, "authoring/templates/sample/sample_opening.ink"));
     expect(sources.publicFiles.get("assets/tourism/sample/spot.png"))
-      .toBe(path.join(root, "authoring/templates/sample/public/assets/tourism/sample/spot.png"));
+      .toBe(path.join(root, "authoring/templates/sample/photos/tourism/sample/spot.png"));
     // An absolute path inside the root names the same folder.
     expect(loadContentSources(root, { extraJourneyDirectories: [path.join(root, "authoring/templates/sample")] }).tree.extraJourneyFolders)
       .toEqual({ sample: "authoring/templates/sample" });

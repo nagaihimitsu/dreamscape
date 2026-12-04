@@ -77,7 +77,7 @@ Dreamscapeを開発・制作する人の入口です。起動とコマンド、�
 例（`scripts/album-images.ts`）：
 
 ```text
-同じIDのアルバムの絵が2つあります：journeys/trip_a/content/public/assets/album/a_tower.webp と journeys/trip_b/content/public/assets/album/a_tower.jpg。ID はファイル名（拡張子を除く）で、すべての旅行編で1つだけにします。どちらかの名前を変えてください（Duplicate album image ID: a_tower）。
+同じIDのアルバムの絵が2つあります：journeys/trip_a/content/photos/album/a_tower.webp と journeys/trip_b/content/photos/album/a_tower.jpg。ID はファイル名（拡張子を除く）で、すべての旅行編で1つだけにします。どちらかの名前を変えてください（Duplicate album image ID: a_tower）。
 ```
 
 作り替えのときの改善案の一覧には、この種の直しが8件ありました。絶対パスが入る、成功の行は日本語なのに失敗の文だけ英語、stack ごと出す、「Duplicate battleId」としか言わない、などです。今の重なりの検査（`scripts/content-validation-utils.ts` の `unique()`）は、IDと、分かるときは両方のファイルを言うようになりましたが、文はまだ英語です。

@@ -164,7 +164,7 @@ export const citySchema = z
     backdropAssetId: id.optional(),
     /**
      * Or the free-time backdrop as artwork made for Dreamscape: the served path
-     * of an image in the same journey's public/ folder that its
+     * of an image of the same journey (its photos folders) that its
      * presentation/own-artwork.json lists (content:build checks both, and that a
      * city names backdropAssetId or backdropImagePath, not both). Shown as it is.
      */

@@ -1,6 +1,6 @@
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { journeyDirectory } from "./content-layout";
+import { isServedJourneyFile, journeyDirectory } from "./content-layout";
 import {
   describeSampleLeftovers, journeyFolderFiles, readSampleJourney, SAMPLE_SETTINGS, sampleLeftovers, sampleMarks, SAMPLE_SOURCE_URL,
 } from "./sample-journey";
@@ -23,17 +23,17 @@ describe("sample leftovers", () => {
   it("finds every kind in the sample itself, and nothing in the repository's journeys", () => {
     const kinds = new Set(sampleLeftovers(sample.files).map((leftover) => leftover.kind));
     expect([...kinds].sort()).toEqual(["image", "source", "text"]);
-    expect(sampleMarks().imageHashes.size).toBe([...sample.files.keys()].filter((file) => file.startsWith("public/")).length);
+    expect(sampleMarks().imageHashes.size).toBe([...sample.files.keys()].filter(isServedJourneyFile).length);
     for (const id of ["milano", "golden_triangle", "uzbekistan", "luang_prabang"])
       expect(sampleLeftovers(journeyFolderFiles(journeyDirectory(path.resolve("."), id))), id).toEqual([]);
   });
 
   it("counts example.com sources, sample images and whole sample texts per file", () => {
-    const image = sample.files.get("public/assets/tourism/sample_trip/mihon_market.png")!;
+    const image = sample.files.get("cities/mihon/photos/tourism/sample_trip/mihon_market.png")!;
     expect(sampleLeftovers(files({
       [KYOTO_DATA]: json({ quizzes: [{ sources: [{ url: SAMPLE_SOURCE_URL }, { url: "https://www.example.com/other" }, { url: "https://example.com.evil.jp/" }] }] }),
-      "public/assets/tourism/kyoto/market.png": image,
-      "public/assets/tourism/kyoto/new.png": Buffer.concat([image, Buffer.from([0])]),
+      "cities/kyoto/photos/tourism/kyoto/market.png": image,
+      "photos/tourism/kyoto/new.png": Buffer.concat([image, Buffer.from([0])]),
       "cities/kyoto/kyoto_guide.ink": `// ${sampleLine}\n${sampleLine}\n  ${sampleLine}\n止まってるんだ。\n`,
       "journey.data.json": json({ catalogs: { "romance/presentation.json": { backgrounds: { a: { nameJa: "見本の宿", captionJa: "時計塔の広場" } } } } }),
       "CHECKLIST.md": sampleLine,
@@ -41,9 +41,9 @@ describe("sample leftovers", () => {
       { file: KYOTO_DATA, kind: "source", count: 2 },
       // The rules in `//` comments may stay; whole lines only.
       { file: "cities/kyoto/kyoto_guide.ink", kind: "text", count: 2 },
+      { file: "cities/kyoto/photos/tourism/kyoto/market.png", kind: "image", count: 1 },
       // 見本 marks the sample's names; a short unmarked name (時計塔の広場) may be real.
       { file: "journey.data.json", kind: "text", count: 1 },
-      { file: "public/assets/tourism/kyoto/market.png", kind: "image", count: 1 },
     ]);
   });
 
@@ -86,13 +86,13 @@ describe("sample leftovers", () => {
 
   it("describes the leftovers in one line per kind, with the files inside the journey folder", () => {
     expect(describeSampleLeftovers("journeys/kyoto_trip/content", [
-      { file: "public/assets/tourism/kyoto_trip/tower.png", kind: "image", count: 1 },
+      { file: "photos/tourism/kyoto_trip/tower.png", kind: "image", count: 1 },
       { file: KYOTO_DATA, kind: "source", count: 3 },
       { file: KYOTO_DATA, kind: "text", count: 32 },
       { file: "journey.data.json", kind: "source", count: 6 },
     ])).toEqual([
       `見本の出典（example.com）が残っています（2ファイル・計9件）: journeys/kyoto_trip/content/ の ${KYOTO_DATA}（3）、journey.data.json（6）`,
-      "見本の画像のままです（1ファイル）: journeys/kyoto_trip/content/ の public/assets/tourism/kyoto_trip/tower.png",
+      "見本の画像のままです（1ファイル）: journeys/kyoto_trip/content/ の photos/tourism/kyoto_trip/tower.png",
       `見本の文章が残っています（1ファイル・計32か所）: journeys/kyoto_trip/content/ の ${KYOTO_DATA}（32）`,
     ]);
   });

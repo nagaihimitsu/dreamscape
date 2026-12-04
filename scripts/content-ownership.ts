@@ -1,5 +1,5 @@
 import path from "node:path";
-import { catalogPartOf, displayPath, type ContentLayer, type ContentSources } from "./content-sources";
+import { catalogPartOf, displayPath, servingJourney, type ContentLayer, type ContentSources } from "./content-sources";
 import { CORE_LAYER_KINDS, type MergedKind } from "./content-layout";
 import { localIssuePath } from "./catalog-merge";
 import { servedFile } from "./public-assets";
@@ -365,9 +365,8 @@ export function checkContentOwnership(sources: ContentSources): void {
     for (const event of list(travel.events))
       checkReferences(city.file, `travel.events["${String(event.id)}"]`, [...fields(event, "city", ["cityId"]), ref(EVENT, "id", event.id)]);
   }
-  // Images are served from the data's own journey public/ folder or the root public/ (core data: the root one only).
-  const servedOwner = (file: string) =>
-    sources.layers.find((layer) => layer.type === "journey" && file.startsWith(path.join(layer.directory, "public") + path.sep));
+  // Images are served from the data's own journey (its photos folders) or the root public/ (core data: the root one only).
+  const servedOwner = (file: string) => servingJourney(sources, file);
   for (const image of imageReferences(sources)) {
     const served = servedFile(sources.publicFiles, image.path);
     const owner = served && servedOwner(served);
@@ -375,7 +374,7 @@ export function checkContentOwnership(sources: ContentSources): void {
     if (!owner || owner.id === layer.id) continue;
     const scope = layer.type === "core"
       ? "the core layer may only use images of the root public/ folder"
-      : "a journey folder may only use images of its own public/ folder and the root public/ folder";
+      : "a journey folder may only use its own images (its photos folders) and those of the root public/ folder";
     errors.push(`Reference to another layer: ${show(image.file)}${image.label ? ` ${image.label}` : ""} ${image.field} "${image.path}" ` +
       `is the image of ${show(served)}; ${scope}.`);
   }

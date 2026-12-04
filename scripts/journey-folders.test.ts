@@ -27,7 +27,7 @@ import { shopCatalogSchema } from "../src/content/shop";
 import { travelCatalogSchema, travelSettingsSchema } from "../src/content/travel-schemas";
 import { GENERATED_PUBLIC_DIRECTORY, JOURNEY_DATA_FILE, journeyDirectory, MIRROR_DIRECTORY, SAMPLE_JOURNEY_DIRECTORY, SAMPLE_JOURNEY_ID, type CatalogKind } from "./content-layout";
 import { buildContent } from "./content-pipeline";
-import { journeyCatalogOf, listFiles, loadContentSources, readJourneyManifests, isBlocksOnly } from "./content-sources";
+import { journeyCatalogOf, listFiles, loadContentSources, readJourneyManifests, isBlocksOnly, servedFolders } from "./content-sources";
 
 // Acceptance tests of the journey-folder layout: a journey's content is the
 // content/ folder of its folder journeys/<journeyId>/, so adding, renaming or removing a folder is all it takes
@@ -97,13 +97,14 @@ function parseMirror(): string[] {
   return cityIds;
 }
 
-/** Every image of a journey folder's public/ is (or is no longer) served from the assembled folder. */
+/** Every served file of a journey folder (its public/ and photos folders) is (or is no longer) served from the assembled folder. */
 function expectAssembledImages(journeyFolder: string, served = true) {
-  const files = listFiles(path.join(journeyFolder, "public"));
+  const files = servedFolders(root, [{ id: "journey", type: "journey", directory: journeyFolder }]).slice(1)
+    .flatMap(({ directory, prefix }) => listFiles(directory).map((relative) => [prefix + relative, path.join(directory, relative)] as const));
   expect(files.length).toBeGreaterThan(0);
-  for (const relative of files) {
-    const target = path.join(root, GENERATED_PUBLIC_DIRECTORY, relative);
-    if (served) expect(statSync(target).size).toBe(statSync(path.join(journeyFolder, "public", relative)).size);
+  for (const [assetPath, file] of files) {
+    const target = path.join(root, GENERATED_PUBLIC_DIRECTORY, assetPath);
+    if (served) expect(statSync(target).size).toBe(statSync(file).size);
     else expect(existsSync(target)).toBe(false);
   }
 }

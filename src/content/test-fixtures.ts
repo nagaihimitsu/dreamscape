@@ -2,7 +2,7 @@ import { copyFile, cp, mkdir, readFile, readdir, rm, symlink, writeFile } from "
 import path from "node:path";
 import { ownArtworkCatalogSchema, type OwnArtworkCatalog } from "./own-artwork-schema";
 import { CONTENT_DIRECTORY, JOURNEY_DATA_FILE, journeyDirectory, type MergedKind } from "../../scripts/content-layout";
-import { journeyFolderIds, loadContentSources, publicRoots, storyFile } from "../../scripts/content-sources";
+import { journeyFolderIds, loadContentSources, servedFolders, storyFile } from "../../scripts/content-sources";
 import { OWN_ARTWORK_KIND } from "../../scripts/image-rights";
 import { copyVoiceRecords } from "../../scripts/voice-records";
 import { quizBlockLines, type BlockQuestion } from "../../scripts/quiz-blocks";
@@ -12,8 +12,8 @@ import { knotOf, storyFileOf } from "./story-address";
  * Build an isolated fixture for tests of content.
  * Image-specific tests can register their own images in this fixture.
  *
- * The images of the journeys (`journeys/<journeyId>/content/public/`, most of
- * the repository's size) and of the characters (`public/assets/characters/`)
+ * The served files of the journeys (`journeys/<journeyId>/content/public/` and
+ * the photos folders `photos/`, `cities/<city>/photos/`, most of the repository's size) and of the characters (`public/assets/characters/`)
  * are not copied: their folders are real, but each file
  * is a symbolic link to the repository's file (a copy where links cannot be
  * made, see linkFiles). A test may add or remove files
@@ -28,7 +28,7 @@ import { knotOf, storyFileOf } from "./story-address";
 export async function prepareContentFixture(fixture: string): Promise<void> {
   const root = path.resolve(".");
   const characterAssets = path.join(root, "public/assets/characters");
-  const journeyImages = new Set(publicRoots(root).filter((directory) => directory !== path.join(root, "public")));
+  const journeyImages = new Set(servedFolders(root).map((folder) => folder.directory).filter((directory) => directory !== path.join(root, "public")));
   // The shared content and each journey's content layer (journeys/<journeyId>/content/; not its drafts, tools or tests).
   const layers = [path.join(root, "content"), ...journeyFolderIds(root).map((journeyId) => journeyDirectory(root, journeyId))];
   for (const layer of layers)
@@ -50,7 +50,7 @@ export async function prepareContentFixture(fixture: string): Promise<void> {
  * accepts a served image only when it is a credited tourism image or listed in
  * the own-artwork file of the layer that serves it. `layerDirectory` is the
  * layer's folder relative to the fixture (`content` for the root public/,
- * `journeys/<journeyId>/content` for that journey's public/); its file is
+ * `journeys/<journeyId>/content` for that journey's photos); its file is
  * created when the layer has none.
  */
 export async function registerOwnArtwork(fixture: string, layerDirectory: string, paths: readonly string[]): Promise<void> {

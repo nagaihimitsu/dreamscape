@@ -302,7 +302,7 @@ SNS の写真は、出会った人が携帯で撮った日常の写真です。�
 
 見本の絵と並べて見ます。
 
-- 見本の絵：立ち絵（5.2）と、`journeys/golden_triangle/content/public/assets/album/` の `gt_album_d054.webp`・`gt_album_j056.webp`（02。ヒロイン1人）、`gt_album_d123.webp`（05。2人）、`gt_album_a091.webp`（05。ヒロイン・クオッカ・ほかの人）。
+- 見本の絵：立ち絵（5.2）と、`journeys/golden_triangle/content/cities/<都市>/photos/album/` の `gt_album_d054.webp`・`gt_album_j056.webp`（02。ヒロイン1人）、`gt_album_d123.webp`（05。2人）、`gt_album_a091.webp`（05。ヒロイン・クオッカ・ほかの人）。
 
 **画風（全件）**
 

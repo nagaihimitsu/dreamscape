@@ -12,7 +12,8 @@
 | 台本（場所のファイル・差し込みの場面・ツアー・SNS の投稿） | `journeys/golden_triangle/content/cities/<都市>/`（SNS の投稿は `cities/<都市>/posts.ink`） |
 | クイズ・都市・地図と移動・観光・デート・場面・店・ツアー | `journeys/golden_triangle/content/` の各フォルダ |
 | 英語版 | `journeys/golden_triangle/content/en/` |
-| 画像・声・動画（配信するもの） | `journeys/golden_triangle/content/public/assets/` |
+| 画像（配信するもの） | `journeys/golden_triangle/content/photos/`（立ち絵・用語の写真など）と `cities/<都市>/photos/`（その都市の写真・絵） |
+| 声・音楽・動画（配信するもの） | `journeys/golden_triangle/content/public/assets/` |
 
 場面・クイズ・デートの数は [JOURNEY_AUTHORING](../../../authoring/JOURNEY_AUTHORING.md) の冒頭、書き方は [制作の手引き](../../../authoring/CONTENT_GUIDE.md)、ヒロインは [キャラクターバイブル](../../../docs/09_HEROINE_CHARACTER_BIBLE.md)。
 
@@ -25,7 +26,7 @@
 | [voice/](voice/README.md) | 声の依頼の控え（日付ごと）・配役（`cast.json`）・届いた声の文（`recorded.json`）。`voice:script`・`voice:changes` と `content:build` が読む |
 | [art-requests/](art-requests/README.md) | 絵の依頼書と、届いた絵をゲームに入れた記録 |
 | [album-photos/](album-photos/README.md) | アルバムの絵（Krea 2）のプロンプトと点検の記録 |
-| [characters/](characters/) | 人物の立ち絵の元の PNG（配信するのは `public/assets/characters/` の軽い版） |
+| [characters/](characters/) | 人物の立ち絵の元の PNG（配信するのは `content/photos/characters/` の軽い版） |
 | [backdrops/](backdrops/README.md) | 街歩きの背景の元の絵 |
 | [movies/opening/](movies/opening/README.md) | オープニングムービーを作る元のファイル |
 | [drafts/OBSERVATIONS.md](drafts/OBSERVATIONS.md) | 観察カードの資料（`observation-cards.json`）。インド編の本番では観察をなくしたが、`journey:scaffold` が入力に読む |

@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 // The album's illustrations (2026-11-11 user decision): artwork the author makes for Dreamscape, one file each at a
-// journey's `public/assets/album/<ID>.<webp|png|jpg|jpeg>`, served at `assets/album/<file>`. The file name without its
+// journey's `photos/album/<ID>.<webp|png|jpg|jpeg>` (or its city's `cities/<city>/photos/album/`), served at `assets/album/<file>`. The file name without its
 // extension is the ID a line's `# photo:` and `# recall:` name. Nothing registers them, and no source, licence or credit
 // is asked for or shown. content:build checks and lists them (scripts/album-images.ts) into
 // src/content/generated/album-images.json (for the tools and the tests) and into each journey's part, which src/content/index.ts reads.
