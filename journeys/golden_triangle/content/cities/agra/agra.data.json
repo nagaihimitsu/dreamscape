@@ -10368,5 +10368,1465 @@
         "claimJa": "ミフマーン・ハーナはモスクとの釣り合いを取るためだけに複製として造られ、本来はムムターズの命日に訪れる客を泊めるためのものだった。"
       }
     ]
+  },
+  "catalogs": {
+    "battles/catalog.json": {
+      "schemaVersion": 1,
+      "battles": [
+        {
+          "id": "gt_agra_main_taj_mahal_battle",
+          "titleJa": "ベンチの番",
+          "descriptionJa": "タージ・マハルの名物ベンチで、求婚の段取りのために「恋人のふり」で場所を取らされる。",
+          "landmarkId": "agra_taj_mahal",
+          "enemyNameJa": "ニキル",
+          "enemyTitleJa": "三十枚のスライドで求婚する銀行員",
+          "enemyDescriptionJa": "ラクナウの銀行員。三か月前から決めていた求婚の手順を、三十枚のスライドにした。母親には見せたが、恋人本人には一枚も見せていない。",
+          "storyId": "places/gt_agra_taj_mahal.gt_agra_main_taj_mahal_battle",
+          "quizId": "gt_agra_main_taj_mahal_quiz",
+          "backgroundId": "gt_bg_agra_taj_mahal",
+          "portrait": "abstract"
+        },
+        {
+          "id": "gt_agra_main_agra_fort_battle",
+          "titleJa": "大佐の座り込み",
+          "descriptionJa": "アーグラ城の八角形の塔で、ツアーを拒んで座り込む退役大佐の「国際監視団」に任命される。",
+          "landmarkId": "agra_agra_fort",
+          "enemyNameJa": "ドゥッガル大佐",
+          "enemyTitleJa": "塔から動かない元陸軍大佐",
+          "enemyDescriptionJa": "退役した陸軍大佐。命令される側を四十年やってきた、と言う。抗議の理由は立派に語るが、本当の理由だけは口にしない。",
+          "storyId": "places/gt_agra_agra_fort.gt_agra_main_agra_fort_battle",
+          "quizId": "gt_agra_main_agra_fort_quiz",
+          "backgroundId": "gt_bg_agra_agra_fort",
+          "portrait": "abstract"
+        },
+        {
+          "id": "gt_agra_main_itimad_tomb_battle",
+          "titleJa": "署名をください",
+          "descriptionJa": "イティマード・ウッダウラ廟で「ベビー・タージ」と口にしたら、元教師に請願書への署名を迫られた。三つの主張のうち、一つだけ盛ってある。",
+          "landmarkId": "agra_itimad_tomb",
+          "enemyNameJa": "ヴィムラー先生",
+          "enemyTitleJa": "墓の名誉を回復したい元教師",
+          "enemyDescriptionJa": "ヒンディー語の教師を三十八年。この墓が「タージの赤ちゃん」と呼ばれることに怒っている。三年かけて集めた署名は、四十二人分。",
+          "storyId": "places/gt_agra_itimad_tomb.gt_agra_main_itimad_tomb_battle",
+          "quizId": "gt_agra_main_itimad_tomb_quiz",
+          "backgroundId": "gt_bg_agra_itimad_tomb",
+          "portrait": "abstract"
+        },
+        {
+          "id": "gt_agra_main_fatehpur_sikri_battle",
+          "titleJa": "橋の上の家",
+          "descriptionJa": "ファテープル・シークリーの大門の碑文を読んだ建設業者が、石段で崩れ落ちた。午後四時、彼の家の屋根を流すミキサー車が来る。",
+          "landmarkId": "agra_fatehpur_sikri",
+          "enemyNameJa": "ムケーシュ",
+          "enemyTitleJa": "自分の家だけ建てられない建設業者",
+          "enemyDescriptionJa": "人の家を三十年建ててきた。三年前から、息子夫婦と暮らすための自分の家を建てている。決断を他人に任せたがるのは、自分の現場だけだ。",
+          "storyId": "places/gt_agra_fatehpur_sikri.gt_agra_main_fatehpur_sikri_battle",
+          "quizId": "gt_agra_main_fatehpur_sikri_quiz",
+          "backgroundId": "gt_bg_agra_fatehpur_sikri",
+          "portrait": "abstract"
+        },
+        {
+          "id": "gt_agra_finale_battle",
+          "titleJa": "一番いい話",
+          "descriptionJa": "タージ・マハルで、名物ガイドに「日本の新婚さん」として観客に紹介される。泣ける伝説を崩すたび、本当の話で泣かせてみろと迫られる。",
+          "landmarkId": null,
+          "scope": "city_finale",
+          "cityId": "agra",
+          "enemyNameJa": "アンワル",
+          "enemyTitleJa": "アーグラで一番泣かせるガイド",
+          "enemyDescriptionJa": "四十年、タージの物語を語ってきた。本当のことは人を泣かせない、が持論。宿の支配人の叔父で、町じゅうのガイドに顔が利く。",
+          "storyId": "places/gt_agra_taj_mahal.gt_agra_finale_battle",
+          "quizId": "gt_agra_finale_quiz",
+          "backgroundId": "gt_bg_agra_taj_mahal",
+          "portrait": "abstract",
+          "format": "C",
+          "reasoning": {
+            "kind": "connection",
+            "roundIndex": 1,
+            "caseClueIds": [
+              "gt_agra_clue_tavernier_tomb",
+              "gt_agra_clue_moonlight_garden_dig",
+              "gt_agra_clue_twenty_thousand",
+              "gt_agra_clue_garden_marble"
+            ],
+            "correctClueIds": [
+              "gt_agra_clue_tavernier_tomb",
+              "gt_agra_clue_moonlight_garden_dig"
+            ]
+          }
+        }
+      ]
+    },
+    "encounters/catalog.json": {
+      "schemaVersion": 1,
+      "items": [
+        {
+          "id": "gt_agra_anwar_petha",
+          "cityId": "agra",
+          "nameJa": "ペーター",
+          "descriptionJa": "アンワルの詫びの印の砂糖漬け。",
+          "iconPath": "assets/items/gt_agra_anwar_petha.webp"
+        }
+      ]
+    },
+    "learning/local-words.json": {
+      "schemaVersion": 1,
+      "words": [
+        {
+          "id": "gt_agra_word_haan",
+          "cityId": "agra",
+          "mentionsJa": [],
+          "word": "हाँ",
+          "reading": "ハーン",
+          "meaningJa": "はい",
+          "sources": [
+            {
+              "publisher": "Digital South Asia Library（シカゴ大学）",
+              "title": "R. S. McGregor, The Oxford Hindi-English Dictionary（हाँ、p. 1066）",
+              "url": "https://dsal.uchicago.edu/cgi-bin/app/mcgregor_query.py?qs=%E0%A4%B9%E0%A4%BE%E0%A4%81&searchhws=yes",
+              "checkedAt": "2026-11-12",
+              "claimType": "documented_fact",
+              "claimJa": "हाँ（hāṁ）の項：間投詞「はい」。"
+            }
+          ]
+        },
+        {
+          "id": "gt_agra_word_bahu",
+          "cityId": "agra",
+          "word": "बहू",
+          "reading": "バフー",
+          "meaningJa": "息子の妻（嫁）、花嫁",
+          "sources": [
+            {
+              "publisher": "Digital South Asia Library（シカゴ大学）",
+              "title": "R. S. McGregor, The Oxford Hindi-English Dictionary（बहू、p. 717）",
+              "url": "https://dsal.uchicago.edu/cgi-bin/app/mcgregor_query.py?qs=%E0%A4%AC%E0%A4%B9%E0%A5%82&searchhws=yes",
+              "checkedAt": "2026-11-12",
+              "claimType": "documented_fact",
+              "claimJa": "बहू（bahū）の項：「息子の妻」「若い妻、花嫁」。"
+            }
+          ]
+        },
+        {
+          "id": "gt_agra_word_petha",
+          "cityId": "agra",
+          "word": "पेठा",
+          "reading": "ペーター",
+          "meaningJa": "冬瓜（とうがん）。その砂糖漬けの菓子",
+          "sources": [
+            {
+              "publisher": "Digital South Asia Library（シカゴ大学）",
+              "title": "R. S. McGregor, The Oxford Hindi-English Dictionary（पेठा、p. 644）",
+              "url": "https://dsal.uchicago.edu/cgi-bin/app/mcgregor_query.py?qs=%E0%A4%AA%E0%A5%87%E0%A4%A0%E0%A4%BE&searchhws=yes",
+              "checkedAt": "2026-11-12",
+              "claimType": "documented_fact",
+              "claimJa": "पेठा（peṭhā）の項：「トウガン（Benincasa cerifera）」「砂糖漬けにしたペーターの切り身」。"
+            }
+          ]
+        }
+      ]
+    },
+    "progression/journey.json": {
+      "schemaVersion": 1,
+      "episodes": [
+        {
+          "id": "gt_agra_main_taj_mahal",
+          "kind": "episode",
+          "cityId": "agra",
+          "landmarkId": "agra_taj_mahal",
+          "requiredEpisodeIds": [],
+          "battleId": "gt_agra_main_taj_mahal_battle",
+          "titleJa": "ベンチの番",
+          "descriptionJa": "タージ・マハルの名物ベンチで、求婚の場所取りを頼まれる。",
+          "clearTitleJa": "指輪は、また今度",
+          "clearDescriptionJa": "恋人が嫌だったのはタージではなく、一度も聞かれなかったこと。指輪は出てこなかった。名物のベンチに座ったのは、ふりの恋人の二人だけ。"
+        },
+        {
+          "id": "gt_agra_main_agra_fort",
+          "kind": "episode",
+          "cityId": "agra",
+          "landmarkId": "agra_agra_fort",
+          "requiredEpisodeIds": [],
+          "battleId": "gt_agra_main_agra_fort_battle",
+          "titleJa": "大佐の座り込み",
+          "descriptionJa": "アーグラ城の塔で、座り込む退役大佐の国際監視団に任命される。",
+          "clearTitleJa": "最前列の解説係",
+          "clearDescriptionJa": "座り込みの本当の理由は、言えない車酔い。大佐は見栄を守ったまま、最前列で窓の外の解説を引き受けた。"
+        },
+        {
+          "id": "gt_agra_main_itimad_tomb",
+          "kind": "episode",
+          "cityId": "agra",
+          "landmarkId": "agra_itimad_tomb",
+          "requiredEpisodeIds": [],
+          "battleId": "gt_agra_main_itimad_tomb_battle",
+          "titleJa": "署名をください",
+          "descriptionJa": "「ベビー・タージ」と言ったせいで、元教師に請願書への署名を迫られる。",
+          "clearTitleJa": "自分の一文で署名する",
+          "clearDescriptionJa": "盛られた一行には署名しなかった。代わりに書いた短い一文が、請願書の一番上に留められた。"
+        },
+        {
+          "id": "gt_agra_main_fatehpur_sikri",
+          "kind": "episode",
+          "cityId": "agra",
+          "landmarkId": "agra_fatehpur_sikri",
+          "requiredEpisodeIds": [],
+          "battleId": "gt_agra_main_fatehpur_sikri_battle",
+          "titleJa": "橋の上の家",
+          "descriptionJa": "大門の碑文を読んで崩れ落ちた建設業者に、人生の決断を迫られる。",
+          "clearTitleJa": "決めてくれなかった人",
+          "clearDescriptionJa": "代わりに決めなかったことに、お礼を言われた。四時のミキサー車は予定どおり。二階の奥に、本を読む部屋が増える。"
+        },
+        {
+          "id": "gt_agra_finale",
+          "kind": "city_finale",
+          "cityId": "agra",
+          "landmarkId": null,
+          "requiredEpisodeIds": [
+            "gt_agra_main_taj_mahal",
+            "gt_agra_main_agra_fort",
+            "gt_agra_main_itimad_tomb",
+            "gt_agra_main_fatehpur_sikri"
+          ],
+          "epilogueStoryId": "places/gt_agra_hotel_hub.gt_agra_epilogue",
+          "battleId": "gt_agra_finale_battle",
+          "titleJa": "一番いい話",
+          "descriptionJa": "名物ガイドに「新婚さん」として観客に紹介される。泣ける伝説の出どころを、古い記録とこの岸の土で確かめる推理クイズ。",
+          "clearTitleJa": "手を受け継いだ人の話",
+          "clearDescriptionJa": "新婚ではないと、人前で言えた。ガイドは明日も古い伝説を話す。ただ、終わりに書家の名前と、南門の外の町の話を足すという。"
+        }
+      ]
+    },
+    "progression/story.json": {
+      "schemaVersion": 1,
+      "people": [
+        {
+          "id": "gt_tanvi",
+          "cityId": "agra",
+          "nameJa": "タンヴィ",
+          "titleJa": "ニキルの恋人",
+          "characterId": "gt_tanvi",
+          "sns": {
+            "introJa": [
+              "建物なら、タージが世界一。",
+              "伝記は、寝る前に一冊ずつ。"
+            ]
+          }
+        },
+        {
+          "id": "gt_nikhil",
+          "cityId": "agra",
+          "nameJa": "ニキル",
+          "callJa": "青年",
+          "characterId": "gt_nikhil",
+          "sns": {
+            "introJa": [
+              "ラクナウで、銀行員。",
+              "段取りは、スライドで組む。",
+              "汗かきです。"
+            ]
+          }
+        },
+        {
+          "id": "gt_riya",
+          "cityId": "agra",
+          "nameJa": "リヤ",
+          "titleJa": "ツアーの添乗員",
+          "characterId": "gt_riya",
+          "sns": {
+            "introJa": [
+              "旗を振る仕事。",
+              "携帯は、いつも二台。",
+              "バスは、定刻に出したい。"
+            ]
+          }
+        },
+        {
+          "id": "gt_agra_fort_old_man",
+          "cityId": "agra",
+          "nameJa": "ドゥッガル",
+          "callJa": "老人",
+          "titleJa": "塔から動かない元陸軍大佐",
+          "characterId": "gt_duggal",
+          "sns": {
+            "introJa": [
+              "退役陸軍大佐。",
+              "鳥打ち帽は、四十年もの。",
+              "座る場所には、こだわる。"
+            ]
+          }
+        },
+        {
+          "id": "gt_agra_finale_student",
+          "cityId": "agra",
+          "nameJa": "青年",
+          "characterId": "gt_agra_finale_student",
+          "sns": {
+            "introJa": [
+              "調べるのは、速い方。",
+              "ツアーは、学割で参加。"
+            ]
+          }
+        },
+        {
+          "id": "gt_jagdeep",
+          "cityId": "agra",
+          "nameJa": "ジャグディープ",
+          "callJa": "男",
+          "titleJa": "結婚前の二人を撮る写真家",
+          "characterId": "gt_jagdeep",
+          "sns": {
+            "introJa": [
+              "結婚前の二人を撮ってます。",
+              "反射板が相棒。",
+              "遅刻には、もう慣れた。"
+            ]
+          }
+        },
+        {
+          "id": "gt_agra_chini_bride",
+          "cityId": "agra",
+          "nameJa": "花嫁になる人",
+          "characterId": "gt_agra_chini_bride",
+          "sns": {
+            "introJa": [
+              "プネーから。式は半年後。",
+              "背景は、自分たちで選ぶ。"
+            ]
+          }
+        },
+        {
+          "id": "gt_gurmeet",
+          "cityId": "agra",
+          "nameJa": "グルミート",
+          "titleJa": "ハルバンスの息子",
+          "characterId": "gt_gurmeet",
+          "sns": {
+            "introJa": [
+              "カナダのブランプトンから。",
+              "トラックの会社をやってます。",
+              "鼻と肩幅は、親父ゆずり。"
+            ]
+          }
+        },
+        {
+          "id": "gt_anwar",
+          "cityId": "agra",
+          "nameJa": "アンワル",
+          "characterId": "gt_anwar",
+          "sns": {
+            "introJa": [
+              "アーグラ一のガイド（甥いわく）。",
+              "ガイドして、四十年。",
+              "泣かない客は、帰さない。"
+            ]
+          }
+        },
+        {
+          "id": "gt_samir",
+          "cityId": "agra",
+          "nameJa": "サミール",
+          "titleJa": "宿の若い支配人",
+          "characterId": "gt_samir",
+          "sns": {
+            "introJa": [
+              "南門近くの宿の、支配人です。",
+              "白鳥のタオル、折れます。",
+              "叔父は、アーグラ一のガイド。"
+            ]
+          }
+        },
+        {
+          "id": "gt_vimla",
+          "cityId": "agra",
+          "nameJa": "ヴィムラー",
+          "callJa": "女性",
+          "characterId": "gt_vimla",
+          "sns": {
+            "introJa": [
+              "ヒンディー語の教師を、三十八年。",
+              "ある墓の名誉回復をしています。",
+              "発音には、うるさいです。"
+            ]
+          }
+        },
+        {
+          "id": "gt_agra_fatehpur_man",
+          "cityId": "agra",
+          "nameJa": "ムケーシュ",
+          "callJa": "男",
+          "titleJa": "自分の家だけ建てられない建設業者",
+          "characterId": "gt_mukesh",
+          "sns": {
+            "introJa": [
+              "建設業、三十年。",
+              "人の家は、たくさん建てた。",
+              "自分の家は、ただいま建設中。"
+            ]
+          }
+        },
+        {
+          "id": "gt_agra_mariam_father",
+          "cityId": "agra",
+          "nameJa": "父親",
+          "characterId": "gt_agra_mariam_father",
+          "sns": {
+            "introJa": [
+              "家族でピクニック中。",
+              "歴史は、映画で覚えた派。"
+            ]
+          }
+        },
+        {
+          "id": "gt_agra_mariam_daughter",
+          "cityId": "agra",
+          "nameJa": "娘",
+          "characterId": "gt_agra_mariam_daughter",
+          "sns": {
+            "introJa": [
+              "パパの説明を、訂正する係。",
+              "根拠は、携帯に。"
+            ]
+          }
+        },
+        {
+          "id": "gt_sonia",
+          "cityId": "agra",
+          "nameJa": "ソニア",
+          "callJa": "女の子",
+          "titleJa": "空き地のキャプテン",
+          "characterId": "gt_sonia",
+          "sns": {
+            "introJa": [
+              "空き地のキャプテン、十二歳。",
+              "目標は、州のチーム。",
+              "本物のバット、貯金中。"
+            ]
+          }
+        },
+        {
+          "id": "gt_agra_ram_bagh_tea_master",
+          "cityId": "agra",
+          "nameJa": "茶屋の主人",
+          "characterId": "gt_agra_ram_bagh_tea_master",
+          "sns": {
+            "introJa": [
+              "ラーム・バーグの向かいの茶屋。",
+              "噂は、麺より早く茹で上がる。"
+            ]
+          }
+        },
+        {
+          "id": "gt_vinod",
+          "cityId": "agra",
+          "nameJa": "ヴィノード",
+          "titleJa": "ツアーの運転手",
+          "characterId": "gt_vinod",
+          "sns": {
+            "introJa": [
+              "運転手。ガイドではありません。",
+              "白い車で、シークリーまで。",
+              "字は、娘の方がきれい。"
+            ]
+          }
+        },
+        {
+          "id": "gt_vinod_mother",
+          "cityId": "agra",
+          "nameJa": "ヴィノードの母",
+          "characterId": "gt_vinod_mother",
+          "descriptionJa": "シークリーの下の町に住む、ヴィノードの母。息子の車のバックミラーに下げるレモンと青唐辛子を、戸口で糸に通していた。"
+        },
+        {
+          "id": "gt_rukhsana",
+          "cityId": "agra",
+          "nameJa": "ルクサーナ",
+          "characterId": "gt_rukhsana",
+          "titleJa": "シークリーのガイド",
+          "descriptionJa": "シークリーに住む、政府の許可を受けたガイド。サミールの叔父アンワルに仕事を仕込まれ、先生の決まりを書いた厚紙を、首の札の後ろに入れている。"
+        },
+        {
+          "id": "gt_padma",
+          "cityId": "agra",
+          "nameJa": "パドマ",
+          "characterId": "gt_padma",
+          "titleJa": "乗り合いの客",
+          "descriptionJa": "チェンナイから来た、結婚四十年目の旅人。夫のスンダルと、新婚旅行と同じ道を同じ順番で回っている。シークリーでなくした赤いサンダルの話を、四十年続けている。"
+        },
+        {
+          "id": "gt_sundar",
+          "cityId": "agra",
+          "nameJa": "スンダル",
+          "characterId": "gt_sundar",
+          "titleJa": "パドマの夫",
+          "descriptionJa": "パドマの夫。四十年前、シークリーで妻のサンダルをなくしたのではなく、妻が預けた場所を間違えたのだと、今も言い張っている。"
+        },
+        {
+          "id": "gt_agra_akbar_guard",
+          "cityId": "agra",
+          "nameJa": "番人",
+          "characterId": "gt_agra_akbar_guard",
+          "sns": {
+            "introJa": [
+              "シカンドラの番人。",
+              "猿とは、交渉で。"
+            ]
+          }
+        },
+        {
+          "id": "gt_agra_fort_tourist",
+          "cityId": "agra",
+          "nameJa": "ツアーの客",
+          "characterId": "gt_agra_fort_tourist",
+          "sns": {
+            "introJa": [
+              "ツアーで、アーグラ城。",
+              "聞いた話は、すぐ言いたい。"
+            ]
+          }
+        },
+        {
+          "id": "gt_rafiq",
+          "cityId": "agra",
+          "nameJa": "ラフィーク",
+          "titleJa": "金糸刺繍の職人",
+          "characterId": "gt_rafiq",
+          "descriptionJa": "路地の店先で、木の枠に張った布に金や銀の糸を刺す職人。何日かかったかは言えても、値段は言えない。値札は奥さんの字。"
+        }
+      ]
+    },
+    "romance/date_catalog.json": {
+      "schemaVersion": 1,
+      "dates": [
+        {
+          "id": "gt_agra_date_mehtab_bagh",
+          "kind": "normal",
+          "chapterId": "agra",
+          "titleJa": "塀を越えたらアウト",
+          "descriptionJa": "庭の塀の外の空き地で、村の子どもたちのクリケットに、一人足りないと呼ばれる。",
+          "clearTitleJa": "タージを背に、投げる方",
+          "clearDescriptionJa": "タージ・マハルの見える空き地で、村の子どもたちとクリケットをした。{heroine_name}は投げる方を選び、十二歳のキャプテンには、しっかり写真代を請求された。",
+          "minRomanceStage": 1,
+          "storyId": "places/gt_agra_mehtab_bagh.gt_agra_date_mehtab_bagh",
+          "destinationId": "agra_mehtab_bagh",
+          "rewardOnlyOnce": true,
+          "backgroundId": "gt_bg_agra_mehtab_bagh",
+          "minAffection": 0,
+          "repeatable": false,
+          "needsDeferred": false,
+          "choiceCount": 2,
+          "effectCount": 2,
+          "validationContexts": [
+            {
+              "romanceStage": 1,
+              "confessionReady": false
+            }
+          ],
+          "allowAfterEnding": true
+        },
+        {
+          "id": "gt_agra_date_akbar_tomb",
+          "kind": "normal",
+          "chapterId": "agra",
+          "titleJa": "猿との取引",
+          "descriptionJa": "ブラックバックのいる廟の庭で、猿に持ち物を盗まれる。字の読めなかった皇帝の墓の前で、案内のページを読み上げる係になる。",
+          "clearTitleJa": "鹿と猿が主人の庭",
+          "clearDescriptionJa": "皇帝の墓の庭で、猿に持ち物を狙われ、ブラックバックに見張られた。字の読めなかった皇帝の代わりに、案内のページを声に出して読んだ。",
+          "minRomanceStage": 1,
+          "storyId": "places/gt_agra_akbar_tomb.gt_agra_date_akbar_tomb",
+          "destinationId": "agra_akbar_tomb",
+          "rewardOnlyOnce": true,
+          "backgroundId": "gt_bg_agra_akbar_tomb",
+          "minAffection": 0,
+          "repeatable": false,
+          "needsDeferred": false,
+          "choiceCount": 2,
+          "effectCount": 2,
+          "validationContexts": [
+            {
+              "romanceStage": 1,
+              "confessionReady": false
+            }
+          ],
+          "allowAfterEnding": true
+        },
+        {
+          "id": "gt_agra_date_ram_bagh",
+          "kind": "normal",
+          "chapterId": "agra",
+          "titleJa": "皇帝の不満リスト",
+          "descriptionJa": "インドへの文句を書き残した初代皇帝の庭で、二人もインドの不満リストを作る。",
+          "clearTitleJa": "不満リストの裏側",
+          "clearDescriptionJa": "初代皇帝にならって、インドの不満リストを作った。裏返すと、帰ったら恋しくなるもののリストになっていた。",
+          "minRomanceStage": 1,
+          "storyId": "places/gt_agra_ram_bagh.gt_agra_date_ram_bagh",
+          "destinationId": "agra_ram_bagh",
+          "rewardOnlyOnce": true,
+          "backgroundId": "gt_bg_agra_ram_bagh",
+          "minAffection": 0,
+          "repeatable": false,
+          "needsDeferred": false,
+          "choiceCount": 2,
+          "effectCount": 2,
+          "validationContexts": [
+            {
+              "romanceStage": 1,
+              "confessionReady": false
+            }
+          ],
+          "allowAfterEnding": true
+        },
+        {
+          "id": "gt_agra_date_chini_rauza",
+          "kind": "normal",
+          "chapterId": "agra",
+          "titleJa": "代役の二人",
+          "descriptionJa": "遅れてくるカップルの代わりに、写真家の試し撮りの代役になる。膝をつくポーズまで。",
+          "clearTitleJa": "少しだけ残る色",
+          "clearDescriptionJa": "色のタイルが少しだけ残る墓廟で、写真家の試し撮りの代役を務めた。本物の二人の「ハーン（はい）」は、柱の陰まで聞こえた。",
+          "minRomanceStage": 1,
+          "storyId": "places/gt_agra_chini_rauza.gt_agra_date_chini_rauza",
+          "destinationId": "agra_chini_rauza",
+          "rewardOnlyOnce": true,
+          "backgroundId": "gt_bg_agra_chini_rauza",
+          "minAffection": 0,
+          "repeatable": false,
+          "needsDeferred": false,
+          "choiceCount": 2,
+          "effectCount": 2,
+          "validationContexts": [
+            {
+              "romanceStage": 1,
+              "confessionReady": false
+            }
+          ],
+          "allowAfterEnding": true
+        },
+        {
+          "id": "gt_agra_date_mariam_tomb",
+          "kind": "normal",
+          "chapterId": "agra",
+          "titleJa": "本当の名前",
+          "descriptionJa": "死んだ後に付いた名前で、今も呼ばれる妃の墓を歩く。",
+          "clearTitleJa": "呼び方の話",
+          "clearDescriptionJa": "死んだ後に付いた名前で呼ばれてきた妃の墓を歩いた。帰り道、二人がお互いをどう呼ぶかの話になった。",
+          "minRomanceStage": 1,
+          "storyId": "places/gt_agra_mariam_tomb.gt_agra_date_mariam_tomb",
+          "destinationId": "agra_mariam_tomb",
+          "rewardOnlyOnce": true,
+          "backgroundId": "gt_bg_agra_mariam_tomb",
+          "minAffection": 0,
+          "repeatable": false,
+          "needsDeferred": false,
+          "choiceCount": 2,
+          "effectCount": 2,
+          "validationContexts": [
+            {
+              "romanceStage": 1,
+              "confessionReady": false
+            }
+          ],
+          "allowAfterEnding": true
+        },
+        {
+          "id": "gt_agra_date_guru_ka_taal",
+          "kind": "normal",
+          "chapterId": "agra",
+          "titleJa": "寒い国へは、夏だけ",
+          "descriptionJa": "幹線道路沿いの古い貯水池で、カナダへ来いという息子と、行かないという父。二人のあいだで、彼女に伝言役が回ってくる。",
+          "clearTitleJa": "自分の口で",
+          "clearDescriptionJa": "古い貯水池のそばで、カナダへ来いという息子と、行かないという父に会った。{heroine_name}は伝言を運ばなかった。寒い国へは、夏だけなら行くらしい。",
+          "minRomanceStage": 1,
+          "storyId": "places/gt_agra_guru_ka_taal.gt_agra_date_guru_ka_taal",
+          "destinationId": "agra_guru_ka_taal",
+          "rewardOnlyOnce": true,
+          "backgroundId": "gt_bg_agra_guru_ka_taal",
+          "minAffection": 0,
+          "repeatable": false,
+          "needsDeferred": false,
+          "choiceCount": 2,
+          "effectCount": 2,
+          "validationContexts": [
+            {
+              "romanceStage": 1,
+              "confessionReady": false
+            }
+          ],
+          "allowAfterEnding": true
+        },
+        {
+          "id": "gt_agra_date_confession",
+          "kind": "confession",
+          "chapterId": "agra",
+          "titleJa": "屋上の、言いたいこと",
+          "descriptionJa": "アーグラの宿の屋上で、夜。言いかけている顔を、彼女は見逃さない。「先に、聞かせて」",
+          "minRomanceStage": 2,
+          "minAffection": 0,
+          "storyId": "places/gt_agra_hotel_hub_dates.gt_agra_date_confession",
+          "rewardOnlyOnce": true,
+          "backgroundId": "gt_bg_agra_hotel_rooftop_night",
+          "repeatable": false,
+          "needsDeferred": false,
+          "choiceCount": 1,
+          "effectCount": 1,
+          "validationContexts": [
+            {
+              "romanceStage": 2,
+              "confessionReady": false,
+              "confessionResult": "rejected"
+            },
+            {
+              "romanceStage": 2,
+              "confessionReady": false,
+              "confessionResult": "deferred"
+            },
+            {
+              "romanceStage": 3,
+              "confessionReady": true,
+              "confessionResult": "accepted"
+            },
+            {
+              "romanceStage": 3,
+              "confessionReady": false,
+              "confessionResult": "rejected"
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": false,
+              "confessionResult": "deferred"
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": true,
+              "confessionResult": "accepted"
+            }
+          ]
+        },
+        {
+          "id": "gt_agra_date_reassurance",
+          "kind": "reassurance",
+          "chapterId": "agra",
+          "titleJa": "チャイが冷めるまで",
+          "descriptionJa": "「待って」と言われた後の屋上。返事の話はしない。チャイが冷めるまで、いつもの、どうでもいい話をする。",
+          "minRomanceStage": 2,
+          "minAffection": 0,
+          "storyId": "places/gt_agra_hotel_hub_dates.gt_agra_date_reassurance",
+          "rewardOnlyOnce": true,
+          "backgroundId": "gt_bg_agra_hotel_rooftop_night",
+          "repeatable": false,
+          "needsDeferred": true,
+          "choiceCount": 1,
+          "effectCount": 1,
+          "validationContexts": [
+            {
+              "romanceStage": 1,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 2,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 3,
+              "confessionReady": false,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": true,
+              "endingReached": false
+            },
+            {
+              "romanceStage": 4,
+              "confessionReady": true,
+              "endingReached": true
+            }
+          ]
+        }
+      ]
+    },
+    "romance/date_destinations.json": {
+      "schemaVersion": 1,
+      "destinations": [
+        {
+          "id": "agra_mehtab_bagh",
+          "cityId": "agra",
+          "nameJa": "メヘターブ・バーグ",
+          "nameEn": "Mehtab Bagh",
+          "descriptionJa": "ヤムナー川をはさんでタージ・マハルの向かいにある庭園。",
+          "backgroundId": "gt_bg_agra_mehtab_bagh",
+          "facts": [
+            {
+              "publisher": "Agra District Government",
+              "title": "Mehtab Bagh",
+              "url": "https://agra.nic.in/tourist-place/mehtab-bagh/",
+              "checkedAt": "2026-11-03",
+              "claimType": "documented_fact",
+              "claimJa": "庭園はタージとヤムナー川を挟んで正面に対応する。"
+            }
+          ]
+        },
+        {
+          "id": "agra_akbar_tomb",
+          "cityId": "agra",
+          "nameJa": "アクバル廟",
+          "nameEn": "Akbar’s Tomb, Sikandra",
+          "descriptionJa": "皇帝アクバル自身が着工し、息子ジャハーンギールが完成させた墓廟。",
+          "backgroundId": "gt_bg_agra_akbar_tomb",
+          "facts": [
+            {
+              "publisher": "Agra District Government",
+              "title": "Akbar Tomb",
+              "url": "https://agra.nic.in/tourist-place/akbars-tomb-sikandra/",
+              "checkedAt": "2026-11-03",
+              "claimType": "documented_fact",
+              "claimJa": "アクバルが墓の建設を始め、息子ジャハーンギールが完成させた。"
+            },
+            {
+              "publisher": "District Agra",
+              "title": "Akbar's Tomb",
+              "url": "https://agra.nic.in/tourist-place/akbars-tomb/",
+              "checkedAt": "2026-11-08",
+              "claimType": "documented_fact",
+              "claimJa": "アクバル廟の庭では、ブラックバックが草を食む。"
+            },
+            {
+              "publisher": "Daily Times",
+              "title": "How Akbar came to love books despite never learning to read",
+              "url": "https://dailytimes.com.pk/377146/how-akbar-came-to-love-books-despite-never-learning-to-read/",
+              "checkedAt": "2026-11-16",
+              "claimType": "documented_fact",
+              "claimJa": "アクバルは文字を読めなかったと伝えられ、本を人に読み上げさせ、写本を集めた。記事によれば、『アーイーニ・アクバリー』に、毎晩本を読み上げさせたとある（原典は開いていない）。"
+            },
+            {
+              "publisher": "The Tribune",
+              "title": "Treasures from the past (B.N. Goswamy, 2024)",
+              "url": "https://www.tribuneindia.com/news/uncategorized/treasures-from-the-past/",
+              "checkedAt": "2026-11-16",
+              "claimType": "documented_fact",
+              "claimJa": "アクバルは自分では読み書きができなかった。記事はアブル・ファズルの文として、経験のある者が毎日本を持ってきて読み上げ、アクバルは初めから終わりまで聞いた、と引く（出典の書名は記事になく、原典は開いていない）。"
+            },
+            {
+              "publisher": "The Tribune",
+              "title": "Doing business with smart simians",
+              "url": "https://www.tribuneindia.com/news/musings/doing-business-with-smart-simians-564927",
+              "checkedAt": "2026-11-08",
+              "claimType": "documented_fact",
+              "claimJa": "ヴリンダーヴァンの猿は、眼鏡を盗んで果物の飲み物と交換することで知られる。"
+            },
+            {
+              "publisher": "The Better India",
+              "title": "This Indian Town Has Been Bottling the Scent of Rain for Thousands of Years",
+              "url": "https://thebetterindia.com/59606/scent-rain-mitti-attar-kannauj",
+              "checkedAt": "2026-11-08",
+              "claimType": "documented_fact",
+              "claimJa": "ミッティの香油は、焼いた土の匂いを閉じこめた、雨の匂いの香油。"
+            }
+          ]
+        },
+        {
+          "id": "agra_ram_bagh",
+          "cityId": "agra",
+          "nameJa": "ラーム・バーグ",
+          "nameEn": "Ram Bagh",
+          "descriptionJa": "バーブル期に造営された、インドに残る初期ムガル庭園の一つ。",
+          "backgroundId": "gt_bg_agra_ram_bagh",
+          "facts": [
+            {
+              "publisher": "Agra District Government",
+              "title": "Ram Bagh",
+              "url": "https://agra.nic.in/tourist-place/ram-bagh-bagh-i-gul-afshan/",
+              "checkedAt": "2026-11-03",
+              "claimType": "documented_fact",
+              "claimJa": "バーブルが1528年頃に造営した早期のムガル式庭園。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Aram Bagh, Agra",
+              "url": "https://en.wikipedia.org/wiki/Aram_Bagh,_Agra",
+              "checkedAt": "2026-11-08",
+              "claimType": "documented_fact",
+              "claimJa": "ラーム・バーグは最古のムガル庭園の一つで、バーブルが造らせたと伝えられる。"
+            },
+            {
+              "publisher": "Scroll.in",
+              "title": "Babur in India: An emperor who loved the monsoon breeze but wasn't impressed by the melons or grapes",
+              "url": "https://scroll.in/article/943126/babur-in-india-an-emperor-who-loved-the-monsoon-breezes-but-wasnt-impressed-by-the-melons-or-grap",
+              "checkedAt": "2026-11-08",
+              "claimType": "documented_fact",
+              "claimJa": "バーブルは自伝に、この国にないもの（良い馬・肉・ぶどう・メロン・氷・パン・風呂・学校・ろうそく）を書き、雨の季節は褒めた。いったんこの庭に葬られ、のちにカーブルへ運ばれた。"
+            },
+            {
+              "publisher": "Luzac (Internet Archive)",
+              "title": "The Babur-nama in English (Memoirs of Babur)",
+              "url": "https://archive.org/details/baburnamainengli02babuuoft/page/645/mode/2up",
+              "checkedAt": "2026-11-09",
+              "claimType": "documented_fact",
+              "claimJa": "バーブルは、カーブルから届いたメロンを切って泣いたと手紙に書いている。"
+            }
+          ]
+        },
+        {
+          "id": "agra_chini_rauza",
+          "cityId": "agra",
+          "nameJa": "チーニー・カ・ラウザー",
+          "nameEn": "Chini ka Rauza",
+          "descriptionJa": "詩人・高官アフザル・ハーンの墓廟。ペルシア式釉薬タイルに特色がある。",
+          "backgroundId": "gt_bg_agra_chini_rauza",
+          "facts": [
+            {
+              "publisher": "Agra District Government",
+              "title": "Chini ka Rauza",
+              "url": "https://agra.nic.in/tourist-place/chini-ka-rauza/",
+              "checkedAt": "2026-11-03",
+              "claimType": "documented_fact",
+              "claimJa": "シャー・ジャハーンの重臣で学者・詩人のアフザル・ハーンの廟。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Chini Ka Rauza",
+              "url": "https://en.wikipedia.org/wiki/Chini_Ka_Rauza",
+              "checkedAt": "2026-11-08",
+              "claimType": "documented_fact",
+              "claimJa": "チーニー・カ・ラウザーは、シャー・ジャハーンの宰相で学者・詩人のアフザル・ハーン・シーラーズィーの墓で、釉薬のタイルで覆われていた。"
+            }
+          ]
+        },
+        {
+          "id": "agra_mariam_tomb",
+          "cityId": "agra",
+          "nameJa": "マリアム・ウッザマーニー廟",
+          "nameEn": "Tomb of Mariam-uz-Zamani",
+          "descriptionJa": "アクバルの王妃、ジャハーンギールの母とされる女性の墓廟。",
+          "backgroundId": "gt_bg_agra_mariam_tomb",
+          "facts": [
+            {
+              "publisher": "Agra District Government",
+              "title": "Tomb of Mariam-uz-Zamani",
+              "url": "https://agra.nic.in/tourist-place/tomb-of-mariam-uz-zamani/",
+              "checkedAt": "2026-11-03",
+              "claimType": "documented_fact",
+              "claimJa": "マリアム・ウッザマーニーはジャハーンギールの母とされる。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Tomb of Mariam-uz-Zamani",
+              "url": "https://en.wikipedia.org/wiki/Tomb_of_Mariam-uz-Zamani",
+              "checkedAt": "2026-11-08",
+              "claimType": "documented_fact",
+              "claimJa": "マリアム・ウッザマーニーはアンベールの王の娘で、アクバルの跡継ぎを産み称号を受けた。墓廟はイギリス時代に政府の印刷所として使われた。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Tomb of Mariam-uz-Zamani",
+              "url": "https://en.wikipedia.org/wiki/Tomb_of_Mariam-uz-Zamani",
+              "checkedAt": "2026-11-08",
+              "claimType": "interpretation",
+              "claimJa": "「ジョーダー・バーイー」という呼び名は、後の時代に広まったものと考えられている。"
+            },
+            {
+              "publisher": "Rekhta Dictionary",
+              "title": "Meaning of bahu",
+              "url": "https://www.rekhtadictionary.com/meaning-of-bahuu",
+              "checkedAt": "2026-11-09",
+              "claimType": "documented_fact",
+              "claimJa": "「バフー（bahu）」は、息子の妻（嫁）・花嫁を指す言葉。"
+            }
+          ]
+        },
+        {
+          "id": "agra_guru_ka_taal",
+          "cityId": "agra",
+          "nameJa": "グル・カ・タール",
+          "nameEn": "Guru ka Taal Gurdwara",
+          "descriptionJa": "シク教第9代グルの逸話と17世紀の水槽に関わる礼拝所。",
+          "backgroundId": "gt_bg_agra_guru_ka_taal",
+          "facts": [
+            {
+              "publisher": "Agra District Government",
+              "title": "Guru ka Taal",
+              "url": "https://agra.nic.in/tourist-place/guru-ka-taal-gurudwara/",
+              "checkedAt": "2026-11-03",
+              "claimType": "documented_fact",
+              "claimJa": "17世紀の貯水施設と彫刻砂岩の塔が境内に残る。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Guru Ka Tal",
+              "url": "https://en.wikipedia.org/wiki/Guru_Ka_Tal",
+              "checkedAt": "2026-11-08",
+              "claimType": "documented_fact",
+              "claimJa": "グル・カ・タールは1610年に造られた雨水の貯水池で、十二本あった塔のうち八本が残る。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Guru Ka Tal",
+              "url": "https://en.wikipedia.org/wiki/Guru_Ka_Tal",
+              "checkedAt": "2026-11-08",
+              "claimType": "legend",
+              "claimJa": "九代目のグル、テーグ・バハードゥルがここで自ら捕らえられに出たと伝えられる。"
+            }
+          ]
+        }
+      ]
+    },
+    "scenes/catalog.json": {
+      "schemaVersion": 1,
+      "scenes": [
+        {
+          "id": "gt_agra_tour_morning",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Tomb of Mariam-uz-Zamani",
+              "url": "https://en.wikipedia.org/wiki/Tomb_of_Mariam-uz-Zamani",
+              "checkedAt": "2026-11-08",
+              "claimType": "interpretation",
+              "claimJa": "「ジョーダー・バーイー」という呼び名は、後の時代に広まったものと考えられている。"
+            }
+          ]
+        },
+        {
+          "id": "gt_agra_tour_out_leg",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Horn OK Please",
+              "url": "https://en.wikipedia.org/wiki/Horn_OK_Please",
+              "checkedAt": "2026-11-10",
+              "claimType": "documented_fact",
+              "claimJa": "「HORN OK PLEASE」は、インドのトラック・バス・タクシーなどの商用車によく描かれている言葉。"
+            },
+            {
+              "publisher": "Atlas Obscura",
+              "title": "The origins of 'Horn OK Please', India's most ubiquitous phrase",
+              "url": "https://atlasobscura.com/articles/the-origins-of-horn-ok-please-indias-most-ubiquitous-phrase",
+              "checkedAt": "2026-11-10",
+              "claimType": "interpretation",
+              "claimJa": "「OK」の由来には、追い越すときの合図、戦時中の灯油の注意書き、洗剤の広告など、いくつもの説があり、どれが本当かは決まっていない。"
+            },
+            {
+              "publisher": "USC Digital Folklore Archives",
+              "title": "The Lemon-Chilli Bad Luck Repellent",
+              "url": "https://folklore.usc.edu/?p=60216",
+              "checkedAt": "2026-11-10",
+              "claimType": "legend",
+              "claimJa": "レモンと青唐辛子を交互に糸に通したお守りは、トラックの下や車のバックミラー、家の入口に下げられ、悪い目（ナザル）よけとされる（2021年の聞き取りの記録）。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Fatehpur Sikri",
+              "url": "https://en.wikipedia.org/wiki/Fatehpur_Sikri",
+              "checkedAt": "2026-11-10",
+              "claimType": "documented_fact",
+              "claimJa": "ファテープル・シークリーはアーグラ県の町で、2011年の国勢調査の人口は32,905人。"
+            }
+          ]
+        },
+        {
+          "id": "gt_agra_tour_arrive",
+          "sources": [
+            {
+              "publisher": "Gulf News（IANS）",
+              "title": "Unlicensed guide accompanies US envoy to Fatehpur Sikri in India",
+              "url": "https://gulfnews.com/world/asia/india/unlicensed-guide-accompanies-us-envoy-to-fatehpur-sikri-in-india-1.1708226957646",
+              "checkedAt": "2026-11-10",
+              "claimType": "documented_fact",
+              "claimJa": "無許可のガイド（地元で「ラプカ」と呼ばれる）が、アーグラの名所の駐車場やファテープル・シークリーに多く集まっていると報じられた（2024年2月）。"
+            },
+            {
+              "publisher": "The Free Press Journal",
+              "title": "Mumbai tourist exposes fraudulent tour guides at Fatehpur Sikri in Agra（見出しの一部）",
+              "url": "https://www.freepressjournal.in/amp/viral/forced-me-to-offer-5100-chadar-mumbai-tourist-exposes-fraudulent-tour-guides-at-fatehpur-sikri-in-agra-police-takes-switch-action",
+              "checkedAt": "2026-11-10",
+              "claimType": "documented_fact",
+              "claimJa": "2025年12月、ファテープル・シークリーで、ガイドを名乗る二人が入場料を偽って観光客から多く取ったとして、警察に逮捕されたと報じられた（観光客の側の話）。"
+            }
+          ]
+        },
+        {
+          "id": "gt_agra_tour_back_leg",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Fatehpur Sikri",
+              "url": "https://en.wikipedia.org/wiki/Fatehpur_Sikri",
+              "checkedAt": "2026-11-10",
+              "claimType": "documented_fact",
+              "claimJa": "アクバルは1585年、パンジャーブへの遠征に出るときにファテープル・シークリーを離れた。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Fatehpur Sikri",
+              "url": "https://en.wikipedia.org/wiki/Fatehpur_Sikri",
+              "checkedAt": "2026-11-10",
+              "claimType": "documented_fact",
+              "claimJa": "アクバルには1569年まで跡継ぎがなく、聖者のシャイフ・サリームが誕生を予言した。皇子（のちのジャハーンギール）はシークリーの村で生まれた。"
+            },
+            {
+              "publisher": "Lonely Planet",
+              "title": "Jama Masjid（Fatehpur Sikri）",
+              "url": "https://www.nonprod.lonelyplanet.com/points-of-interest/jama-masjid/1294054",
+              "checkedAt": "2026-11-10",
+              "claimType": "legend",
+              "claimJa": "サリーム・チシュティの墓には、子どもを望む女性が、格子（ジャーリー）に糸を結びに来る。"
+            },
+            {
+              "publisher": "youngintach.org（発行者の記載なし）",
+              "title": "Saints of India（Sheikh Salim Chisti）",
+              "url": "https://youngintach.org/files/saints11.pdf",
+              "checkedAt": "2026-11-10",
+              "claimType": "legend",
+              "claimJa": "伝説では、この聖者の墓で祈った人の願いがかなうとされ、廟の大理石の窓に糸を結ぶ習わしがよく知られている。"
+            }
+          ]
+        },
+        {
+          "id": "gt_agra_tour_out_shared",
+          "sources": [
+            {
+              "publisher": "Triveni Cabs",
+              "title": "Fatehpur Sikri Guide: Buland Darwaza, Salim Chishti",
+              "url": "https://www.trivenicabs.in/blog/fatehpur-sikri-guide-buland-darwaza-salim-chishti",
+              "checkedAt": "2026-11-26",
+              "claimType": "documented_fact",
+              "claimJa": "配車会社の旅行案内（記事の日付は2026年11月10日）では、モスクでは靴を脱いで置いていき、中庭の石は春から先はとても熱くなる。"
+            },
+            {
+              "publisher": "Solo Backpacker",
+              "title": "Fatehpur Sikri Trip",
+              "url": "https://solobackpacker.com/fatehpur-sikri-trip/",
+              "checkedAt": "2026-11-26",
+              "claimType": "documented_fact",
+              "claimJa": "旅行記（2019年9月更新）では、モスクの一角に入る前に靴を脱ぐ必要があり、決まった靴置き場はなく、座っている人たちが少しのお金で靴を見ていてくれた。"
+            }
+          ]
+        },
+        {
+          "id": "gt_agra_tour_guide_gate",
+          "sources": [
+            {
+              "publisher": "Triveni Cabs",
+              "title": "Fatehpur Sikri Day Trip with Guide",
+              "url": "https://www.trivenicabs.in/tours-with-guide/fatehpur-sikri-day-trip-with-guide",
+              "checkedAt": "2026-11-26",
+              "claimType": "documented_fact",
+              "claimJa": "配車会社の案内では、ファテープル・シークリーのガイドは観光省の許可を持つ地域ガイド（Regional Level Tourist Guide）で、許可の証を予約の確認のときに送るとある。"
+            },
+            {
+              "publisher": "Gulf News（IANS）",
+              "title": "Unlicensed guide accompanies US envoy to Fatehpur Sikri in India",
+              "url": "https://gulfnews.com/world/asia/india/unlicensed-guide-accompanies-us-envoy-to-fatehpur-sikri-in-india-1.1708226957646",
+              "checkedAt": "2026-11-26",
+              "claimType": "documented_fact",
+              "claimJa": "無許可のガイド（地元で「ラプカ」と呼ばれる）が、アーグラの名所の駐車場やファテープル・シークリーに多く集まっていると報じられた（2024年2月）。"
+            }
+          ]
+        },
+        {
+          "id": "gt_agra_tour_guide_palace",
+          "sources": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Jodha Bai Mahal（版 1365598923）",
+              "url": "https://en.wikipedia.org/wiki/Jodha_Bai_Mahal",
+              "checkedAt": "2026-11-26",
+              "claimType": "documented_fact",
+              "claimJa": "ファテープル・シークリーで最も大きな宮殿で、赤い砂岩で造られ、白鳥・象・オウムなどの模様が彫られている。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Jodha Bai Mahal（版 1365598923）",
+              "url": "https://en.wikipedia.org/wiki/Jodha_Bai_Mahal",
+              "checkedAt": "2026-11-26",
+              "claimType": "interpretation",
+              "claimJa": "宮殿の中の寺院とトゥルシー（聖なるバジル）の台は、ヒンドゥーの女性が住んでいたしるしとされる。「ジョード・バーイーの宮殿」という呼び名は正しくないとされる。"
+            },
+            {
+              "publisher": "Google Arts & Culture（American Institute of Indian Studies）",
+              "title": "Power Behind the Veil",
+              "url": "https://artsandculture.google.com/story/power-behind-the-veil-american-institute-of-indian-studies/rQUxOyzx-bmNLQ?hl=en",
+              "checkedAt": "2026-11-26",
+              "claimType": "interpretation",
+              "claimJa": "ファテープル・シークリーの後宮の建物の多くは、誰の住まいだったかが推測で、住む人は建物を分け合っていた。ジョーダー・バーイーの家の飾りのある壁龕は、祈りに使われたのかもしれない。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Mariam-uz-Zamani（版 1380057125）",
+              "url": "https://en.wikipedia.org/wiki/Mariam-uz-Zamani",
+              "checkedAt": "2026-11-26",
+              "claimType": "documented_fact",
+              "claimJa": "アンベールの王バールマルの娘で、1562年、サーンバルのアクバルの陣で結婚した。ムガル帝国とアンベールの政治的な同盟の一部だった。結婚の後も、宮殿の中でヒンドゥーの信仰と儀式を続けることを許された。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Mariam-uz-Zamani（版 1380057125）",
+              "url": "https://en.wikipedia.org/wiki/Mariam-uz-Zamani",
+              "checkedAt": "2026-11-26",
+              "claimType": "interpretation",
+              "claimJa": "「ジョーダー・バーイー」という呼び名は、同時代のムガルの年代記には出てこない誤りとされ、19世紀のジェームズ・トッドの著作にさかのぼるとされる。皇子サリーム（のちのジャハーンギール）が生まれた後、「時代のマリアム」を意味する称号を受けた。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Mariam-uz-Zamani（版 1380057125）",
+              "url": "https://en.wikipedia.org/wiki/Mariam-uz-Zamani",
+              "checkedAt": "2026-11-26",
+              "claimType": "documented_fact",
+              "claimJa": "自分の名で勅令（ファルマーン）を出す権限を持った。船を持ち、メッカへの巡礼者を運び、絹や香辛料を商った。1613年9月、巡礼船ラヒーミー号がポルトガルに奪われると、ジャハーンギールは主な港の海上交易を止め、ポルトガルの町ダマンを囲ませた。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Jodhaa Akbar（版 1376672435）",
+              "url": "https://en.wikipedia.org/wiki/Jodhaa_Akbar",
+              "checkedAt": "2026-11-26",
+              "claimType": "documented_fact",
+              "claimJa": "2008年の映画『ジョーダー・アクバル』は、政治的な結婚から始まり、姫が信仰を続けることと祠を願い、刺客に傷を負った皇帝を看病して愛が育つ筋。物語の多くは創作で、「ジョーダー」という名も争われている。"
+            }
+          ]
+        },
+        {
+          "id": "gt_agra_tour_shared_sandals",
+          "sources": [
+            {
+              "publisher": "Triveni Cabs",
+              "title": "Fatehpur Sikri Guide: Buland Darwaza, Salim Chishti",
+              "url": "https://www.trivenicabs.in/blog/fatehpur-sikri-guide-buland-darwaza-salim-chishti",
+              "checkedAt": "2026-11-26",
+              "claimType": "documented_fact",
+              "claimJa": "配車会社の旅行案内（記事の日付は2026年11月10日）では、モスクでは靴を脱いで置いていく。"
+            },
+            {
+              "publisher": "Solo Backpacker",
+              "title": "Fatehpur Sikri Trip",
+              "url": "https://solobackpacker.com/fatehpur-sikri-trip/",
+              "checkedAt": "2026-11-26",
+              "claimType": "documented_fact",
+              "claimJa": "旅行記（2019年9月更新）では、モスクの一角に入る前に靴を脱ぐ必要があり、決まった靴置き場はなく、座っている人たちが少しのお金で靴を見ていてくれた。"
+            }
+          ]
+        },
+        {
+          "id": "gt_agra_cloth_shop_intro",
+          "sources": [
+            {
+              "publisher": "Incredible India（インド政府観光省）",
+              "title": "Places to Visit in Agra",
+              "url": "https://www.incredibleindia.gov.in/en/uttar-pradesh/agra",
+              "checkedAt": "2026-11-26",
+              "claimType": "documented_fact",
+              "claimJa": "アーグラでは、金属の糸で刺す刺繍ザルドージーに出会える。かつては王と王妃の衣装のためのものだったが、今はレヘンガやサリー、靴などにも使われる。店の主人ラフィークとその奥さんは、物語のために作った人物。"
+            },
+            {
+              "publisher": "Incredible India（インド政府観光省）",
+              "title": "Banaras Zardozi: Exquisite Uttar Pradesh Craft",
+              "url": "https://www.incredibleindia.gov.in/en/uttar-pradesh/varanasi/banaras-zardozi",
+              "checkedAt": "2026-11-26",
+              "claimType": "documented_fact",
+              "claimJa": "ザルドージーは、金や銀の糸と宝石・半貴石で布を飾る金属の刺繍。技はムガル時代のインドにさかのぼり、皇帝や貴族に好まれた。"
+            },
+            {
+              "publisher": "Wikipedia",
+              "title": "Zardozi",
+              "url": "https://en.wikipedia.org/wiki/Zardozi",
+              "checkedAt": "2026-11-26",
+              "claimType": "documented_fact",
+              "claimJa": "ザルドージーの名は、ペルシャ語の zar（金）と dozi（縫うこと）から。今の職人は、金や銀の色をかけた銅の針金と絹糸を組み合わせて使う。アーグラは、ザルドージーの小さな中心地の一つに挙げられている。"
+            },
+            {
+              "publisher": "Google Arts & Culture（Dastkari Haat Samiti）",
+              "title": "Zari Zardozi: Embroidery with metallic threads",
+              "url": "https://artsandculture.google.com/story/fgWBrx-kemIoKw",
+              "checkedAt": "2026-11-26",
+              "claimType": "documented_fact",
+              "claimJa": "刺繍する布は「アッダ」と呼ぶ木の枠に張って、ぴんと伸ばす。職人は両手を使い、布の下で糸を導き、布の上で図柄を作る。昔は本物の金と銀の針金が使われたが、今は安い代用品に代わった。"
+            }
+          ]
+        },
+        {
+          "id": "gt_agra_cloth_shop_haggle",
+          "sources": [
+            {
+              "publisher": "Incredible India（インド政府観光省）",
+              "title": "Banaras Brocades and Sarees- Weaving Timeless Stories in Silk",
+              "url": "https://www.incredibleindia.gov.in/en/uttar-pradesh/banaras-brocades-and-sarees",
+              "checkedAt": "2026-11-26",
+              "claimType": "documented_fact",
+              "claimJa": "バナーラスの錦織とサリーは、金や銀の金属の糸を布に織り込んで模様を作る（デリーのサリーの銀の花は、織り込み）。"
+            },
+            {
+              "publisher": "Incredible India（インド政府観光省）",
+              "title": "Banaras Zardozi: Exquisite Uttar Pradesh Craft",
+              "url": "https://www.incredibleindia.gov.in/en/uttar-pradesh/varanasi/banaras-zardozi",
+              "checkedAt": "2026-11-26",
+              "claimType": "documented_fact",
+              "claimJa": "ザルドージーは、職人が金や銀の糸で布に図柄を縫い付ける刺繍（アーグラの服の花は、上から縫ったもの）。日数や値段、最初に縫った花の話は、物語のための設定。"
+            }
+          ]
+        }
+      ]
+    },
+    "shop/catalog.json": {
+      "schemaVersion": 1,
+      "shops": [
+        {
+          "id": "gt_agra_cloth_shop",
+          "cityId": "agra",
+          "nameJa": "金糸刺繍の店",
+          "descriptionJa": "大通りから路地へ入った、ザルドージー（金や銀の糸の刺繍）の店。店先で、職人が木の枠に張った布に針を刺している。",
+          "heroineLineJa": "あの人、さっきから一度も顔を上げないね。針の音しか聞こえない",
+          "outfitIds": [
+            "gt_anarkali_jade",
+            "gt_salwar_kameez_navy"
+          ],
+          "photoAssetId": "gt_img_agra_cloth_shop"
+        }
+      ]
+    },
+    "tourism/catalog.json": {
+      "schemaVersion": 1,
+      "landmarks": [
+        {
+          "id": "agra_taj_mahal",
+          "cityId": "agra",
+          "nameJa": "タージ・マハル",
+          "nameEn": "Taj Mahal",
+          "descriptionJa": "白い墓廟へ続く水路の途中に、記念写真の列ができる大理石のベンチがある。",
+          "imageAssetId": "gt_img_agra_taj_mahal",
+          "guideStoryId": "places/gt_agra_taj_mahal.gt_agra_taj_mahal_guide",
+          "battleId": "gt_agra_main_taj_mahal_battle",
+          "observation": false,
+          "clueIds": [
+            "gt_agra_clue_tavernier_tomb",
+            "gt_agra_clue_moonlight_garden_dig",
+            "gt_agra_clue_twenty_thousand",
+            "gt_agra_clue_garden_marble"
+          ]
+        },
+        {
+          "id": "agra_agra_fort",
+          "cityId": "agra",
+          "nameJa": "アーグラ城",
+          "nameEn": "Agra Fort",
+          "descriptionJa": "赤い城壁の奥に、遠くタージを望む八角形の塔。ツアーの一行から、一人だけ動かない老人がいる。",
+          "imageAssetId": "gt_img_agra_agra_fort",
+          "guideStoryId": "places/gt_agra_agra_fort.gt_agra_agra_fort_guide",
+          "battleId": "gt_agra_main_agra_fort_battle",
+          "observation": false,
+          "clueIds": []
+        },
+        {
+          "id": "agra_itimad_tomb",
+          "cityId": "agra",
+          "nameJa": "イティマード・ウッダウラ廟",
+          "nameEn": "Itimad-ud-Daulah’s Tomb",
+          "descriptionJa": "川向こうの静かな岸に建つ、色の石をはめ込んだ白い墓廟。木陰に、請願書を抱えた元教師がいる。",
+          "imageAssetId": "gt_img_agra_itimad_tomb",
+          "guideStoryId": "places/gt_agra_itimad_tomb.gt_agra_itimad_tomb_guide",
+          "battleId": "gt_agra_main_itimad_tomb_battle",
+          "observation": false,
+          "clueIds": []
+        },
+        {
+          "id": "agra_fatehpur_sikri",
+          "cityId": "agra",
+          "nameJa": "ファテープル・シークリー",
+          "nameEn": "Fatehpur Sikri",
+          "descriptionJa": "尾根の上に残る赤い石の都。巨大な門の石段で、碑文を読んだ男が崩れ落ちている。",
+          "imageAssetId": "gt_img_agra_fatehpur_sikri",
+          "guideStoryId": "places/gt_agra_fatehpur_sikri.gt_agra_fatehpur_sikri_guide",
+          "battleId": "gt_agra_main_fatehpur_sikri_battle",
+          "observation": false,
+          "clueIds": []
+        }
+      ],
+      "clues": [
+        {
+          "id": "gt_agra_clue_tavernier_tomb",
+          "landmarkId": "agra_taj_mahal",
+          "kind": "document",
+          "titleJa": "いちばん古い記録・タヴェルニエ",
+          "descriptionJa": "1665年にアーグラを訪れたフランスの宝石商タヴェルニエは、旅行記にこう書いた。「シャー・ジャハーンは川の向こう岸に自分の墓を建て始めたが、息子たちとの戦いで計画は途切れ、今のアウラングゼーブ帝は完成させる気がない」。黒い墓の話は、この一文が出どころとされる。ただ、この記録には「黒い」という言葉がない。",
+          "factId": "gt_agra_fact_tavernier_tomb",
+          "relatedQuestionIds": [
+            "gt_agra_finale_moonlight_garden"
+          ],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Internet Archive（ジャン＝バティスト・タヴェルニエ『インド旅行記』V・ボール英訳、1889年、第1巻）",
+              "title": "Travels in India, Vol. 1 (Book I, Chapter VII)",
+              "url": "https://archive.org/details/travelsinindia00unkngoog",
+              "checkedAt": "2026-11-20",
+              "claimType": "documented_fact",
+              "claimJa": "タヴェルニエの旅行記（第1部第7章）は、シャー・ジャハーンが川の向こう岸に自分の墓を建て始めたが、息子たちとの戦いで中断し、アウラングゼーブは完成させる気がないと書く。この箇所に、墓が黒いという記述はない。"
+            }
+          ]
+        },
+        {
+          "id": "gt_agra_clue_moonlight_garden_dig",
+          "landmarkId": "agra_taj_mahal",
+          "kind": "document",
+          "titleJa": "この岸の土・メヘターブ・バーグの調査",
+          "descriptionJa": "タージの対岸のメヘターブ・バーグ（月光の庭）を、インド考古調査局と米国スミソニアンが七年かけて調べた。出てきたのは墓の土台ではなく、一段高い八角形の池を持つ庭だった。調査は、タージとその水に映る姿を眺めるための庭だった可能性が高いとし、黒大理石の墓の予定地という俗説を退けた。",
+          "factId": "gt_agra_fact_moonlight_garden_dig",
+          "relatedQuestionIds": [
+            "gt_agra_finale_moonlight_garden"
+          ],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Smithsonian Freer and Sackler Galleries",
+              "title": "The Moonlight Garden Reveals New Discoveries at the Taj Mahal",
+              "url": "https://archive.asia.si.edu/press/past/prmoonlightgarden.htm",
+              "checkedAt": "2026-11-20",
+              "claimType": "interpretation",
+              "claimJa": "インド考古調査局と共同の七年間の調査は、庭がタージとその八角形の池に映る姿を眺めるために設計された可能性が高いとし、シャー・ジャハーンの黒大理石の墓のための場所という俗説を退けた。"
+            }
+          ]
+        },
+        {
+          "id": "gt_agra_clue_twenty_thousand",
+          "landmarkId": "agra_taj_mahal",
+          "kind": "document",
+          "titleJa": "同じ旅行記・二万人と二十二年",
+          "descriptionJa": "タヴェルニエは妃の墓について、工事の始まりと完成を自分の目で見たと書き、二十二年のあいだ二万人が休みなく働いたと記した。アンワルの語る「二万の職人」と同じ数だ。ただし、その手のその後については何も書いていない。",
+          "factId": "gt_agra_fact_twenty_thousand",
+          "relatedQuestionIds": [],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Internet Archive（ジャン＝バティスト・タヴェルニエ『インド旅行記』V・ボール英訳、1889年、第1巻）",
+              "title": "Travels in India, Vol. 1 (Book I, Chapter VII)",
+              "url": "https://archive.org/details/travelsinindia00unkngoog",
+              "checkedAt": "2026-11-20",
+              "claimType": "documented_fact",
+              "claimJa": "タヴェルニエは妃の墓の工事の始まりと完成を見たと書き、二十二年のあいだ二万人が休みなく働いたと記す。"
+            }
+          ]
+        },
+        {
+          "id": "gt_agra_clue_garden_marble",
+          "landmarkId": "agra_taj_mahal",
+          "kind": "document",
+          "titleJa": "同じ旅行記・庭の小道の大理石",
+          "descriptionJa": "タヴェルニエによれば、タージの庭では、ヨーロッパなら砂利を敷くところに白と黒の大理石が敷かれていた。黒い石は、白い墓の庭にも最初から使われていた。",
+          "factId": "gt_agra_fact_garden_marble",
+          "relatedQuestionIds": [],
+          "region": null,
+          "sources": [
+            {
+              "publisher": "Internet Archive（ジャン＝バティスト・タヴェルニエ『インド旅行記』V・ボール英訳、1889年、第1巻）",
+              "title": "Travels in India, Vol. 1 (Book I, Chapter VII)",
+              "url": "https://archive.org/details/travelsinindia00unkngoog",
+              "checkedAt": "2026-11-20",
+              "claimType": "documented_fact",
+              "claimJa": "タヴェルニエは、墓の庭ではヨーロッパで砂利を敷くところに白と黒の大理石が敷かれていると書く。"
+            }
+          ]
+        }
+      ]
+    }
   }
 }

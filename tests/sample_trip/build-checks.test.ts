@@ -66,7 +66,7 @@ describe("a date's # hint: (2026-11-13)", () => {
 
   it("goes into the date's hintJa, and stops one written in the catalog too", () => {
     expect(validateContent(sample).dates.find((date) => date.id === DATE)?.hintJa).toBe("時計塔の番人と話したあとで");
-    const twice = sampleWith({ "journey.data.json#romance/date_catalog.json": (text) => {
+    const twice = sampleWith({ "cities/mihon/mihon.data.json#romance/date_catalog.json": (text) => {
       const catalog = JSON.parse(text) as { dates: Record<string, unknown>[] };
       return JSON.stringify({ ...catalog, dates: catalog.dates.map((date) => (date.id === DATE ? { ...date, hintJa: "もう一つ" } : date)) });
     } });

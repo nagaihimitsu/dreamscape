@@ -15847,5 +15847,120 @@
         ]
       }
     ]
+  },
+  "catalogs": {
+    "romance/date_destinations.json": {
+      "schemaVersion": 1,
+      "destinations": [
+        {
+          "id": "tashkent_anhor_canal",
+          "cityId": "tashkent",
+          "nameJa": "ミノール周辺のアンホール運河",
+          "nameEn": "Anhor Canal near Minor",
+          "descriptionJa": "ミノール周辺で、タシュケントの街を流れるアンホール運河沿いを歩く候補。背景は同じ運河の参考写真で、代表点そのものの撮影位置と断定しない。",
+          "backgroundId": "uz_bg_tashkent_anhor_canal",
+          "facts": [
+            {
+              "publisher": "Uzbekistan Travel",
+              "title": "The Minor Mosque",
+              "url": "https://uzbekistan.travel/en/o/the-minor-mosque/",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "ミノール・モスクはAnkhor運河の岸辺にある。2014年に開かれた白い大理石のモスク。"
+            }
+          ]
+        },
+        {
+          "id": "tashkent_japanese_garden",
+          "cityId": "tashkent",
+          "nameJa": "日本庭園",
+          "nameEn": "Japanese Garden",
+          "descriptionJa": "池、石、木々を組み合わせたタシュケントの日本庭園。入場料は二人分のゲーム設定。",
+          "backgroundId": "uz_bg_tashkent_japanese_garden",
+          "facts": [
+            {
+              "publisher": "Uzbekistan Travel",
+              "title": "Japanese garden",
+              "url": "https://uzbekistan.travel/en/o/japanese-garden/",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "タシュケントの日本庭園は自然を小さな景観にまとめた庭園で、Amir Temur通りのUzexpocentre付近に位置する。"
+            }
+          ]
+        },
+        {
+          "id": "tashkent_navoi_theatre",
+          "cityId": "tashkent",
+          "nameJa": "ナヴォイ劇場（外観）",
+          "nameEn": "Navoi Theatre exterior",
+          "descriptionJa": "オペラとバレエの劇場を、外観と前庭から眺める場所。公演鑑賞は含まない。",
+          "backgroundId": "uz_bg_tashkent_navoi_theatre",
+          "facts": [
+            {
+              "publisher": "Uzbekistan Travel",
+              "title": "Grand theatre named after Alisher Navoi",
+              "url": "https://uzbekistan.travel/en/o/grand-theatre-named-after-alisher-navoi/",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "タシュケントのオペラ・バレエ劇場。ゲーム候補は外観と前庭のみで、公演の鑑賞・有料入場は含まない。"
+            }
+          ]
+        },
+        {
+          "id": "tashkent_independence_square",
+          "cityId": "tashkent",
+          "nameJa": "独立広場の庭園",
+          "nameEn": "Independence Square gardens",
+          "descriptionJa": "タシュケント中心部の独立広場で、噴水や緑のある公共空間を歩く候補。政府施設の内部には入らない。",
+          "backgroundId": "uz_bg_tashkent_independence_square",
+          "facts": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Mustaqillik Maydoni",
+              "url": "https://en.wikipedia.org/wiki/Mustaqillik_Maydoni",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "タシュケント中心部の独立広場。公共の庭園・散策空間を候補とし、記念彫刻の拡大複製や政府施設への立入りを含まない。"
+            }
+          ]
+        },
+        {
+          "id": "tashkent_abulkasym",
+          "cityId": "tashkent",
+          "nameJa": "アブルカシム・マドラサ",
+          "nameEn": "Abulkasym Madrasah",
+          "descriptionJa": "19世紀のマドラサにある工芸の作業空間。背景は工房入口の部分写真で、建物全景や扉の建造年代を示すものではない。",
+          "backgroundId": "uz_bg_tashkent_abulkasym",
+          "facts": [
+            {
+              "publisher": "Uzbekistan Travel",
+              "title": "Abulkasym Sheikh Madrasah",
+              "url": "https://uzbekistan.travel/en/o/tourist-route-through-the-main-zierat-objects-of-tashkent/",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "アブルカシム・シェイフのマドラサは19世紀に建てられた旧市街の建築。候補は外観と工芸の作業空間で、公演や礼拝への参加を含まない。"
+            }
+          ]
+        },
+        {
+          "id": "tashkent_navoi_park",
+          "cityId": "tashkent",
+          "nameJa": "アリシェル・ナヴォイ公園",
+          "nameEn": "Alisher Navoi National Park",
+          "descriptionJa": "湖と緑の散策空間を持つ公園。背景は改修前の2016年の参考写真で、現在の施設配置を示すものではない。",
+          "backgroundId": "uz_bg_tashkent_navoi_park",
+          "facts": [
+            {
+              "publisher": "Wikipedia",
+              "title": "Alisher Navoi National Park",
+              "url": "https://en.wikipedia.org/wiki/Alisher_Navoi_National_Park",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "タシュケントの国立公園はMilliy Bog駅付近にあり、湖を含む。2017年からの改修後2022年に再開したと記載される。古い写真は現在の景観を保証しない。"
+            }
+          ]
+        }
+      ]
+    }
   }
 }

@@ -16,7 +16,7 @@ const TOWER = "cities/mihon/smp_mihon_clock_tower.ink";
 const MARKET = "cities/mihon/smp_mihon_market.ink";
 /** The market's special battle as a one-scene file (a form content:build still accepts), made in memory by oneSceneMarket. */
 const MARKET_FILE = "stories/battles/smp_mihon_special_b_market.ink";
-const CATALOG = "journey.data.json#battles/catalog.json";
+const CATALOG = "cities/mihon/mihon.data.json#battles/catalog.json";
 let sample: ContentSources;
 
 beforeAll(() => {

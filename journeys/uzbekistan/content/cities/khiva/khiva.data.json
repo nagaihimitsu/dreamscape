@@ -6418,5 +6418,120 @@
         ]
       }
     ]
+  },
+  "catalogs": {
+    "romance/date_destinations.json": {
+      "schemaVersion": 1,
+      "destinations": [
+        {
+          "id": "khiva_kalta_minor",
+          "cityId": "khiva",
+          "nameJa": "カルタ・ミノル外観",
+          "nameEn": "Kalta Minor exterior",
+          "descriptionJa": "青緑のタイルに覆われた、未完のミナレットを外から眺める場所。",
+          "backgroundId": "uz_bg_khiva_kalta_minor",
+          "facts": [
+            {
+              "publisher": "Uzbekistan Travel",
+              "title": "Kalta Minor exterior",
+              "url": "https://uzbekistan.travel/en/o/kalta-minor-khiva/",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "青緑のタイルに覆われた、未完のミナレットを外から眺める場所。"
+            }
+          ]
+        },
+        {
+          "id": "khiva_pahlavan_mahmud",
+          "cityId": "khiva",
+          "nameJa": "パフラヴァン・マフムド廟前",
+          "nameEn": "Pahlavan Mahmud Mausoleum exterior",
+          "descriptionJa": "詩人・力士として知られる人物をまつる廟。ここでは路地からドームを見上げる外観の訪問を扱う。",
+          "backgroundId": "uz_bg_khiva_pahlavan_mahmud",
+          "facts": [
+            {
+              "publisher": "Advantour",
+              "title": "Pahlavan Mahmud Mausoleum exterior",
+              "url": "https://www.advantour.com/uzbekistan/khiva.htm",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "詩人・力士として知られる人物をまつる廟。ここでは路地からドームを見上げる外観の訪問を扱う。"
+            }
+          ]
+        },
+        {
+          "id": "khiva_muhammad_amin_khan",
+          "cityId": "khiva",
+          "nameJa": "ムハンマド・アミン・ハン・マドラサ外観",
+          "nameEn": "Muhammad Amin Khan Madrasa exterior",
+          "descriptionJa": "カルタ・ミノルに隣接するマドラサ。二階の居室や装飾された正面を外から見る。",
+          "backgroundId": "uz_bg_khiva_muhammad_amin_khan",
+          "facts": [
+            {
+              "publisher": "Uzbekistan Travel",
+              "title": "Muhammad Amin Khan Madrasa exterior",
+              "url": "https://uzbekistan.travel/en/o/the-madrasah-of-muhammad-amin-khan/",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "カルタ・ミノルに隣接するマドラサ。二階の居室や装飾された正面を外から見る。"
+            }
+          ]
+        },
+        {
+          "id": "khiva_ota_darvoza",
+          "cityId": "khiva",
+          "nameJa": "オタ門",
+          "nameEn": "Ota Darvoza (West Gate)",
+          "descriptionJa": "イチャン・カラの西門。旧市街と城壁の外をつなぐ入口。",
+          "backgroundId": "uz_bg_khiva_ota_darvoza",
+          "facts": [
+            {
+              "publisher": "Khiva Guide",
+              "title": "Ota Darvoza (West Gate)",
+              "url": "https://khivaguide.uz/places/ota-darvoza",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "イチャン・カラの西門。旧市街と城壁の外をつなぐ入口。"
+            }
+          ]
+        },
+        {
+          "id": "khiva_palvan_darvoza",
+          "cityId": "khiva",
+          "nameJa": "パルヴァン門",
+          "nameEn": "Palvan Darvoza (East Gate)",
+          "descriptionJa": "イチャン・カラの東門。通路を抜けると城壁の厚みを感じられる。",
+          "backgroundId": "uz_bg_khiva_palvan_darvoza",
+          "facts": [
+            {
+              "publisher": "Khiva Guide",
+              "title": "Palvan Darvoza (East Gate)",
+              "url": "https://khivaguide.uz/places/polvon-gate",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "イチャン・カラの東門。通路を抜けると城壁の厚みを感じられる。"
+            }
+          ]
+        },
+        {
+          "id": "khiva_bogcha_darvoza",
+          "cityId": "khiva",
+          "nameJa": "バグチャ門・北側城壁",
+          "nameEn": "Bogcha Darvoza (North Gate)",
+          "descriptionJa": "イチャン・カラ北側の城門。城壁の外から内城の囲いを見渡す。",
+          "backgroundId": "uz_bg_khiva_bogcha_darvoza",
+          "facts": [
+            {
+              "publisher": "Wikimedia Commons",
+              "title": "Bogcha Darvoza (North Gate)",
+              "url": "https://commons.wikimedia.org/wiki/Category:Itchan_Kala_north_gate",
+              "checkedAt": "2026-11-04",
+              "claimType": "documented_fact",
+              "claimJa": "イチャン・カラ北側の城門。城壁の外から内城の囲いを見渡す。"
+            }
+          ]
+        }
+      ]
+    }
   }
 }

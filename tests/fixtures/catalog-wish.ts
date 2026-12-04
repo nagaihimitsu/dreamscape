@@ -53,8 +53,8 @@ export function installCatalogWish(): () => void {
  */
 export async function addCatalogWishToContent(fixtureRoot: string, change: (wish: EncounterDefinition) => void = () => {}): Promise<string> {
   const milano = path.join(fixtureRoot, "journeys/milano/content");
-  // Milan's data file: its parts of the encounter catalog and the entry rules.
-  const dataFile = path.join(milano, "journey.data.json");
+  // Milan's city data file: its parts of the encounter catalog and the entry rules (a city's entries: docs/16 stage 4c-1).
+  const dataFile = path.join(milano, "cities/milano/milano.data.json");
   const catalog = await readCatalogPart(dataFile, "encounters/catalog.json") as { items: EncounterItem[]; encounters: EncounterDefinition[] };
   const wish = catalogWish();
   change(wish);
