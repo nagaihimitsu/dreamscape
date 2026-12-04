@@ -1,0 +1,408 @@
+{
+  "schemaVersion": 1,
+  "catalogs": {
+    "presentation/characters.json": {
+      "schemaVersion": 1,
+      "wardrobe": {
+        "cities": {
+          "milano": {
+            "country": "IT"
+          }
+        }
+      }
+    },
+    "presentation/own-artwork.json": {
+      "schemaVersion": 1,
+      "artworks": [
+        {
+          "noteJa": "Item illustrations made for Dreamscape (our own artwork)",
+          "paths": [
+            "assets/items/blue_pick.webp",
+            "assets/items/galleria_ticket.webp"
+          ]
+        }
+      ]
+    },
+    "romance/presentation.json": {
+      "schemaVersion": 1,
+      "backgrounds": {
+        "milano_cafe": {
+          "nameJa": "Café by the canal",
+          "captionJa": "Milan / An afternoon with no plans"
+        },
+        "milano_walk": {
+          "nameJa": "A path at dusk",
+          "captionJa": "Milan / A detour at nightfall"
+        },
+        "milano_night": {
+          "nameJa": "The shore with the lights",
+          "captionJa": "Milan / When the windows light up"
+        },
+        "milano_refectory": {
+          "nameJa": "The refectory of the Last Supper",
+          "captionJa": "Milan / Santa Maria delle Grazie"
+        },
+        "milano_duomo": {
+          "nameJa": "The Duomo square",
+          "captionJa": "Milan / Looking up at the stone outline"
+        },
+        "milano_galleria": {
+          "nameJa": "The Galleria arcade",
+          "captionJa": "Milan / A street corner under a roof"
+        },
+        "milano_castello": {
+          "nameJa": "The Sforza Castle courtyard",
+          "captionJa": "Milan / Time kept inside the walls"
+        },
+        "milano_finale": {
+          "nameJa": "A street corner in Milan",
+          "captionJa": "Milan / After visiting four places"
+        },
+        "milano_city_date": {
+          "nameJa": "The way back from the Galleria",
+          "captionJa": "Milan / The blank space left in a note"
+        },
+        "milano_la_scala_date": {
+          "nameJa": "Words before the curtain",
+          "captionJa": "Milan / Words before the curtain",
+          "fallback": "neutral",
+          "imageAssetId": "la_scala_date_photo"
+        },
+        "milano_brera_date": {
+          "nameJa": "One painting, different eyes",
+          "captionJa": "Milan / One painting, different eyes",
+          "fallback": "neutral",
+          "imageAssetId": "brera_date_photo"
+        },
+        "milano_navigli_date": {
+          "nameJa": "A detour without a plan",
+          "captionJa": "Milan / A detour without a plan",
+          "fallback": "neutral",
+          "imageAssetId": "navigli_date_photo"
+        },
+        "milano_san_satiro_date": {
+          "nameJa": "Close enough to see",
+          "captionJa": "Milan / Close enough to see",
+          "fallback": "neutral",
+          "imageAssetId": "san_satiro_date_photo"
+        },
+        "milano_starbucks_roastery_date": {
+          "nameJa": "A scent that travels far",
+          "captionJa": "Milan / A scent that travels far",
+          "fallback": "neutral",
+          "imageAssetId": "roastery_exterior_date_photo"
+        },
+        "milano_fondazione_prada_date": {
+          "nameJa": "An old building, a new view",
+          "captionJa": "Milan / An old building, a new view",
+          "fallback": "neutral"
+        },
+        "milano_rain_pause": {
+          "nameJa": "Out of the rain in the Galleria",
+          "captionJa": "Milan / Until the rain passes",
+          "fallback": "neutral",
+          "imageAssetId": "galleria_milano_photo"
+        },
+        "milano_cafe_landmark": {
+          "nameJa": "Café on the Naviglio canal",
+          "captionJa": "Milan / Naviglio Grande",
+          "fallback": "neutral",
+          "imageAssetId": "navigli_date_photo"
+        },
+        "milano_walk_landmark": {
+          "nameJa": "Piazza del Duomo",
+          "captionJa": "Milan / The cathedral square",
+          "fallback": "neutral",
+          "imageAssetId": "duomo_milano_photo"
+        },
+        "milano_night_landmark": {
+          "nameJa": "The Navigli at night",
+          "captionJa": "Milan / Lights on the canal",
+          "fallback": "neutral",
+          "imageAssetId": "navigli_night_date_photo"
+        },
+        "milano_city_date_landmark": {
+          "nameJa": "The way back through the Galleria",
+          "captionJa": "Milan / A street under the roof",
+          "fallback": "neutral",
+          "imageAssetId": "galleria_milano_photo"
+        },
+        "milano_brera_case": {
+          "nameJa": "The Brera Palace courtyard",
+          "captionJa": "Milan / Pinacoteca di Brera",
+          "fallback": "neutral",
+          "imageAssetId": "brera_courtyard_case_photo"
+        },
+        "milano_novecento_date": {
+          "nameJa": "Museo del Novecento",
+          "captionJa": "Milan / Museo del Novecento",
+          "fallback": "neutral",
+          "imageAssetId": "novecento_window_photo"
+        },
+        "milano_darsena_finale": {
+          "nameJa": "The Darsena",
+          "captionJa": "Milan / The Navigli and the Darsena",
+          "fallback": "neutral",
+          "imageAssetId": "darsena_finale_photo"
+        },
+        "milano_san_maurizio_sound": {
+          "nameJa": "San Maurizio church",
+          "captionJa": "Milan / San Maurizio church",
+          "fallback": "neutral"
+        }
+      }
+    },
+    "romance/progression.json": {
+      "schemaVersion": 1,
+      "memoryCallbacks": [
+        {
+          "memoryId": "sound_memory_cafe_01",
+          "textJa": "We each chose the cup we wanted while watching the roast"
+        },
+        {
+          "memoryId": "sound_memory_walk_01",
+          "textJa": "She crossed the square and stepped into the photo on her own"
+        },
+        {
+          "memoryId": "sound_memory_night_01",
+          "textJa": "We stopped before the bridge and chose a pace of our own"
+        },
+        {
+          "memoryId": "sound_memory_city_date_01",
+          "textJa": "We made the way back a little longer"
+        },
+        {
+          "memoryId": "sound_memory_la_scala_date_01",
+          "textJa": "She waited for her turn until the very end"
+        },
+        {
+          "memoryId": "sound_memory_brera_date_01",
+          "textJa": "We thought about how to say goodbye in front of the painting"
+        },
+        {
+          "memoryId": "sound_memory_navigli_date_01",
+          "textJa": "We waited by the stone washing place for the owner to come back"
+        },
+        {
+          "memoryId": "sound_memory_san_satiro_date_01",
+          "textJa": "We swapped places"
+        },
+        {
+          "memoryId": "sound_memory_starbucks_roastery_date_01",
+          "textJa": "We chose a scent to take home"
+        },
+        {
+          "memoryId": "sound_memory_fondazione_prada_date_01",
+          "textJa": "We talked about the clothes she wants to wear, in front of the golden walls"
+        },
+        {
+          "memoryId": "sound_memory_novecento_date_01",
+          "textJa": "The last stroke stopped in midair"
+        },
+        {
+          "memoryId": "sound_memory_maurizio_date_sound",
+          "textJa": "We looked at both sides of the wall and each brought back one color"
+        },
+        {
+          "memoryId": "sound_memory_invitation_01",
+          "textJa": "She chose to lead the way, the opposite of usual"
+        },
+        {
+          "memoryId": "sound_memory_rain_pause_01",
+          "textJa": "We waited for the rain at the edge of the roof"
+        },
+        {
+          "memoryId": "sound_memory_reassurance_01",
+          "textJa": "We chose time together without rushing an answer"
+        }
+      ]
+    },
+    "tourism/catalog.json": {
+      "schemaVersion": 1,
+      "assets": [
+        {
+          "id": "darsena_finale_photo",
+          "path": "assets/tourism/dates/darsena.webp",
+          "width": 1600,
+          "height": 1200,
+          "altJa": "The waterfront of the Darsena in Milan. You can see buildings on the shore, and water that reflects the sky and the buildings.",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Milano_-_Darsena_-_vista_panoramica.jpg",
+          "licenseName": "CC BY-SA 3.0 (the photo and the resized WebP version)",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "creditJa": "Photo: Jwslubbock / Wikimedia Commons / CC BY-SA 3.0",
+          "modificationJa": "The original 4032×3024px image was resized to 1600×1200px, keeping the composition and aspect ratio, and converted to WebP. No cropping, flipping, added drawing or generative AI editing. The converted version is also offered under CC BY-SA 3.0.",
+          "checkedAt": "2026-11-01"
+        },
+        {
+          "id": "novecento_window_photo",
+          "path": "assets/tourism/dates/novecento.webp",
+          "width": 1600,
+          "height": 1067,
+          "altJa": "The Duomo seen from a window of the Fontana room at the Museo del Novecento in Milan. There is a piano in front, and the neon work itself is not in the photo.",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Milano_-_Museo_del_Novecento_affacciato_sul_Duomo.JPG",
+          "licenseName": "CC BY-SA 4.0 (the photo and the resized WebP version)",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "Photo: Monica Rondoni (January 2, 2024) / Wikimedia Commons / CC BY-SA 4.0",
+          "modificationJa": "The original 3408×2272px image was resized to 1600×1067px, keeping the composition and aspect ratio, and converted to WebP. No cropping, flipping, added drawing or generative AI editing. The converted version is also offered under CC BY-SA 4.0. The neon work is not in the photo.",
+          "checkedAt": "2026-11-01"
+        },
+        {
+          "id": "last_supper_photo",
+          "path": "assets/tourism/last-supper.webp",
+          "width": 2560,
+          "height": 1422,
+          "altJa": "Leonardo da Vinci's The Last Supper. The twelve apostles sit at the table around Christ in the center. Above them is a deep ceiling, and at the bottom center you can see the mark of a doorway added later.",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Last_Supper_by_Leonardo_da_Vinci.jpg",
+          "licenseName": "Public Domain Mark 1.0 / PD-Art（PD-old-100-expired）",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "creditJa": "Leonardo da Vinci, The Last Supper / Photo: Paris Orlando (2019), Wikimedia Commons",
+          "modificationJa": "Resized from the 3840px version on Commons to 2560px wide, keeping the aspect ratio of the whole image, and compressed as WebP. No cropping, added drawing, flipping or AI filling.",
+          "checkedAt": "2026-10-30"
+        },
+        {
+          "id": "duomo_milano_photo",
+          "path": "assets/tourism/duomo-milano.webp",
+          "width": 2560,
+          "height": 2224,
+          "altJa": "The front of Milan Cathedral. From the square you can see the pale marble walls, statues of people on top of the spires, and the big central window and doors.",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:20110724_Milan_Cathedral_5260.jpg",
+          "licenseName": "CC BY-SA 4.0 (the photo and the resized WebP version)",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "Photo: Jakub Hałun (July 24, 2011) / Wikimedia Commons / CC BY-SA 4.0",
+          "modificationJa": "The original 3140×2728px image was resized to 2560×2224px, keeping the whole composition, and converted to WebP. No cropping, flipping, added drawing or generative AI editing. The converted image is also offered under CC BY-SA 4.0.",
+          "checkedAt": "2026-10-30"
+        },
+        {
+          "id": "galleria_milano_photo",
+          "path": "assets/tourism/galleria-milano.webp",
+          "width": 2200,
+          "height": 1641,
+          "altJa": "Inside Galleria Vittorio Emanuele II. A walkway runs under a glass roof divided by iron lines, with shops and café seats on both sides.",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Galleria_Vittorio_Emanuele_II,_Milan,_interior.jpg",
+          "licenseName": "CC0 1.0 Universal Public Domain Dedication",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "creditJa": "Photo: Gerda Arendt (taken October 30, 2025) / Wikimedia Commons, CC0 1.0",
+          "modificationJa": "The original 3515×2622px photo was resized to 2200×1641px, keeping the aspect ratio, and compressed as WebP. No cropping, added drawing, flipping or AI filling.",
+          "checkedAt": "2026-10-30"
+        },
+        {
+          "id": "castello_courtyard_photo",
+          "path": "assets/tourism/castello-sforzesco.webp",
+          "width": 2400,
+          "height": 1539,
+          "altJa": "The main courtyard of Sforza Castle. It is surrounded by high brick walls and the Tower of Bona of Savoy, and people are walking in it.",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Main_courtyard_of_Castello_Sforzesco,_Milan.jpg",
+          "licenseName": "CC BY-SA 3.0 (this WebP is under the same terms)",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "creditJa": "Photo: Daniel Case (June 21, 2016), Wikimedia Commons / CC BY-SA 3.0",
+          "modificationJa": "Resized from the 3840px version on Commons to 2400×1539px, keeping the aspect ratio of the whole image, and compressed as WebP. No cropping, added drawing, flipping or AI filling. This converted version is also offered under CC BY-SA 3.0.",
+          "checkedAt": "2026-10-30"
+        },
+        {
+          "id": "la_scala_date_photo",
+          "path": "assets/tourism/dates/la_scala.webp",
+          "width": 1600,
+          "height": 1025,
+          "altJa": "The outside of the historic La Scala building",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Exterior_Teatro_Alla_Scala_high_quality_01.jpg",
+          "licenseName": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "creditJa": "Photo: John Picken / Wikimedia Commons / CC BY 2.0",
+          "modificationJa": "Resized to 1600px wide, keeping the aspect ratio, and converted to WebP. On screen, the edges are cut off to fit the screen shape.",
+          "checkedAt": "2026-10-31"
+        },
+        {
+          "id": "navigli_date_photo",
+          "path": "assets/tourism/dates/navigli.webp",
+          "width": 1600,
+          "height": 1066,
+          "altJa": "Naviglio Grande at dusk, and the streets along the canal",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sunset_On_Naviglio_Grande_(248958685).jpeg",
+          "licenseName": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "creditJa": "Photo: Marco Montagna / Wikimedia Commons / CC BY-SA 3.0",
+          "modificationJa": "Resized to 1600px wide, keeping the aspect ratio, and converted to WebP. On screen, the edges are cut off to fit the screen shape. The converted image is also under CC BY-SA 3.0.",
+          "checkedAt": "2026-10-31"
+        },
+        {
+          "id": "san_satiro_date_photo",
+          "path": "assets/tourism/dates/san_satiro.webp",
+          "width": 1600,
+          "height": 1066,
+          "altJa": "Bramante's false apse made with perspective, inside San Satiro church",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Milano_-_Santa_Maria_presso_San_Satiro_-_Interno_e_finto_coro_del_Bramante.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "Photo: Angels1964 / Wikimedia Commons / CC BY-SA 4.0",
+          "modificationJa": "Resized to 1600px wide, keeping the aspect ratio, and converted to WebP. On screen, the edges are cut off to fit the screen shape. The converted image is also under CC BY-SA 4.0.",
+          "checkedAt": "2026-10-31"
+        },
+        {
+          "id": "navigli_night_date_photo",
+          "path": "assets/tourism/dates/navigli_night.webp",
+          "width": 1600,
+          "height": 911,
+          "altJa": "The Naviglio Grande canal and its lights at night",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Milano_Naviglio_Grande_bei_Nacht_1.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "Photo: Zairon / Wikimedia Commons / CC BY-SA 4.0",
+          "modificationJa": "Resized to 1600px wide, keeping the aspect ratio, and converted to WebP. On screen, the edges are cut off to fit the screen shape. The converted image is also under CC BY-SA 4.0.",
+          "checkedAt": "2026-10-31"
+        },
+        {
+          "id": "brera_date_photo",
+          "path": "assets/tourism/dates/brera.webp",
+          "width": 1242,
+          "height": 1600,
+          "altJa": "Francesco Hayez's The Kiss on display at the Pinacoteca di Brera",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pinacoteca_di_Brera_0100_22.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "Photo: FrDr / Wikimedia Commons / CC BY-SA 4.0. Original work: Francesco Hayez, The Kiss (public domain).",
+          "modificationJa": "The label at the bottom of the photo was cropped out, and the image was resized and converted to WebP, keeping the aspect ratio. On screen, the edges are cut off to fit the screen shape. The converted image is also under CC BY-SA 4.0.",
+          "checkedAt": "2026-10-31"
+        },
+        {
+          "id": "roastery_exterior_date_photo",
+          "path": "assets/tourism/dates/palazzo_broggi.webp",
+          "width": 1600,
+          "height": 1200,
+          "altJa": "The outside of Palazzo Broggi, where the Roastery is. This is not the inside of the shop.",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palazzo_Broggi_-_ora_sede_di_Starbuck%27s_Reserve_Roastery.jpg",
+          "licenseName": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "creditJa": "Photo: Vincenzo Paolella / Wikimedia Commons / CC BY-SA 4.0",
+          "modificationJa": "Resized and converted to WebP, keeping the aspect ratio. On screen, the edges are cut off to fit the screen shape. The converted image is also under CC BY-SA 4.0.",
+          "checkedAt": "2026-10-31"
+        },
+        {
+          "id": "brera_courtyard_case_photo",
+          "path": "assets/tourism/brera-courtyard.webp",
+          "width": 1920,
+          "height": 1440,
+          "altJa": "The Brera Palace courtyard. You can see the arcades and columns, and a white statue in the center. The Camerino altarpiece is not in the photo.",
+          "isPlaceholder": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Brera,_Milan,_courtyard.jpg",
+          "licenseName": "CC0 1.0 Universal",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "creditJa": "Photo: Gerda Arendt (October 29, 2025), Wikimedia Commons / CC0 1.0",
+          "modificationJa": "The 1920×1440px reduced version on Commons was converted to WebP at the same size. No cropping, flipping or added drawing.",
+          "checkedAt": "2026-11-01"
+        }
+      ]
+    }
+  }
+}

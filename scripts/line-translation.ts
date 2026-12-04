@@ -19,7 +19,7 @@ export function checkTranslationTags(source: string): void {
     const where = `${knot ? `knot ${knot} の` : ""}${line}行目の「# translation:${value ? ` ${value}` : ""}」`;
     if (choice)
       throw new Error(`選択肢は日本語で書きます。選択肢に # translation: は書けません：${where}。訳を選択肢の文にし、英語版の英語は` +
-        "台本の英語の表（en/stories/places/<ファイル名>.json）に書いてください（# translation: in a choice）。");
+        "英語の台本（<ファイル名>.en.ink）に書いてください（# translation: in a choice）。");
     if (!value)
       throw new Error(`訳がありません：${where}。# translation: <日本語の訳> と書いてください（# translation: without a translation）。`);
     if (textLine === null)

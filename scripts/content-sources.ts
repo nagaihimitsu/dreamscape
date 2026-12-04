@@ -66,8 +66,11 @@ export type StorySource = {
 };
 /** A registration block's entry (its own fields), `line` the block's first line in the story. */
 export type RegistrationEntry = { kind: RegistrationKind; id: string; line: number; entry: Record<string, unknown> };
-/** A file of `en/` (the English of the layer's source file `source`, a path relative to the layer; scripts/english.ts). */
-export type EnglishSource = { file: string; layer: string; source: string; data: unknown };
+/**
+ * An English file (`<name>.en.ink`, `<name>.en.json`): the English of the layer's source file `source` beside it (a path
+ * relative to the layer), as written (`text`; docs/16 stage 4d, scripts/english.ts).
+ */
+export type EnglishSource = { file: string; layer: string; source: string; text: string };
 /**
  * A battle's quiz (docs/16 stage 4b-2), made from the quiz blocks of the battle's knot (`file`: its Ink file) and the sources
  * of its questions (the data files' `sources`): parsed, unvalidated JSON of the quiz schema.
@@ -140,7 +143,7 @@ export type ContentSources = {
   /** Each knot's story ID (docs/16 stage 4c-3): a scene's address is its knot's name, one in all the stories read. */
   knotFiles: ReadonlyMap<string, string>;
   tourFiles: TourSource[];
-  /** The English files (`en/**` of each layer; scripts/english.ts). Absent: none. */
+  /** The English files (`<name>.en.ink`, `<name>.en.json` beside their source files; scripts/english.ts). Absent: none. */
   englishFiles?: EnglishSource[];
   /** The journeys' data files, in the order their parts of a catalog join (layer, then the journey's before its cities' in manifest order). */
   dataFiles: DataFileSource[];
@@ -481,7 +484,11 @@ export function contentSourcesFromTree(tree: ContentTree): ContentSources {
         : item.layer.type === "journey" && item.relative.startsWith("stories/") && item.relative.endsWith(".ink")
           ? `（1つの場面だけのファイル（stories/<種類>/<名前>.ink）の形は、docs/16_SCENARIO_FORMAT.md の段階4c-5 でなくなりました。` +
             `場面は、その都市のフォルダの台本（cities/<都市>/*.ink）の knot に書いてください。A one-scene file is no longer read）`
-          : item.layer.type === "journey" ? `（旅行編のファイルの置き場は docs/16_SCENARIO_FORMAT.md の「フォルダ」。Not a file of a journey's layout）` : "";
+          // The English lists of en/ became copies beside their source files in docs/16 stage 4d.
+          : item.relative.startsWith("en/")
+            ? `（英語の訳は、元のファイルの隣の英語の写し（cities/<都市>/<名前>.en.ink・<名前>.data.en.json など）に書きます` +
+              `（docs/16_SCENARIO_FORMAT.md の段階4d）。en/ のフォルダは読みません。The English is a copy beside its source file）`
+            : item.layer.type === "journey" ? `（旅行編のファイルの置き場は docs/16_SCENARIO_FORMAT.md の「フォルダ」。Not a file of a journey's layout）` : "";
       throw new Error(`Unknown content file: ${item.file}${hint}`);
     }
     if (type.type === "public" || type.type === "photo")
@@ -489,7 +496,7 @@ export function contentSourcesFromTree(tree: ContentTree): ContentSources {
         [type.type === "photo" ? type.servedPath : item.relative.slice(PUBLIC_PREFIX.length), item.file]]);
     else if (type.type === "catalog") catalogFiles.set(type.kind, [...(catalogFiles.get(type.kind) ?? []), item]);
     else if (type.type === "data") dataFiles.push(readDataFile(item, type.cityId));
-    else if (type.type === "english") englishFiles.push({ file: item.file, layer: item.layer.id, source: type.source, data: parseJson(item.file, bytesOf(item)) });
+    else if (type.type === "english") englishFiles.push({ file: item.file, layer: item.layer.id, source: type.source, text: bytesOf(item).toString("utf8") });
     else if (type.type === "posts") postFiles.push({ cityId: type.cityId, file: item.file, layer: item.layer.id, source: bytesOf(item).toString("utf8") });
     else if (type.type === "story") {
       // The journey's scenario journey.ink: every journey may have one, so its story ID names the journey (docs/16 stage 4c-2).
