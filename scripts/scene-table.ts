@@ -8,12 +8,11 @@ import { choiceOption, moduleCalls, readHead, reachableKnots, type PlaceFile, ty
 import type { ContentWarning } from "./content-report";
 
 // The scene table of content:build (the unified event design, stage 3a, 3.3): the scenes of the
-// place files with their option tables, the head `# on_done:` of one-scene main files, and
-// the encounter catalogs read as the same table (the same scenes at the same moments with the
+// place files with their option tables, and the encounter catalogs read as the same table (the same scenes at the same moments with the
 // same money; no journey has one since Milan moved to place files on 2026-11-13).
 // Pure: the caller passes the read place files and the parsed catalogs.
 
-/** Where the catalogs point at a main part: the address (story file or knot) of each guide, battle, date, arrival and epilogue. */
+/** Where the catalogs point at a main part: the address (a place file's knot) of each guide, battle, date, arrival and epilogue. */
 export type MainAddresses = { address: string; main: SceneMain; cityId: string; title: string; kind: SceneKind }[];
 
 /** The fingerprint of a place-file scene: the file's declarations, the scene's knots and the scene's data (not its head). */
@@ -267,35 +266,6 @@ export function catalogScenes(encounters: readonly EncounterDefinition[], rules:
       done, conds: [], knots: [], fingerprint: fingerprint(event.storyId), origin: "catalog",
     };
   });
-}
-
-/**
- * A one-scene catalog encounter's choice tags (`# requires:`, `# rel:`, `# money:`, `# set:`, `# clue:`, `# memory:`,
- * `# then:`) joined to its catalog options by `# option:` (the catalog keeps the gift, the use, 「また今度」 and the reaction).
- */
-export function mergeCatalogChoiceTags(scene: SceneEntry, tagged: readonly SceneOption[]): SceneEntry {
-  if (!tagged.length) return scene;
-  const options = scene.options.map((option) => {
-    const tags = tagged.find((item) => item.id === option.id);
-    if (!tags) return option;
-    const money = (option.money ?? 0) + (tags.money ?? 0);
-    return { ...option, ...(tags.requires ? { requires: [...(option.requires ?? []), ...tags.requires] } : {}),
-      ...(tags.rel ? { rel: tags.rel } : {}), ...(money ? { money } : {}),
-      ...(tags.set ? { set: tags.set } : {}), ...(tags.clues ? { clues: tags.clues } : {}), ...(tags.memory ? { memory: tags.memory } : {}),
-      ...(tags.then ? { then: tags.then } : {}) };
-  });
-  for (const tags of tagged) if (!scene.options.some((option) => option.id === tags.id))
-    throw new Error(`# option: ${tags.id} in ${scene.story.storyId} is no option of the encounter ${scene.id} in encounters/catalog.json`);
-  return { ...scene, options };
-}
-
-/** The scene of a one-scene main file's head (`# on_done:`), named after the main part (3.3: a battle's ID, `<landmark>_guide`, `<city>_arrival`, `<city>_epilogue`). */
-export function mainFileSceneId(main: SceneMain): string {
-  if ("battle" in main) return main.battle;
-  if ("date" in main) return main.date;
-  if ("guide" in main) return `${main.guide}_guide`;
-  if ("arrival" in main) return `${main.arrival}_arrival`;
-  return `${main.epilogue}_epilogue`;
 }
 
 /** The references a scene's options and done effects make, checked against the declared content. */

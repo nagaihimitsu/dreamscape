@@ -7,7 +7,6 @@ import { contentSourcesFromTree, displayPath, loadContentSources } from "./conte
 import { validateContent } from "./content-validation";
 import { createParentDirectories, removeCreatedDirectories } from "./created-directories";
 import { jsonText, readSampleJourney, sampleEntriesOf, withoutOptionalParts, type SampleReadme } from "./sample-journey";
-import { chooseStoryCache, type StoryValidationCache } from "./story-validation-cache";
 
 // `npm run journey:new`: a new journey folder copied from the sample journey
 // (authoring/templates/sample_trip/). The sample's IDs, prefix, city and
@@ -203,7 +202,7 @@ export function newJourneyNameNotes(options: Pick<NewJourneyOptions, "nameJa" | 
  * folder that already holds drafts only (`journeys/<journeyId>/authoring/`,
  * prepared before the journey) gets its `content/` beside them.
  */
-export function createJourney(root: string, options: NewJourneyOptions, { storyCache }: { storyCache?: StoryValidationCache | null } = {}): CreatedJourney {
+export function createJourney(root: string, options: NewJourneyOptions): CreatedJourney {
   const sample = readSampleJourney(path.join(root, SAMPLE_JOURNEY_DIRECTORY));
   const reserved = sampleNames(sample.files);
   const checked = checkNewJourneyOptions(options, reserved);
@@ -233,7 +232,7 @@ export function createJourney(root: string, options: NewJourneyOptions, { storyC
       journeyFolders: [...sources.tree.journeyFolders, journeyId].sort(),
       files: new Map([...sources.tree.files, ...[...files].map(([file, bytes]): [string, Buffer | null] =>
         [`${folder}/${file}`, file.startsWith("public/") || !/\.(json|ink)$/u.test(file) ? null : bytes])]),
-    }), { storyCache: chooseStoryCache(storyCache) });
+    }));
   } catch (error) {
     throw new Error(`作った旅行編が内容の検証を通らなかったため、何も書き込んでいません: ${error instanceof Error ? error.message : String(error)}`, { cause: error });
   }

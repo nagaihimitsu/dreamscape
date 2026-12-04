@@ -250,7 +250,7 @@ export function recordGuideRead(
 ): GameState {
   const first = !state.completedGuideIds.includes(landmarkId);
   let next = first ? { ...state, completedGuideIds: [...state.completedGuideIds, landmarkId] } : state;
-  // The guide's main # on_done: (its knot head or its file's head): the first time it is read to its end (decision 37).
+  // The guide's main # on_done: (its knot's head): the first time it is read to its end (decision 37).
   const doneScene = first ? mainScene({ guide: landmarkId }) : undefined;
   if (doneScene) next = applyDoneEffects(next, doneScene.id, doneScene.done);
   return next;

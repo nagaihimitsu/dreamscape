@@ -19,7 +19,7 @@ export const episodeSchema = z
      * its city played). content:build stops when both are written (check 7).
      */
     when: conditionSchema.optional(),
-    /** A one-scene file (`epilogues/<city>`) or a place file's epilogue knot (`places/<file>.<knot>`; stage 3). */
+    /** A place file's epilogue knot (`places/<file>.<knot>`; stage 3). */
     epilogueStoryId: storyAddressSchema.optional(),
     battleId: id,
     titleJa: japanese,

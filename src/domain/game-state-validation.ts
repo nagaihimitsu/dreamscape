@@ -1,5 +1,5 @@
 import { battles, dates, effects, episodes, getCityContent, scenes, storyState } from "../content";
-import { fileDateScene, taggedDateScene } from "./reservations";
+import { taggedDateScene } from "./reservations";
 import { validateStorySnapshot } from "../story/runtime";
 import { decidesConfession } from "../content/schemas";
 import { activeDateStoryId, completedDateCount, dateBelongsToCity } from "./date-rules";
@@ -112,8 +112,6 @@ export function validateActiveDateState(state: GameState): void {
     // choices, so only each romance choice's own reaction is checked again; Ink's turn counts every choice.
     const tagged = taggedDateScene(date.id);
     const taggedForm = !!tagged;
-    // A one-scene date whose choice tags move the values (stage 3b): the values between and after its choices are not re-derived.
-    const fileMoves = !!fileDateScene(date.id)?.options.some((option) => option.rel);
     if (active.resolutionMode === "fixed") {
       if (!decidesConfession(date) || active.randomPlan.length || active.resolvedChoices.length || active.responseSnapshot)
         throw new Error("告白の結果記録が一致しません。");
@@ -132,7 +130,7 @@ export function validateActiveDateState(state: GameState): void {
           continue;
         }
         const previous = active.resolvedChoices[choiceNumber - 1];
-        if (previous && !fileMoves && (saved.before.affection !== previous.before.affection + (active.replay ? 0 : previous.deltas.affection) ||
+        if (previous && (saved.before.affection !== previous.before.affection + (active.replay ? 0 : previous.deltas.affection) ||
             saved.before.trust !== previous.before.trust + (active.replay ? 0 : previous.deltas.trust) ||
             saved.before.spark !== previous.before.spark + (active.replay ? 0 : previous.deltas.spark)))
           throw new Error("保存された関係値の履歴が一致しません。");
@@ -161,7 +159,7 @@ export function validateActiveDateState(state: GameState): void {
     )
       throw new Error("会話の進行記録が一致しません。");
     const lastResolution = active.resolvedChoices.at(-1);
-    if (active.resolutionMode === "random_v1" && lastResolution && !active.replay && !taggedForm && !fileMoves &&
+    if (active.resolutionMode === "random_v1" && lastResolution && !active.replay && !taggedForm &&
         (state.affection !== lastResolution.before.affection + lastResolution.deltas.affection ||
          state.trust !== lastResolution.before.trust + lastResolution.deltas.trust ||
          state.spark !== lastResolution.before.spark + lastResolution.deltas.spark))

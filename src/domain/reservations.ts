@@ -22,20 +22,13 @@ export const taggedDateScene = (dateId: string): SceneEntry | undefined => {
 };
 
 /**
- * A one-scene date's choice tags (stage 3b: a one-scene file takes the tags too): its scene (origin file) when its
- * choices have tags. Its romance choices keep their # effect:; the tags apply beside it.
- */
-export const fileDateScene = (dateId: string): SceneEntry | undefined => scenes.find((scene) => scene.origin === "file" && scene.kind === "date" &&
-  !!scene.main && "date" in scene.main && scene.main.date === dateId && scene.options.length > 0);
-
-/**
- * The tagged scene a story address starts (a place file's knot, or a one-scene file with a head or choice tags),
- * when there is one: a Debug test city's copy of a main part shares the address of a place file's knot.
+ * The tagged scene a story address starts (a place file's knot), when there is one: a Debug test city's copy of a main
+ * part shares the address of a place file's knot.
  */
 export const sceneOfAddress = (address: string | undefined): SceneEntry | undefined => address === undefined ? undefined :
-  scenes.find((scene) => scene.origin !== "catalog" && (scene.story.knot === undefined ? scene.story.storyId : `${scene.story.storyId}.${scene.story.knot}`) === address);
+  scenes.find((scene) => scene.origin === "place" && `${scene.story.storyId}.${scene.story.knot}` === address);
 
-/** The scene entry of a main part (a place file's knot or a one-scene file's head), when it has tags. */
+/** The scene entry of a main part (a place file's knot), when it has tags. */
 export const mainScene = (main: SceneMain): SceneEntry | undefined => scenes.find((scene) => scene.main && sameMain(scene.main, main));
 
 const played = (state: Readonly<GameState>, battleId: string) => state.battleRecords.some((record) => record.battleId === battleId && record.attempts > 0);

@@ -90,8 +90,7 @@ export function englishUnitFiles(sources: ContentSources, layer: ContentSources[
 }
 
 export function buildEnglish(sources: ContentSources, content: {
-  stories: Readonly<Record<string, string>>; storySources: Readonly<Record<string, string>>; storyModules: ReadonlySet<string>;
-  scenes: GeneratedScenes;
+  stories: Readonly<Record<string, string>>; storySources: Readonly<Record<string, string>>; scenes: GeneratedScenes;
 }): EnglishBuild {
   const statusOf = new Map(sources.manifests.flatMap((manifest) => {
     const status = manifest.data.english;
@@ -159,7 +158,7 @@ export function buildEnglish(sources: ContentSources, content: {
         "強調する語は、その行の英語の中の語にしてください（止めません）。" });
       let compiled: string;
       try {
-        compiled = content.storyModules.has(storyId) ? compileInk(source, file, { [MODULES_FILE]: MODULES_INK }) : compileInk(source, file);
+        compiled = compileInk(source, file, { [MODULES_FILE]: MODULES_INK });
       } catch (error) {
         throw new Error(`英語版の物語をコンパイルできません：${file}。訳に Ink の記号（# { } [ ] -> * など）が入っていないか確かめてください` +
           `（English story does not compile）。`, { cause: error });

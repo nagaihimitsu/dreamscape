@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { choiceOption, parseDone, readFileChoices, readHead, readMainFileHead, readPlaceFile, reachableKnots } from "./place-files";
+import { choiceOption, parseDone, readHead, readPlaceFile, reachableKnots } from "./place-files";
 import { compileInk } from "./ink-validation";
 import { MODULES_FILE, MODULES_INK } from "./modules-ink";
 
@@ -75,9 +75,6 @@ describe("place files", () => {
     expect(() => choiceOption(bare.knots[0].choices[0])).toThrow("needs # option:");
     const two = readPlaceFile("places/smp_x_tower", talk("# at: visit x\n# priority: +1\n", "* [Ask. # option: ask]\n    # clue: smp_a smp_b\n    -> END\n"));
     expect(() => choiceOption(two.knots[0].choices[0])).toThrow("# clue: takes an ID");
-    // A one-scene file's choice reads it too (readFileChoices).
-    expect(readFileChoices("encounters/smp_x", "* [Ask. # option: ask]\n    # clue: smp_x_clue_heard\n    -> END\n")[0].tags)
-      .toEqual([{ key: "clue", value: "smp_x_clue_heard", line: 2 }]);
   });
 
   it.each([
@@ -126,14 +123,7 @@ describe("place files", () => {
     expect(() => parseDone(["reward x"])).toThrow("# on_done: reward は使えません");
   });
 
-  it("reads the # on_done: and # then: at the top of a one-scene main file and blanks them", () => {
-    const { source, onDone, then } = readMainFileHead('VAR player_name = ""\n\n# on_done: money -300\n# then: epilogue\n# speaker: heroine\nline\n-> END\n');
-    expect(onDone).toEqual(["money -300"]);
-    expect(then).toBe("epilogue");
-    expect(source).toBe('VAR player_name = ""\n\n\n\n# speaker: heroine\nline\n-> END\n');
-  });
-
-  it("reads a date's # hint: (2026-11-13) in a date knot's head and a one-scene file's, and stops one on another scene", () => {
+  it("reads a date's # hint: (2026-11-13) in a date knot's head, and stops one on another scene", () => {
     const date = `${top}\n=== smp_x_date ===\n# scene: date\n# when: episodes x >= 1\n# hint: 塔の話を聞いたあとで\n「こんにちは」\n-> END\n`;
     const file = readPlaceFile("places/smp_x_tower", date);
     expect(file.source).not.toContain("# hint:");
@@ -141,9 +131,5 @@ describe("place files", () => {
     expect(() => readHead(readPlaceFile("places/smp_x_tower", talk("# at: visit x\n# priority: +1\n# hint: いつか\n")).knots[0]))
       .toThrow("# hint: is a date's head tag");
     expect(() => readPlaceFile("places/smp_x_tower", `${top}\n=== smp_x_date ===\n# scene: date\n# hint:\n「こんにちは」\n-> END\n`)).toThrow("Empty head tag");
-    const head = readMainFileHead('VAR player_name = ""\n# hint: 朝市のあとで\n# speaker: heroine\nline\n-> END\n');
-    expect(head).toEqual({ source: 'VAR player_name = ""\n\n# speaker: heroine\nline\n-> END\n', onDone: [], hint: "朝市のあとで" });
-    expect(() => readMainFileHead("# hint: 一\n# hint: 二\nline\n")).toThrow("Write # hint: once");
-    expect(() => readMainFileHead("# hint:\nline\n")).toThrow("Empty head tag: # hint:");
   });
 });

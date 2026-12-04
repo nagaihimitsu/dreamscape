@@ -3,7 +3,7 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { buildContent } from "../../scripts/content-pipeline";
-import { changeCatalogEntry, changeMilanEffects, oneSceneCafeDate, oneSceneConfession, prepareContentFixture, storySourceFile } from "./test-fixtures";
+import { changeCatalogEntry, changeMilanEffects, prepareContentFixture, storySourceFile } from "./test-fixtures";
 import { storyFileOf } from "./story-address";
 import dateData from "./generated/content/romance/date_catalog.json";
 
@@ -37,12 +37,10 @@ describe("response profile cross-file validation", () => {
   });
 
   it("rejects an outcome effect that attempts to use a response profile", async () => {
-    // The one-scene confession's outcome effects (Milan's confession is a place file's knot without them since 2026-11-13).
-    await oneSceneConfession(fixture);
+    // An outcome effect of the romance effect catalog (Milan has none since 2026-11-13: the test adds it).
     await changeMilanEffects(fixture, (data) => {
-      const outcome = data.effects.find((effect: { id: string }) => effect.id === "milano_confession_accepted");
-      expect(outcome.outcome).toBe("accepted");
-      outcome.responseProfileId = "attentive";
+      data.effects.push({ id: "milano_confession_accepted", affectionDelta: 0, memoryId: "milano_confession_promise", outcome: "accepted",
+        responseProfileId: "attentive" });
     });
     await expect(buildContent(fixture, false)).rejects.toThrow(/Confession outcome cannot use a response profile/);
   });
@@ -95,14 +93,5 @@ describe("response profile cross-file validation", () => {
       catalog.effects.push({ id: "unused_memoryless_effect", affectionDelta: 0, responseProfileId: "attentive" });
     });
     await expect(buildContent(fixture, false)).rejects.toThrow(/outside recovery: unused_memoryless_effect/);
-  }, 120_000);
-
-  it("rejects a memoryless effect used by an ordinary date", async () => {
-    // An ordinary date written with # effect: (a one-scene file; Milan's dates are knots of place files and name none).
-    await oneSceneCafeDate(fixture);
-    await changeMilanEffects(fixture, (data) => {
-      delete data.effects.find((effect: { id: string }) => effect.id === "sound_cafe_01_2_1").memoryId;
-    });
-    await expect(buildContent(fixture, false)).rejects.toThrow(/outside recovery: sound_cafe_01_2_1/);
   }, 120_000);
 });

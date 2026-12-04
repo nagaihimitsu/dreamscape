@@ -886,8 +886,8 @@ const parasolFieldFor = (tuning: ParasolTuning) => function ParasolField({ param
     const at = view.last.at;
     setRecent({ round: count - 1, found: view.done[count - 1].found, at });
     // The next round's first place takes the focus when the pressed place went with the round (its buttons are new).
-    // The page is read through the field's own node (ownerDocument), not the global: skins stay free of page globals
-    // (story-validation-cache.test.ts), since the story validator loads them through their definitions.
+    // The page is read through the field's own node (ownerDocument), not the global: skins stay free of page globals,
+    // since content:build's scene walk loads them (in Node) through their definitions.
     const field = fieldRef.current;
     const page = field?.ownerDocument;
     if (count < setup.rounds.length && field && page && (!page.activeElement || page.activeElement === page.body))

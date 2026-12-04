@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { zodIssues } from "../../tests/fixtures/zod-issues";
 import profileData from "./generated/content/romance/response_profiles.json";
 import { responseProfileCatalogSchema } from "./schemas";
-import { compileInk, validateNoInkRandom, validateStory } from "../../scripts/ink-validation";
+import { compileInk, validateNoInkRandom } from "../../scripts/ink-validation";
 
 const profile = profileData.profiles[0];
 
@@ -51,101 +51,5 @@ VAR message = "RANDOM(1, 2)"
 -> END
 `;
     expect(() => validateNoInkRandom(compileInk(source))).not.toThrow();
-  });
-});
-
-const context = { effectIds: ["effect_a", "effect_b", "effect_c"], backgroundIds: [], emotionIds: [] };
-const effects = ["effect_a", "effect_b", "effect_c"].map((id) => ({ id, affectionDelta: 0, responseProfileId: "attentive" }));
-const header = `VAR player_name = ""
-VAR heroine_name = ""
-VAR romance_result = "neutral"
-VAR affection_delta = 0
-VAR trust_delta = 0
-VAR spark_delta = 0
-`;
-const choices = ["a", "b", "c"].map((c) => `* [選択${c}]
-    # effect: effect_${c}
-    {romance_result == "positive":
-        届いた${c}。
-    - else:
-        届かなかった${c}。
-    }
-    -> END
-`).join("\n");
-
-function validate(source: string, onWarning?: (message: string) => void) {
-  return validateStory(compileInk(source), context,
-    { choiceCount: 1, effectCount: 1, kind: "special" }, {}, effects, undefined,
-    { available: [], known: [] }, true, undefined, undefined, onWarning);
-}
-
-describe("random reaction Ink validation", () => {
-  it("executes all three choices with both reactions", () => {
-    expect(validate(header + choices)).toBe(6);
-  });
-
-  it("rejects a missing choice effect", () => {
-    expect(() => validate(header + choices.replace("    # effect: effect_a\n", ""))).toThrow(/exactly one effect/);
-  });
-
-  it("rejects multiple effects on a choice", () => {
-    expect(() => validate(header + choices.replace("    # effect: effect_a", "    # effect: effect_a\n    # effect: effect_b"))).toThrow(/exactly one effect/);
-  });
-
-  it("rejects an undeclared result variable", () => {
-    expect(() => validate(header.replace('VAR romance_result = "neutral"\n', "") + choices)).toThrow(/Unresolved variable: romance_result/);
-  });
-
-  it("rejects an effect without a response profile", () => {
-    const input = effects.map((effect) => ({ id: effect.id, affectionDelta: 0 }));
-    expect(() => validateStory(compileInk(header + choices), context,
-      { choiceCount: 1, effectCount: 1, kind: "special" }, {}, input, undefined,
-      { available: [], known: [] }, true)).toThrow(/needs a response profile/);
-  });
-
-  it("warns, without stopping, about reaction paths that show the same dialogue (decision 39)", () => {
-    const warnings: string[] = [];
-    expect(() => validate(header + choices.replace("届かなかったa。", "届いたa。"), (message) => warnings.push(message))).not.toThrow();
-    expect(warnings).toHaveLength(1);
-    expect(warnings[0]).toContain("read the same");
-  });
-
-  it("rejects choice effects that depend on the hidden outcome", () => {
-    const variableEffect = choices.replace(
-      '    # effect: effect_a\n    {romance_result == "positive":\n        届いたa。\n    - else:\n        届かなかったa。',
-      '    {romance_result == "positive":\n        # effect: effect_a\n        届いたa。\n    - else:\n        # effect: effect_b\n        届かなかったa。',
-    );
-    expect(() => validate(header + variableEffect)).toThrow(/must not depend/);
-  });
-});
-
-describe("shared normal-date choice effects", () => {
-  const first = "common_date_first_attentive";
-  const second = "common_date_second_attentive";
-  const sharedContext = { effectIds: [first, second], backgroundIds: [], emotionIds: [] };
-  const sharedEffects = [first, second].map((id) => ({ id, affectionDelta: 0, responseProfileId: "attentive" }));
-  const source = (id: string) => header + ["a", "b", "c"].map((c) => `* [選択${c}]
-    # effect: ${id}
-    {romance_result == "positive":
-        届いた${c}。
-    - else:
-        届かなかった${c}。
-    }
-    -> END
-`).join("\n");
-  const check = (id: string, kind: "normal" | "special") => validateStory(
-    compileInk(source(id)), sharedContext,
-    { choiceCount: 1, effectCount: 1, kind }, {}, sharedEffects, undefined,
-    { available: [], known: [] }, true,
-  );
-
-  it("permits a shared effect in the first normal-date choice", () => {
-    expect(check(first, "normal")).toBe(6);
-  });
-  it("rejects a second-choice effect in the first choice", () => {
-    expect(() => check(second, "normal")).toThrow(/wrong choice/);
-  });
-  it("rejects shared normal-date effects in special events", () => {
-    expect(() => check(first, "special")).toThrow(/wrong choice/);
   });
 });

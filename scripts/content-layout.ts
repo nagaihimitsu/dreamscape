@@ -231,10 +231,8 @@ export function classifyContentFile(relative: string, layer: LayerType): Content
     const story = /^([^/.]+)\.ink$/u.exec(name);
     if (story) return { type: "story", id: scenarioStoryId(story[1]), cityId };
   }
-  // Until stage 4c (docs/16_SCENARIO_FORMAT.md): a story of one scene in its own file (stories/<folder>/<name>.ink, story
-  // ID <folder>/<name>; no journey has one, the checks of that form still use it). Place files and posts are only in cities/ and at the layer's root.
-  const oneScene = /^stories\/((?!places\/|posts\/)[^/.]+\/[^/.]+)\.ink$/u.exec(relative);
-  if (oneScene) return { type: "story", id: oneScene[1] };
+  // A journey's scenarios are only in cities/ and at the layer's root (a story of one scene in its own file,
+  // stories/<folder>/<name>.ink, was removed in docs/16 stage 4c-5: content-sources.ts names it).
   return { type: "unknown" };
 }
 

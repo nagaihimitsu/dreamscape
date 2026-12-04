@@ -31,12 +31,9 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
       # content:build, typecheck, vite build, then the check that dist holds
-      # no Debug or test code (scripts/check-dist.ts). The official content
-      # check validates every Ink branch without the validation cache.
+      # no Debug or test code (scripts/check-dist.ts).
       - name: Build content, check types and build for production
         run: npm run build
-        env:
-          DREAMSCAPE_INK_CACHE: "off"
 
   unit-shard:
     # Unit tests run by hand only (workflow_dispatch); pull requests check the build.
@@ -63,9 +60,7 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci
-      # pretest builds the content first. The Ink validation cache lives in
-      # node_modules/.cache, which npm ci starts empty: the tests reuse only
-      # results computed in this job.
+      # pretest builds the content first.
       - name: Run this part of the unit tests
         run: npm test -- --shard=${{ matrix.shard }}/${{ strategy.job-total }}
 

@@ -5,7 +5,7 @@
 
 ## 旅行編フォルダのデータ契約
 - 旅行編は `journeys/<journeyId>/content/manifest.json` で登録し、都市・移動・Ink・クイズ・カタログを `content/` 直下の共通データと同じ相対パスで置く。統合規則・生成物・予約された名前・追加手順は [技術設計](02_TECH_ARCHITECTURE.md#統合の規則) を参照する。
-- 上のIDを含むすべてのIDは全旅行編で一意（統合時に重複をエラーにする）。`storyId` はその層の `stories/` からの相対パス（`.ink` を除く）で、旅行編フォルダ名を含まない。
+- 上のIDを含むすべてのIDは全旅行編で一意（統合時に重複をエラーにする）。`storyId` は、都市のフォルダの台本なら `places/<ファイル名>`（根元の `journey.ink` は `places/<旅行編ID>_journey`）、場面はその後ろに `.<knot>` を付けたもので、旅行編フォルダ名を含まない（1つの場面だけのファイル `stories/<種類>/<名前>.ink` は[台本の形](16_SCENARIO_FORMAT.md#4c-5-で作ったもの2026-12-04)の4c-5 でなくした。[技術設計](02_TECH_ARCHITECTURE.md#ストーリーidとidの名前空間)）。
 - 旅行編フォルダの項目は自分の `manifest.json` の都市だけを扱い、参照先は同じ旅行編か共通データに限る。共通データは都市・旅行編の項目を参照しない（`content:build` が検査）。
 - `manifest.json` の都市名（`cities[].nameJa`）は都市ファイルの `nameJa` と同じ。`productionStatus: "complete"` の都市は都市フィナーレを持つ。画像は同じ旅行編の `public/` か直下の `public/` のもの（共通データは直下だけ）。`authoring` のパスは `journeys/<journeyId>/authoring/` の中の相対パス（いずれも `content:build` がエラーにする。読み込まれないファイル・参照されない配信ファイル・接頭辞のないIDは警告。[生成時の検査と報告](02_TECH_ARCHITECTURE.md#生成時の検査と報告)）。
 - 都市の欄（`cities/<cityId>/<cityId>.data.json` の `city`）の任意の `backdropAssetId` は、同じ旅行編の観光画像のID（街歩きの画面の背景。ないとき・仮の画像のときは無地。別の旅行編の画像や知らないIDは `content:build` のエラー。[技術設計](02_TECH_ARCHITECTURE.md#画像の出典と自作の絵)）。自作の絵を背景にするときは代わりに任意の `backdropImagePath`（同じ旅行編の `public/` が配信し、その旅行編の `presentation/own-artwork.json` にある絵のパス。ないファイル・一覧にない絵・`backdropAssetId` との両方の指定は `content:build` のエラー）。移動の欄（同じデータファイルの `travel`）の地点の任意の `photoAssetId` も、同じ旅行編の観光画像のID（街歩きの札の写真。宿の札はこの欄の写真だけ。同じくエラーの検査がある）。移動の設定（同じデータファイルの `travelSettings`）の任意の `waitPhotoAssetId`・`tourPhotoAssetId`（「待機」と「ツアー」の札の写真）と、店（`shop/catalog.json` の `shops[]`）の任意の `photoAssetId`（店の札の写真）も同じ（2026-11-25）。行の写真と背景の縮小版は生成物で、元の写真の出典を引き継ぐ（[生成物](02_TECH_ARCHITECTURE.md#生成物手動で編集しない)）。

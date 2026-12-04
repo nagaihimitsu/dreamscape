@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { sceneGivenClues, type SceneEntry } from "../src/content/scene-schemas";
-import { checkSceneReferences, mergeCatalogChoiceTags, type SceneReferences } from "./scene-table";
+import { checkSceneReferences, type SceneReferences } from "./scene-table";
 
 // A clue heard in conversation (2026-11-18) in content:build's scene table: the clues a choice's # clue: and a head's
-// # on_done: clue name exist and belong to the scene's journey (A2), a one-scene catalog encounter's # clue: joins its
-// catalog option, and the scenes that give a clue are one set (the save check, the clue book).
+// # on_done: clue name exist and belong to the scene's journey (A2), and the scenes that give a clue are one set (the save
+// check, the clue book).
 
 const scene = (change: Partial<SceneEntry> = {}): SceneEntry => ({
   id: "smp_x_talk", kind: "talk", cityId: "x_town", story: { storyId: "places/smp_x_town", knot: "smp_x_talk" }, at: [{ visit: "x_tower" }],
@@ -24,12 +24,6 @@ describe("the clues of the scene table", () => {
       .toThrow("Unknown clue in the choice ask (# clue:) of places/smp_x_town (smp_x_talk): no_clue (register it in tourism/catalog.json clues)");
     expect(() => checkSceneReferences(scene({ done: { clues: ["y_clue"] } }), refs))
       .toThrow("A clue of another journey in # on_done: clue of places/smp_x_town (smp_x_talk): y_clue belongs to trip_y, the scene to trip_x");
-  });
-
-  it("join a one-scene catalog encounter's # clue: to its catalog option", () => {
-    const catalog = scene({ origin: "catalog", options: [{ id: "ask", knot: "smp_x_talk", money: -10 }, { id: "nod", knot: "smp_x_talk" }] });
-    expect(mergeCatalogChoiceTags(catalog, [{ id: "ask", knot: "smp_x_talk", clues: ["x_clue"] }]).options)
-      .toEqual([{ id: "ask", knot: "smp_x_talk", money: -10, clues: ["x_clue"] }, { id: "nod", knot: "smp_x_talk" }]);
   });
 
   it("are one set of every scene's # clue: and # on_done: clue", () => {

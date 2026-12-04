@@ -1,32 +1,25 @@
 import { Story } from "inkjs";
 import { describe, expect, it } from "vitest";
 import { compileInk } from "./ink-validation";
-import { validateEpilogue } from "./epilogue-validation";
 import {
-  bindCondAssignment, compiledConditionTexts, COND_DECLARATION, COND_FALLBACK, condWalk, forEachCondAssignment,
-  parseSceneConditions, readSceneConditions,
+  bindCondAssignment, compiledConditionTexts, condWalk, forEachCondAssignment, parseSceneConditions, readSceneConditions,
 } from "./scene-conditions";
 
-// A scene's cond("…") at content:build (unified event design stage 2a, decisions 10 and 40).
-const declared = (body: string, vars = "") => `VAR player_name = ""\nVAR heroine_name = ""\n${vars}${COND_DECLARATION}\n${body}\n${COND_FALLBACK.join("\n")}\n`;
+// A scene's cond("…") at content:build (unified event design stage 2a, decision 10). A place file reaches cond through
+// modules.ink; these stories, compiled on their own, declare it and its stand-in themselves.
+const declared = (body: string) => `VAR player_name = ""\nVAR heroine_name = ""\nEXTERNAL cond(text)\n${body}\n=== function cond(text) ===\n~ return false\n`;
 
 describe("reading a scene's cond texts", () => {
-  it("lists each literal text once, in the order written, and skips comments, the declaration and the stand-in", () => {
-    const source = declared(`// cond("in a comment")\n/* cond("in a block") */\n{ cond("money >= 300"): rich }\n` +
-      `* {cond("couple")} [A]\n* [B {cond("money >= 300"): x}]\n`);
+  it("lists each literal text once, in the order written, and skips comments", () => {
+    const source = `INCLUDE modules.ink\n-> DONE\n// cond("in a comment")\n/* cond("in a block") */\n{ cond("money >= 300"): rich }\n` +
+      `* {cond("couple")} [A]\n* [B {cond("money >= 300"): x}]\n`;
     expect(readSceneConditions(source)).toEqual(["money >= 300", "couple"]);
-    expect(readSceneConditions("VAR player_name = \"\"\nHello.\n")).toEqual([]);
-  });
-
-  it("stops a one-scene file that calls cond without its declaration, with the three lines to add (decision 40)", () => {
-    const missing = () => readSceneConditions(`VAR player_name = ""\n{ cond("couple"): yes }\n${COND_FALLBACK.join("\n")}\n`);
-    expect(missing).toThrow(`add the line\n  EXTERNAL cond(text)\nafter the VAR lines`);
-    expect(missing).toThrow(`the two lines\n  === function cond(text) ===\n  ~ return false`);
+    expect(readSceneConditions("INCLUDE modules.ink\n-> DONE\nHello.\n")).toEqual([]);
   });
 
   it("stops a cond without one literal text", () => {
-    expect(() => readSceneConditions(declared(`~ temp text = "couple"\n{ cond(text): yes }`))).toThrow("cond takes one condition written as text in quotes");
-    expect(() => readSceneConditions(declared(`{ cond("a" + "b"): yes }`))).toThrow("(line 4)");
+    expect(() => readSceneConditions(`~ temp text = "couple"\n{ cond(text): yes }`)).toThrow("cond takes one condition written as text in quotes");
+    expect(() => readSceneConditions(`INCLUDE modules.ink\n-> DONE\n\n{ cond("a" + "b"): yes }`)).toThrow("(line 4)");
   });
 
   it("reads each text as a condition, naming the text that is not one", () => {
@@ -64,10 +57,15 @@ describe("walking the texts' values", () => {
   });
 
   it("stops a scene that breaks only in one combination, naming it", () => {
-    const compiled = compileInk(declared(`It begins.\n{ cond("couple") && not cond("rel trust >= 2"): -> wait }\nIt ends.\n-> END\n=== wait ===\n* [Wait] waited\n- -> END`,
-      'VAR player_address = ""\nVAR romance_stage = 1\nVAR ending_reached = false\n'));
-    const context = { effectIds: [], backgroundIds: [], emotionIds: [] };
-    expect(() => validateEpilogue(compiled, context)).toThrow('(with cond("couple") true, cond("rel trust >= 2") false)');
+    const compiled = compileInk(declared(`It begins.\n{ cond("couple") && not cond("rel trust >= 2"): -> wait }\nIt ends.\n-> END\n=== wait ===\n* [Wait] waited\n- -> END`));
+    // A walk that refuses a choice (as a linear scene's walk does).
+    const linear = (bind: (story: Story) => void) => {
+      const story = new Story(compiled);
+      bind(story);
+      story.ContinueMaximally();
+      if (story.currentChoices.length) throw new Error("A linear scene reaches a choice");
+    };
+    expect(() => forEachCondAssignment(compiled, linear)).toThrow('A linear scene reaches a choice (with cond("couple") true, cond("rel trust >= 2") false)');
     let walks = 0;
     forEachCondAssignment(compiled, () => { walks++; });
     expect(walks).toBe(4);

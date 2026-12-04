@@ -20,7 +20,6 @@ import { advanceOccasion, commitThen, leaveObservation, occasionSteps, planThen 
 import { visitOrder, visitSlot, type MomentEntry, type VisitSlot } from "./encounter-moments";
 import { battles, cityContents, episodes } from "../content";
 import { applyChoiceEffects, applyDoneEffects, changesRelationship, choiceDisplay, doneReserve, insertedDoneReserve, placeSceneById, sceneById, sceneOption, type ChoiceDisplay } from "./scene-effects";
-import type { SceneOption } from "../content/scene-schemas";
 import { itemHeldIn, itemUsableIn } from "./item-cities";
 import { sceneRunsIn } from "../content/journeys";
 import { leftCityIds } from "./round-trip";
@@ -74,21 +73,6 @@ export function sceneSchedule(landmarkId: string): { before: string[]; after: st
 }
 const unavailable = (reason: string): Availability => ({ available: false, reason });
 const available: Availability = { available: true, reason: "" };
-
-/**
- * The choice tags of a one-scene catalog encounter (stage 3b: a one-scene file takes the tags too), joined to its
- * catalog option by content:build: the part the catalog fields do not apply (requires, rel, money beyond the cost, flags, memories, then:).
- */
-function catalogTagOption(event: EncounterDefinition, option: EncounterDefinition["options"][number]): SceneOption | undefined {
-  const scene = sceneById(event.id);
-  const tags = scene?.origin === "catalog" ? sceneOption(scene, option.id) : undefined;
-  if (!tags) return undefined;
-  const money = (tags.money ?? 0) + (option.cost ?? 0);
-  const { give: _give, use: _use, profile: _profile, later: _later, requires, ...rest } = tags;
-  const extra = requires?.filter((condition) => !("item" in condition && condition.item.id === option.requiresItemId));
-  const own = { ...rest, ...(money ? { money } : { money: undefined }), ...(extra?.length ? { requires: extra } : {}) };
-  return Object.keys(own).some((key) => key !== "id" && key !== "knot" && key !== "translated" && own[key as keyof typeof own] !== undefined) ? own : undefined;
-}
 
 /** A tagged choice follows its stable ID; older Ink uses its original order. */
 export function encounterChoiceOption(event: EncounterDefinition, choice: StoryFrame["choices"][number]) {
@@ -217,10 +201,7 @@ export function encounterChoiceDisplay(state: GameState, index: number): ChoiceD
     return { show: "hidden" };
   const availability = getEncounterOptionAvailability(state, index);
   if (!availability.available) return { show: "grey", reason: availability.reason, cost: option?.cost };
-  // Its choice tags (a one-scene file's): hidden or greyed out the same way as a place file's.
-  const tags = event && option ? catalogTagOption(event, option) : undefined;
-  const shown = tags ? choiceDisplay(state, tags) : { show: "open" as const };
-  return shown.show === "open" ? { show: "open", cost: option?.cost } : shown.show === "hidden" ? shown : { ...shown, cost: option?.cost };
+  return { show: "open", cost: option?.cost };
 }
 
 export function getEncounterOptionAvailability(state: GameState, index: number): Availability {
@@ -423,12 +404,6 @@ export function chooseEncounter(state: GameState, index: number, expectedRevisio
     romanceResolution = { profileId: profile.id, before: { affection: state.affection, trust: state.trust, spark: state.spark }, deltas, result: resolution.result };
     next = { ...next, affection: next.affection + deltas.affection, trust: next.trust + deltas.trust, spark: next.spark + deltas.spark };
   }
-  // A one-scene file's choice tags, after the catalog's fields, before Ink goes on (4.4).
-  const tags = catalogTagOption(event, option);
-  if (tags) {
-    if (encounterChoiceDisplay(state, index).show !== "open") return state;
-    next = applyChoiceEffects(next, event.id, tags, nextRoll).state;
-  }
   const step = selectStoryChoice(activeStoryId(active, active.storyId), active.storyState, active.frame, index, next.memories, {}, { ...variables(next), romance_result: result }, next.inventory, sceneConditionReader(next));
   const chosen = { ...next, revision: state.revision + 1, activeEncounter: withStep({ ...active, selectedOptionId: option.id, romanceResolution }, step) };
   return chosen;
@@ -546,8 +521,7 @@ function finishEncounterScene(state: GameState, expectedRevision: number): GameS
   }
   // A gift changes relationship values, but remains distinct from a completed
   // date. Apply the existing thresholds only after its scene finishes.
-  const tags = catalogTagOption(event, option);
-  return active.romanceResolution || tags?.rel ? evaluateProgression(next) : next;
+  return active.romanceResolution ? evaluateProgression(next) : next;
 }
 
 /**
@@ -565,8 +539,8 @@ function validateItemUses(state: GameState): void {
       if (use.optionId === undefined) return status === "used" && !!tagged.done.use?.includes(id);
       const option = sceneOption(tagged, use.optionId);
       const running = state.activeEncounter?.encounterId === tagged.id && !!state.activeEncounter.chosen?.some((item) => item.optionId === option?.id);
-      // A battle's conversation choice (stage 5; a place file's battle knot or a one-scene battle file): applied by its run
-      // (still going), or on its first play (its result recorded). Only that, whatever file the battle is written in.
+      // A battle's conversation choice (stage 5; a place file's battle knot): applied by its run (still going), or on its
+      // first play (its result recorded).
       const battleId = tagged.kind === "battle" && tagged.main && "battle" in tagged.main ? tagged.main.battle : undefined;
       const byBattle = !!battleId && (state.battleRecords.some((record) => record.battleId === battleId) ||
         (state.activeBattle?.battleId === battleId && !!option && state.activeBattle.appliedOptionIds.includes(option.id)));
@@ -671,9 +645,8 @@ export function validateEncounterState(state: GameState): void {
     if (!profile || option?.responseProfileId !== resolution.profileId) fail();
     const expected = resolveRomanceChoice(profile!, resolution.before, active.romanceRoll);
     const small = (n: number) => Math.max(-1, Math.min(1, n));
-    const tagRel = (option && catalogTagOption(event, option)?.rel) ?? {};
     if (resolution.result !== expected.result || (["affection", "trust", "spark"] as const).some((key) =>
-      resolution.deltas[key] !== small(expected.deltas[key]) || state[key] !== resolution.before[key] + resolution.deltas[key] + (tagRel[key] ?? 0))) fail();
+      resolution.deltas[key] !== small(expected.deltas[key]) || state[key] !== resolution.before[key] + resolution.deltas[key])) fail();
   }
   if (active.phase !== "story" && (!event!.quiz || !active.selectedOptionId)) fail();
   if ((active.phase === "quiz" || active.phase === "feedback") && (active.storyId !== event!.storyId || !active.frame.ended)) fail();

@@ -4,9 +4,9 @@ import { conditionSchema } from "./condition-schemas";
 
 /**
  * When an encounter is looked up: the observation at the encounter's own
- * landmark (also when `at` and `priority` are left out). An encounter whose Ink
- * starts with the head tags `# at: visit <landmark>` and `# priority:` gets its
- * rule from content:build (scripts/encounter-head.ts) with `priority` instead.
+ * landmark (also when `at` and `priority` are left out). An encounter of a place
+ * file's knot with the head tags `# at: visit <landmark>` and `# priority:` gets its
+ * rule from content:build (scripts/scene-table.ts) with `priority` instead.
  */
 const momentsSchema = z.custom<["observe"]>().superRefine((value, context) => {
   if (!Array.isArray(value) || value.length !== 1 || value[0] !== "observe")

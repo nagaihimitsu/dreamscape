@@ -254,7 +254,7 @@ export function advanceCityEpilogue(
         ? state.viewedEpilogueCityIds
         : [...state.viewedEpilogueCityIds, finale.cityId],
     };
-    // Its file's head # on_done: (the arrival: once per city; the epilogue: the first time it is read).
+    // Its knot's head # on_done: (the arrival: once per city; the epilogue: the first time it is read).
     const scene = first ? epilogueScene(active) : undefined;
     // Its moment (stage 4) goes on: the scenes after it, a then: of it.
     if (!scene) return advanceRunningOccasion(closed);

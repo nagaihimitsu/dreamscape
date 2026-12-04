@@ -19,24 +19,23 @@ beforeAll(() => {
 });
 
 /** The sample's sources with some of its parts changed (a file inside the sample folder, or a data file's section `<file>#<section>`). */
-function sampleWith(changes: Record<string, (text: string) => string>, added: Record<string, string> = {}): ContentSources {
+function sampleWith(changes: Record<string, (text: string) => string>): ContentSources {
   const files = new Map(sample.tree.files);
   for (const [entry, change] of Object.entries(changes)) {
     const { file, section } = sampleEntry(entry);
     files.set(`${prefix}${file}`, Buffer.from(changeEntryText(files.get(`${prefix}${file}`)!.toString("utf8"), section, change)));
   }
-  for (const [file, text] of Object.entries(added)) files.set(`${prefix}${file}`, Buffer.from(text));
   return contentSourcesFromTree({ ...sample.tree, files });
 }
 /** The city end without its own then: epilogue lines, and with the given knots: their then: epilogue is the only way to the epilogue. */
 const onlyStarter = (knots: string) => (text: string) => `${text.split("\n").filter((line) => line.trim() !== "# then: epilogue").join("\n")}\n${knots}`;
 const talk = (at: string, extra = "") => `\n=== smp_mihon_zz_starter ===\n# scene: talk\n# at: ${at}\n# priority: -1\n${extra}# then: epilogue\n# sources: none\n# speaker: heroine\n「行こうか」\n-> END\n`;
 const NO_WAY = /No way to start the epilogue of city mihon/u;
-/** A city arrival for mihon (the sample has none), its conversation's head given. */
+/** A city arrival for mihon (the sample has none): a knot of the hotel's place file, its conversation's head given. */
 const arrival = (head: string) => ({
-  "cities/mihon/mihon.data.json#city": (text: string) => JSON.stringify({ ...JSON.parse(text), arrivalStoryId: "arrivals/mihon" }),
-  added: { "stories/arrivals/mihon.ink": "// 見本の到着（架空）。\nVAR player_name = \"\"\nVAR heroine_name = \"\"\nVAR player_address = \"\"\n" +
-    `VAR romance_stage = 1\nVAR ending_reached = false\n\n${head}# background: smp_bg_mihon_hotel\n# speaker: heroine\n「着いたね」\n-> END\n` },
+  "cities/mihon/mihon.data.json#city": (text: string) => JSON.stringify({ ...JSON.parse(text), arrivalStoryId: "places/smp_mihon_hotel.smp_mihon_arrival" }),
+  "cities/mihon/smp_mihon_hotel.ink": (text: string) =>
+    `${text}\n=== smp_mihon_arrival ===\n# scene: arrival\n${head}# background: smp_bg_mihon_hotel\n# speaker: heroine\n「着いたね」\n-> END\n`,
 });
 
 describe("check 9: a then: epilogue at a stage-4 moment (3.3, 3.9 (d))", () => {
@@ -50,13 +49,12 @@ describe("check 9: a then: epilogue at a stage-4 moment (3.3, 3.9 (d))", () => {
   });
 
   it("reaches an arrival's own then: epilogue, and an arrival's scene whose condition holds as the city starts", () => {
-    const { added, ...city } = arrival("# then: epilogue\n");
-    expect(() => validateContent(sampleWith({ ...city, [CITY_END]: onlyStarter("") }, added))).not.toThrow();
+    expect(() => validateContent(sampleWith({ ...arrival("# then: epilogue\n"), [CITY_END]: onlyStarter("") }))).not.toThrow();
     const plain = arrival("");
-    expect(() => validateContent(sampleWith({ "cities/mihon/mihon.data.json#city": plain["cities/mihon/mihon.data.json#city"], [CITY_END]: onlyStarter(talk("arrive mihon")) }, plain.added))).not.toThrow();
+    expect(() => validateContent(sampleWith({ ...plain, [CITY_END]: onlyStarter(talk("arrive mihon")) }))).not.toThrow();
     // The arrival comes once, as the city starts: a condition that only later play makes true never holds there.
-    expect(() => validateContent(sampleWith({ "cities/mihon/mihon.data.json#city": plain["cities/mihon/mihon.data.json#city"],
-      [CITY_END]: onlyStarter(talk("arrive mihon", "# when: visited mihon_clock_tower\n")) }, plain.added))).toThrow(NO_WAY);
+    expect(() => validateContent(sampleWith({ ...plain,
+      [CITY_END]: onlyStarter(talk("arrive mihon", "# when: visited mihon_clock_tower\n")) }))).toThrow(NO_WAY);
   });
 });
 
@@ -71,13 +69,10 @@ describe("a date's # hint: (2026-11-13)", () => {
     expect(() => validateContent(twice)).toThrow(`The hint of date ${DATE} is written twice`);
   });
 
-  it("stops a hint at the head of a scene that is not a date (a place file's knot, a one-scene file), and warns for a date without a when", () => {
+  it("stops a hint at the head of a scene that is not a date, and warns for a date without a when", () => {
     expect(() => validateContent(sampleWith({ "cities/mihon/smp_mihon_market.ink": (text) =>
       text.replace("=== smp_mihon_market_guide ===\n# scene: guide\n", "=== smp_mihon_market_guide ===\n# scene: guide\n# hint: 朝市のあとで\n") })))
       .toThrow("# hint: is a date's head tag; smp_mihon_market_guide is a guide");
-    // The sample has no one-scene file of its own: an arrival (a one-scene file) is added for this.
-    const { added, ...city } = arrival("# hint: 朝市のあとで\n");
-    expect(() => validateContent(sampleWith(city, added))).toThrow("# hint: is a date's head tag; arrivals/mihon is not a date");
     const withoutWhen = validateContent(sampleWith({ [TOWER]: (text) => text.replace("# when: episodes mihon >= 1\n", "") }));
     expect(withoutWhen.warnings).toContainEqual({ kind: "scene-tag", message: expect.stringContaining(`鍵の札が出ないデートです：${DATE}`) });
   });
@@ -145,8 +140,7 @@ describe("an epilogue's spending # on_done: (A21)", () => {
     expect(() => validateContent(sampleWith({ [EPILOGUE]: spends }))).not.toThrow();
     // Without the city's then: epilogue lines, the game starts the epilogue by itself.
     expect(() => validateContent(sampleWith({ [EPILOGUE]: spends, [CITY_END]: onlyStarter("") }))).toThrow(STOP);
-    const { added, ...city } = arrival("# on_done: money -5\n");
-    expect(() => validateContent(sampleWith(city, added))).toThrow(STOP);
+    expect(() => validateContent(sampleWith(arrival("# on_done: money -5\n")))).toThrow(STOP);
   });
 });
 

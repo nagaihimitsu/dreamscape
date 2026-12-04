@@ -4,9 +4,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { Story } from "inkjs";
 import { buildContent } from "../../scripts/content-pipeline";
-import { compileInk } from "../../scripts/ink-validation";
 import { changeCatalogEntry, prepareContentFixture, storySourceFile } from "./test-fixtures";
-import { validateEpilogue } from "../../scripts/epilogue-validation";
 import { validateJourney } from "../../scripts/journey-validation";
 import { battleCatalogSchema, battleSchema, quizSchema } from "./schemas";
 import { journeySchema } from "./journey-schemas";
@@ -181,29 +179,19 @@ describe("Milan city content", () => {
     expect(new Set(versions).size).toBe(3);
   });
 
-  const epilogueInk = (body: string) => compileInk(
-    [
-      'VAR player_name = "名前"',
-      'VAR heroine_name = "名前"',
-      'VAR player_address = "名前さん"',
-      "VAR romance_stage = 1",
-      "VAR ending_reached = false",
-      body,
-    ].join("\n"),
-  );
-  const epilogueContext = { effectIds: ["forbidden"], backgroundIds: [], emotionIds: [] };
-
-  it.each([
-    ["# effect: forbidden\n不正な効果。\n-> END", "cannot grant"],
-    ["* [交際する]\n    自動的に進める。\n    -> END", "linear conversation"],
+  it("accepts an English line and a long epilogue (no length limit by kind: decisions 28 and 38), and stops an endless loop", async () => {
+    // Milan's epilogue: a knot of the Darsena's place file.
+    const file = path.join(fixture, storySourceFile("places/milano_darsena"));
+    const original = await readFile(file, "utf8");
+    const line = "放送が終わったダルセナで、彼女は左の掌を開いた。さっきの網目はもう消えている。";
+    expect(original.split(line)).toHaveLength(2);
+    const long = Array.from({ length: 120 }, (_, index) => `長いエピローグの${index + 1}行目。`).join("\n");
+    await writeFile(file, original.replace(line, `${line}\nOnly English.\n${long}`));
+    await expect(buildContent(fixture, false)).resolves.toBeDefined();
     // A loop with no choice and no end (decision 38): the one length check left.
-    ["- (again)\n輪の中の一行。\n-> again", "Story reads more than 1000 lines without a choice or an end"],
-  ])(
-    "forbids epilogue effects, choices and endless loops: %s",
-    (body, message) => {
-      expect(() => validateEpilogue(epilogueInk(body), epilogueContext)).toThrow(message);
-    },
-  );
+    await writeFile(file, original.replace(line, `${line}\n- (again)\n輪の中の一行。\n-> again`));
+    await expect(buildContent(fixture, false)).rejects.toThrow("Story reads more than 1000 lines without a choice or an end");
+  }, 120000);
 
   it("accepts the protagonist's and an opponent's lines in a city arrival (decision 36)", async () => {
     // India's Delhi arrival is the first knot of the hotel's place file (GT-3a).
@@ -212,12 +200,6 @@ describe("Milan city content", () => {
     await writeFile(file, original.replace("# speaker: heroine\n", "# speaker: player\n「着いたね。まずは宿だ」\n# speaker: enemy\n「そこの旅の人、荷物を持とうか」\n# speaker: heroine\n"));
     const result = await buildContent(fixture, false);
     expect(result.epilogueScenarios).toBeGreaterThan(0);
-  });
-
-  it("accepts an English epilogue line and a long epilogue (no length limit by kind: decisions 28 and 38)", () => {
-    expect(validateEpilogue(epilogueInk("Only English.\n-> END"), epilogueContext)).toBeGreaterThan(0);
-    const long = Array.from({ length: 120 }, (_, index) => `長いエピローグの${index + 1}行目。`).join("\n");
-    expect(validateEpilogue(epilogueInk(`${long}\n-> END`), epilogueContext)).toBeGreaterThan(0);
   });
 
   it("keeps the city date gated while allowing every unplayed normal date after the relationship ending", async () => {

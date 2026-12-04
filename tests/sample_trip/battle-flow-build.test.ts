@@ -14,8 +14,6 @@ const repository = path.resolve(".");
 const prefix = `${SAMPLE_JOURNEY_DIRECTORY}/`;
 const TOWER = "cities/mihon/smp_mihon_clock_tower.ink";
 const MARKET = "cities/mihon/smp_mihon_market.ink";
-/** The market's special battle as a one-scene file (a form content:build still accepts), made in memory by oneSceneMarket. */
-const MARKET_FILE = "stories/battles/smp_mihon_special_b_market.ink";
 const CATALOG = "cities/mihon/mihon.data.json#battles/catalog.json";
 let sample: ContentSources;
 
@@ -24,7 +22,7 @@ beforeAll(() => {
 });
 
 /** The sample's sources with some of its parts changed (a file inside the sample folder, or a data file's section `<file>#<section>`). */
-function sampleWith(changes: Record<string, (text: string) => string>, added: Record<string, string> = {}): ContentSources {
+function sampleWith(changes: Record<string, (text: string) => string>): ContentSources {
   const files = new Map(sample.tree.files);
   for (const [entry, change] of Object.entries(changes)) {
     const { file, section } = sampleEntry(entry);
@@ -33,7 +31,6 @@ function sampleWith(changes: Record<string, (text: string) => string>, added: Re
     expect(after, `${entry} unchanged`).not.toBe(before);
     files.set(`${prefix}${file}`, Buffer.from(after));
   }
-  for (const [file, text] of Object.entries(added)) files.set(`${prefix}${file}`, Buffer.from(text));
   return contentSourcesFromTree({ ...sample.tree, files });
 }
 /** The text with one exact part replaced (the part must be there once). */
@@ -56,19 +53,6 @@ const battleEntry = (id: string, change: (battle: Record<string, unknown>) => vo
   change(catalog.battles.find((battle) => battle.id === id)!);
   return JSON.stringify(catalog);
 };
-/**
- * The sample with the market's special battle as a one-scene file (MARKET_FILE): `top`, then the knot's lines (without its
- * # scene:) and its helper knots, changed by `change`; the catalog points at the file, and the place file keeps its guide only.
- */
-function oneSceneMarket(top: string, change: (text: string) => string = (text) => text): ContentSources {
-  const place = sample.tree.files.get(`${prefix}${MARKET}`)!.toString("utf8");
-  const start = place.indexOf("=== smp_mihon_special_b_market ===\n");
-  const body = place.slice(start).split("\n").slice(1).filter((line) => !/^\s*#\s*scene\s*:/u.test(line)).join("\n");
-  return sampleWith({ [MARKET]: (text) => text.slice(0, start),
-    [CATALOG]: battleEntry("smp_mihon_special_b_market", (battle) => { battle.storyId = "battles/smp_mihon_special_b_market"; }) },
-  { [MARKET_FILE]: change(`${top}${body}`) });
-}
-
 describe("a battle's one flow (stage 5)", () => {
   it("builds the sample's four battles and walks every quiz answer and reasoning action", () => {
     const result = validateContent(sample);
@@ -116,9 +100,9 @@ describe("a battle's one flow (stage 5)", () => {
       { id: "ask_why", knot: "smp_mihon_main_clock_tower", rel: { trust: 1 } }, { id: "legend_first", knot: "smp_mihon_main_clock_tower" }]);
     // A choice without # option: (no effects) in a special battle's knot: walked with the battle's calls answered.
     expect(() => validateContent(sampleWith({ [MARKET]: aroundBlock("smp_mihon_market_b_q1", "* [「へえ」]\n    「へえ」\n* [「なるほど」]\n    「なるほど」\n- \n") }))).not.toThrow();
-    // A one-scene battle's choices too (the market's battle as a one-scene file).
-    const inFile = validateContent(oneSceneMarket("INCLUDE modules.ink\n", aroundBlock("smp_mihon_market_b_q1", "+ [「パンの話を」 # option: bread]\n    # rel: affection +1\n- \n")));
-    expect(inFile.scenes.scenes.find((scene) => scene.id === "smp_mihon_special_b_market")!.options).toEqual([{ id: "bread", knot: "smp_mihon_special_b_market", rel: { affection: 1 } }]);
+    // A special battle's choices with their tags too.
+    const special = validateContent(sampleWith({ [MARKET]: aroundBlock("smp_mihon_market_b_q1", "+ [「パンの話を」 # option: bread]\n    # rel: affection +1\n- \n") }));
+    expect(special.scenes.scenes.find((scene) => scene.id === "smp_mihon_special_b_market")!.options).toEqual([{ id: "bread", knot: "smp_mihon_special_b_market", rel: { affection: 1 } }]);
     // Every choice needs something (here: an item it gives) at a choice point no head guarantees: A10 stops it.
     expect(() => validateContent(sampleWith({ [TOWER]: aroundBlock("smp_mihon_clock_tower_q1",
       "* [「これを」 # option: give_bookmark]\n    # give: smp_mihon_three_bookmark heroine\n- \n") })))
@@ -143,8 +127,7 @@ describe("a battle's one flow (stage 5)", () => {
     expect(() => validateContent(sampleWith({ [MARKET]: swap("=== smp_mihon_special_b_market_claim ===\n",
       "=== smp_mihon_special_b_market_claim ===\n* [「えっ」]\n- \n") })))
       .toThrow(/The helper knot smp_mihon_special_b_market_claim reaches a choice \("「えっ」"\), read on its own as the clue book reads it/u);
-    // A one-scene battle file with its own VAR lines in place of INCLUDE modules.ink has no quiz to call; a place file starts with the include.
-    expect(() => validateContent(oneSceneMarket("VAR player_name = \"\"\nVAR heroine_name = \"\"\n"))).toThrow(/quiz/u);
+    // A place file starts with the include (the game's quiz and reasoning calls are there).
     expect(() => validateContent(sampleWith({ [MARKET]: swap("INCLUDE modules.ink\n", "VAR player_name = \"\"\nVAR heroine_name = \"\"\n") })))
       .toThrow(/A place file starts with the two lines "INCLUDE modules\.ink" and "-> DONE"/u);
     // A quiz block outside a battle has nothing to answer it, and the game's call is the block's only form.

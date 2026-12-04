@@ -1,11 +1,9 @@
-import path from "node:path";
 import { codeError, errorText } from "./cli-error";
 import { SAMPLE_JOURNEY_DIRECTORY } from "./content-layout";
 import { buildContent } from "./content-pipeline";
 import { CONTENT_WARNING_LABELS, formatJourneyContents, type ContentWarningKind } from "./content-report";
 import { formatEnglishReport } from "./english-build";
 import { uiEnglishReport } from "./ui-english";
-import { inkCacheDisabledByEnv, openStoryValidationCache } from "./story-validation-cache";
 
 // Warnings (stale dialogue annotations after Ink edits, and the content
 // warnings of content-report.ts) stay visible as counts and offer their
@@ -14,9 +12,6 @@ import { inkCacheDisabledByEnv, openStoryValidationCache } from "./story-validat
 const verbose = process.argv.includes("--verbose");
 /** The line the content pipeline logs for a stale dialogue annotation (counted, its details on --verbose). */
 const STALE_DIALOGUE_LINE = /^Stale dialogue (expression|reaction) \(/u;
-// --no-cache (or DREAMSCAPE_INK_CACHE=off) validates every Ink branch without
-// reading or writing the validation cache.
-const noCache = process.argv.includes("--no-cache");
 // --with-sample adds the sample journey (development and tests only; see
 // SAMPLE_JOURNEY_DIRECTORY). Production builds never pass it.
 const withSample = process.argv.includes("--with-sample");
@@ -33,9 +28,7 @@ console.warn = (...args: unknown[]) => {
 };
 
 try {
-  const storyCache = noCache ? undefined : openStoryValidationCache();
   const result = await buildContent(process.cwd(), true, {
-    storyCache: storyCache ?? null,
     ...(withSample ? { extraJourneyDirectories: [SAMPLE_JOURNEY_DIRECTORY] } : {}),
   });
   if (staleWarnings.length && !verbose) warn(`${staleWarnings.length} stale dialogue annotation(s); ${details}`);
@@ -45,11 +38,6 @@ try {
     for (const warning of result.warnings) counts.set(warning.kind, (counts.get(warning.kind) ?? 0) + 1);
     warn(`${result.warnings.length} content warning(s): ${[...counts].map(([kind, count]) => `${count} ${CONTENT_WARNING_LABELS[kind]}`).join(", ")}; ${details}`);
   }
-  console.log(
-    storyCache
-      ? `Ink validation cache: ${storyCache.stats.reused} reused, ${storyCache.stats.run} run (${path.relative(process.cwd(), path.dirname(storyCache.directory))}; --no-cache skips it)`
-      : `Ink validation cache: off (${noCache ? "--no-cache" : inkCacheDisabledByEnv() ? "DREAMSCAPE_INK_CACHE" : "code fingerprint unavailable"})`,
-  );
   console.log(
     `Content OK: ${result.dates.length} date, ${Object.keys(result.stories).length} story, ${result.routes} romance routes, ${result.battles.length} battle (${result.reasoningBattles} special), ${result.battleScenarios} battle scenes, ${result.tourismGuides} tourism guide, ${result.epilogueScenarios} epilogue contexts, ${result.tourism.clues.length} clues, ${result.journey.episodes.length} episode.`,
   );

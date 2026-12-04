@@ -5,22 +5,20 @@ import path from "node:path";
 import { Story } from "inkjs";
 import sharp from "sharp";
 import { buildContent } from "../../scripts/content-pipeline";
-import { compileInk, validateStory } from "../../scripts/ink-validation";
 import { MIRROR_DIRECTORY } from "../../scripts/content-layout";
 import { listFiles } from "../../scripts/content-sources";
-import { effects, presentation } from "./index";
 import dateData from "./generated/content/romance/date_catalog.json";
 import { normalizeEncounterCatalog } from "./encounter-schemas";
 import { battleCatalogSchema, citySchema, dateCatalogSchema } from "./schemas";
 import { tourismCatalogSchema } from "./tourism-schemas";
 import { parseStoryTags } from "./tags";
-import { isPlaceStory, splitStoryAddress, storyFileOf } from "./story-address";
+import { splitStoryAddress, storyFileOf } from "./story-address";
 import { RELATIONSHIP_TONES } from "../domain/romance-tone";
-import { changeCatalogEntry, changeMilanEffects, readCatalogPart, writeCatalogPart, ONE_SCENE_CONFESSION_EFFECTS, ONE_SCENE_DATE_EFFECTS, ONE_SCENE_DATE_FILE, oneSceneCafeDate, oneSceneConfession, prepareContentFixture, registerOwnArtwork, storySourceFile } from "./test-fixtures";
+import { changeCatalogEntry, changeMilanEffects, readCatalogPart, writeCatalogPart, prepareContentFixture, registerOwnArtwork, storySourceFile } from "./test-fixtures";
 
 let fixture: string;
-// The checks of a one-scene date (# effect: after each choice) run on Milan's cafe date put back in that form in the
-// fixture (oneSceneCafeDate); the game's dates are knots of place files.
+/** Milan's cafe date (milano_cafe_01): a knot of the roastery's place file. */
+const cafeFile = storySourceFile("places/milano_roastery");
 /** Milan's data file: its catalogs (the date catalog, the tourism catalog, its characters' part…). */
 const milanData = "journeys/milano/content/journey.data.json";
 
@@ -317,7 +315,7 @@ describe("content build acceptance", () => {
         "utf8",
       ),
     );
-    // A catalog's address names a story file, or a knot of a place file (the generated stories are by file).
+    // A catalog's address names a knot of a place file, or a catalog encounter's story (the generated stories are by file).
     expect(Object.keys(generated).sort()).toEqual(
       [...new Set([
         ...dates.map((date) => date.storyId),
@@ -333,17 +331,11 @@ describe("content build acceptance", () => {
         ),
       ].map(storyFileOf))].sort(),
     );
-    // Every date is walked in every validation context. A one-scene date: each declared romance combination. A place
-    // file's date: path by path (scene-walk.ts; helper knots and cond texts make its paths differ from its declared
-    // combinations), in each context and tone, and a confession that reads confession_result once per outcome its
-    // contexts give (DA-1).
+    // Every date (a knot of a place file) is walked in every validation context, path by path (scene-walk.ts; helper knots
+    // and cond texts make its paths differ from its declared combinations), in each context and tone, and a confession that
+    // reads confession_result once per outcome its contexts give (DA-1).
     expect(Object.keys(result.dateRoutes).sort()).toEqual(dates.map((date) => date.id).sort());
-    expect(dates.some((date) => isPlaceStory(date.storyId))).toBe(true);
     for (const date of dates) {
-      if (!isPlaceStory(date.storyId)) {
-        expect(result.dateRoutes[date.id], date.id).toBe((date.kind === "confession" ? 3 : 6) ** date.choiceCount * date.validationContexts.length);
-        continue;
-      }
       expect(result.dateRoutes[date.id], date.id).toBeGreaterThanOrEqual(date.validationContexts.length * RELATIONSHIP_TONES.length);
       if (date.kind === "confession" && (generated[storyFileOf(date.storyId)] as string).includes('"VAR?":"confession_result"'))
         expect(new Set(result.placeDateWalks[date.id].map((walk) => walk.confession_result)), date.id).toEqual(new Set(
@@ -365,15 +357,13 @@ describe("content build acceptance", () => {
     expect(story.Continue()).toContain("窓辺に、二人分のコーヒー。");
   });
 
-  it("rejects an unknown story reference", async () => {
-    // The confession in its one-scene form (its knot taken out of the Darsena's place file, which would otherwise be left with no
-    // catalog entry), then the date catalog points nowhere.
-    await oneSceneConfession(fixture);
-    await changeDate("milano_confession_01", (date) => {
-      date.storyId = "milano/missing";
+  it("rejects a story reference that names no knot of a place file", async () => {
+    // A whole story file (the address of a story of one scene in its own file, removed in docs/16 stage 4c-5).
+    await changeDate("milano_cafe_01", (date) => {
+      date.storyId = "dates/milano_date_cafe";
     });
     await expect(buildContent(fixture, false)).rejects.toThrow(
-      "Unknown storyId",
+      "A catalog names a knot of a place file (places/<file>.<knot>; a scenario of cities/<city>/ or journey.ink): dates/milano_date_cafe",
     );
   });
 
@@ -395,37 +385,22 @@ describe("content build acceptance", () => {
     );
   });
 
-  it("rejects undefined effects even on a non-default branch", async () => {
-    const storyFile = await oneSceneCafeDate(fixture);
-    await replace(
-      storyFile,
-      "effect: sound_cafe_01_2_3",
-      "effect: undefined_effect",
-    );
-    await expect(buildContent(fixture, false)).rejects.toThrow(
-      "Unknown effect",
-    );
-  });
-
   it("rejects unrecognized tags instead of treating them as code", async () => {
-    const storyFile = await oneSceneCafeDate(fixture);
-    await replace(storyFile, "# emotion: teasing", "# javascript: alert(1)");
+    await replace(cafeFile, "# emotion: teasing", "# javascript: alert(1)");
     await expect(buildContent(fixture, false)).rejects.toThrow(
       "Unknown story tag",
     );
   });
 
   it("rejects unknown background IDs", async () => {
-    const storyFile = await oneSceneCafeDate(fixture);
-    await replace(storyFile, "background: milano_starbucks_roastery_date", "background: nowhere");
+    await replace(cafeFile, "# background: milano_starbucks_roastery_date", "# background: nowhere");
     await expect(buildContent(fixture, false)).rejects.toThrow(
       "Unknown background",
     );
   });
 
   it("fails on broken Ink instead of emitting a stale story", async () => {
-    const storyFile = await oneSceneCafeDate(fixture);
-    await replace(storyFile, "-> join_1", "-> missing_knot");
+    await replace(cafeFile, "-> join_1", "-> missing_knot");
     await expect(buildContent(fixture, false)).rejects.toThrow(
       "Ink compilation failed",
     );
@@ -433,26 +408,20 @@ describe("content build acceptance", () => {
 
   it("accepts a choice moment with two choices, and stops one with none left (decision 41)", async () => {
     // How many choices a moment offers is the author's (one or more).
-    const storyFile = await oneSceneCafeDate(fixture);
-    await replace(
-      storyFile,
-      "* [「その一口目、実況しようか」]",
-      "* {false} [「その一口目、実況しようか」]",
-    );
+    await replace(cafeFile, "* [「その一口目、実況しようか」", "* {false} [「その一口目、実況しようか」");
     await expect(buildContent(fixture, false)).resolves.toBeDefined();
-    // With every choice of the first moment hidden, the route ends before it: the date stops.
-    await replace(storyFile, "* [「冷めるまで焙煎を見よう」]", "* {false} [「冷めるまで焙煎を見よう」]");
-    await replace(storyFile, "* [「同じのを頼めばよかった」]", "* {false} [「同じのを頼めばよかった」]");
+    // With every choice of the first moment hidden, the path stops there without an end: the date stops.
+    await replace(cafeFile, "* [「冷めるまで焙煎を見よう」", "* {false} [「冷めるまで焙煎を見よう」");
+    await replace(cafeFile, "* [「同じのを頼めばよかった」", "* {false} [「同じのを頼めばよかった」");
     await expect(buildContent(fixture, false)).rejects.toThrow(
-      "Expected 2 choice moments; found 0",
+      "milano_roastery.ink (milano_cafe_01): RUNTIME ERROR: ran out of content",
     );
   });
 
   it("rejects routes ending before the second choice", async () => {
-    const storyFile = await oneSceneCafeDate(fixture);
-    await replace(storyFile, "-> join_1", "-> END");
+    await replace(cafeFile, "-> join_1", "-> END");
     await expect(buildContent(fixture, false)).rejects.toThrow(
-      "Expected 2 choice moments",
+      "Expected 2 romance choice moments in journeys/milano/content/cities/milano/milano_roastery.ink (milano_cafe_01); a path meets 1",
     );
   });
 
@@ -470,26 +439,16 @@ describe("content build acceptance", () => {
     await expect(buildContent(fixture, false)).rejects.toThrow(/minAffection[\s\S]*Too small: expected number to be >=0/);
   });
 
-  it("requires the name variables expected by the runtime", async () => {
-    // A one-scene date declares them (a place file's come from modules.ink).
-    await replace(
-      await oneSceneCafeDate(fixture),
-      'VAR player_name = ""',
-      "// player name accidentally removed",
-    );
-    await expect(buildContent(fixture, false)).rejects.toThrow(
-      "Missing required Ink variable: player_name",
-    );
-  });
-
   it("rejects relationship rewards attached to confession outcomes", async () => {
-    // The one-scene confession's outcome effects (Milan's confession is a place file's knot without them since 2026-11-13).
-    await oneSceneConfession(fixture);
+    // An outcome effect of the romance effect catalog (Milan has none since 2026-11-13: the test adds it).
+    await changeMilanEffects(fixture, (catalog) => {
+      catalog.effects.push({ id: "milano_confession_accepted", affectionDelta: 0, memoryId: "milano_confession_promise", outcome: "accepted" });
+    });
     for (const field of ["affectionDelta", "trustDelta", "sparkDelta"]) {
-      // One field at a time, the others as the fixture wrote them.
+      // One field at a time, the others 0.
       await changeMilanEffects(fixture, (catalog) => {
         const accepted = catalog.effects.find((effect) => effect.id === "milano_confession_accepted");
-        for (const other of ["affectionDelta", "trustDelta", "sparkDelta"]) if (other in accepted) accepted[other] = 0;
+        for (const other of ["affectionDelta", "trustDelta", "sparkDelta"]) accepted[other] = 0;
         accepted[field] = 1;
       });
       await expect(buildContent(fixture, false)).rejects.toThrow(
@@ -528,45 +487,6 @@ describe("content build acceptance", () => {
     });
     const result = await buildContent(fixture, false);
     expect(result.dates.find((date) => date.id === "milano_cafe_01")?.when).toEqual(when);
-  });
-
-  it("rejects invalid confession readiness branches", async () => {
-    await replace(
-      await oneSceneConfession(fixture),
-      'confession_result == "accepted":',
-      "true:",
-    );
-    await expect(buildContent(fixture, false)).rejects.toThrow(
-      "Confession accepts before readiness",
-    );
-  });
-
-  it("rejects missing outcome events in confession", async () => {
-    await replace(
-      await oneSceneConfession(fixture),
-      "# effect: milano_confession_accepted",
-      // A choice's effect (no outcome) where the outcome belongs.
-      "# effect: common_date_first_attentive",
-    );
-    await expect(buildContent(fixture, false)).rejects.toThrow(
-      "Confession must resolve exactly one outcome",
-    );
-  });
-
-  it("rejects outcome effects in a normal date", async () => {
-    // A one-scene normal date (the form that writes # effect:), with the effects it names.
-    const source = await readFile(path.resolve(ONE_SCENE_DATE_FILE), "utf8");
-    const changed = source.replace("# effect: common_date_first_playful", "# effect: milano_confession_deferred");
-    expect(changed).not.toBe(source);
-    const compiled = compileInk(changed);
-    const all = [...effects, ...ONE_SCENE_DATE_EFFECTS, ...ONE_SCENE_CONFESSION_EFFECTS];
-    const context = {
-      effectIds: all.map((effect) => effect.id),
-      backgroundIds: Object.keys(presentation.backgrounds),
-      emotionIds: Object.keys(presentation.emotions),
-    };
-    expect(() => validateStory(compiled, context, { choiceCount: 2, effectCount: 2, kind: "normal" }, {}, all))
-      .toThrow("Only confession can apply a confession outcome");
   });
 });
 

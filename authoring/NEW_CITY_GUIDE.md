@@ -492,7 +492,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 
 | 確認 | コマンドや方法 | 見ること |
 | --- | --- | --- |
-| 生成と検査 | `npm run content:build`（`-- --verbose` で注意の一覧、`-- --no-cache` で全部検査し直す） | エラーは直す。注意は読んで残すか決める |
+| 生成と検査 | `npm run content:build`（`-- --verbose` で注意の一覧） | エラーは直す。注意は読んで残すか決める |
 | 1ファイル | `npm run content:inspect -- <ファイル>`（`-- --all` は生成物を書かずに全体） | 形とInkのコンパイル |
 | 公開の準備 | `npm run journey:readiness -- --journey <旅行編ID>` | 足りないもの、見本の残り、件数、「特定できず」の交通。見本のままの設定（国コード・座標・通貨と開始資金）は「確かめること」に出る（止めない） |
 | 交通 | `npm run journey:transit -- --journey <旅行編ID>` | 判断の数、徒歩の経路がない向き |
