@@ -320,7 +320,6 @@ describe("content build acceptance", () => {
     // A catalog's address names a story file, or a knot of a place file (the generated stories are by file).
     expect(Object.keys(generated).sort()).toEqual(
       [...new Set([
-        "learning/milano_english",
         ...dates.map((date) => date.storyId),
         ...battleCatalogSchema.parse(await mirror("battles/catalog.json")).battles.map((battle) => battle.storyId),
         ...encounterCatalog.encounters.flatMap((event) => [
