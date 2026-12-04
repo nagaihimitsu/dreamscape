@@ -9,9 +9,9 @@ type GameState = import("./game").GameState;
 
 const PHOTO = "smp_album_market";
 const onScreen = (state: GameState, album: GameState["album"]) => ({
-  ...state, album, activeEncounter: { frame: { photo: { imageId: PHOTO } }, storyId: "places/smp_mihon_market.smp_mihon_market_guide" },
+  ...state, album, activeEncounter: { frame: { photo: { imageId: PHOTO } }, storyId: "smp_mihon_market_guide" },
 } as unknown as GameState);
-const kept = { imageId: PHOTO, cityId: "mihon", day: 3, minute: 600, placeId: "mihon_market", storyId: "places/smp_mihon_market.x", earlier: true as const };
+const kept = { imageId: PHOTO, cityId: "mihon", day: 3, minute: 600, placeId: "mihon_market", storyId: "x", earlier: true as const };
 
 describe("the album (album.ts recordAlbumPhoto)", () => {
   it("takes a photo once in a journey, and again in its place when it was kept from an earlier journey", () => {

@@ -153,7 +153,7 @@ describe("relationship progression", () => {
 describe("confession and relationship ending", () => {
   it("recalls the San Maurizio date only when it was played", () => {
     // The confession is a knot of the Darsena's place file; it reads cond("date milano_maurizio_date_sound").
-    const storyId = "places/milano_darsena.milano_confession_01";
+    const storyId = "milano_confession_01";
     const opening = (played: string[]) => {
       const conditions = (text: string) => text.startsWith("date ") && played.includes(text.slice("date ".length));
       let step = beginStory(storyId, { playerName: "晴", heroineName: "灯" }, {}, [], {}, undefined, conditions);

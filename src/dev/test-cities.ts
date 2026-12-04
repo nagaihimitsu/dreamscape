@@ -1,8 +1,7 @@
 /** In-memory fixtures used only by tests and the development-only Debug entry. */
-import { splitStoryAddress } from "../content/story-address";
 import {
   battleQuizzes, battles, cityContents, dateDestinations, dates,
-  episodes, journeyConfig, landmarks, stories, tourismClues,
+  episodes, journeyConfig, landmarks, tourismClues,
   type BattleDefinition, type LandmarkDefinition,
 } from "../content";
 import { encounters } from "../content/encounters";
@@ -69,15 +68,7 @@ export function installTestCity(options: {
     items: encounters.items.length, encounters: encounters.encounters.length,
   };
   const clone = <T>(value: T): T => structuredClone(value);
-  const addedStories: string[] = [];
   const addedQuizzes: string[] = [];
-  const ownStory = (sourceId: string, id: string) => {
-    // A place file's knot (stage 3a) is shared as it is: its scene fingerprint belongs to its address.
-    if (splitStoryAddress(sourceId).path !== undefined) return sourceId;
-    stories[id] = stories[sourceId];
-    addedStories.push(id);
-    return id;
-  };
   /** A battle with its own quiz (question IDs prefixed) and story, at a landmark or (finale) of the city. */
   const copyBattle = (source: BattleDefinition, battleId: string, landmarkId: string | null): BattleDefinition => {
     const quizId = `${prefix}_${source.quizId}`;
@@ -93,11 +84,10 @@ export function installTestCity(options: {
     battles.push(battle);
     return battle;
   };
-  /** A landmark with its guide and its own copies of its clues; returns the clue ID mapping. */
-  const copyLandmark = (source: LandmarkDefinition, landmarkId: string, battleId: string, guideStoryId: string) => {
+  /** A landmark with its guide (a scene shares its knot: its fingerprint belongs to its address) and its own copies of its clues; returns the clue ID mapping. */
+  const copyLandmark = (source: LandmarkDefinition, landmarkId: string, battleId: string) => {
     const clueIds = new Map<string, string>();
     const landmark = { ...clone(source), id: landmarkId, cityId, battleId,
-      ...(source.guideStoryId ? { guideStoryId: ownStory(source.guideStoryId, guideStoryId) } : {}),
       clueIds: source.clueIds.map((clueId) => {
         const clue = clone(tourismClues.find((item) => item.id === clueId && item.landmarkId === source.id)!);
         const copyId = `${prefix}_${clueId}`;
@@ -117,10 +107,10 @@ export function installTestCity(options: {
   const normal = { ...withoutWhen(clone(template.normal.episode)), id: id("episode"), cityId, landmarkId: id("landmark"),
     battleId: id("battle"), requiredEpisodeIds: [] };
   const finale = { ...withoutWhen(clone(template.finale.episode)), id: id("finale"), cityId, battleId: id("final_battle"),
-    epilogueStoryId: ownStory(template.finale.episode.epilogueStoryId!, `${cityId}/epilogue`), requiredEpisodeIds: [normal.id] };
+    epilogueStoryId: template.finale.episode.epilogueStoryId!, requiredEpisodeIds: [normal.id] };
   episodes.push(normal, finale);
   copyBattle(template.normal.battle, normal.battleId, normal.landmarkId);
-  const { landmark: normalLandmark } = copyLandmark(template.normal.landmark, normal.landmarkId, normal.battleId, `${cityId}/guide`);
+  const { landmark: normalLandmark } = copyLandmark(template.normal.landmark, normal.landmarkId, normal.battleId);
 
   // Optional roles: special battles B and C, each at a landmark of its own.
   const specials = (["b", "c"] as const).flatMap((kind) => {
@@ -128,7 +118,7 @@ export function installTestCity(options: {
     if (!role) return [];
     const battleId = id(`special_${kind}`);
     const battle = copyBattle(role.battle, battleId, id(`special_${kind}_landmark`));
-    const { landmark, clueIds } = copyLandmark(role.landmark, battle.landmarkId!, battleId, `${cityId}/special_${kind}_guide`);
+    const { landmark, clueIds } = copyLandmark(role.landmark, battle.landmarkId!, battleId);
     if (battle.reasoning) {
       battle.reasoning.caseClueIds = battle.reasoning.caseClueIds.map((clueId) => clueIds.get(clueId)!);
       battle.reasoning.correctClueIds = battle.reasoning.correctClueIds.map((clueId) => clueIds.get(clueId)!);
@@ -144,7 +134,7 @@ export function installTestCity(options: {
     const item = { ...clone(template.encounter.item), id: id("item"), cityId };
     encounters.items.push(item);
     encounters.encounters.push({ ...clone(template.encounter.encounter), id: id("encounter"), cityId, landmarkId: normalLandmark.id,
-      completionItemId: item.id, storyId: ownStory(template.encounter.encounter.storyId, `${cityId}/encounter`) });
+      completionItemId: item.id, storyId: template.encounter.encounter.storyId });
   }
   // Optional: a normal date at the city's place, open from the start (its conditions are not copied).
   const date = template.date && (() => {
@@ -152,7 +142,7 @@ export function installTestCity(options: {
     dateDestinations.push(destination);
     const { when: _when, until: _until, ...copied } = clone(template.date.date);
     const entry = { ...copied, id: id("date"), chapterId: cityId, destinationId: destination.id,
-      storyId: ownStory(template.date.date.storyId, `${cityId}/date`) };
+      storyId: template.date.date.storyId };
     dates.push(entry);
     return entry;
   })();
@@ -188,7 +178,6 @@ export function installTestCity(options: {
     dates.splice(sizes.dates); dateDestinations.splice(sizes.destinations); tourismClues.splice(sizes.clues);
     journeyConfig.storyBattles.splice(sizes.specials);
     encounters.items.splice(sizes.items); encounters.encounters.splice(sizes.encounters);
-    for (const id of addedStories) delete stories[id];
     for (const id of addedQuizzes) delete battleQuizzes[id];
   };
 }

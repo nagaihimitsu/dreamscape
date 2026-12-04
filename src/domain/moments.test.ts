@@ -34,7 +34,7 @@ function addTalk(id: string, cityId: string, at: SceneAt[], priority: SceneEntry
     conds: [], knots: [STORY.knot], fingerprint: "test", origin: "place", ...extra };
   const list = scenes as SceneEntry[];
   list.push(entry);
-  encounters.encounters.push({ id, cityId, titleJa: "テスト", descriptionJa: "テスト", storyId: `${STORY.storyId}.${STORY.knot}`, options: [], sources: [] });
+  encounters.encounters.push({ id, cityId, titleJa: "テスト", descriptionJa: "テスト", storyId: STORY.knot, options: [], sources: [] });
   encounterEntryRuleList.push({ encounterId: id, priority, ...(extra.when ? { when: extra.when } : {}) });
   undo.push(() => {
     list.splice(list.indexOf(entry), 1);
@@ -212,7 +212,7 @@ describe("the departure and the arrival (2.3, 4.2)", () => {
     const place = getCityContent("agra").travel.places.find((item) => item.id !== getCityContent("agra").travelSettings.hotelPlaceId)!.id;
     // The arrival's own scene entry (a place file's knot) gets the then:.
     const existing = (scenes as SceneEntry[]).find((scene) => scene.main && "arrival" in scene.main && scene.main.arrival === "agra")!;
-    expect(existing.story.knot && `${existing.story.storyId}.${existing.story.knot}`).toBe(arrivalStoryId);
+    expect(existing.story.knot).toBe(arrivalStoryId);
     const before = existing.then;
     existing.then = { move: place };
     undo.push(() => { existing.then = before; });

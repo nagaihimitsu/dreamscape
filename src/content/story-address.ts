@@ -1,24 +1,33 @@
 import { z } from "zod";
 
 /**
- * A story's address (the unified event design, stage 3a, 3.1): a story file's ID
- * (`places/milano_darsena`: a scenario file's, content-layout.ts scenarioStoryId), and for a scene of a place file
- * also its knot after a dot (`places/smp_mihon_clock_tower.smp_mihon_clock_bookmark_stall`).
- * The game starts that Ink path (a knot, or a knot's stitch) by name (beginStory). Light module (zod only).
+ * A scene's address (docs/16 stage 4c-3): its knot's name (`smp_mihon_clock_bookmark_stall`), or a knot's stitch after a
+ * dot (`eg_cairo_epilogue.night`). A knot's name is one in the whole content (content:build checks it), so the address
+ * stays the same whichever scenario file of its city folder the knot is written in. The game starts that Ink path by
+ * name (beginStory) in the compiled story that holds the knot: a story ID (`places/<file name>`, content-layout.ts
+ * scenarioStoryId) that the journey's part names for each of its knots (registerKnotFiles). Light module (zod only).
  */
 export const STORY_FILE_PATTERN = /^[a-z][a-z0-9_]*(?:\/[a-z][a-z0-9_]*)+$/u;
-export const STORY_ADDRESS_PATTERN = /^[a-z][a-z0-9_]*(?:\/[a-z][a-z0-9_]*)+(?:\.[a-z][a-z0-9_]*){0,2}$/u;
-/** A catalog's story field: a story file, or a place file's knot. */
+export const STORY_ADDRESS_PATTERN = /^[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)?$/u;
+/** A catalog's story field: a knot's name (or knot.stitch). */
 export const storyAddressSchema = z.string().regex(STORY_ADDRESS_PATTERN);
 /** The folder of the place files' story IDs (`places/<file name>`; 3.1). */
 export const PLACE_FOLDER = "places";
 
-/** The story file an address is in, and the Ink path (knot, knot.stitch) it starts at, if any. */
-export function splitStoryAddress(address: string): { storyId: string; path?: string } {
-  const dot = address.indexOf(".");
-  return dot < 0 ? { storyId: address } : { storyId: address.slice(0, dot), path: address.slice(dot + 1) };
+/** The knot an address starts in (its name before a stitch). */
+export const knotOf = (address: string): string => address.split(".")[0];
+
+/** Each knot's story ID, of the journeys whose content is loaded (src/content/index.ts adds a journey part's). */
+const knotFiles = new Map<string, string>();
+/** Name the story ID of each knot (`{ knot: "places/<file>" }`), as a journey's part lists them. */
+export function registerKnotFiles(entries: Readonly<Record<string, string>>): void {
+  for (const [knot, storyId] of Object.entries(entries)) knotFiles.set(knot, storyId);
 }
-/** The story file of an address. */
-export const storyFileOf = (address: string) => splitStoryAddress(address).storyId;
-/** The address of a knot of a story file. */
-export const knotAddress = (storyId: string, knot: string) => `${storyId}.${knot}`;
+
+/**
+ * The story ID (compiled story) holding the knot of an address, or undefined when no loaded story has that knot.
+ * content:build passes the map of the files it reads (`files`); the game reads the registered one.
+ */
+export function storyFileOf(address: string, files: ReadonlyMap<string, string> = knotFiles): string | undefined {
+  return files.get(knotOf(address));
+}

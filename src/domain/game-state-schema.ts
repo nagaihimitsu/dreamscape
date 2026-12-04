@@ -17,7 +17,7 @@ import { difficultySchema } from "./difficulty";
 import { kanaReading, MAX_KANA_PER_CHARACTER } from "./name-romaji";
 
 /** The only saved game format this build reads; older versions are not migrated. */
-export const GAME_STATE_VERSION = 26;
+export const GAME_STATE_VERSION = 27;
 
 const uniqueStrings = z
   .array(z.string().min(1))

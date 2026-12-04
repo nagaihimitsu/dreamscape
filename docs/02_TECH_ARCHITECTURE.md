@@ -233,7 +233,7 @@ tests/sample_trip/            # 見本の編の単体テスト
 
 ### ストーリーIDとIDの名前空間
 
-- ストーリーIDは、今は場所のファイル（`cities/<都市>/<ファイル名>.ink`）なら `places/<ファイル名>`（都市のフォルダ名は含まない。例：`cities/cairo/eg_cairo_citadel.ink` → `places/eg_cairo_citadel`）、SNSの投稿（`cities/<都市>/posts.ink`）なら `posts/<都市>`（1つの場面だけのファイル `stories/<種類>/<名前>.ink` と、そのID `<種類>/<名前>` は、[台本の形](16_SCENARIO_FORMAT.md#4c-5-で作ったもの2026-12-04)の4c-5 でなくした）。旅行編フォルダ名は含まない。ファイル名でIDが重ならないようにする（同じ名前の台本ファイルが旅行編の中に2つあるとビルドが止める）。1つのファイルに場面をいくつも書く「場所のファイル」（`places/<頭>_<場所>`）では、場面の住所は「ストーリーID＋knotの名前」で、knotの名前が場面のIDになる（保存に入る。扱いは [必要な安定ID](07_DATA_AND_TESTS.md#必要な安定id) の道中交流のIDと同じ）。knotの名前を変えると、その場面を記録したセーブは、理由を出して再開を断る（データは残す）。ファイルの間で移すだけなら、場面のIDは変わらない。
+- ストーリーIDは、今は場所のファイル（`cities/<都市>/<ファイル名>.ink`）なら `places/<ファイル名>`（都市のフォルダ名は含まない。例：`cities/cairo/eg_cairo_citadel.ink` → `places/eg_cairo_citadel`）、SNSの投稿（`cities/<都市>/posts.ink`）なら `posts/<都市>`（1つの場面だけのファイル `stories/<種類>/<名前>.ink` と、そのID `<種類>/<名前>` は、[台本の形](16_SCENARIO_FORMAT.md#4c-5-で作ったもの2026-12-04)の4c-5 でなくした）。旅行編フォルダ名は含まない。ファイル名でIDが重ならないようにする（同じ名前の台本ファイルが旅行編の中に2つあるとビルドが止める）。1つのファイルに場面をいくつも書く「場所のファイル」（`places/<頭>_<場所>`）では、場面のID（場面の住所）は knot の名前（knot の中の stitch は `<knot>.<stitch>`）で、knot の名前は全旅行編で1つずつ（同じ名前が2つあるとビルドが止める。[台本の形](16_SCENARIO_FORMAT.md#4c-3-で作ったもの2026-12-04)の4c-3）。場面のIDは保存に入る（扱いは [必要な安定ID](07_DATA_AND_TESTS.md#必要な安定id) の道中交流のIDと同じ）。knotの名前を変えると、その場面を記録したセーブは、理由を出して再開を断る（データは残す）。ファイルの間で移すだけなら、場面のIDは変わらない。ゲームは、旅行編の部品の `knots`（knot ごとの台本のID。`src/content/story-address.ts` の `registerKnotFiles`）で、場面の knot を持つ台本を開く。
 - 都市・地点・観光地・発見・画像・背景・思い出・効果・デート・行き先・エピソード・対決・クイズ・問題・道中交流・品物・旅行編のIDは、すべての旅行編で共有する一つの名前空間にある。保存データもこれらのIDを記録するため、公開後は変更しない（例外として、セーブ版 v14 で一度だけ改名した。以後は変えない。[セーブの版](07_DATA_AND_TESTS.md#セーブの版)）。乗り物のID（`transportModes[].id`）は旅行編の中だけで一意（2つの旅行編が同じ `taxi` を使える）だが、保存データ（`travel.rentedModeIds`・`travel.rideCounts`）に入るので、同じく公開後は変えない。品物を渡す・使う道中交流の選択肢のID（Inkの `# option:`）も保存データ（`itemUses`）に入るので、公開後は変えない。
 - 新しい旅行編では、`manifest.json` の `authoring.eventPrefix` と同じ接頭辞をIDとストーリーのファイル名に付ける（インド編 `gt_`、ウズベキスタン編 `uz_`、ルアンパパーン編 `lpb_`）。`content:build` は付け忘れを注意するだけだが、1つの旅行編だけを公開するパックを作る `npm run journey:pack`（[編パックの段階2e](15_JOURNEY_PACKS.md#段階2本体と編パックを分ける)）は、接頭辞のない旅行編と接頭辞のないIDのある旅行編を止める（別々に上げるパックどうしでIDが重ならないため。ミラノ編は接頭辞を持たないまま作れる）。地点ID（観光地・デートの行き先・移動の地点）は都市IDを接頭辞にする（例：`delhi_red_fort`）。ミラノ編は接頭辞を持たない。ストーリー・クイズ・問題は下の「IDの付け方」に合わせて頭を `milano` にした（セーブ版 v14）。対決・デート・エピソードなどのIDは作成時からの名前（`milano_duomo_01` など）のままで、効果・思い出・背景の一部には `sound_` が残る（Inkのタグと保存データに入る名前のため）。`authoring.eventPrefix` を持つ旅行編でこの決まりに合わないIDは、`content:build` が警告する（ミラノ編は接頭辞を持たないため対象外。既存の例外は `UNPREFIXED_ID_EXCEPTIONS`）。対象は、カタログの項目のID（対決・道中交流・品物・人物・エピソード・デート・行き先・効果・画像・観光地・発見）、背景・思い出、ストーリー、クイズと問題、移動の地点とイベント。
 
@@ -241,16 +241,16 @@ tests/sample_trip/            # 見本の編の単体テスト
 
 会話（ストーリー）・クイズ・問題の名前は、すべての旅行編で「頭 ＋ 役割 ＋ 場所・話題」の形にする。頭は `<接頭辞>_<都市ID>`（例：`gt_delhi`、`smp_mihon`）。接頭辞を持たないミラノ編は、都市ID `milano` を頭にする。同じ文を見本の編の [README](../authoring/templates/sample_trip/README.md#idの付け方) にも置いている。
 
-| 種類 | ストーリーID（場所のファイルは `cities/<都市>/` の `.ink` のファイル名） | クイズID（クイズの相手の `quizId`） |
+| 種類 | 場面のID（knot の名前。`cities/<都市>/` の場所のファイルに書く） | クイズID（クイズの相手の `quizId`） |
 | --- | --- | --- |
-| 通常戦 | `places/<頭>_<観光地>.<バトルID>`（観光地の場所のファイルの knot。knot の名前はバトルID） | `<頭>_main_<観光地>_quiz` |
-| 特殊戦B・C | `places/<頭>_<観光地>.<バトルID>`（バトルIDは `<頭>_special_b_<観光地>`、Cは `special_c`。手伝いの knot は `<バトルID>_claim`・`_press`） | `<頭>_special_b_<観光地>_quiz` |
-| 都市フィナーレ | `places/<頭>_<会場>.<バトルID>`（会場の地点の場所のファイルの knot。バトルIDは `<頭>_finale_battle`） | `<頭>_finale_quiz` |
-| 観光案内 | `places/<頭>_<観光地>.<頭>_<観光地>_guide`（観光地の場所のファイルの knot） | なし |
-| デート・恋愛の出来事 | `places/<頭>_<地点>.<デートID>`（デートの地点の場所のファイルの knot。デートIDは `<頭>_date_<行き先・出来事>`） | なし |
-| 道中交流・会話 | `places/<頭>_<場所>.<交流ID>`（交流IDは `<頭>_<交流>`） | なし |
-| 到着・エピローグ | `places/<頭>_<宿>.<頭>_arrival`・`<頭>_epilogue`（宿の場所のファイルの knot。例：`places/gt_delhi_hotel_hub.gt_delhi_epilogue`） | なし |
-| 場所のファイル（その場所の場面をまとめる） | `places/<頭>_<場所>`（場所は観光地・デートの行き先・地図の地点のIDから都市名を除いた名前。例：`places/gt_delhi_red_fort`、`places/gt_delhi_lodhi_garden`、`places/gt_delhi_hotel_hub`）。一つの場所の場面は、`_<内容>` を付けた別のファイルに分けてもよい（例：宿の屋上の告白と「待って」の後の `places/gt_agra_hotel_hub_dates`）。ツアーの行程の場面は、ツアーIDの名前の場所のファイル（`places/<ツアーID>`、例：`places/gt_agra_tour_fatehpur_sikri`） | なし |
+| 通常戦 | `<バトルID>`（観光地の場所のファイル `<頭>_<観光地>.ink` の knot） | `<頭>_main_<観光地>_quiz` |
+| 特殊戦B・C | `<バトルID>`（`<頭>_special_b_<観光地>`、Cは `special_c`。観光地の場所のファイルの knot。手伝いの knot は `<バトルID>_claim`・`_press`） | `<頭>_special_b_<観光地>_quiz` |
+| 都市フィナーレ | `<頭>_finale_battle`（会場の地点の場所のファイルの knot） | `<頭>_finale_quiz` |
+| 観光案内 | `<頭>_<観光地>_guide`（観光地の場所のファイルの knot） | なし |
+| デート・恋愛の出来事 | `<デートID>`（`<頭>_date_<行き先・出来事>`。デートの地点の場所のファイルの knot） | なし |
+| 道中交流・会話 | `<交流ID>`（`<頭>_<交流>`） | なし |
+| 到着・エピローグ | `<頭>_arrival`・`<頭>_epilogue`（宿の場所のファイルの knot。例：`gt_delhi_epilogue`） | なし |
+| 場所のファイル（その場所の場面をまとめる） | ファイル名 `<頭>_<場所>.ink`、ストーリーID `places/<頭>_<場所>`（場所は観光地・デートの行き先・地図の地点のIDから都市名を除いた名前。例：`places/gt_delhi_red_fort`、`places/gt_delhi_lodhi_garden`、`places/gt_delhi_hotel_hub`）。一つの場所の場面は、`_<内容>` を付けた別のファイルに分けてもよい（例：宿の屋上の告白と「待って」の後の `places/gt_agra_hotel_hub_dates`）。ツアーの行程の場面は、ツアーIDの名前の場所のファイル（`places/<ツアーID>`、例：`places/gt_agra_tour_fatehpur_sikri`） | なし |
 
 - 使う文字は英小文字・数字・`_` だけ。英語のレベル（`B1`）や連番（`_01`）は名前に入れない。番号で区別せず、違いを表す語を選ぶ。
 - 会話の名前の「観光地」は、観光地IDから都市名を除いた名前（`delhi_red_fort` → `red_fort`）。ミラノは対決IDで使っている短い名前（`duomo`、`galleria`、`last_supper`、`castello`、`la_scala`、`brera`）。デートの「行き先・出来事」は、行き先IDから都市名を除いた名前。2つのデートが同じ行き先を使うときや行き先がないときは、出来事を表す語（`milano_date_confession`）。

@@ -23,7 +23,7 @@
       "cairo_serapeum"
     ],
     "productionStatus": "complete",
-    "arrivalStoryId": "places/eg_cairo_hotel.eg_cairo_arrival",
+    "arrivalStoryId": "eg_cairo_arrival",
     "backdropAssetId": "eg_img_cairo_tower"
   },
   "travel": {

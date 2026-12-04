@@ -12,9 +12,8 @@ import { normalizeEncounterCatalog } from "./encounter-schemas";
 import { battleCatalogSchema, citySchema, dateCatalogSchema } from "./schemas";
 import { tourismCatalogSchema } from "./tourism-schemas";
 import { parseStoryTags } from "./tags";
-import { splitStoryAddress, storyFileOf } from "./story-address";
 import { RELATIONSHIP_TONES } from "../domain/romance-tone";
-import { changeCatalogEntry, changeMilanEffects, readCatalogPart, writeCatalogPart, prepareContentFixture, registerOwnArtwork, storySourceFile } from "./test-fixtures";
+import { changeCatalogEntry, changeMilanEffects, readCatalogPart, writeCatalogPart, prepareContentFixture, registerOwnArtwork, sceneFile, sceneStory, storySourceFile } from "./test-fixtures";
 
 let fixture: string;
 /** Milan's cafe date (milano_cafe_01): a knot of the roastery's place file. */
@@ -329,7 +328,7 @@ describe("content build acceptance", () => {
         ...result.journey.episodes.flatMap((episode) =>
           episode.epilogueStoryId ? [episode.epilogueStoryId] : [],
         ),
-      ].map(storyFileOf))].sort(),
+      ].map((address) => sceneFile(result, address)))].sort(),
     );
     // Every date (a knot of a place file) is walked in every validation context, path by path (scene-walk.ts; helper knots
     // and cond texts make its paths differ from its declared combinations), in each context and tone, and a confession that
@@ -337,7 +336,7 @@ describe("content build acceptance", () => {
     expect(Object.keys(result.dateRoutes).sort()).toEqual(dates.map((date) => date.id).sort());
     for (const date of dates) {
       expect(result.dateRoutes[date.id], date.id).toBeGreaterThanOrEqual(date.validationContexts.length * RELATIONSHIP_TONES.length);
-      if (date.kind === "confession" && (generated[storyFileOf(date.storyId)] as string).includes('"VAR?":"confession_result"'))
+      if (date.kind === "confession" && (generated[sceneFile(result, date.storyId)] as string).includes('"VAR?":"confession_result"'))
         expect(new Set(result.placeDateWalks[date.id].map((walk) => walk.confession_result)), date.id).toEqual(new Set(
           date.validationContexts.map((context) => context.confessionResult ?? (context.confessionReady ? "accepted" : "deferred"))));
     }
@@ -357,14 +356,16 @@ describe("content build acceptance", () => {
     expect(story.Continue()).toContain("窓辺に、二人分のコーヒー。");
   });
 
-  it("rejects a story reference that names no knot of a place file", async () => {
-    // A whole story file (the address of a story of one scene in its own file, removed in docs/16 stage 4c-5).
+  it("rejects a story reference that names no knot of a scenario, or a stitch", async () => {
+    // A scene is named by its knot's name (docs/16 stage 4c-3).
     await changeDate("milano_cafe_01", (date) => {
-      date.storyId = "dates/milano_date_cafe";
+      date.storyId = "milano_date_cafe";
     });
-    await expect(buildContent(fixture, false)).rejects.toThrow(
-      "A catalog names a knot of a place file (places/<file>.<knot>; a scenario of cities/<city>/ or journey.ink): dates/milano_date_cafe",
-    );
+    await expect(buildContent(fixture, false)).rejects.toThrow("Unknown scene knot: milano_date_cafe");
+    await changeDate("milano_cafe_01", (date) => {
+      date.storyId = "milano_cafe_01.later";
+    });
+    await expect(buildContent(fixture, false)).rejects.toThrow("A catalog names a scene by its knot's name, without a stitch (docs/16 stage 4c-3): milano_cafe_01.later");
   });
 
   it("rejects duplicate stable date IDs", async () => {
@@ -462,11 +463,11 @@ describe("content build acceptance", () => {
     const invitation = result.dates.find((date) => date.kind === "special")!;
     expect(invitation.choiceCount).toBe(1);
     // A knot of its place file, started by name as the game starts it.
-    const { storyId, path: knot } = splitStoryAddress(invitation.storyId);
-    const story = new Story(result.stories[storyId]);
+    const knot = invitation.storyId;
+    const story = new Story(sceneStory(result, knot));
     // Its opening line asks cond(…) whether a date was played; either answer leads to the same three choices.
     story.BindExternalFunction("cond", () => false, true);
-    if (knot !== undefined) story.ChoosePathString(knot);
+    story.ChoosePathString(knot);
     while (story.canContinue) story.Continue();
     expect(story.currentChoices).toHaveLength(3);
   });

@@ -83,7 +83,7 @@ import type { CityTransitReview } from "./transit-ledger";
 import { journeySchema } from "../src/content/journey-schemas";
 import { journeyCatalogSchema } from "../src/content/journey-catalog";
 import { validateJourney } from "./journey-validation";
-import { splitStoryAddress, storyFileOf } from "../src/content/story-address";
+import { storyFileOf } from "../src/content/story-address";
 import { readPlaceFile, type PlaceFile } from "./place-files";
 import { checkSpeakerPeople } from "./speaker-people";
 import { MODULES_FILE, MODULES_INK } from "./modules-ink";
@@ -240,6 +240,9 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   let journey = parseCatalog(journeySchema, "progression/journey.json");
   // The place files (stage 3a; every story is one: docs/16 stage 4c-5): read statically here (heads, choices, targets),
   // compiled with the stories below.
+  // A scene's address is its knot's name (or knot.stitch; docs/16 stage 4c-3): the story that holds the knot, and the Ink path.
+  const fileOf = (address: string) => storyFileOf(address, sources.knotFiles) ?? "";
+  const splitAddress = (address: string) => ({ storyId: fileOf(address), path: address });
   const placeFiles = new Map<string, PlaceFile>();
   for (const { id, source } of sources.storyFiles) placeFiles.set(id, withContext(storyLabel(id), () => readPlaceFile(id, source)));
   // The declared story state (flags, people, named conditions) and the scene JSON (sources).
@@ -277,7 +280,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   const knotWhenOverrides: Partial<Record<CatalogKind, unknown>> = {};
   {
     const knotWhen = (address: string) => {
-      const { storyId, path: knotPath } = splitStoryAddress(address);
+      const { storyId, path: knotPath } = splitAddress(address);
       const knot = knotPath && placeFiles.get(storyId)?.knots.find((item) => item.name === knotPath);
       if (!knot) return undefined;
       const texts = (key: string) => knot.head.filter((tag) => tag.key === key).map((tag) => tag.value);
@@ -293,7 +296,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     // A battle's knot with # at: is a moment quiz (時点のクイズ, 2026-11-18): its # when: and # until: are read when its turn comes,
     // and stay in the scene table (scene-table.ts placeScenes), not on the map.
     const placedAtMoment = (address: string) => {
-      const { storyId, path: knotPath } = splitStoryAddress(address);
+      const { storyId, path: knotPath } = splitAddress(address);
       return !!knotPath && !!placeFiles.get(storyId)?.knots.find((item) => item.name === knotPath)?.head.some((tag) => tag.key === "at");
     };
     for (const battle of battles) {
@@ -325,7 +328,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     // A date's head # hint: (2026-11-13): a date knot's of a place file; the build writes it into the date's hintJa
     // (writing both stops, as for when).
     const headHint = (address: string): { hint: string; label: string } | undefined => {
-      const { storyId, path: knotPath } = splitStoryAddress(address);
+      const { storyId, path: knotPath } = splitAddress(address);
       const hint = knotPath === undefined ? undefined
         : placeFiles.get(storyId)?.knots.find((item) => item.name === knotPath)?.head.find((tag) => tag.key === "hint")?.value;
       return hint ? { hint, label: `${storyLabel(storyId)} (${knotPath})` } : undefined;
@@ -659,11 +662,14 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
       ? [{ address: episode.epilogueStoryId, main: { epilogue: episode.cityId }, cityId: episode.cityId,
         title: cities.find((city) => city.id === episode.cityId)?.nameJa ?? episode.cityId, kind: "epilogue" as const }] : []),
   ];
-  // A main part is a knot of a place file (a story of one scene in its own file was removed in docs/16 stage 4c-5).
+  // A main part is a knot of a scenario, named by the knot's name (docs/16 stage 4c-3; a story of one scene in its own
+  // file was removed in 4c-5): no stitch, and a knot some scenario of cities/<city>/ or journey.ink has.
   for (const main of mains) {
-    const knot = splitStoryAddress(main.address).path;
-    if (knot === undefined || knot.includes("."))
-      throw new Error(`A catalog names a knot of a place file (places/<file>.<knot>; a scenario of cities/<city>/ or journey.ink): ${main.address} (${JSON.stringify(main.main)})`);
+    if (main.address.includes("."))
+      throw new Error(`A catalog names a scene by its knot's name, without a stitch (docs/16 stage 4c-3): ${main.address} (${JSON.stringify(main.main)})`);
+    if (!fileOf(main.address))
+      throw new Error(`Unknown scene knot: ${main.address} (${JSON.stringify(main.main)}): no scenario of cities/<city>/ or journey.ink has ` +
+        `the knot === ${main.address} === (a catalog names a scene by its knot's name: docs/16 stage 4c-3)`);
   }
   // A line's # speaker: <person ID> names a person of progression/story.json people (2026-11-11).
   const declaredPeople = new Set(storyStateCatalog.people.map((person) => person.id));
@@ -1007,7 +1013,7 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
       placeDateWalks[date.id] = [...walked.keys()].map((key) => Object.fromEntries(JSON.parse(key) as [string, unknown][]));
       continue;
     }
-    if (scene.kind === "guide") walkedGuides.add(`${storyId}.${scene.story.knot}`);
+    if (scene.kind === "guide") walkedGuides.add(scene.story.knot!);
     const contexts = scene.kind === "arrival" || scene.kind === "epilogue"
       ? [1, 2, 3, 4].flatMap((stage) => [false, true].map((ending) => ({ romance_stage: stage, ending_reached: ending })))
       : [{ romance_stage: 1, ending_reached: false }];
@@ -1064,8 +1070,8 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   const generatedScenes = { scenes: [...taggedScenes, ...catalogEntries] };
   for (const date of dates) {
     // A date is a knot of a place file (a story of one scene in its own file was removed in docs/16 stage 4c-5).
-    const dateFile = storyFileOf(date.storyId);
-    if (!Object.hasOwn(stories, dateFile) || dateFile === date.storyId || !placeEntries.some((scene) => scene.main && "date" in scene.main && scene.main.date === date.id))
+    const dateFile = fileOf(date.storyId);
+    if (!Object.hasOwn(stories, dateFile) || !placeEntries.some((scene) => scene.main && "date" in scene.main && scene.main.date === date.id))
       throw new Error(`Unknown storyId: ${date.storyId}`);
     // Ink's own rolls in no date's file: a confession's (and her answer's) result comes from the relationship state alone,
     // never by chance (AGENTS.md 「恋愛」; 2026-11-30: a confession's file was not checked, and its # effect: could follow
@@ -1205,8 +1211,8 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
       throw new Error(`Reasoning round past the quiz: ${battle.id} has roundIndex ${battle.reasoning.roundIndex}, ` +
         `but ${battle.quizId} has ${quiz.questions.length} questions (the proof leads to question roundIndex + 1)`);
     // A battle is a knot of a place file (a story of one scene in its own file was removed in docs/16 stage 4c-5).
-    const battleAddress = splitStoryAddress(battle.storyId);
-    if (!stories[battleAddress.storyId] || battleAddress.path === undefined || !placeEntries.some((scene) => scene.main && "battle" in scene.main && scene.main.battle === battle.id))
+    const battleAddress = splitAddress(battle.storyId);
+    if (!stories[battleAddress.storyId] || !placeEntries.some((scene) => scene.main && "battle" in scene.main && scene.main.battle === battle.id))
       throw new Error(`Unknown battle storyId: ${battle.storyId}`);
     const knotName = battleAddress.path;
     if (!presentation.backgrounds[battle.backgroundId])
@@ -1291,7 +1297,9 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
   const runtimeEntryRules = [...encounterEntryRules.entries, ...insertedEncounters.map((item) => item.rule)];
   const conditionContent: ConditionContent = {
     journeys: journeyCatalog.journeys, cities, episodes: journey.episodes, battles, landmarks: tourism.landmarks,
-    encounters: runtimeEncounters, items: encounterCatalog.items,
+    // Each encounter with its story file (a scene's address is its knot's name: the file that holds it orders a priority).
+    encounters: runtimeEncounters.map((encounter) => ({ ...encounter, storyId: storyFileOf(encounter.storyId, sources.knotFiles) ?? encounter.storyId })),
+    items: encounterCatalog.items,
     // A date whose map event must end by 18:00 (every endWindows ends by then) starts in the day whatever the trip.
     dates: dates.map((date) => {
       const event = travels.flatMap(({ travel }) => travel.events).find((item) => item.id === date.id);
@@ -1395,7 +1403,9 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
     journeys: journeyCatalog.journeys, episodes: journey.episodes, storyBattles: journey.storyBattles, battles, landmarks: tourism.landmarks,
     roundTrips: cities.flatMap((city) => city.roundTripCityId ? [{ cityId: city.id, roundTripCityId: city.roundTripCityId }] : []),
     momentQuizIds: generatedScenes.scenes.flatMap((scene) => momentQuizBattle(scene) ?? []),
-    encounters: runtimeEncounters, items: encounterCatalog.items, dates,
+    // Each encounter with its story file (a scene's address is its knot's name: the file that holds it orders a priority).
+    encounters: runtimeEncounters.map((encounter) => ({ ...encounter, storyId: storyFileOf(encounter.storyId, sources.knotFiles) ?? encounter.storyId })),
+    items: encounterCatalog.items, dates,
     travel: travels.map(({ city: current, travel, settings }) => ({ cityId: current.id, hotelPlaceId: settings.hotelPlaceId, initialBudget: settings.initialBudget,
       events: travel.events, routes: travel.routes, tourOnlyPlaceIds: travel.places.filter((place) => isTourOnlyPlace(place)).map((place) => place.id) })),
     tours: tourFiles.map(({ tour }) => tourProgression(tour)), mainPayments,
@@ -1512,22 +1522,21 @@ export function validateContent(sources: ContentSources, options: { untilName?: 
         dates.some((date) => date.storyId === storyId) || battles.some((battle) => battle.storyId === storyId) ||
         tourism.landmarks.some((landmark) => landmark.guideStoryId === storyId))
       throw new Error(`Arrival story is used by another system: ${storyId}`);
-    const compiled = stories[storyFileOf(storyId)];
+    const compiled = stories[fileOf(storyId)];
     if (!compiled) throw new Error(`Unknown arrival story: ${storyId}`);
     validateNoInkRandom(compiled);
     // A place file's arrival knot was walked as a scene above (8 contexts).
-    if (storyId === storyFileOf(storyId) || !placeEntries.some((scene) => scene.kind === "arrival" && `${scene.story.storyId}.${scene.story.knot}` === storyId))
+    if (!placeEntries.some((scene) => scene.kind === "arrival" && scene.story.knot === storyId))
       throw new Error(`Unknown arrival knot: ${storyId} (give it the head tag # scene: arrival)`);
     epilogueScenarios += 8;
   }
   for (const episode of journey.episodes) {
     if (!episode.epilogueStoryId) continue;
-    const compiled = stories[storyFileOf(episode.epilogueStoryId)];
+    const compiled = stories[fileOf(episode.epilogueStoryId)];
     if (!compiled)
       throw new Error(`Unknown epilogue story: ${episode.epilogueStoryId}`);
     // A place file's epilogue knot was walked as a scene above (8 contexts).
-    if (episode.epilogueStoryId === storyFileOf(episode.epilogueStoryId) ||
-        !placeEntries.some((scene) => scene.kind === "epilogue" && `${scene.story.storyId}.${scene.story.knot}` === episode.epilogueStoryId))
+    if (!placeEntries.some((scene) => scene.kind === "epilogue" && scene.story.knot === episode.epilogueStoryId))
       throw new Error(`Unknown epilogue knot: ${episode.epilogueStoryId} (give it the head tag # scene: epilogue)`);
     epilogueScenarios += 8;
   }

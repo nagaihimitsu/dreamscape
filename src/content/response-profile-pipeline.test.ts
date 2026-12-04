@@ -4,7 +4,6 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { buildContent } from "../../scripts/content-pipeline";
 import { changeCatalogEntry, changeMilanEffects, prepareContentFixture, storySourceFile } from "./test-fixtures";
-import { storyFileOf } from "./story-address";
 import dateData from "./generated/content/romance/date_catalog.json";
 
 let fixture: string;
@@ -47,7 +46,7 @@ describe("response profile cross-file validation", () => {
 
   it("rejects RANDOM in an active romance Ink script", async () => {
     // The first normal date (a knot of its place file: the file before the dot); the roll goes below its first background.
-    const storyId = storyFileOf(dateData.dates.find((date) => date.kind === "normal")!.storyId);
+    const storyId = dateData.dates.find((date) => date.kind === "normal")!.storyId;
     const file = path.join(fixture, storySourceFile(storyId));
     const source = await readFile(file, "utf8");
     expect(source).toMatch(/# background:[^\n]*\n/);
@@ -57,7 +56,7 @@ describe("response profile cross-file validation", () => {
 
   // AGENTS.md 「恋愛」: a confession's result never comes by chance; its file is checked as every date's (2026-11-30).
   it("rejects a shuffle in a confession's Ink script", async () => {
-    const storyId = storyFileOf(dateData.dates.find((date) => date.kind === "confession")!.storyId);
+    const storyId = dateData.dates.find((date) => date.kind === "confession")!.storyId;
     const file = path.join(fixture, storySourceFile(storyId));
     const source = await readFile(file, "utf8");
     expect(source).toMatch(/# background:[^\n]*\n/);

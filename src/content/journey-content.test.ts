@@ -74,7 +74,7 @@ describe("integrated journey content contract", () => {
     )!;
     expect(finale.landmarkId).toBeNull();
     expect([...finale.requiredEpisodeIds].sort()).toEqual(stops.map((episode) => episode.id).sort());
-    expect(finale.epilogueStoryId).toBe("places/milano_darsena.milano_epilogue");
+    expect(finale.epilogueStoryId).toBe("milano_epilogue");
     expect(result.tourismGuides).toBe(result.tourism.landmarks.filter((landmark) => landmark.guideStoryId).length);
     const cityConversations = result.journey.episodes.filter((episode) => episode.epilogueStoryId).length +
       getCities().filter((city) => city.arrivalStoryId).length;

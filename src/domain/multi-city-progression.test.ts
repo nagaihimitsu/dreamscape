@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { Compiler } from "inkjs/compiler/Compiler";
 import { battles, cityContents, episodes, landmarks, presentation, stories, tagContext } from "../content";
 import { encounters } from "../content/encounters";
 import { getBattleAvailability, startBattle } from "./battle";
 import { getAvailableStoryBattles, getEpisodeAvailability, isEpisodeUnlocked } from "./chapter";
 import { getTourismEncounterAvailability, nextObservationScene, proceedFromTourism } from "./encounter";
 import { meetEncounter } from "../../tests/fixtures/encounter-moment";
+import { putKnotStory } from "../../tests/fixtures/knot-story";
 import { startCityEpilogue } from "./epilogue";
 import { createGame } from "./game";
 import { installTestCity } from "../dev/test-cities";
@@ -77,15 +77,14 @@ describe("city-specific progression", () => {
 
   it("uses the current city's location background when its story has no background tag", () => {
     const source = 'VAR player_name = ""\nVAR heroine_name = ""\n街の会話です。\n-> END\n';
-    const json = new Compiler(source).Compile().ToJson();
-    if (typeof json !== "string") throw new Error("Test Ink did not compile");
-    const storyIds = ["test_city/guide", "test_city/test_battle", "test_city/encounter", "test_city/epilogue"];
-    for (const id of storyIds) stories[id] = json;
-    // The copies share the template's place-file knots and battle stories: point them at this test's stories.
-    landmarks.find((item) => item.id === "test_landmark")!.guideStoryId = "test_city/guide";
-    battles.find((item) => item.id === "test_battle")!.storyId = "test_city/test_battle";
-    encounters.encounters.find((item) => item.id === "test_encounter")!.storyId = "test_city/encounter";
-    episodes.find((item) => item.id === "test_finale")!.epilogueStoryId = "test_city/epilogue";
+    // Each a knot of its own file (the scene's address is the knot's name): the copies share the template's place-file
+    // knots and battle stories, so point them at this test's stories.
+    const knots = ["test_city_guide", "test_city_battle", "test_city_encounter", "test_city_epilogue"];
+    const storyIds = knots.map((knot) => putKnotStory(knot, source));
+    landmarks.find((item) => item.id === "test_landmark")!.guideStoryId = "test_city_guide";
+    battles.find((item) => item.id === "test_battle")!.storyId = "test_city_battle";
+    encounters.encounters.find((item) => item.id === "test_encounter")!.storyId = "test_city_encounter";
+    episodes.find((item) => item.id === "test_finale")!.epilogueStoryId = "test_city_epilogue";
     const backgroundId = "test_city_view";
     presentation.backgrounds[backgroundId] = { ...presentation.backgrounds.milano_cafe, nameJa: "試験都市" };
     tagContext.backgroundIds.push(backgroundId);

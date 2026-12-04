@@ -157,10 +157,10 @@ describe("the tools that do not build the scene table (journey:readiness)", () =
   it("find the moment quiz from its knot's # at:, and only it", () => {
     const source = (storyId: string) => sample.storyFiles.find((story) => story.id === storyId)?.source;
     const input = journeyReadinessInput(sample, SAMPLE_JOURNEY_ID);
-    expect(momentQuizBattleIds(input.battles, source)).toEqual(["smp_mihon_special_b_coach"]);
+    expect(momentQuizBattleIds(input.battles, source, sample.knotFiles)).toEqual(["smp_mihon_special_b_coach"]);
     expect(input.momentQuizIds).toEqual(["smp_mihon_special_b_coach"]);
-    // A whole-file address or a file that is not there names no knot: none.
-    expect(momentQuizBattleIds([{ id: "x", storyId: "places/smp_mihon_coach_stop" }, { id: "y", storyId: "places/none.k" }], source)).toEqual([]);
+    // A knot that no story has names no scene: none.
+    expect(momentQuizBattleIds([{ id: "y", storyId: "none_k" }], source, sample.knotFiles)).toEqual([]);
   });
 
   it("journey:readiness checks the moment quiz in its city (no map event reaches it): its landmark's photo", () => {

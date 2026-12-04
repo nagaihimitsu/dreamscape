@@ -3,7 +3,6 @@ import type { EncounterDefinition } from "../src/content/encounter-schemas";
 import type { EncounterEntryRule } from "../src/content/encounter-entry-rules";
 import { fnvHash } from "../src/content/fingerprint";
 import { INSERTED_KINDS, MOMENT_QUIZ_MOMENTS, momentQuizBattle, runsAtMoment, type SceneAt, type SceneDone, type SceneEntry, type SceneKind, type SceneMain, type SceneOption } from "../src/content/scene-schemas";
-import { knotAddress } from "../src/content/story-address";
 import { choiceOption, moduleCalls, readHead, reachableKnots, type PlaceFile, type PlaceHead } from "./place-files";
 import type { ContentWarning } from "./content-report";
 
@@ -60,7 +59,7 @@ export function placeScenes(input: PlaceTableInput): { entry: SceneEntry; head: 
     const head = readHead(knot);
     if (!head) return;
     const label = `${file.storyId} (${knot.name})`;
-    const address = knotAddress(file.storyId, knot.name);
+    const address = knot.name;
     const reached = reachableKnots(file, knot.name);
     const options: SceneOption[] = [];
     for (const item of reached) for (const choice of item.choices) {
@@ -227,7 +226,7 @@ export function insertedSceneEncounter(entry: SceneEntry, landmarkName: (landmar
   return {
     encounter: {
       id: entry.id, ...(cityId !== undefined ? { cityId } : { journeyId: entry.journeyId }), ...(landmarkId ? { landmarkId } : {}), titleJa: title, descriptionJa: title,
-      storyId: knotAddress(entry.story.storyId, entry.story.knot!),
+      storyId: entry.story.knot!,
       // The catalog's item fields mirror the tags for the checks that read today's catalog shape (the progression check's
       // item sources and spends, the save's item records); the game applies a place scene's effects from the scene table.
       options: entry.options.map((option) => {

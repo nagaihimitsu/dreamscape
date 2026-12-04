@@ -20,7 +20,7 @@ export type ConditionContent = {
   battles: readonly { id: string; cityId?: string; landmarkId: string | null }[];
   /** `observation: false`: the landmark has no observation (its clues are found only where a scene gives them). */
   landmarks: readonly { id: string; cityId: string; observation?: boolean }[];
-  /** The story file orders encounters of one priority; the options and repetition are read by the visit warnings. */
+  /** The story file (`storyId`: the file's story ID) orders encounters of one priority; the options and repetition are read by the visit warnings. */
   /** A journey's scene's encounter (journey.ink; docs/16 stage 4a-2) has no city: it is read in every city of its journey. */
   encounters: readonly { id: string; cityId?: string; landmarkId?: string; storyId?: string; repeatable?: boolean;
     options?: readonly { id: string; deferCompletion?: boolean }[] }[];
@@ -433,8 +433,8 @@ function visitWarnings(content: ConditionContent, rules: readonly EntryRule[]): 
     const key = `${entry.encounter.landmarkId} ${entry.priority}`;
     groups.set(key, [...(groups.get(key) ?? []), entry]);
   }
-  // Only scenes of different story files: within one place file the written order decides (no warning).
-  const fileOf = (storyId: string | undefined) => (storyId ?? "").split(".")[0];
+  // Only scenes of different story files (an encounter's storyId is its file here): within one place file the written order decides (no warning).
+  const fileOf = (storyId: string | undefined) => storyId ?? "";
   const same = [...groups.values()].filter((group) => new Set(group.map((entry) => fileOf(entry.encounter.storyId))).size > 1).map((group): ConditionWarning => ({ kind: "same-priority",
     message: `Encounters share a priority: ${group.map((entry) => entry.encounter.id).join(", ")} have priority ${shown(group[0].priority)} ` +
       `at the visit of ${group[0].encounter.landmarkId}; they run in the order of their story files' names (${[...new Set(group.map((entry) => fileOf(entry.encounter.storyId)))].join(", ")})` }));

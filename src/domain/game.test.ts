@@ -183,7 +183,7 @@ describe("Ink choices and reload boundaries", () => {
     }
   }
   it("keeps names as plain Ink text in the Duomo guide", () => {
-    const storyId = "places/milano_duomo.duomo_milano_guide";
+    const storyId = "duomo_milano_guide";
     expect(beginStory(storyId, { playerName: "旅人", heroineName: "{heroine_name}" }).frame.text).toContain("{heroine_name}");
     expect(beginStory(storyId, { playerName: "旅人", heroineName: "<img src=x>" }).frame.text).toContain("<img src=x>");
   });

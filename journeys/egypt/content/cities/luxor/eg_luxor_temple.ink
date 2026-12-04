@@ -87,7 +87,7 @@ INCLUDE modules.ink
 kind: city_finale
 when: episode eg_luxor_main_karnak
 when: episode eg_luxor_main_valley_of_kings
-epilogue_story: places/eg_luxor_hotel.eg_luxor_epilogue
+epilogue_story: eg_luxor_epilogue
 battle: eg_luxor_finale_battle
 title: おうちまで
 description: 初めてユースフの馬車に乗って、町の真ん中のルクソール神殿へ。案内は、急いで家に帰りたい彼の姉、ザイナブ。

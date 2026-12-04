@@ -4,6 +4,7 @@ import { displayPath, parseCatalog, type ContentSources } from "./content-source
 import { taggedLines, tagsOf, tagStart } from "./line-tag-text";
 import { withoutComments } from "./place-files";
 import { PLAYER_SET_NAMES, voiceFilesOf } from "./voice-files";
+import { storyFileOf } from "../src/content/story-address";
 
 // The voice script (npm run voice:script, 2026-11-13): the spoken lines of a journey, one entry per line of text (one
 // recording, one file named by the entry's ID), with the scene, the branches it sits in, the line before it and its
@@ -72,7 +73,7 @@ export type VoiceScriptInput = {
   /** Person ID → name and character (progression/story.json people). */
   people: ReadonlyMap<string, { nameJa: string; characterId?: string }>;
   /**
-   * Battle story address (`places/<file>.<knot>`) → its ID, title and opponent, and the
+   * Battle story address (its knot's name) → its ID, title and opponent, and the
    * opponent's character (presentation/characters.json battleCharacters, by the battle's ID; else the declared person of
    * the battle's city with the opponent's name).
    */
@@ -255,7 +256,7 @@ function readStory(storyId: string, source: string, input: VoiceScriptInput, sho
     if (id === "heroine") return { voice: HEROINE_VOICE, speakerJa: "ヒロイン" };
     if (id !== "enemy") return { voice: input.people.get(id)?.characterId ?? id, speakerJa: input.people.get(id)?.nameJa ?? id };
     const scene = scenes.get(section);
-    const battle = (scene?.scene ? input.battles.get(`${storyId}.${scene.scene}`) : undefined) ?? input.battles.get(`${storyId}.${section}`);
+    const battle = (scene?.scene ? input.battles.get(scene.scene) : undefined) ?? input.battles.get(section);
     if (battle) return { voice: battle.characterId ?? battle.id, speakerJa: battle.enemyNameJa ?? "相手" };
     const persons = scene?.persons.length ? scene.persons : scenes.get(scene?.scene ?? "")?.persons ?? [];
     const named = persons.find((item) => input.people.get(item)?.characterId) ?? persons[0];
@@ -271,7 +272,7 @@ function readStory(storyId: string, source: string, input: VoiceScriptInput, sho
     if (head) {
       knot = head[1];
       section = knot;
-      address = `${storyId}.${knot}`;
+      address = knot;
       title = input.battles.get(address)?.titleJa;
       person = undefined;
       speaker = "narrator";
@@ -571,12 +572,12 @@ const manifestSchema = z.object({ nameJa: z.string(), cities: z.array(z.object({
  * partner's name, as the game's 旅の記録 counts them (met-people.ts, 2026-11-25 user decision: one person, one voice);
  * undefined when neither says (the battle's own ID voices them).
  */
-export function battlePartner(battle: { id: string; storyId: string; enemyNameJa?: string; cityId?: string },
+export function battlePartner(battle: { id: string; storyFile: string; enemyNameJa?: string; cityId?: string },
   battleCharacters: Readonly<Record<string, string>>,
   people: readonly { id: string; nameJa: string; characterId?: string; cityId?: string }[], cityIds: readonly string[]): string | undefined {
   if (Object.hasOwn(battleCharacters, battle.id)) return battleCharacters[battle.id];
   if (battle.enemyNameJa === undefined) return undefined;
-  const cityId = battle.cityId ?? cityOfFile(battle.storyId.split(".")[0], cityIds);
+  const cityId = battle.cityId ?? cityOfFile(battle.storyFile, cityIds);
   const named = people.filter((person) => person.cityId === cityId && person.nameJa === battle.enemyNameJa);
   return named.length === 1 ? named[0].characterId ?? named[0].id : undefined;
 }
@@ -605,7 +606,7 @@ export function voiceScriptInput(sources: ContentSources, journeyId: string,
     people: new Map(people.map(({ id, nameJa: name, characterId }) => [id, { nameJa: name, ...(characterId ? { characterId } : {}) }])),
     battles: new Map(battles.map((battle) => {
       const { id, storyId, titleJa, enemyNameJa } = battle;
-      const characterId = battlePartner(battle, battleCharacters, people, cityIds);
+      const characterId = battlePartner({ ...battle, storyFile: storyFileOf(storyId, sources.knotFiles) ?? "" }, battleCharacters, people, cityIds);
       return [storyId, { id, ...(titleJa !== undefined ? { titleJa } : {}), ...(enemyNameJa !== undefined ? { enemyNameJa } : {}),
         ...(characterId !== undefined ? { characterId } : {}) }];
     })),

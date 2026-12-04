@@ -3,10 +3,9 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { buildContent } from "../../scripts/content-pipeline";
-import { changeCatalogEntry, prepareContentFixture } from "./test-fixtures";
+import { changeCatalogEntry, prepareContentFixture, sceneStory } from "./test-fixtures";
 import { validateBattleEvidence } from "../../scripts/battle-validation";
 import { tourismCatalogSchema } from "./tourism-schemas";
-import { storyFileOf } from "./story-address";
 import {
   battleCatalogSchema,
   battleSchema,
@@ -213,6 +212,6 @@ describe("special battle content contract", () => {
       ),
     ).toBe(true);
     // No line of the battle's flow gives the English choice away.
-    expect(result.stories[storyFileOf(battle.storyId)]).not.toMatch(/[A-C]が正解|正解は[A-C]/);
+    expect(sceneStory(result, battle.storyId)).not.toMatch(/[A-C]が正解|正解は[A-C]/);
   });
 });

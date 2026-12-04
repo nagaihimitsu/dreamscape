@@ -1,7 +1,6 @@
 import { dates, episodes, getCityContent, scenes } from "../content";
 import { sceneRunsIn } from "../content/journeys";
 import { momentQuizBattle, runsAtMoment, type AfterPart, type SceneAt, type SceneEntry } from "../content/scene-schemas";
-import { storyFileOf } from "../content/story-address";
 import { WALK_MODE_ID } from "../content/transport";
 
 /**
@@ -65,7 +64,7 @@ export const narrationAt = (moment: Extract<Moment, { kind: "tour" }>): SceneEnt
   scenes.find((scene) => scene.origin === "place" && scene.kind === "tour_leg" && scene.at.some((at) => atMatches(at, moment, scene)));
 
 const byFile = (left: SceneEntry, right: SceneEntry) => {
-  const [a, b] = [storyFileOf(left.story.storyId), storyFileOf(right.story.storyId)];
+  const [a, b] = [left.story.storyId, right.story.storyId];
   return a < b ? -1 : a > b ? 1 : left.order - right.order;
 };
 

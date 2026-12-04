@@ -13,7 +13,7 @@
       "jaipur_city_palace"
     ],
     "productionStatus": "complete",
-    "arrivalStoryId": "places/gt_jaipur_hotel_hub.gt_jaipur_arrival",
+    "arrivalStoryId": "gt_jaipur_arrival",
     "backdropImagePath": "assets/backdrops/jaipur-free-time.webp",
     "backdropVideoPath": "assets/backdrops/jaipur-free-time.mp4"
   },

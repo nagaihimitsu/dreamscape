@@ -16,6 +16,7 @@ import { type dialogueExpressionCatalogSchema } from "./dialogue-expressions";
 import { sceneGivenClues, type storyStateCatalogSchema, type GeneratedScenes, type SceneEntry } from "./scene-schemas";
 import type { SnsData } from "./sns";
 import type { AlbumImage } from "./album-images";
+import { registerKnotFiles } from "./story-address";
 import { type glossaryListSchema, type ListedTerm } from "./glossary";
 import { type miniGameArtListSchema, type MiniGameArt } from "../minigames/art";
 import { type sceneConditionsSchema } from "./condition-schemas";
@@ -173,6 +174,8 @@ export const snsData: SnsData = { schemaVersion: 1, posts: [], images: [], photo
  */
 type JourneyPart = {
   marker: string; journeyId: string; stories: Record<string, string>; quizzes: Record<string, QuizDefinition>;
+  /** The story ID of each knot of its stories (a scene's address is its knot's name: docs/16 stage 4c-3). */
+  knots: Record<string, string>;
   travel: Record<string, unknown>; cities: Record<string, unknown>; settings: Record<string, unknown>;
   albumImages: AlbumImage[];
   sns: Omit<SnsData, "schemaVersion">;
@@ -194,6 +197,7 @@ function addJourneyPart(data: unknown, journeyId?: string): void {
   for (const [id, quiz] of Object.entries(part.quizzes)) battleQuizzes[id] = quiz;
   for (const [cityId, travel] of Object.entries(part.travel)) registerCity(cityId, part.cities[cityId], travel, part.settings[cityId]);
   Object.assign(stories, part.stories);
+  registerKnotFiles(part.knots);
   // Each ID once across the journeys (content:build lists them so; a second load of a part returns above).
   const newImages = part.albumImages.filter((image) => !albumImages.some((known) => known.id === image.id));
   albumImages.push(...newImages);

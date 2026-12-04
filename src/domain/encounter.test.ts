@@ -1,6 +1,5 @@
 import { afterAll, afterEach, beforeEach, describe, expect, it } from "vitest";
 import { completedDateCount, createGame, validateGameState, type GameState } from "./game";
-import { compileInk } from "../../scripts/ink-validation";
 import { encounters } from "../content/encounters";
 import type { EncounterDefinition } from "../content/encounter-schemas";
 import { responseProfiles, sceneConditions, stories } from "../content";
@@ -11,6 +10,7 @@ import { startTourismEncounter, chooseEncounter, advanceEncounter, answerEncount
 import { encounterOffered, meetEncounter, observeLandmark } from "../../tests/fixtures/encounter-moment";
 import { storyFingerprint } from "../story/runtime";
 import { installCatalogWish, WISH, WISH_TICKET } from "../../tests/fixtures/catalog-wish";
+import { putKnotStory } from "../../tests/fixtures/knot-story";
 
 // The catalog's quiz and lottery are played with the Galleria wish in its catalog form (a test fixture since Milan's wish became a
 // place-file knot without them, 2026-11-13): installed for the whole file, so the published catalog below includes it.
@@ -177,7 +177,7 @@ EXTERNAL has_item_status(id, status)
  */
 function testEncounter(id: string, options: EncounterDefinition["options"], extra: Partial<EncounterDefinition> = {}): EncounterDefinition {
   const base = structuredClone(encounters.encounters.find((event) => event.id === "galleria_print")!);
-  return { ...base, id, titleJa: "試験用の寄り道", descriptionJa: "試験用の寄り道。", storyId: `encounters/${id}`, options, ...extra };
+  return { ...base, id, titleJa: "試験用の寄り道", descriptionJa: "試験用の寄り道。", storyId: id, options, ...extra };
 }
 const testEncounters = (): EncounterDefinition[] => [
   testEncounter(CAFE, [
@@ -209,7 +209,7 @@ describe("travel encounters", () => {
   beforeEach(() => {
     encounters.encounters.push(...testEncounters());
     encounters.items.push({ id: SOUVENIR, cityId: "milano", nameJa: "雄牛のしおり", descriptionJa: "試験用のカフェで受け取ったしおり。" });
-    for (const [id, source] of Object.entries(testInk)) stories[`encounters/${id}`] = compileInk(source, `encounters/${id}.ink`);
+    for (const [id, source] of Object.entries(testInk)) putKnotStory(id, source);
   });
   afterEach(() => {
     useCurrentCatalog();
@@ -338,10 +338,8 @@ describe("travel encounters", () => {
   });
   it("reads cond(\"…\") before the choice on the state then, after it on the state with the choice's effects (stage 2a)", () => {
     const text = `item ${SOUVENIR} held`;
-    const storyId = `encounters/${GIFT}`;
     sceneConditions.conditions[text] = { item: { id: SOUVENIR, is: "held" } };
-    sceneConditions.stories[storyId] = [text];
-    stories[storyId] = compileInk(`VAR player_name = ""
+    const storyId = putKnotStory(GIFT, `VAR player_name = ""
 VAR heroine_name = ""
 VAR romance_result = "positive"
 EXTERNAL cond(text)
@@ -360,7 +358,8 @@ EXTERNAL cond(text)
 -> END
 === function cond(text) ===
 ~ return false
-`, `${storyId}.ink`);
+`);
+    sceneConditions.stories[storyId] = [text];
     try {
       const withItem = finish(choose(meetEncounter(ready(), CAFE, () => 0), 2));
       const offered = untilChoice(meetEncounter(withItem, GIFT, () => 0));

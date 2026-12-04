@@ -23,6 +23,7 @@ import { encounterEntryRulesSchema } from "../src/content/encounter-entry-rules"
 import { characterCatalogSchema } from "../src/content/character-assets";
 import { soundCatalogSchema } from "../src/content/sounds";
 import { storyFileOf } from "../src/content/story-address";
+import { knotNamesOf } from "./place-files";
 import { miniGameUseListSchema } from "../src/minigames/uses";
 import { sceneAudioSchema } from "../src/content/scene-audio";
 import { musicDataSchema } from "../src/content/music";
@@ -222,6 +223,8 @@ export type JourneyPart = {
   journeyId: string;
   /** The compiled stories of the journey's folder, by story ID. */
   stories: Record<string, string>;
+  /** The story ID of each knot of those stories (docs/16 stage 4c-3: a scene's address is its knot's name). */
+  knots: Record<string, string>;
   /** The quizzes of the journey's folder, by quiz ID. */
   quizzes: Record<string, unknown>;
   /** The travel file (places, routes, events) of each city of the journey's folder, by city ID. */
@@ -260,13 +263,16 @@ export function journeyParts(
     files?: Partial<Record<PartFile, unknown>> } = {},
 ): { shared: JourneyPart; journeys: JourneyPart[] } {
   const part = (journeyId: string, marker = `${JOURNEY_PART_MARKER}${journeyId}`): JourneyPart =>
-    ({ marker, journeyId, stories: {}, quizzes: {}, travel: {}, albumImages: [], sns: { posts: [], images: [], photoWith: {} },
+    ({ marker, journeyId, stories: {}, knots: {}, quizzes: {}, travel: {}, albumImages: [], sns: { posts: [], images: [], photoWith: {} },
       cities: {}, settings: {}, catalogs: {} });
   const shared = part(CORE_LAYER, "dreamscape-core-part");
   const journeys = new Map(sources.layers.filter((layer) => layer.type === "journey").map((layer) => [layer.id, part(layer.id)]));
   const of = (layer: string) => journeys.get(layer) ?? shared;
   const storyLayer = new Map(sources.storyFiles.map((story) => [story.id, story.layer]));
   for (const [id, compiled] of Object.entries(stories)) of(storyLayer.get(id) ?? CORE_LAYER).stories[id] = compiled;
+  for (const story of sources.storyFiles) if (Object.hasOwn(stories, story.id))
+    for (const knot of knotNamesOf(story.source)) of(story.layer).knots[knot] = story.id;
+  const knotFiles = new Map([shared, ...journeys.values()].flatMap((item) => Object.entries(item.knots)));
   const quizLayer = new Map(sources.quizFiles
     .map((quiz) => [(quiz.data as { id?: unknown } | null)?.id, quiz.layer] as const));
   for (const [id, quiz] of Object.entries(quizzes)) of(quizLayer.get(id) ?? CORE_LAYER).quizzes[id] = quiz;
@@ -295,7 +301,8 @@ export function journeyParts(
     return of(layer);
   };
   const encounterLayers = new Map<string, string>();
-  const storyLayerOf = (address: unknown) => storyLayer.get(storyFileOf(String(address))) ?? CORE_LAYER;
+  // A story ID (`places/<file>`) or a scene's address (its knot's name): the layer of the story that holds it.
+  const storyLayerOf = (value: unknown) => storyLayer.get(storyLayer.has(String(value)) ? String(value) : storyFileOf(String(value), knotFiles) ?? "") ?? CORE_LAYER;
   // What a check adds to a catalog after its merged items: the encounters a place file inserts (with their stories), and
   // their entry rules and those of the encounters' head tags (with their encounters).
   const added: Partial<Record<MergedKind, Partial<Owners>>> = {

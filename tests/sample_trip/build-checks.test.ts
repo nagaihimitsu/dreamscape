@@ -33,7 +33,7 @@ const talk = (at: string, extra = "") => `\n=== smp_mihon_zz_starter ===\n# scen
 const NO_WAY = /No way to start the epilogue of city mihon/u;
 /** A city arrival for mihon (the sample has none): a knot of the hotel's place file, its conversation's head given. */
 const arrival = (head: string) => ({
-  "cities/mihon/mihon.data.json#city": (text: string) => JSON.stringify({ ...JSON.parse(text), arrivalStoryId: "places/smp_mihon_hotel.smp_mihon_arrival" }),
+  "cities/mihon/mihon.data.json#city": (text: string) => JSON.stringify({ ...JSON.parse(text), arrivalStoryId: "smp_mihon_arrival" }),
   "cities/mihon/smp_mihon_hotel.ink": (text: string) =>
     `${text}\n=== smp_mihon_arrival ===\n# scene: arrival\n${head}# background: smp_bg_mihon_hotel\n# speaker: heroine\n「着いたね」\n-> END\n`,
 });

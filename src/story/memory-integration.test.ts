@@ -3,7 +3,7 @@ import { beginStory, continueStory, validateStorySnapshot, type StoryStep } from
 
 // Milan's confession (a knot of the Darsena's place file since 2026-11-13) recalls the San Maurizio date with
 // cond("date milano_maurizio_date_sound"): only when that date was played (the game reads its record; here a reader stands in).
-const CONFESSION = "places/milano_darsena.milano_confession_01";
+const CONFESSION = "milano_confession_01";
 
 describe("confession callback to an earlier date", () => {
   it.each([false, true])("recalls the earlier date only when it was actually played: %s", (played) => {
