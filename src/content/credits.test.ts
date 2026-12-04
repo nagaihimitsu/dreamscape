@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { THIRD_PARTY_LICENSES_PATH } from "../../scripts/dist-guard";
 import imageJourneyData from "./generated/image-journeys.json";
+import creditsJson from "./generated/credits.json";
 import {
   commonsFileTitle,
   FONT_CREDIT,
@@ -15,6 +16,7 @@ import {
   photoCredits,
   THIRD_PARTY_LICENSES_FILE,
   voiceCredits,
+  type CreditsData,
 } from "./credits";
 import { tourismAssets } from "./index";
 import { journeys } from "./journeys";
@@ -221,9 +223,10 @@ describe("the opening movies' credits (2026-11-17)", () => {
 });
 
 describe("the generated content", () => {
+  const data = creditsJson as unknown as CreditsData;
   it("credits every served tourism photo once, under the journey that provides it", () => {
     const index = imageJourneyIndexSchema.parse(imageJourneyData).journeys;
-    const groups = photoCredits();
+    const groups = photoCredits(data);
     const listed = groups.flatMap((group) => group.kinds.flatMap((kind) => kind.credits.map((credit) => credit.asset.id)));
     expect([...listed].sort()).toEqual(tourismAssets.map((item) => item.id).sort());
     for (const group of groups) {
@@ -238,12 +241,12 @@ describe("the generated content", () => {
   });
 
   it("lists in a production build only the photos it serves: none of a journey players cannot open yet (2026-11-16)", () => {
-    const development = photoCredits(false);
-    const production = photoCredits(true);
+    const development = photoCredits(data, false);
+    const production = photoCredits(data, true);
     expect(production.map((group) => group.journeyId))
       .toEqual(development.filter((group) => journeyFilesShip(journeys.find((journey) => journey.id === group.journeyId)!)).map((group) => group.journeyId));
     expect(production.some((group) => group.preparing)).toBe(false);
     // The vitest run is not a production build: the list there is the development server's.
-    expect(photoCredits()).toEqual(development);
+    expect(photoCredits(data)).toEqual(development);
   });
 });

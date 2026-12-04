@@ -10,12 +10,15 @@ export type CatalogSource = { file: string; core: boolean; layer?: string; data:
  * - keys: the file of every key of a merged record;
  * - values: the file whose value was used for a single value (same/core).
  * A key each layer keeps apart (layers) records its files under keys too, by layer ID.
+ * - equalKeys: the further files of a record key that more than one file gives with the same value (equalDuplicates),
+ *   in layer order: each of their layers has the key too (scripts/catalog-split.ts gives it to each).
  */
 export type CatalogProvenance = {
   files: string[];
   items: Record<string, string[]>;
   keys: Record<string, Record<string, string>>;
   values: Record<string, string>;
+  equalKeys?: Record<string, Record<string, string[]>>;
 };
 
 export type MergedCatalog = { value: unknown; provenance: CatalogProvenance };
@@ -90,7 +93,10 @@ function mergeFields(
         if (!isObject(value)) throw new Error(`Expected an object for "${name}" in ${source.file}`);
         for (const [entryKey, entry] of Object.entries(value)) {
           if (merged.has(entryKey)) {
-            if (rule.equalDuplicates && isDeepStrictEqual(merged.get(entryKey), entry)) continue;
+            if (rule.equalDuplicates && isDeepStrictEqual(merged.get(entryKey), entry)) {
+              ((provenance.equalKeys ??= {})[name] ??= {})[entryKey] = [...(provenance.equalKeys[name]?.[entryKey] ?? []), source.file];
+              continue;
+            }
             throw new Error(`Duplicate key "${name}.${entryKey}" in ${kind}: ${owners[entryKey]} and ${source.file}`);
           }
           merged.set(entryKey, entry);

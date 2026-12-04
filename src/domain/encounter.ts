@@ -12,8 +12,8 @@ import { createRomanceRollPlan, resolveRomanceChoice } from "./romance-random";
 import { relationshipTone } from "./romance-tone-scale";
 import { scoreQuizAnswer } from "./quiz-answer";
 import type { ActiveEncounter } from "./encounter-state";
-import placeRuleData from "../content/generated/content/encounters/entry-rules.json";
-import { encounterEntryRulesSchema } from "../content/encounter-entry-rules";
+import { gameCatalog } from "../content/game-catalogs";
+import type { EncounterEntryRules } from "../content/encounter-entry-rules";
 import { beginLandmarkObservation, startTourismBattle } from "./tourism";
 import { battlePlayed, meets } from "./conditions";
 import { advanceOccasion, commitThen, leaveObservation, occasionSteps, planThen } from "./occasion";
@@ -26,7 +26,8 @@ import { leftCityIds } from "./round-trip";
 import { usableMoney } from "./reservations";
 
 const findEncounter = (id: string) => encounters.encounters.find((item) => item.id === id);
-const placeRules = encounterEntryRulesSchema.parse(placeRuleData);
+/** The entry rules of the journeys loaded (src/content/game-catalogs.ts; content:build wrote them in their schema's form). */
+const placeRules = gameCatalog<EncounterEntryRules>("encounters/entry-rules.json");
 /** An encounter's entry rule (its moment, `when` and quiz timing), if it has one. */
 export const encounterEntryRule = (encounterId: string) => placeRules.entries.find((entry) => entry.encounterId === encounterId);
 /** The entry rules in force (tests add fictional ones to it and take them out again). */

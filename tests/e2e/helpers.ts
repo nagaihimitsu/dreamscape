@@ -261,6 +261,13 @@ export const ops = {
     if (await movie.isVisible().catch(() => false))
       await page.getByTestId("opening-movie-skip").click().catch(() => undefined);
   },
+  /**
+   * After 「旅をはじめる」 on a journey with an opening movie (manifest openingMovie): skip the movie, as a player may. A browser
+   * that cannot play it ends it by itself, so it may be gone already; what the test expects next tells.
+   */
+  async skipOpeningMovie(page: Page) {
+    await page.getByTestId("opening-movie-skip").click({ timeout: 10_000 }).catch(() => undefined);
+  },
   /** Title screen: the start button, whatever it says (「旅をはじめる」, or 「元のデータを退避して／残して新しく始める」 over an unreadable save). */
   startButton(page: Page): Locator {
     return page.getByTestId("title-start");

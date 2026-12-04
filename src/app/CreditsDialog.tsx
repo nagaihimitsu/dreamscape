@@ -17,9 +17,11 @@ import {
   type JourneyMovieCredits,
   type JourneyPhotoCredits,
   type SoundCredit,
+  type CreditsData,
   type ThirdPartyLicense,
   type VoiceCredit,
 } from "../content/credits";
+import creditsJson from "../content/generated/credits.json";
 import "./credits.css";
 import { served } from "../components/served";
 
@@ -210,10 +212,15 @@ export function CreditsList({ photos, sounds = [], music = [], ambience = [], vo
   </div>;
 }
 
-/** 「出典・権利の一覧」 (WP20b), opened from the title screen and from ≡メニュー → 「画面の出典」 (ゲームの設定 until 2026-11-20). */
+const creditsData = creditsJson as unknown as CreditsData;
+
+/**
+ * 「出典・権利の一覧」 (WP20b), opened from the title screen and from ≡メニュー → 「画面の出典」 (ゲームの設定 until 2026-11-20).
+ * It lists every journey's photos and sounds, whichever is open (src/content/generated/credits.json, which this file alone imports).
+ */
 export function CreditsDialog({ onClose }: { onClose: () => void }) {
-  const [photos] = useState(photoCredits);
-  const [sounds] = useState(soundCredits);
+  const [photos] = useState(() => photoCredits(creditsData));
+  const [sounds] = useState(() => soundCredits(creditsData));
   const [music] = useState(musicCredits);
   const [ambience] = useState(ambienceCredits);
   // English play has no voices (2026-11-29): nor their credits.

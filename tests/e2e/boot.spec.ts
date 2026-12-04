@@ -130,7 +130,7 @@ test("the production build serves no photo or other file of a journey players ca
 });
 
 // 2026-11-29: a slot without a save shows its title before its journey's content (its part) is in; a journey started
-// meanwhile says 「読み込み中…」 on its button and begins as the content comes (JourneyContentGate, GameApp journeyReady). The game's
+// meanwhile (its opening movie skipped) says 「読み込み中…」 on its button and begins as the content comes (JourneyContentGate, GameApp journeyReady). The game's
 // service worker would serve the part past the page's route, so this page has none.
 test.describe(() => {
 test.use({ serviceWorkers: "block" });
@@ -142,6 +142,7 @@ test("a first visit sees the title before its journey's content is in, and a jou
   await ops.chooseJourney(page, "milano");
   await ops.fillNames(page);
   await ops.startButton(page).click();
+  await ops.skipOpeningMovie(page);
   await expect(ops.startButton(page)).toHaveText("読み込み中…");
   await expect(ops.startButton(page)).toBeDisabled();
   release();
@@ -163,6 +164,7 @@ test("a first visit's title shows before the game's files, and what is entered t
   await ops.startButton(page).click();
   await expect(ops.startButton(page)).toHaveText("読み込み中…");
   release();
+  await ops.skipOpeningMovie(page);
   await expect(page.getByTestId("journey-context")).toBeVisible();
   expect(await ops.readTravelers(page)).toBe("航 と 澪");
 });
@@ -180,6 +182,7 @@ test("the title before the game hands its press to that game only, and another s
   await ops.fillNames(page, ["航", "澪"]);
   await ops.startButton(page).click();
   releaseGame();
+  await ops.skipOpeningMovie(page);
   await expect(page.getByTestId("journey-context")).toBeVisible();
   let dialog = await ops.openSaveLoad(page, "save");
   await dialog.getByTestId("save-slot-2").getByRole("button", { name: /にセーブ$/u }).click();

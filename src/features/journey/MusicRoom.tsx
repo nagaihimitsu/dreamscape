@@ -1,10 +1,10 @@
 import { inEnglish, t } from "../../i18n";
 import { useId, useMemo, useRef, useState } from "react";
 import { cityContents, scenes } from "../../content";
-import sceneAudioJson from "../../content/generated/scene-audio.json";
+import { gameCatalog } from "../../content/game-catalogs";
 import type { SceneEntry } from "../../content/scene-schemas";
 import { getJourneyForCity } from "../../content/journeys";
-import { sceneAudioSchema, type SceneAudio } from "../../content/scene-audio";
+import type { SceneAudio } from "../../content/scene-audio";
 import { journeyMusicPlay, trackUseJa } from "../../audio/bgm";
 import { Icon } from "../../components/icons";
 import { Modal, ModalTitle } from "../../components/Modal";
@@ -17,11 +17,11 @@ import { visitedPlaceIdsIn } from "./visited-places";
 import { cityReached } from "../../domain/round-trip";
 import "./music-room.css";
 
-/** content:build's index of the scenes' voices and tracks (scripts/scene-audio.ts); unreadable, the room is empty. */
-const SCENE_AUDIO: SceneAudio = ((): SceneAudio => {
-  const parsed = sceneAudioSchema.safeParse(sceneAudioJson as unknown);
-  return parsed.success ? parsed.data : { schemaVersion: 1, stories: {} };
-})();
+/**
+ * content:build's index of the scenes' voices and tracks (scripts/scene-audio.ts), of the journeys loaded
+ * (src/content/game-catalogs.ts; written in its schema's form).
+ */
+const SCENE_AUDIO = gameCatalog<SceneAudio>("scene-audio.json");
 
 /** The voice the room plays, through the game's own voice player (useVoice.ts): its setting and volume, the music halved. */
 function VoicePlayback({ voiceId, onState }: { voiceId: string; onState: (state: LineVoiceState | null) => void }) {

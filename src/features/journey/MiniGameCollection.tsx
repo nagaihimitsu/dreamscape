@@ -1,6 +1,6 @@
 import { useCallback, useId, useMemo, useRef, useState } from "react";
 import { scenes, tagContext } from "../../content";
-import usesJson from "../../content/generated/minigame-uses.json";
+import { gameCatalog } from "../../content/game-catalogs";
 import { getJourneyForCity } from "../../content/journeys";
 import { CanalScene } from "../../components/CanalScene";
 import { CharacterFigure, CharacterPortrait } from "../../components/CharacterPortrait";
@@ -13,7 +13,7 @@ import type { AnyMiniGameDefinition } from "../../minigames/contract";
 import { ChoicePoint, type MiniGameStageCast } from "../../minigames/host/ChoicePoint";
 import { MiniGameProvider, MiniGameSlot, type MiniGameEnvironment } from "../../minigames/host/MiniGameProvider";
 import { miniGameDefinition } from "../../minigames/registry";
-import { miniGameUseListSchema, miniGameUseTag, type MiniGameUse } from "../../minigames/uses";
+import { miniGameUseTag, type MiniGameUse } from "../../minigames/uses";
 import { withNames } from "../romance/names";
 import { collectionGames, lookSceneId } from "./minigame-collection";
 import { sceneGroup } from "./music-room";
@@ -23,11 +23,11 @@ import "./encounter.css";
 import "./minigame-collection.css";
 import { t } from "../../i18n";
 
-/** content:build's list of where the stories play each game (scripts/scene-walk.ts); unreadable, the collection is empty. */
-const USES: readonly MiniGameUse[] = (() => {
-  const parsed = miniGameUseListSchema.safeParse(usesJson as unknown);
-  return parsed.success ? parsed.data : [];
-})();
+/**
+ * content:build's list of where the stories play each game (scripts/scene-walk.ts), of the journeys loaded
+ * (src/content/game-catalogs.ts; written in its schema's form).
+ */
+const USES = gameCatalog<readonly MiniGameUse[]>("minigame-uses.json");
 
 /** The stages opened in this page's life: each play's looks (its seed) differ from the last one's, never its outcome. */
 let stagesOpened = 0;
