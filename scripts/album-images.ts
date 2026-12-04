@@ -1,6 +1,5 @@
 import path from "node:path";
 import { ALBUM_IMAGE_FOLDER, albumImageIdOf, type AlbumImage } from "../src/content/album-images";
-import { isPlaceStory } from "../src/content/story-address";
 import { displayPath, type ContentLayer, type ContentSources } from "./content-sources";
 import { taggedLines, type TaggedLine } from "./line-tag-text";
 import { withoutComments } from "./place-files";
@@ -104,8 +103,7 @@ const sameLine = (left: TaggedLine, right: TaggedLine) =>
  * The album images with where a line's `# photo:` takes each (2026-11-20 user decision: once the journey is over, 旅の記録's
  * 「写真」 shows in grey the photos not taken yet): the city of the scene whose lines have the first such line, in the order
  * of `stories` (each story's ID and its authored source) and their lines, and that line's `# photo_caption:`. A place file's
- * line is its knot's (`places/<file>.<knot>`), read by the scenes of that knot and by those that call it; a one-scene
- * file's is the file's. An image no line takes (only a `# recall:` names it, or nothing does), or whose line no scene
+ * line is its knot's (`places/<file>.<knot>`), read by the scenes of that knot and by those that call it. An image no line takes (only a `# recall:` names it, or nothing does), or whose line no scene
  * reads, has none. Pure.
  */
 export function withPhotoSpots(images: readonly AlbumImage[], stories: readonly { id: string; source: string }[],
@@ -119,7 +117,7 @@ export function withPhotoSpots(images: readonly AlbumImage[], stories: readonly 
     const tags = taggedLines(source, ["photo", "photo_caption"]);
     for (const tag of tags) {
       if (tag.key !== "photo" || !tag.value || spots.has(tag.value)) continue;
-      const cityId = cityOf.get(isPlaceStory(id) && tag.knot ? `${id}.${tag.knot}` : id);
+      const cityId = cityOf.get(tag.knot ? `${id}.${tag.knot}` : id);
       if (cityId === undefined) continue;
       const caption = tags.find((other) => other.key === "photo_caption" && other.value && sameLine(other, tag))?.value;
       spots.set(tag.value, { cityId, ...(caption ? { caption } : {}) });

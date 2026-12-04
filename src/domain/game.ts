@@ -40,8 +40,7 @@ import {
 
 import { validateTravelState, validateGameHistory, validateActiveDateState, validateStoryProgress } from "./game-state-validation";
 import { applyChoiceEffects, applyDoneEffects, choiceDisplay, sceneOption, type ChoiceDisplay } from "./scene-effects";
-import { fileDateScene, mainScene, taggedDateScene } from "./reservations";
-import type { SceneOption } from "../content/scene-schemas";
+import { mainScene, taggedDateScene } from "./reservations";
 import { validateOccasionState } from "./occasion";
 import { validateTourState } from "./tour";
 import { validateRoundTripState } from "./round-trip";
@@ -273,7 +272,7 @@ export function startDate(state: GameState, dateId: string, nextRoll: () => numb
       appliedEffectIds: [],
       // A confession written with tags (a place file's knot; DA-1), and her answer to a deferral in any form (2026-11-13):
       // its outcome is confession_result, fixed now from the relationship state and passed to Ink as the same value
-      // (never random; no # effect: sets it). A one-scene confession's comes from its # effect:.
+      // (never random; no # effect: sets it). A date the scene table does not list would take it from its # effect:.
       pendingOutcome: deciding && (date.kind === "answer" || taggedDateScene(date.id)) ? outcome : null,
       resolutionMode: deciding ? "fixed" : "random_v1",
       randomPlan: deciding ? [] : createRomanceRollPlan(date.choiceCount, nextRoll),
@@ -318,8 +317,6 @@ export function chooseDate(
   state: GameState,
   index: number,
   expectedRevision: number,
-  /** Internal: a one-scene date's choice tags were applied already (this same action). */
-  tagsApplied = false,
 ): GameState {
   const active = state.activeDate;
   if (
@@ -333,12 +330,6 @@ export function chooseDate(
   const toneBefore = relationshipTone(state);
   const tagged = taggedDateScene(date.id);
   if (tagged) return chooseTaggedDate(state, active, tagged, index);
-  // A one-scene date's choice tags apply first (not on a replay), then the choice goes on as before (4.4).
-  const fileTags = fileTagOption(date.id, active.frame.choices.find((choice) => choice.index === index)?.optionId);
-  if (fileTags && !tagsApplied) {
-    if (dateChoiceDisplay(state, index).show !== "open") return state;
-    if (!active.replay) return chooseDate(applyChoiceEffects(state, fileDateScene(date.id)!.id, fileTags).state, index, expectedRevision, true);
-  }
   if (active.resolutionMode === "fixed") {
     return applyStep(
       { ...state, revision: state.revision + 1 },
@@ -407,23 +398,12 @@ export function dateChoiceDisplay(state: GameState, index: number): ChoiceDispla
   const choice = active?.frame.choices.find((item) => item.index === index);
   if (!active || !choice) return { show: "grey", reason: t("この選択肢は使えません。") };
   const scene = taggedDateScene(active.dateId);
-  if (!scene) {
-    // A one-scene date's choice tags (stage 3b): hidden or greyed out like a place file's (a replay asks nothing to be paid).
-    const tags = fileTagOption(active.dateId, choice.optionId);
-    const shown = tags ? choiceDisplay(state, tags) : { show: "open" as const };
-    return active.replay && shown.show === "grey" ? { show: "open" } : shown;
-  }
+  if (!scene) return { show: "open" };
   const option = sceneOption(scene, choice.optionId);
   if (!option) return { show: "hidden" };
   // A replayed date applies nothing, so it asks nothing to be paid; what a choice needs to show still holds.
   const shown = choiceDisplay(state, option);
   return active.replay && shown.show === "grey" ? { show: "open" } : shown;
-}
-
-/** A one-scene date's choice tags by option ID, without its romance part (the # effect: keeps that). */
-function fileTagOption(dateId: string, optionId: string | undefined): SceneOption | undefined {
-  const option = sceneOption(fileDateScene(dateId), optionId);
-  return option && { ...option, profile: undefined, effect: undefined };
 }
 
 function chooseTaggedDate(state: GameState, active: ActiveDate, scene: NonNullable<ReturnType<typeof taggedDateScene>>, index: number): GameState {
@@ -486,7 +466,7 @@ export function finishDate(
   // A confession whose `# withhold` choice was chosen (2026-11-20) decides nothing: it ends like any other date.
   const deciding = decidesConfession(date) && !active.confessionWithheld;
   const confessionStatus = deciding ? active.pendingOutcome! : state.confessionStatus;
-  // The date's main # on_done: (a place file's knot or a one-scene file's head), the first time it is finished.
+  // The date's main # on_done: (its knot's head), the first time it is finished.
   const doneScene = mainScene({ date: date.id });
   if (doneScene && !active.replay && !state.playedDateIds.includes(date.id))
     state = applyDoneEffects(state, doneScene.id, doneScene.done);

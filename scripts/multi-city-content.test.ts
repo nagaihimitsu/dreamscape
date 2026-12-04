@@ -7,7 +7,7 @@ import { validateCityLinks } from "./city-links";
 import { readJourneyCatalog, readJourneyManifests } from "./content-sources";
 import { citySchema } from "../src/content/schemas";
 import { splitStoryAddress } from "../src/content/story-address";
-import { blocksToDataFiles, cityDataFile, oneSceneBody, placeKnot, prepareContentFixture, readCatalogPart, readCitySection, storySourceFile, writeCatalogPart, writeCitySection } from "../src/content/test-fixtures";
+import { blocksToDataFiles, cityDataFile, placeKnot, prepareContentFixture, readCatalogPart, readCitySection, storySourceFile, writeCatalogPart, writeCitySection } from "../src/content/test-fixtures";
 
 let root: string;
 const prefix = (id: string) => `test_${id}`;
@@ -61,23 +61,28 @@ async function addSecondCity() {
 
   const battles = await catalog("battles/catalog.json");
   const copied = battles.battles.filter((battle: any) => chosenEpisodes.some((episode: any) => episode.battleId === battle.id));
-  battles.battles.push(...copied.map((battle: any) => ({ ...battle, id: prefix(battle.id), quizId: prefix(battle.quizId), storyId: `battles/${prefix(battle.id)}`,
+  // Each copy's scene is its knot copied, renamed, into the copied city's own place file.
+  const battleFile = `${second.id}_battles`;
+  const knotOf = (battle: any) => splitStoryAddress(battle.storyId).path!;
+  battles.battles.push(...copied.map((battle: any) => ({ ...battle, id: prefix(battle.id), quizId: prefix(battle.quizId),
+    storyId: `places/${battleFile}.${prefix(knotOf(battle))}`,
     ...(battle.cityId ? { cityId: second.id } : {}), landmarkId: battle.landmarkId && prefix(battle.landmarkId) })));
   await setCatalog("battles/catalog.json", battles);
-  // A place file's knot is one battle's scene: each copy gets a one-scene file with the same lines (stories/battles/, readable
-  // until stage 4c), its quiz blocks' questions renamed; their sources go to the copied city's data file under the new IDs.
-  await mkdir(path.join(root, mi, "stories/battles"), { recursive: true });
+  // The knots keep their lines, their quiz blocks' questions renamed; their sources go to the copied city's data file under the new IDs.
   const milanSources = await citySection("milano", "sources");
   const sources: Record<string, unknown> = {};
+  const knots: string[] = [];
   for (const battle of copied) {
-    const { storyId, path: knot } = splitStoryAddress(battle.storyId);
+    const { storyId } = splitStoryAddress(battle.storyId);
     const source = await readFile(path.join(root, storySourceFile(storyId)), "utf8");
-    const body = oneSceneBody(placeKnot(source, knot!).text).replace(/^(\s*::: quiz )(\S+)$/gmu, (_, open: string, id: string) => {
-      sources[prefix(id)] = milanSources[id];
-      return `${open}${prefix(id)}`;
-    });
-    await writeFile(path.join(root, mi, "stories/battles", `${prefix(battle.id)}.ink`), `INCLUDE modules.ink\n${body}`);
+    knots.push(placeKnot(source, knotOf(battle)).text.replace(`=== ${knotOf(battle)} ===`, `=== ${prefix(knotOf(battle))} ===`)
+      .replace(/^(\s*::: quiz )(\S+)$/gmu, (_, open: string, id: string) => {
+        sources[prefix(id)] = milanSources[id];
+        return `${open}${prefix(id)}`;
+      }));
   }
+  await mkdir(path.join(root, mi, "cities", second.id), { recursive: true });
+  await writeFile(path.join(root, mi, "cities", second.id, `${battleFile}.ink`), `INCLUDE modules.ink\n-> DONE\n\n${knots.join("\n")}`);
   await setCitySection(second.id, "sources", sources);
 
   const tourism = await catalog("tourism/catalog.json");

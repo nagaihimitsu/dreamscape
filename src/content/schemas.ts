@@ -37,7 +37,7 @@ export const dateSchema = z
     /** When the date is over for good, even if it was unlocked: a true `until` closes it. */
     until: conditionSchema.optional(),
     /**
-     * The writer's hint (2026-11-13; also a date knot's or a one-scene date file's head `# hint:`): while `when` does
+     * The writer's hint (2026-11-13; also a date knot's head `# hint:`): while `when` does
      * not hold yet and Debug mode is on, free time's row shows the date as a locked card with these words (date-rules.ts
      * hintedLockedDates; players never see it: the date joins the row once it opens).
      */
@@ -152,7 +152,7 @@ export const citySchema = z
     countryCode: z.string().length(2),
     nameJa: text,
     themeJa: text,
-    /** A one-scene file (`arrivals/<city>`) or a place file's arrival knot (`places/<file>.<knot>`; stage 3). */
+    /** A place file's arrival knot (`places/<file>.<knot>`; stage 3). */
     arrivalStoryId: storyAddressSchema.optional(),
     landmarkIdsPlanned: z.array(id),
     productionStatus: z.enum(["prototype", "complete"]),

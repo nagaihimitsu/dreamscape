@@ -353,7 +353,7 @@ function startFlowBattle(state: GameState, active: ActiveBattle, battle: BattleD
   return settleFlow(state, active, step);
 }
 
-/** The scene of the battle's own tags (its choices' effects; a place file's knot or its one-scene file). */
+/** The scene of the battle's own tags (its choices' effects; a place file's knot). */
 const battleScene = (battle: BattleDefinition) => sceneOfAddress(battle.storyId);
 
 /** How a choice of the battle's conversation shows (decision 43; stage 5). */
@@ -429,7 +429,7 @@ function finishBattle(state: GameState, active: ActiveBattle): GameState {
       record,
     ],
   });
-  // The battle's main # on_done: (its knot head or its file's head), once: when its first result is recorded (any score).
+  // The battle's main # on_done: (its knot's head), once: when its first result is recorded (any score).
   const doneScene = previous ? undefined : mainScene({ battle: active.battleId });
   if (!doneScene) return recorded;
   const paid = applyDoneEffects(recorded, doneScene.id, doneScene.done);

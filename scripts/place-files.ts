@@ -12,9 +12,6 @@ import { AFTER_PARTS, type AfterPart, type RelationshipDelta, type SceneAt, type
 // a tag inside a branch the walk does not take is read too), blanks the head tags (the line
 // numbers stay) and compiles the file with the game's modules.ink.
 //
-// The choices' effect tags (3.1 「選択肢の札」) are read the same way in the one-scene files that
-// may have choices (guides, arrivals, epilogues): readFileChoices.
-//
 // Light module (no content loading): unit tests use it directly.
 
 export const PLACE_HEAD_TAGS = ["scene", "title", "at", "priority", "when", "until", "repeat", "person", "on_done", "then", "sources", "hint"] as const;
@@ -173,7 +170,7 @@ export function readPlaceFile(storyId: string, raw: string): PlaceFile {
 /** The knots of the game's modules.ink a scene may call (a battle's calls, stage 5): `-> quiz(n) ->` (a quiz block's place), `-> reasoning ->`. */
 export const MODULE_KNOTS = ["quiz", "reasoning"] as const;
 
-/** Whether a story file includes the game's modules.ink (a place file, or a one-scene battle; stage 5). */
+/** Whether a story file includes the game's modules.ink (a place file does; stage 5). */
 export const includesModules = (source: string) => /^\s*INCLUDE\s+modules\.ink\s*$/mu.test(withoutComments(source));
 
 /**
@@ -453,67 +450,6 @@ export function readHead(knot: PlaceKnot): PlaceHead | undefined {
     ...(sources ? { sources } : {}),
     ...(hint ? { hint } : {}),
   };
-}
-
-/**
- * The head of a one-scene file of a main part (arrival, guide, battle, epilogue, date; 3.1): the
- * `# on_done:`, `# then:` and (a date's, 2026-11-13) `# hint:` lines after the VAR lines and before the first
- * other line. Returns the source with them blanked (the story compiles as before) and their values.
- */
-export function readMainFileHead(source: string): { source: string; onDone: string[]; then?: string; hint?: string } {
-  const lines = source.split("\n");
-  const code = withoutComments(source).split("\n");
-  let index = 0;
-  while (index < code.length && /^\s*(?:$|(?:VAR|CONST|INCLUDE|EXTERNAL)\s)/u.test(code[index])) index++;
-  const onDone: string[] = [];
-  let then: string | undefined;
-  let hint: string | undefined;
-  for (; index < code.length && TAG_LINE.test(code[index]); index++) {
-    const tags = tagsOf(code[index], index + 1);
-    const heads = tags.filter((tag) => tag.key === "on_done" || tag.key === "then" || tag.key === "hint");
-    if (!heads.length) continue;
-    if (heads.length !== tags.length) throw new Error(`Write # on_done:, # then: and # hint: on their own lines (line ${index + 1})`);
-    for (const tag of heads) {
-      if (tag.key === "on_done") onDone.push(tag.value);
-      else if (tag.key === "hint") {
-        if (hint !== undefined) throw new Error("Write # hint: once at the top of the file");
-        if (!tag.value) throw new Error(`# hint: の一言がありません（${index + 1}行目）。# hint: <一言> と書いてください（Empty head tag: # hint:）。`);
-        hint = tag.value;
-      } else if (then !== undefined) throw new Error("Write # then: once at the top of the file");
-      else then = tag.value;
-    }
-    lines[index] = "";
-  }
-  return { source: lines.join("\n"), onDone, ...(then !== undefined ? { then } : {}), ...(hint !== undefined ? { hint } : {}) };
-}
-
-/**
- * The choices of a one-scene file and their effect tags (guides, arrivals and epilogues may have
- * choices from stage 3a). Read with the place-file reader's rules, as one knot named after the file.
- */
-export function readFileChoices(storyId: string, source: string): PlaceChoice[] {
-  const code = withoutComments(source).split("\n");
-  const knot = storyId.split("/").at(-1)!;
-  const choices: PlaceChoice[] = [];
-  let open: PlaceChoice | undefined;
-  code.forEach((line, index) => {
-    if (!line.trim()) return;
-    if (TAG_LINE.test(line)) {
-      const tags = tagsOf(line, index + 1);
-      if (open) for (const tag of tags) if (isEffectKey(tag.key)) open.tags.push(tag);
-      else if (tags.some((tag) => isEffectKey(tag.key) && tag.key !== "effect" && tag.key !== "then"))
-        throw new Error(`An effect tag follows a choice (line ${index + 1}): write it on the line right after a choice (A7)`);
-      return;
-    }
-    open = undefined;
-    if (CHOICE_LINE.test(line) && !/^\s*-/u.test(line)) {
-      const bracket = /\[([^\]]*)\]/u.exec(line)?.[1] ?? "";
-      const option = /#\s*option\s*:\s*([^#\]]+)/u.exec(bracket)?.[1].trim();
-      open = { line: index + 1, knot, ...(option ? { optionId: option } : {}), tags: [] };
-      choices.push(open);
-    }
-  });
-  return choices;
 }
 
 /**

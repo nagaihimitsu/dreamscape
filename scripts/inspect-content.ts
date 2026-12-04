@@ -134,8 +134,7 @@ export async function inspectFile(
   }
   try {
     const raw = await readFile(resolved, "utf8");
-    // A place file (or a one-scene battle) includes the game's modules.ink: compiled with it, as content:build does (its quiz
-    // blocks read out first).
+    // A place file includes the game's modules.ink: compiled with it, as content:build does (its quiz blocks read out first).
     if (selected === "ink") {
       const { source } = readScenarioBlocks(raw, file);
       compileInk(source, resolved, includesModules(source) ? { [MODULES_FILE]: MODULES_INK } : {});

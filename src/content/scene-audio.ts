@@ -5,7 +5,7 @@ import { VOICE_ID } from "./voice-files";
 // What each scene's story lets the player hear (2026-11-13, 旅の音楽室): its `# voice:` lines with their text and the
 // tracks its `# bgm:` names, read statically from the Ink by content:build (scripts/scene-audio.ts) and written to
 // src/content/generated/scene-audio.json. The music room (src/features/journey/music-room.ts) lists those of the scenes
-// the player has completed. Keyed by story address: a place file's knot (`places/<file>.<knot>`) or a one-scene file.
+// the player has completed. Keyed by story address: a place file's knot (`places/<file>.<knot>`) or, above its first knot, the file.
 
 /** A voiced line: its recording's ID and the line's text as written (names such as {heroine_name} left in). */
 export const sceneVoiceSchema = z.object({ id: z.string().regex(VOICE_ID), textJa: z.string() }).strict();

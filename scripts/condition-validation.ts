@@ -438,7 +438,7 @@ function visitWarnings(content: ConditionContent, rules: readonly EntryRule[]): 
   const same = [...groups.values()].filter((group) => new Set(group.map((entry) => fileOf(entry.encounter.storyId))).size > 1).map((group): ConditionWarning => ({ kind: "same-priority",
     message: `Encounters share a priority: ${group.map((entry) => entry.encounter.id).join(", ")} have priority ${shown(group[0].priority)} ` +
       `at the visit of ${group[0].encounter.landmarkId}; they run in the order of their story files' names (${[...new Set(group.map((entry) => fileOf(entry.encounter.storyId)))].join(", ")})` }));
-  // `# until:` becomes a `not` in the rule's when (encounter-head.ts), like a `# when: not …`: either closes the repetition.
+  // `# until:` becomes a `not` in the rule's when (place-files.ts, combineWhenUntil), like a `# when: not …`: either closes the repetition.
   const closes = (condition: Condition | undefined): boolean => !!condition &&
     ("not" in condition || ("all" in condition && condition.all.some(closes)));
   // A landmark the map visits once meets it again only within that visit (its observation reopened): the repeat the author asked for.

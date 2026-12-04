@@ -8,38 +8,25 @@ import { parseConditionText } from "../src/content/condition-text";
 // (src/story/runtime.ts) and judges each text with `meets`. content:build reads the texts
 // (readSceneConditions), checks them like every other condition and walks each scene's
 // story with the texts set true and false (condWalk): all false, all true and each text
-// alone true (representative paths, not every combination).
+// alone true (representative paths, not every combination). A place file calls `cond` through the
+// game's modules.ink, which declares it (a story of one scene in its own file declared it itself
+// until docs/16 stage 4c-5).
 // Light module (no content loading): unit tests use it directly.
-
-/** The declaration a one-scene-per-file Ink needs to call `cond` (decision 40). */
-export const COND_DECLARATION = "EXTERNAL cond(text)";
-/** The stand-in function for Inky's preview (the game binds the real one). */
-export const COND_FALLBACK = ["=== function cond(text) ===", "~ return false"] as const;
-
-const declaration = /^\s*EXTERNAL\s+cond\s*\(\s*[A-Za-z_][A-Za-z0-9_]*\s*\)\s*$/mu;
-const fallback = /^\s*={2,}\s*function\s+cond\s*\(/u;
 
 /**
  * The texts of the `cond("…")` calls of a story source (comments skipped), in the order
- * written, once each. Throws for a call that does not take one literal text, and for a
- * call without the declaration (decision 40: the error shows the three lines to add), unless the
- * file includes it (`declared`: a place file, whose modules.ink declares cond).
+ * written, once each. Throws for a call that does not take one literal text.
  */
-export function readSceneConditions(source: string, declared = false): string[] {
+export function readSceneConditions(source: string): string[] {
   const code = source.replace(/\/\*[\s\S]*?\*\//gu, (comment) => comment.replace(/[^\n]/gu, " ")).replace(/\/\/.*$/gmu, "");
   const texts: string[] = [];
   code.split("\n").forEach((line, index) => {
-    if (declaration.test(line) || fallback.test(line)) return;
     for (const call of line.matchAll(/\bcond\s*\(/gu)) {
       const literal = /^\s*"([^"\\]*)"\s*\)/u.exec(line.slice(call.index + call[0].length));
       if (!literal) throw new Error(`cond takes one condition written as text in quotes, like cond("money >= 300") (line ${index + 1})`);
       if (!texts.includes(literal[1])) texts.push(literal[1]);
     }
   });
-  // A place file's declaration is in the game's modules.ink (`declared`).
-  if (texts.length && !declared && !declaration.test(code))
-    throw new Error(`cond("…") needs its declaration in this file: add the line\n  ${COND_DECLARATION}\nafter the VAR lines, ` +
-      `and at the end of the file, for Inky's preview, the two lines\n  ${COND_FALLBACK[0]}\n  ${COND_FALLBACK[1]}`);
   return texts;
 }
 

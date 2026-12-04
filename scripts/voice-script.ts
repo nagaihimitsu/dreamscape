@@ -1,6 +1,5 @@
 import path from "node:path";
 import { z } from "zod";
-import { isPlaceStory } from "../src/content/story-address";
 import { displayPath, parseCatalog, type ContentSources } from "./content-sources";
 import { taggedLines, tagsOf, tagStart } from "./line-tag-text";
 import { withoutComments } from "./place-files";
@@ -73,7 +72,7 @@ export type VoiceScriptInput = {
   /** Person ID → name and character (progression/story.json people). */
   people: ReadonlyMap<string, { nameJa: string; characterId?: string }>;
   /**
-   * Battle story address (`places/<file>.<knot>`, or a one-scene file's story ID) → its ID, title and opponent, and the
+   * Battle story address (`places/<file>.<knot>`) → its ID, title and opponent, and the
    * opponent's character (presentation/characters.json battleCharacters, by the battle's ID; else the declared person of
    * the battle's city with the opponent's name).
    */
@@ -235,7 +234,7 @@ function readStory(storyId: string, source: string, input: VoiceScriptInput, sho
   let section = "";
   let knot = path.posix.basename(storyId);
   let address = storyId;
-  let title = input.battles.get(storyId)?.titleJa;
+  let title: string | undefined;
   let person: string | undefined;
   let speaker = "narrator";
   let tags = new Map<string, string>();
@@ -256,8 +255,7 @@ function readStory(storyId: string, source: string, input: VoiceScriptInput, sho
     if (id === "heroine") return { voice: HEROINE_VOICE, speakerJa: "ヒロイン" };
     if (id !== "enemy") return { voice: input.people.get(id)?.characterId ?? id, speakerJa: input.people.get(id)?.nameJa ?? id };
     const scene = scenes.get(section);
-    const battle = (scene?.scene ? input.battles.get(`${storyId}.${scene.scene}`) : undefined) ?? input.battles.get(`${storyId}.${section}`)
-      ?? input.battles.get(storyId);
+    const battle = (scene?.scene ? input.battles.get(`${storyId}.${scene.scene}`) : undefined) ?? input.battles.get(`${storyId}.${section}`);
     if (battle) return { voice: battle.characterId ?? battle.id, speakerJa: battle.enemyNameJa ?? "相手" };
     const persons = scene?.persons.length ? scene.persons : scenes.get(scene?.scene ?? "")?.persons ?? [];
     const named = persons.find((item) => input.people.get(item)?.characterId) ?? persons[0];
@@ -481,17 +479,17 @@ function settleIds(drafts: readonly Draft[], input: VoiceScriptInput): string[] 
   });
 }
 
-/** The voice script of a journey: its spoken lines city by city (the journey's order), place files first, then by file name. */
+/** The voice script of a journey: its spoken lines city by city (the journey's order), then by file name. */
 export function voiceScript(input: VoiceScriptInput): VoiceScript {
   const cityIds = input.cities.map((city) => city.id);
   const rank = (storyId: string) => {
     const city = cityIds.indexOf(cityOfFile(storyId, cityIds));
-    return [city < 0 ? cityIds.length : city, isPlaceStory(storyId) ? 0 : 1] as const;
+    return city < 0 ? cityIds.length : city;
   };
   const stories = [...input.stories].sort((left, right) => {
     const [a, b] = [rank(left.storyId), rank(right.storyId)];
     const [nameA, nameB] = [`${path.posix.basename(left.storyId)}.ink`, `${path.posix.basename(right.storyId)}.ink`];
-    return a[0] - b[0] || a[1] - b[1] || (nameA < nameB ? -1 : nameA > nameB ? 1 : left.storyId < right.storyId ? -1 : 1);
+    return a - b || (nameA < nameB ? -1 : nameA > nameB ? 1 : left.storyId < right.storyId ? -1 : 1);
   });
   const read = stories.map((story) => readStory(story.storyId, story.source, input, story.path));
   const drafts = read.flatMap((item) => item.drafts);

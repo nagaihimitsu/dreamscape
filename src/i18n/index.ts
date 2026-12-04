@@ -13,7 +13,7 @@ import type { Language } from "./language";
  *   and each journey's files add the English of their own texts as they come (addEnglishText). The stories come in
  *   English with their journey's content (src/content/index.ts).
  * A text without English stays Japanese. Nothing started (the unit tests, the build's tools): Japanese, and both return
- * their text as it is. This module reads nothing itself (Ink's validation cache requires it of the modules it uses).
+ * their text as it is. This module reads nothing itself.
  */
 export type { Language } from "./language";
 /** The language played (live: set once by startLanguage before the game's modules run). */

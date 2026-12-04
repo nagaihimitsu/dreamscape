@@ -15,7 +15,7 @@ import { t } from "../../i18n";
 
 export { sceneCompleted, type RoomGame, type RoomScene } from "../../domain/scene-completed";
 
-/** The story addresses a scene's lines come from: its knot and the knots it calls (a place file), or its one-scene file. */
+/** The story addresses a scene's lines come from: its knot and the knots it calls (a place file), or its story (a catalog encounter). */
 export function sceneAddresses(scene: Pick<RoomScene, "story" | "knots">): string[] {
   const { storyId, knot } = scene.story;
   if (knot === undefined) return [storyId];

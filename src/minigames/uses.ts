@@ -8,7 +8,7 @@ import { miniGameTagText, type MiniGameTag } from "./tag";
 
 const word = z.string().regex(/^\S+$/u);
 export const miniGameUseSchema = z.object({
-  /** The scene the tag is in (a place file's knot, or a one-scene file's story), and its kind. */
+  /** The scene the tag is in (a place file's knot), and its kind. */
   sceneId: z.string().min(1),
   kind: z.enum(SCENE_KINDS),
   /** The story file and the knot the tag's line is in (a helper knot the scene calls, or its own). */

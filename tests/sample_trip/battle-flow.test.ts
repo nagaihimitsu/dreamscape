@@ -4,8 +4,7 @@
 // conversation's choices apply their tags once per battle (decision 10): on its first play, once in a run.
 import { readFileSync } from "node:fs";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
-import { battles, presentation, scenes, stories } from "../../src/content";
-import { fnvHash } from "../../src/content/fingerprint";
+import { presentation, scenes, stories } from "../../src/content";
 import type { SceneEntry, SceneOption } from "../../src/content/scene-schemas";
 import {
   advanceBattle, answerBattle, battleChrome, battleDialogueStop, chooseBattle, getActiveBattleContent, getReasoningContext, leaveBattle, pressBattleClaim,
@@ -16,7 +15,7 @@ import { cityStart, openBattleScene } from "../../src/dev/scenario-builders";
 import { SAMPLE_JOURNEY_DIRECTORY } from "../../scripts/content-layout";
 import { compileInk } from "../../scripts/ink-validation";
 import { MODULES_FILE, MODULES_INK } from "../../scripts/modules-ink";
-import { readMainFileHead, readPlaceFile } from "../../scripts/place-files";
+import { readPlaceFile } from "../../scripts/place-files";
 import { readScenarioBlocks } from "../../scripts/quiz-blocks";
 
 const TOWER = "smp_mihon_main_clock_tower_battle";
@@ -188,15 +187,10 @@ describe("a battle as one flow (stage 5): the sample's battles", () => {
 const placeStory = "places/smp_mihon_clock_tower";
 /** The market's place file: its guide and its special battle B (a place file's battle knot). */
 const marketStory = "places/smp_mihon_market";
-/** The market's battle as a one-scene file (a form the build still accepts), made in memory from its knot (marketAsFile). */
-const fileStory = "battles/smp_mihon_special_b_market";
-const marketBattle = battles.find((battle) => battle.id === MARKET)!;
-const kept = { place: stories[placeStory], market: stories[marketStory], marketStoryId: marketBattle.storyId, scenes: [...scenes] };
+const kept = { place: stories[placeStory], market: stories[marketStory], scenes: [...scenes] };
 afterEach(() => {
   stories[placeStory] = kept.place;
   stories[marketStory] = kept.market;
-  delete stories[fileStory];
-  marketBattle.storyId = kept.marketStoryId;
   (scenes as SceneEntry[]).splice(0, scenes.length, ...kept.scenes);
 });
 /** A place file of the sample's city (story ID places/<file name>), its quiz blocks read out as content:build does (`-> quiz(n) ->`). */
@@ -204,19 +198,11 @@ const source = (storyId: string) => {
   const file = `${SAMPLE_JOURNEY_DIRECTORY}/cities/mihon/${storyId.replace(/^places\//u, "")}.ink`;
   return readScenarioBlocks(readFileSync(file, "utf8"), file).source;
 };
-/** The market's battle knot as a one-scene file: `INCLUDE modules.ink`, the knot's lines (without its # scene:), then its helper knots. */
-const marketAsFile = (change: (text: string) => string) => {
-  const text = source(marketStory);
-  const body = text.slice(text.indexOf(`=== ${MARKET} ===\n`)).split("\n").slice(1).filter((line) => !/^\s*#\s*scene\s*:/u.test(line));
-  return change(["INCLUDE modules.ink", ...body].join("\n"));
-};
-/** Play the market's battle from the one-scene file `written`: the battle points at the file, whose scene (its choices) replaces the knot's. */
-function useMarketFile(written: string, options: SceneOption[]) {
-  stories[fileStory] = compileInk(readMainFileHead(written).source, "market.ink", { [MODULES_FILE]: MODULES_INK });
-  marketBattle.storyId = fileStory;
-  (scenes as SceneEntry[])[scenes.findIndex((item) => item.id === MARKET)] = { id: MARKET, kind: "battle", title: "誰も時間を守らない？", cityId: "mihon",
-    story: { storyId: fileStory }, main: { battle: MARKET }, at: [], order: 0, repeat: "once", people: [], options, done: {}, conds: [], knots: [],
-    fingerprint: fnvHash(stories[fileStory]), origin: "file" };
+/** Play the market's battle from its place file changed by `change` (its battle knot's choices), with `options` as its scene's table. */
+function useMarketKnot(change: (text: string) => string, options: SceneOption[]) {
+  stories[marketStory] = compileInk(readPlaceFile(marketStory, change(source(marketStory))).source, "market.ink", { [MODULES_FILE]: MODULES_INK });
+  const scene = scenes.find((item) => item.id === MARKET)!;
+  (scenes as SceneEntry[])[scenes.indexOf(scene)] = { ...scene, options };
 }
 
 describe("a battle's conversation choices (stage 5, decision 10)", () => {
@@ -272,7 +258,7 @@ describe("a battle's conversation choices (stage 5, decision 10)", () => {
     expect(restore(leaveBattle(done, done.revision)).itemUses.smp_mihon_three_bookmark.optionId).toBe("give_bookmark");
   });
 
-  it("refuse a save whose battle choice gave or used an item it did not (a place file's battle knot and a one-scene battle)", () => {
+  it("refuse a save whose battle choice gave or used an item it did not (a battle's knot and a special battle's)", () => {
     const bookmark = "smp_mihon_three_bookmark";
     const holding = restore({ ...cityStart("mihon"), inventory: { [bookmark]: "held" },
       completedEncounterIds: ["smp_mihon_bookmark_stall"], seenEncounterIds: ["smp_mihon_bookmark_stall"] });
@@ -295,10 +281,10 @@ describe("a battle's conversation choices (stage 5, decision 10)", () => {
     const legend = running.activeBattle!.frame!.choices.find((item) => item.optionId === "legend_first")!;
     const played = play(act(running, (current) => chooseBattle(current, legend.index, current.revision)), { answers: [true, true, true] }).state;
     expect(restore(given(leaveBattle(played, played.revision), tower.id, "give_bookmark")).itemUses[bookmark].optionId).toBe("give_bookmark");
-    // The market battle as a one-scene battle file (made from its knot) with a choice that gives the bookmark: the same rule.
-    useMarketFile(marketAsFile((text) => text.replace("\n-> quiz(1) ->\n",
+    // The market battle (a special battle's knot) with a choice that gives the bookmark: the same rule.
+    useMarketKnot((text) => text.replace("\n-> quiz(1) ->\n",
       "\n* [「このしおり、どうぞ」 # option: give_bookmark_market]\n    # give: smp_mihon_three_bookmark heroine\n" +
-      "* [「先にパンの話を」 # option: bread_first]\n- \n-> quiz(1) ->\n")), [{ id: "give_bookmark_market", knot: MARKET, give: { item: bookmark, to: "heroine" } },
+      "* [「先にパンの話を」 # option: bread_first]\n- \n-> quiz(1) ->\n"), [{ id: "give_bookmark_market", knot: MARKET, give: { item: bookmark, to: "heroine" } },
       { id: "bread_first", knot: MARKET }]);
     expect(() => restore(given(holding, MARKET, "give_bookmark_market"))).toThrow(refused);
     let market = openBattleScene(holding, MARKET);

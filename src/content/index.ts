@@ -59,7 +59,7 @@ export const battles = trusted<typeof battleCatalogSchema>("battles/catalog.json
 export const journeyConfig = trusted<typeof journeySchema>("progression/journey.json");
 export const episodes = journeyConfig.episodes;
 /**
- * The scenes content:build listed (place files, one-scene files' heads, today's encounter catalogs; scene-schemas.ts).
+ * The scenes content:build listed (place files, today's encounter catalogs; scene-schemas.ts).
  * content:build checks the file against generatedScenesSchema as it writes it (scripts/content-outputs.ts), and the schema
  * fills nothing in: the game does not check it again (2026-11-29: the largest check of the title's start on a slow phone).
  */

@@ -458,7 +458,11 @@ export function contentSourcesFromTree(tree: ContentTree): ContentSources {
     if (type.type === "unknown") {
       const hint = item.layer.type === "core" && item.relative === JOURNEY_CATALOG_KIND
         ? " (journeys are registered by journeys/<journeyId>/content/manifest.json)"
-        : item.layer.type === "journey" ? `（旅行編のファイルの置き場は docs/16_SCENARIO_FORMAT.md の「フォルダ」。Not a file of a journey's layout）` : "";
+        // A story of one scene in its own file (stories/<folder>/<name>.ink) was removed in docs/16 stage 4c-5.
+        : item.layer.type === "journey" && item.relative.startsWith("stories/") && item.relative.endsWith(".ink")
+          ? `（1つの場面だけのファイル（stories/<種類>/<名前>.ink）の形は、docs/16_SCENARIO_FORMAT.md の段階4c-5 でなくなりました。` +
+            `場面は、その都市のフォルダの台本（cities/<都市>/*.ink）の knot に書いてください。A one-scene file is no longer read）`
+          : item.layer.type === "journey" ? `（旅行編のファイルの置き場は docs/16_SCENARIO_FORMAT.md の「フォルダ」。Not a file of a journey's layout）` : "";
       throw new Error(`Unknown content file: ${item.file}${hint}`);
     }
     if (type.type === "catalog") catalogFiles.set(type.kind, [...(catalogFiles.get(type.kind) ?? []), item]);
@@ -569,7 +573,7 @@ export function contentSourcesFromTree(tree: ContentTree): ContentSources {
 }
 
 /**
- * The battles' quizzes (docs/16 stage 4b-2). A battle's knot (its `storyId`; a one-scene file: the file's top) gives its quiz's
+ * The battles' quizzes (docs/16 stage 4b-2). A battle's knot (its `storyId`) gives its quiz's
  * questions, its quiz blocks in order, each with the sources a data file of its journey gives under the question's ID
  * (`sources`). The quiz's ID is the battle's `quizId`, its landmark, scope and city the battle's. Stops at a quiz block in a
  * knot no battle points at, a question without sources, sources of no question and a question's sources given twice.
@@ -594,7 +598,7 @@ function battleQuizzes(root: string, catalogs: Partial<Record<CatalogKind, Merge
     const address = splitStoryAddress(battle.storyId);
     const story = storyById.get(address.storyId);
     const knot = address.path?.split(".")[0];
-    const blocks = story?.quizBlocks.filter((block) => block.knot === knot) ?? [];
+    const blocks = knot === undefined ? [] : story?.quizBlocks.filter((block) => block.knot === knot) ?? [];
     if (!story || !blocks.length) continue;
     const questions = blocks.map((block) => {
       const { question, line } = block;
@@ -612,7 +616,8 @@ function battleQuizzes(root: string, catalogs: Partial<Record<CatalogKind, Merge
     } });
   }
   for (const story of stories) for (const block of story.quizBlocks) if (!asked.has(block))
-    throw new Error(`クイズの欄は、クイズの相手（battles）の storyId が指す knot の中に書きます。${block.knot ? `knot ${block.knot}` : "この台本の頭"} を指す相手がいません` +
+    throw new Error(`クイズの欄は、クイズの相手（battles）の storyId が指す knot の中に書きます。${block.knot ? `knot ${block.knot} を指す相手がいません`
+      : "この欄は台本の頭（最初の knot の前）にあります"}` +
       `（Quiz block outside a battle）: ${displayPath(root, story.file)}:${block.line}`);
   for (const [key, found] of sources) if (!sourced.has(key))
     throw new Error(`"sources" の ${found.questionId} に当たるクイズの問題（::: quiz ${found.questionId}）がありません（Sources of no question）: ${displayPath(root, found.file)}`);
@@ -845,7 +850,7 @@ export function cityLayer(sources: ContentSources, cityId: string): ContentLayer
   return journeyLayer(sources, journeys[0].id);
 }
 
-/** Root-relative posix path for messages, e.g. `journeys/milano/content/stories/dates/milano_date_confession.ink`. */
+/** Root-relative posix path for messages, e.g. `journeys/milano/content/cities/milano/milano_darsena.ink`. */
 export function displayPath(root: string, file: string): string {
   return toPosix(path.relative(root, file));
 }

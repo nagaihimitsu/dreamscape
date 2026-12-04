@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { Story } from "inkjs";
 import { buildContent } from "../../scripts/content-pipeline";
-import { changeCatalogEntry, oneSceneBody, placeKnot, prepareContentFixture, replaceFixtureFile, storySourceFile } from "./test-fixtures";
+import { changeCatalogEntry, placeKnot, prepareContentFixture, replaceFixtureFile, storySourceFile } from "./test-fixtures";
 import catalogData from "./generated/content/tourism/catalog.json";
 import { splitStoryAddress } from "./story-address";
 import type { TourismCatalog } from "./tourism-schemas";
@@ -14,10 +14,6 @@ let fixture: string;
 // The Last Supper's guide: a knot of its place file.
 const guidePath = storySourceFile("places/milano_last_supper");
 const guideKnot = "last_supper_guide";
-// The guide written as a one-scene file (the form the sample journey's guides keep) for the checks of that form.
-const oneSceneId = "tourism/milano_last_supper_guide";
-// A story of one scene in its own file (until stage 4c, docs/16): stories/<folder>/<name>.ink of Milan's layer.
-const oneScenePath = `journeys/milano/content/stories/${oneSceneId}.ink`;
 // The Last Supper landmark, its first clues and an image asset.
 const assetId = "darsena_finale_photo";
 const landmarkId = "last_supper";
@@ -47,18 +43,6 @@ async function withoutGuideKnot(): Promise<string> {
   const { text, without } = placeKnot(await readFile(file, "utf8"), guideKnot);
   await writeFile(file, without);
   return text;
-}
-/**
- * Write the guide as a one-scene file with its own VAR lines, out of its place file, and point the landmark at it.
- * Returns the file and its text.
- */
-async function oneSceneGuide(): Promise<{ file: string; original: string }> {
-  const original = ['VAR player_name = ""', 'VAR heroine_name = ""', 'VAR player_address = ""', "", oneSceneBody(await withoutGuideKnot())].join("\n");
-  const file = path.join(fixture, oneScenePath);
-  await mkdir(path.dirname(file), { recursive: true });
-  await writeFile(file, original);
-  await changeEntry("landmarks", landmarkId, (landmark) => { landmark.guideStoryId = oneSceneId; });
-  return { file, original };
 }
 
 describe("tourism content contract", () => {
@@ -184,11 +168,11 @@ describe("tourism content contract", () => {
       ["cityId", "Unknown tourism city/landmark"],
       ["imageAssetId", "Unknown tourism imageAssetId: last_supper"],
       ["battleId", "Tourism battle landmark mismatch: last_supper"],
-      ["guideStoryId", "Unknown tourism guideStoryId: tourism/missing"],
+      ["guideStoryId", "Unknown tourism guideStoryId: places/milano_last_supper.missing_guide"],
     ] as const) {
       await changeEntry("landmarks", landmarkId, (landmark) => {
         landmark[field] =
-          field === "guideStoryId" ? "tourism/missing" : "missing";
+          field === "guideStoryId" ? "places/milano_last_supper.missing_guide" : "missing";
       });
       // The guide's knot goes too (a knot no catalog points at stops the build first); the guide is checked last.
       if (field === "guideStoryId") await withoutGuideKnot();
@@ -241,14 +225,6 @@ describe("tourism content contract", () => {
       clue.sources = [];
     });
     await expect(buildContent(fixture, false)).rejects.toThrow(/sources[\s\S]*Too small: expected array to have >=1 items/);
-  });
-
-  it("requires guide variables needed for safe snapshot restoration", async () => {
-    // A place file's guide has them from modules.ink; a one-scene guide declares them itself.
-    const { file, original } = await oneSceneGuide();
-    expect(original).toContain('VAR player_address = ""');
-    await writeFile(file, original.replace('VAR player_address = ""', "// removed variable"));
-    await expect(buildContent(fixture, false)).rejects.toThrow("(landmark last_supper): Missing tourism guide variable: player_address");
   });
 
   it("forbids Ink effects in tourism guides, accepts choices (stage 3a, walked as a scene) and English prose", async () => {

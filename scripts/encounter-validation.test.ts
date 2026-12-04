@@ -19,7 +19,8 @@ import { validateEncounterContent } from "./encounter-validation";
 import { zodIssues } from "../tests/fixtures/zod-issues";
 import { loadContentSources, storyFile } from "./content-sources";
 
-// These tests check the encounters of a catalog (encounters/catalog.json with one-scene stories) and Milan's items
+// These tests check the encounters of a catalog (encounters/catalog.json whose stories are whole files: content:build reads no
+// such file since docs/16 stage 4c-5, so they are only the tests' own data) and Milan's items
 // (cityId "milano", the city of input()); other journeys in the generated catalog (e.g. the sample journey) have their own cities.
 // Milan's encounters became knots of its place files on 2026-11-13 (the Galleria wish the last, without its quiz and lottery), and
 // the tests read them as test data in the catalog form they had until then (tests/fixtures/catalog-encounters/). The wish has the

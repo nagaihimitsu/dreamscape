@@ -40,7 +40,6 @@ jobs:
       - name: Build content, check types and build for production
         run: npm run build
         env:
-          DREAMSCAPE_INK_CACHE: "off"
           DREAMSCAPE_RELEASE: ${{ github.run_number }}
       - name: Upload site
         uses: actions/upload-pages-artifact@v3

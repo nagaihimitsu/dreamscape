@@ -29,7 +29,7 @@
     "test:quick": "vitest run --project quick --reporter=dot --silent=passed-only",
     "test:with-sample": "tsx scripts/test-with-sample-cli.ts",
     "test:saves": "npm run content:build && vitest run src/persistence",
-    "verify": "npm run content:build -- --no-cache --with-sample && npm run test --ignore-scripts && npm run build",
+    "verify": "npm run content:build -- --with-sample && npm run test --ignore-scripts && npm run build",
     "test:e2e": "playwright test",
     "test:e2e:prod": "playwright test -c playwright.prod.config.ts",
     "test:e2e:webkit": "playwright test -c playwright.webkit.config.ts",

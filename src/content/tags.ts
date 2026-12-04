@@ -562,7 +562,7 @@ export function parseStoryTags(
       if (context.miniGames === false)
         throw new Error(`# minigame: ${value}: a mini-game runs at a choice set of a scene written in a place file (a scenario of cities/<city>/ or journey.ink: a date, ` +
           "a talk or encounter, a guide, an arrival, an epilogue, a tour leg or a battle's talk, in its knot or a helper knot it calls), " +
-          "not in a catalog encounter, a one-scene date, a scene without choices or a quiz's or reasoning's call (docs/13 1.3)");
+          "not in a catalog encounter, a scene without choices or a quiz's or reasoning's call (docs/13 1.3)");
       if (result.minigame) throw new Error("Duplicate minigame tag");
       result.minigame = parseMiniGameTag(value, context);
     } else if (key === "ap") {

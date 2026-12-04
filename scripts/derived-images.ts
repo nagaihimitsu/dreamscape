@@ -19,8 +19,7 @@ import { requireServedFile } from "./public-assets";
 // (the 「写真」 grid, the SNS's person pages). content:build
 // makes them after the content is valid and serves them from the generated
 // public folder only (content-outputs.ts); they never enter content/ or git.
-// The copies are kept in a cache (node_modules/.cache, beside the Ink
-// validation cache) keyed by the SHA-256 of the source file and the settings
+// The copies are kept in a cache (node_modules/.cache) keyed by the SHA-256 of the source file and the settings
 // below, so a build only encodes new or changed photos; the served copies that
 // no photo needs any more are removed like every other generated public file.
 
