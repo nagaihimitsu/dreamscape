@@ -3,7 +3,7 @@ import { sceneGivenClues } from "../content/scene-schemas";
 import { isTourOnlyPlace } from "../content/travel-schemas";
 import { getEpisodeAvailability } from "../domain/chapter";
 import { formatMoneyForCity } from "../content/currency";
-import { getJourneyForCity } from "../content/journeys";
+import { getJourneyForCity, sceneFirstCity, sceneRunsIn } from "../content/journeys";
 import { validateGameState, type GameState } from "../domain/game";
 import { hasActiveScene } from "../domain/game-state-schema";
 import { journeyCityIds, meetableEntries, metPersonIds, recordMetTimes } from "../domain/met-people";
@@ -46,7 +46,7 @@ export function debugFlagGroups(cityId: string): DebugFlagGroup[] {
   const groups = new Map<string | null, DebugFlag[]>([...journeyCities.map((id) => [id, []] as [string, DebugFlag[]]), [null, []]]);
   const citiesOf = new Map<string, Set<string>>();
   for (const scene of scenes) for (const flag of flagsNamedBy(scene))
-    citiesOf.set(flag, (citiesOf.get(flag) ?? new Set()).add(scene.cityId));
+    citiesOf.set(flag, (citiesOf.get(flag) ?? new Set()).add(sceneFirstCity(scene)));
   for (const flag of storyState.flags) {
     const cities = citiesOf.get(flag.id);
     const home = cities ? journeyCities.find((id) => cities.has(id)) : null;
@@ -96,7 +96,7 @@ export function debugClueGroups(cityId: string): DebugClueGroup[] {
   const groups = new Map<string, DebugClue[]>(journeyCities.map((id) => [id, []]));
   // The cities whose scenes give each clue (sceneGivenClueIds, by city).
   const givers = new Map<string, Set<string>>();
-  for (const scene of scenes) for (const id of sceneGivenClues([scene])) givers.set(id, (givers.get(id) ?? new Set()).add(scene.cityId));
+  for (const scene of scenes) for (const id of sceneGivenClues([scene])) givers.set(id, (givers.get(id) ?? new Set()).add(sceneFirstCity(scene)));
   for (const clue of tourismClues) {
     const cities = givers.get(clue.id);
     const home = cities && journeyCities.find((id) => cities.has(id));

@@ -1,7 +1,7 @@
 import { landmarks, presentation, scenes, storyState, tourismAssets, getCityContent } from "../content";
 import { scenePerson } from "../domain/scene-person";
 import { isMomentQuiz } from "../domain/moments";
-import { getActiveEncounterDefinition } from "../domain/encounter";
+import { encounterCityId, getActiveEncounterDefinition } from "../domain/encounter";
 import { getReadableDocumentIds } from "../domain/tourism";
 import {
   getReasoningContext,
@@ -40,7 +40,7 @@ function encounterOnScreen(game: GameState | null) {
   const person = scenePerson(storyState.people, scenes.find((scene) => scene.id === currentEncounter.id)?.people);
   const landmark = landmarks.find((item) => item.id === currentEncounter.landmarkId);
   // The place the party is at, as the screens name it (the hotel is 「ホテル」, never its data name).
-  const here = getCityContent(currentEncounter.cityId).travel.places.find((place) => place.id === game.travel.currentPlaceId);
+  const here = getCityContent(encounterCityId(currentEncounter, game)).travel.places.find((place) => place.id === game.travel.currentPlaceId);
   const hereJa = here ? placeDisplayName(game, here) : undefined;
   const image = tourismAssets.find((asset) => asset.id === landmark?.imageAssetId);
   const backdrop = !landmark ? sceneBackdropPhoto(activeEncounter.frame.background, presentation.backgrounds, tourismAssets) : undefined;

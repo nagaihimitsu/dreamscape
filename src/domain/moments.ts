@@ -1,4 +1,5 @@
 import { dates, episodes, getCityContent, scenes } from "../content";
+import { sceneRunsIn } from "../content/journeys";
 import { momentQuizBattle, runsAtMoment, type AfterPart, type SceneAt, type SceneEntry } from "../content/scene-schemas";
 import { storyFileOf } from "../content/story-address";
 import { WALK_MODE_ID } from "../content/transport";
@@ -25,16 +26,19 @@ export type Moment =
   | { kind: "tour"; tourId: string; stepId: string }
   | { kind: "shop"; shopId: string };
 
-/** Whether one `# at:` of a scene (of `sceneCityId`) names the moment. */
-export function atMatches(at: SceneAt, moment: Moment, sceneCityId: string): boolean {
+/**
+ * Whether one `# at:` of a scene names the moment. `hotel any` and a trip are of the scene's city: its own, or (a scene of the
+ * journey's scenario, journey.ink; docs/16 stage 4a-2) any city of its journey.
+ */
+export function atMatches(at: SceneAt, moment: Moment, scene: Pick<SceneEntry, "cityId" | "journeyId">): boolean {
   switch (moment.kind) {
     case "date": return ("date" in at && at.date === moment.dateId) || ("place" in at && !!moment.placeId && at.place === moment.placeId);
     case "finale": return ("finale" in at && at.finale === moment.cityId) || ("place" in at && !!moment.placeId && at.place === moment.placeId);
     case "epilogue": return "epilogue" in at && at.epilogue === moment.cityId;
     case "depart": return "depart" in at && at.depart === moment.cityId;
     case "arrive": return "arrive" in at && at.arrive === moment.cityId;
-    case "hotel": return "hotel" in at && (at.hotel === "any" ? sceneCityId === moment.cityId : at.hotel === moment.placeId);
-    case "trip": return "trip" in at && sceneCityId === moment.cityId && at.trip === moment.modeId &&
+    case "hotel": return "hotel" in at && (at.hotel === "any" ? sceneRunsIn(scene, moment.cityId) : at.hotel === moment.placeId);
+    case "trip": return "trip" in at && sceneRunsIn(scene, moment.cityId) && at.trip === moment.modeId &&
       (!at.from || at.from === moment.from) && (!at.to || at.to === moment.to);
     case "ticket": return "ticket" in at && at.ticket === moment.placeId;
     case "tour": return "tour" in at && at.tour === moment.tourId && at.step === moment.stepId;
@@ -47,7 +51,7 @@ export function atMatches(at: SceneAt, moment: Moment, sceneCityId: string): boo
  * moment quizzes (a battle's knot with `# at:`, 時点のクイズ; 2026-11-18).
  */
 export function scenesAt(moment: Moment): SceneEntry[] {
-  return scenes.filter((scene) => scene.origin === "place" && runsAtMoment(scene) && scene.at.some((at) => atMatches(at, moment, scene.cityId)));
+  return scenes.filter((scene) => scene.origin === "place" && runsAtMoment(scene) && scene.at.some((at) => atMatches(at, moment, scene)));
 }
 /**
  * Whether a battle is a moment quiz (時点のクイズ: its knot says `# at: depart|epilogue …`; 2026-11-18): it runs only as its moment's
@@ -58,7 +62,7 @@ export const isMomentQuiz = (battleId: string): boolean => scenes.some((scene) =
 export const momentHasScenes = (moment: Moment) => scenesAt(moment).length > 0;
 /** A tour leg's narration (`# scene: tour_leg`; tour stage 2b), if its leg has one (content:build allows one per leg). */
 export const narrationAt = (moment: Extract<Moment, { kind: "tour" }>): SceneEntry | undefined =>
-  scenes.find((scene) => scene.origin === "place" && scene.kind === "tour_leg" && scene.at.some((at) => atMatches(at, moment, scene.cityId)));
+  scenes.find((scene) => scene.origin === "place" && scene.kind === "tour_leg" && scene.at.some((at) => atMatches(at, moment, scene)));
 
 const byFile = (left: SceneEntry, right: SceneEntry) => {
   const [a, b] = [storyFileOf(left.story.storyId), storyFileOf(right.story.storyId)];

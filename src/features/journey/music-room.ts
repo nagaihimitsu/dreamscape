@@ -41,8 +41,15 @@ export type SceneNames = {
   tour: (tourId: string) => string;
 };
 
-/** Where and when a moment of `# at:` happens, in words (an untitled scene's group name). */
-function momentLabelJa(at: SceneAt, cityId: string, names: SceneNames): string {
+/**
+ * Where and when a moment of `# at:` happens, in words (an untitled scene's group name). A scene of the journey's scenario
+ * (journey.ink: no city; docs/16 stage 4a-2) runs in any city: its `visit any`, hotel and trip name none.
+ */
+function momentLabelJa(at: SceneAt, cityId: string | undefined, names: SceneNames): string {
+  if (cityId === undefined && "visit" in at && at.visit === "any") return t("観光地で");
+  if (cityId === undefined && "hotel" in at) return t("ホテルで");
+  if (cityId === undefined && "trip" in at) return t("移動中に");
+  cityId ??= "";
   if ("visit" in at) return at.visit === "any" ? t("{city}の観光地で", { city: names.city(cityId) }) : t("{place}で", { place: names.landmark(at.visit) });
   if ("place" in at) return t("{place}で", { place: names.place(cityId, at.place) });
   if ("date" in at) return t("デート「{date}」で", { date: names.date(at.date) });
@@ -77,7 +84,7 @@ export function sceneGroup(scene: Pick<RoomScene, "id" | "main" | "at" | "cityId
   if (scene.title) return { key: scene.id, labelJa: scene.title };
   const at = scene.at[0];
   // The name says the city and the place or moment, so the scenes it names together are one group (a tour's legs and steps too).
-  const labelJa = at ? momentLabelJa(at, scene.cityId, names) : t("{city}で", { city: names.city(scene.cityId) });
+  const labelJa = at ? momentLabelJa(at, scene.cityId, names) : t("{city}で", { city: names.city(scene.cityId ?? "") });
   return { key: `at:${labelJa}`, labelJa };
 }
 

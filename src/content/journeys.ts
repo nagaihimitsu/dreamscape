@@ -46,4 +46,15 @@ export function getJourney(id: string) {
 export function getJourneyForCity(cityId: string) {
   return journeys.find((journey) => journey.cities.some((city) => city.id === cityId));
 }
+/**
+ * Whether a scene (or the encounter of an inserted scene) runs in the city: a city's scene in its own city, a scene of the
+ * journey's scenario (journey.ink, `journeyId`; docs/16 stage 4a-2) in every city of its journey.
+ */
+export function sceneRunsIn(entry: { cityId?: string; journeyId?: string }, cityId: string): boolean {
+  return entry.cityId !== undefined ? entry.cityId === cityId : entry.journeyId !== undefined && getJourneyForCity(cityId)?.id === entry.journeyId;
+}
+/** The first city a scene runs in (Debug opens it there, the lists place it there): its own, or its journey's first (a journey's scene). */
+export function sceneFirstCity(entry: { cityId?: string; journeyId?: string }): string {
+  return entry.cityId ?? (entry.journeyId !== undefined ? getJourney(entry.journeyId)?.cities[0]?.id : undefined) ?? "";
+}
 export type { Journey } from "./journey-catalog";

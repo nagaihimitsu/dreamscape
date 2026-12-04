@@ -16,7 +16,7 @@ export type ShopSceneContent = {
 export function shopSceneErrors(scenes: readonly SceneEntry[], content: ShopSceneContent): string[] {
   const errors: string[] = [];
   for (const scene of scenes) {
-    const journey = content.journeyOf(scene.cityId);
+    const journey = scene.journeyId ?? content.journeyOf(scene.cityId ?? "");
     for (const option of scene.options) {
       if (!option.outfit) continue;
       const sold = content.shops.some((shop) => shop.outfitIds.includes(option.outfit!) && content.journeyOf(shop.cityId) === journey);

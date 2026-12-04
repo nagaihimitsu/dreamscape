@@ -16,7 +16,7 @@ import { battles, dates, episodes, getCities, getCityContent, getCityTours, getT
 import { isTourOnlyPlace } from "../content/travel-schemas";
 import { bookTour as bookTourOffer, continueTour, getTourOffers } from "../domain/tour";
 import { encounters } from "../content/encounters";
-import { getJourneyForCity } from "../content/journeys";
+import { getJourneyForCity, sceneFirstCity, sceneRunsIn } from "../content/journeys";
 import { advanceBattle, answerBattle, battleChoiceDisplay, battleDialogueStop, chooseBattle, getActiveBattleContent, selectReasoningClue, startBattle, submitBattleEvidence } from "../domain/battle";
 import { getNextEpisode, getNextStoryBattle, leaveBattleResult, startEpisode, storyBattlesForCity } from "../domain/chapter";
 import { departToNextCity } from "../domain/city-travel";
@@ -808,8 +808,8 @@ export function isShopScene(sceneId: string): boolean {
 export function startShopScene(state: GameState, sceneId: string, ticket: number): GameState {
   const scene = sceneById(sceneId);
   if (!scene || !isShopScene(sceneId)) throw new Error(`${sceneId} は店の場面（# at: shop）ではありません。`);
-  if (scene.cityId !== state.currentCityId)
-    throw new Error(`${sceneId} は${getCities().find((city) => city.id === scene.cityId)?.nameJa ?? scene.cityId}の場面です。`);
+  if (!sceneRunsIn(scene, state.currentCityId))
+    throw new Error(`${sceneId} は${scene.cityId ? getCities().find((city) => city.id === scene.cityId)?.nameJa ?? scene.cityId : `旅行編 ${scene.journeyId}`}の場面です。`);
   let current = scene.when ? withCondition(state, scene.when) : state;
   const unmet = scene.when ? unmetConditionLabels(current, scene.when) : [];
   if (unmet.length) throw new Error(`店の場面 ${sceneId} の条件をDebugでは満たせません：${unmet.join("、")}`);
@@ -923,8 +923,8 @@ function withConfession(state: GameState, date: DateDefinition): GameState {
 export function startHotelInsertScene(state: GameState, sceneId: string, ticket: number, conds: readonly string[] = []): GameState {
   const scene = sceneById(sceneId);
   if (!scene || !isHotelInsert(sceneId)) throw new Error(`${sceneId} は宿の時点（# at: hotel）の場面ではありません。`);
-  if (scene.cityId !== state.currentCityId)
-    throw new Error(`${sceneId} は${getCities().find((city) => city.id === scene.cityId)?.nameJa ?? scene.cityId}の場面です。`);
+  if (!sceneRunsIn(scene, state.currentCityId))
+    throw new Error(`${sceneId} は${scene.cityId ? getCities().find((city) => city.id === scene.cityId)?.nameJa ?? scene.cityId : `旅行編 ${scene.journeyId}`}の場面です。`);
   const needed = [scene.when, ...conds.map((text) => {
     if (!Object.hasOwn(sceneConditions.conditions, text)) throw new Error(`場面の条件が見つかりません: ${text}`);
     return sceneConditions.conditions[text];

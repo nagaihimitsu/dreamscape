@@ -1,5 +1,6 @@
 import { gameCatalog } from "../content/game-catalogs";
 import { episodes, sceneConditions, scenes } from "../content";
+import { sceneFirstCity } from "../content/journeys";
 import type { GameState } from "../domain/game";
 import { openMiniGame } from "../domain/minigame";
 import { applyPlayerAction, listPlayerActions, playerActionChange } from "../domain/player-action";
@@ -42,9 +43,9 @@ export function miniGameUseLaunch(use: MiniGameUse): DebugSettings | string {
   const main = entry.main;
   const target = !main ? entry.id : "date" in main ? main.date : "guide" in main ? main.guide : "battle" in main ? main.battle
     : "epilogue" in main ? episodes.find((episode) => episode.cityId === main.epilogue && episode.kind === "city_finale")?.id ?? "" : "";
-  const offered = debugTargets(entry.cityId)[scene].find((item) => item.id === target);
+  const offered = debugTargets(sceneFirstCity(entry))[scene].find((item) => item.id === target);
   if (!offered || offered.unavailable) return `${use.sceneId}：Debugでは ${scene} ${target} を開けません${offered?.unavailable ? `（${offered.unavailable}）` : ""}`;
-  const launch: DebugSettings = { ...defaultDebugSettings(entry.cityId), scene, id: target };
+  const launch: DebugSettings = { ...defaultDebugSettings(sceneFirstCity(entry)), scene, id: target };
   return scene === "encounter" ? withEpisodesToReach(launch) : launch;
 }
 
@@ -142,8 +143,8 @@ export type MiniGameUseOpening = { kind: "debug"; settings: DebugSettings } | { 
 
 export function miniGameUseOpening(use: MiniGameUse): MiniGameUseOpening | string {
   const entry = scenes.find((scene) => scene.id === use.sceneId);
-  if (entry && isShopScene(entry.id)) return { kind: "shop", settings: { ...defaultDebugSettings(entry.cityId), scene: "encounter", id: entry.id }, sceneId: entry.id };
-  if (entry && isHotelInsert(entry.id)) return { kind: "hotel", settings: { ...defaultDebugSettings(entry.cityId), scene: "encounter", id: entry.id }, sceneId: entry.id };
+  if (entry && isShopScene(entry.id)) return { kind: "shop", settings: { ...defaultDebugSettings(sceneFirstCity(entry)), scene: "encounter", id: entry.id }, sceneId: entry.id };
+  if (entry && isHotelInsert(entry.id)) return { kind: "hotel", settings: { ...defaultDebugSettings(sceneFirstCity(entry)), scene: "encounter", id: entry.id }, sceneId: entry.id };
   const launch = miniGameUseLaunch(use);
   return typeof launch === "string" ? launch : { kind: "debug", settings: launch };
 }

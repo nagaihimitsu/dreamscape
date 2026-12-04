@@ -58,11 +58,17 @@ export function MiniGameCollection({ game, play, onClose }: { game: GameState; p
     const journey = getJourneyForCity(game.currentCityId);
     const cityIds = journey?.cities.map((city) => city.id) ?? [game.currentCityId];
     const sceneOf = (sceneId: string) => scenes.find((scene) => scene.id === sceneId);
-    return collectionGames(USES, (sceneId) => sceneOf(sceneId)?.cityId, cityIds).flatMap(({ use, cityId }) => {
+    // A scene of the journey's scenario (journey.ink; docs/16 stage 4a-2) runs in any city: listed first, named without a city.
+    const cityOf = (sceneId: string) => {
+      const scene = sceneOf(sceneId);
+      return scene?.cityId ?? (scene?.journeyId !== undefined && scene.journeyId === journey?.id ? cityIds[0] : undefined);
+    };
+    return collectionGames(USES, cityOf, cityIds).flatMap(({ use, cityId }) => {
       const definition = miniGameDefinition(use.game);
       const scene = sceneOf(use.sceneId);
       if (!definition || !scene) return [];
-      const whereJa = t("{city}・{place}", { city: SCENE_NAMES.city(cityId), place: withNames(sceneGroup(scene, SCENE_NAMES).labelJa, game) });
+      const placeJa = withNames(sceneGroup(scene, SCENE_NAMES).labelJa, game);
+      const whereJa = scene.cityId === undefined ? placeJa : t("{city}・{place}", { city: SCENE_NAMES.city(cityId), place: placeJa });
       return [{ definition, use, cityId, whereJa, lookSceneId: lookSceneId(scene) }];
     });
   }, [game]);

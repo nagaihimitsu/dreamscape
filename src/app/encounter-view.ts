@@ -2,6 +2,7 @@ import { storyState, getCityContent } from "../content";
 import { tourLegUnderway, tourSceneBadge } from "../domain/tour";
 import {
   encounterChoiceDisplay,
+  encounterCityId,
   getEncounterQuizFeedback,
   encounterChoiceOption,
   encounterCanFinish,
@@ -26,7 +27,7 @@ export function encounterScreenView(game: GameState, encounter: EncounterOnScree
     id: `${currentEncounter.id}_${activeEncounter.phase}`,
     revision: game.revision,
     sceneId: currentEncounter.id,
-    cityId: currentEncounter.cityId,
+    cityId: encounterCityId(currentEncounter, game),
     // Who may stand on the scene's stage (scene-stage.ts): the scene's person with a figure (# person:) for
     // `# speaker: enemy`, else the generic stranger at the enemy's lines that show a feeling; the heroine from her
     // first line, her reaction or an emotion on the narration. How each of the two looks on this line.
@@ -50,7 +51,7 @@ export function encounterScreenView(game: GameState, encounter: EncounterOnScree
     // else the place the party is at.
     placeJa: encounterLandmark?.nameJa ?? tourLegUnderway(game)?.labelJa ?? encounterBackdrop?.nameJa ??
       encounterHereJa ??
-      getCityContent(currentEncounter.cityId).city.nameJa,
+      getCityContent(encounterCityId(currentEncounter, game)).city.nameJa,
     background: activeEncounter.frame.background,
     backgroundAsset: encounterImage,
     speaker: encounterPlate.name,

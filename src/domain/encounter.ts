@@ -22,6 +22,7 @@ import { battles, cityContents, episodes } from "../content";
 import { applyChoiceEffects, applyDoneEffects, changesRelationship, choiceDisplay, doneReserve, insertedDoneReserve, placeSceneById, sceneById, sceneOption, type ChoiceDisplay } from "./scene-effects";
 import type { SceneOption } from "../content/scene-schemas";
 import { itemHeldIn, itemUsableIn } from "./item-cities";
+import { sceneRunsIn } from "../content/journeys";
 import { leftCityIds } from "./round-trip";
 import { usableMoney } from "./reservations";
 
@@ -43,9 +44,10 @@ function sceneLandmarks(event: EncounterDefinition): string[] {
   const scene = sceneById(event.id);
   if (!scene || !scene.at.length) return event.landmarkId ? [event.landmarkId] : [];
   // (A stage-4 moment other than a visit runs at no landmark: moments.ts places it.)
+  // `visit any` of a journey's scene (journey.ink; docs/16 stage 4a-2): every landmark of its journey's cities.
   return [...new Set(scene.at.flatMap((moment) => "place" in moment
-    ? (cityContents[event.cityId]?.travel.events ?? []).filter((item) => item.placeId === moment.place).flatMap((item) => visitedLandmarkOfEvent(item.id) ?? [])
-    : !("visit" in moment) ? [] : moment.visit === "any" ? landmarks.filter((landmark) => landmark.cityId === event.cityId).map((landmark) => landmark.id) : [moment.visit]))];
+    ? (cityContents[event.cityId ?? ""]?.travel.events ?? []).filter((item) => item.placeId === moment.place).flatMap((item) => visitedLandmarkOfEvent(item.id) ?? [])
+    : !("visit" in moment) ? [] : moment.visit === "any" ? landmarks.filter((landmark) => sceneRunsIn(event, landmark.cityId)).map((landmark) => landmark.id) : [moment.visit]))];
 }
 /** Whether the encounter runs at the landmark's visit. */
 export const encounterRunsAt = (encounterId: string, landmarkId: string) => {
@@ -93,14 +95,21 @@ export function encounterChoiceOption(event: EncounterDefinition, choice: StoryF
   return choice.optionId === undefined ? event.options[choice.index] : event.options.find((option) => option.id === choice.optionId);
 }
 
-/** Item IDs remain globally stable, but may only be used by events in their city. */
+/** Item IDs remain globally stable, but may only be used by events in their city (a journey's scene gives none: content:build). */
 function itemBelongsToEncounter(event: EncounterDefinition, itemId: string | undefined): boolean {
   return itemId === undefined || encounters.items.some((item) => item.id === itemId && item.cityId === event.cityId);
 }
 
+/**
+ * The city an encounter runs in: its own, or (the encounter of a scene of the journey's scenario, journey.ink; docs/16 stage
+ * 4a-2) the city the party is in.
+ */
+export const encounterCityId = (event: Pick<EncounterDefinition, "cityId">, state: Pick<GameState, "currentCityId">): string =>
+  event.cityId ?? state.currentCityId;
+
 /** The items a choice needs, gives or uses: the encounter's city's, or carried here from a city the journey has done (§2.4). */
-function optionItemsBelongToEncounter(state: Pick<GameState, "completedCityIds">, event: EncounterDefinition, option: EncounterDefinition["options"][number]): boolean {
-  return [option.requiresItemId, option.consumeItemId, option.giftItemId].every((itemId) => itemId === undefined || itemUsableIn(state, itemId, event.cityId));
+function optionItemsBelongToEncounter(state: Pick<GameState, "completedCityIds" | "currentCityId">, event: EncounterDefinition, option: EncounterDefinition["options"][number]): boolean {
+  return [option.requiresItemId, option.consumeItemId, option.giftItemId].every((itemId) => itemId === undefined || itemUsableIn(state, itemId, encounterCityId(event, state)));
 }
 
 function encounterFingerprint(event: EncounterDefinition): string {
@@ -135,7 +144,7 @@ function activeStoryId(active: ActiveEncounter, id: string): string {
  * Debug's candidate table (momentSceneAvailability).
  */
 function getEncounterEntryAvailability(state: GameState, event: EncounterDefinition): Availability {
-  if (event.cityId !== state.currentCityId) return unavailable(t("この街の場面ではありません。"));
+  if (!sceneRunsIn(event, state.currentCityId)) return unavailable(t("この街の場面ではありません。"));
   if (!meets(state, entryRule(event)?.when)) return unavailable(t("この場所を訪れたあとに出会えます。"));
   if (!canAccessFreeTime(state)) return unavailable(t("旅を進めると始められます。"));
   if (state.activeEncounter || state.activeDate || state.activeTourism || state.activeEpilogue || state.activeBattle)
@@ -227,7 +236,7 @@ export function getEncounterOptionAvailability(state: GameState, index: number):
   const choice = active?.frame.choices.find((item) => item.index === index);
   const option = event && choice ? encounterChoiceOption(event, choice) : undefined;
   if (!active || active.phase !== "story" || active.selectedOptionId !== null || !option || !active.frame.choices.some((choice) => choice.index === index)) return unavailable(t("この選択肢は使えません。"));
-  if (!event || event.cityId !== state.currentCityId || !optionItemsBelongToEncounter(state, event, option)) return unavailable(t("この街では使えない品物です。"));
+  if (!event || !sceneRunsIn(event, state.currentCityId) || !optionItemsBelongToEncounter(state, event, option)) return unavailable(t("この街では使えない品物です。"));
   const cost = option.cost ?? 0;
   if (state.travelBudget < cost) return unavailable(t("旅行予算が足りません。"));
   if (state.travelBudget - cost < state.travel.returnReserve) return unavailable(t("帰りの交通費を確保しているため、今は使えません。"));
@@ -276,7 +285,7 @@ export function getTourismEncounterAvailability(state: GameState, id: string): A
   const occasion = state.occasion;
   // The observation's landmark: the occasion's, or (an observation opened outside a map trip: Debug, tests) the open one's.
   const landmarkId = occasion ? occasion.landmarkId : state.activeTourism?.phase === "exploring" ? state.activeTourism.landmarkId : null;
-  if (!event || event.cityId !== state.currentCityId || slotOf(event) !== "observe" || !landmarkId ||
+  if (!event || !sceneRunsIn(event, state.currentCityId) || slotOf(event) !== "observe" || !landmarkId ||
       (occasion && occasion.at !== "main:observe") || !encounterRunsAt(id, landmarkId) || !state.visitedLandmarkIds.includes(landmarkId) ||
       (state.activeTourism && (state.activeTourism.phase !== "exploring" || state.activeTourism.landmarkId !== landmarkId)) ||
       state.activeBattle || state.activeDate || state.activeEncounter || state.activeEpilogue ||
@@ -433,7 +442,7 @@ export function advanceEncounter(state: GameState, expectedRevision: number): Ga
   let event: EncounterDefinition;
   try { event = getActiveEncounterDefinition(active); }
   catch { return state; }
-  if (event.cityId !== state.currentCityId) return state;
+  if (!sceneRunsIn(event, state.currentCityId)) return state;
   if (active.phase === "feedback") {
     const quiz = event.quiz!;
     const correct = active.quizAnswerId === quiz.question.correctOptionId;
@@ -460,7 +469,7 @@ export function answerEncounterQuiz(state: GameState, optionId: string, expected
   const event = getActiveEncounterDefinition(active);
   const quiz = event.quiz;
   if (!quiz) return state;
-  if (event.cityId !== state.currentCityId || !itemBelongsToEncounter(event, quiz.rewardItemId)) return state;
+  if (!sceneRunsIn(event, state.currentCityId) || !itemBelongsToEncounter(event, quiz.rewardItemId)) return state;
   const correct = scoreQuizAnswer(quiz.question, optionId);
   if (correct === null) return state;
   const answer = optionId as "A" | "B" | "C";
@@ -518,11 +527,11 @@ function finishEncounterScene(state: GameState, expectedRevision: number): GameS
   if (state.revision !== expectedRevision || !active || !active.frame.ended) return state;
   if (placeSceneById(active.encounterId) && active.phase === "story") {
     const placeEvent = getActiveEncounterDefinition(active);
-    return placeEvent.cityId === state.currentCityId ? finishPlaceScene(state, active, placeEvent) : state;
+    return sceneRunsIn(placeEvent, state.currentCityId) ? finishPlaceScene(state, active, placeEvent) : state;
   }
   if (!active.selectedOptionId || (active.phase !== "outcome" && active.phase !== "story")) return state;
   const event = getActiveEncounterDefinition(active);
-  if (event.cityId !== state.currentCityId || !itemBelongsToEncounter(event, event.completionItemId)) return state;
+  if (!sceneRunsIn(event, state.currentCityId) || !itemBelongsToEncounter(event, event.completionItemId)) return state;
   if (event.quiz && active.phase !== "outcome" && !encounterStoryCanFinish(state)) return state;
   const option = event.options.find((item) => item.id === active.selectedOptionId)!;
   const first = !state.completedEncounterIds.includes(event.id) && !option.deferCompletion;
@@ -563,7 +572,7 @@ function validateItemUses(state: GameState): void {
       const byBattle = !!battleId && (state.battleRecords.some((record) => record.battleId === battleId) ||
         (state.activeBattle?.battleId === battleId && !!option && state.activeBattle.appliedOptionIds.includes(option.id)));
       // A city epilogue's choice (2026-11-29: エジプト編 leaves the boat model at the inn): while it is read, or once it was read.
-      const byEpilogue = tagged.kind === "epilogue" && (state.viewedEpilogueCityIds.includes(tagged.cityId) ||
+      const byEpilogue = tagged.kind === "epilogue" && !!tagged.cityId && (state.viewedEpilogueCityIds.includes(tagged.cityId) ||
         (tagged.cityId === state.currentCityId && !!state.activeEpilogue && state.activeEpilogue.kind === undefined));
       return !!option && (status === "gifted" ? option.give?.item : option.use) === id && (battleId ? byBattle :
         !placeSceneById(tagged.id) || tagged.kind === "date" || tagged.kind === "guide" || byEpilogue || state.completedEncounterIds.includes(tagged.id) ||
@@ -600,10 +609,12 @@ function validateEncounterMoment(state: GameState, active: ActiveEncounter, even
 /** Reject changed scripts, invalid snapshots, impossible item/reward combinations and stale quiz state. */
 export function validateEncounterState(state: GameState): void {
   const fail = (): never => { throw new Error("道中交流の保存状態が一致しません。"); };
-  // Seen encounters belong to this city or to a city the journey has completed or left on a round trip; every completed one was seen.
+  // Seen encounters belong to this city or to a city the journey has completed or left on a round trip (a journey's scene: to its
+  // journey); every completed one was seen.
   if (state.seenEncounterIds.some((id) => {
     const event = findEncounter(id);
-    return !event || (event.cityId !== state.currentCityId && !state.completedCityIds.includes(event.cityId) && !leftCityIds(state).includes(event.cityId));
+    return !event || (event.cityId === undefined ? !sceneRunsIn(event, state.currentCityId)
+      : event.cityId !== state.currentCityId && !state.completedCityIds.includes(event.cityId) && !leftCityIds(state).includes(event.cityId));
   }) || state.completedEncounterIds.some((id) => !state.seenEncounterIds.includes(id)))
     throw new Error("道中交流を見た記録が一致しません。");
   validateItemUses(state);
@@ -630,7 +641,7 @@ export function validateEncounterState(state: GameState): void {
   const active = state.activeEncounter;
   if (!active) return;
   const event = getActiveEncounterDefinition(active);
-  if (event.cityId !== state.currentCityId) fail();
+  if (!sceneRunsIn(event, state.currentCityId)) fail();
   if (state.activeDate || state.activeTourism || state.activeEpilogue || state.activeBattle) fail();
   validateEncounterMoment(state, active, event);
   if (active.storyHash !== storyFingerprint(activeStoryId(active, active.storyId))) fail();

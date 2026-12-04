@@ -38,7 +38,8 @@ export type ProgressionContent = {
    */
   momentQuizIds?: readonly string[];
   landmarks: readonly { id: string; cityId: string; guideStoryId?: string; observation?: boolean }[];
-  encounters: readonly { id: string; cityId: string; repeatable?: boolean; completionMoney?: number; completionItemId?: string;
+  /** A journey's scene's encounter (journey.ink; docs/16 stage 4a-2) has no city: no city's check counts on it. */
+  encounters: readonly { id: string; cityId?: string; repeatable?: boolean; completionMoney?: number; completionItemId?: string;
     quiz?: { rewardItemId: string }; options: readonly { cost?: number; giftItemId?: string; consumeItemId?: string }[] }[];
   items: readonly { id: string; cityId: string; carry?: "journey" }[];
   /**
@@ -91,11 +92,12 @@ export type ProgressionContent = {
  * (a date played again may give them again; its `# on_done:` only once); `repeat`: an inserted scene's `# repeat:` (a scene
  * played once gives nothing more once it is done).
  */
-export type SceneItems = { sceneId: string; cityId: string; gives: readonly string[]; spends: readonly string[]; clues?: readonly string[];
+/** A scene's items and clues; a journey's scene (journey.ink, no city; docs/16 stage 4a-2) is counted in no city's check. */
+export type SceneItems = { sceneId: string; cityId?: string; gives: readonly string[]; spends: readonly string[]; clues?: readonly string[];
   choiceClues?: readonly string[]; repeat?: "once" | "always"; main?: Readonly<Record<string, string>>; at?: readonly Readonly<Record<string, string>>[] };
 
 /** The scenes' items and clues as the check reads them (ProgressionContent.sceneItems), from the scene list content:build makes. */
-export function sceneItemsOf(scenes: readonly { id: string; cityId: string; repeat?: "once" | "always"; main?: Record<string, string>; at: readonly Record<string, string>[];
+export function sceneItemsOf(scenes: readonly { id: string; cityId?: string; repeat?: "once" | "always"; main?: Record<string, string>; at: readonly Record<string, string>[];
   done: { items?: readonly string[]; use?: readonly string[]; clues?: readonly string[] };
   options: readonly { give?: { item: string }; use?: string; items?: readonly string[]; clues?: readonly string[] }[] }[]): SceneItems[] {
   const choiceCluesOf = (scene: (typeof scenes)[number]) => [...new Set(scene.options.flatMap((option) => option.clues ?? []))];
@@ -308,7 +310,7 @@ function cityModel(content: ProgressionContent, cityId: string): City {
   const journey = journeyOf(content, cityId);
   // The journey's budget and every gain up to this city (decision: 3.3 check 9).
   const upTo = journey ? journey.cities.slice(0, orderOf(content, cityId) + 1).map((city) => city.id) : [cityId];
-  const paying = content.encounters.filter((item) => upTo.includes(item.cityId) && (item.completionMoney ?? 0) > 0);
+  const paying = content.encounters.filter((item) => item.cityId !== undefined && upTo.includes(item.cityId) && (item.completionMoney ?? 0) > 0);
   const start = startBudget(content, journey?.initialBudget ?? content.travel.find((item) => item.cityId === (journey?.cities[0]?.id ?? cityId))?.initialBudget ?? 0);
   const scenes = (content.sceneItems ?? []).filter((item) => item.cityId === cityId);
   const itemSources = new Map<string, ItemSource[]>();

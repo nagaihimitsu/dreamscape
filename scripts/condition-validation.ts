@@ -21,7 +21,8 @@ export type ConditionContent = {
   /** `observation: false`: the landmark has no observation (its clues are found only where a scene gives them). */
   landmarks: readonly { id: string; cityId: string; observation?: boolean }[];
   /** The story file orders encounters of one priority; the options and repetition are read by the visit warnings. */
-  encounters: readonly { id: string; cityId: string; landmarkId?: string; storyId?: string; repeatable?: boolean;
+  /** A journey's scene's encounter (journey.ink; docs/16 stage 4a-2) has no city: it is read in every city of its journey. */
+  encounters: readonly { id: string; cityId?: string; landmarkId?: string; storyId?: string; repeatable?: boolean;
     options?: readonly { id: string; deferCompletion?: boolean }[] }[];
   items: readonly { id: string; cityId: string; carry?: "journey" }[];
   /** `kind` (normal when absent) tells the ordinary dates, whose conditions cannot read normalDateAvailable. */
@@ -95,7 +96,8 @@ export function entryRuleConditionOwners(content: Pick<ConditionContent, "encoun
   return rules.flatMap((rule) => {
     const encounter = content.encounters.find((item) => item.id === rule.encounterId);
     return encounter && rule.when
-      ? [{ label: `the entry rule of encounter ${rule.encounterId}`, cityId: encounter.cityId, conditions: [{ field: "when", condition: rule.when }] }]
+      // A journey's scene's (no city): only the names it reads are checked, as a named condition's.
+      ? [{ label: `the entry rule of encounter ${rule.encounterId}`, cityId: encounter.cityId ?? "", conditions: [{ field: "when", condition: rule.when }] }]
       : [];
   });
 }

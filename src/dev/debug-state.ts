@@ -6,7 +6,7 @@ import { encounters } from "../content/encounters";
 import { battleCityId } from "../domain/chapter";
 import { isMomentQuiz } from "../domain/moments";
 import { validateGameState, type GameState } from "../domain/game";
-import { defaultJourneyId, getJourney } from "../content/journeys";
+import { defaultJourneyId, getJourney, sceneRunsIn } from "../content/journeys";
 import { clockText, debugSceneLabels, type DebugQuery, type DebugScene, type DebugSettings } from "./debug-query";
 import {
   atPlace, cityStart, completedCity, finishEpisode, isHotelInsert, openBattleScene, openEpilogueScene, openTourismScene, rollTickets,
@@ -98,7 +98,7 @@ export function debugTargets(cityId: string): Record<DebugScene, DebugTarget[]> 
     free: [...travel.places].sort((a, b) => Number(b.id === travelSettings.hotelPlaceId) - Number(a.id === travelSettings.hotelPlaceId))
       .map((place) => mark({ id: place.id, name: place.nameJa }, isTourOnlyPlace(place))),
     // The hotel's moment's scenes (a sick night, the morning after), opened through 「休む」 (startHotelInsertScene).
-    hotel: scenes.filter((scene) => scene.cityId === cityId && isHotelInsert(scene.id)).map(hotelTarget),
+    hotel: scenes.filter((scene) => sceneRunsIn(scene, cityId) && isHotelInsert(scene.id)).map(hotelTarget),
   };
 }
 
