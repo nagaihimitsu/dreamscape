@@ -7,6 +7,7 @@ import { JOURNEY_FILES_FILE, readJourneyFiles } from "./journey-files";
 import { copyReleasedFiles, readWithheldFiles, WITHHELD_FILES_FILE, withheldFilesPlugin, withheldPaths, type WithheldFiles } from "./withheld-files";
 import { derivedImageDirectory, derivedImageFile } from "../src/content/code-images";
 import { journeyCatalogSchema, journeyFilesShip } from "../src/content/journey-catalog";
+import { servedFolders } from "./content-sources";
 
 // User decision 2026-11-16: a production build leaves out the served files (photos, pictures, sounds) of each journey
 // players cannot open yet, by its manifest status alone; the development server serves them all. Fictional journeys
@@ -117,6 +118,17 @@ describe("the list and the production build's copy", () => {
   });
 });
 
+/**
+ * A journey's own served files on disk (its public/ and photos folders, docs/16 stage 4c-4) as served paths; undefined
+ * for a journey outside journeys/ (the sample one).
+ */
+function ownServed(journeyId: string): string[] | undefined {
+  const folder = path.join(repository, "journeys", journeyId, "content");
+  if (!existsSync(folder)) return undefined;
+  return servedFolders(repository, [{ id: journeyId, type: "journey", directory: folder }]).slice(1)
+    .flatMap(({ directory, prefix }) => listFiles(directory).map((file) => prefix + file));
+}
+
 describe("the generated content", () => {
   const catalog = journeyCatalogSchema.parse(JSON.parse(readFileSync(path.join(repository, "src/content/generated/content/journeys/catalog.json"), "utf8")));
   const withheld = readWithheldFiles(repository);
@@ -125,8 +137,7 @@ describe("the generated content", () => {
   it("withholds exactly the journeys of the catalog whose files do not ship, each with every file of its public/ folder and its reduced copies", () => {
     expect(Object.keys(withheld.journeys)).toEqual(catalog.journeys.filter((journey) => !journeyFilesShip(journey)).map((journey) => journey.id));
     for (const [journeyId, paths] of Object.entries(withheld.journeys)) {
-      const own = path.join(repository, "journeys", journeyId, "content", "public");
-      const expected = [...(existsSync(own) ? listFiles(own) : []), ...served.filter((file) => file.startsWith(derivedImageDirectory(journeyId)))].sort();
+      const expected = [...(ownServed(journeyId) ?? []), ...served.filter((file) => file.startsWith(derivedImageDirectory(journeyId)))].sort();
       expect(paths, journeyId).toEqual(expected);
       for (const file of paths) expect(served, file).toContain(file);
     }
@@ -136,9 +147,8 @@ describe("the generated content", () => {
     const owned = readJourneyFiles(repository);
     expect(Object.keys(owned.journeys)).toEqual(catalog.journeys.map((journey) => journey.id));
     for (const [journeyId, paths] of Object.entries(owned.journeys)) {
-      const own = path.join(repository, "journeys", journeyId, "content", "public");
       // (A journey outside journeys/, the sample one, serves its files from its own folder: its copies are checked.)
-      const expected = [...(existsSync(own) ? listFiles(own) : paths.filter((file) => !file.startsWith(derivedImageDirectory(journeyId)))),
+      const expected = [...(ownServed(journeyId) ?? paths.filter((file) => !file.startsWith(derivedImageDirectory(journeyId)))),
         ...served.filter((file) => file.startsWith(derivedImageDirectory(journeyId)))].sort();
       expect(paths, journeyId).toEqual(expected);
       for (const file of paths) expect(served, file).toContain(file);
@@ -153,8 +163,7 @@ describe("the generated content", () => {
   it("withholds no file of a journey players can open, nor of the root public/", () => {
     const shipped = new Set(withheldPaths(withheld).keys());
     for (const journey of catalog.journeys.filter(journeyFilesShip)) {
-      const own = path.join(repository, "journeys", journey.id, "content", "public");
-      for (const file of existsSync(own) ? listFiles(own) : []) expect(shipped.has(file), file).toBe(false);
+      for (const file of ownServed(journey.id) ?? []) expect(shipped.has(file), file).toBe(false);
       expect(served.filter((file) => file.startsWith(derivedImageDirectory(journey.id)) && shipped.has(file))).toEqual([]);
     }
     for (const file of listFiles(path.join(repository, "public"))) expect(shipped.has(file), file).toBe(false);

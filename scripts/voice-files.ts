@@ -1,6 +1,6 @@
 import path from "node:path";
 import { VOICE_FOLDER, VOICE_ID, voiceIdOf } from "../src/content/voice-files";
-import { displayPath, type ContentLayer, type ContentSources } from "./content-sources";
+import { displayPath, servingJourney, type ContentLayer, type ContentSources } from "./content-sources";
 import { taggedLines } from "./line-tag-text";
 import { withoutComments } from "./place-files";
 
@@ -37,8 +37,7 @@ export type VoiceFile = { id: string; journeyId: string };
 export function voiceFilesOf(sources: Pick<ContentSources, "layers" | "publicFiles">): VoiceFile[] {
   return [...sources.publicFiles].flatMap(([assetPath, file]): VoiceFile[] => {
     const id = voiceIdOf(assetPath);
-    const layer = id === undefined ? undefined : sources.layers.find((item) => item.type === "journey" &&
-      file.startsWith(path.join(item.directory, "public") + path.sep));
+    const layer = id === undefined ? undefined : servingJourney(sources, file);
     return id !== undefined && layer ? [{ id, journeyId: layer.id }] : [];
   });
 }

@@ -12,7 +12,8 @@ import { isDeepStrictEqual } from "node:util";
 // are merged key by key (see CATALOG_RULES) and
 // written, validated, to the generated mirror `src/content/generated/content/`
 // which the game imports. The journey catalog is generated from the manifests.
-// Static files (images) of the root `public/` and of every journey's `public/`
+// Static files of the root `public/`, of every journey's `public/` (its sounds, voices and videos) and of its photos
+// folders (its images: `photos/` and each city's `cities/<city>/photos/`, served at `assets/…`; docs/16 stage 4c-4)
 // are assembled into `src/content/generated/public/`, which Vite serves.
 
 export const CONTENT_DIRECTORY = "content";
@@ -48,6 +49,7 @@ export const SAMPLE_JOURNEY_DIRECTORY = `authoring/templates/${SAMPLE_JOURNEY_ID
 // shared part with the same rules as content:build merges the layers (docs/15_JOURNEY_PACKS.md stage 2a).
 export { CATALOG_RULES, type CatalogRule, type FieldRule, type FieldTable } from "../src/content/catalog-rules";
 import { CATALOG_RULES, type CatalogRule, type FieldTable, type MergedKind } from "../src/content/catalog-rules";
+import { IMAGE_EXTENSIONS } from "../src/content/own-artwork-schema";
 
 export type { MergedKind } from "../src/content/catalog-rules";
 
@@ -161,7 +163,10 @@ export type ContentFileType =
    * file, `en/<file>.json` for a data file; the English version, scripts/english.ts). `source` is the path it translates.
    */
   | { type: "english"; source: string }
+  /** A sound, voice or video of a journey's `public/assets/` (no image: those are in the photos folders). Served at its path below `public/`. */
   | { type: "public" }
+  /** An image of a journey's photos folder (`photos/<x>` or `cities/<city>/photos/<x>`, docs/16 stage 4c-4), served at `assets/<x>`. */
+  | { type: "photo"; servedPath: string; cityId?: string }
   | { type: "other" }
   | { type: "unknown" };
 
@@ -173,6 +178,28 @@ export const CITIES_DIRECTORY = "cities";
 export const POSTS_FILE = "posts.ink";
 /** A copy of the game's modules.ink next to the scenarios is for Inky's preview only (content:build uses src/story/modules.ink). */
 const MODULES_COPY = "modules.ink";
+
+/**
+ * The images of a journey (docs/16 stage 4c-4): `photos/` holds those of the whole journey (its characters, its title art…),
+ * `cities/<city>/photos/` a city's. A file `photos/<x>` (in either) is served at `assets/<x>`: its address on the site does
+ * not say which folder holds it, so two folders of the journeys may not hold the same `<x>`. The sounds, voices and videos
+ * stay in `public/assets/`.
+ */
+export const PHOTOS_DIRECTORY = "photos";
+/** The served path of a journey's file (posix, relative to its layer) in a photos folder (`assets/<x>`), else undefined. */
+export function photoServedPath(relative: string): string | undefined {
+  const photo = /^(?:cities\/[^/]+\/)?photos\/(.+)$/u.exec(relative);
+  return photo ? `assets/${photo[1]}` : undefined;
+}
+/** Where a served image of a journey lies, as messages say it: `photos/<x>` for `assets/<x>` (the journey's or a city's). */
+export const photoPlaceOf = (assetPath: string) => `${PHOTOS_DIRECTORY}/${assetPath.replace(/^assets\//u, "")}`;
+/** A journey's photos folders as messages say them. */
+export const PHOTO_FOLDERS_JA = "旅行編の photos/ か、その都市だけの写真なら cities/<都市>/photos/";
+export const PHOTO_FOLDERS_EN = "the journey's photos/ or a city's cities/<city>/photos/";
+/** Whether a file (by its extension, any letter case) is an image (IMAGE_EXTENSIONS). */
+export const isImageFile = (file: string) => IMAGE_EXTENSIONS.includes(path.posix.extname(file).toLowerCase());
+/** Whether a journey's file (posix, relative to its layer) is served as it is: a file of its `public/` or of a photos folder. */
+export const isServedJourneyFile = (relative: string) => relative.startsWith("public/") || photoServedPath(relative) !== undefined;
 
 /** `cities/<city>`: a city's folder, relative to its journey's content layer. */
 export const cityFolderPath = (cityId: string) => `${CITIES_DIRECTORY}/${cityId}`;
@@ -202,13 +229,22 @@ export const CITY_DATA_SECTIONS: ReadonlySet<DataSection> = new Set<DataSection>
  * Only `.json` and `.ink` files are data; notes such as `*.md` or research
  * tables are ignored. A data file outside the known layout is `unknown`.
  * The core layer (`content/`) keeps its catalogs at their kinds' paths. A journey layer has its manifest, its scenario and
- * data file at its root, a folder per city in `cities/` and its images and sounds in `public/assets/`
- * (docs/16_SCENARIO_FORMAT.md).
+ * data file at its root, a folder per city in `cities/`, its images in photos folders (`photos/`, `cities/<city>/photos/`)
+ * and its sounds, voices and videos in `public/assets/` (docs/16_SCENARIO_FORMAT.md). An image in `public/` and anything
+ * but an image (or a `.md` note) in a photos folder is `unknown`: an image has one place.
  */
 export function classifyContentFile(relative: string, layer: LayerType): ContentFileType {
   if (relative.split("/").some((segment) => segment.startsWith("."))) return { type: "other" };
-  if (layer === "journey" && relative.startsWith("public/"))
-    return relative.startsWith("public/assets/") ? { type: "public" } : { type: "unknown" };
+  if (layer === "journey") {
+    const servedPath = photoServedPath(relative);
+    if (servedPath !== undefined) {
+      if (relative.endsWith(".md")) return { type: "other" };
+      const cityId = /^cities\/([^/]+)\//u.exec(relative)?.[1];
+      return isImageFile(relative) ? { type: "photo", servedPath, ...(cityId ? { cityId } : {}) } : { type: "unknown" };
+    }
+    if (relative.startsWith("public/"))
+      return relative.startsWith("public/assets/") && !isImageFile(relative) ? { type: "public" } : { type: "unknown" };
+  }
   if (!relative.endsWith(".json") && !relative.endsWith(".ink")) return { type: "other" };
   const english = /^en\/(.+\.json)$/u.exec(relative);
   if (english) return { type: "english", source: english[1] };

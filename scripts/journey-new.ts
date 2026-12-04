@@ -1,7 +1,7 @@
 import { hasJapanese } from "../src/content/text-language";
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { JOURNEY_DATA_FILE, MANIFEST_FILE, SAMPLE_JOURNEY_DIRECTORY, cityDataPath, journeyContentPath, journeyDirectory, journeysDirectory } from "./content-layout";
+import { isServedJourneyFile, JOURNEY_DATA_FILE, MANIFEST_FILE, SAMPLE_JOURNEY_DIRECTORY, cityDataPath, journeyContentPath, journeyDirectory, journeysDirectory } from "./content-layout";
 import { idWithPrefix } from "./content-report";
 import { contentSourcesFromTree, displayPath, loadContentSources } from "./content-sources";
 import { validateContent } from "./content-validation";
@@ -137,7 +137,7 @@ export function scaffoldJourney(
   const rename = (text: string) => text.replace(tokens, (token) => replacement[token]);
   const source = options.withOptional ? new Map(sample.files) : withoutOptionalParts(sample.files, sample.readme);
   const files = new Map<string, Buffer>();
-  for (const [file, bytes] of source) files.set(rename(file), file.startsWith("public/") ? bytes : Buffer.from(rename(bytes.toString("utf8"))));
+  for (const [file, bytes] of source) files.set(rename(file), isServedJourneyFile(file) ? bytes : Buffer.from(rename(bytes.toString("utf8"))));
   const edit = (file: string, change: (value: any) => void) => {
     const value = JSON.parse(files.get(file)!.toString("utf8"));
     change(value);
@@ -231,7 +231,7 @@ export function createJourney(root: string, options: NewJourneyOptions): Created
       ...sources.tree,
       journeyFolders: [...sources.tree.journeyFolders, journeyId].sort(),
       files: new Map([...sources.tree.files, ...[...files].map(([file, bytes]): [string, Buffer | null] =>
-        [`${folder}/${file}`, file.startsWith("public/") || !/\.(json|ink)$/u.test(file) ? null : bytes])]),
+        [`${folder}/${file}`, isServedJourneyFile(file) || !/\.(json|ink)$/u.test(file) ? null : bytes])]),
     }));
   } catch (error) {
     throw new Error(`作った旅行編が内容の検証を通らなかったため、何も書き込んでいません: ${error instanceof Error ? error.message : String(error)}`, { cause: error });

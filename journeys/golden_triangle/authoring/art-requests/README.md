@@ -15,7 +15,7 @@
 
 ユーザーが Krea 2 で作った、ヒロイン1人のアルバムの写真です。プロンプトの一覧は [2026-11-23-album-krea2.txt](2026-11-23-album-krea2.txt)（ユーザーのファイルのまま。デリー56・アーグラ64・ジャイプール63）。D-006 などの番号は、ユーザーの場面の一覧 `01_all_scenes.txt`（このリポジトリにはない）の番号です。今回はデリーの56枚を入れました。アーグラ・ジャイプールも同じ形で入れます（`gt_album_a<3桁>`・`gt_album_j<3桁>`）。
 
-- ファイル：`journeys/golden_triangle/content/public/assets/album/gt_album_d<3桁>.webp`（D-006 → `gt_album_d006`）。届いた PNG（1344×896、3:2）を、同じ大きさの WebP 品質80（観光写真と同じ）にしました。56枚で約5.9MB。登録・出典は要りません。
+- ファイル：`journeys/golden_triangle/content/cities/<都市>/photos/album/gt_album_d<3桁>.webp`（D-006 → `gt_album_d006`）。届いた PNG（1344×896、3:2）を、同じ大きさの WebP 品質80（観光写真と同じ）にしました。56枚で約5.9MB。登録・出典は要りません。
 - 札：一覧の「場面」に合う行に `# photo:` を書き、説明 `# photo_caption:` には一覧の題をそのまま使いました（D-101 と D-132 を除く）。
 - 分かれ道：同じ場面が2つの道にある所は両方に書きました（D-043 の昼と夜、D-131 の作文の2通りの知らせ）。D-132 は知らせの道ごとに説明を分けました（「自主申告の知らせ」「薔薇の絵を貼った集合写真」）。選んだ道だけにある場面（D-051・D-052・D-068・D-095・D-105・D-129 など）は、その道でだけ撮れます。
 - D-023 は、旅の図鑑の札のある最初の行ではなく、次の「静か……。」の台詞に置きました。
@@ -122,7 +122,7 @@
 
 ## SNS の写真：SNS-01〜36 と、過去の投稿208枚（2026-12-01、2026-11-27-sns-krea2.txt・2026-11-29-sns-past-<都市>-krea2.txt）
 
-SNS の写真の Krea 2 の絵が、全部届いた（SNS-01〜36 の36枚と、過去の投稿 P001〜P208 の208枚。zip 30個。1つは zip の中に zip が入っていた）。担当（Opus）6人に分けて点検し、111枚を `journeys/golden_triangle/content/public/assets/sns/<ファイル名>.webp`（1344×896 の WebP 品質80）に差し替えた。札は変えていない。入れなかった133枚は、今の絵（SNS-01〜36 は前の版の絵、過去の投稿は仮の写真）のまま。括弧の中は使った種の番号と、出た所・残った所（ファイル名の頭の `gt_sns_` は省いた）。
+SNS の写真の Krea 2 の絵が、全部届いた（SNS-01〜36 の36枚と、過去の投稿 P001〜P208 の208枚。zip 30個。1つは zip の中に zip が入っていた）。担当（Opus）6人に分けて点検し、111枚を `journeys/golden_triangle/content/cities/<都市>/photos/sns/<ファイル名>.webp`（1344×896 の WebP 品質80）に差し替えた。札は変えていない。入れなかった133枚は、今の絵（SNS-01〜36 は前の版の絵、過去の投稿は仮の写真）のまま。括弧の中は使った種の番号と、出た所・残った所（ファイル名の頭の `gt_sns_` は省いた）。
 
 - 選び方：場面（写すもの・写る人・視点・時間）に合い、手引き9章の問題（同じ人物が2人以上・顔のない人・字・名所違い）と SNS だけの問題（左上と右下の角の見どころ、撮った本人・ヒロイン・主人公の写り込み）がないもの。今の絵が仮の写真なら、問題がなければ入れた。
 - 白い縁のプリントの絵：「手で撮った写真」の文で、白い縁で傾いたプリントを撮った絵（持つ指が写るものもある）になる種が多かった。場面の中の昔の写真（ramkishan_father・anwar_first_guests・sushma_old_album）のほかは、縁のある種は入れなかった。
@@ -166,7 +166,7 @@ SNS（[SNS_PLAN.md](../../../../authoring/SNS_PLAN.md)）の、出会った人�
 | 3 | `gt_sns_monu_village.png` | モヌの投稿。村でダーディーが写真を見せる | 要らない |
 | 4 | `gt_sns_kunal_location.png` | クナールの投稿。次の撮影の下見 | 要らない |
 
-- 届いたら：WebP（品質80。アルバムと同じ）にして、`journeys/golden_triangle/content/public/assets/sns/<ID>.webp` の仮の写真を差し替える（自作の絵なので、登録も出典も要らない。札は変えない）。投稿は 2026-11-27 に、仮の写真のまま `stories/posts/delhi.ink` に書いた（下の「2026-11-27-sns-india.md」）。
+- 届いたら：WebP（品質80。アルバムと同じ）にして、`journeys/golden_triangle/content/cities/<都市>/photos/sns/<ID>.webp` の仮の写真を差し替える（自作の絵なので、登録も出典も要らない。札は変えない）。投稿は 2026-11-27 に、仮の写真のまま `stories/posts/delhi.ink` に書いた（下の「2026-11-27-sns-india.md」）。
 - 投稿の案（文は仮。書くときに決める）：
   - 1 カムラ：`# where: delhi_hotel_hub`（宿の隣）、`# when: day >= 2`・`# until: epilogue delhi`（エピローグの翌朝に車で出るため）。一言「段ボール、あと三つ。」。コメント：ヒロイン「手伝いましょうか？」→カムラ「指図なら足りてる。」。
   - 2 ルーヒー：`# when: seen gt_delhi_hotel_homework`（作文の場面の後）。一言「今日も、先頭の車両」。作文の題の書き分け（`flag gt_delhi_roohi_metro_essay`）は、コメントの `# one_of:` で。
@@ -213,7 +213,7 @@ SNS（[SNS_PLAN.md](../../../../authoring/SNS_PLAN.md)）の、出会った人�
 | 31 | `gt_sns_vishal_scale.png` | gt_post_jaipur_vishal_scale（ヴィシャール）（後の都市で届く「その後」） | 要らない |
 | 32 | `gt_sns_aman_dawn.png` | gt_post_jaipur_aman_dawn（アマン）（後の都市で届く「その後」） | 要らない |
 
-- 今は仮の写真：どの ID も `journeys/golden_triangle/content/public/assets/sns/<ID>.webp` に、無地の紙に「仮の写真」と ID を書いた絵（1344×896、WebP）を置き、投稿はもう書いてある（届けばゲームに出る）。
+- 今は仮の写真：どの ID も `journeys/golden_triangle/content/cities/<都市>/photos/sns/<ID>.webp` に、無地の紙に「仮の写真」と ID を書いた絵（1344×896、WebP）を置き、投稿はもう書いてある（届けばゲームに出る）。
 - 届いたら：WebP（品質80）にして、同じ名前のファイルに差し替える。札は変えない。
 - 依頼書に書かなかったこと：場面にない後日談は、書いた人の作り（例：ラームキシャンの柱の置き物、ミーナの押し花、ガウラの缶の貯金、サリームの絵が早く売れたこと）。どの写真も、写っている人の見た目は [album-photos/00_characters.txt](../album-photos/00_characters.txt) の英文に合わせる。
 
@@ -223,7 +223,7 @@ SNS（[SNS_PLAN.md](../../../../authoring/SNS_PLAN.md)）の、出会った人�
 
 - 2026-11-29 に、[Krea 2 の手引き](../../../../authoring/KREA2_PHOTO_GUIDE.md)に合わせて SNS-01〜27 の prompt を書き直した。前の版は手引きより前の書き方で、画風の文に光の語を混ぜ、人物の外見文（00_characters.txt の en）を縮めていた（手引きの1章の、09 で画風が変わった原因と同じ）。今は、画風の文は手引き5.1の4つのどれかのまま、その直後に写真の文、外見文は en のまま（手に持つ物の句だけ外す）。ID・題・ファイル名・投稿・場面の行は変えていない。同じ日に「その後」の9枚（SNS-28〜36）を足した。★（種4つ）は6件。
 - 生成：手引きの3章のとおり（1344×896、3:2）。filename_prefix は各項目のファイル名（例 `gt_sns_nidhi_bus`）。2026-11-29 のユーザー判断で、試作を待たずに、アルバムの作り直し（`album-photos/14_redo_all_krea2_<都市>.txt`）と一緒に回す。
-- 届いたら：上と同じく WebP（品質80）にして `journeys/golden_triangle/content/public/assets/sns/<ID>.webp` を差し替える。点検は手引きの9章（SNS だけの2つ：左上の顔アイコンと右下の場所の名前の角、撮った本人・ヒロイン・主人公の写り込み）。
+- 届いたら：上と同じく WebP（品質80）にして `journeys/golden_triangle/content/cities/<都市>/photos/sns/<ID>.webp` を差し替える。点検は手引きの9章（SNS だけの2つ：左上の顔アイコンと右下の場所の名前の角、撮った本人・ヒロイン・主人公の写り込み）。
 - 書いて決めたこと：SNS-35（ヴィシャールの秤）は、手引き6.4に合わせて数字を文に書かず「赤く光る数字の表示」とだけ書いた。23.0 と違う数字がはっきり読める絵は選ばない。SNS-26 のカムラは、元の依頼書のとおり茶色の革のサンダル（立ち絵と SNS-36 は黒いつっかけ）。SNS-10・17 は奥の人の顔が見どころでないので、顔の写る人がいない画風の文にした。
 
 ## 2026-11-27-sns-india-past.md（SNS の、出会った人の過去の投稿の写真）
@@ -231,7 +231,7 @@ SNS（[SNS_PLAN.md](../../../../authoring/SNS_PLAN.md)）の、出会った人�
 SNS の「過去の投稿」（二人に会う前の投稿。夜には届かず、会うと人物ページで読める。[SNS_PLAN.md](../../../../authoring/SNS_PLAN.md) の「過去の投稿」）に載せる写真208枚（デリー99・アーグラ58・ジャイプール51）。立ち絵のある67人全員が3枚以上（クイズの相手・常連の一部は4枚）。依頼書の各項目は「何の写真か・写すもの・写さないもの・視点・時間・光」までで、Krea 2 の英文は頼むときに足す。→ 2026-11-29 に書いた（下の「2026-11-29-sns-past-<都市>-krea2.txt」）。
 
 - 使う所：各項目の「投稿」の行の knot（`stories/posts/<都市>.ink` の「過去の投稿」の見出しの下）。
-- 今は仮の写真：どの ID も `journeys/golden_triangle/content/public/assets/sns/<ID>.webp` に仮の写真を置いた。届いたら WebP（品質80）にして、同じ名前のファイルに差し替える。札は変えない。つなぐのにコードの変更は要らない。
+- 今は仮の写真：どの ID も `journeys/golden_triangle/content/cities/<都市>/photos/sns/<ID>.webp` に仮の写真を置いた。届いたら WebP（品質80）にして、同じ名前のファイルに差し替える。札は変えない。つなぐのにコードの変更は要らない。
 - 書いた人の作り：場面にない前日譚・人間関係がある（例：花嫁の祖母が向かいの窓からガウラの日傘を見ている、ミーナの四十年前の集合写真の笑わない青年、ハミードの息子のドバイ行き）。場面の種明かしは書いていない。
 - 写っている人の見た目は [album-photos/00_characters.txt](../album-photos/00_characters.txt) の英文に合わせる（服だけ、ふだん着・制服など項目に書いたものに替える）。
 
@@ -246,7 +246,7 @@ SNS の「過去の投稿」（二人に会う前の投稿。夜には届かず�
 | `2026-11-29-sns-past-jaipur-krea2.txt` | 51 | SNS-P158〜P208 | 4 |
 
 - 生成：手引きの3章のとおり（1344×896、batch_size 2。★は 4）。filename_prefix は各項目のファイル名。2026-11-29 のユーザー判断で、試作を待たずに、アルバムの作り直しと一緒に回す。送るのは良いほうだけ（決めかねたものは両方）。
-- 届いたら：WebP（品質80）にして `journeys/golden_triangle/content/public/assets/sns/<ファイル名>.webp` の仮の写真と差し替える。札は変えない。点検は手引きの9章。
+- 届いたら：WebP（品質80）にして `journeys/golden_triangle/content/cities/<都市>/photos/sns/<ファイル名>.webp` の仮の写真と差し替える。札は変えない。点検は手引きの9章。
 - 書き方：画風の文は手引き5.1の4つのどれかのまま、その直後に `Framed like a casual everyday snapshot.`。顔の写る人は 00_characters.txt の en のまま（手に持つ物の句だけ外す。ふだん着・制服は `wearing` から後ろだけ替える）。後ろ姿・顔が枠の外・手だけの人は en を使わず、見える所だけを書いた。00_characters.txt にいない人（家族・客など）は、決め手の文に短く書いた。ヒロインと主人公は、どの写真にも写らない（二人に会う前の投稿のため）。
 - 昔の写真で年を替えた人（各項目の「注意」の行に書いた）：P058 若い頃のスレーシュ、P065 若い頃の香辛料の問屋（`deep wrinkles` も外した）、P104 四十年前のアンワル、P169 4歳のヴィシャール（`light stubble` も外した）。
 - 元の依頼書と変えた所：P060（サリーの色の並びと「右端が薄荷色」が合わないので、薄荷色を右端にした）、P142（写る人が4人なので、主な人物を3人にするため祖母を奥の木の根もとに置いた）、P005（打つ子を手前、三柱門と投げる2人を奥に置いた）、P058（青年を真ん中に置くため、前の列の左端にした）。
@@ -274,7 +274,7 @@ SNS の「過去の投稿」（二人に会う前の投稿。夜には届かず�
 2026-12-02 のユーザーの依頼「インド編のミニゲームの絵の部品を作成します。一枚絵に複数載せて作成したい」で書いた、ChatGPT（GPT Image）に貼るプロンプト1つ。今コード（SVG・CSS）で描いている物と、空いている物の絵の枠を、1枚に番号の順に並べて作り、届いたら1つずつ切り抜いて使う。
 
 - 最初は道具を聞かずに Krea 2 向けに20件に分けて書いてしまい（PR #538）、ユーザーの指摘（「誰が krea2 だと言いましたか」「並べたひとつのプロンプトって言ってるのに」）で、ChatGPT 向けの1つに書き直した。道具はユーザーが選んだ（ChatGPT）。日傘探しの部品（傘・店・売り手・子ども・客・牛・リキシャの48個）は、ユーザーの判断「日傘は取り除く」で外した。
-- 添える絵（依頼書には何の絵かだけを書いた）：品物の絵 `journeys/golden_triangle/content/public/assets/items/gt_delhi_rain_attar.webp`（画風の見本と小瓶）、`authoring/characters/quokka/reference.jpg`（主人公の手）、`journeys/golden_triangle/content/public/assets/characters/gt_sonia/neutral.webp`、`…/gt_harbans/neutral.webp`。画風は、品物の絵（ChatGPT で作った手描き風の絵）にそろえた。
+- 添える絵（依頼書には何の絵かだけを書いた）：品物の絵 `journeys/golden_triangle/content/cities/<都市>/photos/items/gt_delhi_rain_attar.webp`（画風の見本と小瓶）、`authoring/characters/quokka/reference.jpg`（主人公の手）、`journeys/golden_triangle/content/photos/characters/gt_sonia/neutral.webp`、`…/gt_harbans/neutral.webp`。画風は、品物の絵（ChatGPT で作った手描き風の絵）にそろえた。
 - 主人公の手は、クオッカの手（キャラメル色の毛の小さな手と、明るい灰色のパーカーの袖）で頼んだ。今のコードの手（猿の落とし物・鳩の役・花婿の行列）は人の肌の色で描いている。
 - 色：金・紺などの昔の色は使っていない（[デザインの決まり](../../../../docs/14_DESIGN_RULES.md)）。ランプは今のコードと同じ銀灰色の金属にした（枠の説明の「真鍮」は使わない）。小瓶は品物の絵に合わせた（コードは緑がかったガラス）。服・布の色は、今のコードの色にそろえた。
 - 左右で使う物（扉の板、拳、上げる手、煉瓦）と、熱い鉄板（色を変える）は1つだけ頼み、コードで反転・色替えする前提にした。
@@ -301,7 +301,7 @@ SNS の「過去の投稿」（二人に会う前の投稿。夜には届かず�
   - 背景（枠 `pitch`・`wall`・`stairs`・`kitchen`・`stall`・`lawn`・`bay`・`room`・`street`）。今は観光写真か `bg` で埋まっている。
   - 画面の印（輪・メーター・吹き出し・矢印・値段の紙・はんこ・ボタン）と、効果（土ぼこり・粉の舞い・行列の灯り・足あと）。
 - 届いたら：
-  - 1つずつ切り抜き（背景は透明のまま）、WebP にして `journeys/golden_triangle/content/public/assets/minigames/<ID>.webp` に置き、`presentation/own-artwork.json` に載せる（[発注マニュアルの7章](../../../../authoring/ORDERING_MANUAL.md#7-絵を受け取る)）。
+  - 1つずつ切り抜き（背景は透明のまま）、WebP にして `journeys/golden_triangle/content/cities/<都市>/photos/minigames/<ID>.webp` に置き、`presentation/own-artwork.json` に載せる（[発注マニュアルの7章](../../../../authoring/ORDERING_MANUAL.md#7-絵を受け取る)）。
   - 今ある枠に入る部品（コードの変更なし。`# minigame:` の行に足す）：
     - 猿 `art.monkey gt_mg_monkey_reach`（`gt_agra_akbar_tomb.ink` の269・365行）。突き出した手が絵の左から20%・上から50%、座る所が上から約83%に来るように余白を付けて切る（枠の縦横 100:120）。
     - ローティー `art.board gt_mg_roti_board art.pin gt_mg_roti_pin art.dough gt_mg_roti_dough`（`gt_delhi_bangla_sahib.ink` の68行）。板は円にぴったり正方形に、麺棒は横長（取っ手を入れて約15:1）に切る。生地は正方形にし、継ぎ目が目立てば直す。
@@ -325,14 +325,14 @@ SNS の「過去の投稿」（二人に会う前の投稿。夜には届かず�
 
 ### 1・2・5・6 ラージュー
 
-- 人物：`gt_raju`（ラージュー。名乗る前は `gt_jaipur_jaigarh_boy`「男の子」、同じ絵）。今の絵は1枚だけ（元の絵 `characters/gt_raju/neutral.png` 1024×1536・透明、配信は `journeys/golden_triangle/content/public/assets/characters/gt_raju/neutral.webp`。正面で、地図を両手で差し出して笑う姿）。新しい絵は同じ大きさ・同じ背の高さ（頭のてっぺん上から2%、足の裏が下の端）で頼んだので、入れ替えても背が変わらない。
+- 人物：`gt_raju`（ラージュー。名乗る前は `gt_jaipur_jaigarh_boy`「男の子」、同じ絵）。今の絵は1枚だけ（元の絵 `characters/gt_raju/neutral.png` 1024×1536・透明、配信は `journeys/golden_triangle/content/photos/characters/gt_raju/neutral.webp`。正面で、地図を両手で差し出して笑う姿）。新しい絵は同じ大きさ・同じ背の高さ（頭のてっぺん上から2%、足の裏が下の端）で頼んだので、入れ替えても背が変わらない。
 - ミニゲーム「地図の値段」（`raju_haggle`。`journeys/golden_triangle/content/stories/places/gt_jaipur_jaigarh_fort.ink:170` の `# minigame: raju_haggle auto fair_map bg gt_bg_jaipur_jaigarh_fort`）：
   - 背を向ける（1）：₹40で1回効いた後の、帰るふり（様子 `turn`、約1.1秒。吹き出し「……じゃあ、いいよ。ほかのお客さん、探すから」）と、へそを曲げて去るとき（「もういい！　地図は売らない！」）。
   - 振り返る（2）：帰るふりの途中で振り返る所（様子 `peek`、約1.5秒。吹き出し「（ちらっ）」、彼女の「ふふっ、ちらちら見てる」）。ここで「じっと見る」と見抜いて₹30。
   - 胸を張る（5）：様子 `boast`・`back`（「全部、手描きだよ！」など）。目が泳ぐ（6）：様子 `wobble`（「……はあ」「（地図の端を、くるくる）」など）。
   - 今は、正面の立ち絵を左右に反転して背を向けたことにしている（`src/minigames/raju_haggle/skin.css` の `[data-look="turn"]`・`[data-look="peek"]`・`mg-raju-haggle-off`）。地図を差し出して笑う絵のまま「ほかのお客さん、探すから」と言うので、ちぐはぐに見える。
 - コードの作業（要る）：皮の絵の枠は今、気分ごとの3つ（`src/minigames/raju_haggle/definition.ts` の `artSlots`：`raju_glad`・`raju_unsure`・`raju_sulky`。どれもまだ絵がない）で、`Skin.tsx` は気分で絵を選ぶ（`moodOf` → `art[raju_${mood}]`）。様子ごとの枠（例 `raju_back`・`raju_peek`、任意で `raju_boast`・`raju_wobble`）を足し、様子の絵があればそれを、なければ今までどおり気分の絵、立ち絵の順に出す。様子の絵には `skin.css` の左右の反転（`scale(-…)`）をかけない。絵の向き：1・2は、画面で見えるとおり絵の左の奥へ歩き出す形で頼んだ（今の反転と同じ向き）。
-- 届いたら：`journeys/golden_triangle/content/public/assets/minigames/<絵のID>.webp`（PNG も可）に置き、`presentation/own-artwork.json` に載せ、170行の札に `art.raju_back <絵のID> art.raju_peek <絵のID>` を足す（docs/13 の 2.12）。
+- 届いたら：`journeys/golden_triangle/content/cities/<都市>/photos/minigames/<絵のID>.webp`（PNG も可）に置き、`presentation/own-artwork.json` に載せ、170行の札に `art.raju_back <絵のID> art.raju_peek <絵のID>` を足す（docs/13 の 2.12）。
 - デートの場面（`gt_jaipur_date_jaigarh_fort`）でも合う行：
   - 振り返る（2）：地図を買わなかった道の201行「……ふん。ぼくの地図、すごいのに」・203行「じゃあ、見習い期間ってことで、ついてきていいよ。地図は見せないけど」、案内してもらう道の89行「三つ目の印は……最後の印が、いちばん大事だから」。
   - 背を向ける（1）：205行の地の文「ラージューは地図を胸に抱えたまま、先に立って歩き出した。」（地の文では立ち絵は変わらないので、その前の203行で絵を替える）。
@@ -347,7 +347,7 @@ SNS の「過去の投稿」（二人に会う前の投稿。夜には届かず�
 ### 3 カムラ（花婿の行列で踊る）
 
 - ミニゲーム「花婿の行列で踊る」（`baraat_dance`。`journeys/golden_triangle/content/stories/places/gt_jaipur_hawa_mahal.ink:426` の `# minigame: baraat_dance auto off_beat_together bg gt_bg_jaipur_baraat_night`）の絵の枠 `kamla`（`src/minigames/baraat_dance/definition.ts`「桃色のサリーで腕を上げて踊るカムラの全身」）にそのまま入る。コードの変更は要らない。今は枠が空なので、その行で向かいに立つ人の立ち絵（410・412行で話したカムラなら、デリーの緑のサリーと臙脂のショールで、豆をのせた手を差し出す姿）が太鼓に合わせて揺れている（`BattleScreen.tsx` の `ChoicePoint` の `cast.person`）。
-- 届いたら：`public/assets/minigames/gt_mg_baraat_kamla.webp` に置き、`presentation/own-artwork.json` に載せ、426行の札に `art.kamla gt_mg_baraat_kamla` を足す。場の踊り手の枠は縦横 2:3 で、足もとを下の真ん中に合わせて縮めて入る（`src/minigames/baraat_dance/skin.css`）。
+- 届いたら：`cities/jaipur/photos/minigames/gt_mg_baraat_kamla.webp` に置き、`presentation/own-artwork.json` に載せ、426行の札に `art.kamla gt_mg_baraat_kamla` を足す。場の踊り手の枠は縦横 2:3 で、足もとを下の真ん中に合わせて縮めて入る（`src/minigames/baraat_dance/skin.css`）。
 - 2026-11-13にまとめたミニゲームの絵の依頼（23枚。リポジトリにはない）の22番「踊るカムラ」と同じ絵・同じファイル名。今回は、立ち絵にも使えるように、大きさを立ち絵と同じ 1024×1536 にした。同じ依頼の20・21・23番（行列の通り、太鼓打ち、踊るヒロイン）は、この依頼書に入れていない。
 - 立ち絵としても使うなら（任意）：ジャイプールのフィナーレ（`gt_jaipur_finale_battle`）では、212行の地の文「輪の真ん中で、鮮やかな桃色のサリーが跳ねた」の次の、214行の最初の台詞から、カムラが相手として立つ。今はデリーの服の立ち絵。バトルは相手の行の表情を絵に渡すので、`characters.json` の `gt_kamla` の `variants` に表情の差分として登録し（例 `{ "emotion": "happy", "imagePath": "assets/characters/gt_kamla/dance.webp" }`）、踊る行（214行「そこの二人！……」、219行「踊るわよ。孫の行列だもの……」、433行「なによ。やればできるじゃない」）に `# emotion: happy` を書けば、コードなしで出せる。今、カムラの台詞にはどの表情の札も付いていないので、ほかの場面には出ない。ただし表情の ID を衣装の代わりに使うことになる。きれいにするなら、場面ごとの衣装（`costume`）を人物にも効かせるコードの作業。→ 2026-12-03 に、場面ごとの衣装で、踊らない桃色のサリーの立ち絵（`jaipur.webp`）をフィナーレに出した（下の「カムラのジャイプールの立ち絵」の記録）。
 - 気づいたこと：ジャイプールのエピローグ（`gt_jaipur_hotel_hub.ink:60`「降りてきたのは、桃色のサリーのカムラだった。」）とフィナーレでも、カムラはデリーの服の立ち絵で出る。ジャイプールの服の立ち絵（踊らない姿）は、今回は頼んでいない。→ 2026-12-02 に頼んで入れ、エピローグ（12-02）とフィナーレ（12-03）につないだ。
@@ -357,7 +357,7 @@ SNS の「過去の投稿」（二人に会う前の投稿。夜には届かず�
 - 使う所：ジャイプールの「待って」の後の、彼女からの返事のデート `gt_jaipur_date_answer`（`journeys/golden_triangle/content/stories/places/gt_jaipur_hotel_hub_dates.ink:273`、題「夜のせいにしない返事」）の「はい」の道（`= yes`、305〜336行）。3つの屋上の告白の「はい」には絵がある（デリー `gt_album_d69`：`gt_delhi_hotel_hub_dates.ink:49`、アーグラ `gt_album_a59`：`gt_agra_hotel_hub_dates.ink:57`、ジャイプール `gt_album_j43`：`gt_jaipur_hotel_hub_dates.ink:51`）が、この返事の「はい」にはない（11-15の「おすすめ」A7(2)）。デリーの屋上の告白は 2026-11-20 に外したので（#199）、`gt_album_d69` は使わなくなり、2026-11-23 に絵のファイルも消した。
 - 絵にした瞬間：312行「昼間に、牛の横で言ってるんだからね。もう、夜のせいにはできないよ」と、313〜314行の地の文「すぐ後ろを、さっきの牛が通っていった。彼女は笑いそうになるのをこらえて、こちらを見たままでいた。」。選択の前なので、3つの選択のどれを選んでも読む。
 - 札（案。台本はまだ変えていない）：314行の地の文に `# photo: gt_album_j59 # photo_caption: 昼間に、牛の横で`。
-- 届いたら：`journeys/golden_triangle/content/public/assets/album/gt_album_j59.webp`（WebP がおすすめ。登録・出典は要らない）。ID の数字は、2026-11-11の「絵にしたい場面の一覧」（J-01〜J-58）の続き。
+- 届いたら：`journeys/golden_triangle/content/cities/<都市>/photos/album/gt_album_j59.webp`（WebP がおすすめ。登録・出典は要らない）。ID の数字は、2026-11-11の「絵にしたい場面の一覧」（J-01〜J-58）の続き。
 - 大きさ：アルバム・写真の札・あらすじ・エンドロールの枠は、どれも 3:2（`aspect-ratio: 3 / 2`、`object-fit: cover`）。今のアルバムの25枚は 1600×900（16:9）で、枠では左右が少し切れる。新しい絵は制作ガイドのとおり 3:2（1536×1024）で頼んだ。
 - 彼女の見た目は、昼のジャイプールのアルバムの絵（`gt_album_j22`・`gt_album_j57` ほか）に合わせた：灰色の帽子、白いワンピース、黒いウエストバッグ。メヘンディは、ジャル・マハルのデートを遊んだときだけなので描かない。表情は、312行の札（`teasing`・`blush`）と、[キャラクターバイブル](../../../../docs/09_HEROINE_CHARACTER_BIBLE.md)の「照れたときは……思いきって相手を見つめ返したりする」「軽くからかうときは目を細め、笑いをこらえ」から。
 
@@ -368,7 +368,7 @@ SNS の「過去の投稿」（二人に会う前の投稿。夜には届かず�
 - 頼んだ人物：ゴーヴィンド（白い口ひげ・電話2台・帳面）、ラフィーク（金糸の刺繍の布と針）、スミトラー（藍で青い指先・木の版）、ルクサーナ（藍色のサリー・肩で留めたショール・首の札）、パドマとスンダル（チェンナイの夫婦。白髪）、ヴィノードの母（小柄・レモンと青唐辛子の糸。SNS の `gt_sns_vinod_lemons` と同じ「レモン1つと青唐辛子7本、黒い糸」）、隣の列の女の子（くじゃくのムドラー）、入国審査官（パスポートとスタンプ。服は実際の制服を写さず、ふつうの水色のシャツにした）。
 - 頼んでいない人物：「電話の声」（姿が出ない）と「子どもたち」（40人ほどの群れで、1人の立ち絵にならない。同じ場面の `gt_delhi_red_fort_classmate` には絵がある）。
 - パドマの足もとは古い茶色のサンダルにした（赤いサンダルは、シークリーで夫が買う場面の見どころなので、最初から履かせない）。スンダルの靴の箱も持たせていない。
-- 届いたら：背景を抜いて 1024×1536 の透明な PNG を `characters/<人物ID>/neutral.png` に、配信する WebP を `journeys/golden_triangle/content/public/assets/characters/<人物ID>/neutral.webp` に置き、`presentation/characters.json` に登録、`presentation/own-artwork.json` に載せ、`progression/story.json` の `people` に `characterId` を足す（[発注マニュアルの7](../../../../authoring/ORDERING_MANUAL.md)）。外見の英文は、立ち絵を見てから `album-photos/00_characters.txt` に足す。
+- 届いたら：背景を抜いて 1024×1536 の透明な PNG を `characters/<人物ID>/neutral.png` に、配信する WebP を `journeys/golden_triangle/content/photos/characters/<人物ID>/neutral.webp` に置き、`presentation/characters.json` に登録、`presentation/own-artwork.json` に載せ、`progression/story.json` の `people` に `characterId` を足す（[発注マニュアルの7](../../../../authoring/ORDERING_MANUAL.md)）。外見の英文は、立ち絵を見てから `album-photos/00_characters.txt` に足す。
 - 2026-12-02 に、ゴーヴィンドとラフィークの2枚が届いた（1024×1536、白い背景）。どちらもプロンプトどおりで、作り直しは要らない。背景は rembg（`isnet-general-use`、アルファマッティングあり）で抜き、元の PNG を `characters/gt_govind/neutral.png`・`characters/gt_rafiq/neutral.png` に置いた。`images:optimize` で WebP にし、`characters.json` に登録した（`figureScale` はゴーヴィンド 1.02、ラフィーク 1.04。ほかの大人の男性に合わせた）。あわせて `own-artwork.json` に載せ、`people` に `characterId` を足した。残りの7人はまだ届いていない。
 - 同じ日に、スミトラーの1枚が届いた。同じやり方で入れた（`figureScale` 0.97。スシュマ・ナスリーンと同じ）。藍色は指先だけでなく指と手のひら全体に付いている（台本は「指先が、爪の際まで青かった」）。目立つほどの違いではないので、このまま使う。残りは6人。
 - 同じ日に、ルクサーナとパドマの2枚が届いた。同じやり方で入れた（`figureScale` はルクサーナ 0.97、パドマ 0.94。ヴィムラー・シャーストリーなど年上の女性に合わせた）。ルクサーナの額に小さな赤いビンディが付き、サンダルが黒でなく茶色になった（プロンプトにない・違う所）。パドマのダイヤの鼻ピアスは見えない。どれも小さいので、このまま使う。残りは4人。
@@ -380,6 +380,6 @@ SNS の「過去の投稿」（二人に会う前の投稿。夜には届かず�
 
 ジャイプールのエピローグ（`gt_jaipur_hotel_hub.ink` の `gt_jaipur_epilogue`、`# person: gt_kamla`）で、地の文は「桃色のサリーのカムラ」なのに、立ち絵はデリーの緑のサリーのまま（2026-11-16 の記録の「気づいたこと」）。その分の、ChatGPT に今の立ち絵を添えて貼るプロンプト。最初は Krea 2 向けに書いたが（PR #558）、ユーザーの「ChatGPT で作ります」で書き直し、Krea 2 のファイルは消した。外見は `album-photos/00_characters.txt` の `gt_kamla` の服の所だけを、アルバム J-133・J-135 の「鮮やかな桃色のサリー」と、行列の夜に踊るカムラの依頼（2026-11-16 の3番）の金の縁・同じ桃色の半袖のブラウス・頭をおおわない形に替えた。えんじ色のショールは、桃色を見せるために外した。しぐさは、値切ってオートリキシャで乗りつけた朝の得意げな顔と、六行目を書き足す黒い油性ペン。背景は透明を頼まず、無地の白にして、こちらで抜く。
 
-- 2026-12-02 に届いた（1024×1536、白い背景）。プロンプトどおりで、顔・髪・背の高さも今の立ち絵とそろう。背景は rembg（`isnet-general-use`、アルファマッティングあり）で抜き、濃い色の上で腕と体の間・裾を確かめた（白い背景は残っていない）。元の PNG を `characters/gt_kamla/jaipur.png` に置き、`images:optimize` で `journeys/golden_triangle/content/public/assets/characters/gt_kamla/jaipur.webp` を作り、`own-artwork.json` に載せた。
+- 2026-12-02 に届いた（1024×1536、白い背景）。プロンプトどおりで、顔・髪・背の高さも今の立ち絵とそろう。背景は rembg（`isnet-general-use`、アルファマッティングあり）で抜き、濃い色の上で腕と体の間・裾を確かめた（白い背景は残っていない）。元の PNG を `characters/gt_kamla/jaipur.png` に置き、`images:optimize` で `journeys/golden_triangle/content/photos/characters/gt_kamla/jaipur.webp` を作り、`own-artwork.json` に載せた。
 - エピローグへのつなぎ方：表情の差分にする道は、表情の札がカムラの台詞の行にしか効かず、地の文の行で緑のサリーに戻るので使わなかった。代わりに、ヒロインでない人物も場面で服を替えられるようにした（`characters.json` の人物の `sceneCostumes`。[制作の手引きの「配置・衣装・表情の指定」](../../../../authoring/CONTENT_GUIDE.md#配置衣装表情の指定)）。`gt_kamla` は `variants` に衣装 `jaipur_wedding` の絵を、`sceneCostumes` に `gt_jaipur_finale`（ジャイプールのエピローグの場面のエピソードID）を書いた。デリー・アーグラの場面は今までの緑のサリーのまま。
 - 2026-12-03：ジャイプールのフィナーレのクイズ（`gt_jaipur_finale_battle`）にもつないだ。どの画面でも、場面の服が向かいの人の絵に効くようにし（`src/components/scene-dress.tsx`）、`sceneCostumes` に `gt_jaipur_finale_battle` を足した。カムラは最初の `# leave: enemy` で下がっていて、「桃色のサリーが跳ねた」の次の台詞で初めて、桃色のサリーで出る。ミニゲーム「花婿の行列で踊る」の場の絵の枠が空の間は、そこで揺れる向かいの人の立ち絵も桃色のサリーになる。

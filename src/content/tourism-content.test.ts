@@ -111,7 +111,7 @@ describe("tourism content contract", () => {
     await changeEntry("assets", assetId, (asset) => {
       asset.path = "assets/tourism/missing.webp";
     });
-    await expect(buildContent(fixture, false)).rejects.toThrow("Missing public file: assets/tourism/missing.webp (searched public/ and journeys/milano/content/public/)");
+    await expect(buildContent(fixture, false)).rejects.toThrow("Missing public file: assets/tourism/missing.webp（journeys/milano/content/photos/tourism/missing.webp、その都市だけの写真なら journeys/milano/content/cities/<都市>/photos/tourism/missing.webp に置いてください）");
     await changeEntry("assets", assetId, () => {});
     await replaceFixtureFile(
       resolvePublicFile(fixture, catalogData.assets.find((asset) => asset.id === assetId)!.path),

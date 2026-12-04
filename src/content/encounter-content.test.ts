@@ -17,7 +17,7 @@ describe("encounter build integration", () => {
     await changeCatalogEntry(fixture, "encounters/catalog.json", "items", "blue_pick", (item) => {
       item.iconPath = "assets/items/missing.svg";
     });
-    await expect(buildContent(fixture, false)).rejects.toThrow("encounter item blue_pick: Missing public file: assets/items/missing.svg (searched public/ and journeys/milano/content/public/)");
+    await expect(buildContent(fixture, false)).rejects.toThrow("encounter item blue_pick: Missing public file: assets/items/missing.svg（journeys/milano/content/photos/items/missing.svg、その都市だけの写真なら journeys/milano/content/cities/<都市>/photos/items/missing.svg に置いてください）");
   }, 120000);
 
   it("rejects item queries in existing stories which do not receive inventory", async () => {

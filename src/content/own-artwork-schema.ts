@@ -6,10 +6,10 @@ import { japaneseText } from "./schemas";
 // that have no third-party credit. The credits list leaves them out, and
 // content:build checks that every served image is either a credited tourism
 // image (tourism/catalog.json `assets`) or listed here, one exact file at a
-// time (scripts/image-rights.ts). Each layer lists the files of its own
-// public/ folder: content/presentation/own-artwork.json those of the root
-// public/, journeys/<journeyId>/content/presentation/own-artwork.json those
-// of that journey's public/.
+// time (scripts/image-rights.ts). Each layer lists the files it serves:
+// content/presentation/own-artwork.json those of the root public/, the
+// presentation/own-artwork.json of a journey's journey.data.json those of
+// that journey's photos folders (docs/16 stage 4c-4).
 
 /** File extensions content:build treats as images, in any letter case (served files with another extension are not checked). */
 export const IMAGE_EXTENSIONS: readonly string[] = [".png", ".webp", ".jpg", ".jpeg", ".svg", ".gif", ".avif", ".ico"];

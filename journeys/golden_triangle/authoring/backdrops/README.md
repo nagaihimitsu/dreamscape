@@ -1,6 +1,6 @@
 # 街歩きの背景（インド編）
 
-`*-free-time.jpg` は、作者が描いた街歩きの背景の元の絵です（配信しません）。配信するのは `journeys/golden_triangle/content/public/assets/backdrops/` の WebP です（[技術設計](../../../../docs/02_TECH_ARCHITECTURE.md) の「街歩きの背景」）。
+`*-free-time.jpg` は、作者が描いた街歩きの背景の元の絵です（配信しません）。配信するのは `journeys/golden_triangle/content/cities/<都市>/photos/backdrops/` の WebP です（[技術設計](../../../../docs/02_TECH_ARCHITECTURE.md) の「街歩きの背景」）。
 
 ## デリーの動く背景（2026-11-25）
 
@@ -17,7 +17,7 @@
    - カメラは止まって見えて、20秒で上へ約12px・0.4%寄っていた。上の55%（建物と空）の特徴点で、コマごとのずれを打ち消す。
    - 元の動画は10.1秒目（242→243コマ）で絵が少し跳ぶ（2本をつないだ所らしい）。`--avoid 242` で、そこをまたがない区間を選ぶ。
    - 選ばれた区間：10.33秒から7.5秒。終わりの1秒を、始まりの直前の1秒に溶かして重ねる。
-3. できた MP4 と WebP を `public/assets/backdrops/` に置き、`cities/delhi.json` の `backdropVideoPath` と `backdropImagePath` に書く。
+3. できた MP4 を `public/assets/backdrops/` に、WebP をその都市の `cities/<都市>/photos/backdrops/` に置き、`cities/delhi.json` の `backdropVideoPath` と `backdropImagePath` に書く。
 
 ### 分かっていること
 - 重ねている1秒の間（輪の6.5〜7.5秒）、動いている人とリキシャが半透明で二重に見える。建物・木・空はつながる。直すなら、H3 で最後のコマも最初の絵に指定して作るか、手前の人と車をほとんど動かさない指示で作り直す。

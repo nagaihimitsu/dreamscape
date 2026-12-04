@@ -1,6 +1,6 @@
 import { snsImageIdOf } from "../src/content/sns";
 import path from "node:path";
-import { CATALOG_RULES, classifyContentFile, JOURNEY_SCENARIO_FILE, type FieldTable, type MergedKind } from "./content-layout";
+import { CATALOG_RULES, classifyContentFile, JOURNEY_SCENARIO_FILE, PHOTO_FOLDERS_EN, type FieldTable, type MergedKind } from "./content-layout";
 import { localIssuePath } from "./catalog-merge";
 import { albumTagsOf } from "./album-images";
 import { miniGameArtIdsNamed } from "./minigame-art";
@@ -106,8 +106,8 @@ export function unusedTransportModes(sources: ContentSources): ContentWarning[] 
 
 /**
  * Files of a journey folder that content:build neither reads nor serves:
- * anything but `.json`/`.ink` data and `public/assets/` (notes `*.md` are fine).
- * They are probably misplaced (e.g. an image outside public/assets/).
+ * anything but `.json`/`.ink` data, the images of the photos folders and `public/assets/` (notes `*.md` are fine).
+ * They are probably misplaced (e.g. an image outside the photos folders).
  */
 export function unknownJourneyFiles(sources: ContentSources): ContentWarning[] {
   const journeys = new Set(sources.manifests.map((manifest) => manifest.id));
@@ -115,7 +115,8 @@ export function unknownJourneyFiles(sources: ContentSources): ContentWarning[] {
     const { journey, relative } = journeyFileOf(sources.tree, treePath) ?? {};
     if (!journey || !journeys.has(journey) || !relative || relative.endsWith(".md") || classifyContentFile(relative, "journey").type !== "other") return [];
     return [{ kind: "unknown-file", message: `Unknown file in a journey folder: ${treePath} (content:build reads only .json and .ink files ` +
-      `and serves public/assets/; keep notes as .md, images in public/assets/, other material in journeys/${journey}/authoring/)` }];
+      `and serves the photos folders and public/assets/; keep notes as .md, images in ${PHOTO_FOLDERS_EN}, sounds and videos in public/assets/, ` +
+      `other material in journeys/${journey}/authoring/)` }];
   });
 }
 
@@ -128,8 +129,8 @@ export function unknownJourneyFiles(sources: ContentSources): ContentWarning[] {
  * file inside the moving standing picture's folders a pose's `avatar` and
  * `avatarFace` name in presentation/characters.json, which the game reads by
  * the folder; the mini-game pictures a `# minigame:` tag's `art.<slot>` names) nor the
- * game's code (CODE_IMAGE_FILES) refers to: every file of a
- * journey's public/ folder and of the root public/assets/. The rest of the
+ * game's code (CODE_IMAGE_FILES) refers to: every file served at assets/ (a
+ * journey's photos folders and public/assets/, the root public/assets/). The rest of the
  * root public/ (browser icons, the web app manifest) is linked from
  * index.html.
  */
@@ -165,10 +166,8 @@ export function unusedPublicFiles(sources: ContentSources): ContentWarning[] {
   const named = (assetPath: string) => namedAlbumIds.has(albumImageIdOf(assetPath) ?? "") || namedMiniGameArtIds.has(miniGameArtIdOf(assetPath) ?? "") || namedSnsIds.has(albumImageIdOf(assetPath) ?? snsImageIdOf(assetPath) ?? "") || namedVoiceIds.has(voiceIdOf(assetPath) ?? "") ||
     registeredSoundIds.has(soundIdOf(assetPath) ?? "") || registeredTrackIds.has(trackIdOf(assetPath) ?? "") ||
     registeredAmbienceIds.has(ambienceIdOf(assetPath) ?? "") || avatarFolders.some((folder) => assetPath.startsWith(folder));
-  const checked = [path.join(sources.root, "public", "assets"), ...sources.layers.filter((layer) => layer.type === "journey")
-    .map((layer) => path.join(layer.directory, "public"))].map((directory) => directory + path.sep);
   return [...sources.publicFiles].flatMap(([assetPath, file]): ContentWarning[] =>
-    used.has(assetPath) || named(assetPath) || !checked.some((directory) => file.startsWith(directory)) ? []
+    used.has(assetPath) || named(assetPath) || !assetPath.startsWith("assets/") ? []
       : [{ kind: "unused-public-file", message: `Unused public file: ${displayPath(sources.root, file)} (neither content nor the game's code ` +
         `refers to ${assetPath}; it would be published without being used)` }]);
 }

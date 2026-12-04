@@ -21,6 +21,12 @@ import {
   JOURNEY_AUTHORING_DIRECTORY,
   JOURNEY_CATALOG_KIND,
   JOURNEY_SCENARIO_FILE,
+  CITIES_DIRECTORY,
+  isImageFile,
+  PHOTO_FOLDERS_EN,
+  PHOTO_FOLDERS_JA,
+  PHOTOS_DIRECTORY,
+  photoServedPath,
   scenarioStoryId,
   JOURNEY_CONTENT_DIRECTORY,
   journeyContentPath,
@@ -138,9 +144,10 @@ export type ContentSources = {
   englishFiles?: EnglishSource[];
   /** The journeys' data files, in the order their parts of a catalog join (layer, then the journey's before its cities' in manifest order). */
   dataFiles: DataFileSource[];
-  /** Static file roots served by the game: root `public/`, then each journey's `public/` that has files. */
-  publicRoots: string[];
-  /** Every served file: URL path (posix, e.g. `assets/items/item.svg`) → its file, in root order. */
+  /**
+   * Every served file: URL path (posix, e.g. `assets/items/item.svg`) → its file. The root `public/`'s first, then each
+   * journey's (its `public/` and its photos folders, docs/16 stage 4c-4), in layer order; a layer's in the order of their paths.
+   */
   publicFiles: ReadonlyMap<string, string>;
   /** What was read; selectJourneys assembles a part of it again. */
   tree: ContentTree;
@@ -195,10 +202,10 @@ export function journeyFileOf(tree: Pick<ContentTree, "extraJourneyFolders">, tr
   return undefined;
 }
 
-/** Data files are read; images (a journey's `public/`) and notes are only listed. `relative` is the path inside its journey folder. */
+/** Data files are read; a journey's served files (its `public/`, its photos) and notes are only listed. `relative` is the path inside its journey folder. */
 function isDataFile(treePath: string, journey: { relative: string } | undefined): boolean {
   if (!treePath.endsWith(".json") && !treePath.endsWith(".ink")) return false;
-  return !journey || !journey.relative.startsWith(PUBLIC_PREFIX);
+  return !journey || (!journey.relative.startsWith(PUBLIC_PREFIX) && photoServedPath(journey.relative) === undefined);
 }
 
 /**
@@ -456,11 +463,20 @@ export function contentSourcesFromTree(tree: ContentTree): ContentSources {
   const postFiles: PostsSource[] = [];
   const storyFileById = new Map<string, string>();
   const englishFiles: EnglishSource[] = [];
+  // Each journey's served files (its public/ and its photos folders) as served path → file.
+  const servedByLayer = new Map<string, [string, string][]>();
   for (const item of files) {
     const type = classifyContentFile(item.relative, item.layer.type);
     if (type.type === "unknown") {
       const hint = item.layer.type === "core" && item.relative === JOURNEY_CATALOG_KIND
         ? " (journeys are registered by journeys/<journeyId>/content/manifest.json)"
+        // An image has one place: the photos folders (docs/16 stage 4c-4); they hold images only.
+        : item.layer.type === "journey" && photoServedPath(item.relative) !== undefined
+          ? `（photos/ には画像だけを置きます。音・声・動画は public/assets/ に置いてください。Only images go in a photos folder）`
+          : item.layer.type === "journey" && item.relative.startsWith("public/assets/") && isImageFile(item.relative)
+            ? `（旅行編の画像は ${PHOTO_FOLDERS_JA} に置きます（docs/16_SCENARIO_FORMAT.md の段階4c-4）。` +
+              `public/${item.relative.slice(PUBLIC_PREFIX.length)} なら ${PHOTOS_DIRECTORY}/${item.relative.slice("public/assets/".length)} に。` +
+              `サイトのアドレスは同じです。A journey's images go in ${PHOTO_FOLDERS_EN}）`
         // A story of one scene in its own file (stories/<folder>/<name>.ink) was removed in docs/16 stage 4c-5.
         : item.layer.type === "journey" && item.relative.startsWith("stories/") && item.relative.endsWith(".ink")
           ? `（1つの場面だけのファイル（stories/<種類>/<名前>.ink）の形は、docs/16_SCENARIO_FORMAT.md の段階4c-5 でなくなりました。` +
@@ -468,7 +484,10 @@ export function contentSourcesFromTree(tree: ContentTree): ContentSources {
           : item.layer.type === "journey" ? `（旅行編のファイルの置き場は docs/16_SCENARIO_FORMAT.md の「フォルダ」。Not a file of a journey's layout）` : "";
       throw new Error(`Unknown content file: ${item.file}${hint}`);
     }
-    if (type.type === "catalog") catalogFiles.set(type.kind, [...(catalogFiles.get(type.kind) ?? []), item]);
+    if (type.type === "public" || type.type === "photo")
+      servedByLayer.set(item.layer.id, [...(servedByLayer.get(item.layer.id) ?? []),
+        [type.type === "photo" ? type.servedPath : item.relative.slice(PUBLIC_PREFIX.length), item.file]]);
+    else if (type.type === "catalog") catalogFiles.set(type.kind, [...(catalogFiles.get(type.kind) ?? []), item]);
     else if (type.type === "data") dataFiles.push(readDataFile(item, type.cityId));
     else if (type.type === "english") englishFiles.push({ file: item.file, layer: item.layer.id, source: type.source, data: parseJson(item.file, bytesOf(item)) });
     else if (type.type === "posts") postFiles.push({ cityId: type.cityId, file: item.file, layer: item.layer.id, source: bytesOf(item).toString("utf8") });
@@ -563,28 +582,18 @@ export function contentSourcesFromTree(tree: ContentTree): ContentSources {
   const quizId = (item: QuizSource) => isObject(item.data) && typeof item.data.id === "string" ? item.data.id : "";
   quizFiles.sort(byId(quizId, (item) => item.layer));
 
-  const publicDirectories = [path.join(root, "public"), ...layers
-    .filter((layer) => layer.type === "journey")
-    .map((layer) => path.join(layer.directory, "public"))];
+  // The served files: the root public/'s, then each journey's, a layer's in the order of their served paths.
+  const rootServed = [...tree.files.keys()].filter((treePath) => treePath.startsWith(PUBLIC_PREFIX))
+    .map((treePath): [string, string] => [treePath.slice(PUBLIC_PREFIX.length), path.join(root, treePath)]);
   const publicFiles = new Map<string, string>();
-  const servedRoots = new Set<string>([publicDirectories[0]]);
-  for (const directory of publicDirectories) {
-    const prefix = `${toPosix(path.relative(root, directory))}/`;
-    const served = [...tree.files.keys()].filter((treePath) => treePath.startsWith(prefix)).sort();
-    for (const treePath of served) {
-      const relative = treePath.slice(prefix.length);
-      const file = path.join(root, treePath);
-      const previous = publicFiles.get(relative);
-      if (previous) throw duplicatePublicFileError(root, relative, [previous, file]);
-      publicFiles.set(relative, file);
-      servedRoots.add(directory);
+  for (const served of [rootServed, ...layers.map((layer) => servedByLayer.get(layer.id) ?? [])])
+    for (const [assetPath, file] of served.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
+      const previous = publicFiles.get(assetPath);
+      if (previous) throw duplicatePublicFileError(root, assetPath, [previous, file]);
+      publicFiles.set(assetPath, file);
     }
-  }
 
-  return {
-    root, layers, manifests, catalogs, cities, storyFiles: stories, postFiles, quizFiles, knotFiles, tourFiles, englishFiles, dataFiles,
-    publicRoots: publicDirectories.filter((directory) => servedRoots.has(directory)), publicFiles, tree,
-  };
+  return { root, layers, manifests, catalogs, cities, storyFiles: stories, postFiles, quizFiles, knotFiles, tourFiles, englishFiles, dataFiles, publicFiles, tree };
 }
 
 /**
@@ -762,17 +771,38 @@ export function selectJourneys(sources: ContentSources, journeyIds: readonly str
   });
 }
 
-/** Two public folders serve the same URL path: the game would serve only one of them. */
+/** Two files are served at the same URL path (two public or photos folders): the game would serve only one of them. */
 export function duplicatePublicFileError(root: string, assetPath: string, files: readonly string[]): Error {
-  return new Error(`Public file ${assetPath} exists in more than one public folder: ${files.map((file) => displayPath(root, file)).join(" and ")}`);
+  return new Error(`同じアドレス ${assetPath} で出すファイルが2つあります：${files.map((file) => displayPath(root, file)).join(" と ")}。` +
+    `どちらかの名前か置き場を変えてください（Public file ${assetPath} is served by more than one file）。`);
 }
 
-/** Static file roots served by the game: root `public/`, then each journey layer's existing `public/`. */
-export function publicRoots(root: string, layers: readonly ContentLayer[] = contentLayers(root)): string[] {
-  return [path.join(root, "public"), ...layers
-    .filter((layer) => layer.type === "journey")
-    .map((layer) => path.join(layer.directory, "public"))
-    .filter((directory) => existsSync(directory))];
+/**
+ * A folder the game serves: its file `<directory>/<x>` at `<prefix><x>` (the root `public/` and a journey's `public/`:
+ * no prefix; a journey's photos folders, docs/16 stage 4c-4: `assets/`).
+ */
+export type ServedFolder = { directory: string; prefix: string };
+
+/**
+ * The folders the game serves, on disk: the root `public/`, then each journey layer's existing `public/`, `photos/` and
+ * `cities/<city>/photos/` (for the tools that look a file up on disk; content:build lists the served files: publicFiles).
+ */
+export function servedFolders(root: string, layers: readonly ContentLayer[] = contentLayers(root)): ServedFolder[] {
+  return [{ directory: path.join(root, "public"), prefix: "" }, ...layers.filter((layer) => layer.type === "journey").flatMap((layer) => {
+    const cities = path.join(layer.directory, CITIES_DIRECTORY);
+    const cityIds = existsSync(cities)
+      ? readdirSync(cities, { withFileTypes: true }).filter((entry) => entry.isDirectory() && !entry.name.startsWith(".")).map((entry) => entry.name).sort()
+      : [];
+    return [{ directory: path.join(layer.directory, "public"), prefix: "" },
+      ...[layer.directory, ...cityIds.map((cityId) => path.join(cities, cityId))]
+        .map((folder) => ({ directory: path.join(folder, PHOTOS_DIRECTORY), prefix: "assets/" }))]
+      .filter((folder) => existsSync(folder.directory));
+  })];
+}
+
+/** The journey layer that serves `file` (an absolute path from publicFiles: its `public/` or a photos folder); undefined for the root `public/`. */
+export function servingJourney(sources: Pick<ContentSources, "layers">, file: string): ContentLayer | undefined {
+  return sources.layers.find((layer) => layer.type === "journey" && file.startsWith(layer.directory + path.sep));
 }
 
 /**

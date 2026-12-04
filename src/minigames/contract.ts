@@ -105,7 +105,7 @@ export interface MiniGameJuice {
 
 /**
  * A picture of a skin that a use may take from its journey (`art.<slot> <imageId>`; 2026-11-13 user decision: 「背景はあった方が
- * 盛り上がる」): a file of the journey's public/assets/minigames/, listed in its own-artwork.json. Without it, the skin draws
+ * 盛り上がる」): a file of the journey's photos/minigames/ (or a city's), listed in its own-artwork.json. Without it, the skin draws
  * its CSS look. `backdrop`: a picture behind the field (any image type); `sprite`: a figure on the field (webp or png,
  * transparent around it).
  */

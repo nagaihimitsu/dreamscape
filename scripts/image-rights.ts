@@ -3,8 +3,8 @@ import { IMAGE_EXTENSIONS, ownArtworkCatalogSchema } from "../src/content/own-ar
 import type { TourismAsset } from "../src/content/tourism-schemas";
 import { albumFolderLayer } from "./album-images";
 import { snsFolderLayer } from "./sns-posts";
-import { JOURNEY_DATA_FILE } from "./content-layout";
-import { displayPath, parseCatalog, type ContentLayer, type ContentSources } from "./content-sources";
+import { isImageFile, JOURNEY_DATA_FILE, photoPlaceOf } from "./content-layout";
+import { displayPath, parseCatalog, servingJourney, type ContentLayer, type ContentSources } from "./content-sources";
 
 // Rights of the served images (docs/02 「画像の出典と自作の絵」): every image
 // the game serves is either a credited tourism image (tourism/catalog.json
@@ -12,7 +12,7 @@ import { displayPath, parseCatalog, type ContentLayer, type ContentSources } fro
 // for Dreamscape, listed one file at a time in its layer's
 // presentation/own-artwork.json (content/presentation/own-artwork.json, or the
 // `catalogs` of a journey's data file), which the credits list leaves out. The album
-// images (a journey's public/assets/album/, album-images.ts) are Dreamscape's
+// images (a journey's photos/album/, album-images.ts) are Dreamscape's
 // own artwork by their folder and need no list. A pure check of the loaded
 // sources (no file is read).
 
@@ -29,13 +29,11 @@ export function isImagePath(assetPath: string): boolean {
 }
 
 /**
- * The layer whose public/ folder serves `file` (an absolute path from
- * ContentSources.publicFiles): a journey layer for its own public/, the core
- * layer for the root public/.
+ * The layer that serves `file` (an absolute path from ContentSources.publicFiles): a journey layer for its own public/ and
+ * photos folders, the core layer for the root public/.
  */
 export function servingLayer(sources: Pick<ContentSources, "layers">, file: string): ContentLayer {
-  const journey = sources.layers.find((layer) => layer.type === "journey" && file.startsWith(path.join(layer.directory, "public") + path.sep));
-  return journey ?? sources.layers.find((layer) => layer.type === "core")!;
+  return servingJourney(sources, file) ?? sources.layers.find((layer) => layer.type === "core")!;
 }
 
 /** The layer that holds a content file (journey folders sit inside the core directory: the deepest match wins). */
@@ -74,12 +72,12 @@ export function ownArtworkByLayer(sources: Pick<ContentSources, "root" | "layers
  * problem; Japanese first, English after):
  * 1. a served image that is neither a tourism asset nor listed as own artwork
  *    by the layer that serves it (root public/ ↔ content/presentation/own-artwork.json,
- *    a journey's public/ ↔ the presentation/own-artwork.json of that journey's journey.data.json);
+ *    a journey's photos folders ↔ the presentation/own-artwork.json of that journey's journey.data.json);
  * 2. an image that is both;
  * 3. a listed own-artwork path that its layer does not serve (a stale line
  *    must not cover a later file of the same name);
  * 4. a path listed twice by one layer (ownArtworkByLayer);
- * 5. an album image (a file of a journey's public/assets/album/) that the
+ * 5. an album image (a file of a journey's photos/album/) that the
  *    tourism catalog credits: the album shows only Dreamscape's own artwork,
  *    which never needs a list line or a credit.
  * What a registered credit says (for example the same-licence sentence of a
@@ -101,15 +99,18 @@ export function checkImageRights(
   const listFile = (file: string) => catalogPlace(root, file, OWN_ARTWORK_KIND);
   const ownFile = (layer: ContentLayer) => layer.type === "core" ? show(path.join(layer.directory, OWN_ARTWORK_KIND))
     : listFile(path.join(layer.directory, JOURNEY_DATA_FILE));
-  const publicFolder = (layer: ContentLayer) => layer.type === "core" ? "public" : show(path.join(layer.directory, "public"));
+  // Where a layer serves a path from: the root public/, or a journey's photos folders (images) or public/ (docs/16 stage 4c-4).
+  const servedPlace = (layer: ContentLayer, assetPath: string) => layer.type === "core" ? `public/${assetPath}`
+    : isImageFile(assetPath) && assetPath.startsWith("assets/") ? `${show(layer.directory)}/${photoPlaceOf(assetPath)}（または cities/<都市>/${photoPlaceOf(assetPath)}）`
+      : `${show(layer.directory)}/public/${assetPath}`;
   const { byLayer: own, duplicates } = ownArtworkByLayer(sources);
   const credited = new Set(tourismAssets.map((asset) => path.posix.normalize(asset.path)));
   const errors: string[] = [...duplicates];
 
   for (const [assetPath, file] of sources.publicFiles) {
     if (!isImagePath(assetPath)) continue;
-    // The SNS's own pictures (a journey's public/assets/sns/; sns-posts.ts) are Dreamscape's own artwork too, as the album's.
-    if (albumFolderLayer(sources, file) || snsFolderLayer(sources, file)) {
+    // The SNS's own pictures (a journey's photos/sns/; sns-posts.ts) are Dreamscape's own artwork too, as the album's.
+    if (albumFolderLayer(sources, assetPath, file) || snsFolderLayer(sources, assetPath, file)) {
       if (credited.has(assetPath))
         errors.push(`アルバムの絵に出典は付けません：${show(file)} が tourism/catalog.json の assets に載っています。アルバムには Dreamscape のために作った絵だけを置き、` +
           `出典のある写真は assets/album/ の外に置いてください（Album image registered as a credited tourism image: ${assetPath}）。`);
@@ -123,7 +124,7 @@ export function checkImageRights(
     else if (!credited.has(assetPath) && !listedBy)
       errors.push(layer.type === "core"
         ? `出典のない画像：${show(file)}。共通の public/ には Dreamscape のために作った絵だけを置き、${ownFile(layer)} に登録してください。` +
-          `出典のある写真なら、旅行編の public/ に置いて tourism/catalog.json の assets に出典つきで登録します` +
+          `出典のある写真なら、旅行編の photos/ に置いて tourism/catalog.json の assets に出典つきで登録します` +
           `（Image without credit: ${assetPath} is not listed as own artwork）。`
         : `出典のない画像：${show(file)}。出典のある写真なら ${catalogPlace(root, path.join(layer.directory, JOURNEY_DATA_FILE), "tourism/catalog.json")} の assets に出典つきで登録し、` +
           `Dreamscape のために作った絵なら ${ownFile(layer)} に登録してください` +
@@ -134,7 +135,7 @@ export function checkImageRights(
     for (const [assetPath, listedBy] of own.get(layer.id) ?? []) {
       const file = sources.publicFiles.get(assetPath);
       if (file && servingLayer(sources, file) === layer) continue;
-      errors.push(`自作の絵の一覧にあるファイルがありません：${listFile(listedBy)} の "${assetPath}" は ${publicFolder(layer)}/${assetPath} にありません。` +
+      errors.push(`自作の絵の一覧にあるファイルがありません：${listFile(listedBy)} の "${assetPath}" は ${servedPlace(layer, assetPath)} にありません。` +
         `ファイルを消したり移したりしたなら、この行も直してください（Own artwork not served by its layer: ${assetPath}）。`);
     }
 

@@ -23,7 +23,8 @@ Dreamscapeの正式データは `content/` です（全旅行編で共有する�
 | `<旅行編>/battles/catalog.json` | A/B/Cの形式、相手、クイズ・Inkの参照、推理の問い、ケース資料・正解の証拠 |
 | 対決の knot のクイズの欄（`::: quiz <問題ID>`）と、データファイルの `sources` | 通常3問・都市フィナーレ5問の問題・3つの答え・正解の番号・ヒント・正誤の解説・難易度（下の「クイズの欄」）。出典は問題IDごとにデータファイルの `sources` |
 | `<旅行編>/tourism/catalog.json` | 観光地・画像の出典と権利・発見の範囲・説明・史実とクイズの参照 |
-| `<旅行編>/public/assets/tourism/` | 同梱する資料の画像。外部サイトの画像へ直接リンクしない |
+| `<旅行編>/photos/`・`<旅行編>/cities/<都市>/photos/` | 画像（観光写真・アルバムと SNS の絵・ミニゲームの絵・立ち絵・品物のアイコンなど）。その都市だけで使う画像は都市の `photos/`、そのほかは旅行編の `photos/`。`photos/<x>` は配信時に `assets/<x>` になる（`photos/tourism/india/delhi.webp` → データには `assets/tourism/india/delhi.webp` と書く。[台本の形](../docs/16_SCENARIO_FORMAT.md)の4c-4）。外部サイトの画像へ直接リンクしない |
+| `<旅行編>/public/assets/` | 音・声・動画（画像は置かない） |
 | `<旅行編>/romance/date_destinations.json` | デートの行き先と、その場所の事実・出典（下の「デートで訪れる観光地」） |
 | 同じデータファイルの `travel`・`travelSettings` | 地点・経路・地図の出来事（`events`）、宿・予算・借りる乗り物（下の「都市内の移動（乗り物）」） |
 | `<旅行編>/scenes/catalog.json` | 差し込みの場面（道中交流・会話・ツアーの語り）の出典。場面のIDごと |
@@ -122,7 +123,7 @@ order: guide battle observe
 
 写真の札（任意、2026-11-11）：行に `# photo: <絵のID>` を書くと、通常の遊びでその行が画面に出たときに、その絵が1枚アルバム（≡メニューの「旅の記録」の「写真」。2026-11-19に旅の記録と1つにした）に入ります。アルバムに入るのは、作者が Dreamscape のために描いた絵だけです。
 
-- 置き場所：`journeys/<旅行編ID>/content/public/assets/album/<ID>.webp` に置きます（拡張子は `webp`・`png`・`jpg`・`jpeg` のどれか。WebP がおすすめです）。
+- 置き場所：その都市の `journeys/<旅行編ID>/content/cities/<都市>/photos/album/<ID>.webp` に置きます（どの都市とも決めない絵は旅行編の `photos/album/`。拡張子は `webp`・`png`・`jpg`・`jpeg` のどれか。WebP がおすすめです）。
 - ID はファイル名から拡張子を除いたものです（英小文字・数字・`_` だけ。例 `smp_album_clock_tower.webp` の ID は `smp_album_clock_tower`）。同じ ID の絵は、すべての旅行編で1つだけにします。
 - 登録はいりません。`tourism/catalog.json` にも `presentation/own-artwork.json` にも書かず、出典も書きません。アルバムにも「出典・権利の一覧」にも出典は出ません。
 - 絵は横長の 3:2 で作ります（例 1536×1024 か 1600×1067）。アルバムでは 3:2 の枠に合わせて表示し、違う比率の絵は真ん中を残して切り取ります。押すと全体が見えます。大事なもの（顔など）は真ん中に寄せます。字や名前は絵に入れません。
@@ -151,7 +152,7 @@ order: guide battle observe
 猿が一匹、誰かのペットボトルをじっと見ている。
 ```
 
-- 次のときは `content:build` が止めます：その旅行編の `public/assets/album/` にない ID（ほかの旅行編の絵も書けません）、ID にならないファイル名（大文字・`-`・ほかの拡張子・下のフォルダ）、同じ ID の絵が2つ（`x.webp` と `x.png`、2つの旅行編）、`# photo:` と一緒に読まれない `# photo_caption:` や `# photo_show:`、`large`・`small` 以外の `# photo_show:`、1つの行に2つの `# photo:` や説明。札を書かなければ、何も記録されません。どの札も書いていない絵は、`content:build` の注意（使われていないファイル）に出ます。
+- 次のときは `content:build` が止めます：その旅行編の `photos/album/`（都市の `photos/album/` も）にない ID（ほかの旅行編の絵も書けません）、ID にならないファイル名（大文字・`-`・ほかの拡張子・下のフォルダ）、同じ ID の絵が2つ（`x.webp` と `x.png`、2つの旅行編）、`# photo:` と一緒に読まれない `# photo_caption:` や `# photo_show:`、`large`・`small` 以外の `# photo_show:`、1つの行に2つの `# photo:` や説明。札を書かなければ、何も記録されません。どの札も書いていない絵は、`content:build` の注意（使われていないファイル）に出ます。
 
 ### 場面の演出の札（任意、2026-11-11）
 
@@ -433,7 +434,7 @@ JSONにはコメントを入れず、カンマ、引用符、配列の括弧を�
 ## 新しい観光地を準備する
 
 1. 事実・解釈・伝説を区別し、各項目の出典と日付を記録します。写真の作者、ライセンス、加工内容と利用条件も確認します。
-2. 見本の `tourism/catalog.json` を見ながら、画像を `assets`、場所を `landmarks`、その発見を `clues` に登録します。画像は旅行編の `journeys/<旅行編ID>/content/public/` 以下に配置し、`path` に `public/` を除いたパス（配信時のパス）を書きます。
+2. 見本の `tourism/catalog.json` を見ながら、画像を `assets`、場所を `landmarks`、その発見を `clues` に登録します。画像はその都市の `journeys/<旅行編ID>/content/cities/<都市>/photos/` 以下（どの都市とも決めない画像は旅行編の `photos/`）に配置し、`path` に `assets/` の後に `photos/` の中のパスを続けたもの（配信時のパス）を書きます。
 3. 3問のクイズ（見本の `cities/mihon/smp_mihon_clock_tower.ink` の `smp_mihon_main_clock_tower` のクイズの欄と、`mihon.data.json` の `sources`）と、要る場所なら観光案内（その場所の場所のファイルの knot。見本の `cities/mihon/smp_mihon_market.ink` の `smp_mihon_market_guide`）を作り、対応するIDをそろえます。
 4. 見本の `battles/catalog.json` の通常戦と、場所のファイルの knot `cities/mihon/smp_mihon_clock_tower.ink` の `smp_mihon_main_clock_tower`（特殊戦は `cities/mihon/smp_mihon_market.ink` の `smp_mihon_special_b_market`）を参考に、敵・会話と問題を結びます（下の「対決の会話を1本の流れで書く」）。演出背景は `<旅行編>/romance/presentation.json` に登録します。
 5. 順路を `<旅行編>/progression/journey.json` の既存配列に追加し、参照関係を確認します。新都市の追加には後述の現行制約があります。
@@ -470,7 +471,7 @@ JSONにはコメントを入れず、カンマ、引用符、配列の括弧を�
 
 言葉を1つ足す手順：
 
-1. 写真を、その旅行編の `public/assets/tourism/<旅行編の画像フォルダ>/` に置き、`tourism/catalog.json` の `assets` に出典つきで登録します（ほかの観光写真と同じ欄：`id`・`path`・`width`・`height`・`altJa`・`isPlaceholder`・`sourceUrl`・`licenseName`・`licenseUrl`・`creditJa`・`modificationJa`・`checkedAt`）。作者が描いた絵を使うときも、ここに登録し、`creditJa` に自作の旨を書きます（アルバムの絵 `public/assets/album/` は使えません）。`altJa` は小窓と図鑑の写真の代わりの文になるので、何が写っているかを書きます。出典は「出典・権利の一覧」に出ます（図鑑の大きな表示には出しません。2026-11-15）。小窓は写真をその形のまま（縦長は縦長に）出し、図鑑の一覧は中央を正方形に切り抜くので、主題が真ん中に来るよう切り抜いておきます。長い辺1200pxほどの WebP（品質80）で足ります。人の顔・ナンバープレート・店の看板などは、ほかの観光写真と同じく切り落とすかぼかし、そのことを `modificationJa` に書きます（例はインド編の `gt_img_term_…`。調べた記録は `journeys/golden_triangle/authoring/research/golden-triangle-glossary-20261113/`）。
+1. 写真を、その旅行編の `photos/tourism/<旅行編の画像フォルダ>/` に置き（配信時は `assets/tourism/…`）、`tourism/catalog.json` の `assets` に出典つきで登録します（ほかの観光写真と同じ欄：`id`・`path`・`width`・`height`・`altJa`・`isPlaceholder`・`sourceUrl`・`licenseName`・`licenseUrl`・`creditJa`・`modificationJa`・`checkedAt`）。作者が描いた絵を使うときも、ここに登録し、`creditJa` に自作の旨を書きます（アルバムの絵 `photos/album/` は使えません）。`altJa` は小窓と図鑑の写真の代わりの文になるので、何が写っているかを書きます。出典は「出典・権利の一覧」に出ます（図鑑の大きな表示には出しません。2026-11-15）。小窓は写真をその形のまま（縦長は縦長に）出し、図鑑の一覧は中央を正方形に切り抜くので、主題が真ん中に来るよう切り抜いておきます。長い辺1200pxほどの WebP（品質80）で足ります。人の顔・ナンバープレート・店の看板などは、ほかの観光写真と同じく切り落とすかぼかし、そのことを `modificationJa` に書きます（例はインド編の `gt_img_term_…`。調べた記録は `journeys/golden_triangle/authoring/research/golden-triangle-glossary-20261113/`）。
 2. その旅行編の `journeys/<旅行編ID>/content/journey.data.json` の `glossary/terms.json`（`catalogs` の中）に言葉を足します（なければ作ります）。
 3. 言葉が初めて出る台詞・地の文の行のすぐ上に `# term: <言葉のID>` を書きます（行の後ろに `# term: …` と続けてもかまいません）。
 4. `npm run content:build` を実行し、エラーと注意（`--verbose`）を確かめます。
@@ -732,7 +733,7 @@ B/Cの `reasoning` には `kind`（Bは `contradiction`、Cは `connection`）�
 観光・発見・バトルを持つメイン観光地と、デート中に訪れる行き先は別のデータです。デート先のために敵・クイズ・観光エピソードを作る必要はありません。将来、メイン観光地と同じ場所をデートで再訪する場合も、同じ場所を指すデート先を登録できます。
 
 1. `journeys/<旅行編ID>/content/journey.data.json` の `romance/date_destinations.json` の `destinations` に、安定した `id`、`cityId`、日本語・英語の名称、短い `descriptionJa`、`backgroundId`、`facts` を登録します。事実ごとに `publisher`・`title`・`url`・`checkedAt`・`claimType`・`claimJa` を記録し、実際に資料の該当箇所を確認してください。事実・解釈・仮説・伝説は既存の観光資料と同じ区分を使います。
-2. 権利を確認した写真を `journeys/<旅行編ID>/content/public/assets/tourism/` に置き、`journeys/<旅行編ID>/content/journey.data.json` の `tourism/catalog.json` の `assets` に実寸・作者・出典URL・ライセンス・加工内容を登録します。同じ旅行編の `romance/presentation.json` の背景から `imageAssetId` で参照し、必要なら `imagePosition` の x / y を0〜100で指定します。写真家の権利だけでなく被写体の権利も確認してください。近隣の風景を使う場合は実際の場所を代替テキスト・クレジットに明記します。確認できる画像がない場合は `fallback: "neutral"` を使います。出典は会話中の操作メニューから確認できます。出典のある写真ではなく Dreamscape のために作った絵（品物のアイコン、タイトルの絵など）は `tourism/catalog.json` に登録せず、その旅行編の `presentation/own-artwork.json` に配信時のパスを1行ずつ書きます（共通の `public/` に置く絵は `content/presentation/own-artwork.json`）。配信するどの画像も、どちらか一方に登録されていないと `npm run content:build` が「出典のない画像」で止まります（アルバムの絵 `public/assets/album/` だけは登録しません。上の「写真の札」。[技術設計](../docs/02_TECH_ARCHITECTURE.md#画像の出典と自作の絵)）。
+2. 権利を確認した写真を `journeys/<旅行編ID>/content/cities/<都市>/photos/tourism/`（どの都市とも決めない写真は旅行編の `photos/tourism/`）に置き、`journeys/<旅行編ID>/content/journey.data.json` の `tourism/catalog.json` の `assets` に実寸・作者・出典URL・ライセンス・加工内容を登録します。同じ旅行編の `romance/presentation.json` の背景から `imageAssetId` で参照し、必要なら `imagePosition` の x / y を0〜100で指定します。写真家の権利だけでなく被写体の権利も確認してください。近隣の風景を使う場合は実際の場所を代替テキスト・クレジットに明記します。確認できる画像がない場合は `fallback: "neutral"` を使います。出典は会話中の操作メニューから確認できます。出典のある写真ではなく Dreamscape のために作った絵（品物のアイコン、タイトルの絵など）は `tourism/catalog.json` に登録せず、その旅行編の `presentation/own-artwork.json` に配信時のパスを1行ずつ書きます（共通の `public/` に置く絵は `content/presentation/own-artwork.json`）。配信するどの画像も、どちらか一方に登録されていないと `npm run content:build` が「出典のない画像」で止まります（アルバムの絵 `photos/album/` だけは登録しません。上の「写真の札」。[技術設計](../docs/02_TECH_ARCHITECTURE.md#画像の出典と自作の絵)）。
 3. その都市のデータファイル `journeys/<旅行編ID>/content/cities/<都市ID>/<都市ID>.data.json` の `romance/date_catalog.json` の通常デートに `destinationId` と開く条件 `when` を指定します。デートの `chapterId`、行き先の `cityId`、双方の背景IDを一致させます。訪問後に開放する通常デートでは、`when` にそのエピソードだけを書けます（例：`"when": { "episodeCompleted": "milano_galleria_episode" }`）。交際後も同じ短編を遊べる場合は `allowAfterEnding` を指定します。
 4. Inkには、その場所で見られるものや出典を確認した小話を、ヒロインの関心や会話に自然につなげて書きます。選択にかかわらず観光を楽しめるようにします。選択をデートの定義の `choiceCount` の回数（ふつう2回）書き（選択肢はふつう3つ。数は自由）、選択肢には `# option:` と、噛み合いの `# profile:` を付けます。思い出を残すときは `# memory:` を書き、その思い出を `presentation.json` の `memories` に登録します。必要な表情は `# emotion:`、無言の反応は `# reaction:` で指定します。既存の恋愛進行に新イベントを必須条件として追加するかは、別途慎重に検討してください。
 5. `npm run content:check` でIDの重複、都市・エピソード・背景の参照、出典形式、全分岐と効果を確認し、スマートフォンの画面と脚本をレビューします。
@@ -800,7 +801,7 @@ Inkの `VAR player_name` / `heroine_name` / `player_address` は設定名を受�
 - `auto <結果>`：≡メニューの「ゲームの設定」の「旅」にある「ミニゲームをおまかせにする」がオンのとき、ゲームは押さずに進み（画面を押すとすぐ結果へ）、この結果になります。書かなければゲームの既定。今の文の流れに合う結果を書きます。
 - `prefix <語>`：同じ場面で同じゲームをもう一度遊ばせるとき（`# option:` は場面の中で1つずつなので）、そちらの選択肢の `# option:` を `<語>_<結果>`（`prefix again` なら `again_six` など）にします。
 - `bg <背景>`：遊ぶ間の背景の絵。`# background:` に書ける背景のIDです（その旅行編の `romance/presentation.json` の `backgrounds`）。書かなければ、その場面の今の背景のまま。
-- `art.<名前> <絵>`：ゲームが用意した絵の枠（例：クリケットの `art.pitch` は打者の目から見た空き地、`art.bowler` は投げるヒロインの全身）に、旅行編の絵を入れます。絵は旅行編の `public/assets/minigames/<絵のID>.webp`（png・jpg・jpeg も可。人物や物の枠は背景が透明な webp か png）に置き、その旅行編の `presentation/own-artwork.json` に載せます。背景の枠（Debug の部屋で「背景」と出る枠）には、その旅行編の `tourism/catalog.json` の `assets` に出典つきで登録した写真のIDも書けます（出典・権利の一覧に、ほかの写真と同じく出ます。人物や物の枠には書けません）。書かなければ、ゲームの絵（CSS で描いたもの）のまま。
+- `art.<名前> <絵>`：ゲームが用意した絵の枠（例：クリケットの `art.pitch` は打者の目から見た空き地、`art.bowler` は投げるヒロインの全身）に、旅行編の絵を入れます。絵は旅行編か都市の `photos/minigames/<絵のID>.webp`（png・jpg・jpeg も可。人物や物の枠は背景が透明な webp か png）に置き、その旅行編の `presentation/own-artwork.json` に載せます。背景の枠（Debug の部屋で「背景」と出る枠）には、その旅行編の `tourism/catalog.json` の `assets` に出典つきで登録した写真のIDも書けます（出典・権利の一覧に、ほかの写真と同じく出ます。人物や物の枠には書けません）。書かなければ、ゲームの絵（CSS で描いたもの）のまま。
 - `retry yes`：遊び終えた後の結果のカードに「もう一回」を出します。物語の本番は、書かなければ1回きりです（練習のあるゲームは、本番の前に「練習する」で、本番より短く簡単な練習を1回遊べます。練習が終わると、そのまま本番が始まります）。選ばれるのは「次へ」を押したときの結果だけです。
 - そのほかのキーは、ゲームごとの引数です（ゲームが決めます。キーと説明は Debug の部屋とエラーの文に出ます）。クリケットにはありません。
 - 状態で変えたいときは、`cond()` の分かれ道に札を書き分けます。札は選択肢の組の前の最後の行に付いていれば、どの分かれ道からでもかまいません。
@@ -1013,7 +1014,7 @@ Inkの `VAR player_name` / `heroine_name` / `player_address` は設定名を受�
 
 ### 街歩きの背景
 
-街歩きの画面の後ろには、都市ごとに1枚の背景を敷けます（任意。なければ地図風の模様）。出典のある写真なら `cities/<都市ID>.json` の `backdropAssetId` に `tourism/catalog.json` の画像のIDを、作者が描いた絵なら `backdropImagePath` に配信時のパス（例 `assets/backdrops/delhi-free-time.webp`）を書きます（どちらか一方）。絵はその旅行編の `public/assets/` に置き、同じ旅行編の `presentation/own-artwork.json` に1枚ずつ登録します（自作の絵は出典の一覧に載りません）。画面は縦長なので、縦長の絵を1080×1920pxの枠に収めたWebPにすると軽く、画面いっぱいに切り抜いて少し暗くして表示します（[技術設計](../docs/02_TECH_ARCHITECTURE.md#画像の出典と自作の絵)）。
+街歩きの画面の後ろには、都市ごとに1枚の背景を敷けます（任意。なければ地図風の模様）。出典のある写真なら `cities/<都市ID>.json` の `backdropAssetId` に `tourism/catalog.json` の画像のIDを、作者が描いた絵なら `backdropImagePath` に配信時のパス（例 `assets/backdrops/delhi-free-time.webp`）を書きます（どちらか一方）。絵はその都市の写真の置き場に（`cities/<都市ID>/photos/backdrops/delhi-free-time.webp` のように。配信時は `assets/backdrops/…`）置き、同じ旅行編の `presentation/own-artwork.json` に1枚ずつ登録します（自作の絵は出典の一覧に載りません）。画面は縦長なので、縦長の絵を1080×1920pxの枠に収めたWebPにすると軽く、画面いっぱいに切り抜いて少し暗くして表示します（[技術設計](../docs/02_TECH_ARCHITECTURE.md#画像の出典と自作の絵)）。
 
 作者の絵を動かした動画（音なしのMP4。つなぎ目なく繰り返せるもの）があれば、`backdropVideoPath` に配信時のパス（例 `assets/backdrops/delhi-free-time.mp4`）を書くと、絵の上で繰り返し流れます（2026-11-25）。`backdropImagePath` の絵は、動画の最初のコマと同じ絵にします（読み込むまでと、動きを減らす設定のときに出るため）。作り方の例は `journeys/golden_triangle/authoring/backdrops/README.md` にあります。
 

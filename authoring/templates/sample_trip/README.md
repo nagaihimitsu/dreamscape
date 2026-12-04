@@ -15,8 +15,8 @@
 見本の街・人物・言い伝え・出典・画像はすべて架空です。開発・テスト専用の見本に限り、AGENTS.md の「実在する著名な観光地を主舞台にする」「出典を捏造しない」の例外として認められています。どこを見ても架空と分かるように、次のとおりにしています。
 
 - 出典はすべて `https://example.com/dreamscape-sample`、発行者は「Dreamscape 見本の旅（架空）」、`claimJa` は「見本用の架空の…」で始まります。クイズの出典の区分は `legend`、地点・徒歩時間は `hypothesis` です。
-- 画像は図形だけで描いた自作のPNG（240×160、CC0）です。アルバムの絵（`public/assets/album/`）は、同じ絵を1200×800のWebPに広げたものです（アルバムの絵は作者が描いた絵なので、登録も出典もありません）。地点の座標は海上の 0,0 付近です。
-- リリの立ち絵（`public/assets/characters/smp_mihon_lili/neutral.webp`）は、図形と「見本」「リリ（架空）」「仮の立ち絵」の字だけで描いた自作の仮の絵です（SNS の画面のテストで、コメントといいねを確かめるため。2026-11-27）。`presentation/own-artwork.json` に自作の絵として載せています。
+- 画像は図形だけで描いた自作のPNG（240×160、CC0）です。アルバムの絵（`cities/mihon/photos/album/`）は、同じ絵を1200×800のWebPに広げたものです（アルバムの絵は作者が描いた絵なので、登録も出典もありません）。地点の座標は海上の 0,0 付近です。
+- リリの立ち絵（`photos/characters/smp_mihon_lili/neutral.webp`）は、図形と「見本」「リリ（架空）」「仮の立ち絵」の字だけで描いた自作の仮の絵です（SNS の画面のテストで、コメントといいねを確かめるため。2026-11-27）。`presentation/own-artwork.json` に自作の絵として載せています。
 - 本番の旅行編にこの文章・出典・画像を残さないでください。複製して使うときは、実在の観光地、確認した出典、権利を確認した画像に置き換えます。
 
 ## 必須の14項目
@@ -37,10 +37,12 @@
 | `cities/mihon/smp_mihon_clock_tower.ink` | 時計塔の場所のファイル：観光案内・通常戦の会話（1本の流れ。段階5）・都市フィナーレの会話（会場が時計塔なので、ここに書く）・通常デートの会話と、時計塔で起きる差し込みの場面（任意の部分）。通常戦と都市フィナーレのクイズの欄もここ（出典は `mihon.data.json` の `sources`）。観光地・観察の手がかり・観光エピソード・通常戦（3問）・都市フィナーレ（5問。エピローグつき）・デート先・通常デート（2回の3択）の登録の欄（`::: <種類> <ID>`）も、それぞれの場面の knot のすぐ上に書く | `"sources" の smp_mihon_… に当たるクイズの問題` |
 | `cities/mihon/mihon.ink` | 都市の登録の欄のうち、場面の近くに置かないもの：話し手の人物（通常戦の名乗る前の「青年」と、フィナーレの最後のトーマの `# speaker:`）。任意の部分の品物・人物・その国の言葉・用語・フラグの欄もここ | `Undeclared person in # speaker: of the knot smp_mihon_main_clock_tower …: smp_mihon_clock_keeper` |
 | `cities/mihon/smp_mihon_hotel.ink` | 宿の場所のファイル：都市エピローグ（到着の会話を書くときも、宿の場所のファイルに書く） | `Unknown scene knot: smp_mihon_epilogue` |
-| `public/assets/tourism/sample_trip/mihon_clock_tower.png` | 時計塔の自作画像（観察・背景） | `Missing public file: assets/tourism/sample_trip/mihon_clock_tower.png (searched public/ and authoring/templates/sample_trip/public/)` |
-| `public/assets/album/smp_album_clock_tower.webp` | 時計塔のアルバムの絵（デートの最後の行の写真の札 `# photo:` と、エピローグの `# recall:`。ファイル名がID） | `アルバムの絵がありません：…smp_album_clock_tower` |
+| `cities/mihon/photos/tourism/sample_trip/mihon_clock_tower.png` | 時計塔の自作画像（観察・背景。サイトでは `assets/tourism/sample_trip/mihon_clock_tower.png`） | `Missing public file: assets/tourism/sample_trip/mihon_clock_tower.png（authoring/templates/sample_trip/photos/tourism/sample_trip/mihon_clock_tower.png、その都市だけの写真なら…` |
+| `cities/mihon/photos/album/smp_album_clock_tower.webp` | 時計塔のアルバムの絵（デートの最後の行の写真の札 `# photo:` と、エピローグの `# recall:`。ファイル名がID） | `アルバムの絵がありません：…smp_album_clock_tower` |
 
 観光地・対決・デート・人物・品物などの項目は、台本の登録の欄（`::: <種類> <ID>` から `:::` まで）に書いています（[台本の形](../../../docs/16_SCENARIO_FORMAT.md)の 4c-2）。場面のある項目は、その場面の knot のすぐ上に、場面のない項目（人物・品物・言葉など）は `cities/mihon/mihon.ink` に置いています。欄に書けない項目（英語の名前・出典・位置・推理クイズの資料の組みなど）は、データファイルの `catalogs` に、カタログの種類の名前で入っていて、同じIDの欄と合わせて1つの項目になります。都市の項目は都市のデータファイル `cities/mihon/mihon.data.json` に、どの都市にも属さないもの（画像台帳・背景・名前付きの条件・絵など）は旅行編のデータファイル `journey.data.json` にあります（4c-1）。この文書でカタログの名前（`tourism/catalog.json`・`progression/journey.json` など）を書いた所は、そのカタログの項目のことで、欄に書いたものも含みます。都市（`city`）・地点と経路（`travel`）・宿の設定（`travelSettings`）・交通判断台帳（`transit`）・クイズの問題の出典（`sources`）は、都市のデータファイル `cities/mihon/mihon.data.json` の欄です。
+
+画像は、旅行編全体のもの（リリの立ち絵）を `photos/` に、見本の街のもの（観光写真・アルバムの絵）を `cities/mihon/photos/` に置いています。サイトでのアドレスは、`assets/` の後に `photos/` の中と同じ道筋が続きます（`cities/mihon/photos/album/smp_album_market.webp` → `assets/album/smp_album_market.webp`。[台本の形](../../../docs/16_SCENARIO_FORMAT.md)の 4c-4）。音・声・動画は `public/assets/` に置きます（見本にはありません）。
 
 各Inkの冒頭の `//` コメントに、その種類の脚本の規則を書いています。場所のファイル（都市のフォルダ `cities/mihon/` の台本）は、1つの場所の場面を knot ごとに1本にまとめる形です（knot の頭の札で種類・時点・順番を決め、カタログは「ストーリーID.knot」の住所で本筋を指す）。見本の Ink は、登録の欄だけを書いた `cities/mihon/mihon.ink` のほかは、どれも場所のファイルです。
 
@@ -56,21 +58,21 @@
 
 朝市でパン屋のサラの「誰も時間を守らない」という断言に、資料を1枚示します（全3問のうち第2問）。朝市の地点には、写真札を選んだときの彼女のひと言（`heroineLinesJa`）も書いています。
 
-- ファイル：`cities/mihon/smp_mihon_market.ink`、`public/assets/tourism/sample_trip/mihon_market.png`、`public/assets/album/smp_album_market.webp`
+- ファイル：`cities/mihon/smp_mihon_market.ink`、`cities/mihon/photos/tourism/sample_trip/mihon_market.png`、`cities/mihon/photos/album/smp_album_market.webp`
 - 項目のID：`smp_mihon_special_b_market`、`mihon_market`、`smp_bg_mihon_market`、`smp_img_mihon_market`、`smp_obs_mihon_market_rain`、`smp_obs_mihon_market_timer`、`smp_obs_mihon_market_rows`、`smp_mihon_market_b_q1`、`smp_mihon_market_b_q2`、`smp_mihon_market_b_q3`
 
 ### 特殊戦C（証拠連結）
 
 図書室で、司書のイオに資料を2枚組み合わせて示します（全3問のうち第3問）。
 
-- ファイル：`cities/mihon/smp_mihon_library.ink`、`public/assets/tourism/sample_trip/mihon_library.png`、`public/assets/album/smp_album_library.webp`
+- ファイル：`cities/mihon/smp_mihon_library.ink`、`cities/mihon/photos/tourism/sample_trip/mihon_library.png`、`cities/mihon/photos/album/smp_album_library.webp`
 - 項目のID：`smp_mihon_special_c_library`、`mihon_library`、`smp_bg_mihon_library`、`smp_img_mihon_library`、`smp_obs_mihon_library_diary`、`smp_obs_mihon_library_letters`、`smp_obs_mihon_library_weather`、`smp_obs_mihon_library_hours`、`smp_mihon_library_c_q1`、`smp_mihon_library_c_q2`、`smp_mihon_library_c_q3`
 
 ### 道中交流・会話と品物（場所のファイルの差し込み）
 
 時計塔に着くとすぐ（観光案内の前）、子どもから「三時のしおり」を受け取り（入手）、対決の後の交流でヒロインに渡せます（贈与。その最初の行では、ポケットのしおりを行の札 `# item_out:` で取り出して紙の札で見せます。見せるだけで、品物は動きません）。受け取る交流と渡す交流の2件で1組です（使い道が要るのは、次の都市がある都市の、持ち歩く印のない品物だけです。見本の街は旅の最後の都市ですが、使い道のある形を手本にしています）。観察の後の会話（近道を教わる）と、対決の後の鐘の会話（鐘楼に上がると、ときめきが上がる）、デートの中でしおりを渡すかの「場面の中の選択」もあります。どれも時計塔の場所のファイルの knot で、起きる時と順番は knot の頭の札（`at:`・`priority:`・`when:`）で決めています（`-1` は本筋の前、`after observe` は観察の後、`+1`・`+2` は本筋の後）。品物・人物・フラグは `cities/mihon/mihon.ink` の登録の欄（`::: item`・`::: person`・`::: flag`）に、名前付きの条件は `journey.data.json` の `progression/story.json` に宣言します（人物の紹介 `description:` は、出会った後に旅の記録の「出会った人」に出ます。リリの SNS の自己紹介 `sns` は、欄に書けないので `mihon.data.json` の `progression/story.json`）。リリには仮の立ち絵があり（`presentation/characters.json`。人物の `characterId`）、SNS の投稿にコメントといいねをします（下の「SNS」）。
 
-- ファイル：`cities/mihon/mihon.data.json#progression/story.json`（リリの SNS の自己紹介）、`journey.data.json#progression/story.json`（名前付きの条件）、`journey.data.json#presentation/characters.json`、`journey.data.json#presentation/own-artwork.json`、`public/assets/characters/smp_mihon_lili/neutral.webp`
+- ファイル：`cities/mihon/mihon.data.json#progression/story.json`（リリの SNS の自己紹介）、`journey.data.json#progression/story.json`（名前付きの条件）、`journey.data.json#presentation/characters.json`、`journey.data.json#presentation/own-artwork.json`、`photos/characters/smp_mihon_lili/neutral.webp`
 - 項目のID：`smp_mihon_bookmark_stall`、`smp_mihon_bookmark_gift`、`smp_mihon_clock_gears`、`smp_mihon_clock_bell`、`smp_mihon_date_bookmark_aside`、`smp_mihon_three_bookmark`、`smp_mihon_lili`、`smp_mihon_lili_told_why`、`smp_mihon_bookmark_to_heroine`、`smp_mihon_bookmark_kept`、`smp_mihon_lili_heard`、`smp_mihon_bookmark_before_leaving`、`smp_mihon_lili_seeoff`（場所のファイルからは、その knot と、その ID を書いた行を消し、投稿のファイルからは、リリの人物IDを名前にしたコメント（stitch）と、その ID を書いた行（`# likes:`）を消し、`cities/mihon/mihon.ink` からはリリと品物と3つのフラグの欄を、`journey.data.json` からは名前付きの条件を消す。最後の2つは下の「ほかの時点の場面と都市の終わり」のエピローグの前の場面で、ここで宣言するリリとフラグを使うので、この部分と一緒に外す）
 
 ### ほかの時点の場面と都市の終わり（段階4）
@@ -111,14 +113,14 @@
 
 日本の旅行者がすぐには思い浮かべられない言葉に、初めて出会った行で、会話の窓の下に写真と1行の説明のカードを出す例です（2026-11-13）。朝市の観光案内の2行目で架空のパン「三時パン」が出ると、その台詞の下にカードが出て、⚙設定の「旅の図鑑」に入ります（同じセーブでは二度と出ません）。言葉は `cities/mihon/mihon.ink` の欄 `::: term`、写真は `tourism/catalog.json` の `assets` に出典つきで登録した自作の絵、カードを出す行は場所のファイルの札 # term: です。朝市の観光案内は特殊戦Bの部分にあるので、特殊戦Bだけを外すと、札のない言葉として `content:build` の注意に出ます（止まりません）。
 
-- ファイル：`public/assets/tourism/sample_trip/mihon_sanji_pan.png`
+- ファイル：`cities/mihon/photos/tourism/sample_trip/mihon_sanji_pan.png`
 - 項目のID：`smp_term_mihon_sanji_pan`、`smp_img_mihon_sanji_pan`（場所のファイルからは、その ID を書いた行（札）を消す）
 
 ### 観察の写真を何枚も
 
 1つの観光地で、写真を何枚も見て観察する例です（2026-11-30）。時計塔の観察は、時計塔の絵（観光地の `imageAssetId`）の次に、文字盤と歯車を近くで描いた2枚目（観光地の `observationImageAssetIds`）を見られ、2枚目の上に観察ポイント「歯の欠けた歯車」（手がかりの `imageAssetId` で2枚目を指す）があります。どの問題にも結び付かない観察だけの手がかりです。書き方は [制作ガイド](../../CONTENT_GUIDE.md#観光データの項目)。
 
-- ファイル：`public/assets/tourism/sample_trip/mihon_clock_tower_face.png`
+- ファイル：`cities/mihon/photos/tourism/sample_trip/mihon_clock_tower_face.png`
 - 項目のID：`smp_img_mihon_clock_tower_face`、`smp_obs_mihon_clock_tower_gear`
 
 ### SNS（旅の記録の「SNS」）

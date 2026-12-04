@@ -5,7 +5,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { journeyCatalogSchema } from "../../src/content/journey-catalog";
 import { prepareContentFixture } from "../../src/content/test-fixtures";
 import { BUILD_INFO_FILE } from "../../scripts/content-outputs";
-import { GENERATED_PUBLIC_DIRECTORY, MIRROR_DIRECTORY, SAMPLE_JOURNEY_DIRECTORY, SAMPLE_JOURNEY_ID, journeysDirectory } from "../../scripts/content-layout";
+import { GENERATED_PUBLIC_DIRECTORY, MIRROR_DIRECTORY, photoServedPath, SAMPLE_JOURNEY_DIRECTORY, SAMPLE_JOURNEY_ID, journeysDirectory } from "../../scripts/content-layout";
 import { buildContent } from "../../scripts/content-pipeline";
 import { contentSourcesFromTree, listFiles, loadContentSources, selectJourneys, type ContentSources } from "../../scripts/content-sources";
 import { validateContent } from "../../scripts/content-validation";
@@ -138,8 +138,10 @@ describe("sample journey", () => {
         .toEqual({ extraJourneyFolders: { [SAMPLE_JOURNEY_ID]: SAMPLE_JOURNEY_DIRECTORY } });
       const catalog = journeyCatalogSchema.parse(JSON.parse(readFileSync(path.join(root, MIRROR_DIRECTORY, "journeys/catalog.json"), "utf8")));
       expect(catalog.journeys.map((journey) => [journey.id, journey.status])).toEqual([[SAMPLE_JOURNEY_ID, "available"]]);
-      for (const image of sampleFiles.filter((file) => file.startsWith("public/")))
-        expect(existsSync(path.join(root, GENERATED_PUBLIC_DIRECTORY, image.slice("public/".length))), image).toBe(true);
+      // Its images (its photos folders, docs/16 stage 4c-4) are served at assets/<path inside>.
+      const images = sampleFiles.flatMap((file) => photoServedPath(file) ?? []);
+      expect(images.length).toBeGreaterThan(0);
+      for (const image of images) expect(existsSync(path.join(root, GENERATED_PUBLIC_DIRECTORY, image)), image).toBe(true);
       const sources = loadContentSources(root, { extraJourneyDirectories: [SAMPLE_JOURNEY_DIRECTORY] });
       expect(inspectJourneyReadiness(journeyReadinessInput(sources, SAMPLE_JOURNEY_ID))).toMatchObject({ ready: true, issues: [] });
     });

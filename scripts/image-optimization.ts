@@ -4,6 +4,7 @@ import path from "node:path";
 import { z } from "zod";
 import { observationPhotoIds, type TourismAsset } from "../src/content/tourism-schemas";
 import type { ContentWarning } from "./content-report";
+import { photoPlaceOf } from "./content-layout";
 import { displayPath, type ContentSources, type JourneyManifest } from "./content-sources";
 import { authoringFolder, authoringProfileOf } from "./journey-authoring";
 import { requireServedFile, servedFile } from "./public-assets";
@@ -259,7 +260,9 @@ export function portraitsOf(sources: ContentSources, catalog: CharacterPictures)
       seen.add(assetPath);
       return [{
         assetPath, journeyId: manifest?.id,
-        file: servedFile(sources.publicFiles, assetPath) ?? path.join(manifest?.directory ?? sources.root, "public", assetPath),
+        // Not served yet: where its journey's photos (or the root public/) would serve it.
+        file: servedFile(sources.publicFiles, assetPath) ??
+          (manifest ? path.join(manifest.directory, photoPlaceOf(assetPath)) : path.join(sources.root, "public", assetPath)),
         original: path.join(sources.root, portraitOriginalOf(assetPath, manifest?.id)),
         sample: catalogFile.startsWith(templates),
       }];
