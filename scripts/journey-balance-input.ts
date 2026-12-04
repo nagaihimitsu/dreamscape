@@ -38,7 +38,8 @@ export function balanceInputs(root: string, journeyId?: string): BalanceInput[] 
   };
   return journeys.map((journey) => {
     const cityIds = new Set(journey.cities.map((city) => city.id));
-    const own = scenes.scenes.filter((scene) => cityIds.has(scene.cityId));
+    // The journey's scenes: its cities', and the scenes of its own scenario (journey.ink, docs/16 stage 4a-2).
+    const own = scenes.scenes.filter((scene) => (scene.cityId !== undefined ? cityIds.has(scene.cityId) : scene.journeyId === journey.id));
     // Only the scenes whose choices change money or the relationship are walked for their choice points.
     const paths = Object.fromEntries(own.filter((scene) => scene.options.some(optionMatters) && stories[scene.story.storyId]).map((scene) =>
       [scene.id, walkOptionPaths({ compiled: stories[scene.story.storyId], start: scene.story.knot, conds: scene.conds,

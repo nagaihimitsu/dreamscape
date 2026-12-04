@@ -45,6 +45,11 @@ export type PlaceTableInput = {
    * its scenes that name none (`visit any`, a bare `hotel`, a trip without places; docs/16_SCENARIO_FORMAT.md).
    */
   folderCityId?: string;
+  /**
+   * The journey whose own scenario (journey.ink at its content folder's root) holds the file: its scenes that name no city are
+   * the journey's, run in every city of it (docs/16_SCENARIO_FORMAT.md, stage 4a-2).
+   */
+  journeyId?: string;
 };
 
 /** Every scene of one place file, with its head read and its options gathered (its knot and the helper knots it calls). */
@@ -120,7 +125,7 @@ export function placeScenes(input: PlaceTableInput): { entry: SceneEntry; head: 
     const atMoments = inserted || narration || momentQuiz;
     const cities = atMoments ? [...new Set(head.at.map((moment) => momentCity(input, moment, label)).filter((city): city is string => !!city))] : [main!.cityId];
     if (cities.length > 1) throw new Error(`The moments of ${label} are in different cities (${cities.join(", ")}); one scene belongs to one city`);
-    const cityId = cities[0] ?? "";
+    const cityId: string | undefined = cities[0];
     // A moment quiz's city is its moment's; the game starts a battle only in its landmark's city (battle.ts battleAvailability).
     if (momentQuiz && cityId !== main!.cityId)
       throw new Error(`時点のクイズの都市と、クイズの観光地の都市が違います：${label} は ${cityId} の時点、クイズ ${JSON.stringify(main!.main)} の観光地は ` +
@@ -130,7 +135,7 @@ export function placeScenes(input: PlaceTableInput): { entry: SceneEntry; head: 
     const conds = [...new Set(reached.flatMap((item) => item.conds))];
     const data = { options, done: head.done, people: head.people, kind: head.kind };
     result.push({ head, entry: {
-      id: knot.name, kind: head.kind, ...(head.title ? { title: head.title } : main ? { title: main.title } : {}), cityId,
+      id: knot.name, kind: head.kind, ...(head.title ? { title: head.title } : main ? { title: main.title } : {}), ...(cityId ? { cityId } : {}),
       story: { storyId: file.storyId, knot: knot.name }, ...(main ? { main: main.main } : {}),
       at: atMoments ? head.at : [],
       ...(inserted || momentQuiz ? { priority: head.priority } : {}), order,
@@ -139,14 +144,35 @@ export function placeScenes(input: PlaceTableInput): { entry: SceneEntry; head: 
       conds, knots, fingerprint: placeFingerprint(input.compiled, knots, data), origin: "place",
     } });
   });
-  // `visit any`, a bare `hotel` or a trip without places names no city: the scene is of the city whose folder holds its file.
-  for (const item of result) if (!item.entry.cityId) {
-    if (!input.folderCityId)
-      throw new Error(`都市を名指さない場面は、都市のフォルダ（cities/<都市>/）の台本に書いてください：${file.storyId} の ${item.entry.id} は ` +
-        `# at: ${item.entry.at.map(momentText).join(", ")} で、どの都市の場面か決まりません（A scene that names no city belongs to the city of its folder）。`);
-    item.entry.cityId = input.folderCityId;
+  // `visit any`, a bare `hotel` or a trip without places names no city: the scene is of the city whose folder holds its file; in
+  // the journey's own scenario (journey.ink at its folder's root), of the journey: it runs in every city of it, as the scene of
+  // the city the party is in (docs/16_SCENARIO_FORMAT.md, stage 4a-2).
+  for (const item of result) if (item.entry.cityId === undefined) {
+    if (input.folderCityId) {
+      item.entry.cityId = input.folderCityId;
+      continue;
+    }
+    if (!input.journeyId)
+      throw new Error(`都市を名指さない場面は、都市のフォルダ（cities/<都市>/）の台本か、旅行編の台本（journey.ink）に書いてください：${file.storyId} の ` +
+        `${item.entry.id} は # at: ${item.entry.at.map(momentText).join(", ")} で、どの都市の場面か決まりません（A scene that names no city belongs to the city of its folder）。`);
+    // A then: moves within a city or starts its epilogue: a scene of every city has none (it would move or end wherever it ran).
+    if (item.entry.then || item.entry.options.some((option) => option.then))
+      throw new Error(`旅行編の場面には # then: を書けません：${file.storyId} の ${item.entry.id}（どの都市でも起きる場面なので、移る先や` +
+        `エピローグが決まりません。都市を決めて、その都市のフォルダの台本に書いてください）（A scene of the journey's scenario takes no then:）。`);
+    item.entry.journeyId = input.journeyId;
   }
   return result;
+}
+
+/**
+ * The scenes as the checks of a city read them: a scene of the journey's scenario (journey.ink, `journeyId`; docs/16 stage 4a-2)
+ * once for each city of its journey, as that city's scene (it runs in every one of them, as the scene of the city the party is
+ * in); the others as they are. Only for checks: the game's scene list keeps one entry per scene.
+ */
+export function scenesByCity<Scene extends Pick<SceneEntry, "cityId" | "journeyId">>(scenes: readonly Scene[],
+  journeyCities: (journeyId: string) => readonly string[]): (Scene & { cityId: string })[] {
+  return scenes.flatMap((scene) => scene.cityId !== undefined ? [scene as Scene & { cityId: string }]
+    : journeyCities(scene.journeyId ?? "").map((cityId) => ({ ...scene, cityId })));
 }
 
 /**
@@ -155,7 +181,7 @@ export function placeScenes(input: PlaceTableInput): { entry: SceneEntry; head: 
  * own scenario at the folder's root. Not stopped: where a scene is written never changes when it runs.
  */
 export function scenePlacementWarnings(entries: readonly SceneEntry[], file: string, folderCityId: string | undefined): ContentWarning[] {
-  return entries.filter((entry) => entry.cityId !== folderCityId).map((entry) => ({ kind: "scene-placement", message: folderCityId
+  return entries.filter((entry) => entry.cityId !== undefined && entry.cityId !== folderCityId).map((entry) => ({ kind: "scene-placement", message: folderCityId
     ? `場面 ${entry.id} は都市 ${entry.cityId} の場面ですが、都市 ${folderCityId} のフォルダの ${file} に書かれています。` +
       `cities/${entry.cityId}/ の台本に移してください（止めません。A scene of another city's folder）。`
     : `場面 ${entry.id} は都市 ${entry.cityId} の場面ですが、旅行編の台本 ${file} に書かれています。cities/${entry.cityId}/ の台本に移してください` +
@@ -195,11 +221,13 @@ export function insertedSceneEncounter(entry: SceneEntry, landmarkName: (landmar
   landmarksOf: (moment: SceneEntry["at"][number], cityId: string) => readonly string[] = (moment) => ("visit" in moment ? [moment.visit] : [])): { encounter: EncounterDefinition; rule: EncounterEntryRule } {
   // The definition keeps one landmark (its title's place; the checks of today's catalog read it); the scene table's `at` says where it runs.
   // A scene at no visit (a date, a finale, the hotel, … stage 4) has none: its title is its own or its city's.
-  const landmarkId = entry.at.flatMap((moment) => landmarksOf(moment, entry.cityId))[0];
+  // A journey's scene (no city; docs/16 stage 4a-2) runs at the landmarks of every city of its journey: it keeps none.
+  const cityId = entry.cityId;
+  const landmarkId = cityId === undefined ? undefined : entry.at.flatMap((moment) => landmarksOf(moment, cityId))[0];
   const title = entry.title ?? (landmarkId ? landmarkName(landmarkId) : entry.id);
   return {
     encounter: {
-      id: entry.id, cityId: entry.cityId, ...(landmarkId ? { landmarkId } : {}), titleJa: title, descriptionJa: title,
+      id: entry.id, ...(cityId !== undefined ? { cityId } : { journeyId: entry.journeyId }), ...(landmarkId ? { landmarkId } : {}), titleJa: title, descriptionJa: title,
       storyId: knotAddress(entry.story.storyId, entry.story.knot!),
       // The catalog's item fields mirror the tags for the checks that read today's catalog shape (the progression check's
       // item sources and spends, the save's item records); the game applies a place scene's effects from the scene table.
@@ -282,6 +310,8 @@ export type SceneReferences = {
   effects: ReadonlySet<string>;
   /** An item carried through the journey (`"carry": "journey"`) from a city before the scene's: held, given and used there too. */
   carriedInto?: (itemId: string, sceneCityId: string) => boolean;
+  /** Whether an item is carried through the journey (`"carry": "journey"`): a journey's scene gives away and uses only such items. */
+  carried?: (itemId: string) => boolean;
   /**
    * The clues of tourism/catalog.json (`# clue:`, `# on_done: clue`; 2026-11-18): each clue's journey, and the journey of a city.
    * A scene may give a clue of any city of its own journey (手がかり帳 shows the clues of the city or landmark it is opened at).
@@ -297,6 +327,16 @@ export function checkSceneReferences(scene: SceneEntry, refs: SceneReferences): 
   const item = (id: string, what: string, got = false) => {
     const city = refs.items.get(id);
     if (!city) throw new Error(`Unknown item in ${what} of ${where}: ${id} (declare it in encounters/catalog.json items)`);
+    // A journey's scene (journey.ink; docs/16 stage 4a-2) runs in every city: an item is got in its own city only, and only an item
+    // carried through the journey is held there wherever the scene runs (from its city on).
+    if (scene.cityId === undefined) {
+      if (got) throw new Error(`旅行編の場面は品物を渡せません：${where} の ${what} が ${id}（${city} の品物）を渡します。品物はその都市で手に入るので、` +
+        `この場面は cities/${city}/ の台本に書いてください（A scene of the journey's scenario gives no item）。`);
+      if (!refs.carried?.(id) || refs.journeyOfCity(city) !== scene.journeyId)
+        throw new Error(`旅行編の場面で贈る・使う品物は、その旅行編の、旅の間持ち歩く品物（"carry": "journey"）だけです：` +
+          `${where} の ${what} の ${id} は ${city} の品物です（A scene of the journey's scenario gives away and uses only its journey's carried items）。`);
+      return;
+    }
     if (city !== scene.cityId && !(!got && refs.carriedInto?.(id, scene.cityId)))
       throw new Error(`An item of another city in ${what} of ${where}: ${id} belongs to ${city}, the scene is in ${scene.cityId} (A22; ` +
         `an item carried through the journey, "carry": "journey", is held, given and used in the journey's later cities)`);
@@ -307,7 +347,7 @@ export function checkSceneReferences(scene: SceneEntry, refs: SceneReferences): 
   const clue = (id: string, what: string) => {
     if (!refs.clues.has(id)) throw new Error(`Unknown clue in ${what} of ${where}: ${id} (register it in tourism/catalog.json clues)`);
     const journey = refs.clues.get(id);
-    const own = refs.journeyOfCity(scene.cityId);
+    const own = scene.journeyId ?? refs.journeyOfCity(scene.cityId ?? "");
     if (journey !== own)
       throw new Error(`A clue of another journey in ${what} of ${where}: ${id} belongs to ${journey ?? "no journey"}, the scene to ${own ?? "no journey"}`);
   };
@@ -419,6 +459,9 @@ function restTripRuns(context: ThenLoopContext, cityId: string, moment: Extract<
   return "maybe";
 }
 
+/** The city of a scene with a then: (a journey's scene, which has no city, takes no then:: placeScenes stops it). */
+const thenCity = (scene: SceneEntry): string => scene.cityId ?? "";
+
 /**
  * Whether the night of 「休む」 is dropped for good after a scene's `then: move` on the way home: the next 「休む」 leaves from where
  * the move left the party; a scene repeated always that runs on that way home (this one, or another) moves the party on again.
@@ -426,7 +469,7 @@ function restTripRuns(context: ThenLoopContext, cityId: string, moment: Extract<
  * runs there (the night comes: "no").
  */
 function restChain(scenes: readonly SceneEntry[], context: ThenLoopContext, scene: SceneEntry, then: { move: string }): Verdict {
-  const hotel = context.hotel?.(scene.cityId);
+  const hotel = context.hotel?.(thenCity(scene));
   const movers = scenes.filter((item) => item.cityId === scene.cityId && item.repeat === "always" && item.then && "move" in item.then &&
     item.then.move !== hotel && item.at.some((at) => "trip" in at && (!at.to || at.to === hotel)));
   const seen = new Set<string>();
@@ -435,7 +478,7 @@ function restChain(scenes: readonly SceneEntry[], context: ThenLoopContext, scen
     if (seen.has(place)) return verdict;
     seen.add(place);
     const links = movers.map((item) => {
-      const runs = item.at.map((at) => ("trip" in at && (!at.to || at.to === hotel) ? restTripRuns(context, item.cityId, at, place) : "no" as Verdict));
+      const runs = item.at.map((at) => ("trip" in at && (!at.to || at.to === hotel) ? restTripRuns(context, thenCity(item), at, place) : "no" as Verdict));
       const best: Verdict = runs.includes("yes") ? (item.when ? "maybe" : "yes") : runs.includes("maybe") ? "maybe" : "no";
       return { item, best };
     }).filter((link) => link.best !== "no");
@@ -456,7 +499,7 @@ function runsAtMoveTarget(scene: SceneEntry, moment: SceneAt, then: { move: stri
   if ("visit" in moment) return (moment.visit === "any" ? visits.length > 0 : visits.includes(moment.visit)) ? "yes" : "no";
   if ("ticket" in moment) return moment.ticket === placeId ? "yes" : "no";
   if (!("trip" in moment) || (moment.to && moment.to !== placeId) || moment.from === placeId) return "no";
-  return tripLoop(context, scene.cityId, moment, then);
+  return tripLoop(context, thenCity(scene), moment, then);
 }
 
 /**
@@ -484,7 +527,7 @@ function thenLoopOf(scenes: readonly SceneEntry[], scene: SceneEntry, placeLandm
 
 /** A scene before a main step the game needs that always moves elsewhere drops that step each time its moment comes (stage 4). */
 function droppedStep(scenes: readonly SceneEntry[], scene: SceneEntry, then: { move: string }, before: boolean, context: ThenLoopContext): Loop | undefined {
-  const hotel = context.hotel?.(scene.cityId);
+  const hotel = context.hotel?.(thenCity(scene));
   const blocked = scene.at.flatMap((moment): { text: string; sure: boolean }[] => {
     if ("hotel" in moment) return before ? [{ text: "the night", sure: true }] : [];
     if ("depart" in moment) return context.departs?.(moment.depart) ?? true ? [{ text: `the departure from ${moment.depart}`, sure: true }] : [];

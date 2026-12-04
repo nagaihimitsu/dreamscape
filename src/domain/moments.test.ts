@@ -61,15 +61,24 @@ beforeAll(() => {
 
 describe("matching a scene's # at: to a moment (moments.ts)", () => {
   it("reads place at a date and a finale, a bare hotel in the scene's city, and a trip narrowed by its mode, from and to", () => {
-    expect(atMatches({ place: "p" }, { kind: "date", dateId: "d", placeId: "p" }, "c")).toBe(true);
-    expect(atMatches({ place: "p" }, { kind: "finale", cityId: "c", placeId: "q" }, "c")).toBe(false);
-    expect(atMatches({ hotel: "any" }, { kind: "hotel", cityId: "c", placeId: "h" }, "c")).toBe(true);
-    expect(atMatches({ hotel: "any" }, { kind: "hotel", cityId: "other", placeId: "h" }, "c")).toBe(false);
+    expect(atMatches({ place: "p" }, { kind: "date", dateId: "d", placeId: "p" }, { cityId: "c" })).toBe(true);
+    expect(atMatches({ place: "p" }, { kind: "finale", cityId: "c", placeId: "q" }, { cityId: "c" })).toBe(false);
+    expect(atMatches({ hotel: "any" }, { kind: "hotel", cityId: "c", placeId: "h" }, { cityId: "c" })).toBe(true);
+    expect(atMatches({ hotel: "any" }, { kind: "hotel", cityId: "other", placeId: "h" }, { cityId: "c" })).toBe(false);
     const trip = { kind: "trip" as const, cityId: "c", modeId: "walk", from: "a", to: "b" };
-    expect(atMatches({ trip: "walk" }, trip, "c")).toBe(true);
-    expect(atMatches({ trip: "walk", to: "b" }, trip, "c")).toBe(true);
-    expect(atMatches({ trip: "walk", from: "b" }, trip, "c")).toBe(false);
-    expect(atMatches({ trip: "tram" }, trip, "c")).toBe(false);
+    expect(atMatches({ trip: "walk" }, trip, { cityId: "c" })).toBe(true);
+    expect(atMatches({ trip: "walk", to: "b" }, trip, { cityId: "c" })).toBe(true);
+    expect(atMatches({ trip: "walk", from: "b" }, trip, { cityId: "c" })).toBe(false);
+    expect(atMatches({ trip: "tram" }, trip, { cityId: "c" })).toBe(false);
+  });
+
+  it("runs a scene of the journey's scenario (journeyId, no city; docs/16 stage 4a-2) in every city of its journey only", () => {
+    const egypt = { journeyId: "egypt" };
+    expect(atMatches({ hotel: "any" }, { kind: "hotel", cityId: "cairo", placeId: "h" }, egypt)).toBe(true);
+    expect(atMatches({ hotel: "any" }, { kind: "hotel", cityId: "luxor", placeId: "h" }, egypt)).toBe(true);
+    expect(atMatches({ hotel: "any" }, { kind: "hotel", cityId: "milano", placeId: "h" }, egypt)).toBe(false);
+    expect(atMatches({ trip: "taxi" }, { kind: "trip", cityId: "luxor", modeId: "taxi", from: "a", to: "b" }, egypt)).toBe(true);
+    expect(atMatches({ trip: "taxi" }, { kind: "trip", cityId: "milano", modeId: "taxi", from: "a", to: "b" }, egypt)).toBe(false);
   });
 
   it("orders a moment's scenes: negative by priority then file then written order, after <part> by file, positive after", () => {

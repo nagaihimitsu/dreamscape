@@ -149,7 +149,14 @@ export const sceneEntrySchema = z.object({
   id,
   kind: z.enum(SCENE_KINDS),
   title: z.string().min(1).optional(),
-  cityId: id,
+  /** The scene's city: the city its head names, or of the folder it is written in. None for a scene of the journey (`journeyId`). */
+  cityId: id.optional(),
+  /**
+   * A scene of the journey's own scenario (journey.ink at its content folder's root) that names no city (`visit any`, `hotel any`,
+   * a `trip` that names no place): it runs in every city of this journey, as a scene of the city the party is in
+   * (docs/16_SCENARIO_FORMAT.md, stage 4a-2). A scene has a city or a journey, never both.
+   */
+  journeyId: id.optional(),
   /** Where the scene starts: its story file and, in a place file, its knot. */
   story: z.object({ storyId: z.string().regex(STORY_FILE_PATTERN), knot: id.optional() }).strict(),
   main: sceneMainSchema.optional(),
@@ -179,7 +186,8 @@ export const sceneEntrySchema = z.object({
   /** Changes when the scene's knots, the declarations or its data change (a save inside it is then refused). */
   fingerprint: z.string().min(1),
   origin: z.enum(["place", "file", "catalog"]),
-}).strict();
+}).strict().refine((scene) => (scene.cityId === undefined) !== (scene.journeyId === undefined),
+  { message: "A scene has its city (cityId) or, a scene of the journey's scenario, its journey (journeyId)", path: ["cityId"] });
 export type SceneEntry = z.infer<typeof sceneEntrySchema>;
 
 export const generatedScenesSchema = z.object({

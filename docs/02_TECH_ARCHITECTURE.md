@@ -41,7 +41,7 @@ journeys/<journeyId>/         # 旅行編フォルダ（フォルダ名＝旅行
     manifest.json             # 登録（名前・並び順 order・公開状態・都市の順序・通貨・初期値・任意のタイトルの絵）
     journey.data.json         # 旅行編のカタログ（battles・progression・romance・tourism・encounters・learning・presentation・scenes・glossary・shop などの種類を `catalogs` の中に、必要なものだけ）
     cities/<都市>/            # 都市のフォルダ。台本 *.ink（場所ごと）・posts.ink（SNSの投稿）と、<都市>.data.json（都市・地点と移動・交通・ツアー・クイズ）
-    *.ink                     # 旅行編の台本（都市を名指さない場面。まだ使えない）
+    *.ink                     # 旅行編の台本（都市を名指さない場面。旅行編のどの都市でも起きる）
     en/                       # 英語版（下の「英語版」）
     public/assets/            # その旅行編だけが使う画像・音・声
   authoring/                  # 下書き・調査記録・声の記録・配信しない元の絵（ゲームは読み込まない。声の記録 voice/recorded.json だけ content:build も読む）

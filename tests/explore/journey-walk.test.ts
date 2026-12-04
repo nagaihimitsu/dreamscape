@@ -351,9 +351,9 @@ function summary(): string {
     const dateIds = events.filter((event) => event.category === "date" && dates.some((date) => date.id === event.id)).map((event) => event.id);
     const battleIds = [...episodes.filter((episode) => cityIds.includes(episode.cityId)).map((episode) => episode.battleId),
       ...cityIds.flatMap((cityId) => storyBattlesForCity(cityId).map((battle) => battle.battleId))].filter((id) => battles.some((battle) => battle.id === id));
-    const cityEncounters = encounters.encounters.filter((event) => cityIds.includes(event.cityId));
+    const cityEncounters = encounters.encounters.filter((event) => (event.cityId !== undefined ? cityIds.includes(event.cityId) : event.journeyId === journey.id));
     // Moment quizzes (時点のクイズ, # at: depart|epilogue; 2026-11-18): reached or not, counted only (a run may never meet their condition).
-    const momentQuizIds = scenes.filter((scene) => cityIds.includes(scene.cityId)).flatMap((scene) => momentQuizBattle(scene) ?? []);
+    const momentQuizIds = scenes.filter((scene) => scene.cityId !== undefined && cityIds.includes(scene.cityId)).flatMap((scene) => momentQuizBattle(scene) ?? []);
     lines.push(`${journey.id} (${seen.steps} steps, journey end reached ${seen.ends} times):`,
       count("cities reached", cityIds, seen.cities),
       count("cities cleared", cityIds, seen.cleared),

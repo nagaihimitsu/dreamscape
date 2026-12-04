@@ -22,7 +22,10 @@ const optionSchema = z.object({
 }).strict();
 const encounterSchema = z.object({
   id,
-  cityId: id,
+  /** The encounter's city; none for the encounter of a journey's scene (`journeyId`; scene-schemas.ts, docs/16 stage 4a-2). */
+  cityId: id.optional(),
+  /** The journey of a scene of the journey's own scenario (journey.ink): it runs in every city of the journey. */
+  journeyId: id.optional(),
   /** The landmark whose visit it is met at (a place file's scene at another moment, stage 4: none). */
   landmarkId: id.optional(),
   titleJa: japaneseText,
@@ -47,7 +50,7 @@ const encounterSchema = z.object({
     alreadyStoryId: storyId,
   }).strict().optional(),
 }).strict();
-export const encounterCatalogSchema = z.object({
+const encounterCatalogObject = z.object({
   schemaVersion: z.literal(1),
   items: z.array(z.object({
     id, cityId: id, nameJa: japaneseText, descriptionJa: japaneseText,
@@ -67,6 +70,13 @@ export const encounterCatalogSchema = z.object({
   }).strict()),
   encounters: z.array(encounterSchema),
 }).strict();
+/** The encounter catalog the game reads: each encounter has its city or (a journey's scene) its journey, never both. */
+export const encounterCatalogSchema = encounterCatalogObject.superRefine((catalog, context) => {
+  catalog.encounters.forEach((event, index) => {
+    if ((event.cityId === undefined) === (event.journeyId === undefined))
+      context.addIssue({ code: "custom", message: "An encounter has its city (cityId, or its landmark's) or, a journey's scene, its journey", path: ["encounters", index, "cityId"] });
+  });
+});
 const encounterInputSchema = encounterSchema.extend({
   cityId: id.optional(),
   descriptionJa: japaneseText.optional(),
@@ -74,7 +84,7 @@ const encounterInputSchema = encounterSchema.extend({
   options: z.array(optionSchema).optional(),
 });
 /** Author-facing catalog: plain three-choice encounters need no rule boilerplate (other counts list their options). */
-export const encounterCatalogInputSchema = encounterCatalogSchema.extend({
+export const encounterCatalogInputSchema = encounterCatalogObject.extend({
   encounters: z.array(encounterInputSchema),
 });
 export function normalizeEncounterCatalog(

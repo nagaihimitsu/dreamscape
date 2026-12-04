@@ -208,7 +208,7 @@ export function tourSceneWarnings(content: Pick<TourCheckContent, "root" | "tour
   const warnings: ContentWarning[] = [];
   const hasThen = (scene: TourCheckContent["scenes"][number]) => !!scene.then || scene.options.some((option) => !!option.then);
   const tourCities = new Set(content.tours.map((item) => item.tour.cityId));
-  for (const scene of content.scenes.filter((item) => tourCities.has(item.cityId) && hasThen(item)))
+  for (const scene of content.scenes.filter((item) => item.cityId !== undefined && tourCities.has(item.cityId) && hasThen(item)))
     if (scene.at.some((moment) => "hotel" in moment) && typeof scene.priority === "number" && scene.priority > 0)
       warnings.push({ kind: "tour-note", message: `Then: on a booked tour's morning: the hotel scene ${scene.id} (after the night) has a then:, ` +
         `and ${scene.cityId} has a tour; on the morning a booked tour starts the then: does not run (A20; not stopped)` });
