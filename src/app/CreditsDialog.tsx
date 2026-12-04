@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ImageCredit } from "../components/ImageCredit";
 import { Modal, ModalTitle } from "../components/Modal";
 import {
@@ -210,18 +210,21 @@ export function CreditsList({ photos, sounds = [], music = [], ambience = [], vo
   </div>;
 }
 
-/** 「出典・権利の一覧」 (WP20b), opened from the title screen and from ≡メニュー → 「画面の出典」 (ゲームの設定 until 2026-11-20). */
-export function CreditsDialog({ onClose }: { onClose: () => void }) {
-  const [photos] = useState(photoCredits);
-  const [sounds] = useState(soundCredits);
-  const [music] = useState(musicCredits);
-  const [ambience] = useState(ambienceCredits);
-  // English play has no voices (2026-11-29): nor their credits.
-  const [voices] = useState(() => (inEnglish ? [] : voiceCredits()));
-  const [movies] = useState(movieCredits);
+/**
+ * 「出典・権利の一覧」 (WP20b), opened from the title screen and from ≡メニュー → 「画面の出典」 (ゲームの設定 until 2026-11-20).
+ * It lists the photos and sounds of the journeys whose content is loaded (the open journey's: src/content/index.ts
+ * loadJourneyContent), so on a title whose journey's content is still coming (`journeyReady` false, JourneyContentGate)
+ * it waits for it.
+ */
+export function CreditsDialog({ journeyReady = true, onClose }: { journeyReady?: boolean; onClose: () => void }) {
+  const lists = useMemo(() => journeyReady ? {
+    photos: photoCredits(), sounds: soundCredits(), music: musicCredits(), ambience: ambienceCredits(),
+    // English play has no voices (2026-11-29): nor their credits.
+    voices: inEnglish ? [] : voiceCredits(), movies: movieCredits(),
+  } : undefined, [journeyReady]);
   const licences = useThirdPartyLicenses();
   return <Modal labelledBy="credits-title" className="credits-modal" onClose={onClose} settlePresses closeOnBackdrop>
     <ModalTitle id="credits-title" onClose={onClose} closeTestId="credits-close">{t("出典・権利の一覧")}</ModalTitle>
-    <CreditsList photos={photos} sounds={sounds} music={music} ambience={ambience} voices={voices} movies={movies} licences={licences} />
+    {lists ? <CreditsList {...lists} licences={licences} /> : <p role="status">{t("読み込み中…")}</p>}
   </Modal>;
 }

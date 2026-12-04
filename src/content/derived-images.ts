@@ -1,6 +1,5 @@
-import imageJourneyData from "./generated/image-journeys.json";
 import { derivedImageFile, type DerivedImageKind } from "./code-images";
-import { imageJourneyIndexSchema } from "./credits";
+import { gameCatalog } from "./game-catalogs";
 import type { TourismAsset } from "./tourism-schemas";
 
 // content:build writes a reduced copy of every photo that getPlacePhoto
@@ -9,12 +8,20 @@ import type { TourismAsset } from "./tourism-schemas";
 // keep the photo's credit; the screens that show them say they are reduced
 // and cropped (credits.ts DERIVED_PHOTO_NOTE_JA).
 
-const journeyOfAsset = new Map(Object.entries(imageJourneyIndexSchema.parse(imageJourneyData).journeys)
-  .flatMap(([journeyId, assetIds]) => assetIds.map((assetId): [string, string] => [assetId, journeyId])));
+/** Which journey gives each tourism photo, of the journeys loaded (generated/image-journeys.json; src/content/game-catalogs.ts). */
+const imageJourneys = gameCatalog<{ journeys: Record<string, string[]> }>("image-journeys.json").journeys;
+/** The journey of each photo by its ID, made again when a journey's part has added photos. */
+let journeyOfAsset = { journeys: -1, of: new Map<string, string>() };
+function assetJourney(assetId: string): string | undefined {
+  if (journeyOfAsset.journeys !== Object.keys(imageJourneys).length)
+    journeyOfAsset = { journeys: Object.keys(imageJourneys).length, of: new Map(Object.entries(imageJourneys)
+      .flatMap(([journeyId, assetIds]) => assetIds.map((id): [string, string] => [id, journeyId]))) };
+  return journeyOfAsset.of.get(assetId);
+}
 
 /** The served path of a photo's reduced copy (relative to the game's base URL). */
 export function derivedImagePath(asset: Pick<TourismAsset, "id">, kind: DerivedImageKind): string {
-  const journeyId = journeyOfAsset.get(asset.id);
+  const journeyId = assetJourney(asset.id);
   if (!journeyId) throw new Error(`No journey provides the tourism image ${asset.id}`);
   return derivedImageFile(journeyId, asset.id, kind);
 }

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useSyncExternalStore } from "react";
-import soundVolumeData from "../content/generated/sound-volumes.json";
+import { gameCatalog } from "../content/game-catalogs";
 import { soundPath, type SystemSoundId } from "../content/sounds";
 import {
   audioContext, decodedSoundCache, fetchSound, madeAudioContext, onAudioStateChange, onPageHidden, runningAudioContext, wantAudio,
@@ -15,7 +15,7 @@ import { served } from "../components/served";
 // or play is skipped and the game goes on. No sound tells a relationship value.
 
 /** Every registered sound's volume against the others (content:build, scripts/sound-files.ts). */
-const volumes: Readonly<Partial<Record<string, number>>> = soundVolumeData;
+const volumes = gameCatalog<Readonly<Partial<Record<string, number>>>>("sound-volumes.json");
 /** The small sounds of taps and dialogs, fetched as soon as the audio runs: a click heard late is worse than none. */
 const UI_SOUNDS: readonly SystemSoundId[] = ["ui_tap", "ui_confirm", "ui_open", "ui_close"];
 /** How many decoded sounds stay in memory (the most recently used ones). */

@@ -1,16 +1,48 @@
 import { describe, expect, it } from "vitest";
 import { battleQuizzes, cityContents, stories } from "../content";
 import { bundledParts } from "../content/journey-part-files.all";
+import { partRule, type FieldRule } from "../content/catalog-rules";
+import { gameCatalog } from "../content/game-catalogs";
 import { journeys } from "../content/journeys";
 import { newJourney } from "../dev/scenario-builders";
 import { destinationChoicesOf, getTravelDestinations } from "./travel-destinations";
 import { beginTravelEvent } from "./travel-game";
 
 // A production page loads only the open journey's part of the content (src/content/index.ts loadJourneyContent): its
-// cities, stories and quizzes. The unit tests bring every part with the game (journey-part-files.all.ts), so these
-// take the other journeys' parts out again, as a page that opened the journey (or was reloaded on it) has them.
+// cities, stories and quizzes, and its part of the catalogs (src/content/game-catalogs.ts). The unit tests bring every
+// part with the game (journey-part-files.all.ts), so these take the other journeys' parts out again, as a page that
+// opened the journey (or was reloaded on it) has them.
 
-type JourneyPart = { journeyId: string; stories: Record<string, string>; quizzes: Record<string, unknown>; travel: Record<string, unknown> };
+type JourneyPart = {
+  journeyId: string; stories: Record<string, string>; quizzes: Record<string, unknown>; travel: Record<string, unknown>;
+  catalogs: Record<string, unknown>;
+};
+
+/**
+ * Takes a journey's part of a catalog value (`part`, as addCatalogPart added it) out of `target`, but for a record's keys
+ * the open journey's part (`own`) gives too (each gives the same value: a word both journeys define); returns what puts it back.
+ */
+function takeCatalogPart(target: unknown, part: unknown, rule: FieldRule, own: unknown): (() => void)[] {
+  if (rule.mode === "concat") {
+    const list = target as unknown[];
+    const before = [...list];
+    const taken = new Set(part as unknown[]);
+    list.splice(0, list.length, ...before.filter((item) => !taken.has(item)));
+    return [() => { list.splice(0, list.length, ...before); }];
+  }
+  if (rule.mode === "record" || rule.mode === "layers") {
+    const record = target as Record<string, unknown>;
+    return Object.keys(part as object).filter((key) => !Object.hasOwn((own ?? {}) as object, key)).map((key) => {
+      const value = record[key];
+      delete record[key];
+      return () => { record[key] = value; };
+    });
+  }
+  if (rule.mode === "nested")
+    return Object.entries(part as Record<string, unknown>).flatMap(([key, value]) =>
+      takeCatalogPart((target as Record<string, unknown>)[key], value, rule.fields[key], (own as Record<string, unknown> | undefined)?.[key]));
+  return [];
+}
 
 /** Takes every journey's part but `journeyId`'s out of the content; returns what puts them back. */
 function onlyJourneyLoaded(journeyId: string): () => void {
@@ -31,8 +63,11 @@ function onlyJourneyLoaded(journeyId: string): () => void {
     take(cityContents, Object.keys(part.travel).filter((id) => !(id in own.travel)));
     take(stories, Object.keys(part.stories).filter((id) => !(id in own.stories)));
     take(battleQuizzes, Object.keys(part.quizzes).filter((id) => !(id in own.quizzes)));
+    for (const [kind, catalogPart] of Object.entries(part.catalogs))
+      removed.push(...takeCatalogPart(gameCatalog(kind), catalogPart, partRule(kind)!, own.catalogs[kind]));
   }
-  return () => removed.forEach((put) => put());
+  // Put back in the reverse order: a list taken out twice (two journeys' parts) gets its first state last.
+  return () => removed.reverse().forEach((put) => put());
 }
 
 describe("a page that opened one journey (only its part of the content loaded)", () => {

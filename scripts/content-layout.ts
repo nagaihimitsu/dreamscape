@@ -42,94 +42,12 @@ export const JOURNEY_CATALOG_KIND = "journeys/catalog.json";
 export const SAMPLE_JOURNEY_ID = "sample_trip";
 export const SAMPLE_JOURNEY_DIRECTORY = `authoring/templates/${SAMPLE_JOURNEY_ID}`;
 
-/**
- * How one key of a catalog file is merged across layers.
- * - same: every layer that sets it must use an identical value (schemaVersion).
- * - concat: arrays are concatenated, core first, then the journeys in order.
- * - record: objects are merged in layer order; a key may be defined once
- *   (equalDuplicates: a repeated key is accepted when its value is identical).
- * - core: only the core layer may set it.
- * - layers: every layer keeps its own value, by layer ID (`core` for the core
- *   layer's); a journey's value is read over the core's by the code that uses it.
- * - nested: an object whose own keys follow a nested table.
- */
-export type FieldRule =
-  | { readonly mode: "same" | "concat" | "core" | "layers" }
-  | { readonly mode: "record"; readonly equalDuplicates?: boolean }
-  | { readonly mode: "nested"; readonly fields: FieldTable };
-/** Output key order is the table order (the key order of the current files). */
-export type FieldTable = { readonly [key: string]: FieldRule };
+// The rules live with the game (src/content/catalog-rules.ts): the game adds each journey's part of the catalogs to the
+// shared part with the same rules as content:build merges the layers (docs/15_JOURNEY_PACKS.md stage 2a).
+export { CATALOG_RULES, type CatalogRule, type FieldRule, type FieldTable } from "../src/content/catalog-rules";
+import { CATALOG_RULES, type CatalogRule, type FieldTable, type MergedKind } from "../src/content/catalog-rules";
 
-/** A catalog is merged key by key (`fields`) or provided as a whole file by the core layer only (`file: "core"`). */
-export type CatalogRule =
-  /** `schemaVersion`: the version an absent or new empty catalog of the kind gets (default 1). */
-  | { readonly kind: string; readonly fields: FieldTable; readonly schemaVersion?: number }
-  | { readonly kind: string; readonly file: "core" };
-
-const same = { mode: "same" } as const;
-const concat = { mode: "concat" } as const;
-const record = { mode: "record" } as const;
-const core = { mode: "core" } as const;
-const layers = { mode: "layers" } as const;
-const entries = { schemaVersion: same, entries: concat };
-
-export const CATALOG_RULES = [
-  { kind: "battles/catalog.json", fields: { schemaVersion: same, battles: concat } },
-  { kind: "encounters/catalog.json", fields: { schemaVersion: same, items: concat, encounters: concat } },
-  { kind: "encounters/entry-rules.json", fields: entries, schemaVersion: 2 },
-  // 旅の図鑑's terms (optional; src/content/glossary.ts).
-  { kind: "glossary/terms.json", fields: { schemaVersion: same, terms: concat } },
-  { kind: "learning/details.json", fields: { schemaVersion: same, questions: record } },
-  // The words of the countries visited (optional; src/content/local-words.ts).
-  { kind: "learning/local-words.json", fields: { schemaVersion: same, words: concat } },
-  { kind: "learning/translations.json", fields: { schemaVersion: same, questions: record } },
-  { kind: "learning/word-meanings.json", fields: { schemaVersion: same, words: { mode: "record", equalDuplicates: true } } },
-  {
-    kind: "presentation/characters.json",
-    fields: {
-      schemaVersion: same,
-      battleCharacters: record,
-      characters: concat,
-      expressionIds: core,
-      wardrobe: { mode: "nested", fields: { regions: core, countries: core, cities: record, scenes: record } },
-    },
-  },
-  // The ambience (環境音) of each layer's public/assets/ambience/, where it comes from, and a journey's places' own tracks
-  // (`play`, by layer; 2026-11-13; scripts/ambience-files.ts).
-  { kind: "presentation/ambience.json", fields: { schemaVersion: same, sources: concat, tracks: concat, play: layers } },
-  { kind: "presentation/dialogue-expressions.json", fields: entries },
-  { kind: "presentation/dialogue-reactions.json", fields: entries },
-  // The background music of each layer's public/assets/bgm/, where it comes from, and which track plays where (`play`:
-  // the core layer's every usual track, a journey's its own over them; 2026-11-12; scripts/music-files.ts).
-  { kind: "presentation/music.json", fields: { schemaVersion: same, sources: concat, tracks: concat, play: layers } },
-  { kind: "presentation/own-artwork.json", fields: { schemaVersion: same, artworks: concat } },
-  // The sound effects of each layer's public/assets/se/ and where they come from (2026-11-12; scripts/sound-files.ts).
-  { kind: "presentation/sounds.json", fields: { schemaVersion: same, sources: concat, sounds: concat } },
-  { kind: "progression/journey.json", fields: { schemaVersion: same, episodes: concat, storyBattles: concat } },
-  // The story state an author declares (flags, people, named conditions; the unified event design, stage 3a).
-  { kind: "progression/story.json", fields: { schemaVersion: same, flags: concat, people: concat, conditions: record, heroineSns: record } },
-  { kind: "romance/balance.json", file: "core" },
-  { kind: "romance/date_catalog.json", fields: { schemaVersion: same, dates: concat } },
-  { kind: "romance/date_destinations.json", fields: { schemaVersion: same, destinations: concat } },
-  { kind: "romance/effect_catalog.json", fields: { schemaVersion: same, effects: concat } },
-  {
-    kind: "romance/presentation.json",
-    fields: { schemaVersion: same, ending: core, backgrounds: record, emotions: core, memories: record },
-  },
-  {
-    kind: "romance/progression.json",
-    fields: { schemaVersion: same, stages: core, confession: core, memoryCallbacks: concat, fallbackMemoryCallbackJa: core },
-  },
-  { kind: "romance/response_profiles.json", file: "core" },
-  // The scene JSON: what a place file's tags cannot say, by scene ID (sources; stage 3a, 3.7).
-  { kind: "scenes/catalog.json", fields: { schemaVersion: same, scenes: concat } },
-  // Free time's shops and the heroine's outfits they sell (optional; 2026-11-20; src/content/shop.ts).
-  { kind: "shop/catalog.json", fields: { schemaVersion: same, shops: concat, outfits: concat } },
-  { kind: "tourism/catalog.json", fields: { schemaVersion: same, assets: concat, landmarks: concat, clues: concat } },
-] as const satisfies readonly CatalogRule[];
-
-/** A catalog merged from layer files. */
-export type MergedKind = (typeof CATALOG_RULES)[number]["kind"];
+export type { MergedKind } from "../src/content/catalog-rules";
 
 /**
  * The catalogs the core layer may hold: the base system shared by every

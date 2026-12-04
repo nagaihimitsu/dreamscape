@@ -1,13 +1,12 @@
 import { z } from "zod";
-import imageJourneyData from "./generated/image-journeys.json";
-import soundData from "./generated/content/presentation/sounds.json";
 import musicData from "./generated/music.json";
 import ambienceData from "./generated/ambience.json";
 import { landmarks, presentation, tourismAssets } from "./index";
+import { gameCatalog } from "./game-catalogs";
 import { journeyFilesShip, type Journey, type OpeningMovieCredit } from "./journey-catalog";
 import { journeys } from "./journeys";
 import { observationPhotoIds, type LandmarkDefinition, type TourismAsset } from "./tourism-schemas";
-import { soundCatalogSchema, type SoundEntry, type SoundSource } from "./sounds";
+import type { SoundCatalog, SoundEntry, SoundSource } from "./sounds";
 import { musicDataSchema } from "./music";
 import { ambienceDataSchema } from "./ambience";
 
@@ -136,14 +135,15 @@ export const imageJourneyIndexSchema = z.object({
 }).strict();
 
 /**
- * The photo credits of the generated content (every served tourism photo), for the credits list. A production build
+ * The photo credits of the journeys whose content is loaded (every tourism photo they serve; the open journey's: a
+ * production page loads only its part, src/content/index.ts loadJourneyContent), for the credits list. A production build
  * (`production`) serves no file of a journey players cannot open yet (journeyFilesShip; scripts/withheld-files.ts),
  * so the list leaves its photos out; the development server serves and lists them.
  */
 export function photoCredits(production: boolean = import.meta.env.PROD): JourneyPhotoCredits[] {
   const credits = groupPhotoCredits({
     journeys, tourismAssets, landmarks, backgrounds: presentation.backgrounds,
-    imageJourneys: imageJourneyIndexSchema.parse(imageJourneyData).journeys,
+    imageJourneys: gameCatalog<z.output<typeof imageJourneyIndexSchema>>("image-journeys.json").journeys,
   });
   const shipped = new Set(journeys.filter(journeyFilesShip).map((journey) => journey.id));
   return production ? credits.filter((journey) => shipped.has(journey.journeyId)) : credits;
@@ -178,9 +178,9 @@ export function groupSoundCredits(catalog: { sources: readonly SoundSource[]; so
   return [...credits.values()].filter((credit) => credit.usesJa.length > 0);
 }
 
-/** The sound effects' sources of the generated content (every layer's presentation/sounds.json), for the credits list. */
+/** The sound effects' sources of the content loaded (presentation/sounds.json of the core layer and the journeys loaded), for the credits list. */
 export function soundCredits(): SoundCredit[] {
-  return groupSoundCredits(soundCatalogSchema.parse(soundData));
+  return groupSoundCredits(gameCatalog<SoundCatalog>("presentation/sounds.json"));
 }
 
 /** The music's sources (every layer's presentation/music.json, generated/music.json), for the credits list: its tracks' uses. */

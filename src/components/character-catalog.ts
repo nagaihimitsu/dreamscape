@@ -1,12 +1,14 @@
-import characterData from "../content/generated/content/presentation/characters.json";
+import type { z } from "zod";
+import { gameCatalog } from "../content/game-catalogs";
 import {
-  battleCharacterId, characterCatalogSchema, characterImage, resolveCharacterCostume, type CharacterAsset, type CostumeContext,
+  battleCharacterId, characterImage, resolveCharacterCostume, type characterCatalogSchema, type CharacterAsset, type CostumeContext,
 } from "../content/character-assets";
 
-// The standing pictures of the characters (presentation/characters.json), read once for the portraits
-// (CharacterPortrait.tsx) and for the background loading of the figures a scene is about to show (src/media/preload-ahead.ts).
+// The standing pictures of the characters (presentation/characters.json) of the journeys loaded (src/content/game-catalogs.ts;
+// content:build wrote them in their schema's form), for the portraits (CharacterPortrait.tsx) and for the background
+// loading of the figures a scene is about to show (src/media/preload-ahead.ts).
 
-export const characterCatalog = characterCatalogSchema.parse(characterData);
+export const characterCatalog = gameCatalog<z.output<typeof characterCatalogSchema>>("presentation/characters.json");
 
 export function findCharacter(characterId: string): CharacterAsset | undefined {
   return characterCatalog.characters.find((item) => item.id === characterId);

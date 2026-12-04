@@ -37,7 +37,7 @@ export function LineStage({ frame, names, compact = false, children }: {
   children: ReactNode;
 }) {
   if (frame.phone) return <PhoneScreen phone={frame.phone} speaker={frame.speaker} personId={frame.speakerPersonId}
-    names={{ people: PERSON_NAMES, ...names }} compact={compact}>{children}</PhoneScreen>;
+    names={{ people: peopleNames(), ...names }} compact={compact}>{children}</PhoneScreen>;
   if (frame.letter) return <LetterSheet letter={frame.letter}>{children}</LetterSheet>;
   return <>{children}</>;
 }
@@ -51,8 +51,16 @@ function useScrolledToEnd<T extends HTMLElement>(line: unknown) {
   return box;
 }
 
-/** The names of progression/story.json people by ID: a person's messages (`# speaker: <person ID>`) show their name. */
-const PERSON_NAMES: Readonly<Record<string, string>> = Object.fromEntries(storyState.people.map((person) => [person.id, person.nameJa]));
+/**
+ * The names of progression/story.json people by ID: a person's messages (`# speaker: <person ID>`) show their name. Of the
+ * journeys loaded: made again when a journey's part has added people (src/content/index.ts loadJourneyContent).
+ */
+let personNames: { count: number; names: Readonly<Record<string, string>> } = { count: -1, names: {} };
+function peopleNames(): Readonly<Record<string, string>> {
+  if (personNames.count !== storyState.people.length)
+    personNames = { count: storyState.people.length, names: Object.fromEntries(storyState.people.map((person) => [person.id, person.nameJa])) };
+  return personNames.names;
+}
 
 function PhoneScreen({ phone, speaker, personId, names, compact, children }: {
   phone: PhoneLine; speaker: Speaker; personId: string | undefined; names: PhoneNames; compact: boolean; children: ReactNode;

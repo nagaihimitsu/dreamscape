@@ -1,6 +1,7 @@
-import { z } from "zod";
+import type { z } from "zod";
 import { battles, cityContents, scenes, storyState } from "../content";
-import characterData from "../content/generated/content/presentation/characters.json";
+import type { characterCatalogSchema } from "../content/character-assets";
+import { gameCatalog } from "../content/game-catalogs";
 import { getJourneyForCity } from "../content/journeys";
 import { INSERTED_KINDS } from "../content/scene-schemas";
 import { battleCityId } from "./chapter";
@@ -16,9 +17,6 @@ import { cityReached } from "./round-trip";
 /** One person met: the entry's ID (a person of progression/story.json, or `quiz:<battle ID>` for a quiz's own partner). */
 export type MetEntry = { id: string; cityId: string; nameJa: string; descriptionJa?: string; characterId?: string };
 
-/** The quizzes whose partner a journey's portraits name (presentation/characters.json `battleCharacters`: quiz → character). */
-const BATTLE_CHARACTERS: Readonly<Record<string, string>> =
-  z.record(z.string(), z.string()).optional().parse((characterData as { battleCharacters?: unknown }).battleCharacters) ?? {};
 
 /** The ID of a quiz's own partner, when no declared person stands for them. */
 const quizPartnerId = (battleId: string) => `quiz:${battleId}`;
@@ -94,7 +92,8 @@ function quizPartnerEntry(battleId: string): MetEntry | undefined {
   const battle = battles.find((item) => item.id === battleId);
   const cityId = battle && battleCityId(battle.id);
   if (!battle || !cityId) return undefined;
-  const characterId = BATTLE_CHARACTERS[battle.id];
+  // The quizzes whose partner a journey's portraits name (presentation/characters.json `battleCharacters`: quiz → character).
+  const characterId = gameCatalog<z.output<typeof characterCatalogSchema>>("presentation/characters.json").battleCharacters?.[battle.id];
   const inCity = storyState.people.filter((item) => item.cityId === cityId);
   const named = inCity.find((item) => item.nameJa === battle.enemyNameJa);
   const person = named ?? (characterId === undefined ? undefined : inCity.find((item) => item.characterId === characterId));
