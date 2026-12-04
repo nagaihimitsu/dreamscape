@@ -140,15 +140,13 @@ describe("battle content contract", () => {
     });
     await expect(buildContent(fixture, false)).rejects.toThrow("A normal quiz needs three questions; a city finale needs five");
     await changeQuiz((quiz) => {
-      // Its other English levels keep the same marks in order (checked first), so they change with it.
-      for (const options of [quiz.questions[0].options, ...Object.values(quiz.questions[0].levels ?? {}).map((level: any) => level.options)])
-        options[0].id = options[1].id;
+      quiz.questions[0].options[0].id = quiz.questions[0].options[1].id;
     });
     await expect(buildContent(fixture, false)).rejects.toThrow(
       "Duplicate quiz option ID",
     );
     await changeQuiz((quiz) => {
-      quiz.questions[0].options[0].textEn = quiz.questions[0].options[1].textEn;
+      quiz.questions[0].options[0].textJa = quiz.questions[0].options[1].textJa;
     });
     await expect(buildContent(fixture, false)).rejects.toThrow(
       "Duplicate quiz option text",
@@ -181,14 +179,14 @@ describe("battle content contract", () => {
     await expect(buildContent(fixture, false)).rejects.toThrow(/claimType[\s\S]*Invalid option/);
   });
 
-  it("warns about Japanese questions and English explanations without stopping the build (data-language)", async () => {
+  it("warns about a Japanese field without Japanese without stopping the build (data-language)", async () => {
     const languageWarnings = async () => (await buildContent(fixture, false)).warnings.filter((warning) => warning.kind === "data-language");
     expect(await languageWarnings()).toEqual([]);
-    // The English fields (a question in Japanese; its translation's source is checked on its own, so read with the schema here).
-    const japaneseQuestion = structuredClone(quizData);
-    japaneseQuestion.questions[0].questionEn = "どこに座っていますか？";
-    expect(dataLanguageWarnings(quizSchema, japaneseQuestion, "q.json").map((warning) => warning.message)).toEqual([
-      "クイズの英語の欄が英文になっていません：q.json の questions[0].questionEn「どこに座っていますか？」。クイズの画面と英語ノートは、この欄を英文として扱います（止めません）。"]);
+    // A question in English (read with the schema here).
+    const englishQuestion = structuredClone(quizData);
+    englishQuestion.questions[0].questionJa = "Where is he sitting?";
+    expect(dataLanguageWarnings(quizSchema, englishQuestion, "q.json").map((warning) => warning.message)).toEqual([
+      "日本語の欄に日本語がありません：q.json の questions[0].questionJa「Where is he sitting?」。画面はこの欄を日本語の文として出します（止めません）。"]);
     await changeQuiz((quiz) => {
       quiz.questions[0].correctExplanationJa = "He sits in the center.";
     });

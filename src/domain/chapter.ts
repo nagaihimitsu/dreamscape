@@ -207,8 +207,7 @@ export function leaveBattleResult(state: GameState, expectedRevision: number, ne
 
 /**
  * Records the episodes whose battle is finished; only a finale marks the whole city. completedEpisodeIds only grows at its
- * end, so it is the order the episodes were completed in; the current city's episodes completed now also go after today's
- * headlines (the travel state's `todayEpisodeIds`, save v23; the night's recap).
+ * end, so it is the order the episodes were completed in.
  */
 function recordEpisodes(state: GameState): GameState {
   const completedEpisodeIds = [...state.completedEpisodeIds];
@@ -233,13 +232,10 @@ function recordEpisodes(state: GameState): GameState {
   }
   if (completedEpisodeIds.length === state.completedEpisodeIds.length && completedCityIds.length === state.completedCityIds.length)
     return state;
-  const today = completedEpisodeIds.slice(state.completedEpisodeIds.length)
-    .filter((id) => episodes.some((episode) => episode.id === id && episode.cityId === state.currentCityId));
   // A new episode is the latest thing finished: 前回までのあらすじ no longer follows a date before it (recapDateId).
   const { recapDateId: _recapDate, ...rest } = state;
   // Each episode completed now is timed for 旅の記録 (lived-times.ts).
-  return withLivedTimes({ ...(completedEpisodeIds.length > state.completedEpisodeIds.length ? rest : state), completedEpisodeIds, completedCityIds,
-    travel: today.length ? { ...state.travel, todayEpisodeIds: [...state.travel.todayEpisodeIds, ...today] } : state.travel },
+  return withLivedTimes({ ...(completedEpisodeIds.length > state.completedEpisodeIds.length ? rest : state), completedEpisodeIds, completedCityIds },
   completedEpisodeIds.slice(state.completedEpisodeIds.length));
 }
 /** A battle's result: the episodes (and the city) its play completes. */

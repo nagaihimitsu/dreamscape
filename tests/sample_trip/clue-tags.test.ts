@@ -141,7 +141,7 @@ describe("a clue heard in conversation", () => {
 describe("the clue book for a clue heard in conversation", () => {
   const book = (props: Partial<Parameters<typeof ClueBookPage>[0]>) =>
     renderToStaticMarkup(createElement(ClueBookPage, { discoveredIds: [RAIN], onClose: () => {}, ...props }));
-  const reasoning = { caseClueIds: [RAIN, "smp_obs_mihon_market_timer", "smp_obs_mihon_market_rows"], claimText: "", questionEn: "Which one?",
+  const reasoning = { caseClueIds: [RAIN, "smp_obs_mihon_market_timer", "smp_obs_mihon_market_rows"], claimText: "",
     selectedIds: [], maxSelections: 1 as const, selectionEnabled: true, canToggle: () => true, onSelect: () => {} };
   const provenance = (markup: string) => [...markup.matchAll(/class="case-provenance">([^<]*)</gu)].map((match) => match[1]);
 

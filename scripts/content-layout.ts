@@ -54,14 +54,13 @@ export type { MergedKind } from "../src/content/catalog-rules";
 /**
  * The catalogs the core layer may hold: the base system shared by every
  * journey (balance, response profiles, the common date effects, global
- * presentation, romance stages, the shared dictionary, the characters and the
+ * presentation, romance stages, the characters and the
  * list of artwork made for Dreamscape that the root public/ serves, the
  * shared sound effects, the shared background music and the shared ambience).
  * Every other catalog, and every city, travel, story and quiz file, belongs
  * to a journey folder.
  */
 export const CORE_LAYER_KINDS: ReadonlySet<MergedKind> = new Set<MergedKind>([
-  "learning/word-meanings.json",
   "presentation/ambience.json",
   "presentation/characters.json",
   "presentation/music.json",
@@ -189,10 +188,10 @@ export const scenarioStoryId = (fileName: string) => `places/${fileName}`;
  * (`transit`); its tours, its quizzes and example quizzes. Either file may give parts of catalogs (`catalogs`, by the
  * catalog's kind, merged like the layers: the journey's data file first, then the cities' in the manifest's order).
  */
-export const DATA_SECTIONS = ["schemaVersion", "city", "travel", "travelSettings", "transit", "tours", "quizzes", "exampleQuizzes", "catalogs"] as const;
+export const DATA_SECTIONS = ["schemaVersion", "city", "travel", "travelSettings", "transit", "tours", "quizzes", "catalogs"] as const;
 export type DataSection = (typeof DATA_SECTIONS)[number];
 /** The sections only a city's data file has. */
-export const CITY_DATA_SECTIONS: ReadonlySet<DataSection> = new Set<DataSection>(["city", "travel", "travelSettings", "transit", "tours", "quizzes", "exampleQuizzes"]);
+export const CITY_DATA_SECTIONS: ReadonlySet<DataSection> = new Set<DataSection>(["city", "travel", "travelSettings", "transit", "tours", "quizzes"]);
 
 /**
  * Classify a file by its path relative to its layer (posix separators).
@@ -228,9 +227,8 @@ export function classifyContentFile(relative: string, layer: LayerType): Content
     const story = /^([^/.]+)\.ink$/u.exec(name);
     if (story) return { type: "story", id: scenarioStoryId(story[1]), cityId };
   }
-  // Until stage 4c (docs/16_SCENARIO_FORMAT.md): Milano's English notes (stories/learning/, the English notebook's; gone in
-  // 4b) and a story of one scene in its own file (stories/<folder>/<name>.ink, story ID <folder>/<name>; no journey has one,
-  // the checks of that form still use it). Place files and posts are only in cities/ and at the layer's root.
+  // Until stage 4c (docs/16_SCENARIO_FORMAT.md): a story of one scene in its own file (stories/<folder>/<name>.ink, story
+  // ID <folder>/<name>; no journey has one, the checks of that form still use it). Place files and posts are only in cities/ and at the layer's root.
   const oneScene = /^stories\/((?!places\/|posts\/)[^/.]+\/[^/.]+)\.ink$/u.exec(relative);
   if (oneScene) return { type: "story", id: oneScene[1] };
   return { type: "unknown" };

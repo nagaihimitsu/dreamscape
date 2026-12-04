@@ -39,10 +39,6 @@ const encounterSchema = z.object({
   sources: z.array(quizQuestionSchema.shape.sources.element),
   quiz: z.object({
     question: quizQuestionSchema,
-    translations: z.object({
-      questionJa: japaneseText,
-      options: z.object({ A: japaneseText, B: japaneseText, C: japaneseText }).strict(),
-    }).strict(),
     chancePercent: z.number().int().min(0).max(100),
     rewardItemId: id,
     wonStoryId: storyId,

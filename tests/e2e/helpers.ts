@@ -47,7 +47,7 @@ export const isPackPath = (pathname: string): boolean => /\/journeys\/[a-z][a-z0
  */
 export const tier = { gate: "@gate", prod: "@prod", smoke: "@smoke" } as const;
 
-/** Keys the game writes (saves, backups, English notes, presentation settings). */
+/** Keys the game writes (saves, backups, the journeys' records, presentation settings). */
 const gameKeyPrefix = "dreamscape.";
 
 /**

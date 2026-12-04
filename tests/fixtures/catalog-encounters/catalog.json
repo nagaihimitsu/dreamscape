@@ -303,32 +303,22 @@
       "quiz": {
         "question": {
           "id": "test_galleria_wish_bull_city",
-          "questionEn": "Which city does the bull mosaic in the Galleria represent?",
+          "questionJa": "ガッレリアの雄牛のモザイクが表す都市はどこ？",
           "options": [
             {
               "id": "A",
-              "textEn": "Milan."
+              "textJa": "ミラノ。"
             },
             {
               "id": "B",
-              "textEn": "Turin."
+              "textJa": "トリノ。"
             },
             {
               "id": "C",
-              "textEn": "Venice."
+              "textJa": "ヴェネツィア。"
             }
           ],
           "correctOptionId": "B",
-          "vocabularyJa": [
-            {
-              "word": "mosaic",
-              "meaning": "モザイク"
-            },
-            {
-              "word": "represent",
-              "meaning": "表す"
-            }
-          ],
           "hintJa": "床のそばの案内を思い出そう。",
           "correctExplanationJa": "雄牛はトリノの紋章。ミラノの床で、別の街の印の上に人が集まっている。",
           "incorrectExplanationJa": "床がある都市はミラノ。描かれた雄牛が表す都市はトリノで、ヴェネツィアでもない。",
@@ -343,14 +333,6 @@
             }
           ],
           "difficulty": "easy"
-        },
-        "translations": {
-          "questionJa": "ガッレリアの雄牛のモザイクが表す都市はどこ？",
-          "options": {
-            "A": "ミラノ。",
-            "B": "トリノ。",
-            "C": "ヴェネツィア。"
-          }
         },
         "chancePercent": 25,
         "rewardItemId": "test_galleria_wish_ticket",

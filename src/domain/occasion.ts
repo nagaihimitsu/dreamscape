@@ -351,7 +351,7 @@ function sleep(night: GameState): GameState {
   // The night's SNS (src/domain/sns.ts): what the hotel's scenes made arrive tonight.
   const state = deliverSns(night);
   const calendar = state.travel.calendar;
-  return { ...state, travel: { ...state.travel, day: state.travel.day + 1, minute: DAY_START, todayPlaceIds: [], todayEpisodeIds: [],
+  return { ...state, travel: { ...state.travel, day: state.travel.day + 1, minute: DAY_START, todayPlaceIds: [],
     ...(calendar ? { calendar: { ...calendar, journeyDay: calendar.journeyDay + 1 } } : {}) } };
 }
 

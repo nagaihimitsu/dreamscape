@@ -91,6 +91,10 @@
             "type": "string",
             "pattern": "^[a-z][a-z0-9_]*$"
           },
+          "journeyId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
           "landmarkId": {
             "type": "string",
             "pattern": "^[a-z][a-z0-9_]*$"
@@ -229,10 +233,10 @@
                     "type": "string",
                     "pattern": "^[a-z][a-z0-9_]*$"
                   },
-                  "questionEn": {
+                  "questionJa": {
                     "type": "string",
                     "minLength": 1,
-                    "language": "en"
+                    "language": "ja"
                   },
                   "options": {
                     "minItems": 3,
@@ -249,15 +253,15 @@
                             "C"
                           ]
                         },
-                        "textEn": {
+                        "textJa": {
                           "type": "string",
                           "minLength": 1,
-                          "language": "en"
+                          "language": "ja"
                         }
                       },
                       "required": [
                         "id",
-                        "textEn"
+                        "textJa"
                       ],
                       "additionalProperties": false
                     }
@@ -269,28 +273,6 @@
                       "B",
                       "C"
                     ]
-                  },
-                  "vocabularyJa": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "properties": {
-                        "word": {
-                          "type": "string",
-                          "minLength": 1
-                        },
-                        "meaning": {
-                          "type": "string",
-                          "minLength": 1,
-                          "language": "ja"
-                        }
-                      },
-                      "required": [
-                        "word",
-                        "meaning"
-                      ],
-                      "additionalProperties": false
-                    }
                   },
                   "hintJa": {
                     "type": "string",
@@ -366,56 +348,14 @@
                 },
                 "required": [
                   "id",
-                  "questionEn",
+                  "questionJa",
                   "options",
                   "correctOptionId",
-                  "vocabularyJa",
                   "hintJa",
                   "correctExplanationJa",
                   "incorrectExplanationJa",
                   "sources",
                   "difficulty"
-                ],
-                "additionalProperties": false
-              },
-              "translations": {
-                "type": "object",
-                "properties": {
-                  "questionJa": {
-                    "type": "string",
-                    "minLength": 1,
-                    "language": "ja"
-                  },
-                  "options": {
-                    "type": "object",
-                    "properties": {
-                      "A": {
-                        "type": "string",
-                        "minLength": 1,
-                        "language": "ja"
-                      },
-                      "B": {
-                        "type": "string",
-                        "minLength": 1,
-                        "language": "ja"
-                      },
-                      "C": {
-                        "type": "string",
-                        "minLength": 1,
-                        "language": "ja"
-                      }
-                    },
-                    "required": [
-                      "A",
-                      "B",
-                      "C"
-                    ],
-                    "additionalProperties": false
-                  }
-                },
-                "required": [
-                  "questionJa",
-                  "options"
                 ],
                 "additionalProperties": false
               },
@@ -443,7 +383,6 @@
             },
             "required": [
               "question",
-              "translations",
               "chancePercent",
               "rewardItemId",
               "wonStoryId",

@@ -17,13 +17,6 @@ interface Preferences {
    * decision 2026-11-11: on a first play every line is unread, so stopping made 高速送り move one line only).
    */
   skipUnread: boolean;
-  /** 「英語を読み上げるボタンを出す」 (ReadAloud.tsx): on, a speaker button beside the quizzes' English. Off by default. */
-  readAloud: boolean;
-  /**
-   * 「問題が出たら英語を自動で読み上げる」 (ReadAloud.tsx useAutoReadAloud): on, a quiz's question is read aloud once as it
-   * shows, and stops at the answer. On by default (user decision 2026-11-14).
-   */
-  autoReadAloud: boolean;
   /** 「台詞の声を出す」 (useVoice.ts): on, a line's `# voice:` plays its recording. On by default. */
   voice: boolean;
   /** 「声の大きさ」: the voices' volume, from 0 to 1 (the slider's 0 to 100 in tens). */
@@ -56,8 +49,6 @@ const defaults: Preferences = {
   dialogueSpeed: 25,
   autoAdvance: false,
   skipUnread: true,
-  readAloud: false,
-  autoReadAloud: true,
   voice: true,
   voiceVolume: 0.8,
   se: true,
@@ -86,6 +77,8 @@ export function readPresentationSettings(raw: string | null): Preferences | null
       (item.autoSave !== undefined && typeof item.autoSave !== "boolean") ||
       (item.autoAdvance !== undefined && typeof item.autoAdvance !== "boolean") ||
       (item.skipUnread !== undefined && typeof item.skipUnread !== "boolean") ||
+      // The quizzes' English read aloud (「英語を読み上げるボタンを出す」, 「問題が出たら英語を自動で読み上げる」) went with the
+      // Japanese-only quizzes (docs/16 stage 4b). Stored ones are ignored.
       (item.readAloud !== undefined && typeof item.readAloud !== "boolean") ||
       (item.autoReadAloud !== undefined && typeof item.autoReadAloud !== "boolean") ||
       (item.voice !== undefined && typeof item.voice !== "boolean") ||
@@ -98,7 +91,7 @@ export function readPresentationSettings(raw: string | null): Preferences | null
       (item.vibration !== undefined && typeof item.vibration !== "boolean") ||
       (item.miniGameAuto !== undefined && typeof item.miniGameAuto !== "boolean") ||
       (item.japaneseOnTap !== undefined && typeof item.japaneseOnTap !== "boolean") ||
-      // 「英語オフ」 was a setting here for a day (2026-11-19); it is now the difficulty's 「日本語のみ」. A stored one is ignored.
+      // 「英語オフ」 was a setting here for a day (2026-11-19); the quizzes are now Japanese-only (docs/16 stage 4b). A stored one is ignored.
       (item.englishOff !== undefined && typeof item.englishOff !== "boolean") ||
       (item.dialogueSpeed !== undefined && ![0, 25, 45].includes(item.dialogueSpeed as number)) ||
       Object.keys(item).some((name) => !["schemaVersion", "confirmChoices", "reduceMotion", "autoSave", "dialogueSpeed", "autoAdvance", "skipUnread", "readAloud",
@@ -113,8 +106,6 @@ export function readPresentationSettings(raw: string | null): Preferences | null
       dialogueSpeed: item.dialogueSpeed === undefined ? 25 : item.dialogueSpeed as number,
       autoAdvance: item.autoAdvance === undefined ? false : item.autoAdvance as boolean,
       skipUnread: item.skipUnread === undefined ? true : item.skipUnread as boolean,
-      readAloud: item.readAloud === undefined ? false : item.readAloud as boolean,
-      autoReadAloud: item.autoReadAloud === undefined ? true : item.autoReadAloud as boolean,
       voice: item.voice === undefined ? true : item.voice as boolean,
       voiceVolume: item.voiceVolume === undefined ? 0.8 : item.voiceVolume as number,
       se: item.se === undefined ? true : item.se as boolean,
@@ -147,8 +138,7 @@ export function usePresentationSettings(storage: StorageLike = window.localStora
   });
   const raw = useRef(initial.raw);
   // Unknown or unreadable settings must not silently enable automatic writes.
-  // Nor speech: the automatic reading (on by default) is off until they can be read, its switch being locked meanwhile.
-  const [value, setValue] = useState(initial.value ?? { ...defaults, autoSave: false, autoReadAloud: false });
+  const [value, setValue] = useState(initial.value ?? { ...defaults, autoSave: false });
   const [error, setError] = useState(
     initial.error ||
       (initial.value
@@ -156,8 +146,8 @@ export function usePresentationSettings(storage: StorageLike = window.localStora
         : t("表示設定を読み込めません。元のデータは保持しています。")),
   );
   function update(
-    change: Partial<Pick<Preferences, "confirmChoices" | "reduceMotion" | "autoSave" | "dialogueSpeed" | "autoAdvance" | "skipUnread" | "readAloud"
-      | "autoReadAloud" | "voice" | "voiceVolume" | "se" | "seVolume" | "bgm" | "bgmVolume" | "ambience" | "vibration" | "miniGameAuto" | "japaneseOnTap">>,
+    change: Partial<Pick<Preferences, "confirmChoices" | "reduceMotion" | "autoSave" | "dialogueSpeed" | "autoAdvance" | "skipUnread"
+      | "voice" | "voiceVolume" | "se" | "seVolume" | "bgm" | "bgmVolume" | "ambience" | "vibration" | "miniGameAuto" | "japaneseOnTap">>,
   ): boolean {
     if (error) return false;
     try {

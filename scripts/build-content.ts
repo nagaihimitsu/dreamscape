@@ -66,10 +66,6 @@ try {
   if (verbose) for (const word of ui.unused) console.log(`  English no screen uses: ${word}`);
   if (result.derivedImages) console.log(`Derived photo copies: ${result.derivedImages.count} (${result.derivedImages.made} encoded, the rest from the cache in node_modules/.cache/dreamscape/derived-images)`);
   if (withSample) console.log(`Sample journey included from ${SAMPLE_JOURNEY_DIRECTORY} (development and tests only; npm run content:build without --with-sample removes it)`);
-  // Unused dictionary entries do no harm: a count, the words with --verbose.
-  const unusedWords = result.unusedWordMeanings.reduce((sum, item) => sum + item.words.length, 0);
-  if (verbose) for (const item of result.unusedWordMeanings) console.log(`Unused word meanings in ${item.file} (${item.words.length}): ${item.words.join(", ")}`);
-  else if (unusedWords) console.log(`${unusedWords} word meaning(s) that no quiz or encounter text uses; list: npm run content:build -- --verbose`);
 } catch (error) {
   if (!verbose) staleWarnings.forEach((message) => warn(message));
   // A content problem: its message and causes. The stack trace only with --verbose, or for a mistake in the code.

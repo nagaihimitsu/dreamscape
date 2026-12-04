@@ -7,8 +7,8 @@ import type { GameState } from "../../domain/game";
 import { NIGHT_TAP_HINT_JA, NightBackdrop, NightSky, reducedMotionNow, useAnnounced, useNightCard } from "./NightRest";
 import { NIGHT_REST_BUTTON_JA, NIGHT_RESTED_JA, NIGHT_SCREEN_JA, nightActionLabelJa } from "./night-rest-text";
 import { TourBooking, TourCancelDialog } from "./TravelTours";
-import { hasNightRecap, nightRecap, todayWord, type NightRecap, type TodayWord } from "./night-recap";
-import { NightRecapView, TodayWordLine } from "./NightRecap";
+import { hasNightRecap, nightRecap, type NightRecap } from "./night-recap";
+import { NightRecapView } from "./NightRecap";
 import { SnsNightCardView } from "./SnsNightCard";
 import type { SnsNightCard } from "./sns";
 import "./night-rest.css";
@@ -29,8 +29,7 @@ export function nightButtons(game: GameState, actions: readonly NightAction[], n
  * colour, the crescent moon and the stars) with 「夜も更けました。」, a button for each night action open now, then 「ホテルで
  * 休む」; apart under them (2026-11-27 user decision: made again for the SNS, no headlines) the SNS's card when something came
  * tonight (`sns`: its faces, words and first comment; it opens 旅の記録's 「SNS」 at that post), the heroine's line of the night
- * and today's route when there are any (NightRecap; 2026-11-11), then 今日の一語 when a word was met today (todayWord;
- * 2026-11-13). Each button opens what its control in free time
+ * and today's route when there are any (NightRecap; 2026-11-11). Each button opens what its control in free time
  * opens (the tours' sheet and the cancel's dialog here, the epilogue, the departure's dialog); the free-time
  * screen (its photo cards included) is not there meanwhile. The screen is the game's state, not a saved mark: when a flow comes
  * back at 21:00 or later it shows again with what is left. Taps are held as it appears and when its buttons change (the second
@@ -57,7 +56,6 @@ export function NightScreen({ game, buttons, sns = null, reduceMotion, onAction,
   const [cancelling, setCancelling] = useState(false);
   const shown = buttons.map((button) => button.kind).join(" ");
   const recap = useMemo(() => nightRecap(game), [game]);
-  const word = useMemo(() => todayWord(game), [game]);
   useEffect(() => {
     // The screen appeared, or its buttons changed, under the finger.
     holdTaps();
@@ -72,7 +70,7 @@ export function NightScreen({ game, buttons, sns = null, reduceMotion, onAction,
     else if (kind === "cancel_tour") setCancelling(true);
     else onAction(kind);
   }
-  return <NightLayout rootRef={root} cityId={game.currentCityId} line={NIGHT_SCREEN_JA} recap={recap} word={word} sns={sns} onOpenSns={onOpenSns}
+  return <NightLayout rootRef={root} cityId={game.currentCityId} line={NIGHT_SCREEN_JA} recap={recap} sns={sns} onOpenSns={onOpenSns}
     buttons={buttons} reduced={reduced} announced={announced} onPress={press}>
     {tours && <TourBooking game={game} onBook={onBookTour} onClose={() => setTours(false)} />}
     {cancelling && <TourCancelDialog game={game} onCancel={onCancelTour} onClose={() => setCancelling(false)} />}
@@ -86,15 +84,13 @@ export function NightScreen({ game, buttons, sns = null, reduceMotion, onAction,
  * faded to it (2 s; a tap or Enter, Space or Esc ends it at once). With reduced motion it does not fade: the line shows plainly
  * until a tap or 1.4 s. Inside the app shell (not a portal), so it lies under the header as the night screen does.
  */
-export function NightLeaving({ cityId, buttons, recap, word = null, sns = null, reduceMotion, onEnd }: {
+export function NightLeaving({ cityId, buttons, recap, sns = null, reduceMotion, onEnd }: {
   /** The city the night falls on (its backdrop behind the screen). */
   cityId?: string;
   buttons: readonly NightButton[];
   recap?: NightRecap;
   /** The night's SNS card as the screen showed it (it stays in place, no longer a button). */
   sns?: SnsNightCard | null;
-  /** The night's 今日の一語 (the night before the rest), so it stays in place as the screen fades. */
-  word?: TodayWord | null;
   reduceMotion: boolean;
   onEnd: () => void;
 }) {
@@ -103,16 +99,15 @@ export function NightLeaving({ cityId, buttons, recap, word = null, sns = null, 
   const { reduced, announced, end } = useNightCard({ reduceMotion, ms: null, reducedMs: null, onEnd });
   // The night's rest from this screen: the same sound as the card of a rest the game took by itself (NightRest).
   useEffect(() => playSe("night_rest"), []);
-  return <NightLayout cityId={cityId} line={NIGHT_RESTED_JA} recap={recap} word={word} sns={sns} buttons={buttons} reduced={reduced} announced={announced} leaving onClick={end} />;
+  return <NightLayout cityId={cityId} line={NIGHT_RESTED_JA} recap={recap} sns={sns} buttons={buttons} reduced={reduced} announced={announced} leaving onClick={end} />;
 }
 
 /** The night screen's layout, shared by the screen and its leaving so that its moon and line stay in place. */
-function NightLayout({ rootRef, cityId, line, recap, word = null, sns = null, onOpenSns, buttons, reduced, announced, leaving = false, onPress, onClick, children }: {
+function NightLayout({ rootRef, cityId, line, recap, sns = null, onOpenSns, buttons, reduced, announced, leaving = false, onPress, onClick, children }: {
   rootRef?: RefObject<HTMLElement | null>;
   cityId?: string;
   line: string;
   recap?: NightRecap;
-  word?: TodayWord | null;
   sns?: SnsNightCard | null;
   onOpenSns?: (postId: string) => void;
   buttons: readonly NightButton[];
@@ -139,8 +134,6 @@ function NightLayout({ rootRef, cityId, line, recap, word = null, sns = null, on
           from them (a wider gap, a card of another shape), so a tap meant for a button does not open the SNS. */}
       {sns && <SnsNightCardView card={sns} onOpen={leaving ? undefined : onOpenSns} />}
       {hasNightRecap(recap) && <NightRecapView recap={recap} />}
-      {/* Last, a small plain line in the reading order (2026-11-13): nothing announces it and it never sits over a button. */}
-      {word && <TodayWordLine word={word} />}
     </div>
     <p className="sr-only" role="status">{announced ? (leaving ? t("{line}{hint}。", { line, hint: NIGHT_TAP_HINT_JA }) : line) : ""}</p>
     {children}

@@ -19,7 +19,7 @@
 - リリの立ち絵（`public/assets/characters/smp_mihon_lili/neutral.webp`）は、図形と「見本」「リリ（架空）」「仮の立ち絵」の字だけで描いた自作の仮の絵です（SNS の画面のテストで、コメントといいねを確かめるため。2026-11-27）。`presentation/own-artwork.json` に自作の絵として載せています。
 - 本番の旅行編にこの文章・出典・画像を残さないでください。複製して使うときは、実在の観光地、確認した出典、権利を確認した画像に置き換えます。
 
-## 必須の18項目
+## 必須の16項目
 
 どれか1つを外すと `content:build` が止まります（`tests/sample_trip/sample-journey.test.ts` が、任意の部分を外した最小の構成から1つずつ外して確かめます）。項目はファイルか、データファイルの欄です。`<ファイル>#<欄>` はデータファイルの欄で、`journey.data.json#tourism/catalog.json` のように `/` を含む欄は、`catalogs` の中のその種類のカタログです（[台本の形](../../../docs/16_SCENARIO_FORMAT.md)）。エラーの「…」は省いた部分で、パソコンごとに違う絶対パスを含みます。
 
@@ -29,7 +29,7 @@
 | `cities/mihon/mihon.data.json#city` | 都市。制作の状態 `productionStatus`（見本は `"complete"`）、予定の観光地 | `都市 mihon のデータファイル …mihon.data.json に "city"（都市）がありません` |
 | `cities/mihon/mihon.data.json#travel` | 地点（宿・時計塔）、全地点間の経路、地図のイベント、夜の画面の彼女の一言と、時計塔の写真札を選んだときの彼女のひと言（どちらも任意の項目） | `都市 mihon のデータファイル …mihon.data.json に "travel"（地点・経路・地図のイベント）がありません` |
 | `cities/mihon/mihon.data.json#travelSettings` | 宿の地点・宿泊費・再挑戦の間隔 | `都市 mihon のデータファイル …mihon.data.json に "travelSettings"（宿の地点・宿泊費・再挑戦の間隔）がありません` |
-| `cities/mihon/mihon.data.json#quizzes` | 通常戦の英語3択3問（`smp_mihon_main_clock_tower_quiz`）と都市フィナーレの英語3択5問（`smp_mihon_finale_quiz`） | `Unknown battle quizId: smp_mihon_…` |
+| `cities/mihon/mihon.data.json#quizzes` | 通常戦の3択3問（`smp_mihon_main_clock_tower_quiz`）と都市フィナーレの3択5問（`smp_mihon_finale_quiz`）。問題は日本語だけ | `Unknown battle quizId: smp_mihon_…` |
 | `journey.data.json#romance/presentation.json` | 背景（宿は画像なしの `neutral`、時計塔は画像つき） | `Unknown date destination background` |
 | `journey.data.json#romance/date_destinations.json` | デートの行き先（時計塔の広場）と小話 | `Unknown date destination` |
 | `journey.data.json#romance/date_catalog.json` | 通常デート1件（2回の3択。Inkの場所のファイルの knot を住所で指す） | `Invalid content in romance/date_catalog.json` |
@@ -37,8 +37,6 @@
 | `journey.data.json#progression/journey.json` | 観光エピソードと都市フィナーレ（エピローグつき） | `Complete city has no city finale` |
 | `journey.data.json#progression/story.json` | 話し手の人物（通常戦の名乗る前の「青年」と、フィナーレの最後のトーマの `# speaker:`）。任意の部分「道中交流・会話と品物」のフラグ・人物・名前付きの条件もここに宣言する | `Undeclared person in # speaker: of the knot smp_mihon_main_clock_tower …: smp_mihon_clock_keeper` |
 | `journey.data.json#battles/catalog.json` | 通常戦（3問）と都市フィナーレ（5問）。会話はどちらもInkの1本の流れ（段階5）に書く | `Invalid content in battles/catalog.json` |
-| `journey.data.json#learning/translations.json` | 全問題の和訳（原文の写しと照合される） | `Missing translation` |
-| `journey.data.json#learning/word-meanings.json` | 共通の辞書（`content/learning/word-meanings.json`）にない英単語だけ | `Missing word meaning` |
 | `cities/mihon/smp_mihon_clock_tower.ink` | 時計塔の場所のファイル：観光案内・通常戦の会話（1本の流れ。段階5）・都市フィナーレの会話（会場が時計塔なので、ここに書く）・通常デートの会話と、時計塔で起きる差し込みの場面（任意の部分） | `Unknown storyId: places/smp_mihon_clock_tower.smp_mihon_date_tower_square` |
 | `cities/mihon/smp_mihon_hotel.ink` | 宿の場所のファイル：都市エピローグ（到着の会話を書くときも、宿の場所のファイルに書く） | `Unknown epilogue story: places/smp_mihon_hotel.smp_mihon_epilogue` |
 | `public/assets/tourism/sample_trip/mihon_clock_tower.png` | 時計塔の自作画像（観察・背景） | `Missing public file: assets/tourism/sample_trip/mihon_clock_tower.png (searched public/ and authoring/templates/sample_trip/public/)` |
@@ -130,8 +128,6 @@
 - ファイル：`cities/mihon/posts.ink`
 - 項目のID：`smp_post_mihon_three_seats`
 
-任意の英文だけが使う語は `learning/word-meanings.json` に残ります。使われない語はエラーではなく、`npm run content:build -- --verbose` で一覧できます。
-
 ## 遊び方の流れ
 
 1. 宿から時計塔へ移動し、観光「止まった針の理由」を選ぶ。観光案内を読み、観察ポイントを見て、時計番のトーマと通常戦（3問）。
@@ -161,17 +157,15 @@
 | デート・恋愛の出来事 | `places/<頭>_<地点>.<デートID>`（デートの地点の場所のファイルの knot。デートIDは `<頭>_date_<行き先・出来事>`） | なし | `places/smp_mihon_clock_tower.smp_mihon_date_tower_square` |
 | 道中交流・会話 | `places/<頭>_<場所>.<交流ID>`（交流IDは `<頭>_<交流>`） | なし | `places/smp_mihon_clock_tower.smp_mihon_bookmark_stall` |
 | 到着・エピローグ | `places/<頭>_<宿>.<頭>_arrival`・`<頭>_epilogue`（宿の場所のファイルの knot） | なし | `places/smp_mihon_hotel.smp_mihon_epilogue` |
-| 英語ノートの解説 | `learning/<頭>_english`（編に1本だけなら `learning/<接頭辞>_english` でもよい。2本目からは `learning/<頭>_<話題>_english`） | なし | （見本にはない） |
 
 - 使う文字は英小文字・数字・`_` だけ。英語のレベル（`B1`）や連番（`_01`）は名前に入れない。番号で区別せず、違いを表す語を選ぶ。
 - 会話の名前の「観光地」は、観光地IDから都市名を除いた名前（`mihon_clock_tower` → `clock_tower`）。デートの「行き先・出来事」は、行き先IDから都市名を除いた名前（`mihon_tower_square` → `tower_square`）。2つのデートが同じ行き先を使うときや行き先がないときは、出来事を表す語にする。
 - 通常戦・特殊戦の knot の名前は、そのバトルIDか、その対決の出来事（エピソード・地図のイベント）のIDにする（見本：`smp_mihon_main_clock_tower`（出来事のID）、`smp_mihon_special_b_market`、`smp_mihon_special_c_library`。`journey:scaffold` はバトルIDの名前を作る）。
 
-問題ID ＝ `<頭>_<観光地>_<要点>`。対決のクイズ・例のクイズ・道中交流のクイズに使う。
+問題ID ＝ `<頭>_<観光地>_<要点>`。対決のクイズ・道中交流のクイズに使う。
 
 - 問題IDの「観光地」は、もっと短くしてよい。観光地IDの中の続いた語を使う（例：`agra_fort` → `fort`、`taj_mahal` → `taj`、`city_palace` → `palace`）。1つのクイズの中では同じ名前を使う。都市フィナーレは `finale`。
 - 特殊戦B・Cの問題は、観光地のあとに `b`・`c` を付ける（例：`milano_la_scala_b_q2`、`smp_mihon_market_b_q1`）。同じ観光地に対決が3つあっても分けられる。
-- 例のクイズの問題は、観光地のあとに `example` を付ける（例：`milano_last_supper_example_dry_technique`）。
 - 道中交流のクイズの問題も同じ形（今はどの旅行編の交流にもクイズがない。テストの元データ `tests/fixtures/catalog-encounters/catalog.json` では `test_galleria_wish_bull_city`）。
 - 要点は短い英語（1〜3語。数字も使える。例：`gt_delhi_qutb_iron_pillar_fence` の `iron_pillar_fence`、`gt_delhi_humayun_1857_arrest` の `1857_arrest`）か、`q1`〜`q5`。
 - 問題IDは、すべての旅行編を通して重ならないようにする（本番のクイズと道中交流のクイズの問題は `content:build` が調べる）。問題IDの形そのものは検査しない。

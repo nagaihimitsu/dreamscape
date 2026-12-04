@@ -1,5 +1,5 @@
 import { DOUBLE_TAP_WINDOW_MS } from "../../src/components/double-tap";
-import { allStorage, expect, expectNoActiveScene, generated, journeyCatalog, learningKey, ops, playUntil, readSave, savedGame, test, tier, type Locator } from "./helpers";
+import { allStorage, expect, expectNoActiveScene, generated, journeyCatalog, ops, playUntil, readSave, savedGame, test, tier, type Locator } from "./helpers";
 
 // Lane 1 (docs/10): the real flow from the title screen, no Debug, no state shortcut.
 // docs/07 acceptance 1–4 (names, a date starting once and finishing).
@@ -186,7 +186,6 @@ test("a new Milan journey walks to the Duomo, plays its guide, quiz battle and a
   expect(answered.activeBattle!.answers).toHaveLength(question.activeBattle!.answers.length + 1);
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(page.locator("[aria-expanded=true], details[open]")).toHaveCount(0);
-  expect(JSON.parse((await allStorage(page))[learningKey()] ?? "{}").revealed ?? {}).toEqual({});
   // Taps after the double-tap window act again.
   await page.clock.fastForward(DOUBLE_TAP_WINDOW_MS);
   await page.clock.resume();

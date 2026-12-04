@@ -1,4 +1,4 @@
-import { ECONOMY_LEVELS, ENGLISH_CHOICES, ENGLISH_LEVELS, type EconomyLevel, type EnglishChoice, type EnglishLevel } from "./difficulty-names";
+import { ECONOMY_LEVELS, type EconomyLevel } from "./difficulty-names";
 import { z } from "zod";
 import { contentId as id } from "./content-id";
 import { confessionThresholdsSchema } from "./journey-catalog";
@@ -183,12 +183,10 @@ export const citySchema = z
   })
   .strict();
 /**
- * The levels of the difficulty (2026-11-19): the English of the quizzes by CEFR, and how tight money is. What the player
- * chooses for the quizzes' English (2026-11-19 user decision): 「日本語のみ」 (`japanese`, the default: a quiz shows its
- * question and options in their Japanese translation only, with no English) or a level of the English. In their own file
- * (difficulty-names.ts), which the title reads before the game's files.
+ * The levels of the difficulty (2026-11-19): how tight money is. In their own file (difficulty-names.ts), which the title
+ * reads before the game's files. (The quizzes' English levels went with the Japanese-only quizzes: docs/16 stage 4b.)
  */
-export { ECONOMY_LEVELS, ENGLISH_CHOICES, ENGLISH_LEVELS, type EconomyLevel, type EnglishChoice, type EnglishLevel };
+export { ECONOMY_LEVELS, type EconomyLevel };
 const difficultyLabel = z.object({ labelJa: text, descriptionJa: text }).strict();
 const economyLevel = difficultyLabel.extend({
   /** The share of the journey's starting budget (rounded down); the tightest level still covers the main story at its cheapest. */
@@ -200,12 +198,8 @@ export const balanceSchema = z
     defaultPlayerName: text,
     defaultHeroineName: text,
     maxNameLength: z.number().int().min(1).max(100),
-    /**
-     * The difficulty (2026-11-19 user decision; src/domain/difficulty.ts): the English of the quizzes (a question's text at
-     * each level, battleQuestionSchema `levels`) and how tight money is, chosen apart when a journey starts.
-     */
+    /** The difficulty (2026-11-19 user decision; src/domain/difficulty.ts): how tight money is, chosen when a journey starts. */
     difficulty: z.object({
-      english: z.object({ japanese: difficultyLabel, A2: difficultyLabel, B1: difficultyLabel, B2: difficultyLabel }).strict(),
       economy: z.object({ relaxed: economyLevel, standard: economyLevel, tight: economyLevel }).strict(),
     }).strict(),
   })
@@ -249,42 +243,6 @@ export const presentationSchema = z
   })
   .strict();
 
-// An example quiz (quizzes/*.example.json) is checked as data only and never played.
-export const quizExampleSchema = z
-  .object({
-    schemaVersion: version,
-    id,
-    landmarkId: id,
-    englishLevel: z.enum(["A2", "B1", "B2"]),
-    productionStatus: z.literal("example_not_for_publication_without_review"),
-    source: z.object({ publisher: text, url: z.string().url() }).strict(),
-    questions: z
-      .array(
-        z
-          .object({
-            id,
-            questionEn: text,
-            options: z
-              .array(z.object({ id: text, textEn: text }).strict())
-              .length(3),
-            correctOptionId: text,
-            vocabularyJa: z.array(
-              z.object({ word: text, meaning: text }).strict(),
-            ),
-            hintJa: text,
-            explanationJa: text,
-            historicalClaimType: z.enum([
-              "documented_fact",
-              "interpretation",
-              "legend",
-            ]),
-          })
-          .strict(),
-      )
-      .min(1),
-  })
-  .strict();
-
 export type DateDefinition = z.infer<typeof dateSchema>;
 export type EffectDefinition = z.infer<typeof effectSchema>;
 export type Presentation = z.infer<typeof presentationSchema>;
@@ -316,7 +274,7 @@ export const progressionSchema = z
 
 // The language of these fields is a content:build warning, not a schema rule (text-language.ts).
 export { englishText, japaneseText } from "./text-language";
-import { englishText, japaneseText } from "./text-language";
+import { japaneseText } from "./text-language";
 
 const uniqueEvidenceIds = z
   .array(id)
@@ -405,24 +363,25 @@ export const battleCatalogSchema = z
   })
   .strict();
 
+/**
+ * A quiz's question (docs/16 stage 4b, 2026-12-04 user decision): in Japanese only. The English version shows its English
+ * (the journey's English table, en/; a question without it shows in Japanese).
+ */
 export const quizQuestionSchema = z
   .object({
     id,
-    questionEn: englishText,
+    questionJa: japaneseText,
     options: z
       .array(
         z
           .object({
             id: z.enum(["A", "B", "C"]),
-            textEn: englishText,
+            textJa: japaneseText,
           })
           .strict(),
       )
       .length(3),
     correctOptionId: z.enum(["A", "B", "C"]),
-    vocabularyJa: z.array(
-      z.object({ word: text, meaning: japaneseText }).strict(),
-    ),
     hintJa: japaneseText,
     correctExplanationJa: japaneseText,
     incorrectExplanationJa: japaneseText,
@@ -443,14 +402,6 @@ export const quizQuestionSchema = z
     difficulty: z.enum(["easy", "medium", "hard"]),
   })
   .strict();
-
-/** A question's English at another level (battleQuestionSchema `levels`). */
-const questionLevelSchema = z.object({
-  questionEn: englishText,
-  options: z.array(z.object({ id: z.enum(["A", "B", "C"]), textEn: englishText }).strict()).length(3),
-  /** The words shown for it (none: the question's own vocabularyJa). */
-  vocabularyJa: z.array(z.object({ word: text, meaning: japaneseText }).strict()).optional(),
-}).strict();
 
 /**
  * A battle's question: the heroine's optional lines by its quiz card and the optional reveal on the landmark
@@ -477,14 +428,6 @@ export const battleQuestionSchema = quizQuestionSchema.extend({
   revealImageAssetId: id.optional(),
   /** A one-line caption under the reveal (shown only with a revealRegion). */
   revealCaptionJa: japaneseText.optional(),
-  /**
-   * The question's English at other levels of the difficulty (2026-11-19; src/content/english-levels.ts): the question and
-   * its options (and their words) written again for A2, B1 or B2, never at the quiz's own englishLevel. The options keep
-   * their marks and the answer; the hint, the explanations and the reveal stay as written. A level without one asks the
-   * quiz's own English. Each needs its translation (learning/translations.json, `<question ID>@<level>`).
-   */
-  levels: z.object({ A2: questionLevelSchema.optional(), B1: questionLevelSchema.optional(), B2: questionLevelSchema.optional() })
-    .strict().optional(),
 });
 
 export const quizSchema = z
@@ -494,7 +437,6 @@ export const quizSchema = z
     landmarkId: id.nullable(),
     scope: z.literal("city_finale").optional(),
     cityId: id.optional(),
-    englishLevel: z.enum(["A2", "B1", "B2"]),
     questions: z.array(battleQuestionSchema).min(3).max(5),
   })
   .strict()
@@ -508,15 +450,10 @@ export const quizSchema = z
           quiz.cityId === undefined &&
           quiz.questions.length === 3,
     "A normal quiz needs three questions; a city finale needs five",
-  )
-  .refine(
-    (quiz) => quiz.questions.every((question) => !question.levels?.[quiz.englishLevel] &&
-      Object.values(question.levels ?? {}).every((level) => level &&
-        level.options.map((option) => option.id).join() === question.options.map((option) => option.id).join())),
-    "A question's other level is not the quiz's own englishLevel and keeps its options' marks in order (問題の別の英語の段階は、クイズの englishLevel と別の段階にし、選択肢の記号を同じ順に書きます)",
   );
 
 export type BattleDefinition = z.infer<typeof battleSchema>;
 export type BattleReasoning = z.infer<typeof battleReasoningSchema>;
 export type QuizDefinition = z.infer<typeof quizSchema>;
 export type QuizQuestion = z.infer<typeof quizQuestionSchema>;
+export type BattleQuestion = z.infer<typeof battleQuestionSchema>;

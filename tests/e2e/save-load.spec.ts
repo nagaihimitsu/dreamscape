@@ -6,8 +6,8 @@ import { allStorage, expect, generated, journeyCatalog, learningKey, ops, placeG
 
 // Lane 1 (docs/10): saving and resuming are only ever checked through the real flow.
 
-// AGENTS.md 「同一バージョン内の保存・再開を守る」「セーブ再開で二重消費しない」; docs/07 acceptance 2, 5, 6 and 「英語学習データと保存の方針」.
-test("autosaved progress, a battle question, the English note and the text speed are restored after a reload", { tag: tier.gate }, async ({ page }) => {
+// AGENTS.md 「同一バージョン内の保存・再開を守る」「セーブ再開で二重消費しない」; docs/07 acceptance 2, 5, 6.
+test("autosaved progress, a battle question and the text speed are restored after a reload", { tag: tier.gate }, async ({ page }) => {
   test.setTimeout(120_000);
   // Name fields left empty start with the default names, their placeholders (nameOrDefault, src/domain/player-names.ts).
   await ops.startJourney(page, "milano", ["", ""]);
@@ -33,12 +33,10 @@ test("autosaved progress, a battle question, the English note and the text speed
   const progress = await readSave(page);
   expect(progress.completedEpisodeIds).toEqual(["milano_duomo_episode"]);
 
-  // The English records (their own save; 英語ノート is not shown for now, 2026-11-20) are kept, and the text speed (the
-  // presentation settings) is kept as chosen. 英語ノート has no 「ノート」 in the header (Milan has no other page of it).
+  // The text speed (the presentation settings) is kept as chosen. Milan has no 「ノート」 in the header (no page of it yet).
   await expect(page.getByTestId("hud-note")).toHaveCount(0);
   await ops.setTextSpeed(page, 45);
   const kept = await allStorage(page);
-  expect(kept[learningKey()]).toBeDefined();
 
   await page.reload();
   await expect(page.getByTestId("travel-menu")).toBeVisible();

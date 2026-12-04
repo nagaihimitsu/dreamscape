@@ -10,44 +10,16 @@
       "en": "Rie"
     },
     {
-      "ja": "日本語のみ",
-      "en": "Japanese only"
-    },
-    {
-      "ja": "クイズの問題文と選択肢を日本語訳だけで出します。英語は出しません。",
-      "en": "The quiz is shown in Japanese only, with no English."
-    },
-    {
-      "ja": "やさしい",
-      "en": "Easy"
-    },
-    {
-      "ja": "短い文と身近な言葉で問います（A2程度）。",
-      "en": "Short sentences with everyday words (about A2)."
-    },
-    {
-      "ja": "ふつう",
-      "en": "Normal"
-    },
-    {
-      "ja": "旅先で読む案内くらいの英文です（B1程度）。",
-      "en": "English like the guides you read on a trip (about B1)."
-    },
-    {
-      "ja": "むずかしい",
-      "en": "Hard"
-    },
-    {
-      "ja": "長めの文や言い回しを使います（B2程度）。",
-      "en": "Longer sentences and richer expressions (about B2)."
-    },
-    {
       "ja": "ゆったり",
       "en": "Relaxed"
     },
     {
       "ja": "旅の予算が多めです。",
       "en": "You have a bigger travel budget."
+    },
+    {
+      "ja": "ふつう",
+      "en": "Normal"
     },
     {
       "ja": "標準の予算で旅をします。",

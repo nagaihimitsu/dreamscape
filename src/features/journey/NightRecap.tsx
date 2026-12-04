@@ -4,7 +4,7 @@ import { HeroineNote } from "../battle/HeroineNote";
 import { GRAY } from "../../components/greys";
 import { escapeHtml, OSM_TILES } from "./PlaceMap";
 import { whenLaidOut } from "./when-laid-out";
-import { nudgeMarksApart, routeMarks, type NightRecap, type RouteStop, type TodayWord } from "./night-recap";
+import { nudgeMarksApart, routeMarks, type NightRecap, type RouteStop } from "./night-recap";
 import "../battle/battle.css";
 import "./night-rest.css";
 import { t } from "../../i18n";
@@ -90,18 +90,6 @@ export function TodayRouteMap({ route }: { route: readonly RouteStop[] }) {
       {route.map((stop, index) => <li key={index}><span className="today-route-number" aria-hidden="true">{index + 1}</span>{stop.nameJa}</li>)}
     </ol>
   </figure>;
-}
-
-/**
- * 今日の一語 (2026-11-13 user decision): one English word or phrase met today and its meaning there (todayWord), a small plain
- * line at the end of the night screen. Display only, read in the screen's order (no live region).
- */
-export function TodayWordLine({ word }: { word: TodayWord }) {
-  return <p className="today-word" data-testid="today-word">
-    <span className="today-word-label">{t("今日の一語")}<span className="sr-only">{t("：")}</span></span>
-    <span className="today-word-en" lang="en">{word.word}</span>
-    <span className="today-word-meaning">{word.meaningJa}</span>
-  </p>;
 }
 
 /** Under the night's line: the heroine's line of the night (when written), then today's route (when the party went out). */

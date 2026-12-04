@@ -8,8 +8,6 @@ import { encounterEntryRulesSchema } from "../src/content/encounter-entry-rules"
 import { encounterCatalogInputSchema } from "../src/content/encounter-schemas";
 import { journeyCatalogSchema } from "../src/content/journey-catalog";
 import { journeySchema } from "../src/content/journey-schemas";
-import { learningDetailsSchema } from "../src/content/learning-details";
-import { learningCatalogSchema } from "../src/content/learning-schema";
 import { glossaryCatalogSchema } from "../src/content/glossary";
 import { localWordsCatalogSchema } from "../src/content/local-words";
 import { ownArtworkCatalogSchema } from "../src/content/own-artwork-schema";
@@ -21,7 +19,6 @@ import { ambienceCatalogSchema } from "../src/content/ambience";
 import { tourSchema } from "../src/content/tour-schemas";
 import { tourismCatalogSchema } from "../src/content/tourism-schemas";
 import { travelCatalogSchema, travelSettingsSchema } from "../src/content/travel-schemas";
-import { wordMeaningsSchema } from "../src/content/word-meanings";
 import { CORE_LAYER_KINDS, catalogRule, type FieldTable, type MergedKind } from "./content-layout";
 import { journeyAuthoringSchema } from "./journey-authoring";
 import { transitLedgerSchema } from "./transit-ledger";
@@ -65,10 +62,7 @@ export const CATALOG_SCHEMAS: Record<MergedKind, { titleJa: string; schema: z.Zo
   "encounters/catalog.json": { titleJa: "道中交流と品物のカタログ", schema: encounterCatalogInputSchema },
   "encounters/entry-rules.json": { titleJa: "道中交流が起きる決まり", schema: encounterEntryRulesSchema },
   "glossary/terms.json": { titleJa: "旅の図鑑の言葉", schema: glossaryCatalogSchema },
-  "learning/details.json": { titleJa: "クイズの解説", schema: learningDetailsSchema },
   "learning/local-words.json": { titleJa: "その国の言葉", schema: localWordsCatalogSchema },
-  "learning/translations.json": { titleJa: "クイズの和訳", schema: learningCatalogSchema },
-  "learning/word-meanings.json": { titleJa: "語彙の意味", schema: wordMeaningsSchema },
   "presentation/ambience.json": { titleJa: "環境音とその出典・流す地点", schema: ambienceCatalogSchema },
   "presentation/characters.json": { titleJa: "登場人物と衣装", schema: characterCatalogSchema },
   "presentation/dialogue-expressions.json": { titleJa: "台詞の表情", schema: dialogueExpressionCatalogSchema },
@@ -101,14 +95,13 @@ export const SCHEMA_TARGETS: readonly Target[] = [
     schema: { sections: catalogSections, required: ["schemaVersion"] } },
   { file: "city-data", titleJa: "都市のデータファイル（cities/<都市ID>/<都市ID>.data.json）", patterns: inJourneys("cities/*/*.data.json"),
     schema: { sections: { city: { file: "city" }, travel: { file: "travel" }, travelSettings: { file: "travel-settings" }, transit: { file: "transit-ledger" },
-      tours: { file: "tour", list: true }, quizzes: { file: "quiz", list: true }, exampleQuizzes: { file: "quiz-example", list: true }, ...catalogSections },
+      tours: { file: "tour", list: true }, quizzes: { file: "quiz", list: true }, ...catalogSections },
     required: ["schemaVersion", "city", "travel", "travelSettings"] } },
   { file: "city", titleJa: "都市（データファイルの city）", schema: content.citySchema, patterns: [] },
   { file: "travel", titleJa: "都市の地点・経路・出来事（データファイルの travel）", schema: travelCatalogSchema, patterns: [] },
   { file: "travel-settings", titleJa: "都市の旅行設定（データファイルの travelSettings）", schema: travelSettingsSchema, patterns: [] },
   { file: "transit-ledger", titleJa: "交通判断台帳（データファイルの transit）", schema: transitLedgerSchema, patterns: [] },
   { file: "quiz", titleJa: "クイズ（データファイルの quizzes）", schema: content.quizSchema, patterns: [] },
-  { file: "quiz-example", titleJa: "例のクイズ（データファイルの exampleQuizzes）", schema: content.quizExampleSchema, patterns: [] },
   { file: "tour", titleJa: "ツアー（データファイルの tours）", schema: tourSchema, patterns: [] },
   // The catalogs: a core layer's file at its kind's path, a journey's part in its data files' `catalogs`.
   ...Object.entries(CATALOG_SCHEMAS).map(([kind, { titleJa, schema }]) => ({

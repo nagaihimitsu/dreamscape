@@ -1,7 +1,4 @@
 import type { z } from "zod";
-import { type wordMeaningsSchema } from "./word-meanings";
-import { type learningDetailsSchema } from "./learning-details";
-import type { Translation } from "./learning-schema";
 import { type localWordsCatalogSchema, type LocalWord } from "./local-words";
 import { type journeySchema } from "./journey-schemas";
 import type { TourismCatalog } from "./tourism-schemas";
@@ -40,17 +37,13 @@ import {
  * checks were a large part of the start). Only its type comes from the schema.
  */
 const trusted = <S extends z.ZodType>(kind: string) => gameCatalog<z.output<S>>(kind);
-// English play shows no Japanese for the quizzes' English (2026-11-29 user decision): no word meanings, no explanations of
-// the English notes, no translations (addJourneyPart) and no Japanese words of a quiz or a post (withoutJapaneseHelp).
-export const wordMeanings = inEnglish ? {} : trusted<typeof wordMeaningsSchema>("learning/word-meanings.json").words;
-export const learningDetails = inEnglish ? { schemaVersion: 1 as const, questions: {} } : trusted<typeof learningDetailsSchema>("learning/details.json");
-/** `data` without the Japanese that helps with its English: each `vocabularyJa` emptied and each `translationJa` left out (in place). */
+// English play shows no Japanese beside its English (2026-11-29 user decision): no Japanese words of a post (withoutJapaneseHelp).
+/** `data` without the Japanese that helps with its English: each `translationJa` left out (in place). */
 function withoutJapaneseHelp<T>(data: T): T {
   const walk = (node: unknown) => {
     if (Array.isArray(node)) node.forEach(walk);
     else if (node && typeof node === "object") {
       const record = node as Record<string, unknown>;
-      if (Array.isArray(record.vocabularyJa)) record.vocabularyJa = [];
       delete record.translationJa;
       Object.values(record).forEach(walk);
     }
@@ -58,8 +51,6 @@ function withoutJapaneseHelp<T>(data: T): T {
   walk(data);
   return data;
 }
-/** The quizzes' Japanese translations, by question key: the core layer's, and each journey's once its content is loaded (loadJourneyContent). */
-export const learningTranslations: Record<string, Translation> = {};
 // The catalogs below hold the shared part's entries and those of each journey opened so far (loadJourneyContent; the
 // development server and the unit tests open every journey at once). Each is the same array or object throughout.
 /** The words of the countries visited, of the journeys loaded (learning/local-words.json; `# local_word:` teaches one). */
@@ -183,7 +174,7 @@ export const snsData: SnsData = { schemaVersion: 1, posts: [], images: [], photo
 type JourneyPart = {
   marker: string; journeyId: string; stories: Record<string, string>; quizzes: Record<string, QuizDefinition>;
   travel: Record<string, unknown>; cities: Record<string, unknown>; settings: Record<string, unknown>;
-  translations: Record<string, Translation>; albumImages: AlbumImage[];
+  albumImages: AlbumImage[];
   sns: Omit<SnsData, "schemaVersion">;
   /** The journey's part of each catalog the game reads through the parts (src/content/game-catalogs.ts), by catalog. */
   catalogs: Record<string, unknown>;
@@ -197,13 +188,12 @@ function addJourneyPart(data: unknown, journeyId?: string): void {
   // A journey's part comes as content:build wrote it (scripts/localized-content-plugin.ts leaves it): in English play, its
   // texts are put in English here, once its journey's English is in (loadJourneyContent).
   if (data !== sharedPart) localizeContent(part);
-  if (inEnglish) withoutJapaneseHelp([part.quizzes, part.sns]);
+  if (inEnglish) withoutJapaneseHelp(part.sns);
   // The shared part's catalogs are the catalogs the game holds: a journey's part is added to them.
   if (data !== sharedPart) addCatalogParts(part.catalogs);
   for (const [id, quiz] of Object.entries(part.quizzes)) battleQuizzes[id] = quiz;
   for (const [cityId, travel] of Object.entries(part.travel)) registerCity(cityId, part.cities[cityId], travel, part.settings[cityId]);
   Object.assign(stories, part.stories);
-  if (!inEnglish) Object.assign(learningTranslations, part.translations);
   // Each ID once across the journeys (content:build lists them so; a second load of a part returns above).
   const newImages = part.albumImages.filter((image) => !albumImages.some((known) => known.id === image.id));
   albumImages.push(...newImages);

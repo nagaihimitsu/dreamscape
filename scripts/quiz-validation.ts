@@ -4,7 +4,7 @@ import { unique } from "./content-validation-utils";
 export function validateQuizEntries(quiz: {
   questions: {
     id: string;
-    options: { id: string; textEn: string }[];
+    options: { id: string; textJa: string }[];
     correctOptionId: string;
   }[];
 }): void {
@@ -18,7 +18,7 @@ export function validateQuizEntries(quiz: {
       "quiz option ID",
     );
     unique(
-      question.options.map((option) => option.textEn.toLowerCase()),
+      question.options.map((option) => option.textJa),
       "quiz option text",
     );
     if (

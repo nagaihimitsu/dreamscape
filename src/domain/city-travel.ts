@@ -108,7 +108,7 @@ export function leaveForNextCity(city: GameState): GameState {
     ...(roundTrip && !leftCityIds(state).includes(state.currentCityId) ? { leftCityIds: [...leftCityIds(state), state.currentCityId] } : {}),
     travel: { currentPlaceId: hotel, hotelPlaceId: hotel, day, minute: DAY_START,
       // Rentals, ride counts, the stay's flags, today's route and headlines end here: they belong to the city where they were made.
-      returnReserve: 0, returnDeadline: DAY_END, activeEvent: null, rentedModeIds: [], rideCounts: {}, temporaryFlags: [], todayPlaceIds: [], todayEpisodeIds: [],
+      returnReserve: 0, returnDeadline: DAY_END, activeEvent: null, rentedModeIds: [], rideCounts: {}, temporaryFlags: [], todayPlaceIds: [],
       ...(calendar ? { calendar: { ...calendar, journeyDay: calendar.journeyDay + 1,
         cityStartJourneyDay: roundTrip ? calendar.cityStartJourneyDay : calendar.journeyDay + 1 } } : {}) },
   };

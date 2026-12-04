@@ -9613,32 +9613,25 @@
       "schemaVersion": 1,
       "id": "milano_finale_quiz",
       "landmarkId": null,
-      "englishLevel": "B1",
       "questions": [
         {
           "id": "milano_finale_q1",
-          "questionEn": "What did the Darsena offer Milan before it became a meeting place for evening walks?",
+          "questionJa": "夕方の散歩で人々が集まるようになる前、ダルセナは街に何を提供していましたか。",
           "options": [
             {
               "id": "A",
-              "textEn": "A stage for outdoor opera."
+              "textJa": "屋外オペラ用の舞台。"
             },
             {
               "id": "B",
-              "textEn": "A port where canals meet."
+              "textJa": "運河が合流する港。"
             },
             {
               "id": "C",
-              "textEn": "A pool for public baptism."
+              "textJa": "共同洗礼用の水盤。"
             }
           ],
           "correctOptionId": "B",
-          "vocabularyJa": [
-            {
-              "word": "port",
-              "meaning": "港"
-            }
-          ],
           "hintJa": "今の岸辺で、昔なら何を待っただろう。",
           "correctExplanationJa": "二つの運河が出合うダルセナは旧港。今は夕暮れに人が集う。",
           "incorrectExplanationJa": "舞台や洗礼用水盤は、この水域本来の役割の説明ではない。 二つの運河が出合うダルセナは旧港。今は夕暮れに人が集う。",
@@ -9652,112 +9645,26 @@
               "claimJa": "二つの運河が出合うダルセナは旧港。今は夕暮れに人が集う。"
             }
           ],
-          "difficulty": "easy",
-          "levels": {
-            "A2": {
-              "questionEn": "What did the Darsena give Milan before people started to go there for evening walks?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "A place for opera outside."
-                },
-                {
-                  "id": "B",
-                  "textEn": "A port where canals meet."
-                },
-                {
-                  "id": "C",
-                  "textEn": "A pool for baptism."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "evening walks",
-                  "meaning": "夕方の散歩"
-                },
-                {
-                  "word": "opera",
-                  "meaning": "オペラ"
-                },
-                {
-                  "word": "port",
-                  "meaning": "港"
-                },
-                {
-                  "word": "canals",
-                  "meaning": "運河"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "Before it became a favourite spot for evening strolls, what function did the Darsena fulfil for Milan?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "It served as a venue for open-air opera."
-                },
-                {
-                  "id": "B",
-                  "textEn": "It was a harbour where several canals converged."
-                },
-                {
-                  "id": "C",
-                  "textEn": "It was a basin used for public baptisms."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "strolls",
-                  "meaning": "散歩"
-                },
-                {
-                  "word": "fulfil",
-                  "meaning": "果たす"
-                },
-                {
-                  "word": "venue",
-                  "meaning": "会場"
-                },
-                {
-                  "word": "harbour",
-                  "meaning": "港"
-                },
-                {
-                  "word": "converged",
-                  "meaning": "合流した"
-                },
-                {
-                  "word": "basin",
-                  "meaning": "池、水槽"
-                }
-              ]
-            }
-          }
+          "difficulty": "easy"
         },
         {
           "id": "milano_finale_q2",
-          "questionEn": "Which load linked the waterways to the Duomo building site?",
+          "questionJa": "運河とドゥオモの建設現場を結んだ積み荷は何ですか。",
           "options": [
             {
               "id": "A",
-              "textEn": "Marble for the cathedral."
+              "textJa": "大聖堂のための大理石。"
             },
             {
               "id": "B",
-              "textEn": "Frames for the glass arcade."
+              "textJa": "ガラスの通路の骨組み。"
             },
             {
               "id": "C",
-              "textEn": "Seats for the theatre boxes."
+              "textJa": "劇場の桟敷の椅子。"
             }
           ],
           "correctOptionId": "A",
-          "vocabularyJa": [
-            {
-              "word": "load",
-              "meaning": "積み荷"
-            }
-          ],
           "hintJa": "水辺と広場を同じ一日の仕事として結んだ荷物。",
           "correctExplanationJa": "大聖堂の建設用大理石はこの水路網を通って市中心部へ運ばれた。",
           "incorrectExplanationJa": "鉄骨や劇場用の椅子を指す資料ではない。 大聖堂の建設用大理石はこの水路網を通って市中心部へ運ばれた。",
@@ -9771,108 +9678,26 @@
               "claimJa": "大聖堂の建設用大理石はこの水路網を通って市中心部へ運ばれた。"
             }
           ],
-          "difficulty": "medium",
-          "levels": {
-            "A2": {
-              "questionEn": "What did boats carry on the canals to the place where they built the Duomo?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "Marble for the cathedral."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Frames for the glass arcade."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Seats for the boxes of the theatre."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "boats",
-                  "meaning": "船"
-                },
-                {
-                  "word": "canals",
-                  "meaning": "運河"
-                },
-                {
-                  "word": "marble",
-                  "meaning": "大理石"
-                },
-                {
-                  "word": "cathedral",
-                  "meaning": "大聖堂"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "Which cargo connected the city's waterways with the construction site of the Duomo?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "Marble destined for the cathedral."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Frameworks for the glass-roofed arcade."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Seating for the theatre's private boxes."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "cargo",
-                  "meaning": "積み荷"
-                },
-                {
-                  "word": "waterways",
-                  "meaning": "水路"
-                },
-                {
-                  "word": "construction site",
-                  "meaning": "建設現場"
-                },
-                {
-                  "word": "destined for",
-                  "meaning": "〜行きの"
-                },
-                {
-                  "word": "frameworks",
-                  "meaning": "骨組み"
-                }
-              ]
-            }
-          }
+          "difficulty": "medium"
         },
         {
           "id": "milano_finale_q3",
-          "questionEn": "Why limit the number of people in the old refectory?",
+          "questionJa": "旧食堂に入る人数を制限するのはなぜですか。",
           "options": [
             {
               "id": "A",
-              "textEn": "To leave room for the friars' meals today."
+              "textJa": "現在の修道士の食事の席を空けるため。"
             },
             {
               "id": "B",
-              "textEn": "To keep the painted figures hidden from the street."
+              "textJa": "絵の人物を通りから見えなくするため。"
             },
             {
               "id": "C",
-              "textEn": "To help protect a fragile wall painting."
+              "textJa": "傷みやすい壁画を守るため。"
             }
           ],
           "correctOptionId": "C",
-          "vocabularyJa": [
-            {
-              "word": "fragile",
-              "meaning": "傷みやすい"
-            }
-          ],
           "hintJa": "鑑賞したあとも、絵と同じ部屋に残るものを考えよう。",
           "correctExplanationJa": "保存環境と鑑賞を両立するため、人数と滞在時間を制限する。",
           "incorrectExplanationJa": "現役の食卓の席数や、通りからの視線が理由ではない。 保存環境と鑑賞を両立するため、人数と滞在時間を制限する。",
@@ -9886,120 +9711,26 @@
               "claimJa": "保存環境と鑑賞を両立するため、人数と滞在時間を制限する。"
             }
           ],
-          "difficulty": "easy",
-          "levels": {
-            "A2": {
-              "questionEn": "Why can only a small number of people go into the old dining hall at one time?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "So there is space for the friars to eat there today."
-                },
-                {
-                  "id": "B",
-                  "textEn": "So people in the street cannot see the painted figures."
-                },
-                {
-                  "id": "C",
-                  "textEn": "To help protect a wall painting that is easily damaged."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "dining hall",
-                  "meaning": "食堂"
-                },
-                {
-                  "word": "friars",
-                  "meaning": "修道士たち"
-                },
-                {
-                  "word": "figures",
-                  "meaning": "人物の姿"
-                },
-                {
-                  "word": "wall painting",
-                  "meaning": "壁画"
-                },
-                {
-                  "word": "damaged",
-                  "meaning": "傷ついた"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "What is the purpose of restricting visitor numbers in the former refectory?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "To keep space free for the friars to take their meals there today."
-                },
-                {
-                  "id": "B",
-                  "textEn": "To conceal the painted figures from passers-by in the street."
-                },
-                {
-                  "id": "C",
-                  "textEn": "To help preserve a delicate mural."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "restricting",
-                  "meaning": "制限すること"
-                },
-                {
-                  "word": "refectory",
-                  "meaning": "（修道院の）食堂"
-                },
-                {
-                  "word": "conceal",
-                  "meaning": "隠す"
-                },
-                {
-                  "word": "passers-by",
-                  "meaning": "通行人"
-                },
-                {
-                  "word": "preserve",
-                  "meaning": "保存する"
-                },
-                {
-                  "word": "delicate",
-                  "meaning": "傷みやすい"
-                },
-                {
-                  "word": "mural",
-                  "meaning": "壁画"
-                }
-              ]
-            }
-          }
+          "difficulty": "easy"
         },
         {
           "id": "milano_finale_q4",
-          "questionEn": "Why could the stalls at early La Scala serve as a dance floor?",
+          "questionJa": "初期のスカラ座の平土間をダンスの場にできたのはなぜですか。",
           "options": [
             {
               "id": "A",
-              "textEn": "The boxes could be lowered onto the stage."
+              "textJa": "桟敷を舞台に降ろせたから。"
             },
             {
               "id": "B",
-              "textEn": "The seats could be taken away."
+              "textJa": "椅子を取り払えたから。"
             },
             {
               "id": "C",
-              "textEn": "The orchestra played outside the building."
+              "textJa": "楽団が建物の外で演奏したから。"
             }
           ],
           "correctOptionId": "B",
-          "vocabularyJa": [
-            {
-              "word": "taken away",
-              "meaning": "取り除かれる"
-            }
-          ],
           "hintJa": "立つ、座る、踊る。床の使い方が変わる。",
           "correctExplanationJa": "平土間の可動席は舞踏会など、上演以外の用途に結びついていた。",
           "incorrectExplanationJa": "桟敷の上下や屋外演奏による転用とは説明されない。 平土間の可動席は舞踏会など、上演以外の用途に結びついていた。",
@@ -10013,108 +9744,26 @@
               "claimJa": "平土間の可動席は舞踏会など、上演以外の用途に結びついていた。"
             }
           ],
-          "difficulty": "medium",
-          "levels": {
-            "A2": {
-              "questionEn": "In the early years of La Scala, why could people dance on the floor in front of the stage?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "The boxes could go down onto the stage."
-                },
-                {
-                  "id": "B",
-                  "textEn": "People could take the seats away."
-                },
-                {
-                  "id": "C",
-                  "textEn": "The orchestra played outside the building."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "early years",
-                  "meaning": "初めのころ"
-                },
-                {
-                  "word": "stage",
-                  "meaning": "舞台"
-                },
-                {
-                  "word": "boxes",
-                  "meaning": "劇場の桟敷席"
-                },
-                {
-                  "word": "take the seats away",
-                  "meaning": "座席を取り除く"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "How was it possible for the stalls of the early La Scala to double as a dance floor?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "The boxes could be lowered onto the stage."
-                },
-                {
-                  "id": "B",
-                  "textEn": "The seating was removable."
-                },
-                {
-                  "id": "C",
-                  "textEn": "The orchestra performed outside the building."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "stalls",
-                  "meaning": "劇場の平土間席"
-                },
-                {
-                  "word": "double as",
-                  "meaning": "〜としても使われる"
-                },
-                {
-                  "word": "lowered",
-                  "meaning": "下ろされた"
-                },
-                {
-                  "word": "removable",
-                  "meaning": "取り外せる"
-                },
-                {
-                  "word": "performed",
-                  "meaning": "演奏した"
-                }
-              ]
-            }
-          }
+          "difficulty": "medium"
         },
         {
           "id": "milano_finale_q5",
-          "questionEn": "Which trace of work can you still find in Vicolo dei Lavandai?",
+          "questionJa": "洗濯屋小路には今も、どんな仕事の跡が残っていますか。",
           "options": [
             {
               "id": "A",
-              "textEn": "A stone basin for washing clothes."
+              "textJa": "洗濯に使う石の洗い場。"
             },
             {
               "id": "B",
-              "textEn": "A stone table for cutting marble."
+              "textJa": "大理石を切る石の作業台。"
             },
             {
               "id": "C",
-              "textEn": "A stone counter for selling tickets."
+              "textJa": "切符を売る石のカウンター。"
             }
           ],
           "correctOptionId": "A",
-          "vocabularyJa": [
-            {
-              "word": "basin",
-              "meaning": "水を受ける槽"
-            }
-          ],
           "hintJa": "荷を積む人と同じ水辺で、別の人は何をしていたのだろう。",
           "correctExplanationJa": "洗濯を仕事にしていた人々の石の洗い場が残る。",
           "incorrectExplanationJa": "石材加工台でも乗船券売り場でもない。 洗濯を仕事にしていた人々の石の洗い場が残る。",
@@ -10128,83 +9777,7 @@
               "claimJa": "洗濯を仕事にしていた人々の石の洗い場が残る。"
             }
           ],
-          "difficulty": "easy",
-          "levels": {
-            "A2": {
-              "questionEn": "In Vicolo dei Lavandai, what can you still see from the work people did there?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "A stone tub for washing clothes."
-                },
-                {
-                  "id": "B",
-                  "textEn": "A stone table for cutting marble."
-                },
-                {
-                  "id": "C",
-                  "textEn": "A stone counter for selling tickets."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "tub",
-                  "meaning": "たらい、水槽"
-                },
-                {
-                  "word": "washing",
-                  "meaning": "洗うこと"
-                },
-                {
-                  "word": "clothes",
-                  "meaning": "服"
-                },
-                {
-                  "word": "counter",
-                  "meaning": "カウンター、売り台"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "Which vestige of former labour can still be seen in Vicolo dei Lavandai?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "A stone trough once used for laundering clothes."
-                },
-                {
-                  "id": "B",
-                  "textEn": "A stone slab used for cutting marble."
-                },
-                {
-                  "id": "C",
-                  "textEn": "A stone counter where tickets were sold."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "vestige",
-                  "meaning": "名残"
-                },
-                {
-                  "word": "labour",
-                  "meaning": "労働"
-                },
-                {
-                  "word": "trough",
-                  "meaning": "水槽"
-                },
-                {
-                  "word": "laundering",
-                  "meaning": "洗濯すること"
-                },
-                {
-                  "word": "slab",
-                  "meaning": "厚板"
-                }
-              ]
-            }
-          }
+          "difficulty": "easy"
         }
       ],
       "scope": "city_finale",
@@ -10214,32 +9787,25 @@
       "schemaVersion": 1,
       "id": "milano_main_castello_quiz",
       "landmarkId": "castello_sforzesco",
-      "englishLevel": "B1",
       "questions": [
         {
           "id": "milano_castello_q1",
-          "questionEn": "Who once needed the room that now holds the Rondanini Pietà?",
+          "questionJa": "現在《ロンダニーニのピエタ》がある部屋を、かつて必要としたのは誰ですか。",
           "options": [
             {
               "id": "A",
-              "textEn": "Musicians waiting for a court concert."
+              "textJa": "宮廷演奏会を待つ楽師。"
             },
             {
               "id": "B",
-              "textEn": "Soldiers who needed care."
+              "textJa": "手当てが必要な兵士。"
             },
             {
               "id": "C",
-              "textEn": "Sculptors learning to carve stone."
+              "textJa": "石の彫り方を学ぶ彫刻家。"
             }
           ],
           "correctOptionId": "B",
-          "vocabularyJa": [
-            {
-              "word": "care",
-              "meaning": "世話・手当て"
-            }
-          ],
           "hintJa": "今の展示室になる前の用途を考えよう。",
           "correctExplanationJa": "現在の展示室は旧スペイン病院で、病気の兵士もここで療養した。",
           "incorrectExplanationJa": "ここで示されるかつての使用者は演奏者や彫刻学生ではない。 現在の展示室は旧スペイン病院で、病気の兵士もここで療養した。",
@@ -10253,112 +9819,26 @@
               "claimJa": "現在の展示室は旧スペイン病院で、病気の兵士もここで療養した。"
             }
           ],
-          "difficulty": "easy",
-          "levels": {
-            "A2": {
-              "questionEn": "The Rondanini Pietà is in this room now. Who needed this room in the past?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "Musicians who were waiting to play for the court."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Soldiers who needed help because they were sick or hurt."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Artists who were learning to cut stone."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "in the past",
-                  "meaning": "昔"
-                },
-                {
-                  "word": "musicians",
-                  "meaning": "音楽家"
-                },
-                {
-                  "word": "sick",
-                  "meaning": "病気の"
-                },
-                {
-                  "word": "hurt",
-                  "meaning": "けがをした"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "Before it housed the Rondanini Pietà, whose needs did this room once serve?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "Those of musicians waiting to perform at a court concert."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Those of soldiers in need of medical care."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Those of sculptors being trained in stone carving."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "housed",
-                  "meaning": "収めた"
-                },
-                {
-                  "word": "serve",
-                  "meaning": "役立つ"
-                },
-                {
-                  "word": "perform",
-                  "meaning": "演奏する"
-                },
-                {
-                  "word": "in need of",
-                  "meaning": "〜を必要として"
-                },
-                {
-                  "word": "medical care",
-                  "meaning": "医療"
-                },
-                {
-                  "word": "sculptors",
-                  "meaning": "彫刻家"
-                }
-              ]
-            }
-          }
+          "difficulty": "easy"
         },
         {
           "id": "milano_castello_q2",
-          "questionEn": "What marked Michelangelo's work on his last Pietà?",
+          "questionJa": "ミケランジェロが最後のピエタを制作する過程には、どんな特徴がありましたか。",
           "options": [
             {
               "id": "A",
-              "textEn": "He kept changing it over years."
+              "textJa": "何年もかけて形を変え続けた。"
             },
             {
               "id": "B",
-              "textEn": "He copied a finished model without changes."
+              "textJa": "完成模型を変えずに写した。"
             },
             {
               "id": "C",
-              "textEn": "He cut a new figure for each hospital bed."
+              "textJa": "病院のベッドごとに新しい像を彫った。"
             }
           ],
           "correctOptionId": "A",
-          "vocabularyJa": [
-            {
-              "word": "kept changing",
-              "meaning": "変え続けた"
-            }
-          ],
           "hintJa": "最終形の前にはどんな時間があっただろう。",
           "correctExplanationJa": "晩年の約十年間に繰り返し作り変えた彫刻だと城の美術館は説明する。",
           "incorrectExplanationJa": "固定模型の忠実な複製でも、病床ごとの連作でもない。 晩年の約十年間に繰り返し作り変えた彫刻だと城の美術館は説明する。",
@@ -10372,108 +9852,26 @@
               "claimJa": "晩年の約十年間に繰り返し作り変えた彫刻だと城の美術館は説明する。"
             }
           ],
-          "difficulty": "medium",
-          "levels": {
-            "A2": {
-              "questionEn": "What was special about how Michelangelo worked on his last Pietà?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "He changed it again and again for years."
-                },
-                {
-                  "id": "B",
-                  "textEn": "He copied a finished model and did not change anything."
-                },
-                {
-                  "id": "C",
-                  "textEn": "He cut a new figure for each bed in the hospital."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "special",
-                  "meaning": "特別な"
-                },
-                {
-                  "word": "again and again",
-                  "meaning": "何度も"
-                },
-                {
-                  "word": "model",
-                  "meaning": "模型"
-                },
-                {
-                  "word": "figure",
-                  "meaning": "像"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "What characterised Michelangelo's approach to his final Pietà?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "He went on reworking it over a period of years."
-                },
-                {
-                  "id": "B",
-                  "textEn": "He reproduced a completed model without any alterations."
-                },
-                {
-                  "id": "C",
-                  "textEn": "He carved a fresh figure for every hospital bed."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "characterised",
-                  "meaning": "特徴づけた"
-                },
-                {
-                  "word": "approach",
-                  "meaning": "取り組み方"
-                },
-                {
-                  "word": "reworking",
-                  "meaning": "作り直すこと"
-                },
-                {
-                  "word": "reproduced",
-                  "meaning": "複製した"
-                },
-                {
-                  "word": "alterations",
-                  "meaning": "変更"
-                }
-              ]
-            }
-          }
+          "difficulty": "medium"
         },
         {
           "id": "milano_castello_q3",
-          "questionEn": "What can a visitor do in the present display of the Pietà?",
+          "questionJa": "現在のピエタの展示で、来館者にできることはどれですか。",
           "options": [
             {
               "id": "A",
-              "textEn": "Handle a piece of its original stone."
+              "textJa": "作品本来の石の一部を手に取る。"
             },
             {
               "id": "B",
-              "textEn": "Watch the statue turn above the beds."
+              "textJa": "ベッドの上で像が回るのを見る。"
             },
             {
               "id": "C",
-              "textEn": "See the sculpture from all sides."
+              "textJa": "さまざまな方向から像を見る。"
             }
           ],
           "correctOptionId": "C",
-          "vocabularyJa": [
-            {
-              "word": "all sides",
-              "meaning": "あらゆる方向"
-            }
-          ],
           "hintJa": "展示台の仕掛けより、見る人の位置に注目。",
           "correctExplanationJa": "現展示では像の周囲から多方向で見られる。正面の写真一枚だけがその姿とは限らない。",
           "incorrectExplanationJa": "原石に触れたり病床上で回転展示したりする説明はない。 現展示では像の周囲から多方向で見られる。正面の写真一枚だけがその姿とは限らない。",
@@ -10487,87 +9885,7 @@
               "claimJa": "現展示では像の周囲から多方向で見られる。正面の写真一枚だけがその姿とは限らない。"
             }
           ],
-          "difficulty": "easy",
-          "levels": {
-            "A2": {
-              "questionEn": "In the room today, what can a visitor do with the Pietà?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "Hold a piece of the stone it was cut from."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Watch the statue go around above the beds."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Look at the statue from every side."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "hold",
-                  "meaning": "手に持つ"
-                },
-                {
-                  "word": "statue",
-                  "meaning": "像"
-                },
-                {
-                  "word": "go around",
-                  "meaning": "回る"
-                },
-                {
-                  "word": "every side",
-                  "meaning": "あらゆる方向"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "What does the current presentation of the Pietà allow visitors to do?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "Handle a fragment of the original block of marble."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Observe the statue rotating above the beds."
-                },
-                {
-                  "id": "C",
-                  "textEn": "View the sculpture in the round, from every angle."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "current",
-                  "meaning": "現在の"
-                },
-                {
-                  "word": "presentation",
-                  "meaning": "展示"
-                },
-                {
-                  "word": "handle",
-                  "meaning": "手で触れる"
-                },
-                {
-                  "word": "fragment",
-                  "meaning": "かけら"
-                },
-                {
-                  "word": "rotating",
-                  "meaning": "回転している"
-                },
-                {
-                  "word": "in the round",
-                  "meaning": "全方位から"
-                }
-              ]
-            }
-          }
+          "difficulty": "easy"
         }
       ]
     },
@@ -10575,32 +9893,25 @@
       "schemaVersion": 1,
       "id": "milano_main_duomo_quiz",
       "landmarkId": "duomo_milano",
-      "englishLevel": "B1",
       "questions": [
         {
           "id": "milano_duomo_q1",
-          "questionEn": "Why were earlier places of worship buried here?",
+          "questionJa": "以前この場所にあった礼拝施設は、なぜ埋められましたか。",
           "options": [
             {
               "id": "A",
-              "textEn": "To protect them from winter floods."
+              "textJa": "冬の洪水から守るため。"
             },
             {
               "id": "B",
-              "textEn": "To make room for the new cathedral."
+              "textJa": "新しい大聖堂の場所を確保するため。"
             },
             {
               "id": "C",
-              "textEn": "To build a square for a weekly market."
+              "textJa": "週に一度の市場を開く広場を造るため。"
             }
           ],
           "correctOptionId": "B",
-          "vocabularyJa": [
-            {
-              "word": "buried",
-              "meaning": "埋められた"
-            }
-          ],
           "hintJa": "今見えている建物と、見えない遺跡との順序を考えよう。",
           "correctExplanationJa": "広場の地下の洗礼堂は、新しい大聖堂を建てるために取り壊され、埋められた。",
           "incorrectExplanationJa": "治水も定期市も、施設が挙げる解体の目的とは異なる。 広場の地下の洗礼堂は、新しい大聖堂を建てるために取り壊され、埋められた。",
@@ -10614,108 +9925,26 @@
               "claimJa": "広場の地下の洗礼堂は、新しい大聖堂を建てるために取り壊され、埋められた。"
             }
           ],
-          "difficulty": "easy",
-          "levels": {
-            "A2": {
-              "questionEn": "Why did people put the older church buildings here under the ground?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "To keep them safe from water in winter."
-                },
-                {
-                  "id": "B",
-                  "textEn": "To make space for the new cathedral."
-                },
-                {
-                  "id": "C",
-                  "textEn": "To make a square for a market every week."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "church",
-                  "meaning": "教会"
-                },
-                {
-                  "word": "under the ground",
-                  "meaning": "地下に"
-                },
-                {
-                  "word": "cathedral",
-                  "meaning": "大聖堂"
-                },
-                {
-                  "word": "square",
-                  "meaning": "広場"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "For what reason were the earlier places of worship on this site demolished and buried?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "To shield them from winter floodwaters."
-                },
-                {
-                  "id": "B",
-                  "textEn": "To clear space for the new cathedral."
-                },
-                {
-                  "id": "C",
-                  "textEn": "To create a square for a weekly market."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "worship",
-                  "meaning": "礼拝"
-                },
-                {
-                  "word": "site",
-                  "meaning": "敷地"
-                },
-                {
-                  "word": "demolished",
-                  "meaning": "取り壊された"
-                },
-                {
-                  "word": "buried",
-                  "meaning": "埋められた"
-                },
-                {
-                  "word": "floodwaters",
-                  "meaning": "洪水の水"
-                }
-              ]
-            }
-          }
+          "difficulty": "easy"
         },
         {
           "id": "milano_duomo_q2",
-          "questionEn": "What once happened in the pool below the square?",
+          "questionJa": "広場の下に残る水盤では、かつて何が行われましたか。",
           "options": [
             {
               "id": "A",
-              "textEn": "People received baptism."
+              "textJa": "人々が洗礼を受けた。"
             },
             {
               "id": "B",
-              "textEn": "Visitors washed their clothes."
+              "textJa": "訪れた人が衣服を洗った。"
             },
             {
               "id": "C",
-              "textEn": "Builders tested stone for cracks."
+              "textJa": "建設職人が石のひびを調べた。"
             }
           ],
           "correctOptionId": "A",
-          "vocabularyJa": [
-            {
-              "word": "baptism",
-              "meaning": "洗礼"
-            }
-          ],
           "hintJa": "水の形より、建物を訪れた人の用事に注目。",
           "correctExplanationJa": "サン・ジョヴァンニ・アッレ・フォンティは洗礼堂。アンブロジウスがアウグスティヌスに洗礼を授けた場所でもある。",
           "incorrectExplanationJa": "洗濯場でも石材の試験設備でもなく、中央に洗礼用の水盤が残る。 サン・ジョヴァンニ・アッレ・フォンティは洗礼堂。アンブロジウスがアウグスティヌスに洗礼を授けた場所でもある。",
@@ -10729,116 +9958,26 @@
               "claimJa": "サン・ジョヴァンニ・アッレ・フォンティは洗礼堂。アンブロジウスがアウグスティヌスに洗礼を授けた場所でもある。"
             }
           ],
-          "difficulty": "medium",
-          "levels": {
-            "A2": {
-              "questionEn": "What did people do long ago in the pool under the square?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "People were baptised there."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Visitors washed their clothes."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Builders checked stone for cracks."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "long ago",
-                  "meaning": "昔"
-                },
-                {
-                  "word": "baptised",
-                  "meaning": "洗礼を受けた"
-                },
-                {
-                  "word": "washed",
-                  "meaning": "洗った"
-                },
-                {
-                  "word": "cracks",
-                  "meaning": "ひび"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "What took place in the basin beneath the square in former times?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "People underwent baptism there."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Visitors laundered their garments."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Builders inspected stone for flaws."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "basin",
-                  "meaning": "水盤"
-                },
-                {
-                  "word": "former times",
-                  "meaning": "昔"
-                },
-                {
-                  "word": "underwent",
-                  "meaning": "受けた"
-                },
-                {
-                  "word": "baptism",
-                  "meaning": "洗礼"
-                },
-                {
-                  "word": "garments",
-                  "meaning": "衣服"
-                },
-                {
-                  "word": "inspected",
-                  "meaning": "調べた"
-                },
-                {
-                  "word": "flaws",
-                  "meaning": "欠陥"
-                }
-              ]
-            }
-          }
+          "difficulty": "medium"
         },
         {
           "id": "milano_duomo_q3",
-          "questionEn": "How can a donor leave a name in the history of the Duomo today?",
+          "questionJa": "現在、寄付者がドゥオモの歴史に名前を残せる方法はどれですか。",
           "options": [
             {
               "id": "A",
-              "textEn": "By naming a new entrance."
+              "textJa": "新しい入口に名を付ける。"
             },
             {
               "id": "B",
-              "textEn": "By signing a roof tile."
+              "textJa": "屋根のタイルに署名する。"
             },
             {
               "id": "C",
-              "textEn": "By joining the donor register."
+              "textJa": "寄付者名簿に名前を載せる。"
             }
           ],
           "correctOptionId": "C",
-          "vocabularyJa": [
-            {
-              "word": "donor",
-              "meaning": "寄付者"
-            }
-          ],
           "hintJa": "残るのは、建物に刻んだ文字とは限らない。",
           "correctExplanationJa": "寄付者は希望すれば、紙とオンラインの名簿に名前を載せられる。",
           "incorrectExplanationJa": "入口の命名と屋根への署名は、公式が案内するこの登録方法には含まれない。 寄付者は希望すれば、紙とオンラインの名簿に名前を載せられる。",
@@ -10852,83 +9991,7 @@
               "claimJa": "寄付者は希望すれば、紙とオンラインの名簿に名前を載せられる。"
             }
           ],
-          "difficulty": "easy",
-          "levels": {
-            "A2": {
-              "questionEn": "Today, how can a person who gives money put their name in the history of the Duomo?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "By giving a name to a new door."
-                },
-                {
-                  "id": "B",
-                  "textEn": "By writing their name on a roof tile."
-                },
-                {
-                  "id": "C",
-                  "textEn": "By putting their name on the list of people who give money."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "history",
-                  "meaning": "歴史"
-                },
-                {
-                  "word": "roof tile",
-                  "meaning": "屋根瓦"
-                },
-                {
-                  "word": "list",
-                  "meaning": "名簿、一覧"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "In what way can benefactors have their names recorded in the Duomo's history today?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "By having a new entrance named after them."
-                },
-                {
-                  "id": "B",
-                  "textEn": "By inscribing their signature on a roof tile."
-                },
-                {
-                  "id": "C",
-                  "textEn": "By being entered in the register of donors."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "benefactors",
-                  "meaning": "寄付者、後援者"
-                },
-                {
-                  "word": "recorded",
-                  "meaning": "記録される"
-                },
-                {
-                  "word": "named after",
-                  "meaning": "〜にちなんで名づけられた"
-                },
-                {
-                  "word": "inscribing",
-                  "meaning": "刻むこと"
-                },
-                {
-                  "word": "register",
-                  "meaning": "名簿"
-                },
-                {
-                  "word": "donors",
-                  "meaning": "寄付者"
-                }
-              ]
-            }
-          }
+          "difficulty": "easy"
         }
       ]
     },
@@ -10936,32 +9999,25 @@
       "schemaVersion": 1,
       "id": "milano_main_galleria_quiz",
       "landmarkId": "galleria_vittorio_emanuele_ii",
-      "englishLevel": "B1",
       "questions": [
         {
           "id": "milano_galleria_q1",
-          "questionEn": "Which walk does the covered arcade make possible?",
+          "questionJa": "この屋根付き通路では、どの場所の間を歩けますか。",
           "options": [
             {
               "id": "A",
-              "textEn": "From the castle to the old port."
+              "textJa": "城から旧港まで。"
             },
             {
               "id": "B",
-              "textEn": "From the Duomo to La Scala."
+              "textJa": "ドゥオモからスカラ座まで。"
             },
             {
               "id": "C",
-              "textEn": "From Brera to the old refectory."
+              "textJa": "ブレラから旧食堂まで。"
             }
           ],
           "correctOptionId": "B",
-          "vocabularyJa": [
-            {
-              "word": "arcade",
-              "meaning": "屋根付きの通路"
-            }
-          ],
           "hintJa": "一方の出口では教会に、もう一方では舞台芸術に出合う。",
           "correctExplanationJa": "ガッレリアは大聖堂側とスカラ座側をつなぐ。店に用がなくても、人がここを通る理由がある。",
           "incorrectExplanationJa": "城と港、ブレラと旧食堂はこの通路の両端ではない。 ガッレリアは大聖堂側とスカラ座側をつなぐ。店に用がなくても、人がここを通る理由がある。",
@@ -10975,108 +10031,26 @@
               "claimJa": "ガッレリアは大聖堂側とスカラ座側をつなぐ。店に用がなくても、人がここを通る理由がある。"
             }
           ],
-          "difficulty": "easy",
-          "levels": {
-            "A2": {
-              "questionEn": "You can walk under the roof of the arcade. From where to where?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "From the castle to the old port."
-                },
-                {
-                  "id": "B",
-                  "textEn": "From the Duomo to La Scala."
-                },
-                {
-                  "id": "C",
-                  "textEn": "From Brera to the old dining hall."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "arcade",
-                  "meaning": "屋根付きの通路"
-                },
-                {
-                  "word": "roof",
-                  "meaning": "屋根"
-                },
-                {
-                  "word": "castle",
-                  "meaning": "城"
-                },
-                {
-                  "word": "port",
-                  "meaning": "港"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "The covered arcade provides a sheltered passage between which two places?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "The castle and the old harbour."
-                },
-                {
-                  "id": "B",
-                  "textEn": "The Duomo and La Scala."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Brera and the former refectory."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "provides",
-                  "meaning": "提供する"
-                },
-                {
-                  "word": "sheltered",
-                  "meaning": "雨風をしのげる"
-                },
-                {
-                  "word": "passage",
-                  "meaning": "通り道"
-                },
-                {
-                  "word": "harbour",
-                  "meaning": "港"
-                },
-                {
-                  "word": "refectory",
-                  "meaning": "（修道院の）食堂"
-                }
-              ]
-            }
-          }
+          "difficulty": "easy"
         },
         {
           "id": "milano_galleria_q2",
-          "questionEn": "Why call the Galleria the city's drawing room?",
+          "questionJa": "なぜガッレリアを街の客間と呼ぶのでしょう。",
           "options": [
             {
               "id": "A",
-              "textEn": "People meet and spend time there."
+              "textJa": "人々がそこで会い、時間を過ごすから。"
             },
             {
               "id": "B",
-              "textEn": "Artists rent it to draw portraits."
+              "textJa": "画家が肖像を描くために借りるから。"
             },
             {
               "id": "C",
-              "textEn": "Its shops once sold only furniture."
+              "textJa": "かつて家具だけを売っていたから。"
             }
           ],
           "correctOptionId": "A",
-          "vocabularyJa": [
-            {
-              "word": "drawing room",
-              "meaning": "客間"
-            }
-          ],
           "hintJa": "drawing room は家の中で人を迎える部屋。",
           "correctExplanationJa": "立ち話や散策、食事を楽しむ場所として街の暮らしに組み込まれている。",
           "incorrectExplanationJa": "drawing の一語から画室を連想する読みや、家具販売に限定する説明では、愛称を説明できない。 立ち話や散策、食事を楽しむ場所として街の暮らしに組み込まれている。",
@@ -11090,120 +10064,26 @@
               "claimJa": "立ち話や散策、食事を楽しむ場所として街の暮らしに組み込まれている。"
             }
           ],
-          "difficulty": "medium",
-          "levels": {
-            "A2": {
-              "questionEn": "Why do people say the Galleria is the city's living room?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "People meet and spend time there."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Artists pay to use it and draw people's faces."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Long ago, its shops sold only tables and chairs."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "living room",
-                  "meaning": "居間"
-                },
-                {
-                  "word": "spend time",
-                  "meaning": "時間を過ごす"
-                },
-                {
-                  "word": "artists",
-                  "meaning": "芸術家"
-                },
-                {
-                  "word": "faces",
-                  "meaning": "顔"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "What lies behind the Galleria's nickname, 'the city's drawing room'?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "It is where people gather and socialise."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Painters hire it to sketch portraits."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Its shops once dealt exclusively in furniture."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "lies behind",
-                  "meaning": "背後にある"
-                },
-                {
-                  "word": "nickname",
-                  "meaning": "愛称"
-                },
-                {
-                  "word": "drawing room",
-                  "meaning": "客間"
-                },
-                {
-                  "word": "socialise",
-                  "meaning": "交流する"
-                },
-                {
-                  "word": "hire",
-                  "meaning": "借りる"
-                },
-                {
-                  "word": "sketch",
-                  "meaning": "スケッチする"
-                },
-                {
-                  "word": "exclusively",
-                  "meaning": "もっぱら"
-                }
-              ]
-            }
-          }
+          "difficulty": "medium"
         },
         {
           "id": "milano_galleria_bull_city",
-          "questionEn": "Which city does the bull mosaic in the Galleria represent?",
+          "questionJa": "ガッレリアの雄牛のモザイクが表す都市はどこ？",
           "options": [
             {
               "id": "A",
-              "textEn": "Milan."
+              "textJa": "ミラノ。"
             },
             {
               "id": "B",
-              "textEn": "Venice."
+              "textJa": "ヴェネツィア。"
             },
             {
               "id": "C",
-              "textEn": "Turin."
+              "textJa": "トリノ。"
             }
           ],
           "correctOptionId": "C",
-          "vocabularyJa": [
-            {
-              "word": "mosaic",
-              "meaning": "モザイク"
-            },
-            {
-              "word": "represent",
-              "meaning": "表す"
-            }
-          ],
           "hintJa": "観察の資料『雄牛の出身地』を思い出そう。",
           "correctExplanationJa": "雄牛はトリノの紋章。ミラノの床で、別の街の印の上に人が集まっている。",
           "incorrectExplanationJa": "床がある都市はミラノ。描かれた雄牛が表す都市はトリノで、ヴェネツィアでもない。",
@@ -11217,71 +10097,7 @@
               "claimJa": "ガッレリアの床にある雄牛はトリノ市の紋章。"
             }
           ],
-          "difficulty": "easy",
-          "levels": {
-            "A2": {
-              "questionEn": "The Galleria has a mosaic of a bull on the floor. Which city does the bull show?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "Milan."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Venice."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Turin."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "mosaic",
-                  "meaning": "モザイク"
-                },
-                {
-                  "word": "bull",
-                  "meaning": "雄牛"
-                },
-                {
-                  "word": "floor",
-                  "meaning": "床"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "Which city is symbolised by the bull depicted in the Galleria's floor mosaic?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "Milan."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Venice."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Turin."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "symbolised",
-                  "meaning": "象徴される"
-                },
-                {
-                  "word": "depicted",
-                  "meaning": "描かれた"
-                },
-                {
-                  "word": "mosaic",
-                  "meaning": "モザイク"
-                }
-              ]
-            }
-          }
+          "difficulty": "easy"
         }
       ]
     },
@@ -11289,32 +10105,25 @@
       "schemaVersion": 1,
       "id": "milano_main_last_supper_quiz",
       "landmarkId": "last_supper",
-      "englishLevel": "B1",
       "questions": [
         {
           "id": "milano_last_supper_q1",
-          "questionEn": "Why does the painted room seem to share the friars' light?",
+          "questionJa": "絵の部屋と修道士の部屋に、同じ光が差すように見えるのはなぜですか。",
           "options": [
             {
               "id": "A",
-              "textEn": "Painted lamps match the lamps on the table."
+              "textJa": "絵のランプと実物の食卓のランプが対応するから。"
             },
             {
               "id": "B",
-              "textEn": "The wall lets real daylight through the figures."
+              "textJa": "壁が人物像を通して日光を透かすから。"
             },
             {
               "id": "C",
-              "textEn": "Light in the scene matches light from the real windows."
+              "textJa": "絵の中の光が実際の窓からの光と対応するから。"
             }
           ],
           "correctOptionId": "C",
-          "vocabularyJa": [
-            {
-              "word": "friars",
-              "meaning": "修道士たち"
-            }
-          ],
           "hintJa": "明るい場所がどちら側に寄っているかを考えよう。",
           "correctExplanationJa": "絵の主光源は旧食堂の左側からの採光とそろう。それで絵の食卓と実際の部屋が地続きに見える。",
           "incorrectExplanationJa": "主光源は卓上のランプでも人物を透かす仕掛けでもない。 絵の主光源は旧食堂の左側からの採光とそろう。それで絵の食卓と実際の部屋が地続きに見える。",
@@ -11328,112 +10137,26 @@
               "claimJa": "絵の主光源は旧食堂の左側からの採光とそろう。それで絵の食卓と実際の部屋が地続きに見える。"
             }
           ],
-          "difficulty": "easy",
-          "levels": {
-            "A2": {
-              "questionEn": "Why does the room in the painting seem to have the same light as the friars' room?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "The painted lamps look the same as the lamps on the table."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Real daylight comes through the wall and the people in the painting."
-                },
-                {
-                  "id": "C",
-                  "textEn": "The light in the painting goes the same way as the light from the real windows."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "painting",
-                  "meaning": "絵"
-                },
-                {
-                  "word": "friars",
-                  "meaning": "修道士たち"
-                },
-                {
-                  "word": "daylight",
-                  "meaning": "日光"
-                },
-                {
-                  "word": "windows",
-                  "meaning": "窓"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "What makes the painted room appear to be lit by the very same light as the friars' refectory?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "The lamps depicted in the scene correspond to the lamps set on the table."
-                },
-                {
-                  "id": "B",
-                  "textEn": "The wall allows genuine daylight to filter through the figures."
-                },
-                {
-                  "id": "C",
-                  "textEn": "The illumination within the scene is consistent with the light entering through the actual windows."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "lit",
-                  "meaning": "照らされた"
-                },
-                {
-                  "word": "refectory",
-                  "meaning": "（修道院の）食堂"
-                },
-                {
-                  "word": "correspond to",
-                  "meaning": "〜に対応する"
-                },
-                {
-                  "word": "filter through",
-                  "meaning": "透けて入る"
-                },
-                {
-                  "word": "illumination",
-                  "meaning": "照明、光"
-                },
-                {
-                  "word": "consistent with",
-                  "meaning": "〜と一致する"
-                }
-              ]
-            }
-          }
+          "difficulty": "easy"
         },
         {
           "id": "milano_last_supper_q2",
-          "questionEn": "Matthew reaches toward Jesus but looks away. What does this show?",
+          "questionJa": "マタイはイエスの方に両腕を伸ばし、別の方を向いています。この動きは何を示しますか。",
           "options": [
             {
               "id": "A",
-              "textEn": "He is asking others to notice what Jesus said."
+              "textJa": "ほかの人にイエスの言葉へ注意を向けるよう促している。"
             },
             {
               "id": "B",
-              "textEn": "He is calling a servant to clear the table."
+              "textJa": "食卓を片づけるよう召使いを呼んでいる。"
             },
             {
               "id": "C",
-              "textEn": "He is turning to see who entered the room."
+              "textJa": "部屋に入ってきた人を見ようとしている。"
             }
           ],
           "correctOptionId": "A",
-          "vocabularyJa": [
-            {
-              "word": "reaches",
-              "meaning": "手を伸ばす"
-            }
-          ],
           "hintJa": "人の顔の向きと、腕が指す先を別々に見よう。",
           "correctExplanationJa": "館はマタイが隣の使徒たちに、いま聞いた言葉への注意を促す姿と解説する。腕と顔が別々の相手を結ぶ。",
           "incorrectExplanationJa": "配膳の指示や入室者への振り向きとは解説されていない。 館はマタイが隣の使徒たちに、いま聞いた言葉への注意を促す姿と解説する。腕と顔が別々の相手を結ぶ。",
@@ -11447,116 +10170,26 @@
               "claimJa": "館はマタイが隣の使徒たちに、いま聞いた言葉への注意を促す姿と解説する。腕と顔が別々の相手を結ぶ。"
             }
           ],
-          "difficulty": "medium",
-          "levels": {
-            "A2": {
-              "questionEn": "Matthew puts his hands out toward Jesus, but he looks the other way. What does this show?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "He is asking the others, 'Did you hear what Jesus said?'"
-                },
-                {
-                  "id": "B",
-                  "textEn": "He is calling a servant to take the plates away."
-                },
-                {
-                  "id": "C",
-                  "textEn": "He is turning to see who came into the room."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "puts his hands out",
-                  "meaning": "手を差し出す"
-                },
-                {
-                  "word": "the other way",
-                  "meaning": "反対の方"
-                },
-                {
-                  "word": "servant",
-                  "meaning": "召使い"
-                },
-                {
-                  "word": "plates",
-                  "meaning": "皿"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "Matthew stretches out his arms towards Jesus while turning his gaze elsewhere. What does this gesture convey?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "He is urging the others to take note of what Jesus has just said."
-                },
-                {
-                  "id": "B",
-                  "textEn": "He is summoning a servant to clear the table."
-                },
-                {
-                  "id": "C",
-                  "textEn": "He is turning round to see who has come into the room."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "stretches out",
-                  "meaning": "伸ばす"
-                },
-                {
-                  "word": "gaze",
-                  "meaning": "視線"
-                },
-                {
-                  "word": "gesture",
-                  "meaning": "身ぶり"
-                },
-                {
-                  "word": "convey",
-                  "meaning": "伝える"
-                },
-                {
-                  "word": "urging",
-                  "meaning": "促している"
-                },
-                {
-                  "word": "take note of",
-                  "meaning": "〜に注意を向ける"
-                },
-                {
-                  "word": "summoning",
-                  "meaning": "呼び寄せている"
-                }
-              ]
-            }
-          }
+          "difficulty": "medium"
         },
         {
           "id": "milano_last_supper_q3",
-          "questionEn": "What freedom did painting on dry plaster give Leonardo?",
+          "questionJa": "乾いた漆喰に描く方法は、レオナルドにどんな自由を与えましたか。",
           "options": [
             {
               "id": "A",
-              "textEn": "He could move the wall after painting."
+              "textJa": "描いたあとに壁を移動できた。"
             },
             {
               "id": "B",
-              "textEn": "He could work slowly and revise his work."
+              "textJa": "時間をかけて描き直せた。"
             },
             {
               "id": "C",
-              "textEn": "He could paint the picture without light."
+              "textJa": "明かりがなくても絵を描けた。"
             }
           ],
           "correctOptionId": "B",
-          "vocabularyJa": [
-            {
-              "word": "revise",
-              "meaning": "修正する"
-            }
-          ],
           "hintJa": "制作する人にとっての時間を考えてみよう。",
           "correctExplanationJa": "乾いた壁に描くことで時間をかけて変更を加えられた。じっくり選んだ一筆には、技法上の理由もある。",
           "incorrectExplanationJa": "壁を移動したり、光なしで描いたりするための選択ではない。 乾いた壁に描くことで時間をかけて変更を加えられた。じっくり選んだ一筆には、技法上の理由もある。",
@@ -11570,83 +10203,7 @@
               "claimJa": "乾いた壁に描くことで時間をかけて変更を加えられた。じっくり選んだ一筆には、技法上の理由もある。"
             }
           ],
-          "difficulty": "easy",
-          "levels": {
-            "A2": {
-              "questionEn": "Leonardo painted on dry plaster. What did this let him do?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "He could move the wall after he painted it."
-                },
-                {
-                  "id": "B",
-                  "textEn": "He could work slowly and change his work."
-                },
-                {
-                  "id": "C",
-                  "textEn": "He could paint the picture with no light."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "dry",
-                  "meaning": "乾いた"
-                },
-                {
-                  "word": "plaster",
-                  "meaning": "しっくい"
-                },
-                {
-                  "word": "slowly",
-                  "meaning": "ゆっくり"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "Working on dry plaster, rather than wet, afforded Leonardo what kind of freedom?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "The freedom to relocate the wall once it had been painted."
-                },
-                {
-                  "id": "B",
-                  "textEn": "The freedom to proceed at a leisurely pace and revise as he went."
-                },
-                {
-                  "id": "C",
-                  "textEn": "The freedom to paint without any light whatsoever."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "plaster",
-                  "meaning": "しっくい"
-                },
-                {
-                  "word": "afforded",
-                  "meaning": "与えた"
-                },
-                {
-                  "word": "relocate",
-                  "meaning": "移す"
-                },
-                {
-                  "word": "proceed",
-                  "meaning": "進める"
-                },
-                {
-                  "word": "leisurely",
-                  "meaning": "ゆったりとした"
-                },
-                {
-                  "word": "revise",
-                  "meaning": "修正する"
-                }
-              ]
-            }
-          }
+          "difficulty": "easy"
         }
       ]
     },
@@ -11654,32 +10211,25 @@
       "schemaVersion": 1,
       "id": "milano_special_b_la_scala_quiz",
       "landmarkId": "la_scala_case",
-      "englishLevel": "B1",
       "questions": [
         {
           "id": "milano_la_scala_b_q1",
-          "questionEn": "What could a family do with its theatre box in early La Scala?",
+          "questionJa": "初期のスカラ座で、家族は所有する桟敷席をどう扱えましたか。",
           "options": [
             {
               "id": "A",
-              "textEn": "Decorate it to suit their taste."
+              "textJa": "好みに合わせて飾る。"
             },
             {
               "id": "B",
-              "textEn": "Choose the conductor for each show."
+              "textJa": "公演ごとに指揮者を選ぶ。"
             },
             {
               "id": "C",
-              "textEn": "Decide who could use the stage door."
+              "textJa": "楽屋口を使える人を決める。"
             }
           ],
           "correctOptionId": "A",
-          "vocabularyJa": [
-            {
-              "word": "box",
-              "meaning": "劇場の桟敷席"
-            }
-          ],
           "hintJa": "客席の一角が家の部屋に近かった時代の話。",
           "correctExplanationJa": "桟敷を所有する家族は内装を自分好みにでき、貸したり譲ったりもできた。",
           "incorrectExplanationJa": "内装の自由から公演の指揮者や楽屋の管理権は導けない。 桟敷を所有する家族は内装を自分好みにでき、貸したり譲ったりもできた。",
@@ -11693,108 +10243,26 @@
               "claimJa": "桟敷を所有する家族は内装を自分好みにでき、貸したり譲ったりもできた。"
             }
           ],
-          "difficulty": "easy",
-          "levels": {
-            "A2": {
-              "questionEn": "In the early years of La Scala, what could a family do with its box in the theatre?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "Make it beautiful in the way they liked."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Choose the conductor for each show."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Decide who could use the door to the stage."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "box",
-                  "meaning": "劇場の桟敷席"
-                },
-                {
-                  "word": "beautiful",
-                  "meaning": "美しい"
-                },
-                {
-                  "word": "conductor",
-                  "meaning": "指揮者"
-                },
-                {
-                  "word": "stage",
-                  "meaning": "舞台"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "In La Scala's early days, what were families entitled to do with the boxes they held?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "Decorate them in accordance with their own taste."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Select the conductor for every performance."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Determine who might use the stage door."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "entitled to",
-                  "meaning": "〜する権利がある"
-                },
-                {
-                  "word": "held",
-                  "meaning": "所有していた"
-                },
-                {
-                  "word": "in accordance with",
-                  "meaning": "〜に従って"
-                },
-                {
-                  "word": "taste",
-                  "meaning": "好み"
-                },
-                {
-                  "word": "conductor",
-                  "meaning": "指揮者"
-                }
-              ]
-            }
-          }
+          "difficulty": "easy"
         },
         {
           "id": "milano_la_scala_b_q2",
-          "questionEn": "Which record challenges the claim that the stalls always had fixed seats?",
+          "questionJa": "平土間の席はいつも固定されていた、という主張を疑わせる記録はどれですか。",
           "options": [
             {
               "id": "A",
-              "textEn": "Families decorated their own boxes."
+              "textJa": "家族が各自の桟敷を飾った。"
             },
             {
               "id": "B",
-              "textEn": "Visitors hired movable seats in the stalls."
+              "textJa": "客が平土間で動かせる椅子を借りた。"
             },
             {
               "id": "C",
-              "textEn": "Electric light filled the auditorium."
+              "textJa": "電灯が客席全体を照らした。"
             }
           ],
           "correctOptionId": "B",
-          "vocabularyJa": [
-            {
-              "word": "stalls",
-              "meaning": "劇場の平土間席"
-            }
-          ],
           "hintJa": "主張と同じ場所・同じ物について述べる証拠を探そう。",
           "correctExplanationJa": "初期の平土間の椅子は可動式で、座る客が借りた。これだけで「いつも固定」は崩れる。",
           "incorrectExplanationJa": "桟敷の所有と客席の照明はどちらも史実だが、平土間の椅子を動かせたかは示さない。 初期の平土間の椅子は可動式で、座る客が借りた。これだけで「いつも固定」は崩れる。",
@@ -11808,116 +10276,26 @@
               "claimJa": "初期の平土間の椅子は可動式で、座る客が借りた。これだけで「いつも固定」は崩れる。"
             }
           ],
-          "difficulty": "medium",
-          "levels": {
-            "A2": {
-              "questionEn": "Someone says the seats on the main floor were always fixed in place. Which record shows this is not right?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "Families made their own boxes beautiful."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Visitors paid to use seats on the main floor that could be moved."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Electric light filled the theatre."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "main floor",
-                  "meaning": "平土間（舞台前の1階席）"
-                },
-                {
-                  "word": "fixed",
-                  "meaning": "固定された"
-                },
-                {
-                  "word": "record",
-                  "meaning": "記録"
-                },
-                {
-                  "word": "electric",
-                  "meaning": "電気の"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "Which piece of documentary evidence undermines the assertion that the stalls were always equipped with fixed seating?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "Families decorated boxes of their own."
-                },
-                {
-                  "id": "B",
-                  "textEn": "Patrons rented movable chairs in the stalls."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Electric lighting flooded the auditorium."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "documentary evidence",
-                  "meaning": "文書の証拠"
-                },
-                {
-                  "word": "undermines",
-                  "meaning": "揺るがす"
-                },
-                {
-                  "word": "assertion",
-                  "meaning": "主張"
-                },
-                {
-                  "word": "equipped with",
-                  "meaning": "〜を備えた"
-                },
-                {
-                  "word": "patrons",
-                  "meaning": "観客、常連客"
-                },
-                {
-                  "word": "movable",
-                  "meaning": "動かせる"
-                },
-                {
-                  "word": "auditorium",
-                  "meaning": "客席"
-                }
-              ]
-            }
-          }
+          "difficulty": "medium"
         },
         {
           "id": "milano_la_scala_b_q3",
-          "questionEn": "What did people do among the ruins before the theatre fully reopened?",
+          "questionJa": "劇場が本格的に再開する前、人々は廃墟で何をしましたか。",
           "options": [
             {
               "id": "A",
-              "textEn": "They sold the boxes at an auction."
+              "textJa": "桟敷を競売にかけた。"
             },
             {
               "id": "B",
-              "textEn": "They built a second stage for rehearsals."
+              "textJa": "稽古用の第二舞台を建てた。"
             },
             {
               "id": "C",
-              "textEn": "They held a concert with ordinary chairs for the audience."
+              "textJa": "普通の椅子を客席にして演奏会を開いた。"
             }
           ],
           "correctOptionId": "C",
-          "vocabularyJa": [
-            {
-              "word": "ruins",
-              "meaning": "廃墟"
-            }
-          ],
           "hintJa": "音楽を再開するのに何が必要だったのか。",
           "correctExplanationJa": "戦災後、正式再開に先立つ演奏では、観客が普通の椅子に座った。再開記念公演と区別しよう。",
           "incorrectExplanationJa": "桟敷の競売や別の稽古場の建設は、この演奏に関する記述ではない。 戦災後、正式再開に先立つ演奏では、観客が普通の椅子に座った。再開記念公演と区別しよう。",
@@ -11931,87 +10309,7 @@
               "claimJa": "戦災後、正式再開に先立つ演奏では、観客が普通の椅子に座った。再開記念公演と区別しよう。"
             }
           ],
-          "difficulty": "easy",
-          "levels": {
-            "A2": {
-              "questionEn": "Before the theatre was fully open again, what did people do in its ruins?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "They sold the boxes to the people who paid the most."
-                },
-                {
-                  "id": "B",
-                  "textEn": "They built a second stage for practice."
-                },
-                {
-                  "id": "C",
-                  "textEn": "They had a concert. The audience sat on ordinary chairs."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "fully",
-                  "meaning": "完全に"
-                },
-                {
-                  "word": "ruins",
-                  "meaning": "廃墟"
-                },
-                {
-                  "word": "practice",
-                  "meaning": "練習"
-                },
-                {
-                  "word": "audience",
-                  "meaning": "観客"
-                },
-                {
-                  "word": "ordinary",
-                  "meaning": "普通の"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "Prior to the theatre's full reopening, what took place amid the ruins?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "The boxes were auctioned off."
-                },
-                {
-                  "id": "B",
-                  "textEn": "A second stage was constructed for rehearsals."
-                },
-                {
-                  "id": "C",
-                  "textEn": "A concert was staged, with the audience seated on ordinary chairs."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "prior to",
-                  "meaning": "〜より前に"
-                },
-                {
-                  "word": "reopening",
-                  "meaning": "再開"
-                },
-                {
-                  "word": "amid",
-                  "meaning": "〜の中で"
-                },
-                {
-                  "word": "auctioned off",
-                  "meaning": "競売にかけられた"
-                },
-                {
-                  "word": "rehearsals",
-                  "meaning": "リハーサル"
-                }
-              ]
-            }
-          }
+          "difficulty": "easy"
         }
       ]
     },
@@ -12019,32 +10317,25 @@
       "schemaVersion": 1,
       "id": "milano_special_c_brera_quiz",
       "landmarkId": "brera_case",
-      "englishLevel": "B1",
       "questions": [
         {
           "id": "milano_brera_c_q1",
-          "questionEn": "What draws viewers so close to Mantegna's Dead Christ?",
+          "questionJa": "マンテーニャの《死せるキリスト》で、見る人を近くへ引き込む表現は何ですか。",
           "options": [
             {
               "id": "A",
-              "textEn": "A long procession leading into the distance."
+              "textJa": "遠くまで続く長い行列。"
             },
             {
               "id": "B",
-              "textEn": "An extreme view along the length of the body."
+              "textJa": "身体の長さに沿って見通す極端な構図。"
             },
             {
               "id": "C",
-              "textEn": "A portrait of the viewer beside the mourners."
+              "textJa": "嘆く人々の隣に描かれた鑑賞者の肖像。"
             }
           ],
           "correctOptionId": "B",
-          "vocabularyJa": [
-            {
-              "word": "viewers",
-              "meaning": "鑑賞者"
-            }
-          ],
           "hintJa": "身体と鑑賞者の立つ場所の関係を考えよう。",
           "correctExplanationJa": "館は極端な短縮法が見る人を場面の中心へ引き込むと解説する。",
           "incorrectExplanationJa": "奥へ続く行列でも、鑑賞者を画中に描き込む手法でもない。 館は極端な短縮法が見る人を場面の中心へ引き込むと解説する。",
@@ -12058,116 +10349,26 @@
               "claimJa": "館は極端な短縮法が見る人を場面の中心へ引き込むと解説する。"
             }
           ],
-          "difficulty": "easy",
-          "levels": {
-            "A2": {
-              "questionEn": "What makes people feel very close to Mantegna's Dead Christ?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "A long line of people going far away into the picture."
-                },
-                {
-                  "id": "B",
-                  "textEn": "A very unusual view: we look along the body from its feet."
-                },
-                {
-                  "id": "C",
-                  "textEn": "A picture of the person who is looking, next to the people who are crying."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "dead",
-                  "meaning": "死んだ"
-                },
-                {
-                  "word": "unusual",
-                  "meaning": "珍しい"
-                },
-                {
-                  "word": "view",
-                  "meaning": "見え方"
-                },
-                {
-                  "word": "crying",
-                  "meaning": "泣いている"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "What pulls viewers into such intimate proximity with Mantegna's Dead Christ?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "A lengthy procession receding into the distance."
-                },
-                {
-                  "id": "B",
-                  "textEn": "A radically foreshortened view along the length of the body."
-                },
-                {
-                  "id": "C",
-                  "textEn": "A portrait of the onlooker positioned beside the mourners."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "intimate",
-                  "meaning": "親密な"
-                },
-                {
-                  "word": "proximity",
-                  "meaning": "近さ"
-                },
-                {
-                  "word": "procession",
-                  "meaning": "行列"
-                },
-                {
-                  "word": "receding",
-                  "meaning": "遠ざかっていく"
-                },
-                {
-                  "word": "foreshortened",
-                  "meaning": "短縮法で描かれた"
-                },
-                {
-                  "word": "onlooker",
-                  "meaning": "見る人"
-                },
-                {
-                  "word": "mourners",
-                  "meaning": "嘆き悲しむ人々"
-                }
-              ]
-            }
-          }
+          "difficulty": "easy"
         },
         {
           "id": "milano_brera_c_q2",
-          "questionEn": "What did the public show at Brera in 1859 celebrate?",
+          "questionJa": "1859年のブレラの展覧会は何を祝うものでしたか。",
           "options": [
             {
               "id": "A",
-              "textEn": "A royal wedding in medieval Milan."
+              "textJa": "中世ミラノの王家の結婚。"
             },
             {
               "id": "B",
-              "textEn": "The opening of the opera season."
+              "textJa": "オペラシーズンの開幕。"
             },
             {
               "id": "C",
-              "textEn": "Progress in the struggle for Italian unity."
+              "textJa": "イタリア統一をめぐる闘いの進展。"
             }
           ],
           "correctOptionId": "C",
-          "vocabularyJa": [
-            {
-              "word": "unity",
-              "meaning": "統一"
-            }
-          ],
           "hintJa": "画中の衣装が属する時代と、絵を見た人々の時代は違う。",
           "correctExplanationJa": "独立戦争と統一運動の進展を祝う展覧会に《接吻》が出品された。",
           "incorrectExplanationJa": "中世風の衣装は王家の結婚の証拠ではなく、この展覧会もオペラ行事ではない。 独立戦争と統一運動の進展を祝う展覧会に《接吻》が出品された。",
@@ -12181,112 +10382,26 @@
               "claimJa": "独立戦争と統一運動の進展を祝う展覧会に《接吻》が出品された。"
             }
           ],
-          "difficulty": "medium",
-          "levels": {
-            "A2": {
-              "questionEn": "In 1859, Brera had a show for everyone. What did it celebrate?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "A royal wedding in Milan in the Middle Ages."
-                },
-                {
-                  "id": "B",
-                  "textEn": "The start of the opera season."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Steps forward in the fight to make Italy one country."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "celebrate",
-                  "meaning": "祝う"
-                },
-                {
-                  "word": "Middle Ages",
-                  "meaning": "中世"
-                },
-                {
-                  "word": "season",
-                  "meaning": "シーズン"
-                },
-                {
-                  "word": "steps forward",
-                  "meaning": "前進"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "What did the 1859 public exhibition at Brera commemorate?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "A royal marriage in medieval Milan."
-                },
-                {
-                  "id": "B",
-                  "textEn": "The inauguration of the opera season."
-                },
-                {
-                  "id": "C",
-                  "textEn": "Advances in the campaign for Italian unification."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "exhibition",
-                  "meaning": "展覧会"
-                },
-                {
-                  "word": "commemorate",
-                  "meaning": "記念する"
-                },
-                {
-                  "word": "medieval",
-                  "meaning": "中世の"
-                },
-                {
-                  "word": "inauguration",
-                  "meaning": "開幕"
-                },
-                {
-                  "word": "advances",
-                  "meaning": "前進"
-                },
-                {
-                  "word": "unification",
-                  "meaning": "統一"
-                }
-              ]
-            }
-          }
+          "difficulty": "medium"
         },
         {
           "id": "milano_brera_c_q3",
-          "questionEn": "What reading links the clothes in The Kiss with its first public show?",
+          "questionJa": "《接吻》の衣装と最初の公開時の事情を結び付けると、どんな読みができますか。",
           "options": [
             {
               "id": "A",
-              "textEn": "Love between two people also carries a patriotic message."
+              "textJa": "二人の恋に愛国的な意味も重なっている。"
             },
             {
               "id": "B",
-              "textEn": "The couple are singers wearing costumes from an opera."
+              "textJa": "二人はオペラ衣装を着た歌手である。"
             },
             {
               "id": "C",
-              "textEn": "The lovers are showing the uniform of a single army."
+              "textJa": "恋人たちは一つの軍隊の制服を示している。"
             }
           ],
           "correctOptionId": "A",
-          "vocabularyJa": [
-            {
-              "word": "patriotic",
-              "meaning": "愛国的な"
-            }
-          ],
           "hintJa": "画面の色と、それを見た人の時代を重ねよう。",
           "correctExplanationJa": "館の解説では衣装にイタリアとフランスの旗の色が重なり、当時の人は恋とともに愛国的な意味も受け取った。",
           "incorrectExplanationJa": "衣装を役者の配役や単一の軍の制服と断定する根拠は二資料にない。 館の解説では衣装にイタリアとフランスの旗の色が重なり、当時の人は恋とともに愛国的な意味も受け取った。",
@@ -12300,202 +10415,7 @@
               "claimJa": "館の解説では衣装にイタリアとフランスの旗の色が重なり、当時の人は恋とともに愛国的な意味も受け取った。"
             }
           ],
-          "difficulty": "easy",
-          "levels": {
-            "A2": {
-              "questionEn": "Think about the clothes in The Kiss and the time when people first saw it. What can the painting mean?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "The love of two people also has a message of love for their country."
-                },
-                {
-                  "id": "B",
-                  "textEn": "The two people are singers in opera clothes."
-                },
-                {
-                  "id": "C",
-                  "textEn": "The lovers are showing the clothes of one army."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "kiss",
-                  "meaning": "キス、接吻"
-                },
-                {
-                  "word": "message",
-                  "meaning": "メッセージ"
-                },
-                {
-                  "word": "lovers",
-                  "meaning": "恋人たち"
-                },
-                {
-                  "word": "army",
-                  "meaning": "軍隊"
-                }
-              ]
-            },
-            "B2": {
-              "questionEn": "Which interpretation ties the costumes in The Kiss to the circumstances of its first public exhibition?",
-              "options": [
-                {
-                  "id": "A",
-                  "textEn": "A private love between two people simultaneously conveys a patriotic message."
-                },
-                {
-                  "id": "B",
-                  "textEn": "The couple are performers dressed in operatic costumes."
-                },
-                {
-                  "id": "C",
-                  "textEn": "The lovers are displaying the uniform of a single army."
-                }
-              ],
-              "vocabularyJa": [
-                {
-                  "word": "interpretation",
-                  "meaning": "解釈"
-                },
-                {
-                  "word": "costumes",
-                  "meaning": "衣装"
-                },
-                {
-                  "word": "circumstances",
-                  "meaning": "事情"
-                },
-                {
-                  "word": "simultaneously",
-                  "meaning": "同時に"
-                },
-                {
-                  "word": "conveys",
-                  "meaning": "伝える"
-                },
-                {
-                  "word": "patriotic",
-                  "meaning": "愛国的な"
-                },
-                {
-                  "word": "operatic",
-                  "meaning": "オペラの"
-                }
-              ]
-            }
-          }
-        }
-      ]
-    }
-  ],
-  "exampleQuizzes": [
-    {
-      "schemaVersion": 1,
-      "id": "milano_last_supper_example_quiz",
-      "landmarkId": "last_supper",
-      "englishLevel": "B1",
-      "productionStatus": "example_not_for_publication_without_review",
-      "source": {
-        "publisher": "Museo del Cenacolo Vinciano (official)",
-        "url": "https://cenacolovinciano.org/en/museum/backstage/"
-      },
-      "questions": [
-        {
-          "id": "milano_last_supper_example_dry_technique",
-          "questionEn": "Why did Leonardo choose to paint on dry plaster?",
-          "options": [
-            {
-              "id": "A",
-              "textEn": "To give himself time to change details"
-            },
-            {
-              "id": "B",
-              "textEn": "To make the painting easier to move"
-            },
-            {
-              "id": "C",
-              "textEn": "To avoid using any pigments"
-            }
-          ],
-          "correctOptionId": "A",
-          "vocabularyJa": [
-            {
-              "word": "plaster",
-              "meaning": "漆喰"
-            },
-            {
-              "word": "details",
-              "meaning": "細部"
-            }
-          ],
-          "hintJa": "伝統的なフレスコ画の制作速度と比較しよう。",
-          "explanationJa": "乾いた漆喰を使う方法は、描いた箇所を後から変更しやすくするためだった。",
-          "historicalClaimType": "documented_fact"
-        },
-        {
-          "id": "milano_last_supper_example_pigment_absorption",
-          "questionEn": "What made Leonardo's painting technique more fragile than traditional fresco?",
-          "options": [
-            {
-              "id": "A",
-              "textEn": "The pigments stayed on the surface instead of being absorbed"
-            },
-            {
-              "id": "B",
-              "textEn": "He used only black and white pigments"
-            },
-            {
-              "id": "C",
-              "textEn": "He painted it on a removable wooden frame"
-            }
-          ],
-          "correctOptionId": "A",
-          "vocabularyJa": [
-            {
-              "word": "fragile",
-              "meaning": "傷みやすい"
-            },
-            {
-              "word": "absorbed",
-              "meaning": "吸収された"
-            }
-          ],
-          "hintJa": "顔料と壁面との結び付き方に注目。",
-          "explanationJa": "湿った漆喰に吸収されなかった顔料が表面にとどまり、作品は傷みやすくなった。",
-          "historicalClaimType": "documented_fact"
-        },
-        {
-          "id": "milano_last_supper_example_early_damage",
-          "questionEn": "When did the painting begin to deteriorate?",
-          "options": [
-            {
-              "id": "A",
-              "textEn": "Soon after its completion"
-            },
-            {
-              "id": "B",
-              "textEn": "Only after the 20th century"
-            },
-            {
-              "id": "C",
-              "textEn": "Before Leonardo started painting it"
-            }
-          ],
-          "correctOptionId": "A",
-          "vocabularyJa": [
-            {
-              "word": "deteriorate",
-              "meaning": "劣化する"
-            },
-            {
-              "word": "completion",
-              "meaning": "完成"
-            }
-          ],
-          "hintJa": "完成からあまり長い年月は経っていない。",
-          "explanationJa": "完成後の比較的早い時期から損傷が報告されている。",
-          "historicalClaimType": "documented_fact"
+          "difficulty": "easy"
         }
       ]
     }

@@ -292,24 +292,23 @@ export async function oneSceneConfession(fixture: string): Promise<string> {
 }
 
 /**
- * Where the quiz with this `id` is written: its city's data file (relative to the repository root), the list that holds it
- * (`quizzes`, or `exampleQuizzes` for an example quiz) and a copy of the quiz.
+ * Where the quiz with this `id` is written: its city's data file (relative to the repository root) and a copy of the quiz.
  */
-export function quizSource(id: string): { file: string; section: "quizzes" | "exampleQuizzes"; quiz: any } {
+export function quizSource(id: string): { file: string; quiz: any } {
   const root = path.resolve(".");
   const quiz = loadContentSources(root).quizFiles.find((item) => (item.data as { id?: unknown }).id === id);
   if (!quiz) throw new Error(`No quiz ${id}`);
-  return { file: path.relative(root, quiz.file), section: quiz.example ? "exampleQuizzes" : "quizzes", quiz: structuredClone(quiz.data) };
+  return { file: path.relative(root, quiz.file), quiz: structuredClone(quiz.data) };
 }
 
 /**
  * Change the quiz with this `id` in a fixture made by prepareContentFixture, in its city's data file. Each call starts again
- * from the repository's copy of that file; `list` is the quiz's list there (quizzes or exampleQuizzes), for changes beside it.
+ * from the repository's copy of that file; `list` is the data file's quizzes, for changes beside it.
  */
 export async function changeQuiz(fixture: string, id: string, change: (quiz: any, list: any[]) => void): Promise<void> {
-  const { file, section } = quizSource(id);
+  const { file } = quizSource(id);
   const data = JSON.parse(await readFile(path.resolve(file), "utf8"));
-  const list = data[section] as { id: string }[];
+  const list = data.quizzes as { id: string }[];
   change(list.find((quiz) => quiz.id === id), list);
   await writeFile(path.join(fixture, file), JSON.stringify(data));
 }

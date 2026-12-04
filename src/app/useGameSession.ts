@@ -142,7 +142,7 @@ export function useGameSession(storage: GameStorage, autoSave: boolean, onCommit
   function beginAgain(journeyId: string, expectedMemory: string | null, difficulty?: Difficulty) {
     const finished = gameRef.current;
     if (!finished || !isJourneyComplete(finished)) return false;
-    // What the finished journey collected stays (carry-over.ts): the album, 旅の図鑑 and the quizzes of 英語ノート.
+    // What the finished journey collected stays (carry-over.ts): the album and 旅の図鑑.
     const initial = carryOver(finished, createGame(finished.playerName, finished.heroineName, { journeyId, playerNameReading: finished.playerNameReading, difficulty }));
     const next = recordGlossaryTerms(recordAlbumPhoto(openOccasion(initial, { kind: "arrive" }, initial.revision)));
     const kept = keepJourneyMemory(storage, finished, expectedMemory);

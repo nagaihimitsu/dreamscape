@@ -5,9 +5,9 @@ import { PLAY_GUIDE_KINDS, PLAY_GUIDE_PAGES, playGuideLines, playGuideRings, pla
 const firstCity = (journeyId: string) => ({ currentCityId: getJourney(journeyId)!.cities[0].id });
 
 describe("操作の案内", () => {
-  it("meets the first talk, the first free time and the first quiz, a tap a page, two at most", () => {
-    expect(PLAY_GUIDE_KINDS).toEqual(["talk", "free", "quiz"]);
-    expect(PLAY_GUIDE_KINDS.map((kind) => PLAY_GUIDE_PAGES[kind])).toEqual([["talk"], ["cards", "tools"], ["quiz"]]);
+  it("meets the first talk and the first free time, a tap a page, two at most", () => {
+    expect(PLAY_GUIDE_KINDS).toEqual(["talk", "free"]);
+    expect(PLAY_GUIDE_KINDS.map((kind) => PLAY_GUIDE_PAGES[kind])).toEqual([["talk"], ["cards", "tools"]]);
   });
 
   it("shows a row's swipe and flick, and a list's press, then what going costs", () => {
@@ -16,12 +16,10 @@ describe("操作の案内", () => {
     expect(playGuideLines("cards", "list")).toEqual(["行き先を押すと、その下に行き方と「行く」が出ます。", costs]);
   });
 
-  it("shows the talk's reading on and its tools, and a quiz's words and answers, a finger tapping", () => {
+  it("shows the talk's reading on and its tools, a finger tapping", () => {
     expect(playGuideLines("talk", "row")).toEqual(["画面のどこを押しても、台詞が進みます。"]);
     expect(playGuideTalkTools().map((tool) => tool.id)).toEqual(["hide", "log", "fast"]);
     expect(playGuideRings("talk", []).finger?.motion).toBe("tap");
-    expect(playGuideLines("quiz", "row")).toHaveLength(2);
-    expect(playGuideRings("quiz", []).finger?.motion).toBe("tap");
     expect(playGuideRings("cards", []).finger?.motion).toBe("swipe");
   });
 

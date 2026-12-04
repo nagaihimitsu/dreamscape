@@ -135,11 +135,11 @@ export function writeContentOutputs(
   };
   writeFileSync(path.join(directory, "tours.json"), `${JSON.stringify(partFiles["tours.json"], null, 2)}\n`);
   writeFileSync(path.join(directory, "stories.json"), `${JSON.stringify(validated.stories, null, 2)}\n`);
-  // The game reads the stories, quizzes, cities, quiz translations, album images, SNS, catalogs and the files above per
+  // The game reads the stories, quizzes, cities, album images, SNS, catalogs and the files above per
   // journey (src/content/index.ts, loadJourneyContent): the other files keep every journey together for the tools and the tests.
   const catalogs = partCatalogValues(sources, validated.catalogOverrides ?? {});
   writeJourneyParts(root, journeyParts(sources, validated.stories, validated.quizzes, { albumImages: validated.albumImages, sns: validated.sns,
-    cityForms: validated.cityForms, translations: validated.catalogOverrides?.["learning/translations.json"], catalogs, files: partFiles }));
+    cityForms: validated.cityForms, catalogs, files: partFiles }));
   writeFileSync(path.join(directory, "scene-conditions.json"), `${JSON.stringify(partFiles["scene-conditions.json"], null, 2)}\n`);
   writeFileSync(path.join(directory, "scenes.json"), `${JSON.stringify(partFiles["scenes.json"], null, 2)}\n`);
   writeFileSync(path.join(root, IMAGE_JOURNEYS_FILE), `${JSON.stringify(partFiles["image-journeys.json"], null, 2)}\n`);
@@ -222,12 +222,10 @@ export type JourneyPart = {
   journeyId: string;
   /** The compiled stories of the journey's folder, by story ID. */
   stories: Record<string, string>;
-  /** The quizzes of the journey's folder (not the examples), by quiz ID. */
+  /** The quizzes of the journey's folder, by quiz ID. */
   quizzes: Record<string, unknown>;
   /** The travel file (places, routes, events) of each city of the journey's folder, by city ID. */
   travel: Record<string, unknown>;
-  /** The quizzes' Japanese translations the journey's folder gives (learning/translations.json), by question key. */
-  translations: Record<string, unknown>;
   /** The journey's album images (generated/album-images.json's of this journey). */
   albumImages: unknown[];
   /** The journey's SNS: its posts and pictures, and who the album's photos of this journey show (generated/sns.json's). */
@@ -255,21 +253,21 @@ export const SHARED_PART_FILE = `${GENERATED_DIRECTORY}/shared-part.json`;
 export function journeyParts(
   sources: Pick<ContentSources, "layers" | "storyFiles" | "quizFiles" | "cities"> & Partial<Pick<ContentSources, "catalogs" | "tourFiles">>,
   stories: Readonly<Record<string, string>>, quizzes: Readonly<Record<string, unknown>>,
-  extras: { albumImages?: readonly unknown[]; sns?: unknown; cityForms?: Readonly<Record<string, CityForm>>; translations?: unknown;
+  extras: { albumImages?: readonly unknown[]; sns?: unknown; cityForms?: Readonly<Record<string, CityForm>>;
     /** The catalogs to split (partCatalogValues), by catalog. */
     catalogs?: Partial<Record<MergedKind, unknown>>;
     /** The generated files to split (PART_FILES), by name. */
     files?: Partial<Record<PartFile, unknown>> } = {},
 ): { shared: JourneyPart; journeys: JourneyPart[] } {
   const part = (journeyId: string, marker = `${JOURNEY_PART_MARKER}${journeyId}`): JourneyPart =>
-    ({ marker, journeyId, stories: {}, quizzes: {}, travel: {}, translations: {}, albumImages: [], sns: { posts: [], images: [], photoWith: {} },
+    ({ marker, journeyId, stories: {}, quizzes: {}, travel: {}, albumImages: [], sns: { posts: [], images: [], photoWith: {} },
       cities: {}, settings: {}, catalogs: {} });
   const shared = part(CORE_LAYER, "dreamscape-core-part");
   const journeys = new Map(sources.layers.filter((layer) => layer.type === "journey").map((layer) => [layer.id, part(layer.id)]));
   const of = (layer: string) => journeys.get(layer) ?? shared;
   const storyLayer = new Map(sources.storyFiles.map((story) => [story.id, story.layer]));
   for (const [id, compiled] of Object.entries(stories)) of(storyLayer.get(id) ?? CORE_LAYER).stories[id] = compiled;
-  const quizLayer = new Map(sources.quizFiles.filter((quiz) => !quiz.example)
+  const quizLayer = new Map(sources.quizFiles
     .map((quiz) => [(quiz.data as { id?: unknown } | null)?.id, quiz.layer] as const));
   for (const [id, quiz] of Object.entries(quizzes)) of(quizLayer.get(id) ?? CORE_LAYER).quizzes[id] = quiz;
   for (const city of sources.cities) {
@@ -278,13 +276,8 @@ export function journeyParts(
     of(city.layer).cities[city.id] = form?.city ?? city.data;
     of(city.layer).settings[city.id] = form?.settings ?? city.settings;
   }
-  // A translation goes with the layer of the file that gives it (the merged catalog's provenance).
-  const translations = sources.catalogs?.["learning/translations.json"];
-  const translationFiles = translations?.provenance.keys.questions ?? {};
   const layerOfFile = (file: string) => sources.layers.find((layer) => layer.type === "journey" &&
     path.resolve(file).startsWith(`${path.resolve(layer.directory)}${path.sep}`))?.id ?? CORE_LAYER;
-  for (const [key, entry] of Object.entries(((extras.translations ?? translations?.value) as { questions?: Record<string, unknown> } | undefined)?.questions ?? {}))
-    of(translationFiles[key] ? layerOfFile(translationFiles[key]) : "core").translations[key] = entry;
   // The album images and the SNS carry their journey.
   const journeyOf = (item: unknown) => of(String((item as { journeyId?: unknown }).journeyId ?? "core"));
   for (const image of extras.albumImages ?? []) journeyOf(image).albumImages.push(image);
@@ -395,9 +388,7 @@ export const PART_CATALOGS = [
   "battles/catalog.json",
   "encounters/catalog.json",
   "encounters/entry-rules.json",
-  "learning/details.json",
   "learning/local-words.json",
-  "learning/word-meanings.json",
   "presentation/characters.json",
   "presentation/dialogue-expressions.json",
   "presentation/dialogue-reactions.json",

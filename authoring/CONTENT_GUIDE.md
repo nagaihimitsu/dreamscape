@@ -13,7 +13,7 @@ Dreamscapeの正式データは `content/` です（全旅行編で共有する�
 | 編集するファイル | 内容 |
 | --- | --- |
 | `<旅行編>/cities/<都市>/*.ink` | 場所のファイル：その場所の場面（観光案内・バトルの相手の台詞と正誤の反応と結末・デート・道中交流と会話・到着とエピローグ（宿のファイル）・ツアー）を knot ごとに書く。会話・選択肢・リアクション・札 |
-| `<旅行編>/stories/<種類>/*.ink` | 1場面1ファイル（`battles/`・`tourism/`・`dates/`・`encounters/`・`arrivals/`・`epilogues/`）。今も使える。クイズとくじのある道中交流（今はどの旅行編も使っていない）と、英語ノートの解説（`learning/`。場面ではないので場所のファイルには入れない）はこの形 |
+| `<旅行編>/stories/<種類>/*.ink` | 1場面1ファイル（`battles/`・`tourism/`・`dates/`・`encounters/`・`arrivals/`・`epilogues/`）。今も使える。クイズとくじのある道中交流（今はどの旅行編も使っていない）はこの形 |
 | `<旅行編>/romance/date_catalog.json` | 種別、表示文、開く条件・履歴、シナリオの参照、選択の回数・検証の文脈 |
 | `<旅行編>/romance/effect_catalog.json` | 関係の値の差分、思い出ID、告白の結果（accepted/deferred）。共通のデート効果は `<共通>`。1場面1ファイルの `# effect:` が使う（ミラノ編・インド編は持たず、デートを選択肢の札で書く） |
 | `<共通>/romance/progression.json` | 4段階の閾値・必要な履歴・敬称、告白が成立する条件（思い出の引用は `<旅行編>`） |
@@ -30,7 +30,7 @@ Dreamscapeの正式データは `content/` です（全旅行編で共有する�
 | `<旅行編>/scenes/catalog.json` | 差し込みの場面（道中交流・会話・ツアーの語り）の出典。場面のIDごと |
 | `<旅行編>/progression/story.json` | 物語のフラグ `flags`、名前で話す人 `people`、名前付きの条件 `conditions` |
 | `<旅行編>/encounters/catalog.json` | 品物 `items`（クイズとくじのある道中交流のカタログの形では `encounters` も） |
-| `<旅行編>/learning/` | 単語の意味・対訳・英語ノートの解説・その国の言葉（下の「単語の意味」から） |
+| `<旅行編>/learning/` | その国の言葉（下の「その国の言葉」） |
 | `<旅行編>/glossary/terms.json` | 旅の図鑑の言葉（任意。下の「旅の図鑑の言葉」） |
 | `<旅行編>/presentation/` | 人物の絵（`characters.json`）、BGM・環境音・効果音（`music.json`・`ambience.json`・`sounds.json`。共通の分は `<共通>/presentation/`）、自作の絵の一覧（`own-artwork.json`） |
 | 同じデータファイルの `tours` | 日帰りツアー（任意。下の「ツアー」） |
@@ -84,7 +84,7 @@ Dreamscapeの正式データは `content/` です（全旅行編で共有する�
 - 登録はいりません。`tourism/catalog.json` にも `presentation/own-artwork.json` にも書かず、出典も書きません。アルバムにも「出典・権利の一覧」にも出典は出ません。
 - 絵は横長の 3:2 で作ります（例 1536×1024 か 1600×1067）。アルバムでは 3:2 の枠に合わせて表示し、違う比率の絵は真ん中を残して切り取ります。押すと全体が見えます。大事なもの（顔など）は真ん中に寄せます。字や名前は絵に入れません。
 
-アルバムには、その絵と、都市、「n日目 hh:mm」、場所の名前が出ます。絵の下に出す短い説明は、同じ行に `# photo_caption: <説明>` と書きます（任意。`#` は書けません。説明は絵の代わりの文にもなり、ないときは「思い出の絵」です）。同じ絵は一度だけ入り、読み直し・観光案内の読み直し・セーブからの再開では増えません。どの会話の場面でも書けます（英語ノートの解説には書けません）。セーブから再開したときの「前回までのあらすじ」は、最後に終えたエピソードの観光案内・バトル（フィナーレはバトルとエピローグ）で入った絵を出し、なければその場所の観光写真を出典つきで出します（道中交流や、ほかの場面の絵は、同じ場所でも出しません）。最後のエピソードの後に行き先のある通常デートを終えていれば、そのデートの終えた後の題と文（`romance/date_catalog.json` の任意の `clearTitleJa`・`clearDescriptionJa`。観光の回の `clearTitleJa`・`clearDescriptionJa` と同じ書き方で、`{player_name}`・`{heroine_name}` も書ける。なければ題 `titleJa` と紹介 `descriptionJa`）、デートで入った絵（なければ行き先の場所の観光写真）を出します（2026-11-19のユーザー判断）。終えた後の文は分岐のどれを選んでも合うように書きます。例はインド編のデート。例は見本の編のデート（`cities/mihon/smp_mihon_clock_tower.ink` の `= ending`、説明つき）と、朝市・図書室の観光案内の最初の行（絵は見本の `public/assets/album/`）。
+アルバムには、その絵と、都市、「n日目 hh:mm」、場所の名前が出ます。絵の下に出す短い説明は、同じ行に `# photo_caption: <説明>` と書きます（任意。`#` は書けません。説明は絵の代わりの文にもなり、ないときは「思い出の絵」です）。同じ絵は一度だけ入り、読み直し・観光案内の読み直し・セーブからの再開では増えません。どの会話の場面でも書けます。セーブから再開したときの「前回までのあらすじ」は、最後に終えたエピソードの観光案内・バトル（フィナーレはバトルとエピローグ）で入った絵を出し、なければその場所の観光写真を出典つきで出します（道中交流や、ほかの場面の絵は、同じ場所でも出しません）。最後のエピソードの後に行き先のある通常デートを終えていれば、そのデートの終えた後の題と文（`romance/date_catalog.json` の任意の `clearTitleJa`・`clearDescriptionJa`。観光の回の `clearTitleJa`・`clearDescriptionJa` と同じ書き方で、`{player_name}`・`{heroine_name}` も書ける。なければ題 `titleJa` と紹介 `descriptionJa`）、デートで入った絵（なければ行き先の場所の観光写真）を出します（2026-11-19のユーザー判断）。終えた後の文は分岐のどれを選んでも合うように書きます。例はインド編のデート。例は見本の編のデート（`cities/mihon/smp_mihon_clock_tower.ink` の `= ending`、説明つき）と、朝市・図書室の観光案内の最初の行（絵は見本の `public/assets/album/`）。
 
 ```ink
 # speaker: narrator
@@ -269,7 +269,7 @@ Dreamscapeの正式データは `content/` です（全旅行編で共有する�
 - 人物・場所の名前は英語でよく使われる綴り（Red Fort・Qutb Minar・Chandni Chowk など）にし、同じ物は同じ名前で訳す（同じ日本語に別の英語を書くと注意が出ます）。
 - 出典の題や著者名など、元の言語のままの固有名詞は訳さない。出典の主張（`claimJa`）・画像の説明（`altJa`）・加工の説明（`modificationJa`）は訳す。
 - 「日本語訳あり」で台詞を裏返したときの日本語は、`content:build` が元の行から付ける（訳す人の作業はない）。
-- クイズの英文（`questionEn`・選択肢・`levels`）はそのまま使う。英語版で訳すのは、ヒント・解説・種明かしなど日本語で書いた欄。
+- クイズも、日本語の問題（問題文・選択肢・ヒント・解説・種明かし）をやさしい英語（A2）に訳す（2026-12-04 から。インド編・ミラノ編は前の A2 の英文を移した）。正解の根拠を足したり減らしたりしない。
 
 ## 簡単な道中交流を追加する
 
@@ -357,7 +357,7 @@ Dreamscapeの正式データは `content/` です（全旅行編で共有する�
 | 作るもの                       | 見本の例（`templates/sample_trip/` の中）                                                        | 正式な配置先                                              |
 | ------------------------------ | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
 | 観光地・画像・発見・資料       | `journey.data.json` の `tourism/catalog.json`                                                    | `<旅行編>/journey.data.json` の `tourism/catalog.json` の各配列 |
-| 英語3択（通常戦3問・フィナーレ5問） | `cities/mihon/mihon.data.json` の `quizzes`（`smp_mihon_main_clock_tower_quiz`・`smp_mihon_finale_quiz`） | `<旅行編>/cities/<都市>/<都市>.data.json` の `quizzes`（`id`＝クイズID） |
+| 3択（通常戦3問・フィナーレ5問。日本語だけ） | `cities/mihon/mihon.data.json` の `quizzes`（`smp_mihon_main_clock_tower_quiz`・`smp_mihon_finale_quiz`） | `<旅行編>/cities/<都市>/<都市>.data.json` の `quizzes`（`id`＝クイズID） |
 | 敵と通常戦、矛盾追及、証拠連結 | `journey.data.json` の `battles/catalog.json`（特殊戦のクイズ `smp_mihon_special_b_market_quiz`・`smp_mihon_special_c_library_quiz` は `mihon.data.json` の `quizzes` に） | `<旅行編>/journey.data.json` の `battles/catalog.json` の `battles` |
 | 敵の会話                       | `cities/mihon/smp_mihon_clock_tower.ink` の `smp_mihon_main_clock_tower`・`smp_mihon_finale_battle`, `cities/mihon/smp_mihon_market.ink` の `smp_mihon_special_b_market`, `cities/mihon/smp_mihon_library.ink` の `smp_mihon_special_c_library`（場所のファイルの knot） | `<旅行編>/cities/<都市>/`（1場面1ファイルの `stories/battles/` も使える） |
 | デート、行き先、背景           | `journey.data.json` の `romance/date_catalog.json`, `romance/date_destinations.json`, `romance/presentation.json` | `<旅行編>/journey.data.json` の `romance/` の対応するカタログ |
@@ -372,9 +372,9 @@ JSONにはコメントを入れず、カンマ、引用符、配列の括弧を�
 
 ## 題材を選ぶ
 
-英文にする前に「話の入口」「問い」「種明かし」を日本語で書き、クイズにしなくても人に話したくなる小話かを確認します。人の願い・失敗・信仰や権力、土地の伝説や文化の接点、絵の人物や表現から見える物語を優先します。材料・運搬・寸法・年号や名前だけの暗記は原則避けますが、人の選択・事件・意外な結末に不可欠なら候補になります。史実・解釈・仮説・伝説を分け、資料の主張を支える箇所を確認します。閲覧できなければ未確認と記録します。
+問題にする前に「話の入口」「問い」「種明かし」を書き、クイズにしなくても人に話したくなる小話かを確認します。人の願い・失敗・信仰や権力、土地の伝説や文化の接点、絵の人物や表現から見える物語を優先します。材料・運搬・寸法・年号や名前だけの暗記は原則避けますが、人の選択・事件・意外な結末に不可欠なら候補になります。史実・解釈・仮説・伝説を分け、資料の主張を支える箇所を確認します。閲覧できなければ未確認と記録します。
 
-訳は問題文と全選択肢を公平に、原文にない正解の根拠を加えずに書きます。文法・語法の説明は実際の英文に対応させ、辞書や信頼できる教材を確認してください。観光問題の成績から英語力を推定しません。
+英語版の訳は問題文と全選択肢を公平に、元の問題にない正解の根拠を加えずに書きます。観光問題の成績から英語力を推定しません。
 
 ## 新しい観光地を準備する
 
@@ -389,18 +389,8 @@ JSONにはコメントを入れず、カンマ、引用符、配列の括弧を�
 
 - `assets`：`id` は画像の安定ID、`path` は画像ファイル、`width` / `height` は実際のピクセル寸法、`altJa` は画像を見られない人向けの日本語説明、`isPlaceholder` は仮画像かどうか。`sourceUrl`、`licenseName`、`licenseUrl`、`creditJa`、`modificationJa`、`checkedAt` に元画像の所在・権利・作者・加工・確認日を記録します。仮画像を実物の細部の根拠にしません。配信する写真は WebP（品質80）にします。JPEG・PNG の写真は置いた後に `npm run images:optimize -- --journey <旅行編ID> --write` で変換します（`--write` を付けなければ確認だけ）。観察で拡大する写真（観光地の `imageAssetId`・`observationImageAssetIds` と観察資料の画像）は同じ大きさのまま、ほかは幅1600px・高さ1800pxの枠に収まるよう縮小し、色のプロファイルは残します。このとき `path`・`width`・`height` と観察資料の `path`・`sha256` を書き換え、`modificationJa` の最後に変換の一文（例「さらに同じ寸法のままWebP形式（品質80）に変換。」）を足し、CC BY-SA の写真には変換の一文の後に「変換版もCC BY-SA 4.0で提供。」のように足します（それより前の「この縮小版も…で提供します。」などは、変換する前の版についての記載です）。変換できる写真が残っていると `npm run content:build` が警告で知らせます（生成は止めません）。仮画像（`isPlaceholder: true`）と見本の編の画像は変換しません。
 - `landmarks`：`id` / `cityId` は場所と都市のID、`nameJa` / `nameEn` は表示名、`descriptionJa` は短い案内。`imageAssetId`、`guideStoryId`、`battleId` はそれぞれ画像、案内Ink、通常戦のID、`clueIds` はその場所の発見ID一覧です。案内の要らない場所では `guideStoryId` を書きません。観察の要らない場所では `observation: false` を書きます（書かなければ観察あり）。どちらもない場所では、着いてすぐバトルが始まります。観察でも会話の札（`# clue:`・`# on_done: clue`）でも拾えず、推理クイズのケース資料でもない手がかりがあると、`content:build` が注意します（生成は止めません）。観察のない場所の手がかりも、場面が渡すか、推理クイズのケース資料なら注意しません（推理の間は、見つけていなくても並び、選べます）。観察で写真を何枚も見せたいときは、`observationImageAssetIds` に2枚目からの写真のIDを、見せる順に書きます（2026-11-30。例 `"observationImageAssetIds": ["eg_img_karnak_hall", "eg_img_karnak_obelisk"]`。1枚目はいつも `imageAssetId`）。どれも `assets` に登録した同じ旅行編の写真で、`imageAssetId` を重ねて書かず、観察のない場所（`observation: false`）には書きません（どれも `content:build` が止めます）。遊ぶ人は「‹」「›」・写真の下の点・横に払う操作で写真を切り替えます。観察で拡大するので、`images:optimize` はこの写真も元の大きさのまま変換します。
-- `clues`：`id`、`landmarkId`、`titleJa`、`descriptionJa`、`factId`、`relatedQuestionIds`、`sources` は発見と参照、説明、根拠です。`relatedQuestionIds` には、同じ観光地のクイズの問題のうち、問題文・正解・解説がその手がかりの内容を必要とする問題のIDだけを書きます（ゲームの表示と判定には使わず、`content:build` が同じ観光地のクイズの問題であることを確かめます。都市フィナーレの問題は、その都市の観光地の手がかりから書けます。例のクイズの問題は書けません）。同じ場所の話題というだけでは書きません。どの問題にも結び付かない手がかりは `[]` とし、これを「観察だけの手がかり」として正式に認めます。見え方を変える観察・資料として手がかり帳に残り、表示も同じです。旅行編ごとの数は `content:build` の行（`observation-only clues`）に出ます。場面が渡す手がかり（`# clue:`・`# on_done: clue`）と、観察のない場所の手がかり（推理クイズのケース資料など）は、問題IDが空でもこの数に入りません。会話で渡す手がかりの数は、同じ行の `conversation clues` に出ます（0件なら省略）。公開中の旅行編の観察だけの手がかりを問題へ付け直すのはシナリオ改修のときの作業で、改修する問題と1件ずつ文を照らして決めます。特殊戦の証拠の手がかりを変えるとその特殊戦の途中のセーブは再開できなくなります（[データ契約](../docs/07_DATA_AND_TESTS.md#観察だけの手がかり)）。`kind: "hotspot"` は写真で見える場所、`kind: "document"` は画像だけでは判断できない資料。後者の `region` は `null` です。hotspotの `region` は画像全体を1とする左上の `x` / `y` と `width` / `height`（各0〜1）で、画像の外には出せません。画像差し替えで構図が変われば座標も見直します。任意の `imageAssetId` は、その手がかりがある写真です（2026-11-30）。観光地の `imageAssetId` か `observationImageAssetIds` のどれかを書き、hotspot の印はその写真に出て、`region` はその写真の中の範囲です。手がかり帳・推理クイズのケース資料も、この写真で出します。書かなければ観光地の `imageAssetId`。観光地の観察の写真でない写真は `content:build` が止めます。
+- `clues`：`id`、`landmarkId`、`titleJa`、`descriptionJa`、`factId`、`relatedQuestionIds`、`sources` は発見と参照、説明、根拠です。`relatedQuestionIds` には、同じ観光地のクイズの問題のうち、問題文・正解・解説がその手がかりの内容を必要とする問題のIDだけを書きます（ゲームの表示と判定には使わず、`content:build` が同じ観光地のクイズの問題であることを確かめます。都市フィナーレの問題は、その都市の観光地の手がかりから書けます）。同じ場所の話題というだけでは書きません。どの問題にも結び付かない手がかりは `[]` とし、これを「観察だけの手がかり」として正式に認めます。見え方を変える観察・資料として手がかり帳に残り、表示も同じです。旅行編ごとの数は `content:build` の行（`observation-only clues`）に出ます。場面が渡す手がかり（`# clue:`・`# on_done: clue`）と、観察のない場所の手がかり（推理クイズのケース資料など）は、問題IDが空でもこの数に入りません。会話で渡す手がかりの数は、同じ行の `conversation clues` に出ます（0件なら省略）。公開中の旅行編の観察だけの手がかりを問題へ付け直すのはシナリオ改修のときの作業で、改修する問題と1件ずつ文を照らして決めます。特殊戦の証拠の手がかりを変えるとその特殊戦の途中のセーブは再開できなくなります（[データ契約](../docs/07_DATA_AND_TESTS.md#観察だけの手がかり)）。`kind: "hotspot"` は写真で見える場所、`kind: "document"` は画像だけでは判断できない資料。後者の `region` は `null` です。hotspotの `region` は画像全体を1とする左上の `x` / `y` と `width` / `height`（各0〜1）で、画像の外には出せません。画像差し替えで構図が変われば座標も見直します。任意の `imageAssetId` は、その手がかりがある写真です（2026-11-30）。観光地の `imageAssetId` か `observationImageAssetIds` のどれかを書き、hotspot の印はその写真に出て、`region` はその写真の中の範囲です。手がかり帳・推理クイズのケース資料も、この写真で出します。書かなければ観光地の `imageAssetId`。観光地の観察の写真でない写真は `content:build` が止めます。
 - `sources` の `publisher` / `title` / `url` / `checkedAt` / `claimType` / `claimJa` は発行者、資料名、URL、確認日、根拠の区分、その資料が裏付ける主張。`claimType` は `documented_fact`、`interpretation`、`legend` を区別します。
-
-### 単語の意味
-
-問題文・選択肢の単語には一般的な意味を登録します。複数の旅行編で使う語は共通の `content/learning/word-meanings.json`、1つの旅行編だけで使う語（地名・建造物名など）はその旅行編の `journeys/<旅行編ID>/content/journey.data.json` の `learning/word-meanings.json` に置きます。同じ語を両方に置くときは同じ意味にします（違えば生成時のエラー）。旅行編の辞書にしかない語を別の旅行編の問題・道中交流の英文で使うと、`npm run content:build` が両方のファイルを示して止まる（その旅行編を外すと意味がなくなるため）ので、その語は共通の辞書へ移します。どの英文にも使われない語の一覧は `npm run content:build -- --verbose` で確認できます。大文字・小文字、アクセント、曲がったアポストロフィは照合時に正規化します。その問題の `vocabularyJa` に同じ語句があれば、その文脈での意味を優先します。新しい問題の語に未登録があれば全体検証で知らせます。この単語の意味の検査は毎回の作業で確かめる必要はなく、問題文・選択肢（難易度の別の段階 `levels` を含む）や道中交流の英文を足したり変えたりしたときだけ、`npm run content:build` の結果を見れば十分です。一般的な意味は文脈によって異なるため、曖昧な語は該当問題の `vocabularyJa` で補ってください。たとえば [court](https://dictionary.cambridge.org/dictionary/english/court) や [secure](https://dictionary.cambridge.org/dictionary/english/secure) の複数の用法はCambridge Dictionaryで確認できます。語義の正確さと文脈への適合は編集者が確認します。外部辞書APIは使いません。
-
-### 対訳・学習説明
-
-公開する問題は `journeys/<旅行編ID>/content/journey.data.json` の `learning/translations.json` に問題IDを登録し、`source` に問題文・全選択肢・正解IDの原文をそのまま記録します。`questionJa` と `optionsJa` は正誤の根拠を加えず、選択肢A/B/Cを公平に訳します。原文や正解を変更すると全体検証が不一致を検出するため、訳を確認して `source` を更新してください。既存のバトル保存指紋は学習データを含みません。
-
-詳細が必要な問題だけ、その問題がある旅行編の `journey.data.json` の `learning/details.json`（`catalogs` の中）に問題IDで登録し、学習会話の `storyId`、原文中の `segments` と `topics`、疑問見出し、説明、実用例文・訳、確認済みの文法資料URLと確認日を追加します。対訳と同じく問題IDごとに統合されるため、どの旅行編も自分の問題の詳細を持てます（どの旅行編にもなければ詳細なしとして扱います）。`storyId` は問題ごとに必須で、同じ旅行編の学習会話を指します。学習会話は話題ID（`topic`）ごとに分岐し、話者はヒロイン、2〜4行、選択肢やeffectは使いません。話題IDは全旅行編で重ならないようにし、新しい旅行編では `authoring.eventPrefix` の接頭辞を付けます（例：`gt_which_subject`）。現在はミラノ編の『最後の晩餐』の通常戦3問が対象で、会話は `journeys/milano/content/stories/learning/milano_english.ink` です。英語ノートの解説は場面（時点に置く出来事）ではないので、場所のファイルには入れません。どの問題も使わない話題は置きません。意味の自然さ、資料の該当箇所と訳は編集者が確認します。
 
 ### その国の言葉（任意）
 
@@ -566,7 +556,7 @@ JSONにはコメントを入れず、カンマ、引用符、配列の括弧を�
 
 ### クイズの項目
 
-クイズの `id` は問題セット、`landmarkId` は観光地、`englishLevel` は `A2` / `B1` / `B2`。通常戦の `questions` は3問です。各問の `id`、英語の `questionEn`、`options` の `id` と `textEn`、`correctOptionId` を指定します。選択肢は3つ、正解IDはそのうち一つ。`vocabularyJa` の `word` / `meaning` は英単語と日本語補足（答えた後、英語ノートの「単語帳」に、その語を含む問題文か選択肢の英文と場所の写真つきの札で出ます）、`hintJa`、`correctExplanationJa`、`incorrectExplanationJa` は日本語、`sources` は各問の根拠、`difficulty` は `easy` / `medium` / `hard`。問題と選択肢だけを英語にします。解答前の会話で正解を明かさないようにします。都市フィナーレは `scope: "city_finale"`、`cityId`、`landmarkId: null`、5問です。
+クイズの `id` は問題セット、`landmarkId` は観光地。通常戦の `questions` は3問です。各問の `id`、問題文 `questionJa`、`options` の `id` と `textJa`、`correctOptionId` を指定します。選択肢は3つ、正解IDはそのうち一つ。`hintJa`、`correctExplanationJa`、`incorrectExplanationJa`、`sources` は各問の根拠、`difficulty` は `easy` / `medium` / `hard`。クイズは日本語だけで書きます（2026-12-04のユーザー判断。英語の段階 `englishLevel`・`levels` と語の意味 `vocabularyJa` はなくした。英語版の英文は英語の表に書く：上の「英語版の訳」）。解答前の会話で正解を明かさないようにします。都市フィナーレは `scope: "city_finale"`、`cityId`、`landmarkId: null`、5問です。
 
 クイズは会話の続きの形で出ます（2026-11-28）。問いは相手の台詞として会話の窓に、3つの答えは会話の選択肢と同じく窓の上に並び、答えた後は正しい選択肢と（不正解なら）選んだ選択肢だけが残って「○ 正解！」などの印が付き、解説（`correctExplanationJa` / `incorrectExplanationJa`）は地の文として窓に出ます。解説は、答えの選択肢が見えたまま読まれる前提で、正しい答えを繰り返さずに書いてかまいません。ヒントは、ヒロインの小さな顔と吹き出しで、答えの選択肢の上にいつも出ます（開くボタンはありません。顔で分かるので、吹き出しに名前や「耳打ち」の見出しは出しません。2026-11-19のユーザー判断）。`hintJa` は地の文のままでかまいません（彼女の言葉としてかぎかっこで囲んだりはしません）。問いごとに、次の2つを任意で書けます（書かなければ今までどおり）。例は見本の編の `quizzes/smp_mihon_main_clock_tower_quiz.json`。
 
@@ -850,7 +840,7 @@ EXTERNAL cond(text)
 
   `# requires: money <= 499` の選択肢を `# money: -500` の選択肢と並べると、どちらの選択肢もその道で選べると保証されないので、`content:build` の全分岐の歩きが止めます（A10）。`cond("money >= 500")` で分ければ、その道では使えるお金500が保証されます（`money` の条件と選択肢が選べるかは、同じ使えるお金を読みます）。差し込みの場面の頭の `# on_done: money -500` は、払えないと場面ごと出なくなるので、この形には使いません。
 - 関係の値の条件は制作者が書くものです。プレイヤーには、条件が満たされたかも見せません。Debugモードがオンの間だけ、場面の上に、今の場面の `cond` の文字ごとの真偽を出します。
-- 英語ノートの話題の説明（場面ではありません）と、特殊戦の反論（段階5から）では使えません。ビルドが止めます。
+- 特殊戦の反論（段階5から）では使えません。ビルドが止めます。
 
 ## 章・都市と進行
 
@@ -1085,7 +1075,7 @@ npm run content:inspect -- authoring/templates/sample_trip/cities/mihon/smp_miho
 
 - 事実と解釈・伝説が混ざっていないか、出典URLを実際に確認したか。
 - 写真のライセンス・改変条件・クレジットが対象画像に合っているか。
-- 英文が自然で、選択肢に唯一の正解があり、正解の長さや事前会話で答えが露見しないか。
+- 問題文が自然で、選択肢に唯一の正解があり、正解の長さや事前会話で答えが露見しないか。
 - 敵の価値観が会話を通じて動き、ヒロインに自分の意思があるか。短く読みやすいか。
 - スマートフォンで文章・画像・操作が読みやすいか。観察なしでも進めるか。
 - 現在のゲームが使用するID・Ink・クイズ参照を壊していないか。過去の途中セーブが再開できなくなる場合は、読めないデータを安全に保護できるか。

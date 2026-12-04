@@ -2,14 +2,9 @@ import { t } from "../../i18n";
 import { motionReduced } from "../../components/reduced-motion";
 import { useLayoutEffect, useRef, useState } from "react";
 import { MOTION } from "../../components/motion";
-import type { AskedQuestion } from "../../content/english-levels";
-import { InteractiveEnglish } from "../learning/InteractiveEnglish";
-import { ReadAloudButton, type ReadAloud } from "../learning/ReadAloud";
-import { revealTranslation, toggleTranslation, visible } from "../learning/Translations";
-import type { Learning } from "../learning/useLearning";
+import type { BattleQuestion } from "../../content/schemas";
 import { quizChoiceMark, quizChoiceStays, type QuizChoiceMark } from "./quiz-choice-mark";
 import "../journey/encounter.css";
-import { TranslationToggle } from "../../components/TranslationToggle";
 
 /** How long a leaving option takes (MOTION, docs/14): it fades out, then the rows close up over its place. */
 export const QUIZ_CHOICE_LEAVE_MS = MOTION.scene;
@@ -24,25 +19,16 @@ const MARK_WORDS: Record<QuizChoiceMark, { symbol: string; word: string }> = {
 
 /**
  * A battle question's three options, floating above the talk's window as the talk's choices do (2026-11-28 user decision;
- * battle.css): a row per option in the window's glass, the whole row its press (no A·B·C letter, 2026-11-26), its words
- * opening their meanings, its 「訳を見る」 and (with 「英語を読み上げるボタンを出す」) its speaker on the row. Once the answer
- * shows, only the right one stays, and the one chosen when it was wrong (quizChoiceStays; 2026-11-28 user decision), with
- * their marks: 「○ 正解！」 on a right answer (it pops as the answer is given in this screen), 「× 不正解」 on a wrong one and
- * 「○ 正解」 on the right one, whose translation then shows under its words whatever the translation settings
- * (UI_REDESIGN_GUIDE J). The other wrong ones leave: given in this screen with motion allowed (`animateLeaving`), they fade
+ * battle.css): a row per option in the window's glass, the whole row its press (no A·B·C letter, 2026-11-26), in the
+ * game's language (Japanese; the English version's English: docs/16 stage 4b). Once the answer shows, only the right one
+ * stays, and the one chosen when it was wrong (quizChoiceStays; 2026-11-28 user decision), with their marks: 「○ 正解！」 on
+ * a right answer (it pops as the answer is given in this screen), 「× 不正解」 on a wrong one and 「○ 正解」 on the right
+ * one. The other wrong ones leave: given in this screen with motion allowed (`animateLeaving`), they fade
  * and the rows close up over them (QUIZ_CHOICE_LEAVE_MS); else (a restored answer, reduced motion, a hidden page) they are
  * simply gone. Leaving, they are hidden from screen readers and take no press. Display only: the answer is scored by the caller.
  */
-export function QuizChoices({ question, optionsJa, learning, reader, japaneseOnly, metWords, answer, disabled, chosenId, glowing, popping, animateLeaving,
-  onAnswer }: {
-  question: AskedQuestion;
-  /** The options' translations (learning/translations.json), when the question has them. */
-  optionsJa?: Record<string, string>;
-  learning: Learning;
-  reader: ReadAloud;
-  /** 「英語オフ」: each option in its translation only, with no 「訳を見る」 or speaker. */
-  japaneseOnly: boolean;
-  metWords: ReadonlySet<string>;
+export function QuizChoices({ question, answer, disabled, chosenId, glowing, popping, animateLeaving, onAnswer }: {
+  question: Pick<BattleQuestion, "id" | "options" | "correctOptionId">;
   /** The answer whose marks show (none while a right one is held still). */
   answer?: { optionId: string; correct: boolean };
   disabled: boolean;
@@ -93,17 +79,11 @@ export function QuizChoices({ question, optionsJa, learning, reader, japaneseOnl
     };
   }, [answerKey, animateLeaving]);
   return (
-    <div className="encounter-choices quiz-choices" aria-label={japaneseOnly ? t("3択") : t("英語の3択")}>
+    <div className="encounter-choices quiz-choices" aria-label={t("3択")}>
       {question.options.map((option) => {
         const leaving = leavingIds.includes(option.id);
         if (leaving && !moving) return null;
         const mark = quizChoiceMark(option.id, question.correctOptionId, answer);
-        const ja = optionsJa?.[option.id];
-        const jaOnly = japaneseOnly && !!ja;
-        // The right one's translation after a wrong answer, whatever the settings (its 「訳を見る」 goes meanwhile).
-        const shownAnyway = mark === "answer" && !jaOnly && !!ja;
-        const toggle = !!ja && !jaOnly && !shownAnyway;
-        const open = shownAnyway || (toggle && visible(learning, question.textKey, option.id));
         return (
           <div
             key={`${question.id}:${option.id}`}
@@ -114,7 +94,6 @@ export function QuizChoices({ question, optionsJa, learning, reader, japaneseOnl
             className={`encounter-choice quiz-choice-row${glowing && option.id === chosenId ? " answer-glow" : ""}`}
             data-testid={`option-text-${option.id}`}
             data-choice={option.id}
-            data-translated={toggle || undefined}
             data-chosen={option.id === chosenId || undefined}
             data-mark={mark}
             data-leaving={leaving || undefined}
@@ -125,32 +104,16 @@ export function QuizChoices({ question, optionsJa, learning, reader, japaneseOnl
               type="button"
               className="encounter-choice-select"
               data-testid={`answer-${option.id}`}
-              aria-label={t("「{text}」を答える", { text: jaOnly ? ja : option.textEn })}
+              aria-label={t("「{text}」を答える", { text: option.textJa })}
               disabled={disabled}
               onClick={() => onAnswer(option.id)}
             />
             <div className="encounter-choice-content">
-              {jaOnly ? <span lang="ja">{ja}</span> : <>
-                {/* At the right of the option's text, before its 「訳を見る」 and away from the rest of its press. */}
-                <ReadAloudButton reader={reader} part={option.id} text={option.textEn} />
-                <InteractiveEnglish
-                  text={option.textEn}
-                  vocabulary={question.vocabularyJa}
-                  metWords={metWords}
-                  label={t("選択肢{mark}", { mark: option.id })}
-                  onDoubleTap={() => revealTranslation(learning, question.textKey, option.id)}
-                />
-              </>}
+              <span>{option.textJa}</span>
               {mark && <span className="quiz-choice-mark" data-mark={mark} data-pop={mark === "right" && popping || undefined}>
                 <b aria-hidden="true">{MARK_WORDS[mark].symbol}</b>{MARK_WORDS[mark].word}
               </span>}
             </div>
-            {toggle && (() => {
-              const isOpen = visible(learning, question.textKey, option.id);
-              return <TranslationToggle className="encounter-choice-translate" open={isOpen} label={t("選択肢{mark}", { mark: option.id })}
-                onToggle={() => toggleTranslation(learning, question.textKey, option.id)} />;
-            })()}
-            {open && ja && <p className="encounter-choice-translation" lang="ja">{ja}</p>}
           </div>
         );
       })}

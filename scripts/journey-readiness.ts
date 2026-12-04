@@ -1,5 +1,4 @@
 import { splitStoryAddress, STORY_ADDRESS_PATTERN } from "../src/content/story-address";
-import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
 import { citySchema, battleCatalogSchema, dateCatalogSchema, presentationSchema, quizSchema } from "../src/content/schemas";
 import { dateDestinationsSchema } from "../src/content/date-destinations";
@@ -7,7 +6,6 @@ import { journeySchema } from "../src/content/journey-schemas";
 import { plannedCityCounts, type Journey } from "../src/content/journey-catalog";
 import { hasObservation, observationPhotoIds, tourismCatalogSchema } from "../src/content/tourism-schemas";
 import { travelCatalogSchema, travelSettingsSchema } from "../src/content/travel-schemas";
-import { learningCatalogSchema, questionSource } from "../src/content/learning-schema";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { SAMPLE_JOURNEY_ID } from "./content-layout";
@@ -35,7 +33,6 @@ export type JourneyReadinessInput = {
   destinations: z.infer<typeof dateDestinationsSchema>["destinations"];
   battles: z.infer<typeof battleCatalogSchema>["battles"];
   quizzes: Array<z.infer<typeof quizSchema>>;
-  translations: z.infer<typeof learningCatalogSchema>["questions"];
   storyExists: (id: string) => boolean;
   assetExists: (assetPath: string) => boolean;
   /** Sample content left in the journey's folder (`folder` relative to the repository, the files inside it); none for the sample itself. */
@@ -86,12 +83,6 @@ export function inspectJourneyReadiness(input: JourneyReadinessInput): JourneyRe
     if (!quiz) problem(list, "quiz_missing", `クイズが未登録: ${battle.quizId}`);
     else if (landmarkId === null ? quiz.scope !== "city_finale" || quiz.cityId !== cityId : quiz.landmarkId !== landmarkId)
       problem(list, "quiz_owner_mismatch", `クイズの都市・観光地が不一致: ${battle.quizId}`);
-    if (quiz) for (const question of quiz.questions) {
-      const translation = input.translations[question.id];
-      if (!translation) problem(list, "quiz_translation_missing", `クイズの和訳が未登録: ${question.id}`);
-      else if (!isDeepStrictEqual(translation.source, questionSource(question)))
-        problem(list, "quiz_translation_mismatch", `クイズと和訳元文が不一致: ${question.id}`);
-    }
   };
   const cities = trip.cities.map(({ id: cityId }) => {
     const cityIssues: JourneyReadinessIssue[] = [];
@@ -210,7 +201,7 @@ export function inspectJourneyReadiness(input: JourneyReadinessInput): JourneyRe
       if (!final.epilogueStoryId || !input.storyExists(final.epilogueStoryId)) problem(cityIssues, "epilogue_missing", `エピローグが未登録: ${cityId}`);
       checkBattle(final.battleId, null, cityId, cityIssues);
     }
-    // The moment quizzes of the city's landmarks (no map event: 4.3): the battle's script, quiz and translations, the landmark's photo
+    // The moment quizzes of the city's landmarks (no map event: 4.3): the battle's script and quiz, the landmark's photo
     // (the quiz screen shows it) and its clues' owner. A landmark without an observation needs no clues of its own.
     for (const battleId of input.momentQuizIds ?? []) {
       const battle = input.battles.find((item) => item.id === battleId);
@@ -271,7 +262,7 @@ export function journeyReadinessInput(sources: ContentSources, journeyId: string
     return { city: citySchema.parse(files.data), travel, settings: travelSettingsSchema.parse(files.settings),
       inconclusiveTransit: transit ? Object.values(transit.counts).reduce((sum, byStatus) => sum + byStatus.inconclusive, 0) : 0 };
   });
-  const quizzes = sources.quizFiles.filter((quiz) => !quiz.example).map((quiz) => quizSchema.parse(quiz.data));
+  const quizzes = sources.quizFiles.map((quiz) => quizSchema.parse(quiz.data));
   const storyIds = new Set(sources.storyFiles.map((story) => story.id));
   const battles = parseCatalog(sources, battleCatalogSchema, "battles/catalog.json").battles;
   return { trip, cities, quizzes, sampleLeftovers: journeySampleLeftovers(sources, journeyId), journey: parseCatalog(sources, journeySchema, "progression/journey.json"),
@@ -281,7 +272,6 @@ export function journeyReadinessInput(sources: ContentSources, journeyId: string
     dates: parseCatalog(sources, dateCatalogSchema, "romance/date_catalog.json").dates,
     destinations: parseCatalog(sources, dateDestinationsSchema, "romance/date_destinations.json").destinations,
     battles,
-    translations: parseCatalog(sources, learningCatalogSchema, "learning/translations.json").questions,
     // A place file's knot (stage 3a): its file exists and has the knot (=== name ===).
     storyExists: (id) => {
       const { storyId, path: knot } = splitStoryAddress(id);

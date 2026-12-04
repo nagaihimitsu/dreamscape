@@ -6,7 +6,7 @@ import { SettingCheck } from "../../components/SettingCheck";
 import type { SaveSlot } from "../../persistence/journey-storage";
 import { slotSummaries, type SlotSummary } from "../../app/save-slots";
 import type { SaveSlots } from "../../app/app-storage";
-import { economyLevelLabel, englishLevelLabel } from "../../domain/difficulty";
+import { economyLevelLabel } from "../../domain/difficulty";
 import "./save-slots.css";
 import { t } from "../../i18n";
 
@@ -18,7 +18,7 @@ function slotLine(summary: SlotSummary): { title: string; detail: string; diffic
     default: return {
       title: t("{player}・{heroine}", { player: summary.playerName, heroine: summary.heroineName }),
       detail: summary.finished ? t("旅を終えました（{city}）", { city: summary.cityJa }) : t("{city} {day}日目", { city: summary.cityJa, day: summary.day }),
-      difficulty: t("英語 {english}・お金 {economy}", { english: englishLevelLabel(summary.difficulty.english).labelJa, economy: economyLevelLabel(summary.difficulty.economy).labelJa }),
+      difficulty: t("お金 {economy}", { economy: economyLevelLabel(summary.difficulty.economy).labelJa }),
     };
   }
 }
