@@ -658,34 +658,6 @@
       "en": "Game settings. The starting funds apply only at the start of the journey, and the remaining balance carries over between cities. Lodging costs are a game rule, not real costs. The times and fares of the registered walking and auto-rickshaw routes (Jaipur has no metro routes) are game estimates; their sources and research status are recorded in each route and in each city's transit decision ledger (travel/<city ID>-transit.json)."
     },
     {
-      "ja": "花嫁のいとこが門をふさいで尋ねます。「私たちの旧市街は、なぜピンクなの？」最も適切な答えはどれですか？",
-      "en": "The bride's cousin stands in the door and asks, 'Why is our old city pink?' What is the best answer?"
-    },
-    {
-      "ja": "ピンクの石は、ジャイプールの周りの丘でしか採れないから。",
-      "en": "You can find pink stone only in the hills near Jaipur."
-    },
-    {
-      "ja": "1876年の王族の訪問に合わせて、王が歓迎の色であるピンクに塗らせたと広く言われているから。",
-      "en": "Many people say the king painted the city pink for a royal visit in 1876. Pink is a colour of welcome."
-    },
-    {
-      "ja": "1950年代に、塗料会社が町に塗料を無料で配ったから。",
-      "en": "A paint company gave the city free paint in the 1950s."
-    },
-    {
-      "ja": "石の色ではない。客を迎えるために、町ごと塗り替えたと言われている。",
-      "en": "It is not the colour of the stone. It is said that the whole city was repainted to welcome a guest."
-    },
-    {
-      "ja": "1876年の英国皇太子の訪問に合わせ、マハーラージャ・ラーム・シング2世が町をもてなしの色であるピンクに塗らせたと広く言われています。今も旧市街では、ピンクを保つことが決まりになっています。",
-      "en": "It is widely said that, for the visit of the British Prince of Wales in 1876, Maharaja Ram Singh II had the city painted pink, a colour of welcome. Even today, keeping the old city pink is the rule."
-    },
-    {
-      "ja": "ピンクは石の色ではなく、塗られた色です。1876年の英国皇太子の訪問を、もてなしの色で迎えたのが始まりと広く言われています。",
-      "en": "The pink is not the colour of the stone. It is paint. It is widely said that it began as a welcome in a colour of hospitality for the British prince's visit in 1876."
-    },
-    {
       "ja": "1876年の英国皇太子の訪問に際し、ラーム・シング2世がもてなしを象徴するピンクに町を塗らせたと広く信じられている。1877年にはピンクを保つ法が定められた。",
       "en": "It is widely believed that, for the British prince's visit in 1876, Ram Singh II had the city painted pink, a colour that stands for welcome. In 1877 a law was made to keep the city pink."
     },
@@ -694,224 +666,28 @@
       "en": "The city was painted pink, a colour of welcome, and even today people in the old city must keep that colour by law."
     },
     {
-      "ja": "ジャイプールの王たちは「サワーイー」という称号を用いました。どういう意味ですか？",
-      "en": "The kings of Jaipur used the special name 'Sawai'. What does it mean?"
-    },
-    {
-      "ja": "一と四分の一。",
-      "en": "One and a quarter."
-    },
-    {
-      "ja": "太陽の子。",
-      "en": "Son of the sun."
-    },
-    {
-      "ja": "ピンクの町の守り手。",
-      "en": "The one who keeps the pink city safe."
-    },
-    {
-      "ja": "数で表すと、一より少しだけ多い。",
-      "en": "As a number, it is only a little more than one."
-    },
-    {
-      "ja": "「サワーイー」は「一と四分の一」という意味です。皇帝アウラングゼーブがジャイ・シング2世に与えた称号で、その子孫が受け継ぎました。",
-      "en": "\"Sawai\" means \"one and a quarter.\" It is a title the emperor Aurangzeb gave to Jai Singh II, and his descendants kept it."
-    },
-    {
-      "ja": "サワーイーは「一と四分の一」。アウラングゼーブがジャイ・シング2世に贈った称号で、子孫に受け継がれました。",
-      "en": "Sawai means \"one and a quarter.\" Aurangzeb gave the title to Jai Singh II, and it passed to his descendants."
-    },
-    {
       "ja": "アウラングゼーブは「一と四分の一」を意味するサワーイーの称号を与え、ジャイ・シングの子孫はそれを受け継いだ。",
       "en": "Aurangzeb gave the title Sawai, meaning \"one and a quarter,\" and Jai Singh's descendants kept it."
-    },
-    {
-      "ja": "ジャイプールの都市計画の功績の多くは誰のものとされ、町はどのように区画されましたか？",
-      "en": "Who gets most of the thanks for planning Jaipur? And how did he plan the city?"
-    },
-    {
-      "ja": "ロンドンの街路をまねた、イギリス人の技師。",
-      "en": "A British engineer. He copied the streets of London."
-    },
-    {
-      "ja": "星だけを頼りに通りを一本ずつ決めた、王の占星術師。",
-      "en": "The king's astrologer. He chose each street only by looking at the stars."
-    },
-    {
-      "ja": "インドの古い建築の手引書シルパ・シャーストラに従った、ヴィディヤーダル・バッターチャーリヤ。",
-      "en": "Vidyadhar Bhattacharya. He followed the Shilpa Shastra, an old Indian book about building."
-    },
-    {
-      "ja": "この町は、インドの古い建築の手引きに沿って、一人の設計者が線を引いた。",
-      "en": "One planner drew the lines of this city, following an old Indian guide to building."
-    },
-    {
-      "ja": "ジャイプールの設計の功績の多くは、ヴィディヤーダル・バッターチャーリヤに帰されます。町は古代インドの建築書シルパ・シャーストラに沿って区画され、インドで最もよく計画された町の一つとされています。",
-      "en": "Much of the credit for planning Jaipur goes to Vidyadhar Bhattacharya. The city was laid out by the ancient Indian architecture text, the Shilpa Shastra, and is said to be one of the best-planned cities in India."
-    },
-    {
-      "ja": "設計者として名が挙がるのはヴィディヤーダル・バッターチャーリヤです。町はシルパ・シャーストラという建築の手引きに沿って区画されました。",
-      "en": "The name given as the planner is Vidyadhar Bhattacharya. The city was laid out following an architecture guide called the Shilpa Shastra."
     },
     {
       "ja": "ジャイプールの功績の多くはヴィディヤーダル・バッターチャーリヤに帰され、町は古い建築書シルパ・シャーストラに従って区画された。",
       "en": "Much of the credit for Jaipur goes to Vidyadhar Bhattacharya, and the city was laid out following the old architecture text, the Shilpa Shastra."
     },
     {
-      "ja": "毎年春、女性たちの祭りの行列がシティ・パレスの女性の居住区を出て、この通りを進みます。何という祭りですか？",
-      "en": "Every spring there is a women's festival. Its parade leaves the women's part of the City Palace and goes through these streets. Which festival is it?"
-    },
-    {
-      "ja": "色の祭り、ホーリー。",
-      "en": "Holi, the festival of colours."
-    },
-    {
-      "ja": "女神ガウリーをたたえる、ガンガウル。",
-      "en": "Gangaur. It is for the goddess Gauri."
-    },
-    {
-      "ja": "光の祭り、ディーワーリー。",
-      "en": "Diwali, the festival of lights."
-    },
-    {
-      "ja": "女性たちが女神に夫婦の幸せを祈る、春の祭り。",
-      "en": "A spring festival when women pray to a goddess for a happy marriage."
-    },
-    {
-      "ja": "春のチャイトラ月に祝われるガンガウルは、女神ガウリー（パールヴァティー）を敬う祭りで、とくに女性たちが祝います。ジャイプールでは、行列がシティ・パレスの女性の居住区の門から出て、旧市街を進みます。",
-      "en": "Gangaur, held in the spring month of Chaitra, honours the goddess Gauri (Parvati), and women especially celebrate it. In Jaipur, the procession leaves the gate of the women's quarters of the City Palace and moves through the old city."
-    },
-    {
-      "ja": "この行列はガンガウルです。女神ガウリーを敬う春の祭りで、シティ・パレスの女性の居住区から旧市街へと練り歩きます。",
-      "en": "This procession is Gangaur. It is a spring festival that honours the goddess Gauri, and it walks from the women's quarters of the City Palace into the old city."
-    },
-    {
       "ja": "ガンガウルはチャイトラ月に女神ガウリーを敬う祭りで、特に女性が祝う。ジャイプールの行列はシティ・パレスのザナーナー・デオリーから出て、トリポリア・バザールなど旧市街を進む。",
       "en": "Gangaur honours the goddess Gauri in the month of Chaitra, and women especially celebrate it. Jaipur's procession leaves from the Zenana Deorhi of the City Palace and moves through the old city, including Tripolia Bazaar."
-    },
-    {
-      "ja": "花嫁の祖母は、ハワー・マハルの格子窓が何のために造られたのかを尋ねます。答えは何ですか？",
-      "en": "The bride's grandmother asks why they built the windows of Hawa Mahal with stone screens. What is the answer?"
-    },
-    {
-      "ja": "王家の女性たちが、見られることなく通りや市場を眺められるように。",
-      "en": "So the royal women could watch the street and the market, and nobody could see them."
-    },
-    {
-      "ja": "衛兵が、通りの敵に矢を射られるように。",
-      "en": "So the guards could shoot arrows at enemies in the street."
-    },
-    {
-      "ja": "王が、下の市場の買い物客を数えられるように。",
-      "en": "So the king could count the people shopping in the market."
-    },
-    {
-      "ja": "窓の内側にいた人たちは、外から姿を見られてはならなかった。",
-      "en": "The people inside the windows were not to be seen from outside."
-    },
-    {
-      "ja": "ハワー・マハルは王家の女性たちの居室を広げた建物で、細かな格子窓から、通りやジョーハリー・バザールの人々を、見られることなく眺められるように造られました。",
-      "en": "Hawa Mahal was built as an extension of the royal women's rooms. Through its fine screened windows, they could watch the people in the street and Johari Bazaar without being seen."
-    },
-    {
-      "ja": "格子窓は、王家の女性たちが外から見られずに通りと市場を眺めるためのものでした。戦いや人数を数えるための窓ではありません。",
-      "en": "The screened windows let the royal women watch the street and the bazaar without being seen from outside. They were not for fighting or for counting people."
     },
     {
       "ja": "ハワー・マハルは王家の女性の居室を広げたもので、格子によって女性たちは通りの人々に見られることなく、ジョーハリー・バザール周辺の人々を眺めることができた。",
       "en": "Hawa Mahal was an extension of the royal women's rooms. Through the screens, the women could watch the people around Johari Bazaar without being seen by those in the street."
     },
     {
-      "ja": "一方の絵では、アンベール城のガネーシュ・ポールの上に孔雀が描かれています。もう一方の絵には、別の姿が描かれています。この門の上に実際に描かれているのはどれですか？",
-      "en": "In one painting, there is a peacock above Amber's Ganesh Pol. The other painting has a different picture. What is really painted above this gate?"
-    },
-    {
-      "ja": "王妃の部屋の象徴である、王家の孔雀。",
-      "en": "A royal peacock. It is a sign of the queen's rooms."
-    },
-    {
-      "ja": "王を戦場へ運ぶ象。",
-      "en": "An elephant. It is taking the king to a battle."
-    },
-    {
-      "ja": "幸運のしるしである、ガネーシャ神。",
-      "en": "Lord Ganesha, a sign of good luck."
-    },
-    {
-      "ja": "門の名前を、もう一度読んでみよう。",
-      "en": "Read the name of the gate once more."
-    },
-    {
-      "ja": "ガネーシュ・ポールは王たちの私的な宮殿への入口で、門の上には幸運の象徴としてガネーシャが描かれています。門の名前どおりです。",
-      "en": "Ganesh Pol is the entrance to the kings' private palace, and Lord Ganesha is painted above the gate as a sign of good luck. It is just as the gate's name says."
-    },
-    {
-      "ja": "門の上に描かれているのはガネーシャです。ガネーシュ・ポール、つまりガネーシャの門。私的な宮殿へ入る門として、幸運を願う姿が描かれました。",
-      "en": "What is painted above the gate is Ganesha. Ganesh Pol means the gate of Ganesha. As the gate into the private palace, it carries a figure that brings good luck."
-    },
-    {
       "ja": "ガネーシュ・ポールはマハーラージャの私的な宮殿への入口で、門の上に幸運を象徴するガネーシャが描かれている。",
       "en": "Ganesh Pol is the entrance to the Maharaja's private palace, and Ganesha, a sign of good luck, is painted above the gate."
     },
     {
-      "ja": "写しの絵では、シーシュ・マハルの天井に金色の星が描かれています。実際にその壁と天井を覆っているのは何ですか？",
-      "en": "In the copy, the ceiling of the Sheesh Mahal has gold stars on it. What is really on its walls and ceilings?"
-    },
-    {
-      "ja": "何千もの小さな鏡。",
-      "en": "Thousands of very small mirrors."
-    },
-    {
-      "ja": "ペルシアから来た、本物の金の板。",
-      "en": "Pieces of real gold from Persia."
-    },
-    {
-      "ja": "宮廷の天文学者たちが描いた、夜空の絵。",
-      "en": "Pictures of the night sky by the court astronomers."
-    },
-    {
-      "ja": "「シーシュ・マハル」の「シーシュ」は、ガラスや鏡を指す言葉。",
-      "en": "\"Sheesh\" in \"Sheesh Mahal\" means glass or mirror."
-    },
-    {
-      "ja": "シーシュ・マハル（鏡の間）の壁と天井は、何千もの小さな鏡で飾られています。光が当たると、部屋中がきらめきます。",
-      "en": "The walls and ceilings of the Sheesh Mahal (Hall of Mirrors) are decorated with thousands of tiny mirrors. When light hits them, the whole room sparkles."
-    },
-    {
-      "ja": "壁と天井を覆っているのは、何千もの小さな鏡です。金の板でも星の絵でもありません。",
-      "en": "What covers the walls and ceiling is thousands of tiny mirrors. It is not sheets of gold or a painting of stars."
-    },
-    {
       "ja": "シーシュ・マハルの壁と天井は、何千もの小さな鏡で飾られている。",
       "en": "The walls and ceilings of the Sheesh Mahal are decorated with thousands of tiny mirrors."
-    },
-    {
-      "ja": "写しの説明文には「ジャイプールを築いた王が建てた」とあります。正確な説明文はどれですか？",
-      "en": "The words under the copy say, 'Built by the king who started Jaipur.' Which words are right?"
-    },
-    {
-      "ja": "1727年、新しい町ジャイプールと同時に建てられた。",
-      "en": "Built in 1727, at the same time as the new city of Jaipur."
-    },
-    {
-      "ja": "1592年にラージャ・マーン・シング1世が建造を命じた。ジャイプールが築かれるずっと前のこと。",
-      "en": "Raja Man Singh I asked for it to be built in 1592, long before Jaipur began."
-    },
-    {
-      "ja": "イギリスが、将校たちの夏の別邸として建てた。",
-      "en": "Built by the British as a summer home for army officers."
-    },
-    {
-      "ja": "ジャイプールの町を築いたのはジャイ・シング2世。アンベールの城は、それよりずっと前からここにあった。",
-      "en": "Jai Singh II built the city of Jaipur. Amber Fort had stood here much earlier than that."
-    },
-    {
-      "ja": "アンベール城は1592年、マーン・シング1世の命で築かれました。ジャイ・シング2世が平地に新しい都ジャイプールを築くのは、百年以上あとのことです。",
-      "en": "Amber Fort was built in 1592 by order of Man Singh I. It was more than a hundred years later that Jai Singh II built the new capital, Jaipur, on the plain."
-    },
-    {
-      "ja": "城を築かせたのはマーン・シング1世で、1592年のこと。ジャイプールの町ができるより、ずっと前です。写しの説明文は、二人の王を取り違えていました。",
-      "en": "The fort was built by Man Singh I in 1592, long before the city of Jaipur. The caption on the copy mixed up the two kings."
     },
     {
       "ja": "アンベール城は1592年にマハーラージャ・マーン・シング1世の命で築かれた。",
@@ -922,34 +698,6 @@
       "en": "The name Jaipur comes from its founder, Maharaja Jai Singh II."
     },
     {
-      "ja": "母親が巨大な銀の壺を指さします。ジャイプールのマハラジャは、なぜこのような壺をイギリスへ持っていったのですか？",
-      "en": "The mother points to the very big silver jars. Why did a Maharaja of Jaipur take jars like these to England?"
-    },
-    {
-      "ja": "エドワード7世の戴冠式へ向かう旅のために、ガンジス川の水を運ぶため。",
-      "en": "To take water from the Ganges with him to the crowning of King Edward VII."
-    },
-    {
-      "ja": "イギリス国王への結婚の贈り物にするため。",
-      "en": "To give them to the British king as a wedding present."
-    },
-    {
-      "ja": "宮殿へイギリスの紅茶を持ち帰るため。",
-      "en": "To bring English tea back to the palace."
-    },
-    {
-      "ja": "信仰を守るため、王は旅の間、よその国の水を口にしたくなかった。",
-      "en": "To keep his faith, the king did not want to drink water from other lands during his journey."
-    },
-    {
-      "ja": "マハーラージャ・マドー・シング2世は、英国王エドワード7世の戴冠式に向かう旅に、ガンジス川の水を満たした巨大な銀の壺を持っていきました。英国の水を使わずに済ませるためです。そのうち二つが今も宮殿に展示されています。",
-      "en": "Maharaja Madho Singh II took giant silver jars filled with Ganges water on his trip to the coronation of King Edward VII. That way he did not have to use British water. Two of the jars are now on display in the palace."
-    },
-    {
-      "ja": "壺に入れて運んだのは、ガンジス川の水でした。戴冠式に招かれた王は、旅の間も信仰の決まりを守るため、自分の水を持っていったのです。",
-      "en": "What the jars carried was Ganges water. The king, invited to the coronation, took his own water so he could keep the rules of his faith on the journey."
-    },
-    {
       "ja": "マドー・シング2世はエドワード7世の戴冠式に出席し、ガンジス川の水を満たした大きな銀の壺を持参した。二つの巨大な壺がジャイプールのシティ・パレスに展示されている。",
       "en": "Madho Singh II went to the coronation of Edward VII with large silver jars filled with Ganges water. Two giant jars are on display at the City Palace in Jaipur."
     },
@@ -958,256 +706,32 @@
       "en": "A religious leader asked him to bring Ganges water so he would not use British water, and the silver jars were filled with it. The two that remain are on display at the City Palace."
     },
     {
-      "ja": "シティ・パレスのある中庭には、装飾された四つの門があります。それらは何を表していますか？",
-      "en": "In one courtyard of the City Palace, there are four beautiful gates. What does each gate show?"
-    },
-    {
-      "ja": "それらを建てた王の、四人の妃。",
-      "en": "One of the four wives of the king who built them."
-    },
-    {
-      "ja": "四つの季節。それぞれにヒンドゥーの神が結びついている。",
-      "en": "One of the four seasons, with a Hindu god."
-    },
-    {
-      "ja": "ジャイプールと交易した四つの国。",
-      "en": "One of the four countries that bought and sold things with Jaipur."
-    },
-    {
-      "ja": "孔雀の門、蓮の門、緑の門、薔薇の門。巡るものと言えば？",
-      "en": "The Peacock Gate, the Lotus Gate, the Green Gate, the Rose Gate. What is it that comes round again and again?"
-    },
-    {
-      "ja": "プリタム・ニワス中庭の四つの門は、四つの季節を表し、それぞれヒンドゥーの神にささげられています。孔雀の門は秋、蓮の門は夏、緑の門は春、薔薇の門は冬です。",
-      "en": "The four gates of the Pritam Niwas courtyard stand for the four seasons, and each is given to a Hindu god. The Peacock Gate is autumn, the Lotus Gate is summer, the Green Gate is spring and the Rose Gate is winter."
-    },
-    {
-      "ja": "四つの門が表すのは四季です。孔雀は秋、蓮は夏、緑は春、薔薇は冬。それぞれに神が結び付けられています。",
-      "en": "The four gates stand for the four seasons. Peacock is autumn, lotus is summer, green is spring and rose is winter. A god is linked to each one."
-    },
-    {
       "ja": "プリタム・ニワス中庭には四つの小さな門があり、それぞれ四季を主題とし、特定のヒンドゥーの神にささげられている。",
       "en": "The Pritam Niwas courtyard has four small gates. Each has one of the four seasons as its theme and is given to a certain Hindu god."
-    },
-    {
-      "ja": "シティ・パレスは、今では博物館でしかないのですか？",
-      "en": "Is the City Palace only a museum now?"
-    },
-    {
-      "ja": "はい。1900年に、イギリスが宮殿全体を博物館にした。",
-      "en": "Yes. The British made the whole palace into a museum in 1900."
-    },
-    {
-      "ja": "はい。ジャイプールが築かれて以来、誰も住んでいない。",
-      "en": "Yes. Nobody has lived there since Jaipur began."
-    },
-    {
-      "ja": "いいえ。一部は今も、現在の王家の住まいになっている。",
-      "en": "No. The royal family of today still lives in part of it."
-    },
-    {
-      "ja": "宮殿の奥には、見学者の入れない階がある。",
-      "en": "Deep inside the palace, there is a floor that visitors cannot enter."
-    },
-    {
-      "ja": "宮殿の一部、チャンドラ・マハルの一角は、今も王家の人々の住まいです。ほかの部分は博物館として公開されています。",
-      "en": "Part of the palace, a corner of the Chandra Mahal, is still home to the royal family. The other parts are open as a museum."
-    },
-    {
-      "ja": "博物館だけではありません。宮殿の一部は、今も現在の王家の住まいとして使われています。",
-      "en": "It is not only a museum. Part of the palace is still used as the home of the present-day royal family."
     },
     {
       "ja": "宮殿の一部は、今も現在の王家の住まいとして使われている。",
       "en": "Part of the palace is still used as the home of the present-day royal family."
     },
     {
-      "ja": "野菜売りの女性は、ガイドたちがいつもハワー・マハルのとがった頂を何かにたとえると言います。それは何を表しているといわれますか？",
-      "en": "The vegetable seller says that guides always say the pointed top of Hawa Mahal looks like something. What is it?"
-    },
-    {
-      "ja": "窓が小さな巣房のように見えるので、蜂の巣。",
-      "en": "A beehive. The windows look like its small holes."
-    },
-    {
-      "ja": "クリシュナ神の冠。",
-      "en": "The crown of Lord Krishna."
-    },
-    {
-      "ja": "風を受ける船の帆。",
-      "en": "The sail of a ship in the wind."
-    },
-    {
-      "ja": "建てた王は、ある神を深く信仰していた。",
-      "en": "The king who built it had a deep faith in a certain god."
-    },
-    {
-      "ja": "頂上のピラミッドのような形は、クリシュナ神の冠を表すと説明されています。ハワー・マハルは「ジャイプールの冠」とも呼ばれます。",
-      "en": "The pyramid-like shape at the top is said to be the crown of Lord Krishna. Hawa Mahal is also called the \"Crown of Jaipur.\""
-    },
-    {
-      "ja": "頂上の形は、クリシュナ神の冠を表すと紹介されています。蜂の巣や帆も似て見えますが、案内で語られるのは冠です。",
-      "en": "The shape of the top is introduced as the crown of Lord Krishna. A beehive or a sail may look similar, but the guides talk about a crown."
-    },
-    {
       "ja": "頂上のピラミッド状の構造はクリシュナ神の冠を表すと説明される。1799年にマハーラージャ・サワーイー・プラタープ・シングが建て、ラール・チャンド・ウスタードが設計した。",
       "en": "The pyramid-like structure at the top is said to be the crown of Lord Krishna. It was built in 1799 by Maharaja Sawai Pratap Singh and designed by Lal Chand Ustad."
-    },
-    {
-      "ja": "ハワー・マハルの中では、見学者はどうやって上の階へ上がりますか？",
-      "en": "Inside Hawa Mahal, how do visitors go up to the higher floors?"
-    },
-    {
-      "ja": "それぞれの窓の裏にある、狭い木のはしごで。",
-      "en": "They climb a small wooden ladder behind each window."
-    },
-    {
-      "ja": "王家のために後から付けられた、古い昇降機で。",
-      "en": "They take an old lift. It was put in for the royal family."
-    },
-    {
-      "ja": "階段ではなく、傾斜路（スロープ）で。",
-      "en": "They walk up ramps, not stairs."
-    },
-    {
-      "ja": "中に入って探しても、階段が見つからない。",
-      "en": "You go inside and look, but you cannot find any stairs."
-    },
-    {
-      "ja": "ハワー・マハルの上の階へは、階段ではなく傾斜路で上ります。正面には入口がなく、入るのは裏側からです。",
-      "en": "You go up to the higher floors of Hawa Mahal by ramps, not stairs. There is no entrance at the front, so you enter from the back."
-    },
-    {
-      "ja": "上の階へは傾斜路で上ります。はしごや昇降機ではありません。",
-      "en": "You go up to the higher floors by ramps. They are not ladders or lifts."
     },
     {
       "ja": "上の階へは階段ではなく傾斜路で上がる。正面の入口はなく、入口は裏側にある。",
       "en": "You go up to the upper floors by ramps, not stairs. There is no entrance at the front, and the entrance is at the back."
     },
     {
-      "ja": "野菜売りの女性は40年間窓を数えてきて、いつも951になります。ハワー・マハルの窓の数として、一般に示されるのはどれですか？",
-      "en": "The seller has counted the windows for forty years. He always gets 951. What number do most people give for Hawa Mahal's windows?"
-    },
-    {
-      "ja": "窓は953ある。",
-      "en": "There are 953 windows."
-    },
-    {
-      "ja": "窓は365ある。一年の一日に一つずつ。",
-      "en": "There are 365, one for each day of the year."
-    },
-    {
-      "ja": "窓は108ある。数珠の玉のように。",
-      "en": "There are 108, like the number of beads for prayer."
-    },
-    {
-      "ja": "四十年数えた数に、とても近い。",
-      "en": "It is very close to the number he has counted for forty years."
-    },
-    {
-      "ja": "ハワー・マハルの窓（ジャローカー）は953と紹介されています。通りから数えて951なら、ほとんど当たりです。",
-      "en": "Hawa Mahal's windows (jharokhas) are said to be 953. If you count 951 from the street, you are almost right."
-    },
-    {
-      "ja": "一般に示される窓の数は953です。年の日数や数珠の玉の数ではありません。",
-      "en": "The number usually given for the windows is 953. It is not the number of days in a year or the beads on a prayer string."
-    },
-    {
       "ja": "ハワー・マハルの名は953の窓（ジャローカー）に由来すると紹介される。",
       "en": "The name Hawa Mahal is said to come from its 953 windows (jharokhas)."
-    },
-    {
-      "ja": "巨大な日時計サムラート・ヤントラの影は、どんな時刻を示しますか？",
-      "en": "What time does the shadow on the very big sundial, the Samrat Yantra, show?"
-    },
-    {
-      "ja": "携帯電話と同じ、インド標準時。",
-      "en": "Indian Standard Time, the same time as on a mobile phone."
-    },
-    {
-      "ja": "ジャイプールの上空の太陽の位置で決まる、地方時。",
-      "en": "The local time. It comes from where the sun is over Jaipur."
-    },
-    {
-      "ja": "昔のイギリス人役人のための、ロンドンの時刻。",
-      "en": "London time, for the British officials long ago."
-    },
-    {
-      "ja": "日時計が知っているのは、頭の上の太陽だけ。",
-      "en": "A sundial knows only the sun above its head."
-    },
-    {
-      "ja": "サムラート・ヤントラの影が示すのは、ジャイプールの太陽の位置で決まる地方時です。国全体で使う標準時とは別のものです。",
-      "en": "The Samrat Yantra's shadow shows local time, which is set by the sun's position over Jaipur. It is different from the standard time the whole country uses."
-    },
-    {
-      "ja": "日時計が示すのは、その土地の太陽による地方時です。携帯の標準時とも、ロンドンの時刻とも違います。",
-      "en": "The sundial shows local time by the sun of this place. It is different from the standard time on a mobile phone and from London time."
     },
     {
       "ja": "晴れた日、日時計の指針の影が四分円の目盛りに落ちて、地方時を示す。",
       "en": "On a clear day, the shadow of the sundial's pointer falls on the scale of the quadrant and shows the local time."
     },
     {
-      "ja": "ジャイプールのサムラート・ヤントラは、どれくらい精密に時刻を測ることができますか？",
-      "en": "How exact is the time on Jaipur's Samrat Yantra?"
-    },
-    {
-      "ja": "約2秒の精度まで。",
-      "en": "To about two seconds."
-    },
-    {
-      "ja": "1時間単位までしか測れない。",
-      "en": "Only to the nearest hour."
-    },
-    {
-      "ja": "午前か午後かが分かるだけ。",
-      "en": "It only tells you if it is morning or afternoon."
-    },
-    {
-      "ja": "装置が巨大なのは、目盛りを細かく刻むため。",
-      "en": "The instrument is huge so that its scale can be marked finely."
-    },
-    {
-      "ja": "ジャイプールのサムラート・ヤントラは、時刻を約二秒の精度で測ることができます。巨大な大きさが、細かな目盛りを可能にしました。",
-      "en": "Jaipur's Samrat Yantra can measure time to about two seconds. Its huge size makes the fine scale possible."
-    },
-    {
-      "ja": "精度は約二秒です。大きな日時計ほど影の動きが目に見えやすく、細かく刻めます。",
-      "en": "It is accurate to about two seconds. On a bigger sundial, the movement of the shadow is easier to see, and the scale can be marked more finely."
-    },
-    {
       "ja": "ジャイプールのサムラート・ヤントラは、時刻を二秒の精度で測ることができる。",
       "en": "Jaipur's Samrat Yantra can measure time to an accuracy of two seconds."
-    },
-    {
-      "ja": "ディヴィヤの携帯で12時ちょうどなのに、影は正午の線に届いていません。なぜですか？",
-      "en": "It is twelve o'clock on Divya's phone, but the shadow is not at the noon line yet. Why?"
-    },
-    {
-      "ja": "日時計は1900年代の初めから壊れているから。",
-      "en": "The sundial has been broken since the early 1900s."
-    },
-    {
-      "ja": "影は、月が出ているときにしか正しく動かないから。",
-      "en": "The shadow only moves the right way when the moon is in the sky."
-    },
-    {
-      "ja": "標準時を得るには、経度の差と、一年の中の時期による違いを補正しなければならないから。",
-      "en": "You must change the sundial's time to get the phone's time. The change depends on where Jaipur is and on the time of year."
-    },
-    {
-      "ja": "国中が同じ時計を使っても、太陽が真南に来る時刻は、東と西で違う。",
-      "en": "Even if the whole country uses the same clock, the time when the sun is due south is different in the east and the west."
-    },
-    {
-      "ja": "日時計の地方時を標準時に直すには、経度の差と、季節による日々のずれを補正する式を使います。ジャイプールは標準時の基準より西にあるため、太陽が南中するのは時計の正午より遅くなります。",
-      "en": "To change a sundial's local time into standard time, you use a formula that corrects for the difference in longitude and for the day-to-day shift of the seasons. Jaipur lies west of the standard time's reference line, so the sun is at its highest later than clock noon."
-    },
-    {
-      "ja": "日時計は壊れていません。地方時から標準時を求めるには、経度の差と季節のずれを補正する必要があります。",
-      "en": "The sundial is not broken. To get standard time from local time, you need to correct for the difference in longitude and the shift with the seasons."
     },
     {
       "ja": "標準時を得るには、経度の差と、地球の公転による日々の調整を補う式を用いる。",

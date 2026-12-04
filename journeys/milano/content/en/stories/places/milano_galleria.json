@@ -898,6 +898,90 @@
     {
       "ja": "一言ずつ先に言う",
       "en": "Taking Turns to Speak"
+    },
+    {
+      "ja": "この屋根付き通路では、どの場所の間を歩けますか。",
+      "en": "You can walk under the roof of the arcade. From where to where?"
+    },
+    {
+      "ja": "城から旧港まで。",
+      "en": "From the castle to the old port."
+    },
+    {
+      "ja": "ドゥオモからスカラ座まで。",
+      "en": "From the Duomo to La Scala."
+    },
+    {
+      "ja": "ブレラから旧食堂まで。",
+      "en": "From Brera to the old dining hall."
+    },
+    {
+      "ja": "一方の出口では教会に、もう一方では舞台芸術に出合う。",
+      "en": "At one end, you find a church. At the other end, the world of the stage."
+    },
+    {
+      "ja": "ガッレリアは大聖堂側とスカラ座側をつなぐ。店に用がなくても、人がここを通る理由がある。",
+      "en": "The Galleria connects the cathedral side and the La Scala side. Even if you don't need the shops, there's a reason to walk through here."
+    },
+    {
+      "ja": "城と港、ブレラと旧食堂はこの通路の両端ではない。 ガッレリアは大聖堂側とスカラ座側をつなぐ。店に用がなくても、人がここを通る理由がある。",
+      "en": "The castle and the port, or Brera and the old refectory, are not the two ends of this passage. The Galleria connects the cathedral side and the La Scala side. Even if you don't need the shops, there's a reason to walk through here."
+    },
+    {
+      "ja": "なぜガッレリアを街の客間と呼ぶのでしょう。",
+      "en": "Why do people say the Galleria is the city's living room?"
+    },
+    {
+      "ja": "人々がそこで会い、時間を過ごすから。",
+      "en": "People meet and spend time there."
+    },
+    {
+      "ja": "画家が肖像を描くために借りるから。",
+      "en": "Artists pay to use it and draw people's faces."
+    },
+    {
+      "ja": "かつて家具だけを売っていたから。",
+      "en": "Long ago, its shops sold only tables and chairs."
+    },
+    {
+      "ja": "drawing room は家の中で人を迎える部屋。",
+      "en": "A drawing room is a room in a house where you welcome guests."
+    },
+    {
+      "ja": "立ち話や散策、食事を楽しむ場所として街の暮らしに組み込まれている。",
+      "en": "It is part of city life, a place to stand and chat, take a walk, and enjoy a meal."
+    },
+    {
+      "ja": "drawing の一語から画室を連想する読みや、家具販売に限定する説明では、愛称を説明できない。 立ち話や散策、食事を楽しむ場所として街の暮らしに組み込まれている。",
+      "en": "Thinking of an art room from the word “drawing,” or saying the shops only sold furniture, can't explain the nickname. It is part of city life, a place to stand and chat, take a walk, and enjoy a meal."
+    },
+    {
+      "ja": "ガッレリアの雄牛のモザイクが表す都市はどこ？",
+      "en": "The Galleria has a mosaic of a bull on the floor. Which city does the bull show?"
+    },
+    {
+      "ja": "ミラノ。",
+      "en": "Milan."
+    },
+    {
+      "ja": "ヴェネツィア。",
+      "en": "Venice."
+    },
+    {
+      "ja": "トリノ。",
+      "en": "Turin."
+    },
+    {
+      "ja": "観察の資料『雄牛の出身地』を思い出そう。",
+      "en": "Remember the observation card “Where the bull comes from.”"
+    },
+    {
+      "ja": "雄牛はトリノの紋章。ミラノの床で、別の街の印の上に人が集まっている。",
+      "en": "The bull is the symbol of Turin. On a floor in Milan, people gather on the sign of another city."
+    },
+    {
+      "ja": "床がある都市はミラノ。描かれた雄牛が表す都市はトリノで、ヴェネツィアでもない。",
+      "en": "The floor is in Milan. The bull on it stands for Turin, not Venice."
     }
   ]
 }

@@ -49,7 +49,7 @@ INCLUDE modules.ink
 包みを大事そうに鞄にしまい、二人は門の方へ歩き出した。門の脇には、大きな土産物屋が口を開けている。
 -> END
 
-// ───── バトル（本筋）。battles/catalog.json の gt_jaipur_main_amber_fort_battle の storyId がこの knot を指す。1本の流れ（-> quiz(n) -> でクイズ）。
+// ───── バトル（本筋）。battles/catalog.json の gt_jaipur_main_amber_fort_battle の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
 // 【3】頭の札（結果を初めて記録したとき1回当たる）。足した札：細密画を受け取り、細密画（-900）と印刷の写し（-300）の代金を払う。金額は案
 === gt_jaipur_main_amber_fort_battle ===
 # scene: battle
@@ -94,7 +94,19 @@ INCLUDE modules.ink
 答えなくていい。顔に書いてある。……向こうの一枚を持ってこい。並べて見ろ。実物を見た人間にしか、描けないものがある
 # speaker: narrator
 {heroine_name}は印刷の一枚を買って戻り、二枚を並べた。まず目に入ったのは、王の宮殿へ入る、色鮮やかな門。その上に描かれた姿が、二枚で違っていた。
--> quiz(1) ->
+
+::: quiz gt_jaipur_amber_ganesh_gate
+difficulty: easy
+question: 一方の絵では、アンベール城のガネーシュ・ポールの上に孔雀が描かれています。もう一方の絵には、別の姿が描かれています。この門の上に実際に描かれているのはどれですか？
+answer: 王妃の部屋の象徴である、王家の孔雀。
+answer: 王を戦場へ運ぶ象。
+answer: 幸運のしるしである、ガネーシャ神。
+correct: 3
+hint: 門の名前を、もう一度読んでみよう。
+right: ガネーシュ・ポールは王たちの私的な宮殿への入口で、門の上には幸運の象徴としてガネーシャが描かれています。門の名前どおりです。
+wrong: 門の上に描かれているのはガネーシャです。ガネーシュ・ポール、つまりガネーシャの門。私的な宮殿へ入る門として、幸運を願う姿が描かれました。
+:::
+
 # background: gt_bg_jaipur_amber_fort
 { quiz_correct:
     # speaker: heroine
@@ -134,7 +146,19 @@ INCLUDE modules.ink
 # voice: gt_jaipur_main_amber_fort_battle_saleem_007
 # photo: gt_album_j012 # photo_caption: 鏡の間に、四日座った # photo_with: gt_saleem
 鏡の間に、四日座った。警備員に顔を覚えられた
--> quiz(2) ->
+
+::: quiz gt_jaipur_amber_mirror_hall
+difficulty: easy
+question: 写しの絵では、シーシュ・マハルの天井に金色の星が描かれています。実際にその壁と天井を覆っているのは何ですか？
+answer: 何千もの小さな鏡。
+answer: ペルシアから来た、本物の金の板。
+answer: 宮廷の天文学者たちが描いた、夜空の絵。
+correct: 1
+hint: 「シーシュ・マハル」の「シーシュ」は、ガラスや鏡を指す言葉。
+right: シーシュ・マハル（鏡の間）の壁と天井は、何千もの小さな鏡で飾られています。光が当たると、部屋中がきらめきます。
+wrong: 壁と天井を覆っているのは、何千もの小さな鏡です。金の板でも星の絵でもありません。
+:::
+
 # background: gt_bg_jaipur_amber_fort
 { quiz_correct:
     # speaker: heroine
@@ -164,7 +188,19 @@ INCLUDE modules.ink
 # speaker: enemy
 # voice: gt_jaipur_main_amber_fort_battle_saleem_010
 おれの絵には、説明は書かない。書くなら、正しいことを書く
--> quiz(3) ->
+
+::: quiz gt_jaipur_amber_who_built
+difficulty: medium
+question: 写しの説明文には「ジャイプールを築いた王が建てた」とあります。正確な説明文はどれですか？
+answer: 1727年、新しい町ジャイプールと同時に建てられた。
+answer: 1592年にラージャ・マーン・シング1世が建造を命じた。ジャイプールが築かれるずっと前のこと。
+answer: イギリスが、将校たちの夏の別邸として建てた。
+correct: 2
+hint: ジャイプールの町を築いたのはジャイ・シング2世。アンベールの城は、それよりずっと前からここにあった。
+right: アンベール城は1592年、マーン・シング1世の命で築かれました。ジャイ・シング2世が平地に新しい都ジャイプールを築くのは、百年以上あとのことです。
+wrong: 城を築かせたのはマーン・シング1世で、1592年のこと。ジャイプールの町ができるより、ずっと前です。写しの説明文は、二人の王を取り違えていました。
+:::
+
 # background: gt_bg_jaipur_amber_fort
 { quiz_correct:
     # speaker: heroine

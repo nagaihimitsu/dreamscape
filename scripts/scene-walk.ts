@@ -41,7 +41,7 @@ import type { DialogueObserver } from "./dialogue-expression-validation";
 // mini-game whose 「おまかせ」 outcome is a 「また今度」 choice (おまかせ then never finishes the scene).
 //
 // A battle (stage 5, `battle`): the walk answers its calls as the game does (modules.ink): each
-// `-> quiz(n) ->` right and wrong, each `-> reasoning ->` with every action (B: press, evidence success and failure; C:
+// `-> quiz(n) ->` (the n-th quiz block of the knot, read out by the build: scripts/quiz-blocks.ts) right and wrong, each `-> reasoning ->` with every action (B: press, evidence success and failure; C:
 // success and failure), and stops the build when a path calls quiz out of order or not 1..n once each (A16), meets the
 // reasoning stop elsewhere than after quiz(roundIndex) (battles/catalog.json), ends without it, or when a state is reached
 // from which the battle never ends (for example `-> stop` after the evidence's success too; decision 35). A path that comes
@@ -336,13 +336,13 @@ export function walkScene(walked: SceneWalkInput): number {
           ...(game.tag.art ? { art: { ...game.tag.art } } : {}), ...(game.tag.params ? { params: { ...game.tag.params } } : {}),
           ...(game.tag.retry ? { retry: true as const } : {}), ...(stage?.opposite ? { person: stage.opposite.figure } : {}), line: game.line });
       }
-      if (calls.some(Boolean) && choices.length !== 1) throw new Error(`A battle's call is offered with other choices in ${input.label}: write -> quiz(n) -> and -> reasoning -> on their own`);
+      if (calls.some(Boolean) && choices.length !== 1) throw new Error(`A battle's call is offered with other choices in ${input.label}: write a quiz block and -> reasoning -> on their own lines`);
       if (!choices.length) {
         if (path.thens > 1) throw new Error(`A path of ${input.label} meets ${path.thens} then: (at most one per path, the head's counted; A8)`);
         if (input.romanceChoices && path.romance !== input.romanceChoices.count)
           throw new Error(`Expected ${input.romanceChoices.count} romance choice moments in ${input.label}; a path meets ${path.romance}`);
         if (battle && path.quizzes !== battle.quizzes)
-          throw new Error(`A path of ${input.label} ends after ${path.quizzes ? `quiz(${path.quizzes})` : "no quiz"}: every path calls quiz 1..${battle.quizzes} once each, in order (its quiz has ${battle.quizzes} questions; A16)`);
+          throw new Error(`A path of ${input.label} ends after ${path.quizzes ? `quiz(${path.quizzes})` : "no quiz"}: every path asks the knot's quiz blocks 1..${battle.quizzes} once each, in order (A16)`);
         if (battle?.reasoning && !path.reasoned)
           throw new Error(`A path of ${input.label} ends without -> reasoning ->: a special battle stops there after quiz(${battle.reasoning.roundIndex}) on every path`);
         edge(from, "end");
@@ -372,7 +372,7 @@ export function walkScene(walked: SceneWalkInput): number {
         if (call === "quiz") {
           const arg = story.variablesState.$("call_arg");
           if (arg !== path.quizzes + 1)
-            throw new Error(`A path of ${input.label} calls quiz(${String(arg)}) where quiz(${path.quizzes + 1}) comes next: call quiz 1..${battle.quizzes} once each, in order (A16)`);
+            throw new Error(`A path of ${input.label} calls quiz(${String(arg)}) where quiz(${path.quizzes + 1}) comes next: ask the knot's quiz blocks 1..${battle.quizzes} once each, in order (A16)`);
           if (path.quizzes + 1 > battle.quizzes)
             throw new Error(`A path of ${input.label} calls quiz(${path.quizzes + 1}), but its quiz has ${battle.quizzes} questions (A16)`);
           if (battle.reasoning && path.quizzes === battle.reasoning.roundIndex && !path.reasoned)

@@ -45,7 +45,7 @@ INCLUDE modules.ink
 ……あの二人、何か揉めてる。秤と、瓶……？
 -> END
 
-// ───── バトル（本筋）。battles/catalog.json の gt_jaipur_main_city_palace_battle の storyId がこの knot を指す。1本の流れ（-> quiz(n) -> でクイズ）。
+// ───── バトル（本筋）。battles/catalog.json の gt_jaipur_main_city_palace_battle の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
 // 【3】頭の札（結果を初めて記録したとき1回当たる）。足した札：審判の報酬のライムの漬物を受け取る
 === gt_jaipur_main_city_palace_battle ===
 # scene: battle
@@ -100,7 +100,19 @@ INCLUDE modules.ink
 # speaker: enemy
 # voice: gt_jaipur_main_city_palace_battle_sushma_005
 この壺はね、昔の王様が外国へ持っていったのよ。中に何を入れていったと思う？
--> quiz(1) ->
+
+::: quiz gt_jaipur_palace_silver_water_jars
+difficulty: easy
+question: 母親が巨大な銀の壺を指さします。ジャイプールのマハラジャは、なぜこのような壺をイギリスへ持っていったのですか？
+answer: エドワード7世の戴冠式へ向かう旅のために、ガンジス川の水を運ぶため。
+answer: イギリス国王への結婚の贈り物にするため。
+answer: 宮殿へイギリスの紅茶を持ち帰るため。
+correct: 1
+hint: 信仰を守るため、王は旅の間、よその国の水を口にしたくなかった。
+right: マハーラージャ・マドー・シング2世は、英国王エドワード7世の戴冠式に向かう旅に、ガンジス川の水を満たした巨大な銀の壺を持っていきました。英国の水を使わずに済ませるためです。そのうち二つが今も宮殿に展示されています。
+wrong: 壺に入れて運んだのは、ガンジス川の水でした。戴冠式に招かれた王は、旅の間も信仰の決まりを守るため、自分の水を持っていったのです。
+:::
+
 # background: gt_bg_jaipur_city_palace
 { quiz_correct:
     # speaker: enemy
@@ -137,7 +149,19 @@ INCLUDE modules.ink
 # speaker: enemy
 # voice: gt_jaipur_main_city_palace_battle_sushma_009
 ほら、この門。何を表してるか、あんたは知ってる？　小さい頃に連れてきたのに、どうせ覚えてないでしょう
--> quiz(2) ->
+
+::: quiz gt_jaipur_palace_four_season_gates
+difficulty: medium
+question: シティ・パレスのある中庭には、装飾された四つの門があります。それらは何を表していますか？
+answer: それらを建てた王の、四人の妃。
+answer: 四つの季節。それぞれにヒンドゥーの神が結びついている。
+answer: ジャイプールと交易した四つの国。
+correct: 2
+hint: 孔雀の門、蓮の門、緑の門、薔薇の門。巡るものと言えば？
+right: プリタム・ニワス中庭の四つの門は、四つの季節を表し、それぞれヒンドゥーの神にささげられています。孔雀の門は秋、蓮の門は夏、緑の門は春、薔薇の門は冬です。
+wrong: 四つの門が表すのは四季です。孔雀は秋、蓮は夏、緑は春、薔薇は冬。それぞれに神が結び付けられています。
+:::
+
 # background: gt_bg_jaipur_city_palace
 { quiz_correct:
     # speaker: enemy
@@ -173,7 +197,19 @@ INCLUDE modules.ink
 # speaker: enemy
 # voice: gt_jaipur_main_city_palace_battle_sushma_012
 ……ねえ、上を見て。この宮殿の奥には、今も住んでる人がいるのよ。出ていかずに。知ってた？
--> quiz(3) ->
+
+::: quiz gt_jaipur_palace_still_home
+difficulty: medium
+question: シティ・パレスは、今では博物館でしかないのですか？
+answer: はい。1900年に、イギリスが宮殿全体を博物館にした。
+answer: はい。ジャイプールが築かれて以来、誰も住んでいない。
+answer: いいえ。一部は今も、現在の王家の住まいになっている。
+correct: 3
+hint: 宮殿の奥には、見学者の入れない階がある。
+right: 宮殿の一部、チャンドラ・マハルの一角は、今も王家の人々の住まいです。ほかの部分は博物館として公開されています。
+wrong: 博物館だけではありません。宮殿の一部は、今も現在の王家の住まいとして使われています。
+:::
+
 # background: gt_bg_jaipur_city_palace
 { quiz_correct:
     # speaker: heroine

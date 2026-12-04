@@ -11,6 +11,7 @@ import { contentSourcesFromTree, listFiles, loadContentSources, selectJourneys, 
 import { validateContent } from "../../scripts/content-validation";
 import { inspectJourneyReadiness, journeyReadinessInput } from "../../scripts/journey-readiness";
 import { readSampleJourney, sampleEntriesOf, withoutEntries, withoutOptionalParts } from "../../scripts/sample-journey";
+import { readQuizBlocks } from "../../scripts/quiz-blocks";
 
 // The sample journey (authoring/templates/sample_trip/) is the minimum example
 // of a journey folder. Its README lists the required files with the error each
@@ -103,14 +104,11 @@ describe("sample journey", () => {
   });
 
   it("spreads its correct answers over the options, also without the optional parts (journey:new copies them)", () => {
+    // The questions of the quiz blocks in the Ink files.
     const correctLetters = (files: ReadonlyMap<string, Buffer | null>) => [...files]
-      .filter(([file, bytes]) => file.endsWith(".data.json") && bytes)
-      .flatMap(([, bytes]) => ((JSON.parse(bytes!.toString("utf8")) as { quizzes?: { questions: { options: { id: string }[]; correctOptionId: string }[] }[] }).quizzes ?? [])
-        .flatMap((quiz) => quiz.questions))
-      .map((question) => {
-        expect(question.options.map((option) => option.id)).toEqual(["A", "B", "C"]);
-        return question.correctOptionId;
-      });
+      .filter(([file, bytes]) => file.endsWith(".ink") && bytes)
+      .flatMap(([file, bytes]) => readQuizBlocks(bytes!.toString("utf8"), file).blocks)
+      .map((block) => block.question.correctOptionId);
     for (const [label, files] of [["full", full], ["minimal", minimal]] as const) {
       const letters = correctLetters(files);
       for (const letter of ["A", "B", "C"]) {

@@ -48,7 +48,7 @@ INCLUDE modules.ink
     わたしは、渡してもいいと思ったけどな。……決めたなら、旅の終わりまでちゃんと持ってて
     -> END
 
-// ───── 都市フィナーレ。battles/catalog.json の milano_city_boss_01 の storyId がこの knot を指す。1本の流れ（-> quiz(n) -> でクイズ）。
+// ───── 都市フィナーレ。battles/catalog.json の milano_city_boss_01 の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
 === milano_city_boss_01 ===
 # scene: battle
 # background: milano_darsena_finale
@@ -68,7 +68,19 @@ INCLUDE modules.ink
 じゃあ、空腹の音は避けたほうが
 # speaker: enemy
 あれは朝の番組に取っといた
--> quiz(1) ->
+
+::: quiz milano_finale_q1
+difficulty: easy
+question: 夕方の散歩で人々が集まるようになる前、ダルセナは街に何を提供していましたか。
+answer: 屋外オペラ用の舞台。
+answer: 運河が合流する港。
+answer: 共同洗礼用の水盤。
+correct: 2
+hint: 今の岸辺で、昔なら何を待っただろう。
+right: 二つの運河が出合うダルセナは旧港。今は夕暮れに人が集う。
+wrong: 舞台や洗礼用水盤は、この水域本来の役割の説明ではない。 二つの運河が出合うダルセナは旧港。今は夕暮れに人が集う。
+:::
+
 # background: milano_darsena_finale
 { quiz_correct:
 # speaker: heroine
@@ -83,7 +95,19 @@ INCLUDE modules.ink
 水だけじゃ、ここが何に使われてきたかまでは録れんな
 # speaker: heroine
 広場だって地下に人がいた。最初の十秒、上ばっかり向いてましたね
--> quiz(2) ->
+
+::: quiz milano_finale_q2
+difficulty: medium
+question: 運河とドゥオモの建設現場を結んだ積み荷は何ですか。
+answer: 大聖堂のための大理石。
+answer: ガラスの通路の骨組み。
+answer: 劇場の桟敷の椅子。
+correct: 1
+hint: 水辺と広場を同じ一日の仕事として結んだ荷物。
+right: 大聖堂の建設用大理石はこの水路網を通って市中心部へ運ばれた。
+wrong: 鉄骨や劇場用の椅子を指す資料ではない。 大聖堂の建設用大理石はこの水路網を通って市中心部へ運ばれた。
+:::
+
 # background: milano_darsena_finale
 { quiz_correct:
 # speaker: heroine
@@ -98,7 +122,19 @@ INCLUDE modules.ink
 ない音をあるとは言えない。代わりに君がそう言えば、聴く人は想像できる
 # speaker: narrator
 差し出されたマイクを、彼女はまだ受け取らなかった。
--> quiz(3) ->
+
+::: quiz milano_finale_q3
+difficulty: easy
+question: 旧食堂に入る人数を制限するのはなぜですか。
+answer: 現在の修道士の食事の席を空けるため。
+answer: 絵の人物を通りから見えなくするため。
+answer: 傷みやすい壁画を守るため。
+correct: 3
+hint: 鑑賞したあとも、絵と同じ部屋に残るものを考えよう。
+right: 保存環境と鑑賞を両立するため、人数と滞在時間を制限する。
+wrong: 現役の食卓の席数や、通りからの視線が理由ではない。 保存環境と鑑賞を両立するため、人数と滞在時間を制限する。
+:::
+
 # background: milano_darsena_finale
 { quiz_correct:
 # speaker: heroine
@@ -113,7 +149,19 @@ INCLUDE modules.ink
 残しておくのと、聴かせるのって、別ですね
 # speaker: enemy
 放送屋としては残念だが、本人の持ち物だ
--> quiz(4) ->
+
+::: quiz milano_finale_q4
+difficulty: medium
+question: 初期のスカラ座の平土間をダンスの場にできたのはなぜですか。
+answer: 桟敷を舞台に降ろせたから。
+answer: 椅子を取り払えたから。
+answer: 楽団が建物の外で演奏したから。
+correct: 2
+hint: 立つ、座る、踊る。床の使い方が変わる。
+right: 平土間の可動席は舞踏会など、上演以外の用途に結びついていた。
+wrong: 桟敷の上下や屋外演奏による転用とは説明されない。 平土間の可動席は舞踏会など、上演以外の用途に結びついていた。
+:::
+
 # background: milano_darsena_finale
 { quiz_correct:
 # speaker: heroine
@@ -134,7 +182,19 @@ INCLUDE modules.ink
 椅子の話はいい。パンの話なら提供料を払ってほしい
 # speaker: narrator
 彼女が吹き出した。まだスイッチは入っていない。
--> quiz(5) ->
+
+::: quiz milano_finale_q5
+difficulty: easy
+question: 洗濯屋小路には今も、どんな仕事の跡が残っていますか。
+answer: 洗濯に使う石の洗い場。
+answer: 大理石を切る石の作業台。
+answer: 切符を売る石のカウンター。
+correct: 1
+hint: 荷を積む人と同じ水辺で、別の人は何をしていたのだろう。
+right: 洗濯を仕事にしていた人々の石の洗い場が残る。
+wrong: 石材加工台でも乗船券売り場でもない。 洗濯を仕事にしていた人々の石の洗い場が残る。
+:::
+
 # background: milano_darsena_finale
 { quiz_correct:
 # speaker: heroine

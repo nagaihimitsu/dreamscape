@@ -847,613 +847,176 @@
       }
     ]
   },
-  "quizzes": [
-    {
-      "schemaVersion": 1,
-      "id": "smp_mihon_finale_quiz",
-      "landmarkId": null,
-      "scope": "city_finale",
-      "cityId": "mihon",
-      "questions": [
-        {
-          "id": "smp_mihon_finale_q1",
-          "questionJa": "なぜ街は昔、時計を直さなかった？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "誰も塔に登れなかったから。"
-            },
-            {
-              "id": "B",
-              "textJa": "三時という時刻が約束になったから。"
-            },
-            {
-              "id": "C",
-              "textJa": "部品が古すぎたから。"
-            }
-          ],
-          "correctOptionId": "B",
-          "hintJa": "「三時に会おう」の意味を思い出す。",
-          "correctExplanationJa": "止まった三時が「来られるときに来て」という約束になった。",
-          "incorrectExplanationJa": "止まった三時が、街の人の約束の言葉になったから。",
-          "sources": [
-            {
-              "publisher": "Dreamscape 見本の旅（架空）",
-              "title": "見本の街の設定（架空）",
-              "url": "https://example.com/dreamscape-sample",
-              "checkedAt": "2026-11-06",
-              "claimType": "legend",
-              "claimJa": "見本用の架空の言い伝え：止まった三時は、街の人の約束になった。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "smp_mihon_finale_q2",
-          "questionJa": "旅人は時計を見て、よく何と思う？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "新しい。"
-            },
-            {
-              "id": "B",
-              "textJa": "進みすぎている。"
-            },
-            {
-              "id": "C",
-              "textJa": "壊れている。"
-            }
-          ],
-          "correctOptionId": "C",
-          "hintJa": "針はいつ見ても三時を指している。",
-          "correctExplanationJa": "旅人は、針が動かないので壊れていると思う。",
-          "incorrectExplanationJa": "針が動かないので、旅人はまず壊れていると思う。",
-          "sources": [
-            {
-              "publisher": "Dreamscape 見本の旅（架空）",
-              "title": "見本の街の設定（架空）",
-              "url": "https://example.com/dreamscape-sample",
-              "checkedAt": "2026-11-06",
-              "claimType": "legend",
-              "claimJa": "見本用の架空の言い伝え：旅人は、止まった時計を壊れていると思うことが多い。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "smp_mihon_finale_q3",
-          "questionJa": "広場のベンチが塔を向いているのはなぜ？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "待つ人が時計を見られるように。"
-            },
-            {
-              "id": "B",
-              "textJa": "日差しがまぶしくないように。"
-            },
-            {
-              "id": "C",
-              "textJa": "市場の場所を空けるために。"
-            }
-          ],
-          "correctOptionId": "A",
-          "hintJa": "広場は待ち合わせの場所。",
-          "correctExplanationJa": "待つ人が文字盤の三時を見られるように、ベンチは塔を向いている。",
-          "incorrectExplanationJa": "ベンチは、待っている人が文字盤を見られるように塔を向いている。",
-          "sources": [
-            {
-              "publisher": "Dreamscape 見本の旅（架空）",
-              "title": "見本の街の設定（架空）",
-              "url": "https://example.com/dreamscape-sample",
-              "checkedAt": "2026-11-06",
-              "claimType": "legend",
-              "claimJa": "見本用の架空の言い伝え：広場のベンチは、待つ人が文字盤を見られるように塔を向いている。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "smp_mihon_finale_q4",
-          "questionJa": "時計番はいつ鐘を手で鳴らす？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "毎朝六時。"
-            },
-            {
-              "id": "B",
-              "textJa": "町長に頼まれたとき。"
-            },
-            {
-              "id": "C",
-              "textJa": "誰かが街に戻ってきたとき。"
-            }
-          ],
-          "correctOptionId": "C",
-          "hintJa": "鐘は時刻の合図ではない。",
-          "correctExplanationJa": "街に戻ってきた人がいるときに鳴らす。",
-          "incorrectExplanationJa": "鐘は、街に戻ってきた人がいるときに手で鳴らす。",
-          "sources": [
-            {
-              "publisher": "Dreamscape 見本の旅（架空）",
-              "title": "見本の街の設定（架空）",
-              "url": "https://example.com/dreamscape-sample",
-              "checkedAt": "2026-11-06",
-              "claimType": "legend",
-              "claimJa": "見本用の架空の言い伝え：時計番は、街に戻ってきた人がいるときに鐘を手で鳴らす。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "smp_mihon_finale_q5",
-          "questionJa": "この街らしく友達を誘うには？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "「正午に会おう」と言う。"
-            },
-            {
-              "id": "B",
-              "textJa": "「三時に会おう」と言う。"
-            },
-            {
-              "id": "C",
-              "textJa": "「五時ちょうどに来て」と言う。"
-            }
-          ],
-          "correctOptionId": "B",
-          "hintJa": "この街の誘いの言葉は、時計と関係がある。",
-          "correctExplanationJa": "「三時に会おう」が、この街の誘いの言葉。",
-          "incorrectExplanationJa": "この街では「三時に会おう」と誘う。来られるときに来て、という意味。",
-          "sources": [
-            {
-              "publisher": "Dreamscape 見本の旅（架空）",
-              "title": "見本の街の設定（架空）",
-              "url": "https://example.com/dreamscape-sample",
-              "checkedAt": "2026-11-06",
-              "claimType": "legend",
-              "claimJa": "見本用の架空の言い伝え：この街では「三時に会おう」と言って人を誘う。"
-            }
-          ],
-          "difficulty": "easy"
-        }
-      ]
-    },
-    {
-      "schemaVersion": 1,
-      "id": "smp_mihon_main_clock_tower_quiz",
-      "landmarkId": "mihon_clock_tower",
-      "questions": [
-        {
-          "id": "smp_mihon_clock_tower_q1",
-          "questionJa": "時計はずっと前に壊れた。街はどうした？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "新しい塔を建てた。"
-            },
-            {
-              "id": "B",
-              "textJa": "時計を市場へ移した。"
-            },
-            {
-              "id": "C",
-              "textJa": "三時のままにしておいた。"
-            }
-          ],
-          "correctOptionId": "C",
-          "hintJa": "塔の針は今も止まったまま。",
-          "hintHeroineJa": "ねえ、塔の針を見て。三時のまま、今も動いてないよ。",
-          "correctExplanationJa": "街の人は時計を直さず、三時のまま残した。",
-          "incorrectExplanationJa": "街の人は時計を直さず、三時のまま残した。新しい塔は建てていない。",
-          "revealRegion": {
-            "x": 0.41,
-            "y": 0.23,
-            "width": 0.18,
-            "height": 0.26
-          },
-          "revealCaptionJa": "見本の時計塔の針は、今も三時を指したまま（架空の見本）。",
-          "sources": [
-            {
-              "publisher": "Dreamscape 見本の旅（架空）",
-              "title": "見本の街の設定（架空）",
-              "url": "https://example.com/dreamscape-sample",
-              "checkedAt": "2026-11-06",
-              "claimType": "legend",
-              "claimJa": "見本用の架空の言い伝え：時計が止まったとき、街の人は直さずに三時のまま残した。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "smp_mihon_clock_tower_q2",
-          "questionJa": "この街で「三時に会おう」はどういう意味？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "ちょうど三時に来て。"
-            },
-            {
-              "id": "B",
-              "textJa": "来られるときに来て。"
-            },
-            {
-              "id": "C",
-              "textJa": "今日は来ないで。"
-            }
-          ],
-          "correctOptionId": "B",
-          "hintJa": "止まった時計は、いつ見ても三時を指している。",
-          "correctExplanationJa": "いつ見ても三時なので、「来られるときに来て」という誘いの言葉になった。",
-          "heroineCorrectJa": "止まった時計のおかげで、約束がやさしくなったんだね。",
-          "incorrectExplanationJa": "時計がいつも三時なので、時刻の約束ではなく「来られるときに来て」という意味になった。",
-          "sources": [
-            {
-              "publisher": "Dreamscape 見本の旅（架空）",
-              "title": "見本の街の設定（架空）",
-              "url": "https://example.com/dreamscape-sample",
-              "checkedAt": "2026-11-06",
-              "claimType": "legend",
-              "claimJa": "見本用の架空の言い伝え：「三時に会おう」は「来られるときに来て」という意味で使われる。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "smp_mihon_clock_tower_q3",
-          "questionJa": "時計番は今も手で鐘を鳴らす。いつ？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "誰かが街に戻ってきたとき。"
-            },
-            {
-              "id": "B",
-              "textJa": "一時間ごと。"
-            },
-            {
-              "id": "C",
-              "textJa": "夜だけ。"
-            }
-          ],
-          "correctOptionId": "A",
-          "hintJa": "時計が止まっているので、時刻の合図ではない。",
-          "correctExplanationJa": "鐘は、街に戻ってきた人がいるときに鳴らす。",
-          "incorrectExplanationJa": "鐘は時刻の合図ではなく、街に戻ってきた人がいるときに手で鳴らす。",
-          "sources": [
-            {
-              "publisher": "Dreamscape 見本の旅（架空）",
-              "title": "見本の街の設定（架空）",
-              "url": "https://example.com/dreamscape-sample",
-              "checkedAt": "2026-11-06",
-              "claimType": "legend",
-              "claimJa": "見本用の架空の言い伝え：時計番は、街に戻ってきた人がいるときに鐘を手で鳴らす。"
-            }
-          ],
-          "difficulty": "easy"
-        }
-      ]
-    },
-    {
-      "schemaVersion": 1,
-      "id": "smp_mihon_special_b_coach_quiz",
-      "landmarkId": "mihon_coach_stop",
-      "questions": [
-        {
-          "id": "smp_mihon_coach_b_q1",
-          "questionJa": "この街の乗合馬車は、どこに止まる？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "時計塔の下。"
-            },
-            {
-              "id": "B",
-              "textJa": "朝市。"
-            },
-            {
-              "id": "C",
-              "textJa": "図書室の前。"
-            }
-          ],
-          "correctOptionId": "A",
-          "hintJa": "停留所の上を見上げる。",
-          "correctExplanationJa": "乗合馬車は、時計塔の下の停留所に止まる。",
-          "incorrectExplanationJa": "朝市や図書室ではない。停留所は時計塔の下にある。",
-          "sources": [
-            {
-              "publisher": "Dreamscape 見本の旅（架空）",
-              "title": "見本の街の設定（架空）",
-              "url": "https://example.com/dreamscape-sample",
-              "checkedAt": "2026-11-18",
-              "claimType": "legend",
-              "claimJa": "見本用の架空の言い伝え：見本の街の乗合馬車は、時計塔の下の停留所に止まる。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "smp_mihon_coach_b_q2",
-          "questionJa": "御者に出発を知らせるのは何？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "時計の針。"
-            },
-            {
-              "id": "B",
-              "textJa": "夕方の鐘。"
-            },
-            {
-              "id": "C",
-              "textJa": "町長の笛。"
-            }
-          ],
-          "correctOptionId": "B",
-          "hintJa": "塔の時計は止まっている。",
-          "correctExplanationJa": "御者は夕方の鐘を合図に馬車を出す。",
-          "incorrectExplanationJa": "塔の時計の針は三時で止まっていて、合図にならない。馬車は夕方の鐘で出る。",
-          "sources": [
-            {
-              "publisher": "Dreamscape 見本の旅（架空）",
-              "title": "見本の街の設定（架空）",
-              "url": "https://example.com/dreamscape-sample",
-              "checkedAt": "2026-11-18",
-              "claimType": "legend",
-              "claimJa": "見本用の架空の言い伝え：見本の街の乗合馬車は、塔の時計ではなく夕方の鐘を合図に出る。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "smp_mihon_coach_b_q3",
-          "questionJa": "切符売りは、なぜ馬車がもう出たと言った？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "時刻表をなくした。"
-            },
-            {
-              "id": "B",
-              "textJa": "馬が疲れていた。"
-            },
-            {
-              "id": "C",
-              "textJa": "わたしたちにもう一晩泊まってほしかった。"
-            }
-          ],
-          "correctOptionId": "C",
-          "hintJa": "ヨナが最後に話したことを思い出す。",
-          "correctExplanationJa": "ヨナは、三時の街をもう一晩見てほしくて、馬車はもう出たと言った。",
-          "incorrectExplanationJa": "時刻表をなくしたのでも、馬が疲れたのでもない。ヨナは、もう一晩泊まってほしかった。",
-          "sources": [
-            {
-              "publisher": "Dreamscape 見本の旅（架空）",
-              "title": "見本の街の設定（架空）",
-              "url": "https://example.com/dreamscape-sample",
-              "checkedAt": "2026-11-18",
-              "claimType": "legend",
-              "claimJa": "見本用の架空の筋書き：停留所の切符売りは、旅人にもう一晩泊まってほしくて、馬車はもう出たと言った。"
-            }
-          ],
-          "difficulty": "easy"
-        }
-      ]
-    },
-    {
-      "schemaVersion": 1,
-      "id": "smp_mihon_special_b_market_quiz",
-      "landmarkId": "mihon_market",
-      "questions": [
-        {
-          "id": "smp_mihon_market_b_q1",
-          "questionJa": "朝市はどうやって始まる？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "塔の鐘が鳴る。"
-            },
-            {
-              "id": "B",
-              "textJa": "店主たちが手をたたく。"
-            },
-            {
-              "id": "C",
-              "textJa": "ラジオが時刻を知らせる。"
-            }
-          ],
-          "correctOptionId": "B",
-          "hintJa": "塔の鐘は時刻を知らせない。",
-          "correctExplanationJa": "店主たちが手をたたいた合図で、朝市は一斉に始まる。",
-          "incorrectExplanationJa": "塔の鐘は時刻の合図ではない。朝市は店主たちが手をたたいて始める。",
-          "sources": [
-            {
-              "publisher": "Dreamscape 見本の旅（架空）",
-              "title": "見本の街の設定（架空）",
-              "url": "https://example.com/dreamscape-sample",
-              "checkedAt": "2026-11-06",
-              "claimType": "legend",
-              "claimJa": "見本用の架空の言い伝え：朝市は、店主たちが手をたたいた合図で一斉に始まる。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "smp_mihon_market_b_q2",
-          "questionJa": "パン屋はパンの焼き時間をどう計る？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "塔の時計で。"
-            },
-            {
-              "id": "B",
-              "textJa": "隣の人に聞いて。"
-            },
-            {
-              "id": "C",
-              "textJa": "砂時計で。"
-            }
-          ],
-          "correctOptionId": "C",
-          "hintJa": "塔の時計は止まっている。",
-          "correctExplanationJa": "パン屋は砂時計で焼き時間を計っている。",
-          "incorrectExplanationJa": "塔の時計は止まっているので使えない。パン屋は砂時計で計る。",
-          "sources": [
-            {
-              "publisher": "Dreamscape 見本の旅（架空）",
-              "title": "見本の街の設定（架空）",
-              "url": "https://example.com/dreamscape-sample",
-              "checkedAt": "2026-11-06",
-              "claimType": "legend",
-              "claimJa": "見本用の架空の言い伝え：パン屋は焼き時間を砂時計で計る。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "smp_mihon_market_b_q3",
-          "questionJa": "では、この街の人は時間を守る？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "守る。それぞれのやり方で。"
-            },
-            {
-              "id": "B",
-              "textJa": "守らない。誰も。"
-            },
-            {
-              "id": "C",
-              "textJa": "町長だけが守る。"
-            }
-          ],
-          "correctOptionId": "A",
-          "hintJa": "朝市の合図とパンの焼き時間を思い出す。",
-          "correctExplanationJa": "手の合図や砂時計など、それぞれのやり方で時間を守っている。",
-          "incorrectExplanationJa": "誰も守らないわけではない。朝市の合図や砂時計のように、それぞれのやり方で守っている。",
-          "sources": [
-            {
-              "publisher": "Dreamscape 見本の旅（架空）",
-              "title": "見本の街の設定（架空）",
-              "url": "https://example.com/dreamscape-sample",
-              "checkedAt": "2026-11-06",
-              "claimType": "legend",
-              "claimJa": "見本用の架空の言い伝え：街の人は塔の時計の代わりに、手の合図や砂時計で時間を計る。"
-            }
-          ],
-          "difficulty": "easy"
-        }
-      ]
-    },
-    {
-      "schemaVersion": 1,
-      "id": "smp_mihon_special_c_library_quiz",
-      "landmarkId": "mihon_library",
-      "questions": [
-        {
-          "id": "smp_mihon_library_c_q1",
-          "questionJa": "町の日誌に何度も書かれているのは？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "時計の修理。"
-            },
-            {
-              "id": "B",
-              "textJa": "町長の訪問。"
-            },
-            {
-              "id": "C",
-              "textJa": "鐘の修理。"
-            }
-          ],
-          "correctOptionId": "C",
-          "hintJa": "時計を直した記録は見つからない。",
-          "correctExplanationJa": "日誌には鐘の修理が何度も書かれている。",
-          "incorrectExplanationJa": "時計を直した記録はない。何度も書かれているのは鐘の修理。",
-          "sources": [
-            {
-              "publisher": "Dreamscape 見本の旅（架空）",
-              "title": "見本の街の設定（架空）",
-              "url": "https://example.com/dreamscape-sample",
-              "checkedAt": "2026-11-06",
-              "claimType": "legend",
-              "claimJa": "見本用の架空の言い伝え：町の日誌には、鐘の修理が何度も書かれている。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "smp_mihon_library_c_q2",
-          "questionJa": "古い招待状には何と書いてある？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "三時に、広場で。"
-            },
-            {
-              "id": "B",
-              "textJa": "正午に、駅で。"
-            },
-            {
-              "id": "C",
-              "textJa": "いつでも、家で。"
-            }
-          ],
-          "correctOptionId": "A",
-          "hintJa": "この街の誘いの言葉を思い出す。",
-          "correctExplanationJa": "招待状には『三時に広場で』と書いてある。",
-          "incorrectExplanationJa": "古い招待状には『三時に広場で』と書いてある。",
-          "sources": [
-            {
-              "publisher": "Dreamscape 見本の旅（架空）",
-              "title": "見本の街の設定（架空）",
-              "url": "https://example.com/dreamscape-sample",
-              "checkedAt": "2026-11-06",
-              "claimType": "legend",
-              "claimJa": "見本用の架空の言い伝え：古い招待状には『三時に広場で』と書かれている。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "smp_mihon_library_c_q3",
-          "questionJa": "日誌と招待状を合わせると、何が分かる？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "時計は直すには高すぎた。"
-            },
-            {
-              "id": "B",
-              "textJa": "街はわざと時計を三時のままにしておいた。"
-            },
-            {
-              "id": "C",
-              "textJa": "誰も時計に気づかなかった。"
-            }
-          ],
-          "correctOptionId": "B",
-          "hintJa": "鐘は直していたのに、時計は直していない。",
-          "correctExplanationJa": "鐘は直したのに時計は直さず、止まった三時を誘いに使った。わざと残したと考えられる。",
-          "incorrectExplanationJa": "鐘を直せたのに時計の修理はなく、三時の招待状が残る。わざと止めたままにしたと考えられる。",
-          "sources": [
-            {
-              "publisher": "Dreamscape 見本の旅（架空）",
-              "title": "見本の街の設定（架空）",
-              "url": "https://example.com/dreamscape-sample",
-              "checkedAt": "2026-11-06",
-              "claimType": "legend",
-              "claimJa": "見本用の架空の言い伝え：鐘を直した記録と三時の招待状から、街はわざと時計を止めたままにしたと考えられる。"
-            }
-          ],
-          "difficulty": "medium"
-        }
-      ]
-    }
-  ]
+  "sources": {
+    "smp_mihon_finale_q1": [
+      {
+        "publisher": "Dreamscape 見本の旅（架空）",
+        "title": "見本の街の設定（架空）",
+        "url": "https://example.com/dreamscape-sample",
+        "checkedAt": "2026-11-06",
+        "claimType": "legend",
+        "claimJa": "見本用の架空の言い伝え：止まった三時は、街の人の約束になった。"
+      }
+    ],
+    "smp_mihon_finale_q2": [
+      {
+        "publisher": "Dreamscape 見本の旅（架空）",
+        "title": "見本の街の設定（架空）",
+        "url": "https://example.com/dreamscape-sample",
+        "checkedAt": "2026-11-06",
+        "claimType": "legend",
+        "claimJa": "見本用の架空の言い伝え：旅人は、止まった時計を壊れていると思うことが多い。"
+      }
+    ],
+    "smp_mihon_finale_q3": [
+      {
+        "publisher": "Dreamscape 見本の旅（架空）",
+        "title": "見本の街の設定（架空）",
+        "url": "https://example.com/dreamscape-sample",
+        "checkedAt": "2026-11-06",
+        "claimType": "legend",
+        "claimJa": "見本用の架空の言い伝え：広場のベンチは、待つ人が文字盤を見られるように塔を向いている。"
+      }
+    ],
+    "smp_mihon_finale_q4": [
+      {
+        "publisher": "Dreamscape 見本の旅（架空）",
+        "title": "見本の街の設定（架空）",
+        "url": "https://example.com/dreamscape-sample",
+        "checkedAt": "2026-11-06",
+        "claimType": "legend",
+        "claimJa": "見本用の架空の言い伝え：時計番は、街に戻ってきた人がいるときに鐘を手で鳴らす。"
+      }
+    ],
+    "smp_mihon_finale_q5": [
+      {
+        "publisher": "Dreamscape 見本の旅（架空）",
+        "title": "見本の街の設定（架空）",
+        "url": "https://example.com/dreamscape-sample",
+        "checkedAt": "2026-11-06",
+        "claimType": "legend",
+        "claimJa": "見本用の架空の言い伝え：この街では「三時に会おう」と言って人を誘う。"
+      }
+    ],
+    "smp_mihon_clock_tower_q1": [
+      {
+        "publisher": "Dreamscape 見本の旅（架空）",
+        "title": "見本の街の設定（架空）",
+        "url": "https://example.com/dreamscape-sample",
+        "checkedAt": "2026-11-06",
+        "claimType": "legend",
+        "claimJa": "見本用の架空の言い伝え：時計が止まったとき、街の人は直さずに三時のまま残した。"
+      }
+    ],
+    "smp_mihon_clock_tower_q2": [
+      {
+        "publisher": "Dreamscape 見本の旅（架空）",
+        "title": "見本の街の設定（架空）",
+        "url": "https://example.com/dreamscape-sample",
+        "checkedAt": "2026-11-06",
+        "claimType": "legend",
+        "claimJa": "見本用の架空の言い伝え：「三時に会おう」は「来られるときに来て」という意味で使われる。"
+      }
+    ],
+    "smp_mihon_clock_tower_q3": [
+      {
+        "publisher": "Dreamscape 見本の旅（架空）",
+        "title": "見本の街の設定（架空）",
+        "url": "https://example.com/dreamscape-sample",
+        "checkedAt": "2026-11-06",
+        "claimType": "legend",
+        "claimJa": "見本用の架空の言い伝え：時計番は、街に戻ってきた人がいるときに鐘を手で鳴らす。"
+      }
+    ],
+    "smp_mihon_coach_b_q1": [
+      {
+        "publisher": "Dreamscape 見本の旅（架空）",
+        "title": "見本の街の設定（架空）",
+        "url": "https://example.com/dreamscape-sample",
+        "checkedAt": "2026-11-18",
+        "claimType": "legend",
+        "claimJa": "見本用の架空の言い伝え：見本の街の乗合馬車は、時計塔の下の停留所に止まる。"
+      }
+    ],
+    "smp_mihon_coach_b_q2": [
+      {
+        "publisher": "Dreamscape 見本の旅（架空）",
+        "title": "見本の街の設定（架空）",
+        "url": "https://example.com/dreamscape-sample",
+        "checkedAt": "2026-11-18",
+        "claimType": "legend",
+        "claimJa": "見本用の架空の言い伝え：見本の街の乗合馬車は、塔の時計ではなく夕方の鐘を合図に出る。"
+      }
+    ],
+    "smp_mihon_coach_b_q3": [
+      {
+        "publisher": "Dreamscape 見本の旅（架空）",
+        "title": "見本の街の設定（架空）",
+        "url": "https://example.com/dreamscape-sample",
+        "checkedAt": "2026-11-18",
+        "claimType": "legend",
+        "claimJa": "見本用の架空の筋書き：停留所の切符売りは、旅人にもう一晩泊まってほしくて、馬車はもう出たと言った。"
+      }
+    ],
+    "smp_mihon_market_b_q1": [
+      {
+        "publisher": "Dreamscape 見本の旅（架空）",
+        "title": "見本の街の設定（架空）",
+        "url": "https://example.com/dreamscape-sample",
+        "checkedAt": "2026-11-06",
+        "claimType": "legend",
+        "claimJa": "見本用の架空の言い伝え：朝市は、店主たちが手をたたいた合図で一斉に始まる。"
+      }
+    ],
+    "smp_mihon_market_b_q2": [
+      {
+        "publisher": "Dreamscape 見本の旅（架空）",
+        "title": "見本の街の設定（架空）",
+        "url": "https://example.com/dreamscape-sample",
+        "checkedAt": "2026-11-06",
+        "claimType": "legend",
+        "claimJa": "見本用の架空の言い伝え：パン屋は焼き時間を砂時計で計る。"
+      }
+    ],
+    "smp_mihon_market_b_q3": [
+      {
+        "publisher": "Dreamscape 見本の旅（架空）",
+        "title": "見本の街の設定（架空）",
+        "url": "https://example.com/dreamscape-sample",
+        "checkedAt": "2026-11-06",
+        "claimType": "legend",
+        "claimJa": "見本用の架空の言い伝え：街の人は塔の時計の代わりに、手の合図や砂時計で時間を計る。"
+      }
+    ],
+    "smp_mihon_library_c_q1": [
+      {
+        "publisher": "Dreamscape 見本の旅（架空）",
+        "title": "見本の街の設定（架空）",
+        "url": "https://example.com/dreamscape-sample",
+        "checkedAt": "2026-11-06",
+        "claimType": "legend",
+        "claimJa": "見本用の架空の言い伝え：町の日誌には、鐘の修理が何度も書かれている。"
+      }
+    ],
+    "smp_mihon_library_c_q2": [
+      {
+        "publisher": "Dreamscape 見本の旅（架空）",
+        "title": "見本の街の設定（架空）",
+        "url": "https://example.com/dreamscape-sample",
+        "checkedAt": "2026-11-06",
+        "claimType": "legend",
+        "claimJa": "見本用の架空の言い伝え：古い招待状には『三時に広場で』と書かれている。"
+      }
+    ],
+    "smp_mihon_library_c_q3": [
+      {
+        "publisher": "Dreamscape 見本の旅（架空）",
+        "title": "見本の街の設定（架空）",
+        "url": "https://example.com/dreamscape-sample",
+        "checkedAt": "2026-11-06",
+        "claimType": "legend",
+        "claimJa": "見本用の架空の言い伝え：鐘を直した記録と三時の招待状から、街はわざと時計を止めたままにしたと考えられる。"
+      }
+    ]
+  }
 }

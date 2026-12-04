@@ -20,7 +20,7 @@ INCLUDE modules.ink
 二人はこちらを見ず、そのまま絵画館へ入った。
 -> END
 
-// ───── 特殊戦C（証拠連結）。battles/catalog.json の milano_brera_c01 の storyId がこの knot を指す。1本の流れ（-> quiz(n) -> でクイズ）。主張は手伝いの knot milano_brera_c01_claim（knot の名前＋_claim）。
+// ───── 特殊戦C（証拠連結）。battles/catalog.json の milano_brera_c01 の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。主張は手伝いの knot milano_brera_c01_claim（knot の名前＋_claim）。
 === milano_brera_c01 ===
 # scene: battle
 # background: milano_brera_date
@@ -41,7 +41,19 @@ INCLUDE modules.ink
 時間がない。最後列の客が何を拾うか、絵に聞きに来たの
 # speaker: narrator
 姉は《接吻》の前を離れ、マンテーニャの絵のほうへ歩いた。弟も布を抱えてついていく。
--> quiz(1) ->
+
+::: quiz milano_brera_c_q1
+difficulty: easy
+question: マンテーニャの《死せるキリスト》で、見る人を近くへ引き込む表現は何ですか。
+answer: 遠くまで続く長い行列。
+answer: 身体の長さに沿って見通す極端な構図。
+answer: 嘆く人々の隣に描かれた鑑賞者の肖像。
+correct: 2
+hint: 身体と鑑賞者の立つ場所の関係を考えよう。
+right: 館は極端な短縮法が見る人を場面の中心へ引き込むと解説する。
+wrong: 奥へ続く行列でも、鑑賞者を画中に描き込む手法でもない。 館は極端な短縮法が見る人を場面の中心へ引き込むと解説する。
+:::
+
 # background: milano_brera_date
 { quiz_correct:
 # speaker: enemy
@@ -58,7 +70,19 @@ INCLUDE modules.ink
 舞台なら、見る向きは選べますね
 # speaker: narrator
 弟は布を胸に当てたまま《接吻》へ戻った。
--> quiz(2) ->
+
+::: quiz milano_brera_c_q2
+difficulty: medium
+question: 1859年のブレラの展覧会は何を祝うものでしたか。
+answer: 中世ミラノの王家の結婚。
+answer: オペラシーズンの開幕。
+answer: イタリア統一をめぐる闘いの進展。
+correct: 3
+hint: 画中の衣装が属する時代と、絵を見た人々の時代は違う。
+right: 独立戦争と統一運動の進展を祝う展覧会に《接吻》が出品された。
+wrong: 中世風の衣装は王家の結婚の証拠ではなく、この展覧会もオペラ行事ではない。 独立戦争と統一運動の進展を祝う展覧会に《接吻》が出品された。
+:::
+
 # background: milano_brera_date
 { quiz_correct:
 # speaker: enemy
@@ -88,7 +112,19 @@ INCLUDE modules.ink
 二国の旗を思わせる衣装と、統一をめぐる闘いを祝った展覧会
 # speaker: heroine
 組み合わせれば、抱き合う二人を見ながら当時の国のことも考えられます
--> quiz(3) ->
+
+::: quiz milano_brera_c_q3
+difficulty: easy
+question: 《接吻》の衣装と最初の公開時の事情を結び付けると、どんな読みができますか。
+answer: 二人の恋に愛国的な意味も重なっている。
+answer: 二人はオペラ衣装を着た歌手である。
+answer: 恋人たちは一つの軍隊の制服を示している。
+correct: 1
+hint: 画面の色と、それを見た人の時代を重ねよう。
+right: 館の解説では衣装にイタリアとフランスの旗の色が重なり、当時の人は恋とともに愛国的な意味も受け取った。
+wrong: 衣装を役者の配役や単一の軍の制服と断定する根拠は二資料にない。 館の解説では衣装にイタリアとフランスの旗の色が重なり、当時の人は恋とともに愛国的な意味も受け取った。
+:::
+
 # background: milano_brera_date
 { quiz_correct:
 # speaker: enemy

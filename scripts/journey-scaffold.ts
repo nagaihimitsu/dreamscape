@@ -135,7 +135,7 @@ export function buildJourneyFragments(input: JourneyScaffoldInput, rawNarrative:
       battles.push(battleSchema.parse({ id: item.battleId, titleJa: script.titleJa, descriptionJa: script.descriptionJa,
         landmarkId: place.id, enemyNameJa: script.enemyNameJa, enemyTitleJa: script.enemyTitleJa,
         enemyDescriptionJa: script.enemyDescriptionJa, storyId: item.battleStoryId, quizId: item.quizId,
-        // The battle's Ink calls -> quiz(1) -> … -> quiz(3) -> itself (stage 5).
+        // The battle's Ink asks its quiz in its quiz blocks (`::: quiz <question ID>`; docs/16 stage 4b-2).
         backgroundId: place.backgroundId, portrait: "abstract" }));
     }
     for (const item of plan.dates) {

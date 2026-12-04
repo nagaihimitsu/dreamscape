@@ -64,22 +64,21 @@ async function addSecondCity() {
   battles.battles.push(...copied.map((battle: any) => ({ ...battle, id: prefix(battle.id), quizId: prefix(battle.quizId), storyId: `battles/${prefix(battle.id)}`,
     ...(battle.cityId ? { cityId: second.id } : {}), landmarkId: battle.landmarkId && prefix(battle.landmarkId) })));
   await setCatalog("battles/catalog.json", battles);
-  // A place file's knot is one battle's scene: each copy gets a one-scene file with the same lines (stories/battles/, readable until stage 4c).
+  // A place file's knot is one battle's scene: each copy gets a one-scene file with the same lines (stories/battles/, readable
+  // until stage 4c), its quiz blocks' questions renamed; their sources go to the copied city's data file under the new IDs.
   await mkdir(path.join(root, mi, "stories/battles"), { recursive: true });
+  const milanSources = await citySection("milano", "sources");
+  const sources: Record<string, unknown> = {};
   for (const battle of copied) {
     const { storyId, path: knot } = splitStoryAddress(battle.storyId);
     const source = await readFile(path.join(root, storySourceFile(storyId)), "utf8");
-    await writeFile(path.join(root, mi, "stories/battles", `${prefix(battle.id)}.ink`), `INCLUDE modules.ink\n${oneSceneBody(placeKnot(source, knot!).text)}`);
+    const body = oneSceneBody(placeKnot(source, knot!).text).replace(/^(\s*::: quiz )(\S+)$/gmu, (_, open: string, id: string) => {
+      sources[prefix(id)] = milanSources[id];
+      return `${open}${prefix(id)}`;
+    });
+    await writeFile(path.join(root, mi, "stories/battles", `${prefix(battle.id)}.ink`), `INCLUDE modules.ink\n${body}`);
   }
-
-  const quizzes = [];
-  for (const name of ["milano_main_duomo_quiz", "milano_finale_quiz"]) {
-    const quiz = (await citySection("milano", "quizzes")).find((item: { id: string }) => item.id === name);
-    const copy = { ...quiz, id: prefix(quiz.id), ...(quiz.cityId ? { cityId: second.id } : {}),
-      landmarkId: quiz.landmarkId && prefix(quiz.landmarkId), questions: quiz.questions.map((question: any) => ({ ...question, id: prefix(question.id) })) };
-    quizzes.push(copy);
-  }
-  await setCitySection(second.id, "quizzes", quizzes);
+  await setCitySection(second.id, "sources", sources);
 
   const tourism = await catalog("tourism/catalog.json");
   const landmark = tourism.landmarks.find((item: any) => item.id === "duomo_milano");

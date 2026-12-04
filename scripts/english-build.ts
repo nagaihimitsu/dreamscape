@@ -14,6 +14,7 @@ import {
 import { compileInk } from "./ink-validation";
 import { MODULES_FILE, MODULES_INK } from "./modules-ink";
 import { placeFingerprint } from "./scene-table";
+import { quizBlockTexts } from "./quiz-blocks";
 
 // content:build's step of the English version (scripts/english.ts): for every journey whose manifest sets `english`, its
 // stories compiled with their English, the scenes' fingerprints of those stories, and one table of English (by the
@@ -76,8 +77,13 @@ export function englishUnitFiles(sources: ContentSources, layer: ContentSources[
   // The SNS's posts: read by content:build into the SNS data, so their English joins the table.
   for (const posts of (sources.postFiles ?? []).filter((item) => item.layer === layer.id))
     found.push({ kind: "posts", source: `stories/posts/${posts.cityId}.json`, file: displayPath(sources.root, posts.file), ...inkUnits(posts.source) });
-  for (const story of sources.storyFiles.filter((item) => item.layer === layer.id))
-    found.push({ kind: "story", storyId: story.id, source: `stories/${story.id}.json`, file: displayPath(sources.root, story.file), ...inkUnits(story.source) });
+  // A story: its lines, and its tags' and quiz blocks' texts (read into data: scripts/quiz-blocks.ts).
+  for (const story of sources.storyFiles.filter((item) => item.layer === layer.id)) {
+    const units = inkUnits(story.source);
+    const quizTexts = story.quizBlocks.flatMap((block) => quizBlockTexts(block.question));
+    found.push({ kind: "story", storyId: story.id, source: `stories/${story.id}.json`, file: displayPath(sources.root, story.file),
+      lines: units.lines, tags: [...units.tags, ...quizTexts] });
+  }
   return found.sort((left, right) => left.source.localeCompare(right.source));
 }
 

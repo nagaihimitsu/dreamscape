@@ -50,7 +50,7 @@ INCLUDE modules.ink
 庭の隅のニームの木の下で、白髪の女性が一人、布の手提げを膝に置いて座っていた。その目が、こちらを向いた気がした。
 -> END
 
-// ───── バトル（本筋）。battles/catalog.json の gt_agra_main_itimad_tomb_battle の storyId がこの knot を指す。1本の流れ（-> quiz(n) -> でクイズ）。
+// ───── バトル（本筋）。battles/catalog.json の gt_agra_main_itimad_tomb_battle の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_agra_main_itimad_tomb_battle ===
 # scene: battle
 # background: gt_bg_agra_itimad_tomb
@@ -103,7 +103,19 @@ INCLUDE modules.ink
 署名の前に読む人は、珍しいわね。……どうぞ。三つ、主張を書いてあります
 # speaker: narrator
 一つ目の主張。この墓は、タージ・マハルの赤ちゃんではない。先に建てられたのは、こちらである。
--> quiz(1) ->
+
+::: quiz gt_agra_itimad_before_taj
+difficulty: easy
+question: 請願書には「この墓はタージの赤ちゃんではない。こちらが先にできた」とあります。それは本当ですか？
+answer: いいえ。タージが完成したあとに、小さな写しとして建てられた。
+answer: はい。タージ・マハルの工事が始まるおよそ4年前に完成していた。
+answer: 両方とも同じ年に建てられたので、誰にも分からない。
+correct: 2
+hint: この廟は1622年から1628年にかけて建てられた。タージ・マハルの着工は、そのあと。
+right: イティマード・ウッダウラ廟は1622〜28年に建てられ、タージ・マハルの着工の約四年前に完成しました。「タージの赤ちゃん」どころか、先輩にあたります。
+wrong: この廟は1622〜28年の建造で、タージ・マハルの工事が始まる約四年前に完成していました。小さな写しではなく、先に建った墓廟です。
+:::
+
 # background: gt_bg_agra_itimad_tomb
 { quiz_correct:
     # speaker: enemy
@@ -133,7 +145,19 @@ INCLUDE modules.ink
 偉くなった人、よ。最初から偉かったわけじゃない。そこが大事なの
 # speaker: narrator
 ヴィムラーは墓廟を見上げた。授業中、一番聞いてほしいところで声を落とす先生のように。
--> quiz(2) ->
+
+::: quiz gt_agra_itimad_who_lies_here
+difficulty: medium
+question: ここに妻とともに葬られている、イティマード・ウッダウラとは誰ですか？
+answer: ムガルの宮廷に来て、政権の最高位まで昇りつめたペルシアの貴族。
+answer: のちにタージ・マハルを設計した建築家。
+answer: 結婚によって王家の一員となった、ジャイプールのラージプートの王子。
+correct: 1
+hint: 「イティマード・ウッダウラ」は名前ではなく称号。遠い国から来た男に与えられた。
+right: 眠っているのはミールザー・ギヤース・ベグ。ホラーサーン出身のペルシア人貴族で、アクバルの時代にムガル宮廷へ来て、政権の頂点まで上りました。娘が皇妃ヌール・ジャハーンです。
+wrong: ここに眠るのは、ペルシアから来て宮廷の頂点まで上ったギヤース・ベグです。イティマード・ウッダウラは彼の称号で、娘のヌール・ジャハーンが両親のためにこの廟を建てました。
+:::
+
 # background: gt_bg_agra_itimad_tomb
 { quiz_correct:
     # speaker: enemy
@@ -166,7 +190,19 @@ INCLUDE modules.ink
 # speaker: enemy
 # voice: gt_agra_main_itimad_tomb_battle_vimla_013
 どうしたの。三つとも事実よ。署名して
--> quiz(3) ->
+
+::: quiz gt_agra_itimad_unsupported_claim
+difficulty: hard
+question: 請願書の主張のうち、歴史の裏付けがないものはどれですか？
+answer: 白い大理石で覆われた、最初のムガルの墓廟である。
+answer: その石の象嵌は、タージ・マハルの象嵌細工よりも先に作られた。
+answer: ヌール・ジャハーンは、タージ・マハルの設計もした。
+correct: 3
+hint: 三つのうち二つは、この廟そのものについての話。一つだけ、別の建物の話を盛っている。
+right: 白大理石で覆われた最初のムガルの墓であることと、象嵌がタージの先駆けであることは資料で裏付けられます。一方、ヌール・ジャハーンがタージ・マハルを設計したという記録はありません。
+wrong: 裏付けがないのは「ヌール・ジャハーンがタージ・マハルも設計した」という主張です。白大理石と象嵌の二点は、この廟の確かな特徴です。
+:::
+
 # background: gt_bg_agra_itimad_tomb
 { quiz_correct:
     # speaker: heroine

@@ -16,7 +16,7 @@ INCLUDE modules.ink
 座らせてもらえない椅子。劇場の外にもあるんですね
 -> END
 
-// ───── 特殊戦B（矛盾追及）。battles/catalog.json の milano_la_scala_b01 の storyId がこの knot を指す。1本の流れ（-> quiz(n) -> でクイズ）。主張・追及は手伝いの knot milano_la_scala_b01_claim、milano_la_scala_b01_press（knot の名前＋_claim・_press）。
+// ───── 特殊戦B（矛盾追及）。battles/catalog.json の milano_la_scala_b01 の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。主張・追及は手伝いの knot milano_la_scala_b01_claim、milano_la_scala_b01_press（knot の名前＋_claim・_press）。
 === milano_la_scala_b01 ===
 # scene: battle
 # background: milano_la_scala_date
@@ -29,7 +29,19 @@ INCLUDE modules.ink
 # speaker: enemy
 # reaction: heroine,worried
 高くなる。……そしたら、捨てない口実ができる。持って帰るのに、口実ひとつ要る家なの
--> quiz(1) ->
+
+::: quiz milano_la_scala_b_q1
+difficulty: easy
+question: 初期のスカラ座で、家族は所有する桟敷席をどう扱えましたか。
+answer: 好みに合わせて飾る。
+answer: 公演ごとに指揮者を選ぶ。
+answer: 楽屋口を使える人を決める。
+correct: 1
+hint: 客席の一角が家の部屋に近かった時代の話。
+right: 桟敷を所有する家族は内装を自分好みにでき、貸したり譲ったりもできた。
+wrong: 内装の自由から公演の指揮者や楽屋の管理権は導けない。 桟敷を所有する家族は内装を自分好みにでき、貸したり譲ったりもできた。
+:::
+
 # background: milano_la_scala_date
 { quiz_correct:
 # speaker: enemy
@@ -65,7 +77,19 @@ INCLUDE modules.ink
 平土間では椅子を借りて座った、しかも動かせた。買い手の理由は崩れます
 # speaker: heroine
 ただ、この一脚がそこから来た証明はまだありません
--> quiz(2) ->
+
+::: quiz milano_la_scala_b_q2
+difficulty: medium
+question: 平土間の席はいつも固定されていた、という主張を疑わせる記録はどれですか。
+answer: 家族が各自の桟敷を飾った。
+answer: 客が平土間で動かせる椅子を借りた。
+answer: 電灯が客席全体を照らした。
+correct: 2
+hint: 主張と同じ場所・同じ物について述べる証拠を探そう。
+right: 初期の平土間の椅子は可動式で、座る客が借りた。これだけで「いつも固定」は崩れる。
+wrong: 桟敷の所有と客席の照明はどちらも史実だが、平土間の椅子を動かせたかは示さない。 初期の平土間の椅子は可動式で、座る客が借りた。これだけで「いつも固定」は崩れる。
+:::
+
 # background: milano_la_scala_date
 { quiz_correct:
 # speaker: enemy
@@ -81,7 +105,19 @@ INCLUDE modules.ink
 わたし、そこの証人にはなれません
 # speaker: narrator
 アダの手から、椅子を拭いていた布が落ちた。{heroine_name}が拾って、椅子の上に置いた。
--> quiz(3) ->
+
+::: quiz milano_la_scala_b_q3
+difficulty: easy
+question: 劇場が本格的に再開する前、人々は廃墟で何をしましたか。
+answer: 桟敷を競売にかけた。
+answer: 稽古用の第二舞台を建てた。
+answer: 普通の椅子を客席にして演奏会を開いた。
+correct: 3
+hint: 音楽を再開するのに何が必要だったのか。
+right: 戦災後、正式再開に先立つ演奏では、観客が普通の椅子に座った。再開記念公演と区別しよう。
+wrong: 桟敷の競売や別の稽古場の建設は、この演奏に関する記述ではない。 戦災後、正式再開に先立つ演奏では、観客が普通の椅子に座った。再開記念公演と区別しよう。
+:::
+
 # background: milano_la_scala_date
 { quiz_correct:
 # speaker: enemy

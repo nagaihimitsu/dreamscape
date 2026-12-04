@@ -1582,6 +1582,90 @@
     {
       "ja": "発車のベル、流れていく赤いシャツ",
       "en": "The departure bell, red shirts drifting past"
+    },
+    {
+      "ja": "青年は、駅の中の観光客向けの切符売り場は工事で閉まっていて、臨時の窓口が道の向かいにあると言います。彼の話は、どれも一つの行動を指しています。それは何ですか。",
+      "en": "The young man says the tourist ticket office in the station is closed for repairs. He says there is another office across the road. Everything he says leads to one action. What is it?"
+    },
+    {
+      "ja": "駅の中へ入って、掲示板を確かめる。",
+      "en": "Going into the station to look at the board."
+    },
+    {
+      "ja": "彼と一緒に、駅から離れて歩いていく。",
+      "en": "Walking away from the station with him."
+    },
+    {
+      "ja": "鉄道の電話相談に、列車のことを聞く。",
+      "en": "Calling the railway helpline about the train."
+    },
+    {
+      "ja": "青年の話に出てきた場所を、順に思い出してみよう。",
+      "en": "Let's remember, one by one, the places the young man talked about."
+    },
+    {
+      "ja": "駅の中の窓口は工事中、臨時の窓口は道の向かい、歩いて五分。青年の話は、どれも「駅を離れて、彼について行く」に行き着く。",
+      "en": "The office inside the station is under repair. The temporary office is across the road, five minutes' walk. Everything the young man says leads to one thing: \"leave the station and follow him.\""
+    },
+    {
+      "ja": "掲示板を見に行くことも、鉄道の電話相談に聞くことも、青年は勧めていない。 駅の中の窓口は工事中、臨時の窓口は道の向かい、歩いて五分。青年の話は、どれも「駅を離れて、彼について行く」に行き着く。",
+      "en": "The young man does not tell you to go and look at the board or to call the railway helpline. The office inside the station is under repair. The temporary office is across the road, five minutes' walk. Everything he says leads to one thing: \"leave the station and follow him.\""
+    },
+    {
+      "ja": "ドゥベイさんは三十年、駅の案内放送をしていました。彼によると、駅は列車の運休をどうやって乗客に知らせますか。",
+      "en": "For thirty years, Dubey made the announcements at the station. He tells you how a station tells passengers about a cancelled train. How does it do it?"
+    },
+    {
+      "ja": "職員が駅の外で待ち、乗客一人ずつに知らせる。",
+      "en": "Workers wait outside the station and tell each passenger."
+    },
+    {
+      "ja": "道の向かいの旅行の事務所が、運休の列車の一覧を持っている。",
+      "en": "A travel office across the road has a list of cancelled trains."
+    },
+    {
+      "ja": "放送をして、列車の案内板の表示を更新する。",
+      "en": "It makes announcements and changes the train information boards."
+    },
+    {
+      "ja": "手がかり帳の「元・案内放送係の話」を、もう一度読んでみよう。",
+      "en": "Read \"The former announcer's story\" in the clue book again."
+    },
+    {
+      "ja": "ドゥベイさんは、運休も遅れも、駅の構内放送と駅の掲示板で知らせると話していた。報道によれば、鉄道委員会は2024年、駅の旅客案内の表示板を全国列車照会システム（NTES）とつなぎ、正しい列車情報を出すよう各管区に指示している。ニューデリー駅の待合区画にも、構内放送の設備と電子の列車案内板がある（2026年、鉄道相の答弁）。",
+      "en": "Dubey said that cancelled or late trains are announced over the station speakers and on the station boards. According to news reports, in 2024 the Railway Board told its zones to connect the station's passenger information displays to the National Train Enquiry System (NTES) and show correct train information. The waiting area at New Delhi Railway Station also has public address equipment and electronic train information boards (the railway minister's answer, 2026)."
+    },
+    {
+      "ja": "ドゥベイさんは、駅の外で呼び止めて運休を告げる者は、自分の知るかぎり駅の者ではないと話していた。道の向かいの事務所も、話には出てこない。 ドゥベイさんは、運休も遅れも、駅の構内放送と駅の掲示板で知らせると話していた。報道によれば、鉄道委員会は2024年、駅の旅客案内の表示板を全国列車照会システム（NTES）とつなぎ、正しい列車情報を出すよう各管区に指示している。ニューデリー駅の待合区画にも、構内放送の設備と電子の列車案内板がある（2026年、鉄道相の答弁）。",
+      "en": "Dubey said that, as far as he knew, anyone who stops you outside the station and says a train is cancelled does not work for the station. He also never mentioned an office across the road. Dubey said that cancelled or late trains are announced over the station speakers and on the station boards. According to news reports, in 2024 the Railway Board told its zones to connect the station's passenger information displays to the National Train Enquiry System (NTES) and show correct train information. The waiting area at New Delhi Railway Station also has public address equipment and electronic train information boards (the railway minister's answer, 2026)."
+    },
+    {
+      "ja": "青年は、道の向かいの臨時窓口へ行かないとお金は戻らないと言います。e切符を持っていて、列車が本当に運休になったら、運賃はどうなりますか。",
+      "en": "The young man says you will not get your money back if you do not go to his office across the road. If your train is really cancelled and you have an e-ticket, what happens to your money?"
+    },
+    {
+      "ja": "鉄道が運賃を自動で払い戻す。",
+      "en": "The railway gives you the money back. You do not have to do anything."
+    },
+    {
+      "ja": "今日のうちに振り替えないと、運賃はなくなる。",
+      "en": "You lose the money if you do not book again today."
+    },
+    {
+      "ja": "道の向かいの事務所だけが、運賃を返せる。",
+      "en": "Only an office across the road can give the money back."
+    },
+    {
+      "ja": "切符を売ったのは鉄道。運休を決めるのも鉄道。",
+      "en": "The railway sold the ticket. The railway also decides when a train is cancelled."
+    },
+    {
+      "ja": "インド鉄道の払い戻しの決まりでは、列車が運休になると、e切符の運賃は自動で払い戻される（2015年7月から）。払い戻しの申し込み（TDR）もいらない。本当の運休でも、道の向かいの事務所へ行く理由はない。旅行ガイドには、駅前で「窓口は閉まった」「道の向かいに移った」と言って、駅の中の外国人向け窓口へ行かせない手口が書かれている。",
+      "en": "Under Indian Railways' refund rules, when a train is cancelled, the fare of an e-ticket is refunded automatically (since July 2015). You do not even need to file a refund request (TDR). Even if the train is really cancelled, there is no reason to go to an office across the road. Travel guides describe a trick: in front of the station, people say \"the office is closed\" or \"it has moved across the road\" so that you do not go to the foreigners' office inside the station."
+    },
+    {
+      "ja": "運休のe切符は鉄道が自動で払い戻すので、今日のうちに振り替える必要も、駅の外の事務所へ行く必要もない。 インド鉄道の払い戻しの決まりでは、列車が運休になると、e切符の運賃は自動で払い戻される（2015年7月から）。払い戻しの申し込み（TDR）もいらない。本当の運休でも、道の向かいの事務所へ行く理由はない。旅行ガイドには、駅前で「窓口は閉まった」「道の向かいに移った」と言って、駅の中の外国人向け窓口へ行かせない手口が書かれている。",
+      "en": "The railway refunds the fare of a cancelled e-ticket automatically, so you do not need to rebook today or go to an office outside the station. Under Indian Railways' refund rules, when a train is cancelled, the fare of an e-ticket is refunded automatically (since July 2015). You do not even need to file a refund request (TDR). Even if the train is really cancelled, there is no reason to go to an office across the road. Travel guides describe a trick: in front of the station, people say \"the office is closed\" or \"it has moved across the road\" so that you do not go to the foreigners' office inside the station."
     }
   ]
 }

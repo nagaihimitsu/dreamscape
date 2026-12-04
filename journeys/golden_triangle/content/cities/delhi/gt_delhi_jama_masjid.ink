@@ -55,7 +55,7 @@ INCLUDE modules.ink
 ちょっとだけ寄ってもいい？　ごはんの代わりに、匂いだけでも
 -> END
 
-// ───── バトル（本筋）。battles/catalog.json の gt_delhi_main_jama_masjid_battle の storyId がこの knot を指す。1本の流れ（-> quiz(n) -> でクイズ）。
+// ───── バトル（本筋）。battles/catalog.json の gt_delhi_main_jama_masjid_battle の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
 // 【3】頭の札（結果を初めて記録したとき1回当たる）。足した札：香油（雨の匂いの小瓶）を受け取り、代金を払う。金額は案
 === gt_delhi_main_jama_masjid_battle ===
 # scene: battle
@@ -122,7 +122,19 @@ INCLUDE modules.ink
 また爺さんの作り話だ
 # speaker: narrator
 ゾヘブが笑う。ハミードは笑わず、こちらの答えを待っていた。
--> quiz(1) ->
+
+::: quiz gt_delhi_jama_world_view_name
+difficulty: easy
+question: 年老いた香料売りは、このモスクがマスジド・イ・ジャハーン・ヌマーと名付けられたと言います。その名前はどういう意味ですか？
+answer: 月の川のほとりに建てられたモスク。
+answer: 遠い国から来た旅人のためだけに造られたモスク。
+answer: 世界を見渡すモスク。
+correct: 3
+hint: モスクは町の小高い丘の上に建てられた。階段を上りきったら、何が見える？
+right: シャー・ジャハーンは、城から少し離れた小高い丘にこのモスクを建てました。名前は「世界を見渡すモスク」という意味です。
+wrong: マスジド・イ・ジャハーン・ヌマーは「世界を見渡すモスク」という意味です。小高い丘の上に建てられ、今も長い階段が通りから続いています。
+:::
+
 # background: gt_bg_delhi_jama_masjid
 { quiz_correct:
     # speaker: narrator
@@ -174,7 +186,19 @@ INCLUDE modules.ink
 # speaker: enemy
 # voice: gt_delhi_main_jama_masjid_battle_hamid_011
 千八百五十七年の後、あのモスクに何が起きたか。知ってるか
--> quiz(2) ->
+
+::: quiz gt_delhi_jama_after_1857
+difficulty: medium
+question: 1857年の反乱のあと、ジャーマー・マスジドはどうなりましたか？
+answer: イギリス軍が占拠し、5年にわたる請願の末にようやく返還された。
+answer: 裕福な商人に売られ、屋根付きの市場に変えられた。
+answer: 解体され、町の外の別の丘に建て直された。
+correct: 1
+hint: 反乱の後、英国軍は礼拝を禁じ、取り壊す案まで出た。それでも、モスクは今ここにある。
+right: 1857年の後、英国軍がモスクを占拠し、礼拝を止めさせました。取り壊しや教会への転用まで議論されましたが、ムスリム住民の度重なる請願の末、1862年11月に返還されました。
+wrong: 売却も移築もされていません。英国軍に占拠されて礼拝が止められ、五年後の1862年、住民の請願が実って返還されました。
+:::
+
 # background: gt_bg_delhi_jama_masjid
 { quiz_correct:
     # speaker: enemy
@@ -224,7 +248,19 @@ INCLUDE modules.ink
 # speaker: enemy
 # voice: gt_delhi_main_jama_masjid_battle_hamid_014
 断食月の夕方にはな、通り中がモスクからの合図を待っていた。親父はその直前に、礼拝へ向かう男たちにアタルを売った
--> quiz(3) ->
+
+::: quiz gt_delhi_jama_ramzan_signal
+difficulty: medium
+question: ラマザーンの間、モスクの楼閣の一つから何が告げられますか？
+answer: 路地で毎年開かれる香水コンテストの優勝者。
+answer: その日の断食を終える時刻。
+answer: 近くで開店を許された新しい店の名前。
+correct: 2
+hint: 断食月の夕方、通り中が、モスクからの合図を待っている。
+right: 断食月ラマザーンの間、モスクの楼閣の一つから、その日の断食を終える時刻が告げられます。通りの人々は、その合図を待って食事を始めます。
+wrong: 告げられるのは、その日の断食を終える時刻です。断食月の夕方、通りは食事の支度をして合図を待ちます。
+:::
+
 # background: gt_bg_delhi_jama_masjid
 { quiz_correct:
     # speaker: enemy

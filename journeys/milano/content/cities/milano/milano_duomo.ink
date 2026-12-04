@@ -25,7 +25,7 @@ INCLUDE modules.ink
 すぐそばで、もっと大きな布を頭からかぶっている人がいた。
 -> END
 
-// ───── バトル（本筋）。battles/catalog.json の milano_duomo_01 の storyId がこの knot を指す。1本の流れ（-> quiz(n) -> でクイズ）。
+// ───── バトル（本筋）。battles/catalog.json の milano_duomo_01 の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
 === milano_duomo_01 ===
 # scene: battle
 # background: milano_duomo
@@ -49,7 +49,19 @@ INCLUDE modules.ink
 彼女は、地下へ下りる見学の入口を指さした。
 # speaker: heroine
 わたし、あそこも見てきます。広場って、上だけじゃなさそう
--> quiz(1) ->
+
+::: quiz milano_duomo_q1
+difficulty: easy
+question: 以前この場所にあった礼拝施設は、なぜ埋められましたか。
+answer: 冬の洪水から守るため。
+answer: 新しい大聖堂の場所を確保するため。
+answer: 週に一度の市場を開く広場を造るため。
+correct: 2
+hint: 今見えている建物と、見えない遺跡との順序を考えよう。
+right: 広場の地下の洗礼堂は、新しい大聖堂を建てるために取り壊され、埋められた。
+wrong: 治水も定期市も、施設が挙げる解体の目的とは異なる。 広場の地下の洗礼堂は、新しい大聖堂を建てるために取り壊され、埋められた。
+:::
+
 # background: milano_duomo
 { quiz_correct:
 # speaker: heroine
@@ -66,7 +78,19 @@ INCLUDE modules.ink
 わたしの分だけなら。後ろの人の分は、その人に聞いて
 # speaker: narrator
 二人は見学の入口から、地下へ下りた。
--> quiz(2) ->
+
+::: quiz milano_duomo_q2
+difficulty: medium
+question: 広場の下に残る水盤では、かつて何が行われましたか。
+answer: 人々が洗礼を受けた。
+answer: 訪れた人が衣服を洗った。
+answer: 建設職人が石のひびを調べた。
+correct: 1
+hint: 水の形より、建物を訪れた人の用事に注目。
+right: サン・ジョヴァンニ・アッレ・フォンティは洗礼堂。アンブロジウスがアウグスティヌスに洗礼を授けた場所でもある。
+wrong: 洗濯場でも石材の試験設備でもなく、中央に洗礼用の水盤が残る。 サン・ジョヴァンニ・アッレ・フォンティは洗礼堂。アンブロジウスがアウグスティヌスに洗礼を授けた場所でもある。
+:::
+
 # background: milano_duomo
 { quiz_correct:
 # speaker: heroine
@@ -83,7 +107,19 @@ INCLUDE modules.ink
 両方上げる値段は、もらってない
 # speaker: heroine
 誰の足音か分からなくなっても、誰かがここに来たことは残りますね
--> quiz(3) ->
+
+::: quiz milano_duomo_q3
+difficulty: easy
+question: 現在、寄付者がドゥオモの歴史に名前を残せる方法はどれですか。
+answer: 新しい入口に名を付ける。
+answer: 屋根のタイルに署名する。
+answer: 寄付者名簿に名前を載せる。
+correct: 3
+hint: 残るのは、建物に刻んだ文字とは限らない。
+right: 寄付者は希望すれば、紙とオンラインの名簿に名前を載せられる。
+wrong: 入口の命名と屋根への署名は、公式が案内するこの登録方法には含まれない。 寄付者は希望すれば、紙とオンラインの名簿に名前を載せられる。
+:::
+
 # background: milano_duomo
 { quiz_correct:
 # speaker: heroine

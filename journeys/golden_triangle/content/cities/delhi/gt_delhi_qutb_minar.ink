@@ -52,7 +52,7 @@ INCLUDE modules.ink
 ……あの人、柵の高さ、測ってない？
 -> END
 
-// ───── バトル（本筋）。battles/catalog.json の gt_delhi_main_qutb_minar_battle の storyId がこの knot を指す。1本の流れ（-> quiz(n) -> でクイズ）。
+// ───── バトル（本筋）。battles/catalog.json の gt_delhi_main_qutb_minar_battle の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_delhi_main_qutb_minar_battle ===
 # scene: battle
 # background: gt_bg_delhi_qutb_minar
@@ -104,7 +104,19 @@ INCLUDE modules.ink
 理由？　知ってますよ。貧乏人の願いがかなうと困る人がいるんでしょう
 # speaker: narrator
 冗談の形をしていたが、目は笑っていなかった。
--> quiz(1) ->
+
+::: quiz gt_delhi_qutb_iron_pillar_fence
+difficulty: easy
+question: ある男性が鉄柱を抱きしめたがっていますが、柵が行く手をふさいでいます。なぜ柱の根元の周りに柵が設けられたのですか？
+answer: 柱が少しずつ沈んでいて、誰も近くに立てないから。
+answer: 以前は柱に触れていた、非常に多くの見物客から守るため。
+answer: 柱が今では個人の収集家のものだから。
+correct: 2
+hint: 背中をつけて両腕を回すと願いがかなう、と言われていた。何千人、何万人が同じことをしたら？
+right: 柱に背をつけて腕を回せると幸運が訪れる、という習わしがありました。訪れる人があまりに多いため、根元を守る柵が設けられています。
+wrong: 沈んでいるわけでも、誰かの持ち物になったわけでもありません。抱きつく習わしで大勢が触れたため、根元を守る柵が作られました。
+:::
+
 # background: gt_bg_delhi_qutb_minar
 { quiz_correct:
     # speaker: narrator
@@ -134,7 +146,19 @@ INCLUDE modules.ink
 # speaker: narrator
 # photo: gt_album_d019 # photo_caption: ボールペンの先がこちらを向く # photo_with: gt_delhi_qutb_man
 ボールペンの先が、こちらに向いた。教室で何百回も繰り返した角度だった。
--> quiz(2) ->
+
+::: quiz gt_delhi_qutb_iron_pillar_rust
+difficulty: medium
+question: 理科の教師が、鉄柱がおよそ1600年も錆びに耐えてきたのはなぜかと尋ねます。最も適切な答えはどれですか？
+answer: 造られて以来、作業員が毎年特別な油を塗ってきたから。
+answer: 1900年ごろに古い柱と取り替えられた、現代の金属でできているから。
+answer: 鉄に含まれるリンの働きもあって、表面に薄い保護膜ができるから。
+correct: 3
+hint: 誰かが毎年手入れしているのでも、すり替えたのでもない。鉄そのものに秘密がある。
+right: 研究によれば、鉄に含まれるリンが、表面に錆の進行を妨げる薄い膜ができるのを助けています。魔法ではなく、作り方と材料の話です。
+wrong: 毎年の塗装でも、近代の金属への交換でもありません。鉄に含まれるリンの働きで、表面に保護膜ができると考えられています。
+:::
+
 # background: gt_bg_delhi_qutb_minar
 { quiz_correct:
     # speaker: enemy
@@ -170,7 +194,19 @@ INCLUDE modules.ink
 # speaker: narrator
 # photo: gt_album_d020 # photo_caption: 案内板の小さな文字を指でたどる
 {heroine_name}は案内板の前へ回り込んだ。小さな文字を、指でたどる。この柱が、どこから来たのか。
--> quiz(3) ->
+
+::: quiz gt_delhi_qutb_iron_pillar_journey
+difficulty: medium
+question: 鉄柱についての研究によると、この柱は最初どこに立っていましたか？
+answer: デリーに移される前、遠く離れた中部インドに。
+answer: 今立っているのと同じ、デリーのこの場所に。
+answer: インドが独立するまで、ロンドンの博物館に。
+correct: 1
+hint: 柱の古い碑文には、もとは別の丘の上にあったことが書かれている。
+right: 柱は約1600年前、中部インドで造られ建てられたと研究者は考えています。のちに数百キロ離れたデリーへ運ばれ、今の場所に立てられました。
+wrong: 最初からここにあったわけではありません。研究では、中部インドのウダヤギリ付近に建てられ、のちにデリーへ移されたとされています。
+:::
+
 # background: gt_bg_delhi_qutb_minar
 { quiz_correct:
     # speaker: heroine

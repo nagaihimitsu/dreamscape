@@ -48,7 +48,7 @@ INCLUDE modules.ink
 ……でも、ちょっとだけ想像しちゃった。廟の中も見に行こう。水路沿いに歩いたら、正面から見えるはず
 -> END
 
-// ───── バトル（本筋）。battles/catalog.json の gt_delhi_main_humayun_tomb_battle の storyId がこの knot を指す。1本の流れ（-> quiz(n) -> でクイズ）。
+// ───── バトル（本筋）。battles/catalog.json の gt_delhi_main_humayun_tomb_battle の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_delhi_main_humayun_tomb_battle ===
 # scene: battle
 # background: gt_bg_delhi_humayun_tomb
@@ -109,7 +109,19 @@ INCLUDE modules.ink
 # speaker: enemy
 # voice: gt_delhi_main_humayun_tomb_battle_suresh_004
 案内してもらったんなら、答えられるな？　ここに眠る皇帝は、どうやって死んだ
--> quiz(1) ->
+
+::: quiz gt_delhi_humayun_library_stairs
+difficulty: easy
+question: 叔父が「外国の友人たち」を試します。フマユーン帝はどのように亡くなりましたか？
+answer: 書庫の急な階段から転落した。
+answer: アーグラの婚礼の宴で毒を盛られた。
+answer: 象に乗って川を渡る途中で溺れ死んだ。
+correct: 1
+hint: 本の好きな皇帝だった。礼拝を呼びかける声を聞いて、急いで振り向いた場所は？
+right: 1556年、フマユーンは書庫として使っていた建物の急な階段で、礼拝の呼びかけを聞いた拍子に足を滑らせ、数日後に亡くなりました。
+wrong: 毒殺でも溺死でもありません。書庫の急な階段から転げ落ちたのが死因とされています。礼拝の呼びかけを聞いた直後のことでした。
+:::
+
 # background: gt_bg_delhi_humayun_tomb
 { quiz_correct:
     # speaker: enemy
@@ -150,7 +162,19 @@ INCLUDE modules.ink
 # speaker: enemy
 # voice: gt_delhi_main_humayun_tomb_battle_suresh_008
 お前には聞いていない。お客さんに聞いている
--> quiz(2) ->
+
+::: quiz gt_delhi_humayun_first_tomb
+difficulty: medium
+question: 「入ってきて最初に見える墓。あれは誰の墓だ？」正しい答えはどれですか？
+answer: 1800年代にイギリスがアーグラからここへ移した墓。
+answer: シェール・シャー・スーリの宮廷に仕えた貴族、イーサー・ハーンの墓。フマユーン廟より前に建てられた。
+answer: フマユーンの宮廷料理人の墓。息子のアクバルが建てた。
+correct: 2
+hint: 入口で出迎えるのは、フマユーン廟より古い墓。その主は、別の王の宮廷にいた人物だった。
+right: 入口近くのイーサー・ハーンの墓は、碑文から1547〜48年の建造と分かり、フマユーン廟より古い建物です。イーサー・ハーンは、シェール・シャー・スーリーの宮廷の有力者でした。
+wrong: 最初に出会う墓は、シェール・シャー・スーリーの宮廷にいたイーサー・ハーンのものです。碑文によれば1547〜48年の建造で、フマユーン廟より古い建物です。
+:::
+
 # background: gt_bg_delhi_humayun_tomb
 { quiz_correct:
     # speaker: enemy
@@ -186,7 +210,19 @@ INCLUDE modules.ink
 # speaker: enemy
 # voice: gt_delhi_main_humayun_tomb_battle_suresh_012
 最後の項目だ。千八百五十七年の九月、この廟で何があった
--> quiz(3) ->
+
+::: quiz gt_delhi_humayun_1857_arrest
+difficulty: medium
+question: 最後の質問です。1857年9月、フマユーン廟で何が起きましたか？
+answer: イギリス側が、その庭で王族の結婚式を挙げた。
+answer: 廟が初めて修理のために閉鎖された。
+answer: 最後のムガル皇帝が、そこでイギリス側に捕らえられた。
+correct: 3
+hint: 大反乱が鎮圧されたあと、最後の皇帝は先祖の眠る場所へ逃れた。
+right: 1857年9月19日、最後のムガル皇帝バハードゥル・シャー・ザファルは、先祖フマユーンの廟に身を寄せていたところを英国側に捕らえられました。
+wrong: 1857年9月、最後のムガル皇帝バハードゥル・シャー・ザファルが、この廟で英国側に捕らえられました。先祖の眠る場所に逃れていたのです。
+:::
+
 # background: gt_bg_delhi_humayun_tomb
 { quiz_correct:
     # speaker: enemy

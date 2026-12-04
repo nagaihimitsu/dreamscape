@@ -57,7 +57,7 @@ INCLUDE modules.ink
 ……見るだけ。見るだけです。まだ何も買ってません
 -> END
 
-// ───── バトル（本筋）。battles/catalog.json の gt_delhi_main_red_fort_battle の storyId がこの knot を指す。1本の流れ（-> quiz(n) -> でクイズ）。
+// ───── バトル（本筋）。battles/catalog.json の gt_delhi_main_red_fort_battle の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_delhi_main_red_fort_battle ===
 # scene: battle
 # background: gt_bg_delhi_red_fort
@@ -118,7 +118,19 @@ INCLUDE modules.ink
 # speaker: narrator
 # term: gt_term_diwan_i_khas
 アンジャリが胸を張り、宮殿の奥、白い大理石の広間を指さした。外国人がどれくらい知っているか、試す顔だった。
--> quiz(1) ->
+
+::: quiz gt_delhi_red_fort_paradise_line
+difficulty: easy
+question: 生徒の一人が内謁の間を指さします。その中に刻まれている有名な言葉はどれですか？
+answer: 世界は橋である。渡りなさい、だがその上に家を建ててはならない。
+answer: 地上に楽園があるならば、それはここだ、ここだ、ここだ。
+answer: 真理のみが勝つ。訪れる者はみな、それを忘れてはならない。
+correct: 2
+hint: 皇帝が限られた客と会った、いちばん美しい広間。そこを見た人が思わず口にしそうな言葉は？
+right: ディーワーニ・ハースの内側のアーチ上部に、ペルシア語の対句「地上に楽園があるなら、それはここ、ここ、ここ」が刻まれています。
+wrong: 刻まれているのは「地上に楽園があるなら、それはここ」という対句です。「世界は橋」はアーグラ近郊ファテープル・シークリーの門の碑文で、別の場所のものです。
+:::
+
 # background: gt_bg_delhi_red_fort
 { quiz_correct:
     # speaker: narrator
@@ -158,7 +170,19 @@ INCLUDE modules.ink
 次！　ソーヌー！
 # speaker: narrator
 二番手の男の子が、敬礼したまま前に出る。敬礼の角度が妙に本格的で、周りがまた笑った。
--> quiz(2) ->
+
+::: quiz gt_delhi_red_fort_august_flag
+difficulty: easy
+question: 少年が敬礼して、毎年の独立記念日にレッド・フォートで何が行われるかを尋ねます。答えは何ですか？
+answer: 首相が国旗を掲げ、城壁から国民に向けて演説する。
+answer: 大統領が、古い王家の宝物庫を一日だけ一般に公開する。
+answer: デリーのすべての学校が、城の中で期末試験を行う。
+correct: 1
+hint: 1947年、独立した国の最初の首相がこの城壁で何をしたか。その習わしは今も続いている。
+right: 1947年にネルー首相が城壁の上で国旗を掲げて以来、独立記念日の首相演説はレッド・フォートから行われています。
+wrong: 毎年の独立記念日には、首相がレッド・フォートの城壁で国旗を掲げ、国民に向けて演説します。1947年のネルー首相から続く習わしです。
+:::
+
 # background: gt_bg_delhi_red_fort
 { quiz_correct:
     # speaker: gt_sonu
@@ -223,7 +247,19 @@ INCLUDE modules.ink
 この楽園に住んでいた人は、ここで、どうなったの
 # speaker: narrator
 騒いでいた子どもたちが、一人ずつ黙っていった。
--> quiz(3) ->
+
+::: quiz gt_delhi_red_fort_last_emperor_trial
+difficulty: medium
+question: 物静かな生徒が、この宮殿に住んでいた人物に1858年何が起きたのかを尋ねます。何が起きましたか？
+answer: アーグラの新しい宮殿へ移り、二度と戻らなかった。
+answer: 宮殿を詩人の友人たちに譲り、教師になった。
+answer: 最後のムガル皇帝が、自分の宮殿でイギリス側によって裁判にかけられた。
+correct: 3
+hint: 1857年の大反乱のあと、この城の主は自分の家で、囚人として裁かれた。
+right: 最後のムガル皇帝バハードゥル・シャー・ザファルは1858年、自分の住まいだったレッド・フォートで英国側の裁判にかけられ、ビルマへ追放されました。詩人としても知られています。
+wrong: 1858年1月、最後のムガル皇帝バハードゥル・シャー・ザファルが、自分の住まいだったレッド・フォートで裁かれました。判決の後、ビルマへ追放されています。
+:::
+
 # background: gt_bg_delhi_red_fort
 { quiz_correct:
     # speaker: narrator
@@ -295,7 +331,7 @@ INCLUDE modules.ink
 バスへ向かう列の最後、ファイズがノートを胸に抱えて歩いていく。閉じたノートの端から、さっきの一行がはみ出していた。
 -> END
 
-// ───── 都市フィナーレ。battles/catalog.json の gt_delhi_finale_battle の storyId がこの knot を指す。1本の流れ（-> quiz(n) -> でクイズ）。
+// ───── 都市フィナーレ。battles/catalog.json の gt_delhi_finale_battle の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_delhi_finale_battle ===
 # scene: battle
 # background: gt_bg_delhi_red_fort
@@ -379,7 +415,19 @@ INCLUDE modules.ink
 女性車両？　そんなもの、あるわけない。……ほら。やっぱり、話がおかしいんです
 # speaker: narrator
 毎日車で会社に通うアマンは、もう何年も地下鉄に乗っていないらしい。
--> quiz(1) ->
+
+::: quiz gt_delhi_finale_ladies_coach
+difficulty: easy
+question: アマンは、祖母がデリーメトロの「女性車両」の話をしたので、祖母が混乱していると考えています。祖母の言うことは正しいですか？
+answer: いいえ。デリーメトロの列車に、特別な車両は一つもない。
+answer: はい。進行方向の先頭車両は、女性専用になっている。
+answer: 日曜日だけ。一両が祖父母のために確保される。
+correct: 2
+hint: デリーの地下鉄のホームでは、先頭の乗り場に、ある印が描かれている。
+right: デリー・メトロでは、進行方向の先頭車両が女性専用です。カムラの話は正しく、彼女は一人で地下鉄を使いこなせる人でした。
+wrong: デリー・メトロには女性専用車両があり、進行方向の先頭車両がそれに当たります。カムラは混乱していたのではなく、事実を話していました。
+:::
+
 # background: gt_bg_delhi_hotel_alley
 { quiz_correct:
     # speaker: narrator
@@ -415,7 +463,19 @@ INCLUDE modules.ink
 # emotion: serious
 # voice: gt_delhi_finale_005
 昔の話なら、昔の地図で読めばいいんだと思います
--> quiz(2) ->
+
+::: quiz gt_delhi_finale_moonlight_square
+difficulty: medium
+question: 彼女のメモには「月が水に落ちた所で、最後の買い物」とあります。オールドデリーで最もよく当てはまる場所はどこですか？
+answer: そこの池に映った月にちなんで名付けられた、チャンドニー・チョーク。
+answer: 満月の夜にだけ開く、川沿いの市場。
+answer: 池が月の形をしている、ロータス寺院。
+correct: 1
+hint: 旧市街の大通りの名前を訳すと「月光の広場」。昔、そこには池や水路があった。
+right: チャンドニー・チョークは「月光の広場」という意味です。かつてそこにあった大きな池に月が映ったことに由来すると説明されています。
+wrong: チャンドニー・チョークは「月光の広場」。昔の池に映る月が名前の由来です。シャー・ジャハーンの娘ジャハーナーラーが造った通りとされています。
+:::
+
 # background: gt_bg_delhi_hotel_alley
 { quiz_correct:
     # speaker: heroine
@@ -477,7 +537,19 @@ INCLUDE modules.ink
 # speaker: enemy
 # voice: gt_delhi_finale_battle_aman_013
 一年分……？　ジャイプールにも店はあるのに
--> quiz(3) ->
+
+::: quiz gt_delhi_finale_spice_market
+difficulty: medium
+question: 菓子屋は、彼女が一年分の香辛料をどこで買えるかを尋ねたと言います。彼女が最も行きそうな場所はどこですか？
+answer: デリー空港の免税店。
+answer: 香辛料だけを売る、レッド・フォート内の屋根付き市場。
+answer: アジア最大の香辛料の卸売市場といわれる、カーリー・バーオリー。
+correct: 3
+hint: チャンドニー・チョークを西の端まで行くと、空気だけでくしゃみが出る通りがある。
+right: チャンドニー・チョークの西にあるカーリー・バーオリーは、アジア最大の香辛料の卸売市場と紹介されています。一年分を買うなら、ここです。
+wrong: 向かう先はカーリー・バーオリー。アジア最大の香辛料卸売市場と紹介される通りで、チャンドニー・チョークの西の端にあります。
+:::
+
 # background: gt_bg_delhi_chandni_chowk_night
 { quiz_correct:
     # speaker: heroine
@@ -531,7 +603,19 @@ INCLUDE modules.ink
 # speaker: narrator
 # item_out: gt_delhi_kamla_memo 1
 {heroine_name}は一覧を開いた。一行目。赤い城、と書いた横の注釈は、最初の日からずっと気になっていた。
--> quiz(4) ->
+
+::: quiz gt_delhi_finale_evening_show
+difficulty: medium
+question: 城は日没とともに、昼間の見学者には閉まります。夜7時にまだ城の中にいられるのは、どうしてですか？
+answer: 衛兵が、年配の見学者には暗くなってからも残らせてくれるから。
+answer: 夜の光と音のショーが、城の中で開かれるから。
+answer: 公謁の間で夜市が開かれるから。
+correct: 2
+hint: メモの最初の行には「暗くなってから」と書いてあった。
+right: レッド・フォートでは夕方から、城内を歩いて回る光と音のショーが開かれています。現在の公演は2023年に始まり、ディーワーニ・アームやディーワーニ・ハースも会場になります。
+wrong: 日没後も、城内では光と音のショーが開かれます。2023年に始まった現在の公演は、城内の数か所を歩いて回る形です。
+:::
+
 # background: gt_bg_delhi_chandni_chowk_night
 { quiz_correct:
     # speaker: heroine
@@ -566,7 +650,19 @@ INCLUDE modules.ink
 二人が結婚したのは、六十年前ですよ。光のショーなんて、あったはずがない。祖母の思い出は、どこかで混ざってるんです
 # speaker: narrator
 光が、内謁の間の白いアーチを照らし出した。遠足の子が指さした『楽園』の広間だ。その奥に、まだ人の姿は見えない。
--> quiz(5) ->
+
+::: quiz gt_delhi_finale_first_show
+difficulty: hard
+question: アマンは、60年前の城に光のショーなどなかったと言います。レッド・フォートの光と音のショーはいつ始まりましたか？
+answer: 1965年。アジアで最初期のこの種のショーの一つとして。
+answer: 2023年。城が初めて夜間に公開されたとき。
+answer: 1997年。王族の誕生日に向けて城が清掃されたあと。
+correct: 1
+hint: 新しいショーの前に、半世紀続いた古いショーがあった。
+right: レッド・フォートの光と音のショーは1965年に始まり、アジアで最も早い例の一つとされます。六十年前の夜の城の思い出は、作り話ではありませんでした。
+wrong: 最初のショーは1965年に始まりました。アジアでも最初期の光と音のショーで、2018年の改修まで約半世紀続きました。
+:::
+
 # background: gt_bg_delhi_red_fort_night
 { quiz_correct:
     # speaker: heroine

@@ -58,7 +58,7 @@ INCLUDE modules.ink
 なんだか、あの人の方が、建物より緊張してるみたい
 -> END
 
-// ───── バトル（本筋）。battles/catalog.json の gt_agra_main_taj_mahal_battle の storyId がこの knot を指す。1本の流れ（-> quiz(n) -> でクイズ）。
+// ───── バトル（本筋）。battles/catalog.json の gt_agra_main_taj_mahal_battle の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
 === gt_agra_main_taj_mahal_battle ===
 # scene: battle
 # background: gt_bg_agra_taj_mahal
@@ -126,7 +126,19 @@ INCLUDE modules.ink
 # voice: gt_agra_main_taj_mahal_battle_tanvi_001
 # term: gt_term_mumtaz_mahal
 ねえ、ニキル。ムムターズがどこで、どうやって亡くなったか、知ってる？
--> quiz(1) ->
+
+::: quiz gt_agra_taj_mumtaz_last_journey
+difficulty: easy
+question: タンヴィはニキルに、ムムターズ・マハルがどこで、どのように亡くなったかを尋ねます。答えは何ですか？
+answer: 年老いてから、アーグラの宮殿で安らかに。
+answer: シャー・ジャハーンの軍に同行していたデカン地方のブルハーンプルで、出産の際に。
+answer: ヤムナー川の近くで、狩りの事故によって。
+correct: 2
+hint: ムムターズは何度も身ごもりながら、夫の遠征の旅に同行していた。
+right: ムムターズ・マハルは1631年、デカン地方のブルハーンプルで、出産の際に亡くなりました。度重なる妊娠の中でも、シャー・ジャハーンの遠征に同行していたのです。
+wrong: 亡くなったのは1631年、遠征先のブルハーンプルで、出産の最中でした。何人目の子だったかは資料によって十三人目とも十四人目ともされます。
+:::
+
 # background: gt_bg_agra_taj_mahal
 { quiz_correct:
     # speaker: narrator
@@ -152,7 +164,19 @@ INCLUDE modules.ink
 すぐ、じゃないよ。最初のお墓、どこだったと思う？
 # speaker: narrator
 ベンチの上で、{heroine_name}は身動きできなかった。立てば、ニキルの計画が終わる。座っていれば、二人の喧嘩の特等席。
--> quiz(2) ->
+
+::: quiz gt_agra_taj_first_grave
+difficulty: medium
+question: 「彼はすぐに、彼女のためにこれを建てたんだ」とニキルは言います。ムムターズ・マハルが最初に埋葬されたのはどこですか？
+answer: ブルハーンプルの塀に囲まれた庭園に、数か月のあいだ。その後、遺体はアーグラへ運ばれた。
+answer: 亡くなったその日に、タージ・マハルの大ドームの真下へ。
+answer: ペルシアにある、彼女の一族の故郷の町。
+correct: 1
+hint: 亡くなった土地とアーグラは、何百キロも離れていた。
+right: 遺体はまずブルハーンプルのザイナーバードという庭園に仮に葬られ、1631年12月に掘り出されてアーグラへ運ばれました。今の姿の墓廟は、その後に造られていきます。
+wrong: 最初の墓はブルハーンプルの塀に囲まれた庭園でした。数か月後に遺体がアーグラへ運ばれ、それから墓廟の造営が進みました。
+:::
+
 # background: gt_bg_agra_taj_mahal
 { quiz_correct:
     # speaker: gt_tanvi
@@ -187,7 +211,19 @@ INCLUDE modules.ink
 # speaker: gt_tanvi
 # voice: gt_agra_main_taj_mahal_battle_tanvi_008
 あっちはモスク。じゃあ、反対側のそっくりな方は、何のために建てたと思う？
--> quiz(3) ->
+
+::: quiz gt_agra_taj_balancing_twin
+difficulty: medium
+question: タンヴィは、モスクにそっくりな東側の建物を指さします。それは何のために建てられましたか？
+answer: 一つでは群衆に小さすぎたので、二つ目のモスクとして。
+answer: 皇帝の衛兵とその馬の住まいとして。
+answer: 全体の設計の釣り合いを取るための、モスクの写しとして。
+correct: 3
+hint: 西のモスクと東の建物は、鏡に映したようにそっくり。左右がそろうと、何が生まれる？
+right: 東の建物は、西のモスクとの釣り合いを取るためだけに、その写しとして造られました。もとはムムターズの命日に集う客を泊める場所でもありました。
+wrong: 東の建物はモスクの写しで、全体の左右の釣り合いを取るために造られました。前の池も、機能を持たない鏡像だと説明されています。
+:::
+
 # background: gt_bg_agra_taj_mahal
 { quiz_correct:
     # speaker: gt_tanvi
@@ -257,7 +293,7 @@ INCLUDE modules.ink
 ……ねえ。わたしたち、世界で一番ロマンチックなベンチに座っちゃったね。ふりで、だけど
 -> END
 
-// ───── 都市フィナーレ。battles/catalog.json の gt_agra_finale_battle の storyId がこの knot を指す。1本の流れ（-> quiz(n) -> でクイズ）。
+// ───── 都市フィナーレ。battles/catalog.json の gt_agra_finale_battle の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
 // 【3】頭の札（結果を初めて記録したとき1回当たる）。足した札：アンワルの詫びのペーターを受け取る（アーグラのエピローグで食べ切る）
 === gt_agra_finale_battle ===
 # scene: battle
@@ -317,7 +353,19 @@ INCLUDE modules.ink
 # speaker: enemy
 # voice: gt_agra_finale_battle_anwar_004
 お嬢さん。この町では、昔からみんながそう語ってきた。それを違うと言うなら、証明できるかね
--> quiz(1) ->
+
+::: quiz gt_agra_finale_cut_hands
+difficulty: easy
+question: ガイドは、シャー・ジャハーンがタージ・マハルの職人たちの手を切り落としたと言います。歴史家はどう言っていますか？
+answer: 本当であり、職人たちの名前は宮廷の日誌に記されている。
+answer: それを示す歴史的な証拠はない。よく知られた伝説である。
+answer: 罰として手を失ったのは、主任建築家だけだった。
+correct: 2
+hint: 二度と同じ建物を造らせないために職人の手を切った、という話。記録には残っているだろうか。
+right: 職人の手を切ったという話に、歴史的な裏付けはありません。歴史家たちは、広く語られてきた伝説だと指摘しています。
+wrong: この話を裏付ける記録はなく、歴史家は根拠のない伝説としています。建築家だけが罰を受けたという記録もありません。
+:::
+
 # background: gt_bg_agra_taj_mahal
 { quiz_correct:
     # speaker: heroine
@@ -400,7 +448,19 @@ INCLUDE modules.ink
 # speaker: narrator
 # photo: gt_album_a135 # photo_caption: 土の上で止まった杖 # photo_with: gt_anwar
 アンワルの杖が、土の上で止まった。
--> quiz(2) ->
+
+::: quiz gt_agra_finale_moonlight_garden
+difficulty: medium
+question: 二つの記録を合わせると、川向こうの「黒いタージ」について何が言えますか？
+answer: タージの庭の小道の黒い大理石が、二つ目の墓のために取っておかれた。
+answer: いちばん古い記録はそれを黒いとは書いておらず、その場所はタージを眺めるための庭だった。
+answer: 二万人の職人が黒い墓を建てたが、川がそれを押し流した。
+correct: 2
+hint: いちばん古い記録に何が書いてあって、何が書いていないか。そして、この岸の土から何が出てきたか。
+right: 黒い墓の話の出どころとされるタヴェルニエの記録は、川の向こうに自分の墓を建て始めたと書くだけで、「黒い」とは書いていません。そして対岸を調べて出てきたのは、タージを眺めるための池のある庭でした。二つを重ねると、「黒いタージ」は記録にも土の中にも見当たらない、と言えます。
+wrong: 庭の黒い大理石を二つ目の墓に回したという記録も、川が墓を流したという調査結果もありません。タヴェルニエの記録は「黒い」と書かず、対岸から出てきたのはタージを眺めるための池のある庭でした。
+:::
+
 # background: gt_bg_agra_mehtab_bagh_sunset
 { quiz_correct:
     # speaker: heroine
@@ -441,7 +501,19 @@ INCLUDE modules.ink
 # speaker: enemy
 # voice: gt_agra_finale_battle_anwar_009
 では、聞こう。手を切られなかったというなら、職人たちはそのあと、どこへ行った
--> quiz(3) ->
+
+::: quiz gt_agra_finale_builders_next
+difficulty: medium
+question: タージ・マハルが完成したあと、熟練した建設者の多くは次に何をしましたか？
+answer: ペルシアへ送り返され、二度とインドに戻らなかった。
+answer: もう誰も彼らの技能を必要としなかったので、働くのをやめた。
+answer: デリーに造られる、シャー・ジャハーンの新しい都シャージャハーナーバードの建設を手伝った。
+correct: 3
+hint: シャー・ジャハーンは、タージのあと、デリーに新しい都を築いた。赤い城と大きなモスクのある都だ。
+right: 同じ職人たちが、のちにデリーの新都シャージャハーナーバードの建設に携わったと伝えられています。レッド・フォートやジャーマー・マスジドのある都です。手を切られていたら、できなかった仕事でした。
+wrong: 職人たちは、のちにデリーの新都シャージャハーナーバードの建設に関わったと伝えられています。技術は途切れず、次の都に受け継がれました。
+:::
+
 # background: gt_bg_agra_mehtab_bagh_sunset
 { quiz_correct:
     # speaker: heroine
@@ -473,7 +545,19 @@ INCLUDE modules.ink
 名前、ありますよ。一人だけ、タージに自分の名前を書き残した人がいるんです
 # speaker: narrator
 アンワルの眉が、わずかに上がった。四十年、聞かれたことのない方向からの話だった。
--> quiz(4) ->
+
+::: quiz gt_agra_finale_one_signature
+difficulty: medium
+question: タージ・マハルの碑文の中に、誰の署名が見つかりますか？
+answer: 正面の扉の上に刻まれた、シャー・ジャハーン自身の署名。
+answer: 1638年の日付が入った、書家アマーナト・ハーンの署名。
+answer: ムムターズの墓に刻まれた、石工の親方の署名。
+correct: 2
+hint: 壁を飾る美しい文字。それを書いた人だけが、自分の名を残すことを許された。
+right: 廟の内部の銘文を書いた書家アマーナト・ハーン・シーラーズィーは、ヒジュラ暦1048年（1638年）の日付とともに署名を残しました。タージで作品に署名を許されたのは彼だけだったと言われます。
+wrong: 署名があるのは書家アマーナト・ハーンです。1638年に内部の銘文を完成させ、自分の名を書き添えました。
+:::
+
 # background: gt_bg_agra_mehtab_bagh_sunset
 { quiz_correct:
     # speaker: heroine
@@ -517,7 +601,19 @@ INCLUDE modules.ink
 # speaker: enemy
 # voice: gt_agra_finale_battle_anwar_036
 タージの南門の外、タージ・ガンジだ。七代、あそこに住んでいる
--> quiz(5) ->
+
+::: quiz gt_agra_finale_taj_ganj
+difficulty: hard
+question: ガイドの家族は、タージの南門のすぐ外にあるタージ・ガンジに住んでいます。タージ・マハルの計画の中で、タージ・ガンジは何でしたか？
+answer: 一般の人々の立ち入りが禁じられた、王家の狩猟場。
+answer: アーグラの町よりもずっと古い農村。
+answer: タージの建物群の一部だった、市場と隊商宿の区域。
+correct: 3
+hint: 墓廟の南門の外には、旅人と商人のための場所が、最初から設けられていた。
+right: タージ・ガンジは、タージ・マハルの南門の外に設けられた市場と隊商宿の区画です。墓廟と同じ計画の一部が、今は人の暮らす町になっています。
+wrong: タージ・ガンジは狩猟場でも古い農村でもなく、南門の外の市場と隊商宿の区画として、タージの複合体の一部でした。
+:::
+
 # background: gt_bg_agra_mehtab_bagh_sunset
 { quiz_correct:
     # speaker: heroine
@@ -587,7 +683,7 @@ INCLUDE modules.ink
 ……それは、受け取ります。そこは、譲らないです
 -> END
 
-// 推理クイズC（証拠連結）の主張。battles/catalog.json の gt_agra_finale_battle の reasoning（roundIndex 1）が、quiz(1) の後にここを読む。
+// 推理クイズC（証拠連結）の主張。battles/catalog.json の gt_agra_finale_battle の reasoning（roundIndex 1）が、1問目（1つ目のクイズの欄）の後にここを読む。
 // 証拠は tourism/catalog.json のタージ・マハルの手がかり4つ。正しい組は、タヴェルニエの記録（「黒い」と書いていない）と、メヘターブ・バーグの調査（池のある庭）。
 === gt_agra_finale_battle_claim ===
 # background: gt_bg_agra_mehtab_bagh_sunset

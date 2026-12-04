@@ -34,7 +34,8 @@ EXTERNAL cond(text)
 === function cond(text) ===
 ~ return false
 
-// A battle's quiz (stage 5): `-> quiz(1) ->`. The game shows the quiz's screen at the one choice
+// A battle's quiz (stage 5): `-> quiz(1) ->`, which content:build puts in place of a scenario's quiz block (`::: quiz
+// <question ID>`; docs/16 stage 4b-2): the n-th block of a knot. The game shows the quiz's screen at the one choice
 // (hint, answer, right or wrong) and comes back with quiz_correct and battle_score set.
 === quiz(round) ===
 ~ call_arg = round

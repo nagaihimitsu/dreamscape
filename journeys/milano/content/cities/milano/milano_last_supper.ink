@@ -22,7 +22,7 @@ INCLUDE modules.ink
 声をかける前に、女性が首を振った。
 -> END
 
-// ───── バトル（本筋）。battles/catalog.json の milano_last_supper_01 の storyId がこの knot を指す。1本の流れ（-> quiz(n) -> でクイズ）。
+// ───── バトル（本筋）。battles/catalog.json の milano_last_supper_01 の storyId がこの knot を指す。1本の流れ（「::: quiz」の欄でクイズ）。
 === milano_last_supper_01 ===
 # scene: battle
 # background: milano_refectory
@@ -41,7 +41,19 @@ INCLUDE modules.ink
 # speaker: enemy
 # reaction: heroine,shy
 それ、私に「あと五分」の手。子どもの頃、風呂から出ないときも同じ手だった
--> quiz(1) ->
+
+::: quiz milano_last_supper_q1
+difficulty: easy
+question: 絵の部屋と修道士の部屋に、同じ光が差すように見えるのはなぜですか。
+answer: 絵のランプと実物の食卓のランプが対応するから。
+answer: 壁が人物像を通して日光を透かすから。
+answer: 絵の中の光が実際の窓からの光と対応するから。
+correct: 3
+hint: 明るい場所がどちら側に寄っているかを考えよう。
+right: 絵の主光源は旧食堂の左側からの採光とそろう。それで絵の食卓と実際の部屋が地続きに見える。
+wrong: 主光源は卓上のランプでも人物を透かす仕掛けでもない。 絵の主光源は旧食堂の左側からの採光とそろう。それで絵の食卓と実際の部屋が地続きに見える。
+:::
+
 # background: milano_refectory
 { quiz_correct:
 # speaker: heroine
@@ -58,7 +70,19 @@ INCLUDE modules.ink
 見てほしいのは、そっちじゃないのかも
 # speaker: narrator
 彼女は助け舟を出しかけて、絵の中の人の手を見た。
--> quiz(2) ->
+
+::: quiz milano_last_supper_q2
+difficulty: medium
+question: マタイはイエスの方に両腕を伸ばし、別の方を向いています。この動きは何を示しますか。
+answer: ほかの人にイエスの言葉へ注意を向けるよう促している。
+answer: 食卓を片づけるよう召使いを呼んでいる。
+answer: 部屋に入ってきた人を見ようとしている。
+correct: 1
+hint: 人の顔の向きと、腕が指す先を別々に見よう。
+right: 館はマタイが隣の使徒たちに、いま聞いた言葉への注意を促す姿と解説する。腕と顔が別々の相手を結ぶ。
+wrong: 配膳の指示や入室者への振り向きとは解説されていない。 館はマタイが隣の使徒たちに、いま聞いた言葉への注意を促す姿と解説する。腕と顔が別々の相手を結ぶ。
+:::
+
 # background: milano_refectory
 { quiz_correct:
 # speaker: heroine
@@ -73,7 +97,19 @@ INCLUDE modules.ink
 うちの五分はたいてい七分。それは絵を見ても分かんないよ
 # speaker: narrator
 兄の肩が一度だけ上がった。声を出さずに笑って、時計を妹に返した。
--> quiz(3) ->
+
+::: quiz milano_last_supper_q3
+difficulty: easy
+question: 乾いた漆喰に描く方法は、レオナルドにどんな自由を与えましたか。
+answer: 描いたあとに壁を移動できた。
+answer: 時間をかけて描き直せた。
+answer: 明かりがなくても絵を描けた。
+correct: 2
+hint: 制作する人にとっての時間を考えてみよう。
+right: 乾いた壁に描くことで時間をかけて変更を加えられた。じっくり選んだ一筆には、技法上の理由もある。
+wrong: 壁を移動したり、光なしで描いたりするための選択ではない。 乾いた壁に描くことで時間をかけて変更を加えられた。じっくり選んだ一筆には、技法上の理由もある。
+:::
+
 # background: milano_refectory
 { quiz_correct:
 # speaker: heroine

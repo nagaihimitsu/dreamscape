@@ -6,7 +6,7 @@ import { validateContent } from "../../scripts/content-validation";
 import { changeEntryText, sampleEntry } from "../../scripts/sample-journey";
 
 // content:build's checks of a battle's one flow (the unified event design, stage 5, 3.3), on the sample journey's
-// battles (fictional) changed in memory: every path calls quiz 1..n once in order (A16), a special battle stops at
+// battles (fictional) changed in memory: every path asks the quiz blocks 1..n once in order (A16), a special battle stops at
 // -> reasoning -> after quiz(roundIndex) on every path and never only comes back there, the conversation may have choices
 // (A15 lifted), and the flow's helper knots and modules.ink are where the game reads them.
 
@@ -41,6 +41,16 @@ const swap = (before: string, after: string) => (text: string) => {
   expect(text.split(before).length, `"${before}" once`).toBe(2);
   return text.replace(before, after);
 };
+/** The quiz block of this question (`::: quiz <id>` to its `:::`), as the sample's Ink writes it. */
+const block = (text: string, id: string) => {
+  const start = text.indexOf(`::: quiz ${id}\n`);
+  expect(start, `block ${id}`).toBeGreaterThanOrEqual(0);
+  return text.slice(start, text.indexOf("\n:::\n", start) + 4);
+};
+/** The text with the quiz block of this question put between `before` and `after`. */
+const aroundBlock = (id: string, before: string, after = "") => (text: string) => swap(block(text, id), `${before}${block(text, id)}${after}`)(text);
+/** A quiz block of a new question (`id`), for a knot it does not belong in. */
+const looseBlock = (id: string) => `::: quiz ${id}\ndifficulty: easy\nquestion: 問い\nanswer: 一\nanswer: 二\nanswer: 三\ncorrect: 1\nhint: ヒント\nright: 正しい\nwrong: 違う\n:::\n`;
 const battleEntry = (id: string, change: (battle: Record<string, unknown>) => void) => (text: string) => {
   const catalog = JSON.parse(text) as { battles: Record<string, unknown>[] };
   change(catalog.battles.find((battle) => battle.id === id)!);
@@ -65,23 +75,23 @@ describe("a battle's one flow (stage 5)", () => {
     expect(result.battleScenarios).toBeGreaterThan(40);
   });
 
-  it("stops a path that calls the quizzes out of order, leaves one out or calls one more than its quiz has (A16)", () => {
-    expect(() => validateContent(sampleWith({ [TOWER]: (text) => text.replace("\n-> quiz(1) ->\n", "\n-> quiz(2) ->\n") })))
-      .toThrow(/calls quiz\(2\) where quiz\(1\) comes next: call quiz 1\.\.3 once each, in order \(A16\)/u);
-    expect(() => validateContent(sampleWith({ [TOWER]: (text) => text.replace("\n-> quiz(3) ->\n", "\n") })))
-      .toThrow(/ends after quiz\(2\): every path calls quiz 1\.\.3 once each/u);
-    expect(() => validateContent(sampleWith({ [TOWER]: (text) => text.replace("\n-> quiz(3) ->\n", "\n-> quiz(3) ->\n-> quiz(4) ->\n") })))
-      .toThrow(/calls quiz\(4\), but its quiz has 3 questions \(A16\)/u);
-    // One branch that leaves a quiz out is enough to stop.
-    expect(() => validateContent(sampleWith({ [TOWER]: (text) => text.replace("\n-> quiz(2) ->\n", "\n{ quiz_correct: -> quiz(2) -> }\n") })))
-      .toThrow(/calls quiz\(3\) where quiz\(2\) comes next/u);
+  it("stops a path that leaves a quiz block out or asks one twice (A16)", () => {
+    // One branch that leaves a block out is enough to stop: a later block comes next, or the flow ends before the last.
+    expect(() => validateContent(sampleWith({ [TOWER]: aroundBlock("smp_mihon_clock_tower_q2", "{ quiz_correct:\n", "\n}") })))
+      .toThrow(/calls quiz\(3\) where quiz\(2\) comes next: ask the knot's quiz blocks 1\.\.3 once each, in order \(A16\)/u);
+    expect(() => validateContent(sampleWith({ [TOWER]: aroundBlock("smp_mihon_clock_tower_q3", "{ quiz_correct:\n", "\n}") })))
+      .toThrow(/ends after quiz\(2\): every path asks the knot's quiz blocks 1\.\.3 once each/u);
+    // A flow that goes back over a block asks it again.
+    expect(() => validateContent(sampleWith({ [TOWER]: aroundBlock("smp_mihon_clock_tower_q3", "- (third)\n",
+      "\n{ not quiz_correct && battle_score == 0: -> third }") })))
+      .toThrow(/calls quiz\(3\) where quiz\(4\) comes next/u);
   });
 
   it("stops a reasoning stop elsewhere than its catalog says, in a battle without reasoning, or missing on a path", () => {
     expect(() => validateContent(sampleWith({ [CATALOG]: battleEntry("smp_mihon_special_b_market", (battle) => {
       (battle.reasoning as { roundIndex: number }).roundIndex = 2;
     }) }))).toThrow(/meets -> reasoning -> after quiz\(1\): battles\/catalog\.json puts it after quiz\(2\) and before quiz\(3\)/u);
-    expect(() => validateContent(sampleWith({ [TOWER]: (text) => text.replace("\n-> quiz(2) ->\n", "\n-> reasoning ->\n-> quiz(2) ->\n") })))
+    expect(() => validateContent(sampleWith({ [TOWER]: aroundBlock("smp_mihon_clock_tower_q2", "-> reasoning ->\n") })))
       .toThrow(/-> reasoning -> in .*: the battle has no reasoning in battles\/catalog\.json/u);
     expect(() => validateContent(sampleWith({ [MARKET]: swap("- (stop)\n-> reasoning ->\n", "- (stop)\n") })))
       .toThrow(/calls quiz\(2\) before -> reasoning ->: battles\/catalog\.json puts the reasoning before question 2/u);
@@ -98,20 +108,20 @@ describe("a battle's one flow (stage 5)", () => {
   });
 
   it("lets the conversation have choices and their tags (A15 lifted), walked with the quizzes", () => {
-    const withChoice = sampleWith({ [TOWER]: (text) => text.replace("\n-> quiz(1) ->\n",
-      "\n* [「どうして直したいの？」 # option: ask_why]\n    # rel: trust +1\n    # speaker: enemy\n    「止まったままだと、番人の仕事がない気がして」\n" +
-      "* [「先に言い伝えを」 # option: legend_first]\n- \n-> quiz(1) ->\n") });
+    const withChoice = sampleWith({ [TOWER]: aroundBlock("smp_mihon_clock_tower_q1",
+      "* [「どうして直したいの？」 # option: ask_why]\n    # rel: trust +1\n    # speaker: enemy\n    「止まったままだと、番人の仕事がない気がして」\n" +
+      "* [「先に言い伝えを」 # option: legend_first]\n- \n") });
     const result = validateContent(withChoice);
     expect(result.scenes.scenes.find((scene) => scene.id === "smp_mihon_main_clock_tower")!.options).toEqual([
       { id: "ask_why", knot: "smp_mihon_main_clock_tower", rel: { trust: 1 } }, { id: "legend_first", knot: "smp_mihon_main_clock_tower" }]);
     // A choice without # option: (no effects) in a special battle's knot: walked with the battle's calls answered.
-    expect(() => validateContent(sampleWith({ [MARKET]: swap("-> quiz(1) ->\n", "* [「へえ」]\n    「へえ」\n* [「なるほど」]\n    「なるほど」\n- \n-> quiz(1) ->\n") }))).not.toThrow();
+    expect(() => validateContent(sampleWith({ [MARKET]: aroundBlock("smp_mihon_market_b_q1", "* [「へえ」]\n    「へえ」\n* [「なるほど」]\n    「なるほど」\n- \n") }))).not.toThrow();
     // A one-scene battle's choices too (the market's battle as a one-scene file).
-    const inFile = validateContent(oneSceneMarket("INCLUDE modules.ink\n", swap("-> quiz(1) ->\n", "+ [「パンの話を」 # option: bread]\n    # rel: affection +1\n- \n-> quiz(1) ->\n")));
+    const inFile = validateContent(oneSceneMarket("INCLUDE modules.ink\n", aroundBlock("smp_mihon_market_b_q1", "+ [「パンの話を」 # option: bread]\n    # rel: affection +1\n- \n")));
     expect(inFile.scenes.scenes.find((scene) => scene.id === "smp_mihon_special_b_market")!.options).toEqual([{ id: "bread", knot: "smp_mihon_special_b_market", rel: { affection: 1 } }]);
     // Every choice needs something (here: an item it gives) at a choice point no head guarantees: A10 stops it.
-    expect(() => validateContent(sampleWith({ [TOWER]: (text) => text.replace("\n-> quiz(1) ->\n",
-      "\n* [「これを」 # option: give_bookmark]\n    # give: smp_mihon_three_bookmark heroine\n- \n-> quiz(1) ->\n") })))
+    expect(() => validateContent(sampleWith({ [TOWER]: aroundBlock("smp_mihon_clock_tower_q1",
+      "* [「これを」 # option: give_bookmark]\n    # give: smp_mihon_three_bookmark heroine\n- \n") })))
       .toThrow(/No choice can be chosen at a choice point of .*smp_mihon_main_clock_tower/u);
   });
 
@@ -125,8 +135,10 @@ describe("a battle's one flow (stage 5)", () => {
     expect(() => validateContent(sampleWith({ [MARKET]: (text) => swap("時計が止まってから、この街では誰も時間を守らなくなった。一人残らず、よ！\n",
       "時計が止まってから、この街では誰も時間を守らなくなった。一人残らず、よ！\n-> smp_claim_more ->\n")(text) +
       "\n=== smp_claim_more ===\n# speaker: enemy\n「どう思う？」\n* [「そうかも」 # option: maybe]\n* [「本当に？」 # option: really]\n- ->->\n" }))).toThrow(/smp_mihon_special_b_market_claim reaches a choice \("「そうかも」"\)/u);
-    expect(() => validateContent(sampleWith({ [MARKET]: swap("=== smp_mihon_special_b_market_press ===\n", "=== smp_mihon_special_b_market_press ===\n-> quiz(2) ->\n") })))
-      .toThrow(/smp_mihon_special_b_market_press reaches a choice \("quiz"\)/u);
+    // A quiz block belongs to its battle's knot: none in a helper knot.
+    expect(() => validateContent(sampleWith({ [MARKET]: swap("=== smp_mihon_special_b_market_press ===\n",
+      `=== smp_mihon_special_b_market_press ===\n${looseBlock("smp_mihon_market_b_extra")}`) })))
+      .toThrow(/knot smp_mihon_special_b_market_press を指す相手がいません（Quiz block outside a battle）/u);
     // A plain choice (no # option:) in the claim stops it the same way.
     expect(() => validateContent(sampleWith({ [MARKET]: swap("=== smp_mihon_special_b_market_claim ===\n",
       "=== smp_mihon_special_b_market_claim ===\n* [「えっ」]\n- \n") })))
@@ -135,9 +147,12 @@ describe("a battle's one flow (stage 5)", () => {
     expect(() => validateContent(oneSceneMarket("VAR player_name = \"\"\nVAR heroine_name = \"\"\n"))).toThrow(/quiz/u);
     expect(() => validateContent(sampleWith({ [MARKET]: swap("INCLUDE modules.ink\n", "VAR player_name = \"\"\nVAR heroine_name = \"\"\n") })))
       .toThrow(/A place file starts with the two lines "INCLUDE modules\.ink" and "-> DONE"/u);
-    // A call outside a battle has nothing to answer it.
+    // A quiz block outside a battle has nothing to answer it, and the game's call is the block's only form.
+    expect(() => validateContent(sampleWith({ [TOWER]: swap("見て、あの歯車。止まってるのに、油でぴかぴかだ\n",
+      `見て、あの歯車。止まってるのに、油でぴかぴかだ\n${looseBlock("smp_mihon_gear_question")}`) })))
+      .toThrow(/を指す相手がいません（Quiz block outside a battle）: .*smp_mihon_clock_tower\.ink:\d+/u);
     expect(() => validateContent(sampleWith({ [TOWER]: swap("見て、あの歯車。止まってるのに、油でぴかぴかだ\n", "見て、あの歯車。止まってるのに、油でぴかぴかだ\n-> quiz(1) ->\n") })))
-      .toThrow(/-> quiz\(n\) -> is a battle's call \(stage 5\): .* is not a battle/u);
+      .toThrow(/`-> quiz\(n\) ->` は書けません/u);
   });
 
   it("reads the helper knots alone with every condition, quiz result, score and memory, as the clue book may read them", () => {
@@ -162,7 +177,7 @@ describe("a battle's one flow (stage 5)", () => {
     const external = swap("=== smp_mihon_special_b_market_claim ===\n", "=== smp_mihon_special_b_market_claim ===\nEXTERNAL has_memory(memory_id)\n");
     const remembered = '{ has_memory("smp_mihon_test_memory"): 「あのときの話ね」 }\n';
     expect(() => validateContent(sampleWith({ ...memory, [MARKET]: (text) => swap(claimLine, `${claimLine}${remembered}`)(
-      swap("-> quiz(1) ->\n", `${remembered}-> quiz(1) ->\n`)(external(text))) }))).not.toThrow();
+      aroundBlock("smp_mihon_market_b_q1", remembered)(external(text))) }))).not.toThrow();
     expect(() => validateContent(sampleWith({ ...memory, [MARKET]: (text) => swap(claimLine,
       `${claimLine}{ has_memory("smp_mihon_test_memory"): -> smp_market_more -> }\n`)(external(text)) + more() })))
       .toThrow(/The helper knot smp_mihon_special_b_market_claim reaches a choice \("「そうかも」"\)/u);

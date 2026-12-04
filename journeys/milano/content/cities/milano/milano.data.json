@@ -9608,816 +9608,236 @@
       }
     ]
   },
-  "quizzes": [
-    {
-      "schemaVersion": 1,
-      "id": "milano_finale_quiz",
-      "landmarkId": null,
-      "questions": [
-        {
-          "id": "milano_finale_q1",
-          "questionJa": "夕方の散歩で人々が集まるようになる前、ダルセナは街に何を提供していましたか。",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "屋外オペラ用の舞台。"
-            },
-            {
-              "id": "B",
-              "textJa": "運河が合流する港。"
-            },
-            {
-              "id": "C",
-              "textJa": "共同洗礼用の水盤。"
-            }
-          ],
-          "correctOptionId": "B",
-          "hintJa": "今の岸辺で、昔なら何を待っただろう。",
-          "correctExplanationJa": "二つの運河が出合うダルセナは旧港。今は夕暮れに人が集う。",
-          "incorrectExplanationJa": "舞台や洗礼用水盤は、この水域本来の役割の説明ではない。 二つの運河が出合うダルセナは旧港。今は夕暮れに人が集う。",
-          "sources": [
-            {
-              "publisher": "YesMilano",
-              "title": "A Walk on the Navigli",
-              "url": "https://www.yesmilano.it/en/neighborhoods/navigli-see-and-do",
-              "checkedAt": "2026-11-02",
-              "claimType": "documented_fact",
-              "claimJa": "二つの運河が出合うダルセナは旧港。今は夕暮れに人が集う。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "milano_finale_q2",
-          "questionJa": "運河とドゥオモの建設現場を結んだ積み荷は何ですか。",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "大聖堂のための大理石。"
-            },
-            {
-              "id": "B",
-              "textJa": "ガラスの通路の骨組み。"
-            },
-            {
-              "id": "C",
-              "textJa": "劇場の桟敷の椅子。"
-            }
-          ],
-          "correctOptionId": "A",
-          "hintJa": "水辺と広場を同じ一日の仕事として結んだ荷物。",
-          "correctExplanationJa": "大聖堂の建設用大理石はこの水路網を通って市中心部へ運ばれた。",
-          "incorrectExplanationJa": "鉄骨や劇場用の椅子を指す資料ではない。 大聖堂の建設用大理石はこの水路網を通って市中心部へ運ばれた。",
-          "sources": [
-            {
-              "publisher": "YesMilano",
-              "title": "The Navigli District",
-              "url": "https://www.yesmilano.it/en/see-and-do/venues/navigli-district",
-              "checkedAt": "2026-11-02",
-              "claimType": "documented_fact",
-              "claimJa": "大聖堂の建設用大理石はこの水路網を通って市中心部へ運ばれた。"
-            }
-          ],
-          "difficulty": "medium"
-        },
-        {
-          "id": "milano_finale_q3",
-          "questionJa": "旧食堂に入る人数を制限するのはなぜですか。",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "現在の修道士の食事の席を空けるため。"
-            },
-            {
-              "id": "B",
-              "textJa": "絵の人物を通りから見えなくするため。"
-            },
-            {
-              "id": "C",
-              "textJa": "傷みやすい壁画を守るため。"
-            }
-          ],
-          "correctOptionId": "C",
-          "hintJa": "鑑賞したあとも、絵と同じ部屋に残るものを考えよう。",
-          "correctExplanationJa": "保存環境と鑑賞を両立するため、人数と滞在時間を制限する。",
-          "incorrectExplanationJa": "現役の食卓の席数や、通りからの視線が理由ではない。 保存環境と鑑賞を両立するため、人数と滞在時間を制限する。",
-          "sources": [
-            {
-              "publisher": "Museo del Cenacolo Vinciano",
-              "title": "Backstage",
-              "url": "https://cenacolovinciano.org/en/museum/backstage/",
-              "checkedAt": "2026-11-02",
-              "claimType": "documented_fact",
-              "claimJa": "保存環境と鑑賞を両立するため、人数と滞在時間を制限する。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "milano_finale_q4",
-          "questionJa": "初期のスカラ座の平土間をダンスの場にできたのはなぜですか。",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "桟敷を舞台に降ろせたから。"
-            },
-            {
-              "id": "B",
-              "textJa": "椅子を取り払えたから。"
-            },
-            {
-              "id": "C",
-              "textJa": "楽団が建物の外で演奏したから。"
-            }
-          ],
-          "correctOptionId": "B",
-          "hintJa": "立つ、座る、踊る。床の使い方が変わる。",
-          "correctExplanationJa": "平土間の可動席は舞踏会など、上演以外の用途に結びついていた。",
-          "incorrectExplanationJa": "桟敷の上下や屋外演奏による転用とは説明されない。 平土間の可動席は舞踏会など、上演以外の用途に結びついていた。",
-          "sources": [
-            {
-              "publisher": "Museo Teatrale alla Scala",
-              "title": "Curios at La Scala",
-              "url": "https://www.museoscala.org/en/history/theatre/curios-at-la-scala.html",
-              "checkedAt": "2026-11-02",
-              "claimType": "documented_fact",
-              "claimJa": "平土間の可動席は舞踏会など、上演以外の用途に結びついていた。"
-            }
-          ],
-          "difficulty": "medium"
-        },
-        {
-          "id": "milano_finale_q5",
-          "questionJa": "洗濯屋小路には今も、どんな仕事の跡が残っていますか。",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "洗濯に使う石の洗い場。"
-            },
-            {
-              "id": "B",
-              "textJa": "大理石を切る石の作業台。"
-            },
-            {
-              "id": "C",
-              "textJa": "切符を売る石のカウンター。"
-            }
-          ],
-          "correctOptionId": "A",
-          "hintJa": "荷を積む人と同じ水辺で、別の人は何をしていたのだろう。",
-          "correctExplanationJa": "洗濯を仕事にしていた人々の石の洗い場が残る。",
-          "incorrectExplanationJa": "石材加工台でも乗船券売り場でもない。 洗濯を仕事にしていた人々の石の洗い場が残る。",
-          "sources": [
-            {
-              "publisher": "YesMilano",
-              "title": "A Walk on the Navigli",
-              "url": "https://www.yesmilano.it/en/neighborhoods/navigli-see-and-do",
-              "checkedAt": "2026-11-02",
-              "claimType": "documented_fact",
-              "claimJa": "洗濯を仕事にしていた人々の石の洗い場が残る。"
-            }
-          ],
-          "difficulty": "easy"
-        }
-      ],
-      "scope": "city_finale",
-      "cityId": "milano"
-    },
-    {
-      "schemaVersion": 1,
-      "id": "milano_main_castello_quiz",
-      "landmarkId": "castello_sforzesco",
-      "questions": [
-        {
-          "id": "milano_castello_q1",
-          "questionJa": "現在《ロンダニーニのピエタ》がある部屋を、かつて必要としたのは誰ですか。",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "宮廷演奏会を待つ楽師。"
-            },
-            {
-              "id": "B",
-              "textJa": "手当てが必要な兵士。"
-            },
-            {
-              "id": "C",
-              "textJa": "石の彫り方を学ぶ彫刻家。"
-            }
-          ],
-          "correctOptionId": "B",
-          "hintJa": "今の展示室になる前の用途を考えよう。",
-          "correctExplanationJa": "現在の展示室は旧スペイン病院で、病気の兵士もここで療養した。",
-          "incorrectExplanationJa": "ここで示されるかつての使用者は演奏者や彫刻学生ではない。 現在の展示室は旧スペイン病院で、病気の兵士もここで療養した。",
-          "sources": [
-            {
-              "publisher": "Comune di Milano",
-              "title": "Museo Pietà Rondanini Michelangelo",
-              "url": "https://www.milanocastello.it/i-musei/museo-pieta-rondanini-michelangelo",
-              "checkedAt": "2026-11-02",
-              "claimType": "documented_fact",
-              "claimJa": "現在の展示室は旧スペイン病院で、病気の兵士もここで療養した。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "milano_castello_q2",
-          "questionJa": "ミケランジェロが最後のピエタを制作する過程には、どんな特徴がありましたか。",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "何年もかけて形を変え続けた。"
-            },
-            {
-              "id": "B",
-              "textJa": "完成模型を変えずに写した。"
-            },
-            {
-              "id": "C",
-              "textJa": "病院のベッドごとに新しい像を彫った。"
-            }
-          ],
-          "correctOptionId": "A",
-          "hintJa": "最終形の前にはどんな時間があっただろう。",
-          "correctExplanationJa": "晩年の約十年間に繰り返し作り変えた彫刻だと城の美術館は説明する。",
-          "incorrectExplanationJa": "固定模型の忠実な複製でも、病床ごとの連作でもない。 晩年の約十年間に繰り返し作り変えた彫刻だと城の美術館は説明する。",
-          "sources": [
-            {
-              "publisher": "Comune di Milano",
-              "title": "Museo Pietà Rondanini Michelangelo",
-              "url": "https://www.milanocastello.it/i-musei/museo-pieta-rondanini-michelangelo",
-              "checkedAt": "2026-11-02",
-              "claimType": "documented_fact",
-              "claimJa": "晩年の約十年間に繰り返し作り変えた彫刻だと城の美術館は説明する。"
-            }
-          ],
-          "difficulty": "medium"
-        },
-        {
-          "id": "milano_castello_q3",
-          "questionJa": "現在のピエタの展示で、来館者にできることはどれですか。",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "作品本来の石の一部を手に取る。"
-            },
-            {
-              "id": "B",
-              "textJa": "ベッドの上で像が回るのを見る。"
-            },
-            {
-              "id": "C",
-              "textJa": "さまざまな方向から像を見る。"
-            }
-          ],
-          "correctOptionId": "C",
-          "hintJa": "展示台の仕掛けより、見る人の位置に注目。",
-          "correctExplanationJa": "現展示では像の周囲から多方向で見られる。正面の写真一枚だけがその姿とは限らない。",
-          "incorrectExplanationJa": "原石に触れたり病床上で回転展示したりする説明はない。 現展示では像の周囲から多方向で見られる。正面の写真一枚だけがその姿とは限らない。",
-          "sources": [
-            {
-              "publisher": "Comune di Milano",
-              "title": "Museo Pietà Rondanini Michelangelo",
-              "url": "https://www.milanocastello.it/i-musei/museo-pieta-rondanini-michelangelo",
-              "checkedAt": "2026-11-02",
-              "claimType": "documented_fact",
-              "claimJa": "現展示では像の周囲から多方向で見られる。正面の写真一枚だけがその姿とは限らない。"
-            }
-          ],
-          "difficulty": "easy"
-        }
-      ]
-    },
-    {
-      "schemaVersion": 1,
-      "id": "milano_main_duomo_quiz",
-      "landmarkId": "duomo_milano",
-      "questions": [
-        {
-          "id": "milano_duomo_q1",
-          "questionJa": "以前この場所にあった礼拝施設は、なぜ埋められましたか。",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "冬の洪水から守るため。"
-            },
-            {
-              "id": "B",
-              "textJa": "新しい大聖堂の場所を確保するため。"
-            },
-            {
-              "id": "C",
-              "textJa": "週に一度の市場を開く広場を造るため。"
-            }
-          ],
-          "correctOptionId": "B",
-          "hintJa": "今見えている建物と、見えない遺跡との順序を考えよう。",
-          "correctExplanationJa": "広場の地下の洗礼堂は、新しい大聖堂を建てるために取り壊され、埋められた。",
-          "incorrectExplanationJa": "治水も定期市も、施設が挙げる解体の目的とは異なる。 広場の地下の洗礼堂は、新しい大聖堂を建てるために取り壊され、埋められた。",
-          "sources": [
-            {
-              "publisher": "Veneranda Fabbrica del Duomo",
-              "title": "Archaeological Area",
-              "url": "https://www.duomomilano.it/en/art-and-culture/archaeological-area/",
-              "checkedAt": "2026-11-02",
-              "claimType": "documented_fact",
-              "claimJa": "広場の地下の洗礼堂は、新しい大聖堂を建てるために取り壊され、埋められた。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "milano_duomo_q2",
-          "questionJa": "広場の下に残る水盤では、かつて何が行われましたか。",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "人々が洗礼を受けた。"
-            },
-            {
-              "id": "B",
-              "textJa": "訪れた人が衣服を洗った。"
-            },
-            {
-              "id": "C",
-              "textJa": "建設職人が石のひびを調べた。"
-            }
-          ],
-          "correctOptionId": "A",
-          "hintJa": "水の形より、建物を訪れた人の用事に注目。",
-          "correctExplanationJa": "サン・ジョヴァンニ・アッレ・フォンティは洗礼堂。アンブロジウスがアウグスティヌスに洗礼を授けた場所でもある。",
-          "incorrectExplanationJa": "洗濯場でも石材の試験設備でもなく、中央に洗礼用の水盤が残る。 サン・ジョヴァンニ・アッレ・フォンティは洗礼堂。アンブロジウスがアウグスティヌスに洗礼を授けた場所でもある。",
-          "sources": [
-            {
-              "publisher": "Veneranda Fabbrica del Duomo",
-              "title": "Archaeological Area",
-              "url": "https://www.duomomilano.it/en/art-and-culture/archaeological-area/",
-              "checkedAt": "2026-11-02",
-              "claimType": "documented_fact",
-              "claimJa": "サン・ジョヴァンニ・アッレ・フォンティは洗礼堂。アンブロジウスがアウグスティヌスに洗礼を授けた場所でもある。"
-            }
-          ],
-          "difficulty": "medium"
-        },
-        {
-          "id": "milano_duomo_q3",
-          "questionJa": "現在、寄付者がドゥオモの歴史に名前を残せる方法はどれですか。",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "新しい入口に名を付ける。"
-            },
-            {
-              "id": "B",
-              "textJa": "屋根のタイルに署名する。"
-            },
-            {
-              "id": "C",
-              "textJa": "寄付者名簿に名前を載せる。"
-            }
-          ],
-          "correctOptionId": "C",
-          "hintJa": "残るのは、建物に刻んだ文字とは限らない。",
-          "correctExplanationJa": "寄付者は希望すれば、紙とオンラインの名簿に名前を載せられる。",
-          "incorrectExplanationJa": "入口の命名と屋根への署名は、公式が案内するこの登録方法には含まれない。 寄付者は希望すれば、紙とオンラインの名簿に名前を載せられる。",
-          "sources": [
-            {
-              "publisher": "Veneranda Fabbrica del Duomo",
-              "title": "Support us",
-              "url": "https://www.duomomilano.it/en/support/support-us/",
-              "checkedAt": "2026-11-02",
-              "claimType": "documented_fact",
-              "claimJa": "寄付者は希望すれば、紙とオンラインの名簿に名前を載せられる。"
-            }
-          ],
-          "difficulty": "easy"
-        }
-      ]
-    },
-    {
-      "schemaVersion": 1,
-      "id": "milano_main_galleria_quiz",
-      "landmarkId": "galleria_vittorio_emanuele_ii",
-      "questions": [
-        {
-          "id": "milano_galleria_q1",
-          "questionJa": "この屋根付き通路では、どの場所の間を歩けますか。",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "城から旧港まで。"
-            },
-            {
-              "id": "B",
-              "textJa": "ドゥオモからスカラ座まで。"
-            },
-            {
-              "id": "C",
-              "textJa": "ブレラから旧食堂まで。"
-            }
-          ],
-          "correctOptionId": "B",
-          "hintJa": "一方の出口では教会に、もう一方では舞台芸術に出合う。",
-          "correctExplanationJa": "ガッレリアは大聖堂側とスカラ座側をつなぐ。店に用がなくても、人がここを通る理由がある。",
-          "incorrectExplanationJa": "城と港、ブレラと旧食堂はこの通路の両端ではない。 ガッレリアは大聖堂側とスカラ座側をつなぐ。店に用がなくても、人がここを通る理由がある。",
-          "sources": [
-            {
-              "publisher": "YesMilano",
-              "title": "Galleria Vittorio Emanuele II",
-              "url": "https://www.yesmilano.it/en/see-and-do/venues/galleria-vittorio-emanuele-ii",
-              "checkedAt": "2026-11-02",
-              "claimType": "documented_fact",
-              "claimJa": "ガッレリアは大聖堂側とスカラ座側をつなぐ。店に用がなくても、人がここを通る理由がある。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "milano_galleria_q2",
-          "questionJa": "なぜガッレリアを街の客間と呼ぶのでしょう。",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "人々がそこで会い、時間を過ごすから。"
-            },
-            {
-              "id": "B",
-              "textJa": "画家が肖像を描くために借りるから。"
-            },
-            {
-              "id": "C",
-              "textJa": "かつて家具だけを売っていたから。"
-            }
-          ],
-          "correctOptionId": "A",
-          "hintJa": "drawing room は家の中で人を迎える部屋。",
-          "correctExplanationJa": "立ち話や散策、食事を楽しむ場所として街の暮らしに組み込まれている。",
-          "incorrectExplanationJa": "drawing の一語から画室を連想する読みや、家具販売に限定する説明では、愛称を説明できない。 立ち話や散策、食事を楽しむ場所として街の暮らしに組み込まれている。",
-          "sources": [
-            {
-              "publisher": "YesMilano",
-              "title": "Galleria Vittorio Emanuele II",
-              "url": "https://www.yesmilano.it/en/see-and-do/venues/galleria-vittorio-emanuele-ii",
-              "checkedAt": "2026-11-02",
-              "claimType": "documented_fact",
-              "claimJa": "立ち話や散策、食事を楽しむ場所として街の暮らしに組み込まれている。"
-            }
-          ],
-          "difficulty": "medium"
-        },
-        {
-          "id": "milano_galleria_bull_city",
-          "questionJa": "ガッレリアの雄牛のモザイクが表す都市はどこ？",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "ミラノ。"
-            },
-            {
-              "id": "B",
-              "textJa": "ヴェネツィア。"
-            },
-            {
-              "id": "C",
-              "textJa": "トリノ。"
-            }
-          ],
-          "correctOptionId": "C",
-          "hintJa": "観察の資料『雄牛の出身地』を思い出そう。",
-          "correctExplanationJa": "雄牛はトリノの紋章。ミラノの床で、別の街の印の上に人が集まっている。",
-          "incorrectExplanationJa": "床がある都市はミラノ。描かれた雄牛が表す都市はトリノで、ヴェネツィアでもない。",
-          "sources": [
-            {
-              "publisher": "YesMilano",
-              "title": "Galleria Vittorio Emanuele II",
-              "url": "https://www.yesmilano.it/en/see-and-do/venues/galleria-vittorio-emanuele-ii",
-              "checkedAt": "2026-11-02",
-              "claimType": "documented_fact",
-              "claimJa": "ガッレリアの床にある雄牛はトリノ市の紋章。"
-            }
-          ],
-          "difficulty": "easy"
-        }
-      ]
-    },
-    {
-      "schemaVersion": 1,
-      "id": "milano_main_last_supper_quiz",
-      "landmarkId": "last_supper",
-      "questions": [
-        {
-          "id": "milano_last_supper_q1",
-          "questionJa": "絵の部屋と修道士の部屋に、同じ光が差すように見えるのはなぜですか。",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "絵のランプと実物の食卓のランプが対応するから。"
-            },
-            {
-              "id": "B",
-              "textJa": "壁が人物像を通して日光を透かすから。"
-            },
-            {
-              "id": "C",
-              "textJa": "絵の中の光が実際の窓からの光と対応するから。"
-            }
-          ],
-          "correctOptionId": "C",
-          "hintJa": "明るい場所がどちら側に寄っているかを考えよう。",
-          "correctExplanationJa": "絵の主光源は旧食堂の左側からの採光とそろう。それで絵の食卓と実際の部屋が地続きに見える。",
-          "incorrectExplanationJa": "主光源は卓上のランプでも人物を透かす仕掛けでもない。 絵の主光源は旧食堂の左側からの採光とそろう。それで絵の食卓と実際の部屋が地続きに見える。",
-          "sources": [
-            {
-              "publisher": "Museo del Cenacolo Vinciano",
-              "title": "A powerful theatrical machine",
-              "url": "https://cenacolovinciano.org/en/story/a-powerful-theatrical-machine/",
-              "checkedAt": "2026-11-02",
-              "claimType": "documented_fact",
-              "claimJa": "絵の主光源は旧食堂の左側からの採光とそろう。それで絵の食卓と実際の部屋が地続きに見える。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "milano_last_supper_q2",
-          "questionJa": "マタイはイエスの方に両腕を伸ばし、別の方を向いています。この動きは何を示しますか。",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "ほかの人にイエスの言葉へ注意を向けるよう促している。"
-            },
-            {
-              "id": "B",
-              "textJa": "食卓を片づけるよう召使いを呼んでいる。"
-            },
-            {
-              "id": "C",
-              "textJa": "部屋に入ってきた人を見ようとしている。"
-            }
-          ],
-          "correctOptionId": "A",
-          "hintJa": "人の顔の向きと、腕が指す先を別々に見よう。",
-          "correctExplanationJa": "館はマタイが隣の使徒たちに、いま聞いた言葉への注意を促す姿と解説する。腕と顔が別々の相手を結ぶ。",
-          "incorrectExplanationJa": "配膳の指示や入室者への振り向きとは解説されていない。 館はマタイが隣の使徒たちに、いま聞いた言葉への注意を促す姿と解説する。腕と顔が別々の相手を結ぶ。",
-          "sources": [
-            {
-              "publisher": "Museo del Cenacolo Vinciano",
-              "title": "A powerful theatrical machine",
-              "url": "https://cenacolovinciano.org/en/story/a-powerful-theatrical-machine/",
-              "checkedAt": "2026-11-02",
-              "claimType": "interpretation",
-              "claimJa": "館はマタイが隣の使徒たちに、いま聞いた言葉への注意を促す姿と解説する。腕と顔が別々の相手を結ぶ。"
-            }
-          ],
-          "difficulty": "medium"
-        },
-        {
-          "id": "milano_last_supper_q3",
-          "questionJa": "乾いた漆喰に描く方法は、レオナルドにどんな自由を与えましたか。",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "描いたあとに壁を移動できた。"
-            },
-            {
-              "id": "B",
-              "textJa": "時間をかけて描き直せた。"
-            },
-            {
-              "id": "C",
-              "textJa": "明かりがなくても絵を描けた。"
-            }
-          ],
-          "correctOptionId": "B",
-          "hintJa": "制作する人にとっての時間を考えてみよう。",
-          "correctExplanationJa": "乾いた壁に描くことで時間をかけて変更を加えられた。じっくり選んだ一筆には、技法上の理由もある。",
-          "incorrectExplanationJa": "壁を移動したり、光なしで描いたりするための選択ではない。 乾いた壁に描くことで時間をかけて変更を加えられた。じっくり選んだ一筆には、技法上の理由もある。",
-          "sources": [
-            {
-              "publisher": "Museo del Cenacolo Vinciano",
-              "title": "The Last Supper",
-              "url": "https://cenacolovinciano.org/en/museum/the-works/the-last-supper-leonardo-da-vinci-1452-1519/",
-              "checkedAt": "2026-11-02",
-              "claimType": "documented_fact",
-              "claimJa": "乾いた壁に描くことで時間をかけて変更を加えられた。じっくり選んだ一筆には、技法上の理由もある。"
-            }
-          ],
-          "difficulty": "easy"
-        }
-      ]
-    },
-    {
-      "schemaVersion": 1,
-      "id": "milano_special_b_la_scala_quiz",
-      "landmarkId": "la_scala_case",
-      "questions": [
-        {
-          "id": "milano_la_scala_b_q1",
-          "questionJa": "初期のスカラ座で、家族は所有する桟敷席をどう扱えましたか。",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "好みに合わせて飾る。"
-            },
-            {
-              "id": "B",
-              "textJa": "公演ごとに指揮者を選ぶ。"
-            },
-            {
-              "id": "C",
-              "textJa": "楽屋口を使える人を決める。"
-            }
-          ],
-          "correctOptionId": "A",
-          "hintJa": "客席の一角が家の部屋に近かった時代の話。",
-          "correctExplanationJa": "桟敷を所有する家族は内装を自分好みにでき、貸したり譲ったりもできた。",
-          "incorrectExplanationJa": "内装の自由から公演の指揮者や楽屋の管理権は導けない。 桟敷を所有する家族は内装を自分好みにでき、貸したり譲ったりもできた。",
-          "sources": [
-            {
-              "publisher": "Museo Teatrale alla Scala",
-              "title": "Curios at La Scala",
-              "url": "https://www.museoscala.org/en/history/theatre/curios-at-la-scala.html",
-              "checkedAt": "2026-11-02",
-              "claimType": "documented_fact",
-              "claimJa": "桟敷を所有する家族は内装を自分好みにでき、貸したり譲ったりもできた。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "milano_la_scala_b_q2",
-          "questionJa": "平土間の席はいつも固定されていた、という主張を疑わせる記録はどれですか。",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "家族が各自の桟敷を飾った。"
-            },
-            {
-              "id": "B",
-              "textJa": "客が平土間で動かせる椅子を借りた。"
-            },
-            {
-              "id": "C",
-              "textJa": "電灯が客席全体を照らした。"
-            }
-          ],
-          "correctOptionId": "B",
-          "hintJa": "主張と同じ場所・同じ物について述べる証拠を探そう。",
-          "correctExplanationJa": "初期の平土間の椅子は可動式で、座る客が借りた。これだけで「いつも固定」は崩れる。",
-          "incorrectExplanationJa": "桟敷の所有と客席の照明はどちらも史実だが、平土間の椅子を動かせたかは示さない。 初期の平土間の椅子は可動式で、座る客が借りた。これだけで「いつも固定」は崩れる。",
-          "sources": [
-            {
-              "publisher": "Museo Teatrale alla Scala",
-              "title": "Curios at La Scala",
-              "url": "https://www.museoscala.org/en/history/theatre/curios-at-la-scala.html",
-              "checkedAt": "2026-11-02",
-              "claimType": "documented_fact",
-              "claimJa": "初期の平土間の椅子は可動式で、座る客が借りた。これだけで「いつも固定」は崩れる。"
-            }
-          ],
-          "difficulty": "medium"
-        },
-        {
-          "id": "milano_la_scala_b_q3",
-          "questionJa": "劇場が本格的に再開する前、人々は廃墟で何をしましたか。",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "桟敷を競売にかけた。"
-            },
-            {
-              "id": "B",
-              "textJa": "稽古用の第二舞台を建てた。"
-            },
-            {
-              "id": "C",
-              "textJa": "普通の椅子を客席にして演奏会を開いた。"
-            }
-          ],
-          "correctOptionId": "C",
-          "hintJa": "音楽を再開するのに何が必要だったのか。",
-          "correctExplanationJa": "戦災後、正式再開に先立つ演奏では、観客が普通の椅子に座った。再開記念公演と区別しよう。",
-          "incorrectExplanationJa": "桟敷の競売や別の稽古場の建設は、この演奏に関する記述ではない。 戦災後、正式再開に先立つ演奏では、観客が普通の椅子に座った。再開記念公演と区別しよう。",
-          "sources": [
-            {
-              "publisher": "Museo Teatrale alla Scala",
-              "title": "History of the Theatre",
-              "url": "https://www.museoscala.org/en/history/theatre/history-of-the-theatre.html",
-              "checkedAt": "2026-11-02",
-              "claimType": "documented_fact",
-              "claimJa": "戦災後、正式再開に先立つ演奏では、観客が普通の椅子に座った。再開記念公演と区別しよう。"
-            }
-          ],
-          "difficulty": "easy"
-        }
-      ]
-    },
-    {
-      "schemaVersion": 1,
-      "id": "milano_special_c_brera_quiz",
-      "landmarkId": "brera_case",
-      "questions": [
-        {
-          "id": "milano_brera_c_q1",
-          "questionJa": "マンテーニャの《死せるキリスト》で、見る人を近くへ引き込む表現は何ですか。",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "遠くまで続く長い行列。"
-            },
-            {
-              "id": "B",
-              "textJa": "身体の長さに沿って見通す極端な構図。"
-            },
-            {
-              "id": "C",
-              "textJa": "嘆く人々の隣に描かれた鑑賞者の肖像。"
-            }
-          ],
-          "correctOptionId": "B",
-          "hintJa": "身体と鑑賞者の立つ場所の関係を考えよう。",
-          "correctExplanationJa": "館は極端な短縮法が見る人を場面の中心へ引き込むと解説する。",
-          "incorrectExplanationJa": "奥へ続く行列でも、鑑賞者を画中に描き込む手法でもない。 館は極端な短縮法が見る人を場面の中心へ引き込むと解説する。",
-          "sources": [
-            {
-              "publisher": "Pinacoteca di Brera",
-              "title": "Lamentation over the Dead Christ",
-              "url": "https://pinacotecabrera.org/en/collezioni/collezione-on-line/lamentation-over-the-dead-christ/",
-              "checkedAt": "2026-11-02",
-              "claimType": "interpretation",
-              "claimJa": "館は極端な短縮法が見る人を場面の中心へ引き込むと解説する。"
-            }
-          ],
-          "difficulty": "easy"
-        },
-        {
-          "id": "milano_brera_c_q2",
-          "questionJa": "1859年のブレラの展覧会は何を祝うものでしたか。",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "中世ミラノの王家の結婚。"
-            },
-            {
-              "id": "B",
-              "textJa": "オペラシーズンの開幕。"
-            },
-            {
-              "id": "C",
-              "textJa": "イタリア統一をめぐる闘いの進展。"
-            }
-          ],
-          "correctOptionId": "C",
-          "hintJa": "画中の衣装が属する時代と、絵を見た人々の時代は違う。",
-          "correctExplanationJa": "独立戦争と統一運動の進展を祝う展覧会に《接吻》が出品された。",
-          "incorrectExplanationJa": "中世風の衣装は王家の結婚の証拠ではなく、この展覧会もオペラ行事ではない。 独立戦争と統一運動の進展を祝う展覧会に《接吻》が出品された。",
-          "sources": [
-            {
-              "publisher": "Pinacoteca di Brera",
-              "title": "The Kiss",
-              "url": "https://pinacotecabrera.org/en/collezioni/collezione-on-line/the-kiss/",
-              "checkedAt": "2026-11-02",
-              "claimType": "documented_fact",
-              "claimJa": "独立戦争と統一運動の進展を祝う展覧会に《接吻》が出品された。"
-            }
-          ],
-          "difficulty": "medium"
-        },
-        {
-          "id": "milano_brera_c_q3",
-          "questionJa": "《接吻》の衣装と最初の公開時の事情を結び付けると、どんな読みができますか。",
-          "options": [
-            {
-              "id": "A",
-              "textJa": "二人の恋に愛国的な意味も重なっている。"
-            },
-            {
-              "id": "B",
-              "textJa": "二人はオペラ衣装を着た歌手である。"
-            },
-            {
-              "id": "C",
-              "textJa": "恋人たちは一つの軍隊の制服を示している。"
-            }
-          ],
-          "correctOptionId": "A",
-          "hintJa": "画面の色と、それを見た人の時代を重ねよう。",
-          "correctExplanationJa": "館の解説では衣装にイタリアとフランスの旗の色が重なり、当時の人は恋とともに愛国的な意味も受け取った。",
-          "incorrectExplanationJa": "衣装を役者の配役や単一の軍の制服と断定する根拠は二資料にない。 館の解説では衣装にイタリアとフランスの旗の色が重なり、当時の人は恋とともに愛国的な意味も受け取った。",
-          "sources": [
-            {
-              "publisher": "Pinacoteca di Brera",
-              "title": "The Kiss",
-              "url": "https://pinacotecabrera.org/en/collezioni/collezione-on-line/the-kiss/",
-              "checkedAt": "2026-11-02",
-              "claimType": "interpretation",
-              "claimJa": "館の解説では衣装にイタリアとフランスの旗の色が重なり、当時の人は恋とともに愛国的な意味も受け取った。"
-            }
-          ],
-          "difficulty": "easy"
-        }
-      ]
-    }
-  ]
+  "sources": {
+    "milano_finale_q1": [
+      {
+        "publisher": "YesMilano",
+        "title": "A Walk on the Navigli",
+        "url": "https://www.yesmilano.it/en/neighborhoods/navigli-see-and-do",
+        "checkedAt": "2026-11-02",
+        "claimType": "documented_fact",
+        "claimJa": "二つの運河が出合うダルセナは旧港。今は夕暮れに人が集う。"
+      }
+    ],
+    "milano_finale_q2": [
+      {
+        "publisher": "YesMilano",
+        "title": "The Navigli District",
+        "url": "https://www.yesmilano.it/en/see-and-do/venues/navigli-district",
+        "checkedAt": "2026-11-02",
+        "claimType": "documented_fact",
+        "claimJa": "大聖堂の建設用大理石はこの水路網を通って市中心部へ運ばれた。"
+      }
+    ],
+    "milano_finale_q3": [
+      {
+        "publisher": "Museo del Cenacolo Vinciano",
+        "title": "Backstage",
+        "url": "https://cenacolovinciano.org/en/museum/backstage/",
+        "checkedAt": "2026-11-02",
+        "claimType": "documented_fact",
+        "claimJa": "保存環境と鑑賞を両立するため、人数と滞在時間を制限する。"
+      }
+    ],
+    "milano_finale_q4": [
+      {
+        "publisher": "Museo Teatrale alla Scala",
+        "title": "Curios at La Scala",
+        "url": "https://www.museoscala.org/en/history/theatre/curios-at-la-scala.html",
+        "checkedAt": "2026-11-02",
+        "claimType": "documented_fact",
+        "claimJa": "平土間の可動席は舞踏会など、上演以外の用途に結びついていた。"
+      }
+    ],
+    "milano_finale_q5": [
+      {
+        "publisher": "YesMilano",
+        "title": "A Walk on the Navigli",
+        "url": "https://www.yesmilano.it/en/neighborhoods/navigli-see-and-do",
+        "checkedAt": "2026-11-02",
+        "claimType": "documented_fact",
+        "claimJa": "洗濯を仕事にしていた人々の石の洗い場が残る。"
+      }
+    ],
+    "milano_castello_q1": [
+      {
+        "publisher": "Comune di Milano",
+        "title": "Museo Pietà Rondanini Michelangelo",
+        "url": "https://www.milanocastello.it/i-musei/museo-pieta-rondanini-michelangelo",
+        "checkedAt": "2026-11-02",
+        "claimType": "documented_fact",
+        "claimJa": "現在の展示室は旧スペイン病院で、病気の兵士もここで療養した。"
+      }
+    ],
+    "milano_castello_q2": [
+      {
+        "publisher": "Comune di Milano",
+        "title": "Museo Pietà Rondanini Michelangelo",
+        "url": "https://www.milanocastello.it/i-musei/museo-pieta-rondanini-michelangelo",
+        "checkedAt": "2026-11-02",
+        "claimType": "documented_fact",
+        "claimJa": "晩年の約十年間に繰り返し作り変えた彫刻だと城の美術館は説明する。"
+      }
+    ],
+    "milano_castello_q3": [
+      {
+        "publisher": "Comune di Milano",
+        "title": "Museo Pietà Rondanini Michelangelo",
+        "url": "https://www.milanocastello.it/i-musei/museo-pieta-rondanini-michelangelo",
+        "checkedAt": "2026-11-02",
+        "claimType": "documented_fact",
+        "claimJa": "現展示では像の周囲から多方向で見られる。正面の写真一枚だけがその姿とは限らない。"
+      }
+    ],
+    "milano_duomo_q1": [
+      {
+        "publisher": "Veneranda Fabbrica del Duomo",
+        "title": "Archaeological Area",
+        "url": "https://www.duomomilano.it/en/art-and-culture/archaeological-area/",
+        "checkedAt": "2026-11-02",
+        "claimType": "documented_fact",
+        "claimJa": "広場の地下の洗礼堂は、新しい大聖堂を建てるために取り壊され、埋められた。"
+      }
+    ],
+    "milano_duomo_q2": [
+      {
+        "publisher": "Veneranda Fabbrica del Duomo",
+        "title": "Archaeological Area",
+        "url": "https://www.duomomilano.it/en/art-and-culture/archaeological-area/",
+        "checkedAt": "2026-11-02",
+        "claimType": "documented_fact",
+        "claimJa": "サン・ジョヴァンニ・アッレ・フォンティは洗礼堂。アンブロジウスがアウグスティヌスに洗礼を授けた場所でもある。"
+      }
+    ],
+    "milano_duomo_q3": [
+      {
+        "publisher": "Veneranda Fabbrica del Duomo",
+        "title": "Support us",
+        "url": "https://www.duomomilano.it/en/support/support-us/",
+        "checkedAt": "2026-11-02",
+        "claimType": "documented_fact",
+        "claimJa": "寄付者は希望すれば、紙とオンラインの名簿に名前を載せられる。"
+      }
+    ],
+    "milano_galleria_q1": [
+      {
+        "publisher": "YesMilano",
+        "title": "Galleria Vittorio Emanuele II",
+        "url": "https://www.yesmilano.it/en/see-and-do/venues/galleria-vittorio-emanuele-ii",
+        "checkedAt": "2026-11-02",
+        "claimType": "documented_fact",
+        "claimJa": "ガッレリアは大聖堂側とスカラ座側をつなぐ。店に用がなくても、人がここを通る理由がある。"
+      }
+    ],
+    "milano_galleria_q2": [
+      {
+        "publisher": "YesMilano",
+        "title": "Galleria Vittorio Emanuele II",
+        "url": "https://www.yesmilano.it/en/see-and-do/venues/galleria-vittorio-emanuele-ii",
+        "checkedAt": "2026-11-02",
+        "claimType": "documented_fact",
+        "claimJa": "立ち話や散策、食事を楽しむ場所として街の暮らしに組み込まれている。"
+      }
+    ],
+    "milano_galleria_bull_city": [
+      {
+        "publisher": "YesMilano",
+        "title": "Galleria Vittorio Emanuele II",
+        "url": "https://www.yesmilano.it/en/see-and-do/venues/galleria-vittorio-emanuele-ii",
+        "checkedAt": "2026-11-02",
+        "claimType": "documented_fact",
+        "claimJa": "ガッレリアの床にある雄牛はトリノ市の紋章。"
+      }
+    ],
+    "milano_last_supper_q1": [
+      {
+        "publisher": "Museo del Cenacolo Vinciano",
+        "title": "A powerful theatrical machine",
+        "url": "https://cenacolovinciano.org/en/story/a-powerful-theatrical-machine/",
+        "checkedAt": "2026-11-02",
+        "claimType": "documented_fact",
+        "claimJa": "絵の主光源は旧食堂の左側からの採光とそろう。それで絵の食卓と実際の部屋が地続きに見える。"
+      }
+    ],
+    "milano_last_supper_q2": [
+      {
+        "publisher": "Museo del Cenacolo Vinciano",
+        "title": "A powerful theatrical machine",
+        "url": "https://cenacolovinciano.org/en/story/a-powerful-theatrical-machine/",
+        "checkedAt": "2026-11-02",
+        "claimType": "interpretation",
+        "claimJa": "館はマタイが隣の使徒たちに、いま聞いた言葉への注意を促す姿と解説する。腕と顔が別々の相手を結ぶ。"
+      }
+    ],
+    "milano_last_supper_q3": [
+      {
+        "publisher": "Museo del Cenacolo Vinciano",
+        "title": "The Last Supper",
+        "url": "https://cenacolovinciano.org/en/museum/the-works/the-last-supper-leonardo-da-vinci-1452-1519/",
+        "checkedAt": "2026-11-02",
+        "claimType": "documented_fact",
+        "claimJa": "乾いた壁に描くことで時間をかけて変更を加えられた。じっくり選んだ一筆には、技法上の理由もある。"
+      }
+    ],
+    "milano_la_scala_b_q1": [
+      {
+        "publisher": "Museo Teatrale alla Scala",
+        "title": "Curios at La Scala",
+        "url": "https://www.museoscala.org/en/history/theatre/curios-at-la-scala.html",
+        "checkedAt": "2026-11-02",
+        "claimType": "documented_fact",
+        "claimJa": "桟敷を所有する家族は内装を自分好みにでき、貸したり譲ったりもできた。"
+      }
+    ],
+    "milano_la_scala_b_q2": [
+      {
+        "publisher": "Museo Teatrale alla Scala",
+        "title": "Curios at La Scala",
+        "url": "https://www.museoscala.org/en/history/theatre/curios-at-la-scala.html",
+        "checkedAt": "2026-11-02",
+        "claimType": "documented_fact",
+        "claimJa": "初期の平土間の椅子は可動式で、座る客が借りた。これだけで「いつも固定」は崩れる。"
+      }
+    ],
+    "milano_la_scala_b_q3": [
+      {
+        "publisher": "Museo Teatrale alla Scala",
+        "title": "History of the Theatre",
+        "url": "https://www.museoscala.org/en/history/theatre/history-of-the-theatre.html",
+        "checkedAt": "2026-11-02",
+        "claimType": "documented_fact",
+        "claimJa": "戦災後、正式再開に先立つ演奏では、観客が普通の椅子に座った。再開記念公演と区別しよう。"
+      }
+    ],
+    "milano_brera_c_q1": [
+      {
+        "publisher": "Pinacoteca di Brera",
+        "title": "Lamentation over the Dead Christ",
+        "url": "https://pinacotecabrera.org/en/collezioni/collezione-on-line/lamentation-over-the-dead-christ/",
+        "checkedAt": "2026-11-02",
+        "claimType": "interpretation",
+        "claimJa": "館は極端な短縮法が見る人を場面の中心へ引き込むと解説する。"
+      }
+    ],
+    "milano_brera_c_q2": [
+      {
+        "publisher": "Pinacoteca di Brera",
+        "title": "The Kiss",
+        "url": "https://pinacotecabrera.org/en/collezioni/collezione-on-line/the-kiss/",
+        "checkedAt": "2026-11-02",
+        "claimType": "documented_fact",
+        "claimJa": "独立戦争と統一運動の進展を祝う展覧会に《接吻》が出品された。"
+      }
+    ],
+    "milano_brera_c_q3": [
+      {
+        "publisher": "Pinacoteca di Brera",
+        "title": "The Kiss",
+        "url": "https://pinacotecabrera.org/en/collezioni/collezione-on-line/the-kiss/",
+        "checkedAt": "2026-11-02",
+        "claimType": "interpretation",
+        "claimJa": "館の解説では衣装にイタリアとフランスの旗の色が重なり、当時の人は恋とともに愛国的な意味も受け取った。"
+      }
+    ]
+  }
 }

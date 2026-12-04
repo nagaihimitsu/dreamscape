@@ -6,6 +6,7 @@ import path from "node:path";
 import { Story } from "inkjs";
 import { buildContent } from "../../scripts/content-pipeline";
 import { changeCatalogEntry, changeQuiz as changeQuizIn, prepareContentFixture, quizSource, storySourceFile } from "./test-fixtures";
+import { quizBlockLines } from "../../scripts/quiz-blocks";
 import battleData from "./generated/content/battles/catalog.json";
 import { quizSchema, type BattleDefinition } from "./schemas";
 import { splitStoryAddress, storyFileOf } from "./story-address";
@@ -16,7 +17,7 @@ let fixture: string;
 const battleId = "milano_last_supper_01";
 const battle = battleData.battles.find((entry) => entry.id === battleId)!;
 const inkPath = storySourceFile(storyFileOf(battle.storyId));
-// The quiz as written in its city's data file; the tests below write invalid values into it on purpose.
+// The quiz as content:build makes it from the battle's quiz blocks and their sources; the tests below write invalid values into it on purpose.
 const quizData: Record<string, any> = quizSource(battle.quizId).quiz;
 
 beforeEach(async () => {
@@ -107,13 +108,42 @@ describe("battle content contract", () => {
     expect(right[2]).not.toMatch(/乾いた|漆喰/);
   });
 
-  it("rejects a missing production quiz reference", async () => {
+  it("makes a battle's quiz from the quiz blocks of its knot, and stops a battle without any", async () => {
+    // The quiz takes the battle's quizId.
     await changeBattle((battle) => {
-      battle.quizId = "missing_quiz";
+      battle.quizId = "renamed_quiz";
+    });
+    const renamed = await buildContent(fixture, false);
+    expect(renamed.quizzes.renamed_quiz).toEqual({ ...quizData, id: "renamed_quiz" });
+    await changeQuiz((quiz) => {
+      quiz.questions.length = 0;
     });
     await expect(buildContent(fixture, false)).rejects.toThrow(
-      "Unknown battle quizId",
+      `クイズの相手 ${battleId} の場面（${battle.storyId}）に、クイズの欄（::: quiz <問題ID>）がありません（Battle without quiz blocks）`,
     );
+  });
+
+  it("stops a quiz block outside a battle's knot, a written quiz call, and sources of no question or none", async () => {
+    const first = quizData.questions[0];
+    await changeInk(`::: quiz ${first.id}`, `-> quiz(1) ->\n::: quiz ${first.id}`);
+    await expect(buildContent(fixture, false)).rejects.toThrow(/`-> quiz\(n\) ->` は書けません（ビルドが欄から作ります）: .+milano_last_supper\.ink:\d+/u);
+    await changeQuiz((quiz) => {
+      quiz.questions[0].sources = undefined;
+    });
+    await expect(buildContent(fixture, false)).rejects.toThrow(`問題 ${first.id} の出典がありません`);
+    // Sources under an ID no block has.
+    await changeQuiz(() => undefined);
+    const { sourcesFile } = quizSource(battle.quizId);
+    const data = JSON.parse(await readFile(path.join(fixture, sourcesFile), "utf8"));
+    data.sources.no_such_question = data.sources[first.id];
+    await writeFile(path.join(fixture, sourcesFile), JSON.stringify(data));
+    await expect(buildContent(fixture, false)).rejects.toThrow(`"sources" の no_such_question に当たるクイズの問題（::: quiz no_such_question）がありません（Sources of no question）`);
+    // A block in a knot no battle points at.
+    await changeQuiz(() => undefined);
+    const file = path.join(fixture, inkPath);
+    const source = await readFile(file, "utf8");
+    await writeFile(file, `${source}\n=== loose_quiz ===\n${quizBlockLines({ ...first, id: "loose_question" }).join("\n")}\n-> END\n`);
+    await expect(buildContent(fixture, false)).rejects.toThrow(/knot loose_quiz を指す相手がいません（Quiz block outside a battle）/u);
   });
 
   it("rejects duplicate battle IDs", async () => {
@@ -125,26 +155,15 @@ describe("battle content contract", () => {
     );
   });
 
-  it("rejects a mismatched landmark", async () => {
-    await changeBattle((battle) => {
-      battle.landmarkId = "duomo_milano";
-    });
-    await expect(buildContent(fixture, false)).rejects.toThrow(
-      "Battle landmark mismatch",
-    );
-  });
-
   it("requires exactly three questions and three distinct options", async () => {
     await changeQuiz((quiz) => {
       quiz.questions.pop();
     });
     await expect(buildContent(fixture, false)).rejects.toThrow("A normal quiz needs three questions; a city finale needs five");
     await changeQuiz((quiz) => {
-      quiz.questions[0].options[0].id = quiz.questions[0].options[1].id;
+      quiz.questions[0].options.pop();
     });
-    await expect(buildContent(fixture, false)).rejects.toThrow(
-      "Duplicate quiz option ID",
-    );
+    await expect(buildContent(fixture, false)).rejects.toThrow(/「answer:」は、出す順に3つ書きます（2つあります。問題 /u);
     await changeQuiz((quiz) => {
       quiz.questions[0].options[0].textJa = quiz.questions[0].options[1].textJa;
     });
@@ -157,7 +176,7 @@ describe("battle content contract", () => {
     await changeQuiz((quiz) => {
       quiz.questions[0].correctOptionId = "D";
     });
-    await expect(buildContent(fixture, false)).rejects.toThrow(/correctOptionId[\s\S]*Invalid option/);
+    await expect(buildContent(fixture, false)).rejects.toThrow(/「correct:」は正しい答えの番号（1・2・3。answer: を書いた順）です/u);
   });
 
   it("requires source evidence with claim category, URL and real calendar date", async () => {
@@ -196,7 +215,9 @@ describe("battle content contract", () => {
   });
 
   it("rejects duplicate production quiz IDs", async () => {
-    await changeQuizIn(fixture, battle.quizId, (quiz, list) => list.push(structuredClone(quiz)));
+    await changeCatalogEntry(fixture, "battles/catalog.json", "battles", "milano_duomo_01", (other: BattleDefinition) => {
+      other.quizId = battle.quizId;
+    });
     await expect(buildContent(fixture, false)).rejects.toThrow(
       "Duplicate quizId",
     );

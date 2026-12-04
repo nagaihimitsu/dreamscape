@@ -108,13 +108,14 @@ describe("Milan city content", () => {
     ).toThrow("Only a city finale has no landmark; it names its city");
   });
 
-  it("rejects a finale quiz from another city", async () => {
+  // The finale's quiz takes its city from the battle (its quiz blocks: docs/16 stage 4b-2), so the two cannot differ.
+  it("rejects a finale of an unknown city", async () => {
     await changeCatalogEntry(fixture, "battles/catalog.json", "battles", "milano_city_boss_01", (finale: { scope?: string; cityId?: string }) => {
       expect(finale.scope).toBe("city_finale");
       finale.cityId = "unknown_city";
     });
     await expect(buildContent(fixture, false)).rejects.toThrow(
-      "City finale quiz mismatch",
+      "Unknown quiz city: milano_finale_quiz",
     );
   });
 
