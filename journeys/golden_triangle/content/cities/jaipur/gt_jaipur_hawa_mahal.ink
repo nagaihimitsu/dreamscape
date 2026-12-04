@@ -342,7 +342,7 @@ wrong: 一般に示される窓の数は953です。年の日数や数珠の玉�
 ::: episode gt_jaipur_finale
 kind: city_finale
 required_episodes: gt_jaipur_main_amber_fort gt_jaipur_main_hawa_mahal gt_jaipur_main_city_palace gt_jaipur_main_jantar_mantar
-epilogue_story: places/gt_jaipur_hotel_hub.gt_jaipur_epilogue
+epilogue_story: gt_jaipur_epilogue
 battle: gt_jaipur_finale_battle
 title: 窓の外へ
 description: 旅の最後の夜、花婿の行列。花嫁の家の門の前で、花婿側の代表として問題に答える。

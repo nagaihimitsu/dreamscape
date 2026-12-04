@@ -14,7 +14,7 @@ kind: city_finale
 when: city luxor
 when: episode eg_cairo_main_great_sphinx
 when: episodes cairo >= 4
-epilogue_story: places/eg_cairo_hotel.eg_cairo_epilogue
+epilogue_story: eg_cairo_epilogue
 battle: eg_cairo_finale_battle
 title: 案内書にないこと
 description: ダリアから宿に伝言が届いた。ギザの台地で、三分ではない案内をするという。

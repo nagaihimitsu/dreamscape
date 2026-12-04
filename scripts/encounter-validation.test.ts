@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import generatedCatalog from "../src/content/generated/content/encounters/catalog.json";
@@ -17,15 +17,13 @@ import { compileInk } from "./ink-validation";
 import { validateQuizEntries } from "./quiz-validation";
 import { validateEncounterContent } from "./encounter-validation";
 import { zodIssues } from "../tests/fixtures/zod-issues";
-import { loadContentSources, storyFile } from "./content-sources";
 
-// These tests check the encounters of a catalog (encounters/catalog.json whose stories are whole files: content:build reads no
-// such file since docs/16 stage 4c-5, so they are only the tests' own data) and Milan's items
+// These tests check the encounters of a catalog (encounters/catalog.json whose stories are the knots of their own files:
+// content:build reads no such file since docs/16 stage 4c-5, so they are only the tests' own data) and Milan's items
 // (cityId "milano", the city of input()); other journeys in the generated catalog (e.g. the sample journey) have their own cities.
 // Milan's encounters became knots of its place files on 2026-11-13 (the Galleria wish the last, without its quiz and lottery), and
 // the tests read them as test data in the catalog form they had until then (tests/fixtures/catalog-encounters/). The wish has the
 // tests' own ID there (test_galleria_wish); here its lottery's prize is Milan's ticket again, as in that catalog.
-const milanLandmarks = new Set(tourismCatalogSchema.parse(tourismData).landmarks.filter((landmark) => landmark.cityId === "milano").map((landmark) => landmark.id));
 const FIXTURE = "tests/fixtures/catalog-encounters";
 const WISH = "test_galleria_wish";
 const fixtureEncounters = (JSON.parse(readFileSync(path.join(FIXTURE, "catalog.json"), "utf8")) as { encounters: EncounterCatalog["encounters"] }).encounters
@@ -35,13 +33,13 @@ const fixtureEncounters = (JSON.parse(readFileSync(path.join(FIXTURE, "catalog.j
 const catalogData = {
   ...generatedCatalog,
   items: generatedCatalog.items.filter((item) => item.cityId === "milano"),
-  encounters: [...generatedCatalog.encounters.filter((event) => milanLandmarks.has(event.landmarkId ?? "") && !event.storyId.includes(".")), ...fixtureEncounters],
+  encounters: fixtureEncounters,
 } as EncounterCatalog;
 const catalog = encounterCatalogSchema.parse(catalogData);
 const paths = catalog.encounters.flatMap((event) => [event.storyId, ...(event.quiz ? [event.quiz.wonStoryId, event.quiz.lostStoryId, event.quiz.alreadyStoryId] : [])]);
-const contentSources = loadContentSources(process.cwd());
-const fixtureStory = (id: string) => path.join(FIXTURE, `${id}.ink`);
-const sources = Object.fromEntries(paths.map((id) => [id, readFileSync(existsSync(fixtureStory(id)) ? fixtureStory(id) : storyFile(contentSources, id)!, "utf8")]));
+// Each story is the knot of its own fixture file (its top diverts to it), checked from the top as validateEncounters reads it.
+const fixtureStory = (knot: string) => path.join(FIXTURE, "encounters", `${knot}.ink`);
+const sources = Object.fromEntries(paths.map((id) => [id, readFileSync(fixtureStory(id), "utf8")]));
 const stories = Object.fromEntries(Object.entries(sources).map(([id, source]) => [id, compileInk(source, `${id}.ink`)]));
 
 function input() {
@@ -202,7 +200,7 @@ describe("encounter content validation", () => {
     expect(() => validateEncounterContent(data)).toThrow("Unknown encounter landmark");
     event.landmarkId = "galleria_vittorio_emanuele_ii";
     const originalWonStoryId = event.quiz!.wonStoryId;
-    event.quiz!.wonStoryId = "encounters/missing";
+    event.quiz!.wonStoryId = "missing";
     expect(() => validateEncounterContent(data)).toThrow("Unknown encounter story");
     event.quiz!.wonStoryId = originalWonStoryId;
     data.catalog.encounters.find((item) => item.id === "castello_pick")!.options[0].responseProfileId = "missing_profile";

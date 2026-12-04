@@ -56,7 +56,7 @@ const at = (day: number, minute: number, extra: (state: GameState) => Partial<Ga
   ...state, ...extra(state), revision: state.revision + 1, travel: { ...state.travel, currentPlaceId: state.travel.hotelPlaceId, day, minute },
 });
 const photo = (state: GameState, imageId: string) =>
-  ({ imageId, cityId: "mihon", day: state.travel.day, minute: state.travel.minute, placeId: "mihon_clock_tower", storyId: `places/smp_mihon_clock_tower.${DATE}` });
+  ({ imageId, cityId: "mihon", day: state.travel.day, minute: state.travel.minute, placeId: "mihon_clock_tower", storyId: DATE });
 const datePlayed = (state: GameState): Partial<GameState> => ({ playedDateIds: [DATE], album: [photo(state, "smp_album_clock_tower")] });
 const flags = (...ids: string[]) => (state: GameState): Partial<GameState> => ({ storyProgress: { ...state.storyProgress, flags: [...state.storyProgress.flags, ...ids] } });
 

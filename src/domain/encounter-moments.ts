@@ -27,9 +27,12 @@ export function visitSlot(priority: VisitPriority | undefined): VisitSlot {
   return typeof priority !== "number" ? "observe" : priority < 0 ? "before" : "after";
 }
 
-/** Story files compared by code units, the same everywhere (not by locale); within one file, in written order. */
+/**
+ * Story files compared by code units, the same everywhere (not by locale); within one file, in written order. A scene's
+ * file is the one that holds its knot; a catalog encounter's story is its own.
+ */
 const byStoryId = (left: MomentEntry, right: MomentEntry) => {
-  const [a, b] = [storyFileOf(left.storyId), storyFileOf(right.storyId)];
+  const [a, b] = [storyFileOf(left.storyId) ?? left.storyId, storyFileOf(right.storyId) ?? right.storyId];
   return a < b ? -1 : a > b ? 1 : (left.order ?? 0) - (right.order ?? 0);
 };
 

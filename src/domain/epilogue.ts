@@ -2,7 +2,6 @@ import { t } from "../i18n";
 import { z } from "zod";
 import { sceneConditionReader } from "./scene-conditions";
 import { episodes, getCityContent, getCityStoryBackground, progression, scenes } from "../content";
-import { knotAddress } from "../content/story-address";
 import {
   beginStory,
   continueStory,
@@ -40,7 +39,7 @@ const narrationScene = (sceneId: string) => scenes.find((scene) => scene.id === 
 export function activeEpilogueStoryId(active: z.infer<typeof activeEpilogueSchema>): string | null {
   const episode = episodes.find((episode) => episode.id === active.episodeId);
   const narration = active.kind === "tour_leg" ? narrationScene(active.episodeId) : undefined;
-  const current = active.kind === "tour_leg" ? narration && knotAddress(narration.story.storyId, narration.story.knot!)
+  const current = active.kind === "tour_leg" ? narration?.story.knot
     : active.kind === "arrival" && episode ? getCityContent(episode.cityId).city.arrivalStoryId : episode?.epilogueStoryId;
   try { if (current && storyFingerprint(current) === active.contentHash) return current; }
   catch { /* Missing or changed content must not be resumed. */ }
@@ -136,7 +135,7 @@ export function beginArrival(state: GameState, logoComplete = false): GameState 
 export function beginTourLegNarration(state: GameState, sceneId: string): GameState {
   const scene = narrationScene(sceneId);
   if (!scene || state.activeEpilogue) return state;
-  const address = knotAddress(scene.story.storyId, scene.story.knot!);
+  const address = scene.story.knot!;
   return { ...state, revision: state.revision + 1, activeEpilogue: {
     episodeId: scene.id, kind: "tour_leg", contentHash: storyFingerprint(address),
     ...checkedStep(beginStory(address, state, variables(state), [], {},

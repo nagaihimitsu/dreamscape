@@ -2,7 +2,7 @@ import { Story } from "inkjs";
 import { SimpleJson } from "inkjs/engine/SimpleJson";
 import { z } from "zod";
 import { presentation, scenes, stories, tagContext } from "../content";
-import { splitStoryAddress, storyFileOf } from "../content/story-address";
+import { knotOf, storyFileOf } from "../content/story-address";
 import { fnvHash } from "../content/fingerprint";
 import {
   CUTIN_KINDS, ITEM_ID, LEAVE_WHO, LETTER_KINDS, LINE_PAUSE_MS, parseStoryTags, PHONE_SIDES, PHOTO_SHOWS, QUIET_SPANS, SCENE_SHAKE_SIZES, STAND_POSITIONS, STORY_CALLS,
@@ -128,22 +128,15 @@ export type { StoryStep } from "./frame-reader";
 export { frameCall } from "./frame-reader";
 
 /**
- * Detect incompatible in-progress saves instead of loading old pointers into edited Ink. A story
- * file's fingerprint is its compiled text's; a place file's knot has the scene's own (the file's
- * declarations, the scene's knots and data, content:build scene-table.ts), so editing another
- * scene of the file keeps a save inside this one.
+ * Detect incompatible in-progress saves instead of loading old pointers into edited Ink. A scene's
+ * fingerprint is its own (its file's declarations, the scene's knots and data, content:build
+ * scene-table.ts), so editing another scene of the file keeps a save inside this one. A knot the
+ * scene table does not list (a catalog encounter's story: the tests' own) has its file's.
  */
 export function storyFingerprint(address: string): string {
-  const { storyId, path } = splitStoryAddress(address);
-  const source = stories[storyId];
+  const source = stories[storyFileOf(address) ?? ""];
   if (!source) throw new Error("シナリオが見つかりません。");
-  if (path !== undefined) {
-    const knot = path.split(".")[0];
-    const scene = scenes.find((item) => item.story.storyId === storyId && item.story.knot === knot);
-    if (!scene) throw new Error("シナリオが見つかりません。");
-    return scene.fingerprint;
-  }
-  return fnvHash(source);
+  return scenes.find((item) => item.story.knot === knotOf(address))?.fingerprint ?? fnvHash(source);
 }
 
 /**
@@ -173,7 +166,7 @@ function compiledStory(file: string): Record<string, unknown> {
 
 function runtime(address: string, saved?: string, memoryIds: readonly string[] = [], inventory: Readonly<Record<string, ItemStatus>> = {},
   conditions: StoryConditionReader = noConditions): Story {
-  const story = new Story(compiledStory(storyFileOf(address)));
+  const story = new Story(compiledStory(storyFileOf(address) ?? ""));
   bindMemoryReader(story, memoryIds, Object.keys(presentation.memories));
   bindItemReader(story, inventory, encounters.items.map((item) => item.id));
   // Read-only and the same for the same state, so Ink may read it ahead (like has_memory).
@@ -233,9 +226,8 @@ export function beginStory(
   story.variablesState.$("heroine_name", heroine_name);
   // The Latin name only where the story declares it (modules.ink does; a learning story's own VARs may not).
   setOptionalVariables(story, { player_name_latin, ...variables });
-  // A place file's scene starts at its knot; its file's top runs nothing.
-  const path = splitStoryAddress(storyId).path;
-  if (path !== undefined) story.ChoosePathString(path);
+  // A scene starts at its knot (or the knot's stitch: its address); its file's top runs nothing.
+  story.ChoosePathString(storyId);
   return readFrame(story, undefined, [], initialBackground, originKnot);
 }
 
@@ -376,9 +368,7 @@ export function readStoryKnotLines(
     if (!/tunnel onwards/u.test(message)) throw new Error(message);
     ended = true;
   };
-  const path = splitStoryAddress(address).path;
-  if (path === undefined) throw new Error("手伝いの knot の住所ではありません。");
-  story.ChoosePathString(path);
+  story.ChoosePathString(address);
   const lines: { text: string; speaker: Speaker }[] = [];
   let speaker: Speaker = "narrator";
   for (let count = 0; story.canContinue && !ended; count++) {
@@ -448,9 +438,8 @@ export function validateStorySnapshot(
     if (story.variablesState.$(name) !== value)
       throw new Error("保存された会話の条件が一致しません。");
   }
-  // Ink starts at turn -1 and increments once for each ChooseChoiceIndex call (and once for the knot a place file's scene starts at).
-  const started = splitStoryAddress(storyId).path !== undefined ? 1 : 0;
-  if (story.state.currentTurnIndex + 1 !== expected.choiceCount + started)
+  // Ink starts at turn -1 and increments once for the knot the scene starts at and once for each ChooseChoiceIndex call.
+  if (story.state.currentTurnIndex + 1 !== expected.choiceCount + 1)
     throw new Error("保存された選択回数が一致しません。");
   const choices = storyChoices(story);
   if (JSON.stringify(choices) !== JSON.stringify(frame.choices))

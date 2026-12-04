@@ -5,7 +5,6 @@ import { WEATHER_KINDS } from "../content/tags";
 import { STICKY_KEYS, stickyOf } from "../story/frame-reader";
 import { sceneConditionReader } from "./scene-conditions";
 import { hasObservation } from "../content/tourism-schemas";
-import { splitStoryAddress } from "../content/story-address";
 import { momentQuizBattle } from "../content/scene-schemas";
 import { applyChoiceEffects, applyDoneEffects, choiceDisplay, sceneOption, type ChoiceDisplay } from "./scene-effects";
 import { mainScene, sceneOfAddress } from "./reservations";
@@ -40,7 +39,7 @@ import {
   validateStorySnapshot,
   type StoryStep,
 } from "../story/runtime";
-import { storyFileOf } from "../content/story-address";
+import { knotOf, storyFileOf } from "../content/story-address";
 import type { GameState, Availability } from "./game";
 import { scoreQuizAnswer } from "./quiz-answer";
 
@@ -238,10 +237,9 @@ function flowVariables(active: Pick<ActiveBattle, "answers" | "phase">) {
   return { quiz_correct: correct, answer_correct: correct, battle_score: passed.filter((answer) => answer.correct).length };
 }
 /** The helper knot of a special battle's claim (`-> <battle>_claim ->`) and, when written, its press (`<battle>_press`). */
-const flowKnotName = (battle: BattleDefinition) => splitStoryAddress(battle.storyId).path ?? storyFileOf(battle.storyId).split("/").at(-1)!;
+const flowKnotName = (battle: BattleDefinition) => knotOf(battle.storyId);
 export const flowClaimKnot = (battle: BattleDefinition) => `${flowKnotName(battle)}_claim`;
 export const flowPressKnot = (battle: BattleDefinition) => `${flowKnotName(battle)}_press`;
-const flowHelperAddress = (battle: BattleDefinition, knot: string) => `${storyFileOf(battle.storyId)}.${knot}`;
 /** The dialogue's round: the last answered question, or the reasoning's from its claim on. */
 function flowDialogueRound(active: ActiveBattle, battle: BattleDefinition): number {
   const config = battle.reasoning;
@@ -507,7 +505,7 @@ export function getReasoningContext(
     const lines: string[] = [];
     let found: { text: string; speaker: string }[] = [];
     // The clue book never stops the screen: content:build stops a helper that errors or reaches a choice.
-    try { found = readStoryKnotLines(flowHelperAddress(battle, knot), variables, sceneConditionReader(state), state.memories, state.inventory); }
+    try { found = readStoryKnotLines(knot, variables, sceneConditionReader(state), state.memories, state.inventory); }
     catch { found = []; }
     for (const line of found)
       if ((!enemyOnly || line.speaker === "enemy") && line.text !== lines.at(-1)) lines.push(line.text);
@@ -522,7 +520,7 @@ export function getReasoningContext(
 
 /** Whether the battle's story file has a knot (a special battle's optional press helper). */
 function storyHasKnot(battle: BattleDefinition, knot: string): boolean {
-  const compiled = stories[storyFileOf(battle.storyId)];
+  const compiled = stories[storyFileOf(battle.storyId) ?? ""];
   if (!compiled) return false;
   const root = (JSON.parse(compiled) as { root: unknown[] }).root;
   const named = root.at(-1);
@@ -874,8 +872,8 @@ function validateBattleRun(state: GameState, active: ActiveBattle, battle: Battl
     return;
   }
   if (!active.storyState) fail();
-  // Ink starts at turn -1, and once more for the knot a place file's scene starts at.
-  const started = splitStoryAddress(battle.storyId).path !== undefined ? 1 : 0;
+  // Ink starts at turn -1, and once more for the knot the scene starts at.
+  const started = 1;
   const variables = flowVariables(active);
   const saved = storyVariables(battle.storyId, active.storyState!, [...Object.keys(variables), "call_arg"]);
   for (const [name, value] of Object.entries(variables))

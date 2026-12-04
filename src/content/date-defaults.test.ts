@@ -5,7 +5,7 @@ const minimal = {
   id: "milano_new_date",
   chapterId: "milano",
   titleJa: "新しい場所",
-  storyId: "milano/new_date",
+  storyId: "milano_new_date",
   backgroundId: "milano_walk_landmark",
 };
 

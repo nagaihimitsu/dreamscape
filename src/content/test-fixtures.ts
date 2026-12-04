@@ -6,6 +6,7 @@ import { journeyFolderIds, loadContentSources, publicRoots, storyFile } from "..
 import { OWN_ARTWORK_KIND } from "../../scripts/image-rights";
 import { copyVoiceRecords } from "../../scripts/voice-records";
 import { quizBlockLines, type BlockQuestion } from "../../scripts/quiz-blocks";
+import { knotOf, storyFileOf } from "./story-address";
 
 /**
  * Build an isolated fixture for tests of content.
@@ -292,17 +293,31 @@ export async function writeCitySection(layer: string, cityId: string, section: s
 }
 
 /**
- * The file (relative to the repository root) that defines story `id`, found
- * the way the build finds it. A test that edits a story in a fixture made by
- * prepareContentFixture writes `path.join(fixture, storySourceFile(id))`, so
- * it keeps working wherever the story's content layer keeps it.
+ * The file (relative to the repository root) that defines story `id` (`places/<file>`), or that holds the knot of a
+ * scene's address (its knot's name, docs/16 stage 4c-3), found the way the build finds it. A test that edits a story
+ * in a fixture made by prepareContentFixture writes `path.join(fixture, storySourceFile(id))`, so it keeps working
+ * wherever the story's content layer keeps it.
  */
 export function storySourceFile(id: string): string {
   const root = path.resolve(".");
-  const file = storyFile(loadContentSources(root), id);
+  const sources = loadContentSources(root);
+  const file = storyFile(sources, id.includes("/") ? id : storyFileOf(id, sources.knotFiles) ?? "");
   if (!file) throw new Error(`No story ${id}`);
   return path.relative(root, file);
 }
+
+type BuiltScenes = { stories: Record<string, string>; scenes: { scenes: { story: { storyId: string; knot?: string } }[] } };
+/** The story ID of the file that holds a scene's knot, in a build's result (content:build's scene table names it). */
+export function sceneFile(result: BuiltScenes, address: string): string {
+  const scene = result.scenes.scenes.find((item) => item.story.knot === knotOf(address));
+  if (!scene) throw new Error(`No scene ${address}`);
+  return scene.story.storyId;
+}
+/**
+ * The compiled story (Ink JSON) that holds a scene's knot, in a build's result: a test starts it at the address
+ * (`story.ChoosePathString(address)`) as the game does (docs/16 stage 4c-3).
+ */
+export const sceneStory = (result: BuiltScenes, address: string): string => result.stories[sceneFile(result, address)];
 
 /**
  * One knot of a place file's source (cities/<city>/…): its text from its line `=== <knot> ===` to the

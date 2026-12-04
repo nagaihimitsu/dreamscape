@@ -169,11 +169,10 @@ const conditionOf = (value: string, where: string): Condition => {
 };
 
 /**
- * The entry a block writes (only its own fields, with what its place tells: the city of `cityId` and the story address
- * of the scene below it), its keys in the kind's order. `cityId`: the city of the block's folder; `storyId`: the
- * story the block is in (a scene is `<storyId>.<knot>`).
+ * The entry a block writes (only its own fields, with what its place tells: the city of `cityId` and the address of the
+ * scene below it, its knot's name: docs/16 stage 4c-3), its keys in the kind's order. `cityId`: the city of the block's folder.
  */
-export function blockEntry(block: RegistrationBlock, file: string, place: { cityId?: string; storyId: string }): Record<string, unknown> {
+export function blockEntry(block: RegistrationBlock, file: string, place: { cityId?: string }): Record<string, unknown> {
   const kind = KINDS.get(block.kind);
   if (!kind) throw new Error(`知らない欄です（::: ${block.kind}）: ${file}:${block.line}`);
   const byName = new Map(kind.fields.map((field) => [blockFieldName(field.key), field]));
@@ -225,7 +224,7 @@ export function blockEntry(block: RegistrationBlock, file: string, place: { city
   }
   if (kind.cityKey && place.cityId && entry[kind.cityKey] === undefined) entry[kind.cityKey] = place.cityId;
   if (kind.scene && entry[kind.scene.key] === undefined && block.below?.scene === kind.scene.kind)
-    entry[kind.scene.key] = `${place.storyId}.${block.below.knot}`;
+    entry[kind.scene.key] = block.below.knot;
   return entry;
 }
 
@@ -274,7 +273,7 @@ function fieldLines(spec: FieldSpec, value: unknown): string[] | undefined {
 /**
  * An entry written as a block: its lines (the opening `::: <kind> <id>` and the closing `:::` included) and the rest of
  * the entry, for the data file (the fields a block does not have, and the values it cannot write). What `place` tells is
- * left out: the city of its folder, and the scene of the knot right below the block (`scene`, its story address).
+ * left out: the city of its folder, and the scene of the knot right below the block (`scene`, its knot's name).
  */
 export function registrationBlock(kind: RegistrationKind, id: string, entry: Record<string, unknown>,
   place: { cityId?: string; scene?: string } = {}): { lines: string[]; rest: Record<string, unknown> } {

@@ -9,7 +9,7 @@ describe("battlePartner", () => {
   ];
   const cityIds = ["cairo", "luxor"];
   const battle = (id: string, enemyNameJa: string, file: string, cityId?: string) =>
-    ({ id, storyId: `places/${file}.${id}`, enemyNameJa, ...(cityId ? { cityId } : {}) });
+    ({ id, storyFile: `places/${file}`, enemyNameJa, ...(cityId ? { cityId } : {}) });
 
   it("takes the portrait assignment first", () => {
     expect(battlePartner(battle("b1", "ダリア", "eg_cairo_great_sphinx"), { b1: "gt_other" }, people, cityIds)).toBe("gt_other");

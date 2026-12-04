@@ -4,11 +4,10 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { Story } from "inkjs";
 import { buildContent } from "../../scripts/content-pipeline";
-import { changeCatalogEntry, prepareContentFixture, storySourceFile } from "./test-fixtures";
+import { changeCatalogEntry, prepareContentFixture, sceneStory, storySourceFile } from "./test-fixtures";
 import { validateJourney } from "../../scripts/journey-validation";
 import { battleCatalogSchema, battleSchema, quizSchema } from "./schemas";
 import { journeySchema } from "./journey-schemas";
-import { splitStoryAddress } from "./story-address";
 import { tourismCatalogSchema } from "./tourism-schemas";
 import { getCities } from ".";
 // Read-only data comes from the generated mirror; fixture edits use changeCatalogEntry.
@@ -163,12 +162,12 @@ describe("Milan city content", () => {
       [4, true],
     ] as const) {
       // The epilogue is a knot of the finale's place file: its file's story, started at the knot as the game starts it.
-      const { storyId, path: knot } = splitStoryAddress(finale.epilogueStoryId!);
-      const story = new Story(result.stories[storyId]);
+      const knot = finale.epilogueStoryId!;
+      const story = new Story(sceneStory(result, knot));
       // The Darsena's file calls cond("…") in the confession (the game binds it for every scene); the epilogue's
       // versions depend on the relationship only, so the epilogue itself never asks it.
       story.BindExternalFunction("cond", (text: unknown) => { throw new Error(`The epilogue reads cond("${String(text)}")`); }, true);
-      if (knot !== undefined) story.ChoosePathString(knot);
+      story.ChoosePathString(knot);
       story.variablesState.$("romance_stage", stage);
       story.variablesState.$("ending_reached", dating);
       const lines: string[] = [];

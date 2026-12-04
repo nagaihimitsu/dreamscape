@@ -279,7 +279,7 @@ kind: city_finale
 when: battle smp_mihon_main_clock_tower_battle
 when: battle smp_mihon_special_b_market
 when: battle smp_mihon_special_c_library
-epilogue_story: places/smp_mihon_hotel.smp_mihon_epilogue
+epilogue_story: smp_mihon_epilogue
 battle: smp_mihon_finale_battle
 title: 時計を動かす日
 description: 町長のハンナが、時計を動かす図面を広げている。

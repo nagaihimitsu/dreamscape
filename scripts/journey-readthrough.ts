@@ -1,6 +1,5 @@
 import { storyFrom } from "./ink-story";
 import type { GeneratedScenes, SceneEntry } from "../src/content/scene-schemas";
-import { knotAddress } from "../src/content/story-address";
 import { landmarkParts, type VisitPart } from "../src/content/tourism-schemas";
 import { parseStoryTags, type TagContext } from "../src/content/tags";
 import { bindItemReader } from "../src/story/items";
@@ -121,7 +120,7 @@ export function journeyReadthrough(input: ReadthroughInput): string[] {
     for (const scene of order) {
       const compiled = input.stories[scene.story.storyId];
       if (!compiled) continue;
-      out.push(`  ── ${scene.id}（${scene.story.knot ? knotAddress(scene.story.storyId, scene.story.knot) : scene.story.storyId}）`);
+      out.push(`  ── ${scene.id}（${scene.story.knot ?? scene.story.storyId}）`);
       scenePaths(scene, compiled, input.context, max).forEach((path, index) => {
         out.push(`    〔道 ${index + 1}〕`, ...path.map((line) => `      ${line}`));
       });
@@ -157,7 +156,7 @@ export function journeyReadthrough(input: ReadthroughInput): string[] {
       for (const scene of order) {
         const compiled = input.stories[scene.story.storyId];
         if (!compiled) continue;
-        out.push(`  ── ${scene.id}（${scene.story.knot ? knotAddress(scene.story.storyId, scene.story.knot) : scene.story.storyId}）`);
+        out.push(`  ── ${scene.id}（${scene.story.knot ?? scene.story.storyId}）`);
         scenePaths(scene, compiled, input.context, max).forEach((path, index) => out.push(`    〔道 ${index + 1}〕`, ...path.map((line) => `      ${line}`)));
         out.push("");
       }

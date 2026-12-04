@@ -5,7 +5,7 @@ import { conditionText } from "../src/content/condition-text";
 
 const story = (text: string) => readScenarioBlocks(text, "cities/cairo/eg_cairo_citadel.ink");
 const entryOf = (text: string, index = 0) => blockEntry(story(text).registrations[index], "cities/cairo/eg_cairo_citadel.ink",
-  { cityId: "cairo", storyId: "places/eg_cairo_citadel" });
+  { cityId: "cairo" });
 
 describe("registration blocks (docs/16 stage 4c-2)", () => {
   it("names a field by its JSON key without Ja and Id", () => {
@@ -34,7 +34,7 @@ describe("registration blocks (docs/16 stage 4c-2)", () => {
     // The blocks leave blank lines: Ink's line numbers stay the file's.
     expect(source.split("\n").slice(0, 10).every((line) => line === "")).toBe(true);
     expect(registrations.map((block) => block.below)).toEqual([{ knot: "eg_cairo_citadel_guide", scene: "guide" }, { knot: "eg_cairo_citadel_guide", scene: "guide" }]);
-    expect(entryOf(text)).toEqual({ cityId: "cairo", nameJa: "シタデル", guideStoryId: "places/eg_cairo_citadel.eg_cairo_citadel_guide",
+    expect(entryOf(text)).toEqual({ cityId: "cairo", nameJa: "シタデル", guideStoryId: "eg_cairo_citadel_guide",
       clueIds: ["eg_a", "eg_b"], order: ["guide", "battle", "observe"], observation: true });
   });
 
@@ -75,14 +75,14 @@ describe("registration blocks (docs/16 stage 4c-2)", () => {
 
   it("writes an entry as a block that reads back into it, the rest for the data file", () => {
     const kind = registrationKind("date")!;
-    const entry = { id: "eg_d", kind: "normal", chapterId: "cairo", titleJa: "川", storyId: "places/eg_cairo_citadel.eg_d", minAffection: 0,
+    const entry = { id: "eg_d", kind: "normal", chapterId: "cairo", titleJa: "川", storyId: "eg_d", minAffection: 0,
       when: { all: [{ episodeCompleted: "eg_e" }, { not: { couple: true } }] }, validationContexts: [{ romanceStage: 1, confessionReady: false }] };
-    const { lines, rest } = registrationBlock(kind, "eg_d", entry, { cityId: "cairo", scene: "places/eg_cairo_citadel.eg_d" });
+    const { lines, rest } = registrationBlock(kind, "eg_d", entry, { cityId: "cairo", scene: "eg_d" });
     expect(lines).toEqual(["::: date eg_d", "kind: normal", "title: 川", "min_affection: 0", "when: episode eg_e", "when: not couple", ":::"]);
     expect(rest).toEqual({ id: "eg_d", validationContexts: entry.validationContexts });
     const read = entryOf([...lines, "=== eg_d ===", "# scene: date"].join("\n"));
     const { validationContexts: _contexts, id: _id, ...own } = entry;
-    expect(read).toEqual({ ...own, storyId: "places/eg_cairo_citadel.eg_d" });
+    expect(read).toEqual({ ...own, storyId: "eg_d" });
   });
 
   it("writes a condition as text only when the text reads back into it", () => {

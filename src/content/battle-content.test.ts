@@ -5,18 +5,17 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { Story } from "inkjs";
 import { buildContent } from "../../scripts/content-pipeline";
-import { changeCatalogEntry, changeQuiz as changeQuizIn, prepareContentFixture, quizSource, storySourceFile } from "./test-fixtures";
+import { changeCatalogEntry, changeQuiz as changeQuizIn, prepareContentFixture, quizSource, sceneStory, storySourceFile } from "./test-fixtures";
 import { quizBlockLines } from "../../scripts/quiz-blocks";
 import battleData from "./generated/content/battles/catalog.json";
 import { quizSchema, type BattleDefinition } from "./schemas";
-import { splitStoryAddress, storyFileOf } from "./story-address";
 import { parseStoryTags } from "./tags";
 
 let fixture: string;
 /** The Last Supper battle; its quiz and Ink (a knot of its place file), edited below, are found by their IDs. */
 const battleId = "milano_last_supper_01";
 const battle = battleData.battles.find((entry) => entry.id === battleId)!;
-const inkPath = storySourceFile(storyFileOf(battle.storyId));
+const inkPath = storySourceFile(battle.storyId);
 // The quiz as content:build makes it from the battle's quiz blocks and their sources; the tests below write invalid values into it on purpose.
 const quizData: Record<string, any> = quizSource(battle.quizId).quiz;
 
@@ -91,8 +90,8 @@ describe("battle content contract", () => {
 
   it("uses distinct correct/wrong reactions and completes the ending without UI prose", async () => {
     const result = await buildContent(fixture, false);
-    const { storyId, path: knot } = splitStoryAddress(result.battles.find((item) => item.id === battleId)!.storyId);
-    const parts = (answers: boolean[]) => dialogueParts(result.stories[storyId], answers, knot);
+    const knot = result.battles.find((item) => item.id === battleId)!.storyId;
+    const parts = (answers: boolean[]) => dialogueParts(sceneStory(result, knot), answers, knot);
     const right = parts([true, true, true]);
     const wrong = parts([false, false, false]);
     expect(right).toHaveLength(4);

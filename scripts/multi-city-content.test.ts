@@ -6,7 +6,6 @@ import { buildContent } from "./content-pipeline";
 import { validateCityLinks } from "./city-links";
 import { readJourneyCatalog, readJourneyManifests } from "./content-sources";
 import { citySchema } from "../src/content/schemas";
-import { splitStoryAddress } from "../src/content/story-address";
 import { blocksToDataFiles, cityDataFile, placeKnot, prepareContentFixture, readCatalogPart, readCitySection, storySourceFile, writeCatalogPart, writeCitySection } from "../src/content/test-fixtures";
 
 let root: string;
@@ -63,9 +62,9 @@ async function addSecondCity() {
   const copied = battles.battles.filter((battle: any) => chosenEpisodes.some((episode: any) => episode.battleId === battle.id));
   // Each copy's scene is its knot copied, renamed, into the copied city's own place file.
   const battleFile = `${second.id}_battles`;
-  const knotOf = (battle: any) => splitStoryAddress(battle.storyId).path!;
+  const knotOf = (battle: any) => battle.storyId as string;
   battles.battles.push(...copied.map((battle: any) => ({ ...battle, id: prefix(battle.id), quizId: prefix(battle.quizId),
-    storyId: `places/${battleFile}.${prefix(knotOf(battle))}`,
+    storyId: prefix(knotOf(battle)),
     ...(battle.cityId ? { cityId: second.id } : {}), landmarkId: battle.landmarkId && prefix(battle.landmarkId) })));
   await setCatalog("battles/catalog.json", battles);
   // The knots keep their lines, their quiz blocks' questions renamed; their sources go to the copied city's data file under the new IDs.
@@ -73,8 +72,7 @@ async function addSecondCity() {
   const sources: Record<string, unknown> = {};
   const knots: string[] = [];
   for (const battle of copied) {
-    const { storyId } = splitStoryAddress(battle.storyId);
-    const source = await readFile(path.join(root, storySourceFile(storyId)), "utf8");
+    const source = await readFile(path.join(root, storySourceFile(knotOf(battle))), "utf8");
     knots.push(placeKnot(source, knotOf(battle)).text.replace(`=== ${knotOf(battle)} ===`, `=== ${prefix(knotOf(battle))} ===`)
       .replace(/^(\s*::: quiz )(\S+)$/gmu, (_, open: string, id: string) => {
         sources[prefix(id)] = milanSources[id];

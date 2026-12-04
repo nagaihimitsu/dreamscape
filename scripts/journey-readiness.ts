@@ -1,4 +1,4 @@
-import { splitStoryAddress, STORY_ADDRESS_PATTERN } from "../src/content/story-address";
+import { STORY_ADDRESS_PATTERN, storyFileOf } from "../src/content/story-address";
 import { z } from "zod";
 import { citySchema, battleCatalogSchema, dateCatalogSchema, presentationSchema, quizSchema } from "../src/content/schemas";
 import { dateDestinationsSchema } from "../src/content/date-destinations";
@@ -266,19 +266,14 @@ export function journeyReadinessInput(sources: ContentSources, journeyId: string
   const storyIds = new Set(sources.storyFiles.map((story) => story.id));
   const battles = parseCatalog(sources, battleCatalogSchema, "battles/catalog.json").battles;
   return { trip, cities, quizzes, sampleLeftovers: journeySampleLeftovers(sources, journeyId), journey: parseCatalog(sources, journeySchema, "progression/journey.json"),
-    momentQuizIds: momentQuizBattleIds(battles, (storyId) => sources.storyFiles.find((story) => story.id === storyId)?.source),
+    momentQuizIds: momentQuizBattleIds(battles, (storyId) => sources.storyFiles.find((story) => story.id === storyId)?.source, sources.knotFiles),
     tourism: parseCatalog(sources, tourismCatalogSchema, "tourism/catalog.json"),
     backgrounds: parseCatalog(sources, presentationSchema, "romance/presentation.json").backgrounds,
     dates: parseCatalog(sources, dateCatalogSchema, "romance/date_catalog.json").dates,
     destinations: parseCatalog(sources, dateDestinationsSchema, "romance/date_destinations.json").destinations,
     battles,
-    // A place file's knot (stage 3a): its file exists and has the knot (=== name ===).
-    storyExists: (id) => {
-      const { storyId, path: knot } = splitStoryAddress(id);
-      if (!STORY_ADDRESS_PATTERN.test(id) || !storyIds.has(storyId)) return false;
-      const source = sources.storyFiles.find((story) => story.id === storyId)!.source;
-      return knot === undefined || new RegExp(`^\\s*={2,}\\s*${knot.split(".")[0]}\\b`, "mu").test(source);
-    },
+    // A scene's knot (docs/16 stage 4c-3): a story of the content has a knot of that name (=== name ===).
+    storyExists: (id) => STORY_ADDRESS_PATTERN.test(id) && storyIds.has(storyFileOf(id, sources.knotFiles) ?? ""),
     assetExists: (assetPath) => servedFile(sources.publicFiles, assetPath) !== undefined };
 }
 

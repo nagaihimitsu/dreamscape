@@ -133,9 +133,9 @@ describe("loadContentSources with journey layers", () => {
     city(MILANO, "milano");
     write(`${MILANO}/cities/milano/milano_cafe.ink`, "cafe");
   });
-  const JAIPUR_BATTLE = { id: "jaipur_battle", quizId: "gt_q_j", storyId: "places/gt_jaipur_palace.gt_jaipur_finale", landmarkId: null,
+  const JAIPUR_BATTLE = { id: "jaipur_battle", quizId: "gt_q_j", storyId: "gt_jaipur_finale", landmarkId: null,
     scope: "city_finale", cityId: "jaipur" };
-  const DELHI_BATTLE = { id: "delhi_battle", quizId: "gt_q_b", storyId: "places/gt_delhi_fort.gt_delhi_fort_battle", landmarkId: "red_fort" };
+  const DELHI_BATTLE = { id: "delhi_battle", quizId: "gt_q_b", storyId: "gt_delhi_fort_battle", landmarkId: "red_fort" };
 
   it("merges catalogs in layer order, a journey's data file before its cities' in the manifest's order, with the file of every entry", () => {
     const sources = loadContentSources(root);

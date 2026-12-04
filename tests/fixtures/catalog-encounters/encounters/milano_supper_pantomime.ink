@@ -1,4 +1,4 @@
-// Test fixture (not game content): this encounter's story in the one-scene form of a catalog encounter, as Milan had it
+// Test fixture (not game content): this encounter's story as a catalog encounter (its story the knot of its own file), as Milan had it
 // until 2026-11-13 (the game's is a knot of a place file). For the tests of the catalog encounters' checks.
 // 道中交流「広場の無声映画」（encounters/catalog.json の supper_pantomime）。
 // 今は起こらない：条件『最後の晩餐を終えた』（入場ルールの when の episodeCompleted）は、最後の晩餐のバトルを終えると満たす。その後は交流が始まる観察がない。
@@ -7,6 +7,10 @@
 VAR player_name = ""
 VAR heroine_name = ""
 VAR player_address = ""
+
+-> milano_supper_pantomime
+
+=== milano_supper_pantomime ===
 
 # background: milano_refectory
 # speaker: narrator

@@ -52,7 +52,7 @@ INCLUDE modules.ink
 kind: city_finale
 battle: milano_city_boss_01
 required_episodes: milano_duomo_episode milano_galleria_episode milano_last_supper_episode milano_castello_episode
-epilogue_story: places/milano_darsena.milano_epilogue
+epilogue_story: milano_epilogue
 title: この十秒を誰に渡す
 description: ダルセナで小さなラジオが始まる。旅の音を一つだけ選んでほしいという。
 clear_title: ミラノ 都市クリア

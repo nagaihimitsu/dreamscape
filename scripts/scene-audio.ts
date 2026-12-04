@@ -5,8 +5,8 @@ import { taggedLines } from "./line-tag-text";
 // content:build's index of what each scene lets the player hear (2026-11-13, 旅の音楽室; src/content/scene-audio.ts):
 // the `# voice:` lines with their text and the tracks `# bgm:` names, read statically from each story's source
 // (line-tag-text.ts), so a line in a branch no walk takes counts too. A place file's tags go under their knot's address
-// (`places/<file>.<knot>`, a helper knot's under its own: the scene table lists the knots each scene calls); a tag above
-// the file's first knot goes under the file. Pure; light module.
+// (its name, docs/16 stage 4c-3; a helper knot's under its own: the scene table lists the knots each scene calls); a tag
+// above the file's first knot goes under the file. Pure; light module.
 
 /** The index of `stories` (each story's ID and its authored source), only the stories with a voice or a track. */
 export function sceneAudioOf(stories: readonly { id: string; source: string }[]): SceneAudio {
@@ -14,7 +14,7 @@ export function sceneAudioOf(stories: readonly { id: string; source: string }[])
   for (const { id, source } of stories) {
     for (const tag of taggedLines(source, ["voice", "bgm"])) {
       if (!tag.value) continue;
-      const address = tag.knot ? `${id}.${tag.knot}` : id;
+      const address = tag.knot ?? id;
       const entry = index[address] ??= { voices: [], bgm: [] };
       if (tag.key === "voice") {
         if (!entry.voices.some((voice) => voice.id === tag.value)) entry.voices.push({ id: tag.value, textJa: tag.text ?? "" });

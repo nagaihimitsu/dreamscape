@@ -4,9 +4,8 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { Story } from "inkjs";
 import { buildContent } from "../../scripts/content-pipeline";
-import { changeCatalogEntry, placeKnot, prepareContentFixture, replaceFixtureFile, storySourceFile } from "./test-fixtures";
+import { changeCatalogEntry, placeKnot, prepareContentFixture, replaceFixtureFile, sceneStory, storySourceFile } from "./test-fixtures";
 import catalogData from "./generated/content/tourism/catalog.json";
-import { splitStoryAddress } from "./story-address";
 import type { TourismCatalog } from "./tourism-schemas";
 import { resolvePublicFile } from "../../scripts/public-assets";
 
@@ -66,9 +65,9 @@ describe("tourism content contract", () => {
       expect.objectContaining({ id: "last_supper_matthew", region: null }),
     ]);
     // The guide is a knot of its place file: the file's story, started at the knot as the game starts it.
-    const { storyId, path: knot } = splitStoryAddress(result.tourism.landmarks.find((landmark) => landmark.id === landmarkId)!.guideStoryId!);
-    const story = new Story(result.stories[storyId]);
-    if (knot !== undefined) story.ChoosePathString(knot);
+    const knot = result.tourism.landmarks.find((landmark) => landmark.id === landmarkId)!.guideStoryId!;
+    const story = new Story(sceneStory(result, knot));
+    story.ChoosePathString(knot);
     story.variablesState.$("heroine_name", "紫乃");
     story.variablesState.$("player_address", "航さん");
     const lines: string[] = [];
@@ -168,11 +167,11 @@ describe("tourism content contract", () => {
       ["cityId", "Unknown tourism city/landmark"],
       ["imageAssetId", "Unknown tourism imageAssetId: last_supper"],
       ["battleId", "Tourism battle landmark mismatch: last_supper"],
-      ["guideStoryId", "Unknown tourism guideStoryId: places/milano_last_supper.missing_guide"],
+      ["guideStoryId", "Unknown scene knot: missing_guide"],
     ] as const) {
       await changeEntry("landmarks", landmarkId, (landmark) => {
         landmark[field] =
-          field === "guideStoryId" ? "places/milano_last_supper.missing_guide" : "missing";
+          field === "guideStoryId" ? "missing_guide" : "missing";
       });
       // The guide's knot goes too (a knot no catalog points at stops the build first); the guide is checked last.
       if (field === "guideStoryId") await withoutGuideKnot();

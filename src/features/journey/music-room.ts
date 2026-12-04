@@ -2,7 +2,6 @@ import { readLineId } from "../../components/read-skip";
 import type { MusicPlay } from "../../content/music";
 import type { SceneAudio } from "../../content/scene-audio";
 import type { SceneAt } from "../../content/scene-schemas";
-import { knotAddress } from "../../content/story-address";
 import type { RoomScene } from "../../domain/scene-completed";
 import { t } from "../../i18n";
 
@@ -19,7 +18,7 @@ export { sceneCompleted, type RoomGame, type RoomScene } from "../../domain/scen
 export function sceneAddresses(scene: Pick<RoomScene, "story" | "knots">): string[] {
   const { storyId, knot } = scene.story;
   if (knot === undefined) return [storyId];
-  return [...new Set([knot, ...scene.knots])].map((name) => `${storyId}.${name}`);
+  return [...new Set([knot, ...scene.knots])];
 }
 
 /** A track of the room: its ID and what it is for (the credits' words). */
@@ -150,7 +149,7 @@ export function readStoryKey(scene: Pick<RoomScene, "id" | "kind" | "main" | "st
   if (main && "date" in main) return main.date;
   if (main && "battle" in main) return main.battle;
   const { storyId, knot } = scene.story;
-  return knot === undefined ? storyId : knotAddress(storyId, knot);
+  return knot ?? storyId;
 }
 
 /**

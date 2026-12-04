@@ -103,21 +103,21 @@ const sameLine = (left: TaggedLine, right: TaggedLine) =>
  * The album images with where a line's `# photo:` takes each (2026-11-20 user decision: once the journey is over, 旅の記録's
  * 「写真」 shows in grey the photos not taken yet): the city of the scene whose lines have the first such line, in the order
  * of `stories` (each story's ID and its authored source) and their lines, and that line's `# photo_caption:`. A place file's
- * line is its knot's (`places/<file>.<knot>`), read by the scenes of that knot and by those that call it. An image no line takes (only a `# recall:` names it, or nothing does), or whose line no scene
+ * line is its knot's (its name), read by the scenes of that knot and by those that call it. An image no line takes (only a `# recall:` names it, or nothing does), or whose line no scene
  * reads, has none. Pure.
  */
 export function withPhotoSpots(images: readonly AlbumImage[], stories: readonly { id: string; source: string }[],
   scenes: readonly PhotoScene[]): AlbumImage[] {
   const cityOf = new Map<string, string>();
   for (const { cityId, story: { storyId, knot }, knots } of scenes)
-    for (const address of knot === undefined ? [storyId] : [knot, ...knots].map((name) => `${storyId}.${name}`))
+    for (const address of knot === undefined ? [storyId] : [knot, ...knots])
       if (!cityOf.has(address)) cityOf.set(address, cityId);
   const spots = new Map<string, NonNullable<AlbumImage["photo"]>>();
   for (const { id, source } of stories) {
     const tags = taggedLines(source, ["photo", "photo_caption"]);
     for (const tag of tags) {
       if (tag.key !== "photo" || !tag.value || spots.has(tag.value)) continue;
-      const cityId = cityOf.get(tag.knot ? `${id}.${tag.knot}` : id);
+      const cityId = cityOf.get(tag.knot ?? id);
       if (cityId === undefined) continue;
       const caption = tags.find((other) => other.key === "photo_caption" && other.value && sameLine(other, tag))?.value;
       spots.set(tag.value, { cityId, ...(caption ? { caption } : {}) });

@@ -13,7 +13,7 @@
       "luxor_deir_el_medina"
     ],
     "productionStatus": "complete",
-    "arrivalStoryId": "places/eg_luxor_hotel.eg_luxor_arrival",
+    "arrivalStoryId": "eg_luxor_arrival",
     "backdropAssetId": "eg_img_luxor_temple"
   },
   "travel": {

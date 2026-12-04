@@ -27,7 +27,7 @@
       "landmarkId": "duomo_milano",
       "titleJa": "切れた三本目",
       "descriptionJa": "切れた三本目。この場所で選べる小さな出会い。",
-      "storyId": "encounters/milano_duomo_string",
+      "storyId": "milano_duomo_string",
       "options": [
         {
           "id": "coil",
@@ -61,7 +61,7 @@
       "landmarkId": "last_supper",
       "titleJa": "広場の無声映画",
       "descriptionJa": "広場の無声映画。この場所で選べる小さな出会い。",
-      "storyId": "encounters/milano_supper_pantomime",
+      "storyId": "milano_supper_pantomime",
       "options": [
         {
           "id": "act",
@@ -94,7 +94,7 @@
       "landmarkId": "galleria_vittorio_emanuele_ii",
       "titleJa": "版の実演、手はポケットに",
       "descriptionJa": "版の実演、手はポケットに。商品・価格・出店はゲーム内の創作。",
-      "storyId": "encounters/milano_galleria_print",
+      "storyId": "milano_galleria_print",
       "options": [
         {
           "id": "pay",
@@ -127,7 +127,7 @@
       "landmarkId": "galleria_vittorio_emanuele_ii",
       "titleJa": "券を一枚、手の中へ",
       "descriptionJa": "券を一枚、手の中へ。商品・価格・出店はゲーム内の創作。",
-      "storyId": "encounters/milano_galleria_ticket_press",
+      "storyId": "milano_galleria_ticket_press",
       "options": [
         {
           "id": "press",
@@ -164,7 +164,7 @@
       "landmarkId": "la_scala_case",
       "titleJa": "喉飴を噛む人",
       "descriptionJa": "喉飴を噛む人。商品・価格・出店はゲーム内の創作。",
-      "storyId": "encounters/milano_scala_mint",
+      "storyId": "milano_scala_mint",
       "options": [
         {
           "id": "buy",
@@ -197,7 +197,7 @@
       "landmarkId": "castello_sforzesco",
       "titleJa": "弦を一本、余らせて",
       "descriptionJa": "弦を一本、余らせて。この場所で選べる小さな出会い。",
-      "storyId": "encounters/milano_castello_pick",
+      "storyId": "milano_castello_pick",
       "options": [
         {
           "id": "give",
@@ -234,7 +234,7 @@
       "landmarkId": "brera_case",
       "titleJa": "モデルは五秒",
       "descriptionJa": "モデルは五秒。この場所で選べる小さな出会い。",
-      "storyId": "encounters/milano_brera_sitter",
+      "storyId": "milano_brera_sitter",
       "options": [
         {
           "id": "pose",
@@ -283,7 +283,7 @@
       ],
       "titleJa": "試験用の願掛け",
       "descriptionJa": "試験用の願掛け。クイズと展示券のくじがある。",
-      "storyId": "encounters/test_galleria_wish",
+      "storyId": "test_galleria_wish",
       "repeatable": true,
       "options": [
         {
@@ -336,9 +336,9 @@
         },
         "chancePercent": 25,
         "rewardItemId": "test_galleria_wish_ticket",
-        "wonStoryId": "encounters/test_galleria_wish_won",
-        "lostStoryId": "encounters/test_galleria_wish_lost",
-        "alreadyStoryId": "encounters/test_galleria_wish_already"
+        "wonStoryId": "test_galleria_wish_won",
+        "lostStoryId": "test_galleria_wish_lost",
+        "alreadyStoryId": "test_galleria_wish_already"
       },
       "landmarkId": "galleria_vittorio_emanuele_ii"
     }
