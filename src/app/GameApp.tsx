@@ -944,7 +944,7 @@ export function GameApp({
         </> } : undefined}
         onClose={() => setSettings(false)} />}
       {/* From the title, or over 「画面の出典」 (closing goes back to it, where it was). */}
-      {creditsOpen && <LazyDialog onClose={() => setCreditsOpen(false)}><CreditsDialog journeyReady={journeyReady} onClose={() => setCreditsOpen(false)} /></LazyDialog>}
+      {creditsOpen && <LazyDialog onClose={() => setCreditsOpen(false)}><CreditsDialog onClose={() => setCreditsOpen(false)} /></LazyDialog>}
       {opening && <OpeningMovie key={opening.videoPath} src={served(opening.videoPath)}
         muted={!displaySettings.value.bgm} onEnd={() => {
           if (introTiming.current) introTiming.current = endIntroMovie(introTiming.current, performance.now());

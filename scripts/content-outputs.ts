@@ -66,6 +66,11 @@ const NO_AMBIENCE = { schemaVersion: 1, sources: [], tracks: [], journeys: {} };
 export const AUDIO_LAYERS_FILE = `${GENERATED_DIRECTORY}/audio-layers.json`;
 /** Each scene's voiced lines and # bgm: tracks (scene-audio.ts sceneAudioOf; the music room, src/features/journey/music-room.ts). */
 export const SCENE_AUDIO_FILE = `${GENERATED_DIRECTORY}/scene-audio.json`;
+/**
+ * What 「出典・権利の一覧」 lists of every journey, whichever is open (creditsData; src/content/credits.ts CreditsData): the
+ * photos, the names of the places they show and the sound effects' sources. Only the list's own file imports it.
+ */
+export const CREDITS_FILE = `${GENERATED_DIRECTORY}/credits.json`;
 
 /**
  * Write every output of a validated build into `root`. `derivedFiles` (served
@@ -116,9 +121,10 @@ export function writeContentOutputs(
   writeFileSync(path.join(directory, "stories.json"), `${JSON.stringify(validated.stories, null, 2)}\n`);
   // The game reads the stories, quizzes, cities, quiz translations, album images, SNS, catalogs and the files above per
   // journey (src/content/index.ts, loadJourneyContent): the other files keep every journey together for the tools and the tests.
+  const catalogs = partCatalogValues(sources, validated.catalogOverrides ?? {});
   writeJourneyParts(root, journeyParts(sources, validated.stories, validated.quizzes, { albumImages: validated.albumImages, sns: validated.sns,
-    cityForms: validated.cityForms, translations: validated.catalogOverrides?.["learning/translations.json"],
-    catalogs: partCatalogValues(sources, validated.catalogOverrides ?? {}), files: partFiles }));
+    cityForms: validated.cityForms, translations: validated.catalogOverrides?.["learning/translations.json"], catalogs, files: partFiles }));
+  writeFileSync(path.join(root, CREDITS_FILE), `${JSON.stringify(creditsData(catalogs, partFiles["image-journeys.json"]))}\n`);
   writeFileSync(path.join(directory, "scene-conditions.json"), `${JSON.stringify(partFiles["scene-conditions.json"], null, 2)}\n`);
   writeFileSync(path.join(directory, "scenes.json"), `${JSON.stringify(partFiles["scenes.json"], null, 2)}\n`);
   writeFileSync(path.join(root, IMAGE_JOURNEYS_FILE), `${JSON.stringify(partFiles["image-journeys.json"], null, 2)}\n`);
@@ -396,6 +402,25 @@ export function partCatalogValues(sources: Pick<ContentSources, "catalogs">, ove
     const data = value(kind);
     return data === undefined ? [] : [[kind, forms[kind]?.(data) ?? data]];
   }));
+}
+
+/**
+ * What the credits list reads of every journey (CREDITS_FILE), from the catalogs as the game reads them: the photos and
+ * the journeys that give them, the names of the landmarks and backgrounds they show, and the sound effects' sources with
+ * what their sounds are for. The list shows every journey's whichever one is open, so it does not read them from the parts.
+ */
+export function creditsData(catalogs: Partial<Record<MergedKind, unknown>>, imageJourneys: unknown): unknown {
+  type Landmark = { nameJa: string; imageAssetId: string; observationImageAssetIds?: string[] };
+  const tourism = (catalogs["tourism/catalog.json"] ?? {}) as { assets?: unknown[]; landmarks?: Landmark[] };
+  const backgrounds = ((catalogs["romance/presentation.json"] ?? {}) as { backgrounds?: Record<string, { nameJa: string; imageAssetId?: string }> }).backgrounds ?? {};
+  const sounds = (catalogs["presentation/sounds.json"] ?? { sources: [], sounds: [] }) as { sources: unknown[]; sounds: { useJa: string; sources: string[] }[] };
+  return {
+    assets: tourism.assets ?? [],
+    landmarks: (tourism.landmarks ?? []).map(({ nameJa, imageAssetId, observationImageAssetIds }) => ({ nameJa, imageAssetId, observationImageAssetIds })),
+    backgrounds: Object.fromEntries(Object.entries(backgrounds).map(([id, { nameJa, imageAssetId }]) => [id, { nameJa, imageAssetId }])),
+    imageJourneys: (imageJourneys as { journeys: Record<string, string[]> }).journeys,
+    sounds: { sources: sounds.sources, sounds: sounds.sounds.map(({ useJa, sources: ids }) => ({ useJa, sources: ids })) },
+  };
 }
 
 /** Write the parts (journeyParts): each journey's in JOURNEY_PARTS_DIRECTORY (removing a journey's that is gone), the core layer's to SHARED_PART_FILE. */

@@ -1,12 +1,10 @@
 import { z } from "zod";
 import musicData from "./generated/music.json";
 import ambienceData from "./generated/ambience.json";
-import { landmarks, presentation, tourismAssets } from "./index";
-import { gameCatalog } from "./game-catalogs";
 import { journeyFilesShip, type Journey, type OpeningMovieCredit } from "./journey-catalog";
 import { journeys } from "./journeys";
 import { observationPhotoIds, type LandmarkDefinition, type TourismAsset } from "./tourism-schemas";
-import type { SoundCatalog, SoundEntry, SoundSource } from "./sounds";
+import type { SoundEntry, SoundSource } from "./sounds";
 import { musicDataSchema } from "./music";
 import { ambienceDataSchema } from "./ambience";
 
@@ -135,15 +133,27 @@ export const imageJourneyIndexSchema = z.object({
 }).strict();
 
 /**
- * The photo credits of the journeys whose content is loaded (every tourism photo they serve; the open journey's: a
- * production page loads only its part, src/content/index.ts loadJourneyContent), for the credits list. A production build
+ * What content:build writes for the credits list of every journey (src/content/generated/credits.json;
+ * scripts/content-outputs.ts creditsData): the photos and the journeys that give them, the names of the places they show,
+ * and the sound effects' sources and uses. The list shows every journey's whichever one is open; only its own file
+ * (src/app/CreditsDialog.tsx) imports it.
+ */
+export type CreditsData = {
+  assets: readonly TourismAsset[];
+  landmarks: readonly Pick<LandmarkDefinition, "nameJa" | "imageAssetId" | "observationImageAssetIds">[];
+  backgrounds: Readonly<Record<string, { nameJa: string; imageAssetId?: string }>>;
+  imageJourneys: Readonly<Record<string, readonly string[]>>;
+  sounds: { sources: readonly SoundSource[]; sounds: readonly Pick<SoundEntry, "useJa" | "sources">[] };
+};
+
+/**
+ * The photo credits of `data` (every served tourism photo), for the credits list. A production build
  * (`production`) serves no file of a journey players cannot open yet (journeyFilesShip; scripts/withheld-files.ts),
  * so the list leaves its photos out; the development server serves and lists them.
  */
-export function photoCredits(production: boolean = import.meta.env.PROD): JourneyPhotoCredits[] {
+export function photoCredits(data: CreditsData, production: boolean = import.meta.env.PROD): JourneyPhotoCredits[] {
   const credits = groupPhotoCredits({
-    journeys, tourismAssets, landmarks, backgrounds: presentation.backgrounds,
-    imageJourneys: gameCatalog<z.output<typeof imageJourneyIndexSchema>>("image-journeys.json").journeys,
+    journeys, tourismAssets: data.assets, landmarks: data.landmarks, backgrounds: data.backgrounds, imageJourneys: data.imageJourneys,
   });
   const shipped = new Set(journeys.filter(journeyFilesShip).map((journey) => journey.id));
   return production ? credits.filter((journey) => shipped.has(journey.journeyId)) : credits;
@@ -178,9 +188,9 @@ export function groupSoundCredits(catalog: { sources: readonly SoundSource[]; so
   return [...credits.values()].filter((credit) => credit.usesJa.length > 0);
 }
 
-/** The sound effects' sources of the content loaded (presentation/sounds.json of the core layer and the journeys loaded), for the credits list. */
-export function soundCredits(): SoundCredit[] {
-  return groupSoundCredits(gameCatalog<SoundCatalog>("presentation/sounds.json"));
+/** The sound effects' sources of `data` (every layer's presentation/sounds.json), for the credits list. */
+export function soundCredits(data: CreditsData): SoundCredit[] {
+  return groupSoundCredits(data.sounds);
 }
 
 /** The music's sources (every layer's presentation/music.json, generated/music.json), for the credits list: its tracks' uses. */

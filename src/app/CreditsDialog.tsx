@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { ImageCredit } from "../components/ImageCredit";
 import { Modal, ModalTitle } from "../components/Modal";
 import {
@@ -17,9 +17,11 @@ import {
   type JourneyMovieCredits,
   type JourneyPhotoCredits,
   type SoundCredit,
+  type CreditsData,
   type ThirdPartyLicense,
   type VoiceCredit,
 } from "../content/credits";
+import creditsJson from "../content/generated/credits.json";
 import "./credits.css";
 import { served } from "../components/served";
 
@@ -210,21 +212,23 @@ export function CreditsList({ photos, sounds = [], music = [], ambience = [], vo
   </div>;
 }
 
+const creditsData = creditsJson as unknown as CreditsData;
+
 /**
  * 「出典・権利の一覧」 (WP20b), opened from the title screen and from ≡メニュー → 「画面の出典」 (ゲームの設定 until 2026-11-20).
- * It lists the photos and sounds of the journeys whose content is loaded (the open journey's: src/content/index.ts
- * loadJourneyContent), so on a title whose journey's content is still coming (`journeyReady` false, JourneyContentGate)
- * it waits for it.
+ * It lists every journey's photos and sounds, whichever is open (src/content/generated/credits.json, which this file alone imports).
  */
-export function CreditsDialog({ journeyReady = true, onClose }: { journeyReady?: boolean; onClose: () => void }) {
-  const lists = useMemo(() => journeyReady ? {
-    photos: photoCredits(), sounds: soundCredits(), music: musicCredits(), ambience: ambienceCredits(),
-    // English play has no voices (2026-11-29): nor their credits.
-    voices: inEnglish ? [] : voiceCredits(), movies: movieCredits(),
-  } : undefined, [journeyReady]);
+export function CreditsDialog({ onClose }: { onClose: () => void }) {
+  const [photos] = useState(() => photoCredits(creditsData));
+  const [sounds] = useState(() => soundCredits(creditsData));
+  const [music] = useState(musicCredits);
+  const [ambience] = useState(ambienceCredits);
+  // English play has no voices (2026-11-29): nor their credits.
+  const [voices] = useState(() => (inEnglish ? [] : voiceCredits()));
+  const [movies] = useState(movieCredits);
   const licences = useThirdPartyLicenses();
   return <Modal labelledBy="credits-title" className="credits-modal" onClose={onClose} settlePresses closeOnBackdrop>
     <ModalTitle id="credits-title" onClose={onClose} closeTestId="credits-close">{t("出典・権利の一覧")}</ModalTitle>
-    {lists ? <CreditsList {...lists} licences={licences} /> : <p role="status">{t("読み込み中…")}</p>}
+    <CreditsList photos={photos} sounds={sounds} music={music} ambience={ambience} voices={voices} movies={movies} licences={licences} />
   </Modal>;
 }
