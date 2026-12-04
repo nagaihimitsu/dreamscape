@@ -90,7 +90,7 @@ if (miniGamesOnTitle.length > 0) {
   console.error(describeMiniGamesOnTitle(folder, miniGamesOnTitle));
   process.exit(1);
 }
-if (check.journeyPartsOnTitle.length > 0 || check.mixedJourneyParts.length > 0) {
+if (check.journeyPartsOnTitle.length > 0 || check.journeyPartsInCode.length > 0 || check.mixedJourneyParts.length > 0) {
   console.error(describeJourneyParts(folder, check));
   process.exit(1);
 }

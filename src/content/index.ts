@@ -161,9 +161,10 @@ export const stories: Record<string, string> = Object.create(null);
 
 /**
  * A journey's part of the content (content:build, scripts/content-outputs.ts journeyParts): the stories, quizzes and
- * cities' travel of its folder, the bulk of the content. A production build makes each part a file of its own that the
- * page loads when the journey opens (loadJourneyContent; src/app/JourneyContentGate.tsx), so the title and a journey
- * download no other journey's part. The core layer's part (normally empty) comes with the game.
+ * cities' travel of its folder, the bulk of the content. A production build serves each part as a plain file, its pack
+ * (journeys/<journeyId>/pack-<hash>.json, src/content/journey-part-files.ts), that the page reads when the journey opens
+ * (loadJourneyContent; src/app/JourneyContentGate.tsx), so the title and a journey download no other journey's part.
+ * The core layer's part (normally empty) comes with the game.
  */
 /**
  * The album images and the SNS of the journeys loaded (each journey's part brings its own: loadJourneyContent), filled
@@ -212,12 +213,11 @@ function addJourneyPart(data: unknown, journeyId?: string): void {
 // The parts that come with the game: none in a production build, every one on the development server and in the unit
 // tests (journey-part-files.ts), which then read any journey's content at once (in the journeys' order, as content:build
 // merged them).
-const partFile = (journeyId: string) => `./generated/journey-parts/${journeyId}.json`;
 function addBundledParts(): void {
   addJourneyPart(sharedPart);
-  const ordered = [...sharedPart.journeyOrder.map(partFile).filter((file) => file in bundledParts),
-    ...Object.keys(bundledParts).filter((file) => !sharedPart.journeyOrder.map(partFile).includes(file))];
-  for (const file of ordered) addJourneyPart(bundledParts[file]);
+  const ordered = [...sharedPart.journeyOrder.filter((journeyId) => Object.hasOwn(bundledParts, journeyId)),
+    ...Object.keys(bundledParts).filter((journeyId) => !sharedPart.journeyOrder.includes(journeyId))];
+  for (const journeyId of ordered) addJourneyPart(bundledParts[journeyId]);
 }
 const pendingParts = new Map<string, Promise<void>>();
 /**
@@ -250,7 +250,7 @@ export function journeyContentLoaded(journeyId: string): boolean {
  */
 export function loadJourneyContent(journeyId: string): Promise<void> {
   if (journeyContentLoaded(journeyId)) return Promise.resolve();
-  const load = partLoaders[partFile(journeyId)];
+  const load = partLoaders[journeyId];
   if (!load) return Promise.reject(new Error(`Unknown journey content: ${journeyId}`));
   let pending = pendingParts.get(journeyId);
   if (!pending) {
@@ -265,7 +265,7 @@ export function loadJourneyContent(journeyId: string): Promise<void> {
 }
 /** Load the content of every journey (Debug and the asset preview, which open any journey's scenes). */
 export async function loadAllJourneyContent(): Promise<void> {
-  await Promise.all(Object.keys(partLoaders).map((file) => loadJourneyContent(file.slice(file.lastIndexOf("/") + 1, -".json".length))));
+  await Promise.all(Object.keys(partLoaders).map((journeyId) => loadJourneyContent(journeyId)));
 }
 
 /** The album's illustrations (content:build lists each journey's public/assets/album/; album-images.ts) of the journeys loaded. */

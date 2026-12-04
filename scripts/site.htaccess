@@ -13,9 +13,10 @@
   AddType font/otf .otf
 </IfModule>
 
-# The page, the list of the build and the service worker are asked again on every visit, so a new version shows at once.
+# The page, the list of the journeys (journeys/index.json), the list of the build and the service worker are asked again
+# on every visit, so a new version shows at once.
 <IfModule mod_headers.c>
-  <FilesMatch "^(index\.html|offline-files\.json|sw\.js)$">
+  <FilesMatch "^(index\.html|index\.json|offline-files\.json|sw\.js)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>

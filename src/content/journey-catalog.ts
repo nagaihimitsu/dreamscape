@@ -144,6 +144,21 @@ export const journeyCatalogSchema = z.object({
 });
 
 export type JourneyCatalog = z.infer<typeof journeyCatalogSchema>;
+/**
+ * The list of the journeys a production page reads first (src/content/pack-paths.ts JOURNEY_INDEX_FILE): the catalog,
+ * and the file of each journey's pack under its folder (none on the development server and in the unit tests, which
+ * bring every journey's part with the game).
+ */
+export type JourneyIndex = JourneyCatalog & {
+  packs: Record<string, string>;
+  /** The file of each journey's credits (src/content/journey-credits.ts), beside its pack. Absent where the parts come with the game. */
+  credits?: Record<string, string>;
+  /**
+   * Each journey's title track (its music's `play.title`, else the shared one) and its volume, which the title plays
+   * before the journey's part is in (src/audio/bgm.ts). Absent where the parts come with the game.
+   */
+  titleMusic?: Record<string, { id: string; volume: number }>;
+};
 export type Journey = JourneyCatalog["journeys"][number];
 export type TitleArt = NonNullable<Journey["titleArt"]>;
 export type OpeningMovie = NonNullable<Journey["openingMovie"]>;

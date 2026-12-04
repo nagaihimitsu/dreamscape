@@ -1,6 +1,7 @@
 import { useEffect } from "react";
-import musicJson from "../content/generated/music.json";
-import { musicDataSchema, musicPath, type MusicData, type MusicPlay } from "../content/music";
+import { gameCatalog } from "../content/game-catalogs";
+import { journeyTitleMusic, titleTracks } from "../content/journeys";
+import { musicPath, type MusicData, type MusicPlay } from "../content/music";
 import { createLoopPlayer } from "./loop-player";
 import type { MusicDuck, SceneMusic } from "./scene-music";
 
@@ -11,27 +12,35 @@ import type { MusicDuck, SceneMusic } from "./scene-music";
 // that cannot load or play is skipped in silence and the game goes on; the music tells nothing (no relationship value,
 // no answer).
 
-const EMPTY_DATA: MusicData = { schemaVersion: 1, sources: [], tracks: [], root: null, journeys: {} };
-
-/** The tracks and where they play (content:build writes the file, scripts/music-files.ts); unreadable, nothing plays. */
-function readMusicData(): MusicData {
-  const parsed = musicDataSchema.safeParse(musicJson as unknown);
-  if (!parsed.success && import.meta.env.DEV) console.warn("BGMの一覧を読めませんでした", parsed.error);
-  return parsed.success ? parsed.data : EMPTY_DATA;
-}
-const data = readMusicData();
+/**
+ * The tracks and where they play (content:build writes them, scripts/music-files.ts): the shared ones, and those of each
+ * journey opened so far (its part: src/content/game-catalogs.ts), in their schema's form.
+ */
+const data = gameCatalog<MusicData>("music.json");
 
 /** Whether the build has the track `trackId` (a mini-game's own music plays only once its file is registered: docs/13 2.11). */
 export const hasTrack = (trackId: string): boolean => data.tracks.some((track) => track.id === trackId);
 
-/** The tracks the journey `journeyId` plays where (the shared ones when the build has no entry for it), or null without music. */
+/**
+ * The tracks the journey `journeyId` plays where (the shared ones when the build has no entry for it), or null without
+ * music. Before the journey's part is in, its title's track (the list of the journeys: src/content/journey-index.ts
+ * titleMusic) over the shared ones: only the title plays then.
+ */
 export function journeyMusicPlay(journeyId: string): MusicPlay | null {
-  return Object.hasOwn(data.journeys, journeyId) ? data.journeys[journeyId] : data.root;
+  if (Object.hasOwn(data.journeys, journeyId)) return data.journeys[journeyId];
+  const title = journeyTitleMusic(journeyId);
+  return data.root && title ? { ...data.root, title: title.id } : data.root;
 }
 
 /** What a registered track is for (its `useJa`, as the credits list says it), or undefined for a track the build lacks. */
 export function trackUseJa(trackId: string): string | undefined {
   return data.tracks.find((track) => track.id === trackId)?.useJa;
+}
+
+/** A track's volume: a registered one's, else a title's from the list of the journeys (before its journey's part is in). */
+function volumeOf(trackId: string): number | undefined {
+  return data.tracks.find((track) => track.id === trackId)?.volume
+    ?? titleTracks.find((title) => title.id === trackId)?.volume;
 }
 
 /** The level of each lowering (a voice's halves it again: loop-player.ts). */
@@ -40,7 +49,7 @@ const DUCK_LEVELS: Readonly<Record<MusicDuck, number>> = { none: 1, quiz: 0.35, 
 const player = createLoopPlayer({
   part: "bgm",
   pathOf: musicPath,
-  volumes: new Map(data.tracks.map((track) => [track.id, track.volume])),
+  volumeOf,
   duckLevels: DUCK_LEVELS,
   labelJa: "BGM",
 });

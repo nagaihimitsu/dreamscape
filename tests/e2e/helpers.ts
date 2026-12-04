@@ -33,6 +33,9 @@ export async function expectNoDebugCode(page: Page, paths: readonly string[], al
   return [...parts];
 }
 
+/** A journey's pack (編パック計画の段階2b, src/content/pack-paths.ts): a plain file the game fetches when the journey opens. */
+export const isPackPath = (pathname: string): boolean => /\/journeys\/[a-z][a-z0-9_]*\/pack-[0-9a-f]{16}\.json$/u.test(pathname);
+
 /**
  * Tiers (docs/10「E2Eの段」): each test names the tiers it runs in, and every
  * tier is its own CI job. A test without one of these tags runs nowhere,

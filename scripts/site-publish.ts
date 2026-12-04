@@ -1,6 +1,7 @@
 import { parseEnv } from "node:util";
 import { OFFLINE_LIST_FILE, PAGE_FILE, listSha, type OfflineList } from "../src/offline/list.ts";
 import type { BuiltFile } from "./offline-list-build.ts";
+import { JOURNEY_INDEX_FILE } from "../src/content/pack-paths.ts";
 
 // Publishing the built game to a rental server (2026-12-04 user decision: the site moves from GitHub Pages to a rental
 // server; docs/15_JOURNEY_PACKS.md stage 3). `npm run site:publish` (scripts/site-publish-cli.ts) builds the game and
@@ -25,8 +26,13 @@ export function ownServerSettings(text: string): boolean {
 
 /** The service worker: uploaded last, so that a browser that finds it new finds every file of its build in place. */
 export const WORKER_FILE = "sw.js";
-/** The files that go up after all others, in this order: the page, the list of the build, the worker. */
-export const LAST_FILES: readonly string[] = [PAGE_FILE, OFFLINE_LIST_FILE, WORKER_FILE];
+/**
+ * The files that go up after all others, in this order: the list of the journeys (after the packs it names), the page,
+ * the list of the build, the worker.
+ */
+export const LAST_FILES: readonly string[] = [JOURNEY_INDEX_FILE, PAGE_FILE, OFFLINE_LIST_FILE, WORKER_FILE];
+/** Of LAST_FILES, those that go up only when they changed (the lists of the build and the worker always go up). */
+const LAST_WHEN_CHANGED: readonly string[] = [JOURNEY_INDEX_FILE, PAGE_FILE];
 
 export type PublishSettings = {
   host: string;
@@ -125,7 +131,7 @@ export function publishPlan(built: readonly BuiltFile[], server: OfflineList | u
   const upload = built.filter((file) => !LAST_FILES.includes(file.path) && !same(file))
     .sort((left, right) => (folderKey(left.path) < folderKey(right.path) ? -1 : folderKey(left.path) > folderKey(right.path) ? 1 : 0));
   const last = LAST_FILES.map((path) => byPath.get(path))
-    .filter((file): file is BuiltFile => file !== undefined && !(file.path === PAGE_FILE && same(file)));
+    .filter((file): file is BuiltFile => file !== undefined && !(LAST_WHEN_CHANGED.includes(file.path) && same(file)));
   const remove = [...known.keys()].filter((path) => !byPath.has(path)).sort();
   return { upload, last, remove, unchanged: built.length - upload.length - last.length };
 }

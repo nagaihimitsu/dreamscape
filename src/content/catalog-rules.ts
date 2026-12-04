@@ -115,6 +115,10 @@ export const GENERATED_FILE_RULES = {
   "scene-audio.json": { mode: "nested", fields: { schemaVersion: same, stories: record } },
   "image-journeys.json": { mode: "nested", fields: { schemaVersion: same, journeys: record } },
   "sound-volumes.json": record,
+  // The music: every layer's sources and tracks, the shared play (`root`) and each journey's merged play.
+  "music.json": { mode: "nested", fields: { schemaVersion: same, sources: concat, tracks: concat, root: core, journeys: record } },
+  // The ambience: every layer's sources and tracks, and each journey's places' own tracks.
+  "ambience.json": { mode: "nested", fields: { schemaVersion: same, sources: concat, tracks: concat, journeys: record } },
 } as const satisfies Readonly<Record<string, FieldRule>>;
 
 /** The rule a value of the parts comes together by: a catalog's (by its kind) or a generated file's (by its name). */

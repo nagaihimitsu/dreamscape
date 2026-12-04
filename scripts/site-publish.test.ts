@@ -65,28 +65,32 @@ describe("what a publish uploads and removes", () => {
     file("sw.js", "worker 2"),
     file("offline-files.json", "list 2"),
     file("index.html", "page"),
+    file("journeys/index.json", "journeys 2"),
+    file("journeys/milano/pack-2222222222222222.json", "pack 2"),
     file("assets/index-new.js", "code 2"),
     file("assets/journeys/milano/a.webp", "picture"),
     file("assets/journeys/milano/b.webp", "picture b 2"),
     file("favicon.svg", "icon"),
   ];
 
-  it("uploads everything to a server without a build, the page, the list and the worker last", () => {
+  it("uploads everything to a server without a build, the list of the journeys, the page, the list and the worker last", () => {
     const plan = publishPlan(built, undefined);
-    expect(plan.upload.map((item) => item.path)).toEqual(["favicon.svg", "assets/index-new.js", "assets/journeys/milano/a.webp", "assets/journeys/milano/b.webp"]);
-    expect(plan.last.map((item) => item.path)).toEqual(["index.html", "offline-files.json", "sw.js"]);
+    expect(plan.upload.map((item) => item.path)).toEqual(["favicon.svg", "assets/index-new.js", "assets/journeys/milano/a.webp", "assets/journeys/milano/b.webp",
+      "journeys/milano/pack-2222222222222222.json"]);
+    expect(plan.last.map((item) => item.path)).toEqual(["journeys/index.json", "index.html", "offline-files.json", "sw.js"]);
     expect(plan).toMatchObject({ remove: [], unchanged: 0 });
   });
 
   it("uploads only new and changed files, and removes those the new build no longer has", () => {
     const plan = publishPlan(built, server(
-      [listed("index.html", "page"), listed("assets/index-old.js", "code 1"), listed("favicon.svg", "icon")],
+      [listed("index.html", "page"), listed("journeys/index.json", "journeys 1"), listed("journeys/milano/pack-1111111111111111.json", "pack 1"),
+        listed("assets/index-old.js", "code 1"), listed("favicon.svg", "icon")],
       { milano: [listed("assets/journeys/milano/a.webp", "picture"), listed("assets/journeys/milano/b.webp", "picture b 1")] },
     ));
-    expect(plan.upload.map((item) => item.path)).toEqual(["assets/index-new.js", "assets/journeys/milano/b.webp"]);
-    // The page has not changed; the list and the worker (never in the list) always go up.
-    expect(plan.last.map((item) => item.path)).toEqual(["offline-files.json", "sw.js"]);
-    expect(plan.remove).toEqual(["assets/index-old.js"]);
+    expect(plan.upload.map((item) => item.path)).toEqual(["assets/index-new.js", "assets/journeys/milano/b.webp", "journeys/milano/pack-2222222222222222.json"]);
+    // The page has not changed; the list of the journeys has (after its new pack); the list and the worker (never in the list) always go up.
+    expect(plan.last.map((item) => item.path)).toEqual(["journeys/index.json", "offline-files.json", "sw.js"]);
+    expect(plan.remove).toEqual(["assets/index-old.js", "journeys/milano/pack-1111111111111111.json"]);
     expect(plan.unchanged).toBe(3);
   });
 
