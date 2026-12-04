@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { compileInk } from "./ink-validation";
 import { englishInkSource, inkUnits, logicShape, syncedEnglishFile } from "./english";
 import { localizeWith } from "../src/i18n";
+import { englishTextOf } from "../src/i18n/english-text";
 import { fnvHash } from "../src/content/fingerprint";
 
 const story = `VAR heroine_name = ""
@@ -58,5 +59,14 @@ describe("the English of the data", () => {
     const data = { nameJa: "デリー", suffix: "さん", id: "delhi", list: ["ジャイプール"] };
     localizeWith({ [fnvHash("デリー")]: "Delhi", [fnvHash("さん")]: "" }, data);
     expect(data).toEqual({ nameJa: "Delhi", suffix: "", id: "delhi", list: ["ジャイプール"] });
+  });
+
+  it("gives a file the English of its own texts: putting it in English reads nothing else of the table", () => {
+    const table = { [fnvHash("デリー")]: "Delhi", [fnvHash("さん")]: "", [fnvHash("アーグラ")]: "Agra", [fnvHash("delhi")]: "never" };
+    const data = { nameJa: "デリー", suffix: "さん", id: "delhi", list: ["ジャイプール", { デリー: "x" }] };
+    const own = englishTextOf(data, table);
+    // Its texts with English (an empty one too), not its keys, texts without English or texts without Japanese.
+    expect(own).toEqual({ [fnvHash("デリー")]: "Delhi", [fnvHash("さん")]: "" });
+    expect(localizeWith(own, structuredClone(data))).toEqual(localizeWith(table, structuredClone(data)));
   });
 });

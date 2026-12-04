@@ -7,7 +7,8 @@ import type { Plugin } from "vite";
  * every JSON file of
  * src/content/generated/ that the game imports hands its value to src/i18n/index.ts localizeContent, so in English play
  * each module reads the content's texts in English from the start (none keeps a Japanese copy made before the English
- * arrived; docs/02 「英語版」). The table of English and the English parts are left as they are. In Japanese play
+ * arrived; docs/02 「英語版」). The tables of English and the English parts are left as they are, and so are the journeys'
+ * parts: src/content/index.ts puts each in English as it adds it, once its journey's English is in. In Japanese play
  * localizeContent returns the value unchanged.
  */
 export function localizedContentPlugin(root: string): Plugin {
@@ -25,7 +26,8 @@ export function localizedContentPlugin(root: string): Plugin {
         return { code: `${code}\nimport { pageLanguage as __pageLanguage } from ${JSON.stringify(pageLanguage)};\nstartLanguage(__pageLanguage);\n`, map: null };
       if (!file.startsWith(generated) || !file.endsWith(".json")) return null;
       const relative = file.slice(generated.length);
-      if (relative === "english-text.json" || relative.startsWith("english/") || relative.startsWith("public/")) return null;
+      if (["english-text.json", "english-core-text.json"].includes(relative) || relative.startsWith("english/") || relative.startsWith("journey-parts/") ||
+        relative.startsWith("public/")) return null;
       const at = code.lastIndexOf("export default ");
       if (at < 0) return null;
       const value = code.slice(at + "export default ".length).replace(/;\s*$/u, "");

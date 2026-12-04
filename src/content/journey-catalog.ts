@@ -153,6 +153,10 @@ export type JourneyIndex = JourneyCatalog & {
   packs: Record<string, string>;
   /** The file of each journey's credits (src/content/journey-credits.ts), beside its pack. Absent where the parts come with the game. */
   credits?: Record<string, string>;
+  /** The file of each journey's English (src/content/journey-part-files.ts englishLoaders), beside its pack: only a journey with English has one. */
+  english?: Record<string, string>;
+  /** The English of the list's own texts (src/i18n addEnglishText), for English play. */
+  englishText?: Record<string, string>;
   /**
    * Each journey's title track (its music's `play.title`, else the shared one) and its volume, which the title plays
    * before the journey's part is in (src/audio/bgm.ts). Absent where the parts come with the game.

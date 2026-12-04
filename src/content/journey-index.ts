@@ -1,4 +1,4 @@
-import { localizeContent } from "../i18n";
+import { addEnglishText, localizeContent } from "../i18n";
 import type { JourneyIndex } from "./journey-catalog";
 import { JOURNEY_INDEX_FILE } from "./pack-paths";
 
@@ -13,7 +13,8 @@ declare global {
  * The list of the journeys, read as the page opens (編パック計画の段階2b): every module that reads the journeys
  * (src/content/journeys.ts) waits for it. A production build serves it beside its packs (src/content/pack-paths.ts), so
  * a journey can be added without building the game again; index.html's own script has already started fetching it.
- * In English play its texts are read in English (src/i18n localizeContent), as the game's imported files are. The
+ * In English play its texts are read in English (src/i18n localizeContent), as the game's imported files are, with the
+ * English it brings of them (`englishText`). The
  * development server and the unit tests read the catalog from the game instead (journey-index.all.ts; vite.config.ts).
  */
 async function readJourneyIndex(): Promise<JourneyIndex> {
@@ -29,7 +30,9 @@ async function readJourneyIndex(): Promise<JourneyIndex> {
     // index.html's fetch did not come (a connection lost as the page opened): once more.
     data = await fetchIndex();
   }
-  return localizeContent(data as JourneyIndex);
+  const index = data as JourneyIndex;
+  addEnglishText(index.englishText);
+  return localizeContent(index);
 }
 
 export const journeyIndex: JourneyIndex = await readJourneyIndex();

@@ -8,3 +8,5 @@ const byJourney = <T>(files: Record<string, T>): Record<string, T> =>
   Object.fromEntries(Object.entries(files).map(([file, value]) => [journeyOf(file), value]));
 export const partLoaders: Record<string, () => Promise<unknown>> = byJourney(import.meta.glob("./generated/journey-parts/*.json", { import: "default" }));
 export const bundledParts: Record<string, unknown> = byJourney(import.meta.glob("./generated/journey-parts/*.json", { eager: true, import: "default" }));
+/** Each journey's English: the whole table of English comes with the game here (english-text.all.ts), so none brings its texts'. */
+export const englishLoaders: Record<string, () => Promise<unknown>> = byJourney(import.meta.glob("./generated/english/*.json", { import: "default" }));
