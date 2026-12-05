@@ -1,6 +1,8 @@
 import { createElement, type ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+// The journeys' parts (Kamla is インド・ゴールデントライアングル編's): in the tests every part comes with the content (src/content/index.ts addBundledParts).
+import "../content";
 import { CharacterFace, CharacterFigure, CharacterPortrait } from "./CharacterPortrait";
 import { SceneDress } from "./scene-dress";
 

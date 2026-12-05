@@ -167,9 +167,9 @@ describe("confession and relationship ending", () => {
       return lines.join("\n");
     };
     expect(opening(["milano_maurizio_date_sound"]))
-      .toContain("あの教会で、別々に見て戻ったときも思った");
+      .toContain("サン・マウリツィオで、別々に見て戻ったときも思った");
     expect(opening(["milano_cafe_01"]))
-      .not.toContain("あの教会で、別々に見て戻ったときも思った");
+      .not.toContain("サン・マウリツィオで、別々に見て戻ったときも思った");
   });
   it("offers confession from stage 2 even before success is guaranteed", () => {
     const early = toWalk();

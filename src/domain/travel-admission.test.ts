@@ -56,7 +56,8 @@ describe("ticketed travel", () => {
     const original = events[index];
     try {
       events[index] = { ...original, contentStatus: "pending_content", admissionCost: 20 };
-      const state = createGame();
+      // Enough for the admission: still nothing is paid.
+      const state = { ...createGame(), travelBudget: 60 };
       expect(isTravelEventUnlocked(state, original.id)).toBe(false);
       expect(getTravelEventAvailability(state, original.id, "walk")).toEqual({ available: false, reason: "この出来事は制作中です。" });
       expect(beginTravelEvent(state, original.id, "walk", state.revision)).toBe(state);
