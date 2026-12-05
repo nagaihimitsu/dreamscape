@@ -12,6 +12,7 @@ import { getActiveBattleContent, getBattleOutcome } from "./battle";
 import { battleCityId, storyBattlesForCity } from "./chapter";
 import { isJourneyComplete } from "./city-travel";
 import { isAuthoredEpilogueCity, startCityArrival } from "./epilogue";
+import { isRoundTripDestination } from "./round-trip";
 import { createGame, type GameState } from "./game";
 import { applyPlayerAction, listPlayerActions, playerActionChange, type PlayerAction } from "./player-action";
 import { getTravelWaitOptions } from "./travel-destinations";
@@ -89,9 +90,12 @@ describe("the actions a player can take now", () => {
     const cities = playable.find((journey) => journey.id === journeyId)!.cities;
     let state = cityStart(cities[0].id);
     for (const [index, city] of cities.entries()) {
+      // A round trip's city (行き来できる都市) is cleared on the way through its hub (エジプト編's Luxor, in Cairo's clear).
+      if (state.completedCityIds.includes(city.id)) continue;
       expect(state.currentCityId).toBe(city.id);
       const cleared = clearCity(state, { answer, onResult: (result) => results.push(result) });
-      if (index < cities.length - 1) state = departFromClearedCity(cleared);
+      const next = cities[index + 1];
+      state = next && !cleared.completedCityIds.includes(next.id) ? departFromClearedCity(cleared) : cleared;
     }
     return results;
   }
@@ -140,7 +144,8 @@ describe("the actions a player can take now", () => {
   });
 
   it.each(playable.map((journey) => journey.id))("%s: the journey ends once its last city is cleared and that city's epilogue is read", (journeyId) => {
-    const last = playable.find((journey) => journey.id === journeyId)!.cities.at(-1)!.id;
+    // The city the journey ends in: its last but a round trip's other city (the party comes back from it: エジプト編's Cairo).
+    const last = playable.find((journey) => journey.id === journeyId)!.cities.filter((city) => !isRoundTripDestination(city.id)).at(-1)!.id;
     const cleared = completedCity(last);
     expect(isJourneyComplete(cleared)).toBe(false);
     expect(isJourneyComplete(readEpilogue(openEpilogueScene(cleared)))).toBe(true);
