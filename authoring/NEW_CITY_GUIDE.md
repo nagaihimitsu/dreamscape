@@ -15,6 +15,8 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 | `<旅行編>` | `journeys/<旅行編ID>/content/`（ゲームが読むデータ） |
 | `<制作資料>` | `journeys/<旅行編ID>/authoring/`（ゲームは読まない。調査・下書き・元の絵） |
 | `<頭>` | `<接頭辞>_<都市ID>`（例 `gt_delhi`）。会話・クイズの名前の頭（[IDの付け方](../docs/02_TECH_ARCHITECTURE.md#idの付け方)） |
+| `::: <種類>` の欄 | 台本（`.ink`）の中に書く登録の欄（`::: landmark <ID>` 〜 `:::`）。観光地・観察ポイント・クイズの相手・エピソード・人物・デート・品物などは、ここに書く（[制作の手引きの「登録の欄」](CONTENT_GUIDE.md#登録の欄2026-12-04)） |
+| `tourism/catalog.json` などのカタログの名前 | ファイルではなく、データファイル（都市の `<旅行編>/cities/<都市ID>/<都市ID>.data.json` か、旅行編の `<旅行編>/journey.data.json`）の `catalogs` の中の、その名前のキー。欄に書けない項目（英語の名前・出典など）と、写真の台帳・背景・音など欄のない種類を書く |
 | 止まる | `npm run content:build` がエラーで生成を止める |
 | 注意 | `npm run content:build` が警告を出す（生成は止めない。一覧は `-- --verbose`） |
 
@@ -69,30 +71,30 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 
 | 部品 | 置き場所 | 区分 |
 | --- | --- | --- |
-| 都市の登録 | `<旅行編>/manifest.json` の `cities`、`<旅行編>/cities/<都市ID>.json` | 最小 |
+| 都市の登録 | `<旅行編>/manifest.json` の `cities`、`<旅行編>/cities/<都市ID>/<都市ID>.data.json` の `city` | 最小 |
 | 地点・地図の出来事・経路 | `<旅行編>/cities/<都市ID>/<都市ID>.data.json` の `travel`（`places`・`events`・`routes`） | 最小 |
 | 宿と都市の設定 | 同じデータファイルの `travelSettings` | 最小 |
 | 交通判断台帳 | 同じデータファイルの `transit` | 乗り物を宣言した旅行編では最小 |
-| 観光写真と権利 | `<旅行編>/cities/<都市>/photos/tourism/…`（どの都市とも決めない写真は `<旅行編>/photos/tourism/…`）、`<旅行編>/tourism/catalog.json` の `assets` | 最小 |
-| 観光地 | `tourism/catalog.json` の `landmarks` | 最小 |
-| 観察ポイント | `tourism/catalog.json` の `clues` | 観察を入れる観光地（`observation: false` を書かない観光地）では最小（ないと `journey:readiness` が `observations_missing`）。推理クイズの証拠にも要る |
-| 会話の背景 | `<旅行編>/romance/presentation.json` の `backgrounds` | 最小 |
-| 本筋・フィナーレ | `<旅行編>/progression/journey.json` の `episodes` | 最小 |
-| クイズの相手（対決） | `<旅行編>/battles/catalog.json` | 最小 |
+| 観光写真と権利 | `<旅行編>/cities/<都市>/photos/tourism/…`（どの都市とも決めない写真は `<旅行編>/photos/tourism/…`）、`journey.data.json` の `tourism/catalog.json` の `assets` | 最小 |
+| 観光地 | 案内の knot（案内のない観光地は対決の knot）のすぐ上の `::: landmark` の欄。英語の名前 `nameEn`・2枚目からの観察の写真 `observationImageAssetIds` は都市のデータファイルの `tourism/catalog.json` | 最小 |
+| 観察ポイント | 観光地の欄の隣の `::: clue` の欄。`factId`・`relatedQuestionIds`・写真の上の範囲 `region`・出典 `sources` は都市のデータファイルの `tourism/catalog.json` | 観察を入れる観光地（`observation: false` を書かない観光地）では最小（ないと `journey:readiness` が `observations_missing`）。推理クイズの証拠にも要る |
+| 会話の背景 | `journey.data.json` の `romance/presentation.json` の `backgrounds` | 最小 |
+| 本筋・フィナーレ | 観光地の欄（フィナーレは対決の欄）の隣の `::: episode` の欄 | 最小 |
+| クイズの相手（対決） | 対決の knot のすぐ上の `::: battle` の欄 | 最小 |
 | クイズ（通常3問・フィナーレ5問） | 対決の knot のクイズの欄（`::: quiz <問題ID>`）、出典は同じデータファイルの `sources` | 最小 |
-| 名前で話す人 | `<旅行編>/progression/story.json` の `people` | 名前で話す人がいれば最小 |
-| 会話（Ink） | `<旅行編>/cities/<都市ID>/<頭>_<場所>.ink` | 対決とエピローグは最小。案内・到着・差し込みは仕上げ |
-| デート・行き先・思い出 | `romance/date_catalog.json`・`date_destinations.json`、`presentation.json` の `memories` | 数は都市の `dateCount`（なければ `cityPlan.dateCount`） |
-| 推理クイズB・C | `battles/catalog.json`、`progression/journey.json` の `storyBattles` | 仕上げ（物語に合うときだけ） |
-| 道中交流・差し込みの場面の出典 | 場所のファイルの knot、`<旅行編>/scenes/catalog.json` | 仕上げ |
-| 品物 | `<旅行編>/encounters/catalog.json` の `items` | 仕上げ |
+| 名前で話す人 | 都市の台本 `<旅行編>/cities/<都市ID>/<都市ID>.ink` の `::: person` の欄（SNS の `sns` は都市のデータファイルの `progression/story.json`） | 名前で話す人がいれば最小 |
+| 会話（Ink） | `<旅行編>/cities/<都市ID>/<頭>_<場所>.ink`（同じフォルダの中なら、いくつに分けてもよい） | 対決とエピローグは最小。案内・到着・差し込みは仕上げ |
+| デート・行き先・思い出 | デートの knot のすぐ上の `::: date`・`::: destination` の欄、`# memory:` を書いた knot のすぐ上の `::: memory` の欄。行き先の `nameEn`・`facts` とデートの `validationContexts` は都市のデータファイル | 数は都市の `dateCount`（なければ `cityPlan.dateCount`） |
+| 推理クイズB・C | `::: battle`・`::: story_battle` の欄、推理の資料 `reasoning` は都市のデータファイルの `battles/catalog.json` | 仕上げ（物語に合うときだけ） |
+| 道中交流・差し込みの場面の出典 | 場所のファイルの knot、データファイルの `scenes/catalog.json` | 仕上げ |
+| 品物 | 都市の台本 `<都市ID>.ink` の `::: item` の欄（条件つきの行のある `linesJa` は都市のデータファイルの `encounters/catalog.json`） | 仕上げ |
 | ツアー | 同じデータファイルの `tours` | 仕上げ |
-| その国の言葉 | `<旅行編>/learning/local-words.json` | 仕上げ |
-| 旅の図鑑の言葉 | `<旅行編>/glossary/terms.json`、写真は `tourism/catalog.json` の `assets`、行の `# term:` | 仕上げ（耳慣れない言葉があるとき） |
-| 立ち絵 | `<旅行編>/presentation/characters.json`、`<旅行編>/photos/characters/` | 仕上げ（ないと抽象の表示） |
-| 街歩き（2026-11-16 までの資料では「自由時間」）の背景 | 都市の `backdropImagePath` か `backdropAssetId` | 仕上げ |
+| その国の言葉 | 都市の台本 `<都市ID>.ink` の `::: word` の欄（出典 `sources` は都市のデータファイルの `learning/local-words.json`） | 仕上げ |
+| 旅の図鑑の言葉 | `<旅行編>/journey.ink` の `::: term` の欄、写真は `journey.data.json` の `tourism/catalog.json` の `assets`、行の `# term:` | 仕上げ（耳慣れない言葉があるとき） |
+| 立ち絵 | `journey.data.json` の `presentation/characters.json`、`<旅行編>/photos/characters/` | 仕上げ（ないと抽象の表示） |
+| 街歩き（2026-11-16 までの資料では「自由時間」）の背景 | 都市の欄（`city`）の `backdropImagePath` か `backdropAssetId` | 仕上げ |
 | アルバムの絵 | `<旅行編>/cities/<都市>/photos/album/<ID>.webp` | 仕上げ |
-| 自作の絵の一覧 | `<旅行編>/presentation/own-artwork.json` | 自作の絵を配信するなら必須 |
+| 自作の絵の一覧 | `journey.data.json` の `presentation/own-artwork.json` | 自作の絵を配信するなら必須 |
 | BGM・環境音・効果音 | `public/assets/bgm/`・`ambience/`・`se/`、`presentation/music.json`・`ambience.json`・`sounds.json` | 仕上げ |
 | 台詞の声 | `<旅行編>/public/assets/voice/<ID>.mp3`、`manifest.json` の `voiceCredits` | 仕上げ |
 | 地点の紹介文・彼女のひと言・夜の一言 | 都市のデータファイルの `travel` の `descriptionJa`・`heroineLinesJa`・`nightLinesJa` | 仕上げ |
@@ -161,7 +163,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 
 - 守る決まり：
   - 本筋・フィナーレは実在する著名な観光地。推理クイズは観光地の訪問のほか、駅など場面の時点の中にも置ける（[AGENTS.md の「観光と学習」](../AGENTS.md)）。
-  - 観察は任意です。観察を入れるか、案内・観察・クイズをどの順にするかは、場所ごとに決めます（`tourism/catalog.json` の `observation: false`・`order`）。
+  - 観察は任意です。観察を入れるか、案内・観察・クイズをどの順にするかは、場所ごとに決めます（観光地の欄の `observation: false`・`order`）。
   - ゲームの行動は9:00〜21:00、夜は18:00からです。フィナーレはその地点の営業時間内に始まります。夜の場面は、物語の中で時間を進めてから描きます（[インド編改稿の設計](../journeys/golden_triangle/authoring/drafts/SCENARIO_REWRITE.md)の7章）。
   - ツアーでだけ行く遠い地点（`"access": "tour"`）も作れます（[CONTENT_GUIDE のツアー](CONTENT_GUIDE.md#ツアー決まった行程の日帰り)）。
 - 確かめ方と終わりの目安：一覧のどの行にも役目がある。推理クイズの主舞台が重ならない。この段階を確かめるコマンドはありません（台本の点検で見る）。
@@ -204,13 +206,13 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 
 | 何の出典か | 書く所 |
 | --- | --- |
-| 観察ポイント | `tourism/catalog.json` の `clues[].sources` |
+| 観察ポイント | 都市のデータファイルの `tourism/catalog.json` の `clues` の、手がかりのIDの項目の `sources`（欄 `::: clue` には書けない） |
 | クイズの問い | 都市のデータファイルの `sources`（問題IDごと） |
-| デートの行き先の小話 | `romance/date_destinations.json` の `facts` |
+| デートの行き先の小話 | 都市のデータファイルの `romance/date_destinations.json` の、行き先のIDの項目の `facts` |
 | 会話・道中交流・ツアーの語り（`# scene: talk`・`encounter`・`tour_leg`） | `scenes/catalog.json`（場面のID）。土地の事実を言わない場面は knot の頭に `# sources: none`。どちらもないと止まる |
 | 地点・経路 | 都市のデータファイルの `travel` の `sources` |
-| その国の言葉 | `learning/local-words.json` の `sources` |
-| 旅の図鑑の言葉の写真 | `tourism/catalog.json` の `assets`（`imageId` が指す写真の出典） |
+| その国の言葉 | 都市のデータファイルの `learning/local-words.json` の、語のIDの項目の `sources` |
+| 旅の図鑑の言葉の写真 | `journey.data.json` の `tourism/catalog.json` の `assets`（言葉の欄の `image` が指す写真の出典） |
 
 - 守る決まり：出典や確認日を捏造しない。未確認なら未確認と書く。事実・解釈・仮説・伝説を分ける。材料・寸法・年号・名前だけの暗記を主題にしない（[AGENTS.md](../AGENTS.md)）。開けなかったページ、検索結果に出ただけの数字は出典にしない（CONTENT_GUIDE のツアーの項）。
 - 確かめ方と終わりの目安：事実の正しさを確かめるコマンドはありません（人が資料の該当箇所を読む）。`content:build` は出典の形と、`claimJa` などの日本語の欄に日本語があるか（注意）を見ます。終わりの目安は、作る予定のクイズ・小話のどれにも、確かめた出典がある。引っかかりやすい所は[調べものの落とし穴集](RESEARCH_PITFALLS.md)。
@@ -222,8 +224,8 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 - 前に要るもの：手順2。都市データの登録（手順6）より先に要る（画像を先に置いてから都市のデータを書く）。
 - 作るもの：
   - 写真のファイル：`<旅行編>/cities/<都市>/photos/tourism/<フォルダ>/<名前>.webp`（配信時は `assets/tourism/<フォルダ>/<名前>.webp`。インド編のフォルダは `manifest.json` の `authoring.imageDirectory` の `assets/tourism/india`）。
-  - 画像の台帳：`tourism/catalog.json` の `assets` に、`id`・`path`（`public/` を除いた配信時のパス）・`width`・`height`・`altJa`・`isPlaceholder: false`・`sourceUrl`・`licenseName`・`licenseUrl`・`creditJa`・`modificationJa`・`checkedAt`。
-  - 背景：`romance/presentation.json` の `backgrounds` に `imageAssetId`（任意で `imagePosition`）。写真がない背景は `fallback: "neutral"`。
+  - 画像の台帳：`journey.data.json` の `tourism/catalog.json` の `assets` に、`id`・`path`（配信時のパス。写真の置き場の `photos/<x>` なら `assets/<x>`）・`width`・`height`・`altJa`・`isPlaceholder: false`・`sourceUrl`・`licenseName`・`licenseUrl`・`creditJa`・`modificationJa`・`checkedAt`。
+  - 背景：`journey.data.json` の `romance/presentation.json` の `backgrounds` に `imageAssetId`（任意で `imagePosition`）。写真がない背景は `fallback: "neutral"`。
 - 守る決まり：
   - 写真家の権利と、写っているもの（被写体）の権利を確かめる。AIで作った図を、実物の細部の根拠にしない。
   - 配信する写真は WebP（品質80）。JPEG・PNG は `npm run images:optimize -- --journey <旅行編ID>` で確かめ、`--write` で変換する（`path`・寸法・`modificationJa` も書き換わる）。
@@ -256,11 +258,11 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
   - クイズの相手：観光の各クイズ・推理クイズ・フィナーレに1人ずつ。主人公たちが来なければ何をしていたか、目の前の目的、弱さ、話し方。
   - 道中の人・名前のない役（店主・運転手など）。
   - ヒロイン：この都市での関係の段階、何に好奇心が動くか、どこで意見が違うか。
-  - 後で登録するもの：`progression/story.json` の `people`（`id`・`cityId`・`nameJa`・任意の `titleJa`・`descriptionJa`・`characterId`）、対決の `enemyNameJa`・`enemyTitleJa`・`enemyDescriptionJa`・任意の `enemyQuoteJa`。
+  - 後で登録するもの：人物の欄 `::: person <人物ID>`（`name`・任意の `title`・`description`・`character`。都市の台本 `<都市ID>.ink` に書く）、対決の欄 `::: battle` の `enemy_name`・`enemy_title`・`enemy_description`・任意の `enemy_quote`。
 - 守る決まり：
   - ヒロインの台詞・デート・恋愛の場面を書く前に、[キャラクターバイブル](../docs/09_HEROINE_CHARACTER_BIBLE.md)を読む。
   - クイズの相手はヒロインと別の人格にし、ヒロインの設定を流用しない。全員を論破・改心させる定型にしない。テンプレ台詞を量産しない（[文章の規格](../docs/06_WRITING_STANDARDS.md)）。
-  - 名乗る前の人は呼び名の人物ID（例 `gt_delhi_jama_old_man`）で話させ、名乗る行で `# cutin: name` を書く。絵があれば両方に同じ `characterId`。
+  - 名乗る前の人は呼び名の人物ID（例 `gt_delhi_jama_old_man`）で話させ、名乗る行で `# cutin: name` を書く。絵があれば両方の人物の欄に同じ `character`。
 - 確かめ方と終わりの目安：コマンドはありません。名前を隠しても誰の台詞か分かる設計になっている（文章の規格の「シーンのレビュー基準」）。
 - インド編では：67人に立ち絵を付けた。ナレーターが代わりに言っていた台詞を、本人に言わせるよう直した（#84・#85）。
 
@@ -270,8 +272,8 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 - 前に要るもの：手順4、手順7。
 - 作るもの（`<制作資料>/drafts/`）：
   - 都市の流れ：到着 → 本筋（順不同で回れる）→ フィナーレ → エピローグ。場合Aは前の都市からのつながり。
-  - 各回の題（`titleJa`）・紹介（`descriptionJa`）・クリアの題と文（`clearTitleJa`・`clearDescriptionJa`）。これらは題名の札・前回までのあらすじにも出る。
-  - フィナーレが地図に出る条件：書かなければ本筋（`requiredEpisodeIds`）と推理クイズをすべて終えたとき。`when` で書くこともできる（`when` を書くときは `requiredEpisodeIds` を空に）。
+  - 各回の題・紹介・クリアの題と文（後でエピソードの欄の `title`・`description`・`clear_title`・`clear_description` に書く）。これらは題名の札・前回までのあらすじにも出る。
+  - フィナーレが地図に出る条件：書かなければ本筋（エピソードの欄の `required_episodes`）と推理クイズをすべて終えたとき。`when` で書くこともできる（`when` を書くときは `required_episodes` を書かない）。
   - 恋愛を都市のクリアの条件にするか（決めなければ恋愛と関係なく進む。恋愛でしかクリアできない都市は注意が出る）。
   - エピローグを始める時を作者が決めるか（どこかに `then: epilogue` を書くと、ゲームは自分ではエピローグを始めない）。
 - 守る決まり：告白の成否は関係の状態で決まり、乱数で変えない。関係の値は遊ぶ人に見せない。物語全体で正解を1つに決めない（[恋愛システム](../docs/03_ROMANCE_SYSTEM.md)）。到着の日とフィナーレの日は別の日になりうるので、「今朝」などで結び付けない。
@@ -283,11 +285,11 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 - 目的：レイトン式の3択を中心に、見え方が変わる問いを作る。
 - 前に要るもの：手順4（出典）、手順8（どの回でどんな問いか）。推理クイズの証拠は手順6の観察ポイント。
 - 作るもの：
-  - 通常のクイズ：対決の knot（手順10）の中に、3つのクイズの欄（`::: quiz <頭>_<観光地>_<要点>` 〜 `:::`。中に `difficulty`・`question`・`answer` 3つ・`correct`（正しい答えの番号）・`hint`・`right`・`wrong`。[CONTENT_GUIDE の「クイズの欄」](CONTENT_GUIDE.md#クイズの欄)）。出典は都市のデータファイルの `sources` に問題IDで書く。クイズのID（`<頭>_main_<観光地>_quiz`）は対決の `quizId`。クイズは日本語だけで書く（2026-12-04のユーザー判断。英語版のある旅行編では、英語版の英文を英語の台本（`.en.ink`）のクイズの欄に書く：[クイズと観光の「英語版のクイズ」](../docs/04_BATTLE_TOURISM.md#英語版のクイズ)）。
+  - 通常のクイズ：対決の knot（手順10）の中に、3つのクイズの欄（`::: quiz <頭>_<観光地>_<要点>` 〜 `:::`。中に `difficulty`・`question`・`answer` 3つ・`correct`（正しい答えの番号）・`hint`・`right`・`wrong`。[CONTENT_GUIDE の「クイズの欄」](CONTENT_GUIDE.md#クイズの欄)）。出典は都市のデータファイルの `sources` に問題IDで書く。クイズのID（`<頭>_main_<観光地>_quiz`）は対決の欄の `quiz`。クイズは日本語だけで書く（2026-12-04のユーザー判断。英語版のある旅行編では、英語版の英文を英語の台本（`.en.ink`）のクイズの欄に書く：[クイズと観光の「英語版のクイズ」](../docs/04_BATTLE_TOURISM.md#英語版のクイズ)）。
   - 任意：`heroine_hint`（ヒントを彼女の言葉で）、`heroine_right`（正解の後の一言）、`reveal`・`reveal_caption`（答えの後の写真の種明かし）。
-  - フィナーレ：フィナーレの対決の knot に5つのクイズの欄（対決は `scope: "city_finale"`・`cityId`・`landmarkId: null`、`quizId` は `<頭>_finale_quiz`）。
-  - 推理クイズB・C：`battles/catalog.json` の `format`（`"B"`・`"C"`）と `reasoning`（`kind` は `contradiction`・`connection`、`roundIndex`、候補の証拠 `caseClueIds` 3〜5枚、正解 `correctClueIds` はBが1枚・Cが2枚）。`progression/journey.json` の `storyBattles` に対決ID・前提・案内文・ボタン名。
-  - 時点に置く推理クイズ（駅前など、地図に出ない所。2026-11-18）：地図の出来事を持たない観光地を `tourism/catalog.json` に足し（案内の `guideStoryId` は書かず `observation: false`。写真の `imageAssetId` と、ケース資料にする手がかりの `clueIds` は書く）、`cities/<都市>.json` の `landmarkIdsPlanned` にも足す（足さないと止まる）。クイズは `battles/catalog.json` に足して `landmarkId` でその観光地を指し、その knot に3つのクイズの欄を書く。`progression/journey.json` の `storyBattles`・エピソードにも、travel の出来事にも書かない（書くと止まる）。脚本は手順10の表の「時点に置く推理クイズ」。
+  - フィナーレ：フィナーレの対決の knot に5つのクイズの欄（対決の欄は `scope: city_finale`・`city: <都市ID>` で、`landmark` は書かない。`quiz` は `<頭>_finale_quiz`）。エピソードの欄は `kind: city_finale` と `battle`・`epilogue_story`。
+  - 推理クイズB・C：対決の欄の `format`（`B`・`C`）と、都市のデータファイルの `battles/catalog.json` の、対決のIDの項目の `reasoning`（`kind` は `contradiction`・`connection`、`roundIndex`、候補の証拠 `caseClueIds` 3〜5枚、正解 `correctClueIds` はBが1枚・Cが2枚。欄には書けない）。対決の欄の隣に `::: story_battle <対決ID>` の欄（前提 `required_episodes` か `when`・案内文 `title`・`description`・ボタン名 `action_label`）。
+  - 時点に置く推理クイズ（駅前など、地図に出ない所。2026-11-18）：地図の出来事を持たない観光地を `::: landmark` の欄で足し（対決の knot のすぐ上。案内の knot を置かず `observation: false`。写真の `image_asset` と、ケース資料にする手がかりの `clues` は書く）、都市のデータファイルの `city` の `landmarkIdsPlanned` にも足す（足さないと止まる）。クイズの相手は `::: battle` の欄で足して `landmark` でその観光地を指し、その knot に3つのクイズの欄を書く（例：エジプト編 `cities/cairo/eg_cairo_depart.ink` のラムセス駅）。`::: story_battle`・`::: episode` の欄にも、travel の出来事にも書かない（書くと止まる）。脚本は手順10の表の「時点に置く推理クイズ」。
 - 守る決まり：
   - 問題の前に入口・問い・種明かしを作る。正解は1つ。正解の位置（A・B・C）を偏らせない。解答前の会話や正解の長さで答えを明かさない。
   - 英語版の訳に正解の根拠を足さない。成績から英語力を推し量らない。
@@ -303,22 +305,22 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 
 - 目的：都市のすべての場面を、遊べる会話にする。
 - 前に要るもの：手順6（背景・地点・出来事のID）、手順7、手順8。対決の会話の完成にはクイズ（手順9）の問いの数が要る。
-- 作るもの：場所のファイル `cities/<都市ID>/<頭>_<場所>.ink`。1行目 `INCLUDE modules.ink`、2行目 `-> DONE`、`VAR` は書かない。場面は knot ごとに書き、頭の札で種類と時点を決める。
+- 作るもの：場所のファイル `cities/<都市ID>/<頭>_<場所>.ink`。1行目 `INCLUDE modules.ink`、2行目 `-> DONE`、`VAR` は書かない。場面は knot ごとに書き、頭の札で種類と時点を決める。場面のIDは knot の名前（全旅行編で1つずつ）。登録の欄（`::: landmark`・`::: battle`・`::: date` など）は、その場面の knot のすぐ上に書く（[制作の手引きの「登録の欄」](CONTENT_GUIDE.md#登録の欄2026-12-04)）。
 
 | 場面 | 置く場所のファイル | 頭の札と要点 |
 | --- | --- | --- |
-| 到着 | 宿（`places/<頭>_<宿>.<頭>_arrival`） | `# scene: arrival`。都市の `arrivalStoryId` で指す |
-| 観光案内 | その観光地（`<頭>_<観光地>_guide`） | `# scene: guide`。観光地の `guideStoryId` で指す。要らない場所は書かない |
-| 通常のクイズ | その観光地（knot はバトルID） | `# scene: battle`。クイズの欄を3つ、どの道でも順に1回ずつ通るように置く。戻ると `quiz_correct`・`battle_score`。正解の枝に余韻の1行 |
+| 到着 | 宿のファイル（`<頭>_<宿>.ink`。knot は `<頭>_arrival`） | `# scene: arrival`。都市のデータファイルの `city` の `arrivalStoryId` に knot の名前を書く |
+| 観光案内 | その観光地（`<頭>_<観光地>_guide`） | `# scene: guide`。すぐ上の観光地の欄 `::: landmark` の案内になる（`guide_story` は書かなくてよい）。要らない場所は書かない |
+| 通常のクイズ | その観光地（knot はバトルID） | `# scene: battle`。すぐ上にクイズの相手の欄 `::: battle`。クイズの欄を3つ、どの道でも順に1回ずつ通るように置く。戻ると `quiz_correct`・`battle_score`。正解の枝に余韻の1行 |
 | 推理クイズB・C | その観光地 | 主張は `<バトル>_claim`、追及は `<バトル>_press`。`- (stop)` の次に `-> reasoning ->`。戻ると `reasoning_action`・`evidence_result` |
 | 時点に置く推理クイズ（B・C） | 時点の場所（駅前など） | 同じ書き方の knot の頭に `# at: depart <都市>` か `# at: epilogue <都市>` と `# priority:`（必須）、任意の `# when:`・`# until:`・`# repeat:`。`# when:` は番が来たときの条件（`# at:` のないクイズでは地図に出る条件）。頭に `# then:` は書けない。結果の画面の出口は「先へ進む」で、時点の次の手番へ続く（[CONTENT_GUIDE の「推理クイズを時点に置く」](CONTENT_GUIDE.md#推理クイズを時点に置く)） |
 | フィナーレ | 会場の地点 | クイズの欄を5つ |
-| デート | その地点（宿の屋上の告白などは `places/<頭>_<宿>_dates` も可） | `# scene: date`。選択の回数はデートの `choiceCount`（ふつう2回）。選択肢に `# profile:`・`# memory:`。`romance_result` の `positive`・`negative` で反応を変える。場所のファイルでは `# effect:` を書かない。任意で `# when:`・`# hint:` |
+| デート | その地点（宿の屋上の告白などは `<頭>_<宿>_dates.ink` も可） | `# scene: date`。すぐ上にデートの欄 `::: date`。選択の回数はデートの欄の `choice_count`（ふつう2回）。選択肢に `# profile:`・`# memory:`。`romance_result` の `positive`・`negative` で反応を変える。場所のファイルでは `# effect:` を書かない。任意で `# when:`・`# hint:` |
 | 告白のデート | 同上 | `# profile:` も結果の `# effect:` も書かない。ゲームが関係の状態から決めた `confession_result` で返事を分ける |
-| 彼女の返事（`kind: answer`） | 同上 | 保留の後に告白し直せない都市に置く。告白と同じく `# profile:` を書かず、`confession_result`（`accepted` か `rejected`）で分ける。カタログで `needsDeferred: true`、`# when:` で保留の後の一緒の時間（[CONTENT_GUIDE](CONTENT_GUIDE.md)の「彼女の返事」） |
+| 彼女の返事（`kind: answer`） | 同上 | 保留の後に告白し直せない都市に置く。告白と同じく `# profile:` を書かず、`confession_result`（`accepted` か `rejected`）で分ける。デートの欄に `needs_deferred: true`、`# when:` で保留の後の一緒の時間（[CONTENT_GUIDE](CONTENT_GUIDE.md)の「彼女の返事」） |
 | 道中交流・会話 | その場所 | `# scene: encounter`・`talk`。`# at:`・`# priority:`（どちらも必須）、任意の `# when:`・`# until:`・`# repeat:`。`encounter` は `# title:` も必須。選択肢は日本語で書く（`# translation:` は書けない）。出典は `scenes/catalog.json` か `# sources: none` |
 | ほかの時点の場面 | その場所 | `# at:` に `date`・`finale`・`epilogue`・`depart`・`arrive`・`trip`・`ticket`・`hotel`・`tour`（[CONTENT_GUIDE の「道中の交流」](CONTENT_GUIDE.md#道中の交流)の表） |
-| エピローグ | 宿（`<頭>_epilogue`） | `# scene: epilogue`。フィナーレの `epilogueStoryId` で指す |
+| エピローグ | 宿（`<頭>_epilogue`） | `# scene: epilogue`。フィナーレのエピソードの欄の `epilogue_story` に knot の名前を書く |
 | 出発の前 | 宿など | `# at: depart <都市ID>`（次の都市があるときだけ流れる） |
 
 - 下書きから始めてもよい：`<制作資料>/drafts/scenario/<都市ID>/<接頭辞>_<地点>.ink` に置く。本番の `cities/<都市ID>/` へ移すと `content:build` が確かめる。
@@ -335,7 +337,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
   - `npm run journey:readthrough -- --journey <旅行編ID>`：観光地ごと・時点ごとの場面の並びと、`# at:` で置いた場面（道中交流・差し込みの場面など）の行を道ごとに読む（何も検査しない。点検の読み物。観光案内・クイズの会話・デートなどの行は、並びに名前が出るだけ）。
   - Debug 起動URL で場面を直接開く（例 `/?debug&city=<都市ID>&scene=battle&target=<バトルID>&progress=initial`。[Debug起動URL](../docs/10_DEVELOPMENT_CHECKS.md#debug起動url)）。
   - 終わりの目安：`content:build` が通り、台本の点検（文章の規格のレビュー基準、キャラクターバイブル）が済む。書き終えたら、次の手順10bで編集者が改稿する。
-- インド編では：場所のファイル40本。到着とエピローグは `places/gt_delhi_hotel_hub.ink`、宿の屋上の告白と「待って」の後は `places/gt_agra_hotel_hub_dates.ink`（デリーには告白を置かない）、差し込みの場面は `places/gt_delhi_inserts.ink`。
+- インド編では：場所のファイル40本。到着とエピローグは `cities/delhi/gt_delhi_hotel_hub.ink`、宿の屋上の告白と「待って」の後は `cities/agra/gt_agra_hotel_hub_dates.ink`（デリーには告白を置かない）、差し込みの場面は `cities/delhi/gt_delhi_inserts.ink`。
 
 ### 手順10b. 編集者が改稿する
 
@@ -351,11 +353,11 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 - 目的：選択や場面の終わりに、品物・お金・関係の値・フラグの変化を付ける。
 - 前に要るもの：手順10（どの選択肢・場面に付けるか）。
 - 作るもの：
-  - 品物：`encounters/catalog.json` の `items` に `id`・`cityId`・`nameJa`・`descriptionJa`・任意の `iconPath`（自作の絵は own-artwork に登録）・`linesJa`・`"carry": "journey"`（旅の間持ち歩く）。
+  - 品物：都市の台本 `<都市ID>.ink` に `::: item <品物ID>` の欄（`name`・`description`・任意の `icon_path`（自作の絵は own-artwork に登録）・`lines`（書かれた行。1行ずつ同じ名前をくり返す）・`carry: journey`（旅の間持ち歩く））。条件つきの行（`{ "textJa", "when" }`）があるときは、書かれた行を欄でなく、都市のデータファイルの `encounters/catalog.json` の同じIDの項目の `linesJa` に書く。
   - 選択肢の札：`# option:`・`# give:`・`# use:`・`# requires:`・`# money: -300`・`# rel:`・`# set:`・`# clue:`・`# then:`・`# later`。
   - 選択のない場面の札：`# on_done: money -300`・`# on_done: item <品物ID>`・`# on_done: set …`・`# on_done: clue <手がかりID>`。
-  - 会話で手がかりを渡す（2026-11-18）：人から聞いたことを手がかり帳に記録し、推理クイズの証拠や条件（`clue <手がかりID>`）にするときは、手がかりを `tourism/catalog.json` の `clues` に足し（`kind: "document"`・`region: null` が使いやすい。持ち主の観光地は、その手がかりを証拠にする推理クイズの観光地。出典は1件以上）、その場面が終わったとき全員に渡すなら頭の `# on_done: clue <手がかりID>`、聞くかを選ばせるなら選択肢のすぐ次の行に `# clue: <手がかりID>` を書く（ふつうのデートの knot に書いた選択肢には `# profile:` が要るので、手伝いの knot に書いて呼ぶ）。手がかり帳では「会話で聞いた」と出て、聞いた場所は説明文に書く。記録したときは短い知らせが出る。Debug では起動用 URL の `clues=` か、場面の確認の「手がかりを得たことにする」で、聞いた状態から始められる。
-  - フラグ：`progression/story.json` の `flags` に宣言する。
+  - 会話で手がかりを渡す（2026-11-18）：人から聞いたことを手がかり帳に記録し、推理クイズの証拠や条件（`clue <手がかりID>`）にするときは、手がかりを `::: clue` の欄で足し（`kind: document` が使いやすい。持ち主の観光地 `landmark` は、その手がかりを証拠にする推理クイズの観光地。出典 `sources`（1件以上）と `factId`・`relatedQuestionIds`・`region: null` は、都市のデータファイルの `tourism/catalog.json` の同じIDの項目に書く）、その場面が終わったとき全員に渡すなら頭の `# on_done: clue <手がかりID>`、聞くかを選ばせるなら選択肢のすぐ次の行に `# clue: <手がかりID>` を書く（ふつうのデートの knot に書いた選択肢には `# profile:` が要るので、手伝いの knot に書いて呼ぶ）。手がかり帳では「会話で聞いた」と出て、聞いた場所は説明文に書く。記録したときは短い知らせが出る。Debug では起動用 URL の `clues=` か、場面の確認の「手がかりを得たことにする」で、聞いた状態から始められる。
+  - フラグ：`::: flag <フラグID>` の欄（`note:` に説明）で宣言する（`journey.ink` か都市の台本）。
   - 入場料：出来事の `admissionCost`（2人分）。
   - APはない（2026-11-29のユーザー判断。docs/01）。`# ap:`・`# on_done: ap`・`# on_done: reward` を書くと `content:build` が止まる。
 - 守る決まり：
@@ -365,7 +367,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
   - 告白のデートの中では `# profile:` を使わない（止まる）。
   - 品物・お金・恋愛を都市のクリアの条件にしたときは、どの都市もクリアできる道を残す（止まる・注意）。
 - 確かめ方と終わりの目安：`npm run content:build` のエラーと注意（お金で詰むおそれ、二度と満たされない条件）。`npm run balance:report -- --journey <旅行編ID>` で出入りを見る（手順21）。
-- インド編では：カムラの段ボールのメモ（`gt_delhi_kamla_memo`）は `"carry": "journey"` の品物で、ジャイプールのエピローグの後だけ6行目が出る（`linesJa` の `when`）。
+- インド編では：カムラの段ボールのメモ（`gt_delhi_kamla_memo`）は `carry: journey` の品物で、ジャイプールのエピローグの後だけ6行目が出る（都市のデータファイルの `linesJa` の `when`）。
 
 ### 手順12. カタログへ登録し、下書きを本番へ移す
 
@@ -376,13 +378,13 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
     1. `npm run journey:scaffold -- --requirements --journey <旅行編ID> --city <都市ID>` で、固定のID・Inkの住所・入力の雛形（`narrativeTemplate`）を見る。
     2. 雛形を JSON に保存し、各 `null` を題・紹介・クリアの文・相手の名前・デートの思い出・フィナーレの会場（`placeId`）と所要時間に置き換える。
     3. 下書きの `stories/` の台本を本番の `<旅行編>/cities/<都市ID>/` へ移し（移す。写しを残さない）、クイズの出典を都市のデータファイルの `sources` に置く。カタログがまだ指していない場面は `content:build` が「No catalog points at …」で止めるので、`content:build` が通るのは次の `--apply` の後。
-    4. `npm run journey:release -- --check --journey <旅行編ID> --through <都市ID> --narrative <narrative.json>` で一時領域に統合して検証し、通ったら `--apply` でカタログへ反映する。
-  - 手で写す道：見本の編の同じ種類の項目を写し、IDと内容を置き換えて、既存のカタログの配列に足す（[CONTENT_GUIDE の「見本の編（雛形）」](CONTENT_GUIDE.md)）。
+    4. `npm run journey:release -- --check --journey <旅行編ID> --through <都市ID> --narrative <narrative.json>` で一時領域に統合して検証し、通ったら `--apply` でカタログへ反映する（`--apply` は作った項目を `journey.data.json` の `catalogs` に JSON の項目のまま書く。そのままでも読めるが、台本の登録の欄へ書き直すのは制作者。[台本の形の「4c-1 で作ったもの」](../docs/16_SCENARIO_FORMAT.md#4c-1-で作ったもの2026-12-04)）。
+  - 手で写す道：見本の編の台本から、同じ種類の登録の欄（`::: landmark` など）と場面の knot を写し、IDと内容を置き換える。欄に書けない項目（英語の名前・出典など）は、見本のデータファイルの同じIDの項目を写して、都市のデータファイルの `catalogs` の配列に足す（[CONTENT_GUIDE の「見本の編（雛形）」](CONTENT_GUIDE.md#見本の編雛形)）。
 - 制作ツールの道の制約：
   - `journey:scaffold` は、本筋の観光地ごとに観察資料（`authoring.observationFile`）の観察ポイントと、仮でない JPEG・WebP 画像の記録（SHA-256）を求めます。観察を入れない都市には使えないので、手で写す道を使います。
   - 推理クイズB・Cは作りません（手で足す）。クイズの相手の絵は `portrait: "abstract"` で作ります（立ち絵は手順14）。
   - 観察資料の観察ポイントの `relatedQuestionIds` は `[]` のままにし、問題IDは公開後に `tourism/catalog.json` 側で付けます（[観察だけの手がかり](../docs/07_DATA_AND_TESTS.md#観察だけの手がかり)）。
-  - `narrative.json` は初めの登録の入力です。公開後に直しても自動では反映されません。公開後の変更はカタログと都市データを直接直します。
+  - `narrative.json` は初めの登録の入力です。公開後に直しても自動では反映されません。公開後の変更は台本の欄とデータファイルを直接直します。
 - 守る決まり：IDに接頭辞を付ける（ないと注意）。公開済みの都市は書き直さない。
 - 確かめ方と終わりの目安：`journey:release --check` が通る。`npm run journey:readiness -- --journey <旅行編ID>` で、この都市の問題がない（準備中であることだけが残る）。
 - インド編では：`india:scaffold`・`india:release` は `--journey golden_triangle` を付けた同じコマンドの別名。デリー、アーグラ、ジャイプールの順に登録した（[制作補助](../journeys/golden_triangle/authoring/scaffold/README.md)、[完成確認と公開](../journeys/golden_triangle/authoring/drafts/RELEASE_GATE.md)）。
@@ -390,14 +392,14 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 ### 手順13. 背景・移動画面・タイトルの絵
 
 - 目的と前に要るもの：会話の背景、街歩きの背景、地点の写真札、品物のアイコン、タイトルの絵（場合Bだけ）を整える。写真は手順5の後。描いた絵は手順2の後ならいつでも頼める。
-- 作るもの：会話の背景は `romance/presentation.json`（写真 `imageAssetId`、描いた絵 `imagePath`）、街歩きは都市ファイルの `backdropImagePath` か `backdropAssetId`（どちらか一方）、地点の写真札は都市のデータファイルの `travel` の `photoAssetId`（宿はこの欄だけ）、「待機」「ツアー」の札は `travelSettings` の `waitPhotoAssetId`・`tourPhotoAssetId`、店の札は `shop/catalog.json` の `photoAssetId`、品物は `iconPath`、タイトルは `manifest.json` の `titleArt`。
+- 作るもの：会話の背景は `journey.data.json` の `romance/presentation.json`（写真 `imageAssetId`、描いた絵 `imagePath`）、街歩きは都市のデータファイルの `city` の `backdropImagePath` か `backdropAssetId`（どちらか一方）、地点の写真札は都市のデータファイルの `travel` の `photoAssetId`（宿はこの欄だけ）、「待機」「ツアー」の札は `travelSettings` の `waitPhotoAssetId`・`tourPhotoAssetId`、店の札は店の欄 `::: shop` の `photo_asset`、品物は品物の欄 `::: item` の `icon_path`、タイトルは `manifest.json` の `titleArt`。
 - 描いた絵の頼み方・大きさ・受け取り方（WebP、自作の絵の一覧 `own-artwork.json`）：[発注マニュアル](ORDERING_MANUAL.md#5-絵の依頼書)の5〜7章。確かめ方：`npm run content:build` と、スマートフォンの幅で街歩きと会話の画面を見る。
 - インド編では：3都市の移動画面の背景を自作の絵にした（#57。元のJPEGは `journeys/golden_triangle/authoring/backdrops/`）。
 
 ### 手順14. 立ち絵と大きさ
 
 - 目的と前に要るもの：クイズの相手や出会う人に、全身の絵（1024×1536px・透明）を付ける。手順7（人物の設計）の後。台本の完成は待たなくてよい。
-- 作るもの：元の絵は `<制作資料>/characters/<人物ID>/neutral.png`、配信するのは `npm run images:optimize -- --journey <旅行編ID> --write` が作る `<旅行編>/photos/characters/<人物ID>/neutral.webp`。登録は `<旅行編>/presentation/characters.json`（`characters`・`battleCharacters`）、`people` の `characterId`、`own-artwork.json`。大きく見える人は `figureScale`（0.5〜1.2）。会話の名前札の色は書かない（どの人物も同じ灰色。2026-11-29）。
+- 作るもの：元の絵は `<制作資料>/characters/<人物ID>/neutral.png`、配信するのは `npm run images:optimize -- --journey <旅行編ID> --write` が作る `<旅行編>/photos/characters/<人物ID>/neutral.webp`。登録は `journey.data.json` の `presentation/characters.json`（`characters`・`battleCharacters`）、人物の欄の `character`、`presentation/own-artwork.json`。大きく見える人は `figureScale`（0.5〜1.2）。会話の名前札の色は書かない（どの人物も同じ灰色。2026-11-29）。
 - 頼み方・参考の絵・受け取り方と決まり：[発注マニュアル](ORDERING_MANUAL.md#6-絵の大きさと参考の絵)の5〜7章。確かめ方：`npm run content:build` と、`npm run dev` の URL に `?character-preview` を付けて大きさと透過の縁を見る。
 - インド編では：登場人物67人の立ち絵（#88）。年齢・体格・姿勢に合わせて `figureScale` を付けた（#103・#104。例 `gt_mehr`）。
 
@@ -416,8 +418,8 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
   - 行の見せ方：`# pause:`・`# shake`（`# shake: window`）・`# size: large`・`# em:`・`# em_shake:`。
   - 場面の演出：`# phone:`・`# letter:`・`# quiet:`・`# stand:`・`# cutin: name`・`# remembered`（前に聞いた言葉を頭の中でもう一度聞く行。「〜の声」のような仮の人物を作らず、言った人の人物IDで話させる）・`# reaction:`・`# emotion:`。
   - 品物と空気：`# item_show:`・`# item_out:`（品物を取り出して、書かれた行を見せる）・`# weather:`・`# tint: off`。
-  - その国の言葉：`learning/local-words.json`（出典つき）と行の `# local_word:`。
-  - 旅の図鑑：耳慣れない言葉（料理・生き物・建物など）を `glossary/terms.json` に書き、写真を `tourism/catalog.json` の `assets` に出典つきで登録し、言葉が初めて出うる行の前に `# term:` を置く（書き方は [CONTENT_GUIDE の「旅の図鑑の言葉」](CONTENT_GUIDE.md#旅の図鑑の言葉任意2026-11-13)）。
+  - その国の言葉：都市の台本の `::: word` の欄（出典 `sources` は都市のデータファイルの `learning/local-words.json` の同じIDの項目）と行の `# local_word:`。
+  - 旅の図鑑：耳慣れない言葉（料理・生き物・建物など）を `::: term` の欄（`journey.ink`）に書き、写真を `journey.data.json` の `tourism/catalog.json` の `assets` に出典つきで登録し、言葉が初めて出うる行の前に `# term:` を置く（書き方は [CONTENT_GUIDE の「旅の図鑑の言葉」](CONTENT_GUIDE.md#旅の図鑑の言葉任意2026-11-13)）。
   - データの一言：地点の `descriptionJa`（筋を明かさない一般的な案内）・`heroineLinesJa`、`travel` の最上位の `nightLinesJa`。
 - 守る決まり：ここぞという行だけに書く。`# em:` の語は行の字にそのまま書く。彼女の一言はどの関係の段階でも自然な言葉にし、キャラクターバイブルに照らす。札を付けるついでにヒロインの台詞の文を変えるなら、声を頼む前に済ませる（手順18、[発注マニュアルの 3.1](ORDERING_MANUAL.md#31-いつ頼むか)）。
 - 確かめ方と終わりの目安：`npm run content:build`（決まった値以外、行にない語、同じ行に同じ札2つで止まる）。Debug の場面の確認の「音と演出の見本を開く」で演出だけを見られる。
@@ -456,7 +458,7 @@ Dreamscape に都市を1つ足すときの、作業の順番の手引きです�
 - 手応え：どの瞬間を遊びにするか、到達の基準、試遊とボットでの確かめ方は [ミニゲームの手応えの作り方と確かめ方](MINIGAME_FEEL_GUIDE.md)。
 - 守る決まり：場所のファイルの場面ならどこでも書けるが、告白のデートには書かない。結果は遊び方だけで決まり、乱数は使わない。結果の選択肢の支払い・品物は、場面の頭か道の上の条件で保証する。関係値は作者の札だけで動く。
 - 確かめ方と終わりの目安：`npm run content:build`（書き方の誤り、結果と選択肢が1つずつ合わない、選べないことがある結果の選択肢、書けない所、おまかせで抜けられない輪で止まる）。Debug の「ミニゲームの見本」の「Debugで開く」でその場面を開き、Debugモードの結果のボタンで各結果の後を読む。
-- インド編では：3都市の場面で11本を使っている（例：アーグラのメヘターブ・バーグのデートの最後の一球 `places/gt_agra_mehtab_bagh.ink`、ジャイプールのラージューの地図の値段 `places/gt_jaipur_jaigarh_fort.ink`）。
+- インド編では：3都市の場面で11本を使っている（例：アーグラのメヘターブ・バーグのデートの最後の一球 `cities/agra/gt_agra_mehtab_bagh.ink`、ジャイプールのラージューの地図の値段 `cities/jaipur/gt_jaipur_jaigarh_fort.ink`）。
 
 ### 手順20. オープニングムービー（新しい旅行編だけ）
 
@@ -577,7 +579,7 @@ flowchart TD
 | 関門（ここを越えたら） | 同時に進めてよい作業 | 担当の例 | まだ待つもの |
 | --- | --- | --- | --- |
 | 始め | 1 都市の骨組み → 2 観光地と 3 移動手段（2と3は並べてよい） | 企画・調べる人 | すべて |
-| A 観光地と移動手段が決まる | 4 調査と出典、5 写真と権利、7 人物の設計、13 背景と移動画面の絵（自作の絵）、17前半 曲・音を選ぶ、3 の経路と台帳の仕上げ | 調べる人・書く人・描く人・音の人 | クイズの英文（調査の後）、都市データの登録（写真の後） |
+| A 観光地と移動手段が決まる | 4 調査と出典、5 写真と権利、7 人物の設計、13 背景と移動画面の絵（自作の絵）、17前半 曲・音を選ぶ、3 の経路と台帳の仕上げ | 調べる人・書く人・描く人・音の人 | クイズ（調査の後）、都市データの登録（写真の後） |
 | B 筋と人物が決まり、都市データが通る（手順6・8） | 9 クイズ、10 シナリオ、14 立ち絵、20 ムービー、13 の会話の背景の登録 | 書く人（クイズと会話は分けてよい）・描く人・映像の人 | 声、バランス |
 | C 本筋が通しで遊べる（手順12、`content:build` と `journey:release --check` が通る） | 10b 編集者の改稿、11 の調整、15 アルバムの絵、16 演出の札、17後半 音の割り当て、19 ミニゲーム、21 バランス、22 の画面確認 | 編集者・書く人・描く人・音の人・組む人 | 声（台詞の確定まで） |
 | D 台詞が確定する（編集者の改稿と台本の点検が済み、文を変えない） | 18 台詞の声、22 の残り | 声の人・組む人 | 公開 |
@@ -654,11 +656,11 @@ Git の履歴（`git log origin/main`）から、ゴールデントライアン�
 - [ ] 書いた人とは別の編集者が改稿し、直しに関わっていない人が読み直した（[シナリオ改稿のポイント](SCENARIO_EDITING_GUIDE.md)）
 - [ ] クイズの相手と出会う人に、生活・目的・弱さがある。全員を論破する定型にしていない
 - [ ] 通常のクイズは3問、フィナーレは5問。正解は1つで、正解の位置が偏っていない
-- [ ] 全問に出典・和訳（公平な訳）・単語の意味がある
+- [ ] 全問に出典がある（クイズは日本語だけ。英語版のある旅行編では、英語の台本のクイズの欄も訳した）
 - [ ] 名前は `{player_name}`・`{heroine_name}`・`{player_address}`。台詞は「」で囲まない
 - [ ] 画面の文は「クイズ」「推理クイズ」「相手」。勝ち負けの言葉がない
 - [ ] 関係の値を見せない。告白は乱数で決まらない（告白のデートに `# profile:` がない）
-- [ ] 品物は所属都市で入手・使用できる。持ち歩く品物だけ `"carry": "journey"`
+- [ ] 品物は所属都市で入手・使用できる。持ち歩く品物だけ品物の欄に `carry: journey`
 - [ ] `journey:readiness` で、この都市の問題がない
 
 ### 絵と音

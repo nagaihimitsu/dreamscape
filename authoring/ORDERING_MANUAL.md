@@ -70,7 +70,7 @@ journeys/<旅行編ID>/authoring/
 ### 3.2 頼む行
 
 1. `npm run voice:script -- --journey <旅行編ID>` が、今の Ink から台詞を全部抜き出し、`artifacts/voice/<旅行編ID>/` に `heroine_lines.txt`（ヒロインの台詞だけの台本）と `entries.json`（全員の台詞のデータ）を書きます。`content:build` は要りません。メッセージと手紙・メモの行（`# phone:`・`# letter:`）は、誰の行でも入りません。
-   - `entries.json` の行には、`speaker`（`# speaker:` の値）・`voice`（誰の声か。ヒロインは `heroine`、ほかの人は人物の `characterId`）・`speakerJa`（名札の名前）が付きます（2026-11-17）。同じ人の別の人物 ID（例：名前が分かる前の「男」）も、同じ `voice` になります。
+   - `entries.json` の行には、`speaker`（`# speaker:` の値）・`voice`（誰の声か。ヒロインは `heroine`、ほかの人は人物の欄 `::: person` の `character`）・`speakerJa`（名札の名前）が付きます（2026-11-17）。同じ人の別の人物 ID（例：名前が分かる前の「男」）も、同じ `voice` になります。
    - `# speaker: enemy` の声は、ゲームと同じ決め方です。バトルでは相手（`presentation/characters.json` の `battleCharacters`。ないときはバトルの ID）、ほかの場面では頭の `# person:` の人物です。どちらもない場面の `enemy` の行は、`voice:script` が止まって、ファイルと行を出します。
 2. 最初の発注は全部の行です（インド編 2026-11-12：877行）。
 3. 2回目からは、`npm run voice:changes -- --journey <旅行編ID>` が出す行だけを頼みます。
@@ -281,18 +281,18 @@ ID は `voice:script` が付けます。手で付けません。
 
 | 絵 | 置く所（配信する絵） | 自作の絵の一覧 | つなぐ所 |
 | --- | --- | --- | --- |
-| 立ち絵 | `<旅行編>/photos/characters/<人物ID>/<名前>.webp`（元の PNG は `<制作資料>/characters/<人物ID>/<名前>.png`） | 載せる | `presentation/characters.json`（人物の `imagePath`・`placement`、対決の `battleCharacters`）。名前で話す人は `progression/story.json` の `people` の `characterId`。大きく見える人は `figureScale`（0.5〜1.2） |
+| 立ち絵 | `<旅行編>/photos/characters/<人物ID>/<名前>.webp`（元の PNG は `<制作資料>/characters/<人物ID>/<名前>.png`） | 載せる | `presentation/characters.json`（人物の `imagePath`・`placement`、対決の `battleCharacters`）。名前で話す人は人物の欄（`::: person`）の `character`。大きく見える人は `figureScale`（0.5〜1.2） |
 | アルバムの絵 | `<旅行編>/cities/<都市>/photos/album/<ID>.webp`（ID は英小文字・数字・`_`。すべての旅行編で1つだけ） | 載せない（置き場所で自作の絵とみなす。旅行編の `tourism/catalog.json`（`journey.data.json` の `catalogs` の中）に載せると止まる） | 行の `# photo: <ID>`（任意で `# photo_caption:`・小さく見せるだけの `# photo_show: small`）、思い出の呼び戻しは `# recall: <ID>` |
 | ミニゲームの絵 | `<旅行編>/cities/<都市>/photos/minigames/<絵のID>.webp`（人物・物の枠は webp か png） | 載せる | `# minigame:` の行に `art.<枠> <絵のID>`。枠を足すときはコードの作業 |
 | 会話の背景 | `<旅行編>/cities/<都市>/photos/…`（決まったフォルダはまだない。png・webp・svg） | 載せる | `romance/presentation.json` の背景の `imagePath`（写真なら `imageAssetId`） |
-| 街歩きの背景 | `<旅行編>/cities/<都市>/photos/backdrops/<名前>.webp`（元の絵は `<制作資料>/backdrops/`） | 載せる | 都市ファイルの `backdropImagePath`（写真なら `backdropAssetId`。どちらか一方） |
+| 街歩きの背景 | `<旅行編>/cities/<都市>/photos/backdrops/<名前>.webp`（元の絵は `<制作資料>/backdrops/`） | 載せる | 都市のデータファイルの `city` の `backdropImagePath`（写真なら `backdropAssetId`。どちらか一方） |
 | タイトルの絵 | `<旅行編>/photos/…`（例 `photos/title/<旅行編ID>.webp`。配信時は `assets/title/<旅行編ID>.webp`） | 載せる | `manifest.json` の `titleArt` |
 
 ヒロインの絵だけは、旅行編ではなく共通の層に入れます：登録は `content/presentation/characters.json`、元の絵は `authoring/characters/heroine/…`、一覧は `content/presentation/own-artwork.json`（[制作ガイドの「基本の衣装・表情の画像を足す」](CONTENT_GUIDE.md#基本の衣装表情の画像を足す)）。
 
 札と欄は、絵を置いてから書きます。ない絵を指すと `content:build` が止まるからです（声の `# voice:` と同じ）。それまでは、札の案を開発の記録に書いておきます（2026-11-16 のアルバムの絵の `# photo: gt_album_j59` は案のまま）。
 
-**自作の絵の一覧**は、絵を配信する層の `presentation/own-artwork.json` です。旅行編の `public/` の絵は `<旅行編>/presentation/own-artwork.json`（例：[インド編](../journeys/golden_triangle/content/journey.data.json) の `presentation/own-artwork.json`）、リポジトリ直下の `public/` の絵は `content/presentation/own-artwork.json` に、配信時のパスを1行ずつ書きます。
+**自作の絵の一覧**は、絵を配信する層の `presentation/own-artwork.json` です。旅行編の写真の置き場（`photos/`・`cities/<都市>/photos/`）の絵は `<旅行編>/presentation/own-artwork.json`（例：[インド編](../journeys/golden_triangle/content/journey.data.json) の `presentation/own-artwork.json`）、リポジトリ直下の `public/` の絵は `content/presentation/own-artwork.json` に、配信時のパスを1行ずつ書きます。
 
 ```json
 { "noteJa": "Dreamscape のために作者が描いた、カムラの立ち絵（自作の絵）", "paths": ["assets/characters/gt_kamla/neutral.webp"] }
